@@ -6,12 +6,12 @@ namespace game::xscenecd8460_lc3 {
 namespace {
 // CD8460
 s32 GroupPool_InitializeStatic() {
-    exe::GroupPool_Construct(0x10902F4u);
+    exe::GroupPool_Construct(game::exe::var::scene::backValue);
     return exe::function_BF6FF5(kFunction_GroupPool_DestroyStatic);
 }
 
 x32::Rep rows[] = {
-    {0xCD8460, "lanec_scene", "GroupPool_InitializeStatic", GAME_STDCALL(GroupPool_InitializeStatic)},
+    {EXE_ROW(fn::scene::GroupPool_InitializeStatic), "lanec_scene", "GroupPool_InitializeStatic", GAME_STDCALL(GroupPool_InitializeStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

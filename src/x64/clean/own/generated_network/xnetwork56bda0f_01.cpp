@@ -232,7 +232,7 @@ void MultiSessionBrowserScreen_BindLayout(MultiSessionBrowserScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x56BDA0, "auto_network", "MultiSessionBrowserScreen_BindLayout", GAME_MEMBER(MultiSessionBrowserScreen_BindLayout)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_BindLayout), "auto_network", "MultiSessionBrowserScreen_BindLayout", GAME_MEMBER(MultiSessionBrowserScreen_BindLayout)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xmenu4fa150_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu4fa150_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu4fa150 {
@@ -53,10 +54,10 @@ void enter_50D8E0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x50AF20u, 0x50D8E8u);  // TacticalLibraryScreen_Destruct_0050af20
+    enter(c, entry - 4, game::exe::fn::other::BSP_TacticalLibraryScreen_Destruct_0050af20, game::exe::fn::shared::fn_50D8E0 + 0x8);  // TacticalLibraryScreen_Destruct_0050af20
     if ((part<u8>(arg1, 0) & 1) == 0) goto at50D8F8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x50D8F5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_50D8E0 + 0x15);  // _free
 at50D8F8:
     eax = esi;
     esi = word4;
@@ -97,10 +98,10 @@ void enter_517800(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x517620u, 0x517808u);  // InGameScreen23_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_InGameScreen23_Destruct, game::exe::fn::shared::fn_517800 + 0x8);  // InGameScreen23_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at517818;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x517815u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_517800 + 0x15);  // _free
 at517818:
     eax = esi;
     esi = word4;
@@ -126,10 +127,10 @@ void enter_517EB0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x517D90u, 0x517EB8u);  // FrontEndFrame_Destruct
+    enter(c, entry - 4, game::exe::fn::app::BSP_FrontEndFrame_Destruct, game::exe::fn::shared::fn_517EB0 + 0x8);  // FrontEndFrame_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at517EC8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x517EC5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_517EB0 + 0x15);  // _free
 at517EC8:
     eax = esi;
     esi = word4;
@@ -160,10 +161,10 @@ void enter_519470(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5193D0u, 0x519478u);  // HudBomberScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::weapons::BSP_HudBomberScreen_Destruct, game::exe::fn::shared::fn_519470 + 0x8);  // HudBomberScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at519488;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x519485u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_519470 + 0x15);  // _free
 at519488:
     eax = esi;
     esi = word4;
@@ -203,32 +204,33 @@ s32 function_51E990() {
 }
 
 x32::Rep rows[] = {
-    {0x4FA150, "lanec_menu", "GuiWidgetListener_Empty14", GAME_STDCALL(GuiWidgetListener_Empty14)},
-    {0x4FA160, "lanec_menu", "GuiWidgetListener_Empty18", GAME_STDCALL(GuiWidgetListener_Empty18)},
-    {0x4FA170, "lanec_menu", "GuiWidgetListener_Empty1C", GAME_STDCALL(GuiWidgetListener_Empty1C)},
-    {0x4FA230, "lanec_menu", "Vector3f_AssignCross", GAME_REGISTERS(Vector3f_AssignCross)},
-    {0x4FA380, "lanec_menu", "SessionMessage221_ScalarDelete", GAME_MEMBER(SessionMessage221_ScalarDelete)},
-    {0x4FA3D0, "lanec_menu", "function_4FA3D0", GAME_MEMBER(function_4FA3D0)},
-    {0x50D8E0, "lanec_menu", "sub_50D8E0", enter_50D8E0},
-    {0x517680, "lanec_menu", "InGameScreen23_GetScreenId", GAME_STDCALL(InGameScreen23_GetScreenId)},
-    {0x517690, "lanec_menu", "InGameScreen23_CollectChildren", GAME_STDCALL(InGameScreen23_CollectChildren)},
-    {0x517790, "lanec_menu", "CG_scalar_deleting_dtor_00517880_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_00517880_Adjustor10)},
-    {0x5177A0, "lanec_menu", "CG_scalar_deleting_dtor_00517880_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_00517880_Adjustor170)},
-    {0x5177B0, "lanec_menu", "CG_scalar_deleting_dtor_00517880_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_00517880_Adjustor24)},
-    {0x517800, "lanec_menu", "sub_517800", enter_517800},
-    {0x5178A0, "lanec_menu", "InGameScreen23_Update", GAME_STDCALL(InGameScreen23_Update)},
-    {0x517D40, "lanec_menu", "FrontEndFrame_IsSelfManaged", GAME_STDCALL(FrontEndFrame_IsSelfManaged)},
-    {0x517EB0, "lanec_menu", "sub_517EB0", enter_517EB0},
-    {0x5190A0, "lanec_menu", "HudBomberScreenObserver_OnReleased", GAME_MEMBER(HudBomberScreenObserver_OnReleased)},
-    {0x519450, "lanec_menu", "HudBomberScreen_GetScreenId", GAME_STDCALL(HudBomberScreen_GetScreenId)},
-    {0x519470, "lanec_menu", "sub_519470", enter_519470},
-    {0x5194C0, "lanec_menu", "CG_scalar_deleting_dtor_00519500_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_00519500_Adjustor170)},
-    {0x5194D0, "lanec_menu", "CG_scalar_deleting_dtor_00519500_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_00519500_Adjustor24)},
-    {0x5194E0, "lanec_menu", "CG_scalar_deleting_dtor_00519500_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_00519500_Adjustor10)},
-    {0x519D50, "lanec_menu", "function_519D50", GAME_MEMBER(function_519D50)},
-    {0x51E250, "lanec_menu", "BriefingScreen_GetScreenId", GAME_STDCALL(BriefingScreen_GetScreenId)},
-    {0x51E990, "lanec_menu", "function_51E990", GAME_STDCALL(function_51E990)},
+    {EXE_ROW(fn::menu::GuiWidgetListener_Empty14), "lanec_menu", "GuiWidgetListener_Empty14", GAME_STDCALL(GuiWidgetListener_Empty14)},
+    {EXE_ROW(fn::menu::GuiWidgetListener_Empty18), "lanec_menu", "GuiWidgetListener_Empty18", GAME_STDCALL(GuiWidgetListener_Empty18)},
+    {EXE_ROW(fn::menu::GuiWidgetListener_Empty1C), "lanec_menu", "GuiWidgetListener_Empty1C", GAME_STDCALL(GuiWidgetListener_Empty1C)},
+    {EXE_ROW(fn::other::BSP_Vector3f_AssignCross), "lanec_menu", "Vector3f_AssignCross", GAME_REGISTERS(Vector3f_AssignCross)},
+    {EXE_ROW(fn::menu::SessionMessage221_ScalarDelete), "lanec_menu", "SessionMessage221_ScalarDelete", GAME_MEMBER(SessionMessage221_ScalarDelete)},
+    {EXE_ROW(fn::menu::fn_4FA3D0), "lanec_menu", "function_4FA3D0", GAME_MEMBER(function_4FA3D0)},
+    {s32(game::exe::fn::shared::fn_50D8E0), "lanec_menu", "sub_50D8E0", enter_50D8E0},
+    {EXE_ROW(fn::menu::InGameScreen23_GetScreenId), "lanec_menu", "InGameScreen23_GetScreenId", GAME_STDCALL(InGameScreen23_GetScreenId)},
+    {EXE_ROW(fn::menu::InGameScreen23_CollectChildren), "lanec_menu", "InGameScreen23_CollectChildren", GAME_STDCALL(InGameScreen23_CollectChildren)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00517880_Adjustor10), "lanec_menu", "CG_scalar_deleting_dtor_00517880_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_00517880_Adjustor10)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00517880_Adjustor170), "lanec_menu", "CG_scalar_deleting_dtor_00517880_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_00517880_Adjustor170)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00517880_Adjustor24), "lanec_menu", "CG_scalar_deleting_dtor_00517880_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_00517880_Adjustor24)},
+    {s32(game::exe::fn::shared::fn_517800), "lanec_menu", "sub_517800", enter_517800},
+    {EXE_ROW(fn::menu::InGameScreen23_Update), "lanec_menu", "InGameScreen23_Update", GAME_STDCALL(InGameScreen23_Update)},
+    {EXE_ROW(fn::menu::FrontEndFrame_IsSelfManaged), "lanec_menu", "FrontEndFrame_IsSelfManaged", GAME_STDCALL(FrontEndFrame_IsSelfManaged)},
+    {s32(game::exe::fn::shared::fn_517EB0), "lanec_menu", "sub_517EB0", enter_517EB0},
+    {EXE_ROW(fn::menu::HudBomberScreenObserver_OnReleased), "lanec_menu", "HudBomberScreenObserver_OnReleased", GAME_MEMBER(HudBomberScreenObserver_OnReleased)},
+    {EXE_ROW(fn::menu::HudBomberScreen_GetScreenId), "lanec_menu", "HudBomberScreen_GetScreenId", GAME_STDCALL(HudBomberScreen_GetScreenId)},
+    {s32(game::exe::fn::shared::fn_519470), "lanec_menu", "sub_519470", enter_519470},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00519500_Adjustor170), "lanec_menu", "CG_scalar_deleting_dtor_00519500_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_00519500_Adjustor170)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00519500_Adjustor24), "lanec_menu", "CG_scalar_deleting_dtor_00519500_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_00519500_Adjustor24)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00519500_Adjustor10), "lanec_menu", "CG_scalar_deleting_dtor_00519500_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_00519500_Adjustor10)},
+    {EXE_ROW(fn::menu::fn_519D50), "lanec_menu", "function_519D50", GAME_MEMBER(function_519D50)},
+    {EXE_ROW(fn::menu::BriefingScreen_GetScreenId), "lanec_menu", "BriefingScreen_GetScreenId", GAME_STDCALL(BriefingScreen_GetScreenId)},
+    {EXE_ROW(fn::menu::function_51E990), "lanec_menu", "function_51E990", GAME_STDCALL(function_51E990)},
 };
+extern "C" const x32::Fn k3a_00519D50 = GAME_MEMBER(function_519D50); extern "C" void k3_00519D50(x32::Cpu& c) { k3a_00519D50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

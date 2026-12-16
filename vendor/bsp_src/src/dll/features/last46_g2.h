@@ -8,7 +8,7 @@
 
 namespace l46g2 {
 using l46::u8; using l46::u32; using l46::M;
-__forceinline bool Guard() { return M<u8>(0x108D6DC) != 0; }
+__forceinline bool Guard() { return M<u8>(int(::game::exe::var::render::guardFlag)) != 0; }
 __forceinline u32 Dev(u32 self) { return M<u32>(self + 0x1A10); }
 // IDirect3DDevice9 method at byte offset `off` (stdcall, this first)
 template <class... T> __forceinline u32 DCall(u32 dev, u32 off, T... a) {
@@ -20,8 +20,8 @@ __forceinline void RefSet(u32 slot, u32 p) {
     const u32 old = M<u32>(slot);
     if (old == p) return;
     M<u32>(slot) = p;
-    if (p) l46::ExeStd<u32>(M<u32>(0xCE221C), p + 4);
-    if (old && !l46::ExeStd<u32>(M<u32>(0xCE2220), old + 4)) l46::VCall<void>(old, 0);
+    if (p) l46::ExeStd<u32>(M<u32>(int(::game::exe::var::imports::interlockedIncrement)), p + 4);
+    if (old && !l46::ExeStd<u32>(M<u32>(int(::game::exe::var::imports::interlockedDecrement)), old + 4)) l46::VCall<void>(old, 0);
 }
 }  // namespace l46g2
 

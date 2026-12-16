@@ -1,6 +1,7 @@
 // xships401fe0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships401fe0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xships401fe0 {
@@ -460,7 +461,7 @@ Object_10* STL_Vector_InsertN(Object_8* self, u32, Object_9* object, u32 arg3, O
         const s32 value5 = (self->field_8 - s32(addressOf(child_4))) / 20;
         value4 = value5;
     }
-    if (u32(0xccccccc - value4) < arg3) exe::function_801D40();
+    if (u32(s32(maxItems(20)) - value4) < arg3) exe::function_801D40();
     s32 value6{};
     if (!child_4) {
         value6 = 0;
@@ -471,7 +472,7 @@ Object_10* STL_Vector_InsertN(Object_8* self, u32, Object_9* object, u32 arg3, O
     }
     if (value < u32(value6 + s32(arg3))) {
         const s32 value8 = value >> 1;
-        auto* bad_alloc_std = u32(0xccccccc - value8) >= value ? pointer<Bad_alloc_std>(s32(value) + value8) : nullptr;
+        auto* bad_alloc_std = u32(s32(maxItems(20)) - value8) >= value ? pointer<Bad_alloc_std>(s32(value) + value8) : nullptr;
         s32 value9{};
         if (!child_4) {
             value9 = 0;
@@ -576,31 +577,35 @@ void enter_404250(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_SAPBroadPhaseMan
 void enter_404DC0(Cpu& c) { enterPrivate(c, 1, [&] { return DYN_GeneralConvex_SimplexTriangleRegion(incoming<DYN*>(c.ecx), incoming<s32>(c.edx), incoming<s32>(c.eax), incoming<s32>(c.edi), incomingArgument<Object_24*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x401FE0, "lanec_effects", "Mit_Mat33_MulVec", enter_401FE0},
-    {0x4029B0, "lanec_effects", "Mit_Mat33_RotateAroundAxis", enter_4029B0},
-    {0x403850, "lanec_effects", "Dyn_Scene_LCPSolver2Task_vslot0", GAME_MEMBER(Dyn_Scene_LCPSolver2Task_vslot0)},
-    {0x4041F0, "lanec_effects", "function_4041F0", GAME_MEMBER(function_4041F0)},
-    {0x404250, "lanec_effects", "DYN_SAPBroadPhaseManager_DestroyAxes", enter_404250},
-    {0x4042A0, "lanec_effects", "function_4042A0", GAME_MEMBER(function_4042A0)},
-    {0x4042C0, "lanec_effects", "Unknown_Dtor", GAME_STDCALL(Unknown_Dtor)},
-    {0x404550, "lanec_effects", "Dyn_TerrainShape_vslot3", GAME_STDCALL(Dyn_TerrainShape_vslot3)},
-    {0x404DC0, "lanec_effects", "DYN_GeneralConvex_SimplexTriangleRegion", enter_404DC0},
-    {0x405AA0, "lanec_effects", "Dyn_TriangleShape_vslot0", GAME_STDCALL(Dyn_TriangleShape_vslot0)},
-    {0x405BF0, "lanec_effects", "Dyn_TriangleShape_vslot2", GAME_MEMBER(Dyn_TriangleShape_vslot2)},
-    {0x405D80, "lanec_effects", "Dyn_TriangleShape_vslot3", GAME_MEMBER(Dyn_TriangleShape_vslot3)},
-    {0x405FC0, "lanec_effects", "function_405FC0", GAME_MEMBER(function_405FC0)},
-    {0x406210, "lanec_effects", "function_406210", GAME_MEMBER(function_406210)},
-    {0x406240, "lanec_effects", "function_406240", GAME_MEMBER(function_406240)},
-    {0x406270, "lanec_effects", "function_406270", GAME_MEMBER(function_406270)},
-    {0x406290, "lanec_effects", "function_406290", GAME_MEMBER(function_406290)},
-    {0x4708A0, "lanec_effects", "function_4708A0", GAME_STDCALL(function_4708A0)},
-    {0x590BA0, "lanec_effects", "STL_Tree_Buynode_TreeValue", GAME_STDCALL(STL_Tree_Buynode_TreeValue)},
-    {0x669F50, "lanec_effects", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
-    {0x8011C0, "lanec_effects", "STL_UninitializedCopy20", GAME_REGISTERS(STL_UninitializedCopy20)},
-    {0x801E20, "lanec_effects", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0xBC7A90, "lanec_effects", "CloudPuff_SetSortKey", GAME_MEMBER(CloudPuff_SetSortKey)},
-    {0xBC8070, "lanec_effects", "LightningStrandVector_Reserve", GAME_MEMBER(LightningStrandVector_Reserve)},
+    {s32(game::exe::fn::other::Mit_Mat33_MulVec_00401FE0), "lanec_effects", "Mit_Mat33_MulVec", enter_401FE0},
+    {s32(game::exe::fn::other::Mit_Mat33_RotateAroundAxis_004029B0), "lanec_effects", "Mit_Mat33_RotateAroundAxis", enter_4029B0},
+    {EXE_ROW(fn::effects::Dyn_Scene_LCPSolver2Task_vslot0), "lanec_effects", "Dyn_Scene_LCPSolver2Task_vslot0", GAME_MEMBER(Dyn_Scene_LCPSolver2Task_vslot0)},
+    {EXE_ROW(fn::effects::function_4041F0), "lanec_effects", "function_4041F0", GAME_MEMBER(function_4041F0)},
+    {s32(game::exe::fn::other::DYN_SAPBroadPhaseManager_DestroyAxes_00404250), "lanec_effects", "DYN_SAPBroadPhaseManager_DestroyAxes", enter_404250},
+    {EXE_ROW(fn::effects::function_4042A0), "lanec_effects", "function_4042A0", GAME_MEMBER(function_4042A0)},
+    {EXE_ROW(fn::other::Unknown_Dtor_004042c0), "lanec_effects", "Unknown_Dtor", GAME_STDCALL(Unknown_Dtor)},
+    {EXE_ROW(fn::effects::Dyn_TerrainShape_vslot3), "lanec_effects", "Dyn_TerrainShape_vslot3", GAME_STDCALL(Dyn_TerrainShape_vslot3)},
+    {s32(game::exe::fn::other::DYN_GeneralConvex_SimplexTriangleRegion_00404DC0), "lanec_effects", "DYN_GeneralConvex_SimplexTriangleRegion", enter_404DC0},
+    {EXE_ROW(fn::effects::Dyn_TriangleShape_vslot0), "lanec_effects", "Dyn_TriangleShape_vslot0", GAME_STDCALL(Dyn_TriangleShape_vslot0)},
+    {EXE_ROW(fn::effects::Dyn_TriangleShape_vslot2), "lanec_effects", "Dyn_TriangleShape_vslot2", GAME_MEMBER(Dyn_TriangleShape_vslot2)},
+    {EXE_ROW(fn::dyn::triangleShapeVslot3), "lanec_effects", "Dyn_TriangleShape_vslot3", GAME_MEMBER(Dyn_TriangleShape_vslot3)},
+    {EXE_ROW(fn::effects::function_405FC0), "lanec_effects", "function_405FC0", GAME_MEMBER(function_405FC0)},
+    {EXE_ROW(fn::effects::function_406210), "lanec_effects", "function_406210", GAME_MEMBER(function_406210)},
+    {EXE_ROW(fn::effects::function_406240), "lanec_effects", "function_406240", GAME_MEMBER(function_406240)},
+    {EXE_ROW(fn::effects::function_406270), "lanec_effects", "function_406270", GAME_MEMBER(function_406270)},
+    {EXE_ROW(fn::effects::function_406290), "lanec_effects", "function_406290", GAME_MEMBER(function_406290)},
+    {EXE_ROW(fn::menu::fn_4708A0), "lanec_effects", "function_4708A0", GAME_STDCALL(function_4708A0)},
+    {EXE_ROW(fn::effects::STL_Tree_Buynode_TreeValue), "lanec_effects", "STL_Tree_Buynode_TreeValue", GAME_STDCALL(STL_Tree_Buynode_TreeValue)},
+    {EXE_ROW(fn::effects::STL_Tree_BuyNode), "lanec_effects", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
+    {EXE_ROW(fn::app::STL_UninitializedCopy20_008011C0), "lanec_effects", "STL_UninitializedCopy20", GAME_REGISTERS(STL_UninitializedCopy20)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_00801E20), "lanec_effects", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::effects::CloudPuff_SetSortKey), "lanec_effects", "CloudPuff_SetSortKey", GAME_MEMBER(CloudPuff_SetSortKey)},
+    {EXE_ROW(fn::effects::LightningStrandVector_Reserve), "lanec_effects", "LightningStrandVector_Reserve", GAME_MEMBER(LightningStrandVector_Reserve)},
 };
+extern "C" const x32::Fn k3a_004042C0 = GAME_STDCALL(Unknown_Dtor); extern "C" void k3_004042C0(x32::Cpu& c) { k3a_004042C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004708A0 = GAME_STDCALL(function_4708A0); extern "C" void k3_004708A0(x32::Cpu& c) { k3a_004708A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008011C0 = GAME_REGISTERS(STL_UninitializedCopy20); extern "C" void k3_008011C0(x32::Cpu& c) { k3a_008011C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00801E20 = GAME_MEMBER(STL_Vector_InsertN); extern "C" void k3_00801E20(x32::Cpu& c) { k3a_00801E20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

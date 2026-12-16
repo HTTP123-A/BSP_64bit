@@ -44,7 +44,7 @@ CloudKind* newKind(Run& run, Random& r, s32 count) {
     kind->lowest = {-60, r.number(-60, -1), -60}; kind->highest = {60, r.number(1, 60), 60};
     auto* factory = fresh<u32>(1);
     factory[0] = noteTable({{3, makePuff}});
-    global<u32>(calls::kPuffFactory) = addressOf(factory);
+    global<u32>(::game::exe::var::effects::puffFactory) = addressOf(factory);
     return kind;
 }
 std::map<u32, std::string> shown;                                         // the exe sets it twice, only the last one counts
@@ -85,12 +85,12 @@ void puffs() {
 struct CloudWorld {
     Cloud* cloud; CloudKind* kind; Sky* sky; SceneNode* camera; u32* part;
     CloudWorld(Run& run, Random& r) {
-        static const bool isSet = x32::set_fn(calls::kShowNode, [](Cpu& c) { shown[c.ecx] = about(floatArgument(c, 1)) + say("%d; ", argument(c, 2) & 0xFF); leaveStub(c, 2, 0); }, "show")
-            && x32::set_fn(calls::kGeometry, [](Cpu& c) { leaveStub(c, 1, x32::m32(c.ecx + 0x148)); }, "geometry") && x32::set_fn(calls::kPart, [](Cpu& c) { leaveStub(c, 1, x32::m32(c.ecx + 0x64)); }, "part")
-            && x32::set_fn(calls::kMapShadow, [](Cpu& c) { leaveStub(c, 0, 0x4D0); }, "map shadow") && x32::set_fn(calls::kShipShadow, [](Cpu& c) { leaveStub(c, 0, 0x5D0); }, "ship shadow")
+        static const bool isSet = x32::set_fn(::game::exe::fn::node::setVisibility, [](Cpu& c) { shown[c.ecx] = about(floatArgument(c, 1)) + say("%d; ", argument(c, 2) & 0xFF); leaveStub(c, 2, 0); }, "show")
+            && x32::set_fn(::game::exe::fn::effects::geometry, [](Cpu& c) { leaveStub(c, 1, x32::m32(c.ecx + 0x148)); }, "geometry") && x32::set_fn(::game::exe::fn::effects::part, [](Cpu& c) { leaveStub(c, 1, x32::m32(c.ecx + 0x64)); }, "part")
+            && x32::set_fn(::game::exe::fn::effects::mapShadow, [](Cpu& c) { leaveStub(c, 0, 0x4D0); }, "map shadow") && x32::set_fn(::game::exe::fn::effects::shipShadow, [](Cpu& c) { leaveStub(c, 0, 0x5D0); }, "ship shadow")
             && x32::set_fn(0xB17E10, [](Cpu& c) { notesOfCase += show(*nameArgument(c, 1)) + say("%X x%d %d: ", argument(c, 2), argument(c, 3), argument(c, 4)) + floats(x32::gp<void>(argument(c, 2)), static_cast<int>(argument(c, 3))); leaveStub(c, 4, 0); }, "material value")
-            && x32::set_fn(calls::kTextureOfMaterial, [](Cpu& c) { notesOfCase += say("texture %d %X; ", argument(c, 1), argument(c, 2)); leaveStub(c, 2, 0); }, "texture")
-            && x32::set_fn(calls::kIsInView, [](Cpu& c) { notesOfCase += say("view %X; ", argument(c, 1)); leaveStub(c, 1, x32::m32(c.ecx + 0x148)); }, "view");
+            && x32::set_fn(::game::exe::fn::material::setTextureSlot, [](Cpu& c) { notesOfCase += say("texture %d %X; ", argument(c, 1), argument(c, 2)); leaveStub(c, 2, 0); }, "texture")
+            && x32::set_fn(::game::exe::fn::effects::isInView, [](Cpu& c) { notesOfCase += say("view %X; ", argument(c, 1)); leaveStub(c, 1, x32::m32(c.ecx + 0x148)); }, "view");
         (void)isSet;
         shown.clear();
         ModelWorld w(run, r);

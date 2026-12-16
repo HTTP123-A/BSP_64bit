@@ -36,16 +36,16 @@ namespace ultra::dmgq {
 namespace {
 static_assert(sizeof(void*) == 4, "exe structs exist only in the 32-bit DLL");
 
-constexpr uintptr_t kDrainBegin = 0x926700, kDispatchSite = 0x926750, kDrainEnd = 0x9267BB, kHandle = 0x8777D0;
+constexpr uintptr_t kDrainBegin = ::game::exe::fn::other::BSP_DeferredEntityEventQueue_Drain, kDispatchSite = 0x926750, kDrainEnd = 0x9267BB, kHandle = ::game::exe::fn::unitInstance::applyHitRecord;
 const uint8_t kOrigDrainBegin[7] = {0x83, 0x3D, 0xC8, 0x99, 0xF8, 0x00, 0x00};
 const uint8_t kOrigDispatch[5] = {0xE8, 0x4B, 0xD2, 0xFF, 0xFF};
 const uint8_t kOrigDrainEnd[7] = {0xC6, 0x05, 0x84, 0x86, 0xE1, 0x00, 0x00};
 const uint8_t kOrigHandle[8] = {0x83, 0xEC, 0x14, 0x53, 0x8B, 0x5C, 0x24, 0x1C};
-constexpr uintptr_t kQueueHead = 0xF899C4, kQueueCount = 0xF899C8;
-constexpr uintptr_t kModsOn = 0xE0C978, kSettings = 0xF88C30, kOne = 0xD7A24C, kProduct = 0x8E6430;
+constexpr uintptr_t kQueueHead = ::game::exe::var::data::queueHead, kQueueCount = ::game::exe::var::data::data_F899C8;
+constexpr uintptr_t kModsOn = ::game::exe::var::modifiersOn, kSettings = ::game::exe::var::modifiers, kOne = ::game::exe::var::rdata::rdata_D7A24C, kProduct = ::game::exe::fn::sea::modifierProduct;
 constexpr size_t kMaxNodes = 4096, kMaxParts = 64, kMaxDepth = 8;
 
-uintptr_t g_fnDispatch = 0x9239A0;
+uintptr_t g_fnDispatch = ::game::exe::fn::other::BSP_Entity_DispatchQueuedHit;
 uintptr_t g_backDrainBegin = kDrainBegin + 7, g_backDispatch = kDispatchSite + 5, g_backDrainEnd = kDrainEnd + 7,
           g_backHandle = kHandle + 8;
 
@@ -358,7 +358,7 @@ bool ReplaceCheck(uintptr_t u, const Legacy32_HitRecord& r, const Legacy32_PartH
     o = {};
     if (!Rd(u, o.vt) || !o.vt || !Rd(o.vt + 0x5C, o.fnKind) || !o.fnKind || !Rd(o.vt + 0x1AC, o.fnAdd) || !o.fnAdd) return false;
     float arm;
-    if (!Rd(u + 0x368, arm) || !Rd(kModsOn, o.modsOn) || !Rd(0xD7A244, o.minf)) return false;
+    if (!Rd(u + 0x368, arm) || !Rd(kModsOn, o.modsOn) || !Rd(::game::exe::var::rdata::rdata_D7A244, o.minf)) return false;
     if (o.modsOn) {
         uint32_t st = 0;
         if (!Rd(kSettings, st) || !st || !Rd(st + 0xA0, o.setA0) || !Rd(st + 0x94, o.set94)) return false;

@@ -21,7 +21,7 @@ char function_991610(s32 ios, s32 letter) {
 }
 
 x32::Rep rows[] = {
-    {0x991610, "auto_scene", "function_991610", GAME_MEMBER(function_991610)},
+    {EXE_ROW(fn::scene::fn_991610), "auto_scene", "function_991610", GAME_MEMBER(function_991610)},
 };
 extern "C" const x32::Fn k3a_00991610 = GAME_MEMBER(function_991610); extern "C" void k3_00991610(x32::Cpu& c) { k3a_00991610(c); }   // K3 direct target
 const bool installed = install(rows);

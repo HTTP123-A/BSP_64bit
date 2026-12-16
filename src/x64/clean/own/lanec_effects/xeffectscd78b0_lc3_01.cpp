@@ -6,12 +6,12 @@ namespace game::xeffectscd78b0_lc3 {
 namespace {
 // CD78B0
 s32 ParticleParameterPool_StaticInitialize() {
-    exe::Pool128x16_Construct(0xF8D344u);
+    exe::Pool128x16_Construct(game::exe::var::effects::curvePool);
     return exe::function_BF6FF5(kFunction_ParticleParameterPool_StaticDestroy);
 }
 
 x32::Rep rows[] = {
-    {0xCD78B0, "lanec_effects", "ParticleParameterPool_StaticInitialize", GAME_STDCALL(ParticleParameterPool_StaticInitialize)},
+    {EXE_ROW(fn::effects::ParticleParameterPool_StaticInitialize), "lanec_effects", "ParticleParameterPool_StaticInitialize", GAME_STDCALL(ParticleParameterPool_StaticInitialize)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -316,18 +316,18 @@ FoliageSystem* FoliageSystem_LoadTypes(FoliageSystem* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAD8DD0, "auto_scene", "FoliageSystem_FindOrCreateBushGroup", GAME_MEMBER(FoliageSystem_FindOrCreateBushGroup)},
-    {0xAD9050, "auto_scene", "FoliageSystem_LoadBushes", GAME_MEMBER(FoliageSystem_LoadBushes)},
-    {0xAD91C0, "auto_scene", "FoliageSystem_LoadTrees", GAME_MEMBER(FoliageSystem_LoadTrees)},
-    {0xAD92C0, "auto_scene", "FoliageSystem_LoadLandscapeFoliage", GAME_MEMBER(FoliageSystem_LoadLandscapeFoliage)},
-    {0xAD9520, "auto_scene", "FoliageTypeRecordVector_DestroyElements", GAME_MEMBER(FoliageTypeRecordVector_DestroyElements)},
-    {0xAD9570, "auto_scene", "FoliageSystem_Destroy", GAME_MEMBER(FoliageSystem_Destroy)},
-    {0xAD97D0, "auto_scene", "FoliageTypeRecordVector_Destroy", GAME_MEMBER(FoliageTypeRecordVector_Destroy)},
-    {0xAD9880, "auto_scene", "FoliageTypeRecordVector_EraseAll", GAME_REGISTERS(FoliageTypeRecordVector_EraseAll)},
-    {0xAD9950, "auto_scene", "FoliageTypeRecordVector_EraseAll_Thunk", GAME_MEMBER(FoliageTypeRecordVector_EraseAll_Thunk)},
-    {0xAD9970, "auto_scene", "FoliageTypeRecordVector_Clear", GAME_MEMBER(FoliageTypeRecordVector_Clear)},
-    {0xAD9A40, "auto_scene", "FoliageTypeTable_Destroy", GAME_MEMBER(FoliageTypeTable_Destroy)},
-    {0xAD9AC0, "auto_scene", "FoliageSystem_LoadTypes", GAME_MEMBER(FoliageSystem_LoadTypes)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_FindOrCreateBushGroup), "auto_scene", "FoliageSystem_FindOrCreateBushGroup", GAME_MEMBER(FoliageSystem_FindOrCreateBushGroup)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_LoadBushes), "auto_scene", "FoliageSystem_LoadBushes", GAME_MEMBER(FoliageSystem_LoadBushes)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_LoadTrees), "auto_scene", "FoliageSystem_LoadTrees", GAME_MEMBER(FoliageSystem_LoadTrees)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_LoadLandscapeFoliage), "auto_scene", "FoliageSystem_LoadLandscapeFoliage", GAME_MEMBER(FoliageSystem_LoadLandscapeFoliage)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeRecordVector_DestroyElements), "auto_scene", "FoliageTypeRecordVector_DestroyElements", GAME_MEMBER(FoliageTypeRecordVector_DestroyElements)},
+    {EXE_ROW(fn::scene::FoliageSystem_Destroy), "auto_scene", "FoliageSystem_Destroy", GAME_MEMBER(FoliageSystem_Destroy)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeRecordVector_Destroy), "auto_scene", "FoliageTypeRecordVector_Destroy", GAME_MEMBER(FoliageTypeRecordVector_Destroy)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeRecordVector_EraseAll), "auto_scene", "FoliageTypeRecordVector_EraseAll", GAME_REGISTERS(FoliageTypeRecordVector_EraseAll)},
+    {EXE_ROW(fn::scene::FoliageTypeRecordVector_EraseAll_Thunk), "auto_scene", "FoliageTypeRecordVector_EraseAll_Thunk", GAME_MEMBER(FoliageTypeRecordVector_EraseAll_Thunk)},
+    {EXE_ROW(fn::scene::FoliageTypeRecordVector_Clear), "auto_scene", "FoliageTypeRecordVector_Clear", GAME_MEMBER(FoliageTypeRecordVector_Clear)},
+    {EXE_ROW(fn::scene::FoliageTypeTable_Destroy), "auto_scene", "FoliageTypeTable_Destroy", GAME_MEMBER(FoliageTypeTable_Destroy)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_LoadTypes), "auto_scene", "FoliageSystem_LoadTypes", GAME_MEMBER(FoliageSystem_LoadTypes)},
 };
 extern "C" const x32::Fn k3a_00AD9050 = GAME_MEMBER(FoliageSystem_LoadBushes); extern "C" void k3_00AD9050(x32::Cpu& c) { k3a_00AD9050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD91C0 = GAME_MEMBER(FoliageSystem_LoadTrees); extern "C" void k3_00AD91C0(x32::Cpu& c) { k3a_00AD91C0(c); }   // K3 direct target

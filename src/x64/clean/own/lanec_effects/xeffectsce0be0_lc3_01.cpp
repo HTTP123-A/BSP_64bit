@@ -6,11 +6,11 @@ namespace game::xeffectsce0be0_lc3 {
 namespace {
 // CE0BE0
 s32 ParticleParameterPool_StaticDestroy() {
-    return exe::Pool128x16_Destroy(0xF8D344u);
+    return exe::Pool128x16_Destroy(game::exe::var::effects::curvePool);
 }
 
 x32::Rep rows[] = {
-    {0xCE0BE0, "lanec_effects", "ParticleParameterPool_StaticDestroy", GAME_STDCALL(ParticleParameterPool_StaticDestroy)},
+    {EXE_ROW(fn::effects::BSP_ParticleParameterPool_StaticDestroy), "lanec_effects", "ParticleParameterPool_StaticDestroy", GAME_STDCALL(ParticleParameterPool_StaticDestroy)},
 };
 const bool installed = install(rows);
 }  // namespace

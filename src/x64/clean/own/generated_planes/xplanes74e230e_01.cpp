@@ -95,18 +95,18 @@ s32 PlaneInstance_IsKindOf(PlaneInstance* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x74E230, "auto_planes", "Plane_StateAdmitsAi", GAME_MEMBER(Plane_StateAdmitsAi)},
-    {0x74E260, "auto_planes", "PlaneUnitInstance_GetHeading", GAME_MEMBER(PlaneUnitInstance_GetHeading)},
-    {0x74E270, "auto_planes", "plane_copy_matrix_e00", GAME_MEMBER(plane_copy_matrix_e00)},
-    {0x74E290, "auto_planes", "plane_copy_matrix_e40", GAME_MEMBER(plane_copy_matrix_e40)},
-    {0x74E2D0, "auto_planes", "LargeReconPlaneUnitInstance_Construct", GAME_MEMBER(LargeReconPlaneUnitInstance_Construct)},
-    {0x74E370, "auto_planes", "function_74E370", GAME_MEMBER(function_74E370)},
-    {0x74E390, "auto_planes", "function_74E390", GAME_MEMBER(function_74E390)},
-    {0x74E3B0, "auto_planes", "function_74E3B0", GAME_MEMBER(function_74E3B0)},
-    {0x74E3C0, "auto_planes", "plane_observer_speed", GAME_MEMBER(plane_observer_speed)},
-    {0x74E3E0, "auto_planes", "function_74E3E0", GAME_MEMBER(function_74E3E0)},
-    {0x74E3F0, "auto_planes", "plane_observer_vector", GAME_MEMBER(plane_observer_vector)},
-    {0x74E400, "auto_planes", "PlaneInstance_IsKindOf", GAME_MEMBER(PlaneInstance_IsKindOf)},
+    {EXE_ROW(fn::planes::BSP_Plane_StateAdmitsAi), "auto_planes", "Plane_StateAdmitsAi", GAME_MEMBER(Plane_StateAdmitsAi)},
+    {EXE_ROW(fn::planes::PlaneUnitInstance_GetHeading), "auto_planes", "PlaneUnitInstance_GetHeading", GAME_MEMBER(PlaneUnitInstance_GetHeading)},
+    {EXE_ROW(fn::planes::plane_copy_matrix_e00), "auto_planes", "plane_copy_matrix_e00", GAME_MEMBER(plane_copy_matrix_e00)},
+    {EXE_ROW(fn::planes::plane_copy_matrix_e40), "auto_planes", "plane_copy_matrix_e40", GAME_MEMBER(plane_copy_matrix_e40)},
+    {EXE_ROW(fn::planes::BSP_LargeReconPlaneUnitInstance_Construct), "auto_planes", "LargeReconPlaneUnitInstance_Construct", GAME_MEMBER(LargeReconPlaneUnitInstance_Construct)},
+    {EXE_ROW(fn::planes::function_74E370), "auto_planes", "function_74E370", GAME_MEMBER(function_74E370)},
+    {EXE_ROW(fn::planes::function_74E390), "auto_planes", "function_74E390", GAME_MEMBER(function_74E390)},
+    {EXE_ROW(fn::planes::function_74E3B0), "auto_planes", "function_74E3B0", GAME_MEMBER(function_74E3B0)},
+    {EXE_ROW(fn::planes::plane_observer_speed), "auto_planes", "plane_observer_speed", GAME_MEMBER(plane_observer_speed)},
+    {EXE_ROW(fn::planes::function_74E3E0), "auto_planes", "function_74E3E0", GAME_MEMBER(function_74E3E0)},
+    {EXE_ROW(fn::planes::plane_observer_vector), "auto_planes", "plane_observer_vector", GAME_MEMBER(plane_observer_vector)},
+    {EXE_ROW(fn::planes::PlaneInstance_IsKindOf), "auto_planes", "PlaneInstance_IsKindOf", GAME_MEMBER(PlaneInstance_IsKindOf)},
 };
 extern "C" const x32::Fn k3a_0074E2D0 = GAME_MEMBER(LargeReconPlaneUnitInstance_Construct); extern "C" void k3_0074E2D0(x32::Cpu& c) { k3a_0074E2D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0074E230 = GAME_MEMBER(Plane_StateAdmitsAi); extern "C" void k3_0074E230(x32::Cpu& c) { k3a_0074E230(c); }   // K3 direct target

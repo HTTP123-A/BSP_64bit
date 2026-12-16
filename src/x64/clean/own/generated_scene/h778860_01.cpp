@@ -12,7 +12,7 @@ s32 Unit_DirectorPathObject0(Unit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x778860, "auto_scene", "Unit_DirectorPathObject0", GAME_MEMBER(Unit_DirectorPathObject0)},
+    {EXE_ROW(fn::unit::directorPathObject0), "auto_scene", "Unit_DirectorPathObject0", GAME_MEMBER(Unit_DirectorPathObject0)},
 };
 extern "C" const x32::Fn k3a_00778860 = GAME_MEMBER(Unit_DirectorPathObject0); extern "C" void k3_00778860(x32::Cpu& c) { k3a_00778860(c); }   // K3 direct target
 const bool installed = install(rows);

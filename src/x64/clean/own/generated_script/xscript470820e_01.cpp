@@ -39,7 +39,7 @@ void CloudClass_ReadLua(CloudClass* self, char* to) {
     if (self->cloudType) {
         exe::LuaObject_Destruct(advance(&string, 16), exe::NativeString_Assign(advance(&string, 8), exe::LuaObject_GetString(exe::LuaObject_GetByName(to, advance(&string, 16), kText_Mesh))));
         char* p = pointer<char>(at<s32>(&string, 12));
-        auto* p2 = p ? p : pointer<char>(0xE186A4);
+        auto* p2 = p ? p : pointer<char>(game::exe::var::data::data_E186A4);
         exe::NativeString_Assign(&string, p2);
         self->meshResource.address = addressOf(exe::Resource_LoadWithGameFactory(&string));
         string.destroy();
@@ -120,7 +120,7 @@ void NamedClassBase_ReadLua(NamedClassBase* self, char* to) {
     String& string = string_.part;
     exe::LuaObject_Destruct(advance(&string, 28), exe::NativeString_Assign(advance(&string, 20), exe::LuaObject_GetString(exe::LuaObject_GetByName(luaObject_0, advance(&string, 28), kText_Mesh))));
     char* p = pointer<char>(at<s32>(&string, 24));
-    if (!p) p = pointer<char>(0xE186ED);
+    if (!p) p = pointer<char>(game::exe::var::data::data_E186ED);
     exe::NativeString_Assign(&string, p);
     self->gameResource_10.address = addressOf(exe::Resource_LoadWithGameFactory(&string));
     string.destroy();
@@ -325,17 +325,17 @@ char* ShipPartClass_ReadLuaFields(ShipPartClass* self, char* to) {
 }
 
 x32::Rep rows[] = {
-    {0x470820, "auto_script", "AnimClass_ReadLua", GAME_MEMBER(AnimClass_ReadLua)},
-    {0x474200, "auto_script", "BuoyClass_ResetLuaTable", GAME_STDCALL(BuoyClass_ResetLuaTable)},
-    {0x475A30, "auto_script", "function_475A30", GAME_MEMBER(function_475A30)},
-    {0x476410, "auto_script", "CloudClass_ResetLuaTable", GAME_STDCALL(CloudClass_ResetLuaTable)},
-    {0x4774A0, "auto_script", "CloudClass_ReadLua", GAME_MEMBER(CloudClass_ReadLua)},
-    {0x487770, "auto_script", "SoldierFakeEffect_ConstructFromLua", GAME_MEMBER(SoldierFakeEffect_ConstructFromLua)},
-    {0x48F670, "auto_script", "NamedClassBase_ReadLua", GAME_MEMBER(NamedClassBase_ReadLua)},
-    {0x49D4C0, "auto_script", "TrafficRecord_ApplyFromLua", GAME_MEMBER(TrafficRecord_ApplyFromLua)},
-    {0x4A7120, "auto_script", "PlanePartClass_ClearLuaGlobal", GAME_STDCALL(PlanePartClass_ClearLuaGlobal)},
-    {0x4A7D30, "auto_script", "PlanePartClass_ReadLuaFields", GAME_MEMBER(PlanePartClass_ReadLuaFields)},
-    {0x4ACAB0, "auto_script", "ShipPartClass_ReadLuaFields", GAME_MEMBER(ShipPartClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::AnimClass_ReadLua), "auto_script", "AnimClass_ReadLua", GAME_MEMBER(AnimClass_ReadLua)},
+    {EXE_ROW(fn::script::BSP_BuoyClass_ResetLuaTable), "auto_script", "BuoyClass_ResetLuaTable", GAME_STDCALL(BuoyClass_ResetLuaTable)},
+    {EXE_ROW(fn::script::cloudOfCall), "auto_script", "function_475A30", GAME_MEMBER(function_475A30)},
+    {EXE_ROW(fn::script::BSP_CloudClass_ResetLuaTable), "auto_script", "CloudClass_ResetLuaTable", GAME_STDCALL(CloudClass_ResetLuaTable)},
+    {EXE_ROW(fn::script::CloudClass_ReadLua), "auto_script", "CloudClass_ReadLua", GAME_MEMBER(CloudClass_ReadLua)},
+    {EXE_ROW(fn::script::BSP_SoldierFakeEffect_ConstructFromLua), "auto_script", "SoldierFakeEffect_ConstructFromLua", GAME_MEMBER(SoldierFakeEffect_ConstructFromLua)},
+    {EXE_ROW(fn::script::NamedClassBase_ReadLua_0048F670), "auto_script", "NamedClassBase_ReadLua", GAME_MEMBER(NamedClassBase_ReadLua)},
+    {EXE_ROW(fn::script::BSP_TrafficRecord_ApplyFromLua), "auto_script", "TrafficRecord_ApplyFromLua", GAME_MEMBER(TrafficRecord_ApplyFromLua)},
+    {EXE_ROW(fn::planes::BSP_PlanePartClass_ClearLuaGlobal), "auto_script", "PlanePartClass_ClearLuaGlobal", GAME_STDCALL(PlanePartClass_ClearLuaGlobal)},
+    {EXE_ROW(fn::script::PlanePartClass_ReadLuaFields), "auto_script", "PlanePartClass_ReadLuaFields", GAME_MEMBER(PlanePartClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::ShipPartClass_ReadLuaFields), "auto_script", "ShipPartClass_ReadLuaFields", GAME_MEMBER(ShipPartClass_ReadLuaFields)},
 };
 extern "C" const x32::Fn k3a_00474200 = GAME_STDCALL(BuoyClass_ResetLuaTable); extern "C" void k3_00474200(x32::Cpu& c) { k3a_00474200(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00476410 = GAME_STDCALL(CloudClass_ResetLuaTable); extern "C" void k3_00476410(x32::Cpu& c) { k3a_00476410(c); }   // K3 direct target

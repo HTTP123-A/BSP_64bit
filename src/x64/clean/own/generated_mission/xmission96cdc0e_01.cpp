@@ -33,7 +33,7 @@ Object_4* function_96FBF0(Out_of_range_std* self, Object_4* object, s32 arg2, Ob
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_5* child_43{};
     Object_5* child_8{};
@@ -217,7 +217,7 @@ void function_9700C0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -337,18 +337,18 @@ void function_97A190(String* self) {
 }
 
 x32::Rep rows[] = {
-    {0x96CDC0, "auto_mission", "function_96CDC0", GAME_MEMBER(function_96CDC0)},
-    {0x96F230, "auto_mission", "Warning_DefaultLifetime", GAME_STDCALL(Warning_DefaultLifetime)},
-    {0x96FBF0, "auto_mission", "function_96FBF0", GAME_MEMBER(function_96FBF0)},
-    {0x9700C0, "auto_mission", "function_9700C0", GAME_STDCALL(function_9700C0)},
-    {0x970EA0, "auto_mission", "function_970EA0", GAME_MEMBER(function_970EA0)},
-    {0x972AB0, "auto_mission", "CommandEventSubscription_Load", GAME_MEMBER(CommandEventSubscription_Load)},
-    {0x9730C0, "auto_mission", "function_9730C0", GAME_MEMBER(function_9730C0)},
-    {0x975C40, "auto_mission", "function_975C40", GAME_MEMBER(function_975C40)},
-    {0x975E30, "auto_mission", "function_975E30", GAME_MEMBER(function_975E30)},
-    {0x979F90, "auto_mission", "function_979F90", GAME_MEMBER(function_979F90)},
-    {0x97A0B0, "auto_mission", "function_97A0B0", GAME_MEMBER(function_97A0B0)},
-    {0x97A190, "auto_mission", "function_97A190", GAME_MEMBER(function_97A190)},
+    {EXE_ROW(fn::mission::function_96CDC0), "auto_mission", "function_96CDC0", GAME_MEMBER(function_96CDC0)},
+    {EXE_ROW(fn::mission::Warning_DefaultLifetime), "auto_mission", "Warning_DefaultLifetime", GAME_STDCALL(Warning_DefaultLifetime)},
+    {EXE_ROW(fn::mission::function_96FBF0), "auto_mission", "function_96FBF0", GAME_MEMBER(function_96FBF0)},
+    {EXE_ROW(fn::mission::function_9700C0), "auto_mission", "function_9700C0", GAME_STDCALL(function_9700C0)},
+    {EXE_ROW(fn::mission::fn_970EA0), "auto_mission", "function_970EA0", GAME_MEMBER(function_970EA0)},
+    {EXE_ROW(fn::mission::CommandEventSubscription_Load), "auto_mission", "CommandEventSubscription_Load", GAME_MEMBER(CommandEventSubscription_Load)},
+    {EXE_ROW(fn::mission::function_9730C0), "auto_mission", "function_9730C0", GAME_MEMBER(function_9730C0)},
+    {EXE_ROW(fn::mission::quietUntil), "auto_mission", "function_975C40", GAME_MEMBER(function_975C40)},
+    {EXE_ROW(fn::mission::function_975E30), "auto_mission", "function_975E30", GAME_MEMBER(function_975E30)},
+    {EXE_ROW(fn::mission::fn_979F90), "auto_mission", "function_979F90", GAME_MEMBER(function_979F90)},
+    {EXE_ROW(fn::mission::function_97A0B0), "auto_mission", "function_97A0B0", GAME_MEMBER(function_97A0B0)},
+    {EXE_ROW(fn::mission::fn_97A190), "auto_mission", "function_97A190", GAME_MEMBER(function_97A190)},
 };
 extern "C" const x32::Fn k3a_00970EA0 = GAME_MEMBER(function_970EA0); extern "C" void k3_00970EA0(x32::Cpu& c) { k3a_00970EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00975C40 = GAME_MEMBER(function_975C40); extern "C" void k3_00975C40(x32::Cpu& c) { k3a_00975C40(c); }   // K3 direct target

@@ -33,11 +33,11 @@ void MMultiPlayer_ServerAddPlayer(MMultiPlayer* self, Object_4* peer) {
         void* global_F88A38 = g_F88A38.get();
         const s32 value = u8(value_6A9);
         string.characters.address = game2->field_69C.address;
-        if (!global_F88A38) global_F88A38 = pointer<void>(0xF1B03C);
+        if (!global_F88A38) global_F88A38 = pointer<void>(game::exe::var::data::data_F1B03C);
         auto* object2 = &game2->field_6A0;
         if (game2->field_6A0.field_0 == 0) object2 = &game2->field_68C;
         auto* child_4 = object2->field_4.get();
-        if (!child_4) child_4 = pointer<Object_15>(0xF1B03C);
+        if (!child_4) child_4 = pointer<Object_15>(game::exe::var::data::data_F1B03C);
         const s32 result = callVirtual<s32>(peer, 1);
         claimParticipantRecord = exe::Game_ClaimParticipantRecord(g_E188A8, 0, peer, child_4, global_F88A38, string.length, string.characters, value, value_6A8, result);
         claimParticipantRecord->field_90 = exe::SessionFilter_ReadRankSetting(&g_E188A8->profile);
@@ -45,7 +45,7 @@ void MMultiPlayer_ServerAddPlayer(MMultiPlayer* self, Object_4* peer) {
     }
     else {
         auto* child_8 = peer->field_8.get();
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         exe::Session_PostSystemChatLine(8, 7, self, exe::NativeString_Assign(&string2, child_8), &string);
         string2.destroy();
         string.destroy();
@@ -282,9 +282,9 @@ void MMultiPlayer_ServerAddPlayer(MMultiPlayer* self, Object_4* peer) {
     exe::SessionMessage_ConstructBase(&sessionMessage.field_98, 23);
     sessionMessage.field_9C = 1;
     sessionMessage.field_98.field_0 = kTable_SessionMessage23;
-    std::memcpy(&sessionMessage.field_B0, pointer<void>(0xE1955Cu), 56u);
+    std::memcpy(&sessionMessage.field_B0, pointer<void>(game::exe::var::data::data_E1955C), 56u);
     exe::Session_SendMessageToNonlocalPeer(self, peer, &sessionMessage.field_98);
-    exe::Session_SendMessageToNonlocalPeer(self, peer, exe::SessionMessage18_BuildSubScene(&sessionMessage, 0xE195C4u, g_E188A8->mission->field_1098));
+    exe::Session_SendMessageToNonlocalPeer(self, peer, exe::SessionMessage18_BuildSubScene(&sessionMessage, game::exe::var::data::data_E195C4, g_E188A8->mission->field_1098));
     sessionMessage.vtable = kTable_SessionMessage24;
     sessionMessage.name.destroy();
     auto* sessionTransport_1882 = self->sessionTransport_188.get();
@@ -438,7 +438,7 @@ void MMultiPlayer_ServerAddPlayer(MMultiPlayer* self, Object_4* peer) {
 }
 
 x32::Rep rows[] = {
-    {0x7752D0, "auto_network", "MMultiPlayer_ServerAddPlayer", GAME_MEMBER(MMultiPlayer_ServerAddPlayer)},
+    {EXE_ROW(fn::network::BSP_MMultiPlayer_ServerAddPlayer), "auto_network", "MMultiPlayer_ServerAddPlayer", GAME_MEMBER(MMultiPlayer_ServerAddPlayer)},
 };
 const bool installed = install(rows);
 }  // namespace

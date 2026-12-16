@@ -8,58 +8,58 @@
 namespace weapon { namespace w5g {
 
 enum : u32 {
-    G5_DEVENT_SAVE_ARCHIVE = 0x43FEA0,       // thiscall(dev, w), ret 4
-    G5_OBSERVER_LINK_DESTROY = 0x4B7EF0,     // thiscall(link)
-    G5_SHOT_DECISION_DESTRUCT = 0x729600,    // thiscall(sd)
-    G5_NATIVE_VEC14_RESIZE = 0x72B6D0,       // thiscall(vec, n), ret 4
-    G5_UNIT_TICKABLE_DESTRUCT = 0x87A410,    // thiscall(ent)
-    G5_DEVENT_SET_LUA_CLASS = 0x440E10,      // thiscall(dev)
-    G5_LUA_READER_HAS_KEY = 0xBD5EB0,        // thiscall(rdr, key{2}), ret 8 -> al
-    G5_GUNSHOT_CMD_READ_CREATE = 0x731AE0,   // thiscall(rdr) -> eax (fn 143, goi ban exe)
-    G5_LUA_GET_STRING = 0xB662B0,            // thiscall(obj) -> eax (char*)
-    G5_LUA_REF_GET_BOOL_OR_DEFAULT = 0xB662F0,  // thiscall(ref, bool), ret 4 -> al
-    G5_LUA_REF_GET_INT_OR_DEFAULT = 0xB66380,   // thiscall(ref, int), ret 4 -> eax
-    G5_LUA_GET_INTEGER = 0xB66290,           // thiscall(obj) -> eax
-    G5_LUA_IS_NUMBER = 0xB66050,             // thiscall(obj) -> al
-    G5_LUA_GET_BY_INDEX = 0xB67720,          // thiscall(obj, out, idx), ret 8 -> eax
-    G5_LUA_IS_INTEGER = 0xB66A60,            // thiscall(obj) -> al
-    G5_LUA_IS_STRING = 0xB660A0,             // thiscall(obj) -> al
-    G5_LUA_CONSTRUCT = 0xB65F50,             // thiscall(obj)
-    G5_LUA_IS_NIL = 0xB65FB0,                // thiscall(obj) -> al
-    G5_LUA_ITER_FIRST = 0xB67080,            // thiscall(tbl, key*, val*), ret 8
-    G5_LUA_ITER_NEXT = 0xB67190,             // thiscall(tbl, key*, val*), ret 8
-    G5_LUA_IS_UNBOUND = 0xB66420,            // thiscall(tbl, key*), ret 4 -> al
-    G5_EFFECT_HANDLE_ACQUIRE = 0x870CD0,     // fastcall(ecx = out, edx = id), [esp] = 1, ret 4 -> eax = &handle
-    G5_GUNCLASS_READ_EXPL_EFX = 0x440AC0,    // thiscall(cls, lua), ret 4
-    G5_GUNCLASS_READ_BULLET = 0x7313E0,      // thiscall(rec, lua), ret 4 (fn 235, goi qua exe)
-    G5_RESOURCE_LOAD_FACTORY = 0x7188A0,     // thiscall(str) -> eax
-    G5_NATIVE_STRING_ASSIGN = 0x41E870,      // thiscall(str, cstr), ret 4
-    G5_CRT_STRICMP = 0xBF7FBF,               // __stricmp (viet lai C++)
-    G5_CRT_FTOL2 = 0xBF7420,                 // _ftol2 (viet lai C++)
-    G5_CRT_SSE2_FLAG = 0x109EEA4,            // _ftol2: != 0 -> cvttsd2si, 0 -> x87 (int64 cat, lay 32 bit thap)
-    G5_DAMAGEABLE_BIND_POINTS = 0x879AD0,    // thiscall(cls)
-    G5_STRING_ASSIGN_COUNTED = 0x408720,     // thiscall(std::string, cstr, n), ret 8
-    G5_RES_LOOKUP_POINT_GROUP = 0x718870,    // thiscall(res, std::string*, idx), ret 8 -> eax
-    G5_VEC12_PUSH_BACK = 0x4215D0,           // thiscall(vec, p), ret 4
-    G5_GUNCLASS_COPY_MUZZLES = 0x732560,     // cdecl(it* out, cont, first, cont, last, 0, dst)
-    G5_DEVENT_INIT_HEALTH = 0x43F7B0,        // thiscall(dev)
-    G5_SHOT_DECISION_INSTALL_LOF = 0x729560, // thiscall(sd)
-    G5_GUNCLASS_MUZZLE_COUNT = 0x72AB80,     // thiscall(cls) -> eax
-    G5_GUN_CREATE_AI_BOTS = 0x72C6A0,        // thiscall(gun)
-    G5_PTRVEC_RESIZE_FILL = 0x72E370,        // thiscall(vec, n, val), ret 8
-    G5_GUN_PLATFORM_MOUNT_FRAME = 0x72DD20,  // thiscall(gun, out), ret 4 -> eax (fn 140, goi ban exe)
-    G5_NODE_SET_PARENT = 0xB6E680,           // thiscall(node, parent), ret 4
-    G5_MODEL_FIND_NOTE_NODE = 0x71AD50,      // thiscall(model, name), ret 4 -> eax
-    G5_VEC12_RESIZE = 0x4D1510,              // thiscall(vec, n, V3 theo gia tri), ret 10h
-    G5_VEC20_RESIZE = 0x72E430,              // thiscall(vec, n, 5 dword theo gia tri), ret 18h
-    G5_NODE_ALLOC_RAW = 0xB6ED70,            // fastcall(ecx = size) -> eax
-    G5_CRT_MEMCPY = 0xBF7680,                // _memcpy (viet lai C++)
-    G5_NODE_CONSTRUCT = 0xB6F5A0,            // thiscall(node, NativeString*), ret 4 -> eax
-    G5_NODE_COLLECT_MATCHING = 0xB6F9A0,     // thiscall(node, vector* out, NativeString*), ret 8
-    G5_GUN_APPLY_DESC_NODE_FLAG = 0x729700,  // thiscall(gun)
-    G5_MODEL_DIFFUSE_BY_EFFECT = 0xB85200,   // fastcall(ecx = node, edx = NativeString*, color*), ret 4
-    G5_GLOBAL_GAME = 0xE188A8,
-    G5_LUA_READER_VT = 0xCE44FC,             // vtable LuaReader luc huy
+    G5_DEVENT_SAVE_ARCHIVE = ::game::exe::fn::files::BSP_DeviceEntity_SaveArchive,       // thiscall(dev, w), ret 4
+    G5_OBSERVER_LINK_DESTROY = ::game::exe::fn::mission::endLink,     // thiscall(link)
+    G5_SHOT_DECISION_DESTRUCT = ::game::exe::fn::weapons::BSP_GunShotDecision_Destruct,    // thiscall(sd)
+    G5_NATIVE_VEC14_RESIZE = ::game::exe::fn::gun::resizeModes,       // thiscall(vec, n), ret 4
+    G5_UNIT_TICKABLE_DESTRUCT = ::game::exe::fn::other::BSP_UnitTickableEntity_Destruct,    // thiscall(ent)
+    G5_DEVENT_SET_LUA_CLASS = ::game::exe::fn::script::BSP_DeviceEntity_SetLuaClass,      // thiscall(dev)
+    G5_LUA_READER_HAS_KEY = ::game::exe::fn::script::BSP_LuaReader_HasKey,        // thiscall(rdr, key{2}), ret 8 -> al
+    G5_GUNSHOT_CMD_READ_CREATE = ::game::exe::fn::weapons::BSP_GunShotCommand_ReadAndCreate,   // thiscall(rdr) -> eax (fn 143, goi ban exe)
+    G5_LUA_GET_STRING = ::game::exe::fn::lua::text,            // thiscall(obj) -> eax (char*)
+    G5_LUA_REF_GET_BOOL_OR_DEFAULT = ::game::exe::fn::script::BSP_LuaReference_GetBooleanOrDefault,  // thiscall(ref, bool), ret 4 -> al
+    G5_LUA_REF_GET_INT_OR_DEFAULT = ::game::exe::fn::luaReference::getIntegerOrDefault,   // thiscall(ref, int), ret 4 -> eax
+    G5_LUA_GET_INTEGER = ::game::exe::fn::scriptArgs::toInteger,           // thiscall(obj) -> eax
+    G5_LUA_IS_NUMBER = ::game::exe::fn::script::BSP_LuaObject_IsNumber,             // thiscall(obj) -> al
+    G5_LUA_GET_BY_INDEX = ::game::exe::fn::lua::byIndex,          // thiscall(obj, out, idx), ret 8 -> eax
+    G5_LUA_IS_INTEGER = ::game::exe::fn::mission::isWhole,            // thiscall(obj) -> al
+    G5_LUA_IS_STRING = ::game::exe::fn::script::BSP_LuaObject_IsString,             // thiscall(obj) -> al
+    G5_LUA_CONSTRUCT = ::game::exe::fn::luaObject::construct,             // thiscall(obj)
+    G5_LUA_IS_NIL = ::game::exe::fn::planes::luaIsNil,                // thiscall(obj) -> al
+    G5_LUA_ITER_FIRST = ::game::exe::fn::mission::firstPair,            // thiscall(tbl, key*, val*), ret 8
+    G5_LUA_ITER_NEXT = ::game::exe::fn::mission::nextPair,             // thiscall(tbl, key*, val*), ret 8
+    G5_LUA_IS_UNBOUND = ::game::exe::fn::mission::pairsOver,            // thiscall(tbl, key*), ret 4 -> al
+    G5_EFFECT_HANDLE_ACQUIRE = ::game::exe::fn::units::effectByName,     // fastcall(ecx = out, edx = id), [esp] = 1, ret 4 -> eax = &handle
+    G5_GUNCLASS_READ_EXPL_EFX = ::game::exe::fn::weapons::BSP_GunClass_ReadLuaExplosionEfx,    // thiscall(cls, lua), ret 4
+    G5_GUNCLASS_READ_BULLET = ::game::exe::fn::weapons::BSP_GunClass_ReadBulletLuaFields,      // thiscall(rec, lua), ret 4 (fn 235, goi qua exe)
+    G5_RESOURCE_LOAD_FACTORY = ::game::exe::fn::effect::load,     // thiscall(str) -> eax
+    G5_NATIVE_STRING_ASSIGN = ::game::exe::fn::other::BSP_NativeString_Assign,      // thiscall(str, cstr), ret 4
+    G5_CRT_STRICMP = ::game::exe::fn::other::stricmp,               // __stricmp (viet lai C++)
+    G5_CRT_FTOL2 = ::game::exe::fn::other::LIBCRT_unmatched_00bf7420,                 // _ftol2 (viet lai C++)
+    G5_CRT_SSE2_FLAG = ::game::exe::var::data::data_109EEA4,            // _ftol2: != 0 -> cvttsd2si, 0 -> x87 (int64 cat, lay 32 bit thap)
+    G5_DAMAGEABLE_BIND_POINTS = ::game::exe::fn::models::BSP_DamageableClass_BindModelPoints_00879ad0,    // thiscall(cls)
+    G5_STRING_ASSIGN_COUNTED = ::game::exe::fn::other::BSP_CharacterString_AssignCounted,     // thiscall(std::string, cstr, n), ret 8
+    G5_RES_LOOKUP_POINT_GROUP = ::game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup,    // thiscall(res, std::string*, idx), ret 8 -> eax
+    G5_VEC12_PUSH_BACK = ::game::exe::fn::effect::appendMuzzle,           // thiscall(vec, p), ret 4
+    G5_GUNCLASS_COPY_MUZZLES = ::game::exe::fn::weapons::BSP_GunClass_CopyMuzzleOffsets,     // cdecl(it* out, cont, first, cont, last, 0, dst)
+    G5_DEVENT_INIT_HEALTH = ::game::exe::fn::device::setUp,        // thiscall(dev)
+    G5_SHOT_DECISION_INSTALL_LOF = ::game::exe::fn::weapons::BSP_GunShotDecision_InstallLineOfFirePredicate, // thiscall(sd)
+    G5_GUNCLASS_MUZZLE_COUNT = ::game::exe::fn::weapons::BSP_GunClass_MuzzleCount,     // thiscall(cls) -> eax
+    G5_GUN_CREATE_AI_BOTS = ::game::exe::fn::gun::createBots,        // thiscall(gun)
+    G5_PTRVEC_RESIZE_FILL = ::game::exe::fn::other::fn_72E370,        // thiscall(vec, n, val), ret 8
+    G5_GUN_PLATFORM_MOUNT_FRAME = ::game::exe::fn::gun::mountFrame,  // thiscall(gun, out), ret 4 -> eax (fn 140, goi ban exe)
+    G5_NODE_SET_PARENT = ::game::exe::fn::node::putBelow,           // thiscall(node, parent), ret 4
+    G5_MODEL_FIND_NOTE_NODE = ::game::exe::fn::node::find,      // thiscall(model, name), ret 4 -> eax
+    G5_VEC12_RESIZE = ::game::exe::fn::other::STL_CheckedVector12_Resize_004D1510,              // thiscall(vec, n, V3 theo gia tri), ret 10h
+    G5_VEC20_RESIZE = ::game::exe::fn::weapons::fn_72E430,              // thiscall(vec, n, 5 dword theo gia tri), ret 18h
+    G5_NODE_ALLOC_RAW = ::game::exe::fn::node::memory,            // fastcall(ecx = size) -> eax
+    G5_CRT_MEMCPY = ::game::exe::fn::other::memcpy,                // _memcpy (viet lai C++)
+    G5_NODE_CONSTRUCT = ::game::exe::fn::node::construct,            // thiscall(node, NativeString*), ret 4 -> eax
+    G5_NODE_COLLECT_MATCHING = ::game::exe::fn::other::BSP_Node_CollectDescendantsMatching,     // thiscall(node, vector* out, NativeString*), ret 8
+    G5_GUN_APPLY_DESC_NODE_FLAG = ::game::exe::fn::gun::applyNodeFlags,  // thiscall(gun)
+    G5_MODEL_DIFFUSE_BY_EFFECT = ::game::exe::fn::models::BSP_Model_GetDiffuseColorByEffect_Provisional,   // fastcall(ecx = node, edx = NativeString*, color*), ret 4
+    G5_GLOBAL_GAME = ::game::exe::var::theGame,
+    G5_LUA_READER_VT = ::game::exe::vtable::LuaReader,             // vtable LuaReader luc huy
 };
 
 // ------------------------------------------------------------------ la nho dung chung
@@ -134,21 +134,21 @@ template <class E> inline void refptr_dec(E& e, u32 p) {
 // dword co 3 byte rac -> C++ day byte (harness che & 0xFF).
 template <class E> inline void gun_debug_dump_72adc0(E& e, u32 g, u32 w) {
     call_v(e, G5_DEVENT_SAVE_ARCHIVE, g, {w});
-    call_v(e, vfn(e, w, 4), w, {0u, 0xCFDF78u});     // "_gun"
-    call_v(e, vfn(e, w, 4), w, {0u, 0xCFDF68u});     // "fireModeAmmo"
+    call_v(e, vfn(e, w, 4), w, {0u, ::game::exe::var::text::gun_CFDF78});     // "_gun"
+    call_v(e, vfn(e, w, 4), w, {0u, ::game::exe::var::text::fireModeAmmo});     // "fireModeAmmo"
     for (i32 i = 0; i < (i32)e.r32(g + 0x3AC); ++i) {
         const u32 wv = e.r16(e.r32(g + 0x3A8) + (u32)i * 0x14 + 4);
         call_v(e, vfn(e, w, 0xC), w, {1u, (u32)i, 1u, wv});
     }
     call_v(e, vfn(e, w, 8), w, {});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDF5Cu, 1u, e.r32(g + 0x3FC)});   // "fireMode"
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCE44D0u, 3u, (u32)e.r8(g + 0x3B8)});   // "destroyed"
-    call_v(e, vfn(e, w, 4), w, {0u, 0xCFDF4Cu});     // "barrelRecoilVec"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::fireMode, 1u, e.r32(g + 0x3FC)});   // "fireMode"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::destroyed, 3u, (u32)e.r8(g + 0x3B8)});   // "destroyed"
+    call_v(e, vfn(e, w, 4), w, {0u, ::game::exe::var::text::barrelRecoilVec});     // "barrelRecoilVec"
     for (u32 i = 0;; ++i) {
         const u32 b = e.r32(g + 0x3D4);
         if (b == 0 || !(i < (u32)vec_count(b, e.r32(g + 0x3D8), 0x14))) break;
         call_v(e, vfn(e, w, 4), w, {1u, i});
-        static const u32 keys[3] = {0xCFD71Cu, 0xCE6748u, 0xCFDF48u};   // "dist", "speed", (0xCFDF48)
+        static constexpr u32 keys[3] = {::game::exe::var::text::dist, ::game::exe::var::text::speed, ::game::exe::var::text::DT};   // "dist", "speed", (0xCFDF48)
         for (u32 k = 0; k < 3; ++k) {
             const u32 bb = e.r32(g + 0x3D4);
             if (bb == 0 || !(i < (u32)vec_count(bb, e.r32(g + 0x3D8), 0x14))) call_v(e, X_CRT_INVALID_PARAM, 0, {});
@@ -158,25 +158,25 @@ template <class E> inline void gun_debug_dump_72adc0(E& e, u32 g, u32 w) {
         call_v(e, vfn(e, w, 8), w, {});
     }
     call_v(e, vfn(e, w, 8), w, {});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDF40u, 2u, e.r32(g + 0x400)});   // "throwA"
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDF38u, 2u, e.r32(g + 0x404)});   // "throwB"
-    call_v(e, vfn(e, w, 4), w, {0u, 0xCFDF2Cu});     // "loadTime"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::throwA, 2u, e.r32(g + 0x400)});   // "throwA"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::throwB, 2u, e.r32(g + 0x404)});   // "throwB"
+    call_v(e, vfn(e, w, 4), w, {0u, ::game::exe::var::text::loadTime});     // "loadTime"
     for (i32 i = 0; i < (i32)e.r32(g + 0x448); ++i)
         call_v(e, vfn(e, w, 0xC), w, {1u, (u32)i, 2u, e.r32(e.r32(g + 0x414) + (u32)i * 4)});
     call_v(e, vfn(e, w, 8), w, {});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDF1Cu, 2u, e.r32(g + 0x450)});   // "barrelDelayTime"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::barrelDelayTime, 2u, e.r32(g + 0x450)});   // "barrelDelayTime"
     const u32 gp = e.r32(g + 0x41C);
     if (gp != 0) {
-        call_v(e, vfn(e, w, 4), w, {0u, 0xCFDF10u});  // "genParam"
+        call_v(e, vfn(e, w, 4), w, {0u, ::game::exe::var::text::genParam});  // "genParam"
         call_v(e, vfn(e, gp, 8), gp, {w});
         call_v(e, vfn(e, w, 8), w, {});
     }
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDF00u, 1u, e.r32(g + 0x43C)});   // "delayGroupSize"
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDEF0u, 1u, e.r32(g + 0x440)});   // "delayGroupIndex"
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDEE0u, 1u, e.r32(g + 0x444)});   // "delayGroupCnt"
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDED4u, 3u, (u32)e.r8(g + 0x454)});   // "contFiring"
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDEC4u, 1u, e.r32(g + 0x44C)});   // "nextFireBarrel"
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFDEB8u, 1u, e.r32(g + 0x448)});   // "barrelNum"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::delayGroupSize, 1u, e.r32(g + 0x43C)});   // "delayGroupSize"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::delayGroupIndex, 1u, e.r32(g + 0x440)});   // "delayGroupIndex"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::delayGroupCnt, 1u, e.r32(g + 0x444)});   // "delayGroupCnt"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::contFiring, 3u, (u32)e.r8(g + 0x454)});   // "contFiring"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::nextFireBarrel, 1u, e.r32(g + 0x44C)});   // "nextFireBarrel"
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::barrelNum, 1u, e.r32(g + 0x448)});   // "barrelNum"
     call_v(e, vfn(e, w, 8), w, {});
 }
 
@@ -192,12 +192,12 @@ template <class E> inline u32 gun_destruct_back_ptr(E& e, u32 v) {
     return p;
 }
 template <class E> inline void gun_destruct_72d950(E& e, u32 g) {
-    e.w32(g, 0xCFE0A8);
-    e.w32(g + 0x10, 0xCFE08C);
-    e.w32(g + 0x24, 0xCFE084);
-    e.w32(g + 0x170, 0xCFE080);
-    e.w32(g + 0x1E4, 0xCFE078);
-    e.w32(g + 0x310, 0xCFE060);
+    e.w32(g, ::game::exe::vtable::Gun);
+    e.w32(g + 0x10, ::game::exe::vtable::Gun_at10);
+    e.w32(g + 0x24, ::game::exe::vtable::Gun_at24);
+    e.w32(g + 0x170, ::game::exe::vtable::Gun_at170);
+    e.w32(g + 0x1E4, ::game::exe::vtable::Gun_at1E4);
+    e.w32(g + 0x310, ::game::exe::vtable::Gun_at310);
     const u32 fx = e.r32(g + 0x47C);
     if (fx != 0) {
         call_v(e, X_POINTFX_STOP_CHILDREN, fx, {});
@@ -262,23 +262,23 @@ template <class E> inline void gun_load_saved_state_72f060(E& e, u32 g) {
         const u32 rdr = e.local(0x20);
         const u32 lv = e.local(16);
         lua_reader_open(e, g, rdr);
-        call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, 0xCFDF78u});   // "_gun"
-        call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, 0xCFDF68u});   // "fireModeAmmo"
+        call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, ::game::exe::var::text::gun_CFDF78});   // "_gun"
+        call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, ::game::exe::var::text::fireModeAmmo});   // "fireModeAmmo"
         for (i32 i = 0; i < (i32)e.r32(g + 0x3AC); ++i) {
             const u32 rec = e.r32(g + 0x3A8) + (u32)i * 0x14;
             call_v(e, vfn(e, rdr, 0x10), rdr, {1u, (u32)i, 1u, lv});
             e.w16(rec + 4, e.r16(lv));
         }
         call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
-        call_v(e, vfn(e, rdr, 0x10), rdr, {0u, 0xCFDF5Cu, 1u, lv});  // "fireMode"
+        call_v(e, vfn(e, rdr, 0x10), rdr, {0u, ::game::exe::var::text::fireMode, 1u, lv});  // "fireMode"
         call_v(e, X_GUN_SELECT_FIRE_MODE, g, {e.r32(lv), 1u});
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCE44D0u, 3u, g + 0x3B8});   // "destroyed"
-        call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, 0xCFDF4Cu});   // "barrelRecoilVec"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::destroyed, 3u, g + 0x3B8});   // "destroyed"
+        call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, ::game::exe::var::text::barrelRecoilVec});   // "barrelRecoilVec"
         for (u32 i = 0;; ++i) {
             const u32 b = e.r32(g + 0x3D4);
             if (b == 0 || !(i < (u32)vec_count(b, e.r32(g + 0x3D8), 0x14))) break;
             call_v(e, X_LUA_READER_ENTER_KEY, rdr, {1u, i});
-            static const u32 keys[3] = {0xCFD71Cu, 0xCE6748u, 0xCFDF48u};   // "dist", "speed", (0xCFDF48)
+            static constexpr u32 keys[3] = {::game::exe::var::text::dist, ::game::exe::var::text::speed, ::game::exe::var::text::DT};   // "dist", "speed", (0xCFDF48)
             for (u32 k = 0; k < 3; ++k) {
                 const u32 bb = e.r32(g + 0x3D4);
                 if (bb == 0 || !(i < (u32)vec_count(bb, e.r32(g + 0x3D8), 0x14)))
@@ -288,17 +288,17 @@ template <class E> inline void gun_load_saved_state_72f060(E& e, u32 g) {
             call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
         }
         call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDF40u, 2u, g + 0x400});   // "throwA"
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDF38u, 2u, g + 0x404});   // "throwB"
-        call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, 0xCFDF2Cu});   // "loadTime"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::throwA, 2u, g + 0x400});   // "throwA"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::throwB, 2u, g + 0x404});   // "throwB"
+        call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, ::game::exe::var::text::loadTime});   // "loadTime"
         for (i32 i = 0; i < (i32)e.r32(g + 0x448); ++i) {
             call_v(e, X_LUA_READER_READ_FIELD, rdr, {1u, (u32)i, 2u, e.r32(g + 0x414) + (u32)i * 4});
             e.wf(e.r32(g + 0x414) + (u32)i * 4, 0.0f);
         }
         call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDF1Cu, 2u, g + 0x450});   // "barrelDelayTime"
-        if ((call_i(e, G5_LUA_READER_HAS_KEY, rdr, {0u, 0xCFDF10u}) & 0xFF) != 0) {   // "genParam"
-            call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, 0xCFDF10u});
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::barrelDelayTime, 2u, g + 0x450});   // "barrelDelayTime"
+        if ((call_i(e, G5_LUA_READER_HAS_KEY, rdr, {0u, ::game::exe::var::text::genParam}) & 0xFF) != 0) {   // "genParam"
+            call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, ::game::exe::var::text::genParam});
             const u32 c = call_i(e, G5_GUNSHOT_CMD_READ_CREATE, rdr, {});
             call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
             if (c != 0) {
@@ -310,12 +310,12 @@ template <class E> inline void gun_load_saved_state_72f060(E& e, u32 g) {
                 e.w32(g + 0x41C, c);
             }
         }
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDF00u, 1u, g + 0x43C});   // "delayGroupSize"
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDEF0u, 1u, g + 0x440});   // "delayGroupIndex"
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDEE0u, 1u, g + 0x444});   // "delayGroupCnt"
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDED4u, 3u, g + 0x454});   // "contFiring"
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDEC4u, 1u, g + 0x44C});   // "nextFireBarrel"
-        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFDEB8u, 1u, g + 0x448});   // "barrelNum"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::delayGroupSize, 1u, g + 0x43C});   // "delayGroupSize"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::delayGroupIndex, 1u, g + 0x440});   // "delayGroupIndex"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::delayGroupCnt, 1u, g + 0x444});   // "delayGroupCnt"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::contFiring, 3u, g + 0x454});   // "contFiring"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::nextFireBarrel, 1u, g + 0x44C});   // "nextFireBarrel"
+        call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::barrelNum, 1u, g + 0x448});   // "barrelNum"
         call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
         // ~LuaReader (inline): vtable, huy cac LuaObject 14h byte [8]..[0Ch], free.
         e.w32(rdr, G5_LUA_READER_VT);
@@ -336,7 +336,7 @@ template <class E> inline void gun_load_saved_state_72f060(E& e, u32 g) {
 // dt = 1/(bc[5Ch]*30); v = speed*normalize(p1-p0). p0.y > p1.y: mo phong roi tung buoc dt (g 9.81) toi khi y <= p1.y,
 // noi suy phan le; t = (buoc - phan le)/30. Bu dich chuyen theo ent->vt[34h] hai lan, huong ban = normalize(dich - p0').
 // proj = bc->vt[20h](0, [unit+54h], &p0', &dir, a5, 0, 0); != 0 -> van toc, BindOwner, ID, vt[34h](1,0).
-enum : u32 { G5_PROJ_BIND_OWNER = 0x6E6BB0 };
+enum : u32 { G5_PROJ_BIND_OWNER = ::game::exe::fn::shot::setOwner };
 template <class R, class E>
 inline void gun_compute_aim_t(E& e, u32 unit, u32 dcls, u32 ent, u32 pa, u32 pb, float spd, u32 a5) {
     const u32 dc = call_fc(e, X_DEVICE_CLASS_RESOLVE_ACTIVATE, dcls, dcls & 0xFFFFFF00u, {});
@@ -445,33 +445,33 @@ template <class E, class Fn> inline void lua_with_named(E& e, u32 lua, u32 name,
 template <class R, class E> inline void gunclass_read_bullet_t(E& e, u32 rec, u32 lua) {
     const u32 mk = e.local_mark();
     const u32 l20 = e.local(0x20), l34 = e.local(0x20), l48 = e.local(0x20), a1 = e.local(16);
-    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l20, 0xCFE7DCu});   // "Wind"
+    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l20, ::game::exe::var::text::Wind});   // "Wind"
     float wind;
     if ((call_i(e, G5_LUA_IS_NIL, l20, {}) & 0xFF) != 0) wind = 0.100000001f;
     else wind = call_f(e, X_LUA_OBJECT_GET_NUMBER, l20, {});
     {
         e.wf(rec + 8, wind);
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, 0xCFE7D4u});   // "Throw"
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, ::game::exe::var::text::Throw});   // "Throw"
         e.wf(rec + 4, call_f(e, X_LUA_OBJECT_GET_NUMBER, r, {}));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l34, {});
     }
     {
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, 0xCFE7CCu});   // "Ammo"
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, ::game::exe::var::text::Ammo});   // "Ammo"
         e.w32(rec + 0x20, call_i(e, G5_LUA_GET_INTEGER, r, {}));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l34, {});
     }
     {
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, 0xCFE7C0u});   // "TracerRatio"
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, ::game::exe::var::text::TracerRatio});   // "TracerRatio"
         e.w32(rec + 0x24, call_i(e, G5_LUA_GET_INTEGER, r, {}));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l34, {});
     }
     {
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, 0xCFE7C0u});
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, ::game::exe::var::text::TracerRatio});
         const double v = call_d(e, X_LUA_OBJECT_GET_NUMBER, r, {});
         e.w32(rec + 0x24, crt_ftol2_bf7420(e, v));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l34, {});
     }
-    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l48, 0xCFE7B4u});   // "ReloadTime"
+    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l48, ::game::exe::var::text::ReloadTime});   // "ReloadTime"
     if ((call_i(e, G5_LUA_IS_NUMBER, l48, {}) & 0xFF) != 0) {
         const float v = call_f(e, X_LUA_OBJECT_GET_NUMBER, l48, {});
         e.wf(rec + 0x2C, v);
@@ -485,14 +485,14 @@ template <class R, class E> inline void gunclass_read_bullet_t(E& e, u32 rec, u3
         call_v(e, X_LUA_OBJECT_DESTRUCT, l34, {});
     }
     {
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, 0xCFE7A4u});   // "BarrelDelayTime"
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, ::game::exe::var::text::BarrelDelayTime});   // "BarrelDelayTime"
         e.wf(rec + 0x30, call_f(e, X_LUA_OBJECT_GET_NUMBER, r, {}));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l34, {});
     }
     // 4 effect: (o, ten, kiem tra: true = IsInteger, false = !IsNil)
     struct Fx { u32 off, name; bool is_int; };
-    static const Fx fxs[4] = {{0xC, 0xCFE79Cu, true}, {0x10, 0xCFE790u, true},
-                              {0x14, 0xCFE784u, false}, {0x18, 0xCFE774u, false}};
+    static constexpr Fx fxs[4] = {{0xC, ::game::exe::var::text::FireEfx, true}, {0x10, ::game::exe::var::text::ContFireEfx, true},
+                              {0x14, ::game::exe::var::text::FireRumble, false}, {0x18, ::game::exe::var::text::ContFireRumble, false}};
     for (const Fx& f : fxs) {
         const u32 old = e.r32(rec + f.off);
         if (old != 0) {
@@ -512,12 +512,12 @@ template <class R, class E> inline void gunclass_read_bullet_t(E& e, u32 rec, u3
         call_v(e, X_LUA_OBJECT_DESTRUCT, l34, {});
     }
     {
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, 0xCFE760u});   // "PlayerCameraShake"
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, ::game::exe::var::text::PlayerCameraShake});   // "PlayerCameraShake"
         e.wf(rec + 0x1C, call_f(e, X_LUA_REF_GET_FLOAT_OR_DEFAULT, r, {bitsf(0.0f)}));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l34, {});
     }
     {
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, 0xCFA720u});   // "Bullet"
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, ::game::exe::var::text::Bullet});   // "Bullet"
         const u32 id = call_i(e, G5_LUA_GET_INTEGER, r, {});
         const u32 hp = call_fc(e, X_BULLETCLASS_GET_OR_CREATE, a1, id, {});
         refptr_assign(e, rec + 0x34, e.r32(hp));
@@ -549,7 +549,7 @@ template <class R, class E> inline void gunclass_read_lua_t(E& e, u32 cls, u32 l
     const u32 s80 = e.local(16), s78 = e.local(16);
     const u32 l20 = e.local(0x20), l48 = e.local(0x20), l34 = e.local(0x20), l70 = e.local(0x20), l5c = e.local(0x20);
     {
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l20, 0xCFE954u});   // "Function"
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l20, ::game::exe::var::text::Function_CFE954});   // "Function"
         const u32 cs = call_i(e, G5_LUA_GET_STRING, r, {});
         call_v(e, G5_NATIVE_STRING_ASSIGN, s80, {cs});
         call_v(e, X_LUA_OBJECT_DESTRUCT, l20, {});
@@ -558,8 +558,8 @@ template <class R, class E> inline void gunclass_read_lua_t(E& e, u32 cls, u32 l
     if (data != 0 && stricmp_eq(e, data, "PLANEGUN")) {   // 0xCFE948, __stricmp
         e.w32(cls + 0x80, 0);
     } else {
-        static const u32 names[11] = {0xCFA11C, 0xCFA10C, 0xCFA0FC, 0xCFA0EC, 0xCFA090, 0xCFE934,
-                                      0xCFA0D4, 0xCFA0C8, 0xCFE920, 0xCFE910, 0xCFE904};
+        static constexpr u32 names[11] = {::game::exe::var::text::AAMACHINEGUN, ::game::exe::var::text::LIGHTARTILLERY, ::game::exe::var::text::MEDIUMARTILLERY, ::game::exe::var::text::HEAVYARTILLERY, ::game::exe::var::text::FLAK, ::game::exe::var::text::LIGHTARTILLERYFLAK,
+                                      ::game::exe::var::text::TORPEDO, ::game::exe::var::text::DEPTHCHARGE, ::game::exe::var::text::DEPTHCHARGELAUNCHER, ::game::exe::var::text::BOMBPLATFORM, ::game::exe::var::text::CATAPULT};
         for (u32 i = 0; i < 11; ++i)
             if ((call_i(e, X_NATIVE_STRING_EQ_CI, s80, {names[i]}) & 0xFF) != 0) {
                 e.w32(cls + 0x80, i + 1);
@@ -576,18 +576,18 @@ template <class R, class E> inline void gunclass_read_lua_t(E& e, u32 cls, u32 l
         e.wf(cls + off, call_f(e, X_LUA_REF_GET_FLOAT_OR_DEFAULT, r, {bitsf(0.0f)}));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l48, {});
     };
-    rd_bool(0xCFE8F0, 0, 0x85);      // "ReflectionEnable"
-    rd_bool(0xCFE8DC, 1, 0x84);      // "ShadowCastEnable"
-    rd_float(0xCFE8CC, 0x88);        // "HorzRotSpeed"
-    rd_float(0xCFE8BC, 0x8C);        // "VertRotSpeed"
-    rd_float(0xCFE8AC, 0x90);        // "SlowRotLimit"
+    rd_bool(::game::exe::var::text::ReflectionEnable, 0, 0x85);      // "ReflectionEnable"
+    rd_bool(::game::exe::var::text::ShadowCastEnable, 1, 0x84);      // "ShadowCastEnable"
+    rd_float(::game::exe::var::text::HorzRotSpeed, 0x88);        // "HorzRotSpeed"
+    rd_float(::game::exe::var::text::VertRotSpeed, 0x8C);        // "VertRotSpeed"
+    rd_float(::game::exe::var::text::SlowRotLimit, 0x90);        // "SlowRotLimit"
     {
-        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l48, 0xCFE898u});   // "OneTimeBulletAmount"
+        const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l48, ::game::exe::var::text::OneTimeBulletAmount});   // "OneTimeBulletAmount"
         e.w32(cls + 0xCC, call_i(e, G5_LUA_REF_GET_INT_OR_DEFAULT, r, {1u}));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l48, {});
     }
-    rd_float(0xCFE880, 0xD0);        // "MultiBulletConeAngle"
-    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, 0xCFE86Cu});   // "LoadedBulletMesh"
+    rd_float(::game::exe::var::text::MultiBulletConeAngle, 0xD0);        // "MultiBulletConeAngle"
+    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l34, ::game::exe::var::text::LoadedBulletMesh});   // "LoadedBulletMesh"
     if ((call_i(e, G5_LUA_IS_STRING, l34, {}) & 0xFF) != 0) {
         const u32 cs = call_i(e, G5_LUA_GET_STRING, l34, {});
         call_v(e, G5_NATIVE_STRING_ASSIGN, s78, {cs});
@@ -596,9 +596,9 @@ template <class R, class E> inline void gunclass_read_lua_t(E& e, u32 cls, u32 l
     } else {
         e.w32(cls + 0xC8, 0);
     }
-    rd_bool(0xCFE860, 0, 0x94);      // "AimFeedback"
-    rd_bool(0xCFE854, 0, 0x95);      // "AddsSpeed"
-    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l70, 0xCFA720u});   // "Bullet"
+    rd_bool(::game::exe::var::text::AimFeedback, 0, 0x94);      // "AimFeedback"
+    rd_bool(::game::exe::var::text::AddsSpeed, 0, 0x95);      // "AddsSpeed"
+    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l70, ::game::exe::var::text::Bullet});   // "Bullet"
     call_v(e, G5_LUA_CONSTRUCT, l5c, {});
     call_v(e, G5_LUA_CONSTRUCT, l48, {});
     if ((call_i(e, G5_LUA_IS_NIL, l70, {}) & 0xFF) == 0) {
@@ -613,9 +613,9 @@ template <class R, class E> inline void gunclass_read_lua_t(E& e, u32 cls, u32 l
     call_v(e, X_LUA_OBJECT_DESTRUCT, l48, {});
     call_v(e, X_LUA_OBJECT_DESTRUCT, l5c, {});
     call_v(e, X_LUA_OBJECT_DESTRUCT, l70, {});
-    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l70, 0xCFE844u});   // "BarrelRecoil"
+    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l70, ::game::exe::var::text::BarrelRecoil});   // "BarrelRecoil"
     if ((call_i(e, G5_LUA_IS_NIL, l70, {}) & 0xFF) == 0) {
-        static const u32 bn[4] = {0xCFE834, 0xCFE824, 0xCFE81C, 0xCFE80C};   // BackSpeedStart/Fact, DistMax, FrontSpeedStart
+        static constexpr u32 bn[4] = {::game::exe::var::text::BackSpeedStart, ::game::exe::var::text::BackSpeedFact, ::game::exe::var::text::DistMax, ::game::exe::var::text::FrontSpeedStart};   // BackSpeedStart/Fact, DistMax, FrontSpeedStart
         for (u32 i = 0; i < 4; ++i) {
             const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, l70, {l48, bn[i]});
             e.wf(cls + 0xA8 + 4 * i, call_f(e, X_LUA_OBJECT_GET_NUMBER, r, {}));
@@ -625,16 +625,16 @@ template <class R, class E> inline void gunclass_read_lua_t(E& e, u32 cls, u32 l
         e.wf(cls + 0xB0, 0.0f);
     }
     call_v(e, X_LUA_OBJECT_DESTRUCT, l70, {});
-    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l48, 0xCFE800u});   // "OverHeat"
+    call_v(e, X_LUA_OBJECT_GET_BY_NAME, lua, {l48, ::game::exe::var::text::OverHeat});   // "OverHeat"
     if ((call_i(e, G5_LUA_IS_NIL, l48, {}) & 0xFF) != 0) {
         e.wf(cls + 0xD4, 0.0f);
         e.wf(cls + 0xD8, 0.0f);
     } else {
-        const u32 r1 = call_i(e, X_LUA_OBJECT_GET_BY_NAME, l48, {l5c, 0xCFE7F4u});   // "HeatUpTime"
+        const u32 r1 = call_i(e, X_LUA_OBJECT_GET_BY_NAME, l48, {l5c, ::game::exe::var::text::HeatUpTime});   // "HeatUpTime"
         const R h = (R)call_d(e, X_LUA_OBJECT_GET_NUMBER, r1, {});
         e.wf(cls + 0xD4, (float)((R)1 / h));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l5c, {});
-        const u32 r2 = call_i(e, X_LUA_OBJECT_GET_BY_NAME, l48, {l5c, 0xCFE7E4u});   // "CoolDownTime"
+        const u32 r2 = call_i(e, X_LUA_OBJECT_GET_BY_NAME, l48, {l5c, ::game::exe::var::text::CoolDownTime});   // "CoolDownTime"
         const R c = (R)call_d(e, X_LUA_OBJECT_GET_NUMBER, r2, {});
         e.wf(cls + 0xD8, (float)((R)1 / c));
         call_v(e, X_LUA_OBJECT_DESTRUCT, l5c, {});
@@ -658,7 +658,7 @@ template <class E> inline u32 muzzle_lookup(E& e, u32 cls, u32 idx) {
     e.w32(s + 0x18, 0xF);
     e.w32(s + 0x14, 0);
     e.w8(s + 4, 0);
-    call_v(e, G5_STRING_ASSIGN_COUNTED, s, {0xCE6798u, 4u});   // "fire"
+    call_v(e, G5_STRING_ASSIGN_COUNTED, s, {::game::exe::var::text::fire, 4u});   // "fire"
     const u32 r = call_i(e, G5_RES_LOOKUP_POINT_GROUP, e.r32(cls + 0x50), {s, idx});
     if (e.r32(s + 0x18) >= 0x10) call_v(e, X_CRT_FREE, 0, {e.r32(s + 4)});
     e.local_release(mk);
@@ -770,10 +770,10 @@ template <class E> inline void gun_setup_from_descriptor_72e6d0(E& e, u32 g) {
             gun_attach_node_to_mount(e, g, l90);
             e.w32(g + 0x3C4, 0);
             e.w32(g + 0x3C8, 0);
-            const u32 nb = call_i(e, G5_MODEL_FIND_NOTE_NODE, visual_field160_476b90(e, g), {0xCFACD8u});   // "base"
+            const u32 nb = call_i(e, G5_MODEL_FIND_NOTE_NODE, visual_field160_476b90(e, g), {::game::exe::var::text::base});   // "base"
             e.w32(g + 0x3C4, nb);
             if (nb != 0) {
-                const u32 nr = call_i(e, G5_MODEL_FIND_NOTE_NODE, visual_field160_476b90(e, g), {0xCF70C4u});   // "barrel"
+                const u32 nr = call_i(e, G5_MODEL_FIND_NOTE_NODE, visual_field160_476b90(e, g), {::game::exe::var::text::barrel});   // "barrel"
                 e.w32(g + 0x3C8, nr);
                 const float rc = e.rf(e.r32(g + 0x3F4) + 0xB0);
                 if (nr != 0 && !(rc == 0.0f)) {

@@ -19,8 +19,8 @@ s32 RenderBatchPool_AllocateSlot(RenderBatchPool* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB19E40, "lanec_scene", "ResourceCache_CopyRequestedName", GAME_STDCALL(ResourceCache_CopyRequestedName)},
-    {0xB1BFC0, "lanec_scene", "RenderBatchPool_AllocateSlot", GAME_MEMBER(RenderBatchPool_AllocateSlot)},
+    {EXE_ROW(fn::scene::ResourceCache_CopyRequestedName), "lanec_scene", "ResourceCache_CopyRequestedName", GAME_STDCALL(ResourceCache_CopyRequestedName)},
+    {EXE_ROW(fn::scene::RenderBatchPool_AllocateSlot), "lanec_scene", "RenderBatchPool_AllocateSlot", GAME_MEMBER(RenderBatchPool_AllocateSlot)},
 };
 const bool installed = install(rows);
 }  // namespace

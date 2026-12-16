@@ -12,10 +12,10 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
     at<s32>(&string3, 12) = addressOf(self);
     exe::Landscape_ReleaseTerrain(self);
     self->field_3E1 = 0;
-    advance(&string3, 16)->construct(pointer<char>(0xCE7894u));
+    advance(&string3, 16)->construct(pointer<char>(game::exe::var::rdata::rdata_CE7894));
     char* p = pointer<char>(at<s32>(&string3, 20));
     const s32 reverseFindHeader = exe::NativeString_ReverseFindHeader(string, advance(&string3, 16), 0x7fffffff);
-    string3.construct(pointer<char>(0xCE7898u));
+    string3.construct(pointer<char>(game::exe::var::rdata::rdata_CE7898));
     auto* characters = string3.characters.get();
     s32 reverseFindHeader2 = exe::NativeString_ReverseFindHeader(string, &string3, 0x7fffffff);
     if (reverseFindHeader2 <= reverseFindHeader) reverseFindHeader2 = reverseFindHeader;
@@ -95,7 +95,7 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
         advance(&string3, 328)->destroy();
         string3.destroy();
         s32 value = at<s32>(&string3, 220);
-        if (value == 0) value = 0xf878e8;
+        if (value == 0) value = game::exe::var::data::data_F878E8;
         exe::NativeString_Assign(&string3, value);
         landscape->field_41C.address = addressOf(exe::Resource_LoadWithGameFactory(&string3));
         string3.destroy();
@@ -407,7 +407,7 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0x882AC0, "auto_scene", "Landscape_LoadTerrain", GAME_MEMBER(Landscape_LoadTerrain)},
+    {EXE_ROW(fn::ocean::BSP_Landscape_LoadTerrain), "auto_scene", "Landscape_LoadTerrain", GAME_MEMBER(Landscape_LoadTerrain)},
 };
 const bool installed = install(rows);
 }  // namespace

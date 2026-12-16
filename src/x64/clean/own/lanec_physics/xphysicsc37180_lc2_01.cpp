@@ -34,7 +34,7 @@ Object_2* DynRadixEntries_AppendObject(Object_1* object, Object_2* object2) {
 void enter_C37180(Cpu& c) { enterPrivate(c, 1, [&] { return DynRadixEntries_AppendObject(incoming<Object_1*>(c.esi), incomingArgument<Object_2*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xC37180, "lanec_physics", "DynRadixEntries_AppendObject", enter_C37180},
+    {s32(game::exe::fn::other::BSP_DynRadixEntries_AppendObject_00C37180), "lanec_physics", "DynRadixEntries_AppendObject", enter_C37180},
 };
 const bool installed = install(rows);
 }  // namespace

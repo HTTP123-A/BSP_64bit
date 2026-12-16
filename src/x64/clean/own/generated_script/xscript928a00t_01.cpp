@@ -17,7 +17,7 @@ void enter_928A00(Cpu& c) {
     u32 &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
     u32 &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCA7078u;
+    word8 = game::exe::fn::eh::BSP_MissionEntity_CreateLuaSelfTable;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -26,11 +26,11 @@ void enter_928A00(Cpu& c) {
     word64 = esi;
     word68 = edi;
     edi = ecx;
-    enter(c, entry - 0x68, 0x927050u, 0x928A23u);  // MissionEntity_ApplySpawnDescriptor
+    enter(c, entry - 0x68, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x23);  // MissionEntity_ApplySpawnDescriptor
     eax = memory<u16>(edi + 0x174);
     word6C = eax;
     ecx = entry - 0x50;
-    enter(c, entry - 0x6C, 0x4260B0u, 0x928A34u);  // NativeString_FromInt
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_NativeString_FromInt, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x34);  // NativeString_FromInt
     ebp = eax;
     esi = edi + 0x178;
     { const u32 left = esi, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -41,7 +41,7 @@ void enter_928A00(Cpu& c) {
     word6C = ebx;
     word70 = eax;
     ecx = esi;
-    enter(c, entry - 0x70, 0x41DD40u, 0x928A59u);  // NativeString_Resize
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x59);  // NativeString_Resize
     if (memory<u32>(ebp) == 0) goto at928A72;
     eax = memory<u32>(esi);
     ecx = memory<u32>(ebp + 4);
@@ -49,7 +49,7 @@ void enter_928A00(Cpu& c) {
     word6C = eax;
     word70 = ecx;
     word74 = edx;
-    enter(c, entry - 0x74, 0xBF7680u, 0x928A6Fu);  // _memcpy
+    enter(c, entry - 0x74, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x6F);  // _memcpy
 at928A72:
     ecx = word4C;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -60,14 +60,14 @@ at928A72:
     eax += 1;
     word70 = eax;
     word74 = ecx;
-    enter(c, entry - 0x74, 0x419CC0u, 0x928A91u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x74, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x91);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1510u, 0x928A98u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x98);  // SizedStoragePool_ReturnBlock
 at928A98:
     eax = entry - 0x48;
     word6C = eax;
     ecx = edi;
-    enter(c, entry - 0x6C, 0x927B40u, 0x928AA4u);  // MissionEntity_LuaSelfObject
+    enter(c, entry - 0x6C, game::exe::fn::scriptArgs::thisTableOf, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0xA4);  // MissionEntity_LuaSelfObject
     eax = memory<u32>(edi + 0xC0);
     ebp = 0;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -76,75 +76,75 @@ at928A98:
     if (memory<u32>(eax + 4) == 3) goto at928BEE;
 at928ABE:
     ecx = entry - 0x48;
-    enter(c, entry - 0x68, 0xB65FB0u, 0x928AC7u);  // LuaObject_IsNil
+    enter(c, entry - 0x68, game::exe::fn::planes::luaIsNil, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0xC7);  // LuaObject_IsNil
     if (u8(eax) != 0) goto at928B1F;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = entry - 0x20;
     ecx += 0x1A0Cu;
     word6C = edx;
-    enter(c, entry - 0x6C, 0xB67980u, 0x928AE1u);  // LuaStateOwner_GetGlobals
-    word6C = 0xCE7494u;  // "thisTable"
+    enter(c, entry - 0x6C, game::exe::fn::lua::globals, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0xE1);  // LuaStateOwner_GetGlobals
+    word6C = game::exe::var::text::thisTable;  // "thisTable"
     ecx = entry - 0x34;
     word70 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x70, 0xB67800u, 0x928AF7u);  // LuaObject_GetByName
+    enter(c, entry - 0x70, game::exe::fn::lua::byName, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0xF7);  // LuaObject_GetByName
     word6C = esi;
     ecx = eax;
     part<u8>(word4, 0) = u8(3);
-    enter(c, entry - 0x6C, 0xB67350u, 0x928B04u);  // LuaObject_SetNil
+    enter(c, entry - 0x6C, game::exe::fn::mission::setNilAtName, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x104);  // LuaObject_SetNil
     ecx = entry - 0x34;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x68, 0xB67700u, 0x928B12u);  // LuaObject_Destruct
+    enter(c, entry - 0x68, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x112);  // LuaObject_Destruct
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x68, 0xB67700u, 0x928B1Fu);  // LuaObject_Destruct
+    enter(c, entry - 0x68, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x11F);  // LuaObject_Destruct
 at928B1F:
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = entry - 0x34;
     ecx += 0x1A0Cu;
     word6C = edx;
-    enter(c, entry - 0x6C, 0xB67980u, 0x928B35u);  // LuaStateOwner_GetGlobals
-    word6C = 0xCE7494u;  // "thisTable"
+    enter(c, entry - 0x6C, game::exe::fn::lua::globals, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x135);  // LuaStateOwner_GetGlobals
+    word6C = game::exe::var::text::thisTable;  // "thisTable"
     ecx = entry - 0x20;
     word70 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x70, 0xB67800u, 0x928B4Bu);  // LuaObject_GetByName
+    enter(c, entry - 0x70, game::exe::fn::lua::byName, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x14B);  // LuaObject_GetByName
     word6C = esi;
     ecx = eax;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x6C, 0xB67580u, 0x928B58u);  // LuaObject_SetNewTable
+    enter(c, entry - 0x6C, game::exe::fn::mission::setTableAtName, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x158);  // LuaObject_SetNewTable
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x68, 0xB67700u, 0x928B66u);  // LuaObject_Destruct
+    enter(c, entry - 0x68, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x166);  // LuaObject_Destruct
     ecx = entry - 0x34;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x68, 0xB67700u, 0x928B73u);  // LuaObject_Destruct
+    enter(c, entry - 0x68, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x173);  // LuaObject_Destruct
     edx = entry - 0x20;
     word6C = edx;
     ecx = edi;
-    enter(c, entry - 0x6C, 0x927B40u, 0x928B7Fu);  // MissionEntity_LuaSelfObject
+    enter(c, entry - 0x6C, game::exe::fn::scriptArgs::thisTableOf, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x17F);  // MissionEntity_LuaSelfObject
     word6C = eax;
     ecx = entry - 0x48;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x6C, 0xB67690u, 0x928B8Eu);  // LuaObject_Assign
+    enter(c, entry - 0x6C, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x18E);  // LuaObject_Assign
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x68, 0xB67700u, 0x928B9Bu);  // LuaObject_Destruct
+    enter(c, entry - 0x68, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x19B);  // LuaObject_Destruct
     word6C = esi;
-    word70 = 0xCE59B4u;
+    word70 = game::exe::var::text::ID;
     ecx = entry - 0x48;
-    enter(c, entry - 0x70, 0xB67630u, 0x928BAAu);  // LuaObject_SetString
-    word6C = 0xCF829Cu;  // "Dead"
+    enter(c, entry - 0x70, game::exe::fn::luaObject::setString, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x1AA);  // LuaObject_SetString
+    word6C = game::exe::var::text::Dead;  // "Dead"
     ecx = entry - 0x58;
-    enter(c, entry - 0x6C, 0x41E870u, 0x928BB8u);  // NativeString_Assign
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x1B8);  // NativeString_Assign
     word6C = ebp;
     eax = entry - 0x58;
     word70 = eax;
     ecx = entry - 0x48;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x70, 0xB673A0u, 0x928BCCu);  // LuaObject_SetBoolean
+    enter(c, entry - 0x70, game::exe::fn::lua::setBool, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x1CC);  // LuaObject_SetBoolean
     eax = word54;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(u8(ebx));
@@ -154,31 +154,31 @@ at928B1F:
     ecx += 1;
     word70 = ecx;
     word74 = eax;
-    enter(c, entry - 0x74, 0x419CC0u, 0x928BE7u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x74, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x1E7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1510u, 0x928BEEu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x1EE);  // SizedStoragePool_ReturnBlock
 at928BEE:
     word6C = ebx;
     word70 = 3;
     ecx = entry - 0x58;
     word58 = ebp;
     word54 = ebp;
-    enter(c, entry - 0x70, 0x41DD40u, 0x928C02u);  // NativeString_Resize
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x202);  // NativeString_Resize
     eax = word54;
     if (eax == ebp) goto at928C20;
     ecx = word58;
     ecx += 1;
     word6C = ecx;
-    word70 = 0xCFAD08u;  // "Ptr"
+    word70 = game::exe::var::text::Ptr;  // "Ptr"
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF7680u, 0x928C1Du);  // _memcpy
+    enter(c, entry - 0x74, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x21D);  // _memcpy
 at928C20:
     word6C = edi;
     edx = entry - 0x58;
     word70 = edx;
     ecx = entry - 0x48;
     part<u8>(word4, 0) = u8(8);
-    enter(c, entry - 0x70, 0xB67530u, 0x928C34u);  // LuaObject_SetLightUserdata
+    enter(c, entry - 0x70, game::exe::fn::mission::setUserdataAtName, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x234);  // LuaObject_SetLightUserdata
     ecx = word54;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(u8(ebx));
@@ -188,13 +188,13 @@ at928C20:
     eax += 1;
     word70 = eax;
     word74 = ecx;
-    enter(c, entry - 0x74, 0x419CC0u, 0x928C4Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x74, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x24F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1510u, 0x928C56u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x256);  // SizedStoragePool_ReturnBlock
 at928C56:
     ecx = entry - 0x48;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x68, 0xB67700u, 0x928C67u);  // LuaObject_Destruct
+    enter(c, entry - 0x68, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable + 0x267);  // LuaObject_Destruct
     ecx = wordC;
     edi = word68;
     esi = word64;
@@ -222,12 +222,12 @@ void enter_98D470(Cpu& c) {
     push(c, 0);
     push(c, 0);
     push(c, 0);
-    push(c, 0xD1CEF0u);
+    push(c, game::exe::var::text::SOFTWARE_Eidos_BSM_HWD);
     push(c, 0x80000002u);
     esi = edx;
     edi = ecx;
     setLow(ebx, 0);
-    enter(c, esp, memory<u32>(0xCE2018u), 0x98D49Eu);
+    enter(c, esp, memory<u32>(game::exe::var::import::advapi32_RegCreateKeyExA), game::exe::fn::other::BSP_HardwareRegistry_WriteValue + 0x2E);
     if (eax != 0) goto at98D4CB;
     ecx = memory<u32>(esp + 0x18);
     edx = memory<u32>(esp + 0x14);
@@ -238,13 +238,13 @@ void enter_98D470(Cpu& c) {
     eax = memory<u32>(esp + 0x1C);
     push(c, edi);
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2014u), 0x98D4BAu);
+    enter(c, esp, memory<u32>(game::exe::var::import::advapi32_RegSetValueExA), game::exe::fn::other::BSP_HardwareRegistry_WriteValue + 0x4A);
     if (eax != 0) goto at98D4C0;
     setLow(ebx, 1);
 at98D4C0:
     ecx = memory<u32>(esp + 0xC);
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2008u), 0x98D4CBu);
+    enter(c, esp, memory<u32>(game::exe::var::mission::closeKey), game::exe::fn::other::BSP_HardwareRegistry_WriteValue + 0x5B);
 at98D4CB:
     edi = pop(c);
     esi = pop(c);
@@ -255,8 +255,8 @@ at98D4CB:
 }
 
 x32::Rep rows[] = {
-    {0x928A00, "auto_script", "MissionEntity_CreateLuaSelfTable", enter_928A00},
-    {0x98D470, "auto_script", "HardwareRegistry_WriteValue", enter_98D470},
+    {s32(game::exe::fn::script::BSP_MissionEntity_CreateLuaSelfTable), "auto_script", "MissionEntity_CreateLuaSelfTable", enter_928A00},
+    {s32(game::exe::fn::other::BSP_HardwareRegistry_WriteValue), "auto_script", "HardwareRegistry_WriteValue", enter_98D470},
 };
 const bool installed = install(rows);
 }  // namespace

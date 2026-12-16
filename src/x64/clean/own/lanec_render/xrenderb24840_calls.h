@@ -5,11 +5,11 @@
 #include "xrenderb24840_types.h"
 
 namespace game::xrenderb24840 {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-inline u8& g_108D6DC = global<u8>(0x108D6DC);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+inline u8& g_108D6DC = global<u8>(game::exe::var::render::guardFlag);
 namespace exe {
-inline BSP* AssignNativeRendererVertexOwner(Word self, Word edx_) { return callRegisters<BSP*>(0xB23710, self, edx_); }
-inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, 0xB33AD0, self); }
-inline BSP* Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<BSP*>(0xB33B00, self, {a1}); }
+inline BSP* AssignNativeRendererVertexOwner(Word self, Word edx_) { return callRegistersVia<BSP*>(k3_00B23710, game::exe::fn::render::BSP_AssignNativeRendererVertexOwner, self, edx_); }
+inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, game::exe::fn::renderer::enterOptionalGuard, self); }
+inline BSP* Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<BSP*>(game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
 }
 }

@@ -12,7 +12,7 @@ s32 function_4181A0(Object_1* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x4181A0, "auto_weapons", "function_4181A0", GAME_MEMBER(function_4181A0)},
+    {EXE_ROW(fn::weapons::fn_4181A0), "auto_weapons", "function_4181A0", GAME_MEMBER(function_4181A0)},
 };
 extern "C" const x32::Fn k3a_004181A0 = GAME_MEMBER(function_4181A0); extern "C" void k3_004181A0(x32::Cpu& c) { k3a_004181A0(c); }   // K3 direct target
 const bool installed = install(rows);

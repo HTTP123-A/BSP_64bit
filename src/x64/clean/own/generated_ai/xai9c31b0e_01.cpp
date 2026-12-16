@@ -11,7 +11,7 @@ s32 BotTaskMoveTo_IsCommandStillValid(BotTaskMoveTo* self) {
     auto* child_C = self->field_3F8.field_C.get();
     if (!child_C) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_C, 69);
-    if (!result || exe::WeaponDirector_CurrentCommand(result) != 0xe08f68) return 0;
+    if (!result || exe::WeaponDirector_CurrentCommand(result) != game::exe::var::ai::moveOrder) return 0;
     const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
     if (resolveObject == 0) {
         Object_6 local{};
@@ -105,7 +105,7 @@ BotTaskMoveToForAttackMove* BotTaskMoveToForAttackMove_Construct(BotTaskMoveToFo
 
 // 9C3B80
 s32 Static00E08F78_Get() {
-    return 0xe08f78;
+    return s32(game::exe::var::attackMoveOrder);
 }
 
 // 9C3C40
@@ -145,17 +145,17 @@ void BotTaskDiveBombApproach_RedrawAimError(BotTaskDiveBombApproach* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9C31B0, "auto_ai", "BotTaskMoveTo_IsCommandStillValid", GAME_MEMBER(BotTaskMoveTo_IsCommandStillValid)},
-    {0x9C33A0, "auto_ai", "BotTaskMoveTo_GetTargetPoint", GAME_MEMBER(BotTaskMoveTo_GetTargetPoint)},
-    {0x9C33D0, "auto_ai", "BotApproachMoveTo_Save", GAME_MEMBER(BotApproachMoveTo_Save)},
-    {0x9C3510, "auto_ai", "BotTaskMoveTo_Save", GAME_MEMBER(BotTaskMoveTo_Save)},
-    {0x9C3550, "auto_ai", "BotTaskMoveTo_WaitValue", GAME_MEMBER(BotTaskMoveTo_WaitValue)},
-    {0x9C3990, "auto_ai", "BotTaskMoveTo_ConstructFromStream", GAME_MEMBER(BotTaskMoveTo_ConstructFromStream)},
-    {0x9C3A60, "auto_ai", "BotTaskMoveTo_Describe", GAME_MEMBER(BotTaskMoveTo_Describe)},
-    {0x9C3B10, "auto_ai", "BotTaskMoveToForAttackMove_Construct", GAME_MEMBER(BotTaskMoveToForAttackMove_Construct)},
-    {0x9C3B80, "auto_ai", "Static00E08F78_Get", GAME_STDCALL(Static00E08F78_Get)},
-    {0x9C3C40, "auto_ai", "BotTask_MakeMoveToForAttackMove", GAME_REGISTERS(BotTask_MakeMoveToForAttackMove)},
-    {0x9C3DA0, "auto_ai", "BotTaskDiveBombApproach_RedrawAimError", GAME_MEMBER(BotTaskDiveBombApproach_RedrawAimError)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_IsCommandStillValid), "auto_ai", "BotTaskMoveTo_IsCommandStillValid", GAME_MEMBER(BotTaskMoveTo_IsCommandStillValid)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_GetTargetPoint), "auto_ai", "BotTaskMoveTo_GetTargetPoint", GAME_MEMBER(BotTaskMoveTo_GetTargetPoint)},
+    {EXE_ROW(fn::other::BSP_BotApproachMoveTo_Save), "auto_ai", "BotApproachMoveTo_Save", GAME_MEMBER(BotApproachMoveTo_Save)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_Save), "auto_ai", "BotTaskMoveTo_Save", GAME_MEMBER(BotTaskMoveTo_Save)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_WaitValue), "auto_ai", "BotTaskMoveTo_WaitValue", GAME_MEMBER(BotTaskMoveTo_WaitValue)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_ConstructFromStream), "auto_ai", "BotTaskMoveTo_ConstructFromStream", GAME_MEMBER(BotTaskMoveTo_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_Describe), "auto_ai", "BotTaskMoveTo_Describe", GAME_MEMBER(BotTaskMoveTo_Describe)},
+    {EXE_ROW(fn::ai::BSP_BotTaskMoveToForAttackMove_Construct), "auto_ai", "BotTaskMoveToForAttackMove_Construct", GAME_MEMBER(BotTaskMoveToForAttackMove_Construct)},
+    {EXE_ROW(fn::ai::Static00E08F78_Get), "auto_ai", "Static00E08F78_Get", GAME_STDCALL(Static00E08F78_Get)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeMoveToForAttackMove), "auto_ai", "BotTask_MakeMoveToForAttackMove", GAME_REGISTERS(BotTask_MakeMoveToForAttackMove)},
+    {EXE_ROW(fn::render::BSP_BotTaskDiveBombApproach_RedrawAimError), "auto_ai", "BotTaskDiveBombApproach_RedrawAimError", GAME_MEMBER(BotTaskDiveBombApproach_RedrawAimError)},
 };
 extern "C" const x32::Fn k3a_009C33D0 = GAME_MEMBER(BotApproachMoveTo_Save); extern "C" void k3_009C33D0(x32::Cpu& c) { k3a_009C33D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009C3B10 = GAME_MEMBER(BotTaskMoveToForAttackMove_Construct); extern "C" void k3_009C3B10(x32::Cpu& c) { k3a_009C3B10(c); }   // K3 direct target

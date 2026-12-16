@@ -22,8 +22,8 @@ void bomb_platform_fire_message_write(SessionMessage* self, BitCursor* bitCursor
 }
 
 x32::Rep rows[] = {
-    {0x6E3BA0, "auto_weapons", "multi_bomb_generate_message_write", GAME_MEMBER(multi_bomb_generate_message_write)},
-    {0x6E48A0, "auto_weapons", "bomb_platform_fire_message_write", GAME_MEMBER(bomb_platform_fire_message_write)},
+    {EXE_ROW(fn::weapons::multi_bomb_generate_message_write), "auto_weapons", "multi_bomb_generate_message_write", GAME_MEMBER(multi_bomb_generate_message_write)},
+    {EXE_ROW(fn::weapons::bomb_platform_fire_message_write), "auto_weapons", "bomb_platform_fire_message_write", GAME_MEMBER(bomb_platform_fire_message_write)},
 };
 const bool installed = install(rows);
 }  // namespace

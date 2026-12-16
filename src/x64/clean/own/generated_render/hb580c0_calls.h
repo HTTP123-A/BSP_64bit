@@ -5,6 +5,6 @@
 namespace game::hb580c0 {
 
 namespace exe {
-inline void ShaderConstantRows_Reserve(Word self, Word a1) { callVia<u32>(k3_00B576F0, 0xB576F0, self, {a1}); }
+inline void ShaderConstantRows_Reserve(Word self, Word a1) { callVia<u32>(k3_00B576F0, game::exe::fn::render::BSP_ShaderConstantRows_Reserve, self, {a1}); }
 }
 }

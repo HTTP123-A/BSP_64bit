@@ -5,11 +5,11 @@
 #include "xshareda322b0_types.h"
 
 namespace game::xshareda322b0 {
-inline Ref<NetworkConsoleSend>& g_F8ABDC = global<Ref<NetworkConsoleSend>>(0xF8ABDC);
+inline Ref<NetworkConsoleSend>& g_F8ABDC = global<Ref<NetworkConsoleSend>>(game::exe::var::data::data_F8ABDC);
 namespace exe {
-inline float NetworkConsoleSend_EstimateLatencyByIpv4(Word self, Word a1, Word a2) { return callFloatVia(k3_00A3BDA0, 0xA3BDA0, self, {a1, a2}); }
-inline float NetworkConsoleSend_GetProfileValueByIpv4(Word self, Word a1) { return callFloatVia(k3_00A3BE60, 0xA3BE60, self, {a1}); }
-inline s32 NetworkConsoleSend_GetPendingCountByIpv4(Word self, Word a1) { return callVia<s32>(k3_00A3BEE0, 0xA3BEE0, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline float NetworkConsoleSend_EstimateLatencyByIpv4(Word self, Word a1, Word a2) { return callFloatVia(k3_00A3BDA0, game::exe::fn::network::BSP_NetworkConsoleSend_EstimateLatencyByIpv4, self, {a1, a2}); }
+inline float NetworkConsoleSend_GetProfileValueByIpv4(Word self, Word a1) { return callFloatVia(k3_00A3BE60, game::exe::fn::network::BSP_NetworkConsoleSend_GetProfileValueByIpv4, self, {a1}); }
+inline s32 NetworkConsoleSend_GetPendingCountByIpv4(Word self, Word a1) { return callVia<s32>(k3_00A3BEE0, game::exe::fn::network::BSP_NetworkConsoleSend_GetPendingCountByIpv4, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

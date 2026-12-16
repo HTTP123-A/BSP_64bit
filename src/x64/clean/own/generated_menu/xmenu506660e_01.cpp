@@ -72,7 +72,7 @@ void TacticalLibraryScreen_BuildOrderOfBattleList(TacticalLibraryScreen* self) {
     auto* child_402 = local.field_40.get();
     s32 value_44 = local.field_44;
     if (child_402 && value_44 - s32(addressOf(child_402)) >> 2 != 0) {
-        exe::GuiListbox_ScrollToItem(self->listbox, value6, 0x3cbc6a7f, 0);
+        exe::GuiListbox_ScrollToItem(self->listbox, value6, s32(floatBits(0.023f)), 0);
         value_44 = local.field_44;
         child_402 = local.field_40.get();
     }
@@ -81,7 +81,7 @@ void TacticalLibraryScreen_BuildOrderOfBattleList(TacticalLibraryScreen* self) {
     if (child_302) {
         value_0 = bitsOf(local.field_0);
         if (value_34 - s32(addressOf(child_302)) >> 2 != 0) {
-            exe::GuiListbox_ScrollToItem(self->listbox, value_0 + value6, 0x3cbc6a7f, 0);
+            exe::GuiListbox_ScrollToItem(self->listbox, value_0 + value6, s32(floatBits(0.023f)), 0);
             value_44 = local.field_44;
             child_402 = local.field_40.get();
             value_34 = local.field_34;
@@ -205,7 +205,7 @@ void TMPL_Rec6CVector_InsertN(Object_10* self, u32, s32 arg2, u32 arg3, s32 arg4
             const s32 value4 = (self->field_8 - value_4) / 108;
             value3 = value4;
         }
-        if (u32(0x25ed097 - value3) < arg3) exe::function_504F80();
+        if (u32(s32(maxItems(108)) - value3) < arg3) exe::function_504F80();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -236,7 +236,7 @@ void TMPL_Rec6CVector_InsertN(Object_10* self, u32, s32 arg2, u32 arg3, s32 arg4
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0x25ed097 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(108)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -535,18 +535,18 @@ AwardRecord* AwardRecord_CopyConstruct(AwardRecord* self, String* source) {
 }
 
 x32::Rep rows[] = {
-    {0x506660, "auto_menu", "TacticalLibraryScreen_BuildOrderOfBattleList", GAME_MEMBER(TacticalLibraryScreen_BuildOrderOfBattleList)},
-    {0x506F00, "auto_menu", "TMPL_Copy_N2C", GAME_CDECL(TMPL_Copy_N2C)},
-    {0x506FD0, "auto_menu", "TMPL_CopyBackward_N2C", GAME_CDECL(TMPL_CopyBackward_N2C)},
-    {0x5071B0, "auto_menu", "function_5071B0", GAME_MEMBER(function_5071B0)},
-    {0x509390, "auto_menu", "TMPL_Rec6CVector_InsertN", GAME_MEMBER(TMPL_Rec6CVector_InsertN)},
-    {0x5096B0, "auto_menu", "function_5096B0", GAME_CDECL(function_5096B0)},
-    {0x509830, "auto_menu", "AwardRecord_CopyStringVectorPair", GAME_MEMBER(AwardRecord_CopyStringVectorPair)},
-    {0x5098B0, "auto_menu", "TacticalLibraryScreen_Construct", GAME_MEMBER(TacticalLibraryScreen_Construct)},
-    {0x509DE0, "auto_menu", "TacticalLibraryScreen_BuildMapEntries", GAME_MEMBER(TacticalLibraryScreen_BuildMapEntries)},
-    {0x50A060, "auto_menu", "function_50A060", GAME_MEMBER(function_50A060)},
-    {0x50A110, "auto_menu", "function_50A110", GAME_MEMBER(function_50A110)},
-    {0x50A210, "auto_menu", "AwardRecord_CopyConstruct", GAME_MEMBER(AwardRecord_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_BuildOrderOfBattleList), "auto_menu", "TacticalLibraryScreen_BuildOrderOfBattleList", GAME_MEMBER(TacticalLibraryScreen_BuildOrderOfBattleList)},
+    {EXE_ROW(fn::other::TMPL_Copy_N2C_00506f00), "auto_menu", "TMPL_Copy_N2C", GAME_CDECL(TMPL_Copy_N2C)},
+    {EXE_ROW(fn::menu::TMPL_CopyBackward_N2C), "auto_menu", "TMPL_CopyBackward_N2C", GAME_CDECL(TMPL_CopyBackward_N2C)},
+    {EXE_ROW(fn::menu::fn_5071B0), "auto_menu", "function_5071B0", GAME_MEMBER(function_5071B0)},
+    {EXE_ROW(fn::other::TMPL_Rec6CVector_InsertN_00509390), "auto_menu", "TMPL_Rec6CVector_InsertN", GAME_MEMBER(TMPL_Rec6CVector_InsertN)},
+    {EXE_ROW(fn::menu::fn_5096B0), "auto_menu", "function_5096B0", GAME_CDECL(function_5096B0)},
+    {EXE_ROW(fn::other::BSP_AwardRecord_CopyStringVectorPair), "auto_menu", "AwardRecord_CopyStringVectorPair", GAME_MEMBER(AwardRecord_CopyStringVectorPair)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_Construct), "auto_menu", "TacticalLibraryScreen_Construct", GAME_MEMBER(TacticalLibraryScreen_Construct)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_BuildMapEntries), "auto_menu", "TacticalLibraryScreen_BuildMapEntries", GAME_MEMBER(TacticalLibraryScreen_BuildMapEntries)},
+    {EXE_ROW(fn::menu::function_50A060), "auto_menu", "function_50A060", GAME_MEMBER(function_50A060)},
+    {EXE_ROW(fn::menu::fn_50A110), "auto_menu", "function_50A110", GAME_MEMBER(function_50A110)},
+    {EXE_ROW(fn::other::BSP_AwardRecord_CopyConstruct), "auto_menu", "AwardRecord_CopyConstruct", GAME_MEMBER(AwardRecord_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00506660 = GAME_MEMBER(TacticalLibraryScreen_BuildOrderOfBattleList); extern "C" void k3_00506660(x32::Cpu& c) { k3a_00506660(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00506F00 = GAME_CDECL(TMPL_Copy_N2C); extern "C" void k3_00506F00(x32::Cpu& c) { k3a_00506F00(c); }   // K3 direct target

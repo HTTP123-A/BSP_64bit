@@ -1,6 +1,7 @@
 // xrenderb14360_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb14360_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb14360 {
 namespace {
@@ -40,7 +41,7 @@ void MaterialRecordVector_InsertCopies(MaterialRecordVector* self, u32, Material
             const s32 value4 = s32(self->materialRecords_8.address - addressOf(materialRecords_4)) / 300;
             value3 = value4;
         }
-        if (u32(0xda740d - value3) < arg3) exe::STL_xlen_throw();
+        if (u32(s32(game::exe::var::rdata::rdata_DA740D) - value3) < arg3) exe::STL_xlen_throw();
         s32 value5{};
         if (!materialRecords_4) {
             value5 = 0;
@@ -71,7 +72,7 @@ void MaterialRecordVector_InsertCopies(MaterialRecordVector* self, u32, Material
         }
         else {
             const s32 value11 = value >> 1;
-            auto* materialRecords3 = u32(0xda740d - value11) >= value ? pointer<MaterialRecords>(s32(value) + value11) : nullptr;
+            auto* materialRecords3 = u32(s32(game::exe::var::rdata::rdata_DA740D) - value11) >= value ? pointer<MaterialRecords>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!materialRecords_4) {
                 value12 = 0;
@@ -153,13 +154,16 @@ void function_B17980() {
 }
 
 x32::Rep rows[] = {
-    {0xB14360, "lanec_render", "MaterialRecords_FillConstructEnd", GAME_MEMBER(MaterialRecords_FillConstructEnd)},
-    {0xB143A0, "lanec_render", "MaterialRecords_DestroyRange", GAME_STDCALL(MaterialRecords_DestroyRange)},
-    {0xB145E0, "lanec_render", "MaterialRecordVector_InsertCopies", GAME_MEMBER(MaterialRecordVector_InsertCopies)},
-    {0xB150D0, "lanec_render", "MaterialRecordVector_InsertOne", GAME_MEMBER(MaterialRecordVector_InsertOne)},
-    {0xB17390, "lanec_render", "Material_GetParameterTable", GAME_MEMBER(Material_GetParameterTable)},
-    {0xB17980, "lanec_render", "function_B17980", GAME_STDCALL(function_B17980)},
+    {EXE_ROW(fn::render::BSP_MaterialRecords_FillConstructEnd), "lanec_render", "MaterialRecords_FillConstructEnd", GAME_MEMBER(MaterialRecords_FillConstructEnd)},
+    {EXE_ROW(fn::render::BSP_MaterialRecords_DestroyRange), "lanec_render", "MaterialRecords_DestroyRange", GAME_STDCALL(MaterialRecords_DestroyRange)},
+    {EXE_ROW(fn::render::BSP_MaterialRecordVector_InsertCopies), "lanec_render", "MaterialRecordVector_InsertCopies", GAME_MEMBER(MaterialRecordVector_InsertCopies)},
+    {EXE_ROW(fn::render::MaterialRecordVector_InsertOne), "lanec_render", "MaterialRecordVector_InsertOne", GAME_MEMBER(MaterialRecordVector_InsertOne)},
+    {EXE_ROW(fn::render::Material_GetParameterTable), "lanec_render", "Material_GetParameterTable", GAME_MEMBER(Material_GetParameterTable)},
+    {EXE_ROW(fn::render::function_B17980), "lanec_render", "function_B17980", GAME_STDCALL(function_B17980)},
 };
+extern "C" const x32::Fn k3a_00B14360 = GAME_MEMBER(MaterialRecords_FillConstructEnd); extern "C" void k3_00B14360(x32::Cpu& c) { k3a_00B14360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B143A0 = GAME_STDCALL(MaterialRecords_DestroyRange); extern "C" void k3_00B143A0(x32::Cpu& c) { k3a_00B143A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B145E0 = GAME_MEMBER(MaterialRecordVector_InsertCopies); extern "C" void k3_00B145E0(x32::Cpu& c) { k3a_00B145E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

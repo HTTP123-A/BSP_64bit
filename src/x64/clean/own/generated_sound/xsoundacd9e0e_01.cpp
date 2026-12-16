@@ -46,8 +46,8 @@ GuiSound* GuiSound_ConstructDefault(GuiSound* self) {
 }
 
 x32::Rep rows[] = {
-    {0xACD9E0, "auto_sound", "GuiSound_Assign", GAME_REGISTERS(GuiSound_Assign)},
-    {0xACDB30, "auto_sound", "GuiSound_ConstructDefault", GAME_MEMBER(GuiSound_ConstructDefault)},
+    {EXE_ROW(fn::hud::BSP_GuiSound_Assign), "auto_sound", "GuiSound_Assign", GAME_REGISTERS(GuiSound_Assign)},
+    {EXE_ROW(fn::hud::BSP_GuiSound_ConstructDefault), "auto_sound", "GuiSound_ConstructDefault", GAME_MEMBER(GuiSound_ConstructDefault)},
 };
 extern "C" const x32::Fn k3a_00ACD9E0 = GAME_REGISTERS(GuiSound_Assign); extern "C" void k3_00ACD9E0(x32::Cpu& c) { k3a_00ACD9E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ACDB30 = GAME_MEMBER(GuiSound_ConstructDefault); extern "C" void k3_00ACDB30(x32::Cpu& c) { k3a_00ACDB30(c); }   // K3 direct target

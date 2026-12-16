@@ -6,7 +6,7 @@
 namespace game::xsounda891f0e {
 
 namespace exe {
-inline s32 function_C2DF98(Word a1, Word a2) { return call<s32>(0xC2DF98, 0, {a1, a2}); }
-inline s32 function_C2DF9E(Word a1, Word a2) { return call<s32>(0xC2DF9E, 0, {a1, a2}); }
+inline s32 function_C2DF98(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DF98, 0, {a1, a2}); }
+inline s32 function_C2DF9E(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DF9E, 0, {a1, a2}); }
 }
 }

@@ -7,7 +7,7 @@ namespace {
 // A37650
 s32 LuaBinding_AIEnableGrouping(LuaBinding* self) {
     if (!(g_F8AB80 & 1)) {
-        global<u32>(0xF8AB80) |= 1;
+        global<u32>(game::exe::var::data::data_F8AB80) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
@@ -41,7 +41,7 @@ s32 LuaBinding_AIEnableGrouping(LuaBinding* self) {
 // A37790
 s32 LuaBinding_AIMergeGroups(LuaBinding* self) {
     if (!(g_F8AB88 & 1)) {
-        global<u32>(0xF8AB88) |= 1;
+        global<u32>(game::exe::var::data::data_F8AB88) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
@@ -73,7 +73,7 @@ s32 LuaBinding_AIMergeGroups(LuaBinding* self) {
 // A378C0
 s32 LuaBinding_AIGetGroupInfo(LuaBinding* self, s32 extra) {
     if (!(g_F8AB90 & 1)) {
-        global<u32>(0xF8AB90) |= 1;
+        global<u32>(game::exe::var::data::data_F8AB90) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
@@ -106,9 +106,9 @@ s32 LuaBinding_AIGetGroupInfo(LuaBinding* self, s32 extra) {
 void enter_A378C0(Cpu& c) { enterPrivate(c, 0, [&] { return LuaBinding_AIGetGroupInfo(incoming<LuaBinding*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xA37650, "auto_script", "LuaBinding_AIEnableGrouping", GAME_MEMBER(LuaBinding_AIEnableGrouping)},
-    {0xA37790, "auto_script", "LuaBinding_AIMergeGroups", GAME_MEMBER(LuaBinding_AIMergeGroups)},
-    {0xA378C0, "auto_script", "LuaBinding_AIGetGroupInfo", enter_A378C0},
+    {EXE_ROW(fn::script::LuaBinding_AIEnableGrouping), "auto_script", "LuaBinding_AIEnableGrouping", GAME_MEMBER(LuaBinding_AIEnableGrouping)},
+    {EXE_ROW(fn::script::LuaBinding_AIMergeGroups), "auto_script", "LuaBinding_AIMergeGroups", GAME_MEMBER(LuaBinding_AIMergeGroups)},
+    {s32(game::exe::fn::camera::BSP_LuaBinding_AIGetGroupInfo), "auto_script", "LuaBinding_AIGetGroupInfo", enter_A378C0},
 };
 const bool installed = install(rows);
 }  // namespace

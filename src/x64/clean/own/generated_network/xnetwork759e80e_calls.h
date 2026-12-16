@@ -5,17 +5,17 @@
 #include "xnetwork759e80e_types.h"
 
 namespace game::xnetwork759e80e {
-constexpr u32 kTable_PlaneSquadron = 0xD02CE0;   // table of functions
-constexpr u32 kTable_SessionMessage101 = 0xD02CF4;   // table of functions
-constexpr u32 kTable_SessionMessage76 = 0xD02CA4;   // table of functions
-constexpr u32 kTable_SessionMessage77 = 0xD02CB8;   // table of functions
-constexpr u32 kTable_SessionMessage79 = 0xD02CCC;   // table of functions
+constexpr u32 kTable_PlaneSquadron = game::exe::vtable::LeaveMapMessage;   // table of functions
+constexpr u32 kTable_SessionMessage101 = game::exe::var::rdata::rdata_D02CF4;   // table of functions
+constexpr u32 kTable_SessionMessage76 = game::exe::var::rdata::rdata_D02CA4;   // table of functions
+constexpr u32 kTable_SessionMessage77 = game::exe::var::rdata::rdata_D02CB8;   // table of functions
+constexpr u32 kTable_SessionMessage79 = game::exe::var::rdata::rdata_D02CCC;   // table of functions
 namespace exe {
-inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, 0x428C70, self, {a1, a2}); }
-inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, 0x428D10, self, {a1, a2}); }
-inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return call<s32>(0x428E30, self, {a1, a2}); }
-inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, 0x428FF0, self, {a1, a2}); }
-inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return call<s32>(0x429070, self, {a1, a2}); }
-inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return call<s32>(0x429120, self, {a1, a2}); }
+inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, self, {a1, a2}); }
+inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, self, {a1, a2}); }
+inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428E30, game::exe::fn::reader::bits, self, {a1, a2}); }
+inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, game::exe::fn::other::BSP_BitCursor_WriteByteBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429070, game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429120, game::exe::fn::other::BSP_BitCursor_WriteWordBits, self, {a1, a2}); }
 }
 }

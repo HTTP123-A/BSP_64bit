@@ -24,7 +24,7 @@ atBEBF42:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 4);
     wordC = 1;
-    enter(c, entry - 0xC, eax, 0xBEBF51u);
+    enter(c, entry - 0xC, eax, game::exe::fn::weapons::BSP_InputBackend_DeleteDeviceClass_Provisional + 0x21);
     memory<u32>(esi) = 0;
 atBEBF57:
     esi += 4;
@@ -44,12 +44,12 @@ void enter_BEE8C0(Cpu& c) {
     setLow(eax, memory<u8>(ecx + 0x803));
     memory<u8>(ecx + 0x802) = u8(u8(eax));
     memory<u8>(ecx + 0x804) = u8(0);
-    { leaveTo(c, entry, 0xBEE840u); return; }  // TextScanner_PeekByte
+    { leaveTo(c, entry, game::exe::fn::hud::BSP_TextScanner_PeekByte); return; }  // TextScanner_PeekByte
 }
 
 x32::Rep rows[] = {
-    {0xBEBF30, "auto_camera_and_input", "InputBackend_DeleteDeviceClass_Provisional", enter_BEBF30},
-    {0xBEE8C0, "auto_camera_and_input", "TextScanner_AdvanceByte", enter_BEE8C0},
+    {s32(game::exe::fn::weapons::BSP_InputBackend_DeleteDeviceClass_Provisional), "auto_camera_and_input", "InputBackend_DeleteDeviceClass_Provisional", enter_BEBF30},
+    {s32(game::exe::fn::hud::BSP_TextScanner_AdvanceByte), "auto_camera_and_input", "TextScanner_AdvanceByte", enter_BEE8C0},
 };
 const bool installed = install(rows);
 }  // namespace

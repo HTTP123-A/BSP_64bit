@@ -26,7 +26,7 @@ Matrix* MovCam_LookBasis(MovCam* self, Matrix* out, Entity* target) {
 }
 
 x32::Rep rows[] = {
-    {0x795300, "auto_camera_and_input", "MovCam_LookBasis", GAME_MEMBER(MovCam_LookBasis)},
+    {EXE_ROW(fn::other::BSP_MovCam_LookBasis), "auto_camera_and_input", "MovCam_LookBasis", GAME_MEMBER(MovCam_LookBasis)},
 };
 const bool installed = install(rows);
 }  // namespace

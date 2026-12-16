@@ -44,7 +44,7 @@ void Unit_DecomposeAgainstWake(const Unit* self, const Vec3* point, float* acros
 }
 
 x32::Rep rows[] = {
-    {0x811180, "auto_ocean", "Unit_DecomposeAgainstWake", GAME_MEMBER(Unit_DecomposeAgainstWake)},
+    {EXE_ROW(fn::ocean::BSP_Unit_DecomposeAgainstWake), "auto_ocean", "Unit_DecomposeAgainstWake", GAME_MEMBER(Unit_DecomposeAgainstWake)},
 };
 extern "C" const x32::Fn k3a_00811180 = GAME_MEMBER(Unit_DecomposeAgainstWake); extern "C" void k3_00811180(x32::Cpu& c) { k3a_00811180(c); }   // K3 direct target
 const bool installed = install(rows);

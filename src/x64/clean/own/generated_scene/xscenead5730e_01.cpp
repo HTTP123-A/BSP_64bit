@@ -125,7 +125,7 @@ void function_AD83D0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -140,7 +140,7 @@ void function_AD8440() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -155,7 +155,7 @@ void function_AD84B0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -211,18 +211,18 @@ TreeGroupInstance* FoliageSystem_FindOrCreateTreeGroup(FoliageSystem* self, s32 
 }
 
 x32::Rep rows[] = {
-    {0xAD5730, "auto_scene", "FoliageSystem_SetBushNormalAllowed", GAME_MEMBER(FoliageSystem_SetBushNormalAllowed)},
-    {0xAD5740, "auto_scene", "Foliage_GetByte11", GAME_MEMBER(Foliage_GetByte11)},
-    {0xAD5750, "auto_scene", "FoliageOwner_SetRawByte", GAME_MEMBER(FoliageOwner_SetRawByte)},
-    {0xAD7030, "auto_scene", "FoliageSystem_FindOrCreateTreeGroupType", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroupType)},
-    {0xAD71C0, "auto_scene", "FoliageSystem_SetEnabled", GAME_MEMBER(FoliageSystem_SetEnabled)},
-    {0xAD77E0, "auto_scene", "FoliageTypeRecord_Destroy", GAME_MEMBER(FoliageTypeRecord_Destroy)},
-    {0xAD7880, "auto_scene", "FoliageRefObject_Destroy_Provisional", GAME_MEMBER(FoliageRefObject_Destroy_Provisional)},
-    {0xAD83D0, "auto_scene", "function_AD83D0", GAME_STDCALL(function_AD83D0)},
-    {0xAD8440, "auto_scene", "function_AD8440", GAME_STDCALL(function_AD8440)},
-    {0xAD84B0, "auto_scene", "function_AD84B0", GAME_STDCALL(function_AD84B0)},
-    {0xAD8C30, "auto_scene", "FoliageTypeRecord_DestroyRange", GAME_STDCALL(FoliageTypeRecord_DestroyRange)},
-    {0xAD8C60, "auto_scene", "FoliageSystem_FindOrCreateTreeGroup", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroup)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_SetBushNormalAllowed), "auto_scene", "FoliageSystem_SetBushNormalAllowed", GAME_MEMBER(FoliageSystem_SetBushNormalAllowed)},
+    {EXE_ROW(fn::ocean::BSP_Foliage_GetByte11), "auto_scene", "Foliage_GetByte11", GAME_MEMBER(Foliage_GetByte11)},
+    {EXE_ROW(fn::scene::FoliageOwner_SetRawByte), "auto_scene", "FoliageOwner_SetRawByte", GAME_MEMBER(FoliageOwner_SetRawByte)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_FindOrCreateTreeGroupType), "auto_scene", "FoliageSystem_FindOrCreateTreeGroupType", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroupType)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_SetEnabled), "auto_scene", "FoliageSystem_SetEnabled", GAME_MEMBER(FoliageSystem_SetEnabled)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeRecord_Destroy), "auto_scene", "FoliageTypeRecord_Destroy", GAME_MEMBER(FoliageTypeRecord_Destroy)},
+    {EXE_ROW(fn::ocean::BSP_FoliageRefObject_Destroy_Provisional), "auto_scene", "FoliageRefObject_Destroy_Provisional", GAME_MEMBER(FoliageRefObject_Destroy_Provisional)},
+    {EXE_ROW(fn::scene::fn_AD83D0), "auto_scene", "function_AD83D0", GAME_STDCALL(function_AD83D0)},
+    {EXE_ROW(fn::scene::function_AD8440), "auto_scene", "function_AD8440", GAME_STDCALL(function_AD8440)},
+    {EXE_ROW(fn::scene::function_AD84B0), "auto_scene", "function_AD84B0", GAME_STDCALL(function_AD84B0)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeRecord_DestroyRange), "auto_scene", "FoliageTypeRecord_DestroyRange", GAME_STDCALL(FoliageTypeRecord_DestroyRange)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_FindOrCreateTreeGroup), "auto_scene", "FoliageSystem_FindOrCreateTreeGroup", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroup)},
 };
 extern "C" const x32::Fn k3a_00AD7030 = GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroupType); extern "C" void k3_00AD7030(x32::Cpu& c) { k3a_00AD7030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD71C0 = GAME_MEMBER(FoliageSystem_SetEnabled); extern "C" void k3_00AD71C0(x32::Cpu& c) { k3a_00AD71C0(c); }   // K3 direct target

@@ -16,7 +16,7 @@ s32 LuaBinding_NavigatorForceTorpedo(LuaBinding* self) {
         exe::SizedStoragePool_ReturnBlock(exe::SizedStoragePool_GetSingleton(0), characters, value, 1);
     }
     if (!(g_F8806C & 1)) {
-        global<u32>(0xF8806C) |= 1;
+        global<u32>(game::exe::var::data::data_F8806C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters2 = string.characters.get();
         g_F88068 = 0;
@@ -61,7 +61,7 @@ s32 LuaBinding_NavigatorForceTorpedo(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8A7200, "auto_script", "LuaBinding_NavigatorForceTorpedo", GAME_MEMBER(LuaBinding_NavigatorForceTorpedo)},
+    {EXE_ROW(fn::script::LuaBinding_NavigatorForceTorpedo), "auto_script", "LuaBinding_NavigatorForceTorpedo", GAME_MEMBER(LuaBinding_NavigatorForceTorpedo)},
 };
 const bool installed = install(rows);
 }  // namespace

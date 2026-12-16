@@ -1,6 +1,7 @@
 // xaia104b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xaia104b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xaia104b0 {
@@ -129,7 +130,7 @@ Object_3* AiCommand_PatrolTo_DebugDrawStripped(AiCommand* self) {
 // A137D0
 String* AiCommand_DescribeString(AiCommand* self, String* string) {
     String string2{};
-    string2.construct(pointer<char>(0xCE4390u));
+    string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
     const s32 result = callVirtual<s32>(self, 1 /* VisitRoutePoints */);
     String string4{};
     exe::NativeString_Assign(&string4, table_E0E308[result]);
@@ -158,8 +159,8 @@ void enter_A15D00(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4);
     word4 = esi;
     esi = ecx;
-    ecx = memory<u32>(0xE188A8u);
-    enter(c, entry - 4, 0x4BCA50u, 0xA15D0Eu);  // Game_GetEffectiveGameMode
+    ecx = memory<u32>(game::exe::var::theGame);
+    enter(c, entry - 4, game::exe::fn::session::gameMode, game::exe::fn::render::BSP_AiPartyBrain_DebugDrawPlanners + 0xE);  // Game_GetEffectiveGameMode
     if (eax != 4) goto atA15D1E;
     ecx = memory<u32>(esi + 0x10);
     eax = memory<u32>(ecx);
@@ -191,15 +192,15 @@ atA15D4E:
     ecx = memory<u32>(esi);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x28);
-    enter(c, entry - 4, edx, 0xA15D57u);
+    enter(c, entry - 4, edx, game::exe::fn::render::BSP_AiPartyBrain_DebugDrawPlanners + 0x57);
     ecx = memory<u32>(esi + 4);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x28);
-    enter(c, entry - 4, edx, 0xA15D61u);
+    enter(c, entry - 4, edx, game::exe::fn::render::BSP_AiPartyBrain_DebugDrawPlanners + 0x61);
     ecx = memory<u32>(esi + 8);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x28);
-    enter(c, entry - 4, edx, 0xA15D6Bu);
+    enter(c, entry - 4, edx, game::exe::fn::render::BSP_AiPartyBrain_DebugDrawPlanners + 0x6B);
     ecx = memory<u32>(esi + 0xC);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x28);
@@ -228,7 +229,7 @@ s32 function_A161C0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 28)));
@@ -270,7 +271,7 @@ atA16B60:
 atA16B80:
     edi = memory<u32>(eax);
     wordC = eax;
-    enter(c, entry - 0xC, 0xBF65ACu, 0xA16B88u);  // _free
+    enter(c, entry - 0xC, game::exe::fn::ship::deleteSlot, game::exe::fn::ai::BSP_Ai_DestroyPartyBrains + 0x68);  // _free
     { const u32 left = edi, right = memory<u32>(esi + 4), result = u32(left - right); zero = result == 0; }
     eax = edi;
     if (!zero) goto atA16B80;
@@ -278,7 +279,7 @@ atA16B80:
 atA16B93:
     eax = memory<u32>(esi + 4);
     word8 = eax;
-    enter(c, entry - 8, 0xBF65ACu, 0xA16B9Cu);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::ai::BSP_Ai_DestroyPartyBrains + 0x7C);  // _free
     memory<u32>(esi + 4) = 0;
     esi = word4;
     c.esp = entry + 4; return;
@@ -350,7 +351,7 @@ s32 function_A19DC0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 52)));
@@ -429,32 +430,39 @@ void function_A1B980(Object_21* self, Object_22* object, Object_23* object2) {
 }
 
 x32::Rep rows[] = {
-    {0xA104B0, "lanec_ai", "function_A104B0", GAME_MEMBER(function_A104B0)},
-    {0xA104D0, "lanec_ai", "function_A104D0", GAME_MEMBER(function_A104D0)},
-    {0xA10540, "lanec_ai", "AiCommand_CautiousMove_CloneForGroup", GAME_MEMBER(AiCommand_CautiousMove_CloneForGroup)},
-    {0xA10780, "lanec_ai", "AiCommand_Attack_IsType", GAME_STDCALL(AiCommand_Attack_IsType)},
-    {0xA108C0, "lanec_ai", "AiCommand_MoveToAttack_GetType", GAME_STDCALL(AiCommand_MoveToAttack_GetType)},
-    {0xA109F0, "lanec_ai", "AiCommand_CautiousAttack_GetType", GAME_STDCALL(AiCommand_CautiousAttack_GetType)},
-    {0xA10B10, "lanec_ai", "AiCommand_CloseAttack_GetType", GAME_STDCALL(AiCommand_CloseAttack_GetType)},
-    {0xA12540, "lanec_ai", "AiCommand_MoveTo_DebugDrawStripped", GAME_MEMBER(AiCommand_MoveTo_DebugDrawStripped)},
-    {0xA12A50, "lanec_ai", "AiCommand_RegroupingMove_DebugDrawStripped", GAME_MEMBER(AiCommand_RegroupingMove_DebugDrawStripped)},
-    {0xA12CD0, "lanec_ai", "AiCommand_MoveToAttack_DebugDrawStripped", GAME_MEMBER(AiCommand_MoveToAttack_DebugDrawStripped)},
-    {0xA12EA0, "lanec_ai", "AiCommand_CloseAttack_DebugDrawStripped", GAME_MEMBER(AiCommand_CloseAttack_DebugDrawStripped)},
-    {0xA12F90, "lanec_ai", "AiCommand_PatrolTo_DebugDrawStripped", GAME_MEMBER(AiCommand_PatrolTo_DebugDrawStripped)},
-    {0xA137D0, "lanec_ai", "AiCommand_DescribeString", GAME_MEMBER(AiCommand_DescribeString)},
-    {0xA15D00, "lanec_ai", "AiPartyBrain_DebugDrawPlanners", enter_A15D00},
-    {0xA15DB0, "lanec_ai", "function_A15DB0", GAME_MEMBER(function_A15DB0)},
-    {0xA161C0, "lanec_ai", "function_A161C0", GAME_MEMBER(function_A161C0)},
-    {0xA16AB0, "lanec_ai", "function_A16AB0", GAME_STDCALL(function_A16AB0)},
-    {0xA16E00, "lanec_ai", "sub_A16E00", enter_A16E00},
-    {0xA17880, "lanec_ai", "STL_vector_push_back", GAME_MEMBER(STL_vector_push_back)},
-    {0xA17960, "lanec_ai", "STL_list_copy_construct", GAME_MEMBER(STL_list_copy_construct)},
-    {0xA185E0, "lanec_ai", "AiGroup_OrderSelling", GAME_STDCALL(AiGroup_OrderSelling)},
-    {0xA19DC0, "lanec_ai", "function_A19DC0", GAME_MEMBER(function_A19DC0)},
-    {0xA1A5D0, "lanec_ai", "function_A1A5D0", GAME_REGISTERS(function_A1A5D0)},
-    {0xA1B8A0, "lanec_ai", "function_A1B8A0", GAME_REGISTERS(function_A1B8A0)},
-    {0xA1B980, "lanec_ai", "function_A1B980", GAME_REGISTERS(function_A1B980)},
+    {EXE_ROW(fn::ai::function_A104B0), "lanec_ai", "function_A104B0", GAME_MEMBER(function_A104B0)},
+    {EXE_ROW(fn::ai::function_A104D0), "lanec_ai", "function_A104D0", GAME_MEMBER(function_A104D0)},
+    {EXE_ROW(fn::ai::AiCommand_CautiousMove_CloneForGroup), "lanec_ai", "AiCommand_CautiousMove_CloneForGroup", GAME_MEMBER(AiCommand_CautiousMove_CloneForGroup)},
+    {EXE_ROW(fn::ai::AiCommand_Attack_IsType), "lanec_ai", "AiCommand_Attack_IsType", GAME_STDCALL(AiCommand_Attack_IsType)},
+    {EXE_ROW(fn::ai::AiCommand_MoveToAttack_GetType), "lanec_ai", "AiCommand_MoveToAttack_GetType", GAME_STDCALL(AiCommand_MoveToAttack_GetType)},
+    {EXE_ROW(fn::ai::AiCommand_CautiousAttack_GetType), "lanec_ai", "AiCommand_CautiousAttack_GetType", GAME_STDCALL(AiCommand_CautiousAttack_GetType)},
+    {EXE_ROW(fn::ai::AiCommand_CloseAttack_GetType), "lanec_ai", "AiCommand_CloseAttack_GetType", GAME_STDCALL(AiCommand_CloseAttack_GetType)},
+    {EXE_ROW(fn::ai::AiCommand_MoveTo_DebugDrawStripped), "lanec_ai", "AiCommand_MoveTo_DebugDrawStripped", GAME_MEMBER(AiCommand_MoveTo_DebugDrawStripped)},
+    {EXE_ROW(fn::ai::AiCommand_RegroupingMove_DebugDrawStripped), "lanec_ai", "AiCommand_RegroupingMove_DebugDrawStripped", GAME_MEMBER(AiCommand_RegroupingMove_DebugDrawStripped)},
+    {EXE_ROW(fn::ai::AiCommand_MoveToAttack_DebugDrawStripped), "lanec_ai", "AiCommand_MoveToAttack_DebugDrawStripped", GAME_MEMBER(AiCommand_MoveToAttack_DebugDrawStripped)},
+    {EXE_ROW(fn::ai::AiCommand_CloseAttack_DebugDrawStripped), "lanec_ai", "AiCommand_CloseAttack_DebugDrawStripped", GAME_MEMBER(AiCommand_CloseAttack_DebugDrawStripped)},
+    {EXE_ROW(fn::ai::AiCommand_PatrolTo_DebugDrawStripped), "lanec_ai", "AiCommand_PatrolTo_DebugDrawStripped", GAME_MEMBER(AiCommand_PatrolTo_DebugDrawStripped)},
+    {EXE_ROW(fn::other::BSP_AiCommand_DescribeString), "lanec_ai", "AiCommand_DescribeString", GAME_MEMBER(AiCommand_DescribeString)},
+    {s32(game::exe::fn::render::BSP_AiPartyBrain_DebugDrawPlanners), "lanec_ai", "AiPartyBrain_DebugDrawPlanners", enter_A15D00},
+    {EXE_ROW(fn::AI::fn_A15DB0), "lanec_ai", "function_A15DB0", GAME_MEMBER(function_A15DB0)},
+    {EXE_ROW(fn::AI::fn_A161C0), "lanec_ai", "function_A161C0", GAME_MEMBER(function_A161C0)},
+    {EXE_ROW(fn::ai::function_A16AB0), "lanec_ai", "function_A16AB0", GAME_STDCALL(function_A16AB0)},
+    {s32(game::exe::fn::shared::fn_A16E00), "lanec_ai", "sub_A16E00", enter_A16E00},
+    {EXE_ROW(fn::ai::STL_vector_push_back), "lanec_ai", "STL_vector_push_back", GAME_MEMBER(STL_vector_push_back)},
+    {EXE_ROW(fn::other::STL_list_copy_construct_00a17960), "lanec_ai", "STL_list_copy_construct", GAME_MEMBER(STL_list_copy_construct)},
+    {EXE_ROW(fn::ai::AiGroup_OrderSelling), "lanec_ai", "AiGroup_OrderSelling", GAME_STDCALL(AiGroup_OrderSelling)},
+    {EXE_ROW(fn::AI::fn_A19DC0), "lanec_ai", "function_A19DC0", GAME_MEMBER(function_A19DC0)},
+    {EXE_ROW(fn::AI::fn_A1A5D0), "lanec_ai", "function_A1A5D0", GAME_REGISTERS(function_A1A5D0)},
+    {EXE_ROW(fn::AI::fn_A1B8A0), "lanec_ai", "function_A1B8A0", GAME_REGISTERS(function_A1B8A0)},
+    {EXE_ROW(fn::AI::fn_A1B980), "lanec_ai", "function_A1B980", GAME_REGISTERS(function_A1B980)},
 };
+extern "C" const x32::Fn k3a_00A15DB0 = GAME_MEMBER(function_A15DB0); extern "C" void k3_00A15DB0(x32::Cpu& c) { k3a_00A15DB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A161C0 = GAME_MEMBER(function_A161C0); extern "C" void k3_00A161C0(x32::Cpu& c) { k3a_00A161C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A17960 = GAME_MEMBER(STL_list_copy_construct); extern "C" void k3_00A17960(x32::Cpu& c) { k3a_00A17960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A19DC0 = GAME_MEMBER(function_A19DC0); extern "C" void k3_00A19DC0(x32::Cpu& c) { k3a_00A19DC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A1A5D0 = GAME_REGISTERS(function_A1A5D0); extern "C" void k3_00A1A5D0(x32::Cpu& c) { k3a_00A1A5D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A1B8A0 = GAME_REGISTERS(function_A1B8A0); extern "C" void k3_00A1B8A0(x32::Cpu& c) { k3a_00A1B8A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A1B980 = GAME_REGISTERS(function_A1B980); extern "C" void k3_00A1B980(x32::Cpu& c) { k3a_00A1B980(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

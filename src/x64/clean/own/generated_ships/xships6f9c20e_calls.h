@@ -4,7 +4,7 @@
 #include "xships6f9c20e_types.h"
 
 namespace game::xships6f9c20e {
-constexpr u32 kTable_ConvexHullArrays = 0xCFB69C;   // table of functions
+constexpr u32 kTable_ConvexHullArrays = game::exe::vtable::Corner;   // table of functions
 namespace exe {
 
 }

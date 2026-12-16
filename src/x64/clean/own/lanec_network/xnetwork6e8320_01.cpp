@@ -1,6 +1,7 @@
 // xnetwork6e8320_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork6e8320_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork6e8320 {
 namespace {
@@ -80,7 +81,7 @@ s32 function_7227E0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 44)));
@@ -248,7 +249,7 @@ Object_32* STL_Vector_InsertN(Object_35* self, u32, Object_32* object, u32 arg3,
         const s32 value5 = s32(self->field_8.address - addressOf(child_4)) / 20;
         value4 = value5;
     }
-    if (u32(0xccccccc - value4) < arg3) exe::function_72DC90();
+    if (u32(s32(maxItems(20)) - value4) < arg3) exe::function_72DC90();
     s32 value6{};
     if (!child_4) {
         value6 = 0;
@@ -277,7 +278,7 @@ Object_32* STL_Vector_InsertN(Object_35* self, u32, Object_32* object, u32 arg3,
         return exe::STL_Fill20(object, s32(self->field_8.address) - value10, &local);
     }
     const s32 value12 = value >> 1;
-    auto* bad_alloc_std = u32(0xccccccc - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(20)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
     s32 value13{};
     if (!child_4) {
         value13 = 0;
@@ -337,7 +338,7 @@ s32 function_92C7B0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -399,31 +400,46 @@ void STL_Vector_TidyDestroy(Object_22* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6E8320, "lanec_network", "BulletClass_Construct", GAME_MEMBER(BulletClass_Construct)},
-    {0x6E86F0, "lanec_network", "BulletClassCache_Resize", GAME_MEMBER(BulletClassCache_Resize)},
-    {0x7227E0, "lanec_network", "function_7227E0", GAME_MEMBER(function_7227E0)},
-    {0x722C20, "lanec_network", "Vector3f_AccumulateAbsScaled", GAME_MEMBER(Vector3f_AccumulateAbsScaled)},
-    {0x7237C0, "lanec_network", "STL_UninitCopy6", GAME_REGISTERS(STL_UninitCopy6)},
-    {0x7247E0, "lanec_network", "STL_MoveWords", GAME_CDECL(STL_MoveWords)},
-    {0x725670, "lanec_network", "STL_DestroyRange_GeomMeshElement", GAME_STDCALL(STL_DestroyRange_GeomMeshElement)},
-    {0x7256A0, "lanec_network", "STL_Vector_Tidy_GeomMeshElement", GAME_MEMBER(STL_Vector_Tidy_GeomMeshElement)},
-    {0x726A80, "lanec_network", "STL_UninitCopy_GeomMeshElements", GAME_REGISTERS(STL_UninitCopy_GeomMeshElements)},
-    {0x728740, "lanec_network", "STL_Fill20", GAME_CDECL(STL_Fill20)},
-    {0x7287E0, "lanec_network", "STL_Copy20", GAME_CDECL(STL_Copy20)},
-    {0x72A9D0, "lanec_network", "function_72A9D0", GAME_REGISTERS(function_72A9D0)},
-    {0x72BA60, "lanec_network", "function_72BA60", GAME_CDECL(function_72BA60)},
-    {0x72BB00, "lanec_network", "STL_UninitFillN_Dwords", GAME_REGISTERS(STL_UninitFillN_Dwords)},
-    {0x72D450, "lanec_network", "function_72D450", GAME_MEMBER(function_72D450)},
-    {0x72D730, "lanec_network", "function_72D730", GAME_MEMBER(function_72D730)},
-    {0x72E0A0, "lanec_network", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x82EE30, "lanec_network", "STL_UninitializedCopyIdleRecords", GAME_REGISTERS(STL_UninitializedCopyIdleRecords)},
-    {0x92C7B0, "lanec_network", "function_92C7B0", GAME_MEMBER(function_92C7B0)},
-    {0x931EC0, "lanec_network", "function_931EC0", GAME_CDECL(function_931EC0)},
-    {0x932230, "lanec_network", "function_932230", GAME_CDECL(function_932230)},
-    {0x9D3E40, "lanec_network", "BotTaskTorpedo_SetState", GAME_MEMBER(BotTaskTorpedo_SetState)},
-    {0xA4D416, "lanec_network", "function_A4D416", GAME_STDCALL(function_A4D416)},
-    {0xAD21B0, "lanec_network", "STL_Vector_TidyDestroy", GAME_MEMBER(STL_Vector_TidyDestroy)},
+    {EXE_ROW(fn::shotClass::makeBullet), "lanec_network", "BulletClass_Construct", GAME_MEMBER(BulletClass_Construct)},
+    {EXE_ROW(fn::shotClass::resizeCache), "lanec_network", "BulletClassCache_Resize", GAME_MEMBER(BulletClassCache_Resize)},
+    {EXE_ROW(fn::scene::fn_7227E0), "lanec_network", "function_7227E0", GAME_MEMBER(function_7227E0)},
+    {EXE_ROW(fn::network::Vector3f_AccumulateAbsScaled), "lanec_network", "Vector3f_AccumulateAbsScaled", GAME_MEMBER(Vector3f_AccumulateAbsScaled)},
+    {EXE_ROW(fn::app::STL_UninitCopy6_007237c0), "lanec_network", "STL_UninitCopy6", GAME_REGISTERS(STL_UninitCopy6)},
+    {EXE_ROW(fn::other::STL_MoveWords_007247e0), "lanec_network", "STL_MoveWords", GAME_CDECL(STL_MoveWords)},
+    {EXE_ROW(fn::models::STL_DestroyRange_GeomMeshElement_00725670), "lanec_network", "STL_DestroyRange_GeomMeshElement", GAME_STDCALL(STL_DestroyRange_GeomMeshElement)},
+    {EXE_ROW(fn::network::STL_Vector_Tidy_GeomMeshElement), "lanec_network", "STL_Vector_Tidy_GeomMeshElement", GAME_MEMBER(STL_Vector_Tidy_GeomMeshElement)},
+    {EXE_ROW(fn::models::STL_UninitCopy_GeomMeshElements_00726a80), "lanec_network", "STL_UninitCopy_GeomMeshElements", GAME_REGISTERS(STL_UninitCopy_GeomMeshElements)},
+    {EXE_ROW(fn::other::STL_Fill20_00728740), "lanec_network", "STL_Fill20", GAME_CDECL(STL_Fill20)},
+    {EXE_ROW(fn::other::STL_Copy20_007287e0), "lanec_network", "STL_Copy20", GAME_CDECL(STL_Copy20)},
+    {EXE_ROW(fn::weapons::fn_72A9D0), "lanec_network", "function_72A9D0", GAME_REGISTERS(function_72A9D0)},
+    {EXE_ROW(fn::weapons::fn_72BA60), "lanec_network", "function_72BA60", GAME_CDECL(function_72BA60)},
+    {EXE_ROW(fn::app::STL_UninitFillN_Dwords_0072bb00), "lanec_network", "STL_UninitFillN_Dwords", GAME_REGISTERS(STL_UninitFillN_Dwords)},
+    {EXE_ROW(fn::weapons::fn_72D450), "lanec_network", "function_72D450", GAME_MEMBER(function_72D450)},
+    {EXE_ROW(fn::weapons::fn_72D730), "lanec_network", "function_72D730", GAME_MEMBER(function_72D730)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_0072e0a0), "lanec_network", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::app::STL_UninitializedCopyIdleRecords_0082EE30), "lanec_network", "STL_UninitializedCopyIdleRecords", GAME_REGISTERS(STL_UninitializedCopyIdleRecords)},
+    {EXE_ROW(fn::effects::fn_92C7B0), "lanec_network", "function_92C7B0", GAME_MEMBER(function_92C7B0)},
+    {EXE_ROW(fn::effects::fn_931EC0), "lanec_network", "function_931EC0", GAME_CDECL(function_931EC0)},
+    {EXE_ROW(fn::effects::fn_932230), "lanec_network", "function_932230", GAME_CDECL(function_932230)},
+    {EXE_ROW(fn::network::BotTaskTorpedo_SetState), "lanec_network", "BotTaskTorpedo_SetState", GAME_MEMBER(BotTaskTorpedo_SetState)},
+    {EXE_ROW(fn::network::fn_A4D416), "lanec_network", "function_A4D416", GAME_STDCALL(function_A4D416)},
+    {EXE_ROW(fn::stl::vectorTidyDestroy), "lanec_network", "STL_Vector_TidyDestroy", GAME_MEMBER(STL_Vector_TidyDestroy)},
 };
+extern "C" const x32::Fn k3a_007227E0 = GAME_MEMBER(function_7227E0); extern "C" void k3_007227E0(x32::Cpu& c) { k3a_007227E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007237C0 = GAME_REGISTERS(STL_UninitCopy6); extern "C" void k3_007237C0(x32::Cpu& c) { k3a_007237C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007247E0 = GAME_CDECL(STL_MoveWords); extern "C" void k3_007247E0(x32::Cpu& c) { k3a_007247E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00725670 = GAME_STDCALL(STL_DestroyRange_GeomMeshElement); extern "C" void k3_00725670(x32::Cpu& c) { k3a_00725670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00728740 = GAME_CDECL(STL_Fill20); extern "C" void k3_00728740(x32::Cpu& c) { k3a_00728740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007287E0 = GAME_CDECL(STL_Copy20); extern "C" void k3_007287E0(x32::Cpu& c) { k3a_007287E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072A9D0 = GAME_REGISTERS(function_72A9D0); extern "C" void k3_0072A9D0(x32::Cpu& c) { k3a_0072A9D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072BA60 = GAME_CDECL(function_72BA60); extern "C" void k3_0072BA60(x32::Cpu& c) { k3a_0072BA60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072BB00 = GAME_REGISTERS(STL_UninitFillN_Dwords); extern "C" void k3_0072BB00(x32::Cpu& c) { k3a_0072BB00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072D450 = GAME_MEMBER(function_72D450); extern "C" void k3_0072D450(x32::Cpu& c) { k3a_0072D450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072D730 = GAME_MEMBER(function_72D730); extern "C" void k3_0072D730(x32::Cpu& c) { k3a_0072D730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072E0A0 = GAME_MEMBER(STL_Vector_InsertN); extern "C" void k3_0072E0A0(x32::Cpu& c) { k3a_0072E0A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092C7B0 = GAME_MEMBER(function_92C7B0); extern "C" void k3_0092C7B0(x32::Cpu& c) { k3a_0092C7B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00931EC0 = GAME_CDECL(function_931EC0); extern "C" void k3_00931EC0(x32::Cpu& c) { k3a_00931EC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00932230 = GAME_CDECL(function_932230); extern "C" void k3_00932230(x32::Cpu& c) { k3a_00932230(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

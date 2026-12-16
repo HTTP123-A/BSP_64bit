@@ -169,7 +169,7 @@ bool nodeMatrix(NodeAnimator* self, Matrix* to, s32 movement, float time) {
     if (!group) return false;
     Vec3 place = self->place, angles = self->angles, scale{1, 1, 1};
     samplePose(group, &place.x, &angles.x, &scale.x, time);
-    callRegisters(kMatrixFromPose, to, &place, {&angles, &scale});
+    callRegisters(::game::exe::fn::scene::matrixFromPose, to, &place, {&angles, &scale});
     return true;
 }
 bool nodeNumber(NodeAnimator* self, float* to, s32 movement, s32 track, float time) {
@@ -189,12 +189,12 @@ void tellLengths(NodeAnimator* self) {
 }
 void setAngles(NodeAnimator* self, const Vec3* angles) { self->angles = *angles; }
 void destroyAnimator(NodeAnimator* self) {
-    self->table = 0xD62E60;
+    self->table = ::game::exe::vtable::NodeAnimator;
     if (self->lengths) letGo(reinterpret_cast<ResourceItem*>(self->lengths.get()));
     self->lengths.address = 0;
     self->groups.destroy();
-    self->table = 0xD5C104;
-    call(kEndCounted, self);
+    self->table = ::game::exe::vtable::CountedObject;
+    call(::game::exe::fn::counted::end, self);
 }
 
 struct PackedFrame { float row[3][4]; };                                  // a matrix lying on its side, without the last row
@@ -204,16 +204,16 @@ Matrix matrixOf(const PackedFrame& f) {
 }
 bool packedMatrix(PackedAnimator* self, Matrix* to, s32 movement, float time) {
     if (!self->ready || !self->track) return false;
-    *to = matrixOf(*call<const PackedFrame*>(kPackedFrame, self->track, {movement, time}));
+    *to = matrixOf(*call<const PackedFrame*>(::game::exe::fn::scene::packedFrame, self->track, {movement, time}));
     return true;
 }
 bool packedNumber(PackedAnimator*, float*, s32, s32, float) { return false; }                    // only whole matrices are kept
-void packedTellLengths(PackedAnimator* self) { if (self->track) call(kPackedInclude, self->track, {self->lengths}); }
+void packedTellLengths(PackedAnimator* self) { if (self->track) call(::game::exe::fn::scene::packedInclude, self->track, {self->lengths}); }
 
 // ---- making and ending groups and tracks
 AnimationGroup* constructGroup(AnimationGroup* self, const String* name) {
-    call(kBeginItem, self);
-    self->table = 0xD62ED4;
+    call(::game::exe::fn::physics::startResource, self);
+    self->table = ::game::exe::vtable::ConstructGroupTable;
     self->name.construct(name->view());
     self->tracks = {};
     self->tracks.resize(kTrackCount);
@@ -228,20 +228,20 @@ template <class T> void deleteAll(Array<Ref<T>>& list) {                  // bac
     list.destroy();
 }
 void destroyGroup(AnimationGroup* self) {
-    self->table = 0xD62ED4;
+    self->table = ::game::exe::vtable::ConstructGroupTable;
     deleteAll(self->tracks);
     self->name.destroy();
-    call(kEndItem, self);
+    call(::game::exe::fn::physics::endResource, self);
 }
 void destroyTrack(AnimationTrack* self) {
     self->keys.destroy();
     self->name.destroy();
-    call(kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 void destroyAnimationItem(AnimationItem* self) {
-    self->table = 0xD6328C;
+    self->table = ::game::exe::vtable::DestroyAnimationItemTable;
     deleteAll(self->groups);
-    call(kEndItem, self);
+    call(::game::exe::fn::physics::endResource, self);
 }
 void reserveKeys(Array<AnimationKey>* self, s32 wanted) { self->reserve(wanted); }
 void resizeKeys(Array<AnimationKey>* self, s32 wanted) { self->resize(wanted); }
@@ -269,7 +269,7 @@ s32 trackNumber(const String& name) {
 }
 void readTrack(void*, NodeFile* file, AnimationGroup* group) {
     auto* track = static_cast<AnimationTrack*>(allocate(sizeof(AnimationTrack)));
-    track->table = 0xD632B0;
+    track->table = ::game::exe::vtable::ReadTrackTable;
     track->users = 1;
     track->name.construct();
     track->unused = 0;
@@ -303,8 +303,8 @@ void readAnimation(AnimationItem* self, NodeFile* file) {                 // a g
 }
 ResourceItem* readAnimationItem(void*, NodeFile* file) {
     auto* item = static_cast<AnimationItem*>(allocate(sizeof(AnimationItem)));
-    call(kBeginItem, item);
-    item->table = 0xD6328C;
+    call(::game::exe::fn::physics::startResource, item);
+    item->table = ::game::exe::vtable::DestroyAnimationItemTable;
     item->groups = {};
     readAnimation(item, file);
     return item;
@@ -317,18 +317,18 @@ void readBone(BoneItem* self, NodeFile* file) {
 }
 ResourceItem* readBoneItem(void*, NodeFile* file) {
     auto* item = static_cast<BoneItem*>(allocate(sizeof(BoneItem)));
-    call(kBeginItem, item);
-    item->table = 0xD632B8;
+    call(::game::exe::fn::physics::startResource, item);
+    item->table = ::game::exe::vtable::ReadBoneItemTable;
     item->name.construct();
     readBone(item, file);
     return item;
 }
 void destroyBone(BoneItem* self) {
     self->name.destroy();
-    call(kEndItem, self);
+    call(::game::exe::fn::physics::endResource, self);
 }
 struct TrackItem : ResourceItem { Array<Ref<void>> tracks; };
-void registerNames(TrackItem* self, void* registry) { for (Ref<void>& track : self->tracks) call(kRegisterName, registry, {call(kTrackName, track)}); }
+void registerNames(TrackItem* self, void* registry) { for (Ref<void>& track : self->tracks) call(::game::exe::fn::scene::registerName, registry, {call(::game::exe::fn::scene::trackName, track)}); }
 
 x32::Rep rows[] = {
     {0xB76CE0, "scene_animation", "sampleTrack", GAME_MEMBER(sampleTrack)},

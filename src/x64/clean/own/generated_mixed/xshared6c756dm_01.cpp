@@ -36,7 +36,7 @@ at6C7570:
     eax += edx;
     if (ebx < eax) goto at6C75CB;
 at6C75C6:
-    enter(c, esp, 0xBF6713u, 0x6C75CBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_6C756D + 0x5E);  // LIBCRT_unmatched_00bf6713
 at6C75CB:
     eax = memory<u32>(esi + 0xA8);
     ecx = memory<u32>(eax + ebp);
@@ -44,13 +44,13 @@ at6C75CB:
     if (memory<u32>(ecx + 0x9D4) != edx) goto at6C764D;
     edi = eax;
     if (edi <= memory<u32>(esi + 0xAC)) goto at6C75EF;
-    enter(c, esp, 0xBF6713u, 0x6C75EFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_6C756D + 0x82);  // LIBCRT_unmatched_00bf6713
 at6C75EF:
     edi += ebp;
     if (edi > memory<u32>(esi + 0xAC)) goto at6C7601;
     if (edi >= memory<u32>(esi + 0xA8)) goto at6C7606;
 at6C7601:
-    enter(c, esp, 0xBF6713u, 0x6C7606u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_6C756D + 0x99);  // LIBCRT_unmatched_00bf6713
 at6C7606:
     edx = memory<u32>(esi + 0xAC);
     eax = edi + 0x14;
@@ -71,7 +71,7 @@ at6C7616:
     ecx += 0x14u;
     if (eax != edx) goto at6C7616;
 at6C763C:
-    memory<u32>(esi + 0xAC) += 0xFFFFFFECu;
+    memory<u32>(esi + 0xAC) += u32(-20);
     edi = memory<u32>(esp + 0x14);
     ebx -= 1;
     ebp -= 0x14u;
@@ -83,7 +83,7 @@ at6C7658:
     if (edi == 0) goto at6C7667;
     memory<u32>(edi + 0x18) += 0xFFFFFFFFu;
     push(c, edi);
-    enter(c, esp, memory<u32>(0xCE2210u), 0x6C7667u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::shared::fn_6C756D + 0xFA);
 at6C7667:
     edi = pop(c);
     esi = pop(c);
@@ -94,7 +94,7 @@ at6C7667:
 }
 
 x32::Rep rows[] = {
-    {0x6C756D, "auto_mixed", "sub_6C756D", enter_6C756D},
+    {s32(game::exe::fn::shared::fn_6C756D), "auto_mixed", "sub_6C756D", enter_6C756D},
 };
 const bool installed = install(rows);
 }  // namespace

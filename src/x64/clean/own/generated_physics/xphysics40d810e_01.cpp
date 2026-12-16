@@ -82,11 +82,11 @@ s32 ReturnZero_PopEight(u32, u32) {
 
 // 6F9D40
 bool ConvexObject_IsKindOf(s32 arg1) {
-    auto* object = pointer<Object_11>(0xE19A98);
+    auto* object = pointer<Object_11>(game::exe::var::physics::kinds);
     for (;;) {
         if (object->field_0 == arg1) return true;
         object = advance(object, 4);
-        if (object == pointer<Object_11>(0xE19AA4)) return false;
+        if (object == pointer<Object_11>(game::exe::var::physics::kindsEnd)) return false;
     }
 }
 
@@ -279,18 +279,18 @@ void Unknown_ConvexPayloadArrays_Read_6FA910(Unknown* self, s32* to, Object_9* o
 void enter_40EEF0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_Vector4_SetCapacity(incoming<s32>(c.eax), incoming<Object_2*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0x40D810, "auto_physics", "Unwind_0040d810", GAME_MEMBER(Unwind_0040d810)},
-    {0x40EEF0, "auto_physics", "DYN_Vector4_SetCapacity", enter_40EEF0},
-    {0x446EF0, "auto_physics", "function_446EF0", GAME_MEMBER(function_446EF0)},
-    {0x6F9AC0, "auto_physics", "ConvexObject_ReadU16Array", GAME_REGISTERS(ConvexObject_ReadU16Array)},
-    {0x6F9B20, "auto_physics", "ConvexObject_ReadRecord14", GAME_REGISTERS(ConvexObject_ReadRecord14)},
-    {0x6F9CD0, "auto_physics", "ConvexObject_Construct", GAME_MEMBER(ConvexObject_Construct)},
-    {0x6F9D20, "auto_physics", "ReturnZero_PopEight", GAME_STDCALL(ReturnZero_PopEight)},
-    {0x6F9D40, "auto_physics", "ConvexObject_IsKindOf", GAME_STDCALL(ConvexObject_IsKindOf)},
-    {0x6F9D70, "auto_physics", "ConvexObject_Destruct", GAME_MEMBER(ConvexObject_Destruct)},
-    {0x6F9EE0, "auto_physics", "ConvexObject_ComputeBounds", GAME_MEMBER(ConvexObject_ComputeBounds)},
-    {0x6FA7F0, "auto_physics", "Unknown_ConvexPayloadArrays_Read_6FA7F0", GAME_REGISTERS(Unknown_ConvexPayloadArrays_Read_6FA7F0)},
-    {0x6FA910, "auto_physics", "Unknown_ConvexPayloadArrays_Read_6FA910", GAME_REGISTERS(Unknown_ConvexPayloadArrays_Read_6FA910)},
+    {EXE_ROW(fn::physics::Unwind_0040d810), "auto_physics", "Unwind_0040d810", GAME_MEMBER(Unwind_0040d810)},
+    {s32(game::exe::fn::other::DYN_Vector4_SetCapacity_0040EEF0), "auto_physics", "DYN_Vector4_SetCapacity", enter_40EEF0},
+    {EXE_ROW(fn::physics::function_446EF0), "auto_physics", "function_446EF0", GAME_MEMBER(function_446EF0)},
+    {EXE_ROW(fn::other::BSP_ConvexObject_ReadU16Array), "auto_physics", "ConvexObject_ReadU16Array", GAME_REGISTERS(ConvexObject_ReadU16Array)},
+    {EXE_ROW(fn::other::BSP_ConvexObject_ReadRecord14), "auto_physics", "ConvexObject_ReadRecord14", GAME_REGISTERS(ConvexObject_ReadRecord14)},
+    {EXE_ROW(fn::physics::ConvexObject_Construct), "auto_physics", "ConvexObject_Construct", GAME_MEMBER(ConvexObject_Construct)},
+    {EXE_ROW(fn::physics::ReturnZero_PopEight), "auto_physics", "ReturnZero_PopEight", GAME_STDCALL(ReturnZero_PopEight)},
+    {EXE_ROW(fn::physics::ConvexObject_IsKindOf), "auto_physics", "ConvexObject_IsKindOf", GAME_STDCALL(ConvexObject_IsKindOf)},
+    {EXE_ROW(fn::physics::ConvexObject_Destruct), "auto_physics", "ConvexObject_Destruct", GAME_MEMBER(ConvexObject_Destruct)},
+    {EXE_ROW(fn::other::BSP_ConvexObject_ComputeBounds), "auto_physics", "ConvexObject_ComputeBounds", GAME_MEMBER(ConvexObject_ComputeBounds)},
+    {EXE_ROW(fn::weapons::Unknown_ConvexPayloadArrays_Read_006fa7f0), "auto_physics", "Unknown_ConvexPayloadArrays_Read_6FA7F0", GAME_REGISTERS(Unknown_ConvexPayloadArrays_Read_6FA7F0)},
+    {EXE_ROW(fn::weapons::Unknown_ConvexPayloadArrays_Read_006fa910), "auto_physics", "Unknown_ConvexPayloadArrays_Read_6FA910", GAME_REGISTERS(Unknown_ConvexPayloadArrays_Read_6FA910)},
 };
 const bool installed = install(rows);
 }  // namespace

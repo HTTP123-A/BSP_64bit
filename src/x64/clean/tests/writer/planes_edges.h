@@ -57,13 +57,13 @@ inline void makeEdges(u32 function, Plane* p, Random& r) {
         if (!rare) break;
         for (Holder& h : w.holders) h.previous.address = h.next.address = 0;
         w.holderList.count = function == 0x6BF880 ? 1 : 0; w.holderList.first.address = w.holderList.last.address = function == 0x6BF880 ? addressOf(&w.holders[0]) : 0;
-        global<HolderList>(calls::kHolders) = w.holderList;
+        global<HolderList>(::game::exe::var::planes::holders) = w.holderList;
         break;
-    case 0x6C8800: if (rare) global<HolderList>(calls::kHolders) = {}; if (r.chance(30)) w.holders[1].base.address = 0; break;
+    case 0x6C8800: if (rare) global<HolderList>(::game::exe::var::planes::holders) = {}; if (r.chance(30)) w.holders[1].base.address = 0; break;
     case 0x6C0840: case 0x6C45C0: case 0x6C46B0: case 0x6C5E20:
         at<float>(w.tuning, 0x500) = r.number(20, 1800);
         if (rare) at<s32>(&w.ship, 0x54) = 2;
-        if (function == 0x6C0840 && r.chance(10)) global<HolderList>(calls::kHolders) = {};
+        if (function == 0x6C0840 && r.chance(10)) global<HolderList>(::game::exe::var::planes::holders) = {};
         if (function == 0x6C0840 && r.chance(10)) w.holders[1].base.address = 0;
         break;
     case 0x6C7210: if (rare) base->slotCount = 0; break;

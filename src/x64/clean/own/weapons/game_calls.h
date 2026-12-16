@@ -255,7 +255,7 @@ inline Effect* startEffect(EffectDescription* d, const Vec3* place) {
     return *fastcall<Ptr32<Effect>*, exe::fn::effect::startAtPlace>(&room, addressOf(game()->effects), handOver(d), place, 0, 0);
 }
 inline void keepEffect(Ptr32<Effect>* place, const Ptr32<Effect>* effect) { thiscall<void, exe::fn::effect::keepEffect>(place, effect); }
-inline void setLoudness(Effect* effect, float part) { thiscall<void, exe::fn::effect::setLoudness>(effect, part); }              // ?
+inline void setLoudness(Effect* effect, float part) { thiscall<void, exe::fn::gunEffectSet::setMix>(effect, part); }              // ?
 inline void moveEffect(Effect* effect, const Matrix* place) { thiscall<void, exe::fn::effect::moveEffect>(effect, place); }
 inline void shakeCamera(Entity* camera, float strength) { thiscall<void, exe::fn::effect::shakeCamera>(camera, strength); }
 inline Loaded* makeLoaded(void* description) { return vcall<Loaded*, 8>(description, 0, 1.0f); }

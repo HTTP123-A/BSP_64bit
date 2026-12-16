@@ -58,7 +58,7 @@ BotTaskKamikaze* BotTaskKamikaze_Construct(BotTaskKamikaze* self, Object_6* obje
     auto* botApproachKamikaze = &self->field_3F8;
     exe::BotApproachKamikaze_Construct(botApproachKamikaze, object, arg2);
     auto* profile = self->field_3F8.profile.get();
-    self->field_0 = 0xd1fd40;
+    self->field_0 = game::exe::var::rdata::rdata_D1FD40;
     botApproachKamikaze->speedRatio24 = kTable_BotTaskKamikaze;
     self->field_3F8.field_DC.profileWord00 = kTable_BotTaskKamikaze_;
     BotStateFollow* botStateFollow{};
@@ -91,7 +91,7 @@ bool BotStateKamikazeGoTowards_ReadyForAim(BotStateKamikazeGoTowards* self) {
 
 // 9AF060
 s32 BotTaskKamikaze_CommandClass() {
-    return 0xe08f50;
+    return s32(game::exe::var::ai::withValue2);
 }
 
 // 9AF080
@@ -198,7 +198,7 @@ s32 BotTaskKamikaze_CommandStillValid(BotTaskKamikaze* self) {
     auto* precisionMul24 = self->field_3F8.precisionMul24.get();
     if (!precisionMul24) return 2;
     auto* result = callVirtual<WeaponDirector*>(precisionMul24, 69);
-    if (result && (exe::WeaponDirector_CurrentCommand(result) == 0xe08f50 || exe::WeaponDirector_CurrentCommand(result) == 0xe08f78)) {
+    if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::withValue2 || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
         auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         auto* child_80 = self->field_3F8.field_80.get();
         if (!child_80 || resolveObject == child_80) return 1;
@@ -216,18 +216,18 @@ s32 BotTaskKamikaze_Describe(BotTaskKamikaze* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9AEC50, "auto_ai", "BotTask_MakeDropKamikazeFromBag", GAME_STDCALL(BotTask_MakeDropKamikazeFromBag)},
-    {0x9AED20, "auto_ai", "BotApproachKamikaze_Construct", GAME_MEMBER(BotApproachKamikaze_Construct)},
-    {0x9AEEF0, "auto_ai", "BotTaskKamikaze_Construct", GAME_MEMBER(BotTaskKamikaze_Construct)},
-    {0x9AEFC0, "auto_ai", "BotStateKamikazeGoTowards_ReadyForAim", GAME_MEMBER(BotStateKamikazeGoTowards_ReadyForAim)},
-    {0x9AF060, "auto_ai", "BotTaskKamikaze_CommandClass", GAME_STDCALL(BotTaskKamikaze_CommandClass)},
-    {0x9AF080, "auto_ai", "BotTaskKamikaze_Name", GAME_STDCALL(BotTaskKamikaze_Name)},
-    {0x9AF2F0, "auto_ai", "BotTaskKamikaze_WaitValue", GAME_MEMBER(BotTaskKamikaze_WaitValue)},
-    {0x9AF310, "auto_ai", "BotTaskKamikaze_UpdateState", GAME_MEMBER(BotTaskKamikaze_UpdateState)},
-    {0x9AF480, "auto_ai", "BotTaskKamikaze_UpdateCruiseProfile", GAME_MEMBER(BotTaskKamikaze_UpdateCruiseProfile)},
-    {0x9AF510, "auto_ai", "BotTaskKamikaze_Arm", GAME_MEMBER(BotTaskKamikaze_Arm)},
-    {0x9AF560, "auto_ai", "BotTaskKamikaze_CommandStillValid", GAME_MEMBER(BotTaskKamikaze_CommandStillValid)},
-    {0x9AF670, "auto_ai", "BotTaskKamikaze_Describe", GAME_MEMBER(BotTaskKamikaze_Describe)},
+    {EXE_ROW(fn::ai::BotTask_MakeDropKamikazeFromBag), "auto_ai", "BotTask_MakeDropKamikazeFromBag", GAME_STDCALL(BotTask_MakeDropKamikazeFromBag)},
+    {EXE_ROW(fn::other::BSP_BotApproachKamikaze_Construct), "auto_ai", "BotApproachKamikaze_Construct", GAME_MEMBER(BotApproachKamikaze_Construct)},
+    {EXE_ROW(fn::ai::BSP_BotTaskKamikaze_Construct), "auto_ai", "BotTaskKamikaze_Construct", GAME_MEMBER(BotTaskKamikaze_Construct)},
+    {EXE_ROW(fn::other::BSP_BotStateKamikazeGoTowards_ReadyForAim), "auto_ai", "BotStateKamikazeGoTowards_ReadyForAim", GAME_MEMBER(BotStateKamikazeGoTowards_ReadyForAim)},
+    {EXE_ROW(fn::ai::BotTaskKamikaze_CommandClass), "auto_ai", "BotTaskKamikaze_CommandClass", GAME_STDCALL(BotTaskKamikaze_CommandClass)},
+    {EXE_ROW(fn::ai::BotTaskKamikaze_Name), "auto_ai", "BotTaskKamikaze_Name", GAME_STDCALL(BotTaskKamikaze_Name)},
+    {EXE_ROW(fn::ai::BotTaskKamikaze_WaitValue), "auto_ai", "BotTaskKamikaze_WaitValue", GAME_MEMBER(BotTaskKamikaze_WaitValue)},
+    {EXE_ROW(fn::ai::BSP_BotTaskKamikaze_UpdateState), "auto_ai", "BotTaskKamikaze_UpdateState", GAME_MEMBER(BotTaskKamikaze_UpdateState)},
+    {EXE_ROW(fn::ai::BotTaskKamikaze_UpdateCruiseProfile), "auto_ai", "BotTaskKamikaze_UpdateCruiseProfile", GAME_MEMBER(BotTaskKamikaze_UpdateCruiseProfile)},
+    {EXE_ROW(fn::ai::BotTaskKamikaze_Arm), "auto_ai", "BotTaskKamikaze_Arm", GAME_MEMBER(BotTaskKamikaze_Arm)},
+    {EXE_ROW(fn::ai::BotTaskKamikaze_CommandStillValid), "auto_ai", "BotTaskKamikaze_CommandStillValid", GAME_MEMBER(BotTaskKamikaze_CommandStillValid)},
+    {EXE_ROW(fn::ai::BotTaskKamikaze_Describe), "auto_ai", "BotTaskKamikaze_Describe", GAME_MEMBER(BotTaskKamikaze_Describe)},
 };
 extern "C" const x32::Fn k3a_009AEEF0 = GAME_MEMBER(BotTaskKamikaze_Construct); extern "C" void k3_009AEEF0(x32::Cpu& c) { k3a_009AEEF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AF310 = GAME_MEMBER(BotTaskKamikaze_UpdateState); extern "C" void k3_009AF310(x32::Cpu& c) { k3a_009AF310(c); }   // K3 direct target

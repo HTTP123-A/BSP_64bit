@@ -5,23 +5,23 @@
 #include "xnetwork766550e_types.h"
 
 namespace game::xnetwork766550e {
-constexpr u32 kTable_NetEntityCreateMessage = 0xD03720;   // table of functions
-constexpr u32 kTable_SessionMessage = 0xD0370C;   // table of functions
-constexpr u32 kTable_SessionMessage66 = 0xD03740;   // table of functions
-constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
-constexpr u32 kTable_SessionMessage_ = 0xD02C68;   // table of functions
-constexpr u32 kTable_SessionMessage__ = 0xCFAE84;   // table of functions
-constexpr u32 kTable_SessionMessage___ = 0xD0189C;   // table of functions
-constexpr u32 kTable_SessionMessage____ = 0xCF8EB8;   // table of functions
-constexpr u32 kText_bL = 0xCE7608;   // "`bL"
-constexpr u32 kText_u = 0xD01324;   // "`,u"
-inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(0xE188A8);
+constexpr u32 kTable_NetEntityCreateMessage = game::exe::var::rdata::rdata_D03720;   // table of functions
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_D0370C;   // table of functions
+constexpr u32 kTable_SessionMessage66 = game::exe::var::rdata::rdata_D03740;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table of functions
+constexpr u32 kTable_SessionMessage_ = game::exe::var::rdata::rdata_D02C68;   // table of functions
+constexpr u32 kTable_SessionMessage__ = game::exe::var::rdata::rdata_CFAE84;   // table of functions
+constexpr u32 kTable_SessionMessage___ = game::exe::var::rdata::rdata_D0189C;   // table of functions
+constexpr u32 kTable_SessionMessage____ = game::exe::var::rdata::rdata_CF8EB8;   // table of functions
+constexpr u32 kText_bL = game::exe::var::text::bL;   // "`bL"
+constexpr u32 kText_u = game::exe::var::rdata::rdata_D01324;   // "`,u"
+inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(game::exe::var::theGame);
 namespace exe {
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 function_4C1F50() { return call<s32>(0x4C1F50, 0); }
-inline s32 function_766790(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x766790, self, {a1, a2, a3, a4, a5}); }
-inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x766AA0, self, {a1, a2, a3, a4}); }
-inline s32 SessionMessage_SHIP_CREATE_ConstructForRead(Word self) { return callVia<s32>(k3_0080E2C0, 0x80E2C0, self); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 function_4C1F50() { return callVia<s32>(k3_004C1F50, game::exe::fn::other::fn_4C1F50, 0); }
+inline s32 function_766790(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00766790, game::exe::fn::network::fn_766790, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00766AA0, game::exe::fn::other::STL_Vector_InsertN_00766aa0, self, {a1, a2, a3, a4}); }
+inline s32 SessionMessage_SHIP_CREATE_ConstructForRead(Word self) { return callVia<s32>(k3_0080E2C0, game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_ConstructForRead, self); }
 }
 }

@@ -7,7 +7,7 @@
 namespace game::xscript780d10e {
 
 namespace exe {
-inline s32 lua_key_copy(Word self, Word a1) { return callVia<s32>(k3_00884EF0, 0x884EF0, self, {a1}); }
-inline s32 variant_copy_construct(Word self, Word a1) { return callVia<s32>(k3_00886DA0, 0x886DA0, self, {a1}); }
+inline s32 lua_key_copy(Word self, Word a1) { return callVia<s32>(k3_00884EF0, game::exe::fn::script::lua_key_copy_00884ef0, self, {a1}); }
+inline s32 variant_copy_construct(Word self, Word a1) { return callVia<s32>(k3_00886DA0, game::exe::fn::other::variant_copy_construct_00886da0, self, {a1}); }
 }
 }

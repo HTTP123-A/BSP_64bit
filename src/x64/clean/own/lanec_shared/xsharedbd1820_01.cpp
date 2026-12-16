@@ -43,7 +43,7 @@ String* AssertionRecord_FormatContext(AssertionRecord* self, String* string) {
         exe::NativeString_Resize(&string2, 1, 1);
         auto* characters = string2.characters.get();
         const s32 length2 = string2.length;
-        if (characters) std::memcpy(characters, pointer<void>(0xCFD354u), u32(length2 + 1));
+        if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_CFD354), u32(length2 + 1));
         if (length2 != 0) {
             const s32 length3 = string->length;
             exe::NativeString_Resize(string, length2 + length3, 1);
@@ -65,7 +65,7 @@ String* AssertionRecord_FormatContext(AssertionRecord* self, String* string) {
         exe::NativeString_Resize(&string3, 1, 1);
         auto* characters2 = string3.characters.get();
         const s32 length5 = string3.length;
-        if (characters2) std::memcpy(characters2, pointer<void>(0xCE55BCu), u32(length5 + 1));
+        if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::rdata::rdata_CE55BC), u32(length5 + 1));
         if (length5 != 0) {
             const s32 length6 = string->length;
             exe::NativeString_Resize(string, length6 + length5, 1);
@@ -121,12 +121,12 @@ void StorageOperation_EmptyContinuation() {
 }
 
 x32::Rep rows[] = {
-    {0xBD1820, "lanec_shared", "owner_default_slot3", GAME_STDCALL(owner_default_slot3)},
-    {0xBD1830, "lanec_shared", "NativeTaggedBCBD_ReturnByteOneRetainUpperEAX", GAME_STDCALL(NativeTaggedBCBD_ReturnByteOneRetainUpperEAX)},
-    {0xBD2390, "lanec_shared", "NativeString_CopyConstructInto", GAME_MEMBER(NativeString_CopyConstructInto)},
-    {0xBD23E0, "lanec_shared", "AssertionRecord_FormatContext", GAME_MEMBER(AssertionRecord_FormatContext)},
-    {0xBD30E0, "lanec_shared", "RefCounted_InvokeDeletingDestructor", GAME_MEMBER(RefCounted_InvokeDeletingDestructor)},
-    {0xBD53C0, "lanec_shared", "StorageOperation_EmptyContinuation", GAME_STDCALL(StorageOperation_EmptyContinuation)},
+    {EXE_ROW(fn::shared::owner_default_slot3), "lanec_shared", "owner_default_slot3", GAME_STDCALL(owner_default_slot3)},
+    {EXE_ROW(fn::shared::NativeTaggedBCBD_ReturnByteOneRetainUpperEAX), "lanec_shared", "NativeTaggedBCBD_ReturnByteOneRetainUpperEAX", GAME_STDCALL(NativeTaggedBCBD_ReturnByteOneRetainUpperEAX)},
+    {EXE_ROW(fn::shared::NativeString_CopyConstructInto), "lanec_shared", "NativeString_CopyConstructInto", GAME_MEMBER(NativeString_CopyConstructInto)},
+    {EXE_ROW(fn::shared::AssertionRecord_FormatContext), "lanec_shared", "AssertionRecord_FormatContext", GAME_MEMBER(AssertionRecord_FormatContext)},
+    {EXE_ROW(fn::shared::RefCounted_InvokeDeletingDestructor), "lanec_shared", "RefCounted_InvokeDeletingDestructor", GAME_MEMBER(RefCounted_InvokeDeletingDestructor)},
+    {EXE_ROW(fn::session::nothingToDo), "lanec_shared", "StorageOperation_EmptyContinuation", GAME_STDCALL(StorageOperation_EmptyContinuation)},
 };
 const bool installed = install(rows);
 }  // namespace

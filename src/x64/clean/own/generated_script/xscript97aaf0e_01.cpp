@@ -39,8 +39,8 @@ void FireSubscription_Destruct(FireSubscription* self) {
 }
 
 x32::Rep rows[] = {
-    {0x97AAF0, "auto_script", "FireSubscription_Construct", GAME_MEMBER(FireSubscription_Construct)},
-    {0x97AB70, "auto_script", "FireSubscription_Destruct", GAME_MEMBER(FireSubscription_Destruct)},
+    {EXE_ROW(fn::script::FireSubscription_Construct), "auto_script", "FireSubscription_Construct", GAME_MEMBER(FireSubscription_Construct)},
+    {EXE_ROW(fn::script::FireSubscription_Destruct), "auto_script", "FireSubscription_Destruct", GAME_MEMBER(FireSubscription_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

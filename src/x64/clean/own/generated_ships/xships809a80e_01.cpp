@@ -53,9 +53,9 @@ Object_8* ShipSyncState_GetOrCreate(Object_7* holder) {
 }
 
 x32::Rep rows[] = {
-    {0x809A80, "auto_ships", "RepairZoneArea_Contains", GAME_MEMBER(RepairZoneArea_Contains)},
-    {0x80E0F0, "auto_ships", "UnitInstance_GetBodyAxisSpeed", GAME_MEMBER(UnitInstance_GetBodyAxisSpeed)},
-    {0x80E240, "auto_ships", "ShipSyncState_GetOrCreate", GAME_STDCALL(ShipSyncState_GetOrCreate)},
+    {EXE_ROW(fn::repairZoneArea::contains), "auto_ships", "RepairZoneArea_Contains", GAME_MEMBER(RepairZoneArea_Contains)},
+    {EXE_ROW(fn::ships::UnitInstance_GetBodyAxisSpeed), "auto_ships", "UnitInstance_GetBodyAxisSpeed", GAME_MEMBER(UnitInstance_GetBodyAxisSpeed)},
+    {EXE_ROW(fn::ships::BSP_ShipSyncState_GetOrCreate), "auto_ships", "ShipSyncState_GetOrCreate", GAME_STDCALL(ShipSyncState_GetOrCreate)},
 };
 extern "C" const x32::Fn k3a_0080E240 = GAME_STDCALL(ShipSyncState_GetOrCreate); extern "C" void k3_0080E240(x32::Cpu& c) { k3a_0080E240(c); }   // K3 direct target
 const bool installed = install(rows);

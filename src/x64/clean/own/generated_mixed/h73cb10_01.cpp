@@ -43,7 +43,7 @@ void Application_MountPackages() {
 }
 
 x32::Rep rows[] = {
-    {0x73CB10, "auto_mixed", "Application_MountPackages", GAME_STDCALL(Application_MountPackages)},
+    {EXE_ROW(fn::app::BSP_Application_MountPackages), "auto_mixed", "Application_MountPackages", GAME_STDCALL(Application_MountPackages)},
 };
 const bool installed = install(rows);
 }  // namespace

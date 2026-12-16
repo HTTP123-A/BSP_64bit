@@ -149,7 +149,7 @@ void Dyn_LCPSolver2_SolveNormalRows(Object_1* object) {
 }
 
 x32::Rep rows[] = {
-    {0xC431D0, "lanec_physics", "Dyn_LCPSolver2_SolveNormalRows", GAME_STDCALL(Dyn_LCPSolver2_SolveNormalRows)},
+    {EXE_ROW(fn::other::Dyn_LCPSolver2_SolveNormalRows), "lanec_physics", "Dyn_LCPSolver2_SolveNormalRows", GAME_STDCALL(Dyn_LCPSolver2_SolveNormalRows)},
 };
 const bool installed = install(rows);
 }  // namespace

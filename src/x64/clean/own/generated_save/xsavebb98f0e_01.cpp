@@ -192,16 +192,16 @@ void enter_BBBB90(Cpu& c) { enterPrivate(c, 0, [&] { return MsarProvider_Validat
 void enter_BBBBF0(Cpu& c) { enterPrivate(c, 2, [&] { return ArchivePath_IsMsarArchive(incoming<s32>(c.edi), incomingArgument<String*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xBB98F0, "auto_save", "MpkgProvider_EnumerateNames", GAME_MEMBER(MpkgProvider_EnumerateNames)},
-    {0xBB9920, "auto_save", "MPKG_OpenDecodedArchive", GAME_MEMBER(MPKG_OpenDecodedArchive)},
-    {0xBB9C10, "auto_save", "MpkgArchive_Destroy", enter_BB9C10},
-    {0xBBB020, "auto_save", "function_BBB020", GAME_REGISTERS(function_BBB020)},
-    {0xBBB5B0, "auto_save", "MsarProvider_Construct", GAME_MEMBER(MsarProvider_Construct)},
-    {0xBBB660, "auto_save", "MsarProvider_Destroy", GAME_MEMBER(MsarProvider_Destroy)},
-    {0xBBBB90, "auto_save", "MsarProvider_ValidateArchive", enter_BBBB90},
-    {0xBBBBF0, "auto_save", "ArchivePath_IsMsarArchive", enter_BBBBF0},
-    {0xBD3580, "auto_save", "StorageOperation_Update", GAME_MEMBER(StorageOperation_Update)},
-    {0xBD4BF0, "auto_save", "Matrix4x4_Equals", GAME_MEMBER(Matrix4x4_Equals)},
+    {EXE_ROW(fn::save::MpkgProvider_EnumerateNames), "auto_save", "MpkgProvider_EnumerateNames", GAME_MEMBER(MpkgProvider_EnumerateNames)},
+    {EXE_ROW(fn::files::BSP_MPKG_OpenDecodedArchive), "auto_save", "MPKG_OpenDecodedArchive", GAME_MEMBER(MPKG_OpenDecodedArchive)},
+    {s32(game::exe::fn::files::BSP_MpkgArchive_Destroy), "auto_save", "MpkgArchive_Destroy", enter_BB9C10},
+    {EXE_ROW(fn::save::fn_BBB020), "auto_save", "function_BBB020", GAME_REGISTERS(function_BBB020)},
+    {EXE_ROW(fn::other::BSP_MsarProvider_Construct), "auto_save", "MsarProvider_Construct", GAME_MEMBER(MsarProvider_Construct)},
+    {EXE_ROW(fn::other::BSP_MsarProvider_Destroy), "auto_save", "MsarProvider_Destroy", GAME_MEMBER(MsarProvider_Destroy)},
+    {s32(game::exe::fn::files::BSP_MsarProvider_ValidateArchive), "auto_save", "MsarProvider_ValidateArchive", enter_BBBB90},
+    {s32(game::exe::fn::files::BSP_ArchivePath_IsMsarArchive), "auto_save", "ArchivePath_IsMsarArchive", enter_BBBBF0},
+    {EXE_ROW(fn::save::StorageOperation_Update), "auto_save", "StorageOperation_Update", GAME_MEMBER(StorageOperation_Update)},
+    {EXE_ROW(fn::other::BSP_Matrix4x4_Equals), "auto_save", "Matrix4x4_Equals", GAME_MEMBER(Matrix4x4_Equals)},
 };
 extern "C" const x32::Fn k3a_00BB9920 = GAME_MEMBER(MPKG_OpenDecodedArchive); extern "C" void k3_00BB9920(x32::Cpu& c) { k3a_00BB9920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBB020 = GAME_REGISTERS(function_BBB020); extern "C" void k3_00BBB020(x32::Cpu& c) { k3a_00BBB020(c); }   // K3 direct target

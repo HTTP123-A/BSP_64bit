@@ -11,7 +11,7 @@ void* ShipUnit_VSlot30_Sub72C(Battleship* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6DFD10, "auto_ships", "ShipUnit_VSlot30_Sub72C", GAME_MEMBER(ShipUnit_VSlot30_Sub72C)},
+    {EXE_ROW(fn::ships::ShipUnit_VSlot30_Sub72C), "auto_ships", "ShipUnit_VSlot30_Sub72C", GAME_MEMBER(ShipUnit_VSlot30_Sub72C)},
 };
 const bool installed = install(rows);
 }  // namespace

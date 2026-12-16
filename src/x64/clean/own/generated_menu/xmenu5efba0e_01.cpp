@@ -62,7 +62,7 @@ at5EFF30:
     word14 = 1;
     word18 = eax;
     ecx = ebp;
-    enter(c, entry - 0x18, 0x41DD40u, 0x5EFF4Cu);  // NativeString_Resize
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::menu::fn_5EFF10 + 0x3C);  // NativeString_Resize
     if (memory<u32>(edi) == 0) goto at5EFF65;
     ecx = memory<u32>(ebp);
     edx = memory<u32>(esi - 4);
@@ -70,14 +70,14 @@ at5EFF30:
     word14 = ecx;
     word18 = edx;
     word1C = eax;
-    enter(c, entry - 0x1C, 0xBF7680u, 0x5EFF62u);  // _memcpy
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::menu::fn_5EFF10 + 0x52);  // _memcpy
 at5EFF65:
     if (ebx == esi) goto at5EFF8D;
     ecx = memory<u32>(esi);
     word14 = 1;
     word18 = ecx;
     ecx = ebx;
-    enter(c, entry - 0x18, 0x41DD40u, 0x5EFF75u);  // NativeString_Resize
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::menu::fn_5EFF10 + 0x65);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto at5EFF8D;
     edx = memory<u32>(ebx);
     eax = memory<u32>(esi + 4);
@@ -85,7 +85,7 @@ at5EFF65:
     word14 = edx;
     word18 = eax;
     word1C = ecx;
-    enter(c, entry - 0x1C, 0xBF7680u, 0x5EFF8Au);  // _memcpy
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::menu::fn_5EFF10 + 0x7A);  // _memcpy
 at5EFF8D:
     if (edi != arg1) goto at5EFF30;
     esi = word10;
@@ -103,11 +103,11 @@ at5EFF9A:
 // 5F0090
 void OptionsScreen_ShowRestartNotice() {
     String string3{};
-    string3.construct(pointer<char>(0xCE3A0Cu));
+    string3.construct(pointer<char>(game::exe::var::strings::empty));
     String string2{};
     string2.construct(pointer<char>(kText_FE_opt_restart));
     String string{};
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
     exe::MenuPromptScreen_Raise(singleton, 0, &string2, 2, 0, 0, &string3, 0, 0, string.length, string.characters, 1);
     string2.destroy();
@@ -166,7 +166,7 @@ void OptionsScreen_SetRowValueText(OptionsScreen* self, s32 arg1, s32 assign, s3
 void OptionsScreen_LeaveToMainMenu(OptionsScreen* self) {
     g_E19698->field_4 = 0;
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::MainMenuCommandBar_SetHelpLine(g_E1930C, &string);
     string.destroy();
     auto* object_10 = g_E198C4.get();
@@ -193,9 +193,9 @@ void OptionsScreen_SaveInputModifiers(OptionsScreen* self, s32 extra) {
     if (g_F88A30 != 0) {
         self = g_F8ABE8.get();
         if (exe::XenonSystemManager_HasSelectedUser(self)) {
-            exe::NativeString_Assign(&string3, 0xce3a0c);
+            exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(&string2, kText_FE_xbox_xsm_saveconfirm);
-            exe::NativeString_Assign(&string, 0xce3a0c);
+            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
             auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
             exe::MenuPromptScreen_Raise(singleton, 0, &string2, 1, kFunction_PromptResult_ApplyAndSaveSettings, 0, &string3, 0, 0, string.length, string.characters, 1);
             string2.destroy();
@@ -205,7 +205,7 @@ void OptionsScreen_SaveInputModifiers(OptionsScreen* self, s32 extra) {
     }
     exe::function_4C1710(self);
     exe::function_A4C2D0(1);
-    exe::Settings_ApplyAll(0xF88980u, extra);
+    exe::Settings_ApplyAll(game::exe::var::settingsObject, extra);
     exe::Settings_SaveToProfile(kFunction_StorageOperation_EmptyContinuation);
 }
 
@@ -214,11 +214,11 @@ void OptionsScreen_SaveInputModifiers(OptionsScreen* self, s32 extra) {
 void OptionsScreen_RefreshHelpLine() {
     struct { String part; u8 rest[160]; } string_{};
     String& string = string_.part;
-    advance(&string, 36)->construct(pointer<char>(0xCE3A90u));
-    advance(&string, 24)->construct(pointer<char>(0xCE3A90u));
-    advance(&string, 16)->construct(pointer<char>(0xCE3A90u));
-    advance(&string, 8)->construct(pointer<char>(0xCE3A90u));
-    string.construct(pointer<char>(0xCE3A90u));
+    advance(&string, 36)->construct(pointer<char>(game::exe::var::rdata::rdata_CE3A90));
+    advance(&string, 24)->construct(pointer<char>(game::exe::var::rdata::rdata_CE3A90));
+    advance(&string, 16)->construct(pointer<char>(game::exe::var::rdata::rdata_CE3A90));
+    advance(&string, 8)->construct(pointer<char>(game::exe::var::rdata::rdata_CE3A90));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE3A90));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, 0, &string, 1, 0, advance(&string, 8), 1, 0, advance(&string, 16), 1, 0, advance(&string, 24), 1, 0, advance(&string, 36), 1);
     string.destroy();
@@ -244,8 +244,8 @@ void OptionsScreen_RefreshHelpLine() {
     s32 value{};
     if (global_E19650 == 0) {
         exe::NativeString_Assign(advance(&string, 156), kText_globals_back);
-        exe::NativeString_Assign(advance(&string, 140), 0xce3a0c);
-        exe::NativeString_Assign(advance(&string, 124), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 140), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(advance(&string, 124), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 108), kText_globals_navigate);
         exe::NativeString_Assign(advance(&string, 92), kText_globals_select);
         auto* mainMenuCommandBar3 = g_E1930C.get();
@@ -283,7 +283,7 @@ void OptionsScreen_RefreshHelpLine() {
         exe::NativeString_Assign(advance(&string, 44), kText_globals_cancel);
         exe::NativeString_Assign(advance(&string, 116), kText_globals_change);
         exe::NativeString_Assign(advance(&string, 68), kText_globals_navigate);
-        exe::NativeString_Assign(advance(&string, 132), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 132), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 84), kText_globals_accept);
         auto* mainMenuCommandBar5 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar5, -94, advance(&string, 84), 0, 0, advance(&string, 132), 1, -77, advance(&string, 68), 1, -81, advance(&string, 116), 1, -93, advance(&string, 44), 2);
@@ -364,18 +364,18 @@ String* NativeString_ConstructSignedDecimal(String* self, s32 value) {
 void enter_5F0B90(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_SaveInputModifiers(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5EFBA0, "auto_menu", "NativeStringVector_FindCaseInsensitive", GAME_MEMBER(NativeStringVector_FindCaseInsensitive)},
-    {0x5EFF10, "auto_menu", "sub_5EFF10", enter_5EFF10},
-    {0x5F0090, "auto_menu", "OptionsScreen_ShowRestartNotice", GAME_STDCALL(OptionsScreen_ShowRestartNotice)},
-    {0x5F0250, "auto_menu", "OptionsScreen_Register", GAME_MEMBER(OptionsScreen_Register)},
-    {0x5F0390, "auto_menu", "OptionsScreen_FindAutoControlGroup", GAME_REGISTERS(OptionsScreen_FindAutoControlGroup)},
-    {0x5F0800, "auto_menu", "OptionsScreen_SetRowValueText", GAME_MEMBER(OptionsScreen_SetRowValueText)},
-    {0x5F0A80, "auto_menu", "OptionsScreen_LeaveToMainMenu", GAME_MEMBER(OptionsScreen_LeaveToMainMenu)},
-    {0x5F0B90, "auto_menu", "OptionsScreen_SaveInputModifiers", enter_5F0B90},
-    {0x5F0CD0, "auto_menu", "OptionsScreen_RefreshHelpLine", GAME_STDCALL(OptionsScreen_RefreshHelpLine)},
-    {0x5F1620, "auto_menu", "OptionsScreen_ShowValueArrows", GAME_STDCALL(OptionsScreen_ShowValueArrows)},
-    {0x5F1750, "auto_menu", "NativeString_FromUnsigned", GAME_MEMBER(NativeString_FromUnsigned)},
-    {0x5F1840, "auto_menu", "NativeString_ConstructSignedDecimal", GAME_MEMBER(NativeString_ConstructSignedDecimal)},
+    {EXE_ROW(fn::other::BSP_NativeStringVector_FindCaseInsensitive), "auto_menu", "NativeStringVector_FindCaseInsensitive", GAME_MEMBER(NativeStringVector_FindCaseInsensitive)},
+    {s32(game::exe::fn::menu::fn_5EFF10), "auto_menu", "sub_5EFF10", enter_5EFF10},
+    {EXE_ROW(fn::other::BSP_OptionsScreen_ShowRestartNotice), "auto_menu", "OptionsScreen_ShowRestartNotice", GAME_STDCALL(OptionsScreen_ShowRestartNotice)},
+    {EXE_ROW(fn::menu::OptionsScreen_Register), "auto_menu", "OptionsScreen_Register", GAME_MEMBER(OptionsScreen_Register)},
+    {EXE_ROW(fn::other::BSP_OptionsScreen_FindAutoControlGroup), "auto_menu", "OptionsScreen_FindAutoControlGroup", GAME_REGISTERS(OptionsScreen_FindAutoControlGroup)},
+    {EXE_ROW(fn::hud::BSP_OptionsScreen_SetRowValueText), "auto_menu", "OptionsScreen_SetRowValueText", GAME_MEMBER(OptionsScreen_SetRowValueText)},
+    {EXE_ROW(fn::hud::BSP_OptionsScreen_LeaveToMainMenu), "auto_menu", "OptionsScreen_LeaveToMainMenu", GAME_MEMBER(OptionsScreen_LeaveToMainMenu)},
+    {s32(game::exe::fn::optionsScreen::saveInputModifiers), "auto_menu", "OptionsScreen_SaveInputModifiers", enter_5F0B90},
+    {EXE_ROW(fn::optionsScreen::refreshHelpLine), "auto_menu", "OptionsScreen_RefreshHelpLine", GAME_STDCALL(OptionsScreen_RefreshHelpLine)},
+    {EXE_ROW(fn::other::BSP_OptionsScreen_ShowValueArrows), "auto_menu", "OptionsScreen_ShowValueArrows", GAME_STDCALL(OptionsScreen_ShowValueArrows)},
+    {EXE_ROW(fn::other::BSP_NativeString_FromUnsigned_005f1750), "auto_menu", "NativeString_FromUnsigned", GAME_MEMBER(NativeString_FromUnsigned)},
+    {EXE_ROW(fn::other::BSP_NativeString_ConstructSignedDecimal), "auto_menu", "NativeString_ConstructSignedDecimal", GAME_MEMBER(NativeString_ConstructSignedDecimal)},
 };
 extern "C" const x32::Fn k3a_005EFBA0 = GAME_MEMBER(NativeStringVector_FindCaseInsensitive); extern "C" void k3_005EFBA0(x32::Cpu& c) { k3a_005EFBA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F0390 = GAME_REGISTERS(OptionsScreen_FindAutoControlGroup); extern "C" void k3_005F0390(x32::Cpu& c) { k3a_005F0390(c); }   // K3 direct target

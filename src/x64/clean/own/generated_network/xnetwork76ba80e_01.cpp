@@ -162,18 +162,18 @@ void Session_BroadcastQueuedMessages(Session* self) {
 }
 
 x32::Rep rows[] = {
-    {0x76BA80, "auto_network", "SessionMessage28_BuildSwapSlotRefuse", GAME_MEMBER(SessionMessage28_BuildSwapSlotRefuse)},
-    {0x76BB60, "auto_network", "SessionMessage23_ConstructFromSettings", GAME_MEMBER(SessionMessage23_ConstructFromSettings)},
-    {0x76BC40, "auto_network", "SessionMessage11_ConstructWithValue", GAME_MEMBER(SessionMessage11_ConstructWithValue)},
-    {0x76BD70, "auto_network", "SessionMessage2D_ResolveEntity", GAME_MEMBER(SessionMessage2D_ResolveEntity)},
-    {0x76BFE0, "auto_network", "SessionMessage40_BuildMuteRemoteVoice", GAME_MEMBER(SessionMessage40_BuildMuteRemoteVoice)},
-    {0x76C190, "auto_network", "Session_BroadcastLoadingBegin", GAME_MEMBER(Session_BroadcastLoadingBegin)},
-    {0x76C230, "auto_network", "Session_BroadcastLoadingEnd", GAME_MEMBER(Session_BroadcastLoadingEnd)},
-    {0x76C2C0, "auto_network", "Session_AllocHostInfoBlob", GAME_MEMBER(Session_AllocHostInfoBlob)},
-    {0x76C340, "auto_network", "Session_ClassifyJoinRequest", GAME_MEMBER(Session_ClassifyJoinRequest)},
-    {0x76C450, "auto_network", "Session_StampPlayerVoiceTime", GAME_STDCALL(Session_StampPlayerVoiceTime)},
-    {0x76C4A0, "auto_network", "Session_TickTransportCountdowns", GAME_MEMBER(Session_TickTransportCountdowns)},
-    {0x76C500, "auto_network", "Session_BroadcastQueuedMessages", GAME_MEMBER(Session_BroadcastQueuedMessages)},
+    {EXE_ROW(fn::network::BSP_SessionMessage28_BuildSwapSlotRefuse), "auto_network", "SessionMessage28_BuildSwapSlotRefuse", GAME_MEMBER(SessionMessage28_BuildSwapSlotRefuse)},
+    {EXE_ROW(fn::network::SessionMessage23_ConstructFromSettings), "auto_network", "SessionMessage23_ConstructFromSettings", GAME_MEMBER(SessionMessage23_ConstructFromSettings)},
+    {EXE_ROW(fn::network::SessionMessage11_ConstructWithValue), "auto_network", "SessionMessage11_ConstructWithValue", GAME_MEMBER(SessionMessage11_ConstructWithValue)},
+    {EXE_ROW(fn::network::BSP_SessionMessage2D_ResolveEntity), "auto_network", "SessionMessage2D_ResolveEntity", GAME_MEMBER(SessionMessage2D_ResolveEntity)},
+    {EXE_ROW(fn::sound::BSP_SessionMessage40_BuildMuteRemoteVoice), "auto_network", "SessionMessage40_BuildMuteRemoteVoice", GAME_MEMBER(SessionMessage40_BuildMuteRemoteVoice)},
+    {EXE_ROW(fn::network::Session_BroadcastLoadingBegin), "auto_network", "Session_BroadcastLoadingBegin", GAME_MEMBER(Session_BroadcastLoadingBegin)},
+    {EXE_ROW(fn::network::Session_BroadcastLoadingEnd), "auto_network", "Session_BroadcastLoadingEnd", GAME_MEMBER(Session_BroadcastLoadingEnd)},
+    {EXE_ROW(fn::network::Session_AllocHostInfoBlob), "auto_network", "Session_AllocHostInfoBlob", GAME_MEMBER(Session_AllocHostInfoBlob)},
+    {EXE_ROW(fn::network::Session_ClassifyJoinRequest), "auto_network", "Session_ClassifyJoinRequest", GAME_MEMBER(Session_ClassifyJoinRequest)},
+    {EXE_ROW(fn::network::Session_StampPlayerVoiceTime), "auto_network", "Session_StampPlayerVoiceTime", GAME_STDCALL(Session_StampPlayerVoiceTime)},
+    {EXE_ROW(fn::network::BSP_Session_TickTransportCountdowns), "auto_network", "Session_TickTransportCountdowns", GAME_MEMBER(Session_TickTransportCountdowns)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastQueuedMessages), "auto_network", "Session_BroadcastQueuedMessages", GAME_MEMBER(Session_BroadcastQueuedMessages)},
 };
 extern "C" const x32::Fn k3a_0076BA80 = GAME_MEMBER(SessionMessage28_BuildSwapSlotRefuse); extern "C" void k3_0076BA80(x32::Cpu& c) { k3a_0076BA80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C4A0 = GAME_MEMBER(Session_TickTransportCountdowns); extern "C" void k3_0076C4A0(x32::Cpu& c) { k3a_0076C4A0(c); }   // K3 direct target

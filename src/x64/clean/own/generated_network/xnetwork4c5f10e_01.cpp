@@ -224,17 +224,17 @@ void function_4CE210(LocalisedEntry* localisedEntry, LocalisedEntry* localisedEn
 }
 
 x32::Rep rows[] = {
-    {0x4C5F10, "auto_network", "SessionMessageE4_Destruct", GAME_MEMBER(SessionMessageE4_Destruct)},
-    {0x4C5F40, "auto_network", "SessionMessageE4_IsId", GAME_STDCALL(SessionMessageE4_IsId)},
-    {0x4C6090, "auto_network", "function_4C6090", GAME_STDCALL(function_4C6090)},
-    {0x4C60E0, "auto_network", "SessionMessageE4_Write", GAME_MEMBER(SessionMessageE4_Write)},
-    {0x4C9780, "auto_network", "SessionMessageE4_BuildSessionManager", GAME_MEMBER(SessionMessageE4_BuildSessionManager)},
-    {0x4CAA90, "auto_network", "OnlineStats_UpdateWrite", GAME_MEMBER(OnlineStats_UpdateWrite)},
-    {0x4CC390, "auto_network", "LocalisedEntry_CopyConstruct", GAME_MEMBER(LocalisedEntry_CopyConstruct)},
-    {0x4CC7A0, "auto_network", "function_4CC7A0", GAME_CDECL(function_4CC7A0)},
-    {0x4CCCC0, "auto_network", "Game_LeaveSession", GAME_MEMBER(Game_LeaveSession)},
-    {0x4CE1E0, "auto_network", "function_4CE1E0", GAME_CDECL(function_4CE1E0)},
-    {0x4CE210, "auto_network", "function_4CE210", GAME_CDECL(function_4CE210)},
+    {EXE_ROW(fn::network::BSP_SessionMessageE4_Destruct), "auto_network", "SessionMessageE4_Destruct", GAME_MEMBER(SessionMessageE4_Destruct)},
+    {EXE_ROW(fn::network::SessionMessageE4_IsId), "auto_network", "SessionMessageE4_IsId", GAME_STDCALL(SessionMessageE4_IsId)},
+    {EXE_ROW(fn::network::fn_4C6090), "auto_network", "function_4C6090", GAME_STDCALL(function_4C6090)},
+    {EXE_ROW(fn::network::SessionMessageE4_Write), "auto_network", "SessionMessageE4_Write", GAME_MEMBER(SessionMessageE4_Write)},
+    {EXE_ROW(fn::network::BSP_SessionMessageE4_BuildSessionManager), "auto_network", "SessionMessageE4_BuildSessionManager", GAME_MEMBER(SessionMessageE4_BuildSessionManager)},
+    {EXE_ROW(fn::other::BSP_OnlineStats_UpdateWrite), "auto_network", "OnlineStats_UpdateWrite", GAME_MEMBER(OnlineStats_UpdateWrite)},
+    {EXE_ROW(fn::other::BSP_LocalisedEntry_CopyConstruct), "auto_network", "LocalisedEntry_CopyConstruct", GAME_MEMBER(LocalisedEntry_CopyConstruct)},
+    {EXE_ROW(fn::network::fn_4CC7A0), "auto_network", "function_4CC7A0", GAME_CDECL(function_4CC7A0)},
+    {EXE_ROW(fn::mission::leaveSession), "auto_network", "Game_LeaveSession", GAME_MEMBER(Game_LeaveSession)},
+    {EXE_ROW(fn::network::fn_4CE1E0), "auto_network", "function_4CE1E0", GAME_CDECL(function_4CE1E0)},
+    {EXE_ROW(fn::network::fn_4CE210), "auto_network", "function_4CE210", GAME_CDECL(function_4CE210)},
 };
 extern "C" const x32::Fn k3a_004C5F10 = GAME_MEMBER(SessionMessageE4_Destruct); extern "C" void k3_004C5F10(x32::Cpu& c) { k3a_004C5F10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C6090 = GAME_STDCALL(function_4C6090); extern "C" void k3_004C6090(x32::Cpu& c) { k3a_004C6090(c); }   // K3 direct target

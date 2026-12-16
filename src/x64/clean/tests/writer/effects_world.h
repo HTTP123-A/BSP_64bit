@@ -23,7 +23,7 @@ inline void findPictureStub(Cpu& c) {
     u32 hash = 7;
     for (char letter : stem) hash = hash * 31 + static_cast<u8>(letter);
     static u32* atlas;                                                    // the same place for both sides: taken first in every case
-    atlas = x32::gp<u32>(global<u32>(calls::kAtlas));
+    atlas = x32::gp<u32>(global<u32>(::game::exe::var::effects::atlas));
     auto* item = reinterpret_cast<float*>(atlas + (hash % 64) * 16);
     for (int i = 0; i < 4; ++i) item[5 + i] = static_cast<float>((hash >> i * 3) % 97) / 97.0f;
     leaveStub(c, 1, addressOf(item));
@@ -73,25 +73,25 @@ inline void prepareWorld(Random& r) {
     clearHeap();
     static u32 loadTexture = 0;
     if (!loadTexture) {
-        x32::set_fn(calls::kFindPicture, findPictureStub, "picture");
-        x32::set_fn(calls::kToHalf, toHalfStub, "half");
-        x32::set_fn(calls::kResolveName, resolveStub, "resolve");
-        x32::set_fn(calls::kResources, managerStub, "resources");
-        x32::set_fn(calls::kLoadDefaultResource, loadModelStub, "model");
-        x32::set_fn(calls::kLoadResource, loadModelOfKindStub, "model");
+        x32::set_fn(::game::exe::fn::effects::findPicture, findPictureStub, "picture");
+        x32::set_fn(::game::exe::fn::effects::toHalf, toHalfStub, "half");
+        x32::set_fn(::game::exe::fn::effects::resolveName, resolveStub, "resolve");
+        x32::set_fn(::game::exe::fn::effects::resources, managerStub, "resources");
+        x32::set_fn(::game::exe::fn::effects::loadDefaultResource, loadModelStub, "model");
+        x32::set_fn(::game::exe::fn::effects::loadResource, loadModelOfKindStub, "model");
         loadTexture = addressFor(loadTextureStub);
     }
     auto* renderer = fresh<u32>(1);
     auto* table = fresh<u32>(40);
     table[25] = loadTexture;
     renderer[0] = addressOf(table);
-    global<u32>(calls::kRenderer) = addressOf(renderer);
-    global<u32>(calls::kAtlas) = addressOf(fresh<u32>(64 * 16 + 16));
-    global<u32>(calls::kFileSystem) = 0x6666;
-    global<u32>(calls::kResourceKind) = r.chance(50) ? 0 : 0x777;
+    global<u32>(::game::exe::var::mission::renderer) = addressOf(renderer);
+    global<u32>(::game::exe::var::effects::atlas) = addressOf(fresh<u32>(64 * 16 + 16));
+    global<u32>(::game::exe::var::mission::fileSystem) = 0x6666;
+    global<u32>(::game::exe::var::effects::resourceKind) = r.chance(50) ? 0 : 0x777;
     loadedTexture = fresh<u32>(4);
     loadedTexture[1] = 5;
-    auto& curves = global<Pool<PoolBlock<12, 128>>>(calls::kCurvePool);   // its blocks went with the heap of the last case
+    auto& curves = global<Pool<PoolBlock<12, 128>>>(::game::exe::var::effects::curvePool);   // its blocks went with the heap of the last case
     curves.blocks = {};
     curves.firstWithSpace = curves.kNone;
     notesOfCase.clear();

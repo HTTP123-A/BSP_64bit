@@ -6,7 +6,7 @@ namespace game::xsharedcd8920_lc4 {
 namespace {
 // CD8920
 s32 function_CD8920() {
-    return exe::Crc32_BuildTable(0x1090500u);
+    return exe::Crc32_BuildTable(game::exe::var::data::data_1090500);
 }
 
 // CD8930
@@ -14,7 +14,7 @@ void function_CD8930() {
     if (g_109090C != 0) return;
     g_109090C = 1;
     g_1090920 = kText_cCloudInstance;
-    exe::TypeInfo_Initialize3dObject(0x1090034u);
+    exe::TypeInfo_Initialize3dObject(game::exe::var::describeType::base2);
     auto* typeId = g_1090038.get();
     g_1090914 = g_1090034;
     g_1090918.address = addressOf(typeId);
@@ -26,8 +26,8 @@ void function_CD8930() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8920, "lanec_shared", "function_CD8920", GAME_STDCALL(function_CD8920)},
-    {0xCD8930, "lanec_shared", "function_CD8930", GAME_STDCALL(function_CD8930)},
+    {EXE_ROW(fn::shared::function_CD8920), "lanec_shared", "function_CD8920", GAME_STDCALL(function_CD8920)},
+    {EXE_ROW(fn::shared::function_CD8930), "lanec_shared", "function_CD8930", GAME_STDCALL(function_CD8930)},
 };
 const bool installed = install(rows);
 }  // namespace

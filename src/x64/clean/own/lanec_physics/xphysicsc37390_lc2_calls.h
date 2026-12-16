@@ -6,7 +6,7 @@
 namespace game::xphysicsc37390_lc2 {
 
 namespace exe {
-inline s32* operator_new(Word a1) { return call<s32*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }
 }

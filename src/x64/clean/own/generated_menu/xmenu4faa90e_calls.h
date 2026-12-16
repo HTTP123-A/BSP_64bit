@@ -5,18 +5,18 @@
 #include "xmenu4faa90e_types.h"
 
 namespace game::xmenu4faa90e {
-inline s32& g_E188A8 = global<s32>(0xE188A8);
-inline Ref<Object_18>& g_E198AC = global<Ref<Object_18>>(0xE198AC);
+inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
+inline Ref<Object_18>& g_E198AC = global<Ref<Object_18>>(game::exe::var::menus::main);
 namespace exe {
-inline s32 function_A9CA00(Word self) { return call<s32>(0xA9CA00, self); }
-inline s32 GUI_SetStateTextureAndUV(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB2690, 0xAB2690, self, {a1, a2, a3}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 function_BF8417(Word a1) { return call<s32>(0xBF8417, 0, {a1}); }
-inline s32 TacticalLibraryScreen_ResetOrderState(Word self) { return call<s32>(0x4F8FA0, self); }
-inline u32 function_4F92E0(Word self) { return call<u32>(0x4F92E0, self); }
-inline s32 Session_SendPlayerUnlockUnit(Word self, Word a1, Word a2) { return call<s32>(0x4FADC0, self, {a1, a2}); }
-inline Object_10* TacticalLibrary_FindEntryById(Word self, Word a1) { return callVia<Object_10*>(k3_004FB090, 0x4FB090, self, {a1}); }
-inline Object_16* TacticalLibrary_FindEntryByName(Word self, Word a1) { return call<Object_16*>(0x4FBF70, self, {a1}); }
-inline bool Profile_IsUnlockSatisfied(Word self, Word a1) { return callVia<bool>(k3_007FC4C0, 0x7FC4C0, self, {a1}); }
+inline s32 function_A9CA00(Word self) { return call<s32>(game::exe::fn::other::fn_A9CA00, self); }
+inline s32 GUI_SetStateTextureAndUV(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB2690, game::exe::fn::render::BSP_GUI_SetStateTextureAndUV, self, {a1, a2, a3}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 function_BF8417(Word a1) { return call<s32>(game::exe::fn::other::fn_BF8417, 0, {a1}); }
+inline s32 TacticalLibraryScreen_ResetOrderState(Word self) { return call<s32>(game::exe::fn::tacticalLibraryScreen::resetOrderState, self); }
+inline u32 function_4F92E0(Word self) { return callVia<u32>(k3_004F92E0, game::exe::fn::other::fn_4F92E0, self); }
+inline s32 Session_SendPlayerUnlockUnit(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_Session_SendPlayerUnlockUnit, self, {a1, a2}); }
+inline Object_10* TacticalLibrary_FindEntryById(Word self, Word a1) { return callVia<Object_10*>(k3_004FB090, game::exe::fn::other::BSP_TacticalLibrary_FindEntryById, self, {a1}); }
+inline Object_16* TacticalLibrary_FindEntryByName(Word self, Word a1) { return call<Object_16*>(game::exe::fn::other::BSP_TacticalLibrary_FindEntryByName, self, {a1}); }
+inline bool Profile_IsUnlockSatisfied(Word self, Word a1) { return callVia<bool>(k3_007FC4C0, game::exe::fn::profile::isUnlockSatisfied, self, {a1}); }
 }
 }

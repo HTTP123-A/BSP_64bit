@@ -27,7 +27,7 @@ void MultiModeSelector_OnListSelect(MultiModeSelectorScreen* self, u32, GuiListb
 }
 
 x32::Rep rows[] = {
-    {0x5EC990, "auto_menu", "MultiModeSelector_OnListSelect", GAME_MEMBER(MultiModeSelector_OnListSelect)},
+    {EXE_ROW(fn::menu::MultiModeSelector_OnListSelect), "auto_menu", "MultiModeSelector_OnListSelect", GAME_MEMBER(MultiModeSelector_OnListSelect)},
 };
 const bool installed = install(rows);
 }  // namespace

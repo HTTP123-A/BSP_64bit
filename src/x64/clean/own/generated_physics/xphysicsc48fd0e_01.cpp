@@ -8,7 +8,7 @@ namespace {
 // to polish: 13 places without a name
 s32 DynGeneralConvexIntersect_ConstructGlobal() {
     g_109EA48 = kTable_GeneralConvexIntersect_Dyn;
-    call(imported(kImport_InitializeCriticalSectionAndSpinCount), 0, {0x109ECC0u, 10000});
+    call(imported(kImport_InitializeCriticalSectionAndSpinCount), 0, {game::exe::var::data::data_109ECC0, 10000});
     g_109EA50 = 0.0;
     g_109EA58 = 1.0;
     g_109EA60 = 0.0;
@@ -87,7 +87,7 @@ s32 DynGeneralConvexIntersect_ConstructGlobal() {
     g_109EC40 = 1.0;
     g_109EC58 = 1.0;
     g_109ECB0 = 1.0;
-    auto* object = pointer<Object_1>(0x109EA60);
+    auto* object = pointer<Object_1>(game::exe::var::data::data_109EA60);
     for (;;) {
         const double value = at<double>(object, -8);
         const double value2 = at<double>(object, -16);
@@ -97,7 +97,7 @@ s32 DynGeneralConvexIntersect_ConstructGlobal() {
         at<double>(object, -40) = value3 * at<double>(object, -40);
         at<double>(object, -32) *= value3;
         at<double>(object, -24) = value3 * at<double>(object, -24);
-        if (s32(addressOf(object)) >= 0x109ecd0) return 0x109ea48;
+        if (s32(addressOf(object)) >= s32(game::exe::var::data::data_109ECD0)) return s32(game::exe::var::physics::convexTest);
     }
 }
 
@@ -855,18 +855,18 @@ void enter_C50390(Cpu& c) { enterPrivate(c, 2, [&] { return Dyn_ProfileNode_Appe
 void enter_C51C20(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_GeneralConvex_SelectFallbackDirection(incoming<Object_30*>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0xC48FD0, "auto_physics", "DynGeneralConvexIntersect_ConstructGlobal", GAME_STDCALL(DynGeneralConvexIntersect_ConstructGlobal)},
-    {0xC49230, "auto_physics", "DYN_BoxBox_BuildFaceContacts", enter_C49230},
-    {0xC4BC50, "auto_physics", "DYN_SAPBroadPhaseManager2_ClearProxyPairs", enter_C4BC50},
-    {0xC4BCD0, "auto_physics", "DYN_SAPBroadPhaseManager2_ErasePair", enter_C4BCD0},
-    {0xC4BD60, "auto_physics", "DYN_SAPBroadPhaseManager2_ApplyPairDecision", enter_C4BD60},
-    {0xC4BE10, "auto_physics", "DYN_SAPBroadPhaseManager2_MoveAxisEndpoints", GAME_STDCALL(DYN_SAPBroadPhaseManager2_MoveAxisEndpoints)},
-    {0xC4C2A0, "auto_physics", "DYN_SAPBroadPhaseManager2_InsertPending", enter_C4C2A0},
-    {0xC4CDA0, "auto_physics", "DYN_SAPProxy_Construct", GAME_REGISTERS(DYN_SAPProxy_Construct)},
-    {0xC4F040, "auto_physics", "Dyn_LCPSolver_PreStepGroup_Mode0", enter_C4F040},
-    {0xC50310, "auto_physics", "Dyn_Profile_ConstructRoot", enter_C50310},
-    {0xC50390, "auto_physics", "Dyn_ProfileNode_AppendChild", enter_C50390},
-    {0xC51C20, "auto_physics", "DYN_GeneralConvex_SelectFallbackDirection", enter_C51C20},
+    {EXE_ROW(fn::other::BSP_DynGeneralConvexIntersect_ConstructGlobal), "auto_physics", "DynGeneralConvexIntersect_ConstructGlobal", GAME_STDCALL(DynGeneralConvexIntersect_ConstructGlobal)},
+    {s32(game::exe::fn::other::DYN_BoxBox_BuildFaceContacts_00C49230), "auto_physics", "DYN_BoxBox_BuildFaceContacts", enter_C49230},
+    {s32(game::exe::fn::other::DYN_SAPBroadPhaseManager2_ClearProxyPairs_00C4BC), "auto_physics", "DYN_SAPBroadPhaseManager2_ClearProxyPairs", enter_C4BC50},
+    {s32(game::exe::fn::other::DYN_SAPBroadPhaseManager2_ErasePair_00C4BCD0), "auto_physics", "DYN_SAPBroadPhaseManager2_ErasePair", enter_C4BCD0},
+    {s32(game::exe::fn::other::DYN_SAPBroadPhaseManager2_ApplyPairDecision_00C4), "auto_physics", "DYN_SAPBroadPhaseManager2_ApplyPairDecision", enter_C4BD60},
+    {EXE_ROW(fn::other::DYN_SAPBroadPhaseManager2_MoveAxisEndpoints_00C4), "auto_physics", "DYN_SAPBroadPhaseManager2_MoveAxisEndpoints", GAME_STDCALL(DYN_SAPBroadPhaseManager2_MoveAxisEndpoints)},
+    {s32(game::exe::fn::other::DYN_SAPBroadPhaseManager2_InsertPending_00C4C2A0), "auto_physics", "DYN_SAPBroadPhaseManager2_InsertPending", enter_C4C2A0},
+    {EXE_ROW(fn::physics::DYN_SAPProxy_Construct), "auto_physics", "DYN_SAPProxy_Construct", GAME_REGISTERS(DYN_SAPProxy_Construct)},
+    {s32(game::exe::fn::other::Dyn_LCPSolver_PreStepGroup_Mode0), "auto_physics", "Dyn_LCPSolver_PreStepGroup_Mode0", enter_C4F040},
+    {s32(game::exe::fn::files::Dyn_Profile_ConstructRoot), "auto_physics", "Dyn_Profile_ConstructRoot", enter_C50310},
+    {s32(game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390), "auto_physics", "Dyn_ProfileNode_AppendChild", enter_C50390},
+    {s32(game::exe::fn::other::DYN_GeneralConvex_SelectFallbackDirection_00C51C), "auto_physics", "DYN_GeneralConvex_SelectFallbackDirection", enter_C51C20},
 };
 const bool installed = install(rows);
 }  // namespace

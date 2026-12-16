@@ -11,7 +11,7 @@ s32 function_ACAC40(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0xACAC40, "auto_menu", "function_ACAC40", GAME_CDECL(function_ACAC40)},
+    {EXE_ROW(fn::menu::function_ACAC40), "auto_menu", "function_ACAC40", GAME_CDECL(function_ACAC40)},
 };
 const bool installed = install(rows);
 }  // namespace

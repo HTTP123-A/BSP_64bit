@@ -1,6 +1,7 @@
 // xshared9b33d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared9b33d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared9b33d0 {
@@ -212,7 +213,7 @@ Object_13* BotStateLevelBombAttackRun_Tick(BotStateLevelBombAttackRun* self, flo
                     self->field_24 = float(interpolateClamped);
                     if (value11 > 0.0) {
                         local.field_C = interpolateClamped;
-                        const double interpolateClamped2 = exe::Math_InterpolateClamped(0x3dcccccd, 0.5f, 0.5f, 0, float(value11 / value12));
+                        const double interpolateClamped2 = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), 0.5f, 0.5f, 0, float(value11 / value12));
                         self->field_24 = float(local.field_C - interpolateClamped2);
                     }
                     double value_24 = self->field_24;
@@ -274,11 +275,11 @@ Object_13* BotStateLevelBombAttackRun_Tick(BotStateLevelBombAttackRun* self, flo
     const s32 value_B4 = bitsOf(child_05->field_B4);
     auto* result = callVirtual<Object_23*>(child_05, 0, {&local.field_4C});
     const double value19 = float(double(result->field_4) + child_05->field_B0);
-    exe::PilotBot_CommandCruiseAltitude(pilotBot, value19, value_B4, value_BC, exe::Math_InterpolateClamped(0x3dcccccd, 0x3ecccccd, 0x3eb33333, 1.0f, float(value18 / value17)));
+    exe::PilotBot_CommandCruiseAltitude(pilotBot, value19, value_B4, value_BC, exe::Math_InterpolateClamped(s32(floatBits(0.1f)), s32(floatBits(0.4f)), s32(floatBits(0.35f)), 1.0f, float(value18 / value17)));
     auto* planeClass_8 = pilotBot->field_0->planeClass_8.get();
     const u32 value_242 = bitsOf(self->field_24);
     const double levelFlightSpeed = exe::PlaneClass_LevelFlightSpeed(planeClass_8);
-    const double interpolateClamped3 = exe::Math_InterpolateClamped(0, float(planeClass_8->topSpeed * 1.0499999523162842), 0x3f866666, levelFlightSpeed, value_242);
+    const double interpolateClamped3 = exe::Math_InterpolateClamped(0, float(planeClass_8->topSpeed * 1.0499999523162842), s32(floatBits(1.05f)), levelFlightSpeed, value_242);
     auto* child_182 = pilotBot->field_0->field_18.get();
     child_182->field_2B4 = float(interpolateClamped3);
     child_182->field_2B0 = 0;
@@ -298,7 +299,7 @@ void BotStateLevelBombMoveTo_Tick(BotStateLevelBombMoveTo* self, float x1) {
     const double result = callVirtualFloat(self->field_4->field_4.get(), 14);
     auto* planeClass_8 = self->field_4->planeClass_8.get();
     const double levelFlightSpeed = exe::PlaneClass_LevelFlightSpeed(planeClass_8);
-    const double interpolateClamped = exe::Math_InterpolateClamped(float(planeClass_8->topSpeed * 1.0499999523162842), 0, levelFlightSpeed, 0x3f866666, result);
+    const double interpolateClamped = exe::Math_InterpolateClamped(float(planeClass_8->topSpeed * 1.0499999523162842), 0, levelFlightSpeed, s32(floatBits(1.05f)), result);
     const double value_48 = self->field_48;
     if (x1 >= value_48) {
         self->field_48 = float(value_48 + double(self->field_44) - x1);
@@ -426,9 +427,9 @@ void BotStateLevelBombMoveTo_Tick(BotStateLevelBombMoveTo* self, float x1) {
                     object3 = advance(object3, 4);
                     object2 = advance(new_, s32(value) * 4);
                 } while (object3 != object2);
-                if (value11 > 0.0) self->field_40 = exe::Math_InterpolateClamped(2.5e+02f, 0, 5e+02f, 0x3f99999a, value11);
+                if (value11 > 0.0) self->field_40 = exe::Math_InterpolateClamped(2.5e+02f, 0, 5e+02f, s32(floatBits(1.2f)), value11);
                 if (value10 > 0.0) {
-                    double interpolateClamped2 = exe::Math_InterpolateClamped(2.5e+02f, 0, 5e+02f, 0x3f99999a, value10);
+                    double interpolateClamped2 = exe::Math_InterpolateClamped(2.5e+02f, 0, 5e+02f, s32(floatBits(1.2f)), value10);
                     const double value_40 = self->field_40;
                     if (interpolateClamped2 > value_40) interpolateClamped2 = value_40;
                     self->field_40 = float(interpolateClamped2);
@@ -438,7 +439,7 @@ void BotStateLevelBombMoveTo_Tick(BotStateLevelBombMoveTo* self, float x1) {
                     self->field_3C = float(interpolateClamped3);
                     if (value10 > 0.0) {
                         local.field_C = interpolateClamped3;
-                        const double interpolateClamped4 = exe::Math_InterpolateClamped(0x3dcccccd, 0.5f, 0.5f, 0, float(value10 / value11));
+                        const double interpolateClamped4 = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), 0.5f, 0.5f, 0, float(value10 / value11));
                         self->field_3C = float(local.field_C - interpolateClamped4);
                     }
                     double value_3C = self->field_3C;
@@ -459,7 +460,7 @@ void BotStateLevelBombMoveTo_Tick(BotStateLevelBombMoveTo* self, float x1) {
     if (!(std::fabs(float(value_3C2 - interpolateClamped)) > self->field_40)) return;
     auto* planeClass_82 = self->field_4->planeClass_8.get();
     const double levelFlightSpeed2 = exe::PlaneClass_LevelFlightSpeed(planeClass_82);
-    const double interpolateClamped5 = exe::Math_InterpolateClamped(0, float(planeClass_82->topSpeed * 1.0499999523162842), 0x3f866666, levelFlightSpeed2, value_3C2);
+    const double interpolateClamped5 = exe::Math_InterpolateClamped(0, float(planeClass_82->topSpeed * 1.0499999523162842), s32(floatBits(1.05f)), levelFlightSpeed2, value_3C2);
     auto* child_18 = self->field_4->field_18.get();
     child_18->field_2B4 = float(interpolateClamped5);
     child_18->field_2B0 = 0;
@@ -536,10 +537,10 @@ void enter_9B9010(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x9B8E80u, 0x9B9018u);  // BotTaskLevelBomb_DestructBody
+    enter(c, entry - 4, game::exe::fn::weapons::BSP_BotTaskLevelBomb_DestructBody, game::exe::fn::shared::fn_9B9010 + 0x8);  // BotTaskLevelBomb_DestructBody
     if ((part<u8>(arg1, 0) & 1) == 0) goto at9B9028;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x9B9025u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_9B9010 + 0x15);  // _free
 at9B9028:
     eax = esi;
     esi = word4;
@@ -597,31 +598,32 @@ s32 BotTaskManoeuvre_GetTypeId() {
 }
 
 x32::Rep rows[] = {
-    {0x9B33D0, "lanec_shared", "function_9B33D0", GAME_STDCALL(function_9B33D0)},
-    {0x9B3680, "lanec_shared", "BotTaskLand_SwitchState", GAME_MEMBER(BotTaskLand_SwitchState)},
-    {0x9B36F0, "lanec_shared", "BotTaskLand_TargetRecord", GAME_MEMBER(BotTaskLand_TargetRecord)},
-    {0x9B4670, "lanec_shared", "BotApproachLevelBomb_GetTargetPoint", GAME_MEMBER(BotApproachLevelBomb_GetTargetPoint)},
-    {0x9B4690, "lanec_shared", "BotApproachLevelBomb_ConstructFromStream", GAME_MEMBER(BotApproachLevelBomb_ConstructFromStream)},
-    {0x9B4D00, "lanec_shared", "BotStateLevelBombAttackRun_Tick", GAME_MEMBER(BotStateLevelBombAttackRun_Tick)},
-    {0x9B6660, "lanec_shared", "BotStateLevelBombPrepare_Exit", GAME_MEMBER(BotStateLevelBombPrepare_Exit)},
-    {0x9B6D20, "lanec_shared", "BotStateLevelBombMoveTo_Tick", GAME_MEMBER(BotStateLevelBombMoveTo_Tick)},
-    {0x9B7BC0, "lanec_shared", "BotTaskLevelBomb_Slot10", GAME_STDCALL(BotTaskLevelBomb_Slot10)},
-    {0x9B8180, "lanec_shared", "BotTaskLevelBomb_FlushManualReleases", GAME_MEMBER(BotTaskLevelBomb_FlushManualReleases)},
-    {0x9B84E0, "lanec_shared", "BotApproachLevelBomb_Save", GAME_MEMBER(BotApproachLevelBomb_Save)},
-    {0x9B8C50, "lanec_shared", "BotTaskLevelBomb_TargetRecord", GAME_MEMBER(BotTaskLevelBomb_TargetRecord)},
-    {0x9B8F80, "lanec_shared", "BotTaskLevelBomb_Describe", GAME_MEMBER(BotTaskLevelBomb_Describe)},
-    {0x9B9010, "lanec_shared", "sub_9B9010", enter_9B9010},
-    {0x9B94A0, "lanec_shared", "function_9B94A0", GAME_STDCALL(function_9B94A0)},
-    {0x9BA810, "lanec_shared", "function_9BA810", GAME_STDCALL(function_9BA810)},
-    {0x9BA900, "lanec_shared", "function_9BA900", GAME_STDCALL(function_9BA900)},
-    {0x9BA910, "lanec_shared", "BotTaskImmelmann_Slot10", GAME_STDCALL(BotTaskImmelmann_Slot10)},
-    {0x9BAA80, "lanec_shared", "BotTaskGainAltitude_Slot10", GAME_STDCALL(BotTaskGainAltitude_Slot10)},
-    {0x9BAAA0, "lanec_shared", "function_9BAAA0", GAME_STDCALL(function_9BAAA0)},
-    {0x9BAC40, "lanec_shared", "BotTaskStop_Slot30", GAME_STDCALL(BotTaskStop_Slot30)},
-    {0x9BAC50, "lanec_shared", "BotTaskStop_Slot10", GAME_STDCALL(BotTaskStop_Slot10)},
-    {0x9BAC60, "lanec_shared", "BotTaskStop_GetName", GAME_STDCALL(BotTaskStop_GetName)},
-    {0x9BB160, "lanec_shared", "BotTaskManoeuvre_GetTypeId", GAME_STDCALL(BotTaskManoeuvre_GetTypeId)},
+    {EXE_ROW(fn::shared::function_9B33D0), "lanec_shared", "function_9B33D0", GAME_STDCALL(function_9B33D0)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLand_SwitchState), "lanec_shared", "BotTaskLand_SwitchState", GAME_MEMBER(BotTaskLand_SwitchState)},
+    {EXE_ROW(fn::shared::BotTaskLand_TargetRecord), "lanec_shared", "BotTaskLand_TargetRecord", GAME_MEMBER(BotTaskLand_TargetRecord)},
+    {EXE_ROW(fn::shared::BotApproachLevelBomb_GetTargetPoint), "lanec_shared", "BotApproachLevelBomb_GetTargetPoint", GAME_MEMBER(BotApproachLevelBomb_GetTargetPoint)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachLevelBomb_ConstructFromStream), "lanec_shared", "BotApproachLevelBomb_ConstructFromStream", GAME_MEMBER(BotApproachLevelBomb_ConstructFromStream)},
+    {EXE_ROW(fn::shared::BotStateLevelBombAttackRun_Tick), "lanec_shared", "BotStateLevelBombAttackRun_Tick", GAME_MEMBER(BotStateLevelBombAttackRun_Tick)},
+    {EXE_ROW(fn::shared::BotStateLevelBombPrepare_Exit), "lanec_shared", "BotStateLevelBombPrepare_Exit", GAME_MEMBER(BotStateLevelBombPrepare_Exit)},
+    {EXE_ROW(fn::shared::BotStateLevelBombMoveTo_Tick), "lanec_shared", "BotStateLevelBombMoveTo_Tick", GAME_MEMBER(BotStateLevelBombMoveTo_Tick)},
+    {EXE_ROW(fn::shared::BotTaskLevelBomb_Slot10), "lanec_shared", "BotTaskLevelBomb_Slot10", GAME_STDCALL(BotTaskLevelBomb_Slot10)},
+    {EXE_ROW(fn::shared::BotTaskLevelBomb_FlushManualReleases), "lanec_shared", "BotTaskLevelBomb_FlushManualReleases", GAME_MEMBER(BotTaskLevelBomb_FlushManualReleases)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachLevelBomb_Save), "lanec_shared", "BotApproachLevelBomb_Save", GAME_MEMBER(BotApproachLevelBomb_Save)},
+    {EXE_ROW(fn::shared::BotTaskLevelBomb_TargetRecord), "lanec_shared", "BotTaskLevelBomb_TargetRecord", GAME_MEMBER(BotTaskLevelBomb_TargetRecord)},
+    {EXE_ROW(fn::shared::BotTaskLevelBomb_Describe), "lanec_shared", "BotTaskLevelBomb_Describe", GAME_MEMBER(BotTaskLevelBomb_Describe)},
+    {s32(game::exe::fn::shared::fn_9B9010), "lanec_shared", "sub_9B9010", enter_9B9010},
+    {EXE_ROW(fn::shared::function_9B94A0), "lanec_shared", "function_9B94A0", GAME_STDCALL(function_9B94A0)},
+    {EXE_ROW(fn::shared::function_9BA810), "lanec_shared", "function_9BA810", GAME_STDCALL(function_9BA810)},
+    {EXE_ROW(fn::shared::function_9BA900), "lanec_shared", "function_9BA900", GAME_STDCALL(function_9BA900)},
+    {EXE_ROW(fn::shared::BotTaskImmelmann_Slot10), "lanec_shared", "BotTaskImmelmann_Slot10", GAME_STDCALL(BotTaskImmelmann_Slot10)},
+    {EXE_ROW(fn::shared::BotTaskGainAltitude_Slot10), "lanec_shared", "BotTaskGainAltitude_Slot10", GAME_STDCALL(BotTaskGainAltitude_Slot10)},
+    {EXE_ROW(fn::shared::function_9BAAA0), "lanec_shared", "function_9BAAA0", GAME_STDCALL(function_9BAAA0)},
+    {EXE_ROW(fn::shared::BotTaskStop_Slot30), "lanec_shared", "BotTaskStop_Slot30", GAME_STDCALL(BotTaskStop_Slot30)},
+    {EXE_ROW(fn::shared::BotTaskStop_Slot10), "lanec_shared", "BotTaskStop_Slot10", GAME_STDCALL(BotTaskStop_Slot10)},
+    {EXE_ROW(fn::shared::BotTaskStop_GetName), "lanec_shared", "BotTaskStop_GetName", GAME_STDCALL(BotTaskStop_GetName)},
+    {EXE_ROW(fn::shared::BotTaskManoeuvre_GetTypeId), "lanec_shared", "BotTaskManoeuvre_GetTypeId", GAME_STDCALL(BotTaskManoeuvre_GetTypeId)},
 };
+extern "C" const x32::Fn k3a_009B3680 = GAME_MEMBER(BotTaskLand_SwitchState); extern "C" void k3_009B3680(x32::Cpu& c) { k3a_009B3680(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

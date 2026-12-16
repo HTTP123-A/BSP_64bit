@@ -234,12 +234,12 @@ void ZoneSubscription_Destruct(ZoneSubscription* self) {
 }
 
 x32::Rep rows[] = {
-    {0x97B060, "auto_script", "StockSubscription_Construct", GAME_MEMBER(StockSubscription_Construct)},
-    {0x97C2C0, "auto_script", "HitSubscription_Construct", GAME_MEMBER(HitSubscription_Construct)},
-    {0x97C410, "auto_script", "HitSubscription_Destruct", GAME_MEMBER(HitSubscription_Destruct)},
-    {0x97C560, "auto_script", "FailureSubscription_Construct", GAME_MEMBER(FailureSubscription_Construct)},
-    {0x97C610, "auto_script", "FailureSubscription_Destruct", GAME_MEMBER(FailureSubscription_Destruct)},
-    {0x97C7B0, "auto_script", "ZoneSubscription_Destruct", GAME_MEMBER(ZoneSubscription_Destruct)},
+    {EXE_ROW(fn::script::StockSubscription_Construct), "auto_script", "StockSubscription_Construct", GAME_MEMBER(StockSubscription_Construct)},
+    {EXE_ROW(fn::script::HitSubscription_Construct), "auto_script", "HitSubscription_Construct", GAME_MEMBER(HitSubscription_Construct)},
+    {EXE_ROW(fn::script::HitSubscription_Destruct), "auto_script", "HitSubscription_Destruct", GAME_MEMBER(HitSubscription_Destruct)},
+    {EXE_ROW(fn::script::FailureSubscription_Construct), "auto_script", "FailureSubscription_Construct", GAME_MEMBER(FailureSubscription_Construct)},
+    {EXE_ROW(fn::script::FailureSubscription_Destruct), "auto_script", "FailureSubscription_Destruct", GAME_MEMBER(FailureSubscription_Destruct)},
+    {EXE_ROW(fn::script::ZoneSubscription_Destruct), "auto_script", "ZoneSubscription_Destruct", GAME_MEMBER(ZoneSubscription_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

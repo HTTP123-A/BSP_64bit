@@ -100,18 +100,18 @@ s32 Application_CreateCloudRenderModel(s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xBBE4B0, "auto_effects", "CloudInstance_SetAmbientColor", GAME_STDCALL(CloudInstance_SetAmbientColor)},
-    {0xBBE4E0, "auto_effects", "CloudInstance_SetDiffuseColor", GAME_STDCALL(CloudInstance_SetDiffuseColor)},
-    {0xBBE510, "auto_effects", "CloudInstance_SetSpecularColor", GAME_STDCALL(CloudInstance_SetSpecularColor)},
-    {0xBBE540, "auto_effects", "CloudInstance_SetInsideColor", GAME_STDCALL(CloudInstance_SetInsideColor)},
-    {0xBBE570, "auto_effects", "CloudInstance_SetDensity", GAME_STDCALL(CloudInstance_SetDensity)},
-    {0xBBE590, "auto_effects", "CloudInstance_SetBlurRadius", GAME_STDCALL(CloudInstance_SetBlurRadius)},
-    {0xBBE5C0, "auto_effects", "CloudInstance_SetAffectedByWind", GAME_MEMBER(CloudInstance_SetAffectedByWind)},
-    {0xBBE600, "auto_effects", "CloudInstance_DeletingDestructor", GAME_MEMBER(CloudInstance_DeletingDestructor)},
-    {0xBBE760, "auto_effects", "CloudInstance_InvalidateLighting", GAME_MEMBER(CloudInstance_InvalidateLighting)},
-    {0xBBE7D0, "auto_effects", "CloudInstance_Construct", GAME_MEMBER(CloudInstance_Construct)},
-    {0xBBF590, "auto_effects", "SkyBox_ComputeFogColour", GAME_MEMBER(SkyBox_ComputeFogColour)},
-    {0xBC02E0, "auto_effects", "Application_CreateCloudRenderModel", GAME_STDCALL(Application_CreateCloudRenderModel)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_SetAmbientColor), "auto_effects", "CloudInstance_SetAmbientColor", GAME_STDCALL(CloudInstance_SetAmbientColor)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_SetDiffuseColor), "auto_effects", "CloudInstance_SetDiffuseColor", GAME_STDCALL(CloudInstance_SetDiffuseColor)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_SetSpecularColor), "auto_effects", "CloudInstance_SetSpecularColor", GAME_STDCALL(CloudInstance_SetSpecularColor)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_SetInsideColor), "auto_effects", "CloudInstance_SetInsideColor", GAME_STDCALL(CloudInstance_SetInsideColor)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_SetDensity), "auto_effects", "CloudInstance_SetDensity", GAME_STDCALL(CloudInstance_SetDensity)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_SetBlurRadius), "auto_effects", "CloudInstance_SetBlurRadius", GAME_STDCALL(CloudInstance_SetBlurRadius)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_SetAffectedByWind), "auto_effects", "CloudInstance_SetAffectedByWind", GAME_MEMBER(CloudInstance_SetAffectedByWind)},
+    {EXE_ROW(fn::effects::CloudInstance_DeletingDestructor), "auto_effects", "CloudInstance_DeletingDestructor", GAME_MEMBER(CloudInstance_DeletingDestructor)},
+    {EXE_ROW(fn::render::BSP_CloudInstance_InvalidateLighting), "auto_effects", "CloudInstance_InvalidateLighting", GAME_MEMBER(CloudInstance_InvalidateLighting)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_Construct), "auto_effects", "CloudInstance_Construct", GAME_MEMBER(CloudInstance_Construct)},
+    {EXE_ROW(fn::effects::SkyBox_ComputeFogColour), "auto_effects", "SkyBox_ComputeFogColour", GAME_MEMBER(SkyBox_ComputeFogColour)},
+    {EXE_ROW(fn::effects::Application_CreateCloudRenderModel), "auto_effects", "Application_CreateCloudRenderModel", GAME_STDCALL(Application_CreateCloudRenderModel)},
 };
 extern "C" const x32::Fn k3a_00BBE760 = GAME_MEMBER(CloudInstance_InvalidateLighting); extern "C" void k3_00BBE760(x32::Cpu& c) { k3a_00BBE760(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBE7D0 = GAME_MEMBER(CloudInstance_Construct); extern "C" void k3_00BBE7D0(x32::Cpu& c) { k3a_00BBE7D0(c); }   // K3 direct target

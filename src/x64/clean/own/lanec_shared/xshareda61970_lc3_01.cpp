@@ -21,8 +21,8 @@ s32 function_A619A0(s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0xA61970, "lanec_shared", "function_A61970", GAME_MEMBER(function_A61970)},
-    {0xA619A0, "lanec_shared", "function_A619A0", GAME_MEMBER(function_A619A0)},
+    {EXE_ROW(fn::shared::function_A61970), "lanec_shared", "function_A61970", GAME_MEMBER(function_A61970)},
+    {EXE_ROW(fn::shared::function_A619A0), "lanec_shared", "function_A619A0", GAME_MEMBER(function_A619A0)},
 };
 const bool installed = install(rows);
 }  // namespace

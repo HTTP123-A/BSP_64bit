@@ -136,18 +136,18 @@ SessionMessage38* SessionMessage38_Construct(SessionMessage38* self) {
 }
 
 x32::Rep rows[] = {
-    {0x75F220, "auto_network", "SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_IsType", GAME_STDCALL(SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_IsType)},
-    {0x75F230, "auto_network", "SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Write", GAME_MEMBER(SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Write)},
-    {0x75F2B0, "auto_network", "SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Read", GAME_MEMBER(SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Read)},
-    {0x75F350, "auto_network", "SessionMessage_MOVCAM_ADDINTERPOLATOR_Construct", GAME_MEMBER(SessionMessage_MOVCAM_ADDINTERPOLATOR_Construct)},
-    {0x75F3D0, "auto_network", "SessionMessage_MOVCAM_ADDINTERPOLATOR_IsType", GAME_STDCALL(SessionMessage_MOVCAM_ADDINTERPOLATOR_IsType)},
-    {0x75F3E0, "auto_network", "SessionMessage_MOVCAM_ADDINTERPOLATOR_Write", GAME_MEMBER(SessionMessage_MOVCAM_ADDINTERPOLATOR_Write)},
-    {0x75F480, "auto_network", "SessionMessage_MOVCAM_ADDINTERPOLATOR_Read", GAME_MEMBER(SessionMessage_MOVCAM_ADDINTERPOLATOR_Read)},
-    {0x75F540, "auto_network", "SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Construct", GAME_MEMBER(SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Construct)},
-    {0x75F5C0, "auto_network", "SessionMessage_MOVCAM_SETDEVIATIONFACTOR_IsType", GAME_STDCALL(SessionMessage_MOVCAM_SETDEVIATIONFACTOR_IsType)},
-    {0x75F5D0, "auto_network", "SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Write", GAME_MEMBER(SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Write)},
-    {0x75F610, "auto_network", "SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Read", GAME_MEMBER(SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Read)},
-    {0x75F670, "auto_network", "SessionMessage38_Construct", GAME_MEMBER(SessionMessage38_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_75F220), "auto_network", "SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_IsType", GAME_STDCALL(SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_75F230), "auto_network", "SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Write", GAME_MEMBER(SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_75F2B0), "auto_network", "SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Read", GAME_MEMBER(SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Read)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_ADDINTERPOLATOR_Construct), "auto_network", "SessionMessage_MOVCAM_ADDINTERPOLATOR_Construct", GAME_MEMBER(SessionMessage_MOVCAM_ADDINTERPOLATOR_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_ADDINTERPOLATOR_IsType), "auto_network", "SessionMessage_MOVCAM_ADDINTERPOLATOR_IsType", GAME_STDCALL(SessionMessage_MOVCAM_ADDINTERPOLATOR_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_ADDINTERPOLATOR_Write), "auto_network", "SessionMessage_MOVCAM_ADDINTERPOLATOR_Write", GAME_MEMBER(SessionMessage_MOVCAM_ADDINTERPOLATOR_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_ADDINTERPOLATOR_Read), "auto_network", "SessionMessage_MOVCAM_ADDINTERPOLATOR_Read", GAME_MEMBER(SessionMessage_MOVCAM_ADDINTERPOLATOR_Read)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Constru), "auto_network", "SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Construct", GAME_MEMBER(SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_SETDEVIATIONFACTOR_IsType), "auto_network", "SessionMessage_MOVCAM_SETDEVIATIONFACTOR_IsType", GAME_STDCALL(SessionMessage_MOVCAM_SETDEVIATIONFACTOR_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Write), "auto_network", "SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Write", GAME_MEMBER(SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Read), "auto_network", "SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Read", GAME_MEMBER(SessionMessage_MOVCAM_SETDEVIATIONFACTOR_Read)},
+    {EXE_ROW(fn::network::SessionMessage38_Construct), "auto_network", "SessionMessage38_Construct", GAME_MEMBER(SessionMessage38_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

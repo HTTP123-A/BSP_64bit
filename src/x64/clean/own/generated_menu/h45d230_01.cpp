@@ -39,7 +39,7 @@ MovieRecord* MovieRecord_Assign(MovieRecord* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0x45D230, "auto_menu", "MovieRecord_Assign", GAME_MEMBER(MovieRecord_Assign)},
+    {EXE_ROW(fn::other::BSP_MovieRecord_Assign), "auto_menu", "MovieRecord_Assign", GAME_MEMBER(MovieRecord_Assign)},
 };
 extern "C" const x32::Fn k3a_0045D230 = GAME_MEMBER(MovieRecord_Assign); extern "C" void k3_0045D230(x32::Cpu& c) { k3a_0045D230(c); }   // K3 direct target
 const bool installed = install(rows);

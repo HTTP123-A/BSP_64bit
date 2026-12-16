@@ -14,7 +14,7 @@ struct WatchedUnits {                                                        // 
         units[i] = units[units.count - 1];
         --units.count;
     }
-    void clear() { call(calls::kStopAllWatches, this); units.count = 0; }
+    void clear() { call(::game::exe::fn::planes::stopAllWatches, this); units.count = 0; }
 };
 struct Neighbours {
     union {
@@ -87,8 +87,8 @@ Unit* findTarget(Neighbours* n, float widest, float narrow, float farthest, floa
     Unit* found = nullptr;
     for (const auto& one : n->enemies.units) {
         if (!one->isActive() || (onlyOf && static_cast<const Plane*>(one.get())->squadron.get() != onlyOf)) continue;
-        float value = callFloat(calls::kScoreTarget, n, {one.get()});
-        if (value > 0.0f && chance > 0.0f) value += callFloat(calls::kRandom, 1, {0.0f, chance});
+        float value = callFloat(::game::exe::fn::planes::scoreTarget, n, {one.get()});
+        if (value > 0.0f && chance > 0.0f) value += callFloat(::game::exe::fn::random::between, 1, {0.0f, chance});
         if (value > least) { least = value; found = one.get(); }
     }
     n->aim(found);
@@ -99,7 +99,9 @@ bool isWayBlocked(const Neighbours* n, const Unit* except, const Vec3* from) {  
     if (!self) return false;
     const Vec3 way = placeOf(self) - *from;
     const float length = flatLength(way);
-    for (const auto& one : n->near.units) {
+    const u32 end = n->near.units.items.address + static_cast<u32>(n->near.units.count) * 4u;   // as 7DF360: runs until the address equals the end (32 bits)
+    for (u32 place = n->near.units.items.address; place != end; place += 4u) {
+        const Ref<Unit>& one = *reinterpret_cast<const Ref<Unit>*>(static_cast<uintptr_t>(place));
         if (!one || one.get() == except || !isKind(one.get(), kFlyingUnit)) continue;
         const Vec3 to = placeOf(one.get()) - *from;
         if (!(to.x * way.x + to.z * way.z > 0.0f)) continue;
@@ -126,10 +128,10 @@ void refresh(Neighbours* n) {                                                // 
         const float distance = square(u);
         if (!(distance < enemyRange * enemyRange)) continue;
         if (isKind(u, kWarPlane)) {
-            if (u->side != self->side) call(calls::kWatchNeighbour, &n->enemies, {u});
-            else if (distance < friendRange * friendRange) call(calls::kWatchNeighbour, &n->friends, {u});
+            if (u->side != self->side) call(::game::exe::fn::planes::watchNeighbour, &n->enemies, {u});
+            else if (distance < friendRange * friendRange) call(::game::exe::fn::planes::watchNeighbour, &n->friends, {u});
         }
-        if (distance < nearRange * nearRange) call(calls::kWatchNeighbour, &n->near, {u});
+        if (distance < nearRange * nearRange) call(::game::exe::fn::planes::watchNeighbour, &n->near, {u});
     }
 }
 void step(Neighbours* n, float seconds) {
@@ -137,7 +139,7 @@ void step(Neighbours* n, float seconds) {
     n->sinceSearch += seconds;
     n->sinceFriendCheck += seconds;
     if (n->sinceRefresh < n->refreshEvery) return;
-    call(calls::kRefreshNeighbours, n);
+    call(::game::exe::fn::planes::refreshNeighbours, n);
     n->sinceRefresh -= n->refreshEvery;
 }
 void forgetTarget(Neighbours* n) { n->aim(nullptr); }

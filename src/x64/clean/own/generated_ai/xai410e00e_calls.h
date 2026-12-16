@@ -5,19 +5,19 @@
 #include "xai410e00e_types.h"
 
 namespace game::xai410e00e {
-constexpr u32 kTable_BotStateRegistry = 0xCE37DC;   // table of functions
-constexpr u32 kTable_logic_error_std = 0xD69248;   // table of functions
-constexpr u32 kText_freq = 0xCE37B0;   // "freq"
-constexpr u32 kText_stateIndex = 0xCE37B8;   // "stateIndex"
-constexpr u32 kText_time = 0xCE37A8;   // "time"
-constexpr u32 kText_undefined_state_name = 0xCE37C4;   // "undefined state name"
+constexpr u32 kTable_BotStateRegistry = game::exe::var::rdata::rdata_CE37DC;   // table of functions
+constexpr u32 kTable_logic_error_std = game::exe::var::rdata::rdata_D69248;   // table of functions
+constexpr u32 kText_freq = game::exe::var::text::freq;   // "freq"
+constexpr u32 kText_stateIndex = game::exe::var::text::stateIndex;   // "stateIndex"
+constexpr u32 kText_time = game::exe::var::text::time;   // "time"
+constexpr u32 kText_undefined_state_name = game::exe::var::text::undefined_state_name;   // "undefined state name"
 namespace exe {
-inline s32 exception(Word self, Word a1) { return call<s32>(0xBF63A6, self, {a1}); }
-inline s32 AllocatorExceptionBase_Cleanup(Word self) { return call<s32>(0xBF6454, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, 0x408120, self, {a1, a2, a3}); }
-inline s32 ArchiveWriterRef_Destroy(Word self) { return callVia<s32>(k3_004107B0, 0x4107B0, self); }
-inline s32 BotStateRegistry_IndexOf(Word self, Word a1) { return callVia<s32>(k3_00411350, 0x411350, self, {a1}); }
-inline s32 BotStateRegistry_FindName(Word self, Word a1) { return callVia<s32>(k3_004113C0, 0x4113C0, self, {a1}); }
+inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception_00bf63a6, self, {a1}); }
+inline s32 AllocatorExceptionBase_Cleanup(Word self) { return callVia<s32>(k3_00BF6454, game::exe::fn::other::BSP_AllocatorExceptionBase_Cleanup, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, game::exe::fn::other::BSP_LegacySboString_AssignSubstring, self, {a1, a2, a3}); }
+inline s32 ArchiveWriterRef_Destroy(Word self) { return callVia<s32>(k3_004107B0, game::exe::fn::files::BSP_ArchiveWriterRef_Destroy, self); }
+inline s32 BotStateRegistry_IndexOf(Word self, Word a1) { return callVia<s32>(k3_00411350, game::exe::fn::other::BSP_BotStateRegistry_IndexOf, self, {a1}); }
+inline s32 BotStateRegistry_FindName(Word self, Word a1) { return callVia<s32>(k3_004113C0, game::exe::fn::other::BSP_BotStateRegistry_FindName, self, {a1}); }
 }
 }

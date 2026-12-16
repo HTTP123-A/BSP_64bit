@@ -5,34 +5,34 @@
 #include "xscene87fb90e_types.h"
 
 namespace game::xscene87fb90e {
-constexpr u32 kTable_Landscape = 0xCEA090;   // table of functions
-constexpr u32 kTable_Landscape_ = 0xCEA078;   // table of functions
-constexpr u32 kTable_Landscape__ = 0xCEA070;   // table of functions
-constexpr u32 kTable_Landscape___ = 0xCEA06C;   // table of functions
-constexpr u32 kTable_Landscape____ = 0xCEA050;   // table of functions
-constexpr u32 kText_N = 0xCE8BA4;   // "@~N"
-constexpr u32 kText_eN = 0xCEA05C;   // "`eN"
-constexpr u32 kText_eN_ = 0xCE89E8;   // "`eN"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<Object_10>& g_E188A8 = global<Ref<Object_10>>(0xE188A8);
+constexpr u32 kTable_Landscape = game::exe::var::rdata::rdata_CEA090;   // table of functions
+constexpr u32 kTable_Landscape_ = game::exe::var::rdata::rdata_CEA078;   // table of functions
+constexpr u32 kTable_Landscape__ = game::exe::var::rdata::rdata_CEA070;   // table of functions
+constexpr u32 kTable_Landscape___ = game::exe::var::rdata::rdata_CEA06C;   // table of functions
+constexpr u32 kTable_Landscape____ = game::exe::var::rdata::rdata_CEA050;   // table of functions
+constexpr u32 kText_N = game::exe::var::rdata::rdata_CE8BA4;   // "@~N"
+constexpr u32 kText_eN = game::exe::var::text::eN_CEA05C;   // "`eN"
+constexpr u32 kText_eN_ = game::exe::vtable::Node;   // "`eN"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<Object_10>& g_E188A8 = global<Ref<Object_10>>(game::exe::var::theGame);
 namespace exe {
-inline s32 SpatialIndex_DetachNode(Word self, Word a1) { return callVia<s32>(k3_0098A500, 0x98A500, self, {a1}); }
-inline s32 Node_UnlinkAndRelease(Word self) { return call<s32>(0xB6DFA0, self); }
-inline s32 OceanWaveField_RemoveFloatingObject(Word self, Word edi_, Word a1) { return callWith<s32>(0xB9FE00, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 DYN_QueueBodyRelease_Provisional(Word self, Word a1) { return call<s32>(0xC34F70, self, {a1}); }
-inline s32 AvoidZoneRegistry_ResetLayers(Word self) { return callVia<s32>(k3_00423AF0, 0x423AF0, self); }
-inline SpatialIndex* SpatialIndex_GetSingleton(Word self) { return call<SpatialIndex*>(0x42E630, self); }
-inline AvoidZoneRegistry* AvoidZoneRegistry_GetSingleton(Word self) { return call<AvoidZoneRegistry*>(0x4C17D0, self); }
-inline s32 PatchIndexList_Push(Word self, Word a1) { return call<s32>(0x880A60, self, {a1}); }
-inline s32 LandscapePatch_EmitInteriorIndices(Word self, Word a1) { return callVia<s32>(k3_00880D10, 0x880D10, self, {a1}); }
-inline s32 LandscapePatch_EmitCol0EdgeIndices(Word self, Word a1, Word a2) { return callVia<s32>(k3_00880E50, 0x880E50, self, {a1, a2}); }
-inline s32 LandscapePatch_EmitRow0EdgeIndices(Word self, Word a1, Word a2) { return call<s32>(0x880FF0, self, {a1, a2}); }
-inline s32 LandscapePatch_EmitCol32EdgeIndices(Word self, Word a1, Word a2) { return callVia<s32>(k3_00881180, 0x881180, self, {a1, a2}); }
-inline s32 LandscapePatch_EmitRow32EdgeIndices(Word self, Word a1, Word a2) { return callVia<s32>(k3_00881350, 0x881350, self, {a1, a2}); }
-inline s32 function_882620(Word self, Word a1, Word a2) { return call<s32>(0x882620, self, {a1, a2}); }
-inline s32 Landscape_ReleaseTerrain(Word self) { return callVia<s32>(k3_008826F0, 0x8826F0, self); }
-inline s32 GameEntity_Destruct(Word self, Word ebx_) { return callWith<s32>(0x9287B0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 SpatialIndex_DetachNode(Word self, Word a1) { return callVia<s32>(k3_0098A500, game::exe::fn::other::BSP_SpatialIndex_DetachNode, self, {a1}); }
+inline s32 Node_UnlinkAndRelease(Word self) { return call<s32>(game::exe::fn::effects::endNode, self); }
+inline s32 OceanWaveField_RemoveFloatingObject(Word self, Word edi_, Word a1) { return callWith<s32>(game::exe::fn::ocean::BSP_OceanWaveField_RemoveFloatingObject, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 DYN_QueueBodyRelease_Provisional(Word self, Word a1) { return call<s32>(game::exe::fn::ship::releaseBody, self, {a1}); }
+inline s32 AvoidZoneRegistry_ResetLayers(Word self) { return callVia<s32>(k3_00423AF0, game::exe::fn::ai::BSP_AvoidZoneRegistry_ResetLayers, self); }
+inline SpatialIndex* SpatialIndex_GetSingleton(Word self) { return call<SpatialIndex*>(game::exe::fn::hit::space, self); }
+inline AvoidZoneRegistry* AvoidZoneRegistry_GetSingleton(Word self) { return callVia<AvoidZoneRegistry*>(k3_004C17D0, game::exe::fn::ai::BSP_AvoidZoneRegistry_GetSingleton, self); }
+inline s32 PatchIndexList_Push(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_PatchIndexList_Push, self, {a1}); }
+inline s32 LandscapePatch_EmitInteriorIndices(Word self, Word a1) { return callVia<s32>(k3_00880D10, game::exe::fn::ocean::BSP_LandscapePatch_EmitInteriorIndices, self, {a1}); }
+inline s32 LandscapePatch_EmitCol0EdgeIndices(Word self, Word a1, Word a2) { return callVia<s32>(k3_00880E50, game::exe::fn::ocean::BSP_LandscapePatch_EmitCol0EdgeIndices, self, {a1, a2}); }
+inline s32 LandscapePatch_EmitRow0EdgeIndices(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ocean::BSP_LandscapePatch_EmitRow0EdgeIndices, self, {a1, a2}); }
+inline s32 LandscapePatch_EmitCol32EdgeIndices(Word self, Word a1, Word a2) { return callVia<s32>(k3_00881180, game::exe::fn::ocean::BSP_LandscapePatch_EmitCol32EdgeIndices, self, {a1, a2}); }
+inline s32 LandscapePatch_EmitRow32EdgeIndices(Word self, Word a1, Word a2) { return callVia<s32>(k3_00881350, game::exe::fn::ocean::BSP_LandscapePatch_EmitRow32EdgeIndices, self, {a1, a2}); }
+inline s32 function_882620(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_882620, self, {a1, a2}); }
+inline s32 Landscape_ReleaseTerrain(Word self) { return callVia<s32>(k3_008826F0, game::exe::fn::ocean::BSP_Landscape_ReleaseTerrain, self); }
+inline s32 GameEntity_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::units::endEntity, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

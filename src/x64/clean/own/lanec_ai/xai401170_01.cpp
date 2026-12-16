@@ -1,6 +1,7 @@
 // xai401170_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai401170_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xai401170 {
@@ -64,7 +65,7 @@ void STL_CheckedVector12_InsertFill(Object_40* self, u32, s32 arg2, u32 arg3, Ve
         const s32 value4 = (self->field_8 - value_4) / 12;
         value3 = value4;
     }
-    if (u32(0x15555555 - value3) < arg3) exe::function_41F870();
+    if (u32(s32(maxItems(12)) - value3) < arg3) exe::function_41F870();
     s32 value5{};
     if (value_4 == 0) {
         value5 = 0;
@@ -94,7 +95,7 @@ void STL_CheckedVector12_InsertFill(Object_40* self, u32, s32 arg2, u32 arg3, Ve
         return;
     }
     const s32 value12 = value >> 1;
-    u32 value13 = u32(0x15555555 - value12) >= value ? u32(s32(value) + value12) : 0u;
+    u32 value13 = u32(s32(maxItems(12)) - value12) >= value ? u32(s32(value) + value12) : 0u;
     s32 value14{};
     if (value_4 == 0) {
         value14 = 0;
@@ -139,7 +140,7 @@ void enter_4B8410(Cpu& c) {
     word8 = ecx;
     wordC = 0xFFu;
     word10 = edx;
-    enter(c, entry - 0x10, 0xBF7289u, 0x4B8429u);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_FormatString255 + 0x19);
     c.esp = entry + 4; return;
 }
 
@@ -158,14 +159,14 @@ void enter_4C7070(Cpu& c) {
     edx = entry - 0x200;
     word20C = 0xFFu;
     word210 = edx;
-    enter(c, entry - 0x210, 0xBF7289u, 0x4C7092u);
+    enter(c, entry - 0x210, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_DiagnosticPrintf + 0x22);
     eax = entry - 0x200;
     word214 = eax;
     ecx = entry - 0x100;
-    word218 = 0xCE3A30u;
+    word218 = game::exe::var::rdata::rdata_CE3A30;
     word21C = ecx;
-    enter(c, entry - 0x21C, 0x4B8410u, 0x4C70A9u);  // FormatString255
-    enter(c, entry - 0x200, 0x4C14C0u, 0x4C70B1u);  // DiagnosticSink_GetOrCreate
+    enter(c, entry - 0x21C, game::exe::fn::other::BSP_FormatString255, game::exe::fn::other::BSP_DiagnosticPrintf + 0x39);  // FormatString255
+    enter(c, entry - 0x200, game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, game::exe::fn::other::BSP_DiagnosticPrintf + 0x41);  // DiagnosticSink_GetOrCreate
     c.esp = entry + 4; return;
 }
 
@@ -261,10 +262,10 @@ Object_33* AwardTracker_FindCooldown(AwardTracker* self, Object_33* object, s32 
 // to polish: block left with break
 void STL_Deque_NativeString_GrowMap(Object_35* self, u32 arg1) {
     const u32 value_8 = self->field_8;
-    if (u32(0xfffffff - s32(value_8)) < arg1) exe::function_68E7E0();
+    if (u32(s32(maxItems(16)) - s32(value_8)) < arg1) exe::function_68E7E0();
     u32 value = value_8 >> 1;
     if (value < 8u) value = 8u;
-    if (arg1 >= value || value_8 > u32(0xfffffff - s32(value))) value = arg1;
+    if (arg1 >= value || value_8 > u32(s32(maxItems(16)) - s32(value))) value = arg1;
     u32 value2 = self->field_C >> 1;
     const s32 result = exe::function_68E0C0(value_8 + value);
     const s32 value_4 = self->field_4;
@@ -507,10 +508,10 @@ void PlaneWanderer_FixedStep(PlaneWanderer* self, float x1) {
                 value2 = 0x3f800000;
                 x5 = x4;
                 x4 = 0.0f;
-                value = 0x3e4ccccd;
+                value = floatBits(0.2f);
             }
             else {
-                value2 = 0x3e4ccccd;
+                value2 = floatBits(0.2f);
                 x5 = 0.8f;
                 value = 0;
             }
@@ -919,32 +920,43 @@ void Camera_SetNearPlane(Camera* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x401170, "lanec_ai", "Math_AbsFloat", GAME_STDCALL(Math_AbsFloat)},
-    {0x419900, "lanec_ai", "STL_Vector12_UninitializedCopy", GAME_REGISTERS(STL_Vector12_UninitializedCopy)},
-    {0x41C500, "lanec_ai", "STL_Vector12_AssignFill", GAME_CDECL(STL_Vector12_AssignFill)},
-    {0x41E310, "lanec_ai", "STL_Vector12_UninitializedFill", GAME_MEMBER(STL_Vector12_UninitializedFill)},
-    {0x41FA40, "lanec_ai", "STL_CheckedVector12_InsertFill", GAME_MEMBER(STL_CheckedVector12_InsertFill)},
-    {0x4B8410, "lanec_ai", "FormatString255", enter_4B8410},
-    {0x4C7070, "lanec_ai", "DiagnosticPrintf", enter_4C7070},
-    {0x4CDBE0, "lanec_ai", "STL_LegacySboString_ConstructSubstring", GAME_MEMBER(STL_LegacySboString_ConstructSubstring)},
-    {0x6002B0, "lanec_ai", "STL_StringMapCI_Subscript", GAME_MEMBER(STL_StringMapCI_Subscript)},
-    {0x665210, "lanec_ai", "STL_List_ClearNested", GAME_MEMBER(STL_List_ClearNested)},
-    {0x68E4C0, "lanec_ai", "AwardTracker_FindCooldown", GAME_MEMBER(AwardTracker_FindCooldown)},
-    {0x68E8A0, "lanec_ai", "STL_Deque_NativeString_GrowMap", GAME_MEMBER(STL_Deque_NativeString_GrowMap)},
-    {0x68EB90, "lanec_ai", "STL_Deque_NativeString_PushBack", GAME_MEMBER(STL_Deque_NativeString_PushBack)},
-    {0x760FD0, "lanec_ai", "SessionMessage_SHIP_TORPEDOGENERATE_HACK_Construct", GAME_MEMBER(SessionMessage_SHIP_TORPEDOGENERATE_HACK_Construct)},
-    {0x7BB6E0, "lanec_ai", "Plane_QuantizeControlAxes", GAME_MEMBER(Plane_QuantizeControlAxes)},
-    {0x7BCA50, "lanec_ai", "Plane_OrdnanceIconKind", GAME_MEMBER(Plane_OrdnanceIconKind)},
-    {0x7BE060, "lanec_ai", "PlaneWanderer_FixedStep", GAME_MEMBER(PlaneWanderer_FixedStep)},
-    {0x7CBFA0, "lanec_ai", "Plane_GroundRollStep", GAME_MEMBER(Plane_GroundRollStep)},
-    {0x815850, "lanec_ai", "Unit_TorpedoStockTotal", GAME_MEMBER(Unit_TorpedoStockTotal)},
-    {0x999F50, "lanec_ai", "PilotBot_PrependActiveTask", GAME_MEMBER(PilotBot_PrependActiveTask)},
-    {0x99B790, "lanec_ai", "PilotAvoidBands_Insert", GAME_MEMBER(PilotAvoidBands_Insert)},
-    {0x99BEE0, "lanec_ai", "PilotBot_EvaluatePlanSlots", GAME_MEMBER(PilotBot_EvaluatePlanSlots)},
-    {0xA9B790, "lanec_ai", "GuiWidget_ListAllocateNode", GAME_STDCALL(GuiWidget_ListAllocateNode)},
-    {0xB4CEA0, "lanec_ai", "GaussianDistribution", GAME_STDCALL(GaussianDistribution)},
-    {0xB6FBF0, "lanec_ai", "Camera_SetNearPlane", GAME_MEMBER(Camera_SetNearPlane)},
+    {EXE_ROW(fn::other::BSP_Math_AbsFloat), "lanec_ai", "Math_AbsFloat", GAME_STDCALL(Math_AbsFloat)},
+    {EXE_ROW(fn::app::STL_Vector12_UninitializedCopy_00419900), "lanec_ai", "STL_Vector12_UninitializedCopy", GAME_REGISTERS(STL_Vector12_UninitializedCopy)},
+    {EXE_ROW(fn::other::STL_Vector12_AssignFill_0041C500), "lanec_ai", "STL_Vector12_AssignFill", GAME_CDECL(STL_Vector12_AssignFill)},
+    {EXE_ROW(fn::app::STL_Vector12_UninitializedFill_0041E310), "lanec_ai", "STL_Vector12_UninitializedFill", GAME_MEMBER(STL_Vector12_UninitializedFill)},
+    {EXE_ROW(fn::other::STL_CheckedVector12_InsertFill_0041FA40), "lanec_ai", "STL_CheckedVector12_InsertFill", GAME_MEMBER(STL_CheckedVector12_InsertFill)},
+    {s32(game::exe::fn::other::BSP_FormatString255), "lanec_ai", "FormatString255", enter_4B8410},
+    {s32(game::exe::fn::other::BSP_DiagnosticPrintf), "lanec_ai", "DiagnosticPrintf", enter_4C7070},
+    {EXE_ROW(fn::other::STL_LegacySboString_ConstructSubstring_004cdbe0), "lanec_ai", "STL_LegacySboString_ConstructSubstring", GAME_MEMBER(STL_LegacySboString_ConstructSubstring)},
+    {EXE_ROW(fn::script::STL_StringMapCI_Subscript_006002B0), "lanec_ai", "STL_StringMapCI_Subscript", GAME_MEMBER(STL_StringMapCI_Subscript)},
+    {EXE_ROW(fn::other::STL_List_ClearNested_00665210), "lanec_ai", "STL_List_ClearNested", GAME_MEMBER(STL_List_ClearNested)},
+    {EXE_ROW(fn::other::BSP_AwardTracker_FindCooldown), "lanec_ai", "AwardTracker_FindCooldown", GAME_MEMBER(AwardTracker_FindCooldown)},
+    {EXE_ROW(fn::other::STL_Deque_NativeString_GrowMap), "lanec_ai", "STL_Deque_NativeString_GrowMap", GAME_MEMBER(STL_Deque_NativeString_GrowMap)},
+    {EXE_ROW(fn::other::STL_Deque_NativeString_PushBack), "lanec_ai", "STL_Deque_NativeString_PushBack", GAME_MEMBER(STL_Deque_NativeString_PushBack)},
+    {EXE_ROW(fn::ai::SessionMessage_SHIP_TORPEDOGENERATE_HACK_Constru), "lanec_ai", "SessionMessage_SHIP_TORPEDOGENERATE_HACK_Construct", GAME_MEMBER(SessionMessage_SHIP_TORPEDOGENERATE_HACK_Construct)},
+    {EXE_ROW(fn::planes::roundControls), "lanec_ai", "Plane_QuantizeControlAxes", GAME_MEMBER(Plane_QuantizeControlAxes)},
+    {EXE_ROW(fn::planes::BSP_Plane_OrdnanceIconKind), "lanec_ai", "Plane_OrdnanceIconKind", GAME_MEMBER(Plane_OrdnanceIconKind)},
+    {EXE_ROW(fn::planes::stepWanderer), "lanec_ai", "PlaneWanderer_FixedStep", GAME_MEMBER(PlaneWanderer_FixedStep)},
+    {EXE_ROW(fn::planes::rollStep), "lanec_ai", "Plane_GroundRollStep", GAME_MEMBER(Plane_GroundRollStep)},
+    {EXE_ROW(fn::weapons::BSP_Unit_TorpedoStockTotal), "lanec_ai", "Unit_TorpedoStockTotal", GAME_MEMBER(Unit_TorpedoStockTotal)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_PrependActiveTask), "lanec_ai", "PilotBot_PrependActiveTask", GAME_MEMBER(PilotBot_PrependActiveTask)},
+    {EXE_ROW(fn::planes::BSP_PilotAvoidBands_Insert), "lanec_ai", "PilotAvoidBands_Insert", GAME_MEMBER(PilotAvoidBands_Insert)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_EvaluatePlanSlots), "lanec_ai", "PilotBot_EvaluatePlanSlots", GAME_MEMBER(PilotBot_EvaluatePlanSlots)},
+    {EXE_ROW(fn::planes::BSP_GuiWidget_ListAllocateNode), "lanec_ai", "GuiWidget_ListAllocateNode", GAME_STDCALL(GuiWidget_ListAllocateNode)},
+    {EXE_ROW(fn::other::BSP_GaussianDistribution), "lanec_ai", "GaussianDistribution", GAME_STDCALL(GaussianDistribution)},
+    {EXE_ROW(fn::camera::setValue1D4), "lanec_ai", "Camera_SetNearPlane", GAME_MEMBER(Camera_SetNearPlane)},
 };
+extern "C" const x32::Fn k3a_00419900 = GAME_REGISTERS(STL_Vector12_UninitializedCopy); extern "C" void k3_00419900(x32::Cpu& c) { k3a_00419900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041C500 = GAME_CDECL(STL_Vector12_AssignFill); extern "C" void k3_0041C500(x32::Cpu& c) { k3a_0041C500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041E310 = GAME_MEMBER(STL_Vector12_UninitializedFill); extern "C" void k3_0041E310(x32::Cpu& c) { k3a_0041E310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041FA40 = GAME_MEMBER(STL_CheckedVector12_InsertFill); extern "C" void k3_0041FA40(x32::Cpu& c) { k3a_0041FA40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CDBE0 = GAME_MEMBER(STL_LegacySboString_ConstructSubstring); extern "C" void k3_004CDBE0(x32::Cpu& c) { k3a_004CDBE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006002B0 = GAME_MEMBER(STL_StringMapCI_Subscript); extern "C" void k3_006002B0(x32::Cpu& c) { k3a_006002B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00665210 = GAME_MEMBER(STL_List_ClearNested); extern "C" void k3_00665210(x32::Cpu& c) { k3a_00665210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0068E4C0 = GAME_MEMBER(AwardTracker_FindCooldown); extern "C" void k3_0068E4C0(x32::Cpu& c) { k3a_0068E4C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0068E8A0 = GAME_MEMBER(STL_Deque_NativeString_GrowMap); extern "C" void k3_0068E8A0(x32::Cpu& c) { k3a_0068E8A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0068EB90 = GAME_MEMBER(STL_Deque_NativeString_PushBack); extern "C" void k3_0068EB90(x32::Cpu& c) { k3a_0068EB90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9B790 = GAME_STDCALL(GuiWidget_ListAllocateNode); extern "C" void k3_00A9B790(x32::Cpu& c) { k3a_00A9B790(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

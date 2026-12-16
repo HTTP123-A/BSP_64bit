@@ -10,10 +10,6 @@ using game::u8;
 using game::u32;
 using game::s32;
 
-namespace calls {
-constexpr u32 kViewOfCamera = 0xB6FCB0, kPerspective = 0xB642F0, kInverse = 0xB632D0, kInverseOfPose = 0xB63B30, kLookAt = 0xB63F10;
-constexpr u32 kSetLocalPlace = 0xB6DAB0, kSetLocalMatrix = 0xB6DB10, kRenderer = 0xF8D394;
-}  // namespace calls
 
 struct CameraNode : SceneNode {
     enum Kept : u32 { kPlanes = 4, kProjection = 8, kViewProjection = 0x10, kInverse = 0x20, kBit80 = 0x80, kAxes = 0x100 };  // which results are kept; 0x80: ?

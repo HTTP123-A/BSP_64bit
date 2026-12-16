@@ -58,7 +58,7 @@ void MovieCameraKeyframe_Begin(MovieCameraKeyframe* self, Object_2* object, floa
 }
 
 x32::Rep rows[] = {
-    {0x791020, "auto_menu", "MovieCameraKeyframe_Begin", GAME_MEMBER(MovieCameraKeyframe_Begin)},
+    {EXE_ROW(fn::menu::beginKey), "auto_menu", "MovieCameraKeyframe_Begin", GAME_MEMBER(MovieCameraKeyframe_Begin)},
 };
 extern "C" const x32::Fn k3a_00791020 = GAME_MEMBER(MovieCameraKeyframe_Begin); extern "C" void k3_00791020(x32::Cpu& c) { k3a_00791020(c); }   // K3 direct target
 const bool installed = install(rows);

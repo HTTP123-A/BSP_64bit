@@ -6,17 +6,17 @@ namespace game::xrenderce0cd0_lc3 {
 namespace {
 // CE0CD0
 s32 MaterialPassPool_StaticShutdown() {
-    return exe::MaterialPassPool_Destroy(0x108FBF8u);
+    return exe::MaterialPassPool_Destroy(game::exe::var::render::passes);
 }
 
 // CE0CE0
 s32 VertexDeclarationPool_StaticShutdown() {
-    return exe::VertexDeclarationPool_Destroy(0x108FD38u);
+    return exe::VertexDeclarationPool_Destroy(game::exe::var::render::declarations);
 }
 
 x32::Rep rows[] = {
-    {0xCE0CD0, "lanec_render", "MaterialPassPool_StaticShutdown", GAME_STDCALL(MaterialPassPool_StaticShutdown)},
-    {0xCE0CE0, "lanec_render", "VertexDeclarationPool_StaticShutdown", GAME_STDCALL(VertexDeclarationPool_StaticShutdown)},
+    {EXE_ROW(fn::render::BSP_MaterialPassPool_StaticShutdown), "lanec_render", "MaterialPassPool_StaticShutdown", GAME_STDCALL(MaterialPassPool_StaticShutdown)},
+    {EXE_ROW(fn::render::BSP_VertexDeclarationPool_StaticShutdown), "lanec_render", "VertexDeclarationPool_StaticShutdown", GAME_STDCALL(VertexDeclarationPool_StaticShutdown)},
 };
 const bool installed = install(rows);
 }  // namespace

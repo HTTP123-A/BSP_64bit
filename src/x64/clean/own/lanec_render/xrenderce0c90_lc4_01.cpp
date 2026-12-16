@@ -6,7 +6,7 @@ namespace game::xrenderce0c90_lc4 {
 namespace {
 // CE0C90
 s32 D3D9SurfacePool_StaticDestroy() {
-    return exe::D3D9SurfacePool_Destroy(0x108DB00u);
+    return exe::D3D9SurfacePool_Destroy(game::exe::var::render::surfaces);
 }
 
 // CE0D90
@@ -19,8 +19,8 @@ void function_CE0D90() {
 }
 
 x32::Rep rows[] = {
-    {0xCE0C90, "lanec_render", "D3D9SurfacePool_StaticDestroy", GAME_STDCALL(D3D9SurfacePool_StaticDestroy)},
-    {0xCE0D90, "lanec_render", "function_CE0D90", GAME_STDCALL(function_CE0D90)},
+    {EXE_ROW(fn::render::D3D9SurfacePool_StaticDestroy), "lanec_render", "D3D9SurfacePool_StaticDestroy", GAME_STDCALL(D3D9SurfacePool_StaticDestroy)},
+    {EXE_ROW(fn::shared::fn_CE0D90), "lanec_render", "function_CE0D90", GAME_STDCALL(function_CE0D90)},
 };
 const bool installed = install(rows);
 }  // namespace

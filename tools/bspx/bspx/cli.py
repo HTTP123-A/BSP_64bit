@@ -24,7 +24,7 @@ import tempfile
 from . import core
 from .core import P, IS_WIN, Refused, py, ps1, sh, run
 
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 HOSTS = list(core.CAPS)
 
 # ---------------------------------------------------------------- what bspx wraps (for `bspx list` and `bspx doctor`)
@@ -168,10 +168,10 @@ def c_setup(ctx, a):
 
 
 def c_pack(ctx, a):
-    if a.player:   # coordinator 16/12: player packages come from player.py (tools/build/pack_player.py LABEL --ini F [--layout g6|old])
-        if not a.ini:
-            raise Refused('pack --player LABEL --ini FILE')
-        return run(ctx, py(P['pack_player_py'], a.player, '--ini', a.ini, *a.rest), cwd=P['src'], what='pack --player')
+    if a.player:   # coordinator 16/12: player packages come from player.py (tools/build/pack_player.py LABEL); switches = config/game/replace.ini (tracked)
+        if a.ini:
+            raise Refused('pack --player: --ini is gone, the switches are config/game/replace.ini')
+        return run(ctx, py(P['pack_player_py'], a.player, *a.rest), cwd=P['src'], what='pack --player')
     if a.train:
         if len(a.train) != 2:
             raise Refused('pack --train NAME LABEL')
@@ -199,8 +199,8 @@ def c_install(ctx, a):
     if len(a.args) != 3:
         raise Refused('install FOLDER NAME "NOTE"   (FOLDER = a BSP64 package folder)   or   install --package NAME')
     folder, name, note = a.args
-    if not os.path.isfile(os.path.join(folder, 'bin', 'boot.exe')) and not ctx.dry:
-        raise Refused('%s is not a BSP64 package (no bin\\boot.exe)' % folder)
+    if not (os.path.isfile(os.path.join(folder, 'Battlestations Pacific x64.exe')) and os.path.isfile(os.path.join(folder, 'bin', 'clean', 'replace.ini'))):
+        raise Refused('%s is not a BSP64 package (no root exe or bin\\clean\\replace.ini; old and g6 layouts both fine)' % folder)
     scratch = a.game and os.path.normcase(os.path.abspath(a.game)) != os.path.normcase(os.path.abspath(P['game']))
     tag = re.sub(r'[^A-Za-z0-9_.-]', '_', name)
     if not scratch:
@@ -468,8 +468,8 @@ def parser():
     s.add_argument('--to')
     s.add_argument('--compare')
     s.add_argument('--train', nargs='+', metavar='NAME LABEL')
-    s.add_argument('--player', metavar='LABEL', help='package of out/player/freeze (player.py); then --ini FILE')
-    s.add_argument('--ini', help='with --player: replace.ini / switches.ini of the build')
+    s.add_argument('--player', metavar='LABEL', help='package of out/player/freeze (player.py); switches = config/game/replace.ini')
+    s.add_argument('--ini', help='gone (refused): switches are config/game/replace.ini')
     s.add_argument('rest', nargs=argparse.REMAINDER)
     s = add('check', c_check, 'autotrain checks: player TRAIN [log] | twice INI')
     s.add_argument('kind', choices=('player', 'twice'))

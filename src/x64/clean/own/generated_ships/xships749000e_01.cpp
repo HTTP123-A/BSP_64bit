@@ -27,8 +27,8 @@ VehicleClass* VehicleClass_ConstructLandFort(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x749000, "auto_ships", "MLandFort_GetTypeName", GAME_STDCALL(MLandFort_GetTypeName)},
-    {0x749180, "auto_ships", "VehicleClass_ConstructLandFort", GAME_MEMBER(VehicleClass_ConstructLandFort)},
+    {EXE_ROW(fn::ships::MLandFort_GetTypeName), "auto_ships", "MLandFort_GetTypeName", GAME_STDCALL(MLandFort_GetTypeName)},
+    {EXE_ROW(fn::other::BSP_VehicleClass_ConstructLandFort), "auto_ships", "VehicleClass_ConstructLandFort", GAME_MEMBER(VehicleClass_ConstructLandFort)},
 };
 extern "C" const x32::Fn k3a_00749180 = GAME_MEMBER(VehicleClass_ConstructLandFort); extern "C" void k3_00749180(x32::Cpu& c) { k3a_00749180(c); }   // K3 direct target
 const bool installed = install(rows);

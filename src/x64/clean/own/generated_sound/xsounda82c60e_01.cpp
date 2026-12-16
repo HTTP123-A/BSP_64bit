@@ -18,7 +18,7 @@ void SoundSample_Destruct(SoundSample* self) {
         auto* data = self->data.get();
         data->field_28 = data->field_28 + local.field_0 - local.field_4;
         auto* characters = self->name.characters.get();
-        if (!characters) characters = pointer<char>(0xF8BBEC);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_F8BBEC);
         exe::function_4254B0(characters, kText_SOUND_s_mem_d, characters, local.field_0 - local.field_4);
     }
     exe::SoundSampleCache_RemoveByPointer(g_F8BBE8, self);
@@ -60,9 +60,9 @@ s32 SoundResourceCacheRecord_DestroyStorage_Provisional(SoundResourceCacheRecord
 }
 
 x32::Rep rows[] = {
-    {0xA82C60, "auto_sound", "SoundSample_Destruct", GAME_MEMBER(SoundSample_Destruct)},
-    {0xA83E80, "auto_sound", "SoundSampleCache_EraseIterator", GAME_MEMBER(SoundSampleCache_EraseIterator)},
-    {0xA842E0, "auto_sound", "SoundResourceCacheRecord_DestroyStorage_Provisional", GAME_MEMBER(SoundResourceCacheRecord_DestroyStorage_Provisional)},
+    {EXE_ROW(fn::sound::SoundSample_Destruct), "auto_sound", "SoundSample_Destruct", GAME_MEMBER(SoundSample_Destruct)},
+    {EXE_ROW(fn::sound::SoundSampleCache_EraseIterator), "auto_sound", "SoundSampleCache_EraseIterator", GAME_MEMBER(SoundSampleCache_EraseIterator)},
+    {EXE_ROW(fn::files::BSP_SoundResourceCacheRecord_DestroyStorage_Prov), "auto_sound", "SoundResourceCacheRecord_DestroyStorage_Provisional", GAME_MEMBER(SoundResourceCacheRecord_DestroyStorage_Provisional)},
 };
 extern "C" const x32::Fn k3a_00A842E0 = GAME_MEMBER(SoundResourceCacheRecord_DestroyStorage_Provisional); extern "C" void k3_00A842E0(x32::Cpu& c) { k3a_00A842E0(c); }   // K3 direct target
 const bool installed = install(rows);

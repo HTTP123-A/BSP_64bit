@@ -34,7 +34,7 @@ bool AvoidZone_CircleArcHit(AvoidZone* self, Geometry* center, float radius, flo
 }
 
 x32::Rep rows[] = {
-    {0x41AC60, "auto_ai", "AvoidZone_CircleArcHit", GAME_MEMBER(AvoidZone_CircleArcHit)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_CircleArcHit), "auto_ai", "AvoidZone_CircleArcHit", GAME_MEMBER(AvoidZone_CircleArcHit)},
 };
 extern "C" const x32::Fn k3a_0041AC60 = GAME_MEMBER(AvoidZone_CircleArcHit); extern "C" void k3_0041AC60(x32::Cpu& c) { k3a_0041AC60(c); }   // K3 direct target
 const bool installed = install(rows);

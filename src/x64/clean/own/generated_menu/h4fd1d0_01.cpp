@@ -28,7 +28,7 @@ void TacticalLibraryEntry_Destruct(TacticalLibraryEntry* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4FD1D0, "auto_menu", "TacticalLibraryEntry_Destruct", GAME_MEMBER(TacticalLibraryEntry_Destruct)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryEntry_Destruct), "auto_menu", "TacticalLibraryEntry_Destruct", GAME_MEMBER(TacticalLibraryEntry_Destruct)},
 };
 extern "C" const x32::Fn k3a_004FD1D0 = GAME_MEMBER(TacticalLibraryEntry_Destruct); extern "C" void k3_004FD1D0(x32::Cpu& c) { k3a_004FD1D0(c); }   // K3 direct target
 const bool installed = install(rows);

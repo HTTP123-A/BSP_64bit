@@ -37,7 +37,7 @@ BotApproachStrafe* BotApproachStrafe_Construct(BotApproachStrafe* self, u32 bot,
 }
 
 x32::Rep rows[] = {
-    {0x9CA4A0, "auto_ai", "BotApproachStrafe_Construct", GAME_MEMBER(BotApproachStrafe_Construct)},
+    {EXE_ROW(fn::other::BSP_BotApproachStrafe_Construct), "auto_ai", "BotApproachStrafe_Construct", GAME_MEMBER(BotApproachStrafe_Construct)},
 };
 extern "C" const x32::Fn k3a_009CA4A0 = GAME_MEMBER(BotApproachStrafe_Construct); extern "C" void k3_009CA4A0(x32::Cpu& c) { k3a_009CA4A0(c); }   // K3 direct target
 const bool installed = install(rows);

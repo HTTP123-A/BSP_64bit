@@ -22,13 +22,13 @@ s32 ScenePropertyBag_FindByCString_A(ScenePropertyBag* self, char* to) {
     const s32 length2 = string.length;
     char* p{};
     if (!characters) {
-        p = pointer<char>(0xE186A4);
+        p = pointer<char>(game::exe::var::data::data_E186A4);
     }
     else {
         std::memcpy(characters, to, u32(length2));
         p = characters;
     }
-    if (exe::ScenePropertyBag_Find(self, p) != 0) to = characters ? characters : pointer<char>(0xE186A4);
+    if (exe::ScenePropertyBag_Find(self, p) != 0) to = characters ? characters : pointer<char>(game::exe::var::data::data_E186A4);
     const s32 find = exe::ScenePropertyBag_Find(self, to);
     if (characters) {
         auto* singleton = exe::SizedStoragePool_GetSingleton(0);
@@ -54,13 +54,13 @@ s32 ScenePropertyBag_FindByCString_B(ScenePropertyBag* self, char* to) {
     const s32 length2 = string.length;
     char* p{};
     if (!characters) {
-        p = pointer<char>(0xE186A4);
+        p = pointer<char>(game::exe::var::data::data_E186A4);
     }
     else {
         std::memcpy(characters, to, u32(length2));
         p = characters;
     }
-    if (exe::ScenePropertyBag_Find(self, p) != 0) to = characters ? characters : pointer<char>(0xE186A4);
+    if (exe::ScenePropertyBag_Find(self, p) != 0) to = characters ? characters : pointer<char>(game::exe::var::data::data_E186A4);
     const s32 find = exe::ScenePropertyBag_Find(self, to);
     if (characters) {
         auto* singleton = exe::SizedStoragePool_GetSingleton(0);
@@ -220,7 +220,7 @@ s32 function_47EA00(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 24)));
@@ -230,18 +230,18 @@ s32 function_47EA00(Bad_alloc_std* self) {
 void enter_47B700(Cpu& c) { enterPrivate(c, 0, [&] { return Path_Destruct(incoming<Path*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4772C0, "auto_scene", "ScenePropertyBag_FindByCString_A", GAME_MEMBER(ScenePropertyBag_FindByCString_A)},
-    {0x4773A0, "auto_scene", "ScenePropertyBag_FindByCString_B", GAME_MEMBER(ScenePropertyBag_FindByCString_B)},
-    {0x479BD0, "auto_scene", "VehicleVisualEntity_SEntityInit", GAME_MEMBER(VehicleVisualEntity_SEntityInit)},
-    {0x47B1F0, "auto_scene", "VehicleVisualClassRegistry_Construct", GAME_MEMBER(VehicleVisualClassRegistry_Construct)},
-    {0x47B260, "auto_scene", "VehicleVisualClassRegistry_DestructBody", GAME_MEMBER(VehicleVisualClassRegistry_DestructBody)},
-    {0x47B4E0, "auto_scene", "VehicleVisualClassRegistry_DeleteAllClasses", GAME_MEMBER(VehicleVisualClassRegistry_DeleteAllClasses)},
-    {0x47B660, "auto_scene", "Path_Construct", GAME_MEMBER(Path_Construct)},
-    {0x47B700, "auto_scene", "Path_Destruct", enter_47B700},
-    {0x47B9E0, "auto_scene", "ClassEntity_SetClass", GAME_MEMBER(ClassEntity_SetClass)},
-    {0x47B9F0, "auto_scene", "Unknown_Blob40_GreaterByFloat8", GAME_CDECL(Unknown_Blob40_GreaterByFloat8)},
-    {0x47C240, "auto_scene", "Transform_InitTranslation", GAME_REGISTERS(Transform_InitTranslation)},
-    {0x47EA00, "auto_scene", "function_47EA00", GAME_MEMBER(function_47EA00)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyBag_FindByCString_A), "auto_scene", "ScenePropertyBag_FindByCString_A", GAME_MEMBER(ScenePropertyBag_FindByCString_A)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyBag_FindByCString_B), "auto_scene", "ScenePropertyBag_FindByCString_B", GAME_MEMBER(ScenePropertyBag_FindByCString_B)},
+    {EXE_ROW(fn::scene::VehicleVisualEntity_SEntityInit), "auto_scene", "VehicleVisualEntity_SEntityInit", GAME_MEMBER(VehicleVisualEntity_SEntityInit)},
+    {EXE_ROW(fn::scene::VehicleVisualClassRegistry_Construct), "auto_scene", "VehicleVisualClassRegistry_Construct", GAME_MEMBER(VehicleVisualClassRegistry_Construct)},
+    {EXE_ROW(fn::scene::VehicleVisualClassRegistry_DestructBody), "auto_scene", "VehicleVisualClassRegistry_DestructBody", GAME_MEMBER(VehicleVisualClassRegistry_DestructBody)},
+    {EXE_ROW(fn::other::BSP_VehicleVisualClassRegistry_DeleteAllClasses), "auto_scene", "VehicleVisualClassRegistry_DeleteAllClasses", GAME_MEMBER(VehicleVisualClassRegistry_DeleteAllClasses)},
+    {EXE_ROW(fn::other::BSP_Path_Construct), "auto_scene", "Path_Construct", GAME_MEMBER(Path_Construct)},
+    {s32(game::exe::fn::other::BSP_Path_Destruct), "auto_scene", "Path_Destruct", enter_47B700},
+    {EXE_ROW(fn::classEntity::setClass), "auto_scene", "ClassEntity_SetClass", GAME_MEMBER(ClassEntity_SetClass)},
+    {EXE_ROW(fn::other::Unknown_Blob40_GreaterByFloat8_0047b9f0), "auto_scene", "Unknown_Blob40_GreaterByFloat8", GAME_CDECL(Unknown_Blob40_GreaterByFloat8)},
+    {EXE_ROW(fn::app::BSP_Transform_InitTranslation_0047c240), "auto_scene", "Transform_InitTranslation", GAME_REGISTERS(Transform_InitTranslation)},
+    {EXE_ROW(fn::scene::fn_47EA00), "auto_scene", "function_47EA00", GAME_MEMBER(function_47EA00)},
 };
 extern "C" const x32::Fn k3a_004772C0 = GAME_MEMBER(ScenePropertyBag_FindByCString_A); extern "C" void k3_004772C0(x32::Cpu& c) { k3a_004772C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004773A0 = GAME_MEMBER(ScenePropertyBag_FindByCString_B); extern "C" void k3_004773A0(x32::Cpu& c) { k3a_004773A0(c); }   // K3 direct target

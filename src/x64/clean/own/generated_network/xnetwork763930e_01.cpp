@@ -187,18 +187,18 @@ void SessionMessage_SHIPYARD_SPAWN_Write(SessionMessage* self, BitCursor* bitCur
 }
 
 x32::Rep rows[] = {
-    {0x763930, "auto_network", "SessionMessage64_Construct", GAME_MEMBER(SessionMessage64_Construct)},
-    {0x7639A0, "auto_network", "SessionMessage64_Destroy", GAME_MEMBER(SessionMessage64_Destroy)},
-    {0x7639B0, "auto_network", "SessionMessage64_MatchesType", GAME_MEMBER(SessionMessage64_MatchesType)},
-    {0x763B40, "auto_network", "SessionMessage_PARATROOPER_LANDINGPOS_Construct", GAME_MEMBER(SessionMessage_PARATROOPER_LANDINGPOS_Construct)},
-    {0x763BA0, "auto_network", "SessionMessage_PARATROOPER_LANDINGPOS_IsType", GAME_STDCALL(SessionMessage_PARATROOPER_LANDINGPOS_IsType)},
-    {0x763CB0, "auto_network", "SessionMessage_SHIPYARD_CHANGE_SLOT_CLASS_Construct", GAME_MEMBER(SessionMessage_SHIPYARD_CHANGE_SLOT_CLASS_Construct)},
-    {0x763D10, "auto_network", "SessionMessage_SHIPYARD_CHANGE_SLOT_EQUIPMENT_Construct", GAME_MEMBER(SessionMessage_SHIPYARD_CHANGE_SLOT_EQUIPMENT_Construct)},
-    {0x763D70, "auto_network", "SessionMessage_SHIPYARD_LAUNCH_SLOT_Construct", GAME_MEMBER(SessionMessage_SHIPYARD_LAUNCH_SLOT_Construct)},
-    {0x763DD0, "auto_network", "SessionMessage_SHIPYARD_SPAWN_Construct", GAME_MEMBER(SessionMessage_SHIPYARD_SPAWN_Construct)},
-    {0x763E40, "auto_network", "is_type_aa_49_46", GAME_STDCALL(is_type_aa_49_46)},
-    {0x763E70, "auto_network", "SessionMessageD035A4_TargetResolves", GAME_MEMBER(SessionMessageD035A4_TargetResolves)},
-    {0x763EE0, "auto_network", "SessionMessage_SHIPYARD_SPAWN_Write", GAME_MEMBER(SessionMessage_SHIPYARD_SPAWN_Write)},
+    {EXE_ROW(fn::network::SessionMessage64_Construct), "auto_network", "SessionMessage64_Construct", GAME_MEMBER(SessionMessage64_Construct)},
+    {EXE_ROW(fn::network::SessionMessage64_Destroy), "auto_network", "SessionMessage64_Destroy", GAME_MEMBER(SessionMessage64_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage64_MatchesType), "auto_network", "SessionMessage64_MatchesType", GAME_MEMBER(SessionMessage64_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage_PARATROOPER_LANDINGPOS_Construct), "auto_network", "SessionMessage_PARATROOPER_LANDINGPOS_Construct", GAME_MEMBER(SessionMessage_PARATROOPER_LANDINGPOS_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_PARATROOPER_LANDINGPOS_IsType), "auto_network", "SessionMessage_PARATROOPER_LANDINGPOS_IsType", GAME_STDCALL(SessionMessage_PARATROOPER_LANDINGPOS_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPYARD_CHANGE_SLOT_CLASS_Constr), "auto_network", "SessionMessage_SHIPYARD_CHANGE_SLOT_CLASS_Construct", GAME_MEMBER(SessionMessage_SHIPYARD_CHANGE_SLOT_CLASS_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPYARD_CHANGE_SLOT_EQUIPMENT_Co), "auto_network", "SessionMessage_SHIPYARD_CHANGE_SLOT_EQUIPMENT_Construct", GAME_MEMBER(SessionMessage_SHIPYARD_CHANGE_SLOT_EQUIPMENT_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPYARD_LAUNCH_SLOT_Construct), "auto_network", "SessionMessage_SHIPYARD_LAUNCH_SLOT_Construct", GAME_MEMBER(SessionMessage_SHIPYARD_LAUNCH_SLOT_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPYARD_SPAWN_Construct), "auto_network", "SessionMessage_SHIPYARD_SPAWN_Construct", GAME_MEMBER(SessionMessage_SHIPYARD_SPAWN_Construct)},
+    {EXE_ROW(fn::network::is_type_aa_49_46), "auto_network", "is_type_aa_49_46", GAME_STDCALL(is_type_aa_49_46)},
+    {EXE_ROW(fn::network::SessionMessageD035A4_TargetResolves), "auto_network", "SessionMessageD035A4_TargetResolves", GAME_MEMBER(SessionMessageD035A4_TargetResolves)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPYARD_SPAWN_Write), "auto_network", "SessionMessage_SHIPYARD_SPAWN_Write", GAME_MEMBER(SessionMessage_SHIPYARD_SPAWN_Write)},
 };
 const bool installed = install(rows);
 }  // namespace

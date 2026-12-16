@@ -18,8 +18,8 @@ s32 function_83A7E0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x83A7A0, "auto_script", "function_83A7A0", GAME_MEMBER(function_83A7A0)},
-    {0x83A7E0, "auto_script", "function_83A7E0", GAME_MEMBER(function_83A7E0)},
+    {EXE_ROW(fn::script::fn_83A7A0), "auto_script", "function_83A7A0", GAME_MEMBER(function_83A7A0)},
+    {EXE_ROW(fn::script::fn_83A7E0), "auto_script", "function_83A7E0", GAME_MEMBER(function_83A7E0)},
 };
 extern "C" const x32::Fn k3a_0083A7A0 = GAME_MEMBER(function_83A7A0); extern "C" void k3_0083A7A0(x32::Cpu& c) { k3a_0083A7A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0083A7E0 = GAME_MEMBER(function_83A7E0); extern "C" void k3_0083A7E0(x32::Cpu& c) { k3a_0083A7E0(c); }   // K3 direct target

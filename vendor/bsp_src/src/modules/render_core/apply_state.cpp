@@ -26,11 +26,11 @@ struct Draw {
     Word call(Word fn, Word self, std::initializer_list<Word> args = {}) {
         return rt.invoke(fn, self, args.begin(), static_cast<Word>(args.size()));
     }
-    Word renderer() const { return get(0xf8d394); }
+    Word renderer() const { return get(int(::game::exe::var::mission::renderer)); }
     Word method(Word p, Word offset) const { return get(get(p) + offset); }
     void ref(Word obj, bool retain) {
         if (!obj) return;
-        Word result = call(get(retain ? 0xce221c : 0xce2220), 0, {obj+4});
+        Word result = call(get(retain ? int(::game::exe::var::imports::interlockedIncrement) : int(::game::exe::var::imports::interlockedDecrement)), 0, {obj+4});
         if (!retain && !result) call(method(obj,0),obj);
     }
     void block(Word r, Word obj, bool sampler) {
@@ -42,28 +42,28 @@ struct Draw {
         for (int i=0; obj && i<static_cast<int>(get(obj+12)); ++i) {
             Word entry=get(obj+8)+i*(sampler ? 12u : 8u);
             if (sampler)
-                call(0xb24610,r,{get(entry),get(entry+4),get(entry+8)});
+                call(::game::exe::fn::d3D9Renderer::setSamplerStateCached,r,{get(entry),get(entry+4),get(entry+8)});
             else
-                call(0xb24460,r,{get(entry),get(entry+4)});
+                call(::game::exe::fn::d3D9Renderer::setRenderStateCached,r,{get(entry),get(entry+4)});
         }
         add(r+(sampler ? 0x1b9c : 0x1b94));
     }
     void shader(Word r, Word obj, bool pixel) {
-        call(pixel ? 0xb21c20 : 0xb21d10,r,{obj});
+        call(pixel ? ::game::exe::fn::render::BSP_D3D9Renderer_BindPixelShader : ::game::exe::fn::render::BSP_D3D9Renderer_BindVertexShader,r,{obj});
     }
     void upload(Word r, Word start, Word count, bool pixel) {
-        Word data=(pixel ? 0x108dbec : 0x108ebf4)+16*start;
-        call(pixel ? 0xb218c0 : 0xb21820,r,{start,data,count});
+        Word data=(pixel ? int(::game::exe::var::data::data_108DBEC) : int(::game::exe::var::data::data_108EBF4))+16*start;
+        call(pixel ? ::game::exe::fn::render::BSP_D3D9Renderer_SetPixelShaderConstantsF : ::game::exe::fn::render::BSP_D3D9Renderer_SetVertexShaderConstantsF,r,{start,data,count});
     }
     void constants(Word pass, Word packet);
     Word allocate(Word bytes,bool string) {
-        Word p=string ? call(0xbd1120,call(0x419cc0,0),{bytes,1}) : call(0xbf681b,0,{bytes});
+        Word p=string ? call(::game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock,call(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton,0),{bytes,1}) : call(::game::exe::fn::crt::newMemory,0,{bytes});
         if (!p) throw std::bad_alloc();
         return p;
     }
     void release(Word p,Word bytes,bool string) {
-        if (string) call(0xbd1510,call(0x419cc0,0),{p,bytes,1});
-        else call(0xbf65ac,0,{p});
+        if (string) call(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock,call(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton,0),{p,bytes,1});
+        else call(::game::exe::fn::ship::deleteSlot,0,{p});
     }
     void stats(Word manager, Word owner, Word kind, Word n, Word vertices, Word vs, Word ps);
     void bind(Word r, Word stage, Word texture);
@@ -83,7 +83,7 @@ struct Draw {
                 index=~index;
                 if (static_cast<int>(index)<shortAt(owner+0x38)) tex=get(owner+12+4*index);
                 if (!tex) {
-                    if (only==~0u) call(get(0xce221c),0,{get(owner+0x98)+4});   // (the exe's AddRef per draw; bind() holds its own reference)
+                    if (only==~0u) call(get(int(::game::exe::var::imports::interlockedIncrement)),0,{get(owner+0x98)+4});   // (the exe's AddRef per draw; bind() holds its own reference)
                     tex=get(owner+0x98);
                 }
             } else {
@@ -130,7 +130,7 @@ template<class Mem>
 struct Constants {
     Draw<Mem>& d;
     Word pass,packet;
-    static constexpr Word vs=0x108ebf4, ps=0x108dbec;
+    static constexpr Word vs=::game::exe::var::data::data_108EBF4, ps=::game::exe::var::data::data_108DBEC;
     Word get(Word p) { return d.get(p); }
     unsigned char byte(Word p) { return *d.rt.map(p); }
     Word desc(bool pixel) { return get(pass+(pixel ? 0x74 : 0x70)); }
@@ -212,7 +212,7 @@ struct Constants {
         start=byte(desc(false)+0x32);
         if (start==255) return wrote;
         Word dst=vs+16*start, skin=get(obj+0x130);
-        if (skin && (d.call(d.method(skin,12),skin,{get(0x10900fc)})&255)) {
+        if (skin && (d.call(d.method(skin,12),skin,{get(int(::game::exe::var::hotDraw::skinnedAnimator))})&255)) {
             if (Word src=get(obj+0x190)) { wrote=3*get(get(skin+0x34)+8); copy(dst,src,16*wrote); }
         } else {
             int n=static_cast<int>(get(obj+0x188));
@@ -292,7 +292,7 @@ struct Constants {
         }
     }
     void shadowTexture() {
-        d.bind(d.renderer(),get(pass+0x7c),BSP_ShadowTextureHolder_GetTexture(d.rt.map(get(get(0xf8d39c)+0x3c))));
+        d.bind(d.renderer(),get(pass+0x7c),BSP_ShadowTextureHolder_GetTexture(d.rt.map(get(get(int(::game::exe::var::ship::updateSubmarine))+0x3c))));
     }
     void lightTexture() {
         Word head=get(get(node()+0x170)+0x1c), it=get(head);
@@ -360,7 +360,7 @@ void Draw<Mem>::stats(Word manager, Word owner, Word kind, Word n, Word vertices
     }
     if (!row) {
         Word count=(end-begin)/stride, cap=(get(manager+0x698)-begin)/stride;
-        if (count==0xda740d) throw std::length_error("draw statistics");
+        if (count==::game::exe::var::rdata::rdata_DA740D) throw std::length_error("draw statistics");
         Word suffix=get(owner+0xb8);
         if (suffix>=Word(-1)-size) throw std::length_error("draw statistic name");
         Word keyCopy=0,nameCopy=0,newBegin=0;
@@ -378,7 +378,7 @@ void Draw<Mem>::stats(Word manager, Word owner, Word kind, Word n, Word vertices
             }
             if (count==cap) {
                 Word grown=cap+cap/2;
-                cap=std::max(count+1,grown>0xda740d ? 0u : grown);
+                cap=std::max(count+1,grown>int(::game::exe::var::rdata::rdata_DA740D) ? 0u : grown);
                 newBegin=allocate(cap*stride,false);
             }
         } catch (...) {
@@ -433,18 +433,18 @@ void applyStateAndDraw(Mem memory, Word pass, const Word args[6]) {
     Word state=BSP_Material_GetWord104(d.rt.map(material));
     if (static_cast<int>(state)>=0) {
         Word live=d.renderer();
-        d.call(0xb24460,live,{0x39,state});
+        d.call(::game::exe::fn::d3D9Renderer::setRenderStateCached,live,{0x39,state});
     }
     d.shader(r,d.get(pass+0x54),false);
     d.shader(r,d.get(pass+0x58),true);
     d.textures(pass,section);
     d.constants(pass,packet);
-    Word start=d.get(0xe13078);
+    Word start=d.get(int(::game::exe::var::data::data_E13078));
     Word vs=*d.rt.map(d.get(pass+0x70)+0x74)-start;
     Word ps=*d.rt.map(d.get(pass+0x74)+0x74)-start;
     if (static_cast<int>(vs)>0) {
         d.upload(d.renderer(),start,vs,false);
-        start=d.get(0xe13078);
+        start=d.get(int(::game::exe::var::data::data_E13078));
     }
     if (static_cast<int>(*d.rt.map(d.get(pass+0x74)+0x74)-start)>0)
         d.upload(d.renderer(),start,ps,true);
@@ -456,7 +456,7 @@ void applyStateAndDraw(Mem memory, Word pass, const Word args[6]) {
     d.drawPrimitive(r,section,indexed,args[indexed ? 4 : 5]);
     n=d.get(section+24);
     vertices=indexed ? d.get(section+16) : vertexCount(d.get(section+8),n);
-    d.stats(d.get(0xf8d39c),BSP_RenderChild_GetMaterial14(d.rt.map(pass)),
+    d.stats(d.get(int(::game::exe::var::ship::updateSubmarine)),BSP_RenderChild_GetMaterial14(d.rt.map(pass)),
             d.get(d.get(packet+16)+0x198),n,vertices,vs,ps);
 }
 }
@@ -473,7 +473,7 @@ void ApplyStateOnlyLinear(const LinearRuntime* rt, Word pass, Word packet, Word 
     d.block(r,d.get(pass+0x20),true);
     const Word state=BSP_Material_GetWord104(d.rt.map(d.get(section+0x20)));
     // B24460's own cache test first (valid byte, value): no call when nothing changes
-    if (static_cast<int>(state)>=0 && !(*d.rt.map(r+0x40+0x39) && d.get(r+0x114+4*0x39)==state)) d.call(0xb24460,r,{0x39,state});
+    if (static_cast<int>(state)>=0 && !(*d.rt.map(r+0x40+0x39) && d.get(r+0x114+4*0x39)==state)) d.call(::game::exe::fn::d3D9Renderer::setRenderStateCached,r,{0x39,state});
     if (stages>>28&1) { d.shader(r,d.get(pass+0x54),false); d.shader(r,d.get(pass+0x58),true); }
     if (stages&0xfffff) d.textures(pass,section,stages&0xfffff);
     if (stages>>29) {   // the shadow map (bit 30) / the light's shadow texture (bit 29) on a stage above 7

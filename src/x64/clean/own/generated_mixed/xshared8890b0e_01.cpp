@@ -46,7 +46,7 @@ void Settings_SetXboxCompatibilityMode(Settings* self, s32 value) {
 s32 GameSettings_GetLanguageName(GameSettings* self) {
     const s32 value = at<s32>(g_F88974, self->width * 32 + 4);
     if (value != 0) return value;
-    return 0xf88a3c;
+    return s32(game::exe::var::data::data_F88A3C);
 }
 
 // 8D5AA0
@@ -137,17 +137,17 @@ void PropertyRecord_PublishPhaseThenRelease_Provisional(PropertyRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8890B0, "auto_mixed", "singleton_destruct", GAME_MEMBER(singleton_destruct)},
-    {0x8D4470, "auto_mixed", "MemoryBacking_DeleteScalar", GAME_MEMBER(MemoryBacking_DeleteScalar)},
-    {0x8D44C0, "auto_mixed", "Settings_SetXboxCompatibilityMode", GAME_MEMBER(Settings_SetXboxCompatibilityMode)},
-    {0x8D4870, "auto_mixed", "GameSettings_GetLanguageName", GAME_MEMBER(GameSettings_GetLanguageName)},
-    {0x8D5AA0, "auto_mixed", "LanguageEntryVector_Resize", GAME_MEMBER(LanguageEntryVector_Resize)},
-    {0x8D6B70, "auto_mixed", "Settings_CompleteProfileSave", GAME_STDCALL(Settings_CompleteProfileSave)},
-    {0x8DEBC0, "auto_mixed", "Receive28Range_Destroy_Forward", GAME_MEMBER(Receive28Range_Destroy_Forward)},
-    {0x8E0100, "auto_mixed", "Receive28Vector_Tidy", GAME_MEMBER(Receive28Vector_Tidy)},
-    {0x8E8DE0, "auto_mixed", "function_8E8DE0", GAME_MEMBER(function_8E8DE0)},
-    {0x8E8E00, "auto_mixed", "function_8E8E00", GAME_MEMBER(function_8E8E00)},
-    {0x8F0DE0, "auto_mixed", "PropertyRecord_PublishPhaseThenRelease_Provisional", GAME_MEMBER(PropertyRecord_PublishPhaseThenRelease_Provisional)},
+    {EXE_ROW(fn::mixed::singleton_destruct), "auto_mixed", "singleton_destruct", GAME_MEMBER(singleton_destruct)},
+    {EXE_ROW(fn::mixed::MemoryBacking_DeleteScalar), "auto_mixed", "MemoryBacking_DeleteScalar", GAME_MEMBER(MemoryBacking_DeleteScalar)},
+    {EXE_ROW(fn::mission::setXboxCompatible), "auto_mixed", "Settings_SetXboxCompatibilityMode", GAME_MEMBER(Settings_SetXboxCompatibilityMode)},
+    {EXE_ROW(fn::other::BSP_GameSettings_GetLanguageName), "auto_mixed", "GameSettings_GetLanguageName", GAME_MEMBER(GameSettings_GetLanguageName)},
+    {EXE_ROW(fn::other::BSP_LanguageEntryVector_Resize), "auto_mixed", "LanguageEntryVector_Resize", GAME_MEMBER(LanguageEntryVector_Resize)},
+    {EXE_ROW(fn::other::BSP_Settings_CompleteProfileSave), "auto_mixed", "Settings_CompleteProfileSave", GAME_STDCALL(Settings_CompleteProfileSave)},
+    {EXE_ROW(fn::mixed::Receive28Range_Destroy_Forward), "auto_mixed", "Receive28Range_Destroy_Forward", GAME_MEMBER(Receive28Range_Destroy_Forward)},
+    {EXE_ROW(fn::mixed::Receive28Vector_Tidy), "auto_mixed", "Receive28Vector_Tidy", GAME_MEMBER(Receive28Vector_Tidy)},
+    {EXE_ROW(fn::shared::fn_8E8DE0), "auto_mixed", "function_8E8DE0", GAME_MEMBER(function_8E8DE0)},
+    {EXE_ROW(fn::shared::fn_8E8E00), "auto_mixed", "function_8E8E00", GAME_MEMBER(function_8E8E00)},
+    {EXE_ROW(fn::mixed::PropertyRecord_PublishPhaseThenRelease_Provision), "auto_mixed", "PropertyRecord_PublishPhaseThenRelease_Provisional", GAME_MEMBER(PropertyRecord_PublishPhaseThenRelease_Provisional)},
 };
 extern "C" const x32::Fn k3a_008D44C0 = GAME_MEMBER(Settings_SetXboxCompatibilityMode); extern "C" void k3_008D44C0(x32::Cpu& c) { k3a_008D44C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008D5AA0 = GAME_MEMBER(LanguageEntryVector_Resize); extern "C" void k3_008D5AA0(x32::Cpu& c) { k3a_008D5AA0(c); }   // K3 direct target

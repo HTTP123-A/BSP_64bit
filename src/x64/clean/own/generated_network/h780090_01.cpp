@@ -22,7 +22,7 @@ void Session_DispatchEntityMessageToMember(Session* self, Object_2* message) {
 }
 
 x32::Rep rows[] = {
-    {0x780090, "auto_network", "Session_DispatchEntityMessageToMember", GAME_MEMBER(Session_DispatchEntityMessageToMember)},
+    {EXE_ROW(fn::network::Session_DispatchEntityMessageToMember), "auto_network", "Session_DispatchEntityMessageToMember", GAME_MEMBER(Session_DispatchEntityMessageToMember)},
 };
 const bool installed = install(rows);
 }  // namespace

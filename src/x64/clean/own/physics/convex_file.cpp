@@ -5,10 +5,6 @@
 
 namespace game::physics {
 namespace {
-constexpr u32 kReadNumber = ::game::exe::fn::physics::readNumber, kReadFloat = ::game::exe::fn::physics::readFloat;              // File* (File, u32* / float*)
-constexpr u32 kStartResource = ::game::exe::fn::physics::startResource, kEndResource = ::game::exe::fn::physics::endResource, kEndHull = ::game::exe::fn::physics::endHull;
-constexpr u32 kCornerTable = ::game::exe::vtable::Corner, kSideTable = ::game::exe::vtable::Side, kSolidTable = ::game::exe::vtable::Solid, kKinds = ::game::exe::var::physics::kinds, kKindsEnd = ::game::exe::var::physics::kindsEnd;
-constexpr u32 kParserInUse = ::game::exe::var::physics::parserInUse, kParserTable = ::game::exe::vtable::Parser, kParserBaseTable = ::game::exe::vtable::NoTable;
 
 using Shorts = Ref<u16>;
 struct Corner { u32 table; Vec3 place; Shorts sides, edges, corners; u16 count, unused; };
@@ -21,12 +17,12 @@ static_assert(sizeof(ConvexResource) == 0x2C);
 
 u32 readNumber(void* file) {
     u32 room = 0;
-    call(kReadNumber, file, {&room});
+    call(::game::exe::fn::physics::readNumber, file, {&room});
     return room;
 }
 Vec3 readVector(void* file) {
     Vec3 v;
-    for (float* f : {&v.x, &v.y, &v.z}) call(exe::fn::physics::readFloat, file, {f});
+    for (float* f : {&v.x, &v.y, &v.z}) call(::game::exe::fn::physics::readFloat, file, {f});
     return v;
 }
 template <class T> T* blockFor(u32 count) { return static_cast<T*>(allocate(std::max(count * static_cast<u32>(sizeof(T)), 1u))); }
@@ -65,7 +61,7 @@ void readVectors(void* file, Ref<Vec3>* list, u32* count) {
 }
 void readCorners(void* file, Ref<Corner>* list, u32* count) {
     *count = readNumber(file);
-    setRef(*list, countedBlock<Corner>(*count, kCornerTable));
+    setRef(*list, countedBlock<Corner>(*count, ::game::exe::vtable::Corner));
     for (u32 i = 0; i < *count; ++i) {
         Corner& corner = list->get()[i];
         u32 number, others;
@@ -78,7 +74,7 @@ void readCorners(void* file, Ref<Corner>* list, u32* count) {
 }
 void readSides(void* file, Ref<Side>* list, u32* count) {
     *count = readNumber(file);
-    setRef(*list, countedBlock<Side>(*count, kSideTable));
+    setRef(*list, countedBlock<Side>(*count, ::game::exe::vtable::Side));
     for (u32 i = 0; i < *count; ++i) {
         Side& side = list->get()[i];
         u32 number, others;
@@ -110,15 +106,15 @@ void measure(ConvexResource* solid, const Vec3* corners, s32 count) {
     solid->half = box.half();
 }
 ConvexResource* startSolid(ConvexResource* solid) {
-    call(kStartResource, solid);
-    solid->table.address = kSolidTable;
+    call(::game::exe::fn::physics::startResource, solid);
+    solid->table.address = ::game::exe::vtable::Solid;
     solid->hull.address = solid->unused = 0;
     return solid;
 }
 void endSolid(ConvexResource* solid) {
-    solid->table.address = kSolidTable;
-    call(kEndHull, &solid->hull);
-    call(kEndResource, solid);
+    solid->table.address = ::game::exe::vtable::Solid;
+    call(::game::exe::fn::physics::endHull, &solid->hull);
+    call(::game::exe::fn::physics::endResource, solid);
 }
 ConvexResource* deleteSolid(ConvexResource* solid, u32 flags) {
     endSolid(solid);
@@ -126,13 +122,13 @@ ConvexResource* deleteSolid(ConvexResource* solid, u32 flags) {
     return solid;
 }
 bool isKindOf(const ConvexResource*, u32 kind) {
-    for (u32 at = kKinds; at != kKindsEnd; at += 4) if (global<u32>(at) == kind) return true;
+    for (u32 at = ::game::exe::var::physics::kinds; at != ::game::exe::var::physics::kindsEnd; at += 4) if (global<u32>(at) == kind) return true;
     return false;
 }
 u32* deleteParser(u32* parser, u32 flags) {
-    global<u32>(kParserInUse) = 0;
-    parser[0] = kParserTable;
-    parser[1] = kParserBaseTable;
+    global<u32>(::game::exe::var::physics::parserInUse) = 0;
+    parser[0] = ::game::exe::vtable::Parser;
+    parser[1] = ::game::exe::vtable::NoTable;
     if (flags & 1) release(parser);
     return parser;
 }

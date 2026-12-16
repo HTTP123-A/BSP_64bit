@@ -7,6 +7,6 @@
 namespace game::xweapons443490e {
 
 namespace exe {
-inline Object_2* DeviceClass_ResolveFromLua(Word self, Word edx_) { return callRegisters<Object_2*>(0x443090, self, edx_); }
+inline Object_2* DeviceClass_ResolveFromLua(Word self, Word edx_) { return callRegisters<Object_2*>(game::exe::fn::weapons::BSP_DeviceClass_ResolveFromLua, self, edx_); }
 }
 }

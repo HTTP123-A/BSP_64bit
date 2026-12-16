@@ -1,6 +1,7 @@
 // xrenderb3d700_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb3d700_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xrenderb3d700 {
@@ -80,19 +81,20 @@ void function_B48D30(u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xB3D700, "lanec_render", "CubeTexture_UnlockFace_Unreferenced", GAME_MEMBER(CubeTexture_UnlockFace_Unreferenced)},
-    {0xB3DC80, "lanec_render", "NativeTaggedB3_noop", GAME_STDCALL(NativeTaggedB3_noop)},
-    {0xB3DC90, "lanec_render", "NativeTaggedB3_noop_pop04", GAME_STDCALL(NativeTaggedB3_noop_pop04)},
-    {0xB3F4C0, "lanec_render", "NativeBufferDiagnosticRecord_Destroy", GAME_MEMBER(NativeBufferDiagnosticRecord_Destroy)},
-    {0xB3F5D0, "lanec_render", "TextureReloadDiagnostic_Construct", GAME_MEMBER(TextureReloadDiagnostic_Construct)},
-    {0xB42000, "lanec_render", "MaterialRenderStates_Assign_Unreferenced", GAME_MEMBER(MaterialRenderStates_Assign_Unreferenced)},
-    {0xB44BF0, "lanec_render", "NativeTaggedB4_NoOpPop04", GAME_STDCALL(NativeTaggedB4_NoOpPop04)},
-    {0xB489D0, "lanec_render", "function_B489D0", GAME_STDCALL(function_B489D0)},
-    {0xB48CC0, "lanec_render", "D3D9LogicalVertexStream_GetFlags", GAME_MEMBER(D3D9LogicalVertexStream_GetFlags)},
-    {0xB48CF0, "lanec_render", "D3D9LogicalVertexStream_GetBuffer", enter_B48CF0},
-    {0xB48D00, "lanec_render", "LogicalVertex_GetPhysical", GAME_MEMBER(LogicalVertex_GetPhysical)},
-    {0xB48D30, "lanec_render", "function_B48D30", GAME_STDCALL(function_B48D30)},
+    {EXE_ROW(fn::render::CubeTexture_UnlockFace_Unreferenced), "lanec_render", "CubeTexture_UnlockFace_Unreferenced", GAME_MEMBER(CubeTexture_UnlockFace_Unreferenced)},
+    {EXE_ROW(fn::render::NativeTaggedB3_noop), "lanec_render", "NativeTaggedB3_noop", GAME_STDCALL(NativeTaggedB3_noop)},
+    {EXE_ROW(fn::render::NativeTaggedB3_noop_pop04), "lanec_render", "NativeTaggedB3_noop_pop04", GAME_STDCALL(NativeTaggedB3_noop_pop04)},
+    {EXE_ROW(fn::render::NativeBufferDiagnosticRecord_Destroy), "lanec_render", "NativeBufferDiagnosticRecord_Destroy", GAME_MEMBER(NativeBufferDiagnosticRecord_Destroy)},
+    {EXE_ROW(fn::render::BSP_TextureReloadDiagnostic_Construct), "lanec_render", "TextureReloadDiagnostic_Construct", GAME_MEMBER(TextureReloadDiagnostic_Construct)},
+    {EXE_ROW(fn::render::MaterialRenderStates_Assign_Unreferenced), "lanec_render", "MaterialRenderStates_Assign_Unreferenced", GAME_MEMBER(MaterialRenderStates_Assign_Unreferenced)},
+    {EXE_ROW(fn::render::NativeTaggedB4_NoOpPop04), "lanec_render", "NativeTaggedB4_NoOpPop04", GAME_STDCALL(NativeTaggedB4_NoOpPop04)},
+    {EXE_ROW(fn::render::function_B489D0), "lanec_render", "function_B489D0", GAME_STDCALL(function_B489D0)},
+    {EXE_ROW(fn::render::D3D9LogicalVertexStream_GetFlags), "lanec_render", "D3D9LogicalVertexStream_GetFlags", GAME_MEMBER(D3D9LogicalVertexStream_GetFlags)},
+    {s32(game::exe::fn::render::BSP_D3D9LogicalVertexStream_GetBuffer), "lanec_render", "D3D9LogicalVertexStream_GetBuffer", enter_B48CF0},
+    {EXE_ROW(fn::render::BSP_LogicalVertex_GetPhysical), "lanec_render", "LogicalVertex_GetPhysical", GAME_MEMBER(LogicalVertex_GetPhysical)},
+    {EXE_ROW(fn::render::function_B48D30), "lanec_render", "function_B48D30", GAME_STDCALL(function_B48D30)},
 };
+extern "C" const x32::Fn k3a_00B48D00 = GAME_MEMBER(LogicalVertex_GetPhysical); extern "C" void k3_00B48D00(x32::Cpu& c) { k3a_00B48D00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

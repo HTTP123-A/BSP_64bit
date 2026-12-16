@@ -3,10 +3,10 @@
 #include "h996c00_types.h"
 
 namespace game::h996c00 {
-constexpr u32 kText_decorated = 0xD1EA1C;   // "decorated"
-constexpr u32 kText_timeLeft = 0xCE7318;   // "timeLeft"
-inline float& g_F876A4 = global<float>(0xF876A4);
+constexpr u32 kText_decorated = game::exe::var::text::decorated;   // "decorated"
+constexpr u32 kText_timeLeft = game::exe::var::text::timeLeft;   // "timeLeft"
+inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 namespace exe {
-inline s32 BotCondition_CreateFromArchive(Word self) { return callVia<s32>(k3_009968D0, 0x9968D0, self); }
+inline s32 BotCondition_CreateFromArchive(Word self) { return callVia<s32>(k3_009968D0, game::exe::fn::files::BSP_BotCondition_CreateFromArchive, self); }
 }
 }

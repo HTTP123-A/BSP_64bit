@@ -144,7 +144,7 @@ struct MeshPart { u8 unknown00[0x10]; s32 corners; u32 unknown14; s32 triangles;
 FIELD_AT(MeshPart, buffer, 0x3C);
 void drawFlashes(LightningModel* model, s32 partNumber, const Array<Flash>& flashes) {
     constexpr int kOpen = 4, kClose = 5;
-    auto& part = *call<MeshPart*>(calls::kPart, call<void*>(calls::kGeometry, model, {0}), {partNumber});
+    auto& part = *call<MeshPart*>(exe::fn::effects::part, call<void*>(exe::fn::effects::geometry, model, {0}), {partNumber});
     if (flashes.count > 0) {
         if (auto* corner = callVirtual<FlashCorner*>(part.buffer.get(), kOpen, {flashes.count * 4, 0, 0}))
             for (const Flash& flash : flashes) { writeFlash(corner, &flash); corner += 4; }
@@ -165,19 +165,18 @@ void stepAndDraw(LightningModel* model, u32, float seconds) {
     stepLightning(model, 0, seconds);
     drawLightning(model);
 }
-constexpr u32 kLightningTable = 0xD64A50;
 LightningModel* constructLightning(LightningModel* model) {
     const OwnedString name("Lightning");
-    call(calls::kGeneratedModel, model, {&name});
-    model->table = kLightningTable;
+    call(exe::fn::effects::generatedModel, model, {&name});
+    model->table = exe::vtable::EffectsLightning;
     model->branches = model->bolts = {};
     return model;
 }
 void destroyLightning(LightningModel* model) {
-    model->table = kLightningTable;
+    model->table = exe::vtable::EffectsLightning;
     model->bolts.destroy();
     model->branches.destroy();
-    call(calls::kEndModel, model);
+    call(exe::fn::effects::endModel, model);
 }
 
 // ---- storms
@@ -198,10 +197,10 @@ struct Storm {
     void destroy();
     void showLight(const StormCamera& camera, Vec3 at, float brightness);
     void hide();
-    void flash() { call(calls::kShowNode, node(), {1.0f, 0}); sinceFlash = 0.0f; untilFlash = -kNever; }
+    void flash() { call(exe::fn::node::setVisibility, node(), {1.0f, 0}); sinceFlash = 0.0f; untilFlash = -kNever; }
 };
 FIELD_AT(Storm, nodes, 0x24); FIELD_AT(Storm, untilFlash, 0x40); FIELD_AT(Storm, shown, 0x50);
-float& ageOfFlash() { return global<float>(0x10909B4); }                  // the shader "3dLightning.mshd" knows it as cLifetime
+float& ageOfFlash() { return global<float>(::game::exe::var::ocean::lightning); }                  // the shader "3dLightning.mshd" knows it as cLifetime
 void Storm::destroy() {
     ageOfFlash() = 0.0f;
     for (int i = 0; i < kModels; ++i) {
@@ -211,37 +210,37 @@ void Storm::destroy() {
 }
 void Storm::showLight(const StormCamera& camera, Vec3 at, float brightness) {
     constexpr float kAbove = 500.0f, kReach = 20000.0f;
-    void* memory = call<void*>(calls::kNewLight, 0);
+    void* memory = call<void*>(exe::fn::effects::newLight, 0);
     light.address = 0;
     if (!memory) return;
     const OwnedString name("dynamic_light_3Dlightning");
-    setRef(light, call<StormLight*>(calls::kLightConstruct, memory, {&name}));
+    setRef(light, call<StormLight*>(exe::fn::effects::lightConstruct, memory, {&name}));
     light->place = at + Vec3{0.0f, kAbove, 0.0f};
     light->radius = kReach;
     {
         const Guard guard(sceneLock());
-        call(calls::kAddLightTo, light, {camera.root});
+        call(exe::fn::effects::addLight, light, {camera.root});
     }
     const float white[4] = {1.0f, 1.0f, 1.0f, 1.0f};
-    call(calls::kLightColour, light, {white});
-    call(calls::kLightScale, light, {brightness});
+    call(exe::fn::effects::lightColour, light, {white});
+    call(exe::fn::effects::lightScale, light, {brightness});
 }
 void Storm::hide() {
     constexpr float kFlicker = 0.07f;
-    call(calls::kShowNode, node(), {0.0f, 0});
+    call(exe::fn::node::setVisibility, node(), {0.0f, 0});
     untilFlash = randomBetween(0.0f, flashesLeft == 0 ? longestPause : kFlicker);
     sinceFlash = kNever;
     ageOfFlash() = 0.0f;
-    if (light) call(calls::kEndNode, light);
+    if (light) call(exe::fn::effects::endNode, light);
     light.address = 0;
 }
 Vec3 level(Vec3 v) { return unit(Vec3{v.x, 0.0f, v.z}); }
 void strike(Storm& storm, const StormCamera& camera, Vec3* sound) {       // somewhere in front of the camera
     constexpr int kSetPlace = 12;
     constexpr float kNearest = 500.0f, kFarthest = 2000.0f, kSoundNearest = 200.0f, kSoundFarthest = 1500.0f;
-    storm.shown = static_cast<s32>(call(calls::kRandomWhole, 0) % Storm::kUsedModels);
+    storm.shown = static_cast<s32>(call(exe::fn::random::bits, 0) % Storm::kUsedModels);
     const float angle = randomBetween(-80.0f, 80.0f) * kDegree;
-    const Vec3 way = unit(level(camera.front) * std::cos(angle) + level(*call<const Vec3*>(calls::kRightOfCamera, &camera)) * std::sin(angle));
+    const Vec3 way = unit(level(camera.front) * std::cos(angle) + level(*call<const Vec3*>(exe::fn::effects::rightOfCamera, &camera)) * std::sin(angle));
     const float distance = randomBetween(kNearest, kFarthest);
     const float soundDistance = kSoundNearest + (distance - kNearest) * (kSoundFarthest - kSoundNearest) / (kFarthest - kNearest);
     const Vec3 from = camera.world().place.v, at = from + way * distance;

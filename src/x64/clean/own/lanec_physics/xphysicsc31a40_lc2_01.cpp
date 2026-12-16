@@ -10,7 +10,7 @@ void Dyn_World_SetCallbackOwner(Dyn* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xC31A40, "lanec_physics", "Dyn_World_SetCallbackOwner", GAME_MEMBER(Dyn_World_SetCallbackOwner)},
+    {EXE_ROW(fn::physics::Dyn_World_SetCallbackOwner), "lanec_physics", "Dyn_World_SetCallbackOwner", GAME_MEMBER(Dyn_World_SetCallbackOwner)},
 };
 const bool installed = install(rows);
 }  // namespace

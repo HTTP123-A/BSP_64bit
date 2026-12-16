@@ -193,7 +193,7 @@ void LuminanceOwner_Initialize_D61FE0(LuminanceOwner* self, ShadowTextureHolder*
 }
 
 x32::Rep rows[] = {
-    {0xB51090, "auto_render", "LuminanceOwner_Initialize_D61FE0", GAME_MEMBER(LuminanceOwner_Initialize_D61FE0)},
+    {EXE_ROW(fn::app::BSP_LuminanceOwner_Initialize_D61FE0), "auto_render", "LuminanceOwner_Initialize_D61FE0", GAME_MEMBER(LuminanceOwner_Initialize_D61FE0)},
 };
 const bool installed = install(rows);
 }  // namespace

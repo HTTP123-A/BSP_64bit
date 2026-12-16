@@ -6,7 +6,7 @@ namespace {
 // 407ED0
 // to polish: 2 places without a name
 void* Mit_PoolAllocator_532_128_Allocate() {
-    call(imported(kImport_EnterCriticalSection), 0, {0x109ECFCu});
+    call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_109ECFC});
     ++g_109ED14;
     if (g_109ED24 == -1) {
         g_109ED24 = g_109ED1C;
@@ -40,7 +40,7 @@ void* Mit_PoolAllocator_532_128_Allocate() {
     void* p3 = as<void>(advance(object, at<u16>(object, u16(value_10D00) * 2 + 68608) * 536));
     if (u16(value_10D00) != 0) {
         --g_109ED14;
-        call(imported(kImport_LeaveCriticalSection), 0, {0x109ECFCu});
+        call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ECFC});
         return p3;
     }
     const s32 global_109ED1C = g_109ED1C;
@@ -48,7 +48,7 @@ void* Mit_PoolAllocator_532_128_Allocate() {
     g_109ED24 = -1;
     if (u32(value2) >= u32(global_109ED1C)) {
         --g_109ED14;
-        call(imported(kImport_LeaveCriticalSection), 0, {0x109ECFCu});
+        call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ECFC});
         return p3;
     }
     auto* global_109ED182 = g_109ED18.get();
@@ -56,18 +56,18 @@ void* Mit_PoolAllocator_532_128_Allocate() {
         ++value2;
         if (u32(value2) >= u32(global_109ED1C)) {
             --g_109ED14;
-            call(imported(kImport_LeaveCriticalSection), 0, {0x109ECFCu});
+            call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ECFC});
             return p3;
         }
     }
     g_109ED24 = value2;
     --g_109ED14;
-    call(imported(kImport_LeaveCriticalSection), 0, {0x109ECFCu});
+    call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ECFC});
     return p3;
 }
 
 x32::Rep rows[] = {
-    {0x407ED0, "auto_physics", "Mit_PoolAllocator_532_128_Allocate", GAME_STDCALL(Mit_PoolAllocator_532_128_Allocate)},
+    {EXE_ROW(fn::physics::takeHull), "auto_physics", "Mit_PoolAllocator_532_128_Allocate", GAME_STDCALL(Mit_PoolAllocator_532_128_Allocate)},
 };
 const bool installed = install(rows);
 }  // namespace

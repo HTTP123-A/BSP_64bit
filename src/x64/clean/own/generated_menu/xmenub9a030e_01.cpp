@@ -110,7 +110,7 @@ void FileBlock_PrepareIdentifier(FileBlock* self) {
     String string5{};
     String string6{};
     if (value_4 >= 3 && value_4 * 3 - 1 <= 32) {
-        exe::NativeString_AssignCString(string7, 0xce3a0c);
+        exe::NativeString_AssignCString(string7, s32(game::exe::var::strings::empty));
         String string{};
         String string2{};
         String string3{};
@@ -131,10 +131,10 @@ void FileBlock_PrepareIdentifier(FileBlock* self) {
             String* concat2{};
             do {
                 u8* p = pointer<u8>(at<s32>(local.field_0, value2 * 8 + 4));
-                if (!p) p = pointer<u8>(0x109CEF0);
+                if (!p) p = pointer<u8>(game::exe::var::data::data_109CEF0);
                 do {
                     if (exe::function_BF8417(p) == 0) {
-                        exe::NativeString_Assign(&string2, 0xce7890);
+                        exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE7890));
                         concat2 = exe::NativeString_Concat(exe::NativeString_ConstructByte(&string6, *pointer<u8>(at<s32>(local.field_0, value2 * 8 + 4))), &string5, &string2);
                         length5 = concat2->length;
                         if (length5 != 0) {
@@ -149,7 +149,7 @@ void FileBlock_PrepareIdentifier(FileBlock* self) {
                         length3 = string2.length;
                     }
                     else {
-                        exe::NativeString_Assign(&string, 0xce7890);
+                        exe::NativeString_Assign(&string, s32(game::exe::var::rdata::rdata_CE7890));
                         concat = exe::NativeString_Concat(exe::NativeString_CopyConstruct(&string4, local.field_0.get() + value2), &string3, &string);
                         length4 = concat->length;
                         if (length4 != 0) {
@@ -171,7 +171,7 @@ void FileBlock_PrepareIdentifier(FileBlock* self) {
         }
         u8* p2 = pointer<u8>(at<s32>(local.field_0, value2 * 8 + 4));
         const s32 value3 = value2 * 8;
-        if (!p2) p2 = pointer<u8>(0x109CEF0);
+        if (!p2) p2 = pointer<u8>(game::exe::var::data::data_109CEF0);
         if (exe::function_BF8417(p2) == 0) {
             exe::NativeString_AppendByte(string7, *pointer<u8>(at<s32>(local.field_0, value3 + 4)));
         }
@@ -258,18 +258,18 @@ Win32Platform* Win32Platform_Construct(Win32Platform* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB9A030, "auto_menu", "SystemParameters_SetSlot0", GAME_MEMBER(SystemParameters_SetSlot0)},
-    {0xB9A080, "auto_menu", "SystemParameters_SetSlot2", GAME_MEMBER(SystemParameters_SetSlot2)},
-    {0xB9A0D0, "auto_menu", "SystemParameters_SetSlot3AndReciprocal", GAME_MEMBER(SystemParameters_SetSlot3AndReciprocal)},
-    {0xB9A130, "auto_menu", "SystemParameters_SetSlot1", GAME_MEMBER(SystemParameters_SetSlot1)},
-    {0xB9A3D0, "auto_menu", "TaggedLeaf_ReadDword00BC", GAME_MEMBER(TaggedLeaf_ReadDword00BC)},
-    {0xBD1E80, "auto_menu", "StringBuilder_AppendPointer", GAME_MEMBER(StringBuilder_AppendPointer)},
-    {0xBD2FD0, "auto_menu", "RandomThreads_Seed", GAME_REGISTERS(RandomThreads_Seed)},
-    {0xBDF950, "auto_menu", "FileBlock_PrepareIdentifier", GAME_MEMBER(FileBlock_PrepareIdentifier)},
-    {0xBE0AE0, "auto_menu", "FileBlockScope_Construct", GAME_MEMBER(FileBlockScope_Construct)},
-    {0xBE8CA0, "auto_menu", "DebugFeatureOwner_CopySelectedProfileName", GAME_MEMBER(DebugFeatureOwner_CopySelectedProfileName)},
-    {0xBEC7B0, "auto_menu", "TextQueue_CreateNode", GAME_STDCALL(TextQueue_CreateNode)},
-    {0xBECDA0, "auto_menu", "Win32Platform_Construct", GAME_MEMBER(Win32Platform_Construct)},
+    {EXE_ROW(fn::ocean::look0), "auto_menu", "SystemParameters_SetSlot0", GAME_MEMBER(SystemParameters_SetSlot0)},
+    {EXE_ROW(fn::ocean::look2), "auto_menu", "SystemParameters_SetSlot2", GAME_MEMBER(SystemParameters_SetSlot2)},
+    {EXE_ROW(fn::ocean::look3), "auto_menu", "SystemParameters_SetSlot3AndReciprocal", GAME_MEMBER(SystemParameters_SetSlot3AndReciprocal)},
+    {EXE_ROW(fn::ocean::look1), "auto_menu", "SystemParameters_SetSlot1", GAME_MEMBER(SystemParameters_SetSlot1)},
+    {EXE_ROW(fn::menu::TaggedLeaf_ReadDword00BC), "auto_menu", "TaggedLeaf_ReadDword00BC", GAME_MEMBER(TaggedLeaf_ReadDword00BC)},
+    {EXE_ROW(fn::other::BSP_StringBuilder_AppendPointer), "auto_menu", "StringBuilder_AppendPointer", GAME_MEMBER(StringBuilder_AppendPointer)},
+    {EXE_ROW(fn::other::BSP_RandomThreads_Seed), "auto_menu", "RandomThreads_Seed", GAME_REGISTERS(RandomThreads_Seed)},
+    {EXE_ROW(fn::other::BSP_FileBlock_PrepareIdentifier), "auto_menu", "FileBlock_PrepareIdentifier", GAME_MEMBER(FileBlock_PrepareIdentifier)},
+    {EXE_ROW(fn::other::BSP_FileBlockScope_Construct), "auto_menu", "FileBlockScope_Construct", GAME_MEMBER(FileBlockScope_Construct)},
+    {EXE_ROW(fn::other::BSP_DebugFeatureOwner_CopySelectedProfileName), "auto_menu", "DebugFeatureOwner_CopySelectedProfileName", GAME_MEMBER(DebugFeatureOwner_CopySelectedProfileName)},
+    {EXE_ROW(fn::hud::BSP_TextQueue_CreateNode), "auto_menu", "TextQueue_CreateNode", GAME_STDCALL(TextQueue_CreateNode)},
+    {EXE_ROW(fn::other::BSP_Win32Platform_Construct), "auto_menu", "Win32Platform_Construct", GAME_MEMBER(Win32Platform_Construct)},
 };
 extern "C" const x32::Fn k3a_00BD1E80 = GAME_MEMBER(StringBuilder_AppendPointer); extern "C" void k3_00BD1E80(x32::Cpu& c) { k3a_00BD1E80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD2FD0 = GAME_REGISTERS(RandomThreads_Seed); extern "C" void k3_00BD2FD0(x32::Cpu& c) { k3a_00BD2FD0(c); }   // K3 direct target

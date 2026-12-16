@@ -146,17 +146,17 @@ s32 function_439750(s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0x42BE90, "auto_mixed", "Math_AbsFloatByRef_Provisional", GAME_MEMBER(Math_AbsFloatByRef_Provisional)},
-    {0x42EC50, "auto_mixed", "ObserverRef_OnObservedReleased", GAME_MEMBER(ObserverRef_OnObservedReleased)},
-    {0x4312B0, "auto_mixed", "GlobalConfigStringFields_Destroy", GAME_MEMBER(GlobalConfigStringFields_Destroy)},
-    {0x432380, "auto_mixed", "FourVectorRecord_Construct", GAME_MEMBER(FourVectorRecord_Construct)},
-    {0x4324A0, "auto_mixed", "NativeStringVector_DestroyStorage", GAME_MEMBER(NativeStringVector_DestroyStorage)},
-    {0x4324E0, "auto_mixed", "GlobalConfig_Construct", GAME_MEMBER(GlobalConfig_Construct)},
-    {0x4325B0, "auto_mixed", "GlobalConfig_Destroy", GAME_MEMBER(GlobalConfig_Destroy)},
-    {0x435770, "auto_mixed", "VehicleClassRegistry_DestructSingletonBase", GAME_MEMBER(VehicleClassRegistry_DestructSingletonBase)},
-    {0x436430, "auto_mixed", "WideString_Destruct", GAME_MEMBER(WideString_Destruct)},
-    {0x438E10, "auto_mixed", "CString_CompareInsensitive", GAME_REGISTERS(CString_CompareInsensitive)},
-    {0x439750, "auto_mixed", "function_439750", GAME_MEMBER(function_439750)},
+    {EXE_ROW(fn::other::BSP_Math_AbsFloatByRef_Provisional), "auto_mixed", "Math_AbsFloatByRef_Provisional", GAME_MEMBER(Math_AbsFloatByRef_Provisional)},
+    {EXE_ROW(fn::mixed::ObserverRef_OnObservedReleased), "auto_mixed", "ObserverRef_OnObservedReleased", GAME_MEMBER(ObserverRef_OnObservedReleased)},
+    {EXE_ROW(fn::other::BSP_GlobalConfigStringFields_Destroy), "auto_mixed", "GlobalConfigStringFields_Destroy", GAME_MEMBER(GlobalConfigStringFields_Destroy)},
+    {EXE_ROW(fn::other::BSP_FourVectorRecord_Construct_00432380), "auto_mixed", "FourVectorRecord_Construct", GAME_MEMBER(FourVectorRecord_Construct)},
+    {EXE_ROW(fn::other::BSP_NativeStringVector_DestroyStorage), "auto_mixed", "NativeStringVector_DestroyStorage", GAME_MEMBER(NativeStringVector_DestroyStorage)},
+    {EXE_ROW(fn::mixed::GlobalConfig_Construct), "auto_mixed", "GlobalConfig_Construct", GAME_MEMBER(GlobalConfig_Construct)},
+    {EXE_ROW(fn::mixed::GlobalConfig_Destroy), "auto_mixed", "GlobalConfig_Destroy", GAME_MEMBER(GlobalConfig_Destroy)},
+    {EXE_ROW(fn::mixed::VehicleClassRegistry_DestructSingletonBase), "auto_mixed", "VehicleClassRegistry_DestructSingletonBase", GAME_MEMBER(VehicleClassRegistry_DestructSingletonBase)},
+    {EXE_ROW(fn::other::BSP_WideString_Destruct), "auto_mixed", "WideString_Destruct", GAME_MEMBER(WideString_Destruct)},
+    {EXE_ROW(fn::cString::compareInsensitive), "auto_mixed", "CString_CompareInsensitive", GAME_REGISTERS(CString_CompareInsensitive)},
+    {EXE_ROW(fn::shared::fn_439750), "auto_mixed", "function_439750", GAME_MEMBER(function_439750)},
 };
 extern "C" const x32::Fn k3a_004312B0 = GAME_MEMBER(GlobalConfigStringFields_Destroy); extern "C" void k3_004312B0(x32::Cpu& c) { k3a_004312B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00436430 = GAME_MEMBER(WideString_Destruct); extern "C" void k3_00436430(x32::Cpu& c) { k3a_00436430(c); }   // K3 direct target

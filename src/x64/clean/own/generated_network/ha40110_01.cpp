@@ -114,7 +114,7 @@ void XenonSystemManager_DrainNotifications(XenonSystemManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA40110, "auto_network", "XenonSystemManager_DrainNotifications", GAME_MEMBER(XenonSystemManager_DrainNotifications)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_DrainNotifications), "auto_network", "XenonSystemManager_DrainNotifications", GAME_MEMBER(XenonSystemManager_DrainNotifications)},
 };
 extern "C" const x32::Fn k3a_00A40110 = GAME_MEMBER(XenonSystemManager_DrainNotifications); extern "C" void k3_00A40110(x32::Cpu& c) { k3a_00A40110(c); }   // K3 direct target
 const bool installed = install(rows);

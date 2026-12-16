@@ -92,7 +92,7 @@ void LandingTroopGroup_Tick(LandingTroopGroup* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x4A2FC0, "auto_ships", "LandingTroopGroup_Tick", GAME_MEMBER(LandingTroopGroup_Tick)},
+    {EXE_ROW(fn::ships::LandingTroopGroup_Tick), "auto_ships", "LandingTroopGroup_Tick", GAME_MEMBER(LandingTroopGroup_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

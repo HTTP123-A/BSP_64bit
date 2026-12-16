@@ -29,7 +29,7 @@ bool MaterialEffect_LoadDescriptorAndModePrograms(MaterialEffect* self, String* 
     at<s32>(&string2, 36) = 0;
     at<s32>(&string2, 40) = 0;
     advance(&string2, 36)->assign(*string);
-    const s32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(advance(&string2, 36), 0xce3a70, 0x7fffffff);
+    const s32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(advance(&string2, 36), s32(game::exe::var::strings::dot), 0x7fffffff);
     if (reverseFindAnyByte != -1) {
         auto* substring = exe::NativeString_Substring(advance(&string2, 36), advance(&string2, 52), 0, reverseFindAnyByte);
         advance(&string2, 36)->assign(*substring);
@@ -73,7 +73,7 @@ bool MaterialEffect_LoadDescriptorAndModePrograms(MaterialEffect* self, String* 
             advance(&string2, 28)->assign(*concat);
             advance(&string2, 60)->destroy();
             advance(&string2, 68)->destroy();
-            auto* shaderDescriptor4 = u8(value) != 0 ? pointer<ShaderDescriptor>(0xD61C84) : pointer<ShaderDescriptor>(0xCFAD04);
+            auto* shaderDescriptor4 = u8(value) != 0 ? pointer<ShaderDescriptor>(game::exe::var::rdata::rdata_D61C84) : pointer<ShaderDescriptor>(game::exe::var::rdata::rdata_CFAD04);
             at<s32>(&string2, 20) = addressOf(shaderDescriptor4);
             at<s32>(&string2, 52) = 0;
             at<s32>(&string2, 56) = 0;
@@ -188,7 +188,7 @@ bool MaterialEffect_LoadDescriptorAndModePrograms(MaterialEffect* self, String* 
                     auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
                     exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, sizedStoragePool3, value7, 1);
                 }
-                auto* shaderDescriptor9 = u8(value) != 0 ? pointer<ShaderDescriptor>(0xD61C84) : pointer<ShaderDescriptor>(0xCFAD04);
+                auto* shaderDescriptor9 = u8(value) != 0 ? pointer<ShaderDescriptor>(game::exe::var::rdata::rdata_D61C84) : pointer<ShaderDescriptor>(game::exe::var::rdata::rdata_CFAD04);
                 at<s32>(&string2, 24) = addressOf(shaderDescriptor9);
                 at<s32>(&string2, 44) = 0;
                 at<s32>(&string2, 48) = 0;
@@ -271,7 +271,7 @@ bool MaterialEffect_LoadDescriptorAndModePrograms(MaterialEffect* self, String* 
 }
 
 x32::Rep rows[] = {
-    {0xB45EE0, "auto_effects", "MaterialEffect_LoadDescriptorAndModePrograms", GAME_MEMBER(MaterialEffect_LoadDescriptorAndModePrograms)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_LoadDescriptorAndModePrograms), "auto_effects", "MaterialEffect_LoadDescriptorAndModePrograms", GAME_MEMBER(MaterialEffect_LoadDescriptorAndModePrograms)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -102,6 +102,8 @@ effects\particles\missile_booster.pes	particles\missile_booster.pes	6810
 effects\particles\missile_heat.pes	particles\missile_heat.pes	3783
 effects\particles\missile_jet_blue.pes	particles\missile_jet_blue.pes	6289
 effects\particles\missile_standard_exhaust.pes	particles\missile_standard_exhaust.pes	7721
+effects\particles\msl_vls_flame.pes	particles\msl_vls_flame.pes	4775
+effects\particles\msl_vls_smoke.pes	particles\msl_vls_smoke.pes	4773
 effects\particles\object_small_smoke2.pes	particles\object_small_smoke2.pes	3700
 effects\particles\plane_damage_fire_big.pes	particles\plane_damage_fire_big.pes	6866
 effects\particles\plane_damage_fire_med.pes	particles\plane_damage_fire_med.pes	6816

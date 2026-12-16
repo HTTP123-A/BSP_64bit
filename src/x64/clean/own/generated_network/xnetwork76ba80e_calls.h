@@ -5,24 +5,24 @@
 #include "xnetwork76ba80e_types.h"
 
 namespace game::xnetwork76ba80e {
-constexpr u32 kTable_Session = 0xD0300C;   // table of functions
-constexpr u32 kTable_SessionMessage11 = 0xD0314C;   // table of functions
-constexpr u32 kTable_SessionMessage23 = 0xD030E8;   // table of functions
-constexpr u32 kTable_SessionMessage28 = 0xD030AC;   // table of functions
-constexpr u32 kTable_SessionMessage40 = 0xD03264;   // table of functions
-constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
-inline s32& g_E188A8 = global<s32>(0xE188A8);
-inline s32& g_F89A0C = global<s32>(0xF89A0C);
-inline s32& g_F89A10 = global<s32>(0xF89A10);
-inline Ref<Object_6>& g_F89A54 = global<Ref<Object_6>>(0xF89A54);
-inline s32& g_F89A60 = global<s32>(0xF89A60);
-inline Ref<Object_5>& g_F89AA8 = global<Ref<Object_5>>(0xF89AA8);
+constexpr u32 kTable_Session = game::exe::var::rdata::rdata_D0300C;   // table of functions
+constexpr u32 kTable_SessionMessage11 = game::exe::var::rdata::rdata_D0314C;   // table of functions
+constexpr u32 kTable_SessionMessage23 = game::exe::var::rdata::rdata_D030E8;   // table of functions
+constexpr u32 kTable_SessionMessage28 = game::exe::var::rdata::rdata_D030AC;   // table of functions
+constexpr u32 kTable_SessionMessage40 = game::exe::var::rdata::rdata_D03264;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table of functions
+inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
+inline s32& g_F89A0C = global<s32>(game::exe::var::planes::lowNumbers);
+inline s32& g_F89A10 = global<s32>(game::exe::var::data::endOfFirstUnits);
+inline Ref<Object_6>& g_F89A54 = global<Ref<Object_6>>(game::exe::var::data::firstUnitTable);
+inline s32& g_F89A60 = global<s32>(game::exe::var::planes::highNumbers);
+inline Ref<Object_5>& g_F89AA8 = global<Ref<Object_5>>(game::exe::var::data::secondUnitTable);
 namespace exe {
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline s32 SessionTransport_TickCountdown(Word self, Word a1) { return callVia<s32>(k3_00782840, 0x782840, self, {a1}); }
-inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784790, 0x784790, self, {a1, a2}); }
-inline s32 SessionTransport_BroadcastMessage(Word self, Word a1) { return callVia<s32>(k3_00784830, 0x784830, self, {a1}); }
-inline s32 SessionTransport_FlushPeerBuffers(Word self) { return callVia<s32>(k3_007848F0, 0x7848F0, self); }
-inline s32 PlayerRecord_StampVoiceTime(Word self, Word a1) { return callVia<s32>(k3_007F7490, 0x7F7490, self, {a1}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline s32 SessionTransport_TickCountdown(Word self, Word a1) { return callVia<s32>(k3_00782840, game::exe::fn::network::BSP_SessionTransport_TickCountdown, self, {a1}); }
+inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784790, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, self, {a1, a2}); }
+inline s32 SessionTransport_BroadcastMessage(Word self, Word a1) { return callVia<s32>(k3_00784830, game::exe::fn::network::BSP_SessionTransport_BroadcastMessage, self, {a1}); }
+inline s32 SessionTransport_FlushPeerBuffers(Word self) { return callVia<s32>(k3_007848F0, game::exe::fn::network::BSP_SessionTransport_FlushPeerBuffers, self); }
+inline s32 PlayerRecord_StampVoiceTime(Word self, Word a1) { return callVia<s32>(k3_007F7490, game::exe::fn::sound::BSP_PlayerRecord_StampVoiceTime, self, {a1}); }
 }
 }

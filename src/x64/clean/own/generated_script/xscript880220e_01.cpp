@@ -35,8 +35,8 @@ s32 native_string_compare(Object_4* self, Object_5* right) {
 }
 
 x32::Rep rows[] = {
-    {0x880220, "auto_script", "forward_handle", GAME_MEMBER(forward_handle)},
-    {0x8840B0, "auto_script", "native_string_compare", GAME_MEMBER(native_string_compare)},
+    {EXE_ROW(fn::forward::handle), "auto_script", "forward_handle", GAME_MEMBER(forward_handle)},
+    {EXE_ROW(fn::other::native_string_compare_008840b0), "auto_script", "native_string_compare", GAME_MEMBER(native_string_compare)},
 };
 extern "C" const x32::Fn k3a_008840B0 = GAME_MEMBER(native_string_compare); extern "C" void k3_008840B0(x32::Cpu& c) { k3a_008840B0(c); }   // K3 direct target
 const bool installed = install(rows);

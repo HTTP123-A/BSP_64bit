@@ -6,19 +6,19 @@ namespace game::xeffectscd77f0_lc3 {
 namespace {
 // CD77F0
 s32 StaticNativeTracelinePool_Initialize() {
-    exe::NativeTracelinePool_Construct(0xF8C288u);
+    exe::NativeTracelinePool_Construct(game::exe::var::data::data_F8C288);
     return exe::function_BF6FF5(kFunction_StaticNativeTracelinePool_DestroyAtExit);
 }
 
 // CD7830
 s32 Static_InitializeParticleModelPool() {
-    exe::NativeParticleModelPool_Construct(0xF8D2D0u);
+    exe::NativeParticleModelPool_Construct(game::exe::var::effects::modelPool);
     return exe::function_BF6FF5(kFunction_Static_DestroyParticleModelPool);
 }
 
 x32::Rep rows[] = {
-    {0xCD77F0, "lanec_effects", "StaticNativeTracelinePool_Initialize", GAME_STDCALL(StaticNativeTracelinePool_Initialize)},
-    {0xCD7830, "lanec_effects", "Static_InitializeParticleModelPool", GAME_STDCALL(Static_InitializeParticleModelPool)},
+    {EXE_ROW(fn::effects::StaticNativeTracelinePool_Initialize), "lanec_effects", "StaticNativeTracelinePool_Initialize", GAME_STDCALL(StaticNativeTracelinePool_Initialize)},
+    {EXE_ROW(fn::effects::Static_InitializeParticleModelPool), "lanec_effects", "Static_InitializeParticleModelPool", GAME_STDCALL(Static_InitializeParticleModelPool)},
 };
 const bool installed = install(rows);
 }  // namespace

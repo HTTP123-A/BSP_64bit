@@ -6,7 +6,7 @@
 namespace game::xshipsc35bf0e {
 
 namespace exe {
-inline Object_7* operator_new(Word a1) { return call<Object_7*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline Object_7* operator_new(Word a1) { return call<Object_7*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }
 }

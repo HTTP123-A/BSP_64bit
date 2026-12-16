@@ -6,19 +6,19 @@ namespace game::xrendercd78d0_lc3 {
 namespace {
 // CD78D0
 s32 NativeMaterialPool_InitializeStatic() {
-    exe::NativeMaterialPool_Construct(0xF8D3ACu);
+    exe::NativeMaterialPool_Construct(game::exe::var::render::materials);
     return exe::function_BF6FF5(kFunction_NativeMaterialPool_DestroyStatic);
 }
 
 // CD78F0
 s32 NativeMaterialParameterPool_InitializeStatic() {
-    exe::NativeMaterialParameterPool_Construct(0xF8D3E4u);
+    exe::NativeMaterialParameterPool_Construct(game::exe::var::render::parameters);
     return exe::function_BF6FF5(kFunction_NativeMaterialParameterPool_DestroyStatic);
 }
 
 x32::Rep rows[] = {
-    {0xCD78D0, "lanec_render", "NativeMaterialPool_InitializeStatic", GAME_STDCALL(NativeMaterialPool_InitializeStatic)},
-    {0xCD78F0, "lanec_render", "NativeMaterialParameterPool_InitializeStatic", GAME_STDCALL(NativeMaterialParameterPool_InitializeStatic)},
+    {EXE_ROW(fn::render::NativeMaterialPool_InitializeStatic), "lanec_render", "NativeMaterialPool_InitializeStatic", GAME_STDCALL(NativeMaterialPool_InitializeStatic)},
+    {EXE_ROW(fn::render::NativeMaterialParameterPool_InitializeStatic), "lanec_render", "NativeMaterialParameterPool_InitializeStatic", GAME_STDCALL(NativeMaterialParameterPool_InitializeStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

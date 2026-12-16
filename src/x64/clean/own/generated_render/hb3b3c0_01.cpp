@@ -222,7 +222,7 @@ MaterialPass* ShaderBuilder_CompileMaterialPass(ShaderBuilder* self, s32 arg1, S
 }
 
 x32::Rep rows[] = {
-    {0xB3B3C0, "auto_render", "ShaderBuilder_CompileMaterialPass", GAME_MEMBER(ShaderBuilder_CompileMaterialPass)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_CompileMaterialPass), "auto_render", "ShaderBuilder_CompileMaterialPass", GAME_MEMBER(ShaderBuilder_CompileMaterialPass)},
 };
 const bool installed = install(rows);
 }  // namespace

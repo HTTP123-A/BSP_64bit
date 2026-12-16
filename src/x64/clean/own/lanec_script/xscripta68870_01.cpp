@@ -1,6 +1,7 @@
 // xscripta68870_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscripta68870_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscripta68870 {
 namespace {
@@ -204,7 +205,7 @@ s32 luaL_loadfile(s32 value, s32 extra) {
     }
     else {
         exe::function_A67AF0(value, kText_s);
-        result = exe::fopen(extra, 0xd579b8);
+        result = exe::fopen(extra, s32(game::exe::var::rdata::rdata_D579B8));
         local.field_4 = result;
         if (result == 0) return exe::errfile(value, value2, kText_open);
     }
@@ -591,31 +592,42 @@ void enter_A705B0(Cpu& c) { enterPrivate(c, 1, [&] { return DumpConstants(incomi
 void enter_A706D0(Cpu& c) { enterPrivate(c, 1, [&] { return DumpDebug(incoming<Object_21*>(c.eax), incomingArgument<Object_29*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xA68870, "lanec_script", "function_A68870", GAME_MEMBER(function_A68870)},
-    {0xA68A80, "lanec_script", "callallgcTM", GAME_MEMBER(callallgcTM)},
-    {0xA69110, "lanec_script", "resume_error", enter_A69110},
-    {0xA692B0, "lanec_script", "resetstack", enter_A692B0},
-    {0xA69B80, "lanec_script", "adjuststack", GAME_STDCALL(adjuststack)},
-    {0xA69C00, "lanec_script", "luaL_prepbuffer", GAME_MEMBER(luaL_prepbuffer)},
-    {0xA69C30, "lanec_script", "luaL_addlstring", GAME_REGISTERS(luaL_addlstring)},
-    {0xA69CC0, "lanec_script", "luaL_pushresult", GAME_MEMBER(luaL_pushresult)},
-    {0xA69D00, "lanec_script", "luaL_addvalue", GAME_MEMBER(luaL_addvalue)},
-    {0xA69D90, "lanec_script", "luaL_buffinit", GAME_REGISTERS(luaL_buffinit)},
-    {0xA69F10, "lanec_script", "errfile", enter_A69F10},
-    {0xA69F60, "lanec_script", "luaL_loadfile", GAME_REGISTERS(luaL_loadfile)},
-    {0xA6A1D0, "lanec_script", "l_alloc", enter_A6A1D0},
-    {0xA6A950, "lanec_script", "function_A6A950", GAME_REGISTERS(function_A6A950)},
-    {0xA6CBA0, "lanec_script", "luaC_callGCTM", GAME_MEMBER(luaC_callGCTM)},
-    {0xA70330, "lanec_script", "luaZ_init", GAME_REGISTERS(luaZ_init)},
-    {0xA70530, "lanec_script", "DumpString", enter_A70530},
-    {0xA705B0, "lanec_script", "DumpConstants", enter_A705B0},
-    {0xA706D0, "lanec_script", "DumpDebug", enter_A706D0},
-    {0xA70820, "lanec_script", "DumpFunction", GAME_REGISTERS(DumpFunction)},
-    {0xA70990, "lanec_script", "luaU_dump", GAME_REGISTERS(luaU_dump)},
-    {0xA759A0, "lanec_script", "luaU_header", GAME_MEMBER(luaU_header)},
-    {0xA777A0, "lanec_script", "StreamedDialogManager_DrawDebug", GAME_MEMBER(StreamedDialogManager_DrawDebug)},
-    {0xA778C0, "lanec_script", "StreamedDialogReference_Construct", GAME_MEMBER(StreamedDialogReference_Construct)},
+    {EXE_ROW(fn::script::function_A68870), "lanec_script", "function_A68870", GAME_MEMBER(function_A68870)},
+    {EXE_ROW(fn::other::callallgcTM), "lanec_script", "callallgcTM", GAME_MEMBER(callallgcTM)},
+    {s32(game::exe::fn::other::resume_error), "lanec_script", "resume_error", enter_A69110},
+    {s32(game::exe::fn::other::resetstack), "lanec_script", "resetstack", enter_A692B0},
+    {EXE_ROW(fn::other::adjuststack), "lanec_script", "adjuststack", GAME_STDCALL(adjuststack)},
+    {EXE_ROW(fn::script::luaL_prepbuffer), "lanec_script", "luaL_prepbuffer", GAME_MEMBER(luaL_prepbuffer)},
+    {EXE_ROW(fn::script::luaL_addlstring), "lanec_script", "luaL_addlstring", GAME_REGISTERS(luaL_addlstring)},
+    {EXE_ROW(fn::script::luaL_pushresult), "lanec_script", "luaL_pushresult", GAME_MEMBER(luaL_pushresult)},
+    {EXE_ROW(fn::script::luaL_addvalue), "lanec_script", "luaL_addvalue", GAME_MEMBER(luaL_addvalue)},
+    {EXE_ROW(fn::script::luaL_buffinit), "lanec_script", "luaL_buffinit", GAME_REGISTERS(luaL_buffinit)},
+    {s32(game::exe::fn::other::errfile), "lanec_script", "errfile", enter_A69F10},
+    {EXE_ROW(fn::script::luaL_loadfile), "lanec_script", "luaL_loadfile", GAME_REGISTERS(luaL_loadfile)},
+    {s32(game::exe::fn::other::l_alloc), "lanec_script", "l_alloc", enter_A6A1D0},
+    {EXE_ROW(fn::shared::fn_A6A950), "lanec_script", "function_A6A950", GAME_REGISTERS(function_A6A950)},
+    {EXE_ROW(fn::script::luaC_callGCTM), "lanec_script", "luaC_callGCTM", GAME_MEMBER(luaC_callGCTM)},
+    {EXE_ROW(fn::script::luaZ_init), "lanec_script", "luaZ_init", GAME_REGISTERS(luaZ_init)},
+    {s32(game::exe::fn::other::DumpString), "lanec_script", "DumpString", enter_A70530},
+    {s32(game::exe::fn::other::DumpConstants), "lanec_script", "DumpConstants", enter_A705B0},
+    {s32(game::exe::fn::other::DumpDebug), "lanec_script", "DumpDebug", enter_A706D0},
+    {EXE_ROW(fn::other::DumpFunction), "lanec_script", "DumpFunction", GAME_REGISTERS(DumpFunction)},
+    {EXE_ROW(fn::script::luaU_dump), "lanec_script", "luaU_dump", GAME_REGISTERS(luaU_dump)},
+    {EXE_ROW(fn::script::luaU_header), "lanec_script", "luaU_header", GAME_MEMBER(luaU_header)},
+    {EXE_ROW(fn::render::BSP_StreamedDialogManager_DrawDebug), "lanec_script", "StreamedDialogManager_DrawDebug", GAME_MEMBER(StreamedDialogManager_DrawDebug)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogReference_Construct), "lanec_script", "StreamedDialogReference_Construct", GAME_MEMBER(StreamedDialogReference_Construct)},
 };
+extern "C" const x32::Fn k3a_00A69B80 = GAME_STDCALL(adjuststack); extern "C" void k3_00A69B80(x32::Cpu& c) { k3a_00A69B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A69C00 = GAME_MEMBER(luaL_prepbuffer); extern "C" void k3_00A69C00(x32::Cpu& c) { k3a_00A69C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A69C30 = GAME_REGISTERS(luaL_addlstring); extern "C" void k3_00A69C30(x32::Cpu& c) { k3a_00A69C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A69CC0 = GAME_MEMBER(luaL_pushresult); extern "C" void k3_00A69CC0(x32::Cpu& c) { k3a_00A69CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A69D00 = GAME_MEMBER(luaL_addvalue); extern "C" void k3_00A69D00(x32::Cpu& c) { k3a_00A69D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A69D90 = GAME_REGISTERS(luaL_buffinit); extern "C" void k3_00A69D90(x32::Cpu& c) { k3a_00A69D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A69F60 = GAME_REGISTERS(luaL_loadfile); extern "C" void k3_00A69F60(x32::Cpu& c) { k3a_00A69F60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6A950 = GAME_REGISTERS(function_A6A950); extern "C" void k3_00A6A950(x32::Cpu& c) { k3a_00A6A950(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A70820 = GAME_REGISTERS(DumpFunction); extern "C" void k3_00A70820(x32::Cpu& c) { k3a_00A70820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A759A0 = GAME_MEMBER(luaU_header); extern "C" void k3_00A759A0(x32::Cpu& c) { k3a_00A759A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A777A0 = GAME_MEMBER(StreamedDialogManager_DrawDebug); extern "C" void k3_00A777A0(x32::Cpu& c) { k3a_00A777A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

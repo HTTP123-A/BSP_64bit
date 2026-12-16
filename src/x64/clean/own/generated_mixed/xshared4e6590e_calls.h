@@ -4,13 +4,13 @@
 #include "xshared4e6590e_types.h"
 
 namespace game::xshared4e6590e {
-constexpr u32 kText_N = 0xCE8BA4;   // "@~N"
-constexpr u32 kText_eN = 0xCE89E8;   // "`eN"
+constexpr u32 kText_N = game::exe::var::rdata::rdata_CE8BA4;   // "@~N"
+constexpr u32 kText_eN = game::exe::vtable::Node;   // "`eN"
 namespace exe {
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 CameraPath_Destruct(Word self) { return call<s32>(0x4E58E0, self); }
-inline s32 Landscape_Destruct(Word self) { return call<s32>(0x8828E0, self); }
-inline s32 GameEntity_Destruct(Word self, Word ebx_) { return callWith<s32>(0x9287B0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 CameraPath_Destruct(Word self) { return call<s32>(game::exe::fn::camera::BSP_CameraPath_Destruct, self); }
+inline s32 Landscape_Destruct(Word self) { return call<s32>(game::exe::fn::ocean::BSP_Landscape_Destruct, self); }
+inline s32 GameEntity_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::units::endEntity, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

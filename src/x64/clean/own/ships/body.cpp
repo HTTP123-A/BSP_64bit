@@ -70,7 +70,7 @@ void breakPeriscopeOf(HullBody* body) {
     thiscall<void, ::game::exe::fn::ship::breakPeriscopeOf>(body->periscopeJoint.get(), 2);                 // ? it holds no longer
 }
 struct SeenBy { union { FIELD(0x6B8, s32, contactStep); }; };                // below 0: never
-bool heardLately(const SeenBy* unit) { return unit->contactStep >= 0 && thiscall<float, ::game::exe::fn::seenBy::secondsSinceContact>(unit) < 3.0f; }
+bool heardLately(const SeenBy* unit) { return unit->contactStep >= 0 && thiscall<float, ::game::exe::fn::unit::contactAgeSeconds>(unit) < 3.0f; }
 
 // ---- a wreck under water: bubbles and foam above it, now and then
 struct BodyPose { Vec3 right, up, forward, place; };

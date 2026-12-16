@@ -121,7 +121,7 @@ void CreditsWidgetListener_Current04(Object_9* object) {
     }
     callVirtual(object, 19, {1.0f});
     auto* child_F0 = object->field_F0.get();
-    if (!child_F0) child_F0 = pointer<u8>(0xE18E68);
+    if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E18E68);
     if (*child_F0 == 163) exe::FrontEndManager_PushInterfaceRequest(g_E198AC, 1, 0);
 }
 
@@ -143,7 +143,7 @@ void function_52E9C0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -192,7 +192,7 @@ void TMPL_IntStringPairVector_InsertN(Object_12* self, u32, Object_4* object, u3
             const s32 value4 = s32(self->field_8.address - addressOf(child_4)) / 36;
             value3 = value4;
         }
-        if (u32(0x71c71c7 - value3) < arg3) exe::function_52E9C0();
+        if (u32(s32(maxItems(36)) - value3) < arg3) exe::function_52E9C0();
         s32 value5{};
         if (!child_4) {
             value5 = 0;
@@ -223,7 +223,7 @@ void TMPL_IntStringPairVector_InsertN(Object_12* self, u32, Object_4* object, u3
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x71c71c7 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(36)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!child_4) {
                 value12 = 0;
@@ -283,18 +283,18 @@ CreditsScreen* CreditsScreen_Construct(CreditsScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x52E2C0, "auto_menu", "TMPL_IntStringPair_CopyConstruct", GAME_MEMBER(TMPL_IntStringPair_CopyConstruct)},
-    {0x52E340, "auto_menu", "TMPL_IntStringPair_Assign", GAME_MEMBER(TMPL_IntStringPair_Assign)},
-    {0x52E410, "auto_menu", "TMPL_IntStringPair_CopyRange", GAME_CDECL(TMPL_IntStringPair_CopyRange)},
-    {0x52E4B0, "auto_menu", "CreditsScreen_Update", GAME_MEMBER(CreditsScreen_Update)},
-    {0x52E5F0, "auto_menu", "CreditsWidgetListener_Current04", GAME_STDCALL(CreditsWidgetListener_Current04)},
-    {0x52E700, "auto_menu", "function_52E700", GAME_CDECL(function_52E700)},
-    {0x52E9C0, "auto_menu", "function_52E9C0", GAME_STDCALL(function_52E9C0)},
-    {0x52EA30, "auto_menu", "function_52EA30", GAME_CDECL(function_52EA30)},
-    {0x52EB00, "auto_menu", "function_52EB00", GAME_REGISTERS(function_52EB00)},
-    {0x52EDA0, "auto_menu", "function_52EDA0", GAME_MEMBER(function_52EDA0)},
-    {0x52F9E0, "auto_menu", "TMPL_IntStringPairVector_InsertN", GAME_MEMBER(TMPL_IntStringPairVector_InsertN)},
-    {0x52FCE0, "auto_menu", "CreditsScreen_Construct", GAME_MEMBER(CreditsScreen_Construct)},
+    {EXE_ROW(fn::other::TMPL_IntStringPair_CopyConstruct_0052e2c0), "auto_menu", "TMPL_IntStringPair_CopyConstruct", GAME_MEMBER(TMPL_IntStringPair_CopyConstruct)},
+    {EXE_ROW(fn::other::TMPL_IntStringPair_Assign_0052e340), "auto_menu", "TMPL_IntStringPair_Assign", GAME_MEMBER(TMPL_IntStringPair_Assign)},
+    {EXE_ROW(fn::other::TMPL_IntStringPair_CopyRange_0052e410), "auto_menu", "TMPL_IntStringPair_CopyRange", GAME_CDECL(TMPL_IntStringPair_CopyRange)},
+    {EXE_ROW(fn::menu::CreditsScreen_Update), "auto_menu", "CreditsScreen_Update", GAME_MEMBER(CreditsScreen_Update)},
+    {EXE_ROW(fn::menu::CreditsWidgetListener_Current04), "auto_menu", "CreditsWidgetListener_Current04", GAME_STDCALL(CreditsWidgetListener_Current04)},
+    {EXE_ROW(fn::menu::function_52E700), "auto_menu", "function_52E700", GAME_CDECL(function_52E700)},
+    {EXE_ROW(fn::menu::fn_52E9C0), "auto_menu", "function_52E9C0", GAME_STDCALL(function_52E9C0)},
+    {EXE_ROW(fn::menu::fn_52EA30), "auto_menu", "function_52EA30", GAME_CDECL(function_52EA30)},
+    {EXE_ROW(fn::menu::fn_52EB00), "auto_menu", "function_52EB00", GAME_REGISTERS(function_52EB00)},
+    {EXE_ROW(fn::menu::fn_52EDA0), "auto_menu", "function_52EDA0", GAME_MEMBER(function_52EDA0)},
+    {EXE_ROW(fn::menu::TMPL_IntStringPairVector_InsertN), "auto_menu", "TMPL_IntStringPairVector_InsertN", GAME_MEMBER(TMPL_IntStringPairVector_InsertN)},
+    {EXE_ROW(fn::other::BSP_CreditsScreen_Construct), "auto_menu", "CreditsScreen_Construct", GAME_MEMBER(CreditsScreen_Construct)},
 };
 extern "C" const x32::Fn k3a_0052E2C0 = GAME_MEMBER(TMPL_IntStringPair_CopyConstruct); extern "C" void k3_0052E2C0(x32::Cpu& c) { k3a_0052E2C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0052E340 = GAME_MEMBER(TMPL_IntStringPair_Assign); extern "C" void k3_0052E340(x32::Cpu& c) { k3a_0052E340(c); }   // K3 direct target

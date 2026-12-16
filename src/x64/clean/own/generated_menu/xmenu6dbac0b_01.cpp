@@ -20,7 +20,7 @@ void enter_6DBAC0(Cpu& c) {
     u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC82118u;
+    word8 = game::exe::fn::eh::BSP_GuiElement_ApplyHighlightPulse;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word38 = ebx;
@@ -29,9 +29,9 @@ void enter_6DBAC0(Cpu& c) {
     word3C = esi;
     esi = ecx;
     if (zero) goto at6DBB1F;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     fpu.push(memory<float>(eax + 0x64C));
-    fpu[0] = fpu.sub(fpu[0], memory<float>(0xE19970u));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(game::exe::var::data::data_E19970));
     fpu[0] = fpu.add(fpu[0], fpu[0]);
     part<float>(word30, 0) = float(fpu.pop());
     fpu.push(part<float>(word30, 0));
@@ -53,11 +53,11 @@ at6DBB28:
     eax = entry - 0x1C;
     word40 = eax;
     ecx = esi;
-    enter(c, entry - 0x40, edx, 0x6DBB3Du);
+    enter(c, entry - 0x40, edx, game::exe::fn::render::BSP_GuiElement_ApplyHighlightPulse + 0x7D);
     if (u8(ebx) == 0) goto at6DBB53;
     fpu.push(part<float>(word34, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEC9D8u));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A348u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC9D8));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A348));
     goto at6DBB55;
 at6DBB53:
     fpu.push(1.0);
@@ -69,7 +69,7 @@ at6DBB55:
     word40 = ecx;
     part<float>(word10, 0) = float(fpu.pop());
     ecx = esi;
-    enter(c, entry - 0x40, edx, 0x6DBB6Bu);
+    enter(c, entry - 0x40, edx, game::exe::fn::render::BSP_GuiElement_ApplyHighlightPulse + 0xAB);
     esi = word3C;
     ebx = word38;
     ecx = wordC;
@@ -78,7 +78,7 @@ at6DBB55:
 at6DBB7E:
     { const u8 left = part<u8>(arg1, 0), right = 0, result = u8(left - right); zero = result == 0; }
     fpu.push(part<float>(word34, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF8FC8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF8FC8));
     part<float>(arg2, 0) = float(fpu.pop());
     fpu.push(part<float>(arg2, 0));
     memory<float>(esi + 0x94) = float(fpu.pop());
@@ -91,7 +91,7 @@ at6DBB7E:
     edx = entry - 0x2C;
     ecx = esi;
     word4 = edi;
-    enter(c, entry - 0x40, 0x6DB3F0u, 0x6DBBBBu);  // GuiElement_CollectDescendants
+    enter(c, entry - 0x40, game::exe::fn::hud::BSP_GuiElement_CollectDescendants, game::exe::fn::render::BSP_GuiElement_ApplyHighlightPulse + 0xFB);  // GuiElement_CollectDescendants
     esi = edi + 1;
     edi = edi;
 at6DBBC0:
@@ -108,7 +108,7 @@ at6DBBC0:
     goto at6DBBC0;
 at6DBBEB:
     word44 = ecx;
-    enter(c, entry - 0x44, 0xBF65ACu, 0x6DBBF1u);  // _free
+    enter(c, entry - 0x44, game::exe::fn::ship::deleteSlot, game::exe::fn::render::BSP_GuiElement_ApplyHighlightPulse + 0x131);  // _free
 at6DBBF4:
     edi = word40;
 at6DBBF5:
@@ -133,7 +133,7 @@ void enter_6DE000(Cpu& c) {
     u32 &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xC822E0u;
+    word8 = game::exe::fn::eh::fn_6DE000;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word3C = ebx;
@@ -165,7 +165,7 @@ at6DE045:
     if (eax >= memory<u32>(ecx + 0xC)) goto at6DE124;
 at6DE058:
     ecx = entry - 0x28;
-    enter(c, entry - 0x48, 0x6D8700u, 0x6DE061u);
+    enter(c, entry - 0x48, game::exe::fn::other::fn_6D8700, game::exe::fn::mission::fn_6DE000 + 0x61);
     word24 = eax;
     memory<u8>(eax + 0x19) = u8(1);
     eax = word24;
@@ -182,7 +182,7 @@ at6DE058:
     ecx = entry - 0x18;
     word4 = ebx;
     word1C = edx;
-    enter(c, entry - 0x4C, 0x6DC760u, 0x6DE09Du);
+    enter(c, entry - 0x4C, game::exe::fn::other::fn_6DC760, game::exe::fn::mission::fn_6DE000 + 0x9D);
     ecx = entry - 0x1C;
     word4C = ecx;
     word50 = edi;
@@ -191,7 +191,7 @@ at6DE058:
     word58 = edx;
     ecx = esi;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x58, 0x6DDB40u, 0x6DE0B5u);
+    enter(c, entry - 0x58, game::exe::fn::other::fn_6DDB40, game::exe::fn::mission::fn_6DE000 + 0xB5);
     esi = memory<u32>(eax);
     edi = memory<u32>(eax + 4);
     eax = word14;
@@ -205,10 +205,10 @@ at6DE058:
     eax = entry - 0x30;
     word5C = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0x6DB970u, 0x6DE0D8u);
+    enter(c, entry - 0x5C, game::exe::fn::other::fn_6DB970, game::exe::fn::mission::fn_6DE000 + 0xD8);
     ecx = word14;
     word4C = ecx;
-    enter(c, entry - 0x4C, 0xBF65ACu, 0x6DE0E2u);  // _free
+    enter(c, entry - 0x4C, game::exe::fn::ship::deleteSlot, game::exe::fn::mission::fn_6DE000 + 0xE2);  // _free
     eax = word24;
     word4C = eax;
     ecx = entry - 0x28;
@@ -222,18 +222,18 @@ at6DE058:
     edx = entry - 0x30;
     word5C = edx;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x5C, 0x6DB970u, 0x6DE10Fu);
+    enter(c, entry - 0x5C, game::exe::fn::other::fn_6DB970, game::exe::fn::mission::fn_6DE000 + 0x10F);
     eax = word24;
     word4C = eax;
-    enter(c, entry - 0x4C, 0xBF65ACu, 0x6DE119u);  // _free
+    enter(c, entry - 0x4C, game::exe::fn::ship::deleteSlot, game::exe::fn::mission::fn_6DE000 + 0x119);  // _free
     word24 = ebx;
     word20 = ebx;
 at6DE124:
     if (esi != ebx) goto at6DE12D;
-    enter(c, entry - 0x48, 0xBF6713u, 0x6DE12Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x48, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::fn_6DE000 + 0x12D);  // LIBCRT_unmatched_00bf6713
 at6DE12D:
     if (edi != memory<u32>(esi + 4)) goto at6DE137;
-    enter(c, entry - 0x48, 0xBF6713u, 0x6DE137u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x48, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::fn_6DE000 + 0x137);  // LIBCRT_unmatched_00bf6713
 at6DE137:
     ecx = wordC;
     eax = edi + 0x10;
@@ -246,8 +246,8 @@ at6DE137:
 }
 
 x32::Rep rows[] = {
-    {0x6DBAC0, "auto_menu", "GuiElement_ApplyHighlightPulse", enter_6DBAC0},
-    {0x6DE000, "auto_menu", "sub_6DE000", enter_6DE000},
+    {s32(game::exe::fn::render::BSP_GuiElement_ApplyHighlightPulse), "auto_menu", "GuiElement_ApplyHighlightPulse", enter_6DBAC0},
+    {s32(game::exe::fn::mission::fn_6DE000), "auto_menu", "sub_6DE000", enter_6DE000},
 };
 const bool installed = install(rows);
 }  // namespace

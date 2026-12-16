@@ -4,12 +4,12 @@
 #include "xscriptbd47b0e_types.h"
 
 namespace game::xscriptbd47b0e {
-constexpr u32 kTable_LuaStateOwner = 0xD682F0;   // table of functions
+constexpr u32 kTable_LuaStateOwner = game::exe::var::rdata::rdata_D682F0;   // table of functions
 namespace exe {
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(0xB66BD0, self); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 SingletonLifetimeClient_Construct(Word self) { return call<s32>(0xBD3810, self); }
-inline s32 LuaObjectVector_PopBack(Word self) { return call<s32>(0xBD7130, self); }
-inline s32 LuaObject_SetTypedValue(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBD7180, self, {a1, a2, a3, a4}); }
+inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 SingletonLifetimeClient_Construct(Word self) { return call<s32>(game::exe::fn::app::BSP_SingletonLifetimeClient_Construct, self); }
+inline s32 LuaObjectVector_PopBack(Word self) { return call<s32>(game::exe::fn::script::BSP_LuaObjectVector_PopBack, self); }
+inline s32 LuaObject_SetTypedValue(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::script::BSP_LuaObject_SetTypedValue, self, {a1, a2, a3, a4}); }
 }
 }

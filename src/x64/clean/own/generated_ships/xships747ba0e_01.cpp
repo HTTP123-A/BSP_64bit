@@ -16,7 +16,7 @@ void function_747BA0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -259,7 +259,7 @@ StationaryProp* StationaryProp_Construct(StationaryProp* self) {
     const s32 value = global_F87560 != 0 ? g_F87564 - global_F87560 >> 2 : 0;
     self->field_174 = value;
     local.stationaryProp_0.address = addressOf(self);
-    exe::function_748990(0xF8755Cu, &local);
+    exe::function_748990(game::exe::var::data::data_F8755C, &local);
     self->field_1A4 = 0;
     self->field_170 = 0.0f;
     return self;
@@ -282,12 +282,12 @@ StationaryProp* function_748B20(StationaryProp* self, s32 extra, u32 arg1) {
 void enter_748B20(Cpu& c) { enterPrivate(c, 1, [&] { return function_748B20(incoming<StationaryProp*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x747BA0, "auto_ships", "function_747BA0", GAME_STDCALL(function_747BA0)},
-    {0x747CC0, "auto_ships", "function_747CC0", GAME_MEMBER(function_747CC0)},
-    {0x7482B0, "auto_ships", "LandFort_InitSceneAndCreateStaticBody", GAME_MEMBER(LandFort_InitSceneAndCreateStaticBody)},
-    {0x748A40, "auto_ships", "StationaryProp_Construct", GAME_MEMBER(StationaryProp_Construct)},
-    {0x748B00, "auto_ships", "function_748B00", GAME_MEMBER(function_748B00)},
-    {0x748B20, "auto_ships", "function_748B20", enter_748B20},
+    {EXE_ROW(fn::ships::function_747BA0), "auto_ships", "function_747BA0", GAME_STDCALL(function_747BA0)},
+    {EXE_ROW(fn::ships::fn_747CC0), "auto_ships", "function_747CC0", GAME_MEMBER(function_747CC0)},
+    {EXE_ROW(fn::app::BSP_LandFort_InitSceneAndCreateStaticBody), "auto_ships", "LandFort_InitSceneAndCreateStaticBody", GAME_MEMBER(LandFort_InitSceneAndCreateStaticBody)},
+    {EXE_ROW(fn::stationaryProp::construct), "auto_ships", "StationaryProp_Construct", GAME_MEMBER(StationaryProp_Construct)},
+    {EXE_ROW(fn::ships::function_748B00), "auto_ships", "function_748B00", GAME_MEMBER(function_748B00)},
+    {s32(game::exe::fn::ships::fn_748B20), "auto_ships", "function_748B20", enter_748B20},
 };
 extern "C" const x32::Fn k3a_00747CC0 = GAME_MEMBER(function_747CC0); extern "C" void k3_00747CC0(x32::Cpu& c) { k3a_00747CC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00748A40 = GAME_MEMBER(StationaryProp_Construct); extern "C" void k3_00748A40(x32::Cpu& c) { k3a_00748A40(c); }   // K3 direct target

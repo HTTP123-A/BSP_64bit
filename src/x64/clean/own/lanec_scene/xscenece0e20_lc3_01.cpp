@@ -6,17 +6,17 @@ namespace game::xscenece0e20_lc3 {
 namespace {
 // CE0E20
 s32 Static_DestroyNodePool() {
-    return exe::NativeNodePool_Destroy(0x108FF58u);
+    return exe::NativeNodePool_Destroy(game::exe::var::scene::nodePool);
 }
 
 // CE0E30
 void CameraPool_DestroyStatic() {
-    exe::CameraPool_Destruct(0x108FFB0u);
+    exe::CameraPool_Destruct(game::exe::var::poolGiveTo::pool);
 }
 
 x32::Rep rows[] = {
-    {0xCE0E20, "lanec_scene", "Static_DestroyNodePool", GAME_STDCALL(Static_DestroyNodePool)},
-    {0xCE0E30, "lanec_scene", "CameraPool_DestroyStatic", GAME_STDCALL(CameraPool_DestroyStatic)},
+    {EXE_ROW(fn::other::BSP_Static_DestroyNodePool), "lanec_scene", "Static_DestroyNodePool", GAME_STDCALL(Static_DestroyNodePool)},
+    {EXE_ROW(fn::camera::BSP_CameraPool_DestroyStatic), "lanec_scene", "CameraPool_DestroyStatic", GAME_STDCALL(CameraPool_DestroyStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

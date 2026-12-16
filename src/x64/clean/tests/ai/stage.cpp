@@ -358,13 +358,13 @@ std::string Stage::describe(const UnitValues& list) const {
 static std::string describeCommand(const Command* c, const Stage& s) {
     if (!c) return "-";
     std::string t = say("%X ", c->table) + s.name(c->group.address);
-    if (c->table >= tables::kAttack) {
+    if (c->table >= ::game::exe::vtable::AiAttack) {
         const auto* a = static_cast<const AttackCommand*>(c);
         t += say(" %X %d ", a->observer.table, a->observer.unknown10) + s.name(a->target.address);
-        if (c->table == tables::kCautiousAttack) { const Route& r = static_cast<const CautiousAttackCommand*>(a)->route; t += say(" route %X %d %d", r.table, r.isRunning, r.attemptsLeft); }
+        if (c->table == ::game::exe::vtable::CautiousAttack) { const Route& r = static_cast<const CautiousAttackCommand*>(a)->route; t += say(" route %X %d %d", r.table, r.isRunning, r.attemptsLeft); }
     } else if (c->table >= 0xD22A94) {
         t += vec(addressOf(&static_cast<const MoveCommand*>(c)->place));
-        if (c->table == tables::kCautiousMove) { const Route& r = static_cast<const CautiousMoveCommand*>(c)->route; t += say(" route %X %d %d", r.table, r.isRunning, r.attemptsLeft); }
+        if (c->table == ::game::exe::vtable::CautiousMove) { const Route& r = static_cast<const CautiousMoveCommand*>(c)->route; t += say(" route %X %d %d", r.table, r.isRunning, r.attemptsLeft); }
     }
     return t;
 }

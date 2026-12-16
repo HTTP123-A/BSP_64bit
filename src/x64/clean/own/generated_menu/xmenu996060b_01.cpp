@@ -14,16 +14,16 @@ void enter_996060(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4);
     word4 = esi;
     esi = edx;
-    enter(c, entry - 4, 0x98D400u, 0x996068u);  // Localization_LanguageRowForLcid
+    enter(c, entry - 4, game::exe::fn::other::BSP_Localization_LanguageRowForLcid, game::exe::fn::other::BSP_Localization_AlreadyRunningMessage + 0x8);  // Localization_LanguageRowForLcid
     ecx = esi + esi * 2;
     edx = eax + ecx * 2;
-    eax = memory<u32>(edx * 4 + 0xD1E918);
+    eax = memory<u32>(edx * 4 + game::exe::var::rdata::rdata_D1E918);
     esi = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0x996060, "auto_menu", "Localization_AlreadyRunningMessage", enter_996060},
+    {s32(game::exe::fn::other::BSP_Localization_AlreadyRunningMessage), "auto_menu", "Localization_AlreadyRunningMessage", enter_996060},
 };
 const bool installed = install(rows);
 }  // namespace

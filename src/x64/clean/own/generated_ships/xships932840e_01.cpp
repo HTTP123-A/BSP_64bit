@@ -116,8 +116,8 @@ UnitController* UnitController_Construct(UnitController* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x932840, "auto_ships", "UnitController_Destruct", GAME_MEMBER(UnitController_Destruct)},
-    {0x939CB0, "auto_ships", "UnitController_Construct", GAME_MEMBER(UnitController_Construct)},
+    {EXE_ROW(fn::ships::UnitController_Destruct), "auto_ships", "UnitController_Destruct", GAME_MEMBER(UnitController_Destruct)},
+    {EXE_ROW(fn::unitLife::shipBody), "auto_ships", "UnitController_Construct", GAME_MEMBER(UnitController_Construct)},
 };
 extern "C" const x32::Fn k3a_00939CB0 = GAME_MEMBER(UnitController_Construct); extern "C" void k3_00939CB0(x32::Cpu& c) { k3a_00939CB0(c); }   // K3 direct target
 const bool installed = install(rows);

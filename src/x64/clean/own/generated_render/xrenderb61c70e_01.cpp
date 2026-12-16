@@ -250,18 +250,18 @@ TextureSource* CausticsTextureSource_Create() {
 }
 
 x32::Rep rows[] = {
-    {0xB61C70, "auto_render", "SingletonLifetimeClient_Construct", GAME_MEMBER(SingletonLifetimeClient_Construct)},
-    {0xB61C90, "auto_render", "function_B61C90", GAME_MEMBER(function_B61C90)},
-    {0xB61E10, "auto_render", "LogicalVertexStream_GetDecodeRecord", GAME_MEMBER(LogicalVertexStream_GetDecodeRecord)},
-    {0xB7C290, "auto_render", "AmbientLight_Construct", GAME_MEMBER(AmbientLight_Construct)},
-    {0xB850F0, "auto_render", "Model_SetTextureSlotAll_Provisional", GAME_REGISTERS(Model_SetTextureSlotAll_Provisional)},
-    {0xB90490, "auto_render", "SkinModel_Render", GAME_MEMBER(SkinModel_Render)},
-    {0xB91A50, "auto_render", "QuadTreeNode_Render", GAME_MEMBER(QuadTreeNode_Render)},
-    {0xB93390, "auto_render", "StructuredReader_ReadLightingRecord", GAME_REGISTERS(StructuredReader_ReadLightingRecord)},
-    {0xB937A0, "auto_render", "Material_ReadLightingSettingsField", GAME_STDCALL(Material_ReadLightingSettingsField)},
-    {0xBB5080, "auto_render", "MpakProvider_MaterializeEntry", GAME_MEMBER(MpakProvider_MaterializeEntry)},
-    {0xBBC460, "auto_render", "ProceduralTextureFactory_ScalarDeletingDestructor", GAME_MEMBER(ProceduralTextureFactory_ScalarDeletingDestructor)},
-    {0xBBC6F0, "auto_render", "CausticsTextureSource_Create", GAME_STDCALL(CausticsTextureSource_Create)},
+    {EXE_ROW(fn::app::BSP_SingletonLifetimeClient_Construct_00b61c70), "auto_render", "SingletonLifetimeClient_Construct", GAME_MEMBER(SingletonLifetimeClient_Construct)},
+    {EXE_ROW(fn::render::fn_B61C90), "auto_render", "function_B61C90", GAME_MEMBER(function_B61C90)},
+    {EXE_ROW(fn::render::LogicalVertexStream_GetDecodeRecord), "auto_render", "LogicalVertexStream_GetDecodeRecord", GAME_MEMBER(LogicalVertexStream_GetDecodeRecord)},
+    {EXE_ROW(fn::render::BSP_AmbientLight_Construct), "auto_render", "AmbientLight_Construct", GAME_MEMBER(AmbientLight_Construct)},
+    {EXE_ROW(fn::render::BSP_Model_SetTextureSlotAll_Provisional), "auto_render", "Model_SetTextureSlotAll_Provisional", GAME_REGISTERS(Model_SetTextureSlotAll_Provisional)},
+    {EXE_ROW(fn::render::SkinModel_Render), "auto_render", "SkinModel_Render", GAME_MEMBER(SkinModel_Render)},
+    {EXE_ROW(fn::render::QuadTreeNode_Render), "auto_render", "QuadTreeNode_Render", GAME_MEMBER(QuadTreeNode_Render)},
+    {EXE_ROW(fn::scene::readLight), "auto_render", "StructuredReader_ReadLightingRecord", GAME_REGISTERS(StructuredReader_ReadLightingRecord)},
+    {EXE_ROW(fn::render::BSP_Material_ReadLightingSettingsField), "auto_render", "Material_ReadLightingSettingsField", GAME_STDCALL(Material_ReadLightingSettingsField)},
+    {EXE_ROW(fn::render::BSP_MpakProvider_MaterializeEntry), "auto_render", "MpakProvider_MaterializeEntry", GAME_MEMBER(MpakProvider_MaterializeEntry)},
+    {EXE_ROW(fn::render::ProceduralTextureFactory_ScalarDeletingDestructo), "auto_render", "ProceduralTextureFactory_ScalarDeletingDestructor", GAME_MEMBER(ProceduralTextureFactory_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::render::CausticsTextureSource_Create), "auto_render", "CausticsTextureSource_Create", GAME_STDCALL(CausticsTextureSource_Create)},
 };
 extern "C" const x32::Fn k3a_00B61C70 = GAME_MEMBER(SingletonLifetimeClient_Construct); extern "C" void k3_00B61C70(x32::Cpu& c) { k3a_00B61C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B61C90 = GAME_MEMBER(function_B61C90); extern "C" void k3_00B61C90(x32::Cpu& c) { k3a_00B61C90(c); }   // K3 direct target

@@ -32,7 +32,7 @@ float Geometry_ClosestPointsBetweenLines(Vec3* start, Vec3* along, Vec3* otherSt
 }
 
 x32::Rep rows[] = {
-    {0x46F940, "auto_planes", "Geometry_ClosestPointsBetweenLines", GAME_REGISTERS(Geometry_ClosestPointsBetweenLines)},
+    {EXE_ROW(fn::other::BSP_Geometry_ClosestPointsBetweenLines), "auto_planes", "Geometry_ClosestPointsBetweenLines", GAME_REGISTERS(Geometry_ClosestPointsBetweenLines)},
 };
 const bool installed = install(rows);
 }  // namespace

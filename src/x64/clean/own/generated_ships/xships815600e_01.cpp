@@ -20,7 +20,7 @@ UnitPoseHistoryRing* UnitPoseHistoryRing_Construct(UnitPoseHistoryRing* self) {
         value = value2;
     }
     self->criticalSection = exe::CriticalSection_Create();
-    exe::UnitPoseHistoryRing_Fill(self, 0xF87574u, 0);
+    exe::UnitPoseHistoryRing_Fill(self, game::exe::var::nowhere, 0);
     self->field_3D0 = g_F87574;
     self->field_3D4 = g_F87578;
     self->field_3D8 = g_F8757C;
@@ -145,7 +145,7 @@ void enter_819CC0(Cpu& c) {
     bool carry = false, zero = false, less = false;
     push(c, 0xFFFFFFFFu);
     eax = memory<u32>(x32::g_fs);
-    push(c, 0xC90E2Bu);
+    push(c, game::exe::fn::eh::BSP_ShipUnit_SetDamagedGfxLevel);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
     esp -= 0x10Cu;
@@ -158,7 +158,7 @@ void enter_819CC0(Cpu& c) {
     edi = memory<u32>(esp + 0x12C);
     if (eax == edi) goto at81A4D4;
     push(c, edi);
-    enter(c, esp, 0x877B00u, 0x819CFCu);  // UnitTickableEntity_SetDamagedGfxLevel
+    enter(c, esp, game::exe::fn::other::BSP_UnitTickableEntity_SetDamagedGfxLevel, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x3C);  // UnitTickableEntity_SetDamagedGfxLevel
     if (s32(edi) <= 0) goto at81A4D4;
     ebp = 0;
     goto at819D10;
@@ -176,7 +176,7 @@ at819D10:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at819D4F;
 at819D4A:
-    enter(c, esp, 0xBF6713u, 0x819D4Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x8F);  // LIBCRT_unmatched_00bf6713
 at819D4F:
     eax = memory<u32>(edi + 0x7A8);
     edi = memory<u32>(esi + 0x48);
@@ -188,36 +188,36 @@ at819D60:
     eax = memory<u32>(edx + 0x5C);
     push(c, 0x1Eu);
     ecx = edi;
-    enter(c, esp, eax, 0x819D6Bu);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0xAB);
     if (u8(eax) == 0) goto at819DBE;
     if (memory<u32>(edi + 0x38C) != ebx) goto at819DBE;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x70);
     push(c, 1);
     ecx = edi;
-    enter(c, esp, eax, 0x819D82u);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0xC2);
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x20);
     ecx = edi;
-    enter(c, esp, eax, 0x819D8Bu);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0xCB);
     if (eax == 0) goto at819DBE;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x20);
     ecx = edi;
-    enter(c, esp, eax, 0x819D98u);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0xD8);
     fpu.push(0.0);
     push(c, 0);
     push(c, ecx);
     ecx = memory<u32>(eax + 0x160);
     memory<float>(esp) = float(fpu.pop());
     ecx = memory<u32>(ecx + 0xC);
-    enter(c, esp, 0xB6DA70u, 0x819DAEu);  // SceneNode_SetVisibilityFactor
+    enter(c, esp, game::exe::fn::node::setVisibility, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0xEE);  // SceneNode_SetVisibilityFactor
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x20);
     ecx = edi;
-    enter(c, esp, eax, 0x819DB7u);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0xF7);
     ecx = eax;
-    enter(c, esp, 0x710B80u, 0x819DBEu);  // UnitPartInstance_DetachSpatialNode
+    enter(c, esp, game::exe::fn::other::BSP_UnitPartInstance_DetachSpatialNode, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0xFE);  // UnitPartInstance_DetachSpatialNode
 at819DBE:
     edi = memory<u32>(edi + 0x44);
     if (edi != 0) goto at819D60;
@@ -240,7 +240,7 @@ at819DD0:
     eax = u32(s32(eax) >> 2);
     if (ebx < eax) goto at819E0F;
 at819E0A:
-    enter(c, esp, 0xBF6713u, 0x819E0Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x14F);  // LIBCRT_unmatched_00bf6713
 at819E0F:
     ecx = memory<u32>(edi + 0x7B8);
     eax = memory<u32>(ecx + ebx * 4);
@@ -254,7 +254,7 @@ at819E0F:
     if ((ecx & 0xE186ECu) == 0) goto at819E7D;
     edi = memory<u32>(eax);
     ecx = edi;
-    enter(c, esp, 0x867B10u, 0x819E48u);  // PointEffect_StopChildren
+    enter(c, esp, game::exe::fn::pointEffect::stopAllParts, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x188);  // PointEffect_StopChildren
     memory<u8>(edi + 9) = u8(1);
     edi = memory<u32>(esi + 0xA14);
     edi += ebp;
@@ -262,12 +262,12 @@ at819E0F:
     if (ebp == 0) goto at819E77;
     edx = ebp + 4;
     push(c, edx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0x819E64u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x1A4);
     if (eax != 0) goto at819E71;
     eax = memory<u32>(ebp);
     edx = memory<u32>(eax);
     ecx = ebp;
-    enter(c, esp, edx, 0x819E71u);
+    enter(c, esp, edx, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x1B1);
 at819E71:
     memory<u32>(edi) = 0;
 at819E77:
@@ -293,7 +293,7 @@ at819E90:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at819ECB;
 at819EC6:
-    enter(c, esp, 0xBF6713u, 0x819ECBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x20B);  // LIBCRT_unmatched_00bf6713
 at819ECB:
     eax = memory<u32>(edi + 0x7C8);
     edi = memory<u32>(eax + ebp * 4);
@@ -309,7 +309,7 @@ at819ECB:
     eax += edx;
     if (edi < eax) goto at819F00;
 at819EFB:
-    enter(c, esp, 0xBF6713u, 0x819F00u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x240);  // LIBCRT_unmatched_00bf6713
 at819F00:
     edx = memory<u32>(esi + 0x664);
     ecx = edi;
@@ -318,7 +318,7 @@ at819F00:
     edi = edx + ecx * 4;
     ecx = memory<u32>(edi);
     if (ecx == ebx) goto at819F1D;
-    enter(c, esp, 0xB6DFA0u, 0x819F1Bu);  // Node_UnlinkAndRelease
+    enter(c, esp, game::exe::fn::effects::endNode, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x25B);  // Node_UnlinkAndRelease
     memory<u32>(edi) = ebx;
 at819F1D:
     ebp += 1;
@@ -336,7 +336,7 @@ at819F25:
     memory<u32>(esp + 0x20) = ebx;
 at819F55:
     { const u32 result = u32(eax); zero = result == 0; }
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     x0 = {};
     if (zero) goto at819F6E;
     if (s32(eax) >= s32(memory<u32>(esp + 0x10))) goto at81A4D4;
@@ -374,7 +374,7 @@ at819FF3:
     ebp = u32(s32(ebp) >> 2);
 at819FFE:
     ecx = 0;
-    enter(c, esp, 0xBD2FC0u, 0x81A005u);  // RandomThreads_NextU32
+    enter(c, esp, game::exe::fn::random::bits, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x345);  // RandomThreads_NextU32
     edx = 0;
     { const u64 number = wide(eax, edx); const u32 by = ebp; eax = u32(number / by); edx = u32(number % by); }
     ecx = memory<u32>(edi + 0x7F8);
@@ -386,7 +386,7 @@ at819FFE:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at81A029;
 at81A024:
-    enter(c, esp, 0xBF6713u, 0x81A029u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x369);  // LIBCRT_unmatched_00bf6713
 at81A029:
     ecx = memory<u32>(edi + 0x7F8);
     eax = ecx + ebp * 4;
@@ -400,11 +400,11 @@ at81A029:
     memory<u32>(ecx) = eax;
     eax += 4;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE221Cu), 0x81A051u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x391);
 at81A051:
     edx = ebx;
     ecx = esp + 0x2C;
-    enter(c, esp, 0x8687C0u, 0x81A05Cu);  // PointEffect_CreateWithParentMatrix
+    enter(c, esp, game::exe::fn::effect::startOnNode, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x39C);  // PointEffect_CreateWithParentMatrix
     ecx = memory<u32>(esp + 0x18);
     ebx = 0;
     edx = ecx;
@@ -421,12 +421,12 @@ at81A051:
     edx = memory<u32>(eax + 0x684);
     edx += memory<u32>(esp + 0x20);
     push(c, edx);
-    enter(c, esp, 0x745130u, 0x81A099u);  // LandFort_SetEffectAnchor
+    enter(c, esp, game::exe::fn::landFort::setEffectAnchor, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x3D9);  // LandFort_SetEffectAnchor
 at81A099:
     memory<u8>(edi + 9) = u8(1);
     ecx = memory<u32>(esp + 0x18);
 at81A0A1:
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     if (eax == ebx) goto at81A312;
     if (memory<u32>(eax + 0x21D0) == ebx) goto at81A312;
     eax = memory<u32>(esi + 0x538);
@@ -442,7 +442,7 @@ at81A0A1:
 at81A0EE:
     ecx = memory<u32>(esi + 0x3C);
     if (ecx == ebx) goto at81A0FA;
-    enter(c, esp, 0x414DB0u, 0x81A0FAu);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x43A);  // EntityPose_RefreshWorld
 at81A0FA:
     eax = memory<u32>(esi + 0x3C);
     if (eax == ebx) goto at81A119;
@@ -451,7 +451,7 @@ at81A0FA:
     eax = esp + 0xA0;
     push(c, eax);
     ecx = esi + 0x74;
-    enter(c, esp, 0x413920u, 0x81A117u);  // Matrix_Multiply4x4
+    enter(c, esp, game::exe::fn::ship::multiplied, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x457);  // Matrix_Multiply4x4
     goto at81A11C;
 at81A119:
     eax = esi + 0x74;
@@ -499,7 +499,7 @@ at81A18D:
     ecx = esp + 0x88;
     push(c, ecx);
     ecx = eax;
-    enter(c, esp, 0x4142E0u, 0x81A1ADu);  // Vector3f_TransformAffinePoint
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x4ED);  // Vector3f_TransformAffinePoint
     { const u32 bits = memory<u32>(esp + 0x84); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x6C) = x0.u[0];
     { const u32 bits = memory<u32>(esp + 0x88); x0 = {}; x0.u[0] = bits; }
@@ -512,7 +512,7 @@ at81A1E3:
     if (memory<u8>(esi + 0xC8) != u8(ebx)) goto at81A2B9;
     ecx = memory<u32>(esi + 0x3C);
     if (ecx == ebx) goto at81A1FB;
-    enter(c, esp, 0x414DB0u, 0x81A1FBu);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x53B);  // EntityPose_RefreshWorld
 at81A1FB:
     eax = memory<u32>(esi + 0x3C);
     if (eax == ebx) goto at81A21A;
@@ -521,7 +521,7 @@ at81A1FB:
     edx = esp + 0xE0;
     push(c, edx);
     ecx = esi + 0x74;
-    enter(c, esp, 0x413920u, 0x81A218u);  // Matrix_Multiply4x4
+    enter(c, esp, game::exe::fn::ship::multiplied, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x558);  // Matrix_Multiply4x4
     goto at81A21D;
 at81A21A:
     eax = esi + 0x74;
@@ -575,13 +575,13 @@ at81A2BF:
     push(c, ecx);
     ecx = esi;
     memory<u32>(esp + 0x88) = x0.u[0];
-    enter(c, esp, edx, 0x81A2F4u);
-    ecx = memory<u32>(0xE188A8u);
+    enter(c, esp, edx, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x634);
+    ecx = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(ecx + 0x21D0);
     push(c, eax);
     eax = esp + 0x80;
     push(c, eax);
-    enter(c, esp, 0x49C940u, 0x81A30Eu);  // PointAnnouncement_Create_Provisional
+    enter(c, esp, game::exe::fn::other::BSP_PointAnnouncement_Create_Provisional, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x64E);  // PointAnnouncement_Create_Provisional
     ecx = memory<u32>(esp + 0x18);
 at81A312:
     eax = memory<u32>(esp + 0x1C);
@@ -597,12 +597,12 @@ at81A327:
     edi = ecx;
     ecx += 4;
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0x81A342u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x682);
     if (eax != 0) goto at81A34E;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, esp, eax, 0x81A34Eu);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x68E);
 at81A34E:
     memory<u32>(esp + 0x18) = ebx;
 at81A352:
@@ -621,7 +621,7 @@ at81A373:
     edi = u32(s32(edi) >> 2);
 at81A37E:
     ecx = 0;
-    enter(c, esp, 0xBD2FC0u, 0x81A385u);  // RandomThreads_NextU32
+    enter(c, esp, game::exe::fn::random::bits, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x6C5);  // RandomThreads_NextU32
     edx = 0;
     { const u64 number = wide(eax, edx); const u32 by = edi; eax = u32(number / by); edx = u32(number % by); }
     edi = memory<u32>(esi + 0x538);
@@ -634,7 +634,7 @@ at81A37E:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at81A3AF;
 at81A3AA:
-    enter(c, esp, 0xBF6713u, 0x81A3AFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x6EF);  // LIBCRT_unmatched_00bf6713
 at81A3AF:
     ecx = memory<u32>(edi + 0x7F8);
     ebx = ebp * 4;
@@ -644,7 +644,7 @@ at81A3AF:
     if ((edx & 0xE17BF8u) == 0) goto at81A4D4;
     x0 = {};
     edi = memory<u32>(esi + 0x4A4);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     esi = memory<u32>(esi + 0x538);
     push(c, 0);
     esi += 0x7F4u;
@@ -676,7 +676,7 @@ at81A3AF:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at81A46F;
 at81A46A:
-    enter(c, esp, 0xBF6713u, 0x81A46Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x7AF);  // LIBCRT_unmatched_00bf6713
 at81A46F:
     esi = memory<u32>(esi + 4);
     push(c, ecx);
@@ -690,11 +690,11 @@ at81A46F:
     memory<u32>(eax) = esi;
     esi += 4;
     push(c, esi);
-    enter(c, esp, memory<u32>(0xCE221Cu), 0x81A493u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x7D3);
 at81A493:
     edx = edi;
     ecx = esp + 0x24;
-    enter(c, esp, 0x8687C0u, 0x81A49Eu);  // PointEffect_CreateWithParentMatrix
+    enter(c, esp, game::exe::fn::effect::startOnNode, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x7DE);  // PointEffect_CreateWithParentMatrix
     eax = memory<u32>(esp + 0x10);
     ecx = eax;
     { const u32 old = ecx, result = u32(0 - old); ecx = result; carry = old != 0; }
@@ -707,12 +707,12 @@ at81A4B8:
     esi = eax;
     eax += 4;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2220u), 0x81A4C8u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x808);
     if (eax != 0) goto at81A4D4;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, eax, 0x81A4D4u);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel + 0x814);
 at81A4D4:
     ecx = memory<u32>(esp + 0x11C);
     edi = pop(c);
@@ -804,12 +804,12 @@ Object_28* function_81C460(Object_27* self, Object_27* object, Object_28* object
 }
 
 x32::Rep rows[] = {
-    {0x815600, "auto_ships", "UnitPoseHistoryRing_Construct", GAME_MEMBER(UnitPoseHistoryRing_Construct)},
-    {0x816990, "auto_ships", "ShipUnit_SendCreateMessageToPeer", GAME_MEMBER(ShipUnit_SendCreateMessageToPeer)},
-    {0x818340, "auto_ships", "ShipUnit_DescribeState", GAME_MEMBER(ShipUnit_DescribeState)},
-    {0x819CC0, "auto_ships", "ShipUnit_SetDamagedGfxLevel", enter_819CC0},
-    {0x81B7C0, "auto_ships", "UnitInstance_ApplyCamo", GAME_MEMBER(UnitInstance_ApplyCamo)},
-    {0x81C460, "auto_ships", "function_81C460", GAME_REGISTERS(function_81C460)},
+    {EXE_ROW(fn::ships::UnitPoseHistoryRing_Construct), "auto_ships", "UnitPoseHistoryRing_Construct", GAME_MEMBER(UnitPoseHistoryRing_Construct)},
+    {EXE_ROW(fn::ships::ShipUnit_SendCreateMessageToPeer), "auto_ships", "ShipUnit_SendCreateMessageToPeer", GAME_MEMBER(ShipUnit_SendCreateMessageToPeer)},
+    {EXE_ROW(fn::sceneFile::writeShip), "auto_ships", "ShipUnit_DescribeState", GAME_MEMBER(ShipUnit_DescribeState)},
+    {s32(game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel), "auto_ships", "ShipUnit_SetDamagedGfxLevel", enter_819CC0},
+    {EXE_ROW(fn::other::BSP_UnitInstance_ApplyCamo), "auto_ships", "UnitInstance_ApplyCamo", GAME_MEMBER(UnitInstance_ApplyCamo)},
+    {EXE_ROW(fn::ships::fn_81C460), "auto_ships", "function_81C460", GAME_REGISTERS(function_81C460)},
 };
 extern "C" const x32::Fn k3a_0081B7C0 = GAME_MEMBER(UnitInstance_ApplyCamo); extern "C" void k3_0081B7C0(x32::Cpu& c) { k3a_0081B7C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0081C460 = GAME_REGISTERS(function_81C460); extern "C" void k3_0081C460(x32::Cpu& c) { k3a_0081C460(c); }   // K3 direct target

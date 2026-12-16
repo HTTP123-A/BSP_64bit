@@ -12,7 +12,7 @@ void LandFort_InitLuaAndWeaponDirector(LandFort* self) {
 }
 
 x32::Rep rows[] = {
-    {0x743E90, "auto_script", "LandFort_InitLuaAndWeaponDirector", GAME_MEMBER(LandFort_InitLuaAndWeaponDirector)},
+    {EXE_ROW(fn::script::LandFort_InitLuaAndWeaponDirector), "auto_script", "LandFort_InitLuaAndWeaponDirector", GAME_MEMBER(LandFort_InitLuaAndWeaponDirector)},
 };
 const bool installed = install(rows);
 }  // namespace

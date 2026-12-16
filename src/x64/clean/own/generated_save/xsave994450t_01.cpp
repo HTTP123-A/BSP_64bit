@@ -30,7 +30,7 @@ void enter_994450(Cpu& c) {
     memory<u32>(edi) = ebx;
     memory<u32>(esi + 0x83C) = ebx;
     word3C = ebx;
-    enter(c, entry - 0x58, 0xBF79F0u, 0x99447Fu);  // _memset
+    enter(c, entry - 0x58, game::exe::fn::other::memset, game::exe::fn::other::BSP_DownloadManager_ResetEnumeration + 0x2F);  // _memset
     ecx = entry - 0x40;
     word50 = ecx;
     edx = entry - 0x3C;
@@ -41,7 +41,7 @@ void enter_994450(Cpu& c) {
     word38 = 1;
     word34 = 2;
     word30 = ebx;
-    enter(c, entry - 0x5C, 0xA4D4ACu, 0x9944ACu);
+    enter(c, entry - 0x5C, game::exe::fn::save::fn_A4D4AC, game::exe::fn::other::BSP_DownloadManager_ResetEnumeration + 0x5C);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     if (less || zero) goto at9944BC;
     eax &= 0xFFFFu;
@@ -57,7 +57,7 @@ at9944BC:
     word5C = ecx;
     word60 = edx;
     memory<u32>(edi) = ebx;
-    enter(c, entry - 0x60, 0xA4D3F8u, 0x9944D5u);
+    enter(c, entry - 0x60, game::exe::fn::mission::fn_A4D3F8, game::exe::fn::other::BSP_DownloadManager_ResetEnumeration + 0x85);
     if (eax != 0x80070012u) goto at9944DE;
     memory<u32>(edi) = ebx;
 at9944DE:
@@ -67,7 +67,7 @@ at9944DE:
 at9944EE:
     ecx = word40;
     word50 = ecx;
-    enter(c, entry - 0x50, 0xA4D4A6u, 0x9944F8u);
+    enter(c, entry - 0x50, game::exe::fn::network::fn_A4D4A6, game::exe::fn::other::BSP_DownloadManager_ResetEnumeration + 0xA8);
 at9944F8:
     edi = word4C;
     esi = word48;
@@ -76,7 +76,7 @@ at9944F8:
 }
 
 x32::Rep rows[] = {
-    {0x994450, "auto_save", "DownloadManager_ResetEnumeration", enter_994450},
+    {s32(game::exe::fn::other::BSP_DownloadManager_ResetEnumeration), "auto_save", "DownloadManager_ResetEnumeration", enter_994450},
 };
 const bool installed = install(rows);
 }  // namespace

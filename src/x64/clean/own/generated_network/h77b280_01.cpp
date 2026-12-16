@@ -77,14 +77,14 @@ bool Replication_BuildSyncDelta(EntityPose* entityPose, Object_2* object, s32 ar
                         local.field_10 *= 0.5f;
                         value_10 = bitsOf(local.field_10);
                         x2 = 0.5f;
-                        value3 = 0x3f99999a;
-                        value4 = 0x3f99999a;
+                        value3 = floatBits(1.2f);
+                        value4 = floatBits(1.2f);
                     }
                     else {
                         x2 = 1.2f;
-                        value_10 = 0x3f99999a;
-                        value3 = 0x40400000;
-                        value4 = 0x40c00000;
+                        value_10 = floatBits(1.2f);
+                        value3 = floatBits(3.0f);
+                        value4 = floatBits(6.0f);
                     }
                     lengthFloatThreshold = exe::Math_InterpolateClamped(x2, value_10, value3, value4, x_8) * lengthFloatThreshold;
                 }
@@ -176,7 +176,7 @@ bool Replication_BuildSyncDelta(EntityPose* entityPose, Object_2* object, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0x77B280, "auto_network", "Replication_BuildSyncDelta", GAME_CDECL(Replication_BuildSyncDelta)},
+    {EXE_ROW(fn::other::BSP_Replication_BuildSyncDelta), "auto_network", "Replication_BuildSyncDelta", GAME_CDECL(Replication_BuildSyncDelta)},
 };
 const bool installed = install(rows);
 }  // namespace

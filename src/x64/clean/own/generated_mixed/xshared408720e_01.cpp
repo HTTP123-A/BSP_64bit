@@ -18,7 +18,7 @@ CharacterString* CharacterString_AssignCounted(CharacterString* self, u32 arg1, 
             return exe::LegacySboString_AssignSubstring(self, self, s32(arg1) - s32(addressOf(object)), arg2);
         }
     }
-    if (u32(arg2) > 0xFFFFFFFEu) exe::function_BF5695(arg1);
+    if (u32(arg2) > u32(-2)) exe::function_BF5695(arg1);
     const u32 value_182 = self->field_18;
     if (value_182 >= u32(arg2)) {
         if (arg2 == 0) {
@@ -140,18 +140,18 @@ float Vector2f_LengthWithCutoff(Vector2f* self) {
 }
 
 x32::Rep rows[] = {
-    {0x408720, "auto_mixed", "CharacterString_AssignCounted", GAME_MEMBER(CharacterString_AssignCounted)},
-    {0x410610, "auto_mixed", "function_410610", GAME_MEMBER(function_410610)},
-    {0x411700, "auto_mixed", "NativeLegacyLogicError_Construct", GAME_MEMBER(NativeLegacyLogicError_Construct)},
-    {0x411EB0, "auto_mixed", "ScopedCriticalSection_Construct", GAME_MEMBER(ScopedCriticalSection_Construct)},
-    {0x411EE0, "auto_mixed", "SystemSingletonGuard_Destroy", GAME_MEMBER(SystemSingletonGuard_Destroy)},
-    {0x411F00, "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x412430, "auto_mixed", "SingletonBase_ResetProfile", GAME_MEMBER(SingletonBase_ResetProfile)},
-    {0x412440, "auto_mixed", "SingletonBase_ScalarDelete", GAME_MEMBER(SingletonBase_ScalarDelete)},
-    {0x412DC0, "auto_mixed", "TMPL_FreeAndClear", GAME_MEMBER(TMPL_FreeAndClear)},
-    {0x414260, "auto_mixed", "Vector3f_ScaleTo", GAME_MEMBER(Vector3f_ScaleTo)},
-    {0x4142A0, "auto_mixed", "Vector3f_AddTo", GAME_MEMBER(Vector3f_AddTo)},
-    {0x414C60, "auto_mixed", "Vector2f_LengthWithCutoff", GAME_MEMBER(Vector2f_LengthWithCutoff)},
+    {EXE_ROW(fn::other::BSP_CharacterString_AssignCounted), "auto_mixed", "CharacterString_AssignCounted", GAME_MEMBER(CharacterString_AssignCounted)},
+    {EXE_ROW(fn::mixed::function_410610), "auto_mixed", "function_410610", GAME_MEMBER(function_410610)},
+    {EXE_ROW(fn::other::BSP_NativeLegacyLogicError_Construct), "auto_mixed", "NativeLegacyLogicError_Construct", GAME_MEMBER(NativeLegacyLogicError_Construct)},
+    {EXE_ROW(fn::mixed::ScopedCriticalSection_Construct), "auto_mixed", "ScopedCriticalSection_Construct", GAME_MEMBER(ScopedCriticalSection_Construct)},
+    {EXE_ROW(fn::app::BSP_SystemSingletonGuard_Destroy), "auto_mixed", "SystemSingletonGuard_Destroy", GAME_MEMBER(SystemSingletonGuard_Destroy)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor), "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::mixed::SingletonBase_ResetProfile), "auto_mixed", "SingletonBase_ResetProfile", GAME_MEMBER(SingletonBase_ResetProfile)},
+    {EXE_ROW(fn::mixed::SingletonBase_ScalarDelete), "auto_mixed", "SingletonBase_ScalarDelete", GAME_MEMBER(SingletonBase_ScalarDelete)},
+    {EXE_ROW(fn::mixed::TMPL_FreeAndClear), "auto_mixed", "TMPL_FreeAndClear", GAME_MEMBER(TMPL_FreeAndClear)},
+    {EXE_ROW(fn::other::BSP_Vector3f_ScaleTo), "auto_mixed", "Vector3f_ScaleTo", GAME_MEMBER(Vector3f_ScaleTo)},
+    {EXE_ROW(fn::other::BSP_Vector3f_AddTo), "auto_mixed", "Vector3f_AddTo", GAME_MEMBER(Vector3f_AddTo)},
+    {EXE_ROW(fn::other::BSP_Vector2f_LengthWithCutoff), "auto_mixed", "Vector2f_LengthWithCutoff", GAME_MEMBER(Vector2f_LengthWithCutoff)},
 };
 extern "C" const x32::Fn k3a_00408720 = GAME_MEMBER(CharacterString_AssignCounted); extern "C" void k3_00408720(x32::Cpu& c) { k3a_00408720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00411700 = GAME_MEMBER(NativeLegacyLogicError_Construct); extern "C" void k3_00411700(x32::Cpu& c) { k3a_00411700(c); }   // K3 direct target

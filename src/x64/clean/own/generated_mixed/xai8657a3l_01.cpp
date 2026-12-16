@@ -19,16 +19,16 @@ void enter_877C18(Cpu& c) {
     if (carry || zero) goto at877C2A;
     memory<u32>(esi + 0x2E8) = 0xFFFFFFFFu;
 at877C2A:
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(eax + 0x1FE4) == 2) goto at877CB7;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x1B0);
-    enter(c, esp, eax, 0x877C42u);
-    ecx = memory<u32>(0xE188A8u);
+    enter(c, esp, eax, game::exe::fn::shared::fn_877C18 + 0x2A);
+    ecx = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(ecx + 0x1FE4) != 1) goto at877CB7;
     ecx = esi;
-    enter(c, esp, 0x923BE0u, 0x877C58u);  // UnitInstance_GetHealth
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD0DEE0u));
+    enter(c, esp, game::exe::fn::entity::health, game::exe::fn::shared::fn_877C18 + 0x40);  // UnitInstance_GetHealth
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D0DEE0));
     eax = truncated(fpu.pop());  // to a whole number
     if (s32(eax) >= 0) goto at877C6B;
     eax = 0;
@@ -41,13 +41,13 @@ at877C77:
     push(c, eax);
     ecx = esp + 8;
     memory<u32>(esi + 0x374) = eax;
-    enter(c, esp, 0x876D30u, 0x877C8Fu);  // UnitHealthMessageD2_Construct
+    enter(c, esp, game::exe::fn::other::BSP_UnitHealthMessageD2_Construct, game::exe::fn::shared::fn_877C18 + 0x77);  // UnitHealthMessageD2_Construct
     push(c, 0);
     push(c, 4);
     push(c, eax);
     ecx = esi;
     memory<u32>(esp + 0x38) = 0;
-    enter(c, esp, 0x77C2A0u, 0x877CA3u);  // Session_RouteMessage
+    enter(c, esp, game::exe::fn::message::sendToHost, game::exe::fn::shared::fn_877C18 + 0x8B);  // Session_RouteMessage
     esi = pop(c);
     ecx = memory<u32>(esp + 0x20);
     memory<u32>(x32::g_fs) = ecx;
@@ -62,7 +62,7 @@ at877CB7:
 }
 
 x32::Rep rows[] = {
-    {0x877C18, "auto_mixed", "sub_877C18", enter_877C18},
+    {s32(game::exe::fn::shared::fn_877C18), "auto_mixed", "sub_877C18", enter_877C18},
 };
 const bool installed = install(rows);
 }  // namespace

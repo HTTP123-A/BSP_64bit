@@ -151,7 +151,7 @@ Object_6* MultiModeSelectorScreen_BindLayout(MultiModeSelectorScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5EADC0, "auto_menu", "MultiModeSelectorScreen_BindLayout", GAME_MEMBER(MultiModeSelectorScreen_BindLayout)},
+    {EXE_ROW(fn::menu::MultiModeSelectorScreen_BindLayout), "auto_menu", "MultiModeSelectorScreen_BindLayout", GAME_MEMBER(MultiModeSelectorScreen_BindLayout)},
 };
 const bool installed = install(rows);
 }  // namespace

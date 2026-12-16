@@ -59,7 +59,7 @@ void DynRing_InitializeIndices(Object_1* object) {
 void enter_C33510(Cpu& c) { enterPrivate(c, 0, [&] { return DynRing_InitializeIndices(incoming<Object_1*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xC33510, "lanec_physics", "DynRing_InitializeIndices", enter_C33510},
+    {s32(game::exe::fn::app::BSP_DynRing_InitializeIndices_00C33510), "lanec_physics", "DynRing_InitializeIndices", enter_C33510},
 };
 const bool installed = install(rows);
 }  // namespace

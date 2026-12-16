@@ -9,7 +9,7 @@ void TypeInfo_StaticInitialize_c3dNode() {
     if (g_108FF54 != 0) return;
     g_108FF54 = 1;
     g_108FF98 = kText_c3dNode;
-    exe::TypeInfo_InitializeRoot(0x109DB84u);
+    exe::TypeInfo_InitializeRoot(game::exe::var::scene::rootTypeId);
     g_108FF94.address = g_109DB84.address;
     auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
     const s32 value_4 = counterSingleton->field_4;
@@ -22,7 +22,7 @@ void TypeInfo_StaticInitialize_cCamera() {
     if (g_108FF9C != 0) return;
     g_108FF9C = 1;
     g_108FFAC = kText_cCamera;
-    exe::TypeInfo_Initialize3dNode(0x108FF90u);
+    exe::TypeInfo_Initialize3dNode(game::exe::var::describeType::base);
     auto* typeId = g_108FF94.get();
     g_108FFA4 = g_108FF90;
     g_108FFA8.address = addressOf(typeId);
@@ -33,8 +33,8 @@ void TypeInfo_StaticInitialize_cCamera() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7D30, "lanec_scene", "TypeInfo_StaticInitialize_c3dNode", GAME_STDCALL(TypeInfo_StaticInitialize_c3dNode)},
-    {0xCD7D80, "lanec_scene", "TypeInfo_StaticInitialize_cCamera", GAME_STDCALL(TypeInfo_StaticInitialize_cCamera)},
+    {EXE_ROW(fn::scene::TypeInfo_StaticInitialize_c3dNode), "lanec_scene", "TypeInfo_StaticInitialize_c3dNode", GAME_STDCALL(TypeInfo_StaticInitialize_c3dNode)},
+    {EXE_ROW(fn::scene::TypeInfo_StaticInitialize_cCamera), "lanec_scene", "TypeInfo_StaticInitialize_cCamera", GAME_STDCALL(TypeInfo_StaticInitialize_cCamera)},
 };
 const bool installed = install(rows);
 }  // namespace

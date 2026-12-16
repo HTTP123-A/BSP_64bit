@@ -6,12 +6,12 @@ namespace game::xsharedcd8990_lc4 {
 namespace {
 // CD8990
 s32 function_CD8990() {
-    exe::WaterdropsPool_Construct(0x10909BCu);
+    exe::WaterdropsPool_Construct(game::exe::var::data::data_10909BC);
     return exe::function_BF6FF5(kFunction_CE0FD0);
 }
 
 x32::Rep rows[] = {
-    {0xCD8990, "lanec_shared", "function_CD8990", GAME_STDCALL(function_CD8990)},
+    {EXE_ROW(fn::shared::function_CD8990), "lanec_shared", "function_CD8990", GAME_STDCALL(function_CD8990)},
 };
 const bool installed = install(rows);
 }  // namespace

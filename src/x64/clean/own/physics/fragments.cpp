@@ -46,12 +46,12 @@ struct Fading { Ref<void> part; float secondsLeft; };
 struct Fragments { Vector<Fading> fading; Vector<Fragment> flying; };
 
 World* battleWorld() {
-    const Battle* battle = global<Ref<Battle>>(calls::kBattle).get();
+    const Battle* battle = global<Ref<Battle>>(::game::exe::var::theGame).get();
     return battle ? battle->world.get() : nullptr;
 }
 
 Pose poseOf(ScenePart& part) {
-    if (!(part.flags & kPlaceIsFresh)) call(calls::kUpdatePlace, &part);
+    if (!(part.flags & kPlaceIsFresh)) call(::game::exe::fn::node::refreshWorld, &part);
     return part.world.pose();
 }
 BodyDescription describe(const FragmentDescription& f) {

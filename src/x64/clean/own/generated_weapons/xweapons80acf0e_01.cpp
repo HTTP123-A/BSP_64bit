@@ -21,7 +21,7 @@ void enter_814420(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
     word4 = ecx;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(eax + 0x19CC);
     word8 = ebx;
     ebx = memory<u32>(eax + 0x220);
@@ -40,14 +40,14 @@ at814450:
     edx = memory<u32>(esi + 0x310);
     eax = memory<u32>(edx + 0x38);
     ecx = esi + 0x310;
-    enter(c, entry - 0x14, eax, 0x814464u);
+    enter(c, entry - 0x14, eax, game::exe::fn::weapons::BSP_Ship_CountForeignTorpedoThreats + 0x44);
     if (u8(eax) == 0) goto at814484;
     if (memory<u32>(esi + 0x4F8) == edi) goto at814484;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x1D0);
     word18 = esi;
     ecx = edi;
-    enter(c, entry - 0x18, eax, 0x81447Du);
+    enter(c, entry - 0x18, eax, game::exe::fn::weapons::BSP_Ship_CountForeignTorpedoThreats + 0x5D);
     if (u8(eax) == 0) goto at814484;
     ebp += 1;
 at814484:
@@ -64,8 +64,8 @@ at81448C:
 }
 
 x32::Rep rows[] = {
-    {0x80ACF0, "auto_weapons", "RocketProjectile_Destruct", GAME_MEMBER(RocketProjectile_Destruct)},
-    {0x814420, "auto_weapons", "Ship_CountForeignTorpedoThreats", enter_814420},
+    {EXE_ROW(fn::weapons::BSP_RocketProjectile_Destruct), "auto_weapons", "RocketProjectile_Destruct", GAME_MEMBER(RocketProjectile_Destruct)},
+    {s32(game::exe::fn::weapons::BSP_Ship_CountForeignTorpedoThreats), "auto_weapons", "Ship_CountForeignTorpedoThreats", enter_814420},
 };
 const bool installed = install(rows);
 }  // namespace

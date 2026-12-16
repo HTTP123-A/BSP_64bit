@@ -11,12 +11,12 @@ void enter_CDB320(Cpu& c) {
     using namespace plain;
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
-    ecx = 0xE19798u;
-    { leaveTo(c, entry, 0x61F210u); return; }  // NativeStringPair_DestroyStorage_0061F210
+    ecx = game::exe::var::mission::lastMissionName;
+    { leaveTo(c, entry, game::exe::fn::other::BSP_NativeStringPair_DestroyStorage_0061F210); return; }  // NativeStringPair_DestroyStorage_0061F210
 }
 
 x32::Rep rows[] = {
-    {0xCDB320, "lanec_shared", "sub_CDB320", enter_CDB320},
+    {s32(game::exe::fn::shared::fn_CDB320), "lanec_shared", "sub_CDB320", enter_CDB320},
 };
 const bool installed = install(rows);
 }  // namespace

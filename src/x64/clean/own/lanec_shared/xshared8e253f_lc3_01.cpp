@@ -43,12 +43,12 @@ s32 function_A613E0(s32 value) {
     s32 value3{};
     s32 value4{};
     if (result3 == value_68) {
-        value4 = 0xce3a0c;
+        value4 = game::exe::var::strings::empty;
         value3 = 0;
     }
     else {
         if (exe::function_A67630(value, value_68 + 1) == 0) return 1;
-        value4 = 0xce4390;
+        value4 = game::exe::var::rdata::rdata_CE4390;
         value3 = 1;
     }
     exe::function_A67A10(value, value4, value3);
@@ -107,8 +107,8 @@ s32 function_A613E0(s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0x8E253F, "lanec_shared", "sub_8E253F", enter_8E253F},
-    {0xA613E0, "lanec_shared", "function_A613E0", GAME_MEMBER(function_A613E0)},
+    {s32(game::exe::fn::shared::fn_8E253F), "lanec_shared", "sub_8E253F", enter_8E253F},
+    {EXE_ROW(fn::shared::function_A613E0), "lanec_shared", "function_A613E0", GAME_MEMBER(function_A613E0)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -28,7 +28,7 @@ void enter_481430(Cpu& c) {
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto at48145C;
 at481457:
-    enter(c, entry - 8, 0xBF6713u, 0x48145Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_SceneEntityLayer_ResetChild + 0x2C);  // LIBCRT_unmatched_00bf6713
 at48145C:
     ecx = memory<u32>(esi + 4);
     wordC = ebx;
@@ -38,10 +38,10 @@ at48145C:
     eax = memory<u32>(edx + 0x114);
     word10 = 0;
     ecx = ebx;
-    enter(c, entry - 0x10, eax, 0x481475u);
+    enter(c, entry - 0x10, eax, game::exe::fn::other::BSP_SceneEntityLayer_ResetChild + 0x45);
     word10 = 2;
     ecx = ebx;
-    enter(c, entry - 0x10, 0x926D90u, 0x48147Eu);  // MissionEntity_Kill
+    enter(c, entry - 0x10, game::exe::fn::entity::remove, game::exe::fn::other::BSP_SceneEntityLayer_ResetChild + 0x4E);  // MissionEntity_Kill
 at48147E:
     ecx = memory<u32>(esi + 4);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -52,7 +52,7 @@ at48147E:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto at4814A6;
 at481492:
-    enter(c, entry - 8, 0xBF6713u, 0x481497u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_SceneEntityLayer_ResetChild + 0x67);  // LIBCRT_unmatched_00bf6713
     ecx = memory<u32>(esi + 4);
     memory<u32>(ecx + edi * 4) = 0;
     edi = word8;
@@ -67,7 +67,7 @@ at4814A6:
 }
 
 x32::Rep rows[] = {
-    {0x481430, "auto_scene", "SceneEntityLayer_ResetChild", enter_481430},
+    {s32(game::exe::fn::other::BSP_SceneEntityLayer_ResetChild), "auto_scene", "SceneEntityLayer_ResetChild", enter_481430},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -10,7 +10,7 @@ s32 LuaBinding_SetCloudVisibility(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SetCloudVisibility_failed));
     string.destroy();
     if (!(g_F88244 & 1)) {
-        global<u32>(0xF88244) |= 1;
+        global<u32>(game::exe::var::data::data_F88244) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88240 = 0;
@@ -77,7 +77,7 @@ s32 LuaBinding_SetCloudVisibility(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8AE480, "auto_script", "LuaBinding_SetCloudVisibility", GAME_MEMBER(LuaBinding_SetCloudVisibility)},
+    {EXE_ROW(fn::script::LuaBinding_SetCloudVisibility), "auto_script", "LuaBinding_SetCloudVisibility", GAME_MEMBER(LuaBinding_SetCloudVisibility)},
 };
 const bool installed = install(rows);
 }  // namespace

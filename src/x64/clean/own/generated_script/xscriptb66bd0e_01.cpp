@@ -17,13 +17,13 @@ void patch122F4BE_B66BD0(Cpu& c) {
     if (memory<u32>(ecx + 0x28) != 0x51A7B10Cu) goto at122F4F4;
     word4 = eax;
     eax = memory<u32>(ecx + 0x14);
-    eax -= 0x1231000u;
+    eax -= game::exe::var::ultra::ultra_1231000;
     if (eax >= 0x20000u) goto at122F4F3;
     if ((eax & 0x1FFFu) != 0) goto at122F4F3;
-    eax += 0x1231000u;
+    eax += game::exe::var::ultra::ultra_1231000;
     if (memory<u32>(eax) != ecx) goto at122F4F3;
     memory<u32>(eax) = 0;
-    ++memory<u32>(0x1230010u);
+    ++memory<u32>(game::exe::var::ultra::ultra_1230010);
 at122F4F3:
     eax = word4;
 at122F4F4:
@@ -61,7 +61,7 @@ at122F742:
 // B66C60
 void LuaStateOwner_ExecuteString(LuaStateOwner* self, Object_2* object) {
     s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = 0x108ff2c;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_108FF2C;
     const s32 result = exe::function_A6A190(self->state, value_4);
     if (result == 0) exe::function_A680E0(self->state, 0, -1, result);
 }
@@ -77,25 +77,25 @@ void enter_B66CA0(Cpu& c) {
     edx = memory<u32>(esp + 0xC);
     push(c, ebp);
     ebp = ecx;
-    ecx = memory<u32>(0x109CEECu);
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
     eax = memory<u32>(ecx);
     eax = memory<u32>(eax + 4);
     push(c, esi);
     push(c, 2);
     push(c, edx);
     memory<u32>(esp + 0x10) = ebp;
-    enter(c, esp, eax, 0xB66CBFu);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x1F);
     esi = eax;
     if (esi == 0) goto atB66DD4;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x18);
     ecx = esi;
-    enter(c, esp, eax, 0xB66CD2u);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x32);
     if (u8(eax) == 0) goto atB66DD4;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x30);
     ecx = esi;
-    enter(c, esp, eax, 0xB66CE3u);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x43);
     eax |= edx;
     if (eax == 0) goto atB66DD4;
     edx = memory<u32>(esi);
@@ -103,9 +103,9 @@ void enter_B66CA0(Cpu& c) {
     push(c, ebx);
     push(c, edi);
     ecx = esi;
-    enter(c, esp, eax, 0xB66CF6u);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x56);
     push(c, eax);
-    enter(c, esp, 0xBF55BEu, 0xB66CFCu);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x5C);  // operator_new
     edi = memory<u32>(esi);
     edx = memory<u32>(edi + 0x30);
     esp += 4;
@@ -113,19 +113,19 @@ void enter_B66CA0(Cpu& c) {
     push(c, ecx);
     ecx = esi;
     ebx = eax;
-    enter(c, esp, edx, 0xB66D0Fu);
+    enter(c, esp, edx, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x6F);
     push(c, eax);
     eax = memory<u32>(edi + 0x24);
     push(c, ebx);
     ecx = esi;
-    enter(c, esp, eax, 0xB66D18u);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x78);
     if (memory<u8>(esp + 0x20) == 0) goto atB66D82;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x30);
     ecx = esi;
     memory<u8>(esp + 0x20) = u8(1);
     edi = 0;
-    enter(c, esp, eax, 0xB66D2Fu);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x8F);
     { const u32 result = u32(edx); carry = false; zero = result == 0; }
     if (carry) goto atB66D82;
     if (!carry && !zero) goto atB66D40;
@@ -148,7 +148,7 @@ atB66D61:
     eax = memory<u32>(edx + 0x30);
     ecx = esi;
     edi += 1;
-    enter(c, esp, eax, 0xB66D6Du);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0xCD);
     ebp = eax;
     ecx = edx;
     eax = edi;
@@ -163,32 +163,32 @@ atB66D82:
     ecx = memory<u32>(esp + 0x1C);
     eax = memory<u32>(ecx + 4);
     if (eax != 0) goto atB66D92;
-    eax = 0x108FF2Cu;
+    eax = game::exe::var::data::data_108FF2C;
 atB66D92:
     edx = memory<u32>(esi);
     push(c, eax);
     eax = memory<u32>(edx + 0x30);
     ecx = esi;
-    enter(c, esp, eax, 0xB66D9Cu);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0xFC);
     ecx = memory<u32>(ebp + 4);
     push(c, eax);
     edx = ebx;
-    enter(c, esp, 0xA6A160u, 0xB66DA7u);
+    enter(c, esp, game::exe::fn::other::fn_A6A160, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x107);
     ecx = esi + 4;
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0xB66DB1u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x111);
     if (eax != 0) goto atB66DBD;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, eax, 0xB66DBDu);
+    enter(c, esp, eax, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x11D);
 atB66DBD:
     ecx = memory<u32>(ebp + 4);
     push(c, 0xFFFFFFFFu);
     edx = 0;
-    enter(c, esp, 0xA68090u, 0xB66DC9u);
+    enter(c, esp, game::exe::fn::other::fn_A68090, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x129);
     push(c, ebx);
-    enter(c, esp, 0xBF6989u, 0xB66DCFu);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk + 0x12F);  // _free_00bf6989
     esp += 4;
     edi = pop(c);
     ebx = pop(c);
@@ -200,9 +200,9 @@ atB66DD4:
 }
 
 x32::Rep rows[] = {
-    {0xB66BD0, "auto_script", "LuaStateOwner_Construct", enter_B66BD0},
-    {0xB66C60, "auto_script", "LuaStateOwner_ExecuteString", GAME_MEMBER(LuaStateOwner_ExecuteString)},
-    {0xB66CA0, "auto_script", "LuaStateOwner_LoadAndCallChunk", enter_B66CA0},
+    {s32(game::exe::fn::mission::constructScripts), "auto_script", "LuaStateOwner_Construct", enter_B66BD0},
+    {EXE_ROW(fn::script::BSP_LuaStateOwner_ExecuteString), "auto_script", "LuaStateOwner_ExecuteString", GAME_MEMBER(LuaStateOwner_ExecuteString)},
+    {s32(game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk), "auto_script", "LuaStateOwner_LoadAndCallChunk", enter_B66CA0},
 };
 const bool installed = install(rows);
 }  // namespace

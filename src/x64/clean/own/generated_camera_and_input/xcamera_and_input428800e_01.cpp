@@ -143,11 +143,11 @@ s32 CameraPool_CreateCamera(s32 arg1) {
 
 // B8AA30
 bool CameraItem_MatchesType(s32 arg1) {
-    auto* object = pointer<Object_2>(0x1090288);
+    auto* object = pointer<Object_2>(game::exe::var::data::data_1090288);
     for (;;) {
         if (object->field_0 == arg1) return true;
         object = advance(object, 4);
-        if (object == pointer<Object_2>(0x1090294)) return false;
+        if (object == pointer<Object_2>(game::exe::var::data::data_1090294)) return false;
     }
 }
 
@@ -212,16 +212,16 @@ void Platform_ResetMouseFocus_Provisional() {
 }
 
 x32::Rep rows[] = {
-    {0x428800, "auto_camera_and_input", "Explosion_NotifyBlastSites", GAME_MEMBER(Explosion_NotifyBlastSites)},
-    {0xB7DE00, "auto_camera_and_input", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0xB8A1C0, "auto_camera_and_input", "CameraBindingItem_GetTypeDescriptor", GAME_STDCALL(CameraBindingItem_GetTypeDescriptor)},
-    {0xB8A1F0, "auto_camera_and_input", "function_B8A1F0", GAME_STDCALL(function_B8A1F0)},
-    {0xB8A200, "auto_camera_and_input", "CameraPool_CreateCamera", GAME_STDCALL(CameraPool_CreateCamera)},
-    {0xB8AA30, "auto_camera_and_input", "CameraItem_MatchesType", GAME_STDCALL(CameraItem_MatchesType)},
-    {0xB8AA60, "auto_camera_and_input", "DestroyNativeCameraItem", GAME_MEMBER(DestroyNativeCameraItem)},
-    {0xB8B210, "auto_camera_and_input", "CameraParser_GetTypeName", GAME_STDCALL(CameraParser_GetTypeName)},
-    {0xB8B240, "auto_camera_and_input", "ParseNativeCameraItem", GAME_STDCALL(ParseNativeCameraItem)},
-    {0xBECA40, "auto_camera_and_input", "Platform_ResetMouseFocus_Provisional", GAME_STDCALL(Platform_ResetMouseFocus_Provisional)},
+    {EXE_ROW(fn::effects::BSP_Explosion_NotifyBlastSites), "auto_camera_and_input", "Explosion_NotifyBlastSites", GAME_MEMBER(Explosion_NotifyBlastSites)},
+    {EXE_ROW(fn::other::CG_scalar_deleting_dtor_00b7de00), "auto_camera_and_input", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::camera::BSP_CameraBindingItem_GetTypeDescriptor), "auto_camera_and_input", "CameraBindingItem_GetTypeDescriptor", GAME_STDCALL(CameraBindingItem_GetTypeDescriptor)},
+    {EXE_ROW(fn::camera_and_input::function_B8A1F0), "auto_camera_and_input", "function_B8A1F0", GAME_STDCALL(function_B8A1F0)},
+    {EXE_ROW(fn::camera_and_input::CameraPool_CreateCamera), "auto_camera_and_input", "CameraPool_CreateCamera", GAME_STDCALL(CameraPool_CreateCamera)},
+    {EXE_ROW(fn::camera_and_input::CameraItem_MatchesType), "auto_camera_and_input", "CameraItem_MatchesType", GAME_STDCALL(CameraItem_MatchesType)},
+    {EXE_ROW(fn::camera_and_input::DestroyNativeCameraItem), "auto_camera_and_input", "DestroyNativeCameraItem", GAME_MEMBER(DestroyNativeCameraItem)},
+    {EXE_ROW(fn::camera_and_input::CameraParser_GetTypeName), "auto_camera_and_input", "CameraParser_GetTypeName", GAME_STDCALL(CameraParser_GetTypeName)},
+    {EXE_ROW(fn::camera_and_input::ParseNativeCameraItem), "auto_camera_and_input", "ParseNativeCameraItem", GAME_STDCALL(ParseNativeCameraItem)},
+    {EXE_ROW(fn::camera_and_input::Platform_ResetMouseFocus_Provisional), "auto_camera_and_input", "Platform_ResetMouseFocus_Provisional", GAME_STDCALL(Platform_ResetMouseFocus_Provisional)},
 };
 extern "C" const x32::Fn k3a_00428800 = GAME_MEMBER(Explosion_NotifyBlastSites); extern "C" void k3_00428800(x32::Cpu& c) { k3a_00428800(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B7DE00 = GAME_MEMBER(CG_scalar_deleting_dtor); extern "C" void k3_00B7DE00(x32::Cpu& c) { k3a_00B7DE00(c); }   // K3 direct target

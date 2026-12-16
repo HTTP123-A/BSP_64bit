@@ -40,12 +40,12 @@ EntityPose* HudUnitPickScreen_FindCommandTarget(Ref<Object_1>* to) {
                 if (g_E188A8->field_19C4 != 0) {
                     if (callVirtual<bool>(unit3, 23, {6}) && callVirtual<bool>(unit3, 91, {kText_attackmove, entityPose_8})) {
                         unit3 = g_E188D8.get();
-                        object = pointer<Object_1>(0xE08F78);
+                        object = pointer<Object_1>(game::exe::var::attackMoveOrder);
                         break;
                     }
                     unit3 = g_E188D8.get();
                 }
-                object = pointer<Object_1>(0xE08EF8);
+                object = pointer<Object_1>(game::exe::var::orders);
             } while (false);
             s32* p = pointer<s32>(unit3->table + 364);
             const s32 result = callVirtual<s32>(object, 1);
@@ -121,12 +121,12 @@ void HudUnitPickScreen_CycleTarget(HudUnitPickScreen* self) {
                             if (g_E188A8->field_19C4 != 0) {
                                 if (callVirtual<bool>(unit3, 23, {6}) && callVirtual<bool>(unit3, 91, {kText_attackmove, object})) {
                                     unit3 = g_E188D8.get();
-                                    object2 = pointer<Object_12>(0xE08F78);
+                                    object2 = pointer<Object_12>(game::exe::var::attackMoveOrder);
                                     break;
                                 }
                                 unit3 = g_E188D8.get();
                             }
-                            object2 = pointer<Object_12>(0xE08EF8);
+                            object2 = pointer<Object_12>(game::exe::var::orders);
                         } while (false);
                         s32* p2 = pointer<s32>(unit3->table + 364);
                         const s32 result = callVirtual<s32>(object2, 1);
@@ -186,8 +186,8 @@ void HudUnitPickScreen_CycleTarget(HudUnitPickScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x523130, "auto_menu", "HudUnitPickScreen_FindCommandTarget", GAME_STDCALL(HudUnitPickScreen_FindCommandTarget)},
-    {0x526720, "auto_menu", "HudUnitPickScreen_CycleTarget", GAME_MEMBER(HudUnitPickScreen_CycleTarget)},
+    {EXE_ROW(fn::ai::BSP_HudUnitPickScreen_FindCommandTarget), "auto_menu", "HudUnitPickScreen_FindCommandTarget", GAME_STDCALL(HudUnitPickScreen_FindCommandTarget)},
+    {EXE_ROW(fn::unitPick::cycleTarget), "auto_menu", "HudUnitPickScreen_CycleTarget", GAME_MEMBER(HudUnitPickScreen_CycleTarget)},
 };
 const bool installed = install(rows);
 }  // namespace

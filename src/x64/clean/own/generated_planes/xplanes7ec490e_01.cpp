@@ -151,7 +151,7 @@ void PlaneFxComponent_LoadFromClass(PlaneFxComponent* self, Entity* entity, s32 
     local.field_C = 0;
     const s32 value4 = unitClass->field_140 + 1;
     exe::STL_CheckedFloatVector_Resize(&local, value4, 0);
-    const double uniformFloatRange = exe::Random_UniformFloatRange(1, 0, 0x3e4ccccd);
+    const double uniformFloatRange = exe::Random_UniformFloatRange(1, 0, s32(floatBits(0.2f)));
     effectHandle.field_4 = exe::Random_UniformFloatRange(1, 8.0f, 1.0f);
     effectHandle.field_0.address = 0;
     if (value4 > 0) {
@@ -404,18 +404,18 @@ PlaneSquadronTickableEntity* PlaneSquadronTickableEntity_Construct(PlaneSquadron
 }
 
 x32::Rep rows[] = {
-    {0x7EC490, "auto_planes", "PlaneFxComponent_Destruct", GAME_MEMBER(PlaneFxComponent_Destruct)},
-    {0x7EC5A0, "auto_planes", "PlaneFxComponent_LoadFromClass", GAME_MEMBER(PlaneFxComponent_LoadFromClass)},
-    {0x7EF9D0, "auto_planes", "PlaneSquadron_Destruct", GAME_MEMBER(PlaneSquadron_Destruct)},
-    {0x7EFA90, "auto_planes", "PlaneSquadron_GetField1E4", GAME_MEMBER(PlaneSquadron_GetField1E4)},
-    {0x7EFAD0, "auto_planes", "function_7EFAD0", GAME_MEMBER(function_7EFAD0)},
-    {0x7EFAE0, "auto_planes", "function_7EFAE0", GAME_MEMBER(function_7EFAE0)},
-    {0x7EFAF0, "auto_planes", "function_7EFAF0", GAME_MEMBER(function_7EFAF0)},
-    {0x7F0B30, "auto_planes", "PlaneSquadron_SendCreateMessage", GAME_MEMBER(PlaneSquadron_SendCreateMessage)},
-    {0x7F0F80, "auto_planes", "ObserverMember_Initialize", GAME_MEMBER(ObserverMember_Initialize)},
-    {0x7F1DE0, "auto_planes", "SquadronLaunchTask_Construct", GAME_MEMBER(SquadronLaunchTask_Construct)},
-    {0x7F1E70, "auto_planes", "SquadronLaunchTask_Cleanup", GAME_MEMBER(SquadronLaunchTask_Cleanup)},
-    {0x7F2C60, "auto_planes", "PlaneSquadronTickableEntity_Construct", GAME_MEMBER(PlaneSquadronTickableEntity_Construct)},
+    {EXE_ROW(fn::planes::BSP_PlaneFxComponent_Destruct), "auto_planes", "PlaneFxComponent_Destruct", GAME_MEMBER(PlaneFxComponent_Destruct)},
+    {EXE_ROW(fn::planes::BSP_PlaneFxComponent_LoadFromClass), "auto_planes", "PlaneFxComponent_LoadFromClass", GAME_MEMBER(PlaneFxComponent_LoadFromClass)},
+    {EXE_ROW(fn::planes::BSP_PlaneSquadron_Destruct), "auto_planes", "PlaneSquadron_Destruct", GAME_MEMBER(PlaneSquadron_Destruct)},
+    {EXE_ROW(fn::planes::PlaneSquadron_GetField1E4), "auto_planes", "PlaneSquadron_GetField1E4", GAME_MEMBER(PlaneSquadron_GetField1E4)},
+    {EXE_ROW(fn::planes::function_7EFAD0), "auto_planes", "function_7EFAD0", GAME_MEMBER(function_7EFAD0)},
+    {EXE_ROW(fn::planes::function_7EFAE0), "auto_planes", "function_7EFAE0", GAME_MEMBER(function_7EFAE0)},
+    {EXE_ROW(fn::planes::function_7EFAF0), "auto_planes", "function_7EFAF0", GAME_MEMBER(function_7EFAF0)},
+    {EXE_ROW(fn::planes::PlaneSquadron_SendCreateMessage), "auto_planes", "PlaneSquadron_SendCreateMessage", GAME_MEMBER(PlaneSquadron_SendCreateMessage)},
+    {EXE_ROW(fn::app::BSP_ObserverMember_Initialize), "auto_planes", "ObserverMember_Initialize", GAME_MEMBER(ObserverMember_Initialize)},
+    {EXE_ROW(fn::ai::BSP_SquadronLaunchTask_Construct), "auto_planes", "SquadronLaunchTask_Construct", GAME_MEMBER(SquadronLaunchTask_Construct)},
+    {EXE_ROW(fn::planes::SquadronLaunchTask_Cleanup), "auto_planes", "SquadronLaunchTask_Cleanup", GAME_MEMBER(SquadronLaunchTask_Cleanup)},
+    {EXE_ROW(fn::planes::makeSquadron), "auto_planes", "PlaneSquadronTickableEntity_Construct", GAME_MEMBER(PlaneSquadronTickableEntity_Construct)},
 };
 extern "C" const x32::Fn k3a_007EC490 = GAME_MEMBER(PlaneFxComponent_Destruct); extern "C" void k3_007EC490(x32::Cpu& c) { k3a_007EC490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007EF9D0 = GAME_MEMBER(PlaneSquadron_Destruct); extern "C" void k3_007EF9D0(x32::Cpu& c) { k3a_007EF9D0(c); }   // K3 direct target

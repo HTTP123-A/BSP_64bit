@@ -1,6 +1,7 @@
 // command_ticks.cpp - what each command does every two to four seconds.
 #include "commands.h"
 #include "judgement.h"
+#include "../exe/addresses.h"
 
 namespace game::ai {
 static void keepShape(Command* command) {
@@ -110,7 +111,7 @@ static void sendSquadronsHome(const Group* group) {
     for (Ref<Unit> unit : group->members) {
         if (!isKind(unit.get(), kSquadron)) continue;
         const auto* squadron = static_cast<const Squadron*>(unit.get());
-        if (squadron->isLeaving == 0 && squadron->isLanding == 0) giveOrder(unit.get(), kGoHomeOrder, Target{});
+        if (squadron->isLeaving == 0 && squadron->isLanding == 0) giveOrder(unit.get(), ::game::exe::var::returnToBaseOrder, Target{});
     }
 }
 static const Headquarters* nearestOwnHeadquarters(const Group* group) {

@@ -3,13 +3,14 @@
 #include "gen_src/modules/ai/planner/ports_ai.h"
 namespace {
 struct Mem : x32::PortMem { using PortMem::PortMem; using PortMem::call;
-    uint32_t call(uint32_t fn, uint32_t ecx, std::initializer_list<uint32_t> a = {}) { return fn == 0xBF7030 ? 0 : PortMem::call(fn, ecx, a); }   // _CIsqrt: the ports compute it
+    uint32_t call(uint32_t fn, uint32_t ecx, std::initializer_list<uint32_t> a = {}) { return fn == ::game::exe::fn::libcrt::sqrt ? 0 : PortMem::call(fn, ecx, a); }   // _CIsqrt: the ports compute it
 };
 struct Row { uint32_t va, pop, nstack, regs; int kind; uint32_t (*fn)(Mem&, uint32_t, const uint32_t*); const char* name; };
 using namespace aip;
 #define AIH(va, retn, nstack, regs, kind, f) {va, retn, nstack, regs, (int)kind, &f<Mem>, #f},
 const Row kRows[] = {
 #include "gen_src/modules/ai/planner/ai_hook_table.inc"
+#include "exe/addresses.h"
 };
 template <int I> void entry(x32::Cpu& c) {
     const Row& h = kRows[I]; const x32::u32 sp = c.esp, ax = c.eax, cx = c.ecx, dx = c.edx; uint32_t a[24], k = 0, r;

@@ -4,12 +4,12 @@
 #include "xnetwork75a880e_types.h"
 
 namespace game::xnetwork75a880e {
-constexpr u32 kTable_SessionMessage = 0xD02DD0;   // table of functions
-constexpr u32 kTable_SessionMessage_ = 0xD02DE4;   // table of functions
-constexpr u32 kTable_SessionMessage__ = 0xD02DF8;   // table of functions
-constexpr u32 kTable_SessionMessage___ = 0xD02E20;   // table of functions
-constexpr u32 kTable_SessionMessage____ = 0xD02E34;   // table of functions
-constexpr u32 kText__1v = 0xD02E0C;   // " 1v"
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_D02DD0;   // table of functions
+constexpr u32 kTable_SessionMessage_ = game::exe::var::rdata::rdata_D02DE4;   // table of functions
+constexpr u32 kTable_SessionMessage__ = game::exe::var::rdata::rdata_D02DF8;   // table of functions
+constexpr u32 kTable_SessionMessage___ = game::exe::var::planes::sharesMessage;   // table of functions
+constexpr u32 kTable_SessionMessage____ = game::exe::var::rdata::rdata_D02E34;   // table of functions
+constexpr u32 kText__1v = game::exe::var::rdata::rdata_D02E0C;   // " 1v"
 namespace exe {
 
 }

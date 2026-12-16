@@ -165,14 +165,14 @@ void replaceAll(World& w) {
     w.classTable[6] = fields;
     w.classTable[8] = mixed;
     static const std::pair<u32, x32::Fn> replaced[] = {
-        {calls::kRefreshWorld, noteRefresh}, {calls::kForgetWorld, note<&s_forget>}, {0x432650, noteSettings}, {calls::kRandomBetween, noteRandom}, {0x7BD120, noteDrop}, {0x904400, noteWorldLine}, {0x98ADD0, noteFirstLine},
+        {::game::exe::fn::entity::refreshWorld, noteRefresh}, {::game::exe::fn::entity::forgetWorld, note<&s_forget>}, {0x432650, noteSettings}, {::game::exe::fn::random::between, noteRandom}, {0x7BD120, noteDrop}, {0x904400, noteWorldLine}, {0x98ADD0, noteFirstLine},
         {0x98B130, noteNearestLine}, {0x42E630, noteNumber<0x30>}, {0x4704B0, noteEnd}, {0x901C20, noteIntercept}, {0x4B4D80, noteDirection}, {0x864680, noteSees}, {0x862C00, notePoints}, {0x8527A0, note<&s_deck>}, {0x8527E0, note<&s_tubes>},
-        {0x7788D0, noteLeader}, {0x861D70, note<&s_torpedoes>}, {0x861CD0, note<&s_artillery>}, {0x861D20, note<&s_antiAir>}, {0x861DC0, note<&s_charges>}, {calls::kStopWatching, note<&s_stopWatching>}, {calls::kWatch, noteWatch},
-        {calls::kSetReload, note<&s_setReload>}, {0x4426C0, note<&s_placeDevice>}, {0x72B6D0, note<&s_resizeModes>}, {0x75B430, noteBase}, {0x77C7B0, noteBroadcast}, {calls::kRouteMessage, noteRoute}, {0x879590, note<&s_loadModel>},
-        {0x43EBD0, note<&s_needModel>}, {0x6EAFE0, noteShotClass}, {0x7B91C0, note<&s_hasOrdnance>}, {0x98AC20, noteTree}, {0x926E80, noteQueueHit}, {0x915F20, noteScore}, {0x84BAD0, noteExplode}, {calls::kCreateEffect, noteEffect},
+        {0x7788D0, noteLeader}, {0x861D70, note<&s_torpedoes>}, {0x861CD0, note<&s_artillery>}, {0x861D20, note<&s_antiAir>}, {0x861DC0, note<&s_charges>}, {::game::exe::fn::entity::watchEnds, note<&s_stopWatching>}, {::game::exe::fn::entity::watch, noteWatch},
+        {::game::exe::fn::gun::setReload, note<&s_setReload>}, {0x4426C0, note<&s_placeDevice>}, {0x72B6D0, note<&s_resizeModes>}, {0x75B430, noteBase}, {0x77C7B0, noteBroadcast}, {::game::exe::fn::message::sendToHost, noteRoute}, {0x879590, note<&s_loadModel>},
+        {0x43EBD0, note<&s_needModel>}, {0x6EAFE0, noteShotClass}, {0x7B91C0, note<&s_hasOrdnance>}, {0x98AC20, noteTree}, {0x926E80, noteQueueHit}, {0x915F20, noteScore}, {0x84BAD0, noteExplode}, {::game::exe::fn::effect::startAtPlace, noteEffect},
         {0x803510, noteParties}, {0x779AA0, note<&s_isKamikaze>}, {0x856050, noteMade<1, 0x310>}, {0x70CAE0, noteMade<0, 0x170>}, {0x6FE950, noteMade<1, 0x310>}, {0x6FF800, noteMade<1, 0x310>}, {0x923870, noteScene},
-        {0x77FAD0, note<&s_readState>}, {0x6E0B40, note<&s_visible>}, {0x6E1300, note<&s_stepBomb>}, {0x6E2E10, note<&s_activate>}, {calls::kMakeBag, noteBag}, {calls::kAddInt, noteAddInt}, {calls::kAddFloat, noteAddFloat},
-        {0x8F37E0, noteAddVector}, {calls::kEndBag, noteEnd}, {calls::kCreateSquadron, noteSquadron}, {calls::kKeepBag, noteKeep}, {0x6FE910, note<&s_setSquadron>}, {0x9238A0, noteSaved}, {0x442220, noteAppendLua}, {0xBD8E20, noteKey},
+        {0x77FAD0, note<&s_readState>}, {0x6E0B40, note<&s_visible>}, {0x6E1300, note<&s_stepBomb>}, {0x6E2E10, note<&s_activate>}, {::game::exe::fn::bag::make, noteBag}, {::game::exe::fn::bag::addInt, noteAddInt}, {::game::exe::fn::bag::addFloat, noteAddFloat},
+        {0x8F37E0, noteAddVector}, {::game::exe::fn::bag::end, noteEnd}, {::game::exe::fn::squadron::create, noteSquadron}, {::game::exe::fn::bag::keep, noteKeep}, {0x6FE910, note<&s_setSquadron>}, {0x9238A0, noteSaved}, {0x442220, noteAppendLua}, {0xBD8E20, noteKey},
         {0xBD6830, noteField}, {0xBD7A20, noteEnd}, {0x441A20, noteEnd}, {0x72F060, note<&s_loadGun>}, {0x729700, note<&s_nodeFlags>}, {0xB67980, noteGlobals}, {0xB67800, noteName}, {0xB67720, noteIndex}, {0xB662B0, noteText},
         {0xB673A0, noteSetBool}, {0xB67700, noteEnd}, {0x6E9B70, noteCache}, {0x6E86F0, noteResize}, {0x7188A0, noteLoadEffect}, {0x6E8320, noteMadeClass<1>}, {0x6EA200, noteMadeClass<8>}, {0x6EA260, noteMadeClass<9>},
         {0x6EA4F0, noteMadeClass<10>}, {0x6EA3A0, noteMadeClass<11>}, {0x6EA6B0, noteMadeClass<12>}, {0x6EA7F0, noteMadeClass<13>}, {0x6EA870, noteMadeClass<14>}, {0x6EA720, noteMadeClass<15>}, {0x6EA470, noteMadeClass<16>},
@@ -263,10 +263,10 @@ void makeWorld(Random& r) {
     at<float>(w.fuse, 4) = 1.5f; at<float>(w.fuse, 8) = 2.5f; at<u32>(w.fuse, 0x20) = r.chance(60) ? addressOf(w.target) : 0;
     at<u32>(w.cache, 4) = addressOf(w.cacheItems); at<s32>(w.cache, 8) = r.below(5);
     for (int i = 0; i < at<s32>(w.cache, 8); ++i) if (r.chance(40)) { w.cacheItems[i] = addressOf(w.classes[i]); w.classes[i][1] = 3; }
-    global<u32>(calls::kGame) = addressOf(w.game);
+    global<u32>(::game::exe::var::theGame) = addressOf(w.game);
     w.game[0x1FE4 / 4] = static_cast<u32>(r.below(3)); w.game[0x19CC / 4] = 0x771; w.game[0x19EC / 4] = 0x772; w.game[0x21A0 / 4] = 0x773;
-    global<float>(calls::kSeconds) = 10;
-    global<Vec3>(calls::kNowhere) = {-1, -2, -3};
+    global<float>(::game::exe::var::gameTime) = 10;
+    global<Vec3>(::game::exe::var::nowhere) = {-1, -2, -3};
     w.a = anyAxes(r).place; w.b = anyAxes(r).forward;
 }
 }  // namespace

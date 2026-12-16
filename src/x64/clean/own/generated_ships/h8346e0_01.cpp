@@ -64,7 +64,7 @@ bool ShipUnit_BindScrewAndRudderNodes(ShipUnit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8346E0, "auto_ships", "ShipUnit_BindScrewAndRudderNodes", GAME_MEMBER(ShipUnit_BindScrewAndRudderNodes)},
+    {EXE_ROW(fn::ships::BSP_ShipUnit_BindScrewAndRudderNodes), "auto_ships", "ShipUnit_BindScrewAndRudderNodes", GAME_MEMBER(ShipUnit_BindScrewAndRudderNodes)},
 };
 extern "C" const x32::Fn k3a_008346E0 = GAME_MEMBER(ShipUnit_BindScrewAndRudderNodes); extern "C" void k3_008346E0(x32::Cpu& c) { k3a_008346E0(c); }   // K3 direct target
 const bool installed = install(rows);

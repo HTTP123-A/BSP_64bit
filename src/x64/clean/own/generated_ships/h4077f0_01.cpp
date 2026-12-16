@@ -35,7 +35,7 @@ void* Mit_PoolAllocator_36_128_Allocate() {
 }
 
 x32::Rep rows[] = {
-    {0x4077F0, "auto_ships", "Mit_PoolAllocator_36_128_Allocate", GAME_STDCALL(Mit_PoolAllocator_36_128_Allocate)},
+    {EXE_ROW(fn::other::Mit_PoolAllocator_36_128_Allocate_004077F0), "auto_ships", "Mit_PoolAllocator_36_128_Allocate", GAME_STDCALL(Mit_PoolAllocator_36_128_Allocate)},
 };
 extern "C" const x32::Fn k3a_004077F0 = GAME_STDCALL(Mit_PoolAllocator_36_128_Allocate); extern "C" void k3_004077F0(x32::Cpu& c) { k3a_004077F0(c); }   // K3 direct target
 const bool installed = install(rows);

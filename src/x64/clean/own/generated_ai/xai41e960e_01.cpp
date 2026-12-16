@@ -112,7 +112,7 @@ void function_41F8E0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -145,7 +145,7 @@ void function_420410() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -177,7 +177,7 @@ s32 function_4211D0(Object_10* self, u32, s32 arg2, u32 arg3, Object_11* object)
         const s32 value5 = (self->field_8 - value_42) / 12;
         value4 = value5;
     }
-    if (u32(0x15555555 - value4) < arg3) exe::function_420410();
+    if (u32(s32(maxItems(12)) - value4) < arg3) exe::function_420410();
     s32 value6{};
     if (value_42 == 0) {
         value6 = 0;
@@ -206,7 +206,7 @@ s32 function_4211D0(Object_10* self, u32, s32 arg2, u32 arg3, Object_11* object)
         return exe::STL_Pod12Range_Fill(arg2, self->field_8 - value11, &local);
     }
     const s32 value13 = value >> 1;
-    u32 value14 = u32(0x15555555 - value13) >= value ? u32(s32(value) + value13) : 0u;
+    u32 value14 = u32(s32(maxItems(12)) - value13) >= value ? u32(s32(value) + value13) : 0u;
     s32 value15{};
     if (value_42 == 0) {
         value15 = 0;
@@ -309,18 +309,18 @@ void function_421AE0(Object_10* self, u32 arg1, Object_10* object, s32 arg3, s32
 }
 
 x32::Rep rows[] = {
-    {0x41E960, "auto_ai", "AvoidZoneManager_ClearBodyAndHullCaches", GAME_MEMBER(AvoidZoneManager_ClearBodyAndHullCaches)},
-    {0x41F0D0, "auto_ai", "AvoidZoneRegistry_Destruct", GAME_MEMBER(AvoidZoneRegistry_Destruct)},
-    {0x41F3F0, "auto_ai", "function_41F3F0", GAME_MEMBER(function_41F3F0)},
-    {0x41F600, "auto_ai", "AvoidZoneManager_ClearGroups", GAME_MEMBER(AvoidZoneManager_ClearGroups)},
-    {0x41F640, "auto_ai", "function_41F640", GAME_MEMBER(function_41F640)},
-    {0x41F7B0, "auto_ai", "function_41F7B0", GAME_REGISTERS(function_41F7B0)},
-    {0x41F8E0, "auto_ai", "function_41F8E0", GAME_STDCALL(function_41F8E0)},
-    {0x41F980, "auto_ai", "AvoidZoneManager_Destruct", GAME_MEMBER(AvoidZoneManager_Destruct)},
-    {0x420410, "auto_ai", "function_420410", GAME_STDCALL(function_420410)},
-    {0x4211D0, "auto_ai", "function_4211D0", GAME_MEMBER(function_4211D0)},
-    {0x421500, "auto_ai", "AvoidZoneManager_Construct", GAME_MEMBER(AvoidZoneManager_Construct)},
-    {0x421AE0, "auto_ai", "function_421AE0", GAME_MEMBER(function_421AE0)},
+    {EXE_ROW(fn::ships::BSP_AvoidZoneManager_ClearBodyAndHullCaches_0041), "auto_ai", "AvoidZoneManager_ClearBodyAndHullCaches", GAME_MEMBER(AvoidZoneManager_ClearBodyAndHullCaches)},
+    {EXE_ROW(fn::ai::AvoidZoneRegistry_Destruct), "auto_ai", "AvoidZoneRegistry_Destruct", GAME_MEMBER(AvoidZoneRegistry_Destruct)},
+    {EXE_ROW(fn::AI::fn_41F3F0), "auto_ai", "function_41F3F0", GAME_MEMBER(function_41F3F0)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_ClearGroups), "auto_ai", "AvoidZoneManager_ClearGroups", GAME_MEMBER(AvoidZoneManager_ClearGroups)},
+    {EXE_ROW(fn::ai::function_41F640), "auto_ai", "function_41F640", GAME_MEMBER(function_41F640)},
+    {EXE_ROW(fn::AI::fn_41F7B0), "auto_ai", "function_41F7B0", GAME_REGISTERS(function_41F7B0)},
+    {EXE_ROW(fn::ai::function_41F8E0), "auto_ai", "function_41F8E0", GAME_STDCALL(function_41F8E0)},
+    {EXE_ROW(fn::ai::AvoidZoneManager_Destruct), "auto_ai", "AvoidZoneManager_Destruct", GAME_MEMBER(AvoidZoneManager_Destruct)},
+    {EXE_ROW(fn::AI::fn_420410), "auto_ai", "function_420410", GAME_STDCALL(function_420410)},
+    {EXE_ROW(fn::AI::fn_4211D0), "auto_ai", "function_4211D0", GAME_MEMBER(function_4211D0)},
+    {EXE_ROW(fn::ai::AvoidZoneManager_Construct), "auto_ai", "AvoidZoneManager_Construct", GAME_MEMBER(AvoidZoneManager_Construct)},
+    {EXE_ROW(fn::AI::fn_421AE0), "auto_ai", "function_421AE0", GAME_MEMBER(function_421AE0)},
 };
 extern "C" const x32::Fn k3a_0041E960 = GAME_MEMBER(AvoidZoneManager_ClearBodyAndHullCaches); extern "C" void k3_0041E960(x32::Cpu& c) { k3a_0041E960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041F3F0 = GAME_MEMBER(function_41F3F0); extern "C" void k3_0041F3F0(x32::Cpu& c) { k3a_0041F3F0(c); }   // K3 direct target

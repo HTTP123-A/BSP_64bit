@@ -26,7 +26,7 @@ void function_5BA1F0(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         const s32 value4 = (self->field_8 - value_4) / 52;
         value3 = value4;
     }
-    if (u32(0x4ec4ec4 - value3) < arg3) exe::function_5B9CD0();
+    if (u32(s32(maxItems(52)) - value3) < arg3) exe::function_5B9CD0();
     s32 value5{};
     if (value_4 == 0) {
         value5 = 0;
@@ -56,7 +56,7 @@ void function_5BA1F0(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         return;
     }
     const s32 value12 = value >> 1;
-    auto* bad_alloc_std = u32(0x4ec4ec4 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(52)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
     s32 value13{};
     if (value_4 == 0) {
         value13 = 0;
@@ -89,7 +89,7 @@ void function_5BA1F0(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
 }
 
 x32::Rep rows[] = {
-    {0x5BA1F0, "auto_menu", "function_5BA1F0", GAME_MEMBER(function_5BA1F0)},
+    {EXE_ROW(fn::menu::fn_5BA1F0), "auto_menu", "function_5BA1F0", GAME_MEMBER(function_5BA1F0)},
 };
 extern "C" const x32::Fn k3a_005BA1F0 = GAME_MEMBER(function_5BA1F0); extern "C" void k3_005BA1F0(x32::Cpu& c) { k3a_005BA1F0(c); }   // K3 direct target
 const bool installed = install(rows);

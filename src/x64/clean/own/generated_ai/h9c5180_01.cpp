@@ -102,7 +102,7 @@ void BotStateDiveBombAimGlide_Tick(BotTaskDiveBomb* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x9C5180, "auto_ai", "BotStateDiveBombAimGlide_Tick", GAME_MEMBER(BotStateDiveBombAimGlide_Tick)},
+    {EXE_ROW(fn::ai::BotStateDiveBombAimGlide_Tick), "auto_ai", "BotStateDiveBombAimGlide_Tick", GAME_MEMBER(BotStateDiveBombAimGlide_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

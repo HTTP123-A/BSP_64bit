@@ -7,25 +7,25 @@
 namespace game::xmenua9ba90e {
 
 namespace exe {
-inline s32 GuiListbox_ApplyWidgetState(Word a1, Word a2) { return call<s32>(0xA9B340, 0, {a1, a2}); }
-inline Object_11* GuiWidget_ListAllocateNode(Word a1, Word a2, Word a3) { return call<Object_11*>(0xA9B790, 0, {a1, a2, a3}); }
-inline s32 GuiWidget_ListRemoveMatchingValues(Word self, Word a1) { return call<s32>(0xA9BD50, self, {a1}); }
-inline s32 GuiListbox_SelectRow(Word self, Word a1) { return call<s32>(0xA9C740, self, {a1}); }
-inline s32 GuiListbox_ScrollBy(Word self, Word a1) { return call<s32>(0xA9CC50, self, {a1}); }
-inline s32 GuiListbox_SetField124(Word self, Word a1, Word a2) { return call<s32>(0xA9CEB0, self, {a1, a2}); }
-inline s32 STL_xlen_throw(Word self, Word a1) { return call<s32>(0xA9D480, self, {a1}); }
-inline s32 STL_List_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(0xA9D560, self, {a1, a2, a3, a4, a5, a6, a7}); }
-inline Object_14* function_A9D6C0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_14*>(k3_00A9D6C0, 0xA9D6C0, self, {a1, a2, a3, a4}); }
-inline s32 GuiListbox_InsertRow(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A9D750, 0xA9D750, self, {a1, a2, a3}); }
-inline GuiWidget* GuiManager_SelectHighlightWidget(Word self, Word a1) { return call<GuiWidget*>(0xAA0F50, self, {a1}); }
-inline Object_9* GuiWidget_GetSize(Word self) { return call<Object_9*>(0xAA6740, self); }
-inline Object_13* GuiWidget_GetLocalPosition(Word self) { return call<Object_13*>(0xAA67F0, self); }
-inline s32 GuiWidget_SetLocalY(Word self, Word a1) { return call<s32>(0xAA78F0, self, {a1}); }
-inline s32 GuiWidget_SetLocalXYAndBounds(Word self, Word a1, Word a2) { return call<s32>(0xAA7D00, self, {a1, a2}); }
-inline s32 GuiWidget_AttachChild(Word self, Word a1, Word a2) { return call<s32>(0xAAA5A0, self, {a1, a2}); }
-inline s32 GuiWidget_FitRelativeToSource(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xAC0820, self, edx_, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 STL_inst(Word self) { return call<s32>(0x425E50, self); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
+inline s32 GuiListbox_ApplyWidgetState(Word a1, Word a2) { return call<s32>(game::exe::fn::hud::BSP_GuiListbox_ApplyWidgetState, 0, {a1, a2}); }
+inline Object_11* GuiWidget_ListAllocateNode(Word a1, Word a2, Word a3) { return callVia<Object_11*>(k3_00A9B790, game::exe::fn::planes::BSP_GuiWidget_ListAllocateNode, 0, {a1, a2, a3}); }
+inline s32 GuiWidget_ListRemoveMatchingValues(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_ListRemoveMatchingValues, self, {a1}); }
+inline s32 GuiListbox_SelectRow(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiListbox_SelectRow, self, {a1}); }
+inline s32 GuiListbox_ScrollBy(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiListbox_ScrollBy, self, {a1}); }
+inline s32 GuiListbox_SetField124(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::hud::BSP_GuiListbox_SetField124, self, {a1, a2}); }
+inline s32 STL_xlen_throw(Word self, Word a1) { return callVia<s32>(k3_00A9D480, game::exe::fn::other::STL_xlen_throw_00a9d480, self, {a1}); }
+inline s32 STL_List_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00A9D560, game::exe::fn::other::STL_List_InsertRange_00a9d560, self, {a1, a2, a3, a4, a5, a6, a7}); }
+inline Object_14* function_A9D6C0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_14*>(k3_00A9D6C0, game::exe::fn::menu::fn_A9D6C0, self, {a1, a2, a3, a4}); }
+inline s32 GuiListbox_InsertRow(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A9D750, game::exe::fn::guiListbox::insertRow, self, {a1, a2, a3}); }
+inline GuiWidget* GuiManager_SelectHighlightWidget(Word self, Word a1) { return call<GuiWidget*>(game::exe::fn::guiManager::selectHighlightWidget, self, {a1}); }
+inline Object_9* GuiWidget_GetSize(Word self) { return call<Object_9*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline Object_13* GuiWidget_GetLocalPosition(Word self) { return call<Object_13*>(game::exe::fn::hud::BSP_GuiWidget_GetLocalPosition, self); }
+inline s32 GuiWidget_SetLocalY(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_SetLocalY, self, {a1}); }
+inline s32 GuiWidget_SetLocalXYAndBounds(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_SetLocalXYAndBounds, self, {a1, a2}); }
+inline s32 GuiWidget_AttachChild(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::attach, self, {a1, a2}); }
+inline s32 GuiWidget_FitRelativeToSource(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::menu::fitHighlight, self, edx_, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 STL_inst(Word self) { return callVia<s32>(k3_00425E50, game::exe::fn::other::STL_inst_00425e50, self); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 }
 }

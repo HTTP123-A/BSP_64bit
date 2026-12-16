@@ -47,14 +47,14 @@ s32 Ai_AttackClassWeightSlot(SquadronAutoTarget* self, Object_6* object, s32 arg
         if (result->field_1D4 != 0) return 0;
     }
     const s32 chooseAttackCommand = exe::Unit_ChooseAttackCommand(self->field_4->unit_8, object, arg2, 1);
-    if (chooseAttackCommand == 0xe08f28) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 36, object);
-    if (chooseAttackCommand == 0xe08f20) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 20, object);
-    if (chooseAttackCommand == 0xe08f18) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 52, object);
-    if (chooseAttackCommand == 0xe08f38) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 4, object);
-    if (chooseAttackCommand == 0xe08f50) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 100, object);
-    if (chooseAttackCommand == 0xe08f30) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 100, object);
-    if (chooseAttackCommand == 0xe08f48) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 116, object);
-    if (chooseAttackCommand != 0xe08f58 && chooseAttackCommand != 0xe08f40) return 0;
+    if (chooseAttackCommand == game::exe::var::ai::cmdBombDive) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 36, object);
+    if (chooseAttackCommand == game::exe::var::ai::cmdBomb) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 20, object);
+    if (chooseAttackCommand == game::exe::var::ai::withValue) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 52, object);
+    if (chooseAttackCommand == game::exe::var::ai::captureAttack) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 4, object);
+    if (chooseAttackCommand == game::exe::var::ai::withValue2) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 100, object);
+    if (chooseAttackCommand == game::exe::var::ai::cmdBombKamikaze) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 100, object);
+    if (chooseAttackCommand == game::exe::var::ai::withValue3) return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 116, object);
+    if (chooseAttackCommand != game::exe::var::ai::land && chooseAttackCommand != game::exe::var::script::setTurnsValue) return 0;
     if (!callVirtual<bool>(self->field_4->unit_8->planes.get(), 23, {19}) && !exe::Unit_IsClass17WithFlag824(self->field_4->unit_8->planes)) {
         return exe::function_9F7B00(exe::GameSingleton_00f8a71c_GetOrCreate(0) + 84, object);
     }
@@ -136,17 +136,17 @@ Vec3* BotApproachTargetRef_GetTargetVelocity(BotApproachTargetRef* self, Vec3* s
 }
 
 x32::Rep rows[] = {
-    {0x9F6170, "auto_ai", "function_9F6170", GAME_MEMBER(function_9F6170)},
-    {0x9F65B0, "auto_ai", "AutoTarget_PushPriorityEntry", GAME_MEMBER(AutoTarget_PushPriorityEntry)},
-    {0x9F6B10, "auto_ai", "AutoTargetFilter_DefaultScore", GAME_STDCALL(AutoTargetFilter_DefaultScore)},
-    {0x9F6B80, "auto_ai", "function_9F6B80", GAME_MEMBER(function_9F6B80)},
-    {0x9F9770, "auto_ai", "Ai_AttackClassWeightSlot", GAME_MEMBER(Ai_AttackClassWeightSlot)},
-    {0x9F9980, "auto_ai", "BotApproach_BindToTask", GAME_MEMBER(BotApproach_BindToTask)},
-    {0x9F9A70, "auto_ai", "BotPathLegLock_ResetSingleton", GAME_MEMBER(BotPathLegLock_ResetSingleton)},
-    {0x9F9CE0, "auto_ai", "BotApproach_ConstructSpeedReference", GAME_MEMBER(BotApproach_ConstructSpeedReference)},
-    {0x9F9D80, "auto_ai", "function_9F9D80", GAME_STDCALL(function_9F9D80)},
-    {0x9FA260, "auto_ai", "BotApproachTargetRef_PickBodyFrameAimOffset", GAME_MEMBER(BotApproachTargetRef_PickBodyFrameAimOffset)},
-    {0x9FA2E0, "auto_ai", "BotApproachTargetRef_GetTargetVelocity", GAME_MEMBER(BotApproachTargetRef_GetTargetVelocity)},
+    {EXE_ROW(fn::ai::function_9F6170), "auto_ai", "function_9F6170", GAME_MEMBER(function_9F6170)},
+    {EXE_ROW(fn::ai::AutoTarget_PushPriorityEntry), "auto_ai", "AutoTarget_PushPriorityEntry", GAME_MEMBER(AutoTarget_PushPriorityEntry)},
+    {EXE_ROW(fn::ai::AutoTargetFilter_DefaultScore), "auto_ai", "AutoTargetFilter_DefaultScore", GAME_STDCALL(AutoTargetFilter_DefaultScore)},
+    {EXE_ROW(fn::ai::function_9F6B80), "auto_ai", "function_9F6B80", GAME_MEMBER(function_9F6B80)},
+    {EXE_ROW(fn::ai::Ai_AttackClassWeightSlot), "auto_ai", "Ai_AttackClassWeightSlot", GAME_MEMBER(Ai_AttackClassWeightSlot)},
+    {EXE_ROW(fn::ai::BSP_BotApproach_BindToTask), "auto_ai", "BotApproach_BindToTask", GAME_MEMBER(BotApproach_BindToTask)},
+    {EXE_ROW(fn::ai::BotPathLegLock_ResetSingleton), "auto_ai", "BotPathLegLock_ResetSingleton", GAME_MEMBER(BotPathLegLock_ResetSingleton)},
+    {EXE_ROW(fn::other::BSP_BotApproach_ConstructSpeedReference), "auto_ai", "BotApproach_ConstructSpeedReference", GAME_MEMBER(BotApproach_ConstructSpeedReference)},
+    {EXE_ROW(fn::ai::function_9F9D80), "auto_ai", "function_9F9D80", GAME_STDCALL(function_9F9D80)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_PickBodyFrameAimOffset), "auto_ai", "BotApproachTargetRef_PickBodyFrameAimOffset", GAME_MEMBER(BotApproachTargetRef_PickBodyFrameAimOffset)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_GetTargetVelocity), "auto_ai", "BotApproachTargetRef_GetTargetVelocity", GAME_MEMBER(BotApproachTargetRef_GetTargetVelocity)},
 };
 extern "C" const x32::Fn k3a_009F9CE0 = GAME_MEMBER(BotApproach_ConstructSpeedReference); extern "C" void k3_009F9CE0(x32::Cpu& c) { k3a_009F9CE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FA260 = GAME_MEMBER(BotApproachTargetRef_PickBodyFrameAimOffset); extern "C" void k3_009FA260(x32::Cpu& c) { k3a_009FA260(c); }   // K3 direct target

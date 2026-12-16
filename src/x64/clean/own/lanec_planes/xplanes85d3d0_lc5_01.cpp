@@ -20,7 +20,7 @@ void enter_85D3D0(Cpu& c) {
     word1C = esi;
     word20 = edi;
     edi = ecx;
-    enter(c, entry - 0x20, 0x419440u, 0x85D3DCu);  // Vector3f_Length
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowX + 0xC);  // Vector3f_Length
     part<float>(word18, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(word18, 0));
@@ -96,7 +96,7 @@ at85D401:
     fpu.push(memory<float>(esi + 8));
     fpu[0] = fpu.sub(fpu[0], part<float>(word4, 0));
     memory<float>(esi + 8) = float(fpu.pop());
-    enter(c, entry - 0x20, 0x419440u, 0x85D4B5u);  // Vector3f_Length
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowX + 0xE5);  // Vector3f_Length
     part<float>(word10, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(word10, 0));
@@ -132,7 +132,7 @@ at85D4DA:
     memory<float>(esi + 4) = float(fpu.pop());
     fpu.push(part<float>(word4, 0));
     memory<float>(esi + 8) = float(fpu.pop());
-    enter(c, entry - 0x24, 0x4F9B30u, 0x85D51Au);  // Vector3f_Cross
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_Vector3f_Cross, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowX + 0x14A);  // Vector3f_Cross
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 4); x1 = {}; x1.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 8); x2 = {}; x2.u[0] = bits; }
@@ -141,7 +141,7 @@ at85D4DA:
     memory<u32>(esi) = x0.u[0];
     memory<u32>(esi + 4) = x1.u[0];
     memory<u32>(esi + 8) = x2.u[0];
-    enter(c, entry - 0x20, 0x419440u, 0x85D540u);  // Vector3f_Length
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowX + 0x170);  // Vector3f_Length
     part<float>(word10, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(word10, 0));
@@ -180,7 +180,7 @@ at85D565:
 }
 
 x32::Rep rows[] = {
-    {0x85D3D0, "lanec_planes", "Matrix_OrthonormalizeFromRowX", enter_85D3D0},
+    {s32(game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowX), "lanec_planes", "Matrix_OrthonormalizeFromRowX", enter_85D3D0},
 };
 const bool installed = install(rows);
 }  // namespace

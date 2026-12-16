@@ -6,19 +6,19 @@ namespace game::xrendercd7c40_lc3 {
 namespace {
 // CD7C40
 s32 PhysicalVertexBufferPool_StaticInitialize() {
-    exe::PhysicalBufferPool_Construct(0x108FDE0u);
+    exe::PhysicalBufferPool_Construct(game::exe::var::render::vertexBuffers);
     return exe::function_BF6FF5(kFunction_PhysicalVertexBufferPool_StaticShutdown);
 }
 
 // CD7C60
 s32 LogicalVertexBufferPool_StaticInitialize() {
-    exe::LogicalVertexBufferPool_Construct(0x108FE18u);
+    exe::LogicalVertexBufferPool_Construct(game::exe::var::render::vertexStreams);
     return exe::function_BF6FF5(kFunction_LogicalVertexBufferPool_StaticShutdown);
 }
 
 x32::Rep rows[] = {
-    {0xCD7C40, "lanec_render", "PhysicalVertexBufferPool_StaticInitialize", GAME_STDCALL(PhysicalVertexBufferPool_StaticInitialize)},
-    {0xCD7C60, "lanec_render", "LogicalVertexBufferPool_StaticInitialize", GAME_STDCALL(LogicalVertexBufferPool_StaticInitialize)},
+    {EXE_ROW(fn::render::PhysicalVertexBufferPool_StaticInitialize), "lanec_render", "PhysicalVertexBufferPool_StaticInitialize", GAME_STDCALL(PhysicalVertexBufferPool_StaticInitialize)},
+    {EXE_ROW(fn::render::LogicalVertexBufferPool_StaticInitialize), "lanec_render", "LogicalVertexBufferPool_StaticInitialize", GAME_STDCALL(LogicalVertexBufferPool_StaticInitialize)},
 };
 const bool installed = install(rows);
 }  // namespace

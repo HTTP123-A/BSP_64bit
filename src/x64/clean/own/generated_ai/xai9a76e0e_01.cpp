@@ -64,7 +64,7 @@ void BotStateDogfightAim_Tick_Provisional(BotTaskDogfight* self, float x1) {
         else {
             auto* botTaskDogfight_08 = pilotBot->botTaskDogfight_0.get();
             const s32 value_20 = bitsOf(self->field_20);
-            const float interpolateClamped = exe::Math_InterpolateClamped(value_20, 0x3e99999a, botTaskDogfight_08->field_14->field_230, 1.0f, botTaskDogfight_08->field_D4);
+            const float interpolateClamped = exe::Math_InterpolateClamped(value_20, s32(floatBits(0.3f)), botTaskDogfight_08->field_14->field_230, 1.0f, botTaskDogfight_08->field_D4);
             value_18 = bitsOf(botTaskDogfight_08->field_18);
             exe::PilotPlan_SetDirectThrottle(value_18, interpolateClamped);
         }
@@ -213,14 +213,14 @@ void BotStateDogfightAvoidRoll_Enter(BotTaskDogfight* self) {
         self->field_1C = exe::Random_UniformFloatRange(1, -0x40B33333, -1.0f);
         return;
     }
-    self->field_1C = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 1.0f);
+    self->field_1C = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), 1.0f);
 }
 
 // 9A7F70
 float BotStateDogfightAvoidRoll_Weight(BotTaskDogfight* self) {
     auto* botTaskDogfight_0 = as<EntityPose>(self->field_4.botTaskDogfight_0->field_4.botTaskDogfight_0.get());
     const float interpolateClamped = exe::Math_InterpolateClamped(-0x40CD473D, 0, 0x3e32b8c3, 1.0f, botTaskDogfight_0->field_C64);
-    return exe::Math_InterpolateClamped(1e+02f, 0x3e4ccccd, 3e+02f, 1.0f, botTaskDogfight_0->field_9B4) * interpolateClamped;
+    return exe::Math_InterpolateClamped(1e+02f, s32(floatBits(0.2f)), 3e+02f, 1.0f, botTaskDogfight_0->field_9B4) * interpolateClamped;
 }
 
 // 9A8020
@@ -251,7 +251,7 @@ float BotStateDogfightAvoidTurn_Weight(BotTaskDogfight* self) {
     if (!(x_C68 > 0.0f)) x_C68 = -0.0f - x_C68;
     float x = 1.5707964f - x_C68;
     if (!(x > 0.0f)) x = -0.0f - x;
-    return exe::Math_InterpolateClamped(0x3f32b8c3, 1.0f, 0x3f9c61ab, 0x3ecccccd, x) * interpolateClamped;
+    return exe::Math_InterpolateClamped(0x3f32b8c3, 1.0f, 0x3f9c61ab, s32(floatBits(0.4f)), x) * interpolateClamped;
 }
 
 // 9A84E0
@@ -272,7 +272,7 @@ BotStateDogfightManeuver* BotStateDogfightManeuver_Construct(BotStateDogfightMan
 void BotStateDogfightManeuver_ArmFromAim(BotStateDogfightManeuver* self) {
     self->field_18 = 0;
     const float x_230 = self->botTaskDogfight_4->field_14->field_230;
-    self->field_34 = exe::Random_UniformFloatRange(1, 0x3e99999a, 0x3f8ccccd) * x_230;
+    self->field_34 = exe::Random_UniformFloatRange(1, s32(floatBits(0.3f)), s32(floatBits(1.1f))) * x_230;
 }
 
 // 9A85B0
@@ -340,7 +340,7 @@ void BotStateDogfightManeuver_Enter(BotStateDogfightManeuver* self) {
             result = exe::Math_AddWrappedAngle(x, exe::Random_UniformFloatRange(1, -0.5f, 0.5f));
         }
     }
-    float x2 = 1.5707964f - exe::Math_AddWrappedAngle(result, exe::Random_UniformFloatRange(1, -0x40B33333, 0x3f4ccccd));
+    float x2 = 1.5707964f - exe::Math_AddWrappedAngle(result, exe::Random_UniformFloatRange(1, -0x40B33333, s32(floatBits(0.8f))));
     if (0.0f > x2) x2 += 6.2831855f;
     self->field_20 = float(std::cos(double(x2)));
     self->field_24 = float(std::sin(double(x2)));
@@ -352,7 +352,7 @@ void BotStateDogfightManeuver_Enter(BotStateDogfightManeuver* self) {
     const float interpolateClamped = exe::Math_InterpolateClamped(1e+02f, 0, 5e+02f, value_1EC, singleton->field_210 - floatOf(botTaskDogfight_03->field_100));
     self->field_30 = exe::Random_UniformFloatRange(1, exe::Math_InterpolateClamped(2e+02f, 0, 6e+02f, -0.0f - botTaskDogfight_44->field_8->field_1F0, at<s32>(botTaskDogfight_44->field_4.botTaskDogfight_0, 2484)), interpolateClamped);
     auto* child_14 = self->botTaskDogfight_4->field_14.get();
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 0x3fa66666);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), s32(floatBits(1.3f)));
     self->field_38 = uniformFloatRange * child_14->field_21C;
 }
 
@@ -365,18 +365,18 @@ void thunk_BSP_LandMoveToState_Destroy(LandMoveToState* self) {
 void enter_9A7A50(Cpu& c) { enterPrivate(c, 1, [&] { return BotStateDogfightAvoid_CommonTick(incoming<BotTaskDogfight*>(c.ecx), incoming<BotTaskDogfight*>(c.eax), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9A76E0, "auto_ai", "BotStateDogfightAim_Tick_Provisional", GAME_MEMBER(BotStateDogfightAim_Tick_Provisional)},
-    {0x9A79F0, "auto_ai", "BotStateDogfightAvoid_Enter", GAME_MEMBER(BotStateDogfightAvoid_Enter)},
-    {0x9A7A50, "auto_ai", "BotStateDogfightAvoid_CommonTick", enter_9A7A50},
-    {0x9A7DE0, "auto_ai", "BotStateDogfightAvoidRoll_Enter", GAME_MEMBER(BotStateDogfightAvoidRoll_Enter)},
-    {0x9A7F70, "auto_ai", "BotStateDogfightAvoidRoll_Weight", GAME_MEMBER(BotStateDogfightAvoidRoll_Weight)},
-    {0x9A8020, "auto_ai", "BotStateDogfightAvoidTurn_Enter", GAME_MEMBER(BotStateDogfightAvoidTurn_Enter)},
-    {0x9A83B0, "auto_ai", "BotStateDogfightAvoidTurn_Weight", GAME_MEMBER(BotStateDogfightAvoidTurn_Weight)},
-    {0x9A84E0, "auto_ai", "BotStateDogfightManeuver_Construct", GAME_MEMBER(BotStateDogfightManeuver_Construct)},
-    {0x9A8560, "auto_ai", "BotStateDogfightManeuver_ArmFromAim", GAME_MEMBER(BotStateDogfightManeuver_ArmFromAim)},
-    {0x9A85B0, "auto_ai", "BotStateDogfightManeuver_IsThreatened", GAME_MEMBER(BotStateDogfightManeuver_IsThreatened)},
-    {0x9A87F0, "auto_ai", "BotStateDogfightManeuver_Enter", GAME_MEMBER(BotStateDogfightManeuver_Enter)},
-    {0x9A93D0, "auto_ai", "thunk_BSP_LandMoveToState_Destroy", GAME_MEMBER(thunk_BSP_LandMoveToState_Destroy)},
+    {EXE_ROW(fn::ai::BotStateDogfightAim_Tick_Provisional), "auto_ai", "BotStateDogfightAim_Tick_Provisional", GAME_MEMBER(BotStateDogfightAim_Tick_Provisional)},
+    {EXE_ROW(fn::ai::BotStateDogfightAvoid_Enter), "auto_ai", "BotStateDogfightAvoid_Enter", GAME_MEMBER(BotStateDogfightAvoid_Enter)},
+    {s32(game::exe::fn::ai::BSP_BotStateDogfightAvoid_CommonTick), "auto_ai", "BotStateDogfightAvoid_CommonTick", enter_9A7A50},
+    {EXE_ROW(fn::ai::BotStateDogfightAvoidRoll_Enter), "auto_ai", "BotStateDogfightAvoidRoll_Enter", GAME_MEMBER(BotStateDogfightAvoidRoll_Enter)},
+    {EXE_ROW(fn::ai::BotStateDogfightAvoidRoll_Weight), "auto_ai", "BotStateDogfightAvoidRoll_Weight", GAME_MEMBER(BotStateDogfightAvoidRoll_Weight)},
+    {EXE_ROW(fn::ai::BotStateDogfightAvoidTurn_Enter), "auto_ai", "BotStateDogfightAvoidTurn_Enter", GAME_MEMBER(BotStateDogfightAvoidTurn_Enter)},
+    {EXE_ROW(fn::ai::BotStateDogfightAvoidTurn_Weight), "auto_ai", "BotStateDogfightAvoidTurn_Weight", GAME_MEMBER(BotStateDogfightAvoidTurn_Weight)},
+    {EXE_ROW(fn::other::BSP_BotStateDogfightManeuver_Construct), "auto_ai", "BotStateDogfightManeuver_Construct", GAME_MEMBER(BotStateDogfightManeuver_Construct)},
+    {EXE_ROW(fn::other::BSP_BotStateDogfightManeuver_ArmFromAim), "auto_ai", "BotStateDogfightManeuver_ArmFromAim", GAME_MEMBER(BotStateDogfightManeuver_ArmFromAim)},
+    {EXE_ROW(fn::other::BSP_BotStateDogfightManeuver_IsThreatened), "auto_ai", "BotStateDogfightManeuver_IsThreatened", GAME_MEMBER(BotStateDogfightManeuver_IsThreatened)},
+    {EXE_ROW(fn::ai::BotStateDogfightManeuver_Enter), "auto_ai", "BotStateDogfightManeuver_Enter", GAME_MEMBER(BotStateDogfightManeuver_Enter)},
+    {EXE_ROW(fn::ai::thunk_BSP_LandMoveToState_Destroy), "auto_ai", "thunk_BSP_LandMoveToState_Destroy", GAME_MEMBER(thunk_BSP_LandMoveToState_Destroy)},
 };
 extern "C" const x32::Fn k3a_009A84E0 = GAME_MEMBER(BotStateDogfightManeuver_Construct); extern "C" void k3_009A84E0(x32::Cpu& c) { k3a_009A84E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A8560 = GAME_MEMBER(BotStateDogfightManeuver_ArmFromAim); extern "C" void k3_009A8560(x32::Cpu& c) { k3a_009A8560(c); }   // K3 direct target

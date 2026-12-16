@@ -1,6 +1,7 @@
 // xaia1b9f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xaia1b9f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xaia1b9f0 {
 namespace {
@@ -575,32 +576,38 @@ s32 function_A1F5D0() {
 }
 
 x32::Rep rows[] = {
-    {0xA1B9F0, "lanec_ai", "function_A1B9F0", GAME_REGISTERS(function_A1B9F0)},
-    {0xA1BAA0, "lanec_ai", "function_A1BAA0", GAME_REGISTERS(function_A1BAA0)},
-    {0xA1BAD0, "lanec_ai", "function_A1BAD0", GAME_REGISTERS(function_A1BAD0)},
-    {0xA1C550, "lanec_ai", "function_A1C550", GAME_REGISTERS(function_A1C550)},
-    {0xA1C580, "lanec_ai", "function_A1C580", GAME_REGISTERS(function_A1C580)},
-    {0xA1C6C0, "lanec_ai", "function_A1C6C0", GAME_REGISTERS(function_A1C6C0)},
-    {0xA1C740, "lanec_ai", "function_A1C740", GAME_REGISTERS(function_A1C740)},
-    {0xA1C790, "lanec_ai", "function_A1C790", GAME_REGISTERS(function_A1C790)},
-    {0xA1D140, "lanec_ai", "AiPlanner_EscortNeedsReplan", GAME_MEMBER(AiPlanner_EscortNeedsReplan)},
-    {0xA1D170, "lanec_ai", "AiPlanner_SiegeNeedsReplan", GAME_MEMBER(AiPlanner_SiegeNeedsReplan)},
-    {0xA1D1D0, "lanec_ai", "function_A1D1D0", GAME_MEMBER(function_A1D1D0)},
-    {0xA1DBC0, "lanec_ai", "function_A1DBC0", GAME_CDECL(function_A1DBC0)},
-    {0xA1DC10, "lanec_ai", "function_A1DC10", GAME_CDECL(function_A1DC10)},
-    {0xA1DCE0, "lanec_ai", "function_A1DCE0", GAME_REGISTERS(function_A1DCE0)},
-    {0xA1EE00, "lanec_ai", "function_A1EE00", GAME_REGISTERS(function_A1EE00)},
-    {0xA1EEE0, "lanec_ai", "function_A1EEE0", GAME_STDCALL(function_A1EEE0)},
-    {0xA1F090, "lanec_ai", "function_A1F090", GAME_STDCALL(function_A1F090)},
-    {0xA1F0A0, "lanec_ai", "AiPlanner_Defend_IsType", GAME_STDCALL(AiPlanner_Defend_IsType)},
-    {0xA1F1C0, "lanec_ai", "function_A1F1C0", GAME_STDCALL(function_A1F1C0)},
-    {0xA1F1D0, "lanec_ai", "AiPlanner_Attack_IsType", GAME_STDCALL(AiPlanner_Attack_IsType)},
-    {0xA1F2F0, "lanec_ai", "function_A1F2F0", GAME_STDCALL(function_A1F2F0)},
-    {0xA1F300, "lanec_ai", "AiPlanner_Sell_IsType", GAME_STDCALL(AiPlanner_Sell_IsType)},
-    {0xA1F480, "lanec_ai", "function_A1F480", GAME_STDCALL(function_A1F480)},
-    {0xA1F490, "lanec_ai", "AiPlanner_Capture_IsType", GAME_STDCALL(AiPlanner_Capture_IsType)},
-    {0xA1F5D0, "lanec_ai", "function_A1F5D0", GAME_STDCALL(function_A1F5D0)},
+    {EXE_ROW(fn::AI::fn_A1B9F0), "lanec_ai", "function_A1B9F0", GAME_REGISTERS(function_A1B9F0)},
+    {EXE_ROW(fn::ai::function_A1BAA0), "lanec_ai", "function_A1BAA0", GAME_REGISTERS(function_A1BAA0)},
+    {EXE_ROW(fn::ai::function_A1BAD0), "lanec_ai", "function_A1BAD0", GAME_REGISTERS(function_A1BAD0)},
+    {EXE_ROW(fn::ai::function_A1C550), "lanec_ai", "function_A1C550", GAME_REGISTERS(function_A1C550)},
+    {EXE_ROW(fn::ai::function_A1C580), "lanec_ai", "function_A1C580", GAME_REGISTERS(function_A1C580)},
+    {EXE_ROW(fn::AI::fn_A1C6C0), "lanec_ai", "function_A1C6C0", GAME_REGISTERS(function_A1C6C0)},
+    {EXE_ROW(fn::AI::fn_A1C740), "lanec_ai", "function_A1C740", GAME_REGISTERS(function_A1C740)},
+    {EXE_ROW(fn::AI::fn_A1C790), "lanec_ai", "function_A1C790", GAME_REGISTERS(function_A1C790)},
+    {EXE_ROW(fn::ai::AiPlanner_EscortNeedsReplan), "lanec_ai", "AiPlanner_EscortNeedsReplan", GAME_MEMBER(AiPlanner_EscortNeedsReplan)},
+    {EXE_ROW(fn::ai::AiPlanner_SiegeNeedsReplan), "lanec_ai", "AiPlanner_SiegeNeedsReplan", GAME_MEMBER(AiPlanner_SiegeNeedsReplan)},
+    {EXE_ROW(fn::ai::function_A1D1D0), "lanec_ai", "function_A1D1D0", GAME_MEMBER(function_A1D1D0)},
+    {EXE_ROW(fn::ai::function_A1DBC0), "lanec_ai", "function_A1DBC0", GAME_CDECL(function_A1DBC0)},
+    {EXE_ROW(fn::ai::function_A1DC10), "lanec_ai", "function_A1DC10", GAME_CDECL(function_A1DC10)},
+    {EXE_ROW(fn::AI::fn_A1DCE0), "lanec_ai", "function_A1DCE0", GAME_REGISTERS(function_A1DCE0)},
+    {EXE_ROW(fn::AI::fn_A1EE00), "lanec_ai", "function_A1EE00", GAME_REGISTERS(function_A1EE00)},
+    {EXE_ROW(fn::ai::function_A1EEE0), "lanec_ai", "function_A1EEE0", GAME_STDCALL(function_A1EEE0)},
+    {EXE_ROW(fn::ai::function_A1F090), "lanec_ai", "function_A1F090", GAME_STDCALL(function_A1F090)},
+    {EXE_ROW(fn::ai::AiPlanner_Defend_IsType), "lanec_ai", "AiPlanner_Defend_IsType", GAME_STDCALL(AiPlanner_Defend_IsType)},
+    {EXE_ROW(fn::ai::function_A1F1C0), "lanec_ai", "function_A1F1C0", GAME_STDCALL(function_A1F1C0)},
+    {EXE_ROW(fn::ai::AiPlanner_Attack_IsType), "lanec_ai", "AiPlanner_Attack_IsType", GAME_STDCALL(AiPlanner_Attack_IsType)},
+    {EXE_ROW(fn::ai::function_A1F2F0), "lanec_ai", "function_A1F2F0", GAME_STDCALL(function_A1F2F0)},
+    {EXE_ROW(fn::ai::AiPlanner_Sell_IsType), "lanec_ai", "AiPlanner_Sell_IsType", GAME_STDCALL(AiPlanner_Sell_IsType)},
+    {EXE_ROW(fn::ai::function_A1F480), "lanec_ai", "function_A1F480", GAME_STDCALL(function_A1F480)},
+    {EXE_ROW(fn::ai::AiPlanner_Capture_IsType), "lanec_ai", "AiPlanner_Capture_IsType", GAME_STDCALL(AiPlanner_Capture_IsType)},
+    {EXE_ROW(fn::ai::function_A1F5D0), "lanec_ai", "function_A1F5D0", GAME_STDCALL(function_A1F5D0)},
 };
+extern "C" const x32::Fn k3a_00A1B9F0 = GAME_REGISTERS(function_A1B9F0); extern "C" void k3_00A1B9F0(x32::Cpu& c) { k3a_00A1B9F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A1C6C0 = GAME_REGISTERS(function_A1C6C0); extern "C" void k3_00A1C6C0(x32::Cpu& c) { k3a_00A1C6C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A1C740 = GAME_REGISTERS(function_A1C740); extern "C" void k3_00A1C740(x32::Cpu& c) { k3a_00A1C740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A1C790 = GAME_REGISTERS(function_A1C790); extern "C" void k3_00A1C790(x32::Cpu& c) { k3a_00A1C790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A1DCE0 = GAME_REGISTERS(function_A1DCE0); extern "C" void k3_00A1DCE0(x32::Cpu& c) { k3a_00A1DCE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A1EE00 = GAME_REGISTERS(function_A1EE00); extern "C" void k3_00A1EE00(x32::Cpu& c) { k3a_00A1EE00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

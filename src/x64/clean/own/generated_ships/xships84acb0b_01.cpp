@@ -18,7 +18,7 @@ void enter_84ACB0(Cpu& c) {
     u32 &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC941C8u;
+    word8 = game::exe::fn::eh::BSP_Shipyard_AddStock;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word30 = ebx;
@@ -28,25 +28,25 @@ void enter_84ACB0(Cpu& c) {
     word3C = edi;
     edi = memory<u32>(esi + 4);
     if (edi <= memory<u32>(esi + 8)) goto at84ACDF;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x84ACDFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::shipyard::addStock + 0x2F);  // LIBCRT_unmatched_00bf6713
 at84ACDF:
     ebp = arg1;
 at84ACE3:
     ebx = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= ebx) goto at84ACF0;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x84ACF0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::shipyard::addStock + 0x40);  // LIBCRT_unmatched_00bf6713
 at84ACF0:
     if (esi == esi) goto at84ACF9;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x84ACF9u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::shipyard::addStock + 0x49);  // LIBCRT_unmatched_00bf6713
 at84ACF9:
     if (edi == ebx) goto at84AD3A;
     if (edi < memory<u32>(esi + 8)) goto at84AD07;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x84AD07u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::shipyard::addStock + 0x57);  // LIBCRT_unmatched_00bf6713
 at84AD07:
     eax = memory<u32>(edi + 4);
     if (memory<u32>(eax + 0x70) == ebp) goto at84AD1E;
     if (edi < memory<u32>(esi + 8)) goto at84AD19;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x84AD19u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::shipyard::addStock + 0x69);  // LIBCRT_unmatched_00bf6713
 at84AD19:
     edi += 0x20u;
     goto at84ACE3;
@@ -67,27 +67,27 @@ at84AD3A:
     word44 = eax;
     setLow(edx, 1);
     ecx = ebp;
-    enter(c, entry - 0x44, 0x964790u, 0x84AD4Du);  // VehicleClass_GetOrCreate
+    enter(c, entry - 0x44, game::exe::fn::unitClass::byNumber, game::exe::fn::shipyard::addStock + 0x9D);  // VehicleClass_GetOrCreate
     word48 = eax;
     ecx = entry - 0x2C;
-    enter(c, entry - 0x48, 0x8485F0u, 0x84AD57u);  // ShipyardStockRecord_Construct
+    enter(c, entry - 0x48, game::exe::fn::ships::BSP_ShipyardStockRecord_Construct, game::exe::fn::shipyard::addStock + 0xA7);  // ShipyardStockRecord_Construct
     word40 = eax;
     ecx = esi;
     word4 = 0;
-    enter(c, entry - 0x40, 0x8499A0u, 0x84AD67u);
+    enter(c, entry - 0x40, game::exe::fn::other::fn_8499A0, game::exe::fn::shipyard::addStock + 0xB7);
     ecx = word1C;
     { const u32 result = u32(ecx); zero = result == 0; }
-    word2C = 0xCF69A8u;
+    word2C = game::exe::var::rdata::rdata_CF69A8;
     if (zero) goto at84AD97;
     edx = arg2;
     word40 = edx;
     edx = word18;
     eax = entry - 0x20;
     word44 = eax;
-    enter(c, entry - 0x44, 0x4CE520u, 0x84AD8Au);  // STL_StringRange_Destroy_1C
+    enter(c, entry - 0x44, game::exe::fn::other::STL_StringRange_Destroy_1C, game::exe::fn::shipyard::addStock + 0xDA);  // STL_StringRange_Destroy_1C
     ecx = word1C;
     word40 = ecx;
-    enter(c, entry - 0x40, 0xBF65ACu, 0x84AD94u);  // _free
+    enter(c, entry - 0x40, game::exe::fn::ship::deleteSlot, game::exe::fn::shipyard::addStock + 0xE4);  // _free
 at84AD97:
     ecx = wordC;
     edi = word3C;
@@ -99,7 +99,7 @@ at84AD97:
 }
 
 x32::Rep rows[] = {
-    {0x84ACB0, "auto_ships", "Shipyard_AddStock", enter_84ACB0},
+    {s32(game::exe::fn::shipyard::addStock), "auto_ships", "Shipyard_AddStock", enter_84ACB0},
 };
 const bool installed = install(rows);
 }  // namespace

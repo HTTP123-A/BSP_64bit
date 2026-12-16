@@ -14,7 +14,7 @@ void enter_B3AEA0(Cpu& c) {
     bool carry = false, zero = false, less = false;
     eax = memory<u32>(x32::g_fs);
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCBEBF6u);
+    push(c, game::exe::fn::eh::BSP_Shader_ReflectConstantBindings);
     push(c, eax);
     eax = 0x3038u;
     memory<u32>(x32::g_fs) = esp;
@@ -26,14 +26,14 @@ void enter_B3AEA0(Cpu& c) {
     eax = esp + 0x14;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0xC2DFF2u, 0xB3AED4u);
+    enter(c, esp, game::exe::fn::other::fn_C2DFF2, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x34);
     eax = memory<u32>(esp + 0x14);
     edx = memory<u32>(eax);
     edx = memory<u32>(edx + 0x14);
     ecx = esp + 0x38;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, edx, 0xB3AEE5u);
+    enter(c, esp, edx, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x45);
     ebp = memory<u32>(esp + 0x3058);
     ebx |= 0xFFFFFFFFu;
     edi = 0;
@@ -53,7 +53,7 @@ atB3AF10:
     push(c, edi);
     push(c, eax);
     eax = memory<u32>(edx + 0x20);
-    enter(c, esp, eax, 0xB3AF1Eu);
+    enter(c, esp, eax, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x7E);
     ecx = memory<u32>(esp + 0x18);
     esi = esp + 0x38;
     push(c, esi);
@@ -64,7 +64,7 @@ atB3AF10:
     push(c, eax);
     eax = memory<u32>(edx + 0x18);
     push(c, ecx);
-    enter(c, esp, eax, 0xB3AF3Du);
+    enter(c, esp, eax, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x9D);
     if (memory<u32>(esp + 0x5C) != 3) goto atB3B0C8;
     eax = memory<u32>(esp + 0x48);
     esi = eax;
@@ -80,7 +80,7 @@ atB3AF60:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0x34;
-    enter(c, esp, 0x41DD40u, 0xB3AF77u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0xD7);  // NativeString_Resize
     eax = memory<u32>(esp + 0x30);
     if (eax == edi) goto atB3AF91;
     ecx = memory<u32>(esp + 0x2C);
@@ -88,14 +88,14 @@ atB3AF60:
     push(c, ecx);
     push(c, esi);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xB3AF8Eu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0xEE);  // _memcpy
     esp += 0xCu;
 atB3AF91:
-    ecx = memory<u32>(0x108FE94u);
+    ecx = memory<u32>(game::exe::var::data::data_108FE94);
     edx = esp + 0x2C;
     push(c, edx);
     memory<u32>(esp + 0x3054) = edi;
-    enter(c, esp, 0xB5B960u, 0xB3AFA8u);  // ShaderConstants_FindByName
+    enter(c, esp, game::exe::fn::render::BSP_ShaderConstants_FindByName, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x108);  // ShaderConstants_FindByName
     ecx = memory<u32>(esp + 0x30);
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
     esi = eax;
@@ -106,19 +106,19 @@ atB3AF91:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB3AFC9u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x129);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB3AFD0u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x130);  // SizedStoragePool_ReturnBlock
 atB3AFD0:
     if (esi == edi) goto atB3B027;
     ecx = esi;
-    enter(c, esp, 0xB5B830u, 0xB3AFDBu);  // NativeShaderConstantRecord_GetSourceSemantic_Provisional
+    enter(c, esp, game::exe::fn::render::BSP_NativeShaderConstantRecord_GetSourceSemantic, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x13B);  // NativeShaderConstantRecord_GetSourceSemantic_Provisional
     if (memory<u8>(eax + ebp + 8) != 0xFFu) goto atB3B0C8;
     setLow(eax, memory<u8>(esp + 0x50));
     setLow(ebx, memory<u8>(esp + 0x54));
     ecx = esi;
     memory<u8>(esp + 0x10) = u8(u8(eax));
-    enter(c, esp, 0xB5B830u, 0xB3AFF9u);  // NativeShaderConstantRecord_GetSourceSemantic_Provisional
+    enter(c, esp, game::exe::fn::render::BSP_NativeShaderConstantRecord_GetSourceSemantic, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x159);  // NativeShaderConstantRecord_GetSourceSemantic_Provisional
     setLow(ecx, memory<u8>(esp + 0x10));
     memory<u8>(eax + ebp + 0x3E) = u8(u8(ebx));
     memory<u8>(eax + ebp + 8) = u8(u8(ecx));
@@ -144,7 +144,7 @@ atB3B038:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0x28;
-    enter(c, esp, 0x41DD40u, 0xB3B04Fu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x1AF);  // NativeString_Resize
     eax = memory<u32>(esp + 0x24);
     if (eax == edi) goto atB3B069;
     ecx = memory<u32>(esp + 0x20);
@@ -152,7 +152,7 @@ atB3B038:
     push(c, ecx);
     push(c, esi);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xB3B066u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x1C6);  // _memcpy
     esp += 0xCu;
 atB3B069:
     edx = memory<u32>(esp + 0x68);
@@ -169,7 +169,7 @@ atB3B069:
     push(c, ecx);
     ecx = ebp;
     memory<u32>(esp + 0x3068) = 1;
-    enter(c, esp, 0xB3A750u, 0xB3B099u);  // ShaderMetadata_AppendMaterialConstant
+    enter(c, esp, game::exe::fn::render::BSP_ShaderMetadata_AppendMaterialConstant, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x1F9);  // ShaderMetadata_AppendMaterialConstant
     eax = memory<u32>(esp + 0x24);
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x3050) = ebx;
@@ -179,9 +179,9 @@ atB3B069:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xB3B0BCu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x21C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB3B0C3u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x223);  // SizedStoragePool_ReturnBlock
     goto atB3B008;
 atB3B0C8:
     ecx = memory<u32>(esp + 0x50);
@@ -213,7 +213,7 @@ atB3B10B:
     edx = memory<u32>(eax);
     push(c, eax);
     eax = memory<u32>(edx + 8);
-    enter(c, esp, eax, 0xB3B121u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_Shader_ReflectConstantBindings + 0x281);
     ecx = memory<u32>(esp + 0x3044);
     edi = pop(c);
     ebp = pop(c);
@@ -232,7 +232,7 @@ void enter_B4E020(Cpu& c) {
     x32::Xmm &x0 = c.x[0];
     bool zero = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCBFAB8u);
+    push(c, game::exe::fn::other::EHHandler_00cbfab8);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -241,7 +241,7 @@ void enter_B4E020(Cpu& c) {
     push(c, ebp);
     push(c, esi);
     esi = ecx;
-    memory<u32>(esi) = 0xCEB130u;
+    memory<u32>(esi) = game::exe::vtable::EffectsCounted;
     push(c, edi);
     memory<u32>(esp + 0x10) = esi;
     memory<u32>(esi + 4) = 1;
@@ -253,18 +253,18 @@ void enter_B4E020(Cpu& c) {
     push(c, edi);
     memory<u8>(esi + 0x14) = u8(u8(eax));
     eax = memory<u32>(esp + 0x3C);
-    memory<u32>(esi) = 0xD61EB8u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D61EB8;
     memory<u32>(esi + 8) = ebx;
     memory<u32>(esi + 0xC) = ebx;
     memory<u32>(esi + 0x10) = ebx;
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x88);
     push(c, 1);
     push(c, ebp);
     push(c, eax);
     memory<u32>(esp + 0x40) = ebx;
-    enter(c, esp, edx, 0xB4E08Eu);
+    enter(c, esp, edx, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8 + 0x6E);
     { const u8 left = memory<u8>(esi + 0x14), right = u8(ebx), result = u8(left - right); zero = result == 0; }
     ecx = eax;
     memory<u32>(esi + 8) = ecx;
@@ -273,7 +273,7 @@ void enter_B4E020(Cpu& c) {
     push(c, ebx);
     push(c, ebx);
     if (zero) goto atB4E0F5;
-    enter(c, esp, edx, 0xB4E0A1u);
+    enter(c, esp, edx, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8 + 0x81);
     memory<u32>(esi + 0x10) = eax;
     eax = memory<u32>(esp + 0x48);
     if (eax == ebx) goto atB4E0DC;
@@ -282,29 +282,29 @@ void enter_B4E020(Cpu& c) {
     memory<u32>(esi + 0xC) = eax;
     eax += 4;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE221Cu), 0xB4E0C0u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8 + 0xA0);
     if (edi == ebx) goto atB4E0FA;
     eax = edi + 4;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2220u), 0xB4E0CEu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8 + 0xAE);
     if (eax != 0) goto atB4E0FA;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, esp, eax, 0xB4E0DAu);
+    enter(c, esp, eax, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8 + 0xBA);
     goto atB4E0FA;
 atB4E0DC:
     ecx = memory<u32>(esp + 0x40);
     edx = memory<u32>(esp + 0x34);
     push(c, ecx);
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     push(c, edi);
     push(c, ebp);
     push(c, edx);
-    enter(c, esp, 0xB2A7C0u, 0xB4E0F3u);  // D3D9Renderer_CreateRegisteredRenderTarget
+    enter(c, esp, game::exe::fn::render::BSP_D3D9Renderer_CreateRegisteredRenderTarget, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8 + 0xD3);  // D3D9Renderer_CreateRegisteredRenderTarget
     goto atB4E0F7;
 atB4E0F5:
-    enter(c, esp, edx, 0xB4E0F7u);
+    enter(c, esp, edx, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8 + 0xD7);
 atB4E0F7:
     memory<u32>(esi + 0xC) = eax;
 atB4E0FA:
@@ -318,7 +318,7 @@ atB4E0FA:
     eax = memory<u32>(eax + 0x54);
     edx = esp + 0x14;
     push(c, edx);
-    enter(c, esp, eax, 0xB4E124u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8 + 0x104);
     ecx = memory<u32>(esp + 0x24);
     edi = pop(c);
     eax = esi;
@@ -331,8 +331,8 @@ atB4E0FA:
 }
 
 x32::Rep rows[] = {
-    {0xB3AEA0, "auto_render", "Shader_ReflectConstantBindings", enter_B3AEA0},
-    {0xB4E020, "auto_render", "RenderTextureSurfaceOwner_Construct_D61EB8", enter_B4E020},
+    {s32(game::exe::fn::render::BSP_Shader_ReflectConstantBindings), "auto_render", "Shader_ReflectConstantBindings", enter_B3AEA0},
+    {s32(game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8), "auto_render", "RenderTextureSurfaceOwner_Construct_D61EB8", enter_B4E020},
 };
 const bool installed = install(rows);
 }  // namespace

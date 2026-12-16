@@ -160,7 +160,7 @@ void function_623F30() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -191,13 +191,13 @@ void SpawnRequest_OrderMembers(SpawnRequest* self, u32, Ref<Entity>* to, s32 arg
                     }
                     commandTarget.unitId = u16(value_174);
                     commandTarget.radius = 0.0f;
-                    exe::Entity_IssueCommand(to2, 0xE08F68u, &commandTarget, 1);
+                    exe::Entity_IssueCommand(to2, game::exe::var::ai::moveOrder, &commandTarget, 1);
                     ++value;
                     continue;
                 }
             }
             else if (observer_14->field_54 != to2->side && ((!callVirtual<bool>(observer_14, 23, {15}) && !callVirtual<bool>(self->field_208.observer_14.get(), 23, {8})) || (callVirtual<bool>(self->field_208.observer_14.get(), 23, {15}) && callVirtual<bool>(to2, 23 /* IsKindOf */, {19})))) {
-                exe::Entity_IssueCommand(to2, 0xE08F78u, exe::CommandTarget_FromEntity(&commandTarget, self->field_208.observer_14, 0), 1);
+                exe::Entity_IssueCommand(to2, game::exe::var::attackMoveOrder, exe::CommandTarget_FromEntity(&commandTarget, self->field_208.observer_14, 0), 1);
             }
         }
         ++value;
@@ -237,16 +237,16 @@ Object_25* function_66AFA0(s32 arg1, s32 arg2, s32 arg3) {
 void enter_5CF3D0(Cpu& c) { enterPrivate(c, 2, [&] { return WarningManager_PostLossChatLine(incoming<WarningManager*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x5C89B0, "auto_mission", "MissionRecord_Construct_Provisional", GAME_MEMBER(MissionRecord_Construct_Provisional)},
-    {0x5C8AE0, "auto_mission", "MissionRecord_Destroy_Provisional", GAME_MEMBER(MissionRecord_Destroy_Provisional)},
-    {0x5CF3D0, "auto_mission", "WarningManager_PostLossChatLine", enter_5CF3D0},
-    {0x5D5130, "auto_mission", "Game_GetLocalSlotRecord", GAME_MEMBER(Game_GetLocalSlotRecord)},
-    {0x5F9A50, "auto_mission", "CommandWithTarget_Clear", GAME_MEMBER(CommandWithTarget_Clear)},
-    {0x5FD610, "auto_mission", "PromptResult_QuitMission", GAME_MEMBER(PromptResult_QuitMission)},
-    {0x623F30, "auto_mission", "function_623F30", GAME_STDCALL(function_623F30)},
-    {0x65D070, "auto_mission", "SpawnRequest_OrderMembers", GAME_MEMBER(SpawnRequest_OrderMembers)},
-    {0x660540, "auto_mission", "IntStringIntRecord_CopyConstruct", GAME_MEMBER(IntStringIntRecord_CopyConstruct)},
-    {0x66AFA0, "auto_mission", "function_66AFA0", GAME_STDCALL(function_66AFA0)},
+    {EXE_ROW(fn::script::BSP_MissionRecord_Construct_Provisional), "auto_mission", "MissionRecord_Construct_Provisional", GAME_MEMBER(MissionRecord_Construct_Provisional)},
+    {EXE_ROW(fn::script::BSP_MissionRecord_Destroy_Provisional), "auto_mission", "MissionRecord_Destroy_Provisional", GAME_MEMBER(MissionRecord_Destroy_Provisional)},
+    {s32(game::exe::fn::other::BSP_WarningManager_PostLossChatLine), "auto_mission", "WarningManager_PostLossChatLine", enter_5CF3D0},
+    {EXE_ROW(fn::other::BSP_Game_GetLocalSlotRecord), "auto_mission", "Game_GetLocalSlotRecord", GAME_MEMBER(Game_GetLocalSlotRecord)},
+    {EXE_ROW(fn::mission::CommandWithTarget_Clear), "auto_mission", "CommandWithTarget_Clear", GAME_MEMBER(CommandWithTarget_Clear)},
+    {EXE_ROW(fn::script::BSP_PromptResult_QuitMission), "auto_mission", "PromptResult_QuitMission", GAME_MEMBER(PromptResult_QuitMission)},
+    {EXE_ROW(fn::mission::fn_623F30), "auto_mission", "function_623F30", GAME_STDCALL(function_623F30)},
+    {EXE_ROW(fn::other::BSP_SpawnRequest_OrderMembers), "auto_mission", "SpawnRequest_OrderMembers", GAME_MEMBER(SpawnRequest_OrderMembers)},
+    {EXE_ROW(fn::other::BSP_IntStringIntRecord_CopyConstruct_00660540), "auto_mission", "IntStringIntRecord_CopyConstruct", GAME_MEMBER(IntStringIntRecord_CopyConstruct)},
+    {EXE_ROW(fn::mission::fn_66AFA0), "auto_mission", "function_66AFA0", GAME_STDCALL(function_66AFA0)},
 };
 extern "C" const x32::Fn k3a_005C89B0 = GAME_MEMBER(MissionRecord_Construct_Provisional); extern "C" void k3_005C89B0(x32::Cpu& c) { k3a_005C89B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00623F30 = GAME_STDCALL(function_623F30); extern "C" void k3_00623F30(x32::Cpu& c) { k3a_00623F30(c); }   // K3 direct target

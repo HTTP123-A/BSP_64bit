@@ -164,18 +164,18 @@ SessionMessage106* SessionMessage106_Construct(SessionMessage106* self) {
 }
 
 x32::Rep rows[] = {
-    {0x761370, "auto_network", "SessionMessage_SHIP_WRECKED_IsType", GAME_STDCALL(SessionMessage_SHIP_WRECKED_IsType)},
-    {0x7613B0, "auto_network", "SessionMessage_SHIP_EXPLODETOPARTS_Construct", GAME_MEMBER(SessionMessage_SHIP_EXPLODETOPARTS_Construct)},
-    {0x761410, "auto_network", "SessionMessage_SHIP_EXPLODETOPARTS_IsType", GAME_STDCALL(SessionMessage_SHIP_EXPLODETOPARTS_IsType)},
-    {0x761450, "auto_network", "SessionMessage_SHIP_EXPLODEONEPART_Construct", GAME_MEMBER(SessionMessage_SHIP_EXPLODEONEPART_Construct)},
-    {0x7614B0, "auto_network", "SessionMessage_SHIP_EXPLODEONEPART_IsType", GAME_STDCALL(SessionMessage_SHIP_EXPLODEONEPART_IsType)},
-    {0x7614F0, "auto_network", "SessionMessage_SHIP_EXPLODEONEPART_Write", GAME_MEMBER(SessionMessage_SHIP_EXPLODEONEPART_Write)},
-    {0x761540, "auto_network", "SessionMessage_SHIP_EXPLODEONEPART_Read", GAME_MEMBER(SessionMessage_SHIP_EXPLODEONEPART_Read)},
-    {0x761590, "auto_network", "SessionMessage_SHIP_SECTIONFAILUREEFX_Construct", GAME_MEMBER(SessionMessage_SHIP_SECTIONFAILUREEFX_Construct)},
-    {0x7615F0, "auto_network", "SessionMessage_SHIP_SECTIONFAILUREEFX_IsType", GAME_STDCALL(SessionMessage_SHIP_SECTIONFAILUREEFX_IsType)},
-    {0x761630, "auto_network", "SessionMessage_SHIP_SECTIONFAILUREEFX_Write", GAME_MEMBER(SessionMessage_SHIP_SECTIONFAILUREEFX_Write)},
-    {0x7616A0, "auto_network", "SessionMessage_SHIP_SECTIONFAILUREEFX_Read", GAME_MEMBER(SessionMessage_SHIP_SECTIONFAILUREEFX_Read)},
-    {0x761710, "auto_network", "SessionMessage106_Construct", GAME_MEMBER(SessionMessage106_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_WRECKED_IsType), "auto_network", "SessionMessage_SHIP_WRECKED_IsType", GAME_STDCALL(SessionMessage_SHIP_WRECKED_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_EXPLODETOPARTS_Construct), "auto_network", "SessionMessage_SHIP_EXPLODETOPARTS_Construct", GAME_MEMBER(SessionMessage_SHIP_EXPLODETOPARTS_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_EXPLODETOPARTS_IsType), "auto_network", "SessionMessage_SHIP_EXPLODETOPARTS_IsType", GAME_STDCALL(SessionMessage_SHIP_EXPLODETOPARTS_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_EXPLODEONEPART_Construct), "auto_network", "SessionMessage_SHIP_EXPLODEONEPART_Construct", GAME_MEMBER(SessionMessage_SHIP_EXPLODEONEPART_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_EXPLODEONEPART_IsType), "auto_network", "SessionMessage_SHIP_EXPLODEONEPART_IsType", GAME_STDCALL(SessionMessage_SHIP_EXPLODEONEPART_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_EXPLODEONEPART_Write), "auto_network", "SessionMessage_SHIP_EXPLODEONEPART_Write", GAME_MEMBER(SessionMessage_SHIP_EXPLODEONEPART_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_EXPLODEONEPART_Read), "auto_network", "SessionMessage_SHIP_EXPLODEONEPART_Read", GAME_MEMBER(SessionMessage_SHIP_EXPLODEONEPART_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SECTIONFAILUREEFX_Construct), "auto_network", "SessionMessage_SHIP_SECTIONFAILUREEFX_Construct", GAME_MEMBER(SessionMessage_SHIP_SECTIONFAILUREEFX_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SECTIONFAILUREEFX_IsType), "auto_network", "SessionMessage_SHIP_SECTIONFAILUREEFX_IsType", GAME_STDCALL(SessionMessage_SHIP_SECTIONFAILUREEFX_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SECTIONFAILUREEFX_Write), "auto_network", "SessionMessage_SHIP_SECTIONFAILUREEFX_Write", GAME_MEMBER(SessionMessage_SHIP_SECTIONFAILUREEFX_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SECTIONFAILUREEFX_Read), "auto_network", "SessionMessage_SHIP_SECTIONFAILUREEFX_Read", GAME_MEMBER(SessionMessage_SHIP_SECTIONFAILUREEFX_Read)},
+    {EXE_ROW(fn::network::SessionMessage106_Construct), "auto_network", "SessionMessage106_Construct", GAME_MEMBER(SessionMessage106_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

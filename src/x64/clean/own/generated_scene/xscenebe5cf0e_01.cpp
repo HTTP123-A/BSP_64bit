@@ -146,13 +146,13 @@ void FileStore_RemoveFile(FileStore* self, String* string) {
     s32 value{};
     if (child_42 == child_4) {
         characters = string2.characters.get();
-        if (!characters) characters = pointer<char>(0x109DB6C);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_109DB6C);
         value = kText_WARNING_cFileStore_RemoveFile_remove_fil;
     }
     else {
         exe::FileStoreResidentTree_EraseIterator(fileStore, &copyNativeFileStoreResidentPair_2, fileStore_0, child_42);
         characters = string2.characters.get();
-        if (!characters) characters = pointer<char>(0x109DB6C);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_109DB6C);
         value = kText_cFileStore_RemoveFile_s_removed;
     }
     exe::function_4254B0(characters, value, characters);
@@ -169,7 +169,7 @@ void FileStore_ClearStore(FileStore* self) {
         if (child_0->field_14->field_4 != 1) {
             const s32 value_4 = child_0->field_14->field_4;
             s32 value_10 = child_0->field_10;
-            if (value_10 == 0) value_10 = 0x109db6c;
+            if (value_10 == 0) value_10 = game::exe::var::data::data_109DB6C;
             exe::function_4254B0_3(value_10, kText_WARNING_cFileStore_ClearStore_remove_fil, value_10, value_4);
         }
         exe::FileStoreResidentTree_EraseIterator(fileStore, &copyNativeFileStoreResidentPair_2, fileStore, child_0);
@@ -201,7 +201,7 @@ void FileStore_AddFile(FileStore* self, String* string, String* string2) {
     }
     else {
         auto* characters = string3.characters.get();
-        if (!characters) characters = pointer<char>(0x109DB6C);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_109DB6C);
         exe::function_4254B0(characters, kText_WARNING_cFileStore_AddFile_File_s_added, characters);
     }
     string3.destroy();
@@ -224,18 +224,18 @@ void FileStore_CompletePendingRequest(FileStore* self, String* string, s32 arg2,
 }
 
 x32::Rep rows[] = {
-    {0xBE5CF0, "auto_scene", "DestroyNativeFileStoreResidentPair", GAME_MEMBER(DestroyNativeFileStoreResidentPair)},
-    {0xBE6090, "auto_scene", "ConstructNativeFileStoreResidentPair", GAME_MEMBER(ConstructNativeFileStoreResidentPair)},
-    {0xBE6120, "auto_scene", "ConstructNativeFileStorePendingPair", GAME_MEMBER(ConstructNativeFileStorePendingPair)},
-    {0xBE6170, "auto_scene", "CopyNativeFileStoreResidentPair_BE6170", GAME_MEMBER(CopyNativeFileStoreResidentPair_BE6170)},
-    {0xBE6250, "auto_scene", "CopyNativeFileStoreResidentPair_BE6250", GAME_MEMBER(CopyNativeFileStoreResidentPair_BE6250)},
-    {0xBE6480, "auto_scene", "FileStore_AppendFilteredNames", GAME_MEMBER(FileStore_AppendFilteredNames)},
-    {0xBE6630, "auto_scene", "AllocateNativeFileStorePendingNode", GAME_STDCALL(AllocateNativeFileStorePendingNode)},
-    {0xBE6720, "auto_scene", "FileStoreResidentTree_EraseSubtree", GAME_MEMBER(FileStoreResidentTree_EraseSubtree)},
-    {0xBE7130, "auto_scene", "FileStore_RemoveFile", GAME_MEMBER(FileStore_RemoveFile)},
-    {0xBE72C0, "auto_scene", "FileStore_ClearStore", GAME_MEMBER(FileStore_ClearStore)},
-    {0xBE7760, "auto_scene", "FileStore_AddFile", GAME_MEMBER(FileStore_AddFile)},
-    {0xBE78B0, "auto_scene", "FileStore_CompletePendingRequest", GAME_MEMBER(FileStore_CompletePendingRequest)},
+    {EXE_ROW(fn::files::BSP_DestroyNativeFileStoreResidentPair), "auto_scene", "DestroyNativeFileStoreResidentPair", GAME_MEMBER(DestroyNativeFileStoreResidentPair)},
+    {EXE_ROW(fn::files::BSP_ConstructNativeFileStoreResidentPair), "auto_scene", "ConstructNativeFileStoreResidentPair", GAME_MEMBER(ConstructNativeFileStoreResidentPair)},
+    {EXE_ROW(fn::scene::ConstructNativeFileStorePendingPair), "auto_scene", "ConstructNativeFileStorePendingPair", GAME_MEMBER(ConstructNativeFileStorePendingPair)},
+    {EXE_ROW(fn::scene::CopyNativeFileStoreResidentPair_BE6170), "auto_scene", "CopyNativeFileStoreResidentPair_BE6170", GAME_MEMBER(CopyNativeFileStoreResidentPair_BE6170)},
+    {EXE_ROW(fn::files::BSP_CopyNativeFileStoreResidentPair_00be6250), "auto_scene", "CopyNativeFileStoreResidentPair_BE6250", GAME_MEMBER(CopyNativeFileStoreResidentPair_BE6250)},
+    {EXE_ROW(fn::scene::FileStore_AppendFilteredNames), "auto_scene", "FileStore_AppendFilteredNames", GAME_MEMBER(FileStore_AppendFilteredNames)},
+    {EXE_ROW(fn::scene::AllocateNativeFileStorePendingNode), "auto_scene", "AllocateNativeFileStorePendingNode", GAME_STDCALL(AllocateNativeFileStorePendingNode)},
+    {EXE_ROW(fn::files::BSP_FileStoreResidentTree_EraseSubtree), "auto_scene", "FileStoreResidentTree_EraseSubtree", GAME_MEMBER(FileStoreResidentTree_EraseSubtree)},
+    {EXE_ROW(fn::menu::removeFile), "auto_scene", "FileStore_RemoveFile", GAME_MEMBER(FileStore_RemoveFile)},
+    {EXE_ROW(fn::files::BSP_FileStore_ClearStore), "auto_scene", "FileStore_ClearStore", GAME_MEMBER(FileStore_ClearStore)},
+    {EXE_ROW(fn::files::BSP_FileStore_AddFile), "auto_scene", "FileStore_AddFile", GAME_MEMBER(FileStore_AddFile)},
+    {EXE_ROW(fn::files::BSP_FileStore_CompletePendingRequest), "auto_scene", "FileStore_CompletePendingRequest", GAME_MEMBER(FileStore_CompletePendingRequest)},
 };
 extern "C" const x32::Fn k3a_00BE5CF0 = GAME_MEMBER(DestroyNativeFileStoreResidentPair); extern "C" void k3_00BE5CF0(x32::Cpu& c) { k3a_00BE5CF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE6090 = GAME_MEMBER(ConstructNativeFileStoreResidentPair); extern "C" void k3_00BE6090(x32::Cpu& c) { k3a_00BE6090(c); }   // K3 direct target

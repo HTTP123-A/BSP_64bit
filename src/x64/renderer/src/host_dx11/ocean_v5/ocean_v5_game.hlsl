@@ -206,49 +206,85 @@ PSOUT PS_OceanV5(DX9V IN) {
             }
         }
 #if V5_WAKE
-        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0, wkCrest = 0.0; float2 wkG = 0.0;
+        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0, wkCrest = 0.0, wkSpk = 0.0; float2 wkG = 0.0;
         float wkAa = 0.6 * max(length(ddx(xz)), length(ddy(xz)));                          // anti-alias length of the Kelvin waves (m)
         [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
             float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
-            float3 hs = 0.0; float wkNear = 0.0; float3 wkArmF = 0.0;
+            float3 hs = 0.0; float wkNear = 0.0, wkNearDir = 0.0, wkNearBest = 0.0, hbMax = 0.2; float3 wkArmF = 0.0;
             [branch] if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) {
                 hs = wkStruct(xz, wkAa); wkIn = 1.0;
                 // 18/12: foam fixed to the hull (bow roll, stem, hull line, quarter) and the Kelvin arms (cusp foam line + short ripples)
                 [loop] for (int wi = 0; wi < (int)wkHead.x; wi++) {
                     float2 q0 = xz - wkE[wi].xy;
                     [branch] if (dot(q0, q0) < wkE[wi].z) {
-                        wkNear = max(wkNear, wkNearFoam(wi, xz));
-                        float3 am = wkArm(wi, xz, wkAa);
+                        float nf = wkNearFoam(wi, xz);
+                        float4 am = wkArm(wi, xz, wkAa);
+                        wkNear = max(wkNear, nf);
                         wkArmF = float3(max(wkArmF.x, am.x), wkArmF.yz + am.yz);
+                        hbMax = max(hbMax, wkC[wi].z);
+                        float own = max(nf, am.x);   // v7: the flow angle of the ship whose own foam is here (not "ship 0": it swaps)
+                        if (own > wkNearBest) { wkNearBest = own; wkNearDir = frac(atan2(wkA[wi].w, wkA[wi].z) / WK_PI + 1.0); }
                     }
                 }
             }
+            float aChurn = 0.0; [loop] for (int wj = 0; wj < (int)wkHead.x; wj++) aChurn += wkD[wj].w;   // v7: mean, not ship 0's (pops when the order swaps)
+            aChurn /= max(wkHead.x, 1.0);
             float2 fuv = (xz - wkMap.xy) * wkMap.w;
-            float3 fh = (all(fuv > 0.0) && all(fuv < 1.0)) ? tWakeFoam.SampleLevel(sWake, fuv, 0).rgb : 0.0;
+            float4 fh = 0.0, fa = 0.0;
+            float fpx = wkAa / 0.6;
+            [branch] if (all(fuv > 0.0) && all(fuv < 1.0)) {
+                fh = tWakeFoam.SampleLevel(sWake, fuv, 0);
+                // v7: a pixel wider than 1.2 texels averages 4 taps (the 2 m history has no mips: shimmer at distance)
+                [branch] if (fpx > 1.2 * wkMap.z) {
+                    float2 o = 0.3 * fpx * wkMap.w * float2(1.0, 0.4);
+                    fh = 0.25 * (fh + tWakeFoam.SampleLevel(sWake, fuv + o, 0) + tWakeFoam.SampleLevel(sWake, fuv - o, 0) + tWakeFoam.SampleLevel(sWake, fuv + float2(-o.y, o.x), 0));
+                }
+                float tw, th_; tWakeFoam.GetDimensions(tw, th_);
+                fa = tWakeFoam.Load(int3(int2(fuv * tw), 0));   // v7: alpha = flow angle / pi of the foam's ship, frozen where it was laid (nearest texel: no wrap blend)
+            }
+            // v8: past the foam history (1.5 km square round the camera) the stern wash comes from wkFarWash, blended over the last 150 m
+            float wkCov = wkMap.w > 0.0 ? saturate(min(min(fuv.x, 1.0 - fuv.x), min(fuv.y, 1.0 - fuv.y)) / (150.0 * wkMap.w)) : 0.0;
+            [branch] if (wkCov < 1.0 && wkIn > 0.5) {
+                float2 fw = 0.0; float fwBest = 0.0, fwDir = 0.0;
+                [loop] for (int wf = 0; wf < (int)wkHead.x; wf++) {
+                    float2 q1 = xz - wkE[wf].xy;
+                    [branch] if (dot(q1, q1) < wkE[wf].z) {
+                        float2 o = wkFarWash(wf, xz); fw = max(fw, o);
+                        if (o.x > fwBest) { fwBest = o.x; fwDir = frac(atan2(wkA[wf].w, wkA[wf].z) / WK_PI + 1.0); }
+                    }
+                }
+                if (fwBest > 0.02 && (wkCov < 0.5 || max(fh.r, fh.g) <= 0.02)) fa.a = fwDir;   // before fh changes: an empty history texel takes the ship's course
+                fh.rb = lerp(fw, fh.rb, wkCov); fh.g *= wkCov;
+            }
             float3 ch = 0.0;
-            [branch] if (fh.r > 0.01) ch = wkChurn(xz, fh.r, wkD[0].w, wkAa);   // churn: the wash has relief (a_churn of the nearest ship)
+            [branch] if (fh.r > 0.01) ch = wkChurn(xz, fh.r, aChurn, wkAa);   // churn: the wash has relief
             wkG = clamp((hs.yz + 0.8 * ch.yz + wkArmF.yz) * wkHead.z, -0.3, 0.3) * wkFade;   // 18/12: churn x0.8 + arm ripples; tilt <= 0.3 (steeper = a white
             // sky-mirror sheet); the sea's own detail normal (Nv) and roughness stay: the wake is added on top, nothing is flattened
-            float hb0 = max(wkC[0].z, 0.2);
-            wkCrest = saturate((hs.x - 0.25 * hb0) / (0.75 * hb0)) * 0.5 * wkFade;   // thin raised crest (bow wave, Kelvin crests): translucent
+            wkCrest = saturate((hs.x - 0.25 * hbMax) / (0.75 * hbMax)) * 0.5 * wkFade;   // thin raised crest (bow wave, Kelvin crests): translucent
             Nv = normalize(Nv + float3(-wkG.x, 0.0, -wkG.y));
             // (16/12) the wake height is NOT added to h: crest SSS on the wake crests gave turquoise streaks in a rough sea
             [branch] if (max(max(fh.r, fh.g), max(wkNear, wkArmF.x)) * wkFade > 0.01) {
-                // 18/12 soft streak lace (owner on B10.17: flat hard-edged "cow spots"). Streaks: noise stretched x6.7 along the nearest ship's
-                // course with a 9 m warp; wide threshold band = soft edges, solid only in the core; thin foam translucent. The long-lived
-                // history (r) now holds only the propeller wash (narrow at the transom, widening by spreading, fading); bow / ridge / side
-                // foam is short-lived (g, 3 s) plus the pixel-sharp near foam and arm lines above.
-                float2 Fq = wkHead.x > 0.5 ? wkA[0].zw : float2(1, 0);
-                float fp = wkAa / 0.6;
-                float s1 = wkStreak(xz, Fq, fp, 1.0), s2 = wkStreak(xz, Fq, fp, 21.0);
+                // v7 (19/12) foam: world-anchored, bubbly, translucent, ageing. The history (r wash, g breaking, b slick) stays where it was laid;
+                // its alpha keeps the flow angle. Age of the wash = 1 - thick / slick (thick decays 30 s, slick 150 s: the ratio falls as
+                // exp(-t / 37 s) whatever the amount). Fresh = dense, bright, short streaks; old = long thin streaks, more and larger holes.
+                float th = max(fh.r, fh.g) > 0.02 ? fa.a : wkNearDir;
+                float2 fdir = float2(cos(th * WK_PI), sin(th * WK_PI));
                 float Ft = fh.r * wkLight.y * wkFade, Fn = fh.g * wkLight.y * wkFade;
-                float vt = wkLace(Ft, s1, fp, 0.6);
-                float vn = max(max(wkLace(Fn * 0.9, s2, fp, 0.75) * 0.85, wkLace(saturate(wkNear * wkLight.y * wkFade), s2, fp, 0.5) * 0.95), wkLace(wkArmF.x * wkLight.y * wkFade, s2, fp, 0.75) * 0.8);   // v5: near foam denser (bow mound, continuous hull line)
-                wkFoam = max(vt, vn);
+                float age = saturate(1.0 - fh.r / max(fh.b, 0.02));
+                float s1 = wkStreakAged(xz, th, fpx, age), s2 = wkStreakFixed(xz + 61.7, th, fpx, 0.25);   // v8: fixed stretches (the rings)
+                float tw8 = wkMap2.w;
+                float dT = saturate(Ft * 1.4), dN = saturate(max(Fn * 0.9, wkNear * wkLight.y * wkFade));
+                // one bubble field for both kinds (cost): age / core of the stronger one
+                float bub = wkBubbles(xz, lerp(0.15, age, dT / max(dT + dN, 1e-3)), max(smoothstep(0.75, 1.0, dT), smoothstep(0.8, 1.0, dN)), fpx, tw8, fdir);
+                float vt = wkLace(Ft, s1, fpx, 0.6) * bub * (0.4 + 0.6 * dT);
+                float vn = max(wkLace(Fn * 0.9, s2, fpx, 0.75) * 0.85, wkLace(saturate(wkNear * wkLight.y * wkFade), s2, fpx, 0.5) * 0.95) * bub * (0.45 + 0.55 * dN);
+                vn = max(vn, wkLace(wkArmF.x * wkLight.y * wkFade, s2, fpx, 0.75) * 0.8 * (0.5 + 0.5 * s1));
+                wkFoam = min(max(vt, vn), 0.92);                           // translucent: only the fresh core near the hull / screws is ~opaque
                 wkAer = saturate(Ft * 1.6) * (1.0 - wkFoam);              // aerated water next to the foam (light, not turquoise: see body below)
                 // foam relief: the foam is lumpy, not a decal (normal from the churn noise, x0.45 of the foam)
                 float3 fb = wkNoiseD(xz / 1.7 + 17.0);
                 Nv = normalize(Nv + float3(-fb.y, 0.0, -fb.z) * (0.45 * 0.5 / 1.7) * wkFoam);
+                wkSpk = wkFoam * (wkNoiseD(xz / 0.3 + 77.0).x > 0.62 ? 1.0 : 0.0) * smoothstep(1.2, 0.4, fpx);   // v7: sparkle on bubble films (near only)
             }
         }
 #endif
@@ -349,9 +385,11 @@ PSOUT PS_OceanV5(DX9V IN) {
         cv += float3(0.0, 0.20, 0.17) * lumW(sunC) * saturate(L.y + 0.1) * 0.33 * wkCrest * wkBack * (1.0 - wkFoam);
         // 17/12b: foam is matte (it covers the sun specular) and at most wkDiff.w (ocean_v5_wake_foamlum / 10, default 6) x the luminance of the
         // open sea at this pixel: WoWs references measure foam ~2.5x the sea in display values (~6x linear); B10.16 was a sky-bright sheet
-        float3 wkFc = 0.8 * v5Foam.z * (sunC * (0.4 + 0.6 * nl) * saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr) * saturate(wkLum * wkLight.x);
+        float3 wkFc = 0.8 * v5Foam.z * (sunC * (0.2 + 0.8 * nl) *   // v8b: foam shaded by the wave normal more (0.4 -> 0.2 floor): crests read as relief
+             saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr) * saturate(wkLum * wkLight.x);
         wkFc *= min(1.0, wkDiff.w * max(lumW(lerp(water, refl * C[90].x, F)), 1e-4) / max(lumW(wkFc), 1e-4));
         cv = lerp(cv, wkFc, wkFoam);
+        cv += sunC * pow(saturate(dot(Nv, H)), 300.0) * 0.25 * wkSpk * sunVis;   // v7: slight sun sparkle on the bubbles (foam otherwise matte)
 #endif
         cv = cv * s * C[90].y;
 #if V5_WAKE

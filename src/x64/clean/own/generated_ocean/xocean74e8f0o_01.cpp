@@ -24,7 +24,7 @@ void enter_74E8F0(Cpu& c) {
     x0 = {};
     eax = 0;
     { const u32 result = u32(edx); zero = result == 0; less = s32(result) < 0; }
-    fpu[0] = fpu.div(memory<double>(0xCE6628u), fpu[0]);
+    fpu[0] = fpu.div(memory<double>(game::exe::var::rdata::rdata_CE6628), fpu[0]);
     word18 = eax;
     word14 = eax;
     word10 = eax;
@@ -84,7 +84,7 @@ void enter_774AB0(Cpu& c) {
     u32 &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50);
     u32 &word54 = memory<u32>(entry - 0x54);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC899A8u;
+    word8 = game::exe::fn::eh::BSP_Session_OnPeerAdded;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -107,11 +107,11 @@ at774AE2:
     word50 = ecx;
     word54 = edi;
     ecx = esi;
-    enter(c, entry - 0x54, 0x76EA10u, 0x774AF9u);
+    enter(c, entry - 0x54, game::exe::fn::network::fn_76EA10, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x49);
     word4C = 1;
     ecx = esi;
     ebp = eax;
-    enter(c, entry - 0x4C, 0x773600u, 0x774B04u);
+    enter(c, entry - 0x4C, game::exe::fn::other::fn_773600, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x54);
     memory<u32>(edi + 4) = ebp;
     eax = memory<u32>(ebp + 4);
     memory<u32>(eax) = ebp;
@@ -120,12 +120,12 @@ at774AE2:
     if (!zero) goto at774B22;
     word4C = ebp;
     ecx = ebx + 8;
-    enter(c, entry - 0x4C, 0x7864E0u, 0x774B22u);  // GamePeerRows_AddPeer
+    enter(c, entry - 0x4C, game::exe::fn::network::BSP_GamePeerRows_AddPeer, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x72);  // GamePeerRows_AddPeer
 at774B22:
     esi = 0;
-    if (memory<u32>(0xF8A2FCu) == esi) goto at774CC4;
-    ecx = memory<u32>(0xF8ABE8u);
-    enter(c, entry - 0x48, 0xA3E510u, 0x774B3Bu);  // XenonSystemManager_HasSelectedUser
+    if (memory<u32>(game::exe::var::networkSession) == esi) goto at774CC4;
+    ecx = memory<u32>(game::exe::var::users);
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x8B);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at774CC4;
     word14 = 0xFu;
     word18 = esi;
@@ -148,18 +148,18 @@ at774B72:
     word4C = eax;
     word50 = ebx;
     ecx = entry - 0x2C;
-    enter(c, entry - 0x50, 0x408720u, 0x774B88u);  // CharacterString_AssignCounted
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::network::BSP_Session_OnPeerAdded + 0xD8);  // CharacterString_AssignCounted
     eax = memory<u8>(ebx + 0x58);
-    ecx = memory<u32>(0xF8A2FCu);
+    ecx = memory<u32>(game::exe::var::networkSession);
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x158);
     word4C = eax;
     eax = entry - 0x34;
     word50 = eax;
-    enter(c, entry - 0x50, edx, 0x774BA2u);
+    enter(c, entry - 0x50, edx, game::exe::fn::network::BSP_Session_OnPeerAdded + 0xF2);
     goto at774C16;
 at774BA4:
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     { const u32 left = memory<u32>(ecx + 0x6A0), right = 0, result = u32(left - right); carry = left < right; zero = result == 0; }
     eax = ecx + 0x6A0;
     if (!carry && !zero) goto at774BBF;
@@ -167,7 +167,7 @@ at774BA4:
 at774BBF:
     edx = memory<u32>(eax + 4);
     if (edx != 0) goto at774BCB;
-    edx = 0xF1B03Cu;
+    edx = game::exe::var::data::data_F1B03C;
 at774BCB:
     eax = edx;
     esi = eax + 1;
@@ -179,19 +179,19 @@ at774BD0:
     word4C = eax;
     word50 = edx;
     ecx = entry - 0x2C;
-    enter(c, entry - 0x50, 0x408720u, 0x774BE6u);  // CharacterString_AssignCounted
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x136);  // CharacterString_AssignCounted
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x698);
     word34 = ecx;
     edx = memory<u32>(eax + 0x69C);
-    ecx = memory<u32>(0xF8A2FCu);
+    ecx = memory<u32>(game::exe::var::networkSession);
     word30 = edx;
     eax = memory<u32>(ecx);
     eax = memory<u32>(eax + 0x158);
     word4C = 0;
     edx = entry - 0x34;
     word50 = edx;
-    enter(c, entry - 0x50, eax, 0x774C16u);
+    enter(c, entry - 0x50, eax, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x166);
 at774C16:
     edi = memory<u32>(ebx + 0x2C);
     esi = memory<u32>(ebx + 0x28);
@@ -199,22 +199,22 @@ at774C16:
     word4C = edi;
     word50 = esi;
     ecx += 0x190u;
-    enter(c, entry - 0x50, 0x778620u, 0x774C2Du);  // VoiceMuteTable_Add
-    ecx = memory<u32>(0xF8A2FCu);
+    enter(c, entry - 0x50, game::exe::fn::sound::BSP_VoiceMuteTable_Add, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x17D);  // VoiceMuteTable_Add
+    ecx = memory<u32>(game::exe::var::networkSession);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x24);
     ebp = memory<u32>(ebp + 8);
     word4C = edi;
     word50 = esi;
-    enter(c, entry - 0x50, eax, 0x774C3Fu);
+    enter(c, entry - 0x50, eax, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x18F);
     ecx = memory<u32>(ebp + 0x2C);
     edx = memory<u32>(ebp + 0x28);
     word4C = eax;
     word50 = ecx;
     ecx = word38;
     word54 = edx;
-    enter(c, entry - 0x54, 0x771630u, 0x774C51u);  // MMultiPlayer_SetMuted
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x54, game::exe::fn::network::BSP_MMultiPlayer_SetMuted, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x1A1);  // MMultiPlayer_SetMuted
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x698);
     edx = word34;
     { const u32 left = ecx, right = edx, result = u32(left - right); zero = result == 0; }
@@ -223,30 +223,30 @@ at774C16:
     eax = memory<u32>(eax + 0x69C);
     if (eax == esi) goto at774C84;
 at774C72:
-    ecx = memory<u32>(0xF8A2FCu);
+    ecx = memory<u32>(game::exe::var::networkSession);
     eax = memory<u32>(ecx);
     word4C = esi;
     word50 = edx;
     edx = memory<u32>(eax + 0xAC);
-    enter(c, entry - 0x50, edx, 0x774C84u);
+    enter(c, entry - 0x50, edx, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x1D4);
 at774C84:
-    ecx = memory<u32>(0xF8A2FCu);
+    ecx = memory<u32>(game::exe::var::networkSession);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x180);
-    enter(c, entry - 0x48, edx, 0x774C94u);
+    enter(c, entry - 0x48, edx, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x1E4);
     if (u8(eax) == 0) goto at774CB0;
     { const u8 left = memory<u8>(ebx + 0x58), right = 0, result = u8(left - right); zero = result == 0; }
-    ecx = memory<u32>(0xF8A2FCu);
+    ecx = memory<u32>(game::exe::var::networkSession);
     edx = memory<u32>(ecx);
     setLow(eax, (zero) ? 1 : 0);
     word4C = eax;
     eax = memory<u32>(edx + 0x18C);
-    enter(c, entry - 0x4C, eax, 0x774CB0u);
+    enter(c, entry - 0x4C, eax, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x200);
 at774CB0:
     if (word14 < 0x10u) goto at774CC4;
     ecx = word28;
     word4C = ecx;
-    enter(c, entry - 0x4C, 0xBF65ACu, 0x774CC1u);  // _free
+    enter(c, entry - 0x4C, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_Session_OnPeerAdded + 0x211);  // _free
 at774CC4:
     ecx = wordC;
     edi = word48;
@@ -258,8 +258,8 @@ at774CC4:
 }
 
 x32::Rep rows[] = {
-    {0x74E8F0, "auto_ocean", "LeakManager_SumWaterZones", enter_74E8F0},
-    {0x774AB0, "auto_ocean", "Session_OnPeerAdded", enter_774AB0},
+    {s32(game::exe::fn::leakManager::sumWaterZones), "auto_ocean", "LeakManager_SumWaterZones", enter_74E8F0},
+    {s32(game::exe::fn::network::BSP_Session_OnPeerAdded), "auto_ocean", "Session_OnPeerAdded", enter_774AB0},
 };
 const bool installed = install(rows);
 }  // namespace

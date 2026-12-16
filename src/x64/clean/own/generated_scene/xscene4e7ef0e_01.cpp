@@ -328,7 +328,7 @@ void SceneClassMap_Insert(SceneClassMap* self, String* string, ScenePropertyBag*
         node->scenePropertyBag_8.address = local.scenePropertyBag_4.address;
         return;
     }
-    auto* allocate14h = exe::EnumNodePool_Allocate14h(0xE18514u);
+    auto* allocate14h = exe::EnumNodePool_Allocate14h(game::exe::var::data::data_E18514);
     if (!allocate14h) {
         allocate14h = nullptr;
     }
@@ -402,7 +402,7 @@ bool ScenePropertyBag_RemoveRecord(ScenePropertyBag* self, ScenePropertyBag* rec
         at<s32>(child_0, 8) = 0;
     }
     child_0->destroy();
-    exe::EnumNodePool_Return14h(0xE175B0u, child_0);
+    exe::EnumNodePool_Return14h(game::exe::var::data::data_E175B0, child_0);
     --self->field_4;
     return true;
 }
@@ -421,7 +421,7 @@ void SceneUnit_DeferHierarchyToProperties(SceneUnit* self, s32 parent, s32 arg) 
         BSP& bsp = bsp_.part;
         auto* entityFullPathName = exe::EntityFullPathName(&bsp, parent);
         s32 value_4 = entityFullPathName->field_4;
-        if (value_4 == 0) value_4 = 0xe18b5d;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_E18B5D;
         exe::ScenePropertyBag_AddReferenceProperty(self, kText_HierarchyParent, value_4, parent, 0);
         as<String>(&bsp)->destroy();
     }
@@ -461,18 +461,18 @@ void enter_4E98E0(Cpu& c) { enterPrivate(c, 0, [&] { return SceneUnit_RegisterSt
 void enter_4EA650(Cpu& c) { enterPrivate(c, 4, [&] { return SceneDatabase_CreatePath(incoming<s32>(c.edx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<u32>(c, 2), incomingArgument<u32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x4E7EF0, "auto_scene", "Entity5B_Construct", GAME_MEMBER(Entity5B_Construct)},
-    {0x4E8060, "auto_scene", "Entity5C_Destruct", enter_4E8060},
-    {0x4E82F0, "auto_scene", "SceneRecord_ReadPlayerSlot", GAME_REGISTERS(SceneRecord_ReadPlayerSlot)},
-    {0x4E96D0, "auto_scene", "SceneUnit_RegisterLaunchStock", GAME_MEMBER(SceneUnit_RegisterLaunchStock)},
-    {0x4E98E0, "auto_scene", "SceneUnit_RegisterStockThunk", enter_4E98E0},
-    {0x4EA080, "auto_scene", "SceneClass_ReadStockLists", GAME_MEMBER(SceneClass_ReadStockLists)},
-    {0x4EA650, "auto_scene", "SceneDatabase_CreatePath", enter_4EA650},
-    {0x4EE1A0, "auto_scene", "SceneClassMap_Insert", GAME_MEMBER(SceneClassMap_Insert)},
-    {0x4EE250, "auto_scene", "SceneClassMap_RegisterClass", GAME_MEMBER(SceneClassMap_RegisterClass)},
-    {0x4F01F0, "auto_scene", "ScenePropertyBag_RemoveRecord", GAME_MEMBER(ScenePropertyBag_RemoveRecord)},
-    {0x4F03C0, "auto_scene", "SceneUnit_DeferHierarchyToProperties", GAME_REGISTERS(SceneUnit_DeferHierarchyToProperties)},
-    {0x4F04C0, "auto_scene", "SceneUnit_PlaceOrDefer", GAME_REGISTERS(SceneUnit_PlaceOrDefer)},
+    {EXE_ROW(fn::scene::Entity5B_Construct), "auto_scene", "Entity5B_Construct", GAME_MEMBER(Entity5B_Construct)},
+    {s32(game::exe::fn::other::BSP_Entity5C_Destruct), "auto_scene", "Entity5C_Destruct", enter_4E8060},
+    {EXE_ROW(fn::other::BSP_SceneRecord_ReadPlayerSlot), "auto_scene", "SceneRecord_ReadPlayerSlot", GAME_REGISTERS(SceneRecord_ReadPlayerSlot)},
+    {EXE_ROW(fn::other::BSP_SceneUnit_RegisterLaunchStock), "auto_scene", "SceneUnit_RegisterLaunchStock", GAME_MEMBER(SceneUnit_RegisterLaunchStock)},
+    {s32(game::exe::fn::other::BSP_SceneUnit_RegisterStockThunk), "auto_scene", "SceneUnit_RegisterStockThunk", enter_4E98E0},
+    {EXE_ROW(fn::other::BSP_SceneClass_ReadStockLists), "auto_scene", "SceneClass_ReadStockLists", GAME_MEMBER(SceneClass_ReadStockLists)},
+    {s32(game::exe::fn::other::BSP_SceneDatabase_CreatePath), "auto_scene", "SceneDatabase_CreatePath", enter_4EA650},
+    {EXE_ROW(fn::other::BSP_SceneClassMap_Insert), "auto_scene", "SceneClassMap_Insert", GAME_MEMBER(SceneClassMap_Insert)},
+    {EXE_ROW(fn::other::BSP_SceneClassMap_RegisterClass), "auto_scene", "SceneClassMap_RegisterClass", GAME_MEMBER(SceneClassMap_RegisterClass)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyBag_RemoveRecord), "auto_scene", "ScenePropertyBag_RemoveRecord", GAME_MEMBER(ScenePropertyBag_RemoveRecord)},
+    {EXE_ROW(fn::models::BSP_SceneUnit_DeferHierarchyToProperties), "auto_scene", "SceneUnit_DeferHierarchyToProperties", GAME_REGISTERS(SceneUnit_DeferHierarchyToProperties)},
+    {EXE_ROW(fn::other::BSP_SceneUnit_PlaceOrDefer), "auto_scene", "SceneUnit_PlaceOrDefer", GAME_REGISTERS(SceneUnit_PlaceOrDefer)},
 };
 extern "C" const x32::Fn k3a_004E82F0 = GAME_REGISTERS(SceneRecord_ReadPlayerSlot); extern "C" void k3_004E82F0(x32::Cpu& c) { k3a_004E82F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004EE1A0 = GAME_MEMBER(SceneClassMap_Insert); extern "C" void k3_004EE1A0(x32::Cpu& c) { k3a_004EE1A0(c); }   // K3 direct target

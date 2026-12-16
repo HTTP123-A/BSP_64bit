@@ -273,7 +273,7 @@ void Game_TeardownSessionState(Game* self) {
         local2.field_7C = 1.0f;
         *local = addressOf(&string);
         callVirtual(pointer<void>(g_F8BBD8), 1, {&local2.field_40, string.length, string2.length, string2.characters});
-        exe::NativeStringSet_EraseSubtree(0xE18A60u, g_E18A64->field_4);
+        exe::NativeStringSet_EraseSubtree(game::exe::var::data::data_E18A60, g_E18A64->field_4);
         auto* object_28 = g_E18A64.get();
         object_28->field_4.address = addressOf(object_28);
         auto* object_282 = g_E18A64.get();
@@ -285,7 +285,7 @@ void Game_TeardownSessionState(Game* self) {
         auto* child_44 = object_29->field_4.get();
         if (child_44->field_19 == 0) {
             for (;;) {
-                exe::function_4C1FF0(0xE18A6Cu, child_44->field_8);
+                exe::function_4C1FF0(game::exe::var::data::data_E18A6C, child_44->field_8);
                 auto* child_0 = child_44->field_0.get();
                 exe::free(child_44);
                 if (child_0->field_19 != 0) break;
@@ -336,7 +336,7 @@ void Game_TeardownSessionState(Game* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4DA780, "auto_network", "Game_TeardownSessionState", GAME_MEMBER(Game_TeardownSessionState)},
+    {EXE_ROW(fn::network::BSP_Game_TeardownSessionState), "auto_network", "Game_TeardownSessionState", GAME_MEMBER(Game_TeardownSessionState)},
 };
 const bool installed = install(rows);
 }  // namespace

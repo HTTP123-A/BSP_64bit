@@ -1,6 +1,8 @@
 // failures.cpp - an airfield breaks and is repaired: runway and hangar are its own, all other names go to the failures that every unit has.
 #include "units.h"
+#include "../exe/addresses.h"
 
+namespace units { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace units {
 namespace {
 struct Airfield : Unit { u8 unknown53C[0x20C]; u8 isRunwayBroken, isHangarBroken; };
@@ -19,31 +21,31 @@ static_assert(sizeof(Message) == 0x24);
 void send(Airfield* airfield, u8 kind, u32 table) {
     constexpr u32 kToAll = 7;
     Message message;
-    call(calls::kBeginMessage, &message, {kind});
+    call(exe::fn::message::construct, &message, {kind});
     message.table = table;
     message.importance = 1;
     message.unit = 0;
     message.isRelayed = message.unknown1C = 0;
     message.unknown20 = 256.0f;
-    call(calls::kSendMessage, airfield, {&message, kToAll, 0});
+    call(exe::fn::message::sendToHost, airfield, {&message, kToAll, 0});
 }
 bool breakPart(Airfield* airfield, const String* name, u32 how) {
     switch (partOf(*name)) {
-        case kRunway: send(airfield, 0x72, 0xCF8B40); return true;
-        case kHangar: send(airfield, 0x74, 0xCF8B68); return true;
-        default: return call<bool>(calls::kBeginFailure, airfield, {name, how});
+        case kRunway: send(airfield, 0x72, ::game::exe::vtable::RunwayBreaksNote); return true;
+        case kHangar: send(airfield, 0x74, ::game::exe::vtable::HangarBreaksNote); return true;
+        default: return call<bool>(exe::fn::units::beginFailure, airfield, {name, how});
     }
 }
 bool repairPart(Airfield* airfield, const String* name, u32 how) {
     switch (partOf(*name)) {
-        case kRunway: send(airfield, 0x73, 0xCF8B54); return true;
-        case kHangar: send(airfield, 0x75, 0xCF8B7C); return true;
-        default: return call<bool>(calls::kEndFailure, airfield, {name, how});
+        case kRunway: send(airfield, 0x73, ::game::exe::vtable::RunwayIsMendedNote); return true;
+        case kHangar: send(airfield, 0x75, ::game::exe::vtable::HangarIsMendedNote); return true;
+        default: return call<bool>(exe::fn::units::endFailure, airfield, {name, how});
     }
 }
 bool isBroken(const Airfield* airfield, const String* name, u32 how, u8* answer) {              // false: it has no such part
     const Part part = partOf(*name);
-    if (part == kOther) return call<bool>(calls::kHasFailure, airfield, {name, how, answer});
+    if (part == kOther) return call<bool>(exe::fn::failure::unitHasFailure, airfield, {name, how, answer});
     *answer = part == kRunway ? airfield->isRunwayBroken : airfield->isHangarBroken;
     return true;
 }

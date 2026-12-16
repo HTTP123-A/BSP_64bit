@@ -88,7 +88,7 @@ void DialogCommand_WriteBase(DialogCommandHidePanel* self, Object_7* object) {
     } while (false);
     Object_8 local{};
     local.field_0 = 0;
-    auto* p = characters ? characters : pointer<char>(0xE17BFB);
+    auto* p = characters ? characters : pointer<char>(game::exe::var::data::noText);
     local.field_4.address = addressOf(p);
     callVirtual(object, 3, {0, kText_type, local.field_0, local.field_4});
     if (characters) {
@@ -110,7 +110,7 @@ s32 DialogCommandCallback_Write(DialogCommand* self, Object_7* object) {
     Object_10 local{};
     local.field_0 = 0;
     s32 value_C = self->field_C;
-    if (value_C == 0) value_C = 0xe17bfb;
+    if (value_C == 0) value_C = game::exe::var::data::noText;
     local.field_4 = value_C;
     return callVirtual<s32>(object, 3, {0, kText_callback, local.field_0, local.field_4});
 }
@@ -170,18 +170,18 @@ Record4C* Record4C_Copy(Record4C* self, Object_17* object) {
 }
 
 x32::Rep rows[] = {
-    {0x44A5B0, "auto_mission", "DialogCommandCallback_Read", GAME_MEMBER(DialogCommandCallback_Read)},
-    {0x44B380, "auto_mission", "DialogCommandMsg_GetType", GAME_STDCALL(DialogCommandMsg_GetType)},
-    {0x44B3E0, "auto_mission", "DialogCommandCallback_GetType", GAME_STDCALL(DialogCommandCallback_GetType)},
-    {0x44B3F0, "auto_mission", "DialogCommandMsg_Destruct", GAME_MEMBER(DialogCommandMsg_Destruct)},
-    {0x44B4D0, "auto_mission", "DialogCommandCallback_Destruct", GAME_MEMBER(DialogCommandCallback_Destruct)},
-    {0x44C060, "auto_mission", "DialogCommand_WriteBase", GAME_MEMBER(DialogCommand_WriteBase)},
-    {0x44C2F0, "auto_mission", "DialogCommandPause_Write", GAME_MEMBER(DialogCommandPause_Write)},
-    {0x44C340, "auto_mission", "DialogCommandCallback_Write", GAME_MEMBER(DialogCommandCallback_Write)},
-    {0x467170, "auto_mission", "CommandRegistry_FindByName", GAME_MEMBER(CommandRegistry_FindByName)},
-    {0x468560, "auto_mission", "CommandTarget_InitPosition", GAME_MEMBER(CommandTarget_InitPosition)},
-    {0x470440, "auto_mission", "GameplayModifiers_PowerupMultiplier", GAME_MEMBER(GameplayModifiers_PowerupMultiplier)},
-    {0x47D2E0, "auto_mission", "Record4C_Copy", GAME_MEMBER(Record4C_Copy)},
+    {EXE_ROW(fn::mission::DialogCommandCallback_Read), "auto_mission", "DialogCommandCallback_Read", GAME_MEMBER(DialogCommandCallback_Read)},
+    {EXE_ROW(fn::mission::DialogCommandMsg_GetType), "auto_mission", "DialogCommandMsg_GetType", GAME_STDCALL(DialogCommandMsg_GetType)},
+    {EXE_ROW(fn::mission::DialogCommandCallback_GetType), "auto_mission", "DialogCommandCallback_GetType", GAME_STDCALL(DialogCommandCallback_GetType)},
+    {EXE_ROW(fn::mission::DialogCommandMsg_Destruct), "auto_mission", "DialogCommandMsg_Destruct", GAME_MEMBER(DialogCommandMsg_Destruct)},
+    {EXE_ROW(fn::mission::DialogCommandCallback_Destruct), "auto_mission", "DialogCommandCallback_Destruct", GAME_MEMBER(DialogCommandCallback_Destruct)},
+    {EXE_ROW(fn::other::BSP_DialogCommand_WriteBase), "auto_mission", "DialogCommand_WriteBase", GAME_MEMBER(DialogCommand_WriteBase)},
+    {EXE_ROW(fn::mission::DialogCommandPause_Write), "auto_mission", "DialogCommandPause_Write", GAME_MEMBER(DialogCommandPause_Write)},
+    {EXE_ROW(fn::mission::DialogCommandCallback_Write), "auto_mission", "DialogCommandCallback_Write", GAME_MEMBER(DialogCommandCallback_Write)},
+    {EXE_ROW(fn::commandRegistry::findByName), "auto_mission", "CommandRegistry_FindByName", GAME_MEMBER(CommandRegistry_FindByName)},
+    {EXE_ROW(fn::planes::targetOfPlace), "auto_mission", "CommandTarget_InitPosition", GAME_MEMBER(CommandTarget_InitPosition)},
+    {EXE_ROW(fn::sea::scatterModifier), "auto_mission", "GameplayModifiers_PowerupMultiplier", GAME_MEMBER(GameplayModifiers_PowerupMultiplier)},
+    {EXE_ROW(fn::other::BSP_Record4C_Copy), "auto_mission", "Record4C_Copy", GAME_MEMBER(Record4C_Copy)},
 };
 extern "C" const x32::Fn k3a_0044C060 = GAME_MEMBER(DialogCommand_WriteBase); extern "C" void k3_0044C060(x32::Cpu& c) { k3a_0044C060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00467170 = GAME_MEMBER(CommandRegistry_FindByName); extern "C" void k3_00467170(x32::Cpu& c) { k3a_00467170(c); }   // K3 direct target

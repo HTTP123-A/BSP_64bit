@@ -500,7 +500,7 @@ void HudUnitView_UpdateOrderAndView(s32 value, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x651800, "auto_menu", "HudUnitView_UpdateOrderAndView", GAME_MEMBER(HudUnitView_UpdateOrderAndView)},
+    {EXE_ROW(fn::menu::HudUnitView_UpdateOrderAndView), "auto_menu", "HudUnitView_UpdateOrderAndView", GAME_MEMBER(HudUnitView_UpdateOrderAndView)},
 };
 const bool installed = install(rows);
 }  // namespace

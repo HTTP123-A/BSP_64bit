@@ -5,6 +5,6 @@
 namespace game::h43f7f0 {
 
 namespace exe {
-inline bool UnitInstance_ApplyHitRecord(Word self, Word a1) { return call<bool>(0x8777D0, self, {a1}); }
+inline bool UnitInstance_ApplyHitRecord(Word self, Word a1) { return call<bool>(game::exe::fn::unitInstance::applyHitRecord, self, {a1}); }
 }
 }

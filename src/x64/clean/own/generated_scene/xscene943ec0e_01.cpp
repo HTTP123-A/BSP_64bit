@@ -194,7 +194,7 @@ void function_950C90() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -232,9 +232,9 @@ void SceneFile_ReadTrafficItem(SceneFile* self, SceneTokenizer* sceneTokenizer) 
     exe::SceneTokenizer_ExpectToken(sceneTokenizer, kText_item);
     String string{};
     exe::NativeString_Assign(&string, exe::SceneTokenizer_ReadToken(sceneTokenizer));
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer, 0xce4d38);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer, s32(game::exe::var::rdata::rdata_CE4D38));
     exe::SceneTokenizer_ExpectToken(sceneTokenizer, kText_path);
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer, 0xce55bc);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer, s32(game::exe::var::rdata::rdata_CE55BC));
     auto* token = exe::SceneTokenizer_ReadToken(sceneTokenizer);
     TrafficRecord* pathInterfaceForKind{};
     if (token && *token != 0) {
@@ -253,23 +253,23 @@ void SceneFile_ReadTrafficItem(SceneFile* self, SceneTokenizer* sceneTokenizer) 
         exe::TrafficRecord_ApplyProperties(record, &scenePropertyBag);
         exe::ScenePropertyBag_DestroyOwnedRecords(&scenePropertyBag);
     }
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer, 0xce4cd4);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer, s32(game::exe::var::rdata::rdata_CE4CD4));
     string.destroy();
 }
 
 x32::Rep rows[] = {
-    {0x943EC0, "auto_scene", "SpawnManager_RemoveRequestForEntity", GAME_MEMBER(SpawnManager_RemoveRequestForEntity)},
-    {0x945820, "auto_scene", "spawn_manager_construct", GAME_MEMBER(spawn_manager_construct)},
-    {0x9467B0, "auto_scene", "members_resource_usage", GAME_MEMBER(members_resource_usage)},
-    {0x946870, "auto_scene", "members_resource_usage_for_player", GAME_MEMBER(members_resource_usage_for_player)},
-    {0x9469F0, "auto_scene", "queued_resource_usage_for_team", GAME_STDCALL(queued_resource_usage_for_team)},
-    {0x9496A0, "auto_scene", "spawn_manager_destroy", GAME_MEMBER(spawn_manager_destroy)},
-    {0x94CA10, "auto_scene", "ordered_map_delete_subtree", GAME_MEMBER(ordered_map_delete_subtree)},
-    {0x94CA40, "auto_scene", "ordered_map_destruct", GAME_MEMBER(ordered_map_destruct)},
-    {0x950240, "auto_scene", "scene_text_chunk_list_write", GAME_MEMBER(scene_text_chunk_list_write)},
-    {0x950C90, "auto_scene", "function_950C90", GAME_STDCALL(function_950C90)},
-    {0x951220, "auto_scene", "TrafficRecordVector_CreateRecord", GAME_MEMBER(TrafficRecordVector_CreateRecord)},
-    {0x9512F0, "auto_scene", "SceneFile_ReadTrafficItem", GAME_MEMBER(SceneFile_ReadTrafficItem)},
+    {EXE_ROW(fn::scene::SpawnManager_RemoveRequestForEntity), "auto_scene", "SpawnManager_RemoveRequestForEntity", GAME_MEMBER(SpawnManager_RemoveRequestForEntity)},
+    {EXE_ROW(fn::scene::spawn_manager_construct), "auto_scene", "spawn_manager_construct", GAME_MEMBER(spawn_manager_construct)},
+    {EXE_ROW(fn::scene::members_resource_usage_009467b0), "auto_scene", "members_resource_usage", GAME_MEMBER(members_resource_usage)},
+    {EXE_ROW(fn::units::pointsOfRequest), "auto_scene", "members_resource_usage_for_player", GAME_MEMBER(members_resource_usage_for_player)},
+    {EXE_ROW(fn::files::queued_resource_usage_for_team_009469f0), "auto_scene", "queued_resource_usage_for_team", GAME_STDCALL(queued_resource_usage_for_team)},
+    {EXE_ROW(fn::scene::spawn_manager_destroy), "auto_scene", "spawn_manager_destroy", GAME_MEMBER(spawn_manager_destroy)},
+    {EXE_ROW(fn::other::ordered_map_delete_subtree_0094ca10), "auto_scene", "ordered_map_delete_subtree", GAME_MEMBER(ordered_map_delete_subtree)},
+    {EXE_ROW(fn::ordered::mapDestruct), "auto_scene", "ordered_map_destruct", GAME_MEMBER(ordered_map_destruct)},
+    {EXE_ROW(fn::scene::scene_text_chunk_list_write), "auto_scene", "scene_text_chunk_list_write", GAME_MEMBER(scene_text_chunk_list_write)},
+    {EXE_ROW(fn::scene::function_950C90), "auto_scene", "function_950C90", GAME_STDCALL(function_950C90)},
+    {EXE_ROW(fn::other::BSP_TrafficRecordVector_CreateRecord), "auto_scene", "TrafficRecordVector_CreateRecord", GAME_MEMBER(TrafficRecordVector_CreateRecord)},
+    {EXE_ROW(fn::files::BSP_SceneFile_ReadTrafficItem), "auto_scene", "SceneFile_ReadTrafficItem", GAME_MEMBER(SceneFile_ReadTrafficItem)},
 };
 extern "C" const x32::Fn k3a_009467B0 = GAME_MEMBER(members_resource_usage); extern "C" void k3_009467B0(x32::Cpu& c) { k3a_009467B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00946870 = GAME_MEMBER(members_resource_usage_for_player); extern "C" void k3_00946870(x32::Cpu& c) { k3a_00946870(c); }   // K3 direct target

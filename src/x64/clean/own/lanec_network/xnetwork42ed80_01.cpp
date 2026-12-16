@@ -1,6 +1,7 @@
 // xnetwork42ed80_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork42ed80_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork42ed80 {
@@ -40,7 +41,7 @@ void enter_4AD5E0(Cpu& c) {
     word10 = 1;
     word14 = eax;
     ecx = edi;
-    enter(c, entry - 0x14, 0x41DD40u, 0x4AD61Eu);  // NativeString_Resize
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4AD5E0 + 0x3E);  // NativeString_Resize
     if (memory<u32>(ebp) == 0) goto at4AD637;
     ecx = memory<u32>(edi);
     edx = memory<u32>(ebp + 4);
@@ -48,7 +49,7 @@ void enter_4AD5E0(Cpu& c) {
     word10 = ecx;
     word14 = edx;
     word18 = eax;
-    enter(c, entry - 0x18, 0xBF7680u, 0x4AD634u);  // _memcpy
+    enter(c, entry - 0x18, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4AD5E0 + 0x54);  // _memcpy
 at4AD637:
     ecx = memory<u32>(ebp + 8);
     setLow(edx, part<u8>(arg5, 0));
@@ -87,7 +88,7 @@ void HudPlaneSpawnScreen_AttachPlane(HudPlaneSpawnScreen* self, Observer* observ
         }
         else {
             exe::CameraMover_ConstructBase(new_);
-            new_->field_0 = 0xcf4930;
+            new_->field_0 = game::exe::var::rdata::rdata_CF4930;
             new_->field_10 = kTable_HudPlaneSpawnScreen;
             new_->field_24 = kTable_HudPlaneSpawnScreen_;
             new_->field_170 = kTable_HudPlaneSpawnScreen__;
@@ -369,7 +370,7 @@ PlaneNeighbours* PlaneNeighbours_Construct(PlaneNeighbours* self, s32 arg1) {
     self->field_8C = 2.0f;
     self->field_90 = 1.0f;
     self->field_94 = 4e+02f;
-    self->field_98 = exe::Math_TangentX87Float(0x3db2b8c3);
+    self->field_98 = exe::Math_TangentX87Float(s32(floatBits(0.08726647f)));
     self->field_A0 = 0;
     self->field_A4 = 0;
     self->field_A8 = 0;
@@ -449,7 +450,7 @@ void STL_Vector_InsertN(Object_8* self, u32, s32 arg2, u32 arg3, s32 arg4) {
             const s32 value4 = (self->field_8 - value_4) / 20;
             value3 = value4;
         }
-        if (u32(0xccccccc - value3) < arg3) exe::function_420250();
+        if (u32(s32(maxItems(20)) - value3) < arg3) exe::function_420250();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -480,7 +481,7 @@ void STL_Vector_InsertN(Object_8* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value12 = value >> 1;
-            u32 value13 = u32(0xccccccc - value12) >= value ? u32(s32(value) + value12) : 0u;
+            u32 value13 = u32(s32(maxItems(20)) - value12) >= value ? u32(s32(value) + value12) : 0u;
             s32 value14{};
             if (value_4 == 0) {
                 value14 = 0;
@@ -648,30 +649,41 @@ void DirectionalLight_SetShadowOwner(DirectionalLight* self, Object_11* owner) {
 }
 
 x32::Rep rows[] = {
-    {0x47BC00, "lanec_network", "function_47BC00", GAME_MEMBER(function_47BC00)},
-    {0x4AD5E0, "lanec_network", "sub_4AD5E0", enter_4AD5E0},
-    {0x519DC0, "lanec_network", "STL_inst", GAME_MEMBER(STL_inst)},
-    {0x60CF90, "lanec_network", "HudPlaneSpawnScreen_AttachPlane", GAME_MEMBER(HudPlaneSpawnScreen_AttachPlane)},
-    {0x689FE0, "lanec_network", "InGameInterface_SetTorpedoBoatInputContexts", GAME_STDCALL(InGameInterface_SetTorpedoBoatInputContexts)},
-    {0x6A1560, "lanec_network", "STL_Tree_MapIndex_IntKey_N18A", GAME_MEMBER(STL_Tree_MapIndex_IntKey_N18A)},
-    {0x6A19A0, "lanec_network", "STL_StringDescriptorVectorPair_Construct", GAME_MEMBER(STL_StringDescriptorVectorPair_Construct)},
-    {0x6A45C0, "lanec_network", "STL_DescriptorVectorMap_Index_N28", GAME_MEMBER(STL_DescriptorVectorMap_Index_N28)},
-    {0x6A5AA0, "lanec_network", "STL_IntScalarTreeMap_Index_N20", GAME_MEMBER(STL_IntScalarTreeMap_Index_N20)},
-    {0x6AC2F0, "lanec_network", "function_6AC2F0", GAME_STDCALL(function_6AC2F0)},
-    {0x6ACD80, "lanec_network", "STL_List_PushBack", GAME_MEMBER(STL_List_PushBack)},
-    {0x7880A0, "lanec_network", "function_7880A0", GAME_CDECL(function_7880A0)},
-    {0x796980, "lanec_network", "function_796980", GAME_STDCALL(function_796980)},
-    {0x7BAF90, "lanec_network", "PlaneUnitInstance_InitControlBlock", GAME_MEMBER(PlaneUnitInstance_InitControlBlock)},
-    {0x7E1E20, "lanec_network", "PlaneNeighbours_Construct", GAME_MEMBER(PlaneNeighbours_Construct)},
-    {0x8399B0, "lanec_network", "STL_FillSettingsKeyedStrings", GAME_CDECL(STL_FillSettingsKeyedStrings)},
-    {0x839FD0, "lanec_network", "STL_UninitializedFillNSettingsKeyedStrings", GAME_REGISTERS(STL_UninitializedFillNSettingsKeyedStrings)},
-    {0x83AB40, "lanec_network", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x84FC50, "lanec_network", "function_84FC50", GAME_MEMBER(function_84FC50)},
-    {0x8500F0, "lanec_network", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
-    {0xAD4540, "lanec_network", "STL_Tree_LboundU16", GAME_MEMBER(STL_Tree_LboundU16)},
-    {0xAD4AA0, "lanec_network", "STL_Tree_InsertUnique", GAME_MEMBER(STL_Tree_InsertUnique)},
-    {0xB7BDF0, "lanec_network", "DirectionalLight_SetShadowOwner", GAME_MEMBER(DirectionalLight_SetShadowOwner)},
+    {EXE_ROW(fn::menu::fn_47BC00), "lanec_network", "function_47BC00", GAME_MEMBER(function_47BC00)},
+    {s32(game::exe::fn::shared::fn_4AD5E0), "lanec_network", "sub_4AD5E0", enter_4AD5E0},
+    {EXE_ROW(fn::other::STL_inst_00519dc0), "lanec_network", "STL_inst", GAME_MEMBER(STL_inst)},
+    {EXE_ROW(fn::planes::BSP_HudPlaneSpawnScreen_AttachPlane), "lanec_network", "HudPlaneSpawnScreen_AttachPlane", GAME_MEMBER(HudPlaneSpawnScreen_AttachPlane)},
+    {EXE_ROW(fn::weapons::BSP_InGameInterface_SetTorpedoBoatInputContexts), "lanec_network", "InGameInterface_SetTorpedoBoatInputContexts", GAME_STDCALL(InGameInterface_SetTorpedoBoatInputContexts)},
+    {EXE_ROW(fn::other::STL_Tree_MapIndex_IntKey_N18A_006a1560), "lanec_network", "STL_Tree_MapIndex_IntKey_N18A", GAME_MEMBER(STL_Tree_MapIndex_IntKey_N18A)},
+    {EXE_ROW(fn::script::STL_StringDescriptorVectorPair_Construct_006A19A), "lanec_network", "STL_StringDescriptorVectorPair_Construct", GAME_MEMBER(STL_StringDescriptorVectorPair_Construct)},
+    {EXE_ROW(fn::script::STL_DescriptorVectorMap_Index_N28_006A45C0), "lanec_network", "STL_DescriptorVectorMap_Index_N28", GAME_MEMBER(STL_DescriptorVectorMap_Index_N28)},
+    {EXE_ROW(fn::other::STL_IntScalarTreeMap_Index_N20_006A5AA0), "lanec_network", "STL_IntScalarTreeMap_Index_N20", GAME_MEMBER(STL_IntScalarTreeMap_Index_N20)},
+    {EXE_ROW(fn::ships::fn_6AC2F0), "lanec_network", "function_6AC2F0", GAME_STDCALL(function_6AC2F0)},
+    {EXE_ROW(fn::other::STL_List_PushBack_006acd80), "lanec_network", "STL_List_PushBack", GAME_MEMBER(STL_List_PushBack)},
+    {EXE_ROW(fn::network::fn_7880A0), "lanec_network", "function_7880A0", GAME_CDECL(function_7880A0)},
+    {EXE_ROW(fn::menu::fn_796980), "lanec_network", "function_796980", GAME_STDCALL(function_796980)},
+    {EXE_ROW(fn::planes::BSP_PlaneUnitInstance_InitControlBlock), "lanec_network", "PlaneUnitInstance_InitControlBlock", GAME_MEMBER(PlaneUnitInstance_InitControlBlock)},
+    {EXE_ROW(fn::planes::BSP_PlaneNeighbours_Construct), "lanec_network", "PlaneNeighbours_Construct", GAME_MEMBER(PlaneNeighbours_Construct)},
+    {EXE_ROW(fn::other::STL_FillSettingsKeyedStrings_008399B0), "lanec_network", "STL_FillSettingsKeyedStrings", GAME_CDECL(STL_FillSettingsKeyedStrings)},
+    {EXE_ROW(fn::app::STL_UninitializedFillNSettingsKeyedStrings_00839), "lanec_network", "STL_UninitializedFillNSettingsKeyedStrings", GAME_REGISTERS(STL_UninitializedFillNSettingsKeyedStrings)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_0083AB40), "lanec_network", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::scene::fn_84FC50), "lanec_network", "function_84FC50", GAME_MEMBER(function_84FC50)},
+    {EXE_ROW(fn::network::STL_Tree_BuyNode), "lanec_network", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
+    {EXE_ROW(fn::other::STL_Tree_LboundU16_00ad4540), "lanec_network", "STL_Tree_LboundU16", GAME_MEMBER(STL_Tree_LboundU16)},
+    {EXE_ROW(fn::other::STL_Tree_InsertUnique_00ad4aa0), "lanec_network", "STL_Tree_InsertUnique", GAME_MEMBER(STL_Tree_InsertUnique)},
+    {EXE_ROW(fn::render::BSP_DirectionalLight_SetShadowOwner), "lanec_network", "DirectionalLight_SetShadowOwner", GAME_MEMBER(DirectionalLight_SetShadowOwner)},
 };
+extern "C" const x32::Fn k3a_006A19A0 = GAME_MEMBER(STL_StringDescriptorVectorPair_Construct); extern "C" void k3_006A19A0(x32::Cpu& c) { k3a_006A19A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A45C0 = GAME_MEMBER(STL_DescriptorVectorMap_Index_N28); extern "C" void k3_006A45C0(x32::Cpu& c) { k3a_006A45C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006AC2F0 = GAME_STDCALL(function_6AC2F0); extern "C" void k3_006AC2F0(x32::Cpu& c) { k3a_006AC2F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006ACD80 = GAME_MEMBER(STL_List_PushBack); extern "C" void k3_006ACD80(x32::Cpu& c) { k3a_006ACD80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007880A0 = GAME_CDECL(function_7880A0); extern "C" void k3_007880A0(x32::Cpu& c) { k3a_007880A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00796980 = GAME_STDCALL(function_796980); extern "C" void k3_00796980(x32::Cpu& c) { k3a_00796980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008399B0 = GAME_CDECL(STL_FillSettingsKeyedStrings); extern "C" void k3_008399B0(x32::Cpu& c) { k3a_008399B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0083AB40 = GAME_MEMBER(STL_Vector_InsertN); extern "C" void k3_0083AB40(x32::Cpu& c) { k3a_0083AB40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD4540 = GAME_MEMBER(STL_Tree_LboundU16); extern "C" void k3_00AD4540(x32::Cpu& c) { k3a_00AD4540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD4AA0 = GAME_MEMBER(STL_Tree_InsertUnique); extern "C" void k3_00AD4AA0(x32::Cpu& c) { k3a_00AD4AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7BDF0 = GAME_MEMBER(DirectionalLight_SetShadowOwner); extern "C" void k3_00B7BDF0(x32::Cpu& c) { k3a_00B7BDF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

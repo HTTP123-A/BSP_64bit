@@ -20,13 +20,13 @@ inline double rnd3(double v) {
 template <class E>
 u32 pot_leaf_index_722fb0(E& e, u32 n, u32 d) {
     const float q = st(rnd3((double)(i32)n / (double)(i32)d));
-    const float L = st(e.call_st0in(0xBFA910, 0, (double)q, nullptr, 0, RET_ST0).st0);
-    const float t = st(rnd3(rnd3((double)L / (double)e.rf(0xE19BE0)) + 1.0));
+    const float L = st(e.call_st0in(::game::exe::fn::other::LIBCRT_unmatched_00bfa910, 0, (double)q, nullptr, 0, RET_ST0).st0);
+    const float t = st(rnd3(rnd3((double)L / (double)e.rf(::game::exe::var::data::data_E19BE0)) + 1.0));
     const double td = t;
     u32 a[2];
     std::memcpy(a, &td, 8);
-    const float c = st(e.call_crt(0xBFA7B0, a, 2).st0);
-    const i32 k = (i32)e.call_st0in(0xBF7420, 0, (double)c, nullptr, 0, RET_EAX).eax;
+    const float c = st(e.call_crt(::game::exe::fn::other::LIBCRT_unmatched_00bfa7b0, a, 2).st0);
+    const i32 k = (i32)e.call_st0in(::game::exe::fn::other::LIBCRT_unmatched_00bf7420, 0, (double)c, nullptr, 0, RET_EAX).eax;
     const u32 p = 1u << ((u32)(k - 1) & 31u);
     const u32 x = n + n - p;
     if ((i32)x < (i32)p) return x + p - 1u;
@@ -47,7 +47,7 @@ u32 vsub_cell_walk_aec120(E& e, u32 s, u32 out) {
     e.w32(I + 0x4, e.r32(a + 4));
     e.w32(I + 0x8, e.r32(b));
     e.w32(I + 0xC, e.r32(b + 4));
-    call_v(e, 0xAEB430, I, {});                                       // vsub_iter_init
+    call_v(e, ::game::exe::fn::scene::vsub_iter_init, I, {});                                       // vsub_iter_init
     e.w32(I + 0x34, 0);
     e.w32(I + 0x38, e.r32(I + 0x20));
     e.w32(I + 0x3C, e.r32(I + 0x24));
@@ -55,7 +55,7 @@ u32 vsub_cell_walk_aec120(E& e, u32 s, u32 out) {
     e.w32(I + 0x40, 0);
     e.w32(I + 0x44, 0);
     e.w32(I + 0x4C, e.r32(I + 0x4));
-    float g = st(call_d(e, 0xAEBDE0, s, {a}));                        // vsub_ground
+    float g = st(call_d(e, ::game::exe::fn::other::vsub_ground_00aebde0, s, {a}));                        // vsub_ground
     const u32 s70 = e.r32(s + 0x70);
     if ((double)g > (double)fbits(s70)) {
         e.w32(out, e.r32(a));
@@ -65,9 +65,9 @@ u32 vsub_cell_walk_aec120(E& e, u32 s, u32 out) {
         return 1;
     }
     u32 hit;
-    if (!(0.001 >= (double)e.rf(I + 0x30)) && (call_i(e, 0xAEB680, I, {}) & 0xFF)) {   // vsub_iter_crosses
-        call_v(e, 0xAEAB30, I, {});                                   // vsub_iter_snap
-        if ((i32)e.r32(I + 0x74) > 0) g = st(call_d(e, 0xAEBDE0, s, {I + 0x48}));
+    if (!(0.001 >= (double)e.rf(I + 0x30)) && (call_i(e, ::game::exe::fn::scene::vsub_iter_crosses, I, {}) & 0xFF)) {   // vsub_iter_crosses
+        call_v(e, ::game::exe::fn::other::vsub_iter_snap_00aeab30, I, {});                                   // vsub_iter_snap
+        if ((i32)e.r32(I + 0x74) > 0) g = st(call_d(e, ::game::exe::fn::other::vsub_ground_00aebde0, s, {I + 0x48}));
         e.w32(s + 0x08, e.r32(I + 0x48));
         e.w32(s + 0x0C, e.r32(I + 0x4C));
         e.wf(s + 0x2C, g);
@@ -76,17 +76,17 @@ u32 vsub_cell_walk_aec120(E& e, u32 s, u32 out) {
             const float i38 = e.rf(I + 0x38), i3c = e.rf(I + 0x3C);
             const float m = (i3c > i38) ? i38 : i3c;
             if (!(e.rf(I + 0x30) >= m)) {
-                hit = call_i(e, 0xAEC050, s, {b, x87copy(e.r32(s + 0x74))});   // vsub_cell_last
+                hit = call_i(e, ::game::exe::fn::scene::vsub_cell_last, s, {b, x87copy(e.r32(s + 0x74))});   // vsub_cell_last
                 break;
             }
-            call_v(e, 0xAEB6D0, I, {});                               // vsub_iter_step
+            call_v(e, ::game::exe::fn::scene::vsub_iter_step, I, {});                               // vsub_iter_step
             e.w32(s + 0x18, e.r32(I + 0x60));
             e.w32(s + 0x1C, e.r32(I + 0x64));
             e.w32(s + 0x24, e.r32(I + 0x6C));
             e.w32(s + 0x20, e.r32(I + 0x68));
             e.w32(s + 0x28, e.r32(I + 0x70));
             const float h = st(rnd3(rnd3((double)e.rf(s + 0x78) * (double)e.rf(I + 0x34)) + (double)e.rf(s + 0x70)));
-            if (call_i(e, 0xAEC090, s, {I + 0x50, x87copy(bitsf(h))}) & 0xFF) {  // vsub_cell_edge
+            if (call_i(e, ::game::exe::fn::scene::vsub_cell_edge, s, {I + 0x50, x87copy(bitsf(h))}) & 0xFF) {  // vsub_cell_edge
                 hit = 1;
                 break;
             }
@@ -98,7 +98,7 @@ u32 vsub_cell_walk_aec120(E& e, u32 s, u32 out) {
             e.w32(s + 0x34, x87copy(e.r32(s + 0x38)));
         }
     } else {
-        hit = call_i(e, 0xAEBFF0, s, {a, b, x87copy(s70), x87copy(e.r32(s + 0x74))});   // vsub_cell_whole
+        hit = call_i(e, ::game::exe::fn::other::vsub_cell_whole_00aebff0, s, {a, b, x87copy(s70), x87copy(e.r32(s + 0x74))});   // vsub_cell_whole
     }
     e.local_release(mark);
     if (!(hit & 0xFF)) return 0;
@@ -141,13 +141,13 @@ u32 vsub_tile_aec3f0(E& e, u32 s) {
     e.w32(box + 0x0C, x87copy(bitsf(C32)));
     e.w32(box + 0x10, e.r32(s + 0x44));
     e.w32(box + 0x14, x87copy(bitsf(D32)));
-    call_i(e, 0xAEBD20, box, {lo, hi});                               // vsub_clip box to [0,32]^2 (al unused)
+    call_i(e, ::game::exe::fn::other::vsub_clip_00aebd20, box, {lo, hi});                               // vsub_clip box to [0,32]^2 (al unused)
     e.w32(src, cell);
     e.w32(src + 4, e.r32(s + 0xC));
-    call_v(e, 0xAEAE70, w, {src});                                    // walk object copy-construct
+    call_v(e, ::game::exe::fn::scene::function_AEAE70, w, {src});                                    // walk object copy-construct
     for (u32 k = 0; k < 0x18; k += 4) e.w32(w + 0x48 + k, e.r32(box + k));
-    call_v(e, 0xAEB7E0, w, {});                                       // segment a/b/len from the box
-    const u32 hit = call_i(e, 0xAEC120, w, {out}) & 0xFF;             // vsub_cell_walk
+    call_v(e, ::game::exe::fn::scene::function_AEB7E0, w, {});                                       // segment a/b/len from the box
+    const u32 hit = call_i(e, ::game::exe::fn::other::vsub_cell_walk_00aec120, w, {out}) & 0xFF;             // vsub_cell_walk
     u32 r = 0;
     if (hit) {
         e.w32(s + 0x4C, e.r32(out + 4));
@@ -173,7 +173,7 @@ u32 vsub_tile_walk_aec7c0(E& e, u32 s, u32 out) {
     e.w32(I + 0x4, e.r32(a + 4));
     e.w32(I + 0x8, e.r32(b));
     e.w32(I + 0xC, e.r32(b + 4));
-    call_v(e, 0xAEB430, I, {});                                       // vsub_iter_init
+    call_v(e, ::game::exe::fn::scene::vsub_iter_init, I, {});                                       // vsub_iter_init
     e.w32(I + 0x34, 0);
     e.w32(I + 0x38, e.r32(I + 0x20));
     e.w32(I + 0x3C, e.r32(I + 0x24));
@@ -190,8 +190,8 @@ u32 vsub_tile_walk_aec7c0(E& e, u32 s, u32 out) {
         return 1;
     }
     u32 hit;
-    if (!(0.001 >= (double)e.rf(I + 0x30)) && (call_i(e, 0xAEB680, I, {}) & 0xFF)) {   // vsub_iter_crosses
-        call_v(e, 0xAEAB30, I, {});                                   // vsub_iter_snap
+    if (!(0.001 >= (double)e.rf(I + 0x30)) && (call_i(e, ::game::exe::fn::scene::vsub_iter_crosses, I, {}) & 0xFF)) {   // vsub_iter_crosses
+        call_v(e, ::game::exe::fn::other::vsub_iter_snap_00aeab30, I, {});                                   // vsub_iter_snap
         e.w32(s + 0x10, e.r32(I + 0x48));
         e.w32(s + 0x14, e.r32(I + 0x4C));
         e.w32(s + 0x20, e.r32(I + 0x48));
@@ -202,16 +202,16 @@ u32 vsub_tile_walk_aec7c0(E& e, u32 s, u32 out) {
             const float i38 = e.rf(I + 0x38), i3c = e.rf(I + 0x3C);
             const float m = (i3c > i38) ? i38 : i3c;
             if (!(e.rf(I + 0x30) >= m)) {
-                hit = call_i(e, 0xAEC700, s, {b, x87copy(e.r32(s + 0x80))});   // vsub_tile_last
+                hit = call_i(e, ::game::exe::fn::scene::vsub_tile_last, s, {b, x87copy(e.r32(s + 0x80))});   // vsub_tile_last
                 break;
             }
-            call_v(e, 0xAEB6D0, I, {});                               // vsub_iter_step
+            call_v(e, ::game::exe::fn::scene::vsub_iter_step, I, {});                               // vsub_iter_step
             e.w32(s + 0x34, e.r32(I + 0x5C));
             e.w32(s + 0x30, e.r32(I + 0x58));
             e.wf(s + 0x44, st(rnd3(rnd3((double)e.rf(s + 0x84) * (double)e.rf(I + 0x34)) + (double)e.rf(s + 0x7C))));
             e.w32(s + 0x28, e.r32(I + 0x50));
             e.w32(s + 0x2C, e.r32(I + 0x54));
-            if (call_i(e, 0xAEC3F0, s, {}) & 0xFF) {                  // vsub_tile
+            if (call_i(e, ::game::exe::fn::other::vsub_tile_00aec3f0, s, {}) & 0xFF) {                  // vsub_tile
                 hit = 1;
                 break;
             }
@@ -223,7 +223,7 @@ u32 vsub_tile_walk_aec7c0(E& e, u32 s, u32 out) {
             e.w32(s + 0x40, x87copy(e.r32(s + 0x44)));
         }
     } else {
-        hit = call_i(e, 0xAEC660, s, {a, b, x87copy(s7c), x87copy(e.r32(s + 0x80))});   // vsub_tile_whole
+        hit = call_i(e, ::game::exe::fn::scene::vsub_tile_whole, s, {a, b, x87copy(s7c), x87copy(e.r32(s + 0x80))});   // vsub_tile_whole
     }
     e.local_release(mark);
     if (!(hit & 0xFF)) return 0;
@@ -246,8 +246,8 @@ u32 vsub_vertical_aecc40(E& e, u32 s, u32 p, u32 q, u32 out) {
     const u32 v = e.local(12), A = e.local(12), B = e.local(12), O = e.local(12);
     auto to_local = [&](u32 pt) {
         const u32 node = call_i(e, vfn(e, s, 0x40), s, {});
-        const u32 M = call_i(e, 0xB6E0D0, node, {});                   // Node_GetInverseWorldMatrix
-        return call_i(e, 0x4142E0, pt, {v, M});                        // Vector3f_TransformAffinePoint -> out
+        const u32 M = call_i(e, ::game::exe::fn::physics::matrixToPart, node, {});                   // Node_GetInverseWorldMatrix
+        return call_i(e, ::game::exe::fn::ship::showImpact, pt, {v, M});                        // Vector3f_TransformAffinePoint -> out
     };
     u32 r = to_local(p);
     const float plx = fbits(x87copy(e.r32(r))), plz = fbits(x87copy(e.r32(r + 8)));
@@ -280,12 +280,12 @@ u32 vsub_vertical_aecc40(E& e, u32 s, u32 p, u32 q, u32 out) {
             return 1;
         }
     }
-    const u32 hit = e.call(0xAECA60, s, std::initializer_list<u32>{B, O}.begin(), 2, RET_EAX, A).eax & 0xFF;   // vsub_subwalk
+    const u32 hit = e.call(::game::exe::fn::scene::vsub_subwalk, s, std::initializer_list<u32>{B, O}.begin(), 2, RET_EAX, A).eax & 0xFF;   // vsub_subwalk
     e.wf(O, st(rnd3(rnd3((double)e.rf(O) * sc) + (double)fbits(x87copy(e.r32(s + 0x80))))));
     e.wf(O + 8, st(rnd3(rnd3((double)e.rf(O + 8) * sc) + (double)e.rf(s + 0x84))));
     const u32 node = call_i(e, vfn(e, s, 0x40), s, {});
-    if (!(e.r8(node + 0x5C) & 2)) call_v(e, 0xB6DB70, node, {});         // Transform_RefreshWorldMatrix
-    r = call_i(e, 0x4142E0, O, {v, node + 0xF0});
+    if (!(e.r8(node + 0x5C) & 2)) call_v(e, ::game::exe::fn::node::refreshWorld, node, {});         // Transform_RefreshWorldMatrix
+    r = call_i(e, ::game::exe::fn::ship::showImpact, O, {v, node + 0xF0});
     const u32 w0 = e.r32(r), w1 = e.r32(r + 4), w2 = e.r32(r + 8);
     e.w32(out, w0);
     e.w32(out + 4, w1);

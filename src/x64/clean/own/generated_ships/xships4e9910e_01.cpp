@@ -62,9 +62,9 @@ void enter_4E9D40(Cpu& c) { enterPrivate(c, 4, [&] { return LandingPoint_CreateF
 void enter_4F0BE0(Cpu& c) { enterPrivate(c, 4, [&] { return Stationary_CreateFromScene(incoming<s32>(c.edx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<ScenePropertyBag*>(c, 2), incomingArgument<u32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x4E9910, "auto_ships", "SceneShipyard_RegisterStock", enter_4E9910},
-    {0x4E9D40, "auto_ships", "LandingPoint_CreateFromScene", enter_4E9D40},
-    {0x4F0BE0, "auto_ships", "Stationary_CreateFromScene", enter_4F0BE0},
+    {s32(game::exe::fn::ships::BSP_SceneShipyard_RegisterStock), "auto_ships", "SceneShipyard_RegisterStock", enter_4E9910},
+    {s32(game::exe::fn::planes::BSP_LandingPoint_CreateFromScene), "auto_ships", "LandingPoint_CreateFromScene", enter_4E9D40},
+    {s32(game::exe::fn::other::BSP_Stationary_CreateFromScene), "auto_ships", "Stationary_CreateFromScene", enter_4F0BE0},
 };
 const bool installed = install(rows);
 }  // namespace

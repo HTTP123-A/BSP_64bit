@@ -10,13 +10,13 @@ namespace {
 CloudRenderModel* CloudRenderModel_DeletingDestructor(CloudRenderModel* self, u32 arg1) {
     self->alpha0ac = kTable_CloudRenderModel;
     exe::function_BBE2D0(self);
-    if (arg1 & 1) exe::CloudRenderModelPool_Free(0x10909F4u, self);
+    if (arg1 & 1) exe::CloudRenderModelPool_Free(game::exe::var::data::data_10909F4, self);
     return self;
 }
 
 // BC54E0
 s32 CloudRenderModelPool_AllocateThunk() {
-    return exe::CloudRenderModelPool_Allocate(0x10909F4u);
+    return exe::CloudRenderModelPool_Allocate(game::exe::var::data::data_10909F4);
 }
 
 // BC54F0
@@ -131,20 +131,20 @@ CloudRenderModel* CloudRenderModel_Construct(CloudRenderModel* self, s32 arg1, R
 
 // BC5D50
 void CloudPlaneModelPool_FreeThunk(CloudPlaneModelPool* self) {
-    exe::CloudPlaneModelPool_Free(0x1090A2Cu, self);
+    exe::CloudPlaneModelPool_Free(game::exe::var::data::data_1090A2C, self);
 }
 
 // BC5D60
 CloudPlaneModel* CloudPlaneModel_DeletingDestructor(CloudPlaneModel* self, u32 arg1) {
     self->field_0 = kTable_CloudPlaneModel;
     exe::function_BC7BB0(self);
-    if (arg1 & 1) exe::CloudPlaneModelPool_Free(0x1090A2Cu, self);
+    if (arg1 & 1) exe::CloudPlaneModelPool_Free(game::exe::var::data::data_1090A2C, self);
     return self;
 }
 
 // BC6050
 s32 CloudPlaneModelPool_AllocateThunk() {
-    return exe::CloudPlaneModelPool_Allocate(0x1090A2Cu);
+    return exe::CloudPlaneModelPool_Allocate(game::exe::var::data::data_1090A2C);
 }
 
 // BC6060
@@ -270,8 +270,8 @@ void enter_BC64C0(Cpu& c) {
     u32 &low80 = memory<u32>(aligned - 0x80);
     word4 = ebp;
     ebp = (entry - 4);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xD7A260u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A260); x1 = {}; x1.u[0] = bits; }
     edx = arg1;
     low78 = ebx;
     low7C = esi;
@@ -358,7 +358,7 @@ atBC654A:
     ebx = memory<u8>(ecx + 0x30);
     fpu.push(memory<float>(ecx + 0x28));
     ebx = ebx << 8;
-    fpu.push(memory<double>(0xD64950u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D64950));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     c.cw = part<u16>(low50, 0);
     std::swap(fpu[0], fpu[1]);
@@ -530,18 +530,18 @@ LightningModel* LightningModel_DeletingDestructor(LightningModel* self, u32 arg1
 }
 
 x32::Rep rows[] = {
-    {0xBC51F0, "auto_effects", "CloudRenderModel_DeletingDestructor", GAME_MEMBER(CloudRenderModel_DeletingDestructor)},
-    {0xBC54E0, "auto_effects", "CloudRenderModelPool_AllocateThunk", GAME_STDCALL(CloudRenderModelPool_AllocateThunk)},
-    {0xBC54F0, "auto_effects", "CloudRenderModel_Construct", GAME_MEMBER(CloudRenderModel_Construct)},
-    {0xBC5D50, "auto_effects", "CloudPlaneModelPool_FreeThunk", GAME_MEMBER(CloudPlaneModelPool_FreeThunk)},
-    {0xBC5D60, "auto_effects", "CloudPlaneModel_DeletingDestructor", GAME_MEMBER(CloudPlaneModel_DeletingDestructor)},
-    {0xBC6050, "auto_effects", "CloudPlaneModelPool_AllocateThunk", GAME_STDCALL(CloudPlaneModelPool_AllocateThunk)},
-    {0xBC6060, "auto_effects", "CloudPlaneModel_Construct", GAME_MEMBER(CloudPlaneModel_Construct)},
-    {0xBC64C0, "auto_effects", "CloudPuff_WriteQuadVertices", enter_BC64C0},
-    {0xBC66B0, "auto_effects", "LightningSegment_WriteQuadVertices", GAME_STDCALL(LightningSegment_WriteQuadVertices)},
-    {0xBC6DF0, "auto_effects", "LightningModelPool_Free", GAME_MEMBER(LightningModelPool_Free)},
-    {0xBC6F60, "auto_effects", "LightningModelPool_FreeThunk", GAME_MEMBER(LightningModelPool_FreeThunk)},
-    {0xBC6F70, "auto_effects", "LightningModel_DeletingDestructor", GAME_MEMBER(LightningModel_DeletingDestructor)},
+    {EXE_ROW(fn::effects::CloudRenderModel_DeletingDestructor), "auto_effects", "CloudRenderModel_DeletingDestructor", GAME_MEMBER(CloudRenderModel_DeletingDestructor)},
+    {EXE_ROW(fn::render::BSP_CloudRenderModelPool_AllocateThunk), "auto_effects", "CloudRenderModelPool_AllocateThunk", GAME_STDCALL(CloudRenderModelPool_AllocateThunk)},
+    {EXE_ROW(fn::render::BSP_CloudRenderModel_Construct), "auto_effects", "CloudRenderModel_Construct", GAME_MEMBER(CloudRenderModel_Construct)},
+    {EXE_ROW(fn::effects::CloudPlaneModelPool_FreeThunk), "auto_effects", "CloudPlaneModelPool_FreeThunk", GAME_MEMBER(CloudPlaneModelPool_FreeThunk)},
+    {EXE_ROW(fn::effects::CloudPlaneModel_DeletingDestructor), "auto_effects", "CloudPlaneModel_DeletingDestructor", GAME_MEMBER(CloudPlaneModel_DeletingDestructor)},
+    {EXE_ROW(fn::models::BSP_CloudPlaneModelPool_AllocateThunk), "auto_effects", "CloudPlaneModelPool_AllocateThunk", GAME_STDCALL(CloudPlaneModelPool_AllocateThunk)},
+    {EXE_ROW(fn::models::BSP_CloudPlaneModel_Construct), "auto_effects", "CloudPlaneModel_Construct", GAME_MEMBER(CloudPlaneModel_Construct)},
+    {s32(game::exe::fn::ocean::BSP_CloudPuff_WriteQuadVertices), "auto_effects", "CloudPuff_WriteQuadVertices", enter_BC64C0},
+    {EXE_ROW(fn::effects::LightningSegment_WriteQuadVertices), "auto_effects", "LightningSegment_WriteQuadVertices", GAME_STDCALL(LightningSegment_WriteQuadVertices)},
+    {EXE_ROW(fn::render::BSP_LightningModelPool_Free), "auto_effects", "LightningModelPool_Free", GAME_MEMBER(LightningModelPool_Free)},
+    {EXE_ROW(fn::effects::LightningModelPool_FreeThunk), "auto_effects", "LightningModelPool_FreeThunk", GAME_MEMBER(LightningModelPool_FreeThunk)},
+    {EXE_ROW(fn::effects::LightningModel_DeletingDestructor_BC6F70), "auto_effects", "LightningModel_DeletingDestructor", GAME_MEMBER(LightningModel_DeletingDestructor)},
 };
 extern "C" const x32::Fn k3a_00BC54E0 = GAME_STDCALL(CloudRenderModelPool_AllocateThunk); extern "C" void k3_00BC54E0(x32::Cpu& c) { k3a_00BC54E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC54F0 = GAME_MEMBER(CloudRenderModel_Construct); extern "C" void k3_00BC54F0(x32::Cpu& c) { k3a_00BC54F0(c); }   // K3 direct target

@@ -125,12 +125,12 @@ void VehicleClass_ReadLuaFieldsThunk(VehicleClass* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x83A980, "auto_script", "function_83A980", GAME_MEMBER(function_83A980)},
-    {0x83A9E0, "auto_script", "function_83A9E0", GAME_MEMBER(function_83A9E0)},
-    {0x83B350, "auto_script", "function_83B350", GAME_MEMBER(function_83B350)},
-    {0x83B480, "auto_script", "function_83B480", GAME_MEMBER(function_83B480)},
-    {0x8429A0, "auto_script", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x8429C0, "auto_script", "VehicleClass_ReadLuaFieldsThunk", GAME_MEMBER(VehicleClass_ReadLuaFieldsThunk)},
+    {EXE_ROW(fn::script::fn_83A980), "auto_script", "function_83A980", GAME_MEMBER(function_83A980)},
+    {EXE_ROW(fn::script::fn_83A9E0), "auto_script", "function_83A9E0", GAME_MEMBER(function_83A9E0)},
+    {EXE_ROW(fn::script::fn_83B350), "auto_script", "function_83B350", GAME_MEMBER(function_83B350)},
+    {EXE_ROW(fn::script::fn_83B480), "auto_script", "function_83B480", GAME_MEMBER(function_83B480)},
+    {EXE_ROW(fn::script::CG_scalar_deleting_dtor_8429A0), "auto_script", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::script::VehicleClass_ReadLuaFieldsThunk), "auto_script", "VehicleClass_ReadLuaFieldsThunk", GAME_MEMBER(VehicleClass_ReadLuaFieldsThunk)},
 };
 extern "C" const x32::Fn k3a_0083A980 = GAME_MEMBER(function_83A980); extern "C" void k3_0083A980(x32::Cpu& c) { k3a_0083A980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0083A9E0 = GAME_MEMBER(function_83A9E0); extern "C" void k3_0083A9E0(x32::Cpu& c) { k3a_0083A9E0(c); }   // K3 direct target

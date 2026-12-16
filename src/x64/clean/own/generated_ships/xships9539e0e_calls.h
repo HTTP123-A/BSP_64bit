@@ -5,9 +5,9 @@
 #include "xships9539e0e_types.h"
 
 namespace game::xships9539e0e {
-inline Ref<Object_3>& g_E198C4 = global<Ref<Object_3>>(0xE198C4);
+inline Ref<Object_3>& g_E198C4 = global<Ref<Object_3>>(game::exe::var::view);
 namespace exe {
-inline bool UnitInstance_IsAliveAndVisible(Word self) { return callVia<bool>(k3_0043F080, 0x43F080, self); }
-inline s32 InGameHudRoot_SetSpectatedUnit(Word self, Word a1) { return callVia<s32>(k3_00647300, 0x647300, self, {a1}); }
+inline bool UnitInstance_IsAliveAndVisible(Word self) { return callVia<bool>(k3_0043F080, game::exe::fn::entity::isAliveAndVisible, self); }
+inline s32 InGameHudRoot_SetSpectatedUnit(Word self, Word a1) { return callVia<s32>(k3_00647300, game::exe::fn::unit::show, self, {a1}); }
 }
 }

@@ -453,18 +453,18 @@ SupportManagerItem* SupportManagerItem_Construct(SupportManagerItem* self, s32 a
 }
 
 x32::Rep rows[] = {
-    {0x690CD0, "auto_menu", "AwardTracker_RebuildHintHistory", GAME_MEMBER(AwardTracker_RebuildHintHistory)},
-    {0x690FB0, "auto_menu", "HudPauseScreen_HintMapPair", GAME_MEMBER(HudPauseScreen_HintMapPair)},
-    {0x692FD0, "auto_menu", "AwardTracker_UpdateZoneFirstGetHints", GAME_MEMBER(AwardTracker_UpdateZoneFirstGetHints)},
-    {0x6A9850, "auto_menu", "InputSettings_BindingSlotText", GAME_MEMBER(InputSettings_BindingSlotText)},
-    {0x6B8B10, "auto_menu", "function_6B8B10", GAME_MEMBER(function_6B8B10)},
-    {0x6B8CE0, "auto_menu", "function_6B8CE0", GAME_MEMBER(function_6B8CE0)},
-    {0x6B8DA0, "auto_menu", "AwardRegistry_GetAchievementId", GAME_MEMBER(AwardRegistry_GetAchievementId)},
-    {0x6B9120, "auto_menu", "AwardRegistry_EraseActualSubtree", GAME_MEMBER(AwardRegistry_EraseActualSubtree)},
-    {0x6B9380, "auto_menu", "AwardRegistry_DestroyActualStorage", GAME_MEMBER(AwardRegistry_DestroyActualStorage)},
-    {0x6B9F70, "auto_menu", "AwardTable_CopyRecordBuffer14", GAME_MEMBER(AwardTable_CopyRecordBuffer14)},
-    {0x6BA4B0, "auto_menu", "function_6BA4B0", GAME_MEMBER(function_6BA4B0)},
-    {0x6C1960, "auto_menu", "SupportManagerItem_Construct", GAME_MEMBER(SupportManagerItem_Construct)},
+    {EXE_ROW(fn::other::BSP_AwardTracker_RebuildHintHistory), "auto_menu", "AwardTracker_RebuildHintHistory", GAME_MEMBER(AwardTracker_RebuildHintHistory)},
+    {EXE_ROW(fn::hud::BSP_HudPauseScreen_HintMapPair_00690fb0), "auto_menu", "HudPauseScreen_HintMapPair", GAME_MEMBER(HudPauseScreen_HintMapPair)},
+    {EXE_ROW(fn::menu::AwardTracker_UpdateZoneFirstGetHints), "auto_menu", "AwardTracker_UpdateZoneFirstGetHints", GAME_MEMBER(AwardTracker_UpdateZoneFirstGetHints)},
+    {EXE_ROW(fn::camera::BSP_InputSettings_BindingSlotText), "auto_menu", "InputSettings_BindingSlotText", GAME_MEMBER(InputSettings_BindingSlotText)},
+    {EXE_ROW(fn::menu::fn_6B8B10), "auto_menu", "function_6B8B10", GAME_MEMBER(function_6B8B10)},
+    {EXE_ROW(fn::menu::fn_6B8CE0), "auto_menu", "function_6B8CE0", GAME_MEMBER(function_6B8CE0)},
+    {EXE_ROW(fn::other::BSP_AwardRegistry_GetAchievementId), "auto_menu", "AwardRegistry_GetAchievementId", GAME_MEMBER(AwardRegistry_GetAchievementId)},
+    {EXE_ROW(fn::other::BSP_AwardRegistry_EraseActualSubtree), "auto_menu", "AwardRegistry_EraseActualSubtree", GAME_MEMBER(AwardRegistry_EraseActualSubtree)},
+    {EXE_ROW(fn::other::BSP_AwardRegistry_DestroyActualStorage), "auto_menu", "AwardRegistry_DestroyActualStorage", GAME_MEMBER(AwardRegistry_DestroyActualStorage)},
+    {EXE_ROW(fn::other::BSP_AwardTable_CopyRecordBuffer14), "auto_menu", "AwardTable_CopyRecordBuffer14", GAME_MEMBER(AwardTable_CopyRecordBuffer14)},
+    {EXE_ROW(fn::menu::fn_6BA4B0), "auto_menu", "function_6BA4B0", GAME_MEMBER(function_6BA4B0)},
+    {EXE_ROW(fn::other::BSP_SupportManagerItem_Construct_006c1960), "auto_menu", "SupportManagerItem_Construct", GAME_MEMBER(SupportManagerItem_Construct)},
 };
 extern "C" const x32::Fn k3a_00690CD0 = GAME_MEMBER(AwardTracker_RebuildHintHistory); extern "C" void k3_00690CD0(x32::Cpu& c) { k3a_00690CD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00690FB0 = GAME_MEMBER(HudPauseScreen_HintMapPair); extern "C" void k3_00690FB0(x32::Cpu& c) { k3a_00690FB0(c); }   // K3 direct target

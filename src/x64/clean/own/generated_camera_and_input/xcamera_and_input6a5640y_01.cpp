@@ -39,7 +39,7 @@ void InputSettings_WriteControlPreset(InputSettings* self, Object_3* writer) {
         }
         local2.field_0 = 0;
         s32 value_103 = child_0->field_10;
-        if (value_103 == 0) value_103 = 0xe198ec;
+        if (value_103 == 0) value_103 = game::exe::var::data::data_E198EC;
         local2.field_4 = value_103;
         callVirtual(writer, 1, {local2.field_0, local2.field_4});
         callVirtual(writer, 1, {0, kText_inputSettings});
@@ -52,7 +52,7 @@ void InputSettings_WriteControlPreset(InputSettings* self, Object_3* writer) {
             if (child_02 == bsp.particles.get()) break;
             local2.field_0 = 0;
             value_4 = child_02->field_C.field_4;
-            if (value_4 == 0) value_4 = 0xe198ec;
+            if (value_4 == 0) value_4 = game::exe::var::data::data_E198EC;
             local2.field_4 = value_4;
             callVirtual(writer, 1, {local2.field_0, local2.field_4});
             value2 = 0;
@@ -105,7 +105,7 @@ void InputSettings_WriteControlPreset(InputSettings* self, Object_3* writer) {
             local2.field_4 = bitsOf(x_14);
             local.field_0 = 0;
             value_102 = child_03->field_10;
-            if (value_102 == 0) value_102 = 0xe198ec;
+            if (value_102 == 0) value_102 = game::exe::var::data::data_E198EC;
             local.field_4 = value_102;
             callVirtual(writer, 3, {local.field_0, local.field_4, local2.field_0, local2.field_4});
             exe::increment_native_soldier_loop_iterator(&bsp);
@@ -160,12 +160,12 @@ void InputSettings_ReadKeyboardArchive(InputSettings* self, Object_17* reader) {
         }
         local2.field_0 = 0;
         s32 value_103 = child_0->field_10;
-        if (value_103 == 0) value_103 = 0xe198ec;
+        if (value_103 == 0) value_103 = game::exe::var::data::data_E198EC;
         local2.field_4 = value_103;
         if (callVirtual<bool>(child_02, 5, {local2.field_0, local2.field_4})) {
             local2.field_0 = 0;
             s32 value_104 = child_0->field_10;
-            if (value_104 == 0) value_104 = 0xe198ec;
+            if (value_104 == 0) value_104 = game::exe::var::data::data_E198EC;
             local2.field_4 = value_104;
             callVirtual(child_02, 1, {local2.field_0, local2.field_4});
             callVirtual(child_02, 1, {0, kText_inputSettings});
@@ -178,12 +178,12 @@ void InputSettings_ReadKeyboardArchive(InputSettings* self, Object_17* reader) {
                 if (child_03 == local3.field_20.particles.get()) break;
                 local2.field_0 = 0;
                 value_42 = child_03->field_C.field_4;
-                if (value_42 == 0) value_42 = 0xe198ec;
+                if (value_42 == 0) value_42 = game::exe::var::data::data_E198EC;
                 local2.field_4 = value_42;
                 if (callVirtual<bool>(child_02, 5, {local2.field_0, local2.field_4})) {
                     local2.field_0 = 0;
                     value_4 = child_03->field_C.field_4;
-                    if (value_4 == 0) value_4 = 0xe198ec;
+                    if (value_4 == 0) value_4 = game::exe::var::data::data_E198EC;
                     local2.field_4 = value_4;
                     callVirtual(child_02, 1, {local2.field_0, local2.field_4});
                     value2 = 0;
@@ -259,14 +259,14 @@ void InputSettings_ReadKeyboardArchive(InputSettings* self, Object_17* reader) {
                 if (child_04 == child_4) break;
                 local2.field_0 = 0;
                 value_102 = child_04->field_10;
-                if (value_102 == 0) value_102 = 0xe198ec;
+                if (value_102 == 0) value_102 = game::exe::var::data::data_E198EC;
                 local2.field_4 = value_102;
                 if (callVirtual<bool>(child_02, 5, {local2.field_0, local2.field_4})) {
                     local2.field_0 = 2;
                     local2.field_4 = addressOf(&child_04->field_14);
                     local.field_0 = 0;
                     value_10 = child_04->field_10;
-                    if (value_10 == 0) value_10 = 0xe198ec;
+                    if (value_10 == 0) value_10 = game::exe::var::data::data_E198EC;
                     local.field_4 = value_10;
                     callVirtual(child_02, 4, {local.field_0, local.field_4, local2.field_0, local2.field_4});
                 }
@@ -284,8 +284,8 @@ void InputSettings_ReadKeyboardArchive(InputSettings* self, Object_17* reader) {
 }
 
 x32::Rep rows[] = {
-    {0x6A5640, "auto_camera_and_input", "InputSettings_WriteControlPreset", GAME_MEMBER(InputSettings_WriteControlPreset)},
-    {0x6ABA50, "auto_camera_and_input", "InputSettings_ReadKeyboardArchive", GAME_MEMBER(InputSettings_ReadKeyboardArchive)},
+    {EXE_ROW(fn::camera_and_input::InputSettings_WriteControlPreset), "auto_camera_and_input", "InputSettings_WriteControlPreset", GAME_MEMBER(InputSettings_WriteControlPreset)},
+    {EXE_ROW(fn::mission::readKeyboard), "auto_camera_and_input", "InputSettings_ReadKeyboardArchive", GAME_MEMBER(InputSettings_ReadKeyboardArchive)},
 };
 const bool installed = install(rows);
 }  // namespace

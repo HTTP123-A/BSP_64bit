@@ -201,7 +201,7 @@ void forceEnableInput(Call& call) {
 void readTexts(const Call& call, int32_t k, Texts* out) {
     if (call.isString(k)) { out->append(Text(call, k)); return; }
     call.read(k, [&](const LuaObject* table) {
-        if (thiscall<bool, 0xB661B0>(table)) Call::forEachEntry(table, [&](const LuaObject* o) { const char* s = lua_cpp::toText(o); out->append(game::OwnedString(s != nullptr ? s : "")); });
+        if (thiscall<bool, ::game::exe::fn::luaObject::isTable>(table)) Call::forEachEntry(table, [&](const LuaObject* o) { const char* s = lua_cpp::toText(o); out->append(game::OwnedString(s != nullptr ? s : "")); });
     });
 }
 // DisplayMessage([player,] text or table of texts [, unit [, unit]])

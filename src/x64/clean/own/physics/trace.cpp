@@ -6,11 +6,9 @@
 
 namespace game::physics {
 namespace {
-constexpr u32 kTraceParts = ::game::exe::fn::hit::traceInTree;                                     // bool (Node, start, end, hit, flags, 0)
 constexpr int kMeetsSphere = 1, kMeetsWay = 0x3C / 4;                     // functions in the tables of a part and of a drawn thing
 constexpr s32 kThing = 10;
-constexpr u32 kNodeInLand = 0x1E4, kMeetAll = ::game::exe::fn::physics::meetAll;                   // the second: of the solids of a unit part
-constexpr u32 kNodeTable = ::game::exe::vtable::Node;
+constexpr u32 kNodeInLand = 0x1E4; // the second: of the solids of a unit part
 
 struct Hit {
     Ref<void> thing;
@@ -45,7 +43,7 @@ bool meetsSphere(const Node* node, const Vec3* middle, float radius, u32, u32 fo
 bool meetsWay(const Node* node, const Vec3* start, const Vec3* end, u32 hit, u32 flags) {
     Vec3 place;
     if (!enterBox(node->box, {*start, *end}, place)) return false;
-    return call<bool>(kTraceParts, node, {start, end, hit, flags, 0});
+    return call<bool>(::game::exe::fn::hit::traceInTree, node, {start, end, hit, flags, 0});
 }
 bool drawnThingMeetsShot(void* thing, const Shot* shot, Hit* hit) {
     void* drawn = field<0x3D0>(thing);
@@ -66,7 +64,7 @@ bool fallenPartMeetsWay(u8* part, const Vec3* start, const Vec3* end, Hit* hit) 
     return tell(*hit, part - kPartInFallen, toWorld.toWorld(place));
 }
 void* nodeOfLand(void* land) { return land ? static_cast<u8*>(land) + kNodeInLand : nullptr; }
-void partMeetsAll(const u32* part, u32 found) { if (part[9]) call(kMeetAll, part[9], {found}); }
+void partMeetsAll(const u32* part, u32 found) { if (part[9]) call(::game::exe::fn::physics::meetAll, part[9], {found}); }
 void boxOfNode(const Node* node, Vec3* low, Vec3* high) {
     *low = node->box.low;
     *high = node->box.high;
@@ -88,7 +86,7 @@ Node* startNode(Node* node) {                                             // the
     return node;
 }
 void endNode(Node* node) {
-    node->table = kNodeTable;
+    node->table = ::game::exe::vtable::Node;
     release(node->cells.items.get());
 }
 void setBox(Part* part, const Vec3* low, const Vec3* high) { part->box = {*low, *high}; }

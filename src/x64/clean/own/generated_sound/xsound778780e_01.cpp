@@ -13,7 +13,7 @@ void VoiceMuteTable_SetMuted(VoiceMuteTable* self, s32 arg1, s32 arg2, s32 arg3,
 }
 
 x32::Rep rows[] = {
-    {0x778780, "auto_sound", "VoiceMuteTable_SetMuted", GAME_MEMBER(VoiceMuteTable_SetMuted)},
+    {EXE_ROW(fn::sound::BSP_VoiceMuteTable_SetMuted), "auto_sound", "VoiceMuteTable_SetMuted", GAME_MEMBER(VoiceMuteTable_SetMuted)},
 };
 extern "C" const x32::Fn k3a_00778780 = GAME_MEMBER(VoiceMuteTable_SetMuted); extern "C" void k3_00778780(x32::Cpu& c) { k3a_00778780(c); }   // K3 direct target
 const bool installed = install(rows);

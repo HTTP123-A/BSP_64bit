@@ -7,6 +7,6 @@
 namespace game::xships700250e {
 
 namespace exe {
-inline s32 Recon_MarkSlotDirty(Word self) { return callVia<s32>(k3_00803BA0, 0x803BA0, self); }
+inline s32 Recon_MarkSlotDirty(Word self) { return callVia<s32>(k3_00803BA0, game::exe::fn::other::BSP_Recon_MarkSlotDirty, self); }
 }
 }

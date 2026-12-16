@@ -39,7 +39,7 @@ void enter_BCF530(Cpu& c) {
     setLow(ecx, u8(ecx) - u8(edx));
     edi = 2;
     setWord(edi, u16(edi) >> (ecx & 31));
-    edx += 0xFFFFFFF3u;
+    edx += u32(-13);
     memory<u32>(eax + 0x16B4) = edx;
     memory<u16>(eax + 0x16B0) = u16(u16(edi));
     goto atBCF5A6;
@@ -67,7 +67,7 @@ atBCF5A6:
     setLow(ecx, u8(ecx) - u8(edx));
     edi = 0;
     setWord(edi, u16(edi) >> (ecx & 31));
-    edx += 0xFFFFFFF7u;
+    edx += u32(-9);
     memory<u32>(eax + 0x16B4) = edx;
     memory<u16>(eax + 0x16B0) = u16(u16(edi));
     goto atBCF60C;
@@ -75,7 +75,7 @@ atBCF603:
     ecx += 7;
     memory<u32>(eax + 0x16B4) = ecx;
 atBCF60C:
-    enter(c, entry - 0xC, 0xBCEF40u, 0xBCF611u);  // bi_flush
+    enter(c, entry - 0xC, game::exe::fn::other::bi_flush, game::exe::fn::script::tr_align + 0xE1);  // bi_flush
     ecx = memory<u32>(eax + 0x16B4);
     edx = memory<u32>(eax + 0x16AC);
     edx -= ecx;
@@ -100,7 +100,7 @@ atBCF60C:
     setLow(ecx, u8(ecx) - u8(edx));
     edi = 2;
     setWord(edi, u16(edi) >> (ecx & 31));
-    edx += 0xFFFFFFF3u;
+    edx += u32(-13);
     memory<u32>(eax + 0x16B4) = edx;
     memory<u16>(eax + 0x16B0) = u16(u16(edi));
     goto atBCF691;
@@ -128,10 +128,10 @@ atBCF691:
     setLow(ecx, u8(ecx) - u8(edx));
     esi = 0;
     setWord(esi, u16(esi) >> (ecx & 31));
-    edx += 0xFFFFFFF7u;
+    edx += u32(-9);
     memory<u32>(eax + 0x16B4) = edx;
     memory<u16>(eax + 0x16B0) = u16(u16(esi));
-    enter(c, entry - 0xC, 0xBCEF40u, 0xBCF6F1u);  // bi_flush
+    enter(c, entry - 0xC, game::exe::fn::other::bi_flush, game::exe::fn::script::tr_align + 0x1C1);  // bi_flush
     edi = wordC;
     esi = word8;
     memory<u32>(eax + 0x16AC) = 7;
@@ -140,7 +140,7 @@ atBCF691:
 atBCF6FF:
     ecx += 7;
     memory<u32>(eax + 0x16B4) = ecx;
-    enter(c, entry - 0xC, 0xBCEF40u, 0xBCF70Du);  // bi_flush
+    enter(c, entry - 0xC, game::exe::fn::other::bi_flush, game::exe::fn::script::tr_align + 0x1DD);  // bi_flush
 atBCF70D:
     edi = wordC;
     esi = word8;
@@ -162,14 +162,14 @@ void enter_BE3BF0(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFC0u;
     esp -= 0x130u;
-    eax = memory<u32>(0xE15118u);
-    { const u32 bits = memory<u32>(0xCE7638u); x0 = {}; x0.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    eax = memory<u32>(game::exe::var::data::data_E15118);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE7638); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     push(c, ebx);
     ebx = ecx;
     fpu.push(memory<float>(ebx + 8));
-    ecx = memory<u32>(0x109CF18u);
-    fpu[0] = fpu.sub(memory<double>(0xCE3D40u), fpu[0]);
+    ecx = memory<u32>(game::exe::var::data::data_109CF18);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3D40), fpu[0]);
     push(c, ebp);
     push(c, esi);
     esi = memory<u32>(ebx + 0x18);
@@ -186,9 +186,9 @@ void enter_BE3BF0(Cpu& c) {
     memory<u32>(esp + 0x2C) = x0.u[0];
     x0 = {};
     if (less || zero) goto atBE3E97;
-    fpu.push(memory<double>(0xCE3D88u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3D88));
     memory<u32>(esp + 0x34) = 0x28u;
-    memory<u32>(esp + 0x3C) = 0x109D038u;
+    memory<u32>(esp + 0x3C) = game::exe::var::data::data_109D038;
 atBE3C6C:
     memory<u32>(esp + 0x28) = x0.u[0];
     memory<u32>(esp + 0x24) = x0.u[0];
@@ -280,7 +280,7 @@ atBE3C7D:
     { const u32 bits = memory<u32>(esp + 0x24); x2 = {}; x2.u[0] = bits; }
     memory<u32>(esp + 0x2C) = x2.u[0];
 atBE3DAD:
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = x1.u[0];
@@ -305,7 +305,7 @@ atBE3DAD:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0xD4);
     push(c, 0);
-    enter(c, esp, edx, 0xBE3E0Bu);
+    enter(c, esp, edx, game::exe::fn::render::BSP_Profiler_DrawOverlay + 0x21B);
     eax = memory<u32>(esp + 0x3C);
     if (memory<u32>(eax + 0x14) < 0x10u) goto atBE3E17;
     eax = memory<u32>(eax);
@@ -313,30 +313,30 @@ atBE3E17:
     ecx = memory<u32>(ebx + 0x14);
     fpu.push(memory<float>(esp + 0x28));
     edx = memory<u32>(esp + 0x34);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE47A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE47A0));
     ecx = memory<u32>(ecx + edx + 0x24);
     push(c, ecx);
     esp -= 8;
     memory<double>(esp) = fpu.pop();
     push(c, eax);
     edx = esp + 0x50;
-    push(c, 0xD68694u);  // "%s %.2f ms count:%d"
+    push(c, game::exe::var::text::s_2f_ms_count_d);  // "%s %.2f ms count:%d"
     push(c, edx);
-    enter(c, esp, 0xBF7A6Au, 0xBE3E43u);  // _sprintf
+    enter(c, esp, game::exe::fn::other::sprintf, game::exe::fn::render::BSP_Profiler_DrawOverlay + 0x253);  // _sprintf
     esp += 0x18u;
-    enter(c, esp, 0x4C14C0u, 0xBE3E4Bu);  // DiagnosticSink_GetOrCreate
-    fpu.push(memory<double>(0xCE3D88u));
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    enter(c, esp, game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, game::exe::fn::render::BSP_Profiler_DrawOverlay + 0x25B);  // DiagnosticSink_GetOrCreate
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3D88));
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     x0 = {};
     goto atBE3E60;
 atBE3E5E:
      fpu.drop();
 atBE3E60:
     fpu.push(memory<float>(esp + 0x30));
-    eax = memory<u32>(0xE15118u);
+    eax = memory<u32>(game::exe::var::data::data_E15118);
     fpu.push(memory<float>(ebx + 8));
-    ecx = memory<u32>(0x109CF18u);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD21298u));
+    ecx = memory<u32>(game::exe::var::data::data_109CF18);
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D21298));
     memory<u32>(esp + 0x3C) += 0x1Cu;
     memory<u32>(esp + 0x34) += 0x28u;
     ebp += 1;
@@ -348,7 +348,7 @@ atBE3E60:
      fpu.drop();
 atBE3E97:
     fpu.push(memory<float>(esp + 0x30));
-    { const u32 bits = memory<u32>(0xCE7638u); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE7638); x2 = {}; x2.u[0] = bits; }
     fpu.push(1.0);
     setLow(eax, 0x1Fu);
     fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
@@ -360,14 +360,14 @@ atBE3E97:
     memory<float>(esp + 0x38) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x38));
     memory<u32>(esp + 0x2C) = x2.u[0];
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xCE3D10u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D10));
     memory<float>(esp + 0x38) = float(fpu.pop());
     goto atBE3EEB;
 atBE3EE0:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     x0 = {};
 atBE3EEB:
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     fpu.push(memory<float>(esp + 0x38));
     edx = memory<u32>(ecx);
     esp -= 8;
@@ -383,16 +383,16 @@ atBE3EEB:
     esp -= 0x10u;
     eax = esp;
     memory<float>(esp + 0xC) = float(fpu.pop());
-    fpu.push(memory<float>(0xD68690u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D68690));
     memory<u32>(eax) = x0.u[0];
     { const u32 bits = memory<u32>(esp + 0x54); x0 = {}; x0.u[0] = bits; }
     memory<float>(esp + 8) = float(fpu.pop());
     memory<u32>(eax + 4) = x0.u[0];
     eax = memory<u32>(edx + 0xD4);
     push(c, 0);
-    enter(c, esp, eax, 0xBE3F46u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_Profiler_DrawOverlay + 0x356);
     fpu.push(memory<float>(ebx + 4));
-    fpu[0] = fpu.div(memory<double>(0xD68688u), fpu[0]);
+    fpu[0] = fpu.div(memory<double>(game::exe::var::rdata::rdata_D68688), fpu[0]);
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x2C));
     memory<float>(esp + 0x2C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x2C));
@@ -410,8 +410,8 @@ atBE3EEB:
 }
 
 x32::Rep rows[] = {
-    {0xBCF530, "lanec_script", "_tr_align", enter_BCF530},
-    {0xBE3BF0, "lanec_script", "Profiler_DrawOverlay", enter_BE3BF0},
+    {s32(game::exe::fn::script::tr_align), "lanec_script", "_tr_align", enter_BCF530},
+    {s32(game::exe::fn::render::BSP_Profiler_DrawOverlay), "lanec_script", "Profiler_DrawOverlay", enter_BE3BF0},
 };
 const bool installed = install(rows);
 }  // namespace

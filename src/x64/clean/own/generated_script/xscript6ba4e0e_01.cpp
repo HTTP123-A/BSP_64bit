@@ -10,7 +10,7 @@ void function_6BA4E0(Object_1* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6BA4E0, "auto_script", "function_6BA4E0", GAME_MEMBER(function_6BA4E0)},
+    {EXE_ROW(fn::script::function_6BA4E0), "auto_script", "function_6BA4E0", GAME_MEMBER(function_6BA4E0)},
 };
 const bool installed = install(rows);
 }  // namespace

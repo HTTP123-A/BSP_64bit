@@ -14,7 +14,7 @@ void SquadOrdnanceTrigger_Check(SquadOrdnanceTrigger* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x7504F0, "auto_script", "SquadOrdnanceTrigger_Check", GAME_MEMBER(SquadOrdnanceTrigger_Check)},
+    {EXE_ROW(fn::script::SquadOrdnanceTrigger_Check), "auto_script", "SquadOrdnanceTrigger_Check", GAME_MEMBER(SquadOrdnanceTrigger_Check)},
 };
 const bool installed = install(rows);
 }  // namespace

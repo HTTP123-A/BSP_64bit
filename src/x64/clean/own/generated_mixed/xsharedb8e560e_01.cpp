@@ -127,18 +127,18 @@ void ProceduralFactory_StampBaseProfile(ProceduralFactory* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB8E560, "auto_mixed", "function_B8E560", GAME_STDCALL(function_B8E560)},
-    {0xB8E570, "auto_mixed", "function_B8E570", GAME_STDCALL(function_B8E570)},
-    {0xB922F0, "auto_mixed", "function_B922F0", GAME_STDCALL(function_B922F0)},
-    {0xB97480, "auto_mixed", "GridIndexSingleton_ClearInstance", GAME_MEMBER(GridIndexSingleton_ClearInstance)},
-    {0xBB3F60, "auto_mixed", "function_BB3F60", GAME_MEMBER(function_BB3F60)},
-    {0xBB40B0, "auto_mixed", "Threading_CreateGlobalLock", GAME_STDCALL(Threading_CreateGlobalLock)},
-    {0xBB9CB0, "auto_mixed", "MpkgProvider_Construct", GAME_MEMBER(MpkgProvider_Construct)},
-    {0xBB9D90, "auto_mixed", "MPKGFactory_Create", GAME_STDCALL(MPKGFactory_Create)},
-    {0xBB9E70, "auto_mixed", "MpkgProvider_Destroy", GAME_MEMBER(MpkgProvider_Destroy)},
-    {0xBB9F40, "auto_mixed", "Crc32_BuildTable", GAME_MEMBER(Crc32_BuildTable)},
-    {0xBBA7C0, "auto_mixed", "MsarProvider_OpenEntry", GAME_MEMBER(MsarProvider_OpenEntry)},
-    {0xBBC440, "auto_mixed", "ProceduralFactory_StampBaseProfile", GAME_MEMBER(ProceduralFactory_StampBaseProfile)},
+    {EXE_ROW(fn::mixed::function_B8E560), "auto_mixed", "function_B8E560", GAME_STDCALL(function_B8E560)},
+    {EXE_ROW(fn::mixed::function_B8E570), "auto_mixed", "function_B8E570", GAME_STDCALL(function_B8E570)},
+    {EXE_ROW(fn::mixed::function_B922F0), "auto_mixed", "function_B922F0", GAME_STDCALL(function_B922F0)},
+    {EXE_ROW(fn::mixed::GridIndexSingleton_ClearInstance), "auto_mixed", "GridIndexSingleton_ClearInstance", GAME_MEMBER(GridIndexSingleton_ClearInstance)},
+    {EXE_ROW(fn::mixed::function_BB3F60), "auto_mixed", "function_BB3F60", GAME_MEMBER(function_BB3F60)},
+    {EXE_ROW(fn::other::BSP_Threading_CreateGlobalLock), "auto_mixed", "Threading_CreateGlobalLock", GAME_STDCALL(Threading_CreateGlobalLock)},
+    {EXE_ROW(fn::other::BSP_MpkgProvider_Construct), "auto_mixed", "MpkgProvider_Construct", GAME_MEMBER(MpkgProvider_Construct)},
+    {EXE_ROW(fn::mixed::MPKGFactory_Create), "auto_mixed", "MPKGFactory_Create", GAME_STDCALL(MPKGFactory_Create)},
+    {EXE_ROW(fn::mixed::MpkgProvider_Destroy), "auto_mixed", "MpkgProvider_Destroy", GAME_MEMBER(MpkgProvider_Destroy)},
+    {EXE_ROW(fn::other::BSP_Crc32_BuildTable), "auto_mixed", "Crc32_BuildTable", GAME_MEMBER(Crc32_BuildTable)},
+    {EXE_ROW(fn::mixed::MsarProvider_OpenEntry), "auto_mixed", "MsarProvider_OpenEntry", GAME_MEMBER(MsarProvider_OpenEntry)},
+    {EXE_ROW(fn::mixed::ProceduralFactory_StampBaseProfile), "auto_mixed", "ProceduralFactory_StampBaseProfile", GAME_MEMBER(ProceduralFactory_StampBaseProfile)},
 };
 extern "C" const x32::Fn k3a_00BB40B0 = GAME_STDCALL(Threading_CreateGlobalLock); extern "C" void k3_00BB40B0(x32::Cpu& c) { k3a_00BB40B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB9CB0 = GAME_MEMBER(MpkgProvider_Construct); extern "C" void k3_00BB9CB0(x32::Cpu& c) { k3a_00BB9CB0(c); }   // K3 direct target

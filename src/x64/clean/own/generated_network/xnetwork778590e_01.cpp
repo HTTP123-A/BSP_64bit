@@ -184,18 +184,18 @@ void SessionMessage_FORMATION_SET_Read(SessionMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x778590, "auto_network", "GamePeerPairs_Reset", GAME_MEMBER(GamePeerPairs_Reset)},
-    {0x778610, "auto_network", "GamePeerPairs_Construct", GAME_MEMBER(GamePeerPairs_Construct)},
-    {0x7789D0, "auto_network", "function_7789D0", GAME_STDCALL(function_7789D0)},
-    {0x7796F0, "auto_network", "SessionMessage_ROLEOWNER_Construct", GAME_MEMBER(SessionMessage_ROLEOWNER_Construct)},
-    {0x779780, "auto_network", "SessionMessage_ConstructEntityRelease", GAME_MEMBER(SessionMessage_ConstructEntityRelease)},
-    {0x779850, "auto_network", "SessionMessage_RECONLEVEL_Construct", GAME_MEMBER(SessionMessage_RECONLEVEL_Construct)},
-    {0x779E20, "auto_network", "Replication_ResolvePendingCreate", GAME_MEMBER(Replication_ResolvePendingCreate)},
-    {0x779F80, "auto_network", "NetEntityHolder_StampSyncTick", GAME_STDCALL(NetEntityHolder_StampSyncTick)},
-    {0x779F90, "auto_network", "Session_SendMessageToHost", GAME_MEMBER(Session_SendMessageToHost)},
-    {0x779FF0, "auto_network", "SessionMessage_IsPrivilegedKind", GAME_STDCALL(SessionMessage_IsPrivilegedKind)},
-    {0x77A080, "auto_network", "SessionMessage_FORMATION_SET_Construct", GAME_MEMBER(SessionMessage_FORMATION_SET_Construct)},
-    {0x77A220, "auto_network", "SessionMessage_FORMATION_SET_Read", GAME_MEMBER(SessionMessage_FORMATION_SET_Read)},
+    {EXE_ROW(fn::network::BSP_GamePeerPairs_Reset_00778590), "auto_network", "GamePeerPairs_Reset", GAME_MEMBER(GamePeerPairs_Reset)},
+    {EXE_ROW(fn::network::BSP_GamePeerPairs_Construct_00778610), "auto_network", "GamePeerPairs_Construct", GAME_MEMBER(GamePeerPairs_Construct)},
+    {EXE_ROW(fn::network::fn_7789D0), "auto_network", "function_7789D0", GAME_STDCALL(function_7789D0)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_ROLEOWNER_Construct), "auto_network", "SessionMessage_ROLEOWNER_Construct", GAME_MEMBER(SessionMessage_ROLEOWNER_Construct)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_ConstructEntityRelease), "auto_network", "SessionMessage_ConstructEntityRelease", GAME_MEMBER(SessionMessage_ConstructEntityRelease)},
+    {EXE_ROW(fn::network::SessionMessage_RECONLEVEL_Construct), "auto_network", "SessionMessage_RECONLEVEL_Construct", GAME_MEMBER(SessionMessage_RECONLEVEL_Construct)},
+    {EXE_ROW(fn::network::Replication_ResolvePendingCreate), "auto_network", "Replication_ResolvePendingCreate", GAME_MEMBER(Replication_ResolvePendingCreate)},
+    {EXE_ROW(fn::other::BSP_NetEntityHolder_StampSyncTick), "auto_network", "NetEntityHolder_StampSyncTick", GAME_STDCALL(NetEntityHolder_StampSyncTick)},
+    {EXE_ROW(fn::network::BSP_Session_SendMessageToHost), "auto_network", "Session_SendMessageToHost", GAME_MEMBER(Session_SendMessageToHost)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_IsPrivilegedKind), "auto_network", "SessionMessage_IsPrivilegedKind", GAME_STDCALL(SessionMessage_IsPrivilegedKind)},
+    {EXE_ROW(fn::sessionMessage::fORMATIONSETConstruct), "auto_network", "SessionMessage_FORMATION_SET_Construct", GAME_MEMBER(SessionMessage_FORMATION_SET_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_FORMATION_SET_Read), "auto_network", "SessionMessage_FORMATION_SET_Read", GAME_MEMBER(SessionMessage_FORMATION_SET_Read)},
 };
 extern "C" const x32::Fn k3a_00778610 = GAME_MEMBER(GamePeerPairs_Construct); extern "C" void k3_00778610(x32::Cpu& c) { k3a_00778610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007789D0 = GAME_STDCALL(function_7789D0); extern "C" void k3_007789D0(x32::Cpu& c) { k3a_007789D0(c); }   // K3 direct target

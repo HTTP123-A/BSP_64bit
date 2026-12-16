@@ -80,7 +80,7 @@ void ArchiveWriter_SaveBoolSet(ArchiveWriter* self, Object_12* object, s32 arg1,
 
 // 96F6A0
 Object_17* function_96F6A0(Length_error_std* self, Object_17* object, u32 arg2, Object_18* object2, u8* to) {
-    if (u32(self->field_8) >= 0xFFFFFFFEu) {
+    if (u32(self->field_8) >= u32(-2)) {
         CharacterString characterString{};
         characterString.field_18 = 15;
         characterString.field_14 = 0;
@@ -90,7 +90,7 @@ Object_17* function_96F6A0(Length_error_std* self, Object_17* object, u32 arg2, 
         Logic_error_std& logic_error_std = logic_error_std_.part;
         exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_length_error_std;
-        exe::throwException(&logic_error_std, 0xd83f98);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     }
     auto* child_4 = self->field_4.get();
     auto* result = exe::function_96B640(child_4, object2, child_4, to, 0);
@@ -339,16 +339,16 @@ s32 ReconWarning_LoadArchive(ReconWarning* self, Observer* observer) {
 }
 
 x32::Rep rows[] = {
-    {0x96D4D0, "auto_save", "HitWarning_SaveArchive", GAME_MEMBER(HitWarning_SaveArchive)},
-    {0x96E3A0, "auto_save", "ArchiveWriter_SaveEntitySet", GAME_REGISTERS(ArchiveWriter_SaveEntitySet)},
-    {0x96E460, "auto_save", "ArchiveWriter_SaveIntSet", GAME_REGISTERS(ArchiveWriter_SaveIntSet)},
-    {0x96E520, "auto_save", "ArchiveWriter_SaveBoolSet", GAME_REGISTERS(ArchiveWriter_SaveBoolSet)},
-    {0x96F6A0, "auto_save", "function_96F6A0", GAME_MEMBER(function_96F6A0)},
-    {0x970F00, "auto_save", "function_970F00", GAME_STDCALL(function_970F00)},
-    {0x971190, "auto_save", "function_971190", GAME_MEMBER(function_971190)},
-    {0x971310, "auto_save", "function_971310", GAME_MEMBER(function_971310)},
-    {0x976C60, "auto_save", "EntityWarning_LoadArchive", GAME_MEMBER(EntityWarning_LoadArchive)},
-    {0x976E40, "auto_save", "ReconWarning_LoadArchive", GAME_MEMBER(ReconWarning_LoadArchive)},
+    {EXE_ROW(fn::save::HitWarning_SaveArchive), "auto_save", "HitWarning_SaveArchive", GAME_MEMBER(HitWarning_SaveArchive)},
+    {EXE_ROW(fn::files::BSP_ArchiveWriter_SaveEntitySet), "auto_save", "ArchiveWriter_SaveEntitySet", GAME_REGISTERS(ArchiveWriter_SaveEntitySet)},
+    {EXE_ROW(fn::files::BSP_ArchiveWriter_SaveIntSet), "auto_save", "ArchiveWriter_SaveIntSet", GAME_REGISTERS(ArchiveWriter_SaveIntSet)},
+    {EXE_ROW(fn::files::BSP_ArchiveWriter_SaveBoolSet), "auto_save", "ArchiveWriter_SaveBoolSet", GAME_REGISTERS(ArchiveWriter_SaveBoolSet)},
+    {EXE_ROW(fn::save::fn_96F6A0), "auto_save", "function_96F6A0", GAME_MEMBER(function_96F6A0)},
+    {EXE_ROW(fn::save::function_970F00), "auto_save", "function_970F00", GAME_STDCALL(function_970F00)},
+    {EXE_ROW(fn::save::function_971190), "auto_save", "function_971190", GAME_MEMBER(function_971190)},
+    {EXE_ROW(fn::save::fn_971310), "auto_save", "function_971310", GAME_MEMBER(function_971310)},
+    {EXE_ROW(fn::files::BSP_EntityWarning_LoadArchive), "auto_save", "EntityWarning_LoadArchive", GAME_MEMBER(EntityWarning_LoadArchive)},
+    {EXE_ROW(fn::save::ReconWarning_LoadArchive), "auto_save", "ReconWarning_LoadArchive", GAME_MEMBER(ReconWarning_LoadArchive)},
 };
 extern "C" const x32::Fn k3a_0096E3A0 = GAME_REGISTERS(ArchiveWriter_SaveEntitySet); extern "C" void k3_0096E3A0(x32::Cpu& c) { k3a_0096E3A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0096E460 = GAME_REGISTERS(ArchiveWriter_SaveIntSet); extern "C" void k3_0096E460(x32::Cpu& c) { k3a_0096E460(c); }   // K3 direct target

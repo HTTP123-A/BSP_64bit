@@ -75,7 +75,7 @@ void BotStateStrafeGoAway_Tick(BotStateStrafeGoAway* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x9CBB30, "auto_ai", "BotStateStrafeGoAway_Tick", GAME_MEMBER(BotStateStrafeGoAway_Tick)},
+    {EXE_ROW(fn::ai::BotStateStrafeGoAway_Tick), "auto_ai", "BotStateStrafeGoAway_Tick", GAME_MEMBER(BotStateStrafeGoAway_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

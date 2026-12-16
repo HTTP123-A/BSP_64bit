@@ -199,18 +199,18 @@ SessionMessage67* SessionMessage67_Construct(SessionMessage67* self) {
 }
 
 x32::Rep rows[] = {
-    {0x764D40, "auto_network", "SessionMessage88_Write", GAME_MEMBER(SessionMessage88_Write)},
-    {0x764E60, "auto_network", "SessionMessage88_Read", GAME_MEMBER(SessionMessage88_Read)},
-    {0x764F90, "auto_network", "SessionMessage92_Construct", GAME_MEMBER(SessionMessage92_Construct)},
-    {0x765490, "auto_network", "SessionMessage_MANAGE_MESSAGES_Construct", GAME_MEMBER(SessionMessage_MANAGE_MESSAGES_Construct)},
-    {0x7654F0, "auto_network", "SessionMessage_MANAGE_MESSAGES_IsType", GAME_STDCALL(SessionMessage_MANAGE_MESSAGES_IsType)},
-    {0x765500, "auto_network", "SessionMessage_MANAGE_MESSAGES_Write", GAME_MEMBER(SessionMessage_MANAGE_MESSAGES_Write)},
-    {0x765540, "auto_network", "SessionMessage_MANAGE_MESSAGES_Read", GAME_MEMBER(SessionMessage_MANAGE_MESSAGES_Read)},
-    {0x765590, "auto_network", "SessionMessage_MANAGE_MESSAGES_Destruct", GAME_MEMBER(SessionMessage_MANAGE_MESSAGES_Destruct)},
-    {0x765610, "auto_network", "SessionMessage_VOICEOVER_Construct", GAME_MEMBER(SessionMessage_VOICEOVER_Construct)},
-    {0x765670, "auto_network", "SessionMessage_VOICEOVER_IsType", GAME_STDCALL(SessionMessage_VOICEOVER_IsType)},
-    {0x7656E0, "auto_network", "SessionMessage_VOICEOVER_Destruct", GAME_MEMBER(SessionMessage_VOICEOVER_Destruct)},
-    {0x765760, "auto_network", "SessionMessage67_Construct", GAME_MEMBER(SessionMessage67_Construct)},
+    {EXE_ROW(fn::network::SessionMessage88_Write), "auto_network", "SessionMessage88_Write", GAME_MEMBER(SessionMessage88_Write)},
+    {EXE_ROW(fn::network::SessionMessage88_Read), "auto_network", "SessionMessage88_Read", GAME_MEMBER(SessionMessage88_Read)},
+    {EXE_ROW(fn::network::SessionMessage92_Construct), "auto_network", "SessionMessage92_Construct", GAME_MEMBER(SessionMessage92_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MANAGE_MESSAGES_Construct), "auto_network", "SessionMessage_MANAGE_MESSAGES_Construct", GAME_MEMBER(SessionMessage_MANAGE_MESSAGES_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MANAGE_MESSAGES_IsType), "auto_network", "SessionMessage_MANAGE_MESSAGES_IsType", GAME_STDCALL(SessionMessage_MANAGE_MESSAGES_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MANAGE_MESSAGES_Write), "auto_network", "SessionMessage_MANAGE_MESSAGES_Write", GAME_MEMBER(SessionMessage_MANAGE_MESSAGES_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MANAGE_MESSAGES_Read), "auto_network", "SessionMessage_MANAGE_MESSAGES_Read", GAME_MEMBER(SessionMessage_MANAGE_MESSAGES_Read)},
+    {EXE_ROW(fn::network::SessionMessage_MANAGE_MESSAGES_Destruct), "auto_network", "SessionMessage_MANAGE_MESSAGES_Destruct", GAME_MEMBER(SessionMessage_MANAGE_MESSAGES_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_VOICEOVER_Construct), "auto_network", "SessionMessage_VOICEOVER_Construct", GAME_MEMBER(SessionMessage_VOICEOVER_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VOICEOVER_IsType), "auto_network", "SessionMessage_VOICEOVER_IsType", GAME_STDCALL(SessionMessage_VOICEOVER_IsType)},
+    {EXE_ROW(fn::sound::BSP_SessionMessage_VOICEOVER_Destruct), "auto_network", "SessionMessage_VOICEOVER_Destruct", GAME_MEMBER(SessionMessage_VOICEOVER_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage67_Construct), "auto_network", "SessionMessage67_Construct", GAME_MEMBER(SessionMessage67_Construct)},
 };
 extern "C" const x32::Fn k3a_007656E0 = GAME_MEMBER(SessionMessage_VOICEOVER_Destruct); extern "C" void k3_007656E0(x32::Cpu& c) { k3a_007656E0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -10,7 +10,7 @@ Vec3 localPlace(const Unit* to, const Unit* u) { const Vec3 place = placeOf(u); 
 // ---- one plane stands still, the other comes down behind it: does the second one have to wait?
 bool isInTheWay(const Plane* behind, const Plane* ahead) {
     if (!behind || !ahead || behind == ahead || (!behind->isLanding && ahead->isLanding)) return false;
-    const bool isBomber = call<bool>(calls::kIsParkBomber, ahead);           // needs more room
+    const bool isBomber = call<bool>(::game::exe::fn::planes::isParkBomber, ahead);           // needs more room
     const float rolls = std::max(isBomber ? 1.8f : 0.0f, speedOf(behind) - 4.1666667f);
     const float room = std::max(isBomber ? 12.0f : 2.0f, rolls * (isBomber ? 5.0f : 2.0f));
     const auto size = [](const Plane* p, u32 offset) { return at<float>(p->cls.get(), offset); };
@@ -38,7 +38,7 @@ struct Spot {                                                                // 
 };
 AT(Spot, users, 0x34);
 bool isFree(const Spot* s) { return !s->ready; }
-void noteLanding(Spot* s) { s->landingTime = global<float>(calls::kSecondsNow); }
+void noteLanding(Spot* s) { s->landingTime = global<float>(::game::exe::var::gameTime); }
 bool hasLanded(const Spot* s) {
     return std::any_of(s->users.begin(), s->users.end(), [](const auto& p) { return p && p->isLanding && p->unknown910; });
 }
@@ -46,11 +46,11 @@ bool isClear(const Spot* s, const Plane* p, u32, float, float) {             // 
     if (!p) return false;
     for (const auto& one : s->users) {
         const Plane* other = one.get();
-        if (!call<bool>(calls::kIsInTheWay, s, {p, other})) continue;
-        if (call<bool>(calls::kIsInTheWay, s, {other, p})) {                 // each waits for the other: the one that is farther down the deck goes
+        if (!call<bool>(::game::exe::fn::planes::isInTheWay, s, {p, other})) continue;
+        if (call<bool>(::game::exe::fn::planes::isInTheWay, s, {other, p})) {                 // each waits for the other: the one that is farther down the deck goes
             const Holder* holder = s->holder();
             if (!holder) continue;
-            const auto onDeck = [holder](const Plane* of) { Vec3 room; const Vec3 place = placeOf(of); return *call<const Vec3*>(calls::kFromTakeOff, holder, {&room, &place}); };
+            const auto onDeck = [holder](const Plane* of) { Vec3 room; const Vec3 place = placeOf(of); return *call<const Vec3*>(::game::exe::fn::airOpsHolder::takeoffLocalPoint, holder, {&room, &place}); };
             const Vec3 here = onDeck(p), there = onDeck(other);
             if (there.z < here.z - 1.5f) return false;
             if (there.z > here.z + 1.5f || std::fabs(here.x) < std::fabs(there.x)) continue;
@@ -94,11 +94,11 @@ void setReady(Spot* s, Plane* p) {
 
 
 // ---- airfields: planes come out of hangars on paths
-Vec3 pointOfPath(const void* path, s32 i) { Vec3 room; return *call<const Vec3*>(calls::kPointOfPath, path, {&room, i}); }
+Vec3 pointOfPath(const void* path, s32 i) { Vec3 room; return *call<const Vec3*>(::game::exe::fn::planes::pointOfPath, path, {&room, i}); }
 void* baseOfField(const Spot* s) { return s->field ? &at<u8>(s->field.get(), 0x72C) : nullptr; }
 Vec3* taxiTarget(const Spot* s, Vec3* out, const Plane* p) {                  // the end of the path into the hangar
     const Unit* field = s->field.get();
-    const void* path = field ? call<const void*>(calls::kPathIn, field) : nullptr;
+    const void* path = field ? call<const void*>(::game::exe::fn::planes::pathIn, field) : nullptr;
     *out = path ? worldInverse(field).pose().toWorld(pointOfPath(path, at<Vector<u32>>(path, 4).size() - 1)) : placeOf(p);
     return out;
 }
@@ -109,34 +109,34 @@ bool mayTaxi(const Spot* s, const Plane* p, u32 isCareful, float, float z) {    
             for (const auto& other : s->users)
                 if (other.get() != p && !other->isLanding && std::fabs(localPlace(s->field.get(), other.get()).z - z) < 30.0f) return false;                 // somebody is about to start there
     }
-    return call<bool>(calls::kIsClear, s, {p, 0, 0.0f, 0.0f});
+    return call<bool>(::game::exe::fn::planes::isClear, s, {p, 0, 0.0f, 0.0f});
 }
 Matrix* poseInHangar(const Spot* s, Matrix* out, const Plane* p) {           // the planes of a squadron stand one behind the other on the way out
     const Unit* field = s->field.get();
-    const void* path = call<const void*>(calls::kPathOut, field);
+    const void* path = call<const void*>(::game::exe::fn::planes::pathOut, field);
     const Vec3 first = pointOfPath(path, 0), way = pointOfPath(path, 1) - first;
     const Turn turn = squareToUp({{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, way});
     Vec3 place = first + unit(way) * (at<float>(p->cls.get(), 0x158) + 1.0f - static_cast<float>(p->index) * 0.2f);
     const void* runway = at<Ref<void>>(field, 0x7AC).get();
     if (runway) place.y = at<float>(runway, 0x9C);
-    else call(calls::kGroundHeight, at<Ref<void>>(theGame(), 0x19CC).get(), {&place, &place.y});
+    else call(::game::exe::fn::planes::groundHeight, at<Ref<void>>(theGame(), 0x19CC).get(), {&place, &place.y});
     const Matrix& toField = worldInverse(field);
     const Turn inverse = toField.turn();
     *out = Matrix::of({{inverse.apply(turn.right), inverse.apply(turn.up), inverse.apply(turn.front)}, toField.pose().toWorld(place)});
     return out;
 }
 void stepField(Spot* s, float) {
-    if (s->hasStrangers) call(calls::kDropStrangers, s);
+    if (s->hasStrangers) call(::game::exe::fn::planes::dropStrangers, s);
     if (!s->ready) return;
     u32 room[16];
-    call(calls::kRouteMessage, s->field.get(), {call<void*>(calls::kReadyMessage, room, {s->ready.get()}), kOthers, 0});
+    call(::game::exe::fn::message::sendToHost, s->field.get(), {call<void*>(::game::exe::fn::planes::readyMessage, room, {s->ready.get()}), kOthers, 0});
 }
 void putReady(Spot* s, Plane* p) {
     Unit* field = s->field.get();
     if (field) if (const Unit* owner = at<Ref<Unit>>(field, 0x7A8).get(); owner && !owner->dead) {
-        call(calls::kPlaceOnDeck, p, {&at<u8>(field, 0x72C)});
-        call(calls::kRequestRolling, p, {1});
-        call(calls::kForgetPose, p);
+        call(::game::exe::fn::planes::placeOnDeck, p, {&at<u8>(field, 0x72C)});
+        call(::game::exe::fn::planes::requestRolling, p, {1});
+        call(::game::exe::fn::entity::forgetWorld, p);
         callVirtual(&at<u32>(p, 0x310), 2, {0.0f});
     }
     s->dropReady();
@@ -167,28 +167,28 @@ enum Motion : s32 { kRests = 0, kGoesUp = 1, kGoesDown = 2 };
 void carry(Elevator* e) {                                                    // the plane stands on it
     Plane* p = e->plane.get();
     if (!p) return;
-    call(calls::kFoldWings, p);
+    call(::game::exe::fn::planes::foldWings, p);
     at<Matrix>(p, 0x74).place.v = e->place - Vec3{0.0f, std::clamp(e->depth, 0.0f, std::max(e->deepest, 0.0f)), 0.0f} + e->offset;
-    call(calls::kForgetPose, p);
+    call(::game::exe::fn::entity::forgetWorld, p);
     callVirtual(&at<u32>(p, 0x310), 3);
     callVirtual(p, 54);
-    call(calls::kElevator, p, {1});
+    call(::game::exe::fn::plane::setElevatorAttachment, p, {1});
 }
 Plane* letGo(Elevator* e) {
-    call(calls::kCarryPlane, e);
+    call(::game::exe::fn::ship::carryPlane, e);
     Plane* p = e->plane.get();
     e->take(nullptr);
-    if (p && e->motion == kRests && e->deepest < e->depth) call(calls::kElevator, p, {0});
+    if (p && e->motion == kRests && e->deepest < e->depth) call(::game::exe::fn::plane::setElevatorAttachment, p, {0});
     return p;
 }
 void bringDown(Elevator* e, Plane* p) {
     if (e->plane.get() == p) return;
     e->motion = kRests;
     e->depth = -e->speed;
-    if (e->plane) { call(calls::kCarryPlane, e); e->take(nullptr); }
+    if (e->plane) { call(::game::exe::fn::ship::carryPlane, e); e->take(nullptr); }
     e->take(p);
     e->offset = at<Matrix>(p, 0x74).place.v - e->place;
-    call(calls::kRequestShown, p);
+    call(::game::exe::fn::planes::requestShown, p);
     e->startSound();
     e->motion = kGoesDown;
 }
@@ -196,11 +196,11 @@ void bringUp(Elevator* e, Plane* p) {
     if (e->plane.get() == p) return;
     e->motion = kRests;
     e->depth = e->deepest + e->speed;
-    if (e->plane) { call(calls::kCarryPlane, e); call(calls::kElevator, e->plane.get(), {0}); e->take(nullptr); }
+    if (e->plane) { call(::game::exe::fn::ship::carryPlane, e); call(::game::exe::fn::plane::setElevatorAttachment, e->plane.get(), {0}); e->take(nullptr); }
     e->take(p);
     e->offset = {0.0f, at<float>(p->cls.get(), 0x1FC), -at<float>(p->cls.get(), 0x158)};
     e->startSound();
-    call(calls::kCarryPlane, e);
+    call(::game::exe::fn::ship::carryPlane, e);
     e->motion = kGoesUp;
 }
 struct CarrierSpot : Spot {
@@ -211,59 +211,59 @@ struct CarrierSpot : Spot {
     const AirBase* airSide() const { return &at<AirBase>(ship(), 0x1188); }
 };
 float nose(const Plane* p) { return at<float>(p->cls.get(), 0x158); }
-void stepElevator(const CarrierSpot* s, float seconds) { if (seconds != 0.0f && s->ship()) call(calls::kStepElevator, &s->elevator(), {seconds}); }
+void stepElevator(const CarrierSpot* s, float seconds) { if (seconds != 0.0f && s->ship()) call(::game::exe::fn::planes::stepElevator, &s->elevator(), {seconds}); }
 float noseToLift(const CarrierSpot* s, const Plane* p) { return flatLength(localPose(p).pose().toWorld({0.0f, 0.0f, nose(p)}) - s->elevator().place); }
 bool liftIsUp(const CarrierSpot* s) { return s->elevator().motion == kRests && s->elevator().depth < 0.0f; }
 bool mayBringUp(const CarrierSpot* s) { return liftIsUp(s) && !s->ready; }
-bool standsOnLift(const CarrierSpot* s, const Plane* p) { return p && callFloat(calls::kNoseToLift, s, {p}) < 3.0f - speedOf(p); }
+bool standsOnLift(const CarrierSpot* s, const Plane* p) { return p && callFloat(::game::exe::fn::deck::distanceToLift, s, {p}) < 3.0f - speedOf(p); }
 Vec3* liftTarget(const CarrierSpot* s, Vec3* out, const Plane* p) { *out = s->liftPlace() - Vec3{0.0f, 0.0f, nose(p)}; return out; }
 Vec3* liftPlaceOf(const CarrierSpot* s, Vec3* out) { *out = s->liftPlace(); return out; }
 bool liftIsFreeFor(const CarrierSpot* s, const Plane* p) {
     return liftIsUp(s) && std::none_of(s->users.begin(), s->users.end(), [&](const auto& other) {
-        return callFloat(calls::kNoseToLift, s, {other.get()}) < global<float>(calls::kRoomAtLift) && other.get() != p;
+        return callFloat(::game::exe::fn::deck::distanceToLift, s, {other.get()}) < global<float>(::game::exe::var::liftRoom) && other.get() != p;
     });
 }
 bool mayRollToLift(const CarrierSpot* s, const Plane* p, u32, float, float) {
-    if (!call<bool>(calls::kIsClear, s, {p, 0, 0.0f, 0.0f})) return false;
-    const float room = global<float>(calls::kRoomAtLift), left = s->liftPlace().z - localPose(p).place.v.z;            // to the lift, along the deck
+    if (!call<bool>(::game::exe::fn::planes::isClear, s, {p, 0, 0.0f, 0.0f})) return false;
+    const float room = global<float>(::game::exe::var::liftRoom), left = s->liftPlace().z - localPose(p).place.v.z;            // to the lift, along the deck
     if (left <= room - 2.0f) return true;                                    // it is on the lift already
     const float stop = 2.0f * std::max(0.0f, speedOf(p) - 1.0f);
-    return left >= stop + room + 5.0f || call<bool>(calls::kLiftIsFree, s, {p});
+    return left >= stop + room + 5.0f || call<bool>(::game::exe::fn::planes::liftIsFree, s, {p});
 }
 bool runwayIsFree(const CarrierSpot* s) {                                    // all have rolled far enough for one more to come down
     for (const auto& one : s->users) {
         const Vec3 place = placeOf(one.get());
         Vec3 room;
-        if (call<const Vec3*>(calls::kFromTouchdown, s->airSide()->holder.get(), {&room, &place})->z < tuningNumber(0x520)) return false;
+        if (call<const Vec3*>(::game::exe::fn::planes::fromTouchdown, s->airSide()->holder.get(), {&room, &place})->z < tuningNumber(0x520)) return false;
     }
     return true;
 }
 Matrix* poseInLift(const CarrierSpot* s, Matrix* out, const Plane* p) {      // still below the deck
-    *out = Matrix::of({{{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}}, s->liftPlace() - Vec3{0.0f, at<float>(call<void*>(calls::kSettings, 0), 0x4DC) + nose(p), 0.0f}});
+    *out = Matrix::of({{{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}}, s->liftPlace() - Vec3{0.0f, at<float>(call<void*>(::game::exe::fn::settings::get, 0), 0x4DC) + nose(p), 0.0f}});
     return out;
 }
 enum class Lift : s32 { kTakeDown = 0, kBringUp = 1 };
-void orderLift(const CarrierSpot* s, Lift what, const Plane* p) { call(calls::kOrderLift, s, {static_cast<s32>(what), p}); }
+void orderLift(const CarrierSpot* s, Lift what, const Plane* p) { call(::game::exe::fn::planes::orderLift, s, {static_cast<s32>(what), p}); }
 void stepLiftUp(CarrierSpot* s) {                                            // it is up: let the new plane go, look for one that has landed
     s->idleSeconds() = 0.0f;
     if (Plane* p = s->elevator().plane.get()) {
-        call(calls::kReleaseFromLift, &s->elevator());
+        call(::game::exe::fn::planes::releaseFromLift, &s->elevator());
         s->dropReady();
-        if (!p->dead) call(calls::kRequestRolling, p, {0});
+        if (!p->dead) call(::game::exe::fn::planes::requestRolling, p, {0});
     }
     const Unit* owner = s->airSide()->owner.get();
     if (!owner || owner->dead) return;
     const Plane* landed = nullptr;
     for (const auto& one : s->users) {
         const Plane* p = one.get();
-        if (p && p->isLanding && callVirtual<bool>(s, 15, {p}) && speedOf(p) < 1.388889f && call<bool>(calls::kWingsAreIn, p)) landed = p;
+        if (p && p->isLanding && callVirtual<bool>(s, 15, {p}) && speedOf(p) < 1.388889f && call<bool>(::game::exe::fn::planes::wingsAreIn, p)) landed = p;
     }
-    if (landed || (s->ready && !call<bool>(calls::kLiftIsBlocked, s))) orderLift(s, Lift::kTakeDown, landed);
+    if (landed || (s->ready && !call<bool>(::game::exe::fn::planes::liftIsBlocked, s))) orderLift(s, Lift::kTakeDown, landed);
 }
 void stepLiftDown(CarrierSpot* s, float seconds) {
     if (const Plane* p = s->elevator().plane.get()) {
-        call(calls::kEnterHangar, p);
-        call(calls::kReleaseFromLift, &s->elevator());
+        call(::game::exe::fn::planes::enterHangar, p);
+        call(::game::exe::fn::planes::releaseFromLift, &s->elevator());
         s->idleSeconds() = 0.0f;
     } else s->idleSeconds() += seconds;
     if (s->idleSeconds() <= tuningNumber(0x510) || s->elevator().plane) return;
@@ -272,7 +272,7 @@ void stepLiftDown(CarrierSpot* s, float seconds) {
 }
 void stepCarrier(CarrierSpot* s, float seconds) {
     if (seconds == 0.0f || !s->ship()) return;
-    if (s->hasStrangers) call(calls::kDropStrangers, s);
+    if (s->hasStrangers) call(::game::exe::fn::planes::dropStrangers, s);
     const Elevator& e = s->elevator();
     if (e.motion != kRests) return;
     if (e.depth < 0.0f) stepLiftUp(s);

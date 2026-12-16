@@ -6,11 +6,11 @@ namespace game::xrenderce0cc0_lc3 {
 namespace {
 // CE0CC0
 s32 Static_DestroyVolumeTexturePool() {
-    return exe::D3D9SurfacePool_Destroy(0x108DBA8u);
+    return exe::D3D9SurfacePool_Destroy(game::exe::var::render::volumes);
 }
 
 x32::Rep rows[] = {
-    {0xCE0CC0, "lanec_render", "Static_DestroyVolumeTexturePool", GAME_STDCALL(Static_DestroyVolumeTexturePool)},
+    {EXE_ROW(fn::render::BSP_Static_DestroyVolumeTexturePool), "lanec_render", "Static_DestroyVolumeTexturePool", GAME_STDCALL(Static_DestroyVolumeTexturePool)},
 };
 const bool installed = install(rows);
 }  // namespace

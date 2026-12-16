@@ -37,7 +37,7 @@ void SinkingWreck_Update(SinkingWreck* self, float x1) {
         const s32 value = 0;
         for (u32 i = 0u; i < self->field_334; ++i) {
             const s32 value2 = i * 4;
-            const s32 value3 = at<s32>(self->field_330, s32(i) * 4) != 0 ? 0xe186ec : 0;
+            const s32 value3 = at<s32>(self->field_330, s32(i) * 4) != 0 ? s32(game::exe::var::data::data_E186EC) : 0;
             if (value3 != 0) {
                 auto* transform_350 = self->transform_350.get();
                 if (!(transform_350->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_350);
@@ -131,7 +131,7 @@ void function_930230() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -146,7 +146,7 @@ void function_930310() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -196,7 +196,7 @@ s32 function_930A30(Object_19* self, u32, s32 arg2, u32 arg3, Object_22* object)
         const s32 value5 = (self->field_8 - value_42) / 20;
         value4 = value5;
     }
-    if (u32(0xccccccc - value4) < arg3) exe::function_930310();
+    if (u32(s32(maxItems(20)) - value4) < arg3) exe::function_930310();
     s32 value6{};
     if (value_42 == 0) {
         value6 = 0;
@@ -225,7 +225,7 @@ s32 function_930A30(Object_19* self, u32, s32 arg2, u32 arg3, Object_22* object)
         return exe::function_92CAD0(arg2, self->field_8 - value11, &local);
     }
     const s32 value13 = value >> 1;
-    auto* bad_alloc_std = u32(0xccccccc - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(20)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
     s32 value14{};
     if (value_42 == 0) {
         value14 = 0;
@@ -390,7 +390,7 @@ void insert_n_nested(Object_25* self, u32, Object_19* object, u32 arg3, Object_2
     const u32 value = child_4 ? u32(s32(self->field_C.address - addressOf(child_4)) >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = !child_4 ? 0 : s32(self->field_8.address - addressOf(child_4)) >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::function_930230();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_930230();
         const s32 value3 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             auto* child_8 = self->field_8.get();
@@ -413,7 +413,7 @@ void insert_n_nested(Object_25* self, u32, Object_19* object, u32 arg3, Object_2
         }
         else {
             const s32 value6 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
             const s32 value7 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value7 + s32(arg3))) {
                 const s32 value8 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
@@ -443,18 +443,18 @@ void insert_n_nested(Object_25* self, u32, Object_19* object, u32 arg3, Object_2
 }
 
 x32::Rep rows[] = {
-    {0x904470, "auto_effects", "Explosion_GatherHitRecords", GAME_STDCALL(Explosion_GatherHitRecords)},
-    {0x92B920, "auto_effects", "SinkingWreck_Update", GAME_MEMBER(SinkingWreck_Update)},
-    {0x930230, "auto_effects", "function_930230", GAME_STDCALL(function_930230)},
-    {0x930310, "auto_effects", "function_930310", GAME_STDCALL(function_930310)},
-    {0x930570, "auto_effects", "vector20_buy", GAME_MEMBER(vector20_buy)},
-    {0x930A30, "auto_effects", "function_930A30", GAME_MEMBER(function_930A30)},
-    {0x930DD0, "auto_effects", "function_930DD0", GAME_MEMBER(function_930DD0)},
-    {0x931070, "auto_effects", "vector20_assign", GAME_MEMBER(vector20_assign)},
-    {0x931B40, "auto_effects", "function_931B40", GAME_CDECL(function_931B40)},
-    {0x931DE0, "auto_effects", "uninit_swap_move_vectors", GAME_REGISTERS(uninit_swap_move_vectors)},
-    {0x932150, "auto_effects", "function_932150", GAME_MEMBER(function_932150)},
-    {0x932570, "auto_effects", "insert_n_nested", GAME_MEMBER(insert_n_nested)},
+    {EXE_ROW(fn::effects::BSP_Explosion_GatherHitRecords), "auto_effects", "Explosion_GatherHitRecords", GAME_STDCALL(Explosion_GatherHitRecords)},
+    {EXE_ROW(fn::effects::SinkingWreck_Update), "auto_effects", "SinkingWreck_Update", GAME_MEMBER(SinkingWreck_Update)},
+    {EXE_ROW(fn::effects::fn_930230), "auto_effects", "function_930230", GAME_STDCALL(function_930230)},
+    {EXE_ROW(fn::effects::fn_930310), "auto_effects", "function_930310", GAME_STDCALL(function_930310)},
+    {EXE_ROW(fn::other::vector20_buy_00930570), "auto_effects", "vector20_buy", GAME_MEMBER(vector20_buy)},
+    {EXE_ROW(fn::effects::function_930A30), "auto_effects", "function_930A30", GAME_MEMBER(function_930A30)},
+    {EXE_ROW(fn::effects::fn_930DD0), "auto_effects", "function_930DD0", GAME_MEMBER(function_930DD0)},
+    {EXE_ROW(fn::other::vector20_assign_00931070), "auto_effects", "vector20_assign", GAME_MEMBER(vector20_assign)},
+    {EXE_ROW(fn::effects::fn_931B40), "auto_effects", "function_931B40", GAME_CDECL(function_931B40)},
+    {EXE_ROW(fn::app::uninit_swap_move_vectors_00931de0), "auto_effects", "uninit_swap_move_vectors", GAME_REGISTERS(uninit_swap_move_vectors)},
+    {EXE_ROW(fn::effects::fn_932150), "auto_effects", "function_932150", GAME_MEMBER(function_932150)},
+    {EXE_ROW(fn::effects::insert_n_nested), "auto_effects", "insert_n_nested", GAME_MEMBER(insert_n_nested)},
 };
 extern "C" const x32::Fn k3a_00930230 = GAME_STDCALL(function_930230); extern "C" void k3_00930230(x32::Cpu& c) { k3a_00930230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00930310 = GAME_STDCALL(function_930310); extern "C" void k3_00930310(x32::Cpu& c) { k3a_00930310(c); }   // K3 direct target

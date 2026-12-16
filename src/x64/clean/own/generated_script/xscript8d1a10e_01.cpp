@@ -84,9 +84,9 @@ s32 LuaBinding_PerfTimingStart(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8D1A10, "auto_script", "PerfTimingRegistry_Construct", GAME_MEMBER(PerfTimingRegistry_Construct)},
-    {0x8D1AB0, "auto_script", "PerfTimingRegistry_Destruct", GAME_MEMBER(PerfTimingRegistry_Destruct)},
-    {0x8D1C50, "auto_script", "LuaBinding_PerfTimingStart", GAME_MEMBER(LuaBinding_PerfTimingStart)},
+    {EXE_ROW(fn::script::PerfTimingRegistry_Construct), "auto_script", "PerfTimingRegistry_Construct", GAME_MEMBER(PerfTimingRegistry_Construct)},
+    {EXE_ROW(fn::script::PerfTimingRegistry_Destruct), "auto_script", "PerfTimingRegistry_Destruct", GAME_MEMBER(PerfTimingRegistry_Destruct)},
+    {EXE_ROW(fn::script::LuaBinding_PerfTimingStart), "auto_script", "LuaBinding_PerfTimingStart", GAME_MEMBER(LuaBinding_PerfTimingStart)},
 };
 const bool installed = install(rows);
 }  // namespace

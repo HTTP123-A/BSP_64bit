@@ -1,6 +1,7 @@
 // xsounda77d00_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsounda77d00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsounda77d00 {
@@ -86,11 +87,11 @@ void enter_A869B0(Cpu& c) {
     eax = aligned - 8;
     low48 = eax;
     low4C = ecx;
-    enter(c, aligned - 0x4C, 0xC2DE18u, 0xA869D8u);
+    enter(c, aligned - 0x4C, game::exe::fn::other::fn_C2DE18, game::exe::fn::render::BSP_SoundStream_DrawDebug + 0x28);
     if (eax != 0x2Bu) goto atA869ED;
-    ecx = memory<u32>(0xF8BBD8u);
-    low44 = 0xD5AB94u;  // "Out of sounjd memory:"
-    enter(c, aligned - 0x44, 0xA7A460u, 0xA869EDu);  // SoundSystem_SampleFmodMemoryStats
+    ecx = memory<u32>(game::exe::var::mission::sounds);
+    low44 = game::exe::var::text::Out_of_sounjd_memory;  // "Out of sounjd memory:"
+    enter(c, aligned - 0x44, game::exe::fn::sound::BSP_SoundSystem_SampleFmodMemoryStats, game::exe::fn::render::BSP_SoundStream_DrawDebug + 0x3D);  // SoundSystem_SampleFmodMemoryStats
 atA869ED:
     eax = memory<u32>(esi + 0x18);
     ecx = low8;
@@ -101,31 +102,31 @@ atA869FA:
     low4 = eax;
     fpu.push(part<s32>(low4, 0));
     if (!less) goto atA86A0C;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 atA86A0C:
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCE47A0u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE47A0));
     edi = memory<u32>(esi + 0x30);
     { const u32 result = u32(edi); zero = result == 0; }
     part<float>(lowC, 0) = float(fpu.pop());
     if (!zero) goto atA86A22;
-    edi = 0xF8BBEEu;
+    edi = game::exe::var::data::data_F8BBEE;
 atA86A22:
-    enter(c, aligned - 0x40, 0x4C14C0u, 0xA86A27u);  // DiagnosticSink_GetOrCreate
+    enter(c, aligned - 0x40, game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, game::exe::fn::render::BSP_SoundStream_DrawDebug + 0x77);  // DiagnosticSink_GetOrCreate
     fpu.push(part<float>(lowC, 0));
     edx = memory<u32>(esi + 0x20);
-    ecx = memory<u32>(edx * 4 + 0xE12F00);
+    ecx = memory<u32>(edx * 4 + game::exe::var::data::data_E12F00);
     ebx = arg1;
     memory<double>(aligned - 0x48) = fpu.pop();
     low4C = ecx;
     low50 = edi;
     edi = arg2;
-    low54 = 0xD5B274u;  // "%s st:%s pos:%.2f"
+    low54 = game::exe::var::text::s_st_s_pos_2f;  // "%s st:%s pos:%.2f"
     x0.f[0] = float(s32(edi));
     low58 = x0.u[0];
     x0.f[0] = float(s32(ebx));
     low5C = x0.u[0];
     low60 = eax;
-    enter(c, aligned - 0x60, 0x4B47E0u, 0xA86A64u);
+    enter(c, aligned - 0x60, game::exe::fn::render::fn_4B47E0, game::exe::fn::render::BSP_SoundStream_DrawDebug + 0xB4);
     ecx = 0;
     edi += 0xCu;
     { const u32 left = memory<u32>(esi + 0x4C), right = ecx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
@@ -152,24 +153,24 @@ atA86A97:
     { const u32 result = u32(eax); zero = result == 0; }
     low10 = eax;
     if (!zero) goto atA86ABE;
-    low10 = 0xF8BBEEu;
+    low10 = game::exe::var::data::data_F8BBEE;
 atA86ABE:
-    enter(c, aligned - 0x40, 0x4C14C0u, 0xA86AC3u);  // DiagnosticSink_GetOrCreate
+    enter(c, aligned - 0x40, game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, game::exe::fn::render::BSP_SoundStream_DrawDebug + 0x113);  // DiagnosticSink_GetOrCreate
     fpu.push(memory<float>(edi + 4));
     edx = memory<u32>(ebx + 0x10);
-    ecx = memory<u32>(edx * 4 + 0xE12F10);
+    ecx = memory<u32>(edx * 4 + game::exe::var::data::data_E12F10);
     edx = low10;
     edi = arg2;
     memory<double>(aligned - 0x48) = fpu.pop();
     low4C = ecx;
     fpu.push(part<float>(low4, 0));
     low50 = edx;
-    low54 = 0xD5B264u;  // "%s(%s) vol:%.2f"
+    low54 = game::exe::var::text::s_s_vol_2f;  // "%s(%s) vol:%.2f"
     x0.f[0] = float(s32(edi));
     low58 = x0.u[0];
     part<float>(low5C, 0) = float(fpu.pop());
     low60 = eax;
-    enter(c, aligned - 0x60, 0x4B47E0u, 0xA86AFEu);
+    enter(c, aligned - 0x60, game::exe::fn::render::fn_4B47E0, game::exe::fn::render::BSP_SoundStream_DrawDebug + 0x14E);
     eax = lowC;
     low18 += 0xCu;
     low14 += 0x14u;
@@ -451,32 +452,34 @@ s32 InputDevice_IdentifierZero_Provisional() {
 }
 
 x32::Rep rows[] = {
-    {0xA77D00, "lanec_sound", "StreamedDialogPhysicalPair_Construct", GAME_MEMBER(StreamedDialogPhysicalPair_Construct)},
-    {0xA79A30, "lanec_sound", "SoundChannel_GetHandle", GAME_MEMBER(SoundChannel_GetHandle)},
-    {0xA7BE50, "lanec_sound", "SoundInstance_DefaultGetHandle", GAME_STDCALL(SoundInstance_DefaultGetHandle)},
-    {0xA7BE60, "lanec_sound", "SoundInstance_DefaultGetAudibility", GAME_STDCALL(SoundInstance_DefaultGetAudibility)},
-    {0xA7BE70, "lanec_sound", "SoundInstance_DefaultSetParameter", GAME_STDCALL(SoundInstance_DefaultSetParameter)},
-    {0xA7BE90, "lanec_sound", "SoundInstance_NoOpConfigure", GAME_STDCALL(SoundInstance_NoOpConfigure)},
-    {0xA818B0, "lanec_sound", "SoundResource_GetAccountedSize", GAME_MEMBER(SoundResource_GetAccountedSize)},
-    {0xA82250, "lanec_sound", "MaterialEffect_ZeroAccountedSize", GAME_STDCALL(MaterialEffect_ZeroAccountedSize)},
-    {0xA854C0, "lanec_sound", "SoundResource_Retain", GAME_STDCALL(SoundResource_Retain)},
-    {0xA854E0, "lanec_sound", "SoundResource_Release", GAME_STDCALL(SoundResource_Release)},
-    {0xA869B0, "lanec_sound", "SoundStream_DrawDebug", enter_A869B0},
-    {0xA88B90, "lanec_sound", "SoundEvent_GetHandle", GAME_MEMBER(SoundEvent_GetHandle)},
-    {0xA89C40, "lanec_sound", "SoundEvent_IsNonvirtual", GAME_STDCALL(SoundEvent_IsNonvirtual)},
-    {0xA89C50, "lanec_sound", "SoundEvent_RefreshEndedNoOp", GAME_STDCALL(SoundEvent_RefreshEndedNoOp)},
-    {0xA89C70, "lanec_sound", "SoundEvent_DidVirtualStateChange", GAME_STDCALL(SoundEvent_DidVirtualStateChange)},
-    {0xA8A9B0, "lanec_sound", "ShadowTargetExtents_VSlot1NoOp", GAME_STDCALL(ShadowTargetExtents_VSlot1NoOp)},
-    {0xA8A9C0, "lanec_sound", "ShadowTargetExtents_VSlot2NoOp", GAME_STDCALL(ShadowTargetExtents_VSlot2NoOp)},
-    {0xA8AC90, "lanec_sound", "ShadowMath_ProjectPoint", GAME_REGISTERS(ShadowMath_ProjectPoint)},
-    {0xA8ECB0, "lanec_sound", "DirectionalShadow_FitAndSubmitView_Unreferenced", GAME_MEMBER(DirectionalShadow_FitAndSubmitView_Unreferenced)},
-    {0xA8FD90, "lanec_sound", "SystemShadowTarget_GetColorTexture", GAME_MEMBER(SystemShadowTarget_GetColorTexture)},
-    {0xA90ED0, "lanec_sound", "InputBackend_EnumerateNoop", GAME_STDCALL(InputBackend_EnumerateNoop)},
-    {0xA931A0, "lanec_sound", "InputBinding_Assign", GAME_MEMBER(InputBinding_Assign)},
-    {0xA93E80, "lanec_sound", "InputDevice_OnSlotResetNoop", GAME_STDCALL(InputDevice_OnSlotResetNoop)},
-    {0xA93E90, "lanec_sound", "set_native_input_relative_noop", GAME_STDCALL(set_native_input_relative_noop)},
-    {0xA93EB0, "lanec_sound", "InputDevice_IdentifierZero_Provisional", GAME_STDCALL(InputDevice_IdentifierZero_Provisional)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogPhysicalPair_Construct), "lanec_sound", "StreamedDialogPhysicalPair_Construct", GAME_MEMBER(StreamedDialogPhysicalPair_Construct)},
+    {EXE_ROW(fn::sound::SoundChannel_GetHandle), "lanec_sound", "SoundChannel_GetHandle", GAME_MEMBER(SoundChannel_GetHandle)},
+    {EXE_ROW(fn::sound::SoundInstance_DefaultGetHandle), "lanec_sound", "SoundInstance_DefaultGetHandle", GAME_STDCALL(SoundInstance_DefaultGetHandle)},
+    {EXE_ROW(fn::sound::SoundInstance_DefaultGetAudibility), "lanec_sound", "SoundInstance_DefaultGetAudibility", GAME_STDCALL(SoundInstance_DefaultGetAudibility)},
+    {EXE_ROW(fn::sound::SoundInstance_DefaultSetParameter), "lanec_sound", "SoundInstance_DefaultSetParameter", GAME_STDCALL(SoundInstance_DefaultSetParameter)},
+    {EXE_ROW(fn::sound::SoundInstance_NoOpConfigure), "lanec_sound", "SoundInstance_NoOpConfigure", GAME_STDCALL(SoundInstance_NoOpConfigure)},
+    {EXE_ROW(fn::sound::SoundResource_GetAccountedSize), "lanec_sound", "SoundResource_GetAccountedSize", GAME_MEMBER(SoundResource_GetAccountedSize)},
+    {EXE_ROW(fn::sound::MaterialEffect_ZeroAccountedSize), "lanec_sound", "MaterialEffect_ZeroAccountedSize", GAME_STDCALL(MaterialEffect_ZeroAccountedSize)},
+    {EXE_ROW(fn::sound::SoundResource_Retain), "lanec_sound", "SoundResource_Retain", GAME_STDCALL(SoundResource_Retain)},
+    {EXE_ROW(fn::sound::SoundResource_Release), "lanec_sound", "SoundResource_Release", GAME_STDCALL(SoundResource_Release)},
+    {s32(game::exe::fn::render::BSP_SoundStream_DrawDebug), "lanec_sound", "SoundStream_DrawDebug", enter_A869B0},
+    {EXE_ROW(fn::sound::SoundEvent_GetHandle), "lanec_sound", "SoundEvent_GetHandle", GAME_MEMBER(SoundEvent_GetHandle)},
+    {EXE_ROW(fn::sound::SoundEvent_IsNonvirtual), "lanec_sound", "SoundEvent_IsNonvirtual", GAME_STDCALL(SoundEvent_IsNonvirtual)},
+    {EXE_ROW(fn::sound::SoundEvent_RefreshEndedNoOp), "lanec_sound", "SoundEvent_RefreshEndedNoOp", GAME_STDCALL(SoundEvent_RefreshEndedNoOp)},
+    {EXE_ROW(fn::sound::SoundEvent_DidVirtualStateChange), "lanec_sound", "SoundEvent_DidVirtualStateChange", GAME_STDCALL(SoundEvent_DidVirtualStateChange)},
+    {EXE_ROW(fn::sound::ShadowTargetExtents_VSlot1NoOp), "lanec_sound", "ShadowTargetExtents_VSlot1NoOp", GAME_STDCALL(ShadowTargetExtents_VSlot1NoOp)},
+    {EXE_ROW(fn::sound::ShadowTargetExtents_VSlot2NoOp), "lanec_sound", "ShadowTargetExtents_VSlot2NoOp", GAME_STDCALL(ShadowTargetExtents_VSlot2NoOp)},
+    {EXE_ROW(fn::render::BSP_ShadowMath_ProjectPoint), "lanec_sound", "ShadowMath_ProjectPoint", GAME_REGISTERS(ShadowMath_ProjectPoint)},
+    {EXE_ROW(fn::sound::DirectionalShadow_FitAndSubmitView_Unreferenced), "lanec_sound", "DirectionalShadow_FitAndSubmitView_Unreferenced", GAME_MEMBER(DirectionalShadow_FitAndSubmitView_Unreferenced)},
+    {EXE_ROW(fn::render::SystemShadowTarget_GetColorTexture), "lanec_sound", "SystemShadowTarget_GetColorTexture", GAME_MEMBER(SystemShadowTarget_GetColorTexture)},
+    {EXE_ROW(fn::sound::InputBackend_EnumerateNoop), "lanec_sound", "InputBackend_EnumerateNoop", GAME_STDCALL(InputBackend_EnumerateNoop)},
+    {EXE_ROW(fn::binding::assign), "lanec_sound", "InputBinding_Assign", GAME_MEMBER(InputBinding_Assign)},
+    {EXE_ROW(fn::sound::InputDevice_OnSlotResetNoop), "lanec_sound", "InputDevice_OnSlotResetNoop", GAME_STDCALL(InputDevice_OnSlotResetNoop)},
+    {EXE_ROW(fn::sound::set_native_input_relative_noop), "lanec_sound", "set_native_input_relative_noop", GAME_STDCALL(set_native_input_relative_noop)},
+    {EXE_ROW(fn::sound::InputDevice_IdentifierZero_Provisional), "lanec_sound", "InputDevice_IdentifierZero_Provisional", GAME_STDCALL(InputDevice_IdentifierZero_Provisional)},
 };
+extern "C" const x32::Fn k3a_00A8AC90 = GAME_REGISTERS(ShadowMath_ProjectPoint); extern "C" void k3_00A8AC90(x32::Cpu& c) { k3a_00A8AC90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8FD90 = GAME_MEMBER(SystemShadowTarget_GetColorTexture); extern "C" void k3_00A8FD90(x32::Cpu& c) { k3a_00A8FD90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

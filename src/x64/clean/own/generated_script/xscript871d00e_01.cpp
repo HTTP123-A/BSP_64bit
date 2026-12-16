@@ -94,7 +94,7 @@ void insert_native_damageable_fake_effect_vector(Object_7* self, u32, Damageable
     const u32 value = !damageableClass_4 ? 0u : u32(self->field_C - s32(addressOf(damageableClass_4)) >> 4);
     if (arg3 != 0u) {
         const s32 value2 = damageableClass_4 ? s32(self->damageableClass_8.address - addressOf(damageableClass_4)) >> 4 : 0;
-        if (u32(0xfffffff - value2) < arg3) exe::STL_xlen_throw();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::STL_xlen_throw();
         const s32 value3 = damageableClass_4 ? s32(self->damageableClass_8.address - addressOf(damageableClass_4)) >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             auto* damageableClass_8 = self->damageableClass_8.get();
@@ -117,7 +117,7 @@ void insert_native_damageable_fake_effect_vector(Object_7* self, u32, Damageable
         }
         else {
             const s32 value6 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
             const s32 value7 = damageableClass_4 ? s32(self->damageableClass_8.address - addressOf(damageableClass_4)) >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value7 + s32(arg3))) {
                 const s32 value8 = damageableClass_4 ? s32(self->damageableClass_8.address - addressOf(damageableClass_4)) >> 4 : 0;
@@ -175,9 +175,9 @@ void resize_native_damageable_fake_effect_vector(Object_7* self, u32 arg1, float
 }
 
 x32::Rep rows[] = {
-    {0x871D00, "auto_script", "ParticleComponent_ReadLua", GAME_MEMBER(ParticleComponent_ReadLua)},
-    {0x87C380, "auto_script", "insert_native_damageable_fake_effect_vector", GAME_MEMBER(insert_native_damageable_fake_effect_vector)},
-    {0x87C920, "auto_script", "resize_native_damageable_fake_effect_vector", GAME_MEMBER(resize_native_damageable_fake_effect_vector)},
+    {EXE_ROW(fn::script::ParticleComponent_ReadLua), "auto_script", "ParticleComponent_ReadLua", GAME_MEMBER(ParticleComponent_ReadLua)},
+    {EXE_ROW(fn::other::insert_native_damageable_fake_effect_vector_0087), "auto_script", "insert_native_damageable_fake_effect_vector", GAME_MEMBER(insert_native_damageable_fake_effect_vector)},
+    {EXE_ROW(fn::other::resize_native_damageable_fake_effect_vector_0087), "auto_script", "resize_native_damageable_fake_effect_vector", GAME_MEMBER(resize_native_damageable_fake_effect_vector)},
 };
 extern "C" const x32::Fn k3a_0087C380 = GAME_MEMBER(insert_native_damageable_fake_effect_vector); extern "C" void k3_0087C380(x32::Cpu& c) { k3a_0087C380(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0087C920 = GAME_MEMBER(resize_native_damageable_fake_effect_vector); extern "C" void k3_0087C920(x32::Cpu& c) { k3a_0087C920(c); }   // K3 direct target

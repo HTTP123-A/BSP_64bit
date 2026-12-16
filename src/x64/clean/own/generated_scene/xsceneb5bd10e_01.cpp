@@ -173,7 +173,7 @@ s32 NativeTaggedB78_ReadDword50(Object_9* self) {
 // B74B60
 ModelBase* ModelBase_ScalarDelete(ModelBase* self, u32 arg1) {
     exe::Node_Destroy(self);
-    if (arg1 & 1) exe::NativeNodePool_ReturnRawSlot(0x109008Cu, self);
+    if (arg1 & 1) exe::NativeNodePool_ReturnRawSlot(game::exe::var::scene::nodePool2, self);
     return self;
 }
 
@@ -212,7 +212,7 @@ void enter_B75610(Cpu& c) {
     u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
     fpu.push(memory<float>(esi));
     fpu[0] = fpu.add(fpu[0], memory<float>(edx));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     part<float>(word8, 0) = float(fpu.pop());
     fpu.push(part<float>(word8, 0));
     part<float>(wordC, 0) = float(fpu.pop());
@@ -224,7 +224,7 @@ void enter_B75610(Cpu& c) {
     part<float>(word18, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
     part<float>(word1C, 0) = float(fpu.pop());
-    enter(c, entry - 0x1C, 0xB75580u, 0xB75650u);  // AnimTrack_BezierValue
+    enter(c, entry - 0x1C, game::exe::fn::models::BSP_AnimTrack_BezierValue, game::exe::fn::models::BSP_AnimTrack_BezierSolve + 0x40);  // AnimTrack_BezierValue
     part<float>(word4, 0) = float(fpu.pop());
     fpu.push(part<float>(arg5, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
@@ -236,7 +236,7 @@ void enter_B75610(Cpu& c) {
     fpu.push(part<float>(word4, 0));
     fpu[0] = std::fabs(fpu[0]);
     part<float>(word4, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xD7A268u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A268));
     fpu.push(part<float>(word4, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -253,7 +253,7 @@ atB75697:
 atB7569B:
     fpu.push(memory<float>(esi));
     fpu[0] = fpu.add(fpu[0], memory<float>(edx));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     part<float>(word8, 0) = float(fpu.pop());
     fpu.push(part<float>(word8, 0));
     part<float>(wordC, 0) = float(fpu.pop());
@@ -265,7 +265,7 @@ atB7569B:
     part<float>(word18, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
     part<float>(word1C, 0) = float(fpu.pop());
-    enter(c, entry - 0x1C, 0xB75580u, 0xB756D8u);  // AnimTrack_BezierValue
+    enter(c, entry - 0x1C, game::exe::fn::models::BSP_AnimTrack_BezierValue, game::exe::fn::models::BSP_AnimTrack_BezierSolve + 0xC8);  // AnimTrack_BezierValue
     part<float>(word4, 0) = float(fpu.pop());
     fpu.push(part<float>(arg5, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
@@ -277,7 +277,7 @@ atB7569B:
     fpu.push(part<float>(word4, 0));
     fpu[0] = std::fabs(fpu[0]);
     part<float>(word4, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xD7A268u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A268));
     fpu.push(part<float>(word4, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -293,17 +293,17 @@ atB7570E:
 void enter_B75520(Cpu& c) { enterPrivate(c, 2, [&] { return AnimTrack_HermiteBasis(incoming<AnimTrack*>(c.ecx), incoming<float*>(c.edx), incoming<float*>(c.eax), incomingArgument<float>(c, 0), incomingArgument<float*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xB5BD10, "auto_scene", "NativeSystemConstants_ReserveRecords_Provisional", GAME_MEMBER(NativeSystemConstants_ReserveRecords_Provisional)},
-    {0xB5BE10, "auto_scene", "NativeSystemConstants_ResizeRecords_Provisional", GAME_MEMBER(NativeSystemConstants_ResizeRecords_Provisional)},
-    {0xB5BED0, "auto_scene", "NativeSystemConstants_AppendRecord_Provisional", GAME_MEMBER(NativeSystemConstants_AppendRecord_Provisional)},
-    {0xB61D50, "auto_scene", "bsp_resource_support_construct", GAME_MEMBER(bsp_resource_support_construct)},
-    {0xB630F0, "auto_scene", "Matrix_ExtractNodeAnimatorAngles", GAME_MEMBER(Matrix_ExtractNodeAnimatorAngles)},
-    {0xB64DB0, "auto_scene", "SkinBinding_BuildInversePoseMatrix", GAME_REGISTERS(SkinBinding_BuildInversePoseMatrix)},
-    {0xB72B30, "auto_scene", "NativeTaggedB78_ReadDword50", GAME_MEMBER(NativeTaggedB78_ReadDword50)},
-    {0xB74B60, "auto_scene", "ModelBase_ScalarDelete", GAME_MEMBER(ModelBase_ScalarDelete)},
-    {0xB75520, "auto_scene", "AnimTrack_HermiteBasis", enter_B75520},
-    {0xB75580, "auto_scene", "AnimTrack_BezierValue", GAME_STDCALL(AnimTrack_BezierValue)},
-    {0xB75610, "auto_scene", "AnimTrack_BezierSolve", enter_B75610},
+    {EXE_ROW(fn::other::BSP_NativeSystemConstants_ReserveRecords_Provisi), "auto_scene", "NativeSystemConstants_ReserveRecords_Provisional", GAME_MEMBER(NativeSystemConstants_ReserveRecords_Provisional)},
+    {EXE_ROW(fn::nativeSystemConstants::resizeRecordsProvisional), "auto_scene", "NativeSystemConstants_ResizeRecords_Provisional", GAME_MEMBER(NativeSystemConstants_ResizeRecords_Provisional)},
+    {EXE_ROW(fn::scene::NativeSystemConstants_AppendRecord_Provisional), "auto_scene", "NativeSystemConstants_AppendRecord_Provisional", GAME_MEMBER(NativeSystemConstants_AppendRecord_Provisional)},
+    {EXE_ROW(fn::bsp::resourceSupportConstruct), "auto_scene", "bsp_resource_support_construct", GAME_MEMBER(bsp_resource_support_construct)},
+    {EXE_ROW(fn::models::BSP_Matrix_ExtractNodeAnimatorAngles), "auto_scene", "Matrix_ExtractNodeAnimatorAngles", GAME_MEMBER(Matrix_ExtractNodeAnimatorAngles)},
+    {EXE_ROW(fn::scene::backFromPose), "auto_scene", "SkinBinding_BuildInversePoseMatrix", GAME_REGISTERS(SkinBinding_BuildInversePoseMatrix)},
+    {EXE_ROW(fn::scene::NativeTaggedB78_ReadDword50), "auto_scene", "NativeTaggedB78_ReadDword50", GAME_MEMBER(NativeTaggedB78_ReadDword50)},
+    {EXE_ROW(fn::scene::ModelBase_ScalarDelete), "auto_scene", "ModelBase_ScalarDelete", GAME_MEMBER(ModelBase_ScalarDelete)},
+    {s32(game::exe::fn::models::BSP_AnimTrack_HermiteBasis), "auto_scene", "AnimTrack_HermiteBasis", enter_B75520},
+    {EXE_ROW(fn::models::BSP_AnimTrack_BezierValue), "auto_scene", "AnimTrack_BezierValue", GAME_STDCALL(AnimTrack_BezierValue)},
+    {s32(game::exe::fn::models::BSP_AnimTrack_BezierSolve), "auto_scene", "AnimTrack_BezierSolve", enter_B75610},
 };
 extern "C" const x32::Fn k3a_00B5BD10 = GAME_MEMBER(NativeSystemConstants_ReserveRecords_Provisional); extern "C" void k3_00B5BD10(x32::Cpu& c) { k3a_00B5BD10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B5BE10 = GAME_MEMBER(NativeSystemConstants_ResizeRecords_Provisional); extern "C" void k3_00B5BE10(x32::Cpu& c) { k3a_00B5BE10(c); }   // K3 direct target

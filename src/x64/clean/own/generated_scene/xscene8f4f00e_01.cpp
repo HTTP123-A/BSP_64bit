@@ -14,7 +14,7 @@ void EnumRegistry_DestroyOrdinary(EnumRegistry* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8F4F00, "auto_scene", "EnumRegistry_DestroyOrdinary", GAME_MEMBER(EnumRegistry_DestroyOrdinary)},
+    {EXE_ROW(fn::scene::EnumRegistry_DestroyOrdinary), "auto_scene", "EnumRegistry_DestroyOrdinary", GAME_MEMBER(EnumRegistry_DestroyOrdinary)},
 };
 const bool installed = install(rows);
 }  // namespace

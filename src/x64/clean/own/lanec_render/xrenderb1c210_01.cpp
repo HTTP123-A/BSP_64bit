@@ -64,8 +64,8 @@ InstanceBinding* InstanceBinding_AssignRetained(InstanceBinding* self, Ref<Objec
 }
 
 x32::Rep rows[] = {
-    {0xB1C210, "lanec_render", "RenderEntries_RotatePointers", GAME_REGISTERS(RenderEntries_RotatePointers)},
-    {0xB1CA50, "lanec_render", "InstanceBinding_AssignRetained", GAME_REGISTERS(InstanceBinding_AssignRetained)},
+    {EXE_ROW(fn::render::BSP_RenderEntries_RotatePointers), "lanec_render", "RenderEntries_RotatePointers", GAME_REGISTERS(RenderEntries_RotatePointers)},
+    {EXE_ROW(fn::render::InstanceBinding_AssignRetained), "lanec_render", "InstanceBinding_AssignRetained", GAME_REGISTERS(InstanceBinding_AssignRetained)},
 };
 const bool installed = install(rows);
 }  // namespace

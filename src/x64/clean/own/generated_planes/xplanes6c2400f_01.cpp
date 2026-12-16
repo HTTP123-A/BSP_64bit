@@ -8,42 +8,42 @@ namespace {
 // to polish: long
 void AirOpsHolder_DebugDrawRunwayDistances(AirOpsHolder* self) {
     if (!(g_E19914 & 1)) {
-        global<u32>(0xE19914) |= 1;
+        global<u32>(game::exe::var::data::data_E19914) |= 1;
         g_E19904 = 1.0f;
         g_E19908 = 1.0f;
         g_E1990C = 1.0f;
         g_E19910 = 1.0f;
     }
     DebugDraw debugDraw{};
-    debugDraw.field_50 = global<s32>(0xE19904);
-    debugDraw.field_54 = global<s32>(0xE19908);
-    debugDraw.gameTuning_58.address = global<Ref<GameTuning>>(0xE1990C).address;
-    debugDraw.field_5C = global<s32>(0xE19910);
+    debugDraw.field_50 = global<s32>(game::exe::var::data::data_E19904);
+    debugDraw.field_54 = global<s32>(game::exe::var::data::data_E19908);
+    debugDraw.gameTuning_58.address = global<Ref<GameTuning>>(game::exe::var::data::data_E1990C).address;
+    debugDraw.field_5C = global<s32>(game::exe::var::data::data_E19910);
     if (!(g_E19928 & 1)) {
-        global<u32>(0xE19928) |= 1;
+        global<u32>(game::exe::var::data::data_E19928) |= 1;
         g_E19918 = 1.0f;
         g_E1991C = 0.0f;
         g_E19920 = 0.0f;
         g_E19924 = 1.0f;
     }
-    debugDraw.field_64 = global<s32>(0xE19918);
-    auto* gameTuning = global<Ref<GameTuning>>(0xE19920).get();
-    debugDraw.field_68 = global<s32>(0xE1991C);
+    debugDraw.field_64 = global<s32>(game::exe::var::data::data_E19918);
+    auto* gameTuning = global<Ref<GameTuning>>(game::exe::var::data::data_E19920).get();
+    debugDraw.field_68 = global<s32>(game::exe::var::data::data_E1991C);
     debugDraw.gameTuning_6C.address = addressOf(gameTuning);
-    debugDraw.field_70 = global<s32>(0xE19924);
+    debugDraw.field_70 = global<s32>(game::exe::var::data::data_E19924);
     if (!(g_E1993C & 1)) {
-        global<u32>(0xE1993C) |= 1;
+        global<u32>(game::exe::var::data::data_E1993C) |= 1;
         g_E1992C = 0.0f;
         g_E19930 = 1.0f;
         g_E19934 = 0.0f;
         g_E19938 = 1.0f;
     }
-    const s32 value = global<s32>(0xE1992C);
+    const s32 value = global<s32>(game::exe::var::data::data_E1992C);
     debugDraw.field_40 = self->field_B4;
-    const s32 value2 = global<s32>(0xE19930);
-    auto* gameTuning2 = global<Ref<GameTuning>>(0xE19934).get();
+    const s32 value2 = global<s32>(game::exe::var::data::data_E19930);
+    auto* gameTuning2 = global<Ref<GameTuning>>(game::exe::var::data::data_E19934).get();
     const float x = self->field_B0 * 0.5f;
-    debugDraw.field_84 = global<s32>(0xE19938);
+    debugDraw.field_84 = global<s32>(game::exe::var::data::data_E19938);
     debugDraw.field_44 = x;
     debugDraw.field_4C = 0.5f * debugDraw.field_40;
     auto* singleton = exe::GameTuning_GetSingleton(gameTuning);
@@ -655,7 +655,7 @@ void AirOpsHolder_DebugDrawRunwayDistances(AirOpsHolder* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6C2400, "auto_planes", "AirOpsHolder_DebugDrawRunwayDistances", GAME_MEMBER(AirOpsHolder_DebugDrawRunwayDistances)},
+    {EXE_ROW(fn::render::BSP_AirOpsHolder_DebugDrawRunwayDistances), "auto_planes", "AirOpsHolder_DebugDrawRunwayDistances", GAME_MEMBER(AirOpsHolder_DebugDrawRunwayDistances)},
 };
 const bool installed = install(rows);
 }  // namespace

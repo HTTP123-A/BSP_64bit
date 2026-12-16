@@ -57,12 +57,12 @@ void MultiChatScreen_AddMessage(MultiChatScreen* self, String* string, s32 arg2,
                     string5.characters.address = 0;
                     exe::Localization_ResolveKeyList(g_F8BC4C, &string5, string3);
                     auto* characters = string5.characters.get();
-                    if (!characters) characters = pointer<char>(0xE19534);
+                    if (!characters) characters = pointer<char>(game::exe::var::data::data_E19534);
                     exe::NativeString_ConstructFromWideLowBytes(&string7, characters);
                     exe::LuaObject_SetString(exe::LuaStateOwner_GetGlobals(&g_E188A8->field_1A0C, &luaObject), kText_lostunitplayername, &string7);
                     exe::LuaObject_Destruct(&luaObject);
                     auto* characters2 = string2->characters.get();
-                    if (!characters2) characters2 = pointer<char>(0xE19530);
+                    if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_E19530);
                     exe::NativeString_Assign(&string6, characters2);
                     exe::Localization_ResolveKeyList(g_F8BC4C, &string4, &string6);
                     exe::NativeString_DestroyStorage(&string6);
@@ -70,16 +70,16 @@ void MultiChatScreen_AddMessage(MultiChatScreen* self, String* string, s32 arg2,
                     string8 = &string5;
                 }
                 else {
-                    const bool result = exe::NativeString_EqualsCStringInsensitive(string, 0xce3a0c);
+                    const bool result = exe::NativeString_EqualsCStringInsensitive(string, s32(game::exe::var::strings::empty));
                     auto* characters3 = string2->characters.get();
                     if (result) {
-                        if (!characters3) characters3 = pointer<char>(0xE19530);
+                        if (!characters3) characters3 = pointer<char>(game::exe::var::data::data_E19530);
                         exe::NativeString_Assign(&string7, characters3);
                         exe::Localization_ResolveKeyList(g_F8BC4C, &string4, &string7);
                         exe::NativeString_DestroyStorage(&string7);
                         break;
                     }
-                    if (!characters3) characters3 = pointer<char>(0xE19530);
+                    if (!characters3) characters3 = pointer<char>(game::exe::var::data::data_E19530);
                     exe::WideString_Assign(&string4, exe::WideString_ConstructFromCString(&string7, characters3));
                     string8 = &string7;
                 }
@@ -212,7 +212,7 @@ void MultiChatScreen_AddMessage(MultiChatScreen* self, String* string, s32 arg2,
 }
 
 x32::Rep rows[] = {
-    {0x5D0050, "auto_network", "MultiChatScreen_AddMessage", GAME_MEMBER(MultiChatScreen_AddMessage)},
+    {EXE_ROW(fn::other::BSP_MultiChatScreen_AddMessage), "auto_network", "MultiChatScreen_AddMessage", GAME_MEMBER(MultiChatScreen_AddMessage)},
 };
 extern "C" const x32::Fn k3a_005D0050 = GAME_MEMBER(MultiChatScreen_AddMessage); extern "C" void k3_005D0050(x32::Cpu& c) { k3a_005D0050(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -21,8 +21,8 @@ SquadOrdnanceTrigger* function_750520(SquadOrdnanceTrigger* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7504C0, "auto_script", "SquadOrdnanceTrigger_Attach", GAME_MEMBER(SquadOrdnanceTrigger_Attach)},
-    {0x750520, "auto_script", "function_750520", GAME_MEMBER(function_750520)},
+    {EXE_ROW(fn::script::SquadOrdnanceTrigger_Attach), "auto_script", "SquadOrdnanceTrigger_Attach", GAME_MEMBER(SquadOrdnanceTrigger_Attach)},
+    {EXE_ROW(fn::script::function_750520), "auto_script", "function_750520", GAME_MEMBER(function_750520)},
 };
 const bool installed = install(rows);
 }  // namespace

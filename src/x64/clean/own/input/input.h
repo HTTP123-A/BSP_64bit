@@ -7,6 +7,7 @@
 #include "../shared/limits.h"
 #include "../exe/addresses.h"
 
+namespace input { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace input {
 using game::Array; using game::Ref; using game::Tree; using game::Vector;
 using game::addressOf; using game::call; using game::callFloat; using game::callRegisters; using game::callVirtual; using game::callVirtualFloat; using game::global;
@@ -201,28 +202,12 @@ INPUT_FIELD_AT(DeviceSettings, axisPairs, 0x5C);
 // ---- in the game: whether the player's input reaches the game now
 struct PlayScreen { u8 unknown000[0x900]; s32 phase; bool isPaused; };    // ? the object of 0x604A20; phase names unknown
 
-// ---- the game's own functions and globals this module uses
-namespace calls {
-namespace fn = game::exe::fn; namespace var = game::exe::var;
-constexpr u32 kManager = var::input::manager, kDevices = var::inputDevices, kAfterUpdate = var::input::afterUpdate;
-constexpr u32 kShakesPads = var::input::shakesPads, kInvertsMouse = var::input::mouseInverted, kMouseSpeed = var::input::mouseSpeed;
-constexpr u32 kTapSeconds = var::input::tapSeconds, kRepeatSeconds = var::input::repeatSeconds, kRepeatStepSeconds = var::input::repeatStepSeconds;
-constexpr u32 kApplication = var::application, kTimer = var::timer;
-constexpr u32 kGetSystemMetrics = var::imports::getSystemMetrics, kGetDoubleClickTime = var::imports::getDoubleClickTime;   // import table
-constexpr u32 kBindAgain = fn::input::bindAgain, kTakeInUse = fn::inputDevices::takeInUse, kWindowOf = fn::application::window;
-constexpr u32 kXInputGetState = fn::xinput::getState, kXInputSetState = fn::xinput::setState;
-constexpr u32 kEraseShake = fn::input::eraseShake, kInsertShake = fn::input::insertShake, kButtonHistory = fn::mouse::updateButtonHistory;
-constexpr u32 kAssignBinding = fn::binding::assign, kEndBinding = fn::binding::end, kCopyBinding = fn::binding::copy, kReserveBindings = fn::binding::reserve;
-constexpr u32 kResizeWords = fn::words::resize, kReserveWords = fn::words::reserve;
-constexpr u32 kInvalidParameter = fn::crt::invalidParameter;
-constexpr u32 kPutGuids = fn::guids::put, kInsertGuids = fn::guids::insert, kDeviceSettings = fn::inputSettings::ofDevice;
-}  // namespace calls
 // what the application object says to input
 struct Application { u8 unknown00[0x2C]; bool mouseSettingsChanged; u8 unknown2D[0x143]; bool ignoresKeys; };
 INPUT_FIELD_AT(Application, mouseSettingsChanged, 0x2C); INPUT_FIELD_AT(Application, ignoresKeys, 0x170);
-inline InputManager* manager() { return global<Ref<InputManager>>(calls::kManager).get(); }
-inline InputDevices* devices() { return global<Ref<InputDevices>>(calls::kDevices).get(); }
-inline Application* application() { return global<Ref<Application>>(calls::kApplication).get(); }
+inline InputManager* manager() { return global<Ref<InputManager>>(exe::var::input::manager).get(); }
+inline InputDevices* devices() { return global<Ref<InputDevices>>(exe::var::inputDevices).get(); }
+inline Application* application() { return global<Ref<Application>>(exe::var::application).get(); }
 
 // ---- curves of values (plain functions)
 float squaredPair(float value, float other);                              // a stick: the pair as a square, not a circle

@@ -7,11 +7,11 @@
 namespace game::xsounda7f050e {
 
 namespace exe {
-inline s32 SoundConfiguredGroup_DestroyStorage(Word self, Word ebx_) { return callWith<s32>(0xA7BFE0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 SoundClassTable_Resize(Word self, Word a1) { return callVia<s32>(k3_00A7C2C0, 0xA7C2C0, self, {a1}); }
-inline s32 SoundListenerTable_Reserve(Word self, Word a1) { return call<s32>(0xA7D750, self, {a1}); }
-inline s32 SoundConfiguredGroup_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00A7D880, 0xA7D880, self, {a1}); }
-inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline s32 SoundConfiguredGroup_DestroyStorage(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::sound::BSP_SoundConfiguredGroup_DestroyStorage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 SoundClassTable_Resize(Word self, Word a1) { return callVia<s32>(k3_00A7C2C0, game::exe::fn::sound::BSP_SoundClassTable_Resize, self, {a1}); }
+inline s32 SoundListenerTable_Reserve(Word self, Word a1) { return callVia<s32>(k3_00A7D750, game::exe::fn::sound::BSP_SoundListenerTable_Reserve, self, {a1}); }
+inline s32 SoundConfiguredGroup_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00A7D880, game::exe::fn::sound::BSP_SoundConfiguredGroup_CopyConstruct, self, {a1}); }
+inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }
 }

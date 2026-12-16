@@ -39,8 +39,8 @@ void ShipCamera_Reset(ShipCamera* self) {
 }
 
 x32::Rep rows[] = {
-    {0x42EB90, "auto_ships", "SubmarineCamera_AdoptFrom", GAME_MEMBER(SubmarineCamera_AdoptFrom)},
-    {0x42F5C0, "auto_ships", "ShipCamera_Reset", GAME_MEMBER(ShipCamera_Reset)},
+    {EXE_ROW(fn::ships::SubmarineCamera_AdoptFrom), "auto_ships", "SubmarineCamera_AdoptFrom", GAME_MEMBER(SubmarineCamera_AdoptFrom)},
+    {EXE_ROW(fn::ships::ShipCamera_Reset), "auto_ships", "ShipCamera_Reset", GAME_MEMBER(ShipCamera_Reset)},
 };
 const bool installed = install(rows);
 }  // namespace

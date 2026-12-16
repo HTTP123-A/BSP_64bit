@@ -29,7 +29,7 @@ bool Unit_IsViewedByPlayer(Unit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4BFED0, "auto_planes", "Unit_IsViewedByPlayer", GAME_MEMBER(Unit_IsViewedByPlayer)},
+    {EXE_ROW(fn::planes::isViewed), "auto_planes", "Unit_IsViewedByPlayer", GAME_MEMBER(Unit_IsViewedByPlayer)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -4,9 +4,9 @@
 #include "xsharedcd8620_lc4_types.h"
 
 namespace game::xsharedcd8620_lc4 {
-constexpr u32 kFunction_CE0F30 = 0xCE0F30;
+constexpr u32 kFunction_CE0F30 = game::exe::fn::shared::fn_CE0F30;
 namespace exe {
-inline s32 Mit_PoolAllocator_404_32_Construct(Word self) { return call<s32>(0xB90680, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 Mit_PoolAllocator_404_32_Construct(Word self) { return call<s32>(game::exe::fn::other::Mit_PoolAllocator_404_32_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

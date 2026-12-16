@@ -289,18 +289,18 @@ s32 MParatrooper_LoadAnimations(MParatrooper* self) {
 }
 
 x32::Rep rows[] = {
-    {0x77D580, "auto_scene", "Entity_SendActivate", GAME_MEMBER(Entity_SendActivate)},
-    {0x77D600, "auto_scene", "Entity_IssueCommand", GAME_MEMBER(Entity_IssueCommand)},
-    {0x77F7B0, "auto_scene", "Unit_ApplyDelayedEntityMessage", GAME_MEMBER(Unit_ApplyDelayedEntityMessage)},
-    {0x791590, "auto_scene", "KeyframeEventNoEntity_Check", GAME_MEMBER(KeyframeEventNoEntity_Check)},
-    {0x793500, "auto_scene", "function_793500", GAME_REGISTERS(function_793500)},
-    {0x796BD0, "auto_scene", "EntityObserver_CopyConstructBase", GAME_MEMBER(EntityObserver_CopyConstructBase)},
-    {0x7995F0, "auto_scene", "KeyframeEventNoEntity_SetEntity", GAME_MEMBER(KeyframeEventNoEntity_SetEntity)},
-    {0x799FA0, "auto_scene", "KeyframeEventNoEntity_Construct", GAME_MEMBER(KeyframeEventNoEntity_Construct)},
-    {0x799FD0, "auto_scene", "KeyframeEventNoEntity_Destruct", GAME_MEMBER(KeyframeEventNoEntity_Destruct)},
-    {0x79EE20, "auto_scene", "function_79EE20", GAME_MEMBER(function_79EE20)},
-    {0x7AB0B0, "auto_scene", "MParatrooper_AnimClock", GAME_MEMBER(MParatrooper_AnimClock)},
-    {0x7AC530, "auto_scene", "MParatrooper_LoadAnimations", GAME_MEMBER(MParatrooper_LoadAnimations)},
+    {EXE_ROW(fn::scene::Entity_SendActivate), "auto_scene", "Entity_SendActivate", GAME_MEMBER(Entity_SendActivate)},
+    {EXE_ROW(fn::unit::orderGiven), "auto_scene", "Entity_IssueCommand", GAME_MEMBER(Entity_IssueCommand)},
+    {EXE_ROW(fn::other::BSP_Unit_ApplyDelayedEntityMessage), "auto_scene", "Unit_ApplyDelayedEntityMessage", GAME_MEMBER(Unit_ApplyDelayedEntityMessage)},
+    {EXE_ROW(fn::scene::KeyframeEventNoEntity_Check), "auto_scene", "KeyframeEventNoEntity_Check", GAME_MEMBER(KeyframeEventNoEntity_Check)},
+    {EXE_ROW(fn::scene::fn_793500), "auto_scene", "function_793500", GAME_REGISTERS(function_793500)},
+    {EXE_ROW(fn::other::BSP_EntityObserver_CopyConstructBase), "auto_scene", "EntityObserver_CopyConstructBase", GAME_MEMBER(EntityObserver_CopyConstructBase)},
+    {EXE_ROW(fn::app::BSP_KeyframeEventNoEntity_SetEntity), "auto_scene", "KeyframeEventNoEntity_SetEntity", GAME_MEMBER(KeyframeEventNoEntity_SetEntity)},
+    {EXE_ROW(fn::app::BSP_KeyframeEventNoEntity_Construct), "auto_scene", "KeyframeEventNoEntity_Construct", GAME_MEMBER(KeyframeEventNoEntity_Construct)},
+    {EXE_ROW(fn::scene::KeyframeEventNoEntity_Destruct), "auto_scene", "KeyframeEventNoEntity_Destruct", GAME_MEMBER(KeyframeEventNoEntity_Destruct)},
+    {EXE_ROW(fn::menu::copyLineCall), "auto_scene", "function_79EE20", GAME_MEMBER(function_79EE20)},
+    {EXE_ROW(fn::scene::MParatrooper_AnimClock), "auto_scene", "MParatrooper_AnimClock", GAME_MEMBER(MParatrooper_AnimClock)},
+    {EXE_ROW(fn::scene::MParatrooper_LoadAnimations), "auto_scene", "MParatrooper_LoadAnimations", GAME_MEMBER(MParatrooper_LoadAnimations)},
 };
 extern "C" const x32::Fn k3a_0077D600 = GAME_MEMBER(Entity_IssueCommand); extern "C" void k3_0077D600(x32::Cpu& c) { k3a_0077D600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077F7B0 = GAME_MEMBER(Unit_ApplyDelayedEntityMessage); extern "C" void k3_0077F7B0(x32::Cpu& c) { k3a_0077F7B0(c); }   // K3 direct target

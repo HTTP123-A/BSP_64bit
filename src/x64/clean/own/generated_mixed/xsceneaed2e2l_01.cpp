@@ -18,7 +18,7 @@ void enter_C08264(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xC08264, "auto_mixed", "sub_C08264", enter_C08264},
+    {s32(game::exe::fn::shared::fn_C08264), "auto_mixed", "sub_C08264", enter_C08264},
 };
 const bool installed = install(rows);
 }  // namespace

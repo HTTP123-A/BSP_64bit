@@ -47,7 +47,7 @@ void MBombPlatform_AttachNextRound(MBombPlatform* self) {
     if (self->field_5D == 0) {
         if (g_E0AF20 == 0 || g_E188A8->field_1FE4 != 2) {
             const s32 value_54 = self->field_3C->field_54;
-            auto* result = callVirtual<Projectile*>(self->field_3F8->field_34.get(), 8, {0, value_54, 0xF87574u, 0xF87598u, 0, 0, 0});
+            auto* result = callVirtual<Projectile*>(self->field_3F8->field_34.get(), 8, {0, value_54, game::exe::var::nowhere, game::exe::var::data::data_F87598, 0, 0, 0});
             if (result) {
                 auto* bombProjectile_CC = result->bombProjectile_CC.get();
                 bombProjectile_CC->field_58 = self->field_3F0->field_58;
@@ -622,30 +622,30 @@ void Bullet_Activate(ProjectileTickableEntity* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6E39E0, "lanec_weapons", "gun_fire_message_read", GAME_MEMBER(gun_fire_message_read)},
-    {0x6E3CB0, "lanec_weapons", "function_6E3CB0", GAME_STDCALL(function_6E3CB0)},
-    {0x6E3CC0, "lanec_weapons", "function_6E3CC0", GAME_STDCALL(function_6E3CC0)},
-    {0x6E3DA0, "lanec_weapons", "function_6E3DA0", GAME_STDCALL(function_6E3DA0)},
-    {0x6E3DE0, "lanec_weapons", "Stub_Ret4", GAME_STDCALL(Stub_Ret4)},
-    {0x6E3DF0, "lanec_weapons", "function_6E3DF0", GAME_STDCALL(function_6E3DF0)},
-    {0x6E3E00, "lanec_weapons", "function_6E3E00", GAME_STDCALL(function_6E3E00)},
-    {0x6E3E70, "lanec_weapons", "MBombPlatform_AttachNextRound", GAME_MEMBER(MBombPlatform_AttachNextRound)},
-    {0x6E4360, "lanec_weapons", "MMultipleBombPlatform_IsBusy", GAME_STDCALL(MMultipleBombPlatform_IsBusy)},
-    {0x6E4380, "lanec_weapons", "function_6E4380", GAME_MEMBER(function_6E4380)},
-    {0x6E4390, "lanec_weapons", "function_6E4390", GAME_MEMBER(function_6E4390)},
-    {0x6E43A0, "lanec_weapons", "function_6E43A0", GAME_MEMBER(function_6E43A0)},
-    {0x6E47A0, "lanec_weapons", "Matrix_GetAngleVector", GAME_REGISTERS(Matrix_GetAngleVector)},
-    {0x6E47C0, "lanec_weapons", "function_6E47C0", GAME_MEMBER(function_6E47C0)},
-    {0x6E4A00, "lanec_weapons", "CompilerGlue_SessionMessage_CompilerScalarDelete", GAME_MEMBER(CompilerGlue_SessionMessage_CompilerScalarDelete)},
-    {0x6E4A20, "lanec_weapons", "function_6E4A20", GAME_MEMBER(function_6E4A20)},
-    {0x6E4A40, "lanec_weapons", "function_6E4A40", GAME_MEMBER(function_6E4A40)},
-    {0x6E4D50, "lanec_weapons", "MBombPlatform_Drop", GAME_MEMBER(MBombPlatform_Drop)},
-    {0x6E6940, "lanec_weapons", "Bullet_StopTrailEffect", GAME_MEMBER(Bullet_StopTrailEffect)},
-    {0x6E7250, "lanec_weapons", "bullet_update_effects", GAME_MEMBER(bullet_update_effects)},
-    {0x6E7C40, "lanec_weapons", "Bullet_BulletBlock", GAME_MEMBER(Bullet_BulletBlock)},
-    {0x6E7C50, "lanec_weapons", "bullet_always_true", GAME_STDCALL(bullet_always_true)},
-    {0x6E7C90, "lanec_weapons", "bullet_weapon_scale", GAME_MEMBER(bullet_weapon_scale)},
-    {0x6E7E80, "lanec_weapons", "Bullet_Activate", GAME_MEMBER(Bullet_Activate)},
+    {EXE_ROW(fn::weapons::gun_fire_message_read), "lanec_weapons", "gun_fire_message_read", GAME_MEMBER(gun_fire_message_read)},
+    {EXE_ROW(fn::weapons::function_6E3CB0), "lanec_weapons", "function_6E3CB0", GAME_STDCALL(function_6E3CB0)},
+    {EXE_ROW(fn::weapons::function_6E3CC0), "lanec_weapons", "function_6E3CC0", GAME_STDCALL(function_6E3CC0)},
+    {EXE_ROW(fn::weapons::function_6E3DA0), "lanec_weapons", "function_6E3DA0", GAME_STDCALL(function_6E3DA0)},
+    {EXE_ROW(fn::weapons::Stub_Ret4), "lanec_weapons", "Stub_Ret4", GAME_STDCALL(Stub_Ret4)},
+    {EXE_ROW(fn::weapons::function_6E3DF0), "lanec_weapons", "function_6E3DF0", GAME_STDCALL(function_6E3DF0)},
+    {EXE_ROW(fn::weapons::function_6E3E00), "lanec_weapons", "function_6E3E00", GAME_STDCALL(function_6E3E00)},
+    {EXE_ROW(fn::weapons::MBombPlatform_AttachNextRound), "lanec_weapons", "MBombPlatform_AttachNextRound", GAME_MEMBER(MBombPlatform_AttachNextRound)},
+    {EXE_ROW(fn::weapons::MMultipleBombPlatform_IsBusy), "lanec_weapons", "MMultipleBombPlatform_IsBusy", GAME_STDCALL(MMultipleBombPlatform_IsBusy)},
+    {EXE_ROW(fn::weapons::function_6E4380), "lanec_weapons", "function_6E4380", GAME_MEMBER(function_6E4380)},
+    {EXE_ROW(fn::weapons::function_6E4390), "lanec_weapons", "function_6E4390", GAME_MEMBER(function_6E4390)},
+    {EXE_ROW(fn::weapons::function_6E43A0), "lanec_weapons", "function_6E43A0", GAME_MEMBER(function_6E43A0)},
+    {EXE_ROW(fn::other::BSP_Matrix_GetAngleVector), "lanec_weapons", "Matrix_GetAngleVector", GAME_REGISTERS(Matrix_GetAngleVector)},
+    {EXE_ROW(fn::weapons::function_6E47C0), "lanec_weapons", "function_6E47C0", GAME_MEMBER(function_6E47C0)},
+    {EXE_ROW(fn::weapons::CompilerGlue_SessionMessage_CompilerScalarDelete), "lanec_weapons", "CompilerGlue_SessionMessage_CompilerScalarDelete", GAME_MEMBER(CompilerGlue_SessionMessage_CompilerScalarDelete)},
+    {EXE_ROW(fn::weapons::function_6E4A20), "lanec_weapons", "function_6E4A20", GAME_MEMBER(function_6E4A20)},
+    {EXE_ROW(fn::weapons::function_6E4A40), "lanec_weapons", "function_6E4A40", GAME_MEMBER(function_6E4A40)},
+    {EXE_ROW(fn::weapons::MBombPlatform_Drop), "lanec_weapons", "MBombPlatform_Drop", GAME_MEMBER(MBombPlatform_Drop)},
+    {EXE_ROW(fn::weapons::Bullet_StopTrailEffect), "lanec_weapons", "Bullet_StopTrailEffect", GAME_MEMBER(Bullet_StopTrailEffect)},
+    {EXE_ROW(fn::weapons::bullet_update_effects), "lanec_weapons", "bullet_update_effects", GAME_MEMBER(bullet_update_effects)},
+    {EXE_ROW(fn::weapons::Bullet_BulletBlock), "lanec_weapons", "Bullet_BulletBlock", GAME_MEMBER(Bullet_BulletBlock)},
+    {EXE_ROW(fn::weapons::bullet_always_true), "lanec_weapons", "bullet_always_true", GAME_STDCALL(bullet_always_true)},
+    {EXE_ROW(fn::weapons::BSP_bullet_weapon_scale_006e7c90), "lanec_weapons", "bullet_weapon_scale", GAME_MEMBER(bullet_weapon_scale)},
+    {EXE_ROW(fn::weapons::BSP_Bullet_Activate), "lanec_weapons", "Bullet_Activate", GAME_MEMBER(Bullet_Activate)},
 };
 const bool installed = install(rows);
 }  // namespace

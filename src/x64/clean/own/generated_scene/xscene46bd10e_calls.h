@@ -5,72 +5,72 @@
 #include "xscene46bd10e_types.h"
 
 namespace game::xscene46bd10e {
-constexpr u32 kTable_SceneDatabase = 0xCE59FC;   // table of functions
-constexpr u32 kTable_SceneDatabase_ = 0xCE55B0;   // table of functions
-constexpr u32 kText_AirField = 0xCE5738;   // "AirField"
-constexpr u32 kText_AlliedList = 0xCE56C4;   // "AlliedList"
-constexpr u32 kText_Count = 0xCE5710;   // "Count"
-constexpr u32 kText_GenerateInEngineMovie = 0xCE5744;   // "GenerateInEngineMovie"
-constexpr u32 kText_GenerateInGame = 0xCE575C;   // "GenerateInGame"
-constexpr u32 kText_Hidden = 0xCE5708;   // "Hidden"
-constexpr u32 kText_JapanList = 0xCE56D0;   // "JapanList"
-constexpr u32 kText_MotherShipGen = 0xCE5728;   // "MotherShipGen"
-constexpr u32 kText_MultiCompetitive = 0xCE57E4;   // "MultiCompetitive"
-constexpr u32 kText_MultiDuel = 0xCE57D8;   // "MultiDuel"
-constexpr u32 kText_MultiEscort = 0xCE57CC;   // "MultiEscort"
-constexpr u32 kText_MultiIslandCapture1v1 = 0xCE57B4;   // "MultiIslandCapture1v1"
-constexpr u32 kText_MultiIslandCapture2v2 = 0xCE579C;   // "MultiIslandCapture2v2"
-constexpr u32 kText_MultiIslandCapture3v3 = 0xCE5784;   // "MultiIslandCapture3v3"
-constexpr u32 kText_MultiIslandCapture4v4 = 0xCE576C;   // "MultiIslandCapture4v4"
-constexpr u32 kText_MultiSiege = 0xCE57F8;   // "MultiSiege"
-constexpr u32 kText_MultiType = 0xCE580C;   // "MultiType"
-constexpr u32 kText_NumSlots = 0xCE56FC;   // "NumSlots"
-constexpr u32 kText_Party = 0xCE5804;   // "Party"
-constexpr u32 kText_PlaneStock_d = 0xCE5718;   // "PlaneStock %d"
-constexpr u32 kText_Shipyard = 0xCE56E8;   // "Shipyard"
-constexpr u32 kText_Slot_d = 0xCE56F4;   // "Slot %d"
-constexpr u32 kText_SpawnPoint = 0xCE56B8;   // "SpawnPoint"
-constexpr u32 kText_Stock_d = 0xCE56DC;   // "Stock %d"
-constexpr u32 kText_Type = 0xCE4780;   // "Type"
-inline Ref<SceneDatabase>& g_E18680 = global<Ref<SceneDatabase>>(0xE18680);
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
+constexpr u32 kTable_SceneDatabase = game::exe::var::rdata::rdata_CE59FC;   // table of functions
+constexpr u32 kTable_SceneDatabase_ = game::exe::var::rdata::rdata_CE55B0;   // table of functions
+constexpr u32 kText_AirField = game::exe::var::text::AirField;   // "AirField"
+constexpr u32 kText_AlliedList = game::exe::var::text::AlliedList;   // "AlliedList"
+constexpr u32 kText_Count = game::exe::var::text::Count;   // "Count"
+constexpr u32 kText_GenerateInEngineMovie = game::exe::var::text::GenerateInEngineMovie;   // "GenerateInEngineMovie"
+constexpr u32 kText_GenerateInGame = game::exe::var::text::GenerateInGame;   // "GenerateInGame"
+constexpr u32 kText_Hidden = game::exe::var::text::Hidden;   // "Hidden"
+constexpr u32 kText_JapanList = game::exe::var::text::JapanList;   // "JapanList"
+constexpr u32 kText_MotherShipGen = game::exe::var::text::MotherShipGen;   // "MotherShipGen"
+constexpr u32 kText_MultiCompetitive = game::exe::var::text::MultiCompetitive;   // "MultiCompetitive"
+constexpr u32 kText_MultiDuel = game::exe::var::text::MultiDuel;   // "MultiDuel"
+constexpr u32 kText_MultiEscort = game::exe::var::text::MultiEscort;   // "MultiEscort"
+constexpr u32 kText_MultiIslandCapture1v1 = game::exe::var::text::MultiIslandCapture1v1;   // "MultiIslandCapture1v1"
+constexpr u32 kText_MultiIslandCapture2v2 = game::exe::var::text::MultiIslandCapture2v2;   // "MultiIslandCapture2v2"
+constexpr u32 kText_MultiIslandCapture3v3 = game::exe::var::text::MultiIslandCapture3v3;   // "MultiIslandCapture3v3"
+constexpr u32 kText_MultiIslandCapture4v4 = game::exe::var::text::MultiIslandCapture4v4;   // "MultiIslandCapture4v4"
+constexpr u32 kText_MultiSiege = game::exe::var::text::MultiSiege;   // "MultiSiege"
+constexpr u32 kText_MultiType = game::exe::var::text::MultiType;   // "MultiType"
+constexpr u32 kText_NumSlots = game::exe::var::text::NumSlots;   // "NumSlots"
+constexpr u32 kText_Party = game::exe::var::planes::nameParty;   // "Party"
+constexpr u32 kText_PlaneStock_d = game::exe::var::text::PlaneStock_d;   // "PlaneStock %d"
+constexpr u32 kText_Shipyard = game::exe::var::text::Shipyard;   // "Shipyard"
+constexpr u32 kText_Slot_d = game::exe::var::text::Slot_d;   // "Slot %d"
+constexpr u32 kText_SpawnPoint = game::exe::var::scene::textSpawnPoint;   // "SpawnPoint"
+constexpr u32 kText_Stock_d = game::exe::var::text::Stock_d;   // "Stock %d"
+constexpr u32 kText_Type = game::exe::var::planes::nameType;   // "Type"
+inline Ref<SceneDatabase>& g_E18680 = global<Ref<SceneDatabase>>(game::exe::var::mission::unitStock);
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline Object_21* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Object_21*>(0x413920, self, {a1, a2}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
-inline s32 function_442190(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
-inline s32 Matrix_SetRotationFromEuler(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x467050, self, {a1, a2, a3}); }
-template <class... A> s32 FormatToBuffer32(A... a) { return callVia<s32>(k3_00467310, 0x467310, 0, {Word(a)...}); }
-inline s32 STL_TreeIter_Inc(Word self) { return call<s32>(0x467980, self); }
-inline char* STL_Tree_BuyHeadNode() { return call<char*>(0x468260, 0); }
-inline Object_34* STL_Tree_BuyHeadNode_4682B0() { return call<Object_34*>(0x4682B0, 0); }
-inline EntityPose* SceneDatabase_ClassIdToName(Word self, Word a1) { return callVia<EntityPose*>(k3_00468660, 0x468660, self, {a1}); }
-inline s32 STL_MapNativeStringPtr_Find(Word self, Word a1, Word a2) { return call<s32>(0x468CD0, self, {a1, a2}); }
-inline Object_22* STL_inst(Word self, Word a1, Word a2) { return call<Object_22*>(0x468DB0, self, {a1, a2}); }
-inline Object_27* SceneClassMap_FindNode(Word self, Word a1, Word a2) { return call<Object_27*>(0x468FB0, self, {a1, a2}); }
-inline s32 SceneHiddenEntityRecord_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_004693C0, 0x4693C0, self, {a1, a2, a3, a4, a5, a6}); }
-inline EntityPose* SceneDatabase_ClassNameToId(Word self, Word ebx_, Word a1) { return callWith<EntityPose*>(0x469690, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 STL_Tree_InsertUnique(Word self, Word a1, Word a2) { return call<s32>(0x46AC50, self, {a1, a2}); }
-inline s32 STL_Tree_Erase(Word self, Word a1) { return call<s32>(0x46AD10, self, {a1}); }
-inline s32 SceneEntity_RegisterHiddenStockUnit(Word self, Word a1) { return callVia<s32>(k3_0046BE90, 0x46BE90, self, {a1}); }
-inline s32 SceneEntity_RegisterStockFromTypeProperty(Word self, Word a1, Word a2) { return call<s32>(0x46BF20, self, {a1, a2}); }
-inline s32 STL_Vector_PushBack(Word self, Word a1) { return call<s32>(0x46C450, self, {a1}); }
-inline bool SceneEntity_ShouldGenerate(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22, Word a23) { return call<bool>(0x46C550, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23}); }
-inline SceneDatabase* SceneDatabase_Construct(Word self) { return callVia<SceneDatabase*>(k3_0046F160, 0x46F160, self); }
-inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, 0x4BCA50, self); }
-inline Object_17* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_17*>(k3_008F2260, 0x8F2260, self, {a1}); }
-inline ScenePropertyBag* ScenePropertyBag_Clone(Word self) { return call<ScenePropertyBag*>(0x8F41F0, self); }
-inline s32 ScenePropertyBag_MergeFrom(Word self, Word a1, Word a2) { return call<s32>(0x8F54F0, self, {a1, a2}); }
-inline s32 ScenePropertyBagRef_Construct(Word self, Word a1) { return callVia<s32>(k3_00922E20, 0x922E20, self, {a1}); }
-inline EntityPose* EntityRegistry_FindEntityByName(Word self, Word a1) { return callVia<EntityPose*>(k3_00925A90, 0x925A90, self, {a1}); }
-inline s32 SEntity_InitAll(Word self, Word ebx_) { return callWith<s32>(0x925F20, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 VehicleClassStockQueue_Append(Word self) { return callVia<s32>(k3_0095C4D0, 0x95C4D0, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline Object_21* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Object_21*>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
+inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
+inline s32 Matrix_SetRotationFromEuler(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::matrix::setRotationFromEuler, self, {a1, a2, a3}); }
+template <class... A> s32 FormatToBuffer32(A... a) { return callVia<s32>(k3_00467310, game::exe::fn::other::BSP_FormatToBuffer32, 0, {Word(a)...}); }
+inline s32 STL_TreeIter_Inc(Word self) { return callVia<s32>(k3_00467980, game::exe::fn::other::STL_TreeIter_Inc_00467980, self); }
+inline char* STL_Tree_BuyHeadNode() { return callVia<char*>(k3_00468260, game::exe::fn::other::STL_Tree_BuyHeadNode_00468260, 0); }
+inline Object_34* STL_Tree_BuyHeadNode_4682B0() { return callVia<Object_34*>(k3_004682B0, game::exe::fn::other::STL_Tree_BuyHeadNode_004682b0, 0); }
+inline EntityPose* SceneDatabase_ClassIdToName(Word self, Word a1) { return callVia<EntityPose*>(k3_00468660, game::exe::fn::other::BSP_SceneDatabase_ClassIdToName, self, {a1}); }
+inline s32 STL_MapNativeStringPtr_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_00468CD0, game::exe::fn::other::STL_MapNativeStringPtr_Find, self, {a1, a2}); }
+inline Object_22* STL_inst(Word self, Word a1, Word a2) { return callVia<Object_22*>(k3_00468DB0, game::exe::fn::other::STL_inst_00468db0, self, {a1, a2}); }
+inline Object_27* SceneClassMap_FindNode(Word self, Word a1, Word a2) { return callVia<Object_27*>(k3_00468FB0, game::exe::fn::other::BSP_SceneClassMap_FindNode, self, {a1, a2}); }
+inline s32 SceneHiddenEntityRecord_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_004693C0, game::exe::fn::other::BSP_SceneHiddenEntityRecord_Construct, self, {a1, a2, a3, a4, a5, a6}); }
+inline EntityPose* SceneDatabase_ClassNameToId(Word self, Word ebx_, Word a1) { return callWith<EntityPose*>(game::exe::fn::other::BSP_SceneDatabase_ClassNameToId, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 STL_Tree_InsertUnique(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::STL_Tree_InsertUnique_0046ac50, self, {a1, a2}); }
+inline s32 STL_Tree_Erase(Word self, Word a1) { return callVia<s32>(k3_0046AD10, game::exe::fn::other::STL_Tree_Erase_0046ad10, self, {a1}); }
+inline s32 SceneEntity_RegisterHiddenStockUnit(Word self, Word a1) { return callVia<s32>(k3_0046BE90, game::exe::fn::mission::addToStock, self, {a1}); }
+inline s32 SceneEntity_RegisterStockFromTypeProperty(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_SceneEntity_RegisterStockFromTypeProperty, self, {a1, a2}); }
+inline s32 STL_Vector_PushBack(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_Vector_PushBack_0046c450, self, {a1}); }
+inline bool SceneEntity_ShouldGenerate(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22, Word a23) { return call<bool>(game::exe::fn::other::BSP_SceneEntity_ShouldGenerate, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23}); }
+inline SceneDatabase* SceneDatabase_Construct(Word self) { return callVia<SceneDatabase*>(k3_0046F160, game::exe::fn::other::BSP_SceneDatabase_Construct, self); }
+inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
+inline Object_17* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_17*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
+inline ScenePropertyBag* ScenePropertyBag_Clone(Word self) { return call<ScenePropertyBag*>(game::exe::fn::scenePropertyBag::clone, self); }
+inline s32 ScenePropertyBag_MergeFrom(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_ScenePropertyBag_MergeFrom, self, {a1, a2}); }
+inline s32 ScenePropertyBagRef_Construct(Word self, Word a1) { return callVia<s32>(k3_00922E20, game::exe::fn::bag::keep, self, {a1}); }
+inline EntityPose* EntityRegistry_FindEntityByName(Word self, Word a1) { return callVia<EntityPose*>(k3_00925A90, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, self, {a1}); }
+inline s32 SEntity_InitAll(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::sEntity::initAll, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 VehicleClassStockQueue_Append(Word self) { return callVia<s32>(k3_0095C4D0, game::exe::fn::other::BSP_VehicleClassStockQueue_Append, self); }
 }
 }

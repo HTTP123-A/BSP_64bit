@@ -40,9 +40,9 @@ void HudSubmarineScreen_Destruct(HudSubmarineScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6501A0, "auto_ships", "HudSubmarineScreen_PulseAlpha", GAME_MEMBER(HudSubmarineScreen_PulseAlpha)},
-    {0x650830, "auto_ships", "SubmarineCamera_Construct", GAME_MEMBER(SubmarineCamera_Construct)},
-    {0x650910, "auto_ships", "HudSubmarineScreen_Destruct", GAME_MEMBER(HudSubmarineScreen_Destruct)},
+    {EXE_ROW(fn::ships::BSP_HudSubmarineScreen_PulseAlpha), "auto_ships", "HudSubmarineScreen_PulseAlpha", GAME_MEMBER(HudSubmarineScreen_PulseAlpha)},
+    {EXE_ROW(fn::ships::BSP_SubmarineCamera_Construct), "auto_ships", "SubmarineCamera_Construct", GAME_MEMBER(SubmarineCamera_Construct)},
+    {EXE_ROW(fn::ships::HudSubmarineScreen_Destruct), "auto_ships", "HudSubmarineScreen_Destruct", GAME_MEMBER(HudSubmarineScreen_Destruct)},
 };
 extern "C" const x32::Fn k3a_006501A0 = GAME_MEMBER(HudSubmarineScreen_PulseAlpha); extern "C" void k3_006501A0(x32::Cpu& c) { k3a_006501A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00650830 = GAME_MEMBER(SubmarineCamera_Construct); extern "C" void k3_00650830(x32::Cpu& c) { k3a_00650830(c); }   // K3 direct target

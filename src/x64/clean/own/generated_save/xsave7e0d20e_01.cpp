@@ -162,7 +162,7 @@ void function_7FA450() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -289,18 +289,18 @@ void ReconDetectionSet_WriteArchive(ReconDetectionSet* self, Object_27* archive)
 }
 
 x32::Rep rows[] = {
-    {0x7E0D20, "auto_save", "PlaneStateBlock_SaveToArchive", GAME_MEMBER(PlaneStateBlock_SaveToArchive)},
-    {0x7F0DC0, "auto_save", "PilotBotSettings_LoadFromArchive", GAME_MEMBER(PilotBotSettings_LoadFromArchive)},
-    {0x7F1160, "auto_save", "PlaneSquadron_SaveToArchive", GAME_MEMBER(PlaneSquadron_SaveToArchive)},
-    {0x7F8980, "auto_save", "function_7F8980", GAME_MEMBER(function_7F8980)},
-    {0x7F8B40, "auto_save", "ProfileBonusRecord_Construct", GAME_MEMBER(ProfileBonusRecord_Construct)},
-    {0x7F9020, "auto_save", "ProfileBonusRecord_CopyConstruct", GAME_MEMBER(ProfileBonusRecord_CopyConstruct)},
-    {0x7FA450, "auto_save", "function_7FA450", GAME_STDCALL(function_7FA450)},
-    {0x7FB340, "auto_save", "ProfileBonusVector_DestroyStorage", GAME_MEMBER(ProfileBonusVector_DestroyStorage)},
-    {0x7FC370, "auto_save", "PlayerProfile_CheckpointVehicleClassValid", GAME_MEMBER(PlayerProfile_CheckpointVehicleClassValid)},
-    {0x7FC880, "auto_save", "function_7FC880", GAME_MEMBER(function_7FC880)},
-    {0x7FC940, "auto_save", "ProfileBonusVector_PushBack", GAME_MEMBER(ProfileBonusVector_PushBack)},
-    {0x805020, "auto_save", "ReconDetectionSet_WriteArchive", GAME_MEMBER(ReconDetectionSet_WriteArchive)},
+    {EXE_ROW(fn::planes::BSP_PlaneStateBlock_SaveToArchive), "auto_save", "PlaneStateBlock_SaveToArchive", GAME_MEMBER(PlaneStateBlock_SaveToArchive)},
+    {EXE_ROW(fn::planes::BSP_PilotBotSettings_LoadFromArchive), "auto_save", "PilotBotSettings_LoadFromArchive", GAME_MEMBER(PilotBotSettings_LoadFromArchive)},
+    {EXE_ROW(fn::save::PlaneSquadron_SaveToArchive), "auto_save", "PlaneSquadron_SaveToArchive", GAME_MEMBER(PlaneSquadron_SaveToArchive)},
+    {EXE_ROW(fn::save::fn_7F8980), "auto_save", "function_7F8980", GAME_MEMBER(function_7F8980)},
+    {EXE_ROW(fn::save::ProfileBonusRecord_Construct), "auto_save", "ProfileBonusRecord_Construct", GAME_MEMBER(ProfileBonusRecord_Construct)},
+    {EXE_ROW(fn::other::BSP_ProfileBonusRecord_CopyConstruct), "auto_save", "ProfileBonusRecord_CopyConstruct", GAME_MEMBER(ProfileBonusRecord_CopyConstruct)},
+    {EXE_ROW(fn::save::fn_7FA450), "auto_save", "function_7FA450", GAME_STDCALL(function_7FA450)},
+    {EXE_ROW(fn::save::ProfileBonusVector_DestroyStorage), "auto_save", "ProfileBonusVector_DestroyStorage", GAME_MEMBER(ProfileBonusVector_DestroyStorage)},
+    {EXE_ROW(fn::files::BSP_PlayerProfile_CheckpointVehicleClassValid), "auto_save", "PlayerProfile_CheckpointVehicleClassValid", GAME_MEMBER(PlayerProfile_CheckpointVehicleClassValid)},
+    {EXE_ROW(fn::save::fn_7FC880), "auto_save", "function_7FC880", GAME_MEMBER(function_7FC880)},
+    {EXE_ROW(fn::save::ProfileBonusVector_PushBack), "auto_save", "ProfileBonusVector_PushBack", GAME_MEMBER(ProfileBonusVector_PushBack)},
+    {EXE_ROW(fn::files::BSP_ReconDetectionSet_WriteArchive), "auto_save", "ReconDetectionSet_WriteArchive", GAME_MEMBER(ReconDetectionSet_WriteArchive)},
 };
 extern "C" const x32::Fn k3a_007F8980 = GAME_MEMBER(function_7F8980); extern "C" void k3_007F8980(x32::Cpu& c) { k3a_007F8980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007F9020 = GAME_MEMBER(ProfileBonusRecord_CopyConstruct); extern "C" void k3_007F9020(x32::Cpu& c) { k3a_007F9020(c); }   // K3 direct target

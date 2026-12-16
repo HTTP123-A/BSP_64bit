@@ -68,7 +68,7 @@ void enter_8227E0(Cpu& c) {
     u32 &word80 = memory<u32>(entry - 0x80), &word84 = memory<u32>(entry - 0x84), &word88 = memory<u32>(entry - 0x88), &word8C = memory<u32>(entry - 0x8C);
     u32 &word90 = memory<u32>(entry - 0x90);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC91708u;
+    word8 = game::exe::fn::eh::BSP_UnitDamageSmoke_Tick;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -78,7 +78,7 @@ void enter_8227E0(Cpu& c) {
     esi = ecx;
     ecx = memory<u32>(esi + 0x28);
     word78 = edi;
-    enter(c, entry - 0x78, 0x923BE0u, 0x822806u);  // UnitInstance_GetHealth
+    enter(c, entry - 0x78, game::exe::fn::entity::health, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x26);  // UnitInstance_GetHealth
     part<float>(word5C, 0) = float(fpu.pop());
     fpu.push(part<float>(word5C, 0));
     word7C = ecx;
@@ -88,7 +88,7 @@ void enter_8227E0(Cpu& c) {
     part<float>(word5C, 0) = float(fpu.pop());
     fpu.push(part<float>(word5C, 0));
     part<float>(word7C, 0) = float(fpu.pop());
-    enter(c, entry - 0x7C, 0x822770u, 0x822825u);  // UnitDamageSmoke_GrowSlots
+    enter(c, entry - 0x7C, game::exe::fn::effects::BSP_UnitDamageSmoke_GrowSlots, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x45);  // UnitDamageSmoke_GrowSlots
     fpu.push(memory<float>(esi + 0x30));
     edi = memory<u32>(esi + 0x28);
     fpu[0] = fpu.add(fpu[0], part<float>(arg1, 0));
@@ -97,7 +97,7 @@ void enter_8227E0(Cpu& c) {
     memory<float>(esi + 0x30) = float(fpu[0]);
     eax = memory<u32>(edi + 0x538);
     fpu.push(memory<float>(eax + 0xA4));
-    fpu.push(memory<double>(0xCE3DC8u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3DC8));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     part<float>(word5C, 0) = float(fpu.pop());
@@ -106,16 +106,16 @@ void enter_8227E0(Cpu& c) {
     part<float>(word60, 0) = float(fpu.pop());
     fpu[0] = fpu.mul(fpu[0], memory<float>(eax + 0xA8));
     part<float>(word50, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE7630u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE7630));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at82289C;
     if (memory<u8>(edi + 0xC8) != 0) goto at822886;
     ecx = edi;
-    enter(c, entry - 0x78, 0x414DB0u, 0x822886u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x78, game::exe::fn::entity::refreshWorld, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0xA6);  // EntityPose_RefreshWorld
 at822886:
     { const u32 bits = memory<u32>(edi + 0x100); x0 = {}; x0.u[0] = bits; }
-    { const double left = x0.f[0], right = memory<float>(0xCFBC84u); carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_CFBC84); carry = !(left >= right); zero = sameOrUnordered(left, right); }
     part<u8>(word68, 3) = u8(1);
     if (!carry && !zero) goto at8228A1;
 at82289C:
@@ -137,7 +137,7 @@ at8228A3:
     eax = u32(s32(eax) >> 3);
     if (ebx < eax) goto at8228D7;
 at8228D2:
-    enter(c, entry - 0x78, 0xBF6713u, 0x8228D7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x78, game::exe::fn::crt::invalidParameter, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0xF7);  // LIBCRT_unmatched_00bf6713
 at8228D7:
     eax = memory<u32>(esi + 0xC);
     ecx = memory<u32>(eax + ebx * 8);
@@ -149,7 +149,7 @@ at8228D7:
     fpu.push(memory<float>(esi + 4));
     word7C = ecx;
     part<float>(word7C, 0) = float(fpu.pop());
-    enter(c, entry - 0x7C, 0x815370u, 0x8228FAu);  // EffectGroup_SetScalar
+    enter(c, entry - 0x7C, game::exe::fn::other::BSP_EffectGroup_SetScalar, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x11A);  // EffectGroup_SetScalar
 at8228FA:
     fpu.push(memory<float>(edi + 4));
     fpu[0] = fpu.sub(fpu[0], part<float>(arg1, 0));
@@ -166,33 +166,33 @@ at8228FA:
     eax = carry ? 0xFFFFFFFFu : 0;
     if ((eax & 0xE186ECu) == 0) goto at82295B;
     ecx = ebp;
-    enter(c, entry - 0x78, 0x867B10u, 0x82292Eu);  // PointEffect_StopChildren
+    enter(c, entry - 0x78, game::exe::fn::pointEffect::stopAllParts, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x14E);  // PointEffect_StopChildren
     memory<u8>(ebp + 9) = u8(1);
     ebp = memory<u32>(edi);
     if (ebp == 0) goto at822955;
     ecx = ebp + 4;
     word7C = ecx;
-    enter(c, entry - 0x7C, memory<u32>(0xCE2220u), 0x822942u);
+    enter(c, entry - 0x7C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x162);
     if (eax != 0) goto at82294F;
     edx = memory<u32>(ebp);
     eax = memory<u32>(edx);
     ecx = ebp;
-    enter(c, entry - 0x78, eax, 0x82294Fu);
+    enter(c, entry - 0x78, eax, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x16F);
 at82294F:
     memory<u32>(edi) = 0;
 at822955:
     memory<u32>(edi) = 0;
 at82295B:
     if (part<u8>(word68, 3) == 0) goto at822B45;
-    fpu.push(memory<float>(0xCE38B8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
     part<float>(word7C, 0) = float(fpu.pop());
     ecx = 1;
-    fpu.push(memory<float>(0xD098D0u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D098D0));
     part<float>(word80, 0) = float(fpu.pop());
-    enter(c, entry - 0x80, 0xBD2F10u, 0x822986u);  // Random_UniformFloatRange
+    enter(c, entry - 0x80, game::exe::fn::random::between, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x1A6);  // Random_UniformFloatRange
     x0 = {};
     memory<float>(edi + 4) = float(fpu.pop());
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     fpu.push(part<float>(word60, 0));
     word48 = x0.u[0];
     word44 = x0.u[0];
@@ -206,7 +206,7 @@ at82295B:
     word1C = x0.u[0];
     word18 = x0.u[0];
     word14 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(word60, 0);
     part<float>(word7C, 0) = float(fpu.pop());
     ecx = 1;
@@ -215,15 +215,15 @@ at82295B:
     word24 = x1.u[0];
     word10 = x1.u[0];
     word80 = x0.u[0];
-    enter(c, entry - 0x80, 0xBD2F10u, 0x822A1Cu);  // Random_UniformFloatRange
+    enter(c, entry - 0x80, game::exe::fn::random::between, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x23C);  // Random_UniformFloatRange
     part<float>(word54, 0) = float(fpu.pop());
     fpu.push(part<float>(word5C, 0));
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(word5C, 0);
     part<float>(word7C, 0) = float(fpu.pop());
     ecx = 1;
     word80 = x0.u[0];
-    enter(c, entry - 0x80, 0xBD2F10u, 0x822A48u);  // Random_UniformFloatRange
+    enter(c, entry - 0x80, game::exe::fn::random::between, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x268);  // Random_UniformFloatRange
     part<float>(word1C, 0) = float(fpu.pop());
     fpu.push(part<float>(word54, 0));
     eax = memory<u32>(esi + 0x1C);
@@ -247,7 +247,7 @@ at822A7F:
     ebp = u32(s32(ebp) >> 2);
 at822A87:
     ecx = 0;
-    enter(c, entry - 0x88, 0xBD2FC0u, 0x822A8Eu);  // RandomThreads_NextU32
+    enter(c, entry - 0x88, game::exe::fn::random::bits, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x2AE);  // RandomThreads_NextU32
     edx = 0;
     { const u64 number = wide(eax, edx); const u32 by = ebp; eax = u32(number / by); edx = u32(number % by); }
     ecx = memory<u32>(esi + 0x1C);
@@ -259,7 +259,7 @@ at822A87:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at822AAC;
 at822AA7:
-    enter(c, entry - 0x88, 0xBF6713u, 0x822AACu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x88, game::exe::fn::crt::invalidParameter, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x2CC);  // LIBCRT_unmatched_00bf6713
 at822AAC:
     eax = memory<u32>(esi + 0x1C);
     word8C = ecx;
@@ -273,11 +273,11 @@ at822AAC:
     memory<u32>(ecx) = eax;
     eax += 4;
     word90 = eax;
-    enter(c, entry - 0x90, memory<u32>(0xCE221Cu), 0x822AD1u);
+    enter(c, entry - 0x90, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x2F1);
 at822AD1:
     edx = ebx;
     ecx = entry - 0x58;
-    enter(c, entry - 0x8C, 0x8687C0u, 0x822ADCu);  // PointEffect_CreateWithParentMatrix
+    enter(c, entry - 0x8C, game::exe::fn::effect::startOnNode, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x2FC);  // PointEffect_CreateWithParentMatrix
     eax = memory<u32>(eax);
     ebp = memory<u32>(edi);
     ebx = 0;
@@ -289,17 +289,17 @@ at822AD1:
     if (zero) goto at822AFA;
     eax += 4;
     word7C = eax;
-    enter(c, entry - 0x7C, memory<u32>(0xCE221Cu), 0x822AFAu);
+    enter(c, entry - 0x7C, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x31A);
 at822AFA:
     if (ebp == ebx) goto at822B15;
     ecx = ebp + 4;
     word7C = ecx;
-    enter(c, entry - 0x7C, memory<u32>(0xCE2220u), 0x822B08u);
+    enter(c, entry - 0x7C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x328);
     if (eax != 0) goto at822B15;
     edx = memory<u32>(ebp);
     eax = memory<u32>(edx);
     ecx = ebp;
-    enter(c, entry - 0x78, eax, 0x822B15u);
+    enter(c, entry - 0x78, eax, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x335);
 at822B15:
     eax = word58;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -308,12 +308,12 @@ at822B15:
     edi = eax;
     eax += 4;
     word7C = eax;
-    enter(c, entry - 0x7C, memory<u32>(0xCE2220u), 0x822B31u);
+    enter(c, entry - 0x7C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x351);
     if (eax != 0) goto at822B3D;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x78, eax, 0x822B3Du);
+    enter(c, entry - 0x78, eax, game::exe::fn::effects::BSP_UnitDamageSmoke_Tick + 0x35D);
 at822B3D:
     word58 = ebx;
 at822B41:
@@ -543,18 +543,18 @@ s32 LIBINST_word_array_end(LIBINST* self) {
 }
 
 x32::Rep rows[] = {
-    {0x822560, "auto_effects", "function_822560", GAME_MEMBER(function_822560)},
-    {0x822770, "auto_effects", "UnitDamageSmoke_GrowSlots", GAME_MEMBER(UnitDamageSmoke_GrowSlots)},
-    {0x8227E0, "auto_effects", "UnitDamageSmoke_Tick", enter_8227E0},
-    {0x84BAD0, "auto_effects", "Explosion_ApplyRadialDamage", GAME_REGISTERS(Explosion_ApplyRadialDamage)},
-    {0x852970, "auto_effects", "SubmarinePeriscopeDebris_Step", GAME_MEMBER(SubmarinePeriscopeDebris_Step)},
-    {0x8533E0, "auto_effects", "SubmarinePeriscopeDebris_Init", GAME_MEMBER(SubmarinePeriscopeDebris_Init)},
-    {0x853590, "auto_effects", "SubmarineUnit_OnKilledReleasePeriscopeEffects", GAME_MEMBER(SubmarineUnit_OnKilledReleasePeriscopeEffects)},
-    {0x858260, "auto_effects", "NativeTraceline_Construct", GAME_MEMBER(NativeTraceline_Construct)},
-    {0x865B80, "auto_effects", "RainDescriptor_Construct", GAME_MEMBER(RainDescriptor_Construct)},
-    {0x865CB0, "auto_effects", "function_865CB0", GAME_MEMBER(function_865CB0)},
-    {0x865E00, "auto_effects", "LIBINST_word_array_begin", GAME_MEMBER(LIBINST_word_array_begin)},
-    {0x865E10, "auto_effects", "LIBINST_word_array_end", GAME_MEMBER(LIBINST_word_array_end)},
+    {EXE_ROW(fn::effects::fn_822560), "auto_effects", "function_822560", GAME_MEMBER(function_822560)},
+    {EXE_ROW(fn::effects::BSP_UnitDamageSmoke_GrowSlots), "auto_effects", "UnitDamageSmoke_GrowSlots", GAME_MEMBER(UnitDamageSmoke_GrowSlots)},
+    {s32(game::exe::fn::effects::BSP_UnitDamageSmoke_Tick), "auto_effects", "UnitDamageSmoke_Tick", enter_8227E0},
+    {EXE_ROW(fn::shot::burstDamage), "auto_effects", "Explosion_ApplyRadialDamage", GAME_REGISTERS(Explosion_ApplyRadialDamage)},
+    {EXE_ROW(fn::submarinePeriscopeDebris::step), "auto_effects", "SubmarinePeriscopeDebris_Step", GAME_MEMBER(SubmarinePeriscopeDebris_Step)},
+    {EXE_ROW(fn::ships::BSP_SubmarinePeriscopeDebris_Init), "auto_effects", "SubmarinePeriscopeDebris_Init", GAME_MEMBER(SubmarinePeriscopeDebris_Init)},
+    {EXE_ROW(fn::effects::SubmarineUnit_OnKilledReleasePeriscopeEffects), "auto_effects", "SubmarineUnit_OnKilledReleasePeriscopeEffects", GAME_MEMBER(SubmarineUnit_OnKilledReleasePeriscopeEffects)},
+    {EXE_ROW(fn::effects::traceConstruct), "auto_effects", "NativeTraceline_Construct", GAME_MEMBER(NativeTraceline_Construct)},
+    {EXE_ROW(fn::effects::RainDescriptor_Construct), "auto_effects", "RainDescriptor_Construct", GAME_MEMBER(RainDescriptor_Construct)},
+    {EXE_ROW(fn::effects::function_865CB0), "auto_effects", "function_865CB0", GAME_MEMBER(function_865CB0)},
+    {EXE_ROW(fn::effects::LIBINST_word_array_begin), "auto_effects", "LIBINST_word_array_begin", GAME_MEMBER(LIBINST_word_array_begin)},
+    {EXE_ROW(fn::effects::LIBINST_word_array_end), "auto_effects", "LIBINST_word_array_end", GAME_MEMBER(LIBINST_word_array_end)},
 };
 extern "C" const x32::Fn k3a_00822560 = GAME_MEMBER(function_822560); extern "C" void k3_00822560(x32::Cpu& c) { k3a_00822560(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0084BAD0 = GAME_REGISTERS(Explosion_ApplyRadialDamage); extern "C" void k3_0084BAD0(x32::Cpu& c) { k3a_0084BAD0(c); }   // K3 direct target

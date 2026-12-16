@@ -12,16 +12,16 @@ void enter_CCEB40(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    eax = memory<u32>(0xE19A68u);
+    eax = memory<u32>(game::exe::var::data::data_E19A68);
     eax += 1;
-    word4 = 0xE08FC0u;
-    ecx = 0xE19A6Cu;
-    memory<u32>(0xE19A68u) = eax;
-    memory<u32>(0xE08FC4u) = eax;
-    enter(c, entry - 4, 0x6F7D40u, 0xCCEB61u);  // CommandList_Append
-    word4 = 0xCDCCE0u;
-    memory<u32>(0xE08FC0u) = 0xCFB570u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCEB75u);
+    word4 = game::exe::var::data::data_E08FC0;
+    ecx = game::exe::var::data::data_E19A6C;
+    memory<u32>(game::exe::var::data::data_E19A68) = eax;
+    memory<u32>(game::exe::var::data::data_E08FC4) = eax;
+    enter(c, entry - 4, game::exe::fn::other::BSP_CommandList_Append, game::exe::fn::shared::fn_CCEB40 + 0x21);  // CommandList_Append
+    word4 = game::exe::fn::shared::fn_CDCCE0;
+    memory<u32>(game::exe::var::data::data_E08FC0) = game::exe::var::rdata::rdata_CFB570;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCEB40 + 0x35);
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -33,17 +33,17 @@ void enter_CCF3B0(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = 0xE19ACCu;
-    enter(c, entry, 0x7086C0u, 0xCCF3BAu);  // FishSchoolPool_Construct
-    word4 = 0xCDD120u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCF3C4u);
+    ecx = game::exe::var::fishSchoolPool::pool;
+    enter(c, entry, game::exe::fn::other::BSP_FishSchoolPool_Construct, game::exe::fn::shared::fn_CCF3B0 + 0xA);  // FishSchoolPool_Construct
+    word4 = game::exe::fn::shared::fn_CDD120;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCF3B0 + 0x14);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCCEB40, "lanec_shared", "sub_CCEB40", enter_CCEB40},
-    {0xCCF3B0, "lanec_shared", "sub_CCF3B0", enter_CCF3B0},
+    {s32(game::exe::fn::shared::fn_CCEB40), "lanec_shared", "sub_CCEB40", enter_CCEB40},
+    {s32(game::exe::fn::shared::fn_CCF3B0), "lanec_shared", "sub_CCF3B0", enter_CCF3B0},
 };
 const bool installed = install(rows);
 }  // namespace

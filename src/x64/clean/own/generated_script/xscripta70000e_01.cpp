@@ -113,8 +113,8 @@ void function_AC53B0(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0xAC3910, "auto_script", "FontRegistry_LoadLuaDescriptors", GAME_MEMBER(FontRegistry_LoadLuaDescriptors)},
-    {0xAC53B0, "auto_script", "function_AC53B0", GAME_CDECL(function_AC53B0)},
+    {EXE_ROW(fn::script::BSP_FontRegistry_LoadLuaDescriptors), "auto_script", "FontRegistry_LoadLuaDescriptors", GAME_MEMBER(FontRegistry_LoadLuaDescriptors)},
+    {EXE_ROW(fn::script::function_AC53B0), "auto_script", "function_AC53B0", GAME_CDECL(function_AC53B0)},
 };
 extern "C" const x32::Fn k3a_00AC3910 = GAME_MEMBER(FontRegistry_LoadLuaDescriptors); extern "C" void k3_00AC3910(x32::Cpu& c) { k3a_00AC3910(c); }   // K3 direct target
 const bool installed = install(rows);

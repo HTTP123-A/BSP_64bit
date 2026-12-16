@@ -33,7 +33,7 @@ void DynPairReferences_Erase(Object_1* object, s32 arg1) {
 void enter_C40E50(Cpu& c) { enterPrivate(c, 1, [&] { return DynPairReferences_Erase(incoming<Object_1*>(c.esi), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xC40E50, "lanec_physics", "DynPairReferences_Erase", enter_C40E50},
+    {s32(game::exe::fn::other::BSP_DynPairReferences_Erase_00C40E50), "lanec_physics", "DynPairReferences_Erase", enter_C40E50},
 };
 const bool installed = install(rows);
 }  // namespace

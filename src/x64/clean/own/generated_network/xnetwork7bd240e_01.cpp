@@ -41,13 +41,13 @@ at7BD278:
     word48 = ebp;
     word4C = edi;
     word50 = eax;
-    enter(c, entry - 0x50, 0x927850u, 0x7BD281u);  // UnitHasRoleSlotValue
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_UnitHasRoleSlotValue, game::exe::fn::planes::BSP_Plane_BuildReplicationDelta + 0x41);  // UnitHasRoleSlotValue
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     part<u8>(word3C, 0) = u8(u8(eax));
     eax = 0x23u;
     word50 = eax;
     word38 = x0.u[0];
-    { const u32 bits = memory<u32>(0xCFA424u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFA424); x0 = {}; x0.u[0] = bits; }
     ecx = eax - 0xF;
     edx = eax - 0x14;
     edi = eax - 0x19;
@@ -58,22 +58,22 @@ at7BD278:
     word58 = ecx;
     word30 = x0.u[0];
     ecx = word30;
-    { const u32 bits = memory<u32>(0xD05A40u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D05A40); x0 = {}; x0.u[0] = bits; }
     word5C = ecx;
     word60 = edx;
     word28 = x0.u[0];
     edx = word28;
-    { const u32 bits = memory<u32>(0xCFD714u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFD714); x0 = {}; x0.u[0] = bits; }
     word64 = edx;
     word68 = edi;
     word20 = x0.u[0];
     eax = word20;
-    { const u32 bits = memory<u32>(0xCE3950u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3950); x0 = {}; x0.u[0] = bits; }
     word6C = eax;
     word70 = ebx;
     word18 = x0.u[0];
     ecx = word18;
-    { const u32 bits = memory<u32>(0xCFD710u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFD710); x0 = {}; x0.u[0] = bits; }
     word74 = ecx;
     ecx = word3C;
     word10 = x0.u[0];
@@ -90,7 +90,7 @@ at7BD278:
     word88 = ecx;
     word8C = edx;
     word90 = esi;
-    enter(c, entry - 0x90, 0x77B280u, 0x7BD338u);  // Replication_BuildSyncDelta
+    enter(c, entry - 0x90, game::exe::fn::other::BSP_Replication_BuildSyncDelta, game::exe::fn::planes::BSP_Plane_BuildReplicationDelta + 0xF8);  // Replication_BuildSyncDelta
     edi = word4C;
     ebp = word48;
     ebx = word44;
@@ -269,10 +269,10 @@ void SessionMessage_PLANE_SYNC_Read(SessionMessage* self, s32 arg1) {
     if (object2->field_0 == 0) {
         const s32 value2 = self->field_94 * 3;
         const s32 value3 = 22 - value2;
-        exe::BitCursor_ReadNumericFloat(bitCursor, &self->entries.field_C, 0, 1, 0x46bb8000, value3);
+        exe::BitCursor_ReadNumericFloat(bitCursor, &self->entries.field_C, 0, 1, s32(floatBits(2.4e+04f)), value3);
         exe::BitCursor_ReadNumericFloat(bitCursor, &self->entries.field_10, 0, 0, 2048.0f, 20 - value2);
         self->entries.field_10 -= 1.5e+02f;
-        exe::BitCursor_ReadNumericFloat(bitCursor, advance(&self->entries, 20), 0, 1, 0x46bb8000, value3);
+        exe::BitCursor_ReadNumericFloat(bitCursor, advance(&self->entries, 20), 0, 1, s32(floatBits(2.4e+04f)), value3);
         auto* object3 = as<Object_3>(&self->field_A5.field_1);
         const s32 value4 = (7 - self->field_94) * 2;
         exe::BitCursor_ReadBoolean(bitCursor, object3);
@@ -297,12 +297,12 @@ void SessionMessage_PLANE_SYNC_Read(SessionMessage* self, s32 arg1) {
             s32 value8{};
             if (local2.field_0 == 0) {
                 planeStateRecord2 = &self->field_50;
-                value7 = 0x44800000;
+                value7 = floatBits(1024.0f);
                 value8 = 16;
             }
             else {
                 planeStateRecord2 = &self->field_50;
-                value7 = 0x42700000;
+                value7 = floatBits(6e+01f);
                 value8 = 10;
             }
             exe::BitCursor_ReadNumericFloat(bitCursor, planeStateRecord2, 0, 1, value7, value8);
@@ -312,12 +312,12 @@ void SessionMessage_PLANE_SYNC_Read(SessionMessage* self, s32 arg1) {
             PlaneStateRecord* planeStateRecord3{};
             if (local2.field_0 == 0) {
                 planeStateRecord3 = as<PlaneStateRecord>(&self->field_50.field_4);
-                value10 = 0x44800000;
+                value10 = floatBits(1024.0f);
                 value9 = 16;
             }
             else {
                 planeStateRecord3 = as<PlaneStateRecord>(&self->field_50.field_4);
-                value10 = 0x42700000;
+                value10 = floatBits(6e+01f);
                 value9 = 10;
             }
             exe::BitCursor_ReadNumericFloat(bitCursor, planeStateRecord3, 0, 1, value10, value9);
@@ -327,12 +327,12 @@ void SessionMessage_PLANE_SYNC_Read(SessionMessage* self, s32 arg1) {
             s32 value12{};
             if (local2.field_0 == 0) {
                 planeStateRecord4 = as<PlaneStateRecord>(&self->field_50.field_8);
-                value11 = 0x44800000;
+                value11 = floatBits(1024.0f);
                 value12 = 16;
             }
             else {
                 planeStateRecord4 = as<PlaneStateRecord>(&self->field_50.field_8);
-                value11 = 0x42700000;
+                value11 = floatBits(6e+01f);
                 value12 = 10;
             }
             exe::BitCursor_ReadNumericFloat(bitCursor, planeStateRecord4, 0, 1, value11, value12);
@@ -342,7 +342,7 @@ void SessionMessage_PLANE_SYNC_Read(SessionMessage* self, s32 arg1) {
             PlaneStateRecord* planeStateRecord5{};
             if (local2.field_0 == 0) {
                 planeStateRecord5 = advance(&self->field_50, 24);
-                value14 = 0x40c00000;
+                value14 = floatBits(6.0f);
                 value13 = 18;
             }
             else {
@@ -357,7 +357,7 @@ void SessionMessage_PLANE_SYNC_Read(SessionMessage* self, s32 arg1) {
             s32 value16{};
             if (local2.field_0 == 0) {
                 planeStateRecord6 = advance(&self->field_50, 28);
-                value15 = 0x40c00000;
+                value15 = floatBits(6.0f);
                 value16 = 18;
             }
             else {
@@ -369,7 +369,7 @@ void SessionMessage_PLANE_SYNC_Read(SessionMessage* self, s32 arg1) {
             exe::BitCursor_ReadBoolean(bitCursor, &local2);
             if (local2.field_0 == 0) {
                 planeStateRecord = advance(&self->field_50, 32);
-                value5 = 0x40c00000;
+                value5 = floatBits(6.0f);
                 value6 = 18;
             }
             else {
@@ -415,7 +415,7 @@ void SessionMessage_PLANE_SYNC_Read(SessionMessage* self, s32 arg1) {
             exe::BitCursor_ReadBoolean(bitCursor, object9);
             if (object9->field_0 == 0) break;
             planeStateRecord = advance(&self->field_50, 32);
-            value5 = 0x41000000;
+            value5 = floatBits(8.0f);
         }
         exe::BitCursor_ReadNumericFloat(bitCursor, planeStateRecord, 0, 1, value5, value6);
     } while (false);
@@ -542,17 +542,17 @@ s32 SessionMessage_PLANESQUADRON_CREATE_IsType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7BD240, "auto_network", "Plane_BuildReplicationDelta", enter_7BD240},
-    {0x7BD3E0, "auto_network", "SessionMessage_PLANE_CREATE_Construct", GAME_MEMBER(SessionMessage_PLANE_CREATE_Construct)},
-    {0x7BDD30, "auto_network", "SessionMessage_PLANE_SYNC_Construct", GAME_MEMBER(SessionMessage_PLANE_SYNC_Construct)},
-    {0x7C29F0, "auto_network", "Plane_SendSyncMessage", GAME_MEMBER(Plane_SendSyncMessage)},
-    {0x7C8A80, "auto_network", "SessionMessage_PLANE_SYNC_Read", GAME_MEMBER(SessionMessage_PLANE_SYNC_Read)},
-    {0x7EDB80, "auto_network", "SessionMessage_PLANESQUADRON_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_ConstructForRead)},
-    {0x7EDC10, "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Destruct", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Destruct)},
-    {0x7EDEB0, "auto_network", "SessionMessage_ENTITY_RELOCATE_ConstructHeading", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_ConstructHeading)},
-    {0x7EDF00, "auto_network", "SessionMessage_ENTITY_RELOCATE_ConstructPosition", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_ConstructPosition)},
-    {0x7EDF50, "auto_network", "SessionMessage_UNITEXITED_Construct", GAME_MEMBER(SessionMessage_UNITEXITED_Construct)},
-    {0x7EE080, "auto_network", "SessionMessage_PLANESQUADRON_CREATE_IsType", GAME_STDCALL(SessionMessage_PLANESQUADRON_CREATE_IsType)},
+    {s32(game::exe::fn::planes::BSP_Plane_BuildReplicationDelta), "auto_network", "Plane_BuildReplicationDelta", enter_7BD240},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_PLANE_CREATE_Construct), "auto_network", "SessionMessage_PLANE_CREATE_Construct", GAME_MEMBER(SessionMessage_PLANE_CREATE_Construct)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_PLANE_SYNC_Construct), "auto_network", "SessionMessage_PLANE_SYNC_Construct", GAME_MEMBER(SessionMessage_PLANE_SYNC_Construct)},
+    {EXE_ROW(fn::network::Plane_SendSyncMessage), "auto_network", "Plane_SendSyncMessage", GAME_MEMBER(Plane_SendSyncMessage)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_Read), "auto_network", "SessionMessage_PLANE_SYNC_Read", GAME_MEMBER(SessionMessage_PLANE_SYNC_Read)},
+    {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_ConstructFor), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_Destruct), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Destruct", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Destruct)},
+    {EXE_ROW(fn::place::sendHeading), "auto_network", "SessionMessage_ENTITY_RELOCATE_ConstructHeading", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_ConstructHeading)},
+    {EXE_ROW(fn::message::constructPlace), "auto_network", "SessionMessage_ENTITY_RELOCATE_ConstructPosition", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_ConstructPosition)},
+    {EXE_ROW(fn::planes::exitMessage), "auto_network", "SessionMessage_UNITEXITED_Construct", GAME_MEMBER(SessionMessage_UNITEXITED_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_IsType), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_IsType", GAME_STDCALL(SessionMessage_PLANESQUADRON_CREATE_IsType)},
 };
 extern "C" const x32::Fn k3a_007BD3E0 = GAME_MEMBER(SessionMessage_PLANE_CREATE_Construct); extern "C" void k3_007BD3E0(x32::Cpu& c) { k3a_007BD3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007EDEB0 = GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_ConstructHeading); extern "C" void k3_007EDEB0(x32::Cpu& c) { k3a_007EDEB0(c); }   // K3 direct target

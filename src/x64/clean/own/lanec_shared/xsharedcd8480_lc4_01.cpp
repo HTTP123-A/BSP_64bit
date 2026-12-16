@@ -9,7 +9,7 @@ void function_CD8480() {
     if (g_10902E1 != 0) return;
     g_10902E1 = 1;
     g_1090338 = kText_cGroup;
-    exe::TypeInfo_Initialize3dNode(0x108FF90u);
+    exe::TypeInfo_Initialize3dNode(game::exe::var::describeType::base);
     auto* typeId = g_108FF94.get();
     g_1090330 = g_108FF90;
     g_1090334.address = addressOf(typeId);
@@ -24,7 +24,7 @@ void function_CD84D0() {
     if (g_1090340 != 0) return;
     g_1090340 = 1;
     g_1090354 = kText_cSkined3dObject;
-    exe::TypeInfo_Initialize3dObject(0x1090034u);
+    exe::TypeInfo_Initialize3dObject(game::exe::var::describeType::base2);
     auto* typeId = g_1090038.get();
     g_1090348 = g_1090034;
     g_109034C.address = addressOf(typeId);
@@ -36,8 +36,8 @@ void function_CD84D0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8480, "lanec_shared", "function_CD8480", GAME_STDCALL(function_CD8480)},
-    {0xCD84D0, "lanec_shared", "function_CD84D0", GAME_STDCALL(function_CD84D0)},
+    {EXE_ROW(fn::shared::function_CD8480), "lanec_shared", "function_CD8480", GAME_STDCALL(function_CD8480)},
+    {EXE_ROW(fn::shared::function_CD84D0), "lanec_shared", "function_CD84D0", GAME_STDCALL(function_CD84D0)},
 };
 const bool installed = install(rows);
 }  // namespace

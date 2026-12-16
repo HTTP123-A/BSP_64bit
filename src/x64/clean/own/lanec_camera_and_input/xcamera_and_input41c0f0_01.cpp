@@ -1,6 +1,7 @@
 // xcamera_and_input41c0f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input41c0f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xcamera_and_input41c0f0 {
@@ -298,7 +299,7 @@ s32 function_992C90(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 80)));
@@ -412,31 +413,44 @@ void DebugFeatureOwner_ShutdownHookRet() {
 }
 
 x32::Rep rows[] = {
-    {0x41C0F0, "lanec_camera_and_input", "STL_List_BuyNode_HullHandle", GAME_STDCALL(STL_List_BuyNode_HullHandle)},
-    {0x442170, "lanec_camera_and_input", "DeviceClassRegistry_Clear", GAME_MEMBER(DeviceClassRegistry_Clear)},
-    {0x4423A0, "lanec_camera_and_input", "DeviceClassRegistry_ClearLuaClassTables", GAME_STDCALL(DeviceClassRegistry_ClearLuaClassTables)},
-    {0x491330, "lanec_camera_and_input", "STL_Tree_EraseSubtree_VectorValue", GAME_MEMBER(STL_Tree_EraseSubtree_VectorValue)},
-    {0x4FB230, "lanec_camera_and_input", "function_4FB230", GAME_MEMBER(function_4FB230)},
-    {0x5234F0, "lanec_camera_and_input", "TMPL_NodeList_Clear", GAME_MEMBER(TMPL_NodeList_Clear)},
-    {0x535880, "lanec_camera_and_input", "function_535880", GAME_STDCALL(function_535880)},
-    {0x60F9E0, "lanec_camera_and_input", "STL_HudScoreRowVector_Tidy", GAME_MEMBER(STL_HudScoreRowVector_Tidy)},
-    {0x683A90, "lanec_camera_and_input", "FrontEndManager_InitDefault", GAME_STDCALL(FrontEndManager_InitDefault)},
-    {0x705980, "lanec_camera_and_input", "STL_Tree_DestroySubtree_MessageRecord", GAME_MEMBER(STL_Tree_DestroySubtree_MessageRecord)},
-    {0x7B8F20, "lanec_camera_and_input", "Aabb_Center", GAME_MEMBER(Aabb_Center)},
-    {0x8058C0, "lanec_camera_and_input", "TMPL_IntArray_Assign", GAME_MEMBER(TMPL_IntArray_Assign)},
-    {0x836F80, "lanec_camera_and_input", "WeaponHitAccuracy_LoadFromLuaTable", GAME_MEMBER(WeaponHitAccuracy_LoadFromLuaTable)},
-    {0x839590, "lanec_camera_and_input", "STL_CopySettingsKeyedStrings", GAME_CDECL(STL_CopySettingsKeyedStrings)},
-    {0x839700, "lanec_camera_and_input", "function_839700", GAME_MEMBER(function_839700)},
-    {0x8E93F0, "lanec_camera_and_input", "STL_PowerupClassMap_EraseSubtree", GAME_MEMBER(STL_PowerupClassMap_EraseSubtree)},
-    {0x992C90, "lanec_camera_and_input", "function_992C90", GAME_MEMBER(function_992C90)},
-    {0x9D2DA0, "lanec_camera_and_input", "BotTaskTorpedo_ConstructStates", GAME_MEMBER(BotTaskTorpedo_ConstructStates)},
-    {0xA4D3F8, "lanec_camera_and_input", "function_A4D3F8", GAME_STDCALL(function_A4D3F8)},
-    {0xA4D4A6, "lanec_camera_and_input", "function_A4D4A6", GAME_STDCALL(function_A4D4A6)},
-    {0xA4D4AC, "lanec_camera_and_input", "function_A4D4AC", GAME_STDCALL(function_A4D4AC)},
-    {0xA95E60, "lanec_camera_and_input", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
-    {0xAA51D0, "lanec_camera_and_input", "GuiStringList_Clear_Provisional", GAME_MEMBER(GuiStringList_Clear_Provisional)},
-    {0xBE8350, "lanec_camera_and_input", "DebugFeatureOwner_ShutdownHookRet", GAME_STDCALL(DebugFeatureOwner_ShutdownHookRet)},
+    {EXE_ROW(fn::ships::STL_List_BuyNode_HullHandle_0041C0F0), "lanec_camera_and_input", "STL_List_BuyNode_HullHandle", GAME_STDCALL(STL_List_BuyNode_HullHandle)},
+    {EXE_ROW(fn::weapons::BSP_DeviceClassRegistry_Clear), "lanec_camera_and_input", "DeviceClassRegistry_Clear", GAME_MEMBER(DeviceClassRegistry_Clear)},
+    {EXE_ROW(fn::weapons::BSP_DeviceClassRegistry_ClearLuaClassTables), "lanec_camera_and_input", "DeviceClassRegistry_ClearLuaClassTables", GAME_STDCALL(DeviceClassRegistry_ClearLuaClassTables)},
+    {EXE_ROW(fn::other::STL_Tree_EraseSubtree_VectorValue_00491330), "lanec_camera_and_input", "STL_Tree_EraseSubtree_VectorValue", GAME_MEMBER(STL_Tree_EraseSubtree_VectorValue)},
+    {EXE_ROW(fn::planes::fn_4FB230), "lanec_camera_and_input", "function_4FB230", GAME_MEMBER(function_4FB230)},
+    {EXE_ROW(fn::other::TMPL_NodeList_Clear_005234f0), "lanec_camera_and_input", "TMPL_NodeList_Clear", GAME_MEMBER(TMPL_NodeList_Clear)},
+    {EXE_ROW(fn::AI::fn_535880), "lanec_camera_and_input", "function_535880", GAME_STDCALL(function_535880)},
+    {EXE_ROW(fn::camera_and_input::STL_HudScoreRowVector_Tidy), "lanec_camera_and_input", "STL_HudScoreRowVector_Tidy", GAME_MEMBER(STL_HudScoreRowVector_Tidy)},
+    {EXE_ROW(fn::app::BSP_FrontEndManager_InitDefault), "lanec_camera_and_input", "FrontEndManager_InitDefault", GAME_STDCALL(FrontEndManager_InitDefault)},
+    {EXE_ROW(fn::other::STL_Tree_DestroySubtree_MessageRecord_00705980), "lanec_camera_and_input", "STL_Tree_DestroySubtree_MessageRecord", GAME_MEMBER(STL_Tree_DestroySubtree_MessageRecord)},
+    {EXE_ROW(fn::other::BSP_Aabb_Center), "lanec_camera_and_input", "Aabb_Center", GAME_MEMBER(Aabb_Center)},
+    {EXE_ROW(fn::camera_and_input::TMPL_IntArray_Assign), "lanec_camera_and_input", "TMPL_IntArray_Assign", GAME_MEMBER(TMPL_IntArray_Assign)},
+    {EXE_ROW(fn::weapons::BSP_WeaponHitAccuracy_LoadFromLuaTable), "lanec_camera_and_input", "WeaponHitAccuracy_LoadFromLuaTable", GAME_MEMBER(WeaponHitAccuracy_LoadFromLuaTable)},
+    {EXE_ROW(fn::other::STL_CopySettingsKeyedStrings_00839590), "lanec_camera_and_input", "STL_CopySettingsKeyedStrings", GAME_CDECL(STL_CopySettingsKeyedStrings)},
+    {EXE_ROW(fn::script::fn_839700), "lanec_camera_and_input", "function_839700", GAME_MEMBER(function_839700)},
+    {EXE_ROW(fn::other::STL_PowerupClassMap_EraseSubtree_008E93F0), "lanec_camera_and_input", "STL_PowerupClassMap_EraseSubtree", GAME_MEMBER(STL_PowerupClassMap_EraseSubtree)},
+    {EXE_ROW(fn::network::fn_992C90), "lanec_camera_and_input", "function_992C90", GAME_MEMBER(function_992C90)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskTorpedo_ConstructStates), "lanec_camera_and_input", "BotTaskTorpedo_ConstructStates", GAME_MEMBER(BotTaskTorpedo_ConstructStates)},
+    {EXE_ROW(fn::mission::fn_A4D3F8), "lanec_camera_and_input", "function_A4D3F8", GAME_STDCALL(function_A4D3F8)},
+    {EXE_ROW(fn::network::fn_A4D4A6), "lanec_camera_and_input", "function_A4D4A6", GAME_STDCALL(function_A4D4A6)},
+    {EXE_ROW(fn::save::fn_A4D4AC), "lanec_camera_and_input", "function_A4D4AC", GAME_STDCALL(function_A4D4AC)},
+    {EXE_ROW(fn::other::CG_adjustor_thunk_00a95e60), "lanec_camera_and_input", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
+    {EXE_ROW(fn::hud::BSP_GuiStringList_Clear_Provisional), "lanec_camera_and_input", "GuiStringList_Clear_Provisional", GAME_MEMBER(GuiStringList_Clear_Provisional)},
+    {EXE_ROW(fn::app::BSP_DebugFeatureOwner_ShutdownHookRet), "lanec_camera_and_input", "DebugFeatureOwner_ShutdownHookRet", GAME_STDCALL(DebugFeatureOwner_ShutdownHookRet)},
 };
+extern "C" const x32::Fn k3a_0041C0F0 = GAME_STDCALL(STL_List_BuyNode_HullHandle); extern "C" void k3_0041C0F0(x32::Cpu& c) { k3a_0041C0F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00491330 = GAME_MEMBER(STL_Tree_EraseSubtree_VectorValue); extern "C" void k3_00491330(x32::Cpu& c) { k3a_00491330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FB230 = GAME_MEMBER(function_4FB230); extern "C" void k3_004FB230(x32::Cpu& c) { k3a_004FB230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005234F0 = GAME_MEMBER(TMPL_NodeList_Clear); extern "C" void k3_005234F0(x32::Cpu& c) { k3a_005234F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00535880 = GAME_STDCALL(function_535880); extern "C" void k3_00535880(x32::Cpu& c) { k3a_00535880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683A90 = GAME_STDCALL(FrontEndManager_InitDefault); extern "C" void k3_00683A90(x32::Cpu& c) { k3a_00683A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00705980 = GAME_MEMBER(STL_Tree_DestroySubtree_MessageRecord); extern "C" void k3_00705980(x32::Cpu& c) { k3a_00705980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00839590 = GAME_CDECL(STL_CopySettingsKeyedStrings); extern "C" void k3_00839590(x32::Cpu& c) { k3a_00839590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E93F0 = GAME_MEMBER(STL_PowerupClassMap_EraseSubtree); extern "C" void k3_008E93F0(x32::Cpu& c) { k3a_008E93F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00992C90 = GAME_MEMBER(function_992C90); extern "C" void k3_00992C90(x32::Cpu& c) { k3a_00992C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A95E60 = GAME_MEMBER(CG_adjustor_thunk); extern "C" void k3_00A95E60(x32::Cpu& c) { k3a_00A95E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA51D0 = GAME_MEMBER(GuiStringList_Clear_Provisional); extern "C" void k3_00AA51D0(x32::Cpu& c) { k3a_00AA51D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE8350 = GAME_STDCALL(DebugFeatureOwner_ShutdownHookRet); extern "C" void k3_00BE8350(x32::Cpu& c) { k3a_00BE8350(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

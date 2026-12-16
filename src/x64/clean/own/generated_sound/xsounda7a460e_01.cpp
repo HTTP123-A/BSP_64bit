@@ -29,9 +29,9 @@ void function_A7A4A0(SoundManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA7A460, "auto_sound", "SoundSystem_SampleFmodMemoryStats", GAME_STDCALL(SoundSystem_SampleFmodMemoryStats)},
-    {0xA7A480, "auto_sound", "function_A7A480", GAME_MEMBER(function_A7A480)},
-    {0xA7A4A0, "auto_sound", "function_A7A4A0", GAME_MEMBER(function_A7A4A0)},
+    {EXE_ROW(fn::sound::BSP_SoundSystem_SampleFmodMemoryStats), "auto_sound", "SoundSystem_SampleFmodMemoryStats", GAME_STDCALL(SoundSystem_SampleFmodMemoryStats)},
+    {EXE_ROW(fn::sound::fn_A7A480), "auto_sound", "function_A7A480", GAME_MEMBER(function_A7A480)},
+    {EXE_ROW(fn::sound::fn_A7A4A0), "auto_sound", "function_A7A4A0", GAME_MEMBER(function_A7A4A0)},
 };
 extern "C" const x32::Fn k3a_00A7A460 = GAME_STDCALL(SoundSystem_SampleFmodMemoryStats); extern "C" void k3_00A7A460(x32::Cpu& c) { k3a_00A7A460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A7A480 = GAME_MEMBER(function_A7A480); extern "C" void k3_00A7A480(x32::Cpu& c) { k3a_00A7A480(c); }   // K3 direct target

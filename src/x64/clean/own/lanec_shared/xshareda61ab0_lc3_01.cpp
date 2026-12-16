@@ -12,7 +12,7 @@ s32 function_A61AB0(s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0xA61AB0, "lanec_shared", "function_A61AB0", GAME_MEMBER(function_A61AB0)},
+    {EXE_ROW(fn::shared::function_A61AB0), "lanec_shared", "function_A61AB0", GAME_MEMBER(function_A61AB0)},
 };
 const bool installed = install(rows);
 }  // namespace

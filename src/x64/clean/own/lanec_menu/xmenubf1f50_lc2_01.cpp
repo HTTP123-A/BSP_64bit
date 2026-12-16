@@ -10,14 +10,14 @@ void ErrorReporter_Fail(ErrorReporter* self, s32 arg1) {
     exe::ErrorReporter_ComposeMessage(self, &string, arg1);
     if (self->field_8 != 0) {
         auto* characters = string.characters.get();
-        if (!characters) characters = pointer<char>(0x109DBE0);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_109DBE0);
         call(imported(kImport_MessageBoxA), 0, {0, characters, kText_Failure, 16});
     }
     string.destroy();
 }
 
 x32::Rep rows[] = {
-    {0xBF1F50, "lanec_menu", "ErrorReporter_Fail", GAME_MEMBER(ErrorReporter_Fail)},
+    {EXE_ROW(fn::menu::ErrorReporter_Fail), "lanec_menu", "ErrorReporter_Fail", GAME_MEMBER(ErrorReporter_Fail)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -90,7 +90,7 @@ void enter_9AFAF0(Cpu& c) {
     word34 = edi;
     if (!zero) goto at9AFB0B;
     ecx = ebx;
-    enter(c, entry - 0x34, 0x414DB0u, 0x9AFB0Bu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x34, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x1B);  // EntityPose_RefreshWorld
 at9AFB0B:
     fpu.push(memory<float>(ebx + 0xFC));
     edi = esi + 0x68;
@@ -107,17 +107,17 @@ at9AFB0B:
     part<float>(word38, 0) = float(fpu.pop());
     word24 = x0.u[0];
     word3C = ebx;
-    enter(c, entry - 0x3C, 0x6BCA80u, 0x9AFB4Bu);  // AirOpsHolder_PathPoint
+    enter(c, entry - 0x3C, game::exe::fn::planes::foresee, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x5B);  // AirOpsHolder_PathPoint
     ecx = memory<u32>(esi + 0x34);
     word38 = edi;
     eax = entry - 0xC;
     word3C = eax;
-    enter(c, entry - 0x3C, 0x6BCC90u, 0x9AFB59u);  // AirOpsHolder_LocalLessT
+    enter(c, entry - 0x3C, game::exe::fn::planes::fromTouchdown, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x69);  // AirOpsHolder_LocalLessT
     { const u32 bits = word4; x0 = {}; x0.u[0] = bits; }
     x1 = {};
     if (!(x0.f[0] > x1.f[0])) goto at9AFBC5;
     fpu.push(part<float>(word4, 0));
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     fpu.push(1.0);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -130,7 +130,7 @@ at9AFB7E:
     memory<u32>(esi + 0x90) = x2.u[0];
     memory<u32>(esi + 0x94) = x0.u[0];
     fpu.push(memory<float>(esi + 0x94));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A250u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A250));
     edi = word34;
     memory<u32>(esi + 0xA8) = x1.u[0];
     memory<float>(esi + 0x94) = float(fpu.pop());
@@ -161,7 +161,7 @@ at9AFBC5:
     fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     part<float>(word28, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(part<float>(word28, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -178,7 +178,7 @@ at9AFC38:
 at9AFC3D:
     { const u8 left = part<u8>(arg1, 0), right = 0, result = u8(left - right); zero = result == 0; }
     memory<u32>(esi + 0xA8) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     if (zero) goto at9AFDCC;
     ecx = memory<u32>(esi + 4);
     if (memory<u8>(ecx + 0xBF8) == 0) goto at9AFC71;
@@ -188,32 +188,32 @@ at9AFC71:
     fpu.push(part<float>(word24, 0));
     eax = memory<u32>(edx + 0x50);
     memory<double>(entry - 0x24) = fpu.pop();
-    enter(c, entry - 0x34, eax, 0x9AFC80u);
+    enter(c, entry - 0x34, eax, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x190);
     fpu[0] = fpu.sub(memory<double>(entry - 0x24), fpu[0]);
     ecx = entry + 4;
     part<float>(arg1, 0) = float(fpu.pop());
-    enter(c, entry - 0x34, 0x605070u, 0x9AFC91u);  // Math_WrapAngleInPlace_Provisional
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_Math_WrapAngleInPlace_Provisional, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x1A1);  // Math_WrapAngleInPlace_Provisional
     fpu.push(0.0);
     fpu.push(part<float>(arg1, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (!carry && !zero) goto at9AFCB1;
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(arg1, 0);
     arg1 = x0.u[0];
 at9AFCB1:
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x38);
-    enter(c, entry - 0x34, eax, 0x9AFCBBu);
+    enter(c, entry - 0x34, eax, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x1CB);
     part<float>(word24, 0) = float(fpu.pop());
     ecx = memory<u32>(esi + 8);
     fpu.push(memory<float>(ecx + 0x268));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
     part<float>(word28, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0xA8));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD05AA0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D05AA0));
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
     fpu.push(part<float>(word28, 0));
@@ -234,11 +234,11 @@ at9AFD02:
     fpu[0] = fpu.div(fpu[0], part<float>(word24, 0));
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
-    fpu.push(memory<float>(0xCE38B8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (!carry && !zero) goto at9AFD46;
-    { const u32 bits = memory<u32>(0xCE38B8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x0 = {}; x0.u[0] = bits; }
     arg1 = x0.u[0];
 at9AFD46:
     fpu.push(part<float>(arg1, 0));
@@ -246,7 +246,7 @@ at9AFD46:
     ecx = memory<u32>(esi + 0x34);
     part<float>(word38, 0) = float(fpu.pop());
     word3C = ebx;
-    enter(c, entry - 0x3C, 0x6BCA80u, 0x9AFD57u);  // AirOpsHolder_PathPoint
+    enter(c, entry - 0x3C, game::exe::fn::planes::foresee, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x267);  // AirOpsHolder_PathPoint
     fpu.push(memory<float>(ebx));
     fpu[0] = fpu.sub(fpu[0], memory<float>(edi));
     ecx = entry - 0x18;
@@ -265,20 +265,20 @@ at9AFD46:
     part<float>(word4, 0) = float(fpu[0]);
     part<float>(word14, 0) = float(fpu.pop());
     part<float>(word18, 0) = float(fpu.pop());
-    enter(c, entry - 0x34, 0x414C60u, 0x9AFD9Cu);  // Vector2f_LengthWithCutoff
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x2AC);  // Vector2f_LengthWithCutoff
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
     fpu.push(1.0);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9AFDB6;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     goto at9AFDBC;
 at9AFDB6:
     { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
 at9AFDBC:
     memory<u32>(esi + 0xA8) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
 at9AFDCC:
     fpu.push(part<float>(word14, 0));
     x0.f[0] -= part<float>(word8, 0);
@@ -287,20 +287,20 @@ at9AFDCC:
     fpu[1] = std::atan2(fpu[1], fpu[0]); fpu.drop();  // atan2
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.sub(memory<double>(0xCE3830u), fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3830), fpu[0]);
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
     fpu.push(0.0);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (carry || zero) goto at9AFE11;
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3828u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3828));
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
 at9AFE11:
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0xA4));
     part<float>(word3C, 0) = float(fpu.pop());
-    enter(c, entry - 0x3C, 0x438B10u, 0x9AFE26u);  // Math_SubtractWrappedAngle
+    enter(c, entry - 0x3C, game::exe::fn::math::turnBetween, game::exe::fn::other::BSP_BotApproachLand_Geometry + 0x336);  // Math_SubtractWrappedAngle
     part<float>(word28, 0) = float(fpu.pop());
     fpu.push(part<float>(word28, 0));
     x32::x87_sin(&fpu[0]);
@@ -333,10 +333,10 @@ BotApproachLand* BotApproachLand_ConstructLower(BotApproachLand* self, Object_12
     self->field_48 = 1.0f;
     self->field_50 = 1;
     auto* singleton2 = exe::GameTuning_GetSingleton(0);
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0x3f666666, 0x3f8ccccd);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.9f)), s32(floatBits(1.1f)));
     self->field_54 = uniformFloatRange * singleton2->field_4E4;
     auto* singleton3 = exe::GameTuning_GetSingleton(0);
-    const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, 0x3f666666, 0x3f8ccccd);
+    const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, s32(floatBits(0.9f)), s32(floatBits(1.1f)));
     self->field_58 = uniformFloatRange2 * singleton3->field_4E0;
     const float x_18C = self->field_8->field_18C;
     self->field_60 = 0.0f;
@@ -381,18 +381,18 @@ void BotStateLandAbort_Enter(BotApproachLand* self) {
 void enter_9AF7D0(Cpu& c) { enterPrivate(c, 1, [&] { return function_9AF7D0(incoming<BotApproachDropKamikaze*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9AF720, "auto_ai", "BotTask_MakeKamikaze", GAME_REGISTERS(BotTask_MakeKamikaze)},
-    {0x9AF7D0, "auto_ai", "function_9AF7D0", enter_9AF7D0},
-    {0x9AF890, "auto_ai", "BotTaskDropKamikaze_Describe", GAME_MEMBER(BotTaskDropKamikaze_Describe)},
-    {0x9AF980, "auto_ai", "function_9AF980", GAME_MEMBER(function_9AF980)},
-    {0x9AF9A0, "auto_ai", "LandApproach_RegisterStates", GAME_MEMBER(LandApproach_RegisterStates)},
-    {0x9AFA50, "auto_ai", "BotTaskLand_PickCruiseState", GAME_MEMBER(BotTaskLand_PickCruiseState)},
-    {0x9AFAD0, "auto_ai", "LandApproach_CopyReferencePoint", GAME_MEMBER(LandApproach_CopyReferencePoint)},
-    {0x9AFAF0, "auto_ai", "BotApproachLand_Geometry", enter_9AFAF0},
-    {0x9AFE70, "auto_ai", "BotApproachLand_ConstructLower", GAME_MEMBER(BotApproachLand_ConstructLower)},
-    {0x9B0230, "auto_ai", "BotStateLandStandby_Enter", GAME_MEMBER(BotStateLandStandby_Enter)},
-    {0x9B0240, "auto_ai", "BotStateLandStandby_Exit", GAME_MEMBER(BotStateLandStandby_Exit)},
-    {0x9B0980, "auto_ai", "BotStateLandAbort_Enter", GAME_MEMBER(BotStateLandAbort_Enter)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeKamikaze), "auto_ai", "BotTask_MakeKamikaze", GAME_REGISTERS(BotTask_MakeKamikaze)},
+    {s32(game::exe::fn::AI::fn_9AF7D0), "auto_ai", "function_9AF7D0", enter_9AF7D0},
+    {EXE_ROW(fn::ai::BotTaskDropKamikaze_Describe), "auto_ai", "BotTaskDropKamikaze_Describe", GAME_MEMBER(BotTaskDropKamikaze_Describe)},
+    {EXE_ROW(fn::ai::function_9AF980), "auto_ai", "function_9AF980", GAME_MEMBER(function_9AF980)},
+    {EXE_ROW(fn::other::BSP_LandApproach_RegisterStates), "auto_ai", "LandApproach_RegisterStates", GAME_MEMBER(LandApproach_RegisterStates)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLand_PickCruiseState), "auto_ai", "BotTaskLand_PickCruiseState", GAME_MEMBER(BotTaskLand_PickCruiseState)},
+    {EXE_ROW(fn::ai::LandApproach_CopyReferencePoint), "auto_ai", "LandApproach_CopyReferencePoint", GAME_MEMBER(LandApproach_CopyReferencePoint)},
+    {s32(game::exe::fn::other::BSP_BotApproachLand_Geometry), "auto_ai", "BotApproachLand_Geometry", enter_9AFAF0},
+    {EXE_ROW(fn::other::BSP_BotApproachLand_ConstructLower), "auto_ai", "BotApproachLand_ConstructLower", GAME_MEMBER(BotApproachLand_ConstructLower)},
+    {EXE_ROW(fn::ai::BotStateLandStandby_Enter), "auto_ai", "BotStateLandStandby_Enter", GAME_MEMBER(BotStateLandStandby_Enter)},
+    {EXE_ROW(fn::ai::BotStateLandStandby_Exit), "auto_ai", "BotStateLandStandby_Exit", GAME_MEMBER(BotStateLandStandby_Exit)},
+    {EXE_ROW(fn::ai::BotStateLandAbort_Enter), "auto_ai", "BotStateLandAbort_Enter", GAME_MEMBER(BotStateLandAbort_Enter)},
 };
 extern "C" const x32::Fn k3a_009AF720 = GAME_REGISTERS(BotTask_MakeKamikaze); extern "C" void k3_009AF720(x32::Cpu& c) { k3a_009AF720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AF9A0 = GAME_MEMBER(LandApproach_RegisterStates); extern "C" void k3_009AF9A0(x32::Cpu& c) { k3a_009AF9A0(c); }   // K3 direct target

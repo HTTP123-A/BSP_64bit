@@ -45,7 +45,7 @@ void Game_SelectSceneRecord(Game* self, s32 arg1) {
     self->mission.address = addressOf(child_8);
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     if (self->mission) {
         self->field_2015 = g_E188A8->field_5FC->field_1098;
         auto* object_7 = g_E188A8.get();
@@ -82,13 +82,13 @@ void Game_SelectSceneRecord(Game* self, s32 arg1) {
                     object->field_CE399C = 1;
                     object->field_CE39BC = at<s32>(self->mission, value4 + 4);
                     object->field_CE39B8 = at<s32>(self->mission, value4 + 8);
-                    auto* object3 = pointer<Object_11>(0xCE3A0C);
+                    auto* object3 = pointer<Object_11>(game::exe::var::strings::empty);
                     do {
                         value_03 = object3->field_0;
                         at<u8>(object, s32(addressOf(object3)) + -32) = u8(value_03);
                         object3 = advance(object3, 1);
                     } while (u8(value_03) != 0);
-                    auto* object2 = pointer<Object_10>(0xCE3A0C);
+                    auto* object2 = pointer<Object_10>(game::exe::var::strings::empty);
                     do {
                         value_02 = object2->field_0;
                         object->items_0[s32(addressOf(object2))] = u8(value_02);
@@ -171,7 +171,7 @@ void Game_ClearSceneRecords(Game* self) {
     auto* string = &self->field_600;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
 }
 
 // 4C9800
@@ -231,18 +231,18 @@ s32 function_4CCB00(s32 value) {
 void enter_4C6BA0(Cpu& c) { enterPrivate(c, 3, [&] { return Game_SpawnEntityByName(incoming<Game*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0x4C6890, "auto_scene", "Game_SelectSceneRecord", GAME_MEMBER(Game_SelectSceneRecord)},
-    {0x4C6B00, "auto_scene", "Game_SelectNextSceneRecord", GAME_MEMBER(Game_SelectNextSceneRecord)},
-    {0x4C6BA0, "auto_scene", "Game_SpawnEntityByName", enter_4C6BA0},
-    {0x4C7150, "auto_scene", "World_SetBorderZoneSide", GAME_MEMBER(World_SetBorderZoneSide)},
-    {0x4C80A0, "auto_scene", "function_4C80A0", GAME_MEMBER(function_4C80A0)},
-    {0x4C8260, "auto_scene", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
-    {0x4C8900, "auto_scene", "Game_ClearSceneRecords", GAME_MEMBER(Game_ClearSceneRecords)},
-    {0x4C9800, "auto_scene", "SceneRecordPlayerSlot_Construct", GAME_MEMBER(SceneRecordPlayerSlot_Construct)},
-    {0x4C9820, "auto_scene", "SceneRecordPlayerSlot_Destroy", GAME_MEMBER(SceneRecordPlayerSlot_Destroy)},
-    {0x4CB030, "auto_scene", "World_Construct", GAME_MEMBER(World_Construct)},
-    {0x4CB220, "auto_scene", "GameReferenceSlots_ResizeActualStorage", GAME_MEMBER(GameReferenceSlots_ResizeActualStorage)},
-    {0x4CCB00, "auto_scene", "function_4CCB00", GAME_MEMBER(function_4CCB00)},
+    {EXE_ROW(fn::other::BSP_Game_SelectSceneRecord), "auto_scene", "Game_SelectSceneRecord", GAME_MEMBER(Game_SelectSceneRecord)},
+    {EXE_ROW(fn::scene::Game_SelectNextSceneRecord), "auto_scene", "Game_SelectNextSceneRecord", GAME_MEMBER(Game_SelectNextSceneRecord)},
+    {s32(game::exe::fn::game::spawnEntityByName), "auto_scene", "Game_SpawnEntityByName", enter_4C6BA0},
+    {EXE_ROW(fn::scene::World_SetBorderZoneSide), "auto_scene", "World_SetBorderZoneSide", GAME_MEMBER(World_SetBorderZoneSide)},
+    {EXE_ROW(fn::scene::fn_4C80A0), "auto_scene", "function_4C80A0", GAME_MEMBER(function_4C80A0)},
+    {EXE_ROW(fn::scene::NativeString_ReleaseStorage), "auto_scene", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
+    {EXE_ROW(fn::other::BSP_Game_ClearSceneRecords), "auto_scene", "Game_ClearSceneRecords", GAME_MEMBER(Game_ClearSceneRecords)},
+    {EXE_ROW(fn::other::BSP_SceneRecordPlayerSlot_Construct), "auto_scene", "SceneRecordPlayerSlot_Construct", GAME_MEMBER(SceneRecordPlayerSlot_Construct)},
+    {EXE_ROW(fn::other::BSP_SceneRecordPlayerSlot_Destroy), "auto_scene", "SceneRecordPlayerSlot_Destroy", GAME_MEMBER(SceneRecordPlayerSlot_Destroy)},
+    {EXE_ROW(fn::scene::World_Construct), "auto_scene", "World_Construct", GAME_MEMBER(World_Construct)},
+    {EXE_ROW(fn::other::BSP_GameReferenceSlots_ResizeActualStorage), "auto_scene", "GameReferenceSlots_ResizeActualStorage", GAME_MEMBER(GameReferenceSlots_ResizeActualStorage)},
+    {EXE_ROW(fn::scene::fn_4CCB00), "auto_scene", "function_4CCB00", GAME_MEMBER(function_4CCB00)},
 };
 extern "C" const x32::Fn k3a_004C6890 = GAME_MEMBER(Game_SelectSceneRecord); extern "C" void k3_004C6890(x32::Cpu& c) { k3a_004C6890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C80A0 = GAME_MEMBER(function_4C80A0); extern "C" void k3_004C80A0(x32::Cpu& c) { k3a_004C80A0(c); }   // K3 direct target

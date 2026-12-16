@@ -253,7 +253,7 @@ void MultiSessionBrowserScreen_BuildFilterRows(MultiSessionBrowserScreen* self) 
     auto* object = as<Object_10>(self->items_10);
     self->field_240 = 0.0f;
     auto* object2 = &self->field_54;
-    auto* object3 = pointer<Object_17>(0xE086C4);
+    auto* object3 = pointer<Object_17>(game::exe::var::data::data_E086C4);
     float x = 0.0f;
     String string{};
     String string2{};
@@ -290,7 +290,7 @@ void MultiSessionBrowserScreen_BuildFilterRows(MultiSessionBrowserScreen* self) 
         object3 = advance(object3, 4);
         object2 = advance(object2, 4);
         x = self->refreshIn + x;
-    } while (s32(addressOf(object3)) < 0xe086e8);
+    } while (s32(addressOf(object3)) < s32(game::exe::var::data::data_E086E8));
     auto* guiScroller = &self->field_12C;
     exe::GuiScroller_AttachContent(guiScroller, 0);
     auto* size = exe::GuiWidget_GetSize(part<s32>(self->items_19, 43));
@@ -483,7 +483,7 @@ void MultiSessionBrowserScreen_UpdateCommandBar(MultiSessionBrowserScreen* self)
     s32 length2{};
     char* singleton{};
     if (pointer<u8>(part<s32>(self->items_19, 27))[133] != 0) {
-        exe::NativeString_Assign(advance(&string, 32), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 32), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 24), kText_globals_cancel);
         exe::NativeString_Assign(advance(&string, 16), kText_globals_change);
         exe::NativeString_Assign(advance(&string, 8), kText_globals_navigate);
@@ -508,7 +508,7 @@ void MultiSessionBrowserScreen_UpdateCommandBar(MultiSessionBrowserScreen* self)
             if (self->items_19[56] == 0) return;
             exe::NativeString_Assign(advance(&string, 72), kText_globals_back);
             exe::NativeString_Assign(advance(&string, 64), kText_globals_refresh);
-            exe::NativeString_Assign(advance(&string, 56), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 56), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 48), kText_globals_scroll_menu);
             exe::NativeString_Assign(advance(&string, 40), kText_globals_navigate);
             auto* mainMenuCommandBar2 = g_E1930C.get();
@@ -532,10 +532,10 @@ void MultiSessionBrowserScreen_UpdateCommandBar(MultiSessionBrowserScreen* self)
                 if (u32(selectedSessionIndex) < exe::function_566310(p)) {
                     if (!callVirtual<bool>(g_F8A2FC.get(), 102)) {
                         if (self->field_264 == 0) {
-                            exe::NativeString_Assign(&string, 0xce3a0c);
+                            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                             exe::NativeString_Assign(advance(&string, 8), kText_globals_back);
                             exe::NativeString_Assign(advance(&string, 16), kText_globals_refresh);
-                            exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
+                            exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
                             exe::NativeString_Assign(advance(&string, 32), kText_globals_navigate);
                             auto* mainMenuCommandBar3 = g_E1930C.get();
                             exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar3, -77, advance(&string, 32), 1, 0, advance(&string, 24), 1, -89, advance(&string, 16), 1, -93, advance(&string, 8), 2, 0, &string, 1);
@@ -544,7 +544,7 @@ void MultiSessionBrowserScreen_UpdateCommandBar(MultiSessionBrowserScreen* self)
                             exe::NativeString_DestroyStorage(advance(&string, 16));
                         }
                         else {
-                            exe::NativeString_Assign(&string, 0xce3a0c);
+                            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                             exe::NativeString_Assign(advance(&string, 8), kText_globals_back);
                             exe::NativeString_Assign(advance(&string, 16), kText_globals_refresh);
                             exe::NativeString_Assign(advance(&string, 24), kText_globals_join);
@@ -560,7 +560,7 @@ void MultiSessionBrowserScreen_UpdateCommandBar(MultiSessionBrowserScreen* self)
                         exe::NativeString_Assign(&string, kText_globals_back);
                         exe::NativeString_Assign(advance(&string, 8), kText_globals_refresh);
                         exe::NativeString_Assign(advance(&string, 16), kText_globals_showgamercard);
-                        exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
+                        exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
                         exe::NativeString_Assign(advance(&string, 32), kText_globals_navigate);
                         auto* mainMenuCommandBar5 = g_E1930C.get();
                         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar5, -77, advance(&string, 32), 1, 0, advance(&string, 24), 1, -91, advance(&string, 16), 1, -89, advance(&string, 8), 1, -93, &string, 2);
@@ -586,10 +586,10 @@ void MultiSessionBrowserScreen_UpdateCommandBar(MultiSessionBrowserScreen* self)
                 }
             }
         }
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 8), kText_globals_back);
         exe::NativeString_Assign(advance(&string, 16), kText_globals_refresh);
-        exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 32), kText_globals_navigate);
         auto* mainMenuCommandBar7 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar7, -77, advance(&string, 32), 1, 0, advance(&string, 24), 1, -89, advance(&string, 16), 1, -93, advance(&string, 8), 2, 0, &string, 1);
@@ -866,18 +866,18 @@ void MultiSessionBrowserScreen_PrepareEnter(MultiSessionBrowserScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x56B850, "auto_network", "SessionBrowser_FindSessionById", GAME_MEMBER(SessionBrowser_FindSessionById)},
-    {0x56B8C0, "auto_network", "function_56B8C0", GAME_MEMBER(function_56B8C0)},
-    {0x56D660, "auto_network", "MultiSessionBrowserScreen_FillSessionSettings", GAME_MEMBER(MultiSessionBrowserScreen_FillSessionSettings)},
-    {0x56D9A0, "auto_network", "MultiSessionBrowserScreen_BuildFilterRows", GAME_MEMBER(MultiSessionBrowserScreen_BuildFilterRows)},
-    {0x56DCB0, "auto_network", "MultiSessionBrowserScreen_Exit", GAME_MEMBER(MultiSessionBrowserScreen_Exit)},
-    {0x56DD80, "auto_network", "MultiSessionBrowserScreen_RefreshFilterRows", GAME_MEMBER(MultiSessionBrowserScreen_RefreshFilterRows)},
-    {0x56E360, "auto_network", "MultiSessionBrowserScreen_BeginFilterEdit", GAME_MEMBER(MultiSessionBrowserScreen_BeginFilterEdit)},
-    {0x56E3E0, "auto_network", "MultiSessionBrowserScreen_UpdateCommandBar", GAME_MEMBER(MultiSessionBrowserScreen_UpdateCommandBar)},
-    {0x56ED20, "auto_network", "MultiSessionBrowserScreen_SetFilterValueText", GAME_MEMBER(MultiSessionBrowserScreen_SetFilterValueText)},
-    {0x56EE00, "auto_network", "MultiSessionBrowserScreen_FilterValueDown", GAME_MEMBER(MultiSessionBrowserScreen_FilterValueDown)},
-    {0x56EFB0, "auto_network", "MultiSessionBrowserScreen_FilterValueUp", GAME_MEMBER(MultiSessionBrowserScreen_FilterValueUp)},
-    {0x570300, "auto_network", "MultiSessionBrowserScreen_PrepareEnter", GAME_MEMBER(MultiSessionBrowserScreen_PrepareEnter)},
+    {EXE_ROW(fn::network::BSP_SessionBrowser_FindSessionById), "auto_network", "SessionBrowser_FindSessionById", GAME_MEMBER(SessionBrowser_FindSessionById)},
+    {EXE_ROW(fn::network::fn_56B8C0), "auto_network", "function_56B8C0", GAME_MEMBER(function_56B8C0)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_FillSessionSetting), "auto_network", "MultiSessionBrowserScreen_FillSessionSettings", GAME_MEMBER(MultiSessionBrowserScreen_FillSessionSettings)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_BuildFilterRows), "auto_network", "MultiSessionBrowserScreen_BuildFilterRows", GAME_MEMBER(MultiSessionBrowserScreen_BuildFilterRows)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_Exit), "auto_network", "MultiSessionBrowserScreen_Exit", GAME_MEMBER(MultiSessionBrowserScreen_Exit)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_RefreshFilterRows), "auto_network", "MultiSessionBrowserScreen_RefreshFilterRows", GAME_MEMBER(MultiSessionBrowserScreen_RefreshFilterRows)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_BeginFilterEdit), "auto_network", "MultiSessionBrowserScreen_BeginFilterEdit", GAME_MEMBER(MultiSessionBrowserScreen_BeginFilterEdit)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_UpdateCommandBar), "auto_network", "MultiSessionBrowserScreen_UpdateCommandBar", GAME_MEMBER(MultiSessionBrowserScreen_UpdateCommandBar)},
+    {EXE_ROW(fn::hud::BSP_MultiSessionBrowserScreen_SetFilterValueText), "auto_network", "MultiSessionBrowserScreen_SetFilterValueText", GAME_MEMBER(MultiSessionBrowserScreen_SetFilterValueText)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_FilterValueDown), "auto_network", "MultiSessionBrowserScreen_FilterValueDown", GAME_MEMBER(MultiSessionBrowserScreen_FilterValueDown)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_FilterValueUp), "auto_network", "MultiSessionBrowserScreen_FilterValueUp", GAME_MEMBER(MultiSessionBrowserScreen_FilterValueUp)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_PrepareEnter), "auto_network", "MultiSessionBrowserScreen_PrepareEnter", GAME_MEMBER(MultiSessionBrowserScreen_PrepareEnter)},
 };
 extern "C" const x32::Fn k3a_0056D9A0 = GAME_MEMBER(MultiSessionBrowserScreen_BuildFilterRows); extern "C" void k3_0056D9A0(x32::Cpu& c) { k3a_0056D9A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056E360 = GAME_MEMBER(MultiSessionBrowserScreen_BeginFilterEdit); extern "C" void k3_0056E360(x32::Cpu& c) { k3a_0056E360(c); }   // K3 direct target

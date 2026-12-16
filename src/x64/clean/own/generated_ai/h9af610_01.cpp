@@ -11,7 +11,7 @@ void BotTaskKamikaze_DestructBody(BotTaskKamikaze* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9AF610, "auto_ai", "BotTaskKamikaze_DestructBody", GAME_MEMBER(BotTaskKamikaze_DestructBody)},
+    {EXE_ROW(fn::ai::BSP_BotTaskKamikaze_DestructBody), "auto_ai", "BotTaskKamikaze_DestructBody", GAME_MEMBER(BotTaskKamikaze_DestructBody)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -55,14 +55,14 @@ struct EffectWorld : ModelWorld {
     World* game;
     EffectWorld(Run& newRun, Random& random) : ModelWorld(newRun, random) {
         static const bool isSet = [] {
-            const std::initializer_list<std::pair<u32, x32::Fn>> all = {{calls::kEffectLock, lockObject}, {calls::kJobLock, lockObject}, {calls::kEffectConstruct, constructEffect}, {calls::kIsNearEnough, nearEnough},
-                {calls::kNewLock, asked<calls::kNewLock, 0x99>}, {calls::kEndLock, endLock}, {calls::kAllEffects, [](Cpu& c) { leaveStub(c, 0, addressOf(allEffects)); }}, {calls::kRefreshPose, told<calls::kRefreshPose, 0, 0>},
-                {calls::kShakeCamera, noteShake}, {calls::kSystemFade, noteFade}, {calls::kSystemIsSeen, told<calls::kSystemIsSeen, 4, kChance>}, {calls::kEffectKinds, asked<calls::kEffectKinds, 0x7700>},
-                {calls::kIdOfEffect, noteIdOf}, {calls::kEffectById, noteFind}, {calls::kModelPartConstruct, told<calls::kModelPartConstruct, 2, 0x11>}, {calls::kStormPartConstruct, told<calls::kStormPartConstruct, 2, 0x12>},
-                {calls::kDropsPartConstruct, told<calls::kDropsPartConstruct, 2, 0x13>}, {calls::kStopModel, told<calls::kStopModel, 0, 5>}, {calls::kModelIsDone, told<calls::kModelIsDone, 0, kChance>},
-                {calls::kStopWaterTracer, told<calls::kStopWaterTracer, 0, 0>}, {calls::kUpdateFlare, noteFlare}, {calls::kFlareIsDone, told<calls::kFlareIsDone, 0, kChance>}, {calls::kDropsAreDone, told<calls::kDropsAreDone, 0, kChance>},
-                {calls::kAddLight, told<calls::kAddLight, 1, 0>}, {calls::kLightColour, noteColour}, {calls::kRemoveRing, told<calls::kRemoveRing, 1, 0>}, {calls::kStartForce, noteForce}, {calls::kEndTrace, told<calls::kEndTrace, 0, 0>},
-                {calls::kGiveNode, told<calls::kGiveNode, 0, 0>}, {calls::kParticleFiles, asked<calls::kParticleFiles, 0x6600>}, {calls::kForgetFile, noteForget}};
+            const std::initializer_list<std::pair<u32, x32::Fn>> all = {{::game::exe::fn::effects::effectLock, lockObject}, {::game::exe::fn::effects::jobLock, lockObject}, {::game::exe::fn::effects::effectConstruct, constructEffect}, {::game::exe::fn::effects::isNearEnough, nearEnough},
+                {::game::exe::fn::effects::newLock, asked<::game::exe::fn::effects::newLock, 0x99>}, {::game::exe::fn::effects::endLock, endLock}, {::game::exe::fn::effects::allEffects, [](Cpu& c) { leaveStub(c, 0, addressOf(allEffects)); }}, {::game::exe::fn::entity::refreshWorld, told<::game::exe::fn::entity::refreshWorld, 0, 0>},
+                {::game::exe::fn::effect::shakeCamera, noteShake}, {::game::exe::fn::effects::systemFade, noteFade}, {::game::exe::fn::effects::systemIsSeen, told<::game::exe::fn::effects::systemIsSeen, 4, kChance>}, {::game::exe::fn::effects::effectKinds, asked<::game::exe::fn::effects::effectKinds, 0x7700>},
+                {::game::exe::fn::effects::idOfEffect, noteIdOf}, {::game::exe::fn::effects::effectById, noteFind}, {::game::exe::fn::effects::modelPartConstruct, told<::game::exe::fn::effects::modelPartConstruct, 2, 0x11>}, {::game::exe::fn::effects::stormPartConstruct, told<::game::exe::fn::effects::stormPartConstruct, 2, 0x12>},
+                {::game::exe::fn::effects::dropsPartConstruct, told<::game::exe::fn::effects::dropsPartConstruct, 2, 0x13>}, {::game::exe::fn::effects::stopModel, told<::game::exe::fn::effects::stopModel, 0, 5>}, {::game::exe::fn::effects::modelIsDone, told<::game::exe::fn::effects::modelIsDone, 0, kChance>},
+                {::game::exe::fn::effects::stopWaterTracer, told<::game::exe::fn::effects::stopWaterTracer, 0, 0>}, {::game::exe::fn::effects::updateFlare, noteFlare}, {::game::exe::fn::effects::flareIsDone, told<::game::exe::fn::effects::flareIsDone, 0, kChance>}, {::game::exe::fn::effects::dropsAreDone, told<::game::exe::fn::effects::dropsAreDone, 0, kChance>},
+                {::game::exe::fn::effects::addLight, told<::game::exe::fn::effects::addLight, 1, 0>}, {::game::exe::fn::effects::lightColour, noteColour}, {::game::exe::fn::effects::removeRing, told<::game::exe::fn::effects::removeRing, 1, 0>}, {::game::exe::fn::effects::startForce, noteForce}, {::game::exe::fn::effects::endTrace, told<::game::exe::fn::effects::endTrace, 0, 0>},
+                {::game::exe::fn::effects::giveNode, told<::game::exe::fn::effects::giveNode, 0, 0>}, {::game::exe::fn::effects::particleFiles, asked<::game::exe::fn::effects::particleFiles, 0x6600>}, {::game::exe::fn::effects::forgetFile, noteForget}};
             for (const auto& [address, f] : all) x32::set_fn(address, f, "stand-in");
             return true;
         }();
@@ -73,7 +73,7 @@ struct EffectWorld : ModelWorld {
         allEffects[7] = addressOf(fresh<u32>(8));
         allEffects[9] = 8;
         game = reinterpret_cast<World*>(fresh<u8>(sizeof(World)));
-        setRef(global<Ref<World>>(calls::kWorld), game);
+        setRef(global<Ref<World>>(::game::exe::var::theGame), game);
         game->root.address = 0x777;
         setRef(game->camera, static_cast<SceneNode*>(model));
         if (r.chance(80)) {
@@ -216,7 +216,7 @@ void kinds() {
         check("createPart", f, 4, [f](Run& run, Random& r) {
             static Random* chance;
             chance = &r;
-            x32::set_fn(calls::kModelOptions, [](Cpu& c) { auto* options = fresh<u32>(2); options[1] = chance->below(2); leaveStub(c, 0, addressOf(options)); }, "options");
+            x32::set_fn(::game::exe::fn::effects::modelOptions, [](Cpu& c) { auto* options = fresh<u32>(2); options[1] = chance->below(2); leaveStub(c, 0, addressOf(options)); }, "options");
             EffectWorld w(run, r);
             auto* kind = fresh<float>(24);                                // the constructors of water tracers and lights are ours too: they run
             for (int i = 8; i < 24; ++i) kind[i] = r.number(0.5f, 60);
@@ -324,7 +324,7 @@ void parts() {
             if (use.va == 0x872060) part[13] = r.chance(30) ? 0 : addressOf(node);
             if (use.va == 0x874540) { part[13] = r.chance(30) ? 0 : addressOf(node); part[14] = r.chance(30) ? 0 : addressOf(counted(r)); }
             if (use.va == 0x8738B0 || use.va == 0x8721A0) reinterpret_cast<float*>(part)[8] = r.number(-1, 4);
-            if (use.va == 0x872120) { part[8] = r.below(2); global<u8>(calls::kDropsAreOn) = static_cast<u8>(r.below(2)); }
+            if (use.va == 0x872120) { part[8] = r.below(2); global<u8>(::game::exe::var::effects::dropsAreOn) = static_cast<u8>(r.below(2)); }
             if (r.chance(70)) { auto* ocean = fresh<Ocean>(); ocean->waves.address = 0x5500; setRef(w.game->ocean, ocean); }
             u32 answer = use.words == 0 ? run(use.va, part) : use.words == 1 ? (use.va == 0x858500 ? run(use.va, part, {0.25f}) : run(use.va, part, {r.below(2)})) : run(use.va, part, {r.number(0, 2), 0});
             std::string text = use.isAnswer ? say("%d ", answer & 0xFF) : "";

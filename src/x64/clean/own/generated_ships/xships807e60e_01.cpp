@@ -64,9 +64,9 @@ void TMPL_RefPtrArray_Resize(Object_4* self, s32 count) {
 }
 
 x32::Rep rows[] = {
-    {0x807E60, "auto_ships", "SensorGuiRangeList_Resize", GAME_MEMBER(SensorGuiRangeList_Resize)},
-    {0x808230, "auto_ships", "SensorTableRow_Destruct", GAME_MEMBER(SensorTableRow_Destruct)},
-    {0x808C20, "auto_ships", "TMPL_RefPtrArray_Resize", GAME_MEMBER(TMPL_RefPtrArray_Resize)},
+    {EXE_ROW(fn::hud::BSP_SensorGuiRangeList_Resize), "auto_ships", "SensorGuiRangeList_Resize", GAME_MEMBER(SensorGuiRangeList_Resize)},
+    {EXE_ROW(fn::other::BSP_SensorTableRow_Destruct_00808230), "auto_ships", "SensorTableRow_Destruct", GAME_MEMBER(SensorTableRow_Destruct)},
+    {EXE_ROW(fn::other::TMPL_RefPtrArray_Resize_00808C20), "auto_ships", "TMPL_RefPtrArray_Resize", GAME_MEMBER(TMPL_RefPtrArray_Resize)},
 };
 extern "C" const x32::Fn k3a_00807E60 = GAME_MEMBER(SensorGuiRangeList_Resize); extern "C" void k3_00807E60(x32::Cpu& c) { k3a_00807E60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00808C20 = GAME_MEMBER(TMPL_RefPtrArray_Resize); extern "C" void k3_00808C20(x32::Cpu& c) { k3a_00808C20(c); }   // K3 direct target

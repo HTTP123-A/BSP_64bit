@@ -5,21 +5,21 @@
 #include "xai417ca0e_types.h"
 
 namespace game::xai417ca0e {
-constexpr u32 kTable_AvoidZoneGroup = 0xCE3858;   // table of functions
+constexpr u32 kTable_AvoidZoneGroup = game::exe::var::rdata::rdata_CE3858;   // table of functions
 namespace exe {
-inline Object_22* operator_new(Word a1) { return call<Object_22*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline AvoidZoneGroup* AvoidZoneManager_GroupForLayerOrBelow_4120D0(Word self, Word a1) { return callVia<AvoidZoneGroup*>(k3_004120D0, 0x4120D0, self, {a1}); }
-inline AvoidZoneGroup* AvoidZoneManager_GroupForLayerOrBelow(Word self, Word a1) { return callVia<AvoidZoneGroup*>(k3_00412120, 0x412120, self, {a1}); }
-inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414C60, 0x414C60, self); }
-inline s32 AvoidZoneSegmentList_Clear(Word self) { return callVia<s32>(k3_004158A0, 0x4158A0, self); }
-inline s32 AvoidZone_ClearOwnedCornerRecords(Word self) { return callVia<s32>(k3_004167C0, 0x4167C0, self); }
-inline bool AvoidZone_ContainsPoint(Word self, Word a1) { return call<bool>(0x416B50, self, {a1}); }
-inline s32 AvoidZoneGroup_ZoneContainingPoint(Word self, Word a1) { return callVia<s32>(k3_004178F0, 0x4178F0, self, {a1}); }
-inline bool AvoidZoneGroup_SegmentHit(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<bool>(k3_004179D0, 0x4179D0, self, {a1, a2, a3, a4, a5}); }
-inline s32 AvoidZoneGroup_OffsetPointSequential(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00417B10, 0x417B10, self, {a1, a2, a3, a4}); }
-inline float Vector2f_ReciprocalLength(Word self) { return callFloat(0x419260, self); }
-inline float Segment2f_PointDistance(Word self, Word edx_, Word a1) { return callFloatRegistersVia(k3_00419AB0, 0x419AB0, self, edx_, {a1}); }
-inline bool Math_SegmentParameters2D(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<bool>(k3_004F3630, 0x4F3630, self, edx_, {a1, a2, a3, a4}); }
+inline Object_22* operator_new(Word a1) { return call<Object_22*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline AvoidZoneGroup* AvoidZoneManager_GroupForLayerOrBelow_4120D0(Word self, Word a1) { return callVia<AvoidZoneGroup*>(k3_004120D0, game::exe::fn::zones::ofKind, self, {a1}); }
+inline AvoidZoneGroup* AvoidZoneManager_GroupForLayerOrBelow(Word self, Word a1) { return callVia<AvoidZoneGroup*>(k3_00412120, game::exe::fn::ai::BSP_AvoidZoneManager_GroupForLayerOrBelow, self, {a1}); }
+inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414C60, game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, self); }
+inline s32 AvoidZoneSegmentList_Clear(Word self) { return callVia<s32>(k3_004158A0, game::exe::fn::ai::BSP_AvoidZoneSegmentList_Clear, self); }
+inline s32 AvoidZone_ClearOwnedCornerRecords(Word self) { return callVia<s32>(k3_004167C0, game::exe::fn::ai::BSP_AvoidZone_ClearOwnedCornerRecords, self); }
+inline bool AvoidZone_ContainsPoint(Word self, Word a1) { return call<bool>(game::exe::fn::ai::BSP_AvoidZone_ContainsPoint, self, {a1}); }
+inline s32 AvoidZoneGroup_ZoneContainingPoint(Word self, Word a1) { return callVia<s32>(k3_004178F0, game::exe::fn::avoidZoneGroup::zoneContainingPoint, self, {a1}); }
+inline bool AvoidZoneGroup_SegmentHit(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<bool>(k3_004179D0, game::exe::fn::ai::BSP_AvoidZoneGroup_SegmentHit, self, {a1, a2, a3, a4, a5}); }
+inline s32 AvoidZoneGroup_OffsetPointSequential(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00417B10, game::exe::fn::avoidZoneGroup::offsetPointSequential, self, {a1, a2, a3, a4}); }
+inline float Vector2f_ReciprocalLength(Word self) { return callFloat(game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
+inline float Segment2f_PointDistance(Word self, Word edx_, Word a1) { return callFloatRegistersVia(k3_00419AB0, game::exe::fn::other::BSP_Segment2f_PointDistance, self, edx_, {a1}); }
+inline bool Math_SegmentParameters2D(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<bool>(k3_004F3630, game::exe::fn::other::BSP_Math_SegmentParameters2D, self, edx_, {a1, a2, a3, a4}); }
 }
 }

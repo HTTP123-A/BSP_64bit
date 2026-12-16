@@ -7,9 +7,7 @@
 namespace game {
 namespace {
 using namespace scene;
-constexpr u32 kRenderer = 0xF8D394, kModelSlot = 0xB74EB0, kModelWithName = 0xB75030, kSetGeometry = 0xB75170, kAddParameter = 0xB18B20;
 constexpr int kSetWorldPlace = 13;
-constexpr u32 kShowBushCell = 0xAE0A50, kShowAllCells = 0xAD72A0;
 constexpr const char* kBrightnessName = "cDiffuseFactor";
 
 // ---- a box and a set of planes; their normals look inwards
@@ -57,26 +55,26 @@ s32 addCells(BushCell* cell, const BushView* view, s32 before) {          // ans
     section.addStream(view->vertices.get());
     section.setLayout(view->layout.get());
     section.appendTo(view->mesh.get());
-    if (view->showsCells) call(kShowBushCell, cell, {0xFFFFFFFFu, 0.0f});
+    if (view->showsCells) call(::game::exe::fn::scene::showBushCell, cell, {0xFFFFFFFFu, 0.0f});
     return before + indices;
 }
 SceneNode* makeBushes(BushGroup* group, Camera* camera) {                 // a model with the visible cells; it lives until forgetBushes()
     constexpr u32 kModelBytes = 0x184;
     constexpr float kKeep = -1.0f, kMargin = 50.0f;                       // numbers of the model that stay; metres around the picture
     constexpr s32 kFirstRoom = 4;
-    auto* model = call<SceneNode*>(kModelSlot, kModelBytes);
+    auto* model = call<SceneNode*>(::game::exe::fn::menu::allocateNode, kModelBytes);
     if (model) {
         const OwnedString name("BushOjjekt");
-        model = call<SceneNode*>(kModelWithName, model, {&name});
+        model = call<SceneNode*>(::game::exe::fn::effects::generatedModel, model, {&name});
     }
     const Sight sight(camera, camera->nearest, foliage().sight);
     Mesh* mesh = newMesh();
-    call(kSetGeometry, model, {0, mesh, kKeep, kKeep});
-    call(kSetMeshStream, mesh, {0, group->vertices.get()});
-    call(kClearSections, mesh);
+    call(::game::exe::fn::menu::setMesh, model, {0, mesh, kKeep, kKeep});
+    call(::game::exe::fn::menu::setCorners, mesh, {0, group->vertices.get()});
+    call(::game::exe::fn::mesh::forgetSections, mesh);
 
     BushView view;
-    const PlaneSet& planes = *call<const PlaneSet*>(kCameraPlanes, camera);
+    const PlaneSet& planes = *call<const PlaneSet*>(::game::exe::fn::scene::cameraPlanes, camera);
     view.planeCount = std::min<s32>(planes.count, std::size(view.planes));
     for (s32 i = 0; i < view.planeCount; ++i) {
         view.planes[i] = planes.entries[i].plane;
@@ -90,7 +88,7 @@ SceneNode* makeBushes(BushGroup* group, Camera* camera) {                 // a m
     view.showsCells = 0;
     view.eye = worldOf(camera).place.v;
     group->drawn = addCells(group->cells.get(), &view, 0);
-    if (!group->isShown) call(kClearSections, mesh);
+    if (!group->isShown) call(::game::exe::fn::mesh::forgetSections, mesh);
     letGo(mesh);
 
     callVirtual(model, kSetWorldPlace, {&worldOf(group->node.get())});
@@ -102,7 +100,7 @@ SceneNode* makeBushes(BushGroup* group, Camera* camera) {                 // a m
     return model;
 }
 void forgetBushes(BushGroup* group) {                                     // the models of the last picture
-    for (Ref<SceneNode>& model : group->models) if (model) { call(kEndNode, model.get()); model.address = 0; }
+    for (Ref<SceneNode>& model : group->models) if (model) { call(::game::exe::fn::effects::endNode, model.get()); model.address = 0; }
     group->models.resize(0);
 }
 struct DrawOrder { u8 a[8]; Ref<Camera> camera; };
@@ -136,16 +134,16 @@ struct TreeView {
     s32 vertices, triangles;
 };
 void addTrees(TreeCell* cell, const TreeView& view, s32 count) {
-    constexpr u32 kStreamMemory = 0xB4B370, kStreamBytes = 0x74, kConstructPart = 0xB4A9B0, kPerCopy = 0x80000000, kHowOften = 0x54;
+    constexpr u32 kStreamBytes = 0x74, kPerCopy = 0x80000000, kHowOften = 0x54;
     constexpr int kUse = 8, kCount = 9;
     constexpr s32 kBytesOfPlace = 32;
     NewSection section;
     section.setLayout(view.layout);
     section.setMaterial(view.material);
     const u32 use = callVirtual(view.places, kUse), all = callVirtual(view.places, kCount);
-    auto* part = call<CountedObject*>(kStreamMemory, kStreamBytes);       // the places of this cell only: a stream that begins later in the same memory
+    auto* part = call<CountedObject*>(::game::exe::fn::render::take, kStreamBytes);       // the places of this cell only: a stream that begins later in the same memory
     const u32 memory = x32::m32(addressOf(view.places) + 0x58);
-    call(kConstructPart, part, {use, all, memory, cell->firstTree * kBytesOfPlace});
+    call(::game::exe::fn::scene::constructPart, part, {use, all, memory, cell->firstTree * kBytesOfPlace});
     x32::m32(addressOf(part) + kHowOften) = kPerCopy;
     section.addStream(view.shape);
     section.addStream(part);
@@ -173,17 +171,17 @@ s32 addTreeCells(TreeCell* cell, const TreeView& view, s32 before) {      // ans
     return before + count;
 }
 s32 addTreesInPicture(TreeCell* cell, Camera* camera, HeightField* ground, CountedObject* places, CountedObject* shape, CountedObject* layout, Mesh* mesh, CountedObject* material, s32 before, s32 vertices, s32 triangles) {
-    return addTreeCells(cell, {call<const PlaneSet*>(kCameraPlanes, camera), placeOfGround(ground), places, shape, layout, material, mesh, vertices, triangles}, before);
+    return addTreeCells(cell, {call<const PlaneSet*>(::game::exe::fn::scene::cameraPlanes, camera), placeOfGround(ground), places, shape, layout, material, mesh, vertices, triangles}, before);
 }
 void showTrees(TreeGroup* group, Camera* camera) {
     constexpr float kNearest = 0.01f, kFarthest = 700;
-    call(kClearSections, group->mesh.get());
+    call(::game::exe::fn::mesh::forgetSections, group->mesh.get());
     {
         const Sight sight(camera, kNearest, kFarthest);
         const TreeKind& kind = *group->kind.get();
         group->drawn = addTreesInPicture(group->cells.get(), camera, group->ground.get(), group->places.get(), group->shape.get(), group->layout.get(), group->mesh.get(), group->material.get(), 0, kind.vertices, kind.triangles);
     }
-    if (!group->isShown) call(kClearSections, group->mesh.get());
+    if (!group->isShown) call(::game::exe::fn::mesh::forgetSections, group->mesh.get());
 }
 
 // ---- both, once for every camera
@@ -193,21 +191,20 @@ void showGroups(Foliage* self, Camera* camera) {
 }
 void showFoliage(Foliage* self, Camera* camera, u32) {
     constexpr int kFindEffect = 18;
-    constexpr u32 kSetNumber = 0xB40820, kSetFlag = 0xB400C0;
     enum EffectNumber { kFadeEnd = 0, kFadeStart = 2, kSightNumber = 6 };
     if (!camera) return;
     if (CountedObject* effect = self->effect.get()) {
         const float sight = foliage().sight;
-        call(kSetNumber, effect, {kFadeEnd, sight});
-        call(kSetNumber, effect, {kSightNumber, sight});
-        call(kSetNumber, effect, {kFadeStart, sight * 0.5f});
-        call(kSetFlag, effect, {1});
+        call(::game::exe::fn::scene::setNumber, effect, {kFadeEnd, sight});
+        call(::game::exe::fn::scene::setNumber, effect, {kSightNumber, sight});
+        call(::game::exe::fn::scene::setNumber, effect, {kFadeStart, sight * 0.5f});
+        call(::game::exe::fn::scene::setFlag, effect, {1});
     } else {
         const OwnedString name("bush.mshd");
-        self->effect.address = callVirtual(x32::gp<void>(x32::m32(kRenderer)), kFindEffect, {&name});
+        self->effect.address = callVirtual(x32::gp<void>(x32::m32(::game::exe::var::mission::renderer)), kFindEffect, {&name});
     }
     if (self->isShown) showGroups(self, camera);
-    if (self->showsCells) call(kShowAllCells, self);
+    if (self->showsCells) call(::game::exe::fn::scene::showAllCells, self);
 }
 
 // ---- settings
@@ -215,7 +212,7 @@ void setBrightness(BushGroup* group, float value) {
     group->brightness = value;
     for (CountedObject* material : {group->farMaterial.get(), group->nearMaterial.get()}) {
         const OwnedString name(kBrightnessName);
-        call(kAddParameter, material, {&name, &group->brightness});
+        call(::game::exe::fn::effects::numberOfMaterial, material, {&name, &group->brightness});
     }
 }
 void setBrightnessOfAll(Foliage* self, float value) {
@@ -223,15 +220,14 @@ void setBrightnessOfAll(Foliage* self, float value) {
     for (const Ref<BushGroup>& group : self->bushes) setBrightness(group.get(), value);
 }
 void refreshPictures(Foliage* self) {
-    constexpr u32 kAtlases = 0xF8C26C, kLoadAtlas = 0xAF0060, kUnloadAtlas = 0xAEFA30, kFindPicture = 0xAEE150;
     if (!self->picturesChanged) return;
-    const auto atlases = [](u32 function, String& name) { return call(function, x32::gp<void>(x32::m32(kAtlases)), {&name}); };
-    if (self->picture) atlases(kUnloadAtlas, self->pictureAtlas);
-    if (self->normals) atlases(kUnloadAtlas, self->normalsAtlas);
-    atlases(kLoadAtlas, self->pictureAtlas);
-    self->picture.address = atlases(kFindPicture, self->pictureName);
-    atlases(kLoadAtlas, self->normalsAtlas);
-    self->normals.address = atlases(kFindPicture, self->normalsName);
+    const auto atlases = [](u32 function, String& name) { return call(function, x32::gp<void>(x32::m32(::game::exe::var::effects::atlas)), {&name}); };
+    if (self->picture) atlases(::game::exe::fn::scene::unloadAtlas, self->pictureAtlas);
+    if (self->normals) atlases(::game::exe::fn::scene::unloadAtlas, self->normalsAtlas);
+    atlases(::game::exe::fn::scene::loadAtlas, self->pictureAtlas);
+    self->picture.address = atlases(::game::exe::fn::scene::findPicture, self->pictureName);
+    atlases(::game::exe::fn::scene::loadAtlas, self->normalsAtlas);
+    self->normals.address = atlases(::game::exe::fn::scene::findPicture, self->normalsName);
     self->picturesChanged = 0;
 }
 float sightOf(Foliage* self) { return self->sight; }
@@ -311,10 +307,10 @@ void endCells(Ref<BushCell>* cells) {
 }
 void endBushes(BushGroup* group) {
     for (Counted<CountedObject>* part : {&group->layout, &group->vertices, &group->unused2C, &group->farMaterial, &group->nearMaterial}) part->set(nullptr);
-    if (group->node) { call(kEndNode, group->node.get()); group->node.address = 0; }
+    if (group->node) { call(::game::exe::fn::effects::endNode, group->node.get()); group->node.address = 0; }
     endCells(&group->cells);
     while (group->lock.depth > 0) leave(group->lock);
-    call(x32::m32(kEndLock), 0, {&group->lock});
+    call(x32::m32(::game::exe::var::scene::endLock), 0, {&group->lock});
     group->models.destroy();
     group->normals.destroy();
     group->picture.destroy();
@@ -346,6 +342,10 @@ x32::Rep rows[] = {
     ROW(0xAE08E0, "endCells", endCells)
     ROW(0xAE1C80, "endBushes", endBushes)
 };
+extern "C" const x32::Fn k3a_00AD5720 = (GAME_MEMBER((nearSightOf))); extern "C" void k3_00AD5720(x32::Cpu& c) { k3a_00AD5720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD60D0 = (GAME_MEMBER((refreshPictures))); extern "C" void k3_00AD60D0(x32::Cpu& c) { k3a_00AD60D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD7140 = (GAME_MEMBER((setBrightnessOfAll))); extern "C" void k3_00AD7140(x32::Cpu& c) { k3a_00AD7140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE1C80 = (GAME_MEMBER((endBushes))); extern "C" void k3_00AE1C80(x32::Cpu& c) { k3a_00AE1C80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE05E0 = GAME_REGISTERS(sideOf); extern "C" void k3_00AE05E0(x32::Cpu& c) { k3a_00AE05E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

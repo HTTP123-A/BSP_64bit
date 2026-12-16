@@ -21,7 +21,7 @@ constexpr Field kSubmarine[] = {
     CAM64_F(SubmarineCam, scope, 0x3F4), CAM64_F(SubmarineCam, scopePoint, 0x3F8), CAM64_B(SubmarineCam, fresh, 0x404),
     CAM64_B(SubmarineCam, keepHeight, 0x405), CAM64_F(SubmarineCam, lastHeight, 0x408), CAM64_F(SubmarineCam, depth, 0x40C),
 };
-constexpr u32 kBomberView = 0xE17670;             // three floats: newView, newPitch, newYaw
+constexpr u32 kBomberView = ::game::exe::var::script::bomberView;             // three floats: newView, newPitch, newYaw
 
 inline void LoadCam(Orbit& c, u32 cam) { Load(static_cast<Mover*>(&c), cam, kMover); Load(&c, cam, kOrbit); }
 inline void LoadCam(ShipCam& c, u32 cam) { LoadCam(static_cast<Orbit&>(c), cam); Load(&c, cam, kShip); }

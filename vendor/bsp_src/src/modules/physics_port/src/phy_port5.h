@@ -39,8 +39,8 @@ template <class E> u32 squadron_handle_message(E& e, u32 s, u32 msg) {
     const auto member = [&](u32 i) { return e.r32(s + 0x3D0 + 4 * i); };
     switch (idx) {
     case 0: {
-        for (u32 i = 0; (i32)i < (i32)e.r32(s + 0x3CC); ++i) eax = call_i(e, 0x780090, member(i), {msg});
-        if (e.r8(msg + 0x20) == 0 && e.r32(msg + 0x2C) == 0) eax = call_i(e, 0x7EFFB0, s, {});
+        for (u32 i = 0; (i32)i < (i32)e.r32(s + 0x3CC); ++i) eax = call_i(e, ::game::exe::fn::network::Session_DispatchEntityMessageToMember, member(i), {msg});
+        if (e.r8(msg + 0x20) == 0 && e.r32(msg + 0x2C) == 0) eax = call_i(e, ::game::exe::fn::effects::PlaneSquadron_PromoteArmedLeader, s, {});
         break;
     }
     case 1:
@@ -71,7 +71,7 @@ template <class E> u32 squadron_handle_message(E& e, u32 s, u32 msg) {
         e.w32(s + 0x370, e.r8(msg + 0x20) ? 2u : 0u);
         break;
     case 5:
-        eax = call_i(e, 0x7ED610, s, {e.r32(msg + 0x1C)});
+        eax = call_i(e, ::game::exe::fn::render::BSP_PlaneSquadron_PromoteFlightLeader, s, {e.r32(msg + 0x1C)});
         break;
     }
     return (eax & 0xFFFFFF00u) | 1u;
@@ -89,7 +89,7 @@ template <class E> u32 squadron_handle_message(E& e, u32 s, u32 msg) {
 //  5. +3F8h > 0 -> giam 1.
 template <class E> void plane_chase_cam_step(E& e, u32 s, float dt) {
     using p5::xr;
-    u32 G = e.r32(0xE188A8);
+    u32 G = e.r32(::game::exe::var::theGame);
     if (e.r8(G + 0x635)) call_v(e, vfn(e, s + 0x170, 4), s + 0x170, {x87copy(e.r32(G + 0x21EC))});
     const u32 p = e.r32(s + 0x388);
     if (p) {
@@ -100,20 +100,20 @@ template <class E> void plane_chase_cam_step(E& e, u32 s, float dt) {
         }
         if (e.r32(p + 0x900) == 6) e.w8(s + 0x3F0, 0);
         if (e.r8(p + 0x911) == 0) {
-            if (e.r8(p + 0xC8) == 0) call_v(e, 0x414DB0, p, {});
+            if (e.r8(p + 0xC8) == 0) call_v(e, ::game::exe::fn::entity::refreshWorld, p, {});
             for (u32 i = 0; i < 3; ++i) e.w32(s + 0x38C + 4 * i, x87copy(e.r32(p + 0xFC + 4 * i)));
         }
     }
-    call_v(e, 0x431480, s, {fu(dt)});
+    call_v(e, ::game::exe::fn::planes::PlaneChaseCamera_UpdateChase, s, {fu(dt)});
     const u32 mk = e.local_mark();
     const u32 M = e.local(0x40), V = e.local(16), H = e.local(4);
     for (u32 i = 0; i < 16; ++i) e.w32(M + 4 * i, e.r32(s + 0x2B8 + 4 * i));
-    G = e.r32(0xE188A8);
+    G = e.r32(::game::exe::var::theGame);
     if (G && e.r32(G + 0x19CC)) {
         e.w32(V, e.r32(M + 0x30));
         e.w32(V + 4, x87copy(e.r32(M + 0x34)));
         e.w32(V + 8, e.r32(M + 0x38));
-        call_v(e, 0x903860, e.r32(G + 0x19CC), {V, H});
+        call_v(e, ::game::exe::fn::planes::groundHeight, e.r32(G + 0x19CC), {V, H});
         const float h = (float)xr((double)e.rf(H) + 5.0);
         e.wf(H, h);
         const float vy = e.rf(V + 4);
@@ -122,21 +122,21 @@ template <class E> void plane_chase_cam_step(E& e, u32 s, float dt) {
         e.w32(s + 0x2E8, vx); e.w32(s + 0x2EC, y); e.w32(s + 0x2F0, vz);
         e.w32(M + 0x30, vx); e.w32(M + 0x34, y); e.w32(M + 0x38, vz);
     }
-    call_v(e, 0x4134F0, s + 0x74, {M});
+    call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, s + 0x74, {M});
     if (e.r8(s + 0x380)) {
         for (u32 i = 0; i < 16; ++i) e.w32(M + 4 * i, e.r32(s + 0x2B8 + 4 * i));
         if (10.0f > e.rf(M + 0x34)) {
-            G = e.r32(0xE188A8);
+            G = e.r32(::game::exe::var::theGame);
             float w = 2.0f;
             if (G && e.r32(G + 0x19F0)) {
                 const u32 tx = x87copy(e.r32(M + 0x30)), tz = x87copy(e.r32(M + 0x38));
-                w = (float)xr(call_d(e, 0x78CF20, e.r32(G + 0x19F0), {tx, tz}) + 2.0);
+                w = (float)xr(call_d(e, ::game::exe::fn::sea::waveHeight, e.r32(G + 0x19F0), {tx, tz}) + 2.0);
                 if (2.0f > w) w = 2.0f;
             }
             if (w > e.rf(M + 0x34)) e.wf(M + 0x34, w);
         }
-        call_v(e, 0x4134F0, s + 0x74, {M});
-        call_v(e, 0x4329D0, s, {fu(dt)});
+        call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, s + 0x74, {M});
+        call_v(e, ::game::exe::fn::camera::BSP_CameraMover_ApplyShakeAndPublishPose, s, {fu(dt)});
         const u32 pl = e.r32(s + 0x388);
         if (pl && e.r32(s + 0x1BC)) {
             const u32 r = call_i(e, vfn(e, pl, 0x34), pl, {V});
@@ -157,10 +157,10 @@ template <class E> void plane_chase_cam_step(E& e, u32 s, float dt) {
 // (3 byte cao la rac stack = 3 byte cao cua o gia tri lan goi truoc, tuc float +24h vi callee pop 16 byte) - port
 // truyen giong vay (vo hai: callee chi doc byte thap).
 template <class E> void pilot_bot_settings_save(E& e, u32 s, u32 ar) {
-    call_v(e, vfn(e, ar, 4), ar, {0, 0xD089E4});
-    static constexpr u32 kF[4][2] = {{0x1C, 0xD089D4}, {0x18, 0xD089C4}, {0x20, 0xD089B4}, {0x24, 0xD089A8}};
+    call_v(e, vfn(e, ar, 4), ar, {0, ::game::exe::var::text::PilotBotSettings});
+    static constexpr u32 kF[4][2] = {{0x1C, ::game::exe::var::text::maxattackalt}, {0x18, ::game::exe::var::text::maxtravelalt}, {0x20, ::game::exe::var::text::maxreleasealt}, {0x24, ::game::exe::var::text::travelspeed}};
     for (const auto& f : kF) call_v(e, vfn(e, ar, 0xC), ar, {0, f[1], 2, e.r32(s + f[0])});
-    static constexpr u32 kB[5][2] = {{0x2D, 0xD08998}, {0x2E, 0xD08988}, {0x2F, 0xD08978}, {0x30, 0xD08968}, {0x31, 0xD08958}};
+    static constexpr u32 kB[5][2] = {{0x2D, ::game::exe::var::text::newtravelalt}, {0x2E, ::game::exe::var::text::newattackalt}, {0x2F, ::game::exe::var::text::newreleasealt}, {0x30, ::game::exe::var::text::newtravelspd}, {0x31, ::game::exe::var::text::enablealtrnd}};
     const u32 hi = e.r32(s + 0x24) & 0xFFFFFF00u;
     for (const auto& b : kB) call_v(e, vfn(e, ar, 0xC), ar, {0, b[1], 3, hi | e.r8(s + b[0])});
     call_v(e, vfn(e, ar, 8), ar, {});
@@ -174,13 +174,13 @@ template <class E> void pilot_bot_settings_save(E& e, u32 s, u32 ar) {
 template <class E> void hull_splice_back_to_back(E& e, u32 tri, u32 other) {
     for (u32 k = 2; k < 5; ++k) {
         const u32 a = e.r32(tri + 4 * ((k - 1) % 3)), b = e.r32(tri + 4 * (k % 3));
-        const u32 r1 = call_i(e, 0xC36730, 0, {other, b, a});
-        const u32 x = call_i(e, 0xC36730, 0, {tri, a, b});
-        const u32 y = call_i(e, 0xC36730, 0, {e.r32(e.r32(0x109EA00) + 4 * e.r32(x)), b, a});
+        const u32 r1 = call_i(e, ::game::exe::fn::ships::DYN_ConvexHull_FindNeighborSlot_00C36730, 0, {other, b, a});
+        const u32 x = call_i(e, ::game::exe::fn::ships::DYN_ConvexHull_FindNeighborSlot_00C36730, 0, {tri, a, b});
+        const u32 y = call_i(e, ::game::exe::fn::ships::DYN_ConvexHull_FindNeighborSlot_00C36730, 0, {e.r32(e.r32(::game::exe::var::data::data_109EA00) + 4 * e.r32(x)), b, a});
         e.w32(y, e.r32(r1));
-        const u32 r4 = call_i(e, 0xC36730, 0, {tri, a, b});
-        const u32 z = call_i(e, 0xC36730, 0, {other, b, a});
-        const u32 w = call_i(e, 0xC36730, 0, {e.r32(e.r32(0x109EA00) + 4 * e.r32(z)), a, b});
+        const u32 r4 = call_i(e, ::game::exe::fn::ships::DYN_ConvexHull_FindNeighborSlot_00C36730, 0, {tri, a, b});
+        const u32 z = call_i(e, ::game::exe::fn::ships::DYN_ConvexHull_FindNeighborSlot_00C36730, 0, {other, b, a});
+        const u32 w = call_i(e, ::game::exe::fn::ships::DYN_ConvexHull_FindNeighborSlot_00C36730, 0, {e.r32(e.r32(::game::exe::var::data::data_109EA00) + 4 * e.r32(z)), a, b});
         e.w32(w, e.r32(r4));
     }
 }
@@ -196,42 +196,42 @@ template <class E> void plane_detach_keep_world(E& e, u32 s, u32 keep) {
     if (e.r8(s + 0xC49)) return;
     if (e.r32(s + 0x3C)) {
         const u32 fc = s + 0xAB0;
-        call_v(e, 0x7D9CE0, fc, {0});
-        if (e.r8(s + 0xC8) == 0) call_v(e, 0x414DB0, s, {});
-        call_v(e, 0x4134F0, s + 0x74, {s + 0xCC});
-        call_v(e, 0x42ED50, s, {});
+        call_v(e, ::game::exe::fn::planes::changeParent, fc, {0});
+        if (e.r8(s + 0xC8) == 0) call_v(e, ::game::exe::fn::entity::refreshWorld, s, {});
+        call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, s + 0x74, {s + 0xCC});
+        call_v(e, ::game::exe::fn::entity::forgetWorld, s, {});
         call_v(e, vfn(e, s + 0x310, 0xC), s + 0x310, {});
-        call_v(e, 0x924F90, s, {0});
-        call_v(e, 0x42ED50, s, {});
+        call_v(e, ::game::exe::fn::other::BSP_EntitySetParent, s, {0});
+        call_v(e, ::game::exe::fn::entity::forgetWorld, s, {});
         call_v(e, vfn(e, s + 0x310, 0xC), s + 0x310, {});
-        call_v(e, 0x7D9C10, fc, {});
+        call_v(e, ::game::exe::fn::planes::refreshLocal, fc, {});
         if (keep & 0xFF) {
             const u32 mk = e.local_mark();
             const u32 V = e.local(16), R = e.local(16);
             for (u32 i = 0; i < 3; ++i) e.w32(V + 4 * i, e.r32(s + 0xAC8 + 4 * i));
-            const u32 r = e.call(0x419510, R, nullptr, 0, RET_EAX, V).eax;
+            const u32 r = e.call(::game::exe::fn::other::BSP_Vector3f_Normalize, R, nullptr, 0, RET_EAX, V).eax;
             for (u32 i = 0; i < 3; ++i) e.w32(V + 4 * i, e.r32(r + 4 * i));
-            call_v(e, 0x7D83D0, fc, {V, fu(0.800000012f)});
+            call_v(e, ::game::exe::fn::planes::holdDirection, fc, {V, fu(0.800000012f)});
             e.local_release(mk);
         }
     }
     const u32 st = e.r32(s + 0x900);
     if (st == 7) return;
-    if (e.r32(e.r32(0xE188A8) + 0x1FE4) == 2) {
-        if (st == 6 || st == 4 || st == 5) call_v(e, 0x7C1430, s, {7});
+    if (e.r32(e.r32(::game::exe::var::theGame) + 0x1FE4) == 2) {
+        if (st == 6 || st == 4 || st == 5) call_v(e, ::game::exe::fn::planes::setState, s, {7});
         return;
     }
     const u32 mk = e.local_mark();
     const u32 m = e.local(0x40);
-    call_v(e, 0x75B430, m, {0xC3});
+    call_v(e, ::game::exe::fn::message::construct, m, {0xC3});
     e.w8(m + 0x18, 0); e.w8(m + 0x19, 0);
     e.w8(m + 0x1A, 0);
     e.w32(m + 4, 1);
     e.w8(m + 0x1C, 0);
-    e.w32(m, 0xD03504);
+    e.w32(m, ::game::exe::var::planes::stateMessage);
     e.w8(m + 0x20, (u8)st);
     e.w8(m + 0x21, 7);
-    call_v(e, 0x77C2A0, s, {m, 7, 0});
+    call_v(e, ::game::exe::fn::message::sendToHost, s, {m, 7, 0});
     e.local_release(mk);
 }
 
@@ -246,28 +246,28 @@ template <class E> void plane_detach_keep_world(E& e, u32 s, u32 keep) {
 template <class E> void lua_read_number_or_default(E& e, u32 t, u32 name, u32 dst, float def) {
     const u32 mk = e.local_mark();
     const u32 v = e.local(0x20);
-    call_v(e, 0xB67800, t, {v, name});
-    const bool nil = (call_i(e, 0xB65FB0, v, {}) & 0xFF) != 0;
-    e.wf(dst, nil ? def : (float)call_d(e, 0xB66270, v, {}));
-    call_v(e, 0xB67700, v, {});
+    call_v(e, ::game::exe::fn::lua::byName, t, {v, name});
+    const bool nil = (call_i(e, ::game::exe::fn::planes::luaIsNil, v, {}) & 0xFF) != 0;
+    e.wf(dst, nil ? def : (float)call_d(e, ::game::exe::fn::scriptArgs::toNumber, v, {}));
+    call_v(e, ::game::exe::fn::lua::end, v, {});
     e.local_release(mk);
 }
 template <class E> void dummy_sub_class_read_lua(E& e, u32 s, u32 t) {
-    call_v(e, 0x6E1BE0, s, {t});
-    lua_read_number_or_default(e, t, 0xCFC878, s + 0xD8, 1.0f);
+    call_v(e, ::game::exe::fn::weapons::BSP_BombClass_ReadLuaFields, s, {t});
+    lua_read_number_or_default(e, t, ::game::exe::var::text::OpenAfterTime, s + 0xD8, 1.0f);
     const u32 mk = e.local_mark();
     const u32 o = e.local(0x20);
-    const u32 r = call_i(e, 0xB67800, t, {o, 0xCFCD08});
-    const u32 id = call_i(e, 0xB66290, r, {});
-    const u32 cls = e.call(0x964790, id, nullptr, 0, RET_EAX, 1).eax;
+    const u32 r = call_i(e, ::game::exe::fn::lua::byName, t, {o, ::game::exe::var::text::SubmarineClass});
+    const u32 id = call_i(e, ::game::exe::fn::scriptArgs::toInteger, r, {});
+    const u32 cls = e.call(::game::exe::fn::unitClass::byNumber, id, nullptr, 0, RET_EAX, 1).eax;
     e.w32(s + 0xDC, cls);
-    call_v(e, 0xB67700, o, {});
+    call_v(e, ::game::exe::fn::lua::end, o, {});
     e.local_release(mk);
     const u32 src = e.r32(s + 0xDC) + 0x38, dst = s + 0xA0;
     if (dst == src) return;
-    call_v(e, 0x41DD40, dst, {e.r32(src), 1});
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, dst, {e.r32(src), 1});
     if (e.r32(src) == 0) return;
-    call_v(e, 0xBF7680, 0, {e.r32(dst + 4), e.r32(src + 4), e.r32(dst)});
+    call_v(e, ::game::exe::fn::other::memcpy, 0, {e.r32(dst + 4), e.r32(src + 4), e.r32(dst)});
 }
 
 // =====================================================================================================================
@@ -282,34 +282,34 @@ template <class E> u32 lua_get_ship_speed(E& e, u32 L) {
     const u32 S = e.local(16), R = e.local(0x20), A = e.local(0x20), O = e.local(0x4D0);
     auto free_s = [&](u32 p) {
         const u32 n = e.r32(S) + 1;
-        const u32 pool = call_i(e, 0x419CC0, 0, {});
-        call_v(e, 0xBD1510, pool, {p, n, 1});
+        const u32 pool = call_i(e, ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, 0, {});
+        call_v(e, ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {p, n, 1});
     };
     e.w32(S, 0);
     e.w32(S + 4, 0);
-    call_v(e, 0x41DD40, S, {0x1A, 1});
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, S, {0x1A, 1});
     u32 p = e.r32(S + 4);
     if (p) {
-        call_v(e, 0xBF7680, 0, {p, 0xD118DC, e.r32(S) + 1});
+        call_v(e, ::game::exe::fn::other::memcpy, 0, {p, ::game::exe::var::text::luaMW_GetShipSpeed_failed, e.r32(S) + 1});
         free_s(p);
     }
-    if (!(e.r8(0xF87A8C) & 1)) {
-        e.w32(0xF87A8C, e.r32(0xF87A8C) | 1);
-        call_v(e, 0x41E870, S, {0xD11294});
+    if (!(e.r8(::game::exe::var::data::data_F87A8C) & 1)) {
+        e.w32(::game::exe::var::data::data_F87A8C, e.r32(::game::exe::var::data::data_F87A8C) | 1);
+        call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, S, {::game::exe::var::text::luakod});
         p = e.r32(S + 4);
-        e.w32(0xF87A88, 0);
+        e.w32(::game::exe::var::data::data_F87A88, 0);
         if (p) free_s(p);
     }
-    call_v(e, 0xB66C00, O, {L});
-    call_v(e, 0xB679B0, O, {R});
-    const u32 a = call_i(e, 0xB677E0, R, {A, 0});
-    const u32 h = call_i(e, 0x888AA0, a, {});
-    call_v(e, 0xB67700, A, {});
+    call_v(e, ::game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, O, {L});
+    call_v(e, ::game::exe::fn::script::BSP_LuaObject_OpenCallFrame, O, {R});
+    const u32 a = call_i(e, ::game::exe::fn::scriptArgs::argument, R, {A, 0});
+    const u32 h = call_i(e, ::game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, a, {});
+    call_v(e, ::game::exe::fn::lua::end, A, {});
     const float v = (float)call_d(e, vfn(e, h, 0x38), h, {});
-    call_v(e, 0xB66480, R, {fu(v)});
-    const u32 n = call_i(e, 0xB66400, R, {});
-    call_v(e, 0xB67700, R, {});
-    call_v(e, 0xB669A0, O, {});
+    call_v(e, ::game::exe::fn::script::BSP_LuaObject_PushFloat, R, {fu(v)});
+    const u32 n = call_i(e, ::game::exe::fn::script::BSP_LuaObject_ResultCount, R, {});
+    call_v(e, ::game::exe::fn::lua::end, R, {});
+    call_v(e, ::game::exe::fn::mission::endScripts, O, {});
     e.local_release(mk);
     return n;
 }
@@ -319,7 +319,7 @@ template <class E> u32 lua_get_ship_speed(E& e, u32 L) {
 // cong so luong khi lop.+70h == cls; vector +790h (phan tu 4Ch: +4 trang thai, +8 lop*): +1 khi lop && lop.+70h == cls &&
 // trang thai == 1. Kiem iterator debug cua exe (BF6713 invalid_parameter, tra ve roi chay tiep) giu dung cho/so lan.
 template <class E> u32 shipyard_count_available(E& e, u32 s, u32 cls) {
-    auto inv = [&]() { call_v(e, 0xBF6713, 0, {}); };
+    auto inv = [&]() { call_v(e, ::game::exe::fn::crt::invalidParameter, 0, {}); };
     u32 cnt = 0;
     const u32 v = s + 0x770;
     u32 it = e.r32(v + 4);
@@ -354,7 +354,7 @@ template <class E> u32 shipyard_count_available(E& e, u32 s, u32 cls) {
 // u = +24h: u[122Ch] != 2 && u.b[1234h] -> +74h = 2, cam +2Ch: 42CB70(1) + cam.f[388h] = 0, (+70h).vt34(1), +5Ch = 1;
 // khac -> +74h = 0, cam: 42CB70(0). Roi self.vt20(0.0f); cam: cam.vtDC(0.0f).
 template <class E> void hud_periscope_enter(E& e, u32 s) {
-    call_v(e, 0x650210, s, {});
+    call_v(e, ::game::exe::fn::ships::BSP_HudPeriscopeScreen_AttachUnit, s, {});
     e.wf(s + 0x34, -1.0f);
     u32 o = e.r32(s + 0x70);
     call_v(e, vfn(e, o, 0x34), o, {0});
@@ -364,7 +364,7 @@ template <class E> void hud_periscope_enter(E& e, u32 s) {
     if (e.r32(u + 0x122C) != 2 && e.r8(u + 0x1234)) {
         e.w32(s + 0x74, 2);
         if (const u32 c = e.r32(s + 0x2C)) {
-            call_v(e, 0x42CB70, c, {1});
+            call_v(e, ::game::exe::fn::ships::BSP_SubmarineCamera_SelectMode, c, {1});
             e.wf(e.r32(s + 0x2C) + 0x388, 0.0f);
         }
         o = e.r32(s + 0x70);
@@ -373,7 +373,7 @@ template <class E> void hud_periscope_enter(E& e, u32 s) {
     } else {
         const u32 c = e.r32(s + 0x2C);
         e.w32(s + 0x74, 0);
-        if (c) call_v(e, 0x42CB70, c, {0});
+        if (c) call_v(e, ::game::exe::fn::ships::BSP_SubmarineCamera_SelectMode, c, {0});
     }
     call_v(e, vfn(e, s, 0x20), s, {0});
     if (const u32 c = e.r32(s + 0x2C)) call_v(e, vfn(e, c, 0xDC), c, {0});

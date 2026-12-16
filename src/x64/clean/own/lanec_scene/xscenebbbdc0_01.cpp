@@ -43,12 +43,12 @@ WaterTextureSourceTable* TableShoreWaveFactory_ScalarDelete(WaterTextureSourceTa
 }
 
 x32::Rep rows[] = {
-    {0xBBBDC0, "lanec_scene", "RawInflateStream_IsOpen", GAME_MEMBER(RawInflateStream_IsOpen)},
-    {0xBBC1C0, "lanec_scene", "RawInflateStream_WriteNoop", GAME_STDCALL(RawInflateStream_WriteNoop)},
-    {0xBBC650, "lanec_scene", "CausticsFactory_ScalarDelete", GAME_MEMBER(CausticsFactory_ScalarDelete)},
-    {0xBBC7A0, "lanec_scene", "ShoreWaveFactory_ScalarDelete", GAME_MEMBER(ShoreWaveFactory_ScalarDelete)},
-    {0xBBC890, "lanec_scene", "TableCausticsFactory_ScalarDelete", GAME_MEMBER(TableCausticsFactory_ScalarDelete)},
-    {0xBBC8E0, "lanec_scene", "TableShoreWaveFactory_ScalarDelete", GAME_MEMBER(TableShoreWaveFactory_ScalarDelete)},
+    {EXE_ROW(fn::scene::RawInflateStream_IsOpen), "lanec_scene", "RawInflateStream_IsOpen", GAME_MEMBER(RawInflateStream_IsOpen)},
+    {EXE_ROW(fn::scene::RawInflateStream_WriteNoop), "lanec_scene", "RawInflateStream_WriteNoop", GAME_STDCALL(RawInflateStream_WriteNoop)},
+    {EXE_ROW(fn::scene::CausticsFactory_ScalarDelete), "lanec_scene", "CausticsFactory_ScalarDelete", GAME_MEMBER(CausticsFactory_ScalarDelete)},
+    {EXE_ROW(fn::scene::ShoreWaveFactory_ScalarDelete), "lanec_scene", "ShoreWaveFactory_ScalarDelete", GAME_MEMBER(ShoreWaveFactory_ScalarDelete)},
+    {EXE_ROW(fn::scene::TableCausticsFactory_ScalarDelete), "lanec_scene", "TableCausticsFactory_ScalarDelete", GAME_MEMBER(TableCausticsFactory_ScalarDelete)},
+    {EXE_ROW(fn::scene::TableShoreWaveFactory_ScalarDelete), "lanec_scene", "TableShoreWaveFactory_ScalarDelete", GAME_MEMBER(TableShoreWaveFactory_ScalarDelete)},
 };
 const bool installed = install(rows);
 }  // namespace

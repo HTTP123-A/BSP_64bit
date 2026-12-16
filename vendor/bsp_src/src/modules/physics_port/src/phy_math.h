@@ -101,19 +101,19 @@ inline u32 fu(float f) { return bitsf(f); }
 
 // Pose the gioi cua entity: co +C8h (hop le), ma tran +CCh. 414DB0 EntityPose_RefreshWorld.
 template <class E> inline u32 world_pose(E& e, u32 ent) {
-    if (e.r8(ent + 0xC8) == 0) call_v(e, 0x414DB0, ent, {});
+    if (e.r8(ent + 0xC8) == 0) call_v(e, ::game::exe::fn::entity::refreshWorld, ent, {});
     return ent + 0xCC;
 }
 // Bien toan cuc exe hay dung
-constexpr u32 gGame = 0xE188A8;        // Game* ; +1FE4h: 0 = choi don, 1 = chu phong, 2 = khach
-constexpr u32 gZeroV3 = 0xF87574;      // Vector3 0
-constexpr u32 gModEnabled = 0xE0C978;  // co GameplayModifiers
-constexpr u32 gMods = 0xF88C30;        // GameplayModifiers*
+constexpr u32 gGame = ::game::exe::var::theGame;        // Game* ; +1FE4h: 0 = choi don, 1 = chu phong, 2 = khach
+constexpr u32 gZeroV3 = ::game::exe::var::nowhere;      // Vector3 0
+constexpr u32 gModEnabled = ::game::exe::var::modifiersOn;  // co GameplayModifiers
+constexpr u32 gMods = ::game::exe::var::modifiers;        // GameplayModifiers*
 template <class E> inline u32 net_role(E& e) { return e.r32(e.r32(gGame) + 0x1FE4); }
 // 8E6430 GameplayModifiers_ProductForUnit(kind, unit) -> ST0, chi goi khi co modifier loai do
 template <class E> inline float modifier(E& e, u32 kind, u32 list_off, u32 unit) {
     if (e.r8(gModEnabled) == 0 || e.r32(e.r32(gMods) + list_off) == 0) return 1.0f;
-    return (float)call_d(e, 0x8E6430, e.r32(gMods), {kind, unit});
+    return (float)call_d(e, ::game::exe::fn::sea::modifierProduct, e.r32(gMods), {kind, unit});
 }
 
 }  // namespace phy

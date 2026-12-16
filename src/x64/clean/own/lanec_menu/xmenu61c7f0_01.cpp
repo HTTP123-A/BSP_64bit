@@ -1,6 +1,7 @@
 // xmenu61c7f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu61c7f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu61c7f0 {
 namespace {
@@ -21,7 +22,7 @@ s32 function_61D2D0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 96)));
@@ -39,7 +40,7 @@ s32 function_61D330(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -389,31 +390,49 @@ Object_24* STL_UninitCopy_RewardsRecord10(Object_23* self, Object_23* object, Ob
 }
 
 x32::Rep rows[] = {
-    {0x61C7F0, "lanec_menu", "function_61C7F0", GAME_STDCALL(function_61C7F0)},
-    {0x61D2D0, "lanec_menu", "function_61D2D0", GAME_MEMBER(function_61D2D0)},
-    {0x61D330, "lanec_menu", "function_61D330", GAME_MEMBER(function_61D330)},
-    {0x61D6A0, "lanec_menu", "function_61D6A0", GAME_MEMBER(function_61D6A0)},
-    {0x61E220, "lanec_menu", "function_61E220", GAME_REGISTERS(function_61E220)},
-    {0x61E880, "lanec_menu", "function_61E880", GAME_REGISTERS(function_61E880)},
-    {0x61EBC0, "lanec_menu", "function_61EBC0", GAME_MEMBER(function_61EBC0)},
-    {0x61EC70, "lanec_menu", "function_61EC70", GAME_MEMBER(function_61EC70)},
-    {0x61EF40, "lanec_menu", "function_61EF40", GAME_CDECL(function_61EF40)},
-    {0x61F340, "lanec_menu", "function_61F340", GAME_MEMBER(function_61F340)},
-    {0x61F6D0, "lanec_menu", "STL_Copy_RewardsRecord10", GAME_CDECL(STL_Copy_RewardsRecord10)},
-    {0x61F8A0, "lanec_menu", "STL_CopyBackward_RewardsRecord10", GAME_CDECL(STL_CopyBackward_RewardsRecord10)},
-    {0x61F920, "lanec_menu", "STL_PushHeap_RewardsScoreRow", GAME_REGISTERS(STL_PushHeap_RewardsScoreRow)},
-    {0x622990, "lanec_menu", "STL_Copy_RewardsScoreRow", GAME_CDECL(STL_Copy_RewardsScoreRow)},
-    {0x622A10, "lanec_menu", "STL_Fill_RewardsRecord10", GAME_CDECL(STL_Fill_RewardsRecord10)},
-    {0x622AA0, "lanec_menu", "STL_CopyBackward_RewardsScoreRow", GAME_CDECL(STL_CopyBackward_RewardsScoreRow)},
-    {0x622BF0, "lanec_menu", "STL_PopHeapStep_RewardsScoreRow", GAME_REGISTERS(STL_PopHeapStep_RewardsScoreRow)},
-    {0x622C60, "lanec_menu", "STL_AdjustHeap_RewardsScoreRow", GAME_REGISTERS(STL_AdjustHeap_RewardsScoreRow)},
-    {0x622D70, "lanec_menu", "STL_PopHeap_RewardsScoreRow", GAME_REGISTERS(STL_PopHeap_RewardsScoreRow)},
-    {0x622F50, "lanec_menu", "function_622F50", GAME_MEMBER(function_622F50)},
-    {0x623050, "lanec_menu", "STL_Copy_Record1C", GAME_CDECL(STL_Copy_Record1C)},
-    {0x6233B0, "lanec_menu", "STL_MakeHeap_RewardsScoreRow", GAME_REGISTERS(STL_MakeHeap_RewardsScoreRow)},
-    {0x623410, "lanec_menu", "STL_InsertionSort_RewardsScoreRow", GAME_REGISTERS(STL_InsertionSort_RewardsScoreRow)},
-    {0x6235D0, "lanec_menu", "STL_UninitCopy_RewardsRecord10", GAME_REGISTERS(STL_UninitCopy_RewardsRecord10)},
+    {EXE_ROW(fn::menu::function_61C7F0), "lanec_menu", "function_61C7F0", GAME_STDCALL(function_61C7F0)},
+    {EXE_ROW(fn::menu::fn_61D2D0), "lanec_menu", "function_61D2D0", GAME_MEMBER(function_61D2D0)},
+    {EXE_ROW(fn::menu::fn_61D330), "lanec_menu", "function_61D330", GAME_MEMBER(function_61D330)},
+    {EXE_ROW(fn::save::fn_61D6A0), "lanec_menu", "function_61D6A0", GAME_MEMBER(function_61D6A0)},
+    {EXE_ROW(fn::mission::fn_61E220), "lanec_menu", "function_61E220", GAME_REGISTERS(function_61E220)},
+    {EXE_ROW(fn::menu::function_61E880), "lanec_menu", "function_61E880", GAME_REGISTERS(function_61E880)},
+    {EXE_ROW(fn::menu::fn_61EBC0), "lanec_menu", "function_61EBC0", GAME_MEMBER(function_61EBC0)},
+    {EXE_ROW(fn::menu::fn_61EC70), "lanec_menu", "function_61EC70", GAME_MEMBER(function_61EC70)},
+    {EXE_ROW(fn::mission::fn_61EF40), "lanec_menu", "function_61EF40", GAME_CDECL(function_61EF40)},
+    {EXE_ROW(fn::menu::fn_61F340), "lanec_menu", "function_61F340", GAME_MEMBER(function_61F340)},
+    {EXE_ROW(fn::other::STL_Copy_RewardsRecord10_0061F6D0), "lanec_menu", "STL_Copy_RewardsRecord10", GAME_CDECL(STL_Copy_RewardsRecord10)},
+    {EXE_ROW(fn::other::STL_CopyBackward_RewardsRecord10_0061F8A0), "lanec_menu", "STL_CopyBackward_RewardsRecord10", GAME_CDECL(STL_CopyBackward_RewardsRecord10)},
+    {EXE_ROW(fn::other::STL_PushHeap_RewardsScoreRow_0061F920), "lanec_menu", "STL_PushHeap_RewardsScoreRow", GAME_REGISTERS(STL_PushHeap_RewardsScoreRow)},
+    {EXE_ROW(fn::other::STL_Copy_RewardsScoreRow_00622990), "lanec_menu", "STL_Copy_RewardsScoreRow", GAME_CDECL(STL_Copy_RewardsScoreRow)},
+    {EXE_ROW(fn::other::STL_Fill_RewardsRecord10_00622A10), "lanec_menu", "STL_Fill_RewardsRecord10", GAME_CDECL(STL_Fill_RewardsRecord10)},
+    {EXE_ROW(fn::other::STL_CopyBackward_RewardsScoreRow_00622AA0), "lanec_menu", "STL_CopyBackward_RewardsScoreRow", GAME_CDECL(STL_CopyBackward_RewardsScoreRow)},
+    {EXE_ROW(fn::other::STL_PopHeapStep_RewardsScoreRow_00622BF0), "lanec_menu", "STL_PopHeapStep_RewardsScoreRow", GAME_REGISTERS(STL_PopHeapStep_RewardsScoreRow)},
+    {EXE_ROW(fn::other::STL_AdjustHeap_RewardsScoreRow_00622C60), "lanec_menu", "STL_AdjustHeap_RewardsScoreRow", GAME_REGISTERS(STL_AdjustHeap_RewardsScoreRow)},
+    {EXE_ROW(fn::other::STL_PopHeap_RewardsScoreRow_00622D70), "lanec_menu", "STL_PopHeap_RewardsScoreRow", GAME_REGISTERS(STL_PopHeap_RewardsScoreRow)},
+    {EXE_ROW(fn::mission::fn_622F50), "lanec_menu", "function_622F50", GAME_MEMBER(function_622F50)},
+    {EXE_ROW(fn::other::STL_Copy_Record1C_00623050), "lanec_menu", "STL_Copy_Record1C", GAME_CDECL(STL_Copy_Record1C)},
+    {EXE_ROW(fn::other::STL_MakeHeap_RewardsScoreRow_006233B0), "lanec_menu", "STL_MakeHeap_RewardsScoreRow", GAME_REGISTERS(STL_MakeHeap_RewardsScoreRow)},
+    {EXE_ROW(fn::other::STL_InsertionSort_RewardsScoreRow_00623410), "lanec_menu", "STL_InsertionSort_RewardsScoreRow", GAME_REGISTERS(STL_InsertionSort_RewardsScoreRow)},
+    {EXE_ROW(fn::app::STL_UninitCopy_RewardsRecord10_006235D0), "lanec_menu", "STL_UninitCopy_RewardsRecord10", GAME_REGISTERS(STL_UninitCopy_RewardsRecord10)},
 };
+extern "C" const x32::Fn k3a_0061D2D0 = GAME_MEMBER(function_61D2D0); extern "C" void k3_0061D2D0(x32::Cpu& c) { k3a_0061D2D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061D330 = GAME_MEMBER(function_61D330); extern "C" void k3_0061D330(x32::Cpu& c) { k3a_0061D330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061D6A0 = GAME_MEMBER(function_61D6A0); extern "C" void k3_0061D6A0(x32::Cpu& c) { k3a_0061D6A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061E220 = GAME_REGISTERS(function_61E220); extern "C" void k3_0061E220(x32::Cpu& c) { k3a_0061E220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061EBC0 = GAME_MEMBER(function_61EBC0); extern "C" void k3_0061EBC0(x32::Cpu& c) { k3a_0061EBC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061EC70 = GAME_MEMBER(function_61EC70); extern "C" void k3_0061EC70(x32::Cpu& c) { k3a_0061EC70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061EF40 = GAME_CDECL(function_61EF40); extern "C" void k3_0061EF40(x32::Cpu& c) { k3a_0061EF40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061F340 = GAME_MEMBER(function_61F340); extern "C" void k3_0061F340(x32::Cpu& c) { k3a_0061F340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061F6D0 = GAME_CDECL(STL_Copy_RewardsRecord10); extern "C" void k3_0061F6D0(x32::Cpu& c) { k3a_0061F6D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061F8A0 = GAME_CDECL(STL_CopyBackward_RewardsRecord10); extern "C" void k3_0061F8A0(x32::Cpu& c) { k3a_0061F8A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00622990 = GAME_CDECL(STL_Copy_RewardsScoreRow); extern "C" void k3_00622990(x32::Cpu& c) { k3a_00622990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00622A10 = GAME_CDECL(STL_Fill_RewardsRecord10); extern "C" void k3_00622A10(x32::Cpu& c) { k3a_00622A10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00622AA0 = GAME_CDECL(STL_CopyBackward_RewardsScoreRow); extern "C" void k3_00622AA0(x32::Cpu& c) { k3a_00622AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00622BF0 = GAME_REGISTERS(STL_PopHeapStep_RewardsScoreRow); extern "C" void k3_00622BF0(x32::Cpu& c) { k3a_00622BF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00622F50 = GAME_MEMBER(function_622F50); extern "C" void k3_00622F50(x32::Cpu& c) { k3a_00622F50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00623050 = GAME_CDECL(STL_Copy_Record1C); extern "C" void k3_00623050(x32::Cpu& c) { k3a_00623050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006233B0 = GAME_REGISTERS(STL_MakeHeap_RewardsScoreRow); extern "C" void k3_006233B0(x32::Cpu& c) { k3a_006233B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00623410 = GAME_REGISTERS(STL_InsertionSort_RewardsScoreRow); extern "C" void k3_00623410(x32::Cpu& c) { k3a_00623410(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -20,7 +20,7 @@ void nameInEffects(String& to, const String& texture, u32 ending) {
 // length and characters are a String by value, which is freed here
 void FoliageSystem_SetBushTextureName(FoliageSystem* self, s32 length, char* characters) {
     String& name = argumentObject<String>(1);
-    const bool isEmpty = !name.characters || exe::stricmp(name.characters, 0xCE3A0C /* "" */) == 0;
+    const bool isEmpty = !name.characters || exe::stricmp(name.characters, s32(game::exe::var::strings::empty) /* "" */) == 0;
     if (!isEmpty && !exe::NativeString_EqualsInsensitive(&name, &self->bushTexture)) {
         self->field_4 = 1;
         self->bushTexture.assign(name);
@@ -32,7 +32,7 @@ void FoliageSystem_SetBushTextureName(FoliageSystem* self, s32 length, char* cha
 }
 
 x32::Rep rows[] = {
-    {0xAD7FE0, "auto_render", "FoliageSystem_SetBushTextureName", GAME_MEMBER(FoliageSystem_SetBushTextureName)},
+    {EXE_ROW(fn::render::BSP_FoliageSystem_SetBushTextureName), "auto_render", "FoliageSystem_SetBushTextureName", GAME_MEMBER(FoliageSystem_SetBushTextureName)},
 };
 const bool installed = install(rows);
 }  // namespace

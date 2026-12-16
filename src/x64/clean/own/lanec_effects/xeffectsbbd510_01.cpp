@@ -1,6 +1,7 @@
 // xeffectsbbd510_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsbbd510_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsbbd510 {
 namespace {
@@ -36,9 +37,10 @@ bool PointerVector_RemoveSwapLast(PointerVector* self, s32* to) {
 }
 
 x32::Rep rows[] = {
-    {0xBBD510, "lanec_effects", "CloudManager_EnsureInstanceLighting", GAME_MEMBER(CloudManager_EnsureInstanceLighting)},
-    {0xBBD880, "lanec_effects", "PointerVector_RemoveSwapLast", GAME_MEMBER(PointerVector_RemoveSwapLast)},
+    {EXE_ROW(fn::effects::CloudManager_EnsureInstanceLighting), "lanec_effects", "CloudManager_EnsureInstanceLighting", GAME_MEMBER(CloudManager_EnsureInstanceLighting)},
+    {EXE_ROW(fn::other::BSP_PointerVector_RemoveSwapLast), "lanec_effects", "PointerVector_RemoveSwapLast", GAME_MEMBER(PointerVector_RemoveSwapLast)},
 };
+extern "C" const x32::Fn k3a_00BBD880 = GAME_MEMBER(PointerVector_RemoveSwapLast); extern "C" void k3_00BBD880(x32::Cpu& c) { k3a_00BBD880(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

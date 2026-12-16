@@ -66,8 +66,8 @@ SoundInstance* SoundSystem_CreateNonspatialChannel(SoundSystem* self, SoundSampl
 void enter_A7F560(Cpu& c) { enterPrivate(c, 0, [&] { return SoundConfigurationEffects_Shutdown(incoming<SoundConfigurationEffects*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xA7F560, "auto_sound", "SoundConfigurationEffects_Shutdown", enter_A7F560},
-    {0xA7F640, "auto_sound", "SoundSystem_CreateNonspatialChannel", GAME_MEMBER(SoundSystem_CreateNonspatialChannel)},
+    {s32(game::exe::fn::sound::BSP_SoundConfigurationEffects_Shutdown), "auto_sound", "SoundConfigurationEffects_Shutdown", enter_A7F560},
+    {EXE_ROW(fn::sound::SoundSystem_CreateNonspatialChannel), "auto_sound", "SoundSystem_CreateNonspatialChannel", GAME_MEMBER(SoundSystem_CreateNonspatialChannel)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -58,7 +58,7 @@ void AwardTracker_ReloadHintTables(AwardTracker* self) {
 
     const auto clear = [](String& text) {
         exe::NativeString_Resize(&text, 0, 0);
-        if (text.characters) std::memcpy(text.characters.get(), pointer<void>(0xCE3A0Cu), u32(text.length));
+        if (text.characters) std::memcpy(text.characters.get(), pointer<void>(game::exe::var::strings::empty), u32(text.length));
     };
     clear(self->activeHint);
     self->lastClass = 19;
@@ -72,7 +72,7 @@ void AwardTracker_ReloadHintTables(AwardTracker* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6921B0, "auto_menu", "AwardTracker_ReloadHintTables", GAME_MEMBER(AwardTracker_ReloadHintTables)},
+    {EXE_ROW(fn::other::BSP_AwardTracker_ReloadHintTables), "auto_menu", "AwardTracker_ReloadHintTables", GAME_MEMBER(AwardTracker_ReloadHintTables)},
 };
 extern "C" const x32::Fn k3a_006921B0 = GAME_MEMBER(AwardTracker_ReloadHintTables); extern "C" void k3_006921B0(x32::Cpu& c) { k3a_006921B0(c); }   // K3 direct target
 const bool installed = install(rows);

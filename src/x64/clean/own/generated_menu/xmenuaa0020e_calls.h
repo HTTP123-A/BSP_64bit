@@ -5,72 +5,72 @@
 #include "xmenuaa0020e_types.h"
 
 namespace game::xmenuaa0020e {
-constexpr u32 kTable_GuiButton = 0xD5BED0;   // table of functions
-constexpr u32 kText_AnimIcon = 0xD5BDCC;   // "AnimIcon"
-constexpr u32 kText_Button = 0xD5BDBC;   // "Button"
-constexpr u32 kText_ClipBox = 0xD5BDB4;   // "ClipBox"
-constexpr u32 kText_Curve = 0xD5BDC4;   // "Curve"
-constexpr u32 kText_FrameBox = 0xD5BDA0;   // "FrameBox"
-constexpr u32 kText_Grid = 0xD5BDE8;   // "Grid"
-constexpr u32 kText_Group = 0xD05680;   // "Group"
-constexpr u32 kText_Icon = 0xCE8EC8;   // "Icon"
-constexpr u32 kText_Line = 0xD5BDFC;   // "Line"
-constexpr u32 kText_Listbox = 0xD5BDD8;   // "Listbox"
-constexpr u32 kText_Model = 0xD5BDE0;   // "Model"
-constexpr u32 kText_Movie = 0xCEBB64;   // "Movie"
-constexpr u32 kText_Progbar = 0xD5BE04;   // "Progbar"
-constexpr u32 kText_Scrollbar = 0xD5BDF0;   // "Scrollbar"
-constexpr u32 kText_Section = 0xD5BDAC;   // "Section"
-constexpr u32 kText_Sound = 0xCEA3FC;   // "Sound"
-constexpr u32 kText_Text = 0xCEC778;   // "Text"
-constexpr u32 kText_cGuiManager_Deleting_camerastore_0x_x_s = 0xD5BF54;   // "cGuiManager:Deleting camerastore 0x%x/%s"
-constexpr u32 kText_cGuiManager_New_camerastore_0x_x_s = 0xD5BFA8;   // "cGuiManager:New camerastore 0x%x/%s"
-constexpr u32 kText_cGuiManager_Re_use_camera_store_0x_x_s = 0xD5BE0C;   // "cGuiManager:Re-use camera store 0x%x/%s"
-constexpr u32 kText_cGuiManager_Removing_camerastore_0x_x = 0xD5BF80;   // "cGuiManager:Removing camerastore 0x%x"
-constexpr u32 kText_lan = 0xD5BCC8;   // ".lan"
-constexpr u32 kText_lockit = 0xD5BCD0;   // "lockit/"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<VfsManager>& g_109CEEC = global<Ref<VfsManager>>(0x109CEEC);
+constexpr u32 kTable_GuiButton = game::exe::vtable::MenuButton;   // table of functions
+constexpr u32 kText_AnimIcon = game::exe::var::text::AnimIcon;   // "AnimIcon"
+constexpr u32 kText_Button = game::exe::var::text::Button;   // "Button"
+constexpr u32 kText_ClipBox = game::exe::var::text::ClipBox;   // "ClipBox"
+constexpr u32 kText_Curve = game::exe::var::text::Curve;   // "Curve"
+constexpr u32 kText_FrameBox = game::exe::var::text::FrameBox;   // "FrameBox"
+constexpr u32 kText_Grid = game::exe::var::text::Grid;   // "Grid"
+constexpr u32 kText_Group = game::exe::var::text::Group;   // "Group"
+constexpr u32 kText_Icon = game::exe::var::text::Icon_CE8EC8;   // "Icon"
+constexpr u32 kText_Line = game::exe::var::text::Line;   // "Line"
+constexpr u32 kText_Listbox = game::exe::var::text::Listbox;   // "Listbox"
+constexpr u32 kText_Model = game::exe::var::text::Model;   // "Model"
+constexpr u32 kText_Movie = game::exe::var::text::Movie;   // "Movie"
+constexpr u32 kText_Progbar = game::exe::var::text::Progbar;   // "Progbar"
+constexpr u32 kText_Scrollbar = game::exe::var::text::Scrollbar;   // "Scrollbar"
+constexpr u32 kText_Section = game::exe::var::text::Section_D5BDAC;   // "Section"
+constexpr u32 kText_Sound = game::exe::var::text::Sound;   // "Sound"
+constexpr u32 kText_Text = game::exe::var::text::Text;   // "Text"
+constexpr u32 kText_cGuiManager_Deleting_camerastore_0x_x_s = game::exe::var::text::cGuiManager_Deleting_camerastore_0x_x_s;   // "cGuiManager:Deleting camerastore 0x%x/%s"
+constexpr u32 kText_cGuiManager_New_camerastore_0x_x_s = game::exe::var::text::cGuiManager_New_camerastore_0x_x_s;   // "cGuiManager:New camerastore 0x%x/%s"
+constexpr u32 kText_cGuiManager_Re_use_camera_store_0x_x_s = game::exe::var::text::cGuiManager_Re_use_camera_store_0x_x_s;   // "cGuiManager:Re-use camera store 0x%x/%s"
+constexpr u32 kText_cGuiManager_Removing_camerastore_0x_x = game::exe::var::text::cGuiManager_Removing_camerastore_0x_x;   // "cGuiManager:Removing camerastore 0x%x"
+constexpr u32 kText_lan = game::exe::var::text::lan;   // ".lan"
+constexpr u32 kText_lockit = game::exe::var::text::lockit;   // "lockit/"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<VfsManager>& g_109CEEC = global<Ref<VfsManager>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 function_4254B0_2(Word eax_, Word a1, Word a2) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2}); }
-inline WideString* StringMap_InsertOrGet(Word self, Word a1) { return callVia<WideString*>(k3_00A9FC30, 0xA9FC30, self, {a1}); }
-inline s32 function_A9FF20(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xA9FF20, self, {a1, a2, a3, a4}); }
-inline s32 Localization_ParseTableFile(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xAA0020, self, {a1, a2, a3, a4}); }
-inline s32 GuiManager_RemovePagePointer(Word self, Word a1) { return call<s32>(0xAA30C0, self, {a1}); }
-inline s32 GuiManager_RefreshWidgetLocale(Word self, Word a1) { return callVia<s32>(k3_00AA40A0, 0xAA40A0, self, {a1}); }
-inline s32 GuiManager_RefreshLocale(Word self) { return call<s32>(0xAA4650, self); }
-inline s32 GuiCameraStoreTree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xAA46B0, self, {a1, a2, a3}); }
-inline s32 STL_tree_insert(Word self, Word a1, Word a2) { return call<s32>(0xAA4960, self, {a1, a2}); }
-inline s32 STL_sort_loop(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xAA4E00, self, edx_, {a1, a2}); }
-inline s32 function_AA8E40(Word self, Word a1) { return call<s32>(0xAA8E40, self, {a1}); }
-inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return call<s32>(0xAA9520, self, {a1}); }
-inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABAED0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABBE50, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline Object_24* Node_GetNameHeader(Word self) { return call<Object_24*>(0xB6D800, self); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 VfsManager_AppendLuaScriptOverrides(Word self, Word a1, Word a2) { return call<s32>(0xBDEF90, self, {a1, a2}); }
-inline bool VFS_ResolveExistingName(Word self, Word a1) { return call<bool>(0xBDF4C0, self, {a1}); }
-inline Object_13* Stream_ConvertToMemory(Word self) { return callVia<Object_13*>(k3_00BEF750, 0xBEF750, self); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(0x4260B0, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, 0x427110, self, {a1}); }
-inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, 0x435C40, self, {a1}); }
-inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(0x450540, self, {a1}); }
-inline s32 NativeString_ReverseFindAnyByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BCB80, 0x4BCB80, self, {a1, a2}); }
-inline s32 GuiCameraStoreTree_IncrementIterator(Word self) { return call<s32>(0x4BDA70, self); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 WideString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C53E0, 0x4C53E0, self, {a1, a2}); }
-inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, 0x4CDC20, self, {a1}); }
-inline s32 function_4D3B70(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x4D3B70, self, {a1, a2, a3, a4}); }
-inline s32 function_52EB90(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x52EB90, self, {a1, a2, a3, a4}); }
-inline s32 StringMap_Clear(Word self) { return callVia<s32>(k3_0073C240, 0x73C240, self); }
+inline s32 function_4254B0_2(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2}); }
+inline WideString* StringMap_InsertOrGet(Word self, Word a1) { return callVia<WideString*>(k3_00A9FC30, game::exe::fn::other::BSP_StringMap_InsertOrGet, self, {a1}); }
+inline s32 function_A9FF20(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A9FF20, game::exe::fn::other::fn_A9FF20, self, {a1, a2, a3, a4}); }
+inline s32 Localization_ParseTableFile(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::BSP_Localization_ParseTableFile, self, {a1, a2, a3, a4}); }
+inline s32 GuiManager_RemovePagePointer(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiManager_RemovePagePointer, self, {a1}); }
+inline s32 GuiManager_RefreshWidgetLocale(Word self, Word a1) { return callVia<s32>(k3_00AA40A0, game::exe::fn::guiManager::refreshWidgetLocale, self, {a1}); }
+inline s32 GuiManager_RefreshLocale(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiManager_RefreshLocale, self); }
+inline s32 GuiCameraStoreTree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AA46B0, game::exe::fn::camera::BSP_GuiCameraStoreTree_EraseIterator, self, {a1, a2, a3}); }
+inline s32 STL_tree_insert(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA4960, game::exe::fn::other::STL_tree_insert_00aa4960, self, {a1, a2}); }
+inline s32 STL_sort_loop(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00AA4E00, game::exe::fn::other::STL_sort_loop_00aa4e00, self, edx_, {a1, a2}); }
+inline s32 function_AA8E40(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_AA8E40, self, {a1}); }
+inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::menu::copyWidget, self, {a1}); }
+inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setText, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline Object_24* Node_GetNameHeader(Word self) { return call<Object_24*>(game::exe::fn::node::nameOf, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 VfsManager_AppendLuaScriptOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::script::BSP_VfsManager_AppendLuaScriptOverrides, self, {a1, a2}); }
+inline bool VFS_ResolveExistingName(Word self, Word a1) { return call<bool>(game::exe::fn::effects::resolveName, self, {a1}); }
+inline Object_13* Stream_ConvertToMemory(Word self) { return callVia<Object_13*>(k3_00BEF750, game::exe::fn::scene::toMemory, self); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NativeString_FromInt, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, game::exe::fn::stringArray::resize, self, {a1}); }
+inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, game::exe::fn::menu::equalNames, self, {a1}); }
+inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
+inline s32 NativeString_ReverseFindAnyByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BCB80, game::exe::fn::other::BSP_NativeString_ReverseFindAnyByte, self, {a1, a2}); }
+inline s32 GuiCameraStoreTree_IncrementIterator(Word self) { return call<s32>(game::exe::fn::guiCameraStoreTree::incrementIterator, self); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
+inline s32 WideString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C53E0, game::exe::fn::menu::resizeWide, self, {a1, a2}); }
+inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, game::exe::fn::stringArray::append, self, {a1}); }
+inline s32 function_4D3B70(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_4D3B70, self, {a1, a2, a3, a4}); }
+inline s32 function_52EB90(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_52EB90, self, {a1, a2, a3, a4}); }
+inline s32 StringMap_Clear(Word self) { return callVia<s32>(k3_0073C240, game::exe::fn::other::BSP_StringMap_Clear, self); }
 }
 }

@@ -61,7 +61,7 @@ template <class E>
 void wa_ref_release(E& e, u32 slot) {
     const u32 o = e.r32(slot);
     if (!o) return;
-    if (call_i(e, e.r32(0xCE2220), 0, {o + 4}) == 0) call_v(e, vfn(e, o, 0), o, {});
+    if (call_i(e, e.r32(::game::exe::var::imports::interlockedDecrement), 0, {o + 4}) == 0) call_v(e, vfn(e, o, 0), o, {});
     e.w32(slot, 0);
 }
 
@@ -72,32 +72,32 @@ void wa_ref_release(E& e, u32 slot) {
 // lock +24 = CriticalSection_Create (BD1860, no ecx use).
 template <class E>
 u32 warn_mgr_ctor_98a020(E& e, u32 s) {
-    e.w32(s, 0xD1B968);
-    e.w32(s + 0x2C, call_i(e, 0x96B260, s + 0x28, {}));   // STL_WarningRosterList_AllocateHead
+    e.w32(s, ::game::exe::var::rdata::rdata_D1B968);
+    e.w32(s + 0x2C, call_i(e, ::game::exe::fn::other::STL_WarningRosterList_AllocateHead, s + 0x28, {}));   // STL_WarningRosterList_AllocateHead
     e.w32(s + 0x30, 0);
-    call_v(e, 0xBF7CD1, 0, {s + 0x38, 8, 0x13, 0x415270, 0x41DD20});   // `eh vector constructor iterator'
-    wa_tree_init(e, s + 0xD4, 0x96B960, 0x15);
-    e.w32(s + 0xE4, call_i(e, 0x96B2D0, s + 0xE0, {}));   // STL_WarningMessageList_AllocateHead
+    call_v(e, ::game::exe::fn::other::fn_BF7CD1, 0, {s + 0x38, 8, 0x13, ::game::exe::fn::app::BSP_NativeStringHeader_InitializeEmpty, ::game::exe::fn::other::BSP_NativeString_DestroyStorage});   // `eh vector constructor iterator'
+    wa_tree_init(e, s + 0xD4, ::game::exe::fn::other::STL_WarningTree24_AllocateBlankNode_0096b960, 0x15);
+    e.w32(s + 0xE4, call_i(e, ::game::exe::fn::other::STL_WarningMessageList_AllocateHead, s + 0xE0, {}));   // STL_WarningMessageList_AllocateHead
     e.w32(s + 0xE8, 0);
-    e.w32(s + 0xF0, call_i(e, 0x96B2D0, s + 0xEC, {}));
+    e.w32(s + 0xF0, call_i(e, ::game::exe::fn::other::STL_WarningMessageList_AllocateHead, s + 0xEC, {}));
     e.w32(s + 0xF4, 0);
-    wa_tree_init(e, s + 0xF8, 0x96B9B0, 0x21);
-    wa_tree_init(e, s + 0x108, 0x8E5CF0, 0x25);
+    wa_tree_init(e, s + 0xF8, ::game::exe::fn::other::STL_WarningTree36_AllocateBlankNode_0096b9b0, 0x21);
+    wa_tree_init(e, s + 0x108, ::game::exe::fn::other::STL_NameVectorMap_AllocateBlankNode, 0x25);
     e.w32(s + 0x114, 0);
     e.w32(s + 0x118, 0);
-    call_v(e, 0x97BBC0, s + 0x11C, {});   // WarningEscapeSection_Construct (fn 52, through the exe)
-    call_v(e, 0x97BBC0, s + 0x130, {});
-    wa_tree_init(e, s + 0x144, 0x5826B0, 0x19);
-    wa_tree_init(e, s + 0x150, 0x443E20, 0x19);
-    wa_tree_init(e, s + 0x15C, 0x96BAF0, 0x15);
-    wa_tree_init(e, s + 0x168, 0x96BB80, 0x1D);
-    wa_tree_init(e, s + 0x184, 0x96BBD0, 0x1D);
+    call_v(e, ::game::exe::fn::other::BSP_WarningEscapeSection_Construct, s + 0x11C, {});   // WarningEscapeSection_Construct (fn 52, through the exe)
+    call_v(e, ::game::exe::fn::other::BSP_WarningEscapeSection_Construct, s + 0x130, {});
+    wa_tree_init(e, s + 0x144, ::game::exe::fn::other::STL_WarningTree28_AllocateBlankNode_005826b0, 0x19);
+    wa_tree_init(e, s + 0x150, ::game::exe::fn::other::STL_StringFloatMap_AllocateBlankNode_00443e20, 0x19);
+    wa_tree_init(e, s + 0x15C, ::game::exe::fn::other::STL_WarningTree24_AllocateBlankNode_0096baf0, 0x15);
+    wa_tree_init(e, s + 0x168, ::game::exe::fn::other::STL_WarningTree32_AllocateBlankNode_0096bb80, 0x1D);
+    wa_tree_init(e, s + 0x184, ::game::exe::fn::other::STL_WarningTree32_AllocateBlankNode_0096bbd0, 0x1D);
     e.w32(s + 0x190, 0);
     e.w32(s + 0x194, 0);
     e.w32(s + 0x19C, 0);
     e.w32(s + 0x1A0, 0);
-    wa_tree_init(e, s + 0x1A4, 0x5A0220, 0x11);
-    e.w32(s + 0x24, call_i(e, 0xBD1860, 0, {}));   // CriticalSection_Create
+    wa_tree_init(e, s + 0x1A4, ::game::exe::fn::other::STL_WarningTree20_AllocateBlankNode_005a0220, 0x11);
+    e.w32(s + 0x24, call_i(e, ::game::exe::fn::effects::newLock, 0, {}));   // CriticalSection_Create
     return s;
 }
 
@@ -112,8 +112,8 @@ template <class E>
 void warn_mgr_dtor_989a80(E& e, u32 s) {
     const u32 mk = e.local_mark();
     const u32 out = e.local(8), O = e.local(8), I = e.local(8);
-    e.w32(s, 0xD1B968);
-    call_v(e, 0x96BF70, s, {});   // WarningManager_ClearWaitingQueue
+    e.w32(s, ::game::exe::var::rdata::rdata_D1B968);
+    call_v(e, ::game::exe::fn::warningManager::clearWaitingQueue, s, {});   // WarningManager_ClearWaitingQueue
     for (u32 n = e.r32(e.r32(s + 0xF0)); n != e.r32(s + 0xF0); n = e.r32(n)) {
         const u32 x = e.r32(n + 8);
         if (x) {
@@ -136,12 +136,12 @@ void warn_mgr_dtor_989a80(E& e, u32 s) {
                 call_v(e, vfn(e, x, 0), x, {1});
                 e.w32(in + 0x14, 0);
             }
-            call_v(e, 0x966960, I, {});   // inner list iterator ++
+            call_v(e, ::game::exe::fn::other::fn_966960, I, {});   // inner list iterator ++
         }
         call_v(e, 0x96A280, O, {});       // channel map iterator ++
     }
     e.w32(e.r32(G_DIALOG_MIX) + 0x230, 0);
-    e.w32(0xF8BF4C, 0);
+    e.w32(::game::exe::var::data::data_F8BF4C, 0);
     e.w32(G_WARNMGR, 0);
     {
         const u32 cs = e.r32(s + 0x24);
@@ -150,29 +150,29 @@ void warn_mgr_dtor_989a80(E& e, u32 s) {
                 e.w32(cs + 0x18, e.r32(cs + 0x18) - 1);
                 call_v(e, e.r32(IAT_LEAVE_CS), 0, {cs});
             }
-            call_v(e, e.r32(0xCE2214), 0, {cs});   // DeleteCriticalSection
+            call_v(e, e.r32(::game::exe::var::imports::deleteCriticalSection), 0, {cs});   // DeleteCriticalSection
             call_v(e, G_FREE, 0, {cs});
             e.w32(s + 0x24, 0);
         }
     }
-    wa_tree_destroy(e, s + 0x1A4, 0x5A5E40, out);
+    wa_tree_destroy(e, s + 0x1A4, ::game::exe::fn::other::fn_5A5E40, out);
     str_free(e, s + 0x19C);
     wa_ref_release(e, s + 0x194);
     wa_ref_release(e, s + 0x190);
-    wa_tree_destroy(e, s + 0x184, 0x9735D0, out);
+    wa_tree_destroy(e, s + 0x184, ::game::exe::fn::other::fn_9735D0, out);
     wa_tree_destroy(e, s + 0x168, 0x988440, out);
-    wa_tree_destroy(e, s + 0x15C, 0x971B70, out);
-    wa_tree_destroy(e, s + 0x150, 0x444B10, out);
-    wa_tree_destroy(e, s + 0x144, 0x58D860, out);
-    call_v(e, 0x97A190, s + 0x130, {});   // WarningEscapeSection dtor
-    call_v(e, 0x97A190, s + 0x11C, {});
+    wa_tree_destroy(e, s + 0x15C, ::game::exe::fn::other::fn_971B70, out);
+    wa_tree_destroy(e, s + 0x150, ::game::exe::fn::stl::stringScalarTreeEraseRangeN1C, out);
+    wa_tree_destroy(e, s + 0x144, ::game::exe::fn::stl::nativeStringIntTreeEraseRange, out);
+    call_v(e, ::game::exe::fn::mission::fn_97A190, s + 0x130, {});   // WarningEscapeSection dtor
+    call_v(e, ::game::exe::fn::mission::fn_97A190, s + 0x11C, {});
     str_free(e, s + 0x114);
-    wa_tree_destroy(e, s + 0x108, 0x8EC550, out);
+    wa_tree_destroy(e, s + 0x108, ::game::exe::fn::other::fn_8EC550, out);
     wa_tree_destroy(e, s + 0xF8, 0x980270, out);
     wa_list_destroy(e, s + 0xEC);
     wa_list_destroy(e, s + 0xE0);
     wa_tree_destroy(e, s + 0xD4, 0x971770, out);
-    call_v(e, 0xBF7C6E, 0, {s + 0x38, 8, 0x13, 0x41DD20});   // `eh vector destructor iterator' (stdcall)
+    call_v(e, ::game::exe::fn::other::fn_BF7C6E, 0, {s + 0x38, 8, 0x13, ::game::exe::fn::other::BSP_NativeString_DestroyStorage});   // `eh vector destructor iterator' (stdcall)
     wa_list_destroy(e, s + 0x28);
     e.local_release(mk);
 }
@@ -203,13 +203,13 @@ void warn_rebuild_roster_973f20(E& e, u32 s) {
             const u32 in = e.r32(I + 4);
             if (in == e.r32(ic + 4)) break;
             const u32 h = e.r32(L + 4);
-            const u32 nd = call_i(e, 0x96B4C0, L, {h, e.r32(h + 4), in + 0xC});   // AllocateCopyNode(next, prev, &v)
-            call_v(e, 0x96F8C0, L, {1});                                          // IncreaseSizeChecked
+            const u32 nd = call_i(e, ::game::exe::fn::ai::STL_WarningRosterList_AllocateCopyNode, L, {h, e.r32(h + 4), in + 0xC});   // AllocateCopyNode(next, prev, &v)
+            call_v(e, ::game::exe::fn::other::STL_WarningRosterList_IncreaseSizeChecked, L, {1});                                          // IncreaseSizeChecked
             e.w32(h + 4, nd);
             e.w32(e.r32(nd + 4), nd);
-            call_v(e, 0x57F510, I, {});   // inner iterator ++
+            call_v(e, ::game::exe::fn::other::fn_57F510, I, {});   // inner iterator ++
         }
-        call_v(e, 0x581290, O, {});       // outer iterator ++
+        call_v(e, ::game::exe::fn::shared::fn_581290, O, {});       // outer iterator ++
     }
     e.local_release(mk);
 }
@@ -224,21 +224,21 @@ void warn_rebuild_roster_973f20(E& e, u32 s) {
 // in branch 1), B = esp+20h. Prolog 55 8B EC 83 E4 F8.
 template <class E>
 u32 kill_unit_name(E& e, u32 u) {   // ship / plane (vt5C 18h or Fh) / other
-    if (hit_kind(e, u, 6)) return 0xD186D4;
-    if (hit_kind(e, u, 0x18) || hit_kind(e, u, 0xF)) return 0xD186CC;
-    return 0xD0CFA4;
+    if (hit_kind(e, u, 6)) return ::game::exe::var::text::ship_D186D4;
+    if (hit_kind(e, u, 0x18) || hit_kind(e, u, 0xF)) return ::game::exe::var::text::plane_D186CC;
+    return ::game::exe::var::text::other;
 }
 template <class E>
 u32 kill_warning_ctor_9744c0(E& e, u32 self, u32 X) {
     const u32 mk = e.local_mark();
     const u32 A = e.local(8), B = e.local(8), S = self + 4;
-    call_v(e, 0x973A90, self, {});   // Warning_ConstructBase
-    e.w32(self, 0xD1B2CC);
+    call_v(e, ::game::exe::fn::other::BSP_Warning_ConstructBase, self, {});   // Warning_ConstructBase
+    e.w32(self, ::game::exe::var::rdata::rdata_D1B2CC);
     e.w32(self + 0x6C, X);
     call_v(e, G_STR_RESIZE, S, {4, 0});
     {
         const u32 p = e.r32(self + 8);
-        if (p) call_v(e, G_MEMCPY, 0, {p, 0xD18A84, e.r32(S)});
+        if (p) call_v(e, G_MEMCPY, 0, {p, ::game::exe::var::text::kill, e.r32(S)});
     }
     u32 att = 0;
     {
@@ -246,50 +246,50 @@ u32 kill_warning_ctor_9744c0(E& e, u32 self, u32 X) {
         if (c && hit_kind(e, c, 2)) att = e.r32(X + 0x2C4);
     }
     const u32 g = e.r32(G_GAME);
-    const u32 rel = call_x(e, 0x803CE0, e.r32(e.r32(g + 0x18CC + 4 * e.r32(g + 0x18EC)) + 0x28), X, {});
+    const u32 rel = call_x(e, ::game::exe::fn::side::relation, e.r32(e.r32(g + 0x18CC + 4 * e.r32(g + 0x18EC)) + 0x28), X, {});
     if (rel == 0) {
-        hw_append_inline(e, S, A, 0xD08E60);
+        hw_append_inline(e, S, A, ::game::exe::var::text::own_D08E60);
         if (hit_kind(e, X, 6)) {
-            hw_append_inline(e, S, A, 0xD186D4);   // "ship"
+            hw_append_inline(e, S, A, ::game::exe::var::text::ship_D186D4);   // "ship"
         } else if (hit_kind(e, X, 0xF)) {
-            hw_append_free(e, S, A, 0xD186CC);     // "plane"
-            hw_append_free(e, S, A, 0xD1AFA4);     // "ambient"
-            call_v(e, 0x5B7F60, self + 0x3C, {X});   // ObserverSlot_Set
+            hw_append_free(e, S, A, ::game::exe::var::text::plane_D186CC);     // "plane"
+            hw_append_free(e, S, A, ::game::exe::var::text::ambient);     // "ambient"
+            call_v(e, ::game::exe::fn::script::ObserverSlot_Set, self + 0x3C, {X});   // ObserverSlot_Set
         } else if (hit_kind(e, X, 0x18)) {
-            hw_append_free(e, S, A, 0xD1B3B0);     // "planesquadron"
+            hw_append_free(e, S, A, ::game::exe::var::text::planesquadron);     // "planesquadron"
         } else if (hit_kind(e, X, 0x45)) {
-            hw_append_destroy(e, S, B, 0xD0CFB8);
+            hw_append_destroy(e, S, B, ::game::exe::var::text::airfield);
         }
     } else if (rel == 1) {
-        hw_append_inline(e, S, B, 0xD08E64);
-        const bool cur = (call_i(e, 0x965810, att, {}) & 0xFF) != 0;   // Unit_IsCurrentPlayerUnit (ecx may be 0)
+        hw_append_inline(e, S, B, ::game::exe::var::text::enemy_D08E64);
+        const bool cur = (call_i(e, ::game::exe::fn::other::BSP_Unit_IsCurrentPlayerUnit, att, {}) & 0xFF) != 0;   // Unit_IsCurrentPlayerUnit (ecx may be 0)
         const bool flag = cur && e.r32(e.r32(G_GAME) + 0x18EC) == e.r32(X + 0x2D8);
         if (hit_kind(e, X, 6) || hit_kind(e, X, 0x18) || hit_kind(e, X, 0x45)) {
-            if (hit_kind(e, X, 6)) hw_append_free(e, S, B, 0xD186D4);
-            else if (hit_kind(e, X, 0x18)) hw_append_destroy(e, S, B, 0xD1B3B0);
-            else if (hit_kind(e, X, 0x45)) hw_append_destroy(e, S, B, 0xD0CFB8);
-            if (att && call_i(e, 0x968370, att, {}) == 0) {   // Entity_LocalRelation
-                call_v(e, 0x5B7F60, self + 0x54, {att});
+            if (hit_kind(e, X, 6)) hw_append_free(e, S, B, ::game::exe::var::text::ship_D186D4);
+            else if (hit_kind(e, X, 0x18)) hw_append_destroy(e, S, B, ::game::exe::var::text::planesquadron);
+            else if (hit_kind(e, X, 0x45)) hw_append_destroy(e, S, B, ::game::exe::var::text::airfield);
+            if (att && call_i(e, ::game::exe::fn::scene::Entity_LocalRelation, att, {}) == 0) {   // Entity_LocalRelation
+                call_v(e, ::game::exe::fn::script::ObserverSlot_Set, self + 0x54, {att});
                 hw_append_destroy(e, S, B, kill_unit_name(e, att));
-                if (flag) hw_append_destroy(e, S, B, 0xD199D0);   // "player"
+                if (flag) hw_append_destroy(e, S, B, ::game::exe::var::text::player);   // "player"
             } else {
-                hw_append_free(e, S, B, 0xCEB808);
+                hw_append_free(e, S, B, ::game::exe::var::text::unknown);
             }
         } else if (hit_kind(e, X, 0xF)) {
-            hw_append_destroy(e, S, B, 0xD186CC);
-            hw_append_destroy(e, S, B, 0xD1AFA4);
-            call_v(e, 0x5B7F60, self + 0x3C, {att});
+            hw_append_destroy(e, S, B, ::game::exe::var::text::plane_D186CC);
+            hw_append_destroy(e, S, B, ::game::exe::var::text::ambient);
+            call_v(e, ::game::exe::fn::script::ObserverSlot_Set, self + 0x3C, {att});
             if (att) {
                 hw_append_destroy(e, S, B, kill_unit_name(e, att));
-                if (flag) hw_append_destroy(e, S, B, 0xD199D0);
+                if (flag) hw_append_destroy(e, S, B, ::game::exe::var::text::player);
             }
         }
     } else if (rel == 2) {
-        hw_append_free(e, S, B, 0xCE5604);
-        hw_append_free(e, S, B, 0xD1AFA4);
-        call_v(e, 0x5B7F60, self + 0x3C, {X});
-        if (hit_kind(e, X, 6)) hw_append_free(e, S, B, 0xD186D4);
-        else if (hit_kind(e, X, 0xF)) hw_append_destroy(e, S, B, 0xD186CC);
+        hw_append_free(e, S, B, ::game::exe::var::text::neutral);
+        hw_append_free(e, S, B, ::game::exe::var::text::ambient);
+        call_v(e, ::game::exe::fn::script::ObserverSlot_Set, self + 0x3C, {X});
+        if (hit_kind(e, X, 6)) hw_append_free(e, S, B, ::game::exe::var::text::ship_D186D4);
+        else if (hit_kind(e, X, 0xF)) hw_append_destroy(e, S, B, ::game::exe::var::text::plane_D186CC);
     }
     e.local_release(mk);
     return self;
@@ -302,17 +302,17 @@ u32 kill_warning_ctor_9744c0(E& e, u32 self, u32 X) {
 template <class E>
 u32 confirm_warning_ctor_975540(E& e, u32 self, u32 X, u32 what) {
     const u32 S = self + 4;
-    call_v(e, 0x973BA0, self, {X, 0});   // EntityWarning_ConstructBase
-    e.w32(self, 0xD1B380);
-    e.w32(self + 0x6C, 0xD1B368);
+    call_v(e, ::game::exe::fn::mission::makeUnitWarning, self, {X, 0});   // EntityWarning_ConstructBase
+    e.w32(self, ::game::exe::var::rdata::rdata_D1B380);
+    e.w32(self + 0x6C, ::game::exe::var::rdata::rdata_D1B368);
     if (hit_kind(e, X, 6)) {
         call_v(e, G_STR_RESIZE, S, {0xB, 0});
         const u32 p = e.r32(S + 4);
-        if (p) call_v(e, G_MEMCPY, 0, {p, 0xD1B44C, e.r32(S)});
+        if (p) call_v(e, G_MEMCPY, 0, {p, ::game::exe::var::text::confirmship, e.r32(S)});
         return self;
     }
     if (!hit_kind(e, X, 0x18)) return self;
-    call_v(e, G_STR_ASSIGN_C, S, {0xD1B43C});
+    call_v(e, G_STR_ASSIGN_C, S, {::game::exe::var::text::confirmplane});
     {
         const u32 n = e.r32(what);
         if (n) {
@@ -321,11 +321,11 @@ u32 confirm_warning_ctor_975540(E& e, u32 self, u32 X, u32 what) {
             call_v(e, G_MEMCPY, 0, {e.r32(S + 4) + old, e.r32(what + 4), n});
         }
     }
-    if ((call_i(e, 0x425850, what, {0xCFB614}) & 0xFF) == 0 && (call_i(e, 0x425850, what, {0xCFB5D4}) & 0xFF) == 0)
+    if ((call_i(e, ::game::exe::fn::nativeString::equalsCStringInsensitive, what, {::game::exe::var::text::land}) & 0xFF) == 0 && (call_i(e, ::game::exe::fn::nativeString::equalsCStringInsensitive, what, {::game::exe::var::text::retreat}) & 0xFF) == 0)
         return self;
     if (e.r32(X + 0x3CC) != 1) return self;
     const u32 mk = e.local_mark();
-    hw_append_free(e, S, e.local(8), 0xD199D0);   // "player"
+    hw_append_free(e, S, e.local(8), ::game::exe::var::text::player);   // "player"
     e.local_release(mk);
     return self;
 }

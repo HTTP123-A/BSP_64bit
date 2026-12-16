@@ -112,18 +112,18 @@ Object_16* function_48CE70(Object_16* self) {
 }
 
 x32::Rep rows[] = {
-    {0x47B3C0, "auto_mixed", "VehicleVisualClass_GetOrCreate", GAME_MEMBER(VehicleVisualClass_GetOrCreate)},
-    {0x47B780, "auto_mixed", "function_47B780", GAME_STDCALL(function_47B780)},
-    {0x47B790, "auto_mixed", "path_class_kind", GAME_STDCALL(path_class_kind)},
-    {0x47B960, "auto_mixed", "opaque_word_at_08", GAME_MEMBER(opaque_word_at_08)},
-    {0x47B9D0, "auto_mixed", "function_47B9D0", GAME_MEMBER(function_47B9D0)},
-    {0x47C120, "auto_mixed", "SoldierGlobals_ClearSingletonPointer", GAME_MEMBER(SoldierGlobals_ClearSingletonPointer)},
-    {0x480BE0, "auto_mixed", "scene_disable_if_byte5c_clear", GAME_MEMBER(scene_disable_if_byte5c_clear)},
-    {0x483E90, "auto_mixed", "function_483E90", GAME_CDECL(function_483E90)},
-    {0x488B80, "auto_mixed", "function_488B80", GAME_MEMBER(function_488B80)},
-    {0x489C40, "auto_mixed", "function_489C40", GAME_MEMBER(function_489C40)},
-    {0x489E60, "auto_mixed", "NamedClassBase_Construct", GAME_MEMBER(NamedClassBase_Construct)},
-    {0x48CE70, "auto_mixed", "function_48CE70", GAME_MEMBER(function_48CE70)},
+    {EXE_ROW(fn::other::BSP_VehicleVisualClass_GetOrCreate), "auto_mixed", "VehicleVisualClass_GetOrCreate", GAME_MEMBER(VehicleVisualClass_GetOrCreate)},
+    {EXE_ROW(fn::mixed::function_47B780), "auto_mixed", "function_47B780", GAME_STDCALL(function_47B780)},
+    {EXE_ROW(fn::mixed::path_class_kind), "auto_mixed", "path_class_kind", GAME_STDCALL(path_class_kind)},
+    {EXE_ROW(fn::mixed::opaque_word_at_08), "auto_mixed", "opaque_word_at_08", GAME_MEMBER(opaque_word_at_08)},
+    {EXE_ROW(fn::mixed::function_47B9D0), "auto_mixed", "function_47B9D0", GAME_MEMBER(function_47B9D0)},
+    {EXE_ROW(fn::mixed::SoldierGlobals_ClearSingletonPointer), "auto_mixed", "SoldierGlobals_ClearSingletonPointer", GAME_MEMBER(SoldierGlobals_ClearSingletonPointer)},
+    {EXE_ROW(fn::mixed::scene_disable_if_byte5c_clear), "auto_mixed", "scene_disable_if_byte5c_clear", GAME_MEMBER(scene_disable_if_byte5c_clear)},
+    {EXE_ROW(fn::mixed::function_483E90), "auto_mixed", "function_483E90", GAME_CDECL(function_483E90)},
+    {EXE_ROW(fn::shared::fn_488B80), "auto_mixed", "function_488B80", GAME_MEMBER(function_488B80)},
+    {EXE_ROW(fn::border::exitAt), "auto_mixed", "function_489C40", GAME_MEMBER(function_489C40)},
+    {EXE_ROW(fn::other::NamedClassBase_Construct_00489E60), "auto_mixed", "NamedClassBase_Construct", GAME_MEMBER(NamedClassBase_Construct)},
+    {EXE_ROW(fn::shared::fn_48CE70), "auto_mixed", "function_48CE70", GAME_MEMBER(function_48CE70)},
 };
 extern "C" const x32::Fn k3a_0047B3C0 = GAME_MEMBER(VehicleVisualClass_GetOrCreate); extern "C" void k3_0047B3C0(x32::Cpu& c) { k3a_0047B3C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00488B80 = GAME_MEMBER(function_488B80); extern "C" void k3_00488B80(x32::Cpu& c) { k3a_00488B80(c); }   // K3 direct target

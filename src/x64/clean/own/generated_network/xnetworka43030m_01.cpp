@@ -11,7 +11,7 @@ bool function_A43030(XLiveTaskStubPair* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA43030, "auto_network", "function_A43030", GAME_MEMBER(function_A43030)},
+    {EXE_ROW(fn::network::fn_A43030), "auto_network", "function_A43030", GAME_MEMBER(function_A43030)},
 };
 const bool installed = install(rows);
 }  // namespace

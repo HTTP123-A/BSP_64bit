@@ -5,11 +5,11 @@
 #include "xships84eb80e_types.h"
 
 namespace game::xships84eb80e {
-inline Ref<Ref<Object_2>>& g_F87560 = global<Ref<Ref<Object_2>>>(0xF87560);
-inline s32& g_F87564 = global<s32>(0xF87564);
+inline Ref<Ref<Object_2>>& g_F87560 = global<Ref<Ref<Object_2>>>(game::exe::var::data::data_F87560);
+inline s32& g_F87564 = global<s32>(game::exe::var::data::data_F87564);
 namespace exe {
-inline float HitRecord_HullDamage(Word self, Word a1) { return callFloatVia(k3_00470510, 0x470510, self, {a1}); }
-inline float HitRecord_WorstPart(Word self, Word a1, Word a2) { return callFloatVia(k3_004706D0, 0x4706D0, self, {a1, a2}); }
-inline s32 Stationary_CheckDestroyed(Word self) { return callVia<s32>(k3_0084EB80, 0x84EB80, self); }
+inline float HitRecord_HullDamage(Word self, Word a1) { return callFloatVia(k3_00470510, game::exe::fn::ship::rollFromTorpedo, self, {a1}); }
+inline float HitRecord_WorstPart(Word self, Word a1, Word a2) { return callFloatVia(k3_004706D0, game::exe::fn::units::worstPart, self, {a1, a2}); }
+inline s32 Stationary_CheckDestroyed(Word self) { return callVia<s32>(k3_0084EB80, game::exe::fn::other::BSP_Stationary_CheckDestroyed, self); }
 }
 }

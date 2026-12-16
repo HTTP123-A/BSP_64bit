@@ -250,8 +250,8 @@ void enter_BCE780(Cpu& c) { enterPrivate(c, 3, [&] { return function_BCE780(inco
 void enter_BCEA80(Cpu& c) { enterPrivate(c, 2, [&] { return function_BCEA80(incoming<Object_4*>(c.eax), incomingArgument<Object_5*>(c, 0), incomingArgument<Object_6*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xBCE780, "lanec_shared", "function_BCE780", enter_BCE780},
-    {0xBCEA80, "lanec_shared", "function_BCEA80", enter_BCEA80},
+    {s32(game::exe::fn::shared::fn_BCE780), "lanec_shared", "function_BCE780", enter_BCE780},
+    {s32(game::exe::fn::shared::fn_BCEA80), "lanec_shared", "function_BCEA80", enter_BCEA80},
 };
 const bool installed = install(rows);
 }  // namespace

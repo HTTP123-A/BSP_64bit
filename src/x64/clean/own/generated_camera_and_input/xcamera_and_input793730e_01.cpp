@@ -123,7 +123,7 @@ Vec3* CameraRef_Resolve(CameraRef* self, Object_6* object, Vec3* to, s32 arg2) {
     const float x_8 = vector3f2->field_8;
     Vec3* p{};
     if (!entityPose_1ED4) {
-        p = pointer<Vec3>(0xF87574);
+        p = pointer<Vec3>(game::exe::var::nowhere);
     }
     else {
         if (entityPose_1ED4->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_1ED4, object_6);
@@ -382,18 +382,18 @@ void enter_793CD0(Cpu& c) { enterPrivate(c, 2, [&] { return CameraRef_TransformP
 void enter_793F10(Cpu& c) { enterPrivate(c, 2, [&] { return CameraRef_TransformToWorld(incoming<CameraRef*>(c.ecx), incoming<Object_6*>(c.eax), incomingArgument<Vec3*>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x793730, "auto_camera_and_input", "Vector3f_ScaleToLength", GAME_REGISTERS(Vector3f_ScaleToLength)},
-    {0x793800, "auto_camera_and_input", "Vector2f_ScaleToLength", GAME_REGISTERS(Vector2f_ScaleToLength)},
-    {0x793920, "auto_camera_and_input", "CameraRef_ConstructPoint", GAME_MEMBER(CameraRef_ConstructPoint)},
-    {0x7939B0, "auto_camera_and_input", "CameraRef_ConstructRadius", GAME_MEMBER(CameraRef_ConstructRadius)},
-    {0x793AC0, "auto_camera_and_input", "CameraRef_Resolve", enter_793AC0},
-    {0x793CD0, "auto_camera_and_input", "CameraRef_TransformPoint", enter_793CD0},
-    {0x793F10, "auto_camera_and_input", "CameraRef_TransformToWorld", enter_793F10},
-    {0x794070, "auto_camera_and_input", "CameraPosition_AimAtPoint", GAME_MEMBER(CameraPosition_AimAtPoint)},
-    {0x794360, "auto_camera_and_input", "MovCam_SeedFromMover", GAME_MEMBER(MovCam_SeedFromMover)},
-    {0x7943D0, "auto_camera_and_input", "MovCam_IntegratePosition", GAME_MEMBER(MovCam_IntegratePosition)},
-    {0x794B50, "auto_camera_and_input", "MovCam_AimDeltaToTargetDefault", GAME_MEMBER(MovCam_AimDeltaToTargetDefault)},
-    {0x795180, "auto_camera_and_input", "MovCam_FollowTarget", GAME_MEMBER(MovCam_FollowTarget)},
+    {EXE_ROW(fn::other::BSP_Vector3f_ScaleToLength), "auto_camera_and_input", "Vector3f_ScaleToLength", GAME_REGISTERS(Vector3f_ScaleToLength)},
+    {EXE_ROW(fn::other::BSP_Vector2f_ScaleToLength), "auto_camera_and_input", "Vector2f_ScaleToLength", GAME_REGISTERS(Vector2f_ScaleToLength)},
+    {EXE_ROW(fn::camera::BSP_CameraRef_ConstructPoint), "auto_camera_and_input", "CameraRef_ConstructPoint", GAME_MEMBER(CameraRef_ConstructPoint)},
+    {EXE_ROW(fn::camera::BSP_CameraRef_ConstructRadius), "auto_camera_and_input", "CameraRef_ConstructRadius", GAME_MEMBER(CameraRef_ConstructRadius)},
+    {s32(game::exe::fn::camera::BSP_CameraRef_Resolve), "auto_camera_and_input", "CameraRef_Resolve", enter_793AC0},
+    {s32(game::exe::fn::camera::BSP_CameraRef_TransformPoint), "auto_camera_and_input", "CameraRef_TransformPoint", enter_793CD0},
+    {s32(game::exe::fn::camera::BSP_CameraRef_TransformToWorld), "auto_camera_and_input", "CameraRef_TransformToWorld", enter_793F10},
+    {EXE_ROW(fn::camera::BSP_CameraPosition_AimAtPoint), "auto_camera_and_input", "CameraPosition_AimAtPoint", GAME_MEMBER(CameraPosition_AimAtPoint)},
+    {EXE_ROW(fn::other::BSP_MovCam_SeedFromMover), "auto_camera_and_input", "MovCam_SeedFromMover", GAME_MEMBER(MovCam_SeedFromMover)},
+    {EXE_ROW(fn::other::BSP_MovCam_IntegratePosition), "auto_camera_and_input", "MovCam_IntegratePosition", GAME_MEMBER(MovCam_IntegratePosition)},
+    {EXE_ROW(fn::ai::BSP_MovCam_AimDeltaToTargetDefault), "auto_camera_and_input", "MovCam_AimDeltaToTargetDefault", GAME_MEMBER(MovCam_AimDeltaToTargetDefault)},
+    {EXE_ROW(fn::ai::BSP_MovCam_FollowTarget), "auto_camera_and_input", "MovCam_FollowTarget", GAME_MEMBER(MovCam_FollowTarget)},
 };
 extern "C" const x32::Fn k3a_00793920 = GAME_MEMBER(CameraRef_ConstructPoint); extern "C" void k3_00793920(x32::Cpu& c) { k3a_00793920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007939B0 = GAME_MEMBER(CameraRef_ConstructRadius); extern "C" void k3_007939B0(x32::Cpu& c) { k3a_007939B0(c); }   // K3 direct target

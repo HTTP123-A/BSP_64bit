@@ -15,7 +15,7 @@ s32 GuiMovie_SetCompletion(GuiMovie* self, s32 callback) {
 void GuiMovie_ClearSubtitles(GuiMovie* self, s32 extra) {
     auto* subtitleText = self->subtitleText.get();
     self->subtitlesRunning = 0;
-    if (subtitleText) exe::GuiText_SetLocalisedCString(subtitleText, extra, 0xce3a0c, 0);
+    if (subtitleText) exe::GuiText_SetLocalisedCString(subtitleText, extra, s32(game::exe::var::strings::empty), 0);
     auto* guiMovie = advance(self, 268);
     self->subtitleText.address = 0;
     const u32 layoutX = guiMovie->layoutX;
@@ -483,7 +483,7 @@ void GuiIcon_DescribeProperties(GuiIcon* self, Object_18* object) {
         taggedValue4.tag = 0u;
         taggedValue4.value = kText_GuiDefault_mshd;
         taggedValue.tag = 0u;
-        if (value_108 == 0) value_108 = 0xf8bde8;
+        if (value_108 == 0) value_108 = game::exe::var::data::data_F8BDE8;
         taggedValue.value = value_108;
         if (!exe::TaggedValue_Equals(&taggedValue, &taggedValue4)) {
             callVirtual(object, 3, {0, kText_ShaderName, taggedValue.tag, taggedValue.value});
@@ -510,9 +510,9 @@ void GuiIcon_DescribeProperties(GuiIcon* self, Object_18* object) {
             Object_21* object2 = pointer<Object_21>(self->firstPair + value);
             taggedValue5.tag = 0u;
             s32 value_8 = object2->field_8;
-            taggedValue5.value = 0xce3a0c;
+            taggedValue5.value = game::exe::var::strings::empty;
             taggedValue2.tag = 0u;
-            if (value_8 == 0) value_8 = 0xf8bde8;
+            if (value_8 == 0) value_8 = game::exe::var::data::data_F8BDE8;
             taggedValue2.value = value_8;
             if (!exe::TaggedValue_Equals(&taggedValue2, &taggedValue5)) {
                 callVirtual(object, 3, {0, kText_Texture, taggedValue2.tag, taggedValue2.value});
@@ -555,7 +555,7 @@ void GuiIcon_ReadProperties(GuiIcon* self, s32 arg1) {
     exe::GuiWidget_ReadPropertiesAndChildren(self, local32);
     callVirtual(pointer<void>(local32), 3, {0, kText_DynamicVB, 3, &self->field_10C, 3, 0});
     callVirtual(pointer<void>(local32), 3, {0, kText_HasTexture, 3, &self->filterAllowed, 3, 1});
-    callVirtual(pointer<void>(local32), 3, {0, kText_ShaderName, 0, &self->field_104, 0, 0xce3a0c});
+    callVirtual(pointer<void>(local32), 3, {0, kText_ShaderName, 0, &self->field_104, 0, s32(game::exe::var::strings::empty)});
     callVirtual(pointer<void>(local32), 3, {0, kText_PartialDisplayType, 1, &local3, 1, 0});
     self->blendState = local3;
     callVirtual(pointer<void>(local32), 3, {0, kText_PartialDisplayRatio, 2, &self->blendAmount, 2, 1.0f});
@@ -576,7 +576,7 @@ void GuiIcon_ReadProperties(GuiIcon* self, s32 arg1) {
             callVirtual(pointer<void>(local32), 1, {1, value});
             string.length = 0;
             string.characters.address = 0;
-            callVirtual(pointer<void>(local32), 3, {0, kText_Texture, 0, &string, 0, 0xce3a0c});
+            callVirtual(pointer<void>(local32), 3, {0, kText_Texture, 0, &string, 0, s32(game::exe::var::strings::empty)});
             callVirtual(pointer<void>(local32), 3, {0, kText_Size, 6, advance(&string, 8), 6, &self->size});
             callVirtual(pointer<void>(local32), 3, {0, kText_Pivot, 6, local, 6, &self->pivot});
             local2.field_0 = 0.0f;
@@ -695,18 +695,18 @@ void GuiIconState_SetDelayedPlaceholder(GuiIconState* self) {
 void enter_AB00C0(Cpu& c) { enterPrivate(c, 0, [&] { return GuiMovie_ClearSubtitles(incoming<GuiMovie*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xAAFEE0, "auto_menu", "GuiMovie_SetCompletion", GAME_MEMBER(GuiMovie_SetCompletion)},
-    {0xAB00C0, "auto_menu", "GuiMovie_ClearSubtitles", enter_AB00C0},
-    {0xAB0220, "auto_menu", "GuiMovie_ResizeSubtitles", GAME_MEMBER(GuiMovie_ResizeSubtitles)},
-    {0xAB0350, "auto_menu", "GuiMovie_ResizeExtratitles", GAME_MEMBER(GuiMovie_ResizeExtratitles)},
-    {0xAB0520, "auto_menu", "GuiMovie_LoadSubtitles", GAME_MEMBER(GuiMovie_LoadSubtitles)},
-    {0xAB0EB0, "auto_menu", "GuiMovie_Start", GAME_MEMBER(GuiMovie_Start)},
-    {0xAB1680, "auto_menu", "GuiIconState_SetResolvedUV", GAME_MEMBER(GuiIconState_SetResolvedUV)},
-    {0xAB2B70, "auto_menu", "GuiIcon_DescribeProperties", GAME_MEMBER(GuiIcon_DescribeProperties)},
-    {0xAB3310, "auto_menu", "GuiIcon_ReadProperties", GAME_MEMBER(GuiIcon_ReadProperties)},
-    {0xAB3840, "auto_menu", "GuiIcon_ApplyDelayedTexture", GAME_MEMBER(GuiIcon_ApplyDelayedTexture)},
-    {0xAB3A70, "auto_menu", "GuiRecord_CopyConstruct", GAME_MEMBER(GuiRecord_CopyConstruct)},
-    {0xAB3B30, "auto_menu", "GuiIconState_SetDelayedPlaceholder", GAME_MEMBER(GuiIconState_SetDelayedPlaceholder)},
+    {EXE_ROW(fn::menu::GuiMovie_SetCompletion), "auto_menu", "GuiMovie_SetCompletion", GAME_MEMBER(GuiMovie_SetCompletion)},
+    {s32(game::exe::fn::guiMovie::clearSubtitles), "auto_menu", "GuiMovie_ClearSubtitles", enter_AB00C0},
+    {EXE_ROW(fn::hud::BSP_GuiMovie_ResizeSubtitles), "auto_menu", "GuiMovie_ResizeSubtitles", GAME_MEMBER(GuiMovie_ResizeSubtitles)},
+    {EXE_ROW(fn::hud::BSP_GuiMovie_ResizeExtratitles), "auto_menu", "GuiMovie_ResizeExtratitles", GAME_MEMBER(GuiMovie_ResizeExtratitles)},
+    {EXE_ROW(fn::hud::BSP_GuiMovie_LoadSubtitles), "auto_menu", "GuiMovie_LoadSubtitles", GAME_MEMBER(GuiMovie_LoadSubtitles)},
+    {EXE_ROW(fn::guiMovie::start), "auto_menu", "GuiMovie_Start", GAME_MEMBER(GuiMovie_Start)},
+    {EXE_ROW(fn::menu::GuiIconState_SetResolvedUV), "auto_menu", "GuiIconState_SetResolvedUV", GAME_MEMBER(GuiIconState_SetResolvedUV)},
+    {EXE_ROW(fn::menu::writeIcon), "auto_menu", "GuiIcon_DescribeProperties", GAME_MEMBER(GuiIcon_DescribeProperties)},
+    {EXE_ROW(fn::menu::readIcon), "auto_menu", "GuiIcon_ReadProperties", GAME_MEMBER(GuiIcon_ReadProperties)},
+    {EXE_ROW(fn::render::BSP_GuiIcon_ApplyDelayedTexture), "auto_menu", "GuiIcon_ApplyDelayedTexture", GAME_MEMBER(GuiIcon_ApplyDelayedTexture)},
+    {EXE_ROW(fn::hud::BSP_GuiRecord_CopyConstruct_00ab3a70), "auto_menu", "GuiRecord_CopyConstruct", GAME_MEMBER(GuiRecord_CopyConstruct)},
+    {EXE_ROW(fn::menu::GuiIconState_SetDelayedPlaceholder), "auto_menu", "GuiIconState_SetDelayedPlaceholder", GAME_MEMBER(GuiIconState_SetDelayedPlaceholder)},
 };
 extern "C" const x32::Fn k3a_00AB0220 = GAME_MEMBER(GuiMovie_ResizeSubtitles); extern "C" void k3_00AB0220(x32::Cpu& c) { k3a_00AB0220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB0350 = GAME_MEMBER(GuiMovie_ResizeExtratitles); extern "C" void k3_00AB0350(x32::Cpu& c) { k3a_00AB0350(c); }   // K3 direct target

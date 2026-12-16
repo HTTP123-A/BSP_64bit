@@ -78,9 +78,9 @@ s32 TMPL_LuaVariantPair_Construct(s32 value, s32 arg1, s32 arg2) {
 void enter_77E830(Cpu& c) { enterPrivate(c, 0, [&] { return MissionEntity_AttachLuaSelfWithResourceUsage(incoming<MParatrooper*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x77D270, "auto_script", "UnitInstance_OnKilledLua", GAME_MEMBER(UnitInstance_OnKilledLua)},
-    {0x77E830, "auto_script", "MissionEntity_AttachLuaSelfWithResourceUsage", enter_77E830},
-    {0x780CC0, "auto_script", "TMPL_LuaVariantPair_Construct", GAME_MEMBER(TMPL_LuaVariantPair_Construct)},
+    {EXE_ROW(fn::planes::onKilledInScript), "auto_script", "UnitInstance_OnKilledLua", GAME_MEMBER(UnitInstance_OnKilledLua)},
+    {s32(game::exe::fn::script::BSP_MissionEntity_AttachLuaSelfWithResourceUsage), "auto_script", "MissionEntity_AttachLuaSelfWithResourceUsage", enter_77E830},
+    {EXE_ROW(fn::script::TMPL_LuaVariantPair_Construct_00780cc0), "auto_script", "TMPL_LuaVariantPair_Construct", GAME_MEMBER(TMPL_LuaVariantPair_Construct)},
 };
 extern "C" const x32::Fn k3a_0077D270 = GAME_MEMBER(UnitInstance_OnKilledLua); extern "C" void k3_0077D270(x32::Cpu& c) { k3a_0077D270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00780CC0 = GAME_MEMBER(TMPL_LuaVariantPair_Construct); extern "C" void k3_00780CC0(x32::Cpu& c) { k3a_00780CC0(c); }   // K3 direct target

@@ -4,9 +4,9 @@
 #include "xweapons43ebf0e_types.h"
 
 namespace game::xweapons43ebf0e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-inline s32& g_E17BF4 = global<s32>(0xE17BF4);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+inline s32& g_E17BF4 = global<s32>(game::exe::var::data::data_E17BF4);
 namespace exe {
 
 }

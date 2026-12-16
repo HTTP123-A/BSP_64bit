@@ -61,9 +61,9 @@ void SoundSampleCache_Destroy(SoundSampleCache* self) {
 void enter_A882C0(Cpu& c) { enterPrivate(c, 0, [&] { return SoundSystem_Destruct(incoming<SoundSystem*>(c.ecx), incoming<s32>(c.ebx), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0xA882C0, "auto_sound", "SoundSystem_Destruct", enter_A882C0},
-    {0xA88650, "auto_sound", "SoundAuxiliaryTree_Construct_Provisional", GAME_MEMBER(SoundAuxiliaryTree_Construct_Provisional)},
-    {0xA886C0, "auto_sound", "SoundSampleCache_Destroy", GAME_MEMBER(SoundSampleCache_Destroy)},
+    {s32(game::exe::fn::sound::BSP_SoundSystem_Destruct), "auto_sound", "SoundSystem_Destruct", enter_A882C0},
+    {EXE_ROW(fn::sound::BSP_SoundAuxiliaryTree_Construct_Provisional), "auto_sound", "SoundAuxiliaryTree_Construct_Provisional", GAME_MEMBER(SoundAuxiliaryTree_Construct_Provisional)},
+    {EXE_ROW(fn::sound::SoundSampleCache_Destroy), "auto_sound", "SoundSampleCache_Destroy", GAME_MEMBER(SoundSampleCache_Destroy)},
 };
 extern "C" const x32::Fn k3a_00A88650 = GAME_MEMBER(SoundAuxiliaryTree_Construct_Provisional); extern "C" void k3_00A88650(x32::Cpu& c) { k3a_00A88650(c); }   // K3 direct target
 const bool installed = install(rows);

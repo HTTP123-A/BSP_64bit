@@ -9,7 +9,7 @@ namespace {
 void VoicePanel_ResetRow(VoicePanel* self, s32 extra, s32 arg1) {
     const s32 value_94 = self->field_94;
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     if (string.length != 0 && g_F88989 != 0) {
         callVirtual(self->field_30.get(), 13, {1});
         callVirtual(self->guiWidget_3C.get(), 13 /* SetVisible */, {1});
@@ -44,8 +44,8 @@ void VoicePanel_ResetRow(VoicePanel* self, s32 extra, s32 arg1) {
         callVirtual(self->field_30.get(), 13, {0});
         callVirtual(self->guiWidget_3C.get(), 13 /* SetVisible */, {0});
         callVirtual(self->guiWidget_40.get(), 13 /* SetVisible */, {0});
-        exe::GuiText_SetLocalisedCString(self->guiText_34, extra, 0xce3a0c, 1);
-        exe::GuiText_SetLocalisedCString(self->guiText_38, extra, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(self->guiText_34, extra, s32(game::exe::var::strings::empty), 1);
+        exe::GuiText_SetLocalisedCString(self->guiText_38, extra, s32(game::exe::var::strings::empty), 1);
     }
     string.destroy();
 }
@@ -62,8 +62,8 @@ void function_5B8DD0(Object_6* self) {
 void enter_5B8A00(Cpu& c) { enterPrivate(c, 1, [&] { return VoicePanel_ResetRow(incoming<VoicePanel*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x5B8A00, "auto_sound", "VoicePanel_ResetRow", enter_5B8A00},
-    {0x5B8DD0, "auto_sound", "function_5B8DD0", GAME_MEMBER(function_5B8DD0)},
+    {s32(game::exe::fn::sound::BSP_VoicePanel_ResetRow), "auto_sound", "VoicePanel_ResetRow", enter_5B8A00},
+    {EXE_ROW(fn::sound::fn_5B8DD0), "auto_sound", "function_5B8DD0", GAME_MEMBER(function_5B8DD0)},
 };
 extern "C" const x32::Fn k3a_005B8DD0 = GAME_MEMBER(function_5B8DD0); extern "C" void k3_005B8DD0(x32::Cpu& c) { k3a_005B8DD0(c); }   // K3 direct target
 const bool installed = install(rows);

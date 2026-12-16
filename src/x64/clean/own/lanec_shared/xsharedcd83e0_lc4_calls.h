@@ -4,10 +4,10 @@
 #include "xsharedcd83e0_lc4_types.h"
 
 namespace game::xsharedcd83e0_lc4 {
-constexpr u32 kFunction_CE0EE0 = 0xCE0EE0;
-constexpr u32 kFunction_CE0EF0 = 0xCE0EF0;
+constexpr u32 kFunction_CE0EE0 = game::exe::fn::shared::fn_CE0EE0;
+constexpr u32 kFunction_CE0EF0 = game::exe::fn::shared::fn_CE0EF0;
 namespace exe {
-inline s32 Mit_PoolAllocator_480_32_Construct(Word self) { return call<s32>(0xB8D580, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 Mit_PoolAllocator_480_32_Construct(Word self) { return call<s32>(game::exe::fn::other::Mit_PoolAllocator_480_32_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

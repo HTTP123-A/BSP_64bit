@@ -12,8 +12,8 @@ void enter_CD90B7(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCE1118u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCD90C1u);
+    word4 = game::exe::fn::shared::fn_CE1118;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CD90B7 + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -23,7 +23,7 @@ void function_CD90D0() {
     if (g_109E9C0 != 0) return;
     g_109E9C0 = 1;
     g_109E9D0 = kText_cShaderTextureSource;
-    exe::TypeInfo_InitializeShaderDataSource(0xF8D428u);
+    exe::TypeInfo_InitializeShaderDataSource(game::exe::var::data::sceneTypes);
     auto* typeId = g_F8D42C.get();
     g_109E9C8 = g_F8D428;
     g_109E9CC.address = addressOf(typeId);
@@ -34,8 +34,8 @@ void function_CD90D0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD90B7, "lanec_shared", "sub_CD90B7", enter_CD90B7},
-    {0xCD90D0, "lanec_shared", "function_CD90D0", GAME_STDCALL(function_CD90D0)},
+    {s32(game::exe::fn::shared::fn_CD90B7), "lanec_shared", "sub_CD90B7", enter_CD90B7},
+    {EXE_ROW(fn::shared::function_CD90D0), "lanec_shared", "function_CD90D0", GAME_STDCALL(function_CD90D0)},
 };
 const bool installed = install(rows);
 }  // namespace

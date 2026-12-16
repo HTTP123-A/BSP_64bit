@@ -29,7 +29,7 @@ void HudSubmarineScreen_LoadLayout(HudSubmarineScreen* self, s32 extra) {
 void enter_650B90(Cpu& c) { enterPrivate(c, 0, [&] { return HudSubmarineScreen_LoadLayout(incoming<HudSubmarineScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x650B90, "auto_ships", "HudSubmarineScreen_LoadLayout", enter_650B90},
+    {s32(game::exe::fn::ships::BSP_HudSubmarineScreen_LoadLayout), "auto_ships", "HudSubmarineScreen_LoadLayout", enter_650B90},
 };
 const bool installed = install(rows);
 }  // namespace

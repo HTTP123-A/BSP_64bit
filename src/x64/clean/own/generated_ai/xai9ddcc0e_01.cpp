@@ -13,7 +13,7 @@ void ShipAiDebug_Draw(ShipAiDebug* self) {
     debugDraw2.field_8 = 1.0f;
     debugDraw2.field_C = 1.0f;
     if (!(g_F8A700 & 1)) {
-        global<u32>(0xF8A700) |= 1;
+        global<u32>(game::exe::var::data::data_F8A700) |= 1;
         g_F8A6F0 = 1.0f;
         g_F8A6F4 = 1.0f;
         g_F8A6F8 = 0.0f;
@@ -24,13 +24,13 @@ void ShipAiDebug_Draw(ShipAiDebug* self) {
     const float x_190 = self->field_190;
     debugDraw.field_4 = 0.0f;
     debugDraw.field_8 = x_190;
-    exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A6F0u, 5.0f, &debugDraw2, 1);
+    exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A6F0, 5.0f, &debugDraw2, 1);
     debugDraw2.field_0 = 1.0f;
     debugDraw2.field_4 = 1.0f;
     debugDraw2.field_8 = 1.0f;
     debugDraw2.field_C = 1.0f;
     if (!(g_F8A700 & 1)) {
-        global<u32>(0xF8A700) |= 1;
+        global<u32>(game::exe::var::data::data_F8A700) |= 1;
         g_F8A6F0 = 1.0f;
         g_F8A6F4 = 1.0f;
         g_F8A6F8 = 0.0f;
@@ -39,7 +39,7 @@ void ShipAiDebug_Draw(ShipAiDebug* self) {
     debugDraw.field_0 = self->field_194;
     debugDraw.field_4 = 0.0f;
     debugDraw.field_8 = self->field_198;
-    exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A6F0u, 5.0f, &debugDraw2, 1);
+    exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A6F0, 5.0f, &debugDraw2, 1);
     auto* child_3FC = self->field_3FC.get();
     if (child_3FC) {
         const s32 global_E0E300 = g_E0E300;
@@ -47,7 +47,7 @@ void ShipAiDebug_Draw(ShipAiDebug* self) {
             auto* shipAiDebug = self->field_2FC == 0 ? self->shipAiDebug_2F4.get() : self->shipAiDebug_2F8.get();
             exe::ShipAiDebug_DrawPlan(shipAiDebug);
             if (!(g_F8A6EC & 1)) {
-                global<u32>(0xF8A6EC) |= 1;
+                global<u32>(game::exe::var::data::data_F8A6EC) |= 1;
                 g_F8A6DC = 0.0f;
                 g_F8A6E0 = 1.0f;
                 g_F8A6E4 = 1.0f;
@@ -61,9 +61,9 @@ void ShipAiDebug_Draw(ShipAiDebug* self) {
             debugDraw.field_0 = 0.0f;
             debugDraw.field_8 = 0.0f;
             debugDraw2.field_8 = x_1902;
-            exe::DebugDraw_CircleAroundAxis(&debugDraw2, &debugDraw, x_3C8, 0xF8A6DCu, 64);
+            exe::DebugDraw_CircleAroundAxis(&debugDraw2, &debugDraw, x_3C8, game::exe::var::data::data_F8A6DC, 64);
             if (!(g_F8A6EC & 1)) {
-                global<u32>(0xF8A6EC) |= 1;
+                global<u32>(game::exe::var::data::data_F8A6EC) |= 1;
                 g_F8A6DC = 0.0f;
                 g_F8A6E0 = 1.0f;
                 g_F8A6E4 = 1.0f;
@@ -77,23 +77,23 @@ void ShipAiDebug_Draw(ShipAiDebug* self) {
             debugDraw2.field_0 = 0.0f;
             debugDraw2.field_8 = 0.0f;
             debugDraw.field_8 = x_198;
-            exe::DebugDraw_CircleAroundAxis(&debugDraw, &debugDraw2, x_3C82, 0xF8A6DCu, 64);
+            exe::DebugDraw_CircleAroundAxis(&debugDraw, &debugDraw2, x_3C82, game::exe::var::data::data_F8A6DC, 64);
             if (!(g_F8A6B0 & 1)) {
-                global<u32>(0xF8A6B0) |= 1;
+                global<u32>(game::exe::var::data::data_F8A6B0) |= 1;
                 g_F8A6A0 = 1.0f;
                 g_F8A6A4 = 0.0f;
                 g_F8A6A8 = 0.0f;
                 g_F8A6AC = 1.0f;
             }
-            exe::AvoidZoneDebug_DrawSelectedSegments(&self->field_A3C, 0xF8A6A0u);
+            exe::AvoidZoneDebug_DrawSelectedSegments(&self->field_A3C, game::exe::var::data::data_F8A6A0);
             if (!(g_F8A700 & 1)) {
-                global<u32>(0xF8A700) |= 1;
+                global<u32>(game::exe::var::data::data_F8A700) |= 1;
                 g_F8A6F0 = 1.0f;
                 g_F8A6F4 = 1.0f;
                 g_F8A6F8 = 0.0f;
                 g_F8A6FC = 1.0f;
             }
-            exe::AvoidZoneDebug_DrawSelectedSegments(&self->field_A5C, 0xF8A6F0u);
+            exe::AvoidZoneDebug_DrawSelectedSegments(&self->field_A5C, game::exe::var::data::data_F8A6F0);
             if (self->field_A90 != 0) {
                 auto* colourRecordA = exe::ShipAiDebug_ColourRecordA();
                 exe::DebugDraw_WireSphereMarker(&self->field_A94, exe::ShipAiDebug_ColourRecordB(), 5.0f, colourRecordA, 1);
@@ -774,7 +774,7 @@ void ShipAi_BuildThrottleCostProfile(ShipAi* self, float x1) {
                     if (!(local2.field_0 >= 0.0f)) break;
                 }
                 x14 = -2.0f;
-                value6 = 0x3f7ae148;
+                value6 = floatBits(0.98f);
                 exe::ShipAi_AddThrottleProfileBand(shipAi, x14, value6, 10);
                 return;
             } while (false);
@@ -1112,7 +1112,7 @@ u8 ShipAi_RequestPathPlan(ShipAi* self, Vector2f* vector2f, Object_29* object, s
             auto* singleton2 = exe::AvoidZoneManager_GetSingleton(0);
             auto* groupForLayerOrBelow = exe::AvoidZoneManager_GroupForLayerOrBelow(singleton2, self->field_38);
             if (!groupForLayerOrBelow) break;
-            exe::AvoidZoneGroup_NearestBoundaryPoint(groupForLayerOrBelow, &vector2f2.field_8, &vector2f2, 0x47c35000, 1.0f);
+            exe::AvoidZoneGroup_NearestBoundaryPoint(groupForLayerOrBelow, &vector2f2.field_8, &vector2f2, s32(floatBits(1e+05f)), 1.0f);
             at<float>(&vector2f2, 24) = vector2f2.field_8 - vector2f2.field_0;
             vector2f2.field_1C = floatOf(vector2f2.field_C) - vector2f2.field_4;
             lengthWithCutoff = exe::Vector2f_LengthWithCutoff(&vector2f2.field_18);
@@ -1476,7 +1476,7 @@ ShipAi* ShipAi_NavigationBlockConstruct(ShipAi* self, EntityPose* ship) {
     if (x2 > x) x = x2;
     self->field_3D4 = x;
     self->field_3D8 = 1.5f * x;
-    const float result2 = exe::ShipClass_TurnCircleRadiusAtThrottle(entityPose_3FC->shipClass_538, 0x3f666666);
+    const float result2 = exe::ShipClass_TurnCircleRadiusAtThrottle(entityPose_3FC->shipClass_538, s32(floatBits(0.9f)));
     auto* entityPose_3FC2 = self->entityPose_3FC.get();
     self->field_3CC = result2;
     float x_4F8 = entityPose_3FC2->shipClass_538->field_4F8;
@@ -1519,18 +1519,18 @@ void enter_9DE2F0(Cpu& c) { enterPrivate(c, 0, [&] { return ShipAi_RebuildHullGe
 void enter_9E2F10(Cpu& c) { enterPrivate(c, 1, [&] { return ShipAiGoalMember_OnObservedReleased(incoming<ShipAi*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_22*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9DDCC0, "auto_ai", "ShipAiDebug_Draw", GAME_MEMBER(ShipAiDebug_Draw)},
-    {0x9DE2F0, "auto_ai", "ShipAi_RebuildHullGeometry", enter_9DE2F0},
-    {0x9DFCB0, "auto_ai", "ShipAi_NavigationBlockSeedDefaults", GAME_MEMBER(ShipAi_NavigationBlockSeedDefaults)},
-    {0x9E0130, "auto_ai", "Unknown_Dtor", GAME_MEMBER(Unknown_Dtor)},
-    {0x9E0270, "auto_ai", "ShipAi_HullPreStep", GAME_MEMBER(ShipAi_HullPreStep)},
-    {0x9E04E0, "auto_ai", "ShipAi_BuildThrottleCostProfile", GAME_MEMBER(ShipAi_BuildThrottleCostProfile)},
-    {0x9E2F10, "auto_ai", "ShipAiGoalMember_OnObservedReleased", enter_9E2F10},
-    {0x9E3330, "auto_ai", "ShipAiPathSearch_ExpandEdge", GAME_MEMBER(ShipAiPathSearch_ExpandEdge)},
-    {0x9E3780, "auto_ai", "ShipAi_RequestPathPlan", GAME_MEMBER(ShipAi_RequestPathPlan)},
-    {0x9E3C00, "auto_ai", "ShipAiPathPlan_NextPathPoint", GAME_MEMBER(ShipAiPathPlan_NextPathPoint)},
-    {0x9E4330, "auto_ai", "ShipAi_NavigationBlockConstruct", GAME_MEMBER(ShipAi_NavigationBlockConstruct)},
-    {0x9E4920, "auto_ai", "function_9E4920", GAME_MEMBER(function_9E4920)},
+    {EXE_ROW(fn::ai::ShipAiDebug_Draw), "auto_ai", "ShipAiDebug_Draw", GAME_MEMBER(ShipAiDebug_Draw)},
+    {s32(game::exe::fn::ships::BSP_ShipAi_RebuildHullGeometry), "auto_ai", "ShipAi_RebuildHullGeometry", enter_9DE2F0},
+    {EXE_ROW(fn::ships::BSP_ShipAi_NavigationBlockSeedDefaults), "auto_ai", "ShipAi_NavigationBlockSeedDefaults", GAME_MEMBER(ShipAi_NavigationBlockSeedDefaults)},
+    {EXE_ROW(fn::other::Unknown_Dtor_009e0130), "auto_ai", "Unknown_Dtor", GAME_MEMBER(Unknown_Dtor)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_HullPreStep), "auto_ai", "ShipAi_HullPreStep", GAME_MEMBER(ShipAi_HullPreStep)},
+    {EXE_ROW(fn::planes::BSP_ShipAi_BuildThrottleCostProfile), "auto_ai", "ShipAi_BuildThrottleCostProfile", GAME_MEMBER(ShipAi_BuildThrottleCostProfile)},
+    {s32(game::exe::fn::ships::BSP_ShipAiGoalMember_OnObservedReleased), "auto_ai", "ShipAiGoalMember_OnObservedReleased", enter_9E2F10},
+    {EXE_ROW(fn::ships::BSP_ShipAiPathSearch_ExpandEdge), "auto_ai", "ShipAiPathSearch_ExpandEdge", GAME_MEMBER(ShipAiPathSearch_ExpandEdge)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_RequestPathPlan), "auto_ai", "ShipAi_RequestPathPlan", GAME_MEMBER(ShipAi_RequestPathPlan)},
+    {EXE_ROW(fn::shipAiPathPlan::nextPathPoint), "auto_ai", "ShipAiPathPlan_NextPathPoint", GAME_MEMBER(ShipAiPathPlan_NextPathPoint)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_NavigationBlockConstruct), "auto_ai", "ShipAi_NavigationBlockConstruct", GAME_MEMBER(ShipAi_NavigationBlockConstruct)},
+    {EXE_ROW(fn::ai::function_9E4920), "auto_ai", "function_9E4920", GAME_MEMBER(function_9E4920)},
 };
 extern "C" const x32::Fn k3a_009DFCB0 = GAME_MEMBER(ShipAi_NavigationBlockSeedDefaults); extern "C" void k3_009DFCB0(x32::Cpu& c) { k3a_009DFCB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E0130 = GAME_MEMBER(Unknown_Dtor); extern "C" void k3_009E0130(x32::Cpu& c) { k3a_009E0130(c); }   // K3 direct target

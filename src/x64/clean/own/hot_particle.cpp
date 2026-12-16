@@ -1,6 +1,7 @@
 // hot_particle.cpp - one particle that always faces the camera: where it is by now, how it looks, and its four corners in the vertex buffer.
 // Every property of a particle kind is a curve over the share of its life (0 .. 100).
 #include "hot_entry.h"
+#include "exe/addresses.h"
 
 namespace {
 using namespace hot;
@@ -98,7 +99,6 @@ AT(Particle, picture, 0x30); AT(Particle, light, 0x60); static_assert(sizeof(Par
 struct ViewAxis { u8 unknown00[0x10]; Vec3 towardsCamera; };
 struct Scenery { u8 unknown00[0x1C]; Ref<Camera> camera; };
 
-constexpr u32 kWind = 0xE13028, kScenery = 0xF8C274, kMakeView = 0xB6FCB0, kSetLightColour = 0x4B62E0, kRandom = 0xBD2FC0;
 constexpr float kPi = 3.14159274f, kDegree = kPi / 180.0f, kFaintest = 0.004f, kNotWorthDrawing = 0.007f, kSmallestLight = 0.01f;
 constexpr u16 kHalfOne = 0x3C00;
 
@@ -116,7 +116,7 @@ float advancePicture(Cpu& c, Particle& p) {
     if (std::fmod(now, 1.0f) + step > 1.0f) {
         p.picture = p.nextPicture;
         const u32 choice = static_cast<u32>(kind.lastPicture - kind.firstPicture + 1);
-        p.nextPicture = std::fmod(p.picture, 1.0f) + static_cast<float>(static_cast<s32>(callGame(c, kRandom, {}) % choice + kind.firstPicture));
+        p.nextPicture = std::fmod(p.picture, 1.0f) + static_cast<float>(static_cast<s32>(callGame(c, ::game::exe::fn::random::bits, {}) % choice + kind.firstPicture));
     }
     return step;
 }
@@ -131,14 +131,14 @@ void moveParticle(Particle& p, const SpriteKind& kind, const Vec3& towardsCamera
     const auto way = [&](const Ref<Curve>& speed, float share) { return splat(speed->areaUntil(time) * life * share); };
     __m128 place = _mm_add_ps(load3(&p.start), _mm_mul_ps(load3(&p.direction), way(kind.ownSpeed, 1.0f)));
     place = _mm_add_ps(place, _mm_mul_ps(load3(&towardsCamera), way(kind.cameraSpeed, p.cameraShare)));
-    place = _mm_add_ps(place, _mm_mul_ps(load3(&global<Vec3>(kWind)), way(kind.windSpeed, p.windShare)));
+    place = _mm_add_ps(place, _mm_mul_ps(load3(&global<Vec3>(::game::exe::var::effects::wind)), way(kind.windSpeed, p.windShare)));
     if (kind.secondSpeed) place = _mm_add_ps(place, _mm_mul_ps(load3(&p.secondDirection), way(kind.secondSpeed, 1.0f)));
     store3(&p.place, place);
 }
 // a particle that fills the screen is not drawn: 1 far away .. 0
 float nearFade(Cpu& c, const Vec3& place, float size, float scale) {
-    Camera& camera = *global<Ref<Scenery>>(kScenery)->camera.get();
-    if ((camera.flags & kInverseReady) == 0) callGame(c, kMakeView, {}, addressOf(&camera));
+    Camera& camera = *global<Ref<Scenery>>(::game::exe::var::effects::particleWorld)->camera.get();
+    if ((camera.flags & kInverseReady) == 0) callGame(c, ::game::exe::fn::cameraInput::viewOfCamera, {}, addressOf(&camera));
     const float clear = 1.0f - limit(size * scale / depthOf(place, camera.inverseWorld));
     return clear * clear;
 }
@@ -150,7 +150,7 @@ void shineLight(Cpu& c, const Particle& p, SpriteModel& model, const float (&col
         at = _mm_add_ps(at, load3(&model.place()));
     }
     store3(&light.at, at);
-    callGame(c, kSetLightColour, {addressOf(colour)}, addressOf(&light));
+    callGame(c, ::game::exe::fn::effects::lightColour, {addressOf(colour)}, addressOf(&light));
     light.radius = std::max(size, kSmallestLight);
 }
 u32 packColour(const float (&colour)[4], float opacity, bool additive) {

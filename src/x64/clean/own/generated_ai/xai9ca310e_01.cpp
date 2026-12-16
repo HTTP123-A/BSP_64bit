@@ -17,7 +17,7 @@ void BotApproachStrafe_SeedGlide(BotApproachStrafe* self) {
     const float x = float(std::atan2(double(self->field_C->field_398), double(self->field_34)));
     float x_E0 = self->field_14->field_E0;
     if (x_E0 > x) x_E0 = x;
-    const float x2 = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 0x3f99999a) * x_E0;
+    const float x2 = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), s32(floatBits(1.2f))) * x_E0;
     self->field_2C = x2;
     self->field_30 = exe::Math_TangentX87Float(x2);
     const float uniformFloatRange = exe::Random_UniformFloatRange(1, -1e+01f, 4e+01f);
@@ -60,7 +60,7 @@ s32 BotStateStrafeGoTowards_Enter(BotTaskStrafe* self) {
     exe::BotApproachStrafe_SeedGlide(self->field_4.botTask_0);
     auto* botTask_0 = as<BotApproachStrafe>(self->field_4.botTask_0.get());
     auto* child_8 = botTask_0->field_8.get();
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 0x3f8ccccd);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), s32(floatBits(1.1f)));
     botTask_0->field_48 = uniformFloatRange * child_8->field_18C;
     return exe::BotApproachStrafe_RearmTargetPoint(self->field_4.botTask_0);
 }
@@ -96,7 +96,7 @@ float BotApproachStrafe_HorizontalDistanceToAim(BotApproachStrafe* self, BotTask
 void BotStateStrafeAim_Enter(BotTaskStrafe* self) {
     self->field_1D = 0;
     self->field_1C = 0;
-    self->field_18 = exe::Random_UniformFloatRange(1, 0x3e4ccccd, 0x3f4ccccd);
+    self->field_18 = exe::Random_UniformFloatRange(1, s32(floatBits(0.2f)), s32(floatBits(0.8f)));
 }
 
 // 9CB1B0
@@ -205,7 +205,7 @@ BotStateStrafeGoAway* BotStateStrafeGoAway_Construct(BotStateStrafeGoAway* self,
     self->field_3C = exe::Random_UniformFloatRange(1, 0, 5.0f);
     self->field_40 = 1.0f;
     self->field_44 = -exe::Random_UniformFloatRange(1, 0, 1.0f);
-    self->field_18 = exe::Random_UniformFloatRange(1, 0x3e99999a, 0x3f666666);
+    self->field_18 = exe::Random_UniformFloatRange(1, s32(floatBits(0.3f)), s32(floatBits(0.9f)));
     return self;
 }
 
@@ -262,7 +262,7 @@ void BotStateStrafeGoAway_Enter(BotStateStrafeGoAway* self) {
                     const double value_100 = ownerBot2->field_100;
                     local.field_0 = float(local.field_0 - 50.0);
                     if (local.field_0 > value_100) {
-                        const double value = float(double(exe::Random_UniformFloatRange(1, 0.5f, 0x3f333333)) * floatOf(value_34));
+                        const double value = float(double(exe::Random_UniformFloatRange(1, 0.5f, s32(floatBits(0.7f)))) * floatOf(value_34));
                         const s32 allocate2 = addressOf(allocate(44u));
                         local.field_0 = floatOf(allocate2);
                         s32 construct{};
@@ -305,18 +305,18 @@ void BotStateStrafeGoAway_Enter(BotStateStrafeGoAway* self) {
 void enter_9CAD00(Cpu& c) { enterPrivate(c, 0, [&] { return BotApproachStrafe_HorizontalDistanceToAim(incoming<BotApproachStrafe*>(c.ecx), incoming<BotTask*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x9CA310, "auto_ai", "BotApproachStrafe_TargetNotBomberKind", GAME_MEMBER(BotApproachStrafe_TargetNotBomberKind)},
-    {0x9CA3B0, "auto_ai", "BotApproachStrafe_SeedGlide", GAME_MEMBER(BotApproachStrafe_SeedGlide)},
-    {0x9CA680, "auto_ai", "BotApproachStrafe_GetTargetPoint", GAME_MEMBER(BotApproachStrafe_GetTargetPoint)},
-    {0x9CA780, "auto_ai", "BotApproachStrafe_RearmTargetPoint", GAME_MEMBER(BotApproachStrafe_RearmTargetPoint)},
-    {0x9CA820, "auto_ai", "BotStateStrafeGoTowards_Enter", GAME_MEMBER(BotStateStrafeGoTowards_Enter)},
-    {0x9CAC80, "auto_ai", "BotStateStrafeAttackRun_Construct", GAME_MEMBER(BotStateStrafeAttackRun_Construct)},
-    {0x9CAD00, "auto_ai", "BotApproachStrafe_HorizontalDistanceToAim", enter_9CAD00},
-    {0x9CB0F0, "auto_ai", "BotStateStrafeAim_Enter", GAME_MEMBER(BotStateStrafeAim_Enter)},
-    {0x9CB1B0, "auto_ai", "BotStateStrafeAim_Tick", GAME_MEMBER(BotStateStrafeAim_Tick)},
-    {0x9CB500, "auto_ai", "BotStateStrafeGoAway_Construct", GAME_MEMBER(BotStateStrafeGoAway_Construct)},
-    {0x9CB650, "auto_ai", "BotStateStrafeGoAway_ReplanPitch", GAME_MEMBER(BotStateStrafeGoAway_ReplanPitch)},
-    {0x9CB8B0, "auto_ai", "BotStateStrafeGoAway_Enter", GAME_MEMBER(BotStateStrafeGoAway_Enter)},
+    {EXE_ROW(fn::ai::BotApproachStrafe_TargetNotBomberKind), "auto_ai", "BotApproachStrafe_TargetNotBomberKind", GAME_MEMBER(BotApproachStrafe_TargetNotBomberKind)},
+    {EXE_ROW(fn::other::BSP_BotApproachStrafe_SeedGlide), "auto_ai", "BotApproachStrafe_SeedGlide", GAME_MEMBER(BotApproachStrafe_SeedGlide)},
+    {EXE_ROW(fn::ai::BotApproachStrafe_GetTargetPoint), "auto_ai", "BotApproachStrafe_GetTargetPoint", GAME_MEMBER(BotApproachStrafe_GetTargetPoint)},
+    {EXE_ROW(fn::ai::BSP_BotApproachStrafe_RearmTargetPoint), "auto_ai", "BotApproachStrafe_RearmTargetPoint", GAME_MEMBER(BotApproachStrafe_RearmTargetPoint)},
+    {EXE_ROW(fn::ai::BotStateStrafeGoTowards_Enter), "auto_ai", "BotStateStrafeGoTowards_Enter", GAME_MEMBER(BotStateStrafeGoTowards_Enter)},
+    {EXE_ROW(fn::ai::BSP_BotStateStrafeAttackRun_Construct), "auto_ai", "BotStateStrafeAttackRun_Construct", GAME_MEMBER(BotStateStrafeAttackRun_Construct)},
+    {s32(game::exe::fn::other::BSP_BotApproachStrafe_HorizontalDistanceToAim), "auto_ai", "BotApproachStrafe_HorizontalDistanceToAim", enter_9CAD00},
+    {EXE_ROW(fn::ai::BotStateStrafeAim_Enter), "auto_ai", "BotStateStrafeAim_Enter", GAME_MEMBER(BotStateStrafeAim_Enter)},
+    {EXE_ROW(fn::ai::BotStateStrafeAim_Tick), "auto_ai", "BotStateStrafeAim_Tick", GAME_MEMBER(BotStateStrafeAim_Tick)},
+    {EXE_ROW(fn::other::BSP_BotStateStrafeGoAway_Construct), "auto_ai", "BotStateStrafeGoAway_Construct", GAME_MEMBER(BotStateStrafeGoAway_Construct)},
+    {EXE_ROW(fn::other::BSP_BotStateStrafeGoAway_ReplanPitch), "auto_ai", "BotStateStrafeGoAway_ReplanPitch", GAME_MEMBER(BotStateStrafeGoAway_ReplanPitch)},
+    {EXE_ROW(fn::ai::BotStateStrafeGoAway_Enter), "auto_ai", "BotStateStrafeGoAway_Enter", GAME_MEMBER(BotStateStrafeGoAway_Enter)},
 };
 extern "C" const x32::Fn k3a_009CA3B0 = GAME_MEMBER(BotApproachStrafe_SeedGlide); extern "C" void k3_009CA3B0(x32::Cpu& c) { k3a_009CA3B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009CA780 = GAME_MEMBER(BotApproachStrafe_RearmTargetPoint); extern "C" void k3_009CA780(x32::Cpu& c) { k3a_009CA780(c); }   // K3 direct target

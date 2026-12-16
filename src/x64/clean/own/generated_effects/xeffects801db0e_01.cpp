@@ -8,7 +8,7 @@ namespace {
 // 801DB0
 RainModel* RainModel_ScalarDeletingDestructor(RainModel* self, u32 arg1) {
     exe::RainModel_Destruct(self);
-    if (arg1 & 1) exe::Mit_PoolAllocator_532_2_Free(0xF87478u, self);
+    if (arg1 & 1) exe::Mit_PoolAllocator_532_2_Free(game::exe::var::data::data_F87478, self);
     return self;
 }
 
@@ -530,18 +530,18 @@ Object_40* function_81DBD0(Object_39* self, Object_40* object, s32 arg2, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0x801DB0, "auto_effects", "RainModel_ScalarDeletingDestructor", GAME_MEMBER(RainModel_ScalarDeletingDestructor)},
-    {0x802170, "auto_effects", "function_802170", GAME_MEMBER(function_802170)},
-    {0x802250, "auto_effects", "RainModel_Construct", GAME_MEMBER(RainModel_Construct)},
-    {0x80FF80, "auto_effects", "UnitMessage_HullImpactEffect_Construct", GAME_MEMBER(UnitMessage_HullImpactEffect_Construct)},
-    {0x815AA0, "auto_effects", "UnitInstance_PublishEffectIntensity", GAME_MEMBER(UnitInstance_PublishEffectIntensity)},
-    {0x818100, "auto_effects", "UnitPoseHistoryRing_Destruct", GAME_MEMBER(UnitPoseHistoryRing_Destruct)},
-    {0x818110, "auto_effects", "ShipExplosionFailureTask_Construct", GAME_MEMBER(ShipExplosionFailureTask_Construct)},
-    {0x818290, "auto_effects", "ShipExplosionFailureTask_Destruct", GAME_MEMBER(ShipExplosionFailureTask_Destruct)},
-    {0x818970, "auto_effects", "ShipUnit_StopWreckEffects", GAME_MEMBER(ShipUnit_StopWreckEffects)},
-    {0x81B630, "auto_effects", "ShipSectionFailure_FireEffectAndEvent", GAME_MEMBER(ShipSectionFailure_FireEffectAndEvent)},
-    {0x81C830, "auto_effects", "UnitInstance_ApplyControlledEffectScalar", GAME_MEMBER(UnitInstance_ApplyControlledEffectScalar)},
-    {0x81DBD0, "auto_effects", "function_81DBD0", GAME_MEMBER(function_81DBD0)},
+    {EXE_ROW(fn::effects::RainModel_ScalarDeletingDestructor), "auto_effects", "RainModel_ScalarDeletingDestructor", GAME_MEMBER(RainModel_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::effects::fn_802170), "auto_effects", "function_802170", GAME_MEMBER(function_802170)},
+    {EXE_ROW(fn::models::BSP_RainModel_Construct), "auto_effects", "RainModel_Construct", GAME_MEMBER(RainModel_Construct)},
+    {EXE_ROW(fn::unitMessage::hullImpactEffectConstruct), "auto_effects", "UnitMessage_HullImpactEffect_Construct", GAME_MEMBER(UnitMessage_HullImpactEffect_Construct)},
+    {EXE_ROW(fn::effects::UnitInstance_PublishEffectIntensity), "auto_effects", "UnitInstance_PublishEffectIntensity", GAME_MEMBER(UnitInstance_PublishEffectIntensity)},
+    {EXE_ROW(fn::effects::UnitPoseHistoryRing_Destruct), "auto_effects", "UnitPoseHistoryRing_Destruct", GAME_MEMBER(UnitPoseHistoryRing_Destruct)},
+    {EXE_ROW(fn::failure::startExplosionTask), "auto_effects", "ShipExplosionFailureTask_Construct", GAME_MEMBER(ShipExplosionFailureTask_Construct)},
+    {EXE_ROW(fn::effects::ShipExplosionFailureTask_Destruct), "auto_effects", "ShipExplosionFailureTask_Destruct", GAME_MEMBER(ShipExplosionFailureTask_Destruct)},
+    {EXE_ROW(fn::ships::BSP_ShipUnit_StopWreckEffects), "auto_effects", "ShipUnit_StopWreckEffects", GAME_MEMBER(ShipUnit_StopWreckEffects)},
+    {EXE_ROW(fn::effects::ShipSectionFailure_FireEffectAndEvent), "auto_effects", "ShipSectionFailure_FireEffectAndEvent", GAME_MEMBER(ShipSectionFailure_FireEffectAndEvent)},
+    {EXE_ROW(fn::effects::UnitInstance_ApplyControlledEffectScalar), "auto_effects", "UnitInstance_ApplyControlledEffectScalar", GAME_MEMBER(UnitInstance_ApplyControlledEffectScalar)},
+    {EXE_ROW(fn::effects::fn_81DBD0), "auto_effects", "function_81DBD0", GAME_MEMBER(function_81DBD0)},
 };
 extern "C" const x32::Fn k3a_00802170 = GAME_MEMBER(function_802170); extern "C" void k3_00802170(x32::Cpu& c) { k3a_00802170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00802250 = GAME_MEMBER(RainModel_Construct); extern "C" void k3_00802250(x32::Cpu& c) { k3a_00802250(c); }   // K3 direct target

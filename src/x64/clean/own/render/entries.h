@@ -20,7 +20,6 @@ inline bool isBeforeByDistance(const Entry* a, const Entry* b) {                
     const s32 x = effectOf(*a).order, y = effectOf(*b).order;
     return x != y ? x < y : a->distance > b->distance;
 }
-inline constexpr u32 kByOrder = 0xB51B00, kByDistance = 0xB51AB0;               // the two ways, as the game names them: by address
 inline void setOrder(Entry& entry) {                                             // effect, then texture, then group: fewest changes of state; then near to far
     constexpr u32 kNumberAt = 0x20;
     const Material& material = *entry.section->material.get();
@@ -39,10 +38,9 @@ inline u64 keyByDistance(const Entry& entry) {                                  
 }
 inline u64 keyOf(const Entry& entry, s32 kind) { return kind == kSolid ? keyByOrder(entry) : keyByDistance(entry); }
 inline bool isSorted(s32 kind) {                                          // the game may turn the sorting of a list off
-    constexpr u32 kHowToSort = 0xB1CB30;
     u8 answer[4] = {};
     u32 unknown = 0;
-    call(kHowToSort, call<void*>(calls::kCommandQueue, 0), {kind, answer, &unknown});
+    call(::game::exe::fn::render::howToSort, call<void*>(::game::exe::fn::render::commandQueue, 0), {kind, answer, &unknown});
     return answer[0] != 0;
 }
 }  // namespace game::render

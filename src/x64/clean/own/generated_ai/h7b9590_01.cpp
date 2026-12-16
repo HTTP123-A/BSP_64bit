@@ -28,7 +28,7 @@ void UnitInstance_RetireAiSubNodes(UnitInstance* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7B9590, "auto_ai", "UnitInstance_RetireAiSubNodes", GAME_MEMBER(UnitInstance_RetireAiSubNodes)},
+    {EXE_ROW(fn::ai::UnitInstance_RetireAiSubNodes), "auto_ai", "UnitInstance_RetireAiSubNodes", GAME_MEMBER(UnitInstance_RetireAiSubNodes)},
 };
 const bool installed = install(rows);
 }  // namespace

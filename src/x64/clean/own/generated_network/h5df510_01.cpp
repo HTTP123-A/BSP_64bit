@@ -104,7 +104,7 @@ u64 MultiGameLobby_ReadVehicleClassTypes(s32 choice) {
 }
 
 x32::Rep rows[] = {
-    {0x5DF510, "auto_network", "MultiGameLobby_ReadVehicleClassTypes", GAME_STDCALL(MultiGameLobby_ReadVehicleClassTypes)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_ReadVehicleClassTypes), "auto_network", "MultiGameLobby_ReadVehicleClassTypes", GAME_STDCALL(MultiGameLobby_ReadVehicleClassTypes)},
 };
 const bool installed = install(rows);
 }  // namespace

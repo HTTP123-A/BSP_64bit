@@ -231,10 +231,10 @@ void DownloadManager_Destruct(DownloadManager* self) {
                 sizedStoragePool = pointer<SizedStoragePool>(0x1);
             }
             else {
-                if (!characters2) characters2 = pointer<char>(0xF8A308);
-                p = characters ? characters : pointer<char>(0xF8A308);
+                if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_F8A308);
+                p = characters ? characters : pointer<char>(game::exe::var::data::data_F8A308);
                 exe::function_4254B0(characters2, kText_Unmount_active_content_dir_s_mpkg_s, p, characters2);
-                string4.construct(pointer<char>(0xCE3A70u));
+                string4.construct(pointer<char>(game::exe::var::strings::dot));
                 at<s32>(&string, 8) = addressOf(&string4);
                 string.length = 0;
                 string.characters.address = 0;
@@ -247,7 +247,7 @@ void DownloadManager_Destruct(DownloadManager* self) {
                 string6.destroy();
                 string4.destroy();
                 if (string2.length != 0) {
-                    string5.construct(pointer<char>(0xCE3A70u));
+                    string5.construct(pointer<char>(game::exe::var::strings::dot));
                     exe::UnmountNativeVfsName(g_109CEEC, &string2, &string5);
                     string5.destroy();
                 }
@@ -265,7 +265,7 @@ void DownloadManager_Destruct(DownloadManager* self) {
         auto* object = as<Object_12>(advance(data, j * 24));
         if (at<u8>(data, j * 24 + 17) != 0) {
             s32 value_C = object->field_C;
-            if (value_C == 0) value_C = 0xf8a308;
+            if (value_C == 0) value_C = game::exe::var::data::data_F8A308;
             exe::function_4254B0_2(value_C, kText_Remove_active_content_package_s, value_C);
             exe::VFS_RemoveContentPackageName(g_109CEEC, advance(self->directories20.data.get(), j * 24 + 8));
         }
@@ -372,7 +372,7 @@ BotCondition* BotCondition_CreateFromArchive(BotCondition* self) {
                             if (exe::NativeString_EqualsCStringInsensitive(&string, kText_farAway)) {
                                 auto* allocate3 = as<BotCondition>(allocate(44u));
                                 if (allocate3) {
-                                    allocate2 = exe::BotCondition_PointDistance_Construct(allocate3, 0, 0xF87574u, 0);
+                                    allocate2 = exe::BotCondition_PointDistance_Construct(allocate3, 0, game::exe::var::nowhere, 0);
                                     break;
                                 }
                             }
@@ -433,17 +433,17 @@ void PakArchiveRegistryLifetimeBase_Destructor(PakArchiveRegistryLifetimeBase* s
 }
 
 x32::Rep rows[] = {
-    {0x994850, "auto_save", "ContentPackageRecord_CopyConstruct", GAME_MEMBER(ContentPackageRecord_CopyConstruct)},
-    {0x994920, "auto_save", "ContentPackageArray_Reserve", GAME_MEMBER(ContentPackageArray_Reserve)},
-    {0x994A00, "auto_save", "ContentPackageArray_PushBack", GAME_MEMBER(ContentPackageArray_PushBack)},
-    {0x994A80, "auto_save", "ContentPackageArray_Resize", GAME_MEMBER(ContentPackageArray_Resize)},
-    {0x994F40, "auto_save", "DownloadManager_RefreshLicenses", GAME_MEMBER(DownloadManager_RefreshLicenses)},
-    {0x995150, "auto_save", "DownloadManager_Destruct", GAME_MEMBER(DownloadManager_Destruct)},
-    {0x9954E0, "auto_save", "DownloadManager_UnmountPackage", GAME_MEMBER(DownloadManager_UnmountPackage)},
-    {0x9955F0, "auto_save", "DownloadManager_Construct", GAME_MEMBER(DownloadManager_Construct)},
-    {0x9968D0, "auto_save", "BotCondition_CreateFromArchive", GAME_MEMBER(BotCondition_CreateFromArchive)},
-    {0xA3E540, "auto_save", "function_A3E540", GAME_MEMBER(function_A3E540)},
-    {0xBB4610, "auto_save", "PakArchiveRegistryLifetimeBase_Destructor", GAME_MEMBER(PakArchiveRegistryLifetimeBase_Destructor)},
+    {EXE_ROW(fn::other::BSP_ContentPackageRecord_CopyConstruct), "auto_save", "ContentPackageRecord_CopyConstruct", GAME_MEMBER(ContentPackageRecord_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_ContentPackageArray_Reserve), "auto_save", "ContentPackageArray_Reserve", GAME_MEMBER(ContentPackageArray_Reserve)},
+    {EXE_ROW(fn::other::BSP_ContentPackageArray_PushBack), "auto_save", "ContentPackageArray_PushBack", GAME_MEMBER(ContentPackageArray_PushBack)},
+    {EXE_ROW(fn::other::BSP_ContentPackageArray_Resize), "auto_save", "ContentPackageArray_Resize", GAME_MEMBER(ContentPackageArray_Resize)},
+    {EXE_ROW(fn::save::DownloadManager_RefreshLicenses), "auto_save", "DownloadManager_RefreshLicenses", GAME_MEMBER(DownloadManager_RefreshLicenses)},
+    {EXE_ROW(fn::save::DownloadManager_Destruct), "auto_save", "DownloadManager_Destruct", GAME_MEMBER(DownloadManager_Destruct)},
+    {EXE_ROW(fn::save::DownloadManager_UnmountPackage), "auto_save", "DownloadManager_UnmountPackage", GAME_MEMBER(DownloadManager_UnmountPackage)},
+    {EXE_ROW(fn::other::BSP_DownloadManager_Construct), "auto_save", "DownloadManager_Construct", GAME_MEMBER(DownloadManager_Construct)},
+    {EXE_ROW(fn::files::BSP_BotCondition_CreateFromArchive), "auto_save", "BotCondition_CreateFromArchive", GAME_MEMBER(BotCondition_CreateFromArchive)},
+    {EXE_ROW(fn::save::fn_A3E540), "auto_save", "function_A3E540", GAME_MEMBER(function_A3E540)},
+    {EXE_ROW(fn::save::PakArchiveRegistryLifetimeBase_Destructor), "auto_save", "PakArchiveRegistryLifetimeBase_Destructor", GAME_MEMBER(PakArchiveRegistryLifetimeBase_Destructor)},
 };
 extern "C" const x32::Fn k3a_00994850 = GAME_MEMBER(ContentPackageRecord_CopyConstruct); extern "C" void k3_00994850(x32::Cpu& c) { k3a_00994850(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00994920 = GAME_MEMBER(ContentPackageArray_Reserve); extern "C" void k3_00994920(x32::Cpu& c) { k3a_00994920(c); }   // K3 direct target

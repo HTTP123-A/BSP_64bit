@@ -25,7 +25,7 @@ void Dyn_SAPBroadPhaseManager_vslot3(SAPBroadPhaseManager_Dyn* self, s32 arg1) {
 void enter_C5A850(Cpu& c) { enterPrivate(c, 0, [&] { return Dyn_SAPBroadPhaseManager_vslot3(incoming<SAPBroadPhaseManager_Dyn*>(c.ecx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xC5A850, "lanec_physics", "Dyn_SAPBroadPhaseManager_vslot3", enter_C5A850},
+    {s32(game::exe::fn::other::Dyn_SAPBroadPhaseManager_vslot3), "lanec_physics", "Dyn_SAPBroadPhaseManager_vslot3", enter_C5A850},
 };
 const bool installed = install(rows);
 }  // namespace

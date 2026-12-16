@@ -23,7 +23,7 @@ void enter_A04C70(Cpu& c) {
     ecx = esi + 1;
     wordC = ecx;
     ecx = edi;
-    enter(c, entry - 0xC, 0x437BD0u, 0xA04C8Du);  // VehicleClassRegistry_ResizeCache
+    enter(c, entry - 0xC, game::exe::fn::vehicleClassRegistry::resizeCache, game::exe::fn::render::BSP_AiMappedCache_EntryPresent_Provisional_00a04 + 0x1D);  // VehicleClassRegistry_ResizeCache
 atA04C8D:
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + esi * 4);
@@ -55,7 +55,7 @@ void enter_A287C0(Cpu& c) {
     u32 &word78 = memory<u32>(entry - 0x78), &word7C = memory<u32>(entry - 0x7C), &word80 = memory<u32>(entry - 0x80), &word84 = memory<u32>(entry - 0x84);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xCB2600u;
+    word8 = game::exe::fn::eh::fn_A287C0;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word64 = ebx;
@@ -87,7 +87,7 @@ atA28805:
     if (eax >= memory<u32>(ecx + 0xC)) goto atA2891A;
 atA28818:
     ecx = entry - 0x3C;
-    enter(c, entry - 0x70, 0xA1C310u, 0xA28821u);
+    enter(c, entry - 0x70, game::exe::fn::other::fn_A1C310, game::exe::fn::AI::fn_A287C0 + 0x61);
     word38 = eax;
     memory<u8>(eax + 0x15) = u8(1);
     eax = word38;
@@ -114,7 +114,7 @@ atA28818:
     word4 = ebx;
     word20 = edx;
     word1C = x0.u[0];
-    enter(c, entry - 0x74, 0xA23060u, 0xA2888Du);
+    enter(c, entry - 0x74, game::exe::fn::other::fn_A23060, game::exe::fn::AI::fn_A287C0 + 0xCD);
     ecx = entry - 0x30;
     word74 = ecx;
     word78 = edi;
@@ -123,7 +123,7 @@ atA28818:
     word80 = edx;
     ecx = esi;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x80, 0xA284E0u, 0xA288A5u);
+    enter(c, entry - 0x80, game::exe::fn::other::fn_A284E0, game::exe::fn::AI::fn_A287C0 + 0xE5);
     esi = memory<u32>(eax);
     edi = memory<u32>(eax + 4);
     eax = word14;
@@ -137,10 +137,10 @@ atA28818:
     eax = entry - 0x58;
     word84 = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x84, 0xA215D0u, 0xA288CBu);
+    enter(c, entry - 0x84, game::exe::fn::other::fn_A215D0, game::exe::fn::AI::fn_A287C0 + 0x10B);
     ecx = word14;
     word74 = ecx;
-    enter(c, entry - 0x74, 0xBF65ACu, 0xA288D5u);  // _free
+    enter(c, entry - 0x74, game::exe::fn::ship::deleteSlot, game::exe::fn::AI::fn_A287C0 + 0x115);  // _free
     eax = word38;
     word74 = eax;
     ecx = entry - 0x3C;
@@ -154,18 +154,18 @@ atA28818:
     edx = entry - 0x58;
     word84 = edx;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x84, 0xA215D0u, 0xA28905u);
+    enter(c, entry - 0x84, game::exe::fn::other::fn_A215D0, game::exe::fn::AI::fn_A287C0 + 0x145);
     eax = word38;
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF65ACu, 0xA2890Fu);  // _free
+    enter(c, entry - 0x74, game::exe::fn::ship::deleteSlot, game::exe::fn::AI::fn_A287C0 + 0x14F);  // _free
     word38 = ebx;
     word34 = ebx;
 atA2891A:
     if (esi != ebx) goto atA28923;
-    enter(c, entry - 0x70, 0xBF6713u, 0xA28923u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x70, game::exe::fn::crt::invalidParameter, game::exe::fn::AI::fn_A287C0 + 0x163);  // LIBCRT_unmatched_00bf6713
 atA28923:
     if (edi != memory<u32>(esi + 4)) goto atA2892D;
-    enter(c, entry - 0x70, 0xBF6713u, 0xA2892Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x70, game::exe::fn::crt::invalidParameter, game::exe::fn::AI::fn_A287C0 + 0x16D);  // LIBCRT_unmatched_00bf6713
 atA2892D:
     ecx = wordC;
     eax = edi + 0x10;
@@ -178,8 +178,8 @@ atA2892D:
 }
 
 x32::Rep rows[] = {
-    {0xA04C70, "auto_ai", "AiMappedCache_EntryPresent_Provisional", enter_A04C70},
-    {0xA287C0, "auto_ai", "sub_A287C0", enter_A287C0},
+    {s32(game::exe::fn::render::BSP_AiMappedCache_EntryPresent_Provisional_00a04), "auto_ai", "AiMappedCache_EntryPresent_Provisional", enter_A04C70},
+    {s32(game::exe::fn::AI::fn_A287C0), "auto_ai", "sub_A287C0", enter_A287C0},
 };
 const bool installed = install(rows);
 }  // namespace

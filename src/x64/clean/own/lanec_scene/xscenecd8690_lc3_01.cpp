@@ -9,7 +9,7 @@ void InitializeMeshResource() {
     if (g_1090440 != 0) return;
     g_1090440 = 1;
     g_1090450 = kText_cRenderMeshResource;
-    exe::InitializeSceneResource(0x1090210u);
+    exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
     auto* typeId = g_1090214.get();
     g_1090448.address = g_1090210.address;
     g_109044C.address = addressOf(typeId);
@@ -27,7 +27,7 @@ void InitializeSkinedMeshResource() {
     if (g_1090440 == 0) {
         g_1090440 = 1;
         g_1090450 = kText_cRenderMeshResource;
-        exe::InitializeSceneResource(0x1090210u);
+        exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
         auto* typeId = g_1090214.get();
         g_1090448.address = g_1090210.address;
         g_109044C.address = addressOf(typeId);
@@ -47,8 +47,8 @@ void InitializeSkinedMeshResource() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8690, "lanec_scene", "InitializeMeshResource", GAME_STDCALL(InitializeMeshResource)},
-    {0xCD86F0, "lanec_scene", "InitializeSkinedMeshResource", GAME_STDCALL(InitializeSkinedMeshResource)},
+    {EXE_ROW(fn::scene::InitializeMeshResource), "lanec_scene", "InitializeMeshResource", GAME_STDCALL(InitializeMeshResource)},
+    {EXE_ROW(fn::scene::InitializeSkinedMeshResource), "lanec_scene", "InitializeSkinedMeshResource", GAME_STDCALL(InitializeSkinedMeshResource)},
 };
 const bool installed = install(rows);
 }  // namespace

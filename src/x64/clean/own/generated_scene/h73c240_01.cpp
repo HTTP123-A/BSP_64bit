@@ -6,7 +6,7 @@ namespace game::h73c240 {
 namespace {
 // 73C240
 void giveBack(StringMapNode* node) {
-    call(imported(kImport_EnterCriticalSection), 0, {0xE17698u});
+    call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_E17698});
     ++g_E176B0;
     const u32 number = node->block;
     NodeBlock* block = g_E176B4.get()[number].get();
@@ -14,7 +14,7 @@ void giveBack(StringMapNode* node) {
     ++block->freeCount;
     if (number < g_E176C0) g_E176C0 = number;                             // the first block with a free node
     --g_E176B0;
-    call(imported(kImport_LeaveCriticalSection), 0, {0xE17698u});
+    call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_E17698});
 }
 
 void StringMap_Clear(StringMap* self) {
@@ -32,7 +32,7 @@ void StringMap_Clear(StringMap* self) {
 }
 
 x32::Rep rows[] = {
-    {0x73C240, "auto_scene", "StringMap_Clear", GAME_MEMBER(StringMap_Clear)},
+    {EXE_ROW(fn::other::BSP_StringMap_Clear), "auto_scene", "StringMap_Clear", GAME_MEMBER(StringMap_Clear)},
 };
 extern "C" const x32::Fn k3a_0073C240 = GAME_MEMBER(StringMap_Clear); extern "C" void k3_0073C240(x32::Cpu& c) { k3a_0073C240(c); }   // K3 direct target
 const bool installed = install(rows);

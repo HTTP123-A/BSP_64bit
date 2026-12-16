@@ -246,7 +246,7 @@ bool TextBuffer_ReadNormalizedLine(TextBuffer* self, Ref<SizedStoragePool>* to) 
 
 // B40860
 void SystemParameters_PublishSlot(SystemParameters* self, Object_16* object) {
-    Object_17* object2 = pointer<Object_17>(s32(addressOf(self)) * 16 + 0x108fc30);
+    Object_17* object2 = pointer<Object_17>(s32(addressOf(self)) * 16 + game::exe::var::data::data_108FC30);
     object2->field_0 = object->field_0;
     object2->field_4 = object->field_4;
     object2->field_8 = object->field_8;
@@ -305,7 +305,7 @@ void Camera_SaveScreenshotBmp_Provisional(Camera* self, String* string, s32 arg1
     String string2{};
     String string4{};
     string4.length = addressOf(&string2);
-    exe::NativeString_Assign(&string2, 0xce9a38);
+    exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::passName));
     auto* root = self->root.get();
     auto* singleton = exe::RenderCommandQueue_GetSingleton(root);
     exe::RenderCommandQueue_SubmitScene(singleton, root, self, arg1, string2.length, string2.characters);
@@ -328,18 +328,18 @@ void Camera_SaveScreenshotBmp_Provisional(Camera* self, String* string, s32 arg1
 }
 
 x32::Rep rows[] = {
-    {0xAD4500, "auto_menu", "Font_HasGlyph", GAME_MEMBER(Font_HasGlyph)},
-    {0xAD51D0, "auto_menu", "FontRegistry_ReplacePath", GAME_MEMBER(FontRegistry_ReplacePath)},
-    {0xAD55C0, "auto_menu", "FontDescriptor_Construct_Provisional", GAME_MEMBER(FontDescriptor_Construct_Provisional)},
-    {0xAEE1E0, "auto_menu", "NativePooledText_ReleaseBytes", GAME_MEMBER(NativePooledText_ReleaseBytes)},
-    {0xAF55F0, "auto_menu", "TextBuffer_Rewind", GAME_MEMBER(TextBuffer_Rewind)},
-    {0xAF5600, "auto_menu", "NativeTextBuffer_Construct", GAME_MEMBER(NativeTextBuffer_Construct)},
-    {0xAF5660, "auto_menu", "NativePooledText_Construct", GAME_MEMBER(NativePooledText_Construct)},
-    {0xAF56C0, "auto_menu", "NativePooledText_Assign", GAME_MEMBER(NativePooledText_Assign)},
-    {0xAF5740, "auto_menu", "TextBuffer_ReadNormalizedLine", GAME_MEMBER(TextBuffer_ReadNormalizedLine)},
-    {0xB40860, "auto_menu", "SystemParameters_PublishSlot", GAME_REGISTERS(SystemParameters_PublishSlot)},
-    {0xB64470, "auto_menu", "Matrix_ComposeEulerScaleTranslation", GAME_REGISTERS(Matrix_ComposeEulerScaleTranslation)},
-    {0xB848C0, "auto_menu", "Camera_SaveScreenshotBmp_Provisional", GAME_REGISTERS(Camera_SaveScreenshotBmp_Provisional)},
+    {EXE_ROW(fn::font::hasGlyph), "auto_menu", "Font_HasGlyph", GAME_MEMBER(Font_HasGlyph)},
+    {EXE_ROW(fn::hud::BSP_FontRegistry_ReplacePath), "auto_menu", "FontRegistry_ReplacePath", GAME_MEMBER(FontRegistry_ReplacePath)},
+    {EXE_ROW(fn::script::BSP_FontDescriptor_Construct_Provisional), "auto_menu", "FontDescriptor_Construct_Provisional", GAME_MEMBER(FontDescriptor_Construct_Provisional)},
+    {EXE_ROW(fn::menu::NativePooledText_ReleaseBytes), "auto_menu", "NativePooledText_ReleaseBytes", GAME_MEMBER(NativePooledText_ReleaseBytes)},
+    {EXE_ROW(fn::scene::toStart), "auto_menu", "TextBuffer_Rewind", GAME_MEMBER(TextBuffer_Rewind)},
+    {EXE_ROW(fn::scene::beginFile), "auto_menu", "NativeTextBuffer_Construct", GAME_MEMBER(NativeTextBuffer_Construct)},
+    {EXE_ROW(fn::hud::BSP_NativePooledText_Construct), "auto_menu", "NativePooledText_Construct", GAME_MEMBER(NativePooledText_Construct)},
+    {EXE_ROW(fn::hud::BSP_NativePooledText_Assign), "auto_menu", "NativePooledText_Assign", GAME_MEMBER(NativePooledText_Assign)},
+    {EXE_ROW(fn::scene::nextLine), "auto_menu", "TextBuffer_ReadNormalizedLine", GAME_MEMBER(TextBuffer_ReadNormalizedLine)},
+    {EXE_ROW(fn::other::BSP_SystemParameters_PublishSlot), "auto_menu", "SystemParameters_PublishSlot", GAME_REGISTERS(SystemParameters_PublishSlot)},
+    {EXE_ROW(fn::matrix::composeEulerScaleTranslation), "auto_menu", "Matrix_ComposeEulerScaleTranslation", GAME_REGISTERS(Matrix_ComposeEulerScaleTranslation)},
+    {EXE_ROW(fn::menu::Camera_SaveScreenshotBmp_Provisional), "auto_menu", "Camera_SaveScreenshotBmp_Provisional", GAME_REGISTERS(Camera_SaveScreenshotBmp_Provisional)},
 };
 extern "C" const x32::Fn k3a_00AD4500 = GAME_MEMBER(Font_HasGlyph); extern "C" void k3_00AD4500(x32::Cpu& c) { k3a_00AD4500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD51D0 = GAME_MEMBER(FontRegistry_ReplacePath); extern "C" void k3_00AD51D0(x32::Cpu& c) { k3a_00AD51D0(c); }   // K3 direct target

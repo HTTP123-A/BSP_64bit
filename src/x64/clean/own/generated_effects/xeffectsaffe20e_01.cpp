@@ -201,18 +201,18 @@ void MaterialEffectBase_ReleaseOwners(MaterialEffectBase* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAFFE20, "auto_effects", "ParticlePolynomial_QuadraticRoots", GAME_REGISTERS(ParticlePolynomial_QuadraticRoots)},
-    {0xB05210, "auto_effects", "particle_group_collect_percentages", GAME_MEMBER(particle_group_collect_percentages)},
-    {0xB05550, "auto_effects", "ParticleContainer_BuildGeometry", GAME_MEMBER(ParticleContainer_BuildGeometry)},
-    {0xB0D020, "auto_effects", "RenderService_SetLensEffect", GAME_MEMBER(RenderService_SetLensEffect)},
-    {0xB0D080, "auto_effects", "RenderService_SetFilmEffect", GAME_MEMBER(RenderService_SetFilmEffect)},
-    {0xB0F5E0, "auto_effects", "RenderEffectBase_Destroy_D5E140", GAME_MEMBER(RenderEffectBase_Destroy_D5E140)},
-    {0xB172B0, "auto_effects", "MaterialPass_SetEffectOwner", GAME_MEMBER(MaterialPass_SetEffectOwner)},
-    {0xB17300, "auto_effects", "Effect_GetBatchIndex", GAME_MEMBER(Effect_GetBatchIndex)},
-    {0xB17370, "auto_effects", "function_B17370", GAME_MEMBER(function_B17370)},
-    {0xB17D90, "auto_effects", "MaterialEffect_SelectTextureOrRetainFallback", GAME_MEMBER(MaterialEffect_SelectTextureOrRetainFallback)},
-    {0xB17DD0, "auto_effects", "MaterialEffect_RetainFinalizedPass", GAME_MEMBER(MaterialEffect_RetainFinalizedPass)},
-    {0xB187A0, "auto_effects", "MaterialEffectBase_ReleaseOwners", GAME_MEMBER(MaterialEffectBase_ReleaseOwners)},
+    {EXE_ROW(fn::effects::ParticlePolynomial_QuadraticRoots), "auto_effects", "ParticlePolynomial_QuadraticRoots", GAME_REGISTERS(ParticlePolynomial_QuadraticRoots)},
+    {EXE_ROW(fn::effects::BSP_particle_group_collect_percentages_00b05210), "auto_effects", "particle_group_collect_percentages", GAME_MEMBER(particle_group_collect_percentages)},
+    {EXE_ROW(fn::effects::ParticleContainer_BuildGeometry), "auto_effects", "ParticleContainer_BuildGeometry", GAME_MEMBER(ParticleContainer_BuildGeometry)},
+    {EXE_ROW(fn::render::BSP_RenderService_SetLensEffect), "auto_effects", "RenderService_SetLensEffect", GAME_MEMBER(RenderService_SetLensEffect)},
+    {EXE_ROW(fn::render::BSP_RenderService_SetFilmEffect), "auto_effects", "RenderService_SetFilmEffect", GAME_MEMBER(RenderService_SetFilmEffect)},
+    {EXE_ROW(fn::render::BSP_RenderEffectBase_Destroy_D5E140), "auto_effects", "RenderEffectBase_Destroy_D5E140", GAME_MEMBER(RenderEffectBase_Destroy_D5E140)},
+    {EXE_ROW(fn::render::BSP_MaterialPass_SetEffectOwner), "auto_effects", "MaterialPass_SetEffectOwner", GAME_MEMBER(MaterialPass_SetEffectOwner)},
+    {EXE_ROW(fn::effects::Effect_GetBatchIndex), "auto_effects", "Effect_GetBatchIndex", GAME_MEMBER(Effect_GetBatchIndex)},
+    {EXE_ROW(fn::effects::fn_B17370), "auto_effects", "function_B17370", GAME_MEMBER(function_B17370)},
+    {EXE_ROW(fn::effects::MaterialEffect_SelectTextureOrRetainFallback), "auto_effects", "MaterialEffect_SelectTextureOrRetainFallback", GAME_MEMBER(MaterialEffect_SelectTextureOrRetainFallback)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_RetainFinalizedPass), "auto_effects", "MaterialEffect_RetainFinalizedPass", GAME_MEMBER(MaterialEffect_RetainFinalizedPass)},
+    {EXE_ROW(fn::render::BSP_MaterialEffectBase_ReleaseOwners), "auto_effects", "MaterialEffectBase_ReleaseOwners", GAME_MEMBER(MaterialEffectBase_ReleaseOwners)},
 };
 extern "C" const x32::Fn k3a_00B05210 = GAME_MEMBER(particle_group_collect_percentages); extern "C" void k3_00B05210(x32::Cpu& c) { k3a_00B05210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0F5E0 = GAME_MEMBER(RenderEffectBase_Destroy_D5E140); extern "C" void k3_00B0F5E0(x32::Cpu& c) { k3a_00B0F5E0(c); }   // K3 direct target

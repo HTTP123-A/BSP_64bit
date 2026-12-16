@@ -36,7 +36,7 @@ void Material_Destroy(Material* self) {
         auto* p2 = p[i].get();
         if (p2) {
             p2->destroy();
-            call(imported(kImport_EnterCriticalSection), 0, {0xF8D3F0u});
+            call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_F8D3F0});
             ++g_F8D408;
             const u32 value = at<s32>(p2, 132);
             auto* object3 = g_F8D40C.get()[s32(value)].get();
@@ -45,14 +45,14 @@ void Material_Destroy(Material* self) {
             object3->field_4500 = u16(object3->field_4500 + 1);
             if (value < g_F8D418) g_F8D418 = value;
             --g_F8D408;
-            call(imported(kImport_LeaveCriticalSection), 0, {0xF8D3F0u});
+            call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_F8D3F0});
         }
     }
     exe::RefCounted_DestroyBase(self);
 }
 
 x32::Rep rows[] = {
-    {0xB192F0, "auto_render", "Material_Destroy", GAME_MEMBER(Material_Destroy)},
+    {EXE_ROW(fn::render::Material_Destroy), "auto_render", "Material_Destroy", GAME_MEMBER(Material_Destroy)},
 };
 const bool installed = install(rows);
 }  // namespace

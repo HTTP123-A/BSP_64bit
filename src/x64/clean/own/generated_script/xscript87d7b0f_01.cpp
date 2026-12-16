@@ -126,7 +126,7 @@ void GlobalConfig_LoadFromLuaGlobals(GlobalConfig* self) {
         at<u8>(&string, 35) = !isNil2;
         exe::LuaObject_Destruct(advance(&string, 36), isNil2);
     }
-    self->field_5C = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(advance(&string, 56), advance(&string, 36), kText_LockRadiusZoomModifier), 0x3f4ccccd);
+    self->field_5C = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(advance(&string, 56), advance(&string, 36), kText_LockRadiusZoomModifier), s32(floatBits(0.8f)));
     exe::LuaObject_Destruct(advance(&string, 36), 0);
     exe::LuaObject_Destruct(advance(&string, 36), exe::LuaObject_Assign(advance(&string, 56), exe::LuaObject_GetByName(advance(&string, 76), advance(&string, 36), kText_Damage)));
     self->field_60 = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string, 56), advance(&string, 36), kText_Yellow));
@@ -770,7 +770,7 @@ void GlobalConfig_LoadFromLuaGlobals(GlobalConfig* self) {
     exe::LuaObject_Destruct(advance(&string, 96), 0);
     self->field_2BC = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string, 76), advance(&string, 216), kText_MapGlobalScale));
     exe::LuaObject_Destruct(advance(&string, 216), 0);
-    self->field_2DC = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(advance(&string, 76), advance(&string, 236), kText_SpawnAttemptDelay), 0x3f4ccccd);
+    self->field_2DC = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(advance(&string, 76), advance(&string, 236), kText_SpawnAttemptDelay), s32(floatBits(0.8f)));
     exe::LuaObject_Destruct(advance(&string, 236), 0);
     self->field_2E0 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(advance(&string, 76), advance(&string, 196), kText_SpawnPlaneDelayRange), 3e+02f);
     exe::LuaObject_Destruct(advance(&string, 196), 0);
@@ -780,7 +780,7 @@ void GlobalConfig_LoadFromLuaGlobals(GlobalConfig* self) {
 }
 
 x32::Rep rows[] = {
-    {0x87D7B0, "auto_script", "GlobalConfig_LoadFromLuaGlobals", GAME_MEMBER(GlobalConfig_LoadFromLuaGlobals)},
+    {EXE_ROW(fn::script::GlobalConfig_LoadFromLuaGlobals), "auto_script", "GlobalConfig_LoadFromLuaGlobals", GAME_MEMBER(GlobalConfig_LoadFromLuaGlobals)},
 };
 const bool installed = install(rows);
 }  // namespace

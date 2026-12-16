@@ -41,8 +41,8 @@ void* BulletVisualClassRegistry_Index(BulletVisualClassRegistry* self, u32* to) 
 }
 
 x32::Rep rows[] = {
-    {0x472990, "auto_weapons", "BulletVisualClassRegistry_ClearSingletonPointer", GAME_MEMBER(BulletVisualClassRegistry_ClearSingletonPointer)},
-    {0x4738C0, "auto_weapons", "BulletVisualClassRegistry_Index", GAME_MEMBER(BulletVisualClassRegistry_Index)},
+    {EXE_ROW(fn::weapons::BulletVisualClassRegistry_ClearSingletonPointer), "auto_weapons", "BulletVisualClassRegistry_ClearSingletonPointer", GAME_MEMBER(BulletVisualClassRegistry_ClearSingletonPointer)},
+    {EXE_ROW(fn::weapons::BSP_BulletVisualClassRegistry_Index), "auto_weapons", "BulletVisualClassRegistry_Index", GAME_MEMBER(BulletVisualClassRegistry_Index)},
 };
 extern "C" const x32::Fn k3a_004738C0 = GAME_MEMBER(BulletVisualClassRegistry_Index); extern "C" void k3_004738C0(x32::Cpu& c) { k3a_004738C0(c); }   // K3 direct target
 const bool installed = install(rows);

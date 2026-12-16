@@ -7,8 +7,8 @@
 namespace game::xships4084d0e {
 
 namespace exe {
-inline s32 STL_FloatVector_Allocate(Word self) { return call<s32>(0x412FD0, self); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 function_41FCF0() { return callVia<s32>(k3_0041FCF0, 0x41FCF0, 0); }
+inline s32 STL_FloatVector_Allocate(Word self) { return callVia<s32>(k3_00412FD0, game::exe::fn::other::STL_FloatVector_Allocate_00412FD0, self); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 function_41FCF0() { return callVia<s32>(k3_0041FCF0, game::exe::fn::ocean::fn_41FCF0, 0); }
 }
 }

@@ -44,7 +44,7 @@ s32 Hud_UnitIconFrame(Hud* self, Object_6* object, u32, u32, s32 arg4, Object_7*
         return (object->field_82C != 0 ? 16 : 0) + 6;
     }
     if (callVirtual<bool>(object2, 23, {24})) {
-        if (callVirtual<s32>(object2, 93) == 0xe08fa0) {
+        if (callVirtual<s32>(object2, 93) == game::exe::var::ship::moveCommand) {
             const s32 effectiveGameMode = exe::Game_GetEffectiveGameMode(g_E188A8);
             if (effectiveGameMode != 4 && effectiveGameMode != 5 && effectiveGameMode != 6 && effectiveGameMode != 7) {
                 at<u8>(self, self->field_68 + 108) = 1;
@@ -173,7 +173,7 @@ s32 HudSupportManagerScreen_RecordIconFrame(HudSupportManagerScreen* self, Objec
     const s32 value_2C = record->field_2C;
     if (value_2C == 5 && self->field_1DC == 0) return 32;
     auto* child_28 = record->field_28.get();
-    if ((child_28 && (value_2C == 3 || value_2C == 4) && callVirtual<s32>(child_28, 93) == 0xe08fa0 && self->field_1DC == 0) || (record->field_2C == 1 && self->field_1DC == 0)) {
+    if ((child_28 && (value_2C == 3 || value_2C == 4) && callVirtual<s32>(child_28, 93) == game::exe::var::ship::moveCommand && self->field_1DC == 0) || (record->field_2C == 1 && self->field_1DC == 0)) {
         return 33;
     }
     ++self->field_298;
@@ -184,18 +184,18 @@ s32 HudSupportManagerScreen_RecordIconFrame(HudSupportManagerScreen* self, Objec
 }
 
 x32::Rep rows[] = {
-    {0x6529C0, "auto_menu", "function_6529C0", GAME_MEMBER(function_6529C0)},
-    {0x652A20, "auto_menu", "function_652A20", GAME_MEMBER(function_652A20)},
-    {0x652A30, "auto_menu", "function_652A30", GAME_MEMBER(function_652A30)},
-    {0x652A50, "auto_menu", "function_652A50", GAME_MEMBER(function_652A50)},
-    {0x652C80, "auto_menu", "Hud_UnitIconFrame", GAME_MEMBER(Hud_UnitIconFrame)},
-    {0x653470, "auto_menu", "function_653470", GAME_MEMBER(function_653470)},
-    {0x653490, "auto_menu", "function_653490", GAME_MEMBER(function_653490)},
-    {0x6534E0, "auto_menu", "function_6534E0", GAME_MEMBER(function_6534E0)},
-    {0x656250, "auto_menu", "LockedRecord_ReadAt50", GAME_MEMBER(LockedRecord_ReadAt50)},
-    {0x656440, "auto_menu", "function_656440", GAME_MEMBER(function_656440)},
-    {0x6567D0, "auto_menu", "HudSupportManagerScreen_LayoutWidget1C0", GAME_MEMBER(HudSupportManagerScreen_LayoutWidget1C0)},
-    {0x658620, "auto_menu", "HudSupportManagerScreen_RecordIconFrame", GAME_MEMBER(HudSupportManagerScreen_RecordIconFrame)},
+    {EXE_ROW(fn::menu::fn_6529C0), "auto_menu", "function_6529C0", GAME_MEMBER(function_6529C0)},
+    {EXE_ROW(fn::menu::fn_652A20), "auto_menu", "function_652A20", GAME_MEMBER(function_652A20)},
+    {EXE_ROW(fn::menu::fn_652A30), "auto_menu", "function_652A30", GAME_MEMBER(function_652A30)},
+    {EXE_ROW(fn::menu::fn_652A50), "auto_menu", "function_652A50", GAME_MEMBER(function_652A50)},
+    {EXE_ROW(fn::hud::BSP_Hud_UnitIconFrame_00652C80), "auto_menu", "Hud_UnitIconFrame", GAME_MEMBER(Hud_UnitIconFrame)},
+    {EXE_ROW(fn::menu::function_653470), "auto_menu", "function_653470", GAME_MEMBER(function_653470)},
+    {EXE_ROW(fn::menu::fn_653490), "auto_menu", "function_653490", GAME_MEMBER(function_653490)},
+    {EXE_ROW(fn::menu::fn_6534E0), "auto_menu", "function_6534E0", GAME_MEMBER(function_6534E0)},
+    {EXE_ROW(fn::other::BSP_LockedRecord_ReadAt50), "auto_menu", "LockedRecord_ReadAt50", GAME_MEMBER(LockedRecord_ReadAt50)},
+    {EXE_ROW(fn::menu::fn_656440), "auto_menu", "function_656440", GAME_MEMBER(function_656440)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_LayoutWidget1C0), "auto_menu", "HudSupportManagerScreen_LayoutWidget1C0", GAME_MEMBER(HudSupportManagerScreen_LayoutWidget1C0)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_RecordIconFrame), "auto_menu", "HudSupportManagerScreen_RecordIconFrame", GAME_MEMBER(HudSupportManagerScreen_RecordIconFrame)},
 };
 extern "C" const x32::Fn k3a_00653490 = GAME_MEMBER(function_653490); extern "C" void k3_00653490(x32::Cpu& c) { k3a_00653490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006534E0 = GAME_MEMBER(function_6534E0); extern "C" void k3_006534E0(x32::Cpu& c) { k3a_006534E0(c); }   // K3 direct target

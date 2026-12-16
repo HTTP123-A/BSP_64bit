@@ -5,6 +5,7 @@
 #pragma once
 #include "types.h"
 #include "../gui_rows.h"
+#include "../exe/addresses.h"
 
 namespace script {
 struct Call : lua_cpp::BindingCall {
@@ -28,12 +29,12 @@ struct Call : lua_cpp::BindingCall {
     const char* text(int32_t k) const { return read(k, [](const LuaObject* o) { const char* s = lua_cpp::toText(o); return s != nullptr ? s : ""; }); }      // lives as long as the call
     bool isUnit(int32_t k) const { return read(k, [](const LuaObject* o) { return lua_cpp::isUnit(o); }); }
     bool isNumber(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return lua_cpp::isNumber(o); }); }
-    bool isInteger(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return thiscall<bool, 0xB66A60>(o); }); }
-    bool isTable(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return thiscall<bool, 0xB661B0>(o); }); }
+    bool isInteger(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return thiscall<bool, ::game::exe::fn::mission::isWhole>(o); }); }
+    bool isTable(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return thiscall<bool, ::game::exe::fn::luaObject::isTable>(o); }); }
     bool isNil(int32_t k) const { return read(k, [](const LuaObject* o) { return lua_cpp::isNil(o); }); }
-    bool isBoolean(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return thiscall<bool, 0xB66000>(o); }); }
+    bool isBoolean(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return thiscall<bool, ::game::exe::fn::luaObject::isBoolean>(o); }); }
     bool isString(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return lua_cpp::isString(o); }); }
-    bool isVector(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return thiscall<bool, 0x88B840>(o); }); }
+    bool isVector(int32_t k) const { return has(k) && read(k, [](const LuaObject* o) { return thiscall<bool, ::game::exe::fn::luaObject::isVector3Table>(o); }); }
 
     // results, in the order in which they are pushed
     using BindingCall::push;

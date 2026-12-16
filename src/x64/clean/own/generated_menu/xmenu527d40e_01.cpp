@@ -57,19 +57,19 @@ void ControlLayoutScreen_Enter(ControlLayoutScreen* self) {
     advance(&string, 24)->construct(pointer<char>(kText_MainListbox_Text));
     auto* childByName = exe::GuiWidget_FindChildByName(self->guiListbox_18, advance(&string, 24), 1);
     advance(&string, 24)->destroy();
-    auto* object = pointer<Object_8>(0xE08664);
+    auto* object = pointer<Object_8>(game::exe::var::data::data_E08664);
     do {
         auto* cloneSubtree = exe::GuiWidget_CloneSubtree(childByName, 0);
         exe::GuiText_SetLocalisedCString(cloneSubtree, self, object->field_0, 1);
         exe::GuiListbox_InsertRow(self->guiListbox_18, cloneSubtree, 0, 0);
         object = advance(object, 4);
-    } while (s32(addressOf(object)) < 0xe08670);
+    } while (s32(addressOf(object)) < s32(game::exe::var::menu::layoutSelectedValue));
     exe::GuiListbox_SetListener(self->guiListbox_18, &self->field_8);
     exe::GuiListbox_SelectIndex(self->guiListbox_18, g_E08670);
     callVirtual(self->guiListbox_18.get(), 24 /* SetActive */, {1});
     callVirtual(self->guiListbox_18.get(), 32 /* RefreshSelection */, {1});
     exe::GuiListbox_ResetHighlight(self->guiListbox_18, 1, 1);
-    at<s32>(&string, 24) = 0xe08674;
+    at<s32>(&string, 24) = game::exe::var::data::labelNames;
     at<s32>(&string, 16) = at<s32>(&string, 32) + 28;
     string.length = 0;
     at<s32>(&string, 8) = at<s32>(&string, 24);
@@ -81,7 +81,7 @@ void ControlLayoutScreen_Enter(ControlLayoutScreen* self) {
         const s32 value3 = at<s32>(pointer<u8>(at<s32>(&string, 8)), 0);
         advance(&string, 36)->construct(pointer<char>(value3));
         const s32 value4 = value + length2 * 2 + length2;
-        exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(at<s32>(pointer<u8>(at<s32>(&string, 16)), 0), advance(&string, 36), 1), value, (value2 + value4 * 2 + value4) * 8 + 0xe18dc0, 1);
+        exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(at<s32>(pointer<u8>(at<s32>(&string, 16)), 0), advance(&string, 36), 1), value, (value2 + value4 * 2 + value4) * 8 + s32(game::exe::var::data::repeatKey), 1);
         advance(&string, 36)->destroy();
         at<s32>(&string, 8) += 4;
         ++value2;
@@ -100,7 +100,7 @@ void ControlLayoutScreen_Enter(ControlLayoutScreen* self) {
                 ++string.length;
                 Object_10* object2 = pointer<Object_10>(at<s32>(&string, 24) + 12);
                 at<s32>(&string, 24) = addressOf(object2);
-                if (s32(addressOf(object2)) >= 0xe0868c) break;
+                if (s32(addressOf(object2)) >= s32(game::exe::var::data::data_E0868C)) break;
                 length2 = string.length;
                 at<s32>(&string, 16) = at<s32>(&string, 32) + 28;
                 at<s32>(&string, 8) = at<s32>(&string, 24);
@@ -110,10 +110,10 @@ void ControlLayoutScreen_Enter(ControlLayoutScreen* self) {
         }
     }
     string.construct(pointer<char>(kText_globals_back));
-    advance(&string, 8)->construct(pointer<char>(0xCE3A0Cu));
-    advance(&string, 16)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 8)->construct(pointer<char>(game::exe::var::strings::empty));
+    advance(&string, 16)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string, 24)->construct(pointer<char>(kText_globals_navigate));
-    advance(&string, 36)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 36)->construct(pointer<char>(game::exe::var::strings::empty));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, 0, advance(&string, 36), 1, -77, advance(&string, 24), 1, 0, advance(&string, 16), 1, 0, advance(&string, 8), 1, -93, &string, 2);
     advance(&string, 36)->destroy();
@@ -134,13 +134,13 @@ u8* ControlLayoutWidgetListener_Current04(Object_12* object) {
     if (result != pointer<u8>(0x3)) return result;
     callVirtual(object, 19, {1.0f});
     auto* child_F0 = object->field_F0.get();
-    if (!child_F0) child_F0 = pointer<u8>(0xE18DB8);
+    if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E18DB8);
     if (*child_F0 == 167) return child_F0;
     auto* child_F02 = object->field_F0.get();
-    if (!child_F02) child_F02 = pointer<u8>(0xE18DB8);
+    if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E18DB8);
     if (*child_F02 != 162) {
         auto* child_F03 = object->field_F0.get();
-        if (!child_F03) child_F03 = pointer<u8>(0xE18DB8);
+        if (!child_F03) child_F03 = pointer<u8>(game::exe::var::data::data_E18DB8);
         if (*child_F03 == 163) {
             auto* pushInterfaceRequest = exe::FrontEndManager_PushInterfaceRequest(g_E198B8, 12, 0);
             return pushInterfaceRequest;
@@ -286,18 +286,18 @@ void enter_528B00(Cpu& c) { enterPrivate(c, 1, [&] { return HudCounter_FormatTim
 void enter_529060(Cpu& c) { enterPrivate(c, 0, [&] { return HudCounters_RestoreHiddenA5(incoming<HudCounters*>(c.ecx), incoming<Object_15*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x527D40, "auto_menu", "ControlLayoutScreen_Destroy_Adjustor8", GAME_MEMBER(ControlLayoutScreen_Destroy_Adjustor8)},
-    {0x527E60, "auto_menu", "ControlLayoutScreen_Register", GAME_MEMBER(ControlLayoutScreen_Register)},
-    {0x528240, "auto_menu", "ControlLayoutScreen_Enter", GAME_MEMBER(ControlLayoutScreen_Enter)},
-    {0x5289E0, "auto_menu", "ControlLayoutWidgetListener_Current04", GAME_STDCALL(ControlLayoutWidgetListener_Current04)},
-    {0x528B00, "auto_menu", "HudCounter_FormatTime", enter_528B00},
-    {0x529060, "auto_menu", "HudCounters_RestoreHiddenA5", enter_529060},
-    {0x5290D0, "auto_menu", "HudCounters_HideAllA6", GAME_MEMBER(HudCounters_HideAllA6)},
-    {0x5292E0, "auto_menu", "HudCounters_RestoreHiddenA7", GAME_MEMBER(HudCounters_RestoreHiddenA7)},
-    {0x5293B0, "auto_menu", "HudCounters_HideUnderScreen54", GAME_MEMBER(HudCounters_HideUnderScreen54)},
-    {0x529490, "auto_menu", "HudCounters_RestoreHiddenA8", GAME_MEMBER(HudCounters_RestoreHiddenA8)},
-    {0x529620, "auto_menu", "TMPL_PtrArray_EraseAt", GAME_MEMBER(TMPL_PtrArray_EraseAt)},
-    {0x529650, "auto_menu", "TMPL_PtrArray_IndexOf", GAME_MEMBER(TMPL_PtrArray_IndexOf)},
+    {EXE_ROW(fn::menu::ControlLayoutScreen_Destroy_Adjustor8), "auto_menu", "ControlLayoutScreen_Destroy_Adjustor8", GAME_MEMBER(ControlLayoutScreen_Destroy_Adjustor8)},
+    {EXE_ROW(fn::menu::ControlLayoutScreen_Register), "auto_menu", "ControlLayoutScreen_Register", GAME_MEMBER(ControlLayoutScreen_Register)},
+    {EXE_ROW(fn::menu::ControlLayoutScreen_Enter), "auto_menu", "ControlLayoutScreen_Enter", GAME_MEMBER(ControlLayoutScreen_Enter)},
+    {EXE_ROW(fn::menu::ControlLayoutWidgetListener_Current04), "auto_menu", "ControlLayoutWidgetListener_Current04", GAME_STDCALL(ControlLayoutWidgetListener_Current04)},
+    {s32(game::exe::fn::hud::BSP_HudCounter_FormatTime), "auto_menu", "HudCounter_FormatTime", enter_528B00},
+    {s32(game::exe::fn::hud::BSP_HudCounters_RestoreHiddenA5), "auto_menu", "HudCounters_RestoreHiddenA5", enter_529060},
+    {EXE_ROW(fn::hud::BSP_HudCounters_HideAllA6), "auto_menu", "HudCounters_HideAllA6", GAME_MEMBER(HudCounters_HideAllA6)},
+    {EXE_ROW(fn::menu::HudCounters_RestoreHiddenA7), "auto_menu", "HudCounters_RestoreHiddenA7", GAME_MEMBER(HudCounters_RestoreHiddenA7)},
+    {EXE_ROW(fn::hud::BSP_HudCounters_HideUnderScreen54), "auto_menu", "HudCounters_HideUnderScreen54", GAME_MEMBER(HudCounters_HideUnderScreen54)},
+    {EXE_ROW(fn::menu::HudCounters_RestoreHiddenA8), "auto_menu", "HudCounters_RestoreHiddenA8", GAME_MEMBER(HudCounters_RestoreHiddenA8)},
+    {EXE_ROW(fn::other::TMPL_PtrArray_EraseAt_00529620), "auto_menu", "TMPL_PtrArray_EraseAt", GAME_MEMBER(TMPL_PtrArray_EraseAt)},
+    {EXE_ROW(fn::other::TMPL_PtrArray_IndexOf_00529650), "auto_menu", "TMPL_PtrArray_IndexOf", GAME_MEMBER(TMPL_PtrArray_IndexOf)},
 };
 extern "C" const x32::Fn k3a_005290D0 = GAME_MEMBER(HudCounters_HideAllA6); extern "C" void k3_005290D0(x32::Cpu& c) { k3a_005290D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005293B0 = GAME_MEMBER(HudCounters_HideUnderScreen54); extern "C" void k3_005293B0(x32::Cpu& c) { k3a_005293B0(c); }   // K3 direct target

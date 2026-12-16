@@ -13,7 +13,7 @@ s32 AutoTest_WatchdogThread(u32) {
     local.field_8 = 1;
     local.field_C = 0;
     u32 local2[4]{};
-    const s32 addInto = exe::ClockTimestamp_AddInto(0xE08060u, local2, &local);
+    const s32 addInto = exe::ClockTimestamp_AddInto(game::exe::var::data::data_E08060, local2, &local);
     u32 local3[4]{};
     if (exe::ClockTimestamp_Less(callVirtual<ClockTimestamp*>(object_2, 8, {local3}), addInto)) {
         s32 addInto2{};
@@ -26,10 +26,10 @@ s32 AutoTest_WatchdogThread(u32) {
             local.field_4 = 0;
             local.field_8 = 1;
             local.field_C = 0;
-            addInto2 = exe::ClockTimestamp_AddInto(0xE08060u, local2, &local);
+            addInto2 = exe::ClockTimestamp_AddInto(game::exe::var::data::data_E08060, local2, &local);
         } while (exe::ClockTimestamp_Less(callVirtual<ClockTimestamp*>(object_22, 8, {local3}), addInto2));
     }
-    const s32 fopen = exe::fopen(kText_crash_log, 0xce3a2c);
+    const s32 fopen = exe::fopen(kText_crash_log, s32(game::exe::var::rdata::rdata_CE3A2C));
     if (fopen != 0) {
         exe::function_BF80FD();
         exe::function_BF8081(fopen);
@@ -77,8 +77,8 @@ void HudUnitPickScreen_ConsiderUnit(EntityPose* entityPose, Ref<Object_5>* to, f
 }
 
 x32::Rep rows[] = {
-    {0x4258D0, "auto_menu", "AutoTest_WatchdogThread", GAME_STDCALL(AutoTest_WatchdogThread)},
-    {0x522F10, "auto_menu", "HudUnitPickScreen_ConsiderUnit", GAME_STDCALL(HudUnitPickScreen_ConsiderUnit)},
+    {EXE_ROW(fn::other::BSP_AutoTest_WatchdogThread), "auto_menu", "AutoTest_WatchdogThread", GAME_STDCALL(AutoTest_WatchdogThread)},
+    {EXE_ROW(fn::menu::HudUnitPickScreen_ConsiderUnit), "auto_menu", "HudUnitPickScreen_ConsiderUnit", GAME_STDCALL(HudUnitPickScreen_ConsiderUnit)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -15,7 +15,7 @@ void Hardware_QueryDisplayDriverVersion(Hardware* self) {
     exe::sprintf(&self->field_B34, kText_d_d_d_d, value_224 >> 16, u16(value_224), value_220 >> 16, u16(value_220));
     exe::sprintf(&self->field_A34, kText_s, adapter.description);
     self->field_28 = -1;
-    const KnownCard* cards = &global<KnownCard>(0xE0CFF4);
+    const KnownCard* cards = &global<KnownCard>(game::exe::var::data::data_E0CFF4);
     for (s32 i = 0; cards[i].name != 0; ++i) {
         if (cards[i].deviceId == adapter.deviceId) self->field_28 = i;
     }
@@ -87,7 +87,7 @@ void Hardware_QueryDisplayDriverVersion(Hardware* self) {
 }
 
 x32::Rep rows[] = {
-    {0x991EF0, "auto_menu", "Hardware_QueryDisplayDriverVersion", GAME_MEMBER(Hardware_QueryDisplayDriverVersion)},
+    {EXE_ROW(fn::other::BSP_Hardware_QueryDisplayDriverVersion), "auto_menu", "Hardware_QueryDisplayDriverVersion", GAME_MEMBER(Hardware_QueryDisplayDriverVersion)},
 };
 const bool installed = install(rows);
 }  // namespace

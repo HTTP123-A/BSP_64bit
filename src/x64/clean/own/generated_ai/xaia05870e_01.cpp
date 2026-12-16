@@ -135,7 +135,7 @@ u32 function_A05990(Object_7* self, u32, u32 arg2, u32 arg3, Object_8* object) {
         const s32 value5 = s32(self->field_8 - value_42) / 20;
         value4 = value5;
     }
-    if (u32(0xccccccc - value4) < arg3) exe::function_A05290();
+    if (u32(s32(maxItems(20)) - value4) < arg3) exe::function_A05290();
     s32 value6{};
     if (value_42 == 0u) {
         value6 = 0;
@@ -164,7 +164,7 @@ u32 function_A05990(Object_7* self, u32, u32 arg2, u32 arg3, Object_8* object) {
         return exe::function_9FF6B0(arg2, s32(self->field_8) - value11, &local);
     }
     const s32 value13 = value >> 1;
-    auto* bad_alloc_std = u32(0xccccccc - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(20)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
     s32 value14{};
     if (value_42 == 0u) {
         value14 = 0;
@@ -331,27 +331,27 @@ void enter_A12F10(Cpu& c) {
     ecx = memory<u32>(eax + 0x5640);
     esi = memory<u32>(ecx);
     if (esi != ecx) goto atA12F34;
-    enter(c, entry - 0x14, 0xBF6713u, 0xA12F34u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::render::BSP_AiCommand_DefendPosition_DebugDrawStripped + 0x24);  // LIBCRT_unmatched_00bf6713
 atA12F34:
     ecx = memory<u32>(esi + 8);
     if (memory<u8>(ecx + 0xC8) != 0) goto atA12F45;
-    enter(c, entry - 0x14, 0x414DB0u, 0xA12F45u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x14, game::exe::fn::entity::refreshWorld, game::exe::fn::render::BSP_AiCommand_DefendPosition_DebugDrawStripped + 0x35);  // EntityPose_RefreshWorld
 atA12F45:
     eax = memory<u32>(edi + 4);
     if (memory<u32>(eax + 0x5644) == 0) goto atA12F73;
     edx = memory<u32>(eax + 0x5640);
     esi = memory<u32>(edx);
     if (esi != edx) goto atA12F62;
-    enter(c, entry - 0x14, 0xBF6713u, 0xA12F62u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::render::BSP_AiCommand_DefendPosition_DebugDrawStripped + 0x52);  // LIBCRT_unmatched_00bf6713
 atA12F62:
     ecx = memory<u32>(esi + 8);
     if (memory<u8>(ecx + 0xC8) != 0) goto atA12F73;
-    enter(c, entry - 0x14, 0x414DB0u, 0xA12F73u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x14, game::exe::fn::entity::refreshWorld, game::exe::fn::render::BSP_AiCommand_DefendPosition_DebugDrawStripped + 0x63);  // EntityPose_RefreshWorld
 atA12F73:
     eax = entry - 0xC;
     word18 = eax;
     ecx = edi;
-    enter(c, entry - 0x18, 0xA113D0u, 0xA12F7Fu);  // AiCommand_WedgeThreatDirection
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_AiCommand_WedgeThreatDirection, game::exe::fn::render::BSP_AiCommand_DefendPosition_DebugDrawStripped + 0x6F);  // AiCommand_WedgeThreatDirection
     edi = word14;
     esi = word10;
     c.esp = entry + 4; return;
@@ -406,18 +406,18 @@ Object_20* function_A16820(s32 value, s32 extra, Object_20* object, u32, u32, u3
 }
 
 x32::Rep rows[] = {
-    {0xA05870, "auto_ai", "function_A05870", GAME_MEMBER(function_A05870)},
-    {0xA05990, "auto_ai", "function_A05990", GAME_MEMBER(function_A05990)},
-    {0xA06260, "auto_ai", "function_A06260", GAME_MEMBER(function_A06260)},
-    {0xA065A0, "auto_ai", "function_A065A0", GAME_MEMBER(function_A065A0)},
-    {0xA07A60, "auto_ai", "function_A07A60", GAME_MEMBER(function_A07A60)},
-    {0xA12580, "auto_ai", "AiCautiousApproach_VisitRoutePoints", GAME_MEMBER(AiCautiousApproach_VisitRoutePoints)},
-    {0xA12660, "auto_ai", "function_A12660", GAME_MEMBER(function_A12660)},
-    {0xA12DB0, "auto_ai", "AiCommand_CautiousAttack_DebugDrawStripped", GAME_MEMBER(AiCommand_CautiousAttack_DebugDrawStripped)},
-    {0xA12F10, "auto_ai", "AiCommand_DefendPosition_DebugDrawStripped", enter_A12F10},
-    {0xA12FD0, "auto_ai", "AiCommand_Retreat_DebugDrawStripped", GAME_MEMBER(AiCommand_Retreat_DebugDrawStripped)},
-    {0xA167C0, "auto_ai", "function_A167C0", GAME_CDECL(function_A167C0)},
-    {0xA16820, "auto_ai", "function_A16820", GAME_REGISTERS(function_A16820)},
+    {EXE_ROW(fn::AI::fn_A05870), "auto_ai", "function_A05870", GAME_MEMBER(function_A05870)},
+    {EXE_ROW(fn::AI::fn_A05990), "auto_ai", "function_A05990", GAME_MEMBER(function_A05990)},
+    {EXE_ROW(fn::AI::fn_A06260), "auto_ai", "function_A06260", GAME_MEMBER(function_A06260)},
+    {EXE_ROW(fn::AI::fn_A065A0), "auto_ai", "function_A065A0", GAME_MEMBER(function_A065A0)},
+    {EXE_ROW(fn::ai::function_A07A60), "auto_ai", "function_A07A60", GAME_MEMBER(function_A07A60)},
+    {EXE_ROW(fn::other::BSP_AiCautiousApproach_VisitRoutePoints), "auto_ai", "AiCautiousApproach_VisitRoutePoints", GAME_MEMBER(AiCautiousApproach_VisitRoutePoints)},
+    {EXE_ROW(fn::ai::function_A12660), "auto_ai", "function_A12660", GAME_MEMBER(function_A12660)},
+    {EXE_ROW(fn::ai::AiCommand_CautiousAttack_DebugDrawStripped), "auto_ai", "AiCommand_CautiousAttack_DebugDrawStripped", GAME_MEMBER(AiCommand_CautiousAttack_DebugDrawStripped)},
+    {s32(game::exe::fn::render::BSP_AiCommand_DefendPosition_DebugDrawStripped), "auto_ai", "AiCommand_DefendPosition_DebugDrawStripped", enter_A12F10},
+    {EXE_ROW(fn::ai::AiCommand_Retreat_DebugDrawStripped), "auto_ai", "AiCommand_Retreat_DebugDrawStripped", GAME_MEMBER(AiCommand_Retreat_DebugDrawStripped)},
+    {EXE_ROW(fn::ai::function_A167C0), "auto_ai", "function_A167C0", GAME_CDECL(function_A167C0)},
+    {EXE_ROW(fn::AI::fn_A16820), "auto_ai", "function_A16820", GAME_REGISTERS(function_A16820)},
 };
 extern "C" const x32::Fn k3a_00A05870 = GAME_MEMBER(function_A05870); extern "C" void k3_00A05870(x32::Cpu& c) { k3a_00A05870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A05990 = GAME_MEMBER(function_A05990); extern "C" void k3_00A05990(x32::Cpu& c) { k3a_00A05990(c); }   // K3 direct target

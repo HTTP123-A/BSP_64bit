@@ -67,7 +67,7 @@ Object_2* WarningManager_PlayCollisionSound(WarningManager* self, Object_2* obje
 }
 
 x32::Rep rows[] = {
-    {0x977820, "auto_sound", "WarningManager_PlayCollisionSound", GAME_MEMBER(WarningManager_PlayCollisionSound)},
+    {EXE_ROW(fn::shipAi::collisionWarning), "auto_sound", "WarningManager_PlayCollisionSound", GAME_MEMBER(WarningManager_PlayCollisionSound)},
 };
 const bool installed = install(rows);
 }  // namespace

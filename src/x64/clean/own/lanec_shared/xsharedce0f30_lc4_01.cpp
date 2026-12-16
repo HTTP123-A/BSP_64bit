@@ -6,7 +6,7 @@ namespace game::xsharedce0f30_lc4 {
 namespace {
 // CE0F30
 void function_CE0F30() {
-    exe::Mit_PoolAllocator_404_32_Destruct(0x10903F0u);
+    exe::Mit_PoolAllocator_404_32_Destruct(game::exe::var::scene::backValue4);
 }
 
 // CE0F40
@@ -15,8 +15,8 @@ void function_CE0F40() {
 }
 
 x32::Rep rows[] = {
-    {0xCE0F30, "lanec_shared", "function_CE0F30", GAME_STDCALL(function_CE0F30)},
-    {0xCE0F40, "lanec_shared", "function_CE0F40", GAME_STDCALL(function_CE0F40)},
+    {EXE_ROW(fn::shared::fn_CE0F30), "lanec_shared", "function_CE0F30", GAME_STDCALL(function_CE0F30)},
+    {EXE_ROW(fn::shared::fn_CE0F40), "lanec_shared", "function_CE0F40", GAME_STDCALL(function_CE0F40)},
 };
 const bool installed = install(rows);
 }  // namespace

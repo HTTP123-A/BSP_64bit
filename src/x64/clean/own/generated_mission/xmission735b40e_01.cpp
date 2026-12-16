@@ -152,7 +152,7 @@ void Application_ParseCommandLine(Application* self) {
                     else {
                         object2 = legacySboString_4->field_18 < 16u ? &legacySboString_4->field_4 : pointer<Object_5>(at<s32>(&legacySboString_4->field_4, 0));
                         object3 = as<Object_6>(object2->items_3);
-                        value = 0xf1af38 - s32(addressOf(object3));
+                        value = s32(game::exe::var::data::data_F1AF38) - s32(addressOf(object3));
                         do {
                             value_0 = object3->items_0[0];
                             at<u8>(object3, value) = u8(value_0);
@@ -372,18 +372,18 @@ CommandRecord* CommandRecord_InitWithTarget(CommandRecord* self, s32 commandClas
 }
 
 x32::Rep rows[] = {
-    {0x735B40, "auto_mission", "Game_GetMember1A0C", GAME_STDCALL(Game_GetMember1A0C)},
-    {0x73CE20, "auto_mission", "Application_ParseCommandLine", GAME_MEMBER(Application_ParseCommandLine)},
-    {0x7510B0, "auto_mission", "MetricsStaticPool_ScalarDelete", GAME_MEMBER(MetricsStaticPool_ScalarDelete)},
-    {0x7512B0, "auto_mission", "function_7512B0", GAME_MEMBER(function_7512B0)},
-    {0x764D00, "auto_mission", "CommandMessage_IsKind", GAME_STDCALL(CommandMessage_IsKind)},
-    {0x76A760, "auto_mission", "GameEmbedded_DisableOwners", GAME_MEMBER(GameEmbedded_DisableOwners)},
-    {0x76DB20, "auto_mission", "GameEmbedded_ClearEntries", GAME_MEMBER(GameEmbedded_ClearEntries)},
-    {0x76EDE0, "auto_mission", "GameEmbeddedState_Construct", GAME_MEMBER(GameEmbeddedState_Construct)},
-    {0x76F000, "auto_mission", "GameEmbedded_DestroyActualStorage", GAME_MEMBER(GameEmbedded_DestroyActualStorage)},
-    {0x779A00, "auto_mission", "OrdnanceKind_ToCategory", GAME_MEMBER(OrdnanceKind_ToCategory)},
-    {0x77A020, "auto_mission", "CommandRegistry_FindByIdByte", GAME_MEMBER(CommandRegistry_FindByIdByte)},
-    {0x7EF8B0, "auto_mission", "CommandRecord_InitWithTarget", GAME_MEMBER(CommandRecord_InitWithTarget)},
+    {EXE_ROW(fn::mission::Game_GetMember1A0C), "auto_mission", "Game_GetMember1A0C", GAME_STDCALL(Game_GetMember1A0C)},
+    {EXE_ROW(fn::app::BSP_Application_ParseCommandLine), "auto_mission", "Application_ParseCommandLine", GAME_MEMBER(Application_ParseCommandLine)},
+    {EXE_ROW(fn::mission::MetricsStaticPool_ScalarDelete), "auto_mission", "MetricsStaticPool_ScalarDelete", GAME_MEMBER(MetricsStaticPool_ScalarDelete)},
+    {EXE_ROW(fn::mission::function_7512B0), "auto_mission", "function_7512B0", GAME_MEMBER(function_7512B0)},
+    {EXE_ROW(fn::mission::CommandMessage_IsKind), "auto_mission", "CommandMessage_IsKind", GAME_STDCALL(CommandMessage_IsKind)},
+    {EXE_ROW(fn::mission::GameEmbedded_DisableOwners), "auto_mission", "GameEmbedded_DisableOwners", GAME_MEMBER(GameEmbedded_DisableOwners)},
+    {EXE_ROW(fn::other::BSP_GameEmbedded_ClearEntries), "auto_mission", "GameEmbedded_ClearEntries", GAME_MEMBER(GameEmbedded_ClearEntries)},
+    {EXE_ROW(fn::mission::GameEmbeddedState_Construct), "auto_mission", "GameEmbeddedState_Construct", GAME_MEMBER(GameEmbeddedState_Construct)},
+    {EXE_ROW(fn::mission::GameEmbedded_DestroyActualStorage), "auto_mission", "GameEmbedded_DestroyActualStorage", GAME_MEMBER(GameEmbedded_DestroyActualStorage)},
+    {EXE_ROW(fn::mission::weaponSlot), "auto_mission", "OrdnanceKind_ToCategory", GAME_MEMBER(OrdnanceKind_ToCategory)},
+    {EXE_ROW(fn::other::BSP_CommandRegistry_FindByIdByte), "auto_mission", "CommandRegistry_FindByIdByte", GAME_MEMBER(CommandRegistry_FindByIdByte)},
+    {EXE_ROW(fn::planes::makeOrder), "auto_mission", "CommandRecord_InitWithTarget", GAME_MEMBER(CommandRecord_InitWithTarget)},
 };
 extern "C" const x32::Fn k3a_0076DB20 = GAME_MEMBER(GameEmbedded_ClearEntries); extern "C" void k3_0076DB20(x32::Cpu& c) { k3a_0076DB20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077A020 = GAME_MEMBER(CommandRegistry_FindByIdByte); extern "C" void k3_0077A020(x32::Cpu& c) { k3a_0077A020(c); }   // K3 direct target

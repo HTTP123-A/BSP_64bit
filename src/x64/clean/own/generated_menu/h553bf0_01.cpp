@@ -28,7 +28,7 @@ void ControlBindingScreen_OpenVirtualKeyboard(ControlBindingScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x553BF0, "auto_menu", "ControlBindingScreen_OpenVirtualKeyboard", GAME_MEMBER(ControlBindingScreen_OpenVirtualKeyboard)},
+    {EXE_ROW(fn::menu::ControlBindingScreen_OpenVirtualKeyboard), "auto_menu", "ControlBindingScreen_OpenVirtualKeyboard", GAME_MEMBER(ControlBindingScreen_OpenVirtualKeyboard)},
 };
 const bool installed = install(rows);
 }  // namespace

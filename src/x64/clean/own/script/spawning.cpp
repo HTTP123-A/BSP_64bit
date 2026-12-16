@@ -201,8 +201,8 @@ void spawnLight(Call& call) {
 // ---- SpawnNew({party =, player =, callback =, id =, excludeRadiusOverride = {...}, groupMembers = {{Type =, Name =, ...}, ...},
 //                area = {refPos = unit or place, angleRange = {low, high}, distRange = {low, high}, lookAt = place}})
 struct Field : LuaValue { Field(const LuaObject& table, const char* name) { lua_cpp::getByName(&table, this, name); } };
-bool isTable(const LuaObject& value) { return thiscall<bool, 0xB661B0>(&value); }
-int32_t integerOr(const LuaObject& value, int32_t otherwise) { return thiscall<int32_t, 0xB66380>(&value, otherwise); }
+bool isTable(const LuaObject& value) { return thiscall<bool, ::game::exe::fn::luaObject::isTable>(&value); }
+int32_t integerOr(const LuaObject& value, int32_t otherwise) { return thiscall<int32_t, ::game::exe::fn::luaReference::getIntegerOrDefault>(&value, otherwise); }
 float numberOr(const LuaObject& value, float otherwise) { return lua_cpp::isNumber(&value) ? lua_cpp::toFloat(&value) : otherwise; }
 const char* textOr(const LuaObject& value, const char* otherwise) { const char* text = lua_cpp::isString(&value) ? lua_cpp::toText(&value) : nullptr; return text != nullptr ? text : otherwise; }
 float numberAt(const LuaObject& table, int32_t index) { LuaValue one; return lua_cpp::toFloat(lua_cpp::getByIndex(&table, &one, index)); }

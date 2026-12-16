@@ -19,7 +19,7 @@ void enter_B8A370(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xB8A370, "auto_camera_and_input", "TrackItem_GetTrackUnchecked", enter_B8A370},
+    {s32(game::exe::fn::other::BSP_TrackItem_GetTrackUnchecked), "auto_camera_and_input", "TrackItem_GetTrackUnchecked", enter_B8A370},
 };
 const bool installed = install(rows);
 }  // namespace

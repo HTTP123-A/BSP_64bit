@@ -121,7 +121,7 @@ LandingTroops* LandingTroops_Construct(LandingTroops* self, u32 parent, Ref<Path
 }
 
 x32::Rep rows[] = {
-    {0x4A0410, "auto_ships", "LandingTroops_Construct", GAME_MEMBER(LandingTroops_Construct)},
+    {EXE_ROW(fn::other::Unknown_VtCE66E0_Construct_004a0410), "auto_ships", "LandingTroops_Construct", GAME_MEMBER(LandingTroops_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

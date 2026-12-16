@@ -42,7 +42,7 @@ void TMPL_Rec30Vector_InsertN(Object_1* self, u32, FreeCameraEffectRecord* freeC
             const s32 value4 = s32(self->freeCameraEffectRecord_8.address - addressOf(freeCameraEffectRecord_4)) / 48;
             value3 = value4;
         }
-        if (u32(0x5555555 - value3) < arg3) exe::function_53E7E0();
+        if (u32(s32(maxItems(48)) - value3) < arg3) exe::function_53E7E0();
         s32 value5{};
         if (!freeCameraEffectRecord_4) {
             value5 = 0;
@@ -73,7 +73,7 @@ void TMPL_Rec30Vector_InsertN(Object_1* self, u32, FreeCameraEffectRecord* freeC
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x5555555 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(48)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!freeCameraEffectRecord_4) {
                 value12 = 0;
@@ -152,46 +152,46 @@ void enter_540390(Cpu& c) {
     word60 = edi;
     if (zero) goto at540AE0;
     if (memory<u32>(esi + 0x24) == 0) goto at540AE0;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(eax + 0x1970) != 0) goto at5403DF;
-    fpu.push(memory<float>(0xCE38B8u));
-    word64 = 0xCEDCE4u;  // "NO MORE PLAYER UNITS"
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
+    word64 = game::exe::var::text::NO_MORE_PLAYER_UNITS;  // "NO MORE PLAYER UNITS"
     part<float>(word68, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCEDCE0u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEDCE0));
     part<float>(word6C, 0) = float(fpu.pop());
     word70 = eax;
-    enter(c, entry - 0x70, 0x4C7070u, 0x5403DCu);  // DiagnosticPrintf
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_DiagnosticPrintf, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x4C);  // DiagnosticPrintf
 at5403DF:
-    enter(c, entry - 0x60, 0x4BEC00u, 0x5403E4u);  // InputManager_GetSingleton
+    enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x54);  // InputManager_GetSingleton
     eax = memory<u32>(eax + 4);
     fpu.push(memory<float>(eax + 0x1164));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE4D70u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE4D70));
     part<float>(word48, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x4BEC00u, 0x5403FCu);  // InputManager_GetSingleton
+    enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x6C);  // InputManager_GetSingleton
     ecx = memory<u32>(eax + 4);
     fpu.push(memory<float>(ecx + 0x1194));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A220u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A220));
     part<float>(word4C, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x4BEC00u, 0x540414u);  // InputManager_GetSingleton
+    enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x84);  // InputManager_GetSingleton
     edx = memory<u32>(eax + 4);
     fpu.push(memory<float>(edx + 0x11C4));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A220u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A220));
     part<float>(word50, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x4BEC00u, 0x54042Cu);  // InputManager_GetSingleton
+    enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x9C);  // InputManager_GetSingleton
     eax = memory<u32>(eax + 4);
     fpu.push(memory<float>(eax + 0x11F4));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEDCD8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDCD8));
     part<float>(word40, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x4BEC00u, 0x540444u);  // InputManager_GetSingleton
+    enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0xB4);  // InputManager_GetSingleton
     ecx = memory<u32>(eax + 4);
     fpu.push(memory<float>(ecx + 0x1224));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEDCD8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDCD8));
     part<float>(word3C, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x4BEC00u, 0x54045Cu);  // InputManager_GetSingleton
+    enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0xCC);  // InputManager_GetSingleton
     edx = memory<u32>(eax + 4);
     fpu.push(memory<float>(edx + 0x1344));
     ecx = esi + 0x38;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEDCD0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDCD0));
     part<float>(word34, 0) = float(fpu.pop());
     fpu.push(memory<float>(ecx));
     part<float>(word44, 0) = float(fpu.pop());
@@ -221,13 +221,13 @@ at5403DF:
     if (carry || zero) goto at5404FA;
     fpu.push(memory<float>(esi + 0x34));
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE4D70u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE4D70));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x5404F5u);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x165);  // Math_StepTowards
     goto at540500;
 at5404F7:
     x0 = {};
@@ -264,13 +264,13 @@ at540500:
     if (carry || zero) goto at54058C;
     fpu.push(memory<float>(esi + 0x34));
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A220u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A220));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x540587u);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x1F7);  // Math_StepTowards
     goto at540592;
 at540589:
     x0 = {};
@@ -307,13 +307,13 @@ at540592:
     if (carry || zero) goto at54061E;
     fpu.push(memory<float>(esi + 0x34));
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A220u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A220));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x540619u);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x289);  // Math_StepTowards
     goto at540624;
 at54061B:
     x0 = {};
@@ -350,13 +350,13 @@ at540624:
     if (carry || zero) goto at5406B0;
     fpu.push(memory<float>(esi + 0x34));
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEDCD8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDCD8));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x5406ABu);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x31B);  // Math_StepTowards
     goto at5406B6;
 at5406AD:
     x0 = {};
@@ -393,13 +393,13 @@ at5406B6:
     if (carry || zero) goto at540742;
     fpu.push(memory<float>(esi + 0x34));
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEDCD8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDCD8));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x54073Du);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x3AD);  // Math_StepTowards
     goto at540748;
 at54073F:
     x0 = {};
@@ -410,26 +410,26 @@ at540748:
     edi = memory<u32>(esi + 0x24);
     if (memory<u8>(edi + 0xC8) != 0) goto at54075B;
     ecx = edi;
-    enter(c, entry - 0x60, 0x414DB0u, 0x54075Bu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x60, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x3CB);  // EntityPose_RefreshWorld
 at54075B:
     edi += 0xCCu;
     word3C = edi;
     edi = memory<u32>(esi + 0x24);
     if (memory<u8>(edi + 0xC8) != 0) goto at540778;
     ecx = edi;
-    enter(c, entry - 0x60, 0x414DB0u, 0x540778u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x60, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x3E8);  // EntityPose_RefreshWorld
 at540778:
     ebx = edi + 0xCC;
     edi = memory<u32>(esi + 0x24);
     if (memory<u8>(edi + 0xC8) != 0) goto at540791;
     ecx = edi;
-    enter(c, entry - 0x60, 0x414DB0u, 0x540791u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x60, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x401);  // EntityPose_RefreshWorld
 at540791:
     ebp = memory<u32>(esi + 0x24);
     edi += 0xCCu;
     if (memory<u8>(ebp + 0xC8) != 0) goto at5407AA;
     ecx = ebp;
-    enter(c, entry - 0x60, 0x414DB0u, 0x5407AAu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x60, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x41A);  // EntityPose_RefreshWorld
 at5407AA:
     fpu.push(memory<float>(esi + 0x40));
     eax = ebp + 0xCC;
@@ -516,52 +516,52 @@ at5407AA:
     ecx = memory<u32>(esi + 0x24);
     ecx += 0x74u;
     edx = entry - 0x50;
-    enter(c, entry - 0x68, 0x42D2E0u, 0x5408CCu);  // Matrix_ExtractNormalizedBasisAngles
+    enter(c, entry - 0x68, game::exe::fn::matrix::extractNormalizedBasisAngles, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x53C);  // Matrix_ExtractNormalizedBasisAngles
     setLow(ebx, 0);
-    enter(c, entry - 0x60, 0x4BEC00u, 0x5408D3u);  // InputManager_GetSingleton
+    enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x543);  // InputManager_GetSingleton
     eax = memory<u32>(eax + 4);
     eax += 0x1260u;
     if (memory<u8>(eax + 0x28) == u8(ebx)) goto at540917;
     { const u32 bits = memory<u32>(eax + 0x24); x0 = {}; x0.u[0] = bits; }
-    if (!(x0.f[0] > memory<float>(0xD7A218u))) goto at540917;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218))) goto at540917;
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3830u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3830));
     ecx = entry - 0x50;
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     fpu.push(0.0);
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x540915u);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x585);  // Math_StepTowards
     setLow(ebx, 1);
 at540917:
-    enter(c, entry - 0x60, 0x4BEC00u, 0x54091Cu);  // InputManager_GetSingleton
+    enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x58C);  // InputManager_GetSingleton
     eax = memory<u32>(eax + 4);
     eax += 0x1290u;
     if (memory<u8>(eax + 0x28) == 0) goto at540996;
     { const u32 bits = memory<u32>(eax + 0x24); x0 = {}; x0.u[0] = bits; }
-    if (!(x0.f[0] > memory<float>(0xD7A218u))) goto at540996;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218))) goto at540996;
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3830u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3830));
     ecx = entry - 0x50;
     part<float>(word44, 0) = float(fpu.pop());
     fpu.push(part<float>(word44, 0));
     part<float>(word64, 0) = float(fpu.pop());
     fpu.push(0.0);
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x54095Fu);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x5CF);  // Math_StepTowards
     fpu.push(part<float>(word44, 0));
     part<float>(word64, 0) = float(fpu.pop());
     fpu.push(0.0);
     ecx = entry - 0x48;
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x540978u);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x5E8);  // Math_StepTowards
     fpu.push(part<float>(word44, 0));
     part<float>(word64, 0) = float(fpu.pop());
     fpu.push(0.0);
     ecx = entry - 0x4C;
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x42AC60u, 0x540991u);  // Math_StepTowards
+    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x601);  // Math_StepTowards
     goto at540A40;
 at540996:
     if (u8(ebx) != 0) goto at540A40;
@@ -572,17 +572,17 @@ at540996:
     part<float>(word64, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x438AA0u, 0x5409C0u);  // Math_AddWrappedAngle
+    enter(c, entry - 0x68, game::exe::fn::math::addWrappedAngle, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x630);  // Math_AddWrappedAngle
     part<float>(word50, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCEC400u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEC400));
     fpu.push(part<float>(word50, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at5409DE;
-    { const u32 bits = memory<u32>(0xCEC400u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEC400); x0 = {}; x0.u[0] = bits; }
     goto at5409ED;
 at5409DE:
-    { const u32 bits = memory<u32>(0xCEC574u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEC574); x0 = {}; x0.u[0] = bits; }
     if (!(x0.f[0] > part<float>(word50, 0))) goto at5409F3;
 at5409ED:
     word50 = x0.u[0];
@@ -594,7 +594,7 @@ at5409F3:
     part<float>(word64, 0) = float(fpu.pop());
     fpu.push(part<float>(word48, 0));
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x438AA0u, 0x540A15u);  // Math_AddWrappedAngle
+    enter(c, entry - 0x68, game::exe::fn::math::addWrappedAngle, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x685);  // Math_AddWrappedAngle
     part<float>(word48, 0) = float(fpu.pop());
     fpu.push(part<float>(word34, 0));
     fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
@@ -603,7 +603,7 @@ at5409F3:
     part<float>(word64, 0) = float(fpu.pop());
     fpu.push(part<float>(word4C, 0));
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x438AA0u, 0x540A3Cu);  // Math_AddWrappedAngle
+    enter(c, entry - 0x68, game::exe::fn::math::addWrappedAngle, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x6AC);  // Math_AddWrappedAngle
     part<float>(word4C, 0) = float(fpu.pop());
 at540A40:
     fpu.push(part<float>(word4C, 0));
@@ -614,10 +614,10 @@ at540A40:
     part<float>(word68, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
     part<float>(word6C, 0) = float(fpu.pop());
-    enter(c, entry - 0x6C, 0x467050u, 0x540A65u);  // Matrix_SetRotationFromEuler
-    ecx = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x6C, game::exe::fn::matrix::setRotationFromEuler, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x6D5);  // Matrix_SetRotationFromEuler
+    ecx = memory<u32>(game::exe::var::theGame);
     word64 = 0x61u;
-    enter(c, entry - 0x64, 0x4C43C0u, 0x540A72u);  // InputAction_WasPressedThisFrame
+    enter(c, entry - 0x64, game::exe::fn::input::actionPressed, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x6E2);  // InputAction_WasPressedThisFrame
     if (u8(eax) == 0) goto at540A97;
     ecx = word3C;
     fpu.push(memory<float>(ecx + 0x30));
@@ -628,22 +628,22 @@ at540A40:
     fpu.push(memory<float>(ecx + 0x38));
     ecx = esi;
     memory<float>(eax + 8) = float(fpu.pop());
-    enter(c, entry - 0x6C, 0x53D230u, 0x540A97u);  // HudFreeCameraScreen_ForwardToUnit
+    enter(c, entry - 0x6C, game::exe::fn::camera::BSP_HudFreeCameraScreen_ForwardToUnit, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x707);  // HudFreeCameraScreen_ForwardToUnit
 at540A97:
     ecx = memory<u32>(esi + 0x24);
-    enter(c, entry - 0x60, 0x42ED50u, 0x540A9Fu);  // SceneNode_InvalidateSubtreePose
+    enter(c, entry - 0x60, game::exe::fn::entity::forgetWorld, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x70F);  // SceneNode_InvalidateSubtreePose
     fpu.push(part<float>(arg1, 0));
     word64 = ecx;
     ecx = memory<u32>(esi + 0x24);
     part<float>(word64, 0) = float(fpu.pop());
-    enter(c, entry - 0x64, 0x4329D0u, 0x540AAFu);  // CameraMover_ApplyShakeAndPublishPose
+    enter(c, entry - 0x64, game::exe::fn::camera::BSP_CameraMover_ApplyShakeAndPublishPose, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x71F);  // CameraMover_ApplyShakeAndPublishPose
     edx = memory<u32>(esi + 0x20);
     edi = esi + 0x64;
     esi = memory<u32>(esi + 0x24);
     memory<u32>(edi) = edx;
     if (memory<u8>(esi + 0xC8) != 0) goto at540ACA;
     ecx = esi;
-    enter(c, entry - 0x60, 0x414DB0u, 0x540ACAu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x60, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x73A);  // EntityPose_RefreshWorld
 at540ACA:
     fpu.push(part<float>(arg1, 0));
     eax = esi + 0xCC;
@@ -651,7 +651,7 @@ at540ACA:
     word68 = ecx;
     ecx = edi;
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x53F2D0u, 0x540AE0u);  // HudFreeCameraScreen_UpdateEffects
+    enter(c, entry - 0x68, game::exe::fn::camera::BSP_HudFreeCameraScreen_UpdateEffects, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x750);  // HudFreeCameraScreen_UpdateEffects
 at540AE0:
     edi = word60;
     esi = word5C;
@@ -774,7 +774,7 @@ void DebugTextList_Render(DebugTextList* self, s32 extra) {
             const s32 value3 = value2 + self->firstShown;
             if (value3 - 1 >= self->lineCount) break;
             s32 value4 = at<s32>(self->lines, value3 * 8 + -4);
-            if (value4 == 0) value4 = 0xe192f0;
+            if (value4 == 0) value4 = game::exe::var::data::data_E192F0;
             exe::GuiText_SetLocalisedCString(at<s32>(self->selected, value2 * 4), extra, value4, 0);
             callVirtual(pointer<void>(at<s32>(self->selected, value2 * 4)), 20, {&self->field_30});
             ++value2;
@@ -798,7 +798,7 @@ void DebugTextList_Render(DebugTextList* self, s32 extra) {
         callVirtual(pointer<void>(at<s32>(self->selected, value2 * 4)), 13, {1});
     }
     for (s32 i = value2 + 1; i < self->shownRows; ++i) {
-        exe::GuiText_SetLocalisedCString(at<s32>(self->selected, i * 4), extra, 0xce3a0c, 0);
+        exe::GuiText_SetLocalisedCString(at<s32>(self->selected, i * 4), extra, s32(game::exe::var::strings::empty), 0);
     }
     if (self->lineCount > 0 && self->field_28 >= 0) {
         auto* selected = self->selected.get();
@@ -866,18 +866,18 @@ void enter_540FE0(Cpu& c) { enterPrivate(c, 0, [&] { return HudFreeCameraScreen_
 void enter_542380(Cpu& c) { enterPrivate(c, 0, [&] { return DebugTextList_Render(incoming<DebugTextList*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x53ED60, "auto_menu", "function_53ED60", GAME_MEMBER(function_53ED60)},
-    {0x53EDA0, "auto_menu", "function_53EDA0", GAME_STDCALL(function_53EDA0)},
-    {0x53FF10, "auto_menu", "TMPL_Rec30Vector_InsertN", GAME_MEMBER(TMPL_Rec30Vector_InsertN)},
-    {0x5402D0, "auto_menu", "HudFreeCameraScreen_Destruct", GAME_MEMBER(HudFreeCameraScreen_Destruct)},
-    {0x540390, "auto_menu", "HudFreeCameraScreen_Update", enter_540390},
-    {0x540AF0, "auto_menu", "function_540AF0", GAME_MEMBER(function_540AF0)},
-    {0x540BA0, "auto_menu", "HudFreeCameraScreen_Construct", GAME_MEMBER(HudFreeCameraScreen_Construct)},
-    {0x540FE0, "auto_menu", "HudFreeCameraScreen_Register", enter_540FE0},
-    {0x542380, "auto_menu", "DebugTextList_Render", enter_542380},
-    {0x542CB0, "auto_menu", "TMPL_IntBoolPair_UninitFillN", GAME_REGISTERS(TMPL_IntBoolPair_UninitFillN)},
-    {0x543710, "auto_menu", "MainMenuTextLayout_Initialize", GAME_MEMBER(MainMenuTextLayout_Initialize)},
-    {0x543A60, "auto_menu", "TMPL_ByteSboPair_PlacementCopy", GAME_REGISTERS(TMPL_ByteSboPair_PlacementCopy)},
+    {EXE_ROW(fn::menu::fn_53ED60), "auto_menu", "function_53ED60", GAME_MEMBER(function_53ED60)},
+    {EXE_ROW(fn::menu::fn_53EDA0), "auto_menu", "function_53EDA0", GAME_STDCALL(function_53EDA0)},
+    {EXE_ROW(fn::other::TMPL_Rec30Vector_InsertN_0053ff10), "auto_menu", "TMPL_Rec30Vector_InsertN", GAME_MEMBER(TMPL_Rec30Vector_InsertN)},
+    {EXE_ROW(fn::camera::BSP_HudFreeCameraScreen_Destruct), "auto_menu", "HudFreeCameraScreen_Destruct", GAME_MEMBER(HudFreeCameraScreen_Destruct)},
+    {s32(game::exe::fn::camera::BSP_HudFreeCameraScreen_Update), "auto_menu", "HudFreeCameraScreen_Update", enter_540390},
+    {EXE_ROW(fn::menu::function_540AF0), "auto_menu", "function_540AF0", GAME_MEMBER(function_540AF0)},
+    {EXE_ROW(fn::camera::BSP_HudFreeCameraScreen_Construct), "auto_menu", "HudFreeCameraScreen_Construct", GAME_MEMBER(HudFreeCameraScreen_Construct)},
+    {s32(game::exe::fn::camera::BSP_HudFreeCameraScreen_Register), "auto_menu", "HudFreeCameraScreen_Register", enter_540FE0},
+    {s32(game::exe::fn::render::BSP_DebugTextList_Render), "auto_menu", "DebugTextList_Render", enter_542380},
+    {EXE_ROW(fn::menu::TMPL_IntBoolPair_UninitFillN), "auto_menu", "TMPL_IntBoolPair_UninitFillN", GAME_REGISTERS(TMPL_IntBoolPair_UninitFillN)},
+    {EXE_ROW(fn::hud::BSP_MainMenuTextLayout_Initialize), "auto_menu", "MainMenuTextLayout_Initialize", GAME_MEMBER(MainMenuTextLayout_Initialize)},
+    {EXE_ROW(fn::menu::TMPL_ByteSboPair_PlacementCopy), "auto_menu", "TMPL_ByteSboPair_PlacementCopy", GAME_REGISTERS(TMPL_ByteSboPair_PlacementCopy)},
 };
 extern "C" const x32::Fn k3a_0053ED60 = GAME_MEMBER(function_53ED60); extern "C" void k3_0053ED60(x32::Cpu& c) { k3a_0053ED60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0053EDA0 = GAME_STDCALL(function_53EDA0); extern "C" void k3_0053EDA0(x32::Cpu& c) { k3a_0053EDA0(c); }   // K3 direct target

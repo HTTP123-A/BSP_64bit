@@ -73,7 +73,7 @@ at722CDE:
     fpu[0] = fpu.add(fpu[0], memory<float>(ecx + 8));
     part<float>(word34, 0) = float(fpu.pop());
     fpu.push(part<float>(word3C, 0));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     part<float>(word24, 0) = float(fpu.pop());
@@ -195,7 +195,7 @@ at722CDE:
     fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
     fpu[0] = fpu.add(fpu[0], part<float>(word34, 0));
     part<float>(word34, 0) = float(fpu.pop());
-    enter(c, entry - 0x50, 0x4142E0u, 0x722F32u);  // Vector3f_TransformAffinePoint
+    enter(c, entry - 0x50, game::exe::fn::ship::showImpact, game::exe::fn::other::BSP_UnitPartCollision_SegmentWalk + 0x292);  // Vector3f_TransformAffinePoint
     fpu.push(part<float>(word30, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu.push(part<float>(word3C, 0));
@@ -211,7 +211,7 @@ at722CDE:
     fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
     edx = edx << 4;
     std::swap(fpu[0], fpu[1]);
-    edx += 0xE09258u;
+    edx += game::exe::var::data::data_E09258;
     ecx = entry - 0x18;
     part<float>(word14, 0) = float(fpu.pop());
     fpu.push(part<float>(word28, 0));
@@ -229,7 +229,7 @@ at722CDE:
     part<float>(word8, 0) = float(fpu.pop());
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     part<float>(word4, 0) = float(fpu.pop());
-    enter(c, entry - 0x48, 0x8605C0u, 0x722F9Au);  // DebugDraw_AabbWireframe
+    enter(c, entry - 0x48, game::exe::fn::render::BSP_DebugDraw_AabbWireframe, game::exe::fn::other::BSP_UnitPartCollision_SegmentWalk + 0x2FA);  // DebugDraw_AabbWireframe
     esi = word48;
     ebx = word44;
 at722F9C:
@@ -238,7 +238,7 @@ at722F9C:
 }
 
 x32::Rep rows[] = {
-    {0x722CA0, "auto_mixed", "UnitPartCollision_SegmentWalk", enter_722CA0},
+    {s32(game::exe::fn::other::BSP_UnitPartCollision_SegmentWalk), "auto_mixed", "UnitPartCollision_SegmentWalk", enter_722CA0},
 };
 const bool installed = install(rows);
 }  // namespace

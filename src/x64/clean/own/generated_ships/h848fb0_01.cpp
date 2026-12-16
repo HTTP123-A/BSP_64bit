@@ -15,7 +15,7 @@ RowIterator* function_848FB0(Vector<Row>* self, RowIterator* result, Vector<Row>
 }
 
 x32::Rep rows[] = {
-    {0x848FB0, "auto_ships", "function_848FB0", GAME_MEMBER(function_848FB0)},
+    {EXE_ROW(fn::ships::function_848FB0), "auto_ships", "function_848FB0", GAME_MEMBER(function_848FB0)},
 };
 const bool installed = install(rows);
 }  // namespace

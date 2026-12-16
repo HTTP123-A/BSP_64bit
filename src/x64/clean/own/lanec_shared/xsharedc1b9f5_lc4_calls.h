@@ -5,14 +5,14 @@
 #include "xsharedc1b9f5_lc4_types.h"
 
 namespace game::xsharedc1b9f5_lc4 {
-constexpr u32 kFunction_CD91E0 = 0xCD91E0;
-constexpr u32 kFunction_CD9220 = 0xCD9220;
-constexpr u32 kFunction_CD9230 = 0xCD9230;
-constexpr u32 kImport_InitializeCriticalSectionAndSpinCount = 0xCE2154;   // import
+constexpr u32 kFunction_CD91E0 = game::exe::fn::shared::fn_CD91E0;
+constexpr u32 kFunction_CD9220 = game::exe::fn::shared::fn_CD9220;
+constexpr u32 kFunction_CD9230 = game::exe::fn::shared::fn_CD9230;
+constexpr u32 kImport_InitializeCriticalSectionAndSpinCount = game::exe::var::imports::initializeCriticalSectionAndSpinCount;   // import
 namespace exe {
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline s32 unlock(Word a1) { return call<s32>(0xC11B31, 0, {a1}); }
-inline s32 DYN_ProfileTimer_CalibrateFrequency() { return call<s32>(0x407000, 0); }
-inline s32 Mit_PoolAllocator_36_128_Construct() { return callVia<s32>(k3_00407590, 0x407590, 0); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
+inline s32 unlock(Word a1) { return call<s32>(game::exe::fn::other::unlock, 0, {a1}); }
+inline s32 DYN_ProfileTimer_CalibrateFrequency() { return call<s32>(game::exe::fn::app::DYN_ProfileTimer_CalibrateFrequency_00407000, 0); }
+inline s32 Mit_PoolAllocator_36_128_Construct() { return callVia<s32>(k3_00407590, game::exe::fn::other::Mit_PoolAllocator_36_128_Construct_00407590, 0); }
 }
 }

@@ -5,16 +5,16 @@
 #include "xmenu5b5d20e_types.h"
 
 namespace game::xmenu5b5d20e {
-constexpr u32 kTable_VoiceLine = 0xCF0DD0;   // table of functions
-constexpr u32 kTable_bad_alloc_std = 0xD6923C;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
+constexpr u32 kTable_VoiceLine = game::exe::vtable::Clip;   // table of functions
+constexpr u32 kTable_bad_alloc_std = game::exe::var::rdata::rdata_D6923C;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 namespace exe {
-inline s32 exception(Word self, Word a1) { return call<s32>(0xBF6340, self, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline s32 function_5B6F60(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B6F60, 0x5B6F60, 0, {a1, a2, a3}); }
-inline s32 function_5B7AB0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_005B7AB0, 0x5B7AB0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline s32 function_5B6F60(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B6F60, game::exe::fn::menu::fn_5B6F60, 0, {a1, a2, a3}); }
+inline s32 function_5B7AB0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_005B7AB0, game::exe::fn::menu::fn_5B7AB0, self, edx_, {a1, a2, a3, a4}); }
 }
 }

@@ -9,7 +9,7 @@ namespace {
 // to polish: block left with break
 ReconWarning* ReconWarning_Construct(ReconWarning* self, EntityPose* entityPose, s32 arg2, s32 arg3) {
     exe::EntityWarning_ConstructBase(self, entityPose, 0);
-    self->field_0 = 0xd1b2a8;
+    self->field_0 = game::exe::var::rdata::rdata_D1B2A8;
     self->field_6C = kTable_ReconWarning;
     self->field_84 = arg2;
     self->field_88 = arg3;
@@ -197,9 +197,9 @@ void WarningManager_ReportSubmarineAirCritical(WarningManager* self, Unit* unit2
 }
 
 x32::Rep rows[] = {
-    {0x9741E0, "auto_ships", "ReconWarning_Construct", GAME_MEMBER(ReconWarning_Construct)},
-    {0x977050, "auto_ships", "WarningManager_ReportSubmarineAirLow", GAME_MEMBER(WarningManager_ReportSubmarineAirLow)},
-    {0x9771E0, "auto_ships", "WarningManager_ReportSubmarineAirCritical", GAME_MEMBER(WarningManager_ReportSubmarineAirCritical)},
+    {EXE_ROW(fn::ships::ReconWarning_Construct), "auto_ships", "ReconWarning_Construct", GAME_MEMBER(ReconWarning_Construct)},
+    {EXE_ROW(fn::ships::BSP_WarningManager_ReportSubmarineAirLow), "auto_ships", "WarningManager_ReportSubmarineAirLow", GAME_MEMBER(WarningManager_ReportSubmarineAirLow)},
+    {EXE_ROW(fn::ships::BSP_WarningManager_ReportSubmarineAirCritical), "auto_ships", "WarningManager_ReportSubmarineAirCritical", GAME_MEMBER(WarningManager_ReportSubmarineAirCritical)},
 };
 extern "C" const x32::Fn k3a_00977050 = GAME_MEMBER(WarningManager_ReportSubmarineAirLow); extern "C" void k3_00977050(x32::Cpu& c) { k3a_00977050(c); }   // K3 direct target
 const bool installed = install(rows);

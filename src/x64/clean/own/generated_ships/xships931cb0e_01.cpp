@@ -45,9 +45,9 @@ void function_9321C0(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x931CB0, "auto_ships", "uninit_swap_move_vectors", GAME_REGISTERS(uninit_swap_move_vectors)},
-    {0x9320D0, "auto_ships", "function_9320D0", GAME_MEMBER(function_9320D0)},
-    {0x9321C0, "auto_ships", "function_9321C0", GAME_CDECL(function_9321C0)},
+    {EXE_ROW(fn::app::uninit_swap_move_vectors_00931cb0), "auto_ships", "uninit_swap_move_vectors", GAME_REGISTERS(uninit_swap_move_vectors)},
+    {EXE_ROW(fn::ships::fn_9320D0), "auto_ships", "function_9320D0", GAME_MEMBER(function_9320D0)},
+    {EXE_ROW(fn::ships::fn_9321C0), "auto_ships", "function_9321C0", GAME_CDECL(function_9321C0)},
 };
 extern "C" const x32::Fn k3a_009320D0 = GAME_MEMBER(function_9320D0); extern "C" void k3_009320D0(x32::Cpu& c) { k3a_009320D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009321C0 = GAME_CDECL(function_9321C0); extern "C" void k3_009321C0(x32::Cpu& c) { k3a_009321C0(c); }   // K3 direct target

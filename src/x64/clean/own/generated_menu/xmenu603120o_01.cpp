@@ -20,7 +20,7 @@ void enter_603120(Cpu& c) {
     u32 &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C), &word70 = memory<u32>(entry - 0x70);
     u32 &word74 = memory<u32>(entry - 0x74);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC76F88u;
+    word8 = game::exe::fn::eh::BSP_HudPauseScreen_Enter;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -35,15 +35,15 @@ void enter_603120(Cpu& c) {
     ecx = entry - 0x50;
     word50 = ebx;
     word4C = ebx;
-    enter(c, entry - 0x70, 0x41DD40u, 0x603155u);  // NativeString_Resize
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x35);  // NativeString_Resize
     eax = word4C;
     if (eax == ebx) goto at603173;
     ecx = word50;
     ecx += 1;
     word6C = ecx;
-    word70 = 0xCF1DE4u;  // "ingame.paused"
+    word70 = game::exe::var::text::ingame_paused;  // "ingame.paused"
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF7680u, 0x603170u);  // _memcpy
+    enter(c, entry - 0x74, game::exe::fn::other::memcpy, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x50);  // _memcpy
 at603173:
     edx = entry - 0x50;
     word6C = edx;
@@ -51,7 +51,7 @@ at603173:
     edx = 0;
     ecx = 0;
     word4 = ebx;
-    enter(c, entry - 0x70, 0x518D60u, 0x603186u);  // FrontEndFrame_Select
+    enter(c, entry - 0x70, game::exe::fn::app::BSP_FrontEndFrame_Select, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x66);  // FrontEndFrame_Select
     ecx = word4C;
     ebp |= 0xFFFFFFFFu;
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -62,25 +62,25 @@ at603173:
     eax += 1;
     word70 = eax;
     word74 = ecx;
-    enter(c, entry - 0x74, 0x419CC0u, 0x6031A5u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x74, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x85);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1510u, 0x6031ACu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x8C);  // SizedStoragePool_ReturnBlock
 at6031AC:
-    eax = memory<u32>(0xE198C4u);
+    eax = memory<u32>(game::exe::var::view);
     ecx = memory<u32>(eax + 0x64);
     if (memory<u8>(ecx + 0x81) != 0) goto at6031C6;
     if (memory<u8>(ecx + 0x82) == 0) goto at6031CB;
 at6031C6:
-    enter(c, entry - 0x68, 0x5F9520u, 0x6031CBu);  // HudOrderScreen_Close
+    enter(c, entry - 0x68, game::exe::fn::hud::BSP_HudOrderScreen_Close, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0xAB);  // HudOrderScreen_Close
 at6031CB:
-    ecx = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(game::exe::var::view);
     ecx = memory<u32>(ecx + 0x78);
     if (memory<u8>(ecx + 0x156) != 0) goto at6031E6;
     if (memory<u8>(ecx + 0x157) == 0) goto at6031EB;
 at6031E6:
-    enter(c, entry - 0x68, 0x64A2F0u, 0x6031EBu);  // HudShipScreen_CloseOrderMenu
+    enter(c, entry - 0x68, game::exe::fn::ships::BSP_HudShipScreen_CloseOrderMenu, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0xCB);  // HudShipScreen_CloseOrderMenu
 at6031EB:
-    edx = memory<u32>(0xE198C4u);
+    edx = memory<u32>(game::exe::var::view);
     eax = memory<u32>(edx + 0x60);
     word6C = 1;
     word70 = 0xCu;
@@ -88,22 +88,22 @@ at6031EB:
     memory<u8>(eax + 4) = u8(0);
     word50 = ebx;
     word4C = ebx;
-    enter(c, entry - 0x70, 0x41DD40u, 0x60320Du);  // NativeString_Resize
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0xED);  // NativeString_Resize
     eax = word4C;
     if (eax == ebx) goto at60322B;
     ecx = word50;
     ecx += 1;
     word6C = ecx;
-    word70 = 0xCEB334u;  // "Main_Listbox"
+    word70 = game::exe::var::text::Main_Listbox;  // "Main_Listbox"
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF7680u, 0x603228u);  // _memcpy
+    enter(c, entry - 0x74, game::exe::fn::other::memcpy, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x108);  // _memcpy
 at60322B:
     ecx = memory<u32>(esi + 0x14);
     word6C = 1;
     edx = entry - 0x50;
     word70 = edx;
     word4 = 1;
-    enter(c, entry - 0x70, 0xAA7E00u, 0x603242u);  // GuiWidget_FindChildByName
+    enter(c, entry - 0x70, game::exe::fn::widget::findChild, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x122);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0x13C) = eax;
     eax = word4C;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -114,31 +114,31 @@ at60322B:
     ecx += 1;
     word70 = ecx;
     word74 = eax;
-    enter(c, entry - 0x74, 0x419CC0u, 0x603264u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x74, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x144);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1510u, 0x60326Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x14B);  // SizedStoragePool_ReturnBlock
 at60326B:
     word6C = 1;
     word70 = 0xEu;
     ecx = entry - 0x50;
     word50 = ebx;
     word4C = ebx;
-    enter(c, entry - 0x70, 0x41DD40u, 0x603280u);  // NativeString_Resize
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x160);  // NativeString_Resize
     eax = word4C;
     if (eax == ebx) goto at60329E;
     ecx = word50;
     ecx += 1;
     word6C = ecx;
-    word70 = 0xCF1DB8u;  // "felki_bal_Icon"
+    word70 = game::exe::var::text::felki_bal_Icon;  // "felki_bal_Icon"
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF7680u, 0x60329Bu);  // _memcpy
+    enter(c, entry - 0x74, game::exe::fn::other::memcpy, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x17B);  // _memcpy
 at60329E:
     ecx = memory<u32>(esi + 0x13C);
     word6C = 1;
     edx = entry - 0x50;
     word70 = edx;
     word4 = 2;
-    enter(c, entry - 0x70, 0xAA7E00u, 0x6032B8u);  // GuiWidget_FindChildByName
+    enter(c, entry - 0x70, game::exe::fn::widget::findChild, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x198);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0x5C) = eax;
     eax = word4C;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -149,31 +149,31 @@ at60329E:
     ecx += 1;
     word70 = ecx;
     word74 = eax;
-    enter(c, entry - 0x74, 0x419CC0u, 0x6032D7u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x74, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x1B7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1510u, 0x6032DEu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x1BE);  // SizedStoragePool_ReturnBlock
 at6032DE:
     word6C = 1;
     word70 = 0xFu;
     ecx = entry - 0x50;
     word50 = ebx;
     word4C = ebx;
-    enter(c, entry - 0x70, 0x41DD40u, 0x6032F3u);  // NativeString_Resize
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x1D3);  // NativeString_Resize
     eax = word4C;
     if (eax == ebx) goto at603311;
     ecx = word50;
     ecx += 1;
     word6C = ecx;
-    word70 = 0xCF1DA8u;  // "felki_jobb_Icon"
+    word70 = game::exe::var::text::felki_jobb_Icon;  // "felki_jobb_Icon"
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF7680u, 0x60330Eu);  // _memcpy
+    enter(c, entry - 0x74, game::exe::fn::other::memcpy, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x1EE);  // _memcpy
 at603311:
     ecx = memory<u32>(esi + 0x13C);
     word6C = 1;
     edx = entry - 0x50;
     word70 = edx;
     word4 = 3;
-    enter(c, entry - 0x70, 0xAA7E00u, 0x60332Bu);  // GuiWidget_FindChildByName
+    enter(c, entry - 0x70, game::exe::fn::widget::findChild, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x20B);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0x60) = eax;
     eax = word4C;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -184,48 +184,48 @@ at603311:
     ecx += 1;
     word70 = ecx;
     word74 = eax;
-    enter(c, entry - 0x74, 0x419CC0u, 0x60334Au);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x74, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x22A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1510u, 0x603351u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x231);  // SizedStoragePool_ReturnBlock
 at603351:
     ecx = memory<u32>(esi + 0x5C);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x34);
     word6C = ebx;
-    enter(c, entry - 0x6C, edx, 0x60335Cu);
+    enter(c, entry - 0x6C, edx, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x23C);
     ecx = memory<u32>(esi + 0x60);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x34);
     word6C = ebx;
-    enter(c, entry - 0x6C, edx, 0x603367u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x247);
     ecx = memory<u32>(esi + 0x18);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x34);
     word6C = ebx;
-    enter(c, entry - 0x6C, edx, 0x603372u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x252);
     ecx = memory<u32>(esi + 0x13C);
-    enter(c, entry - 0x68, 0xA9BF90u, 0x60337Du);  // GuiListbox_ClearItems
+    enter(c, entry - 0x68, game::exe::fn::hud::BSP_GuiListbox_ClearItems, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x25D);  // GuiListbox_ClearItems
     word6C = 1;
     word70 = 0x10u;
     ecx = entry - 0x50;
     word50 = ebx;
     word4C = ebx;
-    enter(c, entry - 0x70, 0x41DD40u, 0x603392u);  // NativeString_Resize
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x272);  // NativeString_Resize
     eax = word4C;
     if (eax == ebx) goto at6033B0;
     ecx = word50;
     ecx += 1;
     word6C = ecx;
-    word70 = 0xCEC040u;  // "MainListbox_Text"
+    word70 = game::exe::var::text::MainListbox_Text;  // "MainListbox_Text"
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF7680u, 0x6033ADu);  // _memcpy
+    enter(c, entry - 0x74, game::exe::fn::other::memcpy, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x28D);  // _memcpy
 at6033B0:
     ecx = memory<u32>(esi + 0x13C);
     word6C = 1;
     edx = entry - 0x50;
     word70 = edx;
     word4 = 4;
-    enter(c, entry - 0x70, 0xAA7E00u, 0x6033CAu);  // GuiWidget_FindChildByName
+    enter(c, entry - 0x70, game::exe::fn::widget::findChild, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x2AA);  // GuiWidget_FindChildByName
     edi = eax;
     eax = word4C;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -236,40 +236,40 @@ at6033B0:
     ecx += 1;
     word70 = ecx;
     word74 = eax;
-    enter(c, entry - 0x74, 0x419CC0u, 0x6033E8u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x74, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x2C8);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1510u, 0x6033EFu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x2CF);  // SizedStoragePool_ReturnBlock
 at6033EF:
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x34);
     word6C = ebx;
     ecx = edi;
-    enter(c, entry - 0x6C, edx, 0x6033F9u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x2D9);
     word6C = ebx;
     ecx = edi;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x603401u);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x2E1);  // GuiWidget_CloneSubtree
     memory<u32>(esi + 0x140) = eax;
-    ecx = memory<u32>(0xE08C40u);
+    ecx = memory<u32>(game::exe::var::data::data_E08C40);
     word6C = 1;
     word70 = ecx;
     ecx = eax;
-    enter(c, entry - 0x70, 0xABBE50u, 0x603417u);  // GuiText_SetLocalisedCString
+    enter(c, entry - 0x70, game::exe::fn::widget::setText, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x2F7);  // GuiText_SetLocalisedCString
     edx = memory<u32>(esi + 0x140);
     ecx = memory<u32>(esi + 0x13C);
     word6C = ebx;
     word70 = ebx;
     word74 = edx;
-    enter(c, entry - 0x74, 0xA9D750u, 0x60342Bu);  // GuiListbox_InsertRow
+    enter(c, entry - 0x74, game::exe::fn::guiListbox::insertRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x30B);  // GuiListbox_InsertRow
     word6C = ebx;
     ecx = edi;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x603433u);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x313);  // GuiWidget_CloneSubtree
     memory<u32>(esi + 0x15C) = eax;
-    ecx = memory<u32>(0xE08C44u);
+    ecx = memory<u32>(game::exe::var::data::data_E08C44);
     word6C = 1;
     word70 = ecx;
     ecx = eax;
-    enter(c, entry - 0x70, 0xABBE50u, 0x603449u);  // GuiText_SetLocalisedCString
-    enter(c, entry - 0x68, 0x4E1CA0u, 0x60344Eu);  // AwardTracker_GetSingleton
+    enter(c, entry - 0x70, game::exe::fn::widget::setText, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x329);  // GuiText_SetLocalisedCString
+    enter(c, entry - 0x68, game::exe::fn::hud::awards, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x32E);  // AwardTracker_GetSingleton
     ecx = memory<u32>(esi + 0x15C);
     edx = memory<u32>(ecx);
     { const u32 left = memory<u32>(eax + 0x9C), right = ebx, result = u32(left - right); zero = result == 0; }
@@ -280,23 +280,23 @@ at6033EF:
 at603464:
     word6C = 1;
 at603466:
-    enter(c, entry - 0x6C, eax, 0x603468u);
+    enter(c, entry - 0x6C, eax, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x348);
     ecx = memory<u32>(esi + 0x15C);
     word6C = ebx;
     word70 = ebx;
     word74 = ecx;
     ecx = memory<u32>(esi + 0x13C);
-    enter(c, entry - 0x74, 0xA9D750u, 0x60347Cu);  // GuiListbox_InsertRow
+    enter(c, entry - 0x74, game::exe::fn::guiListbox::insertRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x35C);  // GuiListbox_InsertRow
     word6C = ebx;
     ecx = edi;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x603484u);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x364);  // GuiWidget_CloneSubtree
     memory<u32>(esi + 0x14C) = eax;
-    edx = memory<u32>(0xE08C48u);
+    edx = memory<u32>(game::exe::var::data::data_E08C48);
     word6C = 1;
     word70 = edx;
     ecx = eax;
-    enter(c, entry - 0x70, 0xABBE50u, 0x60349Au);  // GuiText_SetLocalisedCString
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x70, game::exe::fn::widget::setText, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x37A);  // GuiText_SetLocalisedCString
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u8>(eax + 0x218C) != 0) goto at6034B4;
     if (memory<u32>(eax + 0x1FE4) != ebx) goto at6034B4;
     word6C = 1;
@@ -307,116 +307,116 @@ at6034B5:
     ecx = memory<u32>(esi + 0x14C);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x7C);
-    enter(c, entry - 0x6C, edx, 0x6034C2u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x3A2);
     eax = memory<u32>(esi + 0x14C);
     ecx = memory<u32>(esi + 0x13C);
     word6C = ebx;
     word70 = ebx;
     word74 = eax;
-    enter(c, entry - 0x74, 0xA9D750u, 0x6034D6u);  // GuiListbox_InsertRow
+    enter(c, entry - 0x74, game::exe::fn::guiListbox::insertRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x3B6);  // GuiListbox_InsertRow
     word6C = ebx;
     ecx = edi;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x6034DEu);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x3BE);  // GuiWidget_CloneSubtree
     memory<u32>(esi + 0x148) = eax;
-    ecx = memory<u32>(0xE08C4Cu);
+    ecx = memory<u32>(game::exe::var::data::data_E08C4C);
     word6C = 1;
     word70 = ecx;
     ecx = eax;
-    enter(c, entry - 0x70, 0xABBE50u, 0x6034F4u);  // GuiText_SetLocalisedCString
+    enter(c, entry - 0x70, game::exe::fn::widget::setText, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x3D4);  // GuiText_SetLocalisedCString
     edx = memory<u32>(esi + 0x148);
     ecx = memory<u32>(esi + 0x13C);
     word6C = ebx;
     word70 = ebx;
     word74 = edx;
-    enter(c, entry - 0x74, 0xA9D750u, 0x603508u);  // GuiListbox_InsertRow
+    enter(c, entry - 0x74, game::exe::fn::guiListbox::insertRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x3E8);  // GuiListbox_InsertRow
     word6C = ebx;
     ecx = edi;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x603510u);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x3F0);  // GuiWidget_CloneSubtree
     memory<u32>(esi + 0x150) = eax;
-    ecx = memory<u32>(0xE08C50u);
+    ecx = memory<u32>(game::exe::var::data::data_E08C50);
     word6C = 1;
     word70 = ecx;
     ecx = eax;
-    enter(c, entry - 0x70, 0xABBE50u, 0x603526u);  // GuiText_SetLocalisedCString
+    enter(c, entry - 0x70, game::exe::fn::widget::setText, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x406);  // GuiText_SetLocalisedCString
     edx = memory<u32>(esi + 0x150);
     ecx = memory<u32>(esi + 0x13C);
     word6C = ebx;
     word70 = ebx;
     word74 = edx;
-    enter(c, entry - 0x74, 0xA9D750u, 0x60353Au);  // GuiListbox_InsertRow
+    enter(c, entry - 0x74, game::exe::fn::guiListbox::insertRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x41A);  // GuiListbox_InsertRow
     word6C = ebx;
     ecx = edi;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x603542u);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x422);  // GuiWidget_CloneSubtree
     memory<u32>(esi + 0x154) = eax;
-    ecx = memory<u32>(0xE08C54u);
+    ecx = memory<u32>(game::exe::var::data::data_E08C54);
     word6C = 1;
     word70 = ecx;
     ecx = eax;
-    enter(c, entry - 0x70, 0xABBE50u, 0x603558u);  // GuiText_SetLocalisedCString
+    enter(c, entry - 0x70, game::exe::fn::widget::setText, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x438);  // GuiText_SetLocalisedCString
     edx = memory<u32>(esi + 0x154);
     ecx = memory<u32>(esi + 0x13C);
     word6C = ebx;
     word70 = ebx;
     word74 = edx;
-    enter(c, entry - 0x74, 0xA9D750u, 0x60356Cu);  // GuiListbox_InsertRow
+    enter(c, entry - 0x74, game::exe::fn::guiListbox::insertRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x44C);  // GuiListbox_InsertRow
     word6C = ebx;
     ecx = edi;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x603574u);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x454);  // GuiWidget_CloneSubtree
     memory<u32>(esi + 0x158) = eax;
-    ecx = memory<u32>(0xE08C58u);
+    ecx = memory<u32>(game::exe::var::data::data_E08C58);
     word6C = 1;
     word70 = ecx;
     ecx = eax;
-    enter(c, entry - 0x70, 0xABBE50u, 0x60358Au);  // GuiText_SetLocalisedCString
+    enter(c, entry - 0x70, game::exe::fn::widget::setText, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x46A);  // GuiText_SetLocalisedCString
     edx = memory<u32>(esi + 0x158);
     ecx = memory<u32>(esi + 0x13C);
     word6C = ebx;
     word70 = ebx;
     word74 = edx;
-    enter(c, entry - 0x74, 0xA9D750u, 0x60359Eu);  // GuiListbox_InsertRow
+    enter(c, entry - 0x74, game::exe::fn::guiListbox::insertRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x47E);  // GuiListbox_InsertRow
     ecx = memory<u32>(esi + 0x13C);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x60);
     word6C = 1;
-    enter(c, entry - 0x6C, edx, 0x6035ADu);
-    eax = memory<u32>(0xE19660u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x48D);
+    eax = memory<u32>(game::exe::var::data::data_E19660);
     ecx = memory<u32>(esi + 0x13C);
     word6C = eax;
-    enter(c, entry - 0x6C, 0xA9C7C0u, 0x6035BEu);  // GuiListbox_SelectIndex
+    enter(c, entry - 0x6C, game::exe::fn::listbox::selectRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x49E);  // GuiListbox_SelectIndex
     ecx = esi + 8;
     word6C = ecx;
     ecx = memory<u32>(esi + 0x13C);
-    enter(c, entry - 0x6C, 0xA9AC40u, 0x6035CDu);  // GuiListbox_SetListener
+    enter(c, entry - 0x6C, game::exe::fn::hud::BSP_GuiListbox_SetListener, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x4AD);  // GuiListbox_SetListener
     ecx = memory<u32>(esi + 0x13C);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x80);
     word6C = 1;
-    enter(c, entry - 0x6C, eax, 0x6035DFu);
+    enter(c, entry - 0x6C, eax, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x4BF);
     ecx = memory<u32>(esi + 0x13C);
     word6C = 1;
     word70 = 1;
-    enter(c, entry - 0x70, 0xA9CF30u, 0x6035EEu);  // GuiListbox_ResetHighlight
+    enter(c, entry - 0x70, game::exe::fn::render::BSP_GuiListbox_ResetHighlight, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x4CE);  // GuiListbox_ResetHighlight
     ecx = memory<u32>(esi + 0x15C);
     fpu.push(memory<float>(ecx + 0x114));
     edx = entry - 0x24;
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCEC380u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC380));
     word6C = edx;
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(part<float>(word58, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(part<float>(word58, 0));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCEE6C8u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEE6C8));
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(part<float>(word58, 0));
     part<float>(word30, 0) = float(fpu.pop());
-    enter(c, entry - 0x6C, 0xAA6750u, 0x603632u);  // GuiWidget_GetResolvedPosition
+    enter(c, entry - 0x6C, game::exe::fn::widget::place, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x512);  // GuiWidget_GetResolvedPosition
     fpu.push(memory<float>(eax + 4));
     ecx = memory<u32>(esi + 0x5C);
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xD7A318u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A318));
     part<float>(word54, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 8));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xD7A258u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A258));
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax));
     eax = entry - 0x48;
@@ -427,21 +427,21 @@ at6034B5:
     part<float>(word44, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
     part<float>(word40, 0) = float(fpu.pop());
-    enter(c, entry - 0x6C, 0xAA8240u, 0x603673u);  // GuiWidget_SetResolvedPosition
+    enter(c, entry - 0x6C, game::exe::fn::widget::setPlace, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x553);  // GuiWidget_SetResolvedPosition
     fpu.push(part<float>(word58, 0));
     ecx = entry - 0x18;
     word6C = ecx;
     part<float>(word30, 0) = float(fpu.pop());
     ecx = memory<u32>(esi + 0x15C);
-    enter(c, entry - 0x6C, 0xAA6750u, 0x60368Bu);  // GuiWidget_GetResolvedPosition
+    enter(c, entry - 0x6C, game::exe::fn::widget::place, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x56B);  // GuiWidget_GetResolvedPosition
     fpu.push(memory<float>(eax + 4));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xD7A318u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A318));
     ecx = memory<u32>(esi + 0x60);
     edx = entry - 0x3C;
     word6C = edx;
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 8));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A258u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A258));
     part<float>(word54, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax));
     fpu[0] = fpu.add(fpu[0], part<float>(word30, 0));
@@ -450,17 +450,17 @@ at6034B5:
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word54, 0));
     part<float>(word34, 0) = float(fpu.pop());
-    enter(c, entry - 0x6C, 0xAA8240u, 0x6036CCu);  // GuiWidget_SetResolvedPosition
-    eax = memory<u32>(0xE1930Cu);
+    enter(c, entry - 0x6C, game::exe::fn::widget::setPlace, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x5AC);  // GuiWidget_SetResolvedPosition
+    eax = memory<u32>(game::exe::var::helpBar);
     memory<u8>(eax + 4) = u8(1);
     ecx = memory<u32>(esi + 0x30);
-    enter(c, entry - 0x68, 0xA9BF90u, 0x6036DDu);  // GuiListbox_ClearItems
+    enter(c, entry - 0x68, game::exe::fn::hud::BSP_GuiListbox_ClearItems, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x5BD);  // GuiListbox_ClearItems
     ecx = memory<u32>(esi + 0x34);
-    enter(c, entry - 0x68, 0xA9BF90u, 0x6036E5u);  // GuiListbox_ClearItems
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x68, game::exe::fn::hud::BSP_GuiListbox_ClearItems, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x5C5);  // GuiListbox_ClearItems
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x18EC);
     ecx = memory<u32>(eax + ecx * 4 + 0x21A4);
-    enter(c, entry - 0x68, 0x8DA180u, 0x6036FCu);
+    enter(c, entry - 0x68, game::exe::fn::menu::fn_8DA180, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x5DC);
     ebp = eax;
     edx = memory<u32>(ebp + 4);
     ebx = memory<u32>(edx);
@@ -468,7 +468,7 @@ at603703:
     if (ebx == memory<u32>(ebp + 4)) goto at6037AF;
     edi = memory<u32>(ebx + 8);
     ecx = edi;
-    enter(c, entry - 0x68, 0x8DA130u, 0x603716u);  // Objective_IsActive
+    enter(c, entry - 0x68, game::exe::fn::script::BSP_Objective_IsActive, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x5F6);  // Objective_IsActive
     if (u8(eax) == 0) goto at60379E;
     eax = memory<u32>(edi + 0x18);
     if (eax != 0) goto at60375D;
@@ -476,13 +476,13 @@ at603703:
     if (s32(memory<u32>(ecx + 0x104)) >= 3) goto at60375D;
     ecx = memory<u32>(esi + 0x50);
     word6C = eax;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x60373Au);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x61A);  // GuiWidget_CloneSubtree
     word6C = 1;
     edi += 0xCu;
     word70 = edi;
     ecx = eax;
     memory<u32>(esi + 0x160) = eax;
-    enter(c, entry - 0x70, 0xABAED0u, 0x60374Du);  // GuiText_SetLocalisedSource
+    enter(c, entry - 0x70, game::exe::fn::widget::setTextSource, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x62D);  // GuiText_SetLocalisedSource
     edx = memory<u32>(esi + 0x160);
     ecx = memory<u32>(esi + 0x30);
     word6C = 0;
@@ -495,23 +495,23 @@ at60375D:
     if (s32(memory<u32>(eax + 0x104)) >= 3) goto at60379E;
     ecx = memory<u32>(esi + 0x50);
     word6C = 0;
-    enter(c, entry - 0x6C, 0xAAB4C0u, 0x603778u);  // GuiWidget_CloneSubtree
+    enter(c, entry - 0x6C, game::exe::fn::widget::clone, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x658);  // GuiWidget_CloneSubtree
     word6C = 1;
     edi += 0xCu;
     word70 = edi;
     ecx = eax;
     memory<u32>(esi + 0x160) = eax;
-    enter(c, entry - 0x70, 0xABAED0u, 0x60378Bu);  // GuiText_SetLocalisedSource
+    enter(c, entry - 0x70, game::exe::fn::widget::setTextSource, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x66B);  // GuiText_SetLocalisedSource
     ecx = memory<u32>(esi + 0x160);
     word6C = 0;
     word70 = 0;
     word74 = ecx;
     ecx = memory<u32>(esi + 0x34);
 at603799:
-    enter(c, entry - 0x74, 0xA9D750u, 0x60379Eu);  // GuiListbox_InsertRow
+    enter(c, entry - 0x74, game::exe::fn::guiListbox::insertRow, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x67E);  // GuiListbox_InsertRow
 at60379E:
     if (ebx != memory<u32>(ebp + 4)) goto at6037A8;
-    enter(c, entry - 0x68, 0xBF6713u, 0x6037A8u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x68, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x688);  // LIBCRT_unmatched_00bf6713
 at6037A8:
     ebx = memory<u32>(ebx);
     goto at603703;
@@ -520,7 +520,7 @@ at6037AF:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x34);
     word6C = 1;
-    enter(c, entry - 0x6C, eax, 0x6037BBu);
+    enter(c, entry - 0x6C, eax, game::exe::fn::hud::BSP_HudPauseScreen_Enter + 0x69B);
     ecx = wordC;
     edi = word68;
     esi = word64;
@@ -531,7 +531,7 @@ at6037AF:
 }
 
 x32::Rep rows[] = {
-    {0x603120, "auto_menu", "HudPauseScreen_Enter", enter_603120},
+    {s32(game::exe::fn::hud::BSP_HudPauseScreen_Enter), "auto_menu", "HudPauseScreen_Enter", enter_603120},
 };
 const bool installed = install(rows);
 }  // namespace

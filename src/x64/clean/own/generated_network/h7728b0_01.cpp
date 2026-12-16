@@ -22,7 +22,7 @@ void Session_BroadcastGameClosed(Session* self, u8 reason) {
 }
 
 x32::Rep rows[] = {
-    {0x7728B0, "auto_network", "Session_BroadcastGameClosed", GAME_MEMBER(Session_BroadcastGameClosed)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastGameClosed), "auto_network", "Session_BroadcastGameClosed", GAME_MEMBER(Session_BroadcastGameClosed)},
 };
 extern "C" const x32::Fn k3a_007728B0 = GAME_MEMBER(Session_BroadcastGameClosed); extern "C" void k3_007728B0(x32::Cpu& c) { k3a_007728B0(c); }   // K3 direct target
 const bool installed = install(rows);

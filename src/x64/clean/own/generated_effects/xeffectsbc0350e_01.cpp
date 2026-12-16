@@ -35,7 +35,7 @@ LightningStorm* LightningStorm_Construct(LightningStorm* self, Object_5* math) {
     exe::Material_SetTextureSlot(forEffectName, 0, result);
     if (result && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(result, 4)}) == 0) callVirtual(result, 0);
     string.construct(pointer<char>(kText_cLifetime));
-    exe::Material_RegisterFloatParameter(forEffectName, &string, 0x10909B4u);
+    exe::Material_RegisterFloatParameter(forEffectName, &string, game::exe::var::ocean::lightning);
     string.destroy();
     auto* object = &self->field_24;
     s32 value = 0;
@@ -121,20 +121,20 @@ Waterdrops* Waterdrops_DeletingDestructor(Waterdrops* self, u32 arg1) {
 
 // BC29F0
 void WaterdropsPool_FreeThunk(WaterdropsPool* self) {
-    exe::WaterdropsPool_Free(0x10909BCu, self);
+    exe::WaterdropsPool_Free(game::exe::var::data::data_10909BC, self);
 }
 
 // BC2A00
 WaterdropsResource* WaterdropsPooled_DeletingDestructor(WaterdropsResource* self, u32 arg1) {
     self->field_0 = kTable_WaterdropsResource;
     exe::Waterdrops_DestructBody(self);
-    if (arg1 & 1) exe::WaterdropsPool_Free(0x10909BCu, self);
+    if (arg1 & 1) exe::WaterdropsPool_Free(game::exe::var::data::data_10909BC, self);
     return self;
 }
 
 // BC2D00
 Waterdrops* Waterdrops_Create() {
-    auto* allocate2 = exe::WaterdropsPool_Allocate(0x10909BCu);
+    auto* allocate2 = exe::WaterdropsPool_Allocate(game::exe::var::data::data_10909BC);
     if (!allocate2) return nullptr;
     exe::Waterdrops_Construct(allocate2);
     allocate2->field_0 = kTable_WaterdropsResource;
@@ -243,18 +243,18 @@ bool Vector3f_WithinRadius(Vector3f* self, float radius) {
 }
 
 x32::Rep rows[] = {
-    {0xBC0350, "auto_effects", "Application_CreateCloudPlaneModel", GAME_STDCALL(Application_CreateCloudPlaneModel)},
-    {0xBC0440, "auto_effects", "Application_CreateLightningModel", GAME_STDCALL(Application_CreateLightningModel)},
-    {0xBC0D40, "auto_effects", "LightningStorm_Construct", GAME_MEMBER(LightningStorm_Construct)},
-    {0xBC1860, "auto_effects", "WaterdropVector_Reserve", GAME_MEMBER(WaterdropVector_Reserve)},
-    {0xBC1EF0, "auto_effects", "WaterdropVector_Destroy", GAME_MEMBER(WaterdropVector_Destroy)},
-    {0xBC2010, "auto_effects", "Waterdrops_DeletingDestructor", GAME_MEMBER(Waterdrops_DeletingDestructor)},
-    {0xBC29F0, "auto_effects", "WaterdropsPool_FreeThunk", GAME_MEMBER(WaterdropsPool_FreeThunk)},
-    {0xBC2A00, "auto_effects", "WaterdropsPooled_DeletingDestructor", GAME_MEMBER(WaterdropsPooled_DeletingDestructor)},
-    {0xBC2D00, "auto_effects", "Waterdrops_Create", GAME_STDCALL(Waterdrops_Create)},
-    {0xBC2D50, "auto_effects", "Waterdrops_BuildGeometry", GAME_MEMBER(Waterdrops_BuildGeometry)},
-    {0xBC31E0, "auto_effects", "CloudSphereVector_Reserve", GAME_MEMBER(CloudSphereVector_Reserve)},
-    {0xBC32F0, "auto_effects", "Vector3f_WithinRadius", GAME_MEMBER(Vector3f_WithinRadius)},
+    {EXE_ROW(fn::effects::Application_CreateCloudPlaneModel), "auto_effects", "Application_CreateCloudPlaneModel", GAME_STDCALL(Application_CreateCloudPlaneModel)},
+    {EXE_ROW(fn::effects::Application_CreateLightningModel), "auto_effects", "Application_CreateLightningModel", GAME_STDCALL(Application_CreateLightningModel)},
+    {EXE_ROW(fn::effects::LightningStorm_Construct), "auto_effects", "LightningStorm_Construct", GAME_MEMBER(LightningStorm_Construct)},
+    {EXE_ROW(fn::ocean::BSP_WaterdropVector_Reserve), "auto_effects", "WaterdropVector_Reserve", GAME_MEMBER(WaterdropVector_Reserve)},
+    {EXE_ROW(fn::effects::WaterdropVector_Destroy), "auto_effects", "WaterdropVector_Destroy", GAME_MEMBER(WaterdropVector_Destroy)},
+    {EXE_ROW(fn::effects::Waterdrops_DeletingDestructor), "auto_effects", "Waterdrops_DeletingDestructor", GAME_MEMBER(Waterdrops_DeletingDestructor)},
+    {EXE_ROW(fn::effects::WaterdropsPool_FreeThunk), "auto_effects", "WaterdropsPool_FreeThunk", GAME_MEMBER(WaterdropsPool_FreeThunk)},
+    {EXE_ROW(fn::effects::WaterdropsPooled_DeletingDestructor), "auto_effects", "WaterdropsPooled_DeletingDestructor", GAME_MEMBER(WaterdropsPooled_DeletingDestructor)},
+    {EXE_ROW(fn::effects::Waterdrops_Create), "auto_effects", "Waterdrops_Create", GAME_STDCALL(Waterdrops_Create)},
+    {EXE_ROW(fn::effects::Waterdrops_BuildGeometry), "auto_effects", "Waterdrops_BuildGeometry", GAME_MEMBER(Waterdrops_BuildGeometry)},
+    {EXE_ROW(fn::ocean::BSP_CloudSphereVector_Reserve), "auto_effects", "CloudSphereVector_Reserve", GAME_MEMBER(CloudSphereVector_Reserve)},
+    {EXE_ROW(fn::effects::Vector3f_WithinRadius), "auto_effects", "Vector3f_WithinRadius", GAME_MEMBER(Vector3f_WithinRadius)},
 };
 extern "C" const x32::Fn k3a_00BC1860 = GAME_MEMBER(WaterdropVector_Reserve); extern "C" void k3_00BC1860(x32::Cpu& c) { k3a_00BC1860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC31E0 = GAME_MEMBER(CloudSphereVector_Reserve); extern "C" void k3_00BC31E0(x32::Cpu& c) { k3a_00BC31E0(c); }   // K3 direct target

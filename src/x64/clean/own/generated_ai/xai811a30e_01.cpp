@@ -147,7 +147,7 @@ bool Math_BoxMeetsSegment2D(Math* self, Object_14* maximum, Object_15* b0, Objec
 // 861CD0
 void UnitGunneryAi_SetArtilleryGroupAllowed(UnitGunneryAi* self, s32 allowed) {
     const s32 value = u8(allowed);
-    auto* p = pointer<s32>(0xE0A4F8);
+    auto* p = pointer<s32>(game::exe::var::categories::artillery);
     s32 value2 = 0;
     while (table_E0A4F8[value2] < 12) {
         auto* p2 = &self->items_80[*p];
@@ -158,14 +158,14 @@ void UnitGunneryAi_SetArtilleryGroupAllowed(UnitGunneryAi* self, s32 allowed) {
             *p2 |= 2;
         }
         ++value2;
-        p = pointer<s32>(value2 * 4 + 0xe0a4f8);
+        p = pointer<s32>(value2 * 4 + game::exe::var::categories::artillery);
     }
 }
 
 // 861D20
 void UnitGunneryAi_SetAaGroupAllowed(UnitGunneryAi* self, s32 allowed) {
     const s32 value = u8(allowed);
-    auto* p = pointer<s32>(0xE0A510);
+    auto* p = pointer<s32>(game::exe::var::categories::antiAir);
     s32 value2 = 0;
     while (table_E0A510[value2] < 12) {
         auto* p2 = &self->items_80[*p];
@@ -176,14 +176,14 @@ void UnitGunneryAi_SetAaGroupAllowed(UnitGunneryAi* self, s32 allowed) {
             *p2 |= 1;
         }
         ++value2;
-        p = pointer<s32>(value2 * 4 + 0xe0a510);
+        p = pointer<s32>(value2 * 4 + game::exe::var::categories::antiAir);
     }
 }
 
 // 861D70
 void UnitGunneryAi_SetTorpedoGroupAllowed(UnitGunneryAi* self, s32 allowed) {
     const s32 value = u8(allowed);
-    auto* p = pointer<s32>(0xE0A520);
+    auto* p = pointer<s32>(game::exe::var::categories::torpedoes);
     s32 value2 = 0;
     while (table_E0A520[value2] < 12) {
         const s32 p2 = *p;
@@ -194,7 +194,7 @@ void UnitGunneryAi_SetTorpedoGroupAllowed(UnitGunneryAi* self, s32 allowed) {
             self->items_80[p2] = 3u;
         }
         ++value2;
-        p = pointer<s32>(value2 * 4 + 0xe0a520);
+        p = pointer<s32>(value2 * 4 + game::exe::var::categories::torpedoes);
     }
     self->field_77 = u8(value);
 }
@@ -209,18 +209,18 @@ bool Entity_UnitAiSuppressesGunnery(Entity* self) {
 }
 
 x32::Rep rows[] = {
-    {0x811A30, "auto_ai", "Unit_TurnCircleRadiusAtThrottle", GAME_MEMBER(Unit_TurnCircleRadiusAtThrottle)},
-    {0x811D10, "auto_ai", "UnitAiOrderSlot_Copy", GAME_MEMBER(UnitAiOrderSlot_Copy)},
-    {0x811D80, "auto_ai", "UnitAiOrder_TurnLimitAt", GAME_MEMBER(UnitAiOrder_TurnLimitAt)},
-    {0x812C90, "auto_ai", "ShipUnit_IsPointOutsideAvoidZones", GAME_MEMBER(ShipUnit_IsPointOutsideAvoidZones)},
-    {0x835940, "auto_ai", "WeaponDirector_SendTorpedoAvoidanceMessage", GAME_MEMBER(WeaponDirector_SendTorpedoAvoidanceMessage)},
-    {0x8359C0, "auto_ai", "WeaponDirector_SendShipCollisionAvoidanceMessage", GAME_MEMBER(WeaponDirector_SendShipCollisionAvoidanceMessage)},
-    {0x835A40, "auto_ai", "WeaponDirector_SendLandCollisionAvoidanceMessage", GAME_MEMBER(WeaponDirector_SendLandCollisionAvoidanceMessage)},
-    {0x85C910, "auto_ai", "Math_BoxMeetsSegment2D", GAME_REGISTERS(Math_BoxMeetsSegment2D)},
-    {0x861CD0, "auto_ai", "UnitGunneryAi_SetArtilleryGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetArtilleryGroupAllowed)},
-    {0x861D20, "auto_ai", "UnitGunneryAi_SetAaGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetAaGroupAllowed)},
-    {0x861D70, "auto_ai", "UnitGunneryAi_SetTorpedoGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetTorpedoGroupAllowed)},
-    {0x862440, "auto_ai", "Entity_UnitAiSuppressesGunnery", GAME_MEMBER(Entity_UnitAiSuppressesGunnery)},
+    {EXE_ROW(fn::unit::turnCircleRadiusAtThrottle), "auto_ai", "Unit_TurnCircleRadiusAtThrottle", GAME_MEMBER(Unit_TurnCircleRadiusAtThrottle)},
+    {EXE_ROW(fn::unitAiOrderSlot::copy), "auto_ai", "UnitAiOrderSlot_Copy", GAME_MEMBER(UnitAiOrderSlot_Copy)},
+    {EXE_ROW(fn::other::BSP_UnitAiOrder_TurnLimitAt), "auto_ai", "UnitAiOrder_TurnLimitAt", GAME_MEMBER(UnitAiOrder_TurnLimitAt)},
+    {EXE_ROW(fn::ai::ShipUnit_IsPointOutsideAvoidZones), "auto_ai", "ShipUnit_IsPointOutsideAvoidZones", GAME_MEMBER(ShipUnit_IsPointOutsideAvoidZones)},
+    {EXE_ROW(fn::weaponDirector::sendTorpedoAvoidanceMessage), "auto_ai", "WeaponDirector_SendTorpedoAvoidanceMessage", GAME_MEMBER(WeaponDirector_SendTorpedoAvoidanceMessage)},
+    {EXE_ROW(fn::weaponDirector::sendShipCollisionAvoidanceMessage), "auto_ai", "WeaponDirector_SendShipCollisionAvoidanceMessage", GAME_MEMBER(WeaponDirector_SendShipCollisionAvoidanceMessage)},
+    {EXE_ROW(fn::weaponDirector::sendLandCollisionAvoidanceMessage), "auto_ai", "WeaponDirector_SendLandCollisionAvoidanceMessage", GAME_MEMBER(WeaponDirector_SendLandCollisionAvoidanceMessage)},
+    {EXE_ROW(fn::other::BSP_Math_BoxMeetsSegment2D), "auto_ai", "Math_BoxMeetsSegment2D", GAME_REGISTERS(Math_BoxMeetsSegment2D)},
+    {EXE_ROW(fn::commander::allowArtillery), "auto_ai", "UnitGunneryAi_SetArtilleryGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetArtilleryGroupAllowed)},
+    {EXE_ROW(fn::commander::allowAntiAir), "auto_ai", "UnitGunneryAi_SetAaGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetAaGroupAllowed)},
+    {EXE_ROW(fn::commander::allowTorpedoes), "auto_ai", "UnitGunneryAi_SetTorpedoGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetTorpedoGroupAllowed)},
+    {EXE_ROW(fn::weapons::BSP_Entity_UnitAiSuppressesGunnery), "auto_ai", "Entity_UnitAiSuppressesGunnery", GAME_MEMBER(Entity_UnitAiSuppressesGunnery)},
 };
 extern "C" const x32::Fn k3a_00811D80 = GAME_MEMBER(UnitAiOrder_TurnLimitAt); extern "C" void k3_00811D80(x32::Cpu& c) { k3a_00811D80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00862440 = GAME_MEMBER(Entity_UnitAiSuppressesGunnery); extern "C" void k3_00862440(x32::Cpu& c) { k3a_00862440(c); }   // K3 direct target

@@ -5,38 +5,38 @@
 #include "xai9009d0e_types.h"
 
 namespace game::xai9009d0e {
-constexpr u32 kTable_LuaBinding = 0xD035B8;   // table of functions
-constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kTable_out_of_range_std = 0xD6926C;   // table of functions
-constexpr u32 kText_invalid_map_set_T_iterator = 0xCE44E0;   // "invalid map/set<T> iterator"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
-inline Ref<Object_16>& g_E188A8 = global<Ref<Object_16>>(0xE188A8);
-inline Ref<Object_1>& g_F89998 = global<Ref<Object_1>>(0xF89998);
-inline s32& g_F8999C = global<s32>(0xF8999C);
+constexpr u32 kTable_LuaBinding = game::exe::vtable::LuaBinding2;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kTable_out_of_range_std = game::exe::var::rdata::logicErrorVtable;   // table of functions
+constexpr u32 kText_invalid_map_set_T_iterator = game::exe::var::text::invalid_map_set_T_iterator;   // "invalid map/set<T> iterator"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
+inline Ref<Object_16>& g_E188A8 = global<Ref<Object_16>>(game::exe::var::theGame);
+inline Ref<Object_1>& g_F89998 = global<Ref<Object_1>>(game::exe::var::data::data_F89998);
+inline s32& g_F8999C = global<s32>(game::exe::var::data::data_F8999C);
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline Object_21* function_C31DC0(Word self) { return callVia<Object_21*>(k3_00C31DC0, 0xC31DC0, self); }
-inline s32 function_C48020(Word self, Word edi_, Word a1) { return callWith<s32>(0xC48020, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline Object_1* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_1*>(k3_00411700, 0x411700, self, {a1}); }
-inline s32 construct_borrowed_cstring_key(Word self, Word a1) { return callVia<s32>(k3_00438F80, 0x438F80, self, {a1}); }
-inline s32 destroy_cstring_key(Word self) { return callVia<s32>(k3_00439000, 0x439000, self); }
-inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, 0x521EA0, self); }
-inline s32 GunBot_SetFireTarget(Word self, Word a1) { return callVia<s32>(k3_006DF170, 0x6DF170, self, {a1}); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, 0x76A9F0, self, {a1, a2}); }
-inline Object_1* function_8FC4D0(Word self) { return call<Object_1*>(0x8FC4D0, self); }
-inline Object_1* function_8FC4F0(Word self) { return call<Object_1*>(0x8FC4F0, self); }
-inline s32 function_8FDE80(Word self, Word a1) { return call<s32>(0x8FDE80, self, {a1}); }
-inline s32 function_8FDED0(Word self, Word a1) { return call<s32>(0x8FDED0, self, {a1}); }
-inline s32 function_8FE0B0(Word self) { return call<s32>(0x8FE0B0, self); }
-inline s32 function_9009D0(Word self, Word a1) { return callVia<s32>(k3_009009D0, 0x9009D0, self, {a1}); }
-inline s32 STL_robot_registry_find(Word self, Word a1, Word a2) { return call<s32>(0x900A30, self, {a1, a2}); }
-inline s32 torpedo_bot_target_size(Word self) { return call<s32>(0x903420, self); }
-inline s32 MissionScoreRecord_EvaluateBadgeCounters(Word self) { return call<s32>(0x911E80, self); }
-inline s32 MissionScoreRecord_EvaluateAchievementCounters(Word self) { return call<s32>(0x912A60, self); }
-inline s32 MissionScoreRecord_RecomputeCategoryTotals(Word self) { return call<s32>(0x914390, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline Object_21* function_C31DC0(Word self) { return callVia<Object_21*>(k3_00C31DC0, game::exe::fn::hullBody::firstShape, self); }
+inline s32 function_C48020(Word self, Word edi_, Word a1) { return callWith<s32>(game::exe::fn::ship::clearShape, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline Object_1* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_1*>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline s32 construct_borrowed_cstring_key(Word self, Word a1) { return callVia<s32>(k3_00438F80, game::exe::fn::other::construct_borrowed_cstring_key_00438f80, self, {a1}); }
+inline s32 destroy_cstring_key(Word self) { return callVia<s32>(k3_00439000, game::exe::fn::other::destroy_cstring_key_00439000, self); }
+inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
+inline s32 GunBot_SetFireTarget(Word self, Word a1) { return callVia<s32>(k3_006DF170, game::exe::fn::weapons::BSP_GunBot_SetFireTarget, self, {a1}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, game::exe::fn::mission::sendToAll, self, {a1, a2}); }
+inline Object_1* function_8FC4D0(Word self) { return call<Object_1*>(game::exe::fn::shared::fn_8FC4D0, self); }
+inline Object_1* function_8FC4F0(Word self) { return call<Object_1*>(game::exe::fn::shared::fn_8FC4F0, self); }
+inline s32 function_8FDE80(Word self, Word a1) { return callVia<s32>(k3_008FDE80, game::exe::fn::other::fn_8FDE80, self, {a1}); }
+inline s32 function_8FDED0(Word self, Word a1) { return callVia<s32>(k3_008FDED0, game::exe::fn::other::fn_8FDED0, self, {a1}); }
+inline s32 function_8FE0B0(Word self) { return callVia<s32>(k3_008FE0B0, game::exe::fn::other::fn_8FE0B0, self); }
+inline s32 function_9009D0(Word self, Word a1) { return callVia<s32>(k3_009009D0, game::exe::fn::AI::fn_9009D0, self, {a1}); }
+inline s32 STL_robot_registry_find(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ai::STL_robot_registry_find_00900a30, self, {a1, a2}); }
+inline s32 torpedo_bot_target_size(Word self) { return call<s32>(game::exe::fn::weapons::torpedo_bot_target_size_00903420, self); }
+inline s32 MissionScoreRecord_EvaluateBadgeCounters(Word self) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_EvaluateBadgeCounters, self); }
+inline s32 MissionScoreRecord_EvaluateAchievementCounters(Word self) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_EvaluateAchievementCounte, self); }
+inline s32 MissionScoreRecord_RecomputeCategoryTotals(Word self) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_RecomputeCategoryTotals, self); }
 }
 }

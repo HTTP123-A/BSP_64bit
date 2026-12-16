@@ -968,7 +968,7 @@ u8 ShipAi_ControlsStep(ShipAi* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x9ED6B0, "auto_ai", "ShipAi_ControlsStep", GAME_MEMBER(ShipAi_ControlsStep)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ControlsStep), "auto_ai", "ShipAi_ControlsStep", GAME_MEMBER(ShipAi_ControlsStep)},
 };
 const bool installed = install(rows);
 }  // namespace

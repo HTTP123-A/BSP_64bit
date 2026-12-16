@@ -60,12 +60,12 @@ void LuaVariantVector_Reserve(LuaVariantVector* self, s32 arg1) {
 void enter_6B85F0(Cpu& c) { enterPrivate(c, 1, [&] { return LuaMachine_Pop(incoming<LuaMachine*>(c.ecx), incoming<s32>(c.eax), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x6B85F0, "auto_script", "LuaMachine_Pop", enter_6B85F0},
-    {0x6B8610, "auto_script", "LuaMachine_RegisterGlobalFunction", GAME_MEMBER(LuaMachine_RegisterGlobalFunction)},
-    {0x6B86B0, "auto_script", "LuaStack_GetCallerInfo", GAME_MEMBER(LuaStack_GetCallerInfo)},
-    {0x6B8720, "auto_script", "function_6B8720", GAME_MEMBER(function_6B8720)},
-    {0x6B87C0, "auto_script", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x6B87F0, "auto_script", "LuaVariantVector_Reserve", GAME_MEMBER(LuaVariantVector_Reserve)},
+    {s32(game::exe::fn::script::BSP_LuaMachine_Pop), "auto_script", "LuaMachine_Pop", enter_6B85F0},
+    {EXE_ROW(fn::script::BSP_LuaMachine_RegisterGlobalFunction), "auto_script", "LuaMachine_RegisterGlobalFunction", GAME_MEMBER(LuaMachine_RegisterGlobalFunction)},
+    {EXE_ROW(fn::script::BSP_LuaStack_GetCallerInfo), "auto_script", "LuaStack_GetCallerInfo", GAME_MEMBER(LuaStack_GetCallerInfo)},
+    {EXE_ROW(fn::script::function_6B8720), "auto_script", "function_6B8720", GAME_MEMBER(function_6B8720)},
+    {EXE_ROW(fn::script::CG_scalar_deleting_dtor), "auto_script", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::script::BSP_LuaVariantVector_Reserve), "auto_script", "LuaVariantVector_Reserve", GAME_MEMBER(LuaVariantVector_Reserve)},
 };
 extern "C" const x32::Fn k3a_006B8610 = GAME_MEMBER(LuaMachine_RegisterGlobalFunction); extern "C" void k3_006B8610(x32::Cpu& c) { k3a_006B8610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B86B0 = GAME_MEMBER(LuaStack_GetCallerInfo); extern "C" void k3_006B86B0(x32::Cpu& c) { k3a_006B86B0(c); }   // K3 direct target

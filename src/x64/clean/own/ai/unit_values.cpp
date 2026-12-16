@@ -8,8 +8,8 @@ namespace game::ai {
 // ---- hints from the mission: factors per unit
 struct Hint { Ref<const Unit> unit; float factor; };
 using Hints = Tree<Hint>;
-static Hints& hintsForAll() { return global<Hints>(0xF8A740); }
-static Hints& hintsOfParty(s32 party) { return global<Hints>(0xF8A750 + 12 * party); }
+static Hints& hintsForAll() { return global<Hints>(::game::exe::var::ai::hintsForAllValue); }
+static Hints& hintsOfParty(s32 party) { return global<Hints>(::game::exe::var::ai::hintsOfPartyValue + 12 * party); }
 static float factorIn(const Hints& hints, const Unit* unit) {
     if (!hints.head) return 1.0f;
     struct Order {
@@ -25,7 +25,7 @@ float hintWeight(const Unit* unit) {
 }
 static void setIn(Hints& hints, const Unit* unit, float factor) {            // makes the entry when there is none
     const Ref<const Unit> key{addressOf(unit)};
-    *callVia<float*>(k3_00975C40, 0x975C40, &hints, {&key}) = factor;
+    *callVia<float*>(k3_00975C40, ::game::exe::fn::mission::quietUntil, &hints, {&key}) = factor;
 }
 static void setHint(const Unit* unit, float factor) { setIn(hintsForAll(), unit, factor); }
 static void setHintOfParty(const Unit* unit, s32 party, float factor) { if (party >= 0 && party < kParties) setIn(hintsOfParty(party), unit, factor); }
@@ -116,7 +116,7 @@ static void collectCandidateValues(s32 side, bool fromSites, bool fromUnits, Uni
 static float speedOf(const VehicleClass* type) { return isKind(type, kShip) ? type->shipSpeed : isKind(type, kPlane) ? type->planeSpeed : 0.0f; }
 static float slowestSpeed(const UnitValues* values) {
     float slowest = 1e10f;
-    for (const UnitValue& value : *values) if (value.type) slowest = std::min(slowest, speedOf(value.type.get()));
+    for (s32 i = 0; i < values->size(); ++i) if (const UnitValue& value = (*values)[i]; value.type) slowest = std::min(slowest, speedOf(value.type.get()));   // as the exe: by size(), no list = none
     return slowest;
 }
 

@@ -167,7 +167,7 @@ void XLiveMatchmaking_Reset(XLiveMatchmaking* self) {
 // A4B2A0
 s32 XLiveMatchmaking_BeginSearch20(XLiveMatchmaking* self, s32 a, s32 b) {
     s32 global_F8AEFC = g_F8AEFC;
-    if (global_F8AEFC == 0) global_F8AEFC = 0xf8ac02;
+    if (global_F8AEFC == 0) global_F8AEFC = game::exe::var::data::data_F8AC02;
     exe::function_4254B0_2(global_F8AEFC, kText_MatchMaking_Query_ID_s, global_F8AEFC);
     if (self->field_193C != 0) {
         exe::XLiveMatchmaking_CancelSearch(self);
@@ -202,7 +202,7 @@ s32 XLiveMatchmaking_BeginSearch20(XLiveMatchmaking* self, s32 a, s32 b) {
     g_F8AC14 = 0;
     g_F8AC0C = yes;
     const s32 value_1960 = self->field_1960;
-    if (exe::XSessionSearchEx(32, exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 25, 1, 1, 2, 0xF8AC20u, 0xF8AC08u, &local, value_1960, object) != 997) {
+    if (exe::XSessionSearchEx(32, exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 25, 1, 1, 2, game::exe::var::data::data_F8AC20, game::exe::var::data::data_F8AC08, &local, value_1960, object) != 997) {
         return -0x7FFF0001;
     }
     self->field_193C = 1;
@@ -264,31 +264,31 @@ s32 XLiveMatchmaking_SelectQueryId(u32 arg1, u32 arg2) {
             string.characters.address = 0;
             String string2{};
             if (length2 != 0) {
-                exe::NativeString_Assign(&string2, 0xd08204);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_D08204));
                 exe::NativeString_Append(&string, &string2);
                 exe::NativeString_DestroyStorage(&string2);
             }
             if (yes) {
-                exe::NativeString_Assign(&string2, 0xd16604);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_D16604));
                 exe::NativeString_Append(&string, &string2);
                 exe::NativeString_DestroyStorage(&string2);
             }
             if (yes2) {
-                exe::NativeString_Assign(&string2, 0xd162d4);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_D162D4));
                 exe::NativeString_Append(&string, &string2);
                 exe::NativeString_DestroyStorage(&string2);
             }
             if (yes3) {
-                exe::NativeString_Assign(&string2, 0xd16524);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_D16524));
                 exe::NativeString_Append(&string, &string2);
                 exe::NativeString_DestroyStorage(&string2);
             }
             if (value5 != 0) {
-                exe::NativeString_Assign(&string2, 0xd16528);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_D16528));
                 exe::NativeString_Append(&string, &string2);
                 exe::NativeString_DestroyStorage(&string2);
             }
-            auto* string3 = pointer<String>(0xF8AD48);
+            auto* string3 = pointer<String>(game::exe::var::data::data_F8AD48);
             s32 value11 = 5;
             bool leave = false;
             do {
@@ -298,10 +298,10 @@ s32 XLiveMatchmaking_SelectQueryId(u32 arg1, u32 arg2) {
                 }
                 string3 += 2;
                 ++value11;
-            } while (s32(addressOf(string3)) < 0xf8aee8);
+            } while (s32(addressOf(string3)) < s32(game::exe::var::data::data_F8AEE8));
             if (leave) {
                 auto* characters = string.characters.get();
-                const s32 value12 = at<s32>(0xF8AD00, value11 * 16);
+                const s32 value12 = at<s32>(game::exe::var::data::data_F8AD00, value11 * 16);
                 if (characters) {
                     const s32 value13 = string.length + 1;
                     auto* singleton = exe::SizedStoragePool_GetSingleton(0);
@@ -319,18 +319,18 @@ s32 XLiveMatchmaking_SelectQueryId(u32 arg1, u32 arg2) {
 void enter_A4AED0(Cpu& c) { enterPrivate(c, 0, [&] { return XLiveSession_LeaveLocalPlayer(incoming<XLiveSession*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xA4AED0, "auto_network", "XLiveSession_LeaveLocalPlayer", enter_A4AED0},
-    {0xA4AF20, "auto_network", "XLiveSession_CompleteDelete", GAME_MEMBER(XLiveSession_CompleteDelete)},
-    {0xA4AF70, "auto_network", "XLiveMatchmaking_CancelSearch", GAME_MEMBER(XLiveMatchmaking_CancelSearch)},
-    {0xA4AFD0, "auto_network", "XLiveHostQos_Cancel", GAME_MEMBER(XLiveHostQos_Cancel)},
-    {0xA4B020, "auto_network", "XLiveSession_TerminateXNet_Thunk", GAME_MEMBER(XLiveSession_TerminateXNet_Thunk)},
-    {0xA4B030, "auto_network", "XLiveSession_CompleteCreate", GAME_MEMBER(XLiveSession_CompleteCreate)},
-    {0xA4B180, "auto_network", "XLiveSession_RemoveRemotePlayer", GAME_MEMBER(XLiveSession_RemoveRemotePlayer)},
-    {0xA4B1F0, "auto_network", "XLiveSession_PollOverlapped", GAME_MEMBER(XLiveSession_PollOverlapped)},
-    {0xA4B250, "auto_network", "XLiveMatchmaking_Reset", GAME_MEMBER(XLiveMatchmaking_Reset)},
-    {0xA4B2A0, "auto_network", "XLiveMatchmaking_BeginSearch20", GAME_MEMBER(XLiveMatchmaking_BeginSearch20)},
-    {0xA4B460, "auto_network", "XLiveMatchmaking_Reset_Copy", GAME_MEMBER(XLiveMatchmaking_Reset_Copy)},
-    {0xA4B490, "auto_network", "XLiveMatchmaking_SelectQueryId", GAME_STDCALL(XLiveMatchmaking_SelectQueryId)},
+    {s32(game::exe::fn::network::BSP_XLiveSession_LeaveLocalPlayer), "auto_network", "XLiveSession_LeaveLocalPlayer", enter_A4AED0},
+    {EXE_ROW(fn::network::BSP_XLiveSession_CompleteDelete), "auto_network", "XLiveSession_CompleteDelete", GAME_MEMBER(XLiveSession_CompleteDelete)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_CancelSearch), "auto_network", "XLiveMatchmaking_CancelSearch", GAME_MEMBER(XLiveMatchmaking_CancelSearch)},
+    {EXE_ROW(fn::network::BSP_XLiveHostQos_Cancel), "auto_network", "XLiveHostQos_Cancel", GAME_MEMBER(XLiveHostQos_Cancel)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_TerminateXNet_Thunk), "auto_network", "XLiveSession_TerminateXNet_Thunk", GAME_MEMBER(XLiveSession_TerminateXNet_Thunk)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_CompleteCreate), "auto_network", "XLiveSession_CompleteCreate", GAME_MEMBER(XLiveSession_CompleteCreate)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_RemoveRemotePlayer), "auto_network", "XLiveSession_RemoveRemotePlayer", GAME_MEMBER(XLiveSession_RemoveRemotePlayer)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_PollOverlapped), "auto_network", "XLiveSession_PollOverlapped", GAME_MEMBER(XLiveSession_PollOverlapped)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_Reset), "auto_network", "XLiveMatchmaking_Reset", GAME_MEMBER(XLiveMatchmaking_Reset)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_BeginSearch20), "auto_network", "XLiveMatchmaking_BeginSearch20", GAME_MEMBER(XLiveMatchmaking_BeginSearch20)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_Reset_Copy), "auto_network", "XLiveMatchmaking_Reset_Copy", GAME_MEMBER(XLiveMatchmaking_Reset_Copy)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_SelectQueryId), "auto_network", "XLiveMatchmaking_SelectQueryId", GAME_STDCALL(XLiveMatchmaking_SelectQueryId)},
 };
 extern "C" const x32::Fn k3a_00A4AF20 = GAME_MEMBER(XLiveSession_CompleteDelete); extern "C" void k3_00A4AF20(x32::Cpu& c) { k3a_00A4AF20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4AF70 = GAME_MEMBER(XLiveMatchmaking_CancelSearch); extern "C" void k3_00A4AF70(x32::Cpu& c) { k3a_00A4AF70(c); }   // K3 direct target

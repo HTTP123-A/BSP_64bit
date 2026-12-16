@@ -6,7 +6,7 @@
 namespace game::xships723840e {
 
 namespace exe {
-inline s32 UnitPartCollision_SegmentWalk(Word self, Word a1, Word a2) { return call<s32>(0x722CA0, self, {a1, a2}); }
-inline bool GeomMesh_TraceSegmentIntoHitRecord(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<bool>(0x723E90, self, {a1, a2, a3, a4, a5}); }
+inline s32 UnitPartCollision_SegmentWalk(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_UnitPartCollision_SegmentWalk, self, {a1, a2}); }
+inline bool GeomMesh_TraceSegmentIntoHitRecord(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<bool>(game::exe::fn::models::BSP_GeomMesh_TraceSegmentIntoHitRecord, self, {a1, a2, a3, a4, a5}); }
 }
 }

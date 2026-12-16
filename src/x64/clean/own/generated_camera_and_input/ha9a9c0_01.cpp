@@ -11,7 +11,7 @@ void XInputDevice_SetMotorValue(XInputDevice* self, s32 motor, s32 strength) {
 }
 
 x32::Rep rows[] = {
-    {0xA9A9C0, "auto_camera_and_input", "XInputDevice_SetMotorValue", GAME_MEMBER(XInputDevice_SetMotorValue)},
+    {EXE_ROW(fn::camera_and_input::XInputDevice_SetMotorValue), "auto_camera_and_input", "XInputDevice_SetMotorValue", GAME_MEMBER(XInputDevice_SetMotorValue)},
 };
 const bool installed = install(rows);
 }  // namespace

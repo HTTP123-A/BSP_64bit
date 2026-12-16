@@ -192,7 +192,7 @@ CameraPath* CameraPath_CreateFromScene(s32 extra, s32 arg1, s32 arg2, u32, u32) 
 
 // 53D700
 void FreeCamera_SetMatrix(FreeCamera* self) {
-    exe::Matrix_Copy4x4X87(0xE192B0u, self);
+    exe::Matrix_Copy4x4X87(game::exe::var::data::data_E192B0, self);
     g_E192A9 = 1;
 }
 
@@ -208,7 +208,7 @@ s32 function_54EEF0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 28)));
@@ -219,18 +219,18 @@ void enter_4E58E0(Cpu& c) { enterPrivate(c, 0, [&] { return CameraPath_Destruct(
 void enter_4EA760(Cpu& c) { enterPrivate(c, 4, [&] { return CameraPath_CreateFromScene(incoming<s32>(c.edx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<u32>(c, 2), incomingArgument<u32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x4D3740, "auto_camera_and_input", "function_4D3740", GAME_MEMBER(function_4D3740)},
-    {0x4D9480, "auto_camera_and_input", "InputRepeat_ActionFired", GAME_MEMBER(InputRepeat_ActionFired)},
-    {0x4DCEB0, "auto_camera_and_input", "InputConfiguration_Destroy", GAME_MEMBER(InputConfiguration_Destroy)},
-    {0x4E5850, "auto_camera_and_input", "CameraPath_Construct", GAME_MEMBER(CameraPath_Construct)},
-    {0x4E58E0, "auto_camera_and_input", "CameraPath_Destruct", enter_4E58E0},
-    {0x4E5BB0, "auto_camera_and_input", "FreeCamera_SetMatrixReturnZero", GAME_STDCALL(FreeCamera_SetMatrixReturnZero)},
-    {0x4E6920, "auto_camera_and_input", "CameraPath_IsKindOf", GAME_MEMBER(CameraPath_IsKindOf)},
-    {0x4E7E90, "auto_camera_and_input", "CameraPath_RegisterInWorldLists", GAME_MEMBER(CameraPath_RegisterInWorldLists)},
-    {0x4E7EB0, "auto_camera_and_input", "CameraPath_UnregisterFromWorldLists", GAME_MEMBER(CameraPath_UnregisterFromWorldLists)},
-    {0x4EA760, "auto_camera_and_input", "CameraPath_CreateFromScene", enter_4EA760},
-    {0x53D700, "auto_camera_and_input", "FreeCamera_SetMatrix", GAME_MEMBER(FreeCamera_SetMatrix)},
-    {0x54EEF0, "auto_camera_and_input", "function_54EEF0", GAME_MEMBER(function_54EEF0)},
+    {EXE_ROW(fn::byteList::assign), "auto_camera_and_input", "function_4D3740", GAME_MEMBER(function_4D3740)},
+    {EXE_ROW(fn::camera::BSP_InputRepeat_ActionFired), "auto_camera_and_input", "InputRepeat_ActionFired", GAME_MEMBER(InputRepeat_ActionFired)},
+    {EXE_ROW(fn::camera_and_input::InputConfiguration_Destroy), "auto_camera_and_input", "InputConfiguration_Destroy", GAME_MEMBER(InputConfiguration_Destroy)},
+    {EXE_ROW(fn::camera::BSP_CameraPath_Construct), "auto_camera_and_input", "CameraPath_Construct", GAME_MEMBER(CameraPath_Construct)},
+    {s32(game::exe::fn::camera::BSP_CameraPath_Destruct), "auto_camera_and_input", "CameraPath_Destruct", enter_4E58E0},
+    {EXE_ROW(fn::camera::BSP_FreeCamera_SetMatrixReturnZero), "auto_camera_and_input", "FreeCamera_SetMatrixReturnZero", GAME_STDCALL(FreeCamera_SetMatrixReturnZero)},
+    {EXE_ROW(fn::models::BSP_CameraPath_IsKindOf), "auto_camera_and_input", "CameraPath_IsKindOf", GAME_MEMBER(CameraPath_IsKindOf)},
+    {EXE_ROW(fn::camera_and_input::CameraPath_RegisterInWorldLists), "auto_camera_and_input", "CameraPath_RegisterInWorldLists", GAME_MEMBER(CameraPath_RegisterInWorldLists)},
+    {EXE_ROW(fn::camera_and_input::CameraPath_UnregisterFromWorldLists), "auto_camera_and_input", "CameraPath_UnregisterFromWorldLists", GAME_MEMBER(CameraPath_UnregisterFromWorldLists)},
+    {s32(game::exe::fn::camera::BSP_CameraPath_CreateFromScene), "auto_camera_and_input", "CameraPath_CreateFromScene", enter_4EA760},
+    {EXE_ROW(fn::camera::BSP_FreeCamera_SetMatrix), "auto_camera_and_input", "FreeCamera_SetMatrix", GAME_MEMBER(FreeCamera_SetMatrix)},
+    {EXE_ROW(fn::camera_and_input::fn_54EEF0), "auto_camera_and_input", "function_54EEF0", GAME_MEMBER(function_54EEF0)},
 };
 extern "C" const x32::Fn k3a_004D3740 = GAME_MEMBER(function_4D3740); extern "C" void k3_004D3740(x32::Cpu& c) { k3a_004D3740(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004E5850 = GAME_MEMBER(CameraPath_Construct); extern "C" void k3_004E5850(x32::Cpu& c) { k3a_004E5850(c); }   // K3 direct target

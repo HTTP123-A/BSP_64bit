@@ -56,7 +56,7 @@ void BotStateMoveOnPathCircle_Tick(BotStateMoveOnPathCircle* self, u32) {
     u32 local2[2]{};
     exe::BotApproach_CircleSteer(pilotBot, &local, child_8->field_268, value_18, local2);
     if (callVirtual<s32>(pilotBot->botApproachMoveOnPath_0->field_C.get(), 69) != 0) {
-        exe::WeaponDirector_EndCommand(callVirtual<WeaponDirector*>(pilotBot->botApproachMoveOnPath_0->field_C.get(), 69), 0xE08F80u, 1);
+        exe::WeaponDirector_EndCommand(callVirtual<WeaponDirector*>(pilotBot->botApproachMoveOnPath_0->field_C.get(), 69), game::exe::var::ai::followPath, 1);
     }
     auto* singleton = exe::GameTuning_GetSingleton(0);
     pilotBot->botApproachMoveOnPath_0->bot_1C->field_40 = singleton->field_670;
@@ -119,7 +119,7 @@ BotTaskMoveOnPath* BotTaskMoveOnPath_Construct(BotTaskMoveOnPath* self, Object_1
     exe::BotTask_ConstructBase(self, bot, 6);
     auto* botApproachMoveOnPath = as<BotApproachMoveOnPath>(self->items_3F8);
     exe::BotApproachMoveOnPath_ConstructWithStates(botApproachMoveOnPath, bot);
-    self->legWeight28 = 0xd20910;
+    self->legWeight28 = game::exe::var::rdata::rdata_D20910;
     botApproachMoveOnPath->table = kTable_BotTaskMoveOnPath;
     part<s32>(self->items_3F8, 64) = kTable_BotTaskMoveOnPath_;
     self->field_518 = 1.0f;
@@ -135,12 +135,12 @@ BotTaskMoveOnPath* BotTaskMoveOnPath_Construct(BotTaskMoveOnPath* self, Object_1
 
 // 9BCFB0
 s32 BotTaskMoveOnPath_Slot5C() {
-    return 0xf8a534;
+    return s32(game::exe::var::data::data_F8A534);
 }
 
 // 9BCFC0
 s32 BotTaskMoveOnPath_GetCommandClass() {
-    return 0xe08f80;
+    return s32(game::exe::var::ai::followPath);
 }
 
 // 9BD0B0
@@ -148,7 +148,7 @@ s32 BotApproachMoveOnPath_PathEntity(BotApproachMoveOnPath* self) {
     auto* child_C = self->field_C.get();
     if (child_C) {
         auto* result = callVirtual<Object_19*>(child_C, 69);
-        if (result->field_54 == 0xe08f80) {
+        if (result->field_54 == game::exe::var::ai::followPath) {
             auto* commandPathCursor = exe::WeaponDirector_CommandPathCursor(callVirtual<WeaponDirector*>(self->field_C.get(), 69), 0);
             if (commandPathCursor) {
                 auto* child_4 = commandPathCursor->field_4.get();
@@ -163,7 +163,7 @@ s32 BotApproachMoveOnPath_PathEntity(BotApproachMoveOnPath* self) {
 
 // 9BD120
 s32 BotTaskMoveOnPath_Stop(BotTaskMoveOnPath* self) {
-    const s32 refreshPathLeg = exe::BotApproach_RefreshPathLeg(as<BotApproachMoveOnPath>(self->items_3F8), -1.0f, 0xF87574u);
+    const s32 refreshPathLeg = exe::BotApproach_RefreshPathLeg(as<BotApproachMoveOnPath>(self->items_3F8), -1.0f, game::exe::var::nowhere);
     auto* child_310 = self->field_310.get();
     if (!child_310) return refreshPathLeg;
     return callVirtual<s32>(child_310, 2);
@@ -193,36 +193,36 @@ void BotTaskMoveOnPath_StateRule(BotTaskMoveOnPath* self, float dt) {
 void BotTaskMoveOnPath_DebugDraw(BotTaskMoveOnPath* self) {
     exe::function_99B6E0();
     if (!(g_F8A518 & 1)) {
-        global<u32>(0xF8A518) |= 1;
+        global<u32>(game::exe::var::data::data_F8A518) |= 1;
         g_F8A508 = 0.0f;
         g_F8A50C = 0.0f;
         g_F8A510 = 1.0f;
         g_F8A514 = 1.0f;
     }
     if (!(g_F8A52C & 1)) {
-        global<u32>(0xF8A52C) |= 1;
+        global<u32>(game::exe::var::data::data_F8A52C) |= 1;
         g_F8A51C = 1.0f;
         g_F8A520 = 1.0f;
         g_F8A524 = 0.0f;
         g_F8A528 = 1.0f;
     }
     u32 local[3]{};
-    exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(at<s32>(pointer<u8>(part<s32>(self->items_3F8, 0)), 0)), as<BotApproachMoveOnPath>(self->items_3F8), {local}), 0xF8A51Cu, 3e+01f, 0xF8A508u, 1);
+    exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(at<s32>(pointer<u8>(part<s32>(self->items_3F8, 0)), 0)), as<BotApproachMoveOnPath>(self->items_3F8), {local}), game::exe::var::data::data_F8A51C, 3e+01f, game::exe::var::data::data_F8A508, 1);
 }
 
 x32::Rep rows[] = {
-    {0x9BC960, "auto_ai", "BotStateMoveOnPathCircle_Construct", GAME_MEMBER(BotStateMoveOnPathCircle_Construct)},
-    {0x9BC9F0, "auto_ai", "BotStateMoveOnPathCircle_DebugDraw", GAME_MEMBER(BotStateMoveOnPathCircle_DebugDraw)},
-    {0x9BCA50, "auto_ai", "BotStateMoveOnPathCircle_Tick", GAME_MEMBER(BotStateMoveOnPathCircle_Tick)},
-    {0x9BCC60, "auto_ai", "BotApproachMoveOnPath_ConstructWithStates", GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStates)},
-    {0x9BCD50, "auto_ai", "BotApproachMoveOnPath_ConstructWithStatesFromStream", GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStatesFromStream)},
-    {0x9BCE50, "auto_ai", "BotTaskMoveOnPath_Construct", GAME_MEMBER(BotTaskMoveOnPath_Construct)},
-    {0x9BCFB0, "auto_ai", "BotTaskMoveOnPath_Slot5C", GAME_STDCALL(BotTaskMoveOnPath_Slot5C)},
-    {0x9BCFC0, "auto_ai", "BotTaskMoveOnPath_GetCommandClass", GAME_STDCALL(BotTaskMoveOnPath_GetCommandClass)},
-    {0x9BD0B0, "auto_ai", "BotApproachMoveOnPath_PathEntity", GAME_MEMBER(BotApproachMoveOnPath_PathEntity)},
-    {0x9BD120, "auto_ai", "BotTaskMoveOnPath_Stop", GAME_MEMBER(BotTaskMoveOnPath_Stop)},
-    {0x9BD150, "auto_ai", "BotTaskMoveOnPath_StateRule", GAME_MEMBER(BotTaskMoveOnPath_StateRule)},
-    {0x9BD1D0, "auto_ai", "BotTaskMoveOnPath_DebugDraw", GAME_MEMBER(BotTaskMoveOnPath_DebugDraw)},
+    {EXE_ROW(fn::other::BSP_BotStateMoveOnPathCircle_Construct), "auto_ai", "BotStateMoveOnPathCircle_Construct", GAME_MEMBER(BotStateMoveOnPathCircle_Construct)},
+    {EXE_ROW(fn::ai::BotStateMoveOnPathCircle_DebugDraw), "auto_ai", "BotStateMoveOnPathCircle_DebugDraw", GAME_MEMBER(BotStateMoveOnPathCircle_DebugDraw)},
+    {EXE_ROW(fn::ai::BotStateMoveOnPathCircle_Tick), "auto_ai", "BotStateMoveOnPathCircle_Tick", GAME_MEMBER(BotStateMoveOnPathCircle_Tick)},
+    {EXE_ROW(fn::other::BSP_BotApproachMoveOnPath_ConstructWithStates), "auto_ai", "BotApproachMoveOnPath_ConstructWithStates", GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStates)},
+    {EXE_ROW(fn::files::BSP_BotApproachMoveOnPath_ConstructWithStatesFro), "auto_ai", "BotApproachMoveOnPath_ConstructWithStatesFromStream", GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStatesFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotTaskMoveOnPath_Construct), "auto_ai", "BotTaskMoveOnPath_Construct", GAME_MEMBER(BotTaskMoveOnPath_Construct)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_Slot5C), "auto_ai", "BotTaskMoveOnPath_Slot5C", GAME_STDCALL(BotTaskMoveOnPath_Slot5C)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_GetCommandClass), "auto_ai", "BotTaskMoveOnPath_GetCommandClass", GAME_STDCALL(BotTaskMoveOnPath_GetCommandClass)},
+    {EXE_ROW(fn::other::BSP_BotApproachMoveOnPath_PathEntity), "auto_ai", "BotApproachMoveOnPath_PathEntity", GAME_MEMBER(BotApproachMoveOnPath_PathEntity)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_Stop), "auto_ai", "BotTaskMoveOnPath_Stop", GAME_MEMBER(BotTaskMoveOnPath_Stop)},
+    {EXE_ROW(fn::ai::BSP_BotTaskMoveOnPath_StateRule), "auto_ai", "BotTaskMoveOnPath_StateRule", GAME_MEMBER(BotTaskMoveOnPath_StateRule)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_DebugDraw), "auto_ai", "BotTaskMoveOnPath_DebugDraw", GAME_MEMBER(BotTaskMoveOnPath_DebugDraw)},
 };
 extern "C" const x32::Fn k3a_009BC960 = GAME_MEMBER(BotStateMoveOnPathCircle_Construct); extern "C" void k3_009BC960(x32::Cpu& c) { k3a_009BC960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BCC60 = GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStates); extern "C" void k3_009BCC60(x32::Cpu& c) { k3a_009BCC60(c); }   // K3 direct target

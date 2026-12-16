@@ -135,7 +135,7 @@ void function_5C4390() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -150,7 +150,7 @@ void function_5C4400() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -230,7 +230,7 @@ void enter_5C8910(Cpu& c) {
     word24 = edi;
     word28 = esi;
     word2C = ebx;
-    enter(c, entry - 0x2C, 0x5C81B0u, 0x5C8943u);
+    enter(c, entry - 0x2C, game::exe::fn::shared::fn_5C81B0, game::exe::fn::scene::fn_5C8910 + 0x33);
     esi -= ebx;
     eax = 0x79D06A97u;
     { const int64_t product = int64_t(s32(eax)) * s32(esi); eax = u32(product); edx = u32(product >> 32); }
@@ -283,18 +283,18 @@ void function_5C9370(Object_20* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5C3DE0, "auto_scene", "MissionTree_AdvanceToNextMission", GAME_MEMBER(MissionTree_AdvanceToNextMission)},
-    {0x5C4080, "auto_scene", "MissionTree_IncompleteMissionSideMask", GAME_MEMBER(MissionTree_IncompleteMissionSideMask)},
-    {0x5C4390, "auto_scene", "function_5C4390", GAME_STDCALL(function_5C4390)},
-    {0x5C4400, "auto_scene", "function_5C4400", GAME_STDCALL(function_5C4400)},
-    {0x5C4660, "auto_scene", "function_5C4660", GAME_MEMBER(function_5C4660)},
-    {0x5C4AD0, "auto_scene", "MissionTree_ReadIntVector", GAME_MEMBER(MissionTree_ReadIntVector)},
-    {0x5C8910, "auto_scene", "sub_5C8910", enter_5C8910},
-    {0x5C8DB0, "auto_scene", "function_5C8DB0", GAME_CDECL(function_5C8DB0)},
-    {0x5C8DE0, "auto_scene", "function_5C8DE0", GAME_CDECL(function_5C8DE0)},
-    {0x5C9250, "auto_scene", "function_5C9250", GAME_MEMBER(function_5C9250)},
-    {0x5C9290, "auto_scene", "function_5C9290", GAME_STDCALL(function_5C9290)},
-    {0x5C9370, "auto_scene", "function_5C9370", GAME_MEMBER(function_5C9370)},
+    {EXE_ROW(fn::script::BSP_MissionTree_AdvanceToNextMission), "auto_scene", "MissionTree_AdvanceToNextMission", GAME_MEMBER(MissionTree_AdvanceToNextMission)},
+    {EXE_ROW(fn::scene::MissionTree_IncompleteMissionSideMask), "auto_scene", "MissionTree_IncompleteMissionSideMask", GAME_MEMBER(MissionTree_IncompleteMissionSideMask)},
+    {EXE_ROW(fn::scene::fn_5C4390), "auto_scene", "function_5C4390", GAME_STDCALL(function_5C4390)},
+    {EXE_ROW(fn::scene::fn_5C4400), "auto_scene", "function_5C4400", GAME_STDCALL(function_5C4400)},
+    {EXE_ROW(fn::scene::fn_5C4660), "auto_scene", "function_5C4660", GAME_MEMBER(function_5C4660)},
+    {EXE_ROW(fn::script::BSP_MissionTree_ReadIntVector), "auto_scene", "MissionTree_ReadIntVector", GAME_MEMBER(MissionTree_ReadIntVector)},
+    {s32(game::exe::fn::scene::fn_5C8910), "auto_scene", "sub_5C8910", enter_5C8910},
+    {EXE_ROW(fn::scene::fn_5C8DB0), "auto_scene", "function_5C8DB0", GAME_CDECL(function_5C8DB0)},
+    {EXE_ROW(fn::scene::fn_5C8DE0), "auto_scene", "function_5C8DE0", GAME_CDECL(function_5C8DE0)},
+    {EXE_ROW(fn::scene::fn_5C9250), "auto_scene", "function_5C9250", GAME_MEMBER(function_5C9250)},
+    {EXE_ROW(fn::scene::fn_5C9290), "auto_scene", "function_5C9290", GAME_STDCALL(function_5C9290)},
+    {EXE_ROW(fn::scene::function_5C9370), "auto_scene", "function_5C9370", GAME_MEMBER(function_5C9370)},
 };
 extern "C" const x32::Fn k3a_005C4390 = GAME_STDCALL(function_5C4390); extern "C" void k3_005C4390(x32::Cpu& c) { k3a_005C4390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C4400 = GAME_STDCALL(function_5C4400); extern "C" void k3_005C4400(x32::Cpu& c) { k3a_005C4400(c); }   // K3 direct target

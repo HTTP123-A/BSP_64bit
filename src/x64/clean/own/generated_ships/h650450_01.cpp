@@ -38,7 +38,7 @@ void HudSubmarineScreen_Update(HudSubmarineScreen* self, u32) {
     callVirtual(self->field_10.get(), 17, {float(-((3.0 - (double(part) + (step - 1))) * kStep - dialStart()))});
 
     if (!(g_E19828 & 1)) {
-        global<u32>(0xE19828) |= 1;
+        global<u32>(game::exe::var::data::data_E19828) |= 1;
         g_E19824 = 1.4660766f;
     }
     float air = submarine->field_127C;
@@ -48,7 +48,7 @@ void HudSubmarineScreen_Update(HudSubmarineScreen* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x650450, "auto_ships", "HudSubmarineScreen_Update", GAME_MEMBER(HudSubmarineScreen_Update)},
+    {EXE_ROW(fn::ships::HudSubmarineScreen_Update), "auto_ships", "HudSubmarineScreen_Update", GAME_MEMBER(HudSubmarineScreen_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

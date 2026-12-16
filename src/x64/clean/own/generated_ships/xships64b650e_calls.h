@@ -5,12 +5,12 @@
 #include "xships64b650e_types.h"
 
 namespace game::xships64b650e {
-constexpr u32 kTable_ShipCaptainCamera = 0xCF5CCC;   // table of functions
-constexpr u32 kTable_ShipCaptainCamera_ = 0xCF5CC4;   // table of functions
-constexpr u32 kTable_ShipCaptainCamera__ = 0xCF5CAC;   // table of functions
-constexpr u32 kText_PTBoat = 0xCF5E28;   // "PTBoat"
-constexpr u32 kText_ShipCaptain = 0xCF5E1C;   // "ShipCaptain"
+constexpr u32 kTable_ShipCaptainCamera = game::exe::var::rdata::rdata_CF5CCC;   // table of functions
+constexpr u32 kTable_ShipCaptainCamera_ = game::exe::var::rdata::rdata_CF5CC4;   // table of functions
+constexpr u32 kTable_ShipCaptainCamera__ = game::exe::var::rdata::rdata_CF5CAC;   // table of functions
+constexpr u32 kText_PTBoat = game::exe::var::text::PTBoat;   // "PTBoat"
+constexpr u32 kText_ShipCaptain = game::exe::var::text::ShipCaptain;   // "ShipCaptain"
 namespace exe {
-inline s32 ShipCamera_ConstructBase(Word self) { return callVia<s32>(k3_00519290, 0x519290, self); }
+inline s32 ShipCamera_ConstructBase(Word self) { return callVia<s32>(k3_00519290, game::exe::fn::ships::BSP_ShipCamera_ConstructBase, self); }
 }
 }

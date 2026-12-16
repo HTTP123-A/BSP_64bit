@@ -3,6 +3,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
 #include <vector>
+#include "../exe/addresses.h"
 
 namespace game::ai {
 const Vec3& leaderPoint(const Group* group) {
@@ -39,7 +40,11 @@ static void memberChanged(Observer* self, Unit* unit, s32 what, s32 newSide) {
 static bool belongsTo(const Group* group, const Unit* unit) { return unit->isActive() && partyOf(unit) == group->party && unit->side == group->side; }
 static void evictStrangers(Group* group) {
     const auto stranger = [&]() -> Unit* { for (Ref<Unit> unit : group->members) if (!belongsTo(group, unit.get())) return unit.get(); return nullptr; };
-    while (Unit* unit = stranger()) removeMember(group, unit, true);
+    while (group->members.count != 0) {                                   // as A2DDE0: an empty list is not walked
+        Unit* const unit = stranger();
+        if (!unit) return;
+        removeMember(group, unit, true);
+    }
 }
 
 // ---- who is in
@@ -122,8 +127,8 @@ Group* splitOffAircraft(Group* group) { return splitOff(group, isAircraft); }
 
 // ---- the end of a group
 static void destroyGroup(Group* group) {
-    group->table = tables::kGroup;
-    group->observer.table = tables::kGroupObserver;
+    group->table = ::game::exe::vtable::AiGroup;
+    group->observer.table = ::game::exe::vtable::GroupObserver;
     if (group->observers > 0) tellObservers(group);
     if (group->party >= 0) removeFrom(groupsOfParty(group->party), group);
     removeFrom(groupsOfSide(group->side), group);

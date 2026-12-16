@@ -16,7 +16,7 @@ void GameInputContexts_SetLevel3Set(GameInputContexts* self, s32) {             
 }
 
 x32::Rep rows[] = {
-    {0x4D8B70, "auto_camera_and_input", "GameInputContexts_SetLevel3Set", GAME_CDECL(GameInputContexts_SetLevel3Set)},
+    {EXE_ROW(fn::screens::openList), "auto_camera_and_input", "GameInputContexts_SetLevel3Set", GAME_CDECL(GameInputContexts_SetLevel3Set)},
 };
 extern "C" const x32::Fn k3a_004D8B70 = GAME_CDECL(GameInputContexts_SetLevel3Set); extern "C" void k3_004D8B70(x32::Cpu& c) { k3a_004D8B70(c); }   // K3 direct target
 const bool installed = install(rows);

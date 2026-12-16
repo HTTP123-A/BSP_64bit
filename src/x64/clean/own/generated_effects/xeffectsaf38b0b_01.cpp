@@ -57,7 +57,7 @@ atAF3920:
     word114 = 1;
     word118 = eax;
     ecx = esi;
-    enter(c, entry - 0x118, 0x41DD40u, 0xAF3935u);  // NativeString_Resize
+    enter(c, entry - 0x118, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_ParticleTexture_ConstructExtension + 0x85);  // NativeString_Resize
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto atAF3950;
     ecx = memory<u32>(esi);
@@ -66,7 +66,7 @@ atAF3920:
     edx = entry - 0x100;
     word118 = edx;
     word11C = eax;
-    enter(c, entry - 0x11C, 0xBF7680u, 0xAF394Du);  // _memcpy
+    enter(c, entry - 0x11C, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_ParticleTexture_ConstructExtension + 0x9D);  // _memcpy
 atAF3950:
     edi = word110;
     eax = esi;
@@ -76,7 +76,7 @@ atAF3950:
 }
 
 x32::Rep rows[] = {
-    {0xAF38B0, "auto_effects", "ParticleTexture_ConstructExtension", enter_AF38B0},
+    {s32(game::exe::fn::render::BSP_ParticleTexture_ConstructExtension), "auto_effects", "ParticleTexture_ConstructExtension", enter_AF38B0},
 };
 const bool installed = install(rows);
 }  // namespace

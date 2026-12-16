@@ -22,7 +22,7 @@ void device_relay_hit(GunBase* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x43F7F0, "auto_scene", "device_relay_hit", GAME_MEMBER(device_relay_hit)},
+    {EXE_ROW(fn::scene::device_relay_hit), "auto_scene", "device_relay_hit", GAME_MEMBER(device_relay_hit)},
 };
 const bool installed = install(rows);
 }  // namespace

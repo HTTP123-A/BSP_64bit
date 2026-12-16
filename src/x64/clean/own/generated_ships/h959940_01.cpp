@@ -54,7 +54,7 @@ void UnitGameObject_Destruct(UnitGameObject* self) {
 }
 
 x32::Rep rows[] = {
-    {0x959940, "auto_ships", "UnitGameObject_Destruct", GAME_MEMBER(UnitGameObject_Destruct)},
+    {EXE_ROW(fn::unitGameObject::destruct), "auto_ships", "UnitGameObject_Destruct", GAME_MEMBER(UnitGameObject_Destruct)},
 };
 extern "C" const x32::Fn k3a_00959940 = GAME_MEMBER(UnitGameObject_Destruct); extern "C" void k3_00959940(x32::Cpu& c) { k3a_00959940(c); }   // K3 direct target
 const bool installed = install(rows);

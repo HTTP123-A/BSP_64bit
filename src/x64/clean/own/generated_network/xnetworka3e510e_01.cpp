@@ -104,18 +104,18 @@ u64 XenonSystemManager_GetActiveXuid(XenonSystemManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA3E510, "auto_network", "XenonSystemManager_HasSelectedUser", GAME_MEMBER(XenonSystemManager_HasSelectedUser)},
-    {0xA3E520, "auto_network", "XenonSystemManager_IsLiveEnabledAccount", GAME_MEMBER(XenonSystemManager_IsLiveEnabledAccount)},
-    {0xA3E530, "auto_network", "XenonSystemManager_GetSlotState8C", GAME_MEMBER(XenonSystemManager_GetSlotState8C)},
-    {0xA3E560, "auto_network", "XLiveSystem_LaunchUpdate", GAME_STDCALL(XLiveSystem_LaunchUpdate)},
-    {0xA3E5D0, "auto_network", "XenonSystemManager_GetOnlineXuid", GAME_MEMBER(XenonSystemManager_GetOnlineXuid)},
-    {0xA3E600, "auto_network", "XLiveManager_RefreshProfileName_Provisional", GAME_MEMBER(XLiveManager_RefreshProfileName_Provisional)},
-    {0xA3E6A0, "auto_network", "XLiveManager_RestartSignin_Provisional", GAME_MEMBER(XLiveManager_RestartSignin_Provisional)},
-    {0xA3E700, "auto_network", "XLiveSystem_ResetUiSlots", GAME_MEMBER(XLiveSystem_ResetUiSlots)},
-    {0xA3EAC0, "auto_network", "XenonSystemManager_GetActiveUserSlot", GAME_MEMBER(XenonSystemManager_GetActiveUserSlot)},
-    {0xA3EAD0, "auto_network", "XenonSystemManager_GetSelectedSignInState", GAME_MEMBER(XenonSystemManager_GetSelectedSignInState)},
-    {0xA3EAE0, "auto_network", "XenonSystemManager_GetSelectedUsername", GAME_MEMBER(XenonSystemManager_GetSelectedUsername)},
-    {0xA3EB00, "auto_network", "XenonSystemManager_GetActiveXuid", GAME_MEMBER(XenonSystemManager_GetActiveXuid)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_HasSelectedUser), "auto_network", "XenonSystemManager_HasSelectedUser", GAME_MEMBER(XenonSystemManager_HasSelectedUser)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_IsLiveEnabledAccount), "auto_network", "XenonSystemManager_IsLiveEnabledAccount", GAME_MEMBER(XenonSystemManager_IsLiveEnabledAccount)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_GetSlotState8C), "auto_network", "XenonSystemManager_GetSlotState8C", GAME_MEMBER(XenonSystemManager_GetSlotState8C)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_LaunchUpdate), "auto_network", "XLiveSystem_LaunchUpdate", GAME_STDCALL(XLiveSystem_LaunchUpdate)},
+    {EXE_ROW(fn::network::XenonSystemManager_GetOnlineXuid), "auto_network", "XenonSystemManager_GetOnlineXuid", GAME_MEMBER(XenonSystemManager_GetOnlineXuid)},
+    {EXE_ROW(fn::network::BSP_XLiveManager_RefreshProfileName_Provisional), "auto_network", "XLiveManager_RefreshProfileName_Provisional", GAME_MEMBER(XLiveManager_RefreshProfileName_Provisional)},
+    {EXE_ROW(fn::network::BSP_XLiveManager_RestartSignin_Provisional), "auto_network", "XLiveManager_RestartSignin_Provisional", GAME_MEMBER(XLiveManager_RestartSignin_Provisional)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_ResetUiSlots), "auto_network", "XLiveSystem_ResetUiSlots", GAME_MEMBER(XLiveSystem_ResetUiSlots)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_GetActiveUserSlot), "auto_network", "XenonSystemManager_GetActiveUserSlot", GAME_MEMBER(XenonSystemManager_GetActiveUserSlot)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_GetSelectedSignInState), "auto_network", "XenonSystemManager_GetSelectedSignInState", GAME_MEMBER(XenonSystemManager_GetSelectedSignInState)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_GetSelectedUsername), "auto_network", "XenonSystemManager_GetSelectedUsername", GAME_MEMBER(XenonSystemManager_GetSelectedUsername)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_GetActiveXuid), "auto_network", "XenonSystemManager_GetActiveXuid", GAME_MEMBER(XenonSystemManager_GetActiveXuid)},
 };
 extern "C" const x32::Fn k3a_00A3E560 = GAME_STDCALL(XLiveSystem_LaunchUpdate); extern "C" void k3_00A3E560(x32::Cpu& c) { k3a_00A3E560(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3E600 = GAME_MEMBER(XLiveManager_RefreshProfileName_Provisional); extern "C" void k3_00A3E600(x32::Cpu& c) { k3a_00A3E600(c); }   // K3 direct target

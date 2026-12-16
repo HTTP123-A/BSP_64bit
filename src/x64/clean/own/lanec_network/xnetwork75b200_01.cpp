@@ -1,6 +1,7 @@
 // xnetwork75b200_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork75b200_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork75b200 {
 namespace {
@@ -189,32 +190,33 @@ void SessionMessage14_Write(Session* self, BitCursor* bitCursor) {
 }
 
 x32::Rep rows[] = {
-    {0x75B200, "lanec_network", "SessionMessage65_ScalarDelete", GAME_MEMBER(SessionMessage65_ScalarDelete)},
-    {0x75B280, "lanec_network", "function_75B280", GAME_MEMBER(function_75B280)},
-    {0x75B420, "lanec_network", "SessionMessageRoot_StoreVtable", GAME_MEMBER(SessionMessageRoot_StoreVtable)},
-    {0x75B830, "lanec_network", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
-    {0x75B880, "lanec_network", "SessionMessageModeZero_ScalarDelete", GAME_MEMBER(SessionMessageModeZero_ScalarDelete)},
-    {0x75B900, "lanec_network", "function_75B900", GAME_MEMBER(function_75B900)},
-    {0x75BD30, "lanec_network", "function_75BD30", GAME_MEMBER(function_75BD30)},
-    {0x75BDE0, "lanec_network", "SessionMessage78_ScalarDelete", GAME_MEMBER(SessionMessage78_ScalarDelete)},
-    {0x75BF60, "lanec_network", "SessionMessage80_Write", GAME_MEMBER(SessionMessage80_Write)},
-    {0x75C000, "lanec_network", "SessionMessage80_ScalarDelete", GAME_MEMBER(SessionMessage80_ScalarDelete)},
-    {0x75C360, "lanec_network", "SessionMessage85_ScalarDelete", GAME_MEMBER(SessionMessage85_ScalarDelete)},
-    {0x75C430, "lanec_network", "SessionMessage99_ScalarDelete", GAME_MEMBER(SessionMessage99_ScalarDelete)},
-    {0x75C500, "lanec_network", "SessionMessage100_ScalarDelete", GAME_MEMBER(SessionMessage100_ScalarDelete)},
-    {0x75C620, "lanec_network", "SessionMessage102_ScalarDelete", GAME_MEMBER(SessionMessage102_ScalarDelete)},
-    {0x75C860, "lanec_network", "SessionMessage_FORMATION_LEAVE_Write", GAME_MEMBER(SessionMessage_FORMATION_LEAVE_Write)},
-    {0x75C8B0, "lanec_network", "SessionMessage_FORMATION_LEAVE_Read", GAME_MEMBER(SessionMessage_FORMATION_LEAVE_Read)},
-    {0x75CA00, "lanec_network", "SessionMessage97_ScalarDelete", GAME_MEMBER(SessionMessage97_ScalarDelete)},
-    {0x75CA20, "lanec_network", "CG_scalar_deleting_dtor_75CA20", GAME_MEMBER(CG_scalar_deleting_dtor_75CA20)},
-    {0x75CA40, "lanec_network", "CG_scalar_deleting_dtor_75CA40", GAME_MEMBER(CG_scalar_deleting_dtor_75CA40)},
-    {0x75CA60, "lanec_network", "SessionMessage82_ScalarDelete", GAME_MEMBER(SessionMessage82_ScalarDelete)},
-    {0x75CE40, "lanec_network", "SessionMessage15_ScalarDelete", GAME_MEMBER(SessionMessage15_ScalarDelete)},
-    {0x75CE60, "lanec_network", "SessionMessage16_ScalarDelete", GAME_MEMBER(SessionMessage16_ScalarDelete)},
-    {0x75CFF0, "lanec_network", "SessionMessage03_ScalarDelete", GAME_MEMBER(SessionMessage03_ScalarDelete)},
-    {0x75D2C0, "lanec_network", "SessionMessage05_ScalarDelete", GAME_MEMBER(SessionMessage05_ScalarDelete)},
-    {0x75D370, "lanec_network", "SessionMessage14_Write", GAME_MEMBER(SessionMessage14_Write)},
+    {EXE_ROW(fn::network::SessionMessage65_ScalarDelete), "lanec_network", "SessionMessage65_ScalarDelete", GAME_MEMBER(SessionMessage65_ScalarDelete)},
+    {EXE_ROW(fn::network::function_75B280), "lanec_network", "function_75B280", GAME_MEMBER(function_75B280)},
+    {EXE_ROW(fn::network::BSP_SessionMessageRoot_StoreVtable_0075b420), "lanec_network", "SessionMessageRoot_StoreVtable", GAME_MEMBER(SessionMessageRoot_StoreVtable)},
+    {EXE_ROW(fn::network::STL_UninitCopy8), "lanec_network", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
+    {EXE_ROW(fn::network::SessionMessageModeZero_ScalarDelete), "lanec_network", "SessionMessageModeZero_ScalarDelete", GAME_MEMBER(SessionMessageModeZero_ScalarDelete)},
+    {EXE_ROW(fn::network::function_75B900), "lanec_network", "function_75B900", GAME_MEMBER(function_75B900)},
+    {EXE_ROW(fn::network::function_75BD30), "lanec_network", "function_75BD30", GAME_MEMBER(function_75BD30)},
+    {EXE_ROW(fn::network::SessionMessage78_ScalarDelete), "lanec_network", "SessionMessage78_ScalarDelete", GAME_MEMBER(SessionMessage78_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage80_Write), "lanec_network", "SessionMessage80_Write", GAME_MEMBER(SessionMessage80_Write)},
+    {EXE_ROW(fn::network::SessionMessage80_ScalarDelete), "lanec_network", "SessionMessage80_ScalarDelete", GAME_MEMBER(SessionMessage80_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage85_ScalarDelete), "lanec_network", "SessionMessage85_ScalarDelete", GAME_MEMBER(SessionMessage85_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage99_ScalarDelete), "lanec_network", "SessionMessage99_ScalarDelete", GAME_MEMBER(SessionMessage99_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage100_ScalarDelete), "lanec_network", "SessionMessage100_ScalarDelete", GAME_MEMBER(SessionMessage100_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage102_ScalarDelete), "lanec_network", "SessionMessage102_ScalarDelete", GAME_MEMBER(SessionMessage102_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage_FORMATION_LEAVE_Write), "lanec_network", "SessionMessage_FORMATION_LEAVE_Write", GAME_MEMBER(SessionMessage_FORMATION_LEAVE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_FORMATION_LEAVE_Read), "lanec_network", "SessionMessage_FORMATION_LEAVE_Read", GAME_MEMBER(SessionMessage_FORMATION_LEAVE_Read)},
+    {EXE_ROW(fn::network::SessionMessage97_ScalarDelete), "lanec_network", "SessionMessage97_ScalarDelete", GAME_MEMBER(SessionMessage97_ScalarDelete)},
+    {EXE_ROW(fn::network::CG_scalar_deleting_dtor_75CA20), "lanec_network", "CG_scalar_deleting_dtor_75CA20", GAME_MEMBER(CG_scalar_deleting_dtor_75CA20)},
+    {EXE_ROW(fn::network::CG_scalar_deleting_dtor_75CA40), "lanec_network", "CG_scalar_deleting_dtor_75CA40", GAME_MEMBER(CG_scalar_deleting_dtor_75CA40)},
+    {EXE_ROW(fn::network::SessionMessage82_ScalarDelete), "lanec_network", "SessionMessage82_ScalarDelete", GAME_MEMBER(SessionMessage82_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage15_ScalarDelete), "lanec_network", "SessionMessage15_ScalarDelete", GAME_MEMBER(SessionMessage15_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage16_ScalarDelete), "lanec_network", "SessionMessage16_ScalarDelete", GAME_MEMBER(SessionMessage16_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage03_ScalarDelete), "lanec_network", "SessionMessage03_ScalarDelete", GAME_MEMBER(SessionMessage03_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage05_ScalarDelete), "lanec_network", "SessionMessage05_ScalarDelete", GAME_MEMBER(SessionMessage05_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage14_Write), "lanec_network", "SessionMessage14_Write", GAME_MEMBER(SessionMessage14_Write)},
 };
+extern "C" const x32::Fn k3a_0075B420 = GAME_MEMBER(SessionMessageRoot_StoreVtable); extern "C" void k3_0075B420(x32::Cpu& c) { k3a_0075B420(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

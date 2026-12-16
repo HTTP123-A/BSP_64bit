@@ -20,7 +20,7 @@ void enter_550DC0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x550DC0, "lanec_shared", "sub_550DC0", enter_550DC0},
+    {s32(game::exe::fn::shared::fn_550DC0), "lanec_shared", "sub_550DC0", enter_550DC0},
 };
 const bool installed = install(rows);
 }  // namespace

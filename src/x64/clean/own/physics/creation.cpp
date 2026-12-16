@@ -40,28 +40,36 @@ template <class T> void reserve(Array<T>& list, s32 count) {
     list.capacity = count;
 }
 BroadPhase* startBroadPhase(BroadPhase* b) {
-    zeroed(b)->table.address = calls::kBroadPhaseTable;
+    zeroed(b)->table.address = ::game::exe::vtable::BroadPhase;
     for (Pool<Bound>& axis : b->bounds) start(axis);
     start(b->pairs);
     start(b->movable);
     start(b->fixed);
     return b;
 }
-void endBroadPhase(BroadPhase* b) {
-    drop(b->added);
-    drop(b->fixed);
-    drop(b->movable);
-    drop(b->pairs);
-    for (Pool<Bound>& axis : b->bounds) drop(axis);
+template <class T> void freePages(Pool<T>& pool) {                     // as 40B590: the pages and their list go, the fields stay
+    for (u32 i = 0; i < static_cast<u32>(pool.pages.count); ++i) release(pool.pages[static_cast<s32>(i)].get());
+    release(pool.pages.items.get());
+}
+void endBroadPhase(BroadPhase* b) {                                       // as 4043F0: frees in member order backwards, keeps the fields
+    release(b->added.items.get());
+    freePages(b->fixed);
+    freePages(b->movable);
+    freePages(b->pairs);
+    for (s32 axis = 2; axis >= 0; --axis) freePages(b->bounds[axis]);
+    b->table.address = ::game::exe::vtable::PhysicsBase;               // the base class destructor runs last
 }
 ManifoldPool* startManifolds(World* world) {
     ManifoldPool* m = zeroed(static_cast<ManifoldPool*>(allocate(sizeof(ManifoldPool))));
     start(*static_cast<Pool<Manifold>*>(m));
     setRef(m->world, world);
+    constexpr u32 kSpins = 10000;                                         // as C38070
+    call(global<u32>(::game::exe::var::imports::initializeCriticalSectionAndSpinCount), 0, {&m->lock, kSpins});
     return m;
 }
-void endManifolds(ManifoldPool* m) {
-    drop(*static_cast<Pool<Manifold>*>(m));
+void endManifolds(ManifoldPool* m) {                                      // as 406F20: the lock ends, the pages and their list are freed, the fields stay
+    call(global<u32>(::game::exe::var::imports::deleteCriticalSection), 0, {&m->lock});
+    freePages(*static_cast<Pool<Manifold>*>(m));
 }
 
 CollisionSystem* startCollisions(CollisionSystem* c, World* world) {
@@ -70,22 +78,32 @@ CollisionSystem* startCollisions(CollisionSystem* c, World* world) {
     setRef(c->broadPhase, startBroadPhase(static_cast<BroadPhase*>(allocate(sizeof(BroadPhase)))));
     setRef(c->manifolds, startManifolds(world));
     reserve(c->meetings, kPairsAtStart);
-    global<u32>(calls::kConvexTestInUse) = calls::kConvexTest;
+    global<u32>(::game::exe::var::physics::convexTestInUse) = ::game::exe::var::physics::convexTest;
     const auto setRay = [c](ShapeKind kind, u32 test) { c->rays[static_cast<int>(kind)].address = test; };                                                      // the game's own searches along a line ask here
-    setRay(ShapeKind::ball, calls::kBallRay);
-    setRay(ShapeKind::box, calls::kBrickRay);
-    setRay(ShapeKind::cylinder, calls::kConvexRay);
-    setRay(ShapeKind::hull, calls::kConvexRay);
+    setRay(ShapeKind::ball, ::game::exe::var::physics::ballRay);
+    setRay(ShapeKind::box, ::game::exe::var::physics::brickRay);
+    setRay(ShapeKind::cylinder, ::game::exe::var::physics::convexRay);
+    setRay(ShapeKind::hull, ::game::exe::var::physics::convexRay);
+    const auto setTest = [c](ShapeKind a, ShapeKind b, u32 test) { c->tests[static_cast<int>(a) * CollisionSystem::kKinds + static_cast<int>(b)].address = test; };   // as startCollisions C38070: exe code (collide_pairs C44090) skips a pair whose test is 0
+    using enum ShapeKind;
+    namespace var = ::game::exe::var::physics;
+    setTest(ball, ball, var::ballBallTest);
+    setTest(ball, box, var::brickBallTest); setTest(box, ball, var::brickBallTest);
+    setTest(box, box, var::brickBrickTest);
+    setTest(hull, terrain, var::hullTerrainTest); setTest(terrain, hull, var::hullTerrainTest);
+    for (ShapeKind a : {ball, box, cylinder, hull})                         // every other pair of solid kinds: the general convex test
+        for (ShapeKind b : {ball, box, cylinder, hull})
+            if (c->tests[static_cast<int>(a) * CollisionSystem::kKinds + static_cast<int>(b)].address == 0) setTest(a, b, var::convexTest);
     return c;
 }
 void endCollisions(CollisionSystem* c) {
-    if (c->broadPhase) { endBroadPhase(c->broadPhase.get()); release(c->broadPhase.get()); }
+    if (c->broadPhase) callVirtual(c->broadPhase.get(), static_cast<int>(ListSlot::deleteSelf), {1});                                 // its deleting destructor (4043D0), as C32250
     if (c->manifolds) { endManifolds(c->manifolds.get()); release(c->manifolds.get()); }
     c->broadPhase.address = c->manifolds.address = 0;
-    drop(c->meetings);
-    drop(c->taskList);
-    drop(c->tasks);
-    drop(c->pairs);
+    release(c->meetings.items.get());                                     // as C32250: the lists are freed, their fields stay
+    release(c->taskList.items.get());
+    release(c->tasks.items.get());
+    release(c->pairs.items.get());
 }
 
 World* startWorld(World* w, const WorldDescription& d) {

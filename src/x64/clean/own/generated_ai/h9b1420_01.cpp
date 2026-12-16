@@ -31,11 +31,11 @@ void BotStateLandBegin_Steer(BotStateLandBegin* self, u32) {
     local3.field_10 = float(value_8C);
     local3.field_14 = botApproachLand_43->field_90;
     local3.field_18 = botApproachLand_43->field_94;
-    local3.field_C = exe::Math_InterpolateClamped(8e+01f, 0x3f4ccccd, 2.6e+02f, 0, local2.field_C);
+    local3.field_C = exe::Math_InterpolateClamped(8e+01f, s32(floatBits(0.8f)), 2.6e+02f, 0, local2.field_C);
     const double value_C = local3.field_C;
     if (0.800000011920929 > value_C) local3.field_C = float(value_C * (1.0 - (0.800000011920929 - value_C) * 0.30000001192092896));
     const s32 value2 = at<s32>(botApproachLand_43->entityPose_4->field_DF4, g_F876B8 * 28 + 156);
-    const double interpolateClamped = exe::Math_InterpolateClamped(5.0f, 0x3c23d70a, 1e+01f, 1.0f, value2);
+    const double interpolateClamped = exe::Math_InterpolateClamped(5.0f, s32(floatBits(0.01f)), 1e+01f, 1.0f, value2);
     local3.field_C = float(interpolateClamped * local3.field_C);
     double value3 = float(local3.field_C / 0.64000004529953);
     const double tangentX87Float2 = exe::Math_TangentX87Float(0x3e8efa35);
@@ -78,7 +78,7 @@ void BotStateLandBegin_Steer(BotStateLandBegin* self, u32) {
     child_18->field_2C0 = float(addWrappedAngle);
     const s32 value_C3 = bitsOf(local2.field_C);
     child_18->field_2CC = 2;
-    const double interpolateClamped3 = exe::Math_InterpolateClamped(6e+01f, 0x3dcccccd, 1.5e+02f, 1.5f, value_C3);
+    const double interpolateClamped3 = exe::Math_InterpolateClamped(6e+01f, s32(floatBits(0.1f)), 1.5e+02f, 1.5f, value_C3);
     self->botApproachLand_4->field_18->field_2C8 = float(interpolateClamped3);
     const double value_18 = local3.field_18;
     double value9 = float(value_18 * 0.5);
@@ -130,7 +130,7 @@ void BotStateLandBegin_Steer(BotStateLandBegin* self, u32) {
         auto* planeClass_8 = botApproachLand_47->planeClass_8.get();
         local2.field_0 = at<float>(entityPose_42->field_DF4, g_F876B8 * 28 + 156);
         at<double>(&local, 0) = callVirtualFloat(entityPose_42, 14);
-        local2.field_0 = exe::Math_InterpolateClamped(3.0f, 0x3f8ccccd, 6.0f, 2.5f, local2.field_0);
+        local2.field_0 = exe::Math_InterpolateClamped(3.0f, s32(floatBits(1.1f)), 6.0f, 2.5f, local2.field_0);
         const double levelFlightSpeed = exe::PlaneClass_LevelFlightSpeed(planeClass_8);
         if (!(at<double>(&local, 0) > levelFlightSpeed * local2.field_0)) {
             auto* entityPose_43 = self->botApproachLand_4->entityPose_4.get();
@@ -217,7 +217,7 @@ void BotStateLandBegin_Steer(BotStateLandBegin* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x9B1420, "auto_ai", "BotStateLandBegin_Steer", GAME_MEMBER(BotStateLandBegin_Steer)},
+    {EXE_ROW(fn::other::BSP_BotStateLandBegin_Steer), "auto_ai", "BotStateLandBegin_Steer", GAME_MEMBER(BotStateLandBegin_Steer)},
 };
 const bool installed = install(rows);
 }  // namespace

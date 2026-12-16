@@ -6,6 +6,6 @@
 namespace game::xscenece0ed0_lc3 {
 
 namespace exe {
-inline s32 NativeMaterialParameterPool_Destroy(Word self) { return call<s32>(0xB18470, self); }
+inline s32 NativeMaterialParameterPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_NativeMaterialParameterPool_Destroy, self); }
 }
 }

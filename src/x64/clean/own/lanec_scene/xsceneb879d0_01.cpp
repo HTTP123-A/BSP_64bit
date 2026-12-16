@@ -107,18 +107,18 @@ Object_14* AnimationTrack_GetKeyBlock(Group* self, Object_14* object) {
 }
 
 x32::Rep rows[] = {
-    {0xB879D0, "lanec_scene", "STL_PairRange_UninitializedFillN", GAME_REGISTERS(STL_PairRange_UninitializedFillN)},
-    {0xB87C40, "lanec_scene", "STL_PairRange_CopyBackward", GAME_CDECL(STL_PairRange_CopyBackward)},
-    {0xB8A060, "lanec_scene", "AnimationChannelsItem_CurrentTypeToken", GAME_STDCALL(AnimationChannelsItem_CurrentTypeToken)},
-    {0xB8A080, "lanec_scene", "AnimationChannelsItem_AttachToInstance", GAME_MEMBER(AnimationChannelsItem_AttachToInstance)},
-    {0xB8A140, "lanec_scene", "BoneItem_CurrentTypeToken", GAME_STDCALL(BoneItem_CurrentTypeToken)},
-    {0xB8A160, "lanec_scene", "BoneItem_AttachToInstance", GAME_MEMBER(BoneItem_AttachToInstance)},
-    {0xB8A1E0, "lanec_scene", "function_B8A1E0", GAME_STDCALL(function_B8A1E0)},
-    {0xB8A2F0, "lanec_scene", "function_B8A2F0", GAME_MEMBER(function_B8A2F0)},
-    {0xB8D850, "lanec_scene", "PointerVector_Assign", GAME_MEMBER(PointerVector_Assign)},
-    {0xB8E620, "lanec_scene", "Group_GetTypeId", GAME_STDCALL(Group_GetTypeId)},
-    {0xB8E730, "lanec_scene", "AnimationTrack_GetRange", GAME_MEMBER(AnimationTrack_GetRange)},
-    {0xB8E750, "lanec_scene", "AnimationTrack_GetKeyBlock", GAME_MEMBER(AnimationTrack_GetKeyBlock)},
+    {EXE_ROW(fn::scene::STL_PairRange_UninitializedFillN), "lanec_scene", "STL_PairRange_UninitializedFillN", GAME_REGISTERS(STL_PairRange_UninitializedFillN)},
+    {EXE_ROW(fn::scene::STL_PairRange_CopyBackward), "lanec_scene", "STL_PairRange_CopyBackward", GAME_CDECL(STL_PairRange_CopyBackward)},
+    {EXE_ROW(fn::scene::AnimationChannelsItem_CurrentTypeToken), "lanec_scene", "AnimationChannelsItem_CurrentTypeToken", GAME_STDCALL(AnimationChannelsItem_CurrentTypeToken)},
+    {EXE_ROW(fn::scene::AnimationChannelsItem_AttachToInstance), "lanec_scene", "AnimationChannelsItem_AttachToInstance", GAME_MEMBER(AnimationChannelsItem_AttachToInstance)},
+    {EXE_ROW(fn::scene::BoneItem_CurrentTypeToken), "lanec_scene", "BoneItem_CurrentTypeToken", GAME_STDCALL(BoneItem_CurrentTypeToken)},
+    {EXE_ROW(fn::scene::BoneItem_AttachToInstance), "lanec_scene", "BoneItem_AttachToInstance", GAME_MEMBER(BoneItem_AttachToInstance)},
+    {EXE_ROW(fn::scene::function_B8A1E0), "lanec_scene", "function_B8A1E0", GAME_STDCALL(function_B8A1E0)},
+    {EXE_ROW(fn::scene::function_B8A2F0), "lanec_scene", "function_B8A2F0", GAME_MEMBER(function_B8A2F0)},
+    {EXE_ROW(fn::scene::PointerVector_Assign), "lanec_scene", "PointerVector_Assign", GAME_MEMBER(PointerVector_Assign)},
+    {EXE_ROW(fn::scene::Group_GetTypeId), "lanec_scene", "Group_GetTypeId", GAME_STDCALL(Group_GetTypeId)},
+    {EXE_ROW(fn::scene::AnimationTrack_GetRange), "lanec_scene", "AnimationTrack_GetRange", GAME_MEMBER(AnimationTrack_GetRange)},
+    {EXE_ROW(fn::scene::AnimationTrack_GetKeyBlock), "lanec_scene", "AnimationTrack_GetKeyBlock", GAME_MEMBER(AnimationTrack_GetKeyBlock)},
 };
 const bool installed = install(rows);
 }  // namespace

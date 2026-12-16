@@ -4,28 +4,28 @@
 #include "xshared8e253f_lc3_types.h"
 
 namespace game::xshared8e253f_lc3 {
-constexpr u32 kText_Snl = 0xD5717C;   // "Snl"
-constexpr u32 kText_d = 0xD57174;   // "%d:"
-constexpr u32 kText_in_function_s = 0xD57160;   // " in function '%s'"
-constexpr u32 kText_in_function_s_d = 0xD57138;   // " in function <%s:%d>"
-constexpr u32 kText_in_main_chunk = 0xD57150;   // " in main chunk"
-constexpr u32 kText_s = 0xD57178;   // "%s:"
-constexpr u32 kText_stack_traceback = 0xD5718C;   // "stack traceback:"
-constexpr u32 kText_x = 0xD57184;   // "\n	..."
-constexpr u32 kText_x_ = 0xD57180;   // "\n	"
-constexpr u32 kText_x__ = 0xD57134;   // " ?"
+constexpr u32 kText_Snl = game::exe::var::text::Snl;   // "Snl"
+constexpr u32 kText_d = game::exe::var::rdata::rdata_D57174;   // "%d:"
+constexpr u32 kText_in_function_s = game::exe::var::text::in_function_s;   // " in function '%s'"
+constexpr u32 kText_in_function_s_d = game::exe::var::text::in_function_s_d;   // " in function <%s:%d>"
+constexpr u32 kText_in_main_chunk = game::exe::var::text::in_main_chunk;   // " in main chunk"
+constexpr u32 kText_s = game::exe::var::rdata::rdata_D57178;   // "%s:"
+constexpr u32 kText_stack_traceback = game::exe::var::text::stack_traceback;   // "stack traceback:"
+constexpr u32 kText_x = game::exe::var::rdata::rdata_D57184;   // "\n	..."
+constexpr u32 kText_x_ = game::exe::var::rdata::rdata_D57180;   // "\n	"
+constexpr u32 kText_x__ = game::exe::var::rdata::rdata_D57134;   // " ?"
 namespace exe {
-inline s32 function_A673D0(Word self) { return call<s32>(0xA673D0, self); }
-inline s32 function_A673E0(Word self, Word edx_, Word eax_) { return callWith<s32>(0xA673E0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
-inline s32 function_A675A0(Word self, Word edx_) { return callRegisters<s32>(0xA675A0, self, edx_); }
-inline s32 function_A67600(Word self, Word edx_) { return callRegisters<s32>(0xA67600, self, edx_); }
-inline s32 function_A67630(Word self, Word edx_) { return callRegisters<s32>(0xA67630, self, edx_); }
-inline s32 function_A677A0(Word self, Word edx_) { return callRegisters<s32>(0xA677A0, self, edx_); }
-inline s32 function_A67930(Word self, Word edx_) { return callRegisters<s32>(0xA67930, self, edx_); }
-inline s32 function_A67A10(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67A10, self, edx_, {a1}); }
-inline s32 function_A67AF0(Word a1, Word a2) { return call<s32>(0xA67AF0, 0, {a1, a2}); }
-inline s32 function_A683D0(Word self, Word edx_) { return callRegisters<s32>(0xA683D0, self, edx_); }
-inline s32 function_A6AB10(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA6AB10, self, edx_, {a1}); }
-inline s32 function_A6B840(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA6B840, self, edx_, {a1}); }
+inline s32 function_A673D0(Word self) { return call<s32>(game::exe::fn::other::fn_A673D0, self); }
+inline s32 function_A673E0(Word self, Word edx_, Word eax_) { return callWith<s32>(game::exe::fn::other::fn_A673E0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
+inline s32 function_A675A0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A675A0, self, edx_); }
+inline s32 function_A67600(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67600, self, edx_); }
+inline s32 function_A67630(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67630, self, edx_); }
+inline s32 function_A677A0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A677A0, self, edx_); }
+inline s32 function_A67930(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67930, self, edx_); }
+inline s32 function_A67A10(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67A10, self, edx_, {a1}); }
+inline s32 function_A67AF0(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_A67AF0, 0, {a1, a2}); }
+inline s32 function_A683D0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A683D0, self, edx_); }
+inline s32 function_A6AB10(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A6AB10, self, edx_, {a1}); }
+inline s32 function_A6B840(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A6B840, self, edx_, {a1}); }
 }
 }

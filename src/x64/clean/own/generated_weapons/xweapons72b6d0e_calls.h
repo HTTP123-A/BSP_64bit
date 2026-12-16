@@ -5,8 +5,8 @@
 #include "xweapons72b6d0e_types.h"
 
 namespace game::xweapons72b6d0e {
-constexpr u32 kTable_GunBarrelTable = 0xCFDC0C;   // table of functions
+constexpr u32 kTable_GunBarrelTable = game::exe::var::rdata::rdata_CFDC0C;   // table of functions
 namespace exe {
-inline s32 NativeVector14_Reserve(Word self, Word a1) { return callVia<s32>(k3_0072A3B0, 0x72A3B0, self, {a1}); }
+inline s32 NativeVector14_Reserve(Word self, Word a1) { return callVia<s32>(k3_0072A3B0, game::exe::fn::other::BSP_NativeVector14_Reserve_0072a3b0, self, {a1}); }
 }
 }

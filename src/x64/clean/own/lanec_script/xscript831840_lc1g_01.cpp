@@ -553,16 +553,16 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                         std::memcpy(pointer<void>(characters), pointer<void>(string2), u32(local.field_4.length + 1));
                         characters = local.field_4.characters.address;
                     }
-                    if (characters == 0) characters = 0xf87538;
+                    if (characters == 0) characters = game::exe::var::data::data_F87538;
                     contains = exe::EnumSymbol_Contains(exe::EnumTable_ReadWord(g_E1867C, 0, kText_LandVehicleclasses), 0, characters);
                     characters2 = local.field_4.characters.address;
                     if (!contains) {
-                        if (characters2 == 0) characters2 = 0xf87538;
+                        if (characters2 == 0) characters2 = game::exe::var::data::data_F87538;
                         local.field_A8.address = addressOf(exe::EnumSymbol_ReadWord(exe::EnumTable_ReadWord(g_E1867C, 0, kText_SoldierTypes), 0, characters2));
                         exe::SoldierClass_GetOrLoad(&local.field_4);
                     }
                     else {
-                        if (characters2 == 0) characters2 = 0xf87538;
+                        if (characters2 == 0) characters2 = game::exe::var::data::data_F87538;
                         word2 = exe::EnumSymbol_ReadWord(exe::EnumTable_ReadWord(g_E1867C, 0, kText_LandVehicleclasses), 0, characters2);
                         local.field_A8.address = addressOf(word2);
                         exe::VehicleClass_GetOrCreate(word2, 1, 0);
@@ -926,7 +926,7 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x831840, "lanec_script", "ShipClass_ReadLuaFields", GAME_MEMBER(ShipClass_ReadLuaFields)},
+    {EXE_ROW(fn::ships::BSP_ShipClass_ReadLuaFields), "lanec_script", "ShipClass_ReadLuaFields", GAME_MEMBER(ShipClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

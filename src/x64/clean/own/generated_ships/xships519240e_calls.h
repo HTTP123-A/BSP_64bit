@@ -5,14 +5,14 @@
 #include "xships519240e_types.h"
 
 namespace game::xships519240e {
-constexpr u32 kTable_FrontEndManager = 0xCE3CF0;   // table of functions
-constexpr u32 kTable_ShipCamera = 0xCEC440;   // table of functions
-constexpr u32 kTable_ShipCamera_ = 0xCEC424;   // table of functions
-constexpr u32 kTable_ShipCamera__ = 0xCEC41C;   // table of functions
-constexpr u32 kTable_ShipCamera___ = 0xCEC404;   // table of functions
+constexpr u32 kTable_FrontEndManager = game::exe::vtable::EntityWatcherC;   // table of functions
+constexpr u32 kTable_ShipCamera = game::exe::var::rdata::rdata_CEC440;   // table of functions
+constexpr u32 kTable_ShipCamera_ = game::exe::var::rdata::rdata_CEC424;   // table of functions
+constexpr u32 kTable_ShipCamera__ = game::exe::var::rdata::rdata_CEC41C;   // table of functions
+constexpr u32 kTable_ShipCamera___ = game::exe::var::rdata::rdata_CEC404;   // table of functions
 namespace exe {
-inline s32 CameraMover_DestructBase(Word self, Word ebx_) { return callWith<s32>(0x42A830, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, 0x42BCA0, self); }
-inline s32 CameraMover_ConstructBase(Word self) { return call<s32>(0x432750, self); }
+inline s32 CameraMover_DestructBase(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::camera::BSP_CameraMover_DestructBase, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, game::exe::fn::ai::BSP_TargetObserver_Destruct, self); }
+inline s32 CameraMover_ConstructBase(Word self) { return call<s32>(game::exe::fn::camera::BSP_CameraMover_ConstructBase, self); }
 }
 }

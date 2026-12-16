@@ -47,7 +47,7 @@ void enter_92F2E0(Cpu& c) {
     fpu.push(memory<float>(eax + 0x1C));
     memory<float>(ecx + 0x5C) = float(fpu.pop());
     memory<u8>(ecx + 0x60) = u8(1);
-    { leaveTo(c, entry, 0x92E5B0u); return; }  // UnitController_ApplyNetworkCorrection
+    { leaveTo(c, entry, game::exe::fn::network::BSP_UnitController_ApplyNetworkCorrection); return; }  // UnitController_ApplyNetworkCorrection
 }
 
 // 92FF80
@@ -58,9 +58,9 @@ void function_92FF80(Object_3* self) {
 }
 
 x32::Rep rows[] = {
-    {0x92F180, "auto_ships", "function_92F180", GAME_REGISTERS(function_92F180)},
-    {0x92F2E0, "auto_ships", "UnitController_ApplyNetworkState", enter_92F2E0},
-    {0x92FF80, "auto_ships", "function_92FF80", GAME_MEMBER(function_92FF80)},
+    {EXE_ROW(fn::ships::fn_92F180), "auto_ships", "function_92F180", GAME_REGISTERS(function_92F180)},
+    {s32(game::exe::fn::network::BSP_UnitController_ApplyNetworkState), "auto_ships", "UnitController_ApplyNetworkState", enter_92F2E0},
+    {EXE_ROW(fn::ships::fn_92FF80), "auto_ships", "function_92FF80", GAME_MEMBER(function_92FF80)},
 };
 extern "C" const x32::Fn k3a_0092FF80 = GAME_MEMBER(function_92FF80); extern "C" void k3_0092FF80(x32::Cpu& c) { k3a_0092FF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0092F180 = GAME_REGISTERS(function_92F180); extern "C" void k3_0092F180(x32::Cpu& c) { k3a_0092F180(c); }   // K3 direct target

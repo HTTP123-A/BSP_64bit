@@ -317,7 +317,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x864FE0, "auto_ai", "UnitGunneryAi_Tick", GAME_MEMBER(UnitGunneryAi_Tick)},
+    {EXE_ROW(fn::ai::UnitGunneryAi_Tick), "auto_ai", "UnitGunneryAi_Tick", GAME_MEMBER(UnitGunneryAi_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

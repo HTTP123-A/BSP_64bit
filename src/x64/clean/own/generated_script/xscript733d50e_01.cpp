@@ -63,8 +63,8 @@ void ShaderCache_PreloadFromScript(ShaderCache* self) {
 }
 
 x32::Rep rows[] = {
-    {0x733D50, "auto_script", "LuaArgsHolder_Destroy", GAME_MEMBER(LuaArgsHolder_Destroy)},
-    {0x73BF80, "auto_script", "ShaderCache_PreloadFromScript", GAME_MEMBER(ShaderCache_PreloadFromScript)},
+    {EXE_ROW(fn::menu::endArguments), "auto_script", "LuaArgsHolder_Destroy", GAME_MEMBER(LuaArgsHolder_Destroy)},
+    {EXE_ROW(fn::render::BSP_ShaderCache_PreloadFromScript), "auto_script", "ShaderCache_PreloadFromScript", GAME_MEMBER(ShaderCache_PreloadFromScript)},
 };
 extern "C" const x32::Fn k3a_00733D50 = GAME_MEMBER(LuaArgsHolder_Destroy); extern "C" void k3_00733D50(x32::Cpu& c) { k3a_00733D50(c); }   // K3 direct target
 const bool installed = install(rows);

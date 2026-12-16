@@ -181,17 +181,17 @@ void SessionScalar98_Write(MotherShip* self, BitCursor* bitCursor) {
 // ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
-    {0x6CD6C0, "auto_network", "AirOps_HandleSessionMessage", GAME_MEMBER(AirOps_HandleSessionMessage)},
-    {0x6D1550, "auto_network", "SessionScalar98_Read", GAME_MEMBER(SessionScalar98_Read)},
-    {0x6D16A0, "auto_network", "SessionMessage_AIRBASE_SET_RUNWAYFAILURE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_SET_RUNWAYFAILURE_ConstructForRead)},
-    {0x6D16F0, "auto_network", "SessionMessage_AIRBASE_SET_RUNWAYFAILURE_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SET_RUNWAYFAILURE_IsType)},
-    {0x6D1720, "auto_network", "SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_ConstructForRead)},
-    {0x6D1770, "auto_network", "SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_IsType", GAME_STDCALL(SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_IsType)},
-    {0x6D17A0, "auto_network", "SessionMessage_AIRBASE_SET_HANGARFAILURE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_SET_HANGARFAILURE_ConstructForRead)},
-    {0x6D17F0, "auto_network", "SessionMessage_AIRBASE_SET_HANGARFAILURE_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SET_HANGARFAILURE_IsType)},
-    {0x6D1820, "auto_network", "SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_ConstructForRead)},
-    {0x6D1870, "auto_network", "SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_IsType", GAME_STDCALL(SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_IsType)},
-    {0x6D2F20, "auto_network", "SessionScalar98_Write", GAME_MEMBER(SessionScalar98_Write)},
+    {EXE_ROW(fn::airBase::handleMessage), "auto_network", "AirOps_HandleSessionMessage", GAME_MEMBER(AirOps_HandleSessionMessage)},
+    {EXE_ROW(fn::network::BSP_SessionScalar98_Read), "auto_network", "SessionScalar98_Read", GAME_MEMBER(SessionScalar98_Read)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SET_RUNWAYFAILURE_Constru), "auto_network", "SessionMessage_AIRBASE_SET_RUNWAYFAILURE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_SET_RUNWAYFAILURE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SET_RUNWAYFAILURE_IsType), "auto_network", "SessionMessage_AIRBASE_SET_RUNWAYFAILURE_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SET_RUNWAYFAILURE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_Const), "auto_network", "SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_IsTyp), "auto_network", "SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_IsType", GAME_STDCALL(SessionMessage_AIRBASE_CLEAR_RUNWAYFAILURE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SET_HANGARFAILURE_Constru), "auto_network", "SessionMessage_AIRBASE_SET_HANGARFAILURE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_SET_HANGARFAILURE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SET_HANGARFAILURE_IsType), "auto_network", "SessionMessage_AIRBASE_SET_HANGARFAILURE_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SET_HANGARFAILURE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_Const), "auto_network", "SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_IsTyp), "auto_network", "SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_IsType", GAME_STDCALL(SessionMessage_AIRBASE_CLEAR_HANGARFAILURE_IsType)},
+    {EXE_ROW(fn::network::BSP_SessionScalar98_Write), "auto_network", "SessionScalar98_Write", GAME_MEMBER(SessionScalar98_Write)},
 };
 extern "C" const x32::Fn k3a_006D1550 = GAME_MEMBER(SessionScalar98_Read); extern "C" void k3_006D1550(x32::Cpu& c) { k3a_006D1550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006D2F20 = GAME_MEMBER(SessionScalar98_Write); extern "C" void k3_006D2F20(x32::Cpu& c) { k3a_006D2F20(c); }   // K3 direct target

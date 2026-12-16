@@ -20,8 +20,8 @@ bool LuaObject_IsBound(LuaObject* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB65F50, "auto_script", "LuaObject_Construct", GAME_MEMBER(LuaObject_Construct)},
-    {0xB65F70, "auto_script", "LuaObject_IsBound", GAME_MEMBER(LuaObject_IsBound)},
+    {EXE_ROW(fn::luaObject::construct), "auto_script", "LuaObject_Construct", GAME_MEMBER(LuaObject_Construct)},
+    {EXE_ROW(fn::script::LuaObject_IsBound), "auto_script", "LuaObject_IsBound", GAME_MEMBER(LuaObject_IsBound)},
 };
 extern "C" const x32::Fn k3a_00B65F50 = GAME_MEMBER(LuaObject_Construct); extern "C" void k3_00B65F50(x32::Cpu& c) { k3a_00B65F50(c); }   // K3 direct target
 const bool installed = install(rows);

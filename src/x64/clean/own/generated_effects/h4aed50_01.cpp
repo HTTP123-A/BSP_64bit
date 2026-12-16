@@ -93,7 +93,7 @@ ShipPartsTable* ShipExplosion_ReadPartsTable(s32 explosion, u8 isNeeded) {
 }
 
 x32::Rep rows[] = {
-    {0x4AED50, "auto_effects", "ShipExplosion_ReadPartsTable", GAME_REGISTERS(ShipExplosion_ReadPartsTable)},
+    {EXE_ROW(fn::ships::BSP_ShipExplosion_ReadPartsTable), "auto_effects", "ShipExplosion_ReadPartsTable", GAME_REGISTERS(ShipExplosion_ReadPartsTable)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -231,18 +231,18 @@ void ScenePathEntity_LoadHolderProperties(ScenePathEntity* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7B23C0, "auto_scene", "function_7B23C0", GAME_MEMBER(function_7B23C0)},
-    {0x7B2850, "auto_scene", "Point3PtrArray_InsertAt", GAME_MEMBER(Point3PtrArray_InsertAt)},
-    {0x7B28C0, "auto_scene", "PathComponent_Construct", GAME_MEMBER(PathComponent_Construct)},
-    {0x7B2B10, "auto_scene", "function_7B2B10", GAME_MEMBER(function_7B2B10)},
-    {0x7B2B20, "auto_scene", "function_7B2B20", GAME_MEMBER(function_7B2B20)},
-    {0x7B2B90, "auto_scene", "Point3Vector_LastPoint", GAME_MEMBER(Point3Vector_LastPoint)},
-    {0x7B2C00, "auto_scene", "OwnedPointsPathSource_Save", GAME_MEMBER(OwnedPointsPathSource_Save)},
-    {0x7B2D30, "auto_scene", "function_7B2D30", GAME_MEMBER(function_7B2D30)},
-    {0x7B2D80, "auto_scene", "OwnedPointsPathSource_ConstructEmpty", GAME_MEMBER(OwnedPointsPathSource_ConstructEmpty)},
-    {0x7B2DD0, "auto_scene", "OwnedPointsPathSource_Load", GAME_MEMBER(OwnedPointsPathSource_Load)},
-    {0x7B34F0, "auto_scene", "ScenePath_LoadSourceHolder", GAME_MEMBER(ScenePath_LoadSourceHolder)},
-    {0x7B38D0, "auto_scene", "ScenePathEntity_LoadHolderProperties", GAME_MEMBER(ScenePathEntity_LoadHolderProperties)},
+    {EXE_ROW(fn::scene::fn_7B23C0), "auto_scene", "function_7B23C0", GAME_MEMBER(function_7B23C0)},
+    {EXE_ROW(fn::other::BSP_Point3PtrArray_InsertAt), "auto_scene", "Point3PtrArray_InsertAt", GAME_MEMBER(Point3PtrArray_InsertAt)},
+    {EXE_ROW(fn::other::BSP_PathComponent_Construct), "auto_scene", "PathComponent_Construct", GAME_MEMBER(PathComponent_Construct)},
+    {EXE_ROW(fn::scene::function_7B2B10), "auto_scene", "function_7B2B10", GAME_MEMBER(function_7B2B10)},
+    {EXE_ROW(fn::scene::function_7B2B20), "auto_scene", "function_7B2B20", GAME_MEMBER(function_7B2B20)},
+    {EXE_ROW(fn::scene::Point3Vector_LastPoint), "auto_scene", "Point3Vector_LastPoint", GAME_MEMBER(Point3Vector_LastPoint)},
+    {EXE_ROW(fn::scene::OwnedPointsPathSource_Save), "auto_scene", "OwnedPointsPathSource_Save", GAME_MEMBER(OwnedPointsPathSource_Save)},
+    {EXE_ROW(fn::scene::function_7B2D30), "auto_scene", "function_7B2D30", GAME_MEMBER(function_7B2D30)},
+    {EXE_ROW(fn::other::BSP_OwnedPointsPathSource_ConstructEmpty), "auto_scene", "OwnedPointsPathSource_ConstructEmpty", GAME_MEMBER(OwnedPointsPathSource_ConstructEmpty)},
+    {EXE_ROW(fn::scene::OwnedPointsPathSource_Load), "auto_scene", "OwnedPointsPathSource_Load", GAME_MEMBER(OwnedPointsPathSource_Load)},
+    {EXE_ROW(fn::other::BSP_ScenePath_LoadSourceHolder), "auto_scene", "ScenePath_LoadSourceHolder", GAME_MEMBER(ScenePath_LoadSourceHolder)},
+    {EXE_ROW(fn::scene::ScenePathEntity_LoadHolderProperties), "auto_scene", "ScenePathEntity_LoadHolderProperties", GAME_MEMBER(ScenePathEntity_LoadHolderProperties)},
 };
 extern "C" const x32::Fn k3a_007B23C0 = GAME_MEMBER(function_7B23C0); extern "C" void k3_007B23C0(x32::Cpu& c) { k3a_007B23C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B2850 = GAME_MEMBER(Point3PtrArray_InsertAt); extern "C" void k3_007B2850(x32::Cpu& c) { k3a_007B2850(c); }   // K3 direct target

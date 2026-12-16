@@ -48,7 +48,7 @@ float leastTorpedoValue(const Plane* plane) {                             // ? f
 float dropBeforeIgnition(const ShotClass* rocket) { return rocket->valueE0 * rocket->valueE0 * kGravity; }
 float rocketDropOf(const Plane* plane) {
     for (s32 i = 0; i < plane->rackCount; ++i)
-        if (const ShotClass* cls = classOf(plane->racks[i].get()); cls->kind == kRocketShot) return dropBeforeIgnition(cls);
+        if (const ShotClass* cls = classOf(plane->racks[i].get()); cls->kind == kRocketShot) return dropBeforeIgnition(cls);   // as the exe 7BD120: only rocket racks, not Missile ones
     return 0.0f;
 }
 s32 rocketsLeft(const Plane* plane) {
@@ -142,7 +142,9 @@ Array<Ref<Plane>>& firingPlanes() { return global<Array<Ref<Plane>>>(exe::var::f
 void startFiring(Plane* plane) {
     const game::Guard guard(lockOfList());
     plane->isListedAsFiring = 1;
-    firingPlanes().append({addressOf(plane)});
+    Array<Ref<Plane>>& planes = firingPlanes();
+    if (planes.count == planes.capacity) planes.reserve(planes.capacity * 2 + 2);   // as 7C74A0: this list grows to 2n + 2, not 2n
+    planes.append({addressOf(plane)});
 }
 void endFiring(Plane* plane) {
     const game::Guard guard(lockOfList());
@@ -156,7 +158,7 @@ void shakeCockpit(const Plane* plane, u8* camera) {
     *reinterpret_cast<float*>(camera + 0x3AC) = -(plane->shake * strength);
     auto* wander = reinterpret_cast<Wander*>(camera + 0x428);
     const float direction = plane->isFiring && plane->isCommitted ? 1.0f : -1.0f;
-    if (direction > 0.0f && wander->direction <= 0.0f) call(exe::fn::camera::retarget, wander);
+    if (direction > 0.0f && wander->direction <= 0.0f) call(exe::fn::randomWander::retarget, wander);
     wander->direction = direction;
 }
 

@@ -27,12 +27,11 @@ void OrderCheck::afterSort(const Batch& batch, s32 kind) {
     countEqualPairs(kind);
 }
 void OrderCheck::compareWithGame(s32 kind) {                              // needs render_sort=0, or it compares our sort with ours
-    constexpr u32 kSort = 0xB1DCE0;
     const u32 count = static_cast<u32>(unsorted_.size());
     if (count < 2 || count != sorted_[kind].size()) return;
     auto* list = static_cast<Ref<Entry>*>(allocate(4 * count));
     std::copy(unsorted_.begin(), unsorted_.end(), list);
-    callRegisters(kSort, list, list + count, {count, kind == kSolid ? kByOrder : kByDistance});
+    callRegisters(::game::exe::fn::render::sort, list, list + count, {count, kind == kSolid ? ::game::exe::fn::render::byOrder : ::game::exe::fn::render::byDistance});
     for (u32 i = 0; i < count; ++i) {
         const Seen& ours = sorted_[kind][i];
         if (ours.entry.address == list[i].address) continue;

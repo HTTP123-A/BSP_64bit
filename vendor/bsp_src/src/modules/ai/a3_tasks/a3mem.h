@@ -62,7 +62,7 @@ inline uint64_t mix64(uint64_t z) {
     return z ^ (z >> 31);
 }
 inline uint32_t gen_dword(uint64_t seed, uint32_t addr) {
-    static const uint32_t SP[8] = {0x00000000u, 0x80000000u, 0x3F800000u, 0xBF800000u,
+    static constexpr uint32_t SP[8] = {0x00000000u, 0x80000000u, 0x3F800000u, ::game::exe::floatBits(-1.0f),
                                    0x7FC00000u, 0x7F800000u, 0xFF800000u, 0x00000001u};
     uint64_t h = mix64(seed + (uint64_t)addr * 0x9E3779B97F4A7C15ull);
     unsigned k = (unsigned)(h & 15);
@@ -132,7 +132,7 @@ uint32_t crc32_update(uint32_t crc, const uint8_t* p, size_t n);
 struct Runaway {};   // the port loops on after it left the exe's path (a mutated exe): a3_cli counts a failure
 
 struct ReplayMem {
-    static const uint32_t STACKMARK = 0xFFFF5000u;
+    static const uint32_t STACKMARK = uint32_t(-45056);
     static const uint32_t SCRATCH = 0x7FFF0000u;
     const Image* im = nullptr;
     uint64_t seed = 0;

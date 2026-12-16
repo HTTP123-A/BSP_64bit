@@ -72,7 +72,7 @@ GunneryTargetRecord* GunneryTargetRecord_Construct(GunneryTargetRecord* self, En
 }
 
 x32::Rep rows[] = {
-    {0x864880, "auto_weapons", "GunneryTargetRecord_Construct", GAME_MEMBER(GunneryTargetRecord_Construct)},
+    {EXE_ROW(fn::weapons::BSP_GunneryTargetRecord_Construct), "auto_weapons", "GunneryTargetRecord_Construct", GAME_MEMBER(GunneryTargetRecord_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

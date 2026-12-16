@@ -46,7 +46,7 @@ void enter_7C2610(Cpu& c) {
     bool carry = false, zero = false;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     wordC = esi;
     esi = memory<u32>(ecx + 0x48);
     { const u32 result = u32(esi); zero = result == 0; }
@@ -57,7 +57,7 @@ at7C2629:
     edx = memory<u32>(eax + 0x5C);
     word10 = 0x21u;
     ecx = esi;
-    enter(c, entry - 0x10, edx, 0x7C2634u);
+    enter(c, entry - 0x10, edx, game::exe::fn::other::BSP_Unit_MinKind21ComponentSpeed + 0x24);
     if (u8(eax) == 0) goto at7C2665;
     eax = memory<u32>(esi + 0x3F8);
     eax = memory<u32>(eax + 0x34);
@@ -146,17 +146,17 @@ s32 Ship_EnsureAiOwners(SubmarineUnit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7B80A0, "auto_ai", "Target_FlagE4SetOrGlobalF874FD", GAME_MEMBER(Target_FlagE4SetOrGlobalF874FD)},
-    {0x7B8EE0, "auto_ai", "function_7B8EE0", GAME_MEMBER(function_7B8EE0)},
-    {0x7B9000, "auto_ai", "function_7B9000", GAME_MEMBER(function_7B9000)},
-    {0x7B96D0, "auto_ai", "Unit_FriendlyInLineOfFire", GAME_MEMBER(Unit_FriendlyInLineOfFire)},
-    {0x7BCC20, "auto_ai", "Plane_FormationWaitValue", GAME_MEMBER(Plane_FormationWaitValue)},
-    {0x7C2610, "auto_ai", "Unit_MinKind21ComponentSpeed", enter_7C2610},
-    {0x7ECFD0, "auto_ai", "PlaneSquadron_GetAiCommandBlock", GAME_MEMBER(PlaneSquadron_GetAiCommandBlock)},
-    {0x7F1D90, "auto_ai", "PlaneSquadron_SelectAvoidZoneLayers", GAME_MEMBER(PlaneSquadron_SelectAvoidZoneLayers)},
-    {0x7F2BD0, "auto_ai", "PilotBotSettings_Init", GAME_MEMBER(PilotBotSettings_Init)},
-    {0x80E190, "auto_ai", "UnitOrderRing_SetWriteSlotParamB", GAME_MEMBER(UnitOrderRing_SetWriteSlotParamB)},
-    {0x810DD0, "auto_ai", "Ship_EnsureAiOwners", GAME_MEMBER(Ship_EnsureAiOwners)},
+    {EXE_ROW(fn::ai::BSP_Target_FlagE4SetOrGlobalF874FD), "auto_ai", "Target_FlagE4SetOrGlobalF874FD", GAME_MEMBER(Target_FlagE4SetOrGlobalF874FD)},
+    {EXE_ROW(fn::ai::function_7B8EE0), "auto_ai", "function_7B8EE0", GAME_MEMBER(function_7B8EE0)},
+    {EXE_ROW(fn::AI::fn_7B9000), "auto_ai", "function_7B9000", GAME_MEMBER(function_7B9000)},
+    {EXE_ROW(fn::other::BSP_Unit_FriendlyInLineOfFire), "auto_ai", "Unit_FriendlyInLineOfFire", GAME_MEMBER(Unit_FriendlyInLineOfFire)},
+    {EXE_ROW(fn::planes::waitOfWingman), "auto_ai", "Plane_FormationWaitValue", GAME_MEMBER(Plane_FormationWaitValue)},
+    {s32(game::exe::fn::other::BSP_Unit_MinKind21ComponentSpeed), "auto_ai", "Unit_MinKind21ComponentSpeed", enter_7C2610},
+    {EXE_ROW(fn::ai::PlaneSquadron_GetAiCommandBlock), "auto_ai", "PlaneSquadron_GetAiCommandBlock", GAME_MEMBER(PlaneSquadron_GetAiCommandBlock)},
+    {EXE_ROW(fn::planes::BSP_PlaneSquadron_SelectAvoidZoneLayers), "auto_ai", "PlaneSquadron_SelectAvoidZoneLayers", GAME_MEMBER(PlaneSquadron_SelectAvoidZoneLayers)},
+    {EXE_ROW(fn::planes::BSP_PilotBotSettings_Init), "auto_ai", "PilotBotSettings_Init", GAME_MEMBER(PilotBotSettings_Init)},
+    {EXE_ROW(fn::other::BSP_UnitOrderRing_SetWriteSlotParamB), "auto_ai", "UnitOrderRing_SetWriteSlotParamB", GAME_MEMBER(UnitOrderRing_SetWriteSlotParamB)},
+    {EXE_ROW(fn::ai::Ship_EnsureAiOwners), "auto_ai", "Ship_EnsureAiOwners", GAME_MEMBER(Ship_EnsureAiOwners)},
 };
 extern "C" const x32::Fn k3a_007B96D0 = GAME_MEMBER(Unit_FriendlyInLineOfFire); extern "C" void k3_007B96D0(x32::Cpu& c) { k3a_007B96D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007F1D90 = GAME_MEMBER(PlaneSquadron_SelectAvoidZoneLayers); extern "C" void k3_007F1D90(x32::Cpu& c) { k3a_007F1D90(c); }   // K3 direct target

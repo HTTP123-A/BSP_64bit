@@ -1,6 +1,7 @@
 // xoceanb96e90_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xoceanb96e90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xoceanb96e90 {
 namespace {
@@ -34,9 +35,10 @@ void Vector14_Reserve(Vector14* self, s32 n) {
 }
 
 x32::Rep rows[] = {
-    {0xB96E90, "lanec_ocean", "ocean_default_slot7", GAME_STDCALL(ocean_default_slot7)},
-    {0xB974B0, "lanec_ocean", "Vector14_Reserve", GAME_MEMBER(Vector14_Reserve)},
+    {EXE_ROW(fn::ocean::ocean_default_slot7), "lanec_ocean", "ocean_default_slot7", GAME_STDCALL(ocean_default_slot7)},
+    {EXE_ROW(fn::other::BSP_Vector14_Reserve), "lanec_ocean", "Vector14_Reserve", GAME_MEMBER(Vector14_Reserve)},
 };
+extern "C" const x32::Fn k3a_00B974B0 = GAME_MEMBER(Vector14_Reserve); extern "C" void k3_00B974B0(x32::Cpu& c) { k3a_00B974B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

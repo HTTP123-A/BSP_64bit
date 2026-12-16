@@ -126,18 +126,18 @@ void StructuredNode_SkipAndDetach(StructuredNode* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBE79C0, "auto_scene", "EraseNativeFileStorePendingName", GAME_MEMBER(EraseNativeFileStorePendingName)},
-    {0xBE7AB0, "auto_scene", "FileStore_CacheFromVFS", GAME_MEMBER(FileStore_CacheFromVFS)},
-    {0xBE7B20, "auto_scene", "FileStore_CompletePendingRequestAdapter", GAME_MEMBER(FileStore_CompletePendingRequestAdapter)},
-    {0xBE7BF0, "auto_scene", "FileStore_Destroy", GAME_MEMBER(FileStore_Destroy)},
-    {0xBE80B0, "auto_scene", "FileStoreFactory_GetOrCreate", GAME_MEMBER(FileStoreFactory_GetOrCreate)},
-    {0xBE8120, "auto_scene", "FileStoreFactory_Create", GAME_MEMBER(FileStoreFactory_Create)},
-    {0xBE99D0, "auto_scene", "StructuredNode_ReadFloat", GAME_MEMBER(StructuredNode_ReadFloat)},
-    {0xBE9A20, "auto_scene", "StructuredNode_ReadRawBytes", GAME_MEMBER(StructuredNode_ReadRawBytes)},
-    {0xBE9A40, "auto_scene", "StructuredNode_ReadControlWord", GAME_MEMBER(StructuredNode_ReadControlWord)},
-    {0xBE9A60, "auto_scene", "StructuredNodeHandle_ReadFloat", GAME_MEMBER(StructuredNodeHandle_ReadFloat)},
-    {0xBE9B20, "auto_scene", "StructuredNode_GetControlWord", GAME_MEMBER(StructuredNode_GetControlWord)},
-    {0xBE9C40, "auto_scene", "StructuredNode_SkipAndDetach", GAME_MEMBER(StructuredNode_SkipAndDetach)},
+    {EXE_ROW(fn::scene::EraseNativeFileStorePendingName), "auto_scene", "EraseNativeFileStorePendingName", GAME_MEMBER(EraseNativeFileStorePendingName)},
+    {EXE_ROW(fn::files::BSP_FileStore_CacheFromVFS), "auto_scene", "FileStore_CacheFromVFS", GAME_MEMBER(FileStore_CacheFromVFS)},
+    {EXE_ROW(fn::scene::FileStore_CompletePendingRequestAdapter), "auto_scene", "FileStore_CompletePendingRequestAdapter", GAME_MEMBER(FileStore_CompletePendingRequestAdapter)},
+    {EXE_ROW(fn::scene::FileStore_Destroy), "auto_scene", "FileStore_Destroy", GAME_MEMBER(FileStore_Destroy)},
+    {EXE_ROW(fn::menu::fileStore), "auto_scene", "FileStoreFactory_GetOrCreate", GAME_MEMBER(FileStoreFactory_GetOrCreate)},
+    {EXE_ROW(fn::scene::FileStoreFactory_Create), "auto_scene", "FileStoreFactory_Create", GAME_MEMBER(FileStoreFactory_Create)},
+    {EXE_ROW(fn::scene::fileReadFloat), "auto_scene", "StructuredNode_ReadFloat", GAME_MEMBER(StructuredNode_ReadFloat)},
+    {EXE_ROW(fn::scene::readBytes), "auto_scene", "StructuredNode_ReadRawBytes", GAME_MEMBER(StructuredNode_ReadRawBytes)},
+    {EXE_ROW(fn::other::BSP_StructuredNode_ReadControlWord), "auto_scene", "StructuredNode_ReadControlWord", GAME_MEMBER(StructuredNode_ReadControlWord)},
+    {EXE_ROW(fn::physics::readFloat), "auto_scene", "StructuredNodeHandle_ReadFloat", GAME_MEMBER(StructuredNodeHandle_ReadFloat)},
+    {EXE_ROW(fn::other::BSP_StructuredNode_GetControlWord), "auto_scene", "StructuredNode_GetControlWord", GAME_MEMBER(StructuredNode_GetControlWord)},
+    {EXE_ROW(fn::scene::fileSkip), "auto_scene", "StructuredNode_SkipAndDetach", GAME_MEMBER(StructuredNode_SkipAndDetach)},
 };
 extern "C" const x32::Fn k3a_00BE7AB0 = GAME_MEMBER(FileStore_CacheFromVFS); extern "C" void k3_00BE7AB0(x32::Cpu& c) { k3a_00BE7AB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE80B0 = GAME_MEMBER(FileStoreFactory_GetOrCreate); extern "C" void k3_00BE80B0(x32::Cpu& c) { k3a_00BE80B0(c); }   // K3 direct target

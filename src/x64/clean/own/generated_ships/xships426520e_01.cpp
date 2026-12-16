@@ -322,12 +322,12 @@ void DYN_ConvexHull_Replace(DYN* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x426520, "auto_ships", "NativeStringVector_Reserve", GAME_MEMBER(NativeStringVector_Reserve)},
-    {0x4C87D0, "auto_ships", "StreamedDialogRecord_Construct", GAME_MEMBER(StreamedDialogRecord_Construct)},
-    {0xC58920, "auto_ships", "DYN_ConvexHull_SelectSimplex", GAME_STDCALL(DYN_ConvexHull_SelectSimplex)},
-    {0xC5D900, "auto_ships", "DYN_ConvexHull_CollectTriangles", GAME_REGISTERS(DYN_ConvexHull_CollectTriangles)},
-    {0xC5DDD0, "auto_ships", "DYN_ConvexHull_BuildInternal", GAME_STDCALL(DYN_ConvexHull_BuildInternal)},
-    {0xC5DEB0, "auto_ships", "DYN_ConvexHull_Replace", GAME_MEMBER(DYN_ConvexHull_Replace)},
+    {EXE_ROW(fn::stringArray::reserve), "auto_ships", "NativeStringVector_Reserve", GAME_MEMBER(NativeStringVector_Reserve)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogRecord_Construct), "auto_ships", "StreamedDialogRecord_Construct", GAME_MEMBER(StreamedDialogRecord_Construct)},
+    {EXE_ROW(fn::ships::DYN_ConvexHull_SelectSimplex_00C58920), "auto_ships", "DYN_ConvexHull_SelectSimplex", GAME_STDCALL(DYN_ConvexHull_SelectSimplex)},
+    {EXE_ROW(fn::ships::DYN_ConvexHull_CollectTriangles_00C5D900), "auto_ships", "DYN_ConvexHull_CollectTriangles", GAME_REGISTERS(DYN_ConvexHull_CollectTriangles)},
+    {EXE_ROW(fn::ships::DYN_ConvexHull_BuildInternal_00C5DDD0), "auto_ships", "DYN_ConvexHull_BuildInternal", GAME_STDCALL(DYN_ConvexHull_BuildInternal)},
+    {EXE_ROW(fn::ships::DYN_ConvexHull_Replace_00C5DEB0), "auto_ships", "DYN_ConvexHull_Replace", GAME_MEMBER(DYN_ConvexHull_Replace)},
 };
 extern "C" const x32::Fn k3a_00426520 = GAME_MEMBER(NativeStringVector_Reserve); extern "C" void k3_00426520(x32::Cpu& c) { k3a_00426520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C5DEB0 = GAME_MEMBER(DYN_ConvexHull_Replace); extern "C" void k3_00C5DEB0(x32::Cpu& c) { k3a_00C5DEB0(c); }   // K3 direct target

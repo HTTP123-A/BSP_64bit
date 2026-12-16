@@ -153,17 +153,17 @@ s32 SmallReconPlaneClass_GetClassName() {
 }
 
 x32::Rep rows[] = {
-    {0x90F6C0, "auto_planes", "MissionScoring_PlaneAchievement", GAME_MEMBER(MissionScoring_PlaneAchievement)},
-    {0x927C90, "auto_planes", "UnitRoleWordIsPlayerOrOpen", GAME_MEMBER(UnitRoleWordIsPlayerOrOpen)},
-    {0x927E50, "auto_planes", "UnitReassignRoles", GAME_MEMBER(UnitReassignRoles)},
-    {0x951AA0, "auto_planes", "VehicleClass_ConstructReconPlane", GAME_MEMBER(VehicleClass_ConstructReconPlane)},
-    {0x951AE0, "auto_planes", "MReconPlane_GetTypeName", GAME_STDCALL(MReconPlane_GetTypeName)},
-    {0x951B30, "auto_planes", "MPlaneFighter_GetTypeName", GAME_STDCALL(MPlaneFighter_GetTypeName)},
-    {0x951F20, "auto_planes", "VehicleClass_DeriveConstantsDefault", GAME_STDCALL(VehicleClass_DeriveConstantsDefault)},
-    {0x951F40, "auto_planes", "Plane_SetElevatorAttachment", GAME_MEMBER(Plane_SetElevatorAttachment)},
-    {0x9536B0, "auto_planes", "ReconPlaneClass_IsKindOf", GAME_STDCALL(ReconPlaneClass_IsKindOf)},
-    {0x9536E0, "auto_planes", "VehicleClass_ConstructSmallReconPlane", GAME_MEMBER(VehicleClass_ConstructSmallReconPlane)},
-    {0x953720, "auto_planes", "SmallReconPlaneClass_GetClassName", GAME_STDCALL(SmallReconPlaneClass_GetClassName)},
+    {EXE_ROW(fn::planes::achievement), "auto_planes", "MissionScoring_PlaneAchievement", GAME_MEMBER(MissionScoring_PlaneAchievement)},
+    {EXE_ROW(fn::planes::hasPlayer), "auto_planes", "UnitRoleWordIsPlayerOrOpen", GAME_MEMBER(UnitRoleWordIsPlayerOrOpen)},
+    {EXE_ROW(fn::planes::shareRoles), "auto_planes", "UnitReassignRoles", GAME_MEMBER(UnitReassignRoles)},
+    {EXE_ROW(fn::planes::BSP_VehicleClass_ConstructReconPlane), "auto_planes", "VehicleClass_ConstructReconPlane", GAME_MEMBER(VehicleClass_ConstructReconPlane)},
+    {EXE_ROW(fn::planes::MReconPlane_GetTypeName), "auto_planes", "MReconPlane_GetTypeName", GAME_STDCALL(MReconPlane_GetTypeName)},
+    {EXE_ROW(fn::planes::MPlaneFighter_GetTypeName), "auto_planes", "MPlaneFighter_GetTypeName", GAME_STDCALL(MPlaneFighter_GetTypeName)},
+    {EXE_ROW(fn::planes::deriveOfVehicle), "auto_planes", "VehicleClass_DeriveConstantsDefault", GAME_STDCALL(VehicleClass_DeriveConstantsDefault)},
+    {EXE_ROW(fn::plane::setElevatorAttachment), "auto_planes", "Plane_SetElevatorAttachment", GAME_MEMBER(Plane_SetElevatorAttachment)},
+    {EXE_ROW(fn::planes::ReconPlaneClass_IsKindOf), "auto_planes", "ReconPlaneClass_IsKindOf", GAME_STDCALL(ReconPlaneClass_IsKindOf)},
+    {EXE_ROW(fn::planes::VehicleClass_ConstructSmallReconPlane), "auto_planes", "VehicleClass_ConstructSmallReconPlane", GAME_MEMBER(VehicleClass_ConstructSmallReconPlane)},
+    {EXE_ROW(fn::planes::SmallReconPlaneClass_GetClassName), "auto_planes", "SmallReconPlaneClass_GetClassName", GAME_STDCALL(SmallReconPlaneClass_GetClassName)},
 };
 extern "C" const x32::Fn k3a_0090F6C0 = GAME_MEMBER(MissionScoring_PlaneAchievement); extern "C" void k3_0090F6C0(x32::Cpu& c) { k3a_0090F6C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00951AA0 = GAME_MEMBER(VehicleClass_ConstructReconPlane); extern "C" void k3_00951AA0(x32::Cpu& c) { k3a_00951AA0(c); }   // K3 direct target

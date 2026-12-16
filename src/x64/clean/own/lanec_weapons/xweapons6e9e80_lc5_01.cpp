@@ -16,7 +16,7 @@ void enter_6E9E80(Cpu& c) {
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC82CFAu;
+    word8 = game::exe::fn::eh::BSP_BulletClass_Destruct;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -26,9 +26,9 @@ void enter_6E9E80(Cpu& c) {
     esi = ecx;
     word1C = edi;
     word10 = esi;
-    memory<u32>(esi) = 0xCFA138u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CFA138;
     word4 = 0xDu;
-    enter(c, entry - 0x1C, 0x6E9B70u, 0x6E9EB2u);  // BulletClassCache_Get
+    enter(c, entry - 0x1C, game::exe::fn::shotClass::cache, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x32);  // BulletClassCache_Get
     edi = memory<u32>(esi + 0xC);
     { const u32 left = edi, right = memory<u32>(eax + 8), result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
     ebx = eax + 4;
@@ -36,7 +36,7 @@ void enter_6E9E80(Cpu& c) {
     eax = edi + 1;
     word20 = eax;
     ecx = ebx;
-    enter(c, entry - 0x20, 0x6E86F0u, 0x6E9EC8u);  // BulletClassCache_Resize
+    enter(c, entry - 0x20, game::exe::fn::shotClass::resizeCache, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x48);  // BulletClassCache_Resize
 at6E9EC8:
     ecx = memory<u32>(ebx);
     edi = ecx + edi * 4;
@@ -46,31 +46,31 @@ at6E9EC8:
     if (ebp == ebx) goto at6E9EEF;
     edx = ebp + 4;
     word24 = edx;
-    enter(c, entry - 0x24, memory<u32>(0xCE2220u), 0x6E9EE0u);
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x60);
     if (eax != 0) goto at6E9EED;
     eax = memory<u32>(ebp);
     edx = memory<u32>(eax);
     ecx = ebp;
-    enter(c, entry - 0x20, edx, 0x6E9EEDu);
+    enter(c, entry - 0x20, edx, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x6D);
 at6E9EED:
     memory<u32>(edi) = ebx;
 at6E9EEF:
-    ebp = memory<u32>(0xCE2220u);
+    ebp = memory<u32>(game::exe::var::imports::interlockedDecrement);
     memory<u32>(edi) = ebx;
     edi = memory<u32>(esi + 0xA8);
     if (edi == ebx) goto at6E9F19;
     eax = edi + 4;
     word24 = eax;
-    enter(c, entry - 0x24, ebp, 0x6E9F07u);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x87);
     if (eax != 0) goto at6E9F13;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6E9F13u);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x93);
 at6E9F13:
     memory<u32>(esi + 0xA8) = ebx;
 at6E9F19:
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     if (eax == ebx) goto at6E9F85;
     if (memory<u32>(eax + 0x19CC) == ebx) goto at6E9F85;
     ecx = memory<u32>(eax + 0x19CC);
@@ -83,7 +83,7 @@ at6E9F40:
     ebp = memory<u32>(edi + 0x38);
     word24 = 0x29u;
     ecx = edi;
-    enter(c, entry - 0x24, edx, 0x6E9F4Eu);
+    enter(c, entry - 0x24, edx, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0xCE);
     if (u8(eax) == 0) goto at6E9F5A;
     if (memory<u32>(edi + 0x174) == esi) goto at6E9F71;
 at6E9F5A:
@@ -91,29 +91,29 @@ at6E9F5A:
     edx = memory<u32>(eax + 0x5C);
     word24 = 0x2Au;
     ecx = edi;
-    enter(c, entry - 0x24, edx, 0x6E9F65u);
+    enter(c, entry - 0x24, edx, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0xE5);
     if (u8(eax) == 0) goto at6E9F79;
     if (memory<u32>(edi + 0x314) != esi) goto at6E9F79;
 at6E9F71:
     word24 = ebx;
     ecx = edi;
-    enter(c, entry - 0x24, 0x926D90u, 0x6E9F79u);  // MissionEntity_Kill
+    enter(c, entry - 0x24, game::exe::fn::entity::remove, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0xF9);  // MissionEntity_Kill
 at6E9F79:
     { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
     edi = ebp;
     if (!zero) goto at6E9F40;
-    ebp = memory<u32>(0xCE2220u);
+    ebp = memory<u32>(game::exe::var::imports::interlockedDecrement);
 at6E9F85:
     edi = memory<u32>(esi + 0x78);
     if (edi == ebx) goto at6E9FA1;
     eax = edi + 4;
     word24 = eax;
-    enter(c, entry - 0x24, ebp, 0x6E9F92u);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x112);
     if (eax != 0) goto at6E9F9E;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6E9F9Eu);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x11E);
 at6E9F9E:
     memory<u32>(esi + 0x78) = ebx;
 at6E9FA1:
@@ -121,12 +121,12 @@ at6E9FA1:
     if (edi == ebx) goto at6E9FBD;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6E9FAEu);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x12E);
     if (eax != 0) goto at6E9FBA;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6E9FBAu);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x13A);
 at6E9FBA:
     memory<u32>(esi + 0x7C) = ebx;
 at6E9FBD:
@@ -139,9 +139,9 @@ at6E9FBD:
     ecx += 1;
     word28 = ecx;
     word2C = eax;
-    enter(c, entry - 0x2C, 0x419CC0u, 0x6E9FDEu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x2C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x15E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x2C, 0xBD1510u, 0x6E9FE5u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x165);  // SizedStoragePool_ReturnBlock
 at6E9FE5:
     edi = memory<u32>(esi + 0x48);
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -149,12 +149,12 @@ at6E9FE5:
     if (zero) goto at6EA006;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6E9FF7u);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x177);
     if (eax != 0) goto at6EA003;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA003u);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x183);
 at6EA003:
     memory<u32>(esi + 0x48) = ebx;
 at6EA006:
@@ -164,12 +164,12 @@ at6EA006:
     if (zero) goto at6EA027;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA018u);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x198);
     if (eax != 0) goto at6EA024;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA024u);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x1A4);
 at6EA024:
     memory<u32>(esi + 0x44) = ebx;
 at6EA027:
@@ -179,12 +179,12 @@ at6EA027:
     if (zero) goto at6EA048;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA039u);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x1B9);
     if (eax != 0) goto at6EA045;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA045u);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x1C5);
 at6EA045:
     memory<u32>(esi + 0x40) = ebx;
 at6EA048:
@@ -194,12 +194,12 @@ at6EA048:
     if (zero) goto at6EA069;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA05Au);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x1DA);
     if (eax != 0) goto at6EA066;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA066u);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x1E6);
 at6EA066:
     memory<u32>(esi + 0x3C) = ebx;
 at6EA069:
@@ -209,12 +209,12 @@ at6EA069:
     if (zero) goto at6EA08A;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA07Bu);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x1FB);
     if (eax != 0) goto at6EA087;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA087u);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x207);
 at6EA087:
     memory<u32>(esi + 0x38) = ebx;
 at6EA08A:
@@ -224,12 +224,12 @@ at6EA08A:
     if (zero) goto at6EA0AB;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA09Cu);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x21C);
     if (eax != 0) goto at6EA0A8;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA0A8u);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x228);
 at6EA0A8:
     memory<u32>(esi + 0x34) = ebx;
 at6EA0AB:
@@ -239,12 +239,12 @@ at6EA0AB:
     if (zero) goto at6EA0CC;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA0BDu);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x23D);
     if (eax != 0) goto at6EA0C9;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA0C9u);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x249);
 at6EA0C9:
     memory<u32>(esi + 0x30) = ebx;
 at6EA0CC:
@@ -254,12 +254,12 @@ at6EA0CC:
     if (zero) goto at6EA0ED;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA0DEu);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x25E);
     if (eax != 0) goto at6EA0EA;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA0EAu);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x26A);
 at6EA0EA:
     memory<u32>(esi + 0x2C) = ebx;
 at6EA0ED:
@@ -269,12 +269,12 @@ at6EA0ED:
     if (zero) goto at6EA10E;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA0FFu);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x27F);
     if (eax != 0) goto at6EA10B;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA10Bu);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x28B);
 at6EA10B:
     memory<u32>(esi + 0x28) = ebx;
 at6EA10E:
@@ -284,12 +284,12 @@ at6EA10E:
     if (zero) goto at6EA12F;
     ecx = edi + 4;
     word24 = ecx;
-    enter(c, entry - 0x24, ebp, 0x6EA120u);
+    enter(c, entry - 0x24, ebp, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x2A0);
     if (eax != 0) goto at6EA12C;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x20, eax, 0x6EA12Cu);
+    enter(c, entry - 0x20, eax, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x2AC);
 at6EA12C:
     memory<u32>(esi + 0x24) = ebx;
 at6EA12F:
@@ -303,9 +303,9 @@ at6EA12F:
     ecx += 1;
     word24 = ecx;
     word28 = eax;
-    enter(c, entry - 0x28, 0x419CC0u, 0x6EA14Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x2CB);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28, 0xBD1510u, 0x6EA152u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x2D2);  // SizedStoragePool_ReturnBlock
 at6EA152:
     eax = memory<u32>(esi + 0x14);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -316,13 +316,13 @@ at6EA152:
     ecx += 1;
     word24 = ecx;
     word28 = eax;
-    enter(c, entry - 0x28, 0x419CC0u, 0x6EA16Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x2EC);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28, 0xBD1510u, 0x6EA173u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x2F3);  // SizedStoragePool_ReturnBlock
 at6EA173:
     ecx = esi;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x1C, 0xBD30F0u, 0x6EA182u);  // RefCounted_DestroyBase_00bd30f0
+    enter(c, entry - 0x1C, game::exe::fn::counted::end, game::exe::fn::weapons::BSP_BulletClass_Destruct + 0x302);  // RefCounted_DestroyBase_00bd30f0
     ecx = wordC;
     edi = word1C;
     esi = word18;
@@ -332,7 +332,7 @@ at6EA173:
 }
 
 x32::Rep rows[] = {
-    {0x6E9E80, "lanec_weapons", "BulletClass_Destruct", enter_6E9E80},
+    {s32(game::exe::fn::weapons::BSP_BulletClass_Destruct), "lanec_weapons", "BulletClass_Destruct", enter_6E9E80},
 };
 const bool installed = install(rows);
 }  // namespace

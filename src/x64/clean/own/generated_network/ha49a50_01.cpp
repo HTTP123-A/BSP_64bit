@@ -32,7 +32,7 @@ s32 XLiveSession_ArbitrationRegister(XLiveSession* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA49A50, "auto_network", "XLiveSession_ArbitrationRegister", GAME_MEMBER(XLiveSession_ArbitrationRegister)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_ArbitrationRegister), "auto_network", "XLiveSession_ArbitrationRegister", GAME_MEMBER(XLiveSession_ArbitrationRegister)},
 };
 extern "C" const x32::Fn k3a_00A49A50 = GAME_MEMBER(XLiveSession_ArbitrationRegister); extern "C" void k3_00A49A50(x32::Cpu& c) { k3a_00A49A50(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -33,7 +33,7 @@ float SceneTokenizer_ConvertByUnitToken(float self, float x1, CString* cString) 
         return x1;
     }
     if (g_F88BC0 <= 0) return x1;
-    auto* object = pointer<Object_5>(0xF88A50);
+    auto* object = pointer<Object_5>(game::exe::var::mission::unitPairs);
     s32 value2 = 0;
     for (;;) {
         auto* peekToken = exe::SceneTokenizer_PeekToken(self);
@@ -45,7 +45,7 @@ float SceneTokenizer_ConvertByUnitToken(float self, float x1, CString* cString) 
         const bool yes2 = !exe::CString_CompareInsensitive(cString, object->cString_0);
         if (!compareInsensitive2 && yes2) {
             exe::SceneTokenizer_ConsumeToken(self);
-            Object_6* object2 = pointer<Object_6>(value2 * 16 + 0xf88a50);
+            Object_6* object2 = pointer<Object_6>(value2 * 16 + game::exe::var::mission::unitPairs);
             if (object2->field_C == 0) return x1 / object2->field_8;
             return 1.0f / x1 / object2->field_8;
         }
@@ -61,7 +61,7 @@ float SceneTokenizer_ConvertByUnitToken(float self, float x1, CString* cString) 
         object3->items_0[0] = u8(value4);
         object3 = advance(object3, 1);
     } while (u8(value4) != 0);
-    Object_7* object4 = pointer<Object_7>(value2 * 16 + 0xf88a50);
+    Object_7* object4 = pointer<Object_7>(value2 * 16 + game::exe::var::mission::unitPairs);
     pointer<SceneTokenizer>(bitsOf(self))->field_805 = u8(value4);
     const float x_8 = object4->field_8;
     if (object4->field_C == u8(value4)) return x_8 * x1;
@@ -412,17 +412,17 @@ void enter_8D9AD0(Cpu& c) { enterPrivate(c, 1, [&] { return SceneTokenizer_ReadI
 void enter_8D9B40(Cpu& c) { enterPrivate(c, 1, [&] { return SceneTokenizer_ReadFloat(incoming<float>(c.ecx), incomingArgument<u8*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x8D8F40, "auto_scene", "SceneTokenizer_NextTokenIsFloat", enter_8D8F40},
-    {0x8D9750, "auto_scene", "SceneTokenizer_ConvertByUnitToken", enter_8D9750},
-    {0x8D9930, "auto_scene", "SceneTokenizer_ExpectToken", enter_8D9930},
-    {0x8D9980, "auto_scene", "SceneTokenizer_ReadToken", enter_8D9980},
-    {0x8D99F0, "auto_scene", "SceneTokenizer_ReadNonemptyString", enter_8D99F0},
-    {0x8D9A80, "auto_scene", "SceneTokenizer_ReadBool", enter_8D9A80},
-    {0x8D9AD0, "auto_scene", "SceneTokenizer_ReadInt", enter_8D9AD0},
-    {0x8D9B40, "auto_scene", "SceneTokenizer_ReadFloat", enter_8D9B40},
-    {0x8D9C30, "auto_scene", "SceneTokenizer_Destroy", GAME_MEMBER(SceneTokenizer_Destroy)},
-    {0x8D9CF0, "auto_scene", "SceneTokenizer_Construct", GAME_MEMBER(SceneTokenizer_Construct)},
-    {0x8DF9B0, "auto_scene", "ObjectiveSet_AddUnitExpandingGroups", GAME_MEMBER(ObjectiveSet_AddUnitExpandingGroups)},
+    {s32(game::exe::fn::other::BSP_SceneTokenizer_NextTokenIsFloat), "auto_scene", "SceneTokenizer_NextTokenIsFloat", enter_8D8F40},
+    {s32(game::exe::fn::other::BSP_SceneTokenizer_ConvertByUnitToken), "auto_scene", "SceneTokenizer_ConvertByUnitToken", enter_8D9750},
+    {s32(game::exe::fn::other::BSP_SceneTokenizer_ExpectToken), "auto_scene", "SceneTokenizer_ExpectToken", enter_8D9930},
+    {s32(game::exe::fn::other::BSP_SceneTokenizer_ReadToken), "auto_scene", "SceneTokenizer_ReadToken", enter_8D9980},
+    {s32(game::exe::fn::other::BSP_SceneTokenizer_ReadNonemptyString), "auto_scene", "SceneTokenizer_ReadNonemptyString", enter_8D99F0},
+    {s32(game::exe::fn::other::BSP_SceneTokenizer_ReadBool), "auto_scene", "SceneTokenizer_ReadBool", enter_8D9A80},
+    {s32(game::exe::fn::other::BSP_SceneTokenizer_ReadInt), "auto_scene", "SceneTokenizer_ReadInt", enter_8D9AD0},
+    {s32(game::exe::fn::other::BSP_SceneTokenizer_ReadFloat), "auto_scene", "SceneTokenizer_ReadFloat", enter_8D9B40},
+    {EXE_ROW(fn::other::BSP_SceneTokenizer_Destroy), "auto_scene", "SceneTokenizer_Destroy", GAME_MEMBER(SceneTokenizer_Destroy)},
+    {EXE_ROW(fn::other::BSP_SceneTokenizer_Construct), "auto_scene", "SceneTokenizer_Construct", GAME_MEMBER(SceneTokenizer_Construct)},
+    {EXE_ROW(fn::mission::addUnitOrGroup), "auto_scene", "ObjectiveSet_AddUnitExpandingGroups", GAME_MEMBER(ObjectiveSet_AddUnitExpandingGroups)},
 };
 extern "C" const x32::Fn k3a_008D9C30 = GAME_MEMBER(SceneTokenizer_Destroy); extern "C" void k3_008D9C30(x32::Cpu& c) { k3a_008D9C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008D9CF0 = GAME_MEMBER(SceneTokenizer_Construct); extern "C" void k3_008D9CF0(x32::Cpu& c) { k3a_008D9CF0(c); }   // K3 direct target

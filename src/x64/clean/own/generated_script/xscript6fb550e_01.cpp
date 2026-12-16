@@ -82,8 +82,8 @@ void DepthChargeClass_ReadLuaFields(DepthChargeClass* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6FB550, "auto_script", "CruiserClass_ReadLuaFields", GAME_MEMBER(CruiserClass_ReadLuaFields)},
-    {0x6FD400, "auto_script", "DepthChargeClass_ReadLuaFields", GAME_MEMBER(DepthChargeClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::CruiserClass_ReadLuaFields), "auto_script", "CruiserClass_ReadLuaFields", GAME_MEMBER(CruiserClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::DepthChargeClass_ReadLuaFields), "auto_script", "DepthChargeClass_ReadLuaFields", GAME_MEMBER(DepthChargeClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

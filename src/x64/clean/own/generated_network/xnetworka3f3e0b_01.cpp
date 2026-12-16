@@ -17,7 +17,7 @@ void enter_A3F3E0(Cpu& c) {
     push(c, esi);
     esi = ecx;
     if (memory<u8>(esi + 4) == 0) goto atA3F432;
-    ecx = memory<u32>(0x1090AB0u);
+    ecx = memory<u32>(game::exe::var::timer);
     eax = esi + 8;
     push(c, eax);
     eax = memory<u32>(ecx);
@@ -26,9 +26,9 @@ void enter_A3F3E0(Cpu& c) {
     push(c, edx);
     edx = esp + 0x20;
     push(c, edx);
-    enter(c, esp, eax, 0xA3F407u);
+    enter(c, esp, eax, game::exe::fn::network::BSP_XLiveManager_PollSigninDebounce_Provisional + 0x27);
     ecx = eax;
-    enter(c, esp, 0x530890u, 0xA3F40Eu);  // Timestamp_Subtract
+    enter(c, esp, game::exe::fn::other::BSP_Timestamp_Subtract, game::exe::fn::network::BSP_XLiveManager_PollSigninDebounce_Provisional + 0x2E);  // Timestamp_Subtract
     fpu.push(double(memory<int64_t>(eax)));
     fpu.push(double(memory<int64_t>(eax + 8)));
     fpu[1] = fpu.div(fpu[1], fpu[0]); fpu.drop();
@@ -41,7 +41,7 @@ void enter_A3F3E0(Cpu& c) {
     push(c, 1);
     ecx = esi;
     memory<u8>(esi + 4) = u8(0);
-    enter(c, esp, 0xA3EBD0u, 0xA3F432u);  // XLiveManager_RefreshCachedLocalUser_Provisional
+    enter(c, esp, game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio, game::exe::fn::network::BSP_XLiveManager_PollSigninDebounce_Provisional + 0x52);  // XLiveManager_RefreshCachedLocalUser_Provisional
 atA3F432:
     esi = pop(c);
     esp += 0x24u;
@@ -83,7 +83,7 @@ void enter_A45840(Cpu& c) {
     edx = esi;
     ecx = edi;
     word8 = edi;
-    enter(c, entry - 0x1C, 0xA45240u, 0xA45884u);
+    enter(c, entry - 0x1C, game::exe::fn::network::fn_A45240, game::exe::fn::network::fn_A45840 + 0x44);
     { const u32 left = edi, right = esi, result = u32(left - right); carry = left < right; }
     ebp = esi + 0x50;
     if (!carry) goto atA458A3;
@@ -122,7 +122,7 @@ atA458D0:
     ecx = ebp;
     edx = edi;
     ebp += 0x50u;
-    enter(c, entry - 0x18, 0xA44920u, 0xA458E8u);
+    enter(c, entry - 0x18, game::exe::fn::network::fn_A44920, game::exe::fn::network::fn_A45840 + 0xA8);
 atA458E8:
     edi += 0x50u;
     if (edi < arg1) goto atA458D0;
@@ -139,7 +139,7 @@ atA45900:
     esi -= 0x50u;
     edx = ebx - 0x50;
     ecx = esi;
-    enter(c, entry - 0x18, 0xA44920u, 0xA45919u);
+    enter(c, entry - 0x18, game::exe::fn::network::fn_A44920, game::exe::fn::network::fn_A45840 + 0xD9);
     edx = word8;
 atA4591D:
     ebx -= 0x50u;
@@ -152,14 +152,14 @@ atA45926:
     if (ebp == edi) goto atA4593B;
     edx = ebp;
     ecx = esi;
-    enter(c, entry - 0x18, 0xA44920u, 0xA4593Bu);
+    enter(c, entry - 0x18, game::exe::fn::network::fn_A44920, game::exe::fn::network::fn_A45840 + 0xFB);
 atA4593B:
     edx = edi;
     ecx = esi;
     ebp += 0x50u;
     esi += 0x50u;
     edi += 0x50u;
-    enter(c, entry - 0x18, 0xA44920u, 0xA4594Du);
+    enter(c, entry - 0x18, game::exe::fn::network::fn_A44920, game::exe::fn::network::fn_A45840 + 0x10D);
     goto atA458C4;
 atA45952:
     ebx -= 0x50u;
@@ -168,17 +168,17 @@ atA45952:
     if (ebx == esi) goto atA4596B;
     edx = esi;
     ecx = ebx;
-    enter(c, entry - 0x18, 0xA44920u, 0xA4596Bu);
+    enter(c, entry - 0x18, game::exe::fn::network::fn_A44920, game::exe::fn::network::fn_A45840 + 0x12B);
 atA4596B:
     ebp -= 0x50u;
     edx = ebp;
     ecx = esi;
-    enter(c, entry - 0x18, 0xA44920u, 0xA45977u);
+    enter(c, entry - 0x18, game::exe::fn::network::fn_A44920, game::exe::fn::network::fn_A45840 + 0x137);
     goto atA458C4;
 atA4597C:
     edx = ebx;
     ecx = edi;
-    enter(c, entry - 0x18, 0xA44920u, 0xA45985u);
+    enter(c, entry - 0x18, game::exe::fn::network::fn_A44920, game::exe::fn::network::fn_A45840 + 0x145);
     edi += 0x50u;
     goto atA458C4;
 atA4598D:
@@ -193,8 +193,8 @@ atA4598D:
 }
 
 x32::Rep rows[] = {
-    {0xA3F3E0, "auto_network", "XLiveManager_PollSigninDebounce_Provisional", enter_A3F3E0},
-    {0xA45840, "auto_network", "sub_A45840", enter_A45840},
+    {s32(game::exe::fn::network::BSP_XLiveManager_PollSigninDebounce_Provisional), "auto_network", "XLiveManager_PollSigninDebounce_Provisional", enter_A3F3E0},
+    {s32(game::exe::fn::network::fn_A45840), "auto_network", "sub_A45840", enter_A45840},
 };
 const bool installed = install(rows);
 }  // namespace

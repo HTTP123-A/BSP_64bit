@@ -6,6 +6,6 @@
 namespace game::xscenece0e60_lc2 {
 
 namespace exe {
-inline s32 NativeNodePool_Destroy(Word self) { return call<s32>(0xB6E3D0, self); }
+inline s32 NativeNodePool_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_NativeNodePool_Destroy, self); }
 }
 }

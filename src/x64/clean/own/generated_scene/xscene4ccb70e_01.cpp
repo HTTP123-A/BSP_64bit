@@ -18,7 +18,7 @@ Scene* Scene_DeriveShortName(Scene* self, String* string, s32 arg1) {
     self->field_4 = 0;
     as<String>(self)->assign(*string);
     String string2{};
-    string2.construct(pointer<char>(0xCE7898u));
+    string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE7898));
     auto* characters = string2.characters.get();
     String string3{};
     string3.length = 0;
@@ -26,7 +26,7 @@ Scene* Scene_DeriveShortName(Scene* self, String* string, s32 arg1) {
     exe::NativeString_Resize(&string3, 1, 1);
     auto* characters2 = string3.characters.get();
     const s32 length2 = string3.length;
-    if (characters2) std::memcpy(characters2, pointer<void>(0xCE7894u), u32(length2 + 1));
+    if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::rdata::rdata_CE7894), u32(length2 + 1));
     exe::String_ReplaceSubstrings(self, &string3, &string2, 0x7fffffff);
     if (characters2) {
         auto* singleton = exe::SizedStoragePool_GetSingleton(0);
@@ -37,7 +37,7 @@ Scene* Scene_DeriveShortName(Scene* self, String* string, s32 arg1) {
         auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
         exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters, value, 1);
     }
-    const s32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(self, 0xce7898, 0x7fffffff);
+    const s32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(self, s32(game::exe::var::rdata::rdata_CE7898), 0x7fffffff);
     if (reverseFindAnyByte != -1) {
         auto* substring = exe::NativeString_Substring(self, &string3, reverseFindAnyByte + 1, 0x7fffffff);
         as<String>(self)->assign(*substring);
@@ -46,7 +46,7 @@ Scene* Scene_DeriveShortName(Scene* self, String* string, s32 arg1) {
     do {
         const s32 value_4 = self->field_4;
         if (value_4 != 0) {
-            const s32 strstr = exe::strstr(value_4, 0xce7890);
+            const s32 strstr = exe::strstr(value_4, s32(game::exe::var::rdata::rdata_CE7890));
             if (strstr != 0) {
                 const s32 value_42 = self->field_4;
                 const s32 value2 = strstr - value_42;
@@ -59,7 +59,7 @@ Scene* Scene_DeriveShortName(Scene* self, String* string, s32 arg1) {
                         else {
                             value3 = 0;
                         }
-                        const s32 strstr2 = exe::strstr(value3 + value_42, 0xce7890);
+                        const s32 strstr2 = exe::strstr(value3 + value_42, s32(game::exe::var::rdata::rdata_CE7890));
                         if (strstr2 != 0) {
                             const s32 value4 = strstr2 - self->field_4;
                             if (value4 != -1) {
@@ -147,7 +147,7 @@ void function_4D0490() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -162,7 +162,7 @@ void function_4D0500() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -177,7 +177,7 @@ void function_4D0570() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -185,10 +185,10 @@ void function_4D0570() {
 // to polish: block left with break
 void Game_GrowStateRequestMap(Game* self, u32 count) {
     const u32 value_4 = self->field_4.field_4;
-    if (u32(0xfffffff - s32(value_4)) < count) exe::STL_xlen_throw();
+    if (u32(s32(maxItems(16)) - s32(value_4)) < count) exe::STL_xlen_throw();
     u32 value = value_4 >> 1;
     if (value < 8u) value = 8u;
-    if (count >= value || value_4 > u32(0xfffffff - s32(value))) value = count;
+    if (count >= value || value_4 > u32(s32(maxItems(16)) - s32(value))) value = count;
     u32 value2 = self->field_C >> 2;
     const s32 result = exe::function_4B8C90(value_4 + value);
     const s32 value_0 = self->field_4.field_0;
@@ -319,18 +319,18 @@ void Game_ReceiveContactWorldPoints(Game* self, s32 arg1, s32 arg2) {
 void enter_4D2B10(Cpu& c) { enterPrivate(c, 0, [&] { return Game_DestroyWorldContainers(incoming<Game*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4CCB70, "auto_scene", "Unknown_Dtor", GAME_MEMBER(Unknown_Dtor)},
-    {0x4CD7F0, "auto_scene", "Scene_DeriveShortName", GAME_REGISTERS(Scene_DeriveShortName)},
-    {0x4CF3F0, "auto_scene", "GameSmallStringNodeList_ClearActualStorage", GAME_MEMBER(GameSmallStringNodeList_ClearActualStorage)},
-    {0x4D0490, "auto_scene", "function_4D0490", GAME_STDCALL(function_4D0490)},
-    {0x4D0500, "auto_scene", "function_4D0500", GAME_STDCALL(function_4D0500)},
-    {0x4D0570, "auto_scene", "function_4D0570", GAME_STDCALL(function_4D0570)},
-    {0x4D20D0, "auto_scene", "Game_GrowStateRequestMap", GAME_MEMBER(Game_GrowStateRequestMap)},
-    {0x4D28A0, "auto_scene", "PooledStringList_Destruct", GAME_MEMBER(PooledStringList_Destruct)},
-    {0x4D2B10, "auto_scene", "Game_DestroyWorldContainers", enter_4D2B10},
-    {0x4D38E0, "auto_scene", "GameSmallStringNodeList_Tidy", GAME_MEMBER(GameSmallStringNodeList_Tidy)},
-    {0x4D45A0, "auto_scene", "StringAliasRecord_Destroy", GAME_MEMBER(StringAliasRecord_Destroy)},
-    {0x4D4CE0, "auto_scene", "Game_ReceiveContactWorldPoints", GAME_MEMBER(Game_ReceiveContactWorldPoints)},
+    {EXE_ROW(fn::other::Unknown_Dtor_004ccb70), "auto_scene", "Unknown_Dtor", GAME_MEMBER(Unknown_Dtor)},
+    {EXE_ROW(fn::other::BSP_Scene_DeriveShortName), "auto_scene", "Scene_DeriveShortName", GAME_REGISTERS(Scene_DeriveShortName)},
+    {EXE_ROW(fn::other::BSP_GameSmallStringNodeList_ClearActualStorage), "auto_scene", "GameSmallStringNodeList_ClearActualStorage", GAME_MEMBER(GameSmallStringNodeList_ClearActualStorage)},
+    {EXE_ROW(fn::scene::fn_4D0490), "auto_scene", "function_4D0490", GAME_STDCALL(function_4D0490)},
+    {EXE_ROW(fn::scene::fn_4D0500), "auto_scene", "function_4D0500", GAME_STDCALL(function_4D0500)},
+    {EXE_ROW(fn::scene::fn_4D0570), "auto_scene", "function_4D0570", GAME_STDCALL(function_4D0570)},
+    {EXE_ROW(fn::scene::Game_GrowStateRequestMap), "auto_scene", "Game_GrowStateRequestMap", GAME_MEMBER(Game_GrowStateRequestMap)},
+    {EXE_ROW(fn::other::BSP_PooledStringList_Destruct), "auto_scene", "PooledStringList_Destruct", GAME_MEMBER(PooledStringList_Destruct)},
+    {s32(game::exe::fn::other::BSP_Game_DestroyWorldContainers), "auto_scene", "Game_DestroyWorldContainers", enter_4D2B10},
+    {EXE_ROW(fn::scene::GameSmallStringNodeList_Tidy), "auto_scene", "GameSmallStringNodeList_Tidy", GAME_MEMBER(GameSmallStringNodeList_Tidy)},
+    {EXE_ROW(fn::other::BSP_StringAliasRecord_Destroy), "auto_scene", "StringAliasRecord_Destroy", GAME_MEMBER(StringAliasRecord_Destroy)},
+    {EXE_ROW(fn::scene::Game_ReceiveContactWorldPoints), "auto_scene", "Game_ReceiveContactWorldPoints", GAME_MEMBER(Game_ReceiveContactWorldPoints)},
 };
 extern "C" const x32::Fn k3a_004CCB70 = GAME_MEMBER(Unknown_Dtor); extern "C" void k3_004CCB70(x32::Cpu& c) { k3a_004CCB70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CF3F0 = GAME_MEMBER(GameSmallStringNodeList_ClearActualStorage); extern "C" void k3_004CF3F0(x32::Cpu& c) { k3a_004CF3F0(c); }   // K3 direct target

@@ -56,7 +56,7 @@ GeneratedModel* InstanceGeometry_CreateGeneratedModel(InstanceGeometry* self, In
 }
 
 x32::Rep rows[] = {
-    {0xB4C8D0, "auto_scene", "InstanceGeometry_CreateGeneratedModel", GAME_REGISTERS(InstanceGeometry_CreateGeneratedModel)},
+    {EXE_ROW(fn::scene::InstanceGeometry_CreateGeneratedModel), "auto_scene", "InstanceGeometry_CreateGeneratedModel", GAME_REGISTERS(InstanceGeometry_CreateGeneratedModel)},
 };
 const bool installed = install(rows);
 }  // namespace

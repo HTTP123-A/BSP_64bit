@@ -18,7 +18,7 @@ BSP* byte_message_9f_construct(BSP* self, s32 arg1) {
 
 // 88A330
 void Entity_SetThinkScriptName(Entity* self, String* scriptName) {
-    if (self->field_1D8 == 0 && scriptName) exe::EntityList_PushBackEntity(0xF89ABCu, self);
+    if (self->field_1D8 == 0 && scriptName) exe::EntityList_PushBackEntity(game::exe::var::data::data_F89ABC, self);
     const s32 value_1D8 = self->field_1D8;
     if (value_1D8 != 0) {
         exe::free(value_1D8);
@@ -116,12 +116,12 @@ void variant_walk(Object_10* self) {
 }
 
 x32::Rep rows[] = {
-    {0x889940, "auto_script", "byte_message_9f_construct", GAME_MEMBER(byte_message_9f_construct)},
-    {0x88A330, "auto_script", "Entity_SetThinkScriptName", GAME_MEMBER(Entity_SetThinkScriptName)},
-    {0x88A810, "auto_script", "LuaObject_ReadCommandTarget", GAME_REGISTERS(LuaObject_ReadCommandTarget)},
-    {0x88A900, "auto_script", "lua_table_collect_ptr_fields", GAME_REGISTERS(lua_table_collect_ptr_fields)},
-    {0x88B120, "auto_script", "variant_map_walk", GAME_MEMBER(variant_map_walk)},
-    {0x88B190, "auto_script", "variant_walk", GAME_MEMBER(variant_walk)},
+    {EXE_ROW(fn::script::byte_message_9f_construct), "auto_script", "byte_message_9f_construct", GAME_MEMBER(byte_message_9f_construct)},
+    {EXE_ROW(fn::entity::setThinkScriptName), "auto_script", "Entity_SetThinkScriptName", GAME_MEMBER(Entity_SetThinkScriptName)},
+    {EXE_ROW(fn::ai::BSP_LuaObject_ReadCommandTarget), "auto_script", "LuaObject_ReadCommandTarget", GAME_REGISTERS(LuaObject_ReadCommandTarget)},
+    {EXE_ROW(fn::script::lua_table_collect_ptr_fields), "auto_script", "lua_table_collect_ptr_fields", GAME_REGISTERS(lua_table_collect_ptr_fields)},
+    {EXE_ROW(fn::other::variant_map_walk_0088b120), "auto_script", "variant_map_walk", GAME_MEMBER(variant_map_walk)},
+    {EXE_ROW(fn::other::variant_walk_0088b190), "auto_script", "variant_walk", GAME_MEMBER(variant_walk)},
 };
 extern "C" const x32::Fn k3a_0088A330 = GAME_MEMBER(Entity_SetThinkScriptName); extern "C" void k3_0088A330(x32::Cpu& c) { k3a_0088A330(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0088A810 = GAME_REGISTERS(LuaObject_ReadCommandTarget); extern "C" void k3_0088A810(x32::Cpu& c) { k3a_0088A810(c); }   // K3 direct target

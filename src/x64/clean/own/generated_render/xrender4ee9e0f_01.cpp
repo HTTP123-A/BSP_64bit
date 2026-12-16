@@ -142,39 +142,39 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
     auto* result = exe::ScenePropertyBag_FindByCString_B(self, kText_h_UW_Color0);
     auto* scenePropertyBag_C = result->scenePropertyBag_C.get();
     if (scenePropertyBag_C) {
-        auto* find27 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60ec);
+        auto* find27 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x27 = find27->type != 0 ? find27->field_C : float(s32(bitsOf(find27->field_C)));
         g_E18960 = x27;
-        auto* find28 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60e8);
+        auto* find28 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x28 = find28->type != 0 ? find28->field_C : float(s32(bitsOf(find28->field_C)));
         g_E18964 = x28;
-        auto* find29 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60e4);
+        auto* find29 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x29 = find29->type != 0 ? find29->field_C : float(s32(bitsOf(find29->field_C)));
         g_E18968 = x29;
     }
     auto* result2 = exe::ScenePropertyBag_FindByCString_B(self, kText_h_UW_Color1);
     auto* scenePropertyBag_C2 = result2->scenePropertyBag_C.get();
     if (scenePropertyBag_C2) {
-        auto* find30 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, 0xce60ec);
+        auto* find30 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x30 = find30->type != 0 ? find30->field_C : float(s32(bitsOf(find30->field_C)));
         g_E18970 = x30;
-        auto* find31 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, 0xce60e8);
+        auto* find31 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x31 = find31->type != 0 ? find31->field_C : float(s32(bitsOf(find31->field_C)));
         g_E18974 = x31;
-        auto* find32 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, 0xce60e4);
+        auto* find32 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x33 = find32->type != 0 ? find32->field_C : float(s32(bitsOf(find32->field_C)));
         g_E18978 = x33;
     }
     auto* result3 = exe::ScenePropertyBag_FindByCString_B(self, kText_h_UW_Color2);
     auto* scenePropertyBag_C3 = result3->scenePropertyBag_C.get();
     if (scenePropertyBag_C3) {
-        auto* find33 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, 0xce60ec);
+        auto* find33 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x34 = find33->type != 0 ? find33->field_C : float(s32(bitsOf(find33->field_C)));
         g_E18980 = x34;
-        auto* find34 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, 0xce60e8);
+        auto* find34 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x35 = find34->type != 0 ? find34->field_C : float(s32(bitsOf(find34->field_C)));
         g_E18984 = x35;
-        auto* find35 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, 0xce60e4);
+        auto* find35 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x36 = find35->type != 0 ? find35->field_C : float(s32(bitsOf(find35->field_C)));
         g_E18988 = x36;
     }
@@ -198,11 +198,11 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
         auto* find40 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, kText_c2_width);
         const float x41 = find40->type != 0 ? find40->field_C : float(s32(bitsOf(find40->field_C)));
         g_E188A4 = x41;
-        auto* object = pointer<Object_6>(0xE18894);
+        auto* object = pointer<Object_6>(game::exe::var::data::data_E18894);
         for (;;) {
             auto* object2 = advance(object, 4);
             at<float>(object2, -4) = object->field_0 * 0.01f;
-            if (s32(addressOf(object2)) >= 0xe188a8) break;
+            if (s32(addressOf(object2)) >= s32(game::exe::var::theGame)) break;
             object = object2;
         }
         auto* result6 = exe::ScenePropertyBag_FindByCString_B(scenePropertyBag_C4, kText_rock_subtypes);
@@ -222,11 +222,11 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
         auto* find45 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, kText_r2_width);
         const float x46 = find45->type != 0 ? find45->field_C : float(s32(bitsOf(find45->field_C)));
         g_E1887C = x46;
-        auto* object3 = pointer<Object_7>(0xE1886C);
+        auto* object3 = pointer<Object_7>(game::exe::var::data::data_E1886C);
         for (;;) {
             auto* object4 = advance(object3, 4);
             at<float>(object4, -4) = object3->field_0 * 0.01f;
-            if (s32(addressOf(object4)) >= 0xe18880) break;
+            if (s32(addressOf(object4)) >= s32(game::exe::var::data::data_E18880)) break;
             object3 = object4;
         }
     }
@@ -249,11 +249,11 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
         auto* find50 = exe::ScenePropertyBag_Find(scenePropertyBag_C7, kText_r2_width);
         const float x51 = find50->type != 0 ? find50->field_C : float(s32(bitsOf(find50->field_C)));
         g_E18854 = x51;
-        auto* object5 = pointer<Object_8>(0xE18844);
+        auto* object5 = pointer<Object_8>(game::exe::var::data::data_E18844);
         for (;;) {
             auto* object6 = advance(object5, 4);
             at<float>(object6, -4) = object5->field_0 * 0.01f;
-            if (s32(addressOf(object6)) >= 0xe18858) break;
+            if (s32(addressOf(object6)) >= s32(game::exe::var::data::data_E18858)) break;
             object5 = object6;
         }
     }
@@ -277,11 +277,11 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
         auto* find55 = exe::ScenePropertyBag_Find(scenePropertyBag_C9, kText_g2_width);
         const float x56 = find55->type != 0 ? find55->field_C : float(s32(bitsOf(find55->field_C)));
         g_E18840 = x56;
-        auto* object7 = pointer<Object_9>(0xE18830);
+        auto* object7 = pointer<Object_9>(game::exe::var::data::data_E18830);
         for (;;) {
             auto* object8 = advance(object7, 4);
             at<float>(object8, -4) = object7->field_0 * 0.01f;
-            if (s32(addressOf(object8)) >= 0xe18844) break;
+            if (s32(addressOf(object8)) >= s32(game::exe::var::data::data_E18844)) break;
             object7 = object8;
         }
         auto* result11 = exe::ScenePropertyBag_FindByCString_B(scenePropertyBag_C8, kText_dirt_subtypes);
@@ -301,11 +301,11 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
         auto* find60 = exe::ScenePropertyBag_Find(scenePropertyBag_C10, kText_d2_width);
         const float x61 = find60->type != 0 ? find60->field_C : float(s32(bitsOf(find60->field_C)));
         g_E1882C = x61;
-        auto* object9 = pointer<Object_10>(0xE1881C);
+        auto* object9 = pointer<Object_10>(game::exe::var::data::data_E1881C);
         for (;;) {
             auto* object10 = advance(object9, 4);
             at<float>(object10, -4) = object9->field_0 * 0.01f;
-            if (s32(addressOf(object10)) >= 0xe18830) break;
+            if (s32(addressOf(object10)) >= s32(game::exe::var::data::data_E18830)) break;
             object9 = object10;
         }
         auto* result12 = exe::ScenePropertyBag_FindByCString_B(scenePropertyBag_C8, kText_rock_subtypes);
@@ -325,11 +325,11 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
         auto* find65 = exe::ScenePropertyBag_Find(scenePropertyBag_C11, kText_r2_width);
         const float x66 = find65->type != 0 ? find65->field_C : float(s32(bitsOf(find65->field_C)));
         g_E18818 = x66;
-        auto* object11 = pointer<Object_11>(0xE18808);
+        auto* object11 = pointer<Object_11>(game::exe::var::data::data_E18808);
         for (;;) {
             auto* object12 = advance(object11, 4);
             at<float>(object12, -4) = object11->field_0 * 0.01f;
-            if (s32(addressOf(object12)) >= 0xe1881c) break;
+            if (s32(addressOf(object12)) >= s32(game::exe::var::data::data_E1881C)) break;
             object11 = object12;
         }
     }
@@ -439,7 +439,7 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
         const float x69 = find68->type != 0 ? find68->field_C : float(s32(bitsOf(find68->field_C)));
         g_E18924 = x69;
     }
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     auto* characters6 = string.characters.get();
     auto* object_13 = g_E188A8.get();
     if (object_13->field_5FC != 0) {
@@ -453,7 +453,7 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
     String string3{};
     String string4{};
     s32 value{};
-    if (characters6 && exe::stricmp(characters6, 0xce3a0c) != 0) {
+    if (characters6 && exe::stricmp(characters6, s32(game::exe::var::strings::empty)) != 0) {
         bool leave = false;
         bool leave2 = false;
         bool leave3 = false;
@@ -603,7 +603,7 @@ void SceneRecord_ReadStaticShadowAndShaderTextures(SceneRecord* self, s32 extra)
 }
 
 x32::Rep rows[] = {
-    {0x4EE9E0, "auto_render", "SceneRecord_ReadStaticShadowAndShaderTextures", GAME_REGISTERS(SceneRecord_ReadStaticShadowAndShaderTextures)},
+    {EXE_ROW(fn::render::BSP_SceneRecord_ReadStaticShadowAndShaderTexture), "auto_render", "SceneRecord_ReadStaticShadowAndShaderTextures", GAME_REGISTERS(SceneRecord_ReadStaticShadowAndShaderTextures)},
 };
 const bool installed = install(rows);
 }  // namespace

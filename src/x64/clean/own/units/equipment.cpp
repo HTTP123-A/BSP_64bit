@@ -22,7 +22,7 @@ bool allows(const DevicePlace& place, s32 deviceClass) {
     return false;
 }
 Device* makeDevice(const Unit* unit, s32 deviceClass, s32 place) {
-    auto* type = callRegisters<void*>(calls::kDeviceClassByNumber, deviceClass, 0);
+    auto* type = callRegisters<void*>(::game::exe::fn::gun::loadedClass, deviceClass, 0);
     auto* device = type ? callVirtual<Device*>(type, kCreate, {0}) : nullptr;
     if (!device) return nullptr;
     device->nation = unit->nation;
@@ -98,12 +98,12 @@ constexpr int kCarries = 132;                                             // fun
 s32 roundsLeft(const Unit* unit) {
     s32 rounds = 0;
     for (const Entity* part = unit->firstPart.get(); part; part = part->nextPart.get())
-        if (part->is(Kind::BombRack)) rounds += call<s32>(calls::kRoundsLeft, part);
+        if (part->is(Kind::BombRack)) rounds += call<s32>(::game::exe::fn::planes::roundsIn, part);
     return rounds;
 }
 void askToRelease(Bomber* plane) {
     ReleaseButton* button = plane->button.get();
-    if (button && button->isConnected && button->value != 1.0f && plane->halves[global<u16>(calls::kHalfStep)].mayRelease) {
+    if (button && button->isConnected && button->value != 1.0f && plane->halves[global<u16>(::game::exe::var::pictureParity)].mayRelease) {
         button->value = 1.0f;
         button->isDown = button->hasChanged = button->wasUsed = 1;
     }

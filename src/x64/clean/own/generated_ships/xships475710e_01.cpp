@@ -16,7 +16,7 @@ NamedClassBase* BuoyClass_GetOrCreate(BuoyClass* self) {
         exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, advance(&luaObject, 40));
         exe::LuaObject_GetByName(advance(&luaObject, 40), advance(&luaObject, 20), kText_BuoyClass);
         s32 value_4 = self->field_4;
-        if (value_4 == 0) value_4 = 0xe1869c;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_E1869C;
         exe::LuaObject_GetByName(advance(&luaObject, 20), &luaObject, value_4);
         index2 = as<NamedClassBase>(allocate(40u));
         if (!index2) {
@@ -81,9 +81,9 @@ s32 function_47C090(Object_11* self) {
 }
 
 x32::Rep rows[] = {
-    {0x475710, "auto_ships", "BuoyClass_GetOrCreate", GAME_MEMBER(BuoyClass_GetOrCreate)},
-    {0x475860, "auto_ships", "BuoyClassRegistry_DeleteAllClasses", GAME_MEMBER(BuoyClassRegistry_DeleteAllClasses)},
-    {0x47C090, "auto_ships", "function_47C090", GAME_MEMBER(function_47C090)},
+    {EXE_ROW(fn::other::BSP_BuoyClass_GetOrCreate), "auto_ships", "BuoyClass_GetOrCreate", GAME_MEMBER(BuoyClass_GetOrCreate)},
+    {EXE_ROW(fn::other::BSP_BuoyClassRegistry_DeleteAllClasses), "auto_ships", "BuoyClassRegistry_DeleteAllClasses", GAME_MEMBER(BuoyClassRegistry_DeleteAllClasses)},
+    {EXE_ROW(fn::ships::fn_47C090), "auto_ships", "function_47C090", GAME_MEMBER(function_47C090)},
 };
 extern "C" const x32::Fn k3a_00475710 = GAME_MEMBER(BuoyClass_GetOrCreate); extern "C" void k3_00475710(x32::Cpu& c) { k3a_00475710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00475860 = GAME_MEMBER(BuoyClassRegistry_DeleteAllClasses); extern "C" void k3_00475860(x32::Cpu& c) { k3a_00475860(c); }   // K3 direct target

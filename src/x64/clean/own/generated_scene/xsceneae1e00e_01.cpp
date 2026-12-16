@@ -427,7 +427,7 @@ void function_AE69D0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -441,18 +441,18 @@ s32 function_AE6A40(s32 i, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0xAE1E00, "auto_scene", "function_AE1E00", GAME_MEMBER(function_AE1E00)},
-    {0xAE1E10, "auto_scene", "BushGroupType_Construct", GAME_MEMBER(BushGroupType_Construct)},
-    {0xAE2CB0, "auto_scene", "GeneratedModelFinder_Visit", GAME_MEMBER(GeneratedModelFinder_Visit)},
-    {0xAE4C20, "auto_scene", "TreeGroup_Destruct", GAME_MEMBER(TreeGroup_Destruct)},
-    {0xAE4E70, "auto_scene", "function_AE4E70", GAME_MEMBER(function_AE4E70)},
-    {0xAE4F30, "auto_scene", "function_AE4F30", GAME_MEMBER(function_AE4F30)},
-    {0xAE5070, "auto_scene", "TreeGroupInstance_Construct", GAME_MEMBER(TreeGroupInstance_Construct)},
-    {0xAE5870, "auto_scene", "TreeGroup_Initialise", GAME_MEMBER(TreeGroup_Initialise)},
-    {0xAE6590, "auto_scene", "FoliageTypeRecord_Construct", GAME_MEMBER(FoliageTypeRecord_Construct)},
-    {0xAE6720, "auto_scene", "FoliageTypeRecord_CopyConstruct", GAME_MEMBER(FoliageTypeRecord_CopyConstruct)},
-    {0xAE69D0, "auto_scene", "function_AE69D0", GAME_STDCALL(function_AE69D0)},
-    {0xAE6A40, "auto_scene", "function_AE6A40", GAME_CDECL(function_AE6A40)},
+    {EXE_ROW(fn::scene::fn_AE1E00), "auto_scene", "function_AE1E00", GAME_MEMBER(function_AE1E00)},
+    {EXE_ROW(fn::other::BSP_BushGroupType_Construct), "auto_scene", "BushGroupType_Construct", GAME_MEMBER(BushGroupType_Construct)},
+    {EXE_ROW(fn::models::BSP_GeneratedModelFinder_Visit), "auto_scene", "GeneratedModelFinder_Visit", GAME_MEMBER(GeneratedModelFinder_Visit)},
+    {EXE_ROW(fn::other::BSP_TreeGroup_Destruct), "auto_scene", "TreeGroup_Destruct", GAME_MEMBER(TreeGroup_Destruct)},
+    {EXE_ROW(fn::scene::fn_AE4E70), "auto_scene", "function_AE4E70", GAME_MEMBER(function_AE4E70)},
+    {EXE_ROW(fn::scene::fn_AE4F30), "auto_scene", "function_AE4F30", GAME_MEMBER(function_AE4F30)},
+    {EXE_ROW(fn::other::BSP_TreeGroupInstance_Construct), "auto_scene", "TreeGroupInstance_Construct", GAME_MEMBER(TreeGroupInstance_Construct)},
+    {EXE_ROW(fn::app::BSP_TreeGroup_Initialise), "auto_scene", "TreeGroup_Initialise", GAME_MEMBER(TreeGroup_Initialise)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeRecord_Construct), "auto_scene", "FoliageTypeRecord_Construct", GAME_MEMBER(FoliageTypeRecord_Construct)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeRecord_CopyConstruct), "auto_scene", "FoliageTypeRecord_CopyConstruct", GAME_MEMBER(FoliageTypeRecord_CopyConstruct)},
+    {EXE_ROW(fn::scene::fn_AE69D0), "auto_scene", "function_AE69D0", GAME_STDCALL(function_AE69D0)},
+    {EXE_ROW(fn::scene::fn_AE6A40), "auto_scene", "function_AE6A40", GAME_CDECL(function_AE6A40)},
 };
 extern "C" const x32::Fn k3a_00AE1E00 = GAME_MEMBER(function_AE1E00); extern "C" void k3_00AE1E00(x32::Cpu& c) { k3a_00AE1E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE1E10 = GAME_MEMBER(BushGroupType_Construct); extern "C" void k3_00AE1E10(x32::Cpu& c) { k3a_00AE1E10(c); }   // K3 direct target

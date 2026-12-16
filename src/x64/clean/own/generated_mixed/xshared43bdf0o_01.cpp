@@ -18,7 +18,7 @@ void enter_43BDF0(Cpu& c) {
     u32 &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60);
     u32 &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC5F318u;
+    word8 = game::exe::fn::eh::BSP_NativeString_ConstructFromFloat;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -31,11 +31,11 @@ void enter_43BDF0(Cpu& c) {
     esi = ecx;
     eax = entry - 0x40;
     ebx = 0;
-    word64 = 0xCE4334u;
+    word64 = game::exe::var::rdata::rdata_CE4334;
     word68 = eax;
     memory<u32>(esi) = ebx;
     memory<u32>(esi + 4) = ebx;
-    enter(c, entry - 0x68, 0xBF7A6Au, 0x43BE2Eu);  // _sprintf
+    enter(c, entry - 0x68, game::exe::fn::other::sprintf, game::exe::fn::other::BSP_NativeString_ConstructFromFloat + 0x3E);  // _sprintf
     eax = entry - 0x40;
     word48 = ebx;
     word44 = ebx;
@@ -48,7 +48,7 @@ at43BE40:
     word5C = 1;
     word60 = eax;
     ecx = entry - 0x48;
-    enter(c, entry - 0x60, 0x41DD40u, 0x43BE57u);  // NativeString_Resize
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_NativeString_ConstructFromFloat + 0x67);  // NativeString_Resize
     edi = word44;
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
     ebp = word48;
@@ -58,7 +58,7 @@ at43BE40:
     edx = entry - 0x40;
     word60 = edx;
     word64 = edi;
-    enter(c, entry - 0x64, 0xBF7680u, 0x43BE72u);  // _memcpy
+    enter(c, entry - 0x64, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_NativeString_ConstructFromFloat + 0x82);  // _memcpy
 at43BE75:
     eax = entry - 0x48;
     { const u32 left = esi, right = eax, result = u32(left - right); zero = result == 0; }
@@ -67,14 +67,14 @@ at43BE75:
     word5C = 1;
     word60 = ebp;
     ecx = esi;
-    enter(c, entry - 0x60, 0x41DD40u, 0x43BE8Bu);  // NativeString_Resize
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_NativeString_ConstructFromFloat + 0x9B);  // NativeString_Resize
     if (ebp == ebx) goto at43BE9F;
     eax = memory<u32>(esi);
     ecx = memory<u32>(esi + 4);
     word5C = eax;
     word60 = edi;
     word64 = ecx;
-    enter(c, entry - 0x64, 0xBF7680u, 0x43BE9Cu);  // _memcpy
+    enter(c, entry - 0x64, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_NativeString_ConstructFromFloat + 0xAC);  // _memcpy
 at43BE9F:
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -83,9 +83,9 @@ at43BE9F:
     ebp += 1;
     word60 = ebp;
     word64 = edi;
-    enter(c, entry - 0x64, 0x419CC0u, 0x43BEB7u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x64, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_NativeString_ConstructFromFloat + 0xC7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x64, 0xBD1510u, 0x43BEBEu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x64, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_NativeString_ConstructFromFloat + 0xCE);  // SizedStoragePool_ReturnBlock
 at43BEBE:
     ecx = wordC;
     edi = word58;
@@ -108,7 +108,7 @@ void enter_43C130(Cpu& c) {
     u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
     u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC5F371u;
+    word8 = game::exe::fn::other::EHHandler_00c5f371;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -118,13 +118,13 @@ void enter_43C130(Cpu& c) {
     ecx = entry - 0x14;
     word18 = esi;
     word1C = 0;
-    enter(c, entry - 0x24, 0x41E870u, 0x43C161u);  // NativeString_Assign
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader + 0x31);  // NativeString_Assign
     ecx = arg1;
     word24 = ecx;
     word28 = esi;
     ecx = eax;
     word4 = 1;
-    enter(c, entry - 0x28, 0x4261A0u, 0x43C176u);  // NativeString_Concat
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader + 0x46);  // NativeString_Concat
     eax = word10;
     { const u32 result = u32(eax); zero = result == 0; }
     word1C = 1;
@@ -135,9 +135,9 @@ void enter_43C130(Cpu& c) {
     ecx += 1;
     word28 = ecx;
     word2C = eax;
-    enter(c, entry - 0x2C, 0x419CC0u, 0x43C19Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x2C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader + 0x6B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x2C, 0xBD1510u, 0x43C1A2u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader + 0x72);  // SizedStoragePool_ReturnBlock
 at43C1A2:
     ecx = wordC;
     eax = esi;
@@ -158,7 +158,7 @@ void enter_451A90(Cpu& c) {
     u32 &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48);
     u32 &word54 = memory<u32>(entry - 0x54);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC60638u;
+    word8 = game::exe::fn::eh::BSP_PanelOwner_StartDialogFromLua;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -169,36 +169,36 @@ void enter_451A90(Cpu& c) {
     word38 = (entry - 0x50);
     word54 = eax;
     word4 = 1;
-    enter(c, entry - 0x54, 0xB66FA0u, 0x451AC6u);  // LuaObject_CopyConstruct
+    enter(c, entry - 0x54, game::exe::fn::luaObject::copyConstruct, game::exe::fn::panelOwner::startDialogFromLua + 0x36);  // LuaObject_CopyConstruct
     ecx = entry - 0x20;
-    enter(c, entry - 0x50, 0x4425C0u, 0x451ACFu);  // LuaReader_Construct
+    enter(c, entry - 0x50, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::panelOwner::startDialogFromLua + 0x3F);  // LuaReader_Construct
     eax += 4;
     word40 = eax;
     ecx = entry - 0x30;
     part<u8>(word4, 0) = u8(3);
-    word34 = 0xCE44FCu;
-    enter(c, entry - 0x40, 0x44DA70u, 0x451AE9u);  // STL_inst_0044da70
-    word20 = 0xCE44FCu;
+    word34 = game::exe::vtable::LuaReader;
+    enter(c, entry - 0x40, game::exe::fn::other::STL_inst_0044da70, game::exe::fn::panelOwner::startDialogFromLua + 0x59);  // STL_inst_0044da70
+    word20 = game::exe::vtable::LuaReader;
     ecx = entry - 0x1C;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x3C, 0x441210u, 0x451AFFu);  // LuaObjectVector_Tidy
+    enter(c, entry - 0x3C, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::panelOwner::startDialogFromLua + 0x6F);  // LuaObjectVector_Tidy
     ecx = entry - 0x34;
     word40 = ecx;
     edx = entry + 4;
     word44 = edx;
     ecx = esi + 0x1C;
     part<u8>(word4, 0) = u8(5);
-    word20 = 0xCE374Cu;
-    enter(c, entry - 0x44, 0x451920u, 0x451B1Eu);  // PanelSequenceMap_LookupOrInsert
+    word20 = game::exe::var::rdata::rdata_CE374C;
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_PanelSequenceMap_LookupOrInsert, game::exe::fn::panelOwner::startDialogFromLua + 0x8E);  // PanelSequenceMap_LookupOrInsert
     ecx = eax;
-    enter(c, entry - 0x40, 0x4507D0u, 0x451B25u);  // PanelSequence_ReadProperties
-    word34 = 0xCE44FCu;
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_PanelSequence_ReadProperties, game::exe::fn::panelOwner::startDialogFromLua + 0x95);  // PanelSequence_ReadProperties
+    word34 = game::exe::vtable::LuaReader;
     ecx = entry - 0x30;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x3C, 0x441210u, 0x451B3Bu);  // LuaObjectVector_Tidy
+    enter(c, entry - 0x3C, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::panelOwner::startDialogFromLua + 0xAB);  // LuaObjectVector_Tidy
     eax = arg2;
     { const u32 result = u32(eax); zero = result == 0; }
-    word34 = 0xCE374Cu;
+    word34 = game::exe::var::rdata::rdata_CE374C;
     part<u8>(word4, 0) = u8(0);
     if (zero) goto at451B67;
     ecx = arg1;
@@ -206,13 +206,13 @@ void enter_451A90(Cpu& c) {
     ecx += 1;
     word44 = ecx;
     word48 = eax;
-    enter(c, entry - 0x48, 0x419CC0u, 0x451B60u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x48, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::panelOwner::startDialogFromLua + 0xD0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x48, 0xBD1510u, 0x451B67u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::panelOwner::startDialogFromLua + 0xD7);  // SizedStoragePool_ReturnBlock
 at451B67:
     ecx = entry + 0xC;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x3C, 0xB67700u, 0x451B78u);  // LuaObject_Destruct
+    enter(c, entry - 0x3C, game::exe::fn::lua::end, game::exe::fn::panelOwner::startDialogFromLua + 0xE8);  // LuaObject_Destruct
     ecx = wordC;
     memory<u32>(x32::g_fs) = ecx;
     esi = word3C;
@@ -250,7 +250,7 @@ void enter_467050(Cpu& c) {
     part<float>(arg2, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     fpu[0] = fpu.mul(fpu[0], part<float>(word14, 0));
     x0.f[0] -= part<float>(word14, 0);
     fpu.push(part<float>(arg2, 0));
@@ -307,10 +307,10 @@ void enter_467050(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x43BDF0, "auto_mixed", "NativeString_ConstructFromFloat", enter_43BDF0},
-    {0x43C130, "auto_mixed", "NativeString_ConstructPrefixedHeader", enter_43C130},
-    {0x451A90, "auto_mixed", "PanelOwner_StartDialogFromLua", enter_451A90},
-    {0x467050, "auto_mixed", "Matrix_SetRotationFromEuler", enter_467050},
+    {s32(game::exe::fn::other::BSP_NativeString_ConstructFromFloat), "auto_mixed", "NativeString_ConstructFromFloat", enter_43BDF0},
+    {s32(game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader), "auto_mixed", "NativeString_ConstructPrefixedHeader", enter_43C130},
+    {s32(game::exe::fn::panelOwner::startDialogFromLua), "auto_mixed", "PanelOwner_StartDialogFromLua", enter_451A90},
+    {s32(game::exe::fn::matrix::setRotationFromEuler), "auto_mixed", "Matrix_SetRotationFromEuler", enter_467050},
 };
 const bool installed = install(rows);
 }  // namespace

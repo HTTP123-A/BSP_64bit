@@ -106,7 +106,7 @@ void cNetworkServer_HandlePacket(BSP* self, Object_3* object, s32 arg2, s32 arg3
             else {
                 if (result == 4) {
                     text2 = wideString.text;
-                    if (text2 == 0) text2 = 0xf8abe4;
+                    if (text2 == 0) text2 = game::exe::var::data::data_F8ABE4;
                     value3 = wideString.length * 2;
                     value_858 = self->field_858;
                     object2 = &allocate2->field_D74;
@@ -136,7 +136,7 @@ void cNetworkServer_HandlePacket(BSP* self, Object_3* object, s32 arg2, s32 arg3
 }
 
 x32::Rep rows[] = {
-    {0xA3E000, "auto_network", "cNetworkServer_HandlePacket", GAME_MEMBER(cNetworkServer_HandlePacket)},
+    {EXE_ROW(fn::network::BSP_cNetworkServer_HandlePacket), "auto_network", "cNetworkServer_HandlePacket", GAME_MEMBER(cNetworkServer_HandlePacket)},
 };
 const bool installed = install(rows);
 }  // namespace

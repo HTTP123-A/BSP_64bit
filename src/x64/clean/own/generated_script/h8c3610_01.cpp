@@ -16,7 +16,7 @@ s32 LuaBinding_GetDevice(LuaBinding* self) {
         exe::SizedStoragePool_ReturnBlock(exe::SizedStoragePool_GetSingleton(0), characters, value, 1);
     }
     if (!(g_F886BC & 1)) {
-        global<u32>(0xF886BC) |= 1;
+        global<u32>(game::exe::var::data::data_F886BC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters2 = string.characters.get();
         g_F886B8 = 0;
@@ -71,7 +71,7 @@ s32 LuaBinding_GetDevice(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8C3610, "auto_script", "LuaBinding_GetDevice", GAME_MEMBER(LuaBinding_GetDevice)},
+    {EXE_ROW(fn::script::LuaBinding_GetDevice), "auto_script", "LuaBinding_GetDevice", GAME_MEMBER(LuaBinding_GetDevice)},
 };
 const bool installed = install(rows);
 }  // namespace

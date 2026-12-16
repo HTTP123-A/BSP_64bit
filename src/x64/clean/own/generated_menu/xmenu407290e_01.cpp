@@ -96,7 +96,7 @@ void AutoTest_ParseTestName(AutoTest* self, String* string) {
         local.field_8 = 0;
         exe::String_SplitNonemptyOnByte(&local.field_10->field_8, 44, &local);
         s32 value = at<s32>(local.field_0, 12);
-        if (value == 0) value = 0xe17668;
+        if (value == 0) value = game::exe::var::data::data_E17668;
         const s32 result2 = exe::function_BF8417(value);
         auto* child_0 = local.field_0.get();
         self->field_1C = result2 - 1;
@@ -197,22 +197,22 @@ s32 DialogCommandPause_Read(DialogCommand* self, Object_20* object) {
 
 // CE0A80
 s32 GuiTextPool_DestroyGlobal() {
-    return exe::GuiTextPool_Destroy(0xF8BDF0u);
+    return exe::GuiTextPool_Destroy(game::exe::var::menu::textPool);
 }
 
 x32::Rep rows[] = {
-    {0x407290, "auto_menu", "LegacySboString_ConstructFromCString", GAME_MEMBER(LegacySboString_ConstructFromCString)},
-    {0x4116A0, "auto_menu", "LegacySboString_CopyConstruct", GAME_MEMBER(LegacySboString_CopyConstruct)},
-    {0x41E7A0, "auto_menu", "CountedRecord_Destruct", GAME_MEMBER(CountedRecord_Destruct)},
-    {0x41F370, "auto_menu", "CountedPtrArray_Resize", GAME_MEMBER(CountedPtrArray_Resize)},
-    {0x4278A0, "auto_menu", "AutoTest_ParseTestName", GAME_MEMBER(AutoTest_ParseTestName)},
-    {0x435960, "auto_menu", "VehicleClassPartyRows_Reserve", GAME_MEMBER(VehicleClassPartyRows_Reserve)},
-    {0x4359E0, "auto_menu", "VehicleClassPartyRows_Resize", GAME_MEMBER(VehicleClassPartyRows_Resize)},
-    {0x439020, "auto_menu", "Game_RequestMissionStart", GAME_STDCALL(Game_RequestMissionStart)},
-    {0x44A3F0, "auto_menu", "DialogCommand_ReadBase", GAME_MEMBER(DialogCommand_ReadBase)},
-    {0x44A440, "auto_menu", "DialogCommandMsg_Read", GAME_MEMBER(DialogCommandMsg_Read)},
-    {0x44A570, "auto_menu", "DialogCommandPause_Read", GAME_MEMBER(DialogCommandPause_Read)},
-    {0xCE0A80, "auto_menu", "GuiTextPool_DestroyGlobal", GAME_STDCALL(GuiTextPool_DestroyGlobal)},
+    {EXE_ROW(fn::other::BSP_LegacySboString_ConstructFromCString), "auto_menu", "LegacySboString_ConstructFromCString", GAME_MEMBER(LegacySboString_ConstructFromCString)},
+    {EXE_ROW(fn::other::BSP_LegacySboString_CopyConstruct), "auto_menu", "LegacySboString_CopyConstruct", GAME_MEMBER(LegacySboString_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_CountedRecord_Destruct), "auto_menu", "CountedRecord_Destruct", GAME_MEMBER(CountedRecord_Destruct)},
+    {EXE_ROW(fn::other::BSP_CountedPtrArray_Resize), "auto_menu", "CountedPtrArray_Resize", GAME_MEMBER(CountedPtrArray_Resize)},
+    {EXE_ROW(fn::other::BSP_AutoTest_ParseTestName), "auto_menu", "AutoTest_ParseTestName", GAME_MEMBER(AutoTest_ParseTestName)},
+    {EXE_ROW(fn::other::BSP_VehicleClassPartyRows_Reserve), "auto_menu", "VehicleClassPartyRows_Reserve", GAME_MEMBER(VehicleClassPartyRows_Reserve)},
+    {EXE_ROW(fn::other::BSP_VehicleClassPartyRows_Resize), "auto_menu", "VehicleClassPartyRows_Resize", GAME_MEMBER(VehicleClassPartyRows_Resize)},
+    {EXE_ROW(fn::script::BSP_Game_RequestMissionStart), "auto_menu", "Game_RequestMissionStart", GAME_STDCALL(Game_RequestMissionStart)},
+    {EXE_ROW(fn::menu::DialogCommand_ReadBase), "auto_menu", "DialogCommand_ReadBase", GAME_MEMBER(DialogCommand_ReadBase)},
+    {EXE_ROW(fn::menu::DialogCommandMsg_Read), "auto_menu", "DialogCommandMsg_Read", GAME_MEMBER(DialogCommandMsg_Read)},
+    {EXE_ROW(fn::menu::DialogCommandPause_Read), "auto_menu", "DialogCommandPause_Read", GAME_MEMBER(DialogCommandPause_Read)},
+    {EXE_ROW(fn::hud::BSP_GuiTextPool_DestroyGlobal), "auto_menu", "GuiTextPool_DestroyGlobal", GAME_STDCALL(GuiTextPool_DestroyGlobal)},
 };
 extern "C" const x32::Fn k3a_00407290 = GAME_MEMBER(LegacySboString_ConstructFromCString); extern "C" void k3_00407290(x32::Cpu& c) { k3a_00407290(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004116A0 = GAME_MEMBER(LegacySboString_CopyConstruct); extern "C" void k3_004116A0(x32::Cpu& c) { k3a_004116A0(c); }   // K3 direct target

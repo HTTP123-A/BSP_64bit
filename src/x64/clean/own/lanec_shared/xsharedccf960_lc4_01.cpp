@@ -14,11 +14,11 @@ void enter_CCF960(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
     word4 = ecx;
-    fpu.push(memory<double>(0xD7A308u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
     fpu[0] = std::log(fpu[0]);  // log
     part<float>(word4, 0) = float(fpu.pop());
     fpu.push(part<float>(word4, 0));
-    memory<float>(0xE19BE0u) = float(fpu.pop());
+    memory<float>(game::exe::var::data::data_E19BE0) = float(fpu.pop());
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -32,18 +32,18 @@ void enter_CCFA50(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
     word4 = ecx;
-    { const u32 bits = memory<u32>(0xCE3C64u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3C64); x0 = {}; x0.u[0] = bits; }
     edx = entry - 4;
-    ecx = 0xE1AE30u;
+    ecx = game::exe::var::data::data_E1AE30;
     word4 = x0.u[0];
-    enter(c, entry - 4, 0xB64640u, 0xCCFA6Bu);  // Matrix_BuildRotationX
+    enter(c, entry - 4, game::exe::fn::ship::moveRamps, game::exe::fn::shared::fn_CCFA50 + 0x1B);  // Matrix_BuildRotationX
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCCF960, "lanec_shared", "sub_CCF960", enter_CCF960},
-    {0xCCFA50, "lanec_shared", "sub_CCFA50", enter_CCFA50},
+    {s32(game::exe::fn::shared::fn_CCF960), "lanec_shared", "sub_CCF960", enter_CCF960},
+    {s32(game::exe::fn::shared::fn_CCFA50), "lanec_shared", "sub_CCFA50", enter_CCFA50},
 };
 const bool installed = install(rows);
 }  // namespace

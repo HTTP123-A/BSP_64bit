@@ -265,7 +265,7 @@ void touches() {
 void creation() {
     compare("create, use and end a world", 0xC420E0, 60, [](Run& go, Random& r) -> std::string {
         makeWorld();                                                      // sets up the engine without worlds
-        auto* e = x32::gp<Engine>(global<u32>(calls::kEngine));
+        auto* e = x32::gp<Engine>(global<u32>(::game::exe::var::physics::engine));
         e->scheduler->threads = 2 + r.below(2);
         auto* d = fresh<float>(16);
         for (int i = 0; i < 16; ++i) d[i] = r.number(0.1f, 0.9f);
@@ -459,7 +459,7 @@ void fragments() {
         go.prepare(0x407C70, 0);
         auto* battle = fresh<u32>(8);
         battle[6] = addressOf(w);
-        global<u32>(calls::kBattle) = addressOf(battle);
+        global<u32>(::game::exe::var::theGame) = addressOf(battle);
         auto* table = fresh<u32>(0x20);
         table[calls::kBoxOfPart] = kBoxFunction;
         auto* list = fresh<u32>(8);
@@ -646,7 +646,7 @@ void halves() {
         go.prepare(0x407C70, 0);
         auto* battle = fresh<u32>(8);
         battle[6] = addressOf(w);
-        global<u32>(calls::kBattle) = addressOf(battle);
+        global<u32>(::game::exe::var::theGame) = addressOf(battle);
         auto* settings = fresh<float>(0x1DB);
         settings[6] = r.number(0.1f, 2);
         global<u32>(0xF8753C) = addressOf(settings);

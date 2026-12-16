@@ -5,11 +5,11 @@
 #include "xships803b80e_types.h"
 
 namespace game::xships803b80e {
-constexpr u32 kTable_SessionMessage97 = 0xD02D1C;   // table of functions
-inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(0xE188A8);
-inline float& g_F874B8 = global<float>(0xF874B8);
+constexpr u32 kTable_SessionMessage97 = game::exe::var::rdata::rdata_D02D1C;   // table of functions
+inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(game::exe::var::theGame);
+inline float& g_F874B8 = global<float>(game::exe::var::ship::lookNow);
 namespace exe {
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, 0x779FC0, self, {a1, a2}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
 }
 }

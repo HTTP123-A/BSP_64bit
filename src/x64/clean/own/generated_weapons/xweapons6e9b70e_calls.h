@@ -5,15 +5,15 @@
 #include "xweapons6e9b70e_types.h"
 
 namespace game::xweapons6e9b70e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_BulletClassCache = 0xCFA42C;   // table of functions
-inline Ref<Object_1>& g_E199A8 = global<Ref<Object_1>>(0xE199A8);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_BulletClassCache = game::exe::var::rdata::rdata_CFA42C;   // table of functions
+inline Ref<Object_1>& g_E199A8 = global<Ref<Object_1>>(game::exe::var::data::data_E199A8);
 namespace exe {
-inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, 0xBD0C30, self, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(0x415350, 0); }
-inline s32 BulletClassCache_Resize(Word self, Word a1) { return call<s32>(0x6E86F0, self, {a1}); }
-inline Object_1* BulletClassCache_Get(Word self) { return callVia<Object_1*>(k3_006E9B70, 0x6E9B70, self); }
-inline s32 BulletClass_Destruct(Word self) { return call<s32>(0x6E9E80, self); }
+inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline s32 BulletClassCache_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::shotClass::resizeCache, self, {a1}); }
+inline Object_1* BulletClassCache_Get(Word self) { return callVia<Object_1*>(k3_006E9B70, game::exe::fn::shotClass::cache, self); }
+inline s32 BulletClass_Destruct(Word self) { return call<s32>(game::exe::fn::weapons::BSP_BulletClass_Destruct, self); }
 }
 }

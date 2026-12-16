@@ -29,7 +29,7 @@ u8 OptionsMenu_ApplyPendingInterface(OptionsMenu* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x689820, "auto_menu", "OptionsMenu_ApplyPendingInterface", GAME_MEMBER(OptionsMenu_ApplyPendingInterface)},
+    {EXE_ROW(fn::menu::OptionsMenu_ApplyPendingInterface), "auto_menu", "OptionsMenu_ApplyPendingInterface", GAME_MEMBER(OptionsMenu_ApplyPendingInterface)},
 };
 const bool installed = install(rows);
 }  // namespace

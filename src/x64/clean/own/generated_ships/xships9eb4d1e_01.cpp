@@ -156,11 +156,11 @@ void DYN_ConvexHull_CompactVertices(s32 extra, s32* to, float* to2, Object_11* o
 void enter_C32510(Cpu& c) { enterPrivate(c, 4, [&] { return DYN_ConvexHull_CompactVertices(incoming<s32>(c.eax), incoming<s32*>(c.esi), incomingArgument<float*>(c, 0), incomingArgument<Object_11*>(c, 1), incomingArgument<s32*>(c, 2), incomingArgument<s32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x9FE120, "auto_ships", "Entity_IsShip", GAME_MEMBER(Entity_IsShip)},
-    {0xC31EA0, "auto_ships", "function_C31EA0", GAME_MEMBER(function_C31EA0)},
-    {0xC31F20, "auto_ships", "function_C31F20", GAME_MEMBER(function_C31F20)},
-    {0xC32050, "auto_ships", "function_C32050", GAME_MEMBER(function_C32050)},
-    {0xC32510, "auto_ships", "DYN_ConvexHull_CompactVertices", enter_C32510},
+    {EXE_ROW(fn::ships::Entity_IsShip), "auto_ships", "Entity_IsShip", GAME_MEMBER(Entity_IsShip)},
+    {EXE_ROW(fn::ships::function_C31EA0), "auto_ships", "function_C31EA0", GAME_MEMBER(function_C31EA0)},
+    {EXE_ROW(fn::ships::fn_C31F20), "auto_ships", "function_C31F20", GAME_MEMBER(function_C31F20)},
+    {EXE_ROW(fn::ships::fn_C32050), "auto_ships", "function_C32050", GAME_MEMBER(function_C32050)},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_CompactVertices_00C32510), "auto_ships", "DYN_ConvexHull_CompactVertices", enter_C32510},
 };
 extern "C" const x32::Fn k3a_00C31F20 = GAME_MEMBER(function_C31F20); extern "C" void k3_00C31F20(x32::Cpu& c) { k3a_00C31F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C32050 = GAME_MEMBER(function_C32050); extern "C" void k3_00C32050(x32::Cpu& c) { k3a_00C32050(c); }   // K3 direct target

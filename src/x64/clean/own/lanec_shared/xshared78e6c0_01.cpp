@@ -1,6 +1,7 @@
 // xshared78e6c0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared78e6c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared78e6c0 {
 namespace {
@@ -96,7 +97,7 @@ s32 function_78F540(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 24)));
@@ -345,7 +346,7 @@ void GoAroundModifier_WriteBits(GoAroundModifier* self, BitCursor* bitCursor) {
         auto* child_182 = self->field_18.get();
         if (!child_182 || value2 >= u32(self->field_1C - s32(addressOf(child_182)) >> 3)) break;
         exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_18, s32(value2) * 8), 0, 1, 256.0f, 18);
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_18, s32(value2) * 8 + 4), 0, 1, 0x461c4000, 18);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_18, s32(value2) * 8 + 4), 0, 1, s32(floatBits(1e+04f)), 18);
         ++value2;
     }
     auto* child_28 = self->field_28.get();
@@ -419,32 +420,34 @@ s32 ReconList_PayloadAt(ReconList* self, s32 index) {
 }
 
 x32::Rep rows[] = {
-    {0x78E6C0, "lanec_shared", "function_78E6C0", GAME_STDCALL(function_78E6C0)},
-    {0x78E6D0, "lanec_shared", "function_78E6D0", GAME_STDCALL(function_78E6D0)},
-    {0x78E6E0, "lanec_shared", "function_78E6E0", GAME_STDCALL(function_78E6E0)},
-    {0x78E6F0, "lanec_shared", "function_78E6F0", GAME_STDCALL(function_78E6F0)},
-    {0x78E700, "lanec_shared", "function_78E700", GAME_STDCALL(function_78E700)},
-    {0x78E710, "lanec_shared", "function_78E710", GAME_STDCALL(function_78E710)},
-    {0x78E720, "lanec_shared", "function_78E720", GAME_STDCALL(function_78E720)},
-    {0x78E730, "lanec_shared", "modifier_write_noop", GAME_STDCALL(modifier_write_noop)},
-    {0x78E740, "lanec_shared", "modifier_read_noop", GAME_STDCALL(modifier_read_noop)},
-    {0x78E750, "lanec_shared", "function_78E750", GAME_STDCALL(function_78E750)},
-    {0x78E760, "lanec_shared", "modifier_type_zero", GAME_STDCALL(modifier_type_zero)},
-    {0x78E800, "lanec_shared", "OrbitInputModifier_GetTypeId", GAME_STDCALL(OrbitInputModifier_GetTypeId)},
-    {0x78E810, "lanec_shared", "function_78E810", GAME_STDCALL(function_78E810)},
-    {0x78E820, "lanec_shared", "function_78E820", GAME_STDCALL(function_78E820)},
-    {0x78E8A0, "lanec_shared", "function_78E8A0", GAME_STDCALL(function_78E8A0)},
-    {0x78EAA0, "lanec_shared", "descriptor_identity", GAME_MEMBER(descriptor_identity)},
-    {0x78F540, "lanec_shared", "function_78F540", GAME_MEMBER(function_78F540)},
-    {0x78FA50, "lanec_shared", "function_78FA50", GAME_MEMBER(function_78FA50)},
-    {0x78FA60, "lanec_shared", "function_78FA60", GAME_MEMBER(function_78FA60)},
-    {0x78FA70, "lanec_shared", "function_78FA70", GAME_MEMBER(function_78FA70)},
-    {0x7905B0, "lanec_shared", "Camera_OrbitPointFromAngles", GAME_REGISTERS(Camera_OrbitPointFromAngles)},
-    {0x7906E0, "lanec_shared", "Camera_DebugDrawOrbitSector", GAME_REGISTERS(Camera_DebugDrawOrbitSector)},
-    {0x791620, "lanec_shared", "function_791620", GAME_MEMBER(function_791620)},
-    {0x7918B0, "lanec_shared", "GoAroundModifier_WriteBits", GAME_MEMBER(GoAroundModifier_WriteBits)},
-    {0x793380, "lanec_shared", "ReconList_PayloadAt", GAME_MEMBER(ReconList_PayloadAt)},
+    {EXE_ROW(fn::shared::function_78E6C0), "lanec_shared", "function_78E6C0", GAME_STDCALL(function_78E6C0)},
+    {EXE_ROW(fn::shared::function_78E6D0), "lanec_shared", "function_78E6D0", GAME_STDCALL(function_78E6D0)},
+    {EXE_ROW(fn::shared::function_78E6E0), "lanec_shared", "function_78E6E0", GAME_STDCALL(function_78E6E0)},
+    {EXE_ROW(fn::shared::function_78E6F0), "lanec_shared", "function_78E6F0", GAME_STDCALL(function_78E6F0)},
+    {EXE_ROW(fn::shared::function_78E700), "lanec_shared", "function_78E700", GAME_STDCALL(function_78E700)},
+    {EXE_ROW(fn::shared::function_78E710), "lanec_shared", "function_78E710", GAME_STDCALL(function_78E710)},
+    {EXE_ROW(fn::shared::function_78E720), "lanec_shared", "function_78E720", GAME_STDCALL(function_78E720)},
+    {EXE_ROW(fn::shared::modifier_write_noop), "lanec_shared", "modifier_write_noop", GAME_STDCALL(modifier_write_noop)},
+    {EXE_ROW(fn::shared::modifier_read_noop), "lanec_shared", "modifier_read_noop", GAME_STDCALL(modifier_read_noop)},
+    {EXE_ROW(fn::shared::function_78E750), "lanec_shared", "function_78E750", GAME_STDCALL(function_78E750)},
+    {EXE_ROW(fn::shared::modifier_type_zero), "lanec_shared", "modifier_type_zero", GAME_STDCALL(modifier_type_zero)},
+    {EXE_ROW(fn::shared::OrbitInputModifier_GetTypeId), "lanec_shared", "OrbitInputModifier_GetTypeId", GAME_STDCALL(OrbitInputModifier_GetTypeId)},
+    {EXE_ROW(fn::shared::function_78E810), "lanec_shared", "function_78E810", GAME_STDCALL(function_78E810)},
+    {EXE_ROW(fn::shared::function_78E820), "lanec_shared", "function_78E820", GAME_STDCALL(function_78E820)},
+    {EXE_ROW(fn::shared::function_78E8A0), "lanec_shared", "function_78E8A0", GAME_STDCALL(function_78E8A0)},
+    {EXE_ROW(fn::shared::descriptor_identity), "lanec_shared", "descriptor_identity", GAME_MEMBER(descriptor_identity)},
+    {EXE_ROW(fn::script::fn_78F540), "lanec_shared", "function_78F540", GAME_MEMBER(function_78F540)},
+    {EXE_ROW(fn::shared::function_78FA50), "lanec_shared", "function_78FA50", GAME_MEMBER(function_78FA50)},
+    {EXE_ROW(fn::shared::function_78FA60), "lanec_shared", "function_78FA60", GAME_MEMBER(function_78FA60)},
+    {EXE_ROW(fn::shared::function_78FA70), "lanec_shared", "function_78FA70", GAME_MEMBER(function_78FA70)},
+    {EXE_ROW(fn::camera::BSP_Camera_OrbitPointFromAngles), "lanec_shared", "Camera_OrbitPointFromAngles", GAME_REGISTERS(Camera_OrbitPointFromAngles)},
+    {EXE_ROW(fn::render::BSP_Camera_DebugDrawOrbitSector), "lanec_shared", "Camera_DebugDrawOrbitSector", GAME_REGISTERS(Camera_DebugDrawOrbitSector)},
+    {EXE_ROW(fn::shared::function_791620), "lanec_shared", "function_791620", GAME_MEMBER(function_791620)},
+    {EXE_ROW(fn::shared::GoAroundModifier_WriteBits), "lanec_shared", "GoAroundModifier_WriteBits", GAME_MEMBER(GoAroundModifier_WriteBits)},
+    {EXE_ROW(fn::weapons::BSP_ReconList_PayloadAt), "lanec_shared", "ReconList_PayloadAt", GAME_MEMBER(ReconList_PayloadAt)},
 };
+extern "C" const x32::Fn k3a_0078F540 = GAME_MEMBER(function_78F540); extern "C" void k3_0078F540(x32::Cpu& c) { k3a_0078F540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007905B0 = GAME_REGISTERS(Camera_OrbitPointFromAngles); extern "C" void k3_007905B0(x32::Cpu& c) { k3a_007905B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

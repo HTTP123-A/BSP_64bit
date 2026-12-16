@@ -206,18 +206,18 @@ s32 GameAllocator_GetSingleton() {
 }
 
 x32::Rep rows[] = {
-    {0xBBC4E0, "auto_mixed", "ProceduralFactorySlot_DestroyAndClear", GAME_MEMBER(ProceduralFactorySlot_DestroyAndClear)},
-    {0xBBC520, "auto_mixed", "ProceduralFactoryTable_Destroy", GAME_MEMBER(ProceduralFactoryTable_Destroy)},
-    {0xBBC5D0, "auto_mixed", "GlobalObject_Destroy_01090900", GAME_STDCALL(GlobalObject_Destroy_01090900)},
-    {0xBC6490, "auto_mixed", "function_BC6490", GAME_MEMBER(function_BC6490)},
-    {0xBC7A50, "auto_mixed", "function_BC7A50", GAME_MEMBER(function_BC7A50)},
-    {0xBC7B80, "auto_mixed", "function_BC7B80", GAME_MEMBER(function_BC7B80)},
-    {0xBCFCA0, "auto_mixed", "SingletonLifetime_Unregister", GAME_MEMBER(SingletonLifetime_Unregister)},
-    {0xBD0C30, "auto_mixed", "SingletonLifetime_Register", GAME_MEMBER(SingletonLifetime_Register)},
-    {0xBD11F0, "auto_mixed", "GameAllocator_AllocateBlock", GAME_MEMBER(GameAllocator_AllocateBlock)},
-    {0xBD13A0, "auto_mixed", "GameAllocator_PushFreeBlock", GAME_MEMBER(GameAllocator_PushFreeBlock)},
-    {0xBD15D0, "auto_mixed", "GameAllocator_Destroy", GAME_MEMBER(GameAllocator_Destroy)},
-    {0xBD1680, "auto_mixed", "GameAllocator_GetSingleton", GAME_STDCALL(GameAllocator_GetSingleton)},
+    {EXE_ROW(fn::mixed::ProceduralFactorySlot_DestroyAndClear), "auto_mixed", "ProceduralFactorySlot_DestroyAndClear", GAME_MEMBER(ProceduralFactorySlot_DestroyAndClear)},
+    {EXE_ROW(fn::other::BSP_ProceduralFactoryTable_Destroy), "auto_mixed", "ProceduralFactoryTable_Destroy", GAME_MEMBER(ProceduralFactoryTable_Destroy)},
+    {EXE_ROW(fn::other::BSP_GlobalObject_Destroy_01090900), "auto_mixed", "GlobalObject_Destroy_01090900", GAME_STDCALL(GlobalObject_Destroy_01090900)},
+    {EXE_ROW(fn::mixed::function_BC6490), "auto_mixed", "function_BC6490", GAME_MEMBER(function_BC6490)},
+    {EXE_ROW(fn::shared::fn_BC7A50), "auto_mixed", "function_BC7A50", GAME_MEMBER(function_BC7A50)},
+    {EXE_ROW(fn::mixed::function_BC7B80), "auto_mixed", "function_BC7B80", GAME_MEMBER(function_BC7B80)},
+    {EXE_ROW(fn::shared::forgetSingleton), "auto_mixed", "SingletonLifetime_Unregister", GAME_MEMBER(SingletonLifetime_Unregister)},
+    {EXE_ROW(fn::scene::endSingleton), "auto_mixed", "SingletonLifetime_Register", GAME_MEMBER(SingletonLifetime_Register)},
+    {EXE_ROW(fn::other::BSP_GameAllocator_AllocateBlock), "auto_mixed", "GameAllocator_AllocateBlock", GAME_MEMBER(GameAllocator_AllocateBlock)},
+    {EXE_ROW(fn::other::BSP_GameAllocator_PushFreeBlock), "auto_mixed", "GameAllocator_PushFreeBlock", GAME_MEMBER(GameAllocator_PushFreeBlock)},
+    {EXE_ROW(fn::mixed::GameAllocator_Destroy), "auto_mixed", "GameAllocator_Destroy", GAME_MEMBER(GameAllocator_Destroy)},
+    {EXE_ROW(fn::app::BSP_GameAllocator_GetSingleton), "auto_mixed", "GameAllocator_GetSingleton", GAME_STDCALL(GameAllocator_GetSingleton)},
 };
 extern "C" const x32::Fn k3a_00BBC520 = GAME_MEMBER(ProceduralFactoryTable_Destroy); extern "C" void k3_00BBC520(x32::Cpu& c) { k3a_00BBC520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBC5D0 = GAME_STDCALL(GlobalObject_Destroy_01090900); extern "C" void k3_00BBC5D0(x32::Cpu& c) { k3a_00BBC5D0(c); }   // K3 direct target

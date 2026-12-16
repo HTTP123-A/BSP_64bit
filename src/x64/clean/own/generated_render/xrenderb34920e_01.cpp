@@ -131,7 +131,7 @@ String* ShaderField_ConstructComponentSwizzle(ShaderField* self, String* string)
     s32 value2{};
     switch (value) {
     case 0: {
-        value2 = 0xceb488;
+        value2 = game::exe::var::rdata::rdata_CEB488;
         break;
     }
     case 1: {
@@ -174,7 +174,7 @@ void ShaderSource_AppendCStringLine(ShaderSource* self, s32 arg1) {
     exe::NativeString_Resize(&string, 1, 1);
     auto* characters2 = string.characters.get();
     const s32 length3 = string.length;
-    if (characters2) std::memcpy(characters2, pointer<void>(0xCE4390u), u32(length3 + 1));
+    if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::rdata::rdata_CE4390), u32(length3 + 1));
     if (length3 != 0) {
         const s32 value_02 = self->field_0;
         exe::NativeString_Resize(self, length3 + value_02, 1);
@@ -200,7 +200,7 @@ void ShaderSource_AppendStringLine(ShaderSource* self, Object_15* object) {
     exe::NativeString_Resize(&string, 1, 1);
     auto* characters = string.characters.get();
     const s32 length2 = string.length;
-    if (characters) std::memcpy(characters, pointer<void>(0xCE4390u), u32(length2 + 1));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_CE4390), u32(length2 + 1));
     if (length2 != 0) {
         const s32 value_03 = self->field_0;
         exe::NativeString_Resize(self, value_03 + length2, 1);
@@ -312,18 +312,18 @@ ShaderBuilder* ShaderBuilder_ConstructNativeStorage(ShaderBuilder* self) {
 void enter_B34AA0(Cpu& c) { enterPrivate(c, 1, [&] { return ShaderBuilder_AppendInterpolatorMapping(incoming<ShaderBuilder*>(c.ecx), incoming<ShaderBuilder*>(c.eax), incomingArgument<Object_7*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xB34920, "auto_render", "ShaderBuilder_ApplyDescriptorRenderStates", GAME_STDCALL(ShaderBuilder_ApplyDescriptorRenderStates)},
-    {0xB34A50, "auto_render", "ShaderInterpolatorWordArray_Resize", GAME_MEMBER(ShaderInterpolatorWordArray_Resize)},
-    {0xB34AA0, "auto_render", "ShaderBuilder_AppendInterpolatorMapping", enter_B34AA0},
-    {0xB34C80, "auto_render", "ShaderBinaryCacheRecord_Destroy", GAME_MEMBER(ShaderBinaryCacheRecord_Destroy)},
-    {0xB34CC0, "auto_render", "PooledStringAt14_ReleaseStorage", GAME_MEMBER(PooledStringAt14_ReleaseStorage)},
-    {0xB34E20, "auto_render", "ShaderField_ConstructNamed", GAME_MEMBER(ShaderField_ConstructNamed)},
-    {0xB34E90, "auto_render", "ShaderField_ConstructComponentSwizzle", GAME_MEMBER(ShaderField_ConstructComponentSwizzle)},
-    {0xB34F20, "auto_render", "ShaderSource_AppendCStringLine", GAME_MEMBER(ShaderSource_AppendCStringLine)},
-    {0xB35030, "auto_render", "ShaderSource_AppendStringLine", GAME_MEMBER(ShaderSource_AppendStringLine)},
-    {0xB352B0, "auto_render", "ShaderBinaryCache_Destroy", GAME_MEMBER(ShaderBinaryCache_Destroy)},
-    {0xB35340, "auto_render", "ShaderBinaryCache_LoadRecords", GAME_MEMBER(ShaderBinaryCache_LoadRecords)},
-    {0xB354D0, "auto_render", "ShaderBuilder_ConstructNativeStorage", GAME_MEMBER(ShaderBuilder_ConstructNativeStorage)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_ApplyDescriptorRenderStates), "auto_render", "ShaderBuilder_ApplyDescriptorRenderStates", GAME_STDCALL(ShaderBuilder_ApplyDescriptorRenderStates)},
+    {EXE_ROW(fn::render::ShaderInterpolatorWordArray_Resize), "auto_render", "ShaderInterpolatorWordArray_Resize", GAME_MEMBER(ShaderInterpolatorWordArray_Resize)},
+    {s32(game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorMapping), "auto_render", "ShaderBuilder_AppendInterpolatorMapping", enter_B34AA0},
+    {EXE_ROW(fn::render::BSP_ShaderBinaryCacheRecord_Destroy), "auto_render", "ShaderBinaryCacheRecord_Destroy", GAME_MEMBER(ShaderBinaryCacheRecord_Destroy)},
+    {EXE_ROW(fn::render::PooledStringAt14_ReleaseStorage), "auto_render", "PooledStringAt14_ReleaseStorage", GAME_MEMBER(PooledStringAt14_ReleaseStorage)},
+    {EXE_ROW(fn::render::BSP_ShaderField_ConstructNamed), "auto_render", "ShaderField_ConstructNamed", GAME_MEMBER(ShaderField_ConstructNamed)},
+    {EXE_ROW(fn::render::BSP_ShaderField_ConstructComponentSwizzle), "auto_render", "ShaderField_ConstructComponentSwizzle", GAME_MEMBER(ShaderField_ConstructComponentSwizzle)},
+    {EXE_ROW(fn::render::BSP_ShaderSource_AppendCStringLine), "auto_render", "ShaderSource_AppendCStringLine", GAME_MEMBER(ShaderSource_AppendCStringLine)},
+    {EXE_ROW(fn::render::BSP_ShaderSource_AppendStringLine), "auto_render", "ShaderSource_AppendStringLine", GAME_MEMBER(ShaderSource_AppendStringLine)},
+    {EXE_ROW(fn::render::BSP_ShaderBinaryCache_Destroy), "auto_render", "ShaderBinaryCache_Destroy", GAME_MEMBER(ShaderBinaryCache_Destroy)},
+    {EXE_ROW(fn::render::BSP_ShaderBinaryCache_LoadRecords), "auto_render", "ShaderBinaryCache_LoadRecords", GAME_MEMBER(ShaderBinaryCache_LoadRecords)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_ConstructNativeStorage), "auto_render", "ShaderBuilder_ConstructNativeStorage", GAME_MEMBER(ShaderBuilder_ConstructNativeStorage)},
 };
 extern "C" const x32::Fn k3a_00B34E20 = GAME_MEMBER(ShaderField_ConstructNamed); extern "C" void k3_00B34E20(x32::Cpu& c) { k3a_00B34E20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B34E90 = GAME_MEMBER(ShaderField_ConstructComponentSwizzle); extern "C" void k3_00B34E90(x32::Cpu& c) { k3a_00B34E90(c); }   // K3 direct target

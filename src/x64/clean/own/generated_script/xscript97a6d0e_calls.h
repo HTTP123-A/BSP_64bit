@@ -4,10 +4,10 @@
 #include "xscript97a6d0e_types.h"
 
 namespace game::xscript97a6d0e {
-constexpr u32 kTable_KillSubscription = 0xD1AF88;   // table of functions
+constexpr u32 kTable_KillSubscription = game::exe::var::rdata::subscriptionVtable;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 function_971840(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x971840, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_9719E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x9719E0, self, {a1, a2, a3, a4, a5}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 function_971840(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_971840, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_9719E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_9719E0, self, {a1, a2, a3, a4, a5}); }
 }
 }

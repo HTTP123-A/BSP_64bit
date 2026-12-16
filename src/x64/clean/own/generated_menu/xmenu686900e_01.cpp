@@ -16,7 +16,7 @@ void function_686900() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -394,17 +394,17 @@ void enter_68A160(Cpu& c) { enterPrivate(c, 0, [&] { return InGameInterface_Upda
 void enter_68A1F0(Cpu& c) { enterPrivate(c, 0, [&] { return InGameInterface_UpdateScreen9CSpectate(incoming<InGameInterface*>(c.ecx), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0x686900, "auto_menu", "function_686900", GAME_STDCALL(function_686900)},
-    {0x686C90, "auto_menu", "MainMenu_Destroy", GAME_MEMBER(MainMenu_Destroy)},
-    {0x687860, "auto_menu", "MenuManager_HasScreen", GAME_MEMBER(MenuManager_HasScreen)},
-    {0x689A10, "auto_menu", "OptionsMenu_Destroy", GAME_MEMBER(OptionsMenu_Destroy)},
-    {0x689C00, "auto_menu", "AttractScreen_Deactivate", GAME_MEMBER(AttractScreen_Deactivate)},
-    {0x689CC0, "auto_menu", "Game_UpdateBlockingScreen", GAME_MEMBER(Game_UpdateBlockingScreen)},
-    {0x689D90, "auto_menu", "AttractScreen_Construct", GAME_MEMBER(AttractScreen_Construct)},
-    {0x68A160, "auto_menu", "InGameInterface_UpdateScreen98Spectate", enter_68A160},
-    {0x68A1F0, "auto_menu", "InGameInterface_UpdateScreen9CSpectate", enter_68A1F0},
-    {0x68A9C0, "auto_menu", "InGameInterface_ApplyPendingLevelChange", GAME_MEMBER(InGameInterface_ApplyPendingLevelChange)},
-    {0x68AAD0, "auto_menu", "InGameInterface_PushControlledUnitRequest", GAME_MEMBER(InGameInterface_PushControlledUnitRequest)},
+    {EXE_ROW(fn::menu::function_686900), "auto_menu", "function_686900", GAME_STDCALL(function_686900)},
+    {EXE_ROW(fn::menu::MainMenu_Destroy), "auto_menu", "MainMenu_Destroy", GAME_MEMBER(MainMenu_Destroy)},
+    {EXE_ROW(fn::hud::BSP_MenuManager_HasScreen), "auto_menu", "MenuManager_HasScreen", GAME_MEMBER(MenuManager_HasScreen)},
+    {EXE_ROW(fn::menu::OptionsMenu_Destroy), "auto_menu", "OptionsMenu_Destroy", GAME_MEMBER(OptionsMenu_Destroy)},
+    {EXE_ROW(fn::menu::AttractScreen_Deactivate), "auto_menu", "AttractScreen_Deactivate", GAME_MEMBER(AttractScreen_Deactivate)},
+    {EXE_ROW(fn::menu::Game_UpdateBlockingScreen), "auto_menu", "Game_UpdateBlockingScreen", GAME_MEMBER(Game_UpdateBlockingScreen)},
+    {EXE_ROW(fn::other::BSP_AttractScreen_Construct), "auto_menu", "AttractScreen_Construct", GAME_MEMBER(AttractScreen_Construct)},
+    {s32(game::exe::fn::other::BSP_InGameInterface_UpdateScreen98Spectate), "auto_menu", "InGameInterface_UpdateScreen98Spectate", enter_68A160},
+    {s32(game::exe::fn::other::BSP_InGameInterface_UpdateScreen9CSpectate), "auto_menu", "InGameInterface_UpdateScreen9CSpectate", enter_68A1F0},
+    {EXE_ROW(fn::other::BSP_InGameInterface_ApplyPendingLevelChange), "auto_menu", "InGameInterface_ApplyPendingLevelChange", GAME_MEMBER(InGameInterface_ApplyPendingLevelChange)},
+    {EXE_ROW(fn::other::BSP_InGameInterface_PushControlledUnitRequest), "auto_menu", "InGameInterface_PushControlledUnitRequest", GAME_MEMBER(InGameInterface_PushControlledUnitRequest)},
 };
 extern "C" const x32::Fn k3a_00687860 = GAME_MEMBER(MenuManager_HasScreen); extern "C" void k3_00687860(x32::Cpu& c) { k3a_00687860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00689D90 = GAME_MEMBER(AttractScreen_Construct); extern "C" void k3_00689D90(x32::Cpu& c) { k3a_00689D90(c); }   // K3 direct target

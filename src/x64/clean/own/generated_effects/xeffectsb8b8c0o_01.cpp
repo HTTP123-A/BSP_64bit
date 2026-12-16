@@ -74,7 +74,7 @@ void enter_B8D150(Cpu& c) {
     memory<u32>(esi + 0x1BC) = edi;
     if ((memory<u8>(edi + 0x5C) & 2) != 0) goto atB8D18B;
     ecx = edi;
-    enter(c, entry - 0x38, 0xB6DB70u, 0xB8D18Bu);  // Transform_RefreshWorldMatrix
+    enter(c, entry - 0x38, game::exe::fn::node::refreshWorld, game::exe::fn::effects::updateFlare + 0x3B);  // Transform_RefreshWorldMatrix
 atB8D18B:
     { const u8 result = u8(memory<u8>(esi + 0x5C) & 2); zero = result == 0; }
     { const u32 bits = memory<u32>(edi + 0x120); x0 = {}; x0.u[0] = bits; }
@@ -85,7 +85,7 @@ atB8D18B:
     word24 = x0.u[0];
     if (!zero) goto atB8D1C2;
     ecx = esi;
-    enter(c, entry - 0x38, 0xB6DB70u, 0xB8D1C2u);  // Transform_RefreshWorldMatrix
+    enter(c, entry - 0x38, game::exe::fn::node::refreshWorld, game::exe::fn::effects::updateFlare + 0x72);  // Transform_RefreshWorldMatrix
 atB8D1C2:
     fpu.push(memory<float>(esi + 0x120));
     word3C = ebx;
@@ -118,14 +118,14 @@ atB8D1C2:
     wordC = x0.u[0];
     { const u32 bits = memory<u32>(ebp + 8); x0 = {}; x0.u[0] = bits; }
     word8 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     word4 = x0.u[0];
-    enter(c, entry - 0x40, 0xB70490u, 0xB8D257u);  // Camera_GetViewProjectionMatrix
+    enter(c, entry - 0x40, game::exe::fn::planes::viewOfCamera, game::exe::fn::effects::updateFlare + 0x107);  // Camera_GetViewProjectionMatrix
     word44 = eax;
     eax = entry - 0x20;
     word48 = eax;
     ecx = entry - 0x10;
-    enter(c, entry - 0x48, 0xB62D10u, 0xB8D266u);  // Vector4f_Transform
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_Vector4f_Transform, game::exe::fn::effects::updateFlare + 0x116);  // Vector4f_Transform
     fpu.push(memory<float>(eax));
     memory<float>(esi + 0x1AC) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -150,11 +150,11 @@ atB8D1C2:
     memory<float>(esi + 0x1A8) = float(fpu.pop());
     if ((memory<u8>(edi + 0x5C) & 2) != 0) goto atB8D2D2;
     ecx = edi;
-    enter(c, entry - 0x40, 0xB6DB70u, 0xB8D2D2u);  // Transform_RefreshWorldMatrix
+    enter(c, entry - 0x40, game::exe::fn::node::refreshWorld, game::exe::fn::effects::updateFlare + 0x182);  // Transform_RefreshWorldMatrix
 atB8D2D2:
     edx = ebp;
     ecx = entry - 0x10;
-    enter(c, entry - 0x40, 0x419510u, 0xB8D2DDu);  // Vector3f_Normalize
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_Vector3f_Normalize, game::exe::fn::effects::updateFlare + 0x18D);  // Vector3f_Normalize
     fpu.push(memory<float>(eax + 4));
     fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x114));
     ecx = esi;
@@ -165,37 +165,37 @@ atB8D2D2:
     fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x118));
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     memory<float>(esi + 0x1DC) = float(fpu.pop());
-    enter(c, entry - 0x40, 0xB8B3B0u, 0xB8D308u);  // Flare_EdgeFade
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_Flare_EdgeFade, game::exe::fn::effects::updateFlare + 0x1B8);  // Flare_EdgeFade
     part<float>(arg1, 0) = float(fpu.pop());
-    enter(c, entry - 0x40, 0xB8B350u, 0xB8D311u);  // Flare_CentreWeight
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_Flare_CentreWeight, game::exe::fn::effects::updateFlare + 0x1C1);  // Flare_CentreWeight
     fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
     ecx = esi;
     part<float>(word30, 0) = float(fpu.pop());
-    enter(c, entry - 0x40, 0xB8BDD0u, 0xB8D320u);  // Flare_UpdateBillboardGeometry
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_Flare_UpdateBillboardGeometry, game::exe::fn::effects::updateFlare + 0x1D0);  // Flare_UpdateBillboardGeometry
     ecx = memory<u32>(esi + 0x1D0);
     if (ecx == 0) goto atB8D3E7;
     if (memory<u32>(esi + 0x1D4) == 0) goto atB8D3E7;
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x14);
-    enter(c, entry - 0x40, eax, 0xB8D342u);
+    enter(c, entry - 0x40, eax, game::exe::fn::effects::updateFlare + 0x1F2);
     ecx = memory<u32>(esi + 0x1D4);
     edx = memory<u32>(ecx);
     edi = eax;
     eax = memory<u32>(edx + 0x14);
-    enter(c, entry - 0x40, eax, 0xB8D351u);
+    enter(c, entry - 0x40, eax, game::exe::fn::effects::updateFlare + 0x201);
     { const u32 result = u32(eax); carry = false; zero = result == 0; }
     if (carry || zero) goto atB8D3E7;
     { const u32 result = u32(edi); less = s32(result) < 0; }
     arg1 = edi;
     fpu.push(part<s32>(arg1, 0));
     if (!less) goto atB8D36B;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 atB8D36B:
     { const u32 result = u32(eax); less = s32(result) < 0; }
     arg1 = eax;
     fpu.push(part<s32>(arg1, 0));
     if (!less) goto atB8D37D;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 atB8D37D:
     fpu[1] = fpu.div(fpu[1], fpu[0]); fpu.drop();
     word44 = 0;
@@ -204,13 +204,13 @@ atB8D37D:
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
     fpu[0] = fpu.mul(fpu[0], part<float>(word30, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEFFA0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEFFA0));
     part<float>(word2C, 0) = float(fpu.pop());
     fpu.push(part<float>(word2C, 0));
     part<float>(word48, 0) = float(fpu.pop());
-    enter(c, entry - 0x48, 0xB6DA70u, 0xB8D3A6u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x48, game::exe::fn::node::setVisibility, game::exe::fn::effects::updateFlare + 0x256);  // SceneNode_SetVisibilityFactor
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
     fpu.push(0.0);
@@ -235,7 +235,7 @@ atB8D3E7:
     word48 = ecx;
     part<float>(word48, 0) = float(fpu.pop());
     ecx = esi;
-    enter(c, entry - 0x48, 0xB6DA70u, 0xB8D3F6u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x48, game::exe::fn::node::setVisibility, game::exe::fn::effects::updateFlare + 0x2A6);  // SceneNode_SetVisibilityFactor
     x0 = {};
     memory<u32>(esi + 0x184) = x0.u[0];
 atB8D401:
@@ -243,9 +243,9 @@ atB8D401:
     word48 = 0;
     ecx = esi;
     word30 = x0.u[0];
-    enter(c, entry - 0x48, 0xB74640u, 0xB8D412u);  // GeneratedModel_GetGeometry
+    enter(c, entry - 0x48, game::exe::fn::effects::geometry, game::exe::fn::effects::updateFlare + 0x2C2);  // GeneratedModel_GetGeometry
     ecx = eax;
-    enter(c, entry - 0x44, 0xB73260u, 0xB8D419u);  // Geometry_GetVertexStream
+    enter(c, entry - 0x44, game::exe::fn::effects::vertexStream, game::exe::fn::effects::updateFlare + 0x2C9);  // Geometry_GetVertexStream
     edi = eax;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x10);
@@ -254,7 +254,7 @@ atB8D401:
     word4C = 0;
     ecx = edi;
     word20 = edi;
-    enter(c, entry - 0x4C, eax, 0xB8D42Eu);
+    enter(c, entry - 0x4C, eax, game::exe::fn::effects::updateFlare + 0x2DE);
     ebx = 0;
     { const u32 left = memory<u32>(esi + 0x190), right = ebx, result = u32(left - right); carry = left < right; zero = result == 0; }
     ebp = eax;
@@ -271,7 +271,7 @@ atB8D440:
     word48 = ecx;
     ecx = esi;
     part<float>(word48, 0) = float(fpu.pop());
-    enter(c, entry - 0x48, 0xB8B8C0u, 0xB8D464u);  // FlareOwner_PlaceElement
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_FlareOwner_PlaceElement, game::exe::fn::effects::updateFlare + 0x314);  // FlareOwner_PlaceElement
 atB8D464:
     if (memory<u8>(edi + 5) == 0) goto atB8D493;
     fpu.push(part<float>(word30, 0));
@@ -288,7 +288,7 @@ atB8D493:
     word44 = edi;
     word48 = ebp;
     ecx = esi;
-    enter(c, entry - 0x48, 0xB8C8A0u, 0xB8D49Cu);  // Flare_WriteQuadProjected
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_Flare_WriteQuadProjected, game::exe::fn::effects::updateFlare + 0x34C);  // Flare_WriteQuadProjected
     goto atB8D544;
 atB8D4A1:
     if (eax != 2) goto atB8D4F6;
@@ -298,7 +298,7 @@ atB8D4A1:
     word48 = ecx;
     ecx = esi;
     part<float>(word48, 0) = float(fpu.pop());
-    enter(c, entry - 0x48, 0xB8B8C0u, 0xB8D4BCu);  // FlareOwner_PlaceElement
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_FlareOwner_PlaceElement, game::exe::fn::effects::updateFlare + 0x36C);  // FlareOwner_PlaceElement
 atB8D4BC:
     if (memory<u8>(edi + 5) == 0) goto atB8D4EB;
     fpu.push(part<float>(word30, 0));
@@ -315,7 +315,7 @@ atB8D4EB:
     word44 = edi;
     word48 = ebp;
     ecx = esi;
-    enter(c, entry - 0x48, 0xB8CC90u, 0xB8D4F4u);  // Flare_WriteQuadProjectedB
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_Flare_WriteQuadProjectedB, game::exe::fn::effects::updateFlare + 0x3A4);  // Flare_WriteQuadProjectedB
     goto atB8D544;
 atB8D4F6:
     if (memory<u8>(edi + 4) == 0) goto atB8D50C;
@@ -324,7 +324,7 @@ atB8D4F6:
     word48 = ecx;
     ecx = esi;
     part<float>(word48, 0) = float(fpu.pop());
-    enter(c, entry - 0x48, 0xB8B8C0u, 0xB8D50Cu);  // FlareOwner_PlaceElement
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_FlareOwner_PlaceElement, game::exe::fn::effects::updateFlare + 0x3BC);  // FlareOwner_PlaceElement
 atB8D50C:
     if (memory<u8>(edi + 5) == 0) goto atB8D53B;
     fpu.push(part<float>(word30, 0));
@@ -341,7 +341,7 @@ atB8D53B:
     word44 = edi;
     word48 = ebp;
     ecx = esi;
-    enter(c, entry - 0x48, 0xB8C6B0u, 0xB8D544u);  // Flare_WriteQuadColour
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_Flare_WriteQuadColour, game::exe::fn::effects::updateFlare + 0x3F4);  // Flare_WriteQuadColour
 atB8D544:
     ebx += 1;
     ebp += 0xA0u;
@@ -351,13 +351,13 @@ atB8D55D:
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x14);
     ecx = edi;
-    enter(c, entry - 0x40, eax, 0xB8D566u);
+    enter(c, entry - 0x40, eax, game::exe::fn::effects::updateFlare + 0x416);
     fpu.push(1.0);
     word44 = 0;
     word48 = ecx;
     ecx = esi;
     part<float>(word48, 0) = float(fpu.pop());
-    enter(c, entry - 0x48, 0xB6DA70u, 0xB8D575u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x48, game::exe::fn::node::setVisibility, game::exe::fn::effects::updateFlare + 0x425);  // SceneNode_SetVisibilityFactor
     ebp = word40;
     ebx = word3C;
 atB8D577:
@@ -367,8 +367,8 @@ atB8D577:
 }
 
 x32::Rep rows[] = {
-    {0xB8B8C0, "auto_effects", "FlareOwner_PlaceElement", enter_B8B8C0},
-    {0xB8D150, "auto_effects", "Flare_UpdateFromCachedOcclusionSamples", enter_B8D150},
+    {s32(game::exe::fn::other::BSP_FlareOwner_PlaceElement), "auto_effects", "FlareOwner_PlaceElement", enter_B8B8C0},
+    {s32(game::exe::fn::effects::updateFlare), "auto_effects", "Flare_UpdateFromCachedOcclusionSamples", enter_B8D150},
 };
 const bool installed = install(rows);
 }  // namespace

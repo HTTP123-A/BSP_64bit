@@ -16,7 +16,7 @@ void function_82BA50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -108,12 +108,12 @@ SettingsKeyedString* SettingsKeyedString_CopyConstruct(SettingsKeyedString* self
 }
 
 x32::Rep rows[] = {
-    {0x82BA50, "auto_script", "function_82BA50", GAME_STDCALL(function_82BA50)},
-    {0x82C6A0, "auto_script", "function_82C6A0", GAME_MEMBER(function_82C6A0)},
-    {0x82C6E0, "auto_script", "function_82C6E0", GAME_STDCALL(function_82C6E0)},
-    {0x82D7F0, "auto_script", "function_82D7F0", GAME_MEMBER(function_82D7F0)},
-    {0x839490, "auto_script", "SettingsRecord30_Assign", GAME_MEMBER(SettingsRecord30_Assign)},
-    {0x8397A0, "auto_script", "SettingsKeyedString_CopyConstruct", GAME_MEMBER(SettingsKeyedString_CopyConstruct)},
+    {EXE_ROW(fn::script::fn_82BA50), "auto_script", "function_82BA50", GAME_STDCALL(function_82BA50)},
+    {EXE_ROW(fn::script::fn_82C6A0), "auto_script", "function_82C6A0", GAME_MEMBER(function_82C6A0)},
+    {EXE_ROW(fn::script::fn_82C6E0), "auto_script", "function_82C6E0", GAME_STDCALL(function_82C6E0)},
+    {EXE_ROW(fn::script::fn_82D7F0), "auto_script", "function_82D7F0", GAME_MEMBER(function_82D7F0)},
+    {EXE_ROW(fn::other::BSP_SettingsRecord30_Assign), "auto_script", "SettingsRecord30_Assign", GAME_MEMBER(SettingsRecord30_Assign)},
+    {EXE_ROW(fn::other::BSP_SettingsKeyedString_CopyConstruct), "auto_script", "SettingsKeyedString_CopyConstruct", GAME_MEMBER(SettingsKeyedString_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_0082BA50 = GAME_STDCALL(function_82BA50); extern "C" void k3_0082BA50(x32::Cpu& c) { k3a_0082BA50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082C6A0 = GAME_MEMBER(function_82C6A0); extern "C" void k3_0082C6A0(x32::Cpu& c) { k3a_0082C6A0(c); }   // K3 direct target

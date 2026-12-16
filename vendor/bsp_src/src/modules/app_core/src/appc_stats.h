@@ -24,10 +24,10 @@ template <class R> inline R idiv(i32 n, R d) {
 template <class R, class E>
 u32 profiler_endframe_be34d0(E& e, u32 s) {
     i32 i = 1;
-    if ((i32)(e.r32(0xE15118) + e.r32(0x109CF18)) > 1) {
+    if ((i32)(e.r32(::game::exe::var::data::data_E15118) + e.r32(::game::exe::var::data::data_109CF18)) > 1) {
         double f;
         {
-            const u32 lo = e.r32(0x109DB48), hi = e.r32(0x109DB4C);
+            const u32 lo = e.r32(::game::exe::var::data::data_109DB48), hi = e.r32(::game::exe::var::data::data_109DB4C);
             const u64 b = (u64)lo | ((u64)hi << 32);
             std::memcpy(&f, &b, 8);
         }
@@ -48,7 +48,7 @@ u32 profiler_endframe_be34d0(E& e, u32 s) {
             e.w32(r3 + eo, 0);
             e.w32(r3 + eo + 4, 0);
             {
-                const u32 ref = e.r32(0x109D014) * 40u;
+                const u32 ref = e.r32(::game::exe::var::data::data_109D014) * 40u;
                 const u32 r4 = e.r32(s + 0x14);
                 const u32 bl = e.r32(eo + r4 + 0x10), bh = e.r32(eo + r4 + 0x14);
                 const u32 cl = e.r32(r4 + ref + 0x10), ch = e.r32(r4 + ref + 0x14);
@@ -59,7 +59,7 @@ u32 profiler_endframe_be34d0(E& e, u32 s) {
             {
                 const u32 r5 = e.r32(s + 0x14);
                 const u32 bl = e.r32(eo + r5 + 0x18);
-                const u32 ref = e.r32(0x109D014) * 40u;
+                const u32 ref = e.r32(::game::exe::var::data::data_109D014) * 40u;
                 const u32 bh = e.r32(eo + r5 + 0x1C);
                 const u32 cl = e.r32(r5 + ref + 0x10), ch = e.r32(r5 + ref + 0x14);
                 const int64_t d = (int64_t)((((u64)bh << 32) | bl) - (((u64)ch << 32) | cl));
@@ -70,15 +70,15 @@ u32 profiler_endframe_be34d0(E& e, u32 s) {
             so += 0x14;
             eo += 0x28;
             ++i;
-        } while (i < (i32)(e.r32(0xE15118) + e.r32(0x109CF18)));
+        } while (i < (i32)(e.r32(::game::exe::var::data::data_E15118) + e.r32(::game::exe::var::data::data_109CF18)));
     }
-    e.w32(0x109CF18, 0);
+    e.w32(::game::exe::var::data::data_109CF18, 0);
     const i32 v = (i32)(e.r32(s + 0xC) + 1u);
     e.w32(s + 0xC, (u32)(v % 20));
     return (u32)(v / 20);
 }
 
-constexpr u32 kFrameStatsCounter = 0xE18E80;   // ProfilerCounterRecord of the frame-stats screen
+constexpr u32 kFrameStatsCounter = ::game::exe::var::data::data_E18E80;   // ProfilerCounterRecord of the frame-stats screen
 
 // FPS min/max update shared by modes 1 and 2 (fld [+7C]; fcompi; fld [+80]; fcomi)
 template <class E>
@@ -93,18 +93,18 @@ inline void stats_minmax(E& e, u32 s, float fps) {
 // FormatLines (0x53BCC0, text building) stays in the exe.
 template <class R, class E>
 u32 framestats_accumulate_53c510(E& e, u32 s) {
-    call_v(e, 0xBE32B0, kFrameStatsCounter, {});
-    const float secs = (float)call_d(e, 0xBE3360, kFrameStatsCounter, {});
+    call_v(e, ::game::exe::fn::other::BSP_ProfilerCounterRecord_End, kFrameStatsCounter, {});
+    const float secs = (float)call_d(e, ::game::exe::fn::mission::PerfCounter_TicksToSeconds, kFrameStatsCounter, {});
     const u32 mode = e.r8(s + 5) ? e.r32(s + 8) : 0;
     if (mode == 1) {
-        u32 p = call_i(e, 0x4C1DD0, 0, {});
-        e.wf(s + 0x68, st<R>((R)e.rf(e.r32(p + 0x20) + e.r32(0x109D014) * 4u) + (R)e.rf(s + 0x68)));
-        p = call_i(e, 0x4C1DD0, 0, {});
-        e.wf(s + 0x6C, st<R>((R)e.rf(e.r32(p + 0x20) + e.r32(0x109DB08) * 4u) + (R)e.rf(s + 0x6C)));
-        const u32 p1 = call_i(e, 0x4C1DD0, 0, {});
-        const u32 p2 = call_i(e, 0x4C1DD0, 0, {});
-        const R a = (R)e.rf(e.r32(p2 + 0x20) + e.r32(0x109DB34) * 4u);
-        const R ab = a + (R)e.rf(e.r32(p1 + 0x20) + e.r32(0x109DB14) * 4u);
+        u32 p = call_i(e, ::game::exe::fn::other::BSP_Profiler_GetInstance, 0, {});
+        e.wf(s + 0x68, st<R>((R)e.rf(e.r32(p + 0x20) + e.r32(::game::exe::var::data::data_109D014) * 4u) + (R)e.rf(s + 0x68)));
+        p = call_i(e, ::game::exe::fn::other::BSP_Profiler_GetInstance, 0, {});
+        e.wf(s + 0x6C, st<R>((R)e.rf(e.r32(p + 0x20) + e.r32(::game::exe::var::data::data_109DB08) * 4u) + (R)e.rf(s + 0x6C)));
+        const u32 p1 = call_i(e, ::game::exe::fn::other::BSP_Profiler_GetInstance, 0, {});
+        const u32 p2 = call_i(e, ::game::exe::fn::other::BSP_Profiler_GetInstance, 0, {});
+        const R a = (R)e.rf(e.r32(p2 + 0x20) + e.r32(::game::exe::var::data::data_109DB34) * 4u);
+        const R ab = a + (R)e.rf(e.r32(p1 + 0x20) + e.r32(::game::exe::var::data::data_109DB14) * 4u);
         e.w32(s + 0x78, e.r32(s + 0x78) + 1);
         const i32 cnt = (i32)e.r32(s + 0x78);
         e.wf(s + 0x70, st<R>(ab + (R)e.rf(s + 0x70)));
@@ -117,7 +117,7 @@ u32 framestats_accumulate_53c510(E& e, u32 s) {
             e.wf(s + 0x68, st<R>((R)e.rf(s + 0x68) / (R)cf));
             e.wf(s + 0x6C, st<R>((R)e.rf(s + 0x6C) / (R)cf));
             e.wf(s + 0x70, st<R>((R)e.rf(s + 0x70) / (R)cf));
-            call_v(e, 0x53BCC0, s, {bitsf(fps)});
+            call_v(e, ::game::exe::fn::app::BSP_FrameStats_FormatLines, s, {bitsf(fps)});
             e.w32(s + 0x74, 0);
             e.w32(s + 0x78, 0);
             e.w32(s + 0x68, 0);
@@ -132,15 +132,15 @@ u32 framestats_accumulate_53c510(E& e, u32 s) {
         if (t > 2.0f) {
             const float fps = st<R>(idiv<R>(cnt, (R)t));
             stats_minmax(e, s, fps);
-            call_v(e, 0x53BCC0, s, {bitsf(fps)});
+            call_v(e, ::game::exe::fn::app::BSP_FrameStats_FormatLines, s, {bitsf(fps)});
             e.w32(s + 0x74, 0);
             e.w32(s + 0x78, 0);
         }
     } else if (mode == 3) {
-        call_v(e, 0x53BCC0, s, {bitsf(st<R>((R)1.0 / (R)secs))});
+        call_v(e, ::game::exe::fn::app::BSP_FrameStats_FormatLines, s, {bitsf(st<R>((R)1.0 / (R)secs))});
     }
-    call_v(e, 0xBE3300, kFrameStatsCounter, {});
-    return call_i(e, 0xBE3260, kFrameStatsCounter, {});
+    call_v(e, ::game::exe::fn::mission::ProfilerCounterRecord_Reset, kFrameStatsCounter, {});
+    return call_i(e, ::game::exe::fn::other::BSP_Profiler_BeginCounterRecord, kFrameStatsCounter, {});
 }
 
 }  // namespace appc

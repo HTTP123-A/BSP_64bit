@@ -5,6 +5,6 @@
 namespace game::h9c8c70 {
 
 namespace exe {
-inline s32 BotTaskTorpedo_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009C7710, 0x9C7710, self, {a1, a2}); }
+inline s32 BotTaskTorpedo_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009C7710, game::exe::fn::weapons::BSP_BotTaskDiveBomb_Construct, self, {a1, a2}); }
 }
 }

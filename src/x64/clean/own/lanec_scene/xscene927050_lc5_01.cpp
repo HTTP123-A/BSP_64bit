@@ -20,7 +20,7 @@ void enter_927050(Cpu& c) {
     u32 &wordC8 = memory<u32>(entry - 0xC8), &wordD4 = memory<u32>(entry - 0xD4);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCA6E46u;
+    word8 = game::exe::fn::eh::BSP_MissionEntity_ApplySpawnDescriptor;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     wordB4 = ebp;
@@ -34,30 +34,30 @@ void enter_927050(Cpu& c) {
     ecx = memory<u32>(eax + 4);
     if (ecx != 1) goto at92721B;
     ecx = memory<u32>(eax + 8);
-    wordC0 = 0xCE8EE0u;  // "Race"
-    enter(c, entry - 0xC0, 0x8F2260u, 0x927099u);  // ScenePropertyBag_Find
+    wordC0 = game::exe::var::planes::nameRace;  // "Race"
+    enter(c, entry - 0xC0, game::exe::fn::scenePropertyBag::find, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x49);  // ScenePropertyBag_Find
     eax = memory<u32>(eax + 0xC);
     memory<u32>(esi + 0x58) = eax;
     eax = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(eax + 8);
-    wordC0 = 0xCE5804u;  // "Party"
-    enter(c, entry - 0xC0, 0x8F2260u, 0x9270B2u);  // ScenePropertyBag_Find
+    wordC0 = game::exe::var::planes::nameParty;  // "Party"
+    enter(c, entry - 0xC0, game::exe::fn::scenePropertyBag::find, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x62);  // ScenePropertyBag_Find
     eax = memory<u32>(eax + 0xC);
     ecx = memory<u32>(esi + 0xC0);
     memory<u32>(esi + 0x54) = eax;
     ecx = memory<u32>(ecx + 8);
-    wordC0 = 0xD19258u;  // "GuiName"
-    enter(c, entry - 0xC0, 0x8F2260u, 0x9270CBu);  // ScenePropertyBag_Find
+    wordC0 = game::exe::var::text::GuiName;  // "GuiName"
+    enter(c, entry - 0xC0, game::exe::fn::scenePropertyBag::find, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x7B);  // ScenePropertyBag_Find
     if (eax == 0) goto at927133;
     edx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(edx + 8);
-    wordC0 = 0xD19258u;  // "GuiName"
-    enter(c, entry - 0xC0, 0x8F2260u, 0x9270E2u);  // ScenePropertyBag_Find
+    wordC0 = game::exe::var::text::GuiName;  // "GuiName"
+    enter(c, entry - 0xC0, game::exe::fn::scenePropertyBag::find, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x92);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, entry - 0xBC, 0x8F0DF0u, 0x9270E9u);  // SceneProperty_GetStringValue
+    enter(c, entry - 0xBC, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x99);  // SceneProperty_GetStringValue
     wordC0 = eax;
     ecx = entry - 0xAC;
-    enter(c, entry - 0xC0, 0x41E870u, 0x9270F3u);  // NativeString_Assign
+    enter(c, entry - 0xC0, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0xA3);  // NativeString_Assign
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     wordC0 = ebp;
@@ -65,7 +65,7 @@ void enter_927050(Cpu& c) {
     wordC4 = ecx;
     ecx = esi;
     word4 = ebp;
-    enter(c, entry - 0xC4, edx, 0x927109u);
+    enter(c, entry - 0xC4, edx, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0xB9);
     eax = wordA8;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -75,29 +75,29 @@ void enter_927050(Cpu& c) {
     ecx += 1;
     wordC4 = ecx;
     wordC8 = eax;
-    enter(c, entry - 0xC8, 0x419CC0u, 0x92712Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0xC8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0xDC);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0xC8, 0xBD1510u, 0x927133u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0xC8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0xE3);  // SizedStoragePool_ReturnBlock
 at927133:
     eax = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(eax + 8);
-    wordC0 = 0xCEA028u;  // "SetHierarchy"
-    enter(c, entry - 0xC0, 0x8F2260u, 0x927146u);  // ScenePropertyBag_Find
+    wordC0 = game::exe::var::text::SetHierarchy;  // "SetHierarchy"
+    enter(c, entry - 0xC0, game::exe::fn::scenePropertyBag::find, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0xF6);  // ScenePropertyBag_Find
     if (eax == ebp) goto at927386;
     ecx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(ecx + 8);
     wordC0 = eax;
     ecx += 4;
-    enter(c, entry - 0xC0, 0x4F01F0u, 0x927160u);  // ScenePropertyBag_RemoveRecord
+    enter(c, entry - 0xC0, game::exe::fn::other::BSP_ScenePropertyBag_RemoveRecord, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x110);  // ScenePropertyBag_RemoveRecord
     edx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(edx + 8);
-    wordC0 = 0xCEA018u;  // "HierarchyParent"
-    enter(c, entry - 0xC0, 0x8F2260u, 0x927173u);  // ScenePropertyBag_Find
+    wordC0 = game::exe::var::text::HierarchyParent;  // "HierarchyParent"
+    enter(c, entry - 0xC0, game::exe::fn::scenePropertyBag::find, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x123);  // ScenePropertyBag_Find
     edi = eax;
     if (edi == 0) goto at9271B7;
     if (memory<u32>(edi + 4) != 5) goto at9271B7;
     ecx = edi;
-    enter(c, entry - 0xBC, 0x8F0E20u, 0x927186u);  // SceneProperty_GetValueText
+    enter(c, entry - 0xBC, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x136);  // SceneProperty_GetValueText
     edx = eax + 1;
 at927190:
     setLow(ecx, memory<u8>(eax));
@@ -106,27 +106,27 @@ at927190:
     eax -= edx;
     if (eax == 0) goto at9271B7;
     ecx = edi;
-    enter(c, entry - 0xBC, 0x8F0E20u, 0x9271A4u);  // SceneProperty_GetValueText
+    enter(c, entry - 0xBC, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x154);  // SceneProperty_GetValueText
     wordC0 = eax;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x19CC);
-    enter(c, entry - 0xC0, 0x925A90u, 0x9271B5u);  // EntityRegistry_FindEntityByName
+    enter(c, entry - 0xC0, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x165);  // EntityRegistry_FindEntityByName
     ebp = eax;
 at9271B7:
     ecx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(ecx + 8);
-    wordC0 = 0xCEA008u;  // "HierarchyMatrix"
-    enter(c, entry - 0xC0, 0x8F2260u, 0x9271CAu);  // ScenePropertyBag_Find
+    wordC0 = game::exe::var::text::HierarchyMatrix;  // "HierarchyMatrix"
+    enter(c, entry - 0xC0, game::exe::fn::scenePropertyBag::find, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x17A);  // ScenePropertyBag_Find
     if (eax == 0) goto at9271E4;
     edx = entry - 0x4C;
     wordC0 = edx;
     ecx = eax;
-    enter(c, entry - 0xC0, 0x924280u, 0x9271DAu);  // SceneProperty_CopyFloat16
+    enter(c, entry - 0xC0, game::exe::fn::other::BSP_SceneProperty_CopyFloat16, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x18A);  // SceneProperty_CopyFloat16
     wordC0 = eax;
     ecx = entry - 0x8C;
-    enter(c, entry - 0xC0, 0x4134F0u, 0x9271E4u);  // Matrix_Copy4x4X87
+    enter(c, entry - 0xC0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x194);  // Matrix_Copy4x4X87
 at9271E4:
-    edx = memory<u32>(0xE188A8u);
+    edx = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(esi);
     ecx = entry - 0x8C;
     wordC0 = ecx;
@@ -135,7 +135,7 @@ at9271E4:
     wordC4 = ecx;
     wordC8 = ebp;
     ecx = esi;
-    enter(c, entry - 0xC8, edx, 0x927203u);
+    enter(c, entry - 0xC8, edx, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x1B3);
     ecx = wordC;
     memory<u32>(x32::g_fs) = ecx;
     edi = wordBC;
@@ -148,16 +148,16 @@ at92721B:
     wordA4 = (entry - 0xD0);
     wordD4 = eax;
     ecx = esi;
-    enter(c, entry - 0xD4, 0x9238A0u, 0x927235u);  // SEntity_GetSavedEntityLuaData
+    enter(c, entry - 0xD4, game::exe::fn::saved::data, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x1E5);  // SEntity_GetSavedEntityLuaData
     ecx = entry - 0xA0;
-    enter(c, entry - 0xD0, 0x4425C0u, 0x92723Eu);  // LuaReader_Construct
+    enter(c, entry - 0xD0, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x1EE);  // LuaReader_Construct
     eax = (entry - 0xC4);
     ecx = entry - 0xA0;
     word4 = 1;
     wordAC = (entry - 0xC4);
     memory<u32>(eax) = ebp;
-    memory<u32>(eax + 4) = 0xD190E4u;  // "_entity"
-    enter(c, entry - 0xC4, 0xBD8E20u, 0x927264u);  // LuaReader_EnterKey
+    memory<u32>(eax + 4) = game::exe::var::text::entity_D190E4;  // "_entity"
+    enter(c, entry - 0xC4, game::exe::fn::saved::enterKey, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x214);  // LuaReader_EnterKey
     eax = (entry - 0xC4);
     wordAC = (entry - 0xC4);
     memory<u32>(eax) = 3;
@@ -167,12 +167,12 @@ at92721B:
     ecx = entry - 0xA0;
     wordAC = (entry - 0xCC);
     memory<u32>(eax) = ebp;
-    memory<u32>(eax + 4) = 0xCE4A08u;  // "active"
-    enter(c, entry - 0xCC, 0xBD6830u, 0x927295u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::active;  // "active"
+    enter(c, entry - 0xCC, game::exe::fn::saved::readField, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x245);  // LuaReader_ReadField
     if (part<u8>(wordB0, 2) != 0) goto at9272A4;
     wordC0 = ebp;
     ecx = esi;
-    enter(c, entry - 0xC0, 0x922F80u, 0x9272A4u);  // SceneNode_Disable
+    enter(c, entry - 0xC0, game::exe::fn::planes::disableNode, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x254);  // SceneNode_Disable
 at9272A4:
     eax = (entry - 0xC4);
     memory<u32>(eax) = 3;
@@ -187,8 +187,8 @@ at9272A4:
     ecx = entry - 0xA0;
     wordAC = (entry - 0xD4);
     memory<u32>(eax) = ebp;
-    memory<u32>(eax + 4) = 0xD190D8u;  // "deadMeat"
-    enter(c, entry - 0xD4, 0xBD68D0u, 0x9272E8u);  // LuaReader_ReadFieldOrDefault
+    memory<u32>(eax + 4) = game::exe::var::text::deadMeat;  // "deadMeat"
+    enter(c, entry - 0xD4, game::exe::fn::script::BSP_LuaReader_ReadFieldOrDefault, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x298);  // LuaReader_ReadFieldOrDefault
     if (part<u8>(wordB0, 3) == 0) goto at9272FA;
     memory<u8>(esi + 0x5D) = u8(1);
     memory<u32>(esi + 0x70) = 1;
@@ -207,10 +207,10 @@ at9272FA:
     ecx = entry - 0xA0;
     wordAC = (entry - 0xD4);
     memory<u32>(eax) = ebp;
-    memory<u32>(eax + 4) = 0xD190CCu;  // "invincible"
-    enter(c, entry - 0xD4, 0xBD68D0u, 0x927342u);  // LuaReader_ReadFieldOrDefault
+    memory<u32>(eax + 4) = game::exe::var::text::invincible;  // "invincible"
+    enter(c, entry - 0xD4, game::exe::fn::script::BSP_LuaReader_ReadFieldOrDefault, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x2F2);  // LuaReader_ReadFieldOrDefault
     { const u32 bits = wordA4; x0 = {}; x0.u[0] = bits; }
-    { const double left = x0.f[0], right = memory<float>(0xD7A218u); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_D7A218); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
     setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
     if (!even((high(eax) & 0x44u))) goto at927369;
     edx = memory<u32>(esi);
@@ -219,13 +219,13 @@ at9272FA:
     wordC0 = ecx;
     ecx = esi;
     part<float>(wordC0, 0) = float(fpu.pop());
-    enter(c, entry - 0xC0, eax, 0x927369u);
+    enter(c, entry - 0xC0, eax, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x319);
 at927369:
     ecx = entry - 0xA0;
-    enter(c, entry - 0xBC, 0xBD7A20u, 0x927372u);  // LuaReader_LeaveKeyThunk
+    enter(c, entry - 0xBC, game::exe::fn::saved::leaveKey, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x322);  // LuaReader_LeaveKeyThunk
     ecx = entry - 0xA0;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0xBC, 0x441A20u, 0x927386u);  // LuaReader_DestroyStackInstance
+    enter(c, entry - 0xBC, game::exe::fn::saved::endReader, game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor + 0x336);  // LuaReader_DestroyStackInstance
 at927386:
     ecx = wordC;
     edi = wordBC;
@@ -236,7 +236,7 @@ at927386:
 }
 
 x32::Rep rows[] = {
-    {0x927050, "lanec_scene", "MissionEntity_ApplySpawnDescriptor", enter_927050},
+    {s32(game::exe::fn::script::BSP_MissionEntity_ApplySpawnDescriptor), "lanec_scene", "MissionEntity_ApplySpawnDescriptor", enter_927050},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -72,7 +72,7 @@ CockpitHelper* CockpitHelper_Construct(CockpitHelper* self) {
     }
     self->camera_C.address = addressOf(construct);
     if (value & 1) string.destroy();
-    exe::Camera_SetNearPlane(self->camera_C, 0x3dcccccd);
+    exe::Camera_SetNearPlane(self->camera_C, s32(floatBits(0.1f)));
     exe::Camera_SetFarPlane(self->camera_C, 1e+01f);
     exe::Camera_SetClearFlags(self->camera_C, 6);
     exe::Camera_SetClearDepth(self->camera_C, 1.0f);
@@ -247,17 +247,17 @@ void TextureSurfaceCache_Resize(TextureSurfaceCache* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xB3C4C0, "auto_render", "RenderSingleton0108FED8_Construct_Provisional", GAME_MEMBER(RenderSingleton0108FED8_Construct_Provisional)},
-    {0xB3C6E0, "auto_render", "CockpitHelper_DrawCockpit", GAME_MEMBER(CockpitHelper_DrawCockpit)},
-    {0xB3C800, "auto_render", "CockpitHelper_Construct", GAME_MEMBER(CockpitHelper_Construct)},
-    {0xB3C960, "auto_render", "CockpitHelper_BeginFrame", GAME_MEMBER(CockpitHelper_BeginFrame)},
-    {0xB3CD40, "auto_render", "D3D9Surface_LockRect", GAME_MEMBER(D3D9Surface_LockRect)},
-    {0xB3CD60, "auto_render", "D3D9Surface_UnlockRect", GAME_MEMBER(D3D9Surface_UnlockRect)},
-    {0xB3CD70, "auto_render", "D3D9Surface_LoadFromSurface", GAME_MEMBER(D3D9Surface_LoadFromSurface)},
-    {0xB3CDA0, "auto_render", "D3D9Surface_StretchFrom", GAME_MEMBER(D3D9Surface_StretchFrom)},
-    {0xB3D7B0, "auto_render", "D3D9Texture_DispatchRetainedRelease", GAME_MEMBER(D3D9Texture_DispatchRetainedRelease)},
-    {0xB3D9B0, "auto_render", "TextureSurfaceCache_Reserve", GAME_MEMBER(TextureSurfaceCache_Reserve)},
-    {0xB3DA20, "auto_render", "TextureSurfaceCache_Resize", GAME_MEMBER(TextureSurfaceCache_Resize)},
+    {EXE_ROW(fn::render::BSP_RenderSingleton0108FED8_Construct_Provisiona), "auto_render", "RenderSingleton0108FED8_Construct_Provisional", GAME_MEMBER(RenderSingleton0108FED8_Construct_Provisional)},
+    {EXE_ROW(fn::render::drawCockpit), "auto_render", "CockpitHelper_DrawCockpit", GAME_MEMBER(CockpitHelper_DrawCockpit)},
+    {EXE_ROW(fn::other::BSP_CockpitHelper_Construct), "auto_render", "CockpitHelper_Construct", GAME_MEMBER(CockpitHelper_Construct)},
+    {EXE_ROW(fn::render::startCockpit), "auto_render", "CockpitHelper_BeginFrame", GAME_MEMBER(CockpitHelper_BeginFrame)},
+    {EXE_ROW(fn::render::D3D9Surface_LockRect), "auto_render", "D3D9Surface_LockRect", GAME_MEMBER(D3D9Surface_LockRect)},
+    {EXE_ROW(fn::render::D3D9Surface_UnlockRect), "auto_render", "D3D9Surface_UnlockRect", GAME_MEMBER(D3D9Surface_UnlockRect)},
+    {EXE_ROW(fn::render::D3D9Surface_LoadFromSurface), "auto_render", "D3D9Surface_LoadFromSurface", GAME_MEMBER(D3D9Surface_LoadFromSurface)},
+    {EXE_ROW(fn::d3D9Surface::stretchFrom), "auto_render", "D3D9Surface_StretchFrom", GAME_MEMBER(D3D9Surface_StretchFrom)},
+    {EXE_ROW(fn::render::D3D9Texture_DispatchRetainedRelease), "auto_render", "D3D9Texture_DispatchRetainedRelease", GAME_MEMBER(D3D9Texture_DispatchRetainedRelease)},
+    {EXE_ROW(fn::render::BSP_TextureSurfaceCache_Reserve), "auto_render", "TextureSurfaceCache_Reserve", GAME_MEMBER(TextureSurfaceCache_Reserve)},
+    {EXE_ROW(fn::render::TextureSurfaceCache_Resize), "auto_render", "TextureSurfaceCache_Resize", GAME_MEMBER(TextureSurfaceCache_Resize)},
 };
 extern "C" const x32::Fn k3a_00B3C4C0 = GAME_MEMBER(RenderSingleton0108FED8_Construct_Provisional); extern "C" void k3_00B3C4C0(x32::Cpu& c) { k3a_00B3C4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B3C6E0 = GAME_MEMBER(CockpitHelper_DrawCockpit); extern "C" void k3_00B3C6E0(x32::Cpu& c) { k3a_00B3C6E0(c); }   // K3 direct target

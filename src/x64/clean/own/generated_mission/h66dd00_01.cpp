@@ -79,7 +79,7 @@ void SupportSites_Build(SupportSites* self) {
 }
 
 x32::Rep rows[] = {
-    {0x66DD00, "auto_mission", "SupportSites_Build", GAME_MEMBER(SupportSites_Build)},
+    {EXE_ROW(fn::mission::SupportSites_Build), "auto_mission", "SupportSites_Build", GAME_MEMBER(SupportSites_Build)},
 };
 const bool installed = install(rows);
 }  // namespace

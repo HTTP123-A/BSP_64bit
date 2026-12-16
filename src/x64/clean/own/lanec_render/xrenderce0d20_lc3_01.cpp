@@ -6,17 +6,17 @@ namespace game::xrenderce0d20_lc3 {
 namespace {
 // CE0D20
 s32 LogicalVertexBufferPool_StaticShutdown() {
-    return exe::LogicalVertexBufferPool_Destroy(0x108FE18u);
+    return exe::LogicalVertexBufferPool_Destroy(game::exe::var::render::vertexStreams);
 }
 
 // CE0D30
 s32 LogicalIndexBufferPool_StaticShutdown() {
-    return exe::LogicalIndexBufferPool_Destroy(0x108FE50u);
+    return exe::LogicalIndexBufferPool_Destroy(game::exe::var::render::indexStreams);
 }
 
 x32::Rep rows[] = {
-    {0xCE0D20, "lanec_render", "LogicalVertexBufferPool_StaticShutdown", GAME_STDCALL(LogicalVertexBufferPool_StaticShutdown)},
-    {0xCE0D30, "lanec_render", "LogicalIndexBufferPool_StaticShutdown", GAME_STDCALL(LogicalIndexBufferPool_StaticShutdown)},
+    {EXE_ROW(fn::render::BSP_LogicalVertexBufferPool_StaticShutdown), "lanec_render", "LogicalVertexBufferPool_StaticShutdown", GAME_STDCALL(LogicalVertexBufferPool_StaticShutdown)},
+    {EXE_ROW(fn::app::BSP_LogicalIndexBufferPool_StaticShutdown), "lanec_render", "LogicalIndexBufferPool_StaticShutdown", GAME_STDCALL(LogicalIndexBufferPool_StaticShutdown)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -13,7 +13,7 @@ void function_4D6F30(Object_1* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x4D6F30, "auto_menu", "function_4D6F30", GAME_MEMBER(function_4D6F30)},
+    {EXE_ROW(fn::menu::function_4D6F30), "auto_menu", "function_4D6F30", GAME_MEMBER(function_4D6F30)},
 };
 const bool installed = install(rows);
 }  // namespace

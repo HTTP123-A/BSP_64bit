@@ -361,18 +361,18 @@ void enter_52B570(Cpu& c) { enterPrivate(c, 1, [&] { return HudCounters_SendHide
 void enter_52B900(Cpu& c) { enterPrivate(c, 2, [&] { return HudCounters_SendHideScore(incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x529A30, "auto_menu", "HudCounters_Relayout", GAME_MEMBER(HudCounters_Relayout)},
-    {0x529C70, "auto_menu", "TMPL_Rec18Array_Reserve", GAME_MEMBER(TMPL_Rec18Array_Reserve)},
-    {0x52AB40, "auto_menu", "HudCounters_RemoveCounterA", GAME_MEMBER(HudCounters_RemoveCounterA)},
-    {0x52AB90, "auto_menu", "HudCounters_CancelCountdown", GAME_MEMBER(HudCounters_CancelCountdown)},
-    {0x52AD50, "auto_menu", "TMPL_Rec18Array_PushBack", GAME_MEMBER(TMPL_Rec18Array_PushBack)},
-    {0x52ADD0, "auto_menu", "TMPL_Rec18Array_RemoveAtSwapLast", GAME_MEMBER(TMPL_Rec18Array_RemoveAtSwapLast)},
-    {0x52AE60, "auto_menu", "TMPL_Rec18Array_Resize", GAME_MEMBER(TMPL_Rec18Array_Resize)},
-    {0x52B570, "auto_menu", "HudCounters_SendHideUnitHP", enter_52B570},
-    {0x52B620, "auto_menu", "HudCounters_SendDisplayScore", GAME_STDCALL(HudCounters_SendDisplayScore)},
-    {0x52B780, "auto_menu", "HudCounters_SendDisplayScorePair", GAME_STDCALL(HudCounters_SendDisplayScorePair)},
-    {0x52B900, "auto_menu", "HudCounters_SendHideScore", enter_52B900},
-    {0x52B9B0, "auto_menu", "HudCounters_ShowCountdown", GAME_MEMBER(HudCounters_ShowCountdown)},
+    {EXE_ROW(fn::hud::BSP_HudCounters_Relayout), "auto_menu", "HudCounters_Relayout", GAME_MEMBER(HudCounters_Relayout)},
+    {EXE_ROW(fn::other::TMPL_Rec18Array_Reserve_00529c70), "auto_menu", "TMPL_Rec18Array_Reserve", GAME_MEMBER(TMPL_Rec18Array_Reserve)},
+    {EXE_ROW(fn::menu::HudCounters_RemoveCounterA), "auto_menu", "HudCounters_RemoveCounterA", GAME_MEMBER(HudCounters_RemoveCounterA)},
+    {EXE_ROW(fn::hudCounters::cancelCountdown), "auto_menu", "HudCounters_CancelCountdown", GAME_MEMBER(HudCounters_CancelCountdown)},
+    {EXE_ROW(fn::other::TMPL_Rec18Array_PushBack_0052ad50), "auto_menu", "TMPL_Rec18Array_PushBack", GAME_MEMBER(TMPL_Rec18Array_PushBack)},
+    {EXE_ROW(fn::menu::TMPL_Rec18Array_RemoveAtSwapLast), "auto_menu", "TMPL_Rec18Array_RemoveAtSwapLast", GAME_MEMBER(TMPL_Rec18Array_RemoveAtSwapLast)},
+    {EXE_ROW(fn::other::TMPL_Rec18Array_Resize_0052ae60), "auto_menu", "TMPL_Rec18Array_Resize", GAME_MEMBER(TMPL_Rec18Array_Resize)},
+    {s32(game::exe::fn::hudCounters::sendHideUnitHP), "auto_menu", "HudCounters_SendHideUnitHP", enter_52B570},
+    {EXE_ROW(fn::hudCounters::sendDisplayScore), "auto_menu", "HudCounters_SendDisplayScore", GAME_STDCALL(HudCounters_SendDisplayScore)},
+    {EXE_ROW(fn::hudCounters::sendDisplayScorePair), "auto_menu", "HudCounters_SendDisplayScorePair", GAME_STDCALL(HudCounters_SendDisplayScorePair)},
+    {s32(game::exe::fn::hudCounters::sendHideScore), "auto_menu", "HudCounters_SendHideScore", enter_52B900},
+    {EXE_ROW(fn::hudCounters::showCountdown), "auto_menu", "HudCounters_ShowCountdown", GAME_MEMBER(HudCounters_ShowCountdown)},
 };
 extern "C" const x32::Fn k3a_00529A30 = GAME_MEMBER(HudCounters_Relayout); extern "C" void k3_00529A30(x32::Cpu& c) { k3a_00529A30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00529C70 = GAME_MEMBER(TMPL_Rec18Array_Reserve); extern "C" void k3_00529C70(x32::Cpu& c) { k3a_00529C70(c); }   // K3 direct target

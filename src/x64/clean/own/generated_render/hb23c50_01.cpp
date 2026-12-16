@@ -21,7 +21,7 @@ void RendererSurfaceSave_CaptureOpaqueRenderTarget(D3D9Renderer* self, s32* to) 
 }
 
 x32::Rep rows[] = {
-    {0xB23C50, "auto_render", "RendererSurfaceSave_CaptureOpaqueRenderTarget", GAME_MEMBER(RendererSurfaceSave_CaptureOpaqueRenderTarget)},
+    {EXE_ROW(fn::render::RendererSurfaceSave_CaptureOpaqueRenderTarget), "auto_render", "RendererSurfaceSave_CaptureOpaqueRenderTarget", GAME_MEMBER(RendererSurfaceSave_CaptureOpaqueRenderTarget)},
 };
 const bool installed = install(rows);
 }  // namespace

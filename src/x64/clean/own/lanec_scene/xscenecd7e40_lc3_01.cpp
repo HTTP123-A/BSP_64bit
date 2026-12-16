@@ -6,7 +6,7 @@ namespace game::xscenecd7e40_lc3 {
 namespace {
 // CD7E40
 s32 MeshObjectPool_InitializeStatic() {
-    exe::MeshObjectPool_Construct(0x108FFF8u);
+    exe::MeshObjectPool_Construct(game::exe::var::scene::meshPool);
     return exe::function_BF6FF5(kFunction_MeshObjectPool_DestroyStatic);
 }
 
@@ -15,7 +15,7 @@ void TypeInfo_StaticInitialize_c3dObject() {
     if (g_1090030 != 0) return;
     g_1090030 = 1;
     g_1090040 = kText_c3dObject;
-    exe::TypeInfo_Initialize3dNode(0x108FF90u);
+    exe::TypeInfo_Initialize3dNode(game::exe::var::describeType::base);
     auto* typeId = g_108FF94.get();
     g_1090038 = g_108FF90;
     g_109003C.address = addressOf(typeId);
@@ -26,8 +26,8 @@ void TypeInfo_StaticInitialize_c3dObject() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7E40, "lanec_scene", "MeshObjectPool_InitializeStatic", GAME_STDCALL(MeshObjectPool_InitializeStatic)},
-    {0xCD7E60, "lanec_scene", "TypeInfo_StaticInitialize_c3dObject", GAME_STDCALL(TypeInfo_StaticInitialize_c3dObject)},
+    {EXE_ROW(fn::scene::MeshObjectPool_InitializeStatic), "lanec_scene", "MeshObjectPool_InitializeStatic", GAME_STDCALL(MeshObjectPool_InitializeStatic)},
+    {EXE_ROW(fn::scene::TypeInfo_StaticInitialize_c3dObject), "lanec_scene", "TypeInfo_StaticInitialize_c3dObject", GAME_STDCALL(TypeInfo_StaticInitialize_c3dObject)},
 };
 const bool installed = install(rows);
 }  // namespace

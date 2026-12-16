@@ -26,7 +26,7 @@ Object_7* LuaBinding_EnableEngineSound(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_EnableEngineSound_failed));
     string.destroy();
     if (!(g_F87A9C & 1)) {
-        global<u32>(0xF87A9C) |= 1;
+        global<u32>(game::exe::var::data::data_F87A9C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87A98 = 0;
@@ -58,9 +58,9 @@ Object_7* LuaBinding_EnableEngineSound(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x872670, "auto_sound", "EffectSoundInstance_ScaleVolume", GAME_MEMBER(EffectSoundInstance_ScaleVolume)},
-    {0x872690, "auto_sound", "EffectSoundInstance_SetPitch", GAME_MEMBER(EffectSoundInstance_SetPitch)},
-    {0x8911E0, "auto_sound", "LuaBinding_EnableEngineSound", GAME_MEMBER(LuaBinding_EnableEngineSound)},
+    {EXE_ROW(fn::sound::EffectSoundInstance_ScaleVolume), "auto_sound", "EffectSoundInstance_ScaleVolume", GAME_MEMBER(EffectSoundInstance_ScaleVolume)},
+    {EXE_ROW(fn::sound::EffectSoundInstance_SetPitch), "auto_sound", "EffectSoundInstance_SetPitch", GAME_MEMBER(EffectSoundInstance_SetPitch)},
+    {EXE_ROW(fn::sound::LuaBinding_EnableEngineSound), "auto_sound", "LuaBinding_EnableEngineSound", GAME_MEMBER(LuaBinding_EnableEngineSound)},
 };
 const bool installed = install(rows);
 }  // namespace

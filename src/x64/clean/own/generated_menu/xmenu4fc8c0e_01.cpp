@@ -9,7 +9,7 @@ namespace {
 void TacticalLibraryScreen_SelectInitialEntry() {
     auto* result = callVirtual<Object_1*>(exe::function_A9CA00(g_E198AC->field_70->field_B8), 10);
     s32 value_4 = result->field_4;
-    if (value_4 == 0) value_4 = 0xe18d78;
+    if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
     s32 value_734{};
     if (exe::function_BF8417(value_4) == 0) {
         value_734 = g_E188A8->field_734;
@@ -46,7 +46,7 @@ s32 TacticalLibraryScreen_FindRowById(TacticalLibraryScreen* self, s32 arg1) {
         if (u32(value) >= value2) break;
         auto* result = callVirtual<Object_9*>(exe::STL_inst(self->listbox, value), 10);
         s32 value_4 = result->field_4;
-        if (value_4 == 0) value_4 = 0xe18d78;
+        if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
         if (exe::function_BF8417(value_4) == arg1) return value;
         ++value;
     }
@@ -164,7 +164,7 @@ void TacticalLibrary_StopMovie() {
     String string{};
     string.length = 0;
     string.characters.address = 0;
-    auto* object = pointer<Object_27>(0xE18D78);
+    auto* object = pointer<Object_27>(game::exe::var::data::emptyText);
     Object_27* object2{};
     for (;;) {
         object2 = advance(object, 1);
@@ -173,7 +173,7 @@ void TacticalLibrary_StopMovie() {
     }
     exe::NativeString_Resize(&string, advance(object2, -0xE18D79), 1);
     auto* characters = string.characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xE18D78u), u32(string.length + 1));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::data::emptyText), u32(string.length + 1));
     exe::SoundStream_Start(g_E198AC->soundStream_50, &string);
     string.destroy();
     exe::SoundStream_RequestFadeIn(g_E198AC->soundStream_50);
@@ -214,12 +214,12 @@ void FrontEnd_ShowDifficultySelect(FrontEnd* self) {
     string.construct(pointer<char>(kText_FE_main_difficulty_title));
     exe::FrontEndFrame_Select(0, 0, 0, &string);
     string.destroy();
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::MainMenuCommandBar_SetHelpLine(g_E1930C, &string);
     string.destroy();
-    advance(&string, 32)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 32)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string, 24)->construct(pointer<char>(kText_globals_back));
-    advance(&string, 16)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 16)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string, 8)->construct(pointer<char>(kText_globals_navigate));
     string.construct(pointer<char>(kText_FE_play));
     auto* mainMenuCommandBar = g_E1930C.get();
@@ -282,7 +282,7 @@ void TacticalLibraryScreen_ShowUnlocksPage(TacticalLibraryScreen* self) {
         if (result) {
             auto* result2 = callVirtual<Object_35*>(result, 10);
             s32 value_4 = result2->field_4;
-            if (value_4 == 0) value_4 = 0xe18d78;
+            if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
             exe::function_BF8417(value_4);
             struct { String part; u8 rest[32]; } string_{};
             String& string = string_.part;
@@ -385,11 +385,11 @@ void TacticalLibraryScreen_FillOrderOfBattleRow(TacticalLibraryScreen* self, s32
     auto* child_4603 = self->field_460.get();
     auto* child_4604 = self->field_460.get();
     if (at<s32>(child_4604, at<s32>(&string, 8) + 8) <= 0) {
-        exe::GuiText_SetLocalisedCString(childByName2, arg1, 0xce3a90, 1);
+        exe::GuiText_SetLocalisedCString(childByName2, arg1, s32(game::exe::var::rdata::rdata_CE3A90), 1);
     }
     else {
         const s32 fromInt = exe::NativeString_FromInt(advance(&string4, 24), at<s32>(self->field_460, at<s32>(&string, 8) + 8));
-        const s32 concat = exe::NativeString_Concat(exe::NativeString_Assign(advance(&string4, 16), 0xceb488), advance(&string4, 8), fromInt);
+        const s32 concat = exe::NativeString_Concat(exe::NativeString_Assign(advance(&string4, 16), s32(game::exe::var::rdata::rdata_CEB488)), advance(&string4, 8), fromInt);
         exe::GuiText_SetLocalisedSource(string.length, (arg1 & 0xFFFFFF00u) | 5, concat, 1);
         advance(&string4, 8)->destroy();
         advance(&string4, 16)->destroy();
@@ -400,7 +400,7 @@ void TacticalLibraryScreen_FillOrderOfBattleRow(TacticalLibraryScreen* self, s32
     auto* child_4605 = self->field_460.get();
     if (at<s32>(self->field_460, at<s32>(&string, 8) + 8) == -1) {
         cloneSubtree->field_77 = 1;
-        exe::GuiText_SetLocalisedCString(childByName2, -1, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(childByName2, -1, s32(game::exe::var::strings::empty), 1);
         self->listbox->field_121 = 1;
     }
     string4.destroy();
@@ -408,18 +408,18 @@ void TacticalLibraryScreen_FillOrderOfBattleRow(TacticalLibraryScreen* self, s32
 }
 
 x32::Rep rows[] = {
-    {0x4FC8C0, "auto_menu", "TacticalLibraryScreen_SelectInitialEntry", GAME_STDCALL(TacticalLibraryScreen_SelectInitialEntry)},
-    {0x4FCB30, "auto_menu", "TacticalLibraryScreen_FindRowById", GAME_MEMBER(TacticalLibraryScreen_FindRowById)},
-    {0x4FD080, "auto_menu", "TacticalLibraryPreviewModel_Destruct", GAME_MEMBER(TacticalLibraryPreviewModel_Destruct)},
-    {0x4FD350, "auto_menu", "TacticalLibraryEntry_TidyVectors", GAME_MEMBER(TacticalLibraryEntry_TidyVectors)},
-    {0x4FD3A0, "auto_menu", "TacticalLibrary_CountAvailableMaps", GAME_MEMBER(TacticalLibrary_CountAvailableMaps)},
-    {0x4FD500, "auto_menu", "TacticalLibrary_CountAvailableMapsForSide", GAME_MEMBER(TacticalLibrary_CountAvailableMapsForSide)},
-    {0x4FE630, "auto_menu", "AwardIndexRecord_Destruct", GAME_MEMBER(AwardIndexRecord_Destruct)},
-    {0x4FE7A0, "auto_menu", "TacticalLibrary_StopMovie", GAME_STDCALL(TacticalLibrary_StopMovie)},
-    {0x4FF6F0, "auto_menu", "FrontEnd_ShowDifficultySelect", GAME_MEMBER(FrontEnd_ShowDifficultySelect)},
-    {0x4FFD00, "auto_menu", "TacticalLibraryScreen_ShowUnlocksPage", GAME_MEMBER(TacticalLibraryScreen_ShowUnlocksPage)},
-    {0x500640, "auto_menu", "TacticalLibraryScreen_BuildNoseArtList", GAME_MEMBER(TacticalLibraryScreen_BuildNoseArtList)},
-    {0x500A90, "auto_menu", "TacticalLibraryScreen_FillOrderOfBattleRow", GAME_MEMBER(TacticalLibraryScreen_FillOrderOfBattleRow)},
+    {EXE_ROW(fn::app::BSP_TacticalLibraryScreen_SelectInitialEntry), "auto_menu", "TacticalLibraryScreen_SelectInitialEntry", GAME_STDCALL(TacticalLibraryScreen_SelectInitialEntry)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_FindRowById), "auto_menu", "TacticalLibraryScreen_FindRowById", GAME_MEMBER(TacticalLibraryScreen_FindRowById)},
+    {EXE_ROW(fn::menu::TacticalLibraryPreviewModel_Destruct), "auto_menu", "TacticalLibraryPreviewModel_Destruct", GAME_MEMBER(TacticalLibraryPreviewModel_Destruct)},
+    {EXE_ROW(fn::menu::TacticalLibraryEntry_TidyVectors), "auto_menu", "TacticalLibraryEntry_TidyVectors", GAME_MEMBER(TacticalLibraryEntry_TidyVectors)},
+    {EXE_ROW(fn::other::BSP_TacticalLibrary_CountAvailableMaps), "auto_menu", "TacticalLibrary_CountAvailableMaps", GAME_MEMBER(TacticalLibrary_CountAvailableMaps)},
+    {EXE_ROW(fn::other::BSP_TacticalLibrary_CountAvailableMapsForSide), "auto_menu", "TacticalLibrary_CountAvailableMapsForSide", GAME_MEMBER(TacticalLibrary_CountAvailableMapsForSide)},
+    {EXE_ROW(fn::menu::AwardIndexRecord_Destruct), "auto_menu", "AwardIndexRecord_Destruct", GAME_MEMBER(AwardIndexRecord_Destruct)},
+    {EXE_ROW(fn::menu::TacticalLibrary_StopMovie), "auto_menu", "TacticalLibrary_StopMovie", GAME_STDCALL(TacticalLibrary_StopMovie)},
+    {EXE_ROW(fn::other::BSP_FrontEnd_ShowDifficultySelect), "auto_menu", "FrontEnd_ShowDifficultySelect", GAME_MEMBER(FrontEnd_ShowDifficultySelect)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_ShowUnlocksPage), "auto_menu", "TacticalLibraryScreen_ShowUnlocksPage", GAME_MEMBER(TacticalLibraryScreen_ShowUnlocksPage)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_BuildNoseArtList), "auto_menu", "TacticalLibraryScreen_BuildNoseArtList", GAME_MEMBER(TacticalLibraryScreen_BuildNoseArtList)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_FillOrderOfBattleRow), "auto_menu", "TacticalLibraryScreen_FillOrderOfBattleRow", GAME_MEMBER(TacticalLibraryScreen_FillOrderOfBattleRow)},
 };
 extern "C" const x32::Fn k3a_004FC8C0 = GAME_STDCALL(TacticalLibraryScreen_SelectInitialEntry); extern "C" void k3_004FC8C0(x32::Cpu& c) { k3a_004FC8C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FCB30 = GAME_MEMBER(TacticalLibraryScreen_FindRowById); extern "C" void k3_004FCB30(x32::Cpu& c) { k3a_004FCB30(c); }   // K3 direct target

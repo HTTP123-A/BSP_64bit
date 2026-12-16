@@ -19,12 +19,12 @@
 
 
 void luaS_resize (lua_State *L, int newsize) {
-  GCObject * P32 *newhash;
+  P32P(GCObject) *newhash;
   stringtable *tb;
   int i;
   if (G(L)->gcstate == GCSsweepstring)
     return;  /* cannot resize during GC traverse */
-  newhash = luaM_newvector(L, newsize, GCObject * P32);
+  newhash = luaM_newvector(L, newsize, P32P(GCObject));
   tb = &G(L)->strt;
   for (i=0; i<newsize; i++) newhash[i] = NULL;
   /* rehash */
@@ -40,7 +40,7 @@ void luaS_resize (lua_State *L, int newsize) {
       p = next;
     }
   }
-  luaM_freearray(L, tb->hash, tb->size, TString * P32);
+  luaM_freearray(L, tb->hash, tb->size, P32P(TString));
   tb->size = newsize;
   tb->hash = newhash;
 }

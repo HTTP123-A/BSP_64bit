@@ -151,17 +151,17 @@ void enter_C36850(Cpu& c) { enterPrivate(c, 0, [&] { return function_C36850(inco
 void enter_C48100(Cpu& c) { enterPrivate(c, 0, [&] { return function_C48100(incoming<Object_16*>(c.eax), incoming<Object_17*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xC301F0, "auto_mixed", "function_C301F0", GAME_STDCALL(function_C301F0)},
-    {0xC30200, "auto_mixed", "function_C30200", GAME_STDCALL(function_C30200)},
-    {0xC30900, "auto_mixed", "zero_word", enter_C30900},
-    {0xC31F40, "auto_mixed", "function_C31F40", GAME_MEMBER(function_C31F40)},
-    {0xC336C0, "auto_mixed", "function_C336C0", GAME_MEMBER(function_C336C0)},
-    {0xC36800, "auto_mixed", "function_C36800", enter_C36800},
-    {0xC36850, "auto_mixed", "function_C36850", enter_C36850},
-    {0xC38970, "auto_mixed", "function_C38970", GAME_MEMBER(function_C38970)},
-    {0xC43EA0, "auto_mixed", "function_C43EA0", GAME_MEMBER(function_C43EA0)},
-    {0xC48080, "auto_mixed", "function_C48080", GAME_MEMBER(function_C48080)},
-    {0xC48100, "auto_mixed", "function_C48100", enter_C48100},
+    {EXE_ROW(fn::mixed::function_C301F0), "auto_mixed", "function_C301F0", GAME_STDCALL(function_C301F0)},
+    {EXE_ROW(fn::mixed::function_C30200), "auto_mixed", "function_C30200", GAME_STDCALL(function_C30200)},
+    {s32(game::exe::fn::other::BSP_zero_word_00c30900), "auto_mixed", "zero_word", enter_C30900},
+    {EXE_ROW(fn::ship::velocity), "auto_mixed", "function_C31F40", GAME_MEMBER(function_C31F40)},
+    {EXE_ROW(fn::planes::makePhysicsPose), "auto_mixed", "function_C336C0", GAME_MEMBER(function_C336C0)},
+    {s32(game::exe::fn::shared::fn_C36800), "auto_mixed", "function_C36800", enter_C36800},
+    {s32(game::exe::fn::shared::fn_C36850), "auto_mixed", "function_C36850", enter_C36850},
+    {EXE_ROW(fn::motion::shapeCall), "auto_mixed", "function_C38970", GAME_MEMBER(function_C38970)},
+    {EXE_ROW(fn::shared::fn_C43EA0), "auto_mixed", "function_C43EA0", GAME_MEMBER(function_C43EA0)},
+    {EXE_ROW(fn::mixed::function_C48080), "auto_mixed", "function_C48080", GAME_MEMBER(function_C48080)},
+    {s32(game::exe::fn::shared::fn_C48100), "auto_mixed", "function_C48100", enter_C48100},
 };
 extern "C" const x32::Fn k3a_00C31F40 = GAME_MEMBER(function_C31F40); extern "C" void k3_00C31F40(x32::Cpu& c) { k3a_00C31F40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C336C0 = GAME_MEMBER(function_C336C0); extern "C" void k3_00C336C0(x32::Cpu& c) { k3a_00C336C0(c); }   // K3 direct target

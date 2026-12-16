@@ -6,11 +6,11 @@ namespace game::xsharedce0b60_lc4 {
 namespace {
 // CE0B60
 s32 function_CE0B60() {
-    return exe::BushGroupModelPool_Destroy(0xF8C228u);
+    return exe::BushGroupModelPool_Destroy(game::exe::var::bushGroupModelPool::pool);
 }
 
 x32::Rep rows[] = {
-    {0xCE0B60, "lanec_shared", "function_CE0B60", GAME_STDCALL(function_CE0B60)},
+    {EXE_ROW(fn::shared::fn_CE0B60), "lanec_shared", "function_CE0B60", GAME_STDCALL(function_CE0B60)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -7,10 +7,10 @@
 namespace game::xships82e5a0e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 STL_Tree_CopyConstruct(Word self, Word a1) { return call<s32>(0x4990B0, self, {a1}); }
-inline s32 STL_Tree_CopyConstruct_49DEC0(Word self, Word a1) { return call<s32>(0x49DEC0, self, {a1}); }
-inline s32 function_82DD80(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0082DD80, 0x82DD80, self, {a1, a2, a3, a4, a5}); }
-inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x82E320, self, {a1, a2, a3, a4}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 STL_Tree_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_004990B0, game::exe::fn::other::STL_Tree_CopyConstruct_004990B0, self, {a1}); }
+inline s32 STL_Tree_CopyConstruct_49DEC0(Word self, Word a1) { return callVia<s32>(k3_0049DEC0, game::exe::fn::other::STL_Tree_CopyConstruct_0049DEC0, self, {a1}); }
+inline s32 function_82DD80(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0082DD80, game::exe::fn::ships::fn_82DD80, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0082E320, game::exe::fn::other::STL_Vector_InsertN_0082E320, self, {a1, a2, a3, a4}); }
 }
 }

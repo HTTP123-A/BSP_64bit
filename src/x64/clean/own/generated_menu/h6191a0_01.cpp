@@ -77,7 +77,7 @@ void HudPowerupManagerScreen_RebuildSecondSlots(HudPowerupManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6191A0, "auto_menu", "HudPowerupManagerScreen_RebuildSecondSlots", GAME_MEMBER(HudPowerupManagerScreen_RebuildSecondSlots)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupManagerScreen_RebuildSecondSlots), "auto_menu", "HudPowerupManagerScreen_RebuildSecondSlots", GAME_MEMBER(HudPowerupManagerScreen_RebuildSecondSlots)},
 };
 extern "C" const x32::Fn k3a_006191A0 = GAME_MEMBER(HudPowerupManagerScreen_RebuildSecondSlots); extern "C" void k3_006191A0(x32::Cpu& c) { k3a_006191A0(c); }   // K3 direct target
 const bool installed = install(rows);

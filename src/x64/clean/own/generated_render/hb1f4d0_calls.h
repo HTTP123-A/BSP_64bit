@@ -5,12 +5,12 @@
 namespace game::hb1f4d0 {
 
 namespace exe {
-inline s32 RenderCommandPointers_Reserve(Word self, Word a1) { return call<s32>(0xB1C6C0, self, {a1}); }
-inline s32 InstanceGroups_UploadAndQueue(Word self) { return call<s32>(0xB1E990, self); }
-inline InstanceGroups* RenderCommand_Construct(Word self, Word a1, Word a2, Word a3) { return call<InstanceGroups*>(0xB1F170, self, {a1, a2, a3}); }
-inline s32 Scene_TraverseVisibleNodes(Word self, Word a1) { return call<s32>(0xB72190, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD1510, self, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
+inline s32 RenderCommandPointers_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B1C6C0, game::exe::fn::render::BSP_RenderCommandPointers_Reserve, self, {a1}); }
+inline s32 InstanceGroups_UploadAndQueue(Word self) { return call<s32>(game::exe::fn::other::BSP_InstanceGroups_UploadAndQueue, self); }
+inline InstanceGroups* RenderCommand_Construct(Word self, Word a1, Word a2, Word a3) { return call<InstanceGroups*>(game::exe::fn::render::BSP_RenderCommand_Construct, self, {a1, a2, a3}); }
+inline s32 Scene_TraverseVisibleNodes(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Scene_TraverseVisibleNodes, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 }
 }

@@ -255,7 +255,7 @@ void function_63ED00() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -270,7 +270,7 @@ void function_63ED70() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -285,23 +285,23 @@ void function_63EDE0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x638B20, "auto_menu", "HudMarker_GetEndpoints", GAME_MEMBER(HudMarker_GetEndpoints)},
-    {0x638C60, "auto_menu", "HudMarker_ProjectOffscreenArrow", GAME_REGISTERS(HudMarker_ProjectOffscreenArrow)},
-    {0x6391C0, "auto_menu", "HudColourIconSet_Destruct", GAME_MEMBER(HudColourIconSet_Destruct)},
-    {0x639810, "auto_menu", "HudMarker_IsWithinDisplayRange", GAME_STDCALL(HudMarker_IsWithinDisplayRange)},
-    {0x63A680, "auto_menu", "function_63A680", GAME_MEMBER(function_63A680)},
-    {0x63AC30, "auto_menu", "function_63AC30", GAME_MEMBER(function_63AC30)},
-    {0x63E1C0, "auto_menu", "HudNameMarker_Construct", GAME_MEMBER(HudNameMarker_Construct)},
-    {0x63E280, "auto_menu", "HudMarkersScreen_Register", GAME_MEMBER(HudMarkersScreen_Register)},
-    {0x63E360, "auto_menu", "HudMarkersScreen_Exit", GAME_MEMBER(HudMarkersScreen_Exit)},
-    {0x63ED00, "auto_menu", "function_63ED00", GAME_STDCALL(function_63ED00)},
-    {0x63ED70, "auto_menu", "function_63ED70", GAME_STDCALL(function_63ED70)},
-    {0x63EDE0, "auto_menu", "function_63EDE0", GAME_STDCALL(function_63EDE0)},
+    {EXE_ROW(fn::hud::BSP_HudMarker_GetEndpoints_00638B20), "auto_menu", "HudMarker_GetEndpoints", GAME_MEMBER(HudMarker_GetEndpoints)},
+    {EXE_ROW(fn::hud::projectArrow), "auto_menu", "HudMarker_ProjectOffscreenArrow", GAME_REGISTERS(HudMarker_ProjectOffscreenArrow)},
+    {EXE_ROW(fn::menu::HudColourIconSet_Destruct), "auto_menu", "HudColourIconSet_Destruct", GAME_MEMBER(HudColourIconSet_Destruct)},
+    {EXE_ROW(fn::hud::isNear), "auto_menu", "HudMarker_IsWithinDisplayRange", GAME_STDCALL(HudMarker_IsWithinDisplayRange)},
+    {EXE_ROW(fn::menu::function_63A680), "auto_menu", "function_63A680", GAME_MEMBER(function_63A680)},
+    {EXE_ROW(fn::menu::function_63AC30), "auto_menu", "function_63AC30", GAME_MEMBER(function_63AC30)},
+    {EXE_ROW(fn::hud::BSP_HudNameMarker_Construct), "auto_menu", "HudNameMarker_Construct", GAME_MEMBER(HudNameMarker_Construct)},
+    {EXE_ROW(fn::menu::HudMarkersScreen_Register), "auto_menu", "HudMarkersScreen_Register", GAME_MEMBER(HudMarkersScreen_Register)},
+    {EXE_ROW(fn::menu::HudMarkersScreen_Exit), "auto_menu", "HudMarkersScreen_Exit", GAME_MEMBER(HudMarkersScreen_Exit)},
+    {EXE_ROW(fn::menu::function_63ED00), "auto_menu", "function_63ED00", GAME_STDCALL(function_63ED00)},
+    {EXE_ROW(fn::menu::function_63ED70), "auto_menu", "function_63ED70", GAME_STDCALL(function_63ED70)},
+    {EXE_ROW(fn::menu::function_63EDE0), "auto_menu", "function_63EDE0", GAME_STDCALL(function_63EDE0)},
 };
 extern "C" const x32::Fn k3a_0063E1C0 = GAME_MEMBER(HudNameMarker_Construct); extern "C" void k3_0063E1C0(x32::Cpu& c) { k3a_0063E1C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00638B20 = GAME_MEMBER(HudMarker_GetEndpoints); extern "C" void k3_00638B20(x32::Cpu& c) { k3a_00638B20(c); }   // K3 direct target

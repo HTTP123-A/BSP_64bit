@@ -30,7 +30,7 @@ namespace wgeo {
 // Locals: up to 528 bytes per element -> entry uses Game32EnvT<0x300>.
 template <class E>
 void debris_set_update_487a70(E& e, u32 s, u32 dtb) {
-    constexpr u32 kWorld = 0xE188A8;
+    constexpr u32 kWorld = ::game::exe::var::theGame;
     const double dt = (double)fbits(dtb);
     bool any = false;
     for (u32 i = 0, off = 0;; ++i, off += 0x4C) {
@@ -43,7 +43,7 @@ void debris_set_update_487a70(E& e, u32 s, u32 dtb) {
             const u32 ent = e.r32(el);
             if (ent) {
                 call_v(e, vfn(e, ent, 0x114), ent, {0});
-                call_v(e, 0x926D90, ent, {2});                            // MissionEntity_Kill(2)
+                call_v(e, ::game::exe::fn::entity::remove, ent, {2});                            // MissionEntity_Kill(2)
             }
             e.w32(el, 0);
             continue;
@@ -60,7 +60,7 @@ void debris_set_update_487a70(E& e, u32 s, u32 dtb) {
             const double vy = e.rf(el + 0x18), vx = e.rf(el + 0x14), vz = e.rf(el + 0x1C);
             const float L2 = st(rnd3(rnd3(rnd3(vy * vy) + rnd3(vx * vx)) + rnd3(vz * vz)));
             float speed = 0.0f;
-            if ((double)L2 > 1e-10) speed = st(e.call_st0in(0xBF7030, 0, (double)L2, nullptr, 0, RET_ST0).st0);   // _CIsqrt
+            if ((double)L2 > 1e-10) speed = st(e.call_st0in(::game::exe::fn::libcrt::sqrt, 0, (double)L2, nullptr, 0, RET_ST0).st0);   // _CIsqrt
             const double dd = rnd3((double)drag * dt);
             const float f = st(rnd3(rnd3((double)speed - dd) / (double)speed));
             e.wf(el + 0x14, st(rnd3((double)e.rf(el + 0x14) * (double)f)));
@@ -75,10 +75,10 @@ void debris_set_update_487a70(E& e, u32 s, u32 dtb) {
         e.wf(pos + 4, st(rnd3((double)e.rf(pos + 4) + (double)dy)));
         e.wf(pos + 8, st(rnd3((double)dz + (double)e.rf(pos + 8))));
         const u32 wsamp = e.r32(e.r32(kWorld) + 0x19F0);
-        const float water = st(call_d(e, 0x78CF20, wsamp, {x87copy(e.r32(pos)), x87copy(e.r32(pos + 8))}));
+        const float water = st(call_d(e, ::game::exe::fn::sea::waveHeight, wsamp, {x87copy(e.r32(pos)), x87copy(e.r32(pos + 8))}));
         const u32 G = e.local(4);
-        e.w32(G, 0xC2C80000u);                                            // -100
-        call_v(e, 0x903860, e.r32(e.r32(kWorld) + 0x19CC), {pos, G});      // World_GroundHeightAt(&pos, &ground)
+        e.w32(G, ::game::exe::floatBits(-1e+02f));                                            // -100
+        call_v(e, ::game::exe::fn::planes::groundHeight, e.r32(e.r32(kWorld) + 0x19CC), {pos, G});      // World_GroundHeightAt(&pos, &ground)
         const double y = (double)x87copy_f(e.r32(pos + 4));
         const double wat = water, gnd = e.rf(G);
         if (wat > y || gnd > y) {
@@ -93,7 +93,7 @@ void debris_set_update_487a70(E& e, u32 s, u32 dtb) {
                 if (rp) iat_call1(e, kIatIInc, rp + 4);
                 const u32 out = e.local(4);
                 const u32 args[4] = {rp, V, 0, 0};
-                const u32 r = e.call(0x8685E0, out, args, 4, RET_EAX, ebp).eax;     // PointEffect_CreateFromPosition
+                const u32 r = e.call(::game::exe::fn::effect::startAtPlace, out, args, 4, RET_EAX, ebp).eax;     // PointEffect_CreateFromPosition
                 const u32 eff = e.r32(r);
                 const u32 o = e.r32(out);
                 if (o) {
@@ -141,7 +141,7 @@ void debris_set_update_487a70(E& e, u32 s, u32 dtb) {
                 if (rp) iat_call1(e, kIatIInc, rp + 4);
                 const u32 out = e.local(4);
                 const u32 args[4] = {rp, pos, 0, 0};
-                const u32 r = e.call(0x8685E0, out, args, 4, RET_EAX, ebp).eax;
+                const u32 r = e.call(::game::exe::fn::effect::startAtPlace, out, args, 4, RET_EAX, ebp).eax;
                 const u32 h = e.r32(el) + 0x188;
                 const u32 nw = e.r32(r);
                 const u32 old = e.r32(h);
@@ -162,7 +162,7 @@ void debris_set_update_487a70(E& e, u32 s, u32 dtb) {
             }
         }
         u32 ent = e.r32(el);
-        if (e.r32(ent + 0x188)) call_v(e, 0x4842C0, e.r32(ent + 0x188), {pos});   // PointEffect_SetWorldPoint
+        if (e.r32(ent + 0x188)) call_v(e, ::game::exe::fn::shot::touchWater, e.r32(ent + 0x188), {pos});   // PointEffect_SetWorldPoint
         for (u32 j = 0; j < 16; ++j) e.w32(M + 4 * j, (j % 5 == 0) ? 0x3F800000u : 0u);
         e.w32(M + 0x30, e.r32(pos));
         e.w32(M + 0x34, e.r32(pos + 4));
@@ -173,14 +173,14 @@ void debris_set_update_487a70(E& e, u32 s, u32 dtb) {
         e.w32(A + 8, e.r32(el + 0x28));
         const u32 LE4 = e.local(64), L1A4 = e.local(64), L164 = e.local(64), L124 = e.local(64), LA4 = e.local(64),
                   L1E4 = e.local(64);
-        const u32 ry = e.call(0xB646E0, LE4, nullptr, 0, RET_EAX, A).eax;          // Matrix_BuildRotationY
-        const u32 rx = e.call(0xB64640, L1A4, nullptr, 0, RET_EAX, A + 4).eax;     // Matrix_BuildRotationX
-        const u32 rz = e.call(0xB64780, L164, nullptr, 0, RET_EAX, A + 8).eax;     // Matrix_BuildRotationZ
-        const u32 m1 = call_i(e, 0x413920, rz, {L124, rx});                  // Matrix_Multiply4x4(out, B)
-        call_i(e, 0x413920, m1, {LA4, ry});
+        const u32 ry = e.call(::game::exe::fn::matrix::buildRotationY, LE4, nullptr, 0, RET_EAX, A).eax;          // Matrix_BuildRotationY
+        const u32 rx = e.call(::game::exe::fn::ship::moveRamps, L1A4, nullptr, 0, RET_EAX, A + 4).eax;     // Matrix_BuildRotationX
+        const u32 rz = e.call(::game::exe::fn::matrix::buildRotationZ, L164, nullptr, 0, RET_EAX, A + 8).eax;     // Matrix_BuildRotationZ
+        const u32 m1 = call_i(e, ::game::exe::fn::ship::multiplied, rz, {L124, rx});                  // Matrix_Multiply4x4(out, B)
+        call_i(e, ::game::exe::fn::ship::multiplied, m1, {LA4, ry});
         const u32 dst = e.r32(el) + 0x74;
-        const u32 m3 = call_i(e, 0x413920, LA4, {L1E4, M});                  // ecx = the local, not eax of m2
-        call_v(e, 0x4134F0, dst, {m3});                                      // Matrix_Copy4x4X87
+        const u32 m3 = call_i(e, ::game::exe::fn::ship::multiplied, LA4, {L1E4, M});                  // ecx = the local, not eax of m2
+        call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, dst, {m3});                                      // Matrix_Copy4x4X87
         e.w32(e.r32(el) + 0x18C, 0x3F800000u);
         ent = e.r32(el);
         call_v(e, vfn(e, ent, 0xD8), ent, {});
@@ -225,8 +225,8 @@ inline u32 debris_byval5(Game32EnvT<K>&, const u32& a0, const u32&, const u32&, 
 
 template <class E>
 void buoy_temp_add_floatsam_4a5f30(E& e, u32 s, u32 arg) {
-    constexpr u32 kGetByName = 0xB67800, kGetByIndex = 0xB67720, kAssign = 0xB67690, kIsNil = 0xB65FB0,
-                  kGetString = 0xB662B0, kGetNumber = 0xB66270, kDestruct = 0xB67700, kReadVec3 = 0x888760;
+    constexpr u32 kGetByName = ::game::exe::fn::lua::byName, kGetByIndex = ::game::exe::fn::lua::byIndex, kAssign = ::game::exe::fn::mission::valueAssign, kIsNil = ::game::exe::fn::planes::luaIsNil,
+                  kGetString = ::game::exe::fn::lua::text, kGetNumber = ::game::exe::fn::scriptArgs::toNumber, kDestruct = ::game::exe::fn::lua::end, kReadVec3 = ::game::exe::fn::script::BSP_LuaObject_ReadVector3;
     const u32 mark = e.local_mark();
     const u32 L0C = e.local(4), L14 = e.local(12), TMP = e.local(0x14), VF = e.local(16), VS = e.local(16),
               V = e.local(0x14), T = e.local(0x14), VA = e.local(24);
@@ -237,20 +237,20 @@ void buoy_temp_add_floatsam_4a5f30(E& e, u32 s, u32 arg) {
         e.w32(VS + k, 0);
         e.w32(VF + k, 0);
     }
-    call_i(e, kGetByName, arg, {T, 0xCE6A60});
-    u32 r = call_i(e, kGetByName, T, {TMP, 0xCE6A54});
+    call_i(e, kGetByName, arg, {T, ::game::exe::var::text::topBox});
+    u32 r = call_i(e, kGetByName, T, {TMP, ::game::exe::var::text::minCorner});
     u32 v = rvec3(r);
     e.w32(VA, e.r32(v));
     e.w32(VA + 4, e.r32(v + 4));
     e.w32(VA + 8, e.r32(v + 8));
     destruct(TMP);
-    r = call_i(e, kGetByName, T, {TMP, 0xCE6A48});
+    r = call_i(e, kGetByName, T, {TMP, ::game::exe::var::text::maxCorner});
     v = rvec3(r);
     e.w32(VA + 12, e.r32(v));
     e.w32(VA + 16, e.r32(v + 4));
     e.w32(VA + 20, e.r32(v + 8));
     destruct(TMP);
-    r = call_i(e, kGetByName, arg, {TMP, 0xCE6A38});
+    r = call_i(e, kGetByName, arg, {TMP, ::game::exe::var::text::buoyClassNames});
     call_v(e, kAssign, T, {r});
     destruct(TMP);
     u32 i = 1;
@@ -263,10 +263,10 @@ void buoy_temp_add_floatsam_4a5f30(E& e, u32 s, u32 arg) {
             e.w32(L14 + 4, 0);
             u32 len = 0;
             while (e.r8(str + len)) ++len;
-            call_v(e, 0x41DD40, L14, {len, 1});                              // NativeString_Resize(len, 1)
+            call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, L14, {len, 1});                              // NativeString_Resize(len, 1)
             const u32 data = e.r32(L14 + 4), size = e.r32(L14);
-            if (data) call_v(e, 0xBF7680, 0, {data, str, size + 1});          // memcpy (cdecl)
-            call_v(e, 0x450540, VS, {L14});                                  // vector<NativeString>::push_back
+            if (data) call_v(e, ::game::exe::fn::other::memcpy, 0, {data, str, size + 1});          // memcpy (cdecl)
+            call_v(e, ::game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, VS, {L14});                                  // vector<NativeString>::push_back
             if (data) pool_return_block(e, data, size + 1);
             ++i;
             e.w32(L0C, i);
@@ -275,7 +275,7 @@ void buoy_temp_add_floatsam_4a5f30(E& e, u32 s, u32 arg) {
             destruct(TMP);
         } while (!nil(V));
     }
-    r = call_i(e, kGetByName, arg, {TMP, 0xCE6A28});
+    r = call_i(e, kGetByName, arg, {TMP, ::game::exe::var::text::buoyTypeWeights});
     call_v(e, kAssign, T, {r});
     destruct(TMP);
     u32 j = 1;
@@ -291,7 +291,7 @@ void buoy_temp_add_floatsam_4a5f30(E& e, u32 s, u32 arg) {
                 e.w32(VF + 8, last + 4);
             } else {
                 if (first > last) invalid_param(e);
-                call_i(e, 0x45A120, VF, {L14, VF, last, L0C});              // vector<float>::insert(it, &f)
+                call_i(e, ::game::exe::fn::other::STL_CheckedFloatVector_InsertOne_0045A120, VF, {L14, VF, last, L0C});              // vector<float>::insert(it, &f)
             }
             ++j;
             r = call_i(e, kGetByIndex, T, {TMP, j});
@@ -299,24 +299,24 @@ void buoy_temp_add_floatsam_4a5f30(E& e, u32 s, u32 arg) {
             destruct(TMP);
         } while (!nil(V));
     }
-    r = call_i(e, kGetByName, arg, {TMP, 0xCE6A20});
+    r = call_i(e, kGetByName, arg, {TMP, ::game::exe::var::text::buoyGap});
     const float f1 = st(call_d(e, kGetNumber, r, {}));
     destruct(TMP);
-    r = call_i(e, kGetByName, arg, {TMP, 0xCE6A18});
+    r = call_i(e, kGetByName, arg, {TMP, ::game::exe::var::text::buoyDev});
     e.wf(L0C, st(call_d(e, kGetNumber, r, {})));
     destruct(TMP);
-    const u32 p = call_i(e, 0xBF681B, 0, {0x84});                            // operator new
+    const u32 p = call_i(e, ::game::exe::fn::crt::newMemory, 0, {0x84});                            // operator new
     e.w32(L14, p);
     u32 field = 0;
-    if (p) field = call_i(e, 0x4A5850, p, {e.r32(s + 8), VA, VS, VF, x87copy(bitsf(f1)), x87copy(e.r32(L0C))});
-    r = call_i(e, kGetByName, arg, {TMP, 0xCE68AC});
+    if (p) field = call_i(e, ::game::exe::fn::ships::BuoyField_Construct, p, {e.r32(s + 8), VA, VS, VF, x87copy(bitsf(f1)), x87copy(e.r32(L0C))});
+    r = call_i(e, kGetByName, arg, {TMP, ::game::exe::var::text::tempID});
     const bool named = !nil(r);
     destruct(TMP);
     if (named) {
-        r = call_i(e, kGetByName, arg, {TMP, 0xCE68AC});
+        r = call_i(e, kGetByName, arg, {TMP, ::game::exe::var::text::tempID});
         const u32 str = call_i(e, kGetString, r, {});
-        call_i(e, 0x41E870, L14, {str});                                     // NativeString_Assign
-        const u32 slot = call_i(e, 0x49CB60, s + 0x34, {L14});               // map<NativeString, field*>[name]
+        call_i(e, ::game::exe::fn::other::BSP_NativeString_Assign, L14, {str});                                     // NativeString_Assign
+        const u32 slot = call_i(e, ::game::exe::fn::other::fn_49CB60, s + 0x34, {L14});               // map<NativeString, field*>[name]
         e.w32(slot, field);
         const u32 d = e.r32(L14 + 4);
         if (d) pool_return_block(e, d, e.r32(L14) + 1);
@@ -325,15 +325,15 @@ void buoy_temp_add_floatsam_4a5f30(E& e, u32 s, u32 arg) {
     destruct(V);
     destruct(T);
     const u32 fa = e.r32(VF + 4);
-    if (fa) call_v(e, 0xBF65AC, 0, {fa});                                    // free
+    if (fa) call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {fa});                                    // free
     e.w32(VF + 4, 0);
     e.w32(VF + 8, 0);
     e.w32(VF + 12, 0);
     const u32 sa = e.r32(VS + 4);
     if (sa) {
         const u32 args[2] = {VS, e.r32(L14)};
-        e.call(0x432050, sa, args, 2, RET_VOID, e.r32(VS + 8));              // NativeStringRange_Destroy(ecx, edx)
-        call_v(e, 0xBF65AC, 0, {e.r32(VS + 4)});
+        e.call(::game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, sa, args, 2, RET_VOID, e.r32(VS + 8));              // NativeStringRange_Destroy(ecx, edx)
+        call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {e.r32(VS + 4)});
     }
     e.w32(VS + 4, 0);
     e.w32(VS + 8, 0);

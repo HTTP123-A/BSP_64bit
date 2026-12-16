@@ -19,11 +19,11 @@ void enter_6949D0(Cpu& c) {
     word10 = edi;
     esi = edx;
     edi = ecx;
-    enter(c, entry - 0x10, 0x694280u, 0x6949DDu);  // ObserverLockOwner_Get
+    enter(c, entry - 0x10, game::exe::fn::shared::lockOfLinks, game::exe::fn::other::BSP_Observer_FindPair + 0xD);  // ObserverLockOwner_Get
     ebx = memory<u32>(eax + 4);
     if (ebx == 0) goto at6949EF;
     word14 = ebx;
-    enter(c, entry - 0x14, memory<u32>(0xCE2218u), 0x6949EBu);
+    enter(c, entry - 0x14, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::other::BSP_Observer_FindPair + 0x1B);
     memory<u32>(ebx + 0x18) += 1;
 at6949EF:
     eax = memory<u32>(edi + 8);
@@ -64,7 +64,7 @@ at694A49:
     if (ebx == 0) goto at694A58;
     memory<u32>(ebx + 0x18) += 0xFFFFFFFFu;
     word14 = ebx;
-    enter(c, entry - 0x14, memory<u32>(0xCE2210u), 0x694A58u);
+    enter(c, entry - 0x14, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::other::BSP_Observer_FindPair + 0x88);
 at694A58:
     edi = word10;
     esi = wordC;
@@ -85,7 +85,7 @@ void enter_694AF0(Cpu& c) {
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC7E9B8u;
+    word8 = game::exe::fn::eh::isWatching;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -94,25 +94,25 @@ void enter_694AF0(Cpu& c) {
     word20 = edi;
     edi = edx;
     ebx = ecx;
-    enter(c, entry - 0x20, 0x694280u, 0x694B14u);  // ObserverLockOwner_Get
+    enter(c, entry - 0x20, game::exe::fn::shared::lockOfLinks, game::exe::fn::entity::isWatching + 0x24);  // ObserverLockOwner_Get
     esi = memory<u32>(eax + 4);
     { const u32 result = u32(esi); zero = result == 0; }
-    word14 = 0xCE37FCu;
+    word14 = game::exe::var::rdata::rdata_CE37FC;
     word10 = esi;
     if (zero) goto at694B32;
     word24 = esi;
-    enter(c, entry - 0x24, memory<u32>(0xCE2218u), 0x694B2Eu);
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::entity::isWatching + 0x3E);
     memory<u32>(esi + 0x18) += 1;
 at694B32:
     edx = edi;
     ecx = ebx;
     word4 = 0;
-    enter(c, entry - 0x20, 0x6949D0u, 0x694B43u);  // Observer_FindPair
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_Observer_FindPair, game::exe::fn::entity::isWatching + 0x53);  // Observer_FindPair
     if (eax == 0) goto at694B6A;
     if (esi == 0) goto at694B56;
     memory<u32>(esi + 0x18) += 0xFFFFFFFFu;
     word24 = esi;
-    enter(c, entry - 0x24, memory<u32>(0xCE2210u), 0x694B56u);
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::entity::isWatching + 0x66);
 at694B56:
     edi = word20;
     esi = word1C;
@@ -125,7 +125,7 @@ at694B6A:
     if (esi == 0) goto at694B79;
     memory<u32>(esi + 0x18) += 0xFFFFFFFFu;
     word24 = esi;
-    enter(c, entry - 0x24, memory<u32>(0xCE2210u), 0x694B79u);
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::entity::isWatching + 0x89);
 at694B79:
     ecx = wordC;
     edi = word20;
@@ -137,8 +137,8 @@ at694B79:
 }
 
 x32::Rep rows[] = {
-    {0x6949D0, "auto_scene", "Observer_FindPair", enter_6949D0},
-    {0x694AF0, "auto_scene", "Observer_IsPairRegistered", enter_694AF0},
+    {s32(game::exe::fn::other::BSP_Observer_FindPair), "auto_scene", "Observer_FindPair", enter_6949D0},
+    {s32(game::exe::fn::entity::isWatching), "auto_scene", "Observer_IsPairRegistered", enter_694AF0},
 };
 const bool installed = install(rows);
 }  // namespace

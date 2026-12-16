@@ -4,11 +4,11 @@
 #include "xrendercd7ba0_lc3_types.h"
 
 namespace game::xrendercd7ba0_lc3 {
-constexpr u32 kFunction_MaterialPassPool_StaticShutdown = 0xCE0CD0;
-constexpr u32 kFunction_Static_DestroyVolumeTexturePool = 0xCE0CC0;
+constexpr u32 kFunction_MaterialPassPool_StaticShutdown = game::exe::fn::render::BSP_MaterialPassPool_StaticShutdown;
+constexpr u32 kFunction_Static_DestroyVolumeTexturePool = game::exe::fn::render::BSP_Static_DestroyVolumeTexturePool;
 namespace exe {
-inline s32 D3D9SurfacePool_Construct(Word self) { return call<s32>(0xB3EC60, self); }
-inline s32 MaterialPassPool_Construct(Word self) { return call<s32>(0xB41090, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 D3D9SurfacePool_Construct(Word self) { return call<s32>(game::exe::fn::render::D3D9SurfacePool_Construct, self); }
+inline s32 MaterialPassPool_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_MaterialPassPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

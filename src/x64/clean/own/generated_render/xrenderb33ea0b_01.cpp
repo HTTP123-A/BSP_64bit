@@ -17,7 +17,7 @@ void enter_B33EA0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xB33EA0, "auto_render", "texture_tail_slot3c", enter_B33EA0},
+    {s32(game::exe::fn::render::BSP_texture_tail_slot3c_00b33ea0), "auto_render", "texture_tail_slot3c", enter_B33EA0},
 };
 const bool installed = install(rows);
 }  // namespace

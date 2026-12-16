@@ -7,11 +7,11 @@
 namespace game::xweapons6e2770e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline float WeaponEntity_HullDamageBase(Word self) { return callFloat(0x6E2820, self); }
-inline float WeaponEntity_WeaponScale(Word self) { return callFloat(0x6E2850, self); }
-inline s32 BombProjectile_GetVelocity(Word self, Word a1) { return call<s32>(0x6E2860, self, {a1}); }
-inline float BombProjectile_GetSpeed(Word self) { return callFloatVia(k3_006E2890, 0x6E2890, self); }
-inline s32 BombProjectile_Destruct(Word self) { return callVia<s32>(k3_006E2A20, 0x6E2A20, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline float WeaponEntity_HullDamageBase(Word self) { return callFloat(game::exe::fn::weapons::BSP_WeaponEntity_HullDamageBase, self); }
+inline float WeaponEntity_WeaponScale(Word self) { return callFloat(game::exe::fn::weapons::BSP_WeaponEntity_WeaponScale, self); }
+inline s32 BombProjectile_GetVelocity(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_BombProjectile_GetVelocity, self, {a1}); }
+inline float BombProjectile_GetSpeed(Word self) { return callFloatVia(k3_006E2890, game::exe::fn::weapons::BSP_BombProjectile_GetSpeed, self); }
+inline s32 BombProjectile_Destruct(Word self) { return callVia<s32>(k3_006E2A20, game::exe::fn::weapons::BSP_BombProjectile_Destruct, self); }
 }
 }

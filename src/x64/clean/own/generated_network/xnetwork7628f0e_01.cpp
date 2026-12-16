@@ -162,18 +162,18 @@ void SessionMessage_PLANE_DEADMEATROT_Read(SessionMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7628F0, "auto_network", "SessionMessage_PLANE_CHANGE_STATE_IsType", GAME_STDCALL(SessionMessage_PLANE_CHANGE_STATE_IsType)},
-    {0x762940, "auto_network", "SessionMessage_PLANE_CHANGE_STATE_Write", GAME_MEMBER(SessionMessage_PLANE_CHANGE_STATE_Write)},
-    {0x7629A0, "auto_network", "SessionMessage_PLANE_CHANGE_STATE_Read", GAME_MEMBER(SessionMessage_PLANE_CHANGE_STATE_Read)},
-    {0x762A00, "auto_network", "SessionMessage_ConstructPlaneTakeoff", GAME_MEMBER(SessionMessage_ConstructPlaneTakeoff)},
-    {0x762A60, "auto_network", "SessionMessage_ConstructC5", GAME_MEMBER(SessionMessage_ConstructC5)},
-    {0x762AD0, "auto_network", "SessionMessage_PLANE_TOUCHDOWN_IsType", GAME_STDCALL(SessionMessage_PLANE_TOUCHDOWN_IsType)},
-    {0x762B20, "auto_network", "SessionMessage_PLANE_DISAPPEAR_Construct", GAME_MEMBER(SessionMessage_PLANE_DISAPPEAR_Construct)},
-    {0x762B90, "auto_network", "SessionMessage_PLANE_DISAPPEAR_IsType", GAME_STDCALL(SessionMessage_PLANE_DISAPPEAR_IsType)},
-    {0x762C80, "auto_network", "SessionMessage_PLANE_DEADMEATROT_Construct", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_Construct)},
-    {0x762CF0, "auto_network", "SessionMessage_PLANE_DEADMEATROT_IsType", GAME_STDCALL(SessionMessage_PLANE_DEADMEATROT_IsType)},
-    {0x762D40, "auto_network", "SessionMessage_PLANE_DEADMEATROT_Write", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_Write)},
-    {0x762DA0, "auto_network", "SessionMessage_PLANE_DEADMEATROT_Read", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_Read)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CHANGE_STATE_IsType), "auto_network", "SessionMessage_PLANE_CHANGE_STATE_IsType", GAME_STDCALL(SessionMessage_PLANE_CHANGE_STATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CHANGE_STATE_Write), "auto_network", "SessionMessage_PLANE_CHANGE_STATE_Write", GAME_MEMBER(SessionMessage_PLANE_CHANGE_STATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CHANGE_STATE_Read), "auto_network", "SessionMessage_PLANE_CHANGE_STATE_Read", GAME_MEMBER(SessionMessage_PLANE_CHANGE_STATE_Read)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_ConstructPlaneTakeoff), "auto_network", "SessionMessage_ConstructPlaneTakeoff", GAME_MEMBER(SessionMessage_ConstructPlaneTakeoff)},
+    {EXE_ROW(fn::planes::attachMessage), "auto_network", "SessionMessage_ConstructC5", GAME_MEMBER(SessionMessage_ConstructC5)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_TOUCHDOWN_IsType), "auto_network", "SessionMessage_PLANE_TOUCHDOWN_IsType", GAME_STDCALL(SessionMessage_PLANE_TOUCHDOWN_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_DISAPPEAR_Construct), "auto_network", "SessionMessage_PLANE_DISAPPEAR_Construct", GAME_MEMBER(SessionMessage_PLANE_DISAPPEAR_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_DISAPPEAR_IsType), "auto_network", "SessionMessage_PLANE_DISAPPEAR_IsType", GAME_STDCALL(SessionMessage_PLANE_DISAPPEAR_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_DEADMEATROT_Construct), "auto_network", "SessionMessage_PLANE_DEADMEATROT_Construct", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_DEADMEATROT_IsType), "auto_network", "SessionMessage_PLANE_DEADMEATROT_IsType", GAME_STDCALL(SessionMessage_PLANE_DEADMEATROT_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_DEADMEATROT_Write), "auto_network", "SessionMessage_PLANE_DEADMEATROT_Write", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_DEADMEATROT_Read), "auto_network", "SessionMessage_PLANE_DEADMEATROT_Read", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_Read)},
 };
 extern "C" const x32::Fn k3a_00762A00 = GAME_MEMBER(SessionMessage_ConstructPlaneTakeoff); extern "C" void k3_00762A00(x32::Cpu& c) { k3a_00762A00(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -13,25 +13,25 @@ void enter_B6D3C0(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
-    edx = 0x108FF30u;
+    edx = game::exe::var::data::data_108FF30;
     esi = ecx;
-    enter(c, entry - 4, 0xB6C990u, 0xB6D3CDu);  // STL_NativeStringVector_Equal_00b6c990
+    enter(c, entry - 4, game::exe::fn::other::STL_NativeStringVector_Equal_00b6c990, game::exe::fn::script::BSP_LuaGlobals_ResetUnlessLoaded_Provisional + 0xD);  // STL_NativeStringVector_Equal_00b6c990
     if (u8(eax) != 0) goto atB6D3F1;
-    enter(c, entry - 4, 0xB6CF90u, 0xB6D3D6u);  // LuaGlobalVectors_ClearOwnedPayloads
+    enter(c, entry - 4, game::exe::fn::weapons::BSP_LuaGlobalVectors_ClearOwnedPayloads, game::exe::fn::script::BSP_LuaGlobals_ResetUnlessLoaded_Provisional + 0x16);  // LuaGlobalVectors_ClearOwnedPayloads
     word8 = esi;
-    ecx = 0x108FF30u;
-    enter(c, entry - 8, 0x506C80u, 0xB6D3E1u);  // StringVector_Assign
-    edx = 0x108FF40u;
-    ecx = 0x108FF30u;
+    ecx = game::exe::var::data::data_108FF30;
+    enter(c, entry - 8, game::exe::fn::other::BSP_StringVector_Assign, game::exe::fn::script::BSP_LuaGlobals_ResetUnlessLoaded_Provisional + 0x21);  // StringVector_Assign
+    edx = game::exe::var::data::data_108FF40;
+    ecx = game::exe::var::data::data_108FF30;
     esi = word4;
-    { leaveTo(c, entry, 0xB6D1B0u); return; }  // LuaScriptCache_BuildCompressed
+    { leaveTo(c, entry, game::exe::fn::script::BSP_LuaScriptCache_BuildCompressed); return; }  // LuaScriptCache_BuildCompressed
 atB6D3F1:
     esi = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xB6D3C0, "auto_script", "LuaGlobals_ResetUnlessLoaded_Provisional", enter_B6D3C0},
+    {s32(game::exe::fn::script::BSP_LuaGlobals_ResetUnlessLoaded_Provisional), "auto_script", "LuaGlobals_ResetUnlessLoaded_Provisional", enter_B6D3C0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -29,7 +29,7 @@ void HudEngineMovieScreen_UpdateBlackBars(HudEngineMovieScreen* self, float seco
 }
 
 x32::Rep rows[] = {
-    {0x5CBD90, "auto_menu", "HudEngineMovieScreen_UpdateBlackBars", GAME_MEMBER(HudEngineMovieScreen_UpdateBlackBars)},
+    {EXE_ROW(fn::menu::HudEngineMovieScreen_UpdateBlackBars), "auto_menu", "HudEngineMovieScreen_UpdateBlackBars", GAME_MEMBER(HudEngineMovieScreen_UpdateBlackBars)},
 };
 const bool installed = install(rows);
 }  // namespace

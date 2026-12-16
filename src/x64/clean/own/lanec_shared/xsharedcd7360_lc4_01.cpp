@@ -6,7 +6,7 @@ namespace game::xsharedcd7360_lc4 {
 namespace {
 // CD7360
 s32 function_CD7360() {
-    exe::GuiLinePool_Construct(0xF8BEFCu);
+    exe::GuiLinePool_Construct(game::exe::var::menu::deleteLineValue);
     return exe::function_BF6FF5(kFunction_CE0AC0);
 }
 
@@ -15,7 +15,7 @@ void function_CD7380() {
     if (g_F8BEF8 != 0) return;
     g_F8BEF8 = 1;
     g_F8BF40 = kText_cGuiLine;
-    exe::GuiElement_TypeIdInit(0xF8BC88u);
+    exe::GuiElement_TypeIdInit(game::exe::var::menu::nameBaseClassValue);
     auto* typeId = g_F8BC8C.get();
     g_F8BF38 = g_F8BC88;
     g_F8BF3C.address = addressOf(typeId);
@@ -26,8 +26,8 @@ void function_CD7380() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7360, "lanec_shared", "function_CD7360", GAME_STDCALL(function_CD7360)},
-    {0xCD7380, "lanec_shared", "function_CD7380", GAME_STDCALL(function_CD7380)},
+    {EXE_ROW(fn::shared::function_CD7360), "lanec_shared", "function_CD7360", GAME_STDCALL(function_CD7360)},
+    {EXE_ROW(fn::shared::function_CD7380), "lanec_shared", "function_CD7380", GAME_STDCALL(function_CD7380)},
 };
 const bool installed = install(rows);
 }  // namespace

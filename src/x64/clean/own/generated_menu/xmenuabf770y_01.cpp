@@ -340,7 +340,7 @@ s32 GuiFrameBox_RebuildGeometry(GuiFrameBox* self, s32 arg1) {
         callVirtual(vertexStream, 4, {54, 0, 0});
         if (exe::MeshObject_GetCount58(geometry) == 0) {
             at<s32>(&string, 8) = addressOf(exe::DrawSection_Create());
-            exe::NativeString_Assign(&string, 0xce3a0c);
+            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
             auto* string2 = &self->field_104;
             const s32 value2 = exe::NativeString_NotEqualCaseInsensitive(string2, &string);
             string.destroy();
@@ -568,8 +568,8 @@ s32 GuiFrameBox_RebuildGeometry(GuiFrameBox* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xABF770, "auto_menu", "GuiSection_EmitGeometry", GAME_MEMBER(GuiSection_EmitGeometry)},
-    {0xAD0D80, "auto_menu", "GuiFrameBox_RebuildGeometry", GAME_MEMBER(GuiFrameBox_RebuildGeometry)},
+    {EXE_ROW(fn::menu::GuiSection_EmitGeometry), "auto_menu", "GuiSection_EmitGeometry", GAME_MEMBER(GuiSection_EmitGeometry)},
+    {EXE_ROW(fn::menu::GuiFrameBox_RebuildGeometry), "auto_menu", "GuiFrameBox_RebuildGeometry", GAME_MEMBER(GuiFrameBox_RebuildGeometry)},
 };
 const bool installed = install(rows);
 }  // namespace

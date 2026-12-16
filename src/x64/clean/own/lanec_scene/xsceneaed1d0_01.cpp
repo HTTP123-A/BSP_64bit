@@ -72,17 +72,17 @@ float TerrainBlock_MaxHeight() {
 }
 
 x32::Rep rows[] = {
-    {0xAED1D0, "lanec_scene", "function_AED1D0", GAME_MEMBER(function_AED1D0)},
-    {0xAED200, "lanec_scene", "TerrainBlock_EmptyThreeArgumentSlot", GAME_STDCALL(TerrainBlock_EmptyThreeArgumentSlot)},
-    {0xAED8E0, "lanec_scene", "TerrainVectorLayer_Set", GAME_MEMBER(TerrainVectorLayer_Set)},
-    {0xAED910, "lanec_scene", "TerrainVectorLayer_Get", GAME_MEMBER(TerrainVectorLayer_Get)},
-    {0xAEDA40, "lanec_scene", "function_AEDA40", GAME_STDCALL(function_AEDA40)},
-    {0xAEDA50, "lanec_scene", "function_AEDA50", GAME_STDCALL(function_AEDA50)},
-    {0xAEDA60, "lanec_scene", "function_AEDA60", GAME_STDCALL(function_AEDA60)},
-    {0xAEDA70, "lanec_scene", "TerrainBlock_EmptyOneArgumentSlot", GAME_STDCALL(TerrainBlock_EmptyOneArgumentSlot)},
-    {0xAEDB30, "lanec_scene", "function_AEDB30", GAME_STDCALL(function_AEDB30)},
-    {0xAEDB40, "lanec_scene", "TerrainFloatBlock_GetDefaultHeight", GAME_STDCALL(TerrainFloatBlock_GetDefaultHeight)},
-    {0xAEDB50, "lanec_scene", "TerrainBlock_MaxHeight", GAME_STDCALL(TerrainBlock_MaxHeight)},
+    {EXE_ROW(fn::scene::function_AED1D0), "lanec_scene", "function_AED1D0", GAME_MEMBER(function_AED1D0)},
+    {EXE_ROW(fn::scene::TerrainBlock_EmptyThreeArgumentSlot_AED200), "lanec_scene", "TerrainBlock_EmptyThreeArgumentSlot", GAME_STDCALL(TerrainBlock_EmptyThreeArgumentSlot)},
+    {EXE_ROW(fn::scene::TerrainVectorLayer_Set), "lanec_scene", "TerrainVectorLayer_Set", GAME_MEMBER(TerrainVectorLayer_Set)},
+    {EXE_ROW(fn::scene::TerrainVectorLayer_Get), "lanec_scene", "TerrainVectorLayer_Get", GAME_MEMBER(TerrainVectorLayer_Get)},
+    {EXE_ROW(fn::scene::function_AEDA40), "lanec_scene", "function_AEDA40", GAME_STDCALL(function_AEDA40)},
+    {EXE_ROW(fn::scene::function_AEDA50), "lanec_scene", "function_AEDA50", GAME_STDCALL(function_AEDA50)},
+    {EXE_ROW(fn::scene::function_AEDA60), "lanec_scene", "function_AEDA60", GAME_STDCALL(function_AEDA60)},
+    {EXE_ROW(fn::scene::TerrainBlock_EmptyOneArgumentSlot), "lanec_scene", "TerrainBlock_EmptyOneArgumentSlot", GAME_STDCALL(TerrainBlock_EmptyOneArgumentSlot)},
+    {EXE_ROW(fn::scene::function_AEDB30), "lanec_scene", "function_AEDB30", GAME_STDCALL(function_AEDB30)},
+    {EXE_ROW(fn::scene::TerrainFloatBlock_GetDefaultHeight), "lanec_scene", "TerrainFloatBlock_GetDefaultHeight", GAME_STDCALL(TerrainFloatBlock_GetDefaultHeight)},
+    {EXE_ROW(fn::scene::TerrainBlock_MaxHeight_AEDB50), "lanec_scene", "TerrainBlock_MaxHeight", GAME_STDCALL(TerrainBlock_MaxHeight)},
 };
 const bool installed = install(rows);
 }  // namespace

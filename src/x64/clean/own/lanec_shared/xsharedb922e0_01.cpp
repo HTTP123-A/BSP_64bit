@@ -127,12 +127,12 @@ void OceanFft32_Rows(OceanFft32* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB922E0, "lanec_shared", "function_B922E0", GAME_STDCALL(function_B922E0)},
-    {0xB93180, "lanec_shared", "function_B93180", GAME_MEMBER(function_B93180)},
-    {0xB931D0, "lanec_shared", "ReadNativeMeshResourceType", GAME_STDCALL(ReadNativeMeshResourceType)},
-    {0xB93280, "lanec_shared", "function_B93280", GAME_MEMBER(function_B93280)},
-    {0xB93660, "lanec_shared", "function_B93660", GAME_MEMBER(function_B93660)},
-    {0xB94E90, "lanec_shared", "OceanFft32_Rows", GAME_MEMBER(OceanFft32_Rows)},
+    {EXE_ROW(fn::shared::function_B922E0), "lanec_shared", "function_B922E0", GAME_STDCALL(function_B922E0)},
+    {EXE_ROW(fn::shared::function_B93180), "lanec_shared", "function_B93180", GAME_MEMBER(function_B93180)},
+    {EXE_ROW(fn::shared::ReadNativeMeshResourceType), "lanec_shared", "ReadNativeMeshResourceType", GAME_STDCALL(ReadNativeMeshResourceType)},
+    {EXE_ROW(fn::shared::function_B93280), "lanec_shared", "function_B93280", GAME_MEMBER(function_B93280)},
+    {EXE_ROW(fn::shared::function_B93660), "lanec_shared", "function_B93660", GAME_MEMBER(function_B93660)},
+    {EXE_ROW(fn::shared::OceanFft32_Rows), "lanec_shared", "OceanFft32_Rows", GAME_MEMBER(OceanFft32_Rows)},
 };
 const bool installed = install(rows);
 }  // namespace

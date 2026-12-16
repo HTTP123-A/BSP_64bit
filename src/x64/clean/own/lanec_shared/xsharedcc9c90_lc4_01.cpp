@@ -14,25 +14,25 @@ void enter_CC9C90(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
     word4 = 1;
     word8 = 3;
-    ecx = 0xE18998u;
-    enter(c, entry - 8, 0x41DD40u, 0xCC9C9Eu);  // NativeString_Resize
-    eax = memory<u32>(0xE1899Cu);
+    ecx = game::exe::var::data::data_E18998;
+    enter(c, entry - 8, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_CC9C90 + 0xE);  // NativeString_Resize
+    eax = memory<u32>(game::exe::var::data::data_E1899C);
     if (eax == 0) goto atCC9CBF;
-    ecx = memory<u32>(0xE18998u);
+    ecx = memory<u32>(game::exe::var::data::data_E18998);
     ecx += 1;
     word4 = ecx;
-    word8 = 0xCE8308u;  // "cap"
+    word8 = game::exe::var::text::cap;  // "cap"
     wordC = eax;
-    enter(c, entry - 0xC, 0xBF7680u, 0xCC9CBCu);  // _memcpy
+    enter(c, entry - 0xC, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_CC9C90 + 0x2C);  // _memcpy
 atCC9CBF:
-    word4 = 0xCD9E30u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCC9CC9u);
+    word4 = game::exe::fn::shared::fn_CD9E30;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CC9C90 + 0x39);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCC9C90, "lanec_shared", "sub_CC9C90", enter_CC9C90},
+    {s32(game::exe::fn::shared::fn_CC9C90), "lanec_shared", "sub_CC9C90", enter_CC9C90},
 };
 const bool installed = install(rows);
 }  // namespace

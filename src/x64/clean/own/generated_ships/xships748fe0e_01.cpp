@@ -10,7 +10,7 @@ s32 function_748FE0() {
 }
 
 x32::Rep rows[] = {
-    {0x748FE0, "auto_ships", "function_748FE0", GAME_STDCALL(function_748FE0)},
+    {EXE_ROW(fn::ships::function_748FE0), "auto_ships", "function_748FE0", GAME_STDCALL(function_748FE0)},
 };
 const bool installed = install(rows);
 }  // namespace

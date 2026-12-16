@@ -54,7 +54,7 @@ void HudPowerupManagerScreen_UpdatePowerupBars(HudPowerupManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x617470, "auto_menu", "HudPowerupManagerScreen_UpdatePowerupBars", GAME_MEMBER(HudPowerupManagerScreen_UpdatePowerupBars)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupManagerScreen_UpdatePowerupBars), "auto_menu", "HudPowerupManagerScreen_UpdatePowerupBars", GAME_MEMBER(HudPowerupManagerScreen_UpdatePowerupBars)},
 };
 extern "C" const x32::Fn k3a_00617470 = GAME_MEMBER(HudPowerupManagerScreen_UpdatePowerupBars); extern "C" void k3_00617470(x32::Cpu& c) { k3a_00617470(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -122,7 +122,7 @@ void BotStateRocketAttackRun_Tick(BotStateRocketAttackRun* self, Object_8* objec
     float x_664 = singleton2->field_664;
     if (x_664 > x_54) x_664 = x_54;
     auto* child_04 = pilotBot->field_0.get();
-    const float interpolateClamped = exe::Math_InterpolateClamped(0x3dcccccd, 0x3e99999a, 0.5f, 1.0f, x3 / x_664);
+    const float interpolateClamped = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), s32(floatBits(0.3f)), 0.5f, 1.0f, x3 / x_664);
     exe::PilotBot_CommandCruiseAltitude(pilotBot, child_04->field_40, child_04->field_38, x_54, interpolateClamped);
     auto* pilotCommand_182 = pilotBot->field_0->pilotCommand_18.get();
     pilotCommand_182->field_278 = 0.98f;
@@ -156,7 +156,7 @@ void BotStateRocketGoAway_Enter(BotStateRocketGoAway* self) {
         local.field_0 = exe::Unit_LargestAaGunRange(unit_70);
         if (!(value_0 > local.field_0)) value_0 = local.field_0;
     }
-    self->field_4C = float(exe::Random_UniformFloatRange(1, 1.0f, 0x3f8ccccd) * value_0);
+    self->field_4C = float(exe::Random_UniformFloatRange(1, 1.0f, s32(floatBits(1.1f))) * value_0);
     auto* singleton2 = exe::GameTuning_GetSingleton(0);
     self->field_4->bot_1C->field_40 = singleton2->field_674;
     exe::BotStateRocketGoAway_ReplanBank(self);
@@ -182,7 +182,7 @@ void BotStateRocketGoAway_Enter(BotStateRocketGoAway* self) {
                     const double value_342 = entityPose_42->world.field_34;
                     local.field_0 = float(local.field_0 - 50.0);
                     if (local.field_0 > value_342) {
-                        const double value3 = float(exe::Random_UniformFloatRange(1, 0.5f, 0x3f333333) * value_34);
+                        const double value3 = float(exe::Random_UniformFloatRange(1, 0.5f, s32(floatBits(0.7f))) * value_34);
                         const u32 allocate2 = addressOf(allocate(44u));
                         local.field_0 = floatOf(allocate2);
                         s32 construct{};
@@ -273,7 +273,7 @@ void BotStateRocketGoAway_Tick(BotStateRocketGoAway* self, float x1) {
         u32 local2[3]{};
         s32 flikFlak{};
         if (self->field_18 > uniformFloatRange3) {
-            const float x3 = exe::Random_UniformFloatRange(1, 0.5f, 0x3f333333) * floatOf(value_34);
+            const float x3 = exe::Random_UniformFloatRange(1, 0.5f, s32(floatBits(0.7f))) * floatOf(value_34);
             const u32 allocate2 = addressOf(allocate(44u));
             s32 construct{};
             if (allocate2 == 0u) {
@@ -328,14 +328,14 @@ void BotTaskRocket_DebugDraw(BotTaskRocket* self) {
     exe::function_99B6E0();
     if (self->field_35D == 0) return;
     if (!(g_F87218 & 1)) {
-        global<u32>(0xF87218) |= 1;
+        global<u32>(game::exe::var::data::data_F87218) |= 1;
         g_F87208 = 1.0f;
         g_F8720C = 0.0f;
         g_F87210 = 0.0f;
         g_F87214 = 1.0f;
     }
     if (!(g_F8722C & 1)) {
-        global<u32>(0xF8722C) |= 1;
+        global<u32>(game::exe::var::data::data_F8722C) |= 1;
         g_F8721C = 0.0f;
         g_F87220 = 0.0f;
         g_F87224 = 1.0f;
@@ -345,7 +345,7 @@ void BotTaskRocket_DebugDraw(BotTaskRocket* self) {
     debugDraw.field_24 = self->field_370;
     debugDraw.field_28 = self->field_374;
     debugDraw.field_2C = self->field_378;
-    auto* wireSphereMarker = exe::DebugDraw_WireSphereMarker(&debugDraw.field_24, 0xF8721Cu, 1e+01f, 0xF87208u, 1);
+    auto* wireSphereMarker = exe::DebugDraw_WireSphereMarker(&debugDraw.field_24, game::exe::var::data::data_F8721C, 1e+01f, game::exe::var::data::data_F87208, 1);
     auto* entityPose_3FC = self->entityPose_3FC.get();
     const s32 worldValid = entityPose_3FC->worldValid;
     debugDraw.field_18 = self->field_370;
@@ -388,7 +388,7 @@ void BotTaskRocket_DebugDraw(BotTaskRocket* self) {
             g_F87200 = 1.0f;
         }
     }
-    auto* wireSphereMarker2 = exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF871F4u, 1e+01f, 0xF871F4u, 1);
+    auto* wireSphereMarker2 = exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F871F4, 1e+01f, game::exe::var::data::data_F871F4, 1);
     auto* entityPose_3FC4 = self->entityPose_3FC.get();
     if (entityPose_3FC4->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_3FC4, wireSphereMarker2);
     auto* object2 = &entityPose_3FC4->world;
@@ -424,10 +424,10 @@ void BotTaskRocket_DebugDraw(BotTaskRocket* self) {
         g_F87238 = 0.5f;
         g_F8723C = 1.0f;
     }
-    const s32 value2 = global<s32>(0xF87230);
-    const s32 value3 = global<s32>(0xF87234);
-    const s32 value4 = global<s32>(0xF87238);
-    const s32 value5 = global<s32>(0xF8723C);
+    const s32 value2 = global<s32>(game::exe::var::data::data_F87230);
+    const s32 value3 = global<s32>(game::exe::var::data::data_F87234);
+    const s32 value4 = global<s32>(game::exe::var::data::data_F87238);
+    const s32 value5 = global<s32>(game::exe::var::data::data_F8723C);
     auto* lineRgbaFloats = exe::DebugDraw_LineRgbaFloats(&debugDraw, &debugDraw.field_C, value2, value3, value4, value5, value2, value3, value4, value5);
     auto* entityPose_3FC5 = self->entityPose_3FC.get();
     if (entityPose_3FC5->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_3FC5, lineRgbaFloats);
@@ -464,10 +464,10 @@ void BotTaskRocket_DebugDraw(BotTaskRocket* self) {
         g_F8724C = 1.0f;
         g_F87250 = 1.0f;
     }
-    const s32 value6 = global<s32>(0xF87244);
-    const s32 value7 = global<s32>(0xF87248);
-    const s32 value8 = global<s32>(0xF8724C);
-    const s32 value9 = global<s32>(0xF87250);
+    const s32 value6 = global<s32>(game::exe::var::data::data_F87244);
+    const s32 value7 = global<s32>(game::exe::var::data::data_F87248);
+    const s32 value8 = global<s32>(game::exe::var::data::data_F8724C);
+    const s32 value9 = global<s32>(game::exe::var::data::data_F87250);
     exe::DebugDraw_LineRgbaFloats(&debugDraw, &debugDraw.field_C, value6, value7, value8, value9, value6, value7, value8, value9);
 }
 
@@ -540,30 +540,30 @@ Matrix* PlaneControlState_InitIdentity(PlaneControlState* self, Matrix* matrix) 
 void enter_7B4F60(Cpu& c) { enterPrivate(c, 1, [&] { return BotStateRocketAttackRun_Tick(incoming<BotStateRocketAttackRun*>(c.ecx), incoming<Object_8*>(c.eax), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7B3DD0, "lanec_ai", "EmptyOneArgVirtualStub", GAME_STDCALL(EmptyOneArgVirtualStub)},
-    {0x7B3DE0, "lanec_ai", "BotTaskState_Base_Predicate10True", GAME_STDCALL(BotTaskState_Base_Predicate10True)},
-    {0x7B3DF0, "lanec_ai", "BotTaskState_Base_Slot14Noop", GAME_STDCALL(BotTaskState_Base_Slot14Noop)},
-    {0x7B40C0, "lanec_ai", "BotTask_Base_Slot08Zero", GAME_STDCALL(BotTask_Base_Slot08Zero)},
-    {0x7B40D0, "lanec_ai", "bot_task_zero", GAME_STDCALL(bot_task_zero)},
-    {0x7B40F0, "lanec_ai", "BotTask_Base_Slot20True", GAME_STDCALL(BotTask_Base_Slot20True)},
-    {0x7B4100, "lanec_ai", "BotTask_Base_Slot28False", GAME_STDCALL(BotTask_Base_Slot28False)},
-    {0x7B4110, "lanec_ai", "bot_task_false", GAME_STDCALL(bot_task_false)},
-    {0x7B4120, "lanec_ai", "BotTask_Base_Slot44False", GAME_STDCALL(BotTask_Base_Slot44False)},
-    {0x7B4130, "lanec_ai", "BotTask_Base_Slot48Zero", GAME_STDCALL(BotTask_Base_Slot48Zero)},
-    {0x7B4140, "lanec_ai", "BotTask_Base_StepResultOne", GAME_STDCALL(BotTask_Base_StepResultOne)},
-    {0x7B4150, "lanec_ai", "BotTask_Base_Slot5CZero", GAME_STDCALL(BotTask_Base_Slot5CZero)},
-    {0x7B4160, "lanec_ai", "BotTask_Base_Slot64Noop", GAME_STDCALL(BotTask_Base_Slot64Noop)},
-    {0x7B45E0, "lanec_ai", "BotTaskState_Base_Predicate18False", GAME_STDCALL(BotTaskState_Base_Predicate18False)},
-    {0x7B4F60, "lanec_ai", "BotStateRocketAttackRun_Tick", enter_7B4F60},
-    {0x7B5F10, "lanec_ai", "BotStateRocketGoAway_Enter", GAME_MEMBER(BotStateRocketGoAway_Enter)},
-    {0x7B6240, "lanec_ai", "BotStateRocketGoAway_Tick", GAME_MEMBER(BotStateRocketGoAway_Tick)},
-    {0x7B6C00, "lanec_ai", "BotStateRocketGoTowards_Ready", GAME_MEMBER(BotStateRocketGoTowards_Ready)},
-    {0x7B7290, "lanec_ai", "BotTaskRocket_DebugDraw", GAME_MEMBER(BotTaskRocket_DebugDraw)},
-    {0x7B8F10, "lanec_ai", "function_7B8F10", GAME_STDCALL(function_7B8F10)},
-    {0x7B98A0, "lanec_ai", "FiringGunRegistry_DestructUnwind", GAME_MEMBER(FiringGunRegistry_DestructUnwind)},
-    {0x7BA020, "lanec_ai", "Matrix_MultiplyInPlace", GAME_MEMBER(Matrix_MultiplyInPlace)},
-    {0x7BAAF0, "lanec_ai", "PlaneControlState_Copy", GAME_MEMBER(PlaneControlState_Copy)},
-    {0x7BDF50, "lanec_ai", "PlaneControlState_InitIdentity", GAME_MEMBER(PlaneControlState_InitIdentity)},
+    {EXE_ROW(fn::ai::EmptyOneArgVirtualStub), "lanec_ai", "EmptyOneArgVirtualStub", GAME_STDCALL(EmptyOneArgVirtualStub)},
+    {EXE_ROW(fn::ai::BotTaskState_Base_Predicate10True), "lanec_ai", "BotTaskState_Base_Predicate10True", GAME_STDCALL(BotTaskState_Base_Predicate10True)},
+    {EXE_ROW(fn::ai::BotTaskState_Base_Slot14Noop), "lanec_ai", "BotTaskState_Base_Slot14Noop", GAME_STDCALL(BotTaskState_Base_Slot14Noop)},
+    {EXE_ROW(fn::ai::BotTask_Base_Slot08Zero), "lanec_ai", "BotTask_Base_Slot08Zero", GAME_STDCALL(BotTask_Base_Slot08Zero)},
+    {EXE_ROW(fn::ai::bot_task_zero), "lanec_ai", "bot_task_zero", GAME_STDCALL(bot_task_zero)},
+    {EXE_ROW(fn::ai::BotTask_Base_Slot20True), "lanec_ai", "BotTask_Base_Slot20True", GAME_STDCALL(BotTask_Base_Slot20True)},
+    {EXE_ROW(fn::ai::BotTask_Base_Slot28False), "lanec_ai", "BotTask_Base_Slot28False", GAME_STDCALL(BotTask_Base_Slot28False)},
+    {EXE_ROW(fn::ai::bot_task_false), "lanec_ai", "bot_task_false", GAME_STDCALL(bot_task_false)},
+    {EXE_ROW(fn::ai::BotTask_Base_Slot44False), "lanec_ai", "BotTask_Base_Slot44False", GAME_STDCALL(BotTask_Base_Slot44False)},
+    {EXE_ROW(fn::ai::BotTask_Base_Slot48Zero), "lanec_ai", "BotTask_Base_Slot48Zero", GAME_STDCALL(BotTask_Base_Slot48Zero)},
+    {EXE_ROW(fn::ai::BotTask_Base_StepResultOne), "lanec_ai", "BotTask_Base_StepResultOne", GAME_STDCALL(BotTask_Base_StepResultOne)},
+    {EXE_ROW(fn::ai::BotTask_Base_Slot5CZero), "lanec_ai", "BotTask_Base_Slot5CZero", GAME_STDCALL(BotTask_Base_Slot5CZero)},
+    {EXE_ROW(fn::ai::BotTask_Base_Slot64Noop), "lanec_ai", "BotTask_Base_Slot64Noop", GAME_STDCALL(BotTask_Base_Slot64Noop)},
+    {EXE_ROW(fn::ai::BotTaskState_Base_Predicate18False), "lanec_ai", "BotTaskState_Base_Predicate18False", GAME_STDCALL(BotTaskState_Base_Predicate18False)},
+    {s32(game::exe::fn::weapons::BSP_BotStateRocketAttackRun_Tick), "lanec_ai", "BotStateRocketAttackRun_Tick", enter_7B4F60},
+    {EXE_ROW(fn::ai::BotStateRocketGoAway_Enter), "lanec_ai", "BotStateRocketGoAway_Enter", GAME_MEMBER(BotStateRocketGoAway_Enter)},
+    {EXE_ROW(fn::ai::BotStateRocketGoAway_Tick), "lanec_ai", "BotStateRocketGoAway_Tick", GAME_MEMBER(BotStateRocketGoAway_Tick)},
+    {EXE_ROW(fn::ai::BotStateRocketGoTowards_Ready), "lanec_ai", "BotStateRocketGoTowards_Ready", GAME_MEMBER(BotStateRocketGoTowards_Ready)},
+    {EXE_ROW(fn::ai::BotTaskRocket_DebugDraw), "lanec_ai", "BotTaskRocket_DebugDraw", GAME_MEMBER(BotTaskRocket_DebugDraw)},
+    {EXE_ROW(fn::ai::function_7B8F10), "lanec_ai", "function_7B8F10", GAME_STDCALL(function_7B8F10)},
+    {EXE_ROW(fn::ai::FiringGunRegistry_DestructUnwind), "lanec_ai", "FiringGunRegistry_DestructUnwind", GAME_MEMBER(FiringGunRegistry_DestructUnwind)},
+    {EXE_ROW(fn::ai::Matrix_MultiplyInPlace), "lanec_ai", "Matrix_MultiplyInPlace", GAME_MEMBER(Matrix_MultiplyInPlace)},
+    {EXE_ROW(fn::planes::BSP_PlaneControlState_Copy), "lanec_ai", "PlaneControlState_Copy", GAME_MEMBER(PlaneControlState_Copy)},
+    {EXE_ROW(fn::planes::BSP_PlaneControlState_InitIdentity), "lanec_ai", "PlaneControlState_InitIdentity", GAME_MEMBER(PlaneControlState_InitIdentity)},
 };
 const bool installed = install(rows);
 }  // namespace

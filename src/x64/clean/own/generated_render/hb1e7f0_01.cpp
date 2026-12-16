@@ -18,7 +18,7 @@ void RenderQueueRows_Resize(RenderQueueRows* self, s32 count) {
 }
 
 x32::Rep rows[] = {
-    {0xB1E7F0, "auto_render", "RenderQueueRows_Resize", GAME_MEMBER(RenderQueueRows_Resize)},
+    {EXE_ROW(fn::render::BSP_RenderQueueRows_Resize), "auto_render", "RenderQueueRows_Resize", GAME_MEMBER(RenderQueueRows_Resize)},
 };
 extern "C" const x32::Fn k3a_00B1E7F0 = GAME_MEMBER(RenderQueueRows_Resize); extern "C" void k3_00B1E7F0(x32::Cpu& c) { k3a_00B1E7F0(c); }   // K3 direct target
 const bool installed = install(rows);

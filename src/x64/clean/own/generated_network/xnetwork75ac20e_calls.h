@@ -4,14 +4,14 @@
 #include "xnetwork75ac20e_types.h"
 
 namespace game::xnetwork75ac20e {
-constexpr u32 kTable_HudOrder = 0xCF3BB8;   // table of functions
-constexpr u32 kTable_LandVehicle = 0xCFFD4C;   // table of functions
-constexpr u32 kTable_LeaderPromotionMessage = 0xD02E5C;   // table of functions
-constexpr u32 kTable_SessionMessage = 0xD02E48;   // table of functions
-constexpr u32 kTable_SessionMessage161 = 0xCF61FC;   // table of functions
-constexpr u32 kTable_SessionMessage_ = 0xD02E70;   // table of functions
-constexpr u32 kTable_SessionMessage__ = 0xCFF37C;   // table of functions
-constexpr u32 kTable_SessionMessage___ = 0xCFF908;   // table of functions
+constexpr u32 kTable_HudOrder = game::exe::vtable::HudOrder;   // table of functions
+constexpr u32 kTable_LandVehicle = game::exe::var::rdata::rdata_CFFD4C;   // table of functions
+constexpr u32 kTable_LeaderPromotionMessage = game::exe::var::planes::leaderMessage;   // table of functions
+constexpr u32 kTable_SessionMessage = game::exe::var::planes::timeMessage;   // table of functions
+constexpr u32 kTable_SessionMessage161 = game::exe::var::rdata::rdata_CF61FC;   // table of functions
+constexpr u32 kTable_SessionMessage_ = game::exe::vtable::DepthLevelMessage;   // table of functions
+constexpr u32 kTable_SessionMessage__ = game::exe::var::rdata::rdata_CFF37C;   // table of functions
+constexpr u32 kTable_SessionMessage___ = game::exe::var::rdata::rdata_CFF908;   // table of functions
 namespace exe {
 
 }

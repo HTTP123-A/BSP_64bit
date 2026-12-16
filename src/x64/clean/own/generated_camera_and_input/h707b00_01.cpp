@@ -72,7 +72,7 @@ void FishSchoolModel_UpdateCameraFade(FishSchoolModel* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x707B00, "auto_camera_and_input", "FishSchoolModel_UpdateCameraFade", GAME_MEMBER(FishSchoolModel_UpdateCameraFade)},
+    {EXE_ROW(fn::models::BSP_FishSchoolModel_UpdateCameraFade), "auto_camera_and_input", "FishSchoolModel_UpdateCameraFade", GAME_MEMBER(FishSchoolModel_UpdateCameraFade)},
 };
 const bool installed = install(rows);
 }  // namespace

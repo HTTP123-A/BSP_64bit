@@ -32,7 +32,7 @@ void SoundSystem_DestructBase(SoundSystem* self, s32 extra) {
 void enter_A816B0(Cpu& c) { enterPrivate(c, 0, [&] { return SoundSystem_DestructBase(incoming<SoundSystem*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xA816B0, "auto_sound", "SoundSystem_DestructBase", enter_A816B0},
+    {s32(game::exe::fn::sound::BSP_SoundSystem_DestructBase), "auto_sound", "SoundSystem_DestructBase", enter_A816B0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xscript7935e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript7935e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript7935e0 {
@@ -182,10 +183,10 @@ void enter_79E2F0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x79D640u, 0x79E2F8u);  // MovCam_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_MovCam_Destruct, game::exe::fn::shared::fn_79E2F0 + 0x8);  // MovCam_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at79E308;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x79E305u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_79E2F0 + 0x15);  // _free_00bf6989
 at79E308:
     eax = esi;
     esi = word4;
@@ -217,7 +218,7 @@ void STL_Vector_InsertN(FrontEndManager* self, u32, s32 arg2, u32 arg3, FrontEnd
             const s32 value4 = (self->firstObserver - currentInterface) / 24;
             value3 = value4;
         }
-        if (u32(0xaaaaaaa - value3) < arg3) exe::function_79DF50();
+        if (u32(s32(maxItems(24)) - value3) < arg3) exe::function_79DF50();
         s32 value5{};
         if (currentInterface == 0) {
             value5 = 0;
@@ -248,7 +249,7 @@ void STL_Vector_InsertN(FrontEndManager* self, u32, s32 arg2, u32 arg3, FrontEnd
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0xaaaaaaa - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(24)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (currentInterface == 0) {
                 value13 = 0;
@@ -342,7 +343,7 @@ void GoAroundModifier_ReadBits(GoAroundModifier* self, s32 arg1) {
     exe::BitCursor_ReadUnsignedDword(bitCursor, &local, 8);
     for (u32 i = 0u; i < local.field_0; ++i) {
         exe::BitCursor_ReadNumericFloat(bitCursor, &local.field_8, 0, 1, 256.0f, 18);
-        exe::BitCursor_ReadNumericFloat(bitCursor, &local.field_C, 0, 1, 0x461c4000, 18);
+        exe::BitCursor_ReadNumericFloat(bitCursor, &local.field_C, 0, 1, s32(floatBits(1e+04f)), 18);
         exe::ModifierCurve_PushBack(&self->field_14, &local.field_8);
     }
     exe::BitCursor_ReadUnsignedDword(bitCursor, &local, 8);
@@ -427,32 +428,40 @@ BombProjectile* function_7ABA20(MParatrooper* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7935E0, "lanec_script", "STL_Pod8Range_UninitializedCopy", GAME_REGISTERS(STL_Pod8Range_UninitializedCopy)},
-    {0x796610, "lanec_script", "function_796610", GAME_MEMBER(function_796610)},
-    {0x796680, "lanec_script", "function_796680", GAME_MEMBER(function_796680)},
-    {0x796930, "lanec_script", "function_796930", GAME_STDCALL(function_796930)},
-    {0x796D90, "lanec_script", "STL_Pod8Range_UninitFillN", GAME_REGISTERS(STL_Pod8Range_UninitFillN)},
-    {0x799400, "lanec_script", "STL_Pod8Range_CopyBackward", GAME_CDECL(STL_Pod8Range_CopyBackward)},
-    {0x7995B0, "lanec_script", "function_7995B0", GAME_STDCALL(function_7995B0)},
-    {0x79BD30, "lanec_script", "STL_EntityObserverRange_Destroy", GAME_STDCALL(STL_EntityObserverRange_Destroy)},
-    {0x79BE50, "lanec_script", "STL_EntityObserverRange_Fill", GAME_CDECL(STL_EntityObserverRange_Fill)},
-    {0x79BF00, "lanec_script", "STL_EntityObserverRange_CopyBackward", GAME_CDECL(STL_EntityObserverRange_CopyBackward)},
-    {0x79BF60, "lanec_script", "STL_EntityObserverRange_UninitCopy", GAME_REGISTERS(STL_EntityObserverRange_UninitCopy)},
-    {0x79CFC0, "lanec_script", "MovieCameraTrack_Construct", GAME_MEMBER(MovieCameraTrack_Construct)},
-    {0x79D3B0, "lanec_script", "STL_EntityObserverRange_UninitFillN", GAME_REGISTERS(STL_EntityObserverRange_UninitFillN)},
-    {0x79D450, "lanec_script", "STL_EntityObserverRange_CopyBackwardTag", GAME_CDECL(STL_EntityObserverRange_CopyBackwardTag)},
-    {0x79DC30, "lanec_script", "GoAroundModifier_GetTypeId", GAME_STDCALL(GoAroundModifier_GetTypeId)},
-    {0x79DCF0, "lanec_script", "GameCameraModifier_GetTypeId", GAME_STDCALL(GameCameraModifier_GetTypeId)},
-    {0x79DD00, "lanec_script", "GameCameraModifier_GetCamera", GAME_MEMBER(GameCameraModifier_GetCamera)},
-    {0x79E2F0, "lanec_script", "sub_79E2F0", enter_79E2F0},
-    {0x79F0F0, "lanec_script", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x7A01F0, "lanec_script", "MovCam_DebugDrawVehicleCameras", GAME_MEMBER(MovCam_DebugDrawVehicleCameras)},
-    {0x7A2690, "lanec_script", "GoAroundModifier_ReadBits", GAME_MEMBER(GoAroundModifier_ReadBits)},
-    {0x7A3060, "lanec_script", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
-    {0x7AADD0, "lanec_script", "MovieCamPos_Activate", GAME_MEMBER(MovieCamPos_Activate)},
-    {0x7ABA10, "lanec_script", "function_7ABA10", GAME_MEMBER(function_7ABA10)},
-    {0x7ABA20, "lanec_script", "function_7ABA20", GAME_MEMBER(function_7ABA20)},
+    {EXE_ROW(fn::script::STL_Pod8Range_UninitializedCopy), "lanec_script", "STL_Pod8Range_UninitializedCopy", GAME_REGISTERS(STL_Pod8Range_UninitializedCopy)},
+    {EXE_ROW(fn::menu::fn_796610), "lanec_script", "function_796610", GAME_MEMBER(function_796610)},
+    {EXE_ROW(fn::menu::fn_796680), "lanec_script", "function_796680", GAME_MEMBER(function_796680)},
+    {EXE_ROW(fn::camera_and_input::fn_796930), "lanec_script", "function_796930", GAME_STDCALL(function_796930)},
+    {EXE_ROW(fn::script::STL_Pod8Range_UninitFillN), "lanec_script", "STL_Pod8Range_UninitFillN", GAME_REGISTERS(STL_Pod8Range_UninitFillN)},
+    {EXE_ROW(fn::script::STL_Pod8Range_CopyBackward), "lanec_script", "STL_Pod8Range_CopyBackward", GAME_CDECL(STL_Pod8Range_CopyBackward)},
+    {EXE_ROW(fn::script::function_7995B0), "lanec_script", "function_7995B0", GAME_STDCALL(function_7995B0)},
+    {EXE_ROW(fn::other::STL_EntityObserverRange_Destroy_0079bd30), "lanec_script", "STL_EntityObserverRange_Destroy", GAME_STDCALL(STL_EntityObserverRange_Destroy)},
+    {EXE_ROW(fn::other::STL_EntityObserverRange_Fill_0079be50), "lanec_script", "STL_EntityObserverRange_Fill", GAME_CDECL(STL_EntityObserverRange_Fill)},
+    {EXE_ROW(fn::other::STL_EntityObserverRange_CopyBackward_0079bf00), "lanec_script", "STL_EntityObserverRange_CopyBackward", GAME_CDECL(STL_EntityObserverRange_CopyBackward)},
+    {EXE_ROW(fn::app::STL_EntityObserverRange_UninitCopy_0079bf60), "lanec_script", "STL_EntityObserverRange_UninitCopy", GAME_REGISTERS(STL_EntityObserverRange_UninitCopy)},
+    {EXE_ROW(fn::script::MovieCameraTrack_Construct), "lanec_script", "MovieCameraTrack_Construct", GAME_MEMBER(MovieCameraTrack_Construct)},
+    {EXE_ROW(fn::app::STL_EntityObserverRange_UninitFillN_0079d3b0), "lanec_script", "STL_EntityObserverRange_UninitFillN", GAME_REGISTERS(STL_EntityObserverRange_UninitFillN)},
+    {EXE_ROW(fn::script::STL_EntityObserverRange_CopyBackwardTag), "lanec_script", "STL_EntityObserverRange_CopyBackwardTag", GAME_CDECL(STL_EntityObserverRange_CopyBackwardTag)},
+    {EXE_ROW(fn::script::GoAroundModifier_GetTypeId), "lanec_script", "GoAroundModifier_GetTypeId", GAME_STDCALL(GoAroundModifier_GetTypeId)},
+    {EXE_ROW(fn::script::GameCameraModifier_GetTypeId), "lanec_script", "GameCameraModifier_GetTypeId", GAME_STDCALL(GameCameraModifier_GetTypeId)},
+    {EXE_ROW(fn::script::GameCameraModifier_GetCamera), "lanec_script", "GameCameraModifier_GetCamera", GAME_MEMBER(GameCameraModifier_GetCamera)},
+    {s32(game::exe::fn::shared::fn_79E2F0), "lanec_script", "sub_79E2F0", enter_79E2F0},
+    {EXE_ROW(fn::script::STL_Vector_InsertN_79F0F0), "lanec_script", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::render::BSP_MovCam_DebugDrawVehicleCameras), "lanec_script", "MovCam_DebugDrawVehicleCameras", GAME_MEMBER(MovCam_DebugDrawVehicleCameras)},
+    {EXE_ROW(fn::script::GoAroundModifier_ReadBits), "lanec_script", "GoAroundModifier_ReadBits", GAME_MEMBER(GoAroundModifier_ReadBits)},
+    {EXE_ROW(fn::script::STL_Tree_BuyNode), "lanec_script", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
+    {EXE_ROW(fn::script::MovieCamPos_Activate), "lanec_script", "MovieCamPos_Activate", GAME_MEMBER(MovieCamPos_Activate)},
+    {EXE_ROW(fn::script::function_7ABA10), "lanec_script", "function_7ABA10", GAME_MEMBER(function_7ABA10)},
+    {EXE_ROW(fn::script::function_7ABA20), "lanec_script", "function_7ABA20", GAME_MEMBER(function_7ABA20)},
 };
+extern "C" const x32::Fn k3a_00796610 = GAME_MEMBER(function_796610); extern "C" void k3_00796610(x32::Cpu& c) { k3a_00796610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00796680 = GAME_MEMBER(function_796680); extern "C" void k3_00796680(x32::Cpu& c) { k3a_00796680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00796930 = GAME_STDCALL(function_796930); extern "C" void k3_00796930(x32::Cpu& c) { k3a_00796930(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079BD30 = GAME_STDCALL(STL_EntityObserverRange_Destroy); extern "C" void k3_0079BD30(x32::Cpu& c) { k3a_0079BD30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079BE50 = GAME_CDECL(STL_EntityObserverRange_Fill); extern "C" void k3_0079BE50(x32::Cpu& c) { k3a_0079BE50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079BF00 = GAME_CDECL(STL_EntityObserverRange_CopyBackward); extern "C" void k3_0079BF00(x32::Cpu& c) { k3a_0079BF00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079BF60 = GAME_REGISTERS(STL_EntityObserverRange_UninitCopy); extern "C" void k3_0079BF60(x32::Cpu& c) { k3a_0079BF60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079D3B0 = GAME_REGISTERS(STL_EntityObserverRange_UninitFillN); extern "C" void k3_0079D3B0(x32::Cpu& c) { k3a_0079D3B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

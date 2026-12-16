@@ -195,18 +195,18 @@ String* MpakCursor_ReadString(MpakCursor* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0xB98770, "auto_scene", "Vector20_PushBack", GAME_MEMBER(Vector20_PushBack)},
-    {0xB98830, "auto_scene", "Vector20_Assign", GAME_MEMBER(Vector20_Assign)},
-    {0xB988F0, "auto_scene", "Vector0C_Reserve", GAME_MEMBER(Vector0C_Reserve)},
-    {0xB989F0, "auto_scene", "Vector0C_Resize", GAME_MEMBER(Vector0C_Resize)},
-    {0xBB4A60, "auto_scene", "MpakProvider_FindFileIndex", GAME_MEMBER(MpakProvider_FindFileIndex)},
-    {0xBB4B20, "auto_scene", "MpakProvider_ContainsFile", GAME_MEMBER(MpakProvider_ContainsFile)},
-    {0xBB4F40, "auto_scene", "MpakDirectoryVector_FindMember", GAME_REGISTERS(MpakDirectoryVector_FindMember)},
-    {0xBB5380, "auto_scene", "FileProviderBase_Destroy", GAME_MEMBER(FileProviderBase_Destroy)},
-    {0xBB5430, "auto_scene", "MpakFileRecord_Destroy", GAME_MEMBER(MpakFileRecord_Destroy)},
-    {0xBB5540, "auto_scene", "PackageFile_CopyName", GAME_STDCALL(PackageFile_CopyName)},
-    {0xBB5590, "auto_scene", "FileProviderBase_Construct", GAME_MEMBER(FileProviderBase_Construct)},
-    {0xBB5630, "auto_scene", "MpakCursor_ReadString", GAME_MEMBER(MpakCursor_ReadString)},
+    {EXE_ROW(fn::other::BSP_Vector20_PushBack), "auto_scene", "Vector20_PushBack", GAME_MEMBER(Vector20_PushBack)},
+    {EXE_ROW(fn::other::BSP_Vector20_Assign), "auto_scene", "Vector20_Assign", GAME_MEMBER(Vector20_Assign)},
+    {EXE_ROW(fn::other::BSP_Vector0C_Reserve), "auto_scene", "Vector0C_Reserve", GAME_MEMBER(Vector0C_Reserve)},
+    {EXE_ROW(fn::vector0C::resize), "auto_scene", "Vector0C_Resize", GAME_MEMBER(Vector0C_Resize)},
+    {EXE_ROW(fn::files::BSP_MpakProvider_FindFileIndex), "auto_scene", "MpakProvider_FindFileIndex", GAME_MEMBER(MpakProvider_FindFileIndex)},
+    {EXE_ROW(fn::scene::MpakProvider_ContainsFile), "auto_scene", "MpakProvider_ContainsFile", GAME_MEMBER(MpakProvider_ContainsFile)},
+    {EXE_ROW(fn::files::BSP_MpakDirectoryVector_FindMember), "auto_scene", "MpakDirectoryVector_FindMember", GAME_REGISTERS(MpakDirectoryVector_FindMember)},
+    {EXE_ROW(fn::other::BSP_FileProviderBase_Destroy), "auto_scene", "FileProviderBase_Destroy", GAME_MEMBER(FileProviderBase_Destroy)},
+    {EXE_ROW(fn::scene::MpakFileRecord_Destroy), "auto_scene", "MpakFileRecord_Destroy", GAME_MEMBER(MpakFileRecord_Destroy)},
+    {EXE_ROW(fn::scene::PackageFile_CopyName), "auto_scene", "PackageFile_CopyName", GAME_STDCALL(PackageFile_CopyName)},
+    {EXE_ROW(fn::other::BSP_FileProviderBase_Construct), "auto_scene", "FileProviderBase_Construct", GAME_MEMBER(FileProviderBase_Construct)},
+    {EXE_ROW(fn::files::BSP_MpakCursor_ReadString), "auto_scene", "MpakCursor_ReadString", GAME_MEMBER(MpakCursor_ReadString)},
 };
 extern "C" const x32::Fn k3a_00B98770 = GAME_MEMBER(Vector20_PushBack); extern "C" void k3_00B98770(x32::Cpu& c) { k3a_00B98770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B98830 = GAME_MEMBER(Vector20_Assign); extern "C" void k3_00B98830(x32::Cpu& c) { k3a_00B98830(c); }   // K3 direct target

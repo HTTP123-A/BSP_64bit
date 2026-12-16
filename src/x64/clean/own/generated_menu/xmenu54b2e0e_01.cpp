@@ -238,7 +238,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                     exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
                 } while (false);
                 do {
-                    exe::GuiText_SetLocalisedCString(guiText, mainMenuCommandBar2, 0xce3a0c, 1);
+                    exe::GuiText_SetLocalisedCString(guiText, mainMenuCommandBar2, s32(game::exe::var::strings::empty), 1);
                     if (value3 >> 24 == 0u) {
                         do {
                             callVirtual(guiText, 13 /* SetVisible */, {0});
@@ -277,7 +277,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                             local.field_A0 = 0.0f;
                             local.field_A4 = 0.0f;
                             local.field_A8 = 1.0f;
-                            exe::GuiText_ConfigureShadow(guiText, 1, 0, 0x3d4ccccd, &local.field_9C);
+                            exe::GuiText_ConfigureShadow(guiText, 1, 0, s32(floatBits(0.05f)), &local.field_9C);
                             exe::GuiText_SetLocalisedSource(guiText, mainMenuCommandBar_10, &local.field_24, 1);
                             mainMenuCommandBar_48 = local.mainMenuCommandBar_48.get();
                             callVirtual(pointer<void>(at<s32>(mainMenuCommandBar_48, value_0 * 4 + 132)), 13, {1});
@@ -309,7 +309,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                         local.field_90 = 0.0f;
                         local.field_94 = 0.0f;
                         local.field_98 = 1.0f;
-                        exe::GuiText_ConfigureShadow(guiText, 1, 0, 0x3d4ccccd, &local.field_8C);
+                        exe::GuiText_ConfigureShadow(guiText, 1, 0, s32(floatBits(0.05f)), &local.field_8C);
                         exe::GuiText_SetLocalisedSource(guiText, mainMenuCommandBar2, &local.field_24, 1);
                         mainMenuCommandBar_482 = local.mainMenuCommandBar_48.get();
                         callVirtual(mainMenuCommandBar_482->commandTexts[value_0].get(), 13 /* SetVisible */, {1});
@@ -455,7 +455,7 @@ s32 HudHintsScreen_Exit(HudHintsScreen* self) {
     auto* string = as<String>(advance(exe::AwardTracker_GetSingleton(0), 28));
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     return callVirtual<s32>(self->smallGroup.get(), 13 /* SetVisible */, {0});
 }
 
@@ -472,7 +472,7 @@ void TutorialHint_AdvanceBasicStep(TutorialHint* self) {
     auto* singleton2 = exe::InputManager_GetSingleton(0);
     exe::InputAction_Reset(singleton2->field_4 + 3552);
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     String string2{};
     do {
         exe::AwardTracker_CopyActiveHintName(exe::AwardTracker_GetSingleton(0), &string2);
@@ -714,7 +714,7 @@ Object_40* HudIdleCameraScreen_Enter(HudIdleCameraScreen* self) {
         if (value >= value4) break;
         auto* child_E1932C2 = object->field_E1932C.get();
         s32 value5 = at<s32>(object->field_E1932C, value2 + 12);
-        if (value5 == 0) value5 = 0xe1931c;
+        if (value5 == 0) value5 = game::exe::var::data::data_E1931C;
         auto* child_E1932C3 = object->field_E1932C.get();
         auto* object2 = as<Object_39>(advance(object->field_E1932C.get(), value2));
         object2->field_0 = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value5);
@@ -728,7 +728,7 @@ Object_40* HudIdleCameraScreen_Enter(HudIdleCameraScreen* self) {
             }
             auto* child_E1932C7 = object->field_E1932C.get();
             s32 value6 = at<s32>(object->field_E1932C, value2 + 20);
-            if (value6 == 0) value6 = 0xe1931c;
+            if (value6 == 0) value6 = game::exe::var::data::data_E1931C;
             auto* child_E1932C8 = object->field_E1932C.get();
             auto* object3 = as<Object_39>(advance(object->field_E1932C.get(), value2));
             object3->field_4 = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value6);
@@ -762,7 +762,7 @@ Object_40* HudIdleCameraScreen_Enter(HudIdleCameraScreen* self) {
         if (value7 >= addressOf(object5)) return object5;
         auto* child_E193AC2 = object->field_E193AC.get();
         s32 value10 = at<s32>(object->field_E193AC, value8 + 12);
-        if (value10 == 0) value10 = 0xe1931c;
+        if (value10 == 0) value10 = game::exe::var::data::data_E1931C;
         auto* child_E193AC3 = object->field_E193AC.get();
         auto* object6 = as<Object_41>(advance(object->field_E193AC.get(), value8));
         object6->field_0 = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value10);
@@ -781,7 +781,7 @@ Object_40* HudIdleCameraScreen_Enter(HudIdleCameraScreen* self) {
             }
             auto* child_E193AC7 = object->field_E193AC.get();
             s32 value11 = at<s32>(object->field_E193AC, value8 + 20);
-            if (value11 == 0) value11 = 0xe1931c;
+            if (value11 == 0) value11 = game::exe::var::data::data_E1931C;
             auto* child_E193AC8 = object->field_E193AC.get();
             auto* object7 = as<Object_41>(advance(object->field_E193AC.get(), value8));
             object7->field_4 = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value11);
@@ -871,18 +871,18 @@ void HudIdleCameraScreen_Update(HudIdleCameraScreen* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x54B2E0, "auto_menu", "TMPL_ByteVector_Insert", GAME_MEMBER(TMPL_ByteVector_Insert)},
-    {0x54B530, "auto_menu", "MainMenuCommandBar_Rebuild", GAME_MEMBER(MainMenuCommandBar_Rebuild)},
-    {0x54D550, "auto_menu", "HudHintsScreen_Destruct", GAME_MEMBER(HudHintsScreen_Destruct)},
-    {0x54D980, "auto_menu", "HudHintsScreen_Layout", GAME_MEMBER(HudHintsScreen_Layout)},
-    {0x54E3D0, "auto_menu", "HudHintsScreen_Exit", GAME_MEMBER(HudHintsScreen_Exit)},
-    {0x54E440, "auto_menu", "TutorialHint_AdvanceBasicStep", GAME_MEMBER(TutorialHint_AdvanceBasicStep)},
-    {0x54E610, "auto_menu", "HudHintsScreen_Dismiss", GAME_MEMBER(HudHintsScreen_Dismiss)},
-    {0x54ED40, "auto_menu", "function_54ED40", GAME_MEMBER(function_54ED40)},
-    {0x54EFC0, "auto_menu", "HudIdleCameraScreen_Exit", GAME_MEMBER(HudIdleCameraScreen_Exit)},
-    {0x54F3E0, "auto_menu", "HudIdleCameraScreen_OnObservedReleased", GAME_MEMBER(HudIdleCameraScreen_OnObservedReleased)},
-    {0x54F900, "auto_menu", "HudIdleCameraScreen_Enter", GAME_MEMBER(HudIdleCameraScreen_Enter)},
-    {0x550410, "auto_menu", "HudIdleCameraScreen_Update", GAME_MEMBER(HudIdleCameraScreen_Update)},
+    {EXE_ROW(fn::other::TMPL_ByteVector_Insert_0054b2e0), "auto_menu", "TMPL_ByteVector_Insert", GAME_MEMBER(TMPL_ByteVector_Insert)},
+    {EXE_ROW(fn::hud::BSP_MainMenuCommandBar_Rebuild), "auto_menu", "MainMenuCommandBar_Rebuild", GAME_MEMBER(MainMenuCommandBar_Rebuild)},
+    {EXE_ROW(fn::menu::HudHintsScreen_Destruct), "auto_menu", "HudHintsScreen_Destruct", GAME_MEMBER(HudHintsScreen_Destruct)},
+    {EXE_ROW(fn::menu::HudHintsScreen_Layout), "auto_menu", "HudHintsScreen_Layout", GAME_MEMBER(HudHintsScreen_Layout)},
+    {EXE_ROW(fn::menu::HudHintsScreen_Exit), "auto_menu", "HudHintsScreen_Exit", GAME_MEMBER(HudHintsScreen_Exit)},
+    {EXE_ROW(fn::mission::nextTutorialStep), "auto_menu", "TutorialHint_AdvanceBasicStep", GAME_MEMBER(TutorialHint_AdvanceBasicStep)},
+    {EXE_ROW(fn::hudHintsScreen::dismiss), "auto_menu", "HudHintsScreen_Dismiss", GAME_MEMBER(HudHintsScreen_Dismiss)},
+    {EXE_ROW(fn::menu::fn_54ED40), "auto_menu", "function_54ED40", GAME_MEMBER(function_54ED40)},
+    {EXE_ROW(fn::menu::HudIdleCameraScreen_Exit), "auto_menu", "HudIdleCameraScreen_Exit", GAME_MEMBER(HudIdleCameraScreen_Exit)},
+    {EXE_ROW(fn::menu::HudIdleCameraScreen_OnObservedReleased), "auto_menu", "HudIdleCameraScreen_OnObservedReleased", GAME_MEMBER(HudIdleCameraScreen_OnObservedReleased)},
+    {EXE_ROW(fn::menu::HudIdleCameraScreen_Enter), "auto_menu", "HudIdleCameraScreen_Enter", GAME_MEMBER(HudIdleCameraScreen_Enter)},
+    {EXE_ROW(fn::menu::HudIdleCameraScreen_Update), "auto_menu", "HudIdleCameraScreen_Update", GAME_MEMBER(HudIdleCameraScreen_Update)},
 };
 extern "C" const x32::Fn k3a_0054B2E0 = GAME_MEMBER(TMPL_ByteVector_Insert); extern "C" void k3_0054B2E0(x32::Cpu& c) { k3a_0054B2E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054E440 = GAME_MEMBER(TutorialHint_AdvanceBasicStep); extern "C" void k3_0054E440(x32::Cpu& c) { k3a_0054E440(c); }   // K3 direct target

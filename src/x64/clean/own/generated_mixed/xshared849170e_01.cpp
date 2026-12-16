@@ -171,18 +171,18 @@ void NativeQwordVector_Reserve(Object_22* self, s32 count) {
 }
 
 x32::Rep rows[] = {
-    {0x849170, "auto_mixed", "function_849170", GAME_MEMBER(function_849170)},
-    {0x84CE80, "auto_mixed", "supply_state_message_write", GAME_MEMBER(supply_state_message_write)},
-    {0x84CEB0, "auto_mixed", "supply_state_message_read", GAME_MEMBER(supply_state_message_read)},
-    {0x84F670, "auto_mixed", "function_84F670", GAME_MEMBER(function_84F670)},
-    {0x84FA30, "auto_mixed", "function_84FA30", GAME_MEMBER(function_84FA30)},
-    {0x84FB80, "auto_mixed", "function_84FB80", GAME_MEMBER(function_84FB80)},
-    {0x861920, "auto_mixed", "TMPL_Pair8_ConstructZero", GAME_MEMBER(TMPL_Pair8_ConstructZero)},
-    {0x8619D0, "auto_mixed", "TMPL_Record12_Construct", GAME_MEMBER(TMPL_Record12_Construct)},
-    {0x861BA0, "auto_mixed", "Vt00D0D314_ScalarDeletingDestruct", GAME_MEMBER(Vt00D0D314_ScalarDeletingDestruct)},
-    {0x861BF0, "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x869290, "auto_mixed", "AlternatingForceEventDefinition_Create", GAME_MEMBER(AlternatingForceEventDefinition_Create)},
-    {0x86A350, "auto_mixed", "NativeQwordVector_Reserve", GAME_MEMBER(NativeQwordVector_Reserve)},
+    {EXE_ROW(fn::shared::fn_849170), "auto_mixed", "function_849170", GAME_MEMBER(function_849170)},
+    {EXE_ROW(fn::mixed::supply_state_message_write), "auto_mixed", "supply_state_message_write", GAME_MEMBER(supply_state_message_write)},
+    {EXE_ROW(fn::mixed::supply_state_message_read), "auto_mixed", "supply_state_message_read", GAME_MEMBER(supply_state_message_read)},
+    {EXE_ROW(fn::mixed::function_84F670), "auto_mixed", "function_84F670", GAME_MEMBER(function_84F670)},
+    {EXE_ROW(fn::shared::fn_84FA30), "auto_mixed", "function_84FA30", GAME_MEMBER(function_84FA30)},
+    {EXE_ROW(fn::mixed::function_84FB80), "auto_mixed", "function_84FB80", GAME_MEMBER(function_84FB80)},
+    {EXE_ROW(fn::other::TMPL_Pair8_ConstructZero_00861920), "auto_mixed", "TMPL_Pair8_ConstructZero", GAME_MEMBER(TMPL_Pair8_ConstructZero)},
+    {EXE_ROW(fn::mixed::TMPL_Record12_Construct), "auto_mixed", "TMPL_Record12_Construct", GAME_MEMBER(TMPL_Record12_Construct)},
+    {EXE_ROW(fn::mixed::Vt00D0D314_ScalarDeletingDestruct), "auto_mixed", "Vt00D0D314_ScalarDeletingDestruct", GAME_MEMBER(Vt00D0D314_ScalarDeletingDestruct)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_861BF0), "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::mixed::AlternatingForceEventDefinition_Create), "auto_mixed", "AlternatingForceEventDefinition_Create", GAME_MEMBER(AlternatingForceEventDefinition_Create)},
+    {EXE_ROW(fn::other::BSP_NativeQwordVector_Reserve_0086A350), "auto_mixed", "NativeQwordVector_Reserve", GAME_MEMBER(NativeQwordVector_Reserve)},
 };
 extern "C" const x32::Fn k3a_00849170 = GAME_MEMBER(function_849170); extern "C" void k3_00849170(x32::Cpu& c) { k3a_00849170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0086A350 = GAME_MEMBER(NativeQwordVector_Reserve); extern "C" void k3_0086A350(x32::Cpu& c) { k3a_0086A350(c); }   // K3 direct target

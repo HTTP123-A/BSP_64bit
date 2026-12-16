@@ -46,7 +46,7 @@ void Font_Destroy(Font* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAD53A0, "auto_menu", "Font_Destroy", GAME_MEMBER(Font_Destroy)},
+    {EXE_ROW(fn::hud::BSP_Font_Destroy), "auto_menu", "Font_Destroy", GAME_MEMBER(Font_Destroy)},
 };
 extern "C" const x32::Fn k3a_00AD53A0 = GAME_MEMBER(Font_Destroy); extern "C" void k3_00AD53A0(x32::Cpu& c) { k3a_00AD53A0(c); }   // K3 direct target
 const bool installed = install(rows);

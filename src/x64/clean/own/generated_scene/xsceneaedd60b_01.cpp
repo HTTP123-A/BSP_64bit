@@ -18,7 +18,7 @@ void enter_AEDD60(Cpu& c) {
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
     u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCBA600u;
+    word8 = game::exe::fn::eh::BSP_TerrainBlockF32_WriteChunk;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -32,22 +32,22 @@ void enter_AEDD60(Cpu& c) {
     ecx = entry - 0x1C;
     word1C = edi;
     word18 = edi;
-    enter(c, entry - 0x34, 0x41DD40u, 0xAEDD94u);  // NativeString_Resize
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x34);  // NativeString_Resize
     eax = word18;
     if (eax == edi) goto atAEDDB2;
     ecx = word1C;
     ecx += 1;
     word30 = ecx;
-    word34 = 0xD5D49Cu;  // "F32"
+    word34 = game::exe::var::rdata::rdata_D5D49C;  // "F32"
     word38 = eax;
-    enter(c, entry - 0x38, 0xBF7680u, 0xAEDDAFu);  // _memcpy
+    enter(c, entry - 0x38, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x4F);  // _memcpy
 atAEDDB2:
     ebp = arg1;
     edx = entry - 0x1C;
     word30 = edx;
     ecx = ebp;
     word4 = edi;
-    enter(c, entry - 0x30, 0xBF08A0u, 0xAEDDC6u);  // StreamWriter_BeginChunk
+    enter(c, entry - 0x30, game::exe::fn::models::BSP_StreamWriter_BeginChunk, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x66);  // StreamWriter_BeginChunk
     ecx = word18;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -57,9 +57,9 @@ atAEDDB2:
     eax += 1;
     word34 = eax;
     word38 = ecx;
-    enter(c, entry - 0x38, 0x419CC0u, 0xAEDDE6u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x38, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x86);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x38, 0xBD1510u, 0xAEDDEDu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x8D);  // SizedStoragePool_ReturnBlock
 atAEDDED:
     word30 = ebx;
     ebx = 0;
@@ -75,14 +75,14 @@ atAEDE00:
     ecx = entry + 4;
     word3C = ecx;
     ecx = esi;
-    enter(c, entry - 0x3C, edx, 0xAEDE10u);
+    enter(c, entry - 0x3C, edx, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0xB0);
     fpu.push(part<float>(arg1, 0));
     eax = entry - 0x20;
     word34 = eax;
     word38 = ecx;
     ecx = ebp;
     part<float>(word38, 0) = float(fpu.pop());
-    enter(c, entry - 0x38, 0xBF0360u, 0xAEDE24u);  // StreamWriter_WriteFloatAndDebit
+    enter(c, entry - 0x38, game::exe::fn::files::BSP_StreamWriter_WriteFloatAndDebit, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0xC4);  // StreamWriter_WriteFloatAndDebit
     eax = memory<u32>(esi + 0x2C);
     edi += 1;
     if (s32(edi) < s32(eax)) goto atAEDE00;
@@ -96,7 +96,7 @@ atAEDE38:
     ecx = entry - 0x14;
     word14 = edi;
     word10 = edi;
-    enter(c, entry - 0x38, 0x41DD40u, 0xAEDE4Du);  // NativeString_Resize
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0xED);  // NativeString_Resize
     eax = word10;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     ebx = word30;
@@ -104,15 +104,15 @@ atAEDE38:
     ecx = word14;
     ecx += 1;
     word30 = ecx;
-    word34 = 0xD5D49Cu;  // "F32"
+    word34 = game::exe::var::rdata::rdata_D5D49C;  // "F32"
     word38 = eax;
-    enter(c, entry - 0x38, 0xBF7680u, 0xAEDE69u);  // _memcpy
+    enter(c, entry - 0x38, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x109);  // _memcpy
 atAEDE6C:
     edx = entry - 0x14;
     word30 = edx;
     ecx = ebp;
     word4 = 1;
-    enter(c, entry - 0x30, 0xBF0780u, 0xAEDE80u);  // StreamWriter_EndChunk
+    enter(c, entry - 0x30, game::exe::fn::models::BSP_StreamWriter_EndChunk, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x120);  // StreamWriter_EndChunk
     eax = word10;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     edi = word2C;
@@ -125,9 +125,9 @@ atAEDE6C:
     ecx += 1;
     word28 = ecx;
     word2C = eax;
-    enter(c, entry - 0x2C, 0x419CC0u, 0xAEDEA3u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x2C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x143);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x2C, 0xBD1510u, 0xAEDEAAu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk + 0x14A);  // SizedStoragePool_ReturnBlock
 atAEDEAA:
     ecx = wordC;
     memory<u32>(x32::g_fs) = ecx;
@@ -135,7 +135,7 @@ atAEDEAA:
 }
 
 x32::Rep rows[] = {
-    {0xAEDD60, "auto_scene", "TerrainBlockF32_WriteChunk", enter_AEDD60},
+    {s32(game::exe::fn::models::BSP_TerrainBlockF32_WriteChunk), "auto_scene", "TerrainBlockF32_WriteChunk", enter_AEDD60},
 };
 const bool installed = install(rows);
 }  // namespace

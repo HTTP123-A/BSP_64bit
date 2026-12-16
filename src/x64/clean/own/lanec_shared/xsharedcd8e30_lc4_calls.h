@@ -5,12 +5,12 @@
 #include "xsharedcd8e30_lc4_types.h"
 
 namespace game::xsharedcd8e30_lc4 {
-constexpr u32 kText_PERF_FLUSHPIPES = 0xD687D4;   // "PERF_FLUSHPIPES"
-constexpr u32 kText_PERF_PARTICLE_GENERATEMESH = 0xD687B8;   // "PERF_PARTICLE_GENERATEMESH"
-inline s32& g_E15118 = global<s32>(0xE15118);
-inline s32& g_109DB38 = global<s32>(0x109DB38);
-inline s32& g_109DB3C = global<s32>(0x109DB3C);
+constexpr u32 kText_PERF_FLUSHPIPES = game::exe::var::text::PERF_FLUSHPIPES;   // "PERF_FLUSHPIPES"
+constexpr u32 kText_PERF_PARTICLE_GENERATEMESH = game::exe::var::text::PERF_PARTICLE_GENERATEMESH;   // "PERF_PARTICLE_GENERATEMESH"
+inline s32& g_E15118 = global<s32>(game::exe::var::data::data_E15118);
+inline s32& g_109DB38 = global<s32>(game::exe::var::data::data_109DB38);
+inline s32& g_109DB3C = global<s32>(game::exe::var::data::data_109DB3C);
 namespace exe {
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 }
 }

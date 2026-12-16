@@ -6,6 +6,6 @@
 namespace game::xrenderce0d10_lc3 {
 
 namespace exe {
-inline s32 PhysicalBufferPool_Destroy(Word self) { return call<s32>(0xB4A190, self); }
+inline s32 PhysicalBufferPool_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_PhysicalBufferPool_Destroy, self); }
 }
 }

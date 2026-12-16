@@ -10,11 +10,11 @@ constexpr float kQuarterTurn = 1.5707964f;
 bool belongsTo(const Unit* base, s32 side, bool isComputer) { return side < 0 || side > 1 || base->side == side || (isComputer && base->side == 2); }
 bool isThere(const Unit* u) {                                                // and what carries it, too
     if (u->removed) return false;
-    const Unit* carrier = call<const Unit*>(calls::kAncestor, u, {1});
+    const Unit* carrier = call<const Unit*>(::game::exe::fn::entity::ancestor, u, {1});
     return !carrier || !carrier->removed;
 }
 Holder* siteBelow(const Plane* plane, bool& isOnBase, const Unit*& base) {   // of the ship or the airfield the plane stands on
-    base = call<const Unit*>(calls::kAncestor, plane, {1});
+    base = call<const Unit*>(::game::exe::fn::entity::ancestor, plane, {1});
     isOnBase = false;
     if (!base) return nullptr;
     const bool isField = isKind(base, kAirfieldKind) && isThere(base);
@@ -24,15 +24,15 @@ Holder* siteBelow(const Plane* plane, bool& isOnBase, const Unit*& base) {   // 
 struct Nearness { bool isOver; float value; };                               // over the runway: how far the nose is off its direction; else the distance, squared
 Nearness nearnessOf(const Holder* h, const Plane* plane) {
     const Vec3 place = placeOf(plane);
-    if (call<bool>(calls::kOverRunwayAt, h, {&place, 0})) return {true, std::fabs(wrapAngle(h->heading - callVirtualFloat(plane, 20)))};
-    Vec3 room, local = *call<const Vec3*>(calls::kFromTouchdown, h, {&room, &place});
+    if (call<bool>(::game::exe::fn::planes::overRunwayAt, h, {&place, 0})) return {true, std::fabs(wrapAngle(h->heading - callVirtualFloat(plane, 20)))};
+    Vec3 room, local = *call<const Vec3*>(::game::exe::fn::planes::fromTouchdown, h, {&room, &place});
     if (local.z > -1500.0f && local.z < 800.0f) local.z *= 0.3f;             // to the side of the runway counts more
     return {false, local.x * local.x + local.z * local.z};
 }
 Holder* nearestSite(s32 side, const Plane* plane, float* distance, u32 forBigPlanes, u32 mustLive) {
     const Squadron* squadron = plane ? plane->squadron.get() : nullptr;
     if (!squadron) return nullptr;
-    const bool isComputer = !call<bool>(calls::kHasPlayer, squadron, {0});
+    const bool isComputer = !call<bool>(::game::exe::fn::planes::hasPlayer, squadron, {0});
     bool isOnBase;
     const Unit* below;
     if (Holder* site = siteBelow(plane, isOnBase, below); isOnBase) {
@@ -41,7 +41,7 @@ Holder* nearestSite(s32 side, const Plane* plane, float* distance, u32 forBigPla
     }
     Holder* best = nullptr;
     Nearness least{false, -1.0f};
-    for (Holder* h = global<HolderList>(calls::kHolders).first.get(); h; h = h->next.get()) {
+    for (Holder* h = global<HolderList>(::game::exe::var::planes::holders).first.get(); h; h = h->next.get()) {
         const Unit* owner = h->base ? h->base->owner.get() : nullptr;
         if (!owner || owner->removed || ((mustLive & 0xFF) != 0 && owner->dead) || ((forBigPlanes & 0xFF) != 0 && !(h->base->takes & 2))) continue;
         if (side >= 0 && owner->side != side && !(isComputer && owner->side >= 2)) continue;
@@ -57,11 +57,11 @@ Holder* nearestSite(s32 side, const Plane* plane, float* distance, u32 forBigPla
 bool isOnFinalWay(const AirBase* base, const Plane* plane) {                 // low, in front of the runway and with the nose on it: it need not fly the circle
     if (!plane || (!plane->isLanding && (plane->state == kShown || plane->state == kTakingOffOrLanding))) return false;
     if (!plane->isFlying()) return true;
-    if (const Unit* below = call<const Unit*>(calls::kAncestor, plane, {1}); below && (isKind(below, kAirfieldKind) || isKind(below, kMotherShip))) return true;
+    if (const Unit* below = call<const Unit*>(::game::exe::fn::entity::ancestor, plane, {1}); below && (isKind(below, kAirfieldKind) || isKind(below, kMotherShip))) return true;
     const Holder* h = base->holder.get();
     const Vec3 place = placeOf(plane);
-    Vec3 room, local = *call<const Vec3*>(calls::kFromTouchdown, h, {&room, &place});
-    const float back = callFloat(calls::kSetback, h);
+    Vec3 room, local = *call<const Vec3*>(::game::exe::fn::planes::fromTouchdown, h, {&room, &place});
+    const float back = callFloat(::game::exe::fn::planes::setback, h);
     local.z -= back * 1.5f;
     if (local.y > 5.0f - 2.0f * std::tan(tuningNumber(0x4E4)) * local.z) return false;
     const float half = h->width * 0.5f;
@@ -70,12 +70,12 @@ bool isOnFinalWay(const AirBase* base, const Plane* plane) {                 // 
     if (away > tuningNumber(0x4F0) * 1.1f) return false;
     const float nose = callVirtualFloat(plane, 20);
     const bool isAhead = std::fabs(local.x) < 1.0f && local.z > -2.0f * back;
-    const float way = isAhead ? h->heading : headingOf(*call<const Vec3*>(calls::kTouchdownInWorld, h, {&room}) - place);
+    const float way = isAhead ? h->heading : headingOf(*call<const Vec3*>(::game::exe::fn::planes::touchdownInWorld, h, {&room}) - place);
     if (std::fabs(wrapAngle(nose - h->heading)) >= kQuarterTurn) return false;
     return std::fabs(wrapAngle(nose - way)) < interpolateClamped(0.0f, 0.5235988f, tuningNumber(0x4F0) * 1.25f, kQuarterTurn, away);
 }
 Vec3 flat(Vec3 v) { return {v.x, 0.0f, v.z}; }
-float xOf(const Holder* h, const Plane* plane) { const Vec3 place = placeOf(plane); Vec3 room; return call<const Vec3*>(calls::kFromTouchdown, h, {&room, &place})->x; }
+float xOf(const Holder* h, const Plane* plane) { const Vec3 place = placeOf(plane); Vec3 room; return call<const Vec3*>(::game::exe::fn::planes::fromTouchdown, h, {&room, &place})->x; }
 bool isOnRight(const Holder* h, const Landing* one) {
     const Plane* plane = one->plane.get();
     if (one->mode == kOnFinal || one->mode == kOnCircle) return xOf(h, plane) >= 0.0f;
@@ -93,15 +93,15 @@ void updateWay(AirBase* base, Landing* one) {                                // 
     const float direct = flatLength(place - touchdownInWorld(h));
     one->first = direct;
     if (one->mode == kOnFinal) return;
-    const float radius = callFloat(calls::kCircleRadius, base, {plane});
+    const float radius = callFloat(::game::exe::fn::planes::circleRadius, base, {plane});
     Vec3 middle;
-    call(calls::kCirclePoint, h, {&middle, plane, static_cast<u32>(one->isRight)});
+    call(::game::exe::fn::planes::circlePoint, h, {&middle, plane, static_cast<u32>(one->isRight)});
     const Vec3 fromMiddle = flat(place - middle);
     const float away = std::max(1.0f, flatLength(fromMiddle)), share = std::acos(std::min(1.0f, radius / away));
     const float end = wrapAngle(h->heading + (one->isRight ? -kQuarterTurn : kQuarterTurn));
     const float start = wrapAngle(headingOf(fromMiddle) + (one->isRight ? share : -share));       // where the straight way touches the circle
     float turn = wrapAngle(one->isRight ? end - start : start - end);
-    if (turn < -0.08726647f && !call<bool>(calls::kOverRunway, base, {plane})) turn += 6.2831855f;
+    if (turn < -0.08726647f && !call<bool>(::game::exe::fn::planes::overRunway, base, {plane})) turn += 6.2831855f;
     float way = std::min(radius, away) * turn + tuningNumber(0x4F0);
     if (radius < away) way += flatLength(place - (middle + Vec3{std::sin(start), 0.0f, std::cos(start)} * radius));
     one->first = std::max(direct, way);
@@ -109,8 +109,8 @@ void updateWay(AirBase* base, Landing* one) {                                // 
 
 // ---- whose turn it is
 float seeTo(AirBase* base, Landing* one, bool isLeader, s32 mode, float before) {
-    call(calls::kChooseMode, base, {one, static_cast<u32>(isLeader), mode, before});
-    call(calls::kFollowOthers, base, {one});
+    call(::game::exe::fn::planes::chooseMode, base, {one, static_cast<u32>(isLeader), mode, before});
+    call(::game::exe::fn::planes::followOthers, base, {one});
     return one->first;
 }
 void beginLanding(AirBase* base, const Squadron* squadron, const Plane* leader) {
@@ -132,16 +132,16 @@ float landingStep(AirBase* base, Squadron* squadron, float) {                // 
             before = seeTo(base, &one, true, kOnFinal, -1.0f);
             mode = one.mode;
             isKnown = true;
-            hasGone = call<bool>(calls::kFliesFarAway, base, {leader});
+            hasGone = call<bool>(::game::exe::fn::planes::fliesFarAway, base, {leader});
             break;
         }
     }
-    if (hasGone) { call(calls::kEraseLandings, base, {squadron}); return 1.0f; }
+    if (hasGone) { call(::game::exe::fn::planes::eraseLandings, base, {squadron}); return 1.0f; }
     if (isKnown) {
         for (Landing& one : base->landings) if (one.plane->squadron.get() == squadron && one.plane.get() != leader) seeTo(base, &one, false, mode, before);
         return mode == kOnFinal || mode == kOnCircle ? 0.25f : 1.0f;
     }
-    if (call<bool>(calls::kIsFar, base, {leader})) return 1.0f;
+    if (call<bool>(::game::exe::fn::planes::isFar, base, {leader})) return 1.0f;
     beginLanding(base, squadron, leader);
     return 0.0f;
 }
@@ -154,7 +154,7 @@ void onSquadronEnded(void* watcher, const void* news) {                      // 
 }
 
 // ---- slots
-s32 leftOf(const AirBase* base, const PlaneClass* cls) { Stock stock; return call<Stock*>(calls::kStockOf, base, {&stock, cls})->left; }
+s32 leftOf(const AirBase* base, const PlaneClass* cls) { Stock stock; return call<Stock*>(::game::exe::fn::planes::stockOf, base, {&stock, cls})->left; }
 void empty(Slot& s) {
     if (s.cls) { s.cls.address = 0; s.ordnance = 0; }
     s.planes = 0;
@@ -162,7 +162,7 @@ void empty(Slot& s) {
 void returnSlots(AirBase* base, Squadron* squadron) {                        // the squadron is at home again: its slot can be filled anew
     {
         const Guard guard(base->queueLock.get());
-        for (QueuedSquadron& one : base->landingQueue) if (one.squadron.get() == squadron) { call(calls::kForgetLanding, &base->landingWatch, {&one}); break; }
+        for (QueuedSquadron& one : base->landingQueue) if (one.squadron.get() == squadron) { call(::game::exe::fn::planes::forgetLanding, &base->landingWatch, {&one}); break; }
     }
     const Guard guard(base->slotLock.get());
     for (s32 i = 0; i < base->slotCount; ++i) {
@@ -172,7 +172,7 @@ void returnSlots(AirBase* base, Squadron* squadron) {                        // 
         s.enter(kSlotFree);
         watchInstead(s.squadron, nullptr, s.squadronWatch);
         empty(s);
-        const s32 left = leftOf(base, cls), room = base->mostPlanes - call<s32>(calls::kCommitted, base);
+        const s32 left = leftOf(base, cls), room = base->mostPlanes - call<s32>(::game::exe::fn::planes::committed, base);
         setClass(&s, cls, std::min({s.wantedPlanes, left, room}));
         publishSlot(base, i);
     }
@@ -185,22 +185,23 @@ s32 freeSlot(AirBase* base) {                                                // 
         capacity = capacity * 2 + 2;
         auto* larger = allocateArray<Slot>(capacity);
         for (s32 i = 0; i < base->slotCount; ++i) {
-            call(calls::kCopySlot, larger + i, {base->slot(i)});
+            call(::game::exe::fn::planes::copySlot, larger + i, {base->slot(i)});
             callVirtual(base->slot(i), 0, {0});
         }
         release(base->slots.get());
         setRef(base->slots, larger);
     }
     Slot made{};
-    made.unknown00 = calls::kSlotTable;
-    at<u32>(made.squadronWatch, 0) = calls::kSlotSquadronTable;
-    at<u32>(made.targetWatch, 0) = calls::kSlotTargetTable;
+    made.unknown00 = ::game::exe::vtable::PlanesSlot;
+    at<u32>(made.squadronWatch, 0) = ::game::exe::vtable::SquadronWatcher;
+    at<u32>(made.targetWatch, 0) = ::game::exe::vtable::SlotTarget;
     made.squadronWatch[0x10] = made.targetWatch[0x10] = 1;                   // ? of the object that hears
     made.wantedPlanes = 3;
     made.state = kSlotFree;
     made.unknown50 = 9;                                                      // ? belongs to no player
     setRef(made.base, base);
-    call(calls::kCopySlot, base->slot(base->slotCount), {&made});
+    call(::game::exe::fn::planes::copySlot, base->slot(base->slotCount), {&made});
+    callVirtual(&made, 0, {0});                                              // as 6C7210: the model slot ends; its two watchers say goodbye to the observer list
     return base->slotCount++;
 }
 void setSlot(AirBase* base, s32 number, PlaneClass* cls, s32 planes, s32 ordnance) {                 // what the player chooses in the hangar menu
@@ -208,18 +209,18 @@ void setSlot(AirBase* base, s32 number, PlaneClass* cls, s32 planes, s32 ordnanc
     Slot& s = *base->slot(number);
     if (s.state == kSlotFilled) {                                            // filled by itself: first take back what it had
         if (PlaneClass* had = s.cls.get()) {
-            const s32 room = base->mostPlanes - call<s32>(calls::kCommitted, base);
-            const s32 count = std::min({call<s32>(calls::kLeftOf, base, {had}), room, s.wantedPlanes});
+            const s32 room = base->mostPlanes - call<s32>(::game::exe::fn::planes::committed, base);
+            const s32 count = std::min({call<s32>(::game::exe::fn::planes::leftOf, base, {had}), room, s.wantedPlanes});
             s.enter(kSlotFree);
-            if (count > 0) call(calls::kSetClassOfSlot, &s, {had, count});
+            if (count > 0) call(::game::exe::fn::planes::setClassOfSlot, &s, {had, count});
             else empty(s);
         }
-        call(calls::kPublishSlot, base, {number});
+        call(::game::exe::fn::planes::publishSlot, base, {number});
     }
-    call(calls::kFillSlot, base, {number, cls, planes});
+    call(::game::exe::fn::planes::fillSlot, base, {number, cls, planes});
     if (ordnance >= 0) s.ordnance = ordnance;
     u32 room[16];
-    call(calls::kRouteMessage, base->owner.get(), {call<void*>(calls::kSlotIsSetMessage, room, {base, number}), 0, 0});
+    call(::game::exe::fn::message::sendToHost, base->owner.get(), {call<void*>(::game::exe::fn::planes::slotIsSetMessage, room, {base, number}), 0, 0});
 }
 void removeStock(AirBase* base, const PlaneClass* cls, s32 planes) {         // more than is left: slots of this class must give theirs back
     for (StockItem& item : base->stock) if (item.cls.get() == cls) { item.planes -= std::min(item.planes, planes); break; }
@@ -231,7 +232,7 @@ void removeStock(AirBase* base, const PlaneClass* cls, s32 planes) {         // 
             if (number < 0) break;                                           // the game would look for ever
             empty(*base->slot(number));
             base->slot(number)->enter(kSlotFree);
-            call(calls::kRemoveFromQueue, &base->startQueue, {&number});
+            call(::game::exe::fn::planes::removeFromQueue, &base->startQueue, {&number});
             publishSlot(base, number);
         }
     }
@@ -241,41 +242,41 @@ void removeStock(AirBase* base, const PlaneClass* cls, s32 planes) {         // 
 // ---- a squadron for a slot
 struct Properties {                                                          // the same bag of names and values a mission file has for a unit
     u32 room[0x45];
-    Properties() { call(calls::kMakeProperties, room, {0}); }
-    ~Properties() { call(calls::kEndProperties, room); }
+    Properties() { call(::game::exe::fn::bag::make, room, {0}); }
+    ~Properties() { call(::game::exe::fn::bag::end, room); }
     Properties(const Properties&) = delete;
-    void add(u32 name, s32 value) { call(calls::kAddInteger, room, {name, value}); }
-    void add(u32 name, float value) { call(calls::kAddFloat, room, {name, value}); }
+    void add(u32 name, s32 value) { call(::game::exe::fn::bag::addInt, room, {name, value}); }
+    void add(u32 name, float value) { call(::game::exe::fn::bag::addFloat, room, {name, value}); }
 };
 void addHome(Properties& bag, const Unit* owner) {
     String room{};
-    const String* path = callRegisters<String*>(calls::kPathOfUnit, &room, owner);
-    call(calls::kAddReference, bag.room, {calls::kNameHomeBase, path->characters ? path->characters.address : calls::kEmptyText, owner, 0});
+    const String* path = callRegisters<String*>(::game::exe::fn::planes::pathOfUnit, &room, owner);
+    call(::game::exe::fn::planes::addReference, bag.room, {::game::exe::var::planes::nameHomeBase, path->characters ? path->characters.address : ::game::exe::var::planes::emptyText, owner, 0});
     room.destroy();
 }
 Squadron* buildSquadron(AirBase* base, u32 inAirByte, u32, s32 kind, s32 planes, s32 equipment, const Unit* target, s32 player) {
     const bool inAir = (inAirByte & 0xFF) != 0;
     if (!inAir && base->starting) return nullptr;
     const Unit* owner = base->owner.get();
-    const auto* cls = call<const PlaneClass*>(calls::kClassOfNumber, kind);
+    const auto* cls = call<const PlaneClass*>(::game::exe::fn::plane::classOf, kind);
     Properties bag;
-    bag.add(calls::kNameType, kind);
-    bag.add(calls::kNameWingCount, planes);
-    bag.add(calls::kNameSkill, callVirtual<s32>(owner, 75));
-    bag.add(calls::kNameRace, at<s32>(owner, 0x58));
-    bag.add(calls::kNameParty, owner->side);
-    bag.add(calls::kNameOwnerPlayer, player == 9 ? at<s32>(owner, 0x188) : player);              // 9: whoever leads the base
+    bag.add(::game::exe::var::planes::nameType, kind);
+    bag.add(::game::exe::var::planes::nameWingCount, planes);
+    bag.add(::game::exe::var::planes::nameSkill, callVirtual<s32>(owner, 75));
+    bag.add(::game::exe::var::planes::nameRace, at<s32>(owner, 0x58));
+    bag.add(::game::exe::var::planes::nameParty, owner->side);
+    bag.add(::game::exe::var::planes::nameOwnerPlayer, player == 9 ? at<s32>(owner, 0x188) : player);              // 9: whoever leads the base
     addHome(bag, owner);
-    bag.add(calls::kNameState, inAir ? static_cast<s32>(kFlying) : static_cast<s32>(kStowed));
-    bag.add(calls::kNameVelocity, inAir ? cls->cruiseSpeed : 0.0f);
-    bag.add(calls::kNameInvincible, 0.0f);
-    if (equipment > 0) bag.add(calls::kNameEquipment, equipment);
-    if (target) bag.add(calls::kNameAutoAttack, static_cast<s32>(at<u16>(target, 0x174)));
+    bag.add(::game::exe::var::planes::nameState, inAir ? static_cast<s32>(kFlying) : static_cast<s32>(kStowed));
+    bag.add(::game::exe::var::planes::nameVelocity, inAir ? cls->cruiseSpeed : 0.0f);
+    bag.add(::game::exe::var::planes::nameInvincible, 0.0f);
+    if (equipment > 0) bag.add(::game::exe::var::planes::nameEquipment, equipment);
+    if (target) bag.add(::game::exe::var::planes::nameAutoAttack, static_cast<s32>(at<u16>(target, 0x174)));
     Matrix pose = worldPose(owner);
-    if (inAir) pose.place.v.y = callFloat(calls::kRandom, 1, {100.0f, 300.0f}) + tuningNumber(0x210);
+    if (inAir) pose.place.v.y = callFloat(::game::exe::fn::random::between, 1, {100.0f, 300.0f}) + tuningNumber(0x210);
     const u32 name = at<u32>(cls, 0x13C);
-    auto* squadron = callRegisters<Squadron*>(calls::kCreateSquadron, kind, name != 0 ? name : calls::kEmptyText, {0, &pose, bag.room, 0});
-    at<u32>(squadron, 0xC0) = call(calls::kKeepProperties, allocate(0xC), {bag.room});
+    auto* squadron = callRegisters<Squadron*>(::game::exe::fn::squadron::create, kind, name != 0 ? name : ::game::exe::var::planes::emptyText, {0, &pose, bag.room, 0});
+    at<u32>(squadron, 0xC0) = call(::game::exe::fn::bag::keep, allocate(0xC), {bag.room});
     if (!inAir) watchInstead(base->starting, squadron, &base->startingWatch);
     return squadron;
 }

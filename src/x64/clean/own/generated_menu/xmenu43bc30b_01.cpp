@@ -18,7 +18,7 @@ void enter_43BC30(Cpu& c) {
     u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44);
     u32 &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC5F2F9u;
+    word8 = game::exe::fn::eh::BSP_MainMenu_BuildLocalizedDate;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -31,91 +31,91 @@ void enter_43BC30(Cpu& c) {
     edi = edx;
     word28 = ebp;
     word2C = 0;
-    enter(c, entry - 0x3C, 0x851E90u, 0x43BC69u);  // FixedStringBuilder_Construct
-    ecx = 0xF88980u;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_FixedStringBuilder_Construct, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x39);  // FixedStringBuilder_Construct
+    ecx = game::exe::var::settingsObject;
     word4 = 1;
-    enter(c, entry - 0x38, 0x8D4870u, 0x43BC7Bu);  // GameSettings_GetLanguageName
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_GameSettings_GetLanguageName, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x4B);  // GameSettings_GetLanguageName
     word3C = eax;
     ecx = entry - 0x24;
-    enter(c, entry - 0x3C, 0x41E870u, 0x43BC85u);  // NativeString_Assign
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x55);  // NativeString_Assign
     esi = word20;
     { const u32 result = u32(esi); zero = result == 0; }
     part<u8>(word4, 0) = u8(2);
     if (zero) goto at43BCAD;
-    word3C = 0xCE432Cu;  // "french"
+    word3C = game::exe::var::text::french;  // "french"
     word40 = esi;
-    enter(c, entry - 0x40, 0xBF7FBFu, 0x43BC9Du);  // __stricmp
+    enter(c, entry - 0x40, game::exe::fn::other::stricmp, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x6D);  // __stricmp
     setLow(eax, (eax == 0) ? 1 : 0);
     if (u8(eax) != 0) goto at43BD4D;
 at43BCAD:
-    word3C = 0xCE4324u;  // "italian"
+    word3C = game::exe::var::text::italian;  // "italian"
     ecx = entry - 0x24;
-    enter(c, entry - 0x3C, 0x425850u, 0x43BCBBu);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x3C, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x8B);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at43BD4D;
-    word3C = 0xCE431Cu;  // "spanish"
+    word3C = game::exe::var::text::spanish;  // "spanish"
     ecx = entry - 0x24;
-    enter(c, entry - 0x3C, 0x425850u, 0x43BCD1u);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x3C, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0xA1);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at43BCEE;
     eax = arg1;
-    ecx = memory<u32>(eax * 4 + 0xE08100);
+    ecx = memory<u32>(eax * 4 + game::exe::var::data::data_E08100);
     word3C = edi;
-    word40 = 0xCE4310u;  // "| |.de |"
+    word40 = game::exe::var::text::de;  // "| |.de |"
     word44 = ecx;
-    word48 = 0xCE4310u;  // "| |.de |"
+    word48 = game::exe::var::text::de;  // "| |.de |"
     goto at43BD64;
 at43BCEE:
-    word3C = 0xCE4308u;  // "german"
+    word3C = game::exe::var::text::german;  // "german"
     ecx = entry - 0x24;
-    enter(c, entry - 0x3C, 0x425850u, 0x43BCFCu);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x3C, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0xCC);  // NativeString_EqualsCStringInsensitive
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     word3C = edi;
     if (zero) goto at43BD19;
     eax = arg1;
-    ecx = memory<u32>(eax * 4 + 0xE08100);
-    word40 = 0xCE4304u;
+    ecx = memory<u32>(eax * 4 + game::exe::var::data::data_E08100);
+    word40 = game::exe::var::rdata::rdata_CE4304;
     word44 = ecx;
-    word48 = 0xCE4300u;  // ". |"
+    word48 = game::exe::var::rdata::rdata_CE4300;  // ". |"
     goto at43BD64;
 at43BD19:
     eax = arg2;
     ecx = arg1;
-    edx = memory<u32>(ecx * 4 + 0xE08100);
-    word40 = 0xCE42FCu;
+    edx = memory<u32>(ecx * 4 + game::exe::var::data::data_E08100);
+    word40 = game::exe::var::rdata::rdata_CE42FC;
     word44 = eax;
-    word48 = 0xCE4304u;
+    word48 = game::exe::var::rdata::rdata_CE4304;
     word4C = edx;
     ecx = entry - 0x1C;
-    enter(c, entry - 0x4C, 0x851F50u, 0x43BD3Du);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x10D);  // FixedStringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x48, 0x851F50u, 0x43BD44u);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x114);  // FixedStringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x44, 0x851FA0u, 0x43BD4Bu);  // FixedStringBuilder_AppendInteger
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_FixedStringBuilder_AppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x11B);  // FixedStringBuilder_AppendInteger
     goto at43BD80;
 at43BD4D:
     eax = arg1;
-    ecx = memory<u32>(eax * 4 + 0xE08100);
+    ecx = memory<u32>(eax * 4 + game::exe::var::data::data_E08100);
     word3C = edi;
-    word40 = 0xCE42F8u;  // "|. "
+    word40 = game::exe::var::rdata::rdata_CE42F8;  // "|. "
     word44 = ecx;
-    word48 = 0xCE42F4u;  // "| |"
+    word48 = game::exe::var::rdata::rdata_CE42F4;  // "| |"
 at43BD64:
     edx = arg2;
     word4C = edx;
     ecx = entry - 0x1C;
-    enter(c, entry - 0x4C, 0x851FA0u, 0x43BD72u);  // FixedStringBuilder_AppendInteger
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_FixedStringBuilder_AppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x142);  // FixedStringBuilder_AppendInteger
     ecx = eax;
-    enter(c, entry - 0x48, 0x851F50u, 0x43BD79u);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x149);  // FixedStringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x44, 0x851F50u, 0x43BD80u);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x150);  // FixedStringBuilder_AppendCString
 at43BD80:
     ecx = eax;
-    enter(c, entry - 0x40, 0x851F50u, 0x43BD87u);  // FixedStringBuilder_AppendCString
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_FixedStringBuilder_AppendCString, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x157);  // FixedStringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x3C, 0x851FA0u, 0x43BD8Eu);  // FixedStringBuilder_AppendInteger
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_FixedStringBuilder_AppendInteger, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x15E);  // FixedStringBuilder_AppendInteger
     eax = word18;
     word3C = eax;
     ecx = ebp;
-    enter(c, entry - 0x3C, 0x41E870u, 0x43BD9Au);  // NativeString_Assign
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x16A);  // NativeString_Assign
     { const u32 result = u32(esi); zero = result == 0; }
     word2C = 1;
     part<u8>(word4, 0) = u8(1);
@@ -125,13 +125,13 @@ at43BD80:
     eax += 1;
     word40 = eax;
     word44 = esi;
-    enter(c, entry - 0x44, 0x419CC0u, 0x43BDBBu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x18B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x43BDC2u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x192);  // SizedStoragePool_ReturnBlock
 at43BDC2:
     ecx = entry - 0x1C;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x38, 0x851EC0u, 0x43BDD0u);  // FixedStringBuilder_Destruct
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_FixedStringBuilder_Destruct, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate + 0x1A0);  // FixedStringBuilder_Destruct
     ecx = wordC;
     edi = word38;
     esi = word34;
@@ -142,7 +142,7 @@ at43BDC2:
 }
 
 x32::Rep rows[] = {
-    {0x43BC30, "auto_menu", "MainMenu_BuildLocalizedDate", enter_43BC30},
+    {s32(game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate), "auto_menu", "MainMenu_BuildLocalizedDate", enter_43BC30},
 };
 const bool installed = install(rows);
 }  // namespace

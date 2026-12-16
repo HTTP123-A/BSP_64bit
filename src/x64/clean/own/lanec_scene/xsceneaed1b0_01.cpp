@@ -15,8 +15,8 @@ void TerrainBlock_EmptyThreeArgumentSlot(u32, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xAED1B0, "lanec_scene", "function_AED1B0", GAME_STDCALL(function_AED1B0)},
-    {0xAED1C0, "lanec_scene", "TerrainBlock_EmptyThreeArgumentSlot", GAME_STDCALL(TerrainBlock_EmptyThreeArgumentSlot)},
+    {EXE_ROW(fn::scene::function_AED1B0), "lanec_scene", "function_AED1B0", GAME_STDCALL(function_AED1B0)},
+    {EXE_ROW(fn::scene::TerrainBlock_EmptyThreeArgumentSlot_AED1C0), "lanec_scene", "TerrainBlock_EmptyThreeArgumentSlot", GAME_STDCALL(TerrainBlock_EmptyThreeArgumentSlot)},
 };
 const bool installed = install(rows);
 }  // namespace

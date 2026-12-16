@@ -264,18 +264,18 @@ void AAFlakBot_RollError(AAFlakBot* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8FCD60, "auto_ai", "read_AAGunnerBot_parameters", GAME_MEMBER(read_AAGunnerBot_parameters)},
-    {0x8FCEA0, "auto_ai", "validate_AAGunnerBot_parameters", GAME_MEMBER(validate_AAGunnerBot_parameters)},
-    {0x8FCF30, "auto_ai", "read_ArtillerySubDirectorBot_parameters", GAME_MEMBER(read_ArtillerySubDirectorBot_parameters)},
-    {0x8FD230, "auto_ai", "validate_ArtillerySubDirectorBot_parameters", GAME_MEMBER(validate_ArtillerySubDirectorBot_parameters)},
-    {0x8FD580, "auto_ai", "validate_ArtilleryGunnerBot_parameters", GAME_MEMBER(validate_ArtilleryGunnerBot_parameters)},
-    {0x8FD640, "auto_ai", "read_TorpedoBot_parameters", GAME_MEMBER(read_TorpedoBot_parameters)},
-    {0x8FD7D0, "auto_ai", "validate_TorpedoBot_parameters", GAME_MEMBER(validate_TorpedoBot_parameters)},
-    {0x8FD880, "auto_ai", "read_DepthChargeBot_parameters", GAME_MEMBER(read_DepthChargeBot_parameters)},
-    {0x8FDA60, "auto_ai", "validate_DepthChargeBot_parameters", GAME_MEMBER(validate_DepthChargeBot_parameters)},
-    {0x8FDAF0, "auto_ai", "GunBot_WorldDirectionToGunAngles", GAME_REGISTERS(GunBot_WorldDirectionToGunAngles)},
-    {0x8FDBA0, "auto_ai", "GunBot_ClearFireTargetBallisticClass", GAME_MEMBER(GunBot_ClearFireTargetBallisticClass)},
-    {0x8FDBE0, "auto_ai", "AAFlakBot_RollError", GAME_MEMBER(AAFlakBot_RollError)},
+    {EXE_ROW(fn::ai::read_AAGunnerBot_parameters), "auto_ai", "read_AAGunnerBot_parameters", GAME_MEMBER(read_AAGunnerBot_parameters)},
+    {EXE_ROW(fn::ai::validate_AAGunnerBot_parameters), "auto_ai", "validate_AAGunnerBot_parameters", GAME_MEMBER(validate_AAGunnerBot_parameters)},
+    {EXE_ROW(fn::ai::read_ArtillerySubDirectorBot_parameters), "auto_ai", "read_ArtillerySubDirectorBot_parameters", GAME_MEMBER(read_ArtillerySubDirectorBot_parameters)},
+    {EXE_ROW(fn::ai::validate_ArtillerySubDirectorBot_parameters), "auto_ai", "validate_ArtillerySubDirectorBot_parameters", GAME_MEMBER(validate_ArtillerySubDirectorBot_parameters)},
+    {EXE_ROW(fn::ai::validate_ArtilleryGunnerBot_parameters), "auto_ai", "validate_ArtilleryGunnerBot_parameters", GAME_MEMBER(validate_ArtilleryGunnerBot_parameters)},
+    {EXE_ROW(fn::ai::read_TorpedoBot_parameters), "auto_ai", "read_TorpedoBot_parameters", GAME_MEMBER(read_TorpedoBot_parameters)},
+    {EXE_ROW(fn::ai::validate_TorpedoBot_parameters), "auto_ai", "validate_TorpedoBot_parameters", GAME_MEMBER(validate_TorpedoBot_parameters)},
+    {EXE_ROW(fn::ai::read_DepthChargeBot_parameters), "auto_ai", "read_DepthChargeBot_parameters", GAME_MEMBER(read_DepthChargeBot_parameters)},
+    {EXE_ROW(fn::ai::validate_DepthChargeBot_parameters), "auto_ai", "validate_DepthChargeBot_parameters", GAME_MEMBER(validate_DepthChargeBot_parameters)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_WorldDirectionToGunAngles), "auto_ai", "GunBot_WorldDirectionToGunAngles", GAME_REGISTERS(GunBot_WorldDirectionToGunAngles)},
+    {EXE_ROW(fn::ai::GunBot_ClearFireTargetBallisticClass), "auto_ai", "GunBot_ClearFireTargetBallisticClass", GAME_MEMBER(GunBot_ClearFireTargetBallisticClass)},
+    {EXE_ROW(fn::crew::newError), "auto_ai", "AAFlakBot_RollError", GAME_MEMBER(AAFlakBot_RollError)},
 };
 extern "C" const x32::Fn k3a_008FDAF0 = GAME_REGISTERS(GunBot_WorldDirectionToGunAngles); extern "C" void k3_008FDAF0(x32::Cpu& c) { k3a_008FDAF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008FDBE0 = GAME_MEMBER(AAFlakBot_RollError); extern "C" void k3_008FDBE0(x32::Cpu& c) { k3a_008FDBE0(c); }   // K3 direct target

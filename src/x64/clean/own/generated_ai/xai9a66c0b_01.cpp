@@ -23,7 +23,7 @@ void enter_9A66C0(Cpu& c) {
     memory<float>(esp) = float(fpu.pop());
     ecx = edi;
     memory<u32>(esi + 0x470) = 0xFFu;
-    enter(c, esp, 0x9A5F50u, 0x9A66E4u);  // BotApproachDepthCharge_Update
+    enter(c, esp, game::exe::fn::other::BSP_BotApproachDepthCharge_Update, game::exe::fn::ai::BSP_BotTaskDepthCharge_Tick + 0x24);  // BotApproachDepthCharge_Update
     fpu.push(memory<float>(esi + 0x438));
     esp -= 0xCu;
     memory<float>(esp + 8) = float(fpu.pop());
@@ -38,19 +38,19 @@ void enter_9A66C0(Cpu& c) {
     memory<float>(esp + 0x14) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x14));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x9BDE80u, 0x9A671Fu);  // BotStateMoveTo_SetRanges
+    enter(c, esp, game::exe::fn::other::BSP_BotStateMoveTo_SetRanges, game::exe::fn::ai::BSP_BotTaskDepthCharge_Tick + 0x5F);  // BotStateMoveTo_SetRanges
     fpu.push(memory<float>(esp + 0x10));
     push(c, ecx);
     ecx = esi;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x9A5870u, 0x9A672Eu);  // BotTaskDepthCharge_UpdateState
+    enter(c, esp, game::exe::fn::ai::BSP_BotTaskDepthCharge_UpdateState, game::exe::fn::ai::BSP_BotTaskDepthCharge_Tick + 0x6E);  // BotTaskDepthCharge_UpdateState
     fpu.push(memory<float>(esp + 0x10));
     ecx = memory<u32>(esi + 0x310);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, edx, 0x9A6743u);
+    enter(c, esp, edx, game::exe::fn::ai::BSP_BotTaskDepthCharge_Tick + 0x83);
     { const u32 left = memory<u32>(esi + 0x424), right = 0, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     eax = memory<u32>(esi + 0x470);
     memory<u32>(esi + 0x2E4) = eax;
@@ -60,7 +60,7 @@ void enter_9A66C0(Cpu& c) {
     edx = memory<u32>(eax + 0x72C);
     ecx = eax + 0x72C;
     eax = memory<u32>(edx + 0x38);
-    enter(c, esp, eax, 0x9A6773u);
+    enter(c, esp, eax, game::exe::fn::ai::BSP_BotTaskDepthCharge_Tick + 0xB3);
     if (u8(eax) == 0) goto at9A67B7;
     eax = memory<u32>(esi + 0x310);
     ecx = esi + 0x6C4;
@@ -72,7 +72,7 @@ void enter_9A66C0(Cpu& c) {
     edx = esi + 0x6E4;
     if (eax == edx) goto at9A67B7;
     ecx = memory<u32>(esi + 0x3FC);
-    enter(c, esp, 0x7BBBA0u, 0x9A67B0u);  // Unit_RequestOrdnanceRelease
+    enter(c, esp, game::exe::fn::planes::releaseOrdnance, game::exe::fn::ai::BSP_BotTaskDepthCharge_Tick + 0xF0);  // Unit_RequestOrdnanceRelease
     memory<u32>(esi + 0x424) += 0xFFFFFFFFu;
 at9A67B7:
     edi = pop(c);
@@ -82,7 +82,7 @@ at9A67B7:
 }
 
 x32::Rep rows[] = {
-    {0x9A66C0, "auto_ai", "BotTaskDepthCharge_Tick", enter_9A66C0},
+    {s32(game::exe::fn::ai::BSP_BotTaskDepthCharge_Tick), "auto_ai", "BotTaskDepthCharge_Tick", enter_9A66C0},
 };
 const bool installed = install(rows);
 }  // namespace

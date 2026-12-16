@@ -1,6 +1,7 @@
 // xai8fdac0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai8fdac0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai8fdac0 {
 namespace {
@@ -264,7 +265,7 @@ void function_908560(Object_12* object, Object_12* object2, s32 arg3) {
 // to polish: block left with break
 s32 StringIntMap_SumNationMissions(StringIntMap* self, s32 arg1) {
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     if (arg1 == 1) {
         exe::NativeString_Resize(&string, 3, 0);
         auto* characters = string.characters.get();
@@ -299,7 +300,7 @@ s32 StringIntMap_SumNationMissions(StringIntMap* self, s32 arg1) {
             value2 = u8(value2 | 4);
         }
         else {
-            string3.construct(pointer<char>(0xCE43BCu));
+            string3.construct(pointer<char>(game::exe::var::rdata::rdata_CE43BC));
             characters2 = string3.characters.get();
             fromInt = exe::NativeString_ConcatInt(&string3, &local, value);
             value2 = u8(value2 | 1) | 2;
@@ -378,32 +379,33 @@ s32 StringIntMap_SumNationMissions(StringIntMap* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x8FDAC0, "lanec_ai", "RobotConfig_DestructDepthChargeBot", GAME_MEMBER(RobotConfig_DestructDepthChargeBot)},
-    {0x8FE460, "lanec_ai", "CG_scalar_deleting_dtor_8FE460", GAME_MEMBER(CG_scalar_deleting_dtor_8FE460)},
-    {0x8FE4A0, "lanec_ai", "CG_scalar_deleting_dtor_8FE4A0", GAME_MEMBER(CG_scalar_deleting_dtor_8FE4A0)},
-    {0x8FE4E0, "lanec_ai", "CG_scalar_deleting_dtor_8FE4E0", GAME_MEMBER(CG_scalar_deleting_dtor_8FE4E0)},
-    {0x8FE520, "lanec_ai", "CG_scalar_deleting_dtor_8FE520", GAME_MEMBER(CG_scalar_deleting_dtor_8FE520)},
-    {0x8FE560, "lanec_ai", "CG_scalar_deleting_dtor_8FE560", GAME_MEMBER(CG_scalar_deleting_dtor_8FE560)},
-    {0x8FE5A0, "lanec_ai", "CG_scalar_deleting_dtor_8FE5A0", GAME_MEMBER(CG_scalar_deleting_dtor_8FE5A0)},
-    {0x8FE5E0, "lanec_ai", "CG_scalar_deleting_dtor_8FE5E0", GAME_MEMBER(CG_scalar_deleting_dtor_8FE5E0)},
-    {0x8FE620, "lanec_ai", "CG_scalar_deleting_dtor_8FE620", GAME_MEMBER(CG_scalar_deleting_dtor_8FE620)},
-    {0x8FE770, "lanec_ai", "function_8FE770", GAME_MEMBER(function_8FE770)},
-    {0x8FEA20, "lanec_ai", "function_8FEA20", GAME_MEMBER(function_8FEA20)},
-    {0x8FEA60, "lanec_ai", "GunBot_ClearFireTargetTurretClass", GAME_MEMBER(GunBot_ClearFireTargetTurretClass)},
-    {0x8FEAC0, "lanec_ai", "GunBot_ReadPropertiesTurretClass", GAME_MEMBER(GunBot_ReadPropertiesTurretClass)},
-    {0x8FECF0, "lanec_ai", "GunBot_WritePropertiesTurretClass", GAME_MEMBER(GunBot_WritePropertiesTurretClass)},
-    {0x8FF000, "lanec_ai", "function_8FF000", GAME_MEMBER(function_8FF000)},
-    {0x8FF290, "lanec_ai", "function_8FF290", GAME_MEMBER(function_8FF290)},
-    {0x8FF4E0, "lanec_ai", "function_8FF4E0", GAME_MEMBER(function_8FF4E0)},
-    {0x900D40, "lanec_ai", "RobotConfig_ResolveAliasDepthChargeBot", GAME_MEMBER(RobotConfig_ResolveAliasDepthChargeBot)},
-    {0x9035D0, "lanec_ai", "World_ReturnConstantByteOne", GAME_STDCALL(World_ReturnConstantByteOne)},
-    {0x9045C0, "lanec_ai", "STL_list_buynode", GAME_STDCALL(STL_list_buynode)},
-    {0x905370, "lanec_ai", "function_905370", GAME_STDCALL(function_905370)},
-    {0x9077E0, "lanec_ai", "function_9077E0", GAME_REGISTERS(function_9077E0)},
-    {0x907E30, "lanec_ai", "function_907E30", GAME_REGISTERS(function_907E30)},
-    {0x908560, "lanec_ai", "function_908560", GAME_CDECL(function_908560)},
-    {0x90CDD0, "lanec_ai", "StringIntMap_SumNationMissions", GAME_MEMBER(StringIntMap_SumNationMissions)},
+    {EXE_ROW(fn::ai::RobotConfig_DestructDepthChargeBot), "lanec_ai", "RobotConfig_DestructDepthChargeBot", GAME_MEMBER(RobotConfig_DestructDepthChargeBot)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FE460), "lanec_ai", "CG_scalar_deleting_dtor_8FE460", GAME_MEMBER(CG_scalar_deleting_dtor_8FE460)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FE4A0), "lanec_ai", "CG_scalar_deleting_dtor_8FE4A0", GAME_MEMBER(CG_scalar_deleting_dtor_8FE4A0)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FE4E0), "lanec_ai", "CG_scalar_deleting_dtor_8FE4E0", GAME_MEMBER(CG_scalar_deleting_dtor_8FE4E0)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FE520), "lanec_ai", "CG_scalar_deleting_dtor_8FE520", GAME_MEMBER(CG_scalar_deleting_dtor_8FE520)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FE560), "lanec_ai", "CG_scalar_deleting_dtor_8FE560", GAME_MEMBER(CG_scalar_deleting_dtor_8FE560)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FE5A0), "lanec_ai", "CG_scalar_deleting_dtor_8FE5A0", GAME_MEMBER(CG_scalar_deleting_dtor_8FE5A0)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FE5E0), "lanec_ai", "CG_scalar_deleting_dtor_8FE5E0", GAME_MEMBER(CG_scalar_deleting_dtor_8FE5E0)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FE620), "lanec_ai", "CG_scalar_deleting_dtor_8FE620", GAME_MEMBER(CG_scalar_deleting_dtor_8FE620)},
+    {EXE_ROW(fn::ai::function_8FE770), "lanec_ai", "function_8FE770", GAME_MEMBER(function_8FE770)},
+    {EXE_ROW(fn::ai::function_8FEA20), "lanec_ai", "function_8FEA20", GAME_MEMBER(function_8FEA20)},
+    {EXE_ROW(fn::ai::GunBot_ClearFireTargetTurretClass), "lanec_ai", "GunBot_ClearFireTargetTurretClass", GAME_MEMBER(GunBot_ClearFireTargetTurretClass)},
+    {EXE_ROW(fn::ai::GunBot_ReadPropertiesTurretClass), "lanec_ai", "GunBot_ReadPropertiesTurretClass", GAME_MEMBER(GunBot_ReadPropertiesTurretClass)},
+    {EXE_ROW(fn::ai::GunBot_WritePropertiesTurretClass), "lanec_ai", "GunBot_WritePropertiesTurretClass", GAME_MEMBER(GunBot_WritePropertiesTurretClass)},
+    {EXE_ROW(fn::ai::function_8FF000), "lanec_ai", "function_8FF000", GAME_MEMBER(function_8FF000)},
+    {EXE_ROW(fn::ai::function_8FF290), "lanec_ai", "function_8FF290", GAME_MEMBER(function_8FF290)},
+    {EXE_ROW(fn::ai::function_8FF4E0), "lanec_ai", "function_8FF4E0", GAME_MEMBER(function_8FF4E0)},
+    {EXE_ROW(fn::ai::RobotConfig_ResolveAliasDepthChargeBot), "lanec_ai", "RobotConfig_ResolveAliasDepthChargeBot", GAME_MEMBER(RobotConfig_ResolveAliasDepthChargeBot)},
+    {EXE_ROW(fn::ai::World_ReturnConstantByteOne), "lanec_ai", "World_ReturnConstantByteOne", GAME_STDCALL(World_ReturnConstantByteOne)},
+    {EXE_ROW(fn::ai::STL_list_buynode), "lanec_ai", "STL_list_buynode", GAME_STDCALL(STL_list_buynode)},
+    {EXE_ROW(fn::network::fn_905370), "lanec_ai", "function_905370", GAME_STDCALL(function_905370)},
+    {EXE_ROW(fn::ai::function_9077E0), "lanec_ai", "function_9077E0", GAME_REGISTERS(function_9077E0)},
+    {EXE_ROW(fn::ai::function_907E30), "lanec_ai", "function_907E30", GAME_REGISTERS(function_907E30)},
+    {EXE_ROW(fn::ai::function_908560), "lanec_ai", "function_908560", GAME_CDECL(function_908560)},
+    {EXE_ROW(fn::ai::StringIntMap_SumNationMissions), "lanec_ai", "StringIntMap_SumNationMissions", GAME_MEMBER(StringIntMap_SumNationMissions)},
 };
+extern "C" const x32::Fn k3a_00905370 = GAME_STDCALL(function_905370); extern "C" void k3_00905370(x32::Cpu& c) { k3a_00905370(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

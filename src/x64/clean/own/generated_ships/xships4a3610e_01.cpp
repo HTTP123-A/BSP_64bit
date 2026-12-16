@@ -350,7 +350,7 @@ ShipIdleActors* ShipIdleActors_Construct(ShipIdleActors* self, s32 arg1, Object_
 }
 
 x32::Rep rows[] = {
-    {0x4A3610, "auto_ships", "ShipIdleActors_Construct", GAME_MEMBER(ShipIdleActors_Construct)},
+    {EXE_ROW(fn::ships::BSP_ShipIdleActors_Construct), "auto_ships", "ShipIdleActors_Construct", GAME_MEMBER(ShipIdleActors_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

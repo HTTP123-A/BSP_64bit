@@ -31,7 +31,7 @@ Object_2* DynSap_InitializeEndpoint(DynSap* self, s32 extra, Object_2* object, O
 }
 
 x32::Rep rows[] = {
-    {0xC4CE60, "lanec_physics", "DynSap_InitializeEndpoint", GAME_REGISTERS(DynSap_InitializeEndpoint)},
+    {EXE_ROW(fn::app::BSP_DynSap_InitializeEndpoint_00C4CE60), "lanec_physics", "DynSap_InitializeEndpoint", GAME_REGISTERS(DynSap_InitializeEndpoint)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -19,21 +19,21 @@ constexpr s32 kSoldierKind = 0x3A;
 constexpr int kLoad = 1, kUse = 3;                                        // functions in the table of a class
 struct LuaValue { u32 words[5]; };                                        // a value of the scripts as the game wraps it
 
-Ref<NamedClass>& placeFor(const String* name) { return *call<Ref<NamedClass>*>(calls::kSoldierClassPlace, call(calls::kSoldierClasses, 0) + 4, {name}); }
+Ref<NamedClass>& placeFor(const String* name) { return *call<Ref<NamedClass>*>(::game::exe::fn::units::soldierClassPlace, call(::game::exe::fn::units::soldierClasses, 0) + 4, {name}); }
 void load(NamedClass* type, const String* name) {
     LuaValue globals, all, one;
-    call(calls::kGlobalsOf, addressOf(theGame()) + 0x1A0C, {&globals});
-    call(calls::kValueAtName, &globals, {&all, calls::kSoldierClassName});
-    call(calls::kValueAtString, &all, {&one, name});
+    call(::game::exe::fn::lua::globals, addressOf(theGame()) + 0x1A0C, {&globals});
+    call(::game::exe::fn::lua::byName, &globals, {&all, ::game::exe::var::units::soldierClassName});
+    call(::game::exe::fn::units::valueAtString, &all, {&one, name});
     callVirtual(type, kLoad, {&one});
-    for (LuaValue* value : {&one, &all, &globals}) call(calls::kValueEnd, value);
+    for (LuaValue* value : {&one, &all, &globals}) call(::game::exe::fn::lua::end, value);
 }
 NamedClass* classOfName(const String* name) {
     NamedClass* type = placeFor(name).get();
     if (!type) {
         void* memory = allocate(kClassBytes);
         if (!memory) return nullptr;
-        type = call<NamedClass*>(calls::kSoldierClass, memory);
+        type = call<NamedClass*>(::game::exe::fn::units::soldierClass, memory);
         type->name.assign(name->view());
         load(type, name);
         setRef(placeFor(name), type);
@@ -42,21 +42,21 @@ NamedClass* classOfName(const String* name) {
     return type;
 }
 Entity* makeSoldier(NamedClass* type) {
-    auto* soldier = static_cast<Entity*>(call<void*>(calls::kNew, 0, {kSoldierBytes}));
+    auto* soldier = static_cast<Entity*>(call<void*>(::game::exe::fn::memory::takeBytes, 0, {kSoldierBytes}));
     if (!soldier) return nullptr;
     std::memset(static_cast<void*>(soldier), 0, kSoldierBytes);
-    call(calls::kSoldierBase, soldier);
+    call(::game::exe::fn::ship::createBuoy, soldier);
     const u32 base = addressOf(soldier);
     x32::m32(base) = calls::kSoldierTables[0];
     x32::m32(base + 0x10) = calls::kSoldierTables[1];
     x32::m32(base + 0x24) = calls::kSoldierTables[2];
     soldier->exactKind = kSoldierKind;
-    call(calls::kSetClassOfEntity, soldier, {type});
+    call(::game::exe::fn::classEntity::setClass, soldier, {type});
     x32::m32(base + 0x188) = addressOf(type);                             // once more, with its own type ?
     return soldier;
 }
 void endNamedClass(NamedClass* type) {
-    type->table = calls::kNamedClassTable;
+    type->table = ::game::exe::vtable::NamedClass;
     type->first.set(nullptr);
     type->second.set(nullptr);
     type->name.destroy();
@@ -69,7 +69,7 @@ template <> struct Element<units::NamedClass::NamedNumber> : Element<int> { stat
 namespace units {
 namespace {
 void endSoldierClass(NamedClass* type) {
-    type->table = calls::kSoldierClassTable;
+    type->table = ::game::exe::vtable::SoldierClass;
     type->numbers.destroy();
     type->numbers.count = 0;
     endNamedClass(type);

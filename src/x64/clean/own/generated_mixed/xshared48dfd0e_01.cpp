@@ -260,17 +260,17 @@ void SoldierType_Destruct(SoldierType* self) {
 }
 
 x32::Rep rows[] = {
-    {0x48DFD0, "auto_mixed", "Unknown_VtCE66E0_Destruct", GAME_MEMBER(Unknown_VtCE66E0_Destruct)},
-    {0x48E0A0, "auto_mixed", "NamedBuffer_Clear", GAME_MEMBER(NamedBuffer_Clear)},
-    {0x48E960, "auto_mixed", "EnumTable_ReadWord", GAME_MEMBER(EnumTable_ReadWord)},
-    {0x48F930, "auto_mixed", "function_48F930", GAME_MEMBER(function_48F930)},
-    {0x4946E0, "auto_mixed", "function_4946E0", GAME_CDECL(function_4946E0)},
-    {0x494770, "auto_mixed", "function_494770", GAME_CDECL(function_494770)},
-    {0x499030, "auto_mixed", "function_499030", GAME_MEMBER(function_499030)},
-    {0x499AC0, "auto_mixed", "function_499AC0", GAME_MEMBER(function_499AC0)},
-    {0x49CC50, "auto_mixed", "function_49CC50", GAME_MEMBER(function_49CC50)},
-    {0x49E150, "auto_mixed", "function_49E150", GAME_MEMBER(function_49E150)},
-    {0x4A02E0, "auto_mixed", "SoldierType_Destruct", GAME_MEMBER(SoldierType_Destruct)},
+    {EXE_ROW(fn::mixed::Unknown_VtCE66E0_Destruct), "auto_mixed", "Unknown_VtCE66E0_Destruct", GAME_MEMBER(Unknown_VtCE66E0_Destruct)},
+    {EXE_ROW(fn::other::BSP_NamedBuffer_Clear), "auto_mixed", "NamedBuffer_Clear", GAME_MEMBER(NamedBuffer_Clear)},
+    {EXE_ROW(fn::other::BSP_EnumTable_ReadWord), "auto_mixed", "EnumTable_ReadWord", GAME_MEMBER(EnumTable_ReadWord)},
+    {EXE_ROW(fn::shared::fn_48F930), "auto_mixed", "function_48F930", GAME_MEMBER(function_48F930)},
+    {EXE_ROW(fn::shared::fn_4946E0), "auto_mixed", "function_4946E0", GAME_CDECL(function_4946E0)},
+    {EXE_ROW(fn::shared::fn_494770), "auto_mixed", "function_494770", GAME_CDECL(function_494770)},
+    {EXE_ROW(fn::shared::fn_499030), "auto_mixed", "function_499030", GAME_MEMBER(function_499030)},
+    {EXE_ROW(fn::shared::fn_499AC0), "auto_mixed", "function_499AC0", GAME_MEMBER(function_499AC0)},
+    {EXE_ROW(fn::shared::fn_49CC50), "auto_mixed", "function_49CC50", GAME_MEMBER(function_49CC50)},
+    {EXE_ROW(fn::shared::fn_49E150), "auto_mixed", "function_49E150", GAME_MEMBER(function_49E150)},
+    {EXE_ROW(fn::mixed::SoldierType_Destruct), "auto_mixed", "SoldierType_Destruct", GAME_MEMBER(SoldierType_Destruct)},
 };
 extern "C" const x32::Fn k3a_0048F930 = GAME_MEMBER(function_48F930); extern "C" void k3_0048F930(x32::Cpu& c) { k3a_0048F930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004946E0 = GAME_CDECL(function_4946E0); extern "C" void k3_004946E0(x32::Cpu& c) { k3a_004946E0(c); }   // K3 direct target

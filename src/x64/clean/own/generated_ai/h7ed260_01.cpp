@@ -30,7 +30,7 @@ void PlaneSquadron_AssignFormationIndices(PlaneSquadron* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7ED260, "auto_ai", "PlaneSquadron_AssignFormationIndices", GAME_MEMBER(PlaneSquadron_AssignFormationIndices)},
+    {EXE_ROW(fn::planes::numberPlanes), "auto_ai", "PlaneSquadron_AssignFormationIndices", GAME_MEMBER(PlaneSquadron_AssignFormationIndices)},
 };
 extern "C" const x32::Fn k3a_007ED260 = GAME_MEMBER(PlaneSquadron_AssignFormationIndices); extern "C" void k3_007ED260(x32::Cpu& c) { k3a_007ED260(c); }   // K3 direct target
 const bool installed = install(rows);

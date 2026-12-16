@@ -36,7 +36,7 @@ void HudMapScreen_AcquireLineModel(HudMapScreen* self, const Matrix* place, floa
 }
 
 x32::Rep rows[] = {
-    {0x5A8F50, "auto_menu", "HudMapScreen_AcquireLineModel", GAME_MEMBER(HudMapScreen_AcquireLineModel)},
+    {EXE_ROW(fn::models::BSP_HudMapScreen_AcquireLineModel), "auto_menu", "HudMapScreen_AcquireLineModel", GAME_MEMBER(HudMapScreen_AcquireLineModel)},
 };
 const bool installed = install(rows);
 }  // namespace

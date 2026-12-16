@@ -14,7 +14,7 @@ void enter_6E7547(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x6E7547, "auto_mixed", "sub_6E7547", enter_6E7547},
+    {s32(game::exe::fn::shared::fn_6E7547), "auto_mixed", "sub_6E7547", enter_6E7547},
 };
 const bool installed = install(rows);
 }  // namespace

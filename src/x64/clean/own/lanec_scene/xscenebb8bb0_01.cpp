@@ -1,6 +1,7 @@
 // xscenebb8bb0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebb8bb0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscenebb8bb0 {
@@ -55,7 +56,7 @@ s32 function_BBA490(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 24)));
@@ -86,7 +87,7 @@ atBBAA73:
     word10 = 1;
     word14 = eax;
     ecx = edi;
-    enter(c, entry - 0x14, 0x41DD40u, 0xBBAA89u);  // NativeString_Resize
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_BBAA60 + 0x29);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto atBBAAA1;
     ecx = memory<u32>(edi);
     edx = memory<u32>(esi + 4);
@@ -94,7 +95,7 @@ atBBAA73:
     word10 = ecx;
     word14 = edx;
     word18 = eax;
-    enter(c, entry - 0x18, 0xBF7680u, 0xBBAA9Eu);  // _memcpy
+    enter(c, entry - 0x18, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_BBAA60 + 0x3E);  // _memcpy
 atBBAAA1:
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     ecx = memory<u32>(esi + 8);
@@ -146,7 +147,7 @@ void enter_BBAC20(Cpu& c) {
     word24 = edi;
     word28 = esi;
     word2C = ebx;
-    enter(c, entry - 0x2C, 0xBBAA60u, 0xBBAC53u);
+    enter(c, entry - 0x2C, game::exe::fn::shared::fn_BBAA60, game::exe::fn::shared::fn_BBAC20 + 0x33);
     esi -= ebx;
     eax = 0x2AAAAAABu;
     { const int64_t product = int64_t(s32(eax)) * s32(esi); eax = u32(product); edx = u32(product >> 32); }
@@ -188,19 +189,20 @@ Object_5* MSARProvider_GetEmptyFileDate(Object_5* object, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xBB8BB0, "lanec_scene", "function_BB8BB0", GAME_MEMBER(function_BB8BB0)},
-    {0xBB8FF0, "lanec_scene", "TaggedLeaf_NoOpPop0C", GAME_STDCALL(TaggedLeaf_NoOpPop0C)},
-    {0xBB9D30, "lanec_scene", "MPKG_RejectPendingOpen", GAME_STDCALL(MPKG_RejectPendingOpen)},
-    {0xBB9D40, "lanec_scene", "MPKG_TickNoOp", GAME_STDCALL(MPKG_TickNoOp)},
-    {0xBB9D50, "lanec_scene", "MpkgProvider_GetEmptyFileDate", GAME_STDCALL(MpkgProvider_GetEmptyFileDate)},
-    {0xBBA080, "lanec_scene", "MsarProvider_ProbeName", GAME_STDCALL(MsarProvider_ProbeName)},
-    {0xBBA490, "lanec_scene", "function_BBA490", GAME_MEMBER(function_BBA490)},
-    {0xBBAA60, "lanec_scene", "sub_BBAA60", enter_BBAA60},
-    {0xBBAC20, "lanec_scene", "sub_BBAC20", enter_BBAC20},
-    {0xBBB620, "lanec_scene", "TaggedLeaf_ZeroALPop10", GAME_STDCALL(TaggedLeaf_ZeroALPop10)},
-    {0xBBB630, "lanec_scene", "TaggedLeaf_NoOp", GAME_STDCALL(TaggedLeaf_NoOp)},
-    {0xBBB640, "lanec_scene", "MSARProvider_GetEmptyFileDate", GAME_STDCALL(MSARProvider_GetEmptyFileDate)},
+    {EXE_ROW(fn::scene::function_BB8BB0), "lanec_scene", "function_BB8BB0", GAME_MEMBER(function_BB8BB0)},
+    {EXE_ROW(fn::scene::TaggedLeaf_NoOpPop0C), "lanec_scene", "TaggedLeaf_NoOpPop0C", GAME_STDCALL(TaggedLeaf_NoOpPop0C)},
+    {EXE_ROW(fn::scene::MPKG_RejectPendingOpen), "lanec_scene", "MPKG_RejectPendingOpen", GAME_STDCALL(MPKG_RejectPendingOpen)},
+    {EXE_ROW(fn::scene::MPKG_TickNoOp), "lanec_scene", "MPKG_TickNoOp", GAME_STDCALL(MPKG_TickNoOp)},
+    {EXE_ROW(fn::scene::MpkgProvider_GetEmptyFileDate), "lanec_scene", "MpkgProvider_GetEmptyFileDate", GAME_STDCALL(MpkgProvider_GetEmptyFileDate)},
+    {EXE_ROW(fn::scene::MsarProvider_ProbeName), "lanec_scene", "MsarProvider_ProbeName", GAME_STDCALL(MsarProvider_ProbeName)},
+    {EXE_ROW(fn::scene::fn_BBA490), "lanec_scene", "function_BBA490", GAME_MEMBER(function_BBA490)},
+    {s32(game::exe::fn::shared::fn_BBAA60), "lanec_scene", "sub_BBAA60", enter_BBAA60},
+    {s32(game::exe::fn::shared::fn_BBAC20), "lanec_scene", "sub_BBAC20", enter_BBAC20},
+    {EXE_ROW(fn::scene::TaggedLeaf_ZeroALPop10), "lanec_scene", "TaggedLeaf_ZeroALPop10", GAME_STDCALL(TaggedLeaf_ZeroALPop10)},
+    {EXE_ROW(fn::scene::TaggedLeaf_NoOp), "lanec_scene", "TaggedLeaf_NoOp", GAME_STDCALL(TaggedLeaf_NoOp)},
+    {EXE_ROW(fn::scene::MSARProvider_GetEmptyFileDate), "lanec_scene", "MSARProvider_GetEmptyFileDate", GAME_STDCALL(MSARProvider_GetEmptyFileDate)},
 };
+extern "C" const x32::Fn k3a_00BBA490 = GAME_MEMBER(function_BBA490); extern "C" void k3_00BBA490(x32::Cpu& c) { k3a_00BBA490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

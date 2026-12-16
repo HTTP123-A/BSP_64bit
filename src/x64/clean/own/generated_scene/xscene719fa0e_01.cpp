@@ -185,18 +185,18 @@ Vec3* PathListener_PointWithOffset(DirectorPathObject* self, Vec3* to, s32 arg2)
 }
 
 x32::Rep rows[] = {
-    {0x719FA0, "auto_scene", "ModelNoteList_FindIfNameEquals", GAME_REGISTERS(ModelNoteList_FindIfNameEquals)},
-    {0x71AAE0, "auto_scene", "ModelNoteList_FindByName", GAME_MEMBER(ModelNoteList_FindByName)},
-    {0x71AC40, "auto_scene", "ResourceItemAux_Destruct", GAME_MEMBER(ResourceItemAux_Destruct)},
-    {0x71B810, "auto_scene", "GameResource_Construct", GAME_MEMBER(GameResource_Construct)},
-    {0x71B870, "auto_scene", "GameResourceFactory_Create", GAME_STDCALL(GameResourceFactory_Create)},
-    {0x71BA20, "auto_scene", "Node_CollectChildrenByNamePrefix", GAME_MEMBER(Node_CollectChildrenByNamePrefix)},
-    {0x71BB40, "auto_scene", "GameResource_AppendAndClassifyItem", GAME_MEMBER(GameResource_AppendAndClassifyItem)},
-    {0x71BC70, "auto_scene", "DirectorPathBase_VSlot10_MinusOne", GAME_STDCALL(DirectorPathBase_VSlot10_MinusOne)},
-    {0x71BCB0, "auto_scene", "CG_DirectorPathBase_ScalarDelete", GAME_MEMBER(CG_DirectorPathBase_ScalarDelete)},
-    {0x71C4F0, "auto_scene", "Game_PointOutsideMapBounds", GAME_MEMBER(Game_PointOutsideMapBounds)},
-    {0x71CDD0, "auto_scene", "PathListener_SendSetCurPathIndex", GAME_MEMBER(PathListener_SendSetCurPathIndex)},
-    {0x71CE60, "auto_scene", "PathListener_PointWithOffset", GAME_MEMBER(PathListener_PointWithOffset)},
+    {EXE_ROW(fn::models::BSP_ModelNoteList_FindIfNameEquals), "auto_scene", "ModelNoteList_FindIfNameEquals", GAME_REGISTERS(ModelNoteList_FindIfNameEquals)},
+    {EXE_ROW(fn::models::BSP_ModelNoteList_FindByName), "auto_scene", "ModelNoteList_FindByName", GAME_MEMBER(ModelNoteList_FindByName)},
+    {EXE_ROW(fn::scene::ResourceItemAux_Destruct), "auto_scene", "ResourceItemAux_Destruct", GAME_MEMBER(ResourceItemAux_Destruct)},
+    {EXE_ROW(fn::files::BSP_GameResource_Construct), "auto_scene", "GameResource_Construct", GAME_MEMBER(GameResource_Construct)},
+    {EXE_ROW(fn::scene::GameResourceFactory_Create), "auto_scene", "GameResourceFactory_Create", GAME_STDCALL(GameResourceFactory_Create)},
+    {EXE_ROW(fn::other::BSP_Node_CollectChildrenByNamePrefix), "auto_scene", "Node_CollectChildrenByNamePrefix", GAME_MEMBER(Node_CollectChildrenByNamePrefix)},
+    {EXE_ROW(fn::scene::GameResource_AppendAndClassifyItem), "auto_scene", "GameResource_AppendAndClassifyItem", GAME_MEMBER(GameResource_AppendAndClassifyItem)},
+    {EXE_ROW(fn::scene::DirectorPathBase_VSlot10_MinusOne), "auto_scene", "DirectorPathBase_VSlot10_MinusOne", GAME_STDCALL(DirectorPathBase_VSlot10_MinusOne)},
+    {EXE_ROW(fn::scene::CG_DirectorPathBase_ScalarDelete), "auto_scene", "CG_DirectorPathBase_ScalarDelete", GAME_MEMBER(CG_DirectorPathBase_ScalarDelete)},
+    {EXE_ROW(fn::planes::isOutsideMap), "auto_scene", "Game_PointOutsideMapBounds", GAME_MEMBER(Game_PointOutsideMapBounds)},
+    {EXE_ROW(fn::scene::PathListener_SendSetCurPathIndex), "auto_scene", "PathListener_SendSetCurPathIndex", GAME_MEMBER(PathListener_SendSetCurPathIndex)},
+    {EXE_ROW(fn::scene::PathListener_PointWithOffset), "auto_scene", "PathListener_PointWithOffset", GAME_MEMBER(PathListener_PointWithOffset)},
 };
 extern "C" const x32::Fn k3a_0071B810 = GAME_MEMBER(GameResource_Construct); extern "C" void k3_0071B810(x32::Cpu& c) { k3a_0071B810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071BA20 = GAME_MEMBER(Node_CollectChildrenByNamePrefix); extern "C" void k3_0071BA20(x32::Cpu& c) { k3a_0071BA20(c); }   // K3 direct target

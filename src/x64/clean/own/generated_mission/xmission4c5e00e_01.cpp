@@ -233,13 +233,13 @@ void enter_4D56E0(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFC0u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC661A3u);
+    push(c, game::exe::fn::eh::BSP_Game_ReassignUnitsOnPlayerDrop);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
     esp -= 0xE4u;
     push(c, ebx);
-    ebx = memory<u32>(0xE188A8u);
+    ebx = memory<u32>(game::exe::var::theGame);
     push(c, ebp);
     push(c, esi);
     push(c, edi);
@@ -248,8 +248,8 @@ void enter_4D56E0(Cpu& c) {
     edi = ecx;
     memory<u32>(esp + 0x50) = edi;
     if (zero) goto at4D5BAE;
-    push(c, 0xCE7938u);  // "ReassignOnPlayerDrop:"
-    enter(c, esp, 0x4254B0u, 0x4D5729u);
+    push(c, game::exe::var::text::ReassignOnPlayerDrop);  // "ReassignOnPlayerDrop:"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x49);
     eax = memory<u32>(ebx + 0x5FC);
     esp += 4;
     esi = 0;
@@ -270,9 +270,9 @@ at4D575F:
     memory<u8>(esp + esi + 0x68) = u8(u8(eax));
     if (zero) goto at4D5780;
     ecx = esi;
-    enter(c, esp, 0x946F00u, 0x4D576Eu);  // player_support_points_00946f00
+    enter(c, esp, game::exe::fn::mission::supportPoints, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x8E);  // player_support_points_00946f00
     memory<float>(esp + 0x54) = float(fpu.pop());
-    ebx = memory<u32>(0xE188A8u);
+    ebx = memory<u32>(game::exe::var::theGame);
     { const u32 bits = memory<u32>(esp + 0x54); x0 = {}; x0.u[0] = bits; }
     goto at4D5783;
 at4D5780:
@@ -285,15 +285,15 @@ at4D5783:
     if (s32(esi) < s32(memory<u32>(ecx + 0x988))) goto at4D5742;
 at4D579D:
     ecx = esp + 0x70;
-    enter(c, esp, 0x4C1630u, 0x4D57A6u);
+    enter(c, esp, game::exe::fn::other::fn_4C1630, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0xC6);
     edx = eax;
     memory<u32>(esp + 0x74) = edx;
     memory<u32>(esp + 0x78) = ebp;
-    eax = memory<u32>(0xF87198u);
+    eax = memory<u32>(game::exe::var::data::data_F87198);
     memory<u32>(esp + 0xFC) = ebp;
     ebp = memory<u32>(eax);
 at4D57BE:
-    { const u32 left = ebp, right = memory<u32>(0xF87198u), result = u32(left - right); zero = result == 0; }
+    { const u32 left = ebp, right = memory<u32>(game::exe::var::data::data_F87198), result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x5C) = ebp;
     if (zero) goto at4D5973;
     eax = memory<u32>(ebp + 8);
@@ -312,7 +312,7 @@ at4D57BE:
     if (memory<u8>(ecx + 0xA) != 0) goto at4D592E;
 at4D5831:
     { const u32 bits = memory<u32>(eax + 0x304); x0 = {}; x0.u[0] = bits; }
-    { const double left = x0.f[0], right = memory<float>(0xD7A218u); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_D7A218); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
     setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
     { const u8 result = u8(high(eax) & 0x44u); parity = even(result); }
     memory<u32>(esp + 0x54) = x0.u[0];
@@ -326,14 +326,14 @@ at4D5863:
     ecx = esp + 0x70;
     if (edi == ecx) goto at4D5874;
 at4D586F:
-    enter(c, esp, 0xBF6713u, 0x4D5874u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x194);  // LIBCRT_unmatched_00bf6713
 at4D5874:
     if (esi == ebx) goto at4D58AC;
     if (edi != 0) goto at4D5881;
-    enter(c, esp, 0xBF6713u, 0x4D5881u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x1A1);  // LIBCRT_unmatched_00bf6713
 at4D5881:
     if (esi != memory<u32>(edi + 4)) goto at4D588B;
-    enter(c, esp, 0xBF6713u, 0x4D588Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x1AB);  // LIBCRT_unmatched_00bf6713
 at4D588B:
     edx = memory<u32>(esi + 8);
     fpu.push(memory<float>(edx + 0x304));
@@ -342,7 +342,7 @@ at4D588B:
      fpu.drop();
     if (!carry && !zero) goto at4D58AC;
     if (esi != memory<u32>(edi + 4)) goto at4D58A8;
-    enter(c, esp, 0xBF6713u, 0x4D58A8u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x1C8);  // LIBCRT_unmatched_00bf6713
 at4D58A8:
     esi = memory<u32>(esi);
     goto at4D5863;
@@ -351,7 +351,7 @@ at4D58AC:
     eax = esp + 0x70;
     if (edi == eax) goto at4D58BD;
 at4D58B8:
-    enter(c, esp, 0xBF6713u, 0x4D58BDu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x1DD);  // LIBCRT_unmatched_00bf6713
 at4D58BD:
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     ecx = esp + 0x4C;
@@ -363,11 +363,11 @@ at4D58BD:
     edi = eax + 4;
     push(c, edx);
     push(c, eax);
-    enter(c, esp, 0x4C2220u, 0x4D58DBu);
+    enter(c, esp, game::exe::fn::shared::makeUnitNode, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x1FB);
     push(c, 1);
     ecx = esp + 0x74;
     esi = eax;
-    enter(c, esp, 0x4CEE30u, 0x4D58E8u);  // NativeUnitRegistry_GrowCount
+    enter(c, esp, game::exe::fn::other::BSP_NativeUnitRegistry_GrowCount, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x208);  // NativeUnitRegistry_GrowCount
     memory<u32>(edi) = esi;
     eax = memory<u32>(esi + 4);
     memory<u32>(eax) = esi;
@@ -377,26 +377,26 @@ at4D58F1:
     push(c, edx);
     push(c, esi);
     memory<u32>(esp + 0x70) = esi;
-    enter(c, esp, 0x4C2220u, 0x4D58FFu);
+    enter(c, esp, game::exe::fn::shared::makeUnitNode, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x21F);
     push(c, 1);
     ecx = esp + 0x74;
     ebp = eax;
-    enter(c, esp, 0x4CEE30u, 0x4D590Cu);  // NativeUnitRegistry_GrowCount
+    enter(c, esp, game::exe::fn::other::BSP_NativeUnitRegistry_GrowCount, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x22C);  // NativeUnitRegistry_GrowCount
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u32>(esi + 4) = ebp;
     eax = memory<u32>(ebp + 4);
     memory<u32>(eax) = ebp;
     if (!zero) goto at4D591D;
-    enter(c, esp, 0xBF6713u, 0x4D591Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x23D);  // LIBCRT_unmatched_00bf6713
 at4D591D:
     esi = memory<u32>(esi + 4);
     if (esi != memory<u32>(edi + 4)) goto at4D592A;
-    enter(c, esp, 0xBF6713u, 0x4D592Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x24A);  // LIBCRT_unmatched_00bf6713
 at4D592A:
     ebp = memory<u32>(esp + 0x5C);
 at4D592E:
-    if (ebp != memory<u32>(0xF87198u)) goto at4D593B;
-    enter(c, esp, 0xBF6713u, 0x4D593Bu);  // LIBCRT_unmatched_00bf6713
+    if (ebp != memory<u32>(game::exe::var::data::data_F87198)) goto at4D593B;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x25B);  // LIBCRT_unmatched_00bf6713
 at4D593B:
     ebp = memory<u32>(ebp);
     edx = memory<u32>(esp + 0x74);
@@ -409,11 +409,11 @@ at4D5947:
     push(c, eax);
     push(c, edx);
     ecx = esp + 0x7C;
-    enter(c, esp, 0x4C2220u, 0x4D595Du);
+    enter(c, esp, game::exe::fn::shared::makeUnitNode, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x27D);
     push(c, 1);
     ecx = esp + 0x74;
     esi = eax;
-    enter(c, esp, 0x4CEE30u, 0x4D596Au);  // NativeUnitRegistry_GrowCount
+    enter(c, esp, game::exe::fn::other::BSP_NativeUnitRegistry_GrowCount, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x28A);  // NativeUnitRegistry_GrowCount
     memory<u32>(edi) = esi;
     ecx = memory<u32>(esi + 4);
     memory<u32>(ecx) = esi;
@@ -428,19 +428,19 @@ at4D5980:
     edx = esp + 0x70;
     if (ebx == edx) goto at4D5991;
 at4D598C:
-    enter(c, esp, 0xBF6713u, 0x4D5991u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x2B1);  // LIBCRT_unmatched_00bf6713
 at4D5991:
     if (esi == memory<u32>(esp + 0x64)) goto at4D5B65;
     if (ebx != 0) goto at4D59A4;
-    enter(c, esp, 0xBF6713u, 0x4D59A4u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x2C4);  // LIBCRT_unmatched_00bf6713
 at4D59A4:
     if (esi != memory<u32>(ebx + 4)) goto at4D59AE;
-    enter(c, esp, 0xBF6713u, 0x4D59AEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x2CE);  // LIBCRT_unmatched_00bf6713
 at4D59AE:
     { const u32 left = esi, right = memory<u32>(ebx + 4), result = u32(left - right); zero = result == 0; }
     edi = memory<u32>(esi + 8);
     if (!zero) goto at4D59BB;
-    enter(c, esp, 0xBF6713u, 0x4D59BBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x2DB);  // LIBCRT_unmatched_00bf6713
 at4D59BB:
     eax = memory<u32>(esi + 8);
     fpu.push(memory<float>(eax + 0x304));
@@ -451,18 +451,18 @@ at4D59BB:
     esp -= 8;
     ecx = edi;
     memory<double>(esp) = fpu.pop();
-    enter(c, esp, eax, 0x4D59DBu);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x2FB);
     push(c, eax);
-    push(c, 0xCE792Cu);  // "%s value %f"
-    enter(c, esp, 0x4254B0u, 0x4D59E6u);
+    push(c, game::exe::var::text::s_value_f);  // "%s value %f"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x306);
     esp += 0x10u;
     if (esi != memory<u32>(ebx + 4)) goto at4D59F3;
-    enter(c, esp, 0xBF6713u, 0x4D59F3u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x313);  // LIBCRT_unmatched_00bf6713
 at4D59F3:
     ecx = memory<u32>(esi + 8);
     edi = memory<u32>(ecx + 0x54);
     edx = memory<u32>(esp + 0x50);
-    { const u32 bits = memory<u32>(0xD7A244u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A244); x0 = {}; x0.u[0] = bits; }
     ebp |= 0xFFFFFFFFu;
     ecx = 0;
     memory<u32>(esp + 0x58) = edi;
@@ -489,23 +489,23 @@ at4D5A52:
     if (s32(ecx) < 8) goto at4D5A20;
     if (ebp != 0xFFFFFFFFu) goto at4D5A85;
     if (esi != memory<u32>(ebx + 4)) goto at4D5A6C;
-    enter(c, esp, 0xBF6713u, 0x4D5A6Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x38C);  // LIBCRT_unmatched_00bf6713
 at4D5A6C:
     ecx = memory<u32>(esi + 8);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x148);
     push(c, 8);
     push(c, 0x1FFu);
-    enter(c, esp, eax, 0x4D5A80u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x3A0);
     goto at4D5B54;
 at4D5A85:
     if (esi != memory<u32>(ebx + 4)) goto at4D5A8F;
-    enter(c, esp, 0xBF6713u, 0x4D5A8Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x3AF);  // LIBCRT_unmatched_00bf6713
 at4D5A8F:
     { const u32 left = esi, right = memory<u32>(ebx + 4), result = u32(left - right); zero = result == 0; }
     edi = memory<u32>(esi + 8);
     if (!zero) goto at4D5A9C;
-    enter(c, esp, 0xBF6713u, 0x4D5A9Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x3BC);  // LIBCRT_unmatched_00bf6713
 at4D5A9C:
     ecx = memory<u32>(esi + 8);
     eax = memory<u32>(ecx + 0x188);
@@ -516,35 +516,35 @@ at4D5A9C:
     push(c, edx);
     edx = memory<u32>(eax + 0x10);
     ecx = edi;
-    enter(c, esp, edx, 0x4D5AB5u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x3D5);
     push(c, eax);
-    push(c, 0xCE75E4u);  // "%s(party %d player %d)=>player %d"
-    enter(c, esp, 0x4254B0u, 0x4D5AC0u);
+    push(c, game::exe::var::text::s_party_d_player_d_player_d);  // "%s(party %d player %d)=>player %d"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x3E0);
     esp += 0x14u;
     push(c, 0x53u);
     ecx = esp + 0xA0;
-    enter(c, esp, 0x75B430u, 0x4D5AD1u);  // SessionMessage_ConstructBase
+    enter(c, esp, game::exe::fn::message::construct, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x3F1);  // SessionMessage_ConstructBase
     memory<u16>(esp + 0xB4) = u16(0);
     memory<u8>(esp + 0xB6) = u8(0);
     memory<u32>(esp + 0xA0) = 1;
     memory<u8>(esp + 0xB8) = u8(0);
-    memory<u32>(esp + 0x9C) = 0xCE74B4u;
+    memory<u32>(esp + 0x9C) = game::exe::var::rdata::rdata_CE74B4;
     memory<u32>(esp + 0xBC) = ebp;
     { const u32 left = esi, right = memory<u32>(ebx + 4), result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0xFC) = u8(1);
     if (!zero) goto at4D5B1A;
-    enter(c, esp, 0xBF6713u, 0x4D5B1Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x43A);  // LIBCRT_unmatched_00bf6713
 at4D5B1A:
     ecx = memory<u32>(esi + 8);
     push(c, 0);
     push(c, 0);
     eax = esp + 0xA4;
     push(c, eax);
-    enter(c, esp, 0x77C2A0u, 0x4D5B2Eu);  // Session_RouteMessage
+    enter(c, esp, game::exe::fn::message::sendToHost, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x44E);  // Session_RouteMessage
     { const u32 left = esi, right = memory<u32>(ebx + 4), result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0xFC) = u8(0);
     if (!zero) goto at4D5B40;
-    enter(c, esp, 0xBF6713u, 0x4D5B40u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x460);  // LIBCRT_unmatched_00bf6713
 at4D5B40:
     fpu.push(memory<float>(esp + ebp * 4 + 0x7C));
     ecx = memory<u32>(esi + 8);
@@ -553,14 +553,14 @@ at4D5B40:
     memory<float>(ebp) = float(fpu.pop());
 at4D5B54:
     if (esi != memory<u32>(ebx + 4)) goto at4D5B5E;
-    enter(c, esp, 0xBF6713u, 0x4D5B5Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x47E);  // LIBCRT_unmatched_00bf6713
 at4D5B5E:
     esi = memory<u32>(esi);
     goto at4D5980;
 at4D5B65:
     ecx = memory<u32>(esp + 0x50);
     push(c, 1);
-    enter(c, esp, 0x4C3840u, 0x4D5B70u);  // Game_AssignPartyPlayerSlots
+    enter(c, esp, game::exe::fn::mission::shareUnits, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x490);  // Game_AssignPartyPlayerSlots
     ecx = memory<u32>(esp + 0x74);
     eax = memory<u32>(ecx);
     memory<u32>(ecx) = ecx;
@@ -573,7 +573,7 @@ at4D5B65:
 at4D5B90:
     esi = memory<u32>(eax);
     push(c, eax);
-    enter(c, esp, 0xBF65ACu, 0x4D5B98u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x4B8);  // _free
     ecx = memory<u32>(esp + 0x78);
     esp += 4;
     { const u32 left = esi, right = ecx, result = u32(left - right); zero = result == 0; }
@@ -581,7 +581,7 @@ at4D5B90:
     if (!zero) goto at4D5B90;
 at4D5BA5:
     push(c, ecx);
-    enter(c, esp, 0xBF65ACu, 0x4D5BABu);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x4CB);  // _free
     esp += 4;
 at4D5BAE:
     ecx = memory<u32>(esp + 0xF4);
@@ -596,18 +596,18 @@ at4D5BAE:
 }
 
 x32::Rep rows[] = {
-    {0x4C5E00, "auto_mission", "StorageManager_GetNewestSlotName", GAME_MEMBER(StorageManager_GetNewestSlotName)},
-    {0x4C9A70, "auto_mission", "Game_OnInitTitle", GAME_MEMBER(Game_OnInitTitle)},
-    {0x4CA120, "auto_mission", "Game_ShowHighLatencyWarning", GAME_MEMBER(Game_ShowHighLatencyWarning)},
-    {0x4CEAD0, "auto_mission", "function_4CEAD0", GAME_STDCALL(function_4CEAD0)},
-    {0x4CECF0, "auto_mission", "function_4CECF0", GAME_MEMBER(function_4CECF0)},
-    {0x4D0E10, "auto_mission", "function_4D0E10", GAME_STDCALL(function_4D0E10)},
-    {0x4D27C0, "auto_mission", "PointerCell_DestroyTwoBufferOwner", GAME_MEMBER(PointerCell_DestroyTwoBufferOwner)},
-    {0x4D2A80, "auto_mission", "Game_ClearPendingMissionName", GAME_MEMBER(Game_ClearPendingMissionName)},
-    {0x4D3040, "auto_mission", "Game_CreateEnumRegistryAndUniverseLibrary", GAME_STDCALL(Game_CreateEnumRegistryAndUniverseLibrary)},
-    {0x4D3900, "auto_mission", "function_4D3900", GAME_MEMBER(function_4D3900)},
-    {0x4D4A20, "auto_mission", "GameRecord_00ce78fc_Construct", GAME_MEMBER(GameRecord_00ce78fc_Construct)},
-    {0x4D56E0, "auto_mission", "Game_ReassignUnitsOnPlayerDrop", enter_4D56E0},
+    {EXE_ROW(fn::other::BSP_StorageManager_GetNewestSlotName), "auto_mission", "StorageManager_GetNewestSlotName", GAME_MEMBER(StorageManager_GetNewestSlotName)},
+    {EXE_ROW(fn::mission::showTitle), "auto_mission", "Game_OnInitTitle", GAME_MEMBER(Game_OnInitTitle)},
+    {EXE_ROW(fn::other::BSP_Game_ShowHighLatencyWarning), "auto_mission", "Game_ShowHighLatencyWarning", GAME_MEMBER(Game_ShowHighLatencyWarning)},
+    {EXE_ROW(fn::mission::fn_4CEAD0), "auto_mission", "function_4CEAD0", GAME_STDCALL(function_4CEAD0)},
+    {EXE_ROW(fn::mission::function_4CECF0), "auto_mission", "function_4CECF0", GAME_MEMBER(function_4CECF0)},
+    {EXE_ROW(fn::mission::fn_4D0E10), "auto_mission", "function_4D0E10", GAME_STDCALL(function_4D0E10)},
+    {EXE_ROW(fn::mission::PointerCell_DestroyTwoBufferOwner), "auto_mission", "PointerCell_DestroyTwoBufferOwner", GAME_MEMBER(PointerCell_DestroyTwoBufferOwner)},
+    {EXE_ROW(fn::script::BSP_Game_ClearPendingMissionName), "auto_mission", "Game_ClearPendingMissionName", GAME_MEMBER(Game_ClearPendingMissionName)},
+    {EXE_ROW(fn::other::BSP_Game_CreateEnumRegistryAndUniverseLibrary), "auto_mission", "Game_CreateEnumRegistryAndUniverseLibrary", GAME_STDCALL(Game_CreateEnumRegistryAndUniverseLibrary)},
+    {EXE_ROW(fn::mission::function_4D3900), "auto_mission", "function_4D3900", GAME_MEMBER(function_4D3900)},
+    {EXE_ROW(fn::mission::GameRecord_00ce78fc_Construct), "auto_mission", "GameRecord_00ce78fc_Construct", GAME_MEMBER(GameRecord_00ce78fc_Construct)},
+    {s32(game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop), "auto_mission", "Game_ReassignUnitsOnPlayerDrop", enter_4D56E0},
 };
 extern "C" const x32::Fn k3a_004C5E00 = GAME_MEMBER(StorageManager_GetNewestSlotName); extern "C" void k3_004C5E00(x32::Cpu& c) { k3a_004C5E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CA120 = GAME_MEMBER(Game_ShowHighLatencyWarning); extern "C" void k3_004CA120(x32::Cpu& c) { k3a_004CA120(c); }   // K3 direct target

@@ -23,7 +23,7 @@ void UnitOwnerEntity_Destruct(UnitOwnerEntity* self, s32 extra) {
         }
     }
     local.unitOwnerEntity_0.address = addressOf(self);
-    exe::STL_List_Remove(0xF87194u, &local);
+    exe::STL_List_Remove(game::exe::var::data::data_F87194, &local);
     exe::ObserverMember9348_Destruct(&self->field_2B0);
     auto* list = &self->field_2A4;
     exe::List_Clear(list);
@@ -42,7 +42,7 @@ void UnitOwnerEntity_ActivateAndRegister(s32 value) {
     float local2{};
     local2 = floatOf(value);
     auto* result = exe::function_4C2220(object_9, child_4, &local2);
-    exe::NativeUnitRegistry_GrowCount(0xF87194u, 1);
+    exe::NativeUnitRegistry_GrowCount(game::exe::var::data::data_F87194, 1);
     (*p).address = addressOf(result);
     (*result->field_4.get()).address = addressOf(result);
     exe::Entity_InheritRaceAndActivateThunk(value);
@@ -107,9 +107,9 @@ ShipyardCamera* ShipyardCamera_Construct(ShipyardCamera* self) {
 void enter_77E380(Cpu& c) { enterPrivate(c, 0, [&] { return UnitOwnerEntity_Destruct(incoming<UnitOwnerEntity*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x77E380, "auto_ships", "UnitOwnerEntity_Destruct", enter_77E380},
-    {0x77F0E0, "auto_ships", "UnitOwnerEntity_ActivateAndRegister", GAME_MEMBER(UnitOwnerEntity_ActivateAndRegister)},
-    {0x78E830, "auto_ships", "ShipyardCamera_Construct", GAME_MEMBER(ShipyardCamera_Construct)},
+    {s32(game::exe::fn::other::BSP_UnitOwnerEntity_Destruct), "auto_ships", "UnitOwnerEntity_Destruct", enter_77E380},
+    {EXE_ROW(fn::unitOwnerEntity::activateAndRegister), "auto_ships", "UnitOwnerEntity_ActivateAndRegister", GAME_MEMBER(UnitOwnerEntity_ActivateAndRegister)},
+    {EXE_ROW(fn::ships::BSP_ShipyardCamera_Construct), "auto_ships", "ShipyardCamera_Construct", GAME_MEMBER(ShipyardCamera_Construct)},
 };
 extern "C" const x32::Fn k3a_0077F0E0 = GAME_MEMBER(UnitOwnerEntity_ActivateAndRegister); extern "C" void k3_0077F0E0(x32::Cpu& c) { k3a_0077F0E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078E830 = GAME_MEMBER(ShipyardCamera_Construct); extern "C" void k3_0078E830(x32::Cpu& c) { k3a_0078E830(c); }   // K3 direct target

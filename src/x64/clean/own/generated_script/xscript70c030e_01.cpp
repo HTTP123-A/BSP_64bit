@@ -16,7 +16,7 @@ s32 FlakBulletClass_ReadLuaFields(FlakBulletClass* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x70C030, "auto_script", "FlakBulletClass_ReadLuaFields", GAME_MEMBER(FlakBulletClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::FlakBulletClass_ReadLuaFields), "auto_script", "FlakBulletClass_ReadLuaFields", GAME_MEMBER(FlakBulletClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

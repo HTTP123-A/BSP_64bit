@@ -118,8 +118,8 @@ void Localization_RegisterTableName(Localization* self, s32 arg1) {
 // AA2490
 s32 GuiLayout_WidgetTypeForKey(GuiLayout* self) {
     s32 vtDefaultRes = self->vtDefaultRes;
-    if (vtDefaultRes == 0) vtDefaultRes = 0xf8bc60;
-    const s32 value = exe::NativeString_ReverseFindAnyByte(self, 0xce7890, 0x7fffffff) + vtDefaultRes + 1;
+    if (vtDefaultRes == 0) vtDefaultRes = game::exe::var::data::data_F8BC60;
+    const s32 value = exe::NativeString_ReverseFindAnyByte(self, s32(game::exe::var::rdata::rdata_CE7890), 0x7fffffff) + vtDefaultRes + 1;
     if (exe::stricmp(value, kText_Icon) == 0) return 6;
     if (exe::stricmp(value, kText_Text) == 0) return 3;
     if (exe::stricmp(value, kText_Group) == 0) return 2;
@@ -158,7 +158,7 @@ Object_23* GuiManager_FindCameraStore(GuiManager* self, Object_21* object) {
     }
     auto* nameHeader = exe::Node_GetNameHeader(child_0->field_10->node_18);
     const s32 value_4 = nameHeader->field_4;
-    const s32 value = value_4 != 0 ? value_4 : 0xf8bc60;
+    const s32 value = value_4 != 0 ? value_4 : s32(game::exe::var::data::data_F8BC60);
     exe::function_4254B0(value_4, kText_cGuiManager_Re_use_camera_store_0x_x_s, child_0->field_10, value);
     return child_0->field_10.get();
 }
@@ -197,7 +197,7 @@ void GuiManager_RefreshWidgetLocale(GuiManager* self, GuiText* guiText) {
         string.length = 0;
         string.characters.address = 0;
         string.assign(*string2);
-        exe::GuiText_SetLocalisedCString(guiText, 0, 0xce3a70, 1);
+        exe::GuiText_SetLocalisedCString(guiText, 0, s32(game::exe::var::strings::dot), 1);
         exe::GuiText_SetLocalisedSource(guiText, 0, &string, 1);
         string.destroy();
     }
@@ -232,7 +232,7 @@ void GuiManager_RemoveCameraStore(GuiManager* self, s32 extra, Object_23* object
     }
     auto* nameHeader = exe::Node_GetNameHeader(child_0->field_10->node_18);
     s32 value_4 = nameHeader->field_4;
-    if (value_4 == 0) value_4 = 0xf8bc60;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_F8BC60;
     auto* child_10 = child_0->field_10.get();
     exe::function_4254B0(child_10, kText_cGuiManager_Deleting_camerastore_0x_x_s, child_10, value_4);
     auto* child_102 = child_0->field_10.get();
@@ -274,7 +274,7 @@ Object_36* GuiManager_CreateCameraStore(GuiManager* self, Node* node, s32 arg2, 
     exe::STL_tree_insert(&self->field_8, local2, &local);
     auto* nameHeader = exe::Node_GetNameHeader(allocate2->node_18);
     s32 value_4 = nameHeader->field_4;
-    if (value_4 == 0) value_4 = 0xf8bc60;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_F8BC60;
     exe::function_4254B0(value_4, kText_cGuiManager_New_camerastore_0x_x_s, allocate2, value_4);
     return allocate2;
 }
@@ -345,17 +345,17 @@ GuiWidget* GuiWidget_CollectSortedChildren(GuiWidget* self, s32 extra) {
 void enter_AA4B30(Cpu& c) { enterPrivate(c, 1, [&] { return GuiManager_RemoveCameraStore(incoming<GuiManager*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_23*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xAA09D0, "auto_menu", "Localization_SetLanguage", GAME_MEMBER(Localization_SetLanguage)},
-    {0xAA0D30, "auto_menu", "Localization_RegisterTableName", GAME_MEMBER(Localization_RegisterTableName)},
-    {0xAA2490, "auto_menu", "GuiLayout_WidgetTypeForKey", GAME_MEMBER(GuiLayout_WidgetTypeForKey)},
-    {0xAA3280, "auto_menu", "GuiManager_FindCameraStore", GAME_MEMBER(GuiManager_FindCameraStore)},
-    {0xAA33A0, "auto_menu", "function_AA33A0", GAME_MEMBER(function_AA33A0)},
-    {0xAA3C60, "auto_menu", "GuiButton_CopyConstruct", GAME_MEMBER(GuiButton_CopyConstruct)},
-    {0xAA40A0, "auto_menu", "GuiManager_RefreshWidgetLocale", GAME_MEMBER(GuiManager_RefreshWidgetLocale)},
-    {0xAA4B30, "auto_menu", "GuiManager_RemoveCameraStore", enter_AA4B30},
-    {0xAA5070, "auto_menu", "GuiManager_CreateCameraStore", GAME_MEMBER(GuiManager_CreateCameraStore)},
-    {0xAA52A0, "auto_menu", "GuiManager_RegisterPageByPriority", GAME_MEMBER(GuiManager_RegisterPageByPriority)},
-    {0xAA5A00, "auto_menu", "GuiWidget_CollectSortedChildren", GAME_REGISTERS(GuiWidget_CollectSortedChildren)},
+    {EXE_ROW(fn::other::BSP_Localization_SetLanguage), "auto_menu", "Localization_SetLanguage", GAME_MEMBER(Localization_SetLanguage)},
+    {EXE_ROW(fn::localization::registerTableName), "auto_menu", "Localization_RegisterTableName", GAME_MEMBER(Localization_RegisterTableName)},
+    {EXE_ROW(fn::hud::BSP_GuiLayout_WidgetTypeForKey), "auto_menu", "GuiLayout_WidgetTypeForKey", GAME_MEMBER(GuiLayout_WidgetTypeForKey)},
+    {EXE_ROW(fn::camera::BSP_GuiManager_FindCameraStore), "auto_menu", "GuiManager_FindCameraStore", GAME_MEMBER(GuiManager_FindCameraStore)},
+    {EXE_ROW(fn::menu::fn_AA33A0), "auto_menu", "function_AA33A0", GAME_MEMBER(function_AA33A0)},
+    {EXE_ROW(fn::menu::GuiButton_CopyConstruct), "auto_menu", "GuiButton_CopyConstruct", GAME_MEMBER(GuiButton_CopyConstruct)},
+    {EXE_ROW(fn::guiManager::refreshWidgetLocale), "auto_menu", "GuiManager_RefreshWidgetLocale", GAME_MEMBER(GuiManager_RefreshWidgetLocale)},
+    {s32(game::exe::fn::guiManager::removeCameraStore), "auto_menu", "GuiManager_RemoveCameraStore", enter_AA4B30},
+    {EXE_ROW(fn::camera::BSP_GuiManager_CreateCameraStore), "auto_menu", "GuiManager_CreateCameraStore", GAME_MEMBER(GuiManager_CreateCameraStore)},
+    {EXE_ROW(fn::hud::BSP_GuiManager_RegisterPageByPriority), "auto_menu", "GuiManager_RegisterPageByPriority", GAME_MEMBER(GuiManager_RegisterPageByPriority)},
+    {EXE_ROW(fn::hud::BSP_GuiWidget_CollectSortedChildren), "auto_menu", "GuiWidget_CollectSortedChildren", GAME_REGISTERS(GuiWidget_CollectSortedChildren)},
 };
 extern "C" const x32::Fn k3a_00AA09D0 = GAME_MEMBER(Localization_SetLanguage); extern "C" void k3_00AA09D0(x32::Cpu& c) { k3a_00AA09D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA0D30 = GAME_MEMBER(Localization_RegisterTableName); extern "C" void k3_00AA0D30(x32::Cpu& c) { k3a_00AA0D30(c); }   // K3 direct target

@@ -4,8 +4,8 @@
 #include "xscenebbbdc0_types.h"
 
 namespace game::xscenebbbdc0 {
-constexpr u32 kTable_ProceduralFactory = 0xD64468;   // table of functions
+constexpr u32 kTable_ProceduralFactory = game::exe::var::rdata::rdata_D64468;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

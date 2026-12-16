@@ -16,7 +16,7 @@ void enter_61004A(Cpu& c) {
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, 0x60FEF0u, 0x610058u);  // STL_HudScoreRowVector_Insert
+    enter(c, esp, game::exe::fn::hud::STL_HudScoreRowVector_Insert, game::exe::fn::shared::fn_61004A + 0xE);  // STL_HudScoreRowVector_Insert
     ebx = pop(c);
     edi = pop(c);
     esi = pop(c);
@@ -25,7 +25,7 @@ void enter_61004A(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x61004A, "auto_mixed", "sub_61004A", enter_61004A},
+    {s32(game::exe::fn::shared::fn_61004A), "auto_mixed", "sub_61004A", enter_61004A},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -88,7 +88,7 @@ void BotTaskGainAltitude_Tick(BotTaskGainAltitude* self, s32 refreshWorld, u32) 
         else if (value > 1.0) value = 1.0;
         local.field_0 = float(value + 0.0);
         local.field_4 = float(0.0 + 1.0);
-        double uniformFloatRange = exe::Random_UniformFloatRange(1, -0x42333333, 0x3dcccccd);
+        double uniformFloatRange = exe::Random_UniformFloatRange(1, -0x42333333, s32(floatBits(0.1f)));
         if (-1.0 > uniformFloatRange) {
             uniformFloatRange = -1.0;
         }
@@ -186,7 +186,7 @@ BotTaskConditioned* BotTaskConditioned_ConstructFromStream(BotTaskConditioned* s
 
 // 9BA8F0
 s32 BotTaskImmelmann_FactoryRecord() {
-    return 0xf8a4e8;
+    return s32(game::exe::var::data::data_F8A4E8);
 }
 
 // 9BA920
@@ -210,18 +210,18 @@ BotTaskImmelmann* BotTaskImmelmann_ConstructFromStream(BotTaskImmelmann* self, s
 void enter_9BA2F0(Cpu& c) { enterPrivate(c, 1, [&] { return BotTaskGainAltitude_Tick(incoming<BotTaskGainAltitude*>(c.ecx), incoming<s32>(c.eax), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9B9F20, "auto_ai", "BotTaskPullUp_Save", GAME_MEMBER(BotTaskPullUp_Save)},
-    {0x9B9FD0, "auto_ai", "BotTaskTightTurn_Save", GAME_MEMBER(BotTaskTightTurn_Save)},
-    {0x9BA020, "auto_ai", "BotTaskTightTurn_Tick", GAME_MEMBER(BotTaskTightTurn_Tick)},
-    {0x9BA1E0, "auto_ai", "BotTaskLeaveAlone_Save", GAME_MEMBER(BotTaskLeaveAlone_Save)},
-    {0x9BA1F0, "auto_ai", "BotTaskBarrelRoll_Save", GAME_MEMBER(BotTaskBarrelRoll_Save)},
-    {0x9BA270, "auto_ai", "BotTaskFlikFlak_Save", GAME_MEMBER(BotTaskFlikFlak_Save)},
-    {0x9BA2F0, "auto_ai", "BotTaskGainAltitude_Tick", enter_9BA2F0},
-    {0x9BA820, "auto_ai", "Conditioned_GetTypeName", GAME_STDCALL(Conditioned_GetTypeName)},
-    {0x9BA830, "auto_ai", "BotTaskConditioned_ConstructFromStream", GAME_MEMBER(BotTaskConditioned_ConstructFromStream)},
-    {0x9BA8F0, "auto_ai", "BotTaskImmelmann_FactoryRecord", GAME_STDCALL(BotTaskImmelmann_FactoryRecord)},
-    {0x9BA920, "auto_ai", "BotTaskImmelmann_GetName", GAME_STDCALL(BotTaskImmelmann_GetName)},
-    {0x9BA960, "auto_ai", "BotTaskImmelmann_ConstructFromStream", GAME_MEMBER(BotTaskImmelmann_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotTaskPullUp_Save), "auto_ai", "BotTaskPullUp_Save", GAME_MEMBER(BotTaskPullUp_Save)},
+    {EXE_ROW(fn::ai::BotTaskTightTurn_Save), "auto_ai", "BotTaskTightTurn_Save", GAME_MEMBER(BotTaskTightTurn_Save)},
+    {EXE_ROW(fn::ai::BotTaskTightTurn_Tick), "auto_ai", "BotTaskTightTurn_Tick", GAME_MEMBER(BotTaskTightTurn_Tick)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_Save), "auto_ai", "BotTaskLeaveAlone_Save", GAME_MEMBER(BotTaskLeaveAlone_Save)},
+    {EXE_ROW(fn::ai::BotTaskBarrelRoll_Save), "auto_ai", "BotTaskBarrelRoll_Save", GAME_MEMBER(BotTaskBarrelRoll_Save)},
+    {EXE_ROW(fn::ai::BotTaskFlikFlak_Save), "auto_ai", "BotTaskFlikFlak_Save", GAME_MEMBER(BotTaskFlikFlak_Save)},
+    {s32(game::exe::fn::ai::BSP_BotTaskGainAltitude_Tick), "auto_ai", "BotTaskGainAltitude_Tick", enter_9BA2F0},
+    {EXE_ROW(fn::ai::Conditioned_GetTypeName), "auto_ai", "Conditioned_GetTypeName", GAME_STDCALL(Conditioned_GetTypeName)},
+    {EXE_ROW(fn::ai::BSP_BotTaskConditioned_ConstructFromStream), "auto_ai", "BotTaskConditioned_ConstructFromStream", GAME_MEMBER(BotTaskConditioned_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotTaskImmelmann_FactoryRecord), "auto_ai", "BotTaskImmelmann_FactoryRecord", GAME_STDCALL(BotTaskImmelmann_FactoryRecord)},
+    {EXE_ROW(fn::ai::BotTaskImmelmann_GetName), "auto_ai", "BotTaskImmelmann_GetName", GAME_STDCALL(BotTaskImmelmann_GetName)},
+    {EXE_ROW(fn::ai::BSP_BotTaskImmelmann_ConstructFromStream), "auto_ai", "BotTaskImmelmann_ConstructFromStream", GAME_MEMBER(BotTaskImmelmann_ConstructFromStream)},
 };
 extern "C" const x32::Fn k3a_009B9F20 = GAME_MEMBER(BotTaskPullUp_Save); extern "C" void k3_009B9F20(x32::Cpu& c) { k3a_009B9F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BA830 = GAME_MEMBER(BotTaskConditioned_ConstructFromStream); extern "C" void k3_009BA830(x32::Cpu& c) { k3a_009BA830(c); }   // K3 direct target

@@ -53,7 +53,7 @@ void function_4CF790() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -238,9 +238,9 @@ void Game_ShowSessionLostMessage(Game* self, s32 arg1) {
     if (object_26) object_26->field_4 = 0;
     g_F1B038 = 1;
     String string3{};
-    string3.construct(pointer<char>(0xCE3A0Cu));
+    string3.construct(pointer<char>(game::exe::var::strings::empty));
     String string{};
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
     exe::MenuPromptScreen_Raise(singleton, 1, &string2, 2, kFunction_PromptResult_LeaveSession, 0, &string3, 0, 0, string.length, string.characters, 1);
     string3.destroy();
@@ -248,18 +248,18 @@ void Game_ShowSessionLostMessage(Game* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x4CE860, "auto_network", "function_4CE860", GAME_REGISTERS(function_4CE860)},
-    {0x4CF790, "auto_network", "function_4CF790", GAME_STDCALL(function_4CF790)},
-    {0x4D0B80, "auto_network", "function_4D0B80", GAME_REGISTERS(function_4D0B80)},
-    {0x4D0BC0, "auto_network", "function_4D0BC0", GAME_REGISTERS(function_4D0BC0)},
-    {0x4D17C0, "auto_network", "function_4D17C0", GAME_MEMBER(function_4D17C0)},
-    {0x4D19C0, "auto_network", "function_4D19C0", GAME_MEMBER(function_4D19C0)},
-    {0x4D4580, "auto_network", "function_4D4580", GAME_MEMBER(function_4D4580)},
-    {0x4D46E0, "auto_network", "function_4D46E0", GAME_MEMBER(function_4D46E0)},
-    {0x4D4BB0, "auto_network", "SessionMessageE4_Read", GAME_MEMBER(SessionMessageE4_Read)},
-    {0x4D7B10, "auto_network", "PromptResult_LeaveSession_4D7B10", GAME_STDCALL(PromptResult_LeaveSession_4D7B10)},
-    {0x4D7B50, "auto_network", "PromptResult_LeaveSession_4D7B50", GAME_STDCALL(PromptResult_LeaveSession_4D7B50)},
-    {0x4D7BA0, "auto_network", "Game_ShowSessionLostMessage", GAME_MEMBER(Game_ShowSessionLostMessage)},
+    {EXE_ROW(fn::network::fn_4CE860), "auto_network", "function_4CE860", GAME_REGISTERS(function_4CE860)},
+    {EXE_ROW(fn::network::fn_4CF790), "auto_network", "function_4CF790", GAME_STDCALL(function_4CF790)},
+    {EXE_ROW(fn::network::fn_4D0B80), "auto_network", "function_4D0B80", GAME_REGISTERS(function_4D0B80)},
+    {EXE_ROW(fn::network::fn_4D0BC0), "auto_network", "function_4D0BC0", GAME_REGISTERS(function_4D0BC0)},
+    {EXE_ROW(fn::network::fn_4D17C0), "auto_network", "function_4D17C0", GAME_MEMBER(function_4D17C0)},
+    {EXE_ROW(fn::network::fn_4D19C0), "auto_network", "function_4D19C0", GAME_MEMBER(function_4D19C0)},
+    {EXE_ROW(fn::network::fn_4D4580), "auto_network", "function_4D4580", GAME_MEMBER(function_4D4580)},
+    {EXE_ROW(fn::network::fn_4D46E0), "auto_network", "function_4D46E0", GAME_MEMBER(function_4D46E0)},
+    {EXE_ROW(fn::network::SessionMessageE4_Read), "auto_network", "SessionMessageE4_Read", GAME_MEMBER(SessionMessageE4_Read)},
+    {EXE_ROW(fn::network::BSP_PromptResult_LeaveSession_004d7b10), "auto_network", "PromptResult_LeaveSession_4D7B10", GAME_STDCALL(PromptResult_LeaveSession_4D7B10)},
+    {EXE_ROW(fn::network::BSP_PromptResult_LeaveSession_004d7b50), "auto_network", "PromptResult_LeaveSession_4D7B50", GAME_STDCALL(PromptResult_LeaveSession_4D7B50)},
+    {EXE_ROW(fn::network::BSP_Game_ShowSessionLostMessage), "auto_network", "Game_ShowSessionLostMessage", GAME_MEMBER(Game_ShowSessionLostMessage)},
 };
 extern "C" const x32::Fn k3a_004CE860 = GAME_REGISTERS(function_4CE860); extern "C" void k3_004CE860(x32::Cpu& c) { k3a_004CE860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CF790 = GAME_STDCALL(function_4CF790); extern "C" void k3_004CF790(x32::Cpu& c) { k3a_004CF790(c); }   // K3 direct target

@@ -106,7 +106,7 @@ void HudSupportManagerScreen_SelectDeckSlot(HudSupportManagerScreen* self, AirOp
 }
 
 x32::Rep rows[] = {
-    {0x660190, "auto_menu", "HudSupportManagerScreen_SelectDeckSlot", GAME_MEMBER(HudSupportManagerScreen_SelectDeckSlot)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_SelectDeckSlot), "auto_menu", "HudSupportManagerScreen_SelectDeckSlot", GAME_MEMBER(HudSupportManagerScreen_SelectDeckSlot)},
 };
 const bool installed = install(rows);
 }  // namespace

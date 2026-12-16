@@ -2174,7 +2174,7 @@ static ID3D11ShaderResourceView* v7Upscale(Res* bb) {
 // frame pacing in the null-device mode: the host's Present paces it). Every 600 frames and at exit:
 // "frametime: p50 .. p95 .. p99 .. max .. ms over N frames" (session line starts "frametime session:").
 namespace hh { static void onFrame(float ms); }
-// on-screen line: bsp_r4host_perf.inl (own process) or overlay_lib.inl (x64 program)
+// on-screen line: overlay_lib.inl
 namespace r4perfh { void frameStart(); void beforePresent(ID3D11RenderTargetView* rtv, int W, int H); void afterPresent(long long q0); long long now(); void shutdown(); }
 namespace r4ui { void draw(ID3D11RenderTargetView* rtv, int W, int H); }   // ui_layer.inl (library build)
 // DX11 13/12: OP_DESTROY is the first op that sends the batched buffer uploads (upFlush), so "op5" time is not release time alone.
@@ -3330,11 +3330,7 @@ static void dispatch(const Rec* rec) {
 // ------------------------------------------------------------------ main
 static long long g_opTime[OP_COUNT]; static uint32_t g_opCount[OP_COUNT], g_profFrame0;   // CPU profile per op
 #include "hitch_host_frame.inl"
-#ifndef BSP_R4_LIB
-#include "bsp_r4host_perf.inl"   // claude3 perf_overlay (needs g_opTime above)
-#else
-#include "overlay_lib.inl"
-#endif
+#include "overlay_lib.inl"   // the one on-screen line (17/12: the old own-process host panel bsp_r4host_perf.inl is gone, the lib is the only renderer)
 #ifdef BSP_R4_LIB
 #include "ui_layer.inl"   // profile screen of the xlive replacement (16.12): the boot program's 2D layer
 #endif
@@ -3551,7 +3547,6 @@ static int hostMain(int argc, char** argv) {
     if (!hostInitDevice(vArg, nullptr)) return 1;
     if (!g_gpuCsvPath.empty()) gpuOpen(g_gpuCsvPath == "auto" ? (exeDir / ("gpuprof_" + std::to_string(pid) + ".csv")).string() : g_gpuCsvPath);
     g_presentMode = H->presentMode == 1; H->hostPresenting = 0; g_msaaMax = std::max(1u, (uint32_t)H->msaaMax);
-    r4perfh::init(pid);   // claude3 perf_overlay: [perf] of bsp_ultra.ini
     if (g_v.msaa) { g_msaaMax = std::min(g_msaaMax, std::max(1u, g_v.msaa)); Log("V: MSAA capped at x%u", g_msaaMax); }
     if (H->nullDevice) {   // R6: read-back channel for static buffers the DLL freed (created by the game side before the host starts)
         sprintf_s(nm, "Local\\bsp_r4_rb_%u", pid);

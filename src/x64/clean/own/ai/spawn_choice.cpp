@@ -4,6 +4,7 @@
 #include "judgement.h"
 #include "unit_values.h"
 #include <cstdio>
+#include "../exe/addresses.h"
 
 namespace game::ai {
 namespace {

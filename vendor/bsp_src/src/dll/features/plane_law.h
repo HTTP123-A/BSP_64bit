@@ -16,7 +16,7 @@ template <class R, class... A> __forceinline R VCall(u32 obj, u32 slot, A... a) 
 template <class R> __forceinline R Cdecl(u32 va) { return reinterpret_cast<R(__cdecl*)()>(static_cast<uintptr_t>(va))(); }
 template <class T> __forceinline void Read(T& d, u32 a, u32 n = sizeof(T)) { memcpy(&d, reinterpret_cast<const void*>(static_cast<uintptr_t>(a)), n); }
 
-inline void GatherTuning(plk::Tuning& t) { Read(t, 0xF872E0); }
+inline void GatherTuning(plk::Tuning& t) { Read(t, ::game::exe::var::data::data_F872E0); }
 
 inline u32 PcFlag() {                             // F_PC24, 0 (53 bits) or ~0 (64 bits: not supported)
     unsigned short cw = 0;
@@ -42,12 +42,12 @@ inline void Gather(plk::Rec& r, u32 ctl, float dt, float a1, float a2, u32 a3, b
     if (M<u8>(unit + 0xC37)) f |= plk::U_C37;
     if (M<u8>(unit + 0x904)) f |= plk::U_904;
     if (M<u32>(unit + 0x900) == 6) f |= plk::U_900IS6;
-    if (M<u32>(M<u32>(0xE188A8) + 0x1FE4) == 2) f |= plk::G_PHASE2;
+    if (M<u32>(M<u32>(::game::exe::var::theGame) + 0x1FE4) == 2) f |= plk::G_PHASE2;
     if (VCall<u32>(unit + 0x72C, 0x38) & 0xFF) f |= plk::G_GATE;
     r.parentZ = 0.0f;
     if (parent) {                                 // 7D99C0: the carrier's velocity in the plane's frame
         f |= plk::G_PARENT;
-        const u32 inv = This<u32>(0x414E10, unit);
+        const u32 inv = This<u32>(::game::exe::fn::entity::inverseOf, unit);
         float tmp[3], o[3];
         const u32 v = VCall<u32>(parent, 0x34, static_cast<void*>(tmp));
         if (pcFlag) plk::Rot<24>(&M<float>(v), &M<float>(inv), o); else plk::Rot<53>(&M<float>(v), &M<float>(inv), o);
@@ -60,30 +60,30 @@ inline void Gather(plk::Rec& r, u32 ctl, float dt, float a1, float a2, u32 a3, b
             const float s = pcFlag ? plk::Len2<24>(&M<float>(ctl + 0x18)) : plk::Len2<53>(&M<float>(ctl + 0x18));
             need = static_cast<double>(s) > 1e-10 && plk::Sqrt(s) > 0.001f;
         }
-        if (need) This<void>(0x414DB0, unit);
+        if (need) This<void>(::game::exe::fn::entity::refreshWorld, unit);
     }
     r.w100 = M<float>(unit + 0x100); r.wDC = M<float>(unit + 0xDC); r.wE0 = M<float>(unit + 0xE0); r.wE4 = M<float>(unit + 0xE4);
     r.u838 = M<float>(unit + 0x838); r.u908 = M<float>(unit + 0x908); r.u9f0 = M<float>(unit + 0x9F0); r.uacc = M<float>(unit + 0xACC);
     r.ubb0 = M<float>(unit + 0xBB0); r.ubb4 = M<float>(unit + 0xBB4); r.ubb8 = M<float>(unit + 0xBB8); r.ubbc = M<float>(unit + 0xBBC);
     r.ubc0 = M<float>(unit + 0xBC0); r.ubfc = M<float>(unit + 0xBFC); r.uc3c = c3c; r.uc64 = M<float>(unit + 0xC64);
     r.uc68 = M<float>(unit + 0xC68); r.ucc8 = M<float>(unit + 0xCC8);
-    r.bomb = This<float>(0x7C0F40, unit);
+    r.bomb = This<float>(::game::exe::fn::planes::bombLoad, unit);
     r.mod = 1.0f;
     if (law) {
-        if (r.ubbc > 0.01f && M<u8>(0xE0C978) && M<u32>(M<u32>(0xF88C30) + 0xD0)) r.mod = This<float>(0x8E6430, M<u32>(0xF88C30), 6u, unit);
-        if (This<u32>(0x7BBC50, unit) & 0xFF) f |= plk::G_ONSITE;
+        if (r.ubbc > 0.01f && M<u8>(::game::exe::var::modifiersOn) && M<u32>(M<u32>(::game::exe::var::modifiers) + 0xD0)) r.mod = This<float>(::game::exe::fn::sea::modifierProduct, M<u32>(::game::exe::var::modifiers), 6u, unit);
+        if (This<u32>(::game::exe::fn::planes::BSP_Plane_IsGroundedOnOwnedSite, unit) & 0xFF) f |= plk::G_ONSITE;
     }
-    r.ceiling = M<float>(0xF872F0);
+    r.ceiling = M<float>(::game::exe::var::data::data_F872F0);
     if (ceiljet) {                                // exe patch CEILJET, see last3_flight.h
         const u32 jet = M<u32>(unit + 0x538);
         if (M<u32>(unit) == M<u32>(0x1255004) && jet >= 0x10000 && M<u8>(jet + 0x144)) r.ceiling = M<float>(0x125193C);
     }
     r.heading = r.ownerHeading = r.ownerB4 = r.tun518 = r.tun51c = 0.0f;
     if (mode == 1) {
-        if (This<u32>(0x47B850, unit) & 0xFF) f |= plk::G_PARKBOMBER;
+        if (This<u32>(::game::exe::fn::planes::isParkBomber, unit) & 0xFF) f |= plk::G_PARKBOMBER;
         if (law && M<u8>(unit + 0x904) && M<float>(ctl + 0xAC) > 0.1f) {
             r.heading = VCall<float>(unit, 0x50);
-            const u32 tun = Cdecl<u32>(0x42E740);
+            const u32 tun = Cdecl<u32>(::game::exe::fn::settings::tuning);
             r.tun518 = M<float>(tun + 0x518); r.tun51c = M<float>(tun + 0x51C);
             if (const u32 own = M<u8>(unit + 0xBF8) ? M<u32>(unit + 0xBF4) : 0) {
                 f |= plk::G_OWNER;

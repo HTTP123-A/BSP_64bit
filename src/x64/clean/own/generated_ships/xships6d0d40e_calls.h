@@ -6,6 +6,6 @@
 namespace game::xships6d0d40e {
 
 namespace exe {
-inline s32 UnitInstance_ReactToHealthChange(Word self, Word ebx_) { return callWith<s32>(0x958A30, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 UnitInstance_ReactToHealthChange(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::unitLife::showDamage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

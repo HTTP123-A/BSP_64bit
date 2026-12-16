@@ -1,6 +1,7 @@
 // xai9cdd00_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9cdd00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xai9cdd00 {
@@ -49,10 +50,10 @@ void enter_9D0030(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x9CF850u, 0x9D0038u);  // BotTaskTakeoff_DestructApproachBlock
+    enter(c, entry - 4, game::exe::fn::planes::BSP_BotTaskTakeoff_DestructApproachBlock, game::exe::fn::shared::fn_9D0030 + 0x8);  // BotTaskTakeoff_DestructApproachBlock
     if ((part<u8>(arg1, 0) & 1) == 0) goto at9D0048;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x9D0045u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_9D0030 + 0x15);  // _free
 at9D0048:
     eax = esi;
     esi = word4;
@@ -119,7 +120,7 @@ void BotStateTorpedoAttackRun_Tick(BotStateTorpedoAttackRun* self, float x1) {
     const s32 value_05 = pilotBot->field_0;
     const s32 value_90 = bitsOf(pointer<BotApproachTorpedo>(value_05)->field_90);
     const float x5 = !(15.0f > pointer<BotApproachTorpedo>(value_05)->field_134) ? pointer<BotApproachTorpedo>(value_05)->field_7C : pointer<BotApproachTorpedo>(value_05)->field_80;
-    const float interpolateClamped2 = exe::Math_InterpolateClamped(0x3dcccccd, 0x3eb33333, 0x3ecccccd, 0x3f4ccccd, x4 / x_90);
+    const float interpolateClamped2 = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), s32(floatBits(0.35f)), s32(floatBits(0.4f)), s32(floatBits(0.8f)), x4 / x_90);
     exe::PilotBot_CommandCruiseAltitude(pilotBot, pointer<BotApproachTorpedo>(value_05)->field_78 + pointer<BotApproachTorpedo>(value_05)->field_74, x5, value_90, interpolateClamped2);
     PilotCommand* pilotCommand2 = pointer<PilotCommand>(at<s32>(pointer<u8>(pilotBot->field_0), 24));
     pilotCommand2->field_278 = 1.0f;
@@ -262,12 +263,12 @@ void BotStateTorpedoAim_Tick(BotTaskTorpedo* self, s32 arg1) {
         timeToTarget = float(0.8999999761581421 * timeToTarget);
     }
     if (value_5C != 0.0) {
-        double value = float(exe::Math_InterpolateClamped(0x3fe66666, 3.0f, 5.0f, 0x3f4ccccd, timeToTarget) * value_5C);
+        double value = float(exe::Math_InterpolateClamped(s32(floatBits(1.8f)), 3.0f, 5.0f, s32(floatBits(0.8f)), timeToTarget) * value_5C);
         if (-1.2000000476837158 > value) {
             value = -1.2000000476837158;
         }
         else if (value > 1.2000000476837158) value = 1.2000000476837158;
-        local4.field_0 = float(exe::Math_InterpolateClamped(0x3faccccd, 0, 0x3fcccccd, 1.0f, timeToTarget) * value);
+        local4.field_0 = float(exe::Math_InterpolateClamped(s32(floatBits(1.35f)), 0, s32(floatBits(1.6f)), 1.0f, timeToTarget) * value);
         subtractWrappedAngle = exe::Math_AddWrappedAngle(subtractWrappedAngle, local4.field_0);
         if (-1.399999976158142 > subtractWrappedAngle) {
             subtractWrappedAngle = -1.399999976158142;
@@ -342,8 +343,8 @@ void BotStateTorpedoAim_Tick(BotTaskTorpedo* self, s32 arg1) {
     const double addWrappedAngle = exe::Math_AddWrappedAngle(result, subtractWrappedAngle);
     const s32 value_06 = self->field_4.field_0;
     auto* entityPose_43 = pointer<BotApproachTorpedo>(value_06)->entityPose_4.get();
-    local3.field_0 = exe::Math_InterpolateClamped(-1.0f, 0x400ccccd, -0x41B33333, 1.0f, entityPose_43->field_C64);
-    const double interpolateClamped3 = exe::Math_InterpolateClamped(1.5f, 0x3dcccccd, 2.0f, 1.0f, timeToTarget);
+    local3.field_0 = exe::Math_InterpolateClamped(-1.0f, s32(floatBits(2.2f)), -0x41B33333, 1.0f, entityPose_43->field_C64);
+    const double interpolateClamped3 = exe::Math_InterpolateClamped(1.5f, s32(floatBits(0.1f)), 2.0f, 1.0f, timeToTarget);
     const s32 worldValid2 = entityPose_43->worldValid;
     local4.field_0 = float(at<float>(pointer<u8>(pointer<BotApproachTorpedo>(value_06)->field_8), 604) * 1.2000000476837158);
     local4.field_0 = float(interpolateClamped3 * local4.field_0);
@@ -354,7 +355,7 @@ void BotStateTorpedoAim_Tick(BotTaskTorpedo* self, s32 arg1) {
     const s32 value_100 = bitsOf(entityPose_43->field_100);
     const double value_08 = local4.field_0;
     local4.field_0 = float(3.0 * value_08);
-    double value10 = float(exe::Math_InterpolateClamped(value_08, 0x3dcccccd, local4.field_0, 0x3fcccccd, value_100) * value9);
+    double value10 = float(exe::Math_InterpolateClamped(value_08, s32(floatBits(0.1f)), local4.field_0, s32(floatBits(1.6f)), value_100) * value9);
     if (value10 > 1.2000000476837158) value10 = 1.2000000476837158;
     pointer<BotApproachTorpedo>(value_07)->pilotCommand_18->field_2E8 = float(1.399999976158142);
     PilotCommand* pilotCommand = pointer<PilotCommand>(at<s32>(pointer<u8>(self->field_4.field_0), 24));
@@ -434,7 +435,7 @@ void BotStateTorpedoAim_Tick(BotTaskTorpedo* self, s32 arg1) {
     EntityPose* entityPose2 = pointer<EntityPose>(at<s32>(pointer<u8>(self->field_4.field_0), 4));
     if (entityPose2->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose2, tick);
     at<double>(&local4, 0) = entityPose2->field_100;
-    const double interpolateClamped5 = exe::Math_InterpolateClamped(0x3ecccccd, 4e+01f, 1.0f, 25.0f, timeToTarget);
+    const double interpolateClamped5 = exe::Math_InterpolateClamped(s32(floatBits(0.4f)), 4e+01f, 1.0f, 25.0f, timeToTarget);
     u32 value22 = (value21 & 0xFFFF00FFu) | 0x100u;
     if (!(interpolateClamped5 > at<double>(&local4, 0))) value22 &= 0xFFFF00FFu;
     const s32 value_015 = self->field_4.field_0;
@@ -462,12 +463,12 @@ void BotStateTorpedoAim_Tick(BotTaskTorpedo* self, s32 arg1) {
     double value26{};
     if (0.800000011920929 > timeToTarget) {
         at<double>(&local4, 0) = value24;
-        value25 = exe::Math_InterpolateClamped(0x3e99999a, 8e+01f, 0x3f4ccccd, 5e+01f, timeToTarget) * 3.1415927410125732 / 180.0;
+        value25 = exe::Math_InterpolateClamped(s32(floatBits(0.3f)), 8e+01f, s32(floatBits(0.8f)), 5e+01f, timeToTarget) * 3.1415927410125732 / 180.0;
         value26 = at<double>(&local4, 0);
     }
     else {
         at<double>(&local4, 0) = value24;
-        value25 = exe::Math_InterpolateClamped(0x3f4ccccd, 5e+01f, 0x3fcccccd, 15.0f, timeToTarget) * 3.1415927410125732 / 180.0;
+        value25 = exe::Math_InterpolateClamped(s32(floatBits(0.8f)), 5e+01f, s32(floatBits(1.6f)), 15.0f, timeToTarget) * 3.1415927410125732 / 180.0;
         value26 = at<double>(&local4, 0);
     }
     const bool yes2 = value25 > value26;
@@ -617,32 +618,33 @@ float function_9DAA90() {
 }
 
 x32::Rep rows[] = {
-    {0x9CDD00, "lanec_ai", "function_9CDD00", GAME_STDCALL(function_9CDD00)},
-    {0x9CE150, "lanec_ai", "function_9CE150", GAME_STDCALL(function_9CE150)},
-    {0x9CE290, "lanec_ai", "BotStateTakeoff_ExitNoOp", GAME_STDCALL(BotStateTakeoff_ExitNoOp)},
-    {0x9CF9D0, "lanec_ai", "BotTaskTakeoff_Slot30", GAME_STDCALL(BotTaskTakeoff_Slot30)},
-    {0x9CF9E0, "lanec_ai", "function_9CF9E0", GAME_STDCALL(function_9CF9E0)},
-    {0x9CF9F0, "lanec_ai", "BotTaskTakeoff_Slot10", GAME_STDCALL(BotTaskTakeoff_Slot10)},
-    {0x9CFA30, "lanec_ai", "BotTaskTakeoff_Slot24", GAME_STDCALL(BotTaskTakeoff_Slot24)},
-    {0x9D0030, "lanec_ai", "sub_9D0030", enter_9D0030},
-    {0x9D0790, "lanec_ai", "BotStateTorpedoAttackRun_Enter", GAME_MEMBER(BotStateTorpedoAttackRun_Enter)},
-    {0x9D07B0, "lanec_ai", "BotStateTorpedoAttackRun_Tick", GAME_MEMBER(BotStateTorpedoAttackRun_Tick)},
-    {0x9D0C00, "lanec_ai", "BotStateTorpedoGoAway_OnEnterNoop", GAME_STDCALL(BotStateTorpedoGoAway_OnEnterNoop)},
-    {0x9D0F10, "lanec_ai", "BotStateTorpedoGoAway_Tick", GAME_MEMBER(BotStateTorpedoGoAway_Tick)},
-    {0x9D15F0, "lanec_ai", "BotStateTorpedoAim_Tick", GAME_MEMBER(BotStateTorpedoAim_Tick)},
-    {0x9D2570, "lanec_ai", "BotStateTorpedoDonePrepare_Exit", GAME_MEMBER(BotStateTorpedoDonePrepare_Exit)},
-    {0x9D3290, "lanec_ai", "BotTaskTorpedo_Slot10", GAME_STDCALL(BotTaskTorpedo_Slot10)},
-    {0x9D32A0, "lanec_ai", "BotTaskTorpedo_GetName", GAME_STDCALL(BotTaskTorpedo_GetName)},
-    {0x9D3E80, "lanec_ai", "BotTaskTorpedo_DumpRemainingRounds", GAME_MEMBER(BotTaskTorpedo_DumpRemainingRounds)},
-    {0x9D4A30, "lanec_ai", "BotTaskTorpedo_TargetRecord", GAME_MEMBER(BotTaskTorpedo_TargetRecord)},
-    {0x9D56A0, "lanec_ai", "validate_NavigatorBot_parameters", GAME_STDCALL(validate_NavigatorBot_parameters)},
-    {0x9D5E00, "lanec_ai", "function_9D5E00", GAME_STDCALL(function_9D5E00)},
-    {0x9D7780, "lanec_ai", "OrientedRect_DistanceToPoint", GAME_MEMBER(OrientedRect_DistanceToPoint)},
-    {0x9DAA60, "lanec_ai", "ShipAiState_DebugDrawNoOp", GAME_STDCALL(ShipAiState_DebugDrawNoOp)},
-    {0x9DAA70, "lanec_ai", "function_9DAA70", GAME_STDCALL(function_9DAA70)},
-    {0x9DAA80, "lanec_ai", "function_9DAA80", GAME_STDCALL(function_9DAA80)},
-    {0x9DAA90, "lanec_ai", "function_9DAA90", GAME_STDCALL(function_9DAA90)},
+    {EXE_ROW(fn::ai::function_9CDD00), "lanec_ai", "function_9CDD00", GAME_STDCALL(function_9CDD00)},
+    {EXE_ROW(fn::ai::function_9CE150), "lanec_ai", "function_9CE150", GAME_STDCALL(function_9CE150)},
+    {EXE_ROW(fn::ai::BotStateTakeoff_ExitNoOp), "lanec_ai", "BotStateTakeoff_ExitNoOp", GAME_STDCALL(BotStateTakeoff_ExitNoOp)},
+    {EXE_ROW(fn::ai::BotTaskTakeoff_Slot30), "lanec_ai", "BotTaskTakeoff_Slot30", GAME_STDCALL(BotTaskTakeoff_Slot30)},
+    {EXE_ROW(fn::ai::function_9CF9E0), "lanec_ai", "function_9CF9E0", GAME_STDCALL(function_9CF9E0)},
+    {EXE_ROW(fn::ai::BotTaskTakeoff_Slot10), "lanec_ai", "BotTaskTakeoff_Slot10", GAME_STDCALL(BotTaskTakeoff_Slot10)},
+    {EXE_ROW(fn::ai::BotTaskTakeoff_Slot24), "lanec_ai", "BotTaskTakeoff_Slot24", GAME_STDCALL(BotTaskTakeoff_Slot24)},
+    {s32(game::exe::fn::shared::fn_9D0030), "lanec_ai", "sub_9D0030", enter_9D0030},
+    {EXE_ROW(fn::ai::BotStateTorpedoAttackRun_Enter), "lanec_ai", "BotStateTorpedoAttackRun_Enter", GAME_MEMBER(BotStateTorpedoAttackRun_Enter)},
+    {EXE_ROW(fn::ai::BotStateTorpedoAttackRun_Tick), "lanec_ai", "BotStateTorpedoAttackRun_Tick", GAME_MEMBER(BotStateTorpedoAttackRun_Tick)},
+    {EXE_ROW(fn::ai::BotStateTorpedoGoAway_OnEnterNoop), "lanec_ai", "BotStateTorpedoGoAway_OnEnterNoop", GAME_STDCALL(BotStateTorpedoGoAway_OnEnterNoop)},
+    {EXE_ROW(fn::ai::BotStateTorpedoGoAway_Tick), "lanec_ai", "BotStateTorpedoGoAway_Tick", GAME_MEMBER(BotStateTorpedoGoAway_Tick)},
+    {EXE_ROW(fn::ai::BotStateTorpedoAim_Tick), "lanec_ai", "BotStateTorpedoAim_Tick", GAME_MEMBER(BotStateTorpedoAim_Tick)},
+    {EXE_ROW(fn::ai::BotStateTorpedoDonePrepare_Exit), "lanec_ai", "BotStateTorpedoDonePrepare_Exit", GAME_MEMBER(BotStateTorpedoDonePrepare_Exit)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_Slot10), "lanec_ai", "BotTaskTorpedo_Slot10", GAME_STDCALL(BotTaskTorpedo_Slot10)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_GetName), "lanec_ai", "BotTaskTorpedo_GetName", GAME_STDCALL(BotTaskTorpedo_GetName)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_DumpRemainingRounds), "lanec_ai", "BotTaskTorpedo_DumpRemainingRounds", GAME_MEMBER(BotTaskTorpedo_DumpRemainingRounds)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_TargetRecord), "lanec_ai", "BotTaskTorpedo_TargetRecord", GAME_MEMBER(BotTaskTorpedo_TargetRecord)},
+    {EXE_ROW(fn::ai::validate_NavigatorBot_parameters), "lanec_ai", "validate_NavigatorBot_parameters", GAME_STDCALL(validate_NavigatorBot_parameters)},
+    {EXE_ROW(fn::ships::fn_9D5E00), "lanec_ai", "function_9D5E00", GAME_STDCALL(function_9D5E00)},
+    {EXE_ROW(fn::ai::OrientedRect_DistanceToPoint), "lanec_ai", "OrientedRect_DistanceToPoint", GAME_MEMBER(OrientedRect_DistanceToPoint)},
+    {EXE_ROW(fn::ai::ShipAiState_DebugDrawNoOp), "lanec_ai", "ShipAiState_DebugDrawNoOp", GAME_STDCALL(ShipAiState_DebugDrawNoOp)},
+    {EXE_ROW(fn::ai::function_9DAA70), "lanec_ai", "function_9DAA70", GAME_STDCALL(function_9DAA70)},
+    {EXE_ROW(fn::ai::function_9DAA80), "lanec_ai", "function_9DAA80", GAME_STDCALL(function_9DAA80)},
+    {EXE_ROW(fn::ai::function_9DAA90), "lanec_ai", "function_9DAA90", GAME_STDCALL(function_9DAA90)},
 };
+extern "C" const x32::Fn k3a_009D5E00 = GAME_STDCALL(function_9D5E00); extern "C" void k3_009D5E00(x32::Cpu& c) { k3a_009D5E00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

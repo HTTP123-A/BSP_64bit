@@ -12,8 +12,8 @@ void enter_C06E17(Cpu& c) {
     u32 &ebp = c.ebp;
     u32& esp = c.esp;
     esp = memory<u32>(ebp - 0x18);
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;
-    enter(c, esp, 0xC07C45u, 0xC06E26u);  // __SEH_epilog4
+    memory<u32>(ebp - 4) = u32(-2);
+    enter(c, esp, game::exe::fn::other::SEH_epilog4, game::exe::fn::shared::fn_C06E17 + 0xF);  // __SEH_epilog4
     c.esp = esp + 4; return;
 }
 
@@ -24,14 +24,14 @@ void enter_C06E52(Cpu& c) {
     u32 &ebp = c.ebp;
     u32& esp = c.esp;
     esp = memory<u32>(ebp - 0x18);
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;
-    enter(c, esp, 0xC07C45u, 0xC06E61u);  // __SEH_epilog4
+    memory<u32>(ebp - 4) = u32(-2);
+    enter(c, esp, game::exe::fn::other::SEH_epilog4, game::exe::fn::shared::fn_C06E52 + 0xF);  // __SEH_epilog4
     c.esp = esp + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xC06E17, "auto_mixed", "sub_C06E17", enter_C06E17},
-    {0xC06E52, "auto_mixed", "sub_C06E52", enter_C06E52},
+    {s32(game::exe::fn::shared::fn_C06E17), "auto_mixed", "sub_C06E17", enter_C06E17},
+    {s32(game::exe::fn::shared::fn_C06E52), "auto_mixed", "sub_C06E52", enter_C06E52},
 };
 const bool installed = install(rows);
 }  // namespace

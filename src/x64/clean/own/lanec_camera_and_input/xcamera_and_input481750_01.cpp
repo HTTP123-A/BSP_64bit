@@ -105,7 +105,7 @@ HitRecord* function_84AF00(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return as<HitRecord>(allocate(u32(s32(addressOf(self)) * 84)));
@@ -127,7 +127,7 @@ void function_84BA00() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -349,7 +349,7 @@ void function_98C0E0(Object_26* self, u32, HitRecord* hitRecord, u32 arg3, s32 a
             const s32 value4 = s32(self->hitRecord_8.address - addressOf(hitRecord_4)) / 84;
             value3 = value4;
         }
-        if (u32(0x30c30c3 - value3) < arg3) exe::function_84BA00();
+        if (u32(s32(maxItems(84)) - value3) < arg3) exe::function_84BA00();
         s32 value5{};
         if (!hitRecord_4) {
             value5 = 0;
@@ -380,7 +380,7 @@ void function_98C0E0(Object_26* self, u32, HitRecord* hitRecord, u32 arg3, s32 a
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x30c30c3 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(84)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!hitRecord_4) {
                 value12 = 0;
@@ -503,32 +503,45 @@ void FrameTargets_ReserveRecordStorage(FrameTargets* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x481750, "lanec_camera_and_input", "function_481750", GAME_MEMBER(function_481750)},
-    {0x484270, "lanec_camera_and_input", "STL_inst", GAME_MEMBER(STL_inst)},
-    {0x57E8D0, "lanec_camera_and_input", "function_57E8D0", GAME_MEMBER(function_57E8D0)},
-    {0x5B5E50, "lanec_camera_and_input", "function_5B5E50", GAME_MEMBER(function_5B5E50)},
-    {0x611C80, "lanec_camera_and_input", "function_611C80", GAME_MEMBER(function_611C80)},
-    {0x658FB0, "lanec_camera_and_input", "function_658FB0", GAME_MEMBER(function_658FB0)},
-    {0x658FE0, "lanec_camera_and_input", "function_658FE0", GAME_MEMBER(function_658FE0)},
-    {0x77BCF0, "lanec_camera_and_input", "Entity_AsKind1B", GAME_MEMBER(Entity_AsKind1B)},
-    {0x79D220, "lanec_camera_and_input", "STL_StringArrayPair_Destruct", GAME_MEMBER(STL_StringArrayPair_Destruct)},
-    {0x82C830, "lanec_camera_and_input", "function_82C830", GAME_REGISTERS(function_82C830)},
-    {0x847210, "lanec_camera_and_input", "STL_UninitializedFillNShipyardNames", GAME_REGISTERS(STL_UninitializedFillNShipyardNames)},
-    {0x84AF00, "lanec_camera_and_input", "function_84AF00", GAME_MEMBER(function_84AF00)},
-    {0x84B970, "lanec_camera_and_input", "STL_DestroyRangeHitRecords", GAME_STDCALL(STL_DestroyRangeHitRecords)},
-    {0x84BA00, "lanec_camera_and_input", "function_84BA00", GAME_STDCALL(function_84BA00)},
-    {0x863B10, "lanec_camera_and_input", "STL_Tree_Find", GAME_MEMBER(STL_Tree_Find)},
-    {0x8777D0, "lanec_camera_and_input", "UnitInstance_ApplyHitRecord", GAME_MEMBER(UnitInstance_ApplyHitRecord)},
-    {0x907950, "lanec_camera_and_input", "function_907950", GAME_MEMBER(function_907950)},
-    {0x90E850, "lanec_camera_and_input", "STL_KillListMap_Index", GAME_MEMBER(STL_KillListMap_Index)},
-    {0x926670, "lanec_camera_and_input", "STL_list_BuyNodeHitRecord", GAME_STDCALL(STL_list_BuyNodeHitRecord)},
-    {0x98BFC0, "lanec_camera_and_input", "function_98BFC0", GAME_MEMBER(function_98BFC0)},
-    {0x98C000, "lanec_camera_and_input", "function_98C000", GAME_CDECL(function_98C000)},
-    {0x98C0E0, "lanec_camera_and_input", "function_98C0E0", GAME_MEMBER(function_98C0E0)},
-    {0x98C3B0, "lanec_camera_and_input", "function_98C3B0", GAME_MEMBER(function_98C3B0)},
-    {0x9C4F80, "lanec_camera_and_input", "BotDiveBomb_AimHeading", GAME_MEMBER(BotDiveBomb_AimHeading)},
-    {0xB1F970, "lanec_camera_and_input", "FrameTargets_ReserveRecordStorage", GAME_MEMBER(FrameTargets_ReserveRecordStorage)},
+    {EXE_ROW(fn::camera_and_input::function_481750), "lanec_camera_and_input", "function_481750", GAME_MEMBER(function_481750)},
+    {EXE_ROW(fn::other::STL_inst_00484270), "lanec_camera_and_input", "STL_inst", GAME_MEMBER(STL_inst)},
+    {EXE_ROW(fn::camera_and_input::function_57E8D0), "lanec_camera_and_input", "function_57E8D0", GAME_MEMBER(function_57E8D0)},
+    {EXE_ROW(fn::camera_and_input::function_5B5E50), "lanec_camera_and_input", "function_5B5E50", GAME_MEMBER(function_5B5E50)},
+    {EXE_ROW(fn::menu::fn_611C80), "lanec_camera_and_input", "function_611C80", GAME_MEMBER(function_611C80)},
+    {EXE_ROW(fn::menu::fn_658FB0), "lanec_camera_and_input", "function_658FB0", GAME_MEMBER(function_658FB0)},
+    {EXE_ROW(fn::menu::fn_658FE0), "lanec_camera_and_input", "function_658FE0", GAME_MEMBER(function_658FE0)},
+    {EXE_ROW(fn::camera_and_input::Entity_AsKind1B), "lanec_camera_and_input", "Entity_AsKind1B", GAME_MEMBER(Entity_AsKind1B)},
+    {EXE_ROW(fn::other::STL_StringArrayPair_Destruct_0079d220), "lanec_camera_and_input", "STL_StringArrayPair_Destruct", GAME_MEMBER(STL_StringArrayPair_Destruct)},
+    {EXE_ROW(fn::ships::fn_82C830), "lanec_camera_and_input", "function_82C830", GAME_REGISTERS(function_82C830)},
+    {EXE_ROW(fn::ships::STL_UninitializedFillNShipyardNames_00847210), "lanec_camera_and_input", "STL_UninitializedFillNShipyardNames", GAME_REGISTERS(STL_UninitializedFillNShipyardNames)},
+    {EXE_ROW(fn::physics::fn_84AF00), "lanec_camera_and_input", "function_84AF00", GAME_MEMBER(function_84AF00)},
+    {EXE_ROW(fn::other::STL_DestroyRangeHitRecords_0084B970), "lanec_camera_and_input", "STL_DestroyRangeHitRecords", GAME_STDCALL(STL_DestroyRangeHitRecords)},
+    {EXE_ROW(fn::physics::fn_84BA00), "lanec_camera_and_input", "function_84BA00", GAME_STDCALL(function_84BA00)},
+    {EXE_ROW(fn::other::STL_Tree_Find_00863B10), "lanec_camera_and_input", "STL_Tree_Find", GAME_MEMBER(STL_Tree_Find)},
+    {EXE_ROW(fn::unitInstance::applyHitRecord), "lanec_camera_and_input", "UnitInstance_ApplyHitRecord", GAME_MEMBER(UnitInstance_ApplyHitRecord)},
+    {EXE_ROW(fn::camera_and_input::function_907950), "lanec_camera_and_input", "function_907950", GAME_MEMBER(function_907950)},
+    {EXE_ROW(fn::camera_and_input::STL_KillListMap_Index), "lanec_camera_and_input", "STL_KillListMap_Index", GAME_MEMBER(STL_KillListMap_Index)},
+    {EXE_ROW(fn::other::STL_list_BuyNodeHitRecord_00926670), "lanec_camera_and_input", "STL_list_BuyNodeHitRecord", GAME_STDCALL(STL_list_BuyNodeHitRecord)},
+    {EXE_ROW(fn::physics::fn_98BFC0), "lanec_camera_and_input", "function_98BFC0", GAME_MEMBER(function_98BFC0)},
+    {EXE_ROW(fn::physics::fn_98C000), "lanec_camera_and_input", "function_98C000", GAME_CDECL(function_98C000)},
+    {EXE_ROW(fn::physics::fn_98C0E0), "lanec_camera_and_input", "function_98C0E0", GAME_MEMBER(function_98C0E0)},
+    {EXE_ROW(fn::camera_and_input::function_98C3B0), "lanec_camera_and_input", "function_98C3B0", GAME_MEMBER(function_98C3B0)},
+    {EXE_ROW(fn::weapons::BSP_BotDiveBomb_AimHeading), "lanec_camera_and_input", "BotDiveBomb_AimHeading", GAME_MEMBER(BotDiveBomb_AimHeading)},
+    {EXE_ROW(fn::ai::BSP_FrameTargets_ReserveRecordStorage), "lanec_camera_and_input", "FrameTargets_ReserveRecordStorage", GAME_MEMBER(FrameTargets_ReserveRecordStorage)},
 };
+extern "C" const x32::Fn k3a_00484270 = GAME_MEMBER(STL_inst); extern "C" void k3_00484270(x32::Cpu& c) { k3a_00484270(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00611C80 = GAME_MEMBER(function_611C80); extern "C" void k3_00611C80(x32::Cpu& c) { k3a_00611C80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082C830 = GAME_REGISTERS(function_82C830); extern "C" void k3_0082C830(x32::Cpu& c) { k3a_0082C830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00847210 = GAME_REGISTERS(STL_UninitializedFillNShipyardNames); extern "C" void k3_00847210(x32::Cpu& c) { k3a_00847210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0084AF00 = GAME_MEMBER(function_84AF00); extern "C" void k3_0084AF00(x32::Cpu& c) { k3a_0084AF00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0084B970 = GAME_STDCALL(STL_DestroyRangeHitRecords); extern "C" void k3_0084B970(x32::Cpu& c) { k3a_0084B970(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0084BA00 = GAME_STDCALL(function_84BA00); extern "C" void k3_0084BA00(x32::Cpu& c) { k3a_0084BA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00863B10 = GAME_MEMBER(STL_Tree_Find); extern "C" void k3_00863B10(x32::Cpu& c) { k3a_00863B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00926670 = GAME_STDCALL(STL_list_BuyNodeHitRecord); extern "C" void k3_00926670(x32::Cpu& c) { k3a_00926670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098BFC0 = GAME_MEMBER(function_98BFC0); extern "C" void k3_0098BFC0(x32::Cpu& c) { k3a_0098BFC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098C000 = GAME_CDECL(function_98C000); extern "C" void k3_0098C000(x32::Cpu& c) { k3a_0098C000(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098C0E0 = GAME_MEMBER(function_98C0E0); extern "C" void k3_0098C0E0(x32::Cpu& c) { k3a_0098C0E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F970 = GAME_MEMBER(FrameTargets_ReserveRecordStorage); extern "C" void k3_00B1F970(x32::Cpu& c) { k3a_00B1F970(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

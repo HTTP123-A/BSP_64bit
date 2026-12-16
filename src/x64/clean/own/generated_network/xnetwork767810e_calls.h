@@ -5,24 +5,24 @@
 #include "xnetwork767810e_types.h"
 
 namespace game::xnetwork767810e {
-constexpr u32 kTable_SessionMessage = 0xCF8EBC;   // table of functions
-constexpr u32 kTable_SessionMessage_ = 0xCF8EB8;   // table of functions
-constexpr u32 kTable_SessionMessage__ = 0xCFF354;   // table of functions
-constexpr u32 kTable_SessionMessage___ = 0xD03824;   // table of functions
-constexpr u32 kText_t = 0xCFF358;   // "`>t"
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_CF8EBC;   // table of functions
+constexpr u32 kTable_SessionMessage_ = game::exe::var::rdata::rdata_CF8EB8;   // table of functions
+constexpr u32 kTable_SessionMessage__ = game::exe::var::rdata::rdata_CFF354;   // table of functions
+constexpr u32 kTable_SessionMessage___ = game::exe::var::rdata::rdata_D03824;   // table of functions
+constexpr u32 kText_t = game::exe::var::rdata::rdata_CFF358;   // "`>t"
 namespace exe {
-inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, 0x428FF0, self, {a1, a2}); }
-inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return call<s32>(0x429070, self, {a1, a2}); }
-inline s32 BitCursor_WriteSignedDwordBits(Word self, Word a1, Word a2) { return call<s32>(0x429090, self, {a1, a2}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(0x4290B0, self, {a1}); }
-inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return call<s32>(0x429120, self, {a1, a2}); }
-inline s32 BitCursor_WriteNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4295C0, self, {a1, a2, a3, a4, a5}); }
-inline s32 BitCursor_WriteNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00429790, 0x429790, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 SessionMessage_BOMB_CREATE_Write(Word self, Word a1) { return callVia<s32>(k3_006E0690, 0x6E0690, self, {a1}); }
-inline Object_4* MissionLuaVariant_AllocateLinkRecord() { return call<Object_4*>(0x6EDEA0, 0); }
-inline s32 NetEntityCreateMessage_Write(Word self, Word a1) { return call<s32>(0x765000, self, {a1}); }
-inline s32 NetEntityCreateMessage_ConstructForRead(Word self) { return callVia<s32>(k3_00766F60, 0x766F60, self); }
-inline s32 MNetworkClient_TailEndLanSearch(Word self) { return callVia<s32>(k3_007828A0, 0x7828A0, self); }
-inline s32 MNetworkClient_ClearHostsAndBeginLanSearch(Word self, Word a1, Word a2) { return call<s32>(0x785330, self, {a1, a2}); }
+inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, game::exe::fn::other::BSP_BitCursor_WriteByteBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429070, game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteSignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429090, game::exe::fn::other::BSP_BitCursor_WriteSignedDwordBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429120, game::exe::fn::other::BSP_BitCursor_WriteWordBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004295C0, game::exe::fn::other::BSP_BitCursor_WriteNumericFloat, self, {a1, a2, a3, a4, a5}); }
+inline s32 BitCursor_WriteNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00429790, game::exe::fn::other::BSP_BitCursor_WriteNumericFloatArray, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 SessionMessage_BOMB_CREATE_Write(Word self, Word a1) { return callVia<s32>(k3_006E0690, game::exe::fn::weapons::BSP_SessionMessage_BOMB_CREATE_Write, self, {a1}); }
+inline Object_4* MissionLuaVariant_AllocateLinkRecord() { return callVia<Object_4*>(k3_006EDEA0, game::exe::fn::script::BSP_MissionLuaVariant_AllocateLinkRecord, 0); }
+inline s32 NetEntityCreateMessage_Write(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NetEntityCreateMessage_Write, self, {a1}); }
+inline s32 NetEntityCreateMessage_ConstructForRead(Word self) { return callVia<s32>(k3_00766F60, game::exe::fn::other::BSP_NetEntityCreateMessage_ConstructForRead, self); }
+inline s32 MNetworkClient_TailEndLanSearch(Word self) { return callVia<s32>(k3_007828A0, game::exe::fn::network::BSP_MNetworkClient_TailEndLanSearch, self); }
+inline s32 MNetworkClient_ClearHostsAndBeginLanSearch(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_MNetworkClient_ClearHostsAndBeginLanSearch, self, {a1, a2}); }
 }
 }

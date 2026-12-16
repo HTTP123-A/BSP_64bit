@@ -293,7 +293,7 @@ void enter_AED020(Cpu& c) {
     ecx = esp + 0x1C;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0xAED039u);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_TerrainBlock_ComputeSampleRange + 0x19);
     { const u32 bits = memory<u32>(esp + 0x14); x0 = {}; x0.u[0] = bits; }
     ebx = 0;
     { const u32 left = memory<u32>(esi + 0x10), right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
@@ -313,7 +313,7 @@ atAED060:
     ecx = esp + 0x1C;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0xAED070u);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_TerrainBlock_ComputeSampleRange + 0x50);
     fpu.push(memory<float>(esp + 0x14));
     fpu.push(memory<float>(esp + 0xC));
     { const u32 bits = memory<u32>(esp + 0x14); x0 = {}; x0.u[0] = bits; }
@@ -353,18 +353,18 @@ atAED0D0:
 }
 
 x32::Rep rows[] = {
-    {0xAEB7E0, "auto_scene", "function_AEB7E0", GAME_MEMBER(function_AEB7E0)},
-    {0xAEB890, "auto_scene", "function_AEB890", GAME_MEMBER(function_AEB890)},
-    {0xAEB940, "auto_scene", "vsub_cross", GAME_MEMBER(vsub_cross)},
-    {0xAEBB90, "auto_scene", "function_AEBB90", GAME_MEMBER(function_AEBB90)},
-    {0xAEBD20, "auto_scene", "vsub_clip", GAME_MEMBER(vsub_clip)},
-    {0xAEBDE0, "auto_scene", "vsub_ground", GAME_MEMBER(vsub_ground)},
-    {0xAEC050, "auto_scene", "vsub_cell_last", GAME_MEMBER(vsub_cell_last)},
-    {0xAEC090, "auto_scene", "vsub_cell_edge", GAME_MEMBER(vsub_cell_edge)},
-    {0xAEC660, "auto_scene", "vsub_tile_whole", GAME_MEMBER(vsub_tile_whole)},
-    {0xAEC700, "auto_scene", "vsub_tile_last", GAME_MEMBER(vsub_tile_last)},
-    {0xAECA60, "auto_scene", "vsub_subwalk", GAME_REGISTERS(vsub_subwalk)},
-    {0xAED020, "auto_scene", "TerrainBlock_ComputeSampleRange", enter_AED020},
+    {EXE_ROW(fn::scene::function_AEB7E0), "auto_scene", "function_AEB7E0", GAME_MEMBER(function_AEB7E0)},
+    {EXE_ROW(fn::scene::fn_AEB890), "auto_scene", "function_AEB890", GAME_MEMBER(function_AEB890)},
+    {EXE_ROW(fn::other::vsub_cross_00aeb940), "auto_scene", "vsub_cross", GAME_MEMBER(vsub_cross)},
+    {EXE_ROW(fn::scene::fn_AEBB90), "auto_scene", "function_AEBB90", GAME_MEMBER(function_AEBB90)},
+    {EXE_ROW(fn::other::vsub_clip_00aebd20), "auto_scene", "vsub_clip", GAME_MEMBER(vsub_clip)},
+    {EXE_ROW(fn::other::vsub_ground_00aebde0), "auto_scene", "vsub_ground", GAME_MEMBER(vsub_ground)},
+    {EXE_ROW(fn::scene::vsub_cell_last), "auto_scene", "vsub_cell_last", GAME_MEMBER(vsub_cell_last)},
+    {EXE_ROW(fn::scene::vsub_cell_edge), "auto_scene", "vsub_cell_edge", GAME_MEMBER(vsub_cell_edge)},
+    {EXE_ROW(fn::scene::vsub_tile_whole), "auto_scene", "vsub_tile_whole", GAME_MEMBER(vsub_tile_whole)},
+    {EXE_ROW(fn::scene::vsub_tile_last), "auto_scene", "vsub_tile_last", GAME_MEMBER(vsub_tile_last)},
+    {EXE_ROW(fn::scene::vsub_subwalk), "auto_scene", "vsub_subwalk", GAME_REGISTERS(vsub_subwalk)},
+    {s32(game::exe::fn::ocean::BSP_TerrainBlock_ComputeSampleRange), "auto_scene", "TerrainBlock_ComputeSampleRange", enter_AED020},
 };
 extern "C" const x32::Fn k3a_00AEB940 = GAME_MEMBER(vsub_cross); extern "C" void k3_00AEB940(x32::Cpu& c) { k3a_00AEB940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AEBD20 = GAME_MEMBER(vsub_clip); extern "C" void k3_00AEBD20(x32::Cpu& c) { k3a_00AEBD20(c); }   // K3 direct target

@@ -47,7 +47,7 @@ void GuiLine_CreateGeometry(GuiLine* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAC2430, "auto_menu", "GuiLine_CreateGeometry", GAME_MEMBER(GuiLine_CreateGeometry)},
+    {EXE_ROW(fn::menu::GuiLine_CreateGeometry), "auto_menu", "GuiLine_CreateGeometry", GAME_MEMBER(GuiLine_CreateGeometry)},
 };
 const bool installed = install(rows);
 }  // namespace

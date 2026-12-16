@@ -110,7 +110,7 @@ Object_15* NativeParticleModel_SubmitRender(Node* self, Object_13* object, u32, 
     auto* classifySphere = exe::NativeCamera_ClassifySphere(child_8, callVirtual<s32>(self, 18 /* GetWorldSphere */));
     if (classifySphere == pointer<Object_15>(0xAAA) || !(self->field_1D8 > 0.0035f)) return classifySphere;
     auto* element = exe::MeshObject_GetElement(self->meshObject_1B4, 0);
-    if (element->field_10 != 0) exe::NativeMesh_CreateRenderEntries(self->meshObject_1B4, object, self, 1.0f, 0x44aaa000, 0);
+    if (element->field_10 != 0) exe::NativeMesh_CreateRenderEntries(self->meshObject_1B4, object, self, 1.0f, s32(floatBits(1365.0f)), 0);
     auto* singleton2 = exe::DebugRenderFlags_GetSingleton(0);
     if (singleton2->field_4 == 0) return singleton2;
     auto* object_17 = g_F8D394.get();
@@ -119,8 +119,8 @@ Object_15* NativeParticleModel_SubmitRender(Node* self, Object_13* object, u32, 
 }
 
 x32::Rep rows[] = {
-    {0xAF3440, "auto_effects", "NativeTraceline_AttachGeometry", GAME_MEMBER(NativeTraceline_AttachGeometry)},
-    {0xAF73A0, "auto_effects", "NativeParticleModel_SubmitRender", GAME_MEMBER(NativeParticleModel_SubmitRender)},
+    {EXE_ROW(fn::effects::NativeTraceline_AttachGeometry), "auto_effects", "NativeTraceline_AttachGeometry", GAME_MEMBER(NativeTraceline_AttachGeometry)},
+    {EXE_ROW(fn::hotScene::drawParticles), "auto_effects", "NativeParticleModel_SubmitRender", GAME_MEMBER(NativeParticleModel_SubmitRender)},
 };
 const bool installed = install(rows);
 }  // namespace

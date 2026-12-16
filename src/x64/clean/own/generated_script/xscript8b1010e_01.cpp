@@ -10,7 +10,7 @@ s32 LuaBinding_MissionNarrativeOverride(LuaBinding* self) {
     string2.construct(pointer<char>(kText_luaMW_MissionNarrativeOverride_failed));
     string2.destroy();
     if (!(g_F882E4 & 1)) {
-        global<u32>(0xF882E4) |= 1;
+        global<u32>(game::exe::var::data::data_F882E4) |= 1;
         exe::NativeString_Assign(&string2, kText_luakod);
         auto* characters = string2.characters.get();
         g_F882E0 = 0;
@@ -77,7 +77,7 @@ s32 LuaBinding_MissionNarrativeClear(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_MissionNarrativeClear_failed));
     string.destroy();
     if (!(g_F882FC & 1)) {
-        global<u32>(0xF882FC) |= 1;
+        global<u32>(game::exe::var::data::data_F882FC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F882F8 = 0;
@@ -106,7 +106,7 @@ s32 LuaBinding_Countdown(LuaBinding* self) {
     string2.construct(pointer<char>(kText_luaMW_Countdown_failed));
     string2.destroy();
     if (!(g_F88304 & 1)) {
-        global<u32>(0xF88304) |= 1;
+        global<u32>(game::exe::var::data::data_F88304) |= 1;
         exe::NativeString_Assign(&string2, kText_luakod);
         auto* characters = string2.characters.get();
         g_F88300 = 0;
@@ -188,9 +188,9 @@ s32 LuaBinding_Countdown(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8B1010, "auto_script", "LuaBinding_MissionNarrativeOverride", GAME_MEMBER(LuaBinding_MissionNarrativeOverride)},
-    {0x8B15B0, "auto_script", "LuaBinding_MissionNarrativeClear", GAME_MEMBER(LuaBinding_MissionNarrativeClear)},
-    {0x8B16E0, "auto_script", "LuaBinding_Countdown", GAME_MEMBER(LuaBinding_Countdown)},
+    {EXE_ROW(fn::script::LuaBinding_MissionNarrativeOverride), "auto_script", "LuaBinding_MissionNarrativeOverride", GAME_MEMBER(LuaBinding_MissionNarrativeOverride)},
+    {EXE_ROW(fn::script::LuaBinding_MissionNarrativeClear), "auto_script", "LuaBinding_MissionNarrativeClear", GAME_MEMBER(LuaBinding_MissionNarrativeClear)},
+    {EXE_ROW(fn::script::LuaBinding_Countdown), "auto_script", "LuaBinding_Countdown", GAME_MEMBER(LuaBinding_Countdown)},
 };
 const bool installed = install(rows);
 }  // namespace

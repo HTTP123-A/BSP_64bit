@@ -211,7 +211,7 @@ void RegisteredType4Effect_Update_Provisional(RegisteredType4Effect* self, float
             const bool yes = startTime > 0.0f;
             self->forwards = yes;
             self->waiting = 0;
-            call(imported(kImport_EnterCriticalSection), 0, {0xF87684u});
+            call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_F87684});
             ++g_F8769C;
             auto* allocateStaticRawSlot = exe::NativeTracerPool_AllocateStaticRawSlot();
             RegisteredType4Tracer* construct{};
@@ -226,7 +226,7 @@ void RegisteredType4Effect_Update_Provisional(RegisteredType4Effect* self, float
             }
             self->trail.address = addressOf(construct);
             --g_F8769C;
-            call(imported(kImport_LeaveCriticalSection), 0, {0xF87684u});
+            call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_F87684});
             const float x = definition->field_B8 / (1.0f / self->owner->field_50) + 0.5f;
             exe::RegisteredType4Tracer_SetReciprocal(self->trail, x);
             exe::RegisteredType4Tracer_SetLocalSpace(self->trail, definition->field_A0);
@@ -286,8 +286,8 @@ void RegisteredType4Effect_Update_Provisional(RegisteredType4Effect* self, float
 }
 
 x32::Rep rows[] = {
-    {0x84BF00, "auto_weapons", "Projectile_TraceSegmentAndImpact", GAME_REGISTERS(Projectile_TraceSegmentAndImpact)},
-    {0x872790, "auto_weapons", "RegisteredType4Effect_Update_Provisional", GAME_MEMBER(RegisteredType4Effect_Update_Provisional)},
+    {EXE_ROW(fn::hit::testLines), "auto_weapons", "Projectile_TraceSegmentAndImpact", GAME_REGISTERS(Projectile_TraceSegmentAndImpact)},
+    {EXE_ROW(fn::fx::foamUpdate), "auto_weapons", "RegisteredType4Effect_Update_Provisional", GAME_MEMBER(RegisteredType4Effect_Update_Provisional)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -38,7 +38,7 @@ void SessionMessage92_Write(GameUnitSetCommandMessage* self, BitCursor* bitCurso
         place.x = self->field_2C.x;
         place.y = p->y;
         place.z = p->z;
-        exe::BitCursor_WriteNumericFloatArray(bitCursor, &place, 3, 0, 1, 0x46abe000, 24);
+        exe::BitCursor_WriteNumericFloatArray(bitCursor, &place, 3, 0, 1, s32(floatBits(2.2e+04f)), 24);
     }
     if (!(self->field_38 >= 1.0f)) {
         exe::BitCursor_WriteBoolean(bitCursor, 0);
@@ -71,7 +71,7 @@ void SessionMessage92_Read(GameUnitSetCommandMessage* self, s32 arg1) {
     }
     exe::BitCursor_ReadBoolean(bitCursor, &local.field_2);
     if (local.field_2.field_0 != 0) {
-        exe::BitCursor_ReadNumericFloatArray(bitCursor, &local.field_8, 3, 0, 1, 0x46abe000, 24);
+        exe::BitCursor_ReadNumericFloatArray(bitCursor, &local.field_8, 3, 0, 1, s32(floatBits(2.2e+04f)), 24);
         const float x_8 = local.field_8;
         self->field_25 = 1;
         self->field_2C.x = x_8;
@@ -161,18 +161,18 @@ void function_7213C0(CommandControllerStateMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x71C7A0, "auto_network", "SessionMessage93_Write", GAME_MEMBER(SessionMessage93_Write)},
-    {0x71C7E0, "auto_network", "SessionMessage93_Read", GAME_MEMBER(SessionMessage93_Read)},
-    {0x71C930, "auto_network", "SessionMessage92_Write", GAME_MEMBER(SessionMessage92_Write)},
-    {0x71CA30, "auto_network", "SessionMessage92_Read", GAME_MEMBER(SessionMessage92_Read)},
-    {0x71CB50, "auto_network", "SessionMessage96_ConstructValue", GAME_MEMBER(SessionMessage96_ConstructValue)},
-    {0x71CB80, "auto_network", "SessionMessage96_MatchesType", GAME_STDCALL(SessionMessage96_MatchesType)},
-    {0x71CC20, "auto_network", "SessionMessage95_ConstructValue", GAME_MEMBER(SessionMessage95_ConstructValue)},
-    {0x71CC70, "auto_network", "SessionMessage95_MatchesType", GAME_STDCALL(SessionMessage95_MatchesType)},
-    {0x71CCA0, "auto_network", "SessionMessage95_Write", GAME_MEMBER(SessionMessage95_Write)},
-    {0x71CD30, "auto_network", "SessionMessage95_Read", GAME_MEMBER(SessionMessage95_Read)},
-    {0x7213B0, "auto_network", "function_7213B0", GAME_MEMBER(function_7213B0)},
-    {0x7213C0, "auto_network", "function_7213C0", GAME_MEMBER(function_7213C0)},
+    {EXE_ROW(fn::network::SessionMessage93_Write), "auto_network", "SessionMessage93_Write", GAME_MEMBER(SessionMessage93_Write)},
+    {EXE_ROW(fn::network::SessionMessage93_Read), "auto_network", "SessionMessage93_Read", GAME_MEMBER(SessionMessage93_Read)},
+    {EXE_ROW(fn::network::SessionMessage92_Write), "auto_network", "SessionMessage92_Write", GAME_MEMBER(SessionMessage92_Write)},
+    {EXE_ROW(fn::network::SessionMessage92_Read), "auto_network", "SessionMessage92_Read", GAME_MEMBER(SessionMessage92_Read)},
+    {EXE_ROW(fn::network::SessionMessage96_ConstructValue), "auto_network", "SessionMessage96_ConstructValue", GAME_MEMBER(SessionMessage96_ConstructValue)},
+    {EXE_ROW(fn::network::SessionMessage96_MatchesType), "auto_network", "SessionMessage96_MatchesType", GAME_STDCALL(SessionMessage96_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage95_ConstructValue), "auto_network", "SessionMessage95_ConstructValue", GAME_MEMBER(SessionMessage95_ConstructValue)},
+    {EXE_ROW(fn::network::SessionMessage95_MatchesType), "auto_network", "SessionMessage95_MatchesType", GAME_STDCALL(SessionMessage95_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage95_Write), "auto_network", "SessionMessage95_Write", GAME_MEMBER(SessionMessage95_Write)},
+    {EXE_ROW(fn::network::SessionMessage95_Read), "auto_network", "SessionMessage95_Read", GAME_MEMBER(SessionMessage95_Read)},
+    {EXE_ROW(fn::network::fn_7213B0), "auto_network", "function_7213B0", GAME_MEMBER(function_7213B0)},
+    {EXE_ROW(fn::network::fn_7213C0), "auto_network", "function_7213C0", GAME_MEMBER(function_7213C0)},
 };
 extern "C" const x32::Fn k3a_007213B0 = GAME_MEMBER(function_7213B0); extern "C" void k3_007213B0(x32::Cpu& c) { k3a_007213B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007213C0 = GAME_MEMBER(function_7213C0); extern "C" void k3_007213C0(x32::Cpu& c) { k3a_007213C0(c); }   // K3 direct target

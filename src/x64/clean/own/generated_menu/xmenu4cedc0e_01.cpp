@@ -16,7 +16,7 @@ void function_4CEDC0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -99,7 +99,7 @@ Object_17* function_4D7020(Out_of_range_std* self, Object_17* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_3* child_8{};
     Object_3* child_43{};
@@ -465,18 +465,18 @@ s32 MovieCamPos_RegisterInWorldLists(MovieCamPos* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4CEDC0, "auto_menu", "function_4CEDC0", GAME_STDCALL(function_4CEDC0)},
-    {0x4D35D0, "auto_menu", "function_4D35D0", GAME_MEMBER(function_4D35D0)},
-    {0x4D63D0, "auto_menu", "function_4D63D0", GAME_MEMBER(function_4D63D0)},
-    {0x4D69D0, "auto_menu", "function_4D69D0", GAME_MEMBER(function_4D69D0)},
-    {0x4D7020, "auto_menu", "function_4D7020", GAME_MEMBER(function_4D7020)},
-    {0x4D7370, "auto_menu", "function_4D7370", GAME_MEMBER(function_4D7370)},
-    {0x4DA650, "auto_menu", "FrontEnd_DestroyManagers", GAME_MEMBER(FrontEnd_DestroyManagers)},
-    {0x4DB030, "auto_menu", "Game_TogglePauseMenu", GAME_MEMBER(Game_TogglePauseMenu)},
-    {0x4DCDB0, "auto_menu", "function_4DCDB0", GAME_MEMBER(function_4DCDB0)},
-    {0x4E18E0, "auto_menu", "AwardTracker_Construct", GAME_MEMBER(AwardTracker_Construct)},
-    {0x4E6A10, "auto_menu", "MovieCamLookat_IsKindOf", GAME_MEMBER(MovieCamLookat_IsKindOf)},
-    {0x4E7930, "auto_menu", "MovieCamPos_RegisterInWorldLists", GAME_MEMBER(MovieCamPos_RegisterInWorldLists)},
+    {EXE_ROW(fn::menu::fn_4CEDC0), "auto_menu", "function_4CEDC0", GAME_STDCALL(function_4CEDC0)},
+    {EXE_ROW(fn::menu::fn_4D35D0), "auto_menu", "function_4D35D0", GAME_MEMBER(function_4D35D0)},
+    {EXE_ROW(fn::menu::fn_4D63D0), "auto_menu", "function_4D63D0", GAME_MEMBER(function_4D63D0)},
+    {EXE_ROW(fn::menu::function_4D69D0), "auto_menu", "function_4D69D0", GAME_MEMBER(function_4D69D0)},
+    {EXE_ROW(fn::menu::function_4D7020), "auto_menu", "function_4D7020", GAME_MEMBER(function_4D7020)},
+    {EXE_ROW(fn::menu::fn_4D7370), "auto_menu", "function_4D7370", GAME_MEMBER(function_4D7370)},
+    {EXE_ROW(fn::other::BSP_FrontEnd_DestroyManagers), "auto_menu", "FrontEnd_DestroyManagers", GAME_MEMBER(FrontEnd_DestroyManagers)},
+    {EXE_ROW(fn::hud::BSP_Game_TogglePauseMenu), "auto_menu", "Game_TogglePauseMenu", GAME_MEMBER(Game_TogglePauseMenu)},
+    {EXE_ROW(fn::menu::fn_4DCDB0), "auto_menu", "function_4DCDB0", GAME_MEMBER(function_4DCDB0)},
+    {EXE_ROW(fn::menu::AwardTracker_Construct), "auto_menu", "AwardTracker_Construct", GAME_MEMBER(AwardTracker_Construct)},
+    {EXE_ROW(fn::menu::MovieCamLookat_IsKindOf), "auto_menu", "MovieCamLookat_IsKindOf", GAME_MEMBER(MovieCamLookat_IsKindOf)},
+    {EXE_ROW(fn::menu::MovieCamPos_RegisterInWorldLists), "auto_menu", "MovieCamPos_RegisterInWorldLists", GAME_MEMBER(MovieCamPos_RegisterInWorldLists)},
 };
 extern "C" const x32::Fn k3a_004CEDC0 = GAME_STDCALL(function_4CEDC0); extern "C" void k3_004CEDC0(x32::Cpu& c) { k3a_004CEDC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D35D0 = GAME_MEMBER(function_4D35D0); extern "C" void k3_004D35D0(x32::Cpu& c) { k3a_004D35D0(c); }   // K3 direct target

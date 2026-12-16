@@ -40,18 +40,18 @@ void traffic_rebuild_layers_body(E& e, u32 s) {
     static volatile float kNegZero = -0.0f;      // [D7A208]: subss from -0.0f (NaN keeps its sign, no negate fold)
     const R two = (R)2.0;                        // fld qword [D7A308]
 
-    call_v(e, 0x4814C0, s, {});                  // BSP_SceneEntityLayers_ResetAll
-    const u32 P = e.r32(0xE188A8) + 0x711C;      // eax
+    call_v(e, ::game::exe::fn::other::BSP_SceneEntityLayers_ResetAll, s, {});                  // BSP_SceneEntityLayers_ResetAll
+    const u32 P = e.r32(::game::exe::var::theGame) + 0x711C;      // eax
     e.w32(s + 0x3C, x87copy(e.r32(P)));
     e.w32(s + 0x40, x87copy(e.r32(P + 4)));
     e.w32(s + 0x44, x87copy(e.r32(P + 8)));
-    const u32 g2 = e.r32(0xE188A8);
+    const u32 g2 = e.r32(::game::exe::var::theGame);
     const u32 A = g2 + 0x7124, B = g2 + 0x7130;  // edx, ebx
     {
         const float f24 = st<R>((R)e.rf(A) - (R)e.rf(B));
-        const float h10 = st<R>((R)f24 * (R)e.rf(0xF87598));
-        const float h14 = st<R>((R)f24 * (R)e.rf(0xF8759C));
-        const float h18 = st<R>((R)f24 * (R)e.rf(0xF875A0));
+        const float h10 = st<R>((R)f24 * (R)e.rf(::game::exe::var::data::data_F87598));
+        const float h14 = st<R>((R)f24 * (R)e.rf(::game::exe::var::data::data_F8759C));
+        const float h18 = st<R>((R)f24 * (R)e.rf(::game::exe::var::data::data_F875A0));
         const float l38 = st<R>((R)e.rf(s + 0x3C) - (R)h10);
         const float l3c = st<R>((R)e.rf(s + 0x40) - (R)h14);
         const float l40 = st<R>((R)e.rf(s + 0x44) - (R)h18);
@@ -60,14 +60,14 @@ void traffic_rebuild_layers_body(E& e, u32 s) {
         e.wf(s + 0x50, l40);
     }
     {
-        const u32 C = e.r32(0xE188A8) + 0x7128;  // ecx
+        const u32 C = e.r32(::game::exe::var::theGame) + 0x7128;  // ecx
         e.w32(s + 0x54, x87copy(e.r32(C)));
         e.w32(s + 0x58, x87copy(e.r32(C + 4)));
         e.w32(s + 0x5C, x87copy(e.r32(C + 8)));
         const float f24 = st<R>((R)e.rf(C) - (R)e.rf(P));
-        const float h10 = st<R>((R)f24 * (R)e.rf(0xF87580));
-        const float h14 = st<R>((R)f24 * (R)e.rf(0xF87584));
-        const float h18 = st<R>((R)f24 * (R)e.rf(0xF87588));
+        const float h10 = st<R>((R)f24 * (R)e.rf(::game::exe::var::data::data_F87580));
+        const float h14 = st<R>((R)f24 * (R)e.rf(::game::exe::var::data::data_F87584));
+        const float h18 = st<R>((R)f24 * (R)e.rf(::game::exe::var::data::data_F87588));
         const float l38 = st<R>((R)e.rf(s + 0x3C) + (R)h10);
         const float l3c = st<R>((R)e.rf(s + 0x40) + (R)h14);
         const float l40 = st<R>((R)e.rf(s + 0x44) + (R)h18);
@@ -97,8 +97,8 @@ void traffic_rebuild_layers_body(E& e, u32 s) {
         e.wf(s + 0xC8, v2);
     }
     // layer frames
-    const u32 c80 = e.r32(0xF87580), c84 = e.r32(0xF87584), c88 = e.r32(0xF87588);
-    const u32 c98 = e.r32(0xF87598), c9c = e.r32(0xF8759C), ca0 = e.r32(0xF875A0);
+    const u32 c80 = e.r32(::game::exe::var::data::data_F87580), c84 = e.r32(::game::exe::var::data::data_F87584), c88 = e.r32(::game::exe::var::data::data_F87588);
+    const u32 c98 = e.r32(::game::exe::var::data::data_F87598), c9c = e.r32(::game::exe::var::data::data_F8759C), ca0 = e.r32(::game::exe::var::data::data_F875A0);
     auto neg = [&](u32 c) { const float z = kNegZero; return bitsf(z - fbits(c)); };   // subss
     e.w32(s + 0xCC, x87copy(e.r32(s + 0x3C)));
     e.w32(s + 0xD0, x87copy(e.r32(s + 0x40)));
@@ -141,7 +141,7 @@ void traffic_rebuild_layers_body(E& e, u32 s) {
         const float v = st<R>((R)e.rf(A) - (R)e.rf(B));
         e.wf(s + 0x164, v);
         e.wf(s + 0x15C, v);
-        const u32 g4 = e.r32(0xE188A8);
+        const u32 g4 = e.r32(::game::exe::var::theGame);
         const float w = st<R>((R)e.rf(g4 + 0x7128) - (R)e.rf(g4 + 0x711C));
         e.wf(s + 0x168, w);
         e.wf(s + 0x160, w);
@@ -166,11 +166,11 @@ void traffic_rebuild_layers_body(E& e, u32 s) {
             e.w32(cp, n);
             e.wf(cp - 0x10, st<R>(c));
             e.w8(s + i + 0x20C, 0);
-            call_v(e, 0x495AE0, vb - 0x40, {e.r32(cp), 0});           // STL_Vector_Resize_00495ae0
+            call_v(e, ::game::exe::fn::other::STL_Vector_Resize_00495ae0, vb - 0x40, {e.r32(cp), 0});           // STL_Vector_Resize_00495ae0
             // 495BA0 (ret 1Ch): count + a 24-byte box BY VALUE that the exe never initialises (stack garbage);
             // the port passes zeros (harness masks these 6 dwords).
-            call_v(e, 0x495BA0, vb, {e.r32(s + 0x38), 0, 0, 0, 0, 0, 0});
-            call_v(e, 0x49DF50, bv, {e.r32(s + 0x38), 0});               // STL_CheckedBitVector_Resize
+            call_v(e, ::game::exe::fn::scene::function_495BA0, vb, {e.r32(s + 0x38), 0, 0, 0, 0, 0, 0});
+            call_v(e, ::game::exe::fn::other::STL_CheckedBitVector_Resize_0049DF50, bv, {e.r32(s + 0x38), 0});               // STL_CheckedBitVector_Resize
         }
         if (!((i32)e.r32(s + 0x38) > 0)) continue;
         u32 off = 0;                             // [esp+44h]: j * 18h
@@ -256,7 +256,7 @@ void traffic_rebuild_layers_body(E& e, u32 s) {
                 e.w32(IT, bv);
                 e.w32(IT + 4, w);
                 e.w32(IT + 8, 0);
-                call_v(e, 0x48D3B0, IT, {j});                            // STL_BitIterator_Advance (ret 4)
+                call_v(e, ::game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, IT, {j});                            // STL_BitIterator_Advance (ret 4)
                 u32 c = e.r32(IT);
                 const u32 wp = e.r32(IT + 4);
                 if (c == 0) {

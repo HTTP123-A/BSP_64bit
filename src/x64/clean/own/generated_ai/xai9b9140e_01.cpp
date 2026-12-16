@@ -44,7 +44,7 @@ void BotTaskLeaveAlone_Flush(BotTaskLeaveAlone* self) {
 // 9B9590
 s32 BotTaskStop_StillValid(BotTask* self) {
     if (!self->field_2FC) return 2;
-    return exe::WeaponDirector_CurrentCommand(callVirtual<WeaponDirector*>(self->field_2FC.get(), 69)) == 0xe08f88;
+    return exe::WeaponDirector_CurrentCommand(callVirtual<WeaponDirector*>(self->field_2FC.get(), 69)) == game::exe::var::ai::patrol;
 }
 
 // 9B95D0
@@ -91,7 +91,7 @@ void enter_9B9740(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     x2 = {};
     word14 = ebx;
     word18 = esi;
@@ -112,12 +112,12 @@ void enter_9B9740(Cpu& c) {
     eax = memory<u32>(esi + 0x2F8);
     fpu.push(memory<float>(eax + 0x1EC));
     ecx = memory<u32>(esi + 0x2F4);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3D78u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D78));
     fpu[0] = fpu.sub(fpu[0], memory<float>(ecx + 0xC64));
     part<float>(word8, 0) = float(fpu.pop());
     if (!zero) goto at9B97D7;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x9B9680u, 0x9B97C9u);  // BotTaskManeuver_RollCompleted
+    enter(c, entry - 0x1C, game::exe::fn::ai::BSP_BotTaskManeuver_RollCompleted, game::exe::fn::ai::BSP_BotTaskBarrelRoll_Tick + 0x89);  // BotTaskManeuver_RollCompleted
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     memory<u8>(esi + 0x404) = u8(u8(eax));
     if (zero) goto at9B99BE;
@@ -131,7 +131,7 @@ at9B97D7:
     word10 = x2.u[0];
     part<float>(wordC, 0) = float(fpu.pop());
     fpu.push(part<float>(wordC, 0));
-    fpu.push(memory<double>(0xCEC730u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CEC730));
     fpu[0] = fpu.div(fpu[1], fpu[0]);
     part<float>(wordC, 0) = float(fpu.pop());
     fpu.push(0.0);
@@ -141,7 +141,7 @@ at9B97D7:
     { const u32 bits = wordC; x0 = {}; x0.u[0] = bits; }
     goto at9B9835;
 at9B9827:
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(wordC, 0);
 at9B9835:
     { const double left = x1.f[0], right = x0.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
@@ -163,7 +163,7 @@ at9B9835:
     wordC = x2.u[0];
     fpu.push(part<float>(wordC, 0));
     fpu[0] = fpu.mul(fpu[0], part<float>(word10, 0));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A258u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A258));
     part<float>(word10, 0) = float(fpu.pop());
     goto at9B98CB;
 at9B988A:
@@ -172,26 +172,26 @@ at9B988A:
     wordC = x1.u[0];
     fpu.push(part<float>(wordC, 0));
     fpu[0] = fpu.mul(fpu[0], part<float>(word10, 0));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A258u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A258));
     part<float>(word10, 0) = float(fpu.pop());
     goto at9B98CB;
 at9B98AF:
     wordC = x0.u[0];
     fpu.push(part<float>(wordC, 0));
     fpu[0] = fpu.mul(fpu[0], part<float>(word10, 0));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A258u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A258));
     part<float>(word10, 0) = float(fpu.pop());
     goto at9B98CB;
 at9B98C9:
      fpu.drop();
 at9B98CB:
     part<float>(wordC, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xD7A264u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
     part<float>(word20, 0) = float(fpu.pop());
     fpu.push(part<float>(wordC, 0));
     part<float>(word24, 0) = float(fpu.pop());
-    enter(c, entry - 0x24, 0x438B10u, 0x9B98E8u);  // Math_SubtractWrappedAngle
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCEC730u));
+    enter(c, entry - 0x24, game::exe::fn::math::turnBetween, game::exe::fn::ai::BSP_BotTaskBarrelRoll_Tick + 0x1A8);  // Math_SubtractWrappedAngle
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC730));
     part<float>(wordC, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(wordC, 0));
@@ -200,10 +200,10 @@ at9B98CB:
     { const u32 bits = wordC; x0 = {}; x0.u[0] = bits; }
     goto at9B9912;
 at9B9904:
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(wordC, 0);
 at9B9912:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     { const double left = x1.f[0], right = x0.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     wordC = x0.u[0];
     if (carry || zero) goto at9B9991;
@@ -243,20 +243,20 @@ at9B9991:
 at9B9993:
     fpu.push(part<float>(word10, 0));
     memory<u8>(esi + 0x2A4) = u8(u8(ebx));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     memory<float>(esi + 0x2A0) = float(fpu.pop());
     memory<u32>(esi + 0x2D4) = edi;
     if ((memory<u8>(esi + 0x26C) & u8(ebx)) == 0) goto at9B99BE;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x99B690u, 0x9B99BEu);  // BotTask_Retire
+    enter(c, entry - 0x1C, game::exe::fn::ai::BSP_BotTask_Retire, game::exe::fn::ai::BSP_BotTaskBarrelRoll_Tick + 0x27E);  // BotTask_Retire
 at9B99BE:
     ecx = memory<u32>(esi + 0x3F8);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
-    enter(c, entry - 0x1C, eax, 0x9B99CAu);
+    enter(c, entry - 0x1C, eax, game::exe::fn::ai::BSP_BotTaskBarrelRoll_Tick + 0x28A);
     if (u8(eax) == 0) goto at9B99D5;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x99B690u, 0x9B99D5u);  // BotTask_Retire
+    enter(c, entry - 0x1C, game::exe::fn::ai::BSP_BotTask_Retire, game::exe::fn::ai::BSP_BotTaskBarrelRoll_Tick + 0x295);  // BotTask_Retire
 at9B99D5:
     edi = word1C;
     esi = word18;
@@ -337,18 +337,18 @@ void BotTaskConditioned_Save(BotTaskConditioned* self, ArchiveWriterRef* archive
 }
 
 x32::Rep rows[] = {
-    {0x9B9140, "auto_ai", "BotTaskPullUp_Slot68", GAME_STDCALL(BotTaskPullUp_Slot68)},
-    {0x9B93D0, "auto_ai", "BotTaskConditioned_Tick", GAME_MEMBER(BotTaskConditioned_Tick)},
-    {0x9B93F0, "auto_ai", "BotTaskTightTurn_Slot68", GAME_MEMBER(BotTaskTightTurn_Slot68)},
-    {0x9B9420, "auto_ai", "BotTaskLeaveAlone_UpdateCruiseProfile", GAME_MEMBER(BotTaskLeaveAlone_UpdateCruiseProfile)},
-    {0x9B9480, "auto_ai", "BotTaskLeaveAlone_Flush", GAME_MEMBER(BotTaskLeaveAlone_Flush)},
-    {0x9B9590, "auto_ai", "BotTaskStop_StillValid", GAME_MEMBER(BotTaskStop_StillValid)},
-    {0x9B95D0, "auto_ai", "BotTaskStop_Tick", GAME_MEMBER(BotTaskStop_Tick)},
-    {0x9B9680, "auto_ai", "BotTaskManeuver_RollCompleted", GAME_MEMBER(BotTaskManeuver_RollCompleted)},
-    {0x9B9740, "auto_ai", "BotTaskBarrelRoll_Tick", enter_9B9740},
-    {0x9B99E0, "auto_ai", "BotTaskFlikFlak_Tick", GAME_MEMBER(BotTaskFlikFlak_Tick)},
-    {0x9B9CA0, "auto_ai", "BotTaskSplitS_Tick", GAME_MEMBER(BotTaskSplitS_Tick)},
-    {0x9B9EA0, "auto_ai", "BotTaskConditioned_Save", GAME_MEMBER(BotTaskConditioned_Save)},
+    {EXE_ROW(fn::ai::BotTaskPullUp_Slot68), "auto_ai", "BotTaskPullUp_Slot68", GAME_STDCALL(BotTaskPullUp_Slot68)},
+    {EXE_ROW(fn::ai::BotTaskConditioned_Tick), "auto_ai", "BotTaskConditioned_Tick", GAME_MEMBER(BotTaskConditioned_Tick)},
+    {EXE_ROW(fn::ai::BotTaskTightTurn_Slot68), "auto_ai", "BotTaskTightTurn_Slot68", GAME_MEMBER(BotTaskTightTurn_Slot68)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_UpdateCruiseProfile), "auto_ai", "BotTaskLeaveAlone_UpdateCruiseProfile", GAME_MEMBER(BotTaskLeaveAlone_UpdateCruiseProfile)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_Flush), "auto_ai", "BotTaskLeaveAlone_Flush", GAME_MEMBER(BotTaskLeaveAlone_Flush)},
+    {EXE_ROW(fn::ai::BotTaskStop_StillValid), "auto_ai", "BotTaskStop_StillValid", GAME_MEMBER(BotTaskStop_StillValid)},
+    {EXE_ROW(fn::ai::BotTaskStop_Tick), "auto_ai", "BotTaskStop_Tick", GAME_MEMBER(BotTaskStop_Tick)},
+    {EXE_ROW(fn::ai::BSP_BotTaskManeuver_RollCompleted), "auto_ai", "BotTaskManeuver_RollCompleted", GAME_MEMBER(BotTaskManeuver_RollCompleted)},
+    {s32(game::exe::fn::ai::BSP_BotTaskBarrelRoll_Tick), "auto_ai", "BotTaskBarrelRoll_Tick", enter_9B9740},
+    {EXE_ROW(fn::ai::BotTaskFlikFlak_Tick), "auto_ai", "BotTaskFlikFlak_Tick", GAME_MEMBER(BotTaskFlikFlak_Tick)},
+    {EXE_ROW(fn::ai::BotTaskSplitS_Tick), "auto_ai", "BotTaskSplitS_Tick", GAME_MEMBER(BotTaskSplitS_Tick)},
+    {EXE_ROW(fn::ai::BSP_BotTaskConditioned_Save), "auto_ai", "BotTaskConditioned_Save", GAME_MEMBER(BotTaskConditioned_Save)},
 };
 extern "C" const x32::Fn k3a_009B9EA0 = GAME_MEMBER(BotTaskConditioned_Save); extern "C" void k3_009B9EA0(x32::Cpu& c) { k3a_009B9EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B9680 = GAME_MEMBER(BotTaskManeuver_RollCompleted); extern "C" void k3_009B9680(x32::Cpu& c) { k3a_009B9680(c); }   // K3 direct target

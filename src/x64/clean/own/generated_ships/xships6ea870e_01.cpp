@@ -48,12 +48,12 @@ float Math_MaxFloatInt(Math* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x6EA870, "auto_ships", "DummySubmarineClass_Construct", GAME_MEMBER(DummySubmarineClass_Construct)},
-    {0x6EA8A0, "auto_ships", "function_6EA8A0", GAME_STDCALL(function_6EA8A0)},
-    {0x6F1EE0, "auto_ships", "Object764_EnterCriticalSection", GAME_MEMBER(Object764_EnterCriticalSection)},
-    {0x6F1F00, "auto_ships", "Object764_LeaveCriticalSection", GAME_MEMBER(Object764_LeaveCriticalSection)},
-    {0x6F22B0, "auto_ships", "Math_MinFloatInt", GAME_MEMBER(Math_MinFloatInt)},
-    {0x6F22F0, "auto_ships", "Math_MaxFloatInt", GAME_MEMBER(Math_MaxFloatInt)},
+    {EXE_ROW(fn::shotClass::makeDummySubmarine), "auto_ships", "DummySubmarineClass_Construct", GAME_MEMBER(DummySubmarineClass_Construct)},
+    {EXE_ROW(fn::ships::function_6EA8A0), "auto_ships", "function_6EA8A0", GAME_STDCALL(function_6EA8A0)},
+    {EXE_ROW(fn::other::BSP_Object764_EnterCriticalSection), "auto_ships", "Object764_EnterCriticalSection", GAME_MEMBER(Object764_EnterCriticalSection)},
+    {EXE_ROW(fn::other::BSP_Object764_LeaveCriticalSection), "auto_ships", "Object764_LeaveCriticalSection", GAME_MEMBER(Object764_LeaveCriticalSection)},
+    {EXE_ROW(fn::ships::Math_MinFloatInt), "auto_ships", "Math_MinFloatInt", GAME_MEMBER(Math_MinFloatInt)},
+    {EXE_ROW(fn::ships::Math_MaxFloatInt), "auto_ships", "Math_MaxFloatInt", GAME_MEMBER(Math_MaxFloatInt)},
 };
 extern "C" const x32::Fn k3a_006F1EE0 = GAME_MEMBER(Object764_EnterCriticalSection); extern "C" void k3_006F1EE0(x32::Cpu& c) { k3a_006F1EE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F1F00 = GAME_MEMBER(Object764_LeaveCriticalSection); extern "C" void k3_006F1F00(x32::Cpu& c) { k3a_006F1F00(c); }   // K3 direct target

@@ -61,8 +61,8 @@ bool LuaObject_IsVector3Table(LuaObject* self) {
         }
         exe::NativeString_Assign(&string, exe::LuaObject_GetString(&luaObject));
         auto* characters = string.characters.get();
-        if ((!characters || exe::stricmp(characters, 0xceb488) != 0) && !exe::NativeString_EqualsCStringInsensitive(&string, 0xd045f8)) {
-            isUnbound = exe::NativeString_EqualsCStringInsensitive(&string, 0xcfd718);
+        if ((!characters || exe::stricmp(characters, s32(game::exe::var::rdata::rdata_CEB488)) != 0) && !exe::NativeString_EqualsCStringInsensitive(&string, s32(game::exe::var::rdata::rdata_D045F8))) {
+            isUnbound = exe::NativeString_EqualsCStringInsensitive(&string, s32(game::exe::var::rdata::rdata_CFD718));
             if (u8(isUnbound) == 0) {
                 if (!characters) {
                     exe::LuaObject_Destruct(&luaObject, exe::LuaObject_Destruct(&luaObject2, isUnbound));
@@ -95,9 +95,9 @@ bool LuaObject_IsVector3Table(LuaObject* self) {
 }
 
 x32::Rep rows[] = {
-    {0x88B6D0, "auto_script", "named_message_e2_construct", GAME_MEMBER(named_message_e2_construct)},
-    {0x88B7B0, "auto_script", "named_message_e7_construct", GAME_MEMBER(named_message_e7_construct)},
-    {0x88B840, "auto_script", "LuaObject_IsVector3Table", GAME_MEMBER(LuaObject_IsVector3Table)},
+    {EXE_ROW(fn::script::named_message_e2_construct), "auto_script", "named_message_e2_construct", GAME_MEMBER(named_message_e2_construct)},
+    {EXE_ROW(fn::other::named_message_e7_construct_0088b7b0), "auto_script", "named_message_e7_construct", GAME_MEMBER(named_message_e7_construct)},
+    {EXE_ROW(fn::luaObject::isVector3Table), "auto_script", "LuaObject_IsVector3Table", GAME_MEMBER(LuaObject_IsVector3Table)},
 };
 extern "C" const x32::Fn k3a_0088B7B0 = GAME_MEMBER(named_message_e7_construct); extern "C" void k3_0088B7B0(x32::Cpu& c) { k3a_0088B7B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0088B840 = GAME_MEMBER(LuaObject_IsVector3Table); extern "C" void k3_0088B840(x32::Cpu& c) { k3a_0088B840(c); }   // K3 direct target

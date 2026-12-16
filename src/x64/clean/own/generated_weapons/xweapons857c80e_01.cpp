@@ -40,7 +40,7 @@ void enter_859950(Cpu& c) {
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x5C);
     word30 = 6;
-    enter(c, entry - 0x30, edx, 0x859968u);
+    enter(c, entry - 0x30, edx, game::exe::fn::weapons::gun_build_sync_delta_00859950 + 0x18);
     if (u8(eax) != 0) goto at859A19;
 at859970:
     word30 = ebx;
@@ -57,11 +57,11 @@ at859985:
 at859988:
     ecx = memory<u32>(esi + 0x3C);
     word3C = eax;
-    enter(c, entry - 0x3C, 0x927850u, 0x859991u);  // UnitHasRoleSlotValue
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_UnitHasRoleSlotValue, game::exe::fn::weapons::gun_build_sync_delta_00859950 + 0x41);  // UnitHasRoleSlotValue
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     part<u8>(arg1, 0) = u8(u8(eax));
     word28 = x0.u[0];
-    { const u32 bits = memory<u32>(0xCFFD60u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFFD60); x0 = {}; x0.u[0] = bits; }
     eax = 0xC8u;
     word3C = eax;
     eax = word28;
@@ -69,7 +69,7 @@ at859988:
     ecx = 0x14u;
     word44 = ecx;
     word20 = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE3950u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3950); x0 = {}; x0.u[0] = bits; }
     edx = ecx - 0xA;
     edi = ecx - 0x11;
     ebx = ecx - 0x13;
@@ -78,7 +78,7 @@ at859988:
     word4C = edx;
     word18 = x0.u[0];
     edx = word18;
-    { const u32 bits = memory<u32>(0xCE3AE8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3AE8); x0 = {}; x0.u[0] = bits; }
     word50 = edx;
     edx = arg1;
     word54 = edi;
@@ -93,7 +93,7 @@ at859988:
     word64 = edx;
     word68 = ebp;
     word6C = esi;
-    enter(c, entry - 0x6C, 0x77B280u, 0x859A13u);  // Replication_BuildSyncDelta
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_Replication_BuildSyncDelta, game::exe::fn::weapons::gun_build_sync_delta_00859950 + 0xC3);  // Replication_BuildSyncDelta
     edi = word38;
     ebp = word34;
     ebx = word30;
@@ -148,12 +148,12 @@ bool TMPL_VectorAt48_IsNonEmpty(Object_10* self) {
 }
 
 x32::Rep rows[] = {
-    {0x857C80, "auto_weapons", "TorpedoBoat_SEntityInit", GAME_MEMBER(TorpedoBoat_SEntityInit)},
-    {0x859950, "auto_weapons", "gun_build_sync_delta", enter_859950},
-    {0x859A20, "auto_weapons", "TurningGun_WriteAimSnapshotFields", GAME_MEMBER(TurningGun_WriteAimSnapshotFields)},
-    {0x85A130, "auto_weapons", "TurningGun_DebugDumpFields", GAME_MEMBER(TurningGun_DebugDumpFields)},
-    {0x862630, "auto_weapons", "function_862630", GAME_MEMBER(function_862630)},
-    {0x862C00, "auto_weapons", "TMPL_VectorAt48_IsNonEmpty", GAME_MEMBER(TMPL_VectorAt48_IsNonEmpty)},
+    {EXE_ROW(fn::weapons::TorpedoBoat_SEntityInit), "auto_weapons", "TorpedoBoat_SEntityInit", GAME_MEMBER(TorpedoBoat_SEntityInit)},
+    {s32(game::exe::fn::weapons::gun_build_sync_delta_00859950), "auto_weapons", "gun_build_sync_delta", enter_859950},
+    {EXE_ROW(fn::weapons::TurningGun_WriteAimSnapshotFields), "auto_weapons", "TurningGun_WriteAimSnapshotFields", GAME_MEMBER(TurningGun_WriteAimSnapshotFields)},
+    {EXE_ROW(fn::saved::writeTurningGun), "auto_weapons", "TurningGun_DebugDumpFields", GAME_MEMBER(TurningGun_DebugDumpFields)},
+    {EXE_ROW(fn::weapons::function_862630), "auto_weapons", "function_862630", GAME_MEMBER(function_862630)},
+    {EXE_ROW(fn::sight::hasPoints), "auto_weapons", "TMPL_VectorAt48_IsNonEmpty", GAME_MEMBER(TMPL_VectorAt48_IsNonEmpty)},
 };
 const bool installed = install(rows);
 }  // namespace

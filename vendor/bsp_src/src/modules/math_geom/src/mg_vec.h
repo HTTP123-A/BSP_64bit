@@ -202,8 +202,8 @@ template <class E> inline u32 static_color(E& e, u32 flag, u32 col, const mgf::V
     }
     return col;
 }
-template <class E> inline u32 color_grey_4f9d80(E& e) { return static_color(e, 0xE18D74, 0xE18D64, mgf::kColorGrey); }
-template <class E> inline u32 color_white_59adc0(E& e) { return static_color(e, 0xE19528, 0xE19518, mgf::kColorWhite); }
+template <class E> inline u32 color_grey_4f9d80(E& e) { return static_color(e, ::game::exe::var::data::data_E18D74, ::game::exe::var::data::data_E18D64, mgf::kColorGrey); }
+template <class E> inline u32 color_white_59adc0(E& e) { return static_color(e, ::game::exe::var::data::data_E19528, ::game::exe::var::data::data_E19518, mgf::kColorWhite); }
 
 // 00569E40 BSP_Math_RemapLinear (ecx = &x, edx = &y, [4] = &a, [8] = &b, [C] = &c; ret 0Ch) -> ST0
 template <class R, class E> inline float remap_569e40(E& e, u32 px, u32 py, u32 pa, u32 pb, u32 pc) {

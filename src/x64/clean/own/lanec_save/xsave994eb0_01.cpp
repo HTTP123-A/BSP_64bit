@@ -1,6 +1,7 @@
 // xsave994eb0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave994eb0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsave994eb0 {
@@ -82,7 +83,7 @@ void enter_99B720(Cpu& c) {
     using namespace plain;
     const Fpu fpu{c};
     const u32 entry = c.esp;
-    fpu.push(memory<float>(0xD7A260u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
     c.esp = entry + 4; return;
 }
 
@@ -168,10 +169,10 @@ void enter_9A2710(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x9A2440u, 0x9A2718u);  // BotApproachCloseToShip_DestructBody
+    enter(c, entry - 4, game::exe::fn::ships::BSP_BotApproachCloseToShip_DestructBody, game::exe::fn::shared::fn_9A2710 + 0x8);  // BotApproachCloseToShip_DestructBody
     if ((part<u8>(arg1, 0) & 1) == 0) goto at9A2728;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x9A2725u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_9A2710 + 0x15);  // _free
 at9A2728:
     eax = esi;
     esi = word4;
@@ -223,10 +224,10 @@ void enter_9A2F20(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x9A2DF0u, 0x9A2F28u);  // BotTaskCloseToShip_DestructBody
+    enter(c, entry - 4, game::exe::fn::ships::BSP_BotTaskCloseToShip_DestructBody, game::exe::fn::shared::fn_9A2F20 + 0x8);  // BotTaskCloseToShip_DestructBody
     if ((part<u8>(arg1, 0) & 1) == 0) goto at9A2F38;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x9A2F35u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_9A2F20 + 0x15);  // _free
 at9A2F38:
     eax = esi;
     esi = word4;
@@ -237,30 +238,32 @@ at9A2F38:
 void enter_99C3C0(Cpu& c) { enterPrivate(c, 1, [&] { return Bot_LeadPointOnTarget(incoming<Bot*>(c.ecx), incoming<s32>(c.eax), incomingArgument<EntityPose*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x994EB0, "lanec_save", "ContentPackageList_Slot7Noop", GAME_STDCALL(ContentPackageList_Slot7Noop)},
-    {0x994EC0, "lanec_save", "ContentPackageList_Slot8Noop", GAME_STDCALL(ContentPackageList_Slot8Noop)},
-    {0x994ED0, "lanec_save", "ContentPackageList_Slot9Noop", GAME_STDCALL(ContentPackageList_Slot9Noop)},
-    {0x994EE0, "lanec_save", "ContentPackageList_Slot10Noop", GAME_STDCALL(ContentPackageList_Slot10Noop)},
-    {0x9960E0, "lanec_save", "BotConditionSimpleTimed_ScalarDelete", GAME_MEMBER(BotConditionSimpleTimed_ScalarDelete)},
-    {0x999610, "lanec_save", "PilotBot_GetAimBulletThrowMul", GAME_MEMBER(PilotBot_GetAimBulletThrowMul)},
-    {0x9999F0, "lanec_save", "validate_PilotBot_parameters", GAME_STDCALL(validate_PilotBot_parameters)},
-    {0x999A80, "lanec_save", "PilotParkPredicate_ScalarDelete", GAME_MEMBER(PilotParkPredicate_ScalarDelete)},
-    {0x99A010, "lanec_save", "thunk_BSP_ObserverLink_DestroyBase", GAME_MEMBER(thunk_BSP_ObserverLink_DestroyBase)},
-    {0x99B1B0, "lanec_save", "Plane_CommandBandRepairIfControlled", GAME_MEMBER(Plane_CommandBandRepairIfControlled)},
-    {0x99B6E0, "lanec_save", "function_99B6E0", GAME_STDCALL(function_99B6E0)},
-    {0x99B6F0, "lanec_save", "function_99B6F0", GAME_STDCALL(function_99B6F0)},
-    {0x99B700, "lanec_save", "function_99B700", GAME_STDCALL(function_99B700)},
-    {0x99B720, "lanec_save", "sub_99B720", enter_99B720},
-    {0x99B730, "lanec_save", "function_99B730", GAME_STDCALL(function_99B730)},
-    {0x99C3C0, "lanec_save", "Bot_LeadPointOnTarget", enter_99C3C0},
-    {0x9A2710, "lanec_save", "sub_9A2710", enter_9A2710},
-    {0x9A2890, "lanec_save", "BotTaskCloseToShip_GetTypeId", GAME_STDCALL(BotTaskCloseToShip_GetTypeId)},
-    {0x9A28A0, "lanec_save", "Closetoship_GetTypeName", GAME_STDCALL(Closetoship_GetTypeName)},
-    {0x9A28C0, "lanec_save", "BotTaskCloseToShip_VSlot30_ReturnTrue", GAME_STDCALL(BotTaskCloseToShip_VSlot30_ReturnTrue)},
-    {0x9A29B0, "lanec_save", "BotTaskCloseToShip_SetState", GAME_MEMBER(BotTaskCloseToShip_SetState)},
-    {0x9A2B90, "lanec_save", "BotTaskCloseToShip_GetTargetPoint", GAME_MEMBER(BotTaskCloseToShip_GetTargetPoint)},
-    {0x9A2F20, "lanec_save", "sub_9A2F20", enter_9A2F20},
+    {EXE_ROW(fn::save::ContentPackageList_Slot7Noop), "lanec_save", "ContentPackageList_Slot7Noop", GAME_STDCALL(ContentPackageList_Slot7Noop)},
+    {EXE_ROW(fn::save::ContentPackageList_Slot8Noop), "lanec_save", "ContentPackageList_Slot8Noop", GAME_STDCALL(ContentPackageList_Slot8Noop)},
+    {EXE_ROW(fn::save::ContentPackageList_Slot9Noop), "lanec_save", "ContentPackageList_Slot9Noop", GAME_STDCALL(ContentPackageList_Slot9Noop)},
+    {EXE_ROW(fn::save::ContentPackageList_Slot10Noop), "lanec_save", "ContentPackageList_Slot10Noop", GAME_STDCALL(ContentPackageList_Slot10Noop)},
+    {EXE_ROW(fn::save::BotConditionSimpleTimed_ScalarDelete), "lanec_save", "BotConditionSimpleTimed_ScalarDelete", GAME_MEMBER(BotConditionSimpleTimed_ScalarDelete)},
+    {EXE_ROW(fn::save::PilotBot_GetAimBulletThrowMul), "lanec_save", "PilotBot_GetAimBulletThrowMul", GAME_MEMBER(PilotBot_GetAimBulletThrowMul)},
+    {EXE_ROW(fn::save::validate_PilotBot_parameters), "lanec_save", "validate_PilotBot_parameters", GAME_STDCALL(validate_PilotBot_parameters)},
+    {EXE_ROW(fn::save::PilotParkPredicate_ScalarDelete), "lanec_save", "PilotParkPredicate_ScalarDelete", GAME_MEMBER(PilotParkPredicate_ScalarDelete)},
+    {EXE_ROW(fn::other::thunk_BSP_ObserverLink_DestroyBase_0099a010), "lanec_save", "thunk_BSP_ObserverLink_DestroyBase", GAME_MEMBER(thunk_BSP_ObserverLink_DestroyBase)},
+    {EXE_ROW(fn::save::Plane_CommandBandRepairIfControlled), "lanec_save", "Plane_CommandBandRepairIfControlled", GAME_MEMBER(Plane_CommandBandRepairIfControlled)},
+    {EXE_ROW(fn::AI::fn_99B6E0), "lanec_save", "function_99B6E0", GAME_STDCALL(function_99B6E0)},
+    {EXE_ROW(fn::save::function_99B6F0), "lanec_save", "function_99B6F0", GAME_STDCALL(function_99B6F0)},
+    {EXE_ROW(fn::save::function_99B700), "lanec_save", "function_99B700", GAME_STDCALL(function_99B700)},
+    {s32(game::exe::fn::shot::rocketWait), "lanec_save", "sub_99B720", enter_99B720},
+    {EXE_ROW(fn::save::function_99B730), "lanec_save", "function_99B730", GAME_STDCALL(function_99B730)},
+    {s32(game::exe::fn::ai::BSP_Bot_LeadPointOnTarget), "lanec_save", "Bot_LeadPointOnTarget", enter_99C3C0},
+    {s32(game::exe::fn::shared::fn_9A2710), "lanec_save", "sub_9A2710", enter_9A2710},
+    {EXE_ROW(fn::save::BotTaskCloseToShip_GetTypeId), "lanec_save", "BotTaskCloseToShip_GetTypeId", GAME_STDCALL(BotTaskCloseToShip_GetTypeId)},
+    {EXE_ROW(fn::save::Closetoship_GetTypeName), "lanec_save", "Closetoship_GetTypeName", GAME_STDCALL(Closetoship_GetTypeName)},
+    {EXE_ROW(fn::save::BotTaskCloseToShip_VSlot30_ReturnTrue), "lanec_save", "BotTaskCloseToShip_VSlot30_ReturnTrue", GAME_STDCALL(BotTaskCloseToShip_VSlot30_ReturnTrue)},
+    {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_SetState), "lanec_save", "BotTaskCloseToShip_SetState", GAME_MEMBER(BotTaskCloseToShip_SetState)},
+    {EXE_ROW(fn::save::BotTaskCloseToShip_GetTargetPoint), "lanec_save", "BotTaskCloseToShip_GetTargetPoint", GAME_MEMBER(BotTaskCloseToShip_GetTargetPoint)},
+    {s32(game::exe::fn::shared::fn_9A2F20), "lanec_save", "sub_9A2F20", enter_9A2F20},
 };
+extern "C" const x32::Fn k3a_0099B6E0 = GAME_STDCALL(function_99B6E0); extern "C" void k3_0099B6E0(x32::Cpu& c) { k3a_0099B6E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A29B0 = GAME_MEMBER(BotTaskCloseToShip_SetState); extern "C" void k3_009A29B0(x32::Cpu& c) { k3a_009A29B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

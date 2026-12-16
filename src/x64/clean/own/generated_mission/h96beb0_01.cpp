@@ -17,7 +17,7 @@ void TreeIterator_AddDistance(Tree* tree, TreeNode* first, Tree* /*sameTree*/, T
 }
 
 x32::Rep rows[] = {
-    {0x96BEB0, "auto_mission", "TreeIterator_AddDistance", GAME_CDECL(TreeIterator_AddDistance)},
+    {EXE_ROW(fn::mission::TreeIterator_AddDistance), "auto_mission", "TreeIterator_AddDistance", GAME_CDECL(TreeIterator_AddDistance)},
 };
 extern "C" const x32::Fn k3a_0096BEB0 = GAME_CDECL(TreeIterator_AddDistance); extern "C" void k3_0096BEB0(x32::Cpu& c) { k3a_0096BEB0(c); }   // K3 direct target
 const bool installed = install(rows);

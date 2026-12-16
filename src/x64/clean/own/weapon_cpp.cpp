@@ -48,7 +48,6 @@ const x32::GuiRow kRows[] = {
     X64_GUI_ROW(0x8FFA20, CC_FASTCALL, weapon_cpp::gunners::spotCrewStep, "GunBot_TurretAimAndFireTick", 0, 0x00),
     X64_GUI_ROW(0x8FEF40, CC_FASTCALL, weapon_cpp::gunners::holdTriggerFor, "GunBot_DebouncedTrigger", 0, 0x00),
     X64_GUI_ROW(0x84B380, CC_FASTCALL, weapon_cpp::hit_test::meetSea, "Projectile_TraceWaterSurfaceEntry", 0, 0x00),
-    X64_GUI_ROW(0x84BF00, CC_FASTCALL, weapon_cpp::hit_test::testLines, "Projectile_TraceSegmentAndImpact", 0, 0x00),
     X64_GUI_ROW(0x84C430, CC_FASTCALL, weapon_cpp::hit_test::test, "Projectile_SweepStepSegment", 0, 0x00),
     X64_GUI_ROW(0x6E65C0, CC_FASTCALL, weapon_cpp::shells::fall, "Projectile_ApplyGravity", 0, 0x00),
     X64_GUI_ROW(0x6E65F0, CC_FASTCALL, weapon_cpp::shells::slowDown, "Projectile_ApplyWaterDrag", 0, 0x00),

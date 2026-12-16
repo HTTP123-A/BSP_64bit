@@ -85,13 +85,13 @@ void ShaderBuilder_AppendVertexInputDecode(ShaderBuilder* self) {
             const s32 value = i * 4;
             exe::ShaderField_ConstructComponentSwizzle(at<s32>(self->field_4.block, value), &string);
             auto* characters = string.characters.get();
-            if (!characters) characters = pointer<char>(0x108D6F2);
+            if (!characters) characters = pointer<char>(game::exe::var::data::data_108D6F2);
             auto* block = self->field_4.block.get();
             s32 value2 = at<s32>(pointer<u8>(at<s32>(block, value)), 4);
             auto* p = as<Ref<Object_19>>(&block->items_0[value]);
-            if (value2 == 0) value2 = 0x108d6f2;
+            if (value2 == 0) value2 = game::exe::var::data::data_108D6F2;
             s32 value_4 = (*p)->field_4;
-            if (value_4 == 0) value_4 = 0x108d6f2;
+            if (value_4 == 0) value_4 = game::exe::var::data::data_108D6F2;
             exe::ShaderSource_AppendFormattedLine(&self->field_4C, kText_IN_s_IN_s_cVtxElemScale_i_s_cVtxElemOffs, value_4, value2, i, characters, i, characters);
             string.destroy();
         }
@@ -269,17 +269,17 @@ s32 CameraParser_DeleteSecondary(CameraParser* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xB1BF40, "auto_camera_and_input", "RenderCommand_GetCamera", GAME_MEMBER(RenderCommand_GetCamera)},
-    {0xB285A0, "auto_camera_and_input", "Renderer_PrepareCamera", GAME_MEMBER(Renderer_PrepareCamera)},
-    {0xB35820, "auto_camera_and_input", "ShaderBuilder_AppendVertexInputDecode", GAME_MEMBER(ShaderBuilder_AppendVertexInputDecode)},
-    {0xB35930, "auto_camera_and_input", "ShaderBuilder_AppendVertexInputs", GAME_MEMBER(ShaderBuilder_AppendVertexInputs)},
-    {0xB40520, "auto_camera_and_input", "NativeInstanceGeneratorBinding_Construct_Unreferenced", GAME_MEMBER(NativeInstanceGeneratorBinding_Construct_Unreferenced)},
-    {0xB41710, "auto_camera_and_input", "DestroyNativeInstanceGeneratorBinding", GAME_MEMBER(DestroyNativeInstanceGeneratorBinding)},
-    {0xB41780, "auto_camera_and_input", "InstanceGeneratorBinding_SetGenerator", GAME_MEMBER(InstanceGeneratorBinding_SetGenerator)},
-    {0xB6FDF0, "auto_camera_and_input", "Camera_SetRenderModeAndMask", GAME_MEMBER(Camera_SetRenderModeAndMask)},
-    {0xB78170, "auto_camera_and_input", "TypeInfo_InitializeCameraAnimator", GAME_MEMBER(TypeInfo_InitializeCameraAnimator)},
-    {0xB78990, "auto_camera_and_input", "ResourceInstance_GetCameraBindingRange", GAME_MEMBER(ResourceInstance_GetCameraBindingRange)},
-    {0xB7DC60, "auto_camera_and_input", "CameraParser_DeleteSecondary", GAME_MEMBER(CameraParser_DeleteSecondary)},
+    {EXE_ROW(fn::render::BSP_RenderCommand_GetCamera), "auto_camera_and_input", "RenderCommand_GetCamera", GAME_MEMBER(RenderCommand_GetCamera)},
+    {EXE_ROW(fn::camera_and_input::Renderer_PrepareCamera), "auto_camera_and_input", "Renderer_PrepareCamera", GAME_MEMBER(Renderer_PrepareCamera)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendVertexInputDecode), "auto_camera_and_input", "ShaderBuilder_AppendVertexInputDecode", GAME_MEMBER(ShaderBuilder_AppendVertexInputDecode)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendVertexInputs), "auto_camera_and_input", "ShaderBuilder_AppendVertexInputs", GAME_MEMBER(ShaderBuilder_AppendVertexInputs)},
+    {EXE_ROW(fn::camera_and_input::NativeInstanceGeneratorBinding_Construct_Unrefer), "auto_camera_and_input", "NativeInstanceGeneratorBinding_Construct_Unreferenced", GAME_MEMBER(NativeInstanceGeneratorBinding_Construct_Unreferenced)},
+    {EXE_ROW(fn::camera_and_input::DestroyNativeInstanceGeneratorBinding), "auto_camera_and_input", "DestroyNativeInstanceGeneratorBinding", GAME_MEMBER(DestroyNativeInstanceGeneratorBinding)},
+    {EXE_ROW(fn::camera::BSP_InstanceGeneratorBinding_SetGenerator), "auto_camera_and_input", "InstanceGeneratorBinding_SetGenerator", GAME_MEMBER(InstanceGeneratorBinding_SetGenerator)},
+    {EXE_ROW(fn::render::BSP_Camera_SetRenderModeAndMask), "auto_camera_and_input", "Camera_SetRenderModeAndMask", GAME_MEMBER(Camera_SetRenderModeAndMask)},
+    {EXE_ROW(fn::models::BSP_TypeInfo_InitializeCameraAnimator), "auto_camera_and_input", "TypeInfo_InitializeCameraAnimator", GAME_MEMBER(TypeInfo_InitializeCameraAnimator)},
+    {EXE_ROW(fn::camera::BSP_ResourceInstance_GetCameraBindingRange), "auto_camera_and_input", "ResourceInstance_GetCameraBindingRange", GAME_MEMBER(ResourceInstance_GetCameraBindingRange)},
+    {EXE_ROW(fn::camera_and_input::CameraParser_DeleteSecondary), "auto_camera_and_input", "CameraParser_DeleteSecondary", GAME_MEMBER(CameraParser_DeleteSecondary)},
 };
 extern "C" const x32::Fn k3a_00B35820 = GAME_MEMBER(ShaderBuilder_AppendVertexInputDecode); extern "C" void k3_00B35820(x32::Cpu& c) { k3a_00B35820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B35930 = GAME_MEMBER(ShaderBuilder_AppendVertexInputs); extern "C" void k3_00B35930(x32::Cpu& c) { k3a_00B35930(c); }   // K3 direct target

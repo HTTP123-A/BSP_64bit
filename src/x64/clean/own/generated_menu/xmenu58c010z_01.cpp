@@ -198,7 +198,7 @@ void MainMenu_BuildMissionDetailPage(MainMenu* self) {
     callVirtual(pointer<void>(part<s32>(self->items_134, 528)), 13, {1});
     auto* selectedMission2 = exe::MainMenu_GetSelectedMission();
     if (selectedMission2->field_30 == 0) {
-        exe::GuiText_SetLocalisedCString(self->guiText_3B8, p, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(self->guiText_3B8, p, s32(game::exe::var::strings::empty), 1);
     }
     else {
         auto* selectedMission3 = exe::MainMenu_GetSelectedMission();
@@ -214,7 +214,7 @@ void MainMenu_BuildMissionDetailPage(MainMenu* self) {
     exe::GuiMovie_SetSource(part<s32>(self->items_134, 520), &selectedMission4->field_40, 1);
     exe::GuiMovie_Start(part<s32>(self->items_134, 520));
     if (self->field_570 == 0) {
-        exe::NativeString_Assign(advance(&string, 20), exe::GameSettings_GetVoiceLanguageName(0xF88980u, p));
+        exe::NativeString_Assign(advance(&string, 20), exe::GameSettings_GetVoiceLanguageName(game::exe::var::settingsObject, p));
         string.construct(pointer<char>(kText_streamed_dialogs));
         advance(&string, 8)->construct(pointer<char>(kText_sound_messages));
         const s32 value20 = at<s32>(&string, 12);
@@ -233,10 +233,10 @@ void MainMenu_BuildMissionDetailPage(MainMenu* self) {
         advance(&string, 20)->destroy();
     }
     g_E08874 = 9;
-    advance(&string, 36)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 36)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string, 44)->construct(pointer<char>(kText_globals_back));
-    advance(&string, 60)->construct(pointer<char>(0xCE3A0Cu));
-    advance(&string, 28)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 60)->construct(pointer<char>(game::exe::var::strings::empty));
+    advance(&string, 28)->construct(pointer<char>(game::exe::var::strings::empty));
     string.construct(pointer<char>(kText_globals_continue));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, -94, &string, 0, 0, advance(&string, 28), 1, 0, advance(&string, 60), 1, -93, advance(&string, 44), 2, 0, advance(&string, 36), 1);
@@ -250,7 +250,7 @@ void MainMenu_BuildMissionDetailPage(MainMenu* self) {
     callVirtual(self->field_41C.get(), 13, {0});
     callVirtual(pointer<void>(part<s32>(self->items_134, 132)), 13, {0});
     exe::GuiListbox_ClearRows(part<s32>(self->items_134, 132));
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::MainMenuCommandBar_SetHelpLine(g_E1930C, &string);
     string.destroy();
     pointer<u8>(part<s32>(self->items_134, 132))[329] = 1;
@@ -265,7 +265,7 @@ void MainMenu_BuildMissionDetailPage(MainMenu* self) {
 }
 
 x32::Rep rows[] = {
-    {0x58C010, "auto_menu", "MainMenu_BuildMissionDetailPage", GAME_MEMBER(MainMenu_BuildMissionDetailPage)},
+    {EXE_ROW(fn::mainMenu::buildMissionDetailPage), "auto_menu", "MainMenu_BuildMissionDetailPage", GAME_MEMBER(MainMenu_BuildMissionDetailPage)},
 };
 const bool installed = install(rows);
 }  // namespace

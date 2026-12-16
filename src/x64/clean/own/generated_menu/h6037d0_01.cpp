@@ -32,7 +32,7 @@ void HudPauseScreen_UpdateHints(HudPauseScreen* self) {
                 Ref<char> local{};
                 local.address = 0;
                 String string4{};
-                exe::NativeString_Assign(&string4, 0xce3a0c);
+                exe::NativeString_Assign(&string4, s32(game::exe::var::strings::empty));
                 char* characters2 = pointer<char>(at<s32>(pointer<u8>(part<s32>(object->items_1, 3)), 0));
                 String string2{};
                 string2.length = addressOf(object);
@@ -58,7 +58,7 @@ void HudPauseScreen_UpdateHints(HudPauseScreen* self) {
                 auto* singleton = exe::AwardTracker_GetSingleton(p2);
                 exe::PooledStringList_CopyConstruct(&pooledStringList, exe::STL_StringMapCI_Subscript(advance(singleton, 148), exe::function_5FF5D0(object, &local)));
                 String string3{};
-                exe::NativeString_Assign(&string3, 0xce3a0c);
+                exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                 struct { HintDefinition part; u8 rest[296]; } hintDefinition_{};
                 HintDefinition& hintDefinition = hintDefinition_.part;
                 exe::function_5FD650(&hintDefinition);
@@ -110,7 +110,7 @@ void HudPauseScreen_UpdateHints(HudPauseScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6037D0, "auto_menu", "HudPauseScreen_UpdateHints", GAME_MEMBER(HudPauseScreen_UpdateHints)},
+    {EXE_ROW(fn::hud::BSP_HudPauseScreen_UpdateHints), "auto_menu", "HudPauseScreen_UpdateHints", GAME_MEMBER(HudPauseScreen_UpdateHints)},
 };
 const bool installed = install(rows);
 }  // namespace

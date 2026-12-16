@@ -27,7 +27,7 @@ void ReconSubscription_Save(ReconSubscription* self, ArchiveWriter* archiveWrite
     Object_6 local{};
     local.field_0 = 0;
     s32 value_8 = self->field_8;
-    if (value_8 == 0) value_8 = 0xf8a0c8;
+    if (value_8 == 0) value_8 = game::exe::var::data::data_F8A0C8;
     local.field_4 = value_8;
     callVirtual(archiveWriter, 3, {0, kText_callback, local.field_0, local.field_4});
     exe::ArchiveWriter_SaveEntitySet(archiveWriter, &self->entity, 0, kText_entity);
@@ -61,12 +61,12 @@ void ShipLandedSubscription_Load(ShipLandedSubscription* self, ArchiveReader* ar
 }
 
 x32::Rep rows[] = {
-    {0x965790, "auto_ships", "function_965790", GAME_MEMBER(function_965790)},
-    {0x968060, "auto_ships", "HitChannelShipKey_Construct", GAME_MEMBER(HitChannelShipKey_Construct)},
-    {0x96E790, "auto_ships", "ReconSubscription_Save", GAME_MEMBER(ReconSubscription_Save)},
-    {0x972450, "auto_ships", "ReconSubscription_Load", GAME_MEMBER(ReconSubscription_Load)},
-    {0x9729A0, "auto_ships", "RepairSubscription_Load", GAME_MEMBER(RepairSubscription_Load)},
-    {0x972F80, "auto_ships", "ShipLandedSubscription_Load", GAME_MEMBER(ShipLandedSubscription_Load)},
+    {EXE_ROW(fn::ships::function_965790), "auto_ships", "function_965790", GAME_MEMBER(function_965790)},
+    {EXE_ROW(fn::ships::HitChannelShipKey_Construct), "auto_ships", "HitChannelShipKey_Construct", GAME_MEMBER(HitChannelShipKey_Construct)},
+    {EXE_ROW(fn::ships::ReconSubscription_Save), "auto_ships", "ReconSubscription_Save", GAME_MEMBER(ReconSubscription_Save)},
+    {EXE_ROW(fn::ships::ReconSubscription_Load), "auto_ships", "ReconSubscription_Load", GAME_MEMBER(ReconSubscription_Load)},
+    {EXE_ROW(fn::ships::RepairSubscription_Load), "auto_ships", "RepairSubscription_Load", GAME_MEMBER(RepairSubscription_Load)},
+    {EXE_ROW(fn::ships::ShipLandedSubscription_Load), "auto_ships", "ShipLandedSubscription_Load", GAME_MEMBER(ShipLandedSubscription_Load)},
 };
 const bool installed = install(rows);
 }  // namespace

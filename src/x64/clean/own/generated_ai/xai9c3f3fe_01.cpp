@@ -63,7 +63,7 @@ void BotStateDiveBombAttackRun_Tick(BotStateDiveBombAttackRun* self, float x1) {
     float x3 = 1.4e+03f - entityPose_4->field_100;
     if (5e+01f > x3) x3 = 5e+01f;
     auto* child_03 = pilotBot->field_0.get();
-    const float interpolateClamped = exe::Math_InterpolateClamped(0x3dcccccd, 0x3ecccccd, 0x3eb33333, 1.0f, x3 / x2);
+    const float interpolateClamped = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), s32(floatBits(0.4f)), s32(floatBits(0.35f)), 1.0f, x3 / x2);
     exe::PilotBot_CommandCruiseAltitude(pilotBot, child_03->field_AC + child_03->field_50, child_03->field_B4, x_BC, interpolateClamped);
     auto* pilotCommand_182 = pilotBot->field_0->pilotCommand_18.get();
     pilotCommand_182->field_278 = 1.0f;
@@ -108,7 +108,7 @@ void BotStateDiveBombTurnDown_Tick(BotTaskDiveBomb* self, u32) {
         deathModeChancesSpinning2->field_2C4 = 3.1415927f;
         deathModeChancesSpinning2->field_2CC = 1;
         auto* deathModeChancesSpinning3 = self->heading1c->deathModeChancesSpinning.get();
-        deathModeChancesSpinning3->field_29C = exe::Math_InterpolateClamped(0x3f060a92, 0, 0x3d567750, 1.0f, 3.1415927f - x);
+        deathModeChancesSpinning3->field_29C = exe::Math_InterpolateClamped(s32(floatBits(0.5235988f)), 0, s32(floatBits(0.05235988f)), 1.0f, 3.1415927f - x);
         deathModeChancesSpinning3->field_2A0 = 1;
         deathModeChancesSpinning3->field_2D0 = 0;
         return;
@@ -117,7 +117,7 @@ void BotStateDiveBombTurnDown_Tick(BotTaskDiveBomb* self, u32) {
         float x2 = 3.1415927f - x;
         if (0.0f > x2) x2 = 0.0f;
         auto* deathModeChancesSpinning4 = heading1c2->deathModeChancesSpinning.get();
-        const float interpolateClamped = exe::Math_InterpolateClamped(0x3f060a92, 1.0f, 0, 0, x2);
+        const float interpolateClamped = exe::Math_InterpolateClamped(s32(floatBits(0.5235988f)), 1.0f, 0, 0, x2);
         deathModeChancesSpinning4->field_290 = interpolateClamped * self->field_18;
         deathModeChancesSpinning4->field_294 = 1;
         deathModeChancesSpinning4->field_2CC = 0;
@@ -308,17 +308,17 @@ void BotStateDiveBombDonePrepare_Enter(BotTaskDiveBomb* self) {
 void enter_9C40F0(Cpu& c) { enterPrivate(c, 0, [&] { return BotStateDiveBomb_DestructMembers(incoming<BotStateDiveBomb*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x9C40F0, "auto_ai", "BotStateDiveBomb_DestructMembers", enter_9C40F0},
-    {0x9C4140, "auto_ai", "BotStateDiveBombAttackRun_Construct", GAME_MEMBER(BotStateDiveBombAttackRun_Construct)},
-    {0x9C4220, "auto_ai", "BotStateDiveBombAttackRun_Tick", GAME_MEMBER(BotStateDiveBombAttackRun_Tick)},
-    {0x9C44C0, "auto_ai", "BotStateDiveBombTurnDown_Enter", GAME_MEMBER(BotStateDiveBombTurnDown_Enter)},
-    {0x9C44F0, "auto_ai", "BotStateDiveBombTurnDown_Tick", GAME_MEMBER(BotStateDiveBombTurnDown_Tick)},
-    {0x9C4950, "auto_ai", "BotStateDiveBombGoAway_Enter", GAME_MEMBER(BotStateDiveBombGoAway_Enter)},
-    {0x9C4A40, "auto_ai", "BotStateDiveBombGoAway_Tick", GAME_MEMBER(BotStateDiveBombGoAway_Tick)},
-    {0x9C4F00, "auto_ai", "BotStateDiveBombAimGlide_Enter", GAME_MEMBER(BotStateDiveBombAimGlide_Enter)},
-    {0x9C5870, "auto_ai", "BotStateDiveBombAimDive_Enter", GAME_MEMBER(BotStateDiveBombAimDive_Enter)},
-    {0x9C6270, "auto_ai", "BotStateDiveBombFlyAbove_Enter", GAME_MEMBER(BotStateDiveBombFlyAbove_Enter)},
-    {0x9C7240, "auto_ai", "BotStateDiveBombDonePrepare_Enter", GAME_MEMBER(BotStateDiveBombDonePrepare_Enter)},
+    {s32(game::exe::fn::weapons::BSP_BotStateDiveBomb_DestructMembers), "auto_ai", "BotStateDiveBomb_DestructMembers", enter_9C40F0},
+    {EXE_ROW(fn::weapons::BSP_BotStateDiveBombAttackRun_Construct), "auto_ai", "BotStateDiveBombAttackRun_Construct", GAME_MEMBER(BotStateDiveBombAttackRun_Construct)},
+    {EXE_ROW(fn::ai::BotStateDiveBombAttackRun_Tick), "auto_ai", "BotStateDiveBombAttackRun_Tick", GAME_MEMBER(BotStateDiveBombAttackRun_Tick)},
+    {EXE_ROW(fn::ai::BotStateDiveBombTurnDown_Enter), "auto_ai", "BotStateDiveBombTurnDown_Enter", GAME_MEMBER(BotStateDiveBombTurnDown_Enter)},
+    {EXE_ROW(fn::ai::BotStateDiveBombTurnDown_Tick), "auto_ai", "BotStateDiveBombTurnDown_Tick", GAME_MEMBER(BotStateDiveBombTurnDown_Tick)},
+    {EXE_ROW(fn::ai::BotStateDiveBombGoAway_Enter), "auto_ai", "BotStateDiveBombGoAway_Enter", GAME_MEMBER(BotStateDiveBombGoAway_Enter)},
+    {EXE_ROW(fn::ai::BotStateDiveBombGoAway_Tick), "auto_ai", "BotStateDiveBombGoAway_Tick", GAME_MEMBER(BotStateDiveBombGoAway_Tick)},
+    {EXE_ROW(fn::ai::BotStateDiveBombAimGlide_Enter), "auto_ai", "BotStateDiveBombAimGlide_Enter", GAME_MEMBER(BotStateDiveBombAimGlide_Enter)},
+    {EXE_ROW(fn::ai::BotStateDiveBombAimDive_Enter), "auto_ai", "BotStateDiveBombAimDive_Enter", GAME_MEMBER(BotStateDiveBombAimDive_Enter)},
+    {EXE_ROW(fn::ai::BotStateDiveBombFlyAbove_Enter), "auto_ai", "BotStateDiveBombFlyAbove_Enter", GAME_MEMBER(BotStateDiveBombFlyAbove_Enter)},
+    {EXE_ROW(fn::ai::BotStateDiveBombDonePrepare_Enter), "auto_ai", "BotStateDiveBombDonePrepare_Enter", GAME_MEMBER(BotStateDiveBombDonePrepare_Enter)},
 };
 extern "C" const x32::Fn k3a_009C4140 = GAME_MEMBER(BotStateDiveBombAttackRun_Construct); extern "C" void k3_009C4140(x32::Cpu& c) { k3a_009C4140(c); }   // K3 direct target
 const bool installed = install(rows);

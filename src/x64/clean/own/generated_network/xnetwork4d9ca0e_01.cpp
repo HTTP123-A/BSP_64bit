@@ -43,7 +43,7 @@ void function_4D9E80(Object_1* self, u32, Object_1* object, u32 arg3, s32 arg4) 
             const s32 value4 = s32(self->field_8.address - addressOf(child_4)) / 96;
             value3 = value4;
         }
-        if (u32(0x2aaaaaa - value3) < arg3) exe::function_4CF790();
+        if (u32(s32(maxItems(96)) - value3) < arg3) exe::function_4CF790();
         s32 value5{};
         if (!child_4) {
             value5 = 0;
@@ -74,7 +74,7 @@ void function_4D9E80(Object_1* self, u32, Object_1* object, u32 arg3, s32 arg4) 
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x2aaaaaa - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(96)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!child_4) {
                 value12 = 0;
@@ -163,7 +163,7 @@ void function_4EFED0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -234,18 +234,18 @@ void SessionMessage87_Destroy(SessionMessage87* self) {
 void enter_4D9CA0(Cpu& c) { enterPrivate(c, 0, [&] { return function_4D9CA0(incoming<Object_1*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x4D9CA0, "auto_network", "function_4D9CA0", enter_4D9CA0},
-    {0x4D9E80, "auto_network", "function_4D9E80", GAME_MEMBER(function_4D9E80)},
-    {0x4DB190, "auto_network", "FrontEnd_TeardownForSession", GAME_MEMBER(FrontEnd_TeardownForSession)},
-    {0x4DCA80, "auto_network", "Leaderboard_ProcessReadResults", GAME_MEMBER(Leaderboard_ProcessReadResults)},
-    {0x4EFED0, "auto_network", "function_4EFED0", GAME_STDCALL(function_4EFED0)},
-    {0x4FA2F0, "auto_network", "SessionMessage221_IsType", GAME_STDCALL(SessionMessage221_IsType)},
-    {0x4FA300, "auto_network", "SessionMessage221_Write", GAME_MEMBER(SessionMessage221_Write)},
-    {0x4FA340, "auto_network", "SessionMessage221_Read", GAME_MEMBER(SessionMessage221_Read)},
-    {0x4FADC0, "auto_network", "Session_SendPlayerUnlockUnit", GAME_MEMBER(Session_SendPlayerUnlockUnit)},
-    {0x521F30, "auto_network", "SessionMessage87_Construct", GAME_MEMBER(SessionMessage87_Construct)},
-    {0x521F60, "auto_network", "SessionMessage87_MatchesType", GAME_STDCALL(SessionMessage87_MatchesType)},
-    {0x521FC0, "auto_network", "SessionMessage87_Destroy", GAME_MEMBER(SessionMessage87_Destroy)},
+    {s32(game::exe::fn::network::fn_4D9CA0), "auto_network", "function_4D9CA0", enter_4D9CA0},
+    {EXE_ROW(fn::network::fn_4D9E80), "auto_network", "function_4D9E80", GAME_MEMBER(function_4D9E80)},
+    {EXE_ROW(fn::mission::closeMenus), "auto_network", "FrontEnd_TeardownForSession", GAME_MEMBER(FrontEnd_TeardownForSession)},
+    {EXE_ROW(fn::network::Leaderboard_ProcessReadResults), "auto_network", "Leaderboard_ProcessReadResults", GAME_MEMBER(Leaderboard_ProcessReadResults)},
+    {EXE_ROW(fn::network::function_4EFED0), "auto_network", "function_4EFED0", GAME_STDCALL(function_4EFED0)},
+    {EXE_ROW(fn::network::SessionMessage221_IsType), "auto_network", "SessionMessage221_IsType", GAME_STDCALL(SessionMessage221_IsType)},
+    {EXE_ROW(fn::network::SessionMessage221_Write), "auto_network", "SessionMessage221_Write", GAME_MEMBER(SessionMessage221_Write)},
+    {EXE_ROW(fn::network::SessionMessage221_Read), "auto_network", "SessionMessage221_Read", GAME_MEMBER(SessionMessage221_Read)},
+    {EXE_ROW(fn::network::BSP_Session_SendPlayerUnlockUnit), "auto_network", "Session_SendPlayerUnlockUnit", GAME_MEMBER(Session_SendPlayerUnlockUnit)},
+    {EXE_ROW(fn::network::BSP_SessionMessage87_Construct), "auto_network", "SessionMessage87_Construct", GAME_MEMBER(SessionMessage87_Construct)},
+    {EXE_ROW(fn::network::SessionMessage87_MatchesType), "auto_network", "SessionMessage87_MatchesType", GAME_STDCALL(SessionMessage87_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage87_Destroy), "auto_network", "SessionMessage87_Destroy", GAME_MEMBER(SessionMessage87_Destroy)},
 };
 extern "C" const x32::Fn k3a_004D9E80 = GAME_MEMBER(function_4D9E80); extern "C" void k3_004D9E80(x32::Cpu& c) { k3a_004D9E80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004DB190 = GAME_MEMBER(FrontEnd_TeardownForSession); extern "C" void k3_004DB190(x32::Cpu& c) { k3a_004DB190(c); }   // K3 direct target

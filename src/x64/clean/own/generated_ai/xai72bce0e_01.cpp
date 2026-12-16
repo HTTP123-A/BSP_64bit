@@ -248,18 +248,18 @@ void UnitGroup_ReleaseMember(UnitGroup* self, Object_17* other) {
 }
 
 x32::Rep rows[] = {
-    {0x72BCE0, "auto_ai", "GunBot_OnTargetDestroyed", GAME_MEMBER(GunBot_OnTargetDestroyed)},
-    {0x72BD10, "auto_ai", "GunBot_HasFireTarget", GAME_MEMBER(GunBot_HasFireTarget)},
-    {0x72BD30, "auto_ai", "GunBot_GetFireTargetEntity", GAME_MEMBER(GunBot_GetFireTargetEntity)},
-    {0x72BD40, "auto_ai", "function_72BD40", GAME_MEMBER(function_72BD40)},
-    {0x72BD50, "auto_ai", "GunBot_ClearFireTarget", GAME_MEMBER(GunBot_ClearFireTarget)},
-    {0x72BDD0, "auto_ai", "GunBot_SetFireTargetPoint", GAME_MEMBER(GunBot_SetFireTargetPoint)},
-    {0x72BE40, "auto_ai", "GunBot_ConstructMuzzleClass", GAME_MEMBER(GunBot_ConstructMuzzleClass)},
-    {0x72C6A0, "auto_ai", "Gun_CreateAiBots", GAME_MEMBER(Gun_CreateAiBots)},
-    {0x779820, "auto_ai", "Entity_SharesUnitGroup", GAME_MEMBER(Entity_SharesUnitGroup)},
-    {0x779AA0, "auto_ai", "Unit_ClassHasAttackSlot", GAME_MEMBER(Unit_ClassHasAttackSlot)},
-    {0x77BD70, "auto_ai", "UnitGroup_HandOverLeadership", GAME_MEMBER(UnitGroup_HandOverLeadership)},
-    {0x77C980, "auto_ai", "UnitGroup_ReleaseMember", GAME_MEMBER(UnitGroup_ReleaseMember)},
+    {EXE_ROW(fn::ai::GunBot_OnTargetDestroyed), "auto_ai", "GunBot_OnTargetDestroyed", GAME_MEMBER(GunBot_OnTargetDestroyed)},
+    {EXE_ROW(fn::ai::GunBot_HasFireTarget), "auto_ai", "GunBot_HasFireTarget", GAME_MEMBER(GunBot_HasFireTarget)},
+    {EXE_ROW(fn::ai::GunBot_GetFireTargetEntity), "auto_ai", "GunBot_GetFireTargetEntity", GAME_MEMBER(GunBot_GetFireTargetEntity)},
+    {EXE_ROW(fn::ai::function_72BD40), "auto_ai", "function_72BD40", GAME_MEMBER(function_72BD40)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_ClearFireTarget), "auto_ai", "GunBot_ClearFireTarget", GAME_MEMBER(GunBot_ClearFireTarget)},
+    {EXE_ROW(fn::ai::GunBot_SetFireTargetPoint), "auto_ai", "GunBot_SetFireTargetPoint", GAME_MEMBER(GunBot_SetFireTargetPoint)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_ConstructMuzzleClass), "auto_ai", "GunBot_ConstructMuzzleClass", GAME_MEMBER(GunBot_ConstructMuzzleClass)},
+    {EXE_ROW(fn::gun::createBots), "auto_ai", "Gun_CreateAiBots", GAME_MEMBER(Gun_CreateAiBots)},
+    {EXE_ROW(fn::ai::Entity_SharesUnitGroup), "auto_ai", "Entity_SharesUnitGroup", GAME_MEMBER(Entity_SharesUnitGroup)},
+    {EXE_ROW(fn::plane::isKamikaze), "auto_ai", "Unit_ClassHasAttackSlot", GAME_MEMBER(Unit_ClassHasAttackSlot)},
+    {EXE_ROW(fn::ships::BSP_UnitGroup_HandOverLeadership), "auto_ai", "UnitGroup_HandOverLeadership", GAME_MEMBER(UnitGroup_HandOverLeadership)},
+    {EXE_ROW(fn::unitLife::leaveGroup), "auto_ai", "UnitGroup_ReleaseMember", GAME_MEMBER(UnitGroup_ReleaseMember)},
 };
 extern "C" const x32::Fn k3a_0072BD50 = GAME_MEMBER(GunBot_ClearFireTarget); extern "C" void k3_0072BD50(x32::Cpu& c) { k3a_0072BD50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072BE40 = GAME_MEMBER(GunBot_ConstructMuzzleClass); extern "C" void k3_0072BE40(x32::Cpu& c) { k3a_0072BE40(c); }   // K3 direct target

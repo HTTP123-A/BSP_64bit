@@ -19,7 +19,7 @@ void BotStateLandBegin_Tick(BotApproachLand* self, float elapsed) {
 }
 
 x32::Rep rows[] = {
-    {0x9B1D70, "auto_ai", "BotStateLandBegin_Tick", GAME_MEMBER(BotStateLandBegin_Tick)},
+    {EXE_ROW(fn::ai::BotStateLandBegin_Tick), "auto_ai", "BotStateLandBegin_Tick", GAME_MEMBER(BotStateLandBegin_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

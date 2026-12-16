@@ -46,7 +46,7 @@ TrafficMember* TrafficCellTree_MemberAt(TrafficCellTree* self, s32 row, s32 colu
 }
 
 x32::Rep rows[] = {
-    {0x498790, "auto_scene", "TrafficCellTree_MemberAt", GAME_MEMBER(TrafficCellTree_MemberAt)},
+    {EXE_ROW(fn::scene::trafficMember), "auto_scene", "TrafficCellTree_MemberAt", GAME_MEMBER(TrafficCellTree_MemberAt)},
 };
 const bool installed = install(rows);
 }  // namespace

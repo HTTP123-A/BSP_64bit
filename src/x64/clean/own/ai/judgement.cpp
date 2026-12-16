@@ -3,6 +3,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "group.h"
 #include "unit_values.h"
+#include "../exe/addresses.h"
 
 namespace game::ai {
 // ---- what is it
@@ -33,7 +34,7 @@ s32 tuningIndex() {
 }
 
 // ---- worth
-float classWeight(s32 classId) { return callFloat(0x9FDF30, classId); }
+float classWeight(s32 classId) { return callFloat(::game::exe::fn::ai::classWeightForClassId, classId); }
 float weightOf(const Unit* unit) { return classWeight(unit->classId); }
 float leaderWeight(const Unit* unit) {                                       // ships lead, then squadrons, buildings last
     const float rank = isShip(unit) ? 100.0f : isBuilding(unit) ? 0.01f : 1.0f;
@@ -95,12 +96,12 @@ void sendTo(Unit* unit, const Vec3* place) {
         const Point water = nearestWater(zonesFor(static_cast<Ship*>(unit)), {place->x, place->z}, kShoreClearance);
         goal = {water.x, 0.0f, water.y};
     }
-    giveOrder(unit, kMoveOrder, Target::at(goal));
+    giveOrder(unit, ::game::exe::var::ai::moveOrder, Target::at(goal));
 }
 
 // ---- extra worth of one class against another, from the script's table of pairs
 struct ClassPair { s32 first, second; float value; };
-static const Vector<ClassPair>& pairsOf(s32 level) { return reinterpret_cast<const Vector<ClassPair>*>(call<u8*>(0x4C1C50, 0) + 0xFA8)[level]; }
+static const Vector<ClassPair>& pairsOf(s32 level) { return reinterpret_cast<const Vector<ClassPair>*>(call<u8*>(::game::exe::fn::gameSingleton::classPairsGetOrCreate, 0) + 0xFA8)[level]; }
 float pairBonus(const VehicleClass* a, const VehicleClass* b) {              // only island capture has such a table
     const s32 level = tuningIndex();
     if (level > 2 || pairsOf(level).isEmpty()) return 0.0f;
@@ -111,7 +112,7 @@ float pairBonus(const VehicleClass* a, const VehicleClass* b) {              // 
 
 // ---- powerups: what is it worth to one unit, a party, a side
 enum PowerupEffect : s32 { kTwiceAsGood = 1, kRepairs = 2, kHeals = 3, kTorpedoA = 4, kTorpedoB = 5, kLessIsBetter = 7, kShipStores = 10, kForHeadquarters = 11 };     // ? words from use
-static bool isTorpedoProof(const Ship* ship) { return callVia<bool>(k3_00828EC0, 0x828EC0, ship->type); }                              // ? a small boat
+static bool isTorpedoProof(const Ship* ship) { return callVia<bool>(k3_00828EC0, ::game::exe::fn::vehicleClass::isTorpedoProofSmallCraft, ship->type); }                              // ? a small boat
 
 static float effectGain(const Unit* unit, s32 effect, float gain) {
     switch (effect) {

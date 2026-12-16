@@ -44,7 +44,7 @@ s32 GUIStatefulImage_RebuildStateGeometry(GuiIcon* self, s32 arg1) {
         }
         else {
             self->bilinearFilter = prefersBilinearFilter;
-            exe::NativeString_Assign(&string, 0xce3a0c);
+            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
             auto* characters = string.characters.get();
             auto* material2 = &self->field_104;
             s32 stricmp{};
@@ -305,8 +305,8 @@ void GuiText_EnsureCursorModel(GuiText* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAB3CB0, "auto_menu", "GUIStatefulImage_RebuildStateGeometry", GAME_MEMBER(GUIStatefulImage_RebuildStateGeometry)},
-    {0xAB8910, "auto_menu", "GuiText_EnsureCursorModel", GAME_MEMBER(GuiText_EnsureCursorModel)},
+    {EXE_ROW(fn::menu::GUIStatefulImage_RebuildStateGeometry), "auto_menu", "GUIStatefulImage_RebuildStateGeometry", GAME_MEMBER(GUIStatefulImage_RebuildStateGeometry)},
+    {EXE_ROW(fn::guiText::ensureCursorModel), "auto_menu", "GuiText_EnsureCursorModel", GAME_MEMBER(GuiText_EnsureCursorModel)},
 };
 const bool installed = install(rows);
 }  // namespace

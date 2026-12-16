@@ -20,7 +20,7 @@ void FreeCameraEffectEntry_Destruct(FreeCameraEffectEntry* self) {
 }
 
 x32::Rep rows[] = {
-    {0x53DCE0, "auto_effects", "FreeCameraEffectEntry_Destruct", GAME_MEMBER(FreeCameraEffectEntry_Destruct)},
+    {EXE_ROW(fn::camera::BSP_FreeCameraEffectEntry_Destruct), "auto_effects", "FreeCameraEffectEntry_Destruct", GAME_MEMBER(FreeCameraEffectEntry_Destruct)},
 };
 extern "C" const x32::Fn k3a_0053DCE0 = GAME_MEMBER(FreeCameraEffectEntry_Destruct); extern "C" void k3_0053DCE0(x32::Cpu& c) { k3a_0053DCE0(c); }   // K3 direct target
 const bool installed = install(rows);

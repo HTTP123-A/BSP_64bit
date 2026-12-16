@@ -6,11 +6,11 @@ namespace game::xsharedce0b10_lc4 {
 namespace {
 // CE0B10
 s32 function_CE0B10() {
-    return exe::GuiModelPool_Destroy(0xF8C09Cu);
+    return exe::GuiModelPool_Destroy(game::exe::var::data::data_F8C09C);
 }
 
 x32::Rep rows[] = {
-    {0xCE0B10, "lanec_shared", "function_CE0B10", GAME_STDCALL(function_CE0B10)},
+    {EXE_ROW(fn::shared::fn_CE0B10), "lanec_shared", "function_CE0B10", GAME_STDCALL(function_CE0B10)},
 };
 const bool installed = install(rows);
 }  // namespace

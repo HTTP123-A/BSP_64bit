@@ -164,7 +164,7 @@ s32 MaterialRecords_Allocate(MaterialRecords* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 300)));
@@ -193,17 +193,17 @@ void RenderService_SetMotionBlurAndSamples(RenderService* self, s32 blur, s32 sa
 void enter_ADAC90(Cpu& c) { enterPrivate(c, 1, [&] { return TerrainRenderObject_LoadFoliageDefault(incoming<TerrainRenderObject*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xADAC90, "auto_render", "TerrainRenderObject_LoadFoliageDefault", enter_ADAC90},
-    {0xADF6B0, "auto_render", "TerrainRenderBlock_Construct", GAME_MEMBER(TerrainRenderBlock_Construct)},
-    {0xAE0710, "auto_render", "TerrainRenderObject_SetFlag40", GAME_MEMBER(TerrainRenderObject_SetFlag40)},
-    {0xAE2C80, "auto_render", "TerrainRenderObject_SetFlag38", GAME_MEMBER(TerrainRenderObject_SetFlag38)},
-    {0xB0CC10, "auto_render", "RenderFrameCounters_ClearBank", GAME_MEMBER(RenderFrameCounters_ClearBank)},
-    {0xB0CCE0, "auto_render", "RenderFrameCounters_Construct", GAME_MEMBER(RenderFrameCounters_Construct)},
-    {0xB0CD80, "auto_render", "RenderService_InitializeParameters", GAME_MEMBER(RenderService_InitializeParameters)},
-    {0xB0D130, "auto_render", "ShadowTextureOwner_GetTexture", GAME_MEMBER(ShadowTextureOwner_GetTexture)},
-    {0xB0D140, "auto_render", "NativeShadowTextureOwner_GetMapTexture", GAME_MEMBER(NativeShadowTextureOwner_GetMapTexture)},
-    {0xB0D3B0, "auto_render", "MaterialRecords_Allocate", GAME_MEMBER(MaterialRecords_Allocate)},
-    {0xB0D580, "auto_render", "RenderService_SetMotionBlurAndSamples", GAME_MEMBER(RenderService_SetMotionBlurAndSamples)},
+    {s32(game::exe::fn::render::BSP_TerrainRenderObject_LoadFoliageDefault), "auto_render", "TerrainRenderObject_LoadFoliageDefault", enter_ADAC90},
+    {EXE_ROW(fn::render::BSP_TerrainRenderBlock_Construct), "auto_render", "TerrainRenderBlock_Construct", GAME_MEMBER(TerrainRenderBlock_Construct)},
+    {EXE_ROW(fn::render::BSP_TerrainRenderObject_SetFlag40), "auto_render", "TerrainRenderObject_SetFlag40", GAME_MEMBER(TerrainRenderObject_SetFlag40)},
+    {EXE_ROW(fn::render::BSP_TerrainRenderObject_SetFlag38), "auto_render", "TerrainRenderObject_SetFlag38", GAME_MEMBER(TerrainRenderObject_SetFlag38)},
+    {EXE_ROW(fn::render::BSP_RenderFrameCounters_ClearBank), "auto_render", "RenderFrameCounters_ClearBank", GAME_MEMBER(RenderFrameCounters_ClearBank)},
+    {EXE_ROW(fn::render::BSP_RenderFrameCounters_Construct), "auto_render", "RenderFrameCounters_Construct", GAME_MEMBER(RenderFrameCounters_Construct)},
+    {EXE_ROW(fn::render::BSP_RenderService_InitializeParameters), "auto_render", "RenderService_InitializeParameters", GAME_MEMBER(RenderService_InitializeParameters)},
+    {EXE_ROW(fn::effects::shipShadow), "auto_render", "ShadowTextureOwner_GetTexture", GAME_MEMBER(ShadowTextureOwner_GetTexture)},
+    {EXE_ROW(fn::effects::mapShadow), "auto_render", "NativeShadowTextureOwner_GetMapTexture", GAME_MEMBER(NativeShadowTextureOwner_GetMapTexture)},
+    {EXE_ROW(fn::render::BSP_MaterialRecords_Allocate), "auto_render", "MaterialRecords_Allocate", GAME_MEMBER(MaterialRecords_Allocate)},
+    {EXE_ROW(fn::render::BSP_RenderService_SetMotionBlurAndSamples), "auto_render", "RenderService_SetMotionBlurAndSamples", GAME_MEMBER(RenderService_SetMotionBlurAndSamples)},
 };
 extern "C" const x32::Fn k3a_00AE0710 = GAME_MEMBER(TerrainRenderObject_SetFlag40); extern "C" void k3_00AE0710(x32::Cpu& c) { k3a_00AE0710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE2C80 = GAME_MEMBER(TerrainRenderObject_SetFlag38); extern "C" void k3_00AE2C80(x32::Cpu& c) { k3a_00AE2C80(c); }   // K3 direct target

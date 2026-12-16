@@ -204,9 +204,9 @@ bool spatial_any_ship_in_box(s32 value, Aabb* aabb, Aabb* aabb2) {
 }
 
 x32::Rep rows[] = {
-    {0x97F7E0, "auto_ships", "ReconWarning_Activate", GAME_MEMBER(ReconWarning_Activate)},
-    {0x983C10, "auto_ships", "WarningManager_DispatchRepairChannel", GAME_MEMBER(WarningManager_DispatchRepairChannel)},
-    {0x98B450, "auto_ships", "spatial_any_ship_in_box", GAME_MEMBER(spatial_any_ship_in_box)},
+    {EXE_ROW(fn::ships::ReconWarning_Activate), "auto_ships", "ReconWarning_Activate", GAME_MEMBER(ReconWarning_Activate)},
+    {EXE_ROW(fn::events::reportRepairChoice), "auto_ships", "WarningManager_DispatchRepairChannel", GAME_MEMBER(WarningManager_DispatchRepairChannel)},
+    {EXE_ROW(fn::spatial::anyShipInBox), "auto_ships", "spatial_any_ship_in_box", GAME_MEMBER(spatial_any_ship_in_box)},
 };
 extern "C" const x32::Fn k3a_00983C10 = GAME_MEMBER(WarningManager_DispatchRepairChannel); extern "C" void k3_00983C10(x32::Cpu& c) { k3a_00983C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098B450 = GAME_MEMBER(spatial_any_ship_in_box); extern "C" void k3_0098B450(x32::Cpu& c) { k3a_0098B450(c); }   // K3 direct target

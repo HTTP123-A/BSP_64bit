@@ -13,7 +13,7 @@ void enter_5F65C0(Cpu& c) {
     u32& esp = c.esp;
     bool zero = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC763A6u);
+    push(c, game::exe::fn::eh::BSP_OptionsScreen_CommitSettings);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     eax = 0x4CF8u;
@@ -25,26 +25,26 @@ void enter_5F65C0(Cpu& c) {
     ebp = ecx;
     push(c, edi);
     esi = ebp + 0xD8;
-    push(c, 0xF88980u);
+    push(c, game::exe::var::settingsObject);
     ecx = esi;
-    enter(c, esp, 0x8D4210u, 0x5F65F7u);  // Settings_VideoModeDiffers
+    enter(c, esp, game::exe::fn::other::BSP_Settings_VideoModeDiffers, game::exe::fn::optionsScreen::commitSettings + 0x37);  // Settings_VideoModeDiffers
     memory<u8>(esp + 0x1F) = u8(u8(eax));
-    eax = memory<u32>(0xF889F8u);
+    eax = memory<u32>(game::exe::var::menu::revertVideoValue);
     { const u32 left = eax, right = memory<u32>(ebp + 0x150), result = u32(left - right); zero = result == 0; }
     eax = memory<u8>(ebp + 0x188);
     setLow(ebx, (!zero) ? 1 : 0);
-    if (memory<u8>(0xF88A30u) == u8(eax)) goto at5F6623;
+    if (memory<u8>(game::exe::var::data::gamepadPresent) == u8(eax)) goto at5F6623;
     push(c, eax);
-    ecx = 0xF88980u;
-    enter(c, esp, 0x8D44C0u, 0x5F6623u);  // Settings_SetXboxCompatibilityMode
+    ecx = game::exe::var::settingsObject;
+    enter(c, esp, game::exe::fn::mission::setXboxCompatible, game::exe::fn::optionsScreen::commitSettings + 0x63);  // Settings_SetXboxCompatibilityMode
 at5F6623:
     push(c, esi);
-    ecx = 0xF88980u;
-    enter(c, esp, 0x5F52C0u, 0x5F662Eu);  // OptionsSettings_CopyAssign
-    ecx = memory<u32>(0xE188A8u);
+    ecx = game::exe::var::settingsObject;
+    enter(c, esp, game::exe::fn::other::BSP_OptionsSettings_CopyAssign, game::exe::fn::optionsScreen::commitSettings + 0x6E);  // OptionsSettings_CopyAssign
+    ecx = memory<u32>(game::exe::var::theGame);
     ecx += 0x3Cu;
-    enter(c, esp, 0x698A10u, 0x5F663Cu);  // InputConfiguration_Load
-    if (memory<u8>(0xF88A15u) == 0) goto at5F664D;
+    enter(c, esp, game::exe::fn::inputConfiguration::load, game::exe::fn::optionsScreen::commitSettings + 0x7C);  // InputConfiguration_Load
+    if (memory<u8>(game::exe::var::data::data_F88A15) == 0) goto at5F664D;
     if (u8(ebx) == 0) goto at5F6E31;
 at5F664D:
     eax = 0;
@@ -52,55 +52,55 @@ at5F664D:
     memory<u32>(esp + 0x40) = eax;
     memory<u32>(esp + 0x44) = eax;
     memory<u32>(esp + 0x4D10) = eax;
-    enter(c, esp, 0x992830u, 0x5F6667u);  // SystemOptions_ReadLanguageFromOptions
+    enter(c, esp, game::exe::fn::other::BSP_SystemOptions_ReadLanguageFromOptions, game::exe::fn::optionsScreen::commitSettings + 0xA7);  // SystemOptions_ReadLanguageFromOptions
     edi = eax;
     push(c, edi);
     ecx = esp + 0xD0;
-    enter(c, esp, 0x9927D0u, 0x5F6676u);  // HardwareInfo_Construct
+    enter(c, esp, game::exe::fn::other::BSP_HardwareInfo_Construct, game::exe::fn::optionsScreen::commitSettings + 0xB6);  // HardwareInfo_Construct
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x18) = esp;
-    push(c, 0xCF3AF4u);
+    push(c, game::exe::var::text::bp);
     memory<u8>(esp + 0x4D1C) = u8(1);
-    enter(c, esp, 0x41E870u, 0x5F6691u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0xD1);  // NativeString_Assign
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x24) = esp;
-    push(c, 0xCF3AECu);  // "GameId"
+    push(c, game::exe::var::text::GameId);  // "GameId"
     memory<u8>(esp + 0x4D24) = u8(2);
-    enter(c, esp, 0x41E870u, 0x5F66ACu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0xEC);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(1);
-    enter(c, esp, 0x5EFFA0u, 0x5F66BDu);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0xFD);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(3);
-    enter(c, esp, 0x5F6530u, 0x5F66CFu);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x10F);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(1);
-    enter(c, esp, 0x5EFDC0u, 0x5F66E0u);  // OptionRow_Destruct
-    push(c, 0xCE43ECu);  // "none"
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x120);  // OptionRow_Destruct
+    push(c, game::exe::var::text::none);  // "none"
     ecx = esp + 0x34;
-    enter(c, esp, 0x41E870u, 0x5F66EEu);  // NativeString_Assign
-    ecx = memory<u32>(0xF8ABE8u);
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x12E);  // NativeString_Assign
+    ecx = memory<u32>(game::exe::var::users);
     setLow(ebx, 4);
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0xA3E510u, 0x5F6702u);  // XenonSystemManager_HasSelectedUser
+    enter(c, esp, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::optionsScreen::commitSettings + 0x142);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at5F679D;
-    ecx = memory<u32>(0xF8ABE8u);
+    ecx = memory<u32>(game::exe::var::users);
     memory<u8>(esp + 0x68) = u8(0);
-    enter(c, esp, 0xA3EB00u, 0x5F671Au);  // XenonSystemManager_GetActiveXuid
+    enter(c, esp, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, game::exe::fn::optionsScreen::commitSettings + 0x15A);  // XenonSystemManager_GetActiveXuid
     push(c, edx);
     push(c, eax);
     ecx = esp + 0x70;
-    push(c, 0xCF3AE4u);  // "%llx"
+    push(c, game::exe::var::text::llx);  // "%llx"
     push(c, ecx);
-    enter(c, esp, 0xBF7A6Au, 0x5F672Bu);  // _sprintf
+    enter(c, esp, game::exe::fn::other::sprintf, game::exe::fn::optionsScreen::commitSettings + 0x16B);  // _sprintf
     esp += 0x10u;
     edx = esp + 0x68;
     push(c, edx);
     ecx = esp + 0x18;
-    enter(c, esp, 0x41E870u, 0x5F673Cu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x17C);  // NativeString_Assign
     esi = eax;
     eax = esp + 0x30;
     { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
@@ -110,7 +110,7 @@ at5F664D:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0x38;
-    enter(c, esp, 0x41DD40u, 0x5F675Cu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::optionsScreen::commitSettings + 0x19C);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto at5F6777;
     ecx = memory<u32>(esp + 0x30);
     edx = memory<u32>(esi + 4);
@@ -118,7 +118,7 @@ at5F664D:
     push(c, ecx);
     push(c, edx);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x5F6774u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::optionsScreen::commitSettings + 0x1B4);  // _memcpy
     esp += 0xCu;
 at5F6777:
     ecx = memory<u32>(esp + 0x18);
@@ -130,9 +130,9 @@ at5F6777:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5F6796u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::optionsScreen::commitSettings + 0x1D6);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5F679Du);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::optionsScreen::commitSettings + 0x1DD);  // SizedStoragePool_ReturnBlock
 at5F679D:
     esp -= 8;
     esi = esp;
@@ -146,7 +146,7 @@ at5F679D:
     push(c, 1);
     push(c, edx);
     ecx = esi;
-    enter(c, esp, 0x41DD40u, 0x5F67C9u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::optionsScreen::commitSettings + 0x209);  // NativeString_Resize
     if (memory<u32>(esp + 0x38) == 0) goto at5F67E4;
     eax = memory<u32>(esi);
     ecx = memory<u32>(esi + 4);
@@ -154,272 +154,272 @@ at5F679D:
     eax = memory<u32>(esp + 0x40);
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0xBF7680u, 0x5F67E1u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::optionsScreen::commitSettings + 0x221);  // _memcpy
     esp += 0xCu;
 at5F67E4:
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3AD8u);  // "PlayerID"
+    push(c, game::exe::var::text::PlayerID);  // "PlayerID"
     memory<u8>(esp + 0x4D24) = u8(6);
-    enter(c, esp, 0x41E870u, 0x5F67FFu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x23F);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F680Fu);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x24F);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(7);
-    enter(c, esp, 0x5F6530u, 0x5F6821u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x261);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F6831u);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x271);  // OptionRow_Destruct
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, edi);
-    enter(c, esp, 0x4260B0u, 0x5F6840u);  // NativeString_FromInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_FromInt, game::exe::fn::optionsScreen::commitSettings + 0x280);  // NativeString_FromInt
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3AD0u);  // "LandID"
+    push(c, game::exe::var::text::LandID);  // "LandID"
     memory<u8>(esp + 0x4D24) = u8(8);
-    enter(c, esp, 0x41E870u, 0x5F685Bu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x29B);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F686Bu);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x2AB);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(9);
-    enter(c, esp, 0x5F6530u, 0x5F687Du);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x2BD);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F688Du);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x2CD);  // OptionRow_Destruct
     ecx = esp + 0xCC;
-    enter(c, esp, 0x98C820u, 0x5F6899u);  // HardwareInfo_GpuModelName
+    enter(c, esp, game::exe::fn::models::BSP_HardwareInfo_GpuModelName, game::exe::fn::optionsScreen::commitSettings + 0x2D9);  // HardwareInfo_GpuModelName
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, 0x41E870u, 0x5F68A8u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x2E8);  // NativeString_Assign
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3ACCu);  // "D3D"
+    push(c, game::exe::var::text::D3D);  // "D3D"
     memory<u8>(esp + 0x4D24) = u8(0xAu);
-    enter(c, esp, 0x41E870u, 0x5F68C3u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x303);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F68D3u);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x313);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0xBu);
-    enter(c, esp, 0x5F6530u, 0x5F68E5u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x325);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F68F5u);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x335);  // OptionRow_Destruct
     ecx = esp + 0xCC;
-    enter(c, esp, 0x98C870u, 0x5F6901u);  // HardwareInfo_GpuDeviceId
+    enter(c, esp, game::exe::fn::other::BSP_HardwareInfo_GpuDeviceId, game::exe::fn::optionsScreen::commitSettings + 0x341);  // HardwareInfo_GpuDeviceId
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, 0x4260B0u, 0x5F6910u);  // NativeString_FromInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_FromInt, game::exe::fn::optionsScreen::commitSettings + 0x350);  // NativeString_FromInt
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3AC4u);  // "D3DID"
+    push(c, game::exe::var::text::D3DID);  // "D3DID"
     memory<u8>(esp + 0x4D24) = u8(0xCu);
-    enter(c, esp, 0x41E870u, 0x5F692Bu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x36B);  // NativeString_Assign
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
     ecx = esp + 0x30;
-    enter(c, esp, 0x5EFFA0u, 0x5F693Bu);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x37B);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0xDu);
-    enter(c, esp, 0x5F6530u, 0x5F694Du);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x38D);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F695Du);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x39D);  // OptionRow_Destruct
     ecx = esp + 0xCC;
-    enter(c, esp, 0x98C810u, 0x5F6969u);
+    enter(c, esp, game::exe::fn::menu::fn_98C810, game::exe::fn::optionsScreen::commitSettings + 0x3A9);
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, 0x41E870u, 0x5F6978u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x3B8);  // NativeString_Assign
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3AB8u);  // "OSVerzion"
+    push(c, game::exe::var::text::OSVerzion);  // "OSVerzion"
     memory<u8>(esp + 0x4D24) = u8(0xEu);
-    enter(c, esp, 0x41E870u, 0x5F6993u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x3D3);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F69A3u);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x3E3);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0xFu);
-    enter(c, esp, 0x5F6530u, 0x5F69B5u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x3F5);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F69C5u);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x405);  // OptionRow_Destruct
     ecx = esp + 0xCC;
-    enter(c, esp, 0x98D3D0u, 0x5F69D1u);  // HardwareInfo_SoundDeviceName
+    enter(c, esp, game::exe::fn::sound::BSP_HardwareInfo_SoundDeviceName, game::exe::fn::optionsScreen::commitSettings + 0x411);  // HardwareInfo_SoundDeviceName
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, 0x41E870u, 0x5F69E0u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x420);  // NativeString_Assign
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCEA3FCu);  // "Sound"
+    push(c, game::exe::var::text::Sound);  // "Sound"
     memory<u8>(esp + 0x4D24) = u8(0x10u);
-    enter(c, esp, 0x41E870u, 0x5F69FBu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x43B);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F6A0Bu);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x44B);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0x11u);
-    enter(c, esp, 0x5F6530u, 0x5F6A1Du);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x45D);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F6A2Du);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x46D);  // OptionRow_Destruct
     esp -= 8;
     edx = esp + 0x108;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, edx);
-    enter(c, esp, 0x41E870u, 0x5F6A43u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x483);  // NativeString_Assign
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3AB4u);  // "CPU"
+    push(c, game::exe::var::text::CPU);  // "CPU"
     memory<u8>(esp + 0x4D24) = u8(0x12u);
-    enter(c, esp, 0x41E870u, 0x5F6A5Eu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x49E);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F6A6Eu);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x4AE);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0x13u);
-    enter(c, esp, 0x5F6530u, 0x5F6A80u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x4C0);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F6A90u);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x4D0);  // OptionRow_Destruct
     ecx = esp + 0xCC;
-    enter(c, esp, 0x98C7F0u, 0x5F6A9Cu);  // HardwareInfo_CpuSpeed
+    enter(c, esp, game::exe::fn::other::BSP_HardwareInfo_CpuSpeed, game::exe::fn::optionsScreen::commitSettings + 0x4DC);  // HardwareInfo_CpuSpeed
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, 0x5F1750u, 0x5F6AABu);  // NativeString_FromUnsigned_005f1750
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_FromUnsigned_005f1750, game::exe::fn::optionsScreen::commitSettings + 0x4EB);  // NativeString_FromUnsigned_005f1750
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3AA8u);  // "CPUSpeed"
+    push(c, game::exe::var::text::CPUSpeed);  // "CPUSpeed"
     memory<u8>(esp + 0x4D24) = u8(0x14u);
-    enter(c, esp, 0x41E870u, 0x5F6AC6u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x506);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F6AD6u);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x516);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0x15u);
-    enter(c, esp, 0x5F6530u, 0x5F6AE8u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x528);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F6AF8u);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x538);  // OptionRow_Destruct
     ecx = esp + 0xCC;
-    enter(c, esp, 0x98C800u, 0x5F6B04u);  // HardwareInfo_MemorySize
+    enter(c, esp, game::exe::fn::other::BSP_HardwareInfo_MemorySize, game::exe::fn::optionsScreen::commitSettings + 0x544);  // HardwareInfo_MemorySize
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, 0x5F1750u, 0x5F6B13u);  // NativeString_FromUnsigned_005f1750
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_FromUnsigned_005f1750, game::exe::fn::optionsScreen::commitSettings + 0x553);  // NativeString_FromUnsigned_005f1750
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCE3A94u);  // "Memory"
+    push(c, game::exe::var::text::Memory);  // "Memory"
     memory<u8>(esp + 0x4D24) = u8(0x16u);
-    enter(c, esp, 0x41E870u, 0x5F6B2Eu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x56E);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F6B3Eu);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x57E);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0x17u);
-    enter(c, esp, 0x5F6530u, 0x5F6B50u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x590);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F6B60u);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x5A0);  // OptionRow_Destruct
     esp -= 8;
     eax = esp + 0xB08;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, 0x41E870u, 0x5F6B76u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x5B6);  // NativeString_Assign
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3A9Cu);  // "VideoCard"
+    push(c, game::exe::var::text::VideoCard);  // "VideoCard"
     memory<u8>(esp + 0x4D24) = u8(0x18u);
-    enter(c, esp, 0x41E870u, 0x5F6B91u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x5D1);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F6BA1u);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x5E1);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0x19u);
-    enter(c, esp, 0x5F6530u, 0x5F6BB3u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x5F3);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F6BC3u);  // OptionRow_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x603);  // OptionRow_Destruct
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     edx = esp + 0xC08;
     push(c, edx);
-    enter(c, esp, 0x41E870u, 0x5F6BD9u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x619);  // NativeString_Assign
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3A88u);  // "VGADriverVersion"
+    push(c, game::exe::var::text::VGADriverVersion);  // "VGADriverVersion"
     memory<u8>(esp + 0x4D24) = u8(0x1Au);
-    enter(c, esp, 0x41E870u, 0x5F6BF4u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x634);  // NativeString_Assign
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4D20) = u8(u8(ebx));
-    enter(c, esp, 0x5EFFA0u, 0x5F6C04u);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x644);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0x1Bu);
-    enter(c, esp, 0x5F6530u, 0x5F6C16u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x656);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
-    enter(c, esp, 0x5EFDC0u, 0x5F6C26u);  // OptionRow_Destruct
-    push(c, 0xCF3A84u);  // " x "
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x666);  // OptionRow_Destruct
+    push(c, game::exe::var::rdata::rdata_CF3A84);  // " x "
     ecx = esp + 0x18;
-    enter(c, esp, 0x41E870u, 0x5F6C34u);  // NativeString_Assign
-    eax = memory<u32>(0xF88994u);
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x674);  // NativeString_Assign
+    eax = memory<u32>(game::exe::var::menu::cam4ScreenH);
     push(c, eax);
     ecx = esp + 0x24;
     memory<u8>(esp + 0x4D14) = u8(0x1Cu);
-    enter(c, esp, 0x5F1840u, 0x5F6C4Bu);  // NativeString_ConstructSignedDecimal
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConstructSignedDecimal, game::exe::fn::optionsScreen::commitSettings + 0x68B);  // NativeString_ConstructSignedDecimal
     ecx = esp + 0x14;
     push(c, ecx);
     edx = esp + 0x54;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x4D18) = u8(0x1Du);
-    enter(c, esp, 0x4261A0u, 0x5F6C64u);  // NativeString_Concat
-    ecx = memory<u32>(0xF88998u);
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::optionsScreen::commitSettings + 0x6A4);  // NativeString_Concat
+    ecx = memory<u32>(game::exe::var::menu::screenHeight);
     push(c, ecx);
     edx = esp + 0x4C;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x4D18) = u8(0x1Eu);
-    enter(c, esp, 0x4263B0u, 0x5F6C7Fu);  // NativeString_ConcatInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConcatInt, game::exe::fn::optionsScreen::commitSettings + 0x6BF);  // NativeString_ConcatInt
     eax = memory<u32>(esp + 0x54);
     esi = 0;
     { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
@@ -430,9 +430,9 @@ at5F67E4:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x5F6CA1u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::optionsScreen::commitSettings + 0x6E1);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5F6CA8u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::optionsScreen::commitSettings + 0x6E8);  // SizedStoragePool_ReturnBlock
 at5F6CA8:
     ecx = memory<u32>(esp + 0x24);
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -443,9 +443,9 @@ at5F6CA8:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5F6CC8u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::optionsScreen::commitSettings + 0x708);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5F6CCFu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::optionsScreen::commitSettings + 0x70F);  // SizedStoragePool_ReturnBlock
 at5F6CCF:
     ecx = memory<u32>(esp + 0x18);
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -456,44 +456,44 @@ at5F6CCF:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5F6CEFu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::optionsScreen::commitSettings + 0x72F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5F6CF6u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::optionsScreen::commitSettings + 0x736);  // SizedStoragePool_ReturnBlock
 at5F6CF6:
     eax = memory<u32>(esp + 0x4C);
     if (eax != esi) goto at5F6D03;
-    eax = 0xE19654u;
+    eax = game::exe::var::data::data_E19654;
 at5F6D03:
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x1C) = esp;
     push(c, eax);
-    enter(c, esp, 0x41E870u, 0x5F6D12u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x752);  // NativeString_Assign
     esp -= 8;
     ecx = esp;
     memory<u32>(esp + 0x20) = esp;
-    push(c, 0xCF3A78u);  // "Resolution"
+    push(c, game::exe::var::text::Resolution);  // "Resolution"
     memory<u8>(esp + 0x4D24) = u8(0x23u);
-    enter(c, esp, 0x41E870u, 0x5F6D2Du);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::optionsScreen::commitSettings + 0x76D);  // NativeString_Assign
     ecx = esp + 0x68;
     memory<u8>(esp + 0x4D20) = u8(0x22u);
-    enter(c, esp, 0x5EFFA0u, 0x5F6D3Eu);  // OptionRow_Construct
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Construct, game::exe::fn::optionsScreen::commitSettings + 0x77E);  // OptionRow_Construct
     push(c, eax);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x4D14) = u8(0x24u);
-    enter(c, esp, 0x5F6530u, 0x5F6D50u);
+    enter(c, esp, game::exe::fn::other::fn_5F6530, game::exe::fn::optionsScreen::commitSettings + 0x790);
     ecx = esp + 0x58;
     memory<u8>(esp + 0x4D10) = u8(0x22u);
-    enter(c, esp, 0x5EFDC0u, 0x5F6D61u);  // OptionRow_Destruct
-    ecx = memory<u32>(0xE1AED4u);
+    enter(c, esp, game::exe::fn::other::BSP_OptionRow_Destruct, game::exe::fn::optionsScreen::commitSettings + 0x7A1);  // OptionRow_Destruct
+    ecx = memory<u32>(game::exe::var::data::data_E1AED4);
     if (ecx == esi) goto at5F6D75;
     eax = esp + 0x38;
     push(c, eax);
-    enter(c, esp, 0x753570u, 0x5F6D75u);  // MetricsSystem_SendHardware
+    enter(c, esp, game::exe::fn::other::BSP_MetricsSystem_SendHardware, game::exe::fn::optionsScreen::commitSettings + 0x7B5);  // MetricsSystem_SendHardware
 at5F6D75:
     ecx = memory<u32>(esp + 0x4C);
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
-    memory<u8>(0xF88A15u) = u8(1);
+    memory<u8>(game::exe::var::data::data_F88A15) = u8(1);
     memory<u8>(esp + 0x4D10) = u8(u8(ebx));
     if (zero) goto at5F6DA2;
     eax = memory<u32>(esp + 0x48);
@@ -501,9 +501,9 @@ at5F6D75:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5F6D9Bu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::optionsScreen::commitSettings + 0x7DB);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5F6DA2u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::optionsScreen::commitSettings + 0x7E2);  // SizedStoragePool_ReturnBlock
 at5F6DA2:
     ecx = memory<u32>(esp + 0x34);
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -514,14 +514,14 @@ at5F6DA2:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5F6DC2u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::optionsScreen::commitSettings + 0x802);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5F6DC9u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::optionsScreen::commitSettings + 0x809);  // SizedStoragePool_ReturnBlock
 at5F6DC9:
     eax = memory<u32>(esp + 0xE0);
     if (eax == esi) goto at5F6DDD;
     push(c, eax);
-    enter(c, esp, 0xBF65ACu, 0x5F6DDAu);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::optionsScreen::commitSettings + 0x81A);  // _free
     esp += 4;
 at5F6DDD:
     eax = memory<u32>(esp + 0xD0);
@@ -531,7 +531,7 @@ at5F6DDD:
     memory<u32>(esp + 0xE8) = esi;
     if (zero) goto at5F6E06;
     push(c, eax);
-    enter(c, esp, 0xBF65ACu, 0x5F6E03u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::optionsScreen::commitSettings + 0x843);  // _free
     esp += 4;
 at5F6E06:
     ecx = esp + 0x38;
@@ -539,51 +539,51 @@ at5F6E06:
     memory<u32>(esp + 0xD4) = esi;
     memory<u32>(esp + 0xD8) = esi;
     memory<u32>(esp + 0x4D10) = 0xFFFFFFFFu;
-    enter(c, esp, 0x5F5F80u, 0x5F6E2Fu);
+    enter(c, esp, game::exe::fn::menu::fn_5F5F80, game::exe::fn::optionsScreen::commitSettings + 0x86F);
     goto at5F6E33;
 at5F6E31:
     esi = 0;
 at5F6E33:
     push(c, 1);
-    enter(c, esp, 0x4C1710u, 0x5F6E3Au);
+    enter(c, esp, game::exe::fn::menu::soundAnswerCall2, game::exe::fn::optionsScreen::commitSettings + 0x87A);
     ecx = eax;
-    enter(c, esp, 0xA4C2D0u, 0x5F6E41u);
+    enter(c, esp, game::exe::fn::menu::soundAnswerCall, game::exe::fn::optionsScreen::commitSettings + 0x881);
     { const u8 left = memory<u8>(esp + 0x1F), right = 0, result = u8(left - right); zero = result == 0; }
-    eax = 0x5F0090u;
+    eax = game::exe::fn::other::BSP_OptionsScreen_ShowRestartNotice;
     if (!zero) goto at5F6E52;
-    eax = 0xBD53C0u;
+    eax = game::exe::fn::session::nothingToDo;
 at5F6E52:
     push(c, eax);
-    ecx = 0xF88980u;
-    enter(c, esp, 0x8D6C00u, 0x5F6E5Du);  // Settings_SaveToProfile
+    ecx = game::exe::var::settingsObject;
+    enter(c, esp, game::exe::fn::settings::save, game::exe::fn::optionsScreen::commitSettings + 0x89D);  // Settings_SaveToProfile
     if (memory<u8>(ebp + 0x252) == 0) goto at5F6EB7;
     push(c, esi);
-    ecx = 0xF88A24u;
-    enter(c, esp, 0x427110u, 0x5F6E71u);  // NativeStringVector_Resize
-    enter(c, esp, 0x4C12B0u, 0x5F6E76u);  // GuiManager_GetOrCreate
+    ecx = game::exe::var::data::data_F88A24;
+    enter(c, esp, game::exe::fn::stringArray::resize, game::exe::fn::optionsScreen::commitSettings + 0x8B1);  // NativeStringVector_Resize
+    enter(c, esp, game::exe::fn::gui::managerOf, game::exe::fn::optionsScreen::commitSettings + 0x8B6);  // GuiManager_GetOrCreate
     ecx = eax;
-    enter(c, esp, 0xAA0F70u, 0x5F6E7Du);  // GuiManager_ResetScreens
+    enter(c, esp, game::exe::fn::guiManager::resetScreens, game::exe::fn::optionsScreen::commitSettings + 0x8BD);  // GuiManager_ResetScreens
     ecx = memory<u32>(ebp + 0x88);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x60);
     push(c, esi);
-    enter(c, esp, eax, 0x5F6E8Bu);
+    enter(c, esp, eax, game::exe::fn::optionsScreen::commitSettings + 0x8CB);
     ecx = memory<u32>(ebp + 0x88);
     memory<u8>(ecx + 0x77) = u8(1);
     ecx = memory<u32>(ebp + 0x88);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x34);
     push(c, esi);
-    enter(c, esp, eax, 0x5F6EA3u);
-    ecx = memory<u32>(0xE188A8u);
-    enter(c, esp, 0x4D7F90u, 0x5F6EAEu);  // Game_RequestReturnToTitle
+    enter(c, esp, eax, game::exe::fn::optionsScreen::commitSettings + 0x8E3);
+    ecx = memory<u32>(game::exe::var::theGame);
+    enter(c, esp, game::exe::fn::other::BSP_Game_RequestReturnToTitle, game::exe::fn::optionsScreen::commitSettings + 0x8EE);  // Game_RequestReturnToTitle
     memory<u8>(ebp + 0x252) = u8(0);
     goto at5F6EC8;
 at5F6EB7:
-    ecx = 0xF88980u;
-    enter(c, esp, 0x8D5B50u, 0x5F6EC1u);  // Settings_ApplyAll
+    ecx = game::exe::var::settingsObject;
+    enter(c, esp, game::exe::fn::menu::applySettings, game::exe::fn::optionsScreen::commitSettings + 0x901);  // Settings_ApplyAll
     ecx = ebp;
-    enter(c, esp, 0x5F54F0u, 0x5F6EC8u);  // OptionsScreen_BuildMainList
+    enter(c, esp, game::exe::fn::optionsScreen::buildMainList, game::exe::fn::optionsScreen::commitSettings + 0x908);  // OptionsScreen_BuildMainList
 at5F6EC8:
     ecx = memory<u32>(esp + 0x4D08);
     edi = pop(c);
@@ -596,7 +596,7 @@ at5F6EC8:
 }
 
 x32::Rep rows[] = {
-    {0x5F65C0, "auto_menu", "OptionsScreen_CommitSettings", enter_5F65C0},
+    {s32(game::exe::fn::optionsScreen::commitSettings), "auto_menu", "OptionsScreen_CommitSettings", enter_5F65C0},
 };
 const bool installed = install(rows);
 }  // namespace

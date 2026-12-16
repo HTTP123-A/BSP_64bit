@@ -1,6 +1,7 @@
 // xscripta69580_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscripta69580_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscripta69580 {
@@ -45,18 +46,18 @@ void enter_A6B9F0(Cpu& c) {
     word4 = ebp;
     ebp = (entry - 4);
     eax = memory<u32>(edx + 8);
-    eax = memory<u32>(eax * 4 + 0xD58580);
+    eax = memory<u32>(eax * 4 + game::exe::var::rdata::rdata_D58580);
     word8 = esi;
     esi = ecx;
     ecx = arg1;
     edx = memory<u32>(ecx + 8);
-    edx = memory<u32>(edx * 4 + 0xD58580);
+    edx = memory<u32>(edx * 4 + game::exe::var::rdata::rdata_D58580);
     setLow(ecx, memory<u8>(eax + 2));
     if (u8(ecx) != memory<u8>(edx + 2)) goto atA6BA2B;
     wordC = eax;
-    word10 = 0xD58378u;  // "attempt to compare two %s values"
+    word10 = game::exe::var::text::attempt_to_compare_two_s_values;  // "attempt to compare two %s values"
     word14 = esi;
-    enter(c, entry - 0x14, 0xA6B6D0u, 0xA6BA21u);
+    enter(c, entry - 0x14, game::exe::fn::script::fn_A6B6D0, game::exe::fn::script::fn_A6B9F0 + 0x31);
     eax = 0;
     esi = word8;
     ebp = word4;
@@ -64,9 +65,9 @@ void enter_A6B9F0(Cpu& c) {
 atA6BA2B:
     wordC = edx;
     word10 = eax;
-    word14 = 0xD58358u;  // "attempt to compare %s with %s"
+    word14 = game::exe::var::text::attempt_to_compare_s_with_s;  // "attempt to compare %s with %s"
     word18 = esi;
-    enter(c, entry - 0x18, 0xA6B6D0u, 0xA6BA38u);
+    enter(c, entry - 0x18, game::exe::fn::script::fn_A6B6D0, game::exe::fn::script::fn_A6B9F0 + 0x48);
     eax = 0;
     esi = word8;
     ebp = word4;
@@ -426,7 +427,7 @@ s32 numusehash(Object_1* object, Object_2* object2, s32* to) {
 // A6F640
 Object_6* luaH_setnum(s32 value, Object_4* object, s32 arg1) {
     auto* getnum = exe::luaH_getnum(object, arg1);
-    if (getnum != pointer<Object_6>(0xD583A0)) return getnum;
+    if (getnum != pointer<Object_6>(game::exe::var::rdata::rdata_D583A0)) return getnum;
     struct { Object_5 part; u8 rest[4]; } local_{};
     Object_5& local = local_.part;
     local.field_0 = double(arg1);
@@ -509,14 +510,14 @@ s32 luaH_getn(Object_4* self) {
             }
         }
     }
-    if (self->field_10 == 0xd586a8) return value_1C;
+    if (self->field_10 == game::exe::var::rdata::rdata_D586A8) return value_1C;
     const s32 search = exe::unbound_search(value_1C, self);
     return search;
 }
 
 // A6F930
 void luaH_resizearray(s32 value, Object_20* object, s32 arg1) {
-    if (object->field_10 != 0xd586a8) {
+    if (object->field_10 != game::exe::var::rdata::rdata_D586A8) {
         exe::resize(object, arg1, value, 1u << s32(object->field_7 & 0x1Fu));
         return;
     }
@@ -666,32 +667,38 @@ void enter_A6F1B0(Cpu& c) { enterPrivate(c, 2, [&] { return numusehash(incoming<
 void enter_A6F680(Cpu& c) { enterPrivate(c, 1, [&] { return unbound_search(incoming<s32>(c.eax), incomingArgument<Object_4*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xA69580, "lanec_script", "function_A69580", GAME_REGISTERS(function_A69580)},
-    {0xA6B9B0, "lanec_script", "function_A6B9B0", GAME_REGISTERS(function_A6B9B0)},
-    {0xA6B9F0, "lanec_script", "sub_A6B9F0", enter_A6B9F0},
-    {0xA6BA80, "lanec_script", "function_A6BA80", GAME_MEMBER(function_A6BA80)},
-    {0xA6BB20, "lanec_script", "luaO_str2d", GAME_REGISTERS(luaO_str2d)},
-    {0xA6D420, "lanec_script", "luaV_gettable", GAME_REGISTERS(luaV_gettable)},
-    {0xA6D500, "lanec_script", "luaV_settable", GAME_REGISTERS(luaV_settable)},
-    {0xA6D660, "lanec_script", "get_compTM", enter_A6D660},
-    {0xA6D6F0, "lanec_script", "call_orderTM", enter_A6D6F0},
-    {0xA6D770, "lanec_script", "l_strcmp", enter_A6D770},
-    {0xA6D7F0, "lanec_script", "luaV_lessthan", GAME_REGISTERS(luaV_lessthan)},
-    {0xA6D870, "lanec_script", "lessequal", enter_A6D870},
-    {0xA6D910, "lanec_script", "luaV_equalval", GAME_REGISTERS(luaV_equalval)},
-    {0xA6DC00, "lanec_script", "lvm_Arith", enter_A6DC00},
-    {0xA6F1B0, "lanec_script", "numusehash", enter_A6F1B0},
-    {0xA6F640, "lanec_script", "luaH_setnum", GAME_REGISTERS(luaH_setnum)},
-    {0xA6F680, "lanec_script", "unbound_search", enter_A6F680},
-    {0xA6F720, "lanec_script", "luaH_getn", GAME_MEMBER(luaH_getn)},
-    {0xA6F930, "lanec_script", "luaH_resizearray", GAME_REGISTERS(luaH_resizearray)},
-    {0xA6FF10, "lanec_script", "luaF_newLclosure", GAME_REGISTERS(luaF_newLclosure)},
-    {0xA6FFA0, "lanec_script", "luaF_findupval", GAME_REGISTERS(luaF_findupval)},
-    {0xB106C0, "lanec_script", "MaterialDiagnosticsRecord_InitializeEmpty", GAME_MEMBER(MaterialDiagnosticsRecord_InitializeEmpty)},
-    {0xB16F80, "lanec_script", "MaterialDiagnostics_RecordDraw", GAME_MEMBER(MaterialDiagnostics_RecordDraw)},
-    {0xB172C0, "lanec_script", "MaterialPass_GetEffectOwner", GAME_MEMBER(MaterialPass_GetEffectOwner)},
-    {0xB17320, "lanec_script", "Material_GetWord104", GAME_MEMBER(Material_GetWord104)},
+    {EXE_ROW(fn::script::fn_A69580), "lanec_script", "function_A69580", GAME_REGISTERS(function_A69580)},
+    {EXE_ROW(fn::script::fn_A6B9B0), "lanec_script", "function_A6B9B0", GAME_REGISTERS(function_A6B9B0)},
+    {s32(game::exe::fn::script::fn_A6B9F0), "lanec_script", "sub_A6B9F0", enter_A6B9F0},
+    {EXE_ROW(fn::script::fn_A6BA80), "lanec_script", "function_A6BA80", GAME_MEMBER(function_A6BA80)},
+    {EXE_ROW(fn::script::luaO_str2d), "lanec_script", "luaO_str2d", GAME_REGISTERS(luaO_str2d)},
+    {EXE_ROW(fn::script::luaV_gettable), "lanec_script", "luaV_gettable", GAME_REGISTERS(luaV_gettable)},
+    {EXE_ROW(fn::script::luaV_settable), "lanec_script", "luaV_settable", GAME_REGISTERS(luaV_settable)},
+    {s32(game::exe::fn::other::get_compTM), "lanec_script", "get_compTM", enter_A6D660},
+    {s32(game::exe::fn::other::call_orderTM), "lanec_script", "call_orderTM", enter_A6D6F0},
+    {s32(game::exe::fn::other::l_strcmp), "lanec_script", "l_strcmp", enter_A6D770},
+    {EXE_ROW(fn::script::luaV_lessthan), "lanec_script", "luaV_lessthan", GAME_REGISTERS(luaV_lessthan)},
+    {s32(game::exe::fn::other::lessequal), "lanec_script", "lessequal", enter_A6D870},
+    {EXE_ROW(fn::script::luaV_equalval), "lanec_script", "luaV_equalval", GAME_REGISTERS(luaV_equalval)},
+    {s32(game::exe::fn::other::lvm_Arith), "lanec_script", "lvm_Arith", enter_A6DC00},
+    {s32(game::exe::fn::other::numusehash), "lanec_script", "numusehash", enter_A6F1B0},
+    {EXE_ROW(fn::script::luaH_setnum), "lanec_script", "luaH_setnum", GAME_REGISTERS(luaH_setnum)},
+    {s32(game::exe::fn::other::unbound_search), "lanec_script", "unbound_search", enter_A6F680},
+    {EXE_ROW(fn::script::luaH_getn), "lanec_script", "luaH_getn", GAME_MEMBER(luaH_getn)},
+    {EXE_ROW(fn::script::luaH_resizearray), "lanec_script", "luaH_resizearray", GAME_REGISTERS(luaH_resizearray)},
+    {EXE_ROW(fn::script::luaF_newLclosure), "lanec_script", "luaF_newLclosure", GAME_REGISTERS(luaF_newLclosure)},
+    {EXE_ROW(fn::script::luaF_findupval), "lanec_script", "luaF_findupval", GAME_REGISTERS(luaF_findupval)},
+    {EXE_ROW(fn::render::BSP_MaterialDiagnosticsRecord_InitializeEmpty), "lanec_script", "MaterialDiagnosticsRecord_InitializeEmpty", GAME_MEMBER(MaterialDiagnosticsRecord_InitializeEmpty)},
+    {EXE_ROW(fn::script::MaterialDiagnostics_RecordDraw), "lanec_script", "MaterialDiagnostics_RecordDraw", GAME_MEMBER(MaterialDiagnostics_RecordDraw)},
+    {EXE_ROW(fn::script::MaterialPass_GetEffectOwner), "lanec_script", "MaterialPass_GetEffectOwner", GAME_MEMBER(MaterialPass_GetEffectOwner)},
+    {EXE_ROW(fn::script::Material_GetWord104), "lanec_script", "Material_GetWord104", GAME_MEMBER(Material_GetWord104)},
 };
+extern "C" const x32::Fn k3a_00A69580 = GAME_REGISTERS(function_A69580); extern "C" void k3_00A69580(x32::Cpu& c) { k3a_00A69580(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6B9B0 = GAME_REGISTERS(function_A6B9B0); extern "C" void k3_00A6B9B0(x32::Cpu& c) { k3a_00A6B9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6BB20 = GAME_REGISTERS(luaO_str2d); extern "C" void k3_00A6BB20(x32::Cpu& c) { k3a_00A6BB20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6D420 = GAME_REGISTERS(luaV_gettable); extern "C" void k3_00A6D420(x32::Cpu& c) { k3a_00A6D420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6F640 = GAME_REGISTERS(luaH_setnum); extern "C" void k3_00A6F640(x32::Cpu& c) { k3a_00A6F640(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B106C0 = GAME_MEMBER(MaterialDiagnosticsRecord_InitializeEmpty); extern "C" void k3_00B106C0(x32::Cpu& c) { k3a_00B106C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -83,7 +83,7 @@ void FixedStepCallback_Register(FixedStepCallback* self, s32 arg1) {
     }
     if (self->field_18 == 0) {
         self->stepSlotTarget.address = g_E0B778.address;
-        self->fixedStepCallback_10.address = addressOf(pointer<FixedStepCallback>(0xE0B76C));
+        self->fixedStepCallback_10.address = addressOf(pointer<FixedStepCallback>(game::exe::var::data::data_E0B76C));
         g_E0B778->fixedStepCallback_10.address = addressOf(self);
         g_E0B778.address = addressOf(self);
     }
@@ -194,18 +194,18 @@ bool Entity_HandleMessageFallback(UnitTickableEntity* self, Object_23* message) 
 }
 
 x32::Rep rows[] = {
-    {0x874BC0, "auto_scene", "PendingRegistry_ConstructRaw8", GAME_MEMBER(PendingRegistry_ConstructRaw8)},
-    {0x874C40, "auto_scene", "FixedStepCallbackRegistry_Construct", GAME_MEMBER(FixedStepCallbackRegistry_Construct)},
-    {0x874E60, "auto_scene", "TickSubList_UnlinkNode", GAME_MEMBER(TickSubList_UnlinkNode)},
-    {0x875180, "auto_scene", "function_875180", GAME_MEMBER(function_875180)},
-    {0x875210, "auto_scene", "function_875210", GAME_MEMBER(function_875210)},
-    {0x875220, "auto_scene", "damage_singleton_reset", GAME_MEMBER(damage_singleton_reset)},
-    {0x875A80, "auto_scene", "FixedStepCallback_Register", GAME_MEMBER(FixedStepCallback_Register)},
-    {0x875AE0, "auto_scene", "FixedStepCallback_Unregister", GAME_MEMBER(FixedStepCallback_Unregister)},
-    {0x8776E0, "auto_scene", "UnitTickableEntity_WriteState", GAME_MEMBER(UnitTickableEntity_WriteState)},
-    {0x877B00, "auto_scene", "UnitTickableEntity_SetDamagedGfxLevel", GAME_MEMBER(UnitTickableEntity_SetDamagedGfxLevel)},
-    {0x8782A0, "auto_scene", "UnitTickableEntity_FindDamageSection", GAME_MEMBER(UnitTickableEntity_FindDamageSection)},
-    {0x878350, "auto_scene", "Entity_HandleMessageFallback", GAME_MEMBER(Entity_HandleMessageFallback)},
+    {EXE_ROW(fn::pendingRegistry::constructRaw8), "auto_scene", "PendingRegistry_ConstructRaw8", GAME_MEMBER(PendingRegistry_ConstructRaw8)},
+    {EXE_ROW(fn::fixedStepCallbackRegistry::construct), "auto_scene", "FixedStepCallbackRegistry_Construct", GAME_MEMBER(FixedStepCallbackRegistry_Construct)},
+    {EXE_ROW(fn::other::BSP_TickSubList_UnlinkNode), "auto_scene", "TickSubList_UnlinkNode", GAME_MEMBER(TickSubList_UnlinkNode)},
+    {EXE_ROW(fn::scene::function_875180), "auto_scene", "function_875180", GAME_MEMBER(function_875180)},
+    {EXE_ROW(fn::scene::function_875210), "auto_scene", "function_875210", GAME_MEMBER(function_875210)},
+    {EXE_ROW(fn::scene::damage_singleton_reset), "auto_scene", "damage_singleton_reset", GAME_MEMBER(damage_singleton_reset)},
+    {EXE_ROW(fn::other::BSP_FixedStepCallback_Register), "auto_scene", "FixedStepCallback_Register", GAME_MEMBER(FixedStepCallback_Register)},
+    {EXE_ROW(fn::other::BSP_FixedStepCallback_Unregister), "auto_scene", "FixedStepCallback_Unregister", GAME_MEMBER(FixedStepCallback_Unregister)},
+    {EXE_ROW(fn::other::BSP_UnitTickableEntity_WriteState), "auto_scene", "UnitTickableEntity_WriteState", GAME_MEMBER(UnitTickableEntity_WriteState)},
+    {EXE_ROW(fn::other::BSP_UnitTickableEntity_SetDamagedGfxLevel), "auto_scene", "UnitTickableEntity_SetDamagedGfxLevel", GAME_MEMBER(UnitTickableEntity_SetDamagedGfxLevel)},
+    {EXE_ROW(fn::failure::explosionNode), "auto_scene", "UnitTickableEntity_FindDamageSection", GAME_MEMBER(UnitTickableEntity_FindDamageSection)},
+    {EXE_ROW(fn::other::BSP_Entity_HandleMessageFallback), "auto_scene", "Entity_HandleMessageFallback", GAME_MEMBER(Entity_HandleMessageFallback)},
 };
 extern "C" const x32::Fn k3a_00875A80 = GAME_MEMBER(FixedStepCallback_Register); extern "C" void k3_00875A80(x32::Cpu& c) { k3a_00875A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00875AE0 = GAME_MEMBER(FixedStepCallback_Unregister); extern "C" void k3_00875AE0(x32::Cpu& c) { k3a_00875AE0(c); }   // K3 direct target

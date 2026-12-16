@@ -18,7 +18,7 @@ void ShaderDescriptor_ReadCombinerEntry(String* names, LuaObject* entry) {
                 if (i == 0) number = exe::LuaReference_GetIntegerOrDefault(&value, 13);
                 else if (i == 1) {
                     OwnedString read;
-                    const String* text = exe::LuaObject_ConstructStringOrDefault(&value, &read, 0xCE3A0C /* "" */);
+                    const String* text = exe::LuaObject_ConstructStringOrDefault(&value, &read, s32(game::exe::var::strings::empty) /* "" */);
                     if (text != &name) name.assign(*text);
                 }
             }
@@ -31,7 +31,7 @@ void ShaderDescriptor_ReadCombinerEntry(String* names, LuaObject* entry) {
 }
 
 x32::Rep rows[] = {
-    {0xB437F0, "auto_render", "ShaderDescriptor_ReadCombinerEntry", GAME_STDCALL(ShaderDescriptor_ReadCombinerEntry)},
+    {EXE_ROW(fn::render::BSP_ShaderDescriptor_ReadCombinerEntry), "auto_render", "ShaderDescriptor_ReadCombinerEntry", GAME_STDCALL(ShaderDescriptor_ReadCombinerEntry)},
 };
 const bool installed = install(rows);
 }  // namespace

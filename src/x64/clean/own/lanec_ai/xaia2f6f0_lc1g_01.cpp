@@ -43,7 +43,7 @@ String* AiGroup_DescribeDebug(AiGroup* self, String* string) {
             char* p = pointer<char>(at<s32>(&string10, 40));
             string2.characters.address = addressOf(characters2);
             if (characters2 == p) break;
-            auto* constructPrefixedHeader = exe::NativeString_ConstructPrefixedHeader(&string7, 0xce3a90, 0, at<s32>(characters2, 8) + 340);
+            auto* constructPrefixedHeader = exe::NativeString_ConstructPrefixedHeader(&string7, s32(game::exe::var::rdata::rdata_CE3A90), 0, at<s32>(characters2, 8) + 340);
             const s32 value_0 = constructPrefixedHeader->field_0;
             if (value_0 != 0) {
                 String* length4 = pointer<String>(string6.length);
@@ -100,10 +100,10 @@ String* AiGroup_DescribeDebug(AiGroup* self, String* string) {
         for (;;) {
             char* p5 = pointer<char>(at<s32>(&string10, 12));
             if (characters5 == p5) break;
-            string4.construct(pointer<char>(0xCF00B0u));
+            string4.construct(pointer<char>(game::exe::var::rdata::rdata_CF00B0));
             const s32 entry_E0B590 = table_E0B590[at<s32>(characters5, 12)];
             string5.construct(pointer<char>(entry_E0B590));
-            string9.construct(pointer<char>(0xCE3A90u));
+            string9.construct(pointer<char>(game::exe::var::rdata::rdata_CE3A90));
             auto* characters6 = string9.characters.get();
             auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(&string9, advance(&string10, 20), &string5), advance(&string10, 28), &string4);
             auto* concatInt = exe::NativeString_ConcatInt(concat, &string7, at<s32>(characters5, 16));
@@ -131,10 +131,10 @@ String* AiGroup_DescribeDebug(AiGroup* self, String* string) {
     string->length = 0;
     string->characters.address = 0;
     at<s32>(&string2, 8) = 1;
-    string2.construct(pointer<char>(0xCE4390u));
+    string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
     AiGroup* length9 = pointer<AiGroup>(string3.length);
     if (!length9->field_5654) {
-        advance(&string10, 28)->construct(pointer<char>(0xCE3A0Cu));
+        advance(&string10, 28)->construct(pointer<char>(game::exe::var::strings::empty));
         string9.length = addressOf(advance(&string10, 28));
         at<s32>(&string2, 8) = 17;
     }
@@ -147,20 +147,20 @@ String* AiGroup_DescribeDebug(AiGroup* self, String* string) {
         string9.length = addressOf(exe::NativeString_Concat(result2, advance(&string10, 280), &string7));
         at<s32>(&string2, 8) = 15;
     }
-    advance(&string10, 20)->construct(pointer<char>(0xCE4390u));
-    advance(&string10, 104)->construct(pointer<char>(0xCE4390u));
+    advance(&string10, 20)->construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
+    advance(&string10, 104)->construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
     advance(&string10, 72)->construct(pointer<char>(kText_x__));
     advance(&string10, 120)->construct(pointer<char>(kText_reconRatio));
-    advance(&string10, 128)->construct(pointer<char>(0xCE4390u));
+    advance(&string10, 128)->construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
     const s32 value = length9->field_5648 != 0 ? kText_on : kText_off;
     advance(&string10, 112)->construct(pointer<char>(value));
     advance(&string10, 48)->construct(pointer<char>(kText_autoGrouping));
-    advance(&string10, 80)->construct(pointer<char>(0xCE4390u));
+    advance(&string10, 80)->construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
     advance(&string10, 64)->construct(pointer<char>(kText_members));
     advance(&string10, 56)->construct(pointer<char>(kText_x___));
     advance(&string10, 88)->construct(pointer<char>(kText_party));
     advance(&string10, 96)->construct(pointer<char>(kText_player));
-    string5.construct(pointer<char>(0xCE4390u));
+    string5.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
     AiGroup* length10 = pointer<AiGroup>(string3.length);
     auto* describeString = exe::AiCommand_DescribeString(length10->aiCommand_564C, advance(&string10, 264));
     string4.construct(pointer<char>(kText_leader));
@@ -359,7 +359,7 @@ String* AiGroup_DescribeDebug(AiGroup* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0xA2F6F0, "lanec_ai", "AiGroup_DescribeDebug", GAME_MEMBER(AiGroup_DescribeDebug)},
+    {EXE_ROW(fn::ai::AiGroup_DescribeDebug), "lanec_ai", "AiGroup_DescribeDebug", GAME_MEMBER(AiGroup_DescribeDebug)},
 };
 const bool installed = install(rows);
 }  // namespace

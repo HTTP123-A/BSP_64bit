@@ -148,14 +148,14 @@ void makeTables() {
     tables->visitor[1] = addressFor(noteVisitBegin); tables->visitor[2] = addressFor(note<&s_visitEnd>); tables->visitor[4] = addressFor(noteVisit);
     tables->sub[0] = addressFor(note<&s_subKind>);
     const std::pair<u32, x32::Fn> calls[] = {
-        {calls::kWatch, noteWatch}, {calls::kStopWatching, noteStopWatching}, {calls::kKindOrFakedKind, noteKind}, {calls::kSourceFromEntity, noteSource},
-        {calls::kSourceFromPoints, noteSource}, {calls::kReportOrder, noteReport}, {calls::kRouteMessage, noteMessage}, {calls::kFollowPath, noteFollow},
-        {calls::kReportTarget, note<&s_reportTarget>}, {calls::kStartPath, note<&s_startPath>}, {calls::kAddPathPoint, note<&s_addPoint>}, {calls::kClearPathPoints, note<&s_clearPoints>},
-        {calls::kLastPathPoint, note<&s_lastPoint>}, {calls::kForwardToGroup, note<&s_forward>}, {calls::kTurnRadius, note<&s_turnRadius>},
-        {calls::kResetNavigator, note<&s_resetNavigator>}, {calls::kPathOf, note<&s_pathOf>}, {calls::kPartyIsComputer, note<&s_computer>}, {calls::kClearQueued, note<&s_clearQueued>},
-        {calls::kStillValid, note<&s_stillValid>}, {calls::kConstructBase, note<&s_constructBase>}, {calls::kDestructBase, note<&s_destructBase>}, {calls::kCopyBase, note<&s_copyBase>},
-        {calls::kConstructAutoTarget, note<&s_autoTarget>}, {calls::kDestructTargetWatcher, note<&s_destructWatcher>}, {calls::kIsAliveAndVisible, note<&s_aliveAndVisible>},
-        {calls::kIsHostileTo, note<&s_hostile>}, {calls::kIsOccupantOwner, note<&s_occupantOwner>}, {calls::kReleaseSource, note<&s_releaseSource>}};
+        {::game::exe::fn::entity::watch, noteWatch}, {::game::exe::fn::entity::watchEnds, noteStopWatching}, {::game::exe::fn::entity::kindOrFakedKind, noteKind}, {::game::exe::fn::path::sourceFromEntity, noteSource},
+        {::game::exe::fn::path::sourceFromPoints, noteSource}, {::game::exe::fn::missionScript::reportOrder, noteReport}, {::game::exe::fn::message::sendToHost, noteMessage}, {::game::exe::fn::path::follow, noteFollow},
+        {::game::exe::fn::missionScript::reportTarget, note<&s_reportTarget>}, {::game::exe::fn::path::start, note<&s_startPath>}, {::game::exe::fn::path::addPoint, note<&s_addPoint>}, {::game::exe::fn::path::clearPoints, note<&s_clearPoints>},
+        {::game::exe::fn::path::lastPoint, note<&s_lastPoint>}, {::game::exe::fn::group::forwardOrder, note<&s_forward>}, {::game::exe::fn::ship::turnRadius, note<&s_turnRadius>},
+        {::game::exe::fn::ship::resetNavigator, note<&s_resetNavigator>}, {::game::exe::fn::entity::pathOf, note<&s_pathOf>}, {::game::exe::fn::entity::computerHolds, note<&s_computer>}, {::game::exe::fn::director::clearQueued, note<&s_clearQueued>},
+        {::game::exe::fn::director::stillValid, note<&s_stillValid>}, {::game::exe::fn::director::constructBase, note<&s_constructBase>}, {::game::exe::fn::director::destructBase, note<&s_destructBase>}, {::game::exe::fn::director::copyBase, note<&s_copyBase>},
+        {::game::exe::fn::director::constructAutoTarget, note<&s_autoTarget>}, {::game::exe::fn::director::destructTargetWatcher, note<&s_destructWatcher>}, {::game::exe::fn::entity::isAliveAndVisible, note<&s_aliveAndVisible>},
+        {::game::exe::fn::entity::isHostileTo, note<&s_hostile>}, {::game::exe::fn::entity::isOccupantOwner, note<&s_occupantOwner>}, {::game::exe::fn::path::releaseSource, note<&s_releaseSource>}};
     for (const auto& [address, f] : calls) x32::set_fn(address, f, "note");
 }
 
@@ -220,7 +220,7 @@ void makeWorld(Random& r) {
     for (int i = 0; i < 3; ++i) makeEntity(w.others[i], r, static_cast<u16>(20 + i));
     for (Formation& f : w.formations) setRef(f.leader, r.chance(60) ? &w.ship : &w.others[0]);
     w.navigator.stopTime = r.chance(50) ? -1.0f : r.number(0, 90);
-    global<float>(calls::kGameTime) = r.number(0, 100);
+    global<float>(::game::exe::var::gameTime) = r.number(0, 100);
     for (Vec3& c : w.corners) c = {r.number(-9, 9), 0, r.number(-9, 9)};
     for (int i = 0; i < 11; ++i) {
         w.paths[i].table = addressOf(tables->path);
@@ -229,17 +229,17 @@ void makeWorld(Random& r) {
     }
     w.finder.table = addressOf(tables->finder);
     w.visitor.table = addressOf(tables->visitor);
-    global<u32>(calls::kGame) = addressOf(w.game);
+    global<u32>(::game::exe::var::theGame) = addressOf(w.game);
     w.game[0x18EC / 4] = ~0u;
     w.game[0x1FE4 / 4] = static_cast<u32>(r.below(3));
     w.game[0x5D4 / 4] = r.chance(80) ? 12 : 11;
     w.game[0x19CC / 4] = addressOf(w.party);
     for (int i = 0; i < 3; ++i) { setRef(w.partyUnits[i].unit, &w.others[i]); if (i < 2) setRef(w.partyUnits[i].next, &w.partyUnits[i + 1]); }
     if (r.chance(80)) w.party[0x16C / 4] = addressOf(w.partyUnits);
-    global<u32>(calls::kMissionEvents) = 0x1234560;
+    global<u32>(::game::exe::var::missionEvents) = 0x1234560;
     makeDirector(w.director, r);
     makeDirector(w.from, r);
-    if (!w.director.override.order && r.chance(30)) global<u32>(calls::kMissionEvents) = 0;                                   // the game does not check it for overrides
+    if (!w.director.override.order && r.chance(30)) global<u32>(::game::exe::var::missionEvents) = 0;                                   // the game does not check it for overrides
     w.target = r.chance(30) ? w.director.slots[0].target : anyTarget(r);
     w.place = {r.number(-3000, 3000), 0, r.number(-3000, 3000)};
     w.mode = {r.below(4), r.below(9)};
@@ -293,7 +293,7 @@ std::string oneCase(const Function& f, Run& run, Random& r) {
     const size_t count = std::strlen(f.arguments);
     for (size_t i = 0; i < count; ++i) arguments[i] = makeArgument(f.arguments[i], r);
     const Word self = f.self == 'w' ? Word(&w.director.watcher) : f.self == 't' || f.self == '0' ? Word(&w.director.slots[0].target) : f.self == 'p' ? Word(&w.place) : f.self == 'm' ? Word(w.message) : Word(&w.director);
-    if (f.address == 0x836920) global<u32>(calls::kMissionEvents) = 0x1234560;
+    if (f.address == 0x836920) global<u32>(::game::exe::var::missionEvents) = 0x1234560;
     if (f.address == 0x71F5D0 && !w.director.lastPath()) return "the game clears a path that is not there";
     if (f.address == 0x7207C0 && w.director.filled() == 10) return "the game adds to a path that is not there";
     const std::initializer_list<Word> none{}, one{arguments[0]}, two{arguments[0], arguments[1]};

@@ -24,7 +24,7 @@ void Session_BroadcastStartGateState(Session* self) {
 }
 
 x32::Rep rows[] = {
-    {0x76FEC0, "auto_network", "Session_BroadcastStartGateState", GAME_MEMBER(Session_BroadcastStartGateState)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastStartGateState), "auto_network", "Session_BroadcastStartGateState", GAME_MEMBER(Session_BroadcastStartGateState)},
 };
 extern "C" const x32::Fn k3a_0076FEC0 = GAME_MEMBER(Session_BroadcastStartGateState); extern "C" void k3_0076FEC0(x32::Cpu& c) { k3a_0076FEC0(c); }   // K3 direct target
 const bool installed = install(rows);

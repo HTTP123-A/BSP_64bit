@@ -1,6 +1,7 @@
 // xplanes4011d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes4011d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes4011d0 {
 namespace {
@@ -439,7 +440,7 @@ void ShipAi_SetDesiredHeading(ShipAi* self, float x1) {
 // 9E2FB0
 ShipAi* ShipAi_LatchCommandTarget(ShipAi* self, CommandTarget* commandTarget) {
     auto* p = as<Vec3>(advance(commandTarget, 8));
-    if (commandTarget->isPlace == 0) p = pointer<Vec3>(0xF87574);
+    if (commandTarget->isPlace == 0) p = pointer<Vec3>(game::exe::var::nowhere);
     const float x = p->x;
     const float y = p->y;
     const float z = p->z;
@@ -526,32 +527,42 @@ void Transform_SetWorldPosition(Node* self, Vec3* to) {
 }
 
 x32::Rep rows[] = {
-    {0x4011D0, "lanec_planes", "Math_SqrtFloat", GAME_STDCALL(Math_SqrtFloat)},
-    {0x427C90, "lanec_planes", "Vector3f_SubtractTo", GAME_MEMBER(Vector3f_SubtractTo)},
-    {0x42AEB0, "lanec_planes", "Vector3f_AddInPlace", GAME_MEMBER(Vector3f_AddInPlace)},
-    {0x4B3FC0, "lanec_planes", "STL_UnsignedByteSequence_Compare", GAME_CDECL(STL_UnsignedByteSequence_Compare)},
-    {0x4BEB60, "lanec_planes", "STL_LegacySboString_CompareSubstring", GAME_MEMBER(STL_LegacySboString_CompareSubstring)},
-    {0x4C2C40, "lanec_planes", "TMPL_RefPtr_Reset", GAME_MEMBER(TMPL_RefPtr_Reset)},
-    {0x644290, "lanec_planes", "function_644290", GAME_MEMBER(function_644290)},
-    {0x6FBEB0, "lanec_planes", "RetainedReference_AssignFromSlot", GAME_MEMBER(RetainedReference_AssignFromSlot)},
-    {0x7DDF80, "lanec_planes", "function_7DDF80", GAME_MEMBER(function_7DDF80)},
-    {0x7DE9A0, "lanec_planes", "ActuatorBlock_PushPartAnimFrame", GAME_MEMBER(ActuatorBlock_PushPartAnimFrame)},
-    {0x8048A0, "lanec_planes", "Recon_EvaluateSensors", GAME_REGISTERS(Recon_EvaluateSensors)},
-    {0x8ED660, "lanec_planes", "STL_List_CopyConstruct", GAME_MEMBER(STL_List_CopyConstruct)},
-    {0x902290, "lanec_planes", "GunBot_TurningShipLead_Provisional", GAME_REGISTERS(GunBot_TurningShipLead_Provisional)},
-    {0x9E0040, "lanec_planes", "ShipAi_SetDesiredHeading", GAME_MEMBER(ShipAi_SetDesiredHeading)},
-    {0x9E2FB0, "lanec_planes", "ShipAi_LatchCommandTarget", GAME_MEMBER(ShipAi_LatchCommandTarget)},
-    {0xADA0C0, "lanec_planes", "Landscape_TickTerrainNoOp", GAME_STDCALL(Landscape_TickTerrainNoOp)},
-    {0xADEA70, "lanec_planes", "function_ADEA70", GAME_MEMBER(function_ADEA70)},
-    {0xB1BF20, "lanec_planes", "ShadowCommand_GetScene", GAME_MEMBER(ShadowCommand_GetScene)},
-    {0xB1BF30, "lanec_planes", "ShadowCommand_GetContext", GAME_MEMBER(ShadowCommand_GetContext)},
-    {0xB4CB10, "lanec_planes", "ShadowTextureHolder_GetTexture", GAME_MEMBER(ShadowTextureHolder_GetTexture)},
-    {0xB4CB20, "lanec_planes", "RenderTextureSurfaceOwner_GetPrimarySurface", GAME_MEMBER(RenderTextureSurfaceOwner_GetPrimarySurface)},
-    {0xB4CBA0, "lanec_planes", "RenderChild_GetMaterial14", GAME_MEMBER(RenderChild_GetMaterial14)},
-    {0xB62A10, "lanec_planes", "Matrix_OrthoOffCenterLH", GAME_MEMBER(Matrix_OrthoOffCenterLH)},
-    {0xB65070, "lanec_planes", "PlaneSet_SetCount", GAME_MEMBER(PlaneSet_SetCount)},
-    {0xB6DAE0, "lanec_planes", "Transform_SetWorldPosition", GAME_MEMBER(Transform_SetWorldPosition)},
+    {EXE_ROW(fn::other::BSP_Math_SqrtFloat), "lanec_planes", "Math_SqrtFloat", GAME_STDCALL(Math_SqrtFloat)},
+    {EXE_ROW(fn::other::BSP_Vector3f_SubtractTo), "lanec_planes", "Vector3f_SubtractTo", GAME_MEMBER(Vector3f_SubtractTo)},
+    {EXE_ROW(fn::other::BSP_Vector3f_AddInPlace), "lanec_planes", "Vector3f_AddInPlace", GAME_MEMBER(Vector3f_AddInPlace)},
+    {EXE_ROW(fn::other::STL_UnsignedByteSequence_Compare_004b3fc0), "lanec_planes", "STL_UnsignedByteSequence_Compare", GAME_CDECL(STL_UnsignedByteSequence_Compare)},
+    {EXE_ROW(fn::other::STL_LegacySboString_CompareSubstring_004beb60), "lanec_planes", "STL_LegacySboString_CompareSubstring", GAME_MEMBER(STL_LegacySboString_CompareSubstring)},
+    {EXE_ROW(fn::other::TMPL_RefPtr_Reset_004c2c40), "lanec_planes", "TMPL_RefPtr_Reset", GAME_MEMBER(TMPL_RefPtr_Reset)},
+    {EXE_ROW(fn::menu::fn_644290), "lanec_planes", "function_644290", GAME_MEMBER(function_644290)},
+    {EXE_ROW(fn::other::BSP_RetainedReference_AssignFromSlot), "lanec_planes", "RetainedReference_AssignFromSlot", GAME_MEMBER(RetainedReference_AssignFromSlot)},
+    {EXE_ROW(fn::effects::fn_7DDF80), "lanec_planes", "function_7DDF80", GAME_MEMBER(function_7DDF80)},
+    {EXE_ROW(fn::planes::movePartsOfModel), "lanec_planes", "ActuatorBlock_PushPartAnimFrame", GAME_MEMBER(ActuatorBlock_PushPartAnimFrame)},
+    {EXE_ROW(fn::planes::Recon_EvaluateSensors), "lanec_planes", "Recon_EvaluateSensors", GAME_REGISTERS(Recon_EvaluateSensors)},
+    {EXE_ROW(fn::planes::STL_List_CopyConstruct), "lanec_planes", "STL_List_CopyConstruct", GAME_MEMBER(STL_List_CopyConstruct)},
+    {EXE_ROW(fn::planes::GunBot_TurningShipLead_Provisional), "lanec_planes", "GunBot_TurningShipLead_Provisional", GAME_REGISTERS(GunBot_TurningShipLead_Provisional)},
+    {EXE_ROW(fn::shipAi::setDesiredHeading), "lanec_planes", "ShipAi_SetDesiredHeading", GAME_MEMBER(ShipAi_SetDesiredHeading)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_LatchCommandTarget), "lanec_planes", "ShipAi_LatchCommandTarget", GAME_MEMBER(ShipAi_LatchCommandTarget)},
+    {EXE_ROW(fn::ocean::BSP_Landscape_TickTerrainNoOp), "lanec_planes", "Landscape_TickTerrainNoOp", GAME_STDCALL(Landscape_TickTerrainNoOp)},
+    {EXE_ROW(fn::scene::fn_ADEA70), "lanec_planes", "function_ADEA70", GAME_MEMBER(function_ADEA70)},
+    {EXE_ROW(fn::render::BSP_ShadowCommand_GetScene), "lanec_planes", "ShadowCommand_GetScene", GAME_MEMBER(ShadowCommand_GetScene)},
+    {EXE_ROW(fn::render::BSP_ShadowCommand_GetContext), "lanec_planes", "ShadowCommand_GetContext", GAME_MEMBER(ShadowCommand_GetContext)},
+    {EXE_ROW(fn::render::BSP_ShadowTextureHolder_GetTexture), "lanec_planes", "ShadowTextureHolder_GetTexture", GAME_MEMBER(ShadowTextureHolder_GetTexture)},
+    {EXE_ROW(fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface), "lanec_planes", "RenderTextureSurfaceOwner_GetPrimarySurface", GAME_MEMBER(RenderTextureSurfaceOwner_GetPrimarySurface)},
+    {EXE_ROW(fn::render::BSP_RenderChild_GetMaterial14), "lanec_planes", "RenderChild_GetMaterial14", GAME_MEMBER(RenderChild_GetMaterial14)},
+    {EXE_ROW(fn::matrix::orthoOffCenterLH), "lanec_planes", "Matrix_OrthoOffCenterLH", GAME_MEMBER(Matrix_OrthoOffCenterLH)},
+    {EXE_ROW(fn::planes::BSP_PlaneSet_SetCount), "lanec_planes", "PlaneSet_SetCount", GAME_MEMBER(PlaneSet_SetCount)},
+    {EXE_ROW(fn::scene::setNodeWorldPosition), "lanec_planes", "Transform_SetWorldPosition", GAME_MEMBER(Transform_SetWorldPosition)},
 };
+extern "C" const x32::Fn k3a_004B3FC0 = GAME_CDECL(STL_UnsignedByteSequence_Compare); extern "C" void k3_004B3FC0(x32::Cpu& c) { k3a_004B3FC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BEB60 = GAME_MEMBER(STL_LegacySboString_CompareSubstring); extern "C" void k3_004BEB60(x32::Cpu& c) { k3a_004BEB60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C2C40 = GAME_MEMBER(TMPL_RefPtr_Reset); extern "C" void k3_004C2C40(x32::Cpu& c) { k3a_004C2C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00644290 = GAME_MEMBER(function_644290); extern "C" void k3_00644290(x32::Cpu& c) { k3a_00644290(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FBEB0 = GAME_MEMBER(RetainedReference_AssignFromSlot); extern "C" void k3_006FBEB0(x32::Cpu& c) { k3a_006FBEB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DDF80 = GAME_MEMBER(function_7DDF80); extern "C" void k3_007DDF80(x32::Cpu& c) { k3a_007DDF80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADA0C0 = GAME_STDCALL(Landscape_TickTerrainNoOp); extern "C" void k3_00ADA0C0(x32::Cpu& c) { k3a_00ADA0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADEA70 = GAME_MEMBER(function_ADEA70); extern "C" void k3_00ADEA70(x32::Cpu& c) { k3a_00ADEA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1BF20 = GAME_MEMBER(ShadowCommand_GetScene); extern "C" void k3_00B1BF20(x32::Cpu& c) { k3a_00B1BF20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1BF30 = GAME_MEMBER(ShadowCommand_GetContext); extern "C" void k3_00B1BF30(x32::Cpu& c) { k3a_00B1BF30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

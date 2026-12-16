@@ -54,7 +54,7 @@ void Startup_ResolveLanguage(Startup* self) {
         exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters2, advance(length2, 1), 1);
     }
     s32 value4 = at<s32>(&string, 24);
-    if (value4 == 0) value4 = 0xf89984;
+    if (value4 == 0) value4 = game::exe::var::data::data_F89984;
     const s32 fopen = exe::fopen(value4, kText_rt);
     if (fopen == 0) {
         if (call<s32>(imported(kImport_RegOpenKeyExA), 0, {-0x7FFFFFFE, kText_SOFTWARE_Eidos_Battlestations_Pacific, 0, 0x20019, advance(&string, 28)}) == 0) {
@@ -146,7 +146,7 @@ void enter_8F81F0(Cpu& c) {
     push(c, edi);
     push(c, 8);
     push(c, 0);
-    enter(c, esp, memory<u32>(0xCE257Cu), 0x8F8202u);
+    enter(c, esp, memory<u32>(game::exe::var::import::ole32_CoInitializeEx), game::exe::fn::other::BSP_WinMain + 0x12);
     if (s32(eax) < 0) goto at8F82CC;
     push(c, 0);
     push(c, 0);
@@ -157,21 +157,21 @@ void enter_8F81F0(Cpu& c) {
     push(c, 0);
     push(c, 0xFFFFFFFFu);
     push(c, 0);
-    enter(c, esp, memory<u32>(0xCE2578u), 0x8F8222u);
+    enter(c, esp, memory<u32>(game::exe::var::import::ole32_CoInitializeSecurity), game::exe::fn::other::BSP_WinMain + 0x32);
     if (s32(eax) < 0) goto at8F82CC;
     eax = esp + 8;
     push(c, eax);
-    push(c, 0xD16844u);
+    push(c, game::exe::var::rdata::rdata_D16844);
     push(c, 0x17u);
     push(c, 0);
-    push(c, 0xD16A94u);
+    push(c, game::exe::var::rdata::rdata_D16A94);
     memory<u32>(esp + 0x1C) = 0;
-    enter(c, esp, memory<u32>(0xCE2574u), 0x8F824Bu);
+    enter(c, esp, memory<u32>(game::exe::var::import::ole32_CoCreateInstance), game::exe::fn::other::BSP_WinMain + 0x5B);
     if (s32(eax) < 0) goto at8F82BC;
     ecx = esp + 0x38;
     push(c, ecx);
     push(c, 0xBFEu);
-    enter(c, esp, memory<u32>(0xCE2264u), 0x8F825Fu);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_GetCurrentDirectoryA), game::exe::fn::other::BSP_WinMain + 0x6F);
     edi = esp + 0x38;
     edi += 0xFFFFFFFFu;
 at8F8266:
@@ -179,17 +179,17 @@ at8F8266:
     edi += 1;
     if (u8(eax) != 0) goto at8F8266;
     ecx = 6;
-    esi = 0xD16A78u;
+    esi = game::exe::var::text::battlestationspacific_exe;
     for (; ecx; --ecx) { memory<u32>(edi) = memory<u32>(esi); edi += 4; esi += 4; }
     memory<u16>(edi) = memory<u16>(esi); edi += 2; esi += 2;
     edx = esp + 0x38;
     push(c, edx);
     ecx = esp + 0x18;
     memory<u8>(edi) = memory<u8>(esi); edi += 1; esi += 1;
-    enter(c, esp, 0x4C5E60u, 0x8F828Du);  // WideString_ConstructFromCString
+    enter(c, esp, game::exe::fn::other::BSP_WideString_ConstructFromCString, game::exe::fn::other::BSP_WinMain + 0x9D);  // WideString_ConstructFromCString
     ecx = memory<u32>(esp + 0x18);
     if (ecx != 0) goto at8F829A;
-    ecx = 0xF89988u;
+    ecx = game::exe::var::data::data_F89988;
 at8F829A:
     eax = memory<u32>(esp + 8);
     edx = memory<u32>(eax);
@@ -198,89 +198,89 @@ at8F829A:
     push(c, ecx);
     push(c, eax);
     eax = memory<u32>(edx + 0x18);
-    enter(c, esp, eax, 0x8F82ACu);
+    enter(c, esp, eax, game::exe::fn::other::BSP_WinMain + 0xBC);
     if (memory<u32>(esp + 0x10) == 0) goto at8F82EE;
     ecx = esp + 0x14;
-    enter(c, esp, 0x436430u, 0x8F82BCu);  // WideString_Destruct
+    enter(c, esp, game::exe::fn::other::BSP_WideString_Destruct, game::exe::fn::other::BSP_WinMain + 0xCC);  // WideString_Destruct
 at8F82BC:
     eax = memory<u32>(esp + 8);
     if (eax == 0) goto at8F82CC;
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx + 8);
     push(c, eax);
-    enter(c, esp, edx, 0x8F82CCu);
+    enter(c, esp, edx, game::exe::fn::other::BSP_WinMain + 0xDC);
 at8F82CC:
-    enter(c, esp, memory<u32>(0xCE2580u), 0x8F82D2u);
-    enter(c, esp, 0xBD2E20u, 0x8F82D7u);  // RandomThreads_Initialize
+    enter(c, esp, memory<u32>(game::exe::var::import::ole32_CoUninitialize), game::exe::fn::other::BSP_WinMain + 0xE2);
+    enter(c, esp, game::exe::fn::app::BSP_RandomThreads_Initialize, game::exe::fn::other::BSP_WinMain + 0xE7);  // RandomThreads_Initialize
     push(c, 1);
-    enter(c, esp, 0xBF681Bu, 0x8F82DEu);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::other::BSP_WinMain + 0xEE);  // operator_new_00bf681b
     esi = eax;
     esp += 4;
     if (esi == 0) goto at8F82F5;
-    enter(c, esp, 0xBD2FE0u, 0x8F82ECu);  // RandomThreads_RegisterCurrent
+    enter(c, esp, game::exe::fn::shared::threadBegins, game::exe::fn::other::BSP_WinMain + 0xFC);  // RandomThreads_RegisterCurrent
     goto at8F82F7;
 at8F82EE:
     push(c, 0);
-    enter(c, esp, 0xBFBDBBu, 0x8F82F5u);
+    enter(c, esp, game::exe::fn::other::fn_BFBDBB, game::exe::fn::other::BSP_WinMain + 0x105);
 at8F82F5:
     esi = 0;
 at8F82F7:
     push(c, ebp);
-    push(c, 0xD16A64u);  // "MidwayThreadMutex"
+    push(c, game::exe::var::text::MidwayThreadMutex);  // "MidwayThreadMutex"
     push(c, 1);
     push(c, 0);
-    enter(c, esp, memory<u32>(0xCE228Cu), 0x8F8307u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_CreateMutexA), game::exe::fn::other::BSP_WinMain + 0x117);
     ebp = eax;
     if (ebp == 0) goto at8F83FC;
-    enter(c, esp, memory<u32>(0xCE2258u), 0x8F8317u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_GetLastError), game::exe::fn::other::BSP_WinMain + 0x127);
     if (eax != 0xB7u) goto at8F83FC;
     ecx = esp + 0xC;
-    enter(c, esp, 0x8F7DB0u, 0x8F832Bu);  // Startup_ResolveLanguage
-    push(c, 0xD15B14u);  // "english"
+    enter(c, esp, game::exe::fn::other::BSP_Startup_ResolveLanguage, game::exe::fn::other::BSP_WinMain + 0x13B);  // Startup_ResolveLanguage
+    push(c, game::exe::var::text::english);  // "english"
     ecx = esp + 0x10;
-    esi = 0xD16A10u;
-    edi = 0xD16A00u;
-    enter(c, esp, 0x425850u, 0x8F8343u);  // NativeString_EqualsCStringInsensitive
+    esi = game::exe::var::rdata::rdata_D16A10;
+    edi = game::exe::var::rdata::rdata_D16A00;
+    enter(c, esp, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_WinMain + 0x153);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at8F8349;
     goto at8F83BA;
 at8F8349:
-    push(c, 0xCE432Cu);  // "french"
+    push(c, game::exe::var::text::french);  // "french"
     ecx = esp + 0x10;
-    enter(c, esp, 0x425850u, 0x8F8357u);  // NativeString_EqualsCStringInsensitive
+    enter(c, esp, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_WinMain + 0x167);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at8F8367;
-    esi = 0xD16990u;
-    edi = 0xD1697Cu;
+    esi = game::exe::var::rdata::rdata_D16990;
+    edi = game::exe::var::rdata::rdata_D1697C;
     goto at8F83BF;
 at8F8367:
-    push(c, 0xCE4324u);  // "italian"
+    push(c, game::exe::var::text::italian);  // "italian"
     ecx = esp + 0x10;
-    enter(c, esp, 0x425850u, 0x8F8375u);  // NativeString_EqualsCStringInsensitive
+    enter(c, esp, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_WinMain + 0x185);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at8F8385;
-    esi = 0xD16920u;
-    edi = 0xD16910u;
+    esi = game::exe::var::rdata::rdata_D16920;
+    edi = game::exe::var::rdata::rdata_D16910;
     goto at8F83BF;
 at8F8385:
-    push(c, 0xCE4308u);  // "german"
+    push(c, game::exe::var::text::german);  // "german"
     ecx = esp + 0x10;
-    enter(c, esp, 0x425850u, 0x8F8393u);  // NativeString_EqualsCStringInsensitive
+    enter(c, esp, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_WinMain + 0x1A3);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at8F83A3;
-    esi = 0xD168C0u;
-    edi = 0xD168B0u;
+    esi = game::exe::var::rdata::rdata_D168C0;
+    edi = game::exe::var::rdata::rdata_D168B0;
     goto at8F83BF;
 at8F83A3:
-    push(c, 0xCE431Cu);  // "spanish"
+    push(c, game::exe::var::text::spanish);  // "spanish"
     ecx = esp + 0x10;
-    enter(c, esp, 0x425850u, 0x8F83B1u);  // NativeString_EqualsCStringInsensitive
+    enter(c, esp, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_WinMain + 0x1C1);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at8F83BF;
-    esi = 0xD16858u;
+    esi = game::exe::var::rdata::rdata_D16858;
 at8F83BA:
-    edi = 0xD16A00u;
+    edi = game::exe::var::rdata::rdata_D16A00;
 at8F83BF:
     push(c, 0x10u);
     push(c, edi);
     push(c, esi);
     push(c, 0);
-    enter(c, esp, memory<u32>(0xCE2358u), 0x8F83CBu);
+    enter(c, esp, memory<u32>(game::exe::var::import::user32_MessageBoxW), game::exe::fn::other::BSP_WinMain + 0x1DB);
     ecx = memory<u32>(esp + 0x10);
     if (ecx == 0) goto at8F848B;
     eax = memory<u32>(esp + 0xC);
@@ -288,9 +288,9 @@ at8F83BF:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x8F83E7u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_WinMain + 0x1F7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x8F83EEu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_WinMain + 0x1FE);  // SizedStoragePool_ReturnBlock
     ebp = pop(c);
     edi = pop(c);
     eax = 0;
@@ -298,39 +298,39 @@ at8F83BF:
     esp += 0xC48u;
     c.esp = esp + 0x14; return;
 at8F83FC:
-    enter(c, esp, memory<u32>(0xCE2288u), 0x8F8402u);
-    enter(c, esp, 0x7175D0u, 0x8F8410u);  // GameResourceFactory_GetSingleton
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_GetCurrentThread), game::exe::fn::other::BSP_WinMain + 0x212);
+    enter(c, esp, game::exe::fn::files::BSP_GameResourceFactory_GetSingleton, game::exe::fn::other::BSP_WinMain + 0x220);  // GameResourceFactory_GetSingleton
     ecx = esp + 0x20;
-    memory<u32>(0xF8D31Cu) = eax;
-    enter(c, esp, 0x737970u, 0x8F841Eu);  // Application_Construct
+    memory<u32>(game::exe::var::effects::resourceKind) = eax;
+    enter(c, esp, game::exe::fn::app::BSP_Application_Construct, game::exe::fn::other::BSP_WinMain + 0x22E);  // Application_Construct
     push(c, 0x1252C68u);
     push(c, 0);
     ecx = esp + 0x28;
-    enter(c, esp, 0x73D410u, 0x8F842Eu);  // Application_Initialize
+    enter(c, esp, game::exe::fn::app::BSP_Application_Initialize, game::exe::fn::other::BSP_WinMain + 0x23E);  // Application_Initialize
     ecx = esp + 0x20;
-    enter(c, esp, 0xBEA800u, 0x8F8437u);  // Platform_RunLoopDispatch
+    enter(c, esp, game::exe::fn::other::BSP_Platform_RunLoopDispatch, game::exe::fn::other::BSP_WinMain + 0x247);  // Platform_RunLoopDispatch
     ecx = esp + 0x20;
-    enter(c, esp, 0x737F30u, 0x8F8440u);  // Application_Shutdown
+    enter(c, esp, game::exe::fn::app::BSP_Application_Shutdown, game::exe::fn::other::BSP_WinMain + 0x250);  // Application_Shutdown
     ecx = esp + 0x20;
-    enter(c, esp, 0x7379A0u, 0x8F8449u);  // Application_Destruct
-    ecx = memory<u32>(0x1090AA0u);
+    enter(c, esp, game::exe::fn::app::BSP_Application_Destruct, game::exe::fn::other::BSP_WinMain + 0x259);  // Application_Destruct
+    ecx = memory<u32>(game::exe::var::shared::singletons);
     if (ecx == 0) goto at8F846D;
     edi = ecx;
-    enter(c, esp, 0xBD0400u, 0x8F845Au);  // SingletonLifetime_Destroy
+    enter(c, esp, game::exe::fn::app::BSP_SingletonLifetime_Destroy, game::exe::fn::other::BSP_WinMain + 0x26A);  // SingletonLifetime_Destroy
     push(c, edi);
-    enter(c, esp, 0xBF65ACu, 0x8F8460u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::other::BSP_WinMain + 0x270);  // _free
     esp += 4;
-    memory<u32>(0x1090AA0u) = 0;
+    memory<u32>(game::exe::var::shared::singletons) = 0;
 at8F846D:
     push(c, ebp);
-    enter(c, esp, memory<u32>(0xCE225Cu), 0x8F8474u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::closeHandle), game::exe::fn::other::BSP_WinMain + 0x284);
     if (esi == 0) goto at8F8486;
-    enter(c, esp, 0xBD3050u, 0x8F847Du);  // RandomThreads_UnregisterCurrent
+    enter(c, esp, game::exe::fn::shared::threadEnds, game::exe::fn::other::BSP_WinMain + 0x28D);  // RandomThreads_UnregisterCurrent
     push(c, esi);
-    enter(c, esp, 0xBF65ACu, 0x8F8483u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::other::BSP_WinMain + 0x293);  // _free
     esp += 4;
 at8F8486:
-    enter(c, esp, 0xBD30D0u, 0x8F848Bu);  // RandomThreads_Shutdown
+    enter(c, esp, game::exe::fn::app::BSP_RandomThreads_Shutdown, game::exe::fn::other::BSP_WinMain + 0x29B);  // RandomThreads_Shutdown
 at8F848B:
     ebp = pop(c);
     edi = pop(c);
@@ -512,18 +512,18 @@ s32 function_92BE90(Object_29* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8F7D00, "auto_mixed", "thunk_BSP_RandomThreads_UnregisterCurrent", GAME_STDCALL(thunk_BSP_RandomThreads_UnregisterCurrent)},
-    {0x8F7DB0, "auto_mixed", "Startup_ResolveLanguage", GAME_MEMBER(Startup_ResolveLanguage)},
-    {0x8F81F0, "auto_mixed", "WinMain", enter_8F81F0},
-    {0x8FB4B0, "auto_mixed", "thunk_destroy_cstring_key", GAME_MEMBER(thunk_destroy_cstring_key)},
-    {0x90D340, "auto_mixed", "function_90D340", GAME_MEMBER(function_90D340)},
-    {0x90E740, "auto_mixed", "function_90E740", GAME_MEMBER(function_90E740)},
-    {0x911890, "auto_mixed", "function_911890", GAME_MEMBER(function_911890)},
-    {0x915610, "auto_mixed", "function_915610", GAME_MEMBER(function_915610)},
-    {0x922950, "auto_mixed", "function_922950", GAME_MEMBER(function_922950)},
-    {0x923620, "auto_mixed", "SingletonResetBase0109ce90", GAME_MEMBER(SingletonResetBase0109ce90)},
-    {0x923680, "auto_mixed", "SingletonResetBase00f899ec", GAME_MEMBER(SingletonResetBase00f899ec)},
-    {0x92BE90, "auto_mixed", "function_92BE90", GAME_MEMBER(function_92BE90)},
+    {EXE_ROW(fn::mixed::thunk_BSP_RandomThreads_UnregisterCurrent), "auto_mixed", "thunk_BSP_RandomThreads_UnregisterCurrent", GAME_STDCALL(thunk_BSP_RandomThreads_UnregisterCurrent)},
+    {EXE_ROW(fn::other::BSP_Startup_ResolveLanguage), "auto_mixed", "Startup_ResolveLanguage", GAME_MEMBER(Startup_ResolveLanguage)},
+    {s32(game::exe::fn::other::BSP_WinMain), "auto_mixed", "WinMain", enter_8F81F0},
+    {EXE_ROW(fn::mixed::thunk_destroy_cstring_key), "auto_mixed", "thunk_destroy_cstring_key", GAME_MEMBER(thunk_destroy_cstring_key)},
+    {EXE_ROW(fn::mixed::function_90D340), "auto_mixed", "function_90D340", GAME_MEMBER(function_90D340)},
+    {EXE_ROW(fn::score::ofKind), "auto_mixed", "function_90E740", GAME_MEMBER(function_90E740)},
+    {EXE_ROW(fn::shared::fn_911890), "auto_mixed", "function_911890", GAME_MEMBER(function_911890)},
+    {EXE_ROW(fn::mixed::function_915610), "auto_mixed", "function_915610", GAME_MEMBER(function_915610)},
+    {EXE_ROW(fn::mixed::function_922950), "auto_mixed", "function_922950", GAME_MEMBER(function_922950)},
+    {EXE_ROW(fn::mixed::SingletonResetBase0109ce90), "auto_mixed", "SingletonResetBase0109ce90", GAME_MEMBER(SingletonResetBase0109ce90)},
+    {EXE_ROW(fn::mixed::SingletonResetBase00f899ec), "auto_mixed", "SingletonResetBase00f899ec", GAME_MEMBER(SingletonResetBase00f899ec)},
+    {EXE_ROW(fn::unitLife::hasBreakPointsB), "auto_mixed", "function_92BE90", GAME_MEMBER(function_92BE90)},
 };
 extern "C" const x32::Fn k3a_0090E740 = GAME_MEMBER(function_90E740); extern "C" void k3_0090E740(x32::Cpu& c) { k3a_0090E740(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00911890 = GAME_MEMBER(function_911890); extern "C" void k3_00911890(x32::Cpu& c) { k3a_00911890(c); }   // K3 direct target

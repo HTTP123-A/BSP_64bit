@@ -5,75 +5,75 @@
 #include "xeffects4ba870e_types.h"
 
 namespace game::xeffects4ba870e {
-constexpr u32 kTable_EffectManager = 0xCE789C;   // table of functions
-constexpr u32 kTable_ParticleRecordContainer = 0xCE7D08;   // table of functions
-constexpr u32 kText_AdaptationPercent = 0xCE906C;   // "AdaptationPercent"
-constexpr u32 kText_AntiBandingON = 0xCE9010;   // "AntiBandingON"
-constexpr u32 kText_Area_02d = 0xCE8B98;   // "Area%02d"
-constexpr u32 kText_BigWeight = 0xCE8B3C;   // "BigWeight"
-constexpr u32 kText_BloomScale = 0xCE9060;   // "BloomScale"
-constexpr u32 kText_BoxMaxX = 0xCE8B74;   // "BoxMaxX"
-constexpr u32 kText_BoxMaxY = 0xCE8B6C;   // "BoxMaxY"
-constexpr u32 kText_BoxMaxZ = 0xCE8B64;   // "BoxMaxZ"
-constexpr u32 kText_BoxMinX = 0xCE8B8C;   // "BoxMinX"
-constexpr u32 kText_BoxMinY = 0xCE8B84;   // "BoxMinY"
-constexpr u32 kText_BoxMinZ = 0xCE8B7C;   // "BoxMinZ"
-constexpr u32 kText_BrightPassOffset = 0xCE908C;   // "BrightPassOffset"
-constexpr u32 kText_BrightPassTreshold = 0xCE90A0;   // "BrightPassTreshold"
-constexpr u32 kText_Cloud = 0xCE7524;   // "Cloud"
-constexpr u32 kText_CloudSmall = 0xE081C8;   // "CloudSmall"
-constexpr u32 kText_Colorize = 0xCE8F30;   // "Colorize"
-constexpr u32 kText_Divider = 0xCE8FB4;   // "Divider"
-constexpr u32 kText_HDR = 0xCE90B4;   // "HDR"
-constexpr u32 kText_HorizAmplitude = 0xCE8F70;   // "HorizAmplitude"
-constexpr u32 kText_HorizPhase = 0xCE8F80;   // "HorizPhase"
-constexpr u32 kText_HorizScale = 0xCE8F8C;   // "HorizScale"
-constexpr u32 kText_HorizSpeed = 0xCE8F98;   // "HorizSpeed"
-constexpr u32 kText_MaxBlur = 0xCE8FBC;   // "MaxBlur"
-constexpr u32 kText_MaxLuminance = 0xCE9040;   // "MaxLuminance"
-constexpr u32 kText_MaxVelocity = 0xCE8FE0;   // "MaxVelocity"
-constexpr u32 kText_MediumWeight = 0xCE8B48;   // "MediumWeight"
-constexpr u32 kText_MiddleGray = 0xCE9080;   // "MiddleGray"
-constexpr u32 kText_MinLuminance = 0xCE9050;   // "MinLuminance"
-constexpr u32 kText_MinSpeed = 0xCE8FC4;   // "MinSpeed"
-constexpr u32 kText_MotionBlur = 0xCE8FEC;   // "MotionBlur"
-constexpr u32 kText_NewHDRParam0 = 0xCE9020;   // "NewHDRParam0"
-constexpr u32 kText_NewHDRParam1 = 0xCE9030;   // "NewHDRParam1"
-constexpr u32 kText_Num = 0xCE8B94;   // "Num"
-constexpr u32 kText_ParticleLuminanceMul = 0xCE8FF8;   // "ParticleLuminanceMul"
-constexpr u32 kText_SmallWeight = 0xCE8B58;   // "SmallWeight"
-constexpr u32 kText_TextureName = 0xCE8F24;   // "TextureName"
-constexpr u32 kText_TextureNameOldFilm = 0xCE8F00;   // "TextureNameOldFilm"
-constexpr u32 kText_TextureNameOldFilmUW = 0xCE8EE8;   // "TextureNameOldFilmUW"
-constexpr u32 kText_TextureNameUW = 0xCE8F14;   // "TextureNameUW"
-constexpr u32 kText_UnderWaterWave = 0xCE8FA4;   // "UnderWaterWave"
-constexpr u32 kText_VelocityScale = 0xCE8FD0;   // "VelocityScale"
-constexpr u32 kText_VertAmplitude = 0xCE8F3C;   // "VertAmplitude"
-constexpr u32 kText_VertPhase = 0xCE8F4C;   // "VertPhase"
-constexpr u32 kText_VertScale = 0xCE8F58;   // "VertScale"
-constexpr u32 kText_VertSpeed = 0xCE8F64;   // "VertSpeed"
-inline Ref<SceneDatabase>& g_E18680 = global<Ref<SceneDatabase>>(0xE18680);
-inline Ref<SceneRenderer>& g_F8D39C = global<Ref<SceneRenderer>>(0xF8D39C);
+constexpr u32 kTable_EffectManager = game::exe::vtable::AllEffects;   // table of functions
+constexpr u32 kTable_ParticleRecordContainer = game::exe::var::rdata::rdata_CE7D08;   // table of functions
+constexpr u32 kText_AdaptationPercent = game::exe::var::text::AdaptationPercent;   // "AdaptationPercent"
+constexpr u32 kText_AntiBandingON = game::exe::var::text::AntiBandingON;   // "AntiBandingON"
+constexpr u32 kText_Area_02d = game::exe::var::text::Area_02d;   // "Area%02d"
+constexpr u32 kText_BigWeight = game::exe::var::text::BigWeight;   // "BigWeight"
+constexpr u32 kText_BloomScale = game::exe::var::text::BloomScale;   // "BloomScale"
+constexpr u32 kText_BoxMaxX = game::exe::var::text::BoxMaxX;   // "BoxMaxX"
+constexpr u32 kText_BoxMaxY = game::exe::var::text::BoxMaxY;   // "BoxMaxY"
+constexpr u32 kText_BoxMaxZ = game::exe::var::text::BoxMaxZ;   // "BoxMaxZ"
+constexpr u32 kText_BoxMinX = game::exe::var::text::BoxMinX;   // "BoxMinX"
+constexpr u32 kText_BoxMinY = game::exe::var::text::BoxMinY;   // "BoxMinY"
+constexpr u32 kText_BoxMinZ = game::exe::var::text::BoxMinZ;   // "BoxMinZ"
+constexpr u32 kText_BrightPassOffset = game::exe::var::text::BrightPassOffset;   // "BrightPassOffset"
+constexpr u32 kText_BrightPassTreshold = game::exe::var::text::BrightPassTreshold;   // "BrightPassTreshold"
+constexpr u32 kText_Cloud = game::exe::var::text::Cloud;   // "Cloud"
+constexpr u32 kText_CloudSmall = game::exe::var::text::CloudSmall;   // "CloudSmall"
+constexpr u32 kText_Colorize = game::exe::var::text::Colorize;   // "Colorize"
+constexpr u32 kText_Divider = game::exe::var::text::Divider;   // "Divider"
+constexpr u32 kText_HDR = game::exe::var::text::HDR_CE90B4;   // "HDR"
+constexpr u32 kText_HorizAmplitude = game::exe::var::text::HorizAmplitude;   // "HorizAmplitude"
+constexpr u32 kText_HorizPhase = game::exe::var::text::HorizPhase;   // "HorizPhase"
+constexpr u32 kText_HorizScale = game::exe::var::text::HorizScale;   // "HorizScale"
+constexpr u32 kText_HorizSpeed = game::exe::var::text::HorizSpeed;   // "HorizSpeed"
+constexpr u32 kText_MaxBlur = game::exe::var::text::MaxBlur;   // "MaxBlur"
+constexpr u32 kText_MaxLuminance = game::exe::var::text::MaxLuminance;   // "MaxLuminance"
+constexpr u32 kText_MaxVelocity = game::exe::var::text::MaxVelocity;   // "MaxVelocity"
+constexpr u32 kText_MediumWeight = game::exe::var::text::MediumWeight;   // "MediumWeight"
+constexpr u32 kText_MiddleGray = game::exe::var::text::MiddleGray;   // "MiddleGray"
+constexpr u32 kText_MinLuminance = game::exe::var::text::MinLuminance;   // "MinLuminance"
+constexpr u32 kText_MinSpeed = game::exe::var::text::MinSpeed;   // "MinSpeed"
+constexpr u32 kText_MotionBlur = game::exe::var::text::MotionBlur;   // "MotionBlur"
+constexpr u32 kText_NewHDRParam0 = game::exe::var::text::NewHDRParam0;   // "NewHDRParam0"
+constexpr u32 kText_NewHDRParam1 = game::exe::var::text::NewHDRParam1;   // "NewHDRParam1"
+constexpr u32 kText_Num = game::exe::var::text::Num;   // "Num"
+constexpr u32 kText_ParticleLuminanceMul = game::exe::var::text::ParticleLuminanceMul;   // "ParticleLuminanceMul"
+constexpr u32 kText_SmallWeight = game::exe::var::text::SmallWeight;   // "SmallWeight"
+constexpr u32 kText_TextureName = game::exe::var::text::TextureName;   // "TextureName"
+constexpr u32 kText_TextureNameOldFilm = game::exe::var::text::TextureNameOldFilm;   // "TextureNameOldFilm"
+constexpr u32 kText_TextureNameOldFilmUW = game::exe::var::text::TextureNameOldFilmUW;   // "TextureNameOldFilmUW"
+constexpr u32 kText_TextureNameUW = game::exe::var::text::TextureNameUW;   // "TextureNameUW"
+constexpr u32 kText_UnderWaterWave = game::exe::var::text::UnderWaterWave;   // "UnderWaterWave"
+constexpr u32 kText_VelocityScale = game::exe::var::text::VelocityScale;   // "VelocityScale"
+constexpr u32 kText_VertAmplitude = game::exe::var::text::VertAmplitude;   // "VertAmplitude"
+constexpr u32 kText_VertPhase = game::exe::var::text::VertPhase;   // "VertPhase"
+constexpr u32 kText_VertScale = game::exe::var::text::VertScale;   // "VertScale"
+constexpr u32 kText_VertSpeed = game::exe::var::text::VertSpeed;   // "VertSpeed"
+inline Ref<SceneDatabase>& g_E18680 = global<Ref<SceneDatabase>>(game::exe::var::mission::unitStock);
+inline Ref<SceneRenderer>& g_F8D39C = global<Ref<SceneRenderer>>(game::exe::var::ship::updateSubmarine);
 namespace exe {
-inline s32 SceneRenderer_SetHdrParams(Word self, Word a1) { return callVia<s32>(k3_00B0E9B0, 0xB0E9B0, self, {a1}); }
-inline s32 SceneRenderer_SetMotionBlurParams(Word self, Word a1) { return callVia<s32>(k3_00B0EA20, 0xB0EA20, self, {a1}); }
-inline s32 SceneRenderer_SetUnderwaterWaveParams(Word self, Word a1) { return callVia<s32>(k3_00B0EA70, 0xB0EA70, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline Object_5* SceneDatabase_CreateEntityByName(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<Object_5*>(0x46D930, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline s32 SceneRecord_ScatterClouds(Word self) { return callVia<s32>(k3_004BA870, 0x4BA870, self); }
-inline s32 PooledStringList_AllocateSentinel() { return call<s32>(0x4C3020, 0); }
-inline s32 EffectDeletionList_CreateSentinel() { return call<s32>(0x4C3200, 0); }
-inline s32 LiveEffectReferences_Reserve(Word self, Word a1) { return call<s32>(0x4C5CE0, self, {a1}); }
-inline s32 EffectHandleVector_Reserve(Word self, Word a1) { return call<s32>(0x4C8310, self, {a1}); }
-inline s32 StringAliasRecord_Destroy(Word self) { return callVia<s32>(k3_004D45A0, 0x4D45A0, self); }
-inline s32 NativeResourceRecordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_004DA180, 0x4DA180, self, {a1}); }
-inline s32 ParticleRecordArray_Resize(Word self, Word a1) { return callVia<s32>(k3_004DC410, 0x4DC410, self, {a1}); }
-inline s32 ParticleRecordContainer_ReleaseAll(Word self) { return callVia<s32>(k3_004DDA40, 0x4DDA40, self); }
-template <class... A> s32 FormatString64(A... a) { return call<s32>(0x4E60E0, 0, {Word(a)...}); }
-inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, 0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
+inline s32 SceneRenderer_SetHdrParams(Word self, Word a1) { return callVia<s32>(k3_00B0E9B0, game::exe::fn::render::BSP_SceneRenderer_SetHdrParams, self, {a1}); }
+inline s32 SceneRenderer_SetMotionBlurParams(Word self, Word a1) { return callVia<s32>(k3_00B0EA20, game::exe::fn::sceneRenderer::setMotionBlurParams, self, {a1}); }
+inline s32 SceneRenderer_SetUnderwaterWaveParams(Word self, Word a1) { return callVia<s32>(k3_00B0EA70, game::exe::fn::render::BSP_SceneRenderer_SetUnderwaterWaveParams, self, {a1}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline Object_5* SceneDatabase_CreateEntityByName(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<Object_5*>(game::exe::fn::other::BSP_SceneDatabase_CreateEntityByName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
+inline s32 SceneRecord_ScatterClouds(Word self) { return callVia<s32>(k3_004BA870, game::exe::fn::ocean::BSP_SceneRecord_ScatterClouds, self); }
+inline s32 PooledStringList_AllocateSentinel() { return callVia<s32>(k3_004C3020, game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, 0); }
+inline s32 EffectDeletionList_CreateSentinel() { return call<s32>(game::exe::fn::other::BSP_EffectDeletionList_CreateSentinel, 0); }
+inline s32 LiveEffectReferences_Reserve(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_LiveEffectReferences_Reserve, self, {a1}); }
+inline s32 EffectHandleVector_Reserve(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_EffectHandleVector_Reserve, self, {a1}); }
+inline s32 StringAliasRecord_Destroy(Word self) { return callVia<s32>(k3_004D45A0, game::exe::fn::other::BSP_StringAliasRecord_Destroy, self); }
+inline s32 NativeResourceRecordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_004DA180, game::exe::fn::files::BSP_NativeResourceRecordVector_Reserve, self, {a1}); }
+inline s32 ParticleRecordArray_Resize(Word self, Word a1) { return callVia<s32>(k3_004DC410, game::exe::fn::effects::BSP_ParticleRecordArray_Resize, self, {a1}); }
+inline s32 ParticleRecordContainer_ReleaseAll(Word self) { return callVia<s32>(k3_004DDA40, game::exe::fn::effects::BSP_ParticleRecordContainer_ReleaseAll, self); }
+template <class... A> s32 FormatString64(A... a) { return call<s32>(game::exe::fn::other::BSP_FormatString64, 0, {Word(a)...}); }
+inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 }
 }

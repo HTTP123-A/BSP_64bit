@@ -148,18 +148,18 @@ void SessionMessage_SHIP_GUNS_SYNC_Destruct(SessionMessage* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7608E0, "auto_network", "SessionMessage_SHIPREPAIR_ADDDAMAGE_Construct", GAME_MEMBER(SessionMessage_SHIPREPAIR_ADDDAMAGE_Construct)},
-    {0x760940, "auto_network", "SessionMessage_SHIPREPAIR_ADDDAMAGE_IsType", GAME_STDCALL(SessionMessage_SHIPREPAIR_ADDDAMAGE_IsType)},
-    {0x760970, "auto_network", "SessionMessage_SHIPREPAIR_ADDDAMAGE_Write", GAME_MEMBER(SessionMessage_SHIPREPAIR_ADDDAMAGE_Write)},
-    {0x7609E0, "auto_network", "SessionMessage_SHIPREPAIR_ADDDAMAGE_Read", GAME_MEMBER(SessionMessage_SHIPREPAIR_ADDDAMAGE_Read)},
-    {0x760A50, "auto_network", "SessionMessage_SHIPREPAIR_BODYREPAIR_Construct", GAME_MEMBER(SessionMessage_SHIPREPAIR_BODYREPAIR_Construct)},
-    {0x760AB0, "auto_network", "SessionMessage_SHIPREPAIR_BODYREPAIR_IsType", GAME_STDCALL(SessionMessage_SHIPREPAIR_BODYREPAIR_IsType)},
-    {0x760AE0, "auto_network", "SessionMessage_SHIPREPAIR_BODYREPAIR_Write", GAME_MEMBER(SessionMessage_SHIPREPAIR_BODYREPAIR_Write)},
-    {0x760B30, "auto_network", "SessionMessage_SHIPREPAIR_BODYREPAIR_Read", GAME_MEMBER(SessionMessage_SHIPREPAIR_BODYREPAIR_Read)},
-    {0x760B70, "auto_network", "SessionMessage_SHIPREPAIR_REPAIRPRIORITY_Construct", GAME_MEMBER(SessionMessage_SHIPREPAIR_REPAIRPRIORITY_Construct)},
-    {0x760C10, "auto_network", "SessionMessage_SHIP_GUNS_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_ConstructForRead)},
-    {0x760C80, "auto_network", "SessionMessage_SHIP_GUNS_SYNC_IsType", GAME_STDCALL(SessionMessage_SHIP_GUNS_SYNC_IsType)},
-    {0x760CB0, "auto_network", "SessionMessage_SHIP_GUNS_SYNC_Destruct", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_ADDDAMAGE_Construct), "auto_network", "SessionMessage_SHIPREPAIR_ADDDAMAGE_Construct", GAME_MEMBER(SessionMessage_SHIPREPAIR_ADDDAMAGE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_ADDDAMAGE_IsType), "auto_network", "SessionMessage_SHIPREPAIR_ADDDAMAGE_IsType", GAME_STDCALL(SessionMessage_SHIPREPAIR_ADDDAMAGE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_ADDDAMAGE_Write), "auto_network", "SessionMessage_SHIPREPAIR_ADDDAMAGE_Write", GAME_MEMBER(SessionMessage_SHIPREPAIR_ADDDAMAGE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_ADDDAMAGE_Read), "auto_network", "SessionMessage_SHIPREPAIR_ADDDAMAGE_Read", GAME_MEMBER(SessionMessage_SHIPREPAIR_ADDDAMAGE_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_BODYREPAIR_Construct), "auto_network", "SessionMessage_SHIPREPAIR_BODYREPAIR_Construct", GAME_MEMBER(SessionMessage_SHIPREPAIR_BODYREPAIR_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_BODYREPAIR_IsType), "auto_network", "SessionMessage_SHIPREPAIR_BODYREPAIR_IsType", GAME_STDCALL(SessionMessage_SHIPREPAIR_BODYREPAIR_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_BODYREPAIR_Write), "auto_network", "SessionMessage_SHIPREPAIR_BODYREPAIR_Write", GAME_MEMBER(SessionMessage_SHIPREPAIR_BODYREPAIR_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_BODYREPAIR_Read), "auto_network", "SessionMessage_SHIPREPAIR_BODYREPAIR_Read", GAME_MEMBER(SessionMessage_SHIPREPAIR_BODYREPAIR_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIPREPAIR_REPAIRPRIORITY_Constru), "auto_network", "SessionMessage_SHIPREPAIR_REPAIRPRIORITY_Construct", GAME_MEMBER(SessionMessage_SHIPREPAIR_REPAIRPRIORITY_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_GUNS_SYNC_ConstructForRead), "auto_network", "SessionMessage_SHIP_GUNS_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_GUNS_SYNC_IsType), "auto_network", "SessionMessage_SHIP_GUNS_SYNC_IsType", GAME_STDCALL(SessionMessage_SHIP_GUNS_SYNC_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_GUNS_SYNC_Destruct), "auto_network", "SessionMessage_SHIP_GUNS_SYNC_Destruct", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

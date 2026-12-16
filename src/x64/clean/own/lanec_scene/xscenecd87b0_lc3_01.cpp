@@ -12,7 +12,7 @@ void InitializeMatrixMeshResource() {
     if (g_1090440 == 0) {
         g_1090440 = 1;
         g_1090450 = kText_cRenderMeshResource;
-        exe::InitializeSceneResource(0x1090210u);
+        exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
         auto* typeId = g_1090214.get();
         g_1090448.address = g_1090210.address;
         g_109044C.address = addressOf(typeId);
@@ -32,7 +32,7 @@ void InitializeMatrixMeshResource() {
 }
 
 x32::Rep rows[] = {
-    {0xCD87B0, "lanec_scene", "InitializeMatrixMeshResource", GAME_STDCALL(InitializeMatrixMeshResource)},
+    {EXE_ROW(fn::scene::InitializeMatrixMeshResource), "lanec_scene", "InitializeMatrixMeshResource", GAME_STDCALL(InitializeMatrixMeshResource)},
 };
 const bool installed = install(rows);
 }  // namespace

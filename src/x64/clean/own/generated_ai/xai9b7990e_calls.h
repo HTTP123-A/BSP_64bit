@@ -5,32 +5,32 @@
 #include "xai9b7990e_types.h"
 
 namespace game::xai9b7990e {
-constexpr u32 kTable_BotTaskLevelBomb = 0xD2020C;   // table of functions
-constexpr u32 kTable_BotTaskLevelBomb_ = 0xD20208;   // table of functions
-constexpr u32 kText_LevelBomb = 0xD06EB0;   // "LevelBomb"
-inline u8& g_E17BF2 = global<u8>(0xE17BF2);
-inline float& g_F8A448 = global<float>(0xF8A448);
-inline float& g_F8A44C = global<float>(0xF8A44C);
-inline float& g_F8A450 = global<float>(0xF8A450);
-inline float& g_F8A454 = global<float>(0xF8A454);
-inline u32& g_F8A458 = global<u32>(0xF8A458);
-inline float& g_F8A45C = global<float>(0xF8A45C);
-inline float& g_F8A460 = global<float>(0xF8A460);
-inline float& g_F8A464 = global<float>(0xF8A464);
-inline float& g_F8A468 = global<float>(0xF8A468);
-inline u32& g_F8A46C = global<u32>(0xF8A46C);
+constexpr u32 kTable_BotTaskLevelBomb = game::exe::var::rdata::rdata_D2020C;   // table of functions
+constexpr u32 kTable_BotTaskLevelBomb_ = game::exe::var::rdata::rdata_D20208;   // table of functions
+constexpr u32 kText_LevelBomb = game::exe::var::text::LevelBomb;   // "LevelBomb"
+inline u8& g_E17BF2 = global<u8>(game::exe::var::ai::squadronsStayValue);
+inline float& g_F8A448 = global<float>(game::exe::var::data::data_F8A448);
+inline float& g_F8A44C = global<float>(game::exe::var::data::data_F8A44C);
+inline float& g_F8A450 = global<float>(game::exe::var::data::data_F8A450);
+inline float& g_F8A454 = global<float>(game::exe::var::data::data_F8A454);
+inline u32& g_F8A458 = global<u32>(game::exe::var::data::data_F8A458);
+inline float& g_F8A45C = global<float>(game::exe::var::data::data_F8A45C);
+inline float& g_F8A460 = global<float>(game::exe::var::data::data_F8A460);
+inline float& g_F8A464 = global<float>(game::exe::var::data::data_F8A464);
+inline float& g_F8A468 = global<float>(game::exe::var::data::data_F8A468);
+inline u32& g_F8A46C = global<u32>(game::exe::var::data::data_F8A46C);
 namespace exe {
-inline s32 function_99B6E0() { return call<s32>(0x99B6E0, 0); }
-inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, 0x99C6F0, self, {a1, a2}); }
-inline s32 BotApproachLevelBomb_Construct(Word self, Word a1, Word a2) { return call<s32>(0x9B75E0, self, {a1, a2}); }
-inline s32 BotStateLevelBombPrepare_ArmReleaseTimer(Word self) { return callVia<s32>(k3_009B8100, 0x9B8100, self); }
-inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, 0x9F9980, self, {a1}); }
-inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, 0x521EA0, self); }
-inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, 0x71BE40, self); }
-inline CommandTarget* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<CommandTarget*>(k3_0071EB60, 0x71EB60, self); }
-inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, 0x7B8AD0, self); }
-inline float Unit_LongestRackStickTime(Word self) { return callFloat(0x7C1FB0, self); }
-inline float PlaneClass_LevelFlightSpeed(Word self) { return callFloatVia(k3_007C47F0, 0x7C47F0, self); }
-inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(0x860BE0, self, edx_, {a1, a2, a3}); }
+inline s32 function_99B6E0() { return callVia<s32>(k3_0099B6E0, game::exe::fn::AI::fn_99B6E0, 0); }
+inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, game::exe::fn::ai::BSP_BotTask_ConstructBase, self, {a1, a2}); }
+inline s32 BotApproachLevelBomb_Construct(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::weapons::BSP_BotApproachLevelBomb_Construct, self, {a1, a2}); }
+inline s32 BotStateLevelBombPrepare_ArmReleaseTimer(Word self) { return callVia<s32>(k3_009B8100, game::exe::fn::weapons::BSP_BotStateLevelBombPrepare_ArmReleaseTimer, self); }
+inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
+inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
+inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
+inline CommandTarget* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<CommandTarget*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
+inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
+inline float Unit_LongestRackStickTime(Word self) { return callFloat(game::exe::fn::other::BSP_Unit_LongestRackStickTime, self); }
+inline float PlaneClass_LevelFlightSpeed(Word self) { return callFloatVia(k3_007C47F0, game::exe::fn::planes::levelSpeed, self); }
+inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
 }
 }

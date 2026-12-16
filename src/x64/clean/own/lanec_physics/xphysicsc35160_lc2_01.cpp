@@ -56,7 +56,7 @@ void Dyn_LCPSolver2_SizeManifoldRowBlock(Object_1* object) {
 void enter_C35160(Cpu& c) { enterPrivate(c, 0, [&] { return Dyn_LCPSolver2_SizeManifoldRowBlock(incoming<Object_1*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xC35160, "lanec_physics", "Dyn_LCPSolver2_SizeManifoldRowBlock", enter_C35160},
+    {s32(game::exe::fn::other::Dyn_LCPSolver2_SizeManifoldRowBlock), "lanec_physics", "Dyn_LCPSolver2_SizeManifoldRowBlock", enter_C35160},
 };
 const bool installed = install(rows);
 }  // namespace

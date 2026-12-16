@@ -21,7 +21,7 @@ void enter_6C19D0(Cpu& c) {
     u32 &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xC81178u;
+    word8 = game::exe::fn::eh::BSP_AirOpsBlock_DeclareLuaProperties;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word30 = ebx;
@@ -33,12 +33,12 @@ void enter_6C19D0(Cpu& c) {
     if (memory<u32>(edi + 0x18) == 0) goto at6C1AA0;
     eax = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF87B4u;  // "readySlots"
+    memory<u32>(eax + 4) = game::exe::var::text::readySlots;  // "readySlots"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 4);
     ecx = esi;
     arg1 = (entry - 0x44);
-    enter(c, entry - 0x44, edx, 0x6C1A1Bu);
+    enter(c, entry - 0x44, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x4B);
     eax = memory<u32>(edi + 0x14);
     ebx = memory<u32>(eax);
     ebp = edi + 0x10;
@@ -49,11 +49,11 @@ at6C1A30:
     eax = memory<u32>(ebp + 4);
     word20 = eax;
     if (zero) goto at6C1A40;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1A40u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x70);  // LIBCRT_unmatched_00bf6713
 at6C1A40:
     if (ebx == word20) goto at6C1A97;
     if (ebx != memory<u32>(ebp + 4)) goto at6C1A50;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1A50u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x80);  // LIBCRT_unmatched_00bf6713
 at6C1A50:
     ecx = memory<u32>(ebx + 8);
     eax = (entry - 0x44);
@@ -68,9 +68,9 @@ at6C1A50:
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     word2C = (entry - 0x4C);
-    enter(c, entry - 0x4C, eax, 0x6C1A84u);
+    enter(c, entry - 0x4C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0xB4);
     if (ebx != memory<u32>(ebp + 4)) goto at6C1A8E;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1A8Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0xBE);  // LIBCRT_unmatched_00bf6713
 at6C1A8E:
     ebx = memory<u32>(ebx);
     arg1 += 1;
@@ -79,16 +79,16 @@ at6C1A97:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, eax, 0x6C1AA0u);
+    enter(c, entry - 0x3C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0xD0);
 at6C1AA0:
     ebx = memory<u32>(edi + 4);
     { const u32 result = u32(ebx); zero = result == 0; }
     arg1 = ebx;
-    word24 = 0xCE37FCu;
+    word24 = game::exe::var::rdata::rdata_CE37FC;
     word20 = ebx;
     if (zero) goto at6C1AC2;
     word40 = ebx;
-    enter(c, entry - 0x40, memory<u32>(0xCE2218u), 0x6C1ABEu);
+    enter(c, entry - 0x40, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0xEE);
     memory<u32>(ebx + 0x18) += 1;
 at6C1AC2:
     { const u32 left = memory<u32>(edi + 0x9C), right = 0, result = u32(left - right); zero = result == 0; }
@@ -96,12 +96,12 @@ at6C1AC2:
     if (zero) goto at6C1BC0;
     eax = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF87A0u;  // "landingSquadrons"
+    memory<u32>(eax + 4) = game::exe::var::text::landingSquadrons;  // "landingSquadrons"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     word2C = (entry - 0x44);
-    enter(c, entry - 0x44, eax, 0x6C1AF6u);
+    enter(c, entry - 0x44, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x126);
     ebp = memory<u32>(edi + 0x98);
     eax = memory<u32>(edi + 0x9C);
     ecx = eax + eax * 4;
@@ -117,20 +117,20 @@ at6C1B14:
     eax = memory<u32>(edx + 4);
     ecx = esi;
     word2C = (entry - 0x44);
-    enter(c, entry - 0x44, eax, 0x6C1B2Fu);
+    enter(c, entry - 0x44, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x15F);
     ecx = memory<u32>(ebp);
     eax = (entry - 0x44);
     memory<u32>(eax + 4) = ecx;
     memory<u32>(eax) = 4;
     edx = memory<u32>(esi);
     word2C = (entry - 0x44);
-    eax = 0xCF8794u;  // "squadronID"
+    eax = game::exe::var::text::squadronID;  // "squadronID"
     word48 = eax;
     eax = 0;
     word4C = eax;
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
-    enter(c, entry - 0x4C, eax, 0x6C1B56u);
+    enter(c, entry - 0x4C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x186);
     ecx = memory<u32>(ebp + 8);
     eax = (entry - 0x44);
     memory<u32>(eax + 4) = ecx;
@@ -138,16 +138,16 @@ at6C1B14:
     word2C = (entry - 0x44);
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8788u;  // "waitingPos"
+    memory<u32>(eax + 4) = game::exe::var::text::waitingPos;  // "waitingPos"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     word2C = (entry - 0x4C);
-    enter(c, entry - 0x4C, eax, 0x6C1B8Au);
+    enter(c, entry - 0x4C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x1BA);
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, eax, 0x6C1B93u);
+    enter(c, entry - 0x3C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x1C3);
     eax = memory<u32>(edi + 0x9C);
     edx = memory<u32>(edi + 0x98);
     ecx = eax + eax * 4;
@@ -159,22 +159,22 @@ at6C1BB3:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, eax, 0x6C1BBCu);
+    enter(c, entry - 0x3C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x1EC);
     ebx = arg1;
 at6C1BC0:
     if (ebx == 0) goto at6C1BCF;
     memory<u32>(ebx + 0x18) += 0xFFFFFFFFu;
     word40 = ebx;
-    enter(c, entry - 0x40, memory<u32>(0xCE2210u), 0x6C1BCFu);
+    enter(c, entry - 0x40, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x1FF);
 at6C1BCF:
     ebx = memory<u32>(edi + 8);
     { const u32 result = u32(ebx); zero = result == 0; }
     word2C = ebx;
-    word24 = 0xCE37FCu;
+    word24 = game::exe::var::rdata::rdata_CE37FC;
     word20 = ebx;
     if (zero) goto at6C1BF1;
     word40 = ebx;
-    enter(c, entry - 0x40, memory<u32>(0xCE2218u), 0x6C1BEDu);
+    enter(c, entry - 0x40, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x21D);
     memory<u32>(ebx + 0x18) += 1;
 at6C1BF1:
     eax = memory<u32>(edi + 0xA8);
@@ -192,12 +192,12 @@ at6C1BF1:
     if (ecx == 0) goto at6C1F15;
     eax = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8778u;  // "landingPlanes"
+    memory<u32>(eax + 4) = game::exe::var::text::landingPlanes;  // "landingPlanes"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     arg1 = (entry - 0x44);
-    enter(c, entry - 0x44, eax, 0x6C1C45u);
+    enter(c, entry - 0x44, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x275);
     ebx = 0;
     ebp = 0;
 at6C1C50:
@@ -219,7 +219,7 @@ at6C1C50:
     eax = memory<u32>(edx + 4);
     ecx = esi;
     arg1 = (entry - 0x44);
-    enter(c, entry - 0x44, eax, 0x6C1C9Au);
+    enter(c, entry - 0x44, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x2CA);
     eax = memory<u32>(edi + 0xA8);
     if (eax == 0) goto at6C1CC1;
     ecx = memory<u32>(edi + 0xAC);
@@ -232,7 +232,7 @@ at6C1C50:
     eax += edx;
     if (ebx < eax) goto at6C1CC6;
 at6C1CC1:
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1CC6u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x2F6);  // LIBCRT_unmatched_00bf6713
 at6C1CC6:
     eax = memory<u32>(edi + 0xA8);
     eax += ebp;
@@ -240,7 +240,7 @@ at6C1CC6:
     ecx = (entry - 0x44);
     memory<u32>(ecx + 4) = eax;
     arg1 = (entry - 0x44);
-    eax = 0xCF8770u;  // "planeID"
+    eax = game::exe::var::text::planeID;  // "planeID"
     edx = 0;
     memory<u32>(ecx) = 4;
     word48 = eax;
@@ -248,7 +248,7 @@ at6C1CC6:
     word4C = edx;
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, entry - 0x4C, edx, 0x6C1CF4u);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x324);
     eax = memory<u32>(edi + 0xA8);
     if (eax == 0) goto at6C1D1B;
     ecx = memory<u32>(edi + 0xAC);
@@ -261,7 +261,7 @@ at6C1CC6:
     eax += edx;
     if (ebx < eax) goto at6C1D20;
 at6C1D1B:
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1D20u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x350);  // LIBCRT_unmatched_00bf6713
 at6C1D20:
     eax = memory<u32>(edi + 0xA8);
     { const u32 bits = memory<u32>(eax + ebp + 4); x0 = {}; x0.u[0] = bits; }
@@ -272,12 +272,12 @@ at6C1D20:
     memory<u32>(eax + 4) = x0.u[0];
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8764u;  // "distance"
+    memory<u32>(eax + 4) = game::exe::var::text::distance;  // "distance"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     arg1 = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C1D61u);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x391);
     eax = memory<u32>(edi + 0xA8);
     if (eax == 0) goto at6C1D88;
     ecx = memory<u32>(edi + 0xAC);
@@ -290,7 +290,7 @@ at6C1D20:
     eax += edx;
     if (ebx < eax) goto at6C1D8D;
 at6C1D88:
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1D8Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x3BD);  // LIBCRT_unmatched_00bf6713
 at6C1D8D:
     eax = memory<u32>(edi + 0xA8);
     { const u32 bits = memory<u32>(eax + ebp + 8); x0 = {}; x0.u[0] = bits; }
@@ -301,12 +301,12 @@ at6C1D8D:
     memory<u32>(eax + 4) = x0.u[0];
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8758u;  // "speedmul"
+    memory<u32>(eax + 4) = game::exe::var::text::speedmul;  // "speedmul"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     arg1 = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C1DCEu);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x3FE);
     eax = memory<u32>(edi + 0xA8);
     if (eax == 0) goto at6C1DF5;
     ecx = memory<u32>(edi + 0xAC);
@@ -319,7 +319,7 @@ at6C1D8D:
     eax += edx;
     if (ebx < eax) goto at6C1DFA;
 at6C1DF5:
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1DFAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x42A);  // LIBCRT_unmatched_00bf6713
 at6C1DFA:
     eax = memory<u32>(edi + 0xA8);
     eax += ebp;
@@ -330,12 +330,12 @@ at6C1DFA:
     memory<u32>(ecx) = 3;
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF874Cu;  // "leftside"
+    memory<u32>(eax + 4) = game::exe::var::text::leftside;  // "leftside"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     arg1 = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C1E36u);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x466);
     eax = memory<u32>(edi + 0xA8);
     if (eax == 0) goto at6C1E5D;
     ecx = memory<u32>(edi + 0xAC);
@@ -348,7 +348,7 @@ at6C1DFA:
     eax += edx;
     if (ebx < eax) goto at6C1E62;
 at6C1E5D:
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1E62u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x492);  // LIBCRT_unmatched_00bf6713
 at6C1E62:
     eax = memory<u32>(edi + 0xA8);
     eax += ebp;
@@ -359,12 +359,12 @@ at6C1E62:
     memory<u32>(ecx) = 3;
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8744u;  // "abort"
+    memory<u32>(eax + 4) = game::exe::var::text::abort;  // "abort"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     arg1 = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C1E9Eu);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x4CE);
     eax = memory<u32>(edi + 0xA8);
     if (eax == 0) goto at6C1EC5;
     ecx = memory<u32>(edi + 0xAC);
@@ -377,7 +377,7 @@ at6C1E62:
     eax += edx;
     if (ebx < eax) goto at6C1ECA;
 at6C1EC5:
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C1ECAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x4FA);  // LIBCRT_unmatched_00bf6713
 at6C1ECA:
     eax = memory<u32>(edi + 0xA8);
     edx = memory<u32>(eax + ebp + 0x10);
@@ -385,17 +385,17 @@ at6C1ECA:
     memory<u32>(eax) = 1;
     memory<u32>(eax + 4) = edx;
     edx = memory<u32>(esi);
-    eax = 0xCE7324u;  // "state"
+    eax = game::exe::var::text::state;  // "state"
     ecx = 0;
     word48 = eax;
     eax = memory<u32>(edx + 0xC);
     word4C = ecx;
     ecx = esi;
-    enter(c, entry - 0x4C, eax, 0x6C1EF4u);
+    enter(c, entry - 0x4C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x524);
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, eax, 0x6C1EFDu);
+    enter(c, entry - 0x3C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x52D);
     ebx += 1;
     ebp += 0x14u;
     goto at6C1C50;
@@ -403,7 +403,7 @@ at6C1F08:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, eax, 0x6C1F11u);
+    enter(c, entry - 0x3C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x541);
     ebx = word2C;
 at6C1F15:
     eax |= 0xFFFFFFFFu;
@@ -412,13 +412,13 @@ at6C1F15:
     if (zero) goto at6C1F2A;
     memory<u32>(ebx + 0x18) += eax;
     word40 = ebx;
-    enter(c, entry - 0x40, memory<u32>(0xCE2210u), 0x6C1F2Au);
+    enter(c, entry - 0x40, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x55A);
 at6C1F2A:
     ecx = memory<u32>(edi + 0x38);
     eax = (entry - 0x44);
     arg1 = (entry - 0x44);
     edx = 0;
-    ebx = 0xCF8730u;  // "launchingSquadronID"
+    ebx = game::exe::var::text::launchingSquadronID;  // "launchingSquadronID"
     memory<u32>(eax + 4) = ecx;
     memory<u32>(eax) = 4;
     eax = memory<u32>(esi);
@@ -426,7 +426,7 @@ at6C1F2A:
     word4C = edx;
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, entry - 0x4C, edx, 0x6C1F51u);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x581);
     ecx = memory<u32>(edi + 0x58);
     eax = (entry - 0x44);
     memory<u32>(eax + 4) = ecx;
@@ -434,12 +434,12 @@ at6C1F2A:
     memory<u32>(eax) = 1;
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8720u;  // "maxInAirPlanes"
+    memory<u32>(eax + 4) = game::exe::var::text::maxInAirPlanes;  // "maxInAirPlanes"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     arg1 = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C1F85u);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x5B5);
     setLow(eax, memory<u8>(edi + 0x1C));
     part<u8>(word28, 0) = u8(u8(eax));
     eax = entry - 0x24;
@@ -450,7 +450,7 @@ at6C1F2A:
     part<u8>(word20, 0) = u8(0);
     word2C = ebx;
     ebp = 0;
-    enter(c, entry - 0x40, 0xBD5680u, 0x6C1FAEu);  // TaggedValue_Equals
+    enter(c, entry - 0x40, game::exe::fn::taggedValue::equals, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x5DE);  // TaggedValue_Equals
     if (u8(eax) != 0) goto at6C1FCC;
     eax = word28;
     ecx = word2C;
@@ -458,11 +458,11 @@ at6C1F2A:
     edx = memory<u32>(edx + 0xC);
     word40 = eax;
     word44 = ecx;
-    eax = 0xCF8710u;  // "runwayFailure"
+    eax = game::exe::var::text::runwayFailure;  // "runwayFailure"
     word48 = eax;
     word4C = ebp;
     ecx = esi;
-    enter(c, entry - 0x4C, edx, 0x6C1FCCu);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x5FC);
 at6C1FCC:
     setLow(eax, memory<u8>(edi + 0x1D));
     part<u8>(word28, 0) = u8(u8(eax));
@@ -473,8 +473,8 @@ at6C1FCC:
     ecx = entry - 0x2C;
     part<u8>(word20, 0) = u8(0);
     ebx = 0;
-    ebp = 0xCF8700u;  // "hangarFailure"
-    enter(c, entry - 0x40, 0xBD5680u, 0x6C1FF5u);  // TaggedValue_Equals
+    ebp = game::exe::var::text::hangarFailure;  // "hangarFailure"
+    enter(c, entry - 0x40, game::exe::fn::taggedValue::equals, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x625);  // TaggedValue_Equals
     if (u8(eax) != 0) goto at6C200E;
     eax = word28;
     ecx = word2C;
@@ -485,7 +485,7 @@ at6C1FCC:
     word48 = ebp;
     word4C = ebx;
     ecx = esi;
-    enter(c, entry - 0x4C, edx, 0x6C200Eu);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x63E);
 at6C200E:
     ecx = memory<u32>(edi + 0x20);
     eax = (entry - 0x44);
@@ -494,20 +494,20 @@ at6C200E:
     memory<u32>(eax) = 1;
     eax = (entry - 0x4C);
     memory<u32>(eax) = ebx;
-    memory<u32>(eax + 4) = 0xCF86F0u;  // "suppplanetypes"
+    memory<u32>(eax + 4) = game::exe::var::text::suppplanetypes;  // "suppplanetypes"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     arg1 = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C203Eu);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x66E);
     ebx = memory<u32>(edi + 0xC);
     { const u32 result = u32(ebx); zero = result == 0; }
     arg1 = ebx;
-    word24 = 0xCE37FCu;
+    word24 = game::exe::var::rdata::rdata_CE37FC;
     word20 = ebx;
     if (zero) goto at6C2060;
     word40 = ebx;
-    enter(c, entry - 0x40, memory<u32>(0xCE2218u), 0x6C205Cu);
+    enter(c, entry - 0x40, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x68C);
     memory<u32>(ebx + 0x18) += 1;
 at6C2060:
     { const u32 left = memory<u32>(edi + 0x50), right = 0, result = u32(left - right); zero = result == 0; }
@@ -515,20 +515,20 @@ at6C2060:
     if (zero) goto at6C2218;
     eax = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF86E8u;  // "slots"
+    memory<u32>(eax + 4) = game::exe::var::text::slots;  // "slots"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 4);
     ecx = esi;
     word2C = (entry - 0x44);
-    enter(c, entry - 0x44, edx, 0x6C2091u);
+    enter(c, entry - 0x44, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x6C1);
     eax = memory<u32>(edi + 0x50);
     ebp = memory<u32>(edi + 0x4C);
     eax = eax * 0x58u;
     eax += ebp;
     ebx = 0;
     if (ebp == eax) goto at6C220B;
-    word18 = 0xCF8794u;  // "squadronID"
-    word10 = 0xCE7324u;  // "state"
+    word18 = game::exe::var::text::squadronID;  // "squadronID"
+    word10 = game::exe::var::text::state;  // "state"
     goto at6C20C0;
 at6C20C0:
     eax = (entry - 0x44);
@@ -538,21 +538,21 @@ at6C20C0:
     eax = memory<u32>(edx + 4);
     ecx = esi;
     word2C = (entry - 0x44);
-    enter(c, entry - 0x44, eax, 0x6C20DBu);
+    enter(c, entry - 0x44, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x70B);
     ecx = memory<u32>(ebp + 4);
-    enter(c, entry - 0x3C, 0x95B9C0u, 0x6C20E3u);  // VehicleClass_GetRegistryId
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_VehicleClass_GetRegistryId, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x713);  // VehicleClass_GetRegistryId
     ecx = (entry - 0x44);
     memory<u32>(ecx + 4) = eax;
     word2C = (entry - 0x44);
     memory<u32>(ecx) = 1;
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF86E0u;  // "classID"
+    memory<u32>(eax + 4) = game::exe::var::text::classID;  // "classID"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     word2C = (entry - 0x4C);
-    enter(c, entry - 0x4C, eax, 0x6C2114u);
+    enter(c, entry - 0x4C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x744);
     ecx = memory<u32>(ebp + 8);
     eax = (entry - 0x44);
     memory<u32>(eax + 4) = ecx;
@@ -560,12 +560,12 @@ at6C20C0:
     word2C = (entry - 0x44);
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF86D8u;  // "count"
+    memory<u32>(eax + 4) = game::exe::var::text::count;  // "count"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     word2C = (entry - 0x4C);
-    enter(c, entry - 0x4C, eax, 0x6C2148u);
+    enter(c, entry - 0x4C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x778);
     ecx = memory<u32>(ebp + 0x10);
     eax = (entry - 0x44);
     memory<u32>(eax + 4) = ecx;
@@ -573,12 +573,12 @@ at6C20C0:
     word2C = (entry - 0x44);
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF86CCu;  // "equipment"
+    memory<u32>(eax + 4) = game::exe::var::text::equipment;  // "equipment"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     word2C = (entry - 0x4C);
-    enter(c, entry - 0x4C, eax, 0x6C217Cu);
+    enter(c, entry - 0x4C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x7AC);
     ecx = memory<u32>(ebp + 0x28);
     eax = (entry - 0x44);
     memory<u32>(eax + 4) = ecx;
@@ -591,20 +591,20 @@ at6C20C0:
     eax = 0;
     word4C = eax;
     ecx = esi;
-    enter(c, entry - 0x4C, edx, 0x6C21A2u);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x7D2);
     ecx = memory<u32>(ebp + 0x4C);
     eax = (entry - 0x44);
     memory<u32>(eax + 4) = ecx;
     memory<u32>(eax) = 4;
     edx = memory<u32>(esi);
-    eax = 0xCF86C0u;  // "targetID"
+    eax = game::exe::var::text::targetID;  // "targetID"
     word2C = (entry - 0x44);
     word48 = eax;
     eax = 0;
     word4C = eax;
     ecx = esi;
     eax = memory<u32>(edx + 0xC);
-    enter(c, entry - 0x4C, eax, 0x6C21C9u);
+    enter(c, entry - 0x4C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x7F9);
     ecx = memory<u32>(ebp + 0x2C);
     eax = (entry - 0x44);
     memory<u32>(eax + 4) = ecx;
@@ -616,11 +616,11 @@ at6C20C0:
     eax = 0;
     word4C = eax;
     ecx = esi;
-    enter(c, entry - 0x4C, edx, 0x6C21EBu);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x81B);
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, edx, 0x6C21F4u);
+    enter(c, entry - 0x3C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x824);
     eax = memory<u32>(edi + 0x50);
     eax = eax * 0x58u;
     eax += memory<u32>(edi + 0x4C);
@@ -631,7 +631,7 @@ at6C220B:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, eax, 0x6C2214u);
+    enter(c, entry - 0x3C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x844);
     ebx = arg1;
 at6C2218:
     eax |= 0xFFFFFFFFu;
@@ -640,17 +640,17 @@ at6C2218:
     if (zero) goto at6C222D;
     memory<u32>(ebx + 0x18) += eax;
     word40 = ebx;
-    enter(c, entry - 0x40, memory<u32>(0xCE2210u), 0x6C222Du);
+    enter(c, entry - 0x40, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x85D);
 at6C222D:
     if (memory<u32>(edi + 0x48) == 0) goto at6C2385;
     eax = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF86B8u;  // "stock"
+    memory<u32>(eax + 4) = game::exe::var::text::stock;  // "stock"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     arg1 = (entry - 0x44);
-    enter(c, entry - 0x44, eax, 0x6C2256u);
+    enter(c, entry - 0x44, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x886);
     eax = memory<u32>(edi + 0x44);
     ebp = memory<u32>(eax);
     ebx = edi + 0x40;
@@ -660,7 +660,7 @@ at6C2266:
     ecx = memory<u32>(ebx + 4);
     word10 = ecx;
     if (zero) goto at6C2276;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C2276u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x8A6);  // LIBCRT_unmatched_00bf6713
 at6C2276:
     { const u32 left = ebp, right = word10, result = u32(left - right); zero = result == 0; }
     ecx = esi;
@@ -672,26 +672,26 @@ at6C2276:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 4);
     word2C = (entry - 0x44);
-    enter(c, entry - 0x44, edx, 0x6C229Fu);
+    enter(c, entry - 0x44, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x8CF);
     if (ebp != memory<u32>(ebx + 4)) goto at6C22A9;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C22A9u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x8D9);  // LIBCRT_unmatched_00bf6713
 at6C22A9:
     ecx = memory<u32>(ebp + 8);
-    enter(c, entry - 0x3C, 0x95B9C0u, 0x6C22B1u);  // VehicleClass_GetRegistryId
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_VehicleClass_GetRegistryId, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x8E1);  // VehicleClass_GetRegistryId
     ecx = (entry - 0x44);
     memory<u32>(ecx + 4) = eax;
     word2C = (entry - 0x44);
     memory<u32>(ecx) = 1;
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF86E0u;  // "classID"
+    memory<u32>(eax + 4) = game::exe::var::text::classID;  // "classID"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     word2C = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C22E2u);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x912);
     if (ebp != memory<u32>(ebx + 4)) goto at6C22EC;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C22ECu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x91C);  // LIBCRT_unmatched_00bf6713
 at6C22EC:
     ecx = memory<u32>(ebp + 0xC);
     eax = (entry - 0x44);
@@ -700,14 +700,14 @@ at6C22EC:
     memory<u32>(eax) = 1;
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF86D8u;  // "count"
+    memory<u32>(eax + 4) = game::exe::var::text::count;  // "count"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     word2C = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C2320u);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x950);
     if (ebp != memory<u32>(ebx + 4)) goto at6C232A;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C232Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x95A);  // LIBCRT_unmatched_00bf6713
 at6C232A:
     ecx = memory<u32>(ebp + 0x10);
     eax = (entry - 0x44);
@@ -716,18 +716,18 @@ at6C232A:
     memory<u32>(eax) = 1;
     eax = (entry - 0x4C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF86ACu;  // "squadLimit"
+    memory<u32>(eax + 4) = game::exe::var::text::squadLimit;  // "squadLimit"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     word2C = (entry - 0x4C);
-    enter(c, entry - 0x4C, edx, 0x6C235Eu);
+    enter(c, entry - 0x4C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x98E);
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, edx, 0x6C2367u);
+    enter(c, entry - 0x3C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x997);
     if (ebp != memory<u32>(ebx + 4)) goto at6C2371;
-    enter(c, entry - 0x3C, 0xBF6713u, 0x6C2371u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x3C, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x9A1);  // LIBCRT_unmatched_00bf6713
 at6C2371:
     ebp = memory<u32>(ebp);
     arg1 += 1;
@@ -735,26 +735,26 @@ at6C2371:
 at6C237E:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
-    enter(c, entry - 0x3C, edx, 0x6C2385u);
+    enter(c, entry - 0x3C, edx, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x9B5);
 at6C2385:
     edx = memory<u32>(esi);
     edi = memory<u32>(edi + 0x3C);
-    ecx = 0xCE5890u;  // "traffic"
+    ecx = game::exe::var::planes::nameTraffic;  // "traffic"
     eax = 0;
     word40 = ecx;
     word44 = eax;
     eax = memory<u32>(edx + 4);
     ecx = esi;
-    enter(c, entry - 0x44, eax, 0x6C239Au);
+    enter(c, entry - 0x44, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x9CA);
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x10);
     word40 = esi;
     ecx = edi;
-    enter(c, entry - 0x40, eax, 0x6C23A4u);
+    enter(c, entry - 0x40, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x9D4);
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, entry - 0x3C, eax, 0x6C23ADu);
+    enter(c, entry - 0x3C, eax, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties + 0x9DD);
     ecx = wordC;
     edi = word3C;
     esi = word38;
@@ -809,7 +809,7 @@ void BombPlatformClass_ReadLuaFields(BSP* self, LuaObject* luaObject) {
     exe::LuaObject_Destruct(&luaObject3, 0);
     struct { LuaObject part; u8 rest[16]; } luaObject4_{};
     LuaObject& luaObject4 = luaObject4_.part;
-    self->field_E0 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject4, kText_RepeatTime), 0x3f19999a);
+    self->field_E0 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject4, kText_RepeatTime), s32(floatBits(0.6f)));
     exe::LuaObject_Destruct(&luaObject4, 0);
     self->field_E4 = 0;
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
@@ -824,12 +824,12 @@ void BombPlatformClass_ReadLuaFields(BSP* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x6C19D0, "auto_script", "AirOpsBlock_DeclareLuaProperties", enter_6C19D0},
-    {0x6D0C30, "auto_script", "ClassRecordD1A9A0_VSlot14_PositiveThresholds", GAME_MEMBER(ClassRecordD1A9A0_VSlot14_PositiveThresholds)},
-    {0x6D0C60, "auto_script", "air_field_reset_slots", GAME_MEMBER(air_field_reset_slots)},
-    {0x6D74B0, "auto_script", "MarkerClasses_ResetLuaTable", GAME_STDCALL(MarkerClasses_ResetLuaTable)},
-    {0x6E00F0, "auto_script", "BattleshipClass_ReadLuaFields", GAME_MEMBER(BattleshipClass_ReadLuaFields)},
-    {0x6E01C0, "auto_script", "BombPlatformClass_ReadLuaFields", GAME_MEMBER(BombPlatformClass_ReadLuaFields)},
+    {s32(game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties), "auto_script", "AirOpsBlock_DeclareLuaProperties", enter_6C19D0},
+    {EXE_ROW(fn::script::ClassRecordD1A9A0_VSlot14_PositiveThresholds), "auto_script", "ClassRecordD1A9A0_VSlot14_PositiveThresholds", GAME_MEMBER(ClassRecordD1A9A0_VSlot14_PositiveThresholds)},
+    {EXE_ROW(fn::script::air_field_reset_slots), "auto_script", "air_field_reset_slots", GAME_MEMBER(air_field_reset_slots)},
+    {EXE_ROW(fn::script::BSP_MarkerClasses_ResetLuaTable), "auto_script", "MarkerClasses_ResetLuaTable", GAME_STDCALL(MarkerClasses_ResetLuaTable)},
+    {EXE_ROW(fn::script::BattleshipClass_ReadLuaFields), "auto_script", "BattleshipClass_ReadLuaFields", GAME_MEMBER(BattleshipClass_ReadLuaFields)},
+    {EXE_ROW(fn::weapons::BSP_BombPlatformClass_ReadLuaFields), "auto_script", "BombPlatformClass_ReadLuaFields", GAME_MEMBER(BombPlatformClass_ReadLuaFields)},
 };
 extern "C" const x32::Fn k3a_006D74B0 = GAME_STDCALL(MarkerClasses_ResetLuaTable); extern "C" void k3_006D74B0(x32::Cpu& c) { k3a_006D74B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E01C0 = GAME_MEMBER(BombPlatformClass_ReadLuaFields); extern "C" void k3_006E01C0(x32::Cpu& c) { k3a_006E01C0(c); }   // K3 direct target

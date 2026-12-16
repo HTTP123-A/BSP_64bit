@@ -76,9 +76,9 @@ s32 Skill_FromCrewLevel(Skill* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6E02C0, "auto_script", "MultipleBombPlatformClass_ReadLuaFields", GAME_MEMBER(MultipleBombPlatformClass_ReadLuaFields)},
-    {0x6E1BE0, "auto_script", "BombClass_ReadLuaFields", GAME_MEMBER(BombClass_ReadLuaFields)},
-    {0x6E6210, "auto_script", "Skill_FromCrewLevel", GAME_MEMBER(Skill_FromCrewLevel)},
+    {EXE_ROW(fn::script::MultipleBombPlatformClass_ReadLuaFields), "auto_script", "MultipleBombPlatformClass_ReadLuaFields", GAME_MEMBER(MultipleBombPlatformClass_ReadLuaFields)},
+    {EXE_ROW(fn::weapons::BSP_BombClass_ReadLuaFields), "auto_script", "BombClass_ReadLuaFields", GAME_MEMBER(BombClass_ReadLuaFields)},
+    {EXE_ROW(fn::units::skillOfCrew), "auto_script", "Skill_FromCrewLevel", GAME_MEMBER(Skill_FromCrewLevel)},
 };
 extern "C" const x32::Fn k3a_006E1BE0 = GAME_MEMBER(BombClass_ReadLuaFields); extern "C" void k3_006E1BE0(x32::Cpu& c) { k3a_006E1BE0(c); }   // K3 direct target
 const bool installed = install(rows);

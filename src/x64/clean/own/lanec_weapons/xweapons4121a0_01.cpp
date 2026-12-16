@@ -1,6 +1,7 @@
 // xweapons4121a0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons4121a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xweapons4121a0 {
@@ -361,12 +362,12 @@ void ShipAi_NeighbourPassBearing(ShipAi* self, Object_32* object, Object_33* obj
             if (0.0f > x3) x3 += 6.2831855f;
             part<float>(self->turnBudget08, 112) = x3;
             if (value == 1) {
-                part<float>(self->turnBudget08, 112) = exe::Math_SubtractWrappedAngle(x3, 0x3db2b8c3);
+                part<float>(self->turnBudget08, 112) = exe::Math_SubtractWrappedAngle(x3, s32(floatBits(0.08726647f)));
                 self->turnBudget08[116] = 1;
                 self->turnBudget08[117] = 1;
             }
             else {
-                part<float>(self->turnBudget08, 112) = exe::Math_AddWrappedAngle(x3, 0x3db2b8c3);
+                part<float>(self->turnBudget08, 112) = exe::Math_AddWrappedAngle(x3, s32(floatBits(0.08726647f)));
                 self->turnBudget08[116] = 1;
                 self->turnBudget08[117] = 1;
             }
@@ -395,16 +396,16 @@ void enter_9DE5B0(Cpu& c) {
     esi = ecx;
     eax = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(eax + 0x1018);
-    enter(c, entry - 0x60, 0x92D730u, 0x9DE5C7u);  // UnitController_GetBodyAxisSpeed
+    enter(c, entry - 0x60, game::exe::fn::body::axisSpeed, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x17);  // UnitController_GetBodyAxisSpeed
     part<float>(word4C, 0) = float(fpu.pop());
     eax = word4C;
     eax &= 0x7FFFFFFFu;
     word4C = eax;
     { const u32 bits = word4C; x0 = {}; x0.u[0] = bits; }
-    if (!(x0.f[0] > memory<float>(0xD7A24Cu))) goto at9DF111;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A24C))) goto at9DF111;
     fpu.push(memory<float>(esi + 0x318));
     { const u32 bits = memory<u32>(esi + 0x324); x0 = {}; x0.u[0] = bits; }
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEC9D8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC9D8));
     ecx = memory<u32>(esi + 0x30C);
     word4C = x0.u[0];
     { const u32 bits = memory<u32>(esi + 0x184); x0 = {}; x0.u[0] = bits; }
@@ -434,7 +435,7 @@ at9DE655:
     word10 = x0.u[0];
     word14 = x0.u[0];
     part<u8>(word5C, 3) = u8(1);
-    enter(c, entry - 0x68, 0x92D730u, 0x9DE682u);  // UnitController_GetBodyAxisSpeed
+    enter(c, entry - 0x68, game::exe::fn::body::axisSpeed, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xD2);  // UnitController_GetBodyAxisSpeed
     fpu.push(0.0);
     std::swap(fpu[0], fpu[1]);
     ebx = 2;
@@ -450,14 +451,14 @@ at9DE6A0:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x50);
     part<u8>(word5C, 2) = u8((!zero) ? 1 : 0);
-    enter(c, entry - 0x68, eax, 0x9DE6B2u);
+    enter(c, entry - 0x68, eax, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x102);
     part<float>(word54, 0) = float(fpu.pop());
     if (memory<u32>(esi + 0x35C) != ebx) goto at9DE6DB;
-    fpu.push(memory<float>(0xD7A264u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
     part<float>(word6C, 0) = float(fpu.pop());
     fpu.push(part<float>(word54, 0));
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438AA0u, 0x9DE6D7u);  // Math_AddWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::addWrappedAngle, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x127);  // Math_AddWrappedAngle
     part<float>(word54, 0) = float(fpu.pop());
 at9DE6DB:
     if (memory<u8>(esi + 0x160) == 0) goto at9DE8F1;
@@ -466,7 +467,7 @@ at9DE6DB:
     part<u8>(word5C, 3) = u8(0);
     fpu.push(part<float>(word54, 0));
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438B10u, 0x9DE706u);  // Math_SubtractWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::turnBetween, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x156);  // Math_SubtractWrappedAngle
     part<float>(word50, 0) = float(fpu.pop());
     ecx = word50;
     ecx &= 0x7FFFFFFFu;
@@ -475,44 +476,44 @@ at9DE6DB:
     part<float>(word6C, 0) = float(fpu.pop());
     fpu.push(0.0);
     part<float>(word70, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCF8858u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CF8858));
     part<float>(word74, 0) = float(fpu.pop());
     fpu.push(1.0);
     part<float>(word78, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCEB5A8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEB5A8));
     part<float>(word7C, 0) = float(fpu.pop());
-    enter(c, entry - 0x7C, 0x419010u, 0x9DE747u);  // Math_InterpolateClamped
+    enter(c, entry - 0x7C, game::exe::fn::math::rampThroughTwo, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x197);  // Math_InterpolateClamped
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(word58, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9DE8F1;
-    { const u32 bits = memory<u32>(0xCE3854u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3854); x0 = {}; x0.u[0] = bits; }
     if (!(x0.f[0] > memory<float>(esi + 0x354))) goto at9DE774;
     memory<u32>(esi + 0x354) = x0.u[0];
 at9DE774:
     edi = memory<u32>(esi + 0x3FC);
     fpu.push(memory<float>(esi + 0x330));
-    { const u32 bits = memory<u32>(0xCE3D08u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3D08); x0 = {}; x0.u[0] = bits; }
     memory<double>(entry - 0x2C) = fpu.pop();
     edx = edi + 0x9C8;
     ecx = entry - 0x50;
     word50 = x0.u[0];
-    enter(c, entry - 0x68, 0x415550u, 0x9DE7A1u);  // Math_MaxFloatByRef
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_Math_MaxFloatByRef, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x1F1);  // Math_MaxFloatByRef
     fpu[0] = fpu.div(memory<double>(entry - 0x2C), fpu[0]);
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
     part<float>(word6C, 0) = float(fpu.pop());
     fpu.push(1.0);
     part<float>(word70, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3850u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3850));
     part<float>(word74, 0) = float(fpu.pop());
     fpu.push(0.0);
     part<float>(word78, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3854u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3854));
     part<float>(word7C, 0) = float(fpu.pop());
-    enter(c, entry - 0x7C, 0x419010u, 0x9DE7D8u);  // Math_InterpolateClamped
+    enter(c, entry - 0x7C, game::exe::fn::math::rampThroughTwo, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x228);  // Math_InterpolateClamped
     fpu[0] = fpu.mul(fpu[0], part<float>(word58, 0));
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
@@ -523,11 +524,11 @@ at9DE774:
     part<float>(word70, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x3C8));
     part<float>(word74, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE7818u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE7818));
     part<float>(word78, 0) = float(fpu.pop());
     fpu.push(0.0);
     part<float>(word7C, 0) = float(fpu.pop());
-    enter(c, entry - 0x7C, 0x419010u, 0x9DE819u);  // Math_InterpolateClamped
+    enter(c, entry - 0x7C, game::exe::fn::math::rampThroughTwo, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x269);  // Math_InterpolateClamped
     fpu[0] = fpu.mul(fpu[0], part<float>(word50, 0));
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(0.0);
@@ -535,7 +536,7 @@ at9DE774:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
     if (carry || zero) goto at9DE8EF;
-    fpu.push(memory<double>(0xCE3D78u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3D78));
     fpu[0] = fpu.mul(fpu[0], fpu[1]);
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(memory<float>(edi + 0x102C));
@@ -546,42 +547,42 @@ at9DE774:
     { const u32 bits = word50; x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x102C) = x0.u[0];
 at9DE85B:
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEC730u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC730));
     ecx = esi + 0x150;
     part<float>(word58, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x414EB0u, 0x9DE870u);  // Geometry_HeadingAngle
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_Geometry_HeadingAngle, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x2C0);  // Geometry_HeadingAngle
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x324));
     part<float>(word6C, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438B10u, 0x9DE88Du);  // Math_SubtractWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::turnBetween, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x2DD);  // Math_SubtractWrappedAngle
     { const u8 left = part<u8>(word5C, 2), right = 0, result = u8(left - right); zero = result == 0; }
     part<float>(word50, 0) = float(fpu.pop());
     if (!zero) goto at9DE8AC;
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(word50, 0);
     word50 = x0.u[0];
 at9DE8AC:
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(word58, 0);
     edx = entry - 0x58;
     word6C = edx;
     edx = entry - 0x48;
     ecx = entry - 0x50;
     word48 = x0.u[0];
-    enter(c, entry - 0x6C, 0x415620u, 0x9DE8D2u);  // Math_ClampFloatByRef
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_Math_ClampFloatByRef, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x322);  // Math_ClampFloatByRef
     part<float>(word6C, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x324));
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438AA0u, 0x9DE8E7u);  // Math_AddWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::addWrappedAngle, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x337);  // Math_AddWrappedAngle
     memory<float>(esi + 0x324) = float(fpu.pop());
     goto at9DE8F1;
 at9DE8EF:
      fpu.drop();
 at9DE8F1:
     ecx = esi;
-    enter(c, entry - 0x68, 0x9DA1D0u, 0x9DE8F8u);  // ShipAi_TorpedoAvoidanceAllowed
+    enter(c, entry - 0x68, game::exe::fn::weapons::BSP_ShipAi_TorpedoAvoidanceAllowed, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x348);  // ShipAi_TorpedoAvoidanceAllowed
     if (u8(eax) == 0) goto at9DE96C;
     x0 = {};
     if (!(x0.f[0] > memory<float>(esi + 0x354))) goto at9DE96C;
@@ -593,21 +594,21 @@ at9DE8F1:
     fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     part<float>(word48, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xD7A268u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A268));
     fpu.push(part<float>(word48, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9DE96C;
-    enter(c, entry - 0x68, 0x414EB0u, 0x9DE937u);  // Geometry_HeadingAngle
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_Geometry_HeadingAngle, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x387);  // Geometry_HeadingAngle
     part<float>(word48, 0) = float(fpu.pop());
     { const u32 left = memory<u32>(esi + 0x35C), right = ebx, result = u32(left - right); zero = result == 0; }
     fpu.push(part<float>(word48, 0));
     memory<float>(esi + 0x324) = float(fpu[0]);
     if (!zero) goto at9DE96A;
-    fpu.push(memory<float>(0xD7A264u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
     part<float>(word6C, 0) = float(fpu.pop());
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438AA0u, 0x9DE962u);  // Math_AddWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::addWrappedAngle, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x3B2);  // Math_AddWrappedAngle
     memory<float>(esi + 0x324) = float(fpu.pop());
     goto at9DE96C;
 at9DE96A:
@@ -619,7 +620,7 @@ at9DE96C:
     ecx = memory<u32>(eax + 0x1018);
     word44 = x0.u[0];
     word40 = x0.u[0];
-    enter(c, entry - 0x68, 0x92D730u, 0x9DE999u);  // UnitController_GetBodyAxisSpeed
+    enter(c, entry - 0x68, game::exe::fn::body::axisSpeed, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x3E9);  // UnitController_GetBodyAxisSpeed
     part<float>(word48, 0) = float(fpu.pop());
     ebx = memory<u32>(esi + 0x3FC);
     fpu.push(part<float>(word48, 0));
@@ -627,11 +628,11 @@ at9DE96C:
     fpu[0] = fpu.div(fpu[0], memory<float>(eax + 0x500));
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
-    fpu.push(memory<float>(0xCE69D0u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE69D0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9DEB88;
-    { const u32 bits = memory<u32>(0xCE69D0u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE69D0); x0 = {}; x0.u[0] = bits; }
 at9DE9D3:
     word50 = x0.u[0];
 at9DE9D9:
@@ -665,7 +666,7 @@ at9DEA50:
     eax = memory<u32>(ecx + 0x14);
     if (eax == 0) goto at9DEBAC;
     { const u32 bits = memory<u32>(ecx + 0x78); x0 = {}; x0.u[0] = bits; }
-    if (!(x0.f[0] > memory<float>(0xD7A218u))) goto at9DEBAC;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218))) goto at9DEBAC;
     if (memory<u8>(eax + 0x5C) == 0) goto at9DEBAC;
     if (memory<u8>(eax + 0x5D) != 0) goto at9DEBAC;
     if (memory<u8>(eax + 0x60) != 0) goto at9DEBAC;
@@ -674,7 +675,7 @@ at9DEA50:
     ecx = memory<u32>(eax + 0x14);
     fpu.push(memory<float>(ecx + 0x9C8));
     fpu[0] = fpu.add(fpu[0], memory<float>(ebx + 0x9C8));
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCE3D78u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D78));
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(part<float>(word2C, 0));
     fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 0x20));
@@ -702,7 +703,7 @@ at9DEA50:
      fpu.drop();
     if (carry || zero) goto at9DEBAC;
     ecx = entry - 0x3C;
-    enter(c, entry - 0x6C, 0x414C60u, 0x9DEB0Du);  // Vector2f_LengthWithCutoff
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x55D);  // Vector2f_LengthWithCutoff
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(part<float>(word58, 0));
     fpu[0] = fpu.div(fpu[0], part<float>(word50, 0));
@@ -713,11 +714,11 @@ at9DEA50:
     part<float>(word74, 0) = float(fpu.pop());
     fpu.push(1.0);
     part<float>(word78, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3D08u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3D08));
     part<float>(word7C, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE7804u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE7804));
     part<float>(word80, 0) = float(fpu.pop());
-    enter(c, entry - 0x80, 0x419010u, 0x9DEB4Cu);  // Math_InterpolateClamped
+    enter(c, entry - 0x80, game::exe::fn::math::rampThroughTwo, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x59C);  // Math_InterpolateClamped
     fpu[0] = fpu.div(fpu[0], part<float>(word58, 0));
     part<float>(word48, 0) = float(fpu.pop());
     fpu.push(part<float>(word34, 0));
@@ -737,7 +738,7 @@ at9DEA50:
     goto at9DEBAC;
 at9DEB88:
     { const u32 bits = word50; x0 = {}; x0.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xCE3800u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x1 = {}; x1.u[0] = bits; }
     if (!(x0.f[0] > x1.f[0])) goto at9DE9D3;
     word50 = x1.u[0];
     goto at9DE9D9;
@@ -756,7 +757,7 @@ at9DEBB9:
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     part<float>(word48, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(part<float>(word48, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -766,8 +767,8 @@ at9DEBB9:
     fpu.push(part<float>(word48, 0));
     part<float>(word58, 0) = float(fpu.pop());
     { const u32 bits = word58; x0 = {}; x0.u[0] = bits; }
-    if (!(x0.f[0] > memory<float>(0xD7A24Cu))) goto at9DEE0B;
-    fpu.push(memory<double>(0xD7A220u));
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A24C))) goto at9DEE0B;
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A220));
     fpu.push(part<float>(word58, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     if (carry || zero) goto at9DEC35;
@@ -791,41 +792,41 @@ at9DEC39:
     fpu[1] = arcTangent(fpu[1], fpu[0]); fpu.drop();  // atan2
     part<float>(word48, 0) = float(fpu.pop());
     fpu.push(part<float>(word48, 0));
-    fpu[0] = fpu.sub(memory<double>(0xCE3830u), fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3830), fpu[0]);
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
     fpu.push(0.0);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (carry || zero) goto at9DEC70;
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3828u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3828));
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
 at9DEC70:
     fpu.push(part<float>(word54, 0));
     part<float>(word6C, 0) = float(fpu.pop());
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438B10u, 0x9DEC83u);  // Math_SubtractWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::turnBetween, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x6D3);  // Math_SubtractWrappedAngle
     part<float>(word58, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3830u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3830));
     fpu.push(part<float>(word58, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
     if (carry || zero) goto at9DEC9F;
-    fpu[0] = fpu.sub(memory<double>(0xCE3D28u), fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3D28), fpu[0]);
     goto at9DECAF;
 at9DEC9F:
-    fpu.push(memory<double>(0xCF48A0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CF48A0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (carry || zero) goto at9DECB7;
-    fpu[0] = fpu.sub(memory<double>(0xCE3D18u), fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3D18), fpu[0]);
 at9DECAF:
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(part<float>(word58, 0));
 at9DECB7:
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCED5D8u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CED5D8));
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x3D0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD049A8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D049A8));
     part<float>(word54, 0) = float(fpu.pop());
     fpu.push(part<float>(word54, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
@@ -852,18 +853,18 @@ at9DED09:
     x0 = x1;
     word58 = x0.u[0];
     if (!zero) goto at9DED2B;
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= x1.f[0];
     word58 = x0.u[0];
 at9DED2B:
     eax = memory<u32>(esi + 0x304);
     if (eax != 1) goto at9DED93;
-    if (!(x0.f[0] > memory<float>(0xD7A218u))) goto at9DEDE8;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218))) goto at9DEDE8;
     fpu.push(memory<float>(esi + 0x324));
     part<float>(word6C, 0) = float(fpu.pop());
     fpu.push(part<float>(word4C, 0));
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438B10u, 0x9DED5Cu);  // Math_SubtractWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::turnBetween, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x7AC);  // Math_SubtractWrappedAngle
     part<float>(word50, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
     fpu.push(0.0);
@@ -891,24 +892,24 @@ at9DED93:
     part<float>(word6C, 0) = float(fpu.pop());
     fpu.push(part<float>(word4C, 0));
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438B10u, 0x9DEDB9u);  // Math_SubtractWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::turnBetween, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x809);  // Math_SubtractWrappedAngle
     x0 = {};
     part<float>(word48, 0) = float(fpu.pop());
     edx = entry - 0x48;
     ecx = entry - 0x4C;
     word4C = x0.u[0];
-    enter(c, entry - 0x68, 0x415510u, 0x9DEDD3u);  // Math_MinFloatByRef
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_Math_MinFloatByRef, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x823);  // Math_MinFloatByRef
     part<float>(word48, 0) = float(fpu.pop());
     edx = entry - 0x48;
     ecx = entry - 0x58;
-    enter(c, entry - 0x68, 0x415550u, 0x9DEDE4u);  // Math_MaxFloatByRef
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_Math_MaxFloatByRef, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x834);  // Math_MaxFloatByRef
     part<float>(word58, 0) = float(fpu.pop());
 at9DEDE8:
     fpu.push(part<float>(word58, 0));
     part<float>(word6C, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x324));
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x438AA0u, 0x9DEE01u);  // Math_AddWrappedAngle
+    enter(c, entry - 0x70, game::exe::fn::math::addWrappedAngle, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x851);  // Math_AddWrappedAngle
     memory<float>(esi + 0x324) = float(fpu.pop());
     goto at9DEE0B;
 at9DEE09:
@@ -919,15 +920,15 @@ at9DEE0B:
     ebx = word64;
     if (zero) goto at9DF111;
     ecx = memory<u32>(esi + 0x3FC);
-    enter(c, entry - 0x60, 0x778890u, 0x9DEE23u);  // UnitInstance_IsOccupantOwner
+    enter(c, entry - 0x60, game::exe::fn::entity::isOccupantOwner, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x873);  // UnitInstance_IsOccupantOwner
     if (u8(eax) == 0) goto at9DF065;
     edx = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(edx + 0x284);
-    enter(c, entry - 0x60, 0x70D400u, 0x9DEE3Cu);  // ShipGroup_StationExtent_0070d400
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d400, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x88C);  // ShipGroup_StationExtent_0070d400
     part<float>(word50, 0) = float(fpu.pop());
     eax = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(eax + 0x284);
-    enter(c, entry - 0x60, 0x70D5D0u, 0x9DEE51u);  // ShipGroup_StationExtent_0070d5d0
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d5d0, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x8A1);  // ShipGroup_StationExtent_0070d5d0
     part<float>(word4C, 0) = float(fpu.pop());
     fpu.push(part<float>(word50, 0));
     fpu.push(part<float>(word4C, 0));
@@ -942,12 +943,12 @@ at9DEE71:
     ecx = memory<u32>(esi + 0x3FC);
     word4C = x0.u[0];
     fpu.push(part<float>(word4C, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3DE0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3DE0));
     part<float>(word58, 0) = float(fpu.pop());
     fpu.push(memory<float>(ecx + 0x9C8));
     part<float>(word48, 0) = float(fpu.pop());
     fpu.push(part<float>(word48, 0));
-    fpu.push(memory<double>(0xCE3DB0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3DB0));
     fpu[0] = fpu.mul(fpu[0], fpu[1]);
     part<float>(word4C, 0) = float(fpu.pop());
     fpu.push(part<float>(word4C, 0));
@@ -969,7 +970,7 @@ at9DEEBF:
     word58 = x0.u[0];
 at9DEEE3:
     ecx = memory<u32>(ecx + 0x284);
-    enter(c, entry - 0x60, 0x70E450u, 0x9DEEEEu);  // ShipGroup_ControllerAreaKey
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_ControllerAreaKey, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x93E);  // ShipGroup_ControllerAreaKey
     if (eax != word4) goto at9DEF83;
     { const u32 left = memory<u32>(esi + 0x35C), right = 2, result = u32(left - right); zero = result == 0; }
     { const u32 bits = word58; x0 = {}; x0.u[0] = bits; }
@@ -977,25 +978,25 @@ at9DEEE3:
     if (!zero) goto at9DEF48;
     ecx = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(ecx + 0x284);
-    enter(c, entry - 0x60, 0x70D5D0u, 0x9DEF1Eu);  // ShipGroup_StationExtent_0070d5d0
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3938u));
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d5d0, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x96E);  // ShipGroup_StationExtent_0070d5d0
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3938));
     edx = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(edx + 0x284);
     part<float>(word14, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x70D400u, 0x9DEF39u);  // ShipGroup_StationExtent_0070d400
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3938u));
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d400, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x989);  // ShipGroup_StationExtent_0070d400
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3938));
     part<float>(word10, 0) = float(fpu.pop());
     goto at9DF09B;
 at9DEF48:
     eax = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(eax + 0x284);
-    enter(c, entry - 0x60, 0x70D400u, 0x9DEF59u);  // ShipGroup_StationExtent_0070d400
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3938u));
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d400, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x9A9);  // ShipGroup_StationExtent_0070d400
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3938));
     ecx = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(ecx + 0x284);
     part<float>(word14, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x70D5D0u, 0x9DEF74u);  // ShipGroup_StationExtent_0070d5d0
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3938u));
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d5d0, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0x9C4);  // ShipGroup_StationExtent_0070d5d0
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3938));
     part<float>(word10, 0) = float(fpu.pop());
     goto at9DF09B;
 at9DEF83:
@@ -1007,14 +1008,14 @@ at9DEF83:
     { const u32 bits = memory<u32>(esi + 0x188); x0 = {}; x0.u[0] = bits; }
     ecx = entry - 0x2C;
     word20 = x0.u[0];
-    enter(c, entry - 0x64, 0x6BC0C0u, 0x9DEFB2u);  // Geometry_HeadingToDirection
+    enter(c, entry - 0x64, game::exe::fn::math::directionOf, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xA02);  // Geometry_HeadingToDirection
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     edx = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(edx + 0x284);
     word1C = x0.u[0];
     { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
     word18 = x0.u[0];
-    enter(c, entry - 0x60, 0x70E450u, 0x9DEFD8u);  // ShipGroup_ControllerAreaKey
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_ControllerAreaKey, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xA28);  // ShipGroup_ControllerAreaKey
     { const u32 left = memory<u32>(esi + 0x35C), right = 2, result = u32(left - right); zero = result == 0; }
     { const u32 bits = word58; x0 = {}; x0.u[0] = bits; }
     word4 = eax;
@@ -1022,24 +1023,24 @@ at9DEF83:
     if (!zero) goto at9DF01F;
     eax = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(eax + 0x284);
-    enter(c, entry - 0x60, 0x70D5D0u, 0x9DF002u);  // ShipGroup_StationExtent_0070d5d0
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3938u));
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d5d0, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xA52);  // ShipGroup_StationExtent_0070d5d0
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3938));
     ecx = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(ecx + 0x284);
     part<float>(word14, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x70D400u, 0x9DF01Du);  // ShipGroup_StationExtent_0070d400
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d400, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xA6D);  // ShipGroup_StationExtent_0070d400
     goto at9DF04B;
 at9DF01F:
     edx = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(edx + 0x284);
-    enter(c, entry - 0x60, 0x70D400u, 0x9DF030u);  // ShipGroup_StationExtent_0070d400
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3938u));
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d400, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xA80);  // ShipGroup_StationExtent_0070d400
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3938));
     eax = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(eax + 0x284);
     part<float>(word14, 0) = float(fpu.pop());
-    enter(c, entry - 0x60, 0x70D5D0u, 0x9DF04Bu);  // ShipGroup_StationExtent_0070d5d0
+    enter(c, entry - 0x60, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d5d0, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xA9B);  // ShipGroup_StationExtent_0070d5d0
 at9DF04B:
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3938u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3938));
     ecx = entry - 0x24;
     word64 = ecx;
     ecx = esi + 0xA64;
@@ -1047,24 +1048,24 @@ at9DF04B:
     goto at9DF0FA;
 at9DF065:
     ecx = memory<u32>(esi + 0x3FC);
-    enter(c, entry - 0x60, 0x7788B0u, 0x9DF070u);  // Unit_IsFormationFollower
+    enter(c, entry - 0x60, game::exe::fn::unit::isFormationFollower, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xAC0);  // Unit_IsFormationFollower
     if (u8(eax) == 0) goto at9DF09B;
     if (memory<u8>(esi + 0x3A5) == 0) goto at9DF09B;
     edx = memory<u32>(esi + 0x3FC);
     fpu.push(memory<float>(edx + 0x9CC));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3DE0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3DE0));
     part<float>(word10, 0) = float(fpu.pop());
     fpu.push(part<float>(word10, 0));
     part<float>(word14, 0) = float(fpu.pop());
 at9DF09B:
     fpu.push(memory<float>(esi + 0x324));
-    fpu[0] = fpu.sub(memory<double>(0xCE3830u), fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3830), fpu[0]);
     part<float>(word54, 0) = float(fpu.pop());
     fpu.push(part<float>(word54, 0));
     fpu.push(0.0);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (carry || zero) goto at9DF0C1;
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3828u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3828));
     part<float>(word54, 0) = float(fpu.pop());
     goto at9DF0C3;
 at9DF0C1:
@@ -1084,7 +1085,7 @@ at9DF0C3:
     word64 = eax;
     ecx = esi + 0xA44;
 at9DF0FA:
-    enter(c, entry - 0x64, 0x9DC2E0u, 0x9DF0FFu);  // ShipAiAvoidZoneSearcher_FreeBearing
+    enter(c, entry - 0x64, game::exe::fn::ships::BSP_ShipAiAvoidZoneSearcher_FreeBearing, game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass + 0xB4F);  // ShipAiAvoidZoneSearcher_FreeBearing
     if (u8(eax) == 0) goto at9DF111;
     { const u32 bits = word8; x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x324) = x0.u[0];
@@ -1100,7 +1101,7 @@ bool ShipAi_SyncStateToCurrentCommand(ShipAi* self) {
         if (currentCommand == 0) return false;
     }
     else {
-        currentCommand = 0xe08f70;
+        currentCommand = game::exe::var::script::setTurnsValue2;
     }
     if (callVirtual<s32>(self->field_2264.get(), 9) == currentCommand) return false;
     exe::Bot_SubControllerForCommand(self, currentCommand);
@@ -1809,31 +1810,38 @@ void DrawSection_SetInstanceCount(DrawSection* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x4121A0, "lanec_weapons", "TRIV_body", GAME_STDCALL(TRIV_body)},
-    {0x48F2E0, "lanec_weapons", "STL_CheckedBitIterator_CopyAdvance", GAME_MEMBER(STL_CheckedBitIterator_CopyAdvance)},
-    {0x5A16F0, "lanec_weapons", "function_5A16F0", GAME_MEMBER(function_5A16F0)},
-    {0x71BFF0, "lanec_weapons", "WeaponDirector_CommandPathCursor", GAME_MEMBER(WeaponDirector_CommandPathCursor)},
-    {0x810E90, "lanec_weapons", "Ship_CountLoadedTorpedoTubes", GAME_MEMBER(Ship_CountLoadedTorpedoTubes)},
-    {0x82E960, "lanec_weapons", "ShipClass_TurnCircleRadiusAtThrottle", GAME_MEMBER(ShipClass_TurnCircleRadiusAtThrottle)},
-    {0x85D020, "lanec_weapons", "Geometry_SegmentIntersectTriangle", GAME_REGISTERS(Geometry_SegmentIntersectTriangle)},
-    {0x8DD310, "lanec_weapons", "function_8DD310", GAME_MEMBER(function_8DD310)},
-    {0x8FE140, "lanec_weapons", "Entity_AsShipOrNull", GAME_MEMBER(Entity_AsShipOrNull)},
-    {0x903420, "lanec_weapons", "torpedo_bot_target_size", GAME_MEMBER(torpedo_bot_target_size)},
-    {0x951FC0, "lanec_weapons", "Unit_FlipTorpedoSpreadOffset", GAME_MEMBER(Unit_FlipTorpedoSpreadOffset)},
-    {0x9D9E50, "lanec_weapons", "ShipAiPathPlan_RemainingLength", GAME_MEMBER(ShipAiPathPlan_RemainingLength)},
-    {0x9DCEB0, "lanec_weapons", "ShipAi_NeighbourPassBearing", GAME_MEMBER(ShipAi_NeighbourPassBearing)},
-    {0x9DE5B0, "lanec_weapons", "ShipAi_HeadingTargetFinalPass", enter_9DE5B0},
-    {0x9F3DD0, "lanec_weapons", "ShipAi_SyncStateToCurrentCommand", GAME_MEMBER(ShipAi_SyncStateToCurrentCommand)},
-    {0x9F3F80, "lanec_weapons", "ShipAi_DriveOrderRing", GAME_MEMBER(ShipAi_DriveOrderRing)},
-    {0xAF0460, "lanec_weapons", "FoliageGroupManager_GetShaderTime", GAME_MEMBER(FoliageGroupManager_GetShaderTime)},
-    {0xB46A70, "lanec_weapons", "ShaderConstants_GatherAndUploadSystemPrefix", GAME_REGISTERS(ShaderConstants_GatherAndUploadSystemPrefix)},
-    {0xB650B0, "lanec_weapons", "Plane_Normalize", GAME_MEMBER(Plane_Normalize)},
-    {0xB6E870, "lanec_weapons", "Transform_SetWorldMatrix", GAME_MEMBER(Transform_SetWorldMatrix)},
-    {0xB7AA30, "lanec_weapons", "LightEnvironment_GetMode3AmbientColor", GAME_MEMBER(LightEnvironment_GetMode3AmbientColor)},
-    {0xB84C90, "lanec_weapons", "FogOwner_GetUnderwaterColor", GAME_MEMBER(FogOwner_GetUnderwaterColor)},
-    {0xB84DB0, "lanec_weapons", "FogOwner_LoadScalar84_X87", GAME_MEMBER(FogOwner_LoadScalar84_X87)},
-    {0xB85590, "lanec_weapons", "DrawSection_SetInstanceCount", GAME_MEMBER(DrawSection_SetInstanceCount)},
+    {EXE_ROW(fn::other::TRIV_body_004121a0), "lanec_weapons", "TRIV_body", GAME_STDCALL(TRIV_body)},
+    {EXE_ROW(fn::other::STL_CheckedBitIterator_CopyAdvance_0048F2E0), "lanec_weapons", "STL_CheckedBitIterator_CopyAdvance", GAME_MEMBER(STL_CheckedBitIterator_CopyAdvance)},
+    {EXE_ROW(fn::script::removeFromArrowsCall), "lanec_weapons", "function_5A16F0", GAME_MEMBER(function_5A16F0)},
+    {EXE_ROW(fn::planes::pathOfOrder), "lanec_weapons", "WeaponDirector_CommandPathCursor", GAME_MEMBER(WeaponDirector_CommandPathCursor)},
+    {EXE_ROW(fn::unit::loadedTubes), "lanec_weapons", "Ship_CountLoadedTorpedoTubes", GAME_MEMBER(Ship_CountLoadedTorpedoTubes)},
+    {EXE_ROW(fn::planes::BSP_ShipClass_TurnCircleRadiusAtThrottle), "lanec_weapons", "ShipClass_TurnCircleRadiusAtThrottle", GAME_MEMBER(ShipClass_TurnCircleRadiusAtThrottle)},
+    {EXE_ROW(fn::weapons::Geometry_SegmentIntersectTriangle), "lanec_weapons", "Geometry_SegmentIntersectTriangle", GAME_REGISTERS(Geometry_SegmentIntersectTriangle)},
+    {EXE_ROW(fn::weapons::function_8DD310), "lanec_weapons", "function_8DD310", GAME_MEMBER(function_8DD310)},
+    {EXE_ROW(fn::weapons::Entity_AsShipOrNull), "lanec_weapons", "Entity_AsShipOrNull", GAME_MEMBER(Entity_AsShipOrNull)},
+    {EXE_ROW(fn::weapons::torpedo_bot_target_size_00903420), "lanec_weapons", "torpedo_bot_target_size", GAME_MEMBER(torpedo_bot_target_size)},
+    {EXE_ROW(fn::crew::nextTorpedoSpread), "lanec_weapons", "Unit_FlipTorpedoSpreadOffset", GAME_MEMBER(Unit_FlipTorpedoSpreadOffset)},
+    {EXE_ROW(fn::ships::BSP_ShipAiPathPlan_RemainingLength), "lanec_weapons", "ShipAiPathPlan_RemainingLength", GAME_MEMBER(ShipAiPathPlan_RemainingLength)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_NeighbourPassBearing), "lanec_weapons", "ShipAi_NeighbourPassBearing", GAME_MEMBER(ShipAi_NeighbourPassBearing)},
+    {s32(game::exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass), "lanec_weapons", "ShipAi_HeadingTargetFinalPass", enter_9DE5B0},
+    {EXE_ROW(fn::ships::BSP_ShipAi_SyncStateToCurrentCommand), "lanec_weapons", "ShipAi_SyncStateToCurrentCommand", GAME_MEMBER(ShipAi_SyncStateToCurrentCommand)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_DriveOrderRing), "lanec_weapons", "ShipAi_DriveOrderRing", GAME_MEMBER(ShipAi_DriveOrderRing)},
+    {EXE_ROW(fn::render::BSP_FoliageGroupManager_GetShaderTime), "lanec_weapons", "FoliageGroupManager_GetShaderTime", GAME_MEMBER(FoliageGroupManager_GetShaderTime)},
+    {EXE_ROW(fn::shaderConstants::gatherAndUploadSystemPrefix), "lanec_weapons", "ShaderConstants_GatherAndUploadSystemPrefix", GAME_REGISTERS(ShaderConstants_GatherAndUploadSystemPrefix)},
+    {EXE_ROW(fn::weapons::Plane_Normalize), "lanec_weapons", "Plane_Normalize", GAME_MEMBER(Plane_Normalize)},
+    {EXE_ROW(fn::scene::setNodeWorldPlace), "lanec_weapons", "Transform_SetWorldMatrix", GAME_MEMBER(Transform_SetWorldMatrix)},
+    {EXE_ROW(fn::render::BSP_LightEnvironment_GetMode3AmbientColor), "lanec_weapons", "LightEnvironment_GetMode3AmbientColor", GAME_MEMBER(LightEnvironment_GetMode3AmbientColor)},
+    {EXE_ROW(fn::render::BSP_FogOwner_GetUnderwaterColor), "lanec_weapons", "FogOwner_GetUnderwaterColor", GAME_MEMBER(FogOwner_GetUnderwaterColor)},
+    {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar84_X87), "lanec_weapons", "FogOwner_LoadScalar84_X87", GAME_MEMBER(FogOwner_LoadScalar84_X87)},
+    {EXE_ROW(fn::render::BSP_DrawSection_SetInstanceCount), "lanec_weapons", "DrawSection_SetInstanceCount", GAME_MEMBER(DrawSection_SetInstanceCount)},
 };
+extern "C" const x32::Fn k3a_004121A0 = GAME_STDCALL(TRIV_body); extern "C" void k3_004121A0(x32::Cpu& c) { k3a_004121A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048F2E0 = GAME_MEMBER(STL_CheckedBitIterator_CopyAdvance); extern "C" void k3_0048F2E0(x32::Cpu& c) { k3a_0048F2E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005A16F0 = GAME_MEMBER(function_5A16F0); extern "C" void k3_005A16F0(x32::Cpu& c) { k3a_005A16F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7AA30 = GAME_MEMBER(LightEnvironment_GetMode3AmbientColor); extern "C" void k3_00B7AA30(x32::Cpu& c) { k3a_00B7AA30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B84C90 = GAME_MEMBER(FogOwner_GetUnderwaterColor); extern "C" void k3_00B84C90(x32::Cpu& c) { k3a_00B84C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B84DB0 = GAME_MEMBER(FogOwner_LoadScalar84_X87); extern "C" void k3_00B84DB0(x32::Cpu& c) { k3a_00B84DB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B85590 = GAME_MEMBER(DrawSection_SetInstanceCount); extern "C" void k3_00B85590(x32::Cpu& c) { k3a_00B85590(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -11,7 +11,7 @@ void FormatString16(u32 to, u32 format) {
 }
 
 x32::Rep rows[] = {
-    {0x843000, "auto_ships", "FormatString16", GAME_CDECL(FormatString16)},
+    {EXE_ROW(fn::other::BSP_FormatToBuffer16), "auto_ships", "FormatString16", GAME_CDECL(FormatString16)},
 };
 extern "C" const x32::Fn k3a_00843000 = GAME_CDECL(FormatString16); extern "C" void k3_00843000(x32::Cpu& c) { k3a_00843000(c); }   // K3 direct target
 const bool installed = install(rows);

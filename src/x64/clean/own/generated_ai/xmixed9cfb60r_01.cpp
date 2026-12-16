@@ -26,7 +26,7 @@ bool TakeoffStateSlow_ShouldLeave(TakeoffStateSlow* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9CFB60, "auto_ai", "TakeoffStateSlow_ShouldLeave", GAME_MEMBER(TakeoffStateSlow_ShouldLeave)},
+    {EXE_ROW(fn::ai::TakeoffStateSlow_ShouldLeave), "auto_ai", "TakeoffStateSlow_ShouldLeave", GAME_MEMBER(TakeoffStateSlow_ShouldLeave)},
 };
 const bool installed = install(rows);
 }  // namespace

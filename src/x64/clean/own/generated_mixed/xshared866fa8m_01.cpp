@@ -20,7 +20,7 @@ at866FA8:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x18);
     push(c, ebp);
-    enter(c, esp, edx, 0x866FB0u);
+    enter(c, esp, edx, game::exe::fn::shared::fn_866FA8 + 0x8);
     esi = eax;
     memory<u32>(esp + 0x18) = esi;
     eax = memory<u32>(ebp + 0xC);
@@ -33,29 +33,29 @@ at866FA8:
     if (zero) goto at866FDB;
     eax = esi + 4;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE221Cu), 0x866FDBu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::shared::fn_866FA8 + 0x33);
 at866FDB:
     if (edi == 0) goto at866FF5;
     ecx = edi + 4;
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0x866FE9u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::shared::fn_866FA8 + 0x41);
     if (eax != 0) goto at866FF5;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, esp, eax, 0x866FF5u);
+    enter(c, esp, eax, game::exe::fn::shared::fn_866FA8 + 0x4D);
 at866FF5:
     { const u32 result = u32(esi); zero = result == 0; }
     memory<u32>(esp + 0x24) = 0xFFFFFFFFu;
     if (zero) goto at867017;
     ecx = esi + 4;
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0x86700Bu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::shared::fn_866FA8 + 0x63);
     if (eax != 0) goto at867017;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, eax, 0x867017u);
+    enter(c, esp, eax, game::exe::fn::shared::fn_866FA8 + 0x6F);
 at867017:
     memory<u32>(esp + 0x10) += 4;
     ebx += 4;
@@ -89,8 +89,8 @@ void enter_86B69F(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x866FA8, "auto_mixed", "sub_866FA8", enter_866FA8},
-    {0x86B69F, "auto_mixed", "sub_86B69F", enter_86B69F},
+    {s32(game::exe::fn::shared::fn_866FA8), "auto_mixed", "sub_866FA8", enter_866FA8},
+    {s32(game::exe::fn::shared::fn_86B69F), "auto_mixed", "sub_86B69F", enter_86B69F},
 };
 const bool installed = install(rows);
 }  // namespace

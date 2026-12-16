@@ -5,34 +5,34 @@
 #include "xweapons952140e_types.h"
 
 namespace game::xweapons952140e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_WarningManager = 0xCE37FC;   // table of functions
-constexpr u32 kTable_WarningManager_ = 0xD1AF24;   // table of functions
-constexpr u32 kTable_WarningManager__ = 0xD1AF2C;   // table of functions
-constexpr u32 kText_ammoType = 0xD08770;   // "ammoType"
-constexpr u32 kText_torpedo = 0xCFB414;   // "torpedo"
-inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(0xE188A8);
-inline float& g_F876A4 = global<float>(0xF876A4);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_WarningManager = game::exe::var::rdata::rdata_CE37FC;   // table of functions
+constexpr u32 kTable_WarningManager_ = game::exe::var::rdata::rdata_D1AF24;   // table of functions
+constexpr u32 kTable_WarningManager__ = game::exe::var::rdata::rdata_D1AF2C;   // table of functions
+constexpr u32 kText_ammoType = game::exe::var::text::ammoType;   // "ammoType"
+constexpr u32 kText_torpedo = game::exe::var::text::torpedo;   // "torpedo"
+inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
+inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 namespace exe {
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x432050, self, edx_, {a1, a2}); }
-inline s32 LuaVariantVector_Resize(Word self, Word a1) { return callVia<s32>(k3_006B88E0, 0x6B88E0, self, {a1}); }
-inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, 0x6EDF00, self, {a1}); }
-inline u8* STL_UnsignedByteMap_Subscript(Word self, Word a1) { return call<u8*>(0x77EDF0, self, {a1}); }
-inline s32 PlaneSquadron_AmmoType(Word self) { return callVia<s32>(k3_007EDAD0, 0x7EDAD0, self); }
-inline s32 variant_construct_int(Word self, Word a1) { return callVia<s32>(k3_00884A00, 0x884A00, self, {a1}); }
-inline s32 variant_construct_entity(Word self, Word a1) { return callVia<s32>(k3_00884A90, 0x884A90, self, {a1}); }
-inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, 0x884AF0, self); }
-inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x887E50, self, {a1, a2, a3, a4, a5}); }
-inline bool Unit_IsCurrentPlayerUnit(Word self) { return call<bool>(0x965810, self); }
-inline s32 EntityWarning_ConstructWithId(Word self, Word a1, Word a2) { return callVia<s32>(k3_00974150, 0x974150, self, {a1, a2}); }
-inline s32 function_975EA0(Word self, Word a1) { return call<s32>(0x975EA0, self, {a1}); }
-inline s32 WarningManager_Report(Word self, Word a1) { return call<s32>(0x9763E0, self, {a1}); }
-inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return call<s32>(0x97B8C0, 0, {a1, a2, a3}); }
-inline Object_8* WarningManager_ChannelIndex(Word self, Word a1) { return call<Object_8*>(0x980150, self, {a1}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00432050, game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, self, edx_, {a1, a2}); }
+inline s32 LuaVariantVector_Resize(Word self, Word a1) { return callVia<s32>(k3_006B88E0, game::exe::fn::script::BSP_LuaVariantVector_Resize, self, {a1}); }
+inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, game::exe::fn::luaVariantVector::pushBack, self, {a1}); }
+inline u8* STL_UnsignedByteMap_Subscript(Word self, Word a1) { return callVia<u8*>(k3_0077EDF0, game::exe::fn::role::toBeShown, self, {a1}); }
+inline s32 PlaneSquadron_AmmoType(Word self) { return callVia<s32>(k3_007EDAD0, game::exe::fn::planes::ammunition, self); }
+inline s32 variant_construct_int(Word self, Word a1) { return callVia<s32>(k3_00884A00, game::exe::fn::other::variant_construct_int_00884a00, self, {a1}); }
+inline s32 variant_construct_entity(Word self, Word a1) { return callVia<s32>(k3_00884A90, game::exe::fn::other::variant_construct_entity_00884a90, self, {a1}); }
+inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, game::exe::fn::other::variant_destruct_00884af0, self); }
+inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
+inline bool Unit_IsCurrentPlayerUnit(Word self) { return call<bool>(game::exe::fn::other::BSP_Unit_IsCurrentPlayerUnit, self); }
+inline s32 EntityWarning_ConstructWithId(Word self, Word a1, Word a2) { return callVia<s32>(k3_00974150, game::exe::fn::other::BSP_EntityWarning_ConstructWithId, self, {a1, a2}); }
+inline s32 function_975EA0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_975EA0, self, {a1}); }
+inline s32 WarningManager_Report(Word self, Word a1) { return call<s32>(game::exe::fn::mission::reportWarning, self, {a1}); }
+inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::script::BSP_WarningChannel_Evaluate, 0, {a1, a2, a3}); }
+inline Object_8* WarningManager_ChannelIndex(Word self, Word a1) { return call<Object_8*>(game::exe::fn::mission::listenersOf, self, {a1}); }
 }
 }

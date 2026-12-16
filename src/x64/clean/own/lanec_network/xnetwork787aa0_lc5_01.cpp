@@ -20,21 +20,21 @@ void enter_787AA0(Cpu& c) {
     push(c, esi);
     esi = memory<u32>(edi + 0x7628FC);
     push(c, esi);
-    enter(c, esp, memory<u32>(0xCE2218u), 0x787AC3u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::network::BSP_NetworkPacketStatistics_RecordReceived + 0x23);
     eax = memory<u32>(esp + 0x18);
     memory<u32>(esi + 0x18) += 1;
     push(c, 0);
     push(c, 0);
-    eax += 0xFFFFFFF8u;
+    eax += u32(-8);
     push(c, eax);
     ebx += 8;
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, 0x787850u, 0x787ADEu);  // NetworkPacketStatistics_AccumulatePacket
+    enter(c, esp, game::exe::fn::network::BSP_NetworkPacketStatistics_AccumulatePacket, game::exe::fn::network::BSP_NetworkPacketStatistics_RecordReceived + 0x3E);  // NetworkPacketStatistics_AccumulatePacket
     eax = memory<u32>(edi + 0x7628FC);
     memory<u32>(eax + 0x18) += 0xFFFFFFFFu;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2210u), 0x787AEFu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::network::BSP_NetworkPacketStatistics_RecordReceived + 0x4F);
     esi = pop(c);
 at787AF0:
     ebx = pop(c);
@@ -44,7 +44,7 @@ at787AF1:
 }
 
 x32::Rep rows[] = {
-    {0x787AA0, "lanec_network", "NetworkPacketStatistics_RecordReceived", enter_787AA0},
+    {s32(game::exe::fn::network::BSP_NetworkPacketStatistics_RecordReceived), "lanec_network", "NetworkPacketStatistics_RecordReceived", enter_787AA0},
 };
 const bool installed = install(rows);
 }  // namespace

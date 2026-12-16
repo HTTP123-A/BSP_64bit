@@ -6,12 +6,12 @@ namespace game::xplanes4a9bd0_lc1g {
 namespace {
 // 4A9BD0
 void PlanePartClasses_LoadGlobals() {
-    exe::STL_CheckedClassWordVector_Resize(0xE1875Cu, 0, 0);
-    exe::STL_CheckedFloatVector_Resize(0xE1876Cu, 0, 0);
-    exe::STL_CheckedFloatVector_Resize(0xE1879Cu, 0, 0);
-    exe::STL_CheckedDwordVector_Resize(0xE1878Cu, 0, 0);
-    exe::STL_CheckedDwordVector_Resize(0xE187ACu, 0, 0);
-    exe::STL_CheckedFloatVector_Resize(0xE1877Cu, 0, 0);
+    exe::STL_CheckedClassWordVector_Resize(game::exe::var::data::data_E1875C, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(game::exe::var::data::data_E1876C, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(game::exe::var::data::data_E1879C, 0, 0);
+    exe::STL_CheckedDwordVector_Resize(game::exe::var::data::data_E1878C, 0, 0);
+    exe::STL_CheckedDwordVector_Resize(game::exe::var::data::data_E187AC, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(game::exe::var::data::data_E1877C, 0, 0);
     struct { Object_1 part; u8 rest[16]; } local_{};
     Object_1& local = local_.part;
     exe::LuaObject_Destruct(&local.field_168, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &local.field_168), &local.field_48, kText_PlanePartClassWeights));
@@ -35,13 +35,13 @@ void PlanePartClasses_LoadGlobals() {
                 exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
             }
             if (fromGlobals != 0) {
-                exe::function_4A9340(0xE1875Cu, &local);
+                exe::function_4A9340(game::exe::var::data::data_E1875C, &local);
                 local.field_0 = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(&local.field_2C, &local.field_18, 1));
-                exe::LuaObject_Destruct(&local.field_18, exe::function_45AFD0(0xE1876Cu, &local));
+                exe::LuaObject_Destruct(&local.field_18, exe::function_45AFD0(game::exe::var::data::data_E1876C, &local));
                 local.field_0 = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(&local.field_2C, &local.field_18, 2));
-                exe::LuaObject_Destruct(&local.field_18, exe::function_45AFD0(0xE1879Cu, &local));
+                exe::LuaObject_Destruct(&local.field_18, exe::function_45AFD0(game::exe::var::data::data_E1879C, &local));
                 local.field_0 = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(&local.field_2C, &local.field_18, 3));
-                exe::LuaObject_Destruct(&local.field_18, exe::function_45AFD0(0xE1877Cu, &local));
+                exe::LuaObject_Destruct(&local.field_18, exe::function_45AFD0(game::exe::var::data::data_E1877C, &local));
             }
             exe::LuaObject_IterateNext(&local.field_48, &local.field_4, &local.field_2C);
             isUnbound = exe::LuaObject_IsUnbound(&local.field_4);
@@ -64,7 +64,7 @@ void PlanePartClasses_LoadGlobals() {
                 g_E18794.address = addressOf(&object_5->field_4);
             }
             else {
-                integer = exe::function_441F30(0xE1878Cu, &local.field_40, 0xE1878Cu, object_5, &local);
+                integer = exe::function_441F30(game::exe::var::data::data_E1878C, &local.field_40, game::exe::var::data::data_E1878C, object_5, &local);
             }
             exe::LuaObject_Destruct(&local.field_18, integer);
             s32 integer2 = exe::LuaObject_GetInteger(exe::LuaObject_GetByIndex(&local.field_4, &local.field_18, 2));
@@ -76,7 +76,7 @@ void PlanePartClasses_LoadGlobals() {
                 g_E187B4.address = addressOf(&object_6->field_4);
             }
             else {
-                integer2 = exe::function_441F30(0xE187ACu, &local.field_160, 0xE187ACu, object_6, &local);
+                integer2 = exe::function_441F30(game::exe::var::data::data_E187AC, &local.field_160, game::exe::var::data::data_E187AC, object_6, &local);
             }
             exe::LuaObject_Destruct(&local.field_18, integer2);
             exe::LuaObject_IterateNext(&local.field_48, &local.field_2C, &local.field_4);
@@ -84,9 +84,9 @@ void PlanePartClasses_LoadGlobals() {
         }
         exe::LuaObject_Destruct(&local.field_2C, exe::LuaObject_Destruct(&local.field_4, isUnbound2));
     }
-    exe::TrafficWeights_Normalize(0xE1876Cu);
-    exe::TrafficWeights_Normalize(0xE1879Cu);
-    exe::TrafficWeights_Normalize(0xE1877Cu);
+    exe::TrafficWeights_Normalize(game::exe::var::data::data_E1876C);
+    exe::TrafficWeights_Normalize(game::exe::var::data::data_E1879C);
+    exe::TrafficWeights_Normalize(game::exe::var::data::data_E1877C);
     const s32 integer3 = exe::LuaObject_GetInteger(exe::LuaObject_GetByIndex(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &local.field_2C), &local.field_4, kText_SmallPlanePartCount), &local.field_18, 1));
     g_E18758 = integer3;
     exe::LuaObject_Destruct(&local.field_2C, exe::LuaObject_Destruct(&local.field_4, exe::LuaObject_Destruct(&local.field_18, integer3)));
@@ -148,7 +148,7 @@ void PlanePartClasses_LoadGlobals() {
 }
 
 x32::Rep rows[] = {
-    {0x4A9BD0, "lanec_planes", "PlanePartClasses_LoadGlobals", GAME_STDCALL(PlanePartClasses_LoadGlobals)},
+    {EXE_ROW(fn::planes::BSP_PlanePartClasses_LoadGlobals), "lanec_planes", "PlanePartClasses_LoadGlobals", GAME_STDCALL(PlanePartClasses_LoadGlobals)},
 };
 const bool installed = install(rows);
 }  // namespace

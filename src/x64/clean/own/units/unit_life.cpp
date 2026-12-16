@@ -21,13 +21,13 @@ void showNewOwner(Unit* unit) {
     if (!unit->is(Kind::Vehicle) || unit->is(Kind::Headquarters) || unit->is(Kind::Fort)) return;
     const s32 owner = unit->roleOwners[0], local = theGame()->localPlayer;
     if (owner == kEverybody || owner == local || local < 0 || local >= kPlayers || !theGame()->players[local]) return;
-    auto* warnings = global<Ref<Warnings>>(calls::kWarnings).get();
+    auto* warnings = global<Ref<Warnings>>(::game::exe::var::missionEvents).get();
     if (unit->side != theGame()->players[local]->side || !warnings) return;
     const u32 key = addressOf(unit);
-    *call<u8*>(calls::kShownUnit, warnings->shownUnits, {&key}) = 1;
+    *call<u8*>(::game::exe::fn::role::toBeShown, warnings->shownUnits, {&key}) = 1;
 }
 void reassignRoles(Unit* unit, u32 roles, u32 from, u32 to) {
-    call(calls::kReassignRoles, unit, {roles, from, to});
+    call(::game::exe::fn::planes::shareRoles, unit, {roles, from, to});
     showNewOwner(unit);
 }
 void openRolesAndShow(Unit* unit, u32 roles, s32 who) {
@@ -35,7 +35,7 @@ void openRolesAndShow(Unit* unit, u32 roles, s32 who) {
     showNewOwner(unit);
 }
 void setRoleAndShow(Unit* unit, s32 role, s32 who) {
-    call(calls::kSetRole, unit, {role, who});
+    call(::game::exe::fn::units::setRole, unit, {role, who});
     showNewOwner(unit);
 }
 
@@ -82,28 +82,28 @@ bool isWarnedOf(const Unit* unit) {                                       // "we
 void countLoss(Unit* unit) {
     for (Entity* part = unit->firstPart.get(); part; part = part->nextPart.get())
         if (part->is(Kind::Gun)) callVirtual(part, kStopShooting, {0});
-    if (isWarnedOf(unit)) call(calls::kCountLoss, global<u32>(calls::kWarnings), {unit});
-    call(calls::kCountKill, theGame()->scoring, {unit});
+    if (isWarnedOf(unit)) call(::game::exe::fn::planes::warnOfLoss, global<u32>(::game::exe::var::missionEvents), {unit});
+    call(::game::exe::fn::units::countKill, theGame()->scoring, {unit});
 }
 void showLimbo(const Unit* unit) {                                        // the player's own unit is gone
-    auto* hud = global<Ref<Hud>>(calls::kHud).get();
+    auto* hud = global<Ref<Hud>>(::game::exe::var::view).get();
     if (!hud || isEndScreen(hud->nextScreen)) return;
-    call(calls::kShowLimbo, hud->limbo, {unit->cause});
-    if (call<bool>(calls::kIsScreen8C, hud)) {
+    call(::game::exe::fn::planes::showLostScreen, hud->limbo, {unit->cause});
+    if (call<bool>(::game::exe::fn::units::isScreen8C, hud)) {
         hud->waitsForLimbo = 1;
         return;
     }
-    if (hud->isSettled()) call(calls::kAskForScreen, hud, {kLimboScreen, 0});
+    if (hud->isSettled()) call(::game::exe::fn::screen::open, hud, {kLimboScreen, 0});
     if (!hud->isSettled()) callVirtual(hud, kGoToScreen, {hud->nextScreen, hud->nextState});
 }
 void destroyed(Unit* unit) {
     unit->isFighting = 0;
-    call(calls::kTickableDestroyed, unit);
+    call(::game::exe::fn::units::tickableDestroyed, unit);
     const bool isRunning = theGame()->world->isRunning;
-    if (global<float>(calls::kTime) > 1.0f && unit->cause == Cause::Destroyed && isRunning) countLoss(unit);              // the first second places the units
-    if (call<Unit*>(calls::kPlayersUnit, 0) != unit) return;
+    if (global<float>(::game::exe::var::gameTime) > 1.0f && unit->cause == Cause::Destroyed && isRunning) countLoss(unit);              // the first second places the units
+    if (call<Unit*>(::game::exe::fn::hud::playerUnit, 0) != unit) return;
     if (theGame()->world->isRunning) showLimbo(unit);
-    if (!unit->is(Kind::Plane) || planesIn(static_cast<const SquadronPlane*>(unit)->squadron.get()) <= 1) call(calls::kTakeUnit, 0);                      // else he goes on with the next plane
+    if (!unit->is(Kind::Plane) || planesIn(static_cast<const SquadronPlane*>(unit)->squadron.get()) <= 1) call(::game::exe::fn::planes::setControlledUnit, 0);                      // else he goes on with the next plane
 }
 
 // ---- damage in pictures

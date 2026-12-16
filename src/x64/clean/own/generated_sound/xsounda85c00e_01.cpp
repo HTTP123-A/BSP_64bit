@@ -27,9 +27,9 @@ void SoundStream_SetGain(SoundStream* self, float gain) {
 }
 
 x32::Rep rows[] = {
-    {0xA85C00, "auto_sound", "SoundStream_RequestFade", GAME_MEMBER(SoundStream_RequestFade)},
-    {0xA85C20, "auto_sound", "SoundStream_RequestFadeIn", GAME_MEMBER(SoundStream_RequestFadeIn)},
-    {0xA864F0, "auto_sound", "SoundStream_SetGain", GAME_MEMBER(SoundStream_SetGain)},
+    {EXE_ROW(fn::files::BSP_SoundStream_RequestFade), "auto_sound", "SoundStream_RequestFade", GAME_MEMBER(SoundStream_RequestFade)},
+    {EXE_ROW(fn::files::BSP_SoundStream_RequestFadeIn), "auto_sound", "SoundStream_RequestFadeIn", GAME_MEMBER(SoundStream_RequestFadeIn)},
+    {EXE_ROW(fn::files::BSP_SoundStream_SetGain), "auto_sound", "SoundStream_SetGain", GAME_MEMBER(SoundStream_SetGain)},
 };
 extern "C" const x32::Fn k3a_00A85C00 = GAME_MEMBER(SoundStream_RequestFade); extern "C" void k3_00A85C00(x32::Cpu& c) { k3a_00A85C00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A85C20 = GAME_MEMBER(SoundStream_RequestFadeIn); extern "C" void k3_00A85C20(x32::Cpu& c) { k3a_00A85C20(c); }   // K3 direct target

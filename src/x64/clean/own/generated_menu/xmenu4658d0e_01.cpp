@@ -12,7 +12,7 @@ MovieTimedFlag* MovieTimedFlag_Construct(MovieTimedFlag* self, float x1) {
     self->field_34 = 1;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     self->field_18 = 0.0f;
     return self;
 }
@@ -31,7 +31,7 @@ MovieTimedBox* MovieTimedBox_Construct(MovieTimedBox* self, float x1, float x2, 
     self->field_24 = x5;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     self->field_28 = x;
     self->field_2C = x2;
     self->field_30 = x5;
@@ -82,13 +82,13 @@ MovieAction* MovieAction_ConstructBase(MovieAction* self, float x1) {
     self->entity = 0;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     self->num = 0.0f;
     self->field_24 = 0.0f;
     self->field_28 = 0.0f;
     exe::NativeString_Resize(string2, 0, 0);
     auto* characters2 = string2->characters.get();
-    if (characters2) std::memcpy(characters2, pointer<void>(0xCE3A0Cu), u32(string2->length));
+    if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::strings::empty), u32(string2->length));
     self->offsetX = 0.0f;
     self->offsetZ = 0.0f;
     self->offsetY = 0.0f;
@@ -160,18 +160,18 @@ MovieAction* MovieAction_SetDepth_Construct(MovieAction* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x4658D0, "auto_menu", "MovieTimedFlag_Construct", GAME_MEMBER(MovieTimedFlag_Construct)},
-    {0x465950, "auto_menu", "MovieTimedBox_Construct", GAME_MEMBER(MovieTimedBox_Construct)},
-    {0x465A40, "auto_menu", "MovieTimedRecord_Construct", GAME_MEMBER(MovieTimedRecord_Construct)},
-    {0x465B60, "auto_menu", "MovieAction_ConstructBase", GAME_MEMBER(MovieAction_ConstructBase)},
-    {0x465C40, "auto_menu", "MovieAction_SetTarget_Construct", GAME_MEMBER(MovieAction_SetTarget_Construct)},
-    {0x465C70, "auto_menu", "MovieAction_SetParent_Construct", GAME_MEMBER(MovieAction_SetParent_Construct)},
-    {0x465CA0, "auto_menu", "MovieAction_UnParent_Construct", GAME_MEMBER(MovieAction_UnParent_Construct)},
-    {0x465CD0, "auto_menu", "MovieAction_EngineFailure_Construct", GAME_MEMBER(MovieAction_EngineFailure_Construct)},
-    {0x465D00, "auto_menu", "MovieAction_EngineFailure_Run", GAME_STDCALL(MovieAction_EngineFailure_Run)},
-    {0x465DB0, "auto_menu", "MovieAction_ForceRelease_Construct", GAME_MEMBER(MovieAction_ForceRelease_Construct)},
-    {0x465E40, "auto_menu", "MovieAction_TogglePeriscope_Construct", GAME_MEMBER(MovieAction_TogglePeriscope_Construct)},
-    {0x465FC0, "auto_menu", "MovieAction_SetDepth_Construct", GAME_MEMBER(MovieAction_SetDepth_Construct)},
+    {EXE_ROW(fn::other::BSP_MovieTimedFlag_Construct), "auto_menu", "MovieTimedFlag_Construct", GAME_MEMBER(MovieTimedFlag_Construct)},
+    {EXE_ROW(fn::menu::MovieTimedBox_Construct), "auto_menu", "MovieTimedBox_Construct", GAME_MEMBER(MovieTimedBox_Construct)},
+    {EXE_ROW(fn::menu::MovieTimedRecord_Construct), "auto_menu", "MovieTimedRecord_Construct", GAME_MEMBER(MovieTimedRecord_Construct)},
+    {EXE_ROW(fn::movie::newAction), "auto_menu", "MovieAction_ConstructBase", GAME_MEMBER(MovieAction_ConstructBase)},
+    {EXE_ROW(fn::menu::MovieAction_SetTarget_Construct), "auto_menu", "MovieAction_SetTarget_Construct", GAME_MEMBER(MovieAction_SetTarget_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_SetParent_Construct), "auto_menu", "MovieAction_SetParent_Construct", GAME_MEMBER(MovieAction_SetParent_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_UnParent_Construct), "auto_menu", "MovieAction_UnParent_Construct", GAME_MEMBER(MovieAction_UnParent_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_EngineFailure_Construct), "auto_menu", "MovieAction_EngineFailure_Construct", GAME_MEMBER(MovieAction_EngineFailure_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_EngineFailure_Run), "auto_menu", "MovieAction_EngineFailure_Run", GAME_STDCALL(MovieAction_EngineFailure_Run)},
+    {EXE_ROW(fn::menu::MovieAction_ForceRelease_Construct), "auto_menu", "MovieAction_ForceRelease_Construct", GAME_MEMBER(MovieAction_ForceRelease_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_TogglePeriscope_Construct), "auto_menu", "MovieAction_TogglePeriscope_Construct", GAME_MEMBER(MovieAction_TogglePeriscope_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_SetDepth_Construct), "auto_menu", "MovieAction_SetDepth_Construct", GAME_MEMBER(MovieAction_SetDepth_Construct)},
 };
 extern "C" const x32::Fn k3a_004658D0 = GAME_MEMBER(MovieTimedFlag_Construct); extern "C" void k3_004658D0(x32::Cpu& c) { k3a_004658D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00465B60 = GAME_MEMBER(MovieAction_ConstructBase); extern "C" void k3_00465B60(x32::Cpu& c) { k3a_00465B60(c); }   // K3 direct target

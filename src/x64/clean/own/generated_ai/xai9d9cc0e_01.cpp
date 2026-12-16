@@ -114,7 +114,7 @@ bool ShipAiState_GoalReachedThunk(ShipAi* self, s32 arg1) {
 
 // 9DAC20
 s32 Static00E08F70_Get() {
-    return 0xe08f70;
+    return s32(game::exe::var::script::setTurnsValue2);
 }
 
 // 9DAC30
@@ -129,18 +129,18 @@ void ShipAiStop_Enter(ShipAi* self) {
 
 // 9DAC80
 s32 ShipAiStop_Command() {
-    return 0xe08f88;
+    return s32(game::exe::var::ai::patrol);
 }
 
 // 9DADB0
 s32 ShipAiFollow_Command() {
-    return 0xe08f60;
+    return s32(game::exe::var::data::data_E08F60);
 }
 
 // 9DAF60
 void ShipAiLand_DebugDraw(ShipAi* self, u32, u32) {
     if (!(g_F8A700 & 1)) {
-        global<u32>(0xF8A700) |= 1;
+        global<u32>(game::exe::var::data::data_F8A700) |= 1;
         g_F8A6F0 = 1.0f;
         g_F8A6F4 = 1.0f;
         g_F8A6F8 = 0.0f;
@@ -149,7 +149,7 @@ void ShipAiLand_DebugDraw(ShipAi* self, u32, u32) {
     auto* child_4 = self->field_4.get();
     auto* entityPose_AA8 = child_4->entityPose_AA8.get();
     if (entityPose_AA8->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_AA8, child_4);
-    exe::DebugDraw_ArrowRgbaFloatsOneColour(&entityPose_AA8->field_FC, &self->deadline15c, global<s32>(0xF8A6F0), global<s32>(0xF8A6F4), global<s32>(0xF8A6F8), global<s32>(0xF8A6FC));
+    exe::DebugDraw_ArrowRgbaFloatsOneColour(&entityPose_AA8->field_FC, &self->deadline15c, global<s32>(game::exe::var::data::data_F8A6F0), global<s32>(game::exe::var::data::data_F8A6F4), global<s32>(game::exe::var::data::data_F8A6F8), global<s32>(game::exe::var::data::data_F8A6FC));
 }
 
 // 9DB040
@@ -170,14 +170,14 @@ s32 ShipAiDebug_DrawCommandPath(ShipAi* self, u32, u32) {
     callVirtual((*p).get(), 2, {&local, value_8});
     local.field_4 = 0.0f;
     if (!(g_F8A700 & 1)) {
-        global<u32>(0xF8A700) |= 1;
+        global<u32>(game::exe::var::data::data_F8A700) |= 1;
         g_F8A6F0 = 1.0f;
         g_F8A6F4 = 1.0f;
         g_F8A6F8 = 0.0f;
         g_F8A6FC = 1.0f;
     }
     if (!(g_F8A6D8 & 1)) {
-        global<u32>(0xF8A6D8) |= 1;
+        global<u32>(game::exe::var::data::data_F8A6D8) |= 1;
         g_F8A6C8 = 0.0f;
         g_F8A6CC = 0.0f;
         g_F8A6D0 = 1.0f;
@@ -186,10 +186,10 @@ s32 ShipAiDebug_DrawCommandPath(ShipAi* self, u32, u32) {
     auto* child_4 = self->field_4.get();
     auto* entityPose_AA8 = child_4->entityPose_AA8.get();
     if (entityPose_AA8->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_AA8, child_4);
-    const s32 value2 = global<s32>(0xF8A6D0);
-    const s32 value3 = global<s32>(0xF8A6D4);
+    const s32 value2 = global<s32>(game::exe::var::data::data_F8A6D0);
+    const s32 value3 = global<s32>(game::exe::var::data::data_F8A6D4);
     auto* debugDraw2 = &entityPose_AA8->field_FC;
-    exe::DebugDraw_LineRgbaFloats(debugDraw2, &local, global<s32>(0xF8A6C8), global<s32>(0xF8A6CC), value2, value3, global<s32>(0xF8A6F0), global<s32>(0xF8A6F4), global<s32>(0xF8A6F8), global<s32>(0xF8A6FC));
+    exe::DebugDraw_LineRgbaFloats(debugDraw2, &local, global<s32>(game::exe::var::data::data_F8A6C8), global<s32>(game::exe::var::data::data_F8A6CC), value2, value3, global<s32>(game::exe::var::data::data_F8A6F0), global<s32>(game::exe::var::data::data_F8A6F4), global<s32>(game::exe::var::data::data_F8A6F8), global<s32>(game::exe::var::data::data_F8A6FC));
     const s32 value4 = callVirtual<s32>((*p).get(), 3) - 1;
     if (value_8 >= value4) return value4;
     struct { Object_12 part; u8 rest[4]; } local2_{};
@@ -202,27 +202,27 @@ s32 ShipAiDebug_DrawCommandPath(ShipAi* self, u32, u32) {
         debugDraw.field_4 = 0.0f;
         ++value_8;
         callVirtual(p2, 2, {&local2, value_8});
-        const u32 value5 = global<u32>(0xF8A700);
+        const u32 value5 = global<u32>(game::exe::var::data::data_F8A700);
         local2.field_4 = 0.0f;
         if (!(value5 & 1)) {
             const u32 value6 = value5 | 1;
-            global<u32>(0xF8A700) = value6;
+            global<u32>(game::exe::var::data::data_F8A700) = value6;
             g_F8A6F0 = 1.0f;
             g_F8A6F4 = 1.0f;
             g_F8A6F8 = 0.0f;
             g_F8A6FC = 1.0f;
             if (!(value6 & 1)) {
-                global<u32>(0xF8A700) = value6 | 1;
+                global<u32>(game::exe::var::data::data_F8A700) = value6 | 1;
                 g_F8A6F0 = 1.0f;
                 g_F8A6F4 = 1.0f;
                 g_F8A6F8 = 0.0f;
                 g_F8A6FC = 1.0f;
             }
         }
-        const s32 value7 = global<s32>(0xF8A6F0);
-        const s32 value8 = global<s32>(0xF8A6F4);
-        const s32 value9 = global<s32>(0xF8A6F8);
-        const s32 value10 = global<s32>(0xF8A6FC);
+        const s32 value7 = global<s32>(game::exe::var::data::data_F8A6F0);
+        const s32 value8 = global<s32>(game::exe::var::data::data_F8A6F4);
+        const s32 value9 = global<s32>(game::exe::var::data::data_F8A6F8);
+        const s32 value10 = global<s32>(game::exe::var::data::data_F8A6FC);
         exe::DebugDraw_LineRgbaFloats(&debugDraw, &local2, value7, value8, value9, value10, value7, value8, value9, value10);
         const s32 value11 = callVirtual<s32>((*p).get(), 3) - 1;
         if (value_8 >= value11) return value11;
@@ -230,18 +230,18 @@ s32 ShipAiDebug_DrawCommandPath(ShipAi* self, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x9D9CC0, "auto_ai", "ShipAiPathPlan_Init", GAME_MEMBER(ShipAiPathPlan_Init)},
-    {0x9DA6E0, "auto_ai", "ShipAi_RefreshAvoidZoneSearchers", GAME_MEMBER(ShipAi_RefreshAvoidZoneSearchers)},
-    {0x9DA880, "auto_ai", "ShipAiPathNode_Destroy", GAME_MEMBER(ShipAiPathNode_Destroy)},
-    {0x9DAB10, "auto_ai", "ShipAiState_GoalReachedThunk", GAME_MEMBER(ShipAiState_GoalReachedThunk)},
-    {0x9DAC20, "auto_ai", "Static00E08F70_Get", GAME_STDCALL(Static00E08F70_Get)},
-    {0x9DAC30, "auto_ai", "VirtualReturnTwo", GAME_STDCALL(VirtualReturnTwo)},
-    {0x9DAC70, "auto_ai", "ShipAiStop_Enter", GAME_MEMBER(ShipAiStop_Enter)},
-    {0x9DAC80, "auto_ai", "ShipAiStop_Command", GAME_STDCALL(ShipAiStop_Command)},
-    {0x9DADB0, "auto_ai", "ShipAiFollow_Command", GAME_STDCALL(ShipAiFollow_Command)},
-    {0x9DAF60, "auto_ai", "ShipAiLand_DebugDraw", GAME_MEMBER(ShipAiLand_DebugDraw)},
-    {0x9DB040, "auto_ai", "ShipAiMoveOnPath_Enter", GAME_MEMBER(ShipAiMoveOnPath_Enter)},
-    {0x9DB060, "auto_ai", "ShipAiDebug_DrawCommandPath", GAME_MEMBER(ShipAiDebug_DrawCommandPath)},
+    {EXE_ROW(fn::ships::BSP_ShipAiPathPlan_Init), "auto_ai", "ShipAiPathPlan_Init", GAME_MEMBER(ShipAiPathPlan_Init)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_RefreshAvoidZoneSearchers), "auto_ai", "ShipAi_RefreshAvoidZoneSearchers", GAME_MEMBER(ShipAi_RefreshAvoidZoneSearchers)},
+    {EXE_ROW(fn::ai::ShipAiPathNode_Destroy), "auto_ai", "ShipAiPathNode_Destroy", GAME_MEMBER(ShipAiPathNode_Destroy)},
+    {EXE_ROW(fn::ai::ShipAiState_GoalReachedThunk), "auto_ai", "ShipAiState_GoalReachedThunk", GAME_MEMBER(ShipAiState_GoalReachedThunk)},
+    {EXE_ROW(fn::ai::Static00E08F70_Get), "auto_ai", "Static00E08F70_Get", GAME_STDCALL(Static00E08F70_Get)},
+    {EXE_ROW(fn::ai::VirtualReturnTwo), "auto_ai", "VirtualReturnTwo", GAME_STDCALL(VirtualReturnTwo)},
+    {EXE_ROW(fn::ai::ShipAiStop_Enter), "auto_ai", "ShipAiStop_Enter", GAME_MEMBER(ShipAiStop_Enter)},
+    {EXE_ROW(fn::ai::ShipAiStop_Command), "auto_ai", "ShipAiStop_Command", GAME_STDCALL(ShipAiStop_Command)},
+    {EXE_ROW(fn::ai::ShipAiFollow_Command), "auto_ai", "ShipAiFollow_Command", GAME_STDCALL(ShipAiFollow_Command)},
+    {EXE_ROW(fn::ai::ShipAiLand_DebugDraw), "auto_ai", "ShipAiLand_DebugDraw", GAME_MEMBER(ShipAiLand_DebugDraw)},
+    {EXE_ROW(fn::ai::ShipAiMoveOnPath_Enter), "auto_ai", "ShipAiMoveOnPath_Enter", GAME_MEMBER(ShipAiMoveOnPath_Enter)},
+    {EXE_ROW(fn::ai::ShipAiDebug_DrawCommandPath), "auto_ai", "ShipAiDebug_DrawCommandPath", GAME_MEMBER(ShipAiDebug_DrawCommandPath)},
 };
 extern "C" const x32::Fn k3a_009DA6E0 = GAME_MEMBER(ShipAi_RefreshAvoidZoneSearchers); extern "C" void k3_009DA6E0(x32::Cpu& c) { k3a_009DA6E0(c); }   // K3 direct target
 const bool installed = install(rows);

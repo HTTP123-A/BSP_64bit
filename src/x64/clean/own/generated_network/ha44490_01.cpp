@@ -27,7 +27,7 @@ bool XLiveSystem_Startup(XLiveSystem* self, s32 session) {
 }
 
 x32::Rep rows[] = {
-    {0xA44490, "auto_network", "XLiveSystem_Startup", GAME_MEMBER(XLiveSystem_Startup)},
+    {EXE_ROW(fn::network::XLiveSystem_Startup), "auto_network", "XLiveSystem_Startup", GAME_MEMBER(XLiveSystem_Startup)},
 };
 const bool installed = install(rows);
 }  // namespace

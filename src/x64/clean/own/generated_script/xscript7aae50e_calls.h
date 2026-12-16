@@ -6,8 +6,8 @@
 namespace game::xscript7aae50e {
 
 namespace exe {
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
 }
 }

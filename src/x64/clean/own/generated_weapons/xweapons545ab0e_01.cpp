@@ -10,7 +10,7 @@ void HudWeaponGroupEntryA_DestructUnwind(HudWeaponGroupEntryA* self) {
 }
 
 x32::Rep rows[] = {
-    {0x545AB0, "auto_weapons", "HudWeaponGroupEntryA_DestructUnwind", GAME_MEMBER(HudWeaponGroupEntryA_DestructUnwind)},
+    {EXE_ROW(fn::weapons::HudWeaponGroupEntryA_DestructUnwind), "auto_weapons", "HudWeaponGroupEntryA_DestructUnwind", GAME_MEMBER(HudWeaponGroupEntryA_DestructUnwind)},
 };
 const bool installed = install(rows);
 }  // namespace

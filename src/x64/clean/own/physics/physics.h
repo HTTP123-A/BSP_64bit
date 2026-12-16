@@ -10,6 +10,8 @@ Proxy* addProxy(BroadPhase& list, Body* body, const Box& box, bool isFixed);
 void removeProxy(BroadPhase& list, Proxy* proxy);
 void moveProxy(BroadPhase& list, Proxy* proxy);                           // its box has changed
 void sortProxies(BroadPhase& list);                                       // all movable ones, and the new ones; afterwards pairs holds all overlaps
+// the rest of the engine reaches the list only through its table (BroadPhase::table, the exe's D7A160), as the exe does: its rows above stand in that table
+enum class ListSlot : int { add, remove, move, sort, count, first, next, deleteSelf };
 
 // contacts.cpp
 Manifold* manifoldOf(ManifoldPool& pool, Body* a, Body* b);               // the one of this pair, or a new empty one

@@ -17,11 +17,11 @@ void enter_770850(Cpu& c) {
     eax = memory<u32>(eax + 0x18);
     arg2 = edx;
     arg1 = eax;
-    { leaveTo(c, entry, 0x770750u); return; }  // Session_SetPlayerSurrender
+    { leaveTo(c, entry, game::exe::fn::render::BSP_Session_SetPlayerSurrender); return; }  // Session_SetPlayerSurrender
 }
 
 x32::Rep rows[] = {
-    {0x770850, "auto_network", "Session_ReceivePlayerSurrender", enter_770850},
+    {s32(game::exe::fn::render::BSP_Session_ReceivePlayerSurrender), "auto_network", "Session_ReceivePlayerSurrender", enter_770850},
 };
 const bool installed = install(rows);
 }  // namespace

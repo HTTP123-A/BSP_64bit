@@ -14,7 +14,7 @@ s32 LuaBinding_TempAddAnim(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_TempAddAnim_failed));
     string.destroy();
     if (!(g_F8876C & 1)) {
-        global<u32>(0xF8876C) |= 1;
+        global<u32>(game::exe::var::data::data_F8876C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88768 = 0;
@@ -41,7 +41,7 @@ s32 LuaBinding_TempAddAnim(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8C5CD0, "auto_script", "LuaBinding_TempAddAnim", GAME_MEMBER(LuaBinding_TempAddAnim)},
+    {EXE_ROW(fn::script::LuaBinding_TempAddAnim), "auto_script", "LuaBinding_TempAddAnim", GAME_MEMBER(LuaBinding_TempAddAnim)},
 };
 const bool installed = install(rows);
 }  // namespace

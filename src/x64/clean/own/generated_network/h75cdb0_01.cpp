@@ -15,7 +15,7 @@ void SessionMessage16_Read(SessionMessage16* self, Packet* packet) {
 }
 
 x32::Rep rows[] = {
-    {0x75CDB0, "auto_network", "SessionMessage16_Read", GAME_MEMBER(SessionMessage16_Read)},
+    {EXE_ROW(fn::network::SessionMessage16_Read), "auto_network", "SessionMessage16_Read", GAME_MEMBER(SessionMessage16_Read)},
 };
 const bool installed = install(rows);
 }  // namespace

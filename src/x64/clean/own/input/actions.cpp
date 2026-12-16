@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstring>
 
+namespace input { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace input {
 // ---- curves
 float squaredPair(float value, float other) {                             // 0xA91D60
@@ -69,7 +70,7 @@ void pollBindings(Action* action) {                                       // 0xA
 // ---- taps and holds
 u32 listen(Listener* l, float seconds, bool before, bool now) {           // 0xA91A50; eax = releasedOnce, which callers read
     l->pressedQuickly = l->pressedTwice = l->releasedQuickly = l->releasedTwice = l->repeats = l->heldLong = l->heldLongNow = false;
-    const float tap = global<float>(calls::kTapSeconds);
+    const float tap = global<float>(exe::var::input::tapSeconds);
     l->sinceRelease += seconds;
     l->sincePress += seconds;
     if (l->sinceRelease > tap || l->sincePress > tap) l->armedPress = l->armedRelease = false;
@@ -82,9 +83,9 @@ u32 listen(Listener* l, float seconds, bool before, bool now) {           // 0xA
             if (second) l->pressedTwice = true;
             if (tap > l->sinceRelease) l->pressedQuickly = l->armedPress = true;
             l->sincePress = 0.0f;
-        } else if (l->repeatClock > global<float>(calls::kRepeatSeconds)) {
+        } else if (l->repeatClock > global<float>(exe::var::input::repeatSeconds)) {
             l->repeats = true;
-            l->repeatClock -= global<float>(calls::kRepeatStepSeconds);
+            l->repeatClock -= global<float>(exe::var::input::repeatStepSeconds);
         }
         if (l->heldFor >= tap) {
             const bool first = l->waitsForHold;
@@ -138,14 +139,14 @@ void update(InputManager* m, float seconds) {                             // 0xA
     InputDevices* d = devices();
     const bool changed = d->devicesChanged;
     d->devicesChanged = false;
-    if (changed) call(calls::kBindAgain, m);
+    if (changed) call(exe::fn::input::bindAgain, m);
     for (s32 i = 0; i < m->actions.count; ++i) {
         Action& a = m->actions[i];
         if (!a.isActive) continue;
         pollBindings(&a);
         tickListener(&a, seconds);
     }
-    if (const u32 after = global<u32>(calls::kAfterUpdate)) call(after, 0);
+    if (const u32 after = global<u32>(exe::var::input::afterUpdate)) call(after, 0);
 }
 
 // ---- what the game asks, by the number of the action
@@ -177,22 +178,22 @@ void bindDevices(Action* action) {                                        // 0xA
 }
 u32 removeBinding(Array<Binding>* bindings, Ref<Binding>* at) {           // 0xA934B0: the last binding takes the place of *at; eax as the game leaves it
     Binding* last = &(*bindings)[bindings->count - 1];
-    if (at->get() != last) call(calls::kAssignBinding, at->get(), {last});
-    const u32 eax = call(calls::kEndBinding, last);
+    if (at->get() != last) call(exe::fn::binding::assign, at->get(), {last});
+    const u32 eax = call(exe::fn::binding::end, last);
     --bindings->count;
     return eax;
 }
 void appendBinding(Array<Binding>* bindings, const Binding* from) {       // 0xA93440
-    if (bindings->count == bindings->capacity) call(calls::kReserveBindings, bindings, {std::max(bindings->capacity * 2, 1)});
+    if (bindings->count == bindings->capacity) call(exe::fn::binding::reserve, bindings, {std::max(bindings->capacity * 2, 1)});
     const u32 place = bindings->items.address + static_cast<u32>(bindings->count) * sizeof(Binding);
-    if (place) call(calls::kCopyBinding, place, {from});
+    if (place) call(exe::fn::binding::copy, place, {from});
     ++bindings->count;
 }
 Array<u32>* assignWords(Array<u32>* to, const Array<u32>* from) {         // 0xA92E70: the contexts of an action
-    call(calls::kResizeWords, to, {0});
-    call(calls::kReserveWords, to, {from->count});
+    call(exe::fn::words::resize, to, {0});
+    call(exe::fn::words::reserve, to, {from->count});
     for (s32 i = 0; i < from->count; ++i) {
-        if (to->count == to->capacity) call(calls::kReserveWords, to, {std::max(to->capacity * 2, 1)});
+        if (to->count == to->capacity) call(exe::fn::words::reserve, to, {std::max(to->capacity * 2, 1)});
         const u32 place = to->items.address + static_cast<u32>(to->count) * 4;
         if (place) x32::m32(place) = (*from)[i];
         ++to->count;

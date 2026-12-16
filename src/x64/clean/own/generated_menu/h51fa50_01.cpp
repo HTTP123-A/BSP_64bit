@@ -38,7 +38,7 @@ s32 CheatMenuScreen_BuildLines(CheatMenuScreen* self) {
         else {
             result = kText_NONE;
         }
-        auto* assign2 = exe::NativeString_Assign(&string4, 0xce584c);
+        auto* assign2 = exe::NativeString_Assign(&string4, s32(game::exe::var::rdata::rdata_CE584C));
         exe::NativeStringVector_Append(&local, exe::NativeString_Concat(exe::NativeString_ConstructPrefixedHeader(&string2, kText_Change_Party, 7, exe::NativeString_Assign(&string, result)), &string3, assign2));
         string3.destroy();
         string2.destroy();
@@ -54,10 +54,10 @@ s32 CheatMenuScreen_BuildLines(CheatMenuScreen* self) {
                 length3 = string6.length;
             }
             else {
-                exe::NativeString_Assign(&string, 0xce584c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::rdata::rdata_CE584C));
                 auto* copySelectedProfileName = exe::DebugFeatureOwner_CopySelectedProfileName(exe::DebugFeatureOwner_GetSingleton(0), &string6);
                 s32 value_4 = copySelectedProfileName->field_4;
-                if (value_4 == 0) value_4 = 0xe18db4;
+                if (value_4 == 0) value_4 = game::exe::var::data::data_E18DB4;
                 auto* assign3 = exe::NativeString_Assign(&string5, value_4);
                 exe::NativeStringVector_Append(&local, exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Assign(&string2, kText_DebugFeature), &string3, assign3), &string4, &string));
                 string4.destroy();
@@ -207,7 +207,7 @@ s32 CheatMenuScreen_BuildLines(CheatMenuScreen* self) {
         string.destroy();
         auto* fromInt = exe::NativeString_FromInt(&string3, self->field_8);
         s32 value_42 = fromInt->field_4;
-        if (value_42 == 0) value_42 = 0xe18db4;
+        if (value_42 == 0) value_42 = game::exe::var::data::data_E18DB4;
         auto* assign18 = exe::NativeString_Assign(&string4, value_42);
         exe::NativeStringVector_Append(&local, exe::NativeString_Concat(exe::NativeString_Assign(&string5, kText_Function), &string6, assign18));
         string6.destroy();
@@ -249,7 +249,7 @@ s32 CheatMenuScreen_BuildLines(CheatMenuScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x51FA50, "auto_menu", "CheatMenuScreen_BuildLines", GAME_MEMBER(CheatMenuScreen_BuildLines)},
+    {EXE_ROW(fn::menu::CheatMenuScreen_BuildLines), "auto_menu", "CheatMenuScreen_BuildLines", GAME_MEMBER(CheatMenuScreen_BuildLines)},
 };
 const bool installed = install(rows);
 }  // namespace

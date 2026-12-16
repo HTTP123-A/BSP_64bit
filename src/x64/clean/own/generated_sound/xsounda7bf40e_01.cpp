@@ -68,7 +68,7 @@ SoundClass* SoundClass_Construct(SoundClass* self) {
     self->field_8 = 0;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     return self;
 }
 
@@ -97,12 +97,12 @@ SoundRetainedSourceRecord* SoundRetainedSourceRecord_CopyConstruct(SoundRetained
 }
 
 x32::Rep rows[] = {
-    {0xA7BF40, "auto_sound", "SoundChannel_Destruct", GAME_MEMBER(SoundChannel_Destruct)},
-    {0xA7C1C0, "auto_sound", "SoundEntryArray_Resize", GAME_MEMBER(SoundEntryArray_Resize)},
-    {0xA7C2C0, "auto_sound", "SoundClassTable_Resize", GAME_MEMBER(SoundClassTable_Resize)},
-    {0xA7C350, "auto_sound", "SoundClass_Construct", GAME_MEMBER(SoundClass_Construct)},
-    {0xA7C3F0, "auto_sound", "SoundClass_Destroy", GAME_MEMBER(SoundClass_Destroy)},
-    {0xA7C5F0, "auto_sound", "SoundRetainedSourceRecord_CopyConstruct", GAME_MEMBER(SoundRetainedSourceRecord_CopyConstruct)},
+    {EXE_ROW(fn::sound::BSP_SoundChannel_Destruct), "auto_sound", "SoundChannel_Destruct", GAME_MEMBER(SoundChannel_Destruct)},
+    {EXE_ROW(fn::sound::BSP_SoundEntryArray_Resize), "auto_sound", "SoundEntryArray_Resize", GAME_MEMBER(SoundEntryArray_Resize)},
+    {EXE_ROW(fn::sound::BSP_SoundClassTable_Resize), "auto_sound", "SoundClassTable_Resize", GAME_MEMBER(SoundClassTable_Resize)},
+    {EXE_ROW(fn::sound::BSP_SoundClass_Construct), "auto_sound", "SoundClass_Construct", GAME_MEMBER(SoundClass_Construct)},
+    {EXE_ROW(fn::sound::SoundClass_Destroy), "auto_sound", "SoundClass_Destroy", GAME_MEMBER(SoundClass_Destroy)},
+    {EXE_ROW(fn::sound::BSP_SoundRetainedSourceRecord_CopyConstruct), "auto_sound", "SoundRetainedSourceRecord_CopyConstruct", GAME_MEMBER(SoundRetainedSourceRecord_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00A7BF40 = GAME_MEMBER(SoundChannel_Destruct); extern "C" void k3_00A7BF40(x32::Cpu& c) { k3a_00A7BF40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A7C1C0 = GAME_MEMBER(SoundEntryArray_Resize); extern "C" void k3_00A7C1C0(x32::Cpu& c) { k3a_00A7C1C0(c); }   // K3 direct target

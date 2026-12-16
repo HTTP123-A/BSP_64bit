@@ -120,15 +120,15 @@ s32 ShaderBinaryCache_FindNextName(ShaderBinaryCache* self, Object_14* object) {
 // ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
-    {0xB33B50, "auto_render", "RendererControlWorker_Destroy", GAME_MEMBER(RendererControlWorker_Destroy)},
-    {0xB33BC0, "auto_render", "RenderWorker_Start", GAME_MEMBER(RenderWorker_Start)},
-    {0xB33BF0, "auto_render", "RenderWorker_RequestStop", GAME_MEMBER(RenderWorker_RequestStop)},
-    {0xB33D90, "auto_render", "RendererPrimaryBase_Destroy", GAME_MEMBER(RendererPrimaryBase_Destroy)},
-    {0xB33E10, "auto_render", "RendererPrimaryBase_ScalarDelete", GAME_MEMBER(RendererPrimaryBase_ScalarDelete)},
-    {0xB33EB0, "auto_render", "texture_tail_slot40", GAME_MEMBER(texture_tail_slot40)},
-    {0xB34010, "auto_render", "LogicalTextureBase_UnwindNamed", GAME_MEMBER(LogicalTextureBase_UnwindNamed)},
-    {0xB347E0, "auto_render", "ShaderDescriptor_FindSamplerByName", GAME_MEMBER(ShaderDescriptor_FindSamplerByName)},
-    {0xB34890, "auto_render", "ShaderBinaryCache_FindNextName", GAME_MEMBER(ShaderBinaryCache_FindNextName)},
+    {EXE_ROW(fn::render::RendererControlWorker_Destroy), "auto_render", "RendererControlWorker_Destroy", GAME_MEMBER(RendererControlWorker_Destroy)},
+    {EXE_ROW(fn::render::BSP_RenderWorker_Start), "auto_render", "RenderWorker_Start", GAME_MEMBER(RenderWorker_Start)},
+    {EXE_ROW(fn::render::BSP_RenderWorker_RequestStop), "auto_render", "RenderWorker_RequestStop", GAME_MEMBER(RenderWorker_RequestStop)},
+    {EXE_ROW(fn::render::BSP_RendererPrimaryBase_Destroy), "auto_render", "RendererPrimaryBase_Destroy", GAME_MEMBER(RendererPrimaryBase_Destroy)},
+    {EXE_ROW(fn::render::RendererPrimaryBase_ScalarDelete), "auto_render", "RendererPrimaryBase_ScalarDelete", GAME_MEMBER(RendererPrimaryBase_ScalarDelete)},
+    {EXE_ROW(fn::render::texture_tail_slot40), "auto_render", "texture_tail_slot40", GAME_MEMBER(texture_tail_slot40)},
+    {EXE_ROW(fn::render::LogicalTextureBase_UnwindNamed), "auto_render", "LogicalTextureBase_UnwindNamed", GAME_MEMBER(LogicalTextureBase_UnwindNamed)},
+    {EXE_ROW(fn::render::BSP_ShaderDescriptor_FindSamplerByName), "auto_render", "ShaderDescriptor_FindSamplerByName", GAME_MEMBER(ShaderDescriptor_FindSamplerByName)},
+    {EXE_ROW(fn::render::BSP_ShaderBinaryCache_FindNextName), "auto_render", "ShaderBinaryCache_FindNextName", GAME_MEMBER(ShaderBinaryCache_FindNextName)},
 };
 extern "C" const x32::Fn k3a_00B33BC0 = GAME_MEMBER(RenderWorker_Start); extern "C" void k3_00B33BC0(x32::Cpu& c) { k3a_00B33BC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B33BF0 = GAME_MEMBER(RenderWorker_RequestStop); extern "C" void k3_00B33BF0(x32::Cpu& c) { k3a_00B33BF0(c); }   // K3 direct target

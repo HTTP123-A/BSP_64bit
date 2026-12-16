@@ -7,8 +7,8 @@
 namespace game::xsound93f590e {
 
 namespace exe {
-inline Object_2* operator_new(Word a1) { return call<Object_2*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 array12_reserve(Word self, Word a1) { return callVia<s32>(k3_0093F590, 0x93F590, self, {a1}); }
+inline Object_2* operator_new(Word a1) { return call<Object_2*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 array12_reserve(Word self, Word a1) { return callVia<s32>(k3_0093F590, game::exe::fn::other::array12_reserve_0093f590, self, {a1}); }
 }
 }

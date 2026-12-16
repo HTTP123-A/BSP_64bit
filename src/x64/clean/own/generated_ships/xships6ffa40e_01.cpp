@@ -83,7 +83,7 @@ BSP* DummySubmarine_FixedStepTick(DummySubmarine* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x6FFA40, "auto_ships", "DummySubmarine_FixedStepTick", GAME_MEMBER(DummySubmarine_FixedStepTick)},
+    {EXE_ROW(fn::ships::DummySubmarine_FixedStepTick), "auto_ships", "DummySubmarine_FixedStepTick", GAME_MEMBER(DummySubmarine_FixedStepTick)},
 };
 const bool installed = install(rows);
 }  // namespace

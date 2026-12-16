@@ -113,20 +113,20 @@ extern "C" u32 __fastcall vfsa32_vfs_resolve_bdd6e0(u32 s, u32, u32 a0, u32 a1) 
 extern "C" u32 __fastcall vfsa32_vfs_open_bdf310(u32 s, u32, u32 a0, u32 a1) { VFSA_ENTER(27); Game32Env e; return vfs_open_bdf310(e, s, a0, a1); }
 extern "C" void __fastcall vfsa32_vfs_visit_mounts_bdd0a0(u32 s, u32, u32 a0, u32 a1) { VFSA_ENTER(28); Game32Env e; vfs_visit_mounts_bdd0a0(e, s, a0, a1); }
 // ------------------------------------------------------------------ resource containers / dtors
-extern "C" u32 __fastcall vfsa32_memstream_delete_bb8f90(u32 s, u32, u32 a0) { VFSA_ENTER(29); Game32Env e; return scalar_delete(e, s, a0, 0xBEF9C0); }
-extern "C" u32 __fastcall vfsa32_resinstance_delete_b89fc0(u32 s, u32, u32 a0) { VFSA_ENTER(30); Game32Env e; return scalar_delete(e, s, a0, 0xB89DB0); }
-extern "C" u32 __fastcall vfsa32_soundowner_delete_a85ae0(u32 s, u32, u32 a0) { VFSA_ENTER(31); Game32Env e; return scalar_delete(e, s, a0, 0xA85A50); }
-extern "C" u32 __fastcall vfsa32_dialogtable_delete_a796f0(u32 s, u32, u32 a0) { VFSA_ENTER(32); Game32Env e; return scalar_delete(e, s, a0, 0xA791D0); }
-extern "C" u32 __fastcall vfsa32_filestore_factory_delete_be5790(u32 s, u32, u32 a0) { VFSA_ENTER(33); Game32Env e; return factory_delete(e, s, a0, 0x109DB68, 0xCFE9F4); }
-extern "C" u32 __fastcall vfsa32_gameres_factory_delete_716560(u32 s, u32, u32 a0) { VFSA_ENTER(34); Game32Env e; return factory_delete(e, s, a0, 0xE19B90, 0xCFD7DC); }
+extern "C" u32 __fastcall vfsa32_memstream_delete_bb8f90(u32 s, u32, u32 a0) { VFSA_ENTER(29); Game32Env e; return scalar_delete(e, s, a0, ::game::exe::fn::scene::MemoryStream_Destroy); }
+extern "C" u32 __fastcall vfsa32_resinstance_delete_b89fc0(u32 s, u32, u32 a0) { VFSA_ENTER(30); Game32Env e; return scalar_delete(e, s, a0, ::game::exe::fn::files::BSP_ResourceInstance_Destroy); }
+extern "C" u32 __fastcall vfsa32_soundowner_delete_a85ae0(u32 s, u32, u32 a0) { VFSA_ENTER(31); Game32Env e; return scalar_delete(e, s, a0, ::game::exe::fn::sound::SoundResourceOwner_Destroy); }
+extern "C" u32 __fastcall vfsa32_dialogtable_delete_a796f0(u32 s, u32, u32 a0) { VFSA_ENTER(32); Game32Env e; return scalar_delete(e, s, a0, ::game::exe::fn::scene::DialogStreamTable_Destroy); }
+extern "C" u32 __fastcall vfsa32_filestore_factory_delete_be5790(u32 s, u32, u32 a0) { VFSA_ENTER(33); Game32Env e; return factory_delete(e, s, a0, ::game::exe::var::fileStoreFactoryBase::at, ::game::exe::vtable::FileStoreFactory); }
+extern "C" u32 __fastcall vfsa32_gameres_factory_delete_716560(u32 s, u32, u32 a0) { VFSA_ENTER(34); Game32Env e; return factory_delete(e, s, a0, ::game::exe::var::data::data_E19B90, ::game::exe::var::text::Iq); }
 extern "C" u32 __fastcall vfsa32_gameres_factory_base_delete_7150b0(u32 s, u32, u32 a0) { VFSA_ENTER(35); Game32Env e; return factory_base_delete_7150b0(e, s, a0); }
-extern "C" u32 __fastcall vfsa32_mount_tree_init_bdafe0(u32 s, u32) { VFSA_ENTER(36); Game32Env e; return tree_init(e, s, 0xBDABF0, 0x21); }
-extern "C" u32 __fastcall vfsa32_filestore_pending_init_be5b30(u32 s, u32, u32 /*unused*/, u32 /*unused, ret 8*/) { VFSA_ENTER(37); Game32Env e; tree_init(e, s, 0xBE5690, 0x19); return s; }
-extern "C" u32 __fastcall vfsa32_rescache_map_init_b81000(u32 s, u32) { VFSA_ENTER(38); Game32Env e; tree_init(e, s, 0xB7E050, 0x19); return s; }
+extern "C" u32 __fastcall vfsa32_mount_tree_init_bdafe0(u32 s, u32) { VFSA_ENTER(36); Game32Env e; return tree_init(e, s, ::game::exe::fn::other::BSP_RawTreeNode_Allocate24_00bdabf0, 0x21); }
+extern "C" u32 __fastcall vfsa32_filestore_pending_init_be5b30(u32 s, u32, u32 /*unused*/, u32 /*unused, ret 8*/) { VFSA_ENTER(37); Game32Env e; tree_init(e, s, ::game::exe::fn::files::BSP_FileStore_AllocatePendingNode, 0x19); return s; }
+extern "C" u32 __fastcall vfsa32_rescache_map_init_b81000(u32 s, u32) { VFSA_ENTER(38); Game32Env e; tree_init(e, s, ::game::exe::fn::scene::loadedTreeHead, 0x19); return s; }
 extern "C" u32 __fastcall vfsa32_registry_iter_equal_b19530(u32 s, u32, u32 a0) { VFSA_ENTER(39); Game32Env e; return registry_iter_equal_b19530(e, s, a0); }
 extern "C" u32 __fastcall vfsa32_archive_ref_fwd10_4106d0(u32 s, u32, u32 a0, u32 a1, u32 a2, u32 a3) { VFSA_ENTER(40); Game32Env e; return archive_ref_fwd10_4106d0(e, s, a0, a1, a2, a3); }
-extern "C" u32 __fastcall vfsa32_aux_parser_name_718760(u32, u32, u32 a0) { VFSA_ENTER(41); Game32Env e; return parser_get_name(e, a0, 0xCFD8BC); }
-extern "C" u32 __fastcall vfsa32_convex_parser_name_6fb000(u32, u32, u32 a0) { VFSA_ENTER(42); Game32Env e; return parser_get_name(e, a0, 0xCFB6D8); }
+extern "C" u32 __fastcall vfsa32_aux_parser_name_718760(u32, u32, u32 a0) { VFSA_ENTER(41); Game32Env e; return parser_get_name(e, a0, ::game::exe::var::text::Aux); }
+extern "C" u32 __fastcall vfsa32_convex_parser_name_6fb000(u32, u32, u32 a0) { VFSA_ENTER(42); Game32Env e; return parser_get_name(e, a0, ::game::exe::var::text::ConvexObject); }
 extern "C" u32 __fastcall vfsa32_fallback_dispatch_b86820(u32 s, u32, u32 a0, u32 /*a1*/, u32 a2, u32 /*a3, ret 10h*/) { VFSA_ENTER(43); Game32Env e; return fallback_dispatch_b86820(e, s, a0, a2); }
 extern "C" u32 __fastcall vfsa32_gameres_build_graph_7137f0(u32 s, u32, u32 a0, u32 a1) { VFSA_ENTER(44); Game32Env e; return game_resource_build_graph_7137f0(e, s, a0, a1); }
 // ------------------------------------------------------------------ sound / geometry index streams
@@ -152,8 +152,8 @@ extern "C" u32 __fastcall vfsa32_filestore_request_be7cd0(u32 s, u32, u32 a0, u3
 extern "C" void __fastcall vfsa32_scene_read_header_469bf0(u32, u32, u32 tok, u32 rec, u32 flag, u32 bag0) { VFSA_ENTER(60); Game32Env e; scene_read_header_469bf0(e, tok, rec, flag, bag0, (u32)(uintptr_t)&tok); }
 extern "C" u32 __fastcall vfsa32_vfs_inc_block_bd9fa0(u32 s, u32) { VFSA_ENTER(61); Game32Env e; return vfs_inc_block_bd9fa0(e, s); }
 extern "C" u32 __fastcall vfsa32_archive_ref_open_bd4fe0(u32 s, u32, u32 a0, u32 a1, u32 a2) { VFSA_ENTER(62); Game32Env e; return archive_ref_open_bd4fe0(e, s, a0, a1, a2); }
-extern "C" u32 __fastcall vfsa32_resource_create_instance_b89fe0(u32 s, u32) { VFSA_ENTER(63); Game32Env e; return new_construct(e, s, 0x3C, 0xB89F20); }
-extern "C" u32 __fastcall vfsa32_gameres_create_owner_71aed0(u32 s, u32) { VFSA_ENTER(64); Game32Env e; return new_construct(e, s, 0x8C, 0x71ACD0); }
+extern "C" u32 __fastcall vfsa32_resource_create_instance_b89fe0(u32 s, u32) { VFSA_ENTER(63); Game32Env e; return new_construct(e, s, 0x3C, ::game::exe::fn::files::BSP_ResourceInstance_Construct); }
+extern "C" u32 __fastcall vfsa32_gameres_create_owner_71aed0(u32 s, u32) { VFSA_ENTER(64); Game32Env e; return new_construct(e, s, 0x8C, ::game::exe::fn::files::BSP_GameResourceInstance_Construct); }
 extern "C" u32 __fastcall vfsa32_sound_copy_name_a77ff0(u32 s, u32, u32 a0) { VFSA_ENTER(66); Game32Env e; return sound_copy_name_a77ff0(e, s, a0); }
 extern "C" u32 __fastcall vfsa32_physstream_read_bf5030(u32 s, u32, u32 a0, u32 a1, u32 a2) { VFSA_ENTER(67); Game32Env e; return physstream_read_bf5030(e, s, a0, a1, a2); }
 extern "C" u32 __fastcall vfsa32_physstream_delete_bf5090(u32 s, u32, u32 a0) { VFSA_ENTER(68); Game32Env e; return physstream_delete_bf5090(e, s, a0); }
@@ -185,8 +185,8 @@ extern "C" u32 __fastcall vfsa32_note_parser_parse_719000(u32, u32, u32 node) { 
 extern "C" u32 __fastcall vfsa32_raw_ptr_resize_b873c0(u32 s, u32, u32 n) { VFSA_ENTER(88); Game32Env e; return raw_ptr_resize_b873c0(e, s, n); }
 extern "C" u32 __fastcall vfsa32_archive_entry_copy_bba950(u32 s, u32, u32 src) { VFSA_ENTER(89); Game32Env e; return archive_entry_copy_bba950(e, s, src); }
 extern "C" u32 __fastcall vfsa32_gameres_instance_ctor_71acd0(u32 s, u32, u32 owner) { VFSA_ENTER(90); Game32Env e; return gameres_instance_construct_71acd0(e, s, owner); }
-extern "C" u32 __fastcall vfsa32_aux_parser_create_71b5c0(u32, u32, u32 node) { VFSA_ENTER(91); Game32Env e; return new_ctor_read(e, node, 0x54, 0x71ABB0, 0x71B3E0); }
-extern "C" u32 __fastcall vfsa32_convex_parser_create_6faf00(u32, u32, u32 node) { VFSA_ENTER(92); Game32Env e; return new_ctor_read(e, node, 0x2C, 0x6F9CD0, 0x6FAD70); }
+extern "C" u32 __fastcall vfsa32_aux_parser_create_71b5c0(u32, u32, u32 node) { VFSA_ENTER(91); Game32Env e; return new_ctor_read(e, node, 0x54, ::game::exe::fn::files::BSP_ResourceItemAux_Construct, ::game::exe::fn::files::BSP_GameResource_ReadPointsItem); }
+extern "C" u32 __fastcall vfsa32_convex_parser_create_6faf00(u32, u32, u32 node) { VFSA_ENTER(92); Game32Env e; return new_ctor_read(e, node, 0x2C, ::game::exe::fn::physics::ConvexObject_Construct, ::game::exe::fn::physics::ConvexObject_ReadPayload); }
 extern "C" void __fastcall vfsa32_soundowner_destroy_a85500(u32 s, u32) { VFSA_ENTER(93); Game32Env e; soundowner_destroy_a85500(e, s); }
 extern "C" u32 __fastcall vfsa32_pak_ref_base_dtor_bb3f50(u32 s, u32) { VFSA_ENTER(94); Game32Env e; return pak_ref_base_dtor_bb3f50(e, s); }
 extern "C" void __fastcall vfsa32_name_probe_reset_bd8fe0(u32 s, u32) { VFSA_ENTER(95); Game32Env e; name_probe_reset_bd8fe0(e, s); }
@@ -226,114 +226,114 @@ struct Vfsa32Site {
 };
 #define S_(fn, addr, pop, entry, name, n, ...) {fn, addr, n, {__VA_ARGS__}, pop, (void*)entry, name}
 extern "C" const Vfsa32Site vfsa32_sites[] = {
-    S_(1, 0xBE42E0, 4, vfsa32_stream_read_dword34_be42e0, "BSP_Stream_ReadDwordSlot34", 6, 0x8B, 0x54, 0x24, 0x04, 0x8B, 0x01),
-    S_(2, 0xBE4300, 4, vfsa32_stream_read_dword_be4300, "BSP_Stream_ReadDword", 6, 0x8B, 0x54, 0x24, 0x04, 0x8B, 0x01),
-    S_(3, 0xBE4360, 4, vfsa32_stream_read_float_be4360, "BSP_Stream_ReadFloat", 6, 0x8B, 0x54, 0x24, 0x04, 0x8B, 0x01),
-    S_(4, 0xBF0280, 4, vfsa32_reader_read_debit34_bf0280, "BSP_StreamReader_ReadDwordSlot34AndDebit", 5, 0x51, 0x8B, 0x09, 0x8B, 0x01),
-    S_(5, 0xBF02A0, 4, vfsa32_reader_read_debit38_bf02a0, "BSP_StreamReader_ReadDwordAndDebit", 5, 0x51, 0x8B, 0x09, 0x8B, 0x01),
-    S_(6, 0xBF0510, 8, vfsa32_reader_read_string_debit_bf0510, "BSP_StreamReader_ReadStringAndDebit", 5, 0x51, 0x8B, 0x09, 0x8B, 0x01),
-    S_(7, 0xBF1000, 12, vfsa32_substream_read_bf1000, "BSP_Substream_ReadUnchecked", 5, 0x56, 0x8D, 0x54, 0x24, 0x0C),
-    S_(8, 0xBF4FA0, 4, vfsa32_physstream_file_size_bf4fa0, "BSP_PhysicalStream_QueryFileSize", 7, 0x51, 0x8B, 0x49, 0x08, 0x8D, 0x04, 0x24),
-    S_(9, 0xBF4FF0, 4, vfsa32_physstream_query_type_bf4ff0, "BSP_PhysicalStream_QueryType", 9, 0x8B, 0x4C, 0x24, 0x04, 0xB8, 0x30, 0xDC, 0x09, 0x01),
-    S_(10, 0xBF55A0, 0, vfsa32_physstream_recycle_bf55a0, "BSP_PhysicalStream_RecycleZeroReference", 5, 0x56, 0x8B, 0xF1, 0x8B, 0x06),
-    S_(11, 0xBF3770, 0, vfsa32_physpool_acquire_bf3770, "BSP_PhysicalStreamPool_Acquire", 7, 0x6A, 0xFF, 0x68, 0xA4, 0x7A, 0xCC, 0x00),
-    S_(12, 0xBF5190, 4, vfsa32_physpool_append_bf5190, "BSP_PhysicalStreamPool_AppendDeadSlot", 7, 0x6A, 0xFF, 0x68, 0xF8, 0x7C, 0xCC, 0x00),
-    S_(13, 0xBBBF00, 0, vfsa32_inflate_refill_bbbf00, "BSP_RawInflateStream_RefillOutput", 5, 0x51, 0x53, 0x56, 0x8B, 0xF1),
-    S_(14, 0xBE4620, 8, vfsa32_stream_read_lpstring_be4620, "BSP_Stream_ReadLengthPrefixedString", 7, 0x6A, 0xFF, 0x68, 0xE1, 0x6B, 0xCC, 0x00),
-    S_(15, 0xA85B50, 4, vfsa32_sound_advance_row_a85b50, "BSP_SoundStream_AdvanceRow", 8, 0x83, 0xEC, 0x08, 0xF3, 0x0F, 0x10, 0x49, 0x08),
-    S_(16, 0xBD97E0, 0, vfsa32_mount_iter_advance_bd97e0, "BSP_VFS_AdvanceMountIterator", 6, 0x56, 0x8B, 0xF1, 0x83, 0x3E, 0x00),
-    S_(17, 0xBDA130, 0, vfsa32_mount_iter_preinc_bda130, "BSP_VfsMountTree_IteratorPreIncrement", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xA8, 0xF6, 0xFF, 0xFF),
-    S_(18, 0xBD9530, 4, vfsa32_mount_tree_rotate_right_bd9530, "BSP_VfsMountTree_RotateRight", 6, 0x8B, 0x54, 0x24, 0x04, 0x8B, 0x02),
-    S_(19, 0xBDB0B0, 0, vfsa32_vfs_tick_providers_bdb0b0, "BSP_VFS_TickProviders", 6, 0x83, 0xEC, 0x08, 0x8B, 0x41, 0x40),
-    S_(20, 0xBD90D0, 8, vfsa32_vfs_exists_cb_bd90d0, "BSP_VFS_ExistsMountCallback", 5, 0x8B, 0x44, 0x24, 0x04, 0x56),
-    S_(21, 0xBDA690, 8, vfsa32_vfs_open_cb_bda690, "BSP_VFS_OpenMountCallback", 5, 0xA1, 0xEC, 0xCE, 0x09, 0x01),
-    S_(22, 0xBD9F00, 0, vfsa32_vfs_date_has_bd9f00, "BSP_VfsFileDateVisitor_HasDate", 6, 0x83, 0x79, 0x04, 0x00, 0x75, 0x1B),
-    S_(23, 0xBEE690, 0, vfsa32_path_normalize_bee690, "BSP_Path_NormalizeResourceName", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(24, 0xBDF4C0, 4, vfsa32_vfs_resolve_existing_bdf4c0, "BSP_VFS_ResolveExistingName", 7, 0x6A, 0xFF, 0x68, 0xC8, 0x65, 0xCC, 0x00),
-    S_(25, 0xBDD440, 4, vfsa32_vfs_exists_bdd440, "BSP_VFS_ExistsInMounts", 7, 0x6A, 0xFF, 0x68, 0x30, 0x63, 0xCC, 0x00),
-    S_(26, 0xBDD6E0, 8, vfsa32_vfs_resolve_bdd6e0, "BSP_VFS_ResolveInMounts", 7, 0x6A, 0xFF, 0x68, 0x90, 0x63, 0xCC, 0x00),
-    S_(27, 0xBDF310, 8, vfsa32_vfs_open_bdf310, "BSP_VFS_OpenResource", 7, 0x6A, 0xFF, 0x68, 0xB0, 0x65, 0xCC, 0x00),
-    S_(28, 0xBDD0A0, 8, vfsa32_vfs_visit_mounts_bdd0a0, "BSP_VFS_VisitMatchingMounts", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
-    S_(29, 0xBB8F90, 4, vfsa32_memstream_delete_bb8f90, "BSP_MemoryStream_DeleteScalar", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x28, 0x6A, 0x03, 0x00),
-    S_(30, 0xB89FC0, 4, vfsa32_resinstance_delete_b89fc0, "BSP_ResourceInstance_DeletingDtor", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xE8, 0xFD, 0xFF, 0xFF),
-    S_(31, 0xA85AE0, 4, vfsa32_soundowner_delete_a85ae0, "BSP_SoundResourceOwner_ScalarDeletingDestructor", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x68, 0xFF, 0xFF, 0xFF),
-    S_(32, 0xA796F0, 4, vfsa32_dialogtable_delete_a796f0, "BSP_DialogStreamTable_ScalarDelete", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xD8, 0xFA, 0xFF, 0xFF),
-    S_(33, 0xBE5790, 4, vfsa32_filestore_factory_delete_be5790, "BSP_FileStoreFactory_ScalarDelete", 5, 0x56, 0x8B, 0xF1, 0x85, 0xF6),
-    S_(34, 0x716560, 4, vfsa32_gameres_factory_delete_716560, "BSP_GameResourceFactory_DeleteScalar", 5, 0x56, 0x8B, 0xF1, 0x85, 0xF6),
-    S_(35, 0x7150B0, 4, vfsa32_gameres_factory_base_delete_7150b0, "BSP_GameResourceFactory_DeleteBaseScalar", 5, 0xF6, 0x44, 0x24, 0x04, 0x01),
-    S_(36, 0xBDAFE0, 0, vfsa32_mount_tree_init_bdafe0, "BSP_VfsMountTree_InitEmpty", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x08, 0xFC, 0xFF, 0xFF),
-    S_(37, 0xBE5B30, 8, vfsa32_filestore_pending_init_be5b30, "BSP_FileStorePendingTree_Construct", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x58, 0xFB, 0xFF, 0xFF),
-    S_(38, 0xB81000, 0, vfsa32_rescache_map_init_b81000, "BSP_ResourceCacheMap_Construct2", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x48, 0xD0, 0xFF, 0xFF),
-    S_(39, 0xB19530, 4, vfsa32_registry_iter_equal_b19530, "BSP_ResourceRegistry_IteratorCompareBits", 5, 0x56, 0x8B, 0xF1, 0x8B, 0x06),
-    S_(40, 0x4106D0, 16, vfsa32_archive_ref_fwd10_4106d0, "BSP_ArchiveReaderRef_ForwardSlot10", 7, 0x8B, 0x54, 0x24, 0x10, 0x8B, 0x49, 0x08),
-    S_(41, 0x718760, 4, vfsa32_aux_parser_name_718760, "BSP_AuxResourceParser_GetName", 6, 0x51, 0x56, 0x8B, 0x74, 0x24, 0x0C),
-    S_(42, 0x6FB000, 4, vfsa32_convex_parser_name_6fb000, "BSP_ConvexObjectResourceParser_GetName", 6, 0x51, 0x56, 0x8B, 0x74, 0x24, 0x0C),
-    S_(43, 0xB86820, 16, vfsa32_fallback_dispatch_b86820, "BSP_FallbackResource_DispatchToVisitor", 5, 0x56, 0x8B, 0x74, 0x24, 0x10),
-    S_(44, 0x7137F0, 8, vfsa32_gameres_build_graph_7137f0, "BSP_GameResource_BuildNodeInstanceGraph", 8, 0xD9, 0x44, 0x24, 0x08, 0x8B, 0x44, 0x24, 0x04),
-    S_(45, 0xA85C40, 4, vfsa32_sound_set_paused_a85c40, "BSP_SoundStream_SetPaused", 7, 0x8A, 0x54, 0x24, 0x04, 0x3A, 0x51, 0x08),
-    S_(46, 0xB73B70, 4, vfsa32_geometry_set_index_stream_b73b70, "BSP_Geometry_SetIndexStream", 5, 0x8B, 0x44, 0x24, 0x04, 0x56),
-    S_(47, 0xB495E0, 4, vfsa32_index_pool_return_b495e0, "BSP_LogicalIndexStreamPool_ReturnSlot", 5, 0x53, 0x56, 0x57, 0x8B, 0xF1),
-    S_(48, 0xB4C1F0, 4, vfsa32_index_stream_delete_b4c1f0, "BSP_LogicalIndexStream_DeletePooled", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xF8, 0xF4, 0xFF, 0xFF),
-    S_(49, 0xB4B1E0, 4, vfsa32_physbuf_register_b4b1e0, "BSP_PhysicalBuffer_RegisterLogicalStream", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(50, 0xB49B60, 12, vfsa32_index_stream_lock_b49b60, "BSP_LogicalIndexStream_Lock", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(51, 0xB49C70, 0, vfsa32_index_stream_unlock_b49c70, "BSP_LogicalIndexStream_Unlock", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(52, 0xB4B6F0, 0, vfsa32_index_stream_destruct_b4b6f0, "BSP_LogicalIndexStream_Destruct", 7, 0x6A, 0xFF, 0x68, 0x50, 0xF9, 0xCB, 0x00),
-    S_(53, 0xB73770, 8, vfsa32_stream_threshold_fade_b73770, "BSP_StreamParameters_ComputeThresholdFade", 6, 0x51, 0x8B, 0x41, 0x50, 0x85, 0xC0),
-    S_(54, 0x6C0020, 12, vfsa32_archive_write_object_6c0020, "BSP_archive_write_object_006c0020", 5, 0x51, 0x8B, 0x54, 0x24, 0x10),
-    S_(55, 0x84FCE0, 0, vfsa32_explosion_load_84fce0, "BSP_Stationary_LoadExplosionResource", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(56, 0xBF52A0, 8, vfsa32_physstream_open_bf52a0, "BSP_PhysicalStream_Open", 7, 0x6A, 0xFF, 0x68, 0x18, 0x7D, 0xCC, 0x00),
-    S_(57, 0xBDBC70, 8, vfsa32_vfs_resolve_cb_bdbc70, "BSP_VFS_ResolveMountCallback", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(58, 0xBDC680, 12, vfsa32_vfs_try_candidate_bdc680, "BSP_VFS_TryConstructedCandidate", 7, 0x6A, 0xFF, 0x68, 0xE0, 0x61, 0xCC, 0x00),
-    S_(59, 0xBE7CD0, 8, vfsa32_filestore_request_be7cd0, "BSP_FileStore_RequestFile", 7, 0x6A, 0xFF, 0x68, 0x38, 0x6E, 0xCC, 0x00),
-    S_(60, 0x469BF0, 16, vfsa32_scene_read_header_469bf0, "BSP_SceneFile_ReadHeaderBlock", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(61, 0xBD9FA0, 0, vfsa32_vfs_inc_block_bd9fa0, "BSP_VfsProviderManager_IncrementBlockCount", 5, 0xB8, 0x01, 0x00, 0x00, 0x00),
-    S_(62, 0xBD4FE0, 12, vfsa32_archive_ref_open_bd4fe0, "BSP_ArchiveReaderRef_Open", 5, 0x51, 0x8B, 0x44, 0x24, 0x10),
-    S_(63, 0xB89FE0, 0, vfsa32_resource_create_instance_b89fe0, "BSP_Resource_CreateInstance", 7, 0x6A, 0xFF, 0x68, 0xFB, 0x27, 0xCC, 0x00),
-    S_(64, 0x71AED0, 0, vfsa32_gameres_create_owner_71aed0, "BSP_GameResource_CreateInstanceOwner", 7, 0x6A, 0xFF, 0x68, 0x1B, 0x4F, 0xC8, 0x00),
-    S_(66, 0xA77FF0, 4, vfsa32_sound_copy_name_a77ff0, "BSP_SoundStream_CopyName", 6, 0x51, 0x56, 0x8B, 0x74, 0x24, 0x0C),
-    S_(67, 0xBF5030, 12, vfsa32_physstream_read_bf5030, "BSP_PhysicalStream_Read", 5, 0x51, 0x8B, 0x54, 0x24, 0x08),
-    S_(68, 0xBF5090, 4, vfsa32_physstream_delete_bf5090, "BSP_PhysicalStream_DeletingDestructor", 6, 0x56, 0x8B, 0xF1, 0x8B, 0x46, 0x08),
-    S_(70, 0xB7E000, 0, vfsa32_parser_map_sentinel_b7e000, "STL_ResourceParserMap_AllocateSentinel", 7, 0x6A, 0x1C, 0xE8, 0x14, 0x88, 0x07, 0x00),
-    S_(71, 0x717E00, 0, vfsa32_zonedesc_destruct_717e00, "BSP_ResourceItemZoneDesc_Destruct", 7, 0x56, 0x8B, 0xF1, 0x83, 0x7E, 0x30, 0x10),
-    S_(72, 0xBB6E60, 0, vfsa32_mpak_vec_destroy_bb6e60, "STL_MpakFileVector_Destroy_00bb6e60", 7, 0x51, 0x56, 0x8B, 0xF1, 0x8B, 0x4E, 0x04),
-    S_(73, 0x977000, 4, vfsa32_hitwarning_load_977000, "BSP_HitWarning_LoadArchive", 6, 0x56, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
-    S_(74, 0xBE1D80, 4, vfsa32_search_list_push_front_be1d80, "BSP_VfsSearchGroupList_PushFront_Unreferenced", 7, 0x53, 0x56, 0x8B, 0xF1, 0x8B, 0x46, 0x04),
-    S_(75, 0xB86780, 4, vfsa32_create_group_b86780, "BSP_ResourceNodeFactory_CreateGroup", 7, 0x6A, 0xFF, 0x68, 0x58, 0x25, 0xCC, 0x00),
-    S_(77, 0x71ABB0, 0, vfsa32_item_aux_construct_71abb0, "BSP_ResourceItemAux_Construct", 7, 0x6A, 0xFF, 0x68, 0xC3, 0x4E, 0xC8, 0x00),
-    S_(78, 0xB7FF80, 16, vfsa32_nametree_insert_b7ff80, "BSP_ResourceNameTree_InsertAt", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(79, 0xA86150, 4, vfsa32_sound_update_levels_a86150, "BSP_SoundStream_UpdateLevels", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
-    S_(80, 0xA789C0, 4, vfsa32_dialog_update_a789c0, "BSP_StreamedDialogManager_Update", 7, 0x6A, 0xFF, 0x68, 0xF8, 0x4D, 0xCB, 0x00),
-    S_(81, 0xBB7C50, 0, vfsa32_mpak_load_directory_bb7c50, "BSP_MpakProvider_LoadDirectory", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
-    S_(82, 0xBE4FA0, 0, vfsa32_filestore_tree_alloc_be4fa0, "BSP_FileStoreTree_AllocateNodes2", 5, 0x83, 0xEC, 0x10, 0x85, 0xC9),
-    S_(83, 0x7141E0, 0, vfsa32_type64_alloc_7141e0, "BSP_GameResource_Type64Pointers_Allocate", 5, 0x83, 0xEC, 0x10, 0x85, 0xC9),
-    S_(84, 0x7F9500, 0, vfsa32_profile_write_complete_7f9500, "BSP_PlayerProfile_OnArchiveWriteComplete", 5, 0xA1, 0xCC, 0xCE, 0x09, 0x01),
-    S_(85, 0x7FA220, 0, vfsa32_profile_settings_written_7fa220, "BSP_PlayerProfile_OnSettingsWriteComplete", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(86, 0x685C80, 4, vfsa32_ui_update_music_685c80, "BSP_InterfaceManager_UpdateMusicStreams", 5, 0xA1, 0xB8, 0x98, 0xE1, 0x00),
-    S_(87, 0x719000, 4, vfsa32_note_parser_parse_719000, "BSP_NoteResourceParser_Parse", 7, 0x6A, 0xFF, 0x68, 0x6B, 0x4D, 0xC8, 0x00),
-    S_(88, 0xB873C0, 4, vfsa32_raw_ptr_resize_b873c0, "BSP_ResourceItemArray_ResizeRawPointers", 6, 0x56, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
-    S_(89, 0xBBA950, 4, vfsa32_archive_entry_copy_bba950, "BSP_ArchiveEntryRecord_CopyConstruct", 8, 0x56, 0x8B, 0xF1, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
-    S_(90, 0x71ACD0, 4, vfsa32_gameres_instance_ctor_71acd0, "BSP_GameResourceInstance_Construct", 7, 0x6A, 0xFF, 0x68, 0x04, 0x4F, 0xC8, 0x00),
-    S_(91, 0x71B5C0, 4, vfsa32_aux_parser_create_71b5c0, "BSP_AuxResourceParser_CreateItem", 7, 0x6A, 0xFF, 0x68, 0x5B, 0x4F, 0xC8, 0x00),
-    S_(92, 0x6FAF00, 4, vfsa32_convex_parser_create_6faf00, "BSP_ConvexObjectResourceParser_Create", 7, 0x6A, 0xFF, 0x68, 0x7B, 0x38, 0xC8, 0x00),
-    S_(93, 0xA85500, 0, vfsa32_soundowner_destroy_a85500, "BSP_SoundResourceOwner_DestroyBase", 7, 0x6A, 0xFF, 0x68, 0x2B, 0x5F, 0xCB, 0x00),
-    S_(94, 0xBB3F50, 0, vfsa32_pak_ref_base_dtor_bb3f50, "BSP_PakArchiveRegistryReferenceBase_Destructor", 6, 0xC7, 0x01, 0x78, 0x41, 0xD6, 0x00),
-    S_(95, 0xBD8FE0, 0, vfsa32_name_probe_reset_bd8fe0, "BSP_VfsNameProbeVisitor_ResetBase", 6, 0xC7, 0x01, 0x80, 0x83, 0xD6, 0x00),
-    S_(96, 0x991310, 0, vfsa32_ifstream_dtor_991310, "std_basic_ifstream_dtor_00991310", 7, 0x6A, 0xFF, 0x68, 0x0B, 0xCD, 0xCA, 0x00),
-    S_(97, 0xB19890, 0, vfsa32_registry_iter_inc_b19890, "BSP_ResourceRegistryTree_IncrementIterator", 6, 0x56, 0x8B, 0xF1, 0x83, 0x3E, 0x00),
-    S_(98, 0xB7CF80, 0, vfsa32_parser_map_iter_inc_b7cf80, "STL_ResourceParserMap_IteratorIncrement", 6, 0x56, 0x8B, 0xF1, 0x83, 0x3E, 0x00),
-    S_(99, 0xBE4DB0, 0, vfsa32_pending_iter_dec_be4db0, "BSP_DecrementNativeFileStorePendingIterator", 6, 0x56, 0x8B, 0xF1, 0x83, 0x3E, 0x00),
-    S_(100, 0xB872F0, 4, vfsa32_raw_ptr_reserve_b872f0, "BSP_ResourceItemArray_ReserveRawPointers", 6, 0x56, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
-    S_(101, 0xBF09B0, 0, vfsa32_stream_reader_destroy_bf09b0, "BSP_StreamReader_Destroy", 7, 0x6A, 0xFF, 0x68, 0x1B, 0x78, 0xCC, 0x00),
-    S_(102, 0xBB5000, 0, vfsa32_pak_registry_dtor_bb5000, "BSP_PakArchiveRegistry_Destructor", 7, 0x6A, 0xFF, 0x68, 0x4F, 0x43, 0xCC, 0x00),
-    S_(103, 0xBE1A20, 12, vfsa32_search_list_buy_node_be1a20, "BSP_VfsSearchGroupList_BuyNode", 5, 0x55, 0x8B, 0xEC, 0x6A, 0xFF),
-    S_(104, 0x84F1A0, 0, vfsa32_stationaries_write_84f1a0, "BSP_Stationaries_WriteArchive", 5, 0x53, 0x56, 0x57, 0x8B, 0xF1),
-    S_(105, 0xBE5FA0, 8, vfsa32_filestore_open_be5fa0, "BSP_FileStore_Open", 8, 0x83, 0xEC, 0x08, 0xF6, 0x44, 0x24, 0x10, 0x01),
-    S_(106, 0xB7D6A0, 4, vfsa32_dump_entries_reserve_b7d6a0, "BSP_ResourceDumpEntries_Reserve", 5, 0x53, 0x8B, 0x5C, 0x24, 0x08),
-    S_(107, 0x9C2D00, 16, vfsa32_botstate_moveto_ctor_9c2d00, "BSP_BotStateMoveTo_ConstructFromStream", 7, 0x6A, 0xFF, 0x68, 0x98, 0xF8, 0xCA, 0x00),
-    S_(108, 0x991CE0, 12, vfsa32_istream_ctor_991ce0, "std_basic_istream_ctor_00991ce0", 7, 0x6A, 0xFF, 0x68, 0xCC, 0xCD, 0xCA, 0x00),
-    S_(109, 0x738360, 0, vfsa32_register_search_paths_738360, "BSP_Application_RegisterResourceSearchPaths", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
-    S_(110, 0xBA4EB0, 0, vfsa32_ocean_bind_height_ba4eb0, "BSP_OceanWaveField_BindHeightStream", 9, 0x56, 0x57, 0x8B, 0xF1, 0xE8, 0x47, 0x56, 0xFF, 0xFF),
-    S_(111, 0xA86B40, 0, vfsa32_sound_query_open_state_a86b40, "BSP_SoundStream_QueryOpenState", 7, 0x6A, 0xFF, 0x68, 0xD8, 0x5F, 0xCB, 0x00),
+    S_(1, ::game::exe::fn::files::BSP_Stream_ReadDwordSlot34, 4, vfsa32_stream_read_dword34_be42e0, "BSP_Stream_ReadDwordSlot34", 6, 0x8B, 0x54, 0x24, 0x04, 0x8B, 0x01),
+    S_(2, ::game::exe::fn::files::BSP_Stream_ReadDword, 4, vfsa32_stream_read_dword_be4300, "BSP_Stream_ReadDword", 6, 0x8B, 0x54, 0x24, 0x04, 0x8B, 0x01),
+    S_(3, ::game::exe::fn::files::BSP_Stream_ReadFloat, 4, vfsa32_stream_read_float_be4360, "BSP_Stream_ReadFloat", 6, 0x8B, 0x54, 0x24, 0x04, 0x8B, 0x01),
+    S_(4, ::game::exe::fn::files::BSP_StreamReader_ReadDwordSlot34AndDebit, 4, vfsa32_reader_read_debit34_bf0280, "BSP_StreamReader_ReadDwordSlot34AndDebit", 5, 0x51, 0x8B, 0x09, 0x8B, 0x01),
+    S_(5, ::game::exe::fn::files::BSP_StreamReader_ReadDwordAndDebit, 4, vfsa32_reader_read_debit38_bf02a0, "BSP_StreamReader_ReadDwordAndDebit", 5, 0x51, 0x8B, 0x09, 0x8B, 0x01),
+    S_(6, ::game::exe::fn::files::BSP_StreamReader_ReadStringAndDebit, 8, vfsa32_reader_read_string_debit_bf0510, "BSP_StreamReader_ReadStringAndDebit", 5, 0x51, 0x8B, 0x09, 0x8B, 0x01),
+    S_(7, ::game::exe::fn::files::BSP_Substream_ReadUnchecked, 12, vfsa32_substream_read_bf1000, "BSP_Substream_ReadUnchecked", 5, 0x56, 0x8D, 0x54, 0x24, 0x0C),
+    S_(8, ::game::exe::fn::files::BSP_PhysicalStream_QueryFileSize, 4, vfsa32_physstream_file_size_bf4fa0, "BSP_PhysicalStream_QueryFileSize", 7, 0x51, 0x8B, 0x49, 0x08, 0x8D, 0x04, 0x24),
+    S_(9, ::game::exe::fn::files::BSP_PhysicalStream_QueryType, 4, vfsa32_physstream_query_type_bf4ff0, "BSP_PhysicalStream_QueryType", 9, 0x8B, 0x4C, 0x24, 0x04, 0xB8, 0x30, 0xDC, 0x09, 0x01),
+    S_(10, ::game::exe::fn::files::BSP_PhysicalStream_RecycleZeroReference, 0, vfsa32_physstream_recycle_bf55a0, "BSP_PhysicalStream_RecycleZeroReference", 5, 0x56, 0x8B, 0xF1, 0x8B, 0x06),
+    S_(11, ::game::exe::fn::files::BSP_PhysicalStreamPool_Acquire, 0, vfsa32_physpool_acquire_bf3770, "BSP_PhysicalStreamPool_Acquire", 7, 0x6A, 0xFF, 0x68, 0xA4, 0x7A, 0xCC, 0x00),
+    S_(12, ::game::exe::fn::files::BSP_PhysicalStreamPool_AppendDeadSlot, 4, vfsa32_physpool_append_bf5190, "BSP_PhysicalStreamPool_AppendDeadSlot", 7, 0x6A, 0xFF, 0x68, 0xF8, 0x7C, 0xCC, 0x00),
+    S_(13, ::game::exe::fn::files::BSP_RawInflateStream_RefillOutput, 0, vfsa32_inflate_refill_bbbf00, "BSP_RawInflateStream_RefillOutput", 5, 0x51, 0x53, 0x56, 0x8B, 0xF1),
+    S_(14, ::game::exe::fn::files::BSP_Stream_ReadLengthPrefixedString, 8, vfsa32_stream_read_lpstring_be4620, "BSP_Stream_ReadLengthPrefixedString", 7, 0x6A, 0xFF, 0x68, 0xE1, 0x6B, 0xCC, 0x00),
+    S_(15, ::game::exe::fn::files::BSP_SoundStream_AdvanceRow, 4, vfsa32_sound_advance_row_a85b50, "BSP_SoundStream_AdvanceRow", 8, 0x83, 0xEC, 0x08, 0xF3, 0x0F, 0x10, 0x49, 0x08),
+    S_(16, ::game::exe::fn::files::BSP_VFS_AdvanceMountIterator, 0, vfsa32_mount_iter_advance_bd97e0, "BSP_VFS_AdvanceMountIterator", 6, 0x56, 0x8B, 0xF1, 0x83, 0x3E, 0x00),
+    S_(17, ::game::exe::fn::files::BSP_VfsMountTree_IteratorPreIncrement_Unreferenc, 0, vfsa32_mount_iter_preinc_bda130, "BSP_VfsMountTree_IteratorPreIncrement", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xA8, 0xF6, 0xFF, 0xFF),
+    S_(18, ::game::exe::fn::files::BSP_VfsMountTree_RotateRight, 4, vfsa32_mount_tree_rotate_right_bd9530, "BSP_VfsMountTree_RotateRight", 6, 0x8B, 0x54, 0x24, 0x04, 0x8B, 0x02),
+    S_(19, ::game::exe::fn::files::BSP_VFS_TickProviders, 0, vfsa32_vfs_tick_providers_bdb0b0, "BSP_VFS_TickProviders", 6, 0x83, 0xEC, 0x08, 0x8B, 0x41, 0x40),
+    S_(20, ::game::exe::fn::files::BSP_VFS_ExistsMountCallback, 8, vfsa32_vfs_exists_cb_bd90d0, "BSP_VFS_ExistsMountCallback", 5, 0x8B, 0x44, 0x24, 0x04, 0x56),
+    S_(21, ::game::exe::fn::files::BSP_VFS_OpenMountCallback, 8, vfsa32_vfs_open_cb_bda690, "BSP_VFS_OpenMountCallback", 5, 0xA1, 0xEC, 0xCE, 0x09, 0x01),
+    S_(22, ::game::exe::fn::files::BSP_VfsFileDateVisitor_HasDate, 0, vfsa32_vfs_date_has_bd9f00, "BSP_VfsFileDateVisitor_HasDate", 6, 0x83, 0x79, 0x04, 0x00, 0x75, 0x1B),
+    S_(23, ::game::exe::fn::effects::normalizePath, 0, vfsa32_path_normalize_bee690, "BSP_Path_NormalizeResourceName", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(24, ::game::exe::fn::effects::resolveName, 4, vfsa32_vfs_resolve_existing_bdf4c0, "BSP_VFS_ResolveExistingName", 7, 0x6A, 0xFF, 0x68, 0xC8, 0x65, 0xCC, 0x00),
+    S_(25, ::game::exe::fn::files::BSP_VFS_ExistsInMounts, 4, vfsa32_vfs_exists_bdd440, "BSP_VFS_ExistsInMounts", 7, 0x6A, 0xFF, 0x68, 0x30, 0x63, 0xCC, 0x00),
+    S_(26, ::game::exe::fn::files::BSP_VFS_ResolveInMounts, 8, vfsa32_vfs_resolve_bdd6e0, "BSP_VFS_ResolveInMounts", 7, 0x6A, 0xFF, 0x68, 0x90, 0x63, 0xCC, 0x00),
+    S_(27, ::game::exe::fn::files::BSP_VFS_OpenResource, 8, vfsa32_vfs_open_bdf310, "BSP_VFS_OpenResource", 7, 0x6A, 0xFF, 0x68, 0xB0, 0x65, 0xCC, 0x00),
+    S_(28, ::game::exe::fn::files::BSP_VFS_VisitMatchingMounts, 8, vfsa32_vfs_visit_mounts_bdd0a0, "BSP_VFS_VisitMatchingMounts", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
+    S_(29, ::game::exe::fn::files::BSP_MemoryStream_DeleteScalar, 4, vfsa32_memstream_delete_bb8f90, "BSP_MemoryStream_DeleteScalar", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x28, 0x6A, 0x03, 0x00),
+    S_(30, ::game::exe::fn::files::BSP_ResourceInstance_DeletingDtor, 4, vfsa32_resinstance_delete_b89fc0, "BSP_ResourceInstance_DeletingDtor", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xE8, 0xFD, 0xFF, 0xFF),
+    S_(31, ::game::exe::fn::files::BSP_SoundResourceOwner_ScalarDeletingDestructor, 4, vfsa32_soundowner_delete_a85ae0, "BSP_SoundResourceOwner_ScalarDeletingDestructor", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x68, 0xFF, 0xFF, 0xFF),
+    S_(32, ::game::exe::fn::files::BSP_DialogStreamTable_ScalarDelete, 4, vfsa32_dialogtable_delete_a796f0, "BSP_DialogStreamTable_ScalarDelete", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xD8, 0xFA, 0xFF, 0xFF),
+    S_(33, ::game::exe::fn::fileStoreFactory::scalarDelete, 4, vfsa32_filestore_factory_delete_be5790, "BSP_FileStoreFactory_ScalarDelete", 5, 0x56, 0x8B, 0xF1, 0x85, 0xF6),
+    S_(34, ::game::exe::fn::gameResourceFactory::deleteScalar, 4, vfsa32_gameres_factory_delete_716560, "BSP_GameResourceFactory_DeleteScalar", 5, 0x56, 0x8B, 0xF1, 0x85, 0xF6),
+    S_(35, ::game::exe::fn::files::BSP_GameResourceFactory_DeleteBaseScalar, 4, vfsa32_gameres_factory_base_delete_7150b0, "BSP_GameResourceFactory_DeleteBaseScalar", 5, 0xF6, 0x44, 0x24, 0x04, 0x01),
+    S_(36, ::game::exe::fn::files::BSP_VfsMountTree_InitEmpty_Unreferenced, 0, vfsa32_mount_tree_init_bdafe0, "BSP_VfsMountTree_InitEmpty", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x08, 0xFC, 0xFF, 0xFF),
+    S_(37, ::game::exe::fn::files::BSP_FileStorePendingTree_Construct, 8, vfsa32_filestore_pending_init_be5b30, "BSP_FileStorePendingTree_Construct", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x58, 0xFB, 0xFF, 0xFF),
+    S_(38, ::game::exe::fn::files::BSP_ResourceCacheMap_Construct2, 0, vfsa32_rescache_map_init_b81000, "BSP_ResourceCacheMap_Construct2", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x48, 0xD0, 0xFF, 0xFF),
+    S_(39, ::game::exe::fn::files::BSP_ResourceRegistry_IteratorCompareBits, 4, vfsa32_registry_iter_equal_b19530, "BSP_ResourceRegistry_IteratorCompareBits", 5, 0x56, 0x8B, 0xF1, 0x8B, 0x06),
+    S_(40, ::game::exe::fn::files::BSP_ArchiveReaderRef_ForwardSlot10_004106D0, 16, vfsa32_archive_ref_fwd10_4106d0, "BSP_ArchiveReaderRef_ForwardSlot10", 7, 0x8B, 0x54, 0x24, 0x10, 0x8B, 0x49, 0x08),
+    S_(41, ::game::exe::fn::files::BSP_AuxResourceParser_GetName, 4, vfsa32_aux_parser_name_718760, "BSP_AuxResourceParser_GetName", 6, 0x51, 0x56, 0x8B, 0x74, 0x24, 0x0C),
+    S_(42, ::game::exe::fn::files::BSP_ConvexObjectResourceParser_GetName, 4, vfsa32_convex_parser_name_6fb000, "BSP_ConvexObjectResourceParser_GetName", 6, 0x51, 0x56, 0x8B, 0x74, 0x24, 0x0C),
+    S_(43, ::game::exe::fn::files::BSP_FallbackResource_DispatchToVisitor, 16, vfsa32_fallback_dispatch_b86820, "BSP_FallbackResource_DispatchToVisitor", 5, 0x56, 0x8B, 0x74, 0x24, 0x10),
+    S_(44, ::game::exe::fn::files::BSP_GameResource_BuildNodeInstanceGraph, 8, vfsa32_gameres_build_graph_7137f0, "BSP_GameResource_BuildNodeInstanceGraph", 8, 0xD9, 0x44, 0x24, 0x08, 0x8B, 0x44, 0x24, 0x04),
+    S_(45, ::game::exe::fn::files::BSP_SoundStream_SetPaused, 4, vfsa32_sound_set_paused_a85c40, "BSP_SoundStream_SetPaused", 7, 0x8A, 0x54, 0x24, 0x04, 0x3A, 0x51, 0x08),
+    S_(46, ::game::exe::fn::menu::setNumbers, 4, vfsa32_geometry_set_index_stream_b73b70, "BSP_Geometry_SetIndexStream", 5, 0x8B, 0x44, 0x24, 0x04, 0x56),
+    S_(47, ::game::exe::fn::render::indexStream, 4, vfsa32_index_pool_return_b495e0, "BSP_LogicalIndexStreamPool_ReturnSlot", 5, 0x53, 0x56, 0x57, 0x8B, 0xF1),
+    S_(48, ::game::exe::fn::files::BSP_LogicalIndexStream_DeletePooled, 4, vfsa32_index_stream_delete_b4c1f0, "BSP_LogicalIndexStream_DeletePooled", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xF8, 0xF4, 0xFF, 0xFF),
+    S_(49, ::game::exe::fn::render::addUser, 4, vfsa32_physbuf_register_b4b1e0, "BSP_PhysicalBuffer_RegisterLogicalStream", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(50, ::game::exe::fn::files::BSP_LogicalIndexStream_Lock, 12, vfsa32_index_stream_lock_b49b60, "BSP_LogicalIndexStream_Lock", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(51, ::game::exe::fn::files::BSP_LogicalIndexStream_Unlock, 0, vfsa32_index_stream_unlock_b49c70, "BSP_LogicalIndexStream_Unlock", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(52, ::game::exe::fn::files::BSP_LogicalIndexStream_Destruct, 0, vfsa32_index_stream_destruct_b4b6f0, "BSP_LogicalIndexStream_Destruct", 7, 0x6A, 0xFF, 0x68, 0x50, 0xF9, 0xCB, 0x00),
+    S_(53, ::game::exe::fn::files::BSP_StreamParameters_ComputeThresholdFade, 8, vfsa32_stream_threshold_fade_b73770, "BSP_StreamParameters_ComputeThresholdFade", 6, 0x51, 0x8B, 0x41, 0x50, 0x85, 0xC0),
+    S_(54, ::game::exe::fn::files::BSP_archive_write_object_006c0020, 12, vfsa32_archive_write_object_6c0020, "BSP_archive_write_object_006c0020", 5, 0x51, 0x8B, 0x54, 0x24, 0x10),
+    S_(55, ::game::exe::fn::files::BSP_Stationary_LoadExplosionResource, 0, vfsa32_explosion_load_84fce0, "BSP_Stationary_LoadExplosionResource", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(56, ::game::exe::fn::files::BSP_PhysicalStream_Open, 8, vfsa32_physstream_open_bf52a0, "BSP_PhysicalStream_Open", 7, 0x6A, 0xFF, 0x68, 0x18, 0x7D, 0xCC, 0x00),
+    S_(57, ::game::exe::fn::files::BSP_VFS_ResolveMountCallback, 8, vfsa32_vfs_resolve_cb_bdbc70, "BSP_VFS_ResolveMountCallback", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(58, ::game::exe::fn::files::BSP_VFS_TryConstructedCandidate, 12, vfsa32_vfs_try_candidate_bdc680, "BSP_VFS_TryConstructedCandidate", 7, 0x6A, 0xFF, 0x68, 0xE0, 0x61, 0xCC, 0x00),
+    S_(59, ::game::exe::fn::files::BSP_FileStore_RequestFile, 8, vfsa32_filestore_request_be7cd0, "BSP_FileStore_RequestFile", 7, 0x6A, 0xFF, 0x68, 0x38, 0x6E, 0xCC, 0x00),
+    S_(60, ::game::exe::fn::files::BSP_SceneFile_ReadHeaderBlock, 16, vfsa32_scene_read_header_469bf0, "BSP_SceneFile_ReadHeaderBlock", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(61, ::game::exe::fn::files::BSP_VfsProviderManager_IncrementBlockCount, 0, vfsa32_vfs_inc_block_bd9fa0, "BSP_VfsProviderManager_IncrementBlockCount", 5, 0xB8, 0x01, 0x00, 0x00, 0x00),
+    S_(62, ::game::exe::fn::files::BSP_ArchiveReaderRef_Open, 12, vfsa32_archive_ref_open_bd4fe0, "BSP_ArchiveReaderRef_Open", 5, 0x51, 0x8B, 0x44, 0x24, 0x10),
+    S_(63, ::game::exe::fn::files::BSP_Resource_CreateInstance, 0, vfsa32_resource_create_instance_b89fe0, "BSP_Resource_CreateInstance", 7, 0x6A, 0xFF, 0x68, 0xFB, 0x27, 0xCC, 0x00),
+    S_(64, ::game::exe::fn::files::BSP_GameResource_CreateInstanceOwner, 0, vfsa32_gameres_create_owner_71aed0, "BSP_GameResource_CreateInstanceOwner", 7, 0x6A, 0xFF, 0x68, 0x1B, 0x4F, 0xC8, 0x00),
+    S_(66, ::game::exe::fn::files::BSP_SoundStream_CopyName, 4, vfsa32_sound_copy_name_a77ff0, "BSP_SoundStream_CopyName", 6, 0x51, 0x56, 0x8B, 0x74, 0x24, 0x0C),
+    S_(67, ::game::exe::fn::files::BSP_PhysicalStream_Read, 12, vfsa32_physstream_read_bf5030, "BSP_PhysicalStream_Read", 5, 0x51, 0x8B, 0x54, 0x24, 0x08),
+    S_(68, ::game::exe::fn::files::BSP_PhysicalStream_DeletingDestructor, 4, vfsa32_physstream_delete_bf5090, "BSP_PhysicalStream_DeletingDestructor", 6, 0x56, 0x8B, 0xF1, 0x8B, 0x46, 0x08),
+    S_(70, ::game::exe::fn::scene::parserTreeHead, 0, vfsa32_parser_map_sentinel_b7e000, "STL_ResourceParserMap_AllocateSentinel", 7, 0x6A, 0x1C, 0xE8, 0x14, 0x88, 0x07, 0x00),
+    S_(71, ::game::exe::fn::files::BSP_ResourceItemZoneDesc_Destruct, 0, vfsa32_zonedesc_destruct_717e00, "BSP_ResourceItemZoneDesc_Destruct", 7, 0x56, 0x8B, 0xF1, 0x83, 0x7E, 0x30, 0x10),
+    S_(72, ::game::exe::fn::files::STL_MpakFileVector_Destroy_00bb6e60, 0, vfsa32_mpak_vec_destroy_bb6e60, "STL_MpakFileVector_Destroy_00bb6e60", 7, 0x51, 0x56, 0x8B, 0xF1, 0x8B, 0x4E, 0x04),
+    S_(73, ::game::exe::fn::files::BSP_HitWarning_LoadArchive, 4, vfsa32_hitwarning_load_977000, "BSP_HitWarning_LoadArchive", 6, 0x56, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
+    S_(74, ::game::exe::fn::files::BSP_VfsSearchGroupList_PushFront_Unreferenced, 4, vfsa32_search_list_push_front_be1d80, "BSP_VfsSearchGroupList_PushFront_Unreferenced", 7, 0x53, 0x56, 0x8B, 0xF1, 0x8B, 0x46, 0x04),
+    S_(75, ::game::exe::fn::files::BSP_ResourceNodeFactory_CreateGroup, 4, vfsa32_create_group_b86780, "BSP_ResourceNodeFactory_CreateGroup", 7, 0x6A, 0xFF, 0x68, 0x58, 0x25, 0xCC, 0x00),
+    S_(77, ::game::exe::fn::files::BSP_ResourceItemAux_Construct, 0, vfsa32_item_aux_construct_71abb0, "BSP_ResourceItemAux_Construct", 7, 0x6A, 0xFF, 0x68, 0xC3, 0x4E, 0xC8, 0x00),
+    S_(78, ::game::exe::fn::files::BSP_ResourceNameTree_InsertAt, 16, vfsa32_nametree_insert_b7ff80, "BSP_ResourceNameTree_InsertAt", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(79, ::game::exe::fn::files::BSP_SoundStream_UpdateLevels, 4, vfsa32_sound_update_levels_a86150, "BSP_SoundStream_UpdateLevels", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
+    S_(80, ::game::exe::fn::files::BSP_StreamedDialogManager_Update, 4, vfsa32_dialog_update_a789c0, "BSP_StreamedDialogManager_Update", 7, 0x6A, 0xFF, 0x68, 0xF8, 0x4D, 0xCB, 0x00),
+    S_(81, ::game::exe::fn::files::BSP_MpakProvider_LoadDirectory, 0, vfsa32_mpak_load_directory_bb7c50, "BSP_MpakProvider_LoadDirectory", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
+    S_(82, ::game::exe::fn::files::BSP_FileStoreTree_AllocateNodes2, 0, vfsa32_filestore_tree_alloc_be4fa0, "BSP_FileStoreTree_AllocateNodes2", 5, 0x83, 0xEC, 0x10, 0x85, 0xC9),
+    S_(83, ::game::exe::fn::files::BSP_GameResource_Type64Pointers_Allocate, 0, vfsa32_type64_alloc_7141e0, "BSP_GameResource_Type64Pointers_Allocate", 5, 0x83, 0xEC, 0x10, 0x85, 0xC9),
+    S_(84, ::game::exe::fn::files::BSP_PlayerProfile_OnArchiveWriteComplete, 0, vfsa32_profile_write_complete_7f9500, "BSP_PlayerProfile_OnArchiveWriteComplete", 5, 0xA1, 0xCC, 0xCE, 0x09, 0x01),
+    S_(85, ::game::exe::fn::mission::settingsWritten, 0, vfsa32_profile_settings_written_7fa220, "BSP_PlayerProfile_OnSettingsWriteComplete", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
+    S_(86, ::game::exe::fn::files::BSP_InterfaceManager_UpdateMusicStreams, 4, vfsa32_ui_update_music_685c80, "BSP_InterfaceManager_UpdateMusicStreams", 5, 0xA1, 0xB8, 0x98, 0xE1, 0x00),
+    S_(87, ::game::exe::fn::files::BSP_NoteResourceParser_Parse, 4, vfsa32_note_parser_parse_719000, "BSP_NoteResourceParser_Parse", 7, 0x6A, 0xFF, 0x68, 0x6B, 0x4D, 0xC8, 0x00),
+    S_(88, ::game::exe::fn::resourceItemArray::resizeRawPointers, 4, vfsa32_raw_ptr_resize_b873c0, "BSP_ResourceItemArray_ResizeRawPointers", 6, 0x56, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
+    S_(89, ::game::exe::fn::files::BSP_ArchiveEntryRecord_CopyConstruct, 4, vfsa32_archive_entry_copy_bba950, "BSP_ArchiveEntryRecord_CopyConstruct", 8, 0x56, 0x8B, 0xF1, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
+    S_(90, ::game::exe::fn::files::BSP_GameResourceInstance_Construct, 4, vfsa32_gameres_instance_ctor_71acd0, "BSP_GameResourceInstance_Construct", 7, 0x6A, 0xFF, 0x68, 0x04, 0x4F, 0xC8, 0x00),
+    S_(91, ::game::exe::fn::files::BSP_AuxResourceParser_CreateItem, 4, vfsa32_aux_parser_create_71b5c0, "BSP_AuxResourceParser_CreateItem", 7, 0x6A, 0xFF, 0x68, 0x5B, 0x4F, 0xC8, 0x00),
+    S_(92, ::game::exe::fn::files::BSP_ConvexObjectResourceParser_Create, 4, vfsa32_convex_parser_create_6faf00, "BSP_ConvexObjectResourceParser_Create", 7, 0x6A, 0xFF, 0x68, 0x7B, 0x38, 0xC8, 0x00),
+    S_(93, ::game::exe::fn::files::BSP_SoundResourceOwner_DestroyBase, 0, vfsa32_soundowner_destroy_a85500, "BSP_SoundResourceOwner_DestroyBase", 7, 0x6A, 0xFF, 0x68, 0x2B, 0x5F, 0xCB, 0x00),
+    S_(94, ::game::exe::fn::files::BSP_PakArchiveRegistryReferenceBase_Destructor, 0, vfsa32_pak_ref_base_dtor_bb3f50, "BSP_PakArchiveRegistryReferenceBase_Destructor", 6, 0xC7, 0x01, 0x78, 0x41, 0xD6, 0x00),
+    S_(95, ::game::exe::fn::files::BSP_VfsNameProbeVisitor_ResetBase, 0, vfsa32_name_probe_reset_bd8fe0, "BSP_VfsNameProbeVisitor_ResetBase", 6, 0xC7, 0x01, 0x80, 0x83, 0xD6, 0x00),
+    S_(96, ::game::exe::fn::files::std_basic_ifstream_dtor_00991310, 0, vfsa32_ifstream_dtor_991310, "std_basic_ifstream_dtor_00991310", 7, 0x6A, 0xFF, 0x68, 0x0B, 0xCD, 0xCA, 0x00),
+    S_(97, ::game::exe::fn::files::BSP_ResourceRegistryTree_IncrementIterator, 0, vfsa32_registry_iter_inc_b19890, "BSP_ResourceRegistryTree_IncrementIterator", 6, 0x56, 0x8B, 0xF1, 0x83, 0x3E, 0x00),
+    S_(98, ::game::exe::fn::files::STL_ResourceParserMap_IteratorIncrement, 0, vfsa32_parser_map_iter_inc_b7cf80, "STL_ResourceParserMap_IteratorIncrement", 6, 0x56, 0x8B, 0xF1, 0x83, 0x3E, 0x00),
+    S_(99, ::game::exe::fn::files::BSP_DecrementNativeFileStorePendingIterator, 0, vfsa32_pending_iter_dec_be4db0, "BSP_DecrementNativeFileStorePendingIterator", 6, 0x56, 0x8B, 0xF1, 0x83, 0x3E, 0x00),
+    S_(100, ::game::exe::fn::files::BSP_ResourceItemArray_ReserveRawPointers, 4, vfsa32_raw_ptr_reserve_b872f0, "BSP_ResourceItemArray_ReserveRawPointers", 6, 0x56, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
+    S_(101, ::game::exe::fn::files::BSP_StreamReader_Destroy, 0, vfsa32_stream_reader_destroy_bf09b0, "BSP_StreamReader_Destroy", 7, 0x6A, 0xFF, 0x68, 0x1B, 0x78, 0xCC, 0x00),
+    S_(102, ::game::exe::fn::files::BSP_PakArchiveRegistry_Destructor, 0, vfsa32_pak_registry_dtor_bb5000, "BSP_PakArchiveRegistry_Destructor", 7, 0x6A, 0xFF, 0x68, 0x4F, 0x43, 0xCC, 0x00),
+    S_(103, ::game::exe::fn::files::BSP_VfsSearchGroupList_BuyNode, 12, vfsa32_search_list_buy_node_be1a20, "BSP_VfsSearchGroupList_BuyNode", 5, 0x55, 0x8B, 0xEC, 0x6A, 0xFF),
+    S_(104, ::game::exe::fn::files::BSP_Stationaries_WriteArchive, 0, vfsa32_stationaries_write_84f1a0, "BSP_Stationaries_WriteArchive", 5, 0x53, 0x56, 0x57, 0x8B, 0xF1),
+    S_(105, ::game::exe::fn::files::BSP_FileStore_Open, 8, vfsa32_filestore_open_be5fa0, "BSP_FileStore_Open", 8, 0x83, 0xEC, 0x08, 0xF6, 0x44, 0x24, 0x10, 0x01),
+    S_(106, ::game::exe::fn::files::BSP_ResourceDumpEntries_Reserve, 4, vfsa32_dump_entries_reserve_b7d6a0, "BSP_ResourceDumpEntries_Reserve", 5, 0x53, 0x8B, 0x5C, 0x24, 0x08),
+    S_(107, ::game::exe::fn::files::BSP_BotStateMoveTo_ConstructFromStream, 16, vfsa32_botstate_moveto_ctor_9c2d00, "BSP_BotStateMoveTo_ConstructFromStream", 7, 0x6A, 0xFF, 0x68, 0x98, 0xF8, 0xCA, 0x00),
+    S_(108, ::game::exe::fn::files::std_basic_istream_ctor_00991ce0, 12, vfsa32_istream_ctor_991ce0, "std_basic_istream_ctor_00991ce0", 7, 0x6A, 0xFF, 0x68, 0xCC, 0xCD, 0xCA, 0x00),
+    S_(109, ::game::exe::fn::files::BSP_Application_RegisterResourceSearchPaths, 0, vfsa32_register_search_paths_738360, "BSP_Application_RegisterResourceSearchPaths", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
+    S_(110, ::game::exe::fn::files::BSP_OceanWaveField_BindHeightStream, 0, vfsa32_ocean_bind_height_ba4eb0, "BSP_OceanWaveField_BindHeightStream", 9, 0x56, 0x57, 0x8B, 0xF1, 0xE8, 0x47, 0x56, 0xFF, 0xFF),
+    S_(111, ::game::exe::fn::files::BSP_SoundStream_QueryOpenState, 0, vfsa32_sound_query_open_state_a86b40, "BSP_SoundStream_QueryOpenState", 7, 0x6A, 0xFF, 0x68, 0xD8, 0x5F, 0xCB, 0x00),
 #include "vfsa_r4_sites.inc"
 };
 #undef S_
@@ -344,312 +344,312 @@ extern "C" const int vfsa32_nsites = (int)(sizeof(vfsa32_sites) / sizeof(vfsa32_
 // A row counts only when the VA's E9 really reaches the entry (dcall_build); [direct_calls] default 0 = unused.
 #include "../../x32common/include/dcall.h"
 #if DCALL_ENABLE   // bsp_ultra only (CMakeLists.txt): module harnesses link without dcall.cpp
-static const dcall::EntryRow kvfsa32_dc_rows[] = {
-    {0x00BE42E0u, (const void*)&vfsa32_stream_read_dword34_be42e0, 1, 4, 0u},
-    {0x00BE4300u, (const void*)&vfsa32_stream_read_dword_be4300, 1, 4, 0u},
-    {0x00BE4360u, (const void*)&vfsa32_stream_read_float_be4360, 1, 4, dcall::F_ST0},
-    {0x00BF0280u, (const void*)&vfsa32_reader_read_debit34_bf0280, 1, 4, 0u},
-    {0x00BF02A0u, (const void*)&vfsa32_reader_read_debit38_bf02a0, 1, 4, 0u},
-    {0x00BF0510u, (const void*)&vfsa32_reader_read_string_debit_bf0510, 2, 8, 0u},
-    {0x00BF1000u, (const void*)&vfsa32_substream_read_bf1000, 3, 12, 0u},
-    {0x00BF4FA0u, (const void*)&vfsa32_physstream_file_size_bf4fa0, 1, 4, 0u},
-    {0x00BF4FF0u, (const void*)&vfsa32_physstream_query_type_bf4ff0, 1, 4, 0u},
-    {0x00BF55A0u, (const void*)&vfsa32_physstream_recycle_bf55a0, 0, 0, 0u},
-    {0x00BF3770u, (const void*)&vfsa32_physpool_acquire_bf3770, 0, 0, 0u},
-    {0x00BF5190u, (const void*)&vfsa32_physpool_append_bf5190, 1, 4, 0u},
-    {0x00BBBF00u, (const void*)&vfsa32_inflate_refill_bbbf00, 0, 0, 0u},
-    {0x00BE4620u, (const void*)&vfsa32_stream_read_lpstring_be4620, 2, 8, 0u},
-    {0x00A85B50u, (const void*)&vfsa32_sound_advance_row_a85b50, 1, 4, 0u},
-    {0x00BD97E0u, (const void*)&vfsa32_mount_iter_advance_bd97e0, 0, 0, 0u},
-    {0x00BDA130u, (const void*)&vfsa32_mount_iter_preinc_bda130, 0, 0, 0u},
-    {0x00BD9530u, (const void*)&vfsa32_mount_tree_rotate_right_bd9530, 1, 4, 0u},
-    {0x00BDB0B0u, (const void*)&vfsa32_vfs_tick_providers_bdb0b0, 0, 0, 0u},
-    {0x00BD90D0u, (const void*)&vfsa32_vfs_exists_cb_bd90d0, 2, 8, 0u},
-    {0x00BDA690u, (const void*)&vfsa32_vfs_open_cb_bda690, 2, 8, 0u},
-    {0x00BD9F00u, (const void*)&vfsa32_vfs_date_has_bd9f00, 0, 0, 0u},
-    {0x00BEE690u, (const void*)&vfsa32_path_normalize_bee690, 0, 0, 0u},
-    {0x00BDF4C0u, (const void*)&vfsa32_vfs_resolve_existing_bdf4c0, 1, 4, 0u},
-    {0x00BDD440u, (const void*)&vfsa32_vfs_exists_bdd440, 1, 4, 0u},
-    {0x00BDD6E0u, (const void*)&vfsa32_vfs_resolve_bdd6e0, 2, 8, 0u},
-    {0x00BDF310u, (const void*)&vfsa32_vfs_open_bdf310, 2, 8, 0u},
-    {0x00BDD0A0u, (const void*)&vfsa32_vfs_visit_mounts_bdd0a0, 2, 8, 0u},
-    {0x00BB8F90u, (const void*)&vfsa32_memstream_delete_bb8f90, 1, 4, 0u},
-    {0x00B89FC0u, (const void*)&vfsa32_resinstance_delete_b89fc0, 1, 4, 0u},
-    {0x00A85AE0u, (const void*)&vfsa32_soundowner_delete_a85ae0, 1, 4, 0u},
-    {0x00A796F0u, (const void*)&vfsa32_dialogtable_delete_a796f0, 1, 4, 0u},
-    {0x00BE5790u, (const void*)&vfsa32_filestore_factory_delete_be5790, 1, 4, 0u},
-    {0x00716560u, (const void*)&vfsa32_gameres_factory_delete_716560, 1, 4, 0u},
-    {0x007150B0u, (const void*)&vfsa32_gameres_factory_base_delete_7150b0, 1, 4, 0u},
-    {0x00BDAFE0u, (const void*)&vfsa32_mount_tree_init_bdafe0, 0, 0, 0u},
-    {0x00BE5B30u, (const void*)&vfsa32_filestore_pending_init_be5b30, 2, 8, 0u},
-    {0x00B81000u, (const void*)&vfsa32_rescache_map_init_b81000, 0, 0, 0u},
-    {0x00B19530u, (const void*)&vfsa32_registry_iter_equal_b19530, 1, 4, 0u},
-    {0x004106D0u, (const void*)&vfsa32_archive_ref_fwd10_4106d0, 4, 16, 0u},
-    {0x00718760u, (const void*)&vfsa32_aux_parser_name_718760, 1, 4, 0u},
-    {0x006FB000u, (const void*)&vfsa32_convex_parser_name_6fb000, 1, 4, 0u},
-    {0x00B86820u, (const void*)&vfsa32_fallback_dispatch_b86820, 4, 16, 0u},
-    {0x007137F0u, (const void*)&vfsa32_gameres_build_graph_7137f0, 2, 8, 0u},
-    {0x00A85C40u, (const void*)&vfsa32_sound_set_paused_a85c40, 1, 4, 0u},
-    {0x00B73B70u, (const void*)&vfsa32_geometry_set_index_stream_b73b70, 1, 4, 0u},
-    {0x00B495E0u, (const void*)&vfsa32_index_pool_return_b495e0, 1, 4, 0u},
-    {0x00B4C1F0u, (const void*)&vfsa32_index_stream_delete_b4c1f0, 1, 4, 0u},
-    {0x00B4B1E0u, (const void*)&vfsa32_physbuf_register_b4b1e0, 1, 4, 0u},
-    {0x00B49B60u, (const void*)&vfsa32_index_stream_lock_b49b60, 3, 12, 0u},
-    {0x00B49C70u, (const void*)&vfsa32_index_stream_unlock_b49c70, 0, 0, 0u},
-    {0x00B4B6F0u, (const void*)&vfsa32_index_stream_destruct_b4b6f0, 0, 0, 0u},
-    {0x00B73770u, (const void*)&vfsa32_stream_threshold_fade_b73770, 2, 8, dcall::F_ST0},
-    {0x006C0020u, (const void*)&vfsa32_archive_write_object_6c0020, 3, 12, 0u},
-    {0x0084FCE0u, (const void*)&vfsa32_explosion_load_84fce0, 0, 0, 0u},
-    {0x00BF52A0u, (const void*)&vfsa32_physstream_open_bf52a0, 2, 8, 0u},
-    {0x00BDBC70u, (const void*)&vfsa32_vfs_resolve_cb_bdbc70, 2, 8, 0u},
-    {0x00BDC680u, (const void*)&vfsa32_vfs_try_candidate_bdc680, 3, 12, 0u},
-    {0x00BE7CD0u, (const void*)&vfsa32_filestore_request_be7cd0, 2, 8, 0u},
-    {0x00469BF0u, (const void*)&vfsa32_scene_read_header_469bf0, 4, 16, 0u},
-    {0x00BD9FA0u, (const void*)&vfsa32_vfs_inc_block_bd9fa0, 0, 0, 0u},
-    {0x00BD4FE0u, (const void*)&vfsa32_archive_ref_open_bd4fe0, 3, 12, 0u},
-    {0x00B89FE0u, (const void*)&vfsa32_resource_create_instance_b89fe0, 0, 0, 0u},
-    {0x0071AED0u, (const void*)&vfsa32_gameres_create_owner_71aed0, 0, 0, 0u},
-    {0x00A77FF0u, (const void*)&vfsa32_sound_copy_name_a77ff0, 1, 4, 0u},
-    {0x00BF5030u, (const void*)&vfsa32_physstream_read_bf5030, 3, 12, 0u},
-    {0x00BF5090u, (const void*)&vfsa32_physstream_delete_bf5090, 1, 4, 0u},
-    {0x00B7E000u, (const void*)&vfsa32_parser_map_sentinel_b7e000, 0, 0, 0u},
-    {0x00717E00u, (const void*)&vfsa32_zonedesc_destruct_717e00, 0, 0, 0u},
-    {0x00BB6E60u, (const void*)&vfsa32_mpak_vec_destroy_bb6e60, 0, 0, 0u},
-    {0x00977000u, (const void*)&vfsa32_hitwarning_load_977000, 1, 4, 0u},
-    {0x00BE1D80u, (const void*)&vfsa32_search_list_push_front_be1d80, 1, 4, 0u},
-    {0x00B86780u, (const void*)&vfsa32_create_group_b86780, 1, 4, 0u},
-    {0x0071ABB0u, (const void*)&vfsa32_item_aux_construct_71abb0, 0, 0, 0u},
-    {0x00B7FF80u, (const void*)&vfsa32_nametree_insert_b7ff80, 4, 16, 0u},
-    {0x00A86150u, (const void*)&vfsa32_sound_update_levels_a86150, 1, 4, 0u},
-    {0x00A789C0u, (const void*)&vfsa32_dialog_update_a789c0, 1, 4, 0u},
-    {0x00BB7C50u, (const void*)&vfsa32_mpak_load_directory_bb7c50, 0, 0, 0u},
-    {0x00BE4FA0u, (const void*)&vfsa32_filestore_tree_alloc_be4fa0, 0, 0, 0u},
-    {0x007141E0u, (const void*)&vfsa32_type64_alloc_7141e0, 0, 0, 0u},
-    {0x007F9500u, (const void*)&vfsa32_profile_write_complete_7f9500, 0, 0, 0u},
-    {0x007FA220u, (const void*)&vfsa32_profile_settings_written_7fa220, 0, 0, 0u},
-    {0x00685C80u, (const void*)&vfsa32_ui_update_music_685c80, 1, 4, 0u},
-    {0x00719000u, (const void*)&vfsa32_note_parser_parse_719000, 1, 4, 0u},
-    {0x00B873C0u, (const void*)&vfsa32_raw_ptr_resize_b873c0, 1, 4, 0u},
-    {0x00BBA950u, (const void*)&vfsa32_archive_entry_copy_bba950, 1, 4, 0u},
-    {0x0071ACD0u, (const void*)&vfsa32_gameres_instance_ctor_71acd0, 1, 4, 0u},
-    {0x0071B5C0u, (const void*)&vfsa32_aux_parser_create_71b5c0, 1, 4, 0u},
-    {0x006FAF00u, (const void*)&vfsa32_convex_parser_create_6faf00, 1, 4, 0u},
-    {0x00A85500u, (const void*)&vfsa32_soundowner_destroy_a85500, 0, 0, 0u},
-    {0x00BB3F50u, (const void*)&vfsa32_pak_ref_base_dtor_bb3f50, 0, 0, 0u},
-    {0x00BD8FE0u, (const void*)&vfsa32_name_probe_reset_bd8fe0, 0, 0, 0u},
-    {0x00991310u, (const void*)&vfsa32_ifstream_dtor_991310, 0, 0, 0u},
-    {0x00B19890u, (const void*)&vfsa32_registry_iter_inc_b19890, 0, 0, 0u},
-    {0x00B7CF80u, (const void*)&vfsa32_parser_map_iter_inc_b7cf80, 0, 0, 0u},
-    {0x00BE4DB0u, (const void*)&vfsa32_pending_iter_dec_be4db0, 0, 0, 0u},
-    {0x00B872F0u, (const void*)&vfsa32_raw_ptr_reserve_b872f0, 1, 4, 0u},
-    {0x00BF09B0u, (const void*)&vfsa32_stream_reader_destroy_bf09b0, 0, 0, 0u},
-    {0x00BB5000u, (const void*)&vfsa32_pak_registry_dtor_bb5000, 0, 0, 0u},
-    {0x00BE1A20u, (const void*)&vfsa32_search_list_buy_node_be1a20, 3, 12, 0u},
-    {0x0084F1A0u, (const void*)&vfsa32_stationaries_write_84f1a0, 0, 0, 0u},
-    {0x00BE5FA0u, (const void*)&vfsa32_filestore_open_be5fa0, 2, 8, 0u},
-    {0x00B7D6A0u, (const void*)&vfsa32_dump_entries_reserve_b7d6a0, 1, 4, 0u},
-    {0x009C2D00u, (const void*)&vfsa32_botstate_moveto_ctor_9c2d00, 4, 16, 0u},
-    {0x00991CE0u, (const void*)&vfsa32_istream_ctor_991ce0, 3, 12, 0u},
-    {0x00738360u, (const void*)&vfsa32_register_search_paths_738360, 0, 0, 0u},
-    {0x00BA4EB0u, (const void*)&vfsa32_ocean_bind_height_ba4eb0, 0, 0, 0u},
-    {0x00A86B40u, (const void*)&vfsa32_sound_query_open_state_a86b40, 0, 0, 0u},
+static constexpr dcall::EntryRow kvfsa32_dc_rows[] = {
+    {::game::exe::fn::files::BSP_Stream_ReadDwordSlot34, (const void*)&vfsa32_stream_read_dword34_be42e0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_Stream_ReadDword, (const void*)&vfsa32_stream_read_dword_be4300, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_Stream_ReadFloat, (const void*)&vfsa32_stream_read_float_be4360, 1, 4, dcall::F_ST0},
+    {::game::exe::fn::files::BSP_StreamReader_ReadDwordSlot34AndDebit, (const void*)&vfsa32_reader_read_debit34_bf0280, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_StreamReader_ReadDwordAndDebit, (const void*)&vfsa32_reader_read_debit38_bf02a0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_StreamReader_ReadStringAndDebit, (const void*)&vfsa32_reader_read_string_debit_bf0510, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_Substream_ReadUnchecked, (const void*)&vfsa32_substream_read_bf1000, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_PhysicalStream_QueryFileSize, (const void*)&vfsa32_physstream_file_size_bf4fa0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_PhysicalStream_QueryType, (const void*)&vfsa32_physstream_query_type_bf4ff0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_PhysicalStream_RecycleZeroReference, (const void*)&vfsa32_physstream_recycle_bf55a0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_PhysicalStreamPool_Acquire, (const void*)&vfsa32_physpool_acquire_bf3770, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_PhysicalStreamPool_AppendDeadSlot, (const void*)&vfsa32_physpool_append_bf5190, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_RawInflateStream_RefillOutput, (const void*)&vfsa32_inflate_refill_bbbf00, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_Stream_ReadLengthPrefixedString, (const void*)&vfsa32_stream_read_lpstring_be4620, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_SoundStream_AdvanceRow, (const void*)&vfsa32_sound_advance_row_a85b50, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VFS_AdvanceMountIterator, (const void*)&vfsa32_mount_iter_advance_bd97e0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_VfsMountTree_IteratorPreIncrement_Unreferenc, (const void*)&vfsa32_mount_iter_preinc_bda130, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_VfsMountTree_RotateRight, (const void*)&vfsa32_mount_tree_rotate_right_bd9530, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VFS_TickProviders, (const void*)&vfsa32_vfs_tick_providers_bdb0b0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_VFS_ExistsMountCallback, (const void*)&vfsa32_vfs_exists_cb_bd90d0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_VFS_OpenMountCallback, (const void*)&vfsa32_vfs_open_cb_bda690, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_VfsFileDateVisitor_HasDate, (const void*)&vfsa32_vfs_date_has_bd9f00, 0, 0, 0u},
+    {::game::exe::fn::effects::normalizePath, (const void*)&vfsa32_path_normalize_bee690, 0, 0, 0u},
+    {::game::exe::fn::effects::resolveName, (const void*)&vfsa32_vfs_resolve_existing_bdf4c0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VFS_ExistsInMounts, (const void*)&vfsa32_vfs_exists_bdd440, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VFS_ResolveInMounts, (const void*)&vfsa32_vfs_resolve_bdd6e0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_VFS_OpenResource, (const void*)&vfsa32_vfs_open_bdf310, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_VFS_VisitMatchingMounts, (const void*)&vfsa32_vfs_visit_mounts_bdd0a0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_MemoryStream_DeleteScalar, (const void*)&vfsa32_memstream_delete_bb8f90, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ResourceInstance_DeletingDtor, (const void*)&vfsa32_resinstance_delete_b89fc0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_SoundResourceOwner_ScalarDeletingDestructor, (const void*)&vfsa32_soundowner_delete_a85ae0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_DialogStreamTable_ScalarDelete, (const void*)&vfsa32_dialogtable_delete_a796f0, 1, 4, 0u},
+    {::game::exe::fn::fileStoreFactory::scalarDelete, (const void*)&vfsa32_filestore_factory_delete_be5790, 1, 4, 0u},
+    {::game::exe::fn::gameResourceFactory::deleteScalar, (const void*)&vfsa32_gameres_factory_delete_716560, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_GameResourceFactory_DeleteBaseScalar, (const void*)&vfsa32_gameres_factory_base_delete_7150b0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VfsMountTree_InitEmpty_Unreferenced, (const void*)&vfsa32_mount_tree_init_bdafe0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_FileStorePendingTree_Construct, (const void*)&vfsa32_filestore_pending_init_be5b30, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_ResourceCacheMap_Construct2, (const void*)&vfsa32_rescache_map_init_b81000, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_ResourceRegistry_IteratorCompareBits, (const void*)&vfsa32_registry_iter_equal_b19530, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ArchiveReaderRef_ForwardSlot10_004106D0, (const void*)&vfsa32_archive_ref_fwd10_4106d0, 4, 16, 0u},
+    {::game::exe::fn::files::BSP_AuxResourceParser_GetName, (const void*)&vfsa32_aux_parser_name_718760, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ConvexObjectResourceParser_GetName, (const void*)&vfsa32_convex_parser_name_6fb000, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_FallbackResource_DispatchToVisitor, (const void*)&vfsa32_fallback_dispatch_b86820, 4, 16, 0u},
+    {::game::exe::fn::files::BSP_GameResource_BuildNodeInstanceGraph, (const void*)&vfsa32_gameres_build_graph_7137f0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_SoundStream_SetPaused, (const void*)&vfsa32_sound_set_paused_a85c40, 1, 4, 0u},
+    {::game::exe::fn::menu::setNumbers, (const void*)&vfsa32_geometry_set_index_stream_b73b70, 1, 4, 0u},
+    {::game::exe::fn::render::indexStream, (const void*)&vfsa32_index_pool_return_b495e0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_LogicalIndexStream_DeletePooled, (const void*)&vfsa32_index_stream_delete_b4c1f0, 1, 4, 0u},
+    {::game::exe::fn::render::addUser, (const void*)&vfsa32_physbuf_register_b4b1e0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_LogicalIndexStream_Lock, (const void*)&vfsa32_index_stream_lock_b49b60, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_LogicalIndexStream_Unlock, (const void*)&vfsa32_index_stream_unlock_b49c70, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_LogicalIndexStream_Destruct, (const void*)&vfsa32_index_stream_destruct_b4b6f0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_StreamParameters_ComputeThresholdFade, (const void*)&vfsa32_stream_threshold_fade_b73770, 2, 8, dcall::F_ST0},
+    {::game::exe::fn::files::BSP_archive_write_object_006c0020, (const void*)&vfsa32_archive_write_object_6c0020, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_Stationary_LoadExplosionResource, (const void*)&vfsa32_explosion_load_84fce0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_PhysicalStream_Open, (const void*)&vfsa32_physstream_open_bf52a0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_VFS_ResolveMountCallback, (const void*)&vfsa32_vfs_resolve_cb_bdbc70, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_VFS_TryConstructedCandidate, (const void*)&vfsa32_vfs_try_candidate_bdc680, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_FileStore_RequestFile, (const void*)&vfsa32_filestore_request_be7cd0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_SceneFile_ReadHeaderBlock, (const void*)&vfsa32_scene_read_header_469bf0, 4, 16, 0u},
+    {::game::exe::fn::files::BSP_VfsProviderManager_IncrementBlockCount, (const void*)&vfsa32_vfs_inc_block_bd9fa0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_ArchiveReaderRef_Open, (const void*)&vfsa32_archive_ref_open_bd4fe0, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_Resource_CreateInstance, (const void*)&vfsa32_resource_create_instance_b89fe0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_GameResource_CreateInstanceOwner, (const void*)&vfsa32_gameres_create_owner_71aed0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_SoundStream_CopyName, (const void*)&vfsa32_sound_copy_name_a77ff0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_PhysicalStream_Read, (const void*)&vfsa32_physstream_read_bf5030, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_PhysicalStream_DeletingDestructor, (const void*)&vfsa32_physstream_delete_bf5090, 1, 4, 0u},
+    {::game::exe::fn::scene::parserTreeHead, (const void*)&vfsa32_parser_map_sentinel_b7e000, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_ResourceItemZoneDesc_Destruct, (const void*)&vfsa32_zonedesc_destruct_717e00, 0, 0, 0u},
+    {::game::exe::fn::files::STL_MpakFileVector_Destroy_00bb6e60, (const void*)&vfsa32_mpak_vec_destroy_bb6e60, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_HitWarning_LoadArchive, (const void*)&vfsa32_hitwarning_load_977000, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VfsSearchGroupList_PushFront_Unreferenced, (const void*)&vfsa32_search_list_push_front_be1d80, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ResourceNodeFactory_CreateGroup, (const void*)&vfsa32_create_group_b86780, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ResourceItemAux_Construct, (const void*)&vfsa32_item_aux_construct_71abb0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_ResourceNameTree_InsertAt, (const void*)&vfsa32_nametree_insert_b7ff80, 4, 16, 0u},
+    {::game::exe::fn::files::BSP_SoundStream_UpdateLevels, (const void*)&vfsa32_sound_update_levels_a86150, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_StreamedDialogManager_Update, (const void*)&vfsa32_dialog_update_a789c0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_MpakProvider_LoadDirectory, (const void*)&vfsa32_mpak_load_directory_bb7c50, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_FileStoreTree_AllocateNodes2, (const void*)&vfsa32_filestore_tree_alloc_be4fa0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_GameResource_Type64Pointers_Allocate, (const void*)&vfsa32_type64_alloc_7141e0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_PlayerProfile_OnArchiveWriteComplete, (const void*)&vfsa32_profile_write_complete_7f9500, 0, 0, 0u},
+    {::game::exe::fn::mission::settingsWritten, (const void*)&vfsa32_profile_settings_written_7fa220, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_InterfaceManager_UpdateMusicStreams, (const void*)&vfsa32_ui_update_music_685c80, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_NoteResourceParser_Parse, (const void*)&vfsa32_note_parser_parse_719000, 1, 4, 0u},
+    {::game::exe::fn::resourceItemArray::resizeRawPointers, (const void*)&vfsa32_raw_ptr_resize_b873c0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ArchiveEntryRecord_CopyConstruct, (const void*)&vfsa32_archive_entry_copy_bba950, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_GameResourceInstance_Construct, (const void*)&vfsa32_gameres_instance_ctor_71acd0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_AuxResourceParser_CreateItem, (const void*)&vfsa32_aux_parser_create_71b5c0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ConvexObjectResourceParser_Create, (const void*)&vfsa32_convex_parser_create_6faf00, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_SoundResourceOwner_DestroyBase, (const void*)&vfsa32_soundowner_destroy_a85500, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_PakArchiveRegistryReferenceBase_Destructor, (const void*)&vfsa32_pak_ref_base_dtor_bb3f50, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_VfsNameProbeVisitor_ResetBase, (const void*)&vfsa32_name_probe_reset_bd8fe0, 0, 0, 0u},
+    {::game::exe::fn::files::std_basic_ifstream_dtor_00991310, (const void*)&vfsa32_ifstream_dtor_991310, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_ResourceRegistryTree_IncrementIterator, (const void*)&vfsa32_registry_iter_inc_b19890, 0, 0, 0u},
+    {::game::exe::fn::files::STL_ResourceParserMap_IteratorIncrement, (const void*)&vfsa32_parser_map_iter_inc_b7cf80, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_DecrementNativeFileStorePendingIterator, (const void*)&vfsa32_pending_iter_dec_be4db0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_ResourceItemArray_ReserveRawPointers, (const void*)&vfsa32_raw_ptr_reserve_b872f0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_StreamReader_Destroy, (const void*)&vfsa32_stream_reader_destroy_bf09b0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_PakArchiveRegistry_Destructor, (const void*)&vfsa32_pak_registry_dtor_bb5000, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_VfsSearchGroupList_BuyNode, (const void*)&vfsa32_search_list_buy_node_be1a20, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_Stationaries_WriteArchive, (const void*)&vfsa32_stationaries_write_84f1a0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_FileStore_Open, (const void*)&vfsa32_filestore_open_be5fa0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_ResourceDumpEntries_Reserve, (const void*)&vfsa32_dump_entries_reserve_b7d6a0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_BotStateMoveTo_ConstructFromStream, (const void*)&vfsa32_botstate_moveto_ctor_9c2d00, 4, 16, 0u},
+    {::game::exe::fn::files::std_basic_istream_ctor_00991ce0, (const void*)&vfsa32_istream_ctor_991ce0, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_Application_RegisterResourceSearchPaths, (const void*)&vfsa32_register_search_paths_738360, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_OceanWaveField_BindHeightStream, (const void*)&vfsa32_ocean_bind_height_ba4eb0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_SoundStream_QueryOpenState, (const void*)&vfsa32_sound_query_open_state_a86b40, 0, 0, 0u},
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 2) && __has_include("vfsa_r4_2_sfread_sites.inc")
-    {0x0046DF00u, (const void*)&vfsa32_scene_file_read_46df00, 6, 24, 0u},
+    {::game::exe::fn::files::BSP_SceneFile_Read, (const void*)&vfsa32_scene_file_read_46df00, 6, 24, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 3) && __has_include("vfsa_r4_3_resolve_sites.inc")
-    {0x00BDDC80u, (const void*)&vfsa32_vfs_resolve_ordered_bddc80, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VFS_ResolveOrderedCandidates, (const void*)&vfsa32_vfs_resolve_ordered_bddc80, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 4) && __has_include("vfsa_r4_4_sessmsg_sites.inc")
-    {0x00768530u, (const void*)&vfsa32_session_msg_create_768530, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_SessionMessage_CreateFromBitStream, (const void*)&vfsa32_session_msg_create_768530, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x005BAF30u, (const void*)&vfsa32_voiceline_ctor_5baf30, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VoiceLine_ConstructFromArchive, (const void*)&vfsa32_voiceline_ctor_5baf30, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x009AFFF0u, (const void*)&vfsa32_botapproach_land_ctor_9afff0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_BotApproachLand_ConstructFromStream, (const void*)&vfsa32_botapproach_land_ctor_9afff0, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x008D9F20u, (const void*)&vfsa32_scene_tokenizer_ctor_8d9f20, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_SceneTokenizer_ConstructFromStream, (const void*)&vfsa32_scene_tokenizer_ctor_8d9f20, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x0096DD30u, (const void*)&vfsa32_warningmgr_save_96dd30, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_WarningManager_SaveArchive, (const void*)&vfsa32_warningmgr_save_96dd30, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x0095BB10u, (const void*)&vfsa32_vehicle_load_common_95bb10, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, (const void*)&vfsa32_vehicle_load_common_95bb10, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x007B3000u, (const void*)&vfsa32_pathsource_ref_load_7b3000, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_PathSourceRef_LoadFromArchive, (const void*)&vfsa32_pathsource_ref_load_7b3000, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x00970FF0u, (const void*)&vfsa32_load_string_set_970ff0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, (const void*)&vfsa32_load_string_set_970ff0, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x0044BE50u, (const void*)&vfsa32_dialog_command_create_44be50, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_DialogCommand_CreateFromArchive, (const void*)&vfsa32_dialog_command_create_44be50, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x00804F10u, (const void*)&vfsa32_recon_detection_read_804f10, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ReconDetectionSet_ReadArchive, (const void*)&vfsa32_recon_detection_read_804f10, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x0096CF10u, (const void*)&vfsa32_warning_save_96cf10, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_Warning_SaveArchive, (const void*)&vfsa32_warning_save_96cf10, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x00904F70u, (const void*)&vfsa32_world_read_904f70, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_World_ReadArchive, (const void*)&vfsa32_world_read_904f70, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x0084F080u, (const void*)&vfsa32_stationaries_read_84f080, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_Stationaries_ReadArchive, (const void*)&vfsa32_stationaries_read_84f080, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x009721C0u, (const void*)&vfsa32_load_entity_set_9721c0, 2, 8, 0u},
+    {::game::exe::fn::saved::loadEntities, (const void*)&vfsa32_load_entity_set_9721c0, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x009768F0u, (const void*)&vfsa32_warning_load_9768f0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_Warning_LoadArchive, (const void*)&vfsa32_warning_load_9768f0, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x00903C60u, (const void*)&vfsa32_matrix_interp_read_903c60, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_MatrixInterpolator_ReadArchive, (const void*)&vfsa32_matrix_interp_read_903c60, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x0096D3E0u, (const void*)&vfsa32_recon_warning_save_96d3e0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ReconWarning_SaveArchive, (const void*)&vfsa32_recon_warning_save_96d3e0, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x0097B4D0u, (const void*)&vfsa32_stringlist_warning_load_97b4d0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_StringListWarning_LoadArchive, (const void*)&vfsa32_stringlist_warning_load_97b4d0, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 5) && __has_include("vfsa_r4_5_arch_sites.inc")
-    {0x009A6D40u, (const void*)&vfsa32_botapproach_dogfight_ctor_9a6d40, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_BotApproachDogfight_ConstructFromStream, (const void*)&vfsa32_botapproach_dogfight_ctor_9a6d40, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A874D0u, (const void*)&vfsa32_sound_stream_update_a874d0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_SoundStream_Update, (const void*)&vfsa32_sound_stream_update_a874d0, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A823F0u, (const void*)&vfsa32_sound_load_fsb_bank_a823f0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_SoundResource_LoadFsbBank_Provisional, (const void*)&vfsa32_sound_load_fsb_bank_a823f0, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A83450u, (const void*)&vfsa32_sound_resource_construct_a83450, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_SoundResource_Construct_Provisional, (const void*)&vfsa32_sound_resource_construct_a83450, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A78FB0u, (const void*)&vfsa32_dialog_manager_destroy_a78fb0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_StreamedDialogManager_Destroy, (const void*)&vfsa32_dialog_manager_destroy_a78fb0, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x007FAE70u, (const void*)&vfsa32_profile_commit_content_7fae70, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_PlayerProfile_CommitContentState, (const void*)&vfsa32_profile_commit_content_7fae70, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A835B0u, (const void*)&vfsa32_sound_resource_create_a835b0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_SoundResource_Create_Provisional, (const void*)&vfsa32_sound_resource_create_a835b0, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00AA5E20u, (const void*)&vfsa32_gui_load_resources_aa5e20, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_GuiManager_LoadResources, (const void*)&vfsa32_gui_load_resources_aa5e20, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A86BF0u, (const void*)&vfsa32_sound_stream_stop_a86bf0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_SoundStream_Stop, (const void*)&vfsa32_sound_stream_stop_a86bf0, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x007FC9F0u, (const void*)&vfsa32_profile_grant_bonus_7fc9f0, 4, 16, 0u},
+    {::game::exe::fn::playerProfile::grantBonusValue, (const void*)&vfsa32_profile_grant_bonus_7fc9f0, 4, 16, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A82EA0u, (const void*)&vfsa32_sound_resolve_name_a82ea0, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_SoundResource_ResolveName_Provisional, (const void*)&vfsa32_sound_resolve_name_a82ea0, 3, 12, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A87060u, (const void*)&vfsa32_dialog_table_parse_a87060, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_DialogStreamTable_Parse, (const void*)&vfsa32_dialog_table_parse_a87060, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x00A87390u, (const void*)&vfsa32_sound_stream_destroy_a87390, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_SoundStream_Destroy, (const void*)&vfsa32_sound_stream_destroy_a87390, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x007FEFE0u, (const void*)&vfsa32_profile_complete_read_7fefe0, 0, 0, 0u},
+    {::game::exe::fn::mission::profileRead, (const void*)&vfsa32_profile_complete_read_7fefe0, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 6) && __has_include("vfsa_r4_6_sound_sites.inc")
-    {0x007FB520u, (const void*)&vfsa32_profile_collect_ids_7fb520, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_PlayerProfile_CollectContentIds, (const void*)&vfsa32_profile_collect_ids_7fb520, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x008FAFC0u, (const void*)&vfsa32_cache_preload_8fafc0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_CommonResourceCache_Preload, (const void*)&vfsa32_cache_preload_8fafc0, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B891A0u, (const void*)&vfsa32_build_node_instance_graph_b891a0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_Resource_BuildNodeInstanceGraph, (const void*)&vfsa32_build_node_instance_graph_b891a0, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B1AF90u, (const void*)&vfsa32_registry_insert_unique_b1af90, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_ResourceRegistry_InsertUniquePair, (const void*)&vfsa32_registry_insert_unique_b1af90, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B7E970u, (const void*)&vfsa32_resman_dispatch_items_b7e970, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ResourceManager_DispatchItems, (const void*)&vfsa32_resman_dispatch_items_b7e970, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00718000u, (const void*)&vfsa32_find_last_named_718000, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_GameResource_FindLastNamedPointGroup, (const void*)&vfsa32_find_last_named_718000, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x0071A760u, (const void*)&vfsa32_type54_insert_copies_71a760, 4, 16, 0u},
+    {::game::exe::fn::files::BSP_GameResource_Type54List_InsertCopies, (const void*)&vfsa32_type54_insert_copies_71a760, 4, 16, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00719080u, (const void*)&vfsa32_zonedesc_read_item_719080, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ZoneDescResourceParser_ReadItem, (const void*)&vfsa32_zonedesc_read_item_719080, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B19F90u, (const void*)&vfsa32_registry_erase_b19f90, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_ResourceRegistryTree_EraseIterator, (const void*)&vfsa32_registry_erase_b19f90, 3, 12, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00717250u, (const void*)&vfsa32_zonedesc_singleton_717250, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_ZoneDescResourceParser_GetSingleton, (const void*)&vfsa32_zonedesc_singleton_717250, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B7F430u, (const void*)&vfsa32_resman_dispatch_root_b7f430, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_ResourceManager_DispatchRoot, (const void*)&vfsa32_resman_dispatch_root_b7f430, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x0071B3E0u, (const void*)&vfsa32_gameres_read_points_71b3e0, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_GameResource_ReadPointsItem, (const void*)&vfsa32_gameres_read_points_71b3e0, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x0071B710u, (const void*)&vfsa32_gameres_publish_item_71b710, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_GameResourceInstance_PublishItem, (const void*)&vfsa32_gameres_publish_item_71b710, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B89DB0u, (const void*)&vfsa32_resinstance_destroy_b89db0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_ResourceInstance_Destroy, (const void*)&vfsa32_resinstance_destroy_b89db0, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x007175D0u, (const void*)&vfsa32_gameres_factory_singleton_7175d0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_GameResourceFactory_GetSingleton, (const void*)&vfsa32_gameres_factory_singleton_7175d0, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B805D0u, (const void*)&vfsa32_nametree_erase_range_b805d0, 5, 20, 0u},
+    {::game::exe::fn::scene::loadedEraseAll, (const void*)&vfsa32_nametree_erase_range_b805d0, 5, 20, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B80720u, (const void*)&vfsa32_resman_load_and_cache_b80720, 2, 8, 0u},
+    {::game::exe::fn::effects::loadResource, (const void*)&vfsa32_resman_load_and_cache_b80720, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 7) && __has_include("vfsa_r4_7_res_sites.inc")
-    {0x00B811C0u, (const void*)&vfsa32_resman_dump_csv_b811c0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_ResourceManager_DumpCsv, (const void*)&vfsa32_resman_dump_csv_b811c0, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BE0FC0u, (const void*)&vfsa32_vfs_append_unique_name_be0fc0, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_VfsEnumerationResults_AppendUniqueName, (const void*)&vfsa32_vfs_append_unique_name_be0fc0, 2, 8, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BD3EC0u, (const void*)&vfsa32_storage_read_archive_bd3ec0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_StorageOperation_ReadArchive, (const void*)&vfsa32_storage_read_archive_bd3ec0, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BE1F60u, (const void*)&vfsa32_vfsmgr_destroy_be1f60, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_NativeVfsManager_DestroyStorage, (const void*)&vfsa32_vfsmgr_destroy_be1f60, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BB5F40u, (const void*)&vfsa32_mpak_append_filtered_bb5f40, 4, 16, 0u},
+    {::game::exe::fn::files::BSP_MpakProvider_AppendFilteredNames, (const void*)&vfsa32_mpak_append_filtered_bb5f40, 4, 16, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BE7FA0u, (const void*)&vfsa32_filestore_construct_be7fa0, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_FileStore_Construct, (const void*)&vfsa32_filestore_construct_be7fa0, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BE6EE0u, (const void*)&vfsa32_pending_insert_be6ee0, 4, 16, 0u},
+    {::game::exe::fn::files::BSP_LinkNativeFileStorePendingNode, (const void*)&vfsa32_pending_insert_be6ee0, 4, 16, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BB97B0u, (const void*)&vfsa32_mpkg_append_filtered_bb97b0, 4, 16, 0u},
+    {::game::exe::fn::files::BSP_MpkgArchive_AppendFilteredNames, (const void*)&vfsa32_mpkg_append_filtered_bb97b0, 4, 16, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BDE9C0u, (const void*)&vfsa32_vfs_log_opened_bde9c0, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_VFS_LogOpenedResource, (const void*)&vfsa32_vfs_log_opened_bde9c0, 3, 12, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BE6760u, (const void*)&vfsa32_resident_erase_be6760, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_FileStoreResidentTree_EraseIterator, (const void*)&vfsa32_resident_erase_be6760, 3, 12, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BB5910u, (const void*)&vfsa32_pak_leave_block_bb5910, 1, 4, 0u},
+    {::game::exe::fn::files::BSP_PakRegistry_LeaveFileBlock, (const void*)&vfsa32_pak_leave_block_bb5910, 1, 4, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BD4A70u, (const void*)&vfsa32_savestorage_finalize_bd4a70, 0, 0, 0u},
+    {::game::exe::fn::files::BSP_SaveStorage_FinalizeCompressedArchive, (const void*)&vfsa32_savestorage_finalize_bd4a70, 0, 0, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BE0080u, (const void*)&vfsa32_mount_erase_be0080, 3, 12, 0u},
+    {::game::exe::fn::files::BSP_VfsMountTree_EraseIterator, (const void*)&vfsa32_mount_erase_be0080, 3, 12, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x0098E6D0u, (const void*)&vfsa32_streambuf_xsgetn_98e6d0, 3, 12, 0u},
+    {::game::exe::fn::files::StdBasicStreambuf_XsgetnS_0098e6d0, (const void*)&vfsa32_streambuf_xsgetn_98e6d0, 3, 12, 0u},
 #endif
 #if (VFSA_R4_ONLY == 0 || VFSA_R4_ONLY == 8) && __has_include("vfsa_r4_8_vfs_sites.inc")
-    {0x00BD7F50u, (const void*)&vfsa32_archive_emit_value_bd7f50, 2, 8, 0u},
+    {::game::exe::fn::files::BSP_ArchiveTextWriter_EmitValue, (const void*)&vfsa32_archive_emit_value_bd7f50, 2, 8, 0u},
 #endif
 };
 extern "C" void __cdecl vfsa32_dcall_register() {

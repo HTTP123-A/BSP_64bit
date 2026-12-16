@@ -59,3 +59,7 @@ for mod in sorted(by, key=lambda m: -sum(by[m][k] for k in K[:-1]))[:int(os.envi
 for c in by.values(): tot.update(c)
 print('%-28s %s' % ('ALL (%d rows)' % len(G), ' '.join('%8d' % tot[k] for k in K)))
 print('# graded builds kept: %d of the %d needed; rows captured in >= 2 flights: %d; CERTIFIED %d' % (len(builds), NB, sum(1 for v in flights.values() if v >= 2), len(cert)))
+# capture skip list (16.12, lane B fps): rows already CERTIFIED, PROVEN or TESTED in this build need no more flight captures. boot\capture_calls.txt: skipfile=<this file>
+sk = sorted(va for va, (mod, g, why) in G.items() if g in ('PROVEN', 'TESTED') or va in cert)
+open(os.path.join(OUT, 'capture_skip.txt'), 'w', encoding='utf-8').write('# rows fault sim does not need captured any more (%s): PROVEN / TESTED / CERTIFIED\n' % BUILD + ''.join(v + '\n' for v in sk))
+print('# capture_skip.txt: %d rows (skipfile=)' % len(sk))

@@ -14,7 +14,7 @@ ConvexHullArrays* ConvexHullArrays_Construct(ConvexHullArrays* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6F9C20, "auto_ships", "ConvexHullArrays_Construct", GAME_MEMBER(ConvexHullArrays_Construct)},
+    {EXE_ROW(fn::ships::BSP_ConvexHullArrays_Construct), "auto_ships", "ConvexHullArrays_Construct", GAME_MEMBER(ConvexHullArrays_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

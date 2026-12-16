@@ -12,7 +12,7 @@ void point3_vector_load_from_archive(Point3Vector* self, Object_2* archive) {
 }
 
 x32::Rep rows[] = {
-    {0x7B2780, "auto_scene", "point3_vector_load_from_archive", GAME_MEMBER(point3_vector_load_from_archive)},
+    {EXE_ROW(fn::scene::point3_vector_load_from_archive), "auto_scene", "point3_vector_load_from_archive", GAME_MEMBER(point3_vector_load_from_archive)},
 };
 const bool installed = install(rows);
 }  // namespace

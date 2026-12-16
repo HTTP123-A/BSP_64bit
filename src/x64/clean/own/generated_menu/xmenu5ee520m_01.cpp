@@ -25,7 +25,7 @@ void enter_600020(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x600020, "auto_menu", "sub_600020", enter_600020},
+    {s32(game::exe::fn::shared::fn_600020), "auto_menu", "sub_600020", enter_600020},
 };
 const bool installed = install(rows);
 }  // namespace

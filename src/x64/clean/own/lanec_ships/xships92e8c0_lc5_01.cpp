@@ -17,7 +17,7 @@ void enter_92E8C0(Cpu& c) {
     esp -= 0x58u;
     fpu.push(memory<float>(esp + 0x60));
     push(c, esi);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     push(c, edi);
     esi = ecx;
     esp -= 8;
@@ -28,9 +28,9 @@ void enter_92E8C0(Cpu& c) {
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x6C));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x42AC60u, 0x92E8F4u);  // Math_StepTowards
+    enter(c, esp, game::exe::fn::math::stepTowards, game::exe::fn::unitController::applySteering + 0x34);  // Math_StepTowards
     ecx = memory<u32>(esi + 0x2C);
-    enter(c, esp, 0xC32000u, 0x92E8FCu);  // Object_FieldAt8Accessor
+    enter(c, esp, game::exe::fn::object::fieldAt8Accessor, game::exe::fn::unitController::applySteering + 0x3C);  // Object_FieldAt8Accessor
     ecx = memory<u32>(eax + 0xC);
     edx = memory<u32>(eax + 0x10);
     memory<u32>(esp + 0x30) = ecx;
@@ -52,19 +52,19 @@ void enter_92E8C0(Cpu& c) {
     ecx = memory<u32>(esi + 0x2C);
     memory<u32>(esp + 0x2C) = edx;
     memory<u32>(esp + 0x30) = eax;
-    enter(c, esp, 0xC31F20u, 0x92E947u);
+    enter(c, esp, game::exe::fn::ships::fn_C31F20, game::exe::fn::unitController::applySteering + 0x87);
     fpu.push(memory<float>(edi));
     push(c, ecx);
     ecx = memory<u32>(esi + 0x1C);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x811890u, 0x92E955u);  // UnitInstance_ComputeYawRateFromRudder
+    enter(c, esp, game::exe::fn::ship::yawRateNow, game::exe::fn::unitController::applySteering + 0x95);  // UnitInstance_ComputeYawRateFromRudder
     fpu[0] = -fpu[0];
     memory<float>(esp + 8) = float(fpu.pop());
     push(c, ecx);
     fpu.push(memory<float>(esp + 0xC));
     ecx = memory<u32>(esi + 0x1C);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x825DE0u, 0x92E96Bu);  // UnitInstance_ApplyPropellerTurnAssist
+    enter(c, esp, game::exe::fn::other::BSP_UnitInstance_ApplyPropellerTurnAssist, game::exe::fn::unitController::applySteering + 0xAB);  // UnitInstance_ApplyPropellerTurnAssist
     memory<float>(esp + 8) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x34));
     fpu.push(memory<float>(esp + 0x58));
@@ -102,12 +102,12 @@ void enter_92E8C0(Cpu& c) {
     eax = memory<u32>(edx + 0x5C);
     push(c, 0xEu);
     memory<float>(esp + 0x14) = float(fpu.pop());
-    enter(c, esp, eax, 0x92E9D9u);
+    enter(c, esp, eax, game::exe::fn::unitController::applySteering + 0x119);
     if (u8(eax) == 0) goto at92EA75;
     fpu.push(memory<float>(esp + 0x1C));
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x42CF10u, 0x92E9EEu);  // Geometry_AsinClamped
+    enter(c, esp, game::exe::fn::other::BSP_Geometry_AsinClamped, game::exe::fn::unitController::applySteering + 0x12E);  // Geometry_AsinClamped
     memory<float>(esp + 0xC) = float(fpu.pop());
     fpu.push(0.0);
     { const u32 bits = memory<u32>(esp + 0xC); x1 = {}; x1.u[0] = bits; }
@@ -118,10 +118,10 @@ void enter_92E8C0(Cpu& c) {
     x0 = x1;
     goto at92EA15;
 at92EA09:
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= x1.f[0];
 at92EA15:
-    if (!(x0.f[0] > memory<float>(0xD05AA8u))) goto at92EA73;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D05AA8))) goto at92EA73;
     x0 = {};
     if (!(x0.f[0] > x1.f[0])) goto at92EA30;
     memory<u32>(esp + 0xC) = 0xFFFFFFFFu;
@@ -134,13 +134,13 @@ at92EA30:
 at92EA45:
     fpu.push(memory<float>(esp + 0x10));
     fpu.push(memory<s32>(esp + 0xC));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD19628u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D19628));
     fpu[2] = fpu.sub(fpu[0], fpu[2]); fpu.drop();
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     fpu.push(memory<float>(esp + 0x68));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3DC0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3DC0));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
     memory<float>(esp + 0x10) = float(fpu.pop());
@@ -237,7 +237,7 @@ at92EAD3:
     fpu.push(memory<float>(esp + 0x3C));
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x54));
     memory<float>(esp + 0x48) = float(fpu.pop());
-    enter(c, esp, 0xC37E20u, 0x92EB94u);  // Dyn_Body_SetAngularVelocity
+    enter(c, esp, game::exe::fn::physics::setSpin, game::exe::fn::unitController::applySteering + 0x2D4);  // Dyn_Body_SetAngularVelocity
     edi = pop(c);
     esi = pop(c);
     esp += 0x58u;
@@ -245,7 +245,7 @@ at92EAD3:
 }
 
 x32::Rep rows[] = {
-    {0x92E8C0, "lanec_ships", "UnitController_ApplySteering", enter_92E8C0},
+    {s32(game::exe::fn::unitController::applySteering), "lanec_ships", "UnitController_ApplySteering", enter_92E8C0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -33,11 +33,11 @@ void prepareClass(Call& call) {
     LuaValue globals, classes;
     lua_cpp::getGlobals(reinterpret_cast<lua_cpp::LuaStateOwner*>(&theGame()->missionLua), &globals);
     lua_cpp::getByName(&globals, &classes, "VehicleClass");
-    const bool isKnown = thiscall<bool, 0xB661B0>(&classes);
+    const bool isKnown = thiscall<bool, ::game::exe::fn::luaObject::isTable>(&classes);
     for (int32_t k = 0; k < call.count(); ++k) {
         const int32_t number = call.integer(k);
         LuaValue entry, nation;
-        if (isKnown && thiscall<bool, 0xB661B0>(lua_cpp::getByIndex(&classes, &entry, number)) && thiscall<bool, 0xB66A60>(lua_cpp::getByName(&entry, &nation, "Race"))) {
+        if (isKnown && thiscall<bool, ::game::exe::fn::luaObject::isTable>(lua_cpp::getByIndex(&classes, &entry, number)) && thiscall<bool, ::game::exe::fn::mission::isWhole>(lua_cpp::getByName(&entry, &nation, "Race"))) {
             const int32_t race = lua_cpp::toInteger(&nation);
             needClassFor(number, race == 1 || race == 4 ? 1 : 0);
         }
@@ -71,8 +71,8 @@ void setLight(Call& call) {
         light.ambient = colourOf(table, "Ambient");
         light.diffuse = colourOf(table, "Diffuse");
         LuaValue horizontal, vertical;
-        light.horizontal = thiscall<float, 0xB66330>(lua_cpp::getByName(table, &horizontal, "HorizontalAngle"), 0.0f) * kRadians;
-        light.vertical = thiscall<float, 0xB66330>(lua_cpp::getByName(table, &vertical, "VerticalAngle"), 0.0f) * kRadians;
+        light.horizontal = thiscall<float, ::game::exe::fn::luaReference::getFloatOrDefault>(lua_cpp::getByName(table, &horizontal, "HorizontalAngle"), 0.0f) * kRadians;
+        light.vertical = thiscall<float, ::game::exe::fn::luaReference::getFloatOrDefault>(lua_cpp::getByName(table, &vertical, "VerticalAngle"), 0.0f) * kRadians;
     });
     ensureLight();
 }
@@ -114,7 +114,7 @@ template <void (*change)(const String&, int32_t), bool unload> void messageMap(C
 // ---- rules
 void disableBoatFormations(Call& call) { theGame()->noBoatFormations = call.boolean(0); }
 void columnsNearIslands(Call& call) { theGame()->columnsNearIslands = call.boolean(0); }
-void avoidAllShips(Call& call) { field<uint8_t>(cdecl_<void*, 0x424C40>(), 4) = call.boolean(0); }
+void avoidAllShips(Call& call) { field<uint8_t>(cdecl_<void*, ::game::exe::fn::settings::get>(), 4) = call.boolean(0); }
 
 // ---- kept scores and powerups
 void ignoreOwnLosses(Call&) { theGame()->scoring->ignoresOwnLosses = 1; }

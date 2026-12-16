@@ -18,7 +18,7 @@ void Game_ApplyCameraDisplaySettings(Game* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4DCDF0, "auto_camera_and_input", "Game_ApplyCameraDisplaySettings", GAME_MEMBER(Game_ApplyCameraDisplaySettings)},
+    {EXE_ROW(fn::camera::BSP_Game_ApplyCameraDisplaySettings), "auto_camera_and_input", "Game_ApplyCameraDisplaySettings", GAME_MEMBER(Game_ApplyCameraDisplaySettings)},
 };
 extern "C" const x32::Fn k3a_004DCDF0 = GAME_MEMBER(Game_ApplyCameraDisplaySettings); extern "C" void k3_004DCDF0(x32::Cpu& c) { k3a_004DCDF0(c); }   // K3 direct target
 const bool installed = install(rows);

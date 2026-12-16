@@ -262,18 +262,18 @@ void fill_native_damageable_fake_effect_rows(Object_30* first, Object_30* end, O
 }
 
 x32::Rep rows[] = {
-    {0x865E50, "auto_effects", "LIBINST_iterator_compare_low_byte", GAME_MEMBER(LIBINST_iterator_compare_low_byte)},
-    {0x865F50, "auto_effects", "effect_copy_matrix", GAME_MEMBER(effect_copy_matrix)},
-    {0x866030, "auto_effects", "LIBINST_word_array_at", GAME_MEMBER(LIBINST_word_array_at)},
-    {0x8671A0, "auto_effects", "EffectManager_FlushPendingDeletes", GAME_MEMBER(EffectManager_FlushPendingDeletes)},
-    {0x86CE10, "auto_effects", "EffectNamedRecord14Array_Reserve", GAME_MEMBER(EffectNamedRecord14Array_Reserve)},
-    {0x86EDD0, "auto_effects", "EffectComponentReferenceArray_Resize", GAME_MEMBER(EffectComponentReferenceArray_Resize)},
-    {0x871BD0, "auto_effects", "ParticleResourceCache_GetSingleton", GAME_STDCALL(ParticleResourceCache_GetSingleton)},
-    {0x873C80, "auto_effects", "EffectThunderStormInstance_Update", GAME_MEMBER(EffectThunderStormInstance_Update)},
-    {0x876DA0, "auto_effects", "DamageableClass_FindFirstEffectRow", GAME_MEMBER(DamageableClass_FindFirstEffectRow)},
-    {0x878820, "auto_effects", "copy_native_damageable_fake_effect_rows", GAME_CDECL(copy_native_damageable_fake_effect_rows)},
-    {0x8788D0, "auto_effects", "copy_backward_native_damageable_fake_effect_rows", GAME_CDECL(copy_backward_native_damageable_fake_effect_rows)},
-    {0x878C40, "auto_effects", "fill_native_damageable_fake_effect_rows", GAME_CDECL(fill_native_damageable_fake_effect_rows)},
+    {EXE_ROW(fn::effects::LIBINST_iterator_compare_low_byte), "auto_effects", "LIBINST_iterator_compare_low_byte", GAME_MEMBER(LIBINST_iterator_compare_low_byte)},
+    {EXE_ROW(fn::effects::effect_copy_matrix), "auto_effects", "effect_copy_matrix", GAME_MEMBER(effect_copy_matrix)},
+    {EXE_ROW(fn::effects::LIBINST_word_array_at), "auto_effects", "LIBINST_word_array_at", GAME_MEMBER(LIBINST_word_array_at)},
+    {EXE_ROW(fn::effects::EffectManager_FlushPendingDeletes), "auto_effects", "EffectManager_FlushPendingDeletes", GAME_MEMBER(EffectManager_FlushPendingDeletes)},
+    {EXE_ROW(fn::effects::EffectNamedRecord14Array_Reserve), "auto_effects", "EffectNamedRecord14Array_Reserve", GAME_MEMBER(EffectNamedRecord14Array_Reserve)},
+    {EXE_ROW(fn::effects::EffectComponentReferenceArray_Resize), "auto_effects", "EffectComponentReferenceArray_Resize", GAME_MEMBER(EffectComponentReferenceArray_Resize)},
+    {EXE_ROW(fn::effects::particleFiles), "auto_effects", "ParticleResourceCache_GetSingleton", GAME_STDCALL(ParticleResourceCache_GetSingleton)},
+    {EXE_ROW(fn::effects::EffectThunderStormInstance_Update), "auto_effects", "EffectThunderStormInstance_Update", GAME_MEMBER(EffectThunderStormInstance_Update)},
+    {EXE_ROW(fn::other::BSP_DamageableClass_FindFirstEffectRow), "auto_effects", "DamageableClass_FindFirstEffectRow", GAME_MEMBER(DamageableClass_FindFirstEffectRow)},
+    {EXE_ROW(fn::other::copy_native_damageable_fake_effect_rows_00878820), "auto_effects", "copy_native_damageable_fake_effect_rows", GAME_CDECL(copy_native_damageable_fake_effect_rows)},
+    {EXE_ROW(fn::other::copy_backward_native_damageable_fake_effect_rows), "auto_effects", "copy_backward_native_damageable_fake_effect_rows", GAME_CDECL(copy_backward_native_damageable_fake_effect_rows)},
+    {EXE_ROW(fn::other::fill_native_damageable_fake_effect_rows_00878c40), "auto_effects", "fill_native_damageable_fake_effect_rows", GAME_CDECL(fill_native_damageable_fake_effect_rows)},
 };
 extern "C" const x32::Fn k3a_00871BD0 = GAME_STDCALL(ParticleResourceCache_GetSingleton); extern "C" void k3_00871BD0(x32::Cpu& c) { k3a_00871BD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00878820 = GAME_CDECL(copy_native_damageable_fake_effect_rows); extern "C" void k3_00878820(x32::Cpu& c) { k3a_00878820(c); }   // K3 direct target

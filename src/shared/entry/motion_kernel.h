@@ -40,7 +40,7 @@ inline double FSin(float a) { double r; r = x32::asm_sin(a);
 inline double FCos(float a) { double r; r = x32::asm_cos(a);
 
  return r; }
-#else
+#elif defined(_MSC_VER)
 #pragma section(".x87t", read, execute)
 //                                                        fld [rcx]   fsin        fstp qword [rdx]  ret
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kFSin[] = {0xD9, 0x01, 0xD9, 0xFE, 0xDD, 0x1A, 0xC3, 0xCC};
@@ -49,6 +49,16 @@ using TrigFn = void (*)(const float*, double*);
 inline double Trig(const uint8_t* code, float a) { double r; reinterpret_cast<TrigFn>(reinterpret_cast<uintptr_t>(code))(&a, &r); return r; }
 inline double FSin(float a) { return Trig(kFSin, a); }
 inline double FCos(float a) { return Trig(kFCos, a); }
+#elif defined(__GNUC__) && defined(__x86_64__)
+// gcc/clang x64: the same bytes as kFSin / kFCos above, as naked functions with the Microsoft convention (rcx, rdx): the same instructions
+__attribute__((naked, ms_abi)) inline void TrigSin(const float*, double*) { __asm__(".byte 0xD9, 0x01, 0xD9, 0xFE, 0xDD, 0x1A, 0xC3"); }
+__attribute__((naked, ms_abi)) inline void TrigCos(const float*, double*) { __asm__(".byte 0xD9, 0x01, 0xD9, 0xFF, 0xDD, 0x1A, 0xC3"); }
+inline double FSin(float a) { double r; TrigSin(&a, &r); return r; }
+inline double FCos(float a) { double r; TrigCos(&a, &r); return r; }
+#else
+// no x87 (ARM, ...): the C library; may differ from fsin in the last bits (tolerance tests, not bit-equal)
+inline double FSin(float a) { return sin(static_cast<double>(a)); }
+inline double FCos(float a) { return cos(static_cast<double>(a)); }
 #endif
 
 __declspec(noinline) inline double RSlow(double x) {   // outside float's normal range: 24 bits, double's exponent

@@ -1,6 +1,7 @@
 // xnetwork605320_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork605320_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork605320 {
@@ -35,11 +36,11 @@ float Unknown_Owner168_ComputeWeightedScore(Unknown* self) {
             auto* result = callVirtual<Object_6*>(child_48, 136, {0});
             auto* entityPose_168 = self->entityPose_168.get();
             if (entityPose_168->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_168, result);
-            x = exe::Math_InterpolateClamped(0x3f666666, 0, 1.0f, 1.0f, entityPose_168->field_100 / result->field_E0) + 0.0f;
+            x = exe::Math_InterpolateClamped(s32(floatBits(0.9f)), 0, 1.0f, 1.0f, entityPose_168->field_100 / result->field_E0) + 0.0f;
         }
     }
     const float x_B54 = self->entityPose_168->field_B54;
-    if (0.0f > x_B54) x = exe::Math_InterpolateClamped(-0x437105CB, 0, 0x3db2b8c3, 1.0f, x_B54) + x;
+    if (0.0f > x_B54) x = exe::Math_InterpolateClamped(-0x437105CB, 0, s32(floatBits(0.08726647f)), 1.0f, x_B54) + x;
     if (!(callVirtualFloat(self->entityPose_168.get(), 14) > 1.0f)) return x;
     Vec3 place{};
     auto* result2 = callVirtual<Vec3*>(self->entityPose_168.get(), 13, {&place});
@@ -56,7 +57,7 @@ float Unknown_Owner168_ComputeWeightedScore(Unknown* self) {
     if (worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_1682, 0);
     auto* object = &entityPose_1682->world;
     const float x5 = entityPose_1682->world.field_14 * place.y + object->field_10 * place.x + object->field_18 * place.z;
-    const float x6 = exe::Math_InterpolateClamped(0x3c23d70a, 0, 0x3d4ccccd, 1.0f, x5) + x;
+    const float x6 = exe::Math_InterpolateClamped(s32(floatBits(0.01f)), 0, s32(floatBits(0.05f)), 1.0f, x5) + x;
     return x6;
 }
 
@@ -74,10 +75,10 @@ void enter_6065B0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x606040u, 0x6065B8u);  // HudPlaneEffectsScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Destruct, game::exe::fn::shared::fn_6065B0 + 0x8);  // HudPlaneEffectsScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at6065C8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x6065C5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_6065B0 + 0x15);  // _free
 at6065C8:
     eax = esi;
     esi = word4;
@@ -132,10 +133,10 @@ void enter_60C9B0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x42A830u, 0x60C9B8u);  // CameraMover_DestructBase
+    enter(c, entry - 4, game::exe::fn::camera::BSP_CameraMover_DestructBase, game::exe::fn::shared::fn_60C9B0 + 0x8);  // CameraMover_DestructBase
     if ((part<u8>(arg1, 0) & 1) == 0) goto at60C9C8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x60C9C5u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_60C9B0 + 0x15);  // _free_00bf6989
 at60C9C8:
     eax = esi;
     esi = word4;
@@ -151,10 +152,10 @@ void enter_60CA00(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x60C650u, 0x60CA08u);  // HudScreenSlot40_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudScreenSlot40_Destruct, game::exe::fn::shared::fn_60CA00 + 0x8);  // HudScreenSlot40_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at60CA18;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x60CA15u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_60CA00 + 0x15);  // _free
 at60CA18:
     eax = esi;
     esi = word4;
@@ -170,10 +171,10 @@ void enter_60D1A0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x60D130u, 0x60D1A8u);  // HudPlaneSpawnScreen_Destroy
+    enter(c, entry - 4, game::exe::fn::planes::BSP_HudPlaneSpawnScreen_Destroy, game::exe::fn::shared::fn_60D1A0 + 0x8);  // HudPlaneSpawnScreen_Destroy
     if ((part<u8>(arg1, 0) & 1) == 0) goto at60D1B8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x60D1B5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_60D1A0 + 0x15);  // _free
 at60D1B8:
     eax = esi;
     esi = word4;
@@ -260,10 +261,10 @@ void enter_60FFA0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x60FE50u, 0x60FFA8u);  // HudScoringScreen_Destroy
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudScoringScreen_Destroy, game::exe::fn::shared::fn_60FFA0 + 0x8);  // HudScoringScreen_Destroy
     if ((part<u8>(arg1, 0) & 1) == 0) goto at60FFB8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x60FFB5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_60FFA0 + 0x15);  // _free
 at60FFB8:
     eax = esi;
     esi = word4;
@@ -323,32 +324,34 @@ void* STL_Map_Subscript(Object_17* self, s32* key) {
 }
 
 x32::Rep rows[] = {
-    {0x605320, "lanec_network", "SessionMessage196_ScalarDelete", GAME_MEMBER(SessionMessage196_ScalarDelete)},
-    {0x6058A0, "lanec_network", "Unknown_Owner168_ComputeWeightedScore", GAME_MEMBER(Unknown_Owner168_ComputeWeightedScore)},
-    {0x606230, "lanec_network", "HudPlaneEffectsScreen_CollectChildrenNoOp", GAME_STDCALL(HudPlaneEffectsScreen_CollectChildrenNoOp)},
-    {0x6065B0, "lanec_network", "sub_6065B0", enter_6065B0},
-    {0x60C750, "lanec_network", "HudScreenSlot40_Register", GAME_MEMBER(HudScreenSlot40_Register)},
-    {0x60C760, "lanec_network", "HudScreenSlot40_UpdateNoOp", GAME_STDCALL(HudScreenSlot40_UpdateNoOp)},
-    {0x60C770, "lanec_network", "HudScreenSlot40_EnterNoOp", GAME_STDCALL(HudScreenSlot40_EnterNoOp)},
-    {0x60C780, "lanec_network", "HudScreenSlot40_Exit", GAME_MEMBER(HudScreenSlot40_Exit)},
-    {0x60C960, "lanec_network", "PlaneSpawnCamera_Slot130_ReturnZero", GAME_STDCALL(PlaneSpawnCamera_Slot130_ReturnZero)},
-    {0x60C9B0, "lanec_network", "sub_60C9B0", enter_60C9B0},
-    {0x60CA00, "lanec_network", "sub_60CA00", enter_60CA00},
-    {0x60D1A0, "lanec_network", "sub_60D1A0", enter_60D1A0},
-    {0x60D2C0, "lanec_network", "PleaseWaitScreen_IsSelfManaged", GAME_STDCALL(PleaseWaitScreen_IsSelfManaged)},
-    {0x60D560, "lanec_network", "PleaseWaitScreen_CollectChildren", GAME_MEMBER(PleaseWaitScreen_CollectChildren)},
-    {0x60D9F0, "lanec_network", "HudScoringScreen_OnWidgetFocus0C", GAME_STDCALL(HudScoringScreen_OnWidgetFocus0C)},
-    {0x60F0F0, "lanec_network", "STL_HudScoreRowVector_CopyForward", GAME_CDECL(STL_HudScoreRowVector_CopyForward)},
-    {0x60F170, "lanec_network", "STL_HudScoreRowVector_CopyBackward", GAME_CDECL(STL_HudScoreRowVector_CopyBackward)},
-    {0x60F500, "lanec_network", "STL_HudScoreRowVector_FillAssign", GAME_CDECL(STL_HudScoreRowVector_FillAssign)},
-    {0x60F8C0, "lanec_network", "STL_HudScoreRowVector_UninitializedFillThunk", GAME_MEMBER(STL_HudScoreRowVector_UninitializedFillThunk)},
-    {0x60F900, "lanec_network", "STL_HudScoreRowVector_DestroyRange", GAME_STDCALL(STL_HudScoreRowVector_DestroyRange)},
-    {0x60F960, "lanec_network", "STL_HudScoreRowVector_Erase", GAME_MEMBER(STL_HudScoreRowVector_Erase)},
-    {0x60FFA0, "lanec_network", "sub_60FFA0", enter_60FFA0},
-    {0x614FF0, "lanec_network", "STL_Tree_NodeConstruct", GAME_MEMBER(STL_Tree_NodeConstruct)},
-    {0x615950, "lanec_network", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
-    {0x6170F0, "lanec_network", "STL_Map_Subscript", GAME_MEMBER(STL_Map_Subscript)},
+    {EXE_ROW(fn::network::SessionMessage196_ScalarDelete), "lanec_network", "SessionMessage196_ScalarDelete", GAME_MEMBER(SessionMessage196_ScalarDelete)},
+    {EXE_ROW(fn::network::Unknown_Owner168_ComputeWeightedScore), "lanec_network", "Unknown_Owner168_ComputeWeightedScore", GAME_MEMBER(Unknown_Owner168_ComputeWeightedScore)},
+    {EXE_ROW(fn::network::HudPlaneEffectsScreen_CollectChildrenNoOp), "lanec_network", "HudPlaneEffectsScreen_CollectChildrenNoOp", GAME_STDCALL(HudPlaneEffectsScreen_CollectChildrenNoOp)},
+    {s32(game::exe::fn::shared::fn_6065B0), "lanec_network", "sub_6065B0", enter_6065B0},
+    {EXE_ROW(fn::network::HudScreenSlot40_Register), "lanec_network", "HudScreenSlot40_Register", GAME_MEMBER(HudScreenSlot40_Register)},
+    {EXE_ROW(fn::network::HudScreenSlot40_UpdateNoOp), "lanec_network", "HudScreenSlot40_UpdateNoOp", GAME_STDCALL(HudScreenSlot40_UpdateNoOp)},
+    {EXE_ROW(fn::network::HudScreenSlot40_EnterNoOp), "lanec_network", "HudScreenSlot40_EnterNoOp", GAME_STDCALL(HudScreenSlot40_EnterNoOp)},
+    {EXE_ROW(fn::network::HudScreenSlot40_Exit), "lanec_network", "HudScreenSlot40_Exit", GAME_MEMBER(HudScreenSlot40_Exit)},
+    {EXE_ROW(fn::network::PlaneSpawnCamera_Slot130_ReturnZero), "lanec_network", "PlaneSpawnCamera_Slot130_ReturnZero", GAME_STDCALL(PlaneSpawnCamera_Slot130_ReturnZero)},
+    {s32(game::exe::fn::shared::fn_60C9B0), "lanec_network", "sub_60C9B0", enter_60C9B0},
+    {s32(game::exe::fn::shared::fn_60CA00), "lanec_network", "sub_60CA00", enter_60CA00},
+    {s32(game::exe::fn::shared::fn_60D1A0), "lanec_network", "sub_60D1A0", enter_60D1A0},
+    {EXE_ROW(fn::network::PleaseWaitScreen_IsSelfManaged), "lanec_network", "PleaseWaitScreen_IsSelfManaged", GAME_STDCALL(PleaseWaitScreen_IsSelfManaged)},
+    {EXE_ROW(fn::network::PleaseWaitScreen_CollectChildren), "lanec_network", "PleaseWaitScreen_CollectChildren", GAME_MEMBER(PleaseWaitScreen_CollectChildren)},
+    {EXE_ROW(fn::network::HudScoringScreen_OnWidgetFocus0C), "lanec_network", "HudScoringScreen_OnWidgetFocus0C", GAME_STDCALL(HudScoringScreen_OnWidgetFocus0C)},
+    {EXE_ROW(fn::hud::STL_HudScoreRowVector_CopyForward), "lanec_network", "STL_HudScoreRowVector_CopyForward", GAME_CDECL(STL_HudScoreRowVector_CopyForward)},
+    {EXE_ROW(fn::network::STL_HudScoreRowVector_CopyBackward), "lanec_network", "STL_HudScoreRowVector_CopyBackward", GAME_CDECL(STL_HudScoreRowVector_CopyBackward)},
+    {EXE_ROW(fn::network::STL_HudScoreRowVector_FillAssign), "lanec_network", "STL_HudScoreRowVector_FillAssign", GAME_CDECL(STL_HudScoreRowVector_FillAssign)},
+    {EXE_ROW(fn::network::STL_HudScoreRowVector_UninitializedFillThunk), "lanec_network", "STL_HudScoreRowVector_UninitializedFillThunk", GAME_MEMBER(STL_HudScoreRowVector_UninitializedFillThunk)},
+    {EXE_ROW(fn::network::STL_HudScoreRowVector_DestroyRange), "lanec_network", "STL_HudScoreRowVector_DestroyRange", GAME_STDCALL(STL_HudScoreRowVector_DestroyRange)},
+    {EXE_ROW(fn::hud::STL_HudScoreRowVector_Erase), "lanec_network", "STL_HudScoreRowVector_Erase", GAME_MEMBER(STL_HudScoreRowVector_Erase)},
+    {s32(game::exe::fn::shared::fn_60FFA0), "lanec_network", "sub_60FFA0", enter_60FFA0},
+    {EXE_ROW(fn::other::STL_Tree_NodeConstruct_00614FF0), "lanec_network", "STL_Tree_NodeConstruct", GAME_MEMBER(STL_Tree_NodeConstruct)},
+    {EXE_ROW(fn::network::STL_Tree_BuyNode_615950), "lanec_network", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
+    {EXE_ROW(fn::script::STL_Map_Subscript_006170F0), "lanec_network", "STL_Map_Subscript", GAME_MEMBER(STL_Map_Subscript)},
 };
+extern "C" const x32::Fn k3a_0060F0F0 = GAME_CDECL(STL_HudScoreRowVector_CopyForward); extern "C" void k3_0060F0F0(x32::Cpu& c) { k3a_0060F0F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006170F0 = GAME_MEMBER(STL_Map_Subscript); extern "C" void k3_006170F0(x32::Cpu& c) { k3a_006170F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -6,6 +6,6 @@
 namespace game::xweapons8f0380e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }
 }

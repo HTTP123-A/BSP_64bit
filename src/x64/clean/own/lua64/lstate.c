@@ -107,7 +107,7 @@ static void close_state (lua_State *L) {
   luaC_freeall(L);  /* collect all objects */
   lua_assert(g->rootgc == obj2gco(L));
   lua_assert(g->strt.nuse == 0);
-  luaM_freearray(L, G(L)->strt.hash, G(L)->strt.size, TString * P32);
+  luaM_freearray(L, G(L)->strt.hash, G(L)->strt.size, P32P(TString));
   luaZ_freebuffer(L, &g->buff);
   freestack(L, L);
   lua_assert(g->totalbytes == sizeof(LG));

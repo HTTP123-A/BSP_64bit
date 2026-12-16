@@ -5,34 +5,34 @@
 #include "xai8fbce0e_types.h"
 
 namespace game::xai8fbce0e {
-constexpr u32 kTable_RobotConfig = 0xD17DC0;   // table of functions
-constexpr u32 kText_AimPeriodMax = 0xD17EBC;   // "AimPeriodMax"
-constexpr u32 kText_AimPeriodMin = 0xD17ECC;   // "AimPeriodMin"
-constexpr u32 kText_AngleErrBad = 0xD17E2C;   // "AngleErrBad"
-constexpr u32 kText_AngleErrMin = 0xD17E38;   // "AngleErrMin"
-constexpr u32 kText_AngleError = 0xD17EB0;   // "AngleError"
-constexpr u32 kText_BulletThrowMul = 0xD17DF8;   // "BulletThrowMul"
-constexpr u32 kText_DistErrBad = 0xD17E08;   // "DistErrBad"
-constexpr u32 kText_DistErrMax = 0xD17E14;   // "DistErrMax"
-constexpr u32 kText_DistErrMin = 0xD17E20;   // "DistErrMin"
-constexpr u32 kText_EngineRoomWeight = 0xD17E7C;   // "EngineRoomWeight"
-constexpr u32 kText_FueltankWeight = 0xD17E5C;   // "FueltankWeight"
-constexpr u32 kText_GoodRatio = 0xD17E44;   // "GoodRatio"
-constexpr u32 kText_MagazineWeight = 0xD17E6C;   // "MagazineWeight"
-constexpr u32 kText_SectionTargetChance = 0xD17E90;   // "SectionTargetChance"
-constexpr u32 kText_ShootRange = 0xD17EA4;   // "ShootRange"
-inline Ref<Object_7>& g_E199A0 = global<Ref<Object_7>>(0xE199A0);
+constexpr u32 kTable_RobotConfig = game::exe::var::rdata::rdata_D17DC0;   // table of functions
+constexpr u32 kText_AimPeriodMax = game::exe::var::text::AimPeriodMax;   // "AimPeriodMax"
+constexpr u32 kText_AimPeriodMin = game::exe::var::text::AimPeriodMin;   // "AimPeriodMin"
+constexpr u32 kText_AngleErrBad = game::exe::var::text::AngleErrBad;   // "AngleErrBad"
+constexpr u32 kText_AngleErrMin = game::exe::var::text::AngleErrMin;   // "AngleErrMin"
+constexpr u32 kText_AngleError = game::exe::var::text::AngleError;   // "AngleError"
+constexpr u32 kText_BulletThrowMul = game::exe::var::text::BulletThrowMul;   // "BulletThrowMul"
+constexpr u32 kText_DistErrBad = game::exe::var::text::DistErrBad;   // "DistErrBad"
+constexpr u32 kText_DistErrMax = game::exe::var::text::DistErrMax;   // "DistErrMax"
+constexpr u32 kText_DistErrMin = game::exe::var::text::DistErrMin;   // "DistErrMin"
+constexpr u32 kText_EngineRoomWeight = game::exe::var::text::EngineRoomWeight;   // "EngineRoomWeight"
+constexpr u32 kText_FueltankWeight = game::exe::var::text::FueltankWeight;   // "FueltankWeight"
+constexpr u32 kText_GoodRatio = game::exe::var::text::GoodRatio;   // "GoodRatio"
+constexpr u32 kText_MagazineWeight = game::exe::var::text::MagazineWeight;   // "MagazineWeight"
+constexpr u32 kText_SectionTargetChance = game::exe::var::text::SectionTargetChance;   // "SectionTargetChance"
+constexpr u32 kText_ShootRange = game::exe::var::text::ShootRange;   // "ShootRange"
+inline Ref<Object_7>& g_E199A0 = global<Ref<Object_7>>(game::exe::var::skills::spot);
 namespace exe {
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline bool Gun_TargetInFireWindow(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<bool>(k3_0085A9A0, 0x85A9A0, self, {a1, a2, a3, a4}); }
-inline s32 TurningGun_AimToRestAngles(Word self) { return callVia<s32>(k3_0085AD00, 0x85AD00, self); }
-inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, 0x8FBC80, self, {a1}); }
-inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(0x927F10, 0, {a1}); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline bool Gun_TargetInFireWindow(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<bool>(k3_0085A9A0, game::exe::fn::weapons::BSP_Gun_TargetInFireWindow, self, {a1, a2, a3, a4}); }
+inline s32 TurningGun_AimToRestAngles(Word self) { return callVia<s32>(k3_0085AD00, game::exe::fn::weapons::BSP_TurningGun_AimToRestAngles, self); }
+inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, game::exe::fn::weapons::BSP_GunBot_Attach, self, {a1}); }
+inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(game::exe::fn::entity::isComputerPlayer, 0, {a1}); }
 }
 }

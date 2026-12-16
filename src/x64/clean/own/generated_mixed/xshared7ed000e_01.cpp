@@ -61,13 +61,13 @@ bool function_7F8D60(Object_9* self, s32 arg1) {
 
 // 8036F0
 s32 recon_default_style() {
-    if (g_F874DC & 1) return 0xf874cc;
-    global<u32>(0xF874DC) |= 1;
+    if (g_F874DC & 1) return s32(game::exe::var::units::defaultColour);
+    global<u32>(game::exe::var::data::data_F874DC) |= 1;
     g_F874CC = 0.0f;
     g_F874D0 = 0.0f;
     g_F874D4 = 0.0f;
     g_F874D8 = 1.0f;
-    return 0xf874cc;
+    return s32(game::exe::var::units::defaultColour);
 }
 
 // 804EE0
@@ -118,18 +118,18 @@ void enter_80F6F0(Cpu& c) { enterPrivate(c, 1, [&] { return function_80F6F0(inco
 void enter_80F700(Cpu& c) { enterPrivate(c, 1, [&] { return function_80F700(incoming<EntityPath*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7ED000, "auto_mixed", "plane_squadron_noop", GAME_STDCALL(plane_squadron_noop)},
-    {0x7EE0E0, "auto_mixed", "function_7EE0E0", GAME_MEMBER(function_7EE0E0)},
-    {0x7EF450, "auto_mixed", "function_7EF450", GAME_MEMBER(function_7EF450)},
-    {0x7EF6F0, "auto_mixed", "LeaderPromotionMessage_Write", GAME_MEMBER(LeaderPromotionMessage_Write)},
-    {0x7F8920, "auto_mixed", "function_7F8920", GAME_MEMBER(function_7F8920)},
-    {0x7F8D60, "auto_mixed", "function_7F8D60", GAME_MEMBER(function_7F8D60)},
-    {0x8036F0, "auto_mixed", "recon_default_style", GAME_STDCALL(recon_default_style)},
-    {0x804EE0, "auto_mixed", "function_804EE0", GAME_MEMBER(function_804EE0)},
-    {0x805950, "auto_mixed", "function_805950", GAME_MEMBER(function_805950)},
-    {0x80F6E0, "auto_mixed", "function_80F6E0", enter_80F6E0},
-    {0x80F6F0, "auto_mixed", "function_80F6F0", enter_80F6F0},
-    {0x80F700, "auto_mixed", "function_80F700", enter_80F700},
+    {EXE_ROW(fn::mixed::plane_squadron_noop), "auto_mixed", "plane_squadron_noop", GAME_STDCALL(plane_squadron_noop)},
+    {EXE_ROW(fn::mixed::function_7EE0E0), "auto_mixed", "function_7EE0E0", GAME_MEMBER(function_7EE0E0)},
+    {EXE_ROW(fn::mixed::function_7EF450), "auto_mixed", "function_7EF450", GAME_MEMBER(function_7EF450)},
+    {EXE_ROW(fn::mixed::LeaderPromotionMessage_Write), "auto_mixed", "LeaderPromotionMessage_Write", GAME_MEMBER(LeaderPromotionMessage_Write)},
+    {EXE_ROW(fn::mission::profileWritten), "auto_mixed", "function_7F8920", GAME_MEMBER(function_7F8920)},
+    {EXE_ROW(fn::script::hasCheckpointCall), "auto_mixed", "function_7F8D60", GAME_MEMBER(function_7F8D60)},
+    {EXE_ROW(fn::mixed::recon_default_style), "auto_mixed", "recon_default_style", GAME_STDCALL(recon_default_style)},
+    {EXE_ROW(fn::mixed::function_804EE0), "auto_mixed", "function_804EE0", GAME_MEMBER(function_804EE0)},
+    {EXE_ROW(fn::mixed::function_805950), "auto_mixed", "function_805950", GAME_MEMBER(function_805950)},
+    {s32(game::exe::fn::shared::fn_80F6E0), "auto_mixed", "function_80F6E0", enter_80F6E0},
+    {s32(game::exe::fn::shared::fn_80F6F0), "auto_mixed", "function_80F6F0", enter_80F6F0},
+    {s32(game::exe::fn::shared::fn_80F700), "auto_mixed", "function_80F700", enter_80F700},
 };
 extern "C" const x32::Fn k3a_007F8D60 = GAME_MEMBER(function_7F8D60); extern "C" void k3_007F8D60(x32::Cpu& c) { k3a_007F8D60(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -22,8 +22,8 @@ s32 TMPL_RefPtrArray_AtGrow(RefCountedPointerArray* self, s32 index) {
 }
 
 x32::Rep rows[] = {
-    {0x547250, "auto_weapons", "function_547250", GAME_MEMBER(function_547250)},
-    {0x5472D0, "auto_weapons", "TMPL_RefPtrArray_AtGrow", GAME_MEMBER(TMPL_RefPtrArray_AtGrow)},
+    {EXE_ROW(fn::weapons::fn_547250), "auto_weapons", "function_547250", GAME_MEMBER(function_547250)},
+    {EXE_ROW(fn::other::TMPL_RefPtrArray_AtGrow_005472d0), "auto_weapons", "TMPL_RefPtrArray_AtGrow", GAME_MEMBER(TMPL_RefPtrArray_AtGrow)},
 };
 const bool installed = install(rows);
 }  // namespace

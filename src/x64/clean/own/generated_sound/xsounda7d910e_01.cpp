@@ -86,12 +86,12 @@ RetainedSoundChannel* RetainedSoundChannel_ScalarDeleteUnderwater(RetainedSoundC
 }
 
 x32::Rep rows[] = {
-    {0xA7D910, "auto_sound", "SoundListenerTable_Resize", GAME_MEMBER(SoundListenerTable_Resize)},
-    {0xA7DA40, "auto_sound", "RetainedSoundChannel_ConstructAir", GAME_MEMBER(RetainedSoundChannel_ConstructAir)},
-    {0xA7DB20, "auto_sound", "RetainedSoundChannel_ScalarDeleteAir", GAME_MEMBER(RetainedSoundChannel_ScalarDeleteAir)},
-    {0xA7DB80, "auto_sound", "RetainedSoundChannel_ConstructScaledAir", GAME_MEMBER(RetainedSoundChannel_ConstructScaledAir)},
-    {0xA7DCD0, "auto_sound", "RetainedSoundChannel_ConstructUnderwater", GAME_MEMBER(RetainedSoundChannel_ConstructUnderwater)},
-    {0xA7DDB0, "auto_sound", "RetainedSoundChannel_ScalarDeleteUnderwater", GAME_MEMBER(RetainedSoundChannel_ScalarDeleteUnderwater)},
+    {EXE_ROW(fn::sound::BSP_SoundListenerTable_Resize), "auto_sound", "SoundListenerTable_Resize", GAME_MEMBER(SoundListenerTable_Resize)},
+    {EXE_ROW(fn::sound::RetainedSoundChannel_ConstructAir), "auto_sound", "RetainedSoundChannel_ConstructAir", GAME_MEMBER(RetainedSoundChannel_ConstructAir)},
+    {EXE_ROW(fn::sound::RetainedSoundChannel_ScalarDeleteAir), "auto_sound", "RetainedSoundChannel_ScalarDeleteAir", GAME_MEMBER(RetainedSoundChannel_ScalarDeleteAir)},
+    {EXE_ROW(fn::sound::RetainedSoundChannel_ConstructScaledAir), "auto_sound", "RetainedSoundChannel_ConstructScaledAir", GAME_MEMBER(RetainedSoundChannel_ConstructScaledAir)},
+    {EXE_ROW(fn::sound::RetainedSoundChannel_ConstructUnderwater), "auto_sound", "RetainedSoundChannel_ConstructUnderwater", GAME_MEMBER(RetainedSoundChannel_ConstructUnderwater)},
+    {EXE_ROW(fn::sound::RetainedSoundChannel_ScalarDeleteUnderwater), "auto_sound", "RetainedSoundChannel_ScalarDeleteUnderwater", GAME_MEMBER(RetainedSoundChannel_ScalarDeleteUnderwater)},
 };
 extern "C" const x32::Fn k3a_00A7D910 = GAME_MEMBER(SoundListenerTable_Resize); extern "C" void k3_00A7D910(x32::Cpu& c) { k3a_00A7D910(c); }   // K3 direct target
 const bool installed = install(rows);

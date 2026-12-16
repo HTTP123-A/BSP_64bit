@@ -173,7 +173,7 @@ DebugFeatureOwner* DebugFeatureOwner_ConstructEmpty(DebugFeatureOwner* self) {
     self->field_4 = 0;
     self->field_8 = 0;
     self->field_C = 0;
-    exe::NativeString_Assign(&self->field_10, 0xce3a0c);
+    exe::NativeString_Assign(&self->field_10, s32(game::exe::var::strings::empty));
     self->field_18 = 0;
     self->field_1C = 0;
     self->field_20 = 0;
@@ -196,17 +196,17 @@ void TypeInfo_InitializeRoot(TypeInfo* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBE2C50, "auto_mixed", "FrameJobPoolBase_ScalarDelete", GAME_MEMBER(FrameJobPoolBase_ScalarDelete)},
-    {0xBE2DA0, "auto_mixed", "FrameJobPool_StopWorkers", GAME_MEMBER(FrameJobPool_StopWorkers)},
-    {0xBE2EA0, "auto_mixed", "FrameJobPool_WorkerMain", GAME_MEMBER(FrameJobPool_WorkerMain)},
-    {0xBE3040, "auto_mixed", "FrameJobPool_Construct", GAME_MEMBER(FrameJobPool_Construct)},
-    {0xBE30C0, "auto_mixed", "FrameJobPool_Destroy", GAME_MEMBER(FrameJobPool_Destroy)},
-    {0xBE3110, "auto_mixed", "FrameJobPool_WakeWorkers", GAME_MEMBER(FrameJobPool_WakeWorkers)},
-    {0xBE31E0, "auto_mixed", "FrameJobPool_ScalarDelete", GAME_MEMBER(FrameJobPool_ScalarDelete)},
-    {0xBE8210, "auto_mixed", "DebugFeatureOwner_ResetBase", GAME_MEMBER(DebugFeatureOwner_ResetBase)},
-    {0xBE8230, "auto_mixed", "DebugFeatureLock_ResetBase", GAME_MEMBER(DebugFeatureLock_ResetBase)},
-    {0xBE94F0, "auto_mixed", "DebugFeatureOwner_ConstructEmpty", GAME_MEMBER(DebugFeatureOwner_ConstructEmpty)},
-    {0xBEA780, "auto_mixed", "TypeInfo_InitializeRoot", GAME_MEMBER(TypeInfo_InitializeRoot)},
+    {EXE_ROW(fn::mixed::FrameJobPoolBase_ScalarDelete), "auto_mixed", "FrameJobPoolBase_ScalarDelete", GAME_MEMBER(FrameJobPoolBase_ScalarDelete)},
+    {EXE_ROW(fn::app::BSP_FrameJobPool_StopWorkers), "auto_mixed", "FrameJobPool_StopWorkers", GAME_MEMBER(FrameJobPool_StopWorkers)},
+    {EXE_ROW(fn::mixed::FrameJobPool_WorkerMain), "auto_mixed", "FrameJobPool_WorkerMain", GAME_MEMBER(FrameJobPool_WorkerMain)},
+    {EXE_ROW(fn::app::BSP_FrameJobPool_Construct), "auto_mixed", "FrameJobPool_Construct", GAME_MEMBER(FrameJobPool_Construct)},
+    {EXE_ROW(fn::app::BSP_FrameJobPool_Destroy), "auto_mixed", "FrameJobPool_Destroy", GAME_MEMBER(FrameJobPool_Destroy)},
+    {EXE_ROW(fn::ocean::BSP_FrameJobPool_WakeWorkers), "auto_mixed", "FrameJobPool_WakeWorkers", GAME_MEMBER(FrameJobPool_WakeWorkers)},
+    {EXE_ROW(fn::mixed::FrameJobPool_ScalarDelete), "auto_mixed", "FrameJobPool_ScalarDelete", GAME_MEMBER(FrameJobPool_ScalarDelete)},
+    {EXE_ROW(fn::mixed::DebugFeatureOwner_ResetBase), "auto_mixed", "DebugFeatureOwner_ResetBase", GAME_MEMBER(DebugFeatureOwner_ResetBase)},
+    {EXE_ROW(fn::mixed::DebugFeatureLock_ResetBase), "auto_mixed", "DebugFeatureLock_ResetBase", GAME_MEMBER(DebugFeatureLock_ResetBase)},
+    {EXE_ROW(fn::mixed::DebugFeatureOwner_ConstructEmpty), "auto_mixed", "DebugFeatureOwner_ConstructEmpty", GAME_MEMBER(DebugFeatureOwner_ConstructEmpty)},
+    {EXE_ROW(fn::scene::rootType), "auto_mixed", "TypeInfo_InitializeRoot", GAME_MEMBER(TypeInfo_InitializeRoot)},
 };
 extern "C" const x32::Fn k3a_00BE2DA0 = GAME_MEMBER(FrameJobPool_StopWorkers); extern "C" void k3_00BE2DA0(x32::Cpu& c) { k3a_00BE2DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE3040 = GAME_MEMBER(FrameJobPool_Construct); extern "C" void k3_00BE3040(x32::Cpu& c) { k3a_00BE3040(c); }   // K3 direct target

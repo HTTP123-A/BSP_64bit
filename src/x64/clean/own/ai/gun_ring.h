@@ -92,7 +92,7 @@ void scoreDistance(GunRing* ring);                                           // 
 void scoreGuns(GunRing* ring);
 void scoreThreats(GunRing* ring, float seconds);
 void scoreCourse(GunRing* ring, float seconds);
-inline float damageOf(const Unit* unit, FireCase* fire) { return callFloat(0x95EB40, unit, {fire}); }
-inline bool isLedByPlayer(const Ship* ship) { return callVia<bool>(k3_00778890, 0x778890, ship); }                                     // ?
-inline void look(GunRing* ring, float seconds) { call(0x9F1BC0, ring, {seconds}); }                                    // where the target is, what kind of fight
+inline float damageOf(const Unit* unit, FireCase* fire) { return callFloat(::game::exe::fn::unit::expectedDamage, unit, {fire}); }
+inline bool isLedByPlayer(const Ship* ship) { return callVia<bool>(k3_00778890, ::game::exe::fn::entity::isOccupantOwner, ship); }                                     // ?
+inline void look(GunRing* ring, float seconds) { call(::game::exe::fn::shipAi::approachFrameState, ring, {seconds}); }                                    // where the target is, what kind of fight
 }  // namespace game::ai

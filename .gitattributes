@@ -1,0 +1,3 @@
+# merge: line tables take both sides' lines (tools/build/gen.py runs name_generated.py dedupe + exe_names.py check after a merge)
+src/game/exe/exe.tsv merge=union
+src/x64/k3/batches.txt merge=union

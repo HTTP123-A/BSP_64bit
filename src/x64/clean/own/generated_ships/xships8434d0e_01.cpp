@@ -381,7 +381,7 @@ void Shipyard_CreateLaunchedUnit(Shipyard* self, Object_19* object) {
     }
     auto* entity_30 = object->entity_30.get();
     at<float>(&matrix.field_40, 20) = 0.0f;
-    exe::Entity_IssueCommand(entity_30, 0xE08F80u, &matrix.field_40, 1);
+    exe::Entity_IssueCommand(entity_30, game::exe::var::ai::followPath, &matrix.field_40, 1);
     exe::Observer_RegisterPair(object->entity_30, &self->field_10);
     const s32 number = object->entity_30->number;
     const s32 value = s32(addressOf(freeLiveHangar) - self->field_780.field_4.address) >> 4;
@@ -401,12 +401,12 @@ void Shipyard_CreateLaunchedUnit(Shipyard* self, Object_19* object) {
 }
 
 x32::Rep rows[] = {
-    {0x8434D0, "auto_ships", "Shipyard_CountIdleSlots", GAME_MEMBER(Shipyard_CountIdleSlots)},
-    {0x8436F0, "auto_ships", "Shipyard_ChangeSlotEquipment", GAME_MEMBER(Shipyard_ChangeSlotEquipment)},
-    {0x8437D0, "auto_ships", "Shipyard_ApplySpawnMessage", GAME_MEMBER(Shipyard_ApplySpawnMessage)},
-    {0x844A10, "auto_ships", "Shipyard_PickLaunchSlotPose", GAME_MEMBER(Shipyard_PickLaunchSlotPose)},
-    {0x844D60, "auto_ships", "Shipyard_ChangeSlotClass", GAME_MEMBER(Shipyard_ChangeSlotClass)},
-    {0x844FC0, "auto_ships", "Shipyard_CreateLaunchedUnit", GAME_MEMBER(Shipyard_CreateLaunchedUnit)},
+    {EXE_ROW(fn::ships::BSP_Shipyard_CountIdleSlots), "auto_ships", "Shipyard_CountIdleSlots", GAME_MEMBER(Shipyard_CountIdleSlots)},
+    {EXE_ROW(fn::shipyard::changeSlotEquipment), "auto_ships", "Shipyard_ChangeSlotEquipment", GAME_MEMBER(Shipyard_ChangeSlotEquipment)},
+    {EXE_ROW(fn::shipyard::applySpawnMessage), "auto_ships", "Shipyard_ApplySpawnMessage", GAME_MEMBER(Shipyard_ApplySpawnMessage)},
+    {EXE_ROW(fn::ships::Shipyard_PickLaunchSlotPose), "auto_ships", "Shipyard_PickLaunchSlotPose", GAME_MEMBER(Shipyard_PickLaunchSlotPose)},
+    {EXE_ROW(fn::shipyard::changeSlotClass), "auto_ships", "Shipyard_ChangeSlotClass", GAME_MEMBER(Shipyard_ChangeSlotClass)},
+    {EXE_ROW(fn::ships::BSP_Shipyard_CreateLaunchedUnit), "auto_ships", "Shipyard_CreateLaunchedUnit", GAME_MEMBER(Shipyard_CreateLaunchedUnit)},
 };
 extern "C" const x32::Fn k3a_008434D0 = GAME_MEMBER(Shipyard_CountIdleSlots); extern "C" void k3_008434D0(x32::Cpu& c) { k3a_008434D0(c); }   // K3 direct target
 const bool installed = install(rows);

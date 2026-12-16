@@ -111,11 +111,11 @@ void LuaStateOwner_Destruct(LuaStateOwner* self) {
 // ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
-    {0xB6D1B0, "auto_script", "LuaScriptCache_BuildCompressed", GAME_REGISTERS(LuaScriptCache_BuildCompressed)},
-    {0xB8A040, "auto_script", "TrackItem_GetTypeDescriptor", GAME_STDCALL(TrackItem_GetTypeDescriptor)},
-    {0xB922C0, "auto_script", "CompactTrackItem_GetTypeDescriptor", GAME_STDCALL(CompactTrackItem_GetTypeDescriptor)},
-    {0xBD20A0, "auto_script", "String_SplitNonemptyOnByte", GAME_REGISTERS(String_SplitNonemptyOnByte)},
-    {0xBD4270, "auto_script", "LuaStateOwner_Destruct", GAME_MEMBER(LuaStateOwner_Destruct)},
+    {EXE_ROW(fn::script::BSP_LuaScriptCache_BuildCompressed), "auto_script", "LuaScriptCache_BuildCompressed", GAME_REGISTERS(LuaScriptCache_BuildCompressed)},
+    {EXE_ROW(fn::scene::typeTrack), "auto_script", "TrackItem_GetTypeDescriptor", GAME_STDCALL(TrackItem_GetTypeDescriptor)},
+    {EXE_ROW(fn::scene::typePackedTrack), "auto_script", "CompactTrackItem_GetTypeDescriptor", GAME_STDCALL(CompactTrackItem_GetTypeDescriptor)},
+    {EXE_ROW(fn::other::BSP_String_SplitNonemptyOnByte), "auto_script", "String_SplitNonemptyOnByte", GAME_REGISTERS(String_SplitNonemptyOnByte)},
+    {EXE_ROW(fn::mission::storageBaseEnd), "auto_script", "LuaStateOwner_Destruct", GAME_MEMBER(LuaStateOwner_Destruct)},
 };
 extern "C" const x32::Fn k3a_00BD20A0 = GAME_REGISTERS(String_SplitNonemptyOnByte); extern "C" void k3_00BD20A0(x32::Cpu& c) { k3a_00BD20A0(c); }   // K3 direct target
 const bool installed = install(rows);

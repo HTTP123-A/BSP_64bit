@@ -1,7 +1,9 @@
 // supply.cpp - places where reinforcements come from: what they have in stock by the mission file, and what of it can be ordered now.
 #include "units.h"
 #include <cstdio>
+#include "../exe/addresses.h"
 
+namespace units { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace units {
 namespace {
 struct Stock { s32 type, count, squadSize; };                             // type: number of the unit class; count -1 = without end
@@ -29,12 +31,12 @@ void readStock(List<Stock>& stock, const Properties* list, int& i) {
         if (!one) return;
         const Stock item{one->number("Type", 0), one->number("Count", 0), one->number("SquadSize", kUsualSquad)};
         if (item.count == 0 || item.type == 0) continue;
-        if (call<s32>(calls::kGameMode, theGame()) != kMenuScene) classOf(item.type);
+        if (call<s32>(exe::fn::session::gameMode, theGame()) != kMenuScene) classOf(item.type);
         stock.append(item);
     }
 }
 void activate(SupplySite* site) {
-    call(calls::kActivate, site);
+    call(exe::fn::unitOwnerEntity::activateAndRegister, site);
     const Properties* said = site->scene->properties.get();
     site->maxPlanes = said->number("maxPlanes", kUsualPlanes);
     site->maxShips = said->number("maxShips", kUsualShips);
@@ -47,7 +49,7 @@ void activate(SupplySite* site) {
 }
 
 // ---- what can be ordered
-bool isOutOfWork(const SupplySite* site, Kind building) { return site->headquarters && call<bool>(calls::kHasFailedPart, site->headquarters, {building}); }
+bool isOutOfWork(const SupplySite* site, Kind building) { return site->headquarters && call<bool>(exe::fn::units::hasFailedPart, site->headquarters, {building}); }
 // The player's own choice of ship stands first, without end, if the site has any of its kind
 UnitClass* chosenClass(bool isAsked) {
     const Game& game = *theGame();
@@ -56,7 +58,7 @@ UnitClass* chosenClass(bool isAsked) {
 s32 numberOf(const UnitClass* type) { return static_cast<s32>(x32::m32(addressOf(type) + 0x70)); }
 List<Stock>* available(const SupplySite* site, List<Stock>* to, bool isJapan, bool withChoice) {
     to->construct();
-    if (const auto* owner = call<const Entity*>(calls::kOwner, site, {1}); owner && !owner->isActive()) return to;
+    if (const auto* owner = call<const Entity*>(exe::fn::entity::ancestor, site, {1}); owner && !owner->isActive()) return to;
     const UnitClass* chosen = chosenClass(withChoice);
     const bool noShips = isOutOfWork(site, Kind::Shipyard), noPlanes = isOutOfWork(site, Kind::Airfield);
     bool hasChosenKind = false;

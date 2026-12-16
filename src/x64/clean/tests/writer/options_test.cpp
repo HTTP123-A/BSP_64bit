@@ -162,7 +162,7 @@ void options() {
         World world(r);
         run(0x8D9150, 0);
         std::string s = say("%d\n", game::global<s32>(::game::exe::var::mission::unitTableCount));
-        for (u32 i = 0; i < 23; ++i) { const u32 at = ::game::exe::vtable::Unit + 16 * i; s += say("%s %s %.9g\n", x32::m32(at) ? x32::gp<char>(x32::m32(at)) : "", x32::m32(at + 4) ? x32::gp<char>(x32::m32(at + 4)) : "", game::global<float>(at + 8)); }
+        for (u32 i = 0; i < 23; ++i) { const u32 at = ::game::exe::var::mission::unitPairs + 16 * i; s += say("%s %s %.9g\n", x32::m32(at) ? x32::gp<char>(x32::m32(at)) : "", x32::m32(at + 4) ? x32::gp<char>(x32::m32(at + 4)) : "", game::global<float>(at + 8)); }
         return s;
     });
     compare("constructLanguage", 0x8D5890, 40, [](Run& run, Random& r) { World world(r); auto *to = fresh<Language>(), *from = fresh<Language>(); *from = someLanguage(r); run(0x8D5890, to, {from}); languages().append(*to); return showLanguages(); });

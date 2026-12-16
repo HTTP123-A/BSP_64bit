@@ -370,7 +370,7 @@ void TacticalLibraryPreview_SetupEnvironment(TacticalLibraryPreview* self) {
     sceneEnvironmentBlock.field_40 = 1.0f;
     if (value_44 == 0) {
         const s32 value_48 = sceneEnvironmentBlock.field_48;
-        if (value_48 != 0) std::memcpy(pointer<void>(value_48), pointer<void>(0xCE3A0Cu), 0u);
+        if (value_48 != 0) std::memcpy(pointer<void>(value_48), pointer<void>(game::exe::var::strings::empty), 0u);
     }
     else {
         const s32 value_482 = sceneEnvironmentBlock.field_48;
@@ -407,7 +407,7 @@ void TacticalLibraryPreview_SetupEnvironment(TacticalLibraryPreview* self) {
     }
     self->atmosphere_4BC.address = addressOf(construct2);
     exe::SkyBox_SetRotationDegrees(exe::Atmosphere_GetSkyBox(construct2), 7e+01f);
-    exe::SkyBox_SetLuminance(exe::Atmosphere_GetSkyBox(self->atmosphere_4BC), 0x3f4ccccd);
+    exe::SkyBox_SetLuminance(exe::Atmosphere_GetSkyBox(self->atmosphere_4BC), s32(floatBits(0.8f)));
     callVirtual(g_F8D394.get(), 72);
     string3.destroy();
     exe::SceneRecordHeader_Destruct(&sceneEnvironmentBlock);
@@ -424,7 +424,7 @@ void TacticalLibraryScreen_RefreshUnlockRows(TacticalLibraryScreen* self, s32 ar
         auto* inst = exe::STL_inst(listbox, i);
         auto* result = callVirtual<Object_17*>(inst, 10 /* GetCurrentNodeName */);
         s32 value_4 = result->field_4;
-        if (value_4 == 0) value_4 = 0xe18d78;
+        if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
         const s32 result2 = exe::function_BF8417(value_4);
         if (result2 != -1 && result2 != 99999) {
             const s32 view = self->view;
@@ -504,16 +504,16 @@ void TMPL_Rec2C_Destroy(Object_22* object) {
 }
 
 x32::Rep rows[] = {
-    {0x501A50, "auto_menu", "TMPL_Rec6C_CopyConstruct", GAME_MEMBER(TMPL_Rec6C_CopyConstruct)},
-    {0x501E10, "auto_menu", "TMPL_Copy_N6C", GAME_CDECL(TMPL_Copy_N6C)},
-    {0x501EA0, "auto_menu", "TMPL_CopyBackward_N6C", GAME_CDECL(TMPL_CopyBackward_N6C)},
-    {0x5020A0, "auto_menu", "AwardRecord_Destroy", GAME_MEMBER(AwardRecord_Destroy)},
-    {0x502110, "auto_menu", "AwardRecord_ConstructList", GAME_MEMBER(AwardRecord_ConstructList)},
-    {0x502480, "auto_menu", "TacticalLibraryPreview_SetupEnvironment", GAME_MEMBER(TacticalLibraryPreview_SetupEnvironment)},
-    {0x503250, "auto_menu", "TacticalLibraryScreen_RefreshUnlockRows", GAME_MEMBER(TacticalLibraryScreen_RefreshUnlockRows)},
-    {0x504870, "auto_menu", "TMPL_RefPtrArray_PushBack", GAME_MEMBER(TMPL_RefPtrArray_PushBack)},
-    {0x504A20, "auto_menu", "function_504A20", GAME_CDECL(function_504A20)},
-    {0x504AF0, "auto_menu", "TMPL_Rec2C_Destroy", GAME_STDCALL(TMPL_Rec2C_Destroy)},
+    {EXE_ROW(fn::other::TMPL_Rec6C_CopyConstruct_00501a50), "auto_menu", "TMPL_Rec6C_CopyConstruct", GAME_MEMBER(TMPL_Rec6C_CopyConstruct)},
+    {EXE_ROW(fn::other::TMPL_Copy_N6C_00501e10), "auto_menu", "TMPL_Copy_N6C", GAME_CDECL(TMPL_Copy_N6C)},
+    {EXE_ROW(fn::menu::TMPL_CopyBackward_N6C), "auto_menu", "TMPL_CopyBackward_N6C", GAME_CDECL(TMPL_CopyBackward_N6C)},
+    {EXE_ROW(fn::other::BSP_AwardRecord_Destroy), "auto_menu", "AwardRecord_Destroy", GAME_MEMBER(AwardRecord_Destroy)},
+    {EXE_ROW(fn::other::BSP_AwardRecord_ConstructList), "auto_menu", "AwardRecord_ConstructList", GAME_MEMBER(AwardRecord_ConstructList)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryPreview_SetupEnvironment), "auto_menu", "TacticalLibraryPreview_SetupEnvironment", GAME_MEMBER(TacticalLibraryPreview_SetupEnvironment)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_RefreshUnlockRows), "auto_menu", "TacticalLibraryScreen_RefreshUnlockRows", GAME_MEMBER(TacticalLibraryScreen_RefreshUnlockRows)},
+    {EXE_ROW(fn::other::TMPL_RefPtrArray_PushBack_00504870), "auto_menu", "TMPL_RefPtrArray_PushBack", GAME_MEMBER(TMPL_RefPtrArray_PushBack)},
+    {EXE_ROW(fn::menu::fn_504A20), "auto_menu", "function_504A20", GAME_CDECL(function_504A20)},
+    {EXE_ROW(fn::menu::TMPL_Rec2C_Destroy), "auto_menu", "TMPL_Rec2C_Destroy", GAME_STDCALL(TMPL_Rec2C_Destroy)},
 };
 extern "C" const x32::Fn k3a_00501A50 = GAME_MEMBER(TMPL_Rec6C_CopyConstruct); extern "C" void k3_00501A50(x32::Cpu& c) { k3a_00501A50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00501E10 = GAME_CDECL(TMPL_Copy_N6C); extern "C" void k3_00501E10(x32::Cpu& c) { k3a_00501E10(c); }   // K3 direct target

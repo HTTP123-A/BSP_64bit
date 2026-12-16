@@ -90,10 +90,10 @@ const Group vertexGroup("vertices", [] { makeRenderWorld(true); testVertices(); 
 u32 colour(Random& r) { const u32 c = block(r, 16); for (u32 i = 0; i < 4; ++i) number(c + 4 * i) = r.number(0, 1); return c; }
 void testLines() {
     static const u32 table = makeTable({{45, "line", "vvww"}});
-    const auto start = [] { global<u32>(render::calls::kRenderer) = thing(table); at(0xE188A8) = addressOf(keep(16)); };
+    const auto start = [] { global<u32>(::game::exe::var::mission::renderer) = thing(table); at(0xE188A8) = addressOf(keep(16)); };
     start();
     static const u32 game = addressOf(keep(0x2000));
-    const auto world = [] { global<u32>(render::calls::kRenderer) = thing(table); at(0xE188A8) = game; at(game + 0x19FC) = makeNode(); };
+    const auto world = [] { global<u32>(::game::exe::var::mission::renderer) = thing(table); at(0xE188A8) = game; at(game + 0x19FC) = makeNode(); };
     for (u32 f : {0x85F990u, 0x85FB70u, 0x85FB30u, 0x85FFF0u}) check("line", f, 40, 0, {}, [=](Run& run, Random& r) {
         world();
         const u32 a = colour(r), b = colour(r), from = block(r, 12), to = block(r, 12);
@@ -115,7 +115,7 @@ const Group lineGroup("lines", [] { makeRenderWorld(); testLines(); });
 void testBuffers() {
     static const u32 rendererTable = makeTable({{17, "forgetLayout", "Tw"}});
     static const u32 cardTable = makeTable({{2, "release", "w"}, {11, "lock", "wwwxw", [](Call& c) { *c.at<u32>(4) = 0x1234; }}, {12, "unlock", "w"}});
-    const auto world = [] { global<u32>(render::calls::kRenderer) = thing(rendererTable); };
+    const auto world = [] { global<u32>(::game::exe::var::mission::renderer) = thing(rendererTable); };
     replaceCalls({{0xB3E730, "", ""}, {0xB60790, "makeLayout", "Tw"}});
     const auto declaration = [](Random& r) {
         const u32 d = thing(kinds.counted, 2);
@@ -171,7 +171,7 @@ const Group cardGroup("card", [] { makeRenderWorld(true); testCard(); });
 
 // ---- lights in scenes, sections
 void testScenes() {
-    replaceCalls({{0xB83700, "insert", "Txi"}, {0xB83E50, "erase", "Ti"}, {0xB6F440, "endNode", "T"}, {render::calls::kReleaseNode, "releaseNode", "T"}});
+    replaceCalls({{0xB83700, "insert", "Txi"}, {0xB83E50, "erase", "Ti"}, {0xB6F440, "endNode", "T"}, {::game::exe::fn::effects::endNode, "releaseNode", "T"}});
     static const u32 childTable = makeTable({{20, "enter", "Tww"}, {21, "leave", "Tww"}});
     const auto light = [](Random& r, u32 scene) {
         const u32 l = thing(kinds.node);
@@ -191,7 +191,7 @@ void testScenes() {
     check("destructSection", 0xB86420, 100, 0, {}, [=](Run& run, Random& r) { run(0xB86420, section(r)); });
     static const u32 streamTable = makeTable({{0, "deleteStream", "T"}, {9, "declarationOf", "T", [](Call& c) { c.leave(c.self() + 0x100); }}});
     static const u32 rendererTable = makeTable({{16, "layoutOf", "i", [](Call& c) { note("count of streams", {at(c.word(1) + 16)}); c.leave(0x4444); }}});
-    check("rebuildLayout", 0xB865A0, 100, 0, {}, [=](Run& run, Random& r) { global<u32>(render::calls::kRenderer) = thing(rendererTable); Section* s = section(r); for (auto& stream : s->streams) if (stream) at(stream.address) = streamTable; const u32 g = thing(kinds.counted); at(g + 0x64) = thing(streamTable, 2); run(0xB865A0, s, {g}); });
+    check("rebuildLayout", 0xB865A0, 100, 0, {}, [=](Run& run, Random& r) { global<u32>(::game::exe::var::mission::renderer) = thing(rendererTable); Section* s = section(r); for (auto& stream : s->streams) if (stream) at(stream.address) = streamTable; const u32 g = thing(kinds.counted); at(g + 0x64) = thing(streamTable, 2); run(0xB865A0, s, {g}); });
 }
 const Group sceneGroup("scenes", [] { makeRenderWorld(true); testScenes(); });
 }  // namespace
@@ -203,7 +203,7 @@ void testPasses() {
     static const u32 madeTable = makeTable({{1, "", "w"}, {2, "", "w"}, {4, "getFunction", "wxx", [](Call& c) { if (c.word(2)) std::memset(c.at<u8>(2), 7, *c.at<u32>(3)); else *c.at<u32>(3) = 24; }}});
     static const u32 queryTable = makeTable({{2, "release", "w"}, {6, "issue", "ww", [](Call& c) { c.leave(at(c.word(1) + 8)); }}, {7, "getData", "wwww", [](Call& c) { c.leave(at(c.word(1) + 8)); }}});
     static const u32 rendererTable = makeTable({{10, "forgetQuery", "Tw"}, {25, "loadTexture", "sw", [](Call& c) { c.leave(thing(kinds.counted)); }}, {65, "", "", [](Call& c) { c.leave(c.self() + 0x100); }}});
-    const auto world = [](Random& r) { const u32 x = addressOf(make(0x1E00)); at(x) = rendererTable; at(x + 0x1A10) = thing(cardTable); global<u8>(x + 0x13D) = static_cast<u8>(r.below(2)); global<u32>(render::calls::kRenderer) = x; };
+    const auto world = [](Random& r) { const u32 x = addressOf(make(0x1E00)); at(x) = rendererTable; at(x + 0x1A10) = thing(cardTable); global<u8>(x + 0x13D) = static_cast<u8>(r.below(2)); global<u32>(::game::exe::var::mission::renderer) = x; };
     replaceCalls({{0xB3E730, "", ""}, {0xB268C0, "forgetPixelShader", "Tw"}, {0xB268A0, "forgetVertexShader", "Tw"}, {0xB26500, "shareStates", "Tw", [](Call& c) { c.leave(c.word(1)); }}, {0xB265C0, "shareThirds", "Tw", [](Call& c) { c.leave(c.word(1)); }}, {0xB26680, "shareSamplers", "Tw", [](Call& c) { c.leave(c.word(1)); }}});
     struct Pair { u32 a, b; };
     struct Three { u32 a, b, c; };

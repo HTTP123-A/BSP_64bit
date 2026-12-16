@@ -2,6 +2,7 @@
 #pragma once
 #include "nodes.h"
 #include "../shared/mesh_streams.h"
+#include "../exe/addresses.h"
 
 namespace game {
 struct Section {                                                          // a run of triangles with one material
@@ -45,21 +46,20 @@ static_assert(offsetof(Mesh, vertices) == offsetof(mesh_streams::Slots, inside) 
 static_assert(offsetof(Mesh, sphereKnown) == 0x80 && offsetof(Mesh, sphere) == 0x84 && offsetof(Mesh, boxKnown) == 0x94 && offsetof(Mesh, weightMaps) == 0xB0);
 
 inline constexpr u32 kTriangleList = 4;
-inline constexpr u32 kNewSection = 0x533FA0, kAppendSection = 0xB73C60, kClearSections = 0xB73C10, kSetMeshStream = 0xB73BB0, kMeshMemory = 0xB73B60, kMeshConstruct = 0xB73D70;
 inline void letGo(CountedObject* object) { if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->users)) == 0) callVirtual(object, 0); }
 template <class T> void change(Counted<T>& place, T* to) { if (place.get() != to) place.set(to); }
 
 // a section while it is made: appendTo() hands it over
 class NewSection {
 public:
-    NewSection() : section_(call<Section*>(kNewSection, 0)) { section_->kind = kTriangleList; }
+    NewSection() : section_(call<Section*>(::game::exe::fn::menu::createSection, 0)) { section_->kind = kTriangleList; }
     Section* operator->() const { return section_; }
     void setMaterial(CountedObject* m) { change(section_->material, m); }
     void setLayout(CountedObject* l) { change(section_->layout, l); }
     void addStream(CountedObject* s) { Counted<CountedObject>& place = section_->streams[section_->streamCount++]; place.address = 0; place.set(s); }
-    void appendTo(Mesh* mesh) { call(kAppendSection, mesh, {section_}); letGo(reinterpret_cast<CountedObject*>(section_)); }
+    void appendTo(Mesh* mesh) { call(::game::exe::fn::menu::appendSection, mesh, {section_}); letGo(reinterpret_cast<CountedObject*>(section_)); }
 private:
     Section* section_;
 };
-inline Mesh* newMesh() { auto* memory = call<Mesh*>(kMeshMemory, sizeof(Mesh)); return memory ? call<Mesh*>(kMeshConstruct, memory) : nullptr; }
+inline Mesh* newMesh() { auto* memory = call<Mesh*>(::game::exe::fn::menu::allocateMesh, sizeof(Mesh)); return memory ? call<Mesh*>(::game::exe::fn::menu::constructMesh, memory) : nullptr; }
 }  // namespace game

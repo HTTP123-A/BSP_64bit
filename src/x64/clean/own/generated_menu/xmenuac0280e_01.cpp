@@ -13,7 +13,7 @@ void GuiSection_ReadProperties(GuiSection* self, Object_2* object) {
     string.characters.address = 0;
     callVirtual(object, 3, {0, kText_Value, 2, &self->field_F4, 2, 0});
     callVirtual(object, 3, {0, kText_StartAngle, 2, &self->field_F8, 2, 0});
-    callVirtual(object, 3, {0, kText_Texture, 0, &string, 0, 0xce3a0c});
+    callVirtual(object, 3, {0, kText_Texture, 0, &string, 0, s32(game::exe::var::strings::empty)});
     callVirtual(object, 3, {0, kText_ClockWise, 3, &self->field_10C, 3, 1});
     callVirtual(object, 3, {0, kText_TextureAngle, 2, &self->field_FC, 2, 0});
     callVirtual(object, 3, {0, kText_U0, 2, &self->field_100, 2, 0});
@@ -397,17 +397,17 @@ Object_36* GuiProgbar_WriteQuad(GuiProgbar* self, Object_36* object, Object_37* 
 }
 
 x32::Rep rows[] = {
-    {0xAC0280, "auto_menu", "GuiSection_ReadProperties", GAME_MEMBER(GuiSection_ReadProperties)},
-    {0xAC06C0, "auto_menu", "GuiWidget_MeasurePaddedRelativeBounds", GAME_REGISTERS(GuiWidget_MeasurePaddedRelativeBounds)},
-    {0xAC2DE0, "auto_menu", "GuiLine_ReadProperties", GAME_MEMBER(GuiLine_ReadProperties)},
-    {0xAC3570, "auto_menu", "FontRegistry_FindByName", GAME_MEMBER(FontRegistry_FindByName)},
-    {0xAC3610, "auto_menu", "FontRegistry_ReloadPaths", GAME_MEMBER(FontRegistry_ReloadPaths)},
-    {0xAC3690, "auto_menu", "FontRegistry_Construct", GAME_MEMBER(FontRegistry_Construct)},
-    {0xAC36F0, "auto_menu", "FontRegistry_Destroy", GAME_MEMBER(FontRegistry_Destroy)},
-    {0xAC59A0, "auto_menu", "GuiLayer_AcquireCameraStore", GAME_MEMBER(GuiLayer_AcquireCameraStore)},
-    {0xAC6FD0, "auto_menu", "GuiGroup_ReadProperties", GAME_MEMBER(GuiGroup_ReadProperties)},
-    {0xAC6FE0, "auto_menu", "GuiWidget_DescribeProperties", GAME_MEMBER(GuiWidget_DescribeProperties)},
-    {0xAC7930, "auto_menu", "GuiProgbar_WriteQuad", GAME_MEMBER(GuiProgbar_WriteQuad)},
+    {EXE_ROW(fn::menu::GuiSection_ReadProperties), "auto_menu", "GuiSection_ReadProperties", GAME_MEMBER(GuiSection_ReadProperties)},
+    {EXE_ROW(fn::hud::BSP_GuiWidget_MeasurePaddedRelativeBounds), "auto_menu", "GuiWidget_MeasurePaddedRelativeBounds", GAME_REGISTERS(GuiWidget_MeasurePaddedRelativeBounds)},
+    {EXE_ROW(fn::menu::GuiLine_ReadProperties), "auto_menu", "GuiLine_ReadProperties", GAME_MEMBER(GuiLine_ReadProperties)},
+    {EXE_ROW(fn::menu::findFont), "auto_menu", "FontRegistry_FindByName", GAME_MEMBER(FontRegistry_FindByName)},
+    {EXE_ROW(fn::hud::BSP_FontRegistry_ReloadPaths), "auto_menu", "FontRegistry_ReloadPaths", GAME_MEMBER(FontRegistry_ReloadPaths)},
+    {EXE_ROW(fn::menu::FontRegistry_Construct), "auto_menu", "FontRegistry_Construct", GAME_MEMBER(FontRegistry_Construct)},
+    {EXE_ROW(fn::menu::FontRegistry_Destroy), "auto_menu", "FontRegistry_Destroy", GAME_MEMBER(FontRegistry_Destroy)},
+    {EXE_ROW(fn::menu::GuiLayer_AcquireCameraStore), "auto_menu", "GuiLayer_AcquireCameraStore", GAME_MEMBER(GuiLayer_AcquireCameraStore)},
+    {EXE_ROW(fn::menu::GuiGroup_ReadProperties), "auto_menu", "GuiGroup_ReadProperties", GAME_MEMBER(GuiGroup_ReadProperties)},
+    {EXE_ROW(fn::menu::GuiWidget_DescribeProperties), "auto_menu", "GuiWidget_DescribeProperties", GAME_MEMBER(GuiWidget_DescribeProperties)},
+    {EXE_ROW(fn::menu::GuiProgbar_WriteQuad), "auto_menu", "GuiProgbar_WriteQuad", GAME_MEMBER(GuiProgbar_WriteQuad)},
 };
 extern "C" const x32::Fn k3a_00AC06C0 = GAME_REGISTERS(GuiWidget_MeasurePaddedRelativeBounds); extern "C" void k3_00AC06C0(x32::Cpu& c) { k3a_00AC06C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AC3610 = GAME_MEMBER(FontRegistry_ReloadPaths); extern "C" void k3_00AC3610(x32::Cpu& c) { k3a_00AC3610(c); }   // K3 direct target

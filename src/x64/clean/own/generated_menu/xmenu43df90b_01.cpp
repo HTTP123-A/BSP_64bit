@@ -14,7 +14,7 @@ void enter_43DF90(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC5F678u;
+    word8 = game::exe::fn::eh::BSP_HudObserverSet_Construct_0043df90;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -30,11 +30,11 @@ void enter_43DF90(Cpu& c) {
     eax = entry + 8;
     word1C = eax;
     word4 = ebx;
-    enter(c, entry - 0x1C, 0x43DCA0u, 0x43DFC7u);
+    enter(c, entry - 0x1C, game::exe::fn::other::fn_43DCA0, game::exe::fn::hud::BSP_HudObserverSet_Construct_0043df90 + 0x37);
     ecx = entry + 4;
     word1C = ecx;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x43DCA0u, 0x43DFD3u);
+    enter(c, entry - 0x1C, game::exe::fn::other::fn_43DCA0, game::exe::fn::hud::BSP_HudObserverSet_Construct_0043df90 + 0x43);
     ecx = wordC;
     memory<u8>(esi + 0x18) = u8(u8(ebx));
     eax = esi;
@@ -45,7 +45,7 @@ void enter_43DF90(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x43DF90, "auto_menu", "HudObserverSet_Construct", enter_43DF90},
+    {s32(game::exe::fn::hud::BSP_HudObserverSet_Construct_0043df90), "auto_menu", "HudObserverSet_Construct", enter_43DF90},
 };
 const bool installed = install(rows);
 }  // namespace

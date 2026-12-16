@@ -157,7 +157,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
         const s32 value_34C = self->field_34C;
         Object_20* child_1CC{};
         if (value_34C == 0) {
-            exe::GuiText_SetLocalisedCString(self->guiText_170, 0, 0xceed40, 1);
+            exe::GuiText_SetLocalisedCString(self->guiText_170, 0, s32(game::exe::var::rdata::rdata_CEED40), 1);
             exe::HudSupportManager_LayoutNameLabel(self, 0);
             child_1CC = self->field_1CC.get();
             child_7C = nullptr;
@@ -529,7 +529,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x674B80, "auto_menu", "HudSupportManagerScreen_Enter", GAME_MEMBER(HudSupportManagerScreen_Enter)},
+    {EXE_ROW(fn::menu::HudSupportManagerScreen_Enter), "auto_menu", "HudSupportManagerScreen_Enter", GAME_MEMBER(HudSupportManagerScreen_Enter)},
 };
 const bool installed = install(rows);
 }  // namespace

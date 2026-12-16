@@ -143,8 +143,8 @@ NetworkConsoleSend* NetworkConsoleSend_Construct(NetworkConsoleSend* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA3B870, "auto_network", "NetworkConsoleSend_ResetForSocket", GAME_MEMBER(NetworkConsoleSend_ResetForSocket)},
-    {0xA3D060, "auto_network", "NetworkConsoleSend_Construct", GAME_MEMBER(NetworkConsoleSend_Construct)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_ResetForSocket), "auto_network", "NetworkConsoleSend_ResetForSocket", GAME_MEMBER(NetworkConsoleSend_ResetForSocket)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_Construct), "auto_network", "NetworkConsoleSend_Construct", GAME_MEMBER(NetworkConsoleSend_Construct)},
 };
 extern "C" const x32::Fn k3a_00A3D060 = GAME_MEMBER(NetworkConsoleSend_Construct); extern "C" void k3_00A3D060(x32::Cpu& c) { k3a_00A3D060(c); }   // K3 direct target
 const bool installed = install(rows);

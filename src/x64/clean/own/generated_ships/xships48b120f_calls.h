@@ -5,23 +5,23 @@
 #include "xships48b120f_types.h"
 
 namespace game::xships48b120f {
-inline float& g_F8758C = global<float>(0xF8758C);
-inline float& g_F87590 = global<float>(0xF87590);
-inline float& g_F87594 = global<float>(0xF87594);
+inline float& g_F8758C = global<float>(game::exe::var::data::data_F8758C);
+inline float& g_F87590 = global<float>(game::exe::var::data::data_F87590);
+inline float& g_F87594 = global<float>(game::exe::var::data::data_F87594);
 namespace exe {
-inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(0xB6DA70, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline u32 RandomThreads_NextU32(Word self) { return callVia<u32>(k3_00BD2FC0, 0xBD2FC0, self); }
-inline Object_20* function_428260(Word self) { return call<Object_20*>(0x428260, self); }
-inline s32 SceneNode_InvalidateSubtreePose(Word self) { return call<s32>(0x42ED50, self); }
-inline Object_6* function_484F10(Word self, Word a1, Word a2, Word a3) { return callVia<Object_6*>(k3_00484F10, 0x484F10, self, {a1, a2, a3}); }
-inline s32 SoldierEntity_SpawnMuzzleEffect(Word self, Word a1) { return call<s32>(0x48A1E0, self, {a1}); }
-inline s32 Soldier_StartAnimation(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x4B0F80, self, {a1, a2, a3}); }
-inline s32 CameraPath_SampleWorld(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_007B03C0, 0x7B03C0, self, {a1, a2, a3, a4}); }
-inline s32 Matrix_OrthonormalizeFromRowYThenZ(Word self) { return call<s32>(0x85DAD0, self); }
-inline s32 PointEffect_StopChildren(Word self) { return call<s32>(0x867B10, self); }
-inline float Landscape_ForwardLocalHeight(Word self, Word a1, Word a2) { return callFloatVia(k3_0087FA20, 0x87FA20, self, {a1, a2}); }
-inline Vec3* Landscape_ForwardLocalNormal(Word self, Word a1, Word a2, Word a3) { return callVia<Vec3*>(k3_0087FB90, 0x87FB90, self, {a1, a2, a3}); }
-inline s32 MissionEntity_Kill(Word self, Word a1) { return callVia<s32>(k3_00926D90, 0x926D90, self, {a1}); }
+inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::node::setVisibility, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline u32 RandomThreads_NextU32(Word self) { return callVia<u32>(k3_00BD2FC0, game::exe::fn::random::bits, self); }
+inline Object_20* function_428260(Word self) { return callVia<Object_20*>(k3_00428260, game::exe::fn::ships::fn_428260, self); }
+inline s32 SceneNode_InvalidateSubtreePose(Word self) { return call<s32>(game::exe::fn::entity::forgetWorld, self); }
+inline Object_6* function_484F10(Word self, Word a1, Word a2, Word a3) { return callVia<Object_6*>(k3_00484F10, game::exe::fn::ships::fn_484F10, self, {a1, a2, a3}); }
+inline s32 SoldierEntity_SpawnMuzzleEffect(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_SoldierEntity_SpawnMuzzleEffect, self, {a1}); }
+inline s32 Soldier_StartAnimation(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::soldier::plays, self, {a1, a2, a3}); }
+inline s32 CameraPath_SampleWorld(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_007B03C0, game::exe::fn::camera::BSP_CameraPath_SampleWorld, self, {a1, a2, a3, a4}); }
+inline s32 Matrix_OrthonormalizeFromRowYThenZ(Word self) { return call<s32>(game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, self); }
+inline s32 PointEffect_StopChildren(Word self) { return call<s32>(game::exe::fn::pointEffect::stopAllParts, self); }
+inline float Landscape_ForwardLocalHeight(Word self, Word a1, Word a2) { return callFloatVia(k3_0087FA20, game::exe::fn::ocean::BSP_Landscape_ForwardLocalHeight, self, {a1, a2}); }
+inline Vec3* Landscape_ForwardLocalNormal(Word self, Word a1, Word a2, Word a3) { return callVia<Vec3*>(k3_0087FB90, game::exe::fn::ocean::BSP_Landscape_ForwardLocalNormal, self, {a1, a2, a3}); }
+inline s32 MissionEntity_Kill(Word self, Word a1) { return callVia<s32>(k3_00926D90, game::exe::fn::entity::remove, self, {a1}); }
 }
 }

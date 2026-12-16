@@ -187,18 +187,18 @@ SessionMessage* SessionMessage_AIRBASE_SLOTSTATUSSYNC_Construct(SessionMessage* 
 }
 
 x32::Rep rows[] = {
-    {0x762E00, "auto_network", "SessionMessage_PLANE_CONTROLFACTOR_Write", GAME_MEMBER(SessionMessage_PLANE_CONTROLFACTOR_Write)},
-    {0x762E90, "auto_network", "SessionMessage_PLANE_CONTROLFACTOR_Read", GAME_MEMBER(SessionMessage_PLANE_CONTROLFACTOR_Read)},
-    {0x762F20, "auto_network", "SessionMessage_PLANE_HIT_Write", GAME_MEMBER(SessionMessage_PLANE_HIT_Write)},
-    {0x763040, "auto_network", "SessionMessage_PLANE_PCMDLASTTIME_Write", GAME_MEMBER(SessionMessage_PLANE_PCMDLASTTIME_Write)},
-    {0x7630B0, "auto_network", "SessionMessage_PLANE_PCMDLASTTIME_Read", GAME_MEMBER(SessionMessage_PLANE_PCMDLASTTIME_Read)},
-    {0x763140, "auto_network", "SessionMessage_AIRBASE_SETSLOT_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SETSLOT_Construct)},
-    {0x7631A0, "auto_network", "SessionMessage_AIRBASE_LAUNCHSLOT_Construct", GAME_MEMBER(SessionMessage_AIRBASE_LAUNCHSLOT_Construct)},
-    {0x763210, "auto_network", "SessionMessage_AIRBASE_LAUNCHSLOT_IsType", GAME_STDCALL(SessionMessage_AIRBASE_LAUNCHSLOT_IsType)},
-    {0x763260, "auto_network", "SessionMessage_AIRBASE_LAUNCHSLOT_Write", GAME_MEMBER(SessionMessage_AIRBASE_LAUNCHSLOT_Write)},
-    {0x7632C0, "auto_network", "SessionMessage_AIRBASE_LAUNCHSLOT_Read", GAME_MEMBER(SessionMessage_AIRBASE_LAUNCHSLOT_Read)},
-    {0x763320, "auto_network", "SessionMessage_AIRBASE_CHANGESLOTSTATUS_Construct", GAME_MEMBER(SessionMessage_AIRBASE_CHANGESLOTSTATUS_Construct)},
-    {0x763380, "auto_network", "SessionMessage_AIRBASE_SLOTSTATUSSYNC_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SLOTSTATUSSYNC_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CONTROLFACTOR_Write), "auto_network", "SessionMessage_PLANE_CONTROLFACTOR_Write", GAME_MEMBER(SessionMessage_PLANE_CONTROLFACTOR_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CONTROLFACTOR_Read), "auto_network", "SessionMessage_PLANE_CONTROLFACTOR_Read", GAME_MEMBER(SessionMessage_PLANE_CONTROLFACTOR_Read)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_HIT_Write), "auto_network", "SessionMessage_PLANE_HIT_Write", GAME_MEMBER(SessionMessage_PLANE_HIT_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_PCMDLASTTIME_Write), "auto_network", "SessionMessage_PLANE_PCMDLASTTIME_Write", GAME_MEMBER(SessionMessage_PLANE_PCMDLASTTIME_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_PCMDLASTTIME_Read), "auto_network", "SessionMessage_PLANE_PCMDLASTTIME_Read", GAME_MEMBER(SessionMessage_PLANE_PCMDLASTTIME_Read)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SETSLOT_Construct_763140), "auto_network", "SessionMessage_AIRBASE_SETSLOT_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SETSLOT_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_LAUNCHSLOT_Construct), "auto_network", "SessionMessage_AIRBASE_LAUNCHSLOT_Construct", GAME_MEMBER(SessionMessage_AIRBASE_LAUNCHSLOT_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_LAUNCHSLOT_IsType), "auto_network", "SessionMessage_AIRBASE_LAUNCHSLOT_IsType", GAME_STDCALL(SessionMessage_AIRBASE_LAUNCHSLOT_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_LAUNCHSLOT_Write), "auto_network", "SessionMessage_AIRBASE_LAUNCHSLOT_Write", GAME_MEMBER(SessionMessage_AIRBASE_LAUNCHSLOT_Write)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_LAUNCHSLOT_Read), "auto_network", "SessionMessage_AIRBASE_LAUNCHSLOT_Read", GAME_MEMBER(SessionMessage_AIRBASE_LAUNCHSLOT_Read)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_CHANGESLOTSTATUS_Construc), "auto_network", "SessionMessage_AIRBASE_CHANGESLOTSTATUS_Construct", GAME_MEMBER(SessionMessage_AIRBASE_CHANGESLOTSTATUS_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SLOTSTATUSSYNC_Construct), "auto_network", "SessionMessage_AIRBASE_SLOTSTATUSSYNC_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SLOTSTATUSSYNC_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

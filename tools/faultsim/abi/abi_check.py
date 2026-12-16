@@ -134,7 +134,7 @@ for t, why in sorted(cross.items()):
     if t in asserts and r64 and r64[2] and r32 and asserts[t] in (r32[0], r64[0]) and r32[0] != r64[0]: rows.append(('SIZE', sev, t, where, 'static_assert %d; 32-bit layout %d, x64 layout %d (%s)' % (asserts[t], r32[0], r64[0], 'does not compile in x64: latent, breaks when ported' if asserts[t] == r32[0] else 'the exe reads 32-bit offsets')))
 # BYVAL: rows of our C++ and exe.tsv signatures
 for p, s in files.items():          # rows: the functions a Rep table or REPLACE() of the SAME file names
-    rowfn = {m[1].split('::')[-1] for m in re.finditer(r'\{\s*0x[0-9A-Fa-f]+\s*,\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*(?:&)?([\w:]+)\s*\}', s)} | set(re.findall(r'\bREPLACE\s*\(\s*0x[0-9A-Fa-f]+\s*,\s*\w+\s*,\s*(\w+)\s*\)', s))
+    rowfn = {m[1].split('::')[-1] for m in re.finditer(r'\{\s*(?:0x[0-9A-Fa-f]+|EXE_ROW\(\s*[\w:]+\s*\))\s*,\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*(?:&)?([\w:]+)\s*\}', s)} | set(re.findall(r'\bREPLACE\s*\(\s*0x[0-9A-Fa-f]+\s*,\s*\w+\s*,\s*(\w+)\s*\)', s))
     if not rowfn: continue
     for m in re.finditer(r'\b(\w+)\s*\(([^()]*)\)\s*(?:const\s*)?\{', s):
         if m[1] not in rowfn: continue

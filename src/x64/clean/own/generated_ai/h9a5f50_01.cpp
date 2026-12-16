@@ -109,7 +109,7 @@ void BotApproachDepthCharge_Update(BotApproachDepthCharge* self, float seconds) 
 }
 
 x32::Rep rows[] = {
-    {0x9A5F50, "auto_ai", "BotApproachDepthCharge_Update", GAME_MEMBER(BotApproachDepthCharge_Update)},
+    {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_Update), "auto_ai", "BotApproachDepthCharge_Update", GAME_MEMBER(BotApproachDepthCharge_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

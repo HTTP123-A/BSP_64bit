@@ -112,17 +112,17 @@ void SessionMessage_LANDFORT_EFFECT_Read(SessionMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x743D90, "auto_network", "function_743D90", GAME_MEMBER(function_743D90)},
-    {0x743DB0, "auto_network", "SessionMessage_LANDFORT_CREATE_Construct", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Construct)},
-    {0x743E30, "auto_network", "SessionMessage_LANDFORT_CREATE_Destruct", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Destruct)},
-    {0x7447C0, "auto_network", "SessionMessage_LANDFORT_CREATE_IsType", GAME_STDCALL(SessionMessage_LANDFORT_CREATE_IsType)},
-    {0x7447F0, "auto_network", "SessionMessage_LANDFORT_CREATE_Write", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Write)},
-    {0x744830, "auto_network", "SessionMessage_LANDFORT_CREATE_Read", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Read)},
-    {0x744870, "auto_network", "SessionMessage_LANDFORT_EFFECT_Construct", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_Construct)},
-    {0x7448B0, "auto_network", "SessionMessage_LANDFORT_EFFECT_ConstructWithPoint", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_ConstructWithPoint)},
-    {0x744900, "auto_network", "SessionMessage_LANDFORT_EFFECT_IsType", GAME_STDCALL(SessionMessage_LANDFORT_EFFECT_IsType)},
-    {0x744920, "auto_network", "SessionMessage_LANDFORT_EFFECT_Write", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_Write)},
-    {0x744990, "auto_network", "SessionMessage_LANDFORT_EFFECT_Read", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_Read)},
+    {EXE_ROW(fn::network::function_743D90), "auto_network", "function_743D90", GAME_MEMBER(function_743D90)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_CREATE_Construct), "auto_network", "SessionMessage_LANDFORT_CREATE_Construct", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_CREATE_Destruct), "auto_network", "SessionMessage_LANDFORT_CREATE_Destruct", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_CREATE_IsType), "auto_network", "SessionMessage_LANDFORT_CREATE_IsType", GAME_STDCALL(SessionMessage_LANDFORT_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_CREATE_Write), "auto_network", "SessionMessage_LANDFORT_CREATE_Write", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_CREATE_Read), "auto_network", "SessionMessage_LANDFORT_CREATE_Read", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Read)},
+    {EXE_ROW(fn::sessionMessage::landforteffectConstruct), "auto_network", "SessionMessage_LANDFORT_EFFECT_Construct", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_Construct)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_LANDFORT_EFFECT_ConstructWith), "auto_network", "SessionMessage_LANDFORT_EFFECT_ConstructWithPoint", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_ConstructWithPoint)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_EFFECT_IsType), "auto_network", "SessionMessage_LANDFORT_EFFECT_IsType", GAME_STDCALL(SessionMessage_LANDFORT_EFFECT_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_EFFECT_Write), "auto_network", "SessionMessage_LANDFORT_EFFECT_Write", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_Write)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_EFFECT_Read), "auto_network", "SessionMessage_LANDFORT_EFFECT_Read", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_Read)},
 };
 extern "C" const x32::Fn k3a_007448B0 = GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_ConstructWithPoint); extern "C" void k3_007448B0(x32::Cpu& c) { k3a_007448B0(c); }   // K3 direct target
 const bool installed = install(rows);

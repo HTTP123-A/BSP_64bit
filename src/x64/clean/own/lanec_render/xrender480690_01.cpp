@@ -1,6 +1,7 @@
 // xrender480690_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrender480690_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrender480690 {
 namespace {
@@ -561,7 +562,7 @@ void SceneRenderer_DrawStatsOverlay(SceneRenderer* self) {
                 string.length = 0;
                 string.characters.address = 0;
                 string.assign(*name);
-                reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, 0xce7898, 0x7fffffff);
+                reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CE7898), 0x7fffffff);
                 if (reverseFindAnyByte != -1) {
                     substring = exe::NativeString_Substring(&string, &string2, reverseFindAnyByte + 1, 1000);
                     string.assign(*substring);
@@ -678,32 +679,44 @@ bool Plane_IntersectSegmentCrossingHeight(Plane* self, Object_24* a, Object_25* 
 }
 
 x32::Rep rows[] = {
-    {0x480690, "lanec_render", "ScenePropertyBag_IteratorBegin", GAME_MEMBER(ScenePropertyBag_IteratorBegin)},
-    {0x7C6E10, "lanec_render", "Plane_StallWarningLevel", GAME_MEMBER(Plane_StallWarningLevel)},
-    {0xB0DAA0, "lanec_render", "RenderRecord_NameLess", GAME_MEMBER(RenderRecord_NameLess)},
-    {0xB13310, "lanec_render", "MaterialRecords_AssignBackward", GAME_CDECL(MaterialRecords_AssignBackward)},
-    {0xB13350, "lanec_render", "MaterialRecord_Swap", GAME_REGISTERS(MaterialRecord_Swap)},
-    {0xB133D0, "lanec_render", "RenderStats_PushHeap", GAME_REGISTERS(RenderStats_PushHeap)},
-    {0xB13790, "lanec_render", "RenderStats_Med3", GAME_REGISTERS(RenderStats_Med3)},
-    {0xB137E0, "lanec_render", "RenderStats_AdjustHeap", GAME_REGISTERS(RenderStats_AdjustHeap)},
-    {0xB139C0, "lanec_render", "RenderStats_PopHeap", GAME_REGISTERS(RenderStats_PopHeap)},
-    {0xB13BF0, "lanec_render", "RenderStats_Median", GAME_REGISTERS(RenderStats_Median)},
-    {0xB13C90, "lanec_render", "RenderStats_MakeHeap", GAME_REGISTERS(RenderStats_MakeHeap)},
-    {0xB13D00, "lanec_render", "RenderStats_InsertionSort", GAME_REGISTERS(RenderStats_InsertionSort)},
-    {0xB13F80, "lanec_render", "RenderStats_UnguardedPartition", GAME_REGISTERS(RenderStats_UnguardedPartition)},
-    {0xB14400, "lanec_render", "RenderStats_SortHeap", GAME_REGISTERS(RenderStats_SortHeap)},
-    {0xB148E0, "lanec_render", "RenderStats_SortRecords", GAME_REGISTERS(RenderStats_SortRecords)},
-    {0xB151E0, "lanec_render", "SceneRenderer_DrawStatsOverlay", GAME_MEMBER(SceneRenderer_DrawStatsOverlay)},
-    {0xB1D910, "lanec_render", "RenderCommand_SetDiagnosticName", GAME_MEMBER(RenderCommand_SetDiagnosticName)},
-    {0xB1F700, "lanec_render", "FrameTargets_SetSrgbWriteByte", GAME_MEMBER(FrameTargets_SetSrgbWriteByte)},
-    {0xB4D170, "lanec_render", "NativeShadowMap_GetTextureHolder", GAME_MEMBER(NativeShadowMap_GetTextureHolder)},
-    {0xB4EC50, "lanec_render", "PostEffectPass_GetRaw18", GAME_MEMBER(PostEffectPass_GetRaw18)},
-    {0xB54CD0, "lanec_render", "BloomOwner_GetOutputHolder", GAME_MEMBER(BloomOwner_GetOutputHolder)},
-    {0xB84C70, "lanec_render", "SystemFogOwner_SetUnderwaterColor18", GAME_MEMBER(SystemFogOwner_SetUnderwaterColor18)},
-    {0xB890B0, "lanec_render", "STL_ResourceInstanceTypeTree_BuyNode", GAME_STDCALL(STL_ResourceInstanceTypeTree_BuyNode)},
-    {0xB9A500, "lanec_render", "TaggedLeaf_ReadByte0010", GAME_MEMBER(TaggedLeaf_ReadByte0010)},
-    {0xB9A8A0, "lanec_render", "Plane_IntersectSegmentCrossingHeight", GAME_MEMBER(Plane_IntersectSegmentCrossingHeight)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyBag_IteratorBegin), "lanec_render", "ScenePropertyBag_IteratorBegin", GAME_MEMBER(ScenePropertyBag_IteratorBegin)},
+    {EXE_ROW(fn::render::Plane_StallWarningLevel), "lanec_render", "Plane_StallWarningLevel", GAME_MEMBER(Plane_StallWarningLevel)},
+    {EXE_ROW(fn::render::BSP_RenderRecord_NameLess), "lanec_render", "RenderRecord_NameLess", GAME_MEMBER(RenderRecord_NameLess)},
+    {EXE_ROW(fn::render::BSP_MaterialRecords_AssignBackward), "lanec_render", "MaterialRecords_AssignBackward", GAME_CDECL(MaterialRecords_AssignBackward)},
+    {EXE_ROW(fn::render::BSP_MaterialRecord_Swap), "lanec_render", "MaterialRecord_Swap", GAME_REGISTERS(MaterialRecord_Swap)},
+    {EXE_ROW(fn::render::BSP_RenderStats_PushHeap), "lanec_render", "RenderStats_PushHeap", GAME_REGISTERS(RenderStats_PushHeap)},
+    {EXE_ROW(fn::render::BSP_RenderStats_Med3), "lanec_render", "RenderStats_Med3", GAME_REGISTERS(RenderStats_Med3)},
+    {EXE_ROW(fn::render::BSP_RenderStats_AdjustHeap), "lanec_render", "RenderStats_AdjustHeap", GAME_REGISTERS(RenderStats_AdjustHeap)},
+    {EXE_ROW(fn::render::BSP_RenderStats_PopHeap), "lanec_render", "RenderStats_PopHeap", GAME_REGISTERS(RenderStats_PopHeap)},
+    {EXE_ROW(fn::render::BSP_RenderStats_Median), "lanec_render", "RenderStats_Median", GAME_REGISTERS(RenderStats_Median)},
+    {EXE_ROW(fn::render::BSP_RenderStats_MakeHeap), "lanec_render", "RenderStats_MakeHeap", GAME_REGISTERS(RenderStats_MakeHeap)},
+    {EXE_ROW(fn::render::BSP_RenderStats_InsertionSort), "lanec_render", "RenderStats_InsertionSort", GAME_REGISTERS(RenderStats_InsertionSort)},
+    {EXE_ROW(fn::render::BSP_RenderStats_UnguardedPartition), "lanec_render", "RenderStats_UnguardedPartition", GAME_REGISTERS(RenderStats_UnguardedPartition)},
+    {EXE_ROW(fn::render::BSP_RenderStats_SortHeap), "lanec_render", "RenderStats_SortHeap", GAME_REGISTERS(RenderStats_SortHeap)},
+    {EXE_ROW(fn::render::BSP_RenderStats_SortRecords), "lanec_render", "RenderStats_SortRecords", GAME_REGISTERS(RenderStats_SortRecords)},
+    {EXE_ROW(fn::render::drawNumbers), "lanec_render", "SceneRenderer_DrawStatsOverlay", GAME_MEMBER(SceneRenderer_DrawStatsOverlay)},
+    {EXE_ROW(fn::render::BSP_RenderCommand_SetDiagnosticName), "lanec_render", "RenderCommand_SetDiagnosticName", GAME_MEMBER(RenderCommand_SetDiagnosticName)},
+    {EXE_ROW(fn::render::writesGamma), "lanec_render", "FrameTargets_SetSrgbWriteByte", GAME_MEMBER(FrameTargets_SetSrgbWriteByte)},
+    {EXE_ROW(fn::render::BSP_NativeShadowMap_GetTextureHolder), "lanec_render", "NativeShadowMap_GetTextureHolder", GAME_MEMBER(NativeShadowMap_GetTextureHolder)},
+    {EXE_ROW(fn::other::BSP_PostEffectPass_GetRaw18), "lanec_render", "PostEffectPass_GetRaw18", GAME_MEMBER(PostEffectPass_GetRaw18)},
+    {EXE_ROW(fn::other::BSP_BloomOwner_GetOutputHolder), "lanec_render", "BloomOwner_GetOutputHolder", GAME_MEMBER(BloomOwner_GetOutputHolder)},
+    {EXE_ROW(fn::render::SystemFogOwner_SetUnderwaterColor18), "lanec_render", "SystemFogOwner_SetUnderwaterColor18", GAME_MEMBER(SystemFogOwner_SetUnderwaterColor18)},
+    {EXE_ROW(fn::render::STL_ResourceInstanceTypeTree_BuyNode), "lanec_render", "STL_ResourceInstanceTypeTree_BuyNode", GAME_STDCALL(STL_ResourceInstanceTypeTree_BuyNode)},
+    {EXE_ROW(fn::other::BSP_TaggedLeaf_ReadByte0010_00b9a500), "lanec_render", "TaggedLeaf_ReadByte0010", GAME_MEMBER(TaggedLeaf_ReadByte0010)},
+    {EXE_ROW(fn::planes::BSP_Plane_IntersectSegmentCrossingHeight), "lanec_render", "Plane_IntersectSegmentCrossingHeight", GAME_MEMBER(Plane_IntersectSegmentCrossingHeight)},
 };
+extern "C" const x32::Fn k3a_00480690 = GAME_MEMBER(ScenePropertyBag_IteratorBegin); extern "C" void k3_00480690(x32::Cpu& c) { k3a_00480690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0DAA0 = GAME_MEMBER(RenderRecord_NameLess); extern "C" void k3_00B0DAA0(x32::Cpu& c) { k3a_00B0DAA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B13310 = GAME_CDECL(MaterialRecords_AssignBackward); extern "C" void k3_00B13310(x32::Cpu& c) { k3a_00B13310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B13350 = GAME_REGISTERS(MaterialRecord_Swap); extern "C" void k3_00B13350(x32::Cpu& c) { k3a_00B13350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B13790 = GAME_REGISTERS(RenderStats_Med3); extern "C" void k3_00B13790(x32::Cpu& c) { k3a_00B13790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B13BF0 = GAME_REGISTERS(RenderStats_Median); extern "C" void k3_00B13BF0(x32::Cpu& c) { k3a_00B13BF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B13C90 = GAME_REGISTERS(RenderStats_MakeHeap); extern "C" void k3_00B13C90(x32::Cpu& c) { k3a_00B13C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B14400 = GAME_REGISTERS(RenderStats_SortHeap); extern "C" void k3_00B14400(x32::Cpu& c) { k3a_00B14400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B148E0 = GAME_REGISTERS(RenderStats_SortRecords); extern "C" void k3_00B148E0(x32::Cpu& c) { k3a_00B148E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F700 = GAME_MEMBER(FrameTargets_SetSrgbWriteByte); extern "C" void k3_00B1F700(x32::Cpu& c) { k3a_00B1F700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4EC50 = GAME_MEMBER(PostEffectPass_GetRaw18); extern "C" void k3_00B4EC50(x32::Cpu& c) { k3a_00B4EC50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B54CD0 = GAME_MEMBER(BloomOwner_GetOutputHolder); extern "C" void k3_00B54CD0(x32::Cpu& c) { k3a_00B54CD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

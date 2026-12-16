@@ -29,11 +29,11 @@ void enter_AE6C80(Cpu& c) {
     c.esp = entry + 8; return;
 atAE6C9E:
     if (edi <= 0x5555555u) goto atAE6CAB;
-    enter(c, entry - 8, 0xAE69D0u, 0xAE6CABu);
+    enter(c, entry - 8, game::exe::fn::scene::fn_AE69D0, game::exe::fn::shared::fn_AE6C80 + 0x2B);
 atAE6CAB:
     edx = 0;
     ecx = edi;
-    enter(c, entry - 8, 0xAE5FA0u, 0xAE6CB4u);
+    enter(c, entry - 8, game::exe::fn::scene::fn_AE5FA0, game::exe::fn::shared::fn_AE6C80 + 0x34);
     ecx = edi + edi * 2;
     ecx = ecx << 4;
     ecx += eax;
@@ -69,7 +69,7 @@ void enter_AE6CD0(Cpu& c) {
     word14 = eax;
     word18 = ecx;
     word1C = edx;
-    enter(c, entry - 0x1C, 0xAE6A40u, 0xAE6CF7u);
+    enter(c, entry - 0x1C, game::exe::fn::scene::fn_AE6A40, game::exe::fn::shared::fn_AE6CD0 + 0x27);
     c.esp = entry + 4; return;
 }
 
@@ -92,7 +92,7 @@ void enter_AE6F10(Cpu& c) {
     word10 = ecx;
     ecx = arg1;
     word14 = eax;
-    enter(c, entry - 0x14, 0xAE6BF0u, 0xAE6F31u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_AE6BF0, game::exe::fn::shared::fn_AE6F10 + 0x21);
     ecx = word4;
     c.esp = entry + 0x10; return;
 }
@@ -113,11 +113,11 @@ void enter_AE7150(Cpu& c) {
     { const u32 left = memory<u32>(esi + 4), right = ebx, result = u32(left - right); carry = left < right; zero = result == 0; }
     word14 = edi;
     if (carry || zero) goto atAE7165;
-    enter(c, entry - 0x14, 0xBF6713u, 0xAE7165u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_AE7150 + 0x15);  // LIBCRT_unmatched_00bf6713
 atAE7165:
     edi = memory<u32>(esi + 4);
     if (edi <= memory<u32>(esi + 8)) goto atAE7172;
-    enter(c, entry - 0x14, 0xBF6713u, 0xAE7172u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_AE7150 + 0x22);  // LIBCRT_unmatched_00bf6713
 atAE7172:
     word18 = ebx;
     word1C = esi;
@@ -126,7 +126,7 @@ atAE7172:
     eax = entry - 8;
     word28 = eax;
     ecx = esi;
-    enter(c, entry - 0x28, 0xAE6FB0u, 0xAE7182u);
+    enter(c, entry - 0x28, game::exe::fn::scene::fn_AE6FB0, game::exe::fn::shared::fn_AE7150 + 0x32);
     edi = word14;
     esi = word10;
     ebx = wordC;
@@ -167,7 +167,7 @@ atAE78C3:
     word10 = 1;
     word14 = eax;
     ecx = edi;
-    enter(c, entry - 0x14, 0x41DD40u, 0xAE78D9u);  // NativeString_Resize
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_AE78B0 + 0x29);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto atAE78F1;
     ecx = memory<u32>(edi);
     edx = memory<u32>(esi + 4);
@@ -175,12 +175,12 @@ atAE78C3:
     word10 = ecx;
     word14 = edx;
     word18 = eax;
-    enter(c, entry - 0x18, 0xBF7680u, 0xAE78EEu);  // _memcpy
+    enter(c, entry - 0x18, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_AE78B0 + 0x3E);  // _memcpy
 atAE78F1:
     ecx = esi + 8;
     word10 = ecx;
     ecx = edi + 8;
-    enter(c, entry - 0x10, 0xAE74F0u, 0xAE78FDu);
+    enter(c, entry - 0x10, game::exe::fn::scene::fn_AE74F0, game::exe::fn::shared::fn_AE78B0 + 0x4D);
     if (esi != ebx) goto atAE78C3;
     eax = edi;
     edi = wordC;
@@ -195,12 +195,12 @@ atAE7907:
 }
 
 x32::Rep rows[] = {
-    {0xAE6C80, "lanec_shared", "sub_AE6C80", enter_AE6C80},
-    {0xAE6CD0, "lanec_shared", "sub_AE6CD0", enter_AE6CD0},
-    {0xAE6F10, "lanec_shared", "sub_AE6F10", enter_AE6F10},
-    {0xAE7150, "lanec_shared", "sub_AE7150", enter_AE7150},
-    {0xAE76C0, "lanec_shared", "FoliageTypeGroup_ConstructEmpty", GAME_MEMBER(FoliageTypeGroup_ConstructEmpty)},
-    {0xAE78B0, "lanec_shared", "sub_AE78B0", enter_AE78B0},
+    {s32(game::exe::fn::shared::fn_AE6C80), "lanec_shared", "sub_AE6C80", enter_AE6C80},
+    {s32(game::exe::fn::shared::fn_AE6CD0), "lanec_shared", "sub_AE6CD0", enter_AE6CD0},
+    {s32(game::exe::fn::shared::fn_AE6F10), "lanec_shared", "sub_AE6F10", enter_AE6F10},
+    {s32(game::exe::fn::shared::fn_AE7150), "lanec_shared", "sub_AE7150", enter_AE7150},
+    {EXE_ROW(fn::shared::FoliageTypeGroup_ConstructEmpty), "lanec_shared", "FoliageTypeGroup_ConstructEmpty", GAME_MEMBER(FoliageTypeGroup_ConstructEmpty)},
+    {s32(game::exe::fn::shared::fn_AE78B0), "lanec_shared", "sub_AE78B0", enter_AE78B0},
 };
 const bool installed = install(rows);
 }  // namespace

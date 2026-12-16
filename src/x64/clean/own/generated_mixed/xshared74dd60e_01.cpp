@@ -97,18 +97,18 @@ void enter_7518E0(Cpu& c) { enterPrivate(c, 1, [&] { return metric_int_data_writ
 void enter_751930(Cpu& c) { enterPrivate(c, 1, [&] { return metric_bool_data_write(incoming<Metric*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x74DD60, "auto_mixed", "function_74DD60", enter_74DD60},
-    {0x74DD70, "auto_mixed", "function_74DD70", enter_74DD70},
-    {0x74DD80, "auto_mixed", "function_74DD80", enter_74DD80},
-    {0x74DDD0, "auto_mixed", "LandVehicle_VSlotB4", GAME_MEMBER(LandVehicle_VSlotB4)},
-    {0x74DEB0, "auto_mixed", "LandVehicle_DestructBody", GAME_MEMBER(LandVehicle_DestructBody)},
-    {0x74EC00, "auto_mixed", "function_74EC00", GAME_MEMBER(function_74EC00)},
-    {0x7501B0, "auto_mixed", "function_7501B0", GAME_MEMBER(function_7501B0)},
-    {0x7512A0, "auto_mixed", "TRIV_body", GAME_MEMBER(TRIV_body)},
-    {0x7518E0, "auto_mixed", "metric_int_data_write", enter_7518E0},
-    {0x751930, "auto_mixed", "metric_bool_data_write", enter_751930},
-    {0x751960, "auto_mixed", "MetricStringData_ScalarDelete", GAME_MEMBER(MetricStringData_ScalarDelete)},
-    {0x7590A0, "auto_mixed", "function_7590A0", GAME_MEMBER(function_7590A0)},
+    {s32(game::exe::fn::shared::fn_74DD60), "auto_mixed", "function_74DD60", enter_74DD60},
+    {s32(game::exe::fn::shared::fn_74DD70), "auto_mixed", "function_74DD70", enter_74DD70},
+    {s32(game::exe::fn::shared::fn_74DD80), "auto_mixed", "function_74DD80", enter_74DD80},
+    {EXE_ROW(fn::mixed::LandVehicle_VSlotB4), "auto_mixed", "LandVehicle_VSlotB4", GAME_MEMBER(LandVehicle_VSlotB4)},
+    {EXE_ROW(fn::other::BSP_LandVehicle_DestructBody), "auto_mixed", "LandVehicle_DestructBody", GAME_MEMBER(LandVehicle_DestructBody)},
+    {EXE_ROW(fn::mixed::function_74EC00), "auto_mixed", "function_74EC00", GAME_MEMBER(function_74EC00)},
+    {EXE_ROW(fn::mixed::function_7501B0), "auto_mixed", "function_7501B0", GAME_MEMBER(function_7501B0)},
+    {EXE_ROW(fn::mixed::TRIV_body), "auto_mixed", "TRIV_body", GAME_MEMBER(TRIV_body)},
+    {s32(game::exe::fn::other::metric_int_data_write_007518e0), "auto_mixed", "metric_int_data_write", enter_7518E0},
+    {s32(game::exe::fn::other::metric_bool_data_write_00751930), "auto_mixed", "metric_bool_data_write", enter_751930},
+    {EXE_ROW(fn::mixed::MetricStringData_ScalarDelete), "auto_mixed", "MetricStringData_ScalarDelete", GAME_MEMBER(MetricStringData_ScalarDelete)},
+    {EXE_ROW(fn::mixed::function_7590A0), "auto_mixed", "function_7590A0", GAME_MEMBER(function_7590A0)},
 };
 const bool installed = install(rows);
 }  // namespace

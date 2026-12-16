@@ -93,11 +93,11 @@ void MainMenuCommandOwner_BindPages(MainMenuCommandOwner* self) {
         pointer<u8>(at<s32>(object, -80))[252] = 0;
         GuiText* guiText = pointer<GuiText>(at<s32>(object, -80));
         guiText->glyphScale = 0.75f;
-        exe::GuiText_SetLocalisedCString(guiText, value, 0xce3a90, 1);
+        exe::GuiText_SetLocalisedCString(guiText, value, s32(game::exe::var::rdata::rdata_CE3A90), 1);
         object->guiText_0->field_FC = 0;
         auto* guiText_0 = object->guiText_0.get();
         guiText_0->glyphScale = 0.75f;
-        exe::GuiText_SetLocalisedCString(guiText_0, value, 0xce3a90, 1);
+        exe::GuiText_SetLocalisedCString(guiText_0, value, s32(game::exe::var::rdata::rdata_CE3A90), 1);
         object = advance(object, 4);
         const s32 value2 = value - 1;
         if (value == 1) break;
@@ -118,7 +118,7 @@ void MainMenuCommandOwner_BindPages(MainMenuCommandOwner* self) {
     auto* concat4 = exe::NativeString_Concat(concat3, advance(&string, 88), at<s32>(&string, 16));
     auto* concat5 = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(concat4, advance(&string, 152), string.length), advance(&string, 72), constructByte3), advance(&string, 120), constructByte2), advance(&string, 136), constructByte);
     auto* characters = concat5->characters.get();
-    if (!characters) characters = pointer<char>(0xE19310);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_E19310);
     exe::WideString_ConstructFromCString(advance(&string, 40), characters);
     advance(&string, 136)->destroy();
     advance(&string, 120)->destroy();
@@ -151,12 +151,12 @@ void MainMenuCommandOwner_BindPages(MainMenuCommandOwner* self) {
         if (value3 == 1) break;
         value3 = value4;
     }
-    advance(&string, 8)->construct(pointer<char>(0xCE3A0Cu));
-    advance(&string, 16)->construct(pointer<char>(0xCE3A0Cu));
-    string.construct(pointer<char>(0xCE3A0Cu));
-    advance(&string, 32)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 8)->construct(pointer<char>(game::exe::var::strings::empty));
+    advance(&string, 16)->construct(pointer<char>(game::exe::var::strings::empty));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
+    advance(&string, 32)->construct(pointer<char>(game::exe::var::strings::empty));
     const s32 value5 = at<s32>(&string, 36);
-    advance(&string, 24)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 24)->construct(pointer<char>(game::exe::var::strings::empty));
     const s32 value6 = at<s32>(&string, 28);
     exe::MainMenuCommandBar_Rebuild(self, 0, advance(&string, 24), 1, 0, advance(&string, 32), 1, 0, &string, 1, 0, advance(&string, 16), 1, 0, advance(&string, 8), 1);
     if (value6 != 0) {
@@ -182,7 +182,7 @@ void MainMenuCommandOwner_BindPages(MainMenuCommandOwner* self) {
 }
 
 x32::Rep rows[] = {
-    {0x54C050, "auto_menu", "MainMenuCommandOwner_BindPages", GAME_MEMBER(MainMenuCommandOwner_BindPages)},
+    {EXE_ROW(fn::menu::MainMenuCommandOwner_BindPages), "auto_menu", "MainMenuCommandOwner_BindPages", GAME_MEMBER(MainMenuCommandOwner_BindPages)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -50,7 +50,7 @@ void SceneRecord_Destruct(SceneRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4D74E0, "auto_scene", "SceneRecord_Destruct", GAME_MEMBER(SceneRecord_Destruct)},
+    {EXE_ROW(fn::scene::SceneRecord_Destruct), "auto_scene", "SceneRecord_Destruct", GAME_MEMBER(SceneRecord_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -105,7 +105,7 @@ void TacticalLibraryScreen_BindLayout(TacticalLibraryScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4FE870, "auto_menu", "TacticalLibraryScreen_BindLayout", GAME_MEMBER(TacticalLibraryScreen_BindLayout)},
+    {EXE_ROW(fn::menu::TacticalLibraryScreen_BindLayout), "auto_menu", "TacticalLibraryScreen_BindLayout", GAME_MEMBER(TacticalLibraryScreen_BindLayout)},
 };
 const bool installed = install(rows);
 }  // namespace

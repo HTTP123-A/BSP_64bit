@@ -196,7 +196,7 @@ void HudOrder_Attack() {
             at<s32>(&string, 8) = kTable_SessionMessage87;
             exe::Session_RouteMessage(g_E188D8, advance(&string, 8), 0, 0);
             const s32 fromEntity = exe::CommandTarget_FromEntity(advance(&string, 8), result, 0);
-            exe::Entity_IssueCommand(g_E188D8, 0xE08F78u, fromEntity, 1);
+            exe::Entity_IssueCommand(g_E188D8, game::exe::var::attackMoveOrder, fromEntity, 1);
         }
     }
 }
@@ -475,18 +475,18 @@ void HudPauseScreen_ShowPage(HudPauseScreen* self, s32 secondPage, s32 multiplay
 }
 
 x32::Rep rows[] = {
-    {0x5F9CF0, "auto_menu", "HudOrder_ResolveReturnToBase", GAME_STDCALL(HudOrder_ResolveReturnToBase)},
-    {0x5F9DD0, "auto_menu", "HudOrderScreen_Update", GAME_MEMBER(HudOrderScreen_Update)},
-    {0x5FA0F0, "auto_menu", "HudOrderScreen_BindLayout", GAME_MEMBER(HudOrderScreen_BindLayout)},
-    {0x5FA9F0, "auto_menu", "HudOrder_Regroup", GAME_STDCALL(HudOrder_Regroup)},
-    {0x5FAAE0, "auto_menu", "HudOrder_Attack", GAME_STDCALL(HudOrder_Attack)},
-    {0x5FACB0, "auto_menu", "HudOrder_LeaveUnit", GAME_STDCALL(HudOrder_LeaveUnit)},
-    {0x5FCF50, "auto_menu", "function_5FCF50", GAME_MEMBER(function_5FCF50)},
-    {0x5FD220, "auto_menu", "function_5FD220", GAME_MEMBER(function_5FD220)},
-    {0x5FD4B0, "auto_menu", "function_5FD4B0", GAME_MEMBER(function_5FD4B0)},
-    {0x5FD650, "auto_menu", "function_5FD650", GAME_MEMBER(function_5FD650)},
-    {0x5FD790, "auto_menu", "HintDefinition_CopyConstruct", GAME_MEMBER(HintDefinition_CopyConstruct)},
-    {0x5FD890, "auto_menu", "HudPauseScreen_ShowPage", GAME_MEMBER(HudPauseScreen_ShowPage)},
+    {EXE_ROW(fn::hud::BSP_HudOrder_ResolveReturnToBase), "auto_menu", "HudOrder_ResolveReturnToBase", GAME_STDCALL(HudOrder_ResolveReturnToBase)},
+    {EXE_ROW(fn::menu::HudOrderScreen_Update), "auto_menu", "HudOrderScreen_Update", GAME_MEMBER(HudOrderScreen_Update)},
+    {EXE_ROW(fn::menu::HudOrderScreen_BindLayout), "auto_menu", "HudOrderScreen_BindLayout", GAME_MEMBER(HudOrderScreen_BindLayout)},
+    {EXE_ROW(fn::hud::BSP_HudOrder_Regroup), "auto_menu", "HudOrder_Regroup", GAME_STDCALL(HudOrder_Regroup)},
+    {EXE_ROW(fn::ai::BSP_HudOrder_Attack), "auto_menu", "HudOrder_Attack", GAME_STDCALL(HudOrder_Attack)},
+    {EXE_ROW(fn::hud::BSP_HudOrder_LeaveUnit), "auto_menu", "HudOrder_LeaveUnit", GAME_STDCALL(HudOrder_LeaveUnit)},
+    {EXE_ROW(fn::menu::fn_5FCF50), "auto_menu", "function_5FCF50", GAME_MEMBER(function_5FCF50)},
+    {EXE_ROW(fn::menu::fn_5FD220), "auto_menu", "function_5FD220", GAME_MEMBER(function_5FD220)},
+    {EXE_ROW(fn::menu::fn_5FD4B0), "auto_menu", "function_5FD4B0", GAME_MEMBER(function_5FD4B0)},
+    {EXE_ROW(fn::menu::fn_5FD650), "auto_menu", "function_5FD650", GAME_MEMBER(function_5FD650)},
+    {EXE_ROW(fn::app::BSP_HintDefinition_CopyConstruct), "auto_menu", "HintDefinition_CopyConstruct", GAME_MEMBER(HintDefinition_CopyConstruct)},
+    {EXE_ROW(fn::hud::closeScreenD8), "auto_menu", "HudPauseScreen_ShowPage", GAME_MEMBER(HudPauseScreen_ShowPage)},
 };
 extern "C" const x32::Fn k3a_005F9CF0 = GAME_STDCALL(HudOrder_ResolveReturnToBase); extern "C" void k3_005F9CF0(x32::Cpu& c) { k3a_005F9CF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005FA9F0 = GAME_STDCALL(HudOrder_Regroup); extern "C" void k3_005FA9F0(x32::Cpu& c) { k3a_005FA9F0(c); }   // K3 direct target

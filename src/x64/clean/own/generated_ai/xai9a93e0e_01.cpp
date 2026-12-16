@@ -122,7 +122,7 @@ bool BotStateDogfightAim_IsBored(BotStateDogfightAim* self) {
 
 // 9A9950
 s32 BotTaskDogfight_Slot5C() {
-    return 0xf8a3e8;
+    return s32(game::exe::var::data::data_F8A3E8);
 }
 
 // 9A9960
@@ -147,13 +147,13 @@ void enter_9A9970(Cpu& c) {
     edx = memory<u32>(eax + 0x1C);
     esi = edi + 0x708;
     ecx = esi;
-    enter(c, esp, edx, 0x9A998Au);
+    enter(c, esp, edx, game::exe::fn::ai::BSP_BotTaskDogfight_PickAvoidState + 0x1A);
     memory<float>(esp + 8) = float(fpu.pop());
     eax = memory<u32>(edi + 0x730);
     edx = memory<u32>(eax + 0x1C);
     edi += 0x730u;
     ecx = edi;
-    enter(c, esp, edx, 0x9A99A1u);
+    enter(c, esp, edx, game::exe::fn::ai::BSP_BotTaskDogfight_PickAvoidState + 0x31);
     memory<float>(esp + 0xC) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0xC));
     esp -= 8;
@@ -164,7 +164,7 @@ void enter_9A9970(Cpu& c) {
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x9A99CBu);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::ai::BSP_BotTaskDogfight_PickAvoidState + 0x5B);  // Random_UniformFloatRange
     fpu.push(memory<float>(esp + 8));
     eax = esi;
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); } fpu.drop();
@@ -180,7 +180,7 @@ at9A99D9:
 
 // 9A99E0
 s32 BotTaskDogfight_CommandClass() {
-    return 0xe08f58;
+    return s32(game::exe::var::ai::land);
 }
 
 // 9A9BC0
@@ -215,18 +215,18 @@ float BotTaskDogfight_WaitValue(BotTaskDogfight* self) {
 void enter_9A93E0(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskDogfight_DestructApproachBlock(incoming<BotTaskDogfight*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x9A93E0, "auto_ai", "BotTaskDogfight_DestructApproachBlock", enter_9A93E0},
-    {0x9A94E0, "auto_ai", "BotTaskDogfight_ConstructApproachBlock", GAME_MEMBER(BotTaskDogfight_ConstructApproachBlock)},
-    {0x9A9670, "auto_ai", "BotTaskDogfight_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskDogfight_ConstructApproachBlockFromStream)},
-    {0x9A9810, "auto_ai", "BotTaskDogfight_Construct", GAME_MEMBER(BotTaskDogfight_Construct)},
-    {0x9A98F0, "auto_ai", "BotStateDogfightAim_IsBored", GAME_MEMBER(BotStateDogfightAim_IsBored)},
-    {0x9A9950, "auto_ai", "BotTaskDogfight_Slot5C", GAME_STDCALL(BotTaskDogfight_Slot5C)},
-    {0x9A9960, "auto_ai", "BotTaskDogfight_HitNotice", GAME_MEMBER(BotTaskDogfight_HitNotice)},
-    {0x9A9970, "auto_ai", "BotTaskDogfight_PickAvoidState", enter_9A9970},
-    {0x9A99E0, "auto_ai", "BotTaskDogfight_CommandClass", GAME_STDCALL(BotTaskDogfight_CommandClass)},
-    {0x9A9BC0, "auto_ai", "function_9A9BC0", GAME_MEMBER(function_9A9BC0)},
-    {0x9A9BD0, "auto_ai", "BotStateDogfightManeuver_TargetInCone", GAME_MEMBER(BotStateDogfightManeuver_TargetInCone)},
-    {0x9A9C60, "auto_ai", "BotTaskDogfight_WaitValue", GAME_MEMBER(BotTaskDogfight_WaitValue)},
+    {s32(game::exe::fn::ai::BSP_BotTaskDogfight_DestructApproachBlock), "auto_ai", "BotTaskDogfight_DestructApproachBlock", enter_9A93E0},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_ConstructApproachBlock), "auto_ai", "BotTaskDogfight_ConstructApproachBlock", GAME_MEMBER(BotTaskDogfight_ConstructApproachBlock)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_ConstructApproachBlockFromSt), "auto_ai", "BotTaskDogfight_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskDogfight_ConstructApproachBlockFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_Construct), "auto_ai", "BotTaskDogfight_Construct", GAME_MEMBER(BotTaskDogfight_Construct)},
+    {EXE_ROW(fn::ai::BotStateDogfightAim_IsBored), "auto_ai", "BotStateDogfightAim_IsBored", GAME_MEMBER(BotStateDogfightAim_IsBored)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_Slot5C), "auto_ai", "BotTaskDogfight_Slot5C", GAME_STDCALL(BotTaskDogfight_Slot5C)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_HitNotice), "auto_ai", "BotTaskDogfight_HitNotice", GAME_MEMBER(BotTaskDogfight_HitNotice)},
+    {s32(game::exe::fn::ai::BSP_BotTaskDogfight_PickAvoidState), "auto_ai", "BotTaskDogfight_PickAvoidState", enter_9A9970},
+    {EXE_ROW(fn::ai::BotTaskDogfight_CommandClass), "auto_ai", "BotTaskDogfight_CommandClass", GAME_STDCALL(BotTaskDogfight_CommandClass)},
+    {EXE_ROW(fn::ai::function_9A9BC0), "auto_ai", "function_9A9BC0", GAME_MEMBER(function_9A9BC0)},
+    {EXE_ROW(fn::ai::BotStateDogfightManeuver_TargetInCone), "auto_ai", "BotStateDogfightManeuver_TargetInCone", GAME_MEMBER(BotStateDogfightManeuver_TargetInCone)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_WaitValue), "auto_ai", "BotTaskDogfight_WaitValue", GAME_MEMBER(BotTaskDogfight_WaitValue)},
 };
 extern "C" const x32::Fn k3a_009A94E0 = GAME_MEMBER(BotTaskDogfight_ConstructApproachBlock); extern "C" void k3_009A94E0(x32::Cpu& c) { k3a_009A94E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A9670 = GAME_MEMBER(BotTaskDogfight_ConstructApproachBlockFromStream); extern "C" void k3_009A9670(x32::Cpu& c) { k3a_009A9670(c); }   // K3 direct target

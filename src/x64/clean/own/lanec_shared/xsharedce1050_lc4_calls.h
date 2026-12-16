@@ -4,7 +4,7 @@
 #include "xsharedce1050_lc4_types.h"
 
 namespace game::xsharedce1050_lc4 {
-inline String& g_109CEF4 = global<String>(0x109CEF4);
+inline String& g_109CEF4 = global<String>(game::exe::var::data::data_109CEF4);
 namespace exe {
 
 }

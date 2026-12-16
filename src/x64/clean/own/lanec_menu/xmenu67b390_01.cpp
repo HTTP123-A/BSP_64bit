@@ -91,10 +91,10 @@ void enter_680760(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x67EF50u, 0x680768u);  // UnitLibraryScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_UnitLibraryScreen_Destruct, game::exe::fn::shared::fn_680760 + 0x8);  // UnitLibraryScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at680778;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x680775u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_680760 + 0x15);  // _free
 at680778:
     eax = esi;
     esi = word4;
@@ -132,10 +132,10 @@ void enter_68A390(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x68A330u, 0x68A398u);  // HudScreenSlot24_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudScreenSlot24_Destruct, game::exe::fn::shared::fn_68A390 + 0x8);  // HudScreenSlot24_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at68A3A8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x68A3A5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_68A390 + 0x15);  // _free
 at68A3A8:
     eax = esi;
     esi = word4;
@@ -156,10 +156,10 @@ void enter_68A480(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x68A420u, 0x68A488u);  // HudScreenSlot46_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudScreenSlot46_Destruct, game::exe::fn::shared::fn_68A480 + 0x8);  // HudScreenSlot46_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at68A498;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x68A495u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_68A480 + 0x15);  // _free
 at68A498:
     eax = esi;
     esi = word4;
@@ -175,10 +175,10 @@ void enter_68A550(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x68A4F0u, 0x68A558u);  // HudScreenSlot2F_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudScreenSlot2F_Destruct, game::exe::fn::shared::fn_68A550 + 0x8);  // HudScreenSlot2F_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at68A568;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x68A565u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_68A550 + 0x15);  // _free
 at68A568:
     eax = esi;
     esi = word4;
@@ -199,10 +199,10 @@ void enter_68A650(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x68A5F0u, 0x68A658u);  // HudBinocularsOverlayScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudBinocularsOverlayScreen_Destruct, game::exe::fn::shared::fn_68A650 + 0x8);  // HudBinocularsOverlayScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at68A668;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x68A665u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_68A650 + 0x15);  // _free
 at68A668:
     eax = esi;
     esi = word4;
@@ -215,31 +215,31 @@ s32 HudCommonOverlayScreen_GetScreenId() {
 }
 
 x32::Rep rows[] = {
-    {0x67B390, "lanec_menu", "function_67B390", GAME_MEMBER(function_67B390)},
-    {0x67B3F0, "lanec_menu", "HudCommonOverlayScreen_Register", GAME_MEMBER(HudCommonOverlayScreen_Register)},
-    {0x67B400, "lanec_menu", "HudCommonOverlayScreen_Enter", GAME_STDCALL(HudCommonOverlayScreen_Enter)},
-    {0x67B410, "lanec_menu", "HudCommonOverlayScreen_Exit", GAME_STDCALL(HudCommonOverlayScreen_Exit)},
-    {0x67B780, "lanec_menu", "HudCursorScreen_Destruct", GAME_MEMBER(HudCursorScreen_Destruct)},
-    {0x67BD70, "lanec_menu", "HudCursorScreen_Enter", GAME_MEMBER(HudCursorScreen_Enter)},
-    {0x67BE20, "lanec_menu", "HudCursorScreen_CollectChildren", GAME_MEMBER(HudCursorScreen_CollectChildren)},
-    {0x67BE60, "lanec_menu", "HudFollowScreen49_CollectChildren", GAME_STDCALL(HudFollowScreen49_CollectChildren)},
-    {0x67BEA0, "lanec_menu", "HudFollowScreen49_BindLayout", GAME_STDCALL(HudFollowScreen49_BindLayout)},
-    {0x67BEB0, "lanec_menu", "HudFollowScreen49_Enter", GAME_STDCALL(HudFollowScreen49_Enter)},
-    {0x67C870, "lanec_menu", "PressStartScreen_Exit", GAME_STDCALL(PressStartScreen_Exit)},
-    {0x67D860, "lanec_menu", "PressStartScreen_PublishLayout", GAME_MEMBER(PressStartScreen_PublishLayout)},
-    {0x67D9F0, "lanec_menu", "UnitLibraryScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(UnitLibraryScreen_OnListboxSelectionChangedNoOp)},
-    {0x680760, "lanec_menu", "sub_680760", enter_680760},
-    {0x680DA0, "lanec_menu", "UnitLibraryScreen_CollectChildren", GAME_MEMBER(UnitLibraryScreen_CollectChildren)},
-    {0x687470, "lanec_menu", "function_687470", GAME_MEMBER(function_687470)},
-    {0x689BD0, "lanec_menu", "AttractScreen_Virtual04NoOp", GAME_STDCALL(AttractScreen_Virtual04NoOp)},
-    {0x68A320, "lanec_menu", "HudScreenSlot24_GetScreenId", GAME_STDCALL(HudScreenSlot24_GetScreenId)},
-    {0x68A390, "lanec_menu", "sub_68A390", enter_68A390},
-    {0x68A410, "lanec_menu", "HudScreenSlot46_CollectChildrenNoOp", GAME_STDCALL(HudScreenSlot46_CollectChildrenNoOp)},
-    {0x68A480, "lanec_menu", "sub_68A480", enter_68A480},
-    {0x68A550, "lanec_menu", "sub_68A550", enter_68A550},
-    {0x68A5E0, "lanec_menu", "HudBinocularsOverlayScreen_CollectChildrenNoOp", GAME_STDCALL(HudBinocularsOverlayScreen_CollectChildrenNoOp)},
-    {0x68A650, "lanec_menu", "sub_68A650", enter_68A650},
-    {0x68A8F0, "lanec_menu", "HudCommonOverlayScreen_GetScreenId", GAME_STDCALL(HudCommonOverlayScreen_GetScreenId)},
+    {EXE_ROW(fn::menu::function_67B390), "lanec_menu", "function_67B390", GAME_MEMBER(function_67B390)},
+    {EXE_ROW(fn::menu::HudCommonOverlayScreen_Register), "lanec_menu", "HudCommonOverlayScreen_Register", GAME_MEMBER(HudCommonOverlayScreen_Register)},
+    {EXE_ROW(fn::menu::HudCommonOverlayScreen_Enter), "lanec_menu", "HudCommonOverlayScreen_Enter", GAME_STDCALL(HudCommonOverlayScreen_Enter)},
+    {EXE_ROW(fn::menu::HudCommonOverlayScreen_Exit), "lanec_menu", "HudCommonOverlayScreen_Exit", GAME_STDCALL(HudCommonOverlayScreen_Exit)},
+    {EXE_ROW(fn::menu::HudCursorScreen_Destruct), "lanec_menu", "HudCursorScreen_Destruct", GAME_MEMBER(HudCursorScreen_Destruct)},
+    {EXE_ROW(fn::menu::HudCursorScreen_Enter), "lanec_menu", "HudCursorScreen_Enter", GAME_MEMBER(HudCursorScreen_Enter)},
+    {EXE_ROW(fn::menu::HudCursorScreen_CollectChildren), "lanec_menu", "HudCursorScreen_CollectChildren", GAME_MEMBER(HudCursorScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::HudFollowScreen49_CollectChildren), "lanec_menu", "HudFollowScreen49_CollectChildren", GAME_STDCALL(HudFollowScreen49_CollectChildren)},
+    {EXE_ROW(fn::menu::HudFollowScreen49_BindLayout), "lanec_menu", "HudFollowScreen49_BindLayout", GAME_STDCALL(HudFollowScreen49_BindLayout)},
+    {EXE_ROW(fn::menu::HudFollowScreen49_Enter), "lanec_menu", "HudFollowScreen49_Enter", GAME_STDCALL(HudFollowScreen49_Enter)},
+    {EXE_ROW(fn::menu::PressStartScreen_Exit), "lanec_menu", "PressStartScreen_Exit", GAME_STDCALL(PressStartScreen_Exit)},
+    {EXE_ROW(fn::menu::PressStartScreen_PublishLayout), "lanec_menu", "PressStartScreen_PublishLayout", GAME_MEMBER(PressStartScreen_PublishLayout)},
+    {EXE_ROW(fn::menu::UnitLibraryScreen_OnListboxSelectionChangedNoOp), "lanec_menu", "UnitLibraryScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(UnitLibraryScreen_OnListboxSelectionChangedNoOp)},
+    {s32(game::exe::fn::shared::fn_680760), "lanec_menu", "sub_680760", enter_680760},
+    {EXE_ROW(fn::menu::UnitLibraryScreen_CollectChildren), "lanec_menu", "UnitLibraryScreen_CollectChildren", GAME_MEMBER(UnitLibraryScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::function_687470), "lanec_menu", "function_687470", GAME_MEMBER(function_687470)},
+    {EXE_ROW(fn::menu::AttractScreen_Virtual04NoOp), "lanec_menu", "AttractScreen_Virtual04NoOp", GAME_STDCALL(AttractScreen_Virtual04NoOp)},
+    {EXE_ROW(fn::menu::HudScreenSlot24_GetScreenId), "lanec_menu", "HudScreenSlot24_GetScreenId", GAME_STDCALL(HudScreenSlot24_GetScreenId)},
+    {s32(game::exe::fn::shared::fn_68A390), "lanec_menu", "sub_68A390", enter_68A390},
+    {EXE_ROW(fn::menu::HudScreenSlot46_CollectChildrenNoOp), "lanec_menu", "HudScreenSlot46_CollectChildrenNoOp", GAME_STDCALL(HudScreenSlot46_CollectChildrenNoOp)},
+    {s32(game::exe::fn::shared::fn_68A480), "lanec_menu", "sub_68A480", enter_68A480},
+    {s32(game::exe::fn::shared::fn_68A550), "lanec_menu", "sub_68A550", enter_68A550},
+    {EXE_ROW(fn::menu::HudBinocularsOverlayScreen_CollectChildrenNoOp), "lanec_menu", "HudBinocularsOverlayScreen_CollectChildrenNoOp", GAME_STDCALL(HudBinocularsOverlayScreen_CollectChildrenNoOp)},
+    {s32(game::exe::fn::shared::fn_68A650), "lanec_menu", "sub_68A650", enter_68A650},
+    {EXE_ROW(fn::menu::HudCommonOverlayScreen_GetScreenId), "lanec_menu", "HudCommonOverlayScreen_GetScreenId", GAME_STDCALL(HudCommonOverlayScreen_GetScreenId)},
 };
 const bool installed = install(rows);
 }  // namespace

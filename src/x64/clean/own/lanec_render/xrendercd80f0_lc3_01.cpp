@@ -12,7 +12,7 @@ void TypeInfo_StaticInitialize_cDirectionalLight() {
     if (g_109010D == 0) {
         g_109010D = 1;
         g_1090198 = kText_cLight;
-        exe::TypeInfo_Initialize3dNode(0x108FF90u);
+        exe::TypeInfo_Initialize3dNode(game::exe::var::describeType::base);
         auto* typeId = g_108FF94.get();
         g_1090190.address = g_108FF90.address;
         g_1090194.address = addressOf(typeId);
@@ -39,7 +39,7 @@ void TypeInfo_StaticInitialize_cPointLight() {
     if (g_109010D == 0) {
         g_109010D = 1;
         g_1090198 = kText_cLight;
-        exe::TypeInfo_Initialize3dNode(0x108FF90u);
+        exe::TypeInfo_Initialize3dNode(game::exe::var::describeType::base);
         auto* typeId = g_108FF94.get();
         g_1090190.address = g_108FF90.address;
         g_1090194.address = addressOf(typeId);
@@ -59,8 +59,8 @@ void TypeInfo_StaticInitialize_cPointLight() {
 }
 
 x32::Rep rows[] = {
-    {0xCD80F0, "lanec_render", "TypeInfo_StaticInitialize_cDirectionalLight", GAME_STDCALL(TypeInfo_StaticInitialize_cDirectionalLight)},
-    {0xCD81A0, "lanec_render", "TypeInfo_StaticInitialize_cPointLight", GAME_STDCALL(TypeInfo_StaticInitialize_cPointLight)},
+    {EXE_ROW(fn::render::TypeInfo_StaticInitialize_cDirectionalLight), "lanec_render", "TypeInfo_StaticInitialize_cDirectionalLight", GAME_STDCALL(TypeInfo_StaticInitialize_cDirectionalLight)},
+    {EXE_ROW(fn::render::TypeInfo_StaticInitialize_cPointLight), "lanec_render", "TypeInfo_StaticInitialize_cPointLight", GAME_STDCALL(TypeInfo_StaticInitialize_cPointLight)},
 };
 const bool installed = install(rows);
 }  // namespace

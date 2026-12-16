@@ -12,13 +12,13 @@ void enter_BF7C5C(Cpu& c) {
     u32 &ebp = c.ebp;
     u32& esp = c.esp;
     esp = memory<u32>(ebp - 0x18);
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;
-    enter(c, esp, 0xC07C45u, 0xBF7C6Bu);  // __SEH_epilog4
+    memory<u32>(ebp - 4) = u32(-2);
+    enter(c, esp, game::exe::fn::other::SEH_epilog4, game::exe::fn::shared::fn_BF7C5C + 0xF);  // __SEH_epilog4
     c.esp = esp + 0x14; return;
 }
 
 x32::Rep rows[] = {
-    {0xBF7C5C, "auto_mixed", "sub_BF7C5C", enter_BF7C5C},
+    {s32(game::exe::fn::shared::fn_BF7C5C), "auto_mixed", "sub_BF7C5C", enter_BF7C5C},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -78,9 +78,9 @@ s32 SubmarineClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
     exe::LuaObject_Destruct(&luaObject3, 0);
     self->field_82C = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject_0, &luaObject3, kText_UpDownStopTime), 5.0f);
     exe::LuaObject_Destruct(&luaObject3, 0);
-    self->field_830 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject_0, &luaObject3, kText_UpSpeed), 0x3f99999a);
+    self->field_830 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject_0, &luaObject3, kText_UpSpeed), s32(floatBits(1.2f)));
     exe::LuaObject_Destruct(&luaObject3, 0);
-    self->field_834 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject_0, &luaObject3, kText_DownSpeed), 0x3f99999a);
+    self->field_834 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject_0, &luaObject3, kText_DownSpeed), s32(floatBits(1.2f)));
     exe::LuaObject_Destruct(&luaObject3, 0);
     self->field_824 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject_0, &luaObject3, kText_UpDownAccel), 0.25f);
     exe::LuaObject_Destruct(&luaObject3, 0);
@@ -111,8 +111,8 @@ s32 SubmarineClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
 void enter_851580(Cpu& c) { enterPrivate(c, 1, [&] { return StationaryClass_ReadLuaFields(incoming<StationaryClass*>(c.ecx), incoming<s32>(c.edi), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x851580, "auto_script", "StationaryClass_ReadLuaFields", enter_851580},
-    {0x854230, "auto_script", "SubmarineClass_ReadLuaFields", GAME_MEMBER(SubmarineClass_ReadLuaFields)},
+    {s32(game::exe::fn::script::BSP_StationaryClass_ReadLuaFields), "auto_script", "StationaryClass_ReadLuaFields", enter_851580},
+    {EXE_ROW(fn::script::SubmarineClass_ReadLuaFields), "auto_script", "SubmarineClass_ReadLuaFields", GAME_MEMBER(SubmarineClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

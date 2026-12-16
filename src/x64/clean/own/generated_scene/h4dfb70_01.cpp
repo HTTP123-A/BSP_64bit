@@ -63,10 +63,10 @@ void claimSinglePlayer(Game* self) {
 }
 
 void resetParty(Game* self) {
-    auto* names = pointer<Tree>(0xE18A60);
+    auto* names = pointer<Tree>(game::exe::var::data::data_E18A60);
     exe::NativeStringSet_EraseSubtree(names, names->head->parent);
     emptyTree(names);
-    auto* others = pointer<Tree>(0xE18A6C);
+    auto* others = pointer<Tree>(game::exe::var::data::data_E18A6C);
     exe::function_4C1FF0(others, others->head->parent);
     emptyTree(others);
     g_E188BD = 0;
@@ -142,8 +142,8 @@ void readScene(Game* self, Frame& frame) {
     auto* mission = self->mission.get();
     exe::SceneFile_Read(g_E18680, textOf(mission->fileName.characters), 0, 0, mission, textOf(self->field_604), 0);
     exe::Game_ConstructWorld(self);
-    exe::EntityIdTable_Reset(0xF89A08);
-    exe::EntityIdTable_Reset(0xF89A5C);
+    exe::EntityIdTable_Reset(s32(game::exe::var::mission::entityIds));
+    exe::EntityIdTable_Reset(s32(game::exe::var::mission::otherEntityIds));
 }
 
 void prepareLua(Game* self, Frame& frame) {
@@ -476,7 +476,7 @@ void Game_LoadMissionScene(Game* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4DFB70, "auto_scene", "Game_LoadMissionScene", GAME_MEMBER(Game_LoadMissionScene)},
+    {EXE_ROW(fn::scene::Game_LoadMissionScene), "auto_scene", "Game_LoadMissionScene", GAME_MEMBER(Game_LoadMissionScene)},
 };
 const bool installed = install(rows);
 }  // namespace

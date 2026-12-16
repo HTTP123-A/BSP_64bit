@@ -138,16 +138,16 @@ SceneRecord* SceneRecord_Construct(SceneRecord* self) {
     self->field_905 = 0;
     self->field_C60 = 1.0f;
     if (value == 0) {
-        global<u32>(0xE18B04) |= 1;
+        global<u32>(game::exe::var::data::data_E18B04) |= 1;
         g_E18AF4 = 1.0f;
         g_E18AF8 = 1.0f;
         g_E18AFC = 1.0f;
         g_E18B00 = 1.0f;
     }
-    self->field_C44 = global<s32>(0xE18AF4);
-    self->field_C48 = global<s32>(0xE18AF8);
-    self->field_C4C = global<s32>(0xE18AFC);
-    self->field_C50 = global<s32>(0xE18B00);
+    self->field_C44 = global<s32>(game::exe::var::data::data_E18AF4);
+    self->field_C48 = global<s32>(game::exe::var::data::data_E18AF8);
+    self->field_C4C = global<s32>(game::exe::var::data::data_E18AFC);
+    self->field_C50 = global<s32>(game::exe::var::data::data_E18B00);
     self->field_C20 = 0;
     self->field_1098 = -1;
     return self;
@@ -166,7 +166,7 @@ void Game_SetPendingScene(Game* self, s32 extra, s32 arg1, s32 arg2) {
     self->mission = 0;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     exe::Game_BuildSceneRecord(self, extra, arg1, 0, -1, arg2);
     exe::Game_SelectSceneRecord(self, 0);
 }
@@ -246,7 +246,7 @@ void SceneUnit_ApplyCommandProperty(SceneUnit* self, ScenePropertyBag* sceneProp
                     return;
                 }
             }
-            stringValue2 = pointer<u8>(0xCE3A0C);
+            stringValue2 = pointer<u8>(game::exe::var::strings::empty);
             stringValue = exe::SceneProperty_GetStringValue(find2);
             exe::SceneDatabase_QueueEntityCommand(g_E18680, self, stringValue, stringValue2);
         }
@@ -387,18 +387,18 @@ void* EnumNodePool_Allocate14h(EnumNodePool* self) {
 void enter_4E2770(Cpu& c) { enterPrivate(c, 2, [&] { return Game_SetPendingScene(incoming<Game*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x4D6F70, "auto_scene", "StringAliasRecord_CopyConstruct", GAME_MEMBER(StringAliasRecord_CopyConstruct)},
-    {0x4DA180, "auto_scene", "NativeResourceRecordVector_Reserve", GAME_MEMBER(NativeResourceRecordVector_Reserve)},
-    {0x4DA2A0, "auto_scene", "SceneRecord_Construct", GAME_MEMBER(SceneRecord_Construct)},
-    {0x4DDB20, "auto_scene", "ResourceCache_RetainResource", GAME_STDCALL(ResourceCache_RetainResource)},
-    {0x4E2770, "auto_scene", "Game_SetPendingScene", enter_4E2770},
-    {0x4E5B20, "auto_scene", "SceneCommandRecord_CopyConstruct", GAME_MEMBER(SceneCommandRecord_CopyConstruct)},
-    {0x4E68A0, "auto_scene", "SceneObjectRecord_Create", GAME_STDCALL(SceneObjectRecord_Create)},
-    {0x4E6B30, "auto_scene", "SceneUnit_ApplyCommandProperty", GAME_REGISTERS(SceneUnit_ApplyCommandProperty)},
-    {0x4E7690, "auto_scene", "PatchIndexList_Reserve", GAME_MEMBER(PatchIndexList_Reserve)},
-    {0x4E7730, "auto_scene", "SharedArray1C_Reserve", GAME_MEMBER(SharedArray1C_Reserve)},
-    {0x4E7820, "auto_scene", "SharedArray4_Reserve", GAME_MEMBER(SharedArray4_Reserve)},
-    {0x4E7C00, "auto_scene", "EnumNodePool_Allocate14h", GAME_MEMBER(EnumNodePool_Allocate14h)},
+    {EXE_ROW(fn::other::BSP_StringAliasRecord_CopyConstruct), "auto_scene", "StringAliasRecord_CopyConstruct", GAME_MEMBER(StringAliasRecord_CopyConstruct)},
+    {EXE_ROW(fn::files::BSP_NativeResourceRecordVector_Reserve), "auto_scene", "NativeResourceRecordVector_Reserve", GAME_MEMBER(NativeResourceRecordVector_Reserve)},
+    {EXE_ROW(fn::scene::SceneRecord_Construct), "auto_scene", "SceneRecord_Construct", GAME_MEMBER(SceneRecord_Construct)},
+    {EXE_ROW(fn::scene::ResourceCache_RetainResource), "auto_scene", "ResourceCache_RetainResource", GAME_STDCALL(ResourceCache_RetainResource)},
+    {s32(game::exe::fn::other::BSP_Game_SetPendingScene), "auto_scene", "Game_SetPendingScene", enter_4E2770},
+    {EXE_ROW(fn::scene::SceneCommandRecord_CopyConstruct), "auto_scene", "SceneCommandRecord_CopyConstruct", GAME_MEMBER(SceneCommandRecord_CopyConstruct)},
+    {EXE_ROW(fn::scene::SceneObjectRecord_Create), "auto_scene", "SceneObjectRecord_Create", GAME_STDCALL(SceneObjectRecord_Create)},
+    {EXE_ROW(fn::other::BSP_SceneUnit_ApplyCommandProperty), "auto_scene", "SceneUnit_ApplyCommandProperty", GAME_REGISTERS(SceneUnit_ApplyCommandProperty)},
+    {EXE_ROW(fn::scene::PatchIndexList_Reserve), "auto_scene", "PatchIndexList_Reserve", GAME_MEMBER(PatchIndexList_Reserve)},
+    {EXE_ROW(fn::scene::SharedArray1C_Reserve), "auto_scene", "SharedArray1C_Reserve", GAME_MEMBER(SharedArray1C_Reserve)},
+    {EXE_ROW(fn::scene::SharedArray4_Reserve), "auto_scene", "SharedArray4_Reserve", GAME_MEMBER(SharedArray4_Reserve)},
+    {EXE_ROW(fn::other::BSP_EnumNodePool_Allocate14h), "auto_scene", "EnumNodePool_Allocate14h", GAME_MEMBER(EnumNodePool_Allocate14h)},
 };
 extern "C" const x32::Fn k3a_004D6F70 = GAME_MEMBER(StringAliasRecord_CopyConstruct); extern "C" void k3_004D6F70(x32::Cpu& c) { k3a_004D6F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004DA180 = GAME_MEMBER(NativeResourceRecordVector_Reserve); extern "C" void k3_004DA180(x32::Cpu& c) { k3a_004DA180(c); }   // K3 direct target

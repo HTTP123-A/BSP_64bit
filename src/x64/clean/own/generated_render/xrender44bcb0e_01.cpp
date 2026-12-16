@@ -122,7 +122,7 @@ void Lighting_ApplyConfiguration(Lighting* self, Light* directional, Object_8* c
     s32 value2 = 0;
     do {
         if (!(g_E18B18 & 1)) {
-            global<u32>(0xE18B18) |= 1;
+            global<u32>(game::exe::var::data::data_E18B18) |= 1;
             g_E18B08.field_0 = bitsOf(0.5f);
             g_E18B08.field_4 = bitsOf(0.5f);
             g_E18B08.field_8 = bitsOf(0.5f);
@@ -132,7 +132,7 @@ void Lighting_ApplyConfiguration(Lighting* self, Light* directional, Object_8* c
         ++value2;
     } while (value2 < 6);
     if (!(g_E18B18 & 1)) {
-        global<u32>(0xE18B18) |= 1;
+        global<u32>(game::exe::var::data::data_E18B18) |= 1;
         g_E18B08.field_0 = bitsOf(0.5f);
         g_E18B08.field_4 = bitsOf(0.5f);
         g_E18B08.field_8 = bitsOf(0.5f);
@@ -140,7 +140,7 @@ void Lighting_ApplyConfiguration(Lighting* self, Light* directional, Object_8* c
     }
     exe::AmbientLight_SetAmbient(self, &g_E18B08);
     if (!(g_E18B18 & 1)) {
-        global<u32>(0xE18B18) |= 1;
+        global<u32>(game::exe::var::data::data_E18B18) |= 1;
         g_E18B08.field_0 = bitsOf(0.5f);
         g_E18B08.field_4 = bitsOf(0.5f);
         g_E18B08.field_8 = bitsOf(0.5f);
@@ -148,7 +148,7 @@ void Lighting_ApplyConfiguration(Lighting* self, Light* directional, Object_8* c
     }
     exe::AmbientLight_SetMode3Ambient(self, &g_E18B08);
     if (!(g_E18B18 & 1)) {
-        global<u32>(0xE18B18) |= 1;
+        global<u32>(game::exe::var::data::data_E18B18) |= 1;
         g_E18B08.field_0 = bitsOf(0.5f);
         g_E18B08.field_4 = bitsOf(0.5f);
         g_E18B08.field_8 = bitsOf(0.5f);
@@ -160,28 +160,28 @@ void Lighting_ApplyConfiguration(Lighting* self, Light* directional, Object_8* c
     directional->field_1BC = g_E18B08.field_8;
     directional->field_1C0 = g_E18B08.field_C;
     if (value3 == 0) {
-        global<u32>(0xE18B04) |= 1;
+        global<u32>(game::exe::var::data::data_E18B04) |= 1;
         g_E18AF4 = 1.0f;
         g_E18AF8 = 1.0f;
         g_E18AFC = 1.0f;
         g_E18B00 = 1.0f;
     }
-    exe::Light_SetBaseDiffuse(directional, 0xE18AF4u);
+    exe::Light_SetBaseDiffuse(directional, game::exe::var::data::data_E18AF4);
     const s32 value4 = g_E18AF0 & 1;
     directional->field_1E0 = g_F8758C;
     directional->field_1E4 = g_F87590;
     directional->field_1E8 = g_F87594;
     if (value4 == 0) {
-        global<u32>(0xE18AF0) |= 1;
+        global<u32>(game::exe::var::data::data_E18AF0) |= 1;
         g_E18AE0 = 0.0f;
         g_E18AE4 = 0.0f;
         g_E18AE8 = 0.0f;
         g_E18AEC = 1.0f;
     }
-    directional->field_1C4 = global<s32>(0xE18AE0);
-    directional->field_1C8 = global<s32>(0xE18AE4);
-    directional->field_1CC = global<s32>(0xE18AE8);
-    directional->field_1D0 = global<s32>(0xE18AEC);
+    directional->field_1C4 = global<s32>(game::exe::var::data::data_E18AE0);
+    directional->field_1C8 = global<s32>(game::exe::var::data::data_E18AE4);
+    directional->field_1CC = global<s32>(game::exe::var::data::data_E18AE8);
+    directional->field_1D0 = global<s32>(game::exe::var::data::data_E18AEC);
 }
 
 // 4C6C30
@@ -308,7 +308,7 @@ void Game_Render(Game* self) {
     callVirtual(g_F88C20.get(), 3, {self->frameSeconds});
     callVirtual(g_F88C20.get(), 1);
     if (!(g_E18B3C & 1)) {
-        global<u32>(0xE18B3C) |= 1;
+        global<u32>(game::exe::var::data::data_E18B3C) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_GGame_Render);
         auto* characters = string.characters.get();
@@ -429,18 +429,18 @@ Object_38* RenderAliasList_EraseNode(RenderAliasList* self, Object_38* object, s
 void enter_4CA1F0(Cpu& c) { enterPrivate(c, 0, [&] { return Game_FinishRenderFrame(incoming<Game*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x44BCB0, "auto_render", "NativeString_ConstructCopy", GAME_REGISTERS(NativeString_ConstructCopy)},
-    {0x475A20, "auto_render", "cloud_mark_dirty", GAME_MEMBER(cloud_mark_dirty)},
-    {0x4B6800, "auto_render", "LightingConfiguration_ConstructDefault", GAME_MEMBER(LightingConfiguration_ConstructDefault)},
-    {0x4B9FF0, "auto_render", "RenderAliasIterator_Next", GAME_MEMBER(RenderAliasIterator_Next)},
-    {0x4BACD0, "auto_render", "Lighting_ApplyConfiguration", GAME_REGISTERS(Lighting_ApplyConfiguration)},
-    {0x4C6C30, "auto_render", "Game_TryBeginRenderFrame", GAME_MEMBER(Game_TryBeginRenderFrame)},
-    {0x4C9EC0, "auto_render", "Scene_EnsureDefaultLighting", GAME_MEMBER(Scene_EnsureDefaultLighting)},
-    {0x4CA1F0, "auto_render", "Game_FinishRenderFrame", enter_4CA1F0},
-    {0x4CA440, "auto_render", "Game_Render", GAME_MEMBER(Game_Render)},
-    {0x4CE6F0, "auto_render", "NativeRenderResourceAliasNode_AllocateCopy", GAME_STDCALL(NativeRenderResourceAliasNode_AllocateCopy)},
-    {0x4D0950, "auto_render", "Library_RenderAliasListInsertBefore", GAME_MEMBER(Library_RenderAliasListInsertBefore)},
-    {0x4D0990, "auto_render", "RenderAliasList_EraseNode", GAME_MEMBER(RenderAliasList_EraseNode)},
+    {EXE_ROW(fn::other::BSP_NativeString_ConstructCopy), "auto_render", "NativeString_ConstructCopy", GAME_REGISTERS(NativeString_ConstructCopy)},
+    {EXE_ROW(fn::render::cloud_mark_dirty), "auto_render", "cloud_mark_dirty", GAME_MEMBER(cloud_mark_dirty)},
+    {EXE_ROW(fn::render::BSP_LightingConfiguration_ConstructDefault), "auto_render", "LightingConfiguration_ConstructDefault", GAME_MEMBER(LightingConfiguration_ConstructDefault)},
+    {EXE_ROW(fn::render::RenderAliasIterator_Next), "auto_render", "RenderAliasIterator_Next", GAME_MEMBER(RenderAliasIterator_Next)},
+    {EXE_ROW(fn::render::BSP_Lighting_ApplyConfiguration), "auto_render", "Lighting_ApplyConfiguration", GAME_REGISTERS(Lighting_ApplyConfiguration)},
+    {EXE_ROW(fn::render::BSP_Game_TryBeginRenderFrame), "auto_render", "Game_TryBeginRenderFrame", GAME_MEMBER(Game_TryBeginRenderFrame)},
+    {EXE_ROW(fn::scene::ensureDefaultLighting), "auto_render", "Scene_EnsureDefaultLighting", GAME_MEMBER(Scene_EnsureDefaultLighting)},
+    {s32(game::exe::fn::render::BSP_Game_FinishRenderFrame), "auto_render", "Game_FinishRenderFrame", enter_4CA1F0},
+    {EXE_ROW(fn::render::BSP_Game_Render), "auto_render", "Game_Render", GAME_MEMBER(Game_Render)},
+    {EXE_ROW(fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy), "auto_render", "NativeRenderResourceAliasNode_AllocateCopy", GAME_STDCALL(NativeRenderResourceAliasNode_AllocateCopy)},
+    {EXE_ROW(fn::render::Library_RenderAliasListInsertBefore), "auto_render", "Library_RenderAliasListInsertBefore", GAME_MEMBER(Library_RenderAliasListInsertBefore)},
+    {EXE_ROW(fn::render::BSP_RenderAliasList_EraseNode), "auto_render", "RenderAliasList_EraseNode", GAME_MEMBER(RenderAliasList_EraseNode)},
 };
 extern "C" const x32::Fn k3a_0044BCB0 = GAME_REGISTERS(NativeString_ConstructCopy); extern "C" void k3_0044BCB0(x32::Cpu& c) { k3a_0044BCB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C6C30 = GAME_MEMBER(Game_TryBeginRenderFrame); extern "C" void k3_004C6C30(x32::Cpu& c) { k3a_004C6C30(c); }   // K3 direct target

@@ -4,8 +4,8 @@
 namespace game::hb35540 {
 namespace {
 // B35540
-constexpr u32 kText_open = 0xCE4D38;    // "{"
-constexpr u32 kText_close = 0xCE4CD4;   // "}"
+constexpr u32 kText_open = game::exe::var::rdata::rdata_CE4D38;    // "{"
+constexpr u32 kText_close = game::exe::var::rdata::rdata_CE4CD4;   // "}"
 constexpr char kComponents[] = {'x', 'y', 'z', 'w'};
 
 void appendLine(String& source, u32 text) {
@@ -13,7 +13,7 @@ void appendLine(String& source, u32 text) {
     line.construct(pointer<char>(text));
     exe::ShaderSource_AppendStringLine(&source, &line);
 }
-u32 textOf(const String& string) { return string.characters ? string.characters.address : 0x108D6F2u; }
+u32 textOf(const String& string) { return string.characters ? string.characters.address : game::exe::var::data::data_108D6F2; }
 
 void ShaderBuilder_AppendInterpolatorPack(ShaderBuilder* self) {
     String& source = self->source;
@@ -35,7 +35,7 @@ void ShaderBuilder_AppendInterpolatorPack(ShaderBuilder* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB35540, "auto_render", "ShaderBuilder_AppendInterpolatorPack", GAME_MEMBER(ShaderBuilder_AppendInterpolatorPack)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendInterpolatorPack), "auto_render", "ShaderBuilder_AppendInterpolatorPack", GAME_MEMBER(ShaderBuilder_AppendInterpolatorPack)},
 };
 const bool installed = install(rows);
 }  // namespace

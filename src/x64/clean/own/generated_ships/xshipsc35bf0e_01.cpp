@@ -117,8 +117,8 @@ void enter_C35BF0(Cpu& c) { enterPrivate(c, 1, [&] { return DYN_ConvexHull_Suppo
 void enter_C35DE0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_ConvexHull_AppendUniqueNeighbor(incoming<DYN*>(c.ecx), incoming<s32>(c.eax), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xC35BF0, "auto_ships", "DYN_ConvexHull_SupportVertex", enter_C35BF0},
-    {0xC35DE0, "auto_ships", "DYN_ConvexHull_AppendUniqueNeighbor", enter_C35DE0},
+    {s32(game::exe::fn::render::DYN_ConvexHull_SupportVertex_00C35BF0), "auto_ships", "DYN_ConvexHull_SupportVertex", enter_C35BF0},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_AppendUniqueNeighbor_00C35DE0), "auto_ships", "DYN_ConvexHull_AppendUniqueNeighbor", enter_C35DE0},
 };
 const bool installed = install(rows);
 }  // namespace

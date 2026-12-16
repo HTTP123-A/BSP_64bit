@@ -176,18 +176,18 @@ void SessionMessage_SHIP_SET_TORPEDOSTOCK_Read(SessionMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x760D00, "auto_network", "SessionMessage_SHIP_HELMSMAN_CONTROL_Write", GAME_MEMBER(SessionMessage_SHIP_HELMSMAN_CONTROL_Write)},
-    {0x760D80, "auto_network", "SessionMessage_SHIP_HELMSMAN_CONTROL_Read", GAME_MEMBER(SessionMessage_SHIP_HELMSMAN_CONTROL_Read)},
-    {0x760E90, "auto_network", "SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Construct", GAME_MEMBER(SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Construct)},
-    {0x760EF0, "auto_network", "SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_IsType", GAME_STDCALL(SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_IsType)},
-    {0x760F20, "auto_network", "SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Write", GAME_MEMBER(SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Write)},
-    {0x760F80, "auto_network", "SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Read", GAME_MEMBER(SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Read)},
-    {0x761030, "auto_network", "SessionMessage_SHIP_TORPEDOGENERATE_HACK_IsType", GAME_STDCALL(SessionMessage_SHIP_TORPEDOGENERATE_HACK_IsType)},
-    {0x761120, "auto_network", "SessionMessage_SHIP_TORPEDOGENERATE_HACK_Read", GAME_MEMBER(SessionMessage_SHIP_TORPEDOGENERATE_HACK_Read)},
-    {0x7611D0, "auto_network", "SessionMessage_SHIP_SET_TORPEDOSTOCK_Construct", GAME_MEMBER(SessionMessage_SHIP_SET_TORPEDOSTOCK_Construct)},
-    {0x761230, "auto_network", "SessionMessage_SHIP_SET_TORPEDOSTOCK_IsType", GAME_STDCALL(SessionMessage_SHIP_SET_TORPEDOSTOCK_IsType)},
-    {0x761270, "auto_network", "SessionMessage_SHIP_SET_TORPEDOSTOCK_Write", GAME_MEMBER(SessionMessage_SHIP_SET_TORPEDOSTOCK_Write)},
-    {0x7612C0, "auto_network", "SessionMessage_SHIP_SET_TORPEDOSTOCK_Read", GAME_MEMBER(SessionMessage_SHIP_SET_TORPEDOSTOCK_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_HELMSMAN_CONTROL_Write), "auto_network", "SessionMessage_SHIP_HELMSMAN_CONTROL_Write", GAME_MEMBER(SessionMessage_SHIP_HELMSMAN_CONTROL_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_HELMSMAN_CONTROL_Read), "auto_network", "SessionMessage_SHIP_HELMSMAN_CONTROL_Read", GAME_MEMBER(SessionMessage_SHIP_HELMSMAN_CONTROL_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Constru), "auto_network", "SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Construct", GAME_MEMBER(SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_IsType), "auto_network", "SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_IsType", GAME_STDCALL(SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Write), "auto_network", "SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Write", GAME_MEMBER(SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Read), "auto_network", "SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Read", GAME_MEMBER(SessionMessage_SHIP_LANDINGSHIPSLAUNCHED_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_TORPEDOGENERATE_HACK_IsType), "auto_network", "SessionMessage_SHIP_TORPEDOGENERATE_HACK_IsType", GAME_STDCALL(SessionMessage_SHIP_TORPEDOGENERATE_HACK_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_TORPEDOGENERATE_HACK_Read), "auto_network", "SessionMessage_SHIP_TORPEDOGENERATE_HACK_Read", GAME_MEMBER(SessionMessage_SHIP_TORPEDOGENERATE_HACK_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SET_TORPEDOSTOCK_Construct), "auto_network", "SessionMessage_SHIP_SET_TORPEDOSTOCK_Construct", GAME_MEMBER(SessionMessage_SHIP_SET_TORPEDOSTOCK_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SET_TORPEDOSTOCK_IsType), "auto_network", "SessionMessage_SHIP_SET_TORPEDOSTOCK_IsType", GAME_STDCALL(SessionMessage_SHIP_SET_TORPEDOSTOCK_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SET_TORPEDOSTOCK_Write), "auto_network", "SessionMessage_SHIP_SET_TORPEDOSTOCK_Write", GAME_MEMBER(SessionMessage_SHIP_SET_TORPEDOSTOCK_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SET_TORPEDOSTOCK_Read), "auto_network", "SessionMessage_SHIP_SET_TORPEDOSTOCK_Read", GAME_MEMBER(SessionMessage_SHIP_SET_TORPEDOSTOCK_Read)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -99,18 +99,18 @@ String* FileStore_CopyName(String* string, String* string2) {
 }
 
 x32::Rep rows[] = {
-    {0xBD9F50, "lanec_scene", "VfsExistsVisitor_ScalarDelete", GAME_MEMBER(VfsExistsVisitor_ScalarDelete)},
-    {0xBD9F70, "lanec_scene", "VfsFlaggedExistsVisitor_ScalarDelete", GAME_MEMBER(VfsFlaggedExistsVisitor_ScalarDelete)},
-    {0xBDB5D0, "lanec_scene", "VfsNameProbeVisitor_ReadResultByte", GAME_MEMBER(VfsNameProbeVisitor_ReadResultByte)},
-    {0xBDB670, "lanec_scene", "VfsDeviceRouteVisitor_Result", GAME_MEMBER(VfsDeviceRouteVisitor_Result)},
-    {0xBDBEB0, "lanec_scene", "VfsEnumerationVisitor_ContinueFalse", GAME_STDCALL(VfsEnumerationVisitor_ContinueFalse)},
-    {0xBE2740, "lanec_scene", "AllocationStats_ReturnFalse", GAME_STDCALL(AllocationStats_ReturnFalse)},
-    {0xBE2C40, "lanec_scene", "FrameJobPoolBase_ReturnFalse", GAME_STDCALL(FrameJobPoolBase_ReturnFalse)},
-    {0xBE3150, "lanec_scene", "FrameJobPool_Dispatch", GAME_MEMBER(FrameJobPool_Dispatch)},
-    {0xBE40D0, "lanec_scene", "Stream_WriteDword", GAME_MEMBER(Stream_WriteDword)},
-    {0xBE4340, "lanec_scene", "Stream_ReadWord3C", GAME_MEMBER(Stream_ReadWord3C)},
-    {0xBE5C40, "lanec_scene", "FileStore_ContainsName", GAME_MEMBER(FileStore_ContainsName)},
-    {0xBE6040, "lanec_scene", "FileStore_CopyName", GAME_STDCALL(FileStore_CopyName)},
+    {EXE_ROW(fn::scene::VfsExistsVisitor_ScalarDelete), "lanec_scene", "VfsExistsVisitor_ScalarDelete", GAME_MEMBER(VfsExistsVisitor_ScalarDelete)},
+    {EXE_ROW(fn::scene::VfsFlaggedExistsVisitor_ScalarDelete), "lanec_scene", "VfsFlaggedExistsVisitor_ScalarDelete", GAME_MEMBER(VfsFlaggedExistsVisitor_ScalarDelete)},
+    {EXE_ROW(fn::scene::VfsNameProbeVisitor_ReadResultByte), "lanec_scene", "VfsNameProbeVisitor_ReadResultByte", GAME_MEMBER(VfsNameProbeVisitor_ReadResultByte)},
+    {EXE_ROW(fn::scene::VfsDeviceRouteVisitor_Result), "lanec_scene", "VfsDeviceRouteVisitor_Result", GAME_MEMBER(VfsDeviceRouteVisitor_Result)},
+    {EXE_ROW(fn::scene::VfsEnumerationVisitor_ContinueFalse), "lanec_scene", "VfsEnumerationVisitor_ContinueFalse", GAME_STDCALL(VfsEnumerationVisitor_ContinueFalse)},
+    {EXE_ROW(fn::scene::AllocationStats_ReturnFalse), "lanec_scene", "AllocationStats_ReturnFalse", GAME_STDCALL(AllocationStats_ReturnFalse)},
+    {EXE_ROW(fn::scene::FrameJobPoolBase_ReturnFalse), "lanec_scene", "FrameJobPoolBase_ReturnFalse", GAME_STDCALL(FrameJobPoolBase_ReturnFalse)},
+    {EXE_ROW(fn::scene::FrameJobPool_Dispatch), "lanec_scene", "FrameJobPool_Dispatch", GAME_MEMBER(FrameJobPool_Dispatch)},
+    {EXE_ROW(fn::scene::Stream_WriteDword), "lanec_scene", "Stream_WriteDword", GAME_MEMBER(Stream_WriteDword)},
+    {EXE_ROW(fn::scene::Stream_ReadWord3C), "lanec_scene", "Stream_ReadWord3C", GAME_MEMBER(Stream_ReadWord3C)},
+    {EXE_ROW(fn::scene::FileStore_ContainsName), "lanec_scene", "FileStore_ContainsName", GAME_MEMBER(FileStore_ContainsName)},
+    {EXE_ROW(fn::scene::FileStore_CopyName), "lanec_scene", "FileStore_CopyName", GAME_STDCALL(FileStore_CopyName)},
 };
 const bool installed = install(rows);
 }  // namespace

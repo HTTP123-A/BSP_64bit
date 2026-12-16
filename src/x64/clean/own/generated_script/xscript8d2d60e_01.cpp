@@ -14,7 +14,7 @@ s32 LuaBinding_ScoringClearAllMissionsScore(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_Scoring_ClearAllMissionsScore_fail));
     string.destroy();
     if (!(g_F88948 & 1)) {
-        global<u32>(0xF88948) |= 1;
+        global<u32>(game::exe::var::data::data_F88948) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88944 = 0;
@@ -64,13 +64,13 @@ void PowerupFaction_LoadLua(PowerupFaction* self, LuaReader* luaReader) {
     String& string2 = string2_.part;
     string2.length = 0;
     string2.characters.address = 0;
-    callVirtual(luaReader, 3, {0, kText_mapIconPicture, 0, &string2, 0, 0xce3a0c});
+    callVirtual(luaReader, 3, {0, kText_mapIconPicture, 0, &string2, 0, s32(game::exe::var::strings::empty)});
     string.length = 0;
     string.characters.address = 0;
     exe::NativeString_Resize(&string, 0, 1);
     auto* characters = string.characters.get();
     Object_13* length2 = pointer<Object_13>(string.length);
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), addressOf(as<LuaBinding>(length2->items_1)));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), addressOf(as<LuaBinding>(length2->items_1)));
     s32 stricmp{};
     if (string2.length == 0) {
         stricmp = length2 ? -1 : 0;
@@ -125,14 +125,14 @@ void PowerupClass_LoadLua(PowerupClass* self, LuaReader* luaReader) {
     string.length = 0;
     string.characters.address = 0;
     luaReader2.field_10 = 0;
-    luaReader2.field_14.word00 = 0xce3a0c;
+    luaReader2.field_14.word00 = game::exe::var::strings::empty;
     luaReader2.field_8 = 0;
     luaReader2.field_C.address = addressOf(&string);
     luaReader2.table = 0u;
     luaReader2.field_4.field_0 = kText_PUMicon;
     local.luaReader_0.address = addressOf(&luaReader2);
     callVirtual(luaReader_0, 3, {luaReader2.table, luaReader2.field_4.field_0, luaReader2.field_8, luaReader2.field_C, luaReader2.field_10, luaReader2.field_14.word00});
-    advance(&string, 8)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 8)->construct(pointer<char>(game::exe::var::strings::empty));
     char* p = pointer<char>(at<s32>(&string, 12));
     s32 stricmp{};
     if (string.length == 0) {
@@ -156,7 +156,7 @@ void PowerupClass_LoadLua(PowerupClass* self, LuaReader* luaReader) {
             auto* object = object_5->items_18CC[s32(object_5->items_18CC[8].address)].get();
             if (object->field_28 == 0) {
                 luaReader2.field_10 = 0;
-                luaReader2.field_14.word00 = 0xce3a0c;
+                luaReader2.field_14.word00 = game::exe::var::strings::empty;
                 luaReader2.field_8 = 0;
                 luaReader2.field_C.address = addressOf(&string);
                 luaReader2.field_4.field_0 = kText_USPUMicon;
@@ -164,7 +164,7 @@ void PowerupClass_LoadLua(PowerupClass* self, LuaReader* luaReader) {
             else {
                 if (object->field_28 != 1) break;
                 luaReader2.field_10 = 0;
-                luaReader2.field_14.word00 = 0xce3a0c;
+                luaReader2.field_14.word00 = game::exe::var::strings::empty;
                 luaReader2.field_8 = 0;
                 luaReader2.field_C.address = addressOf(&string);
                 luaReader2.field_4.field_0 = kText_JapPUMicon;
@@ -173,7 +173,7 @@ void PowerupClass_LoadLua(PowerupClass* self, LuaReader* luaReader) {
             local.luaReader_0.address = addressOf(&luaReader2);
             callVirtual(luaReader_0, 3, {luaReader2.table, luaReader2.field_4.field_0, luaReader2.field_8, luaReader2.field_C, luaReader2.field_10, luaReader2.field_14.word00});
         } while (false);
-        exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
         const bool notEqualCaseInsensitive = exe::NativeString_NotEqualCaseInsensitive(&string, advance(&string, 8));
         char* p2 = pointer<char>(at<s32>(&string, 12));
         part<u8>(local.luaReader_0, 0) = notEqualCaseInsensitive;
@@ -259,11 +259,11 @@ void PowerUpManager_PrepareFromLua(LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x8D2D60, "auto_script", "LuaBinding_ScoringClearAllMissionsScore", GAME_MEMBER(LuaBinding_ScoringClearAllMissionsScore)},
-    {0x8E6850, "auto_script", "PowerupFaction_LoadLua", GAME_MEMBER(PowerupFaction_LoadLua)},
-    {0x8E7350, "auto_script", "PowerupClass_LoadLua", GAME_MEMBER(PowerupClass_LoadLua)},
-    {0x8E7820, "auto_script", "PowerupItem_LoadLua", GAME_MEMBER(PowerupItem_LoadLua)},
-    {0x8E9FD0, "auto_script", "PowerUpManager_PrepareFromLua", GAME_STDCALL(PowerUpManager_PrepareFromLua)},
+    {EXE_ROW(fn::script::LuaBinding_ScoringClearAllMissionsScore), "auto_script", "LuaBinding_ScoringClearAllMissionsScore", GAME_MEMBER(LuaBinding_ScoringClearAllMissionsScore)},
+    {EXE_ROW(fn::script::BSP_PowerupFaction_LoadLua), "auto_script", "PowerupFaction_LoadLua", GAME_MEMBER(PowerupFaction_LoadLua)},
+    {EXE_ROW(fn::script::BSP_PowerupClass_LoadLua), "auto_script", "PowerupClass_LoadLua", GAME_MEMBER(PowerupClass_LoadLua)},
+    {EXE_ROW(fn::script::BSP_PowerupItem_LoadLua), "auto_script", "PowerupItem_LoadLua", GAME_MEMBER(PowerupItem_LoadLua)},
+    {EXE_ROW(fn::powerUpManager::prepareFromLua), "auto_script", "PowerUpManager_PrepareFromLua", GAME_STDCALL(PowerUpManager_PrepareFromLua)},
 };
 extern "C" const x32::Fn k3a_008E6850 = GAME_MEMBER(PowerupFaction_LoadLua); extern "C" void k3_008E6850(x32::Cpu& c) { k3a_008E6850(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E7350 = GAME_MEMBER(PowerupClass_LoadLua); extern "C" void k3_008E7350(x32::Cpu& c) { k3a_008E7350(c); }   // K3 direct target

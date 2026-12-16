@@ -172,18 +172,18 @@ u8 AirOpsBlock_HasQueueRecords(AirOpsBlock* self) {
 }
 
 x32::Rep rows[] = {
-    {0x74E440, "auto_planes", "PlaneUnit_VSlot78_StateAdmitsAi", GAME_MEMBER(PlaneUnit_VSlot78_StateAdmitsAi)},
-    {0x74E480, "auto_planes", "MReconPlane_IsKindOf", GAME_MEMBER(MReconPlane_IsKindOf)},
-    {0x74E4E0, "auto_planes", "MLargeReconPlane_IsKindOf", GAME_MEMBER(MLargeReconPlane_IsKindOf)},
-    {0x74E540, "auto_planes", "LargeReconPlane_Create", GAME_MEMBER(LargeReconPlane_Create)},
-    {0x74E5D0, "auto_planes", "PlaneUnit_RegisterInWorldLists", GAME_MEMBER(PlaneUnit_RegisterInWorldLists)},
-    {0x74E610, "auto_planes", "PlaneUnit_DetachFromWorldLists", GAME_MEMBER(PlaneUnit_DetachFromWorldLists)},
-    {0x74E670, "auto_planes", "ReconPlane_RegisterInWorldLists", GAME_MEMBER(ReconPlane_RegisterInWorldLists)},
-    {0x74E6C0, "auto_planes", "ReconPlane_DetachFromWorldLists", GAME_MEMBER(ReconPlane_DetachFromWorldLists)},
-    {0x74E700, "auto_planes", "LargeReconPlane_RegisterInWorldLists", GAME_MEMBER(LargeReconPlane_RegisterInWorldLists)},
-    {0x74E750, "auto_planes", "LargeReconPlane_DetachFromWorldLists", GAME_MEMBER(LargeReconPlane_DetachFromWorldLists)},
-    {0x758090, "auto_planes", "AirOpsHolder_Step", GAME_MEMBER(AirOpsHolder_Step)},
-    {0x7584B0, "auto_planes", "AirOpsBlock_HasQueueRecords", GAME_MEMBER(AirOpsBlock_HasQueueRecords)},
+    {EXE_ROW(fn::planes::PlaneUnit_VSlot78_StateAdmitsAi), "auto_planes", "PlaneUnit_VSlot78_StateAdmitsAi", GAME_MEMBER(PlaneUnit_VSlot78_StateAdmitsAi)},
+    {EXE_ROW(fn::planes::MReconPlane_IsKindOf), "auto_planes", "MReconPlane_IsKindOf", GAME_MEMBER(MReconPlane_IsKindOf)},
+    {EXE_ROW(fn::planes::MLargeReconPlane_IsKindOf), "auto_planes", "MLargeReconPlane_IsKindOf", GAME_MEMBER(MLargeReconPlane_IsKindOf)},
+    {EXE_ROW(fn::planes::LargeReconPlane_Create), "auto_planes", "LargeReconPlane_Create", GAME_MEMBER(LargeReconPlane_Create)},
+    {EXE_ROW(fn::planes::PlaneUnit_RegisterInWorldLists), "auto_planes", "PlaneUnit_RegisterInWorldLists", GAME_MEMBER(PlaneUnit_RegisterInWorldLists)},
+    {EXE_ROW(fn::plane::leaves), "auto_planes", "PlaneUnit_DetachFromWorldLists", GAME_MEMBER(PlaneUnit_DetachFromWorldLists)},
+    {EXE_ROW(fn::planes::ReconPlane_RegisterInWorldLists), "auto_planes", "ReconPlane_RegisterInWorldLists", GAME_MEMBER(ReconPlane_RegisterInWorldLists)},
+    {EXE_ROW(fn::planes::ReconPlane_DetachFromWorldLists), "auto_planes", "ReconPlane_DetachFromWorldLists", GAME_MEMBER(ReconPlane_DetachFromWorldLists)},
+    {EXE_ROW(fn::planes::LargeReconPlane_RegisterInWorldLists), "auto_planes", "LargeReconPlane_RegisterInWorldLists", GAME_MEMBER(LargeReconPlane_RegisterInWorldLists)},
+    {EXE_ROW(fn::planes::LargeReconPlane_DetachFromWorldLists), "auto_planes", "LargeReconPlane_DetachFromWorldLists", GAME_MEMBER(LargeReconPlane_DetachFromWorldLists)},
+    {EXE_ROW(fn::runway::move), "auto_planes", "AirOpsHolder_Step", GAME_MEMBER(AirOpsHolder_Step)},
+    {EXE_ROW(fn::airOpsBlock::hasQueueRecords), "auto_planes", "AirOpsBlock_HasQueueRecords", GAME_MEMBER(AirOpsBlock_HasQueueRecords)},
 };
 extern "C" const x32::Fn k3a_0074E610 = GAME_MEMBER(PlaneUnit_DetachFromWorldLists); extern "C" void k3_0074E610(x32::Cpu& c) { k3a_0074E610(c); }   // K3 direct target
 const bool installed = install(rows);

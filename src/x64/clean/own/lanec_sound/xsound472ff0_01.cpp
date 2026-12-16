@@ -1,6 +1,7 @@
 // xsound472ff0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound472ff0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound472ff0 {
 namespace {
@@ -10,7 +11,7 @@ BulletVisualClass* BulletVisualClass_ConstructFromBulletClass(BulletVisualClass*
     self->field_0 = kTable_BulletVisualClass;
     self->field_28.address = addressOf(object);
     s32 value_14 = object->field_14;
-    if (value_14 == 0) value_14 = 0xe18694;
+    if (value_14 == 0) value_14 = game::exe::var::data::data_E18694;
     auto* string = &self->field_4;
     s32 value{};
     if (value_14 == 0) {
@@ -143,7 +144,7 @@ s32 function_7499B0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 76)));
@@ -200,7 +201,7 @@ void STL_Vector_InsertN_74B780(Object_9* self, u32, s32 arg2, u32 arg3, s32 arg4
         const s32 value4 = (self->field_8 - value_4) / 76;
         value3 = value4;
     }
-    if (u32(0x35e50d7 - value3) < arg3) exe::function_74B6C0();
+    if (u32(s32(maxItems(76)) - value3) < arg3) exe::function_74B6C0();
     s32 value5{};
     if (value_4 == 0) {
         value5 = 0;
@@ -230,7 +231,7 @@ void STL_Vector_InsertN_74B780(Object_9* self, u32, s32 arg2, u32 arg3, s32 arg4
         return;
     }
     const s32 value12 = value >> 1;
-    auto* bad_alloc_std = u32(0x35e50d7 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(76)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
     s32 value13{};
     if (value_4 == 0) {
         value13 = 0;
@@ -274,7 +275,7 @@ s32 function_843080(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -292,7 +293,7 @@ s32 function_8430E0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 76)));
@@ -362,7 +363,7 @@ void STL_Vector_InsertN_847720(Shipyard* self, u32, s32 arg2, u32 arg3, Object_2
     const u32 value = value_42 != 0 ? u32(self->field_C - value_42 >> 4) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_42 == 0 ? 0 : self->field_8 - value_42 >> 4;
-    if (u32(0xfffffff - value2) < arg3) exe::function_847130();
+    if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_847130();
     const s32 value3 = value_42 != 0 ? self->field_8 - value_42 >> 4 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_82 = self->field_8;
@@ -384,7 +385,7 @@ void STL_Vector_InsertN_847720(Shipyard* self, u32, s32 arg2, u32 arg3, Object_2
         return;
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_42 != 0 ? self->field_8 - value_42 >> 4 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_42 != 0 ? self->field_8 - value_42 >> 4 : 0;
@@ -465,7 +466,7 @@ void STL_Vector_InsertN_848A10(Object_33* self, u32, u32 arg2, u32 arg3, s32 arg
             const s32 value4 = (self->field_8 - value_4) / 76;
             value3 = value4;
         }
-        if (u32(0x35e50d7 - value3) < arg3) exe::function_8471A0();
+        if (u32(s32(maxItems(76)) - value3) < arg3) exe::function_8471A0();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -496,7 +497,7 @@ void STL_Vector_InsertN_848A10(Object_33* self, u32, u32 arg2, u32 arg3, s32 arg
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0x35e50d7 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(76)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -570,31 +571,48 @@ void RendererRecords16_Reserve(RendererRecords16* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x472FF0, "lanec_sound", "BulletVisualClass_ConstructFromBulletClass", GAME_MEMBER(BulletVisualClass_ConstructFromBulletClass)},
-    {0x5B77F0, "lanec_sound", "function_5B77F0", GAME_MEMBER(function_5B77F0)},
-    {0x664940, "lanec_sound", "STL_TagDispatch", GAME_CDECL(STL_TagDispatch)},
-    {0x669CF0, "lanec_sound", "STL_Vector_Assign", GAME_MEMBER(STL_Vector_Assign)},
-    {0x6F7B60, "lanec_sound", "function_6F7B60", GAME_STDCALL(function_6F7B60)},
-    {0x71BE80, "lanec_sound", "WeaponDirector_SetFireStance", GAME_MEMBER(WeaponDirector_SetFireStance)},
-    {0x7499B0, "lanec_sound", "function_7499B0", GAME_MEMBER(function_7499B0)},
-    {0x74A760, "lanec_sound", "STL_Fill4C", GAME_CDECL(STL_Fill4C)},
-    {0x74B780, "lanec_sound", "STL_Vector_InsertN_74B780", GAME_MEMBER(STL_Vector_InsertN_74B780)},
-    {0x843080, "lanec_sound", "function_843080", GAME_MEMBER(function_843080)},
-    {0x8430E0, "lanec_sound", "function_8430E0", GAME_MEMBER(function_8430E0)},
-    {0x844040, "lanec_sound", "STL_UninitializedCopyShipyardHangars", GAME_REGISTERS(STL_UninitializedCopyShipyardHangars)},
-    {0x8444A0, "lanec_sound", "STL_FillShipyardHangars", GAME_CDECL(STL_FillShipyardHangars)},
-    {0x845A00, "lanec_sound", "STL_DestroyRangeShipyardStock", GAME_STDCALL(STL_DestroyRangeShipyardStock)},
-    {0x845A30, "lanec_sound", "STL_DestroyRangeShipyardHangars", GAME_STDCALL(STL_DestroyRangeShipyardHangars)},
-    {0x845A60, "lanec_sound", "STL_DestroyRangeShipyardSlots", GAME_STDCALL(STL_DestroyRangeShipyardSlots)},
-    {0x847570, "lanec_sound", "STL_UninitializedCopyShipyardSlots", GAME_REGISTERS(STL_UninitializedCopyShipyardSlots)},
-    {0x847720, "lanec_sound", "STL_Vector_InsertN_847720", GAME_MEMBER(STL_Vector_InsertN_847720)},
-    {0x847A50, "lanec_sound", "STL_UninitializedFillNShipyardSlots", GAME_REGISTERS(STL_UninitializedFillNShipyardSlots)},
-    {0x847B50, "lanec_sound", "STL_FillShipyardSlots", GAME_CDECL(STL_FillShipyardSlots)},
-    {0x848A10, "lanec_sound", "STL_Vector_InsertN_848A10", GAME_MEMBER(STL_Vector_InsertN_848A10)},
-    {0xA4D446, "lanec_sound", "function_A4D446", GAME_STDCALL(function_A4D446)},
-    {0xA4D44C, "lanec_sound", "function_A4D44C", GAME_STDCALL(function_A4D44C)},
-    {0xB228B0, "lanec_sound", "RendererRecords16_Reserve", GAME_MEMBER(RendererRecords16_Reserve)},
+    {EXE_ROW(fn::weapons::BSP_BulletVisualClass_ConstructFromBulletClass), "lanec_sound", "BulletVisualClass_ConstructFromBulletClass", GAME_MEMBER(BulletVisualClass_ConstructFromBulletClass)},
+    {EXE_ROW(fn::sound::fn_5B77F0), "lanec_sound", "function_5B77F0", GAME_MEMBER(function_5B77F0)},
+    {EXE_ROW(fn::other::STL_TagDispatch_00664940), "lanec_sound", "STL_TagDispatch", GAME_CDECL(STL_TagDispatch)},
+    {EXE_ROW(fn::other::STL_Vector_Assign_00669CF0), "lanec_sound", "STL_Vector_Assign", GAME_MEMBER(STL_Vector_Assign)},
+    {EXE_ROW(fn::scene::fn_6F7B60), "lanec_sound", "function_6F7B60", GAME_STDCALL(function_6F7B60)},
+    {EXE_ROW(fn::planes::setFireStance), "lanec_sound", "WeaponDirector_SetFireStance", GAME_MEMBER(WeaponDirector_SetFireStance)},
+    {EXE_ROW(fn::ships::fn_7499B0), "lanec_sound", "function_7499B0", GAME_MEMBER(function_7499B0)},
+    {EXE_ROW(fn::other::STL_Fill4C_0074a760), "lanec_sound", "STL_Fill4C", GAME_CDECL(STL_Fill4C)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_0074b780), "lanec_sound", "STL_Vector_InsertN_74B780", GAME_MEMBER(STL_Vector_InsertN_74B780)},
+    {EXE_ROW(fn::ships::fn_843080), "lanec_sound", "function_843080", GAME_MEMBER(function_843080)},
+    {EXE_ROW(fn::ships::fn_8430E0), "lanec_sound", "function_8430E0", GAME_MEMBER(function_8430E0)},
+    {EXE_ROW(fn::ships::STL_UninitializedCopyShipyardHangars_00844040), "lanec_sound", "STL_UninitializedCopyShipyardHangars", GAME_REGISTERS(STL_UninitializedCopyShipyardHangars)},
+    {EXE_ROW(fn::ships::STL_FillShipyardHangars_008444A0), "lanec_sound", "STL_FillShipyardHangars", GAME_CDECL(STL_FillShipyardHangars)},
+    {EXE_ROW(fn::ships::STL_DestroyRangeShipyardStock_00845A00), "lanec_sound", "STL_DestroyRangeShipyardStock", GAME_STDCALL(STL_DestroyRangeShipyardStock)},
+    {EXE_ROW(fn::ships::STL_DestroyRangeShipyardHangars_00845A30), "lanec_sound", "STL_DestroyRangeShipyardHangars", GAME_STDCALL(STL_DestroyRangeShipyardHangars)},
+    {EXE_ROW(fn::ships::STL_DestroyRangeShipyardSlots_00845A60), "lanec_sound", "STL_DestroyRangeShipyardSlots", GAME_STDCALL(STL_DestroyRangeShipyardSlots)},
+    {EXE_ROW(fn::ships::STL_UninitializedCopyShipyardSlots_00847570), "lanec_sound", "STL_UninitializedCopyShipyardSlots", GAME_REGISTERS(STL_UninitializedCopyShipyardSlots)},
+    {EXE_ROW(fn::sound::STL_Vector_InsertN_847720), "lanec_sound", "STL_Vector_InsertN_847720", GAME_MEMBER(STL_Vector_InsertN_847720)},
+    {EXE_ROW(fn::ships::STL_UninitializedFillNShipyardSlots_00847A50), "lanec_sound", "STL_UninitializedFillNShipyardSlots", GAME_REGISTERS(STL_UninitializedFillNShipyardSlots)},
+    {EXE_ROW(fn::ships::STL_FillShipyardSlots_00847B50), "lanec_sound", "STL_FillShipyardSlots", GAME_CDECL(STL_FillShipyardSlots)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_00848A10), "lanec_sound", "STL_Vector_InsertN_848A10", GAME_MEMBER(STL_Vector_InsertN_848A10)},
+    {EXE_ROW(fn::menu::fn_A4D446), "lanec_sound", "function_A4D446", GAME_STDCALL(function_A4D446)},
+    {EXE_ROW(fn::menu::fn_A4D44C), "lanec_sound", "function_A4D44C", GAME_STDCALL(function_A4D44C)},
+    {EXE_ROW(fn::render::BSP_RendererRecords16_Reserve), "lanec_sound", "RendererRecords16_Reserve", GAME_MEMBER(RendererRecords16_Reserve)},
 };
+extern "C" const x32::Fn k3a_005B77F0 = GAME_MEMBER(function_5B77F0); extern "C" void k3_005B77F0(x32::Cpu& c) { k3a_005B77F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00664940 = GAME_CDECL(STL_TagDispatch); extern "C" void k3_00664940(x32::Cpu& c) { k3a_00664940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00669CF0 = GAME_MEMBER(STL_Vector_Assign); extern "C" void k3_00669CF0(x32::Cpu& c) { k3a_00669CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F7B60 = GAME_STDCALL(function_6F7B60); extern "C" void k3_006F7B60(x32::Cpu& c) { k3a_006F7B60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007499B0 = GAME_MEMBER(function_7499B0); extern "C" void k3_007499B0(x32::Cpu& c) { k3a_007499B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074B780 = GAME_MEMBER(STL_Vector_InsertN_74B780); extern "C" void k3_0074B780(x32::Cpu& c) { k3a_0074B780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00843080 = GAME_MEMBER(function_843080); extern "C" void k3_00843080(x32::Cpu& c) { k3a_00843080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008430E0 = GAME_MEMBER(function_8430E0); extern "C" void k3_008430E0(x32::Cpu& c) { k3a_008430E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00844040 = GAME_REGISTERS(STL_UninitializedCopyShipyardHangars); extern "C" void k3_00844040(x32::Cpu& c) { k3a_00844040(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008444A0 = GAME_CDECL(STL_FillShipyardHangars); extern "C" void k3_008444A0(x32::Cpu& c) { k3a_008444A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00845A00 = GAME_STDCALL(STL_DestroyRangeShipyardStock); extern "C" void k3_00845A00(x32::Cpu& c) { k3a_00845A00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00845A30 = GAME_STDCALL(STL_DestroyRangeShipyardHangars); extern "C" void k3_00845A30(x32::Cpu& c) { k3a_00845A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00845A60 = GAME_STDCALL(STL_DestroyRangeShipyardSlots); extern "C" void k3_00845A60(x32::Cpu& c) { k3a_00845A60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00847A50 = GAME_REGISTERS(STL_UninitializedFillNShipyardSlots); extern "C" void k3_00847A50(x32::Cpu& c) { k3a_00847A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00847B50 = GAME_CDECL(STL_FillShipyardSlots); extern "C" void k3_00847B50(x32::Cpu& c) { k3a_00847B50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00848A10 = GAME_MEMBER(STL_Vector_InsertN_848A10); extern "C" void k3_00848A10(x32::Cpu& c) { k3a_00848A10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B228B0 = GAME_MEMBER(RendererRecords16_Reserve); extern "C" void k3_00B228B0(x32::Cpu& c) { k3a_00B228B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

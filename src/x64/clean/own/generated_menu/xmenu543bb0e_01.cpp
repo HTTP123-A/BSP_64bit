@@ -16,7 +16,7 @@ void function_543BB0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -75,7 +75,7 @@ u32 TMPL_IntBoolPairVector_InsertN_543E90(Object_10* self, u32, u32 arg2, u32 ar
     const u32 value = value_42 != 0u ? u32(self->field_C - s32(value_42) >> 3) : 0u;
     if (arg3 == 0u) return value_42;
     const s32 value2 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
-    if (u32(0x1fffffff - value2) < arg3) exe::function_543AD0();
+    if (u32(s32(maxItems(8)) - value2) < arg3) exe::function_543AD0();
     const s32 value3 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const u32 value_8 = self->field_8;
@@ -95,7 +95,7 @@ u32 TMPL_IntBoolPairVector_InsertN_543E90(Object_10* self, u32, u32 arg2, u32 ar
         return exe::TMPL_Pod8_Fill(arg2, s32(self->field_8) - value6, &local);
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x1fffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(8)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
@@ -126,7 +126,7 @@ u32 TMPL_IntBoolPairVector_InsertN_5440E0(Object_14* self, u32, u32 arg2, u32 ar
     const u32 value = value_42 != 0u ? u32(self->field_C - s32(value_42) >> 3) : 0u;
     if (arg3 == 0u) return value_42;
     const s32 value2 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
-    if (u32(0x1fffffff - value2) < arg3) exe::function_543B40();
+    if (u32(s32(maxItems(8)) - value2) < arg3) exe::function_543B40();
     const s32 value3 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const u32 value_8 = self->field_8;
@@ -146,7 +146,7 @@ u32 TMPL_IntBoolPairVector_InsertN_5440E0(Object_14* self, u32, u32 arg2, u32 ar
         return exe::TMPL_Pod8_Fill_542BE0(arg2, s32(self->field_8) - value6, &local);
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x1fffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(8)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
@@ -416,18 +416,18 @@ Object_40* MainMenuCommandBarListener_Entry04(MainMenuCommandOwner* self, Object
 void enter_5464E0(Cpu& c) { enterPrivate(c, 0, [&] { return HudScreen2E_ClearTimedEntries(incoming<HudScreen2E*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x543BB0, "auto_menu", "function_543BB0", GAME_STDCALL(function_543BB0)},
-    {0x543C20, "auto_menu", "TMPL_ByteSboPair_DestroyRange", GAME_REGISTERS(TMPL_ByteSboPair_DestroyRange)},
-    {0x543CA0, "auto_menu", "TMPL_ByteSboPair_Copy", GAME_CDECL(TMPL_ByteSboPair_Copy)},
-    {0x543E00, "auto_menu", "DebugTextList_DestroyRows", GAME_MEMBER(DebugTextList_DestroyRows)},
-    {0x543E50, "auto_menu", "NativeStringVector_CopyContents", GAME_MEMBER(NativeStringVector_CopyContents)},
-    {0x543E90, "auto_menu", "TMPL_IntBoolPairVector_InsertN_543E90", GAME_MEMBER(TMPL_IntBoolPairVector_InsertN_543E90)},
-    {0x5440E0, "auto_menu", "TMPL_IntBoolPairVector_InsertN_5440E0", GAME_MEMBER(TMPL_IntBoolPairVector_InsertN_5440E0)},
-    {0x544A70, "auto_menu", "DebugTextList_Clear", GAME_MEMBER(DebugTextList_Clear)},
-    {0x5464E0, "auto_menu", "HudScreen2E_ClearTimedEntries", enter_5464E0},
-    {0x547390, "auto_menu", "HudScreen2E_Destruct", GAME_MEMBER(HudScreen2E_Destruct)},
-    {0x5494C0, "auto_menu", "HudScreen2E_Enter", GAME_MEMBER(HudScreen2E_Enter)},
-    {0x549A80, "auto_menu", "MainMenuCommandBarListener_Entry04", GAME_MEMBER(MainMenuCommandBarListener_Entry04)},
+    {EXE_ROW(fn::menu::fn_543BB0), "auto_menu", "function_543BB0", GAME_STDCALL(function_543BB0)},
+    {EXE_ROW(fn::other::TMPL_ByteSboPair_DestroyRange_00543c20), "auto_menu", "TMPL_ByteSboPair_DestroyRange", GAME_REGISTERS(TMPL_ByteSboPair_DestroyRange)},
+    {EXE_ROW(fn::other::TMPL_ByteSboPair_Copy_00543ca0), "auto_menu", "TMPL_ByteSboPair_Copy", GAME_CDECL(TMPL_ByteSboPair_Copy)},
+    {EXE_ROW(fn::hud::BSP_DebugTextList_DestroyRows), "auto_menu", "DebugTextList_DestroyRows", GAME_MEMBER(DebugTextList_DestroyRows)},
+    {EXE_ROW(fn::other::BSP_NativeStringVector_CopyContents), "auto_menu", "NativeStringVector_CopyContents", GAME_MEMBER(NativeStringVector_CopyContents)},
+    {EXE_ROW(fn::menu::TMPL_IntBoolPairVector_InsertN_543E90), "auto_menu", "TMPL_IntBoolPairVector_InsertN_543E90", GAME_MEMBER(TMPL_IntBoolPairVector_InsertN_543E90)},
+    {EXE_ROW(fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0), "auto_menu", "TMPL_IntBoolPairVector_InsertN_5440E0", GAME_MEMBER(TMPL_IntBoolPairVector_InsertN_5440E0)},
+    {EXE_ROW(fn::hud::BSP_DebugTextList_Clear), "auto_menu", "DebugTextList_Clear", GAME_MEMBER(DebugTextList_Clear)},
+    {s32(game::exe::fn::weaponGroups::leaveView), "auto_menu", "HudScreen2E_ClearTimedEntries", enter_5464E0},
+    {EXE_ROW(fn::hud::BSP_HudScreen2E_Destruct), "auto_menu", "HudScreen2E_Destruct", GAME_MEMBER(HudScreen2E_Destruct)},
+    {EXE_ROW(fn::menu::HudScreen2E_Enter), "auto_menu", "HudScreen2E_Enter", GAME_MEMBER(HudScreen2E_Enter)},
+    {EXE_ROW(fn::menu::MainMenuCommandBarListener_Entry04), "auto_menu", "MainMenuCommandBarListener_Entry04", GAME_MEMBER(MainMenuCommandBarListener_Entry04)},
 };
 extern "C" const x32::Fn k3a_00543BB0 = GAME_STDCALL(function_543BB0); extern "C" void k3_00543BB0(x32::Cpu& c) { k3a_00543BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00543C20 = GAME_REGISTERS(TMPL_ByteSboPair_DestroyRange); extern "C" void k3_00543C20(x32::Cpu& c) { k3a_00543C20(c); }   // K3 direct target

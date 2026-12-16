@@ -11,7 +11,7 @@ s32 LuaBinding_GameOver(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_GameOver_failed));
     string.destroy();
     if (!(g_F887CC & 1)) {
-        global<u32>(0xF887CC) |= 1;
+        global<u32>(game::exe::var::data::data_F887CC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F887C8 = 0;
@@ -59,7 +59,7 @@ s32 LuaBinding_GameOver(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8C74B0, "auto_script", "LuaBinding_GameOver", GAME_MEMBER(LuaBinding_GameOver)},
+    {EXE_ROW(fn::script::LuaBinding_GameOver), "auto_script", "LuaBinding_GameOver", GAME_MEMBER(LuaBinding_GameOver)},
 };
 const bool installed = install(rows);
 }  // namespace

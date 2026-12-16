@@ -12,7 +12,7 @@ void enter_CCACC0(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
     const u32 entry = c.esp;
     edx = 0x1Fu;
-    eax = 0xE18EB0u;
+    eax = game::exe::var::data::data_E18EB0;
     ecx = 0;
 atCCACD0:
     memory<u32>(eax + 4) = ecx;
@@ -32,7 +32,7 @@ void enter_CCACF0(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
     const u32 entry = c.esp;
     edx = 0x1Fu;
-    eax = 0xE190B0u;
+    eax = game::exe::var::data::data_E190B0;
     ecx = 0;
 atCCAD00:
     memory<u32>(eax + 4) = ecx;
@@ -46,8 +46,8 @@ atCCAD00:
 }
 
 x32::Rep rows[] = {
-    {0xCCACC0, "lanec_shared", "sub_CCACC0", enter_CCACC0},
-    {0xCCACF0, "lanec_shared", "sub_CCACF0", enter_CCACF0},
+    {s32(game::exe::fn::shared::fn_CCACC0), "lanec_shared", "sub_CCACC0", enter_CCACC0},
+    {s32(game::exe::fn::shared::fn_CCACF0), "lanec_shared", "sub_CCACF0", enter_CCACF0},
 };
 const bool installed = install(rows);
 }  // namespace

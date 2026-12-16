@@ -15,8 +15,8 @@ bool MpkgProvider_ProbeName(u32) {
 }
 
 x32::Rep rows[] = {
-    {0xBB79F0, "lanec_scene", "MpakProvider_NoopDefault", GAME_STDCALL(MpakProvider_NoopDefault)},
-    {0xBB8640, "lanec_scene", "MpkgProvider_ProbeName", GAME_STDCALL(MpkgProvider_ProbeName)},
+    {EXE_ROW(fn::scene::MpakProvider_NoopDefault), "lanec_scene", "MpakProvider_NoopDefault", GAME_STDCALL(MpakProvider_NoopDefault)},
+    {EXE_ROW(fn::scene::MpkgProvider_ProbeName), "lanec_scene", "MpkgProvider_ProbeName", GAME_STDCALL(MpkgProvider_ProbeName)},
 };
 const bool installed = install(rows);
 }  // namespace

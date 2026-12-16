@@ -89,7 +89,7 @@ void MissionSave_NameTablesByNumberKey(const String* parentPath, u32 keyIsString
 }
 
 x32::Rep rows[] = {
-    {0x6B1E40, "auto_save", "MissionSave_NameTablesByNumberKey", GAME_REGISTERS(MissionSave_NameTablesByNumberKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_NameTablesByNumberKey), "auto_save", "MissionSave_NameTablesByNumberKey", GAME_REGISTERS(MissionSave_NameTablesByNumberKey)},
 };
 const bool installed = install(rows);
 }  // namespace

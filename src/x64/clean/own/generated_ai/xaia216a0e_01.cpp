@@ -20,7 +20,7 @@ Object_2* function_A216A0(Out_of_range_std* self, Object_2* object, s32 arg2, Ob
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_3* child_8{};
     Object_3* child_43{};
@@ -208,7 +208,7 @@ Object_8* function_A21960(Out_of_range_std* self, Object_8* object, s32 arg2, Ob
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_3* child_43{};
     Object_3* child_8{};
@@ -674,18 +674,18 @@ void function_A24B10(Object_32* object, Object_32* object2, Object_33* object3) 
 }
 
 x32::Rep rows[] = {
-    {0xA216A0, "auto_ai", "function_A216A0", GAME_MEMBER(function_A216A0)},
-    {0xA21960, "auto_ai", "function_A21960", GAME_MEMBER(function_A21960)},
-    {0xA21C20, "auto_ai", "function_A21C20", GAME_MEMBER(function_A21C20)},
-    {0xA21D90, "auto_ai", "function_A21D90", GAME_MEMBER(function_A21D90)},
-    {0xA22D10, "auto_ai", "function_A22D10", GAME_MEMBER(function_A22D10)},
-    {0xA22F60, "auto_ai", "function_A22F60", GAME_MEMBER(function_A22F60)},
-    {0xA23320, "auto_ai", "function_A23320", GAME_REGISTERS(function_A23320)},
-    {0xA23360, "auto_ai", "function_A23360", GAME_MEMBER(function_A23360)},
-    {0xA233F0, "auto_ai", "function_A233F0", GAME_CDECL(function_A233F0)},
-    {0xA23470, "auto_ai", "function_A23470", GAME_REGISTERS(function_A23470)},
-    {0xA235A0, "auto_ai", "function_A235A0", GAME_REGISTERS(function_A235A0)},
-    {0xA24B10, "auto_ai", "function_A24B10", GAME_CDECL(function_A24B10)},
+    {EXE_ROW(fn::ai::function_A216A0), "auto_ai", "function_A216A0", GAME_MEMBER(function_A216A0)},
+    {EXE_ROW(fn::ai::function_A21960), "auto_ai", "function_A21960", GAME_MEMBER(function_A21960)},
+    {EXE_ROW(fn::AI::fn_A21C20), "auto_ai", "function_A21C20", GAME_MEMBER(function_A21C20)},
+    {EXE_ROW(fn::AI::fn_A21D90), "auto_ai", "function_A21D90", GAME_MEMBER(function_A21D90)},
+    {EXE_ROW(fn::ai::function_A22D10), "auto_ai", "function_A22D10", GAME_MEMBER(function_A22D10)},
+    {EXE_ROW(fn::ai::function_A22F60), "auto_ai", "function_A22F60", GAME_MEMBER(function_A22F60)},
+    {EXE_ROW(fn::AI::fn_A23320), "auto_ai", "function_A23320", GAME_REGISTERS(function_A23320)},
+    {EXE_ROW(fn::AI::fn_A23360), "auto_ai", "function_A23360", GAME_MEMBER(function_A23360)},
+    {EXE_ROW(fn::AI::fn_A233F0), "auto_ai", "function_A233F0", GAME_CDECL(function_A233F0)},
+    {EXE_ROW(fn::AI::fn_A23470), "auto_ai", "function_A23470", GAME_REGISTERS(function_A23470)},
+    {EXE_ROW(fn::AI::fn_A235A0), "auto_ai", "function_A235A0", GAME_REGISTERS(function_A235A0)},
+    {EXE_ROW(fn::AI::fn_A24B10), "auto_ai", "function_A24B10", GAME_CDECL(function_A24B10)},
 };
 extern "C" const x32::Fn k3a_00A21C20 = GAME_MEMBER(function_A21C20); extern "C" void k3_00A21C20(x32::Cpu& c) { k3a_00A21C20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A21D90 = GAME_MEMBER(function_A21D90); extern "C" void k3_00A21D90(x32::Cpu& c) { k3a_00A21D90(c); }   // K3 direct target

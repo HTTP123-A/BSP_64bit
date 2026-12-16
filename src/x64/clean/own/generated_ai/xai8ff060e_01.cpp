@@ -133,18 +133,18 @@ s32 GunBot_WritePropertiesDepthChargeClass(GunBot* self, Object_3* object) {
 }
 
 x32::Rep rows[] = {
-    {0x8FF060, "auto_ai", "GunBot_ReadPropertiesBallisticClass", GAME_MEMBER(GunBot_ReadPropertiesBallisticClass)},
-    {0x8FF130, "auto_ai", "GunBot_WritePropertiesBallisticClass", GAME_MEMBER(GunBot_WritePropertiesBallisticClass)},
-    {0x8FF200, "auto_ai", "GunBot_SetFireTargetBallisticClass", GAME_MEMBER(GunBot_SetFireTargetBallisticClass)},
-    {0x8FF260, "auto_ai", "GunBot_ConstructTorpedoClass", GAME_MEMBER(GunBot_ConstructTorpedoClass)},
-    {0x8FF2B0, "auto_ai", "GunBot_ClearFireTargetTorpedoClass", GAME_MEMBER(GunBot_ClearFireTargetTorpedoClass)},
-    {0x8FF310, "auto_ai", "GunBot_AttachTorpedoClass", GAME_MEMBER(GunBot_AttachTorpedoClass)},
-    {0x8FF360, "auto_ai", "GunBot_ReadPropertiesTorpedoClass", GAME_MEMBER(GunBot_ReadPropertiesTorpedoClass)},
-    {0x8FF400, "auto_ai", "GunBot_WritePropertiesTorpedoClass", GAME_MEMBER(GunBot_WritePropertiesTorpedoClass)},
-    {0x8FF4A0, "auto_ai", "GunBot_ConstructDepthChargeClass", GAME_MEMBER(GunBot_ConstructDepthChargeClass)},
-    {0x8FF500, "auto_ai", "GunBot_ClearFireTargetDepthChargeClass", GAME_MEMBER(GunBot_ClearFireTargetDepthChargeClass)},
-    {0x8FF560, "auto_ai", "GunBot_ReadPropertiesDepthChargeClass", GAME_MEMBER(GunBot_ReadPropertiesDepthChargeClass)},
-    {0x8FF5D0, "auto_ai", "GunBot_WritePropertiesDepthChargeClass", GAME_MEMBER(GunBot_WritePropertiesDepthChargeClass)},
+    {EXE_ROW(fn::ai::GunBot_ReadPropertiesBallisticClass), "auto_ai", "GunBot_ReadPropertiesBallisticClass", GAME_MEMBER(GunBot_ReadPropertiesBallisticClass)},
+    {EXE_ROW(fn::ai::GunBot_WritePropertiesBallisticClass), "auto_ai", "GunBot_WritePropertiesBallisticClass", GAME_MEMBER(GunBot_WritePropertiesBallisticClass)},
+    {EXE_ROW(fn::ai::GunBot_SetFireTargetBallisticClass), "auto_ai", "GunBot_SetFireTargetBallisticClass", GAME_MEMBER(GunBot_SetFireTargetBallisticClass)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_ConstructTorpedoClass), "auto_ai", "GunBot_ConstructTorpedoClass", GAME_MEMBER(GunBot_ConstructTorpedoClass)},
+    {EXE_ROW(fn::ai::GunBot_ClearFireTargetTorpedoClass), "auto_ai", "GunBot_ClearFireTargetTorpedoClass", GAME_MEMBER(GunBot_ClearFireTargetTorpedoClass)},
+    {EXE_ROW(fn::ai::GunBot_AttachTorpedoClass), "auto_ai", "GunBot_AttachTorpedoClass", GAME_MEMBER(GunBot_AttachTorpedoClass)},
+    {EXE_ROW(fn::ai::GunBot_ReadPropertiesTorpedoClass), "auto_ai", "GunBot_ReadPropertiesTorpedoClass", GAME_MEMBER(GunBot_ReadPropertiesTorpedoClass)},
+    {EXE_ROW(fn::ai::GunBot_WritePropertiesTorpedoClass), "auto_ai", "GunBot_WritePropertiesTorpedoClass", GAME_MEMBER(GunBot_WritePropertiesTorpedoClass)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_ConstructDepthChargeClass), "auto_ai", "GunBot_ConstructDepthChargeClass", GAME_MEMBER(GunBot_ConstructDepthChargeClass)},
+    {EXE_ROW(fn::ai::GunBot_ClearFireTargetDepthChargeClass), "auto_ai", "GunBot_ClearFireTargetDepthChargeClass", GAME_MEMBER(GunBot_ClearFireTargetDepthChargeClass)},
+    {EXE_ROW(fn::ai::GunBot_ReadPropertiesDepthChargeClass), "auto_ai", "GunBot_ReadPropertiesDepthChargeClass", GAME_MEMBER(GunBot_ReadPropertiesDepthChargeClass)},
+    {EXE_ROW(fn::ai::GunBot_WritePropertiesDepthChargeClass), "auto_ai", "GunBot_WritePropertiesDepthChargeClass", GAME_MEMBER(GunBot_WritePropertiesDepthChargeClass)},
 };
 extern "C" const x32::Fn k3a_008FF260 = GAME_MEMBER(GunBot_ConstructTorpedoClass); extern "C" void k3_008FF260(x32::Cpu& c) { k3a_008FF260(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008FF4A0 = GAME_MEMBER(GunBot_ConstructDepthChargeClass); extern "C" void k3_008FF4A0(x32::Cpu& c) { k3a_008FF4A0(c); }   // K3 direct target

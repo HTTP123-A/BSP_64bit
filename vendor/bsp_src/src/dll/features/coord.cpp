@@ -45,7 +45,7 @@ const auto BalanceOrig = reinterpret_cast<BalanceFn>(0xA01230);
 const auto RollOrig = reinterpret_cast<RollFn>(0xBD2F40);
 const auto Gate = reinterpret_cast<GateFn>(0x9FFE50);
 const auto Tune = reinterpret_cast<TuneFn>(0xA371A0);
-constexpr uintptr_t kSlotTick = 0xD23170, kTick = 0xA32D50, kVtCautious = 0xD22C04, kVtMoveto = 0xD22BBC;
+constexpr uintptr_t kSlotTick = ::game::exe::var::rdata::slotTick, kTick = ::game::exe::fn::ai::AiCoordinator_FixedStepAdvance, kVtCautious = ::game::exe::vtable::CautiousAttack, kVtMoveto = ::game::exe::vtable::MoveToAttack;
 TickFn g_tickOrig;
 
 volatile long g_ticks, g_eng, g_engDiff, g_engSkip, g_att, g_attDiff, g_attSkip, g_keep, g_caut, g_move, g_gateDiff;
@@ -388,7 +388,7 @@ bool AttackReplace(uint8_t* g, uint8_t* target, float thr, uint32_t* effects, DW
         }
         void* mem = reinterpret_cast<void*(__cdecl*)(uint32_t)>(0xBF681B)(cautious ? 0x2Cu : 0x20u);
         void* neu = nullptr;
-        if (mem) neu = reinterpret_cast<void*(__thiscall*)(void*, void*, void*)>(cautious ? 0xA109B0 : 0xA10890)(mem, g, target);
+        if (mem) neu = reinterpret_cast<void*(__thiscall*)(void*, void*, void*)>(cautious ? int(::game::exe::fn::ai::BSP_AiCommand_CautiousAttack_Construct) : int(::game::exe::fn::ai::BSP_AiCommand_MoveToAttack_Construct))(mem, g, target);
         void* old = Field<void*>(g, 0x564C);
         if (old) reinterpret_cast<void(__thiscall*)(void*, int)>((*reinterpret_cast<void***>(old))[0])(old, 1);
         Field<void*>(g, 0x564C) = neu;
@@ -476,8 +476,8 @@ void Install() {
     n += Retarget(0xA2CAED, 0xA01230, reinterpret_cast<const void*>(&BalanceHook));
     n += Retarget(0xA2CC56, 0xBD2F40, reinterpret_cast<const void*>(&RollHook));
     static const uintptr_t kEngSites[] = {0xA2CC48, 0xA2CD39}, kAttSites[] = {0xA1A74E, 0xA1CEEF, 0xA261BA, 0xA2649C};
-    for (uintptr_t s : kEngSites) n += Retarget(s, 0xA2C9F0, reinterpret_cast<const void*>(&EngageHook));
-    for (uintptr_t s : kAttSites) n += Retarget(s, 0xA2CBD0, reinterpret_cast<const void*>(&AttackHook));
+    for (uintptr_t s : kEngSites) n += Retarget(s, int(::game::exe::fn::aiGroup::shouldRouteCautiously), reinterpret_cast<const void*>(&EngageHook));
+    for (uintptr_t s : kAttSites) n += Retarget(s, int(::game::exe::fn::aiGroup::orderAttackOnGroup), reinterpret_cast<const void*>(&AttackHook));
     auto* slot = reinterpret_cast<uintptr_t*>(kSlotTick);
     bool tick = false;
     if (*slot == kTick) {
@@ -492,7 +492,7 @@ void Install() {
     int ng = 0;
     if (g_replace) {
         static const uintptr_t kGateSites[] = {0xA18361, 0xA2E124, 0xA3155E, 0xA32A63};
-        for (uintptr_t s : kGateSites) ng += Retarget(s, 0x9FFE50, reinterpret_cast<const void*>(&GateHook));
+        for (uintptr_t s : kGateSites) ng += Retarget(s, int(::game::exe::fn::ai::isPartyAiEnabled), reinterpret_cast<const void*>(&GateHook));
     }
     g_sumAt = GetTickCount();
     ultra::AddFlush(&Summary);

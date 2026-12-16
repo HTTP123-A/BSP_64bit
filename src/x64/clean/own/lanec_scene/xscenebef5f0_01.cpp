@@ -15,8 +15,8 @@ void function_BEFAF0() {
 }
 
 x32::Rep rows[] = {
-    {0xBEF5F0, "lanec_scene", "function_BEF5F0", GAME_STDCALL(function_BEF5F0)},
-    {0xBEFAF0, "lanec_scene", "function_BEFAF0", GAME_STDCALL(function_BEFAF0)},
+    {EXE_ROW(fn::scene::function_BEF5F0), "lanec_scene", "function_BEF5F0", GAME_STDCALL(function_BEF5F0)},
+    {EXE_ROW(fn::scene::function_BEFAF0), "lanec_scene", "function_BEFAF0", GAME_STDCALL(function_BEFAF0)},
 };
 const bool installed = install(rows);
 }  // namespace

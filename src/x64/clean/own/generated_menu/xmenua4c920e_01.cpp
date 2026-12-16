@@ -58,7 +58,7 @@ u8 MovieDecoder_Open(MovieDecoder* self, String* string, s32 arg2, s32 arg3) {
     local.field_0.address = 0;
     call(imported(kImport_BinkSetSoundTrack_8), 0, {1, &local});
     auto* characters = string2.characters.get();
-    if (!characters) characters = pointer<char>(0xF8AF00);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_F8AF00);
     const s32 result = call<s32>(imported(kImport_BinkOpen_8), 0, {characters, 16384});
     at<s32>(self, at<s32>(pointer<u8>(at<s32>(self, -8)), 4) + -4) = result;
     auto* characters2 = string2.characters.get();
@@ -132,17 +132,17 @@ s32 MovieDecoderBase_SetAllTrackVolumes(MovieDecoder* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0xA4C920, "auto_menu", "MovieFileBase_Destruct", GAME_MEMBER(MovieFileBase_Destruct)},
-    {0xA4C980, "auto_menu", "MovieDecoder_ApplyVolume", GAME_MEMBER(MovieDecoder_ApplyVolume)},
-    {0xA4C9F0, "auto_menu", "MovieDecoder_ApplyVolume_VtordispThunk2", GAME_MEMBER(MovieDecoder_ApplyVolume_VtordispThunk2)},
-    {0xA4CA00, "auto_menu", "MovieFileBase_ScalarDelete", GAME_MEMBER(MovieFileBase_ScalarDelete)},
-    {0xA4CA40, "auto_menu", "MovieDecoder_Open", GAME_MEMBER(MovieDecoder_Open)},
-    {0xA4CB40, "auto_menu", "MovieDecoder_Open_VtordispThunk2", GAME_MEMBER(MovieDecoder_Open_VtordispThunk2)},
-    {0xA4CB60, "auto_menu", "MovieDecoder_Pause", GAME_MEMBER(MovieDecoder_Pause)},
-    {0xA4CB90, "auto_menu", "MovieDecoder_SetRunning", GAME_MEMBER(MovieDecoder_SetRunning)},
-    {0xA4CBD0, "auto_menu", "MovieDecoder_SetVolumeImmediate", GAME_MEMBER(MovieDecoder_SetVolumeImmediate)},
-    {0xA4CC70, "auto_menu", "MovieDecoder_Seek", GAME_MEMBER(MovieDecoder_Seek)},
-    {0xA4CCC0, "auto_menu", "MovieDecoderBase_SetAllTrackVolumes", GAME_MEMBER(MovieDecoderBase_SetAllTrackVolumes)},
+    {EXE_ROW(fn::other::BSP_MovieFileBase_Destruct), "auto_menu", "MovieFileBase_Destruct", GAME_MEMBER(MovieFileBase_Destruct)},
+    {EXE_ROW(fn::other::BSP_MovieDecoder_ApplyVolume), "auto_menu", "MovieDecoder_ApplyVolume", GAME_MEMBER(MovieDecoder_ApplyVolume)},
+    {EXE_ROW(fn::menu::MovieDecoder_ApplyVolume_VtordispThunk2), "auto_menu", "MovieDecoder_ApplyVolume_VtordispThunk2", GAME_MEMBER(MovieDecoder_ApplyVolume_VtordispThunk2)},
+    {EXE_ROW(fn::other::BSP_MovieFileBase_ScalarDelete), "auto_menu", "MovieFileBase_ScalarDelete", GAME_MEMBER(MovieFileBase_ScalarDelete)},
+    {EXE_ROW(fn::other::BSP_MovieDecoder_Open), "auto_menu", "MovieDecoder_Open", GAME_MEMBER(MovieDecoder_Open)},
+    {EXE_ROW(fn::menu::MovieDecoder_Open_VtordispThunk2), "auto_menu", "MovieDecoder_Open_VtordispThunk2", GAME_MEMBER(MovieDecoder_Open_VtordispThunk2)},
+    {EXE_ROW(fn::menu::MovieDecoder_Pause), "auto_menu", "MovieDecoder_Pause", GAME_MEMBER(MovieDecoder_Pause)},
+    {EXE_ROW(fn::menu::MovieDecoder_SetRunning), "auto_menu", "MovieDecoder_SetRunning", GAME_MEMBER(MovieDecoder_SetRunning)},
+    {EXE_ROW(fn::other::BSP_MovieDecoder_SetVolumeImmediate), "auto_menu", "MovieDecoder_SetVolumeImmediate", GAME_MEMBER(MovieDecoder_SetVolumeImmediate)},
+    {EXE_ROW(fn::menu::MovieDecoder_Seek), "auto_menu", "MovieDecoder_Seek", GAME_MEMBER(MovieDecoder_Seek)},
+    {EXE_ROW(fn::menu::MovieDecoderBase_SetAllTrackVolumes), "auto_menu", "MovieDecoderBase_SetAllTrackVolumes", GAME_MEMBER(MovieDecoderBase_SetAllTrackVolumes)},
 };
 extern "C" const x32::Fn k3a_00A4C980 = GAME_MEMBER(MovieDecoder_ApplyVolume); extern "C" void k3_00A4C980(x32::Cpu& c) { k3a_00A4C980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4CA00 = GAME_MEMBER(MovieFileBase_ScalarDelete); extern "C" void k3_00A4CA00(x32::Cpu& c) { k3a_00A4CA00(c); }   // K3 direct target

@@ -21,7 +21,7 @@ u8 TextScanner_PeekByte(TextScanner* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBEE840, "auto_menu", "TextScanner_PeekByte", GAME_MEMBER(TextScanner_PeekByte)},
+    {EXE_ROW(fn::hud::BSP_TextScanner_PeekByte), "auto_menu", "TextScanner_PeekByte", GAME_MEMBER(TextScanner_PeekByte)},
 };
 extern "C" const x32::Fn k3a_00BEE840 = GAME_MEMBER(TextScanner_PeekByte); extern "C" void k3_00BEE840(x32::Cpu& c) { k3a_00BEE840(c); }   // K3 direct target
 const bool installed = install(rows);

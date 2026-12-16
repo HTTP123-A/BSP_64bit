@@ -23,7 +23,7 @@ void GameEntity_PlaceInWorld(Landscape* self, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x928860, "auto_scene", "GameEntity_PlaceInWorld", GAME_MEMBER(GameEntity_PlaceInWorld)},
+    {EXE_ROW(fn::other::BSP_GameEntity_PlaceInWorld_00928860), "auto_scene", "GameEntity_PlaceInWorld", GAME_MEMBER(GameEntity_PlaceInWorld)},
 };
 extern "C" const x32::Fn k3a_00928860 = GAME_MEMBER(GameEntity_PlaceInWorld); extern "C" void k3_00928860(x32::Cpu& c) { k3a_00928860(c); }   // K3 direct target
 const bool installed = install(rows);

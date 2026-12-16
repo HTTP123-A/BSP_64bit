@@ -32,7 +32,7 @@ void coast_resample_bafce0(E& e, u32 s, u32 vec, u32 p0, u32 p1, u32 acc) {
     const u32 mark = e.local_mark();
     const u32 seg = e.local(0x2C), A = e.local(12), B = e.local(12), C = e.local(12);
     auto tail = [&](u32 sg) {                                          // PushBack + last element update
-        call_v(e, 0xBAFC00, vec, {sg});
+        call_v(e, ::game::exe::fn::other::BSP_CoastPointVector_PushBack, vec, {sg});
         u32 el = e.r32(vec) + e.r32(vec + 4) * 0x2C;
         e.wf(el - 8, r3((double)e.rf(el - 8) + e.rf(acc)));
         el = e.r32(vec) + e.r32(vec + 4) * 0x2C;
@@ -43,7 +43,7 @@ void coast_resample_bafce0(E& e, u32 s, u32 vec, u32 p0, u32 p1, u32 acc) {
         e.w32(acc, x87copy(e.r32(el - 4)));
     };
     if (!((double)L > 10.0)) {
-        tail(call_i(e, 0xBAED40, seg, {p0, p1}));                      // CoastSegment_Construct(p0, p1)
+        tail(call_i(e, ::game::exe::fn::other::BSP_CoastSegment_Construct, seg, {p0, p1}));                      // CoastSegment_Construct(p0, p1)
         e.local_release(mark);
         return;
     }
@@ -51,7 +51,7 @@ void coast_resample_bafce0(E& e, u32 s, u32 vec, u32 p0, u32 p1, u32 acc) {
     const double td = t;
     u32 ta[2];
     std::memcpy(ta, &td, 8);
-    const float r = st(e.call_crt(0xBF85B0, ta, 2).st0);              // floor
+    const float r = st(e.call_crt(::game::exe::fn::other::LIBCRT_unmatched_00bf85b0, ta, 2).st0);              // floor
     const u32 n = fistp64_chop_lo(r);
     const float nf = u32_to_f(n);
     const float sx = r3((double)dx / nf), sy = r3((double)dy / nf), sz = r3((double)dz / nf);
@@ -63,7 +63,7 @@ void coast_resample_bafce0(E& e, u32 s, u32 vec, u32 p0, u32 p1, u32 acc) {
             e.wf(A, r3((double)e.rf(p0) + ax));
             e.wf(A + 4, r3((double)ay + e.rf(p0 + 4)));
             e.wf(A + 8, r3((double)e.rf(p0 + 8) + az));
-            sg = call_i(e, 0xBAED40, seg, {A, p1});
+            sg = call_i(e, ::game::exe::fn::other::BSP_CoastSegment_Construct, seg, {A, p1});
         } else {
             const float f1 = u32_to_f(i + 1);
             const float bx = r3((double)f1 * sx), by = r3((double)sy * f1), bz = r3((double)f1 * sz);
@@ -76,7 +76,7 @@ void coast_resample_bafce0(E& e, u32 s, u32 vec, u32 p0, u32 p1, u32 acc) {
             e.wf(C, r3((double)qx + cx));
             e.wf(C + 4, r3((double)qy + cy));
             e.wf(C + 8, r3((double)qz + cz));
-            sg = call_i(e, 0xBAED40, seg, {C, B});
+            sg = call_i(e, ::game::exe::fn::other::BSP_CoastSegment_Construct, seg, {C, B});
         }
         tail(sg);
     }
@@ -93,15 +93,15 @@ void coast_resample_bafce0(E& e, u32 s, u32 vec, u32 p0, u32 p1, u32 acc) {
 // CE2220) == 0 -> stream vt+0 (thiscall, no args). Returns eax = (that eax & FFFFFF00h) | 1.
 template <class E>
 u32 coast_load_data_bb0070(E& e, u32 s, u32 name) {
-    u32 mgr = e.r32(0x109CEEC);
+    u32 mgr = e.r32(::game::exe::var::mission::fileSystem);
     const u32 ok = call_i(e, vfn(e, mgr, 8), mgr, {name});
     if (!(ok & 0xFF)) return ok;
-    mgr = e.r32(0x109CEEC);
+    mgr = e.r32(::game::exe::var::mission::fileSystem);
     const u32 sm = call_i(e, vfn(e, mgr, 4), mgr, {name, 2});
     e.w32(s + 0x30, call_i(e, vfn(e, sm, 0x38), sm, {0}));
     const u32 cnt = call_i(e, vfn(e, sm, 0x38), sm, {0});
     const u32 vv = s + 0x14;
-    call_v(e, 0xBAEEB0, vv, {cnt});                                   // CoastPtrVector_Reserve
+    call_v(e, ::game::exe::fn::other::BSP_CoastPtrVector_Reserve, vv, {cnt});                                   // CoastPtrVector_Reserve
     const u32 mark = e.local_mark();
     const u32 pt = e.local(0x2C);
     for (u32 k = cnt; k != 0; --k) {
@@ -115,13 +115,13 @@ u32 coast_load_data_bb0070(E& e, u32 s, u32 name) {
         coastpt_reserve_baf450(e, p, m);
         for (u32 j = m; j != 0; --j) {
             for (u32 f = 0; f < 11; ++f) e.wf(pt + 4 * f, st(call_d(e, vfn(e, sm, 0x44), sm, {0})));
-            call_v(e, 0xBAFC00, p, {pt});                             // CoastPointVector_PushBack
+            call_v(e, ::game::exe::fn::other::BSP_CoastPointVector_PushBack, p, {pt});                             // CoastPointVector_PushBack
         }
         const u32 cap = e.r32(vv + 8);
         if (e.r32(vv + 4) == cap) {
             i32 nn = (i32)(cap + cap);
             if (!(nn > 0x20)) nn = 0x20;
-            call_v(e, 0xBAEEB0, vv, {(u32)nn});
+            call_v(e, ::game::exe::fn::other::BSP_CoastPtrVector_Reserve, vv, {(u32)nn});
         }
         const u32 a = e.r32(vv) + e.r32(vv + 4) * 4;
         if (a) e.w32(a, p);
@@ -149,15 +149,15 @@ void msar_enum_names_bbad60(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3) {
     const u32 S = e.local(8), T = e.local(8);
     e.w32(S, 0);
     e.w32(S + 4, 0);
-    call_v(e, 0x41DD40, S, {e.r32(a0), 1});                           // NativeString_Resize
-    if (e.r32(a0) != 0) call_v(e, 0xBF7680, 0, {e.r32(S + 4), e.r32(a0 + 4), e.r32(S)});   // memcpy
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, S, {e.r32(a0), 1});                           // NativeString_Resize
+    if (e.r32(a0) != 0) call_v(e, ::game::exe::fn::other::memcpy, 0, {e.r32(S + 4), e.r32(a0 + 4), e.r32(S)});   // memcpy
     const u32 size = e.r32(S);
     if (e.r8(e.r32(S + 4) + size - 1) != 0x2F) {
-        call_v(e, 0x41E870, T, {0xCE7898});                           // NativeString_Assign("/")
+        call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, T, {::game::exe::var::rdata::rdata_CE7898});                           // NativeString_Assign("/")
         const u32 tsz = e.r32(T), tdat = e.r32(T + 4);
         if (tsz != 0) {
-            call_v(e, 0x41DD40, S, {tsz + size, 1});
-            call_v(e, 0xBF7680, 0, {e.r32(S + 4) + size, tdat, tsz});
+            call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, S, {tsz + size, 1});
+            call_v(e, ::game::exe::fn::other::memcpy, 0, {e.r32(S + 4) + size, tdat, tsz});
         }
         if (tdat) pool_return_block(e, tdat, tsz + 1);
     }
@@ -169,8 +169,8 @@ void msar_enum_names_bbad60(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3) {
         if (!b2 || !(i < count(b2))) invalid_param(e);
         const u32 el = e.r32(s + 0x1C) + off;
         const u32 args[2] = {a2, el};
-        const u32 hit = e.call(0xBEE340, a0, args, 2, RET_EAX, a1).eax;   // MatchesEnumerationFilter (EDX = a1)
-        if (hit & 0xFF) call_v(e, 0x4CDC20, a3, {el});                // NativeStringVector_Append
+        const u32 hit = e.call(::game::exe::fn::scene::ProviderName_MatchesEnumerationFilter, a0, args, 2, RET_EAX, a1).eax;   // MatchesEnumerationFilter (EDX = a1)
+        if (hit & 0xFF) call_v(e, ::game::exe::fn::stringArray::append, a3, {el});                // NativeStringVector_Append
     }
     const u32 d = e.r32(S + 4);
     if (d) pool_return_block(e, d, e.r32(S) + 1);
@@ -190,7 +190,7 @@ u32 msar_verify_checksum_bbbab0(E& e, u32 s) {
     if (e.r32(s + 0x14) == 0) return 0;
     const u32 mark = e.local_mark();
     const u32 hdr = e.local(0x14), got = e.local(4), crc = e.local(4);
-    const u32 rh = call_i(e, 0xBBA090, s, {hdr});                     // MsarProvider_ReadHeader
+    const u32 rh = call_i(e, ::game::exe::fn::other::BSP_MsarProvider_ReadHeader, s, {hdr});                     // MsarProvider_ReadHeader
     if (e.r8(hdr) == 0) {
         e.local_release(mark);
         return rh & 0xFFFFFF00u;
@@ -205,7 +205,7 @@ u32 msar_verify_checksum_bbbab0(E& e, u32 s) {
             const u32 sm = e.r32(s + 0x14);
             call_v(e, vfn(e, sm, 0x24), sm, {buf, chunk, got});       // stream Read(buf, n, &got)
             if (e.r32(got) != chunk) break;
-            call_v(e, 0xBBA030, crc, {buf, chunk});                   // Crc32_Update
+            call_v(e, ::game::exe::fn::scene::Crc32_Update, crc, {buf, chunk});                   // Crc32_Update
             rem -= chunk;
             if (!rem) break;
         }
@@ -219,7 +219,7 @@ u32 msar_verify_checksum_bbbab0(E& e, u32 s) {
     const uint64_t pos = call_ll(e, vfn(e, sm, 0x30), sm, {});        // EDX:EAX
     const uint64_t len = call_ll(e, vfn(e, sm, 0x20), sm, {});        // EDX:EAX
     if (len != pos) return (u32)len & 0xFFFFFF00u;
-    return (call_i(e, 0xBBB890, s, {}) & 0xFFFFFF00u) | 1u;           // MsarProvider_ReadToc
+    return (call_i(e, ::game::exe::fn::other::BSP_MsarProvider_ReadToc, s, {}) & 0xFFFFFF00u) | 1u;           // MsarProvider_ReadToc
 }
 
 }  // namespace wgeo

@@ -10,7 +10,7 @@ bool CsvTable_SaveStub(u32) {
 }
 
 x32::Rep rows[] = {
-    {0xBF0A30, "lanec_scene", "CsvTable_SaveStub", GAME_STDCALL(CsvTable_SaveStub)},
+    {EXE_ROW(fn::scene::CsvTable_SaveStub), "lanec_scene", "CsvTable_SaveStub", GAME_STDCALL(CsvTable_SaveStub)},
 };
 const bool installed = install(rows);
 }  // namespace

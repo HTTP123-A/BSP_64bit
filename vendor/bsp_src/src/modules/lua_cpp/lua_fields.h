@@ -6,7 +6,11 @@ namespace lua_cpp::lua_fields {
 
 inline void __fastcall readVector2(Vec2* out, Edx, LuaObjectArg passed) {
     const TakenArgument table(passed);
-    *out = {numberField(table, "x"), numberField(table, "y")};
+    LuaValue ySlot, xSlot;                                                // as the exe BD51E0: y is taken first, then x, both stay until the end (x ends first): the same heap order
+    const LuaObject* y = getByName(table, &ySlot, "y");
+    const LuaObject* x = getByName(table, &xSlot, "x");
+    out->x = toFloat(x);
+    out->y = toFloat(y);
 }
 inline void __fastcall writeVector2(const Vec2* from, Edx, LuaObjectArg passed) {
     const TakenArgument table(passed);

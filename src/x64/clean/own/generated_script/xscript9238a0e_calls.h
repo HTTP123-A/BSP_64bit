@@ -5,21 +5,21 @@
 #include "xscript9238a0e_types.h"
 
 namespace game::xscript9238a0e {
-constexpr u32 kText_entities = 0xCF825C;   // "_entities"
-constexpr u32 kText_savedata = 0xCF8250;   // "_savedata"
-constexpr u32 kText_thisTable = 0xCE7494;   // "thisTable"
-inline s32& g_E188A8 = global<s32>(0xE188A8);
+constexpr u32 kText_entities = game::exe::var::text::entities;   // "_entities"
+constexpr u32 kText_savedata = game::exe::var::text::savedata;   // "_savedata"
+constexpr u32 kText_thisTable = game::exe::var::text::thisTable;   // "thisTable"
+inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
 namespace exe {
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(0xB67720, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<LuaObject*>(0xB67980, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 function_BF9010(Word a1, Word a2, Word a3) { return call<s32>(0xBF9010, 0, {a1, a2, a3}); }
-inline s32 LuaMachine_Remove(Word self, Word a1) { return callVia<s32>(k3_006B7EA0, 0x6B7EA0, self, {a1}); }
-inline s32 LuaMachine_PushString(Word self, Word a1) { return call<s32>(0x6B8120, self, {a1}); }
-inline s32 LuaMachine_GetGlobal(Word self, Word a1) { return callVia<s32>(k3_006B8460, 0x6B8460, self, {a1}); }
-inline s32 LuaMachine_GetTable(Word self, Word a1) { return call<s32>(0x6B8470, self, {a1}); }
-inline s32 STL_list_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(0x9269B0, self, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 function_BF9010(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_BF9010, 0, {a1, a2, a3}); }
+inline s32 LuaMachine_Remove(Word self, Word a1) { return callVia<s32>(k3_006B7EA0, game::exe::fn::script::BSP_LuaMachine_Remove, self, {a1}); }
+inline s32 LuaMachine_PushString(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaMachine_PushString, self, {a1}); }
+inline s32 LuaMachine_GetGlobal(Word self, Word a1) { return callVia<s32>(k3_006B8460, game::exe::fn::script::BSP_LuaMachine_GetGlobal, self, {a1}); }
+inline s32 LuaMachine_GetTable(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaMachine_GetTable, self, {a1}); }
+inline s32 STL_list_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_009269B0, game::exe::fn::other::STL_list_InsertRange_009269b0, self, {a1, a2, a3, a4, a5, a6, a7}); }
 }
 }

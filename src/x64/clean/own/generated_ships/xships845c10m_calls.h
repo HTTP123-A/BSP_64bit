@@ -5,28 +5,28 @@
 #include "xships845c10m_types.h"
 
 namespace game::xships845c10m {
-constexpr u32 kText_classID = 0xCF86E0;   // "classID"
-constexpr u32 kText_entity = 0xCE5818;   // "entity"
-constexpr u32 kText_equIdx = 0xD0B6B8;   // "equIdx"
-constexpr u32 kText_gameUnit = 0xCF8E4C;   // "gameUnit"
-constexpr u32 kText_hangarIndex = 0xD0B6AC;   // "hangarIndex"
-constexpr u32 kText_hangarVec = 0xD0B6D0;   // "hangarVec"
-constexpr u32 kText_nameIdx = 0xD0B6DC;   // "nameIdx"
-constexpr u32 kText_nameVecSize = 0xD0B6F0;   // "nameVecSize"
-constexpr u32 kText_nameVec_d = 0xD0B6E4;   // "nameVec%d"
-constexpr u32 kText_num = 0xD0B6FC;   // "num"
-constexpr u32 kText_object = 0xD0B6C8;   // "object"
-constexpr u32 kText_path = 0xD099C0;   // "path"
-constexpr u32 kText_shipyard = 0xD0B70C;   // "_shipyard"
-constexpr u32 kText_slotVec = 0xD0B6C0;   // "slotVec"
-constexpr u32 kText_state = 0xCE7324;   // "state"
-constexpr u32 kText_stockVec = 0xD0B700;   // "stockVec"
+constexpr u32 kText_classID = game::exe::var::text::classID;   // "classID"
+constexpr u32 kText_entity = game::exe::var::text::entity;   // "entity"
+constexpr u32 kText_equIdx = game::exe::var::text::equIdx;   // "equIdx"
+constexpr u32 kText_gameUnit = game::exe::var::text::gameUnit;   // "gameUnit"
+constexpr u32 kText_hangarIndex = game::exe::var::text::hangarIndex;   // "hangarIndex"
+constexpr u32 kText_hangarVec = game::exe::var::text::hangarVec;   // "hangarVec"
+constexpr u32 kText_nameIdx = game::exe::var::text::nameIdx;   // "nameIdx"
+constexpr u32 kText_nameVecSize = game::exe::var::text::nameVecSize;   // "nameVecSize"
+constexpr u32 kText_nameVec_d = game::exe::var::text::nameVec_d;   // "nameVec%d"
+constexpr u32 kText_num = game::exe::var::text::num_D0B6FC;   // "num"
+constexpr u32 kText_object = game::exe::var::text::object;   // "object"
+constexpr u32 kText_path = game::exe::var::text::path;   // "path"
+constexpr u32 kText_shipyard = game::exe::var::text::shipyard;   // "_shipyard"
+constexpr u32 kText_slotVec = game::exe::var::text::slotVec;   // "slotVec"
+constexpr u32 kText_state = game::exe::var::text::state;   // "state"
+constexpr u32 kText_stockVec = game::exe::var::text::stockVec;   // "stockVec"
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 WeaponDirector_VisitProperties(Word self, Word a1) { return call<s32>(0x8360C0, self, {a1}); }
-template <class... A> s32 FormatToBuffer16(A... a) { return callVia<s32>(k3_00843000, 0x843000, 0, {Word(a)...}); }
-inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return call<s32>(0x95BB10, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 WeaponDirector_VisitProperties(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_WeaponDirector_VisitProperties, self, {a1}); }
+template <class... A> s32 FormatToBuffer16(A... a) { return callVia<s32>(k3_00843000, game::exe::fn::other::BSP_FormatToBuffer16, 0, {Word(a)...}); }
+inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, self, {a1}); }
 }
 }

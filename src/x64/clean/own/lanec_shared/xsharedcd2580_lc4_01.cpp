@@ -12,35 +12,35 @@ void enter_CD2580(Cpu& c) {
     x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
     const u32 entry = c.esp;
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
-    memory<u32>(0xF87610u) = x1.u[0];
-    memory<u32>(0xF87614u) = x0.u[0];
-    memory<u32>(0xF87618u) = x0.u[0];
-    memory<u32>(0xF8761Cu) = x0.u[0];
-    memory<u32>(0xF87620u) = x0.u[0];
-    memory<u32>(0xF87624u) = x1.u[0];
-    memory<u32>(0xF87628u) = x0.u[0];
-    memory<u32>(0xF8762Cu) = x0.u[0];
-    memory<u32>(0xF87630u) = x0.u[0];
-    memory<u32>(0xF87634u) = x0.u[0];
-    memory<u32>(0xF87638u) = x1.u[0];
-    memory<u32>(0xF8763Cu) = x0.u[0];
-    memory<u32>(0xF87640u) = x0.u[0];
-    memory<u32>(0xF87644u) = x0.u[0];
-    memory<u32>(0xF87648u) = x0.u[0];
-    memory<u32>(0xF8764Cu) = x1.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(game::exe::var::data::data_F87610) = x1.u[0];
+    memory<u32>(game::exe::var::data::data_F87614) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87618) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F8761C) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87620) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87624) = x1.u[0];
+    memory<u32>(game::exe::var::data::data_F87628) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F8762C) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87630) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87634) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87638) = x1.u[0];
+    memory<u32>(game::exe::var::data::data_F8763C) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87640) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87644) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87648) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F8764C) = x1.u[0];
     c.esp = entry + 4; return;
 }
 
 // CD7280
 s32 function_CD7280() {
-    exe::GuiCurvePool_Construct(0xF8BE5Cu);
+    exe::GuiCurvePool_Construct(game::exe::var::data::data_F8BE5C);
     return exe::function_BF6FF5(kFunction_CE0AA0);
 }
 
 x32::Rep rows[] = {
-    {0xCD2580, "lanec_shared", "sub_CD2580", enter_CD2580},
-    {0xCD7280, "lanec_shared", "function_CD7280", GAME_STDCALL(function_CD7280)},
+    {s32(game::exe::fn::shared::fn_CD2580), "lanec_shared", "sub_CD2580", enter_CD2580},
+    {EXE_ROW(fn::shared::function_CD7280), "lanec_shared", "function_CD7280", GAME_STDCALL(function_CD7280)},
 };
 const bool installed = install(rows);
 }  // namespace

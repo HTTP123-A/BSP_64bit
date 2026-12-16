@@ -17,7 +17,7 @@ void enter_BD6990(Cpu& c) {
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
     u32 &word34 = memory<u32>(entry - 0x34);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCC5B58u;
+    word8 = game::exe::fn::eh::BSP_ArchiveTextWriter_EmitIndent;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -30,14 +30,14 @@ void enter_BD6990(Cpu& c) {
     word28 = ecx;
     ecx = entry - 0x14;
     word4 = ebx;
-    enter(c, entry - 0x28, 0x41DD40u, 0xBD69C4u);  // NativeString_Resize
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0x34);  // NativeString_Resize
     ecx = word14;
     if (ecx <= ebx) goto atBD69E0;
     eax = word10;
     word24 = ecx;
     word28 = 0x20u;
     word2C = eax;
-    enter(c, entry - 0x2C, 0xBF79F0u, 0xBD69D9u);  // _memset
+    enter(c, entry - 0x2C, game::exe::fn::other::memset, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0x49);  // _memset
     ecx = word14;
 atBD69E0:
     eax = word10;
@@ -45,11 +45,11 @@ atBD69E0:
     word24 = ecx;
     word28 = 9;
     word2C = eax;
-    enter(c, entry - 0x2C, 0xBF79F0u, 0xBD69F1u);  // _memset
+    enter(c, entry - 0x2C, game::exe::fn::other::memset, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0x61);  // _memset
     eax = word10;
     ecx = word14;
 atBD69FC:
-    if (memory<u8>(0x109CEE4u) == u8(ebx)) goto atBD6A49;
+    if (memory<u8>(game::exe::var::mission::scrambled) == u8(ebx)) goto atBD6A49;
     esi = (entry - 0x28);
     ecx = entry - 0x14;
     { const u32 left = esi, right = ecx, result = u32(left - right); zero = result == 0; }
@@ -61,7 +61,7 @@ atBD69FC:
     word2C = 1;
     word30 = edx;
     ecx = esi;
-    enter(c, entry - 0x30, 0x41DD40u, 0xBD6A28u);  // NativeString_Resize
+    enter(c, entry - 0x30, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0x98);  // NativeString_Resize
     if (word14 == ebx) goto atBD6A42;
     eax = memory<u32>(esi);
     ecx = memory<u32>(esi + 4);
@@ -69,27 +69,27 @@ atBD69FC:
     eax = word10;
     word30 = eax;
     word34 = ecx;
-    enter(c, entry - 0x34, 0xBF7680u, 0xBD6A3Fu);  // _memcpy
+    enter(c, entry - 0x34, game::exe::fn::other::memcpy, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0xAF);  // _memcpy
 atBD6A42:
-    enter(c, entry - 0x28, 0xBD6100u, 0xBD6A47u);  // ArchiveTextWriter_EmitCompactEncoded
+    enter(c, entry - 0x28, game::exe::fn::files::BSP_ArchiveTextWriter_EmitCompactEncoded, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0xB7);  // ArchiveTextWriter_EmitCompactEncoded
     goto atBD6A7B;
 atBD6A49:
-    edx = memory<u32>(0x109CEE0u);
+    edx = memory<u32>(game::exe::var::data::data_109CEE0);
     if (edx == ebx) goto atBD6A6B;
     if (eax != ebx) goto atBD6A5C;
-    eax = 0x109CEE5u;
+    eax = game::exe::var::data::data_109CEE5;
 atBD6A5C:
     word24 = edx;
     word28 = 1;
     word2C = ecx;
     word30 = eax;
-    enter(c, entry - 0x30, 0xBFB08Bu, 0xBD6A66u);
+    enter(c, entry - 0x30, game::exe::fn::mission::writeToFile, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0xD6);
     goto atBD6A7B;
 atBD6A6B:
-    ecx = memory<u32>(0x109CECCu);
+    ecx = memory<u32>(game::exe::var::mission::storage);
     edx = entry - 0x14;
     word24 = edx;
-    enter(c, entry - 0x24, 0xBD49B0u, 0xBD6A7Bu);  // SaveStorage_AppendArchiveBytes
+    enter(c, entry - 0x24, game::exe::fn::mission::appendText, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0xEB);  // SaveStorage_AppendArchiveBytes
 atBD6A7B:
     ecx = word10;
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -100,9 +100,9 @@ atBD6A7B:
     eax += 1;
     word28 = eax;
     word2C = ecx;
-    enter(c, entry - 0x2C, 0x419CC0u, 0xBD6A9Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x2C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0x10B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x2C, 0xBD1510u, 0xBD6AA2u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent + 0x112);  // SizedStoragePool_ReturnBlock
 atBD6AA2:
     ecx = wordC;
     esi = word20;
@@ -123,19 +123,19 @@ void enter_BD6AC0(Cpu& c) {
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCC5B78u;
+    word8 = game::exe::fn::eh::BSP_ArchiveTextWriter_EmitTerminator;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     { const u8 result = u8(u8(ecx)); zero = result == 0; }
     word1C = esi;
-    eax = 0xCE4390u;
+    eax = game::exe::var::rdata::rdata_CE4390;
     if (!zero) goto atBD6AE7;
-    eax = 0xCE438Cu;
+    eax = game::exe::var::rdata::rdata_CE438C;
 atBD6AE7:
     word20 = eax;
     ecx = entry - 0x14;
-    enter(c, entry - 0x20, 0x41E870u, 0xBD6AF1u);  // NativeString_Assign
-    { const u8 left = memory<u8>(0x109CEE4u), right = 0, result = u8(left - right); zero = result == 0; }
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator + 0x31);  // NativeString_Assign
+    { const u8 left = memory<u8>(game::exe::var::mission::scrambled), right = 0, result = u8(left - right); zero = result == 0; }
     word4 = 0;
     if (zero) goto atBD6B50;
     esi = (entry - 0x24);
@@ -149,7 +149,7 @@ atBD6AE7:
     word28 = 1;
     word2C = ecx;
     ecx = esi;
-    enter(c, entry - 0x2C, 0x41DD40u, 0xBD6B2Eu);  // NativeString_Resize
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator + 0x6E);  // NativeString_Resize
     if (word14 == 0) goto atBD6B49;
     eax = memory<u32>(esi);
     edx = word10;
@@ -157,29 +157,29 @@ atBD6AE7:
     eax = memory<u32>(esi + 4);
     word2C = edx;
     word30 = eax;
-    enter(c, entry - 0x30, 0xBF7680u, 0xBD6B46u);  // _memcpy
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator + 0x86);  // _memcpy
 atBD6B49:
-    enter(c, entry - 0x24, 0xBD6100u, 0xBD6B4Eu);  // ArchiveTextWriter_EmitCompactEncoded
+    enter(c, entry - 0x24, game::exe::fn::files::BSP_ArchiveTextWriter_EmitCompactEncoded, game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator + 0x8E);  // ArchiveTextWriter_EmitCompactEncoded
     goto atBD6B8A;
 atBD6B50:
-    ecx = memory<u32>(0x109CEE0u);
+    ecx = memory<u32>(game::exe::var::data::data_109CEE0);
     if (ecx == 0) goto atBD6B7A;
     eax = word10;
     if (eax != 0) goto atBD6B67;
-    eax = 0x109CEE5u;
+    eax = game::exe::var::data::data_109CEE5;
 atBD6B67:
     word20 = ecx;
     ecx = word14;
     word24 = 1;
     word28 = ecx;
     word2C = eax;
-    enter(c, entry - 0x2C, 0xBFB08Bu, 0xBD6B75u);
+    enter(c, entry - 0x2C, game::exe::fn::mission::writeToFile, game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator + 0xB5);
     goto atBD6B8A;
 atBD6B7A:
-    ecx = memory<u32>(0x109CECCu);
+    ecx = memory<u32>(game::exe::var::mission::storage);
     edx = entry - 0x14;
     word20 = edx;
-    enter(c, entry - 0x20, 0xBD49B0u, 0xBD6B8Au);  // SaveStorage_AppendArchiveBytes
+    enter(c, entry - 0x20, game::exe::fn::mission::appendText, game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator + 0xCA);  // SaveStorage_AppendArchiveBytes
 atBD6B8A:
     ecx = word10;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -190,9 +190,9 @@ atBD6B8A:
     eax += 1;
     word24 = eax;
     word28 = ecx;
-    enter(c, entry - 0x28, 0x419CC0u, 0xBD6BAAu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator + 0xEA);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28, 0xBD1510u, 0xBD6BB1u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator + 0xF1);  // SizedStoragePool_ReturnBlock
 atBD6BB1:
     ecx = wordC;
     memory<u32>(x32::g_fs) = ecx;
@@ -201,8 +201,8 @@ atBD6BB1:
 }
 
 x32::Rep rows[] = {
-    {0xBD6990, "auto_save", "ArchiveTextWriter_EmitIndent", enter_BD6990},
-    {0xBD6AC0, "auto_save", "ArchiveTextWriter_EmitTerminator", enter_BD6AC0},
+    {s32(game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent), "auto_save", "ArchiveTextWriter_EmitIndent", enter_BD6990},
+    {s32(game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator), "auto_save", "ArchiveTextWriter_EmitTerminator", enter_BD6AC0},
 };
 const bool installed = install(rows);
 }  // namespace

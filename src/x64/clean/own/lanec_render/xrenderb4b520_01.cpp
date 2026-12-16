@@ -15,8 +15,8 @@ s32 PhysicalIndexBuffer_GetCapacity(D3D9IndexBuffer* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB4B520, "lanec_render", "PhysicalVertexBuffer_NoOpSlot10", GAME_STDCALL(PhysicalVertexBuffer_NoOpSlot10)},
-    {0xB4B800, "lanec_render", "PhysicalIndexBuffer_GetCapacity", GAME_MEMBER(PhysicalIndexBuffer_GetCapacity)},
+    {EXE_ROW(fn::render::PhysicalVertexBuffer_NoOpSlot10), "lanec_render", "PhysicalVertexBuffer_NoOpSlot10", GAME_STDCALL(PhysicalVertexBuffer_NoOpSlot10)},
+    {EXE_ROW(fn::render::PhysicalIndexBuffer_GetCapacity), "lanec_render", "PhysicalIndexBuffer_GetCapacity", GAME_MEMBER(PhysicalIndexBuffer_GetCapacity)},
 };
 const bool installed = install(rows);
 }  // namespace

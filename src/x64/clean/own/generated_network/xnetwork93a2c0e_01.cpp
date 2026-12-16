@@ -183,18 +183,18 @@ s32 function_992B30(Object_16* self, s32 arg1) {
 void enter_96F090(Cpu& c) { enterPrivate(c, 2, [&] { return Session_HandleHitFeedbackMessage(incoming<Session*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_11*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x93A2C0, "auto_network", "SessionMessage9B_Construct", GAME_MEMBER(SessionMessage9B_Construct)},
-    {0x943810, "auto_network", "SessionMessage66_Write", GAME_MEMBER(SessionMessage66_Write)},
-    {0x947E40, "auto_network", "SessionMessage66_Read", GAME_MEMBER(SessionMessage66_Read)},
-    {0x9532E0, "auto_network", "SessionScalar98Message7D_Construct", GAME_MEMBER(SessionScalar98Message7D_Construct)},
-    {0x953330, "auto_network", "SessionScalar98Message7D_IsKindOf", GAME_STDCALL(SessionScalar98Message7D_IsKindOf)},
-    {0x9533B0, "auto_network", "SessionScalar98Message7E_IsKindOf", GAME_STDCALL(SessionScalar98Message7E_IsKindOf)},
-    {0x968230, "auto_network", "SessionMessageE5_Construct", GAME_MEMBER(SessionMessageE5_Construct)},
-    {0x968260, "auto_network", "SessionMessageE6_Construct", GAME_MEMBER(SessionMessageE6_Construct)},
-    {0x96F090, "auto_network", "Session_HandleHitFeedbackMessage", enter_96F090},
-    {0x97B960, "auto_network", "Session_HandleWarningStringMessage", GAME_MEMBER(Session_HandleWarningStringMessage)},
-    {0x98E340, "auto_network", "function_98E340", GAME_MEMBER(function_98E340)},
-    {0x992B30, "auto_network", "function_992B30", GAME_MEMBER(function_992B30)},
+    {EXE_ROW(fn::network::BSP_SessionMessage9B_Construct), "auto_network", "SessionMessage9B_Construct", GAME_MEMBER(SessionMessage9B_Construct)},
+    {EXE_ROW(fn::network::SessionMessage66_Write), "auto_network", "SessionMessage66_Write", GAME_MEMBER(SessionMessage66_Write)},
+    {EXE_ROW(fn::network::SessionMessage66_Read), "auto_network", "SessionMessage66_Read", GAME_MEMBER(SessionMessage66_Read)},
+    {EXE_ROW(fn::network::SessionScalar98Message7D_Construct), "auto_network", "SessionScalar98Message7D_Construct", GAME_MEMBER(SessionScalar98Message7D_Construct)},
+    {EXE_ROW(fn::network::SessionScalar98Message7D_IsKindOf), "auto_network", "SessionScalar98Message7D_IsKindOf", GAME_STDCALL(SessionScalar98Message7D_IsKindOf)},
+    {EXE_ROW(fn::network::SessionScalar98Message7E_IsKindOf), "auto_network", "SessionScalar98Message7E_IsKindOf", GAME_STDCALL(SessionScalar98Message7E_IsKindOf)},
+    {EXE_ROW(fn::network::SessionMessageE5_Construct), "auto_network", "SessionMessageE5_Construct", GAME_MEMBER(SessionMessageE5_Construct)},
+    {EXE_ROW(fn::network::SessionMessageE6_Construct), "auto_network", "SessionMessageE6_Construct", GAME_MEMBER(SessionMessageE6_Construct)},
+    {s32(game::exe::fn::network::BSP_Session_HandleHitFeedbackMessage), "auto_network", "Session_HandleHitFeedbackMessage", enter_96F090},
+    {EXE_ROW(fn::network::BSP_Session_HandleWarningStringMessage), "auto_network", "Session_HandleWarningStringMessage", GAME_MEMBER(Session_HandleWarningStringMessage)},
+    {EXE_ROW(fn::network::fn_98E340), "auto_network", "function_98E340", GAME_MEMBER(function_98E340)},
+    {EXE_ROW(fn::network::fn_992B30), "auto_network", "function_992B30", GAME_MEMBER(function_992B30)},
 };
 extern "C" const x32::Fn k3a_0093A2C0 = GAME_MEMBER(SessionMessage9B_Construct); extern "C" void k3_0093A2C0(x32::Cpu& c) { k3a_0093A2C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098E340 = GAME_MEMBER(function_98E340); extern "C" void k3_0098E340(x32::Cpu& c) { k3a_0098E340(c); }   // K3 direct target

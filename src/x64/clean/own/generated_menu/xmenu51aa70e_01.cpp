@@ -90,7 +90,7 @@ void function_51BA70() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -105,7 +105,7 @@ void function_51BAE0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -251,18 +251,18 @@ s32 Singleton00E19AAC_GetOrCreate() {
 void enter_51E280(Cpu& c) { enterPrivate(c, 0, [&] { return BriefingScreen_Register(incoming<BriefingScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x51AA70, "auto_menu", "BriefingScreen_OnWidgetActivated", GAME_MEMBER(BriefingScreen_OnWidgetActivated)},
-    {0x51B1B0, "auto_menu", "BriefingScreen_Exit", GAME_MEMBER(BriefingScreen_Exit)},
-    {0x51B250, "auto_menu", "BriefingScreen_OnListboxActivate", GAME_MEMBER(BriefingScreen_OnListboxActivate)},
-    {0x51BA70, "auto_menu", "function_51BA70", GAME_STDCALL(function_51BA70)},
-    {0x51BAE0, "auto_menu", "function_51BAE0", GAME_STDCALL(function_51BAE0)},
-    {0x51BC10, "auto_menu", "TMPL_DwordVector_ConstructN", GAME_MEMBER(TMPL_DwordVector_ConstructN)},
-    {0x51CBB0, "auto_menu", "BriefingMissionData_Destroy", GAME_MEMBER(BriefingMissionData_Destroy)},
-    {0x51E280, "auto_menu", "BriefingScreen_Register", enter_51E280},
-    {0x51EA20, "auto_menu", "HudBinocularsScreen_Destruct", GAME_MEMBER(HudBinocularsScreen_Destruct)},
-    {0x51ED60, "auto_menu", "HudBinocularsScreen_Register", GAME_MEMBER(HudBinocularsScreen_Register)},
-    {0x51EE50, "auto_menu", "HudBinocularsScreen_Enter", GAME_MEMBER(HudBinocularsScreen_Enter)},
-    {0x51F5E0, "auto_menu", "Singleton00E19AAC_GetOrCreate", GAME_STDCALL(Singleton00E19AAC_GetOrCreate)},
+    {EXE_ROW(fn::menu::BriefingScreen_OnWidgetActivated), "auto_menu", "BriefingScreen_OnWidgetActivated", GAME_MEMBER(BriefingScreen_OnWidgetActivated)},
+    {EXE_ROW(fn::menu::BriefingScreen_Exit), "auto_menu", "BriefingScreen_Exit", GAME_MEMBER(BriefingScreen_Exit)},
+    {EXE_ROW(fn::menu::BriefingScreen_OnListboxActivate), "auto_menu", "BriefingScreen_OnListboxActivate", GAME_MEMBER(BriefingScreen_OnListboxActivate)},
+    {EXE_ROW(fn::menu::fn_51BA70), "auto_menu", "function_51BA70", GAME_STDCALL(function_51BA70)},
+    {EXE_ROW(fn::menu::function_51BAE0), "auto_menu", "function_51BAE0", GAME_STDCALL(function_51BAE0)},
+    {EXE_ROW(fn::other::TMPL_DwordVector_ConstructN_0051bc10), "auto_menu", "TMPL_DwordVector_ConstructN", GAME_MEMBER(TMPL_DwordVector_ConstructN)},
+    {EXE_ROW(fn::menu::BriefingMissionData_Destroy), "auto_menu", "BriefingMissionData_Destroy", GAME_MEMBER(BriefingMissionData_Destroy)},
+    {s32(game::exe::fn::other::BSP_BriefingScreen_Register), "auto_menu", "BriefingScreen_Register", enter_51E280},
+    {EXE_ROW(fn::hud::BSP_HudBinocularsScreen_Destruct), "auto_menu", "HudBinocularsScreen_Destruct", GAME_MEMBER(HudBinocularsScreen_Destruct)},
+    {EXE_ROW(fn::menu::HudBinocularsScreen_Register), "auto_menu", "HudBinocularsScreen_Register", GAME_MEMBER(HudBinocularsScreen_Register)},
+    {EXE_ROW(fn::menu::HudBinocularsScreen_Enter), "auto_menu", "HudBinocularsScreen_Enter", GAME_MEMBER(HudBinocularsScreen_Enter)},
+    {EXE_ROW(fn::app::BSP_Singleton00E19AAC_GetOrCreate), "auto_menu", "Singleton00E19AAC_GetOrCreate", GAME_STDCALL(Singleton00E19AAC_GetOrCreate)},
 };
 extern "C" const x32::Fn k3a_0051BA70 = GAME_STDCALL(function_51BA70); extern "C" void k3_0051BA70(x32::Cpu& c) { k3a_0051BA70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0051BC10 = GAME_MEMBER(TMPL_DwordVector_ConstructN); extern "C" void k3_0051BC10(x32::Cpu& c) { k3a_0051BC10(c); }   // K3 direct target

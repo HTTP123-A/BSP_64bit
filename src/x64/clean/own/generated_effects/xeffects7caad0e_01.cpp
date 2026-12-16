@@ -49,11 +49,11 @@ void Plane_SpawnDebrisParts(Plane* self, Transform* transform, u32) {
     local.plane_40.address = addressOf(self);
     if (value3 == 0) exe::Transform_RefreshWorldMatrix(transform);
     std::memcpy(&local.field_AC, &transform->world, 64u);
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, -0x457CED91, 0x3a83126f);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(1, -0x457CED91, s32(floatBits(0.001f)));
     local.field_DC = uniformFloatRange + local.field_DC;
-    const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, -0x457CED91, 0x3a83126f);
+    const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, -0x457CED91, s32(floatBits(0.001f)));
     local.field_E0 = uniformFloatRange2 + local.field_E0;
-    const float uniformFloatRange3 = exe::Random_UniformFloatRange(1, -0x457CED91, 0x3a83126f);
+    const float uniformFloatRange3 = exe::Random_UniformFloatRange(1, -0x457CED91, s32(floatBits(0.001f)));
     auto* vtable = transform->vtable.get();
     local.field_E4 = uniformFloatRange3 + local.field_E4;
     const s32 result = callVirtual<s32>(self, 100);
@@ -298,7 +298,7 @@ void Plane_UpdateDamageEffects(Plane* self, float x1) {
         if (value > 0) {
             const float x = 1.0f - exe::UnitInstance_GetHealth(unit2);
             self->distance = x;
-            s32 value2 = s32(exe::Math_InterpolateClamped(0, 0, 0x3f19999a, 1.0f, x) * float(value + 1));
+            s32 value2 = s32(exe::Math_InterpolateClamped(0, 0, s32(floatBits(0.6f)), 1.0f, x) * float(value + 1));
             if (value2 >= value) value2 = value;
             const s32 paletteModelsRemaining = self->paletteModelsRemaining;
             if (paletteModelsRemaining == 0) {
@@ -417,18 +417,18 @@ void EffectHolder_EnsureStarted(EffectHolder* self, Object_34* object) {
 }
 
 x32::Rep rows[] = {
-    {0x7CAAD0, "auto_effects", "Plane_SpawnDebrisParts", GAME_MEMBER(Plane_SpawnDebrisParts)},
-    {0x7CCCA0, "auto_effects", "PlaneEngineEffectVector_PushBack", GAME_MEMBER(PlaneEngineEffectVector_PushBack)},
-    {0x7CCD30, "auto_effects", "PlaneEngineEffectVector_DestroyRecords_7CCD30", GAME_MEMBER(PlaneEngineEffectVector_DestroyRecords_7CCD30)},
-    {0x7CD2E0, "auto_effects", "PlaneEngineEffectVector_DestroyRecords_7CD2E0", GAME_MEMBER(PlaneEngineEffectVector_DestroyRecords_7CD2E0)},
-    {0x7DDDE0, "auto_effects", "Vector3_FillOne", GAME_MEMBER(Vector3_FillOne)},
-    {0x7E1B30, "auto_effects", "EffectHolder_StopEffectC", GAME_MEMBER(EffectHolder_StopEffectC)},
-    {0x7E1BA0, "auto_effects", "PlaneEngineBase_Slot0StopEffect", GAME_MEMBER(PlaneEngineBase_Slot0StopEffect)},
-    {0x7E2240, "auto_effects", "EffectVector_Destruct", GAME_MEMBER(EffectVector_Destruct)},
-    {0x7E2550, "auto_effects", "PlaneEffectSlot_Destruct", GAME_MEMBER(PlaneEffectSlot_Destruct)},
-    {0x7E2600, "auto_effects", "EffectSlot_SetDefinition", GAME_MEMBER(EffectSlot_SetDefinition)},
-    {0x7E27B0, "auto_effects", "Plane_UpdateDamageEffects", GAME_MEMBER(Plane_UpdateDamageEffects)},
-    {0x7EAE30, "auto_effects", "EffectHolder_EnsureStarted", GAME_MEMBER(EffectHolder_EnsureStarted)},
+    {EXE_ROW(fn::planes::BSP_Plane_SpawnDebrisParts), "auto_effects", "Plane_SpawnDebrisParts", GAME_MEMBER(Plane_SpawnDebrisParts)},
+    {EXE_ROW(fn::planes::BSP_PlaneEngineEffectVector_PushBack), "auto_effects", "PlaneEngineEffectVector_PushBack", GAME_MEMBER(PlaneEngineEffectVector_PushBack)},
+    {EXE_ROW(fn::planes::BSP_PlaneEngineEffectVector_DestroyRecords), "auto_effects", "PlaneEngineEffectVector_DestroyRecords_7CCD30", GAME_MEMBER(PlaneEngineEffectVector_DestroyRecords_7CCD30)},
+    {EXE_ROW(fn::effects::PlaneEngineEffectVector_DestroyRecords_7CD2E0), "auto_effects", "PlaneEngineEffectVector_DestroyRecords_7CD2E0", GAME_MEMBER(PlaneEngineEffectVector_DestroyRecords_7CD2E0)},
+    {EXE_ROW(fn::other::BSP_Vector3_FillOne_007ddde0), "auto_effects", "Vector3_FillOne", GAME_MEMBER(Vector3_FillOne)},
+    {EXE_ROW(fn::other::BSP_EffectHolder_StopEffectC_007e1b30), "auto_effects", "EffectHolder_StopEffectC", GAME_MEMBER(EffectHolder_StopEffectC)},
+    {EXE_ROW(fn::effects::PlaneEngineBase_Slot0StopEffect), "auto_effects", "PlaneEngineBase_Slot0StopEffect", GAME_MEMBER(PlaneEngineBase_Slot0StopEffect)},
+    {EXE_ROW(fn::other::BSP_EffectVector_Destruct_00D05AB8), "auto_effects", "EffectVector_Destruct", GAME_MEMBER(EffectVector_Destruct)},
+    {EXE_ROW(fn::planes::BSP_PlaneEffectSlot_Destruct_007e2550), "auto_effects", "PlaneEffectSlot_Destruct", GAME_MEMBER(PlaneEffectSlot_Destruct)},
+    {EXE_ROW(fn::app::BSP_EffectSlot_SetDefinition_007e2600), "auto_effects", "EffectSlot_SetDefinition", GAME_MEMBER(EffectSlot_SetDefinition)},
+    {EXE_ROW(fn::planes::stepDamageEffects), "auto_effects", "Plane_UpdateDamageEffects", GAME_MEMBER(Plane_UpdateDamageEffects)},
+    {EXE_ROW(fn::planes::startSound), "auto_effects", "EffectHolder_EnsureStarted", GAME_MEMBER(EffectHolder_EnsureStarted)},
 };
 extern "C" const x32::Fn k3a_007CCD30 = GAME_MEMBER(PlaneEngineEffectVector_DestroyRecords_7CCD30); extern "C" void k3_007CCD30(x32::Cpu& c) { k3a_007CCD30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007E1B30 = GAME_MEMBER(EffectHolder_StopEffectC); extern "C" void k3_007E1B30(x32::Cpu& c) { k3a_007E1B30(c); }   // K3 direct target

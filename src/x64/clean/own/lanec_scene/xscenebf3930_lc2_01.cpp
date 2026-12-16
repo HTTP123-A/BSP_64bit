@@ -12,7 +12,7 @@ void PhysicalStreamPool_DestroySlots(PhysicalStreamPool* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBF3930, "lanec_scene", "PhysicalStreamPool_DestroySlots", GAME_MEMBER(PhysicalStreamPool_DestroySlots)},
+    {EXE_ROW(fn::files::BSP_PhysicalStreamPool_DestroySlots), "lanec_scene", "PhysicalStreamPool_DestroySlots", GAME_MEMBER(PhysicalStreamPool_DestroySlots)},
 };
 const bool installed = install(rows);
 }  // namespace

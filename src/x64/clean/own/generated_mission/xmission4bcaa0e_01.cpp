@@ -177,7 +177,7 @@ void enter_4C3840(Cpu& c) {
     x32::Xmm &x0 = c.x[0];
     bool carry = false, zero = false, negative = false, parity = false, less = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC650EBu);
+    push(c, game::exe::fn::eh::BSP_Game_AssignPartyPlayerSlots);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -191,7 +191,7 @@ void enter_4C3840(Cpu& c) {
     memory<u32>(esp + 0x24) = eax;
     memory<u32>(esp + 0x28) = eax;
     memory<u32>(esp + 0x2C) = eax;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     ebp = ecx;
     ecx = memory<u32>(eax + 0x5FC);
     ebx = memory<u32>(ecx + 0x988);
@@ -221,29 +221,29 @@ at4C38CB:
     edi += 4;
     if (s32(esi) < s32(ebx)) goto at4C38A0;
 at4C38D5:
-    ecx = memory<u32>(0xF87198u);
+    ecx = memory<u32>(game::exe::var::data::data_F87198);
     edi = memory<u32>(ecx);
     memory<u32>(esp + 0x1C) = edi;
 at4C38E1:
-    if (edi == memory<u32>(0xF87198u)) goto at4C3A5C;
+    if (edi == memory<u32>(game::exe::var::data::data_F87198)) goto at4C3A5C;
     { const u8 left = memory<u8>(esp + 0xCC), right = 0, result = u8(left - right); zero = result == 0; }
     esi = memory<u32>(edi + 8);
     if (zero) goto at4C3931;
     { const u32 bits = memory<u32>(esi + 0x304); x0 = {}; x0.u[0] = bits; }
-    { const double left = x0.f[0], right = memory<float>(0xD7A218u); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_D7A218); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
     setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
     if (even((high(eax) & 0x44u))) goto at4C3931;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x5C);
     push(c, 0x1Cu);
     ecx = esi;
-    enter(c, esp, eax, 0x4C391Au);
+    enter(c, esp, eax, game::exe::fn::mission::shareUnits + 0xDA);
     if (u8(eax) != 0) goto at4C3931;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x5C);
     push(c, 9);
     ecx = esi;
-    enter(c, esp, eax, 0x4C3929u);
+    enter(c, esp, eax, game::exe::fn::mission::shareUnits + 0xE9);
     if (u8(eax) == 0) goto at4C3A42;
 at4C3931:
     if (memory<u8>(esi + 0x5C) == 0) goto at4C3A42;
@@ -267,7 +267,7 @@ at4C3989:
     push(c, 8);
     push(c, 0x1FFu);
     ecx = esi;
-    enter(c, esp, eax, 0x4C39ABu);
+    enter(c, esp, eax, game::exe::fn::mission::shareUnits + 0x16B);
     goto at4C3A42;
 at4C39B0:
     ebp = memory<u32>(esp + eax * 4 + 0x2C);
@@ -280,20 +280,20 @@ at4C39B0:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x10);
     ecx = esi;
-    enter(c, esp, edx, 0x4C39CCu);
+    enter(c, esp, edx, game::exe::fn::mission::shareUnits + 0x18C);
     push(c, eax);
-    push(c, 0xCE75E4u);  // "%s(party %d player %d)=>player %d"
-    enter(c, esp, 0x4254B0u, 0x4C39D7u);
+    push(c, game::exe::var::text::s_party_d_player_d_player_d);  // "%s(party %d player %d)=>player %d"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::mission::shareUnits + 0x197);
     esp += 0x14u;
     push(c, 0x53u);
     ecx = esp + 0x3C;
-    enter(c, esp, 0x75B430u, 0x4C39E5u);  // SessionMessage_ConstructBase
+    enter(c, esp, game::exe::fn::message::construct, game::exe::fn::mission::shareUnits + 0x1A5);  // SessionMessage_ConstructBase
     eax = 0;
     memory<u16>(esp + 0x50) = u16(u16(eax));
     memory<u8>(esp + 0x52) = u8(u8(eax));
     memory<u32>(esp + 0x3C) = 1;
     memory<u8>(esp + 0x54) = u8(u8(eax));
-    memory<u32>(esp + 0x38) = 0xCE74B4u;
+    memory<u32>(esp + 0x38) = game::exe::var::rdata::rdata_CE74B4;
     memory<u32>(esp + 0x58) = ebx;
     push(c, eax);
     push(c, eax);
@@ -301,18 +301,18 @@ at4C39B0:
     eax = esp + 0x40;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x77C2A0u, 0x4C3A1Du);  // Session_RouteMessage
+    enter(c, esp, game::exe::fn::message::sendToHost, game::exe::fn::mission::shareUnits + 0x1DD);  // Session_RouteMessage
     eax = ebp + 1;
     edx = u32(s32(eax) >> 31);
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(memory<u32>(esp + 0x14)); eax = u32(number / by); edx = u32(number % by); }
     ebp = memory<u32>(esp + 0x10);
     memory<u32>(esp + 0xC4) = 0xFFFFFFFFu;
-    memory<u32>(esp + 0x38) = 0xCE4974u;
+    memory<u32>(esp + 0x38) = game::exe::vtable::Message;
     memory<u32>(edi) = edx;
     edi = memory<u32>(esp + 0x1C);
 at4C3A42:
-    if (edi != memory<u32>(0xF87198u)) goto at4C3A4F;
-    enter(c, esp, 0xBF6713u, 0x4C3A4Fu);  // LIBCRT_unmatched_00bf6713
+    if (edi != memory<u32>(game::exe::var::data::data_F87198)) goto at4C3A4F;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::shareUnits + 0x20F);  // LIBCRT_unmatched_00bf6713
 at4C3A4F:
     ecx = memory<u32>(edi);
     memory<u32>(esp + 0x1C) = ecx;
@@ -417,18 +417,18 @@ void GamePointerBlocks_DestroyActualStorage(GamePointerBlocks* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4BCAA0, "auto_mission", "Game_AdjustMissionStartCounters", GAME_MEMBER(Game_AdjustMissionStartCounters)},
-    {0x4BCB10, "auto_mission", "function_4BCB10", GAME_MEMBER(function_4BCB10)},
-    {0x4BCE50, "auto_mission", "function_4BCE50", GAME_MEMBER(function_4BCE50)},
-    {0x4BFE50, "auto_mission", "Game_IsMultiplayerSpectatorActive", GAME_STDCALL(Game_IsMultiplayerSpectatorActive)},
-    {0x4C0C30, "auto_mission", "GameSingleton_Delete_E18E6C", GAME_STDCALL(GameSingleton_Delete_E18E6C)},
-    {0x4C0CE0, "auto_mission", "GameSingleton_Delete_E18D80", GAME_STDCALL(GameSingleton_Delete_E18D80)},
-    {0x4C0D90, "auto_mission", "GameSingleton_Delete_F89B34", GAME_STDCALL(GameSingleton_Delete_F89B34)},
-    {0x4C2BE0, "auto_mission", "UnitList_AppendAll", GAME_MEMBER(UnitList_AppendAll)},
-    {0x4C2DF0, "auto_mission", "CommandLine_MatchesToken", GAME_CDECL(CommandLine_MatchesToken)},
-    {0x4C3840, "auto_mission", "Game_AssignPartyPlayerSlots", enter_4C3840},
-    {0x4C3A80, "auto_mission", "Game_UpdatePlayerSlotUnitFlags", GAME_MEMBER(Game_UpdatePlayerSlotUnitFlags)},
-    {0x4C4A50, "auto_mission", "GamePointerBlocks_DestroyActualStorage", GAME_MEMBER(GamePointerBlocks_DestroyActualStorage)},
+    {EXE_ROW(fn::script::BSP_Game_AdjustMissionStartCounters), "auto_mission", "Game_AdjustMissionStartCounters", GAME_MEMBER(Game_AdjustMissionStartCounters)},
+    {EXE_ROW(fn::mission::function_4BCB10), "auto_mission", "function_4BCB10", GAME_MEMBER(function_4BCB10)},
+    {EXE_ROW(fn::mission::fn_4BCE50), "auto_mission", "function_4BCE50", GAME_MEMBER(function_4BCE50)},
+    {EXE_ROW(fn::mission::Game_IsMultiplayerSpectatorActive), "auto_mission", "Game_IsMultiplayerSpectatorActive", GAME_STDCALL(Game_IsMultiplayerSpectatorActive)},
+    {EXE_ROW(fn::mission::GameSingleton_Delete_E18E6C), "auto_mission", "GameSingleton_Delete_E18E6C", GAME_STDCALL(GameSingleton_Delete_E18E6C)},
+    {EXE_ROW(fn::mission::GameSingleton_Delete_E18D80), "auto_mission", "GameSingleton_Delete_E18D80", GAME_STDCALL(GameSingleton_Delete_E18D80)},
+    {EXE_ROW(fn::mission::GameSingleton_Delete_F89B34), "auto_mission", "GameSingleton_Delete_F89B34", GAME_STDCALL(GameSingleton_Delete_F89B34)},
+    {EXE_ROW(fn::mission::UnitList_AppendAll), "auto_mission", "UnitList_AppendAll", GAME_MEMBER(UnitList_AppendAll)},
+    {EXE_ROW(fn::other::BSP_CommandLine_MatchesToken), "auto_mission", "CommandLine_MatchesToken", GAME_CDECL(CommandLine_MatchesToken)},
+    {s32(game::exe::fn::mission::shareUnits), "auto_mission", "Game_AssignPartyPlayerSlots", enter_4C3840},
+    {EXE_ROW(fn::other::BSP_Game_UpdatePlayerSlotUnitFlags), "auto_mission", "Game_UpdatePlayerSlotUnitFlags", GAME_MEMBER(Game_UpdatePlayerSlotUnitFlags)},
+    {EXE_ROW(fn::other::BSP_GamePointerBlocks_DestroyActualStorage), "auto_mission", "GamePointerBlocks_DestroyActualStorage", GAME_MEMBER(GamePointerBlocks_DestroyActualStorage)},
 };
 extern "C" const x32::Fn k3a_004BCE50 = GAME_MEMBER(function_4BCE50); extern "C" void k3_004BCE50(x32::Cpu& c) { k3a_004BCE50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C2DF0 = GAME_CDECL(CommandLine_MatchesToken); extern "C" void k3_004C2DF0(x32::Cpu& c) { k3a_004C2DF0(c); }   // K3 direct target

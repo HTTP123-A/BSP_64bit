@@ -1,6 +1,7 @@
 // hot_draw.cpp - draws the entries of a batch, and fills the shader constants and textures of one entry before its draw call.
 #include "hot_entry.h"
 #include <cstring>
+#include "exe/addresses.h"
 
 namespace {
 using namespace hot;
@@ -54,8 +55,6 @@ static_assert(sizeof(SkinBone) == 0x60);
 
 struct Batch { u8 unknown00[0x0C]; Ref<Ref<DrawEntry>> entries; s32 count; };
 
-constexpr u32 kDevice = 0xF8D394, kSceneShadows = 0xF8D39C, kSceneShadowTexture = 0xB0D130, kMakeInverse = 0xB6E0D0, kSkinnedAnimator = 0x10900FC;
-constexpr u32 kVertexBlock = 0x108EBF0, kPixelBlock = 0x108DBE8, kDrawCounter = 0x108FBF4;
 constexpr int kDeviceReadySlot = 11, kSetTextureSlot = 76, kTextureSlot = 11, kPassConstantsSlot = 12, kDeclarationSlot = 9, kIsKindSlot = 3, kShadowTextureSlot = 2, kDrawSlot = 5;
 
 using Register = float[4];
@@ -73,9 +72,9 @@ struct Constants {
 };
 struct Draw { Cpu& c; const MaterialPass& pass; DrawEntry& entry; Constants vertex, pixel; const RegisterMap &vertexMap, &pixelMap; Model& model; };
 
-void setTexture(Cpu& c, u32 slot, u32 texture) { callVirtual(c, x32::gp(global<u32>(kDevice)), kSetTextureSlot, {slot, texture}); }
+void setTexture(Cpu& c, u32 slot, u32 texture) { callVirtual(c, x32::gp(global<u32>(::game::exe::var::mission::renderer)), kSetTextureSlot, {slot, texture}); }
 const Matrix& inverseOf(Cpu& c, Node& node) {
-    if ((node.flags & kInverseReady) == 0) callGame(c, kMakeInverse, {}, addressOf(&node));
+    if ((node.flags & kInverseReady) == 0) callGame(c, ::game::exe::fn::physics::matrixToPart, {}, addressOf(&node));
     return node.inverseWorld;
 }
 
@@ -84,7 +83,7 @@ void setPassTextures(const Draw& d) {
         const PassTexture& texture = *d.pass.textures[i].get();
         const void* source = x32::gp(texture.source);
         setTexture(d.c, texture.slot, callVirtual(d.c, source, kTextureSlot));
-        callVirtual(d.c, source, kPassConstantsSlot, {addressOf(&d.entry), d.pass.vertex.address, d.pass.pixel.address, kVertexBlock, kPixelBlock});
+        callVirtual(d.c, source, kPassConstantsSlot, {addressOf(&d.entry), d.pass.vertex.address, d.pass.pixel.address, ::game::exe::var::hotDraw::vertexBlock, ::game::exe::var::hotDraw::pixelBlock});
     }
 }
 int rowsOf(const RegisterMap& map, s32 number) {
@@ -122,7 +121,7 @@ void setBones(Draw& d) {
 void setSkin(Draw& d) {
     if (d.vertexMap.skin == kNone) return;
     const Animator* animator = d.model.animator();
-    if (animator && static_cast<u8>(callVirtual(d.c, animator, kIsKindSlot, {global<u32>(kSkinnedAnimator)}))) {
+    if (animator && static_cast<u8>(callVirtual(d.c, animator, kIsKindSlot, {global<u32>(::game::exe::var::hotDraw::skinnedAnimator)}))) {
         if (d.model.skin) std::memcpy(d.vertex.r[d.vertexMap.skin], d.model.skin.get(), x32::m32(animator->skeleton + 8) * 3 * sizeof(Register));
         return;
     }
@@ -174,7 +173,7 @@ void setLookAndInverse(Draw& d) {
     if (d.vertexMap.colour != kNone) d.vertex.set(d.vertexMap.colour, colour);
 }
 void setShadowTextures(const Draw& d) {
-    if (d.pass.sceneShadowSlot != -1) setTexture(d.c, d.pass.sceneShadowSlot, callGame(d.c, kSceneShadowTexture, {}, global<u32>(kSceneShadows)));
+    if (d.pass.sceneShadowSlot != -1) setTexture(d.c, d.pass.sceneShadowSlot, callGame(d.c, ::game::exe::fn::effects::shipShadow, {}, global<u32>(::game::exe::var::ship::updateSubmarine)));
     if (d.pass.shadowSlot == -1) return;
     const LightList& end = *d.model.allLights->list.get();
     const LightList& first = *end.next.get();                             // the sun
@@ -197,7 +196,7 @@ void setPointLights(Draw& d) {
 void buildConstants(Cpu& c) {
     const MaterialPass& pass = *self<MaterialPass>(c);
     DrawEntry& entry = *pointer<DrawEntry>(c, 0);
-    Draw d{c, pass, entry, Constants(kVertexBlock), Constants(kPixelBlock), *pass.vertex.get(), *pass.pixel.get(), static_cast<Model&>(*entry.node.get())};
+    Draw d{c, pass, entry, Constants(::game::exe::var::hotDraw::vertexBlock), Constants(::game::exe::var::hotDraw::pixelBlock), *pass.vertex.get(), *pass.pixel.get(), static_cast<Model&>(*entry.node.get())};
     setPassTextures(d);
     setParameters(d);
     setBones(d);
@@ -211,8 +210,8 @@ void buildConstants(Cpu& c) {
 }
 void drawBatch(Cpu& c) {
     const Batch& batch = *self<Batch>(c);
-    if (static_cast<u8>(callVirtual(c, x32::gp(global<u32>(kDevice)), kDeviceReadySlot))) {
-        global<u32>(kDrawCounter) = 0;
+    if (static_cast<u8>(callVirtual(c, x32::gp(global<u32>(::game::exe::var::mission::renderer)), kDeviceReadySlot))) {
+        global<u32>(::game::exe::var::hotDraw::drawCounter) = 0;
         if (x32::draw_many && x32::draw_many(batch.entries.address, batch.count)) { leave(c, 2); return; }
         for (s32 i = 0; i < batch.count; ++i) {
             DrawEntry& entry = *batch.entries[i].get();

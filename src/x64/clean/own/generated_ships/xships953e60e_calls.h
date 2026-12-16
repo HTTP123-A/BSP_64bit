@@ -4,8 +4,8 @@
 #include "xships953e60e_types.h"
 
 namespace game::xships953e60e {
-constexpr u32 kText_InferiorFailure = 0xCF0B74;   // "InferiorFailure"
+constexpr u32 kText_InferiorFailure = game::exe::var::text::InferiorFailure;   // "InferiorFailure"
 namespace exe {
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
 }
 }

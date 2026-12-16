@@ -6,9 +6,9 @@
 namespace game::xphysicsc40a30_lc2 {
 
 namespace exe {
-inline s32* operator_new(Word a1) { return call<s32*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline Object_2* malloc(Word a1) { return call<Object_2*>(0xBF9F1A, 0, {a1}); }
-inline s32 DynPairReferences_Append(Word esi_, Word a1) { return callWith<s32>(0xC37390, {{&Cpu::esi, esi_}}, {a1}); }
+inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline Object_2* malloc(Word a1) { return call<Object_2*>(game::exe::fn::shared::malloc, 0, {a1}); }
+inline s32 DynPairReferences_Append(Word esi_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_DynPairReferences_Append_00C37390, {{&Cpu::esi, esi_}}, {a1}); }
 }
 }

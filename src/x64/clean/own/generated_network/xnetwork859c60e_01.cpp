@@ -50,7 +50,7 @@ s32 LuaBinding_ForceMultiScoreSend() {
     string.construct(pointer<char>(kText_luaMW_ForceMultiScoreSend_failed));
     string.destroy();
     if (!(g_F88294 & 1)) {
-        global<u32>(0xF88294) |= 1;
+        global<u32>(game::exe::var::data::data_F88294) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88290 = 0;
@@ -240,18 +240,18 @@ void SessionMessage56_Write(SessionMessage56* self, BitCursor* bitCursor) {
 }
 
 x32::Rep rows[] = {
-    {0x859C60, "auto_network", "Unit_IsDamaged", GAME_MEMBER(Unit_IsDamaged)},
-    {0x859C80, "auto_network", "SessionMessage_T_GUN_TURN_SYNC_Write", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_Write)},
-    {0x859FA0, "auto_network", "SessionMessage_T_GUN_TURN_SYNC_Read", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_Read)},
-    {0x8849A0, "auto_network", "clear_four_dwords", GAME_MEMBER(clear_four_dwords)},
-    {0x8869F0, "auto_network", "variant_set_int", GAME_MEMBER(variant_set_int)},
-    {0x8AFEC0, "auto_network", "LuaBinding_ForceMultiScoreSend", GAME_STDCALL(LuaBinding_ForceMultiScoreSend)},
-    {0x8D3E00, "auto_network", "MultiLobbySettings_Destroy", GAME_MEMBER(MultiLobbySettings_Destroy)},
-    {0x8DAE20, "auto_network", "SessionMessage_ProcessFlagGate", GAME_STDCALL(SessionMessage_ProcessFlagGate)},
-    {0x8DC100, "auto_network", "SessionMessage55Entry_Destroy", GAME_MEMBER(SessionMessage55Entry_Destroy)},
-    {0x8DC6A0, "auto_network", "SessionMessage56_Construct", GAME_MEMBER(SessionMessage56_Construct)},
-    {0x8DC6D0, "auto_network", "SessionMessage56_MatchesType", GAME_MEMBER(SessionMessage56_MatchesType)},
-    {0x8DC700, "auto_network", "SessionMessage56_Write", GAME_MEMBER(SessionMessage56_Write)},
+    {EXE_ROW(fn::other::BSP_Unit_IsDamaged), "auto_network", "Unit_IsDamaged", GAME_MEMBER(Unit_IsDamaged)},
+    {EXE_ROW(fn::network::SessionMessage_T_GUN_TURN_SYNC_Write), "auto_network", "SessionMessage_T_GUN_TURN_SYNC_Write", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_Write)},
+    {EXE_ROW(fn::network::SessionMessage_T_GUN_TURN_SYNC_Read), "auto_network", "SessionMessage_T_GUN_TURN_SYNC_Read", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_Read)},
+    {EXE_ROW(fn::other::clear_four_dwords_008849a0), "auto_network", "clear_four_dwords", GAME_MEMBER(clear_four_dwords)},
+    {EXE_ROW(fn::other::variant_set_int_008869f0), "auto_network", "variant_set_int", GAME_MEMBER(variant_set_int)},
+    {EXE_ROW(fn::network::LuaBinding_ForceMultiScoreSend), "auto_network", "LuaBinding_ForceMultiScoreSend", GAME_STDCALL(LuaBinding_ForceMultiScoreSend)},
+    {EXE_ROW(fn::network::MultiLobbySettings_Destroy), "auto_network", "MultiLobbySettings_Destroy", GAME_MEMBER(MultiLobbySettings_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage_ProcessFlagGate), "auto_network", "SessionMessage_ProcessFlagGate", GAME_STDCALL(SessionMessage_ProcessFlagGate)},
+    {EXE_ROW(fn::network::SessionMessage55Entry_Destroy), "auto_network", "SessionMessage55Entry_Destroy", GAME_MEMBER(SessionMessage55Entry_Destroy)},
+    {EXE_ROW(fn::network::BSP_SessionMessage56_Construct), "auto_network", "SessionMessage56_Construct", GAME_MEMBER(SessionMessage56_Construct)},
+    {EXE_ROW(fn::network::SessionMessage56_MatchesType), "auto_network", "SessionMessage56_MatchesType", GAME_MEMBER(SessionMessage56_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage56_Write), "auto_network", "SessionMessage56_Write", GAME_MEMBER(SessionMessage56_Write)},
 };
 extern "C" const x32::Fn k3a_008869F0 = GAME_MEMBER(variant_set_int); extern "C" void k3_008869F0(x32::Cpu& c) { k3a_008869F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DC6A0 = GAME_MEMBER(SessionMessage56_Construct); extern "C" void k3_008DC6A0(x32::Cpu& c) { k3a_008DC6A0(c); }   // K3 direct target

@@ -1,6 +1,7 @@
 // xweapons485880_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons485880_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xweapons485880 {
@@ -77,7 +78,7 @@ s32 function_69B9B0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -135,7 +136,7 @@ void STL_CheckedDwordVectorVector_InsertCount(Object_17* self, u32, s32 arg2, u3
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::function_69F110();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_69F110();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -158,7 +159,7 @@ void STL_CheckedDwordVectorVector_InsertCount(Object_17* self, u32, s32 arg2, u3
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -274,7 +275,7 @@ void STL_MessageTimedKeys_FillInsert(Object_36* self, u32, s32 arg2, u32 arg3, s
             const s32 value5 = value4 / 28;
             value_42 = value5;
         }
-        if (u32(0x9249249 - value_42) < arg3) exe::function_703710();
+        if (u32(s32(maxItems(28)) - value_42) < arg3) exe::function_703710();
         s32 value_43 = self->field_4;
         if (value_43 != 0) {
             const s32 value6 = self->field_8 - value_43;
@@ -306,7 +307,7 @@ void STL_MessageTimedKeys_FillInsert(Object_36* self, u32, s32 arg2, u32 arg3, s
         }
         else {
             const s32 value16 = value >> 1;
-            auto* bad_alloc_std = u32(0x9249249 - value16) >= value ? pointer<Bad_alloc_std>(s32(value) + value16) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(28)) - value16) >= value ? pointer<Bad_alloc_std>(s32(value) + value16) : nullptr;
             s32 value_44 = self->field_4;
             if (value_44 != 0) {
                 const s32 value17 = self->field_8 - value_44;
@@ -459,7 +460,7 @@ void enter_7FA3A0(Cpu& c) {
     eax = memory<u32>(x32::g_fs);
     edx = arg1;
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC8F9A8u;
+    word8 = game::exe::fn::other::EH_handler_00c8f9a8;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     eax = memory<u32>(ecx + 8);
@@ -470,22 +471,22 @@ void enter_7FA3A0(Cpu& c) {
     esi = word54;
     if (!carry) goto at7FA41B;
     word54 = 0x10u;
-    word58 = 0xCE38F8u;  // "list<T> too long"
+    word58 = game::exe::var::text::list_T_too_long;  // "list<T> too long"
     ecx = entry - 0x50;
     word38 = 0xFu;
     word3C = 0;
     part<u8>(word4C, 0) = u8(0);
-    enter(c, entry - 0x58, 0x408720u, 0x7FA3EFu);  // CharacterString_AssignCounted
+    enter(c, entry - 0x58, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::other::STL_list_GrowSizeChecked_007fa3a0 + 0x4F);  // CharacterString_AssignCounted
     eax = entry - 0x50;
     word54 = eax;
     ecx = entry - 0x34;
     word4 = 0;
-    enter(c, entry - 0x54, 0x411700u, 0x7FA404u);  // NativeLegacyLogicError_Construct
-    word54 = 0xD83F98u;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, game::exe::fn::other::STL_list_GrowSizeChecked_007fa3a0 + 0x64);  // NativeLegacyLogicError_Construct
+    word54 = game::exe::var::rdata::rdata_D83F98;
     ecx = entry - 0x34;
     word58 = ecx;
-    word34 = 0xD69260u;
-    enter(c, entry - 0x58, 0xBF6885u, 0x7FA41Bu);
+    word34 = game::exe::var::rdata::rdata_D69260;
+    enter(c, entry - 0x58, game::exe::fn::other::fn_BF6885, game::exe::fn::other::STL_list_GrowSizeChecked_007fa3a0 + 0x7B);
 at7FA41B:
     eax += edx;
     memory<u32>(ecx + 8) = eax;
@@ -554,32 +555,50 @@ SoundSamplePointers* SoundSamplePointers_Assign(SoundSamplePointers* self, Objec
 }
 
 x32::Rep rows[] = {
-    {0x485880, "lanec_weapons", "function_485880", GAME_STDCALL(function_485880)},
-    {0x4914E0, "lanec_weapons", "STL_BitVector_CopyRange", GAME_CDECL(STL_BitVector_CopyRange)},
-    {0x4F7990, "lanec_weapons", "function_4F7990", GAME_REGISTERS(function_4F7990)},
-    {0x5B5D70, "lanec_weapons", "function_5B5D70", GAME_MEMBER(function_5B5D70)},
-    {0x69B9B0, "lanec_weapons", "function_69B9B0", GAME_MEMBER(function_69B9B0)},
-    {0x69EEA0, "lanec_weapons", "STL_DwordVectorRange_Destroy", GAME_REGISTERS(STL_DwordVectorRange_Destroy)},
-    {0x6A1D00, "lanec_weapons", "function_6A1D00", GAME_CDECL(function_6A1D00)},
-    {0x6A23F0, "lanec_weapons", "STL_SwapBackward_Vector16", GAME_CDECL(STL_SwapBackward_Vector16)},
-    {0x6A31B0, "lanec_weapons", "STL_MoveBackward_DwordVector16", GAME_CDECL(STL_MoveBackward_DwordVector16)},
-    {0x6A3D30, "lanec_weapons", "STL_CheckedDwordVectorVector_InsertCount", GAME_MEMBER(STL_CheckedDwordVectorVector_InsertCount)},
-    {0x6A4710, "lanec_weapons", "STL_CheckedDwordVectorVector_Resize", GAME_MEMBER(STL_CheckedDwordVectorVector_Resize)},
-    {0x7034A0, "lanec_weapons", "STL_Copy_MessageTimedKeys", GAME_CDECL(STL_Copy_MessageTimedKeys)},
-    {0x703A70, "lanec_weapons", "STL_Destroy_MessageTimedKeys", GAME_STDCALL(STL_Destroy_MessageTimedKeys)},
-    {0x703AA0, "lanec_weapons", "STL_UninitFillN_MessageTimedKeys_Thunk", GAME_MEMBER(STL_UninitFillN_MessageTimedKeys_Thunk)},
-    {0x703B10, "lanec_weapons", "STL_MessageTimedKeys_Erase", GAME_MEMBER(STL_MessageTimedKeys_Erase)},
-    {0x703CE0, "lanec_weapons", "STL_MessageTimedKeys_FillInsert", GAME_MEMBER(STL_MessageTimedKeys_FillInsert)},
-    {0x732F50, "lanec_weapons", "GunClassBase_Destruct", GAME_MEMBER(GunClassBase_Destruct)},
-    {0x745200, "lanec_weapons", "IntrusiveList_ClearNodes", GAME_MEMBER(IntrusiveList_ClearNodes)},
-    {0x7CD3F0, "lanec_weapons", "STL_DestroyRange", GAME_REGISTERS(STL_DestroyRange)},
-    {0x7F6E50, "lanec_weapons", "GunPlatform_ActivateDeviceClassesAndPruneArcs", GAME_MEMBER(GunPlatform_ActivateDeviceClassesAndPruneArcs)},
-    {0x7FA3A0, "lanec_weapons", "STL_list_GrowSizeChecked", enter_7FA3A0},
-    {0x876180, "lanec_weapons", "ReturnByteOne", GAME_STDCALL(ReturnByteOne)},
-    {0x955180, "lanec_weapons", "function_955180", GAME_MEMBER(function_955180)},
-    {0x9589D0, "lanec_weapons", "function_9589D0", GAME_MEMBER(function_9589D0)},
-    {0xA7BAA0, "lanec_weapons", "SoundSamplePointers_Assign", GAME_MEMBER(SoundSamplePointers_Assign)},
+    {EXE_ROW(fn::scene::fn_485880), "lanec_weapons", "function_485880", GAME_STDCALL(function_485880)},
+    {EXE_ROW(fn::other::STL_BitVector_CopyRange_004914E0), "lanec_weapons", "STL_BitVector_CopyRange", GAME_CDECL(STL_BitVector_CopyRange)},
+    {EXE_ROW(fn::menu::fn_4F7990), "lanec_weapons", "function_4F7990", GAME_REGISTERS(function_4F7990)},
+    {EXE_ROW(fn::mission::fn_5B5D70), "lanec_weapons", "function_5B5D70", GAME_MEMBER(function_5B5D70)},
+    {EXE_ROW(fn::camera_and_input::fn_69B9B0), "lanec_weapons", "function_69B9B0", GAME_MEMBER(function_69B9B0)},
+    {EXE_ROW(fn::other::STL_DwordVectorRange_Destroy_0069EEA0), "lanec_weapons", "STL_DwordVectorRange_Destroy", GAME_REGISTERS(STL_DwordVectorRange_Destroy)},
+    {EXE_ROW(fn::camera_and_input::fn_6A1D00), "lanec_weapons", "function_6A1D00", GAME_CDECL(function_6A1D00)},
+    {EXE_ROW(fn::other::STL_SwapBackward_Vector16_006a23f0), "lanec_weapons", "STL_SwapBackward_Vector16", GAME_CDECL(STL_SwapBackward_Vector16)},
+    {EXE_ROW(fn::other::STL_MoveBackward_DwordVector16_006a31b0), "lanec_weapons", "STL_MoveBackward_DwordVector16", GAME_CDECL(STL_MoveBackward_DwordVector16)},
+    {EXE_ROW(fn::other::STL_CheckedDwordVectorVector_InsertCount_006A3D3), "lanec_weapons", "STL_CheckedDwordVectorVector_InsertCount", GAME_MEMBER(STL_CheckedDwordVectorVector_InsertCount)},
+    {EXE_ROW(fn::other::STL_CheckedDwordVectorVector_Resize_006A4710), "lanec_weapons", "STL_CheckedDwordVectorVector_Resize", GAME_MEMBER(STL_CheckedDwordVectorVector_Resize)},
+    {EXE_ROW(fn::other::STL_Copy_MessageTimedKeys_007034a0), "lanec_weapons", "STL_Copy_MessageTimedKeys", GAME_CDECL(STL_Copy_MessageTimedKeys)},
+    {EXE_ROW(fn::other::STL_Destroy_MessageTimedKeys_00703a70), "lanec_weapons", "STL_Destroy_MessageTimedKeys", GAME_STDCALL(STL_Destroy_MessageTimedKeys)},
+    {EXE_ROW(fn::app::STL_UninitFillN_MessageTimedKeys_Thunk_00703aa0), "lanec_weapons", "STL_UninitFillN_MessageTimedKeys_Thunk", GAME_MEMBER(STL_UninitFillN_MessageTimedKeys_Thunk)},
+    {EXE_ROW(fn::other::STL_MessageTimedKeys_Erase_00703b10), "lanec_weapons", "STL_MessageTimedKeys_Erase", GAME_MEMBER(STL_MessageTimedKeys_Erase)},
+    {EXE_ROW(fn::other::STL_MessageTimedKeys_FillInsert_00703ce0), "lanec_weapons", "STL_MessageTimedKeys_FillInsert", GAME_MEMBER(STL_MessageTimedKeys_FillInsert)},
+    {EXE_ROW(fn::weapons::GunClassBase_Destruct), "lanec_weapons", "GunClassBase_Destruct", GAME_MEMBER(GunClassBase_Destruct)},
+    {EXE_ROW(fn::other::BSP_IntrusiveList_ClearNodes_00745200), "lanec_weapons", "IntrusiveList_ClearNodes", GAME_MEMBER(IntrusiveList_ClearNodes)},
+    {EXE_ROW(fn::other::STL_DestroyRange_007cd3f0), "lanec_weapons", "STL_DestroyRange", GAME_REGISTERS(STL_DestroyRange)},
+    {EXE_ROW(fn::weapons::BSP_GunPlatform_ActivateDeviceClassesAndPruneArc), "lanec_weapons", "GunPlatform_ActivateDeviceClassesAndPruneArcs", GAME_MEMBER(GunPlatform_ActivateDeviceClassesAndPruneArcs)},
+    {s32(game::exe::fn::other::STL_list_GrowSizeChecked_007fa3a0), "lanec_weapons", "STL_list_GrowSizeChecked", enter_7FA3A0},
+    {EXE_ROW(fn::other::BSP_ReturnByteOne), "lanec_weapons", "ReturnByteOne", GAME_STDCALL(ReturnByteOne)},
+    {EXE_ROW(fn::planes::fn_955180), "lanec_weapons", "function_955180", GAME_MEMBER(function_955180)},
+    {EXE_ROW(fn::weapons::function_9589D0), "lanec_weapons", "function_9589D0", GAME_MEMBER(function_9589D0)},
+    {EXE_ROW(fn::sound::BSP_SoundSamplePointers_Assign), "lanec_weapons", "SoundSamplePointers_Assign", GAME_MEMBER(SoundSamplePointers_Assign)},
 };
+extern "C" const x32::Fn k3a_00485880 = GAME_STDCALL(function_485880); extern "C" void k3_00485880(x32::Cpu& c) { k3a_00485880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F7990 = GAME_REGISTERS(function_4F7990); extern "C" void k3_004F7990(x32::Cpu& c) { k3a_004F7990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005B5D70 = GAME_MEMBER(function_5B5D70); extern "C" void k3_005B5D70(x32::Cpu& c) { k3a_005B5D70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069B9B0 = GAME_MEMBER(function_69B9B0); extern "C" void k3_0069B9B0(x32::Cpu& c) { k3a_0069B9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069EEA0 = GAME_REGISTERS(STL_DwordVectorRange_Destroy); extern "C" void k3_0069EEA0(x32::Cpu& c) { k3a_0069EEA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A1D00 = GAME_CDECL(function_6A1D00); extern "C" void k3_006A1D00(x32::Cpu& c) { k3a_006A1D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A23F0 = GAME_CDECL(STL_SwapBackward_Vector16); extern "C" void k3_006A23F0(x32::Cpu& c) { k3a_006A23F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A31B0 = GAME_CDECL(STL_MoveBackward_DwordVector16); extern "C" void k3_006A31B0(x32::Cpu& c) { k3a_006A31B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A3D30 = GAME_MEMBER(STL_CheckedDwordVectorVector_InsertCount); extern "C" void k3_006A3D30(x32::Cpu& c) { k3a_006A3D30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A4710 = GAME_MEMBER(STL_CheckedDwordVectorVector_Resize); extern "C" void k3_006A4710(x32::Cpu& c) { k3a_006A4710(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007034A0 = GAME_CDECL(STL_Copy_MessageTimedKeys); extern "C" void k3_007034A0(x32::Cpu& c) { k3a_007034A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00703A70 = GAME_STDCALL(STL_Destroy_MessageTimedKeys); extern "C" void k3_00703A70(x32::Cpu& c) { k3a_00703A70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00703AA0 = GAME_MEMBER(STL_UninitFillN_MessageTimedKeys_Thunk); extern "C" void k3_00703AA0(x32::Cpu& c) { k3a_00703AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00703CE0 = GAME_MEMBER(STL_MessageTimedKeys_FillInsert); extern "C" void k3_00703CE0(x32::Cpu& c) { k3a_00703CE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00745200 = GAME_MEMBER(IntrusiveList_ClearNodes); extern "C" void k3_00745200(x32::Cpu& c) { k3a_00745200(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007CD3F0 = GAME_REGISTERS(STL_DestroyRange); extern "C" void k3_007CD3F0(x32::Cpu& c) { k3a_007CD3F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00876180 = GAME_STDCALL(ReturnByteOne); extern "C" void k3_00876180(x32::Cpu& c) { k3a_00876180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00955180 = GAME_MEMBER(function_955180); extern "C" void k3_00955180(x32::Cpu& c) { k3a_00955180(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

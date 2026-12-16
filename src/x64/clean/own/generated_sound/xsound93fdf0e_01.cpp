@@ -100,12 +100,12 @@ void Unit_BroadcastControlledAudioFlag(Unit* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x93FDF0, "auto_sound", "SoundSampleOptions_CopyConstruct", GAME_MEMBER(SoundSampleOptions_CopyConstruct)},
-    {0x93FE90, "auto_sound", "SoundOverlay_ApplySampleSettings", GAME_MEMBER(SoundOverlay_ApplySampleSettings)},
-    {0x940D80, "auto_sound", "singleton_base_destruct", GAME_MEMBER(singleton_base_destruct)},
-    {0x940E40, "auto_sound", "GuiSoundSet_DestroyBody", GAME_MEMBER(GuiSoundSet_DestroyBody)},
-    {0x941070, "auto_sound", "GuiSoundSet_PlaySlot", GAME_MEMBER(GuiSoundSet_PlaySlot)},
-    {0x954990, "auto_sound", "Unit_BroadcastControlledAudioFlag", GAME_MEMBER(Unit_BroadcastControlledAudioFlag)},
+    {EXE_ROW(fn::sound::BSP_SoundSampleOptions_CopyConstruct), "auto_sound", "SoundSampleOptions_CopyConstruct", GAME_MEMBER(SoundSampleOptions_CopyConstruct)},
+    {EXE_ROW(fn::sound::BSP_SoundOverlay_ApplySampleSettings), "auto_sound", "SoundOverlay_ApplySampleSettings", GAME_MEMBER(SoundOverlay_ApplySampleSettings)},
+    {EXE_ROW(fn::sound::singleton_base_destruct_940D80), "auto_sound", "singleton_base_destruct", GAME_MEMBER(singleton_base_destruct)},
+    {EXE_ROW(fn::sound::GuiSoundSet_DestroyBody), "auto_sound", "GuiSoundSet_DestroyBody", GAME_MEMBER(GuiSoundSet_DestroyBody)},
+    {EXE_ROW(fn::sound::GuiSoundSet_PlaySlot), "auto_sound", "GuiSoundSet_PlaySlot", GAME_MEMBER(GuiSoundSet_PlaySlot)},
+    {EXE_ROW(fn::sound::Unit_BroadcastControlledAudioFlag), "auto_sound", "Unit_BroadcastControlledAudioFlag", GAME_MEMBER(Unit_BroadcastControlledAudioFlag)},
 };
 extern "C" const x32::Fn k3a_0093FDF0 = GAME_MEMBER(SoundSampleOptions_CopyConstruct); extern "C" void k3_0093FDF0(x32::Cpu& c) { k3a_0093FDF0(c); }   // K3 direct target
 const bool installed = install(rows);

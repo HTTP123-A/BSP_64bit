@@ -31,10 +31,10 @@ void GuiFrameBox_VisitChildPaths(GuiFrameBox* self, String* string) {
             exe::GuiWidget_VisitChildPaths(self, string);
             return;
         }
-        string4.construct(pointer<char>(0xCE584Cu));
-        string3.construct(pointer<char>(0xCE5850u));
-        string2.construct(pointer<char>(0xCF00B0u));
-        string5.construct(pointer<char>(0xCE3A70u));
+        string4.construct(pointer<char>(game::exe::var::rdata::rdata_CE584C));
+        string3.construct(pointer<char>(game::exe::var::rdata::rdata_CE5850));
+        string2.construct(pointer<char>(game::exe::var::rdata::rdata_CF00B0));
+        string5.construct(pointer<char>(game::exe::var::strings::dot));
         auto* characters = string5.characters.get();
         auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_ConcatInt(exe::NativeString_Concat(string, &string11, &string5), &string10, value), &string9, &string2), &string8, advance(child_4, 4)), &string7, &string3);
         exe::NativeString_Concat(exe::NativeString_Concat(concat, &string6, exe::LogicalTextureBase_GetNameAddress(child_4->logicalTextureBase_0)), &string12, &string4);
@@ -94,7 +94,7 @@ void function_AD2330(Object_7* self, u32, GuiRecord2C* guiRecord2C, u32 arg3, s3
             const s32 value4 = s32(self->guiRecord2C_8.address - addressOf(guiRecord2C_4)) / 44;
             value3 = value4;
         }
-        if (u32(0x5d1745d - value3) < arg3) exe::STL_xlen_throw();
+        if (u32(s32(maxItems(44)) - value3) < arg3) exe::STL_xlen_throw();
         s32 value5{};
         if (!guiRecord2C_4) {
             value5 = 0;
@@ -125,7 +125,7 @@ void function_AD2330(Object_7* self, u32, GuiRecord2C* guiRecord2C, u32 arg3, s3
         }
         else {
             const s32 value11 = value >> 1;
-            u32 value12 = u32(0x5d1745d - value11) >= value ? u32(s32(value) + value11) : 0u;
+            u32 value12 = u32(s32(maxItems(44)) - value11) >= value ? u32(s32(value) + value11) : 0u;
             s32 value13{};
             if (!guiRecord2C_4) {
                 value13 = 0;
@@ -379,18 +379,18 @@ void GuiAnimIcon_DescribeProperties(GuiAnimIcon* self, Object_21* object) {
 }
 
 x32::Rep rows[] = {
-    {0xAD1880, "auto_menu", "function_AD1880", GAME_CDECL(function_AD1880)},
-    {0xAD1A80, "auto_menu", "GuiFrameBox_VisitChildPaths", GAME_MEMBER(GuiFrameBox_VisitChildPaths)},
-    {0xAD2110, "auto_menu", "function_AD2110", GAME_MEMBER(function_AD2110)},
-    {0xAD2150, "auto_menu", "function_AD2150", GAME_STDCALL(function_AD2150)},
-    {0xAD2330, "auto_menu", "function_AD2330", GAME_MEMBER(function_AD2330)},
-    {0xAD2900, "auto_menu", "function_AD2900", GAME_MEMBER(function_AD2900)},
-    {0xAD2A80, "auto_menu", "GuiFrameBox_InsertStateRecord", GAME_MEMBER(GuiFrameBox_InsertStateRecord)},
-    {0xAD2B30, "auto_menu", "GuiFrameBox_AddTextureState", GAME_MEMBER(GuiFrameBox_AddTextureState)},
-    {0xAD2DF0, "auto_menu", "GuiIcon_CreateGeometryAndResetPosition_Provisional", GAME_MEMBER(GuiIcon_CreateGeometryAndResetPosition_Provisional)},
-    {0xAD3040, "auto_menu", "GuiAnimIcon_Update", GAME_MEMBER(GuiAnimIcon_Update)},
-    {0xAD3430, "auto_menu", "GuiAnimIcon_ReadProperties", GAME_MEMBER(GuiAnimIcon_ReadProperties)},
-    {0xAD3550, "auto_menu", "GuiAnimIcon_DescribeProperties", GAME_MEMBER(GuiAnimIcon_DescribeProperties)},
+    {EXE_ROW(fn::menu::fn_AD1880), "auto_menu", "function_AD1880", GAME_CDECL(function_AD1880)},
+    {EXE_ROW(fn::menu::GuiFrameBox_VisitChildPaths), "auto_menu", "GuiFrameBox_VisitChildPaths", GAME_MEMBER(GuiFrameBox_VisitChildPaths)},
+    {EXE_ROW(fn::menu::fn_AD2110), "auto_menu", "function_AD2110", GAME_MEMBER(function_AD2110)},
+    {EXE_ROW(fn::menu::fn_AD2150), "auto_menu", "function_AD2150", GAME_STDCALL(function_AD2150)},
+    {EXE_ROW(fn::menu::fn_AD2330), "auto_menu", "function_AD2330", GAME_MEMBER(function_AD2330)},
+    {EXE_ROW(fn::menu::function_AD2900), "auto_menu", "function_AD2900", GAME_MEMBER(function_AD2900)},
+    {EXE_ROW(fn::menu::GuiFrameBox_InsertStateRecord), "auto_menu", "GuiFrameBox_InsertStateRecord", GAME_MEMBER(GuiFrameBox_InsertStateRecord)},
+    {EXE_ROW(fn::menu::GuiFrameBox_AddTextureState), "auto_menu", "GuiFrameBox_AddTextureState", GAME_MEMBER(GuiFrameBox_AddTextureState)},
+    {EXE_ROW(fn::menu::GuiIcon_CreateGeometryAndResetPosition_Provision), "auto_menu", "GuiIcon_CreateGeometryAndResetPosition_Provisional", GAME_MEMBER(GuiIcon_CreateGeometryAndResetPosition_Provisional)},
+    {EXE_ROW(fn::menu::GuiAnimIcon_Update), "auto_menu", "GuiAnimIcon_Update", GAME_MEMBER(GuiAnimIcon_Update)},
+    {EXE_ROW(fn::menu::GuiAnimIcon_ReadProperties), "auto_menu", "GuiAnimIcon_ReadProperties", GAME_MEMBER(GuiAnimIcon_ReadProperties)},
+    {EXE_ROW(fn::menu::GuiAnimIcon_DescribeProperties), "auto_menu", "GuiAnimIcon_DescribeProperties", GAME_MEMBER(GuiAnimIcon_DescribeProperties)},
 };
 extern "C" const x32::Fn k3a_00AD1880 = GAME_CDECL(function_AD1880); extern "C" void k3_00AD1880(x32::Cpu& c) { k3a_00AD1880(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD2110 = GAME_MEMBER(function_AD2110); extern "C" void k3_00AD2110(x32::Cpu& c) { k3a_00AD2110(c); }   // K3 direct target

@@ -19,8 +19,8 @@ void NetworkPacketStatistics_WriteCsvRow(NetworkPacketStatistics* self, u32 extr
     self->field_764930 = x;
     exe::NativeString_Resize(&string, 1, 1);
     auto* characters = string.characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE4390u), u32(string.length + 1));
-    string2.construct(pointer<char>(0xCE5698u));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_CE4390), u32(string.length + 1));
+    string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE5698));
     String string3{};
     auto* constructFromFloat = exe::NativeString_ConstructFromFloat(&string3, self->field_764930);
     auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_ConstructPrefixedHeader(advance(&string4, 16), kText_Time, extra, exe::NativeString_ConstructFromFloat(&string4, self->field_76492C)), advance(&string4, 32), &string2), advance(&string4, 24), constructFromFloat);
@@ -35,8 +35,8 @@ void NetworkPacketStatistics_WriteCsvRow(NetworkPacketStatistics* self, u32 extr
     string3.destroy();
     string2.destroy();
     string.destroy();
-    string.construct(pointer<char>(0xCE4390u));
-    string2.construct(pointer<char>(0xCE5698u));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
+    string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE5698));
     auto* constructFromFloat2 = exe::NativeString_ConstructFromFloat(&string3, self->field_764930);
     auto* concat3 = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_ConstructPrefixedHeader(advance(&string4, 16), kText_Time, value, exe::NativeString_ConstructFromFloat(&string4, self->field_76492C)), advance(&string4, 32), &string2), advance(&string4, 24), constructFromFloat2), advance(&string4, 8), &string);
     callVirtual(self->field_7649A4.get(), 23, {concat3, 0});
@@ -80,12 +80,12 @@ void NetworkPacketStatistics_WriteCsvRow(NetworkPacketStatistics* self, u32 extr
                 value5 = value4;
             }
             if (object->field_E98 != 0u) {
-                advance(&string4, 48)->construct(pointer<char>(0xCE5698u));
-                advance(&string4, 56)->construct(pointer<char>(0xCE5698u));
-                advance(&string4, 40)->construct(pointer<char>(0xCE5698u));
-                advance(&string4, 32)->construct(pointer<char>(0xCEED40u));
+                advance(&string4, 48)->construct(pointer<char>(game::exe::var::rdata::rdata_CE5698));
+                advance(&string4, 56)->construct(pointer<char>(game::exe::var::rdata::rdata_CE5698));
+                advance(&string4, 40)->construct(pointer<char>(game::exe::var::rdata::rdata_CE5698));
+                advance(&string4, 32)->construct(pointer<char>(game::exe::var::rdata::rdata_CEED40));
                 const s32 value6 = at<s32>(&string4, 36);
-                advance(&string4, 16)->construct(pointer<char>(0xCE3A0Cu));
+                advance(&string4, 16)->construct(pointer<char>(game::exe::var::strings::empty));
                 const s32 value7 = at<s32>(&string4, 20);
                 auto* concat4 = exe::NativeString_Concat(exe::NativeString_ConcatInt(advance(&string4, 16), advance(&string4, 140), object->field_EE8), advance(&string4, 188), advance(&string4, 32));
                 auto* concat5 = exe::NativeString_Concat(exe::NativeString_ConcatInt(concat4, advance(&string4, 124), object->field_EEA), advance(&string4, 156), advance(&string4, 40));
@@ -124,17 +124,17 @@ void NetworkPacketStatistics_WriteCsvRow(NetworkPacketStatistics* self, u32 extr
                     object3 = advance(object3, 16);
                     at<s32>(networkPacketStatistics2, 0) = 0;
                 } while (value8 <= 234);
-                string4.construct(pointer<char>(0xCE4390u));
+                string4.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
                 callVirtual(pointer<void>(at<s32>(pointer<u8>(at<s32>(&string2, 8)), 0x7649a0)), 23, {&string4, 0});
                 string4.destroy();
             }
             if (object->field_1D8C != 0u) {
-                string2.construct(pointer<char>(0xCE5698u));
-                string.construct(pointer<char>(0xCE5698u));
-                string3.construct(pointer<char>(0xCE5698u));
-                advance(&string4, 8)->construct(pointer<char>(0xCEED40u));
+                string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE5698));
+                string.construct(pointer<char>(game::exe::var::rdata::rdata_CE5698));
+                string3.construct(pointer<char>(game::exe::var::rdata::rdata_CE5698));
+                advance(&string4, 8)->construct(pointer<char>(game::exe::var::rdata::rdata_CEED40));
                 const s32 value9 = at<s32>(&string4, 12);
-                advance(&string4, 24)->construct(pointer<char>(0xCE3A0Cu));
+                advance(&string4, 24)->construct(pointer<char>(game::exe::var::strings::empty));
                 const s32 value10 = at<s32>(&string4, 28);
                 auto* concat8 = exe::NativeString_Concat(exe::NativeString_ConcatInt(advance(&string4, 24), advance(&string4, 196), object->field_1DDC), advance(&string4, 180), advance(&string4, 8));
                 auto* concat9 = exe::NativeString_Concat(exe::NativeString_ConcatInt(concat8, advance(&string4, 164), object->field_1DDE), advance(&string4, 148), &string3);
@@ -173,7 +173,7 @@ void NetworkPacketStatistics_WriteCsvRow(NetworkPacketStatistics* self, u32 extr
                     object4 = advance(object4, 16);
                     at<s32>(networkPacketStatistics, 0) = 0;
                 } while (value11 <= 234);
-                advance(&string4, 68)->construct(pointer<char>(0xCE4390u));
+                advance(&string4, 68)->construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
                 callVirtual(pointer<void>(at<s32>(pointer<u8>(at<s32>(&string2, 8)), 0x7649a4)), 23, {advance(&string4, 68), 0});
                 advance(&string4, 68)->destroy();
             }
@@ -197,7 +197,7 @@ void NetworkPacketStatistics_WriteCsvRow(NetworkPacketStatistics* self, u32 extr
 void enter_7884D0(Cpu& c) { enterPrivate(c, 0, [&] { return NetworkPacketStatistics_WriteCsvRow(incoming<NetworkPacketStatistics*>(c.ecx), incoming<u32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x7884D0, "auto_network", "NetworkPacketStatistics_WriteCsvRow", enter_7884D0},
+    {s32(game::exe::fn::network::BSP_NetworkPacketStatistics_WriteCsvRow), "auto_network", "NetworkPacketStatistics_WriteCsvRow", enter_7884D0},
 };
 const bool installed = install(rows);
 }  // namespace

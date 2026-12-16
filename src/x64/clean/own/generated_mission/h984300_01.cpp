@@ -115,7 +115,7 @@ void MissionEvents_ReportCommand(MissionEvents* self, Entity* entity, CommandTar
 }
 
 x32::Rep rows[] = {
-    {0x984300, "auto_mission", "MissionEvents_ReportCommand", GAME_MEMBER(MissionEvents_ReportCommand)},
+    {EXE_ROW(fn::missionScript::reportOrder), "auto_mission", "MissionEvents_ReportCommand", GAME_MEMBER(MissionEvents_ReportCommand)},
 };
 extern "C" const x32::Fn k3a_00984300 = GAME_MEMBER(MissionEvents_ReportCommand); extern "C" void k3_00984300(x32::Cpu& c) { k3a_00984300(c); }   // K3 direct target
 const bool installed = install(rows);

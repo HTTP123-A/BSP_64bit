@@ -13,11 +13,11 @@ void enter_CDC920(Cpu& c) {
     bool zero = false;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    eax = memory<u32>(0xE19A70u);
+    eax = memory<u32>(game::exe::var::data::data_E19A70);
     { const u32 result = u32(eax); zero = result == 0; }
-    memory<u32>(0xE08F48u) = 0xCFB378u;
+    memory<u32>(game::exe::var::ai::withValue3) = game::exe::var::rdata::rdata_CFB378;
     if (zero) goto atCDC950;
-    ecx = 0xE08F48u;
+    ecx = game::exe::var::ai::withValue3;
 atCDC938:
     if (memory<u32>(eax + 8) == ecx) goto atCDC945;
     eax = memory<u32>(eax + 4);
@@ -25,8 +25,8 @@ atCDC938:
     c.esp = entry + 4; return;
 atCDC945:
     word4 = eax;
-    ecx = 0xE19A6Cu;
-    enter(c, entry - 4, 0x522B70u, 0xCDC950u);  // TMPL_DList_EraseNode_00522b70
+    ecx = game::exe::var::data::data_E19A6C;
+    enter(c, entry - 4, game::exe::fn::other::TMPL_DList_EraseNode_00522b70, game::exe::fn::shared::fn_CDC920 + 0x30);  // TMPL_DList_EraseNode_00522b70
 atCDC950:
     c.esp = entry + 4; return;
 }
@@ -39,11 +39,11 @@ void enter_CDC960(Cpu& c) {
     bool zero = false;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    eax = memory<u32>(0xE19A70u);
+    eax = memory<u32>(game::exe::var::data::data_E19A70);
     { const u32 result = u32(eax); zero = result == 0; }
-    memory<u32>(0xE08F50u) = 0xCFB378u;
+    memory<u32>(game::exe::var::ai::withValue2) = game::exe::var::rdata::rdata_CFB378;
     if (zero) goto atCDC990;
-    ecx = 0xE08F50u;
+    ecx = game::exe::var::ai::withValue2;
 atCDC978:
     if (memory<u32>(eax + 8) == ecx) goto atCDC985;
     eax = memory<u32>(eax + 4);
@@ -51,15 +51,15 @@ atCDC978:
     c.esp = entry + 4; return;
 atCDC985:
     word4 = eax;
-    ecx = 0xE19A6Cu;
-    enter(c, entry - 4, 0x522B70u, 0xCDC990u);  // TMPL_DList_EraseNode_00522b70
+    ecx = game::exe::var::data::data_E19A6C;
+    enter(c, entry - 4, game::exe::fn::other::TMPL_DList_EraseNode_00522b70, game::exe::fn::shared::fn_CDC960 + 0x30);  // TMPL_DList_EraseNode_00522b70
 atCDC990:
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCDC920, "lanec_shared", "sub_CDC920", enter_CDC920},
-    {0xCDC960, "lanec_shared", "sub_CDC960", enter_CDC960},
+    {s32(game::exe::fn::shared::fn_CDC920), "lanec_shared", "sub_CDC920", enter_CDC920},
+    {s32(game::exe::fn::shared::fn_CDC960), "lanec_shared", "sub_CDC960", enter_CDC960},
 };
 const bool installed = install(rows);
 }  // namespace

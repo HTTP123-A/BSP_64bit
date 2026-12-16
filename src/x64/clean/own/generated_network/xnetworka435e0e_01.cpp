@@ -51,7 +51,7 @@ void XLiveSystem_CreateStatsSession(XLiveSystem* self) {
         local.field_8.address = g_E188A8->field_21A0 + 4;
         if (value_48 > 0) {
             local.field_4 = -1;
-            auto* object = pointer<Object_9>(0xE19434);
+            auto* object = pointer<Object_9>(game::exe::var::data::data_E19434);
             s32 value = 0;
             s32* child_4{};
             do {
@@ -64,7 +64,7 @@ void XLiveSystem_CreateStatsSession(XLiveSystem* self) {
                 }
                 object = advance(object, 16);
                 ++value;
-            } while (s32(addressOf(object)) < 0xe19464);
+            } while (s32(addressOf(object)) < s32(game::exe::var::data::data_E19464));
             if (local.field_4 != -1) {
                 const s32 value_1E0 = local.field_8->field_1E0;
                 const s32 value3 = ((value_1E0 <= 0) - 1) & value_1E0;
@@ -285,18 +285,18 @@ void function_A44840(Object_25* self) {
 void enter_A44100(Cpu& c) { enterPrivate(c, 5, [&] { return function_A44100(incoming<XLiveSystem*>(c.ecx), incoming<void*>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<u32>(c, 2), incomingArgument<u32>(c, 3), incomingArgument<s32>(c, 4)); }); }
 
 x32::Rep rows[] = {
-    {0xA435E0, "auto_network", "XLiveSystem_OnCountdownExpired", GAME_MEMBER(XLiveSystem_OnCountdownExpired)},
-    {0xA43650, "auto_network", "XLiveSystem_ArmCountdown", GAME_MEMBER(XLiveSystem_ArmCountdown)},
-    {0xA43AF0, "auto_network", "XLiveSystem_CreateStatsSession", GAME_MEMBER(XLiveSystem_CreateStatsSession)},
-    {0xA43F40, "auto_network", "function_A43F40", GAME_MEMBER(function_A43F40)},
-    {0xA43FA0, "auto_network", "XLiveSystem_ClearFriendsList", GAME_MEMBER(XLiveSystem_ClearFriendsList)},
-    {0xA44100, "auto_network", "function_A44100", enter_A44100},
-    {0xA44230, "auto_network", "XLiveSystem_ResetVoice16", GAME_MEMBER(XLiveSystem_ResetVoice16)},
-    {0xA443E0, "auto_network", "function_A443E0", GAME_MEMBER(function_A443E0)},
-    {0xA44540, "auto_network", "XLiveSystem_AddRemoteTalker", GAME_MEMBER(XLiveSystem_AddRemoteTalker)},
-    {0xA446E0, "auto_network", "function_A446E0", GAME_MEMBER(function_A446E0)},
-    {0xA44800, "auto_network", "XLiveSystem_IgnoreString_Slot98", GAME_STDCALL(XLiveSystem_IgnoreString_Slot98)},
-    {0xA44840, "auto_network", "function_A44840", GAME_MEMBER(function_A44840)},
+    {EXE_ROW(fn::network::XLiveSystem_OnCountdownExpired), "auto_network", "XLiveSystem_OnCountdownExpired", GAME_MEMBER(XLiveSystem_OnCountdownExpired)},
+    {EXE_ROW(fn::network::XLiveSystem_ArmCountdown), "auto_network", "XLiveSystem_ArmCountdown", GAME_MEMBER(XLiveSystem_ArmCountdown)},
+    {EXE_ROW(fn::network::XLiveSystem_CreateStatsSession), "auto_network", "XLiveSystem_CreateStatsSession", GAME_MEMBER(XLiveSystem_CreateStatsSession)},
+    {EXE_ROW(fn::network::fn_A43F40), "auto_network", "function_A43F40", GAME_MEMBER(function_A43F40)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_ClearFriendsList), "auto_network", "XLiveSystem_ClearFriendsList", GAME_MEMBER(XLiveSystem_ClearFriendsList)},
+    {s32(game::exe::fn::network::fn_A44100), "auto_network", "function_A44100", enter_A44100},
+    {EXE_ROW(fn::network::XLiveSystem_ResetVoice16), "auto_network", "XLiveSystem_ResetVoice16", GAME_MEMBER(XLiveSystem_ResetVoice16)},
+    {EXE_ROW(fn::network::fn_A443E0), "auto_network", "function_A443E0", GAME_MEMBER(function_A443E0)},
+    {EXE_ROW(fn::network::XLiveSystem_AddRemoteTalker), "auto_network", "XLiveSystem_AddRemoteTalker", GAME_MEMBER(XLiveSystem_AddRemoteTalker)},
+    {EXE_ROW(fn::network::fn_A446E0), "auto_network", "function_A446E0", GAME_MEMBER(function_A446E0)},
+    {EXE_ROW(fn::network::XLiveSystem_IgnoreString_Slot98), "auto_network", "XLiveSystem_IgnoreString_Slot98", GAME_STDCALL(XLiveSystem_IgnoreString_Slot98)},
+    {EXE_ROW(fn::network::function_A44840), "auto_network", "function_A44840", GAME_MEMBER(function_A44840)},
 };
 extern "C" const x32::Fn k3a_00A43F40 = GAME_MEMBER(function_A43F40); extern "C" void k3_00A43F40(x32::Cpu& c) { k3a_00A43F40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A43FA0 = GAME_MEMBER(XLiveSystem_ClearFriendsList); extern "C" void k3_00A43FA0(x32::Cpu& c) { k3a_00A43FA0(c); }   // K3 direct target

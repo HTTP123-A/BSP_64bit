@@ -6,8 +6,6 @@ namespace game::render {
 namespace {
 enum Kind : u32 { kVertices = 6, kIndexes = 7 };
 namespace card { constexpr int kCreateVertexBuffer = 26, kCreateIndexBuffer = 27, kCreateDeclaration = 86; }
-constexpr u32 kVertexTable = 0xD61D6C, kVertexBaseTable = 0xD62B68, kIndexTable = 0xD61DE0;
-constexpr u32 kVertexBufferTable = 0xD61E34, kIndexBufferTable = 0xD61E10, kLose = 0xB23270, kAddUser = 0xB4B1E0, kRemoveUser = 0xB4B3F0;
 bool isForOneFrame(u32 usage) { return (usage & 0xF000) == kForOneFrame; }
 u32 sizeOfIndex(u32 format) { return format == kIndex16 ? 2 : format == kIndex16 + 1 ? 4 : 0; }
 Guard lockStreams() { return Guard(reinterpret_cast<Lock*>(device()->streamLock)); }
@@ -23,10 +21,10 @@ Answer createBuffer(u32 size, u32 usage, Kind kind, u32 format) {
     return answer;
 }
 CardObject createBufferSurely(u32 size, u32 usage, Kind kind, u32 format) {                                                 // when the card is broken it is made new, once; not when only memory is short
-    constexpr u32 kRecreate = 0xB29670, kNoCardMemory = 0x8876017C, kNoMemory = 0x8007000E;
+    constexpr u32 kNoCardMemory = 0x8876017C, kNoMemory = 0x8007000E;
     const Answer first = createBuffer(size, usage, kind, format);
     if (first.made || first.error == 0 || first.error == kNoCardMemory || first.error == kNoMemory) return first.made;
-    call(kRecreate, device());
+    call(::game::exe::fn::render::recreate, device());
     return createBuffer(size, usage, kind, format).made;
 }
 // A buffer with memory of its own. Not the constructors B4BBB0 and B4BB60: theirs is the kind that lives in a pool and is given back to the pool at its end.
@@ -68,7 +66,7 @@ template <class STREAM> void keepBytes(STREAM* self) {
     setRef(self->kept, static_cast<u8*>(allocate(size)));
     std::memcpy(self->kept.get(), lockWhole(buffer), size);
     callVirtual(buffer, buffer::kUnlock);
-    call(kLose, buffer);
+    call(::game::exe::fn::render::lose, buffer);
 }
 template <class STREAM> void bringBack(STREAM* self, u32 size, Kind kind, u32 format) {
     Buffer* buffer = self->buffer.get();
@@ -84,17 +82,16 @@ void bringBackIndexes(CardIndexes* self) { bringBack(self, self->count * sizeOfI
 
 // ---- streams
 VertexData* constructData(VertexData* self, Declaration* declaration) {
-    constexpr u32 kHas = 0xB47C90, kOffsetOf = 0xB47C40, kPartOf = 0xB47CE0, kTypeOf = 0xB47C20, kSizeOf = 0xB47C60, kNumbers = 0x108FEE0;
     enum Meaning { kPosition = 0, kNormal = 3, kPicture = 5, kColour = 10 };
     const auto find = [&](PartPlace& place, Meaning meaning) {
         place.offset = -1;
         place.part = 0;
-        if ((call(kHas, declaration, {meaning, 0}) & 0xFF) == 0) return;
-        place = {static_cast<s32>(call(kOffsetOf, declaration, {meaning, 0})), static_cast<s32>(call(kTypeOf, declaration, {meaning, 0})), static_cast<s32>(call(kPartOf, declaration, {meaning, 0}))};
+        if ((call(::game::exe::fn::render::has, declaration, {meaning, 0}) & 0xFF) == 0) return;
+        place = {static_cast<s32>(call(::game::exe::fn::render::offsetOf, declaration, {meaning, 0})), static_cast<s32>(call(::game::exe::fn::render::typeOf, declaration, {meaning, 0})), static_cast<s32>(call(::game::exe::fn::render::partOf, declaration, {meaning, 0}))};
     };
-    self->table = kVertexBaseTable;
+    self->table = ::game::exe::vtable::VertexBase;
     self->users = 1;
-    self->number = global<u32>(kNumbers)++;
+    self->number = global<u32>(::game::exe::var::render::numbers)++;
     self->ranges.address = self->bytes.address = self->unknown4C.address = 0;
     self->stride = declaration->stride;
     self->unknown54 = 2;
@@ -103,31 +100,31 @@ VertexData* constructData(VertexData* self, Declaration* declaration) {
     find(self->picture, kPicture);
     self->colour = -1;
     std::fill(std::begin(self->unknown38), std::end(self->unknown38), -1);
-    if ((call(kHas, declaration, {kColour, 0}) & 0xFF) != 0 && call(kSizeOf, declaration, {kColour, 0}) == 4) self->colour = static_cast<s32>(call(kOffsetOf, declaration, {kColour, 0}));
+    if ((call(::game::exe::fn::render::has, declaration, {kColour, 0}) & 0xFF) != 0 && call(::game::exe::fn::render::sizeOf2, declaration, {kColour, 0}) == 4) self->colour = static_cast<s32>(call(::game::exe::fn::render::offsetOf, declaration, {kColour, 0}));
     return self;
 }
 void destructData(VertexData* self) {
-    self->table = kVertexBaseTable;
+    self->table = ::game::exe::vtable::VertexBase;
     self->unknown4C.set(nullptr);
     release(self->ranges.get());
     self->ranges.address = 0;
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 CardVertices* constructVertices(CardVertices* self, u32 count, Declaration* declaration, u32 usage) {
     constructData(self, declaration);
-    self->table = kVertexTable;
+    self->table = ::game::exe::vtable::RenderVertex;
     self->buffer.address = self->declaration.address = self->kept.address = self->room = 0;
     const OptionalGuard guard(device());
     if (isForOneFrame(usage)) {
         constexpr s32 kNotYet = -1;
         self->buffer.set(reinterpret_cast<Buffer*>(device()->vertexBuffer.get()));
         const Guard streams = lockStreams();
-        call(kAddUser, self->buffer, {self});
+        call(::game::exe::fn::render::addUser, self->buffer, {self});
         self->start = kNotYet;
     } else {
         const u32 size = declaration->stride * count;
         const CardObject made = createBufferSurely(size, usage, kVertices, 0);
-        self->buffer.address = addressOf(newBuffer(kVertexBufferTable));
+        self->buffer.address = addressOf(newBuffer(::game::exe::vtable::VertexBuffer));
         give(self->buffer.get(), made, usage, size);
         self->start = 0;
     }
@@ -137,28 +134,26 @@ CardVertices* constructVertices(CardVertices* self, u32 count, Declaration* decl
     return self;
 }
 CardVertices* constructSharing(CardVertices* self, u32 count, Declaration* declaration, Buffer* buffer, u32 start) {                // a part of a buffer that is there already
-    constexpr u32 kRemember = 0xB28A40;
     constructData(self, declaration);
-    self->table = kVertexTable;
+    self->table = ::game::exe::vtable::RenderVertex;
     self->buffer.address = self->declaration.address = self->kept.address = self->room = 0;
     self->count = count;
     self->usage = 1;
     self->declaration.set(declaration);
     self->buffer.set(buffer);
     self->start = static_cast<s32>(start);
-    call(kRemember, device(), {self});
+    call(::game::exe::fn::render::remember2, device(), {self});
     return self;
 }
 void destructVertices(CardVertices* self) {
-    constexpr u32 kForget = 0xB268E0;
-    self->table = kVertexTable;
+    self->table = ::game::exe::vtable::RenderVertex;
     {
         const OptionalGuard guard(device());
         if (isForOneFrame(self->usage)) {
             const Guard streams = lockStreams();
-            call(kRemoveUser, self->buffer, {self});
+            call(::game::exe::fn::render::removeUser, self->buffer, {self});
         }
-        call(kForget, device(), {self});
+        call(::game::exe::fn::render::forget2, device(), {self});
         self->declaration.set(nullptr);
         self->buffer.set(nullptr);
     }
@@ -170,13 +165,13 @@ void unlockVertices(CardVertices* self) {
     self->bytes.address = 0;
 }
 CardIndexes* constructIndexes(CardIndexes* self, u32 count, u32 format, u32 usage) {
-    self->table = kIndexTable;
+    self->table = ::game::exe::vtable::RenderIndex;
     self->users = 1;
     self->buffer.address = self->kept.address = self->unknown20 = 0;
     const OptionalGuard guard(device());
     const u32 size = count * sizeOfIndex(format);
     const CardObject made = createBufferSurely(size, usage, kIndexes, format);
-    self->buffer.address = addressOf(newBuffer(kIndexBufferTable));
+    self->buffer.address = addressOf(newBuffer(::game::exe::vtable::IndexBuffer));
     give(self->buffer.get(), made, usage, size);
     self->unknownC = 0;
     self->usage = usage;
@@ -205,7 +200,6 @@ struct CardPart { u16 stream, offset; u8 type, method, meaning, which; };
 static_assert(sizeof(CardPart) == 8);
 void createLayout(Layout* self, const Declaration* const* declarations, s32 count) {
     constexpr int kMostParts = 64;
-    constexpr u32 kStrideOf = 0xB47D60;
     constexpr CardPart kEnd{0xFF, 0, 17, 0, 0, 0};
     CardPart parts[kMostParts + 1];
     int made = 0;
@@ -215,14 +209,13 @@ void createLayout(Layout* self, const Declaration* const* declarations, s32 coun
     }
     parts[made] = kEnd;
     tell(device()->card, card::kCreateDeclaration, parts, &self->made);
-    call(kStrideOf, self);
+    call(::game::exe::fn::render::strideOf, self);
 }
 struct Declarations { Ref<Declaration> all[4]; s32 count; };
 void createFrom(Layout* self, const Declarations* from) {
-    constexpr u32 kAdd = 0xB48A00;
     const Declaration* all[4] = {};
     for (s32 i = 0; i < from->count; ++i) {
-        call(kAdd, self, {from->all[i]});
+        call(::game::exe::fn::render::add2, self, {from->all[i]});
         all[i] = from->all[i].get();
     }
     createLayout(self, all, from->count);
@@ -240,23 +233,23 @@ LayoutStream* constructLayoutStream(LayoutStream* self) { return self->declarati
 Model* makeModel(const String* name, const String* format, const String* effect, u32 kind, u32 vertices, u32 triangles, u32 indexes) {
     constexpr int kMakeIndexes = 24, kNameFormat = 14;
     constexpr u32 kManyVertices = 0xFFFF;
-    void* memory = call<void*>(calls::kTakeStaticModel, 0x184);
-    auto* model = memory ? call<Model*>(calls::kStartModel, memory, {name}) : nullptr;
+    void* memory = call<void*>(::game::exe::fn::menu::allocateNode, 0x184);
+    auto* model = memory ? call<Model*>(::game::exe::fn::effects::generatedModel, memory, {name}) : nullptr;
     Geometry* geometry = newGeometry();
-    call(calls::kGiveGeometry, model, {0, geometry, -1.0f, -1.0f});
+    call(::game::exe::fn::menu::setMesh, model, {0, geometry, -1.0f, -1.0f});
     auto* parts = callVirtual<CountedObject*>(renderer(), kNameFormat, {format});
     auto* stream = callVirtual<CountedObject*>(renderer(), 23, {vertices, vertices != 0 ? 1u : static_cast<u32>(kForOneFrame), parts});
     if (--parts->users == 0) callVirtual(parts, 0);
-    call(calls::kSetStream, geometry, {0, stream});
+    call(::game::exe::fn::menu::setCorners, geometry, {0, stream});
     if (--stream->users == 0) callVirtual(stream, 0);
-    auto* material = call<Material*>(calls::kMaterialForEffect, effect);
-    if (indexes != 0) call(calls::kSetIndexes, geometry, {callVirtual(renderer(), kMakeIndexes, {indexes, 1, vertices > kManyVertices ? kIndex16 + 1 : kIndex16})});
-    Section* section = call<Section*>(calls::kNewSection, 0);
+    auto* material = call<Material*>(::game::exe::fn::menu::createMaterial, effect);
+    if (indexes != 0) call(::game::exe::fn::menu::setNumbers, geometry, {callVirtual(renderer(), kMakeIndexes, {indexes, 1, vertices > kManyVertices ? kIndex16 + 1 : kIndex16})});
+    Section* section = call<Section*>(::game::exe::fn::menu::createSection, 0);
     auto* numbers = reinterpret_cast<u32*>(section);
     numbers[2] = kind; numbers[3] = 0; numbers[4] = vertices; numbers[5] = 0; numbers[6] = triangles;
-    call(calls::kRebuildLayout, section, {geometry});
-    call(calls::kSetMaterial, section, {material});
-    call(calls::kAddSection, geometry, {section});
+    call(::game::exe::fn::menu::rebuildLayout, section, {geometry});
+    call(::game::exe::fn::section::setMaterial, section, {material});
+    call(::game::exe::fn::menu::appendSection, geometry, {section});
     for (CountedObject* one : {static_cast<CountedObject*>(material), static_cast<CountedObject*>(section), static_cast<CountedObject*>(geometry)}) if (one && --one->users == 0) callVirtual(one, 0);
     return model;
 }

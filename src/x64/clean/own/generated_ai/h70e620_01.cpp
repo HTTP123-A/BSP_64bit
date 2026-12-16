@@ -39,7 +39,7 @@ void UnitGroup_ReadSceneFields(UnitGroup* self, Object_4* reader) {
 }
 
 x32::Rep rows[] = {
-    {0x70E620, "auto_ai", "UnitGroup_ReadSceneFields", GAME_MEMBER(UnitGroup_ReadSceneFields)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_ReadSceneFields), "auto_ai", "UnitGroup_ReadSceneFields", GAME_MEMBER(UnitGroup_ReadSceneFields)},
 };
 extern "C" const x32::Fn k3a_0070E620 = GAME_MEMBER(UnitGroup_ReadSceneFields); extern "C" void k3_0070E620(x32::Cpu& c) { k3a_0070E620(c); }   // K3 direct target
 const bool installed = install(rows);

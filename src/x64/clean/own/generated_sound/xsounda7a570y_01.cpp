@@ -78,8 +78,8 @@ void SoundChannel_Update(SoundChannel* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xA7A570, "auto_sound", "SoundChannel_RequestStop", GAME_MEMBER(SoundChannel_RequestStop)},
-    {0xA7AF10, "auto_sound", "SoundChannel_Update", GAME_MEMBER(SoundChannel_Update)},
+    {EXE_ROW(fn::sound::SoundChannel_RequestStop), "auto_sound", "SoundChannel_RequestStop", GAME_MEMBER(SoundChannel_RequestStop)},
+    {EXE_ROW(fn::sound::SoundChannel_Update), "auto_sound", "SoundChannel_Update", GAME_MEMBER(SoundChannel_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

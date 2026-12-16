@@ -47,8 +47,8 @@ static_assert(sizeof(void*) == 4, "vdclass replace hooks exe code: 32-bit DLL on
 
 const uint8_t kOrigResolve[8] = {0x6A, 0xFF, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00};   // push -1; mov eax, fs:[0]
 // exe addresses as variables only so that test\vdr_selftest.cpp can run the real hook on synthetic memory
-uint32_t g_registryPtr = 0xE17BF4;   // DeviceClass registry pointer
-uint32_t g_worldPtr = 0xE188A8;      // world (L = [world + 1A10h])
+uint32_t g_registryPtr = ::game::exe::var::data::data_E17BF4;   // DeviceClass registry pointer
+uint32_t g_worldPtr = ::game::exe::var::theGame;      // world (L = [world + 1A10h])
 
 struct SehMem {
     static bool Copy(void* dst, uint32_t src, uint32_t n) {

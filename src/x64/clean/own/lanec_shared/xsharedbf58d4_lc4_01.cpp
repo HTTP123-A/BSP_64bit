@@ -13,17 +13,17 @@ void enter_BF58D4(Cpu& c) {
     u32& esp = c.esp;
     bool less = false;
     push(c, edi);
-    push(c, 0xE1536Cu);
+    push(c, game::exe::var::data::data_E1536C);
     edi = ecx;
-    enter(c, esp, memory<u32>(0xCE221Cu), 0xBF58E2u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::shared::fn_BF58D4 + 0xE);
     if (eax != 0) goto atBF58FF;
     push(c, esi);
-    esi = 0x109DC48u;
+    esi = game::exe::var::data::data_109DC48;
 atBF58EC:
     push(c, esi);
-    enter(c, esp, 0xBF62BEu, 0xBF58F2u);
+    enter(c, esp, game::exe::fn::other::fn_BF62BE, game::exe::fn::shared::fn_BF58D4 + 0x1E);
     esi += 0x18u;
-    { const u32 left = esi, right = 0x109DCA8u, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
+    { const u32 left = esi, right = game::exe::var::data::data_109DCA8, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
     ecx = pop(c);
     if (less) goto atBF58EC;
     esi = pop(c);
@@ -61,37 +61,37 @@ void enter_BFB636(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx, &ebp = c.ebp, &esi = c.esi;
     u32& esp = c.esp;
     push(c, 0xCu);
-    push(c, 0xE02E70u);
-    enter(c, esp, 0xC07C00u, 0xBFB642u);
+    push(c, game::exe::var::rdata::rdata_E02E70);
+    enter(c, esp, game::exe::fn::other::fn_C07C00, game::exe::fn::mission::placeInFile + 0xC);
     eax = 0;
     esi = 0;
     setLow(eax, (memory<u32>(ebp + 8) != esi) ? 1 : 0);
     if (eax != esi) goto atBFB66D;
-    enter(c, esp, 0xBFFB8Bu, 0xBFB655u);  // LIBCRT_unmatched_00bffb8b
+    enter(c, esp, game::exe::fn::other::LIBCRT_unmatched_00bffb8b, game::exe::fn::mission::placeInFile + 0x1F);  // LIBCRT_unmatched_00bffb8b
     memory<u32>(eax) = 0x16u;
     push(c, esi);
     push(c, esi);
     push(c, esi);
     push(c, esi);
     push(c, esi);
-    enter(c, esp, 0xBF66EFu, 0xBFB665u);
+    enter(c, esp, game::exe::fn::other::fn_BF66EF, game::exe::fn::mission::placeInFile + 0x2F);
     esp += 0x14u;
     eax |= 0xFFFFFFFFu;
     goto atBFB694;
 atBFB66D:
     push(c, memory<u32>(ebp + 8));
-    enter(c, esp, 0xBFE4CFu, 0xBFB675u);
+    enter(c, esp, game::exe::fn::other::fn_BFE4CF, game::exe::fn::mission::placeInFile + 0x3F);
     ecx = pop(c);
     memory<u32>(ebp - 4) = esi;
     push(c, memory<u32>(ebp + 8));
-    enter(c, esp, 0xBFB49Eu, 0xBFB681u);
+    enter(c, esp, game::exe::fn::other::fn_BFB49E, game::exe::fn::mission::placeInFile + 0x4B);
     ecx = pop(c);
     memory<u32>(ebp - 0x1C) = eax;
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;
-    enter(c, esp, 0xBFB69Au, 0xBFB691u);
+    memory<u32>(ebp - 4) = u32(-2);
+    enter(c, esp, game::exe::fn::save::fn_BFB69A, game::exe::fn::mission::placeInFile + 0x5B);
     eax = memory<u32>(ebp - 0x1C);
 atBFB694:
-    enter(c, esp, 0xC07C45u, 0xBFB699u);  // __SEH_epilog4
+    enter(c, esp, game::exe::fn::other::SEH_epilog4, game::exe::fn::mission::placeInFile + 0x63);  // __SEH_epilog4
     c.esp = esp + 4; return;
 }
 
@@ -115,7 +115,7 @@ atBFBA9B:
     if (eax != 0) goto atBFBAB0;
     ecx = memory<u32>(esi);
     if (ecx == 0) goto atBFBAA7;
-    enter(c, entry - 4, ecx, 0xBFBAA7u);
+    enter(c, entry - 4, ecx, game::exe::fn::shared::fn_BFBA92 + 0x15);
 atBFBAA7:
     esi += 4;
 atBFBAAA:
@@ -130,11 +130,11 @@ void enter_BF8F6E(Cpu& c) { enterPrivate(c, 0, [&] { return function_BF8F6E(inco
 void enter_BFB69A(Cpu& c) { enterPrivate(c, 0, [&] { return function_BFB69A(incoming<Object_2*>(c.ebp)); }); }
 
 x32::Rep rows[] = {
-    {0xBF58D4, "lanec_shared", "sub_BF58D4", enter_BF58D4},
-    {0xBF8F6E, "lanec_shared", "function_BF8F6E", enter_BF8F6E},
-    {0xBFB636, "lanec_shared", "sub_BFB636", enter_BFB636},
-    {0xBFB69A, "lanec_shared", "function_BFB69A", enter_BFB69A},
-    {0xBFBA92, "lanec_shared", "sub_BFBA92", enter_BFBA92},
+    {s32(game::exe::fn::shared::fn_BF58D4), "lanec_shared", "sub_BF58D4", enter_BF58D4},
+    {s32(game::exe::fn::scene::fn_BF8F6E), "lanec_shared", "function_BF8F6E", enter_BF8F6E},
+    {s32(game::exe::fn::mission::placeInFile), "lanec_shared", "sub_BFB636", enter_BFB636},
+    {s32(game::exe::fn::save::fn_BFB69A), "lanec_shared", "function_BFB69A", enter_BFB69A},
+    {s32(game::exe::fn::shared::fn_BFBA92), "lanec_shared", "sub_BFBA92", enter_BFBA92},
 };
 const bool installed = install(rows);
 }  // namespace

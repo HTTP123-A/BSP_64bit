@@ -5,9 +5,9 @@
 #include "xsound93f790_types.h"
 
 namespace game::xsound93f790 {
-constexpr u32 kTable_ZMemoryPooledObject_iostdnet = 0xD24F84;   // table of functions
+constexpr u32 kTable_ZMemoryPooledObject_iostdnet = game::exe::var::rdata::rdata_D24F84;   // table of functions
 namespace exe {
-inline s32 function_A51E70(Word a1) { return call<s32>(0xA51E70, 0, {a1}); }
-inline s32 array12_reserve(Word self, Word a1) { return callVia<s32>(k3_0093F590, 0x93F590, self, {a1}); }
+inline s32 function_A51E70(Word a1) { return call<s32>(game::exe::fn::other::fn_A51E70, 0, {a1}); }
+inline s32 array12_reserve(Word self, Word a1) { return callVia<s32>(k3_0093F590, game::exe::fn::other::array12_reserve_0093f590, self, {a1}); }
 }
 }

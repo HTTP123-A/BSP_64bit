@@ -5,45 +5,45 @@
 #include "xmenu59d940e_types.h"
 
 namespace game::xmenu59d940e {
-constexpr u32 kTable_HudMapLayer = 0xCEFFE4;   // table of functions
-constexpr u32 kText_StoredQuad = 0xCF004C;   // "StoredQuad"
-constexpr u32 kText_alphablend = 0xCF0020;   // "alphablend"
-constexpr u32 kText_cAlpha = 0xCF000C;   // "cAlpha"
-constexpr u32 kText_map_cmd_building_mshd = 0xCF002C;   // "map_cmd_building.mshd"
-constexpr u32 kText_mapmodel = 0xCF0014;   // "mapmodel"
-constexpr u32 kText_pf43_mvfm = 0xCED5A0;   // "pf43.mvfm"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline float& g_E08890 = global<float>(0xE08890);
-inline float& g_E08894 = global<float>(0xE08894);
-inline Ref<Object_5>& g_E188A8 = global<Ref<Object_5>>(0xE188A8);
-inline u32& g_E188D8 = global<u32>(0xE188D8);
-inline float& g_F876A4 = global<float>(0xF876A4);
-inline Ref<Object_43>& g_F8D394 = global<Ref<Object_43>>(0xF8D394);
+constexpr u32 kTable_HudMapLayer = game::exe::var::rdata::hudMapArrowWidgetVtable;   // table of functions
+constexpr u32 kText_StoredQuad = game::exe::var::text::StoredQuad;   // "StoredQuad"
+constexpr u32 kText_alphablend = game::exe::var::text::alphablend;   // "alphablend"
+constexpr u32 kText_cAlpha = game::exe::var::text::cAlpha;   // "cAlpha"
+constexpr u32 kText_map_cmd_building_mshd = game::exe::var::text::map_cmd_building_mshd;   // "map_cmd_building.mshd"
+constexpr u32 kText_mapmodel = game::exe::var::text::mapmodel;   // "mapmodel"
+constexpr u32 kText_pf43_mvfm = game::exe::var::text::pf43_mvfm;   // "pf43.mvfm"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline float& g_E08890 = global<float>(game::exe::var::data::mapOriginX);
+inline float& g_E08894 = global<float>(game::exe::var::data::mapOriginY);
+inline Ref<Object_5>& g_E188A8 = global<Ref<Object_5>>(game::exe::var::theGame);
+inline u32& g_E188D8 = global<u32>(game::exe::var::playerObject);
+inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
+inline Ref<Object_43>& g_F8D394 = global<Ref<Object_43>>(game::exe::var::mission::renderer);
 namespace exe {
-inline s32 GuiWidget_CloneSubtree(Word self, Word a1) { return call<s32>(0xAAB4C0, self, {a1}); }
-inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B20, self, {a1, a2}); }
-inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(0xB6D890, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
-inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(0xB73B60, 0); }
-inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(0xB73BB0, self, {a1, a2}); }
-inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(0xB73C60, self, {a1}); }
-inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(0xB73D70, self); }
-inline s32 GeneratedModel_GetCurrentType() { return call<s32>(0xB74310, 0); }
-inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(0xB74EB0, 0); }
-inline GeneratedModel* GeneratedModel_Construct(Word self, Word a1) { return call<GeneratedModel*>(0xB75030, self, {a1}); }
-inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
-inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
-inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(0xB865A0, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 UnitPickRows_GetValue(Word self, Word a1) { return call<s32>(0x521F10, self, {a1}); }
-inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }
-inline s32 function_535110(Word self) { return call<s32>(0x535110, self); }
-inline Object_36* Material_CreateForEffectName(Word self) { return call<Object_36*>(0x535320, self); }
-inline s32 HudMapIconArray_Reserve(Word self, Word a1) { return call<s32>(0x59E690, self, {a1}); }
-inline Material* GeneratedModel_FindMaterialByEffectName(Word self, Word edx_) { return callRegistersVia<Material*>(k3_005A07B0, 0x5A07B0, self, edx_); }
-inline Object_20* function_5A1800(Word self, Word a1, Word a2) { return callVia<Object_20*>(k3_005A1800, 0x5A1800, self, {a1, a2}); }
-inline s32 HudMapIcon_ReleaseWidgets(Word self, Word a1) { return call<s32>(0x5A1C60, self, {a1}); }
-inline Object_17* HudMapScreen_FindUnitIcon(Word self, Word a1) { return callVia<Object_17*>(k3_005A22D0, 0x5A22D0, self, {a1}); }
-template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(0x7788B0, self, {Word(a)...}); }
-inline bool SzurkeNyil_ContainsUnit(Word self, Word a1) { return call<bool>(0x8DDF90, self, {a1}); }
+inline s32 GuiWidget_CloneSubtree(Word self, Word a1) { return call<s32>(game::exe::fn::widget::clone, self, {a1}); }
+inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::numberOfMaterial, self, {a1, a2}); }
+inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(game::exe::fn::ship::initModel, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
+inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(game::exe::fn::menu::allocateMesh, 0); }
+inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setCorners, self, {a1, a2}); }
+inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(game::exe::fn::menu::appendSection, self, {a1}); }
+inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(game::exe::fn::menu::constructMesh, self); }
+inline s32 GeneratedModel_GetCurrentType() { return callVia<s32>(k3_00B74310, game::exe::fn::render::modelType, 0); }
+inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(game::exe::fn::menu::allocateNode, 0); }
+inline GeneratedModel* GeneratedModel_Construct(Word self, Word a1) { return call<GeneratedModel*>(game::exe::fn::effects::generatedModel, self, {a1}); }
+inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
+inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(game::exe::fn::section::setMaterial, self, {a1}); }
+inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(game::exe::fn::menu::rebuildLayout, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 UnitPickRows_GetValue(Word self, Word a1) { return callVia<s32>(k3_00521F10, game::exe::fn::unitPickRows::getValue, self, {a1}); }
+inline DrawSection* DrawSection_Create() { return call<DrawSection*>(game::exe::fn::menu::createSection, 0); }
+inline s32 function_535110(Word self) { return callVia<s32>(k3_00535110, game::exe::fn::other::fn_535110, self); }
+inline Object_36* Material_CreateForEffectName(Word self) { return call<Object_36*>(game::exe::fn::menu::createMaterial, self); }
+inline s32 HudMapIconArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_0059E690, game::exe::fn::hud::BSP_HudMapIconArray_Reserve, self, {a1}); }
+inline Material* GeneratedModel_FindMaterialByEffectName(Word self, Word edx_) { return callRegistersVia<Material*>(k3_005A07B0, game::exe::fn::render::BSP_GeneratedModel_FindMaterialByEffectName, self, edx_); }
+inline Object_20* function_5A1800(Word self, Word a1, Word a2) { return callVia<Object_20*>(k3_005A1800, game::exe::fn::menu::fn_5A1800, self, {a1, a2}); }
+inline s32 HudMapIcon_ReleaseWidgets(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_HudMapIcon_ReleaseWidgets, self, {a1}); }
+inline Object_17* HudMapScreen_FindUnitIcon(Word self, Word a1) { return callVia<Object_17*>(k3_005A22D0, game::exe::fn::hud::BSP_HudMapScreen_FindUnitIcon, self, {a1}); }
+template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(game::exe::fn::unit::isFormationFollower, self, {Word(a)...}); }
+inline bool SzurkeNyil_ContainsUnit(Word self, Word a1) { return call<bool>(game::exe::fn::hud::isTarget, self, {a1}); }
 }
 }

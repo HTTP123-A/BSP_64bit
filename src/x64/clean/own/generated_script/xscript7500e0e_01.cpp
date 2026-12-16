@@ -84,9 +84,9 @@ Object_5* LineOfSightTrigger_Check(LineOfSightTrigger* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x7500E0, "auto_script", "LineOfSightTrigger_Construct", GAME_MEMBER(LineOfSightTrigger_Construct)},
-    {0x750190, "auto_script", "LineOfSightTrigger_OnTargetGone", GAME_MEMBER(LineOfSightTrigger_OnTargetGone)},
-    {0x750230, "auto_script", "LineOfSightTrigger_Check", GAME_MEMBER(LineOfSightTrigger_Check)},
+    {EXE_ROW(fn::other::BSP_LineOfSightTrigger_Construct), "auto_script", "LineOfSightTrigger_Construct", GAME_MEMBER(LineOfSightTrigger_Construct)},
+    {EXE_ROW(fn::script::LineOfSightTrigger_OnTargetGone), "auto_script", "LineOfSightTrigger_OnTargetGone", GAME_MEMBER(LineOfSightTrigger_OnTargetGone)},
+    {EXE_ROW(fn::script::LineOfSightTrigger_Check), "auto_script", "LineOfSightTrigger_Check", GAME_MEMBER(LineOfSightTrigger_Check)},
 };
 extern "C" const x32::Fn k3a_007500E0 = GAME_MEMBER(LineOfSightTrigger_Construct); extern "C" void k3_007500E0(x32::Cpu& c) { k3a_007500E0(c); }   // K3 direct target
 const bool installed = install(rows);

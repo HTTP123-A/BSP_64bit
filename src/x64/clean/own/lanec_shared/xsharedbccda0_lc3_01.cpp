@@ -13,7 +13,7 @@ s32 function_BCCDA0(s32 extra, s32 arg1) {
 void enter_BCCDA0(Cpu& c) { enterPrivate(c, 1, [&] { return function_BCCDA0(incoming<s32>(c.edx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xBCCDA0, "lanec_shared", "function_BCCDA0", enter_BCCDA0},
+    {s32(game::exe::fn::shared::fn_BCCDA0), "lanec_shared", "function_BCCDA0", enter_BCCDA0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -32,17 +32,17 @@ std::string show(const ParticleKind* p) {
     text += say("%d%d%d%d%d%d%d layer %d %d add %d ", p->isAnimated, p->startsAnywhere, p->randomPictures, p->picturesRepeat, p->picturesFade, p->hasLight, p->distorts, p->layer, p->unknown78, p->isAdditive);
     text += curvesOf(p, {0x1C, 0x2C, 0x30, 0x34, 0x38, 0x3C, 0x40, 0x44, 0x48, 0x5C});
     for (const Picture& one : p->pictures) text += about(one.from.u) + about(one.from.v) + about(one.to.u) + about(one.to.v) + say("%X %X %X %X|", one.half[0], one.half[1], one.half[2], one.half[3]);
-    if (p->table == calls::kSpriteTable || p->table == calls::kSpriteBaseTable) text += curvesOf(p, {0x80, 0x84, 0x88}) + about(static_cast<const SpriteKind*>(p)->largestSize);
-    if (p->table == calls::kFloatingTable || p->table == calls::kFloatingBaseTable) text += curvesOf(p, {0x80, 0x84, 0x88});
-    if (p->table == calls::kAxialTable || p->table == calls::kAxialBaseTable) {
+    if (p->table == ::game::exe::vtable::EffectsSprite || p->table == ::game::exe::vtable::SpriteBase) text += curvesOf(p, {0x80, 0x84, 0x88}) + about(static_cast<const SpriteKind*>(p)->largestSize);
+    if (p->table == ::game::exe::vtable::EffectsFloating || p->table == ::game::exe::vtable::FloatingBase) text += curvesOf(p, {0x80, 0x84, 0x88});
+    if (p->table == ::game::exe::vtable::EffectsAxial || p->table == ::game::exe::vtable::AxialBase) {
         const auto& a = *static_cast<const AxialKind*>(p);
         text += say("%d %d ", a.followsWay, a.alignment) + about(a.elevation) + about(a.heading) + about(a.axis) + curvesOf(p, {0x8C, 0x90});
     }
-    if (p->table == calls::kObjectTable) {
+    if (p->table == ::game::exe::vtable::EffectsObject) {
         const auto& o = *static_cast<const ObjectKind*>(p);
         text += curvesOf(p, {0x80, 0x84}) + about(o.sizeAtStart) + say("models %d ", o.models.count);
     }
-    if (p->table == calls::kTracerTable) {
+    if (p->table == ::game::exe::vtable::EffectsTracer) {
         const auto& t = *static_cast<const TracerKind*>(p);
         text += about(t.mostPieces) + about(t.shortestPiece) + about(t.pieceLife) + about(t.bulletLife) + about(t.tailLength) + say("%d head %X tail %X ", t.showsBullet, t.headPicture.address, t.tailPicture.address);
         for (u32 i = 0; i < t.pictureCount; ++i) text += say("%X ", t.pictureList.get()[i].address);
@@ -55,9 +55,9 @@ std::string show(const EmitterKind* e) {
     std::string text = say("\n  emitter %X users %d ", e->table, e->users) + show(e->name) +
         say("%d %d %d %d per %d %d parent %d ", e->unknown14, e->restarts, e->stops, e->followsWay, e->particlesPer, e->emittersPer, e->parent.address != 0);
     text += about(e->share) + about(e->emitterShares) + about(e->particleShares) + curvesOf(e, {0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38});
-    if (e->table == calls::kConeTable) text += curvesOf(e, {0x80, 0x84, 0x88, 0x8C, 0x90});
-    if (e->table == calls::kSphereTable) text += curvesOf(e, {0x80, 0x84, 0x88});
-    if (e->table == calls::kAreaTable) text += curvesOf(e, {0x80, 0x84, 0x88, 0x8C});
+    if (e->table == ::game::exe::vtable::EffectsCone) text += curvesOf(e, {0x80, 0x84, 0x88, 0x8C, 0x90});
+    if (e->table == ::game::exe::vtable::EffectsSphere) text += curvesOf(e, {0x80, 0x84, 0x88});
+    if (e->table == ::game::exe::vtable::EffectsArea) text += curvesOf(e, {0x80, 0x84, 0x88, 0x8C});
     for (s32 i = 0; i < e->emitterCount; ++i) text += show(e->emitters[i].get());
     for (s32 i = 0; i < e->particleCount; ++i) text += show(e->particles[i].get());
     return text;
@@ -74,7 +74,7 @@ std::string show(const SystemKind* s) {
     return text;
 }
 std::string showPool() {
-    auto& pool = global<Pool<PoolBlock<12, 128>>>(calls::kCurvePool);
+    auto& pool = global<Pool<PoolBlock<12, 128>>>(::game::exe::var::effects::curvePool);
     std::string text = say("pool %d first %d: ", pool.blocks.count, pool.firstWithSpace);
     for (auto& block : pool.blocks) text += say("%d ", block->freeCount);
     return text;

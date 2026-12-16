@@ -21,7 +21,7 @@ void enter_A3A890(Cpu& c) {
     { const u32 bits = arg2; x0 = {}; x0.u[0] = bits; }
     eax = eax + eax * 4;
     eax = ecx + eax * 4 + 8;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     memory<u32>(eax) = x0.u[0];
     { const u32 bits = arg3; x0 = {}; x0.u[0] = bits; }
     memory<u32>(eax + 4) = x0.u[0];
@@ -34,7 +34,7 @@ void enter_A3A890(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xA3A890, "auto_network", "NetworkConsoleSend_SetLatencyProfile", enter_A3A890},
+    {s32(game::exe::fn::network::BSP_NetworkConsoleSend_SetLatencyProfile), "auto_network", "NetworkConsoleSend_SetLatencyProfile", enter_A3A890},
 };
 const bool installed = install(rows);
 }  // namespace

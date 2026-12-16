@@ -18,33 +18,33 @@ void enter_42EB20(Cpu& c) {
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0xAC);
     push(c, esi);
-    enter(c, esp, edx, 0x42EB33u);
+    enter(c, esp, edx, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x13);
     if (esi == 0) goto at42EB5D;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x5C);
     push(c, 0x46u);
     ecx = esi;
-    enter(c, esp, edx, 0x42EB42u);
+    enter(c, esp, edx, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x22);
     if (u8(eax) == 0) goto at42EB5D;
     esi += 0x730u;
     push(c, esi);
     ecx = edi + 0x2B8;
-    enter(c, esp, 0x4134F0u, 0x42EB58u);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x38);  // Matrix_Copy4x4X87
     edi = pop(c);
     esi = pop(c);
     c.esp = esp + 8; return;
 at42EB5D:
     setLow(edx, 0);
     ecx = esi;
-    enter(c, esp, 0x6BCD20u, 0x42EB66u);  // AirOps_GetBlock
+    enter(c, esp, game::exe::fn::planes::airBaseOf, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x46);  // AirOps_GetBlock
     if (eax == 0) goto at42EB7F;
     edx = memory<u32>(eax);
     ecx = eax;
     eax = memory<u32>(edx + 0x18);
-    enter(c, esp, eax, 0x42EB73u);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x53);
     push(c, eax);
     ecx = edi + 0x2B8;
-    enter(c, esp, 0x4134F0u, 0x42EB7Fu);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x5F);  // Matrix_Copy4x4X87
 at42EB7F:
     edi = pop(c);
     esi = pop(c);
@@ -66,7 +66,7 @@ void enter_437BD0(Cpu& c) {
     esi = ecx;
     if (s32(ebp) <= s32(memory<u32>(esi + 8))) goto at437BE3;
     wordC = ebp;
-    enter(c, entry - 0xC, 0x436530u, 0x437BE3u);  // VehicleClassRegistry_ReserveCache
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_VehicleClassRegistry_ReserveCache, game::exe::fn::vehicleClassRegistry::resizeCache + 0x13);  // VehicleClassRegistry_ReserveCache
 at437BE3:
     eax = memory<u32>(esi + 4);
     if (s32(eax) >= s32(ebp)) goto at437C06;
@@ -94,12 +94,12 @@ at437C10:
     if (zero) goto at437C3F;
     eax = edi + 4;
     word14 = eax;
-    enter(c, entry - 0x14, memory<u32>(0xCE2220u), 0x437C2Du);
+    enter(c, entry - 0x14, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::vehicleClassRegistry::resizeCache + 0x5D);
     if (eax != 0) goto at437C39;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x10, eax, 0x437C39u);
+    enter(c, entry - 0x10, eax, game::exe::fn::vehicleClassRegistry::resizeCache + 0x69);
 at437C39:
     memory<u32>(ebx) = 0;
 at437C3F:
@@ -114,8 +114,8 @@ at437C46:
 }
 
 x32::Rep rows[] = {
-    {0x42EB20, "auto_ships", "ShipyardCamera_Setup", enter_42EB20},
-    {0x437BD0, "auto_ships", "VehicleClassRegistry_ResizeCache", enter_437BD0},
+    {s32(game::exe::fn::ships::BSP_ShipyardCamera_Setup), "auto_ships", "ShipyardCamera_Setup", enter_42EB20},
+    {s32(game::exe::fn::vehicleClassRegistry::resizeCache), "auto_ships", "VehicleClassRegistry_ResizeCache", enter_437BD0},
 };
 const bool installed = install(rows);
 }  // namespace

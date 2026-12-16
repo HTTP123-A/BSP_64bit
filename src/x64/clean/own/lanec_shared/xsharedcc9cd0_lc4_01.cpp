@@ -12,19 +12,19 @@ void enter_CC9CD0(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = 0xE18A60u;
-    enter(c, entry, 0x4C26B0u, 0xCC9CDAu);  // RawTreeNode_Allocate18_004c26b0
-    memory<u32>(0xE18A64u) = eax;
+    ecx = game::exe::var::data::data_E18A60;
+    enter(c, entry, game::exe::fn::other::BSP_RawTreeNode_Allocate18_004c26b0, game::exe::fn::shared::fn_CC9CD0 + 0xA);  // RawTreeNode_Allocate18_004c26b0
+    memory<u32>(game::exe::var::data::data_E18A64) = eax;
     memory<u8>(eax + 0x15) = u8(1);
-    eax = memory<u32>(0xE18A64u);
+    eax = memory<u32>(game::exe::var::data::data_E18A64);
     memory<u32>(eax + 4) = eax;
-    eax = memory<u32>(0xE18A64u);
+    eax = memory<u32>(game::exe::var::data::data_E18A64);
     memory<u32>(eax) = eax;
-    eax = memory<u32>(0xE18A64u);
+    eax = memory<u32>(game::exe::var::data::data_E18A64);
     memory<u32>(eax + 8) = eax;
-    word4 = 0xCD9E80u;
-    memory<u32>(0xE18A68u) = 0;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCC9D0Eu);
+    word4 = game::exe::fn::shared::fn_CD9E80;
+    memory<u32>(game::exe::var::data::data_E18A68) = 0;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CC9CD0 + 0x3E);
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -36,26 +36,26 @@ void enter_CC9D10(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = 0xE18A6Cu;
-    enter(c, entry, 0x4C2900u, 0xCC9D1Au);
-    memory<u32>(0xE18A70u) = eax;
+    ecx = game::exe::var::data::data_E18A6C;
+    enter(c, entry, game::exe::fn::shared::fn_4C2900, game::exe::fn::shared::fn_CC9D10 + 0xA);
+    memory<u32>(game::exe::var::data::data_E18A70) = eax;
     memory<u8>(eax + 0x19) = u8(1);
-    eax = memory<u32>(0xE18A70u);
+    eax = memory<u32>(game::exe::var::data::data_E18A70);
     memory<u32>(eax + 4) = eax;
-    eax = memory<u32>(0xE18A70u);
+    eax = memory<u32>(game::exe::var::data::data_E18A70);
     memory<u32>(eax) = eax;
-    eax = memory<u32>(0xE18A70u);
+    eax = memory<u32>(game::exe::var::data::data_E18A70);
     memory<u32>(eax + 8) = eax;
-    word4 = 0xCD9F00u;
-    memory<u32>(0xE18A74u) = 0;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCC9D4Eu);
+    word4 = game::exe::fn::shared::fn_CD9F00;
+    memory<u32>(game::exe::var::data::data_E18A74) = 0;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CC9D10 + 0x3E);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCC9CD0, "lanec_shared", "sub_CC9CD0", enter_CC9CD0},
-    {0xCC9D10, "lanec_shared", "sub_CC9D10", enter_CC9D10},
+    {s32(game::exe::fn::shared::fn_CC9CD0), "lanec_shared", "sub_CC9CD0", enter_CC9CD0},
+    {s32(game::exe::fn::shared::fn_CC9D10), "lanec_shared", "sub_CC9D10", enter_CC9D10},
 };
 const bool installed = install(rows);
 }  // namespace

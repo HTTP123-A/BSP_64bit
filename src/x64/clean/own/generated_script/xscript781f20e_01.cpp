@@ -23,8 +23,8 @@ s32 movcam_description(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0x781F20, "auto_script", "function_781F20", GAME_MEMBER(function_781F20)},
-    {0x78E450, "auto_script", "movcam_description", GAME_MEMBER(movcam_description)},
+    {EXE_ROW(fn::script::fn_781F20), "auto_script", "function_781F20", GAME_MEMBER(function_781F20)},
+    {EXE_ROW(fn::script::movcam_description), "auto_script", "movcam_description", GAME_MEMBER(movcam_description)},
 };
 extern "C" const x32::Fn k3a_00781F20 = GAME_MEMBER(function_781F20); extern "C" void k3_00781F20(x32::Cpu& c) { k3a_00781F20(c); }   // K3 direct target
 const bool installed = install(rows);

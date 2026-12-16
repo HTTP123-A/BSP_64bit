@@ -53,7 +53,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
     struct { Object_9 part; u8 rest[12]; } local5_{};
     Object_9& local5 = local5_.part;
     if (self->leaving != 0) {
-        exe::NativeString_Assign(&local5.field_640, 0xce3a0c);
+        exe::NativeString_Assign(&local5.field_640, s32(game::exe::var::strings::empty));
         exe::FrontEndFrame_Select(0, 0, 0, &local5.field_640);
         local5.field_640.destroy();
         return;
@@ -272,7 +272,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             callVirtual(childByName8, 34, {part<u16>(object3->field_0, 0), 0, 1.0f});
         }
         if (self->field_10 == 0) {
-            exe::NativeString_Assign(&string2, exe::GameSettings_GetVoiceLanguageName(0xF88980u, -1));
+            exe::NativeString_Assign(&string2, exe::GameSettings_GetVoiceLanguageName(game::exe::var::settingsObject, -1));
             const s32 assign = exe::NativeString_Assign(&local5.field_918, kText_streamed_dialogs);
             const s32 concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Assign(&local5.field_908, kText_sound_messages), &local5.field_8F8, &string2), &local5.field_8E8, assign);
             const s32 concat2 = exe::NativeString_Concat(concat, &local5.field_8D8, advance(local3.missionRecord_C.get(), 80));
@@ -617,7 +617,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         guiListbox_D4->field_12C = float(-0.05416666716337204);
         guiListbox_D4->field_130 = float(0.0076388888992369175);
         guiListbox_D4->field_134 = float(0.0);
-        exe::GuiListbox_SetField124(guiListbox_D4, 0x3f133333, 0);
+        exe::GuiListbox_SetField124(guiListbox_D4, s32(floatBits(0.575f)), 0);
         self->guiListbox_D4->field_128 = float(0.0055555556900799274);
     }
     s32 value50{};
@@ -727,7 +727,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     auto* guiWidget_DC2 = rewardsScreen->guiWidget_DC.get();
                     at<u8>(&string2, 11) = at<s32>(pointer<char>(value59), 28) != 0;
                     auto* cloneSubtree4 = exe::GuiWidget_CloneSubtree(guiWidget_DC2, 0);
-                    exe::NativeString_Assign(&string3, 0xce3a70);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::dot));
                     exe::NativeString_Assign(&local5.field_450, kText_number_Text);
                     const s32 concat3 = exe::NativeString_Concat(exe::NativeString_FromInt(&local5.field_7C0, local3.missionRecord_C), &local5.field_7B0, &string3);
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree4, &local5.field_450, 1), rewardsScreen, concat3, 1);
@@ -750,7 +750,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     const s32 characters12 = string4.characters.address;
                     s32 assign2{};
                     if (characters12 == part<s32>(local2.field_0, 4)) {
-                        assign2 = exe::NativeString_Assign(&local5.field_758, 0xce43bc);
+                        assign2 = exe::NativeString_Assign(&local5.field_758, s32(game::exe::var::rdata::rdata_CE43BC));
                         at<s32>(&string2, 12) |= 2;
                     }
                     else {
@@ -845,7 +845,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             auto* guiWidget_DC3 = rewardsScreen->guiWidget_DC.get();
             at<u8>(&string2, 11) = at<s32>(pointer<char>(value64), 28) != 0;
             auto* cloneSubtree5 = exe::GuiWidget_CloneSubtree(guiWidget_DC3, 0);
-            exe::NativeString_Assign(&string3, 0xce3a70);
+            exe::NativeString_Assign(&string3, s32(game::exe::var::strings::dot));
             exe::NativeString_Assign(&local5.field_6CC, kText_number_Text);
             const s32 concat4 = exe::NativeString_Concat(exe::NativeString_FromInt(&local5.field_778, local3.missionRecord_C), &local5.field_958, &string3);
             exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree5, &local5.field_6CC, 1), rewardsScreen, concat4, 1);
@@ -868,7 +868,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             const s32 characters16 = string4.characters.address;
             s32 assign3{};
             if (characters16 == part<s32>(local2.field_0, 4)) {
-                assign3 = exe::NativeString_Assign(&local5.field_788, 0xce43bc);
+                assign3 = exe::NativeString_Assign(&local5.field_788, s32(game::exe::var::rdata::rdata_CE43BC));
                 at<s32>(&string2, 12) |= 8;
             }
             else {
@@ -980,7 +980,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             at<u8>(&string2, 11) = yes5;
             if (yes5) at<u8>(&string2, 11) = child_4->field_1C != 0;
             auto* cloneSubtree6 = exe::GuiWidget_CloneSubtree(rewardsScreen->guiWidget_DC, 0);
-            exe::NativeString_Assign(&string3, 0xce3a70);
+            exe::NativeString_Assign(&string3, s32(game::exe::var::strings::dot));
             exe::NativeString_Assign(&local5.field_1D4, kText_number_Text);
             const s32 concat5 = exe::NativeString_Concat(exe::NativeString_FromInt(&local5.field_7A8, at<s32>(&string2, 68)), &local5.field_988, &string3);
             exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree6, &local5.field_1D4, 1), rewardsScreen, concat5, 1);
@@ -1031,7 +1031,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             const s32 characters21 = string4.characters.address;
             s32 assign5{};
             if (characters21 == part<s32>(local4.field_0, 4)) {
-                assign5 = exe::NativeString_Assign(&local5.field_9A8, 0xce43bc);
+                assign5 = exe::NativeString_Assign(&local5.field_9A8, s32(game::exe::var::rdata::rdata_CE43BC));
                 at<s32>(&string2, 12) |= 0x80u;
             }
             else {
@@ -1858,7 +1858,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                         callVirtual(exe::GuiWidget_FindChildByName(cloneSubtree15, &local5.field_24C, 1), 22 /* SetSize */, {&local5.field_1C});
                         local5.field_24C.destroy();
                         exe::NativeString_Assign(&local5.field_25C, kText_done_to_value_Text);
-                        assign6 = exe::NativeString_Assign(&local5.field_9A0, 0xce584c);
+                        assign6 = exe::NativeString_Assign(&local5.field_9A0, s32(game::exe::var::rdata::rdata_CE584C));
                         assign7 = exe::NativeString_Assign(&local5.field_880, kText_x);
                         constructPrefixedHeader3 = exe::NativeString_ConstructPrefixedHeader(&local5.field_920, table_E0B5E0[at<s32>(pointer<String>(characters42), 12)], assign6, assign7);
                         concat6 = exe::NativeString_Concat(exe::NativeString_ConcatInt(constructPrefixedHeader3, &local5.field_870, at<s32>(pointer<String>(characters42), 16)), &local5.field_970, assign6);
@@ -1947,7 +1947,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 callVirtual(exe::GuiWidget_FindChildByName(cloneSubtree17, &local5.field_2EC, 1), 22 /* SetSize */, {&local5.field_1C});
                 local5.field_2EC.destroy();
                 exe::NativeString_Assign(&local5.field_2FC, kText_done_to_value_Text);
-                const s32 assign8 = exe::NativeString_Assign(&local5.field_940, 0xce584c);
+                const s32 assign8 = exe::NativeString_Assign(&local5.field_940, s32(game::exe::var::rdata::rdata_CE584C));
                 const s32 assign9 = exe::NativeString_Assign(&local5.field_8B0, kText_x);
                 const s32 constructPrefixedHeader4 = exe::NativeString_ConstructPrefixedHeader(&local5.field_980, table_E0B5E0[at<s32>(pointer<char>(value124), 12)], assign8, assign9);
                 const s32 concat7 = exe::NativeString_Concat(exe::NativeString_ConcatInt(constructPrefixedHeader4, &local5.field_8A0, at<s32>(pointer<char>(value124), 16)), &local5.field_930, assign8);
@@ -2522,7 +2522,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         }
         const s32 value160 = at<s32>(&string2, 16);
         if (at<s32>(pointer<String>(value160), 476) > 0) {
-            exe::NativeString_Assign(advance(&string2, 20), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string2, 20), s32(game::exe::var::strings::empty));
             s32 value161 = at<s32>(pointer<u8>(at<s32>(pointer<String>(value160), 112)), 0);
             s32 value162 = value160 + 108;
             at<s32>(&string3, 16) = value162;
@@ -2540,7 +2540,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     at<s32>(&string2, 68) = addressOf(exe::GuiWidget_FindChildByName(cloneSubtree26, &local5.field_118, 1));
                     local5.field_118.destroy();
                     exe::AwardRecord_CopyConstruct(&awardRecord, exe::AwardTable_FindRecord(g_E19900 + 16, string19));
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     const s32 value164 = (value162 & 0xFFFFFF00u) | exe::NativeString_NotEqualCaseInsensitive(&awardRecord.field_14, &string3);
                     string3.destroy();
                     s32 value165{};
@@ -2638,18 +2638,18 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         object16 = advance(object16, 1);
     } while (s32(addressOf(object16)) < 6);
     rewardsScreen16->field_1D = value169 > 1;
-    exe::NativeString_Assign(&local5.field_148, 0xce3a0c);
+    exe::NativeString_Assign(&local5.field_148, s32(game::exe::var::strings::empty));
     exe::FrontEndFrame_Select(0, 0, 0, &local5.field_148);
     local5.field_148.destroy();
     exe::RewardsScreen_StepPage(rewardsScreen16, 0);
-    exe::NativeString_Assign(&local5.field_158, 0xce3a0c);
+    exe::NativeString_Assign(&local5.field_158, s32(game::exe::var::strings::empty));
     exe::MainMenuCommandBar_SetHelpLine(g_E1930C, &local5.field_158);
     local5.field_158.destroy();
     rewardsScreen16->saveCountdown = (rewardsScreen16->field_18 == 0) * 4 - 1;
 }
 
 x32::Rep rows[] = {
-    {0x62C2C0, "auto_menu", "RewardsScreen_Enter", GAME_MEMBER(RewardsScreen_Enter)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_Enter), "auto_menu", "RewardsScreen_Enter", GAME_MEMBER(RewardsScreen_Enter)},
 };
 const bool installed = install(rows);
 }  // namespace

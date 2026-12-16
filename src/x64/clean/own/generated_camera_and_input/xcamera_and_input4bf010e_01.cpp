@@ -111,7 +111,7 @@ void function_4CEED0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -139,7 +139,7 @@ void function_4D1D00(Object_15* self, u32, Object_1* object, u32 arg3, Object_16
     const u32 value = child_4 ? u32(s32(self->field_C.address - addressOf(child_4)) >> 2) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 2 : 0;
-    if (u32(0x3fffffff - value2) < arg3) exe::function_4CEED0();
+    if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_4CEED0();
     const s32 value3 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 2 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         auto* child_8 = self->field_8.get();
@@ -160,7 +160,7 @@ void function_4D1D00(Object_15* self, u32, Object_1* object, u32 arg3, Object_16
         return;
     }
     const s32 value6 = value >> 1;
-    auto* bad_alloc_std = u32(0x3fffffff - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(4)) - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
     const s32 value7 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 2 : 0;
     if (addressOf(bad_alloc_std) < u32(value7 + s32(arg3))) {
         const s32 value8 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 2 : 0;
@@ -181,18 +181,18 @@ void function_4D1D00(Object_15* self, u32, Object_1* object, u32 arg3, Object_16
 }
 
 x32::Rep rows[] = {
-    {0x4BF010, "auto_camera_and_input", "function_4BF010", GAME_REGISTERS(function_4BF010)},
-    {0x4C2E30, "auto_camera_and_input", "function_4C2E30", GAME_CDECL(function_4C2E30)},
-    {0x4C3230, "auto_camera_and_input", "function_4C3230", GAME_REGISTERS(function_4C3230)},
-    {0x4C4300, "auto_camera_and_input", "GameInputContexts_ApplyLevels", GAME_MEMBER(GameInputContexts_ApplyLevels)},
-    {0x4C5070, "auto_camera_and_input", "InputManager_GetActionHoldTime", GAME_MEMBER(InputManager_GetActionHoldTime)},
-    {0x4C5140, "auto_camera_and_input", "InputManager_SetContextLevel5", GAME_MEMBER(InputManager_SetContextLevel5)},
-    {0x4C5620, "auto_camera_and_input", "function_4C5620", GAME_CDECL(function_4C5620)},
-    {0x4C8630, "auto_camera_and_input", "function_4C8630", GAME_MEMBER(function_4C8630)},
-    {0x4CB1E0, "auto_camera_and_input", "function_4CB1E0", GAME_MEMBER(function_4CB1E0)},
-    {0x4CEED0, "auto_camera_and_input", "function_4CEED0", GAME_STDCALL(function_4CEED0)},
-    {0x4D1630, "auto_camera_and_input", "function_4D1630", GAME_MEMBER(function_4D1630)},
-    {0x4D1D00, "auto_camera_and_input", "function_4D1D00", GAME_MEMBER(function_4D1D00)},
+    {EXE_ROW(fn::camera_and_input::fn_4BF010), "auto_camera_and_input", "function_4BF010", GAME_REGISTERS(function_4BF010)},
+    {EXE_ROW(fn::camera_and_input::fn_4C2E30), "auto_camera_and_input", "function_4C2E30", GAME_CDECL(function_4C2E30)},
+    {EXE_ROW(fn::camera_and_input::function_4C3230), "auto_camera_and_input", "function_4C3230", GAME_REGISTERS(function_4C3230)},
+    {EXE_ROW(fn::camera::BSP_GameInputContexts_ApplyLevels), "auto_camera_and_input", "GameInputContexts_ApplyLevels", GAME_MEMBER(GameInputContexts_ApplyLevels)},
+    {EXE_ROW(fn::camera::BSP_InputManager_GetActionHoldTime), "auto_camera_and_input", "InputManager_GetActionHoldTime", GAME_MEMBER(InputManager_GetActionHoldTime)},
+    {EXE_ROW(fn::camera::BSP_InputManager_SetContextLevel5), "auto_camera_and_input", "InputManager_SetContextLevel5", GAME_MEMBER(InputManager_SetContextLevel5)},
+    {EXE_ROW(fn::camera_and_input::fn_4C5620), "auto_camera_and_input", "function_4C5620", GAME_CDECL(function_4C5620)},
+    {EXE_ROW(fn::camera_and_input::fn_4C8630), "auto_camera_and_input", "function_4C8630", GAME_MEMBER(function_4C8630)},
+    {EXE_ROW(fn::camera_and_input::fn_4CB1E0), "auto_camera_and_input", "function_4CB1E0", GAME_MEMBER(function_4CB1E0)},
+    {EXE_ROW(fn::camera_and_input::fn_4CEED0), "auto_camera_and_input", "function_4CEED0", GAME_STDCALL(function_4CEED0)},
+    {EXE_ROW(fn::camera_and_input::fn_4D1630), "auto_camera_and_input", "function_4D1630", GAME_MEMBER(function_4D1630)},
+    {EXE_ROW(fn::camera_and_input::function_4D1D00), "auto_camera_and_input", "function_4D1D00", GAME_MEMBER(function_4D1D00)},
 };
 extern "C" const x32::Fn k3a_004C4300 = GAME_MEMBER(GameInputContexts_ApplyLevels); extern "C" void k3_004C4300(x32::Cpu& c) { k3a_004C4300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C5070 = GAME_MEMBER(InputManager_GetActionHoldTime); extern "C" void k3_004C5070(x32::Cpu& c) { k3a_004C5070(c); }   // K3 direct target

@@ -20,7 +20,7 @@ void AnimTrack_WrapTime(s32* to, float x1, float x2, float x3) {
 void enter_B75450(Cpu& c) { enterPrivate(c, 3, [&] { return AnimTrack_WrapTime(incoming<s32*>(c.esi), incomingArgument<float>(c, 0), incomingArgument<float>(c, 1), incomingArgument<float>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0xB75450, "auto_scene", "AnimTrack_WrapTime", enter_B75450},
+    {s32(game::exe::fn::models::BSP_AnimTrack_WrapTime), "auto_scene", "AnimTrack_WrapTime", enter_B75450},
 };
 const bool installed = install(rows);
 }  // namespace

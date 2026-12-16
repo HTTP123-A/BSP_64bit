@@ -6,8 +6,8 @@
 namespace game::xsceneb02f30 {
 
 namespace exe {
-inline u32 Node_GetLocalMatrix(Word self) { return call<u32>(0xB6DB60, self); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(0xB6DB70, self); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
+inline u32 Node_GetLocalMatrix(Word self) { return call<u32>(game::exe::fn::ship::movePeriscope, self); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
 }
 }

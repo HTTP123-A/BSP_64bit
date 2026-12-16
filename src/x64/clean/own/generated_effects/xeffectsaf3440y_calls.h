@@ -5,37 +5,37 @@
 #include "xeffectsaf3440y_types.h"
 
 namespace game::xeffectsaf3440y {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_WarningManager = 0xCE37FC;   // table of functions
-constexpr u32 kText_AnimFrac = 0xD5D928;   // "AnimFrac"
-constexpr u32 kText_traceline_mshd = 0xD5D934;   // "traceline.mshd"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<Object_4>& g_F8C284 = global<Ref<Object_4>>(0xF8C284);
-inline Ref<Object_17>& g_F8D394 = global<Ref<Object_17>>(0xF8D394);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_WarningManager = game::exe::var::rdata::rdata_CE37FC;   // table of functions
+constexpr u32 kText_AnimFrac = game::exe::var::text::AnimFrac;   // "AnimFrac"
+constexpr u32 kText_traceline_mshd = game::exe::var::text::traceline_mshd;   // "traceline.mshd"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<Object_4>& g_F8C284 = global<Ref<Object_4>>(game::exe::var::data::data_F8C284);
+inline Ref<Object_17>& g_F8D394 = global<Ref<Object_17>>(game::exe::var::mission::renderer);
 namespace exe {
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
-inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B20, self, {a1, a2}); }
-inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(0xB6D890, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
-inline Object_15* NativeCamera_ClassifySphere(Word self, Word a1) { return call<Object_15*>(0xB71530, self, {a1}); }
-inline s32 NativeMesh_CreateRenderEntries(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xB72F80, self, {a1, a2, a3, a4, a5}); }
-inline s32 Geometry_GetVertexStream(Word self, Word a1) { return call<s32>(0xB73260, self, {a1}); }
-inline Object_16* MeshObject_GetElement(Word self, Word a1) { return call<Object_16*>(0xB732C0, self, {a1}); }
-inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(0xB73B60, 0); }
-inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(0xB73BB0, self, {a1, a2}); }
-inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(0xB73C60, self, {a1}); }
-inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(0xB73D70, self); }
-inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
-inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(0xB85B80, self, {a1}); }
-inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
-inline s32 DrawSection_SetVertexLayout(Word self, Word a1) { return call<s32>(0xB86650, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline Object_15* DebugRenderFlags_GetSingleton(Word self) { return call<Object_15*>(0x51F520, self); }
-inline Object_15* ModelEffectOptions_GetSingleton(Word self) { return call<Object_15*>(0x51F6B0, self); }
-inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }
-inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::numberOfMaterial, self, {a1, a2}); }
+inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(game::exe::fn::ship::initModel, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
+inline Object_15* NativeCamera_ClassifySphere(Word self, Word a1) { return call<Object_15*>(game::exe::fn::effects::isInView, self, {a1}); }
+inline s32 NativeMesh_CreateRenderEntries(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::render::BSP_NativeMesh_CreateRenderEntries, self, {a1, a2, a3, a4, a5}); }
+inline s32 Geometry_GetVertexStream(Word self, Word a1) { return call<s32>(game::exe::fn::effects::vertexStream, self, {a1}); }
+inline Object_16* MeshObject_GetElement(Word self, Word a1) { return call<Object_16*>(game::exe::fn::effects::part, self, {a1}); }
+inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(game::exe::fn::menu::allocateMesh, 0); }
+inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setCorners, self, {a1, a2}); }
+inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(game::exe::fn::menu::appendSection, self, {a1}); }
+inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(game::exe::fn::menu::constructMesh, self); }
+inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
+inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(game::exe::fn::render::addStream, self, {a1}); }
+inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(game::exe::fn::section::setMaterial, self, {a1}); }
+inline s32 DrawSection_SetVertexLayout(Word self, Word a1) { return call<s32>(game::exe::fn::render::setLayout, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline Object_15* DebugRenderFlags_GetSingleton(Word self) { return call<Object_15*>(game::exe::fn::hotScene::makeDebugOptions, self); }
+inline Object_15* ModelEffectOptions_GetSingleton(Word self) { return call<Object_15*>(game::exe::fn::effects::modelOptions, self); }
+inline DrawSection* DrawSection_Create() { return call<DrawSection*>(game::exe::fn::menu::createSection, 0); }
+inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(game::exe::fn::menu::createMaterial, self); }
 }
 }

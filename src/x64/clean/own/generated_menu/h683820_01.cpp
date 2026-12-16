@@ -127,7 +127,7 @@ void GuiScroller_Update(GuiScroller* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x683820, "auto_menu", "GuiScroller_Update", GAME_MEMBER(GuiScroller_Update)},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_Update), "auto_menu", "GuiScroller_Update", GAME_MEMBER(GuiScroller_Update)},
 };
 extern "C" const x32::Fn k3a_00683820 = GAME_MEMBER(GuiScroller_Update); extern "C" void k3_00683820(x32::Cpu& c) { k3a_00683820(c); }   // K3 direct target
 const bool installed = install(rows);

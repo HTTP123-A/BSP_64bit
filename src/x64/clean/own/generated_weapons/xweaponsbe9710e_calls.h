@@ -5,12 +5,12 @@
 #include "xweaponsbe9710e_types.h"
 
 namespace game::xweaponsbe9710e {
-constexpr u32 kTable_FingerprintPayload = 0xD68BB0;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-constexpr u32 kText_fonts_arial19_dat = 0xD68B9C;   // "fonts/arial19.dat"
-inline Ref<Object_4>& g_109CEEC = global<Ref<Object_4>>(0x109CEEC);
-inline s32& g_109DB78 = global<s32>(0x109DB78);
+constexpr u32 kTable_FingerprintPayload = game::exe::var::rdata::rdata_D68BB0;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+constexpr u32 kText_fonts_arial19_dat = game::exe::var::text::fonts_arial19_dat;   // "fonts/arial19.dat"
+inline Ref<Object_4>& g_109CEEC = global<Ref<Object_4>>(game::exe::var::mission::fileSystem);
+inline s32& g_109DB78 = global<s32>(game::exe::var::data::data_109DB78);
 namespace exe {
-inline s32 FingerprintPayload_DecodeDefinedPrefix(Word a1, Word a2) { return callVia<s32>(k3_00BE9630, 0xBE9630, 0, {a1, a2}); }
+inline s32 FingerprintPayload_DecodeDefinedPrefix(Word a1, Word a2) { return callVia<s32>(k3_00BE9630, game::exe::fn::weapons::BSP_FingerprintPayload_DecodeDefinedPrefix, 0, {a1, a2}); }
 }
 }

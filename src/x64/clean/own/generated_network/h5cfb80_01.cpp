@@ -27,7 +27,7 @@ void MultiChatScreen_ClearLogs(MultiChatScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5CFB80, "auto_network", "MultiChatScreen_ClearLogs", GAME_MEMBER(MultiChatScreen_ClearLogs)},
+    {EXE_ROW(fn::other::BSP_MultiChatScreen_ClearLogs), "auto_network", "MultiChatScreen_ClearLogs", GAME_MEMBER(MultiChatScreen_ClearLogs)},
 };
 extern "C" const x32::Fn k3a_005CFB80 = GAME_MEMBER(MultiChatScreen_ClearLogs); extern "C" void k3_005CFB80(x32::Cpu& c) { k3a_005CFB80(c); }   // K3 direct target
 const bool installed = install(rows);

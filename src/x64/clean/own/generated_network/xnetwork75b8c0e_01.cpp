@@ -162,18 +162,18 @@ void SessionMessage78_Write(SessionMessage78* self, BitCursor* c) {
 }
 
 x32::Rep rows[] = {
-    {0x75B8C0, "auto_network", "SessionMessageModeTwo_ScalarDelete", GAME_MEMBER(SessionMessageModeTwo_ScalarDelete)},
-    {0x75B950, "auto_network", "SessionMessage75_Write", GAME_MEMBER(SessionMessage75_Write)},
-    {0x75B9E0, "auto_network", "SessionMessage75_Read", GAME_MEMBER(SessionMessage75_Read)},
-    {0x75BA70, "auto_network", "SessionMessage76_Write", GAME_MEMBER(SessionMessage76_Write)},
-    {0x75BAD0, "auto_network", "SessionMessage76_Read", GAME_MEMBER(SessionMessage76_Read)},
-    {0x75BB30, "auto_network", "SessionMessage_ENTITY_RELOCATE_Construct", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_Construct)},
-    {0x75BB90, "auto_network", "SessionMessage_ENTITY_RELOCATE_IsType", GAME_STDCALL(SessionMessage_ENTITY_RELOCATE_IsType)},
-    {0x75BBD0, "auto_network", "SessionMessage_ENTITY_RELOCATE_Write", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_Write)},
-    {0x75BC80, "auto_network", "SessionMessage_ENTITY_RELOCATE_Read", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_Read)},
-    {0x75BD50, "auto_network", "SessionMessage78_Construct", GAME_MEMBER(SessionMessage78_Construct)},
-    {0x75BDC0, "auto_network", "SessionMessage78_MatchesType", GAME_STDCALL(SessionMessage78_MatchesType)},
-    {0x75BE00, "auto_network", "SessionMessage78_Write", GAME_MEMBER(SessionMessage78_Write)},
+    {EXE_ROW(fn::network::SessionMessageModeTwo_ScalarDelete), "auto_network", "SessionMessageModeTwo_ScalarDelete", GAME_MEMBER(SessionMessageModeTwo_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage75_Write), "auto_network", "SessionMessage75_Write", GAME_MEMBER(SessionMessage75_Write)},
+    {EXE_ROW(fn::network::SessionMessage75_Read), "auto_network", "SessionMessage75_Read", GAME_MEMBER(SessionMessage75_Read)},
+    {EXE_ROW(fn::network::SessionMessage76_Write), "auto_network", "SessionMessage76_Write", GAME_MEMBER(SessionMessage76_Write)},
+    {EXE_ROW(fn::network::SessionMessage76_Read), "auto_network", "SessionMessage76_Read", GAME_MEMBER(SessionMessage76_Read)},
+    {EXE_ROW(fn::network::SessionMessage_ENTITY_RELOCATE_Construct), "auto_network", "SessionMessage_ENTITY_RELOCATE_Construct", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_ENTITY_RELOCATE_IsType), "auto_network", "SessionMessage_ENTITY_RELOCATE_IsType", GAME_STDCALL(SessionMessage_ENTITY_RELOCATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_ENTITY_RELOCATE_Write), "auto_network", "SessionMessage_ENTITY_RELOCATE_Write", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_ENTITY_RELOCATE_Read), "auto_network", "SessionMessage_ENTITY_RELOCATE_Read", GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_Read)},
+    {EXE_ROW(fn::network::SessionMessage78_Construct), "auto_network", "SessionMessage78_Construct", GAME_MEMBER(SessionMessage78_Construct)},
+    {EXE_ROW(fn::network::SessionMessage78_MatchesType), "auto_network", "SessionMessage78_MatchesType", GAME_STDCALL(SessionMessage78_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage78_Write), "auto_network", "SessionMessage78_Write", GAME_MEMBER(SessionMessage78_Write)},
 };
 const bool installed = install(rows);
 }  // namespace

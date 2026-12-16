@@ -21,8 +21,8 @@ ScriptEntity* function_889930(LuaBinding* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x889920, "auto_script", "function_889920", GAME_MEMBER(function_889920)},
-    {0x889930, "auto_script", "function_889930", GAME_MEMBER(function_889930)},
+    {EXE_ROW(fn::script::function_889920), "auto_script", "function_889920", GAME_MEMBER(function_889920)},
+    {EXE_ROW(fn::script::function_889930), "auto_script", "function_889930", GAME_MEMBER(function_889930)},
 };
 const bool installed = install(rows);
 }  // namespace

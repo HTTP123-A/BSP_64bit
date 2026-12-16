@@ -122,18 +122,18 @@ void enter_996300(Cpu& c) { enterPrivate(c, 0, [&] { return BotCondition_PointDi
 void enter_996510(Cpu& c) { enterPrivate(c, 0, [&] { return BotCondition_PointOffNose_Test(incoming<BotCondition*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x9961D0, "auto_ai", "BotConditionTimed_Test", GAME_MEMBER(BotConditionTimed_Test)},
-    {0x996200, "auto_ai", "AngleToleranceCondition_IsMet", GAME_MEMBER(AngleToleranceCondition_IsMet)},
-    {0x996300, "auto_ai", "BotCondition_PointDistance_Test", enter_996300},
-    {0x9963E0, "auto_ai", "BotConditionSimpleTimed_Save", GAME_MEMBER(BotConditionSimpleTimed_Save)},
-    {0x996460, "auto_ai", "BotConditionTimed_Save", GAME_MEMBER(BotConditionTimed_Save)},
-    {0x996510, "auto_ai", "BotCondition_PointOffNose_Test", enter_996510},
-    {0x9965D0, "auto_ai", "BotTargetCondition_SaveTargetRef", GAME_MEMBER(BotTargetCondition_SaveTargetRef)},
-    {0x9966C0, "auto_ai", "function_9966C0", GAME_MEMBER(function_9966C0)},
-    {0x996720, "auto_ai", "BotConditionTurnTo_Construct", GAME_MEMBER(BotConditionTurnTo_Construct)},
-    {0x996BB0, "auto_ai", "BotCondition_LoadFromReader", GAME_STDCALL(BotCondition_LoadFromReader)},
-    {0x996D00, "auto_ai", "BotConditionTurnAway_Save", GAME_MEMBER(BotConditionTurnAway_Save)},
-    {0x996D70, "auto_ai", "BotConditionTurnToHeading_Save", GAME_MEMBER(BotConditionTurnToHeading_Save)},
+    {EXE_ROW(fn::ai::BotConditionTimed_Test), "auto_ai", "BotConditionTimed_Test", GAME_MEMBER(BotConditionTimed_Test)},
+    {EXE_ROW(fn::ai::AngleToleranceCondition_IsMet), "auto_ai", "AngleToleranceCondition_IsMet", GAME_MEMBER(AngleToleranceCondition_IsMet)},
+    {s32(game::exe::fn::other::BSP_BotCondition_PointDistance_Test), "auto_ai", "BotCondition_PointDistance_Test", enter_996300},
+    {EXE_ROW(fn::ai::BotConditionSimpleTimed_Save), "auto_ai", "BotConditionSimpleTimed_Save", GAME_MEMBER(BotConditionSimpleTimed_Save)},
+    {EXE_ROW(fn::ai::BotConditionTimed_Save), "auto_ai", "BotConditionTimed_Save", GAME_MEMBER(BotConditionTimed_Save)},
+    {s32(game::exe::fn::other::BSP_BotCondition_PointOffNose_Test), "auto_ai", "BotCondition_PointOffNose_Test", enter_996510},
+    {EXE_ROW(fn::ai::BSP_BotTargetCondition_SaveTargetRef), "auto_ai", "BotTargetCondition_SaveTargetRef", GAME_MEMBER(BotTargetCondition_SaveTargetRef)},
+    {EXE_ROW(fn::ai::function_9966C0), "auto_ai", "function_9966C0", GAME_MEMBER(function_9966C0)},
+    {EXE_ROW(fn::other::BSP_BotConditionTurnTo_Construct), "auto_ai", "BotConditionTurnTo_Construct", GAME_MEMBER(BotConditionTurnTo_Construct)},
+    {EXE_ROW(fn::other::BSP_BotCondition_LoadFromReader), "auto_ai", "BotCondition_LoadFromReader", GAME_STDCALL(BotCondition_LoadFromReader)},
+    {EXE_ROW(fn::ai::BotConditionTurnAway_Save), "auto_ai", "BotConditionTurnAway_Save", GAME_MEMBER(BotConditionTurnAway_Save)},
+    {EXE_ROW(fn::ai::BotConditionTurnToHeading_Save), "auto_ai", "BotConditionTurnToHeading_Save", GAME_MEMBER(BotConditionTurnToHeading_Save)},
 };
 extern "C" const x32::Fn k3a_00996720 = GAME_MEMBER(BotConditionTurnTo_Construct); extern "C" void k3_00996720(x32::Cpu& c) { k3a_00996720(c); }   // K3 direct target
 const bool installed = install(rows);

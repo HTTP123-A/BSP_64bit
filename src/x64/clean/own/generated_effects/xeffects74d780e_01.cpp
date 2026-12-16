@@ -822,18 +822,18 @@ void PlaneEngineEffectVector_Resize(PlaneEngineEffectVector* self, s32 arg1) {
 void enter_7BC4E0(Cpu& c) { enterPrivate(c, 0, [&] { return Plane_BindCrashEffect(incoming<Plane*>(c.ecx), incoming<Object_14*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x74D780, "auto_effects", "LiveEffectReferences_Append", GAME_MEMBER(LiveEffectReferences_Append)},
-    {0x74EC50, "auto_effects", "LeakManager_ResetForWreck", GAME_MEMBER(LeakManager_ResetForWreck)},
-    {0x78D6C0, "auto_effects", "function_78D6C0", GAME_MEMBER(function_78D6C0)},
-    {0x7BBFA0, "auto_effects", "Plane_StartNamedEffect", GAME_MEMBER(Plane_StartNamedEffect)},
-    {0x7BC460, "auto_effects", "Plane_QueryFailureEffectState", GAME_MEMBER(Plane_QueryFailureEffectState)},
-    {0x7BC4E0, "auto_effects", "Plane_BindCrashEffect", enter_7BC4E0},
-    {0x7C34B0, "auto_effects", "PlaneEngineEffectRecord_CopyConstruct", GAME_MEMBER(PlaneEngineEffectRecord_CopyConstruct)},
-    {0x7C3510, "auto_effects", "PlaneEngineEffect_Construct", GAME_MEMBER(PlaneEngineEffect_Construct)},
-    {0x7C4470, "auto_effects", "EffectVector_Construct", GAME_MEMBER(EffectVector_Construct)},
-    {0x7C4DD0, "auto_effects", "Plane_UpdateEngineEffects", GAME_MEMBER(Plane_UpdateEngineEffects)},
-    {0x7C9170, "auto_effects", "PlaneEngineEffectVector_Reserve", GAME_MEMBER(PlaneEngineEffectVector_Reserve)},
-    {0x7C9290, "auto_effects", "PlaneEngineEffectVector_Resize", GAME_MEMBER(PlaneEngineEffectVector_Resize)},
+    {EXE_ROW(fn::planes::appendEffect), "auto_effects", "LiveEffectReferences_Append", GAME_MEMBER(LiveEffectReferences_Append)},
+    {EXE_ROW(fn::effects::LeakManager_ResetForWreck), "auto_effects", "LeakManager_ResetForWreck", GAME_MEMBER(LeakManager_ResetForWreck)},
+    {EXE_ROW(fn::effects::fn_78D6C0), "auto_effects", "function_78D6C0", GAME_MEMBER(function_78D6C0)},
+    {EXE_ROW(fn::effects::Plane_StartNamedEffect), "auto_effects", "Plane_StartNamedEffect", GAME_MEMBER(Plane_StartNamedEffect)},
+    {EXE_ROW(fn::effects::Plane_QueryFailureEffectState), "auto_effects", "Plane_QueryFailureEffectState", GAME_MEMBER(Plane_QueryFailureEffectState)},
+    {s32(game::exe::fn::hit::planeHitsWater), "auto_effects", "Plane_BindCrashEffect", enter_7BC4E0},
+    {EXE_ROW(fn::planes::BSP_PlaneEngineEffectRecord_CopyConstruct), "auto_effects", "PlaneEngineEffectRecord_CopyConstruct", GAME_MEMBER(PlaneEngineEffectRecord_CopyConstruct)},
+    {EXE_ROW(fn::planes::BSP_PlaneEngineEffect_Construct), "auto_effects", "PlaneEngineEffect_Construct", GAME_MEMBER(PlaneEngineEffect_Construct)},
+    {EXE_ROW(fn::other::BSP_EffectVector_Construct_00D05AB8), "auto_effects", "EffectVector_Construct", GAME_MEMBER(EffectVector_Construct)},
+    {EXE_ROW(fn::planes::stepEngineEffects), "auto_effects", "Plane_UpdateEngineEffects", GAME_MEMBER(Plane_UpdateEngineEffects)},
+    {EXE_ROW(fn::planes::BSP_PlaneEngineEffectVector_Reserve), "auto_effects", "PlaneEngineEffectVector_Reserve", GAME_MEMBER(PlaneEngineEffectVector_Reserve)},
+    {EXE_ROW(fn::planes::BSP_PlaneEngineEffectVector_Resize), "auto_effects", "PlaneEngineEffectVector_Resize", GAME_MEMBER(PlaneEngineEffectVector_Resize)},
 };
 extern "C" const x32::Fn k3a_0074D780 = GAME_MEMBER(LiveEffectReferences_Append); extern "C" void k3_0074D780(x32::Cpu& c) { k3a_0074D780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078D6C0 = GAME_MEMBER(function_78D6C0); extern "C" void k3_0078D6C0(x32::Cpu& c) { k3a_0078D6C0(c); }   // K3 direct target

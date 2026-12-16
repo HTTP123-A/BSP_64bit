@@ -40,8 +40,8 @@ VoiceSlot* VoiceSlot_Assign(VoiceSlot* self, Object_6* source) {
 }
 
 x32::Rep rows[] = {
-    {0x5B81B0, "auto_sound", "function_5B81B0", GAME_MEMBER(function_5B81B0)},
-    {0x5B82C0, "auto_sound", "VoiceSlot_Assign", GAME_MEMBER(VoiceSlot_Assign)},
+    {EXE_ROW(fn::sound::fn_5B81B0), "auto_sound", "function_5B81B0", GAME_MEMBER(function_5B81B0)},
+    {EXE_ROW(fn::sound::BSP_VoiceSlot_Assign), "auto_sound", "VoiceSlot_Assign", GAME_MEMBER(VoiceSlot_Assign)},
 };
 extern "C" const x32::Fn k3a_005B81B0 = GAME_MEMBER(function_5B81B0); extern "C" void k3_005B81B0(x32::Cpu& c) { k3a_005B81B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005B82C0 = GAME_MEMBER(VoiceSlot_Assign); extern "C" void k3_005B82C0(x32::Cpu& c) { k3a_005B82C0(c); }   // K3 direct target

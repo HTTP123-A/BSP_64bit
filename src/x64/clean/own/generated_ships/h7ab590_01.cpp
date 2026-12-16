@@ -32,7 +32,7 @@ void MParatrooper_LandAndSpawnSoldier(void* part, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x7AB590, "auto_ships", "MParatrooper_LandAndSpawnSoldier", GAME_MEMBER(MParatrooper_LandAndSpawnSoldier)},
+    {EXE_ROW(fn::ships::MParatrooper_LandAndSpawnSoldier), "auto_ships", "MParatrooper_LandAndSpawnSoldier", GAME_MEMBER(MParatrooper_LandAndSpawnSoldier)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -14,6 +14,8 @@
 #include "hydro.h"
 #include "site_types.h"
 #include "turn_loss.h"
+#include <cstdio>
+#include <cstring>
 
 namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); void Log(const char*, ...); }
 
@@ -75,12 +77,33 @@ Vec3 flood(Ship* ship, float seconds) {
 }
 
 // ---- turn loss: state per ship
+// The shipped [turnloss] lives in clean\\replace.ini (the player's bsp_ultra.ini has no such section), as before the module was made own: a line there
+// wins over bsp_ultra.ini. B10.40 read bsp_ultra.ini only: not one "turnloss:" line in the closeout run although enabled=1 and log=1 were set.
+int replaceIniInt(const char* key, int fallback) {
+    FILE* file = std::fopen("clean\\replace.ini", "r");
+    if (!file) return fallback;
+    char line[200], name[64] = "";
+    bool inside = false;
+    int value = fallback;
+    while (std::fgets(line, sizeof line, file)) {
+        const char* at = line + std::strspn(line, " \t");
+        if (*at == '[') { std::sscanf(at, "[%63[^]]]", name); inside = !_stricmp(name, "turnloss"); continue; }
+        if (!inside || *at == ';') continue;
+        const size_t length = std::strlen(key);
+        if (_strnicmp(at, key, length) != 0) continue;
+        const char* equals = at + length + std::strspn(at + length, " \t");
+        int number;
+        if (*equals == '=' && std::sscanf(equals + 1, " %d", &number) == 1) value = number;
+    }
+    std::fclose(file);
+    return value;
+}
 struct TurnLossState { float factor, logSeconds; turn_loss::Ship ship; };
 ShipMemory<TurnLossState> turnLossStates;
 struct TurnLossSetup { bool isOn; bool log; turn_loss::Tune tune; };
 const TurnLossSetup& turnLossSetup() {
     static const TurnLossSetup s = [] {
-        TurnLossSetup t{ultra::IniInt("turnloss", "enabled", 0) != 0, ultra::IniInt("turnloss", "log", 0) != 0, {}};
+        TurnLossSetup t{replaceIniInt("enabled", ultra::IniInt("turnloss", "enabled", 0)) != 0, replaceIniInt("log", ultra::IniInt("turnloss", "log", 0)) != 0, {}};
         t.tune.c_scale = ultra::IniFloat("turnloss", "c_scale", t.tune.c_scale);
         t.tune.drift = ultra::IniFloat("turnloss", "drift", t.tune.drift);
         t.tune.pt = ultra::IniFloat("turnloss", "pt", t.tune.pt);
@@ -205,7 +228,7 @@ void waterForces(HullBody* controller, float seconds) {
         setSpeed(body, {});
         setSpin(body, {});
         body->flags |= kBodyHeld;
-        controller->pendingForce = controller->pendingTorque = {};
+        controller->pendingForce = controller->pendingTorque = game::global<Vec3>(::game::exe::var::nowhere);   // as 933B40: the "nowhere" vector, not a literal 0
         return;
     }
     const BuildingClass& kind = *ship->shipClass.get();
@@ -277,7 +300,7 @@ void waterForces(HullBody* controller, float seconds) {
     if (law.isOn) torque += heel2(controller, ship, inWater);
     addForce(body, force);
     addTorque(body, torque);
-    controller->pendingForce = controller->pendingTorque = {};
+    controller->pendingForce = controller->pendingTorque = game::global<Vec3>(::game::exe::var::nowhere);   // as 933B40: the "nowhere" vector, not a literal 0
 }
 
 // ---- 0x937440

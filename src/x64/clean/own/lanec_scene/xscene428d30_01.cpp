@@ -1,6 +1,7 @@
 // xscene428d30_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene428d30_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene428d30 {
 namespace {
@@ -36,7 +37,7 @@ Object_58* SceneClassMap_FindNode(SceneClassMap* self, String* string, s32* to) 
         do {
             if (value->field_0.get() == length2) {
                 s32 value_4 = value->field_4;
-                if (value_4 == 0) value_4 = 0xe18560;
+                if (value_4 == 0) value_4 = game::exe::var::data::data_E18560;
                 if (exe::CString_CompareInsensitive(exe::NativeString_DataOrEmpty(string), value_4) == 0) break;
             }
             value = value->field_C.get();
@@ -136,7 +137,7 @@ s32 HudWeaponGroup_GunSightStatus(HudWeaponGroup* self, SpatialIndex* singleton,
             local.field_0 = float(value_0 + 6.2831854820251465);
             value_0 = local.field_0;
         }
-        local.field_0 = exe::TurningGun_FilterHeadingToTraverse(gun, singleton, value_0, global<s32>(0xE0B588));
+        local.field_0 = exe::TurningGun_FilterHeadingToTraverse(gun, singleton, value_0, global<s32>(game::exe::var::torpedoYawSearch));
         const double value_02 = local.field_0;
         if (value_02 == 3.4028234663852886e+38) return 2;
         local2 = exe::Math_SubtractWrappedAngle(value_02, gun->field_480);
@@ -594,7 +595,7 @@ void STL_PartGroupRows_InsertCount(Object_3* self, u32, s32 arg2, u32 arg3, s32 
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::STL_xlen_throw();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::STL_xlen_throw();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -617,7 +618,7 @@ void STL_PartGroupRows_InsertCount(Object_3* self, u32, s32 arg2, u32 arg3, s32 
         }
         else {
             const s32 value7 = value >> 1;
-            u32 value8 = u32(0xfffffff - value7) >= value ? u32(s32(value) + value7) : 0u;
+            u32 value8 = u32(s32(maxItems(16)) - value7) >= value ? u32(s32(value) + value7) : 0u;
             const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (value8 < u32(value9 + s32(arg3))) {
                 const s32 value10 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -771,30 +772,43 @@ void enter_547480(Cpu& c) { enterPrivate(c, 6, [&] { return HudWeaponGroup_GunSi
 void enter_548300(Cpu& c) { enterPrivate(c, 0, [&] { return HudWeaponGroupScreen_UpdateGroupSight(incoming<HudWeaponGroupScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x428D30, "lanec_scene", "BitCursor_ReadSignedDword", GAME_MEMBER(BitCursor_ReadSignedDword)},
-    {0x429090, "lanec_scene", "BitCursor_WriteSignedDwordBits", GAME_MEMBER(BitCursor_WriteSignedDwordBits)},
-    {0x4552C0, "lanec_scene", "function_4552C0", GAME_MEMBER(function_4552C0)},
-    {0x468FB0, "lanec_scene", "SceneClassMap_FindNode", GAME_MEMBER(SceneClassMap_FindNode)},
-    {0x48F290, "lanec_scene", "STL_CheckedBitVector_End", GAME_MEMBER(STL_CheckedBitVector_End)},
-    {0x518F30, "lanec_scene", "HudWeaponGroupState_IsEngaged", GAME_MEMBER(HudWeaponGroupState_IsEngaged)},
-    {0x5452F0, "lanec_scene", "HudWeaponGroupScreen_HideSlotWidgets", GAME_MEMBER(HudWeaponGroupScreen_HideSlotWidgets)},
-    {0x545B30, "lanec_scene", "HudWeaponGroupScreen_AnyUnitHasGroup", GAME_MEMBER(HudWeaponGroupScreen_AnyUnitHasGroup)},
-    {0x547480, "lanec_scene", "HudWeaponGroup_GunSightStatus", enter_547480},
-    {0x547A20, "lanec_scene", "HudWeaponGroup_LayoutSightsForKind", GAME_MEMBER(HudWeaponGroup_LayoutSightsForKind)},
-    {0x548300, "lanec_scene", "HudWeaponGroupScreen_UpdateGroupSight", enter_548300},
-    {0x712B80, "lanec_scene", "STL_PartGroupRows_EraseChecked", GAME_MEMBER(STL_PartGroupRows_EraseChecked)},
-    {0x712F20, "lanec_scene", "STL_PartGroupRows_UninitializedFillAdapter", GAME_MEMBER(STL_PartGroupRows_UninitializedFillAdapter)},
-    {0x712F90, "lanec_scene", "STL_PartGroupRows_BackwardTransferAdapter", GAME_CDECL(STL_PartGroupRows_BackwardTransferAdapter)},
-    {0x712FF0, "lanec_scene", "STL_PartGroupRows_InsertCount", GAME_MEMBER(STL_PartGroupRows_InsertCount)},
-    {0x713270, "lanec_scene", "STL_PartGroupRows_Resize", GAME_MEMBER(STL_PartGroupRows_Resize)},
-    {0x923050, "lanec_scene", "function_923050", GAME_STDCALL(function_923050)},
-    {0x923860, "lanec_scene", "function_923860", GAME_STDCALL(function_923860)},
-    {0x928030, "lanec_scene", "EntityList_EraseNode", GAME_MEMBER(EntityList_EraseNode)},
-    {0x928300, "lanec_scene", "EntityList_EraseByEntity", GAME_MEMBER(EntityList_EraseByEntity)},
-    {0x952340, "lanec_scene", "Vector3f_RotateAboutPoint", GAME_REGISTERS(Vector3f_RotateAboutPoint)},
-    {0x954A10, "lanec_scene", "GunAimMessage79_Construct", GAME_MEMBER(GunAimMessage79_Construct)},
-    {0xB5B830, "lanec_scene", "NativeShaderConstantRecord_GetSourceSemantic_Provisional", GAME_MEMBER(NativeShaderConstantRecord_GetSourceSemantic_Provisional)},
+    {EXE_ROW(fn::reader::word), "lanec_scene", "BitCursor_ReadSignedDword", GAME_MEMBER(BitCursor_ReadSignedDword)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteSignedDwordBits), "lanec_scene", "BitCursor_WriteSignedDwordBits", GAME_MEMBER(BitCursor_WriteSignedDwordBits)},
+    {EXE_ROW(fn::scene::function_4552C0), "lanec_scene", "function_4552C0", GAME_MEMBER(function_4552C0)},
+    {EXE_ROW(fn::other::BSP_SceneClassMap_FindNode), "lanec_scene", "SceneClassMap_FindNode", GAME_MEMBER(SceneClassMap_FindNode)},
+    {EXE_ROW(fn::other::STL_CheckedBitVector_End_0048F290), "lanec_scene", "STL_CheckedBitVector_End", GAME_MEMBER(STL_CheckedBitVector_End)},
+    {EXE_ROW(fn::weapons::BSP_HudWeaponGroupState_IsEngaged), "lanec_scene", "HudWeaponGroupState_IsEngaged", GAME_MEMBER(HudWeaponGroupState_IsEngaged)},
+    {EXE_ROW(fn::weaponGroups::hideSlots), "lanec_scene", "HudWeaponGroupScreen_HideSlotWidgets", GAME_MEMBER(HudWeaponGroupScreen_HideSlotWidgets)},
+    {EXE_ROW(fn::weaponGroups::anyUnitHasGroup), "lanec_scene", "HudWeaponGroupScreen_AnyUnitHasGroup", GAME_MEMBER(HudWeaponGroupScreen_AnyUnitHasGroup)},
+    {s32(game::exe::fn::weapons::BSP_HudWeaponGroup_GunSightStatus), "lanec_scene", "HudWeaponGroup_GunSightStatus", enter_547480},
+    {EXE_ROW(fn::weaponGroups::layoutSights), "lanec_scene", "HudWeaponGroup_LayoutSightsForKind", GAME_MEMBER(HudWeaponGroup_LayoutSightsForKind)},
+    {s32(game::exe::fn::weaponGroups::updateSight), "lanec_scene", "HudWeaponGroupScreen_UpdateGroupSight", enter_548300},
+    {EXE_ROW(fn::other::STL_PartGroupRows_EraseChecked_00712b80), "lanec_scene", "STL_PartGroupRows_EraseChecked", GAME_MEMBER(STL_PartGroupRows_EraseChecked)},
+    {EXE_ROW(fn::app::STL_PartGroupRows_UninitializedFillAdapter_00712), "lanec_scene", "STL_PartGroupRows_UninitializedFillAdapter", GAME_MEMBER(STL_PartGroupRows_UninitializedFillAdapter)},
+    {EXE_ROW(fn::other::STL_PartGroupRows_BackwardTransferAdapter_00712f), "lanec_scene", "STL_PartGroupRows_BackwardTransferAdapter", GAME_CDECL(STL_PartGroupRows_BackwardTransferAdapter)},
+    {EXE_ROW(fn::other::STL_PartGroupRows_InsertCount_00712ff0), "lanec_scene", "STL_PartGroupRows_InsertCount", GAME_MEMBER(STL_PartGroupRows_InsertCount)},
+    {EXE_ROW(fn::other::STL_PartGroupRows_Resize_00713270), "lanec_scene", "STL_PartGroupRows_Resize", GAME_MEMBER(STL_PartGroupRows_Resize)},
+    {EXE_ROW(fn::script::fn_923050), "lanec_scene", "function_923050", GAME_STDCALL(function_923050)},
+    {EXE_ROW(fn::scene::fn_923860), "lanec_scene", "function_923860", GAME_STDCALL(function_923860)},
+    {EXE_ROW(fn::other::BSP_EntityList_EraseNode), "lanec_scene", "EntityList_EraseNode", GAME_MEMBER(EntityList_EraseNode)},
+    {EXE_ROW(fn::other::BSP_EntityList_EraseByEntity), "lanec_scene", "EntityList_EraseByEntity", GAME_MEMBER(EntityList_EraseByEntity)},
+    {EXE_ROW(fn::other::BSP_Vector3f_RotateAboutPoint), "lanec_scene", "Vector3f_RotateAboutPoint", GAME_REGISTERS(Vector3f_RotateAboutPoint)},
+    {EXE_ROW(fn::weapons::BSP_GunAimMessage79_Construct), "lanec_scene", "GunAimMessage79_Construct", GAME_MEMBER(GunAimMessage79_Construct)},
+    {EXE_ROW(fn::render::BSP_NativeShaderConstantRecord_GetSourceSemantic), "lanec_scene", "NativeShaderConstantRecord_GetSourceSemantic_Provisional", GAME_MEMBER(NativeShaderConstantRecord_GetSourceSemantic_Provisional)},
 };
+extern "C" const x32::Fn k3a_00428D30 = GAME_MEMBER(BitCursor_ReadSignedDword); extern "C" void k3_00428D30(x32::Cpu& c) { k3a_00428D30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429090 = GAME_MEMBER(BitCursor_WriteSignedDwordBits); extern "C" void k3_00429090(x32::Cpu& c) { k3a_00429090(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00468FB0 = GAME_MEMBER(SceneClassMap_FindNode); extern "C" void k3_00468FB0(x32::Cpu& c) { k3a_00468FB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048F290 = GAME_MEMBER(STL_CheckedBitVector_End); extern "C" void k3_0048F290(x32::Cpu& c) { k3a_0048F290(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00712B80 = GAME_MEMBER(STL_PartGroupRows_EraseChecked); extern "C" void k3_00712B80(x32::Cpu& c) { k3a_00712B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00712F20 = GAME_MEMBER(STL_PartGroupRows_UninitializedFillAdapter); extern "C" void k3_00712F20(x32::Cpu& c) { k3a_00712F20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00712F90 = GAME_CDECL(STL_PartGroupRows_BackwardTransferAdapter); extern "C" void k3_00712F90(x32::Cpu& c) { k3a_00712F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00712FF0 = GAME_MEMBER(STL_PartGroupRows_InsertCount); extern "C" void k3_00712FF0(x32::Cpu& c) { k3a_00712FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00713270 = GAME_MEMBER(STL_PartGroupRows_Resize); extern "C" void k3_00713270(x32::Cpu& c) { k3a_00713270(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00923050 = GAME_STDCALL(function_923050); extern "C" void k3_00923050(x32::Cpu& c) { k3a_00923050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00923860 = GAME_STDCALL(function_923860); extern "C" void k3_00923860(x32::Cpu& c) { k3a_00923860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00928030 = GAME_MEMBER(EntityList_EraseNode); extern "C" void k3_00928030(x32::Cpu& c) { k3a_00928030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00928300 = GAME_MEMBER(EntityList_EraseByEntity); extern "C" void k3_00928300(x32::Cpu& c) { k3a_00928300(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

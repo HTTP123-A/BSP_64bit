@@ -34,7 +34,7 @@ Object_2* VFS_InsertMountDescendingPriority(VFS* self, Object_2* object, s32* to
 }
 
 x32::Rep rows[] = {
-    {0xBE1330, "auto_scene", "VFS_InsertMountDescendingPriority", GAME_MEMBER(VFS_InsertMountDescendingPriority)},
+    {EXE_ROW(fn::files::BSP_VFS_InsertMountDescendingPriority), "auto_scene", "VFS_InsertMountDescendingPriority", GAME_MEMBER(VFS_InsertMountDescendingPriority)},
 };
 extern "C" const x32::Fn k3a_00BE1330 = GAME_MEMBER(VFS_InsertMountDescendingPriority); extern "C" void k3_00BE1330(x32::Cpu& c) { k3a_00BE1330(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -10,7 +10,7 @@ namespace {
 // to polish: 3 places without a name
 Object_2* LegacySboString_GrowAllocation(LegacySboString* self, s32 newSize, s32 oldSize) {
     s32 value = newSize | 0xFu;
-    if (u32(value) <= 0xFFFFFFFEu) {
+    if (u32(value) <= u32(-2)) {
         const s32 value_18 = self->field_18;
         const u32 value2 = u32(value_18) >> 1;
         if (highProductUnsigned(0xAAAAAAABu, u32(value)) >> 1 < value2 && u32(value_18) <= u32(-2 - s32(value2))) {
@@ -50,7 +50,7 @@ Object_2* LegacySboString_AllocateBytes(u32 bytes) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return as<Object_2>(allocate(local2));
@@ -130,16 +130,16 @@ s32 PlaneCockpitCamera_GetChaseMatrix(PlaneCockpitCamera* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x4089E0, "auto_physics", "LegacySboString_GrowAllocation", GAME_MEMBER(LegacySboString_GrowAllocation)},
-    {0x408B60, "auto_physics", "LegacySboString_AllocateBytes", GAME_STDCALL(LegacySboString_AllocateBytes)},
-    {0x42A7E0, "auto_physics", "Plane_IsOnGround", GAME_MEMBER(Plane_IsOnGround)},
-    {0x42AAD0, "auto_physics", "PlaneChaseCamera_OnObservedReleased", GAME_MEMBER(PlaneChaseCamera_OnObservedReleased)},
-    {0x42AAF0, "auto_physics", "PlaneChaseCamera_SetTarget", GAME_MEMBER(PlaneChaseCamera_SetTarget)},
-    {0x42ABD0, "auto_physics", "PlaneChaseCamera_GetTarget", GAME_MEMBER(PlaneChaseCamera_GetTarget)},
-    {0x42AE50, "auto_physics", "Vector3f_ScaleInPlace", GAME_MEMBER(Vector3f_ScaleInPlace)},
-    {0x42CB30, "auto_physics", "AirfieldCamera_Setup", GAME_MEMBER(AirfieldCamera_Setup)},
-    {0x42CBE0, "auto_physics", "PlaneCockpitCamera_GetLookFrame", GAME_MEMBER(PlaneCockpitCamera_GetLookFrame)},
-    {0x42CC00, "auto_physics", "PlaneCockpitCamera_GetChaseMatrix", GAME_MEMBER(PlaneCockpitCamera_GetChaseMatrix)},
+    {EXE_ROW(fn::other::BSP_LegacySboString_GrowAllocation), "auto_physics", "LegacySboString_GrowAllocation", GAME_MEMBER(LegacySboString_GrowAllocation)},
+    {EXE_ROW(fn::other::BSP_LegacySboString_AllocateBytes), "auto_physics", "LegacySboString_AllocateBytes", GAME_STDCALL(LegacySboString_AllocateBytes)},
+    {EXE_ROW(fn::planes::isOnGround), "auto_physics", "Plane_IsOnGround", GAME_MEMBER(Plane_IsOnGround)},
+    {EXE_ROW(fn::physics::PlaneChaseCamera_OnObservedReleased), "auto_physics", "PlaneChaseCamera_OnObservedReleased", GAME_MEMBER(PlaneChaseCamera_OnObservedReleased)},
+    {EXE_ROW(fn::planes::BSP_PlaneChaseCamera_SetTarget), "auto_physics", "PlaneChaseCamera_SetTarget", GAME_MEMBER(PlaneChaseCamera_SetTarget)},
+    {EXE_ROW(fn::physics::PlaneChaseCamera_GetTarget), "auto_physics", "PlaneChaseCamera_GetTarget", GAME_MEMBER(PlaneChaseCamera_GetTarget)},
+    {EXE_ROW(fn::other::BSP_Vector3f_ScaleInPlace), "auto_physics", "Vector3f_ScaleInPlace", GAME_MEMBER(Vector3f_ScaleInPlace)},
+    {EXE_ROW(fn::planes::BSP_AirfieldCamera_Setup), "auto_physics", "AirfieldCamera_Setup", GAME_MEMBER(AirfieldCamera_Setup)},
+    {EXE_ROW(fn::physics::PlaneCockpitCamera_GetLookFrame), "auto_physics", "PlaneCockpitCamera_GetLookFrame", GAME_MEMBER(PlaneCockpitCamera_GetLookFrame)},
+    {EXE_ROW(fn::physics::PlaneCockpitCamera_GetChaseMatrix), "auto_physics", "PlaneCockpitCamera_GetChaseMatrix", GAME_MEMBER(PlaneCockpitCamera_GetChaseMatrix)},
 };
 extern "C" const x32::Fn k3a_00408B60 = GAME_STDCALL(LegacySboString_AllocateBytes); extern "C" void k3_00408B60(x32::Cpu& c) { k3a_00408B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042AAF0 = GAME_MEMBER(PlaneChaseCamera_SetTarget); extern "C" void k3_0042AAF0(x32::Cpu& c) { k3a_0042AAF0(c); }   // K3 direct target

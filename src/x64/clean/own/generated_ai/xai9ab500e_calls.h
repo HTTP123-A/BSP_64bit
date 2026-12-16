@@ -5,45 +5,45 @@
 #include "xai9ab500e_types.h"
 
 namespace game::xai9ab500e {
-constexpr u32 kTable_BotApproachDropKamikaze = 0xD1FB00;   // table of functions
-constexpr u32 kTable_BotApproachKamikaze = 0xD1FAF4;   // table of functions
-constexpr u32 kText_DropKamikaze_attackrun = 0xD1FA64;   // "DropKamikaze/attackrun"
-constexpr u32 kText_DropKamikaze_done = 0xD1FA90;   // "DropKamikaze/done"
-constexpr u32 kText_DropKamikaze_goAway = 0xD1FA7C;   // "DropKamikaze/goAway"
-constexpr u32 kText_DropKamikaze_prepare = 0xD1FA4C;   // "DropKamikaze/prepare"
-constexpr u32 kText_DropKamikaze_release = 0xD1FA34;   // "DropKamikaze/release"
-constexpr u32 kText_attackDist = 0xD1FB44;   // "attackDist"
-constexpr u32 kText_currentAvoidFlag = 0xD1FB04;   // "currentAvoidFlag"
-constexpr u32 kText_follow_DropKamikaze = 0xD1FAA4;   // "follow (DropKamikaze)"
-constexpr u32 kText_insideAttackRange = 0xD1FB24;   // "insideAttackRange"
-constexpr u32 kText_moveto_DropKamikaze = 0xD1FABC;   // "moveto (DropKamikaze)"
-constexpr u32 kText_startDist = 0xD1FB50;   // "startDist"
-constexpr u32 kText_targetDist = 0xD1FB38;   // "targetDist"
-constexpr u32 kText_targetHdg = 0xD1FB18;   // "targetHdg"
-constexpr u32 kText_targetLock = 0xD1FB5C;   // "targetLock"
-inline Vec3& g_F87574 = global<Vec3>(0xF87574);
+constexpr u32 kTable_BotApproachDropKamikaze = game::exe::var::rdata::rdata_D1FB00;   // table of functions
+constexpr u32 kTable_BotApproachKamikaze = game::exe::var::rdata::rdata_D1FAF4;   // table of functions
+constexpr u32 kText_DropKamikaze_attackrun = game::exe::var::text::DropKamikaze_attackrun;   // "DropKamikaze/attackrun"
+constexpr u32 kText_DropKamikaze_done = game::exe::var::text::DropKamikaze_done;   // "DropKamikaze/done"
+constexpr u32 kText_DropKamikaze_goAway = game::exe::var::text::DropKamikaze_goAway;   // "DropKamikaze/goAway"
+constexpr u32 kText_DropKamikaze_prepare = game::exe::var::text::DropKamikaze_prepare;   // "DropKamikaze/prepare"
+constexpr u32 kText_DropKamikaze_release = game::exe::var::text::DropKamikaze_release;   // "DropKamikaze/release"
+constexpr u32 kText_attackDist = game::exe::var::text::attackDist;   // "attackDist"
+constexpr u32 kText_currentAvoidFlag = game::exe::var::text::currentAvoidFlag;   // "currentAvoidFlag"
+constexpr u32 kText_follow_DropKamikaze = game::exe::var::text::follow_DropKamikaze;   // "follow (DropKamikaze)"
+constexpr u32 kText_insideAttackRange = game::exe::var::text::insideAttackRange;   // "insideAttackRange"
+constexpr u32 kText_moveto_DropKamikaze = game::exe::var::text::moveto_DropKamikaze;   // "moveto (DropKamikaze)"
+constexpr u32 kText_startDist = game::exe::var::text::startDist;   // "startDist"
+constexpr u32 kText_targetDist = game::exe::var::text::targetDist;   // "targetDist"
+constexpr u32 kText_targetHdg = game::exe::var::text::targetHdg;   // "targetHdg"
+constexpr u32 kText_targetLock = game::exe::var::text::targetLock_D1FB5C;   // "targetLock"
+inline Vec3& g_F87574 = global<Vec3>(game::exe::var::nowhere);
 namespace exe {
-inline s32 BotTaskDogfight_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009A9810, 0x9A9810, self, {a1, a2}); }
-inline s32 BotTaskDogfight_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009AB3D0, 0x9AB3D0, self, {a1, a2}); }
-inline s32 BotTaskDogfight_CreateForSquadron(Word self, Word edx_) { return callRegistersVia<s32>(k3_009AB490, 0x9AB490, self, edx_); }
-inline s32 BotTaskDogfight_Create(Word self, Word edx_) { return callRegistersVia<s32>(k3_009AB500, 0x9AB500, self, edx_); }
-inline s32 BotApproachKamikaze_RedrawAltitudes(Word self) { return callVia<s32>(k3_009AB850, 0x9AB850, self); }
-inline s32 BotApproachKamikaze_RedrawAimError(Word self) { return call<s32>(0x9ABF60, self); }
-inline float BotApproachKamikaze_DistanceToAimPoint(Word self) { return callFloatVia(k3_009AC0B0, 0x9AC0B0, self); }
-inline s32 BotApproach_ConstructSpeedReference(Word self, Word a1, Word a2) { return callVia<s32>(k3_009F9CE0, 0x9F9CE0, self, {a1, a2}); }
-inline s32 BotApproachTargetRef_PickBodyFrameAimOffset(Word self) { return callVia<s32>(k3_009FA260, 0x9FA260, self); }
-inline s32 BotApproachTargetRef_SetAimError(Word self, Word a1) { return callVia<s32>(k3_009FA380, 0x9FA380, self, {a1}); }
-inline s32 BotApproachTargetRef_Construct(Word self, Word a1) { return call<s32>(0x9FB200, self, {a1}); }
-inline s32 BotApproachTargetRef_ConstructFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009FB3E0, 0x9FB3E0, self, {a1, a2, a3}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline s32 ArchiveReaderRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD4FE0, self, {a1, a2, a3}); }
-inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411E70, 0x411E70, self, {a1, a2}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 Math_ClampInPlace(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00415690, 0x415690, self, edx_, {a1}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
-inline Object_10* GameTuning_GetSingleton(Word self) { return call<Object_10*>(0x42E740, self); }
-inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(0x438AA0, 0, {a1, a2}); }
-inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(0x438B10, 0, {a1, a2}); }
-inline float PlaneClass_LevelFlightSpeed(Word self) { return callFloatVia(k3_007C47F0, 0x7C47F0, self); }
+inline s32 BotTaskDogfight_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009A9810, game::exe::fn::ai::BSP_BotTaskDogfight_Construct, self, {a1, a2}); }
+inline s32 BotTaskDogfight_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009AB3D0, game::exe::fn::ai::BSP_BotTaskDogfight_ConstructFromStream, self, {a1, a2}); }
+inline s32 BotTaskDogfight_CreateForSquadron(Word self, Word edx_) { return callRegistersVia<s32>(k3_009AB490, game::exe::fn::ai::BSP_BotTaskDogfight_CreateForSquadron, self, edx_); }
+inline s32 BotTaskDogfight_Create(Word self, Word edx_) { return callRegistersVia<s32>(k3_009AB500, game::exe::fn::ai::BSP_BotTaskDogfight_Create, self, edx_); }
+inline s32 BotApproachKamikaze_RedrawAltitudes(Word self) { return callVia<s32>(k3_009AB850, game::exe::fn::render::BSP_BotApproachKamikaze_RedrawAltitudes, self); }
+inline s32 BotApproachKamikaze_RedrawAimError(Word self) { return call<s32>(game::exe::fn::render::BSP_BotApproachKamikaze_RedrawAimError, self); }
+inline float BotApproachKamikaze_DistanceToAimPoint(Word self) { return callFloatVia(k3_009AC0B0, game::exe::fn::other::BSP_BotApproachKamikaze_DistanceToAimPoint, self); }
+inline s32 BotApproach_ConstructSpeedReference(Word self, Word a1, Word a2) { return callVia<s32>(k3_009F9CE0, game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference, self, {a1, a2}); }
+inline s32 BotApproachTargetRef_PickBodyFrameAimOffset(Word self) { return callVia<s32>(k3_009FA260, game::exe::fn::ai::BSP_BotApproachTargetRef_PickBodyFrameAimOffset, self); }
+inline s32 BotApproachTargetRef_SetAimError(Word self, Word a1) { return callVia<s32>(k3_009FA380, game::exe::fn::ai::BSP_BotApproachTargetRef_SetAimError, self, {a1}); }
+inline s32 BotApproachTargetRef_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::ai::BSP_BotApproachTargetRef_Construct, self, {a1}); }
+inline s32 BotApproachTargetRef_ConstructFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009FB3E0, game::exe::fn::ai::BSP_BotApproachTargetRef_ConstructFromStream, self, {a1, a2, a3}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline s32 ArchiveReaderRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveReaderRef_Open, self, {a1, a2, a3}); }
+inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411E70, game::exe::fn::other::BSP_BotStateRegistry_Add, self, {a1, a2}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 Math_ClampInPlace(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00415690, game::exe::fn::other::BSP_Math_ClampInPlace, self, edx_, {a1}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline Object_10* GameTuning_GetSingleton(Word self) { return call<Object_10*>(game::exe::fn::settings::tuning, self); }
+inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::turnBetween, 0, {a1, a2}); }
+inline float PlaneClass_LevelFlightSpeed(Word self) { return callFloatVia(k3_007C47F0, game::exe::fn::planes::levelSpeed, self); }
 }
 }

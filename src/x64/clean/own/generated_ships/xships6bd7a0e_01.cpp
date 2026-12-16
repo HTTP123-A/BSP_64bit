@@ -140,11 +140,11 @@ void MotherShipSite_WriteState(MotherShipSite* self, SaveWriter* saveWriter) {
 }
 
 x32::Rep rows[] = {
-    {0x6BD7A0, "auto_ships", "LandingSlotMessage_IsValid", GAME_MEMBER(LandingSlotMessage_IsValid)},
-    {0x6CE260, "auto_ships", "MotherShipStepForwarder", GAME_MEMBER(MotherShipStepForwarder)},
-    {0x6CFAF0, "auto_ships", "MotherShipSite_Construct", GAME_MEMBER(MotherShipSite_Construct)},
-    {0x6D07B0, "auto_ships", "MotherShipSite_ReadState", GAME_MEMBER(MotherShipSite_ReadState)},
-    {0x6D0850, "auto_ships", "MotherShipSite_WriteState", GAME_MEMBER(MotherShipSite_WriteState)},
+    {EXE_ROW(fn::ships::LandingSlotMessage_IsValid), "auto_ships", "LandingSlotMessage_IsValid", GAME_MEMBER(LandingSlotMessage_IsValid)},
+    {EXE_ROW(fn::ships::MotherShipStepForwarder), "auto_ships", "MotherShipStepForwarder", GAME_MEMBER(MotherShipStepForwarder)},
+    {EXE_ROW(fn::deck::construct), "auto_ships", "MotherShipSite_Construct", GAME_MEMBER(MotherShipSite_Construct)},
+    {EXE_ROW(fn::ships::MotherShipSite_ReadState), "auto_ships", "MotherShipSite_ReadState", GAME_MEMBER(MotherShipSite_ReadState)},
+    {EXE_ROW(fn::ships::MotherShipSite_WriteState), "auto_ships", "MotherShipSite_WriteState", GAME_MEMBER(MotherShipSite_WriteState)},
 };
 const bool installed = install(rows);
 }  // namespace

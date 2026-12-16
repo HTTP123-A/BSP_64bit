@@ -362,18 +362,18 @@ SessionMessage* SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun(SessionMessage* 
 }
 
 x32::Rep rows[] = {
-    {0x80F710, "auto_network", "SessionMessage_SenderControlSlot", GAME_MEMBER(SessionMessage_SenderControlSlot)},
-    {0x80FCF0, "auto_network", "SessionMessage_SHIP_GUNS_SYNC_Construct", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Construct)},
-    {0x813950, "auto_network", "UnitInstance_ApplyGunSyncMessage", GAME_MEMBER(UnitInstance_ApplyGunSyncMessage)},
-    {0x8139E0, "auto_network", "function_8139E0", GAME_MEMBER(function_8139E0)},
-    {0x813A20, "auto_network", "SessionMessage_SHIP_CREATE_Construct", GAME_MEMBER(SessionMessage_SHIP_CREATE_Construct)},
-    {0x813B10, "auto_network", "SessionMessage_SHIP_CREATE_Write", GAME_MEMBER(SessionMessage_SHIP_CREATE_Write)},
-    {0x813BD0, "auto_network", "SessionMessage_SHIP_CREATE_Read", GAME_MEMBER(SessionMessage_SHIP_CREATE_Read)},
-    {0x813CA0, "auto_network", "UnitStateMessage_Build", GAME_MEMBER(UnitStateMessage_Build)},
-    {0x8140D0, "auto_network", "SessionMessage_SHIP_GUNS_SYNC_Read", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Read)},
-    {0x816B00, "auto_network", "UnitInstance_SendShipSyncMessage", GAME_MEMBER(UnitInstance_SendShipSyncMessage)},
-    {0x816C80, "auto_network", "UnitInstance_ApplyShipSyncMessage", GAME_MEMBER(UnitInstance_ApplyShipSyncMessage)},
-    {0x859410, "auto_network", "SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun)},
+    {EXE_ROW(fn::network::SessionMessage_SenderControlSlot), "auto_network", "SessionMessage_SenderControlSlot", GAME_MEMBER(SessionMessage_SenderControlSlot)},
+    {EXE_ROW(fn::weapons::BSP_SessionMessage_SHIP_GUNS_SYNC_Construct), "auto_network", "SessionMessage_SHIP_GUNS_SYNC_Construct", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Construct)},
+    {EXE_ROW(fn::weapons::BSP_UnitInstance_ApplyGunSyncMessage), "auto_network", "UnitInstance_ApplyGunSyncMessage", GAME_MEMBER(UnitInstance_ApplyGunSyncMessage)},
+    {EXE_ROW(fn::network::function_8139E0), "auto_network", "function_8139E0", GAME_MEMBER(function_8139E0)},
+    {EXE_ROW(fn::ships::BSP_SessionMessage_SHIP_CREATE_Construct), "auto_network", "SessionMessage_SHIP_CREATE_Construct", GAME_MEMBER(SessionMessage_SHIP_CREATE_Construct)},
+    {EXE_ROW(fn::ships::BSP_SessionMessage_SHIP_CREATE_Write), "auto_network", "SessionMessage_SHIP_CREATE_Write", GAME_MEMBER(SessionMessage_SHIP_CREATE_Write)},
+    {EXE_ROW(fn::ships::BSP_SessionMessage_SHIP_CREATE_Read), "auto_network", "SessionMessage_SHIP_CREATE_Read", GAME_MEMBER(SessionMessage_SHIP_CREATE_Read)},
+    {EXE_ROW(fn::other::BSP_UnitStateMessage_Build), "auto_network", "UnitStateMessage_Build", GAME_MEMBER(UnitStateMessage_Build)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_GUNS_SYNC_Read), "auto_network", "SessionMessage_SHIP_GUNS_SYNC_Read", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Read)},
+    {EXE_ROW(fn::network::UnitInstance_SendShipSyncMessage), "auto_network", "UnitInstance_SendShipSyncMessage", GAME_MEMBER(UnitInstance_SendShipSyncMessage)},
+    {EXE_ROW(fn::network::UnitInstance_ApplyShipSyncMessage), "auto_network", "UnitInstance_ApplyShipSyncMessage", GAME_MEMBER(UnitInstance_ApplyShipSyncMessage)},
+    {EXE_ROW(fn::weapons::BSP_SessionMessage_T_GUN_TURN_SYNC_ConstructFrom), "auto_network", "SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun)},
 };
 extern "C" const x32::Fn k3a_0080FCF0 = GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Construct); extern "C" void k3_0080FCF0(x32::Cpu& c) { k3a_0080FCF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00813950 = GAME_MEMBER(UnitInstance_ApplyGunSyncMessage); extern "C" void k3_00813950(x32::Cpu& c) { k3a_00813950(c); }   // K3 direct target

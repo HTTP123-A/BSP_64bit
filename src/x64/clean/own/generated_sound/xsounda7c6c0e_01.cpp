@@ -50,9 +50,9 @@ s32 SoundFile_FmodOpen(s32 arg1, u32, s32* to, Ref<Object_5>* to2, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xA7C6C0, "auto_sound", "SoundConfiguredType_DestroyStorage", GAME_MEMBER(SoundConfiguredType_DestroyStorage)},
-    {0xA7D380, "auto_sound", "SoundListener_ConstructCopy", GAME_MEMBER(SoundListener_ConstructCopy)},
-    {0xA7D410, "auto_sound", "SoundFile_FmodOpen", GAME_STDCALL(SoundFile_FmodOpen)},
+    {EXE_ROW(fn::sound::BSP_SoundConfiguredType_DestroyStorage), "auto_sound", "SoundConfiguredType_DestroyStorage", GAME_MEMBER(SoundConfiguredType_DestroyStorage)},
+    {EXE_ROW(fn::sound::BSP_SoundListener_ConstructCopy), "auto_sound", "SoundListener_ConstructCopy", GAME_MEMBER(SoundListener_ConstructCopy)},
+    {EXE_ROW(fn::files::BSP_SoundFile_FmodOpen), "auto_sound", "SoundFile_FmodOpen", GAME_STDCALL(SoundFile_FmodOpen)},
 };
 extern "C" const x32::Fn k3a_00A7D380 = GAME_MEMBER(SoundListener_ConstructCopy); extern "C" void k3_00A7D380(x32::Cpu& c) { k3a_00A7D380(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -237,7 +237,7 @@ template <class E>
 inline u32 vfn(E& e, u32 obj, u32 off) { return e.r32(e.r32(obj) + off); }
 
 // _invalid_parameter_noinfo (checked iterators): never returns in the game; called through the exe like the original.
-constexpr u32 kInvalidParam = 0xBF6713;
+constexpr u32 kInvalidParam = ::game::exe::fn::crt::invalidParameter;
 template <class E>
 inline void invalid_param(E& e) { call_v(e, kInvalidParam, 0, {}); }
 

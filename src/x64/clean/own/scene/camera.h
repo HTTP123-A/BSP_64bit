@@ -38,7 +38,6 @@ static_assert(offsetof(Camera, planes) == 0x2F4 && offsetof(Camera, follows) == 
 enum CameraKind : u32 { kShadowCamera = 2, kOtherShadowCamera = 7 };
 enum CameraKnown : u32 { kPlanesKnown = 4, kProjectionKnown = 8, kViewKnown = 0x10, kAfterProjection = 0xBE, kAfterGivenProjection = 0xB4, kAfterPlace = 0x1B4 };
 inline bool isShadowCamera(const Camera* c) { return c->kind == kShadowCamera || c->kind == kOtherShadowCamera; }
-inline constexpr u32 kCameraPlanes = 0xB70710;                            // brings the planes up to date
 
 // another range of sight for as long as this lives; cameras of shadows keep theirs
 class Sight {

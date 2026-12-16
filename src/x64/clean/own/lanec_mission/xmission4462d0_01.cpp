@@ -1,6 +1,7 @@
 // xmission4462d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission4462d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmission4462d0 {
@@ -16,7 +17,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -364,7 +365,7 @@ void PilotBot_AvoidGunfire(PilotBot* self) {
     float x5{};
     float x6{};
     if (x_03 > 0.0f) {
-        exe::PilotAvoidBands_Insert(pilotAvoidBands, x4, 0x3f4ccccd);
+        exe::PilotAvoidBands_Insert(pilotAvoidBands, x4, s32(floatBits(0.8f)));
         x5 = x4 * 0.8f;
         x6 = 0.71f;
     }
@@ -381,7 +382,7 @@ void PilotBot_AvoidGunfire(PilotBot* self) {
         exe::PilotAvoidBands_Insert(pilotAvoidBands2, -0x40CCCCCD, x7);
         return;
     }
-    exe::PilotAvoidBands_Insert(pilotAvoidBands2, x7, 0x3f333333);
+    exe::PilotAvoidBands_Insert(pilotAvoidBands2, x7, s32(floatBits(0.7f)));
 }
 
 // 9F9FC0
@@ -806,30 +807,37 @@ void DistortionRecords_Reserve8(DistortionRecords* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x504F10, "lanec_mission", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x59DA80, "lanec_mission", "function_59DA80", GAME_STDCALL(function_59DA80)},
-    {0x5A0650, "lanec_mission", "function_5A0650", GAME_STDCALL(function_5A0650)},
-    {0x5F9A30, "lanec_mission", "Unit_CastToSquadron", GAME_MEMBER(Unit_CastToSquadron)},
-    {0x644270, "lanec_mission", "function_644270", GAME_MEMBER(function_644270)},
-    {0x645C40, "lanec_mission", "function_645C40", GAME_MEMBER(function_645C40)},
-    {0x645C70, "lanec_mission", "function_645C70", GAME_MEMBER(function_645C70)},
-    {0x653200, "lanec_mission", "Hud_PayloadIconFrame", GAME_STDCALL(Hud_PayloadIconFrame)},
-    {0x659C30, "lanec_mission", "function_659C30", GAME_STDCALL(function_659C30)},
-    {0x68E780, "lanec_mission", "STL_Deque_NativeString_PopFront", GAME_MEMBER(STL_Deque_NativeString_PopFront)},
-    {0x6CFFF0, "lanec_mission", "MotherShipSite_RouteElevatorMessage", GAME_MEMBER(MotherShipSite_RouteElevatorMessage)},
-    {0x7D7A40, "lanec_mission", "PilotPlan_ResetCommandTimer", GAME_MEMBER(PilotPlan_ResetCommandTimer)},
-    {0x941370, "lanec_mission", "function_941370", GAME_MEMBER(function_941370)},
-    {0x9439B0, "lanec_mission", "function_9439B0", GAME_MEMBER(function_9439B0)},
-    {0x99B450, "lanec_mission", "PilotBot_SeedPlanSlots", GAME_MEMBER(PilotBot_SeedPlanSlots)},
-    {0x99B940, "lanec_mission", "PilotAvoidBands_Search", GAME_MEMBER(PilotAvoidBands_Search)},
-    {0x99EC40, "lanec_mission", "PilotBot_AvoidGunfire", GAME_MEMBER(PilotBot_AvoidGunfire)},
-    {0x9F9FC0, "lanec_mission", "BotTaskGun_SetAimSticks", GAME_MEMBER(BotTaskGun_SetAimSticks)},
-    {0x9FC7C0, "lanec_mission", "BotTaskGun_Tick", GAME_MEMBER(BotTaskGun_Tick)},
-    {0x9FCF90, "lanec_mission", "PilotBot_OpportunisticRocketSetRocketRef", GAME_MEMBER(PilotBot_OpportunisticRocketSetRocketRef)},
-    {0xA317F0, "lanec_mission", "FixedStep_TailHookStub", GAME_STDCALL(FixedStep_TailHookStub)},
-    {0xB25370, "lanec_mission", "RendererIndexPointerArray_RemoveSwapLast", GAME_MEMBER(RendererIndexPointerArray_RemoveSwapLast)},
-    {0xB4ED70, "lanec_mission", "DistortionRecords_Reserve8", GAME_MEMBER(DistortionRecords_Reserve8)},
+    {EXE_ROW(fn::other::STL_xlen_throw_00504f10), "lanec_mission", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::hud::pushScreen54), "lanec_mission", "function_59DA80", GAME_STDCALL(function_59DA80)},
+    {EXE_ROW(fn::scene::fn_5A0650), "lanec_mission", "function_5A0650", GAME_STDCALL(function_5A0650)},
+    {EXE_ROW(fn::ai::BSP_Unit_CastToSquadron), "lanec_mission", "Unit_CastToSquadron", GAME_MEMBER(Unit_CastToSquadron)},
+    {EXE_ROW(fn::mission::function_644270), "lanec_mission", "function_644270", GAME_MEMBER(function_644270)},
+    {EXE_ROW(fn::mission::function_645C40), "lanec_mission", "function_645C40", GAME_MEMBER(function_645C40)},
+    {EXE_ROW(fn::mission::function_645C70), "lanec_mission", "function_645C70", GAME_MEMBER(function_645C70)},
+    {EXE_ROW(fn::weapons::BSP_Hud_PayloadIconFrame), "lanec_mission", "Hud_PayloadIconFrame", GAME_STDCALL(Hud_PayloadIconFrame)},
+    {EXE_ROW(fn::menu::fn_659C30), "lanec_mission", "function_659C30", GAME_STDCALL(function_659C30)},
+    {EXE_ROW(fn::mission::STL_Deque_NativeString_PopFront), "lanec_mission", "STL_Deque_NativeString_PopFront", GAME_MEMBER(STL_Deque_NativeString_PopFront)},
+    {EXE_ROW(fn::planes::orderLift), "lanec_mission", "MotherShipSite_RouteElevatorMessage", GAME_MEMBER(MotherShipSite_RouteElevatorMessage)},
+    {EXE_ROW(fn::planes::BSP_PilotPlan_ResetCommandTimer), "lanec_mission", "PilotPlan_ResetCommandTimer", GAME_MEMBER(PilotPlan_ResetCommandTimer)},
+    {EXE_ROW(fn::mission::function_941370), "lanec_mission", "function_941370", GAME_MEMBER(function_941370)},
+    {EXE_ROW(fn::scene::fn_9439B0), "lanec_mission", "function_9439B0", GAME_MEMBER(function_9439B0)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_SeedPlanSlots), "lanec_mission", "PilotBot_SeedPlanSlots", GAME_MEMBER(PilotBot_SeedPlanSlots)},
+    {EXE_ROW(fn::planes::BSP_PilotAvoidBands_Search), "lanec_mission", "PilotAvoidBands_Search", GAME_MEMBER(PilotAvoidBands_Search)},
+    {EXE_ROW(fn::weapons::BSP_PilotBot_AvoidGunfire), "lanec_mission", "PilotBot_AvoidGunfire", GAME_MEMBER(PilotBot_AvoidGunfire)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskGun_SetAimSticks), "lanec_mission", "BotTaskGun_SetAimSticks", GAME_MEMBER(BotTaskGun_SetAimSticks)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskGun_Tick), "lanec_mission", "BotTaskGun_Tick", GAME_MEMBER(BotTaskGun_Tick)},
+    {EXE_ROW(fn::weapons::BSP_PilotBot_OpportunisticRocketSetRocketRef), "lanec_mission", "PilotBot_OpportunisticRocketSetRocketRef", GAME_MEMBER(PilotBot_OpportunisticRocketSetRocketRef)},
+    {EXE_ROW(fn::other::BSP_FixedStep_TailHookStub), "lanec_mission", "FixedStep_TailHookStub", GAME_STDCALL(FixedStep_TailHookStub)},
+    {EXE_ROW(fn::mission::RendererIndexPointerArray_RemoveSwapLast), "lanec_mission", "RendererIndexPointerArray_RemoveSwapLast", GAME_MEMBER(RendererIndexPointerArray_RemoveSwapLast)},
+    {EXE_ROW(fn::mission::DistortionRecords_Reserve8), "lanec_mission", "DistortionRecords_Reserve8", GAME_MEMBER(DistortionRecords_Reserve8)},
 };
+extern "C" const x32::Fn k3a_00504F10 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_00504F10(x32::Cpu& c) { k3a_00504F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005A0650 = GAME_STDCALL(function_5A0650); extern "C" void k3_005A0650(x32::Cpu& c) { k3a_005A0650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F9A30 = GAME_MEMBER(Unit_CastToSquadron); extern "C" void k3_005F9A30(x32::Cpu& c) { k3a_005F9A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00659C30 = GAME_STDCALL(function_659C30); extern "C" void k3_00659C30(x32::Cpu& c) { k3a_00659C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009439B0 = GAME_MEMBER(function_9439B0); extern "C" void k3_009439B0(x32::Cpu& c) { k3a_009439B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FCF90 = GAME_MEMBER(PilotBot_OpportunisticRocketSetRocketRef); extern "C" void k3_009FCF90(x32::Cpu& c) { k3a_009FCF90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A317F0 = GAME_STDCALL(FixedStep_TailHookStub); extern "C" void k3_00A317F0(x32::Cpu& c) { k3a_00A317F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

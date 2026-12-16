@@ -14,14 +14,14 @@ AT(Gun, torpedo, 0x39C); AT(Gun, joint, 0x3CC); AT(Gun, type, 0x3F4); AT(Gun, am
 
 namespace {
 constexpr s32 kGun = 0x24, kTorpedoTube = 7;
-bool isReadyWithin(const Gun* gun, float seconds) { return call<bool>(0x727D30, gun, {seconds}); }
-bool isWorking(const Gun* gun) { return call<bool>(0x729F10, gun); }
-float secondsToReady(const Gun* gun) { return callFloatVia(k3_00729920, 0x729920, gun); }
+bool isReadyWithin(const Gun* gun, float seconds) { return call<bool>(::game::exe::fn::gun::anyBarrelReadyWithin, gun, {seconds}); }
+bool isWorking(const Gun* gun) { return call<bool>(::game::exe::fn::gun::isOperational, gun); }
+float secondsToReady(const Gun* gun) { return callFloatVia(k3_00729920, ::game::exe::fn::gun::leastBarrelTimer, gun); }
 
 // ---- the tubes
 const Vec3& directionOf(const Gun* gun) {
     Joint* joint = gun->joint.get();
-    if (!(joint->flags & 2)) call(0xB6DB70, joint);
+    if (!(joint->flags & 2)) call(::game::exe::fn::node::refreshWorld, joint);
     return joint->direction;
 }
 bool pointsAhead(const Ship* ship, const Gun* gun) {
@@ -87,7 +87,7 @@ float torpedoRange(AttackState* state) {
     }
     if (!watched.tube || !watched.tube->torpedo) return kUnknown;
     const Unit* target = state->task.brain->target.get();
-    return callFloatVia(k3_00901BA0, 0x901BA0, watched.tube->torpedo, {target && isKind(target, kShip) ? shipClassOf(target)->length : kUsualLength, 1});
+    return callFloatVia(k3_00901BA0, ::game::exe::fn::torpedo::botAttackRange, watched.tube->torpedo, {target && isKind(target, kShip) ? shipClassOf(target)->length : kUsualLength, 1});
 }
 
 // ---- depth and periscope
@@ -114,12 +114,13 @@ void hide(const ShipBrain* brain) { setDepthLevel(brain->submarine.get(), brain-
 void preparePeriscope(const Ref<Submarine>* self, u32) {
     constexpr float kTolerance = 2.5f;
     Submarine* submarine = self->get();
-    const float height = positionOf(submarine).y;
-    if (submarine->depthLevel != 1 || height > submarine->scopeHeight + kTolerance || height < submarine->scopeHeight - kTolerance) return setPeriscope(submarine, kScopeDown);
-    if (submarine->leadingParty != 8 && !call<bool>(0x927F10, 0, {submarine->leadingParty})) return;
+    // as 9DB8F0: the depth level first, then the place is asked anew for each bound
+    if (submarine->depthLevel != 1 || positionOf(submarine).y > submarine->scopeHeight + kTolerance || positionOf(submarine).y < submarine->scopeHeight - kTolerance)
+        return setPeriscope(submarine, kScopeDown);
+    if (submarine->leadingParty != 8 && !call<bool>(::game::exe::fn::entity::isComputerPlayer, 0, {submarine->leadingParty})) return;
     const void* bot = submarine->bridge->bot.get();
     if (bot && callVirtual<bool>(bot, 8)) setPeriscope(submarine, kScopeUp);                                          // it watches a target ?
-    else if (callVia<bool>(k3_00521E70, 0x521E70, submarine, {0})) setPeriscope(submarine, kScopeDown);
+    else if (callVia<bool>(k3_00521E70, ::game::exe::fn::entity::computerHolds, submarine, {0})) setPeriscope(submarine, kScopeDown);
 }
 
 // ---- first state: go near, at depth 2
@@ -326,7 +327,7 @@ void chooseState(SubmarineAttack* attack, float seconds) {
     }
     attack->left += attack->period - seconds;
     const bool goesNear = attack->states.current.get() == &attack->approach;
-    if (goesNear ? isNearEnough(&attack->approach) : isTooFar(&attack->fire)) callVia<u32>(k3_007B6EE0, 0x7B6EE0, &attack->states, {goesNear ? static_cast<AttackState*>(&attack->fire) : &attack->approach});
+    if (goesNear ? isNearEnough(&attack->approach) : isTooFar(&attack->fire)) callVia<u32>(k3_007B6EE0, ::game::exe::fn::stateMachine::setCurrentState, &attack->states, {goesNear ? static_cast<AttackState*>(&attack->fire) : &attack->approach});
 }
 void stepAttack(SubmarineAttack* attack, float seconds) {
     if (!attack->task.brain->target) return;

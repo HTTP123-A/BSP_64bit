@@ -5,49 +5,49 @@
 #include "xmenu4cedc0e_types.h"
 
 namespace game::xmenu4cedc0e {
-constexpr u32 kTable_AwardTracker = 0xCE7F08;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kTable_out_of_range_std = 0xD6926C;   // table of functions
-constexpr u32 kText_invalid_map_set_T_iterator = 0xCE44E0;   // "invalid map/set<T> iterator"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
-inline Ref<Object_23>& g_E198AC = global<Ref<Object_23>>(0xE198AC);
-inline Ref<MultiMenu>& g_E198B4 = global<Ref<MultiMenu>>(0xE198B4);
-inline Ref<Object_25>& g_E198B8 = global<Ref<Object_25>>(0xE198B8);
-inline Ref<Object_26>& g_E198C4 = global<Ref<Object_26>>(0xE198C4);
+constexpr u32 kTable_AwardTracker = game::exe::var::rdata::rdata_CE7F08;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kTable_out_of_range_std = game::exe::var::rdata::logicErrorVtable;   // table of functions
+constexpr u32 kText_invalid_map_set_T_iterator = game::exe::var::text::invalid_map_set_T_iterator;   // "invalid map/set<T> iterator"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
+inline Ref<Object_23>& g_E198AC = global<Ref<Object_23>>(game::exe::var::menus::main);
+inline Ref<MultiMenu>& g_E198B4 = global<Ref<MultiMenu>>(game::exe::var::menus::network);
+inline Ref<Object_25>& g_E198B8 = global<Ref<Object_25>>(game::exe::var::menus::options);
+inline Ref<Object_26>& g_E198C4 = global<Ref<Object_26>>(game::exe::var::view);
 namespace exe {
-inline u32 InputManager_Update(Word self, Word a1) { return call<u32>(0xA92C40, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline Object_3* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_3*>(k3_00411700, 0x411700, self, {a1}); }
-inline Object_42* STL_StringFloatMap_AllocateBlankNode() { return call<Object_42*>(0x443E20, 0); }
-inline s32 UnitList_PushBack(Word self, Word a1) { return call<s32>(0x484540, self, {a1}); }
-inline s32 function_4B7A20(Word self, Word a1) { return call<s32>(0x4B7A20, self, {a1}); }
-inline Object_3* function_4B7A80(Word self) { return callVia<Object_3*>(k3_004B7A80, 0x4B7A80, self); }
-inline Object_3* function_4B7AA0(Word self) { return call<Object_3*>(0x4B7AA0, self); }
-inline s32 function_4B7AC0(Word self, Word a1) { return call<s32>(0x4B7AC0, self, {a1}); }
-inline s32 function_4B7D60(Word self) { return callVia<s32>(k3_004B7D60, 0x4B7D60, self); }
-inline s32 function_4B85F0(Word self) { return call<s32>(0x4B85F0, self); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(0x4BEC00, self); }
-inline Object_11* function_4C23A0(Word a1, Word a2, Word a3) { return call<Object_11*>(0x4C23A0, 0, {a1, a2, a3}); }
-inline Object_41* function_4C2A80() { return call<Object_41*>(0x4C2A80, 0); }
-inline Object_43* function_4C2AD0() { return call<Object_43*>(0x4C2AD0, 0); }
-inline s32 PooledStringList_AllocateSentinel() { return call<s32>(0x4C3020, 0); }
-inline s32 HintDefinition_Destruct(Word self) { return call<s32>(0x4C8F00, self); }
-inline s32 LocalisedEntryVector_Destruct(Word self) { return callVia<s32>(k3_004CC650, 0x4CC650, self); }
-inline s32 Game_SetCinematicMode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CD0F0, 0x4CD0F0, self, {a1, a2, a3}); }
-inline s32 function_4CEDC0() { return callVia<s32>(k3_004CEDC0, 0x4CEDC0, 0); }
-inline s32 function_4CF4F0(Word self, Word a1) { return call<s32>(0x4CF4F0, self, {a1}); }
-inline s32 PooledStringList_Destruct(Word self) { return callVia<s32>(k3_004D28A0, 0x4D28A0, self); }
-inline Object_15* function_4D3F50(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_15*>(0x4D3F50, self, {a1, a2, a3, a4}); }
-inline s32 function_4D7370(Word self, Word a1) { return callVia<s32>(k3_004D7370, 0x4D7370, self, {a1}); }
-inline s32 Game_SetSystemPause(Word self, Word a1) { return callVia<s32>(k3_004D95F0, 0x4D95F0, self, {a1}); }
-inline s32 function_4DCDB0(Word self, Word a1) { return callVia<s32>(k3_004DCDB0, 0x4DCDB0, self, {a1}); }
-inline s32 HudPauseScreen_Resume(Word self) { return call<s32>(0x5FD440, self); }
-inline s32 HudPauseScreen_Open(Word self) { return call<s32>(0x5FF0D0, self); }
-inline s32 MultiMenu_ClosePauseInterface(Word self) { return callVia<s32>(k3_006882A0, 0x6882A0, self); }
-inline s32 MultiMenu_OpenPauseInterface(Word self) { return callVia<s32>(k3_00689030, 0x689030, self); }
-inline s32 GameEntity_RegisterInParentEntityList(Word self) { return call<s32>(0x928560, self); }
+inline u32 InputManager_Update(Word self, Word a1) { return call<u32>(game::exe::fn::input::update, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline Object_3* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_3*>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline Object_42* STL_StringFloatMap_AllocateBlankNode() { return callVia<Object_42*>(k3_00443E20, game::exe::fn::other::STL_StringFloatMap_AllocateBlankNode_00443e20, 0); }
+inline s32 UnitList_PushBack(Word self, Word a1) { return callVia<s32>(k3_00484540, game::exe::fn::list::append, self, {a1}); }
+inline s32 function_4B7A20(Word self, Word a1) { return callVia<s32>(k3_004B7A20, game::exe::fn::other::fn_4B7A20, self, {a1}); }
+inline Object_3* function_4B7A80(Word self) { return callVia<Object_3*>(k3_004B7A80, game::exe::fn::menu::fn_4B7A80, self); }
+inline Object_3* function_4B7AA0(Word self) { return callVia<Object_3*>(k3_004B7AA0, game::exe::fn::other::fn_4B7AA0, self); }
+inline s32 function_4B7AC0(Word self, Word a1) { return callVia<s32>(k3_004B7AC0, game::exe::fn::other::fn_4B7AC0, self, {a1}); }
+inline s32 function_4B7D60(Word self) { return callVia<s32>(k3_004B7D60, game::exe::fn::menu::fn_4B7D60, self); }
+inline s32 function_4B85F0(Word self) { return callVia<s32>(k3_004B85F0, game::exe::fn::other::fn_4B85F0, self); }
+inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
+inline Object_11* function_4C23A0(Word a1, Word a2, Word a3) { return callVia<Object_11*>(k3_004C23A0, game::exe::fn::menu::fn_4C23A0, 0, {a1, a2, a3}); }
+inline Object_41* function_4C2A80() { return callVia<Object_41*>(k3_004C2A80, game::exe::fn::other::fn_4C2A80, 0); }
+inline Object_43* function_4C2AD0() { return callVia<Object_43*>(k3_004C2AD0, game::exe::fn::other::fn_4C2AD0, 0); }
+inline s32 PooledStringList_AllocateSentinel() { return callVia<s32>(k3_004C3020, game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, 0); }
+inline s32 HintDefinition_Destruct(Word self) { return call<s32>(game::exe::fn::app::BSP_HintDefinition_Destruct_004c8f00, self); }
+inline s32 LocalisedEntryVector_Destruct(Word self) { return callVia<s32>(k3_004CC650, game::exe::fn::other::BSP_LocalisedEntryVector_Destruct, self); }
+inline s32 Game_SetCinematicMode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CD0F0, game::exe::fn::session::setCinematic, self, {a1, a2, a3}); }
+inline s32 function_4CEDC0() { return callVia<s32>(k3_004CEDC0, game::exe::fn::menu::fn_4CEDC0, 0); }
+inline s32 function_4CF4F0(Word self, Word a1) { return callVia<s32>(k3_004CF4F0, game::exe::fn::other::fn_4CF4F0, self, {a1}); }
+inline s32 PooledStringList_Destruct(Word self) { return callVia<s32>(k3_004D28A0, game::exe::fn::other::BSP_PooledStringList_Destruct, self); }
+inline Object_15* function_4D3F50(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_15*>(game::exe::fn::other::fn_4D3F50, self, {a1, a2, a3, a4}); }
+inline s32 function_4D7370(Word self, Word a1) { return callVia<s32>(k3_004D7370, game::exe::fn::menu::fn_4D7370, self, {a1}); }
+inline s32 Game_SetSystemPause(Word self, Word a1) { return callVia<s32>(k3_004D95F0, game::exe::fn::game::setPause, self, {a1}); }
+inline s32 function_4DCDB0(Word self, Word a1) { return callVia<s32>(k3_004DCDB0, game::exe::fn::menu::fn_4DCDB0, self, {a1}); }
+inline s32 HudPauseScreen_Resume(Word self) { return callVia<s32>(k3_005FD440, game::exe::fn::mission::closePauseMenu, self); }
+inline s32 HudPauseScreen_Open(Word self) { return callVia<s32>(k3_005FF0D0, game::exe::fn::mission::openPauseMenu, self); }
+inline s32 MultiMenu_ClosePauseInterface(Word self) { return callVia<s32>(k3_006882A0, game::exe::fn::hud::BSP_MultiMenu_ClosePauseInterface, self); }
+inline s32 MultiMenu_OpenPauseInterface(Word self) { return callVia<s32>(k3_00689030, game::exe::fn::hud::BSP_MultiMenu_OpenPauseInterface, self); }
+inline s32 GameEntity_RegisterInParentEntityList(Word self) { return call<s32>(game::exe::fn::entity::enterWorld, self); }
 }
 }

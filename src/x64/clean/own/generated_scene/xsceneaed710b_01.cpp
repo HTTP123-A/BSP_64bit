@@ -24,7 +24,7 @@ void enter_AED710(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xAED710, "auto_scene", "TerrainFloatLayer_GetAt", enter_AED710},
+    {s32(game::exe::fn::ocean::BSP_TerrainFloatLayer_GetAt), "auto_scene", "TerrainFloatLayer_GetAt", enter_AED710},
 };
 const bool installed = install(rows);
 }  // namespace

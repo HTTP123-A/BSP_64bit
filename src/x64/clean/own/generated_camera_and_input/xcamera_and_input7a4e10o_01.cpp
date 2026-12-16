@@ -19,7 +19,7 @@ void enter_7A4E10(Cpu& c) {
     eax = memory<u32>(x32::g_fs);
     edx = arg1;
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC8BA40u;
+    word8 = game::exe::fn::eh::fn_7A4E10;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word3C = ebx;
@@ -57,7 +57,7 @@ at7A4E61:
     word48 = edx;
     ecx = entry - 0x1C;
     word4 = ebx;
-    enter(c, entry - 0x48, 0x79EE20u, 0x7A4E85u);
+    enter(c, entry - 0x48, game::exe::fn::menu::copyLineCall, game::exe::fn::camera_and_input::fn_7A4E10 + 0x75);
     eax = entry - 0x20;
     word48 = eax;
     word4C = edi;
@@ -66,24 +66,24 @@ at7A4E61:
     word54 = ecx;
     ecx = esi;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x54, 0x7A4C50u, 0x7A4E9Du);
+    enter(c, entry - 0x54, game::exe::fn::other::fn_7A4C50, game::exe::fn::camera_and_input::fn_7A4E10 + 0x8D);
     esi = memory<u32>(eax);
     edi = memory<u32>(eax + 4);
     eax = word18;
     if (eax == ebx) goto at7A4EB3;
     word48 = eax;
-    enter(c, entry - 0x48, 0xBF65ACu, 0x7A4EB0u);  // _free
+    enter(c, entry - 0x48, game::exe::fn::ship::deleteSlot, game::exe::fn::camera_and_input::fn_7A4E10 + 0xA0);  // _free
 at7A4EB3:
     eax = word2C;
     if (eax == ebx) goto at7A4EC4;
     word48 = eax;
-    enter(c, entry - 0x48, 0xBF65ACu, 0x7A4EC1u);  // _free
+    enter(c, entry - 0x48, game::exe::fn::ship::deleteSlot, game::exe::fn::camera_and_input::fn_7A4E10 + 0xB1);  // _free
 at7A4EC4:
     if (esi != ebx) goto at7A4ECD;
-    enter(c, entry - 0x44, 0xBF6713u, 0x7A4ECDu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x44, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::fn_7A4E10 + 0xBD);  // LIBCRT_unmatched_00bf6713
 at7A4ECD:
     if (edi != memory<u32>(esi + 4)) goto at7A4ED7;
-    enter(c, entry - 0x44, 0xBF6713u, 0x7A4ED7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x44, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::fn_7A4E10 + 0xC7);  // LIBCRT_unmatched_00bf6713
 at7A4ED7:
     ecx = wordC;
     eax = edi + 0x10;
@@ -95,7 +95,7 @@ at7A4ED7:
 }
 
 x32::Rep rows[] = {
-    {0x7A4E10, "auto_camera_and_input", "sub_7A4E10", enter_7A4E10},
+    {s32(game::exe::fn::camera_and_input::fn_7A4E10), "auto_camera_and_input", "sub_7A4E10", enter_7A4E10},
 };
 const bool installed = install(rows);
 }  // namespace

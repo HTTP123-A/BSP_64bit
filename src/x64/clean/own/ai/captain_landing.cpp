@@ -24,14 +24,14 @@ void enterLand(LandState* state) {
     state->patience = ship ? callVirtualFloat(ship, 146) : 0.0f;
     state->untilSearch = 1.0f;
     state->isLanding = 0;
-    callVia<u32>(k3_0092BD70, 0x92BD70, call<void*>(0x80E490, brain->ship), {0});                 // ? it may touch the land
+    callVia<u32>(k3_0092BD70, ::game::exe::fn::unitController::setCollisionGroup, call<void*>(::game::exe::fn::unitInstance::getPartsObject, brain->ship), {0});                 // ? it may touch the land
 }
 const LandingPlace* choosePlace(LandState* state, float seconds) {           // null = no place needed or none free
     const ShipBrain* brain = state->task.brain.get();
     const LandingShip* ship = landingShipOf(brain);
     if (!ship) return nullptr;
     const LandingPlace* place = ship->landingPlace.get();
-    const void* user = place ? callVia<const void*>(k3_006AC220, 0x6AC220, place) : nullptr;
+    const void* user = place ? callVia<const void*>(k3_006AC220, ::game::exe::fn::ai::buildingPadOccupant, place) : nullptr;
     if (user && user != ship) {                                              // somebody else is on it
         place = nullptr;
         state->untilSearch = -1.0f;
@@ -42,9 +42,9 @@ const LandingPlace* choosePlace(LandState* state, float seconds) {           // 
     state->untilSearch = randomBetween(3.0f, 5.0f);
     const Unit* base = place ? place->base.get() : nullptr;
     if (!base && brain->target && isKind(brain->target.get(), kHeadquarters)) base = brain->target.get();
-    const auto* free = base ? callVia<const LandingPlace*>(k3_006F2E60, 0x6F2E60, base, {ship, 0}) : nullptr;
+    const auto* free = base ? callVia<const LandingPlace*>(k3_006F2E60, ::game::exe::fn::commandBuilding::findPadForUnit, base, {ship, 0}) : nullptr;
     if (!free || free == place) return place;
-    call(0x6F2FB0, base, {ship, free});                                      // take it
+    call(::game::exe::fn::commandBuilding::releasePadUnderLock, base, {ship, free});                                      // take it
     return free;
 }
 Point approachOf(const LandingPlace* place, const Ship* ship) {
@@ -52,7 +52,7 @@ Point approachOf(const LandingPlace* place, const Ship* ship) {
     struct Depths { u8 unknown000[0x570]; s32 zones; };                      // ?
     Vec3 point;
     const s32 zones = reinterpret_cast<const Depths*>(ship->type.get())->zones;
-    return mapPoint(*call<const Vec3*>(0x6AC5D0, place, {&point, &positionOf(ship), zones, kBefore}));
+    return mapPoint(*call<const Vec3*>(::game::exe::fn::shipAi::landPadApproachPoint, place, {&point, &positionOf(ship), zones, kBefore}));
 }
 void setGoalOf(LandState* state, const Point& goal) { state->goal = {goal.x, 0.0f, goal.y}; }
 void goToBeach(LandState* state, Point goal, const Point& place, float seconds) {
@@ -64,7 +64,7 @@ void goToBeach(LandState* state, Point goal, const Point& place, float seconds) 
     setGoal(&brain->navigation, &goal, false, 0);
     brain->navigation.avoids = kAvoidAll;
     setGoalOf(state, goal);
-    const float square = squareOf(place, goal), reach = std::max(callFloat(0x811A30, ship, {1.0f}) * 2.0f, kLeastReach);
+    const float square = squareOf(place, goal), reach = std::max(callFloat(::game::exe::fn::unit::turnCircleRadiusAtThrottle, ship, {1.0f}) * 2.0f, kLeastReach);
     if (square < reach * reach && (callVirtual<bool>(state, 11, {&goal}) || isStillAtGoal(&brain->navigation, &goal) || square < kNear)) state->isLanding = 1;
     brain->mostThrottle = 1.0f;
     if (state->patience <= -1.0f) return;

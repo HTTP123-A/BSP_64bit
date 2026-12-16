@@ -5,15 +5,15 @@
 #include "xsounda7bf40e_types.h"
 
 namespace game::xsounda7bf40e {
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_SoundChannel = 0xD5ABF8;   // table of functions
-constexpr u32 kTable_SoundClass = 0xD5AC3C;   // table of functions
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_SoundChannel = game::exe::var::rdata::rdata_D5ABF8;   // table of functions
+constexpr u32 kTable_SoundClass = game::exe::var::rdata::rdata_D5AC3C;   // table of functions
 namespace exe {
-inline s32 SoundClassTable_Reserve(Word self, Word a1) { return call<s32>(0xA7BBE0, self, {a1}); }
-inline s32 SoundInstance_Destruct(Word self) { return call<s32>(0xA7BD90, self); }
-inline s32 SoundEntryArray_Reserve(Word self, Word a1) { return call<s32>(0xA7C080, self, {a1}); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 function_C2DE0C(Word a1) { return call<s32>(0xC2DE0C, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
+inline s32 SoundClassTable_Reserve(Word self, Word a1) { return call<s32>(game::exe::fn::sound::BSP_SoundClassTable_Reserve, self, {a1}); }
+inline s32 SoundInstance_Destruct(Word self) { return call<s32>(game::exe::fn::sound::BSP_SoundInstance_Destruct, self); }
+inline s32 SoundEntryArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00A7C080, game::exe::fn::sound::BSP_SoundEntryArray_Reserve, self, {a1}); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 function_C2DE0C(Word a1) { return call<s32>(game::exe::fn::other::fn_C2DE0C, 0, {a1}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 }
 }

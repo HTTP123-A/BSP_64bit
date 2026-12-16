@@ -142,18 +142,18 @@ SessionMessage* SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Construct(Sessi
 }
 
 x32::Rep rows[] = {
-    {0x75ED30, "auto_network", "SessionMessage_MOVCAM_HANDMODETARGETED_IsType", GAME_STDCALL(SessionMessage_MOVCAM_HANDMODETARGETED_IsType)},
-    {0x75ED40, "auto_network", "SessionMessage_MOVCAM_HANDMODETARGETED_Write", GAME_MEMBER(SessionMessage_MOVCAM_HANDMODETARGETED_Write)},
-    {0x75ED90, "auto_network", "SessionMessage_MOVCAM_HANDMODETARGETED_Read", GAME_MEMBER(SessionMessage_MOVCAM_HANDMODETARGETED_Read)},
-    {0x75EDF0, "auto_network", "SessionMessage_MOVCAM_REFPOSMODEPOLAR_Construct", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODEPOLAR_Construct)},
-    {0x75EE70, "auto_network", "SessionMessage_MOVCAM_REFPOSMODEPOLAR_IsType", GAME_STDCALL(SessionMessage_MOVCAM_REFPOSMODEPOLAR_IsType)},
-    {0x75EE80, "auto_network", "SessionMessage_MOVCAM_REFPOSMODEPOLAR_Write", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODEPOLAR_Write)},
-    {0x75EF30, "auto_network", "SessionMessage_MOVCAM_REFPOSMODEPOLAR_Read", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODEPOLAR_Read)},
-    {0x75F000, "auto_network", "SessionMessage_MOVCAM_REFPOSMODERADIUS_Construct", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODERADIUS_Construct)},
-    {0x75F080, "auto_network", "SessionMessage_MOVCAM_REFPOSMODERADIUS_IsType", GAME_STDCALL(SessionMessage_MOVCAM_REFPOSMODERADIUS_IsType)},
-    {0x75F090, "auto_network", "SessionMessage_MOVCAM_REFPOSMODERADIUS_Write", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODERADIUS_Write)},
-    {0x75F110, "auto_network", "SessionMessage_MOVCAM_REFPOSMODERADIUS_Read", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODERADIUS_Read)},
-    {0x75F1A0, "auto_network", "SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Construct", GAME_MEMBER(SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_HANDMODETARGETED_IsType), "auto_network", "SessionMessage_MOVCAM_HANDMODETARGETED_IsType", GAME_STDCALL(SessionMessage_MOVCAM_HANDMODETARGETED_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_HANDMODETARGETED_Write), "auto_network", "SessionMessage_MOVCAM_HANDMODETARGETED_Write", GAME_MEMBER(SessionMessage_MOVCAM_HANDMODETARGETED_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_HANDMODETARGETED_Read), "auto_network", "SessionMessage_MOVCAM_HANDMODETARGETED_Read", GAME_MEMBER(SessionMessage_MOVCAM_HANDMODETARGETED_Read)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_REFPOSMODEPOLAR_Construct), "auto_network", "SessionMessage_MOVCAM_REFPOSMODEPOLAR_Construct", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODEPOLAR_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_REFPOSMODEPOLAR_IsType), "auto_network", "SessionMessage_MOVCAM_REFPOSMODEPOLAR_IsType", GAME_STDCALL(SessionMessage_MOVCAM_REFPOSMODEPOLAR_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_REFPOSMODEPOLAR_Write), "auto_network", "SessionMessage_MOVCAM_REFPOSMODEPOLAR_Write", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODEPOLAR_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_REFPOSMODEPOLAR_Read), "auto_network", "SessionMessage_MOVCAM_REFPOSMODEPOLAR_Read", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODEPOLAR_Read)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_REFPOSMODERADIUS_Construct), "auto_network", "SessionMessage_MOVCAM_REFPOSMODERADIUS_Construct", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODERADIUS_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_REFPOSMODERADIUS_IsType), "auto_network", "SessionMessage_MOVCAM_REFPOSMODERADIUS_IsType", GAME_STDCALL(SessionMessage_MOVCAM_REFPOSMODERADIUS_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_REFPOSMODERADIUS_Write), "auto_network", "SessionMessage_MOVCAM_REFPOSMODERADIUS_Write", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODERADIUS_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_REFPOSMODERADIUS_Read), "auto_network", "SessionMessage_MOVCAM_REFPOSMODERADIUS_Read", GAME_MEMBER(SessionMessage_MOVCAM_REFPOSMODERADIUS_Read)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP), "auto_network", "SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Construct", GAME_MEMBER(SessionMessage_MOVCAM_PATHWALKPATHPOINTPROPERTYP_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -13,7 +13,7 @@ bool FileStore_ContainsFile(FileStore* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xBE5C00, "auto_scene", "FileStore_ContainsFile", GAME_MEMBER(FileStore_ContainsFile)},
+    {EXE_ROW(fn::scene::FileStore_ContainsFile), "auto_scene", "FileStore_ContainsFile", GAME_MEMBER(FileStore_ContainsFile)},
 };
 const bool installed = install(rows);
 }  // namespace

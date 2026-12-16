@@ -100,17 +100,17 @@ void enter_4E6620(Cpu& c) { enterPrivate(c, 1, [&] { return function_4E6620(inco
 void enter_4E6670(Cpu& c) { enterPrivate(c, 1, [&] { return function_4E6670(incoming<MovieCamPos*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x4E6590, "auto_mixed", "function_4E6590", GAME_MEMBER(function_4E6590)},
-    {0x4E6620, "auto_mixed", "function_4E6620", enter_4E6620},
-    {0x4E6650, "auto_mixed", "function_4E6650", GAME_MEMBER(function_4E6650)},
-    {0x4E6670, "auto_mixed", "function_4E6670", enter_4E6670},
-    {0x4E66A0, "auto_mixed", "function_4E66A0", GAME_MEMBER(function_4E66A0)},
-    {0x4E6820, "auto_mixed", "function_4E6820", GAME_STDCALL(function_4E6820)},
-    {0x4E7DD0, "auto_mixed", "SimpleArray_Destruct", GAME_MEMBER(SimpleArray_Destruct)},
-    {0x4E7E20, "auto_mixed", "OwnedBuffer_Free", GAME_MEMBER(OwnedBuffer_Free)},
-    {0x4E7E40, "auto_mixed", "function_4E7E40", GAME_MEMBER(function_4E7E40)},
-    {0x4F13A0, "auto_mixed", "function_4F13A0", GAME_STDCALL(function_4F13A0)},
-    {0x4F13D0, "auto_mixed", "function_4F13D0", GAME_MEMBER(function_4F13D0)},
+    {EXE_ROW(fn::mixed::function_4E6590), "auto_mixed", "function_4E6590", GAME_MEMBER(function_4E6590)},
+    {s32(game::exe::fn::shared::fn_4E6620), "auto_mixed", "function_4E6620", enter_4E6620},
+    {EXE_ROW(fn::mixed::function_4E6650), "auto_mixed", "function_4E6650", GAME_MEMBER(function_4E6650)},
+    {s32(game::exe::fn::shared::fn_4E6670), "auto_mixed", "function_4E6670", enter_4E6670},
+    {EXE_ROW(fn::mixed::function_4E66A0), "auto_mixed", "function_4E66A0", GAME_MEMBER(function_4E66A0)},
+    {EXE_ROW(fn::mixed::function_4E6820), "auto_mixed", "function_4E6820", GAME_STDCALL(function_4E6820)},
+    {EXE_ROW(fn::mixed::SimpleArray_Destruct), "auto_mixed", "SimpleArray_Destruct", GAME_MEMBER(SimpleArray_Destruct)},
+    {EXE_ROW(fn::mixed::OwnedBuffer_Free), "auto_mixed", "OwnedBuffer_Free", GAME_MEMBER(OwnedBuffer_Free)},
+    {EXE_ROW(fn::mixed::function_4E7E40), "auto_mixed", "function_4E7E40", GAME_MEMBER(function_4E7E40)},
+    {EXE_ROW(fn::mixed::function_4F13A0), "auto_mixed", "function_4F13A0", GAME_STDCALL(function_4F13A0)},
+    {EXE_ROW(fn::mixed::function_4F13D0), "auto_mixed", "function_4F13D0", GAME_MEMBER(function_4F13D0)},
 };
 const bool installed = install(rows);
 }  // namespace

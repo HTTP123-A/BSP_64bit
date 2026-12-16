@@ -22,7 +22,7 @@ Vec3* DYN_ConvexHull_NormalizeVector(Vec3* to, Vec3* to2) {
 void enter_C482B0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_ConvexHull_NormalizeVector(incoming<Vec3*>(c.esi), incoming<Vec3*>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0xC482B0, "auto_ships", "DYN_ConvexHull_NormalizeVector", enter_C482B0},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_NormalizeVector_00C482B0), "auto_ships", "DYN_ConvexHull_NormalizeVector", enter_C482B0},
 };
 const bool installed = install(rows);
 }  // namespace

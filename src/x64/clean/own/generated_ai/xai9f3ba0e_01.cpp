@@ -13,7 +13,7 @@ ShipAiGunBot* ShipAiGunBot_Construct(ShipAiGunBot* self, ShipAi* shipAi) {
     self->field_1C = kTable_ShipAiGunBot_;
     auto* shipAi2 = as<ShipAi>(self->items_58);
     exe::ShipAi_BrainConstruct(shipAi2, shipAi);
-    self->field_0 = 0xd21ae8;
+    self->field_0 = game::exe::var::rdata::rdata_D21AE8;
     self->field_1C = kTable_ShipAiGunBot__;
     shipAi2->turnBudget08 = kTable_ShipAiGunBot___;
     self->field_BB4.profileWord00 = kTable_ShipAiGunBot____;
@@ -37,7 +37,7 @@ s32 function_9F3C80(Object_6* self) {
 // 9F3CC0
 s32 ShipAiGunBot_SubStateName(ShipAiGunBot* self) {
     auto* child_2264 = self->field_2264.get();
-    if (!child_2264) return 0xce3a0c;
+    if (!child_2264) return s32(game::exe::var::strings::empty);
     return exe::BotStateRegistry_NameOrUndefined(&self->field_BB4, child_2264);
 }
 
@@ -58,23 +58,23 @@ void enter_9F3CE0(Cpu& c) {
 void Bot_SubControllerForCommand(Bot* self, s32 arg1) {
     Object_8* object{};
     do {
-        if (arg1 == 0xe08f68) {
+        if (arg1 == game::exe::var::ai::moveOrder) {
             object = &self->field_C5C;
         }
-        else if (arg1 == 0xe08fa0) {
+        else if (arg1 == game::exe::var::ship::moveCommand) {
             object = &self->field_C38;
         }
-        else if (arg1 == 0xe08f88) {
+        else if (arg1 == game::exe::var::ai::patrol) {
             object = &self->field_BD8;
         }
-        else if (arg1 == 0xe08f80) {
+        else if (arg1 == game::exe::var::ai::followPath) {
             object = &self->field_C64;
         }
-        else if (arg1 == 0xe08f60) {
+        else if (arg1 == game::exe::var::data::data_E08F60) {
             object = &self->field_BE4;
         }
-        else if (arg1 != 0xe08f10 && arg1 != 0xe08f78) {
-            if (arg1 != 0xe08f70) {
+        else if (arg1 != game::exe::var::data::orderRecords && arg1 != game::exe::var::attackMoveOrder) {
+            if (arg1 != game::exe::var::script::setTurnsValue2) {
                 object = &self->field_BD8;
                 break;
             }
@@ -248,18 +248,18 @@ AutoTargetBase* function_9F5290(AutoTargetBase* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9F3BA0, "auto_ai", "ShipAiGunBot_Construct", GAME_MEMBER(ShipAiGunBot_Construct)},
-    {0x9F3C80, "auto_ai", "function_9F3C80", GAME_MEMBER(function_9F3C80)},
-    {0x9F3CC0, "auto_ai", "ShipAiGunBot_SubStateName", GAME_MEMBER(ShipAiGunBot_SubStateName)},
-    {0x9F3CE0, "auto_ai", "ShipAiController_GoalReachedDispatch", enter_9F3CE0},
-    {0x9F3D00, "auto_ai", "Bot_SubControllerForCommand", GAME_MEMBER(Bot_SubControllerForCommand)},
-    {0x9F3E30, "auto_ai", "ShipAi_OnPassSideMessage", GAME_MEMBER(ShipAi_OnPassSideMessage)},
-    {0x9F3E80, "auto_ai", "ShipAiGunBot_DestructBody", GAME_MEMBER(ShipAiGunBot_DestructBody)},
-    {0x9F3F20, "auto_ai", "ShipAi_AllocateBrain", GAME_MEMBER(ShipAi_AllocateBrain)},
-    {0x9F4D10, "auto_ai", "ShipAi_PublishOrderSlot", GAME_MEMBER(ShipAi_PublishOrderSlot)},
-    {0x9F4DA0, "auto_ai", "ShipAi_ThrottleCeilingStep", GAME_MEMBER(ShipAi_ThrottleCeilingStep)},
-    {0x9F5280, "auto_ai", "Vt00D21B40_Destruct", GAME_MEMBER(Vt00D21B40_Destruct)},
-    {0x9F5290, "auto_ai", "function_9F5290", GAME_MEMBER(function_9F5290)},
+    {EXE_ROW(fn::weapons::BSP_ShipAiGunBot_Construct), "auto_ai", "ShipAiGunBot_Construct", GAME_MEMBER(ShipAiGunBot_Construct)},
+    {EXE_ROW(fn::ai::function_9F3C80), "auto_ai", "function_9F3C80", GAME_MEMBER(function_9F3C80)},
+    {EXE_ROW(fn::ai::ShipAiGunBot_SubStateName), "auto_ai", "ShipAiGunBot_SubStateName", GAME_MEMBER(ShipAiGunBot_SubStateName)},
+    {s32(game::exe::fn::ships::BSP_ShipAiController_GoalReachedDispatch), "auto_ai", "ShipAiController_GoalReachedDispatch", enter_9F3CE0},
+    {EXE_ROW(fn::ai::BSP_Bot_SubControllerForCommand), "auto_ai", "Bot_SubControllerForCommand", GAME_MEMBER(Bot_SubControllerForCommand)},
+    {EXE_ROW(fn::ai::ShipAi_OnPassSideMessage), "auto_ai", "ShipAi_OnPassSideMessage", GAME_MEMBER(ShipAi_OnPassSideMessage)},
+    {EXE_ROW(fn::weapons::BSP_ShipAiGunBot_DestructBody), "auto_ai", "ShipAiGunBot_DestructBody", GAME_MEMBER(ShipAiGunBot_DestructBody)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_AllocateBrain), "auto_ai", "ShipAi_AllocateBrain", GAME_MEMBER(ShipAi_AllocateBrain)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_PublishOrderSlot), "auto_ai", "ShipAi_PublishOrderSlot", GAME_MEMBER(ShipAi_PublishOrderSlot)},
+    {EXE_ROW(fn::planes::BSP_ShipAi_ThrottleCeilingStep), "auto_ai", "ShipAi_ThrottleCeilingStep", GAME_MEMBER(ShipAi_ThrottleCeilingStep)},
+    {EXE_ROW(fn::ai::Vt00D21B40_Destruct), "auto_ai", "Vt00D21B40_Destruct", GAME_MEMBER(Vt00D21B40_Destruct)},
+    {EXE_ROW(fn::ai::function_9F5290), "auto_ai", "function_9F5290", GAME_MEMBER(function_9F5290)},
 };
 extern "C" const x32::Fn k3a_009F3BA0 = GAME_MEMBER(ShipAiGunBot_Construct); extern "C" void k3_009F3BA0(x32::Cpu& c) { k3a_009F3BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F3D00 = GAME_MEMBER(Bot_SubControllerForCommand); extern "C" void k3_009F3D00(x32::Cpu& c) { k3a_009F3D00(c); }   // K3 direct target

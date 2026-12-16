@@ -13,20 +13,20 @@ void enter_CD9470(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
     word4 = ecx;
-    ecx = memory<u32>(0xE177D8u);
+    ecx = memory<u32>(game::exe::var::data::data_E177D8);
     if (ecx == 0) goto atCD949E;
     eax = word4;
-    edx = memory<u32>(0xE177DCu);
+    edx = memory<u32>(game::exe::var::data::data_E177DC);
     word8 = eax;
-    wordC = 0xE177D4u;
-    enter(c, entry - 0xC, 0x43D410u, 0xCD948Fu);
-    ecx = memory<u32>(0xE177D8u);
+    wordC = game::exe::var::data::data_E177D4;
+    enter(c, entry - 0xC, game::exe::fn::scene::fn_43D410, game::exe::fn::shared::fn_CD9470 + 0x1F);
+    ecx = memory<u32>(game::exe::var::data::data_E177D8);
     word8 = ecx;
-    enter(c, entry - 8, 0xBF65ACu, 0xCD949Bu);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_CD9470 + 0x2B);  // _free
 atCD949E:
-    memory<u32>(0xE177D8u) = 0;
-    memory<u32>(0xE177DCu) = 0;
-    memory<u32>(0xE177E0u) = 0;
+    memory<u32>(game::exe::var::data::data_E177D8) = 0;
+    memory<u32>(game::exe::var::data::data_E177DC) = 0;
+    memory<u32>(game::exe::var::data::data_E177E0) = 0;
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -37,13 +37,13 @@ void enter_CD9740(Cpu& c) {
     using namespace plain;
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
-    ecx = 0xE18514u;
-    { leaveTo(c, entry, 0x410A60u); return; }  // EnumNodePool_Destroy14h
+    ecx = game::exe::var::data::data_E18514;
+    { leaveTo(c, entry, game::exe::fn::enumNodePool::destroy14h); return; }  // EnumNodePool_Destroy14h
 }
 
 x32::Rep rows[] = {
-    {0xCD9470, "lanec_shared", "sub_CD9470", enter_CD9470},
-    {0xCD9740, "lanec_shared", "sub_CD9740", enter_CD9740},
+    {s32(game::exe::fn::shared::fn_CD9470), "lanec_shared", "sub_CD9470", enter_CD9470},
+    {s32(game::exe::fn::shared::fn_CD9740), "lanec_shared", "sub_CD9740", enter_CD9740},
 };
 const bool installed = install(rows);
 }  // namespace

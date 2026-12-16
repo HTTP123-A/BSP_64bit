@@ -163,7 +163,7 @@ void MissionNarrative_SendToPlayer(MissionNarrative* self, s32 arg1, String* str
     }
     if (addressOf(g_E188A8->items_18CC[8].get()) == u32(arg1)) {
         String string2{};
-        exe::NativeString_Assign(&string2, 0xce3a0c);
+        exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
         exe::NarrativeList_Append(self, string, &string2, 0);
         string2.destroy();
     }
@@ -207,25 +207,25 @@ Object_17* function_734D20(Object_16* self, Object_17* object, s32 arg2, Object_
 void MissionNarrative_ApplyMissionInfoMessage(MissionNarrative* self) {
     if (g_E188A8->narrativeList_21E8) {
         String string{};
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         exe::NarrativeList_Append(g_E188A8->narrativeList_21E8, &self->field_18, &string, 0);
         string.destroy();
     }
 }
 
 x32::Rep rows[] = {
-    {0x733BB0, "auto_menu", "MissionNarrative_StartEntry", GAME_MEMBER(MissionNarrative_StartEntry)},
-    {0x733C80, "auto_menu", "NarrativeEntry_CopyConstruct", GAME_MEMBER(NarrativeEntry_CopyConstruct)},
-    {0x733E70, "auto_menu", "CountdownCallbackHolder_Destruct", GAME_MEMBER(CountdownCallbackHolder_Destruct)},
-    {0x733F00, "auto_menu", "NarrativeCallbackHolder_Destruct", GAME_MEMBER(NarrativeCallbackHolder_Destruct)},
-    {0x734140, "auto_menu", "MissionNarrative_EndEntry", GAME_MEMBER(MissionNarrative_EndEntry)},
-    {0x7342B0, "auto_menu", "NarrativeList_BuyNode", GAME_STDCALL(NarrativeList_BuyNode)},
-    {0x734870, "auto_menu", "NarrativeList_Append", GAME_MEMBER(NarrativeList_Append)},
-    {0x7349C0, "auto_menu", "NarrativeList_PushFrontUnlessSame", GAME_MEMBER(NarrativeList_PushFrontUnlessSame)},
-    {0x734BF0, "auto_menu", "MissionNarrative_SendToPlayer", GAME_MEMBER(MissionNarrative_SendToPlayer)},
-    {0x734CE0, "auto_menu", "NarrativeList_Clear", GAME_MEMBER(NarrativeList_Clear)},
-    {0x734D20, "auto_menu", "function_734D20", GAME_MEMBER(function_734D20)},
-    {0x734DB0, "auto_menu", "MissionNarrative_ApplyMissionInfoMessage", GAME_MEMBER(MissionNarrative_ApplyMissionInfoMessage)},
+    {EXE_ROW(fn::menu::startText), "auto_menu", "MissionNarrative_StartEntry", GAME_MEMBER(MissionNarrative_StartEntry)},
+    {EXE_ROW(fn::other::BSP_NarrativeEntry_CopyConstruct), "auto_menu", "NarrativeEntry_CopyConstruct", GAME_MEMBER(NarrativeEntry_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_CountdownCallbackHolder_Destruct), "auto_menu", "CountdownCallbackHolder_Destruct", GAME_MEMBER(CountdownCallbackHolder_Destruct)},
+    {EXE_ROW(fn::other::BSP_NarrativeCallbackHolder_Destruct), "auto_menu", "NarrativeCallbackHolder_Destruct", GAME_MEMBER(NarrativeCallbackHolder_Destruct)},
+    {EXE_ROW(fn::menu::endText), "auto_menu", "MissionNarrative_EndEntry", GAME_MEMBER(MissionNarrative_EndEntry)},
+    {EXE_ROW(fn::other::BSP_NarrativeList_BuyNode), "auto_menu", "NarrativeList_BuyNode", GAME_STDCALL(NarrativeList_BuyNode)},
+    {EXE_ROW(fn::mission::appendNarrative), "auto_menu", "NarrativeList_Append", GAME_MEMBER(NarrativeList_Append)},
+    {EXE_ROW(fn::narrativeList::pushFrontUnlessSame), "auto_menu", "NarrativeList_PushFrontUnlessSame", GAME_MEMBER(NarrativeList_PushFrontUnlessSame)},
+    {EXE_ROW(fn::missionNarrative::sendToPlayer), "auto_menu", "MissionNarrative_SendToPlayer", GAME_MEMBER(MissionNarrative_SendToPlayer)},
+    {EXE_ROW(fn::other::BSP_NarrativeList_Clear), "auto_menu", "NarrativeList_Clear", GAME_MEMBER(NarrativeList_Clear)},
+    {EXE_ROW(fn::menu::eraseText), "auto_menu", "function_734D20", GAME_MEMBER(function_734D20)},
+    {EXE_ROW(fn::script::BSP_MissionNarrative_ApplyMissionInfoMessage), "auto_menu", "MissionNarrative_ApplyMissionInfoMessage", GAME_MEMBER(MissionNarrative_ApplyMissionInfoMessage)},
 };
 extern "C" const x32::Fn k3a_00733BB0 = GAME_MEMBER(MissionNarrative_StartEntry); extern "C" void k3_00733BB0(x32::Cpu& c) { k3a_00733BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00733C80 = GAME_MEMBER(NarrativeEntry_CopyConstruct); extern "C" void k3_00733C80(x32::Cpu& c) { k3a_00733C80(c); }   // K3 direct target

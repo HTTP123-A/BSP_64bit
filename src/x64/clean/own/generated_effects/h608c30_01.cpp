@@ -29,7 +29,7 @@ void HudPlaneEffectsScreen_Enter(HudPlaneEffectsScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x608C30, "auto_effects", "HudPlaneEffectsScreen_Enter", GAME_MEMBER(HudPlaneEffectsScreen_Enter)},
+    {EXE_ROW(fn::effects::HudPlaneEffectsScreen_Enter), "auto_effects", "HudPlaneEffectsScreen_Enter", GAME_MEMBER(HudPlaneEffectsScreen_Enter)},
 };
 const bool installed = install(rows);
 }  // namespace

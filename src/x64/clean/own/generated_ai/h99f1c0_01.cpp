@@ -89,15 +89,15 @@ void PilotBot_AvoidTerrain(PilotBot* self) {
                 double value7{};
                 if (!leave) {
                     value7 = -0.8999999761581421;
-                    value6 = 0x3f8ccccd;
+                    value6 = floatBits(1.1f);
                 }
                 else if (1 - value2 * 2 <= 0) {
                     value7 = -0.8999999761581421;
-                    value6 = 0x3f8ccccd;
+                    value6 = floatBits(1.1f);
                 }
                 else {
                     value7 = -1.100000023841858;
-                    value6 = 0x3f666666;
+                    value6 = floatBits(0.9f);
                 }
                 exe::PilotAvoidBands_Insert(&self->field_4, value7, value6);
                 self->field_25C = exe::Math_InterpolateClamped(1.0f, 1.0f, 8.0f, -1.0f, exe::PlaneFlight_ForwardSpeed(&self->entityPose_2F4->field_AB0));
@@ -140,7 +140,7 @@ void PilotBot_AvoidTerrain(PilotBot* self) {
                     value9 = place.y * 8.0;
                 }
                 else {
-                    const double interpolateClamped2 = exe::Math_InterpolateClamped(0x3dcccccd, 1.0f, 0x3f99999a, 8.0f, value_44);
+                    const double interpolateClamped2 = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), 1.0f, s32(floatBits(1.2f)), 8.0f, value_44);
                     value9 = interpolateClamped2 * place.y;
                 }
                 place.y = float(value9);
@@ -254,7 +254,7 @@ void PilotBot_AvoidTerrain(PilotBot* self) {
                         const double value_CC = local.field_CC;
                         local.field_12C = float(std::cos(double(local.field_50)));
                         auto* planeClass_2F83 = self->planeClass_2F8.get();
-                        const double interpolateClamped5 = exe::Math_InterpolateClamped(-0x41E66666, 0, 0x3e4ccccd, 2.5f, float(-0.0 - local.field_50));
+                        const double interpolateClamped5 = exe::Math_InterpolateClamped(-0x41E66666, 0, s32(floatBits(0.2f)), 2.5f, float(-0.0 - local.field_50));
                         const double value35 = float(interpolateClamped5 * value_CC * local.field_12C * planeClass_2F83->yawByRoll * planeClass_2F83->yawRate);
                         local.field_3B0 = float(local.field_D4 * value35);
                         local.field_3B4 = float(local.field_D8 * value35);
@@ -270,7 +270,7 @@ void PilotBot_AvoidTerrain(PilotBot* self) {
                         else {
                             local.field_134 = float(-0.0 - value_442);
                         }
-                        const double interpolateClamped6 = exe::Math_InterpolateClamped(0x3e99999a, 0x3f19999a, 0x3f99999a, 0x3f99999a, local.field_134);
+                        const double interpolateClamped6 = exe::Math_InterpolateClamped(s32(floatBits(0.3f)), s32(floatBits(0.6f)), s32(floatBits(1.2f)), s32(floatBits(1.2f)), local.field_134);
                         auto* entityPose_2F46 = self->entityPose_2F4.get();
                         const s32 worldValid2 = entityPose_2F46->worldValid;
                         local.field_24 = float(interpolateClamped6 * local.field_41C);
@@ -815,7 +815,7 @@ void PilotBot_AvoidTerrain(PilotBot* self) {
                                 else {
                                     local.field_54 = float(0.0);
                                 }
-                                exe::PilotBot_ShapeTerrainBand(self, local.field_90, local.field_4C, 0x3f8ccccd, local.field_28, float(value24 * local.field_54), local.field_24, local.field_44);
+                                exe::PilotBot_ShapeTerrainBand(self, local.field_90, local.field_4C, s32(floatBits(1.1f)), local.field_28, float(value24 * local.field_54), local.field_24, local.field_44);
                                 value_7C = local.field_7C;
                                 value_78 = local.field_78;
                                 value_74 = local.field_74;
@@ -839,7 +839,7 @@ void PilotBot_AvoidTerrain(PilotBot* self) {
 }
 
 x32::Rep rows[] = {
-    {0x99F1C0, "auto_ai", "PilotBot_AvoidTerrain", GAME_MEMBER(PilotBot_AvoidTerrain)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_AvoidTerrain), "auto_ai", "PilotBot_AvoidTerrain", GAME_MEMBER(PilotBot_AvoidTerrain)},
 };
 const bool installed = install(rows);
 }  // namespace

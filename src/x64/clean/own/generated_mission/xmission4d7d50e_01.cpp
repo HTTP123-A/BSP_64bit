@@ -20,11 +20,11 @@ void Game_ShowGameClosed(Game* self, s32 arg1) {
     }
     g_F1B038.address = addressOf(pointer<MenuPromptScreen>(0x1));
     String string3{};
-    exe::NativeString_Assign(&string3, 0xce3a0c);
+    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
     String string2{};
     exe::NativeString_Assign(&string2, kText_ingame_multi_gameclosed);
     String string{};
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
     exe::MenuPromptScreen_Raise(singleton, 1, &string2, 2, kFunction_PromptResult_LeaveSession, 0, &string3, 0, 0, string.length, string.characters, 1);
     string2.destroy();
@@ -121,20 +121,20 @@ void Game_UpdateMultiplayerInterface(Game* self) {
                     if (sessionMode == 2) {
                         String* string4{};
                         if (value_624 == 1) {
-                            exe::NativeString_Assign(&string3, 0xce3a0c);
+                            exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                             exe::NativeString_Assign(&string2, kText_FE_multi_terminated_client);
                             at<s32>(&string, 8) = value_624;
-                            exe::NativeString_Assign(&string, 0xce3a0c);
+                            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                             auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
                             exe::MenuPromptScreen_Raise(singleton, 2, &string2, 2, kFunction_PromptResult_LeaveSession_, 0, &string3, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                             exe::NativeString_DestroyStorage(&string2);
                             string4 = &string3;
                         }
                         else {
-                            exe::NativeString_Assign(&string2, 0xce3a0c);
+                            exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                             exe::NativeString_Assign(&string3, kText_ingame_multi_gameclosed_xbox);
                             at<s32>(&string, 8) = 1;
-                            exe::NativeString_Assign(&string, 0xce3a0c);
+                            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                             auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
                             exe::MenuPromptScreen_Raise(singleton2, 2, &string3, 2, kFunction_PromptResult_LeaveSession_, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                             exe::NativeString_DestroyStorage(&string3);
@@ -149,10 +149,10 @@ void Game_UpdateMultiplayerInterface(Game* self) {
                     else {
                         if (state2 != 13) break;
                         exe::MenuPromptScreen_GetSingleton(menuPromptScreen2)->field_288 = 1;
-                        exe::NativeString_Assign(&string2, 0xce3a0c);
+                        exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                         exe::NativeString_Assign(&string3, kText_FE_multi_terminated);
                         at<s32>(&string, 8) = 1;
-                        exe::NativeString_Assign(&string, 0xce3a0c);
+                        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                         auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
                         exe::MenuPromptScreen_Raise(singleton3, 2, &string3, 2, kFunction_PromptResult_LeaveSession_, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                         exe::NativeString_DestroyStorage(&string3);
@@ -276,7 +276,7 @@ void Game_OnInitOnce(Game* self, s32 extra, s32 arg1) {
     exe::NativeString_Assign(&string2, kText_Scripts_global_luaMW_init_lua);
     exe::LuaStateOwner_RunScriptWithOverrides(luaStateOwner, &string2, 0);
     string2.destroy();
-    exe::Settings_SetXboxCompatibilityMode(0xF88980u, g_F88A30);
+    exe::Settings_SetXboxCompatibilityMode(game::exe::var::settingsObject, g_F88A30);
     exe::InputBackend_ConfigureClass(g_F8BBF4, 0, 1, 0);
     exe::InputBackend_ConfigureClass(g_F8BBF4, 1, 1, 0);
     exe::InputBackend_ConfigureClass(g_F8BBF4, 2, 1, 0);
@@ -389,17 +389,17 @@ void enter_4DC5C0(Cpu& c) { enterPrivate(c, 0, [&] { return Game_OnDestroy(incom
 void enter_4DD5B0(Cpu& c) { enterPrivate(c, 1, [&] { return Game_OnInitOnce(incoming<Game*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x4D7D50, "auto_mission", "Game_ShowGameClosed", GAME_MEMBER(Game_ShowGameClosed)},
-    {0x4D80D0, "auto_mission", "Game_UpdateMultiplayerInterface", GAME_MEMBER(Game_UpdateMultiplayerInterface)},
-    {0x4D9D10, "auto_mission", "GameRecord_00ce7aac_Construct", GAME_MEMBER(GameRecord_00ce7aac_Construct)},
-    {0x4DC5C0, "auto_mission", "Game_OnDestroy", enter_4DC5C0},
-    {0x4DD5B0, "auto_mission", "Game_OnInitOnce", enter_4DD5B0},
-    {0x4F1830, "auto_mission", "CommandTarget_InitializeRawStorage", GAME_MEMBER(CommandTarget_InitializeRawStorage)},
-    {0x4F2590, "auto_mission", "Unit_IsLocalPlayerObjective", GAME_MEMBER(Unit_IsLocalPlayerObjective)},
-    {0x521EA0, "auto_mission", "CommandTarget_ResolveObject", GAME_MEMBER(CommandTarget_ResolveObject)},
-    {0x523B30, "auto_mission", "ObserverHandle_Assign", GAME_MEMBER(ObserverHandle_Assign)},
-    {0x543410, "auto_mission", "CommandBar_SetButton", GAME_MEMBER(CommandBar_SetButton)},
-    {0x5828D0, "auto_mission", "identity", GAME_MEMBER(identity)},
+    {EXE_ROW(fn::other::BSP_Game_ShowGameClosed), "auto_mission", "Game_ShowGameClosed", GAME_MEMBER(Game_ShowGameClosed)},
+    {EXE_ROW(fn::mission::Game_UpdateMultiplayerInterface), "auto_mission", "Game_UpdateMultiplayerInterface", GAME_MEMBER(Game_UpdateMultiplayerInterface)},
+    {EXE_ROW(fn::mission::GameRecord_00ce7aac_Construct), "auto_mission", "GameRecord_00ce7aac_Construct", GAME_MEMBER(GameRecord_00ce7aac_Construct)},
+    {s32(game::exe::fn::other::BSP_Game_OnDestroy), "auto_mission", "Game_OnDestroy", enter_4DC5C0},
+    {s32(game::exe::fn::app::BSP_Game_OnInitOnce), "auto_mission", "Game_OnInitOnce", enter_4DD5B0},
+    {EXE_ROW(fn::ai::BSP_CommandTarget_InitializeRawStorage), "auto_mission", "CommandTarget_InitializeRawStorage", GAME_MEMBER(CommandTarget_InitializeRawStorage)},
+    {EXE_ROW(fn::mission::Unit_IsLocalPlayerObjective), "auto_mission", "Unit_IsLocalPlayerObjective", GAME_MEMBER(Unit_IsLocalPlayerObjective)},
+    {EXE_ROW(fn::crew::orderedTarget), "auto_mission", "CommandTarget_ResolveObject", GAME_MEMBER(CommandTarget_ResolveObject)},
+    {EXE_ROW(fn::mission::ObserverHandle_Assign), "auto_mission", "ObserverHandle_Assign", GAME_MEMBER(ObserverHandle_Assign)},
+    {EXE_ROW(fn::mission::CommandBar_SetButton), "auto_mission", "CommandBar_SetButton", GAME_MEMBER(CommandBar_SetButton)},
+    {EXE_ROW(fn::mission::identity), "auto_mission", "identity", GAME_MEMBER(identity)},
 };
 extern "C" const x32::Fn k3a_004D7D50 = GAME_MEMBER(Game_ShowGameClosed); extern "C" void k3_004D7D50(x32::Cpu& c) { k3a_004D7D50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F1830 = GAME_MEMBER(CommandTarget_InitializeRawStorage); extern "C" void k3_004F1830(x32::Cpu& c) { k3a_004F1830(c); }   // K3 direct target

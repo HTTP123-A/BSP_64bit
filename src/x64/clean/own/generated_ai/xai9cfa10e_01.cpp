@@ -16,13 +16,13 @@ void enter_9CFA10(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x99B6E0u, 0x9CFA18u);
+    enter(c, entry - 4, game::exe::fn::AI::fn_99B6E0, game::exe::fn::render::BSP_BotTaskTakeoff_DebugDraw + 0x8);
     eax = memory<u32>(esi + 0x3FC);
     ecx = memory<u32>(eax + 0xBF4);
     { const u32 result = u32(ecx); zero = result == 0; }
     esi = word4;
     if (zero) goto at9CFA2E;
-    { leaveTo(c, entry, 0x6C2400u); return; }  // AirOpsHolder_DebugDrawRunwayDistances
+    { leaveTo(c, entry, game::exe::fn::render::BSP_AirOpsHolder_DebugDrawRunwayDistances); return; }  // AirOpsHolder_DebugDrawRunwayDistances
 at9CFA2E:
     c.esp = entry + 4; return;
 }
@@ -135,7 +135,7 @@ BotApproachTorpedo* BotApproachTorpedo_Reset(BotApproachTorpedo* self, s32 arg1,
     local.field_0 = float(minTorpedoBulletDC * 0.75);
     double value_18C = child_8->field_18C;
     if (!(local.field_0 > value_18C)) value_18C = local.field_0;
-    const double uniformFloatRange = exe::Random_UniformFloatRange(1, 0x3f666666, 0x3f8ccccd);
+    const double uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.9f)), s32(floatBits(1.1f)));
     auto* child_14 = self->field_14.get();
     self->field_70 = float(uniformFloatRange * value_18C);
     self->field_74 = float(67.0);
@@ -178,15 +178,15 @@ BotApproachTorpedo* BotApproachTorpedo_Reset(BotApproachTorpedo* self, s32 arg1,
     self->field_80 = float(value4 - (value4 - self->field_7C) * uniformFloatRange5);
     exe::BotApproachTorpedo_RedrawAimError(self);
     exe::BotApproachTorpedo_SeedRunTime(self);
-    self->field_30 = 0x1010101;
-    self->field_34 = 0x1010101;
-    self->field_38 = 0x1010101;
-    self->field_3C = 0x1010101;
-    self->field_40 = 0x1010101;
-    self->field_44 = 0x1010101;
-    self->field_48 = 0x1010101;
-    self->field_4C = 0x1010101;
-    self->field_50 = 0x1010101;
+    self->field_30 = game::exe::var::data::data_1010101;
+    self->field_34 = game::exe::var::data::data_1010101;
+    self->field_38 = game::exe::var::data::data_1010101;
+    self->field_3C = game::exe::var::data::data_1010101;
+    self->field_40 = game::exe::var::data::data_1010101;
+    self->field_44 = game::exe::var::data::data_1010101;
+    self->field_48 = game::exe::var::data::data_1010101;
+    self->field_4C = game::exe::var::data::data_1010101;
+    self->field_50 = game::exe::var::data::data_1010101;
     self->field_54 = 1;
     return self;
 }
@@ -223,17 +223,17 @@ void BotStateFollow_DestructBody4(BotStateFollow* self, s32 extra) {
 void enter_9D0B20(Cpu& c) { enterPrivate(c, 0, [&] { return BotStateFollow_DestructBody4(incoming<BotStateFollow*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x9CFA10, "auto_ai", "BotTaskTakeoff_DebugDraw", enter_9CFA10},
-    {0x9CFA40, "auto_ai", "BotTaskTakeoff_WaitValue", GAME_MEMBER(BotTaskTakeoff_WaitValue)},
-    {0x9CFA60, "auto_ai", "function_9CFA60", GAME_MEMBER(function_9CFA60)},
-    {0x9CFDD0, "auto_ai", "BotTaskTakeoff_Describe", GAME_MEMBER(BotTaskTakeoff_Describe)},
-    {0x9CFEE0, "auto_ai", "BotTaskTakeoff_DestructBody", GAME_MEMBER(BotTaskTakeoff_DestructBody)},
-    {0x9D0160, "auto_ai", "BotApproachTorpedo_SeedRunTime", GAME_MEMBER(BotApproachTorpedo_SeedRunTime)},
-    {0x9D02A0, "auto_ai", "BotApproachTorpedo_RedrawAimError", GAME_MEMBER(BotApproachTorpedo_RedrawAimError)},
-    {0x9D0380, "auto_ai", "BotApproachTorpedo_Reset", GAME_MEMBER(BotApproachTorpedo_Reset)},
-    {0x9D0670, "auto_ai", "BotApproachTorpedo_GetAimPoint", GAME_MEMBER(BotApproachTorpedo_GetAimPoint)},
-    {0x9D06D0, "auto_ai", "BotStateTorpedoAttackRun_Construct", GAME_MEMBER(BotStateTorpedoAttackRun_Construct)},
-    {0x9D0B20, "auto_ai", "BotStateFollow_DestructBody4", enter_9D0B20},
+    {s32(game::exe::fn::render::BSP_BotTaskTakeoff_DebugDraw), "auto_ai", "BotTaskTakeoff_DebugDraw", enter_9CFA10},
+    {EXE_ROW(fn::ai::BotTaskTakeoff_WaitValue), "auto_ai", "BotTaskTakeoff_WaitValue", GAME_MEMBER(BotTaskTakeoff_WaitValue)},
+    {EXE_ROW(fn::ai::function_9CFA60), "auto_ai", "function_9CFA60", GAME_MEMBER(function_9CFA60)},
+    {EXE_ROW(fn::ai::BotTaskTakeoff_Describe), "auto_ai", "BotTaskTakeoff_Describe", GAME_MEMBER(BotTaskTakeoff_Describe)},
+    {EXE_ROW(fn::planes::BSP_BotTaskTakeoff_DestructBody), "auto_ai", "BotTaskTakeoff_DestructBody", GAME_MEMBER(BotTaskTakeoff_DestructBody)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachTorpedo_SeedRunTime), "auto_ai", "BotApproachTorpedo_SeedRunTime", GAME_MEMBER(BotApproachTorpedo_SeedRunTime)},
+    {EXE_ROW(fn::render::BSP_BotApproachTorpedo_RedrawAimError), "auto_ai", "BotApproachTorpedo_RedrawAimError", GAME_MEMBER(BotApproachTorpedo_RedrawAimError)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachTorpedo_Reset), "auto_ai", "BotApproachTorpedo_Reset", GAME_MEMBER(BotApproachTorpedo_Reset)},
+    {EXE_ROW(fn::ai::BotApproachTorpedo_GetAimPoint), "auto_ai", "BotApproachTorpedo_GetAimPoint", GAME_MEMBER(BotApproachTorpedo_GetAimPoint)},
+    {EXE_ROW(fn::weapons::BSP_BotStateTorpedoAttackRun_Construct), "auto_ai", "BotStateTorpedoAttackRun_Construct", GAME_MEMBER(BotStateTorpedoAttackRun_Construct)},
+    {s32(game::exe::fn::other::BSP_BotStateFollow_DestructBody4), "auto_ai", "BotStateFollow_DestructBody4", enter_9D0B20},
 };
 extern "C" const x32::Fn k3a_009CFEE0 = GAME_MEMBER(BotTaskTakeoff_DestructBody); extern "C" void k3_009CFEE0(x32::Cpu& c) { k3a_009CFEE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D0160 = GAME_MEMBER(BotApproachTorpedo_SeedRunTime); extern "C" void k3_009D0160(x32::Cpu& c) { k3a_009D0160(c); }   // K3 direct target

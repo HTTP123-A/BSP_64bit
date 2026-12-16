@@ -80,9 +80,9 @@ void makeWorld(Random& r) {
     field<u32>(w.manager, r.chance(50) ? 0x74 : 0x78) = addressOf(w.highlight);
     field<u32>(w.manager, 0x74) = field<u32>(w.manager, 0x78) = addressOf(w.highlight);
     w.manager[0x70] = r.chance(5);
-    global<u32>(calls::kInputDevices) = addressOf(w.devices);
-    global<u32>(calls::kGame) = addressOf(w.game);
-    global<u32>(calls::kHud) = addressOf(w.hud);
+    global<u32>(::game::exe::var::inputDevices) = addressOf(w.devices);
+    global<u32>(::game::exe::var::theGame) = addressOf(w.game);
+    global<u32>(::game::exe::var::view) = addressOf(w.hud);
     global<u32>(0xF8BC08) = filter; global<u32>(0xF8BC0C) = after;
     // pointer
     field<u32>(w.pointer, 0) = addressOf(w.deviceTable);
@@ -170,7 +170,7 @@ void testStory() {
         field<float>(n, 0x44) = r.number(0, 2); field<float>(n, 0x48) = r.number(0, 2);
         fill(field<String>(n, 0x4C), r);
         field<u32>(n, 0x54) = r.next() & 0xFFFF;
-        global<float>(calls::kNow) = r.number(1, 3);
+        global<float>(::game::exe::var::gameTime) = r.number(1, 3);
         field<float>(world->game, 0x21F0) = r.number(0, 0.2f);
         run(0x735100, n, {0.1f});
         std::string text = say("%d active %d phase %d %.3f %.3f counts %d %X waiting %d ", run.result & 0xFF, n[0x14], field<s32>(n, 0x18), static_cast<double>(field<float>(n, 0x20)), static_cast<double>(field<float>(n, 0x28)), n[0x3C], field<u32>(n, 0x54), waiting.count);

@@ -57,8 +57,8 @@ Observer* TorpedoCreateMessage_ApplyToEntity(SessionMessage* self, Object_5* obj
 }
 
 x32::Rep rows[] = {
-    {0x8562A0, "auto_weapons", "TorpedoProjectile_Destruct", GAME_MEMBER(TorpedoProjectile_Destruct)},
-    {0x857160, "auto_weapons", "TorpedoCreateMessage_ApplyToEntity", GAME_MEMBER(TorpedoCreateMessage_ApplyToEntity)},
+    {EXE_ROW(fn::weapons::BSP_TorpedoProjectile_Destruct), "auto_weapons", "TorpedoProjectile_Destruct", GAME_MEMBER(TorpedoProjectile_Destruct)},
+    {EXE_ROW(fn::weapons::TorpedoCreateMessage_ApplyToEntity), "auto_weapons", "TorpedoCreateMessage_ApplyToEntity", GAME_MEMBER(TorpedoCreateMessage_ApplyToEntity)},
 };
 extern "C" const x32::Fn k3a_008562A0 = GAME_MEMBER(TorpedoProjectile_Destruct); extern "C" void k3_008562A0(x32::Cpu& c) { k3a_008562A0(c); }   // K3 direct target
 const bool installed = install(rows);

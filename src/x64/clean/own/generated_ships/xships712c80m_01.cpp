@@ -23,14 +23,14 @@ at72007E:
     eax = memory<u32>(eax + 8);
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x7B1FB0u, 0x720089u);  // Point3Vector_PruneFromIndex
+    enter(c, esp, game::exe::fn::other::BSP_Point3Vector_PruneFromIndex, game::exe::fn::shared::fn_720065 + 0x24);  // Point3Vector_PruneFromIndex
     if (memory<u8>(esp + 0x80) == 0) goto at7200ED;
-    { const u32 bits = memory<u32>(0xF87574u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
     ecx = memory<u32>(ebx + 4);
     memory<u32>(esp + 0x3C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87578u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x40) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF8757Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x44) = x0.u[0];
     x0 = {};
     memory<u16>(esp + 0x34) = u16(u16(edi));
@@ -42,10 +42,10 @@ at72007E:
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x60);
     push(c, eax);
-    push(c, 0xE08F80u);
-    enter(c, esp, edx, 0x7200EDu);
+    push(c, game::exe::var::ai::followPath);
+    enter(c, esp, edx, game::exe::fn::shared::fn_720065 + 0x88);
 at7200ED:
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(eax + 0x1FE4) == 2) goto at720166;
     ecx = memory<u32>(ebx + 4);
     ecx = memory<u32>(ecx + 0x34);
@@ -53,19 +53,19 @@ at7200ED:
     eax = memory<u32>(edx + 0x13C);
     push(c, edi);
     push(c, 2);
-    enter(c, esp, eax, 0x72010Eu);
+    enter(c, esp, eax, game::exe::fn::shared::fn_720065 + 0xA9);
     ecx = eax;
-    enter(c, esp, 0x77C470u, 0x720115u);  // UnitInstance_SendRoleTransfer
+    enter(c, esp, game::exe::fn::message::sendRole, game::exe::fn::shared::fn_720065 + 0xB0);  // UnitInstance_SendRoleTransfer
     ecx = memory<u32>(ebx + 4);
     esi = memory<u32>(ecx + 0x34);
     push(c, 0x57u);
     ecx = esp + 0x50;
-    enter(c, esp, 0x75B430u, 0x720126u);  // SessionMessage_ConstructBase
+    enter(c, esp, game::exe::fn::message::construct, game::exe::fn::shared::fn_720065 + 0xC1);  // SessionMessage_ConstructBase
     memory<u16>(esp + 0x64) = u16(u16(edi));
     memory<u8>(esp + 0x66) = u8(0);
     memory<u32>(esp + 0x50) = 1;
     memory<u8>(esp + 0x68) = u8(0);
-    memory<u32>(esp + 0x4C) = 0xCECCB4u;
+    memory<u32>(esp + 0x4C) = game::exe::var::planes::landedMessage;
     eax = memory<u32>(esi);
     push(c, edi);
     push(c, edi);
@@ -74,9 +74,9 @@ at7200ED:
     edx = memory<u32>(eax + 0x13C);
     ecx = esi;
     memory<u32>(esp + 0x80) = edi;
-    enter(c, esp, edx, 0x72015Fu);
+    enter(c, esp, edx, game::exe::fn::shared::fn_720065 + 0xFA);
     ecx = eax;
-    enter(c, esp, 0x77C2A0u, 0x720166u);  // Session_RouteMessage
+    enter(c, esp, game::exe::fn::message::sendToHost, game::exe::fn::shared::fn_720065 + 0x101);  // Session_RouteMessage
 at720166:
     ecx = memory<u32>(esp + 0x6C);
     edi = pop(c);
@@ -89,7 +89,7 @@ at720166:
 }
 
 x32::Rep rows[] = {
-    {0x720065, "auto_ships", "sub_720065", enter_720065},
+    {s32(game::exe::fn::shared::fn_720065), "auto_ships", "sub_720065", enter_720065},
 };
 const bool installed = install(rows);
 }  // namespace

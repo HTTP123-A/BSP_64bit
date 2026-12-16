@@ -18,7 +18,7 @@ void thunk_STL_inst(Object_1* self) {
 }
 
 x32::Rep rows[] = {
-    {0x963370, "auto_ships", "thunk_STL_inst", GAME_MEMBER(thunk_STL_inst)},
+    {EXE_ROW(fn::ships::thunk_STL_inst_963370), "auto_ships", "thunk_STL_inst", GAME_MEMBER(thunk_STL_inst)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -24,7 +24,7 @@ Object_3* Dyn_SAPRadixBroadPhaseManager_CreateObject(SAPRadixBroadPhaseManager_D
 }
 
 x32::Rep rows[] = {
-    {0xC55D30, "lanec_physics", "Dyn_SAPRadixBroadPhaseManager_CreateObject", GAME_MEMBER(Dyn_SAPRadixBroadPhaseManager_CreateObject)},
+    {EXE_ROW(fn::physics::Dyn_SAPRadixBroadPhaseManager_CreateObject), "lanec_physics", "Dyn_SAPRadixBroadPhaseManager_CreateObject", GAME_MEMBER(Dyn_SAPRadixBroadPhaseManager_CreateObject)},
 };
 const bool installed = install(rows);
 }  // namespace

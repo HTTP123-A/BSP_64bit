@@ -6,7 +6,7 @@
 namespace game::xrenderce0eb0_lc3 {
 
 namespace exe {
-inline s32 DirectionalLightPool_Destroy(Word self) { return call<s32>(0xB7B230, self); }
-inline s32 DrawSectionPool_Destroy(Word self) { return call<s32>(0xB858F0, self); }
+inline s32 DirectionalLightPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_DirectionalLightPool_Destroy, self); }
+inline s32 DrawSectionPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_DrawSectionPool_Destroy, self); }
 }
 }

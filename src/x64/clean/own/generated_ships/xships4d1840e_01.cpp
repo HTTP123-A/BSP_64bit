@@ -20,7 +20,7 @@ bool function_4D1840(Object_1* self, Bad_alloc_std* bad_alloc_std) {
 }
 
 x32::Rep rows[] = {
-    {0x4D1840, "auto_ships", "function_4D1840", GAME_MEMBER(function_4D1840)},
+    {EXE_ROW(fn::ships::fn_4D1840), "auto_ships", "function_4D1840", GAME_MEMBER(function_4D1840)},
 };
 extern "C" const x32::Fn k3a_004D1840 = GAME_MEMBER(function_4D1840); extern "C" void k3_004D1840(x32::Cpu& c) { k3a_004D1840(c); }   // K3 direct target
 const bool installed = install(rows);

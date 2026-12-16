@@ -16,7 +16,7 @@ void* function_A44700(LegacySboString* self, void* result, u32, u32 first, u32, 
 }
 
 x32::Rep rows[] = {
-    {0xA44700, "auto_network", "function_A44700", GAME_MEMBER(function_A44700)},
+    {EXE_ROW(fn::network::fn_A44700), "auto_network", "function_A44700", GAME_MEMBER(function_A44700)},
 };
 extern "C" const x32::Fn k3a_00A44700 = GAME_MEMBER(function_A44700); extern "C" void k3_00A44700(x32::Cpu& c) { k3a_00A44700(c); }   // K3 direct target
 const bool installed = install(rows);

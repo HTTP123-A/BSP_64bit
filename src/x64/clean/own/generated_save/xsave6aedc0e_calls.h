@@ -5,77 +5,77 @@
 #include "xsave6aedc0e_types.h"
 
 namespace game::xsave6aedc0e {
-constexpr u32 kText_ammo = 0xCF9B7C;   // "ammo"
-constexpr u32 kText_bombPlatform = 0xCF9B84;   // "_bombPlatform"
-constexpr u32 kText_dropBombs = 0xCF9B58;   // "dropBombs"
-constexpr u32 kText_dummyTargetVehicle = 0xCFCF7C;   // "_dummyTargetVehicle"
-constexpr u32 kText_f = 0xCF8294;   // "_f_"
-constexpr u32 kText_msg = 0xCE4AD8;   // "msg"
-constexpr u32 kText_openState = 0xCFCF70;   // "openState"
-constexpr u32 kText_orgAmmo = 0xCF9B74;   // "orgAmmo"
-constexpr u32 kText_p = 0xCF8290;   // "_p_"
-constexpr u32 kText_skilllevel = 0xCF9CD8;   // "skilllevel"
-constexpr u32 kText_t = 0xCF8298;   // "_t_"
-constexpr u32 kText_toRepeatTime = 0xCF9B64;   // "toRepeatTime"
-constexpr u32 kText_velocity = 0xCFCF64;   // "velocity"
-constexpr u32 kText_whoSaysThat = 0xCFD2E8;   // "whoSaysThat"
-constexpr u32 kText_x = 0xCF82F0;   // "__"
-inline Ref<Object_17>& g_E188A8 = global<Ref<Object_17>>(0xE188A8);
+constexpr u32 kText_ammo = game::exe::var::text::ammo;   // "ammo"
+constexpr u32 kText_bombPlatform = game::exe::var::text::bombPlatform;   // "_bombPlatform"
+constexpr u32 kText_dropBombs = game::exe::var::text::dropBombs;   // "dropBombs"
+constexpr u32 kText_dummyTargetVehicle = game::exe::var::text::dummyTargetVehicle;   // "_dummyTargetVehicle"
+constexpr u32 kText_f = game::exe::var::rdata::rdata_CF8294;   // "_f_"
+constexpr u32 kText_msg = game::exe::var::text::msg;   // "msg"
+constexpr u32 kText_openState = game::exe::var::text::openState;   // "openState"
+constexpr u32 kText_orgAmmo = game::exe::var::text::orgAmmo;   // "orgAmmo"
+constexpr u32 kText_p = game::exe::var::rdata::rdata_CF8290;   // "_p_"
+constexpr u32 kText_skilllevel = game::exe::var::text::skilllevel;   // "skilllevel"
+constexpr u32 kText_t = game::exe::var::rdata::rdata_CF8298;   // "_t_"
+constexpr u32 kText_toRepeatTime = game::exe::var::text::toRepeatTime;   // "toRepeatTime"
+constexpr u32 kText_velocity = game::exe::var::text::velocity;   // "velocity"
+constexpr u32 kText_whoSaysThat = game::exe::var::text::whoSaysThat;   // "whoSaysThat"
+constexpr u32 kText_x = game::exe::var::rdata::rdata_CF82F0;   // "__"
+inline Ref<Object_17>& g_E188A8 = global<Ref<Object_17>>(game::exe::var::theGame);
 namespace exe {
-inline s32 MissionSave_EncodeEntityRefByStringKey_placed(Word ebx_, const void* arguments) { return callPlaced<s32>(0x6AEBF0, {{&Cpu::ebx, ebx_}}, {}, arguments); }
-inline s32 MissionSave_EncodeEntityRefByIntKey_placed(Word self, Word ebx_, const void* arguments) { return callPlaced<s32>(0x6AEDC0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}, arguments); }
-inline s32 MissionSave_EncodeEntityRefByNumberKey_placed(Word ebx_, const void* arguments) { return callPlaced<s32>(0x6AEF70, {{&Cpu::ebx, ebx_}}, {}, arguments); }
-inline s32 MissionSave_NameTablesByIntKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(0x6B0650, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
-inline s32 MissionSave_StripTableNames_placed(const void* arguments) { return callPlaced<s32>(0x6B1190, {}, {}, arguments); }
-inline s32 MissionSave_NameTablesByStringKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(0x6B1870, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
-inline s32 MissionSave_NameTablesByNumberKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(0x6B1E40, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
-inline s32 MissionSave_EncodeFunctionRefByStringKey_placed(const void* arguments) { return callPlaced<s32>(0x6B2D30, {}, {}, arguments); }
-inline s32 MissionSave_EncodeFunctionRefByIntKey_placed(Word self, const void* arguments) { return callPlaced<s32>(0x6B2E90, {{&Cpu::ecx, self}}, {}, arguments); }
-inline s32 MissionSave_EncodeFunctionRefByNumberKey_placed(const void* arguments) { return callPlaced<s32>(0x6B2FC0, {}, {}, arguments); }
-inline s32 MissionSave_EncodeTableByIntKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(0x6B3130, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
-inline s32 MissionSave_EncodeTableByStringKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(0x6B3FD0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
-inline s32 MissionSave_EncodeTableByNumberKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(0x6B4CB0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
-inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
-inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
-inline bool LuaObject_IsNumber(Word self) { return call<bool>(0xB66050, self); }
-inline bool LuaObject_IsString(Word self) { return call<bool>(0xB660A0, self); }
-inline bool LuaObject_IsLightUserdata(Word self) { return call<bool>(0xB66160, self); }
-inline bool LuaObject_IsTable(Word self) { return call<bool>(0xB661B0, self); }
-inline bool LuaObject_IsFunction(Word self) { return call<bool>(0xB66200, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline Object_4* LuaObject_ToUserdata(Word self) { return call<Object_4*>(0xB662D0, self); }
-inline s32 Lua_ToPointerThunk(Word self) { return call<s32>(0xB662E0, self); }
-inline bool LuaObject_IsUnbound(Word a1) { return callVia<bool>(k3_00B66420, 0xB66420, 0, {a1}); }
-inline bool LuaObject_IsInteger(Word self) { return call<bool>(0xB66A60, self); }
-inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(0xB66FA0, self, {a1}); }
-inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, 0xB67080, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(0xB67190, self, {a1, a2}); }
-inline s32 LuaObject_SetLStringAtIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B672F0, 0xB672F0, self, {a1, a2}); }
-inline s32 LuaObject_SetNil(Word self, Word a1) { return call<s32>(0xB67350, self, {a1}); }
-inline s32 LuaObject_SetStringField(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B674C0, 0xB674C0, self, {a1, a2}); }
-inline s32 LuaObject_SetString(Word self, Word a1, Word a2) { return call<s32>(0xB67630, self, {a1, a2}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(0xB67720, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline s32 LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<s32>(0xB68100, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(0x4263B0, self, {a1, a2}); }
-inline s32 function_442190(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
-inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(0x450540, self, {a1}); }
-inline s32 function_45AFD0(Word self, Word a1) { return callVia<s32>(k3_0045AFD0, 0x45AFD0, self, {a1}); }
-inline String* function_5FF5D0(Word self, Word a1) { return callVia<String*>(k3_005FF5D0, 0x5FF5D0, self, {a1}); }
-inline s32 NativeString_ConcatFloat(Word self, Word a1, Word a2) { return callVia<s32>(k3_006AF2B0, 0x6AF2B0, self, {a1, a2}); }
-inline s32 MissionLuaFunctionNames_Get(Word self) { return call<s32>(0x6B17B0, self); }
-inline Object_16* MessageRefMap_FindKeyByValue(Word self, Word a1) { return callVia<Object_16*>(k3_007030D0, 0x7030D0, self, {a1}); }
-inline s32 Gun_DebugDumpFields(Word self, Word a1) { return call<s32>(0x72ADC0, self, {a1}); }
-inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return call<s32>(0x95BB10, self, {a1}); }
+inline s32 MissionSave_EncodeEntityRefByStringKey_placed(Word ebx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeEntityRefByStringKey, {{&Cpu::ebx, ebx_}}, {}, arguments); }
+inline s32 MissionSave_EncodeEntityRefByIntKey_placed(Word self, Word ebx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeEntityRefByIntKey, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}, arguments); }
+inline s32 MissionSave_EncodeEntityRefByNumberKey_placed(Word ebx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeEntityRefByNumberKey, {{&Cpu::ebx, ebx_}}, {}, arguments); }
+inline s32 MissionSave_NameTablesByIntKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_NameTablesByIntKey, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
+inline s32 MissionSave_StripTableNames_placed(const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_StripTableNames, {}, {}, arguments); }
+inline s32 MissionSave_NameTablesByStringKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_NameTablesByStringKey, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
+inline s32 MissionSave_NameTablesByNumberKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_NameTablesByNumberKey, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
+inline s32 MissionSave_EncodeFunctionRefByStringKey_placed(const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeFunctionRefByStringKey, {}, {}, arguments); }
+inline s32 MissionSave_EncodeFunctionRefByIntKey_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeFunctionRefByIntKey, {{&Cpu::ecx, self}}, {}, arguments); }
+inline s32 MissionSave_EncodeFunctionRefByNumberKey_placed(const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeFunctionRefByNumberKey, {}, {}, arguments); }
+inline s32 MissionSave_EncodeTableByIntKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeTableByIntKey, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
+inline s32 MissionSave_EncodeTableByStringKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeTableByStringKey, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
+inline s32 MissionSave_EncodeTableByNumberKey_placed(Word self, Word edx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_MissionSave_EncodeTableByNumberKey, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}}, {}, arguments); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
+inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
+inline bool LuaObject_IsNumber(Word self) { return callVia<bool>(k3_00B66050, game::exe::fn::script::BSP_LuaObject_IsNumber, self); }
+inline bool LuaObject_IsString(Word self) { return callVia<bool>(k3_00B660A0, game::exe::fn::script::BSP_LuaObject_IsString, self); }
+inline bool LuaObject_IsLightUserdata(Word self) { return callVia<bool>(k3_00B66160, game::exe::fn::render::BSP_LuaObject_IsLightUserdata, self); }
+inline bool LuaObject_IsTable(Word self) { return callVia<bool>(k3_00B661B0, game::exe::fn::luaObject::isTable, self); }
+inline bool LuaObject_IsFunction(Word self) { return callVia<bool>(k3_00B66200, game::exe::fn::script::BSP_LuaObject_IsFunction, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline Object_4* LuaObject_ToUserdata(Word self) { return callVia<Object_4*>(k3_00B662D0, game::exe::fn::mission::asUserdata, self); }
+inline s32 Lua_ToPointerThunk(Word self) { return callVia<s32>(k3_00B662E0, game::exe::fn::mission::asPointer, self); }
+inline bool LuaObject_IsUnbound(Word a1) { return callVia<bool>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
+inline bool LuaObject_IsInteger(Word self) { return callVia<bool>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
+inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::copyConstruct, self, {a1}); }
+inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_SetLStringAtIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B672F0, game::exe::fn::luaObject::setLStringAtIndex, self, {a1, a2}); }
+inline s32 LuaObject_SetNil(Word self, Word a1) { return callVia<s32>(k3_00B67350, game::exe::fn::mission::setNilAtName, self, {a1}); }
+inline s32 LuaObject_SetStringField(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B674C0, game::exe::fn::script::BSP_LuaObject_SetStringField, self, {a1, a2}); }
+inline s32 LuaObject_SetString(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67630, game::exe::fn::luaObject::setString, self, {a1, a2}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::units::valueAtString, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
+inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
+inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
+inline s32 function_45AFD0(Word self, Word a1) { return callVia<s32>(k3_0045AFD0, game::exe::fn::shared::fn_45AFD0, self, {a1}); }
+inline String* function_5FF5D0(Word self, Word a1) { return callVia<String*>(k3_005FF5D0, game::exe::fn::menu::fn_5FF5D0, self, {a1}); }
+inline s32 NativeString_ConcatFloat(Word self, Word a1, Word a2) { return callVia<s32>(k3_006AF2B0, game::exe::fn::other::BSP_NativeString_ConcatFloat, self, {a1, a2}); }
+inline s32 MissionLuaFunctionNames_Get(Word self) { return callVia<s32>(k3_006B17B0, game::exe::fn::script::BSP_MissionLuaFunctionNames_Get, self); }
+inline Object_16* MessageRefMap_FindKeyByValue(Word self, Word a1) { return callVia<Object_16*>(k3_007030D0, game::exe::fn::other::BSP_MessageRefMap_FindKeyByValue, self, {a1}); }
+inline s32 Gun_DebugDumpFields(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_Gun_DebugDumpFields, self, {a1}); }
+inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, self, {a1}); }
 }
 }

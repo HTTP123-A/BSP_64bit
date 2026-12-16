@@ -1,5 +1,6 @@
-// by hand: fix_menu, 15.12.2026; the judge: proven
+// by hand: fix_menu, 15.12.2026; the judge: proven. 17/12: + the row of the performance overlay
 #include "h5f4c90_calls.h"
+#include "own/menu/options/perf_overlay_option.h"
 
 namespace game::h5f4c90 {
 namespace {
@@ -35,10 +36,15 @@ void OptionsScreen_RefreshGameRows(OptionsScreen* self) {
     exe::NativeString_Assign(advance(&string, 8), table_E089F4[self->field_18A]);
     exe::OptionsScreen_SetRowValueText(self, 8, advance(&string, 8), 0, 0);
     advance(&string, 8)->destroy();
+    if (perf_option::rowBuilt()) {   // 17/12: the tenth row, performance overlay (menu/options/perf_overlay_option.h)
+        exe::NativeString_Assign(&string, table_E089F4[perf_option::shown() ? 1 : 0]);
+        exe::OptionsScreen_SetRowValueText(self, perf_option::kRow, &string, 0, 0);
+        string.destroy();
+    }
 }
 
 x32::Rep rows[] = {
-    {0x5F4C90, "auto_menu", "OptionsScreen_RefreshGameRows", GAME_MEMBER(OptionsScreen_RefreshGameRows)},
+    {EXE_ROW(fn::other::BSP_OptionsScreen_RefreshGameRows), "auto_menu", "OptionsScreen_RefreshGameRows", GAME_MEMBER(OptionsScreen_RefreshGameRows)},
 };
 const bool installed = install(rows);
 }  // namespace

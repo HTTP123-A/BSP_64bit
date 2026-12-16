@@ -43,9 +43,9 @@ void Profile_FlushPendingUnlocks(Profile* self) {
 }
 
 x32::Rep rows[] = {
-    {0x74CDA0, "auto_weapons", "LandVehicle_GunHolder", GAME_MEMBER(LandVehicle_GunHolder)},
-    {0x7BDCB0, "auto_weapons", "FiringGunRegistry_Construct", GAME_MEMBER(FiringGunRegistry_Construct)},
-    {0x7FB990, "auto_weapons", "Profile_FlushPendingUnlocks", GAME_MEMBER(Profile_FlushPendingUnlocks)},
+    {EXE_ROW(fn::weapons::LandVehicle_GunHolder), "auto_weapons", "LandVehicle_GunHolder", GAME_MEMBER(LandVehicle_GunHolder)},
+    {EXE_ROW(fn::weapons::FiringGunRegistry_Construct), "auto_weapons", "FiringGunRegistry_Construct", GAME_MEMBER(FiringGunRegistry_Construct)},
+    {EXE_ROW(fn::weapons::BSP_Profile_FlushPendingUnlocks), "auto_weapons", "Profile_FlushPendingUnlocks", GAME_MEMBER(Profile_FlushPendingUnlocks)},
 };
 extern "C" const x32::Fn k3a_007FB990 = GAME_MEMBER(Profile_FlushPendingUnlocks); extern "C" void k3_007FB990(x32::Cpu& c) { k3a_007FB990(c); }   // K3 direct target
 const bool installed = install(rows);

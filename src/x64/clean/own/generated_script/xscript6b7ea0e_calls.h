@@ -6,8 +6,8 @@
 namespace game::xscript6b7ea0e {
 
 namespace exe {
-inline s32 function_A67430(Word self, Word edx_) { return callRegisters<s32>(0xA67430, self, edx_); }
-inline s32 function_A675A0(Word self, Word edx_) { return callRegisters<s32>(0xA675A0, self, edx_); }
-inline float lua_tonumber(Word self, Word edx_) { return callFloatRegisters(0xA67770, self, edx_); }
+inline s32 function_A67430(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67430, self, edx_); }
+inline s32 function_A675A0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A675A0, self, edx_); }
+inline float lua_tonumber(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::lua_tonumber, self, edx_); }
 }
 }

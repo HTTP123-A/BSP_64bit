@@ -4,8 +4,8 @@
 #include "xshared6f3230_types.h"
 
 namespace game::xshared6f3230 {
-constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

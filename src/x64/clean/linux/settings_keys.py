@@ -7,7 +7,7 @@ import re, sys
 src = open(sys.argv[1], encoding='latin1').read().splitlines()
 key = idx = None
 for i, l in enumerate(src):
-    m = re.search(r'(?:push\(c, 0x[0-9A-F]+u\)|word[0-9A-F]+ = 0x[0-9A-F]+u);\s*// "([^"]+)"', l)
+    m = re.search(r'(?:push\(c, (?:0x[0-9A-F]+u|[\w:]+)\)|word[0-9A-F]+ = (?:0x[0-9A-F]+u|[\w:]+));\s*// "([^"]+)"', l)   # the key's text by address or by its exe.tsv name
     if m: key, idx = m.group(1), None; continue
     m = re.match(r'\s*push\(c, (\d+)\);', l)
     if m and any('GetByIndex' in s for s in src[i + 1:i + 7]): idx = int(m.group(1))

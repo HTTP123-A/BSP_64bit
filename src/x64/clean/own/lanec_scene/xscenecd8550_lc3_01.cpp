@@ -6,7 +6,7 @@ namespace game::xscenecd8550_lc3 {
 namespace {
 // CD8550
 s32 MatrixIndexedModelPool_InitializeStatic() {
-    exe::Mit_PoolAllocator_400_32_Construct(0x1090390u);
+    exe::Mit_PoolAllocator_400_32_Construct(game::exe::var::scene::backValue2);
     return exe::function_BF6FF5(kFunction_MatrixIndexedModelPool_DestroyStatic);
 }
 
@@ -15,7 +15,7 @@ void MatrixIndexedModelType_InitializeStatic() {
     if (g_1090341 != 0) return;
     g_1090341 = 1;
     g_10903D8 = kText_cMatrixIndexed3dObject;
-    exe::TypeInfo_Initialize3dObject(0x1090034u);
+    exe::TypeInfo_Initialize3dObject(game::exe::var::describeType::base2);
     auto* typeId = g_1090038.get();
     g_10903CC = g_1090034;
     g_10903D0.address = addressOf(typeId);
@@ -27,8 +27,8 @@ void MatrixIndexedModelType_InitializeStatic() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8550, "lanec_scene", "MatrixIndexedModelPool_InitializeStatic", GAME_STDCALL(MatrixIndexedModelPool_InitializeStatic)},
-    {0xCD8570, "lanec_scene", "MatrixIndexedModelType_InitializeStatic", GAME_STDCALL(MatrixIndexedModelType_InitializeStatic)},
+    {EXE_ROW(fn::scene::MatrixIndexedModelPool_InitializeStatic), "lanec_scene", "MatrixIndexedModelPool_InitializeStatic", GAME_STDCALL(MatrixIndexedModelPool_InitializeStatic)},
+    {EXE_ROW(fn::scene::MatrixIndexedModelType_InitializeStatic), "lanec_scene", "MatrixIndexedModelType_InitializeStatic", GAME_STDCALL(MatrixIndexedModelType_InitializeStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

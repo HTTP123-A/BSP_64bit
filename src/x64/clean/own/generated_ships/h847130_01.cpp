@@ -15,12 +15,12 @@ void function_847130() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x847130, "auto_ships", "function_847130", GAME_STDCALL(function_847130)},
+    {EXE_ROW(fn::ships::fn_847130), "auto_ships", "function_847130", GAME_STDCALL(function_847130)},
 };
 extern "C" const x32::Fn k3a_00847130 = GAME_STDCALL(function_847130); extern "C" void k3_00847130(x32::Cpu& c) { k3a_00847130(c); }   // K3 direct target
 const bool installed = install(rows);

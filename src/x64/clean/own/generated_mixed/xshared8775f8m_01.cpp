@@ -69,8 +69,8 @@ at8776A2:
 }
 
 x32::Rep rows[] = {
-    {0x8775F8, "auto_mixed", "sub_8775F8", enter_8775F8},
-    {0x877678, "auto_mixed", "sub_877678", enter_877678},
+    {s32(game::exe::fn::shared::fn_8775F8), "auto_mixed", "sub_8775F8", enter_8775F8},
+    {s32(game::exe::fn::shared::fn_877678), "auto_mixed", "sub_877678", enter_877678},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -66,7 +66,7 @@ void BotStateDepthChargeDone_Tick(BotStateDepthChargeDone* self, float seconds) 
 }
 
 x32::Rep rows[] = {
-    {0x9A4940, "auto_ai", "BotStateDepthChargeDone_Tick", GAME_MEMBER(BotStateDepthChargeDone_Tick)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeDone_Tick), "auto_ai", "BotStateDepthChargeDone_Tick", GAME_MEMBER(BotStateDepthChargeDone_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

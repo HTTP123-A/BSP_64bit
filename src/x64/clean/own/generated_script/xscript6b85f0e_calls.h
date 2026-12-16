@@ -5,20 +5,20 @@
 #include "xscript6b85f0e_types.h"
 
 namespace game::xscript6b85f0e {
-constexpr u32 kTable_LuaStateHolder = 0xCF8394;   // table of functions
-constexpr u32 kText_nSlu = 0xCF8398;   // "nSlu"
+constexpr u32 kTable_LuaStateHolder = game::exe::var::rdata::luaMachineVtable;   // table of functions
+constexpr u32 kText_nSlu = game::exe::var::text::nSlu;   // "nSlu"
 namespace exe {
-inline s32 function_A673D0(Word self) { return call<s32>(0xA673D0, self); }
-inline s32 function_A673E0(Word self, Word edx_, Word eax_) { return callWith<s32>(0xA673E0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
-inline s32 function_A67810(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67810, self, edx_, {a1}); }
-inline s32 function_A67B20(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67B20, self, edx_, {a1}); }
-inline s32 function_A67E40(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67E40, self, edx_, {a1}); }
-inline s32 lua_close(Word self) { return call<s32>(0xA68A90, self); }
-inline s32 function_A6AB10(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA6AB10, self, edx_, {a1}); }
-inline s32 function_A6B840(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA6B840, self, edx_, {a1}); }
-inline Object_5* operator_new(Word a1) { return call<Object_5*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 variant_copy_construct(Word self, Word a1) { return callVia<s32>(k3_00886DA0, 0x886DA0, self, {a1}); }
+inline s32 function_A673D0(Word self) { return call<s32>(game::exe::fn::other::fn_A673D0, self); }
+inline s32 function_A673E0(Word self, Word edx_, Word eax_) { return callWith<s32>(game::exe::fn::other::fn_A673E0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
+inline s32 function_A67810(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67810, self, edx_, {a1}); }
+inline s32 function_A67B20(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67B20, self, edx_, {a1}); }
+inline s32 function_A67E40(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67E40, self, edx_, {a1}); }
+inline s32 lua_close(Word self) { return call<s32>(game::exe::fn::other::lua_close, self); }
+inline s32 function_A6AB10(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A6AB10, self, edx_, {a1}); }
+inline s32 function_A6B840(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A6B840, self, edx_, {a1}); }
+inline Object_5* operator_new(Word a1) { return call<Object_5*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 variant_copy_construct(Word self, Word a1) { return callVia<s32>(k3_00886DA0, game::exe::fn::other::variant_copy_construct_00886da0, self, {a1}); }
 }
 }

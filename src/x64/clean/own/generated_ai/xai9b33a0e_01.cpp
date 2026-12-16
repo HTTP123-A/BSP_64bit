@@ -7,13 +7,13 @@ namespace game::xai9b33a0e {
 namespace {
 // 9B33A0
 s32 BotTaskLand_Slot5C() {
-    return 0xf8a438;
+    return s32(game::exe::var::data::data_F8A438);
 }
 
 // 9B34D0
 void BotApproachLand_ValidateSite(BotApproachLand* self) {
     auto* child_C = self->field_C.get();
-    if (child_C && callVirtual<s32>(child_C, 93) != 0 && callVirtual<s32>(self->field_C.get(), 93) == 0xe08fa0) {
+    if (child_C && callVirtual<s32>(child_C, 93) != 0 && callVirtual<s32>(self->field_C.get(), 93) == game::exe::var::ship::moveCommand) {
         u32 local[6]{};
         auto* resolveObject = exe::CommandTarget_ResolveObject(callVirtual<CommandTarget*>(self->field_C.get(), 94, {local}));
         if (resolveObject == self->field_30.get()) {
@@ -34,7 +34,7 @@ void BotApproachLand_ValidateSite(BotApproachLand* self) {
 s32 BotTaskLand_IsCommandCurrent(BotTaskLand* self) {
     auto* child_C = self->field_3F8.field_C.get();
     if (!child_C || callVirtual<s32>(child_C, 93) == 0) return 2;
-    if (callVirtual<s32>(self->field_3F8.field_C.get(), 93) == 0xe08fa0 && self->field_3F8.airOps_2C) {
+    if (callVirtual<s32>(self->field_3F8.field_C.get(), 93) == game::exe::var::ship::moveCommand && self->field_3F8.airOps_2C) {
         u32 local[6]{};
         auto* resolveObject = exe::CommandTarget_ResolveObject(callVirtual<CommandTarget*>(self->field_3F8.field_C.get(), 94, {local}));
         if (resolveObject == self->field_3F8.field_30.get()) return 1;
@@ -136,7 +136,7 @@ void BotApproachLand_Update(BotApproachLand* self, s32 arg1, float x2) {
                             if (u8(addressOf(validateSite)) != 0) {
                                 auto* result = callVirtual<WeaponDirector*>(self->field_C.get(), 69);
                                 exe::WeaponDirector_RaiseCommandStage(result, 1);
-                                validateSite = exe::WeaponDirector_IssueCommand(result, 0xE08FA0u, exe::CommandTarget_FromEntity(&commandTarget, resolveObject, 0));
+                                validateSite = exe::WeaponDirector_IssueCommand(result, game::exe::var::ship::moveCommand, exe::CommandTarget_FromEntity(&commandTarget, resolveObject, 0));
                             }
                         }
                     }
@@ -210,18 +210,18 @@ bool BotStateLandBegin_FinalRule(BotStateLandBegin* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9B33A0, "auto_ai", "BotTaskLand_Slot5C", GAME_STDCALL(BotTaskLand_Slot5C)},
-    {0x9B34D0, "auto_ai", "BotApproachLand_ValidateSite", GAME_MEMBER(BotApproachLand_ValidateSite)},
-    {0x9B3560, "auto_ai", "BotTaskLand_IsCommandCurrent", GAME_MEMBER(BotTaskLand_IsCommandCurrent)},
-    {0x9B35E0, "auto_ai", "BotTaskLand_DebugDraw", GAME_MEMBER(BotTaskLand_DebugDraw)},
-    {0x9B36C0, "auto_ai", "BotTaskLand_InLandingStates", GAME_MEMBER(BotTaskLand_InLandingStates)},
-    {0x9B3730, "auto_ai", "BotTaskLand_Slot30", GAME_MEMBER(BotTaskLand_Slot30)},
-    {0x9B3750, "auto_ai", "BotTaskLand_FollowWaitValue", GAME_MEMBER(BotTaskLand_FollowWaitValue)},
-    {0x9B3770, "auto_ai", "BotTaskLand_StateRuleParkEdge", GAME_MEMBER(BotTaskLand_StateRuleParkEdge)},
-    {0x9B37F0, "auto_ai", "BotApproachLand_Save", GAME_MEMBER(BotApproachLand_Save)},
-    {0x9B3900, "auto_ai", "BotApproachLand_Update", GAME_MEMBER(BotApproachLand_Update)},
-    {0x9B3B90, "auto_ai", "BotTaskLand_Save", GAME_MEMBER(BotTaskLand_Save)},
-    {0x9B3C00, "auto_ai", "BotStateLandBegin_FinalRule", GAME_MEMBER(BotStateLandBegin_FinalRule)},
+    {EXE_ROW(fn::ai::BotTaskLand_Slot5C), "auto_ai", "BotTaskLand_Slot5C", GAME_STDCALL(BotTaskLand_Slot5C)},
+    {EXE_ROW(fn::other::BSP_BotApproachLand_ValidateSite), "auto_ai", "BotApproachLand_ValidateSite", GAME_MEMBER(BotApproachLand_ValidateSite)},
+    {EXE_ROW(fn::ai::BotTaskLand_IsCommandCurrent), "auto_ai", "BotTaskLand_IsCommandCurrent", GAME_MEMBER(BotTaskLand_IsCommandCurrent)},
+    {EXE_ROW(fn::ai::BotTaskLand_DebugDraw), "auto_ai", "BotTaskLand_DebugDraw", GAME_MEMBER(BotTaskLand_DebugDraw)},
+    {EXE_ROW(fn::ai::BotTaskLand_InLandingStates), "auto_ai", "BotTaskLand_InLandingStates", GAME_MEMBER(BotTaskLand_InLandingStates)},
+    {EXE_ROW(fn::ai::BotTaskLand_Slot30), "auto_ai", "BotTaskLand_Slot30", GAME_MEMBER(BotTaskLand_Slot30)},
+    {EXE_ROW(fn::ai::BotTaskLand_FollowWaitValue), "auto_ai", "BotTaskLand_FollowWaitValue", GAME_MEMBER(BotTaskLand_FollowWaitValue)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLand_StateRuleParkEdge), "auto_ai", "BotTaskLand_StateRuleParkEdge", GAME_MEMBER(BotTaskLand_StateRuleParkEdge)},
+    {EXE_ROW(fn::other::BSP_BotApproachLand_Save), "auto_ai", "BotApproachLand_Save", GAME_MEMBER(BotApproachLand_Save)},
+    {EXE_ROW(fn::other::BSP_BotApproachLand_Update), "auto_ai", "BotApproachLand_Update", GAME_MEMBER(BotApproachLand_Update)},
+    {EXE_ROW(fn::ai::BotTaskLand_Save), "auto_ai", "BotTaskLand_Save", GAME_MEMBER(BotTaskLand_Save)},
+    {EXE_ROW(fn::other::BSP_BotStateLandBegin_FinalRule), "auto_ai", "BotStateLandBegin_FinalRule", GAME_MEMBER(BotStateLandBegin_FinalRule)},
 };
 extern "C" const x32::Fn k3a_009B34D0 = GAME_MEMBER(BotApproachLand_ValidateSite); extern "C" void k3_009B34D0(x32::Cpu& c) { k3a_009B34D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B37F0 = GAME_MEMBER(BotApproachLand_Save); extern "C" void k3_009B37F0(x32::Cpu& c) { k3a_009B37F0(c); }   // K3 direct target

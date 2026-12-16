@@ -10,7 +10,7 @@ s32 LuaBinding_Music_Control_Suspend(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_Music_Control_Suspend_failed));
     string.destroy();
     if (!(g_F8871C & 1)) {
-        global<u32>(0xF8871C) |= 1;
+        global<u32>(game::exe::var::data::data_F8871C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88718 = 0;
@@ -43,7 +43,7 @@ s32 LuaBinding_MusicFade(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_MusicFade_failed));
     string.destroy();
     if (!(g_F887BC & 1)) {
-        global<u32>(0xF887BC) |= 1;
+        global<u32>(game::exe::var::data::data_F887BC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F887B8 = 0;
@@ -71,8 +71,8 @@ s32 LuaBinding_MusicFade(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8C4ED0, "auto_sound", "LuaBinding_Music_Control_Suspend", GAME_MEMBER(LuaBinding_Music_Control_Suspend)},
-    {0x8C7190, "auto_sound", "LuaBinding_MusicFade", GAME_MEMBER(LuaBinding_MusicFade)},
+    {EXE_ROW(fn::sound::LuaBinding_Music_Control_Suspend), "auto_sound", "LuaBinding_Music_Control_Suspend", GAME_MEMBER(LuaBinding_Music_Control_Suspend)},
+    {EXE_ROW(fn::sound::LuaBinding_MusicFade), "auto_sound", "LuaBinding_MusicFade", GAME_MEMBER(LuaBinding_MusicFade)},
 };
 const bool installed = install(rows);
 }  // namespace

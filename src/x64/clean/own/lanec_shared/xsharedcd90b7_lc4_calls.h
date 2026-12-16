@@ -5,16 +5,16 @@
 #include "xsharedcd90b7_lc4_types.h"
 
 namespace game::xsharedcd90b7_lc4 {
-constexpr u32 kText_cShaderTextureSource = 0xD79B20;   // "cShaderTextureSource"
-inline s32& g_F8D428 = global<s32>(0xF8D428);
-inline Ref<TypeId>& g_F8D42C = global<Ref<TypeId>>(0xF8D42C);
-inline u8& g_109E9C0 = global<u8>(0x109E9C0);
-inline s32& g_109E9C4 = global<s32>(0x109E9C4);
-inline s32& g_109E9C8 = global<s32>(0x109E9C8);
-inline Ref<TypeId>& g_109E9CC = global<Ref<TypeId>>(0x109E9CC);
-inline s32& g_109E9D0 = global<s32>(0x109E9D0);
+constexpr u32 kText_cShaderTextureSource = game::exe::var::text::cShaderTextureSource;   // "cShaderTextureSource"
+inline s32& g_F8D428 = global<s32>(game::exe::var::data::sceneTypes);
+inline Ref<TypeId>& g_F8D42C = global<Ref<TypeId>>(game::exe::var::data::data_F8D42C);
+inline u8& g_109E9C0 = global<u8>(game::exe::var::data::data_109E9C0);
+inline s32& g_109E9C4 = global<s32>(game::exe::var::data::data_109E9C4);
+inline s32& g_109E9C8 = global<s32>(game::exe::var::data::data_109E9C8);
+inline Ref<TypeId>& g_109E9CC = global<Ref<TypeId>>(game::exe::var::data::data_109E9CC);
+inline s32& g_109E9D0 = global<s32>(game::exe::var::data::data_109E9D0);
 namespace exe {
-inline s32 TypeInfo_InitializeShaderDataSource(Word self) { return callVia<s32>(k3_00B19C70, 0xB19C70, self); }
-inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, 0x6FAC20, self); }
+inline s32 TypeInfo_InitializeShaderDataSource(Word self) { return callVia<s32>(k3_00B19C70, game::exe::fn::render::BSP_TypeInfo_InitializeShaderDataSource, self); }
+inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }
 }

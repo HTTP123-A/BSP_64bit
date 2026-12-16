@@ -17,10 +17,10 @@ void enter_76CC40(Cpu& c) {
     u32 &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC89028u;
+    word8 = game::exe::fn::eh::BSP_Session_SetSlotAiSkillLevel;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     word30 = ebx;
     ebx = arg2;
     word34 = esi;
@@ -32,9 +32,9 @@ void enter_76CC40(Cpu& c) {
     if (memory<u32>(esi + 0xF4) != 1) goto at76CCBA;
     word3C = 0x1Fu;
     ecx = entry - 0x2C;
-    enter(c, entry - 0x3C, 0x75B430u, 0x76CC88u);  // SessionMessage_ConstructBase
+    enter(c, entry - 0x3C, game::exe::fn::message::construct, game::exe::fn::network::BSP_Session_SetSlotAiSkillLevel + 0x48);  // SessionMessage_ConstructBase
     word28 = 1;
-    word2C = 0xD03110u;
+    word2C = game::exe::var::rdata::rdata_D03110;
     word14 = edi;
     word10 = ebx;
     word3C = 0;
@@ -42,7 +42,7 @@ void enter_76CC40(Cpu& c) {
     word40 = ecx;
     ecx = memory<u32>(esi + 0x188);
     word4 = 0;
-    enter(c, entry - 0x40, 0x784790u, 0x76CCBAu);  // SessionTransport_BroadcastExcept
+    enter(c, entry - 0x40, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, game::exe::fn::network::BSP_Session_SetSlotAiSkillLevel + 0x7A);  // SessionTransport_BroadcastExcept
 at76CCBA:
     ecx = wordC;
     edi = word38;
@@ -65,29 +65,29 @@ void enter_771630(Cpu& c) {
     u32 &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC89538u;
+    word8 = game::exe::fn::eh::BSP_MMultiPlayer_SetMuted;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word44 = esi;
-    esi = memory<u32>(0xF8ABE8u);
+    esi = memory<u32>(game::exe::var::users);
     word48 = edi;
     eax = entry - 0x40;
     word4C = eax;
     edi = ecx;
     word50 = 0xFCu;
     ecx = esi;
-    enter(c, entry - 0x50, 0xA3EAC0u, 0x771663u);  // XenonSystemManager_GetActiveUserSlot
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x33);  // XenonSystemManager_GetActiveUserSlot
     word54 = eax;
-    enter(c, entry - 0x54, 0xA4D482u, 0x771669u);
+    enter(c, entry - 0x54, game::exe::fn::network::fn_A4D482, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x39);
     if (eax != 0) goto at7716C7;
     if (word40 != eax) goto at7716D5;
     ecx = entry - 0x40;
     word4C = ecx;
     word50 = 0xFBu;
     ecx = esi;
-    enter(c, entry - 0x50, 0xA3EAC0u, 0x771684u);  // XenonSystemManager_GetActiveUserSlot
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x54);  // XenonSystemManager_GetActiveUserSlot
     word54 = eax;
-    enter(c, entry - 0x54, 0xA4D482u, 0x77168Au);
+    enter(c, entry - 0x54, game::exe::fn::network::fn_A4D482, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x5A);
     if (eax != 0) goto at7716C7;
     if (word40 == eax) goto at7716B8;
     word4C = eax;
@@ -97,9 +97,9 @@ void enter_771630(Cpu& c) {
     eax = entry + 4;
     word58 = eax;
     ecx = esi;
-    enter(c, entry - 0x58, 0xA3EAC0u, 0x7716A8u);  // XenonSystemManager_GetActiveUserSlot
+    enter(c, entry - 0x58, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x78);  // XenonSystemManager_GetActiveUserSlot
     word5C = eax;
-    enter(c, entry - 0x5C, 0xA4D47Cu, 0x7716AEu);
+    enter(c, entry - 0x5C, game::exe::fn::network::fn_A4D47C, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x7E);
     if (eax != 0) goto at7716BF;
     if (word40 != eax) goto at7716D5;
 at7716B8:
@@ -107,17 +107,17 @@ at7716B8:
     goto at7716D5;
 at7716BF:
     word4C = eax;
-    word50 = 0xD03B0Cu;  // "MMultiPlayer::SetMuted(), XUserAreUsersFriends return: %d"
+    word50 = game::exe::var::text::MMultiPlayer_SetMuted_XUserAreUsersFrien;  // "MMultiPlayer::SetMuted(), XUserAreUsersFriends return: %d"
     goto at7716CD;
 at7716C7:
     word4C = eax;
-    word50 = 0xD03AD0u;  // "MMultiPlayer::SetMuted(), XUserCheckPrivilege return: %d"
+    word50 = game::exe::var::text::MMultiPlayer_SetMuted_XUserCheckPrivileg;  // "MMultiPlayer::SetMuted(), XUserCheckPrivilege return: %d"
 at7716CD:
-    enter(c, entry - 0x50, 0x4254B0u, 0x7716D2u);
+    enter(c, entry - 0x50, game::exe::fn::planes::complain, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0xA2);
 at7716D5:
     if (memory<u32>(edi + 0xF4) != 2) goto at771731;
     ecx = esi;
-    enter(c, entry - 0x48, 0xA3EB00u, 0x7716E5u);  // XenonSystemManager_GetActiveXuid
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0xB5);  // XenonSystemManager_GetActiveXuid
     ecx = arg1;
     { const u32 left = eax, right = ecx, result = u32(left - right); zero = result == 0; }
     eax = arg2;
@@ -129,15 +129,15 @@ at7716F5:
     word50 = eax;
     word54 = ecx;
     ecx = esi;
-    enter(c, entry - 0x54, 0xA3EB00u, 0x771703u);  // XenonSystemManager_GetActiveXuid
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0xD3);  // XenonSystemManager_GetActiveXuid
     word58 = edx;
     word5C = eax;
     ecx = entry - 0x3C;
-    enter(c, entry - 0x5C, 0x76BFE0u, 0x77170Eu);  // SessionMessage40_BuildMuteRemoteVoice
+    enter(c, entry - 0x5C, game::exe::fn::sound::BSP_SessionMessage40_BuildMuteRemoteVoice, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0xDE);  // SessionMessage40_BuildMuteRemoteVoice
     word4C = eax;
     ecx = edi;
     word4 = 0;
-    enter(c, entry - 0x4C, 0x770AF0u, 0x77171Eu);  // Session_SendMessageToSecondaryFirstPeer
+    enter(c, entry - 0x4C, game::exe::fn::planes::sendBySecondWay, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0xEE);  // Session_SendMessageToSecondaryFirstPeer
     edi = word48;
     esi = word44;
     ecx = wordC;
@@ -152,16 +152,16 @@ at771739:
     word50 = eax;
     word54 = ecx;
     ecx = esi;
-    enter(c, entry - 0x54, 0xA3EB00u, 0x771747u);  // XenonSystemManager_GetActiveXuid
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x117);  // XenonSystemManager_GetActiveXuid
     { const u8 result = u8(u8(ebx)); zero = result == 0; }
     word58 = edx;
     ecx = edi + 0x190;
     word5C = eax;
     if (zero) goto at77175A;
-    enter(c, entry - 0x5C, 0x778780u, 0x771758u);  // VoiceMuteTable_SetMuted
+    enter(c, entry - 0x5C, game::exe::fn::sound::BSP_VoiceMuteTable_SetMuted, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x128);  // VoiceMuteTable_SetMuted
     goto at77175F;
 at77175A:
-    enter(c, entry - 0x5C, 0x7787C0u, 0x77175Fu);  // VoiceMuteTable_ClearMuted
+    enter(c, entry - 0x5C, game::exe::fn::sound::BSP_VoiceMuteTable_ClearMuted, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x12F);  // VoiceMuteTable_ClearMuted
 at77175F:
     ecx = arg2;
     edx = arg1;
@@ -170,11 +170,11 @@ at77175F:
     word54 = ecx;
     word58 = edx;
     ecx = esi;
-    enter(c, entry - 0x58, 0xA3EB00u, 0x771774u);  // XenonSystemManager_GetActiveXuid
+    enter(c, entry - 0x58, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x144);  // XenonSystemManager_GetActiveXuid
     word5C = edx;
     word60 = eax;
-    word64 = 0xD03AA8u;  // "__SetLocal_VOICE__  MUTE(%llx, %llx) %d"
-    enter(c, entry - 0x64, 0x4254B0u, 0x771780u);
+    word64 = game::exe::var::text::SetLocal_VOICE_MUTE_llx_llx_d;  // "__SetLocal_VOICE__  MUTE(%llx, %llx) %d"
+    enter(c, entry - 0x64, game::exe::fn::planes::complain, game::exe::fn::network::BSP_MMultiPlayer_SetMuted + 0x150);
     ecx = wordC;
     ebx = word4C;
     edi = word48;
@@ -184,8 +184,8 @@ at77175F:
 }
 
 x32::Rep rows[] = {
-    {0x76CC40, "auto_network", "Session_SetSlotAiSkillLevel", enter_76CC40},
-    {0x771630, "auto_network", "MMultiPlayer_SetMuted", enter_771630},
+    {s32(game::exe::fn::network::BSP_Session_SetSlotAiSkillLevel), "auto_network", "Session_SetSlotAiSkillLevel", enter_76CC40},
+    {s32(game::exe::fn::network::BSP_MMultiPlayer_SetMuted), "auto_network", "MMultiPlayer_SetMuted", enter_771630},
 };
 const bool installed = install(rows);
 }  // namespace

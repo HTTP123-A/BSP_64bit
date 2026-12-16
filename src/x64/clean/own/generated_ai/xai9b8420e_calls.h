@@ -5,43 +5,43 @@
 #include "xai9b8420e_types.h"
 
 namespace game::xai9b8420e {
-constexpr u32 kTable_BotTaskLevelBomb = 0xD2020C;   // table of functions
-constexpr u32 kTable_BotTaskLevelBomb_ = 0xD20208;   // table of functions
-constexpr u32 kText_state_moveTo = 0xD1F720;   // "_state_moveTo"
-inline u8& g_E17BF2 = global<u8>(0xE17BF2);
+constexpr u32 kTable_BotTaskLevelBomb = game::exe::var::rdata::rdata_D2020C;   // table of functions
+constexpr u32 kTable_BotTaskLevelBomb_ = game::exe::var::rdata::rdata_D20208;   // table of functions
+constexpr u32 kText_state_moveTo = game::exe::var::text::state_moveTo;   // "_state_moveTo"
+inline u8& g_E17BF2 = global<u8>(game::exe::var::ai::squadronsStayValue);
 namespace exe {
-inline s32 BotTask_UpdateCruiseProfileBase() { return call<s32>(0x99B660, 0); }
-inline s32 BotTask_AbandonIfStale(Word self) { return callVia<s32>(k3_0099B740, 0x99B740, self); }
-inline bool BotTask_BreakOffAllowedForUnit(Word self) { return callVia<bool>(k3_0099C230, 0x99C230, self); }
-inline s32 BotTask_ConstructBaseFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0099C8B0, 0x99C8B0, self, {a1, a2, a3}); }
-inline s32 BotTask_SaveBase(Word self, Word a1) { return callVia<s32>(k3_0099D060, 0x99D060, self, {a1}); }
-inline s32 BotTaskLevelBomb_DestructApproachBlock(Word self) { return call<s32>(0x9B6480, self); }
-inline s32 BotTaskLevelBomb_ConstructApproachBlockFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009B77C0, 0x9B77C0, self, {a1, a2}); }
-inline s32 BotTaskLevelBomb_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009B7990, 0x9B7990, self, {a1, a2}); }
-inline bool BotStateLevelBombPrepare_IsWaiting(Word self) { return call<bool>(0x9B7A80, self); }
-inline bool BotStateLevelBombGoAway_IsClear(Word self) { return callVia<bool>(k3_009B7AB0, 0x9B7AB0, self); }
-inline bool BotStateLevelBombAim_ShouldRelease(Word self) { return callVia<bool>(k3_009B7B10, 0x9B7B10, self); }
-inline bool BotStateLevelBombAim_ShouldAbort(Word self) { return callVia<bool>(k3_009B7B40, 0x9B7B40, self); }
-inline bool BotTaskLevelBomb_IsAttackState(Word self, Word a1) { return callVia<bool>(k3_009B7B70, 0x9B7B70, self, {a1}); }
-inline s32 BotApproachLevelBomb_Update(Word self, Word a1) { return call<s32>(0x9B7C90, self, {a1}); }
-inline s32 BotTaskLevelBomb_SetState(Word self, Word a1) { return call<s32>(0x9B84A0, self, {a1}); }
-inline s32 BotApproachLevelBomb_Save(Word self, Word a1) { return call<s32>(0x9B84E0, self, {a1}); }
-inline s32 BotTaskLevelBomb_EnterAttackState(Word self) { return callVia<s32>(k3_009B8820, 0x9B8820, self); }
-inline s32 BotTaskLevelBomb_UpdateState(Word self, Word a1) { return callVia<s32>(k3_009B88F0, 0x9B88F0, self, {a1}); }
-inline BotTaskLevelBomb* BotTaskLevelBomb_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<BotTaskLevelBomb*>(k3_009B8EE0, 0x9B8EE0, self, {a1, a2}); }
-inline s32 BotStateMoveTo_SetRanges(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009BDE80, 0x9BDE80, self, {a1, a2, a3}); }
-inline float BotStateFollow_WaitValue(Word self) { return callFloatVia(k3_009BE3E0, 0x9BE3E0, self); }
-inline s32 BotApproach_SaveAltitudeLeg(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009BEAA0, 0x9BEAA0, self, {a1, a2, a3}); }
-inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, 0x9F9980, self, {a1}); }
-inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD5010, self, {a1, a2, a3}); }
-inline s32 BotStateRegistry_ReadCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411170, 0x411170, self, {a1, a2}); }
-inline s32 BotStateRegistry_WriteCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411450, 0x411450, self, {a1, a2}); }
-inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415510, self, edx_); }
-inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vec3*>(0x427EB0, self); }
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
-inline Object_12* GameTuning_GetSingleton(Word self) { return call<Object_12*>(0x42E740, self); }
-inline s32 BotTask_DestructBase(Word self) { return callVia<s32>(k3_007B4030, 0x7B4030, self); }
-inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, 0x7B8AD0, self); }
-inline Unit* Unit_RequestOrdnanceRelease(Word self) { return callVia<Unit*>(k3_007BBBA0, 0x7BBBA0, self); }
+inline s32 BotTask_UpdateCruiseProfileBase() { return callVia<s32>(k3_0099B660, game::exe::fn::ai::BSP_BotTask_UpdateCruiseProfileBase, 0); }
+inline s32 BotTask_AbandonIfStale(Word self) { return callVia<s32>(k3_0099B740, game::exe::fn::ai::BSP_BotTask_AbandonIfStale, self); }
+inline bool BotTask_BreakOffAllowedForUnit(Word self) { return callVia<bool>(k3_0099C230, game::exe::fn::ai::BSP_BotTask_BreakOffAllowedForUnit, self); }
+inline s32 BotTask_ConstructBaseFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0099C8B0, game::exe::fn::ai::BSP_BotTask_ConstructBaseFromStream, self, {a1, a2, a3}); }
+inline s32 BotTask_SaveBase(Word self, Word a1) { return callVia<s32>(k3_0099D060, game::exe::fn::ai::BSP_BotTask_SaveBase, self, {a1}); }
+inline s32 BotTaskLevelBomb_DestructApproachBlock(Word self) { return call<s32>(game::exe::fn::weapons::BSP_BotTaskLevelBomb_DestructApproachBlock, self); }
+inline s32 BotTaskLevelBomb_ConstructApproachBlockFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009B77C0, game::exe::fn::weapons::BSP_BotTaskLevelBomb_ConstructApproachBlockFromS, self, {a1, a2}); }
+inline s32 BotTaskLevelBomb_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009B7990, game::exe::fn::weapons::BSP_BotTaskLevelBomb_Construct, self, {a1, a2}); }
+inline bool BotStateLevelBombPrepare_IsWaiting(Word self) { return callVia<bool>(k3_009B7A80, game::exe::fn::weapons::BSP_BotStateLevelBombPrepare_IsWaiting, self); }
+inline bool BotStateLevelBombGoAway_IsClear(Word self) { return callVia<bool>(k3_009B7AB0, game::exe::fn::weapons::BSP_BotStateLevelBombGoAway_IsClear, self); }
+inline bool BotStateLevelBombAim_ShouldRelease(Word self) { return callVia<bool>(k3_009B7B10, game::exe::fn::weapons::BSP_BotStateLevelBombAim_ShouldRelease, self); }
+inline bool BotStateLevelBombAim_ShouldAbort(Word self) { return callVia<bool>(k3_009B7B40, game::exe::fn::weapons::BSP_BotStateLevelBombAim_ShouldAbort, self); }
+inline bool BotTaskLevelBomb_IsAttackState(Word self, Word a1) { return callVia<bool>(k3_009B7B70, game::exe::fn::weapons::BSP_BotTaskLevelBomb_IsAttackState, self, {a1}); }
+inline s32 BotApproachLevelBomb_Update(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_BotApproachLevelBomb_Update, self, {a1}); }
+inline s32 BotTaskLevelBomb_SetState(Word self, Word a1) { return callVia<s32>(k3_009B84A0, game::exe::fn::weapons::BSP_BotTaskLevelBomb_SetState, self, {a1}); }
+inline s32 BotApproachLevelBomb_Save(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_BotApproachLevelBomb_Save, self, {a1}); }
+inline s32 BotTaskLevelBomb_EnterAttackState(Word self) { return callVia<s32>(k3_009B8820, game::exe::fn::weapons::BSP_BotTaskLevelBomb_EnterAttackState, self); }
+inline s32 BotTaskLevelBomb_UpdateState(Word self, Word a1) { return callVia<s32>(k3_009B88F0, game::exe::fn::weapons::BSP_BotTaskLevelBomb_UpdateState, self, {a1}); }
+inline BotTaskLevelBomb* BotTaskLevelBomb_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<BotTaskLevelBomb*>(k3_009B8EE0, game::exe::fn::weapons::BSP_BotTaskLevelBomb_ConstructFromStream, self, {a1, a2}); }
+inline s32 BotStateMoveTo_SetRanges(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009BDE80, game::exe::fn::other::BSP_BotStateMoveTo_SetRanges, self, {a1, a2, a3}); }
+inline float BotStateFollow_WaitValue(Word self) { return callFloatVia(k3_009BE3E0, game::exe::fn::shot::flightWait, self); }
+inline s32 BotApproach_SaveAltitudeLeg(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009BEAA0, game::exe::fn::other::BSP_BotApproach_SaveAltitudeLeg, self, {a1, a2, a3}); }
+inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
+inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
+inline s32 BotStateRegistry_ReadCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411170, game::exe::fn::other::BSP_BotStateRegistry_ReadCurrent, self, {a1, a2}); }
+inline s32 BotStateRegistry_WriteCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411450, game::exe::fn::other::BSP_BotStateRegistry_WriteCurrent, self, {a1, a2}); }
+inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
+inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vec3*>(game::exe::fn::entity::worldPosition, self); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(game::exe::fn::math::length, self); }
+inline Object_12* GameTuning_GetSingleton(Word self) { return call<Object_12*>(game::exe::fn::settings::tuning, self); }
+inline s32 BotTask_DestructBase(Word self) { return callVia<s32>(k3_007B4030, game::exe::fn::ai::BSP_BotTask_DestructBase_007b4030, self); }
+inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
+inline Unit* Unit_RequestOrdnanceRelease(Word self) { return callVia<Unit*>(k3_007BBBA0, game::exe::fn::planes::releaseOrdnance, self); }
 }
 }

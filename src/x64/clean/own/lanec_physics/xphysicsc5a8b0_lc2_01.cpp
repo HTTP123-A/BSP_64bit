@@ -18,7 +18,7 @@ void enter_C5A8B0(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCC8506u);
+    push(c, game::exe::fn::eh::Dyn_SAPRadixBroadPhaseManager_vslot3);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -118,7 +118,7 @@ atC5A9E5:
     eax = ebx * 8;
     push(c, eax);
     memory<u32>(edi + 0x18) = ebx;
-    enter(c, esp, 0xBF55BEu, 0xC5A9FFu);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x14F);  // operator_new
     esi = eax;
     eax = 0;
     esp += 4;
@@ -139,21 +139,21 @@ atC5AA2B:
     eax = memory<u32>(edi + 0x10);
     if (eax == 0) goto atC5AA3B;
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0xC5AA38u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x188);  // _free_00bf6989
     esp += 4;
 atC5AA3B:
     memory<u32>(edi + 0x10) = esi;
 atC5AA3E:
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     ebp = eax + 0x30;
     memory<u32>(edi + 0x14) = ebx;
     if (memory<u32>(ebp) != 0) goto atC5AA66;
     esi = memory<u32>(eax + 4);
     push(c, 9);
-    push(c, 0xD79C80u);  // "SAPSort"
-    enter(c, esp, 0xC50390u, 0xC5AA5Eu);  // Dyn_ProfileNode_AppendChild_00C50390
+    push(c, game::exe::var::text::SAPSort);  // "SAPSort"
+    enter(c, esp, game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x1AE);  // Dyn_ProfileNode_AppendChild_00C50390
     memory<u32>(ebp) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
 atC5AA66:
     ebp = memory<u32>(ebp);
     ecx = memory<u32>(eax + 4);
@@ -169,7 +169,7 @@ atC5AA66:
     push(c, 0);
     push(c, eax);
     memory<u32>(esp + 0x24) = edx;
-    enter(c, esp, 0xBF79F0u, 0xC5AA9Au);  // _memset
+    enter(c, esp, game::exe::fn::other::memset, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x1EA);  // _memset
     esp += 0xCu;
     ecx = 0;
     if (s32(ebx) <= 0) goto atC5AB0E;
@@ -319,7 +319,7 @@ atC5AC80:
     edx = edx - memory<u32>(esp + 0x54) - u32(carry);
     { const u32 left = memory<u32>(ebp + 0x38), right = eax, result = u32(left + right); memory<u32>(ebp + 0x38) = result; carry = result < left; }
     memory<u32>(ebp + 0x30) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     memory<u32>(ebp + 0x3C) = memory<u32>(ebp + 0x3C) + edx + u32(carry);
     memory<u32>(ebp + 0x34) = edx;
     memory<u32>(ebp + 0x40) += 1;
@@ -329,10 +329,10 @@ atC5AC80:
     memory<u32>(eax + 4) = esi;
     if (memory<u32>(ebp) != 0) goto atC5ACC4;
     push(c, 0xAu);
-    push(c, 0xD79C88u);  // "SAPSweep"
-    enter(c, esp, 0xC50390u, 0xC5ACBCu);  // Dyn_ProfileNode_AppendChild_00C50390
+    push(c, game::exe::var::text::SAPSweep);  // "SAPSweep"
+    enter(c, esp, game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x40C);  // Dyn_ProfileNode_AppendChild_00C50390
     memory<u32>(ebp) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
 atC5ACC4:
     ebp = memory<u32>(ebp);
     edx = memory<u32>(eax + 4);
@@ -357,17 +357,17 @@ atC5ACF8:
     memory<u32>(esp + 0x40) = x0.u[0];
     memory<u32>(esp + 0x28) = ebp;
     if (less || zero) goto atC5B0C4;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
 atC5AD30:
     { const u32 left = memory<u32>(eax + 0x38), right = 0, result = u32(left - right); zero = result == 0; }
     ebx = eax + 0x38;
     if (!zero) goto atC5AD4F;
     esi = memory<u32>(eax + 4);
     push(c, 0xBu);
-    push(c, 0xD79C94u);  // "SAPObjectNum"
-    enter(c, esp, 0xC50390u, 0xC5AD48u);  // Dyn_ProfileNode_AppendChild_00C50390
+    push(c, game::exe::var::text::SAPObjectNum);  // "SAPObjectNum"
+    enter(c, esp, game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x498);  // Dyn_ProfileNode_AppendChild_00C50390
     memory<u32>(ebx) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
 atC5AD4F:
     ecx = memory<u32>(ebx);
     edx = memory<u32>(eax + 4);
@@ -397,7 +397,7 @@ atC5AD4F:
     fpu[0] = fpu.add(fpu[0], memory<float>(ebx + 8));
     memory<float>(esp + 0x20) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x1C));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x1C) = float(fpu.pop());
@@ -432,7 +432,7 @@ atC5AD4F:
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x40));
     memory<float>(esp + 0x40) = float(fpu.pop());
     if (!less) goto atC5B083;
-    edx = memory<u32>(0x109E9F8u);
+    edx = memory<u32>(game::exe::var::data::data_109E9F8);
 atC5AE30:
     esi = memory<u32>(esp + 0x18);
     eax = memory<u32>(edi + 4);
@@ -450,9 +450,9 @@ atC5AE30:
     if (!zero) goto atC5AE77;
     esi = memory<u32>(edx + 4);
     push(c, 0xCu);
-    push(c, 0xD79CA4u);  // "SAPPossiblePairNum"
-    enter(c, esp, 0xC50390u, 0xC5AE6Eu);  // Dyn_ProfileNode_AppendChild_00C50390
-    edx = memory<u32>(0x109E9F8u);
+    push(c, game::exe::var::text::SAPPossiblePairNum);  // "SAPPossiblePairNum"
+    enter(c, esp, game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x5BE);  // Dyn_ProfileNode_AppendChild_00C50390
+    edx = memory<u32>(game::exe::var::data::data_109E9F8);
     memory<u32>(ebp) = eax;
 atC5AE77:
     ebp = memory<u32>(ebp);
@@ -496,18 +496,18 @@ atC5AE77:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (!carry && !zero) goto atC5B03C;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     { const u32 left = memory<u32>(eax + 0x40), right = 0, result = u32(left - right); zero = result == 0; }
     ecx = eax + 0x40;
     memory<u32>(esp + 0x14) = ecx;
     if (!zero) goto atC5AF2B;
     esi = memory<u32>(eax + 4);
     push(c, 0xDu);
-    push(c, 0xD79CB8u);  // "SAPPairNum"
-    enter(c, esp, 0xC50390u, 0xC5AF1Eu);  // Dyn_ProfileNode_AppendChild_00C50390
+    push(c, game::exe::var::text::SAPPairNum);  // "SAPPairNum"
+    enter(c, esp, game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x66E);  // Dyn_ProfileNode_AppendChild_00C50390
     edx = memory<u32>(esp + 0x14);
     memory<u32>(edx) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     ecx = edx;
 atC5AF2B:
     esi = memory<u32>(ecx);
@@ -538,7 +538,7 @@ atC5AF7D:
     edx = eax * 8;
     push(c, edx);
     memory<u32>(edi + 0x24) = eax;
-    enter(c, esp, 0xBF55BEu, 0xC5AF99u);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x6E9);  // operator_new
     memory<u32>(esp + 0x18) = eax;
     eax = 0;
     esp += 4;
@@ -562,7 +562,7 @@ atC5AFD6:
     eax = memory<u32>(edi + 0x1C);
     if (eax == 0) goto atC5AFE6;
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0xC5AFE3u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3 + 0x733);  // _free_00bf6989
     esp += 4;
 atC5AFE6:
     eax = memory<u32>(esp + 0x14);
@@ -583,7 +583,7 @@ atC5B007:
     edx = edx - memory<u32>(esp + 0x9C) - u32(carry);
     { const u32 left = memory<u32>(esi + 0x38), right = eax, result = u32(left + right); memory<u32>(esi + 0x38) = result; carry = result < left; }
     memory<u32>(esi + 0x30) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     memory<u32>(esi + 0x3C) = memory<u32>(esi + 0x3C) + edx + u32(carry);
     memory<u32>(esi + 0x34) = edx;
     memory<u32>(esi + 0x40) += 1;
@@ -601,7 +601,7 @@ atC5B03C:
     memory<u32>(ebp + 0x34) = edx;
     memory<u32>(ebp + 0x3C) = memory<u32>(ebp + 0x3C) + edx + u32(carry);
     memory<u32>(ebp + 0x40) += 1;
-    edx = memory<u32>(0x109E9F8u);
+    edx = memory<u32>(game::exe::var::data::data_109E9F8);
     eax = memory<u32>(edx + 4);
     ecx = memory<u32>(eax);
     eax = memory<u32>(esp + 0x18);
@@ -619,7 +619,7 @@ atC5B083:
     edx = edx - memory<u32>(esp + 0x6C) - u32(carry);
     { const u32 left = memory<u32>(ecx + 0x38), right = eax, result = u32(left + right); memory<u32>(ecx + 0x38) = result; carry = result < left; }
     memory<u32>(ecx + 0x30) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     memory<u32>(ecx + 0x3C) = memory<u32>(ecx + 0x3C) + edx + u32(carry);
     memory<u32>(ecx + 0x34) = edx;
     memory<u32>(ecx + 0x40) += 1;
@@ -673,7 +673,7 @@ atC5B12A:
     memory<u32>(eax + 0x34) = edx;
     memory<u32>(eax + 0x3C) = memory<u32>(eax + 0x3C) + edx + u32(carry);
     memory<u32>(eax + 0x40) += 1;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     ecx = memory<u32>(eax + 4);
     edx = memory<u32>(ecx);
     ecx = memory<u32>(esp + 0x10B0);
@@ -688,7 +688,7 @@ atC5B12A:
 }
 
 x32::Rep rows[] = {
-    {0xC5A8B0, "lanec_physics", "Dyn_SAPRadixBroadPhaseManager_vslot3", enter_C5A8B0},
+    {s32(game::exe::fn::other::Dyn_SAPRadixBroadPhaseManager_vslot3), "lanec_physics", "Dyn_SAPRadixBroadPhaseManager_vslot3", enter_C5A8B0},
 };
 const bool installed = install(rows);
 }  // namespace

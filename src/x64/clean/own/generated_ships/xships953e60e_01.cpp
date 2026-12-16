@@ -13,7 +13,7 @@ bool Unit_QueryInferiorFailure(DummyTargetVehicle* self, Object_2* object, u32, 
 }
 
 x32::Rep rows[] = {
-    {0x953E60, "auto_ships", "Unit_QueryInferiorFailure", GAME_MEMBER(Unit_QueryInferiorFailure)},
+    {EXE_ROW(fn::failure::unitHasFailure), "auto_ships", "Unit_QueryInferiorFailure", GAME_MEMBER(Unit_QueryInferiorFailure)},
 };
 const bool installed = install(rows);
 }  // namespace

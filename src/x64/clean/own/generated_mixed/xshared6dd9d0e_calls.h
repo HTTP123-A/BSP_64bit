@@ -5,23 +5,23 @@
 #include "xshared6dd9d0e_types.h"
 
 namespace game::xshared6dd9d0e {
-constexpr u32 kTable_MarkerManager = 0xCF8FF8;   // table of functions
-constexpr u32 kTable_SessionMessage = 0xCF9324;   // table of functions
+constexpr u32 kTable_MarkerManager = game::exe::var::rdata::rdata_CF8FF8;   // table of functions
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_CF9324;   // table of functions
 namespace exe {
-inline Battleship* operator_new(Word a1) { return call<Battleship*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline s32 function_6DA090(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x6DA090, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_6DB970(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x6DB970, self, {a1, a2, a3, a4, a5}); }
-inline s32 MarkerManager_RemoveGuiHighlight(Word self, Word a1) { return call<s32>(0x6DC5A0, self, {a1}); }
-inline s32 function_6DD9D0(Word self, Word a1) { return callVia<s32>(k3_006DD9D0, 0x6DD9D0, self, {a1}); }
-inline s32 function_6DDF00(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x6DDF00, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_6DE300(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x6DE300, self, {a1, a2, a3, a4, a5}); }
-inline Unit* Battleship_Construct(Word self, Word a1) { return call<Unit*>(0x6DFC90, self, {a1}); }
-inline s32 Gun_Destruct(Word self) { return call<s32>(0x72D950, self); }
-inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, 0x7668E0, self); }
-inline s32 UnitVehicleBase_Destruct(Word self) { return call<s32>(0x81F3A0, self); }
-inline s32 Unit_SetVehicleClass(Word self, Word a1) { return callVia<s32>(k3_009553D0, 0x9553D0, self, {a1}); }
+inline Battleship* operator_new(Word a1) { return call<Battleship*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 function_6DA090(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_6DA090, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_6DB970(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_6DB970, self, {a1, a2, a3, a4, a5}); }
+inline s32 MarkerManager_RemoveGuiHighlight(Word self, Word a1) { return call<s32>(game::exe::fn::markerManager::removeGuiHighlight, self, {a1}); }
+inline s32 function_6DD9D0(Word self, Word a1) { return callVia<s32>(k3_006DD9D0, game::exe::fn::shared::fn_6DD9D0, self, {a1}); }
+inline s32 function_6DDF00(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_6DDF00, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_6DE300(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_6DE300, self, {a1, a2, a3, a4, a5}); }
+inline Unit* Battleship_Construct(Word self, Word a1) { return call<Unit*>(game::exe::fn::ships::BSP_Battleship_Construct, self, {a1}); }
+inline s32 Gun_Destruct(Word self) { return call<s32>(game::exe::fn::weapons::BSP_Gun_Destruct, self); }
+inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, game::exe::fn::other::BSP_NetEntityCreateMessage_Destruct, self); }
+inline s32 UnitVehicleBase_Destruct(Word self) { return call<s32>(game::exe::fn::unitLife::destructShip, self); }
+inline s32 Unit_SetVehicleClass(Word self, Word a1) { return callVia<s32>(k3_009553D0, game::exe::fn::unit::setVehicleClass, self, {a1}); }
 }
 }

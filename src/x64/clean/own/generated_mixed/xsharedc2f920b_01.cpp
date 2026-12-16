@@ -16,30 +16,30 @@ void enter_C2F920(Cpu& c) {
     edi = eax;
     word8 = 0x2Du;
     wordC = edi;
-    enter(c, entry - 0xC, 0xBF86F0u, 0xC2F92Bu);  // _strchr
+    enter(c, entry - 0xC, game::exe::fn::other::strchr, game::exe::fn::shared::fn_C2F920 + 0xB);  // _strchr
     if (eax == 0) goto atC2F935;
     edi = eax + 1;
 atC2F935:
-    word8 = 0xCE7890u;
-    wordC = 0xCE3A70u;
+    word8 = game::exe::var::rdata::rdata_CE7890;
+    wordC = game::exe::var::strings::dot;
     edx = edi;
     ecx = esi;
-    enter(c, entry - 0xC, 0xA6A820u, 0xC2F948u);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_A6A820, game::exe::fn::shared::fn_C2F920 + 0x28);
     word8 = eax;
-    wordC = 0xD79940u;  // "luaopen_%s"
+    wordC = game::exe::var::text::luaopen_s;  // "luaopen_%s"
     word10 = esi;
-    enter(c, entry - 0x10, 0xA67AF0u, 0xC2F954u);
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A67AF0, game::exe::fn::shared::fn_C2F920 + 0x34);
+    edx = u32(-2);
     ecx = esi;
     edi = eax;
-    enter(c, entry - 4, 0xA67430u, 0xC2F965u);
+    enter(c, entry - 4, game::exe::fn::other::fn_A67430, game::exe::fn::shared::fn_C2F920 + 0x45);
     eax = edi;
     edi = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xC2F920, "auto_mixed", "sub_C2F920", enter_C2F920},
+    {s32(game::exe::fn::shared::fn_C2F920), "auto_mixed", "sub_C2F920", enter_C2F920},
 };
 const bool installed = install(rows);
 }  // namespace

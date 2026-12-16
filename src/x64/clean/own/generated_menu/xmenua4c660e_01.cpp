@@ -10,8 +10,8 @@ namespace {
 // to polish: 3 places without a name
 MovieDecoder* MovieDecoder_Construct(MovieDecoder* self, s32 arg1) {
     if (arg1 != 0) {
-        self->vtable.address = addressOf(pointer<Object_3>(0xD24DE8));
-        self->movie.field_0 = 0xd24de0;
+        self->vtable.address = addressOf(pointer<Object_3>(game::exe::var::rdata::rdata_D24DE8));
+        self->movie.field_0 = game::exe::var::rdata::rdata_D24DE0;
         exe::MovieDecoder_ConstructState(advance(self, 16));
     }
     exe::MovieFileBase_Construct(self, 0);
@@ -84,7 +84,7 @@ s32 MovieDecoder_ApplyVolume_VtordispThunk(MovieDecoder* self, s32 arg1) {
 // to polish: 3 places without a name
 MovieFileBase* MovieFileBase_Construct(MovieFileBase* self, s32 constructVbase) {
     if (constructVbase != 0) {
-        self->field_0.address = addressOf(pointer<Object_5>(0xD24E38));
+        self->field_0.address = addressOf(pointer<Object_5>(game::exe::var::rdata::rdata_D24E38));
         exe::MovieDecoder_ConstructState(advance(self, 8));
     }
     at<s32>(self, self->field_0->field_4) = kTable_MovieFileBase;
@@ -94,17 +94,17 @@ MovieFileBase* MovieFileBase_Construct(MovieFileBase* self, s32 constructVbase) 
 }
 
 x32::Rep rows[] = {
-    {0xA4C660, "auto_menu", "MovieDecoder_Construct", GAME_MEMBER(MovieDecoder_Construct)},
-    {0xA4C720, "auto_menu", "MovieDecoder_SetLoop", GAME_MEMBER(MovieDecoder_SetLoop)},
-    {0xA4C750, "auto_menu", "MovieDecoder_GetFieldMinus8", GAME_MEMBER(MovieDecoder_GetFieldMinus8)},
-    {0xA4C770, "auto_menu", "MovieDecoder_DestructBases", GAME_MEMBER(MovieDecoder_DestructBases)},
-    {0xA4C7E0, "auto_menu", "MovieDecoder_ReturnFalse_VtordispThunk", GAME_STDCALL(MovieDecoder_ReturnFalse_VtordispThunk)},
-    {0xA4C7F0, "auto_menu", "MovieDecoder_DecodeFrame_VtordispThunk", GAME_MEMBER(MovieDecoder_DecodeFrame_VtordispThunk)},
-    {0xA4C810, "auto_menu", "MovieDecoder_GetFieldMinus8_VtordispThunk", GAME_MEMBER(MovieDecoder_GetFieldMinus8_VtordispThunk)},
-    {0xA4C820, "auto_menu", "MovieDecoder_ScalarDelete_VtordispThunk", GAME_MEMBER(MovieDecoder_ScalarDelete_VtordispThunk)},
-    {0xA4C840, "auto_menu", "MovieDecoder_SetFieldMinus8_VtordispThunk", GAME_MEMBER(MovieDecoder_SetFieldMinus8_VtordispThunk)},
-    {0xA4C850, "auto_menu", "MovieDecoder_ApplyVolume_VtordispThunk", GAME_MEMBER(MovieDecoder_ApplyVolume_VtordispThunk)},
-    {0xA4C8B0, "auto_menu", "MovieFileBase_Construct", GAME_MEMBER(MovieFileBase_Construct)},
+    {EXE_ROW(fn::other::BSP_MovieDecoder_Construct), "auto_menu", "MovieDecoder_Construct", GAME_MEMBER(MovieDecoder_Construct)},
+    {EXE_ROW(fn::menu::MovieDecoder_SetLoop), "auto_menu", "MovieDecoder_SetLoop", GAME_MEMBER(MovieDecoder_SetLoop)},
+    {EXE_ROW(fn::other::BSP_MovieDecoder_GetFieldMinus8), "auto_menu", "MovieDecoder_GetFieldMinus8", GAME_MEMBER(MovieDecoder_GetFieldMinus8)},
+    {EXE_ROW(fn::menu::MovieDecoder_DestructBases), "auto_menu", "MovieDecoder_DestructBases", GAME_MEMBER(MovieDecoder_DestructBases)},
+    {EXE_ROW(fn::menu::MovieDecoder_ReturnFalse_VtordispThunk), "auto_menu", "MovieDecoder_ReturnFalse_VtordispThunk", GAME_STDCALL(MovieDecoder_ReturnFalse_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieDecoder_DecodeFrame_VtordispThunk), "auto_menu", "MovieDecoder_DecodeFrame_VtordispThunk", GAME_MEMBER(MovieDecoder_DecodeFrame_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieDecoder_GetFieldMinus8_VtordispThunk), "auto_menu", "MovieDecoder_GetFieldMinus8_VtordispThunk", GAME_MEMBER(MovieDecoder_GetFieldMinus8_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieDecoder_ScalarDelete_VtordispThunk), "auto_menu", "MovieDecoder_ScalarDelete_VtordispThunk", GAME_MEMBER(MovieDecoder_ScalarDelete_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieDecoder_SetFieldMinus8_VtordispThunk), "auto_menu", "MovieDecoder_SetFieldMinus8_VtordispThunk", GAME_MEMBER(MovieDecoder_SetFieldMinus8_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieDecoder_ApplyVolume_VtordispThunk), "auto_menu", "MovieDecoder_ApplyVolume_VtordispThunk", GAME_MEMBER(MovieDecoder_ApplyVolume_VtordispThunk)},
+    {EXE_ROW(fn::other::BSP_MovieFileBase_Construct), "auto_menu", "MovieFileBase_Construct", GAME_MEMBER(MovieFileBase_Construct)},
 };
 extern "C" const x32::Fn k3a_00A4C660 = GAME_MEMBER(MovieDecoder_Construct); extern "C" void k3_00A4C660(x32::Cpu& c) { k3a_00A4C660(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4C8B0 = GAME_MEMBER(MovieFileBase_Construct); extern "C" void k3_00A4C8B0(x32::Cpu& c) { k3a_00A4C8B0(c); }   // K3 direct target

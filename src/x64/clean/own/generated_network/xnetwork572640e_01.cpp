@@ -50,7 +50,7 @@ void enter_5727F0(Cpu& c) {
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &wordC8 = memory<u32>(entry - 0xC8);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC6F078u;
+    word8 = game::exe::fn::eh::TMPL_SessionRecordHeap_AdjustHeap_005727f0;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -75,7 +75,7 @@ at572826:
     word24 = ecx;
     word28 = eax;
     ecx = entry + 0xA8;
-    enter(c, entry - 0x28, 0x56A870u, 0x572842u);  // SessionRecord_LessBySortKey
+    enter(c, entry - 0x28, game::exe::fn::network::BSP_SessionRecord_LessBySortKey, game::exe::fn::network::TMPL_SessionRecordHeap_AdjustHeap_005727f0 + 0x52);  // SessionRecord_LessBySortKey
     if (u8(eax) == 0) goto at572849;
     esi -= 1;
 at572849:
@@ -86,7 +86,7 @@ at572849:
     ecx = ecx << 5;
     word24 = edx;
     ecx += ebx;
-    enter(c, entry - 0x24, 0x571A20u, 0x57285Fu);  // SessionRecord_Assign
+    enter(c, entry - 0x24, game::exe::fn::network::BSP_SessionRecord_Assign, game::exe::fn::network::TMPL_SessionRecordHeap_AdjustHeap_005727f0 + 0x6F);  // SessionRecord_Assign
     edi = esi;
     esi = esi + esi + 2;
     { const u32 left = esi, right = ebp, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
@@ -100,7 +100,7 @@ at572869:
     ecx = edi + edi * 4;
     ecx = ecx << 5;
     ecx += ebx;
-    enter(c, entry - 0x24, 0x571A20u, 0x572887u);  // SessionRecord_Assign
+    enter(c, entry - 0x24, game::exe::fn::network::BSP_SessionRecord_Assign, game::exe::fn::network::TMPL_SessionRecordHeap_AdjustHeap_005727f0 + 0x97);  // SessionRecord_Assign
     edi = ebp - 1;
 at57288A:
     edx = arg42;
@@ -109,16 +109,16 @@ at57288A:
     ecx = (entry - 0xC4);
     arg42 = (entry - 0xC4);
     wordC8 = eax;
-    enter(c, entry - 0xC8, 0x570A30u, 0x5728AEu);  // SessionRecord_CopyConstruct
+    enter(c, entry - 0xC8, game::exe::fn::network::BSP_SessionRecord_CopyConstruct, game::exe::fn::network::TMPL_SessionRecordHeap_AdjustHeap_005727f0 + 0xBE);  // SessionRecord_CopyConstruct
     ecx = word10;
     wordC8 = ecx;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0xC8, 0x571C30u, 0x5728BFu);  // TMPL_SessionRecordHeap_PushHeap_00571c30
+    enter(c, entry - 0xC8, game::exe::fn::network::TMPL_SessionRecordHeap_PushHeap_00571c30, game::exe::fn::network::TMPL_SessionRecordHeap_AdjustHeap_005727f0 + 0xCF);  // TMPL_SessionRecordHeap_PushHeap_00571c30
     if (arg10 < 8) goto at5728D3;
     edx = arg5;
     word24 = edx;
-    enter(c, entry - 0x24, 0xBF65ACu, 0x5728D0u);  // _free
+    enter(c, entry - 0x24, game::exe::fn::ship::deleteSlot, game::exe::fn::network::TMPL_SessionRecordHeap_AdjustHeap_005727f0 + 0xE0);  // _free
 at5728D3:
     ecx = wordC;
     edi = word20;
@@ -264,18 +264,18 @@ Object_4* function_573490(SessionRecordVector* self, Object_4* object, s32 arg2,
 }
 
 x32::Rep rows[] = {
-    {0x572640, "auto_network", "function_572640", GAME_CDECL(function_572640)},
-    {0x572670, "auto_network", "TMPL_SessionRecord_CopyRet", GAME_CDECL(TMPL_SessionRecord_CopyRet)},
-    {0x572720, "auto_network", "TMPL_SessionRecord_CopyBackwardRet", GAME_CDECL(TMPL_SessionRecord_CopyBackwardRet)},
-    {0x572790, "auto_network", "TMPL_SessionRecord_Med3", GAME_REGISTERS(TMPL_SessionRecord_Med3)},
-    {0x5727F0, "auto_network", "TMPL_SessionRecordHeap_AdjustHeap", enter_5727F0},
-    {0x5729B0, "auto_network", "TMPL_SessionRecordHeap_PopHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_PopHeap)},
-    {0x573030, "auto_network", "TMPL_SessionRecord_Median", GAME_REGISTERS(TMPL_SessionRecord_Median)},
-    {0x5730E0, "auto_network", "TMPL_SessionRecordHeap_MakeHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_MakeHeap)},
-    {0x573220, "auto_network", "SessionRecordVector_Erase", GAME_MEMBER(SessionRecordVector_Erase)},
-    {0x5732C0, "auto_network", "function_5732C0", GAME_MEMBER(function_5732C0)},
-    {0x573410, "auto_network", "function_573410", GAME_MEMBER(function_573410)},
-    {0x573490, "auto_network", "function_573490", GAME_MEMBER(function_573490)},
+    {EXE_ROW(fn::network::fn_572640), "auto_network", "function_572640", GAME_CDECL(function_572640)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_CopyRet_00572670), "auto_network", "TMPL_SessionRecord_CopyRet", GAME_CDECL(TMPL_SessionRecord_CopyRet)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_CopyBackwardRet), "auto_network", "TMPL_SessionRecord_CopyBackwardRet", GAME_CDECL(TMPL_SessionRecord_CopyBackwardRet)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_Med3_00572790), "auto_network", "TMPL_SessionRecord_Med3", GAME_REGISTERS(TMPL_SessionRecord_Med3)},
+    {s32(game::exe::fn::network::TMPL_SessionRecordHeap_AdjustHeap_005727f0), "auto_network", "TMPL_SessionRecordHeap_AdjustHeap", enter_5727F0},
+    {EXE_ROW(fn::network::TMPL_SessionRecordHeap_PopHeap_005729b0), "auto_network", "TMPL_SessionRecordHeap_PopHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_PopHeap)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_Median_00573030), "auto_network", "TMPL_SessionRecord_Median", GAME_REGISTERS(TMPL_SessionRecord_Median)},
+    {EXE_ROW(fn::network::TMPL_SessionRecordHeap_MakeHeap_005730e0), "auto_network", "TMPL_SessionRecordHeap_MakeHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_MakeHeap)},
+    {EXE_ROW(fn::network::BSP_SessionRecordVector_Erase), "auto_network", "SessionRecordVector_Erase", GAME_MEMBER(SessionRecordVector_Erase)},
+    {EXE_ROW(fn::network::fn_5732C0), "auto_network", "function_5732C0", GAME_MEMBER(function_5732C0)},
+    {EXE_ROW(fn::network::fn_573410), "auto_network", "function_573410", GAME_MEMBER(function_573410)},
+    {EXE_ROW(fn::network::fn_573490), "auto_network", "function_573490", GAME_MEMBER(function_573490)},
 };
 extern "C" const x32::Fn k3a_00572640 = GAME_CDECL(function_572640); extern "C" void k3_00572640(x32::Cpu& c) { k3a_00572640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00572670 = GAME_CDECL(TMPL_SessionRecord_CopyRet); extern "C" void k3_00572670(x32::Cpu& c) { k3a_00572670(c); }   // K3 direct target

@@ -14,7 +14,7 @@ void function_421470(s32 value, s32 extra, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x421470, "auto_mission", "function_421470", GAME_REGISTERS(function_421470)},
+    {EXE_ROW(fn::mission::fn_421470), "auto_mission", "function_421470", GAME_REGISTERS(function_421470)},
 };
 extern "C" const x32::Fn k3a_00421470 = GAME_REGISTERS(function_421470); extern "C" void k3_00421470(x32::Cpu& c) { k3a_00421470(c); }   // K3 direct target
 const bool installed = install(rows);

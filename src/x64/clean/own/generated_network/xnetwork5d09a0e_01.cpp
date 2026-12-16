@@ -14,9 +14,9 @@ void MultiChatScreen_FormatMessageRow(GuiText* guiText, Object_2* object, s32 ar
     }
     else {
         WideString wideString2{};
-        exe::WideString_ConstructFromWide(&wideString2, 0xcf1a84);
+        exe::WideString_ConstructFromWide(&wideString2, s32(game::exe::var::rdata::rdata_CF1A84));
         s32 value_4 = object->field_4;
-        if (value_4 == 0) value_4 = 0xe19530;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_E19530;
         Object_4 local{};
         Object_4 local2{};
         WideString wideString3{};
@@ -68,7 +68,7 @@ void MultiChatScreen_SendCurrentLine(MultiChatScreen* self) {
         value = 1;
     }
     String string{};
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* soundRequestQueue2 = g_E188A8.get();
     auto* object = soundRequestQueue2->items_18CC[s32(soundRequestQueue2->items_18CC[8].address)].get();
     const s32 value_80 = object->field_80;
@@ -80,7 +80,7 @@ void MultiChatScreen_SendCurrentLine(MultiChatScreen* self) {
     string.destroy();
     exe::NativeString_Resize(string2, 0, 0);
     auto* characters = string2->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string2->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string2->length));
     self->field_28 = 0;
     exe::MultiChatScreen_RefreshModeLabel(self);
 }
@@ -243,16 +243,16 @@ void enter_5D10F0(Cpu& c) {
     ecx = entry - 8;
     word8 = ebx;
     word4 = ebx;
-    enter(c, entry - 0x20, 0x41DD40u, 0x5D110Fu);  // NativeString_Resize
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::camera::BSP_MultiChatScreen_SubmitInput + 0x1F);  // NativeString_Resize
     esi = word4;
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     edi = word8;
     if (zero) goto at5D112D;
     eax = edi + 1;
     word1C = eax;
-    word20 = 0xCE3A0Cu;
+    word20 = game::exe::var::strings::empty;
     word24 = esi;
-    enter(c, entry - 0x24, 0xBF7680u, 0x5D112Au);  // _memcpy
+    enter(c, entry - 0x24, game::exe::fn::other::memcpy, game::exe::fn::camera::BSP_MultiChatScreen_SubmitInput + 0x3A);  // _memcpy
 at5D112D:
     if (memory<u32>(ebp + 0x18) != ebx) goto at5D113A;
     eax = edi;
@@ -267,7 +267,7 @@ at5D1145:
     ecx = memory<u32>(ebp + 0x1C);
     word1C = esi;
     word20 = ecx;
-    enter(c, entry - 0x20, 0xBF7FBFu, 0x5D114Fu);  // __stricmp
+    enter(c, entry - 0x20, game::exe::fn::other::stricmp, game::exe::fn::camera::BSP_MultiChatScreen_SubmitInput + 0x5F);  // __stricmp
 at5D1152:
     setLow(ebx, (eax != ebx) ? 1 : 0);
     if (esi == 0) goto at5D116E;
@@ -275,9 +275,9 @@ at5D1152:
     edi += 1;
     word20 = edi;
     word24 = esi;
-    enter(c, entry - 0x24, 0x419CC0u, 0x5D1167u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x24, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_MultiChatScreen_SubmitInput + 0x77);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x24, 0xBD1510u, 0x5D116Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_MultiChatScreen_SubmitInput + 0x7E);  // SizedStoragePool_ReturnBlock
 at5D116E:
     { const u8 result = u8(u8(ebx)); zero = result == 0; }
     edi = word18;
@@ -286,7 +286,7 @@ at5D116E:
     ecx = ebp - 8;
     ebp = word10;
     ebx = wordC;
-    { leaveTo(c, entry, 0x5D0B10u); return; }  // MultiChatScreen_SendCurrentLine
+    { leaveTo(c, entry, game::exe::fn::other::BSP_MultiChatScreen_SendCurrentLine); return; }  // MultiChatScreen_SendCurrentLine
 at5D1181:
     ebp = word10;
     ebx = wordC;
@@ -415,7 +415,7 @@ Object_12* MultiChatScreen_LoadLayout(MultiChatScreen* self) {
     auto* string2 = &self->field_20;
     exe::NativeString_Resize(string2, 0, 0);
     auto* characters = string2->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string2->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string2->length));
     self->field_40 = 0;
     callVirtual(self->guiWidget_44.get(), 13 /* SetVisible */, {0});
     callVirtual(self->guiWidget_48.get(), 13 /* SetVisible */, {0});
@@ -676,18 +676,18 @@ void PromptResult_LeaveMultiMenu(PromptResult* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5D09A0, "auto_network", "MultiChatScreen_FormatMessageRow", GAME_STDCALL(MultiChatScreen_FormatMessageRow)},
-    {0x5D0B10, "auto_network", "MultiChatScreen_SendCurrentLine", GAME_MEMBER(MultiChatScreen_SendCurrentLine)},
-    {0x5D0C60, "auto_network", "MultiChatScreen_RebuildMessageRows", GAME_MEMBER(MultiChatScreen_RebuildMessageRows)},
-    {0x5D1000, "auto_network", "MultiChatScreen_SetTeamOnly", GAME_MEMBER(MultiChatScreen_SetTeamOnly)},
-    {0x5D1020, "auto_network", "MultiChatScreen_ClampInputLength", GAME_MEMBER(MultiChatScreen_ClampInputLength)},
-    {0x5D10F0, "auto_network", "MultiChatScreen_SubmitInput", enter_5D10F0},
-    {0x5D11F0, "auto_network", "MultiChatScreen_SetChatMode", GAME_MEMBER(MultiChatScreen_SetChatMode)},
-    {0x5D1460, "auto_network", "MultiChatScreen_OnKey", GAME_MEMBER(MultiChatScreen_OnKey)},
-    {0x5D14B0, "auto_network", "MultiChatScreen_OnOpenRequest", GAME_MEMBER(MultiChatScreen_OnOpenRequest)},
-    {0x5D14D0, "auto_network", "MultiChatScreen_LoadLayout", GAME_MEMBER(MultiChatScreen_LoadLayout)},
-    {0x5D18A0, "auto_network", "MultiChatScreen_Update", GAME_MEMBER(MultiChatScreen_Update)},
-    {0x5D3410, "auto_network", "PromptResult_LeaveMultiMenu", GAME_MEMBER(PromptResult_LeaveMultiMenu)},
+    {EXE_ROW(fn::other::BSP_MultiChatScreen_FormatMessageRow), "auto_network", "MultiChatScreen_FormatMessageRow", GAME_STDCALL(MultiChatScreen_FormatMessageRow)},
+    {EXE_ROW(fn::other::BSP_MultiChatScreen_SendCurrentLine), "auto_network", "MultiChatScreen_SendCurrentLine", GAME_MEMBER(MultiChatScreen_SendCurrentLine)},
+    {EXE_ROW(fn::other::BSP_MultiChatScreen_RebuildMessageRows), "auto_network", "MultiChatScreen_RebuildMessageRows", GAME_MEMBER(MultiChatScreen_RebuildMessageRows)},
+    {EXE_ROW(fn::other::BSP_MultiChatScreen_SetTeamOnly), "auto_network", "MultiChatScreen_SetTeamOnly", GAME_MEMBER(MultiChatScreen_SetTeamOnly)},
+    {EXE_ROW(fn::network::MultiChatScreen_ClampInputLength), "auto_network", "MultiChatScreen_ClampInputLength", GAME_MEMBER(MultiChatScreen_ClampInputLength)},
+    {s32(game::exe::fn::camera::BSP_MultiChatScreen_SubmitInput), "auto_network", "MultiChatScreen_SubmitInput", enter_5D10F0},
+    {EXE_ROW(fn::other::BSP_MultiChatScreen_SetChatMode), "auto_network", "MultiChatScreen_SetChatMode", GAME_MEMBER(MultiChatScreen_SetChatMode)},
+    {EXE_ROW(fn::network::MultiChatScreen_OnKey), "auto_network", "MultiChatScreen_OnKey", GAME_MEMBER(MultiChatScreen_OnKey)},
+    {EXE_ROW(fn::network::MultiChatScreen_OnOpenRequest), "auto_network", "MultiChatScreen_OnOpenRequest", GAME_MEMBER(MultiChatScreen_OnOpenRequest)},
+    {EXE_ROW(fn::network::MultiChatScreen_LoadLayout), "auto_network", "MultiChatScreen_LoadLayout", GAME_MEMBER(MultiChatScreen_LoadLayout)},
+    {EXE_ROW(fn::network::MultiChatScreen_Update), "auto_network", "MultiChatScreen_Update", GAME_MEMBER(MultiChatScreen_Update)},
+    {EXE_ROW(fn::hud::BSP_PromptResult_LeaveMultiMenu), "auto_network", "PromptResult_LeaveMultiMenu", GAME_MEMBER(PromptResult_LeaveMultiMenu)},
 };
 extern "C" const x32::Fn k3a_005D0C60 = GAME_MEMBER(MultiChatScreen_RebuildMessageRows); extern "C" void k3_005D0C60(x32::Cpu& c) { k3a_005D0C60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D1000 = GAME_MEMBER(MultiChatScreen_SetTeamOnly); extern "C" void k3_005D1000(x32::Cpu& c) { k3a_005D1000(c); }   // K3 direct target

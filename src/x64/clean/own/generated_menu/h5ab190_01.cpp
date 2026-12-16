@@ -165,7 +165,7 @@ void HudMapScreen_Register(HudMapScreen* self) {
             while (next) {
                 nameHeader = exe::Node_GetNameHeader(next);
                 value_4 = nameHeader->field_4;
-                if (value_4 == 0) value_4 = 0xe1952d;
+                if (value_4 == 0) value_4 = game::exe::var::data::data_E1952D;
                 exe::function_4254B0(kText_Terrain_child_s, value_4);
                 next = next->next.get();
             }
@@ -723,7 +723,7 @@ void HudMapScreen_Register(HudMapScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5AB190, "auto_menu", "HudMapScreen_Register", GAME_MEMBER(HudMapScreen_Register)},
+    {EXE_ROW(fn::menu::HudMapScreen_Register), "auto_menu", "HudMapScreen_Register", GAME_MEMBER(HudMapScreen_Register)},
 };
 const bool installed = install(rows);
 }  // namespace

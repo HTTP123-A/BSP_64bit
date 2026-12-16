@@ -88,7 +88,7 @@ void enter_49A580(Cpu& c) {
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word7C = memory<u32>(entry - 0x7C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC632A6u;
+    word8 = game::exe::fn::eh::BSP_PlaneDebrisSpawner_Destruct;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -97,11 +97,11 @@ void enter_49A580(Cpu& c) {
     word20 = esi;
     word24 = edi;
     word10 = ecx;
-    memory<u32>(ecx) = 0xCE6830u;
+    memory<u32>(ecx) = game::exe::var::rdata::rdata_CE6830;
     { const u8 left = memory<u8>(ecx + 0x49), right = 0, result = u8(left - right); zero = result == 0; }
     word4 = 2;
     if (zero) goto at49A5BB;
-    memory<u32>(0xE186E8u) -= 1;
+    memory<u32>(game::exe::var::data::data_E186E8) -= 1;
 at49A5BB:
     edi = 0;
     esi = ecx + 0x20;
@@ -130,7 +130,7 @@ at49A5C2:
     eax += edx;
     if (edi < eax) goto at49A611;
 at49A60C:
-    enter(c, entry - 0x24, 0xBF6713u, 0x49A611u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x91);  // LIBCRT_unmatched_00bf6713
 at49A611:
     eax = memory<u32>(esi + 4);
     ebp = memory<u32>(ebx + eax);
@@ -139,10 +139,10 @@ at49A611:
     eax = memory<u32>(edx + 0x114);
     word28 = 0;
     ecx = ebp;
-    enter(c, entry - 0x28, eax, 0x49A62Au);
+    enter(c, entry - 0x28, eax, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0xAA);
     word28 = 2;
     ecx = ebp;
-    enter(c, entry - 0x28, 0x926D90u, 0x49A633u);  // MissionEntity_Kill
+    enter(c, entry - 0x28, game::exe::fn::entity::remove, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0xB3);  // MissionEntity_Kill
 at49A633:
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto at49A654;
@@ -156,7 +156,7 @@ at49A633:
     eax += edx;
     if (edi < eax) goto at49A659;
 at49A654:
-    enter(c, entry - 0x24, 0xBF6713u, 0x49A659u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0xD9);  // LIBCRT_unmatched_00bf6713
 at49A659:
     ecx = memory<u32>(esi + 4);
     memory<u32>(ebx + ecx) = 0;
@@ -166,16 +166,16 @@ at49A659:
 at49A66E:
     ebp = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= ebp) goto at49A67B;
-    enter(c, entry - 0x24, 0xBF6713u, 0x49A67Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0xFB);  // LIBCRT_unmatched_00bf6713
 at49A67B:
     edi = memory<u32>(esi + 4);
     { const u32 left = edi, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
     word14 = edi;
     if (carry || zero) goto at49A68C;
-    enter(c, entry - 0x24, 0xBF6713u, 0x49A68Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x10C);  // LIBCRT_unmatched_00bf6713
 at49A68C:
     if (esi == esi) goto at49A695;
-    enter(c, entry - 0x24, 0xBF6713u, 0x49A695u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x115);  // LIBCRT_unmatched_00bf6713
 at49A695:
     if (edi == ebp) goto at49A6DF;
     ebx = memory<u32>(esi + 8);
@@ -200,7 +200,7 @@ at49A6C8:
 at49A6CC:
     word28 = ebp;
     ecx = eax + ebp;
-    enter(c, entry - 0x28, 0x47F930u, 0x49A6D5u);  // Record54_CopyAssign_0047F930
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_Record54_CopyAssign_0047F930, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x155);  // Record54_CopyAssign_0047F930
     ebp += 0x54u;
     if (ebp != ebx) goto at49A6C8;
 at49A6DC:
@@ -210,32 +210,32 @@ at49A6DF:
     ebp = 0;
     word7C = ebp;
     ecx = esi;
-    enter(c, entry - 0x7C, 0x495D40u, 0x49A6F0u);
+    enter(c, entry - 0x7C, game::exe::fn::effects::fn_495D40, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x170);
     ebx = word10;
     edi = ebx + 0x30;
     word14 = edi;
-    memory<u32>(edi) = 0xCE6430u;
+    memory<u32>(edi) = game::exe::var::rdata::rdata_CE6430;
     ecx = memory<u32>(edi + 0x14);
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(3);
     if (zero) goto at49A714;
     edx = edi;
-    enter(c, entry - 0x24, 0x6952A0u, 0x49A714u);  // Observer_UnregisterPair
+    enter(c, entry - 0x24, game::exe::fn::entity::watchEnds, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x194);  // Observer_UnregisterPair
 at49A714:
     ecx = edi;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x24, 0x695870u, 0x49A720u);  // CallbackOwner_Destroy
+    enter(c, entry - 0x24, game::exe::fn::observer::end, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x1A0);  // CallbackOwner_Destroy
     eax = memory<u32>(esi + 4);
     if (eax == ebp) goto at49A730;
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x49A72Du);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x1AD);  // _free
 at49A730:
     ecx = ebx;
     memory<u32>(esi + 4) = ebp;
     memory<u32>(esi + 8) = ebp;
     memory<u32>(esi + 0xC) = ebp;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x24, 0x489DD0u, 0x49A748u);  // ListNode_Destruct
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_ListNode_Destruct, game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct + 0x1C8);  // ListNode_Destruct
     ecx = wordC;
     edi = word24;
     esi = word20;
@@ -276,7 +276,7 @@ void enter_49A760(Cpu& c) {
     u32 &word154 = memory<u32>(entry - 0x154), &word158 = memory<u32>(entry - 0x158), &word15C = memory<u32>(entry - 0x15C), &word160 = memory<u32>(entry - 0x160);
     u32 &word164 = memory<u32>(entry - 0x164), &word1B4 = memory<u32>(entry - 0x1B4);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC632BBu;
+    word8 = game::exe::fn::eh::BSP_PlaneDebris_Spawn;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -288,13 +288,13 @@ void enter_49A760(Cpu& c) {
     word138 = ecx;
     if (!zero) goto at49B1CC;
     memory<u8>(ecx + 0x49) = u8(1);
-    memory<u32>(0xE186E8u) += 1;
+    memory<u32>(game::exe::var::data::data_E186E8) += 1;
     esi = memory<u32>(ecx + 0x44);
     ebx = 0;
     if (esi == ebx) goto at49B1CC;
     if (memory<u8>(esi + 0xC8) != u8(ebx)) goto at49A7B4;
     ecx = esi;
-    enter(c, entry - 0x15C, 0x414DB0u, 0x49A7B4u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x15C, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x54);  // EntityPose_RefreshWorld
 at49A7B4:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x34);
@@ -302,10 +302,10 @@ at49A7B4:
     word160 = ecx;
     ecx = esi;
     edi = esi + 0xCC;
-    enter(c, entry - 0x160, edx, 0x49A7C8u);
+    enter(c, entry - 0x160, edx, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x68);
     ecx = esi;
-    enter(c, entry - 0x15C, 0x47B880u, 0x49A7CFu);  // Unit_UsesSmallTurnRollLimit
-    ecx = memory<u32>(0xE18760u);
+    enter(c, entry - 0x15C, game::exe::fn::planes::turnsWell, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x6F);  // Unit_UsesSmallTurnRollLimit
+    ecx = memory<u32>(game::exe::var::data::data_E18760);
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
     part<u8>(word148, 3) = u8(u8(eax));
     if (!zero) goto at49A7E5;
@@ -313,7 +313,7 @@ at49A7B4:
     word13C = ebp;
     goto at49A7F5;
 at49A7E5:
-    eax = memory<u32>(0xE18764u);
+    eax = memory<u32>(game::exe::var::data::data_E18764);
     eax -= ecx;
     eax = u32(s32(eax) >> 2);
     word13C = eax;
@@ -326,7 +326,7 @@ at49A7F5:
     word164 = ebp;
     ecx = entry - 0x134;
     word4 = ebx;
-    enter(c, entry - 0x164, 0x492210u, 0x49A813u);  // STL_CheckedDwordVector_Resize_00492210
+    enter(c, entry - 0x164, game::exe::fn::other::STL_CheckedDwordVector_Resize_00492210, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0xB3);  // STL_CheckedDwordVector_Resize_00492210
     esi = 0;
     if (s32(ebp) <= s32(ebx)) goto at49A848;
 at49A820:
@@ -337,7 +337,7 @@ at49A820:
     eax = u32(s32(eax) >> 2);
     if (esi < eax) goto at49A83E;
 at49A835:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49A83Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0xDA);  // LIBCRT_unmatched_00bf6713
     ecx = word130;
 at49A83E:
     memory<u32>(ecx + esi * 4) = ebx;
@@ -345,22 +345,22 @@ at49A83E:
     if (s32(esi) < s32(ebp)) goto at49A820;
 at49A848:
     if (part<u8>(word148, 3) == 0) goto at49A86E;
-    eax = memory<u32>(0xE18754u);
+    eax = memory<u32>(game::exe::var::data::data_E18754);
     eax += 1;
     x0.f[0] = float(s32(eax));
     word160 = x0.u[0];
-    x0.f[0] = float(s32(memory<u32>(0xE18758u)));
+    x0.f[0] = float(s32(memory<u32>(game::exe::var::data::data_E18758)));
     goto at49A889;
 at49A86E:
-    ecx = memory<u32>(0xE1874Cu);
+    ecx = memory<u32>(game::exe::var::data::data_E1874C);
     ecx += 1;
     x0.f[0] = float(s32(ecx));
     word160 = x0.u[0];
-    x0.f[0] = float(s32(memory<u32>(0xE18750u)));
+    x0.f[0] = float(s32(memory<u32>(game::exe::var::data::data_E18750)));
 at49A889:
     ecx = 0;
     word164 = x0.u[0];
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49A895u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x135);  // Random_UniformFloatRange
     eax = truncated(fpu.pop());  // to a whole number
     ebp = word138;
     ebp += 0x20u;
@@ -386,7 +386,7 @@ at49A8CB:
     word1B4 = ebx;
     ecx = ebp;
     word10C = ebx;
-    enter(c, entry - 0x1B4, 0x495D40u, 0x49A8E6u);
+    enter(c, entry - 0x1B4, game::exe::fn::effects::fn_495D40, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x186);
     { const u32 left = esi, right = ebx, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
     word11C = esi;
     if (!less) goto at49B1BB;
@@ -412,15 +412,15 @@ at49A91E:
     eax += edx;
     if (word11C < eax) goto at49A946;
 at49A941:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49A946u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x1E6);  // LIBCRT_unmatched_00bf6713
 at49A946:
     esi = memory<u32>(ebp + 4);
     esi += word138;
     { const u8 left = part<u8>(word148, 3), right = 0, result = u8(left - right); zero = result == 0; }
     ecx = ebx;
     if (zero) goto at49AA13;
-    edx = 0xE1876Cu;
-    enter(c, entry - 0x15C, 0x480A90u, 0x49A964u);  // WeightedIndex_PickBySeed
+    edx = game::exe::var::data::data_E1876C;
+    enter(c, entry - 0x15C, game::exe::fn::other::BSP_WeightedIndex_PickBySeed, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x204);  // WeightedIndex_PickBySeed
     { const u32 result = u32(eax); less = s32(result) < 0; }
     memory<u32>(esi + 0x50) = eax;
     if (!less) goto at49A96F;
@@ -443,22 +443,22 @@ at49A980:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at49A9A1;
 at49A998:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49A99Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x23D);  // LIBCRT_unmatched_00bf6713
     ecx = word130;
 at49A9A1:
-    edx = memory<u32>(0xE18790u);
+    edx = memory<u32>(game::exe::var::data::data_E18790);
     { const u32 result = u32(edx); zero = result == 0; }
     ebx = ecx + ebp * 4;
     ebp = memory<u32>(esi + 0x50);
     if (zero) goto at49A9BF;
-    eax = memory<u32>(0xE18794u);
+    eax = memory<u32>(game::exe::var::data::data_E18794);
     eax -= edx;
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at49A9CE;
 at49A9BF:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49A9C4u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x264);  // LIBCRT_unmatched_00bf6713
     ecx = word130;
-    edx = memory<u32>(0xE18790u);
+    edx = memory<u32>(game::exe::var::data::data_E18790);
 at49A9CE:
     eax = memory<u32>(ebx);
     if (s32(eax) < s32(memory<u32>(edx + ebp * 4))) goto at49A9EB;
@@ -476,14 +476,14 @@ at49A9EB:
     eax = u32(s32(eax) >> 2);
     if (ebx < eax) goto at49AA0A;
 at49AA01:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49AA06u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x2A6);  // LIBCRT_unmatched_00bf6713
     ecx = word130;
 at49AA0A:
     memory<u32>(ecx + ebx * 4) += 1;
     goto at49AACE;
 at49AA13:
-    edx = 0xE1879Cu;
-    enter(c, entry - 0x15C, 0x480A90u, 0x49AA1Du);  // WeightedIndex_PickBySeed
+    edx = game::exe::var::data::data_E1879C;
+    enter(c, entry - 0x15C, game::exe::fn::other::BSP_WeightedIndex_PickBySeed, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x2BD);  // WeightedIndex_PickBySeed
     { const u32 result = u32(eax); less = s32(result) < 0; }
     memory<u32>(esi + 0x50) = eax;
     if (!less) goto at49AA28;
@@ -507,22 +507,22 @@ at49AA40:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at49AA61;
 at49AA58:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49AA5Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x2FD);  // LIBCRT_unmatched_00bf6713
     ecx = word130;
 at49AA61:
-    edx = memory<u32>(0xE187B0u);
+    edx = memory<u32>(game::exe::var::data::data_E187B0);
     { const u32 result = u32(edx); zero = result == 0; }
     ebx = ecx + ebp * 4;
     ebp = memory<u32>(esi + 0x50);
     if (zero) goto at49AA7F;
-    eax = memory<u32>(0xE187B4u);
+    eax = memory<u32>(game::exe::var::data::data_E187B4);
     eax -= edx;
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at49AA8E;
 at49AA7F:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49AA84u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x324);  // LIBCRT_unmatched_00bf6713
     ecx = word130;
-    edx = memory<u32>(0xE187B0u);
+    edx = memory<u32>(game::exe::var::data::data_E187B0);
 at49AA8E:
     eax = memory<u32>(ebx);
     if (s32(eax) < s32(memory<u32>(edx + ebp * 4))) goto at49AAAB;
@@ -540,23 +540,23 @@ at49AAAB:
     eax = u32(s32(eax) >> 2);
     if (ebx < eax) goto at49AAC8;
 at49AABF:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49AAC4u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x364);  // LIBCRT_unmatched_00bf6713
     ecx = word130;
 at49AAC8:
     memory<u32>(ecx + ebx * 4) += 1;
     ebp = 0;
 at49AACE:
-    ecx = memory<u32>(0xE18760u);
+    ecx = memory<u32>(game::exe::var::data::data_E18760);
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     ebx = memory<u32>(esi + 0x50);
     if (zero) goto at49AAE9;
-    eax = memory<u32>(0xE18764u);
+    eax = memory<u32>(game::exe::var::data::data_E18764);
     eax -= ecx;
     eax = u32(s32(eax) >> 2);
     if (ebx < eax) goto at49AAF4;
 at49AAE9:
-    enter(c, entry - 0x15C, 0xBF6713u, 0x49AAEEu);  // LIBCRT_unmatched_00bf6713
-    ecx = memory<u32>(0xE18760u);
+    enter(c, entry - 0x15C, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x38E);  // LIBCRT_unmatched_00bf6713
+    ecx = memory<u32>(game::exe::var::data::data_E18760);
 at49AAF4:
     { const u8 left = part<u8>(word148, 3), right = 0, result = u8(left - right); zero = result == 0; }
     edx = memory<u32>(ecx + ebx * 4);
@@ -564,10 +564,10 @@ at49AAF4:
     memory<u32>(esi) = ebp;
     memory<u8>(esi + 0x4C) = u8(1);
     if (zero) goto at49AB11;
-    { const u32 bits = memory<u32>(0xE18748u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E18748); x0 = {}; x0.u[0] = bits; }
     goto at49AB19;
 at49AB11:
-    { const u32 bits = memory<u32>(0xE18744u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E18744); x0 = {}; x0.u[0] = bits; }
 at49AB19:
     word100 = x0.u[0];
     fpu.push(part<float>(word100, 0));
@@ -575,10 +575,10 @@ at49AB19:
     ecx = 0;
     fpu.push(0.0);
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AB36u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x3D6);  // Random_UniformFloatRange
     part<float>(word14C, 0) = float(fpu.pop());
     ecx = entry - 0x18;
-    enter(c, entry - 0x15C, 0x439950u, 0x49AB46u);  // Vector3f_SetRandomUnitDirection
+    enter(c, entry - 0x15C, game::exe::fn::planes::randomDirection, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x3E6);  // Vector3f_SetRandomUnitDirection
     fpu.push(part<float>(word14C, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[0] = fpu.mul(fpu[0], memory<float>(eax));
@@ -595,7 +595,7 @@ at49AB19:
     fpu.push(part<float>(wordF4, 0));
     memory<float>(esi + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0xC));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A3A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A3A0));
     part<float>(word14C, 0) = float(fpu.pop());
     fpu.push(part<float>(word14C, 0));
     memory<float>(esi + 0xC) = float(fpu[0]);
@@ -669,25 +669,25 @@ at49AB19:
     fpu.push(memory<float>(edi + 0x38));
     fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x10));
     memory<float>(esi + 0x10) = float(fpu.pop());
-    fpu.push(memory<float>(0xD7A264u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
     part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE684Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE684C));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49ACEAu);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x58A);  // Random_UniformFloatRange
     part<float>(word40, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xD7A264u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
     ecx = 0;
     part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE684Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE684C));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AD0Eu);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x5AE);  // Random_UniformFloatRange
     part<float>(word3C, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xD7A264u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
     ecx = 0;
     part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE684Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE684C));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AD32u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x5D2);  // Random_UniformFloatRange
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word40, 0));
     ecx = 0;
@@ -701,28 +701,28 @@ at49AB19:
     part<float>(word160, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x28));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AD71u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x611);  // Random_UniformFloatRange
     memory<float>(esi + 0x44) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE38B8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
     ecx = 0;
     part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE6848u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE6848));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AD91u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x631);  // Random_UniformFloatRange
     part<float>(word14C, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE38B8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
     ecx = 0;
     part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE6848u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE6848));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49ADB2u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x652);  // Random_UniformFloatRange
     part<float>(word144, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE38B8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
     ecx = 0;
     part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE6848u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE6848));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49ADD3u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x673);  // Random_UniformFloatRange
     x0 = {};
     part<float>(word140, 0) = float(fpu.pop());
     fpu.push(part<float>(word14C, 0));
@@ -765,7 +765,7 @@ at49AE53:
     ecx = 0;
     fpu.push(memory<float>(eax + 0x48));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AE6Du);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x70D);  // Random_UniformFloatRange
     fpu[0] = fpu.mul(fpu[0], part<s32>(word140, 0));
     eax = memory<u32>(esi + 4);
     ecx = 0;
@@ -774,7 +774,7 @@ at49AE53:
     part<float>(word160, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x48));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AE92u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x732);  // Random_UniformFloatRange
     fpu[0] = fpu.mul(fpu[0], part<s32>(word144, 0));
     eax = memory<u32>(esi + 4);
     ecx = 0;
@@ -783,7 +783,7 @@ at49AE53:
     part<float>(word160, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x48));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AEB7u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x757);  // Random_UniformFloatRange
     fpu[0] = fpu.mul(fpu[0], part<s32>(word14C, 0));
     { const u32 bits = wordE4; x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x2C) = x0.u[0];
@@ -798,7 +798,7 @@ at49AE53:
     part<float>(word160, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x50));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AEFBu);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x79B);  // Random_UniformFloatRange
     eax = memory<u32>(esi + 4);
     part<float>(wordF0, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x54));
@@ -806,7 +806,7 @@ at49AE53:
     ecx = 0;
     fpu.push(memory<float>(eax + 0x50));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AF19u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x7B9);  // Random_UniformFloatRange
     eax = memory<u32>(esi + 4);
     part<float>(wordEC, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x54));
@@ -814,7 +814,7 @@ at49AE53:
     ecx = 0;
     fpu.push(memory<float>(eax + 0x50));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AF37u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x7D7);  // Random_UniformFloatRange
     part<float>(wordE8, 0) = float(fpu.pop());
     fpu.push(part<float>(wordF0, 0));
     ecx = 0;
@@ -828,7 +828,7 @@ at49AE53:
     part<float>(word160, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x40));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AF6Au);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x80A);  // Random_UniformFloatRange
     eax = memory<u32>(esi + 4);
     memory<float>(esi + 0x48) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x34));
@@ -836,7 +836,7 @@ at49AE53:
     ecx = 0;
     fpu.push(memory<float>(eax + 0x30));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AF87u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x827);  // Random_UniformFloatRange
     eax = memory<u32>(esi + 4);
     part<float>(word140, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x3C));
@@ -844,14 +844,14 @@ at49AE53:
     ecx = 0;
     fpu.push(memory<float>(eax + 0x38));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AFA5u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x845);  // Random_UniformFloatRange
     part<float>(word144, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xD7A264u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
     ecx = 0;
     part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE684Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE684C));
     part<float>(word164, 0) = float(fpu.pop());
-    enter(c, entry - 0x164, 0xBD2F10u, 0x49AFC6u);  // Random_UniformFloatRange
+    enter(c, entry - 0x164, game::exe::fn::random::between, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0x866);  // Random_UniformFloatRange
     part<float>(word14C, 0) = float(fpu.pop());
     fpu.push(part<float>(word14C, 0));
     x32::x87_cos(&fpu[0]);
@@ -957,7 +957,7 @@ at49B1BB:
     eax = word130;
     if (eax == 0) goto at49B1CC;
     word160 = eax;
-    enter(c, entry - 0x160, 0xBF65ACu, 0x49B1C9u);  // _free
+    enter(c, entry - 0x160, game::exe::fn::ship::deleteSlot, game::exe::fn::planes::BSP_PlaneDebris_Spawn + 0xA69);  // _free
 at49B1CC:
     ecx = wordC;
     edi = word15C;
@@ -979,7 +979,7 @@ void function_4AD670() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -994,7 +994,7 @@ void function_4AD6E0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -1073,18 +1073,18 @@ s32 Wreck_IsKindOf(Wreck* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x495D40, "auto_effects", "function_495D40", GAME_MEMBER(function_495D40)},
-    {0x498E60, "auto_effects", "PlaneDebrisSpawner_Construct", GAME_MEMBER(PlaneDebrisSpawner_Construct)},
-    {0x498F80, "auto_effects", "PlaneDebrisSpawner_Create", GAME_MEMBER(PlaneDebrisSpawner_Create)},
-    {0x49A580, "auto_effects", "PlaneDebrisSpawner_Destruct", enter_49A580},
-    {0x49A760, "auto_effects", "PlaneDebris_Spawn", enter_49A760},
-    {0x4AD670, "auto_effects", "function_4AD670", GAME_STDCALL(function_4AD670)},
-    {0x4AD6E0, "auto_effects", "function_4AD6E0", GAME_STDCALL(function_4AD6E0)},
-    {0x4AF290, "auto_effects", "ShipExplosion_LoadGlobals", GAME_STDCALL(ShipExplosion_LoadGlobals)},
-    {0x4B18B0, "auto_effects", "Wreck_TickPhases", GAME_MEMBER(Wreck_TickPhases)},
-    {0x4B1F20, "auto_effects", "function_4B1F20", GAME_MEMBER(function_4B1F20)},
-    {0x4B1F30, "auto_effects", "function_4B1F30", GAME_MEMBER(function_4B1F30)},
-    {0x4B1F40, "auto_effects", "Wreck_IsKindOf", GAME_MEMBER(Wreck_IsKindOf)},
+    {EXE_ROW(fn::effects::fn_495D40), "auto_effects", "function_495D40", GAME_MEMBER(function_495D40)},
+    {EXE_ROW(fn::planes::BSP_PlaneDebrisSpawner_Construct), "auto_effects", "PlaneDebrisSpawner_Construct", GAME_MEMBER(PlaneDebrisSpawner_Construct)},
+    {EXE_ROW(fn::planes::BSP_PlaneDebrisSpawner_Create), "auto_effects", "PlaneDebrisSpawner_Create", GAME_MEMBER(PlaneDebrisSpawner_Create)},
+    {s32(game::exe::fn::planes::BSP_PlaneDebrisSpawner_Destruct), "auto_effects", "PlaneDebrisSpawner_Destruct", enter_49A580},
+    {s32(game::exe::fn::planes::BSP_PlaneDebris_Spawn), "auto_effects", "PlaneDebris_Spawn", enter_49A760},
+    {EXE_ROW(fn::effects::function_4AD670), "auto_effects", "function_4AD670", GAME_STDCALL(function_4AD670)},
+    {EXE_ROW(fn::effects::function_4AD6E0), "auto_effects", "function_4AD6E0", GAME_STDCALL(function_4AD6E0)},
+    {EXE_ROW(fn::ships::BSP_ShipExplosion_LoadGlobals), "auto_effects", "ShipExplosion_LoadGlobals", GAME_STDCALL(ShipExplosion_LoadGlobals)},
+    {EXE_ROW(fn::effects::Wreck_TickPhases), "auto_effects", "Wreck_TickPhases", GAME_MEMBER(Wreck_TickPhases)},
+    {EXE_ROW(fn::effects::function_4B1F20), "auto_effects", "function_4B1F20", GAME_MEMBER(function_4B1F20)},
+    {EXE_ROW(fn::effects::function_4B1F30), "auto_effects", "function_4B1F30", GAME_MEMBER(function_4B1F30)},
+    {EXE_ROW(fn::effects::Wreck_IsKindOf), "auto_effects", "Wreck_IsKindOf", GAME_MEMBER(Wreck_IsKindOf)},
 };
 extern "C" const x32::Fn k3a_00495D40 = GAME_MEMBER(function_495D40); extern "C" void k3_00495D40(x32::Cpu& c) { k3a_00495D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00498E60 = GAME_MEMBER(PlaneDebrisSpawner_Construct); extern "C" void k3_00498E60(x32::Cpu& c) { k3a_00498E60(c); }   // K3 direct target

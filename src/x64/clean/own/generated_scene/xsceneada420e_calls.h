@@ -5,26 +5,26 @@
 #include "xsceneada420e_types.h"
 
 namespace game::xsceneada420e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_Singleton0109DBB4 = 0xD5D2D8;   // table of functions
-constexpr u32 kTable_TerrainBlockU16 = 0xD5D2DC;   // table of functions
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<s32>& g_109DBB4 = global<Ref<s32>>(0x109DBB4);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_Singleton0109DBB4 = game::exe::var::rdata::rdata_D5D2D8;   // table of functions
+constexpr u32 kTable_TerrainBlockU16 = game::exe::var::rdata::rdata_D5D2DC;   // table of functions
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<s32>& g_109DBB4 = global<Ref<s32>>(game::exe::var::deleteSingleton::at3);
 namespace exe {
-inline s32 TerrainRenderObject_SetField3C_Provisional(Word self, Word a1) { return call<s32>(0xAD56C0, self, {a1}); }
-inline s32 FoliageSystem_RemoveLandscape(Word self, Word a1) { return call<s32>(0xAD7B90, self, {a1}); }
-inline bool Node_AccumulateModelBox(Word self, Word a1, Word a2) { return callVia<bool>(k3_00ADA420, 0xADA420, self, {a1, a2}); }
-inline s32 TerrainGridU16_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_00ADAF50, 0xADAF50, self, {a1, a2}); }
-inline s32 TerrainBlock_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AED9A0, 0xAED9A0, self, {a1, a2}); }
-inline s32 TerrainBlock_DestructGrid(Word self) { return callVia<s32>(k3_00AEDA80, 0xAEDA80, self); }
-inline s32 GeneratedModel_GetCurrentType() { return call<s32>(0xB74310, 0); }
-inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, 0xBD0C30, self, {a1}); }
-inline s32* operator_new(Word a1) { return call<s32*>(0xBF55BE, 0, {a1}); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(0x415350, 0); }
-inline float Vector3f_Length(Word self) { return callFloat(0x419440, self); }
-inline s32 Aabb3_IncludePoint(Word self, Word a1) { return call<s32>(0x427D10, self, {a1}); }
+inline s32 TerrainRenderObject_SetField3C_Provisional(Word self, Word a1) { return callVia<s32>(k3_00AD56C0, game::exe::fn::render::BSP_TerrainRenderObject_SetField3C_Provisional, self, {a1}); }
+inline s32 FoliageSystem_RemoveLandscape(Word self, Word a1) { return call<s32>(game::exe::fn::ocean::BSP_FoliageSystem_RemoveLandscape, self, {a1}); }
+inline bool Node_AccumulateModelBox(Word self, Word a1, Word a2) { return callVia<bool>(k3_00ADA420, game::exe::fn::models::BSP_Node_AccumulateModelBox, self, {a1, a2}); }
+inline s32 TerrainGridU16_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_00ADAF50, game::exe::fn::ocean::BSP_TerrainGridU16_Resize, self, {a1, a2}); }
+inline s32 TerrainBlock_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AED9A0, game::exe::fn::ocean::BSP_TerrainBlock_ConstructBase, self, {a1, a2}); }
+inline s32 TerrainBlock_DestructGrid(Word self) { return callVia<s32>(k3_00AEDA80, game::exe::fn::ocean::BSP_TerrainBlock_DestructGrid, self); }
+inline s32 GeneratedModel_GetCurrentType() { return callVia<s32>(k3_00B74310, game::exe::fn::render::modelType, 0); }
+inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
+inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline float Vector3f_Length(Word self) { return callFloat(game::exe::fn::other::BSP_Vector3f_Length, self); }
+inline s32 Aabb3_IncludePoint(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Aabb3_IncludePoint, self, {a1}); }
 }
 }

@@ -20,7 +20,7 @@ template <class E>
 u32 factory_delete(E& e, u32 s, u32 flags, u32 global, u32 vt) {
     const u32 sub = s ? s + 4 : 0;
     e.w32(global, 0);
-    e.w32(sub, 0xCE3818);
+    e.w32(sub, ::game::exe::vtable::NoTable);
     e.w32(s, vt);
     if (flags & 1) call_v(e, kFree, s, {s});
     return s;
@@ -28,8 +28,8 @@ u32 factory_delete(E& e, u32 s, u32 flags, u32 global, u32 vt) {
 // 007150B0 GameResourceFactory base: [00E19B90] = 0; [this] = CE3818; if (flags & 1) free. ret 4 -> this.
 template <class E>
 u32 factory_base_delete_7150b0(E& e, u32 s, u32 flags) {
-    e.w32(0xE19B90, 0);
-    e.w32(s, 0xCE3818);
+    e.w32(::game::exe::var::data::data_E19B90, 0);
+    e.w32(s, ::game::exe::vtable::NoTable);
     if (flags & 1) call_v(e, kFree, s, {s});
     return s;
 }
@@ -79,7 +79,7 @@ u32 fallback_dispatch_b86820(E& e, u32 s, u32 v, u32 y) {
 // 007137F0 BSP_GameResource_BuildNodeInstanceGraph(a, float f) ret 8 -> 00B891A0(this, a, f) (fld/fstp copy of f).
 template <class E>
 u32 game_resource_build_graph_7137f0(E& e, u32 s, u32 a, u32 fbits_) {
-    return call_i(e, 0xB891A0, s, {a, x87copy(fbits_)});
+    return call_i(e, ::game::exe::fn::files::BSP_Resource_BuildNodeInstanceGraph, s, {a, x87copy(fbits_)});
 }
 
 // ---------------------------------------------------------------- sound
@@ -123,7 +123,7 @@ void index_pool_return_b495e0(E& e, u32 pool, u32 item, u32 caller = 0) {
         const u32 m = n < 32 ? n : 32u;
         for (u32 i = 0; i < m; ++i)
             if (e.r16(blk + 0x500 + 2 * i) == idx) { why |= DIAG_DOUBLE_RETURN; break; }
-        if (why) diag_log(e, 0xB495E0, blk, idx, n, caller, why);
+        if (why) diag_log(e, ::game::exe::fn::render::indexStream, blk, idx, n, caller, why);
     }
     e.w16(blk + (u32)n * 2 + 0x500, idx);
     e.w16(blk + 0x540, (u16)(e.r16(blk + 0x540) + 1));
@@ -133,8 +133,8 @@ void index_pool_return_b495e0(E& e, u32 pool, u32 item, u32 caller = 0) {
 // 00B4C1F0 BSP_LogicalIndexStream_DeletePooled(flags) ret 4: Destruct (00B4B6F0); flags&1 -> pool 0108FE50 ReturnSlot.
 template <class E>
 u32 index_stream_delete_b4c1f0(E& e, u32 s, u32 flags) {
-    call_v(e, 0xB4B6F0, s, {});
-    if (flags & 1) call_v(e, 0xB495E0, 0x108FE50, {s});
+    call_v(e, ::game::exe::fn::files::BSP_LogicalIndexStream_Destruct, s, {});
+    if (flags & 1) call_v(e, ::game::exe::fn::render::indexStream, ::game::exe::var::render::indexStreams, {s});
     return s;
 }
 // 00B4B1E0 BSP_PhysicalBuffer_RegisterLogicalStream(stream) ret 4: add to the pointer array [this+8] {data, n, cap}
@@ -153,7 +153,7 @@ void physbuf_register_b4b1e0(E& e, u32 s, u32 item) {
         if (e.r32(arr + 4) == cap) {
             i32 m = (i32)(cap + cap);
             if (m <= 1) m = 1;
-            call_v(e, 0xB496A0, arr, {(u32)m});
+            call_v(e, ::game::exe::fn::other::BSP_NativePhysicalBufferPointerArray_Reserve, arr, {(u32)m});
         }
         const u32 slot = e.r32(arr) + e.r32(arr + 4) * 4;
         if (slot) e.w32(slot, item);
@@ -193,22 +193,22 @@ void index_stream_unlock_b49c70(E& e, u32 s) {
 // UnregisterLogicalStream (00B4B390); renderer 00B26900(this); release buffer ref; guard; base dtor 00BD30F0.
 template <class E>
 void index_stream_destruct_b4b6f0(E& e, u32 s) {
-    e.w32(s, 0xD61DE0);
+    e.w32(s, ::game::exe::vtable::RenderIndex);
     const Guard g = guard_enter(e);
     const u32 buf = e.r32(s + 8);
-    if ((e.r32(s + 0x10) & 0xF000u) == 0x1000u) call_v(e, 0xB4B390, buf, {s});
-    call_v(e, 0xB26900, e.r32(kRenderer), {s});
+    if ((e.r32(s + 0x10) & 0xF000u) == 0x1000u) call_v(e, ::game::exe::fn::scene::PhysicalIndexBuffer_UnregisterLogicalStream, buf, {s});
+    call_v(e, ::game::exe::fn::render::BSP_Renderer_UnregisterLogicalIndexStream, e.r32(kRenderer), {s});
     const u32 b = e.r32(s + 8);
     if (iat_call(e, kIatInterlockedDec, {b + 4}, s) == 0) call_v(e, vfn(e, b, 0), b, {});
     guard_leave(e, g);
-    call_v(e, 0xBD30F0, s, {});
+    call_v(e, ::game::exe::fn::counted::end, s, {});
 }
 // 00B73770 BSP_StreamParameters_ComputeThresholdFade(dist, fadeK) ret 8 -> ST0 in [0, 1].
 // a = level [this+50h] ? [this + 10h*level + 4] : 0.995; b = float(a*k); r = float(1 - (d - (a - b)) * (1/b)).
 template <class R, class E>
 float stream_threshold_fade_b73770(E& e, u32 s, u32 d_bits, u32 k_bits) {
     const u32 lvl = e.r32(s + 0x50);
-    const u32 ab = lvl ? e.r32((lvl << 4) + s + 4) : 0x3F7EB852u;   // 0.995f at 00CE77DC
+    const u32 ab = lvl ? e.r32((lvl << 4) + s + 4) : ::game::exe::floatBits(0.995f);   // 0.995f at 00CE77DC
     const R a = (R)fbits(x87copy(ab));
     const float b = st<R>(a * (R)fbits(x87copy(k_bits)));
     const R x = (R)fbits(x87copy(d_bits));

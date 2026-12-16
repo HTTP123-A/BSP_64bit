@@ -12,7 +12,7 @@ void SoundListener_Destroy(SoundListener* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA7BCE0, "auto_sound", "SoundListener_Destroy", GAME_MEMBER(SoundListener_Destroy)},
+    {EXE_ROW(fn::sound::SoundListener_Destroy), "auto_sound", "SoundListener_Destroy", GAME_MEMBER(SoundListener_Destroy)},
 };
 const bool installed = install(rows);
 }  // namespace

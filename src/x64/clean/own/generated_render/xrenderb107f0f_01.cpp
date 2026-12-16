@@ -58,7 +58,7 @@ void enter_B107F0(Cpu& c) {
     u32 &word290 = memory<u32>(entry - 0x290), &word294 = memory<u32>(entry - 0x294), &word298 = memory<u32>(entry - 0x298), &word29C = memory<u32>(entry - 0x29C);
     u32 &word2A0 = memory<u32>(entry - 0x2A0), &word2A4 = memory<u32>(entry - 0x2A4);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCBC1E1u;
+    word8 = game::exe::fn::eh::BSP_RenderResources_InitializeMembers_PartialEnt;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -73,7 +73,7 @@ void enter_B107F0(Cpu& c) {
     if (zero) goto atB1084E;
     ecx = memory<u32>(esi + 0x20);
     if (ecx == ebp) goto atB10837;
-    enter(c, entry - 0x278, 0xB50010u, 0xB10837u);
+    enter(c, entry - 0x278, game::exe::fn::render::fn_B50010, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x47);
 atB10837:
     if (memory<u8>(esi + 0x1C4) == 0) goto atB13010;
     ecx = memory<u32>(esi + 0x30);
@@ -86,46 +86,46 @@ atB1084E:
     if (edi == ebp) goto atB10876;
     ecx = edi + 4;
     word284 = ecx;
-    enter(c, entry - 0x284, memory<u32>(0xCE2220u), 0xB10864u);
+    enter(c, entry - 0x284, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x74);
     if (eax != 0) goto atB10870;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x280, eax, 0xB10870u);
+    enter(c, entry - 0x280, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x80);
 atB10870:
     memory<u32>(esi + 0x1D4) = ebp;
 atB10876:
     word284 = 0x40u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB1087Du);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8D);  // operator_new_00bf681b
     word260 = eax;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = ebp;
     if (zero) goto atB10898;
     ecx = eax;
-    enter(c, entry - 0x280, 0xB1FBB0u, 0xB10896u);  // FrameTargets_Construct
+    enter(c, entry - 0x280, game::exe::fn::render::startTargets, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA6);  // FrameTargets_Construct
     goto atB1089A;
 atB10898:
     eax = 0;
 atB1089A:
     memory<u32>(esi + 0x1D4) = eax;
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x128);
     ebx |= 0xFFFFFFFFu;
     word284 = ebp;
     word4 = ebx;
-    enter(c, entry - 0x284, eax, 0xB108BBu);
+    enter(c, entry - 0x284, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xCB);
     ecx = memory<u32>(esi + 0x1D4);
     word284 = eax;
     word288 = ebp;
-    enter(c, entry - 0x288, 0xB1FAB0u, 0xB108C8u);  // FrameTargets_SetColorSurface
-    ecx = memory<u32>(0xF8D394u);
+    enter(c, entry - 0x288, game::exe::fn::render::colourTarget, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xD8);  // FrameTargets_SetColorSurface
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x12C);
-    enter(c, entry - 0x280, eax, 0xB108D8u);
+    enter(c, entry - 0x280, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xE8);
     ecx = memory<u32>(esi + 0x1D4);
     word284 = eax;
-    enter(c, entry - 0x284, 0xB1FB00u, 0xB108E4u);  // FrameTargets_SetDepthSurface
+    enter(c, entry - 0x284, game::exe::fn::render::depthTarget, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF4);  // FrameTargets_SetDepthSurface
     { const u32 bits = memory<u32>(esi + 0x294); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(esi + 0x290); x1 = {}; x1.u[0] = bits; }
     { const u32 bits = memory<u32>(esi + 0x28C); x2 = {}; x2.u[0] = bits; }
@@ -145,12 +145,12 @@ atB1089A:
     memory<u32>(esi + 0x63C) = x1.u[0];
     memory<u32>(esi + 0x640) = x2.u[0];
     memory<u32>(esi + 0x644) = x3.u[0];
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x80);
     eax = entry - 0x268;
     word284 = eax;
-    enter(c, entry - 0x284, edx, 0xB1098Eu);
+    enter(c, entry - 0x284, edx, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x19E);
     eax = word264;
     ecx = eax;
     ecx &= 0x80000007u;
@@ -172,7 +172,7 @@ atB109BA:
     eax -= edx;
     word284 = 0x18u;
     word228 = eax;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB109C7u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1D7);  // operator_new_00bf681b
     word260 = eax;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = 1;
@@ -186,7 +186,7 @@ atB109BA:
     word294 = ecx;
     word298 = edx;
     ecx = eax;
-    enter(c, entry - 0x298, 0xB4E020u, 0xB109F3u);  // RenderTextureSurfaceOwner_Construct_D61EB8
+    enter(c, entry - 0x298, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x203);  // RenderTextureSurfaceOwner_Construct_D61EB8
     goto atB109F7;
 atB109F5:
     eax = 0;
@@ -194,7 +194,7 @@ atB109F7:
     word284 = 0x18u;
     word4 = ebx;
     memory<u32>(esi + 0x4C) = eax;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10A08u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x218);  // operator_new_00bf681b
     word260 = eax;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = 2;
@@ -208,7 +208,7 @@ atB109F7:
     word294 = ecx;
     word298 = edx;
     ecx = eax;
-    enter(c, entry - 0x298, 0xB4E020u, 0xB10A34u);  // RenderTextureSurfaceOwner_Construct_D61EB8
+    enter(c, entry - 0x298, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x244);  // RenderTextureSurfaceOwner_Construct_D61EB8
     goto atB10A38;
 atB10A36:
     eax = 0;
@@ -216,7 +216,7 @@ atB10A38:
     word284 = 0x18u;
     word4 = ebx;
     memory<u32>(esi + 0x38) = eax;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10A49u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x259);  // operator_new_00bf681b
     word260 = eax;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = 3;
@@ -230,12 +230,12 @@ atB10A38:
     word294 = ecx;
     word298 = edx;
     ecx = eax;
-    enter(c, entry - 0x298, 0xB4E020u, 0xB10A75u);  // RenderTextureSurfaceOwner_Construct_D61EB8
+    enter(c, entry - 0x298, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x285);  // RenderTextureSurfaceOwner_Construct_D61EB8
     goto atB10A79;
 atB10A77:
     eax = 0;
 atB10A79:
-    ebp = memory<u32>(0xCE221Cu);
+    ebp = memory<u32>(game::exe::var::imports::interlockedIncrement);
     memory<u32>(esi + 0x3C) = eax;
     edi = memory<u32>(esi + 0x40);
     eax = memory<u32>(esi + 0x4C);
@@ -247,17 +247,17 @@ atB10A79:
     if (zero) goto atB10AA0;
     eax += 4;
     word284 = eax;
-    enter(c, entry - 0x284, ebp, 0xB10AA0u);
+    enter(c, entry - 0x284, ebp, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2B0);
 atB10AA0:
     if (edi == 0) goto atB10ABA;
     eax = edi + 4;
     word284 = eax;
-    enter(c, entry - 0x284, memory<u32>(0xCE2220u), 0xB10AAEu);
+    enter(c, entry - 0x284, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2BE);
     if (eax != 0) goto atB10ABA;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x280, eax, 0xB10ABAu);
+    enter(c, entry - 0x280, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2CA);
 atB10ABA:
     edi = arg3;
     ecx = word264;
@@ -265,12 +265,12 @@ atB10ABA:
     word284 = edi;
     word288 = 0x71u;
     word28C = ecx;
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     word290 = edx;
-    enter(c, entry - 0x290, 0xB2A7C0u, 0xB10AD9u);  // D3D9Renderer_CreateRegisteredRenderTarget
+    enter(c, entry - 0x290, game::exe::fn::render::BSP_D3D9Renderer_CreateRegisteredRenderTarget, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2E9);  // D3D9Renderer_CreateRegisteredRenderTarget
     word284 = 0x18u;
     memory<u32>(esi + 0x50) = eax;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10AE3u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2F3);  // operator_new_00bf681b
     word260 = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 4;
@@ -285,7 +285,7 @@ atB10ABA:
     word294 = edx;
     word298 = ecx;
     ecx = eax;
-    enter(c, entry - 0x298, 0xB4E020u, 0xB10B13u);  // RenderTextureSurfaceOwner_Construct_D61EB8
+    enter(c, entry - 0x298, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x323);  // RenderTextureSurfaceOwner_Construct_D61EB8
     goto atB10B17;
 atB10B15:
     eax = 0;
@@ -293,7 +293,7 @@ atB10B17:
     word284 = 0x18u;
     word4 = ebx;
     memory<u32>(esi + 0x44) = eax;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10B28u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x338);  // operator_new_00bf681b
     word260 = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 5;
@@ -308,14 +308,14 @@ atB10B17:
     word294 = ecx;
     word298 = edx;
     ecx = eax;
-    enter(c, entry - 0x298, 0xB4E020u, 0xB10B58u);  // RenderTextureSurfaceOwner_Construct_D61EB8
+    enter(c, entry - 0x298, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x368);  // RenderTextureSurfaceOwner_Construct_D61EB8
     goto atB10B5C;
 atB10B5A:
     eax = 0;
 atB10B5C:
     memory<u32>(esi + 0x48) = eax;
     eax = word264;
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edi = memory<u32>(ecx);
     edx = u32(s32(eax) >> 31);
     word284 = 0x10u;
@@ -331,14 +331,14 @@ atB10B5C:
     word294 = eax;
     eax = memory<u32>(edi + 0x88);
     word4 = ebx;
-    enter(c, entry - 0x294, eax, 0xB10B90u);
+    enter(c, entry - 0x294, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x3A0);
     memory<u32>(esi + 0x54) = eax;
     edx = memory<u32>(eax);
     word284 = 0;
     ecx = eax;
     eax = memory<u32>(edx + 0x30);
     word288 = 0;
-    enter(c, entry - 0x288, eax, 0xB10BA0u);
+    enter(c, entry - 0x288, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x3B0);
     memory<u32>(esi + 0x5C) = eax;
     eax = memory<u32>(esi + 0x50);
     edi = memory<u32>(esi + 0x58);
@@ -348,27 +348,27 @@ atB10B5C:
     if (zero) goto atB10BBA;
     eax += 4;
     word284 = eax;
-    enter(c, entry - 0x284, ebp, 0xB10BBAu);
+    enter(c, entry - 0x284, ebp, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x3CA);
 atB10BBA:
     if (edi == 0) goto atB10BD4;
     ecx = edi + 4;
     word284 = ecx;
-    enter(c, entry - 0x284, memory<u32>(0xCE2220u), 0xB10BC8u);
+    enter(c, entry - 0x284, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x3D8);
     if (eax != 0) goto atB10BD4;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x280, eax, 0xB10BD4u);
+    enter(c, entry - 0x280, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x3E4);
 atB10BD4:
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10BDBu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x3EB);  // operator_new_00bf681b
     ebp = 0;
     if (eax == ebp) goto atB10C01;
-    memory<u32>(eax) = 0xCEB130u;
+    memory<u32>(eax) = game::exe::vtable::EffectsCounted;
     memory<u32>(eax + 4) = 1;
     memory<u32>(eax + 8) = ebp;
     memory<u32>(eax + 0xC) = ebp;
-    memory<u32>(eax) = 0xD5E164u;
+    memory<u32>(eax) = game::exe::var::rdata::rdata_D5E164;
     ecx = eax;
     goto atB10C03;
 atB10C01:
@@ -388,15 +388,15 @@ atB10C03:
     word28C = eax;
     word290 = edx;
     memory<u32>(esi + 0x60) = ecx;
-    enter(c, entry - 0x290, 0xB540B0u, 0xB10C25u);  // DepthDownscalePass_Initialize
+    enter(c, entry - 0x290, game::exe::fn::app::BSP_DepthDownscalePass_Initialize, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x435);  // DepthDownscalePass_Initialize
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10C2Cu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x43C);  // operator_new_00bf681b
     if (eax == ebp) goto atB10C4E;
-    memory<u32>(eax) = 0xCEB130u;
+    memory<u32>(eax) = game::exe::vtable::EffectsCounted;
     memory<u32>(eax + 4) = 1;
     memory<u32>(eax + 8) = ebp;
     memory<u32>(eax + 0xC) = ebp;
-    memory<u32>(eax) = 0xD5E178u;
+    memory<u32>(eax) = game::exe::var::rdata::rdata_D5E178;
     goto atB10C50;
 atB10C4E:
     eax = 0;
@@ -413,26 +413,26 @@ atB10C50:
     word290 = 0x71u;
     word294 = edx;
     word298 = eax;
-    enter(c, entry - 0x298, 0xB4D170u, 0xB10C75u);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x298, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x485);  // NativeShadowMap_GetTextureHolder
     ecx = eax;
-    enter(c, entry - 0x298, 0xB4CB10u, 0xB10C7Cu);  // ShadowTextureHolder_GetTexture
+    enter(c, entry - 0x298, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x48C);  // ShadowTextureHolder_GetTexture
     ecx = memory<u32>(esi + 0x54);
     edx = memory<u32>(esi + 0x44);
     word29C = eax;
     word2A0 = ecx;
     ecx = memory<u32>(esi + 0x64);
     word2A4 = edx;
-    enter(c, entry - 0x2A4, 0xB542D0u, 0xB10C8Du);  // ParticleBlendPass_Initialize
+    enter(c, entry - 0x2A4, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x49D);  // ParticleBlendPass_Initialize
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10C94u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x4A4);  // operator_new_00bf681b
     edi = eax;
     word260 = edi;
     { const u32 left = edi, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = 6;
     if (zero) goto atB10CDB;
-    word284 = 0xD5E448u;  // "dummy_passtrough.mshd"
+    word284 = game::exe::var::text::dummy_passtrough_mshd;  // "dummy_passtrough.mshd"
     ecx = entry - 0x248;
-    enter(c, entry - 0x284, 0x41E870u, 0xB10CBAu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x4CA);  // NativeString_Assign
     word284 = ebp;
     word288 = 3;
     eax = entry - 0x248;
@@ -440,7 +440,7 @@ atB10C50:
     ecx = edi;
     part<u8>(word4, 0) = u8(7);
     word270 = 1;
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB10CD9u);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x4E9);  // PostEffect20h_Construct
     goto atB10CDD;
 atB10CDB:
     eax = 0;
@@ -457,22 +457,22 @@ atB10CDD:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB10D0Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x51B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB10D12u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x522);  // SizedStoragePool_ReturnBlock
 atB10D12:
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x128;
-    enter(c, entry - 0x284, 0x41E870u, 0xB10D23u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x533);  // NativeString_Assign
     ebp = esi + 4;
     word284 = ebp;
     ecx = entry - 0x128;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x68);
     word4 = 9;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB10D42u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x552);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB10D49u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x559);  // Material_RegisterFloat2Parameter
     eax = word124;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -482,20 +482,20 @@ atB10D12:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB10D6Eu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x57E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB10D75u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x585);  // SizedStoragePool_ReturnBlock
 atB10D75:
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10D7Cu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x58C);  // operator_new_00bf681b
     edi = eax;
     word260 = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0xAu;
     if (zero) goto atB10DC1;
-    word284 = 0xD5E41Cu;  // "blendparticles.mshd"
+    word284 = game::exe::var::text::blendparticles_mshd;  // "blendparticles.mshd"
     ecx = entry - 0x238;
-    enter(c, entry - 0x284, 0x41E870u, 0xB10DA2u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x5B2);  // NativeString_Assign
     word270 |= 2;
     word284 = 0;
     word288 = 3;
@@ -503,7 +503,7 @@ atB10D75:
     word28C = edx;
     ecx = edi;
     part<u8>(word4, 0) = u8(0xBu);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB10DBFu);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x5CF);  // PostEffect20h_Construct
     goto atB10DC3;
 atB10DC1:
     eax = 0;
@@ -520,21 +520,21 @@ atB10DC3:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB10DF1u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x601);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB10DF8u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x608);  // SizedStoragePool_ReturnBlock
 atB10DF8:
-    word284 = 0xD5E40Cu;  // "cSampleOffsets"
+    word284 = game::exe::var::text::cSampleOffsets;  // "cSampleOffsets"
     ecx = entry - 0x9C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB10E09u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x619);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x6C);
     word284 = ebp;
     eax = entry - 0x9C;
     word288 = eax;
     word4 = 0xDu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB10E25u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x635);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB10E2Cu);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x63C);  // Material_RegisterFloat2Parameter
     eax = word98;
     edi = 0;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
@@ -545,18 +545,18 @@ atB10DF8:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB10E53u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x663);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB10E5Au);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x66A);  // SizedStoragePool_ReturnBlock
 atB10E5A:
     word284 = 0x220u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10E64u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x674);  // operator_new_00bf681b
     if (eax == edi) goto atB10E86;
-    memory<u32>(eax) = 0xCEB130u;
+    memory<u32>(eax) = game::exe::vtable::EffectsCounted;
     memory<u32>(eax + 4) = 1;
     memory<u32>(eax + 8) = edi;
     memory<u32>(eax + 0xC) = edi;
-    memory<u32>(eax) = 0xD5E18Cu;
+    memory<u32>(eax) = game::exe::var::rdata::rdata_D5E18C;
     goto atB10E88;
 atB10E86:
     eax = 0;
@@ -578,19 +578,19 @@ atB10E88:
     word288 = edi;
     ebp = u32(s32(ebp) >> 2);
     word28C = ebp;
-    enter(c, entry - 0x28C, 0xB4D170u, 0xB10EB5u);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x6C5);  // NativeShadowMap_GetTextureHolder
     ecx = memory<u32>(esi + 0x18);
     word290 = eax;
-    enter(c, entry - 0x290, 0xB544F0u, 0xB10EBEu);  // Downscale4x4Pass_Initialize
+    enter(c, entry - 0x290, game::exe::fn::app::BSP_Downscale4x4Pass_Initialize, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x6CE);  // Downscale4x4Pass_Initialize
     word284 = 0x90u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10EC8u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x6D8);  // operator_new_00bf681b
     if (eax == 0) goto atB10EEC;
     ecx = 0;
-    memory<u32>(eax) = 0xCEB130u;
+    memory<u32>(eax) = game::exe::vtable::EffectsCounted;
     memory<u32>(eax + 4) = 1;
     memory<u32>(eax + 8) = ecx;
     memory<u32>(eax + 0xC) = ecx;
-    memory<u32>(eax) = 0xD5E1A0u;
+    memory<u32>(eax) = game::exe::var::rdata::rdata_D5E1A0;
     goto atB10EEE;
 atB10EEC:
     eax = 0;
@@ -611,18 +611,18 @@ atB10EEE:
     ecx = memory<u32>(esi + 0x64);
     word28C = eax;
     word260 = eax;
-    enter(c, entry - 0x28C, 0xB4D170u, 0xB10F1Cu);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x72C);  // NativeShadowMap_GetTextureHolder
     ecx = memory<u32>(esi + 0x1C);
     word290 = eax;
-    enter(c, entry - 0x290, 0xB546F0u, 0xB10F25u);  // Downscale2x2Pass_Initialize
+    enter(c, entry - 0x290, game::exe::fn::app::BSP_Downscale2x2Pass_Initialize, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x735);  // Downscale2x2Pass_Initialize
     word284 = 0x250u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10F2Fu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x73F);  // operator_new_00bf681b
     word26C = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0xEu;
     if (zero) goto atB10F4E;
     ecx = eax;
-    enter(c, entry - 0x280, 0xB50D40u, 0xB10F4Cu);  // LuminanceOwner_Construct_D61FE0
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_LuminanceOwner_Construct_D61FE0, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x75C);  // LuminanceOwner_Construct_D61FE0
     goto atB10F50;
 atB10F4E:
     eax = 0;
@@ -630,19 +630,19 @@ atB10F50:
     ecx = memory<u32>(esi + 0x18);
     word4 = ebx;
     memory<u32>(esi + 0x20) = eax;
-    enter(c, entry - 0x280, 0xB4D170u, 0xB10F62u);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x772);  // NativeShadowMap_GetTextureHolder
     ecx = memory<u32>(esi + 0x20);
     word284 = eax;
-    enter(c, entry - 0x284, 0xB51090u, 0xB10F6Bu);  // LuminanceOwner_Initialize_D61FE0
+    enter(c, entry - 0x284, game::exe::fn::app::BSP_LuminanceOwner_Initialize_D61FE0, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x77B);  // LuminanceOwner_Initialize_D61FE0
     word284 = 0x224u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10F75u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x785);  // operator_new_00bf681b
     if (eax == 0) goto atB10F99;
     ecx = 0;
-    memory<u32>(eax) = 0xCEB130u;
+    memory<u32>(eax) = game::exe::vtable::EffectsCounted;
     memory<u32>(eax + 4) = 1;
     memory<u32>(eax + 8) = ecx;
     memory<u32>(eax + 0xC) = ecx;
-    memory<u32>(eax) = 0xD5E1B4u;
+    memory<u32>(eax) = game::exe::var::rdata::rdata_D5E1B4;
     goto atB10F9B;
 atB10F99:
     eax = 0;
@@ -652,23 +652,23 @@ atB10F9B:
     word288 = edi;
     word28C = ebp;
     memory<u32>(esi + 0x24) = eax;
-    enter(c, entry - 0x28C, 0xB4D170u, 0xB10FAAu);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x7BA);  // NativeShadowMap_GetTextureHolder
     ecx = memory<u32>(esi + 0x24);
     word290 = eax;
-    enter(c, entry - 0x290, 0xB54940u, 0xB10FB3u);  // BrightPass_Initialize_D5E1B4
+    enter(c, entry - 0x290, game::exe::fn::app::BSP_BrightPass_Initialize_D5E1B4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x7C3);  // BrightPass_Initialize_D5E1B4
     word284 = 0x43Cu;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB10FBDu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x7CD);  // operator_new_00bf681b
     word26C = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0xFu;
     if (zero) goto atB10FDC;
     ecx = eax;
-    enter(c, entry - 0x280, 0xB54E70u, 0xB10FDAu);  // BloomOwner_Construct_D62150
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_BloomOwner_Construct_D62150, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x7EA);  // BloomOwner_Construct_D62150
     goto atB10FDE;
 atB10FDC:
     eax = 0;
 atB10FDE:
-    fpu.push(memory<float>(0xCE3854u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3854));
     memory<u32>(esi + 0x28) = eax;
     eax = word25C;
     edx = u32(s32(eax) >> 31);
@@ -687,20 +687,20 @@ atB10FDE:
     eax = u32(s32(eax) >> 3);
     word290 = eax;
     word4 = ebx;
-    enter(c, entry - 0x290, 0xB4D170u, 0xB11018u);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x290, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x828);  // NativeShadowMap_GetTextureHolder
     ecx = memory<u32>(esi + 0x28);
     word294 = eax;
-    enter(c, entry - 0x294, 0xB54F90u, 0xB11021u);  // BloomOwner_Initialize_D62150
+    enter(c, entry - 0x294, game::exe::fn::app::BSP_BloomOwner_Initialize_D62150, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x831);  // BloomOwner_Initialize_D62150
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB11028u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x838);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x10u;
     if (zero) goto atB11073;
-    word284 = 0xD5E3FCu;  // "pipesight.mshd"
+    word284 = game::exe::var::text::pipesight_mshd;  // "pipesight.mshd"
     ecx = entry - 0x118;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11051u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x861);  // NativeString_Assign
     word270 |= 4;
     word284 = 0;
     word288 = 3;
@@ -708,7 +708,7 @@ atB10FDE:
     word28C = ecx;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x11u);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB11071u);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x881);  // PostEffect20h_Construct
     goto atB11075;
 atB11073:
     eax = 0;
@@ -725,40 +725,40 @@ atB11075:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB110ACu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8BC);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB110B3u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8C3);  // SizedStoragePool_ReturnBlock
 atB110B3:
     ecx = memory<u32>(esi + 0x44);
-    enter(c, entry - 0x280, 0xB4CB10u, 0xB110BBu);  // ShadowTextureHolder_GetTexture
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8CB);  // ShadowTextureHolder_GetTexture
     ecx = memory<u32>(esi + 0x80);
     word284 = eax;
     word288 = 0;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB110C9u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8D9);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB189F0u, 0xB110D0u);  // Material_SetTextureSlot
+    enter(c, entry - 0x288, game::exe::fn::material::setTextureSlot, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8E0);  // Material_SetTextureSlot
     ecx = memory<u32>(esi + 0x28);
-    enter(c, entry - 0x280, 0xB54CD0u, 0xB110D8u);  // BloomOwner_GetOutputHolder
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_BloomOwner_GetOutputHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8E8);  // BloomOwner_GetOutputHolder
     ecx = eax;
-    enter(c, entry - 0x280, 0xB4CB10u, 0xB110DFu);  // ShadowTextureHolder_GetTexture
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8EF);  // ShadowTextureHolder_GetTexture
     ecx = memory<u32>(esi + 0x80);
     word284 = eax;
     word288 = 1;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB110EDu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x8FD);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB189F0u, 0xB110F4u);  // Material_SetTextureSlot
-    word284 = 0xD5E3F0u;  // "cMiddleGray"
+    enter(c, entry - 0x288, game::exe::fn::material::setTextureSlot, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x904);  // Material_SetTextureSlot
+    word284 = game::exe::var::text::cMiddleGray;  // "cMiddleGray"
     ecx = entry - 0x218;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11102u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x912);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x80);
     eax = esi + 0x8C;
     word284 = eax;
     edx = entry - 0x218;
     word288 = edx;
     word4 = 0x13u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11124u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x934);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB1112Bu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x93B);  // Material_RegisterFloatParameter
     eax = word214;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -768,22 +768,22 @@ atB110B3:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1114Au);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x95A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11151u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x961);  // SizedStoragePool_ReturnBlock
 atB11151:
-    word284 = 0xD5E3E4u;  // "cBloomScale"
+    word284 = game::exe::var::text::cBloomScale;  // "cBloomScale"
     ecx = entry - 0x1C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11162u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x972);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x80);
     eax = esi + 0x94;
     word284 = eax;
     eax = entry - 0x1C;
     word288 = eax;
     word4 = 0x14u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11187u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x997);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB1118Eu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x99E);  // Material_RegisterFloatParameter
     eax = word18;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -793,13 +793,13 @@ atB11151:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB111B3u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x9C3);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB111BAu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x9CA);  // SizedStoragePool_ReturnBlock
 atB111BA:
-    word284 = 0xD5E3D0u;  // "cBloomSampleOffset"
+    word284 = game::exe::var::text::cBloomSampleOffset;  // "cBloomSampleOffset"
     ecx = entry - 0x208;
-    enter(c, entry - 0x284, 0x41E870u, 0xB111C8u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x9D8);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x28);
     ecx += 0x428u;
     word284 = ecx;
@@ -807,9 +807,9 @@ atB111BA:
     edx = entry - 0x208;
     word288 = edx;
     word4 = 0x15u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB111EDu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x9FD);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB111F4u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA04);  // Material_RegisterFloat2Parameter
     eax = word204;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -819,22 +819,22 @@ atB111BA:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11213u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA23);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1121Au);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA2A);  // SizedStoragePool_ReturnBlock
 atB1121A:
-    word284 = 0xD5E3C0u;  // "cMinLuminance"
+    word284 = game::exe::var::text::cMinLuminance;  // "cMinLuminance"
     ecx = entry - 0x108;
-    enter(c, entry - 0x284, 0x41E870u, 0xB1122Bu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA3B);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x80);
     eax = esi + 0x98;
     word284 = eax;
     eax = entry - 0x108;
     word288 = eax;
     word4 = 0x16u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11250u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA60);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB11257u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA67);  // Material_RegisterFloatParameter
     eax = word104;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -844,22 +844,22 @@ atB1121A:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1127Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA8C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11283u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xA93);  // SizedStoragePool_ReturnBlock
 atB11283:
-    word284 = 0xD5E3B0u;  // "cMaxLuminance"
+    word284 = game::exe::var::text::cMaxLuminance;  // "cMaxLuminance"
     ecx = entry - 0x1F8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11294u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xAA4);  // NativeString_Assign
     eax = esi + 0x9C;
     word284 = eax;
     ecx = entry - 0x1F8;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x80);
     word4 = 0x17u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB112B9u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xAC9);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB112C0u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xAD0);  // Material_RegisterFloatParameter
     eax = word1F4;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -869,22 +869,22 @@ atB11283:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB112E5u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xAF5);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB112ECu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xAFC);  // SizedStoragePool_ReturnBlock
 atB112EC:
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x8C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB112FDu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xB0D);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x80);
     eax = esi + 4;
     word284 = eax;
     edx = entry - 0x8C;
     word288 = edx;
     word4 = 0x18u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB1131Fu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xB2F);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB11326u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xB36);  // Material_RegisterFloat2Parameter
     eax = word88;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -894,22 +894,22 @@ atB112EC:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1134Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xB5B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11352u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xB62);  // SizedStoragePool_ReturnBlock
 atB11352:
-    word284 = 0xD5E3A8u;  // "cLolka"
+    word284 = game::exe::var::text::cLolka;  // "cLolka"
     ecx = entry - 0x1E8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11363u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xB73);  // NativeString_Assign
     eax = esi + 0x250;
     word284 = eax;
     ecx = entry - 0x1E8;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x80);
     word4 = 0x19u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11388u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xB98);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB1138Fu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xB9F);  // Material_RegisterFloatParameter
     ecx = word1E4;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = ebx;
@@ -919,22 +919,22 @@ atB11352:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB113B4u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xBC4);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB113BBu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xBCB);  // SizedStoragePool_ReturnBlock
 atB113BB:
-    word284 = 0xD5E3A0u;  // "cBolka"
+    word284 = game::exe::var::text::cBolka;  // "cBolka"
     ecx = entry - 0xF8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB113CCu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xBDC);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x80);
     edx = esi + 0x254;
     word284 = edx;
     eax = entry - 0xF8;
     word288 = eax;
     word4 = 0x1Au;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB113F1u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC01);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB113F8u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC08);  // Material_RegisterFloatParameter
     ecx = wordF4;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = ebx;
@@ -944,22 +944,22 @@ atB113BB:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1141Du);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC2D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11424u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC34);  // SizedStoragePool_ReturnBlock
 atB11424:
-    word284 = 0xD5E384u;  // "cBlurredColorSampleOffset"
+    word284 = game::exe::var::text::cBlurredColorSampleOffset;  // "cBlurredColorSampleOffset"
     ecx = entry - 0x1D8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11435u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC45);  // NativeString_Assign
     eax = esi + 0x18C;
     word284 = eax;
     ecx = entry - 0x1D8;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x80);
     word4 = 0x1Bu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB1145Au);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC6A);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB11461u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC71);  // Material_RegisterFloat2Parameter
     eax = word1D4;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -969,22 +969,22 @@ atB11424:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11486u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC96);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1148Du);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xC9D);  // SizedStoragePool_ReturnBlock
 atB1148D:
-    word284 = 0xD5E374u;  // "cNewHDRParams"
+    word284 = game::exe::var::text::cNewHDRParams;  // "cNewHDRParams"
     ecx = entry - 0x4C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB1149Eu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xCAE);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x80);
     ebp = esi + 0xA0;
     word284 = ebp;
     edx = entry - 0x4C;
     word288 = edx;
     word4 = 0x1Cu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB114C3u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xCD3);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB114CAu);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xCDA);  // Material_RegisterFloat2Parameter
     eax = word48;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -994,25 +994,25 @@ atB1148D:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB114EFu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xCFF);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB114F6u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xD06);  // SizedStoragePool_ReturnBlock
 atB114F6:
     ecx = memory<u32>(esi + 0x4C);
-    enter(c, entry - 0x280, 0xB4CB20u, 0xB114FEu);  // RenderTextureSurfaceOwner_GetPrimarySurface
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xD0E);  // RenderTextureSurfaceOwner_GetPrimarySurface
     ecx = memory<u32>(esi + 0x80);
     word284 = eax;
-    enter(c, entry - 0x284, 0xB4CB70u, 0xB1150Au);  // PostEffect_SetColor0Surface
+    enter(c, entry - 0x284, game::exe::fn::render::BSP_PostEffect_SetColor0Surface, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xD1A);  // PostEffect_SetColor0Surface
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB11511u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xD21);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x1Du;
     if (zero) goto atB1155C;
-    word284 = 0xD5E360u;  // "HDRFinalPass.mshd"
+    word284 = game::exe::var::text::HDRFinalPass_mshd;  // "HDRFinalPass.mshd"
     ecx = entry - 0x1C8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB1153Au);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xD4A);  // NativeString_Assign
     word270 |= 8;
     word284 = 0;
     word288 = 3;
@@ -1020,7 +1020,7 @@ atB114F6:
     word28C = eax;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x1Eu);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB1155Au);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xD6A);  // PostEffect20h_Construct
     goto atB1155E;
 atB1155C:
     eax = 0;
@@ -1037,42 +1037,42 @@ atB1155E:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11592u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDA2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11599u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDA9);  // SizedStoragePool_ReturnBlock
 atB11599:
     ecx = memory<u32>(esi + 0x64);
-    enter(c, entry - 0x280, 0xB4D170u, 0xB115A1u);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDB1);  // NativeShadowMap_GetTextureHolder
     ecx = eax;
-    enter(c, entry - 0x280, 0xB4CB10u, 0xB115A8u);  // ShadowTextureHolder_GetTexture
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDB8);  // ShadowTextureHolder_GetTexture
     ecx = memory<u32>(esi + 0x70);
     word284 = eax;
     word288 = 0;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB115B3u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDC3);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB189F0u, 0xB115BAu);  // Material_SetTextureSlot
+    enter(c, entry - 0x288, game::exe::fn::material::setTextureSlot, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDCA);  // Material_SetTextureSlot
     ecx = memory<u32>(esi + 0x28);
-    enter(c, entry - 0x280, 0xB54CD0u, 0xB115C2u);  // BloomOwner_GetOutputHolder
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_BloomOwner_GetOutputHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDD2);  // BloomOwner_GetOutputHolder
     ecx = eax;
-    enter(c, entry - 0x280, 0xB4CB10u, 0xB115C9u);  // ShadowTextureHolder_GetTexture
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDD9);  // ShadowTextureHolder_GetTexture
     ecx = memory<u32>(esi + 0x70);
     word284 = eax;
     word288 = 1;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB115D4u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDE4);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB189F0u, 0xB115DBu);  // Material_SetTextureSlot
-    word284 = 0xD5E3F0u;  // "cMiddleGray"
+    enter(c, entry - 0x288, game::exe::fn::material::setTextureSlot, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDEB);  // Material_SetTextureSlot
+    word284 = game::exe::var::text::cMiddleGray;  // "cMiddleGray"
     ecx = entry - 0xE8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB115ECu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xDFC);  // NativeString_Assign
     eax = esi + 0x8C;
     word284 = eax;
     ecx = entry - 0xE8;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x70);
     word4 = 0x20u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB1160Eu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xE1E);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB11615u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xE25);  // Material_RegisterFloatParameter
     eax = wordE4;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1082,22 +1082,22 @@ atB11599:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1163Au);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xE4A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11641u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xE51);  // SizedStoragePool_ReturnBlock
 atB11641:
-    word284 = 0xD5E3E4u;  // "cBloomScale"
+    word284 = game::exe::var::text::cBloomScale;  // "cBloomScale"
     ecx = entry - 0x1B8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11652u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xE62);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x70);
     eax = esi + 0x94;
     word284 = eax;
     edx = entry - 0x1B8;
     word288 = edx;
     word4 = 0x21u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11674u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xE84);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB1167Bu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xE8B);  // Material_RegisterFloatParameter
     eax = word1B4;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1107,13 +1107,13 @@ atB11641:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB116A0u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xEB0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB116A7u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xEB7);  // SizedStoragePool_ReturnBlock
 atB116A7:
-    word284 = 0xD5E3D0u;  // "cBloomSampleOffset"
+    word284 = game::exe::var::text::cBloomSampleOffset;  // "cBloomSampleOffset"
     ecx = entry - 0x7C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB116B8u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xEC8);  // NativeString_Assign
     eax = memory<u32>(esi + 0x28);
     eax += 0x428u;
     word284 = eax;
@@ -1121,9 +1121,9 @@ atB116A7:
     word288 = ecx;
     ecx = memory<u32>(esi + 0x70);
     word4 = 0x22u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB116DCu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xEEC);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB116E3u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xEF3);  // Material_RegisterFloat2Parameter
     eax = word78;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1133,22 +1133,22 @@ atB116A7:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11708u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF18);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1170Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF1F);  // SizedStoragePool_ReturnBlock
 atB1170F:
-    word284 = 0xD5E3C0u;  // "cMinLuminance"
+    word284 = game::exe::var::text::cMinLuminance;  // "cMinLuminance"
     ecx = entry - 0x1A8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11720u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF30);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x70);
     eax = esi + 0x98;
     word284 = eax;
     edx = entry - 0x1A8;
     word288 = edx;
     word4 = 0x23u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11742u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF52);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB11749u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF59);  // Material_RegisterFloatParameter
     eax = word1A4;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1158,22 +1158,22 @@ atB1170F:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1176Eu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF7E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11775u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF85);  // SizedStoragePool_ReturnBlock
 atB11775:
-    word284 = 0xD5E3B0u;  // "cMaxLuminance"
+    word284 = game::exe::var::text::cMaxLuminance;  // "cMaxLuminance"
     ecx = entry - 0xD8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11786u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xF96);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x70);
     eax = esi + 0x9C;
     word284 = eax;
     eax = entry - 0xD8;
     word288 = eax;
     word4 = 0x24u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB117A8u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xFB8);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB117AFu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xFBF);  // Material_RegisterFloatParameter
     eax = wordD4;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1183,21 +1183,21 @@ atB11775:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB117D4u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xFE4);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB117DBu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xFEB);  // SizedStoragePool_ReturnBlock
 atB117DB:
-    word284 = 0xD5E374u;  // "cNewHDRParams"
+    word284 = game::exe::var::text::cNewHDRParams;  // "cNewHDRParams"
     ecx = entry - 0x198;
-    enter(c, entry - 0x284, 0x41E870u, 0xB117ECu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0xFFC);  // NativeString_Assign
     word284 = ebp;
     ecx = entry - 0x198;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x70);
     word4 = 0x25u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11808u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1018);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB1180Fu);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x101F);  // Material_RegisterFloat2Parameter
     eax = word194;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1207,22 +1207,22 @@ atB117DB:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11834u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1044);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1183Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x104B);  // SizedStoragePool_ReturnBlock
 atB1183B:
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x2C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB1184Cu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x105C);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x70);
     eax = esi + 4;
     word284 = eax;
     edx = entry - 0x2C;
     word288 = edx;
     word4 = 0x26u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB1186Bu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x107B);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB11872u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1082);  // Material_RegisterFloat2Parameter
     eax = word28;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1232,25 +1232,25 @@ atB1183B:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11897u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x10A7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1189Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x10AE);  // SizedStoragePool_ReturnBlock
 atB1189E:
     ecx = memory<u32>(esi + 0x4C);
-    enter(c, entry - 0x280, 0xB4CB20u, 0xB118A6u);  // RenderTextureSurfaceOwner_GetPrimarySurface
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x10B6);  // RenderTextureSurfaceOwner_GetPrimarySurface
     ecx = memory<u32>(esi + 0x70);
     word284 = eax;
-    enter(c, entry - 0x284, 0xB4CB70u, 0xB118AFu);  // PostEffect_SetColor0Surface
+    enter(c, entry - 0x284, game::exe::fn::render::BSP_PostEffect_SetColor0Surface, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x10BF);  // PostEffect_SetColor0Surface
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB118B6u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x10C6);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x27u;
     if (zero) goto atB11901;
-    word284 = 0xD5E348u;  // "HDRFinalPass_DOF.mshd"
+    word284 = game::exe::var::text::HDRFinalPass_DOF_mshd;  // "HDRFinalPass_DOF.mshd"
     ecx = entry - 0x188;
-    enter(c, entry - 0x284, 0x41E870u, 0xB118DFu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x10EF);  // NativeString_Assign
     word270 |= 0x10u;
     word284 = 0;
     word288 = 3;
@@ -1258,7 +1258,7 @@ atB1189E:
     word28C = eax;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x28u);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB118FFu);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x110F);  // PostEffect20h_Construct
     goto atB11903;
 atB11901:
     eax = 0;
@@ -1275,42 +1275,42 @@ atB11903:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11937u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1147);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1193Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x114E);  // SizedStoragePool_ReturnBlock
 atB1193E:
     ecx = memory<u32>(esi + 0x64);
-    enter(c, entry - 0x280, 0xB4D170u, 0xB11946u);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1156);  // NativeShadowMap_GetTextureHolder
     ecx = eax;
-    enter(c, entry - 0x280, 0xB4CB10u, 0xB1194Du);  // ShadowTextureHolder_GetTexture
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x115D);  // ShadowTextureHolder_GetTexture
     ecx = memory<u32>(esi + 0x74);
     word284 = eax;
     word288 = 0;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11958u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1168);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB189F0u, 0xB1195Fu);  // Material_SetTextureSlot
+    enter(c, entry - 0x288, game::exe::fn::material::setTextureSlot, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x116F);  // Material_SetTextureSlot
     ecx = memory<u32>(esi + 0x28);
-    enter(c, entry - 0x280, 0xB54CD0u, 0xB11967u);  // BloomOwner_GetOutputHolder
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_BloomOwner_GetOutputHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1177);  // BloomOwner_GetOutputHolder
     ecx = eax;
-    enter(c, entry - 0x280, 0xB4CB10u, 0xB1196Eu);  // ShadowTextureHolder_GetTexture
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x117E);  // ShadowTextureHolder_GetTexture
     ecx = memory<u32>(esi + 0x74);
     word284 = eax;
     word288 = 1;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11979u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1189);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB189F0u, 0xB11980u);  // Material_SetTextureSlot
-    word284 = 0xD5E3F0u;  // "cMiddleGray"
+    enter(c, entry - 0x288, game::exe::fn::material::setTextureSlot, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1190);  // Material_SetTextureSlot
+    word284 = game::exe::var::text::cMiddleGray;  // "cMiddleGray"
     ecx = entry - 0xC8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11991u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x11A1);  // NativeString_Assign
     eax = esi + 0x8C;
     word284 = eax;
     ecx = entry - 0xC8;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x74);
     word4 = 0x2Au;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB119B3u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x11C3);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB119BAu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x11CA);  // Material_RegisterFloatParameter
     eax = wordC4;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1320,22 +1320,22 @@ atB1193E:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB119DFu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x11EF);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB119E6u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x11F6);  // SizedStoragePool_ReturnBlock
 atB119E6:
-    word284 = 0xD5E3E4u;  // "cBloomScale"
+    word284 = game::exe::var::text::cBloomScale;  // "cBloomScale"
     ecx = entry - 0x178;
-    enter(c, entry - 0x284, 0x41E870u, 0xB119F7u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1207);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x74);
     eax = esi + 0x94;
     word284 = eax;
     edx = entry - 0x178;
     word288 = edx;
     word4 = 0x2Bu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11A19u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1229);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB11A20u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1230);  // Material_RegisterFloatParameter
     eax = word174;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1345,13 +1345,13 @@ atB119E6:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11A45u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1255);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11A4Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x125C);  // SizedStoragePool_ReturnBlock
 atB11A4C:
-    word284 = 0xD5E3D0u;  // "cBloomSampleOffset"
+    word284 = game::exe::var::text::cBloomSampleOffset;  // "cBloomSampleOffset"
     ecx = entry - 0x6C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11A5Du);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x126D);  // NativeString_Assign
     eax = memory<u32>(esi + 0x28);
     eax += 0x428u;
     word284 = eax;
@@ -1359,9 +1359,9 @@ atB11A4C:
     word288 = ecx;
     ecx = memory<u32>(esi + 0x74);
     word4 = 0x2Cu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11A81u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1291);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB11A88u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1298);  // Material_RegisterFloat2Parameter
     eax = word68;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1371,22 +1371,22 @@ atB11A4C:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11AADu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x12BD);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11AB4u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x12C4);  // SizedStoragePool_ReturnBlock
 atB11AB4:
-    word284 = 0xD5E3C0u;  // "cMinLuminance"
+    word284 = game::exe::var::text::cMinLuminance;  // "cMinLuminance"
     ecx = entry - 0x168;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11AC5u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x12D5);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x74);
     eax = esi + 0x98;
     word284 = eax;
     edx = entry - 0x168;
     word288 = edx;
     word4 = 0x2Du;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11AE7u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x12F7);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB11AEEu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x12FE);  // Material_RegisterFloatParameter
     eax = word164;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1396,22 +1396,22 @@ atB11AB4:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11B13u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1323);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11B1Au);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x132A);  // SizedStoragePool_ReturnBlock
 atB11B1A:
-    word284 = 0xD5E3B0u;  // "cMaxLuminance"
+    word284 = game::exe::var::text::cMaxLuminance;  // "cMaxLuminance"
     ecx = entry - 0xB8;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11B2Bu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x133B);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x74);
     eax = esi + 0x9C;
     word284 = eax;
     eax = entry - 0xB8;
     word288 = eax;
     word4 = 0x2Eu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11B4Du);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x135D);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB11B54u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1364);  // Material_RegisterFloatParameter
     eax = wordB4;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1421,22 +1421,22 @@ atB11B1A:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11B79u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1389);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11B80u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1390);  // SizedStoragePool_ReturnBlock
 atB11B80:
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x158;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11B91u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x13A1);  // NativeString_Assign
     eax = esi + 4;
     word284 = eax;
     ecx = entry - 0x158;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x74);
     word4 = 0x2Fu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11BB0u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x13C0);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB11BB7u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x13C7);  // Material_RegisterFloat2Parameter
     eax = word154;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1446,21 +1446,21 @@ atB11B80:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11BDCu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x13EC);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11BE3u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x13F3);  // SizedStoragePool_ReturnBlock
 atB11BE3:
-    word284 = 0xD5E374u;  // "cNewHDRParams"
+    word284 = game::exe::var::text::cNewHDRParams;  // "cNewHDRParams"
     ecx = entry - 0x3C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11BF4u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1404);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x74);
     word284 = ebp;
     edx = entry - 0x3C;
     word288 = edx;
     word4 = 0x30u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11C10u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1420);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB11C17u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1427);  // Material_RegisterFloat2Parameter
     eax = word38;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1470,22 +1470,22 @@ atB11BE3:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11C3Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x144C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11C43u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1453);  // SizedStoragePool_ReturnBlock
 atB11C43:
-    word284 = 0xD5E384u;  // "cBlurredColorSampleOffset"
+    word284 = game::exe::var::text::cBlurredColorSampleOffset;  // "cBlurredColorSampleOffset"
     ecx = entry - 0x148;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11C54u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1464);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x74);
     eax = esi + 0x18C;
     word284 = eax;
     eax = entry - 0x148;
     word288 = eax;
     word4 = 0x31u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11C76u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1486);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB11C7Du);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x148D);  // Material_RegisterFloat2Parameter
     eax = word144;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1495,13 +1495,13 @@ atB11C43:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11CA2u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x14B2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11CA9u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x14B9);  // SizedStoragePool_ReturnBlock
 atB11CA9:
-    word284 = 0xD5E338u;  // "cFocalPlaneData"
+    word284 = game::exe::var::text::cFocalPlaneData;  // "cFocalPlaneData"
     ecx = entry - 0x258;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11CB7u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x14C7);  // NativeString_Assign
     word284 = 1;
     ecx = esi + 0x26C;
     word288 = ecx;
@@ -1509,9 +1509,9 @@ atB11CA9:
     edx = entry - 0x258;
     word28C = edx;
     word4 = 0x32u;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB11CD8u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x14E8);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB11CDFu);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x14EF);  // Material_RegisterFloat4ArrayParameter
     eax = word254;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1521,13 +1521,13 @@ atB11CA9:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11CFEu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x150E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11D05u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1515);  // SizedStoragePool_ReturnBlock
 atB11D05:
-    word284 = 0xD5E324u;  // "cFocalPlaneData2"
+    word284 = game::exe::var::text::cFocalPlaneData2;  // "cFocalPlaneData2"
     ecx = entry - 0x138;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11D16u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1526);  // NativeString_Assign
     word284 = 1;
     eax = esi + 0x27C;
     word288 = eax;
@@ -1535,9 +1535,9 @@ atB11D05:
     word28C = ecx;
     ecx = memory<u32>(esi + 0x74);
     word4 = 0x33u;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB11D3Au);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x154A);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB11D41u);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1551);  // Material_RegisterFloat4ArrayParameter
     eax = word134;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1547,23 +1547,23 @@ atB11D05:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11D66u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1576);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11D6Du);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x157D);  // SizedStoragePool_ReturnBlock
 atB11D6D:
     ecx = memory<u32>(esi + 0x4C);
-    enter(c, entry - 0x280, 0xB4CB20u, 0xB11D75u);  // RenderTextureSurfaceOwner_GetPrimarySurface
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1585);  // RenderTextureSurfaceOwner_GetPrimarySurface
     ecx = memory<u32>(esi + 0x74);
     word284 = eax;
-    enter(c, entry - 0x284, 0xB4CB70u, 0xB11D7Eu);  // PostEffect_SetColor0Surface
+    enter(c, entry - 0x284, game::exe::fn::render::BSP_PostEffect_SetColor0Surface, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x158E);  // PostEffect_SetColor0Surface
     word284 = 0x40u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB11D85u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1595);  // operator_new_00bf681b
     word26C = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0x34u;
     if (zero) goto atB11DA4;
     ecx = eax;
-    enter(c, entry - 0x280, 0xB1FBB0u, 0xB11DA2u);  // FrameTargets_Construct
+    enter(c, entry - 0x280, game::exe::fn::render::startTargets, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x15B2);  // FrameTargets_Construct
     goto atB11DA6;
 atB11DA4:
     eax = 0;
@@ -1571,26 +1571,26 @@ atB11DA6:
     ecx = memory<u32>(esi + 0x44);
     word4 = ebx;
     memory<u32>(esi + 0x1CC) = eax;
-    enter(c, entry - 0x280, 0xB4CB20u, 0xB11DBBu);  // RenderTextureSurfaceOwner_GetPrimarySurface
+    enter(c, entry - 0x280, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x15CB);  // RenderTextureSurfaceOwner_GetPrimarySurface
     ecx = memory<u32>(esi + 0x1CC);
     word284 = eax;
     word288 = 0;
-    enter(c, entry - 0x288, 0xB1FAB0u, 0xB11DC9u);  // FrameTargets_SetColorSurface
-    ecx = memory<u32>(0xF8D394u);
+    enter(c, entry - 0x288, game::exe::fn::render::colourTarget, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x15D9);  // FrameTargets_SetColorSurface
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x12C);
-    enter(c, entry - 0x280, eax, 0xB11DD9u);
+    enter(c, entry - 0x280, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x15E9);
     ecx = memory<u32>(esi + 0x1CC);
     word284 = eax;
-    enter(c, entry - 0x284, 0xB1FB00u, 0xB11DE5u);  // FrameTargets_SetDepthSurface
+    enter(c, entry - 0x284, game::exe::fn::render::depthTarget, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x15F5);  // FrameTargets_SetDepthSurface
     word284 = 0x43Cu;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB11DEFu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x15FF);  // operator_new_00bf681b
     word26C = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0x35u;
     if (zero) goto atB11E0E;
     ecx = eax;
-    enter(c, entry - 0x280, 0xB54E70u, 0xB11E0Cu);  // BloomOwner_Construct_D62150
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_BloomOwner_Construct_D62150, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x161C);  // BloomOwner_Construct_D62150
     goto atB11E10;
 atB11E0E:
     eax = 0;
@@ -1606,18 +1606,18 @@ atB11E10:
     word290 = ebp;
     word4 = ebx;
     memory<u32>(esi + 0x2C) = eax;
-    enter(c, entry - 0x290, 0xB4D170u, 0xB11E37u);  // NativeShadowMap_GetTextureHolder
+    enter(c, entry - 0x290, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1647);  // NativeShadowMap_GetTextureHolder
     ecx = memory<u32>(esi + 0x2C);
     word294 = eax;
-    enter(c, entry - 0x294, 0xB54F90u, 0xB11E40u);  // BloomOwner_Initialize_D62150
+    enter(c, entry - 0x294, game::exe::fn::app::BSP_BloomOwner_Initialize_D62150, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1650);  // BloomOwner_Initialize_D62150
     word284 = 0x26Cu;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB11E4Au);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x165A);  // operator_new_00bf681b
     word26C = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0x36u;
     if (zero) goto atB11E69;
     ecx = eax;
-    enter(c, entry - 0x280, 0xB4F0C0u, 0xB11E67u);  // DistortionOwner_Construct_D61F1C
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_DistortionOwner_Construct_D61F1C, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1677);  // DistortionOwner_Construct_D61F1C
     goto atB11E6B;
 atB11E69:
     eax = 0;
@@ -1627,29 +1627,29 @@ atB11E6B:
     ecx = eax;
     word4 = ebx;
     memory<u32>(esi + 0x30) = eax;
-    enter(c, entry - 0x288, 0xB4F560u, 0xB11E7Eu);  // DistortionOwner_Initialize_D61F1C
+    enter(c, entry - 0x288, game::exe::fn::app::BSP_DistortionOwner_Initialize_D61F1C, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x168E);  // DistortionOwner_Initialize_D61F1C
     if (u8(eax) != 0) goto atB11EA6;
     edi = memory<u32>(esi + 0x30);
     if (edi == 0) goto atB11EA6;
     ecx = edi + 4;
     word284 = ecx;
-    enter(c, entry - 0x284, memory<u32>(0xCE2220u), 0xB11E93u);
+    enter(c, entry - 0x284, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x16A3);
     if (eax != 0) goto atB11E9F;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x280, eax, 0xB11E9Fu);
+    enter(c, entry - 0x280, eax, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x16AF);
 atB11E9F:
     memory<u32>(esi + 0x30) = 0;
 atB11EA6:
     word284 = 0x40u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB11EADu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x16BD);  // operator_new_00bf681b
     word26C = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0x37u;
     if (zero) goto atB11ECC;
     ecx = eax;
-    enter(c, entry - 0x280, 0xB1FBB0u, 0xB11ECAu);  // FrameTargets_Construct
+    enter(c, entry - 0x280, game::exe::fn::render::startTargets, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x16DA);  // FrameTargets_Construct
     goto atB11ECE;
 atB11ECC:
     eax = 0;
@@ -1663,17 +1663,17 @@ atB11ECE:
     word28C = eax;
     ecx = esi;
     word4 = ebx;
-    enter(c, entry - 0x28C, 0xB0FC10u, 0xB11EF4u);  // RenderResources_ResizeDepthTarget
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderResources_ResizeDepthTarget, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1704);  // RenderResources_ResizeDepthTarget
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB11EFBu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x170B);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x38u;
     if (zero) goto atB11F46;
-    word284 = 0xD5E314u;  // "Passtrough.mshd"
+    word284 = game::exe::var::text::Passtrough_mshd;  // "Passtrough.mshd"
     ecx = entry - 0x5C;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11F24u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1734);  // NativeString_Assign
     word270 |= 0x20u;
     word284 = 0;
     word288 = 3;
@@ -1681,7 +1681,7 @@ atB11ECE:
     word28C = ecx;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x39u);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB11F44u);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1754);  // PostEffect20h_Construct
     goto atB11F48;
 atB11F46:
     eax = 0;
@@ -1698,22 +1698,22 @@ atB11F48:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11F7Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x178F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11F86u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1796);  // SizedStoragePool_ReturnBlock
 atB11F86:
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x250;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11F94u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x17A4);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x650);
     eax = esi + 4;
     word284 = eax;
     edx = entry - 0x250;
     word288 = edx;
     word4 = 0x3Bu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB11FB3u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x17C3);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB11FBAu);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x17CA);  // Material_RegisterFloat2Parameter
     eax = word24C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebx;
@@ -1723,22 +1723,22 @@ atB11F86:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB11FD9u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x17E9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB11FE0u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x17F0);  // SizedStoragePool_ReturnBlock
 atB11FE0:
-    word284 = 0xD5E2F8u;  // "cDisplacementSampleOffset"
+    word284 = game::exe::var::text::cDisplacementSampleOffset;  // "cDisplacementSampleOffset"
     ecx = entry - 0x240;
-    enter(c, entry - 0x284, 0x41E870u, 0xB11FEEu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x17FE);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x650);
     ebx = esi + 0x194;
     word284 = ebx;
     eax = entry - 0x240;
     word288 = eax;
     word4 = 0x3Cu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12010u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1820);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12017u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1827);  // Material_RegisterFloat2Parameter
     eax = word23C;
     edi |= 0xFFFFFFFFu;
     { const u32 result = u32(eax); zero = result == 0; }
@@ -1749,13 +1749,13 @@ atB11FE0:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12039u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1849);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12040u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1850);  // SizedStoragePool_ReturnBlock
 atB12040:
-    word284 = 0xD5E2E4u;  // "cAASampleOffsets"
+    word284 = game::exe::var::text::cAASampleOffsets;  // "cAASampleOffsets"
     ecx = entry - 0x230;
-    enter(c, entry - 0x284, 0x41E870u, 0xB1204Eu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x185E);  // NativeString_Assign
     word284 = 9;
     ebp = esi + 0xF4;
     word288 = ebp;
@@ -1763,9 +1763,9 @@ atB12040:
     word28C = ecx;
     ecx = memory<u32>(esi + 0x650);
     word4 = 0x3Du;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB12072u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1882);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB12079u);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1889);  // Material_RegisterFloat4ArrayParameter
     eax = word22C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -1775,26 +1775,26 @@ atB12040:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12098u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x18A8);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1209Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x18AF);  // SizedStoragePool_ReturnBlock
 atB1209F:
     edx = memory<u32>(esi + 0x1D4);
     ecx = memory<u32>(esi + 0x650);
     word284 = edx;
-    enter(c, entry - 0x284, 0xB4E2B0u, 0xB120B1u);  // PostEffect20_AssignFrameTargetOwner
+    enter(c, entry - 0x284, game::exe::fn::postEffect20::assignFrameTargetOwner, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x18C1);  // PostEffect20_AssignFrameTargetOwner
     ecx = memory<u32>(esi + 0x34);
-    enter(c, entry - 0x280, 0xB52860u, 0xB120B9u);  // PostEffectState_InitializeDust
+    enter(c, entry - 0x280, game::exe::fn::app::BSP_PostEffectState_InitializeDust, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x18C9);  // PostEffectState_InitializeDust
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB120C0u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x18D0);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x3Eu;
     if (zero) goto atB12105;
-    word284 = 0xD5E2CCu;  // "Passtrough_OldFilm.mshd"
+    word284 = game::exe::var::text::Passtrough_OldFilm_mshd;  // "Passtrough_OldFilm.mshd"
     ecx = entry - 0x220;
-    enter(c, entry - 0x284, 0x41E870u, 0xB120E6u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x18F6);  // NativeString_Assign
     word270 |= 0x40u;
     word284 = 0;
     word288 = 3;
@@ -1802,7 +1802,7 @@ atB1209F:
     word28C = eax;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x3Fu);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB12103u);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1913);  // PostEffect20h_Construct
     goto atB12107;
 atB12105:
     eax = 0;
@@ -1820,29 +1820,29 @@ atB12107:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1213Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x194B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12142u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1952);  // SizedStoragePool_ReturnBlock
 atB12142:
     ecx = memory<u32>(esi + 0x67C);
     word284 = ecx;
     ecx = memory<u32>(esi + 0x658);
     word288 = 3;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12156u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1966);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB189F0u, 0xB1215Du);  // Material_SetTextureSlot
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    enter(c, entry - 0x288, game::exe::fn::material::setTextureSlot, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x196D);  // Material_SetTextureSlot
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x210;
-    enter(c, entry - 0x284, 0x41E870u, 0xB1216Bu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x197B);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x658);
     eax = esi + 4;
     word284 = eax;
     edx = entry - 0x210;
     word288 = edx;
     word4 = 0x41u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB1218Au);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x199A);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12191u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x19A1);  // Material_RegisterFloat2Parameter
     eax = word20C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -1852,21 +1852,21 @@ atB12142:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB121B0u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x19C0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB121B7u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x19C7);  // SizedStoragePool_ReturnBlock
 atB121B7:
-    word284 = 0xD5E2F8u;  // "cDisplacementSampleOffset"
+    word284 = game::exe::var::text::cDisplacementSampleOffset;  // "cDisplacementSampleOffset"
     ecx = entry - 0x200;
-    enter(c, entry - 0x284, 0x41E870u, 0xB121C8u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x19D8);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x658);
     word284 = ebx;
     eax = entry - 0x200;
     word288 = eax;
     word4 = 0x42u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB121E7u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x19F7);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB121EEu);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x19FE);  // Material_RegisterFloat2Parameter
     eax = word1FC;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -1876,22 +1876,22 @@ atB121B7:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12213u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1A23);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1221Au);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1A2A);  // SizedStoragePool_ReturnBlock
 atB1221A:
-    word284 = 0xD5E2E4u;  // "cAASampleOffsets"
+    word284 = game::exe::var::text::cAASampleOffsets;  // "cAASampleOffsets"
     ecx = entry - 0x1F0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB1222Bu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1A3B);  // NativeString_Assign
     word284 = 9;
     word288 = ebp;
     ecx = entry - 0x1F0;
     word28C = ecx;
     ecx = memory<u32>(esi + 0x658);
     word4 = 0x43u;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB1224Cu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1A5C);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB12253u);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1A63);  // Material_RegisterFloat4ArrayParameter
     eax = word1EC;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -1901,22 +1901,22 @@ atB1221A:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12278u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1A88);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1227Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1A8F);  // SizedStoragePool_ReturnBlock
 atB1227F:
-    word284 = 0xD5E2BCu;  // "cLetterboxRatio"
+    word284 = game::exe::var::text::cLetterboxRatio;  // "cLetterboxRatio"
     ecx = entry - 0x1E0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12290u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1AA0);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x658);
     ebx = esi + 0x228;
     word284 = ebx;
     edx = entry - 0x1E0;
     word288 = edx;
     word4 = 0x44u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB122B5u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1AC5);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB122BCu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1ACC);  // Material_RegisterFloatParameter
     eax = word1DC;
     edi |= 0xFFFFFFFFu;
     { const u32 result = u32(eax); zero = result == 0; }
@@ -1927,13 +1927,13 @@ atB1227F:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB122E4u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1AF4);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB122EBu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1AFB);  // SizedStoragePool_ReturnBlock
 atB122EB:
-    word284 = 0xD5E2ACu;  // "cNoiseOffset"
+    word284 = game::exe::var::text::cNoiseOffset;  // "cNoiseOffset"
     ecx = entry - 0x1D0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB122FCu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1B0C);  // NativeString_Assign
     eax = memory<u32>(esi + 0x34);
     eax += 8;
     word284 = eax;
@@ -1941,9 +1941,9 @@ atB122EB:
     word288 = ecx;
     ecx = memory<u32>(esi + 0x658);
     word4 = 0x45u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12321u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1B31);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12328u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1B38);  // Material_RegisterFloat2Parameter
     eax = word1CC;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -1953,22 +1953,22 @@ atB122EB:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1234Du);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1B5D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12354u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1B64);  // SizedStoragePool_ReturnBlock
 atB12354:
-    word284 = 0xD5E2A0u;  // "cNoiseScale"
+    word284 = game::exe::var::text::cNoiseScale;  // "cNoiseScale"
     ecx = entry - 0x1C0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12365u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1B75);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x658);
     ebp = esi + 0x648;
     word284 = ebp;
     edx = entry - 0x1C0;
     word288 = edx;
     word4 = 0x46u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB1238Au);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1B9A);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12391u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1BA1);  // Material_RegisterFloat2Parameter
     eax = word1BC;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -1978,13 +1978,13 @@ atB12354:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB123B6u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1BC6);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB123BDu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1BCD);  // SizedStoragePool_ReturnBlock
 atB123BD:
-    word284 = 0xD5E294u;  // "cFlicker"
+    word284 = game::exe::var::text::cFlicker;  // "cFlicker"
     ecx = entry - 0x1B0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB123CEu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1BDE);  // NativeString_Assign
     eax = memory<u32>(esi + 0x34);
     eax += 0x10u;
     word284 = eax;
@@ -1992,9 +1992,9 @@ atB123BD:
     word288 = ecx;
     ecx = memory<u32>(esi + 0x658);
     word4 = 0x47u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB123F3u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C03);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB123FAu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C0A);  // Material_RegisterFloatParameter
     eax = word1AC;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2004,13 +2004,13 @@ atB123BD:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1241Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C2F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12426u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C36);  // SizedStoragePool_ReturnBlock
 atB12426:
-    word284 = 0xD5E28Cu;  // "cShake"
+    word284 = game::exe::var::text::cShake;  // "cShake"
     ecx = entry - 0x1A0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12437u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C47);  // NativeString_Assign
     edx = memory<u32>(esi + 0x34);
     ecx = memory<u32>(esi + 0x658);
     edx += 0x14u;
@@ -2018,9 +2018,9 @@ atB12426:
     eax = entry - 0x1A0;
     word288 = eax;
     word4 = 0x48u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB1245Cu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C6C);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB12463u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C73);  // Material_RegisterFloatParameter
     eax = word19C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2030,24 +2030,24 @@ atB12426:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12488u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C98);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1248Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1C9F);  // SizedStoragePool_ReturnBlock
 atB1248F:
     ecx = memory<u32>(esi + 0x1D4);
     word284 = ecx;
     ecx = memory<u32>(esi + 0x658);
-    enter(c, entry - 0x284, 0xB4E2B0u, 0xB124A1u);  // PostEffect20_AssignFrameTargetOwner
+    enter(c, entry - 0x284, game::exe::fn::postEffect20::assignFrameTargetOwner, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1CB1);  // PostEffect20_AssignFrameTargetOwner
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB124A8u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1CB8);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x49u;
     if (zero) goto atB124F6;
-    word284 = 0xD5E26Cu;  // "Passtrough_OldFilm_Wave.mshd"
+    word284 = game::exe::var::text::Passtrough_OldFilm_Wave_mshd;  // "Passtrough_OldFilm_Wave.mshd"
     ecx = entry - 0x190;
-    enter(c, entry - 0x284, 0x41E870u, 0xB124D1u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1CE1);  // NativeString_Assign
     word270 |= 0x80u;
     word284 = 0;
     word288 = 3;
@@ -2055,7 +2055,7 @@ atB1248F:
     word28C = edx;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x4Au);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB124F4u);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1D04);  // PostEffect20h_Construct
     goto atB124F8;
 atB124F6:
     eax = 0;
@@ -2073,29 +2073,29 @@ atB124F8:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12535u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1D45);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB1253Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1D4C);  // SizedStoragePool_ReturnBlock
 atB1253C:
     eax = memory<u32>(esi + 0x67C);
     ecx = memory<u32>(esi + 0x65C);
     word284 = eax;
     word288 = 3;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12550u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1D60);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB189F0u, 0xB12557u);  // Material_SetTextureSlot
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    enter(c, entry - 0x288, game::exe::fn::material::setTextureSlot, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1D67);  // Material_SetTextureSlot
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x180;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12568u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1D78);  // NativeString_Assign
     eax = esi + 4;
     word284 = eax;
     ecx = entry - 0x180;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x65C);
     word4 = 0x4Cu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB1258Au);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1D9A);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12591u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1DA1);  // Material_RegisterFloat2Parameter
     eax = word17C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2105,22 +2105,22 @@ atB1253C:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB125B6u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1DC6);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB125BDu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1DCD);  // SizedStoragePool_ReturnBlock
 atB125BD:
-    word284 = 0xD5E2F8u;  // "cDisplacementSampleOffset"
+    word284 = game::exe::var::text::cDisplacementSampleOffset;  // "cDisplacementSampleOffset"
     ecx = entry - 0x170;
-    enter(c, entry - 0x284, 0x41E870u, 0xB125CEu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1DDE);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x65C);
     eax = esi + 0x194;
     word284 = eax;
     edx = entry - 0x170;
     word288 = edx;
     word4 = 0x4Du;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB125F3u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1E03);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB125FAu);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1E0A);  // Material_RegisterFloat2Parameter
     eax = word16C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2130,13 +2130,13 @@ atB125BD:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1261Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1E2F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12626u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1E36);  // SizedStoragePool_ReturnBlock
 atB12626:
-    word284 = 0xD5E2E4u;  // "cAASampleOffsets"
+    word284 = game::exe::var::text::cAASampleOffsets;  // "cAASampleOffsets"
     ecx = entry - 0x160;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12637u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1E47);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x65C);
     word284 = 9;
     eax = esi + 0xF4;
@@ -2144,9 +2144,9 @@ atB12626:
     eax = entry - 0x160;
     word28C = eax;
     word4 = 0x4Eu;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB1265Eu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1E6E);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB12665u);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1E75);  // Material_RegisterFloat4ArrayParameter
     eax = word15C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2156,13 +2156,13 @@ atB12626:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1268Au);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1E9A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12691u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1EA1);  // SizedStoragePool_ReturnBlock
 atB12691:
-    word284 = 0xD5E260u;  // "cHParams"
+    word284 = game::exe::var::text::cHParams;  // "cHParams"
     ecx = entry - 0x150;
-    enter(c, entry - 0x284, 0x41E870u, 0xB126A2u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1EB2);  // NativeString_Assign
     word284 = 1;
     eax = esi + 0x628;
     word288 = eax;
@@ -2170,9 +2170,9 @@ atB12691:
     word28C = ecx;
     ecx = memory<u32>(esi + 0x65C);
     word4 = 0x4Fu;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB126C9u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1ED9);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB126D0u);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1EE0);  // Material_RegisterFloat4ArrayParameter
     eax = word14C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2182,13 +2182,13 @@ atB12691:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB126F5u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1F05);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB126FCu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1F0C);  // SizedStoragePool_ReturnBlock
 atB126FC:
-    word284 = 0xD5E254u;  // "cVParams"
+    word284 = game::exe::var::text::cVParams;  // "cVParams"
     ecx = entry - 0x140;
-    enter(c, entry - 0x284, 0x41E870u, 0xB1270Du);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1F1D);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x65C);
     word284 = 1;
     eax = esi + 0x638;
@@ -2196,9 +2196,9 @@ atB126FC:
     edx = entry - 0x140;
     word28C = edx;
     word4 = 0x50u;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB12734u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1F44);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB1273Bu);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1F4B);  // Material_RegisterFloat4ArrayParameter
     eax = word13C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2208,21 +2208,21 @@ atB126FC:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12760u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1F70);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12767u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1F77);  // SizedStoragePool_ReturnBlock
 atB12767:
-    word284 = 0xD5E2BCu;  // "cLetterboxRatio"
+    word284 = game::exe::var::text::cLetterboxRatio;  // "cLetterboxRatio"
     ecx = entry - 0x130;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12778u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1F88);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x65C);
     word284 = ebx;
     eax = entry - 0x130;
     word288 = eax;
     word4 = 0x51u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12797u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1FA7);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB1279Eu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1FAE);  // Material_RegisterFloatParameter
     eax = word12C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2232,13 +2232,13 @@ atB12767:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB127C3u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1FD3);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB127CAu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1FDA);  // SizedStoragePool_ReturnBlock
 atB127CA:
-    word284 = 0xD5E2ACu;  // "cNoiseOffset"
+    word284 = game::exe::var::text::cNoiseOffset;  // "cNoiseOffset"
     ecx = entry - 0x120;
-    enter(c, entry - 0x284, 0x41E870u, 0xB127DBu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x1FEB);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x34);
     ecx += 8;
     word284 = ecx;
@@ -2246,9 +2246,9 @@ atB127CA:
     edx = entry - 0x120;
     word288 = edx;
     word4 = 0x52u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12800u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2010);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12807u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2017);  // Material_RegisterFloat2Parameter
     eax = word11C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2258,21 +2258,21 @@ atB127CA:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1282Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x203C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12833u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2043);  // SizedStoragePool_ReturnBlock
 atB12833:
-    word284 = 0xD5E2A0u;  // "cNoiseScale"
+    word284 = game::exe::var::text::cNoiseScale;  // "cNoiseScale"
     ecx = entry - 0x110;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12844u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2054);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x65C);
     word284 = ebp;
     eax = entry - 0x110;
     word288 = eax;
     word4 = 0x53u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12863u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2073);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB1286Au);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x207A);  // Material_RegisterFloat2Parameter
     eax = word10C;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2282,13 +2282,13 @@ atB12833:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB1288Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x209F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12896u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x20A6);  // SizedStoragePool_ReturnBlock
 atB12896:
-    word284 = 0xD5E294u;  // "cFlicker"
+    word284 = game::exe::var::text::cFlicker;  // "cFlicker"
     ecx = entry - 0x100;
-    enter(c, entry - 0x284, 0x41E870u, 0xB128A7u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x20B7);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x34);
     ecx += 0x10u;
     word284 = ecx;
@@ -2296,9 +2296,9 @@ atB12896:
     edx = entry - 0x100;
     word288 = edx;
     word4 = 0x54u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB128CCu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x20DC);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB128D3u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x20E3);  // Material_RegisterFloatParameter
     eax = wordFC;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2308,13 +2308,13 @@ atB12896:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB128F8u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2108);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB128FFu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x210F);  // SizedStoragePool_ReturnBlock
 atB128FF:
-    word284 = 0xD5E28Cu;  // "cShake"
+    word284 = game::exe::var::text::cShake;  // "cShake"
     ecx = entry - 0xF0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12910u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2120);  // NativeString_Assign
     eax = memory<u32>(esi + 0x34);
     eax += 0x14u;
     word284 = eax;
@@ -2322,9 +2322,9 @@ atB128FF:
     word288 = ecx;
     ecx = memory<u32>(esi + 0x65C);
     word4 = 0x55u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12935u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2145);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB1293Cu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x214C);  // Material_RegisterFloatParameter
     eax = wordEC;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = edi;
@@ -2334,25 +2334,25 @@ atB128FF:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12961u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2171);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12968u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2178);  // SizedStoragePool_ReturnBlock
 atB12968:
     edx = memory<u32>(esi + 0x1D4);
     ecx = memory<u32>(esi + 0x65C);
     word284 = edx;
-    enter(c, entry - 0x284, 0xB4E2B0u, 0xB1297Au);  // PostEffect20_AssignFrameTargetOwner
+    enter(c, entry - 0x284, game::exe::fn::postEffect20::assignFrameTargetOwner, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x218A);  // PostEffect20_AssignFrameTargetOwner
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB12981u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2191);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x56u;
     ebx = 0x100u;
     if (zero) goto atB129D0;
-    word284 = 0xD5E240u;  // "fakemotionblur.mshd"
+    word284 = game::exe::var::text::fakemotionblur_mshd;  // "fakemotionblur.mshd"
     ecx = entry - 0xE0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB129AFu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x21BF);  // NativeString_Assign
     word270 |= ebx;
     word284 = 0;
     word288 = 3;
@@ -2360,7 +2360,7 @@ atB12968:
     word28C = eax;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x57u);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB129CEu);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x21DE);  // PostEffect20h_Construct
     goto atB129D2;
 atB129D0:
     eax = 0;
@@ -2378,22 +2378,22 @@ atB129D2:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12A0Eu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x221E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12A15u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2225);  // SizedStoragePool_ReturnBlock
 atB12A15:
-    word284 = 0xD5E230u;  // "cCameraVelocity"
+    word284 = game::exe::var::text::cCameraVelocity;  // "cCameraVelocity"
     ecx = entry - 0xD0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12A26u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2236);  // NativeString_Assign
     ecx = esi + 0x1A8;
     word284 = ecx;
     ecx = memory<u32>(esi + 0x664);
     edx = entry - 0xD0;
     word288 = edx;
     word4 = 0x59u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12A4Bu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x225B);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12A52u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2262);  // Material_RegisterFloat2Parameter
     ecx = wordCC;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = ebp;
@@ -2403,22 +2403,22 @@ atB12A15:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12A77u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2287);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12A7Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x228E);  // SizedStoragePool_ReturnBlock
 atB12A7E:
-    word284 = 0xD5E220u;  // "cCameraSpeed"
+    word284 = game::exe::var::text::cCameraSpeed;  // "cCameraSpeed"
     ecx = entry - 0xC0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12A8Fu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x229F);  // NativeString_Assign
     eax = esi + 0x1B0;
     word284 = eax;
     ecx = entry - 0xC0;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x664);
     word4 = 0x5Au;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12AB4u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x22C4);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB12ABBu);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x22CB);  // Material_RegisterFloatParameter
     ecx = wordBC;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = ebp;
@@ -2428,22 +2428,22 @@ atB12A7E:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12AE0u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x22F0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12AE7u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x22F7);  // SizedStoragePool_ReturnBlock
 atB12AE7:
-    word284 = 0xD5E214u;  // "cMinSpeed"
+    word284 = game::exe::var::text::cMinSpeed;  // "cMinSpeed"
     ecx = entry - 0xB0;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12AF8u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2308);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x664);
     edx = esi + 0x238;
     word284 = edx;
     eax = entry - 0xB0;
     word288 = eax;
     word4 = 0x5Bu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12B1Du);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x232D);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB12B24u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2334);  // Material_RegisterFloatParameter
     ecx = wordAC;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = ebp;
@@ -2453,22 +2453,22 @@ atB12AE7:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12B49u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2359);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12B50u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2360);  // SizedStoragePool_ReturnBlock
 atB12B50:
-    word284 = 0xD5E208u;  // "cMaxBlur"
+    word284 = game::exe::var::text::cMaxBlur;  // "cMaxBlur"
     ecx = entry - 0xA4;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12B61u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2371);  // NativeString_Assign
     ecx = esi + 0x240;
     word284 = ecx;
     ecx = memory<u32>(esi + 0x664);
     edx = entry - 0xA4;
     word288 = edx;
     word4 = 0x5Cu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12B86u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2396);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB12B8Du);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x239D);  // Material_RegisterFloatParameter
     ecx = wordA0;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = ebp;
@@ -2478,22 +2478,22 @@ atB12B50:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12BB2u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x23C2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12BB9u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x23C9);  // SizedStoragePool_ReturnBlock
 atB12BB9:
-    word284 = 0xD5E1FCu;  // "cDivider"
+    word284 = game::exe::var::text::cDivider;  // "cDivider"
     ecx = entry - 0x94;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12BCAu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x23DA);  // NativeString_Assign
     eax = esi + 0x23C;
     word284 = eax;
     ecx = entry - 0x94;
     word288 = ecx;
     ecx = memory<u32>(esi + 0x664);
     word4 = 0x5Du;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12BEFu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x23FF);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B20u, 0xB12BF6u);  // Material_RegisterFloatParameter
+    enter(c, entry - 0x288, game::exe::fn::effects::numberOfMaterial, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2406);  // Material_RegisterFloatParameter
     ecx = word90;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = ebp;
@@ -2503,22 +2503,22 @@ atB12BB9:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12C1Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x242B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12C22u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2432);  // SizedStoragePool_ReturnBlock
 atB12C22:
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x84;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12C33u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2443);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x664);
     ebx = esi + 4;
     word284 = ebx;
     edx = entry - 0x84;
     word288 = edx;
     word4 = 0x5Eu;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12C55u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2465);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12C5Cu);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x246C);  // Material_RegisterFloat2Parameter
     eax = word80;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebp;
@@ -2528,24 +2528,24 @@ atB12C22:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12C81u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2491);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12C88u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2498);  // SizedStoragePool_ReturnBlock
 atB12C88:
     eax = memory<u32>(esi + 0x1D4);
     ecx = memory<u32>(esi + 0x664);
     word284 = eax;
-    enter(c, entry - 0x284, 0xB4E2B0u, 0xB12C9Au);  // PostEffect20_AssignFrameTargetOwner
+    enter(c, entry - 0x284, game::exe::fn::postEffect20::assignFrameTargetOwner, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x24AA);  // PostEffect20_AssignFrameTargetOwner
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB12CA1u);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x24B1);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x5Fu;
     if (zero) goto atB12CEF;
-    word284 = 0xD5E1E4u;  // "Passtrough_Wave.mshd"
+    word284 = game::exe::var::text::Passtrough_Wave_mshd;  // "Passtrough_Wave.mshd"
     ecx = entry - 0x74;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12CCAu);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x24DA);  // NativeString_Assign
     word270 |= 0x200u;
     word284 = 0;
     word288 = 3;
@@ -2553,7 +2553,7 @@ atB12C88:
     word28C = ecx;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x60u);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB12CEDu);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x24FD);  // PostEffect20h_Construct
     goto atB12CF1;
 atB12CEF:
     eax = 0;
@@ -2570,21 +2570,21 @@ atB12CF1:
     eax += 1;
     word288 = eax;
     word28C = ecx;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12D2Eu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x253E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12D35u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2545);  // SizedStoragePool_ReturnBlock
 atB12D35:
-    word284 = 0xD5E430u;  // "cSceneColorSampleOffset"
+    word284 = game::exe::var::text::cSceneColorSampleOffset;  // "cSceneColorSampleOffset"
     ecx = entry - 0x64;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12D46u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2556);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x654);
     word284 = ebx;
     edx = entry - 0x64;
     word288 = edx;
     word4 = 0x62u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12D65u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2575);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12D6Cu);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x257C);  // Material_RegisterFloat2Parameter
     eax = word60;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebp;
@@ -2594,22 +2594,22 @@ atB12D35:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12D91u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x25A1);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12D98u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x25A8);  // SizedStoragePool_ReturnBlock
 atB12D98:
-    word284 = 0xD5E2F8u;  // "cDisplacementSampleOffset"
+    word284 = game::exe::var::text::cDisplacementSampleOffset;  // "cDisplacementSampleOffset"
     ecx = entry - 0x54;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12DA9u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x25B9);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x654);
     eax = esi + 0x194;
     word284 = eax;
     eax = entry - 0x54;
     word288 = eax;
     word4 = 0x63u;
-    enter(c, entry - 0x288, 0xB4CBA0u, 0xB12DCEu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x288, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x25DE);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x288, 0xB18B00u, 0xB12DD5u);  // Material_RegisterFloat2Parameter
+    enter(c, entry - 0x288, game::exe::fn::material::registerFloat2Parameter, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x25E5);  // Material_RegisterFloat2Parameter
     eax = word50;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebp;
@@ -2619,13 +2619,13 @@ atB12D98:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12DFAu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x260A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12E01u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2611);  // SizedStoragePool_ReturnBlock
 atB12E01:
-    word284 = 0xD5E260u;  // "cHParams"
+    word284 = game::exe::var::text::cHParams;  // "cHParams"
     ecx = entry - 0x44;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12E12u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2622);  // NativeString_Assign
     word284 = 1;
     eax = esi + 0x628;
     word288 = eax;
@@ -2633,9 +2633,9 @@ atB12E01:
     word28C = ecx;
     ecx = memory<u32>(esi + 0x654);
     word4 = 0x64u;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB12E39u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2649);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB12E40u);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2650);  // Material_RegisterFloat4ArrayParameter
     eax = word40;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebp;
@@ -2645,13 +2645,13 @@ atB12E01:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12E65u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2675);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12E6Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x267C);  // SizedStoragePool_ReturnBlock
 atB12E6C:
-    word284 = 0xD5E254u;  // "cVParams"
+    word284 = game::exe::var::text::cVParams;  // "cVParams"
     ecx = entry - 0x34;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12E7Du);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x268D);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x654);
     word284 = 1;
     eax = esi + 0x638;
@@ -2659,9 +2659,9 @@ atB12E6C:
     edx = entry - 0x34;
     word28C = edx;
     word4 = 0x65u;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB12EA4u);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x26B4);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB12EABu);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x26BB);  // Material_RegisterFloat4ArrayParameter
     eax = word30;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebp;
@@ -2671,13 +2671,13 @@ atB12E6C:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12ED0u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x26E0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12ED7u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x26E7);  // SizedStoragePool_ReturnBlock
 atB12ED7:
-    word284 = 0xD5E2E4u;  // "cAASampleOffsets"
+    word284 = game::exe::var::text::cAASampleOffsets;  // "cAASampleOffsets"
     ecx = entry - 0x24;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12EE8u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x26F8);  // NativeString_Assign
     ecx = memory<u32>(esi + 0x654);
     word284 = 9;
     eax = esi + 0xF4;
@@ -2685,9 +2685,9 @@ atB12ED7:
     eax = entry - 0x24;
     word28C = eax;
     word4 = 0x66u;
-    enter(c, entry - 0x28C, 0xB4CBA0u, 0xB12F0Fu);  // RenderChild_GetMaterial14
+    enter(c, entry - 0x28C, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x271F);  // RenderChild_GetMaterial14
     ecx = eax;
-    enter(c, entry - 0x28C, 0xB18AC0u, 0xB12F16u);  // Material_RegisterFloat4ArrayParameter
+    enter(c, entry - 0x28C, game::exe::fn::render::floats4, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2726);  // Material_RegisterFloat4ArrayParameter
     eax = word20;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = ebp;
@@ -2697,25 +2697,25 @@ atB12ED7:
     ecx += 1;
     word288 = ecx;
     word28C = eax;
-    enter(c, entry - 0x28C, 0x419CC0u, 0xB12F3Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x274B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28C, 0xBD1510u, 0xB12F42u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2752);  // SizedStoragePool_ReturnBlock
 atB12F42:
     ecx = memory<u32>(esi + 0x1D4);
     word284 = ecx;
     ecx = memory<u32>(esi + 0x654);
-    enter(c, entry - 0x284, 0xB4E2B0u, 0xB12F54u);  // PostEffect20_AssignFrameTargetOwner
+    enter(c, entry - 0x284, game::exe::fn::postEffect20::assignFrameTargetOwner, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2764);  // PostEffect20_AssignFrameTargetOwner
     word284 = 0x20u;
-    enter(c, entry - 0x284, 0xBF681Bu, 0xB12F5Bu);  // operator_new_00bf681b
+    enter(c, entry - 0x284, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x276B);  // operator_new_00bf681b
     edi = eax;
     word26C = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0x67u;
     ebx = 0x400u;
     if (zero) goto atB12FAA;
-    word284 = 0xD5E1D0u;  // "cleartargets.mshd"
+    word284 = game::exe::var::text::cleartargets_mshd;  // "cleartargets.mshd"
     ecx = entry - 0x14;
-    enter(c, entry - 0x284, 0x41E870u, 0xB12F89u);  // NativeString_Assign
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2799);  // NativeString_Assign
     word270 |= ebx;
     word284 = 0;
     word288 = 3;
@@ -2723,7 +2723,7 @@ atB12F42:
     word28C = edx;
     ecx = edi;
     part<u8>(word4, 0) = u8(0x68u);
-    enter(c, entry - 0x28C, 0xB4E470u, 0xB12FA8u);  // PostEffect20h_Construct
+    enter(c, entry - 0x28C, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x27B8);  // PostEffect20h_Construct
     goto atB12FAC;
 atB12FAA:
     eax = 0;
@@ -2741,21 +2741,21 @@ atB12FAC:
     eax += 1;
     word280 = eax;
     word284 = ecx;
-    enter(c, entry - 0x284, 0x419CC0u, 0xB12FDFu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x284, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x27EF);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x284, 0xBD1510u, 0xB12FE6u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x284, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x27F6);  // SizedStoragePool_ReturnBlock
 atB12FE6:
     if (memory<u8>(esi + 0x1C4) == 0) goto atB13010;
     ecx = memory<u32>(esi + 0x20);
     if (ecx == 0) goto atB12FFB;
-    enter(c, entry - 0x278, 0xB50010u, 0xB12FFBu);
+    enter(c, entry - 0x278, game::exe::fn::render::fn_B50010, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x280B);
 atB12FFB:
     if (memory<u8>(esi + 0x1C4) == 0) goto atB13010;
     ecx = memory<u32>(esi + 0x30);
     { const u32 result = u32(ecx); zero = result == 0; }
 atB13009:
     if (zero) goto atB13010;
-    enter(c, entry - 0x278, 0xB4ECC0u, 0xB13010u);
+    enter(c, entry - 0x278, game::exe::fn::render::fn_B4ECC0, game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt + 0x2820);
 atB13010:
     ecx = wordC;
     esi = word278;
@@ -2765,7 +2765,7 @@ atB13010:
 }
 
 x32::Rep rows[] = {
-    {0xB107F0, "auto_render", "RenderResources_InitializeMembers_PartialEntry", enter_B107F0},
+    {s32(game::exe::fn::render::BSP_RenderResources_InitializeMembers_PartialEnt), "auto_render", "RenderResources_InitializeMembers_PartialEntry", enter_B107F0},
 };
 const bool installed = install(rows);
 }  // namespace

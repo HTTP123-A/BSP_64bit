@@ -14,11 +14,11 @@ void enter_BF5673(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    memory<u32>(esi) = 0xD69254u;
-    enter(c, entry - 4, 0x411510u, 0xBF5681u);  // std_logic_error_dtor_00411510
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D69254;
+    enter(c, entry - 4, game::exe::fn::other::std_logic_error_dtor_00411510, game::exe::fn::shared::fn_BF5673 + 0xE);  // std_logic_error_dtor_00411510
     if ((part<u8>(arg1, 0) & 1) == 0) goto atBF568F;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0xBF568Eu);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_BF5673 + 0x1B);  // _free
     ecx = word8;
 atBF568F:
     eax = esi;
@@ -27,7 +27,7 @@ atBF568F:
 }
 
 x32::Rep rows[] = {
-    {0xBF5673, "auto_mixed", "sub_BF5673", enter_BF5673},
+    {s32(game::exe::fn::shared::fn_BF5673), "auto_mixed", "sub_BF5673", enter_BF5673},
 };
 const bool installed = install(rows);
 }  // namespace

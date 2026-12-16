@@ -220,7 +220,7 @@ class Refused(Exception):
 
 
 def game_state():
-    """-> ('closed' | 'running' | 'unknown', detail). Asks tools/build/playing.py: exit 1 = game closed, 0 = running or not sure."""
+    """-> ('closed' | 'running' | 'unknown', detail). Asks tools/build/playing.py: exit 1 = game closed, 0 = running, 2 = playing.py failed. Only exactly 1 (and no stderr) is 'closed'."""
     if not IS_WIN:
         return 'unknown', 'not Windows: the game folder lives on the Windows PC'
     if not os.path.isfile(P['playing_py']):
@@ -232,8 +232,8 @@ def game_state():
         return 'unknown', str(e)
     out = r.stdout.decode('utf-8', 'replace').strip()
     err = r.stderr.decode('utf-8', 'replace').strip()
-    if r.returncode == 1 and err:     # a crash of playing.py (e.g. no local.json in a worktree) also exits 1: that is NOT "closed"
-        return 'unknown', 'playing.py failed: ' + err.splitlines()[-1][:160]
+    if r.returncode == 2 or (r.returncode == 1 and err):     # 2 = playing.py's own error (e.g. no local.json in a worktree); old copies crashed with 1 + stderr: NOT "closed"
+        return 'unknown', 'playing.py failed: ' + (err.splitlines()[-1][:160] if err else 'exit 2')
     if r.returncode == 1:
         return 'closed', out
     if r.returncode == 0:

@@ -113,7 +113,7 @@ void GameCameraModifier_ParseLua(GameCameraModifier* self, LuaObject* table) {
 }
 
 x32::Rep rows[] = {
-    {0x7A3B20, "auto_script", "GameCameraModifier_ParseLua", GAME_MEMBER(GameCameraModifier_ParseLua)},
+    {EXE_ROW(fn::script::GameCameraModifier_ParseLua), "auto_script", "GameCameraModifier_ParseLua", GAME_MEMBER(GameCameraModifier_ParseLua)},
 };
 const bool installed = install(rows);
 }  // namespace

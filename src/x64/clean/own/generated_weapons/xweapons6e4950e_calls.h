@@ -5,18 +5,18 @@
 #include "xweapons6e4950e_types.h"
 
 namespace game::xweapons6e4950e {
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-inline s32& g_E199A8 = global<s32>(0xE199A8);
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+inline s32& g_E199A8 = global<s32>(game::exe::var::data::data_E199A8);
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, 0x428D70, self, {a1}); }
-inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return call<s32>(0x428E30, self, {a1, a2}); }
-inline s32 BitCursor_ReadNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_004294F0, 0x4294F0, self, {a1, a2, a3, a4, a5, a6}); }
-inline float Bullet_RandomDamageRoll(Word self) { return callFloat(0x6E7C60, self); }
-inline float bullet_weapon_scale(Word self) { return callFloat(0x6E7C90, self); }
-inline s32 bullet_velocity(Word self, Word a1) { return call<s32>(0x6E7CA0, self, {a1}); }
-inline float Bullet_GetSpeed(Word self) { return callFloatVia(k3_006E7CD0, 0x6E7CD0, self); }
-inline s32 BulletClassCache_Resize(Word self, Word a1) { return call<s32>(0x6E86F0, self, {a1}); }
-inline s32 SessionMessage_ReadExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B4C0, 0x75B4C0, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, game::exe::fn::other::BSP_BitCursor_ReadBoolean, self, {a1}); }
+inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428E30, game::exe::fn::reader::bits, self, {a1, a2}); }
+inline s32 BitCursor_ReadNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_004294F0, game::exe::fn::other::BSP_BitCursor_ReadNumericFloatArray, self, {a1, a2, a3, a4, a5, a6}); }
+inline float Bullet_RandomDamageRoll(Word self) { return callFloat(game::exe::fn::weapons::BSP_Bullet_RandomDamageRoll, self); }
+inline float bullet_weapon_scale(Word self) { return callFloat(game::exe::fn::weapons::BSP_bullet_weapon_scale_006e7c90, self); }
+inline s32 bullet_velocity(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_bullet_velocity_006e7ca0, self, {a1}); }
+inline float Bullet_GetSpeed(Word self) { return callFloatVia(k3_006E7CD0, game::exe::fn::weapons::BSP_Bullet_GetSpeed, self); }
+inline s32 BulletClassCache_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::shotClass::resizeCache, self, {a1}); }
+inline s32 SessionMessage_ReadExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B4C0, game::exe::fn::message::readHeader, self, {a1}); }
 }
 }

@@ -4,9 +4,9 @@
 #include "xscene8f7100e_types.h"
 
 namespace game::xscene8f7100e {
-constexpr u32 kText_enums = 0xD1655C;   // ".enums"
-constexpr u32 kText_props = 0xD16554;   // ".props"
+constexpr u32 kText_enums = game::exe::var::text::enums;   // ".enums"
+constexpr u32 kText_props = game::exe::var::text::props;   // ".props"
 namespace exe {
-inline s32 PropTreeLibrary_LoadExtension(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0x8F6FC0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 PropTreeLibrary_LoadExtension(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::BSP_PropTreeLibrary_LoadExtension, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 }
 }

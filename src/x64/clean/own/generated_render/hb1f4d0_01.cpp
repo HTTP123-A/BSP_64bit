@@ -39,7 +39,7 @@ void RenderCommandQueue_SubmitScene(RenderCommandQueue* self, Scene* scene, s32 
 }
 
 x32::Rep rows[] = {
-    {0xB1F4D0, "auto_render", "RenderCommandQueue_SubmitScene", GAME_MEMBER(RenderCommandQueue_SubmitScene)},
+    {EXE_ROW(fn::render::submitScene), "auto_render", "RenderCommandQueue_SubmitScene", GAME_MEMBER(RenderCommandQueue_SubmitScene)},
 };
 const bool installed = install(rows);
 }  // namespace

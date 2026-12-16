@@ -62,7 +62,7 @@ void FoliageSystem_RemoveLandscape(FoliageSystem* self, const LandscapeModel* la
 }
 
 x32::Rep rows[] = {
-    {0xAD7B90, "auto_scene", "FoliageSystem_RemoveLandscape", GAME_MEMBER(FoliageSystem_RemoveLandscape)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_RemoveLandscape), "auto_scene", "FoliageSystem_RemoveLandscape", GAME_MEMBER(FoliageSystem_RemoveLandscape)},
 };
 const bool installed = install(rows);
 }  // namespace

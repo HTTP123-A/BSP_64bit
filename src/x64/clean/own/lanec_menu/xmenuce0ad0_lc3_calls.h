@@ -6,7 +6,7 @@
 namespace game::xmenuce0ad0_lc3 {
 
 namespace exe {
-inline s32 GuiObjectPool_Destroy(Word self) { return call<s32>(0xAC4670, self); }
-inline s32 GuiGroupPool_Destroy(Word self) { return call<s32>(0xAC71A0, self); }
+inline s32 GuiObjectPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiObjectPool_Destroy, self); }
+inline s32 GuiGroupPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiGroupPool_Destroy, self); }
 }
 }

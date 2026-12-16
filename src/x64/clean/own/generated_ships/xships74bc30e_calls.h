@@ -6,8 +6,8 @@
 namespace game::xships74bc30e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 UnitVehicleBase_Destruct(Word self) { return call<s32>(0x81F3A0, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 UnitVehicleBase_Destruct(Word self) { return call<s32>(game::exe::fn::unitLife::destructShip, self); }
 }
 }

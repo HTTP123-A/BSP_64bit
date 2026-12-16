@@ -21,7 +21,7 @@ bool ScoreMap_SumCampaignBestScores(ScoreMap* self, u32, s32* to, s32* to2) {
         string.destroy();
         return false;
     }
-    Object_4* object = pointer<Object_4>((u8(value) == 0) * 16 + 0xe19434);
+    Object_4* object = pointer<Object_4>((u8(value) == 0) * 16 + game::exe::var::data::data_E19434);
     s32 value2 = 1;
     u32 value3 = 0u;
     String string2{};
@@ -40,7 +40,7 @@ bool ScoreMap_SumCampaignBestScores(ScoreMap* self, u32, s32* to, s32* to2) {
             value3 = u8(value3 | 4);
         }
         else {
-            string2.construct(pointer<char>(0xCE43BCu));
+            string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE43BC));
             characters = string2.characters.get();
             fromInt = exe::NativeString_ConcatInt(&string2, &local, value2);
             value3 = u8(value3 | 1) | 2;
@@ -93,7 +93,7 @@ bool ScoreMap_SumCampaignBestScores(ScoreMap* self, u32, s32* to, s32* to2) {
 }
 
 x32::Rep rows[] = {
-    {0x920690, "auto_scene", "ScoreMap_SumCampaignBestScores", GAME_MEMBER(ScoreMap_SumCampaignBestScores)},
+    {EXE_ROW(fn::other::BSP_ScoreMap_SumCampaignBestScores), "auto_scene", "ScoreMap_SumCampaignBestScores", GAME_MEMBER(ScoreMap_SumCampaignBestScores)},
 };
 extern "C" const x32::Fn k3a_00920690 = GAME_MEMBER(ScoreMap_SumCampaignBestScores); extern "C" void k3_00920690(x32::Cpu& c) { k3a_00920690(c); }   // K3 direct target
 const bool installed = install(rows);

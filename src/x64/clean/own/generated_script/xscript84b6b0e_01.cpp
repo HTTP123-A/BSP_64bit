@@ -56,9 +56,9 @@ void SupportSite_SetActive(SupportSite* self, s32 active) {
 }
 
 x32::Rep rows[] = {
-    {0x84B6B0, "auto_script", "function_84B6B0", GAME_REGISTERS(function_84B6B0)},
-    {0x84CB70, "auto_script", "SoldierGlobals_LoadLua", GAME_MEMBER(SoldierGlobals_LoadLua)},
-    {0x84CE60, "auto_script", "SupportSite_SetActive", GAME_MEMBER(SupportSite_SetActive)},
+    {EXE_ROW(fn::script::fn_84B6B0), "auto_script", "function_84B6B0", GAME_REGISTERS(function_84B6B0)},
+    {EXE_ROW(fn::script::BSP_SoldierGlobals_LoadLua), "auto_script", "SoldierGlobals_LoadLua", GAME_MEMBER(SoldierGlobals_LoadLua)},
+    {EXE_ROW(fn::script::SupportSite_SetActive), "auto_script", "SupportSite_SetActive", GAME_MEMBER(SupportSite_SetActive)},
 };
 extern "C" const x32::Fn k3a_0084B6B0 = GAME_REGISTERS(function_84B6B0); extern "C" void k3_0084B6B0(x32::Cpu& c) { k3a_0084B6B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0084CB70 = GAME_MEMBER(SoldierGlobals_LoadLua); extern "C" void k3_0084CB70(x32::Cpu& c) { k3a_0084CB70(c); }   // K3 direct target

@@ -13,7 +13,7 @@ void Unwind_ParticleEmissionPopulationGuard(s32 extra) {
 void enter_CBBBC0(Cpu& c) { enterPrivate(c, 0, [&] { return Unwind_ParticleEmissionPopulationGuard(incoming<s32>(c.ebp)); }); }
 
 x32::Rep rows[] = {
-    {0xCBBBC0, "lanec_effects", "Unwind_ParticleEmissionPopulationGuard", enter_CBBBC0},
+    {s32(game::exe::fn::script::BSP_Unwind_ParticleEmissionPopulationGuard), "lanec_effects", "Unwind_ParticleEmissionPopulationGuard", enter_CBBBC0},
 };
 const bool installed = install(rows);
 }  // namespace

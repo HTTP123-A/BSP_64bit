@@ -13,15 +13,15 @@ void enter_737461(Cpu& c) {
     u32& esp = c.esp;
     push(c, ecx);
     ecx = eax;
-    enter(c, esp, 0xBCFCA0u, 0x737469u);  // SingletonLifetime_Unregister
-    memory<u32>(0x109CF00u) = 0;
+    enter(c, esp, game::exe::fn::shared::forgetSingleton, game::exe::fn::shared::fn_737461 + 0x8);  // SingletonLifetime_Unregister
+    memory<u32>(game::exe::var::data::data_109CF00) = 0;
     if (esi == 0) goto at737482;
     memory<u32>(esi + 0x18) += 0xFFFFFFFFu;
     push(c, esi);
-    enter(c, esp, memory<u32>(0xCE2210u), 0x737482u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::shared::fn_737461 + 0x21);
 at737482:
     ecx = memory<u32>(esp + 0x14);
-    memory<u32>(edi) = 0xCE3818u;  // "@$A"
+    memory<u32>(edi) = game::exe::vtable::NoTable;  // "@$A"
     edi = pop(c);
     esi = pop(c);
     memory<u32>(x32::g_fs) = ecx;
@@ -46,8 +46,8 @@ void enter_74656B(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x737461, "auto_mixed", "sub_737461", enter_737461},
-    {0x74656B, "auto_mixed", "sub_74656B", enter_74656B},
+    {s32(game::exe::fn::shared::fn_737461), "auto_mixed", "sub_737461", enter_737461},
+    {s32(game::exe::fn::shared::fn_74656B), "auto_mixed", "sub_74656B", enter_74656B},
 };
 const bool installed = install(rows);
 }  // namespace

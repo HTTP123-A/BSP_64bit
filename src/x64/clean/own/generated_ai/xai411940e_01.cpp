@@ -174,18 +174,18 @@ void AvoidZoneSegmentList_Clear(AvoidZoneSegmentList* self) {
 }
 
 x32::Rep rows[] = {
-    {0x411940, "auto_ai", "NativeLegacyLengthError_Copy", GAME_MEMBER(NativeLegacyLengthError_Copy)},
-    {0x411BB0, "auto_ai", "BotStateVector_Reserve", GAME_MEMBER(BotStateVector_Reserve)},
-    {0x411E20, "auto_ai", "BotStateRegistry_Construct", GAME_MEMBER(BotStateRegistry_Construct)},
-    {0x411E70, "auto_ai", "BotStateRegistry_Add", GAME_MEMBER(BotStateRegistry_Add)},
-    {0x4120D0, "auto_ai", "AvoidZoneManager_GroupForLayerOrBelow_4120D0", GAME_MEMBER(AvoidZoneManager_GroupForLayerOrBelow_4120D0)},
-    {0x412120, "auto_ai", "AvoidZoneManager_GroupForLayerOrBelow_412120", GAME_MEMBER(AvoidZoneManager_GroupForLayerOrBelow_412120)},
-    {0x412170, "auto_ai", "AvoidZoneManager_FirstLayer", GAME_MEMBER(AvoidZoneManager_FirstLayer)},
-    {0x412180, "auto_ai", "AvoidZoneManager_LastLayer", GAME_MEMBER(AvoidZoneManager_LastLayer)},
-    {0x4121B0, "auto_ai", "AvoidZoneManager_NextLayerOrLast", GAME_MEMBER(AvoidZoneManager_NextLayerOrLast)},
-    {0x415010, "auto_ai", "Geometry_IncludePoint", GAME_MEMBER(Geometry_IncludePoint)},
-    {0x415190, "auto_ai", "AvoidZoneSegment_Initialize", GAME_MEMBER(AvoidZoneSegment_Initialize)},
-    {0x4158A0, "auto_ai", "AvoidZoneSegmentList_Clear", GAME_MEMBER(AvoidZoneSegmentList_Clear)},
+    {EXE_ROW(fn::ai::NativeLegacyLengthError_Copy), "auto_ai", "NativeLegacyLengthError_Copy", GAME_MEMBER(NativeLegacyLengthError_Copy)},
+    {EXE_ROW(fn::other::BSP_BotStateVector_Reserve), "auto_ai", "BotStateVector_Reserve", GAME_MEMBER(BotStateVector_Reserve)},
+    {EXE_ROW(fn::other::BSP_BotStateRegistry_Construct), "auto_ai", "BotStateRegistry_Construct", GAME_MEMBER(BotStateRegistry_Construct)},
+    {EXE_ROW(fn::other::BSP_BotStateRegistry_Add), "auto_ai", "BotStateRegistry_Add", GAME_MEMBER(BotStateRegistry_Add)},
+    {EXE_ROW(fn::zones::ofKind), "auto_ai", "AvoidZoneManager_GroupForLayerOrBelow_4120D0", GAME_MEMBER(AvoidZoneManager_GroupForLayerOrBelow_4120D0)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_GroupForLayerOrBelow), "auto_ai", "AvoidZoneManager_GroupForLayerOrBelow_412120", GAME_MEMBER(AvoidZoneManager_GroupForLayerOrBelow_412120)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_FirstLayer), "auto_ai", "AvoidZoneManager_FirstLayer", GAME_MEMBER(AvoidZoneManager_FirstLayer)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_LastLayer), "auto_ai", "AvoidZoneManager_LastLayer", GAME_MEMBER(AvoidZoneManager_LastLayer)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_NextLayerOrLast), "auto_ai", "AvoidZoneManager_NextLayerOrLast", GAME_MEMBER(AvoidZoneManager_NextLayerOrLast)},
+    {EXE_ROW(fn::other::BSP_Geometry_IncludePoint), "auto_ai", "Geometry_IncludePoint", GAME_MEMBER(Geometry_IncludePoint)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneSegment_Initialize), "auto_ai", "AvoidZoneSegment_Initialize", GAME_MEMBER(AvoidZoneSegment_Initialize)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneSegmentList_Clear), "auto_ai", "AvoidZoneSegmentList_Clear", GAME_MEMBER(AvoidZoneSegmentList_Clear)},
 };
 extern "C" const x32::Fn k3a_00411BB0 = GAME_MEMBER(BotStateVector_Reserve); extern "C" void k3_00411BB0(x32::Cpu& c) { k3a_00411BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00411E20 = GAME_MEMBER(BotStateRegistry_Construct); extern "C" void k3_00411E20(x32::Cpu& c) { k3a_00411E20(c); }   // K3 direct target

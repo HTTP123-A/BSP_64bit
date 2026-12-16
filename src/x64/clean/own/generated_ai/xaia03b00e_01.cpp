@@ -94,7 +94,7 @@ void function_A05290() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -109,7 +109,7 @@ void function_A05300() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -124,7 +124,7 @@ void function_A05370() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -163,7 +163,7 @@ s32 function_A05600(Object_7* self, u32, s32 arg2, u32 arg3, Object_19* object) 
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 5) : 0u;
     if (arg3 == 0u) return value_4;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
-    if (u32(0x7ffffff - value2) < arg3) exe::function_A04F60();
+    if (u32(s32(maxItems(32)) - value2) < arg3) exe::function_A04F60();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -183,7 +183,7 @@ s32 function_A05600(Object_7* self, u32, s32 arg2, u32 arg3, Object_19* object) 
         return exe::function_A00810(arg2, self->field_8 - value6, &local);
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x7ffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(32)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
@@ -204,17 +204,17 @@ s32 function_A05600(Object_7* self, u32, s32 arg2, u32 arg3, Object_19* object) 
 }
 
 x32::Rep rows[] = {
-    {0xA03B00, "auto_ai", "function_A03B00", GAME_MEMBER(function_A03B00)},
-    {0xA03B90, "auto_ai", "function_A03B90", GAME_MEMBER(function_A03B90)},
-    {0xA03CF0, "auto_ai", "function_A03CF0", GAME_MEMBER(function_A03CF0)},
-    {0xA03DE0, "auto_ai", "function_A03DE0", GAME_MEMBER(function_A03DE0)},
-    {0xA03EA0, "auto_ai", "function_A03EA0", GAME_CDECL(function_A03EA0)},
-    {0xA04400, "auto_ai", "function_A04400", GAME_MEMBER(function_A04400)},
-    {0xA05290, "auto_ai", "function_A05290", GAME_STDCALL(function_A05290)},
-    {0xA05300, "auto_ai", "function_A05300", GAME_STDCALL(function_A05300)},
-    {0xA05370, "auto_ai", "function_A05370", GAME_STDCALL(function_A05370)},
-    {0xA05480, "auto_ai", "function_A05480", GAME_MEMBER(function_A05480)},
-    {0xA05600, "auto_ai", "function_A05600", GAME_MEMBER(function_A05600)},
+    {EXE_ROW(fn::ai::function_A03B00), "auto_ai", "function_A03B00", GAME_MEMBER(function_A03B00)},
+    {EXE_ROW(fn::ai::function_A03B90), "auto_ai", "function_A03B90", GAME_MEMBER(function_A03B90)},
+    {EXE_ROW(fn::AI::fn_A03CF0), "auto_ai", "function_A03CF0", GAME_MEMBER(function_A03CF0)},
+    {EXE_ROW(fn::AI::fn_A03DE0), "auto_ai", "function_A03DE0", GAME_MEMBER(function_A03DE0)},
+    {EXE_ROW(fn::AI::fn_A03EA0), "auto_ai", "function_A03EA0", GAME_CDECL(function_A03EA0)},
+    {EXE_ROW(fn::AI::fn_A04400), "auto_ai", "function_A04400", GAME_MEMBER(function_A04400)},
+    {EXE_ROW(fn::AI::fn_A05290), "auto_ai", "function_A05290", GAME_STDCALL(function_A05290)},
+    {EXE_ROW(fn::AI::fn_A05300), "auto_ai", "function_A05300", GAME_STDCALL(function_A05300)},
+    {EXE_ROW(fn::AI::fn_A05370), "auto_ai", "function_A05370", GAME_STDCALL(function_A05370)},
+    {EXE_ROW(fn::AI::fn_A05480), "auto_ai", "function_A05480", GAME_MEMBER(function_A05480)},
+    {EXE_ROW(fn::AI::fn_A05600), "auto_ai", "function_A05600", GAME_MEMBER(function_A05600)},
 };
 extern "C" const x32::Fn k3a_00A03CF0 = GAME_MEMBER(function_A03CF0); extern "C" void k3_00A03CF0(x32::Cpu& c) { k3a_00A03CF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A03DE0 = GAME_MEMBER(function_A03DE0); extern "C" void k3_00A03DE0(x32::Cpu& c) { k3a_00A03DE0(c); }   // K3 direct target

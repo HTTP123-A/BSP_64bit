@@ -2,6 +2,7 @@
 #pragma once
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "resources.h"
+#include "../exe/addresses.h"
 
 namespace game {
 // ---- flags of a texture that the game makes itself (a loaded file has 0)
@@ -105,7 +106,7 @@ static_assert(sizeof(AnimatedTexture) == 0x20);
 namespace scene {
 // ---- the renderer, as far as textures need it
 struct Renderer { u32 table; };
-inline Renderer* renderer() { return global<Ref<Renderer>>(0xF8D394).get(); }
+inline Renderer* renderer() { return global<Ref<Renderer>>(::game::exe::var::mission::renderer).get(); }
 inline Ref<void>& deviceOf(Renderer* r) { return *reinterpret_cast<Ref<void>*>(reinterpret_cast<u8*>(r) + 0x1A10); }
 inline s32 detailReduction(const Renderer* r) { return *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(r) + 0x1D84); }           // 0 = full, 1 = half, ...
 inline Array<Ref<Texture>>& madeTextures(Renderer* r) { return *reinterpret_cast<Array<Ref<Texture>>*>(reinterpret_cast<u8*>(r) + 0x1B00); }
@@ -114,8 +115,8 @@ inline constexpr u32 kDeclarationCacheAt = 0x1A60, kTextureCacheAt = 0x1A74, kEf
 inline constexpr int kRendererLoadTexture = 25, kRendererForgetName = 27;                                                                     // functions in its table
 class RendererGuard {                                                     // holds the renderer, when the game draws in a thread of its own
 public:
-    RendererGuard() : isThreaded_(global<u8>(0x108D6DC) != 0) { if (isThreaded_) { renderer_ = renderer(); isHeld_ = callVia<bool>(k3_00B33AD0, 0xB33AD0, renderer_); } }
-    ~RendererGuard() { if (isThreaded_) call(0xB33B00, renderer_, {isHeld_}); }
+    RendererGuard() : isThreaded_(global<u8>(::game::exe::var::render::guardFlag) != 0) { if (isThreaded_) { renderer_ = renderer(); isHeld_ = callVia<bool>(k3_00B33AD0, ::game::exe::fn::renderer::enterOptionalGuard, renderer_); } }
+    ~RendererGuard() { if (isThreaded_) call(::game::exe::fn::renderer::leaveOptionalGuard, renderer_, {isHeld_}); }
     RendererGuard(const RendererGuard&) = delete;
     RendererGuard& operator=(const RendererGuard&) = delete;
 private:

@@ -116,9 +116,9 @@ void SoundResourceCache_RemoveByAlias_Provisional(SoundResourceCache* self, Stri
                 const s32 result = callVirtual<s32>(soundResourceCacheRecord_4->field_C.field_1C.get(), 3);
                 self->field_10 -= result;
                 s32 value = at<s32>(&soundResourceCacheRecord_4->field_1, 3);
-                if (value == 0) value = 0xf8bbec;
+                if (value == 0) value = game::exe::var::data::data_F8BBEC;
                 auto* characters4 = string3.characters.get();
-                if (!characters4) characters4 = pointer<char>(0xF8BBEC);
+                if (!characters4) characters4 = pointer<char>(game::exe::var::data::data_F8BBEC);
                 exe::function_4254B0(value, kText_removing_s, characters4, value);
                 const s32 value_8 = self->field_8;
                 auto* soundResourceCacheRecord_42 = self->soundResourceCacheRecord_4.get();
@@ -140,7 +140,7 @@ void SoundResourceCache_RemoveByAlias_Provisional(SoundResourceCache* self, Stri
             characters = string->characters.get();
             if (characters) break;
         }
-        characters = pointer<char>(0xF8BBEC);
+        characters = pointer<char>(game::exe::var::data::data_F8BBEC);
     } while (false);
     exe::function_4254B0_2(characters, kText_WARNING_Resource_not_in_container_s, characters);
     characters2 = string3.characters.get();
@@ -162,7 +162,7 @@ void SoundResource_Destroy(SoundResource* self) {
         if (exe::function_C2DEC6(self->field_C) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
         exe::function_C2DDEE(&local, 0);
         auto* characters = self->field_14.characters.get();
-        if (!characters) characters = pointer<char>(0xF8BBEC);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_F8BBEC);
         exe::function_4254B0(characters, kText_SOUND_s_mem_d, characters, local.field_0 - local.field_4);
     }
     if (self->field_8) {
@@ -170,7 +170,7 @@ void SoundResource_Destroy(SoundResource* self) {
         if (callInterface<s32>(self->field_8.get(), 0, {}) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
         exe::function_C2DDEE(&local.field_4, 0);
         auto* characters2 = self->field_14.characters.get();
-        if (!characters2) characters2 = pointer<char>(0xF8BBEC);
+        if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_F8BBEC);
         exe::function_4254B0(characters2, kText_SOUND_s_mem_d, characters2, local.field_4 - local.field_0);
     }
     auto* string = &self->field_14;
@@ -241,12 +241,12 @@ void SoundResourceOwner_Destroy(SoundResourceOwner* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA845A0, "auto_sound", "SoundResourceCache_ResizeRecords_Provisional", GAME_MEMBER(SoundResourceCache_ResizeRecords_Provisional)},
-    {0xA84C90, "auto_sound", "SoundResourceCache_ClearResources", GAME_MEMBER(SoundResourceCache_ClearResources)},
-    {0xA85560, "auto_sound", "SoundResourceCache_RemoveByAlias_Provisional", GAME_MEMBER(SoundResourceCache_RemoveByAlias_Provisional)},
-    {0xA85790, "auto_sound", "SoundResource_Destroy", GAME_MEMBER(SoundResource_Destroy)},
-    {0xA858F0, "auto_sound", "SoundResourceOwner_Construct_Provisional", GAME_MEMBER(SoundResourceOwner_Construct_Provisional)},
-    {0xA85A50, "auto_sound", "SoundResourceOwner_Destroy", GAME_MEMBER(SoundResourceOwner_Destroy)},
+    {EXE_ROW(fn::files::BSP_SoundResourceCache_ResizeRecords_Provisional), "auto_sound", "SoundResourceCache_ResizeRecords_Provisional", GAME_MEMBER(SoundResourceCache_ResizeRecords_Provisional)},
+    {EXE_ROW(fn::sound::SoundResourceCache_ClearResources), "auto_sound", "SoundResourceCache_ClearResources", GAME_MEMBER(SoundResourceCache_ClearResources)},
+    {EXE_ROW(fn::files::BSP_SoundResourceCache_RemoveByAlias_Provisional), "auto_sound", "SoundResourceCache_RemoveByAlias_Provisional", GAME_MEMBER(SoundResourceCache_RemoveByAlias_Provisional)},
+    {EXE_ROW(fn::sound::SoundResource_Destroy), "auto_sound", "SoundResource_Destroy", GAME_MEMBER(SoundResource_Destroy)},
+    {EXE_ROW(fn::files::BSP_SoundResourceOwner_Construct_Provisional), "auto_sound", "SoundResourceOwner_Construct_Provisional", GAME_MEMBER(SoundResourceOwner_Construct_Provisional)},
+    {EXE_ROW(fn::sound::SoundResourceOwner_Destroy), "auto_sound", "SoundResourceOwner_Destroy", GAME_MEMBER(SoundResourceOwner_Destroy)},
 };
 extern "C" const x32::Fn k3a_00A845A0 = GAME_MEMBER(SoundResourceCache_ResizeRecords_Provisional); extern "C" void k3_00A845A0(x32::Cpu& c) { k3a_00A845A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A85560 = GAME_MEMBER(SoundResourceCache_RemoveByAlias_Provisional); extern "C" void k3_00A85560(x32::Cpu& c) { k3a_00A85560(c); }   // K3 direct target

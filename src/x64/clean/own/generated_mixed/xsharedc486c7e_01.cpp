@@ -57,7 +57,7 @@ s32 function_C56CF0(Object_1* self, s32 arg1) {
 
 // CC8A30
 s32 PropertyRecordPool_StaticInit() {
-    exe::EnumNodePool_Construct14h(0xE175B0u);
+    exe::EnumNodePool_Construct14h(game::exe::var::data::data_E175B0);
     return exe::function_BF6FF5(kFunction_PropertyRecordPool_AtExit);
 }
 
@@ -66,7 +66,7 @@ s32 CG_command_type_ctor() {
     const s32 value = g_E19A68 + 1;
     g_E19A68 = value;
     g_E08EFC = value;
-    exe::CommandList_Append(0xE19A6Cu, 0xE08EF8u);
+    exe::CommandList_Append(game::exe::var::data::data_E19A6C, game::exe::var::orders);
     g_E08EF8 = kTable_CommandClass;
     return exe::function_BF6FF5(kFunction_CG_command_type_dtor);
 }
@@ -76,7 +76,7 @@ void InitializeAux() {
     if (g_E19B51 != 0) return;
     g_E19B51 = 1;
     g_E19B70 = kText_MAux;
-    exe::InitializeSceneResource(0x1090210u);
+    exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
     auto* typeId = g_1090214.get();
     g_E19B68 = g_1090210;
     g_E19B6C.address = addressOf(typeId);
@@ -88,7 +88,7 @@ void InitializeAux() {
 
 // CD2710
 s32 function_CD2710() {
-    call(imported(kImport_InitializeCriticalSection), 0, {0xF87684u});
+    call(imported(kImport_InitializeCriticalSection), 0, {game::exe::var::data::data_F87684});
     g_F8769C = 0;
     return exe::function_BF6FF5(kFunction_CDEB70);
 }
@@ -96,25 +96,25 @@ s32 function_CD2710() {
 // CD27C0
 s32 function_CD27C0() {
     g_F876C4 = 0;
-    g_F876C8 = 0xf876f4;
+    g_F876C8 = game::exe::var::data::data_F876F4;
     g_F876FC = 0;
-    g_F876F8 = 0xf876c0;
+    g_F876F8 = game::exe::var::data::data_F876C0;
     g_F8772C = 0;
-    g_F87730 = 0xf8775c;
+    g_F87730 = game::exe::var::data::data_F8775C;
     g_F87764 = 0;
-    g_F87760 = 0xf87728;
+    g_F87760 = game::exe::var::data::data_F87728;
     g_F87794 = 0;
-    g_F87798 = 0xf877c4;
+    g_F87798 = game::exe::var::data::data_F877C4;
     g_F877CC = 0;
-    g_F877C8 = 0xf87790;
+    g_F877C8 = game::exe::var::data::data_F87790;
     g_F877FC = 0;
-    g_F87800 = 0xf8782c;
+    g_F87800 = game::exe::var::data::data_F8782C;
     g_F87834 = 0;
-    g_F87830 = 0xf877f8;
+    g_F87830 = game::exe::var::data::data_F877F8;
     g_F87864 = 0;
-    g_F87868 = 0xf87894;
+    g_F87868 = game::exe::var::data::data_F87894;
     g_F8789C = 0;
-    g_F87898 = 0xf87860;
+    g_F87898 = game::exe::var::data::data_F87860;
     return 0;
 }
 
@@ -144,7 +144,7 @@ s32 GameSettings_RegisterAntialiasShutdown() {
 
 // CD2D80
 s32 GameSettings_InitializeStatic() {
-    exe::GameSettings_Construct(0xF88980u);
+    exe::GameSettings_Construct(game::exe::var::settingsObject);
     return exe::function_BF6FF5(kFunction_GameSettings_DestroyStatic);
 }
 
@@ -164,17 +164,17 @@ s32 function_CD35B0() {
 }
 
 x32::Rep rows[] = {
-    {0xC56CF0, "auto_mixed", "function_C56CF0", GAME_MEMBER(function_C56CF0)},
-    {0xCC8A30, "auto_mixed", "PropertyRecordPool_StaticInit", GAME_STDCALL(PropertyRecordPool_StaticInit)},
-    {0xCCE500, "auto_mixed", "CG_command_type_ctor", GAME_STDCALL(CG_command_type_ctor)},
-    {0xCCF740, "auto_mixed", "InitializeAux", GAME_STDCALL(InitializeAux)},
-    {0xCD2710, "auto_mixed", "function_CD2710", GAME_STDCALL(function_CD2710)},
-    {0xCD27C0, "auto_mixed", "function_CD27C0", GAME_STDCALL(function_CD27C0)},
-    {0xCD29E0, "auto_mixed", "function_CD29E0", GAME_STDCALL(function_CD29E0)},
-    {0xCD2D60, "auto_mixed", "GameSettings_RegisterResolutionShutdown", GAME_STDCALL(GameSettings_RegisterResolutionShutdown)},
-    {0xCD2D70, "auto_mixed", "GameSettings_RegisterAntialiasShutdown", GAME_STDCALL(GameSettings_RegisterAntialiasShutdown)},
-    {0xCD2D80, "auto_mixed", "GameSettings_InitializeStatic", GAME_STDCALL(GameSettings_InitializeStatic)},
-    {0xCD35B0, "auto_mixed", "function_CD35B0", GAME_STDCALL(function_CD35B0)},
+    {EXE_ROW(fn::planes::setPhysicsPose), "auto_mixed", "function_C56CF0", GAME_MEMBER(function_C56CF0)},
+    {EXE_ROW(fn::mixed::PropertyRecordPool_StaticInit), "auto_mixed", "PropertyRecordPool_StaticInit", GAME_STDCALL(PropertyRecordPool_StaticInit)},
+    {EXE_ROW(fn::mixed::CG_command_type_ctor), "auto_mixed", "CG_command_type_ctor", GAME_STDCALL(CG_command_type_ctor)},
+    {EXE_ROW(fn::mixed::InitializeAux), "auto_mixed", "InitializeAux", GAME_STDCALL(InitializeAux)},
+    {EXE_ROW(fn::mixed::function_CD2710), "auto_mixed", "function_CD2710", GAME_STDCALL(function_CD2710)},
+    {EXE_ROW(fn::mixed::function_CD27C0), "auto_mixed", "function_CD27C0", GAME_STDCALL(function_CD27C0)},
+    {EXE_ROW(fn::mixed::function_CD29E0), "auto_mixed", "function_CD29E0", GAME_STDCALL(function_CD29E0)},
+    {EXE_ROW(fn::mixed::GameSettings_RegisterResolutionShutdown), "auto_mixed", "GameSettings_RegisterResolutionShutdown", GAME_STDCALL(GameSettings_RegisterResolutionShutdown)},
+    {EXE_ROW(fn::mixed::GameSettings_RegisterAntialiasShutdown), "auto_mixed", "GameSettings_RegisterAntialiasShutdown", GAME_STDCALL(GameSettings_RegisterAntialiasShutdown)},
+    {EXE_ROW(fn::mixed::GameSettings_InitializeStatic), "auto_mixed", "GameSettings_InitializeStatic", GAME_STDCALL(GameSettings_InitializeStatic)},
+    {EXE_ROW(fn::mixed::function_CD35B0), "auto_mixed", "function_CD35B0", GAME_STDCALL(function_CD35B0)},
 };
 extern "C" const x32::Fn k3a_00C56CF0 = GAME_MEMBER(function_C56CF0); extern "C" void k3_00C56CF0(x32::Cpu& c) { k3a_00C56CF0(c); }   // K3 direct target
 const bool installed = install(rows);

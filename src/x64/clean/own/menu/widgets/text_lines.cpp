@@ -6,15 +6,8 @@ namespace menu {
 namespace {
 constexpr const char* kModule = "menu_text_lines";
 template <class T> Ref<T> toRef(T* p) { Ref<T> r; setRef(r, p); return r; }
-namespace fn {
-constexpr u32 glyph = 0xAD4480, resizeWide = 0x4C53E0, copyWide = 0x4C8DD0, assignWide = 0x4C5E20, upperCase = 0xA9EC30, languages = 0xF8BC4C;
-constexpr u32 textPool = 0xF8BDF0, newText = 0xAB78A0, constructText = 0xAB9650, appendChild = 0x5DAD40, setNode = 0xAA6720, ensureElements = 0xAB8530;
-constexpr u32 setListener = 0xAA6BC0, setFont = 0xAB8C30, setShadow = 0xAB6C30, setShaderName = 0xAB8E70, attach = 0xAAA5A0, setPlace = 0xAA8240;
-constexpr u32 removeButtons = 0xAB80C0, createBuffers = 0xAB8400, ownShader = 0xAB8CE0, linkClipping = 0xAA9F10, setCorners = 0xB73BB0, setNumbers = 0xB73B70;
-constexpr u32 materialColour = 0xB179F0, setParent = 0xB6E680, leaveScene = 0xB6D890, noBlending = 0xF8BE54;
-}  // namespace fn
 constexpr float kScreenWidth = 960.0f, kScreenHeight = 720.0f;            // the menus are made for this size
-const float& heightOfScreen = global<float>(0xE12FD4);                    // in units of the menu scene; the width is 1
+const float& heightOfScreen = global<float>(::game::exe::var::menu::inValue);                    // in units of the menu scene; the width is 1
 
 struct WideText {
     s32 length;
@@ -59,7 +52,7 @@ struct WrittenText : Widget {
     GAP(1E4, 1EC);
     Ref<void> loadedShader;
     GAP(1F0, 1F4);
-    const Glyph* glyph(u16 character) const { return call<const Glyph*>(fn::glyph, font, {character}); }
+    const Glyph* glyph(u16 character) const { return call<const Glyph*>(::game::exe::fn::menu::glyph, font, {character}); }
     s32 room() const { return static_cast<s32>(size.x * kScreenWidth); }
 };
 AT_OFFSET(WrittenText, lineFactor, 0x10C); AT_OFFSET(WrittenText, hasShadow, 0x15C); AT_OFFSET(WrittenText, writtenHeight, 0x178); AT_OFFSET(WrittenText, firstX, 0x18C);
@@ -72,25 +65,25 @@ bool isButton(const WrittenText* w, u16 character) {
     return false;
 }
 void addButton(WrittenText* w, const Vec3& pen, u16 character) {
-    void* raw = call<void*>(fn::newText, fn::textPool);
-    const Ref<Widget> button = toRef(raw ? call<Widget*>(fn::constructText, raw) : nullptr);
+    void* raw = call<void*>(::game::exe::fn::menu::newText, ::game::exe::var::menu::textPool);
+    const Ref<Widget> button = toRef(raw ? call<Widget*>(::game::exe::fn::menu::constructText, raw) : nullptr);
     Widget* b = button.get();
     WrittenText* pattern = w->buttonPattern.get();
-    call(fn::appendChild, &w->buttons, {&button});
-    call(fn::setNode, b, {callVirtual(pattern->node.get(), 4, {0x26, 0})});                 // a copy of the node
-    call(fn::ensureElements, b);
+    call(::game::exe::fn::menu::appendChild, &w->buttons, {&button});
+    call(::game::exe::fn::menu::setNode, b, {callVirtual(pattern->node.get(), 4, {0x26, 0})});                 // a copy of the node
+    call(::game::exe::fn::menu::ensureElements, b);
     show(b, true);
-    call(fn::setListener, b, {w->buttonListener, 0});
+    call(::game::exe::fn::menu::setListener, b, {w->buttonListener, 0});
     b->takesInput = 1;
-    call(fn::setFont, b, {&pattern->fontName});
+    call(::game::exe::fn::menu::setFont, b, {&pattern->fontName});
     const Colour black{0, 0, 0, 1};
-    call(fn::setShadow, b, {true, 0, 0.05f, &black});
-    { const OwnedString shader("GuiFontBilinear.mshd"); call(fn::setShaderName, b, {&shader}); }
+    call(::game::exe::fn::menu::setShadow, b, {true, 0, 0.05f, &black});
+    { const OwnedString shader("GuiFontBilinear.mshd"); call(::game::exe::fn::menu::setShaderName, b, {&shader}); }
     alignas(8) u16 both[2] = {character, 0};
     const WideText one{1, toRef(both)};
-    call(0xABA8D0, b, {&one});
+    call(::game::exe::fn::textContext::updateUtf16Geometry, b, {&one});
     callVirtual(b, 20, {&b->colour});
-    call(fn::attach, w, {b, 0});
+    call(::game::exe::fn::menu::attach, w, {b, 0});
     const Vec2 middle{0.5f, 0.5f};
     callVirtual(b, 12, {&middle});
 
@@ -102,7 +95,7 @@ void addButton(WrittenText* w, const Vec3& pen, u16 character) {
         place.x -= 0.01f;
         place.y -= 0.0138f;
     }
-    call(fn::setPlace, b, {&place});
+    call(::game::exe::fn::widget::setPlace, b, {&place});
 }
 void writeGlyph(WrittenText* w, const Glyph* g, const Vec3* pen, CornerStream* corners, u16* numbers, const Vec3*, const Vec3*, u32 index, u16 height, s32 first, u16 character) {
     const float left = static_cast<float>(g->before) + pen->x, right = static_cast<float>(g->width) * w->characterScale + left;
@@ -146,7 +139,7 @@ struct Writer {
             isFirst = false;
         }
         const Vec3 pen{x, y, 0};
-        call(0xAB98F0, w, {g, &pen, corners, numbers + 6 * count, &pen, &pen, count, height, 4 * count, character});
+        call(::game::exe::fn::textContext::writeGlyphQuad, w, {g, &pen, corners, numbers + 6 * count, &pen, &pen, count, height, 4 * count, character});
         ++count;
     }
     void finish() { geometry->numbers->unlock(); corners->unlock(); }
@@ -197,11 +190,11 @@ bool skipsSpaces(const WrittenText* w, const u16* c) {                    // a l
     return *c == ' ' && (w->align != kLeft || (c != w->written.text() && c[-1] != '\n'));
 }
 void writeLines(WrittenText* w, const WideText* text, DrawnElement* element) {
-    call(fn::removeButtons, w);
+    call(::game::exe::fn::menu::removeButtons, w);
     const s32 fontHeight = w->font->height;
     const float height = static_cast<float>(fontHeight);
     if (&w->written != text) {
-        call(fn::resizeWide, &w->written, {text->length, 1});
+        call(::game::exe::fn::menu::resizeWide, &w->written, {text->length, 1});
         if (text->length) std::memcpy(w->written.characters.get(), text->characters.get(), 2 * static_cast<size_t>(text->length) + 2);
     }
     Writer to(w, element);
@@ -245,7 +238,7 @@ void writeLines(WrittenText* w, const WideText* text, DrawnElement* element) {
 // ---- a new text
 bool isChanged(const WrittenText* w, const WideText& to) {
     if (!w->written.length) return to.length != 0;
-    return !to.length || call<s32>(0xC03A39, 0, {to.characters, w->written.characters}) != 0;                        // small and capital letters count as the same
+    return !to.length || call<s32>(::game::exe::fn::menu::smallCall, 0, {to.characters, w->written.characters}) != 0;                        // small and capital letters count as the same
 }
 void linkLetterConstants(WrittenText* w, Material* m, const void* blending) {
     linkPair(m, "cOverbrightAlphatex", &w->brightness);
@@ -256,8 +249,8 @@ void linkLetterConstants(WrittenText* w, Material* m, const void* blending) {
 void shareWithShadow(WrittenText* w, Geometry* geometry, const DrawnElement* from, bool hasFontShader) {
     Geometry* g = geometryOfNode(w->shadow.get());                        // the same corners, drawn a second time in another place and colour
     DrawnElement* e = elementOf(g);
-    call(fn::setCorners, g, {0, geometry->streams[0]});
-    call(fn::setNumbers, g, {geometry->numbers});
+    call(::game::exe::fn::menu::setCorners, g, {0, geometry->streams[0]});
+    call(::game::exe::fn::menu::setNumbers, g, {geometry->numbers});
     e->kind = from->kind; e->firstNumber = from->firstNumber; e->firstCorner = from->firstCorner; e->corners = from->corners; e->triangles = from->triangles;
     layoutChanged(e, g);
     const Material* letters = from->material.get();
@@ -265,49 +258,49 @@ void shareWithShadow(WrittenText* w, Geometry* geometry, const DrawnElement* fro
     setPicture(m, 0, letters->pictures > 0 ? letters->picture.get() : nullptr);
     if (hasFontShader) {
         setShader(m, letters->shader.get());
-        call(fn::linkClipping, w, {m});
-        linkNumber(m, "cBlendFactor", &global<float>(fn::noBlending));    // replaced at once by the next line
+        call(::game::exe::fn::menu::linkClipping, w, {m});
+        linkNumber(m, "cBlendFactor", &global<float>(::game::exe::var::menu::noBlending));    // replaced at once by the next line
         linkLetterConstants(w, m, &field<float>(w, 0xC4));
     }
-    *call<Colour*>(fn::materialColour, elementOf(geometryOfNode(w->shadow.get()))->material, {0}) = w->shadowColour;
+    *call<Colour*>(::game::exe::fn::menu::materialColour, elementOf(geometryOfNode(w->shadow.get()))->material, {0}) = w->shadowColour;
 }
 void placeShadow(WrittenText* w) {
     const float height = w->font ? static_cast<float>(w->font->height) : 0.0f, distance = height / kScreenHeight * w->shadowDistance;
     const Vec3 place{distance, distance, w->shadowKind ? -0.5f : 0.5f};
     callVirtual(w->shadow.get(), 11, {&place});
-    call(fn::setParent, w->shadow, {w->hasShadow ? w->node.address : 0});
-    if (!w->hasShadow) call(fn::leaveScene, w->shadow, {0});
+    call(exe::fn::node::putBelow, w->shadow, {w->hasShadow ? w->node.address : 0});
+    if (!w->hasShadow) call(exe::fn::ship::initModel, w->shadow, {0});
 }
 void setWrittenText(WrittenText* w, const WideText* text) {
-    call(fn::ensureElements, w);
+    call(::game::exe::fn::menu::ensureElements, w);
     WideText to;
-    call(fn::copyWide, &to, {text});
-    if (w->font->isUpperCaseOnly) call(fn::upperCase, global<u32>(fn::languages), {&to});
+    call(::game::exe::fn::menu::copyWide, &to, {text});
+    if (w->font->isUpperCaseOnly) call(::game::exe::fn::menu::upperCase, global<u32>(::game::exe::var::mission::translator), {&to});
     if (!isChanged(w, to)) return to.destroy();
     w->widestLine = 0;
-    call(fn::removeButtons, w);
+    call(::game::exe::fn::menu::removeButtons, w);
     Geometry* geometry = geometryOfNode(w->node.get());
     DrawnElement* element = elementOf(geometry);
-    call(fn::assignWide, &w->written, {&to});
+    call(::game::exe::fn::menu::assignWide, &w->written, {&to});
     if (!to.length) {
         element->triangles = element->corners = 0;
         DrawnElement* shadow = elementOf(geometryOfNode(w->shadow.get()));
         shadow->triangles = shadow->corners = 0;
         return to.destroy();
     }
-    call(fn::createBuffers, w, {to.length, geometry});
+    call(::game::exe::fn::menu::createBuffers, w, {to.length, geometry});
     Material* m = element->material.get();
     element->kind = kTriangleList;
     element->firstNumber = element->firstCorner = element->corners = element->triangles = 0;
-    const bool hasFontShader = call<bool>(fn::ownShader, w);
+    const bool hasFontShader = call<bool>(::game::exe::fn::menu::ownShader, w);
     if (hasFontShader) {
         setShader(m, w->loadedShader.get());
         w->brightness = {field<float>(w, 0x94), w->fontScale};
         linkLetterConstants(w, m, &field<float>(w, 0xC4));
-        call(fn::linkClipping, w, {m});
+        call(::game::exe::fn::menu::linkClipping, w, {m});
     }
     layoutChanged(element, geometry);
-    call(w->isSeveralLines ? 0xABA270 : 0xAB9FD0, w, {&to, element});
+    call(w->isSeveralLines ? ::game::exe::fn::textContext::buildGlyphGeometry : ::game::exe::fn::textContext::buildSingleLineGlyphGeometry, w, {&to, element});
     callVirtual(w, 20, {&w->colour});
     shareWithShadow(w, geometry, element, hasFontShader);
     placeShadow(w);

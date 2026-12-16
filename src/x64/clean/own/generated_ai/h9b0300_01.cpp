@@ -85,7 +85,7 @@ void BotStateLandLine_Tick(BotApproachLand* self, float) {
 }
 
 x32::Rep rows[] = {
-    {0x9B0300, "auto_ai", "BotStateLandLine_Tick", GAME_MEMBER(BotStateLandLine_Tick)},
+    {EXE_ROW(fn::ai::BotStateLandLine_Tick), "auto_ai", "BotStateLandLine_Tick", GAME_MEMBER(BotStateLandLine_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -19,7 +19,7 @@ void enter_97EFA0(Cpu& c) {
     u32 &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xCABB20u;
+    word8 = game::exe::fn::eh::fn_97EFA0;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word3C = ebx;
@@ -51,7 +51,7 @@ at97EFE5:
     if (eax >= memory<u32>(ecx + 0xC)) goto at97F0C4;
 at97EFF8:
     ecx = entry - 0x28;
-    enter(c, entry - 0x48, 0x4858D0u, 0x97F001u);
+    enter(c, entry - 0x48, game::exe::fn::other::fn_4858D0, game::exe::fn::mission::fn_97EFA0 + 0x61);
     word24 = eax;
     memory<u8>(eax + 0x15) = u8(1);
     eax = word24;
@@ -68,7 +68,7 @@ at97EFF8:
     ecx = entry - 0x18;
     word4 = ebx;
     word1C = edx;
-    enter(c, entry - 0x4C, 0x4990B0u, 0x97F03Du);  // STL_Tree_CopyConstruct_004990B0
+    enter(c, entry - 0x4C, game::exe::fn::other::STL_Tree_CopyConstruct_004990B0, game::exe::fn::mission::fn_97EFA0 + 0x9D);  // STL_Tree_CopyConstruct_004990B0
     ecx = entry - 0x1C;
     word4C = ecx;
     word50 = edi;
@@ -77,7 +77,7 @@ at97EFF8:
     word58 = edx;
     ecx = esi;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x58, 0x97E8E0u, 0x97F055u);
+    enter(c, entry - 0x58, game::exe::fn::other::fn_97E8E0, game::exe::fn::mission::fn_97EFA0 + 0xB5);
     esi = memory<u32>(eax);
     edi = memory<u32>(eax + 4);
     eax = word14;
@@ -91,10 +91,10 @@ at97EFF8:
     eax = entry - 0x30;
     word5C = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0x492A00u, 0x97F078u);
+    enter(c, entry - 0x5C, game::exe::fn::other::fn_492A00, game::exe::fn::mission::fn_97EFA0 + 0xD8);
     ecx = word14;
     word4C = ecx;
-    enter(c, entry - 0x4C, 0xBF65ACu, 0x97F082u);  // _free
+    enter(c, entry - 0x4C, game::exe::fn::ship::deleteSlot, game::exe::fn::mission::fn_97EFA0 + 0xE2);  // _free
     eax = word24;
     word4C = eax;
     ecx = entry - 0x28;
@@ -108,18 +108,18 @@ at97EFF8:
     edx = entry - 0x30;
     word5C = edx;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x5C, 0x492A00u, 0x97F0AFu);
+    enter(c, entry - 0x5C, game::exe::fn::other::fn_492A00, game::exe::fn::mission::fn_97EFA0 + 0x10F);
     eax = word24;
     word4C = eax;
-    enter(c, entry - 0x4C, 0xBF65ACu, 0x97F0B9u);  // _free
+    enter(c, entry - 0x4C, game::exe::fn::ship::deleteSlot, game::exe::fn::mission::fn_97EFA0 + 0x119);  // _free
     word24 = ebx;
     word20 = ebx;
 at97F0C4:
     if (esi != ebx) goto at97F0CD;
-    enter(c, entry - 0x48, 0xBF6713u, 0x97F0CDu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x48, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::fn_97EFA0 + 0x12D);  // LIBCRT_unmatched_00bf6713
 at97F0CD:
     if (edi != memory<u32>(esi + 4)) goto at97F0D7;
-    enter(c, entry - 0x48, 0xBF6713u, 0x97F0D7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x48, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::fn_97EFA0 + 0x137);  // LIBCRT_unmatched_00bf6713
 at97F0D7:
     ecx = wordC;
     eax = edi + 0x10;
@@ -132,7 +132,7 @@ at97F0D7:
 }
 
 x32::Rep rows[] = {
-    {0x97EFA0, "auto_mission", "sub_97EFA0", enter_97EFA0},
+    {s32(game::exe::fn::mission::fn_97EFA0), "auto_mission", "sub_97EFA0", enter_97EFA0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -6,7 +6,7 @@
 namespace game::xsharedce0d40_lc3 {
 
 namespace exe {
-inline s32 HardwareVertexLayoutPool_Destroy(Word self) { return call<s32>(0xB60270, self); }
-inline s32 ShaderStateListPool_Destroy(Word self) { return call<s32>(0xB62500, self); }
+inline s32 HardwareVertexLayoutPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_HardwareVertexLayoutPool_Destroy_00b60270, self); }
+inline s32 ShaderStateListPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderStateListPool_Destroy, self); }
 }
 }

@@ -10,7 +10,7 @@ AirOpsBlock* LuaBinding_GetAirbaseOrders(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_GetAirbaseOrders_failed));
     string.destroy();
     if (!(g_F8824C & 1)) {
-        global<u32>(0xF8824C) |= 1;
+        global<u32>(game::exe::var::data::data_F8824C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88248 = 0;
@@ -45,7 +45,7 @@ AirOpsBlock* LuaBinding_SetAirbaseOrders(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SetAirbaseOrders_failed));
     string.destroy();
     if (!(g_F88254 & 1)) {
-        global<u32>(0xF88254) |= 1;
+        global<u32>(game::exe::var::data::data_F88254) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88250 = 0;
@@ -84,8 +84,8 @@ AirOpsBlock* LuaBinding_SetAirbaseOrders(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8AE760, "auto_script", "LuaBinding_GetAirbaseOrders", GAME_MEMBER(LuaBinding_GetAirbaseOrders)},
-    {0x8AE900, "auto_script", "LuaBinding_SetAirbaseOrders", GAME_MEMBER(LuaBinding_SetAirbaseOrders)},
+    {EXE_ROW(fn::script::LuaBinding_GetAirbaseOrders), "auto_script", "LuaBinding_GetAirbaseOrders", GAME_MEMBER(LuaBinding_GetAirbaseOrders)},
+    {EXE_ROW(fn::script::LuaBinding_SetAirbaseOrders), "auto_script", "LuaBinding_SetAirbaseOrders", GAME_MEMBER(LuaBinding_SetAirbaseOrders)},
 };
 const bool installed = install(rows);
 }  // namespace

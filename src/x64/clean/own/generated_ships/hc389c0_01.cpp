@@ -115,7 +115,7 @@ void DYN_ConvexHull_BuildVertexAdjacency(ConvexHull* self, s32 count, const Vec3
 }
 
 x32::Rep rows[] = {
-    {0xC389C0, "auto_ships", "DYN_ConvexHull_BuildVertexAdjacency", GAME_MEMBER(DYN_ConvexHull_BuildVertexAdjacency)},
+    {EXE_ROW(fn::render::DYN_ConvexHull_BuildVertexAdjacency_00C389C0), "auto_ships", "DYN_ConvexHull_BuildVertexAdjacency", GAME_MEMBER(DYN_ConvexHull_BuildVertexAdjacency)},
 };
 const bool installed = install(rows);
 }  // namespace

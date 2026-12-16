@@ -117,18 +117,18 @@ void SystemFogOwner_SetScalar74(SystemFogOwner* self, float value) {
 }
 
 x32::Rep rows[] = {
-    {0xB542D0, "auto_effects", "ParticleBlendPass_Initialize", GAME_MEMBER(ParticleBlendPass_Initialize)},
-    {0xB84C40, "auto_effects", "SystemFogOwner_SetColor08", GAME_MEMBER(SystemFogOwner_SetColor08)},
-    {0xB84CA0, "auto_effects", "FogOwner_LoadScalar68_X87", GAME_MEMBER(FogOwner_LoadScalar68_X87)},
-    {0xB84CB0, "auto_effects", "FogOwner_LoadScalar6C_X87", GAME_MEMBER(FogOwner_LoadScalar6C_X87)},
-    {0xB84CC0, "auto_effects", "FogOwner_LoadScalar70_X87", GAME_MEMBER(FogOwner_LoadScalar70_X87)},
-    {0xB84CD0, "auto_effects", "FogOwner_LoadScalar74_X87", GAME_MEMBER(FogOwner_LoadScalar74_X87)},
-    {0xB84CE0, "auto_effects", "FogOwner_LoadScalar78_X87", GAME_MEMBER(FogOwner_LoadScalar78_X87)},
-    {0xB84CF0, "auto_effects", "FogOwner_LoadScalar7C_X87", GAME_MEMBER(FogOwner_LoadScalar7C_X87)},
-    {0xB84D00, "auto_effects", "SystemFogOwner_SetScalar68", GAME_MEMBER(SystemFogOwner_SetScalar68)},
-    {0xB84D10, "auto_effects", "SystemFogOwner_SetScalar6C", GAME_MEMBER(SystemFogOwner_SetScalar6C)},
-    {0xB84D20, "auto_effects", "SystemFogOwner_SetScalar70", GAME_MEMBER(SystemFogOwner_SetScalar70)},
-    {0xB84D30, "auto_effects", "SystemFogOwner_SetScalar74", GAME_MEMBER(SystemFogOwner_SetScalar74)},
+    {EXE_ROW(fn::effects::BSP_ParticleBlendPass_Initialize), "auto_effects", "ParticleBlendPass_Initialize", GAME_MEMBER(ParticleBlendPass_Initialize)},
+    {EXE_ROW(fn::ocean::fogColour), "auto_effects", "SystemFogOwner_SetColor08", GAME_MEMBER(SystemFogOwner_SetColor08)},
+    {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar68_X87), "auto_effects", "FogOwner_LoadScalar68_X87", GAME_MEMBER(FogOwner_LoadScalar68_X87)},
+    {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar6C_X87), "auto_effects", "FogOwner_LoadScalar6C_X87", GAME_MEMBER(FogOwner_LoadScalar6C_X87)},
+    {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar70_X87), "auto_effects", "FogOwner_LoadScalar70_X87", GAME_MEMBER(FogOwner_LoadScalar70_X87)},
+    {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar74_X87), "auto_effects", "FogOwner_LoadScalar74_X87", GAME_MEMBER(FogOwner_LoadScalar74_X87)},
+    {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar78_X87), "auto_effects", "FogOwner_LoadScalar78_X87", GAME_MEMBER(FogOwner_LoadScalar78_X87)},
+    {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar7C_X87), "auto_effects", "FogOwner_LoadScalar7C_X87", GAME_MEMBER(FogOwner_LoadScalar7C_X87)},
+    {EXE_ROW(fn::ocean::fog68), "auto_effects", "SystemFogOwner_SetScalar68", GAME_MEMBER(SystemFogOwner_SetScalar68)},
+    {EXE_ROW(fn::ocean::fog6C), "auto_effects", "SystemFogOwner_SetScalar6C", GAME_MEMBER(SystemFogOwner_SetScalar6C)},
+    {EXE_ROW(fn::ocean::fog70), "auto_effects", "SystemFogOwner_SetScalar70", GAME_MEMBER(SystemFogOwner_SetScalar70)},
+    {EXE_ROW(fn::ocean::fog74), "auto_effects", "SystemFogOwner_SetScalar74", GAME_MEMBER(SystemFogOwner_SetScalar74)},
 };
 extern "C" const x32::Fn k3a_00B84CA0 = GAME_MEMBER(FogOwner_LoadScalar68_X87); extern "C" void k3_00B84CA0(x32::Cpu& c) { k3a_00B84CA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B84CB0 = GAME_MEMBER(FogOwner_LoadScalar6C_X87); extern "C" void k3_00B84CB0(x32::Cpu& c) { k3a_00B84CB0(c); }   // K3 direct target

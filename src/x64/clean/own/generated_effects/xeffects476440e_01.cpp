@@ -123,7 +123,7 @@ s32 CloudEntity_WriteSceneProperties(CloudEntity* self, Object_24* object) {
     Object_25 local{};
     local.field_0 = 0;
     s32 value_4 = object2->field_4;
-    if (value_4 == 0) value_4 = 0xe186a4;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_E186A4;
     local.field_4 = value_4;
     return callVirtual<s32>(object, 3, {0, kText_cloudclass, local.field_0, local.field_4});
 }
@@ -232,18 +232,18 @@ s32 function_47BE80(Object_34* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x476440, "auto_effects", "CloudClassRegistry_ClearSingletonPointer", GAME_MEMBER(CloudClassRegistry_ClearSingletonPointer)},
-    {0x476550, "auto_effects", "CloudParticleArray_Reserve", GAME_MEMBER(CloudParticleArray_Reserve)},
-    {0x476BD0, "auto_effects", "CloudEntity_CreateVisual", GAME_MEMBER(CloudEntity_CreateVisual)},
-    {0x476D80, "auto_effects", "CloudEntity_UpdateVisibility", GAME_MEMBER(CloudEntity_UpdateVisibility)},
-    {0x477020, "auto_effects", "CloudParticleArray_Clear", GAME_MEMBER(CloudParticleArray_Clear)},
-    {0x477110, "auto_effects", "CloudClass_Destruct", GAME_MEMBER(CloudClass_Destruct)},
-    {0x477180, "auto_effects", "CloudEntity_WriteSceneProperties", GAME_MEMBER(CloudEntity_WriteSceneProperties)},
-    {0x4797A0, "auto_effects", "CloudClassRegistry_Construct", GAME_MEMBER(CloudClassRegistry_Construct)},
-    {0x479810, "auto_effects", "CloudClassRegistry_DestructBody", GAME_MEMBER(CloudClassRegistry_DestructBody)},
-    {0x479970, "auto_effects", "CloudClass_GetOrCreate", GAME_MEMBER(CloudClass_GetOrCreate)},
-    {0x479AC0, "auto_effects", "CloudClassRegistry_DeleteAllClasses", GAME_MEMBER(CloudClassRegistry_DeleteAllClasses)},
-    {0x47BE80, "auto_effects", "function_47BE80", GAME_MEMBER(function_47BE80)},
+    {EXE_ROW(fn::effects::CloudClassRegistry_ClearSingletonPointer), "auto_effects", "CloudClassRegistry_ClearSingletonPointer", GAME_MEMBER(CloudClassRegistry_ClearSingletonPointer)},
+    {EXE_ROW(fn::ocean::BSP_CloudParticleArray_Reserve), "auto_effects", "CloudParticleArray_Reserve", GAME_MEMBER(CloudParticleArray_Reserve)},
+    {EXE_ROW(fn::effects::CloudEntity_CreateVisual), "auto_effects", "CloudEntity_CreateVisual", GAME_MEMBER(CloudEntity_CreateVisual)},
+    {EXE_ROW(fn::effects::CloudEntity_UpdateVisibility), "auto_effects", "CloudEntity_UpdateVisibility", GAME_MEMBER(CloudEntity_UpdateVisibility)},
+    {EXE_ROW(fn::ocean::BSP_CloudParticleArray_Clear_00477020), "auto_effects", "CloudParticleArray_Clear", GAME_MEMBER(CloudParticleArray_Clear)},
+    {EXE_ROW(fn::effects::CloudClass_Destruct), "auto_effects", "CloudClass_Destruct", GAME_MEMBER(CloudClass_Destruct)},
+    {EXE_ROW(fn::effects::CloudEntity_WriteSceneProperties), "auto_effects", "CloudEntity_WriteSceneProperties", GAME_MEMBER(CloudEntity_WriteSceneProperties)},
+    {EXE_ROW(fn::effects::CloudClassRegistry_Construct), "auto_effects", "CloudClassRegistry_Construct", GAME_MEMBER(CloudClassRegistry_Construct)},
+    {EXE_ROW(fn::effects::CloudClassRegistry_DestructBody), "auto_effects", "CloudClassRegistry_DestructBody", GAME_MEMBER(CloudClassRegistry_DestructBody)},
+    {EXE_ROW(fn::ocean::BSP_CloudClass_GetOrCreate), "auto_effects", "CloudClass_GetOrCreate", GAME_MEMBER(CloudClass_GetOrCreate)},
+    {EXE_ROW(fn::ocean::BSP_CloudClassRegistry_DeleteAllClasses), "auto_effects", "CloudClassRegistry_DeleteAllClasses", GAME_MEMBER(CloudClassRegistry_DeleteAllClasses)},
+    {EXE_ROW(fn::effects::fn_47BE80), "auto_effects", "function_47BE80", GAME_MEMBER(function_47BE80)},
 };
 extern "C" const x32::Fn k3a_00476550 = GAME_MEMBER(CloudParticleArray_Reserve); extern "C" void k3_00476550(x32::Cpu& c) { k3a_00476550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00477020 = GAME_MEMBER(CloudParticleArray_Clear); extern "C" void k3_00477020(x32::Cpu& c) { k3a_00477020(c); }   // K3 direct target

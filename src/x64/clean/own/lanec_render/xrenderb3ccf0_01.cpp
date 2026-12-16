@@ -20,9 +20,9 @@ s32 D3D9Surface_GetWidth(D3D9Surface* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB3CCF0, "lanec_render", "NativeTaggedB3_address_10", GAME_MEMBER(NativeTaggedB3_address_10)},
-    {0xB3CD00, "lanec_render", "NativeTaggedB3_ReadDword18", GAME_MEMBER(NativeTaggedB3_ReadDword18)},
-    {0xB3CD10, "lanec_render", "D3D9Surface_GetWidth", GAME_MEMBER(D3D9Surface_GetWidth)},
+    {EXE_ROW(fn::render::NativeTaggedB3_address_10), "lanec_render", "NativeTaggedB3_address_10", GAME_MEMBER(NativeTaggedB3_address_10)},
+    {EXE_ROW(fn::render::NativeTaggedB3_ReadDword18), "lanec_render", "NativeTaggedB3_ReadDword18", GAME_MEMBER(NativeTaggedB3_ReadDword18)},
+    {EXE_ROW(fn::render::D3D9Surface_GetWidth), "lanec_render", "D3D9Surface_GetWidth", GAME_MEMBER(D3D9Surface_GetWidth)},
 };
 const bool installed = install(rows);
 }  // namespace

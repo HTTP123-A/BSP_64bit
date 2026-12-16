@@ -15,8 +15,8 @@ bool MemoryStream_IsOpen() {
 }
 
 x32::Rep rows[] = {
-    {0xBEE070, "lanec_shared", "FrameClock_GetInterval", GAME_MEMBER(FrameClock_GetInterval)},
-    {0xBEF4C0, "lanec_shared", "MemoryStream_IsOpen", GAME_STDCALL(MemoryStream_IsOpen)},
+    {EXE_ROW(fn::shared::FrameClock_GetInterval), "lanec_shared", "FrameClock_GetInterval", GAME_MEMBER(FrameClock_GetInterval)},
+    {EXE_ROW(fn::shared::MemoryStream_IsOpen), "lanec_shared", "MemoryStream_IsOpen", GAME_STDCALL(MemoryStream_IsOpen)},
 };
 const bool installed = install(rows);
 }  // namespace

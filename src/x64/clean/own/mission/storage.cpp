@@ -5,6 +5,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "files.h"
 
+namespace ultra { void Log(const char*, ...); }   // the boot log (global, as in perf_overlay_option.cpp)
 namespace mission {
 namespace {
 constexpr u8 kMask[] = {0xC7, 0x04, 0x0F, 0x48, 0xFE, 0x4C};
@@ -137,13 +138,34 @@ void Storage::dropBlock() {
 }
 
 // ---- reading
+namespace {
+// A file that is there but cannot be used (too short, not unpackable, its script fails) is set aside as <file>.bad and taken out of the way, so the next
+// start reads "no such file" and goes on with a new one instead of failing at the same file for ever (B10.40 damaged-save runs: the title screen came
+// back after every Enter). The bytes stay on the disk; the file is only taken away when the copy was written.
+// The bytes are handed to the game's WriteFile, which takes 32-bit addresses: they must be in the game's memory, not in a std::string (B10.43: the copy of a
+// 152-byte file failed and left an empty .bad, the original stayed).
+void setAside(const std::string& path, const std::string& bytes) {
+    bool isCopied = true;
+    if (!bytes.empty()) {
+        void* const copy = game::allocate(static_cast<u32>(bytes.size()));
+        std::memcpy(copy, bytes.data(), bytes.size());
+        isCopied = files::write(path + ".bad", copy, static_cast<u32>(bytes.size()));
+        game::release(copy);
+    } else isCopied = files::write(path + ".bad", nullptr, 0);
+    if (isCopied) files::erase(path);
+    ultra::Log("storage: %s cannot be read (%u bytes): %s", path.c_str(), static_cast<unsigned>(bytes.size()), isCopied ? "set aside as .bad" : "COPY FAILED, left in place");
+}
+}  // namespace
 void Storage::loadFile() {
     hasFailed = 0;
-    files::Content file = files::read(pathOf(readName, readKind == kSettings ? "quick" : readKind == kProfile ? "player" : "game"));
+    const std::string path = pathOf(readName, readKind == kSettings ? "quick" : readKind == kProfile ? "player" : "game");
+    files::Content file = files::read(path);
     fileText = {};
+    const std::string bytes = file.data ? std::string(static_cast<const char*>(file.data), file.size) : std::string();
     if (!file.data || file.size < sizeof kMask) {
         game::release(file.data);
         hasFailed = 1;
+        if (bytes.size() < sizeof kMask && file.data) setAside(path, bytes);   // there, but empty or cut short
         return;
     }
     if (!isPlainText(file)) {
@@ -153,11 +175,13 @@ void Storage::loadFile() {
     }
     if (!file.data) {
         hasFailed = 1;
+        setAside(path, bytes);
         return;
     }
     setRef(fileText, static_cast<char*>(file.data));
     fileTextSize = file.size;
     runFile();
+    if (hasFailed) setAside(path, bytes);
 }
 void Storage::runFile() {
     constexpr s32 kAllLibraries = 1;                                      // ?

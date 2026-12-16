@@ -12,13 +12,13 @@ void enter_C06DE5(Cpu& c) {
     u32 &ebp = c.ebp;
     u32& esp = c.esp;
     esp = memory<u32>(ebp - 0x18);
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;
-    enter(c, esp, 0xC07C45u, 0xC06DF4u);  // __SEH_epilog4
+    memory<u32>(ebp - 4) = u32(-2);
+    enter(c, esp, game::exe::fn::other::SEH_epilog4, game::exe::fn::shared::fn_C06DE5 + 0xF);  // __SEH_epilog4
     c.esp = esp + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xC06DE5, "auto_mixed", "sub_C06DE5", enter_C06DE5},
+    {s32(game::exe::fn::shared::fn_C06DE5), "auto_mixed", "sub_C06DE5", enter_C06DE5},
 };
 const bool installed = install(rows);
 }  // namespace

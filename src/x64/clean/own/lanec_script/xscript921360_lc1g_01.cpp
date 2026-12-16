@@ -11,7 +11,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
     String& string5 = string5_.part;
     at<s32>(&string5, 8) = addressOf(self);
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     auto* characters = string.characters.get();
     auto* child_0 = self->field_4.field_4->field_0.get();
     auto* object = &self->field_4;
@@ -99,7 +99,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
                 string4.construct(pointer<char>(kText_invalid));
                 characters5 = string4.characters.get();
                 value2 = at<s32>(pointer<u8>(at<s32>(&string4, 8)), 4);
-                if (value2 == 0) value2 = 0xf899a1;
+                if (value2 == 0) value2 = game::exe::var::data::data_F899A1;
                 string5.length = 0;
                 string5.characters.address = 0;
                 exe::NativeString_Resize(&string5, s32(std::strlen(as<char>(pointer<void>(value2)))), 1);
@@ -130,10 +130,10 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
             else {
                 if (!exe::LuaObject_IsTable(&luaObject2)) {
                     if (!exe::LuaObject_IsLightUserdata(&luaObject2)) {
-                        exe::NativeString_Assign(&string17, 0xce4390);
+                        exe::NativeString_Assign(&string17, s32(game::exe::var::rdata::rdata_CE4390));
                         exe::NativeString_Assign(&string15, kText_x);
                         value_02 = luaWatchList->field_4.field_0;
-                        if (value_02 == 0) value_02 = 0xf899a1;
+                        if (value_02 == 0) value_02 = game::exe::var::data::data_F899A1;
                         exe::NativeString_Assign(&string13, value_02);
                         formatSourceText = exe::LuaValue_FormatSourceText(&luaValue, &luaObject2);
                         concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(&string, &string36, &string13), &string34, &string15), &string30, formatSourceText), &string28, &string17);
@@ -158,10 +158,10 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
                     else {
                         toUserdata = exe::LuaObject_ToUserdata(&luaObject2);
                         if (!toUserdata) {
-                            exe::NativeString_Assign(&string11, 0xce4390);
+                            exe::NativeString_Assign(&string11, s32(game::exe::var::rdata::rdata_CE4390));
                             exe::NativeString_Assign(&string9, kText_ptr_x_invalid);
                             value_0 = luaWatchList->field_4.field_0;
-                            if (value_0 == 0) value_0 = 0xf899a1;
+                            if (value_0 == 0) value_0 = game::exe::var::data::data_F899A1;
                             exe::NativeString_Assign(&string8, value_0);
                             concat3 = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(&string, &string26, &string8), &string24, &string9), &string22, &string11);
                             if (&string == concat3) {
@@ -188,7 +188,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
                             exe::NativeString_Assign(&string10, kText_x__);
                             exe::NativeString_Assign(&string16, kText_ptr);
                             value_03 = luaWatchList->field_4.field_0;
-                            if (value_03 == 0) value_03 = 0xf899a1;
+                            if (value_03 == 0) value_03 = game::exe::var::data::data_F899A1;
                             exe::NativeString_Assign(&string7, value_03);
                             concat2 = exe::NativeString_Concat(exe::NativeString_Concat(&string, &string20, &string7), &string19, &string16);
                             concat6 = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_ConcatInt(concat2, &string31, toUserdata->field_174), &string29, &string10), &string35, &string14), &string27, &string12);
@@ -224,11 +224,11 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
                     luaWatchList2 = pointer<LuaWatchList>(at<s32>(&string5, 8));
                     formatSummary = exe::LuaTable_FormatSummary_placed(luaWatchList2, &string37, &luaObject);
                     value_4 = formatSummary->field_4;
-                    if (value_4 == 0) value_4 = 0xf899a1;
+                    if (value_4 == 0) value_4 = game::exe::var::data::data_F899A1;
                     local.field_4.construct(pointer<char>(value_4));
                     string3.construct(pointer<char>(kText_table));
                     value = at<s32>(pointer<u8>(at<s32>(&string4, 8)), 4);
-                    if (value == 0) value = 0xf899a1;
+                    if (value == 0) value = game::exe::var::data::data_F899A1;
                     string6.length = 0;
                     string6.characters.address = 0;
                     exe::NativeString_Resize(&string6, s32(std::strlen(as<char>(pointer<void>(value)))), 1);
@@ -281,7 +281,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x921360, "lanec_script", "LuaWatchList_FormatValues", GAME_MEMBER(LuaWatchList_FormatValues)},
+    {EXE_ROW(fn::script::LuaWatchList_FormatValues), "lanec_script", "LuaWatchList_FormatValues", GAME_MEMBER(LuaWatchList_FormatValues)},
 };
 const bool installed = install(rows);
 }  // namespace

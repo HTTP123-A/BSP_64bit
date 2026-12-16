@@ -92,7 +92,7 @@ void function_688310() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -172,18 +172,18 @@ void MultiMenu_PopRequestInterfaceUpTo(MultiMenu* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x656670, "auto_network", "SessionMessageA9_Construct", GAME_MEMBER(SessionMessageA9_Construct)},
-    {0x6566C0, "auto_network", "SessionMessage169_IsType", GAME_STDCALL(SessionMessage169_IsType)},
-    {0x67D6B0, "auto_network", "WideString_AssignZ", GAME_MEMBER(WideString_AssignZ)},
-    {0x687320, "auto_network", "MultiMenu_Deactivate_Thunk", GAME_MEMBER(MultiMenu_Deactivate_Thunk)},
-    {0x6878D0, "auto_network", "InterfaceManager_RequestCount", GAME_MEMBER(InterfaceManager_RequestCount)},
-    {0x687C00, "auto_network", "Singleton_Destroy", GAME_STDCALL(Singleton_Destroy)},
-    {0x6882A0, "auto_network", "MultiMenu_ClosePauseInterface", GAME_MEMBER(MultiMenu_ClosePauseInterface)},
-    {0x688310, "auto_network", "function_688310", GAME_STDCALL(function_688310)},
-    {0x6883B0, "auto_network", "OnlinePlayerInfo_Assign", GAME_MEMBER(OnlinePlayerInfo_Assign)},
-    {0x6887E0, "auto_network", "MultiMenu_Construct", GAME_MEMBER(MultiMenu_Construct)},
-    {0x688AD0, "auto_network", "MultiMenu_PushRequestInterfaceLogged", GAME_MEMBER(MultiMenu_PushRequestInterfaceLogged)},
-    {0x688B20, "auto_network", "MultiMenu_PopRequestInterfaceUpTo", GAME_MEMBER(MultiMenu_PopRequestInterfaceUpTo)},
+    {EXE_ROW(fn::network::BSP_SessionMessageA9_Construct), "auto_network", "SessionMessageA9_Construct", GAME_MEMBER(SessionMessageA9_Construct)},
+    {EXE_ROW(fn::network::SessionMessage169_IsType), "auto_network", "SessionMessage169_IsType", GAME_STDCALL(SessionMessage169_IsType)},
+    {EXE_ROW(fn::other::BSP_WideString_AssignZ_0067d6b0), "auto_network", "WideString_AssignZ", GAME_MEMBER(WideString_AssignZ)},
+    {EXE_ROW(fn::network::MultiMenu_Deactivate_Thunk), "auto_network", "MultiMenu_Deactivate_Thunk", GAME_MEMBER(MultiMenu_Deactivate_Thunk)},
+    {EXE_ROW(fn::other::BSP_InterfaceManager_RequestCount), "auto_network", "InterfaceManager_RequestCount", GAME_MEMBER(InterfaceManager_RequestCount)},
+    {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8894c), "auto_network", "Singleton_Destroy", GAME_STDCALL(Singleton_Destroy)},
+    {EXE_ROW(fn::hud::BSP_MultiMenu_ClosePauseInterface), "auto_network", "MultiMenu_ClosePauseInterface", GAME_MEMBER(MultiMenu_ClosePauseInterface)},
+    {EXE_ROW(fn::network::fn_688310), "auto_network", "function_688310", GAME_STDCALL(function_688310)},
+    {EXE_ROW(fn::other::BSP_OnlinePlayerInfo_Assign), "auto_network", "OnlinePlayerInfo_Assign", GAME_MEMBER(OnlinePlayerInfo_Assign)},
+    {EXE_ROW(fn::hud::BSP_MultiMenu_Construct), "auto_network", "MultiMenu_Construct", GAME_MEMBER(MultiMenu_Construct)},
+    {EXE_ROW(fn::menu::pushNetworkScreen), "auto_network", "MultiMenu_PushRequestInterfaceLogged", GAME_MEMBER(MultiMenu_PushRequestInterfaceLogged)},
+    {EXE_ROW(fn::hud::BSP_MultiMenu_PopRequestInterfaceUpTo), "auto_network", "MultiMenu_PopRequestInterfaceUpTo", GAME_MEMBER(MultiMenu_PopRequestInterfaceUpTo)},
 };
 extern "C" const x32::Fn k3a_00656670 = GAME_MEMBER(SessionMessageA9_Construct); extern "C" void k3_00656670(x32::Cpu& c) { k3a_00656670(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067D6B0 = GAME_MEMBER(WideString_AssignZ); extern "C" void k3_0067D6B0(x32::Cpu& c) { k3a_0067D6B0(c); }   // K3 direct target

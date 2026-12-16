@@ -4,7 +4,7 @@
 #include "xsounda78150e_types.h"
 
 namespace game::xsounda78150e {
-constexpr u32 kTable_StreamedDialogLogicalProfileA = 0xD58E60;   // table of functions
+constexpr u32 kTable_StreamedDialogLogicalProfileA = game::exe::var::rdata::rdata_D58E60;   // table of functions
 namespace exe {
 
 }

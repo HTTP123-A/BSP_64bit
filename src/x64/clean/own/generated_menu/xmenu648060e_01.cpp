@@ -211,7 +211,7 @@ void enter_650E00(Cpu& c) {
     u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
     u32 &word44 = memory<u32>(entry - 0x44);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC7AE78u;
+    word8 = game::exe::fn::eh::BSP_HudPeriscopeScreen_Register;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -219,8 +219,8 @@ void enter_650E00(Cpu& c) {
     word30 = esi;
     word34 = edi;
     esi = ecx;
-    enter(c, entry - 0x34, 0x4F71D0u, 0x650E22u);  // FrontEndScreen_Register
-    { const u32 bits = memory<u32>(0xD7A260u); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0x34, game::exe::fn::weaponGroups::beginScreen, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x22);  // FrontEndScreen_Register
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A260); x0 = {}; x0.u[0] = bits; }
     ebp = 0;
     word38 = 1;
     word3C = 0xDu;
@@ -231,25 +231,25 @@ void enter_650E00(Cpu& c) {
     memory<u8>(esi + 0x1C) = u8(0);
     word28 = ebp;
     word24 = ebp;
-    enter(c, entry - 0x3C, 0x41DD40u, 0x650E50u);  // NativeString_Resize
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x50);  // NativeString_Resize
     eax = word24;
     if (eax == ebp) goto at650E6E;
     ecx = word28;
     ecx += 1;
     word38 = ecx;
-    word3C = 0xCF6470u;  // "GUI_periscope"
+    word3C = game::exe::var::text::GUI_periscope;  // "GUI_periscope"
     word40 = eax;
-    enter(c, entry - 0x40, 0xBF7680u, 0x650E6Bu);  // _memcpy
+    enter(c, entry - 0x40, game::exe::fn::other::memcpy, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x6B);  // _memcpy
 at650E6E:
     word38 = ebx;
     word4 = ebp;
-    enter(c, entry - 0x38, 0x4C12B0u, 0x650E78u);  // GuiManager_GetOrCreate
+    enter(c, entry - 0x38, game::exe::fn::gui::managerOf, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x78);  // GuiManager_GetOrCreate
     word3C = ebp;
     word40 = 1;
     edx = entry - 0x28;
     word44 = edx;
     ecx = eax;
-    enter(c, entry - 0x44, 0xAA5840u, 0x650E87u);  // GuiManager_LoadPage
+    enter(c, entry - 0x44, game::exe::fn::weaponGroups::loadPage, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x87);  // GuiManager_LoadPage
     memory<u32>(esi + 0x6C) = eax;
     eax = word24;
     ebx |= 0xFFFFFFFFu;
@@ -261,34 +261,34 @@ at650E6E:
     ecx += 1;
     word40 = ecx;
     word44 = eax;
-    enter(c, entry - 0x44, 0x419CC0u, 0x650EA9u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0xA9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x650EB0u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0xB0);  // SizedStoragePool_ReturnBlock
 at650EB0:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x14);
     ecx = esi;
-    enter(c, entry - 0x38, edx, 0x650EB9u);
+    enter(c, entry - 0x38, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0xB9);
     word3C = 1;
     word40 = 0x16u;
     ecx = entry - 0x1C;
     word1C = ebp;
     word18 = ebp;
-    enter(c, entry - 0x40, 0x41DD40u, 0x650ECEu);  // NativeString_Resize
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0xCE);  // NativeString_Resize
     eax = word18;
     if (eax == ebp) goto at650EEC;
     ecx = word1C;
     ecx += 1;
     word3C = ecx;
-    word40 = 0xCF6458u;  // "Warning Dive DIVE Dive"
+    word40 = game::exe::var::text::Warning_Dive_DIVE_Dive;  // "Warning Dive DIVE Dive"
     word44 = eax;
-    enter(c, entry - 0x44, 0xBF7680u, 0x650EE9u);  // _memcpy
+    enter(c, entry - 0x44, game::exe::fn::other::memcpy, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0xE9);  // _memcpy
 at650EEC:
     word3C = 1;
     edx = entry - 0x1C;
     ecx = entry - 0x28;
     word4 = 1;
-    enter(c, entry - 0x3C, 0x871BA0u, 0x650F03u);  // EffectHandle_AcquireByName
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_EffectHandle_AcquireByName, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x103);  // EffectHandle_AcquireByName
     eax = memory<u32>(eax);
     edi = memory<u32>(esi + 0x30);
     { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
@@ -299,17 +299,17 @@ at650EEC:
     if (zero) goto at650F22;
     eax += 4;
     word3C = eax;
-    enter(c, entry - 0x3C, memory<u32>(0xCE221Cu), 0x650F22u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x122);
 at650F22:
     if (edi == ebp) goto at650F3C;
     edx = edi + 4;
     word3C = edx;
-    enter(c, entry - 0x3C, memory<u32>(0xCE2220u), 0x650F30u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x130);
     if (eax != 0) goto at650F3C;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x38, edx, 0x650F3Cu);
+    enter(c, entry - 0x38, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x13C);
 at650F3C:
     eax = word28;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -318,12 +318,12 @@ at650F3C:
     edi = eax;
     eax += 4;
     word3C = eax;
-    enter(c, entry - 0x3C, memory<u32>(0xCE2220u), 0x650F55u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x155);
     if (eax != 0) goto at650F61;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x38, edx, 0x650F61u);
+    enter(c, entry - 0x38, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x161);
 at650F61:
     word28 = ebp;
 at650F65:
@@ -336,31 +336,31 @@ at650F65:
     eax += 1;
     word40 = eax;
     word44 = ecx;
-    enter(c, entry - 0x44, 0x419CC0u, 0x650F81u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x181);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x650F88u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x188);  // SizedStoragePool_ReturnBlock
 at650F88:
     word3C = 1;
     word40 = 9;
     ecx = entry - 0x1C;
     word1C = ebp;
     word18 = ebp;
-    enter(c, entry - 0x40, 0x41DD40u, 0x650F9Du);  // NativeString_Resize
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x19D);  // NativeString_Resize
     eax = word18;
     if (eax == ebp) goto at650FBB;
     ecx = word1C;
     ecx += 1;
     word3C = ecx;
-    word40 = 0xCF644Cu;  // "Lvl3Water"
+    word40 = game::exe::var::text::Lvl3Water;  // "Lvl3Water"
     word44 = eax;
-    enter(c, entry - 0x44, 0xBF7680u, 0x650FB8u);  // _memcpy
+    enter(c, entry - 0x44, game::exe::fn::other::memcpy, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x1B8);  // _memcpy
 at650FBB:
     ebx = 3;
     word3C = 1;
     edx = entry - 0x1C;
     ecx = entry - 0x28;
     word4 = ebx;
-    enter(c, entry - 0x3C, 0x871BA0u, 0x650FD3u);  // EffectHandle_AcquireByName
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_EffectHandle_AcquireByName, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x1D3);  // EffectHandle_AcquireByName
     eax = memory<u32>(eax);
     edi = memory<u32>(esi + 0x38);
     { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
@@ -371,17 +371,17 @@ at650FBB:
     if (zero) goto at650FF2;
     eax += 4;
     word3C = eax;
-    enter(c, entry - 0x3C, memory<u32>(0xCE221Cu), 0x650FF2u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x1F2);
 at650FF2:
     if (edi == ebp) goto at65100C;
     edx = edi + 4;
     word3C = edx;
-    enter(c, entry - 0x3C, memory<u32>(0xCE2220u), 0x651000u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x200);
     if (eax != 0) goto at65100C;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x38, edx, 0x65100Cu);
+    enter(c, entry - 0x38, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x20C);
 at65100C:
     eax = word28;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -390,12 +390,12 @@ at65100C:
     edi = eax;
     eax += 4;
     word3C = eax;
-    enter(c, entry - 0x3C, memory<u32>(0xCE2220u), 0x651024u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x224);
     if (eax != 0) goto at651030;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x38, edx, 0x651030u);
+    enter(c, entry - 0x38, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x230);
 at651030:
     word28 = ebp;
 at651034:
@@ -408,31 +408,31 @@ at651034:
     eax += 1;
     word40 = eax;
     word44 = ecx;
-    enter(c, entry - 0x44, 0x419CC0u, 0x651054u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x254);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x65105Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x25B);  // SizedStoragePool_ReturnBlock
 at65105B:
     word3C = 1;
     word40 = 0xFu;
     ecx = entry - 0x1C;
     word1C = ebp;
     word18 = ebp;
-    enter(c, entry - 0x40, 0x41DD40u, 0x651070u);  // NativeString_Resize
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x270);  // NativeString_Resize
     eax = word18;
     if (eax == ebp) goto at65108E;
     ecx = word1C;
     ecx += 1;
     word3C = ecx;
-    word40 = 0xCF643Cu;  // "PeriscopeEmerge"
+    word40 = game::exe::var::text::PeriscopeEmerge;  // "PeriscopeEmerge"
     word44 = eax;
-    enter(c, entry - 0x44, 0xBF7680u, 0x65108Bu);  // _memcpy
+    enter(c, entry - 0x44, game::exe::fn::other::memcpy, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x28B);  // _memcpy
 at65108E:
     ebx = 5;
     word3C = 1;
     edx = entry - 0x1C;
     ecx = entry - 0x28;
     word4 = ebx;
-    enter(c, entry - 0x3C, 0x871BA0u, 0x6510A6u);  // EffectHandle_AcquireByName
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_EffectHandle_AcquireByName, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x2A6);  // EffectHandle_AcquireByName
     eax = memory<u32>(eax);
     edi = memory<u32>(esi + 0x3C);
     { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
@@ -443,17 +443,17 @@ at65108E:
     if (zero) goto at6510C5;
     eax += 4;
     word3C = eax;
-    enter(c, entry - 0x3C, memory<u32>(0xCE221Cu), 0x6510C5u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x2C5);
 at6510C5:
     if (edi == ebp) goto at6510DF;
     edx = edi + 4;
     word3C = edx;
-    enter(c, entry - 0x3C, memory<u32>(0xCE2220u), 0x6510D3u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x2D3);
     if (eax != 0) goto at6510DF;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x38, edx, 0x6510DFu);
+    enter(c, entry - 0x38, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x2DF);
 at6510DF:
     eax = word28;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -462,12 +462,12 @@ at6510DF:
     edi = eax;
     eax += 4;
     word3C = eax;
-    enter(c, entry - 0x3C, memory<u32>(0xCE2220u), 0x6510F7u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x2F7);
     if (eax != 0) goto at651103;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x38, edx, 0x651103u);
+    enter(c, entry - 0x38, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x303);
 at651103:
     word28 = ebp;
 at651107:
@@ -480,31 +480,31 @@ at651107:
     eax += 1;
     word40 = eax;
     word44 = ecx;
-    enter(c, entry - 0x44, 0x419CC0u, 0x651127u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x327);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x65112Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x32E);  // SizedStoragePool_ReturnBlock
 at65112E:
     word3C = 1;
     word40 = 0xEu;
     ecx = entry - 0x14;
     word14 = ebp;
     word10 = ebp;
-    enter(c, entry - 0x40, 0x41DD40u, 0x651143u);  // NativeString_Resize
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x343);  // NativeString_Resize
     eax = word10;
     if (eax == ebp) goto at651161;
     ecx = word14;
     ecx += 1;
     word3C = ecx;
-    word40 = 0xCF642Cu;  // "PeriscopeDrops"
+    word40 = game::exe::var::text::PeriscopeDrops;  // "PeriscopeDrops"
     word44 = eax;
-    enter(c, entry - 0x44, 0xBF7680u, 0x65115Eu);  // _memcpy
+    enter(c, entry - 0x44, game::exe::fn::other::memcpy, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x35E);  // _memcpy
 at651161:
     ebx = 7;
     word3C = 1;
     edx = entry - 0x14;
     ecx = entry - 0x20;
     word4 = ebx;
-    enter(c, entry - 0x3C, 0x871BA0u, 0x651179u);  // EffectHandle_AcquireByName
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_EffectHandle_AcquireByName, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x379);  // EffectHandle_AcquireByName
     eax = memory<u32>(eax);
     edi = memory<u32>(esi + 0x4C);
     { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
@@ -515,17 +515,17 @@ at651161:
     if (zero) goto at651198;
     eax += 4;
     word3C = eax;
-    enter(c, entry - 0x3C, memory<u32>(0xCE221Cu), 0x651198u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x398);
 at651198:
     if (edi == ebp) goto at6511B2;
     edx = edi + 4;
     word3C = edx;
-    enter(c, entry - 0x3C, memory<u32>(0xCE2220u), 0x6511A6u);
+    enter(c, entry - 0x3C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x3A6);
     if (eax != 0) goto at6511B2;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x38, edx, 0x6511B2u);
+    enter(c, entry - 0x38, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x3B2);
 at6511B2:
     eax = word20;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -535,12 +535,12 @@ at6511B2:
     edi = eax;
     eax += 4;
     word38 = eax;
-    enter(c, entry - 0x38, memory<u32>(0xCE2220u), 0x6511CBu);
+    enter(c, entry - 0x38, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x3CB);
     if (eax != 0) goto at6511D7;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x34, edx, 0x6511D7u);
+    enter(c, entry - 0x34, edx, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x3D7);
 at6511D7:
     word20 = ebp;
 at6511DB:
@@ -553,11 +553,11 @@ at6511DB:
     eax += 1;
     word3C = eax;
     word40 = ecx;
-    enter(c, entry - 0x40, 0x419CC0u, 0x6511FBu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x40, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x3FB);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x40, 0xBD1510u, 0x651202u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ships::BSP_HudPeriscopeScreen_Register + 0x402);  // SizedStoragePool_ReturnBlock
 at651202:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     ecx = wordC;
     edi = word34;
     memory<u32>(esi + 0x64) = x0.u[0];
@@ -606,18 +606,18 @@ void function_6529B0(Object_28* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x648060, "auto_menu", "InGameHudRootScreen_AdvanceAwardTicker", GAME_MEMBER(InGameHudRootScreen_AdvanceAwardTicker)},
-    {0x6485A0, "auto_menu", "InGameHudRoot_ForceSelectUnit", GAME_MEMBER(InGameHudRoot_ForceSelectUnit)},
-    {0x648AB0, "auto_menu", "InGameHudRootScreen_QueueAwardTicker", GAME_MEMBER(InGameHudRootScreen_QueueAwardTicker)},
-    {0x64A4F0, "auto_menu", "HudWidgetQuadFade_Construct", GAME_MEMBER(HudWidgetQuadFade_Construct)},
-    {0x64A540, "auto_menu", "HudWidgetQuadFade_Bind", GAME_MEMBER(HudWidgetQuadFade_Bind)},
-    {0x64B780, "auto_menu", "Unknown_VtCF5E30_Construct", GAME_MEMBER(Unknown_VtCF5E30_Construct)},
-    {0x6506E0, "auto_menu", "HudPeriscopeScreen_DetachUnit", GAME_MEMBER(HudPeriscopeScreen_DetachUnit)},
-    {0x650970, "auto_menu", "HudPeriscopeScreen_Destruct", GAME_MEMBER(HudPeriscopeScreen_Destruct)},
-    {0x650E00, "auto_menu", "HudPeriscopeScreen_Register", enter_650E00},
-    {0x651230, "auto_menu", "HudPeriscopeScreen_LoadLayout", GAME_MEMBER(HudPeriscopeScreen_LoadLayout)},
-    {0x651760, "auto_menu", "HudUnitView_BindUnitAndReset", GAME_MEMBER(HudUnitView_BindUnitAndReset)},
-    {0x6529B0, "auto_menu", "function_6529B0", GAME_MEMBER(function_6529B0)},
+    {EXE_ROW(fn::menu::InGameHudRootScreen_AdvanceAwardTicker), "auto_menu", "InGameHudRootScreen_AdvanceAwardTicker", GAME_MEMBER(InGameHudRootScreen_AdvanceAwardTicker)},
+    {EXE_ROW(fn::inGameHudRoot::forceSelectUnit), "auto_menu", "InGameHudRoot_ForceSelectUnit", GAME_MEMBER(InGameHudRoot_ForceSelectUnit)},
+    {EXE_ROW(fn::hud::BSP_InGameHudRootScreen_QueueAwardTicker), "auto_menu", "InGameHudRootScreen_QueueAwardTicker", GAME_MEMBER(InGameHudRootScreen_QueueAwardTicker)},
+    {EXE_ROW(fn::hud::BSP_HudWidgetQuadFade_Construct), "auto_menu", "HudWidgetQuadFade_Construct", GAME_MEMBER(HudWidgetQuadFade_Construct)},
+    {EXE_ROW(fn::hud::BSP_HudWidgetQuadFade_Bind), "auto_menu", "HudWidgetQuadFade_Bind", GAME_MEMBER(HudWidgetQuadFade_Bind)},
+    {EXE_ROW(fn::other::Unknown_VtCF5E30_Construct_0064b780), "auto_menu", "Unknown_VtCF5E30_Construct", GAME_MEMBER(Unknown_VtCF5E30_Construct)},
+    {EXE_ROW(fn::periscope::releaseUnit), "auto_menu", "HudPeriscopeScreen_DetachUnit", GAME_MEMBER(HudPeriscopeScreen_DetachUnit)},
+    {EXE_ROW(fn::ships::BSP_HudPeriscopeScreen_Destruct), "auto_menu", "HudPeriscopeScreen_Destruct", GAME_MEMBER(HudPeriscopeScreen_Destruct)},
+    {s32(game::exe::fn::ships::BSP_HudPeriscopeScreen_Register), "auto_menu", "HudPeriscopeScreen_Register", enter_650E00},
+    {EXE_ROW(fn::menu::HudPeriscopeScreen_LoadLayout), "auto_menu", "HudPeriscopeScreen_LoadLayout", GAME_MEMBER(HudPeriscopeScreen_LoadLayout)},
+    {EXE_ROW(fn::hud::BSP_HudUnitView_BindUnitAndReset), "auto_menu", "HudUnitView_BindUnitAndReset", GAME_MEMBER(HudUnitView_BindUnitAndReset)},
+    {EXE_ROW(fn::menu::fn_6529B0), "auto_menu", "function_6529B0", GAME_MEMBER(function_6529B0)},
 };
 extern "C" const x32::Fn k3a_006485A0 = GAME_MEMBER(InGameHudRoot_ForceSelectUnit); extern "C" void k3_006485A0(x32::Cpu& c) { k3a_006485A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0064A540 = GAME_MEMBER(HudWidgetQuadFade_Bind); extern "C" void k3_0064A540(x32::Cpu& c) { k3a_0064A540(c); }   // K3 direct target

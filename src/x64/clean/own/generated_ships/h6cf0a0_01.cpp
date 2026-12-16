@@ -18,7 +18,7 @@ void SaveReader_ReadObserverRef(SaveReader* self, Object_2* object, s32 arg1, s3
 }
 
 x32::Rep rows[] = {
-    {0x6CF0A0, "auto_ships", "SaveReader_ReadObserverRef", GAME_REGISTERS(SaveReader_ReadObserverRef)},
+    {EXE_ROW(fn::other::BSP_SaveReader_ReadObserverRef), "auto_ships", "SaveReader_ReadObserverRef", GAME_REGISTERS(SaveReader_ReadObserverRef)},
 };
 extern "C" const x32::Fn k3a_006CF0A0 = GAME_REGISTERS(SaveReader_ReadObserverRef); extern "C" void k3_006CF0A0(x32::Cpu& c) { k3a_006CF0A0(c); }   // K3 direct target
 const bool installed = install(rows);

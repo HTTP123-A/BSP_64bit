@@ -26,7 +26,7 @@ void RepairTask_Update(RepairTask* self, s32 extra, float x1) {
 void enter_93CA20(Cpu& c) { enterPrivate(c, 1, [&] { return RepairTask_Update(incoming<RepairTask*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x93CA20, "auto_ships", "RepairTask_Update", enter_93CA20},
+    {s32(game::exe::fn::repairTask::update), "auto_ships", "RepairTask_Update", enter_93CA20},
 };
 const bool installed = install(rows);
 }  // namespace

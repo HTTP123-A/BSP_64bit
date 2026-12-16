@@ -195,17 +195,17 @@ void AnimClass_CreateInstance(AnimClass* self) {
 void enter_4812F0(Cpu& c) { enterPrivate(c, 0, [&] { return EntityViewCheck_IsInView(incoming<EntityViewCheck*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x480C20, "auto_scene", "SceneEntity_ForwardBlastNotify", GAME_MEMBER(SceneEntity_ForwardBlastNotify)},
-    {0x4812F0, "auto_scene", "EntityViewCheck_IsInView", enter_4812F0},
-    {0x481510, "auto_scene", "Box_CornersFromBounds", GAME_MEMBER(Box_CornersFromBounds)},
-    {0x481630, "auto_scene", "thunk_BSP_ObserverLink_DestroyBase", GAME_MEMBER(thunk_BSP_ObserverLink_DestroyBase)},
-    {0x4837D0, "auto_scene", "UnitList_EraseNode", GAME_MEMBER(UnitList_EraseNode)},
-    {0x483D90, "auto_scene", "function_483D90", GAME_CDECL(function_483D90)},
-    {0x4845A0, "auto_scene", "UnitList_Remove", GAME_MEMBER(UnitList_Remove)},
-    {0x484660, "auto_scene", "function_484660", GAME_MEMBER(function_484660)},
-    {0x484700, "auto_scene", "SoldierGlobals_Construct", GAME_MEMBER(SoldierGlobals_Construct)},
-    {0x4847A0, "auto_scene", "SceneNode_HideAndMaybeDisable", GAME_MEMBER(SceneNode_HideAndMaybeDisable)},
-    {0x4847D0, "auto_scene", "AnimClass_CreateInstance", GAME_MEMBER(AnimClass_CreateInstance)},
+    {EXE_ROW(fn::soldier::tellGroup), "auto_scene", "SceneEntity_ForwardBlastNotify", GAME_MEMBER(SceneEntity_ForwardBlastNotify)},
+    {s32(game::exe::fn::other::BSP_EntityViewCheck_IsInView_004812f0), "auto_scene", "EntityViewCheck_IsInView", enter_4812F0},
+    {EXE_ROW(fn::scene::trafficBoxes), "auto_scene", "Box_CornersFromBounds", GAME_MEMBER(Box_CornersFromBounds)},
+    {EXE_ROW(fn::scene::thunk_BSP_ObserverLink_DestroyBase), "auto_scene", "thunk_BSP_ObserverLink_DestroyBase", GAME_MEMBER(thunk_BSP_ObserverLink_DestroyBase)},
+    {EXE_ROW(fn::list::erase), "auto_scene", "UnitList_EraseNode", GAME_MEMBER(UnitList_EraseNode)},
+    {EXE_ROW(fn::scene::function_483D90), "auto_scene", "function_483D90", GAME_CDECL(function_483D90)},
+    {EXE_ROW(fn::other::BSP_UnitList_Remove), "auto_scene", "UnitList_Remove", GAME_MEMBER(UnitList_Remove)},
+    {EXE_ROW(fn::scene::fn_484660), "auto_scene", "function_484660", GAME_MEMBER(function_484660)},
+    {EXE_ROW(fn::scene::SoldierGlobals_Construct), "auto_scene", "SoldierGlobals_Construct", GAME_MEMBER(SoldierGlobals_Construct)},
+    {EXE_ROW(fn::scene::SceneNode_HideAndMaybeDisable), "auto_scene", "SceneNode_HideAndMaybeDisable", GAME_MEMBER(SceneNode_HideAndMaybeDisable)},
+    {EXE_ROW(fn::scene::AnimClass_CreateInstance), "auto_scene", "AnimClass_CreateInstance", GAME_MEMBER(AnimClass_CreateInstance)},
 };
 extern "C" const x32::Fn k3a_00480C20 = GAME_MEMBER(SceneEntity_ForwardBlastNotify); extern "C" void k3_00480C20(x32::Cpu& c) { k3a_00480C20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004837D0 = GAME_MEMBER(UnitList_EraseNode); extern "C" void k3_004837D0(x32::Cpu& c) { k3a_004837D0(c); }   // K3 direct target

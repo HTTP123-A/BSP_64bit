@@ -10,7 +10,7 @@ s32 LuaBinding_SetShipDebugFilter(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SetShipDebugFilter_failed));
     string.destroy();
     if (!(g_F87ED4 & 1)) {
-        global<u32>(0xF87ED4) |= 1;
+        global<u32>(game::exe::var::data::data_F87ED4) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87ED0 = 0;
@@ -38,7 +38,7 @@ s32 LuaBinding_SetShipDebugFilter(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8A15D0, "auto_script", "LuaBinding_SetShipDebugFilter", GAME_MEMBER(LuaBinding_SetShipDebugFilter)},
+    {EXE_ROW(fn::script::LuaBinding_SetShipDebugFilter), "auto_script", "LuaBinding_SetShipDebugFilter", GAME_MEMBER(LuaBinding_SetShipDebugFilter)},
 };
 const bool installed = install(rows);
 }  // namespace

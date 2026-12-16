@@ -31,7 +31,7 @@ void enter_85CAD0(Cpu& c) {
     fpu.push(part<float>(arg1, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[2] = fpu.mul(fpu[2], fpu[0]);
     std::swap(fpu[0], fpu[2]);
     part<float>(word30, 0) = float(fpu.pop());
@@ -281,7 +281,7 @@ void enter_85DAD0(Cpu& c) {
     word18 = edi;
     edi = ebx + 0x10;
     ecx = edi;
-    enter(c, entry - 0x18, 0x419440u, 0x85DAE1u);  // Vector3f_Length
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ + 0x11);  // Vector3f_Length
     part<float>(word10, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(word10, 0));
@@ -346,7 +346,7 @@ at85DB06:
     fpu.push(memory<float>(esi + 8));
     fpu[0] = fpu.sub(fpu[0], part<float>(word4, 0));
     memory<float>(esi + 8) = float(fpu.pop());
-    enter(c, entry - 0x1C, 0x419440u, 0x85DB99u);  // Vector3f_Length
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ + 0xC9);  // Vector3f_Length
     part<float>(word10, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(word10, 0));
@@ -382,7 +382,7 @@ at85DBBE:
     memory<float>(esi + 4) = float(fpu.pop());
     fpu.push(part<float>(word4, 0));
     memory<float>(esi + 8) = float(fpu.pop());
-    enter(c, entry - 0x20, 0x4F9B30u, 0x85DBFEu);  // Vector3f_Cross
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_Vector3f_Cross, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ + 0x12E);  // Vector3f_Cross
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 4); x1 = {}; x1.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 8); x2 = {}; x2.u[0] = bits; }
@@ -390,7 +390,7 @@ at85DBBE:
     memory<u32>(ebx) = x0.u[0];
     memory<u32>(ebx + 4) = x1.u[0];
     memory<u32>(ebx + 8) = x2.u[0];
-    enter(c, entry - 0x1C, 0x419440u, 0x85DC21u);  // Vector3f_Length
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ + 0x151);  // Vector3f_Length
     part<float>(word10, 0) = float(fpu.pop());
     fpu.push(0.0);
     esi = word1C;
@@ -428,8 +428,8 @@ at85DC47:
 }
 
 x32::Rep rows[] = {
-    {0x85CAD0, "auto_scene", "Geometry_SegmentOverlapsAabb", enter_85CAD0},
-    {0x85DAD0, "auto_scene", "Matrix_OrthonormalizeFromRowYThenZ", enter_85DAD0},
+    {s32(game::exe::fn::other::BSP_Geometry_SegmentOverlapsAabb), "auto_scene", "Geometry_SegmentOverlapsAabb", enter_85CAD0},
+    {s32(game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ), "auto_scene", "Matrix_OrthonormalizeFromRowYThenZ", enter_85DAD0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -6,7 +6,7 @@
 namespace game::xscenece0e40_lc3 {
 
 namespace exe {
-inline s32 MeshObjectPool_Destroy(Word self) { return call<s32>(0xB72CE0, self); }
-inline s32 NativeModelPool_Destroy(Word self) { return call<s32>(0xB74690, self); }
+inline s32 MeshObjectPool_Destroy(Word self) { return call<s32>(game::exe::fn::models::BSP_MeshObjectPool_Destroy, self); }
+inline s32 NativeModelPool_Destroy(Word self) { return call<s32>(game::exe::fn::models::BSP_NativeModelPool_Destroy, self); }
 }
 }

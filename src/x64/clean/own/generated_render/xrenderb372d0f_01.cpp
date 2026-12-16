@@ -454,7 +454,7 @@ void ShaderBuilder_AppendPixelSystemFields(ShaderBuilder* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB372D0, "auto_render", "ShaderBuilder_AppendPixelSystemFields", GAME_MEMBER(ShaderBuilder_AppendPixelSystemFields)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendPixelSystemFields), "auto_render", "ShaderBuilder_AppendPixelSystemFields", GAME_MEMBER(ShaderBuilder_AppendPixelSystemFields)},
 };
 const bool installed = install(rows);
 }  // namespace

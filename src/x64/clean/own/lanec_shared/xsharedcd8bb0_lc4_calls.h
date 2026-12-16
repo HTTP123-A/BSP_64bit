@@ -5,12 +5,12 @@
 #include "xsharedcd8bb0_lc4_types.h"
 
 namespace game::xsharedcd8bb0_lc4 {
-constexpr u32 kText_PERF_GAME_RENDER = 0xD686F0;   // "PERF_GAME_RENDER"
-constexpr u32 kText_PERF_HITLINE = 0xD686E0;   // "PERF_HITLINE"
-inline s32& g_E15118 = global<s32>(0xE15118);
-inline s32& g_109DB10 = global<s32>(0x109DB10);
-inline s32& g_109DB14 = global<s32>(0x109DB14);
+constexpr u32 kText_PERF_GAME_RENDER = game::exe::var::text::PERF_GAME_RENDER;   // "PERF_GAME_RENDER"
+constexpr u32 kText_PERF_HITLINE = game::exe::var::text::PERF_HITLINE;   // "PERF_HITLINE"
+inline s32& g_E15118 = global<s32>(game::exe::var::data::data_E15118);
+inline s32& g_109DB10 = global<s32>(game::exe::var::data::data_109DB10);
+inline s32& g_109DB14 = global<s32>(game::exe::var::data::data_109DB14);
 namespace exe {
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 }
 }

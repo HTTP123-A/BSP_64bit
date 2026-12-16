@@ -98,7 +98,7 @@ void HudHintsScreen_Update(HudHintsScreen* self, float x1) {
                     callVirtual(self->largeGroup.get(), 13, {0});
                     exe::Game_SetHintPause(g_E188A8, 0);
                     self->timeLeft = 0.0f;
-                    exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
+                    exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
                     exe::AwardTracker_CopyActiveHintName(exe::AwardTracker_GetSingleton(0), &string);
                     s32 value3{};
                     if (!exe::NativeString_EqualsCStringInsensitive(&string, kText_BASICPLANE)) {
@@ -255,8 +255,8 @@ void HudOrderScreen_Enter(HudOrderScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x54E6B0, "auto_menu", "HudHintsScreen_Update", GAME_MEMBER(HudHintsScreen_Update)},
-    {0x5FAD70, "auto_menu", "HudOrderScreen_Enter", GAME_MEMBER(HudOrderScreen_Enter)},
+    {EXE_ROW(fn::menu::HudHintsScreen_Update), "auto_menu", "HudHintsScreen_Update", GAME_MEMBER(HudHintsScreen_Update)},
+    {EXE_ROW(fn::menu::HudOrderScreen_Enter), "auto_menu", "HudOrderScreen_Enter", GAME_MEMBER(HudOrderScreen_Enter)},
 };
 const bool installed = install(rows);
 }  // namespace

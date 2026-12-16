@@ -5,41 +5,41 @@
 #include "xai8fcd60e_types.h"
 
 namespace game::xai8fcd60e {
-constexpr u32 kTable_GunShotCommand = 0xCFE4F8;   // table of functions
-constexpr u32 kText_AngleChange = 0xD17F5C;   // "AngleChange"
-constexpr u32 kText_AngleDiffErrorRatio = 0xD17F0C;   // "AngleDiffErrorRatio"
-constexpr u32 kText_AngleErrMax = 0xD1802C;   // "AngleErrMax"
-constexpr u32 kText_AngleErrMin = 0xD17E38;   // "AngleErrMin"
-constexpr u32 kText_AnyTargetAccuracy = 0xD18004;   // "AnyTargetAccuracy"
-constexpr u32 kText_ApproachMulMax = 0xD17F78;   // "ApproachMulMax"
-constexpr u32 kText_ApproachMulMin = 0xD17F88;   // "ApproachMulMin"
-constexpr u32 kText_AttackDist = 0xD06EDC;   // "AttackDist"
-constexpr u32 kText_BulletThrowMul = 0xD17DF8;   // "BulletThrowMul"
-constexpr u32 kText_ConstAngleError = 0xD17EE8;   // "ConstAngleError"
-constexpr u32 kText_ContinuousFireTime = 0xD18050;   // "ContinuousFireTime"
-constexpr u32 kText_DeviationMul = 0xD17F68;   // "DeviationMul"
-constexpr u32 kText_Dist2AngleErrRatio = 0xD17EF8;   // "Dist2AngleErrRatio"
-constexpr u32 kText_ErrorDistIncFullTime = 0xD17F2C;   // "ErrorDistIncFullTime"
-constexpr u32 kText_ErrorDistIncStartTime = 0xD17F44;   // "ErrorDistIncStartTime"
-constexpr u32 kText_ErrorRangeMul = 0xD17FA4;   // "ErrorRangeMul"
-constexpr u32 kText_FireDelay = 0xD18044;   // "FireDelay"
-constexpr u32 kText_FireTargetAccuracy = 0xD18018;   // "FireTargetAccuracy"
-constexpr u32 kText_MaxErrorRadius = 0xD17FB4;   // "MaxErrorRadius"
-constexpr u32 kText_MinErrorMul = 0xD17F98;   // "MinErrorMul"
-inline Ref<Object_15>& g_E1999C = global<Ref<Object_15>>(0xE1999C);
-inline float& g_F876A4 = global<float>(0xF876A4);
+constexpr u32 kTable_GunShotCommand = game::exe::vtable::FlakOrder;   // table of functions
+constexpr u32 kText_AngleChange = game::exe::var::text::AngleChange;   // "AngleChange"
+constexpr u32 kText_AngleDiffErrorRatio = game::exe::var::text::AngleDiffErrorRatio;   // "AngleDiffErrorRatio"
+constexpr u32 kText_AngleErrMax = game::exe::var::text::AngleErrMax;   // "AngleErrMax"
+constexpr u32 kText_AngleErrMin = game::exe::var::text::AngleErrMin;   // "AngleErrMin"
+constexpr u32 kText_AnyTargetAccuracy = game::exe::var::text::AnyTargetAccuracy;   // "AnyTargetAccuracy"
+constexpr u32 kText_ApproachMulMax = game::exe::var::text::ApproachMulMax;   // "ApproachMulMax"
+constexpr u32 kText_ApproachMulMin = game::exe::var::text::ApproachMulMin;   // "ApproachMulMin"
+constexpr u32 kText_AttackDist = game::exe::var::text::AttackDist;   // "AttackDist"
+constexpr u32 kText_BulletThrowMul = game::exe::var::text::BulletThrowMul;   // "BulletThrowMul"
+constexpr u32 kText_ConstAngleError = game::exe::var::text::ConstAngleError;   // "ConstAngleError"
+constexpr u32 kText_ContinuousFireTime = game::exe::var::text::ContinuousFireTime;   // "ContinuousFireTime"
+constexpr u32 kText_DeviationMul = game::exe::var::text::DeviationMul;   // "DeviationMul"
+constexpr u32 kText_Dist2AngleErrRatio = game::exe::var::text::Dist2AngleErrRatio;   // "Dist2AngleErrRatio"
+constexpr u32 kText_ErrorDistIncFullTime = game::exe::var::text::ErrorDistIncFullTime;   // "ErrorDistIncFullTime"
+constexpr u32 kText_ErrorDistIncStartTime = game::exe::var::text::ErrorDistIncStartTime;   // "ErrorDistIncStartTime"
+constexpr u32 kText_ErrorRangeMul = game::exe::var::text::ErrorRangeMul;   // "ErrorRangeMul"
+constexpr u32 kText_FireDelay = game::exe::var::text::FireDelay;   // "FireDelay"
+constexpr u32 kText_FireTargetAccuracy = game::exe::var::text::FireTargetAccuracy;   // "FireTargetAccuracy"
+constexpr u32 kText_MaxErrorRadius = game::exe::var::text::MaxErrorRadius;   // "MaxErrorRadius"
+constexpr u32 kText_MinErrorMul = game::exe::var::text::MinErrorMul;   // "MinErrorMul"
+inline Ref<Object_15>& g_E1999C = global<Ref<Object_15>>(game::exe::var::data::data_E1999C);
+inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 namespace exe {
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaReference* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaReference*>(0xB67720, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline u32 RandomThreads_NextU32(Word self) { return callVia<u32>(k3_00BD2FC0, 0xBD2FC0, self); }
-inline float Vector3f_Length(Word self) { return callFloat(0x419440, self); }
-inline s32 Vector3f_TransformDirectionOptionalNormalize(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0042D0D0, 0x42D0D0, self, edx_, {a1, a2}); }
-inline s32 Direction_ToPitchYaw(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x521370, self, edx_, {a1}); }
-inline s32 GunBot_ClearFireTarget(Word self) { return callVia<s32>(k3_0072BD50, 0x72BD50, self); }
-inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(0x927F10, 0, {a1}); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaReference* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaReference*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline u32 RandomThreads_NextU32(Word self) { return callVia<u32>(k3_00BD2FC0, game::exe::fn::random::bits, self); }
+inline float Vector3f_Length(Word self) { return callFloat(game::exe::fn::other::BSP_Vector3f_Length, self); }
+inline s32 Vector3f_TransformDirectionOptionalNormalize(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0042D0D0, game::exe::fn::entity::intoWorld, self, edx_, {a1, a2}); }
+inline s32 Direction_ToPitchYaw(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::BSP_Direction_ToPitchYaw, self, edx_, {a1}); }
+inline s32 GunBot_ClearFireTarget(Word self) { return callVia<s32>(k3_0072BD50, game::exe::fn::weapons::BSP_GunBot_ClearFireTarget, self); }
+inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(game::exe::fn::entity::isComputerPlayer, 0, {a1}); }
 }
 }

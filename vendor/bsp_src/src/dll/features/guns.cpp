@@ -105,7 +105,7 @@ void Install() {
             for (int k = 0; k < guns32_ntierb_prolog; ++k)
                 if (guns32_tierb_prolog[k].fn == s.fn) pp = &guns32_tierb_prolog[k];
             static const Guns32Prolog axFire = {8, 8, {0x56, 0x8B, 0xF1, 0xE8, 0x48, 0xB9, 0xED, 0xFF}};   // ax 13/12: 84C4E0, whole body replaced, no trampoline needed
-            if (s.addr == 0x84C4E0) { if (!::liftlab::Force(0x84C4E0)) continue; pp = &axFire; }
+            if (s.addr == ::game::exe::fn::script::STGun_FireIfReady) { if (!::liftlab::Force(::game::exe::fn::script::STGun_FireIfReady)) continue; pp = &axFire; }
             if (!pp || pp->n < 5 || pp->n > 8) { Log("guns: fn %d %s tier B has no checked prologue - skipped", s.fn, s.name); ++skipped; continue; }
             if (memcmp(reinterpret_cast<const void*>(static_cast<uintptr_t>(s.addr)), pp->bytes, pp->n) != 0) {
                 Log("guns: fn %d %s: bytes at %08X are not the original - skipped", s.fn, s.name, s.addr);

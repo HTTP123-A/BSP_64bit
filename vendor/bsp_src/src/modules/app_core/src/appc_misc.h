@@ -21,9 +21,9 @@ u32 movcam_interp_init_78e370(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3, u32 a
 template <class E>
 u32 command_record_init_7f1000(E& e, u32 s, u32 a0, u32 ent) {
     e.w32(s, a0);
-    e.w32(s + 0xC, e.r32(0xF87574));
-    e.w32(s + 0x10, e.r32(0xF87578));
-    e.w32(s + 0x14, e.r32(0xF8757C));
+    e.w32(s + 0xC, e.r32(::game::exe::var::nowhere));
+    e.w32(s + 0x10, e.r32(::game::exe::var::data::data_F87578));
+    e.w32(s + 0x14, e.r32(::game::exe::var::data::data_F8757C));
     e.w16(s + 4, 0);
     e.w32(s + 8, ent);
     if (!ent) {
@@ -60,12 +60,12 @@ void release_timer_tick_9fa3a0(E& e, u32 s, u32 dtb) {
     const float t = st<R>((R)e.rf(s + 0x10) - (R)fbits(dtb));
     e.wf(s + 0x10, t);
     if (!(0.0f > t)) return;
-    if ((call_i(e, 0x7BB110, e.r32(s), {}) & 0xFF) == 0) return;
-    call_v(e, 0x7BBBA0, e.r32(s), {});
-    const double r = call_d(e, 0xBD2F10, 1, {x87copy(e.r32(s + 4)), x87copy(e.r32(s + 8))});
+    if ((call_i(e, ::game::exe::fn::other::BSP_Unit_CanReleaseOrdnance, e.r32(s), {}) & 0xFF) == 0) return;
+    call_v(e, ::game::exe::fn::planes::releaseOrdnance, e.r32(s), {});
+    const double r = call_d(e, ::game::exe::fn::random::between, 1, {x87copy(e.r32(s + 4)), x87copy(e.r32(s + 8))});
     const u32 u = e.r32(s);
     e.wf(s + 0x10, (float)r);
-    const u32 idx = e.r16(0xF876B8);
+    const u32 idx = e.r16(::game::exe::var::pictureParity);
     if (!e.r8(u + idx * 8u + 0x9C0)) e.w8(s + 0xD, 1);
 }
 
@@ -73,23 +73,23 @@ void release_timer_tick_9fa3a0(E& e, u32 s, u32 dtb) {
 template <class E>
 u32 spawnref_on_released_8f8700(E& e, u32 s, u32 obj) {
     if (obj != e.r32(s + 0x14)) return obj;
-    return call_i(e, 0x8F86B0, s, {});
+    return call_i(e, ::game::exe::fn::app::BSP_SpawnRefFrame_FreezeToMatrix, s, {});
 }
 
 // 00714FF0 CG_SingletonE19B8C_ScalarDelete (thiscall, (flags), ret 4) -> this
 template <class E>
 u32 singleton_e19b8c_delete_714ff0(E& e, u32 s, u32 flags) {
-    e.w32(0xE19B8C, 0);
-    e.w32(s, 0xCE3818);
-    if (flags & 1) call_v(e, 0xBF65AC, 0, {s});   // _free (cdecl)
+    e.w32(::game::exe::var::zoneDescResourceParser::keptAt, 0);
+    e.w32(s, ::game::exe::vtable::NoTable);
+    if (flags & 1) call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {s});   // _free (cdecl)
     return s;
 }
 
 // 0043F7B0 BSP_DeviceEntity_InitHealthAndParts (thiscall, ret 0)
 template <class E>
 u32 device_init_health_43f7b0(E& e, u32 s) {
-    call_v(e, 0x87BCC0, s, {});
-    const u32 r = call_i(e, 0x740FE0, e.r32(0xE1AEA0), {});
+    call_v(e, ::game::exe::fn::unitInstance::initHealthAndParts, s, {});
+    const u32 r = call_i(e, ::game::exe::fn::decalList::registerOwner, e.r32(::game::exe::var::ship::initModel), {});
     e.w32(s + 0x168, r);
     return r;
 }
@@ -100,10 +100,10 @@ template <class E>
 void keyframe_set_function_79c000(E& e, u32 s, u32 src) {
     const u32 d = s + 4;
     if (d == src) return;
-    call_v(e, 0x41DD40, d, {e.r32(src), 1});
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, d, {e.r32(src), 1});
     if (e.r32(src) == 0) return;
     const u32 n = e.r32(d), sp = e.r32(src + 4), dp = e.r32(d + 4);
-    call_v(e, 0xBF7680, 0, {dp, sp, n});   // _memcpy (cdecl)
+    call_v(e, ::game::exe::fn::other::memcpy, 0, {dp, sp, n});   // _memcpy (cdecl)
 }
 
 }  // namespace appc

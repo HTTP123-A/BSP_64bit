@@ -151,17 +151,17 @@ void BotTaskDogfight_SetTarget(BotTaskDogfight* self, Observer* observer) {
 }
 
 x32::Rep rows[] = {
-    {0x9A65F0, "auto_ai", "BotTaskDepthCharge_ShouldBreakOff", GAME_MEMBER(BotTaskDepthCharge_ShouldBreakOff)},
-    {0x9A6820, "auto_ai", "BotTaskDepthCharge_ConstructFromStream", GAME_MEMBER(BotTaskDepthCharge_ConstructFromStream)},
-    {0x9A68C0, "auto_ai", "BotTaskDepthCharge_DebugText", GAME_MEMBER(BotTaskDepthCharge_DebugText)},
-    {0x9A6970, "auto_ai", "BotTask_MakeDepthCharge", GAME_REGISTERS(BotTask_MakeDepthCharge)},
-    {0x9A69E0, "auto_ai", "BotTask_LoadDepthCharge", GAME_STDCALL(BotTask_LoadDepthCharge)},
-    {0x9A6A60, "auto_ai", "BotTaskDogfight_RegisterStateNames", GAME_MEMBER(BotTaskDogfight_RegisterStateNames)},
-    {0x9A6B70, "auto_ai", "BotApproachDogfight_GetTargetPoint", GAME_MEMBER(BotApproachDogfight_GetTargetPoint)},
-    {0x9A6B90, "auto_ai", "BotApproachDogfight_DestructBody", GAME_MEMBER(BotApproachDogfight_DestructBody)},
-    {0x9A6C10, "auto_ai", "BotApproachDogfight_Construct", GAME_MEMBER(BotApproachDogfight_Construct)},
-    {0x9A70E0, "auto_ai", "BotStateDogfightAttackRun_Construct", GAME_MEMBER(BotStateDogfightAttackRun_Construct)},
-    {0x9A7650, "auto_ai", "BotTaskDogfight_SetTarget", GAME_MEMBER(BotTaskDogfight_SetTarget)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_ShouldBreakOff), "auto_ai", "BotTaskDepthCharge_ShouldBreakOff", GAME_MEMBER(BotTaskDepthCharge_ShouldBreakOff)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDepthCharge_ConstructFromStream), "auto_ai", "BotTaskDepthCharge_ConstructFromStream", GAME_MEMBER(BotTaskDepthCharge_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_DebugText), "auto_ai", "BotTaskDepthCharge_DebugText", GAME_MEMBER(BotTaskDepthCharge_DebugText)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeDepthCharge), "auto_ai", "BotTask_MakeDepthCharge", GAME_REGISTERS(BotTask_MakeDepthCharge)},
+    {EXE_ROW(fn::ai::BotTask_LoadDepthCharge), "auto_ai", "BotTask_LoadDepthCharge", GAME_STDCALL(BotTask_LoadDepthCharge)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_RegisterStateNames), "auto_ai", "BotTaskDogfight_RegisterStateNames", GAME_MEMBER(BotTaskDogfight_RegisterStateNames)},
+    {EXE_ROW(fn::ai::BotApproachDogfight_GetTargetPoint), "auto_ai", "BotApproachDogfight_GetTargetPoint", GAME_MEMBER(BotApproachDogfight_GetTargetPoint)},
+    {EXE_ROW(fn::other::BSP_BotApproachDogfight_DestructBody), "auto_ai", "BotApproachDogfight_DestructBody", GAME_MEMBER(BotApproachDogfight_DestructBody)},
+    {EXE_ROW(fn::other::BSP_BotApproachDogfight_Construct), "auto_ai", "BotApproachDogfight_Construct", GAME_MEMBER(BotApproachDogfight_Construct)},
+    {EXE_ROW(fn::ai::BSP_BotStateDogfightAttackRun_Construct), "auto_ai", "BotStateDogfightAttackRun_Construct", GAME_MEMBER(BotStateDogfightAttackRun_Construct)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_SetTarget), "auto_ai", "BotTaskDogfight_SetTarget", GAME_MEMBER(BotTaskDogfight_SetTarget)},
 };
 extern "C" const x32::Fn k3a_009A6820 = GAME_MEMBER(BotTaskDepthCharge_ConstructFromStream); extern "C" void k3_009A6820(x32::Cpu& c) { k3a_009A6820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A6970 = GAME_REGISTERS(BotTask_MakeDepthCharge); extern "C" void k3_009A6970(x32::Cpu& c) { k3a_009A6970(c); }   // K3 direct target

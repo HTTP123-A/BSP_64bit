@@ -26,7 +26,7 @@ at664043:
     word14 = 0;
     word18 = esi;
     ecx = edi;
-    enter(c, entry - 0x18, 0x408120u, 0x66404Fu);  // LegacySboString_AssignSubstring
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_LegacySboString_AssignSubstring, game::exe::fn::other::STL_Copy_LegacySboString_00664030 + 0x1F);  // LegacySboString_AssignSubstring
     esi += 0x1Cu;
     edi += 0x1Cu;
     if (esi != ebx) goto at664043;
@@ -43,7 +43,7 @@ at66405F:
 }
 
 x32::Rep rows[] = {
-    {0x664030, "lanec_ships", "STL_Copy_LegacySboString", enter_664030},
+    {s32(game::exe::fn::other::STL_Copy_LegacySboString_00664030), "lanec_ships", "STL_Copy_LegacySboString", enter_664030},
 };
 const bool installed = install(rows);
 }  // namespace

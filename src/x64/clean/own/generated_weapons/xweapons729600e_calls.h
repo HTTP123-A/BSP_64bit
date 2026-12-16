@@ -4,11 +4,11 @@
 #include "xweapons729600e_types.h"
 
 namespace game::xweapons729600e {
-constexpr u32 kTable_GunBarrelTable = 0xCFDC0C;   // table of functions
-constexpr u32 kTable_GunShotDecision = 0xCFDEA0;   // table of functions
+constexpr u32 kTable_GunBarrelTable = game::exe::var::rdata::rdata_CFDC0C;   // table of functions
+constexpr u32 kTable_GunShotDecision = game::exe::vtable::ShotDecision;   // table of functions
 namespace exe {
-inline Object_4* operator_new(Word a1) { return call<Object_4*>(0xBF55BE, 0, {a1}); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline Object_4* operator_new(Word a1) { return call<Object_4*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }
 }

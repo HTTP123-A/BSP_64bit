@@ -71,18 +71,18 @@ void warn_report_9763e0_t(E& e, u32 m, u32 w) {
                 }
             } else {
                 call_v(e, vfn(e, x, 0), x, {1});
-                call_v(e, 0x96C220, lb, {it, lb, n});   // list::erase(out, {cont, node})
+                call_v(e, ::game::exe::fn::scene::function_96C220, lb, {it, lb, n});   // list::erase(out, {cont, node})
             }
             n = nx;
         }
     }
-    if (call_i(e, 0x96DBB0, m, {w + 4}) & 0xFF) {   // IsMessageIdKnown
+    if (call_i(e, ::game::exe::fn::other::BSP_WarningManager_IsMessageIdKnown, m, {w + 4}) & 0xFF) {   // IsMessageIdKnown
         call_v(e, vfn(e, w, 0xC), w, {});
         const u32 slot = e.local(4);
         e.w32(slot, w);
-        call_v(e, 0x9730C0, m + 0xE0, {slot});      // list push_back(const T&)
-        if (e.r32(w + 0x50) != 0 && (call_i(e, 0x5B71D0, e.r32(e.r32(G_APP) + 0xA4), {w + 0x14}) & 0xFF))
-            call_v(e, 0x974070, m, {w});              // ApplyWarning
+        call_v(e, ::game::exe::fn::mission::function_9730C0, m + 0xE0, {slot});      // list push_back(const T&)
+        if (e.r32(w + 0x50) != 0 && (call_i(e, ::game::exe::fn::sound::VoiceManager_CanPlay, e.r32(e.r32(G_APP) + 0xA4), {w + 0x14}) & 0xFF))
+            call_v(e, ::game::exe::fn::other::BSP_WarningManager_ApplyWarning, m, {w});              // ApplyWarning
     } else {
         // exe: 4254B0(fmt D1B51C, [w+8] or F8A0C8) no-op log
         call_v(e, vfn(e, w, 0), w, {1});
@@ -111,8 +111,8 @@ void warn_report_new_unit_977cd0(E& e, u32 m, u32 side) {
         const i32 ls = (i32)e.r32(e.r32(G_GAME) + 0x18EC);
         if (ls >= 0 && ls <= 7 && e.rf(G_TIME) > 4.0f && side == (u32)ls) {   // comiss [CE3D34] = 4.0f
             const u32 o = call_i(e, G_NEW, 0, {0x6C});
-            const u32 w = o ? call_i(e, 0x9756A0, o, {}) : 0u;   // Warning_ConstructNewUnit
-            call_v(e, 0x9763E0, m, {w});                          // Report
+            const u32 w = o ? call_i(e, ::game::exe::fn::other::BSP_Warning_ConstructNewUnit, o, {}) : 0u;   // Warning_ConstructNewUnit
+            call_v(e, ::game::exe::fn::mission::reportWarning, m, {w});                          // Report
         }
     }
     if (cs) {
@@ -128,7 +128,7 @@ void warn_report_hit_feedback_96ef60_t(E& e, u32 m, u32 a1, u32 a2) {
     const u32 k = (a1 & 0xFF) ? 1u : 2u;
     e.w32(m + 0x178, k);
     if (a2 & 0xFF) {
-        call_v(e, 0x96E8F0, m, {});   // PostFriendlyFireText
+        call_v(e, ::game::exe::fn::menu::WarningManager_PostFriendlyFireText, m, {});   // PostFriendlyFireText
         return;
     }
     if (e.r32(m + 0x180) != 0 || k != 2) return;
@@ -136,12 +136,12 @@ void warn_report_hit_feedback_96ef60_t(E& e, u32 m, u32 a1, u32 a2) {
     e.wf(m + 0x17C, st<R>((R)0.25 + (R)e.rf(G_TIME)));
     const u32 mk = e.local_mark();
     const u32 str = e.local(8), col = e.local(16);
-    const u32 r = call_i(e, 0x41E870, str, {0xD1B0E8});   // NativeString_Assign(const char*)
-    e.w32(col, 0x3F666666);                                // {0.9, 0.9, 0.9, 1.0} ([CE3860], [D7A24C])
-    e.w32(col + 4, 0x3F666666);
-    e.w32(col + 8, 0x3F666666);
+    const u32 r = call_i(e, ::game::exe::fn::other::BSP_NativeString_Assign, str, {::game::exe::var::text::ingame_warning_ineffective});   // NativeString_Assign(const char*)
+    e.w32(col, ::game::exe::floatBits(0.9f));                                // {0.9, 0.9, 0.9, 1.0} ([CE3860], [D7A24C])
+    e.w32(col + 4, ::game::exe::floatBits(0.9f));
+    e.w32(col + 8, ::game::exe::floatBits(0.9f));
     e.w32(col + 12, 0x3F800000);
-    call_v(e, 0x682990, e.r32(e.r32(G_APP) + 0xC4), {r, col, 1});   // HudWarningScreen_ShowSecondText
+    call_v(e, ::game::exe::fn::hud::BSP_HudWarningScreen_ShowSecondText, e.r32(e.r32(G_APP) + 0xC4), {r, col, 1});   // HudWarningScreen_ShowSecondText
     const u32 p = e.r32(str + 4);
     if (p) {
         const u32 pool = call_i(e, G_POOL_GET, 0, {});
@@ -162,8 +162,8 @@ void warning_activate_ent_97f970(E& e, u32 s, u32 entoff, bool kill) {
     e.w32(s + 0xC, 1);
     e.w32(s + 0x10, e.r32(G_TIME));
     const u32 wm = e.r32(G_WARNMGR);
-    const u32 key = call_i(e, 0x8EC460, wm + 0x108, {s + 4});
-    const u32 v = call_i(e, 0x979B50, wm, {key});
+    const u32 key = call_i(e, ::game::exe::fn::mission::variantsOf, wm + 0x108, {s + 4});
+    const u32 v = call_i(e, ::game::exe::fn::mission::pickVariant, wm, {key});
     const u32 mk = e.local_mark();
     const u32 str = e.local(8);
     e.w32(str, 0);
@@ -172,17 +172,17 @@ void warning_activate_ent_97f970(E& e, u32 s, u32 entoff, bool kill) {
         call_v(e, G_STR_RESIZE, str, {e.r32(v), 1});
         if (e.r32(v)) call_v(e, G_MEMCPY, 0, {e.r32(str + 4), e.r32(v + 4), e.r32(str)});
     }
-    call_v(e, 0x97D650, e.r32(G_WARNMGR), {str, e.r32(s + entoff)});   // Warning_ResolveEntitySoundKeys
+    call_v(e, ::game::exe::fn::mission::nameOfUnitVoice, e.r32(G_WARNMGR), {str, e.r32(s + entoff)});   // Warning_ResolveEntitySoundKeys
     bool add = true;
     if (kill) {
         const u32 ent = e.r32(s + 0x6C);
         if (ent) {
             const u32 g = e.r32(G_GAME);
             const u32 pl = e.r32(g + 0x18CC + 4 * e.r32(g + 0x18EC));
-            if (call_x(e, 0x803CE0, e.r32(pl + 0x28), ent, {}) == 2) add = false;   // Recon_RelationIfIdentified
+            if (call_x(e, ::game::exe::fn::side::relation, e.r32(pl + 0x28), ent, {}) == 2) add = false;   // Recon_RelationIfIdentified
         }
     }
-    if (add) call_v(e, 0x976B00, s, {str});   // Warning_AddMessage
+    if (add) call_v(e, ::game::exe::fn::mission::addClip, s, {str});   // Warning_AddMessage
     if (e.r32(str + 4)) {
         const u32 pool = call_i(e, G_POOL_GET, 0, {});
         call_v(e, G_POOL_RET, pool, {e.r32(str + 4), e.r32(str) + 1, 1});
@@ -193,8 +193,8 @@ void warning_activate_ent_97f970(E& e, u32 s, u32 entoff, bool kill) {
 // 00975AC0 MessageWarning_ConstructWithId(const NativeString*) ret 4 -> eax = self
 template <class E>
 u32 message_warning_ctor_975ac0(E& e, u32 s, u32 src) {
-    call_v(e, 0x973A90, s, {});   // Warning_ConstructBase
-    e.w32(s, 0xD1B4D4);
+    call_v(e, ::game::exe::fn::other::BSP_Warning_ConstructBase, s, {});   // Warning_ConstructBase
+    e.w32(s, ::game::exe::var::rdata::rdata_D1B4D4);
     const u32 d = s + 4;
     if (d != src) {
         call_v(e, G_STR_RESIZE, d, {e.r32(src), 1});
@@ -220,7 +220,7 @@ void recon_sensor_pass_806840(E& e, u32 s, u32 la, u32 lb) {
                     const u32 obj = e.r32(e.r32(n2 + 8) + 4);
                     if (call_i(e, vfn(e, obj, 0x5C), obj, {5}) & 0xFF) {   // IsKindOf(5)
                         const u32 o2 = e.r32(e.r32(n2 + 8) + 4);
-                        any |= call_x(e, 0x8048A0, o2, u, {0xFF, fcopy(e.r32(s + 0x30)), out}) & 0xFF;
+                        any |= call_x(e, ::game::exe::fn::planes::Recon_EvaluateSensors, o2, u, {0xFF, fcopy(e.r32(s + 0x30)), out}) & 0xFF;
                         if (e.rf(out) > fbits(best)) {
                             best = e.r32(out);
                             best_ent = o2;
@@ -229,9 +229,9 @@ void recon_sensor_pass_806840(E& e, u32 s, u32 la, u32 lb) {
                 }
                 if (any) {
                     const u32 u2 = e.r32(e.r32(nd + 8) + 4);
-                    call_v(e, 0x805AF0, e.r32(s + 0x28) * 0x34 + u2 + 0x1E8, {fcopy(best), 1, best_ent});
+                    call_v(e, ::game::exe::fn::ship::seeUnit, e.r32(s + 0x28) * 0x34 + u2 + 0x1E8, {fcopy(best), 1, best_ent});
                 } else {
-                    call_v(e, 0x805BE0, e.r32(s + 0x28) * 0x34 + e.r32(e.r32(nd + 8) + 4) + 0x1E8, {});
+                    call_v(e, ::game::exe::fn::other::BSP_Recon_ResetDetection, e.r32(s + 0x28) * 0x34 + e.r32(e.r32(nd + 8) + 4) + 0x1E8, {});
                 }
             }
         }
@@ -247,23 +247,23 @@ template <class E>
 void recon_publish_slot_table_806b10(E& e, u32 s, u32 L) {
     const u32 mk = e.local_mark();
     const u32 A = e.local(8), B = e.local(8);
-    call_v(e, 0x6B8190, L, {0xCE74A0});                 // PushGlobalTableIfNil
-    call_v(e, 0x803750, A, {L, e.r32(s + 0x28)});      // ReconTableScope_ConstructIndexed
-    static const u32 names[4] = {0xD08E64, 0xD08E60, 0xCE5604, 0xCEB808};
+    call_v(e, ::game::exe::fn::script::BSP_LuaInstance_PushGlobalTableIfNil, L, {::game::exe::var::text::recon});                 // PushGlobalTableIfNil
+    call_v(e, ::game::exe::fn::other::BSP_ReconTableScope_ConstructIndexed, A, {L, e.r32(s + 0x28)});      // ReconTableScope_ConstructIndexed
+    static constexpr u32 names[4] = {::game::exe::var::text::enemy_D08E64, ::game::exe::var::text::own_D08E60, ::game::exe::var::text::neutral, ::game::exe::var::text::unknown};
     static const u32 offs[4] = {0xDE4, 0xDD8, 0xDF0, 0xDFC};
     static const u32 flags[4] = {1, 0, 1, 1};
-    for (int i = 0; i < 4; ++i) call_v(e, 0x6B8390, L, {names[i]});   // SetFieldNil
-    call_x(e, 0xA673E0, e.r32(e.r32(A + 4) + 4), 0xFFFFFFFEu, {}, RET_VOID);
-    call_v(e, 0x6B8210, L, {});                         // PopTable
-    call_v(e, 0x6B8190, L, {0xCE74A0});
-    call_v(e, 0x803750, B, {L, e.r32(s + 0x28)});
+    for (int i = 0; i < 4; ++i) call_v(e, ::game::exe::fn::script::LuaInstance_SetFieldNil, L, {names[i]});   // SetFieldNil
+    call_x(e, ::game::exe::fn::other::fn_A673E0, e.r32(e.r32(A + 4) + 4), uint32_t(-2), {}, RET_VOID);
+    call_v(e, ::game::exe::fn::script::BSP_LuaInstance_PopTable, L, {});                         // PopTable
+    call_v(e, ::game::exe::fn::script::BSP_LuaInstance_PushGlobalTableIfNil, L, {::game::exe::var::text::recon});
+    call_v(e, ::game::exe::fn::other::BSP_ReconTableScope_ConstructIndexed, B, {L, e.r32(s + 0x28)});
     for (int i = 0; i < 4; ++i) {
-        call_v(e, 0x8037D0, A, {L, names[i]});          // ReconTableScope_ConstructNamed
-        call_v(e, 0x805D90, s, {L, s + offs[i], flags[i]});   // PublishRelationCategories
-        call_x(e, 0xA673E0, e.r32(e.r32(A + 4) + 4), 0xFFFFFFFEu, {}, RET_VOID);
+        call_v(e, ::game::exe::fn::other::BSP_ReconTableScope_ConstructNamed, A, {L, names[i]});          // ReconTableScope_ConstructNamed
+        call_v(e, ::game::exe::fn::other::BSP_Recon_PublishRelationCategories, s, {L, s + offs[i], flags[i]});   // PublishRelationCategories
+        call_x(e, ::game::exe::fn::other::fn_A673E0, e.r32(e.r32(A + 4) + 4), uint32_t(-2), {}, RET_VOID);
     }
-    call_x(e, 0xA673E0, e.r32(e.r32(B + 4) + 4), 0xFFFFFFFEu, {}, RET_VOID);
-    call_v(e, 0x6B8210, L, {});
+    call_x(e, ::game::exe::fn::other::fn_A673E0, e.r32(e.r32(B + 4) + 4), uint32_t(-2), {}, RET_VOID);
+    call_v(e, ::game::exe::fn::script::BSP_LuaInstance_PopTable, L, {});
     e.local_release(mk);
 }
 
@@ -276,15 +276,15 @@ void powerup_names_table_8eab00(E& e, u32 s, u32 a1, u32 L) {
     e.w32(vec + 4, 0);
     e.w32(vec + 8, 0);
     e.w32(vec + 12, 0);
-    call_v(e, 0x8EA0C0, s, {a1, vec});   // ListReadyItems
-    call_v(e, 0xB67930, L, {obj});       // LuaObject_NewTable
+    call_v(e, ::game::exe::fn::powerUpManager::listReadyItems, s, {a1, vec});   // ListReadyItems
+    call_v(e, ::game::exe::fn::luaObject::newTable, L, {obj});       // LuaObject_NewTable
     for (u32 i = 0;; ++i) {
         const u32 f = e.r32(vec + 4);
         if (!f || i >= (u32)((i32)(e.r32(vec + 8) - f) >> 2)) break;
         const u32 it = e.r32(f + 4 * i);
-        call_v(e, 0xB672F0, obj, {i + 1, e.r32(it + 4)});   // SetLStringAtIndex
+        call_v(e, ::game::exe::fn::luaObject::setLStringAtIndex, obj, {i + 1, e.r32(it + 4)});   // SetLStringAtIndex
     }
-    call_v(e, 0xB67700, obj, {});        // LuaObject_Destruct
+    call_v(e, ::game::exe::fn::lua::end, obj, {});        // LuaObject_Destruct
     const u32 f = e.r32(vec + 4);
     if (f) call_v(e, G_FREE, 0, {f});
     e.local_release(mk);
@@ -299,19 +299,19 @@ void powerup_remove_bound_8e8a30(E& e, u32 s, u32 key) {
         for (u32 n = e.r32(e.r32(L + 4)); n != e.r32(L + 4); n = e.r32(n)) {
             if (e.r32(n + 0x10) != key) continue;
             const u32 it = n + 8;
-            call_v(e, 0x8E6230, it, {});   // PowerupItem_ReleaseModifiers
+            call_v(e, ::game::exe::fn::units::endModifiers, it, {});   // PowerupItem_ReleaseModifiers
             if (e.r32(e.r32(G_GAME) + 0x1FE4) == 1) {
                 const u32 mk = e.local_mark();
                 const u32 msg = e.local(0x30);
-                const u32 mm = call_i(e, 0x8E6E00, msg, {i, it, 2, e.r32(e.r32(it + 8) + 4), 0});   // SessionMessage67
-                call_v(e, 0x76A9F0, e.r32(G_GAME) + 0x1EF0, {mm, 0});
-                e.w32(msg, 0xD0366C);
+                const u32 mm = call_i(e, ::game::exe::fn::mission::messagePowerup, msg, {i, it, 2, e.r32(e.r32(it + 8) + 4), 0});   // SessionMessage67
+                call_v(e, ::game::exe::fn::mission::sendToAll, e.r32(G_GAME) + 0x1EF0, {mm, 0});
+                e.w32(msg, ::game::exe::vtable::MessagePowerup);
                 const u32 sp = e.r32(msg + 0x20);
                 if (sp) {
                     const u32 pool = call_i(e, G_POOL_GET, 0, {});
                     call_v(e, G_POOL_RET, pool, {sp, e.r32(msg + 0x1C) + 1, 1});
                 }
-                e.w32(msg, 0xCE4974);
+                e.w32(msg, ::game::exe::vtable::Message);
                 e.local_release(mk);
             }
             if (e.r32(e.r32(it + 4) + 8) == 2) {
@@ -340,7 +340,7 @@ void powerup_remove_bound_8e8a30(E& e, u32 s, u32 key) {
             const u32 app = e.r32(G_APP);
             if (app) {
                 const u32 sc = e.r32(app + 0xC0);
-                if (e.r8(sc + 5)) call_v(e, 0x61B0F0, sc, {});   // HudPowerupManagerScreen_RebuildLists
+                if (e.r8(sc + 5)) call_v(e, ::game::exe::fn::powerups::refresh, sc, {});   // HudPowerupManagerScreen_RebuildLists
             }
             return;
         }
@@ -391,7 +391,7 @@ u32 wm_channel(E& e, u32 m, const WmDisp& d, u32 name, u32 nlen) {
     call_v(e, G_STR_RESIZE, d.S, {nlen, 1});
     const u32 p = e.r32(d.S + 4), n = e.r32(d.S);
     if (p) call_v(e, G_MEMCPY, 0, {p, name, n + 1});
-    const u32 ch = call_i(e, 0x980150, m + 0xF8, {d.S});   // ChannelIndex
+    const u32 ch = call_i(e, ::game::exe::fn::mission::listenersOf, m + 0xF8, {d.S});   // ChannelIndex
     if (p) {
         const u32 pool = call_i(e, G_POOL_GET, 0, {});
         call_v(e, G_POOL_RET, pool, {p, n + 1, 1});
@@ -407,7 +407,7 @@ void wm_vec_zero(E& e, u32 v) {
 template <class E>
 void wm_cond_push(E& e, const WmDisp& d, u32 obj) {
     e.w32(d.tmp, obj);
-    call_v(e, 0x975EA0, d.V, {d.tmp});   // vector<Condition*>::push_back
+    call_v(e, ::game::exe::fn::other::fn_975EA0, d.V, {d.tmp});   // vector<Condition*>::push_back
 }
 // new(8) {vt, u32 value}
 template <class E>
@@ -424,7 +424,7 @@ template <class E>
 void wm_cond_unit(E& e, const WmDisp& d, u32 ent) {
     const u32 o = call_i(e, G_NEW, 0, {8});
     if (o) {
-        e.w32(o, 0xD1AF24);
+        e.w32(o, ::game::exe::var::rdata::rdata_D1AF24);
         e.w16(o + 4, ent ? e.r16(ent + 0x174) : (u16)0);
     }
     wm_cond_push(e, d, o);
@@ -432,7 +432,7 @@ void wm_cond_unit(E& e, const WmDisp& d, u32 ent) {
 template <class E>
 void wm_eval_and_free_conds(E& e, u32 m, u32 ch, const WmDisp& d) {
     wm_vec_zero(e, d.R);
-    call_v(e, 0x97B8C0, m, {ch, d.V, d.R});   // WarningChannel_Evaluate
+    call_v(e, ::game::exe::fn::script::BSP_WarningChannel_Evaluate, m, {ch, d.V, d.R});   // WarningChannel_Evaluate
     for (u32 i = 0;; ++i) {
         const u32 f = e.r32(d.V + 4);
         if (!f || i >= (u32)((i32)(e.r32(d.V + 8) - f) >> 2)) break;
@@ -463,19 +463,19 @@ u32 wm_args_new(E& e) {
 template <class E>
 void wm_arg(E& e, const WmDisp& d, u32 av, u32 ctor, u32 v) {
     call_v(e, ctor, d.var, {v});
-    call_v(e, 0x6EDF00, av, {d.var});   // LuaVariantVector_PushBack
-    call_v(e, 0x884AF0, d.var, {});     // variant_destruct
+    call_v(e, ::game::exe::fn::luaVariantVector::pushBack, av, {d.var});   // LuaVariantVector_PushBack
+    call_v(e, ::game::exe::fn::other::variant_destruct_00884af0, d.var, {});     // variant_destruct
 }
 template <class E>
 void wm_call_lua(E& e, u32 m, const WmDisp& d, u32 av) {
     for (u32 i = 0;; ++i) {
         const u32 f = e.r32(d.R + 4);
         if (!f || i >= (u32)((i32)(e.r32(d.R + 8) - f) >> 3)) break;
-        call_v(e, 0x887E50, e.r32(e.r32(G_GAME) + 0x1A08), {0, f + 8 * i, av, 0, 0xFFFFFFFFu});
+        call_v(e, ::game::exe::fn::menu::callLua, e.r32(e.r32(G_GAME) + 0x1A08), {0, f + 8 * i, av, 0, 0xFFFFFFFFu});
     }
     if (av) {
-        call_v(e, 0x6B88E0, av, {0});            // LuaVariantVector_Resize(0)
-        call_v(e, 0xBF6989, 0, {e.r32(av)});    // free (cdecl)
+        call_v(e, ::game::exe::fn::script::BSP_LuaVariantVector_Resize, av, {0});            // LuaVariantVector_Resize(0)
+        call_v(e, ::game::exe::fn::crt::free, 0, {e.r32(av)});    // free (cdecl)
         call_v(e, G_FREE, 0, {av});
     }
     e.w8(m + 0x105, 1);
@@ -507,18 +507,18 @@ void wm_disp_stock_984eb0(E& e, u32 m, u32 a1, u32 a2, u32 a3) {
     const WmDisp d = wm_disp_locals(e);
     e.w8(m + 0x104, 0);
     e.w8(m + 0x105, 0);
-    const u32 ch = wm_channel(e, m, d, 0xCF86B8, 5);
+    const u32 ch = wm_channel(e, m, d, ::game::exe::var::text::stock, 5);
     if (e.r32(ch + 8)) {
         wm_vec_zero(e, d.V);
         wm_cond_unit(e, d, a1);
-        wm_cond_u32(e, d, 0xD1AF2C, a2);
-        wm_cond_u32(e, d, 0xD1AF2C, a3);
+        wm_cond_u32(e, d, ::game::exe::var::rdata::rdata_D1AF2C, a2);
+        wm_cond_u32(e, d, ::game::exe::var::rdata::rdata_D1AF2C, a3);
         wm_eval_and_free_conds(e, m, ch, d);
         if (wm_results(e, d)) {
             const u32 av = wm_args_new(e);
-            wm_arg(e, d, av, 0x884A90, a1);
-            wm_arg(e, d, av, 0x884A00, a2);
-            wm_arg(e, d, av, 0x884A00, a3);
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_entity_00884a90, a1);
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_int_00884a00, a2);
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_int_00884a00, a3);
             wm_call_lua(e, m, d, av);
         }
         wm_disp_cleanup(e, d);
@@ -538,24 +538,24 @@ void wm_disp_zone_983f50(E& e, u32 m, u32 a1, u32 a2, u32 a3) {
     const u32 sv = e.local(8);
     e.w8(m + 0x104, 0);
     e.w8(m + 0x105, 0);
-    const u32 ch = wm_channel(e, m, d, 0xD1B884, 4);
+    const u32 ch = wm_channel(e, m, d, ::game::exe::var::text::zone, 4);
     if (e.r32(ch + 8)) {
         wm_vec_zero(e, d.V);
         wm_cond_unit(e, d, a1);
         const u32 o = call_i(e, G_NEW, 0, {0xC});
         u32 rec = 0;
         if (o) {
-            call_v(e, 0x426060, sv, {a2});                                   // NativeString_CopyConstruct
-            rec = call_i(e, 0x96DC00, o, {e.r32(sv), e.r32(sv + 4)});        // WarningEventRecord_Construct(str)
+            call_v(e, ::game::exe::fn::other::BSP_NativeString_CopyConstruct, sv, {a2});                                   // NativeString_CopyConstruct
+            rec = call_i(e, ::game::exe::fn::other::BSP_WarningEventRecord_Construct, o, {e.r32(sv), e.r32(sv + 4)});        // WarningEventRecord_Construct(str)
         }
         wm_cond_push(e, d, rec);
-        wm_cond_u32(e, d, 0xD1AF34, a3 & 0xFF);
+        wm_cond_u32(e, d, ::game::exe::var::rdata::rdata_D1AF34, a3 & 0xFF);
         wm_eval_and_free_conds(e, m, ch, d);
         if (wm_results(e, d)) {
             const u32 av = wm_args_new(e);
-            wm_arg(e, d, av, 0x884A90, a1);
-            wm_arg(e, d, av, 0x884FC0, a2);
-            wm_arg(e, d, av, 0x884A30, a3);
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_entity_00884a90, a1);
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_string_00884fc0, a2);
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_bool_00884a30, a3);
             wm_call_lua(e, m, d, av);
         }
         wm_disp_cleanup(e, d);
@@ -575,16 +575,16 @@ void wm_disp_exit_zone_982120(E& e, u32 m, u32 a1, u32 a2) {
     const WmDisp d = wm_disp_locals(e);
     e.w8(m + 0x104, 0);
     e.w8(m + 0x105, 0);
-    const u32 ch = wm_channel(e, m, d, 0xD19074, 8);
+    const u32 ch = wm_channel(e, m, d, ::game::exe::var::text::exitzone, 8);
     if (e.r32(ch + 8)) {
         wm_vec_zero(e, d.V);
         wm_cond_unit(e, d, ent);
-        wm_cond_u32(e, d, 0xD1AF34, a2 & 0xFF);
+        wm_cond_u32(e, d, ::game::exe::var::rdata::rdata_D1AF34, a2 & 0xFF);
         wm_eval_and_free_conds(e, m, ch, d);
         if (wm_results(e, d)) {
             const u32 av = wm_args_new(e);
-            wm_arg(e, d, av, 0x884A90, ent);
-            wm_arg(e, d, av, 0x884A30, a2);
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_entity_00884a90, ent);
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_bool_00884a30, a2);
             wm_call_lua(e, m, d, av);
         }
         wm_disp_cleanup(e, d);
@@ -595,14 +595,14 @@ void wm_disp_exit_zone_982120(E& e, u32 m, u32 a1, u32 a2) {
             e.r8(ent + 0x60) == 0 && e.r8(ent + 0x5E) == 0) {
             const u32 slot = e.local(4);
             e.w32(slot, ent);
-            const u32 p = call_i(e, 0x77EDF0, m + 0xD4, {slot});   // map<Unit*, u8>::operator[]
+            const u32 p = call_i(e, ::game::exe::fn::role::toBeShown, m + 0xD4, {slot});   // map<Unit*, u8>::operator[]
             if (e.r8(p) == 0) {
                 const u32 g = e.r32(G_GAME);
                 const u32 pl = e.r32(g + 0x18CC + 4 * e.r32(g + 0x18EC));
                 if (e.r32(ent + 0x54) == e.r32(pl + 0x28) && (a2 & 0xFF) == 0) {
                     const u32 o = call_i(e, G_NEW, 0, {0x84});
-                    const u32 w = o ? call_i(e, 0x975340, o, {ent, 0}) : 0u;   // ExitZoneWarning_Construct
-                    call_v(e, 0x9763E0, m, {w});                                 // Report
+                    const u32 w = o ? call_i(e, ::game::exe::fn::other::BSP_ExitZoneWarning_Construct, o, {ent, 0}) : 0u;   // ExitZoneWarning_Construct
+                    call_v(e, ::game::exe::fn::mission::reportWarning, m, {w});                                 // Report
                 }
             }
         }
@@ -626,12 +626,12 @@ void wm_disp_fire_983780(E& e, u32 m, u32 a1, u32 a2, u32 name) {
     if (e.r32(ch + 8)) {
         wm_vec_zero(e, d.V);
         wm_cond_unit(e, d, a1);
-        wm_cond_u32(e, d, 0xD1AF3C, a2);   // movss copy: exact bits
+        wm_cond_u32(e, d, ::game::exe::var::rdata::rdata_D1AF3C, a2);   // movss copy: exact bits
         wm_eval_and_free_conds(e, m, ch, d);
         if (wm_results(e, d)) {
             const u32 av = wm_args_new(e);
-            wm_arg(e, d, av, 0x884A90, a1);
-            wm_arg(e, d, av, 0x8849D0, fcopy(a2));   // FLD/FSTP dword: sNaN quiet
+            wm_arg(e, d, av, ::game::exe::fn::other::variant_construct_entity_00884a90, a1);
+            wm_arg(e, d, av, ::game::exe::fn::mixed::variant_construct_number, fcopy(a2));   // FLD/FSTP dword: sNaN quiet
             wm_call_lua(e, m, d, av);
         }
         wm_disp_cleanup(e, d);
@@ -642,20 +642,20 @@ void wm_disp_fire_983780(E& e, u32 m, u32 a1, u32 a2, u32 name) {
             e.r8(a1 + 0x60) == 0 && e.r8(a1 + 0x5E) == 0) {
             const u32 slot = e.local(4);
             e.w32(slot, a1);
-            const u32 p = call_i(e, 0x77EDF0, m + 0xD4, {slot});
+            const u32 p = call_i(e, ::game::exe::fn::role::toBeShown, m + 0xD4, {slot});
             if (e.r8(p) == 0) {
                 bool mine;
-                if (call_i(e, vfn(e, a1, 0x5C), a1, {0xF}) & 0xFF) mine = e.r32(a1 + 0x9D4) == e.r32(0xE188D8);
-                else mine = a1 == e.r32(0xE188D8);
+                if (call_i(e, vfn(e, a1, 0x5C), a1, {0xF}) & 0xFF) mine = e.r32(a1 + 0x9D4) == e.r32(::game::exe::var::playerObject);
+                else mine = a1 == e.r32(::game::exe::var::playerObject);
                 if (mine) {
                     const u32 o = call_i(e, G_NEW, 0, {0x84});
                     u32 w = 0;
                     const u32 str = e.local(8);
                     if (o) {
-                        call_v(e, 0x41E870, str, {name});              // NativeString_Assign
-                        w = call_i(e, 0x974150, o, {a1, str});         // EntityWarning_ConstructWithId
+                        call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, str, {name});              // NativeString_Assign
+                        w = call_i(e, ::game::exe::fn::other::BSP_EntityWarning_ConstructWithId, o, {a1, str});         // EntityWarning_ConstructWithId
                     }
-                    call_v(e, 0x9763E0, m, {w});
+                    call_v(e, ::game::exe::fn::mission::reportWarning, m, {w});
                     if (o && e.r32(str + 4)) {
                         const u32 pool = call_i(e, G_POOL_GET, 0, {});
                         call_v(e, G_POOL_RET, pool, {e.r32(str + 4), e.r32(str) + 1, 1});
@@ -680,7 +680,7 @@ void spawn_drain_94c490_t(E& e, u32 s) {
     if (e.r32(G_GAME) == 0) return;
     if (e.r32(e.r32(G_GAME) + 0x1FE4) == 2) return;
     const float t = fbits(fcopy(e.r32(G_TIME)));
-    const u32 cfg = call_i(e, 0x432650, 0, {});   // GlobalConfig_GetSingleton
+    const u32 cfg = call_i(e, ::game::exe::fn::score::settings, 0, {});   // GlobalConfig_GetSingleton
     const double sum = xadd<R>((double)e.rf(cfg + 0x2DC), (double)e.rf(s + 0xC));
     if (sum > (double)t) return;
     const u32 mk = e.local_mark();
@@ -700,25 +700,25 @@ void spawn_drain_94c490_t(E& e, u32 s) {
     if (!node) node = e.r32(e.r32(s + 4));
     const u32 r = e.r32(node + 8);
     e.w32(rslot, r);
-    call_v(e, 0x9439B0, s, {out, s, node});   // list::erase(out, {cont, node})
+    call_v(e, ::game::exe::fn::scene::fn_9439B0, s, {out, s, node});   // list::erase(out, {cont, node})
     e.w32(s + 0xC, e.r32(G_TIME));
-    call_v(e, 0x94A140, r, {});                // SpawnRequest_SolvePlacement
+    call_v(e, ::game::exe::fn::other::BSP_SpawnRequest_SolvePlacement, r, {});                // SpawnRequest_SolvePlacement
     if (e.r8(r + 0xC0) == 0) {
-        call_v(e, 0x9478B0, s, {rslot});       // RequeueRequest(&r)
+        call_v(e, ::game::exe::fn::mission::SpawnManager_RequeueRequest, s, {rslot});       // RequeueRequest(&r)
         e.local_release(mk);
         return;
     }
     {
         const u32 g = e.r32(G_GAME);
-        if (e.r32(g + 0x1FE4) == 1 && e.r8(g + 0x218C) == 0 && call_i(e, 0x4BCA50, g, {}) <= 3) {
+        if (e.r32(g + 0x1FE4) == 1 && e.r8(g + 0x218C) == 0 && call_i(e, ::game::exe::fn::session::gameMode, g, {}) <= 3) {
             const u32 va = rslot, vb = it2;   // two std::vector locals {?, first, last, end}
             wm_vec_zero(e, va);
             wm_vec_zero(e, vb);
-            call_v(e, 0x947BC0, msg, {e.r32(r + 0x80), va, 0, 0, vb, vb, 0});   // spawn_message_construct
+            call_v(e, ::game::exe::fn::other::spawn_message_construct_00947bc0, msg, {e.r32(r + 0x80), va, 0, 0, vb, vb, 0});   // spawn_message_construct
             e.w32(msg + 0x58, e.r32(r + 0x7C));
-            call_v(e, 0x76A9F0, e.r32(G_GAME) + 0x1EF0, {msg, 0});
-            call_v(e, 0x766DA0, msg, {});   // SessionMessage66_Destroy
-            call_v(e, 0x41CB90, vb, {});
+            call_v(e, ::game::exe::fn::mission::sendToAll, e.r32(G_GAME) + 0x1EF0, {msg, 0});
+            call_v(e, ::game::exe::fn::network::BSP_SessionMessage66_Destroy, msg, {});   // SessionMessage66_Destroy
+            call_v(e, ::game::exe::fn::other::fn_41CB90, vb, {});
             call_v(e, 0x944370, va, {});
         }
     }
@@ -727,35 +727,35 @@ void spawn_drain_94c490_t(E& e, u32 s) {
         const u32 g = e.r32(G_GAME);
         const i32 side = (i32)e.r32(r + 0x80);
         if (side >= 0 && side <= 7 && e.r32(g + 0x18EC) != (u32)side &&
-            (call_i(e, 0x4B54F0, e.r32(g + 0x18CC + 4 * (u32)side), {}) & 0xFF))
+            (call_i(e, ::game::exe::fn::mission::ParticipantSlot_IsOccupiedHuman, e.r32(g + 0x18CC + 4 * (u32)side), {}) & 0xFF))
             human = 1;
     }
     const u32 list = r + 0xCC;
-    if ((call_i(e, 0x425850, r + 0x84, {0xCF6B78}) & 0xFF) == 0 && !human) {
-        const u32 p = call_i(e, 0x644290, list, {0});
+    if ((call_i(e, ::game::exe::fn::nativeString::equalsCStringInsensitive, r + 0x84, {::game::exe::var::text::supportmanager}) & 0xFF) == 0 && !human) {
+        const u32 p = call_i(e, ::game::exe::fn::menu::fn_644290, list, {0});
         const u32 c = e.r32(p);
         const u32 side = e.r32(r + 0x80);
-        call_v(e, 0x90EB80, e.r32(e.r32(G_GAME) + 0x21A0), {side, c, 1});   // MissionScoring_CountUnitEvent
+        call_v(e, ::game::exe::fn::script::BSP_MissionScoring_CountUnitEvent, e.r32(e.r32(G_GAME) + 0x21A0), {side, c, 1});   // MissionScoring_CountUnitEvent
     } else {
-        u32 c = e.r32(call_i(e, 0x941370, r, {0}));
+        u32 c = e.r32(call_i(e, ::game::exe::fn::mission::function_941370, r, {0}));
         if (call_i(e, vfn(e, c, 0x18), c, {0xF}) & 0xFF) {
             const u32 side = e.r32(r + 0x80);
-            call_v(e, 0x913AB0, e.r32(e.r32(G_GAME) + 0x21A0), {side, 0xF});   // SpawnAwards
+            call_v(e, ::game::exe::fn::script::BSP_MissionScoring_SpawnAwards, e.r32(e.r32(G_GAME) + 0x21A0), {side, 0xF});   // SpawnAwards
         } else {
-            c = e.r32(call_i(e, 0x941370, r, {0}));
+            c = e.r32(call_i(e, ::game::exe::fn::mission::function_941370, r, {0}));
             if (call_i(e, vfn(e, c, 0x18), c, {6}) & 0xFF) {
                 const u32 side = e.r32(r + 0x80);
-                call_v(e, 0x913AB0, e.r32(e.r32(G_GAME) + 0x21A0), {side, 6});
+                call_v(e, ::game::exe::fn::script::BSP_MissionScoring_SpawnAwards, e.r32(e.r32(G_GAME) + 0x21A0), {side, 6});
             }
         }
-        const u32 p = call_i(e, 0x644290, list, {0});
+        const u32 p = call_i(e, ::game::exe::fn::menu::fn_644290, list, {0});
         const u32 cc = e.r32(p);
         const u32 side = e.r32(r + 0x80);
-        call_v(e, 0x90EB80, e.r32(e.r32(G_GAME) + 0x21A0), {side, cc, 0});
+        call_v(e, ::game::exe::fn::script::BSP_MissionScoring_CountUnitEvent, e.r32(e.r32(G_GAME) + 0x21A0), {side, cc, 0});
     }
     if (e.r32(r + 0xC4) != 0) {
-        call_v(e, 0x645C40, list, {rslot});   // begin -> checked iterator {cont, ptr}
-        call_v(e, 0x645C70, list, {it2});     // end
+        call_v(e, ::game::exe::fn::mission::function_645C40, list, {rslot});   // begin -> checked iterator {cont, ptr}
+        call_v(e, ::game::exe::fn::mission::function_645C70, list, {it2});     // end
         const u32 endp = e.r32(it2 + 4);
         for (u32 q = e.r32(rslot + 4); q != endp; q += 4) {
             const u32 a[1] = {e.r32(r + 0xC8)};
@@ -763,7 +763,7 @@ void spawn_drain_94c490_t(E& e, u32 s) {
             e.call(cb, e.r32(r + 0x80), a, 1, RET_VOID, e.r32(q));   // fastcall(side, member, ctx), callee pops 4
         }
     }
-    call_v(e, 0x948BB0, r, {});   // spawn_request_destroy
+    call_v(e, ::game::exe::fn::other::spawn_request_destroy_00948bb0, r, {});   // spawn_request_destroy
     call_v(e, G_FREE, 0, {r});
     e.local_release(mk);
 }
@@ -775,16 +775,16 @@ void spawn_drain_94c490(E& e, u32 s) {
 // 009420A0 SpawnMember_SeedPropertyBag(bool a1) ret 4: ScenePropertyBag_AddIntProperty (8F3710) on [s+C]
 template <class E>
 void spawn_seed_bag_9420a0(E& e, u32 s, u32 a1) {
-    call_v(e, 0x8F3710, e.r32(s + 0xC), {0xCE5804, a1});
-    call_v(e, 0x8F3710, e.r32(s + 0xC), {0xCE8EE0, a1 ? 1u : 2u});
+    call_v(e, ::game::exe::fn::bag::addInt, e.r32(s + 0xC), {::game::exe::var::planes::nameParty, a1});
+    call_v(e, ::game::exe::fn::bag::addInt, e.r32(s + 0xC), {::game::exe::var::planes::nameRace, a1 ? 1u : 2u});
     const u32 v = e.r32(e.r32(G_GAME) + 0x1FE4) != 0 ? 3u : 1u;
-    call_v(e, 0x8F3710, e.r32(s + 0xC), {0xCF8838, v});
-    call_v(e, 0x8F3710, e.r32(s + 0xC), {0xCF882C, 9});
-    call_v(e, 0x8F3710, e.r32(s + 0xC), {0xCFACBC, 1});
+    call_v(e, ::game::exe::fn::bag::addInt, e.r32(s + 0xC), {::game::exe::var::planes::nameSkill, v});
+    call_v(e, ::game::exe::fn::bag::addInt, e.r32(s + 0xC), {::game::exe::var::planes::nameOwnerPlayer, 9});
+    call_v(e, ::game::exe::fn::bag::addInt, e.r32(s + 0xC), {::game::exe::var::text::Behaviour, 1});
     const u32 o = e.r32(s);
     if (o) {
         const u32 x = e.r32(o + 0x70);
-        call_v(e, 0x8F3710, e.r32(s + 0xC), {0xCE4780, x});
+        call_v(e, ::game::exe::fn::bag::addInt, e.r32(s + 0xC), {::game::exe::var::planes::nameType, x});
     }
 }
 
@@ -793,7 +793,7 @@ template <class E>
 u32 escape_section_ctor_97bbc0(E& e, u32 s) {
     e.w32(s, 0);
     e.w32(s + 4, 0);
-    const u32 h = call_i(e, 0x485F50, s + 8, {});   // tree _Buynode (head)
+    const u32 h = call_i(e, ::game::exe::fn::other::STL_TrafficStringTree_Allocate_00485f50, s + 8, {});   // tree _Buynode (head)
     e.w32(s + 0xC, h);
     e.w8(h + 0x1D, 1);                               // _Isnil
     e.w32(e.r32(s + 0xC) + 4, e.r32(s + 0xC));

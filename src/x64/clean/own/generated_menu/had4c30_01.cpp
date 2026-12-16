@@ -76,7 +76,7 @@ void Font_LoadGlyphDataAndTextures(Font* self, String* folder, String* glyphFile
 }
 
 x32::Rep rows[] = {
-    {0xAD4C30, "auto_menu", "Font_LoadGlyphDataAndTextures", GAME_MEMBER(Font_LoadGlyphDataAndTextures)},
+    {EXE_ROW(fn::render::BSP_Font_LoadGlyphDataAndTextures), "auto_menu", "Font_LoadGlyphDataAndTextures", GAME_MEMBER(Font_LoadGlyphDataAndTextures)},
 };
 const bool installed = install(rows);
 }  // namespace

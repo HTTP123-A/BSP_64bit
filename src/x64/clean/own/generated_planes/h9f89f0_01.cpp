@@ -64,7 +64,7 @@ void SquadronFreeAttackTargets_Load(SquadronFreeAttackTargets* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9F89F0, "auto_planes", "SquadronFreeAttackTargets_Load", GAME_MEMBER(SquadronFreeAttackTargets_Load)},
+    {EXE_ROW(fn::ai::BSP_SquadronFreeAttackTargets_Load), "auto_planes", "SquadronFreeAttackTargets_Load", GAME_MEMBER(SquadronFreeAttackTargets_Load)},
 };
 const bool installed = install(rows);
 }  // namespace

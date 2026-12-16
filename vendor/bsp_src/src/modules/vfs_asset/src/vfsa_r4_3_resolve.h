@@ -15,21 +15,21 @@
 namespace vfsa {
 namespace w3 {
 
-constexpr u32 kResolveInMounts = 0xBDD6E0;  // BSP_VFS_ResolveInMounts thiscall(name, out) ret 8 -> AL
-constexpr u32 kRFindAny = 0x4BCB80;         // BSP_NativeString_ReverseFindAnyByte thiscall(set, pos) ret 8 -> EAX
-constexpr u32 kStrcspn = 0xBF9A50;          // _strcspn cdecl(str, set)
-constexpr u32 kStricmp = 0xBF7FBF;          // __stricmp cdecl(a, b)
-constexpr u32 kCopyCtor = 0x426060;         // BSP_NativeString_CopyConstruct thiscall(src) ret 4
-constexpr u32 kAssignHdr = 0x425F40;        // BSP_NativeString_AssignHeader thiscall(src) ret 4
-constexpr u32 kNotEqI = 0x449AF0;           // BSP_NativeString_NotEqualCaseInsensitive thiscall(other) ret 4 -> AL
-constexpr u32 kTryExtPrefixes = 0xBDDAA0;   // BSP_VFS_TryExtensionPrefixes thiscall(name, a, b) ret 0Ch -> AL
-constexpr u32 kFindFirstGroup = 0xBDB1E0;   // BSP_VFS_FindFirstExtensionGroup thiscall(it_out, ext) ret 8
-constexpr u32 kGroupDeref = 0xBDAE40;       // list iterator operator* thiscall(it) -> EAX = node + 8
-constexpr u32 kListInc = 0x4BF5A0;          // list iterator ++ thiscall(it) -> EAX = it
-constexpr u32 kTryCandidate = 0xBDC680;     // BSP_VFS_TryConstructedCandidate thiscall(name, a, b) ret 0Ch -> AL
-constexpr u32 kSlashSet = 0xCE7898;         // "/"
-constexpr u32 kDotSet = 0xCE3A70;           // "."
-constexpr u32 kEmptyCStr = 0x109CEF0;       // "" when NativeString ptr == 0
+constexpr u32 kResolveInMounts = ::game::exe::fn::files::BSP_VFS_ResolveInMounts;  // BSP_VFS_ResolveInMounts thiscall(name, out) ret 8 -> AL
+constexpr u32 kRFindAny = ::game::exe::fn::other::BSP_NativeString_ReverseFindAnyByte;         // BSP_NativeString_ReverseFindAnyByte thiscall(set, pos) ret 8 -> EAX
+constexpr u32 kStrcspn = ::game::exe::fn::other::strcspn;          // _strcspn cdecl(str, set)
+constexpr u32 kStricmp = ::game::exe::fn::other::stricmp;          // __stricmp cdecl(a, b)
+constexpr u32 kCopyCtor = ::game::exe::fn::other::BSP_NativeString_CopyConstruct;         // BSP_NativeString_CopyConstruct thiscall(src) ret 4
+constexpr u32 kAssignHdr = ::game::exe::fn::other::BSP_NativeString_AssignHeader;        // BSP_NativeString_AssignHeader thiscall(src) ret 4
+constexpr u32 kNotEqI = ::game::exe::fn::other::BSP_NativeString_NotEqualCaseInsensitive;           // BSP_NativeString_NotEqualCaseInsensitive thiscall(other) ret 4 -> AL
+constexpr u32 kTryExtPrefixes = ::game::exe::fn::scene::VFS_TryExtensionPrefixes;   // BSP_VFS_TryExtensionPrefixes thiscall(name, a, b) ret 0Ch -> AL
+constexpr u32 kFindFirstGroup = ::game::exe::fn::scene::VFS_FindFirstExtensionGroup;   // BSP_VFS_FindFirstExtensionGroup thiscall(it_out, ext) ret 8
+constexpr u32 kGroupDeref = ::game::exe::fn::menu::function_BDAE40;       // list iterator operator* thiscall(it) -> EAX = node + 8
+constexpr u32 kListInc = ::game::exe::fn::menu::function_4BF5A0;          // list iterator ++ thiscall(it) -> EAX = it
+constexpr u32 kTryCandidate = ::game::exe::fn::files::BSP_VFS_TryConstructedCandidate;     // BSP_VFS_TryConstructedCandidate thiscall(name, a, b) ret 0Ch -> AL
+constexpr u32 kSlashSet = ::game::exe::var::rdata::rdata_CE7898;         // "/"
+constexpr u32 kDotSet = ::game::exe::var::strings::dot;           // "."
+constexpr u32 kEmptyCStr = ::game::exe::var::data::data_109CEF0;       // "" when NativeString ptr == 0
 
 // inline pool return with values the exe keeps in registers (not re-read from the string)
 template <class E>

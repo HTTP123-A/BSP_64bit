@@ -112,7 +112,7 @@ void ShipAi_SelectNavigationLayer(ShipAi* self, float x1) {
             const double referenceSpeed = exe::UnitInstance_GetReferenceSpeed(unitInstance_3FC3);
             local.field_0 = float(at<double>(&vector2f2, 0) / referenceSpeed);
             local.field_0 = floatOf(bitsOf(local.field_0) & 0x7FFFFFFFu);
-            const double interpolateClamped = exe::Math_InterpolateClamped(0x3dcccccd, 2.0f, 0x3f19999a, 1.0f, local.field_0);
+            const double interpolateClamped = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), 2.0f, s32(floatBits(0.6f)), 1.0f, local.field_0);
             auto* unitInstance_3FC4 = self->unitInstance_3FC.get();
             self->field_148 = float(interpolateClamped * self->field_148);
             vector2f.field_0 = self->field_184.field_0;
@@ -122,13 +122,13 @@ void ShipAi_SelectNavigationLayer(ShipAi* self, float x1) {
             double value_178{};
             if (value_02 >= 0.0) {
                 local.field_0 = float(value_02 / self->field_3C4);
-                local.field_0 = exe::Math_InterpolateClamped(0x3dcccccd, 0, 0.5f, 1.5f, local.field_0);
+                local.field_0 = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), 0, 0.5f, 1.5f, local.field_0);
                 vector2f2.field_0 = float(double(self->field_174) - self->field_184.field_0);
                 value_178 = self->field_178;
             }
             else {
                 local.field_0 = float(-value_02 / self->field_3C4);
-                local.field_0 = exe::Math_InterpolateClamped(0x3dcccccd, 0, 0x3ecccccd, 1.0f, local.field_0);
+                local.field_0 = exe::Math_InterpolateClamped(s32(floatBits(0.1f)), 0, s32(floatBits(0.4f)), 1.0f, local.field_0);
                 vector2f2.field_0 = float(double(self->field_17C) - self->field_184.field_0);
                 value_178 = self->field_180;
             }
@@ -1107,17 +1107,17 @@ ShipAi* ShipAi_BrainConstruct(ShipAi* self, s32 arg1) {
 void enter_9F0EA0(Cpu& c) { enterPrivate(c, 1, [&] { return ShipAi_NeighbourListRefresh(incoming<ShipAi*>(c.ecx), incoming<s32>(c.eax), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9EC770, "auto_ai", "ShipAi_ObstacleSideAccepted", GAME_MEMBER(ShipAi_ObstacleSideAccepted)},
-    {0x9EC7C0, "auto_ai", "UnitBot_ComputeThrottleCeiling", GAME_MEMBER(UnitBot_ComputeThrottleCeiling)},
-    {0x9ECA20, "auto_ai", "ShipAi_SelectNavigationLayer", GAME_MEMBER(ShipAi_SelectNavigationLayer)},
-    {0x9ED3E0, "auto_ai", "ShipAi_RefreshPathPlan", GAME_MEMBER(ShipAi_RefreshPathPlan)},
-    {0x9EF230, "auto_ai", "ShipAi_RefreshObstacleSectors", GAME_MEMBER(ShipAi_RefreshObstacleSectors)},
-    {0x9F0100, "auto_ai", "ShipAi_OrderTailNeighbourPass", GAME_MEMBER(ShipAi_OrderTailNeighbourPass)},
-    {0x9F0AD0, "auto_ai", "ShipAi_AdmitTorpedoContactTrack_Provisional", GAME_MEMBER(ShipAi_AdmitTorpedoContactTrack_Provisional)},
-    {0x9F0D20, "auto_ai", "ShipAi_NeighbourListAdd", GAME_MEMBER(ShipAi_NeighbourListAdd)},
-    {0x9F0EA0, "auto_ai", "ShipAi_NeighbourListRefresh", enter_9F0EA0},
-    {0x9F1160, "auto_ai", "ShipAi_BrainRecordConstruct", GAME_MEMBER(ShipAi_BrainRecordConstruct)},
-    {0x9F39C0, "auto_ai", "ShipAi_BrainConstruct", GAME_MEMBER(ShipAi_BrainConstruct)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleSideAccepted), "auto_ai", "ShipAi_ObstacleSideAccepted", GAME_MEMBER(ShipAi_ObstacleSideAccepted)},
+    {EXE_ROW(fn::planes::BSP_UnitBot_ComputeThrottleCeiling), "auto_ai", "UnitBot_ComputeThrottleCeiling", GAME_MEMBER(UnitBot_ComputeThrottleCeiling)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_SelectNavigationLayer), "auto_ai", "ShipAi_SelectNavigationLayer", GAME_MEMBER(ShipAi_SelectNavigationLayer)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_RefreshPathPlan), "auto_ai", "ShipAi_RefreshPathPlan", GAME_MEMBER(ShipAi_RefreshPathPlan)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_RefreshObstacleSectors), "auto_ai", "ShipAi_RefreshObstacleSectors", GAME_MEMBER(ShipAi_RefreshObstacleSectors)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_OrderTailNeighbourPass), "auto_ai", "ShipAi_OrderTailNeighbourPass", GAME_MEMBER(ShipAi_OrderTailNeighbourPass)},
+    {EXE_ROW(fn::weapons::BSP_ShipAi_AdmitTorpedoContactTrack_Provisional), "auto_ai", "ShipAi_AdmitTorpedoContactTrack_Provisional", GAME_MEMBER(ShipAi_AdmitTorpedoContactTrack_Provisional)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_NeighbourListAdd), "auto_ai", "ShipAi_NeighbourListAdd", GAME_MEMBER(ShipAi_NeighbourListAdd)},
+    {s32(game::exe::fn::ships::BSP_ShipAi_NeighbourListRefresh), "auto_ai", "ShipAi_NeighbourListRefresh", enter_9F0EA0},
+    {EXE_ROW(fn::ships::BSP_ShipAi_BrainRecordConstruct), "auto_ai", "ShipAi_BrainRecordConstruct", GAME_MEMBER(ShipAi_BrainRecordConstruct)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_BrainConstruct), "auto_ai", "ShipAi_BrainConstruct", GAME_MEMBER(ShipAi_BrainConstruct)},
 };
 extern "C" const x32::Fn k3a_009EC770 = GAME_MEMBER(ShipAi_ObstacleSideAccepted); extern "C" void k3_009EC770(x32::Cpu& c) { k3a_009EC770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009EC7C0 = GAME_MEMBER(UnitBot_ComputeThrottleCeiling); extern "C" void k3_009EC7C0(x32::Cpu& c) { k3a_009EC7C0(c); }   // K3 direct target

@@ -48,19 +48,16 @@ template <int I> void setRemap(Service* self, const String* name) {
     self->remaps[I].set(nullptr);
     self->remaps[I].address = callVirtual(renderer(), kLoadTexture, {name, 0});
 }
-namespace distortion {
-constexpr u32 kAdd = 0xB4EF90, kForget = 0xB4EC90, kRelease = 0xB4F030;
-}
-void addDistortion(Service* self, u32 object, u32 more) { if (self->distortion) call(distortion::kAdd, self->distortion, {object, more}); }
-void forgetDistortion(Service* self) { if (self->distortion) call(distortion::kForget, self->distortion); }
-void releaseDistortion(Service* self) { if (self->distortion) call(distortion::kRelease, self->distortion); }
+void addDistortion(Service* self, u32 object, u32 more) { if (self->distortion) call(::game::exe::fn::render::add, self->distortion, {object, more}); }
+void forgetDistortion(Service* self) { if (self->distortion) call(::game::exe::fn::render::forget, self->distortion); }
+void releaseDistortion(Service* self) { if (self->distortion) call(::game::exe::fn::render::release, self->distortion); }
 void setWatched(Service* self, u32 watched) { self->watched = watched; forgetDistortion(self); }
 struct Distortion { u8 a[0x3C]; Ref<Scene> scene; u8 b[0x250 - 0x40]; u8 isOld; };
 void emptyScene(Distortion* self) {                                       // a node that leaves its scene takes itself out of the list
     constexpr u32 kFirstNode = 0xC;
     self->isOld = 1;
     const Ref<Node>& first = global<Ref<Node>>(self->scene.address + kFirstNode);
-    while (first) call(calls::kSetScene, first, {0});
+    while (first) call(::game::exe::fn::ship::initModel, first, {0});
 }
 
 struct Grass { u8 a[0x44]; Array<Ref<Node>> shadowNodes; };
@@ -92,26 +89,25 @@ u32 resetMode(Queue* self) {
     return callVirtual(renderer(), slot::kEndFrame);
 }
 void drawLast(Queue* self) {
-    constexpr u32 kEndCommand = 0xB1DDD0;
     Array<Ref<Command>>& all = self->commands;
     if (all.count == 0) return;
     callVirtual(all[all.count - 1].get(), 0);
     if (Command* done = all[all.count - 1].get()) {
-        call(kEndCommand, done);
+        call(::game::exe::fn::render::endCommand, done);
         release(done);
     }
     if (all.count != 0) --all.count;
 }
 bool accept(Node*, u32, u32) { return true; }                             // a model without a wish of its own is always drawn
 struct DebugFlags { u32 table; u8 a, isOn, b; };
-DebugFlags* constructDebugFlags(DebugFlags* self) { self->table = 0xD63190; self->a = 0; self->isOn = 1; self->b = 0; return self; }
+DebugFlags* constructDebugFlags(DebugFlags* self) { self->table = ::game::exe::vtable::ConstructDebugFlagsTable; self->a = 0; self->isOn = 1; self->b = 0; return self; }
 
 // ---- what a vertex is made of
 struct Part { s32 offset, type, unknown8, meaning, unknown10; };
 static_assert(sizeof(Part) == 0x14);
 struct Declaration { u8 a[0xC]; Array<Part> parts; Array<Part> byMeaning[15]; u32 stride; };
 AT(Declaration, byMeaning, 0x18); AT(Declaration, stride, 0xCC);
-u32 sizeOfType(s32 type) { return global<u32>(0xD61CC0 + 4 * static_cast<u32>(type)); }
+u32 sizeOfType(s32 type) { return global<u32>(::game::exe::var::render::sizeOfTypeValue + 4 * static_cast<u32>(type)); }
 const Part& partOf(Declaration* self, s32 meaning, s32 i) { return self->byMeaning[meaning][i]; }
 s32 typeOf(Declaration* self, s32 meaning, s32 i) { return partOf(self, meaning, i).type; }
 s32 offsetOf(Declaration* self, s32 meaning, s32 i) { return partOf(self, meaning, i).offset; }

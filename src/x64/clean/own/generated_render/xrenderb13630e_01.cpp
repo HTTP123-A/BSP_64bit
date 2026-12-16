@@ -340,18 +340,18 @@ void ShaderOwner_UnloadTextureSlots(ShaderOwner* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB13630, "auto_render", "RendererRecords_CopyTail", GAME_CDECL(RendererRecords_CopyTail)},
-    {0xB14480, "auto_render", "RendererRecords_Erase", GAME_MEMBER(RendererRecords_Erase)},
-    {0xB14500, "auto_render", "RendererRecordVector_DestroyStorage", GAME_MEMBER(RendererRecordVector_DestroyStorage)},
-    {0xB14590, "auto_render", "RendererRecordVector_DestroyStorageThunk", GAME_MEMBER(RendererRecordVector_DestroyStorageThunk)},
-    {0xB14A10, "auto_render", "RenderResources_Construct", GAME_MEMBER(RenderResources_Construct)},
-    {0xB14F60, "auto_render", "RenderResources_Destroy", GAME_MEMBER(RenderResources_Destroy)},
-    {0xB15090, "auto_render", "RendererRecords_Clear", GAME_MEMBER(RendererRecords_Clear)},
-    {0xB17240, "auto_render", "SceneRenderCommand_Execute", GAME_MEMBER(SceneRenderCommand_Execute)},
-    {0xB17840, "auto_render", "LightingRecord_Initialize", GAME_MEMBER(LightingRecord_Initialize)},
-    {0xB17940, "auto_render", "MaterialPassRoot_Construct", GAME_MEMBER(MaterialPassRoot_Construct)},
-    {0xB17E10, "auto_render", "Material_RegisterParameter", GAME_MEMBER(Material_RegisterParameter)},
-    {0xB188A0, "auto_render", "ShaderOwner_UnloadTextureSlots", GAME_MEMBER(ShaderOwner_UnloadTextureSlots)},
+    {EXE_ROW(fn::render::BSP_RendererRecords_CopyTail), "auto_render", "RendererRecords_CopyTail", GAME_CDECL(RendererRecords_CopyTail)},
+    {EXE_ROW(fn::render::BSP_RendererRecords_Erase), "auto_render", "RendererRecords_Erase", GAME_MEMBER(RendererRecords_Erase)},
+    {EXE_ROW(fn::render::BSP_RendererRecordVector_DestroyStorage), "auto_render", "RendererRecordVector_DestroyStorage", GAME_MEMBER(RendererRecordVector_DestroyStorage)},
+    {EXE_ROW(fn::render::RendererRecordVector_DestroyStorageThunk), "auto_render", "RendererRecordVector_DestroyStorageThunk", GAME_MEMBER(RendererRecordVector_DestroyStorageThunk)},
+    {EXE_ROW(fn::render::BSP_RenderResources_Construct), "auto_render", "RenderResources_Construct", GAME_MEMBER(RenderResources_Construct)},
+    {EXE_ROW(fn::render::RenderResources_Destroy), "auto_render", "RenderResources_Destroy", GAME_MEMBER(RenderResources_Destroy)},
+    {EXE_ROW(fn::render::forgetRecords), "auto_render", "RendererRecords_Clear", GAME_MEMBER(RendererRecords_Clear)},
+    {EXE_ROW(fn::render::SceneRenderCommand_Execute), "auto_render", "SceneRenderCommand_Execute", GAME_MEMBER(SceneRenderCommand_Execute)},
+    {EXE_ROW(fn::scene::beginLight), "auto_render", "LightingRecord_Initialize", GAME_MEMBER(LightingRecord_Initialize)},
+    {EXE_ROW(fn::render::startRoot), "auto_render", "MaterialPassRoot_Construct", GAME_MEMBER(MaterialPassRoot_Construct)},
+    {EXE_ROW(fn::render::addParameter), "auto_render", "Material_RegisterParameter", GAME_MEMBER(Material_RegisterParameter)},
+    {EXE_ROW(fn::render::ShaderOwner_UnloadTextureSlots), "auto_render", "ShaderOwner_UnloadTextureSlots", GAME_MEMBER(ShaderOwner_UnloadTextureSlots)},
 };
 extern "C" const x32::Fn k3a_00B14500 = GAME_MEMBER(RendererRecordVector_DestroyStorage); extern "C" void k3_00B14500(x32::Cpu& c) { k3a_00B14500(c); }   // K3 direct target
 const bool installed = install(rows);

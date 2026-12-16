@@ -27,7 +27,7 @@ MovieTrack* EngineMovie_FindCameraTrack(EngineMovie* self) {
 }
 
 x32::Rep rows[] = {
-    {0x45DCA0, "auto_menu", "EngineMovie_FindCameraTrack", GAME_MEMBER(EngineMovie_FindCameraTrack)},
+    {EXE_ROW(fn::planes::BSP_EngineMovie_FindCameraTrack), "auto_menu", "EngineMovie_FindCameraTrack", GAME_MEMBER(EngineMovie_FindCameraTrack)},
 };
 extern "C" const x32::Fn k3a_0045DCA0 = GAME_MEMBER(EngineMovie_FindCameraTrack); extern "C" void k3_0045DCA0(x32::Cpu& c) { k3a_0045DCA0(c); }   // K3 direct target
 const bool installed = install(rows);

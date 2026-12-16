@@ -82,7 +82,7 @@ void BotStateRocketGoTowards_Enter(BotApproachRocket* self) {
     exe::BotApproachRocket_SeedGlide(self->botApproachRocket_4);
     auto* botApproachRocket_4 = self->botApproachRocket_4.get();
     auto* child_8 = botApproachRocket_4->field_8.get();
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 0x3f8ccccd);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), s32(floatBits(1.1f)));
     botApproachRocket_4->field_48 = uniformFloatRange * child_8->field_18C;
     auto* botApproachRocket_42 = self->botApproachRocket_4.get();
     const float x_104 = botApproachRocket_42->field_14->field_104;
@@ -144,7 +144,7 @@ void BotStateRocketAttackRun_Enter(BotStateRocketAttackRun* self) {
 void BotStateRocketAim_Enter(BotApproachRocket* self) {
     self->field_1D = 0;
     self->field_1C = 0;
-    self->field_18 = exe::Random_UniformFloatRange(1, 0x3e4ccccd, 1.0f);
+    self->field_18 = exe::Random_UniformFloatRange(1, s32(floatBits(0.2f)), 1.0f);
 }
 
 // 7B5390
@@ -173,18 +173,18 @@ Vec3* BotApproachRocket_GetBodyAimOffset(BotApproachRocket* self, Vec3* to) {
 }
 
 x32::Rep rows[] = {
-    {0x7B4170, "auto_ai", "bot_task_clear_point_valid", GAME_STDCALL(bot_task_clear_point_valid)},
-    {0x7B4180, "auto_ai", "bot_task_notify_current_state", GAME_MEMBER(bot_task_notify_current_state)},
-    {0x7B4390, "auto_ai", "BotApproachRocket_AimPoint", GAME_MEMBER(BotApproachRocket_AimPoint)},
-    {0x7B4500, "auto_ai", "LandStateObserverVector_Resize", GAME_MEMBER(LandStateObserverVector_Resize)},
-    {0x7B45F0, "auto_ai", "LandSharedState_Destroy", GAME_MEMBER(LandSharedState_Destroy)},
-    {0x7B48E0, "auto_ai", "BotStateRocketGoTowards_Enter", GAME_MEMBER(BotStateRocketGoTowards_Enter)},
-    {0x7B4D90, "auto_ai", "BotStateRocketAttackRun_Construct", GAME_MEMBER(BotStateRocketAttackRun_Construct)},
-    {0x7B4ED0, "auto_ai", "PilotPlan_SetDirectThrottle", GAME_MEMBER(PilotPlan_SetDirectThrottle)},
-    {0x7B4F40, "auto_ai", "BotStateRocketAttackRun_Enter", GAME_MEMBER(BotStateRocketAttackRun_Enter)},
-    {0x7B5300, "auto_ai", "BotStateRocketAim_Enter", GAME_MEMBER(BotStateRocketAim_Enter)},
-    {0x7B5390, "auto_ai", "BotApproachRocket_SetLeadFromFlightTime", GAME_MEMBER(BotApproachRocket_SetLeadFromFlightTime)},
-    {0x7B5400, "auto_ai", "BotApproachRocket_GetBodyAimOffset", GAME_MEMBER(BotApproachRocket_GetBodyAimOffset)},
+    {EXE_ROW(fn::ai::bot_task_clear_point_valid), "auto_ai", "bot_task_clear_point_valid", GAME_STDCALL(bot_task_clear_point_valid)},
+    {EXE_ROW(fn::ai::bot_task_notify_current_state), "auto_ai", "bot_task_notify_current_state", GAME_MEMBER(bot_task_notify_current_state)},
+    {EXE_ROW(fn::ai::BotApproachRocket_AimPoint), "auto_ai", "BotApproachRocket_AimPoint", GAME_MEMBER(BotApproachRocket_AimPoint)},
+    {EXE_ROW(fn::other::BSP_LandStateObserverVector_Resize), "auto_ai", "LandStateObserverVector_Resize", GAME_MEMBER(LandStateObserverVector_Resize)},
+    {EXE_ROW(fn::other::BSP_LandSharedState_Destroy), "auto_ai", "LandSharedState_Destroy", GAME_MEMBER(LandSharedState_Destroy)},
+    {EXE_ROW(fn::ai::BotStateRocketGoTowards_Enter), "auto_ai", "BotStateRocketGoTowards_Enter", GAME_MEMBER(BotStateRocketGoTowards_Enter)},
+    {EXE_ROW(fn::weapons::BSP_BotStateRocketAttackRun_Construct), "auto_ai", "BotStateRocketAttackRun_Construct", GAME_MEMBER(BotStateRocketAttackRun_Construct)},
+    {EXE_ROW(fn::planes::BSP_PilotPlan_SetDirectThrottle), "auto_ai", "PilotPlan_SetDirectThrottle", GAME_MEMBER(PilotPlan_SetDirectThrottle)},
+    {EXE_ROW(fn::ai::BotStateRocketAttackRun_Enter), "auto_ai", "BotStateRocketAttackRun_Enter", GAME_MEMBER(BotStateRocketAttackRun_Enter)},
+    {EXE_ROW(fn::ai::BotStateRocketAim_Enter), "auto_ai", "BotStateRocketAim_Enter", GAME_MEMBER(BotStateRocketAim_Enter)},
+    {EXE_ROW(fn::render::BSP_BotApproachRocket_SetLeadFromFlightTime), "auto_ai", "BotApproachRocket_SetLeadFromFlightTime", GAME_MEMBER(BotApproachRocket_SetLeadFromFlightTime)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachRocket_GetBodyAimOffset), "auto_ai", "BotApproachRocket_GetBodyAimOffset", GAME_MEMBER(BotApproachRocket_GetBodyAimOffset)},
 };
 extern "C" const x32::Fn k3a_007B4500 = GAME_MEMBER(LandStateObserverVector_Resize); extern "C" void k3_007B4500(x32::Cpu& c) { k3a_007B4500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B45F0 = GAME_MEMBER(LandSharedState_Destroy); extern "C" void k3_007B45F0(x32::Cpu& c) { k3a_007B45F0(c); }   // K3 direct target

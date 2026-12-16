@@ -1,6 +1,7 @@
 // xscenebf19e0_lc2_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebf19e0_lc2_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebf19e0_lc2 {
 namespace {
@@ -42,8 +43,9 @@ Object_2* ErrorContextMap_FindThread(ErrorContextMap* self, Object_2* result, u3
 }
 
 x32::Rep rows[] = {
-    {0xBF19E0, "lanec_scene", "ErrorContextMap_FindThread", GAME_MEMBER(ErrorContextMap_FindThread)},
+    {EXE_ROW(fn::hud::BSP_ErrorContextMap_FindThread), "lanec_scene", "ErrorContextMap_FindThread", GAME_MEMBER(ErrorContextMap_FindThread)},
 };
+extern "C" const x32::Fn k3a_00BF19E0 = GAME_MEMBER(ErrorContextMap_FindThread); extern "C" void k3_00BF19E0(x32::Cpu& c) { k3a_00BF19E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

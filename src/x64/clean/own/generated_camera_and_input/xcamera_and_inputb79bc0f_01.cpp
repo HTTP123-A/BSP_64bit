@@ -507,7 +507,7 @@ void ResourceInstance_BindAnimatorsSkinAndCameraTargets(ResourceInstance* self) 
         exe::NativeString_Resize(&string, 0, 1);
         auto* characters = string.characters.get();
         const s32 length2 = string.length;
-        if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(length2 + 1));
+        if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(length2 + 1));
         s32 stricmp4{};
         if (compactTrackItem3->field_10 == 0) {
             stricmp4 = length2 != 0 ? -1 : 0;
@@ -565,7 +565,7 @@ void ResourceInstance_BindAnimatorsSkinAndCameraTargets(ResourceInstance* self) 
 }
 
 x32::Rep rows[] = {
-    {0xB79BC0, "auto_camera_and_input", "ResourceInstance_BindAnimatorsSkinAndCameraTargets", GAME_MEMBER(ResourceInstance_BindAnimatorsSkinAndCameraTargets)},
+    {EXE_ROW(fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge), "auto_camera_and_input", "ResourceInstance_BindAnimatorsSkinAndCameraTargets", GAME_MEMBER(ResourceInstance_BindAnimatorsSkinAndCameraTargets)},
 };
 const bool installed = install(rows);
 }  // namespace

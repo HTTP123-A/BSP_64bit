@@ -14,7 +14,7 @@ s32 InGameHudRootScreen_Register(InGameHudRootScreen* self) {
     self->shownUnit = 0;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     exe::FrontEndScreen_Register(self);
     auto* targetObserver = &self->observer;
     self->field_1C = 0;
@@ -107,7 +107,7 @@ char* InGameHudRootScreen_Exit(InGameHudRootScreen* self) {
     self->shownUnit = 0;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) characters = as<char>(std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length)));
+    if (characters) characters = as<char>(std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length)));
     u32 value = 0u;
     for (;;) {
         auto* child_108 = self->field_108.get();
@@ -208,7 +208,7 @@ void function_6473E0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -223,7 +223,7 @@ void function_647450() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -315,18 +315,18 @@ void InGameHudRootScreen_Destruct(InGameHudRootScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x645F10, "auto_menu", "InGameHudRootScreen_Register", GAME_MEMBER(InGameHudRootScreen_Register)},
-    {0x6463E0, "auto_menu", "InGameHudRootScreen_LoadLayout", GAME_MEMBER(InGameHudRootScreen_LoadLayout)},
-    {0x646C50, "auto_menu", "InGameHudRootScreen_Exit", GAME_MEMBER(InGameHudRootScreen_Exit)},
-    {0x646E20, "auto_menu", "NativeStringPair_CopyConstruct", GAME_MEMBER(NativeStringPair_CopyConstruct)},
-    {0x647080, "auto_menu", "InGameHudRootScreen_ToggleClosedRows", GAME_MEMBER(InGameHudRootScreen_ToggleClosedRows)},
-    {0x647300, "auto_menu", "InGameHudRoot_SetSpectatedUnit", GAME_MEMBER(InGameHudRoot_SetSpectatedUnit)},
-    {0x6473E0, "auto_menu", "function_6473E0", GAME_STDCALL(function_6473E0)},
-    {0x647450, "auto_menu", "function_647450", GAME_STDCALL(function_647450)},
-    {0x647AA0, "auto_menu", "function_647AA0", GAME_STDCALL(function_647AA0)},
-    {0x647AD0, "auto_menu", "function_647AD0", GAME_MEMBER(function_647AD0)},
-    {0x647B20, "auto_menu", "function_647B20", GAME_MEMBER(function_647B20)},
-    {0x647DB0, "auto_menu", "InGameHudRootScreen_Destruct", GAME_MEMBER(InGameHudRootScreen_Destruct)},
+    {EXE_ROW(fn::menu::InGameHudRootScreen_Register), "auto_menu", "InGameHudRootScreen_Register", GAME_MEMBER(InGameHudRootScreen_Register)},
+    {EXE_ROW(fn::menu::InGameHudRootScreen_LoadLayout), "auto_menu", "InGameHudRootScreen_LoadLayout", GAME_MEMBER(InGameHudRootScreen_LoadLayout)},
+    {EXE_ROW(fn::menu::InGameHudRootScreen_Exit), "auto_menu", "InGameHudRootScreen_Exit", GAME_MEMBER(InGameHudRootScreen_Exit)},
+    {EXE_ROW(fn::other::BSP_NativeStringPair_CopyConstruct_00646E20), "auto_menu", "NativeStringPair_CopyConstruct", GAME_MEMBER(NativeStringPair_CopyConstruct)},
+    {EXE_ROW(fn::menu::InGameHudRootScreen_ToggleClosedRows), "auto_menu", "InGameHudRootScreen_ToggleClosedRows", GAME_MEMBER(InGameHudRootScreen_ToggleClosedRows)},
+    {EXE_ROW(fn::unit::show), "auto_menu", "InGameHudRoot_SetSpectatedUnit", GAME_MEMBER(InGameHudRoot_SetSpectatedUnit)},
+    {EXE_ROW(fn::menu::fn_6473E0), "auto_menu", "function_6473E0", GAME_STDCALL(function_6473E0)},
+    {EXE_ROW(fn::menu::function_647450), "auto_menu", "function_647450", GAME_STDCALL(function_647450)},
+    {EXE_ROW(fn::menu::fn_647AA0), "auto_menu", "function_647AA0", GAME_STDCALL(function_647AA0)},
+    {EXE_ROW(fn::menu::fn_647AD0), "auto_menu", "function_647AD0", GAME_MEMBER(function_647AD0)},
+    {EXE_ROW(fn::menu::fn_647B20), "auto_menu", "function_647B20", GAME_MEMBER(function_647B20)},
+    {EXE_ROW(fn::hud::BSP_InGameHudRootScreen_Destruct), "auto_menu", "InGameHudRootScreen_Destruct", GAME_MEMBER(InGameHudRootScreen_Destruct)},
 };
 extern "C" const x32::Fn k3a_00646E20 = GAME_MEMBER(NativeStringPair_CopyConstruct); extern "C" void k3_00646E20(x32::Cpu& c) { k3a_00646E20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00647300 = GAME_MEMBER(InGameHudRoot_SetSpectatedUnit); extern "C" void k3_00647300(x32::Cpu& c) { k3a_00647300(c); }   // K3 direct target

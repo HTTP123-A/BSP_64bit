@@ -1,6 +1,7 @@
 // xscene413330_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene413330_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene413330 {
 namespace {
@@ -16,7 +17,7 @@ s32 STL_allocate_48B(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 48)));
@@ -59,13 +60,13 @@ void GamePayloadLists_ClearActualStorage(GamePayloadLists* self) {
 
 // 4F9D80
 s32 Color_StaticGrey() {
-    if (g_E18D74 & 1) return 0xe18d64;
-    global<u32>(0xE18D74) |= 1;
+    if (g_E18D74 & 1) return s32(game::exe::var::data::data_E18D64);
+    global<u32>(game::exe::var::data::data_E18D74) |= 1;
     g_E18D64 = 0.25f;
     g_E18D68 = 0.25f;
     g_E18D6C = 0.25f;
     g_E18D70 = 1.0f;
-    return 0xe18d64;
+    return s32(game::exe::var::data::data_E18D64);
 }
 
 // 6A20D0
@@ -151,7 +152,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -167,7 +168,7 @@ s32 function_8287B0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 80)));
@@ -232,7 +233,7 @@ void STL_Vector_InsertN_82FA00(Object_15* self, u32, s32 arg2, u32 arg3, Object_
             const s32 value4 = (self->field_8 - value_4) / 80;
             value3 = value4;
         }
-        if (u32(0x3333333 - value3) < arg3) exe::function_82B890();
+        if (u32(s32(maxItems(80)) - value3) < arg3) exe::function_82B890();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -263,7 +264,7 @@ void STL_Vector_InsertN_82FA00(Object_15* self, u32, s32 arg2, u32 arg3, Object_
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0x3333333 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(80)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -374,7 +375,7 @@ void STL_Vector_InsertN_83AE40(Object_21* self, u32, s32 arg2, u32 arg3, s32 arg
             const s32 value4 = (self->field_8 - value_4) / 48;
             value3 = value4;
         }
-        if (u32(0x5555555 - value3) < arg3) exe::function_420330();
+        if (u32(s32(maxItems(48)) - value3) < arg3) exe::function_420330();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -405,7 +406,7 @@ void STL_Vector_InsertN_83AE40(Object_21* self, u32, s32 arg2, u32 arg3, s32 arg
         }
         else {
             const s32 value12 = value >> 1;
-            u32 value13 = u32(0x5555555 - value12) >= value ? u32(s32(value) + value12) : 0u;
+            u32 value13 = u32(s32(maxItems(48)) - value12) >= value ? u32(s32(value) + value12) : 0u;
             s32 value14{};
             if (value_4 == 0) {
                 value14 = 0;
@@ -560,32 +561,46 @@ Object_2* ResourceParserMap_Find(ResourceParserMap* self, Object_2* object, s32 
 }
 
 x32::Rep rows[] = {
-    {0x413330, "lanec_scene", "STL_allocate_48B", GAME_MEMBER(STL_allocate_48B)},
-    {0x4C7DD0, "lanec_scene", "GamePayloadLists_ClearActualStorage", GAME_MEMBER(GamePayloadLists_ClearActualStorage)},
-    {0x4F9D80, "lanec_scene", "Color_StaticGrey", GAME_STDCALL(Color_StaticGrey)},
-    {0x6A20D0, "lanec_scene", "STL_StringBitVectorPair_Construct", GAME_MEMBER(STL_StringBitVectorPair_Construct)},
-    {0x6A4CA0, "lanec_scene", "STL_BitVectorMap_Index_N2C", GAME_MEMBER(STL_BitVectorMap_Index_N2C)},
-    {0x787790, "lanec_scene", "function_787790", GAME_REGISTERS(function_787790)},
-    {0x787810, "lanec_scene", "function_787810", GAME_REGISTERS(function_787810)},
-    {0x7B7FD0, "lanec_scene", "BotTask_MakeRocket", GAME_REGISTERS(BotTask_MakeRocket)},
-    {0x7FFE00, "lanec_scene", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x8287B0, "lanec_scene", "function_8287B0", GAME_MEMBER(function_8287B0)},
-    {0x82ED80, "lanec_scene", "STL_FillTrafficRecords", GAME_CDECL(STL_FillTrafficRecords)},
-    {0x82F030, "lanec_scene", "STL_UninitializedCopyTrafficRecords", GAME_REGISTERS(STL_UninitializedCopyTrafficRecords)},
-    {0x82F160, "lanec_scene", "STL_UninitializedFillNTrafficRecords", GAME_REGISTERS(STL_UninitializedFillNTrafficRecords)},
-    {0x82FA00, "lanec_scene", "STL_Vector_InsertN_82FA00", GAME_MEMBER(STL_Vector_InsertN_82FA00)},
-    {0x838380, "lanec_scene", "STL_UninitializedCopy8", GAME_REGISTERS(STL_UninitializedCopy8)},
-    {0x838FF0, "lanec_scene", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {0x839DF0, "lanec_scene", "STL_UninitializedCopySettingsKeyedStrings", GAME_REGISTERS(STL_UninitializedCopySettingsKeyedStrings)},
-    {0x83AE40, "lanec_scene", "STL_Vector_InsertN_83AE40", GAME_MEMBER(STL_Vector_InsertN_83AE40)},
-    {0x8FE420, "lanec_scene", "STL_robot_registry_lower_bound", GAME_MEMBER(STL_robot_registry_lower_bound)},
-    {0x900A30, "lanec_scene", "STL_robot_registry_find", GAME_MEMBER(STL_robot_registry_find)},
-    {0x96C220, "lanec_scene", "function_96C220", GAME_MEMBER(function_96C220)},
-    {0xA4C760, "lanec_scene", "MovieDecoder_ReturnFalse", GAME_STDCALL(MovieDecoder_ReturnFalse)},
-    {0xA86540, "lanec_scene", "SoundStreamControls_Reserve", GAME_MEMBER(SoundStreamControls_Reserve)},
-    {0xA9AF90, "lanec_scene", "function_A9AF90", GAME_MEMBER(function_A9AF90)},
-    {0xB7E740, "lanec_scene", "ResourceParserMap_Find", GAME_MEMBER(ResourceParserMap_Find)},
+    {EXE_ROW(fn::other::STL_allocate_48B_00413330), "lanec_scene", "STL_allocate_48B", GAME_MEMBER(STL_allocate_48B)},
+    {EXE_ROW(fn::scene::GamePayloadLists_ClearActualStorage), "lanec_scene", "GamePayloadLists_ClearActualStorage", GAME_MEMBER(GamePayloadLists_ClearActualStorage)},
+    {EXE_ROW(fn::other::BSP_Color_StaticGrey), "lanec_scene", "Color_StaticGrey", GAME_STDCALL(Color_StaticGrey)},
+    {EXE_ROW(fn::other::STL_StringBitVectorPair_Construct_006A20D0), "lanec_scene", "STL_StringBitVectorPair_Construct", GAME_MEMBER(STL_StringBitVectorPair_Construct)},
+    {EXE_ROW(fn::other::STL_BitVectorMap_Index_N2C_006A4CA0), "lanec_scene", "STL_BitVectorMap_Index_N2C", GAME_MEMBER(STL_BitVectorMap_Index_N2C)},
+    {EXE_ROW(fn::network::fn_787790), "lanec_scene", "function_787790", GAME_REGISTERS(function_787790)},
+    {EXE_ROW(fn::network::fn_787810), "lanec_scene", "function_787810", GAME_REGISTERS(function_787810)},
+    {EXE_ROW(fn::weapons::BSP_BotTask_MakeRocket), "lanec_scene", "BotTask_MakeRocket", GAME_REGISTERS(BotTask_MakeRocket)},
+    {EXE_ROW(fn::scene::STL_xlen_throw), "lanec_scene", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::ships::fn_8287B0), "lanec_scene", "function_8287B0", GAME_MEMBER(function_8287B0)},
+    {EXE_ROW(fn::other::STL_FillTrafficRecords_0082ED80), "lanec_scene", "STL_FillTrafficRecords", GAME_CDECL(STL_FillTrafficRecords)},
+    {EXE_ROW(fn::app::STL_UninitializedCopyTrafficRecords_0082F030), "lanec_scene", "STL_UninitializedCopyTrafficRecords", GAME_REGISTERS(STL_UninitializedCopyTrafficRecords)},
+    {EXE_ROW(fn::app::STL_UninitializedFillNTrafficRecords_0082F160), "lanec_scene", "STL_UninitializedFillNTrafficRecords", GAME_REGISTERS(STL_UninitializedFillNTrafficRecords)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_0082FA00), "lanec_scene", "STL_Vector_InsertN_82FA00", GAME_MEMBER(STL_Vector_InsertN_82FA00)},
+    {EXE_ROW(fn::scene::STL_UninitializedCopy8), "lanec_scene", "STL_UninitializedCopy8", GAME_REGISTERS(STL_UninitializedCopy8)},
+    {EXE_ROW(fn::scene::STL_CopyBackward8), "lanec_scene", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
+    {EXE_ROW(fn::app::STL_UninitializedCopySettingsKeyedStrings_00839D), "lanec_scene", "STL_UninitializedCopySettingsKeyedStrings", GAME_REGISTERS(STL_UninitializedCopySettingsKeyedStrings)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_0083AE40), "lanec_scene", "STL_Vector_InsertN_83AE40", GAME_MEMBER(STL_Vector_InsertN_83AE40)},
+    {EXE_ROW(fn::ai::STL_robot_registry_lower_bound_008fe420), "lanec_scene", "STL_robot_registry_lower_bound", GAME_MEMBER(STL_robot_registry_lower_bound)},
+    {EXE_ROW(fn::ai::STL_robot_registry_find_00900a30), "lanec_scene", "STL_robot_registry_find", GAME_MEMBER(STL_robot_registry_find)},
+    {EXE_ROW(fn::scene::function_96C220), "lanec_scene", "function_96C220", GAME_MEMBER(function_96C220)},
+    {EXE_ROW(fn::other::BSP_MovieDecoder_ReturnFalse), "lanec_scene", "MovieDecoder_ReturnFalse", GAME_STDCALL(MovieDecoder_ReturnFalse)},
+    {EXE_ROW(fn::files::BSP_SoundStreamControls_Reserve), "lanec_scene", "SoundStreamControls_Reserve", GAME_MEMBER(SoundStreamControls_Reserve)},
+    {EXE_ROW(fn::menu::fn_A9AF90), "lanec_scene", "function_A9AF90", GAME_MEMBER(function_A9AF90)},
+    {EXE_ROW(fn::scene::parserFind), "lanec_scene", "ResourceParserMap_Find", GAME_MEMBER(ResourceParserMap_Find)},
 };
+extern "C" const x32::Fn k3a_00413330 = GAME_MEMBER(STL_allocate_48B); extern "C" void k3_00413330(x32::Cpu& c) { k3a_00413330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A4CA0 = GAME_MEMBER(STL_BitVectorMap_Index_N2C); extern "C" void k3_006A4CA0(x32::Cpu& c) { k3a_006A4CA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00787790 = GAME_REGISTERS(function_787790); extern "C" void k3_00787790(x32::Cpu& c) { k3a_00787790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00787810 = GAME_REGISTERS(function_787810); extern "C" void k3_00787810(x32::Cpu& c) { k3a_00787810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008287B0 = GAME_MEMBER(function_8287B0); extern "C" void k3_008287B0(x32::Cpu& c) { k3a_008287B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082ED80 = GAME_CDECL(STL_FillTrafficRecords); extern "C" void k3_0082ED80(x32::Cpu& c) { k3a_0082ED80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082F030 = GAME_REGISTERS(STL_UninitializedCopyTrafficRecords); extern "C" void k3_0082F030(x32::Cpu& c) { k3a_0082F030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082F160 = GAME_REGISTERS(STL_UninitializedFillNTrafficRecords); extern "C" void k3_0082F160(x32::Cpu& c) { k3a_0082F160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082FA00 = GAME_MEMBER(STL_Vector_InsertN_82FA00); extern "C" void k3_0082FA00(x32::Cpu& c) { k3a_0082FA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0083AE40 = GAME_MEMBER(STL_Vector_InsertN_83AE40); extern "C" void k3_0083AE40(x32::Cpu& c) { k3a_0083AE40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FE420 = GAME_MEMBER(STL_robot_registry_lower_bound); extern "C" void k3_008FE420(x32::Cpu& c) { k3a_008FE420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A4C760 = GAME_STDCALL(MovieDecoder_ReturnFalse); extern "C" void k3_00A4C760(x32::Cpu& c) { k3a_00A4C760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A86540 = GAME_MEMBER(SoundStreamControls_Reserve); extern "C" void k3_00A86540(x32::Cpu& c) { k3a_00A86540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9AF90 = GAME_MEMBER(function_A9AF90); extern "C" void k3_00A9AF90(x32::Cpu& c) { k3a_00A9AF90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

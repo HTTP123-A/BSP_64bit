@@ -10,7 +10,7 @@ void function_7480A0(s32 first, s32 end, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x7480A0, "auto_planes", "function_7480A0", GAME_REGISTERS(function_7480A0)},
+    {EXE_ROW(fn::planes::fn_7480A0), "auto_planes", "function_7480A0", GAME_REGISTERS(function_7480A0)},
 };
 extern "C" const x32::Fn k3a_007480A0 = GAME_REGISTERS(function_7480A0); extern "C" void k3_007480A0(x32::Cpu& c) { k3a_007480A0(c); }   // K3 direct target
 const bool installed = install(rows);

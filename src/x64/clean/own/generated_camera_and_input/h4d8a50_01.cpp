@@ -15,7 +15,7 @@ void GameInputContexts_SetLevel1Set(GameInputContexts* self, s32) {             
 }
 
 x32::Rep rows[] = {
-    {0x4D8A50, "auto_camera_and_input", "GameInputContexts_SetLevel1Set", GAME_CDECL(GameInputContexts_SetLevel1Set)},
+    {EXE_ROW(fn::camera::BSP_GameInputContexts_PushLevel_004d8a50), "auto_camera_and_input", "GameInputContexts_SetLevel1Set", GAME_CDECL(GameInputContexts_SetLevel1Set)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -9,7 +9,7 @@ void KillSubscription_Save(KillSubscription* self, ArchiveWriter* archiveWriter)
     Object_3 local{};
     local.field_0 = 0;
     s32 value_8 = self->field_8;
-    if (value_8 == 0) value_8 = 0xf8a0c8;
+    if (value_8 == 0) value_8 = game::exe::var::data::data_F8A0C8;
     local.field_4 = value_8;
     callVirtual(archiveWriter, 3, {0, kText_callback, local.field_0, local.field_4});
     exe::ArchiveWriter_SaveEntitySet(archiveWriter, &self->conditions, 0, kText_entity);
@@ -22,7 +22,7 @@ void ExitZoneSubscription_Save(ExitZoneSubscription* self, ArchiveWriter* archiv
     Object_5 local{};
     local.field_0 = 0;
     s32 value_8 = self->field_8;
-    if (value_8 == 0) value_8 = 0xf8a0c8;
+    if (value_8 == 0) value_8 = game::exe::var::data::data_F8A0C8;
     local.field_4 = value_8;
     callVirtual(archiveWriter, 3, {0, kText_callback, local.field_0, local.field_4});
     exe::ArchiveWriter_SaveEntitySet(archiveWriter, &self->entity, 0, kText_entity);
@@ -38,9 +38,9 @@ void KillSubscription_Load(KillSubscription* self, ArchiveReader* archiveReader)
 }
 
 x32::Rep rows[] = {
-    {0x96E850, "auto_script", "KillSubscription_Save", GAME_MEMBER(KillSubscription_Save)},
-    {0x96E9F0, "auto_script", "ExitZoneSubscription_Save", GAME_MEMBER(ExitZoneSubscription_Save)},
-    {0x972520, "auto_script", "KillSubscription_Load", GAME_MEMBER(KillSubscription_Load)},
+    {EXE_ROW(fn::script::KillSubscription_Save), "auto_script", "KillSubscription_Save", GAME_MEMBER(KillSubscription_Save)},
+    {EXE_ROW(fn::script::ExitZoneSubscription_Save), "auto_script", "ExitZoneSubscription_Save", GAME_MEMBER(ExitZoneSubscription_Save)},
+    {EXE_ROW(fn::script::KillSubscription_Load), "auto_script", "KillSubscription_Load", GAME_MEMBER(KillSubscription_Load)},
 };
 const bool installed = install(rows);
 }  // namespace

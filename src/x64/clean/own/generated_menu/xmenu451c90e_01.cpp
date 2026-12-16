@@ -43,7 +43,7 @@ void PanelSequence_PublishRows(PanelSequence* self, u32 extra) {
                 continue;
             }
         }
-        string.construct(pointer<char>(0xCE3A0Cu));
+        string.construct(pointer<char>(game::exe::var::strings::empty));
         exe::VoicePanel_HidePublishedRow(g_E198C4->voicePanel_A4, value, 0, &string, -1);
         string.destroy();
         ++value;
@@ -250,7 +250,7 @@ ShakeChannel* ShakeChannel_Construct(ShakeChannel* self, float x1, s32 arg2, s32
     const float x_8 = local.field_8;
     const bool yes = 0.1f > x_4 * x_4 + x_0 * x_0 + x_8 * x_8;
     self->field_C = yes;
-    auto* object = yes ? pointer<Object_33>(0xF87574) : &local;
+    auto* object = yes ? pointer<Object_33>(game::exe::var::nowhere) : &local;
     self->field_10 = object->field_0;
     self->field_14 = object->field_4;
     self->field_18 = object->field_8;
@@ -312,18 +312,18 @@ void enter_451C90(Cpu& c) { enterPrivate(c, 0, [&] { return PanelSequence_Publis
 void enter_452360(Cpu& c) { enterPrivate(c, 0, [&] { return PanelSequence_ConsumeCommands(incoming<PanelSequence*>(c.ecx), incoming<u32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x451C90, "auto_menu", "PanelSequence_PublishRows", enter_451C90},
-    {0x452360, "auto_menu", "PanelSequence_ConsumeCommands", enter_452360},
-    {0x452660, "auto_menu", "PanelOwner_Construct", GAME_MEMBER(PanelOwner_Construct)},
-    {0x452740, "auto_menu", "PanelSequence_Step", GAME_MEMBER(PanelSequence_Step)},
-    {0x454310, "auto_menu", "function_454310", GAME_MEMBER(function_454310)},
-    {0x455680, "auto_menu", "function_455680", GAME_STDCALL(function_455680)},
-    {0x4560E0, "auto_menu", "MovieTrack_RunDueActions", GAME_MEMBER(MovieTrack_RunDueActions)},
-    {0x4561E0, "auto_menu", "MovieTrack_StopActions", GAME_MEMBER(MovieTrack_StopActions)},
-    {0x456290, "auto_menu", "MovieTrack_Rewind", GAME_MEMBER(MovieTrack_Rewind)},
-    {0x456420, "auto_menu", "ShakeChannel_Construct", GAME_MEMBER(ShakeChannel_Construct)},
-    {0x4569A0, "auto_menu", "MovieList_Destroy", GAME_MEMBER(MovieList_Destroy)},
-    {0x457F30, "auto_menu", "function_457F30", GAME_STDCALL(function_457F30)},
+    {s32(game::exe::fn::other::BSP_PanelSequence_PublishRows), "auto_menu", "PanelSequence_PublishRows", enter_451C90},
+    {s32(game::exe::fn::other::BSP_PanelSequence_ConsumeCommands), "auto_menu", "PanelSequence_ConsumeCommands", enter_452360},
+    {EXE_ROW(fn::menu::PanelOwner_Construct), "auto_menu", "PanelOwner_Construct", GAME_MEMBER(PanelOwner_Construct)},
+    {EXE_ROW(fn::menu::PanelSequence_Step), "auto_menu", "PanelSequence_Step", GAME_MEMBER(PanelSequence_Step)},
+    {EXE_ROW(fn::menu::function_454310), "auto_menu", "function_454310", GAME_MEMBER(function_454310)},
+    {EXE_ROW(fn::menu::fn_455680), "auto_menu", "function_455680", GAME_STDCALL(function_455680)},
+    {EXE_ROW(fn::menu::MovieTrack_RunDueActions), "auto_menu", "MovieTrack_RunDueActions", GAME_MEMBER(MovieTrack_RunDueActions)},
+    {EXE_ROW(fn::menu::MovieTrack_StopActions), "auto_menu", "MovieTrack_StopActions", GAME_MEMBER(MovieTrack_StopActions)},
+    {EXE_ROW(fn::menu::MovieTrack_Rewind), "auto_menu", "MovieTrack_Rewind", GAME_MEMBER(MovieTrack_Rewind)},
+    {EXE_ROW(fn::other::BSP_ShakeChannel_Construct), "auto_menu", "ShakeChannel_Construct", GAME_MEMBER(ShakeChannel_Construct)},
+    {EXE_ROW(fn::menu::MovieList_Destroy), "auto_menu", "MovieList_Destroy", GAME_MEMBER(MovieList_Destroy)},
+    {EXE_ROW(fn::menu::fn_457F30), "auto_menu", "function_457F30", GAME_STDCALL(function_457F30)},
 };
 extern "C" const x32::Fn k3a_00455680 = GAME_STDCALL(function_455680); extern "C" void k3_00455680(x32::Cpu& c) { k3a_00455680(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00456420 = GAME_MEMBER(ShakeChannel_Construct); extern "C" void k3_00456420(x32::Cpu& c) { k3a_00456420(c); }   // K3 direct target

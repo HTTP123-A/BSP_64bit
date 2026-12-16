@@ -87,7 +87,7 @@ void Material_SetShaderAndClearParameters(Material* self, Object_6* shader) {
         auto* p2 = p[i].get();
         if (p2) {
             p2->destroy();
-            exe::ReturnNative88BytePoolSlot(0xF8D3E4u, p2);
+            exe::ReturnNative88BytePoolSlot(game::exe::var::render::parameters, p2);
         }
     }
     self->parameterCount = 0;
@@ -188,17 +188,17 @@ void RenderLabelLock_DestroyBase(RenderLabelLock* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB18B60, "auto_render", "Material_CloneConstruct", GAME_MEMBER(Material_CloneConstruct)},
-    {0xB18FB0, "auto_render", "MaterialEffect_SetTextureName", GAME_MEMBER(MaterialEffect_SetTextureName)},
-    {0xB19210, "auto_render", "Material_SetShaderAndClearParameters", GAME_MEMBER(Material_SetShaderAndClearParameters)},
-    {0xB19980, "auto_render", "TextureResourceBase_Construct", GAME_MEMBER(TextureResourceBase_Construct)},
-    {0xB19A60, "auto_render", "TextureSourceRegistry_ClearAllChildren", GAME_MEMBER(TextureSourceRegistry_ClearAllChildren)},
-    {0xB19C70, "auto_render", "TypeInfo_InitializeShaderDataSource", GAME_MEMBER(TypeInfo_InitializeShaderDataSource)},
-    {0xB1B4D0, "auto_render", "load_native_sampler_with_default_options", GAME_MEMBER(load_native_sampler_with_default_options)},
-    {0xB1BF70, "auto_render", "RenderBatchPreparationJob_Invoke", enter_B1BF70},
-    {0xB1C3A0, "auto_render", "RenderBatchLock_UnwindBase", GAME_MEMBER(RenderBatchLock_UnwindBase)},
-    {0xB1C3C0, "auto_render", "RenderCommandQueueBase_DestroyBody", GAME_MEMBER(RenderCommandQueueBase_DestroyBody)},
-    {0xB1C610, "auto_render", "RenderLabelLock_DestroyBase", GAME_MEMBER(RenderLabelLock_DestroyBase)},
+    {EXE_ROW(fn::material::copyConstruct), "auto_render", "Material_CloneConstruct", GAME_MEMBER(Material_CloneConstruct)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_SetTextureName), "auto_render", "MaterialEffect_SetTextureName", GAME_MEMBER(MaterialEffect_SetTextureName)},
+    {EXE_ROW(fn::material::setShaderAndClearParameters), "auto_render", "Material_SetShaderAndClearParameters", GAME_MEMBER(Material_SetShaderAndClearParameters)},
+    {EXE_ROW(fn::render::TextureResourceBase_Construct), "auto_render", "TextureResourceBase_Construct", GAME_MEMBER(TextureResourceBase_Construct)},
+    {EXE_ROW(fn::render::forgetSources), "auto_render", "TextureSourceRegistry_ClearAllChildren", GAME_MEMBER(TextureSourceRegistry_ClearAllChildren)},
+    {EXE_ROW(fn::render::BSP_TypeInfo_InitializeShaderDataSource), "auto_render", "TypeInfo_InitializeShaderDataSource", GAME_MEMBER(TypeInfo_InitializeShaderDataSource)},
+    {EXE_ROW(fn::other::load_native_sampler_with_default_options_00b1b4d), "auto_render", "load_native_sampler_with_default_options", GAME_MEMBER(load_native_sampler_with_default_options)},
+    {s32(game::exe::fn::render::BSP_RenderBatchPreparationJob_Invoke), "auto_render", "RenderBatchPreparationJob_Invoke", enter_B1BF70},
+    {EXE_ROW(fn::render::RenderBatchLock_UnwindBase), "auto_render", "RenderBatchLock_UnwindBase", GAME_MEMBER(RenderBatchLock_UnwindBase)},
+    {EXE_ROW(fn::render::RenderCommandQueueBase_DestroyBody), "auto_render", "RenderCommandQueueBase_DestroyBody", GAME_MEMBER(RenderCommandQueueBase_DestroyBody)},
+    {EXE_ROW(fn::render::RenderLabelLock_DestroyBase), "auto_render", "RenderLabelLock_DestroyBase", GAME_MEMBER(RenderLabelLock_DestroyBase)},
 };
 extern "C" const x32::Fn k3a_00B18FB0 = GAME_MEMBER(MaterialEffect_SetTextureName); extern "C" void k3_00B18FB0(x32::Cpu& c) { k3a_00B18FB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19210 = GAME_MEMBER(Material_SetShaderAndClearParameters); extern "C" void k3_00B19210(x32::Cpu& c) { k3a_00B19210(c); }   // K3 direct target

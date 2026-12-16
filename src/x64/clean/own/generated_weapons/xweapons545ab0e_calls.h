@@ -6,6 +6,6 @@
 namespace game::xweapons545ab0e {
 
 namespace exe {
-inline s32 HudWeaponGroupEntryA_Destruct(Word self) { return call<s32>(0x545550, self); }
+inline s32 HudWeaponGroupEntryA_Destruct(Word self) { return call<s32>(game::exe::fn::weapons::BSP_HudWeaponGroupEntryA_Destruct, self); }
 }
 }

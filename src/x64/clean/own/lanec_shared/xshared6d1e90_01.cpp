@@ -1,6 +1,7 @@
 // xshared6d1e90_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared6d1e90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared6d1e90 {
@@ -204,7 +205,7 @@ void enter_6D9520(Cpu& c) {
     word10 = 1;
     word14 = eax;
     ecx = edi;
-    enter(c, entry - 0x14, 0x41DD40u, 0x6D955Eu);  // NativeString_Resize
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_6D9520 + 0x3E);  // NativeString_Resize
     if (memory<u32>(ebp) == 0) goto at6D9577;
     ecx = memory<u32>(edi);
     edx = memory<u32>(ebp + 4);
@@ -212,7 +213,7 @@ void enter_6D9520(Cpu& c) {
     word10 = ecx;
     word14 = edx;
     word18 = eax;
-    enter(c, entry - 0x18, 0xBF7680u, 0x6D9574u);  // _memcpy
+    enter(c, entry - 0x18, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_6D9520 + 0x54);  // _memcpy
 at6D9577:
     ecx = memory<u32>(ebp + 8);
     setLow(edx, part<u8>(arg5, 0));
@@ -251,32 +252,33 @@ void enter_6D3040(Cpu& c) { enterPrivate(c, 2, [&] { return AirFieldCollision_Fi
 void enter_6D3200(Cpu& c) { enterPrivate(c, 1, [&] { return AirField_Update(incoming<AirField*>(c.ecx), incoming<s32>(c.edi), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x6D1E90, "lanec_shared", "unit_empty_hook", GAME_STDCALL(unit_empty_hook)},
-    {0x6D1EA0, "lanec_shared", "unit_empty_hook_006d1e90", GAME_STDCALL(unit_empty_hook_006d1e90)},
-    {0x6D1ED0, "lanec_shared", "unit_false_hook", GAME_STDCALL(unit_false_hook)},
-    {0x6D1EE0, "lanec_shared", "Unit_VSlot1D4_ReturnZero", GAME_STDCALL(Unit_VSlot1D4_ReturnZero)},
-    {0x6D1EF0, "lanec_shared", "ShipUnit_IsAliveAndActive_vt124", GAME_MEMBER(ShipUnit_IsAliveAndActive_vt124)},
-    {0x6D1F20, "lanec_shared", "UnitTick_NoOpFloat", GAME_STDCALL(UnitTick_NoOpFloat)},
-    {0x6D1F80, "lanec_shared", "function_6D1F80", GAME_STDCALL(function_6D1F80)},
-    {0x6D1F90, "lanec_shared", "Unit_VSlot1EC_Noop", GAME_STDCALL(Unit_VSlot1EC_Noop)},
-    {0x6D1FA0, "lanec_shared", "Unit_ShowsOnMinimap_True", GAME_STDCALL(Unit_ShowsOnMinimap_True)},
-    {0x6D2040, "lanec_shared", "AirField_GetHeading", GAME_MEMBER(AirField_GetHeading)},
-    {0x6D2A90, "lanec_shared", "AirField_GetWorldPosition", GAME_MEMBER(AirField_GetWorldPosition)},
-    {0x6D2EE0, "lanec_shared", "function_6D2EE0", GAME_MEMBER(function_6D2EE0)},
-    {0x6D3040, "lanec_shared", "AirFieldCollision_FillHitRecord", enter_6D3040},
-    {0x6D30F0, "lanec_shared", "function_6D30F0", GAME_STDCALL(function_6D30F0)},
-    {0x6D3100, "lanec_shared", "function_6D3100", GAME_STDCALL(function_6D3100)},
-    {0x6D3200, "lanec_shared", "AirField_Update", enter_6D3200},
-    {0x6D3770, "lanec_shared", "AirFieldLockSingleton_Destruct", GAME_MEMBER(AirFieldLockSingleton_Destruct)},
-    {0x6D44C0, "lanec_shared", "NetEntityCreateMessage_VSlot18_ReturnZero", GAME_STDCALL(NetEntityCreateMessage_VSlot18_ReturnZero)},
-    {0x6D7F80, "lanec_shared", "function_6D7F80", GAME_MEMBER(function_6D7F80)},
-    {0x6D8870, "lanec_shared", "function_6D8870", GAME_MEMBER(function_6D8870)},
-    {0x6D9520, "lanec_shared", "sub_6D9520", enter_6D9520},
-    {0x6DFD20, "lanec_shared", "SensorCategory_SurfaceShip", GAME_STDCALL(SensorCategory_SurfaceShip)},
-    {0x6DFD30, "lanec_shared", "function_6DFD30", GAME_STDCALL(function_6DFD30)},
-    {0x6DFD50, "lanec_shared", "function_6DFD50", GAME_MEMBER(function_6DFD50)},
-    {0x6DFD60, "lanec_shared", "UnitInstance_GetHullHeading", GAME_MEMBER(UnitInstance_GetHullHeading)},
+    {EXE_ROW(fn::shared::unit_empty_hook), "lanec_shared", "unit_empty_hook", GAME_STDCALL(unit_empty_hook)},
+    {EXE_ROW(fn::shared::unit_empty_hook_006d1e90), "lanec_shared", "unit_empty_hook_006d1e90", GAME_STDCALL(unit_empty_hook_006d1e90)},
+    {EXE_ROW(fn::shared::unit_false_hook), "lanec_shared", "unit_false_hook", GAME_STDCALL(unit_false_hook)},
+    {EXE_ROW(fn::shared::Unit_VSlot1D4_ReturnZero), "lanec_shared", "Unit_VSlot1D4_ReturnZero", GAME_STDCALL(Unit_VSlot1D4_ReturnZero)},
+    {EXE_ROW(fn::shared::ShipUnit_IsAliveAndActive_vt124), "lanec_shared", "ShipUnit_IsAliveAndActive_vt124", GAME_MEMBER(ShipUnit_IsAliveAndActive_vt124)},
+    {EXE_ROW(fn::shared::UnitTick_NoOpFloat), "lanec_shared", "UnitTick_NoOpFloat", GAME_STDCALL(UnitTick_NoOpFloat)},
+    {EXE_ROW(fn::shared::function_6D1F80), "lanec_shared", "function_6D1F80", GAME_STDCALL(function_6D1F80)},
+    {EXE_ROW(fn::shared::Unit_VSlot1EC_Noop), "lanec_shared", "Unit_VSlot1EC_Noop", GAME_STDCALL(Unit_VSlot1EC_Noop)},
+    {EXE_ROW(fn::shared::Unit_ShowsOnMinimap_True), "lanec_shared", "Unit_ShowsOnMinimap_True", GAME_STDCALL(Unit_ShowsOnMinimap_True)},
+    {EXE_ROW(fn::shared::AirField_GetHeading), "lanec_shared", "AirField_GetHeading", GAME_MEMBER(AirField_GetHeading)},
+    {EXE_ROW(fn::shared::AirField_GetWorldPosition), "lanec_shared", "AirField_GetWorldPosition", GAME_MEMBER(AirField_GetWorldPosition)},
+    {EXE_ROW(fn::shared::function_6D2EE0), "lanec_shared", "function_6D2EE0", GAME_MEMBER(function_6D2EE0)},
+    {s32(game::exe::fn::planes::BSP_AirFieldCollision_FillHitRecord), "lanec_shared", "AirFieldCollision_FillHitRecord", enter_6D3040},
+    {EXE_ROW(fn::shared::function_6D30F0), "lanec_shared", "function_6D30F0", GAME_STDCALL(function_6D30F0)},
+    {EXE_ROW(fn::shared::function_6D3100), "lanec_shared", "function_6D3100", GAME_STDCALL(function_6D3100)},
+    {s32(game::exe::fn::planes::BSP_AirField_Update), "lanec_shared", "AirField_Update", enter_6D3200},
+    {EXE_ROW(fn::shared::AirFieldLockSingleton_Destruct), "lanec_shared", "AirFieldLockSingleton_Destruct", GAME_MEMBER(AirFieldLockSingleton_Destruct)},
+    {EXE_ROW(fn::shared::NetEntityCreateMessage_VSlot18_ReturnZero), "lanec_shared", "NetEntityCreateMessage_VSlot18_ReturnZero", GAME_STDCALL(NetEntityCreateMessage_VSlot18_ReturnZero)},
+    {EXE_ROW(fn::shared::function_6D7F80), "lanec_shared", "function_6D7F80", GAME_MEMBER(function_6D7F80)},
+    {EXE_ROW(fn::menu::fn_6D8870), "lanec_shared", "function_6D8870", GAME_MEMBER(function_6D8870)},
+    {s32(game::exe::fn::shared::fn_6D9520), "lanec_shared", "sub_6D9520", enter_6D9520},
+    {EXE_ROW(fn::shared::SensorCategory_SurfaceShip), "lanec_shared", "SensorCategory_SurfaceShip", GAME_STDCALL(SensorCategory_SurfaceShip)},
+    {EXE_ROW(fn::shared::function_6DFD30), "lanec_shared", "function_6DFD30", GAME_STDCALL(function_6DFD30)},
+    {EXE_ROW(fn::shared::function_6DFD50), "lanec_shared", "function_6DFD50", GAME_MEMBER(function_6DFD50)},
+    {EXE_ROW(fn::shared::UnitInstance_GetHullHeading), "lanec_shared", "UnitInstance_GetHullHeading", GAME_MEMBER(UnitInstance_GetHullHeading)},
 };
+extern "C" const x32::Fn k3a_006D8870 = GAME_MEMBER(function_6D8870); extern "C" void k3_006D8870(x32::Cpu& c) { k3a_006D8870(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

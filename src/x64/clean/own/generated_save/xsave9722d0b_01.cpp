@@ -25,7 +25,7 @@ void enter_9722D0(Cpu& c) {
     push(c, ecx);
     push(c, edx);
     ecx = edi;
-    enter(c, esp, eax, 0x9722F7u);
+    enter(c, esp, eax, game::exe::fn::saved::loadNumbers + 0x27);
     eax = esp + 0x20;
     ecx = 0xF9u;
 at972300:
@@ -40,7 +40,7 @@ at972300:
     push(c, eax);
     ecx = edi;
     memory<u32>(esp + 0x7F4) = ebx;
-    enter(c, esp, edx, 0x972325u);
+    enter(c, esp, edx, game::exe::fn::saved::loadNumbers + 0x55);
     if (s32(memory<u32>(esp + 0x7F0)) <= s32(ebx)) goto at972377;
     ebp = esi + 4;
     esi = esp + 0x20;
@@ -57,13 +57,13 @@ at972335:
     push(c, eax);
     push(c, ecx);
     ecx = edi;
-    enter(c, esp, edx, 0x972357u);
+    enter(c, esp, edx, game::exe::fn::saved::loadNumbers + 0x87);
     eax = esp + 0x10;
     push(c, eax);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = ebp;
-    enter(c, esp, 0x971250u, 0x972368u);
+    enter(c, esp, game::exe::fn::other::fn_971250, game::exe::fn::saved::loadNumbers + 0x98);
     ebx += 1;
     esi += 8;
     if (s32(ebx) < s32(memory<u32>(esp + 0x7F0))) goto at972335;
@@ -71,7 +71,7 @@ at972377:
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 8);
     ecx = edi;
-    enter(c, esp, eax, 0x972380u);
+    enter(c, esp, eax, game::exe::fn::saved::loadNumbers + 0xB0);
     edi = pop(c);
     esi = pop(c);
     ebp = pop(c);
@@ -100,7 +100,7 @@ void enter_972390(Cpu& c) {
     push(c, ecx);
     push(c, edx);
     ecx = edi;
-    enter(c, esp, eax, 0x9723B7u);
+    enter(c, esp, eax, game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet + 0x27);
     eax = esp + 0x20;
     ecx = 0xF9u;
 at9723C0:
@@ -115,7 +115,7 @@ at9723C0:
     push(c, eax);
     ecx = edi;
     memory<u32>(esp + 0x7F4) = ebx;
-    enter(c, esp, edx, 0x9723E5u);
+    enter(c, esp, edx, game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet + 0x55);
     if (s32(memory<u32>(esp + 0x7F0)) <= s32(ebx)) goto at972437;
     ebp = esi + 4;
     esi = esp + 0x20;
@@ -132,13 +132,13 @@ at9723F5:
     push(c, eax);
     push(c, ecx);
     ecx = edi;
-    enter(c, esp, edx, 0x972417u);
+    enter(c, esp, edx, game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet + 0x87);
     eax = esp + 0x13;
     push(c, eax);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = ebp;
-    enter(c, esp, 0x971310u, 0x972428u);
+    enter(c, esp, game::exe::fn::save::fn_971310, game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet + 0x98);
     ebx += 1;
     esi += 8;
     if (s32(ebx) < s32(memory<u32>(esp + 0x7F0))) goto at9723F5;
@@ -146,7 +146,7 @@ at972437:
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 8);
     ecx = edi;
-    enter(c, esp, eax, 0x972440u);
+    enter(c, esp, eax, game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet + 0xB0);
     edi = pop(c);
     esi = pop(c);
     ebp = pop(c);
@@ -156,8 +156,8 @@ at972437:
 }
 
 x32::Rep rows[] = {
-    {0x9722D0, "auto_save", "ArchiveReader_LoadIntSet", enter_9722D0},
-    {0x972390, "auto_save", "ArchiveReader_LoadBoolSet", enter_972390},
+    {s32(game::exe::fn::saved::loadNumbers), "auto_save", "ArchiveReader_LoadIntSet", enter_9722D0},
+    {s32(game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet), "auto_save", "ArchiveReader_LoadBoolSet", enter_972390},
 };
 const bool installed = install(rows);
 }  // namespace

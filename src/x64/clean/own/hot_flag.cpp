@@ -1,6 +1,7 @@
 // hot_flag.cpp - the cloth of the three waving flags: a grid of points held together by springs, blown by the wind, fixed to the pole at column 0.
 // One call moves a flag by the time of a frame in steps of at most 1/40 s, each step with the speeds of its middle.
 #include "hot.h"
+#include "exe/addresses.h"
 
 namespace {
 using namespace hot;
@@ -20,7 +21,6 @@ struct Flag {
 };
 AT(Flag, place, 0x08); AT(Flag, normal, 0x1C); AT(Flag, windAngle, 0x2C); AT(Flag, columns, 0x3C); AT(Flag, stiffness, 0x4C); AT(Flag, rowGap, 0x60); AT(Flag, frame, 0x74);
 
-constexpr u32 kGame = 0xE188A8, kFlagFrame = 0xE19B10, kRandomBetween = 0xBD2F10;
 constexpr float kLongestFrame = 0.5f, kStepsPerSecond = 40.0f, kWindSpeed = 100.0f;
 
 void findNormals(const Flag& flag) {
@@ -90,9 +90,9 @@ void move(const Flag& flag, Vec3* newPlace, Vec3* newSpeed, const Vec3* pace, fl
 void wave(Cpu& c) {
     Flag& flag = *self<Flag>(c);
     const float time = argument<float>(c, 0) > kLongestFrame ? kLongestFrame : argument<float>(c, 0);
-    flag.frame = global<u32>(kFlagFrame) = x32::m32(global<u32>(kGame) + 0x648);
+    flag.frame = global<u32>(::game::exe::var::hotFlag::flagFrame) = x32::m32(global<u32>(::game::exe::var::theGame) + 0x648);
 
-    const float flutter = callFloat(c, kRandomBetween, {bitsOf(-0.01f), bitsOf(0.01f)});
+    const float flutter = callFloat(c, ::game::exe::fn::random::between, {bitsOf(-0.01f), bitsOf(0.01f)});
     const __m128 wind = _mm_setr_ps(flutter, std::sin(flag.windAngle), -std::cos(flag.windAngle), 0.0f);
     store3(&flag.wind, _mm_mul_ps(unitOrShorter(wind), splat(kWindSpeed)));
 
@@ -108,7 +108,7 @@ void wave(Cpu& c) {
     leave(c, 1);
 }
 
-x32::Rep replaced[] = {{0x70AA70, "hot_flag", "wave", wave}};
+x32::Rep replaced[] = {{::game::exe::fn::flagModel::updateWave, "hot_flag", "wave", wave}};
 const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); return true; }();
 }  // namespace
 extern "C" int x64_keep_hot_flag() { return registered; }

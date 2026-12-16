@@ -78,7 +78,7 @@ void SupportSites_BuildWithIcons(SupportSites* self, float* depth) {
 }
 
 x32::Rep rows[] = {
-    {0x66DF30, "auto_mission", "SupportSites_BuildWithIcons", GAME_REGISTERS(SupportSites_BuildWithIcons)},
+    {EXE_ROW(fn::hud::BSP_SupportSites_BuildWithIcons), "auto_mission", "SupportSites_BuildWithIcons", GAME_REGISTERS(SupportSites_BuildWithIcons)},
 };
 const bool installed = install(rows);
 }  // namespace

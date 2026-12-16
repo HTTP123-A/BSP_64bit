@@ -141,7 +141,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
             exe::NativeString_Resize(&string2, 0, 1);
             auto* characters2 = string2.characters.get();
             const s32 length3 = string2.length;
-            if (characters2) std::memcpy(characters2, pointer<void>(0xCE3A0Cu), u32(length3 + 1));
+            if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::strings::empty), u32(length3 + 1));
             s32 stricmp{};
             if (object4->field_54 == 0) {
                 stricmp = length3 != 0 ? -1 : 0;
@@ -156,7 +156,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
             if (characters2) exe::SizedStoragePool_ReturnBlock(exe::SizedStoragePool_GetSingleton(0), characters2, length3 + 1, 1);
             if (yes) {
                 s32 value_58 = object4->field_58;
-                if (value_58 == 0) value_58 = 0xe18560;
+                if (value_58 == 0) value_58 = game::exe::var::data::data_E18560;
                 local = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value_58);
             }
             auto* sizedStoragePool_0 = local2.sizedStoragePool_0.get();
@@ -210,7 +210,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
 }
 
 x32::Rep rows[] = {
-    {0x46B730, "auto_scene", "SceneDatabase_KillPass", GAME_MEMBER(SceneDatabase_KillPass)},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_KillPass), "auto_scene", "SceneDatabase_KillPass", GAME_MEMBER(SceneDatabase_KillPass)},
 };
 const bool installed = install(rows);
 }  // namespace

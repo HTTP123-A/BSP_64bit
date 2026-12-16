@@ -88,13 +88,13 @@ void makeTables(World& w) {
     w.partTable[14] = node;
     w.classTable[2] = kind;
     const std::pair<u32, x32::Fn> replaced[] = {
-        {calls::kRefreshWorld, noteRefresh}, {calls::kForgetWorld, note<&s_forget>}, {calls::kBaseMessage, noteBase}, {calls::kRouteMessage, noteRoute}, {calls::kBroadcast, noteBroadcast}, {calls::kReloadMessage, noteMade<0xA1>},
-        {calls::kFireMessage, noteFireMessage}, {calls::kGunFireMessage, noteMade<0xA2>}, {calls::kPlaneAddedMessage, noteMade<0xA3>}, {calls::kTakeOffMessage, noteMade<0xA4>}, {calls::kInitGun, note<&s_initGun>},
-        {calls::kGunCanFire, note<&s_gunCanFire>}, {calls::kGunFires, note<&s_gunFires>}, {calls::kGunHandlesMessage, note<&s_gunMessage>}, {calls::kStepGun, noteStep<1>}, {calls::kStepRack, noteStep<2>}, {calls::kLoadoutOf, noteLoadout},
-        {calls::kHasRound, note<&s_hasRound2>}, {calls::kLoadedClass, noteLoadedClass}, {calls::kMakeRounds, note<&s_makeRounds>}, {calls::kBombClass, noteBombClass}, {calls::kEntityOfHandle, noteHandle}, {calls::kKill, note<&s_kill>},
-        {calls::kEnterWorld, note<&s_enter>}, {calls::kLeaveWorld, note<&s_leave>}, {calls::kAppendToList, note<&s_append>}, {calls::kEraseFromList, note<&s_erase>}, {calls::kSetUpGun, note<&s_setUp>}, {calls::kSetReload, note<&s_barrel>},
-        {calls::kLaunchHeading, noteHeading}, {calls::kPlaneClass, notePlaneClass}, {calls::kCreateSquadron, noteSquadron}, {calls::kMakeBag, noteBag}, {calls::kAddInt, noteAddInt}, {calls::kAddFloat, noteAddFloat}, {calls::kEndBag, noteEndBag},
-        {calls::kKeepBag, noteKeep}, {calls::kGameMode, note<&s_mode>}, {calls::kSupportPoints, notePoints}, {calls::kStopWatching, note<&s_stopWatching>}, {calls::kWatch, noteWatch}};
+        {::game::exe::fn::entity::refreshWorld, noteRefresh}, {::game::exe::fn::entity::forgetWorld, note<&s_forget>}, {::game::exe::fn::message::construct, noteBase}, {::game::exe::fn::message::sendToHost, noteRoute}, {::game::exe::fn::unit::sendToOthers, noteBroadcast}, {::game::exe::fn::rack::reloadMessage, noteMade<0xA1>},
+        {::game::exe::fn::rack::fireMessage, noteFireMessage}, {::game::exe::fn::rack::gunFireMessage, noteMade<0xA2>}, {::game::exe::fn::rack::planeAddedMessage, noteMade<0xA3>}, {::game::exe::fn::rack::takeOffMessage, noteMade<0xA4>}, {::game::exe::fn::gun::init, note<&s_initGun>},
+        {::game::exe::fn::gun::baseCanFire, note<&s_gunCanFire>}, {::game::exe::fn::gun::fires, note<&s_gunFires>}, {::game::exe::fn::gun::handleMessage, note<&s_gunMessage>}, {::game::exe::fn::gun::fixedStep, noteStep<1>}, {::game::exe::fn::rack::step, noteStep<2>}, {::game::exe::fn::rack::loadoutOf, noteLoadout},
+        {::game::exe::fn::rack::hasRound, note<&s_hasRound2>}, {::game::exe::fn::rack::loadedClass, noteLoadedClass}, {::game::exe::fn::rack::makeRounds, note<&s_makeRounds>}, {::game::exe::fn::rack::bombClass, noteBombClass}, {::game::exe::fn::entity::ofHandle, noteHandle}, {::game::exe::fn::entity::remove, note<&s_kill>},
+        {::game::exe::fn::entity::enterWorld, note<&s_enter>}, {::game::exe::fn::entity::leaveWorld, note<&s_leave>}, {::game::exe::fn::list::append, note<&s_append>}, {::game::exe::fn::list::erase, note<&s_erase>}, {::game::exe::fn::gun::setUp, note<&s_setUp>}, {::game::exe::fn::gun::setReload, note<&s_barrel>},
+        {::game::exe::fn::launch::heading, noteHeading}, {::game::exe::fn::plane::classOf, notePlaneClass}, {::game::exe::fn::squadron::create, noteSquadron}, {::game::exe::fn::bag::make, noteBag}, {::game::exe::fn::bag::addInt, noteAddInt}, {::game::exe::fn::bag::addFloat, noteAddFloat}, {::game::exe::fn::bag::end, noteEndBag},
+        {::game::exe::fn::bag::keep, noteKeep}, {::game::exe::fn::session::gameMode, note<&s_mode>}, {::game::exe::fn::mission::supportPoints, notePoints}, {::game::exe::fn::entity::watchEnds, note<&s_stopWatching>}, {::game::exe::fn::entity::watch, noteWatch}};
     static bool isReady = false;
     if (!isReady) for (const auto& [address, f] : replaced) x32::set_fn(address, f, "note");
     isReady = true;
@@ -149,10 +149,10 @@ void makeWorld(Random& r) {
     for (int i = 0; i < 2; ++i) w.reload[i] = r.number(-1, 1);
     at<s32>(w.planeClass, 0x124) = r.below(100);
     at<u32>(w.planeClass, 0x13C) = plane;
-    global<u32>(calls::kGame) = addressOf(w.game);
+    global<u32>(::game::exe::var::theGame) = addressOf(w.game);
     w.game[0x1FE4 / 4] = static_cast<u32>(r.below(3)); w.game[0x18EC / 4] = static_cast<u32>(r.below(4) - 1);
-    global<float>(calls::kReloadSpeed) = r.number(0.5f, 2);
-    global<s32>(calls::kStep) = 1000;
+    global<float>(::game::exe::var::reloadSpeed) = r.number(0.5f, 2);
+    global<s32>(::game::exe::var::stepNumber) = 1000;
     w.a = anyAxes(r).place; w.b = anyAxes(r).place;
 }
 void makeRack(Random& r) {

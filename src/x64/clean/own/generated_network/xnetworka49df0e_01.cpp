@@ -638,18 +638,18 @@ s32 XLiveSession_JoinLocalPlayer(XLiveSession* self, s32 extra) {
 void enter_A4AE70(Cpu& c) { enterPrivate(c, 0, [&] { return XLiveSession_JoinLocalPlayer(incoming<XLiveSession*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xA49DF0, "auto_network", "XLiveMatchmaking_PollSearch", GAME_MEMBER(XLiveMatchmaking_PollSearch)},
-    {0xA4A380, "auto_network", "XLiveHostQos_Construct", GAME_MEMBER(XLiveHostQos_Construct)},
-    {0xA4A3A0, "auto_network", "XLiveHostQos_ReleaseLookup", GAME_MEMBER(XLiveHostQos_ReleaseLookup)},
-    {0xA4A3D0, "auto_network", "XLiveHostQos_FinishIfComplete", GAME_MEMBER(XLiveHostQos_FinishIfComplete)},
-    {0xA4A420, "auto_network", "XLiveHostQos_ReleaseAndRelinkEntries", GAME_MEMBER(XLiveHostQos_ReleaseAndRelinkEntries)},
-    {0xA4A4E0, "auto_network", "XLiveHostQos_Poll", GAME_MEMBER(XLiveHostQos_Poll)},
-    {0xA4A790, "auto_network", "XLiveSession_TerminateXNet", GAME_MEMBER(XLiveSession_TerminateXNet)},
-    {0xA4A850, "auto_network", "XLiveSystem_PublishUserProperty10000030", GAME_STDCALL(XLiveSystem_PublishUserProperty10000030)},
-    {0xA4A890, "auto_network", "XLiveSession_SetUserProperties", GAME_MEMBER(XLiveSession_SetUserProperties)},
-    {0xA4AC40, "auto_network", "XLiveSession_Create", GAME_MEMBER(XLiveSession_Create)},
-    {0xA4ADC0, "auto_network", "XLiveSession_Delete", GAME_MEMBER(XLiveSession_Delete)},
-    {0xA4AE70, "auto_network", "XLiveSession_JoinLocalPlayer", enter_A4AE70},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_PollSearch), "auto_network", "XLiveMatchmaking_PollSearch", GAME_MEMBER(XLiveMatchmaking_PollSearch)},
+    {EXE_ROW(fn::network::BSP_XLiveHostQos_Construct), "auto_network", "XLiveHostQos_Construct", GAME_MEMBER(XLiveHostQos_Construct)},
+    {EXE_ROW(fn::network::XLiveHostQos_ReleaseLookup), "auto_network", "XLiveHostQos_ReleaseLookup", GAME_MEMBER(XLiveHostQos_ReleaseLookup)},
+    {EXE_ROW(fn::network::BSP_XLiveHostQos_FinishIfComplete), "auto_network", "XLiveHostQos_FinishIfComplete", GAME_MEMBER(XLiveHostQos_FinishIfComplete)},
+    {EXE_ROW(fn::network::BSP_XLiveHostQos_ReleaseAndRelinkEntries), "auto_network", "XLiveHostQos_ReleaseAndRelinkEntries", GAME_MEMBER(XLiveHostQos_ReleaseAndRelinkEntries)},
+    {EXE_ROW(fn::network::BSP_XLiveHostQos_Poll), "auto_network", "XLiveHostQos_Poll", GAME_MEMBER(XLiveHostQos_Poll)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_TerminateXNet), "auto_network", "XLiveSession_TerminateXNet", GAME_MEMBER(XLiveSession_TerminateXNet)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_PublishUserProperty10000030), "auto_network", "XLiveSystem_PublishUserProperty10000030", GAME_STDCALL(XLiveSystem_PublishUserProperty10000030)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_SetUserProperties), "auto_network", "XLiveSession_SetUserProperties", GAME_MEMBER(XLiveSession_SetUserProperties)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_Create), "auto_network", "XLiveSession_Create", GAME_MEMBER(XLiveSession_Create)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_Delete), "auto_network", "XLiveSession_Delete", GAME_MEMBER(XLiveSession_Delete)},
+    {s32(game::exe::fn::network::BSP_XLiveSession_JoinLocalPlayer), "auto_network", "XLiveSession_JoinLocalPlayer", enter_A4AE70},
 };
 extern "C" const x32::Fn k3a_00A4A3D0 = GAME_MEMBER(XLiveHostQos_FinishIfComplete); extern "C" void k3_00A4A3D0(x32::Cpu& c) { k3a_00A4A3D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4A420 = GAME_MEMBER(XLiveHostQos_ReleaseAndRelinkEntries); extern "C" void k3_00A4A420(x32::Cpu& c) { k3a_00A4A420(c); }   // K3 direct target

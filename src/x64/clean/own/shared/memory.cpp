@@ -2,25 +2,26 @@
 #include "memory.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
+#include "../exe/addresses.h"
 
 namespace game {
 using namespace calls;
 
-void* allocate(u32 bytes) { return call<void*>(kNew, 0, {bytes}); }
-void release(void* block) { if (block) call(kFree, 0, {block}); }
+void* allocate(u32 bytes) { return call<void*>(::game::exe::fn::crt::newMemory, 0, {bytes}); }
+void release(void* block) { if (block) call(::game::exe::fn::shared::free, 0, {block}); }
 
 void enter(Lock& lock) {
-    call(global<u32>(kEnterLock), 0, {&lock});
+    call(global<u32>(::game::exe::var::imports::enterCriticalSection), 0, {&lock});
     ++lock.depth;
 }
 void leave(Lock& lock) {
     --lock.depth;
-    call(global<u32>(kLeaveLock), 0, {&lock});
+    call(global<u32>(::game::exe::var::imports::leaveCriticalSection), 0, {&lock});
 }
 Singletons& singletons() {
-    if (auto* made = global<Ref<Singletons>>(kSingletons).get()) return *made;
-    call(kGetSingletons, 0);
-    return *global<Ref<Singletons>>(kSingletons).get();
+    if (auto* made = global<Ref<Singletons>>(::game::exe::var::shared::singletons).get()) return *made;
+    call(::game::exe::fn::shared::getSingletons, 0);
+    return *global<Ref<Singletons>>(::game::exe::var::shared::singletons).get();
 }
 
 namespace {
@@ -74,22 +75,22 @@ struct Pool {
 AT(Pool, used, 0x6ACFC8); AT(Pool, free, 0x6ACFCC); AT(Pool, lock, 0x8AD484);
 static_assert(sizeof(Pool) == 0x8AD4A0);
 
-void* heapBlock(u32 bytes) { return call<void*>(kMalloc, 0, {bytes}); }
+void* heapBlock(u32 bytes) { return call<void*>(::game::exe::fn::shared::malloc, 0, {bytes}); }
 Pool* construct(Pool* pool) {
-    pool->table = kPoolTable;
+    pool->table = ::game::exe::vtable::SharedPool;
     pool->free.clear();
-    call(global<u32>(kInitializeLock), 0, {&pool->lock});
+    call(global<u32>(::game::exe::var::scene::startLock), 0, {&pool->lock});
     pool->lock.depth = 0;
     pool->used = 0;
     return pool;
 }
 Pool* getPool() {
-    Ref<Pool>& pool = global<Ref<Pool>>(kPool);
+    Ref<Pool>& pool = global<Ref<Pool>>(::game::exe::var::shared::pool);
     if (pool) return pool.get();
     Guard guard(singletons().lock.get());
     if (!pool) {                                                          // another thread may have been faster
         if (void* memory = allocate(sizeof(Pool))) setRef(pool, construct(static_cast<Pool*>(memory)));
-        call(kRegisterSingleton, &singletons(), {pool});
+        call(::game::exe::fn::scene::endSingleton, &singletons(), {pool});
     }
     return pool.get();
 }
@@ -103,8 +104,8 @@ void* take(Pool* pool, u32 bytes, u32) {
     return block;
 }
 void put(Pool* pool, void* block, u32 bytes, u32) {
-    if (bytes >= kSizes) call(kFree, 0, {block});
-    else if (!global<u8>(kPoolIsGone)) {                                  // strings of static objects die after the pool
+    if (bytes >= kSizes) call(::game::exe::fn::shared::free, 0, {block});
+    else if (!global<u8>(::game::exe::var::shared::poolIsGone)) {                                  // strings of static objects die after the pool
         Guard guard(&pool->lock);
         pool->free.put(block, bytes);
     }
@@ -115,22 +116,22 @@ FreeRing* constructRing(FreeRing* ring) {
     return ring;
 }
 void destroy(Pool* pool) {
-    pool->table = kPoolTable;
-    global<u32>(kPoolIsGone) = 1;
+    pool->table = ::game::exe::vtable::SharedPool;
+    global<u32>(::game::exe::var::shared::poolIsGone) = 1;
     while (pool->lock.depth > 0) leave(pool->lock);
-    call(global<u32>(kDeleteLock), 0, {&pool->lock});
-    global<u32>(kPool) = 0;
-    pool->table = kEmptyTable;
+    call(global<u32>(::game::exe::var::scene::endLock), 0, {&pool->lock});
+    global<u32>(::game::exe::var::shared::pool) = 0;
+    pool->table = ::game::exe::vtable::NoTable;
 }
 Pool* deleteObject(Pool* pool, u32 flags) {
     destroy(pool);
-    if (flags & 1) call(kFree, 0, {pool});
+    if (flags & 1) call(::game::exe::fn::shared::free, 0, {pool});
     return pool;
 }
 Lock* createLock() {
     auto* lock = static_cast<Lock*>(allocate(sizeof(Lock)));
     if (!lock) return nullptr;
-    call(global<u32>(kInitializeLock), 0, {lock});
+    call(global<u32>(::game::exe::var::scene::startLock), 0, {lock});
     lock->depth = 0;
     return lock;
 }

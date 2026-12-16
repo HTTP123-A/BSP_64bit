@@ -5,24 +5,24 @@
 #include "xscript8b45c0e_types.h"
 
 namespace game::xscript8b45c0e {
-constexpr u32 kText_luaMW_Scoring_SetShipScore_failed = 0xD14480;   // "luaMW_Scoring_SetShipScore failed:"
-constexpr u32 kText_luakod = 0xD11294;   // "luakod"
-inline Ref<Object_5>& g_E188A8 = global<Ref<Object_5>>(0xE188A8);
-inline s32& g_F884C8 = global<s32>(0xF884C8);
-inline u8& g_F884CC = global<u8>(0xF884CC);
+constexpr u32 kText_luaMW_Scoring_SetShipScore_failed = game::exe::var::text::luaMW_Scoring_SetShipScore_failed;   // "luaMW_Scoring_SetShipScore failed:"
+constexpr u32 kText_luakod = game::exe::var::text::luakod;   // "luakod"
+inline Ref<Object_5>& g_E188A8 = global<Ref<Object_5>>(game::exe::var::theGame);
+inline s32& g_F884C8 = global<s32>(game::exe::var::data::data_F884C8);
+inline u8& g_F884CC = global<u8>(game::exe::var::data::data_F884CC);
 namespace exe {
-inline char* LuaObject_GetInteger(Word self) { return call<char*>(0xB66290, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline s32 NativeTaggedB6_ReadDword0C(Word self) { return call<s32>(0xB663F0, self); }
-inline s32 LuaObject_ResultCount(Word self) { return call<s32>(0xB66400, self); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(0xB66C00, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB677E0, self, {a1, a2}); }
-inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
-inline char* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<char*>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline char* NativeString_Assign(Word self, Word a1) { return callVia<char*>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 MissionScoring_SetSlotShipScore(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0090F170, 0x90F170, self, {a1, a2, a3}); }
+inline char* LuaObject_GetInteger(Word self) { return callVia<char*>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline s32 NativeTaggedB6_ReadDword0C(Word self) { return callVia<s32>(k3_00B663F0, game::exe::fn::other::BSP_NativeTaggedB6_ReadDword0C_00b663f0, self); }
+inline s32 LuaObject_ResultCount(Word self) { return callVia<s32>(k3_00B66400, game::exe::fn::script::BSP_LuaObject_ResultCount, self); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B677E0, game::exe::fn::scriptArgs::argument, self, {a1, a2}); }
+inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return callVia<s32>(k3_00B679B0, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, self, {a1}); }
+inline char* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<char*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* NativeString_Assign(Word self, Word a1) { return callVia<char*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 MissionScoring_SetSlotShipScore(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0090F170, game::exe::fn::missionScoring::setSlotShipScore, self, {a1, a2, a3}); }
 }
 }

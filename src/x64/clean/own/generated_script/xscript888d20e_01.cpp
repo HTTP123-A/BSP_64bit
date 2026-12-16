@@ -29,9 +29,9 @@ void owned_block_release(s32* self) {
 }
 
 x32::Rep rows[] = {
-    {0x888D20, "auto_script", "LuaTable_GetPtrField", GAME_MEMBER(LuaTable_GetPtrField)},
-    {0x889560, "auto_script", "function_889560", GAME_STDCALL(function_889560)},
-    {0x889610, "auto_script", "owned_block_release", GAME_MEMBER(owned_block_release)},
+    {EXE_ROW(fn::script::BSP_LuaTable_GetPtrField), "auto_script", "LuaTable_GetPtrField", GAME_MEMBER(LuaTable_GetPtrField)},
+    {EXE_ROW(fn::script::function_889560), "auto_script", "function_889560", GAME_STDCALL(function_889560)},
+    {EXE_ROW(fn::script::owned_block_release), "auto_script", "owned_block_release", GAME_MEMBER(owned_block_release)},
 };
 extern "C" const x32::Fn k3a_00888D20 = GAME_MEMBER(LuaTable_GetPtrField); extern "C" void k3_00888D20(x32::Cpu& c) { k3a_00888D20(c); }   // K3 direct target
 const bool installed = install(rows);

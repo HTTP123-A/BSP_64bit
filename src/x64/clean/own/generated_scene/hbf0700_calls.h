@@ -5,6 +5,6 @@
 namespace game::hbf0700 {
 
 namespace exe {
-inline s32 ResourceReaderBuffer_Reserve(Word self, Word a1) { return callVia<s32>(k3_00BF05D0, 0xBF05D0, self, {a1}); }
+inline s32 ResourceReaderBuffer_Reserve(Word self, Word a1) { return callVia<s32>(k3_00BF05D0, game::exe::fn::files::BSP_ResourceReaderBuffer_Reserve, self, {a1}); }
 }
 }

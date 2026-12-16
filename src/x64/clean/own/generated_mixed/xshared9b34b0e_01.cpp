@@ -118,18 +118,18 @@ void NamedPointerListArray_Resize(NamedPointerListArray* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9B34B0, "auto_mixed", "function_9B34B0", GAME_MEMBER(function_9B34B0)},
-    {0x9B34C0, "auto_mixed", "function_9B34C0", GAME_MEMBER(function_9B34C0)},
-    {0x9BC680, "auto_mixed", "Vt00D20838_Destruct", GAME_MEMBER(Vt00D20838_Destruct)},
-    {0x9BE2E0, "auto_mixed", "function_9BE2E0", GAME_MEMBER(function_9BE2E0)},
-    {0x9F7620, "auto_mixed", "function_9F7620", GAME_MEMBER(function_9F7620)},
-    {0xA31800, "auto_mixed", "GameSingleton_00f8aafc_ResetSingleton", GAME_MEMBER(GameSingleton_00f8aafc_ResetSingleton)},
-    {0xA4D0B0, "auto_mixed", "RefPtrPair_Clear", GAME_MEMBER(RefPtrPair_Clear)},
-    {0xAA85B0, "auto_mixed", "function_AA85B0", GAME_MEMBER(function_AA85B0)},
-    {0xAC6F30, "auto_mixed", "function_AC6F30", GAME_STDCALL(function_AC6F30)},
-    {0xAC6F40, "auto_mixed", "function_AC6F40", GAME_STDCALL(function_AC6F40)},
-    {0xAF0840, "auto_mixed", "function_AF0840", GAME_MEMBER(function_AF0840)},
-    {0xAFF210, "auto_mixed", "NamedPointerListArray_Resize", GAME_MEMBER(NamedPointerListArray_Resize)},
+    {EXE_ROW(fn::mixed::function_9B34B0), "auto_mixed", "function_9B34B0", GAME_MEMBER(function_9B34B0)},
+    {EXE_ROW(fn::mixed::function_9B34C0), "auto_mixed", "function_9B34C0", GAME_MEMBER(function_9B34C0)},
+    {EXE_ROW(fn::mixed::Vt00D20838_Destruct), "auto_mixed", "Vt00D20838_Destruct", GAME_MEMBER(Vt00D20838_Destruct)},
+    {EXE_ROW(fn::mixed::function_9BE2E0), "auto_mixed", "function_9BE2E0", GAME_MEMBER(function_9BE2E0)},
+    {EXE_ROW(fn::mixed::function_9F7620), "auto_mixed", "function_9F7620", GAME_MEMBER(function_9F7620)},
+    {EXE_ROW(fn::mixed::GameSingleton_00f8aafc_ResetSingleton), "auto_mixed", "GameSingleton_00f8aafc_ResetSingleton", GAME_MEMBER(GameSingleton_00f8aafc_ResetSingleton)},
+    {EXE_ROW(fn::mixed::RefPtrPair_Clear), "auto_mixed", "RefPtrPair_Clear", GAME_MEMBER(RefPtrPair_Clear)},
+    {EXE_ROW(fn::shared::fn_AA85B0), "auto_mixed", "function_AA85B0", GAME_MEMBER(function_AA85B0)},
+    {EXE_ROW(fn::mixed::function_AC6F30), "auto_mixed", "function_AC6F30", GAME_STDCALL(function_AC6F30)},
+    {EXE_ROW(fn::mixed::function_AC6F40), "auto_mixed", "function_AC6F40", GAME_STDCALL(function_AC6F40)},
+    {EXE_ROW(fn::mixed::function_AF0840), "auto_mixed", "function_AF0840", GAME_MEMBER(function_AF0840)},
+    {EXE_ROW(fn::other::BSP_NamedPointerListArray_Resize), "auto_mixed", "NamedPointerListArray_Resize", GAME_MEMBER(NamedPointerListArray_Resize)},
 };
 extern "C" const x32::Fn k3a_00AA85B0 = GAME_MEMBER(function_AA85B0); extern "C" void k3_00AA85B0(x32::Cpu& c) { k3a_00AA85B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AFF210 = GAME_MEMBER(NamedPointerListArray_Resize); extern "C" void k3_00AFF210(x32::Cpu& c) { k3a_00AFF210(c); }   // K3 direct target

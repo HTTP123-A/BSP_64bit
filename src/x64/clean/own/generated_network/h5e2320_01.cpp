@@ -36,7 +36,7 @@ LobbySettings* LobbySettings_FormatOptionLabel(LobbySettings* self, LobbySetting
         auto* game2 = g_E188A8.get();
         if (game2->paused == 0) {
             auto* object = as<Object_6>(game2->onlineName);
-            exe::NativeString_Assign(&string2, 0xce7898);
+            exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE7898));
             String string3{};
             auto* concat = exe::NativeString_Concat(exe::NativeString_FromInt(&string3, s8(object->field_28)), &string, &string2);
             exe::NativeString_ConcatInt(concat, self, s8(object->field_27));
@@ -71,7 +71,7 @@ LobbySettings* LobbySettings_FormatOptionLabel(LobbySettings* self, LobbySetting
         }
     }
     else if (lobbySettings == pointer<LobbySettings>(0xD)) {
-        exe::NativeString_CopyConstruct(self, 0xE195BCu);
+        exe::NativeString_CopyConstruct(self, game::exe::var::data::data_E195BC);
     }
     else {
         const s32 global_E195942 = g_E19594;
@@ -101,13 +101,13 @@ LobbySettings* LobbySettings_FormatOptionLabel(LobbySettings* self, LobbySetting
                 return self;
             }
         }
-        exe::NativeString_Assign(self, 0xceed40);
+        exe::NativeString_Assign(self, s32(game::exe::var::rdata::rdata_CEED40));
     }
     return self;
 }
 
 x32::Rep rows[] = {
-    {0x5E2320, "auto_network", "LobbySettings_FormatOptionLabel", GAME_REGISTERS(LobbySettings_FormatOptionLabel)},
+    {EXE_ROW(fn::network::BSP_LobbySettings_FormatOptionLabel), "auto_network", "LobbySettings_FormatOptionLabel", GAME_REGISTERS(LobbySettings_FormatOptionLabel)},
 };
 const bool installed = install(rows);
 }  // namespace

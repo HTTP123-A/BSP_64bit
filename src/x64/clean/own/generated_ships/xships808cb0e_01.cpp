@@ -14,7 +14,7 @@ SensorClassTable* SensorClassTable_Construct(SensorClassTable* self) {
 }
 
 x32::Rep rows[] = {
-    {0x808CB0, "auto_ships", "SensorClassTable_Construct", GAME_MEMBER(SensorClassTable_Construct)},
+    {EXE_ROW(fn::ships::SensorClassTable_Construct), "auto_ships", "SensorClassTable_Construct", GAME_MEMBER(SensorClassTable_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

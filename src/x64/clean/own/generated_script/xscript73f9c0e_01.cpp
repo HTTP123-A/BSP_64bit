@@ -58,7 +58,7 @@ LandConvoy* LandConvoy_BuildMemberName(LandConvoy* self, s32 extra) {
         return self;
     }
     s32 value = 1000;
-    auto* object = pointer<Object_8>(0xE0CC68);
+    auto* object = pointer<Object_8>(game::exe::var::data::data_E0CC68);
     s32 length2 = 0;
     String string2{};
     do {
@@ -97,12 +97,12 @@ LandConvoy* LandConvoy_BuildMemberName(LandConvoy* self, s32 extra) {
 }
 
 x32::Rep rows[] = {
-    {0x73F9C0, "auto_script", "NamedKeyArray_IndexOf", GAME_MEMBER(NamedKeyArray_IndexOf)},
-    {0x741120, "auto_script", "function_741120", GAME_MEMBER(function_741120)},
-    {0x741130, "auto_script", "function_741130", GAME_MEMBER(function_741130)},
-    {0x741140, "auto_script", "LandConvoy_SetSpeed", GAME_MEMBER(LandConvoy_SetSpeed)},
-    {0x741160, "auto_script", "LandConvoy_SetField344", GAME_MEMBER(LandConvoy_SetField344)},
-    {0x742A70, "auto_script", "LandConvoy_BuildMemberName", GAME_REGISTERS(LandConvoy_BuildMemberName)},
+    {EXE_ROW(fn::other::BSP_NamedKeyArray_IndexOf), "auto_script", "NamedKeyArray_IndexOf", GAME_MEMBER(NamedKeyArray_IndexOf)},
+    {EXE_ROW(fn::script::function_741120), "auto_script", "function_741120", GAME_MEMBER(function_741120)},
+    {EXE_ROW(fn::script::function_741130), "auto_script", "function_741130", GAME_MEMBER(function_741130)},
+    {EXE_ROW(fn::script::LandConvoy_SetSpeed), "auto_script", "LandConvoy_SetSpeed", GAME_MEMBER(LandConvoy_SetSpeed)},
+    {EXE_ROW(fn::script::LandConvoy_SetField344), "auto_script", "LandConvoy_SetField344", GAME_MEMBER(LandConvoy_SetField344)},
+    {EXE_ROW(fn::other::BSP_LandConvoy_BuildMemberName), "auto_script", "LandConvoy_BuildMemberName", GAME_REGISTERS(LandConvoy_BuildMemberName)},
 };
 extern "C" const x32::Fn k3a_00742A70 = GAME_REGISTERS(LandConvoy_BuildMemberName); extern "C" void k3_00742A70(x32::Cpu& c) { k3a_00742A70(c); }   // K3 direct target
 const bool installed = install(rows);

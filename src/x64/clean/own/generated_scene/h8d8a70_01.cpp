@@ -79,7 +79,7 @@ char* SceneTokenizer_PeekToken(SceneTokenizer* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8D8A70, "auto_scene", "SceneTokenizer_PeekToken", GAME_MEMBER(SceneTokenizer_PeekToken)},
+    {EXE_ROW(fn::other::BSP_SceneTokenizer_PeekToken), "auto_scene", "SceneTokenizer_PeekToken", GAME_MEMBER(SceneTokenizer_PeekToken)},
 };
 const bool installed = install(rows);
 }  // namespace

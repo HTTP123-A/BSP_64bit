@@ -37,7 +37,7 @@ void LuaStateOwner_ReleaseTrackedObject(LuaStateOwner* self, TrackedObject* obje
 }
 
 x32::Rep rows[] = {
-    {0xB66DE0, "auto_script", "LuaStateOwner_ReleaseTrackedObject", GAME_MEMBER(LuaStateOwner_ReleaseTrackedObject)},
+    {EXE_ROW(fn::script::BSP_LuaStateOwner_ReleaseTrackedObject), "auto_script", "LuaStateOwner_ReleaseTrackedObject", GAME_MEMBER(LuaStateOwner_ReleaseTrackedObject)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -154,10 +154,11 @@ bool hasAt(String* s, const String* part, u32 at) {
 s32 toInteger(String* s) { return std::atol(s->text()); }
 
 s32 findLast(String* s, const String* part, u32 from) {                   // place 0 is never looked at: callers search for something behind a name
-    const std::string_view all = s->view();
     if (!s->characters || !part->characters) return kNotFound;
-    const size_t at = all.substr(0, std::min<size_t>(from, all.size())).rfind(part->view());
-    return at == std::string_view::npos || at == 0 ? kNotFound : static_cast<s32>(at);
+    // as the exe 467CF0: from the last place the part fits before min(from, length) down to 1, compared with strncmp (stops at a 0 in the text, as the game's)
+    for (s32 at = static_cast<s32>(std::min(from, static_cast<u32>(s->length))) - part->length; at > 0; --at)
+        if (std::strncmp(s->characters.get() + at, part->characters.get(), static_cast<size_t>(part->length)) == 0) return at;
+    return kNotFound;
 }
 s32 findLastOf(String* s, const char* set, s32 from) {
     if (s->isEmpty() || !set || from < 0) return kNotFound;

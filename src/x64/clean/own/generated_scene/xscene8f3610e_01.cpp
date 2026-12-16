@@ -203,7 +203,7 @@ ScenePropertyBag* ScenePropertyBag_Clone(ScenePropertyBag* self, ScenePropertyBa
     auto* child_4 = scenePropertyBag2.field_4.get();
     while (child_4) {
         s32 value_4 = child_4->field_4;
-        if (value_4 == 0) value_4 = 0xf89450;
+        if (value_4 == 0) value_4 = game::exe::var::data::emptyPropertyName;
         exe::ScenePropertyBag_Insert(allocate2, scenePropertyBag, value_4, exe::SceneProperty_Clone(child_4->sceneProperty_8));
         exe::ScenePropertyBag_IteratorNext(&scenePropertyBag2);
         child_4 = scenePropertyBag2.field_4.get();
@@ -233,7 +233,7 @@ void EnumSymbolMap_Clear(EnumSymbolMap* self) {
                     singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_4);
                     exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_4, value3, 1);
                 }
-                call(imported(kImport_EnterCriticalSection), 0, {0xE17584u});
+                call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_E17584});
                 ++g_E1759C;
                 value_10 = child_0->field_10;
                 object2 = g_E175A0.get()[s32(value_10)].get();
@@ -242,7 +242,7 @@ void EnumSymbolMap_Clear(EnumSymbolMap* self) {
                 object2->field_580 = u16(object2->field_580 + 1);
                 if (value_10 < g_E175AC) g_E175AC = value_10;
                 --g_E1759C;
-                call(imported(kImport_LeaveCriticalSection), 0, {0xE17584u});
+                call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_E17584});
                 if (!child_C) break;
                 child_0 = child_C;
             }
@@ -268,18 +268,18 @@ void enter_8F3B60(Cpu& c) { enterPrivate(c, 2, [&] { return ScenePropertyBag_Add
 void enter_8F41F0(Cpu& c) { enterPrivate(c, 0, [&] { return ScenePropertyBag_Clone(incoming<ScenePropertyBag*>(c.ecx), incoming<ScenePropertyBag*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x8F3610, "auto_scene", "ScenePropertyBag_AddVector3ArrayProperty", enter_8F3610},
-    {0x8F3690, "auto_scene", "ScenePropertyBag_AddVector3Property", enter_8F3690},
-    {0x8F3770, "auto_scene", "ScenePropertyBag_AddFloatProperty", enter_8F3770},
-    {0x8F37E0, "auto_scene", "ScenePropertyBag_AddVector3PropertyXYZ", enter_8F37E0},
-    {0x8F3880, "auto_scene", "ScenePropertyBag_AddMatrixAsFloatArray", GAME_MEMBER(ScenePropertyBag_AddMatrixAsFloatArray)},
-    {0x8F3940, "auto_scene", "ScenePropertyBag_AddBoolProperty", enter_8F3940},
-    {0x8F3A20, "auto_scene", "ScenePropertyBag_AddEnumPropertyFromSymbol", GAME_MEMBER(ScenePropertyBag_AddEnumPropertyFromSymbol)},
-    {0x8F3AC0, "auto_scene", "ScenePropertyBag_AddReferenceProperty", GAME_MEMBER(ScenePropertyBag_AddReferenceProperty)},
-    {0x8F3B60, "auto_scene", "ScenePropertyBag_AddSubBagProperty", enter_8F3B60},
-    {0x8F41A0, "auto_scene", "ScenePropertyBag_Construct", GAME_MEMBER(ScenePropertyBag_Construct)},
-    {0x8F41F0, "auto_scene", "ScenePropertyBag_Clone", enter_8F41F0},
-    {0x8F4B60, "auto_scene", "EnumSymbolMap_Clear", GAME_MEMBER(EnumSymbolMap_Clear)},
+    {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddVector3ArrayProperty), "auto_scene", "ScenePropertyBag_AddVector3ArrayProperty", enter_8F3610},
+    {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddVector3Property), "auto_scene", "ScenePropertyBag_AddVector3Property", enter_8F3690},
+    {s32(game::exe::fn::bag::addFloat), "auto_scene", "ScenePropertyBag_AddFloatProperty", enter_8F3770},
+    {s32(game::exe::fn::bag::addVector), "auto_scene", "ScenePropertyBag_AddVector3PropertyXYZ", enter_8F37E0},
+    {EXE_ROW(fn::other::BSP_ScenePropertyBag_AddMatrixAsFloatArray), "auto_scene", "ScenePropertyBag_AddMatrixAsFloatArray", GAME_MEMBER(ScenePropertyBag_AddMatrixAsFloatArray)},
+    {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddBoolProperty), "auto_scene", "ScenePropertyBag_AddBoolProperty", enter_8F3940},
+    {EXE_ROW(fn::scene::ScenePropertyBag_AddEnumPropertyFromSymbol), "auto_scene", "ScenePropertyBag_AddEnumPropertyFromSymbol", GAME_MEMBER(ScenePropertyBag_AddEnumPropertyFromSymbol)},
+    {EXE_ROW(fn::planes::addReference), "auto_scene", "ScenePropertyBag_AddReferenceProperty", GAME_MEMBER(ScenePropertyBag_AddReferenceProperty)},
+    {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddSubBagProperty), "auto_scene", "ScenePropertyBag_AddSubBagProperty", enter_8F3B60},
+    {EXE_ROW(fn::bag::make), "auto_scene", "ScenePropertyBag_Construct", GAME_MEMBER(ScenePropertyBag_Construct)},
+    {s32(game::exe::fn::scenePropertyBag::clone), "auto_scene", "ScenePropertyBag_Clone", enter_8F41F0},
+    {EXE_ROW(fn::enumSymbolMap::clear), "auto_scene", "EnumSymbolMap_Clear", GAME_MEMBER(EnumSymbolMap_Clear)},
 };
 extern "C" const x32::Fn k3a_008F3880 = GAME_MEMBER(ScenePropertyBag_AddMatrixAsFloatArray); extern "C" void k3_008F3880(x32::Cpu& c) { k3a_008F3880(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F3AC0 = GAME_MEMBER(ScenePropertyBag_AddReferenceProperty); extern "C" void k3_008F3AC0(x32::Cpu& c) { k3a_008F3AC0(c); }   // K3 direct target

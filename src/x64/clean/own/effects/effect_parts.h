@@ -3,7 +3,9 @@
 // The module effect_cpp calls them EffectTemplate, EffectComponent, PointEffect and EffectInstance.
 #pragma once
 #include "particle_model.h"
+#include "../exe/addresses.h"
 
+namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 struct Effect;
 struct Part;
@@ -56,12 +58,12 @@ struct Effect : CountedObject {
 FIELD_AT(Effect, kind, 0x84); FIELD_AT(Effect, node, 0x110); static_assert(sizeof(Effect) == 0x114);
 
 struct GameLock { u32 table; Ref<Lock> lock; };                           // an object that only holds a lock
-inline Lock* effectLock() { return call<GameLock*>(calls::kEffectLock, 0)->lock.get(); }
+inline Lock* effectLock() { return call<GameLock*>(exe::fn::effects::effectLock, 0)->lock.get(); }
 
 // ---- the running game: the few fields that effects use
 struct Target { u8 unknown00[0xC8]; u8 poseIsFresh, unknownC9[0x33]; Vec3 place; };                                           // what the player steers
 struct Ocean { u8 unknown00[0xA8]; Ref<void> waves; };
 struct World { u8 unknown0000[0x19EC]; Ref<void> root; Ref<Ocean> ocean; u8 unknown19F4[8]; Ref<SceneNode> camera; u8 unknown1A00[0x4D4]; Ref<Target> player; };
 FIELD_AT(World, ocean, 0x19F0); FIELD_AT(World, camera, 0x19FC); FIELD_AT(World, player, 0x1ED4); FIELD_AT(Target, place, 0xFC);
-inline World* world() { return global<Ref<World>>(calls::kWorld).get(); }
+inline World* world() { return global<Ref<World>>(exe::var::theGame).get(); }
 }  // namespace effects

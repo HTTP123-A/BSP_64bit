@@ -223,18 +223,18 @@ void ScenePropertyValue_ConstructVector3(ScenePropertyValue* self, Vec3* vec, fl
 }
 
 x32::Rep rows[] = {
-    {0x4552F0, "auto_scene", "function_4552F0", GAME_MEMBER(function_4552F0)},
-    {0x455BC0, "auto_scene", "EntityTrack_FindSampleBefore", GAME_MEMBER(EntityTrack_FindSampleBefore)},
-    {0x455E30, "auto_scene", "EntityTrack_FindActionBefore", GAME_MEMBER(EntityTrack_FindActionBefore)},
-    {0x456D30, "auto_scene", "function_456D30", GAME_MEMBER(function_456D30)},
-    {0x457FF0, "auto_scene", "function_457FF0", GAME_MEMBER(function_457FF0)},
-    {0x458160, "auto_scene", "EntityTrack_LastSampleTime", GAME_MEMBER(EntityTrack_LastSampleTime)},
-    {0x45C440, "auto_scene", "SceneToken_Equals", GAME_MEMBER(SceneToken_Equals)},
-    {0x464F70, "auto_scene", "CommandTarget_FromEntityVoid", GAME_MEMBER(CommandTarget_FromEntityVoid)},
-    {0x465080, "auto_scene", "CommandTarget_FromEntity", GAME_MEMBER(CommandTarget_FromEntity)},
-    {0x466BB0, "auto_scene", "SceneNameHash_IteratorBegin", GAME_MEMBER(SceneNameHash_IteratorBegin)},
-    {0x466C00, "auto_scene", "SceneNameHash_IteratorNext", GAME_MEMBER(SceneNameHash_IteratorNext)},
-    {0x467C80, "auto_scene", "ScenePropertyValue_ConstructVector3", GAME_MEMBER(ScenePropertyValue_ConstructVector3)},
+    {EXE_ROW(fn::scene::function_4552F0), "auto_scene", "function_4552F0", GAME_MEMBER(function_4552F0)},
+    {EXE_ROW(fn::scene::EntityTrack_FindSampleBefore), "auto_scene", "EntityTrack_FindSampleBefore", GAME_MEMBER(EntityTrack_FindSampleBefore)},
+    {EXE_ROW(fn::other::BSP_EntityTrack_FindActionBefore), "auto_scene", "EntityTrack_FindActionBefore", GAME_MEMBER(EntityTrack_FindActionBefore)},
+    {EXE_ROW(fn::scene::fn_456D30), "auto_scene", "function_456D30", GAME_MEMBER(function_456D30)},
+    {EXE_ROW(fn::scene::fn_457FF0), "auto_scene", "function_457FF0", GAME_MEMBER(function_457FF0)},
+    {EXE_ROW(fn::other::BSP_EntityTrack_LastSampleTime), "auto_scene", "EntityTrack_LastSampleTime", GAME_MEMBER(EntityTrack_LastSampleTime)},
+    {EXE_ROW(fn::scene::SceneToken_Equals), "auto_scene", "SceneToken_Equals", GAME_MEMBER(SceneToken_Equals)},
+    {EXE_ROW(fn::scene::CommandTarget_FromEntityVoid), "auto_scene", "CommandTarget_FromEntityVoid", GAME_MEMBER(CommandTarget_FromEntityVoid)},
+    {EXE_ROW(fn::planes::targetOfUnit), "auto_scene", "CommandTarget_FromEntity", GAME_MEMBER(CommandTarget_FromEntity)},
+    {EXE_ROW(fn::other::BSP_SceneNameHash_IteratorBegin), "auto_scene", "SceneNameHash_IteratorBegin", GAME_MEMBER(SceneNameHash_IteratorBegin)},
+    {EXE_ROW(fn::other::BSP_SceneNameHash_IteratorNext), "auto_scene", "SceneNameHash_IteratorNext", GAME_MEMBER(SceneNameHash_IteratorNext)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyValue_ConstructVector3), "auto_scene", "ScenePropertyValue_ConstructVector3", GAME_MEMBER(ScenePropertyValue_ConstructVector3)},
 };
 extern "C" const x32::Fn k3a_00455E30 = GAME_MEMBER(EntityTrack_FindActionBefore); extern "C" void k3_00455E30(x32::Cpu& c) { k3a_00455E30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00456D30 = GAME_MEMBER(function_456D30); extern "C" void k3_00456D30(x32::Cpu& c) { k3a_00456D30(c); }   // K3 direct target

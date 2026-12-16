@@ -8,19 +8,19 @@ namespace phy {
 namespace p6b81f980 {
 // Tham so LuaKey/LuaRef truyen theo gia tri (8 byte): {kieu, gia tri}. Key: 0 = chuoi (con tro), 1 = so nguyen.
 // Dich: 1 = int*, 2 = float*, 3 = bool*, 5/8 = kieu rieng (con tro).
-constexpr u32 kEnterKey = 0xBD8E20;        // thiscall(rdr, key{2}) ret 8
-constexpr u32 kLeaveKey = 0xBD7A20;        // thiscall(rdr) (add ecx,4; jmp BD7130) - khong tham so
-constexpr u32 kReadField = 0xBD6830;       // thiscall(rdr, key{2}, dst{2}) ret 10h
-constexpr u32 kReadFieldDef = 0xBD68D0;    // thiscall(rdr, key{2}, dst{2}, def{2}) ret 18h
-constexpr u32 kHasKey = 0xBD5EB0;          // thiscall(rdr, key{2}) ret 8 -> al
+constexpr u32 kEnterKey = ::game::exe::fn::saved::enterKey;        // thiscall(rdr, key{2}) ret 8
+constexpr u32 kLeaveKey = ::game::exe::fn::saved::leaveKey;        // thiscall(rdr) (add ecx,4; jmp BD7130) - khong tham so
+constexpr u32 kReadField = ::game::exe::fn::saved::readField;       // thiscall(rdr, key{2}, dst{2}) ret 10h
+constexpr u32 kReadFieldDef = ::game::exe::fn::script::BSP_LuaReader_ReadFieldOrDefault;    // thiscall(rdr, key{2}, dst{2}, def{2}) ret 18h
+constexpr u32 kHasKey = ::game::exe::fn::script::BSP_LuaReader_HasKey;          // thiscall(rdr, key{2}) ret 8 -> al
 
 // LuaObject (14h byte) truyen theo gia tri: 9238A0 ghi DIA CHI doi tuong vao danh sach o cua LuaState (B67720), 4425C0
 // huy no theo dia chi (B67700 -> B66DE0). Phai dung ngay trong o tham so nhu exe, khong duoc chep 5 dword sang cho khac.
 template <class E> inline void saved_lua_reader(E& e, u32 s, u32 R, u32 slot) {
     const u32 T = e.local(0x14);
     e.w32(slot, T);                                                              // exe: mov [esp+40h], esp (= S-14h, bo dem T)
-    call_v(e, 0x9238A0, s, {T});                                                 // SEntity_GetSavedEntityLuaData
-    call_v(e, 0x4425C0, R, {e.r32(T), e.r32(T + 4), e.r32(T + 8), e.r32(T + 0xC), e.r32(T + 0x10)});
+    call_v(e, ::game::exe::fn::saved::data, s, {T});                                                 // SEntity_GetSavedEntityLuaData
+    call_v(e, ::game::exe::fn::script::BSP_LuaReader_Construct, R, {e.r32(T), e.r32(T + 4), e.r32(T + 8), e.r32(T + 0xC), e.r32(T + 0x10)});
 }
 #if defined(_M_IX86)
 __declspec(noinline) inline void saved_lua_reader(Game32Env&, u32 s, u32 R, u32) {
@@ -65,12 +65,12 @@ __declspec(noinline) inline void saved_lua_reader(Game32Env&, u32 s, u32 R, u32)
 // Khoi "neu byte +C8h == 0: dung ma tran the gioi +CCh" (exe lap 3 lan y het; tmp = bien cuc bo 40h).
 template <class E> void ensure_world(E& e, u32 s, u32 tmp) {
     if (e.r8(s + 0xC8) != 0) return;
-    if (e.r32(s + 0x3C)) call_v(e, 0x414DB0, e.r32(s + 0x3C), {});            // EntityPose_RefreshWorld(parent)
+    if (e.r32(s + 0x3C)) call_v(e, ::game::exe::fn::entity::refreshWorld, e.r32(s + 0x3C), {});            // EntityPose_RefreshWorld(parent)
     const u32 par = e.r32(s + 0x3C);
     u32 src;
-    if (par) src = call_i(e, 0x413920, s + 0x74, {tmp, par + 0xCC});           // Matrix_Multiply4x4 -> eax
+    if (par) src = call_i(e, ::game::exe::fn::ship::multiplied, s + 0x74, {tmp, par + 0xCC});           // Matrix_Multiply4x4 -> eax
     else src = s + 0x74;
-    call_v(e, 0x4134F0, s + 0xCC, {src});                                       // Matrix_Copy4x4X87
+    call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, s + 0xCC, {src});                                       // Matrix_Copy4x4X87
     e.w8(s + 0xC8, 1);
     e.w8(s + 0x10C, 0);
 }
@@ -104,7 +104,7 @@ void ship_bind_section_points(E& e, u32 s) {
     for (u32 o = 0; o < 0x100; o += 4) e.w32(F + o, 0);
     const u32 R = S + 0x14;                 // LuaReader (vt, ?, dau, cuoi mang LuaObject 14h)
 
-    call_v(e, 0x95E5B0, s, {});
+    call_v(e, ::game::exe::fn::planes::readUnitProperties, s, {});
     e.w32(s + 0x9F8, 0x3F800000u);
     e.w32(s + 0x9FC, 0x3F800000u);
     {
@@ -126,100 +126,100 @@ void ship_bind_section_points(E& e, u32 s) {
     if (sd) {
         if (e.r32(sd + 4) == 3) {
             saved_lua_reader(e, s, R, S + 0x2C);
-            call_v(e, kEnterKey, R, {0u, 0xD095B8u});
-            call_v(e, kReadFieldDef, R, {0u, 0xD095ACu, 2u, s + 0x828, 2u, 0u});
+            call_v(e, kEnterKey, R, {0u, ::game::exe::var::text::ship});
+            call_v(e, kReadFieldDef, R, {0u, ::game::exe::var::text::sinkTime, 2u, s + 0x828, 2u, 0u});
             // def bool: exe chi ghi byte thap (= 0); 3 byte cao la o stack cua lan goi truoc (= 0.0f) -> 0
-            call_v(e, kReadFieldDef, R, {0u, 0xD095A0u, 3u, s + 0x9E4, 3u, 0u});
-            call_v(e, kReadFieldDef, R, {0u, 0xD09594u, 3u, s + 0x9E5, 3u, 0u});
-            call_v(e, kReadFieldDef, R, {0u, 0xD09584u, 2u, s + 0x9DC, 2u, 0x3F800000u});
-            call_v(e, kReadFieldDef, R, {0u, 0xD09578u, 2u, s + 0x9D8, 2u, 0x3F800000u});
+            call_v(e, kReadFieldDef, R, {0u, ::game::exe::var::text::steeringJam, 3u, s + 0x9E4, 3u, 0u});
+            call_v(e, kReadFieldDef, R, {0u, ::game::exe::var::text::engineJam, 3u, s + 0x9E5, 3u, 0u});
+            call_v(e, kReadFieldDef, R, {0u, ::game::exe::var::text::turnEfficiency, 2u, s + 0x9DC, 2u, 0x3F800000u});
+            call_v(e, kReadFieldDef, R, {0u, ::game::exe::var::text::thrustMod, 2u, s + 0x9D8, 2u, 0x3F800000u});
             e.w32(S + 0x10, S - 0x18);                                            // exe: mov [esp+28h], esp
-            call_v(e, vfn(e, R, 0x10), R, {0u, 0xD0956Cu, 1u, S + 0x10});
+            call_v(e, vfn(e, R, 0x10), R, {0u, ::game::exe::var::text::camoColor, 1u, S + 0x10});
             e.w32(s + 0x115C, e.r32(S + 0x10));
-            call_v(e, kReadField, R, {0u, 0xD0955Cu, 8u, s + 0x1160});
-            call_v(e, kReadField, R, {0u, 0xD0954Cu, 1u, s + 0x104C});
-            call_v(e, kReadField, R, {0u, 0xD09478u, 2u, S + 0x28});
-            call_v(e, 0x80D9B0, s + 0x838, {x87copy(e.r32(S + 0x28))});           // UnitOrderRing_SetThrottleImmediate
-            call_v(e, kReadField, R, {0u, 0xD09548u, 2u, S + 0x44});
-            call_v(e, 0x92D770, e.r32(s + 0x1018), {x87copy(e.r32(S + 0x44))});   // UnitController_SetAxialSpeed
-            call_v(e, kReadField, R, {0u, 0xD09470u, 2u, S + 0x2C});
-            call_v(e, 0x80DA00, s + 0x838, {x87copy(e.r32(S + 0x2C))});           // UnitOrderRing_SetRudderImmediate
-            call_v(e, kReadField, R, {0u, 0xCFD74Cu, 2u, s + 0x9C0});
-            call_v(e, kReadField, R, {0u, 0xD09538u, 1u, s + 0x1130});
-            call_v(e, kEnterKey, R, {0u, 0xD09524u});
+            call_v(e, kReadField, R, {0u, ::game::exe::var::text::camoColorGun, 8u, s + 0x1160});
+            call_v(e, kReadField, R, {0u, ::game::exe::var::text::torpedoStock, 1u, s + 0x104C});
+            call_v(e, kReadField, R, {0u, ::game::exe::var::text::thrust, 2u, S + 0x28});
+            call_v(e, ::game::exe::fn::planes::BSP_UnitOrderRing_SetThrottleImmediate, s + 0x838, {x87copy(e.r32(S + 0x28))});           // UnitOrderRing_SetThrottleImmediate
+            call_v(e, kReadField, R, {0u, ::game::exe::var::text::spd, 2u, S + 0x44});
+            call_v(e, ::game::exe::fn::other::BSP_UnitController_SetAxialSpeed, e.r32(s + 0x1018), {x87copy(e.r32(S + 0x44))});   // UnitController_SetAxialSpeed
+            call_v(e, kReadField, R, {0u, ::game::exe::var::text::toTurn, 2u, S + 0x2C});
+            call_v(e, ::game::exe::fn::ships::BSP_UnitOrderRing_SetRudderImmediate, s + 0x838, {x87copy(e.r32(S + 0x2C))});           // UnitOrderRing_SetRudderImmediate
+            call_v(e, kReadField, R, {0u, ::game::exe::var::text::maxSpeed, 2u, s + 0x9C0});
+            call_v(e, kReadField, R, {0u, ::game::exe::var::text::shipYardLaunch, 1u, s + 0x1130});
+            call_v(e, kEnterKey, R, {0u, ::game::exe::var::text::repairPreferences});
             for (u32 i = 0; i < 6; ++i) call_v(e, kReadField, R, {1u, i, 1u, s + 0x1134 + 4 * i});
             call_v(e, kLeaveKey, R, {});
-            call_v(e, kReadField, R, {0u, 0xD09518u, 2u, s + 0x114C});
-            call_v(e, vfn(e, R, 4), R, {0u, 0xD09508u});
-            call_v(e, 0x815520, s + 0x9A0, {R});                                  // HelmCommand_WriteThrustAndTurn
+            call_v(e, kReadField, R, {0u, ::game::exe::var::text::repairTimer, 2u, s + 0x114C});
+            call_v(e, vfn(e, R, 4), R, {0u, ::game::exe::var::text::helmsmanControl});
+            call_v(e, ::game::exe::fn::ships::BSP_HelmCommand_WriteThrustAndTurn, s + 0x9A0, {R});                                  // HelmCommand_WriteThrustAndTurn
             call_v(e, vfn(e, R, 8), R, {});
-            if (call_i(e, kHasKey, R, {0u, 0xD094F8u}) & 0xFFu) {
-                call_v(e, kEnterKey, R, {0u, 0xD094F8u});
-                call_v(e, kEnterKey, R, {0u, 0xD094ECu});
+            if (call_i(e, kHasKey, R, {0u, ::game::exe::var::text::formaciosGenya}) & 0xFFu) {
+                call_v(e, kEnterKey, R, {0u, ::game::exe::var::text::formaciosGenya});
+                call_v(e, kEnterKey, R, {0u, ::game::exe::var::text::pathstuff});
                 for (u32 i = 0; i < 0x28; ++i) {
                     const u32 p = s + 0xBE8 + 0x18 * i;
                     call_v(e, kEnterKey, R, {1u, i});
-                    call_v(e, kReadField, R, {0u, 0xD094E4u, 5u, p - 0x10});
-                    call_v(e, kReadField, R, {0u, 0xCFD71Cu, 2u, p});
-                    call_v(e, kReadField, R, {0u, 0xD094E0u, 2u, p - 4});
+                    call_v(e, kReadField, R, {0u, ::game::exe::var::text::point, 5u, p - 0x10});
+                    call_v(e, kReadField, R, {0u, ::game::exe::var::text::dist, 2u, p});
+                    call_v(e, kReadField, R, {0u, ::game::exe::var::text::dir, 2u, p - 4});
                     call_v(e, kLeaveKey, R, {});
                 }
                 call_v(e, kLeaveKey, R, {});
-                call_v(e, kReadField, R, {0u, 0xD094D4u, 1u, s + 0xF98});
+                call_v(e, kReadField, R, {0u, ::game::exe::var::text::actpoint, 1u, s + 0xF98});
                 call_v(e, kLeaveKey, R, {});
             }
             u32 w = e.r32(s + 0x738);
-            call_v(e, vfn(e, R, 4), R, {0u, 0xCF8E4Cu});
-            call_v(e, 0x8367F0, w, {R});                                          // WeaponDirector_VisitState
+            call_v(e, vfn(e, R, 4), R, {0u, ::game::exe::var::text::gameUnit});
+            call_v(e, ::game::exe::fn::weapons::BSP_WeaponDirector_VisitState, w, {R});                                          // WeaponDirector_VisitState
             call_v(e, vfn(e, R, 8), R, {});
             w = e.r32(s + 0x73C);
-            call_v(e, vfn(e, R, 4), R, {0u, 0xD094C4u});
-            call_v(e, 0x9D5DF0, w, {R});
+            call_v(e, vfn(e, R, 4), R, {0u, ::game::exe::var::text::navigatorParams});
+            call_v(e, ::game::exe::fn::ships::fn_9D5DF0, w, {R});
             call_v(e, vfn(e, R, 8), R, {});
-            call_v(e, vfn(e, R, 4), R, {0u, 0xD094B8u});
-            call_v(e, 0x74EDC0, s + 0x10D4, {R});                                 // LeakManager_ReadZones
+            call_v(e, vfn(e, R, 4), R, {0u, ::game::exe::var::text::leakManager});
+            call_v(e, ::game::exe::fn::other::BSP_LeakManager_ReadZones, s + 0x10D4, {R});                                 // LeakManager_ReadZones
             call_v(e, vfn(e, R, 8), R, {});
             call_v(e, kLeaveKey, R, {});
             // huy LuaReader (inline trong exe)
-            e.w32(R, 0xCE44FCu);
+            e.w32(R, ::game::exe::vtable::LuaReader);
             u32 it = e.r32(R + 8);
             if (it) {
                 const u32 end = e.r32(R + 0xC);
-                for (; it != end; it += 0x14) call_v(e, 0xB67700, it, {});      // LuaObject_Destruct
-                call_v(e, 0xBF65AC, 0, {e.r32(R + 8)});                           // _free (cdecl)
+                for (; it != end; it += 0x14) call_v(e, ::game::exe::fn::lua::end, it, {});      // LuaObject_Destruct
+                call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {e.r32(R + 8)});                           // _free (cdecl)
             }
         } else {
             const u32 k = e.r32(sd + 4);
             bool torp = false;
             if (k == 1) {
-                const u32 r = call_i(e, 0x8F2260, e.r32(sd + 8), {0xD098B8u});    // ScenePropertyBag_Find
+                const u32 r = call_i(e, ::game::exe::fn::scenePropertyBag::find, e.r32(sd + 8), {::game::exe::var::text::StartThrust});    // ScenePropertyBag_Find
                 if (r) {
                     const u32 v = e.r32(r + 4) == 0 ? bitsf((float)(i32)e.r32(r + 0xC)) : e.r32(r + 0xC);
-                    call_v(e, 0x80D9B0, s + 0x838, {x87copy(v)});
+                    call_v(e, ::game::exe::fn::planes::BSP_UnitOrderRing_SetThrottleImmediate, s + 0x838, {x87copy(v)});
                 }
                 torp = true;
             } else if (k == 2) {
                 const u32 d = e.r32(sd + 8);
                 if (call_i(e, vfn(e, s, 0x5C), s, {8u}) & 0xFFu)
-                    call_v(e, 0x8528B0, s, {e.r32(d + 0x124)});                   // SubmarineUnit_SetDepthLevel
+                    call_v(e, ::game::exe::fn::shipAi::setDepthLevel, s, {e.r32(d + 0x124)});                   // SubmarineUnit_SetDepthLevel
                 const u32 lv = e.r32(d + 0x120);
                 if ((i32)lv >= 0) call_v(e, vfn(e, s, 0x1BC), s, {lv});
                 torp = true;
             }
-            if (torp) call_v(e, 0x81F8B0, s, {e.r32(e.r32(s + 0x538) + 0x7A0)});   // UnitInstance_SetTorpedoStock
+            if (torp) call_v(e, ::game::exe::fn::unitInstance::setTorpedoStock, s, {e.r32(e.r32(s + 0x538) + 0x7A0)});   // UnitInstance_SetTorpedoStock
         }
     }
 
     // 8201BD
-    e.wf(s + 0x103C, (float)call_d(e, 0x812310, s, {}));                         // Unit_TotalArtilleryBarrels
-    e.wf(s + 0x1040, (float)call_d(e, 0x8123A0, s, {}));                         // Unit_TotalAaBarrels
-    e.wf(s + 0x1044, (float)call_d(e, 0x812430, s, {}));                         // Unit_TotalTorpedoBarrels
-    e.wf(s + 0x1048, (float)call_d(e, 0x8124C0, s, {}));                         // Unit_TotalDepthChargeBarrels
+    e.wf(s + 0x103C, (float)call_d(e, ::game::exe::fn::other::BSP_Unit_TotalArtilleryBarrels, s, {}));                         // Unit_TotalArtilleryBarrels
+    e.wf(s + 0x1040, (float)call_d(e, ::game::exe::fn::other::BSP_Unit_TotalAaBarrels, s, {}));                         // Unit_TotalAaBarrels
+    e.wf(s + 0x1044, (float)call_d(e, ::game::exe::fn::weapons::BSP_Unit_TotalTorpedoBarrels, s, {}));                         // Unit_TotalTorpedoBarrels
+    e.wf(s + 0x1048, (float)call_d(e, ::game::exe::fn::other::BSP_Unit_TotalDepthChargeBarrels, s, {}));                         // Unit_TotalDepthChargeBarrels
     const u32 str = S + 0x2C;               // NativeString {len, ptr}
     e.w32(str, 0);
     e.w32(str + 4, 0);
-    call_v(e, 0x41DD40, str, {3u, 1u});                                           // NativeString_Resize
-    if (e.r32(str + 4)) call_v(e, 0xBF7680, 0, {e.r32(str + 4), 0xCEB6BCu, e.r32(str) + 1u});   // memcpy (cdecl)
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, str, {3u, 1u});                                           // NativeString_Resize
+    if (e.r32(str + 4)) call_v(e, ::game::exe::fn::other::memcpy, 0, {e.r32(str + 4), ::game::exe::var::text::gun, e.r32(str) + 1u});   // memcpy (cdecl)
     e.w32(S + 0x14, 0x3F000000u);
     e.w32(S + 0x18, 0x3F000000u);
     e.w32(S + 0x1C, 0x3F000000u);
@@ -228,14 +228,14 @@ void ship_bind_section_points(E& e, u32 s) {
         const u32 r = e.r32(s + 0x360);
         const u32 m = r ? e.r32(r + 0x160) : 0u;
         const u32 arg[1] = {S + 0x14};
-        e.call(0xB85200, e.r32(m + 0xC), arg, 1, RET_VOID, str);                 // Model_GetDiffuseColorByEffect, edx = chuoi
+        e.call(::game::exe::fn::models::BSP_Model_GetDiffuseColorByEffect_Provisional, e.r32(m + 0xC), arg, 1, RET_VOID, str);                 // Model_GetDiffuseColorByEffect, edx = chuoi
     }
     if (e.r32(str + 4)) {
-        const u32 pool = call_i(e, 0x419CC0, 0, {});                              // SizedStoragePool_GetSingleton
-        call_v(e, 0xBD1510, pool, {e.r32(str + 4), e.r32(str) + 1u, 1u});       // ReturnBlock
+        const u32 pool = call_i(e, ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, 0, {});                              // SizedStoragePool_GetSingleton
+        call_v(e, ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {e.r32(str + 4), e.r32(str) + 1u, 1u});       // ReturnBlock
     }
-    if (e.r32(s + 0x115C)) call_v(e, 0x81B7C0, s, {e.r32(s + 0x115C)});           // UnitInstance_ApplyCamo
-    call_v(e, 0x8127E0, s, {});                                                   // Unit_RefreshFirepowerRatios
+    if (e.r32(s + 0x115C)) call_v(e, ::game::exe::fn::other::BSP_UnitInstance_ApplyCamo, s, {e.r32(s + 0x115C)});           // UnitInstance_ApplyCamo
+    call_v(e, ::game::exe::fn::unit::refreshFirepowerRatios, s, {});                                                   // Unit_RefreshFirepowerRatios
     const u32 W = s + 0xCC;
     ensure_world(e, s, S + 0x94);
     ensure_world(e, s, S + 0x54);
@@ -245,9 +245,9 @@ void ship_bind_section_points(E& e, u32 s) {
         e.wf(S + 0x2C, h);
         e.wf(s + 0x1050, h);
     }
-    call_v(e, 0x809BC0, s + 0x72C, {s, e.r32(s + 0x30), e.r32(s + 0xC0)});      // UnitRepairZoneSlot_Load
+    call_v(e, ::game::exe::fn::other::BSP_UnitRepairZoneSlot_Load, s + 0x72C, {s, e.r32(s + 0x30), e.r32(s + 0xC0)});      // UnitRepairZoneSlot_Load
     ensure_world(e, s, S + 0x54);
-    call_v(e, 0x810020, s + 0xBD0, {s + 0xFC, x87copy(e.r32(s + 0x1050))});      // UnitPoseHistoryRing_Fill
+    call_v(e, ::game::exe::fn::other::BSP_UnitPoseHistoryRing_Fill, s + 0xBD0, {s + 0xFC, x87copy(e.r32(s + 0x1050))});      // UnitPoseHistoryRing_Fill
     for (u32 j = 0; j < 3; ++j) {
         const u32 o = 0xA68 + 0x10 * j;
         for (u32 q = 0; q < 3; ++q) e.w32(s + o + 4 * q, e.r32(S + 0x34 + 4 * q));
@@ -283,7 +283,7 @@ void ship_bind_section_points(E& e, u32 s) {
                     else if (typ == 6) { dst = 0xA78; tmp = S + 0x34; }
                     if (dst) {
                         if (e.r32(g + 0xC) == 0 || i >= cnt()) invalid_param(e);
-                        const u32 p = call_i(e, 0x723030, e.r32(g + 0xC) + off, {tmp});   // GeomMeshElement_RootBoxCentre
+                        const u32 p = call_i(e, ::game::exe::fn::models::BSP_GeomMeshElement_RootBoxCentre, e.r32(g + 0xC) + off, {tmp});   // GeomMeshElement_RootBoxCentre
                         for (u32 q = 0; q < 3; ++q) e.w32(s + dst + 4 * q, e.r32(p + 4 * q));
                         e.w8(s + dst + 0xC, 1);
                     }
@@ -304,7 +304,7 @@ int dispatch6_b81f980(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, flo
     auto F = [&](int i) { return fbits(A(i)); };
     (void)e; (void)self; (void)eax; (void)st0; (void)A; (void)F;
     switch (fn) {
-    case 0x81F980: ship_bind_section_points(e, self); return 0;
+    case ::game::exe::fn::ship::bindSectionPoints: ship_bind_section_points(e, self); return 0;
     default: return 1;
     }
 }

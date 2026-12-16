@@ -13,8 +13,8 @@ Object_1* scene_text_writer_manipulator(Object_1* self, s32 code) {
         return self;
     }
     if (code == 1) {
-        std::memset(pointer<void>(0xF89F80u), s8(self->field_10), u32(self->field_C));
-        callVirtual(self, 0, {0xF89F80u, self->field_C});
+        std::memset(pointer<void>(game::exe::var::data::numberBuffer), s8(self->field_10), u32(self->field_C));
+        callVirtual(self, 0, {game::exe::var::data::numberBuffer, self->field_C});
     }
     return self;
 }
@@ -265,22 +265,22 @@ s32 function_98C810(s32 value) {
 // 98C870
 s32 HardwareInfo_GpuDeviceId(HardwareInfo* self) {
     const s32 gpuRow = self->gpuRow;
-    return at<s32>(0xE0CFF4, s32(gpuRow & ((gpuRow < 0) - 1)) * 12);
+    return at<s32>(game::exe::var::data::data_E0CFF4, s32(gpuRow & ((gpuRow < 0) - 1)) * 12);
 }
 
 x32::Rep rows[] = {
-    {0x94FFA0, "auto_menu", "scene_text_writer_manipulator", GAME_MEMBER(scene_text_writer_manipulator)},
-    {0x9500A0, "auto_menu", "SceneTextChunkList_Join", GAME_MEMBER(SceneTextChunkList_Join)},
-    {0x9502E0, "auto_menu", "SceneTextChunkList_AppendChunk", GAME_MEMBER(SceneTextChunkList_AppendChunk)},
-    {0x950320, "auto_menu", "SceneTextChunkList_Clear", GAME_MEMBER(SceneTextChunkList_Clear)},
-    {0x96E8F0, "auto_menu", "WarningManager_PostFriendlyFireText", GAME_MEMBER(WarningManager_PostFriendlyFireText)},
-    {0x972CF0, "auto_menu", "GuiSubscription_Load", GAME_MEMBER(GuiSubscription_Load)},
-    {0x97CAD0, "auto_menu", "GuiSubscription_Construct", GAME_MEMBER(GuiSubscription_Construct)},
-    {0x985250, "auto_menu", "WarningManager_DispatchGuiChannel", GAME_MEMBER(WarningManager_DispatchGuiChannel)},
-    {0x98C7F0, "auto_menu", "HardwareInfo_CpuSpeed", GAME_MEMBER(HardwareInfo_CpuSpeed)},
-    {0x98C800, "auto_menu", "HardwareInfo_MemorySize", GAME_MEMBER(HardwareInfo_MemorySize)},
-    {0x98C810, "auto_menu", "function_98C810", GAME_MEMBER(function_98C810)},
-    {0x98C870, "auto_menu", "HardwareInfo_GpuDeviceId", GAME_MEMBER(HardwareInfo_GpuDeviceId)},
+    {EXE_ROW(fn::menu::scene_text_writer_manipulator), "auto_menu", "scene_text_writer_manipulator", GAME_MEMBER(scene_text_writer_manipulator)},
+    {EXE_ROW(fn::menu::SceneTextChunkList_Join), "auto_menu", "SceneTextChunkList_Join", GAME_MEMBER(SceneTextChunkList_Join)},
+    {EXE_ROW(fn::menu::SceneTextChunkList_AppendChunk), "auto_menu", "SceneTextChunkList_AppendChunk", GAME_MEMBER(SceneTextChunkList_AppendChunk)},
+    {EXE_ROW(fn::models::BSP_SceneTextChunkList_Clear), "auto_menu", "SceneTextChunkList_Clear", GAME_MEMBER(SceneTextChunkList_Clear)},
+    {EXE_ROW(fn::menu::WarningManager_PostFriendlyFireText), "auto_menu", "WarningManager_PostFriendlyFireText", GAME_MEMBER(WarningManager_PostFriendlyFireText)},
+    {EXE_ROW(fn::menu::GuiSubscription_Load), "auto_menu", "GuiSubscription_Load", GAME_MEMBER(GuiSubscription_Load)},
+    {EXE_ROW(fn::menu::GuiSubscription_Construct), "auto_menu", "GuiSubscription_Construct", GAME_MEMBER(GuiSubscription_Construct)},
+    {EXE_ROW(fn::hud::BSP_WarningManager_DispatchGuiChannel), "auto_menu", "WarningManager_DispatchGuiChannel", GAME_MEMBER(WarningManager_DispatchGuiChannel)},
+    {EXE_ROW(fn::other::BSP_HardwareInfo_CpuSpeed), "auto_menu", "HardwareInfo_CpuSpeed", GAME_MEMBER(HardwareInfo_CpuSpeed)},
+    {EXE_ROW(fn::other::BSP_HardwareInfo_MemorySize), "auto_menu", "HardwareInfo_MemorySize", GAME_MEMBER(HardwareInfo_MemorySize)},
+    {EXE_ROW(fn::menu::fn_98C810), "auto_menu", "function_98C810", GAME_MEMBER(function_98C810)},
+    {EXE_ROW(fn::other::BSP_HardwareInfo_GpuDeviceId), "auto_menu", "HardwareInfo_GpuDeviceId", GAME_MEMBER(HardwareInfo_GpuDeviceId)},
 };
 extern "C" const x32::Fn k3a_00950320 = GAME_MEMBER(SceneTextChunkList_Clear); extern "C" void k3_00950320(x32::Cpu& c) { k3a_00950320(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00985250 = GAME_MEMBER(WarningManager_DispatchGuiChannel); extern "C" void k3_00985250(x32::Cpu& c) { k3a_00985250(c); }   // K3 direct target

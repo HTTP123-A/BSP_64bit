@@ -398,7 +398,7 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
                 local.field_8 = value_010;
                 local.field_8 = bitsOf(0.35f);
             }
-            else if (value_2C != 1 && value_2C != 5 && (!exe::AirOpsSlotRecord_IsOut(airOpsSlotRecord) || callVirtual<s32>(airOpsSlotRecord->entityPose_28.get(), 93) != 0xe08fa0)) {
+            else if (value_2C != 1 && value_2C != 5 && (!exe::AirOpsSlotRecord_IsOut(airOpsSlotRecord) || callVirtual<s32>(airOpsSlotRecord->entityPose_28.get(), 93) != game::exe::var::ship::moveCommand)) {
                 value_010 = object17->field_0;
                 value10 = at<s32>(pointer<u8>(pointer<Object_9>(value_010)->table), 76);
                 local.field_8 = value_010;
@@ -421,7 +421,7 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x65BF00, "auto_menu", "HudSupportManagerScreen_UpdateMapIcons", GAME_MEMBER(HudSupportManagerScreen_UpdateMapIcons)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_UpdateMapIcons), "auto_menu", "HudSupportManagerScreen_UpdateMapIcons", GAME_MEMBER(HudSupportManagerScreen_UpdateMapIcons)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -24,8 +24,8 @@ s32 CubeTexture_RecreateFromRetainedMemory(CubeTexture* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB3E190, "auto_render", "D3D9Texture_CreateFromRetainedMemory", GAME_MEMBER(D3D9Texture_CreateFromRetainedMemory)},
-    {0xB3E1F0, "auto_render", "CubeTexture_RecreateFromRetainedMemory", GAME_MEMBER(CubeTexture_RecreateFromRetainedMemory)},
+    {EXE_ROW(fn::render::D3D9Texture_CreateFromRetainedMemory), "auto_render", "D3D9Texture_CreateFromRetainedMemory", GAME_MEMBER(D3D9Texture_CreateFromRetainedMemory)},
+    {EXE_ROW(fn::render::CubeTexture_RecreateFromRetainedMemory), "auto_render", "CubeTexture_RecreateFromRetainedMemory", GAME_MEMBER(CubeTexture_RecreateFromRetainedMemory)},
 };
 const bool installed = install(rows);
 }  // namespace

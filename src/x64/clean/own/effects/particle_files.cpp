@@ -1,11 +1,13 @@
 // particle_files.cpp - reading of a particle file: the system, its layers, and the emitters in each other. The words of the files are explained in particle_kinds.h.
 #include "particle_kinds.h"
+#include "../exe/addresses.h"
 
+namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 namespace {
 template <class KIND> KIND* newKind(u32 bytes = sizeof(KIND)) { return static_cast<KIND*>(std::memset(allocate(bytes), 0, bytes)); }
 void letGo(CountedObject* object) { if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->users)) == 0) callVirtual(object, 0); }
-void end(CountedObject* object) { call(calls::kEndCounted, object); }
+void end(CountedObject* object) { call(exe::fn::counted::end, object); }
 
 constexpr CurveName<EmitterKind> kEmitterCurves[] = {
     {"Lifetime", &EmitterKind::life}, {"ParticleEmission", &EmitterKind::particleRate}, {"EmitterEmission", &EmitterKind::emitterRate}, {"Speed", &EmitterKind::speed},
@@ -29,7 +31,7 @@ Curve* makeCurve(CurveKeys& keys, float spread) {
 
 // ---- system
 void SystemKind::construct(const String& newName) {
-    table = calls::kSystemTable;
+    table = exe::vtable::EffectsSystem;
     users = 1;
     name.construct(newName.view());
     emitterCount = layerCount = 0;
@@ -43,7 +45,7 @@ void SystemKind::construct(const String& newName) {
     radius = extraRadius = 0.0f;
 }
 void SystemKind::destroy() {
-    table = calls::kSystemTable;
+    table = exe::vtable::EffectsSystem;
     for (s32 i = 0; i < emitterCount; ++i) letGo(emitters[i].get());
     for (s32 i = 0; i < layerCount; ++i) letGo(layers[i].get());
     emitterCount = layerCount = 0;
@@ -103,15 +105,18 @@ void SystemKind::readBounds(TextFile& file) {
     });
 }
 void SystemKind::prepare() { for (s32 i = 0; i < emitterCount; ++i) emitters[i]->prepare(); }
-s32 SystemKind::findLayer(std::string_view wanted) const {
-    for (s32 i = 0; i < layerCount; ++i)
-        if (layers[i]->name.view().size() == wanted.size() && compareNames(layers[i]->name.text(), std::string(wanted).c_str()) == 0) return i;
+s32 SystemKind::findLayer(const char* wanted, s32 length) const {        // as AF4360: the same length, then the texts without case (_stricmp; a null text is never equal)
+    for (s32 i = 0; i < layerCount; ++i) {
+        const String& name = layers[i]->name;
+        const char* own = name.characters.get();
+        if (name.length == length && (length == 0 || (own && wanted && compareNames(own, wanted) == 0))) return i;
+    }
     return 0;
 }
 
 // ---- layer
 void LayerKind::construct(const String& newName, SystemKind* owner) {
-    table = calls::kLayerTable;
+    table = exe::vtable::EffectsLayer;
     users = 1;
     name.construct(newName.view());
     material.construct();
@@ -121,7 +126,7 @@ void LayerKind::construct(const String& newName, SystemKind* owner) {
     vanishesAt = 5000.0f;
 }
 void LayerKind::destroy() {
-    table = calls::kLayerTable;
+    table = exe::vtable::EffectsLayer;
     material.destroy();
     name.destroy();
     end(this);
@@ -149,7 +154,7 @@ float LayerKind::visibleAt(float distance) const {
 
 // ---- emitters
 void EmitterKind::construct(const String& newName, SystemKind* owner, EmitterKind* from, u8 flag) {
-    table = calls::kEmitterTable;
+    table = exe::vtable::EffectsEmitter;
     users = 1;
     name.construct(newName.view());
     setRef(system, owner);
@@ -162,7 +167,7 @@ void EmitterKind::construct(const String& newName, SystemKind* owner, EmitterKin
     emitterShares = particleShares = 0.0f;
 }
 void EmitterKind::destroy() {
-    table = calls::kEmitterTable;
+    table = exe::vtable::EffectsEmitter;
     endCurves(this, kEmitterCurves);
     for (s32 i = 0; i < emitterCount; ++i) letGo(emitters[i].get());
     for (s32 i = 0; i < particleCount; ++i) letGo(particles[i].get());
@@ -221,18 +226,18 @@ void EmitterKind::readBlock(TextFile& file, void* kind, bool (*readOwn)(void*, c
 // ---- the three ways to set particles free
 namespace {
 template <class KIND> struct Description;
-template <> struct Description<ConeKind> { static constexpr u32 kTable = calls::kConeTable; static constexpr const auto& kCurves = kConeCurves; };
-template <> struct Description<SphereKind> { static constexpr u32 kTable = calls::kSphereTable; static constexpr const auto& kCurves = kSphereCurves; };
-template <> struct Description<AreaKind> { static constexpr u32 kTable = calls::kAreaTable; static constexpr const auto& kCurves = kAreaCurves; };
+template <> struct Description<ConeKind> { static constexpr u32 table() { return exe::vtable::EffectsCone; } static constexpr const auto& kCurves = kConeCurves; };
+template <> struct Description<SphereKind> { static constexpr u32 table() { return exe::vtable::EffectsSphere; } static constexpr const auto& kCurves = kSphereCurves; };
+template <> struct Description<AreaKind> { static constexpr u32 table() { return exe::vtable::EffectsArea; } static constexpr const auto& kCurves = kAreaCurves; };
 
 template <class KIND> KIND* constructKind(KIND* kind, const String* name, SystemKind* system, EmitterKind* parent, u8 flag) {
     kind->construct(*name, system, parent, flag);
-    kind->table = Description<KIND>::kTable;
+    kind->table = Description<KIND>::table();
     for (const CurveName<KIND>& c : Description<KIND>::kCurves) (kind->*c.place).address = 0;
     return kind;
 }
 template <class KIND> void destroyKind(KIND* kind) {
-    kind->table = Description<KIND>::kTable;
+    kind->table = Description<KIND>::table();
     endCurves(kind, Description<KIND>::kCurves);
     kind->destroy();
 }
@@ -249,8 +254,9 @@ template <class KIND> EmitterKind* makeKind(const String& name, SystemKind* syst
 EmitterKind* createEmitter(const String& name, const String& type, SystemKind* system, EmitterKind* parent, TextFile& file) {
     EmitterKind* kind = sameName(type, "ConeEmitter") ? makeKind<ConeKind>(name, system, parent)
         : sameName(type, "SphereEmitter") ? makeKind<SphereKind>(name, system, parent)
-        : sameName(type, "SmartAreaEmitter") ? makeKind<AreaKind>(name, system, parent) : nullptr;
-    if (!kind) { file.skipBlock(); return nullptr; }                      // the game crashed
+        : sameName(type, "SmartAreaEmitter") ? makeKind<AreaKind>(name, system, parent)
+        : parent;                                                         // a type nobody knows: as AF9FB0, the parent reads the block and is the answer
+    if (!kind) { file.skipBlock(); return nullptr; }                      // no parent either: the game crashed
     callVirtual(kind, 5, {&file});
     return kind;
 }
@@ -265,7 +271,7 @@ void prepareSystem(SystemKind* system) { system->prepare(); }
 struct FullSphere { Vec3 centre; float radius; };
 FullSphere* copyBounds(const SystemKind* system, FullSphere* to) { *to = {system->centre, system->radius + system->extraRadius}; return to; }
 s32 findLayer(const SystemKind* system, String& name) {
-    const s32 number = system->findLayer(name.view());
+    const s32 number = system->findLayer(name.characters.get(), name.length);
     name.destroy();
     return number;
 }

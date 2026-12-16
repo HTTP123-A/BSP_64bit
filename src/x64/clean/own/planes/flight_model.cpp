@@ -7,7 +7,7 @@ namespace game::planes {
 namespace {
 constexpr float kGravity = 9.81f, kQuarterTurn = 1.5707964f;
 float tuned(u32 address) { return global<float>(address); }
-float tuning(u32 offset) { return at<float>(call<void*>(calls::kTuning, 0), offset); }                                                  // PlaneGlobals, second part
+float tuning(u32 offset) { return at<float>(call<void*>(::game::exe::fn::settings::tuning, 0), offset); }                                                  // PlaneGlobals, second part
 float between(u32 x0, float y0, u32 x1, float y1, float x) { return interpolateClamped(tuned(x0), y0, tuned(x1), y1, x); }
 float signOf(float v) { return v > 0.0f ? 1.0f : v < 0.0f ? -1.0f : 0.0f; }
 
@@ -19,23 +19,23 @@ float stallRangeSpeed(const PlaneClass* c) { return tuning(0x230) * c->stallSpee
 // ---- forces, all as metres per second, per second
 float diveThrust(float pitch) {                                              // nose down the engine gives more
     if (pitch >= 0.0f) return 1.0f;
-    return std::sin(between(calls::kDiveFrom, 0.0f, calls::kDiveTo, kQuarterTurn, -pitch)) * (tuned(calls::kDiveThrust) - 1.0f) + 1.0f;
+    return std::sin(between(::game::exe::var::planes::diveFrom, 0.0f, ::game::exe::var::planes::diveTo, kQuarterTurn, -pitch)) * (tuned(::game::exe::var::planes::diveThrust) - 1.0f) + 1.0f;
 }
 float thrustOf(const PlaneClass* c, bool hurried, float pitch, float power, bool turbo) {                                                // hurried: ?
     float thrust = c->thrust * power * diveThrust(pitch);
-    if (hurried) thrust *= tuned(calls::kTurboThrust);
+    if (hurried) thrust *= tuned(::game::exe::var::planes::turboThrust);
     if (turbo) thrust *= c->turboThrust;
     return std::clamp(thrust, 0.0f, 100.0f);
 }
 float thrustEntry(const PlaneClass* c, u32 hurried, float pitch, float power, u32 turbo) { return thrustOf(c, (hurried & 0xFF) != 0, pitch, power, (turbo & 0xFF) != 0); }
 float dragOf(const PlaneClass* c, float speed, float health, float pitch, float flaps, float turn) {                                     // against the speed
     const float hurt = std::clamp(1.0f - health, 0.0f, 1.0f);
-    const float v = std::max(speed, interpolateClamped(0.0f, c->topSpeed * tuned(calls::kDragFrom), tuned(calls::kDragSpeed), c->topSpeed * tuned(calls::kDragTo), pitch));
+    const float v = std::max(speed, interpolateClamped(0.0f, c->topSpeed * tuned(::game::exe::var::planes::dragFrom), tuned(::game::exe::var::planes::dragSpeed), c->topSpeed * tuned(::game::exe::var::planes::dragTo), pitch));
     return -signOf(v) * v * v * c->dragPerSpeed * (1.0f + hurt * hurt * c->dragByHealth + c->dragByTurn * std::fabs(turn)) * (1.0f + c->dragByFlaps * flaps);
 }
 float response(float speedShare) {                                           // 0 .. 1: how well the tail works at this speed
-    const float share = between(calls::kResponseFrom, 0.0f, calls::kResponseTo, 1.0f, speedShare);
-    return share == 0.0f ? 0.0f : std::pow(std::fabs(share), tuned(calls::kResponsePower));
+    const float share = between(::game::exe::var::planes::responseFrom, 0.0f, ::game::exe::var::planes::responseTo, 1.0f, speedShare);
+    return share == 0.0f ? 0.0f : std::pow(std::fabs(share), tuned(::game::exe::var::planes::responsePower));
 }
 
 // ---- one step of the movement
@@ -108,12 +108,12 @@ Vec3* trialFlight(Vec3* out, const PlaneClass* c, float angle, float speed, floa
     for (; steps > 0; --steps) {
         const float now = length(worldVelocity), share = now / c->stallSpeed;
         Dynamics d{};
-        d.table = calls::kDynamicsTable;
+        d.table = ::game::exe::vtable::PlanesDynamics;
         startStep(&d, &worldVelocity, &velocity);
         d.push.z += std::clamp(c->thrust * diveThrust(angle), 0.0f, 100.0f);
         const float slip = std::fabs(velocity.z) >= 1.0f ? -velocity.y / velocity.z : 0.0f;
-        const float bySpeed = std::min(share / tuned(calls::kLiftSpeed), 1.0f);
-        const float lift = std::clamp(bySpeed * bySpeed * (1.0f + slip), -2.0f, 2.0f), weight = tuned(calls::kWeight) * kGravity;
+        const float bySpeed = std::min(share / tuned(::game::exe::var::planes::liftSpeed), 1.0f);
+        const float lift = std::clamp(bySpeed * bySpeed * (1.0f + slip), -2.0f, 2.0f), weight = tuned(::game::exe::var::planes::weight) * kGravity;
         d.push.y += weight * lift;
         d.pushInWorld.y -= weight;
         d.brakeInWorld += unit(worldVelocity) * dragOf(c, now, 1.0f, angle, 0.0f, 0.0f);

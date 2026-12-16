@@ -89,18 +89,18 @@ GameSingleton* GameSingleton_00e19a64_ConstructBase(GameSingleton* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4B4EB0, "auto_mixed", "Singleton00E19A64_DestructBase", GAME_MEMBER(Singleton00E19A64_DestructBase)},
-    {0x4B4ED0, "auto_mixed", "Singleton00F8998C_DestructBase", GAME_MEMBER(Singleton00F8998C_DestructBase)},
-    {0x4B4FE0, "auto_mixed", "function_4B4FE0", GAME_STDCALL(function_4B4FE0)},
-    {0x4B6580, "auto_mixed", "opaque_word_at_04", GAME_MEMBER(opaque_word_at_04)},
-    {0x4B7A00, "auto_mixed", "FrameJobOwner_UnwindBase", GAME_MEMBER(FrameJobOwner_UnwindBase)},
-    {0x4B7EC0, "auto_mixed", "ParentList_InitializeRawHeaderStorage", GAME_MEMBER(ParentList_InitializeRawHeaderStorage)},
-    {0x4B7EF0, "auto_mixed", "ObserverLink_DestroyBase", GAME_MEMBER(ObserverLink_DestroyBase)},
-    {0x4BCA80, "auto_mixed", "ControlledListener_Publish", GAME_MEMBER(ControlledListener_Publish)},
-    {0x4BD080, "auto_mixed", "CG_scalar_deleting_dtor_004c10b0_Adjustor4", GAME_MEMBER(CG_scalar_deleting_dtor_004c10b0_Adjustor4)},
-    {0x4BD0B0, "auto_mixed", "CG_scalar_deleting_dtor_004c10f0_Adjustor4", GAME_MEMBER(CG_scalar_deleting_dtor_004c10f0_Adjustor4)},
-    {0x4BD350, "auto_mixed", "thunk_BSP_ObserverLink_DestroyBase", GAME_MEMBER(thunk_BSP_ObserverLink_DestroyBase)},
-    {0x4BF9A0, "auto_mixed", "GameSingleton_00e19a64_ConstructBase", GAME_MEMBER(GameSingleton_00e19a64_ConstructBase)},
+    {EXE_ROW(fn::mixed::Singleton00E19A64_DestructBase), "auto_mixed", "Singleton00E19A64_DestructBase", GAME_MEMBER(Singleton00E19A64_DestructBase)},
+    {EXE_ROW(fn::mixed::Singleton00F8998C_DestructBase), "auto_mixed", "Singleton00F8998C_DestructBase", GAME_MEMBER(Singleton00F8998C_DestructBase)},
+    {EXE_ROW(fn::mixed::function_4B4FE0), "auto_mixed", "function_4B4FE0", GAME_STDCALL(function_4B4FE0)},
+    {EXE_ROW(fn::mixed::opaque_word_at_04), "auto_mixed", "opaque_word_at_04", GAME_MEMBER(opaque_word_at_04)},
+    {EXE_ROW(fn::mixed::FrameJobOwner_UnwindBase), "auto_mixed", "FrameJobOwner_UnwindBase", GAME_MEMBER(FrameJobOwner_UnwindBase)},
+    {EXE_ROW(fn::app::BSP_ParentList_InitializeRawHeaderStorage), "auto_mixed", "ParentList_InitializeRawHeaderStorage", GAME_MEMBER(ParentList_InitializeRawHeaderStorage)},
+    {EXE_ROW(fn::mission::endLink), "auto_mixed", "ObserverLink_DestroyBase", GAME_MEMBER(ObserverLink_DestroyBase)},
+    {EXE_ROW(fn::shipUnit::endControl), "auto_mixed", "ControlledListener_Publish", GAME_MEMBER(ControlledListener_Publish)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_004c10b0_Adjustor4), "auto_mixed", "CG_scalar_deleting_dtor_004c10b0_Adjustor4", GAME_MEMBER(CG_scalar_deleting_dtor_004c10b0_Adjustor4)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_004c10f0_Adjustor4), "auto_mixed", "CG_scalar_deleting_dtor_004c10f0_Adjustor4", GAME_MEMBER(CG_scalar_deleting_dtor_004c10f0_Adjustor4)},
+    {EXE_ROW(fn::other::thunk_BSP_ObserverLink_DestroyBase_004bd350), "auto_mixed", "thunk_BSP_ObserverLink_DestroyBase", GAME_MEMBER(thunk_BSP_ObserverLink_DestroyBase)},
+    {EXE_ROW(fn::mixed::GameSingleton_00e19a64_ConstructBase), "auto_mixed", "GameSingleton_00e19a64_ConstructBase", GAME_MEMBER(GameSingleton_00e19a64_ConstructBase)},
 };
 extern "C" const x32::Fn k3a_004B7EF0 = GAME_MEMBER(ObserverLink_DestroyBase); extern "C" void k3_004B7EF0(x32::Cpu& c) { k3a_004B7EF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BCA80 = GAME_MEMBER(ControlledListener_Publish); extern "C" void k3_004BCA80(x32::Cpu& c) { k3a_004BCA80(c); }   // K3 direct target

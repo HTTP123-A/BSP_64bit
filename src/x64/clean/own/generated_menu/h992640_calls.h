@@ -3,15 +3,15 @@
 #include "h992640_types.h"
 
 namespace game::h992640 {
-constexpr u32 kFunction_HardwareInfo_DirectSoundEnumFirst = 0x98D360;
-constexpr u32 kImport_GlobalMemoryStatus = 0xCE229C;   // import
-inline s32& g_F8A0E0 = global<s32>(0xF8A0E0);
-inline u8& g_F8A0E8 = global<u8>(0xF8A0E8);
+constexpr u32 kFunction_HardwareInfo_DirectSoundEnumFirst = game::exe::fn::sound::BSP_HardwareInfo_DirectSoundEnumFirst;
+constexpr u32 kImport_GlobalMemoryStatus = game::exe::var::import::kernel32_GlobalMemoryStatus;   // import
+inline s32& g_F8A0E0 = global<s32>(game::exe::var::data::data_F8A0E0);
+inline u8& g_F8A0E8 = global<u8>(game::exe::var::data::data_F8A0E8);
 namespace exe {
-inline s32 HardwareInfo_MeasureCpuClock() { return call<s32>(0x98C940, 0); }
-inline bool HardwareInfo_DescribeOsVersion(Word self) { return call<bool>(0x98C9C0, self); }
-inline s32 Hardware_QueryDisplayDriverVersion(Word self) { return call<s32>(0x991EF0, self); }
-inline bool Hardware_QueryProcessorInfo(Word self) { return callVia<bool>(k3_00992180, 0x992180, self); }
-inline s32 function_A4C2A2(Word a1, Word a2) { return call<s32>(0xA4C2A2, 0, {a1, a2}); }
+inline s32 HardwareInfo_MeasureCpuClock() { return call<s32>(game::exe::fn::app::BSP_HardwareInfo_MeasureCpuClock, 0); }
+inline bool HardwareInfo_DescribeOsVersion(Word self) { return call<bool>(game::exe::fn::other::BSP_HardwareInfo_DescribeOsVersion, self); }
+inline s32 Hardware_QueryDisplayDriverVersion(Word self) { return call<s32>(game::exe::fn::other::BSP_Hardware_QueryDisplayDriverVersion, self); }
+inline bool Hardware_QueryProcessorInfo(Word self) { return callVia<bool>(k3_00992180, game::exe::fn::other::BSP_Hardware_QueryProcessorInfo, self); }
+inline s32 function_A4C2A2(Word a1, Word a2) { return call<s32>(game::exe::fn::menu::fn_A4C2A2, 0, {a1, a2}); }
 }
 }

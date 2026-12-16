@@ -66,10 +66,10 @@ void enter_A416B0(Cpu& c) {
     if (memory<u8>(esi + 0x961) == 0) goto atA416EC;
     edi = esi + 0x959;
     word2C = edi;
-    word30 = 0xD24538u;
-    enter(c, entry - 0x30, 0x4254B0u, 0xA416DCu);
+    word30 = game::exe::var::text::x_x_x_x_x_x_x_x_Unreg_key_MNetworkClient;
+    enter(c, entry - 0x30, game::exe::fn::planes::complain, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x2C);
     word2C = edi;
-    enter(c, entry - 0x2C, 0xA4D488u, 0xA416E5u);
+    enter(c, entry - 0x2C, game::exe::fn::network::fn_A4D488, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x35);
     memory<u8>(esi + 0x961) = u8(0);
 atA416EC:
     memory<u8>(esi + 0x948) = u8(0);
@@ -79,13 +79,13 @@ atA416F3:
     word2C = eax;
     ebp = edi + 0x24;
     word30 = ebp;
-    enter(c, entry - 0x30, 0xA4D4F4u, 0xA41704u);  // XNetRegisterKey
+    enter(c, entry - 0x30, game::exe::fn::other::XNetRegisterKey, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x54);  // XNetRegisterKey
     ecx = entry - 0x18;
     word2C = ecx;
     word30 = ebp;
     ebx = edi + 0x3C;
     word34 = ebx;
-    enter(c, entry - 0x34, 0xA4D48Eu, 0xA41713u);
+    enter(c, entry - 0x34, game::exe::fn::network::fn_A4D48E, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x63);
     if (eax != 0) goto atA41830;
     setLow(ebx, 1);
     memory<u8>(esi + 0x948) = u8(u8(ebx));
@@ -109,9 +109,9 @@ atA416F3:
     word40 = eax;
     word44 = ecx;
     word48 = edx;
-    word4C = 0xD244F0u;
+    word4C = game::exe::var::text::x_x_x_x_x_x_x_x_RegiseterKey_MNetworkCli;
     memory<u8>(esi + 0x961) = u8(u8(ebx));
-    enter(c, entry - 0x4C, 0x4254B0u, 0xA41785u);
+    enter(c, entry - 0x4C, game::exe::fn::planes::complain, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0xD5);
     eax = 0;
     word10 = eax;
     wordC = eax;
@@ -121,13 +121,13 @@ atA416F3:
     word2C = 0x3E8u;
     part<u16>(word10, 0) = u16(2);
     wordC = eax;
-    enter(c, entry - 0x2C, 0xA4D494u, 0xA417B3u);
+    enter(c, entry - 0x2C, game::exe::fn::network::fn_A4D494, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x103);
     ecx = entry - 0x10;
     edi = esi + 0xC8;
     word2C = ecx;
     ecx = edi;
     part<u16>(word10, 2) = u16(u16(eax));
-    enter(c, entry - 0x2C, 0xA39D40u, 0xA417CAu);  // cNetworkClient_SetServerAddress
+    enter(c, entry - 0x2C, game::exe::fn::network::BSP_cNetworkClient_SetServerAddress, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x11A);  // cNetworkClient_SetServerAddress
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0xC);
@@ -135,21 +135,21 @@ atA416F3:
     word2C = eax;
     eax = entry + 4;
     word30 = eax;
-    enter(c, entry - 0x30, edx, 0xA417DEu);
+    enter(c, entry - 0x30, edx, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x12E);
     eax = word14;
     ecx = arg1;
     word2C = eax;
     word30 = ecx;
     ecx = edi;
-    enter(c, entry - 0x30, 0xA39870u, 0xA417EFu);  // cNetworkClient_SendConnect
+    enter(c, entry - 0x30, game::exe::fn::network::BSP_cNetworkClient_SendConnect, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x13F);  // cNetworkClient_SendConnect
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x30);
     ecx = esi;
-    enter(c, entry - 0x28, eax, 0xA417F8u);
+    enter(c, entry - 0x28, eax, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x148);
     ecx = arg1;
     word2C = ecx;
-    enter(c, entry - 0x2C, 0xBF6989u, 0xA41802u);  // _free_00bf6989
-    edx = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x2C, game::exe::fn::crt::free, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x152);  // _free_00bf6989
+    edx = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(edx + 0x207C);
     ecx = 6;
     if (memory<u32>(eax + 0x9C) == ecx) goto atA41824;
@@ -182,8 +182,8 @@ atA41830:
     word48 = ecx;
     word4C = edx;
     word50 = eax;
-    word54 = 0xD24498u;
-    enter(c, entry - 0x54, 0x4254B0u, 0xA4186Bu);
+    word54 = game::exe::var::text::NETWORK_ConnectToServerInner_To_d_d_d_d;
+    enter(c, entry - 0x54, game::exe::fn::planes::complain, game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner + 0x1BB);
     edi = word28;
     esi = word24;
     ebp = word20;
@@ -335,12 +335,12 @@ void MNetworkServerXLive_StartHosting(MNetworkServerXLive* self) {
     auto* object = as<Object_20>(advance(object_5, 1696));
     if (part<s32>(object_5->items_650, 80) == 0) object = as<Object_20>(advance(object_5, 1676));
     s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = 0xf8ac00;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_F8AC00;
     exe::strncpy(allocate2, value_4, 32);
     u32 global_F88A34 = g_F88A34;
     if (global_F88A34 >= 5u) global_F88A34 = 5u;
     s32 global_F88A38 = g_F88A38;
-    if (global_F88A38 == 0) global_F88A38 = 0xf8ac00;
+    if (global_F88A38 == 0) global_F88A38 = game::exe::var::data::data_F8AC00;
     exe::strncpy(allocate2->items_20, global_F88A38, global_F88A34);
     allocate2->items_20[s32(global_F88A34)] = 0;
     allocate2->field_1F = 0;
@@ -369,7 +369,7 @@ void MNetworkServerXLive_StartHosting(MNetworkServerXLive* self) {
     local.field_0 = value_35C;
     auto* object4 = value_35C < addressOf(sessionTarget_740) ? as<Object_18>(&local.sessionTarget_4) : &local;
     allocate2->field_54 = object4->field_0;
-    exe::strncpy(&allocate2->field_32, exe::GameSettings_GetLanguageName(0xF88980u), 16);
+    exe::strncpy(&allocate2->field_32, exe::GameSettings_GetLanguageName(game::exe::var::settingsObject), 16);
     auto* object_53 = g_E188A8.get();
     const s32 value_72C = object_53->field_72C;
     allocate2->field_48 = object_53->field_728;
@@ -405,18 +405,18 @@ void MNetworkServerXLive_StartHosting(MNetworkServerXLive* self) {
 void enter_A41900(Cpu& c) { enterPrivate(c, 0, [&] { return MNetworkClientXLive_Disconnect(incoming<MNetworkClientXLive*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xA41590, "auto_network", "MNetworkClientXLive_GetHostInfo", GAME_MEMBER(MNetworkClientXLive_GetHostInfo)},
-    {0xA415A0, "auto_network", "MNetworkClientXLive_SetState2", GAME_MEMBER(MNetworkClientXLive_SetState2)},
-    {0xA415B0, "auto_network", "MNetworkClientXLive_Destruct", GAME_MEMBER(MNetworkClientXLive_Destruct)},
-    {0xA41660, "auto_network", "MNetworkClientXLive_Open", GAME_MEMBER(MNetworkClientXLive_Open)},
-    {0xA416B0, "auto_network", "MNetworkClientXLive_ConnectToServerInner", enter_A416B0},
-    {0xA41880, "auto_network", "XLiveHostInfo_Assign", GAME_MEMBER(XLiveHostInfo_Assign)},
-    {0xA41900, "auto_network", "MNetworkClientXLive_Disconnect", enter_A41900},
-    {0xA419B0, "auto_network", "SessionTransport_DeliverClient", GAME_MEMBER(SessionTransport_DeliverClient)},
-    {0xA41AB0, "auto_network", "SessionTransport_DeliverHost", GAME_MEMBER(SessionTransport_DeliverHost)},
-    {0xA41C70, "auto_network", "MNetworkClientXLive_Create", GAME_REGISTERS(MNetworkClientXLive_Create)},
-    {0xA41CE0, "auto_network", "MNetworkServerXLive_Construct", GAME_MEMBER(MNetworkServerXLive_Construct)},
-    {0xA41D80, "auto_network", "MNetworkServerXLive_StartHosting", GAME_MEMBER(MNetworkServerXLive_StartHosting)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_GetHostInfo), "auto_network", "MNetworkClientXLive_GetHostInfo", GAME_MEMBER(MNetworkClientXLive_GetHostInfo)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_SetState2), "auto_network", "MNetworkClientXLive_SetState2", GAME_MEMBER(MNetworkClientXLive_SetState2)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_Destruct), "auto_network", "MNetworkClientXLive_Destruct", GAME_MEMBER(MNetworkClientXLive_Destruct)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_Open), "auto_network", "MNetworkClientXLive_Open", GAME_MEMBER(MNetworkClientXLive_Open)},
+    {s32(game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServerInner), "auto_network", "MNetworkClientXLive_ConnectToServerInner", enter_A416B0},
+    {EXE_ROW(fn::network::BSP_XLiveHostInfo_Assign), "auto_network", "XLiveHostInfo_Assign", GAME_MEMBER(XLiveHostInfo_Assign)},
+    {s32(game::exe::fn::network::BSP_MNetworkClientXLive_Disconnect), "auto_network", "MNetworkClientXLive_Disconnect", enter_A41900},
+    {EXE_ROW(fn::network::SessionTransport_DeliverClient), "auto_network", "SessionTransport_DeliverClient", GAME_MEMBER(SessionTransport_DeliverClient)},
+    {EXE_ROW(fn::network::SessionTransport_DeliverHost), "auto_network", "SessionTransport_DeliverHost", GAME_MEMBER(SessionTransport_DeliverHost)},
+    {EXE_ROW(fn::network::BSP_MNetworkClientXLive_Create), "auto_network", "MNetworkClientXLive_Create", GAME_REGISTERS(MNetworkClientXLive_Create)},
+    {EXE_ROW(fn::network::BSP_MNetworkServerXLive_Construct), "auto_network", "MNetworkServerXLive_Construct", GAME_MEMBER(MNetworkServerXLive_Construct)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_StartHosting), "auto_network", "MNetworkServerXLive_StartHosting", GAME_MEMBER(MNetworkServerXLive_StartHosting)},
 };
 extern "C" const x32::Fn k3a_00A41C70 = GAME_REGISTERS(MNetworkClientXLive_Create); extern "C" void k3_00A41C70(x32::Cpu& c) { k3a_00A41C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A41CE0 = GAME_MEMBER(MNetworkServerXLive_Construct); extern "C" void k3_00A41CE0(x32::Cpu& c) { k3a_00A41CE0(c); }   // K3 direct target

@@ -22,7 +22,7 @@ void enter_6E5A80(Cpu& c) {
     eax = edi + 1;
     wordC = eax;
     ecx = esi;
-    enter(c, entry - 0xC, 0x5471B0u, 0x6E5A9Fu);  // RefCountedPointerArray_Resize
+    enter(c, entry - 0xC, game::exe::fn::mountArray::resize, game::exe::fn::app::BSP_Entity_ChildLocalFrame_006e5a80 + 0x1F);  // RefCountedPointerArray_Resize
 at6E5A9F:
     ecx = memory<u32>(esi);
     eax = memory<u32>(ecx + edi * 4);
@@ -50,10 +50,10 @@ void enter_6F5CC0(Cpu& c) {
     u32 &word234 = memory<u32>(entry - 0x234), &word238 = memory<u32>(entry - 0x238), &word23C = memory<u32>(entry - 0x23C);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xC8363Bu;
+    word8 = game::exe::fn::eh::BSP_CommandBuilding_AdoptNearbyGarrison;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     word224 = ebx;
     word228 = ebp;
     word22C = esi;
@@ -72,28 +72,28 @@ at6F5D00:
     eax = memory<u32>(edx + 0x5C);
     word234 = 0x1Bu;
     ecx = edi;
-    enter(c, entry - 0x234, eax, 0x6F5D16u);
+    enter(c, entry - 0x234, eax, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x56);
     if (u8(eax) != 0) goto at6F5D3C;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x5C);
     word234 = 0x45u;
     ecx = edi;
-    enter(c, entry - 0x234, eax, 0x6F5D25u);
+    enter(c, entry - 0x234, eax, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x65);
     if (u8(eax) != 0) goto at6F5D3C;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x5C);
     word234 = 0x46u;
     ecx = edi;
-    enter(c, entry - 0x234, eax, 0x6F5D34u);
+    enter(c, entry - 0x234, eax, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x74);
     if (u8(eax) == 0) goto at6F5EAD;
 at6F5D3C:
     if (memory<u8>(esi + 0xC8) != 0) goto at6F5D4C;
     ecx = esi;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F5D4Cu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x8C);  // EntityPose_RefreshWorld
 at6F5D4C:
     if (memory<u8>(edi + 0xC8) != 0) goto at6F5D5C;
     ecx = edi;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F5D5Cu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x9C);  // EntityPose_RefreshWorld
 at6F5D5C:
     fpu.push(memory<float>(edi + 0xFC));
     eax = memory<u32>(esi + 0x7C8);
@@ -132,27 +132,27 @@ at6F5D5C:
     word1E8 = eax;
     word1E4 = eax;
     part<u8>(word1E0, 0) = u8(1);
-    word1F0 = 0xCEDDA0u;
+    word1F0 = game::exe::vtable::WeaponGroupUnitWatcher;
     word198 = eax;
     edx = entry - 0x1F0;
     ecx = edi;
     word4 = eax;
     word1DC = edi;
-    enter(c, entry - 0x230, 0x694A60u, 0x6F5E14u);  // Observer_RegisterPair
+    enter(c, entry - 0x230, game::exe::fn::entity::watch, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x154);  // Observer_RegisterPair
     if (memory<u8>(edi + 0xC8) != 0) goto at6F5E24;
     ecx = edi;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F5E24u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x164);  // EntityPose_RefreshWorld
 at6F5E24:
     eax = edi + 0xCC;
     word234 = eax;
     ecx = entry - 0x1D8;
-    enter(c, entry - 0x234, 0x4134F0u, 0x6F5E34u);  // Matrix_Copy4x4X87
+    enter(c, entry - 0x234, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x174);  // Matrix_Copy4x4X87
     ecx = memory<u32>(edi + 0x724);
-    enter(c, entry - 0x230, 0x8F41F0u, 0x6F5E3Fu);  // ScenePropertyBag_Clone
-    word234 = 0xCFB24Cu;  // "MinLevel"
+    enter(c, entry - 0x230, game::exe::fn::scenePropertyBag::clone, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x17F);  // ScenePropertyBag_Clone
+    word234 = game::exe::var::text::MinLevel;  // "MinLevel"
     ecx = eax;
     word198 = eax;
-    enter(c, entry - 0x234, 0x8F2260u, 0x6F5E52u);  // ScenePropertyBag_Find
+    enter(c, entry - 0x234, game::exe::fn::scenePropertyBag::find, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x192);  // ScenePropertyBag_Find
     if (eax == 0) goto at6F5E5B;
     eax = memory<u32>(eax + 0xC);
     goto at6F5E5D;
@@ -160,9 +160,9 @@ at6F5E5B:
     eax = 0;
 at6F5E5D:
     ecx = word198;
-    word234 = 0xCFB244u;  // "LevelX"
+    word234 = game::exe::var::text::LevelX;  // "LevelX"
     word194 = eax;
-    enter(c, entry - 0x234, 0x8F2260u, 0x6F5E75u);  // ScenePropertyBag_Find
+    enter(c, entry - 0x234, game::exe::fn::scenePropertyBag::find, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x1B5);  // ScenePropertyBag_Find
     if (eax == 0) goto at6F5E7E;
     eax = memory<u32>(eax + 0xC);
     goto at6F5E80;
@@ -173,20 +173,20 @@ at6F5E80:
     word234 = edx;
     ecx = esi + 0x778;
     word190 = eax;
-    enter(c, entry - 0x234, 0x6F4B30u, 0x6F5E97u);  // GarrisonVector_PushBack
+    enter(c, entry - 0x234, game::exe::fn::other::BSP_GarrisonVector_PushBack, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x1D7);  // GarrisonVector_PushBack
     ecx = entry - 0x1F0;
     memory<u32>(edi + 0x71C) = esi;
     word4 = ebx;
-    enter(c, entry - 0x230, 0x6F31B0u, 0x6F5EADu);  // GarrisonEntry_Destruct
+    enter(c, entry - 0x230, game::exe::fn::other::BSP_GarrisonEntry_Destruct, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x1ED);  // GarrisonEntry_Destruct
 at6F5EAD:
     ebp = memory<u32>(ebp + 4);
     if (ebp != 0) goto at6F5D00;
 at6F5EB8:
     if (memory<u32>(esi + 0x77C) == 0) goto at6F5EC8;
     ecx = esi;
-    enter(c, entry - 0x230, 0x6F3660u, 0x6F5EC8u);  // CommandBuilding_RespawnGarrison
+    enter(c, entry - 0x230, game::exe::fn::other::BSP_CommandBuilding_RespawnGarrison, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x208);  // CommandBuilding_RespawnGarrison
 at6F5EC8:
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x19CC);
     ebx = memory<u32>(ecx + 0x3B8);
     { const u32 result = u32(ebx); zero = result == 0; }
@@ -201,21 +201,21 @@ at6F5EE5:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x5C);
     word234 = 0x46u;
-    enter(c, entry - 0x234, eax, 0x6F5F02u);
+    enter(c, entry - 0x234, eax, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x242);
     if (u8(eax) != 0) goto at6F5FA9;
     ecx = memory<u32>(edi + 0x3C);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x5C);
     word234 = 0x45u;
-    enter(c, entry - 0x234, eax, 0x6F5F16u);
+    enter(c, entry - 0x234, eax, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x256);
     if (u8(eax) != 0) goto at6F5FA9;
     if (memory<u8>(esi + 0xC8) != u8(eax)) goto at6F5F2D;
     ecx = esi;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F5F2Du);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x26D);  // EntityPose_RefreshWorld
 at6F5F2D:
     if (memory<u8>(edi + 0xC8) != 0) goto at6F5F3D;
     ecx = edi;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F5F3Du);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x27D);  // EntityPose_RefreshWorld
 at6F5F3D:
     fpu.push(memory<float>(edi + 0xFC));
     eax = memory<u32>(esi + 0x7C8);
@@ -249,7 +249,7 @@ at6F5FA9:
     if (memory<u8>(esi + 0xC8) != 0) goto at6F6081;
     ecx = memory<u32>(esi + 0x3C);
     if (ecx == 0) goto at6F5FC2;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F5FC2u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x302);  // EntityPose_RefreshWorld
 at6F5FC2:
     eax = memory<u32>(esi + 0x3C);
     if (eax == 0) goto at6F5FE1;
@@ -258,7 +258,7 @@ at6F5FC2:
     edx = entry - 0x18C;
     word238 = edx;
     ecx = esi + 0x74;
-    enter(c, entry - 0x238, 0x413920u, 0x6F5FDFu);  // Matrix_Multiply4x4
+    enter(c, entry - 0x238, game::exe::fn::ship::multiplied, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x31F);  // Matrix_Multiply4x4
     goto at6F5FE4;
 at6F5FE1:
     eax = esi + 0x74;
@@ -302,7 +302,7 @@ at6F6081:
     if (memory<u8>(ebp + 0xC8) != 0) goto at6F615C;
     ecx = memory<u32>(ebp + 0x3C);
     if (ecx == 0) goto at6F609D;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F609Du);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x3DD);  // EntityPose_RefreshWorld
 at6F609D:
     eax = memory<u32>(ebp + 0x3C);
     if (eax == 0) goto at6F60BC;
@@ -311,7 +311,7 @@ at6F609D:
     eax = entry - 0x4C;
     word238 = eax;
     ecx = ebp + 0x74;
-    enter(c, entry - 0x238, 0x413920u, 0x6F60BAu);  // Matrix_Multiply4x4
+    enter(c, entry - 0x238, game::exe::fn::ship::multiplied, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x3FA);  // Matrix_Multiply4x4
     goto at6F60BF;
 at6F60BC:
     eax = ebp + 0x74;
@@ -383,7 +383,7 @@ at6F61C8:
     if (memory<u8>(esi + 0xC8) != 0) goto at6F62A0;
     ecx = memory<u32>(esi + 0x3C);
     if (ecx == 0) goto at6F61E1;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F61E1u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x521);  // EntityPose_RefreshWorld
 at6F61E1:
     eax = memory<u32>(esi + 0x3C);
     if (eax == 0) goto at6F6200;
@@ -392,7 +392,7 @@ at6F61E1:
     edx = entry - 0x10C;
     word238 = edx;
     ecx = esi + 0x74;
-    enter(c, entry - 0x238, 0x413920u, 0x6F61FEu);  // Matrix_Multiply4x4
+    enter(c, entry - 0x238, game::exe::fn::ship::multiplied, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x53E);  // Matrix_Multiply4x4
     goto at6F6203;
 at6F6200:
     eax = esi + 0x74;
@@ -435,7 +435,7 @@ at6F62A0:
     if (memory<u8>(edi + 0xC8) != 0) goto at6F6378;
     ecx = memory<u32>(edi + 0x3C);
     if (ecx == 0) goto at6F62B9;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F62B9u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x5F9);  // EntityPose_RefreshWorld
 at6F62B9:
     eax = memory<u32>(edi + 0x3C);
     if (eax == 0) goto at6F62D8;
@@ -444,7 +444,7 @@ at6F62B9:
     eax = entry - 0x8C;
     word238 = eax;
     ecx = edi + 0x74;
-    enter(c, entry - 0x238, 0x413920u, 0x6F62D6u);  // Matrix_Multiply4x4
+    enter(c, entry - 0x238, game::exe::fn::ship::multiplied, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x616);  // Matrix_Multiply4x4
     goto at6F62DB;
 at6F62D8:
     eax = edi + 0x74;
@@ -524,11 +524,11 @@ at6F63DF:
     word238 = eax;
     word23C = ebx;
     ecx = ebp;
-    enter(c, entry - 0x23C, 0x5A0650u, 0x6F6404u);
+    enter(c, entry - 0x23C, game::exe::fn::scene::fn_5A0650, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x744);
     word234 = 1;
     ecx = ebp;
     word220 = eax;
-    enter(c, entry - 0x234, 0x5A5880u, 0x6F6411u);
+    enter(c, entry - 0x234, game::exe::fn::other::fn_5A5880, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x751);
     eax = word220;
     memory<u32>(ebx + 4) = eax;
     ecx = memory<u32>(eax + 4);
@@ -541,7 +541,7 @@ at6F6427:
     word21C = ebx;
     if (!zero) goto at6F5EE5;
 at6F6436:
-    edx = memory<u32>(0xE188A8u);
+    edx = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(edx + 0x19CC);
     ebx = memory<u32>(eax + 0x178);
     if (ebx == 0) goto at6F6726;
@@ -551,7 +551,7 @@ at6F6450:
     if (!zero) goto at6F652B;
     ecx = memory<u32>(esi + 0x3C);
     if (ecx == 0) goto at6F646C;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F646Cu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x7AC);  // EntityPose_RefreshWorld
 at6F646C:
     eax = memory<u32>(esi + 0x3C);
     if (eax == 0) goto at6F648B;
@@ -560,7 +560,7 @@ at6F646C:
     ecx = entry - 0x14C;
     word238 = ecx;
     ecx = esi + 0x74;
-    enter(c, entry - 0x238, 0x413920u, 0x6F6489u);  // Matrix_Multiply4x4
+    enter(c, entry - 0x238, game::exe::fn::ship::multiplied, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x7C9);  // Matrix_Multiply4x4
     goto at6F648E;
 at6F648B:
     eax = esi + 0x74;
@@ -603,7 +603,7 @@ at6F652B:
     if (memory<u8>(edi + 0xC8) != 0) goto at6F6603;
     ecx = memory<u32>(edi + 0x3C);
     if (ecx == 0) goto at6F6544;
-    enter(c, entry - 0x230, 0x414DB0u, 0x6F6544u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x230, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x884);  // EntityPose_RefreshWorld
 at6F6544:
     eax = memory<u32>(edi + 0x3C);
     if (eax == 0) goto at6F6563;
@@ -612,7 +612,7 @@ at6F6544:
     edx = entry - 0xCC;
     word238 = edx;
     ecx = edi + 0x74;
-    enter(c, entry - 0x238, 0x413920u, 0x6F6561u);  // Matrix_Multiply4x4
+    enter(c, entry - 0x238, game::exe::fn::ship::multiplied, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x8A1);  // Matrix_Multiply4x4
     goto at6F6566;
 at6F6563:
     eax = edi + 0x74;
@@ -696,7 +696,7 @@ at6F6603:
     ecx = 0 - ecx;
     ecx |= eax;
     word234 = ecx;
-    enter(c, entry - 0x234, 0xBF55BEu, 0x6F66AEu);  // operator_new
+    enter(c, entry - 0x234, game::exe::fn::memory::takeBytes, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0x9EE);  // operator_new
     { const u32 left = memory<u32>(esi + 0x794), right = 0, result = u32(left - right); zero = result == 0; }
     ebp = eax;
     if (zero) goto at6F66F9;
@@ -715,7 +715,7 @@ at6F66D0:
 at6F66EA:
     eax = memory<u32>(esi + 0x794);
     word234 = eax;
-    enter(c, entry - 0x234, 0xBF6989u, 0x6F66F6u);  // _free_00bf6989
+    enter(c, entry - 0x234, game::exe::fn::crt::free, game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison + 0xA36);  // _free_00bf6989
 at6F66F9:
     memory<u32>(esi + 0x794) = ebp;
 at6F66FF:
@@ -738,8 +738,8 @@ at6F6726:
 }
 
 x32::Rep rows[] = {
-    {0x6E5A80, "auto_scene", "Entity_ChildLocalFrame", enter_6E5A80},
-    {0x6F5CC0, "auto_scene", "CommandBuilding_AdoptNearbyGarrison", enter_6F5CC0},
+    {s32(game::exe::fn::app::BSP_Entity_ChildLocalFrame_006e5a80), "auto_scene", "Entity_ChildLocalFrame", enter_6E5A80},
+    {s32(game::exe::fn::other::BSP_CommandBuilding_AdoptNearbyGarrison), "auto_scene", "CommandBuilding_AdoptNearbyGarrison", enter_6F5CC0},
 };
 const bool installed = install(rows);
 }  // namespace

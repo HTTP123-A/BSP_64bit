@@ -194,18 +194,18 @@ bool Profile_TestUnlockRequirements(Profile* self, Object_23* requirements) {
 }
 
 x32::Rep rows[] = {
-    {0x7B3920, "auto_scene", "EntityPath_ActivateLoadPoints", GAME_MEMBER(EntityPath_ActivateLoadPoints)},
-    {0x7D05E0, "auto_scene", "Node_AppendChildrenByNamePrefix", GAME_REGISTERS(Node_AppendChildrenByNamePrefix)},
-    {0x7D06A0, "auto_scene", "Model_CollectNumberedNoteNodes", GAME_REGISTERS(Model_CollectNumberedNoteNodes)},
-    {0x7ED380, "auto_scene", "EntityGroup_KillMembersArray", GAME_MEMBER(EntityGroup_KillMembersArray)},
-    {0x7EF8F0, "auto_scene", "World_ClampPointToMapBounds", GAME_MEMBER(World_ClampPointToMapBounds)},
-    {0x7F7460, "auto_scene", "PlayerRecord_SetSceneCheckResult", GAME_MEMBER(PlayerRecord_SetSceneCheckResult)},
-    {0x7F7470, "auto_scene", "PlayerRecord_IsSceneCheckSet", GAME_MEMBER(PlayerRecord_IsSceneCheckSet)},
-    {0x7F7480, "auto_scene", "PlayerRecord_IsSceneCheckClear", GAME_MEMBER(PlayerRecord_IsSceneCheckClear)},
-    {0x7F8390, "auto_scene", "AllocateNativeFileblockGateNode", GAME_STDCALL(AllocateNativeFileblockGateNode)},
-    {0x7F8650, "auto_scene", "function_7F8650", GAME_CDECL(function_7F8650)},
-    {0x7F8890, "auto_scene", "Profile_OwnsContentId", GAME_MEMBER(Profile_OwnsContentId)},
-    {0x7FC820, "auto_scene", "Profile_TestUnlockRequirements", GAME_MEMBER(Profile_TestUnlockRequirements)},
+    {EXE_ROW(fn::scene::EntityPath_ActivateLoadPoints), "auto_scene", "EntityPath_ActivateLoadPoints", GAME_MEMBER(EntityPath_ActivateLoadPoints)},
+    {EXE_ROW(fn::other::BSP_Node_AppendChildrenByNamePrefix), "auto_scene", "Node_AppendChildrenByNamePrefix", GAME_REGISTERS(Node_AppendChildrenByNamePrefix)},
+    {EXE_ROW(fn::models::BSP_Model_CollectNumberedNoteNodes), "auto_scene", "Model_CollectNumberedNoteNodes", GAME_REGISTERS(Model_CollectNumberedNoteNodes)},
+    {EXE_ROW(fn::entityGroup::killMembersArray), "auto_scene", "EntityGroup_KillMembersArray", GAME_MEMBER(EntityGroup_KillMembersArray)},
+    {EXE_ROW(fn::other::BSP_World_ClampPointToMapBounds), "auto_scene", "World_ClampPointToMapBounds", GAME_MEMBER(World_ClampPointToMapBounds)},
+    {EXE_ROW(fn::other::BSP_PlayerRecord_SetSceneCheckResult), "auto_scene", "PlayerRecord_SetSceneCheckResult", GAME_MEMBER(PlayerRecord_SetSceneCheckResult)},
+    {EXE_ROW(fn::other::BSP_PlayerRecord_IsSceneCheckSet), "auto_scene", "PlayerRecord_IsSceneCheckSet", GAME_MEMBER(PlayerRecord_IsSceneCheckSet)},
+    {EXE_ROW(fn::other::BSP_PlayerRecord_IsSceneCheckClear), "auto_scene", "PlayerRecord_IsSceneCheckClear", GAME_MEMBER(PlayerRecord_IsSceneCheckClear)},
+    {EXE_ROW(fn::other::BSP_AllocateNativeFileblockGateNode), "auto_scene", "AllocateNativeFileblockGateNode", GAME_STDCALL(AllocateNativeFileblockGateNode)},
+    {EXE_ROW(fn::scene::fn_7F8650), "auto_scene", "function_7F8650", GAME_CDECL(function_7F8650)},
+    {EXE_ROW(fn::files::BSP_Profile_OwnsContentId), "auto_scene", "Profile_OwnsContentId", GAME_MEMBER(Profile_OwnsContentId)},
+    {EXE_ROW(fn::scene::Profile_TestUnlockRequirements), "auto_scene", "Profile_TestUnlockRequirements", GAME_MEMBER(Profile_TestUnlockRequirements)},
 };
 extern "C" const x32::Fn k3a_007D05E0 = GAME_REGISTERS(Node_AppendChildrenByNamePrefix); extern "C" void k3_007D05E0(x32::Cpu& c) { k3a_007D05E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007D06A0 = GAME_REGISTERS(Model_CollectNumberedNoteNodes); extern "C" void k3_007D06A0(x32::Cpu& c) { k3a_007D06A0(c); }   // K3 direct target

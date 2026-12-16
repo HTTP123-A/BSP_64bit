@@ -15,7 +15,7 @@ BotTaskDiveBomb* function_9C7280(BotTaskDiveBomb* self, s32 extra, u32 arg1) {
 // 9C7800
 void BotStateDiveBombTurnDown_SetRollDirection(BotStateDiveBombTurnDown* self, s32 arg1) {
     const float x = arg1 < 0 ? -1.0f : 1.0f;
-    self->field_18 = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 1.0f) * x;
+    self->field_18 = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), 1.0f) * x;
 }
 
 // 9C7850
@@ -39,7 +39,7 @@ bool BotTaskDiveBomb_IsAttackingState(BotTaskDiveBomb* self, void* to) {
 
 // 9C79A0
 s32 Static00E08F20_Get() {
-    return 0xe08f20;
+    return s32(game::exe::var::ai::cmdBomb);
 }
 
 // 9C79C0
@@ -89,7 +89,7 @@ s32 BotTaskDiveBomb_IsCommandStillValid(BotTaskDiveBomb* self) {
     auto* child_404 = self->field_404.get();
     if (!child_404) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_404, 69);
-    if (result && (exe::WeaponDirector_CurrentCommand(result) == 0xe08f20 || exe::WeaponDirector_CurrentCommand(result) == 0xe08f78)) {
+    if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::cmdBomb || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
         const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         const s32 value_440 = self->field_440;
         if (value_440 == 0 || resolveObject == value_440) return 1;
@@ -116,7 +116,7 @@ void BotTaskDiveBomb_DebugDraw(BotTaskDiveBomb* self) {
             g_F8A5B4 = 1.0f;
         }
     }
-    exe::DebugDraw_WireSphereMarker(&self->field_4D0, 0xF8A5A8u, 1e+01f, 0xF8A5A8u, 0);
+    exe::DebugDraw_WireSphereMarker(&self->field_4D0, game::exe::var::data::data_F8A5A8, 1e+01f, game::exe::var::data::data_F8A5A8, 0);
     const u32 global_F8A5A4 = g_F8A5A4;
     if (!(global_F8A5A4 & 1)) {
         const u32 value2 = global_F8A5A4 | 1;
@@ -134,25 +134,25 @@ void BotTaskDiveBomb_DebugDraw(BotTaskDiveBomb* self) {
         }
     }
     u32 local[3]{};
-    exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(*self->field_3F8.get()), &self->field_3F8, {local}), 0xF8A594u, 1e+01f, 0xF8A594u, 0);
+    exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(*self->field_3F8.get()), &self->field_3F8, {local}), game::exe::var::data::data_F8A594, 1e+01f, game::exe::var::data::data_F8A594, 0);
 }
 
 // ---- functions whose arguments come in registers
 void enter_9C7280(Cpu& c) { enterPrivate(c, 1, [&] { return function_9C7280(incoming<BotTaskDiveBomb*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9C7280, "auto_ai", "function_9C7280", enter_9C7280},
-    {0x9C7800, "auto_ai", "BotStateDiveBombTurnDown_SetRollDirection", GAME_MEMBER(BotStateDiveBombTurnDown_SetRollDirection)},
-    {0x9C7850, "auto_ai", "BotStateDiveBombAimGlide_OutOfBombs", GAME_MEMBER(BotStateDiveBombAimGlide_OutOfBombs)},
-    {0x9C7900, "auto_ai", "BotTaskDiveBomb_HitNotice", GAME_MEMBER(BotTaskDiveBomb_HitNotice)},
-    {0x9C7910, "auto_ai", "BotTaskDiveBomb_IsAttackingState", GAME_MEMBER(BotTaskDiveBomb_IsAttackingState)},
-    {0x9C79A0, "auto_ai", "Static00E08F20_Get", GAME_STDCALL(Static00E08F20_Get)},
-    {0x9C79C0, "auto_ai", "BotTaskDiveBomb_GetName", GAME_STDCALL(BotTaskDiveBomb_GetName)},
-    {0x9C7A70, "auto_ai", "function_9C7A70", GAME_MEMBER(function_9C7A70)},
-    {0x9C7EA0, "auto_ai", "BotStateDiveBombTurnDown_IsComplete", GAME_MEMBER(BotStateDiveBombTurnDown_IsComplete)},
-    {0x9C7F00, "auto_ai", "BotStateDiveBombGoAway_IsComplete", GAME_MEMBER(BotStateDiveBombGoAway_IsComplete)},
-    {0x9C8060, "auto_ai", "BotTaskDiveBomb_IsCommandStillValid", GAME_MEMBER(BotTaskDiveBomb_IsCommandStillValid)},
-    {0x9C80D0, "auto_ai", "BotTaskDiveBomb_DebugDraw", GAME_MEMBER(BotTaskDiveBomb_DebugDraw)},
+    {s32(game::exe::fn::AI::fn_9C7280), "auto_ai", "function_9C7280", enter_9C7280},
+    {EXE_ROW(fn::ai::BotStateDiveBombTurnDown_SetRollDirection), "auto_ai", "BotStateDiveBombTurnDown_SetRollDirection", GAME_MEMBER(BotStateDiveBombTurnDown_SetRollDirection)},
+    {EXE_ROW(fn::ai::BotStateDiveBombAimGlide_OutOfBombs), "auto_ai", "BotStateDiveBombAimGlide_OutOfBombs", GAME_MEMBER(BotStateDiveBombAimGlide_OutOfBombs)},
+    {EXE_ROW(fn::ai::BotTaskDiveBomb_HitNotice), "auto_ai", "BotTaskDiveBomb_HitNotice", GAME_MEMBER(BotTaskDiveBomb_HitNotice)},
+    {EXE_ROW(fn::ai::BotTaskDiveBomb_IsAttackingState), "auto_ai", "BotTaskDiveBomb_IsAttackingState", GAME_MEMBER(BotTaskDiveBomb_IsAttackingState)},
+    {EXE_ROW(fn::ai::Static00E08F20_Get), "auto_ai", "Static00E08F20_Get", GAME_STDCALL(Static00E08F20_Get)},
+    {EXE_ROW(fn::ai::BotTaskDiveBomb_GetName), "auto_ai", "BotTaskDiveBomb_GetName", GAME_STDCALL(BotTaskDiveBomb_GetName)},
+    {EXE_ROW(fn::ai::function_9C7A70), "auto_ai", "function_9C7A70", GAME_MEMBER(function_9C7A70)},
+    {EXE_ROW(fn::ai::BotStateDiveBombTurnDown_IsComplete), "auto_ai", "BotStateDiveBombTurnDown_IsComplete", GAME_MEMBER(BotStateDiveBombTurnDown_IsComplete)},
+    {EXE_ROW(fn::ai::BotStateDiveBombGoAway_IsComplete), "auto_ai", "BotStateDiveBombGoAway_IsComplete", GAME_MEMBER(BotStateDiveBombGoAway_IsComplete)},
+    {EXE_ROW(fn::ai::BotTaskDiveBomb_IsCommandStillValid), "auto_ai", "BotTaskDiveBomb_IsCommandStillValid", GAME_MEMBER(BotTaskDiveBomb_IsCommandStillValid)},
+    {EXE_ROW(fn::ai::BotTaskDiveBomb_DebugDraw), "auto_ai", "BotTaskDiveBomb_DebugDraw", GAME_MEMBER(BotTaskDiveBomb_DebugDraw)},
 };
 const bool installed = install(rows);
 }  // namespace

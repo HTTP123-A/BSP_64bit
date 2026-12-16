@@ -146,12 +146,12 @@ MissionRecord* function_5C8170(s32 i, s32 arg2, MissionRecord* missionRecord) {
 }
 
 x32::Rep rows[] = {
-    {0x555060, "auto_script", "function_555060", GAME_REGISTERS(function_555060)},
-    {0x5578C0, "auto_script", "function_5578C0", GAME_MEMBER(function_5578C0)},
-    {0x5765A0, "auto_script", "function_5765A0", GAME_MEMBER(function_5765A0)},
-    {0x59AD50, "auto_script", "function_59AD50", GAME_MEMBER(function_59AD50)},
-    {0x5C5DA0, "auto_script", "MissionTree_ReadSideBlockFromLua", GAME_MEMBER(MissionTree_ReadSideBlockFromLua)},
-    {0x5C8170, "auto_script", "function_5C8170", GAME_CDECL(function_5C8170)},
+    {EXE_ROW(fn::script::fn_555060), "auto_script", "function_555060", GAME_REGISTERS(function_555060)},
+    {EXE_ROW(fn::script::fn_5578C0), "auto_script", "function_5578C0", GAME_MEMBER(function_5578C0)},
+    {EXE_ROW(fn::script::fn_5765A0), "auto_script", "function_5765A0", GAME_MEMBER(function_5765A0)},
+    {EXE_ROW(fn::script::function_59AD50), "auto_script", "function_59AD50", GAME_MEMBER(function_59AD50)},
+    {EXE_ROW(fn::script::BSP_MissionTree_ReadSideBlockFromLua), "auto_script", "MissionTree_ReadSideBlockFromLua", GAME_MEMBER(MissionTree_ReadSideBlockFromLua)},
+    {EXE_ROW(fn::script::fn_5C8170), "auto_script", "function_5C8170", GAME_CDECL(function_5C8170)},
 };
 extern "C" const x32::Fn k3a_005578C0 = GAME_MEMBER(function_5578C0); extern "C" void k3_005578C0(x32::Cpu& c) { k3a_005578C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005765A0 = GAME_MEMBER(function_5765A0); extern "C" void k3_005765A0(x32::Cpu& c) { k3a_005765A0(c); }   // K3 direct target

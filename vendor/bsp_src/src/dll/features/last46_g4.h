@@ -11,16 +11,16 @@ __forceinline const char* G4StrData(u32 s) { return M<u32>(s + 0x18) >= 16 ? rei
 // (419CC0 singleton, BD1510 Free(p, size, 1)). Every binding builds "luaMW_<name> failed:" and frees it at once (no visible effect, kept:
 // same allocator traffic as the exe).
 __forceinline void G4FreeStr(u32 p, u32 size) {
-    const u32 al = ExeCdecl<u32>(0x419CC0);
-    ExeThis<void>(0xBD1510, al, p, size, 1u);
+    const u32 al = ExeCdecl<u32>(int(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton));
+    ExeThis<void>(int(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock), al, p, size, 1u);
 }
 struct G4NStr { u32 len, p; };
 __forceinline void G4FailString(u32 text, u32 n) {
     G4NStr s{0, 0};
-    ExeThis<void>(0x41DD40, A(&s), n, 1u);
+    ExeThis<void>(int(::game::exe::fn::other::BSP_NativeString_Resize), A(&s), n, 1u);
     if (const u32 p = s.p) {
         const u32 len = s.len;
-        ExeCdecl<void>(0xBF7680, p, text, len + 1);      // memcpy
+        ExeCdecl<void>(int(::game::exe::fn::other::memcpy), p, text, len + 1);      // memcpy
         G4FreeStr(p, len + 1);
     }
 }
@@ -29,7 +29,7 @@ __forceinline void G4Luakod(u32 flagVa, u32 wordVa) {
     if (M<u8>(flagVa) & 1) return;
     M<u32>(flagVa) |= 1;
     G4NStr s;
-    ExeThis<u32>(0x41E870, A(&s), 0xD11294u);            // "luakod"
+    ExeThis<u32>(int(::game::exe::fn::other::BSP_NativeString_Assign), A(&s), ::game::exe::var::text::luakod);            // "luakod"
     const u32 p = s.p;
     M<u32>(wordVa) = 0;
     if (p) G4FreeStr(p, s.len + 1);
@@ -39,27 +39,27 @@ __forceinline void G4Luakod(u32 flagVa, u32 wordVa) {
 // safepos's __except destroys the same objects).
 struct G4Owner {
     u32 m[0x4C8 / 4];
-    explicit G4Owner(u32 L) { ExeThis<void>(0xB66C00, A(this), L); }
-    ~G4Owner() { ExeThis<void>(0xB669A0, A(this)); }
+    explicit G4Owner(u32 L) { ExeThis<void>(int(::game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed), A(this), L); }
+    ~G4Owner() { ExeThis<void>(int(::game::exe::fn::mission::endScripts), A(this)); }
     G4Owner(const G4Owner&) = delete;
 };
 struct G4Frame {
     u32 m[5];
-    explicit G4Frame(G4Owner& o) { ExeThis<void>(0xB679B0, A(&o), A(this)); }
-    ~G4Frame() { ExeThis<void>(0xB67700, A(this)); }
+    explicit G4Frame(G4Owner& o) { ExeThis<void>(int(::game::exe::fn::script::BSP_LuaObject_OpenCallFrame), A(&o), A(this)); }
+    ~G4Frame() { ExeThis<void>(int(::game::exe::fn::lua::end), A(this)); }
     G4Frame(const G4Frame&) = delete;
 };
 struct G4Arg {
     u32 m[5];
     u32 r;   // what ArgumentAt returns (the exe calls 888AA0 on it)
-    G4Arg(G4Frame& f, u32 k) { r = ExeThis<u32>(0xB677E0, A(&f), A(this), k); }
-    ~G4Arg() { ExeThis<void>(0xB67700, A(this)); }
+    G4Arg(G4Frame& f, u32 k) { r = ExeThis<u32>(int(::game::exe::fn::scriptArgs::argument), A(&f), A(this), k); }
+    ~G4Arg() { ExeThis<void>(int(::game::exe::fn::lua::end), A(this)); }
     G4Arg(const G4Arg&) = delete;
 };
 struct G4Table {
     u32 m[5];
-    explicit G4Table(G4Frame& f) { ExeThis<void>(0xB67930, A(&f), A(this)); }
-    ~G4Table() { ExeThis<void>(0xB67700, A(this)); }
+    explicit G4Table(G4Frame& f) { ExeThis<void>(int(::game::exe::fn::luaObject::newTable), A(&f), A(this)); }
+    ~G4Table() { ExeThis<void>(int(::game::exe::fn::lua::end), A(this)); }
     G4Table(const G4Table&) = delete;
 };
 }  // namespace l46
@@ -73,31 +73,31 @@ using l46::u8; using l46::u32; using l46::M; using l46::A;
 // 8A7B00 Lua GetPosition(unit) (ECX = lua_State, ret 0) -> results: t = {}, RefreshWorld when byte [e+C8h] == 0 (g1 body, same chain),
 // 88BA30 sets t.x/y/z from e+FCh..104h. A freed entity faults at the same read as the exe (safepos catches it).
 __declspec(safebuffers) u32 __fastcall l46_8a7b00(u32 L) {
-    l46::G4FailString(0xD13230u, 0x19);                       // "luaMW_GetPosition failed:"
-    l46::G4Luakod(0xF88094, 0xF88090);
+    l46::G4FailString(::game::exe::var::text::luaMW_GetPosition_failed, 0x19);                       // "luaMW_GetPosition failed:"
+    l46::G4Luakod(int(::game::exe::var::data::data_F88094), int(::game::exe::var::data::data_F88090));
     l46::G4Owner owner(L);
     l46::G4Frame frame(owner);
     u32 e;
     {
         l46::G4Arg arg(frame, 0);
-        e = l46::ExeThis<u32>(0x888AA0, arg.r);               // unit.Ptr
+        e = l46::ExeThis<u32>(int(::game::exe::fn::script::BSP_ObjectHandle_FromLuaTable), arg.r);               // unit.Ptr
     }
     l46::G4Table t(frame);
     if (!M<u8>(e + 0xC8)) l46_414db0_dirty(e);
-    reinterpret_cast<void(__fastcall*)(u32, u32)>(static_cast<uintptr_t>(0x88BA30))(A(&t), e + 0xFC);
-    return l46::ExeThis<u32>(0xB66400, A(&frame));            // result count
+    reinterpret_cast<void(__fastcall*)(u32, u32)>(static_cast<uintptr_t>(int(::game::exe::fn::script::BSP_LuaObject_SetVector3Fields)))(A(&t), e + 0xFC);
+    return l46::ExeThis<u32>(int(::game::exe::fn::script::BSP_LuaObject_ResultCount), A(&frame));            // result count
 }
 
 // 8BE2F0 Lua GetPlayerActWeapon() (ECX = lua_State, ret 0): pushstring(names[E0CFC4][ [[[E198C4]+50h]+44h] ]).
 // The exe does not check the index. Our patch at 8BE3DA does (garbage while a mission loads, "planeaim"): l46_role_name is that patch. A74 crashed without it.
 __declspec(safebuffers) u32 __fastcall l46_8be2f0(u32 L) {
-    l46::G4FailString(0xD14848u, 0x20);                       // "luaMW_GetPlayerActWeapon failed:"
-    l46::G4Luakod(0xF8858C, 0xF88588);
+    l46::G4FailString(::game::exe::var::text::luaMW_GetPlayerActWeapon_failed, 0x20);                       // "luaMW_GetPlayerActWeapon failed:"
+    l46::G4Luakod(int(::game::exe::var::data::data_F8858C), int(::game::exe::var::data::data_F88588));
     l46::G4Owner owner(L);
     l46::G4Frame frame(owner);
-    const u32 i = M<u32>(M<u32>(M<u32>(0xE198C4) + 0x50) + 0x44);
-    l46::ExeThis<void>(0xB66710, A(&frame), l46_role_name ? l46_role_name(i) : M<u32>(0xE0CFC4 + i * 4));
-    return l46::ExeThis<u32>(0xB66400, A(&frame));
+    const u32 i = M<u32>(M<u32>(M<u32>(int(::game::exe::var::view)) + 0x50) + 0x44);
+    l46::ExeThis<void>(int(::game::exe::fn::script::BSP_LuaObject_PushCString), A(&frame), l46_role_name ? l46_role_name(i) : M<u32>(int(::game::exe::var::data::data_E0CFC4) + i * 4));
+    return l46::ExeThis<u32>(int(::game::exe::fn::script::BSP_LuaObject_ResultCount), A(&frame));
 }
 
 extern "C" {
@@ -132,7 +132,7 @@ void __fastcall l46_7de1e0(u32 ch, u32, float dt) {
     if (0.0f > v) v = 0.0f;
     else if (v > 1.0f) v = 1.0f;
     M<float>(ch + 4) = v;
-    M<float>(ch + 0x18) = M<float>(0xF876A4);
+    M<float>(ch + 0x18) = M<float>(int(::game::exe::var::gameTime));
 }
 
 // 7DE9A0 thiscall ActuatorBlock_PushPartAnimFrame() ret 0: anim time of the active channel (44h unless at its end, else 28h while it runs
@@ -143,14 +143,14 @@ void __fastcall l46_7de9a0(u32 blk) {
     float v = old;
     const u32 c44 = blk + 0x44, c28 = blk + 0x28, c60 = blk + 0x60;
     if (M<u8>(c44) && !(M<float>(c44 + 4) == 1.0f)) {
-        v = l46::ExeThis<float>(0x7DE7E0, c44);
+        v = l46::ExeThis<float>(int(::game::exe::fn::models::BSP_ActuatorChannel_AnimTime), c44);
     } else {
         bool done = false;
         if (M<u8>(c28)) {
-            v = l46::ExeThis<float>(0x7DE7E0, c28);
+            v = l46::ExeThis<float>(int(::game::exe::fn::models::BSP_ActuatorChannel_AnimTime), c28);
             done = M<u8>(c28) && !(M<float>(c28 + 4) == 0.0f);   // re-read after the call, as the exe
         }
-        if (!done && M<u8>(c60)) v = l46::ExeThis<float>(0x7DE7E0, c60);
+        if (!done && M<u8>(c60)) v = l46::ExeThis<float>(int(::game::exe::fn::models::BSP_ActuatorChannel_AnimTime), c60);
     }
     if (old == v) return;                                     // fucompi: NaN differs
     const u32 part = M<u32>(blk + 0x20), a0 = M<u32>(blk + 0x24);
@@ -163,18 +163,18 @@ void __fastcall l46_7de9a0(u32 blk) {
 // else every job (+10h) vt+4h() on this thread; then BE2FA0, busy = 0.
 // The first 9 bytes hold a relative call: the trampoline cannot run, the body never falls back (mode 2 uses l46_be3150_old).
 void __fastcall l46_be3150(u32 pool, u32, u32 wake) {
-    l46::ExeCdecl<void>(0xBF2CE0);
+    l46::ExeCdecl<void>(int(::game::exe::fn::app::BSP_FrameJobScope_Enter));
     M<u32>(pool + 0x18) = 1;
     if (static_cast<u8>(wake)) {
-        l46::ExeThis<void>(0xBE3110, pool);
-        const u32 signal = M<u32>(0xCE22CC);
+        l46::ExeThis<void>(int(::game::exe::fn::ocean::BSP_FrameJobPool_WakeWorkers), pool);
+        const u32 signal = M<u32>(int(::game::exe::var::shared::resumeThread));
         for (int i = 0; i < M<int>(pool + 0x14); ++i) l46::ExeStd<u32>(signal, M<u32>(M<u32>(pool + 4) + 4 * i));
     } else {
         for (int i = 0; i < M<int>(pool + 0x14); ++i) l46::VCall<void>(M<u32>(M<u32>(pool + 0x10) + 4 * i), 4);
     }
-    l46::ExeThis<void>(0xBE2FA0, pool);
+    l46::ExeThis<void>(int(::game::exe::fn::app::BSP_FrameJobPool_DrainAndWait), pool);
     M<u32>(pool + 0x18) = 0;
-    l46::ExeCdecl<void>(0xBF2CF0);
+    l46::ExeCdecl<void>(int(::game::exe::fn::app::BSP_FrameJobScope_Leave));
 }
 // the exe's own code of BE3150 with an absolute call in place of the relative one (mode 2 compare)
 __declspec(naked) void l46_be3150_old() {
@@ -198,26 +198,26 @@ struct G4Bind { u32 a, b, c, d, e; };                   // A92790's binding (5 w
 struct G4Iter { u32 cont, node; };                       // std::set<int>::iterator (checked: container, node)
 __declspec(safebuffers) u32 __fastcall l46_6ab820(u32 self) {
     if (M<u8>(self + 0x50)) return 0;                         // exe: EAX as it came (void, not read)
-    const u32 mgr = l46::ExeCdecl<u32>(0x4BEC00);
+    const u32 mgr = l46::ExeCdecl<u32>(int(::game::exe::fn::input::get));
     const u32 set = self + 0x54;
     static const int kIds[7] = {0x4A, 0x4B, 0x46, 0x47, 0x4C, 0x4D, 1};
     int key;
-    for (int id : kIds) { key = id; l46::ExeThis<void>(0x6A1460, set, A(&key)); }
+    for (int id : kIds) { key = id; l46::ExeThis<void>(int(::game::exe::fn::script::STL_Tree_MapIndex_IntKey_N18B), set, A(&key)); }
     G4Iter it{set, M<u32>(M<u32>(set + 4))};                 // leftmost node
     while (it.node != M<u32>(self + 0x58)) {
         const u32 node = it.node;
-        M<int>(node + 0x10) = l46::ExeThis<int>(0xA92820, mgr, M<int>(node + 0xC));
+        M<int>(node + 0x10) = l46::ExeThis<int>(int(::game::exe::fn::camera_and_input::InputManager_CountBindings), mgr, M<int>(node + 0xC));
         for (int i = 0; i < M<int>(node + 0x10); ++i) {
             G4Bind b{0xFFFFFFFFu, 0, 0, 0, 0};
             u32 f;                                            // float bits (fld / fstp in the exe)
-            l46::ExeThis<void>(0xA92790, mgr, M<int>(node + 0xC), i, A(&b), A(&f));
+            l46::ExeThis<void>(int(::game::exe::fn::camera_and_input::InputManager_ReadBindingDescriptor), mgr, M<int>(node + 0xC), i, A(&b), A(&f));
             // A93750(id, slot, binding words, float): 6 words by value; copy to slot i + 4, then clear slot i
-            l46::ExeThis<void>(0xA93750, mgr, M<int>(node + 0xC), i + 4, b.a, b.b, b.c, b.d, b.e, f);
-            l46::ExeThis<void>(0xA93750, mgr, M<int>(node + 0xC), i, 0xFFFFFFFFu, 0u, 0u, 0xFFFFFFFFu, 0u, 0u);
+            l46::ExeThis<void>(int(::game::exe::fn::planes::BSP_InputManager_InstallActionBinding), mgr, M<int>(node + 0xC), i + 4, b.a, b.b, b.c, b.d, b.e, f);
+            l46::ExeThis<void>(int(::game::exe::fn::planes::BSP_InputManager_InstallActionBinding), mgr, M<int>(node + 0xC), i, 0xFFFFFFFFu, 0u, 0u, 0xFFFFFFFFu, 0u, 0u);
         }
-        l46::ExeThis<void>(0x69C370, A(&it));
+        l46::ExeThis<void>(int(::game::exe::fn::other::STL_Tree_Inc_IntKey_N18B_0069c370), A(&it));
     }
-    return l46::ExeThis<u32>(0x6AA640, self);
+    return l46::ExeThis<u32>(int(::game::exe::fn::camera::BSP_InputSettings_ApplyKeyboardBindings), self);
 }
 
 // ---- mode 2 checks: run the exe code once, compare what the body would have done

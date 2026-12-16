@@ -12,7 +12,7 @@ void enter_707572(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
     u32& esp = c.esp;
     bool zero = false;
-    push(c, 0xC845F8u);
+    push(c, game::exe::fn::eh::fn_707572);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -20,7 +20,7 @@ void enter_707572(Cpu& c) {
     push(c, esi);
     esi = ecx;
     memory<u32>(esp + 4) = esi;
-    memory<u32>(esi) = 0xCFD3A8u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CFD3A8;
     ecx = memory<u32>(esi + 0x184);
     { const u32 result = u32(ecx); zero = result == 0; }
     memory<u32>(esp + 0x10) = 0;
@@ -28,11 +28,11 @@ void enter_707572(Cpu& c) {
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax);
     push(c, 1);
-    enter(c, esp, edx, 0x7075ADu);
+    enter(c, esp, edx, game::exe::fn::shared::fn_707572 + 0x3B);
 at7075AD:
     ecx = esi;
     memory<u32>(esp + 0x10) = 0xFFFFFFFFu;
-    enter(c, esp, 0xB750C0u, 0x7075BCu);  // Model_Destroy
+    enter(c, esp, game::exe::fn::effects::endModel, game::exe::fn::shared::fn_707572 + 0x4A);  // Model_Destroy
     ecx = memory<u32>(esp + 8);
     esi = pop(c);
     memory<u32>(x32::g_fs) = ecx;
@@ -41,7 +41,7 @@ at7075AD:
 }
 
 x32::Rep rows[] = {
-    {0x707572, "auto_mixed", "sub_707572", enter_707572},
+    {s32(game::exe::fn::shared::fn_707572), "auto_mixed", "sub_707572", enter_707572},
 };
 const bool installed = install(rows);
 }  // namespace

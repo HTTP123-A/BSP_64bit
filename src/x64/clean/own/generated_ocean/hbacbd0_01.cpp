@@ -116,7 +116,7 @@ void WaterTracerResource_BuildStaticMesh(WaterTracerResource* self, u32 rows, fl
 }
 
 x32::Rep rows[] = {
-    {0xBACBD0, "auto_ocean", "WaterTracerResource_BuildStaticMesh", GAME_MEMBER(WaterTracerResource_BuildStaticMesh)},
+    {EXE_ROW(fn::ocean::WaterTracerResource_BuildStaticMesh), "auto_ocean", "WaterTracerResource_BuildStaticMesh", GAME_MEMBER(WaterTracerResource_BuildStaticMesh)},
 };
 const bool installed = install(rows);
 }  // namespace

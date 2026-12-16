@@ -313,18 +313,18 @@ void NetEntity_AddPeerHolder(NetEntity* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x77A5D0, "auto_network", "Unit_ApplyRoleOwnerSlots", GAME_MEMBER(Unit_ApplyRoleOwnerSlots)},
-    {0x77BA60, "auto_network", "NetEntityPeerHolder_BuyNode", GAME_STDCALL(NetEntityPeerHolder_BuyNode)},
-    {0x77C160, "auto_network", "NetEntity_WriteReplicationState", GAME_MEMBER(NetEntity_WriteReplicationState)},
-    {0x77C2A0, "auto_network", "Session_RouteMessage", GAME_MEMBER(Session_RouteMessage)},
-    {0x77C710, "auto_network", "Session_DeliverEntitySyncMessage", GAME_MEMBER(Session_DeliverEntitySyncMessage)},
-    {0x77C7B0, "auto_network", "SessionOwner_BroadcastMessage", GAME_MEMBER(SessionOwner_BroadcastMessage)},
-    {0x77CCC0, "auto_network", "SessionMessage_SETGUINAME_Construct", GAME_MEMBER(SessionMessage_SETGUINAME_Construct)},
-    {0x77D7F0, "auto_network", "Replication_StepLocalPlayerRecord", GAME_STDCALL(Replication_StepLocalPlayerRecord)},
-    {0x77D980, "auto_network", "function_77D980", GAME_MEMBER(function_77D980)},
-    {0x77DA20, "auto_network", "NetEntity_RemovePeerHolder", GAME_MEMBER(NetEntity_RemovePeerHolder)},
-    {0x77E4C0, "auto_network", "function_77E4C0", GAME_MEMBER(function_77E4C0)},
-    {0x77EB50, "auto_network", "NetEntity_AddPeerHolder", GAME_MEMBER(NetEntity_AddPeerHolder)},
+    {EXE_ROW(fn::other::BSP_Unit_ApplyRoleOwnerSlots), "auto_network", "Unit_ApplyRoleOwnerSlots", GAME_MEMBER(Unit_ApplyRoleOwnerSlots)},
+    {EXE_ROW(fn::network::BSP_NetEntityPeerHolder_BuyNode), "auto_network", "NetEntityPeerHolder_BuyNode", GAME_STDCALL(NetEntityPeerHolder_BuyNode)},
+    {EXE_ROW(fn::other::BSP_NetEntity_WriteReplicationState), "auto_network", "NetEntity_WriteReplicationState", GAME_MEMBER(NetEntity_WriteReplicationState)},
+    {EXE_ROW(fn::message::sendToHost), "auto_network", "Session_RouteMessage", GAME_MEMBER(Session_RouteMessage)},
+    {EXE_ROW(fn::network::BSP_Session_DeliverEntitySyncMessage), "auto_network", "Session_DeliverEntitySyncMessage", GAME_MEMBER(Session_DeliverEntitySyncMessage)},
+    {EXE_ROW(fn::unit::sendToOthers), "auto_network", "SessionOwner_BroadcastMessage", GAME_MEMBER(SessionOwner_BroadcastMessage)},
+    {EXE_ROW(fn::hud::BSP_SessionMessage_SETGUINAME_Construct), "auto_network", "SessionMessage_SETGUINAME_Construct", GAME_MEMBER(SessionMessage_SETGUINAME_Construct)},
+    {EXE_ROW(fn::other::BSP_Replication_StepLocalPlayerRecord), "auto_network", "Replication_StepLocalPlayerRecord", GAME_STDCALL(Replication_StepLocalPlayerRecord)},
+    {EXE_ROW(fn::network::fn_77D980), "auto_network", "function_77D980", GAME_MEMBER(function_77D980)},
+    {EXE_ROW(fn::network::BSP_NetEntity_RemovePeerHolder), "auto_network", "NetEntity_RemovePeerHolder", GAME_MEMBER(NetEntity_RemovePeerHolder)},
+    {EXE_ROW(fn::network::fn_77E4C0), "auto_network", "function_77E4C0", GAME_MEMBER(function_77E4C0)},
+    {EXE_ROW(fn::network::BSP_NetEntity_AddPeerHolder), "auto_network", "NetEntity_AddPeerHolder", GAME_MEMBER(NetEntity_AddPeerHolder)},
 };
 extern "C" const x32::Fn k3a_0077A5D0 = GAME_MEMBER(Unit_ApplyRoleOwnerSlots); extern "C" void k3_0077A5D0(x32::Cpu& c) { k3a_0077A5D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077BA60 = GAME_STDCALL(NetEntityPeerHolder_BuyNode); extern "C" void k3_0077BA60(x32::Cpu& c) { k3a_0077BA60(c); }   // K3 direct target

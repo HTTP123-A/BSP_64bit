@@ -98,8 +98,8 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                     if (exe::InputAction_WasPressedThisFrame(80)) {
                         const s32 value_142 = self->unitGroup_138->field_14;
                         if (memberAt != value_142) {
-                            exe::Entity_IssueCommand(value_142, 0xE08FB0u, exe::CommandTarget_FromEntity(&commandTarget, memberAt, 0), 1);
-                            exe::Entity_IssueCommand(value_142, 0xE08F60u, exe::CommandTarget_FromEntity(&commandTarget, memberAt, 0), 1);
+                            exe::Entity_IssueCommand(value_142, game::exe::var::data::data_E08FB0, exe::CommandTarget_FromEntity(&commandTarget, memberAt, 0), 1);
+                            exe::Entity_IssueCommand(value_142, game::exe::var::data::data_E08F60, exe::CommandTarget_FromEntity(&commandTarget, memberAt, 0), 1);
                             exe::GuiListbox_GetSelectedIndex(self->guiListbox_AC);
                             const s32 indexOfMember = exe::UnitGroup_IndexOfMember(self->unitGroup_138, value_142);
                             auto* unitGroup_138 = self->unitGroup_138.get();
@@ -451,8 +451,8 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                                 string2.characters.address = bitsOf(0.5f + -local4.field_8 / x_102);
                                 callVirtual(object4->field_4.get()[value5].get(), 21 /* GetCurrentColor */, {&local5.field_10});
                                 callVirtual(object4->field_4.get()[value5].get(), 13 /* SetVisible */, {1});
-                                exe::GuiCurve_AddPoint(object4->field_4.get()[value5], &string, 0x3c23d70a);
-                                exe::GuiCurve_AddPoint(object4->field_4.get()[value5], &string2, 0x3c23d70a);
+                                exe::GuiCurve_AddPoint(object4->field_4.get()[value5], &string, s32(floatBits(0.01f)));
+                                exe::GuiCurve_AddPoint(object4->field_4.get()[value5], &string2, s32(floatBits(0.01f)));
                                 float x15 = floatOf(string.characters.address) - floatOf(string2.characters.address);
                                 if (!(x15 > 0.0f)) x15 = -0.0f - x15;
                                 local2.field_14 = x15;
@@ -519,7 +519,7 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x53A8E0, "auto_ai", "HudFormationScreen_Update", GAME_MEMBER(HudFormationScreen_Update)},
+    {EXE_ROW(fn::ai::HudFormationScreen_Update), "auto_ai", "HudFormationScreen_Update", GAME_MEMBER(HudFormationScreen_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

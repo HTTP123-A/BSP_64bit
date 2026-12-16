@@ -42,9 +42,9 @@ s32 LuaMachine_RunString(LuaMachine* self, u8* to, s32 arg2, s32 arg3, s32 arg4)
 }
 
 x32::Rep rows[] = {
-    {0x6B88E0, "auto_script", "LuaVariantVector_Resize", GAME_MEMBER(LuaVariantVector_Resize)},
-    {0x6B89C0, "auto_script", "LuaVariantVectorHolder_Reset", GAME_MEMBER(LuaVariantVectorHolder_Reset)},
-    {0x6B8AD0, "auto_script", "LuaMachine_RunString", GAME_MEMBER(LuaMachine_RunString)},
+    {EXE_ROW(fn::script::BSP_LuaVariantVector_Resize), "auto_script", "LuaVariantVector_Resize", GAME_MEMBER(LuaVariantVector_Resize)},
+    {EXE_ROW(fn::script::BSP_LuaVariantVectorHolder_Reset), "auto_script", "LuaVariantVectorHolder_Reset", GAME_MEMBER(LuaVariantVectorHolder_Reset)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_RunString), "auto_script", "LuaMachine_RunString", GAME_MEMBER(LuaMachine_RunString)},
 };
 extern "C" const x32::Fn k3a_006B88E0 = GAME_MEMBER(LuaVariantVector_Resize); extern "C" void k3_006B88E0(x32::Cpu& c) { k3a_006B88E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B89C0 = GAME_MEMBER(LuaVariantVectorHolder_Reset); extern "C" void k3_006B89C0(x32::Cpu& c) { k3a_006B89C0(c); }   // K3 direct target

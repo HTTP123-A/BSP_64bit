@@ -63,38 +63,38 @@ s32 function_CD44F0() {
 
 // CD4A60
 s32 function_CD4A60() {
-    exe::BotTaskFactory_Register(0xF8A320u, kText_CloseToShip);
+    exe::BotTaskFactory_Register(game::exe::var::data::data_F8A320, kText_CloseToShip);
     g_F8A320 = kTable_BotTaskCloseToShipFactory;
     return exe::function_BF6FF5(kFunction_CDFD30);
 }
 
 // CD4B10
 s32 function_CD4B10() {
-    exe::BotTaskFactory_Register(0xF8A370u, kText_DepthCharge);
+    exe::BotTaskFactory_Register(game::exe::var::data::data_F8A370, kText_DepthCharge);
     g_F8A370 = kTable_BotTask;
     return exe::function_BF6FF5(kFunction_CDFD80);
 }
 
 // CD4BC0
 s32 function_CD4BC0() {
-    exe::BotTaskFactory_Register(0xF8A3E8u, kText_Dogfight);
+    exe::BotTaskFactory_Register(game::exe::var::data::data_F8A3E8, kText_Dogfight);
     g_F8A3E8 = kTable_BotTaskDogfightFactory;
     return exe::function_BF6FF5(kFunction_CDFDD0);
 }
 
 x32::Rep rows[] = {
-    {0xCD3910, "auto_mixed", "initialize_native_pending_destroy_owner", GAME_STDCALL(initialize_native_pending_destroy_owner)},
-    {0xCD3940, "auto_mixed", "initialize_native_pending_kill_owner", GAME_STDCALL(initialize_native_pending_kill_owner)},
-    {0xCD3970, "auto_mixed", "function_CD3970", GAME_STDCALL(function_CD3970)},
-    {0xCD3AD0, "auto_mixed", "function_CD3AD0", GAME_STDCALL(function_CD3AD0)},
-    {0xCD3AE0, "auto_mixed", "function_CD3AE0", GAME_STDCALL(function_CD3AE0)},
-    {0xCD3D10, "auto_mixed", "function_CD3D10", GAME_STDCALL(function_CD3D10)},
-    {0xCD43B0, "auto_mixed", "function_CD43B0", GAME_STDCALL(function_CD43B0)},
-    {0xCD44E0, "auto_mixed", "function_CD44E0", GAME_STDCALL(function_CD44E0)},
-    {0xCD44F0, "auto_mixed", "function_CD44F0", GAME_STDCALL(function_CD44F0)},
-    {0xCD4A60, "auto_mixed", "function_CD4A60", GAME_STDCALL(function_CD4A60)},
-    {0xCD4B10, "auto_mixed", "function_CD4B10", GAME_STDCALL(function_CD4B10)},
-    {0xCD4BC0, "auto_mixed", "function_CD4BC0", GAME_STDCALL(function_CD4BC0)},
+    {EXE_ROW(fn::mixed::initialize_native_pending_destroy_owner), "auto_mixed", "initialize_native_pending_destroy_owner", GAME_STDCALL(initialize_native_pending_destroy_owner)},
+    {EXE_ROW(fn::mixed::initialize_native_pending_kill_owner), "auto_mixed", "initialize_native_pending_kill_owner", GAME_STDCALL(initialize_native_pending_kill_owner)},
+    {EXE_ROW(fn::mixed::function_CD3970), "auto_mixed", "function_CD3970", GAME_STDCALL(function_CD3970)},
+    {EXE_ROW(fn::mixed::function_CD3AD0), "auto_mixed", "function_CD3AD0", GAME_STDCALL(function_CD3AD0)},
+    {EXE_ROW(fn::mixed::function_CD3AE0), "auto_mixed", "function_CD3AE0", GAME_STDCALL(function_CD3AE0)},
+    {EXE_ROW(fn::mixed::function_CD3D10), "auto_mixed", "function_CD3D10", GAME_STDCALL(function_CD3D10)},
+    {EXE_ROW(fn::mixed::function_CD43B0), "auto_mixed", "function_CD43B0", GAME_STDCALL(function_CD43B0)},
+    {EXE_ROW(fn::mixed::function_CD44E0), "auto_mixed", "function_CD44E0", GAME_STDCALL(function_CD44E0)},
+    {EXE_ROW(fn::mixed::function_CD44F0), "auto_mixed", "function_CD44F0", GAME_STDCALL(function_CD44F0)},
+    {EXE_ROW(fn::mixed::function_CD4A60), "auto_mixed", "function_CD4A60", GAME_STDCALL(function_CD4A60)},
+    {EXE_ROW(fn::mixed::function_CD4B10), "auto_mixed", "function_CD4B10", GAME_STDCALL(function_CD4B10)},
+    {EXE_ROW(fn::mixed::function_CD4BC0), "auto_mixed", "function_CD4BC0", GAME_STDCALL(function_CD4BC0)},
 };
 const bool installed = install(rows);
 }  // namespace

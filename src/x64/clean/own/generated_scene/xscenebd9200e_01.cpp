@@ -179,18 +179,18 @@ void VfsNameProbeVisitor_Destruct(VfsNameProbeVisitor* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBD9200, "auto_scene", "VfsProviderManager_DecrementBlockCount", GAME_MEMBER(VfsProviderManager_DecrementBlockCount)},
-    {0xBD9210, "auto_scene", "VfsProviderManager_SetBlockActiveByte", GAME_MEMBER(VfsProviderManager_SetBlockActiveByte)},
-    {0xBD9220, "auto_scene", "VfsProviderManager_RecomputeBlockActiveByte", GAME_MEMBER(VfsProviderManager_RecomputeBlockActiveByte)},
-    {0xBD9230, "auto_scene", "FileManager_SetProviderPolicy", GAME_MEMBER(FileManager_SetProviderPolicy)},
-    {0xBD9E30, "auto_scene", "NotifyNativeVfsRequestFailure", GAME_MEMBER(NotifyNativeVfsRequestFailure)},
-    {0xBD9E80, "auto_scene", "VfsFileDateVisitor_ReadProvider", GAME_MEMBER(VfsFileDateVisitor_ReadProvider)},
-    {0xBDA2C0, "auto_scene", "VFS_ExtensionPrefixUpperBound", GAME_MEMBER(VFS_ExtensionPrefixUpperBound)},
-    {0xBDB040, "auto_scene", "VFS_CreateProviderForPath", GAME_MEMBER(VFS_CreateProviderForPath)},
-    {0xBDB120, "auto_scene", "VFS_FindMountedSystemName", GAME_MEMBER(VFS_FindMountedSystemName)},
-    {0xBDB1E0, "auto_scene", "VFS_FindFirstExtensionGroup", GAME_MEMBER(VFS_FindFirstExtensionGroup)},
-    {0xBDB2E0, "auto_scene", "VfsSearchGroup_SelectValueList", GAME_STDCALL(VfsSearchGroup_SelectValueList)},
-    {0xBDB5E0, "auto_scene", "VfsNameProbeVisitor_Destruct", GAME_MEMBER(VfsNameProbeVisitor_Destruct)},
+    {EXE_ROW(fn::scene::VfsProviderManager_DecrementBlockCount), "auto_scene", "VfsProviderManager_DecrementBlockCount", GAME_MEMBER(VfsProviderManager_DecrementBlockCount)},
+    {EXE_ROW(fn::files::BSP_VfsProviderManager_SetBlockActiveByte), "auto_scene", "VfsProviderManager_SetBlockActiveByte", GAME_MEMBER(VfsProviderManager_SetBlockActiveByte)},
+    {EXE_ROW(fn::files::BSP_VfsProviderManager_RecomputeBlockActiveByte), "auto_scene", "VfsProviderManager_RecomputeBlockActiveByte", GAME_MEMBER(VfsProviderManager_RecomputeBlockActiveByte)},
+    {EXE_ROW(fn::other::BSP_FileManager_SetProviderPolicy), "auto_scene", "FileManager_SetProviderPolicy", GAME_MEMBER(FileManager_SetProviderPolicy)},
+    {EXE_ROW(fn::scene::NotifyNativeVfsRequestFailure), "auto_scene", "NotifyNativeVfsRequestFailure", GAME_MEMBER(NotifyNativeVfsRequestFailure)},
+    {EXE_ROW(fn::scene::VfsFileDateVisitor_ReadProvider), "auto_scene", "VfsFileDateVisitor_ReadProvider", GAME_MEMBER(VfsFileDateVisitor_ReadProvider)},
+    {EXE_ROW(fn::files::BSP_VFS_ExtensionPrefixUpperBound), "auto_scene", "VFS_ExtensionPrefixUpperBound", GAME_MEMBER(VFS_ExtensionPrefixUpperBound)},
+    {EXE_ROW(fn::scene::VFS_CreateProviderForPath), "auto_scene", "VFS_CreateProviderForPath", GAME_MEMBER(VFS_CreateProviderForPath)},
+    {EXE_ROW(fn::files::BSP_VFS_FindMountedSystemName), "auto_scene", "VFS_FindMountedSystemName", GAME_MEMBER(VFS_FindMountedSystemName)},
+    {EXE_ROW(fn::scene::VFS_FindFirstExtensionGroup), "auto_scene", "VFS_FindFirstExtensionGroup", GAME_MEMBER(VFS_FindFirstExtensionGroup)},
+    {EXE_ROW(fn::files::BSP_VfsSearchGroup_SelectValueList), "auto_scene", "VfsSearchGroup_SelectValueList", GAME_STDCALL(VfsSearchGroup_SelectValueList)},
+    {EXE_ROW(fn::files::BSP_VfsNameProbeVisitor_Destruct), "auto_scene", "VfsNameProbeVisitor_Destruct", GAME_MEMBER(VfsNameProbeVisitor_Destruct)},
 };
 extern "C" const x32::Fn k3a_00BDA2C0 = GAME_MEMBER(VFS_ExtensionPrefixUpperBound); extern "C" void k3_00BDA2C0(x32::Cpu& c) { k3a_00BDA2C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BDB120 = GAME_MEMBER(VFS_FindMountedSystemName); extern "C" void k3_00BDB120(x32::Cpu& c) { k3a_00BDB120(c); }   // K3 direct target

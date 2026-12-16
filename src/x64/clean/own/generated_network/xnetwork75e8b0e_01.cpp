@@ -137,18 +137,18 @@ SessionMessage* SessionMessage_MOVCAM_HANDMODETARGETED_Construct(SessionMessage*
 }
 
 x32::Rep rows[] = {
-    {0x75E8B0, "auto_network", "SessionMessage20_IsType", GAME_STDCALL(SessionMessage20_IsType)},
-    {0x75E940, "auto_network", "SessionMessage07_Construct", GAME_MEMBER(SessionMessage07_Construct)},
-    {0x75E9C0, "auto_network", "SessionMessage07_IsType", GAME_STDCALL(SessionMessage07_IsType)},
-    {0x75EA30, "auto_network", "SessionMessage_MUSICCONTROL_SETLEVEL_Construct", GAME_MEMBER(SessionMessage_MUSICCONTROL_SETLEVEL_Construct)},
-    {0x75EAB0, "auto_network", "SessionMessage_MUSICCONTROL_SETLEVEL_IsType", GAME_STDCALL(SessionMessage_MUSICCONTROL_SETLEVEL_IsType)},
-    {0x75EAC0, "auto_network", "SessionMessage_MUSICCONTROL_SETLEVEL_Write", GAME_MEMBER(SessionMessage_MUSICCONTROL_SETLEVEL_Write)},
-    {0x75EAF0, "auto_network", "SessionMessage_MUSICCONTROL_SETLEVEL_Read", GAME_MEMBER(SessionMessage_MUSICCONTROL_SETLEVEL_Read)},
-    {0x75EB40, "auto_network", "SessionMessage_BLACKOUT_Construct", GAME_MEMBER(SessionMessage_BLACKOUT_Construct)},
-    {0x75EBC0, "auto_network", "SessionMessage_BLACKOUT_IsType", GAME_STDCALL(SessionMessage_BLACKOUT_IsType)},
-    {0x75EBD0, "auto_network", "SessionMessage_BLACKOUT_Write", GAME_MEMBER(SessionMessage_BLACKOUT_Write)},
-    {0x75EC30, "auto_network", "SessionMessage_BLACKOUT_Read", GAME_MEMBER(SessionMessage_BLACKOUT_Read)},
-    {0x75ECB0, "auto_network", "SessionMessage_MOVCAM_HANDMODETARGETED_Construct", GAME_MEMBER(SessionMessage_MOVCAM_HANDMODETARGETED_Construct)},
+    {EXE_ROW(fn::network::SessionMessage20_IsType), "auto_network", "SessionMessage20_IsType", GAME_STDCALL(SessionMessage20_IsType)},
+    {EXE_ROW(fn::network::SessionMessage07_Construct), "auto_network", "SessionMessage07_Construct", GAME_MEMBER(SessionMessage07_Construct)},
+    {EXE_ROW(fn::network::SessionMessage07_IsType), "auto_network", "SessionMessage07_IsType", GAME_STDCALL(SessionMessage07_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MUSICCONTROL_SETLEVEL_Construct), "auto_network", "SessionMessage_MUSICCONTROL_SETLEVEL_Construct", GAME_MEMBER(SessionMessage_MUSICCONTROL_SETLEVEL_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MUSICCONTROL_SETLEVEL_IsType), "auto_network", "SessionMessage_MUSICCONTROL_SETLEVEL_IsType", GAME_STDCALL(SessionMessage_MUSICCONTROL_SETLEVEL_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MUSICCONTROL_SETLEVEL_Write), "auto_network", "SessionMessage_MUSICCONTROL_SETLEVEL_Write", GAME_MEMBER(SessionMessage_MUSICCONTROL_SETLEVEL_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MUSICCONTROL_SETLEVEL_Read), "auto_network", "SessionMessage_MUSICCONTROL_SETLEVEL_Read", GAME_MEMBER(SessionMessage_MUSICCONTROL_SETLEVEL_Read)},
+    {EXE_ROW(fn::network::SessionMessage_BLACKOUT_Construct), "auto_network", "SessionMessage_BLACKOUT_Construct", GAME_MEMBER(SessionMessage_BLACKOUT_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_BLACKOUT_IsType), "auto_network", "SessionMessage_BLACKOUT_IsType", GAME_STDCALL(SessionMessage_BLACKOUT_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_BLACKOUT_Write), "auto_network", "SessionMessage_BLACKOUT_Write", GAME_MEMBER(SessionMessage_BLACKOUT_Write)},
+    {EXE_ROW(fn::network::SessionMessage_BLACKOUT_Read), "auto_network", "SessionMessage_BLACKOUT_Read", GAME_MEMBER(SessionMessage_BLACKOUT_Read)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_HANDMODETARGETED_Construct), "auto_network", "SessionMessage_MOVCAM_HANDMODETARGETED_Construct", GAME_MEMBER(SessionMessage_MOVCAM_HANDMODETARGETED_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

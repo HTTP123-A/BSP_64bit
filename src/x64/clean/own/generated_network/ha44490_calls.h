@@ -5,7 +5,7 @@
 namespace game::ha44490 {
 
 namespace exe {
-inline s32 XLiveSystem_ClearFriendsList(Word self) { return callVia<s32>(k3_00A43FA0, 0xA43FA0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 XLiveSystem_ClearFriendsList(Word self) { return callVia<s32>(k3_00A43FA0, game::exe::fn::network::BSP_XLiveSystem_ClearFriendsList, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

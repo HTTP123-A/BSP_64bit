@@ -280,8 +280,8 @@ s32 function_BCC2A0(Object_1* self, s32 extra) {
 void enter_BCBC10(Cpu& c) { enterPrivate(c, 0, [&] { return function_BCBC10(incoming<Object_1*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xBCBC10, "lanec_shared", "function_BCBC10", enter_BCBC10},
-    {0xBCC2A0, "lanec_shared", "function_BCC2A0", GAME_REGISTERS(function_BCC2A0)},
+    {s32(game::exe::fn::shared::fn_BCBC10), "lanec_shared", "function_BCBC10", enter_BCBC10},
+    {EXE_ROW(fn::shared::function_BCC2A0), "lanec_shared", "function_BCC2A0", GAME_REGISTERS(function_BCC2A0)},
 };
 const bool installed = install(rows);
 }  // namespace

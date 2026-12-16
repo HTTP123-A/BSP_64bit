@@ -4,7 +4,7 @@
 #include "xnetworka43030m_types.h"
 
 namespace game::xnetworka43030m {
-constexpr u32 kTable_XLiveTaskStubPair = 0xD24764;   // table of functions
+constexpr u32 kTable_XLiveTaskStubPair = game::exe::var::rdata::rdata_D24764;   // table of functions
 namespace exe {
 
 }

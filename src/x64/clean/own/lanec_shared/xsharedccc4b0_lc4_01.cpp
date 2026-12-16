@@ -12,14 +12,14 @@ void enter_CCC4B0(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCDB4D0u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCC4BAu);
+    word4 = game::exe::fn::shared::fn_CDB4D0;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCC4B0 + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCCC4B0, "lanec_shared", "sub_CCC4B0", enter_CCC4B0},
+    {s32(game::exe::fn::shared::fn_CCC4B0), "lanec_shared", "sub_CCC4B0", enter_CCC4B0},
 };
 const bool installed = install(rows);
 }  // namespace

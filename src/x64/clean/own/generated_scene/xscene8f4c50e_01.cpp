@@ -18,7 +18,7 @@ CEnum* CEnum_ConstructStorage(CEnum* self) {
     string->characters.address = 0;
     exe::NativeString_Resize(string, 1, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xD162D4u), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_D162D4), u32(string->length));
     self->field_11C = 0;
     return self;
 }
@@ -34,8 +34,8 @@ void CEnum_DestroyOrdinary(CEnum* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8F4DD0, "auto_scene", "CEnum_ConstructStorage", GAME_MEMBER(CEnum_ConstructStorage)},
-    {0x8F4E70, "auto_scene", "CEnum_DestroyOrdinary", GAME_MEMBER(CEnum_DestroyOrdinary)},
+    {EXE_ROW(fn::other::BSP_CEnum_ConstructStorage), "auto_scene", "CEnum_ConstructStorage", GAME_MEMBER(CEnum_ConstructStorage)},
+    {EXE_ROW(fn::scene::CEnum_DestroyOrdinary), "auto_scene", "CEnum_DestroyOrdinary", GAME_MEMBER(CEnum_DestroyOrdinary)},
 };
 extern "C" const x32::Fn k3a_008F4DD0 = GAME_MEMBER(CEnum_ConstructStorage); extern "C" void k3_008F4DD0(x32::Cpu& c) { k3a_008F4DD0(c); }   // K3 direct target
 const bool installed = install(rows);

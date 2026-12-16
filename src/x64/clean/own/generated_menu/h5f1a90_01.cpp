@@ -12,7 +12,7 @@ void function_5F1A90(String* pair, String* end, String* value) {
 }
 
 x32::Rep rows[] = {
-    {0x5F1A90, "auto_menu", "function_5F1A90", GAME_CDECL(function_5F1A90)},
+    {EXE_ROW(fn::menu::function_5F1A90), "auto_menu", "function_5F1A90", GAME_CDECL(function_5F1A90)},
 };
 const bool installed = install(rows);
 }  // namespace

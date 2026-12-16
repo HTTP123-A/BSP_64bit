@@ -111,7 +111,7 @@ unsigned char __cdecl CanFire(u32 gun, u32 ask, unsigned char(__fastcall* old)(u
     const bool free = !wx::B(gun + 0x490); Note note(free);
     const u32 mount = free ? wx::MountOf(gun) : 0; const float yaw = wx::F(gun + 0x480), pitch = wx::F(gun + 0x484);
     const bool window = free && wx::ArcAllows(mount, yaw, pitch, kMayFire, note.p);
-    if (g_turret == 2) return window ? static_cast<unsigned char>(wx::Call(0x729A80, gun, 0, ask)) : 0;
+    if (g_turret == 2) return window ? static_cast<unsigned char>(wx::Call(::game::exe::fn::gun::baseCanFire, gun, 0, ask)) : 0;
     const unsigned char is = old(gun, 0, ask);                              // its other half (ammunition, reload ..) is not ours: only a "yes" outside of our window is wrong
     const u32 a = 1, b = !is || window; if (!b && OldRounding(mount, yaw, pitch, kMayFire, true)) c.oldRounding++; else Compare(c, kCanFire, &a, &b, 1, gun);
     return is;

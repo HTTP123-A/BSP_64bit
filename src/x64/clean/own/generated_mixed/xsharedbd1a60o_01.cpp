@@ -18,7 +18,7 @@ void enter_BD1A60(Cpu& c) {
     u32 &word30 = memory<u32>(entry - 0x30);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCC54D8u;
+    word8 = game::exe::fn::eh::BSP_StringBuilder_AppendCString;
     wordC = eax;
     eax = arg1;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -30,7 +30,7 @@ void enter_BD1A60(Cpu& c) {
     word20 = edi;
     word24 = eax;
     ecx = entry - 0x14;
-    enter(c, entry - 0x24, 0x41E870u, 0xBD1A8Fu);  // NativeString_Assign
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_StringBuilder_AppendCString + 0x2F);  // NativeString_Assign
     edi = word14;
     { const u32 result = u32(edi); zero = result == 0; }
     ebp = word10;
@@ -42,13 +42,13 @@ void enter_BD1A60(Cpu& c) {
     eax = edi + ebx;
     word2C = eax;
     ecx = esi;
-    enter(c, entry - 0x2C, 0x41DD40u, 0xBD1AB3u);  // NativeString_Resize
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_StringBuilder_AppendCString + 0x53);  // NativeString_Resize
     ecx = memory<u32>(esi + 4);
     word28 = edi;
     ecx += ebx;
     word2C = ebp;
     word30 = ecx;
-    enter(c, entry - 0x30, 0xBF7680u, 0xBD1AC0u);  // _memcpy
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_StringBuilder_AppendCString + 0x60);  // _memcpy
     ebx = word24;
 atBD1AC4:
     { const u32 result = u32(ebp); zero = result == 0; }
@@ -58,9 +58,9 @@ atBD1AC4:
     edi += 1;
     word28 = edi;
     word2C = ebp;
-    enter(c, entry - 0x2C, 0x419CC0u, 0xBD1ADCu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x2C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_StringBuilder_AppendCString + 0x7C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x2C, 0xBD1510u, 0xBD1AE3u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_StringBuilder_AppendCString + 0x83);  // SizedStoragePool_ReturnBlock
 atBD1AE3:
     edi = word20;
     ebp = word1C;
@@ -91,7 +91,7 @@ void enter_BD1D90(Cpu& c) {
     u32 &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xCC5558u;
+    word8 = game::exe::fn::eh::BSP_StringBuilder_AppendFloat;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word58 = ebx;
@@ -103,14 +103,14 @@ void enter_BD1D90(Cpu& c) {
     word60 = esi;
     word64 = edi;
     if (!zero) goto atBD1DBC;
-    eax = 0x1090AB4u;
+    eax = game::exe::var::data::data_1090AB4;
 atBD1DBC:
     fpu.push(part<float>(arg1, 0));
     memory<double>(entry - 0x6C) = fpu.pop();
     word70 = eax;
     eax = entry - 0x4C;
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF7A6Au, 0xBD1DD1u);  // _sprintf
+    enter(c, entry - 0x74, game::exe::fn::other::sprintf, game::exe::fn::other::BSP_StringBuilder_AppendFloat + 0x41);  // _sprintf
     eax = entry - 0x4C;
     word54 = ebp;
     word50 = ebp;
@@ -123,7 +123,7 @@ atBD1DE3:
     word68 = 1;
     word6C = eax;
     ecx = entry - 0x54;
-    enter(c, entry - 0x6C, 0x41DD40u, 0xBD1DFAu);  // NativeString_Resize
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_StringBuilder_AppendFloat + 0x6A);  // NativeString_Resize
     esi = word50;
     { const u32 left = esi, right = ebp, result = u32(left - right); zero = result == 0; }
     edi = word54;
@@ -133,7 +133,7 @@ atBD1DE3:
     edx = entry - 0x4C;
     word6C = edx;
     word70 = esi;
-    enter(c, entry - 0x70, 0xBF7680u, 0xBD1E15u);  // _memcpy
+    enter(c, entry - 0x70, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_StringBuilder_AppendFloat + 0x85);  // _memcpy
 atBD1E18:
     { const u32 left = edi, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = ebp;
@@ -143,13 +143,13 @@ atBD1E18:
     eax = edi + ebp;
     word6C = eax;
     ecx = ebx;
-    enter(c, entry - 0x6C, 0x41DD40u, 0xBD1E2Fu);  // NativeString_Resize
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_StringBuilder_AppendFloat + 0x9F);  // NativeString_Resize
     ecx = memory<u32>(ebx + 4);
     word68 = edi;
     ecx += ebp;
     word6C = esi;
     word70 = ecx;
-    enter(c, entry - 0x70, 0xBF7680u, 0xBD1E3Cu);  // _memcpy
+    enter(c, entry - 0x70, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_StringBuilder_AppendFloat + 0xAC);  // _memcpy
     ebp = 0;
 atBD1E41:
     { const u32 left = esi, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -159,9 +159,9 @@ atBD1E41:
     edi += 1;
     word6C = edi;
     word70 = esi;
-    enter(c, entry - 0x70, 0x419CC0u, 0xBD1E59u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x70, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_StringBuilder_AppendFloat + 0xC9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x70, 0xBD1510u, 0xBD1E60u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_StringBuilder_AppendFloat + 0xD0);  // SizedStoragePool_ReturnBlock
 atBD1E60:
     ecx = wordC;
     edi = word64;
@@ -174,8 +174,8 @@ atBD1E60:
 }
 
 x32::Rep rows[] = {
-    {0xBD1A60, "auto_mixed", "StringBuilder_AppendCString", enter_BD1A60},
-    {0xBD1D90, "auto_mixed", "StringBuilder_AppendFloat", enter_BD1D90},
+    {s32(game::exe::fn::other::BSP_StringBuilder_AppendCString), "auto_mixed", "StringBuilder_AppendCString", enter_BD1A60},
+    {s32(game::exe::fn::other::BSP_StringBuilder_AppendFloat), "auto_mixed", "StringBuilder_AppendFloat", enter_BD1D90},
 };
 const bool installed = install(rows);
 }  // namespace

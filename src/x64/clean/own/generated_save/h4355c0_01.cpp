@@ -9,7 +9,7 @@ float function_4355C0(float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x4355C0, "auto_save", "function_4355C0", GAME_STDCALL(function_4355C0)},
+    {EXE_ROW(fn::save::function_4355C0), "auto_save", "function_4355C0", GAME_STDCALL(function_4355C0)},
 };
 const bool installed = install(rows);
 }  // namespace

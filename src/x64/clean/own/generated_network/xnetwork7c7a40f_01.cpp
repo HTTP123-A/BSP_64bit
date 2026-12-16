@@ -46,7 +46,7 @@ void SessionMessage_PLANE_SYNC_Write(SessionMessage* self, BitCursor* bitCursor)
             else {
                 local.field_0 = position;
             }
-            exe::BitCursor_WriteNumericFloat(bitCursor, local.field_0, 0, 1, 0x46bb8000, value3);
+            exe::BitCursor_WriteNumericFloat(bitCursor, local.field_0, 0, 1, s32(floatBits(2.4e+04f)), value3);
             local.field_0 = self->field_30 + 1.5e+02f;
             const float x_0 = local.field_0;
             const float x = !(0.0f > x_0) ? (!(x_0 > 2047.0f) ? local.field_0 : 2047.0f) : 0.0f;
@@ -62,7 +62,7 @@ void SessionMessage_PLANE_SYNC_Write(SessionMessage* self, BitCursor* bitCursor)
             else {
                 local.field_0 = x_34;
             }
-            exe::BitCursor_WriteNumericFloat(bitCursor, local.field_0, 0, 1, 0x46bb8000, value3);
+            exe::BitCursor_WriteNumericFloat(bitCursor, local.field_0, 0, 1, s32(floatBits(2.4e+04f)), value3);
             auto* direction = self->direction.get();
             const s32 value_94 = self->field_94;
             local.field_0 = self->entries - direction->field_48;
@@ -536,7 +536,7 @@ void SessionMessage_PLANE_SYNC_Write(SessionMessage* self, BitCursor* bitCursor)
 }
 
 x32::Rep rows[] = {
-    {0x7C7A40, "auto_network", "SessionMessage_PLANE_SYNC_Write", GAME_MEMBER(SessionMessage_PLANE_SYNC_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_Write), "auto_network", "SessionMessage_PLANE_SYNC_Write", GAME_MEMBER(SessionMessage_PLANE_SYNC_Write)},
 };
 const bool installed = install(rows);
 }  // namespace

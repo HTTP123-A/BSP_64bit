@@ -41,8 +41,8 @@ s32 ExitZoneSubscription_Matches(ExitZoneSubscription* self, Object_5* object) {
 }
 
 x32::Rep rows[] = {
-    {0x9685B0, "auto_script", "HitSubscription_Matches", GAME_MEMBER(HitSubscription_Matches)},
-    {0x968710, "auto_script", "ExitZoneSubscription_Matches", GAME_MEMBER(ExitZoneSubscription_Matches)},
+    {EXE_ROW(fn::script::HitSubscription_Matches), "auto_script", "HitSubscription_Matches", GAME_MEMBER(HitSubscription_Matches)},
+    {EXE_ROW(fn::script::ExitZoneSubscription_Matches), "auto_script", "ExitZoneSubscription_Matches", GAME_MEMBER(ExitZoneSubscription_Matches)},
 };
 const bool installed = install(rows);
 }  // namespace

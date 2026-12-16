@@ -19,7 +19,7 @@ void enter_6D5220(Cpu& c) {
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
     eax = memory<u32>(x32::g_fs);
-    push(c, 0xC81EEFu);
+    push(c, game::exe::fn::eh::BSP_AirField_ReadHangarAndMarkerProperties);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
     esp -= 0xC4u;
@@ -28,7 +28,7 @@ void enter_6D5220(Cpu& c) {
     push(c, esi);
     push(c, edi);
     esi = ecx;
-    enter(c, esp, 0x95E5B0u, 0x6D524Cu);  // Unit_ReadCommonLuaProperties
+    enter(c, esp, game::exe::fn::planes::readUnitProperties, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x2C);  // Unit_ReadCommonLuaProperties
     eax = memory<u32>(esi + 0xC0);
     if (eax == 0) goto at6D55B0;
     ecx = memory<u32>(eax + 4);
@@ -43,17 +43,17 @@ void enter_6D5220(Cpu& c) {
     memory<u32>(esp + 0x2C) = esp;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x9238A0u, 0x6D5289u);  // SEntity_GetSavedEntityLuaData
+    enter(c, esp, game::exe::fn::saved::data, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x69);  // SEntity_GetSavedEntityLuaData
     ecx = esp + 0x5C;
-    enter(c, esp, 0x4425C0u, 0x6D5292u);  // LuaReader_Construct
+    enter(c, esp, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x72);  // LuaReader_Construct
     esp -= 8;
     eax = esp;
     ecx = esp + 0x50;
     memory<u32>(esp + 0xE4) = 0xBu;
     memory<u32>(esp + 0x20) = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8EA0u;  // "_airField"
-    enter(c, esp, 0xBD8E20u, 0x6D52BCu);  // LuaReader_EnterKey
+    memory<u32>(eax + 4) = game::exe::var::text::airField;  // "_airField"
+    enter(c, esp, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x9C);  // LuaReader_EnterKey
     esp -= 8;
     eax = esp;
     memory<u32>(esp + 0x20) = esp;
@@ -65,8 +65,8 @@ void enter_6D5220(Cpu& c) {
     ecx = esp + 0x58;
     memory<u32>(esp + 0x28) = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8E94u;  // "runwayWidth"
-    enter(c, esp, 0xBD6830u, 0x6D52F4u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::runwayWidth;  // "runwayWidth"
+    enter(c, esp, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD4);  // LuaReader_ReadField
     esp -= 8;
     eax = esp;
     memory<u32>(esp + 0x20) = esp;
@@ -78,22 +78,22 @@ void enter_6D5220(Cpu& c) {
     ecx = esp + 0x58;
     memory<u32>(esp + 0x28) = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8E84u;  // "runwayLength"
-    enter(c, esp, 0xBD6830u, 0x6D5329u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::runwayLength;  // "runwayLength"
+    enter(c, esp, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x109);  // LuaReader_ReadField
     fpu.push(memory<float>(esp + 0x24));
     esp -= 8;
     memory<float>(esp + 4) = float(fpu.pop());
     ecx = esi + 0x72C;
     fpu.push(memory<float>(esp + 0x9C));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x6BF0D0u, 0x6D5349u);  // AirOpsBlock_SetRunwayDimensions
+    enter(c, esp, game::exe::fn::other::BSP_AirOpsBlock_SetRunwayDimensions, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x129);  // AirOpsBlock_SetRunwayDimensions
     esp -= 8;
     eax = esp;
     ecx = esp + 0x50;
     memory<u32>(esp + 0x20) = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8E7Cu;  // "hangars"
-    enter(c, esp, 0xBD8E20u, 0x6D5368u);  // LuaReader_EnterKey
+    memory<u32>(eax + 4) = game::exe::var::text::hangars;  // "hangars"
+    enter(c, esp, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x148);  // LuaReader_EnterKey
     memory<u32>(esp + 0x14) = 0;
     ebp = 1;
 at6D5375:
@@ -104,7 +104,7 @@ at6D5375:
     ecx = esp + 0x50;
     memory<u32>(esp + 0x30) = esp;
     memory<u32>(eax) = 1;
-    enter(c, esp, 0xBD5EB0u, 0x6D5393u);  // LuaReader_HasKey
+    enter(c, esp, game::exe::fn::script::BSP_LuaReader_HasKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x173);  // LuaReader_HasKey
     if (u8(eax) == 0) goto at6D5542;
     if (ebp <= memory<u32>(esi + 0x834)) goto at6D545C;
     if (ebp <= memory<u32>(esi + 0x838)) goto at6D5424;
@@ -112,7 +112,7 @@ at6D5375:
     eax += 0xCu;
     push(c, eax);
     memory<u32>(esi + 0x838) = ebp;
-    enter(c, esp, 0xBF55BEu, 0x6D53C2u);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x1A2);  // operator_new
     edx = 0;
     esp += 4;
     { const u32 left = memory<u32>(esi + 0x834), right = edx, result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -141,7 +141,7 @@ at6D540B:
     eax = memory<u32>(esi + 0x830);
     if (eax == 0) goto at6D541E;
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0x6D541Bu);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x1FB);  // _free_00bf6989
     esp += 4;
 at6D541E:
     memory<u32>(esi + 0x830) = ebx;
@@ -177,10 +177,10 @@ at6D545C:
     ecx = esp + 0x50;
     memory<u32>(esp + 0x30) = esp;
     memory<u32>(eax) = 1;
-    enter(c, esp, 0xBD8E20u, 0x6D548Au);  // LuaReader_EnterKey
+    enter(c, esp, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x26A);  // LuaReader_EnterKey
     esp -= 8;
     eax = esp;
-    edx = 0xCF8E70u;  // "entityID"
+    edx = game::exe::var::text::entityID;  // "entityID"
     memory<u32>(esp + 0x30) = esp;
     ecx = 0;
     memory<u32>(eax) = 4;
@@ -191,12 +191,12 @@ at6D545C:
     eax = memory<u32>(edx + 0x10);
     push(c, ecx);
     ecx = esp + 0x58;
-    enter(c, esp, eax, 0x6D54B6u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x296);
     ecx = memory<u32>(esp + 0x34);
     esp -= 8;
     eax = esp;
     memory<u32>(edi) = ecx;
-    edx = 0xCF8E64u;  // "entryPathID"
+    edx = game::exe::var::text::entryPathID;  // "entryPathID"
     memory<u32>(esp + 0x30) = esp;
     ecx = 0;
     memory<u32>(eax) = 4;
@@ -207,13 +207,13 @@ at6D545C:
     eax = memory<u32>(edx + 0x10);
     push(c, ecx);
     ecx = esp + 0x58;
-    enter(c, esp, eax, 0x6D54E8u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x2C8);
     ecx = memory<u32>(esp + 0x2C);
-    enter(c, esp, 0x7AC9D0u, 0x6D54F1u);  // Entity_PathInterfaceForKind
+    enter(c, esp, game::exe::fn::entity::pathOf, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x2D1);  // Entity_PathInterfaceForKind
     memory<u32>(edi + 4) = eax;
     esp -= 8;
     eax = esp;
-    edx = 0xCF8E58u;  // "exitPathID"
+    edx = game::exe::var::text::exitPathID;  // "exitPathID"
     memory<u32>(esp + 0x30) = esp;
     ecx = 0;
     memory<u32>(eax) = 4;
@@ -224,49 +224,49 @@ at6D545C:
     eax = memory<u32>(edx + 0x10);
     push(c, ecx);
     ecx = esp + 0x58;
-    enter(c, esp, eax, 0x6D5520u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x300);
     ecx = memory<u32>(esp + 0x18);
-    enter(c, esp, 0x7AC9D0u, 0x6D5529u);  // Entity_PathInterfaceForKind
+    enter(c, esp, game::exe::fn::entity::pathOf, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x309);  // Entity_PathInterfaceForKind
     ecx = esp + 0x48;
     memory<u32>(edi + 8) = eax;
-    enter(c, esp, 0xBD7A20u, 0x6D5535u);  // LuaReader_LeaveKeyThunk
+    enter(c, esp, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x315);  // LuaReader_LeaveKeyThunk
     ebp += 1;
     memory<u32>(esp + 0x14) += 0xCu;
     goto at6D5375;
 at6D5542:
     ecx = esp + 0x48;
-    enter(c, esp, 0xBD7A20u, 0x6D554Bu);  // LuaReader_LeaveKeyThunk
+    enter(c, esp, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x32B);  // LuaReader_LeaveKeyThunk
     edx = memory<u32>(esp + 0x48);
     edi = memory<u32>(esi + 0x8C8);
-    ecx = 0xCF8E4Cu;  // "gameUnit"
+    ecx = game::exe::var::text::gameUnit;  // "gameUnit"
     eax = 0;
     push(c, ecx);
     push(c, eax);
     eax = memory<u32>(edx + 4);
     ecx = esp + 0x50;
-    enter(c, esp, eax, 0x6D5567u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x347);
     ecx = esp + 0x48;
     push(c, ecx);
     ecx = edi;
-    enter(c, esp, 0x836510u, 0x6D5573u);  // WeaponDirector_VisitEnables
+    enter(c, esp, game::exe::fn::weapons::BSP_WeaponDirector_VisitEnables, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x353);  // WeaponDirector_VisitEnables
     edx = memory<u32>(esp + 0x48);
     eax = memory<u32>(edx + 8);
     ecx = esp + 0x48;
-    enter(c, esp, eax, 0x6D5580u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x360);
     ecx = esp + 0x48;
-    enter(c, esp, 0xBD7A20u, 0x6D5589u);  // LuaReader_LeaveKeyThunk
-    memory<u32>(esp + 0x48) = 0xCE44FCu;
+    enter(c, esp, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x369);  // LuaReader_LeaveKeyThunk
+    memory<u32>(esp + 0x48) = game::exe::vtable::LuaReader;
     ecx = esp + 0x4C;
     memory<u32>(esp + 0xDC) = 0xCu;
-    enter(c, esp, 0x441210u, 0x6D55A5u);  // LuaObjectVector_Tidy
+    enter(c, esp, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x385);  // LuaObjectVector_Tidy
     memory<u32>(esp + 0xDC) = 0xFFFFFFFFu;
 at6D55B0:
     ecx = esi;
     edi = esi + 0x72C;
-    enter(c, esp, 0x6CFA80u, 0x6D55BDu);  // AirFieldSite_Create
+    enter(c, esp, game::exe::fn::planes::BSP_AirFieldSite_Create, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x39D);  // AirFieldSite_Create
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0x6BA690u, 0x6D55C5u);
+    enter(c, esp, game::exe::fn::other::fn_6BA690, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x3A5);
     eax = memory<u32>(esi + 0xC0);
     if (eax == 0) goto at6D567A;
     if (memory<u32>(eax + 4) != 3) goto at6D567A;
@@ -275,42 +275,42 @@ at6D55B0:
     memory<u32>(esp + 0x2C) = esp;
     push(c, edx);
     ecx = esi;
-    enter(c, esp, 0x9238A0u, 0x6D55EEu);  // SEntity_GetSavedEntityLuaData
+    enter(c, esp, game::exe::fn::saved::data, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x3CE);  // SEntity_GetSavedEntityLuaData
     ecx = esp + 0xC4;
-    enter(c, esp, 0x4425C0u, 0x6D55FAu);  // LuaReader_Construct
+    enter(c, esp, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x3DA);  // LuaReader_Construct
     esp -= 8;
     eax = esp;
     ecx = esp + 0xB8;
     memory<u32>(esp + 0xE4) = 0xDu;
     memory<u32>(esp + 0x20) = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF88BCu;  // "_airBase"
-    enter(c, esp, 0xBD8E20u, 0x6D5627u);  // LuaReader_EnterKey
+    memory<u32>(eax + 4) = game::exe::var::text::airBase;  // "_airBase"
+    enter(c, esp, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x407);  // LuaReader_EnterKey
     eax = esp + 0xB0;
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0x6BEF30u, 0x6D5636u);  // AirOpsBlock_ReadTrafficTable
+    enter(c, esp, game::exe::fn::other::BSP_AirOpsBlock_ReadTrafficTable, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x416);  // AirOpsBlock_ReadTrafficTable
     ecx = esp + 0xB0;
-    enter(c, esp, 0xBD7A20u, 0x6D5642u);  // LuaReader_LeaveKeyThunk
-    memory<u32>(esp + 0xB0) = 0xCE44FCu;
+    enter(c, esp, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x422);  // LuaReader_LeaveKeyThunk
+    memory<u32>(esp + 0xB0) = game::exe::vtable::LuaReader;
     ecx = esp + 0xB4;
     memory<u32>(esp + 0xDC) = 0xEu;
-    enter(c, esp, 0x441210u, 0x6D5664u);  // LuaObjectVector_Tidy
+    enter(c, esp, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x444);  // LuaObjectVector_Tidy
     memory<u32>(esp + 0xDC) = 0xFFFFFFFFu;
-    memory<u32>(esp + 0xB0) = 0xCE374Cu;
+    memory<u32>(esp + 0xB0) = game::exe::var::rdata::rdata_CE374C;
 at6D567A:
     fpu.push(0.0);
     push(c, ecx);
     ecx = edi;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x6BA670u, 0x6D5687u);  // AirOpsBlock_ForwardToTraffic08
+    enter(c, esp, game::exe::fn::ship::stepAirBase, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x467);  // AirOpsBlock_ForwardToTraffic08
     ecx = esi;
-    enter(c, esp, 0x6D2980u, 0x6D568Eu);  // AirField_RebuildAimPoints
+    enter(c, esp, game::exe::fn::planes::findTargets, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x46E);  // AirField_RebuildAimPoints
     fpu.push(0.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = memory<u32>(esi + 0x7AC);
-    enter(c, esp, 0x6BEE40u, 0x6D569Fu);  // AirOpsHolder_CopyOwnerFrame
+    enter(c, esp, game::exe::fn::runway::followOwner, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x47F);  // AirOpsHolder_CopyOwnerFrame
     ecx = memory<u32>(esp + 0xD4);
     edi = pop(c);
     memory<u32>(x32::g_fs) = ecx;
@@ -332,7 +332,7 @@ at6D56B5:
     ecx += ecx;
     push(c, ecx);
     memory<u32>(esi + 0x838) = ebx;
-    enter(c, esp, 0xBF55BEu, 0x6D56E9u);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x4C9);  // operator_new
     edi = 0;
     esp += 4;
     { const u32 left = memory<u32>(esi + 0x834), right = edi, result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -361,7 +361,7 @@ at6D5732:
     eax = memory<u32>(esi + 0x830);
     if (eax == 0) goto at6D5745;
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0x6D5742u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x522);  // _free_00bf6989
     esp += 4;
 at6D5745:
     memory<u32>(esi + 0x830) = ebp;
@@ -399,13 +399,13 @@ at6D57A0:
     eax = memory<u16>(edx + ebp);
     ebx = memory<u32>(esi + 0x830);
     eax = u16(eax);
-    if (s32(eax) >= s32(memory<u32>(0xF89A10u))) goto at6D57CD;
-    eax -= memory<u32>(0xF89A0Cu);
-    edx = memory<u32>(0xF89A54u);
+    if (s32(eax) >= s32(memory<u32>(game::exe::var::data::endOfFirstUnits))) goto at6D57CD;
+    eax -= memory<u32>(game::exe::var::planes::lowNumbers);
+    edx = memory<u32>(game::exe::var::data::firstUnitTable);
     goto at6D57D9;
 at6D57CD:
-    eax -= memory<u32>(0xF89A60u);
-    edx = memory<u32>(0xF89AA8u);
+    eax -= memory<u32>(game::exe::var::planes::highNumbers);
+    edx = memory<u32>(game::exe::var::data::secondUnitTable);
 at6D57D9:
     eax = eax << 4;
     eax = memory<u32>(eax + edx + 0xC);
@@ -413,39 +413,39 @@ at6D57D9:
     eax = memory<u32>(ecx + 0x13C);
     eax = memory<u16>(eax + ebp + 2);
     eax = u16(eax);
-    if (s32(eax) >= s32(memory<u32>(0xF89A10u))) goto at6D580E;
-    eax -= memory<u32>(0xF89A0Cu);
-    ecx = memory<u32>(0xF89A54u);
+    if (s32(eax) >= s32(memory<u32>(game::exe::var::data::endOfFirstUnits))) goto at6D580E;
+    eax -= memory<u32>(game::exe::var::planes::lowNumbers);
+    ecx = memory<u32>(game::exe::var::data::firstUnitTable);
     eax = eax << 4;
     eax = memory<u32>(eax + ecx + 0xC);
     goto at6D5821;
 at6D580E:
-    eax -= memory<u32>(0xF89A60u);
-    edx = memory<u32>(0xF89AA8u);
+    eax -= memory<u32>(game::exe::var::planes::highNumbers);
+    edx = memory<u32>(game::exe::var::data::secondUnitTable);
     eax = eax << 4;
     eax = memory<u32>(eax + edx + 0xC);
 at6D5821:
     ecx = eax;
-    enter(c, esp, 0x7AC9D0u, 0x6D5828u);  // Entity_PathInterfaceForKind
+    enter(c, esp, game::exe::fn::entity::pathOf, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x608);  // Entity_PathInterfaceForKind
     memory<u32>(edi + ebx + 4) = eax;
     eax = memory<u32>(esp + 0x14);
     ecx = memory<u32>(eax + 0x13C);
     eax = memory<u16>(ecx + ebp + 4);
     eax = u16(eax);
-    if (s32(eax) >= s32(memory<u32>(0xF89A10u))) goto at6D585B;
-    eax -= memory<u32>(0xF89A0Cu);
-    edx = memory<u32>(0xF89A54u);
+    if (s32(eax) >= s32(memory<u32>(game::exe::var::data::endOfFirstUnits))) goto at6D585B;
+    eax -= memory<u32>(game::exe::var::planes::lowNumbers);
+    edx = memory<u32>(game::exe::var::data::firstUnitTable);
     eax = eax << 4;
     eax = memory<u32>(eax + edx + 0xC);
     goto at6D586E;
 at6D585B:
-    eax -= memory<u32>(0xF89A60u);
-    ecx = memory<u32>(0xF89AA8u);
+    eax -= memory<u32>(game::exe::var::planes::highNumbers);
+    ecx = memory<u32>(game::exe::var::data::secondUnitTable);
     eax = eax << 4;
     eax = memory<u32>(eax + ecx + 0xC);
 at6D586E:
     ecx = eax;
-    enter(c, esp, 0x7AC9D0u, 0x6D5875u);  // Entity_PathInterfaceForKind
+    enter(c, esp, game::exe::fn::entity::pathOf, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x655);  // Entity_PathInterfaceForKind
     edx = memory<u32>(esp + 0x14);
     memory<u32>(edi + ebx + 8) = eax;
     eax = memory<u32>(esp + 0x24);
@@ -459,7 +459,7 @@ at6D586E:
 at6D589F:
     if (memory<u8>(esi + 0xC8) != 0) goto at6D58AF;
     ecx = esi;
-    enter(c, esp, 0x414DB0u, 0x6D58AFu);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x68F);  // EntityPose_RefreshWorld
 at6D58AF:
     fpu.push(memory<float>(esi + 0xFC));
     ecx = memory<u32>(esi + 0xC0);
@@ -469,11 +469,11 @@ at6D58AF:
     eax = esp + 0x48;
     std::swap(fpu[0], fpu[1]);
     push(c, eax);
-    push(c, 0xCF8F40u);  // "CaptainCameraPos"
+    push(c, game::exe::var::text::CaptainCameraPos);  // "CaptainCameraPos"
     ecx = esp + 0xCC;
     memory<float>(esp + 0x20) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x100));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3D88u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D88));
     memory<float>(esp + 0x34) = float(fpu.pop());
     fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x104));
     memory<float>(esp + 0x3C) = float(fpu.pop());
@@ -483,7 +483,7 @@ at6D58AF:
     memory<float>(esp + 0x54) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x3C));
     memory<float>(esp + 0x58) = float(fpu.pop());
-    enter(c, esp, 0x6D2190u, 0x6D5910u);  // ScenePosition_FromNamedEntity
+    enter(c, esp, game::exe::fn::other::BSP_ScenePosition_FromNamedEntity, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x6F0);  // ScenePosition_FromNamedEntity
     fpu.push(memory<float>(eax));
     memory<float>(esi + 0x8CC) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -492,20 +492,20 @@ at6D58AF:
     memory<float>(esi + 0x8D4) = float(fpu.pop());
     if (memory<u8>(esi + 0xC8) != 0) goto at6D593A;
     ecx = esi;
-    enter(c, esp, 0x414DB0u, 0x6D593Au);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x71A);  // EntityPose_RefreshWorld
 at6D593A:
-    { const u32 bits = memory<u32>(0xCF8F3Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CF8F3C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x48) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCEB4D4u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEB4D4); x0 = {}; x0.u[0] = bits; }
     edi = esi + 0xCC;
     push(c, edi);
     edx = esp + 0x40;
     memory<u32>(esp + 0x50) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE65D8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE65D8); x0 = {}; x0.u[0] = bits; }
     push(c, edx);
     ecx = esp + 0x50;
     memory<u32>(esp + 0x58) = x0.u[0];
-    enter(c, esp, 0x4142E0u, 0x6D5979u);  // Vector3f_TransformAffinePoint
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x759);  // Vector3f_TransformAffinePoint
     { const u32 bits = memory<u32>(esp + 0x3C); x0 = {}; x0.u[0] = bits; }
     ecx = memory<u32>(esi + 0xC0);
     edx = memory<u32>(ecx + 8);
@@ -515,13 +515,13 @@ at6D593A:
     push(c, eax);
     memory<u32>(esp + 0x50) = x0.u[0];
     { const u32 bits = memory<u32>(esp + 0x48); x0 = {}; x0.u[0] = bits; }
-    push(c, 0xCF8F28u);  // "AirBaseCameraPos"
+    push(c, game::exe::var::text::AirBaseCameraPos);  // "AirBaseCameraPos"
     ecx = esp + 0x44;
     memory<u32>(esp + 0x58) = x0.u[0];
-    enter(c, esp, 0x6D2190u, 0x6D59B9u);  // ScenePosition_FromNamedEntity
+    enter(c, esp, game::exe::fn::other::BSP_ScenePosition_FromNamedEntity, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x799);  // ScenePosition_FromNamedEntity
     if (memory<u8>(esi + 0xC8) != 0) goto at6D59C9;
     ecx = esi;
-    enter(c, esp, 0x414DB0u, 0x6D59C9u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x7A9);  // EntityPose_RefreshWorld
 at6D59C9:
     x0 = {};
     push(c, edi);
@@ -531,7 +531,7 @@ at6D59C9:
     memory<u32>(esp + 0x50) = x0.u[0];
     memory<u32>(esp + 0x54) = x0.u[0];
     memory<u32>(esp + 0x58) = x0.u[0];
-    enter(c, esp, 0x4142E0u, 0x6D59F0u);  // Vector3f_TransformAffinePoint
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x7D0);  // Vector3f_TransformAffinePoint
     { const u32 bits = memory<u32>(esp + 0x88); x0 = {}; x0.u[0] = bits; }
     ecx = memory<u32>(esi + 0xC0);
     edx = memory<u32>(ecx + 8);
@@ -541,10 +541,10 @@ at6D59C9:
     push(c, eax);
     memory<u32>(esp + 0x20) = x0.u[0];
     { const u32 bits = memory<u32>(esp + 0x94); x0 = {}; x0.u[0] = bits; }
-    push(c, 0xCF8F14u);  // "AirBaseLookAtPos"
+    push(c, game::exe::var::text::AirBaseLookAtPos);  // "AirBaseLookAtPos"
     ecx = esp + 0x50;
     memory<u32>(esp + 0x28) = x0.u[0];
-    enter(c, esp, 0x6D2190u, 0x6D5A39u);  // ScenePosition_FromNamedEntity
+    enter(c, esp, game::exe::fn::other::BSP_ScenePosition_FromNamedEntity, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x819);  // ScenePosition_FromNamedEntity
     fpu.push(memory<float>(esp + 0x3C));
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x48));
@@ -572,28 +572,28 @@ at6D59C9:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at6D5A97;
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A210u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A210));
     memory<float>(esp + 0x3C) = float(fpu.pop());
     goto at6D5A99;
 at6D5A97:
      fpu.drop();
 at6D5A99:
     ecx = esi;
-    enter(c, esp, 0x414E10u, 0x6D5AA0u);  // EntityPose_GetDerivedAffineInverse
+    enter(c, esp, game::exe::fn::entity::inverseOf, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x880);  // EntityPose_GetDerivedAffineInverse
     push(c, eax);
     edx = esp + 0x8C;
     push(c, edx);
     ecx = esp + 0x44;
-    enter(c, esp, 0x4142E0u, 0x6D5AB2u);  // Vector3f_TransformAffinePoint
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x892);  // Vector3f_TransformAffinePoint
     ecx = esi;
-    enter(c, esp, 0x414E10u, 0x6D5AB9u);  // EntityPose_GetDerivedAffineInverse
+    enter(c, esp, game::exe::fn::entity::inverseOf, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x899);  // EntityPose_GetDerivedAffineInverse
     push(c, eax);
     eax = esp + 0x40;
     push(c, eax);
     ecx = esp + 0x50;
-    enter(c, esp, 0x4142E0u, 0x6D5AC8u);  // Vector3f_TransformAffinePoint
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x8A8);  // Vector3f_TransformAffinePoint
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     ecx = esp + 0x48;
     edi = esi + 0x888;
     push(c, ecx);
@@ -614,11 +614,11 @@ at6D5A99:
     memory<u32>(esp + 0x80) = x0.u[0];
     memory<u32>(esp + 0x84) = x0.u[0];
     memory<u32>(esp + 0x88) = x1.u[0];
-    enter(c, esp, 0x4134F0u, 0x6D5B4Eu);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x92E);  // Matrix_Copy4x4X87
     fpu.push(memory<float>(esp + 0x3C));
     fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x88));
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     ecx = edi;
     memory<float>(esp + 0x18) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x40));
@@ -636,7 +636,7 @@ at6D5A99:
     memory<u32>(esi + 0x898) = x0.u[0];
     memory<u32>(esi + 0x89C) = x1.u[0];
     memory<u32>(esi + 0x8A0) = x0.u[0];
-    enter(c, esp, 0x85DC80u, 0x6D5BC3u);  // Matrix_OrthonormalizeBasisRows
+    enter(c, esp, game::exe::fn::math::makeSquare, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x9A3);  // Matrix_OrthonormalizeBasisRows
     { const u32 bits = memory<u32>(esp + 0x88); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x8B8) = x0.u[0];
     { const u32 bits = memory<u32>(esp + 0x8C); x0 = {}; x0.u[0] = bits; }
@@ -648,34 +648,34 @@ at6D5BF8:
     eax = edi + 1;
     push(c, eax);
     edx = esp + 0x4C;
-    push(c, 0xCF8F08u);  // "Hangar %d"
+    push(c, game::exe::var::text::Hangar_d);  // "Hangar %d"
     push(c, edx);
     memory<u32>(esp + 0x38) = eax;
-    enter(c, esp, 0x467310u, 0x6D5C0Fu);  // FormatToBuffer32
+    enter(c, esp, game::exe::fn::other::BSP_FormatToBuffer32, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0x9EF);  // FormatToBuffer32
     eax = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(eax + 8);
     esp += 0xCu;
     edx = esp + 0x48;
     push(c, edx);
-    enter(c, esp, 0x8F2260u, 0x6D5C25u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xA05);  // ScenePropertyBag_Find
     if (eax == 0) goto at6D5DCC;
     if (memory<u32>(eax + 4) != 6) goto at6D5DCC;
     ebp = memory<u32>(eax + 0xC);
     if (ebp == 0) goto at6D5DCC;
     push(c, edi);
     ecx = esi;
-    enter(c, esp, 0x6D2120u, 0x6D5C4Au);  // Entity_NthPartOfType0C
-    push(c, 0xCF8F00u);  // "Object"
+    enter(c, esp, game::exe::fn::other::BSP_Entity_NthPartOfType0C, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xA2A);  // Entity_NthPartOfType0C
+    push(c, game::exe::var::text::Object);  // "Object"
     ecx = ebp;
     memory<u32>(esp + 0x18) = eax;
-    enter(c, esp, 0x8F2260u, 0x6D5C5Au);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xA3A);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x6D5C61u);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xA41);  // SceneProperty_GetStringValue
     if (eax == 0) goto at6D5DCC;
     if (memory<u8>(eax) == 0) goto at6D5DCC;
     ecx = memory<u32>(esi + 0x30);
     push(c, eax);
-    enter(c, esp, 0x925A90u, 0x6D5C7Bu);  // EntityRegistry_FindEntityByName
+    enter(c, esp, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xA5B);  // EntityRegistry_FindEntityByName
     ebx = eax;
     { const u32 result = u32(ebx); zero = result == 0; }
     memory<u32>(esp + 0x18) = ebx;
@@ -684,7 +684,7 @@ at6D5BF8:
     edx = memory<u32>(eax + 0x5C);
     push(c, 0x1Bu);
     ecx = ebx;
-    enter(c, esp, edx, 0x6D5C94u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xA74);
     if (u8(eax) == 0) goto at6D5DCC;
     if (memory<u32>(esp + 0x14) == 0) goto at6D5DCC;
     eax = memory<u32>(esi + 0x838);
@@ -695,7 +695,7 @@ at6D5BF8:
     eax += eax;
     eax += eax;
     push(c, eax);
-    enter(c, esp, 0xBF55BEu, 0x6D5CCCu);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xAAC);  // operator_new
     edx = 0;
     esp += 4;
     { const u32 left = memory<u32>(esi + 0x834), right = edx, result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -723,7 +723,7 @@ at6D5D13:
     eax = memory<u32>(esi + 0x830);
     if (eax == 0) goto at6D5D26;
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0x6D5D23u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB03);  // _free_00bf6989
     esp += 4;
 at6D5D26:
     ecx = memory<u32>(esp + 0x24);
@@ -745,35 +745,35 @@ at6D5D50:
     ecx = eax + eax * 2;
     edi = edx + ecx * 4 - 0xC;
     ecx = ebx;
-    enter(c, esp, 0x6D3440u, 0x6D5D71u);  // Entity_AsKind1B
-    push(c, 0xCF8EF4u);  // "EntryPath"
+    enter(c, esp, game::exe::fn::models::BSP_Entity_AsKind1B, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB51);  // Entity_AsKind1B
+    push(c, game::exe::var::text::EntryPath);  // "EntryPath"
     ecx = ebp;
     memory<u32>(edi) = eax;
-    enter(c, esp, 0x8F2260u, 0x6D5D7Fu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB5F);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x6D5D86u);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB66);  // SceneProperty_GetStringValue
     ecx = memory<u32>(esi + 0x30);
     push(c, eax);
-    enter(c, esp, 0x925A90u, 0x6D5D8Fu);  // EntityRegistry_FindEntityByName
+    enter(c, esp, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB6F);  // EntityRegistry_FindEntityByName
     ecx = eax;
-    enter(c, esp, 0x7AC9D0u, 0x6D5D96u);  // Entity_PathInterfaceForKind
-    push(c, 0xCF8EE8u);  // "ExitPath"
+    enter(c, esp, game::exe::fn::entity::pathOf, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB76);  // Entity_PathInterfaceForKind
+    push(c, game::exe::var::text::ExitPath);  // "ExitPath"
     ecx = ebp;
     memory<u32>(edi + 4) = eax;
-    enter(c, esp, 0x8F2260u, 0x6D5DA5u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB85);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x6D5DACu);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB8C);  // SceneProperty_GetStringValue
     ecx = memory<u32>(esi + 0x30);
     push(c, eax);
-    enter(c, esp, 0x925A90u, 0x6D5DB5u);  // EntityRegistry_FindEntityByName
+    enter(c, esp, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB95);  // EntityRegistry_FindEntityByName
     ecx = eax;
-    enter(c, esp, 0x7AC9D0u, 0x6D5DBCu);  // Entity_PathInterfaceForKind
+    enter(c, esp, game::exe::fn::entity::pathOf, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xB9C);  // Entity_PathInterfaceForKind
     ecx = memory<u32>(edi);
     memory<u32>(edi + 8) = eax;
     eax = memory<u32>(esp + 0x14);
     push(c, eax);
     push(c, esi);
-    enter(c, esp, 0x744A20u, 0x6D5DCCu);  // LandFort_SetMaster
+    enter(c, esp, game::exe::fn::other::BSP_LandFort_SetMaster, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xBAC);  // LandFort_SetMaster
 at6D5DCC:
     edi = memory<u32>(esp + 0x2C);
     if (s32(edi) < 10) goto at6D5BF8;
@@ -793,7 +793,7 @@ at6D5DE0:
     eax = u32(s32(eax) >> 2);
     if (ebp < eax) goto at6D5E19;
 at6D5E14:
-    enter(c, esp, 0xBF6713u, 0x6D5E19u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xBF9);  // LIBCRT_unmatched_00bf6713
 at6D5E19:
     ecx = memory<u32>(esi + 0x348);
     edx = memory<u32>(ecx + ebp * 4);
@@ -802,34 +802,34 @@ at6D5E19:
     edi = ecx + ebp * 4;
     if (zero) goto at6D6007;
     if (eax == 0xCu) goto at6D6007;
-    push(c, 0xCE7890u);
+    push(c, game::exe::var::rdata::rdata_CE7890);
     ecx = esp + 0x30;
-    enter(c, esp, 0x41E870u, 0x6D5E48u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xC28);  // NativeString_Assign
     eax = memory<u32>(edi);
     ecx = memory<u32>(eax + 4);
-    eax = memory<u32>(ecx * 4 + 0xE08138);
+    eax = memory<u32>(ecx * 4 + game::exe::var::data::meshCategoryWords);
     push(c, eax);
     ecx = esp + 0x1C;
     memory<u32>(esp + 0xE0) = 0;
-    enter(c, esp, 0x41E870u, 0x6D5E69u);  // NativeString_Assign
-    push(c, 0xCF8EDCu);  // "Section_"
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xC49);  // NativeString_Assign
+    push(c, game::exe::var::text::Section_CF8EDC);  // "Section_"
     ecx = esp + 0xAC;
     memory<u8>(esp + 0xE0) = u8(1);
-    enter(c, esp, 0x41E870u, 0x6D5E82u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xC62);  // NativeString_Assign
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xA4;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0xE4) = u8(2);
-    enter(c, esp, 0x4261A0u, 0x6D5E9Eu);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xC7E);  // NativeString_Concat
     edx = esp + 0x2C;
     push(c, edx);
     ecx = esp + 0x9C;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0xE4) = u8(3);
-    enter(c, esp, 0x4261A0u, 0x6D5EBAu);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xC9A);  // NativeString_Concat
     edx = memory<u32>(edi);
     ecx = memory<u32>(edx + 8);
     push(c, ecx);
@@ -837,7 +837,7 @@ at6D5E19:
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0xE4) = u8(u8(ebx));
-    enter(c, esp, 0x4263B0u, 0x6D5ED3u);  // NativeString_ConcatInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConcatInt, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xCB3);  // NativeString_ConcatInt
     eax = memory<u32>(esp + 0x9C);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u8>(esp + 0xDC) = u8(6);
@@ -847,9 +847,9 @@ at6D5E19:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x6D5EF9u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xCD9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x6D5F00u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xCE0);  // SizedStoragePool_ReturnBlock
 at6D5F00:
     ecx = memory<u32>(esp + 0xA4);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -860,9 +860,9 @@ at6D5F00:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x6D5F26u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD06);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x6D5F2Du);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD0D);  // SizedStoragePool_ReturnBlock
 at6D5F2D:
     ecx = memory<u32>(esp + 0xAC);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -873,9 +873,9 @@ at6D5F2D:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x6D5F53u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD33);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x6D5F5Au);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD3A);  // SizedStoragePool_ReturnBlock
 at6D5F5A:
     ecx = memory<u32>(esp + 0x1C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -886,9 +886,9 @@ at6D5F5A:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x6D5F7Au);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD5A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x6D5F81u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD61);  // SizedStoragePool_ReturnBlock
 at6D5F81:
     ecx = memory<u32>(esp + 0x30);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -899,27 +899,27 @@ at6D5F81:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x6D5FA1u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD81);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x6D5FA8u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xD88);  // SizedStoragePool_ReturnBlock
 at6D5FA8:
     eax = memory<u32>(esp + 0x38);
     if (eax != 0) goto at6D5FB5;
-    eax = 0xE1996Cu;
+    eax = game::exe::var::data::data_E1996C;
 at6D5FB5:
     ecx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(ecx + 8);
     push(c, eax);
-    enter(c, esp, 0x8F2260u, 0x6D5FC4u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xDA4);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x6D5FCBu);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xDAB);  // SceneProperty_GetStringValue
     ecx = memory<u32>(esi + 0x30);
     push(c, eax);
-    enter(c, esp, 0x925A90u, 0x6D5FD4u);  // EntityRegistry_FindEntityByName
+    enter(c, esp, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xDB4);  // EntityRegistry_FindEntityByName
     push(c, edi);
     push(c, esi);
     ecx = eax;
-    enter(c, esp, 0x744A20u, 0x6D5FDDu);  // LandFort_SetMaster
+    enter(c, esp, game::exe::fn::other::BSP_LandFort_SetMaster, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xDBD);  // LandFort_SetMaster
     eax = memory<u32>(esp + 0x38);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u32>(esp + 0xDC) = 0xFFFFFFFFu;
@@ -929,16 +929,16 @@ at6D5FB5:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x6D6000u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xDE0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x6D6007u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties + 0xDE7);  // SizedStoragePool_ReturnBlock
 at6D6007:
     ebp += 1;
     goto at6D5DE0;
 }
 
 x32::Rep rows[] = {
-    {0x6D5220, "auto_planes", "AirField_ReadHangarAndMarkerProperties", enter_6D5220},
+    {s32(game::exe::fn::planes::BSP_AirField_ReadHangarAndMarkerProperties), "auto_planes", "AirField_ReadHangarAndMarkerProperties", enter_6D5220},
 };
 const bool installed = install(rows);
 }  // namespace

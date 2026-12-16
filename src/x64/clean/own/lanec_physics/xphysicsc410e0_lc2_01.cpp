@@ -34,7 +34,7 @@ s32 DynRing_TriangleWalkClear(s32 extra, s32 extra2, Object_1* object2, s32 arg2
 void enter_C410E0(Cpu& c) { enterPrivate(c, 4, [&] { return DynRing_TriangleWalkClear(incoming<s32>(c.eax), incoming<s32>(c.ebx), incomingArgument<Object_1*>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0xC410E0, "lanec_physics", "DynRing_TriangleWalkClear", enter_C410E0},
+    {s32(game::exe::fn::other::BSP_DynRing_TriangleWalkClear_00C410E0), "lanec_physics", "DynRing_TriangleWalkClear", enter_C410E0},
 };
 const bool installed = install(rows);
 }  // namespace

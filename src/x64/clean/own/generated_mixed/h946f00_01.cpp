@@ -21,7 +21,7 @@ float player_support_points(s32 player) {
 }
 
 x32::Rep rows[] = {
-    {0x946F00, "auto_mixed", "player_support_points", GAME_MEMBER(player_support_points)},
+    {EXE_ROW(fn::mission::supportPoints), "auto_mixed", "player_support_points", GAME_MEMBER(player_support_points)},
 };
 extern "C" const x32::Fn k3a_00946F00 = GAME_MEMBER(player_support_points); extern "C" void k3_00946F00(x32::Cpu& c) { k3a_00946F00(c); }   // K3 direct target
 const bool installed = install(rows);

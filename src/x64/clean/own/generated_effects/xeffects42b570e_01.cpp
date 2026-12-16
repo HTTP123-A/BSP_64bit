@@ -98,15 +98,15 @@ void enter_4656D0(Cpu& c) {
     eax = memory<u32>(ebp);
     edx = memory<u32>(eax + 0x18);
     ecx = ebp;
-    enter(c, entry - 0x54, edx, 0x4656ECu);
+    enter(c, entry - 0x54, edx, game::exe::fn::effects::BSP_MovieAction_ParticleEffect_Run + 0x1C);
     esi = eax;
 at4656EE:
     if (memory<u8>(ebp + 0xC8) != 0) goto at4656FE;
     ecx = ebp;
-    enter(c, entry - 0x54, 0x414DB0u, 0x4656FEu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x54, game::exe::fn::entity::refreshWorld, game::exe::fn::effects::BSP_MovieAction_ParticleEffect_Run + 0x2E);  // EntityPose_RefreshWorld
 at4656FE:
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     word58 = 0;
     word5C = 0;
     word60 = 1;
@@ -133,31 +133,31 @@ at4656FE:
     wordC = x0.u[0];
     word8 = x0.u[0];
     word4 = x1.u[0];
-    enter(c, entry - 0x6C, 0x871BA0u, 0x465785u);  // EffectHandle_AcquireByName
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_EffectHandle_AcquireByName, game::exe::fn::effects::BSP_MovieAction_ParticleEffect_Run + 0xB5);  // EffectHandle_AcquireByName
     edx = esi;
     ecx = entry - 0x48;
-    enter(c, entry - 0x68, 0x8687C0u, 0x465790u);  // PointEffect_CreateWithParentMatrix
+    enter(c, entry - 0x68, game::exe::fn::effect::startOnNode, game::exe::fn::effects::BSP_MovieAction_ParticleEffect_Run + 0xC0);  // PointEffect_CreateWithParentMatrix
     esi = memory<u32>(eax);
     eax = word48;
     if (eax == 0) goto at4657BB;
     ebp = eax;
     eax += 4;
     word58 = eax;
-    enter(c, entry - 0x58, memory<u32>(0xCE2220u), 0x4657A6u);
+    enter(c, entry - 0x58, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::BSP_MovieAction_ParticleEffect_Run + 0xD6);
     if (eax != 0) goto at4657B3;
     edx = memory<u32>(ebp);
     eax = memory<u32>(edx);
     ecx = ebp;
-    enter(c, entry - 0x54, eax, 0x4657B3u);
+    enter(c, entry - 0x54, eax, game::exe::fn::effects::BSP_MovieAction_ParticleEffect_Run + 0xE3);
 at4657B3:
     word48 = 0;
 at4657BB:
     memory<u8>(esi + 9) = u8(0);
     { const u32 bits = memory<u32>(edi + 0x20); x0 = {}; x0.u[0] = bits; }
-    { const double left = x0.f[0], right = memory<float>(0xD7A218u); carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_D7A218); carry = !(left >= right); zero = sameOrUnordered(left, right); }
     arg1 = x0.u[0];
     if (carry || zero) goto at465837;
-    fpu.push(memory<double>(0xCE3D10u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3D10));
     fpu.push(part<float>(arg1, 0));
     goto at4657E5;
 at4657DF:
@@ -166,9 +166,9 @@ at4657E5:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at4657F3;
-    { const u32 bits = memory<u32>(0xCE54A0u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE54A0); x0 = {}; x0.u[0] = bits; }
 at4657F3:
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = memory<u32>(ecx + 0x19FC);
     word44 = x0.u[0];
     fpu.push(part<float>(word44, 0));
@@ -176,9 +176,9 @@ at4657F3:
     word5C = ecx;
     ecx = esi;
     part<float>(word5C, 0) = float(fpu.pop());
-    enter(c, entry - 0x5C, 0x867790u, 0x465815u);  // Effect_UpdateChildren
+    enter(c, entry - 0x5C, game::exe::fn::other::BSP_Effect_UpdateChildren, game::exe::fn::effects::BSP_MovieAction_ParticleEffect_Run + 0x145);  // Effect_UpdateChildren
     fpu.push(part<float>(arg1, 0));
-    fpu.push(memory<double>(0xCE3D10u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3D10));
     fpu[1] = fpu.sub(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     part<float>(arg1, 0) = float(fpu.pop());
@@ -268,18 +268,18 @@ ClassEntity37* CloudClass_CreateEntity(CloudClass* self) {
 void enter_475990(Cpu& c) { enterPrivate(c, 0, [&] { return CloudEntity_Destruct(incoming<CloudEntity*>(c.ecx), incoming<s32>(c.ebx), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0x42B570, "auto_effects", "ContactPointList_Append", GAME_MEMBER(ContactPointList_Append)},
-    {0x42D9A0, "auto_effects", "PointEffect_ConsumeParentReference", GAME_MEMBER(PointEffect_ConsumeParentReference)},
-    {0x439950, "auto_effects", "Vector3f_SetRandomUnitDirection", GAME_MEMBER(Vector3f_SetRandomUnitDirection)},
-    {0x452B80, "auto_effects", "LensFlare_SetEnabled", GAME_MEMBER(LensFlare_SetEnabled)},
-    {0x464D80, "auto_effects", "MovieAction_WingTipEffect_Run", GAME_MEMBER(MovieAction_WingTipEffect_Run)},
-    {0x4656D0, "auto_effects", "MovieAction_ParticleEffect_Run", enter_4656D0},
-    {0x466170, "auto_effects", "MovieAction_ParticleEffect_Construct", GAME_MEMBER(MovieAction_ParticleEffect_Construct)},
-    {0x4661A0, "auto_effects", "MovieAction_ParticleEffect_Stop", GAME_MEMBER(MovieAction_ParticleEffect_Stop)},
-    {0x4662B0, "auto_effects", "MovieAction_WingTipEffect_Construct", GAME_MEMBER(MovieAction_WingTipEffect_Construct)},
-    {0x475990, "auto_effects", "CloudEntity_Destruct", enter_475990},
-    {0x476310, "auto_effects", "Cloud_IsKindOf", GAME_MEMBER(Cloud_IsKindOf)},
-    {0x476360, "auto_effects", "CloudClass_CreateEntity", GAME_MEMBER(CloudClass_CreateEntity)},
+    {EXE_ROW(fn::other::BSP_ContactPointList_Append), "auto_effects", "ContactPointList_Append", GAME_MEMBER(ContactPointList_Append)},
+    {EXE_ROW(fn::effects::PointEffect_ConsumeParentReference), "auto_effects", "PointEffect_ConsumeParentReference", GAME_MEMBER(PointEffect_ConsumeParentReference)},
+    {EXE_ROW(fn::planes::randomDirection), "auto_effects", "Vector3f_SetRandomUnitDirection", GAME_MEMBER(Vector3f_SetRandomUnitDirection)},
+    {EXE_ROW(fn::sky::sunFlares), "auto_effects", "LensFlare_SetEnabled", GAME_MEMBER(LensFlare_SetEnabled)},
+    {EXE_ROW(fn::effects::MovieAction_WingTipEffect_Run), "auto_effects", "MovieAction_WingTipEffect_Run", GAME_MEMBER(MovieAction_WingTipEffect_Run)},
+    {s32(game::exe::fn::effects::BSP_MovieAction_ParticleEffect_Run), "auto_effects", "MovieAction_ParticleEffect_Run", enter_4656D0},
+    {EXE_ROW(fn::effects::MovieAction_ParticleEffect_Construct), "auto_effects", "MovieAction_ParticleEffect_Construct", GAME_MEMBER(MovieAction_ParticleEffect_Construct)},
+    {EXE_ROW(fn::effects::MovieAction_ParticleEffect_Stop), "auto_effects", "MovieAction_ParticleEffect_Stop", GAME_MEMBER(MovieAction_ParticleEffect_Stop)},
+    {EXE_ROW(fn::effects::MovieAction_WingTipEffect_Construct), "auto_effects", "MovieAction_WingTipEffect_Construct", GAME_MEMBER(MovieAction_WingTipEffect_Construct)},
+    {s32(game::exe::fn::ocean::BSP_CloudEntity_Destruct), "auto_effects", "CloudEntity_Destruct", enter_475990},
+    {EXE_ROW(fn::effects::Cloud_IsKindOf), "auto_effects", "Cloud_IsKindOf", GAME_MEMBER(Cloud_IsKindOf)},
+    {EXE_ROW(fn::effects::CloudClass_CreateEntity), "auto_effects", "CloudClass_CreateEntity", GAME_MEMBER(CloudClass_CreateEntity)},
 };
 extern "C" const x32::Fn k3a_00439950 = GAME_MEMBER(Vector3f_SetRandomUnitDirection); extern "C" void k3_00439950(x32::Cpu& c) { k3a_00439950(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00452B80 = GAME_MEMBER(LensFlare_SetEnabled); extern "C" void k3_00452B80(x32::Cpu& c) { k3a_00452B80(c); }   // K3 direct target

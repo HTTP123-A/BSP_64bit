@@ -12,7 +12,7 @@ void function_CD9120() {
     if (g_109E9C0 == 0) {
         g_109E9C0 = 1;
         g_109E9D0 = kText_cShaderTextureSource;
-        exe::TypeInfo_InitializeShaderDataSource(0xF8D428u);
+        exe::TypeInfo_InitializeShaderDataSource(game::exe::var::data::sceneTypes);
         auto* typeId = g_F8D42C.get();
         g_109E9C8.address = g_F8D428.address;
         g_109E9CC.address = addressOf(typeId);
@@ -41,8 +41,8 @@ void function_CD91E0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD9120, "lanec_shared", "function_CD9120", GAME_STDCALL(function_CD9120)},
-    {0xCD91E0, "lanec_shared", "function_CD91E0", GAME_STDCALL(function_CD91E0)},
+    {EXE_ROW(fn::shared::function_CD9120), "lanec_shared", "function_CD9120", GAME_STDCALL(function_CD9120)},
+    {EXE_ROW(fn::shared::fn_CD91E0), "lanec_shared", "function_CD91E0", GAME_STDCALL(function_CD91E0)},
 };
 const bool installed = install(rows);
 }  // namespace

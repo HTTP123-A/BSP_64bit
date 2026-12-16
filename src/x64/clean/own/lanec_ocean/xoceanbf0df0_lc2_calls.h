@@ -6,6 +6,6 @@
 namespace game::xoceanbf0df0_lc2 {
 inline s32& g_0 = global<s32>(0x0);
 namespace exe {
-inline s32 RandomState_Refill(Word self) { return call<s32>(0xBF0D20, self); }
+inline s32 RandomState_Refill(Word self) { return call<s32>(game::exe::fn::other::BSP_RandomState_Refill, self); }
 }
 }

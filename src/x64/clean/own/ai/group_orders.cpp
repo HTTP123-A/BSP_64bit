@@ -2,6 +2,7 @@
 #include "commands.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
+#include "../exe/addresses.h"
 
 namespace game::ai {
 void setCommand(Group* group, Command* command) {
@@ -25,13 +26,13 @@ bool isEngaged(const Group* group) {                                         // 
 }
 
 // ---- orders. A group that already does it goes on
-void orderDefendPosition(Group* group) { if (!isCommand(group->command.get(), kDefendPosition)) setCommand(group, newPlainCommand(tables::kDefendPosition, group)); }
-void orderPatrolTo(Group* group, const Vec3* place) { if (!isPatrollingTo(group, place)) setCommand(group, newMove(tables::kPatrolTo, group, *place)); }
+void orderDefendPosition(Group* group) { if (!isCommand(group->command.get(), kDefendPosition)) setCommand(group, newPlainCommand(::game::exe::vtable::DefendPosition, group)); }
+void orderPatrolTo(Group* group, const Vec3* place) { if (!isPatrollingTo(group, place)) setCommand(group, newMove(::game::exe::vtable::PatrolTo, group, *place)); }
 static void orderMove(Group* group, const Vec3* place, float boldness) {     // boldness 0 .. 1: how often aircraft go straight although enemies stand on the way
     const Unit* leader = group->leader();
     if (!leader || isMovingTo(group, place)) return;
     const bool isCautious = !isShip(leader) && isWorthCaution(group, place) && randomShare() > boldness;
-    setCommand(group, isCautious ? newCautiousMove(group, *place) : newMove(tables::kMoveTo, group, *place));
+    setCommand(group, isCautious ? newCautiousMove(group, *place) : newMove(::game::exe::vtable::MoveTo, group, *place));
 }
 
 // ---- every step of the game: the command hears what its members were ordered, and works when its time has come

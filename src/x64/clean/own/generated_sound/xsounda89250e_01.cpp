@@ -109,12 +109,12 @@ SoundEventQueryLock* SoundEventQueryLock_ScalarDeletingDestructor(SoundEventQuer
 }
 
 x32::Rep rows[] = {
-    {0xA89250, "auto_sound", "SoundEvent_MaxGroupAudibility", GAME_MEMBER(SoundEvent_MaxGroupAudibility)},
-    {0xA89390, "auto_sound", "SoundEventQueryLock_DestructBase", GAME_MEMBER(SoundEventQueryLock_DestructBase)},
-    {0xA89460, "auto_sound", "SoundEventQueryLock_Construct", GAME_MEMBER(SoundEventQueryLock_Construct)},
-    {0xA89600, "auto_sound", "SoundEvent_Update", GAME_MEMBER(SoundEvent_Update)},
-    {0xA899E0, "auto_sound", "SoundEventParameters_Resize", GAME_MEMBER(SoundEventParameters_Resize)},
-    {0xA89B40, "auto_sound", "SoundEventQueryLock_ScalarDeletingDestructor", GAME_MEMBER(SoundEventQueryLock_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::sound::BSP_SoundEvent_MaxGroupAudibility), "auto_sound", "SoundEvent_MaxGroupAudibility", GAME_MEMBER(SoundEvent_MaxGroupAudibility)},
+    {EXE_ROW(fn::sound::SoundEventQueryLock_DestructBase), "auto_sound", "SoundEventQueryLock_DestructBase", GAME_MEMBER(SoundEventQueryLock_DestructBase)},
+    {EXE_ROW(fn::sound::SoundEventQueryLock_Construct), "auto_sound", "SoundEventQueryLock_Construct", GAME_MEMBER(SoundEventQueryLock_Construct)},
+    {EXE_ROW(fn::sound::SoundEvent_Update), "auto_sound", "SoundEvent_Update", GAME_MEMBER(SoundEvent_Update)},
+    {EXE_ROW(fn::sound::SoundEventParameters_Resize), "auto_sound", "SoundEventParameters_Resize", GAME_MEMBER(SoundEventParameters_Resize)},
+    {EXE_ROW(fn::sound::SoundEventQueryLock_ScalarDeletingDestructor), "auto_sound", "SoundEventQueryLock_ScalarDeletingDestructor", GAME_MEMBER(SoundEventQueryLock_ScalarDeletingDestructor)},
 };
 extern "C" const x32::Fn k3a_00A89250 = GAME_MEMBER(SoundEvent_MaxGroupAudibility); extern "C" void k3_00A89250(x32::Cpu& c) { k3a_00A89250(c); }   // K3 direct target
 const bool installed = install(rows);

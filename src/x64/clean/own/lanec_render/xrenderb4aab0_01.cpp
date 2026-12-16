@@ -15,8 +15,8 @@ void PhysicalIndexBuffer_NoOpSlot10() {
 }
 
 x32::Rep rows[] = {
-    {0xB4AAB0, "lanec_render", "function_B4AAB0", GAME_STDCALL(function_B4AAB0)},
-    {0xB4B480, "lanec_render", "PhysicalIndexBuffer_NoOpSlot10", GAME_STDCALL(PhysicalIndexBuffer_NoOpSlot10)},
+    {EXE_ROW(fn::render::function_B4AAB0), "lanec_render", "function_B4AAB0", GAME_STDCALL(function_B4AAB0)},
+    {EXE_ROW(fn::render::PhysicalIndexBuffer_NoOpSlot10), "lanec_render", "PhysicalIndexBuffer_NoOpSlot10", GAME_STDCALL(PhysicalIndexBuffer_NoOpSlot10)},
 };
 const bool installed = install(rows);
 }  // namespace

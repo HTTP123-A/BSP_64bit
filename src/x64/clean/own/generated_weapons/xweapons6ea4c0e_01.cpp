@@ -23,8 +23,8 @@ void TorpedoClass_Destruct(TorpedoClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6EA4C0, "auto_weapons", "function_6EA4C0", GAME_MEMBER(function_6EA4C0)},
-    {0x6EA570, "auto_weapons", "TorpedoClass_Destruct", GAME_MEMBER(TorpedoClass_Destruct)},
+    {EXE_ROW(fn::weapons::function_6EA4C0), "auto_weapons", "function_6EA4C0", GAME_MEMBER(function_6EA4C0)},
+    {EXE_ROW(fn::weapons::TorpedoClass_Destruct), "auto_weapons", "TorpedoClass_Destruct", GAME_MEMBER(TorpedoClass_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

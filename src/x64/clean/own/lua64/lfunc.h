@@ -15,7 +15,7 @@
                          cast(int, sizeof(TValue)*((n)-1)))
 
 #define sizeLclosure(n)	(cast(int, sizeof(LClosure)) + \
-                         cast(int, sizeof(TValue * P32)*((n)-1)))
+                         cast(int, sizeof(P32P(TValue))*((n)-1)))
 
 
 LUAI_FUNC Proto *luaF_newproto (lua_State *L);

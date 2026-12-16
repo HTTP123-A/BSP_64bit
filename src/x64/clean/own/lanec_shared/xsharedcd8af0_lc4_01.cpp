@@ -6,7 +6,7 @@ namespace game::xsharedcd8af0_lc4 {
 namespace {
 // CD8AF0
 s32 function_CD8AF0() {
-    exe::CharacterString_AssignCounted(g_E15118 * 28 + 0x109d018, kText_PERF_APP_UPDATE, 15);
+    exe::CharacterString_AssignCounted(g_E15118 * 28 + s32(game::exe::var::data::data_109D018), kText_PERF_APP_UPDATE, 15);
     const s32 global_E15118 = g_E15118;
     g_109D014 = global_E15118;
     const s32 value = global_E15118 + 1;
@@ -16,7 +16,7 @@ s32 function_CD8AF0() {
 
 // CD8B30
 s32 function_CD8B30() {
-    exe::CharacterString_AssignCounted(g_E15118 * 28 + 0x109d018, kText_PERF_GAME_ONMOVE, 16);
+    exe::CharacterString_AssignCounted(g_E15118 * 28 + s32(game::exe::var::data::data_109D018), kText_PERF_GAME_ONMOVE, 16);
     const s32 global_E15118 = g_E15118;
     g_109DB08 = global_E15118;
     const s32 value = global_E15118 + 1;
@@ -25,8 +25,8 @@ s32 function_CD8B30() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8AF0, "lanec_shared", "function_CD8AF0", GAME_STDCALL(function_CD8AF0)},
-    {0xCD8B30, "lanec_shared", "function_CD8B30", GAME_STDCALL(function_CD8B30)},
+    {EXE_ROW(fn::shared::function_CD8AF0), "lanec_shared", "function_CD8AF0", GAME_STDCALL(function_CD8AF0)},
+    {EXE_ROW(fn::shared::function_CD8B30), "lanec_shared", "function_CD8B30", GAME_STDCALL(function_CD8B30)},
 };
 const bool installed = install(rows);
 }  // namespace

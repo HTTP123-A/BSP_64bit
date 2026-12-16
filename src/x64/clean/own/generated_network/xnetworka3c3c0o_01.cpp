@@ -26,7 +26,7 @@ void enter_A3C3C0(Cpu& c) {
     word4 = edi;
     if (zero) goto atA3C3E2;
     word1C = edi;
-    enter(c, entry - 0x1C, memory<u32>(0xCE2218u), 0xA3C3DEu);
+    enter(c, entry - 0x1C, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket + 0x1E);
     memory<u32>(edi + 0x18) += 1;
 atA3C3E2:
     eax = 0;
@@ -65,7 +65,7 @@ atA3C457:
     if (edi == 0) goto atA3C468;
     memory<u32>(edi + 0x18) += ebp;
     word1C = edi;
-    enter(c, entry - 0x1C, memory<u32>(0xCE2210u), 0xA3C468u);
+    enter(c, entry - 0x1C, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket + 0xA8);
 atA3C468:
     edi = word18;
     esi = word14;
@@ -113,7 +113,7 @@ atA3C4D0:
     edx = edi + 0x23;
     word20 = edx;
     word24 = eax;
-    enter(c, entry - 0x24, 0xBF7680u, 0xA3C4F2u);  // _memcpy
+    enter(c, entry - 0x24, game::exe::fn::other::memcpy, game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket + 0x132);  // _memcpy
 atA3C4F5:
     eax = memory<u32>(esi + 0x4003EC);
     memory<u32>(edi) = eax;
@@ -123,7 +123,7 @@ atA3C4F5:
     if (zero) goto atA3C515;
     memory<u32>(eax + 0x18) += ebp;
     word1C = eax;
-    enter(c, entry - 0x1C, memory<u32>(0xCE2210u), 0xA3C515u);
+    enter(c, entry - 0x1C, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket + 0x155);
 atA3C515:
     edi = word18;
     esi = word14;
@@ -138,7 +138,7 @@ atA3C530:
     if (memory<u8>(ebx) != 0) goto atA3C54B;
     word1C = edx;
     ecx = ebx;
-    enter(c, entry - 0x1C, 0xA3ABA0u, 0xA3C53Du);  // NetworkConsoleChannel_TakeQueuedPacket
+    enter(c, entry - 0x1C, game::exe::fn::network::BSP_NetworkConsoleChannel_TakeQueuedPacket, game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket + 0x17D);  // NetworkConsoleChannel_TakeQueuedPacket
     edi = eax;
     if (edi != 0) goto atA3C55E;
     edi = word4;
@@ -176,7 +176,7 @@ atA3C58E:
     edx = edi + 0x28;
     word20 = edx;
     word24 = eax;
-    enter(c, entry - 0x24, 0xBF7680u, 0xA3C5B0u);  // _memcpy
+    enter(c, entry - 0x24, game::exe::fn::other::memcpy, game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket + 0x1F0);  // _memcpy
 atA3C5B3:
     eax = memory<u32>(esi + 0x4003EC);
     memory<u32>(edi) = eax;
@@ -186,7 +186,7 @@ atA3C5B3:
     if (zero) goto atA3C5D4;
     memory<u32>(eax + 0x18) += 0xFFFFFFFFu;
     word1C = eax;
-    enter(c, entry - 0x1C, memory<u32>(0xCE2210u), 0xA3C5D4u);
+    enter(c, entry - 0x1C, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket + 0x214);
 atA3C5D4:
     edi = word18;
     esi = word14;
@@ -197,7 +197,7 @@ atA3C5D4:
 }
 
 x32::Rep rows[] = {
-    {0xA3C3C0, "auto_network", "NetworkConsoleSend_ReceivePacket", enter_A3C3C0},
+    {s32(game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket), "auto_network", "NetworkConsoleSend_ReceivePacket", enter_A3C3C0},
 };
 const bool installed = install(rows);
 }  // namespace

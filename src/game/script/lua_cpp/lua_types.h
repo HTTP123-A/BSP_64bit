@@ -115,6 +115,11 @@ struct BindingCall {
     BindingCall(const BindingCall&) = delete;
     BindingCall& operator=(const BindingCall&) = delete;
 
+    // read() before its users: gcc/clang reject a call of an auto member before its definition (MSVC does not care)
+    template <class Read> auto read(int32_t k, Read use) const {
+        LuaValue slot;
+        return use(getArgument(&frame, &slot, k));
+    }
     int32_t count() const { return argumentCount(&frame); }
     Unit* unit(int32_t k) const { return read(k, [](const LuaObject* o) { return toUnit(o); }); }
     template <class Kind> Kind* unitAs(int32_t k) const { return static_cast<Kind*>(unit(k)); }
@@ -130,10 +135,6 @@ struct BindingCall {
     void pushNil() { luaPushNil(owner.state); }
     int32_t results() const { return resultCount(&frame); }
 
-    template <class Read> auto read(int32_t k, Read use) const {
-        LuaValue slot;
-        return use(getArgument(&frame, &slot, k));
-    }
 };
 struct TextArgument : NativeString {                                         // a copy of a text argument
     TextArgument(const BindingCall& call, int32_t k) {

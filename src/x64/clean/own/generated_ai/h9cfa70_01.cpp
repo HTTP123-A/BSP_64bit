@@ -12,7 +12,7 @@ BotTaskTakeoff* function_9CFA70(TakeoffTask* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9CFA70, "auto_ai", "function_9CFA70", GAME_MEMBER(function_9CFA70)},
+    {EXE_ROW(fn::ai::function_9CFA70), "auto_ai", "function_9CFA70", GAME_MEMBER(function_9CFA70)},
 };
 const bool installed = install(rows);
 }  // namespace

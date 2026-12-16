@@ -23,7 +23,7 @@ Object_2* function_AC5590(Object_1* self, Object_1* object, Object_2* object2, u
 }
 
 x32::Rep rows[] = {
-    {0xAC5590, "auto_script", "function_AC5590", GAME_REGISTERS(function_AC5590)},
+    {EXE_ROW(fn::script::function_AC5590), "auto_script", "function_AC5590", GAME_REGISTERS(function_AC5590)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -2,6 +2,8 @@
 // A rack for several rounds holds up to 40 as objects; the rest of its ammunition is only a number.
 #include "racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "../missiles/missile_flight.h"
+#include "../game_types.h"   // weapon_cpp::Actor::networkId (Actor+174h)
 
 namespace weapons::racks {
 namespace {
@@ -90,7 +92,7 @@ void reload(Gun* rack, float seconds) {
     if (!callVirtual<bool>(rack, 131)) return;                            // not empty yet
     RackState& s = stateOf(rack);
     s.reloadLeft -= seconds * global<float>(exe::var::reloadSpeed);
-    if (s.reloadLeft >= 0.0f) return;
+    if (!(s.reloadLeft < 0.0f)) return;                                    // as the exe (fcomi, jbe): a NaN counts as still loading
     if (!decidesHere()) { s.reloadLeft = 0.0f; return; }                  // a guest waits for the message
     Message m;
     route(rack, call(exe::fn::rack::reloadMessage, &m, {-1}), kEverybody);
@@ -104,10 +106,44 @@ bool handleMessage(Gun* rack, const u8* message) {
     }
     return true;
 }
+// the slots of the tables that tell which target a plane's squadron is attacking (as director/director_types.h and ai/ai_calls.h name them)
+constexpr int kSlotDirectorOf = 69;                                       // unit table: its Director (ai_calls.h directorOf)
+constexpr int kSlotKeepsFireTarget = 18;                                  // Director table: keeps a fire target of this category (keepsFireTarget)
+constexpr int kSlotFireTargetOf = 11;                                     // Director table: the fire target (fireTargetOf)
+constexpr int kPrimaryFireTarget = 2;                                     // the category director_settings.cpp copyFrom asks before it copies the primary target
+s32 networkIdOf(const Entity* unit) {                                     // the unit's number for Lua (thisTable key), 0 = none
+    return unit ? static_cast<s32>(reinterpret_cast<const weapon_cpp::Actor*>(unit)->networkId) : 0;
+}
+struct DroppedMissile : Entity { u8 unknown150[0x310 - 0x150]; Flight flight; };
+static_assert(offsetof(DroppedMissile, flight) == 0x310);
+Entity* carrierTargetOf(Entity* carrier, Entity*& ownerOut) {
+    ownerOut = carrier;
+    if (!carrier) return nullptr;
+    if (carrier->isKindOf(kinds::kPlane)) {
+        auto* plane = static_cast<Plane*>(carrier);
+        if (Entity* squad = plane->squadron.get()) ownerOut = squad;
+        if (void* director = callVirtual<void*>(ownerOut, kSlotDirectorOf))
+            if (callVirtual<bool>(director, kSlotKeepsFireTarget, {kPrimaryFireTarget}))
+                if (Entity* target = callVirtual<Entity*>(director, kSlotFireTargetOf); target && !target->isDead) return target;
+        if (const PlaneTask* task = plane->task.get(); task && task->order && task->order->target && !task->order->target->isDead)
+            return task->order->target.get();
+    }
+    return nullptr;
+}
+void announceDroppedMissile(Gun* rack, game::u16 handle) {
+    Entity* const bomb = callRegisters<Entity*>(exe::fn::entity::ofHandle, handle, 0);
+    if (!bomb || !bomb->isKindOf(kinds::kRocket)) return;
+    Flight* const flight = &static_cast<DroppedMissile*>(bomb)->flight;
+    if (!flight->cls || flight->cls->kind != kMissileShot) return;
+    Entity* owner = nullptr;
+    Entity* const target = carrierTargetOf(rack->unit.get(), owner);
+    weapons::missile::launched(addressOf(flight), networkIdOf(owner), networkIdOf(target));
+}
 bool fireIfReady(Gun* rack) {
     if (!call<bool>(exe::fn::gun::fires, rack)) return false;
     if (!decidesHere()) return true;
     RackState& s = stateOf(rack);
+    announceDroppedMissile(rack, s.bomb);
     Message m;
     call(exe::fn::unit::sendToOthers, rack, {call(exe::fn::rack::fireMessage, &m, {rack, s.bomb, &s.start, &s.velocity, &s.push}), 0});
     callVirtual(rack, 125, {s.player});

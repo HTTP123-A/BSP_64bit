@@ -37,7 +37,7 @@ s32 LuaMachine_RunChunk(LuaMachine* self, s32 arg1, s32 arg2, s32 arg3, LuaVaria
 }
 
 x32::Rep rows[] = {
-    {0x6B89F0, "auto_script", "LuaMachine_RunChunk", GAME_MEMBER(LuaMachine_RunChunk)},
+    {EXE_ROW(fn::models::BSP_LuaMachine_RunChunk), "auto_script", "LuaMachine_RunChunk", GAME_MEMBER(LuaMachine_RunChunk)},
 };
 extern "C" const x32::Fn k3a_006B89F0 = GAME_MEMBER(LuaMachine_RunChunk); extern "C" void k3_006B89F0(x32::Cpu& c) { k3a_006B89F0(c); }   // K3 direct target
 const bool installed = install(rows);

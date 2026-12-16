@@ -27,7 +27,7 @@ void enter_9C62B0(Cpu& c) {
     edi = esi + 4;
     eax = esp + 0x50;
     push(c, eax);
-    enter(c, esp, edx, 0x9C62D1u);
+    enter(c, esp, edx, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x21);
     fpu.push(memory<float>(eax));
     ecx = memory<u32>(edi);
     memory<float>(esp + 0x10) = float(fpu.pop());
@@ -36,7 +36,7 @@ void enter_9C62B0(Cpu& c) {
     push(c, eax);
     memory<float>(esp + 0x1C) = float(fpu.pop());
     ecx += 0x30u;
-    enter(c, esp, 0x9FA2E0u, 0x9C62EDu);  // BotApproachTargetRef_GetTargetVelocity
+    enter(c, esp, game::exe::fn::ai::BSP_BotApproachTargetRef_GetTargetVelocity, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x3D);  // BotApproachTargetRef_GetTargetVelocity
     fpu.push(memory<float>(esp + 0x10));
     fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x50));
     ebx = memory<u32>(edi);
@@ -48,11 +48,11 @@ void enter_9C62B0(Cpu& c) {
     memory<float>(esp + 0x18) = float(fpu.pop());
     if (!zero) goto at9C631A;
     ecx = ebp;
-    enter(c, esp, 0x414DB0u, 0x9C631Au);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x6A);  // EntityPose_RefreshWorld
 at9C631A:
     fpu.push(memory<float>(esp + 0x10));
     edx = memory<u32>(ebx);
-    fpu.push(memory<double>(0xD7A2B0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2B0));
     edx = memory<u32>(edx);
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     eax = esp + 0x8C;
@@ -62,7 +62,7 @@ at9C631A:
     memory<float>(esp + 0x54) = float(fpu.pop());
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x1C));
     memory<float>(esp + 0x5C) = float(fpu.pop());
-    enter(c, esp, edx, 0x9C6344u);
+    enter(c, esp, edx, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x94);
     fpu.push(memory<float>(eax));
     fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x50));
     memory<float>(esp + 0x10) = float(fpu.pop());
@@ -82,7 +82,7 @@ at9C631A:
     fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(memory<float>(esp + 0x10));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -102,13 +102,13 @@ at9C63B7:
     fpu[1] = arcTangent(fpu[1], fpu[0]); fpu.drop();  // atan2
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.sub(memory<double>(0xCE3830u), fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3830), fpu[0]);
     memory<float>(esp + 0x3C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x3C));
     fpu.push(0.0);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (carry || zero) goto at9C63EC;
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3828u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3828));
     memory<float>(esp + 0x3C) = float(fpu.pop());
     goto at9C63EE;
 at9C63EC:
@@ -120,14 +120,14 @@ at9C63EE:
     { const u32 bits = memory<u32>(esp + 0x3C); x0 = {}; x0.u[0] = bits; }
     eax = memory<u32>(edx + 0x50);
     memory<u32>(esp + 0x44) = x0.u[0];
-    enter(c, esp, eax, 0x9C6406u);
+    enter(c, esp, eax, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x156);
     memory<float>(esp + 0x4C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x4C));
     esp -= 8;
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x44));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x438B10u, 0x9C6421u);  // Math_SubtractWrappedAngle
+    enter(c, esp, game::exe::fn::math::turnBetween, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x171);  // Math_SubtractWrappedAngle
     memory<float>(esp + 0x1C) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(memory<float>(esp + 0x1C));
@@ -137,7 +137,7 @@ at9C63EE:
     { const u32 bits = memory<u32>(esp + 0x1C); x0 = {}; x0.u[0] = bits; }
     goto at9C6447;
 at9C6439:
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= memory<float>(esp + 0x1C);
 at9C6447:
     ebp = memory<u32>(edi);
@@ -146,7 +146,7 @@ at9C6447:
     memory<u32>(esp + 0x2C) = x0.u[0];
     if (!zero) goto at9C6462;
     ecx = ebx;
-    enter(c, esp, 0x414DB0u, 0x9C6462u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x1B2);  // EntityPose_RefreshWorld
 at9C6462:
     edx = memory<u32>(ebp);
     fpu.push(memory<float>(ebx + 0x100));
@@ -155,11 +155,11 @@ at9C6462:
     eax = esp + 0x8C;
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, edx, 0x9C647Du);
+    enter(c, esp, edx, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x1CD);
     fpu.push(memory<float>(eax + 4));
     ecx = memory<u32>(edi);
     fpu[0] = fpu.sub(memory<double>(esp + 0x10), fpu[0]);
-    { const u32 bits = memory<u32>(0xCE3990u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3990); x0 = {}; x0.u[0] = bits; }
     eax = memory<u32>(ecx + 0xC);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<float>(esp + 0x38) = float(fpu.pop());
@@ -189,7 +189,7 @@ at9C64E2:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x5C);
     push(c, 0x14u);
-    enter(c, esp, eax, 0x9C64EEu);
+    enter(c, esp, eax, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x23E);
     fpu.push(memory<float>(esp + 0x28));
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     fpu.push(memory<float>(esp + 0x38));
@@ -235,7 +235,7 @@ at9C655A:
     fpu[0] = fpu.mul(fpu[0], memory<float>(ebp + 0xA8));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3DF0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3DF0));
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -245,22 +245,22 @@ at9C655A:
     fpu[0] = fpu.mul(fpu[0], memory<float>(ebp + 0xA8));
     memory<float>(esp + 0x3C) = float(fpu.pop());
 at9C658D:
-    fpu.push(memory<double>(0xD7A220u));
-    { const u32 bits = memory<u32>(0xCE3C64u); x0 = {}; x0.u[0] = bits; }
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A220));
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3C64); x0 = {}; x0.u[0] = bits; }
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     memory<u8>(esi + 0x18) = u8(0);
     memory<u32>(esp + 0x34) = x0.u[0];
     if (carry || zero) goto at9C65B5;
-    { const u32 bits = memory<u32>(0xCE3D08u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3D08); x0 = {}; x0.u[0] = bits; }
     goto at9C65BB;
 at9C65B5:
     { const u32 bits = memory<u32>(esp + 0x38); x0 = {}; x0.u[0] = bits; }
 at9C65BB:
     memory<u32>(esp + 0x10) = x0.u[0];
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEFFA0u));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE4D70u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEFFA0));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE4D70));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     { const double copy = fpu[0]; fpu.push(copy); }
@@ -281,49 +281,49 @@ at9C65FA:
     memory<u32>(esp + 0x44) = x0.u[0];
     fpu.push(memory<float>(esp + 0x44));
     memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<float>(0xD7A264u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
     memory<float>(esp + 0xC) = float(fpu.pop());
     fpu.push(memory<float>(ebp + 0xB4));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3D40u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D40));
     fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
     memory<float>(esp + 0x24) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x24));
     memory<float>(esp + 8) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE398Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE398C));
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x419010u, 0x9C6643u);  // Math_InterpolateClamped
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x393);  // Math_InterpolateClamped
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x30));
     esp -= 0x14u;
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp + 0xC) = float(fpu[0]);
-    fpu.push(memory<float>(0xCE386Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE386C));
     memory<float>(esp + 8) = float(fpu.pop());
-    fpu.push(memory<float>(0xCEC724u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEC724));
     memory<float>(esp + 4) = float(fpu.pop());
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x419010u, 0x9C6674u);  // Math_InterpolateClamped
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x3C4);  // Math_InterpolateClamped
     memory<float>(esp + 0x20) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x28));
     fpu.push(memory<float>(ebp + 0x24));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD20D20u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D20D20));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (carry || zero) goto at9C66D3;
     esp -= 0x14u;
     memory<float>(esp + 0x10) = float(fpu.pop());
     memory<u32>(ebp + 0xCC) = 3;
-    fpu.push(memory<float>(0xCE3814u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3814));
     memory<float>(esp + 0xC) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE4BC4u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE4BC4));
     memory<float>(esp + 8) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE54A0u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE54A0));
     memory<float>(esp + 4) = float(fpu.pop());
-    fpu.push(memory<float>(0xCFD710u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CFD710));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x419010u, 0x9C66C6u);  // Math_InterpolateClamped
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x416);  // Math_InterpolateClamped
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x18);
     memory<float>(eax + 0x2C8) = float(fpu.pop());
@@ -347,7 +347,7 @@ at9C66F0:
     eax = esp + 0x8C;
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, edx, 0x9C6707u);
+    enter(c, esp, edx, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x457);
     fpu.push(memory<float>(eax));
     fpu[0] = fpu.sub(fpu[0], memory<float>(ebp + 0xD8));
     memory<float>(esp + 0x50) = float(fpu.pop());
@@ -359,13 +359,13 @@ at9C66F0:
     fpu[1] = arcTangent(fpu[1], fpu[0]); fpu.drop();  // atan2
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.sub(memory<double>(0xCE3830u), fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3830), fpu[0]);
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     fpu.push(0.0);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (carry || zero) goto at9C6757;
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3828u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3828));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
 at9C6757:
@@ -373,7 +373,7 @@ at9C6757:
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x54));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x438B10u, 0x9C676Au);  // Math_SubtractWrappedAngle
+    enter(c, esp, game::exe::fn::math::turnBetween, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x4BA);  // Math_SubtractWrappedAngle
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(memory<float>(esp + 0x10));
@@ -383,10 +383,10 @@ at9C6757:
     { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
     goto at9C6790;
 at9C6782:
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= memory<float>(esp + 0x10);
 at9C6790:
-    fpu.push(memory<double>(0xCE3D48u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3D48));
     memory<u32>(esp + 0x10) = x0.u[0];
     fpu.push(memory<float>(esp + 0x10));
     x0 = {};
@@ -435,24 +435,24 @@ at9C680A:
     memory<u8>(esi + 0x1B) = u8(u8(edx));
 at9C6816:
     setLow(eax, memory<u8>(esp + 0x43));
-    { const u32 bits = memory<u32>(0xCE3C64u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3C64); x1 = {}; x1.u[0] = bits; }
     memory<u8>(esi + 0x1A) = u8(0);
     memory<u8>(esi + 0x19) = u8(u8(eax));
     ecx = memory<u32>(ecx + 0x18);
     memory<u32>(esp + 0x34) = x1.u[0];
-    { const u32 bits = memory<u32>(0xD06874u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D06874); x1 = {}; x1.u[0] = bits; }
     memory<u32>(ecx + 0x2E8) = x1.u[0];
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 8);
     fpu.push(memory<float>(eax + 0x268));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD045F0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D045F0));
     memory<float>(esp + 0x30) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x2C));
     x32::x87_sin(&fpu[0]);
     memory<float>(esp + 0x10) = float(fpu.pop());
     if (memory<u8>(esi + 0x1C) != 0) goto at9C6929;
     fpu.push(memory<float>(esp + 0x10));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x28));
@@ -476,7 +476,7 @@ at9C689E:
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
     std::swap(fpu[0], fpu[1]);
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xD1F3F8u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_D1F3F8));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(memory<float>(esp + 0x10));
@@ -487,15 +487,15 @@ at9C689E:
     esp -= 0x14u;
     memory<float>(esp + 0x10) = float(fpu.pop());
     memory<u8>(esi + 0x19) = u8(0);
-    fpu.push(memory<float>(0xCE3990u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3990));
     eax = memory<u32>(edx + 8);
     memory<float>(esp + 0xC) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x268));
     memory<float>(esp + 8) = float(fpu.pop());
-    fpu.push(memory<float>(0xCEDD00u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEDD00));
     memory<float>(esp + 4) = float(fpu.pop());
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x419010u, 0x9C690Eu);  // Math_InterpolateClamped
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x65E);  // Math_InterpolateClamped
     x0 = {};
     memory<float>(esp + 0x20) = float(fpu.pop());
     goto at9C691F;
@@ -513,26 +513,26 @@ at9C6929:
     memory<u32>(ecx + 0xCC) = ebp;
     fpu.push(1.0);
     memory<float>(esp + 0xC) = float(fpu.pop());
-    fpu.push(memory<float>(0xD05804u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D05804));
     memory<float>(esp + 8) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp + 4) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE685Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE685C));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x419010u, 0x9C6960u);  // Math_InterpolateClamped
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x6B0);  // Math_InterpolateClamped
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x2C));
     esp -= 0x14u;
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(1.0);
     memory<float>(esp + 0xC) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3988u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3988));
     memory<float>(esp + 8) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp + 4) = float(fpu.pop());
-    fpu.push(memory<float>(0xCEC724u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEC724));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x419010u, 0x9C6993u);  // Math_InterpolateClamped
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x6E3);  // Math_InterpolateClamped
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x10));
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x18);
@@ -559,7 +559,7 @@ at9C69D8:
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x30));
     memory<float>(eax + 0x284) = float(fpu.pop());
     memory<u32>(eax + 0x2D4) = ebp;
-    fpu.push(memory<double>(0xCE3830u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3830));
     fpu.push(memory<float>(esp + 0x2C));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -571,7 +571,7 @@ at9C69D8:
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x28));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
-    fpu.push(memory<float>(0xCF180Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CF180C));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9C6A3D;
@@ -610,26 +610,26 @@ at9C6A7F:
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x54));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x438AA0u, 0x9C6A9Cu);  // Math_AddWrappedAngle
+    enter(c, esp, game::exe::fn::math::addWrappedAngle, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x7EC);  // Math_AddWrappedAngle
     x0 = {};
     memory<float>(esp + 0x44) = float(fpu.pop());
 at9C6AA3:
     { const u8 left = memory<u8>(esi + 0x18), right = 0, result = u8(left - right); zero = result == 0; }
-    { const u32 bits = memory<u32>(0xCEB4B0u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEB4B0); x1 = {}; x1.u[0] = bits; }
     memory<u32>(esp + 0x5C) = x1.u[0];
-    { const u32 bits = memory<u32>(0xCE77B4u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE77B4); x1 = {}; x1.u[0] = bits; }
     memory<u32>(esp + 0x60) = x1.u[0];
-    { const u32 bits = memory<u32>(0xD1A918u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D1A918); x1 = {}; x1.u[0] = bits; }
     memory<u32>(esp + 0x64) = x1.u[0];
-    { const u32 bits = memory<u32>(0xCE38C8u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38C8); x1 = {}; x1.u[0] = bits; }
     memory<u32>(esp + 0x2C) = x0.u[0];
     memory<u32>(esp + 0x80) = x1.u[0];
     memory<u32>(esp + 0x84) = x0.u[0];
     memory<u32>(esp + 0x88) = x0.u[0];
     if (!zero) goto at9C6B18;
-    { const u32 bits = memory<u32>(0xCE5444u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE5444); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x5C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD04A24u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D04A24); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x64) = x0.u[0];
 at9C6B18:
     eax = memory<u32>(edi);
@@ -645,8 +645,8 @@ at9C6B18:
     push(c, ecx);
     ecx = memory<u32>(eax + 0xC);
     push(c, edx);
-    enter(c, esp, 0x7F0280u, 0x9C6B3Fu);  // Bot_NearFieldUnitAvoidanceProbe
-    fpu.push(memory<double>(0xD7A270u));
+    enter(c, esp, game::exe::fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x88F);  // Bot_NearFieldUnitAvoidanceProbe
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A270));
     { const u32 bits = memory<u32>(esp + 0x68); x0 = {}; x0.u[0] = bits; }
     x1 = {};
     memory<u32>(esp + 0x10) = x0.u[0];
@@ -656,7 +656,7 @@ at9C6B18:
     fpu.push(memory<float>(esp + 0x10));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
-    fpu.push(memory<double>(0xD7A308u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
     memory<u32>(esp + 0x20) = x1.u[0];
     if (carry || zero) goto at9C6D40;
     fpu.push(memory<float>(esp + 0x68));
@@ -676,25 +676,25 @@ at9C6B18:
     fpu[0] = -fpu[0];
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x74));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEC160u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC160));
     memory<float>(esp + 0x2C) = float(fpu.pop());
     if (zero) goto at9C6BC8;
     fpu.push(memory<float>(esp + 0x2C));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xCE3D10u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D10));
     memory<float>(esp + 0x2C) = float(fpu.pop());
 at9C6BC8:
     { const u32 bits = memory<u32>(esp + 0x1C); x0 = {}; x0.u[0] = bits; }
-    if (!(x0.f[0] > memory<float>(0xCE3800u))) goto at9C6BE9;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_CE3800))) goto at9C6BE9;
     fpu.push(memory<float>(esp + 0x1C));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     memory<float>(esp + 0x1C) = float(fpu.pop());
     goto at9C6C10;
 at9C6BE9:
-    { const u32 bits = memory<u32>(0xCE69D0u); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE69D0); x2 = {}; x2.u[0] = bits; }
     if (!(x2.f[0] > x0.f[0])) goto at9C6C08;
     fpu.push(memory<float>(esp + 0x1C));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     memory<float>(esp + 0x1C) = float(fpu.pop());
     goto at9C6C10;
@@ -704,7 +704,7 @@ at9C6C08:
 at9C6C10:
     if (u8(ebx) != 0) goto at9C6C22;
     fpu.push(memory<float>(esp + 0x1C));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     memory<float>(esp + 0x1C) = float(fpu.pop());
 at9C6C22:
     fpu.push(memory<float>(esp + 0x28));
@@ -712,17 +712,17 @@ at9C6C22:
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(1.0);
     memory<float>(esp + 0xC) = float(fpu.pop());
-    fpu.push(memory<float>(0xD1F4C8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D1F4C8));
     memory<float>(esp + 8) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE54A0u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE54A0));
     memory<float>(esp + 4) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3808u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3808));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x419010u, 0x9C6C55u);  // Math_InterpolateClamped
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x9A5);  // Math_InterpolateClamped
     memory<float>(esp + 0x20) = float(fpu.pop());
     { const u8 result = u8(u8(ebx)); zero = result == 0; }
     fpu.push(memory<float>(esp + 0x1C));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD1F6C0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D1F6C0));
     memory<float>(esp + 0x30) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x30));
     fpu.push(memory<float>(esp + 0x20));
@@ -737,13 +737,13 @@ at9C6C22:
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(1.0);
     memory<float>(esp + 0xC) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3950u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3950));
     memory<float>(esp + 8) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp + 4) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE397Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE397C));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x419010u, 0x9C6CAEu);  // Math_InterpolateClamped
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0x9FE);  // Math_InterpolateClamped
 at9C6CAE:
     { const u8 left = memory<u8>(esi + 0x19), right = 0, result = u8(left - right); zero = result == 0; }
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x20));
@@ -771,10 +771,10 @@ at9C6CEC:
     { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
     goto at9C6D1A;
 at9C6D0C:
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= memory<float>(esp + 0x10);
 at9C6D1A:
-    if (!(x0.f[0] > memory<float>(0xD7A238u))) goto at9C6D29;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A238))) goto at9C6D29;
     memory<u8>(esi + 0x19) = u8(0);
     goto at9C6D42;
 at9C6D29:
@@ -794,14 +794,14 @@ at9C6D42:
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x4C));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x438AA0u, 0x9C6D59u);  // Math_AddWrappedAngle
+    enter(c, esp, game::exe::fn::math::addWrappedAngle, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0xAA9);  // Math_AddWrappedAngle
     memory<float>(esp + 0x44) = float(fpu.pop());
     esp -= 8;
     fpu.push(memory<float>(esp + 0x54));
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x4C));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x438B10u, 0x9C6D74u);  // Math_SubtractWrappedAngle
+    enter(c, esp, game::exe::fn::math::turnBetween, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0xAC4);  // Math_SubtractWrappedAngle
     memory<float>(esp + 0x1C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x34));
     { const double copy = fpu[0]; fpu.push(copy); }
@@ -830,7 +830,7 @@ at9C6DB0:
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x54));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x438AA0u, 0x9C6DCDu);  // Math_AddWrappedAngle
+    enter(c, esp, game::exe::fn::math::addWrappedAngle, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0xB1D);  // Math_AddWrappedAngle
     { const u8 left = memory<u8>(esi + 0x1C), right = 0, result = u8(left - right); zero = result == 0; }
     memory<float>(esp + 0x44) = float(fpu.pop());
     edx = 2;
@@ -844,7 +844,7 @@ at9C6DF5:
     if (memory<u8>(esi + 0x18) != 0) goto at9C6E10;
     eax = memory<u32>(edi);
     ecx = memory<u32>(eax + 0x18);
-    { const u32 bits = memory<u32>(0xCE380Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE380C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(ecx + 0x2E8) = x0.u[0];
 at9C6E10:
     ecx = memory<u32>(edi);
@@ -874,7 +874,7 @@ at9C6E36:
 at9C6E65:
     { const u32 bits = memory<u32>(esp + 0x38); x0 = {}; x0.u[0] = bits; }
 at9C6E6B:
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE6618u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE6618));
     memory<u32>(esp + 0x38) = x0.u[0];
     memory<float>(esp + 0x30) = float(fpu.pop());
     fpu.push(memory<float>(ecx + 0xB0));
@@ -893,7 +893,7 @@ at9C6EA1:
     x0 = {};
     if (!(x0.f[0] > memory<float>(esp + 0x10))) goto at9C6F09;
     fpu.push(memory<float>(esp + 0x28));
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     fpu.push(1.0);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -906,7 +906,7 @@ at9C6ECD:
 at9C6ED9:
     fpu.push(memory<float>(esp + 0x10));
     fpu[0] = -fpu[0];
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A2B0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A2B0));
     fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x34));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
@@ -929,7 +929,7 @@ at9C6F09:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9C6F2D;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     goto at9C6F33;
 at9C6F2D:
     { const u32 bits = memory<u32>(esp + 0x28); x0 = {}; x0.u[0] = bits; }
@@ -938,12 +938,12 @@ at9C6F33:
     memory<u32>(esp + 0x10) = x0.u[0];
     fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x10));
     memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3D40u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3D40));
     fpu.push(memory<float>(esp + 0x10));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9C6F5D;
-    { const u32 bits = memory<u32>(0xCE74F8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE74F8); x0 = {}; x0.u[0] = bits; }
     goto at9C6F63;
 at9C6F5D:
     { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
@@ -956,7 +956,7 @@ at9C6F6D:
     ecx = edi;
     fpu.push(memory<float>(esp + 0x40));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x9FB800u, 0x9C6F82u);  // PilotBot_CommandPitchFromAltitude
+    enter(c, esp, game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0xCD2);  // PilotBot_CommandPitchFromAltitude
     goto at9C6F97;
 at9C6F84:
     ecx = memory<u32>(ecx + 0x18);
@@ -971,7 +971,7 @@ at9C6F97:
     ecx = eax;
     fpu.push(memory<float>(esp + 0x10));
     memory<double>(esp + 0x10) = fpu.pop();
-    enter(c, esp, 0x7C4810u, 0x9C6FB5u);  // PlaneClass_MinControlSpeed
+    enter(c, esp, game::exe::fn::planes::BSP_PlaneClass_MinControlSpeed, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0xD05);  // PlaneClass_MinControlSpeed
     fpu[0] = fpu.sub(memory<double>(esp + 0x10), fpu[0]);
     { const u32 bits = memory<u32>(esp + 0x2C); x1 = {}; x1.u[0] = bits; }
     x0 = {};
@@ -979,7 +979,7 @@ at9C6F97:
     memory<float>(esp + 0x10) = float(fpu.pop());
     if (carry || zero) goto at9C6FD7;
     fpu.push(memory<float>(esp + 0x2C));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A378u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A378));
     goto at9C6FDF;
 at9C6FD7:
     fpu.push(memory<float>(esp + 0x10));
@@ -992,10 +992,10 @@ at9C6FDF:
     memory<u32>(eax + 0x2D8) = 1;
     memory<float>(eax + 0x2B4) = float(fpu.pop());
     if (memory<u8>(esi + 0x18) == 0) goto at9C7011;
-    { const u32 bits = memory<u32>(0xCE386Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE386C); x1 = {}; x1.u[0] = bits; }
     goto at9C7019;
 at9C7011:
-    { const u32 bits = memory<u32>(0xD1F980u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D1F980); x1 = {}; x1.u[0] = bits; }
 at9C7019:
     memory<u32>(esp + 0x10) = x1.u[0];
     fpu.push(memory<float>(esp + 0x10));
@@ -1003,7 +1003,7 @@ at9C7019:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9C706F;
-    enter(c, esp, 0x42E740u, 0x9C7032u);  // GameTuning_GetSingleton
+    enter(c, esp, game::exe::fn::settings::tuning, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0xD82);  // GameTuning_GetSingleton
     fpu.push(memory<float>(eax + 0x66C));
     edx = memory<u32>(edi);
     ecx = memory<u32>(edx + 0x1C);
@@ -1011,13 +1011,13 @@ at9C7019:
     edi = memory<u32>(edi);
     ecx = memory<u32>(edi + 0x18);
     edi = memory<u32>(edi + 0x1C);
-    enter(c, esp, 0x99B630u, 0x9C704Du);  // PilotCommand_GetPitchTargetOrLive
+    enter(c, esp, game::exe::fn::planes::BSP_PilotCommand_GetPitchTargetOrLive, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0xD9D);  // PilotCommand_GetPitchTargetOrLive
     esp -= 8;
     memory<float>(esp + 4) = float(fpu.pop());
     ecx = edi;
     fpu.push(memory<float>(esp + 0x4C));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x9FABE0u, 0x9C7062u);  // Bot_SetDirectionFromHeadingPitch
+    enter(c, esp, game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch, game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick + 0xDB2);  // Bot_SetDirectionFromHeadingPitch
     edi = pop(c);
     esi = pop(c);
     ebp = pop(c);
@@ -1037,7 +1037,7 @@ at9C706F:
 }
 
 x32::Rep rows[] = {
-    {0x9C62B0, "lanec_ai", "BotStateDiveBombFlyAbove_Tick", enter_9C62B0},
+    {s32(game::exe::fn::weapons::BSP_BotStateDiveBombFlyAbove_Tick), "lanec_ai", "BotStateDiveBombFlyAbove_Tick", enter_9C62B0},
 };
 const bool installed = install(rows);
 }  // namespace

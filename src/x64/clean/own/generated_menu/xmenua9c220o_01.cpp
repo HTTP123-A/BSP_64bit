@@ -18,7 +18,7 @@ void enter_A9C220(Cpu& c) {
     word4 = esi;
     esi = ecx;
     if (!zero) goto atA9C244;
-    enter(c, entry - 4, 0x425E50u, 0xA9C22Fu);  // STL_inst_00425e50
+    enter(c, entry - 4, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_RefreshSelection + 0xF);  // STL_inst_00425e50
     if (memory<u32>(esi + 0x110) != eax) goto atA9C244;
     if (memory<u8>(esi + 0x148) == 0) goto atA9C309;
 atA9C244:
@@ -32,16 +32,16 @@ atA9C244:
     if (zero) goto atA9C268;
     if (ecx == eax) goto atA9C26D;
 atA9C268:
-    enter(c, entry - 8, 0xBF6713u, 0xA9C26Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_GuiListbox_RefreshSelection + 0x4D);  // LIBCRT_unmatched_00bf6713
 atA9C26D:
     if (memory<u32>(esi + 0x10C) == edi) goto atA9C2B1;
     if (memory<u32>(esi + 0x108) != 0) goto atA9C283;
-    enter(c, entry - 8, 0xBF6713u, 0xA9C283u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_GuiListbox_RefreshSelection + 0x63);  // LIBCRT_unmatched_00bf6713
 atA9C283:
     eax = memory<u32>(esi + 0x108);
     ecx = memory<u32>(esi + 0x10C);
     if (ecx != memory<u32>(eax + 4)) goto atA9C299;
-    enter(c, entry - 8, 0xBF6713u, 0xA9C299u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_GuiListbox_RefreshSelection + 0x79);  // LIBCRT_unmatched_00bf6713
 atA9C299:
     ecx = memory<u32>(esi + 0x114);
     eax = memory<u32>(esi + 0x10C);
@@ -58,7 +58,7 @@ atA9C2B1:
     wordC = esi;
     word10 = 0;
 atA9C2BF:
-    enter(c, entry - 0x10, edx, 0xA9C2C1u);
+    enter(c, entry - 0x10, edx, game::exe::fn::hud::BSP_GuiListbox_RefreshSelection + 0xA1);
 atA9C2C1:
     if (memory<u32>(esi + 0x104) <= 0) goto atA9C2FB;
     ecx = memory<u32>(esi + 0x108);
@@ -68,15 +68,15 @@ atA9C2C1:
     if (zero) goto atA9C2E4;
     if (ecx == eax) goto atA9C2E9;
 atA9C2E4:
-    enter(c, entry - 8, 0xBF6713u, 0xA9C2E9u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_GuiListbox_RefreshSelection + 0xC9);  // LIBCRT_unmatched_00bf6713
 atA9C2E9:
     if (memory<u32>(esi + 0x10C) == edi) goto atA9C2FB;
     setLow(edx, 0);
     setLow(ecx, 1);
-    enter(c, entry - 8, memory<u32>(0xF8BC0Cu), 0xA9C2FBu);
+    enter(c, entry - 8, memory<u32>(game::exe::var::menu::afterInput), game::exe::fn::hud::BSP_GuiListbox_RefreshSelection + 0xDB);
 atA9C2FB:
     ecx = esi;
-    enter(c, entry - 8, 0x425E50u, 0xA9C302u);  // STL_inst_00425e50
+    enter(c, entry - 8, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_RefreshSelection + 0xE2);  // STL_inst_00425e50
     memory<u32>(esi + 0x110) = eax;
     edi = word8;
 atA9C309:
@@ -104,17 +104,17 @@ void enter_A9CA60(Cpu& c) {
     if (ebx == 0) goto atA9CC42;
     if (memory<u8>(ebx + 0x85) == 0) goto atA9CC42;
 atA9CA9D:
-    ecx = memory<u32>(0xF8BBF4u);
+    ecx = memory<u32>(game::exe::var::inputDevices);
     push(c, edi);
     push(c, 0);
     push(c, 1);
-    enter(c, esp, 0x4BA6D0u, 0xA9CAADu);  // InputBackend_GetDeviceByClassAndIndex_Provisional
+    enter(c, esp, game::exe::fn::menu::device, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x4D);  // InputBackend_GetDeviceByClassAndIndex_Provisional
     edi = eax;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x24);
     push(c, 0xAu);
     ecx = edi;
-    enter(c, esp, edx, 0xA9CABAu);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x5A);
     fpu.push(0.0);
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; } fpu.drop();
@@ -125,7 +125,7 @@ atA9CA9D:
     edx = memory<u32>(eax + 0x20);
     push(c, 0);
     ecx = edi;
-    enter(c, esp, edx, 0xA9CAD7u);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x77);
     if (u8(eax) != 0) goto atA9CAE7;
     if (memory<u8>(esi + 0x140) != u8(eax)) goto atA9CC41;
 atA9CAE7:
@@ -146,8 +146,8 @@ atA9CB36:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x84);
     ecx = esi;
-    enter(c, esp, edx, 0xA9CB42u);
-    { const u32 bits = memory<u32>(0xD5BBA0u); x0 = {}; x0.u[0] = bits; }
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0xE2);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D5BBA0); x0 = {}; x0.u[0] = bits; }
     edi = pop(c);
     ebx = pop(c);
     memory<u32>(esi + 0x168) = x0.u[0];
@@ -155,71 +155,71 @@ atA9CB36:
     c.esp = esp + 8; return;
 atA9CB58:
     ecx = esp + 0x10;
-    enter(c, esp, memory<u32>(0xF8BC84u), 0xA9CB62u);
+    enter(c, esp, memory<u32>(game::exe::var::data::data_F8BC84), game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x102);
     if (memory<u8>(esp + 0x10) == 0) goto atA9CBD1;
     ecx = esi;
-    enter(c, esp, 0x425E50u, 0xA9CB70u);  // STL_inst_00425e50
+    enter(c, esp, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x110);  // STL_inst_00425e50
     if (eax == ebx) goto atA9CB8A;
     push(c, ebx);
     ecx = esi;
-    enter(c, esp, 0xA9C740u, 0xA9CB7Cu);  // GuiListbox_SelectRow
+    enter(c, esp, game::exe::fn::hud::BSP_GuiListbox_SelectRow, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x11C);  // GuiListbox_SelectRow
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x80);
     push(c, 0);
     ecx = esi;
-    enter(c, esp, edx, 0xA9CB8Au);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x12A);
 atA9CB8A:
     if (memory<u32>(esi + 0x114) == 0) goto atA9CBC7;
     ecx = esi;
-    enter(c, esp, 0x425E50u, 0xA9CB9Au);  // STL_inst_00425e50
+    enter(c, esp, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x13A);  // STL_inst_00425e50
     if (eax == 0) goto atA9CBC7;
     ecx = esi;
-    enter(c, esp, 0x425E50u, 0xA9CBA5u);  // STL_inst_00425e50
+    enter(c, esp, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x145);  // STL_inst_00425e50
     if (memory<u8>(eax + 0x77) != 0) goto atA9CBC7;
     eax = memory<u32>(esi + 0x114);
     edi = memory<u32>(eax);
     push(c, esi);
     ecx = esi;
-    enter(c, esp, 0x425E50u, 0xA9CBBBu);  // STL_inst_00425e50
+    enter(c, esp, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x15B);  // STL_inst_00425e50
     ecx = memory<u32>(esi + 0x114);
     edx = memory<u32>(edi + 4);
     push(c, eax);
-    enter(c, esp, edx, 0xA9CBC7u);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x167);
 atA9CBC7:
     setLow(edx, 1);
     setLow(ecx, 0);
-    enter(c, esp, memory<u32>(0xF8BC0Cu), 0xA9CBD1u);
+    enter(c, esp, memory<u32>(game::exe::var::menu::afterInput), game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x171);
 atA9CBD1:
     if (memory<u8>(esi + 0x141) == 0) goto atA9CC41;
-    ecx = memory<u32>(0xF8BBF4u);
+    ecx = memory<u32>(game::exe::var::inputDevices);
     push(c, 0);
     push(c, 1);
-    enter(c, esp, 0x4BA6D0u, 0xA9CBE9u);  // InputBackend_GetDeviceByClassAndIndex_Provisional
+    enter(c, esp, game::exe::fn::menu::device, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x189);  // InputBackend_GetDeviceByClassAndIndex_Provisional
     if (eax == 0) goto atA9CC41;
     push(c, 1);
     ecx = eax;
-    enter(c, esp, 0x67C170u, 0xA9CBF6u);  // GuiListbox_IsRowActivatable
+    enter(c, esp, game::exe::fn::hud::BSP_GuiListbox_IsRowActivatable, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x196);  // GuiListbox_IsRowActivatable
     if (u8(eax) == 0) goto atA9CC41;
     if (memory<u32>(esi + 0x114) == 0) goto atA9CC37;
     ecx = esi;
-    enter(c, esp, 0x425E50u, 0xA9CC0Au);  // STL_inst_00425e50
+    enter(c, esp, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x1AA);  // STL_inst_00425e50
     if (eax == 0) goto atA9CC37;
     ecx = esi;
-    enter(c, esp, 0x425E50u, 0xA9CC15u);  // STL_inst_00425e50
+    enter(c, esp, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x1B5);  // STL_inst_00425e50
     if (memory<u8>(eax + 0x77) != 0) goto atA9CC37;
     eax = memory<u32>(esi + 0x114);
     edi = memory<u32>(eax);
     push(c, esi);
     ecx = esi;
-    enter(c, esp, 0x425E50u, 0xA9CC2Bu);  // STL_inst_00425e50
+    enter(c, esp, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x1CB);  // STL_inst_00425e50
     ecx = memory<u32>(esi + 0x114);
     edx = memory<u32>(edi + 0x10);
     push(c, eax);
-    enter(c, esp, edx, 0xA9CC37u);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x1D7);
 atA9CC37:
     setLow(edx, 1);
     setLow(ecx, 0);
-    enter(c, esp, memory<u32>(0xF8BC0Cu), 0xA9CC41u);
+    enter(c, esp, memory<u32>(game::exe::var::menu::afterInput), game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity + 0x1E1);
 atA9CC41:
     edi = pop(c);
 atA9CC42:
@@ -230,8 +230,8 @@ atA9CC43:
 }
 
 x32::Rep rows[] = {
-    {0xA9C220, "auto_menu", "GuiListbox_RefreshSelection", enter_A9C220},
-    {0xA9CA60, "auto_menu", "GuiListbox_HandlePointerActivity", enter_A9CA60},
+    {s32(game::exe::fn::hud::BSP_GuiListbox_RefreshSelection), "auto_menu", "GuiListbox_RefreshSelection", enter_A9C220},
+    {s32(game::exe::fn::hud::BSP_GuiListbox_HandlePointerActivity), "auto_menu", "GuiListbox_HandlePointerActivity", enter_A9CA60},
 };
 const bool installed = install(rows);
 }  // namespace

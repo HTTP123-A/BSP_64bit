@@ -1,6 +1,7 @@
 // xsharedbcf720_lc3_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsharedbcf720_lc3_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsharedbcf720_lc3 {
 namespace {
@@ -42,8 +43,8 @@ void function_BCF720(Object_1* self, s32 extra, s32 arg1, s32 arg2) {
             if (value_16B4 <= 13) {
                 self->field_16B0 = u16(self->field_16B0 | u16(u32(value4) << s32(value_16B4 & 0x1Fu)));
                 self->field_16B4 = value_16B4 + 3;
-                p = pointer<void>(0xD67910);
-                p2 = pointer<void>(0xD67D90);
+                p = pointer<void>(game::exe::var::rdata::rdata_D67910);
+                p2 = pointer<void>(game::exe::var::rdata::rdata_D67D90);
             }
             else {
                 self->field_16B0 = u16(self->field_16B0 | u16(u32(value4) << s32(value_16B4 & 0x1Fu)));
@@ -54,8 +55,8 @@ void function_BCF720(Object_1* self, s32 extra, s32 arg1, s32 arg2) {
                 ++self->field_14;
                 self->field_16B4 = value_16B42 - 13;
                 self->field_16B0 = u16(u16(value4) >> s32((16 - u8(value_16B42)) & 0x1Fu));
-                p = pointer<void>(0xD67910);
-                p2 = pointer<void>(0xD67D90);
+                p = pointer<void>(game::exe::var::rdata::rdata_D67910);
+                p2 = pointer<void>(game::exe::var::rdata::rdata_D67D90);
             }
         }
         else {
@@ -96,9 +97,11 @@ Object_2* VFSFactoryNode_Allocate(s32 arg1, s32 arg2, s32* to) {
 }
 
 x32::Rep rows[] = {
-    {0xBCF720, "lanec_shared", "function_BCF720", GAME_REGISTERS(function_BCF720)},
-    {0xBDAB20, "lanec_shared", "VFSFactoryNode_Allocate", GAME_STDCALL(VFSFactoryNode_Allocate)},
+    {EXE_ROW(fn::shared::fn_BCF720), "lanec_shared", "function_BCF720", GAME_REGISTERS(function_BCF720)},
+    {EXE_ROW(fn::files::BSP_VFSFactoryNode_Allocate), "lanec_shared", "VFSFactoryNode_Allocate", GAME_STDCALL(VFSFactoryNode_Allocate)},
 };
+extern "C" const x32::Fn k3a_00BCF720 = GAME_REGISTERS(function_BCF720); extern "C" void k3_00BCF720(x32::Cpu& c) { k3a_00BCF720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDAB20 = GAME_STDCALL(VFSFactoryNode_Allocate); extern "C" void k3_00BDAB20(x32::Cpu& c) { k3a_00BDAB20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -145,18 +145,18 @@ void SceneEntity_OnDestroyedReleaseLinks(AnimEntity* self) {
 }
 
 x32::Rep rows[] = {
-    {0x47F6E0, "auto_scene", "function_47F6E0", GAME_CDECL(function_47F6E0)},
-    {0x47FE80, "auto_scene", "function_47FE80", GAME_CDECL(function_47FE80)},
-    {0x480810, "auto_scene", "Point3Array_SetAt", GAME_MEMBER(Point3Array_SetAt)},
-    {0x480860, "auto_scene", "Point3Array_SetAtDirty", GAME_MEMBER(Point3Array_SetAtDirty)},
-    {0x480890, "auto_scene", "function_480890", GAME_MEMBER(function_480890)},
-    {0x4808A0, "auto_scene", "Point3PtrArray_InsertAtDirty", GAME_MEMBER(Point3PtrArray_InsertAtDirty)},
-    {0x4808B0, "auto_scene", "Point3PtrArray_EraseAtDirty", GAME_MEMBER(Point3PtrArray_EraseAtDirty)},
-    {0x4808F0, "auto_scene", "ScenePathRecord_Create", GAME_STDCALL(ScenePathRecord_Create)},
-    {0x480960, "auto_scene", "ScenePathSource_GetWord174", GAME_MEMBER(ScenePathSource_GetWord174)},
-    {0x4809F0, "auto_scene", "TrafficWeights_Normalize", GAME_MEMBER(TrafficWeights_Normalize)},
-    {0x480B70, "auto_scene", "scene_runtime_detach", GAME_MEMBER(scene_runtime_detach)},
-    {0x480BA0, "auto_scene", "SceneEntity_OnDestroyedReleaseLinks", GAME_MEMBER(SceneEntity_OnDestroyedReleaseLinks)},
+    {EXE_ROW(fn::scene::fn_47F6E0), "auto_scene", "function_47F6E0", GAME_CDECL(function_47F6E0)},
+    {EXE_ROW(fn::scene::fn_47FE80), "auto_scene", "function_47FE80", GAME_CDECL(function_47FE80)},
+    {EXE_ROW(fn::scene::Point3Array_SetAt), "auto_scene", "Point3Array_SetAt", GAME_MEMBER(Point3Array_SetAt)},
+    {EXE_ROW(fn::other::BSP_Point3Array_SetAtDirty), "auto_scene", "Point3Array_SetAtDirty", GAME_MEMBER(Point3Array_SetAtDirty)},
+    {EXE_ROW(fn::scene::fn_480890), "auto_scene", "function_480890", GAME_MEMBER(function_480890)},
+    {EXE_ROW(fn::scene::Point3PtrArray_InsertAtDirty), "auto_scene", "Point3PtrArray_InsertAtDirty", GAME_MEMBER(Point3PtrArray_InsertAtDirty)},
+    {EXE_ROW(fn::scene::Point3PtrArray_EraseAtDirty), "auto_scene", "Point3PtrArray_EraseAtDirty", GAME_MEMBER(Point3PtrArray_EraseAtDirty)},
+    {EXE_ROW(fn::scene::ScenePathRecord_Create), "auto_scene", "ScenePathRecord_Create", GAME_STDCALL(ScenePathRecord_Create)},
+    {EXE_ROW(fn::scene::ScenePathSource_GetWord174), "auto_scene", "ScenePathSource_GetWord174", GAME_MEMBER(ScenePathSource_GetWord174)},
+    {EXE_ROW(fn::other::BSP_TrafficWeights_Normalize_004809f0), "auto_scene", "TrafficWeights_Normalize", GAME_MEMBER(TrafficWeights_Normalize)},
+    {EXE_ROW(fn::scene::scene_runtime_detach), "auto_scene", "scene_runtime_detach", GAME_MEMBER(scene_runtime_detach)},
+    {EXE_ROW(fn::scene::SceneEntity_OnDestroyedReleaseLinks), "auto_scene", "SceneEntity_OnDestroyedReleaseLinks", GAME_MEMBER(SceneEntity_OnDestroyedReleaseLinks)},
 };
 extern "C" const x32::Fn k3a_00480860 = GAME_MEMBER(Point3Array_SetAtDirty); extern "C" void k3_00480860(x32::Cpu& c) { k3a_00480860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00480890 = GAME_MEMBER(function_480890); extern "C" void k3_00480890(x32::Cpu& c) { k3a_00480890(c); }   // K3 direct target

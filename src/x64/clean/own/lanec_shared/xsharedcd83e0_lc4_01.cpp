@@ -11,13 +11,13 @@ s32 function_CD83E0() {
 
 // CD83F0
 s32 function_CD83F0() {
-    exe::Mit_PoolAllocator_480_32_Construct(0x10902A8u);
+    exe::Mit_PoolAllocator_480_32_Construct(game::exe::var::data::data_10902A8);
     return exe::function_BF6FF5(kFunction_CE0EF0);
 }
 
 x32::Rep rows[] = {
-    {0xCD83E0, "lanec_shared", "function_CD83E0", GAME_STDCALL(function_CD83E0)},
-    {0xCD83F0, "lanec_shared", "function_CD83F0", GAME_STDCALL(function_CD83F0)},
+    {EXE_ROW(fn::shared::function_CD83E0), "lanec_shared", "function_CD83E0", GAME_STDCALL(function_CD83E0)},
+    {EXE_ROW(fn::shared::function_CD83F0), "lanec_shared", "function_CD83F0", GAME_STDCALL(function_CD83F0)},
 };
 const bool installed = install(rows);
 }  // namespace

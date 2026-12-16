@@ -15,12 +15,12 @@ void function_A04F60() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0xA04F60, "auto_ai", "function_A04F60", GAME_STDCALL(function_A04F60)},
+    {EXE_ROW(fn::AI::fn_A04F60), "auto_ai", "function_A04F60", GAME_STDCALL(function_A04F60)},
 };
 extern "C" const x32::Fn k3a_00A04F60 = GAME_STDCALL(function_A04F60); extern "C" void k3_00A04F60(x32::Cpu& c) { k3a_00A04F60(c); }   // K3 direct target
 const bool installed = install(rows);

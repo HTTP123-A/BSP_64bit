@@ -320,7 +320,7 @@ void MainMenuScreen_BindLayout(MainMenuScreen* self, GuiWidget* guiWidget) {
 void enter_5861B0(Cpu& c) { enterPrivate(c, 0, [&] { return MainMenuScreen_BindLayout(incoming<MainMenuScreen*>(c.ecx), incoming<GuiWidget*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5861B0, "auto_menu", "MainMenuScreen_BindLayout", enter_5861B0},
+    {s32(game::exe::fn::hud::BSP_MainMenuScreen_BindLayout), "auto_menu", "MainMenuScreen_BindLayout", enter_5861B0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -446,7 +446,7 @@ void cNetworkServer_AnswerLanProbes(BSP* self) {
                 local.field_C = local.field_188;
                 if (u8(value_180) == 170) {
                     local.field_34 = 153;
-                    call(imported(kImport_lstrcpynW), 0, {&local.field_36, 0xd23f4c, 32});
+                    call(imported(kImport_lstrcpynW), 0, {&local.field_36, s32(game::exe::var::rdata::rdata_D23F4C), 32});
                     const s32 value_840 = self->field_840;
                     local.field_76 = at<s32>(&local, 5);
                     const s32 value_844 = self->field_844;
@@ -488,16 +488,16 @@ void cNetworkServer_Update(BSP* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xA3C5E0, "auto_network", "NetworkConsoleSend_SendWorker", GAME_MEMBER(NetworkConsoleSend_SendWorker)},
-    {0xA3CAF0, "auto_network", "NetworkConsoleSend_ReceiveWorker", GAME_MEMBER(NetworkConsoleSend_ReceiveWorker)},
-    {0xA3CE60, "auto_network", "NetworkConsoleChannel_Construct", GAME_MEMBER(NetworkConsoleChannel_Construct)},
-    {0xA3CEC0, "auto_network", "NetworkConsoleSend_SendThreadEntry", GAME_STDCALL(NetworkConsoleSend_SendThreadEntry)},
-    {0xA3CEE0, "auto_network", "NetworkConsoleSend_ReceiveThreadEntry", GAME_STDCALL(NetworkConsoleSend_ReceiveThreadEntry)},
-    {0xA3D1A0, "auto_network", "NetworkConsoleSend_Destroy", GAME_MEMBER(NetworkConsoleSend_Destroy)},
-    {0xA3D280, "auto_network", "cNetworkServer_CloseSystemLink", GAME_MEMBER(cNetworkServer_CloseSystemLink)},
-    {0xA3D480, "auto_network", "cNetworkServer_Open", GAME_MEMBER(cNetworkServer_Open)},
-    {0xA3D540, "auto_network", "cNetworkServer_AnswerLanProbes", GAME_MEMBER(cNetworkServer_AnswerLanProbes)},
-    {0xA3D6F0, "auto_network", "cNetworkServer_Update", GAME_MEMBER(cNetworkServer_Update)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_SendWorker), "auto_network", "NetworkConsoleSend_SendWorker", GAME_MEMBER(NetworkConsoleSend_SendWorker)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_ReceiveWorker), "auto_network", "NetworkConsoleSend_ReceiveWorker", GAME_MEMBER(NetworkConsoleSend_ReceiveWorker)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_Construct), "auto_network", "NetworkConsoleChannel_Construct", GAME_MEMBER(NetworkConsoleChannel_Construct)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_SendThreadEntry), "auto_network", "NetworkConsoleSend_SendThreadEntry", GAME_STDCALL(NetworkConsoleSend_SendThreadEntry)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_ReceiveThreadEntry), "auto_network", "NetworkConsoleSend_ReceiveThreadEntry", GAME_STDCALL(NetworkConsoleSend_ReceiveThreadEntry)},
+    {EXE_ROW(fn::network::NetworkConsoleSend_Destroy), "auto_network", "NetworkConsoleSend_Destroy", GAME_MEMBER(NetworkConsoleSend_Destroy)},
+    {EXE_ROW(fn::network::cNetworkServer_CloseSystemLink), "auto_network", "cNetworkServer_CloseSystemLink", GAME_MEMBER(cNetworkServer_CloseSystemLink)},
+    {EXE_ROW(fn::network::BSP_cNetworkServer_Open), "auto_network", "cNetworkServer_Open", GAME_MEMBER(cNetworkServer_Open)},
+    {EXE_ROW(fn::network::BSP_cNetworkServer_AnswerLanProbes), "auto_network", "cNetworkServer_AnswerLanProbes", GAME_MEMBER(cNetworkServer_AnswerLanProbes)},
+    {EXE_ROW(fn::network::BSP_cNetworkServer_Update), "auto_network", "cNetworkServer_Update", GAME_MEMBER(cNetworkServer_Update)},
 };
 extern "C" const x32::Fn k3a_00A3C5E0 = GAME_MEMBER(NetworkConsoleSend_SendWorker); extern "C" void k3_00A3C5E0(x32::Cpu& c) { k3a_00A3C5E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3CAF0 = GAME_MEMBER(NetworkConsoleSend_ReceiveWorker); extern "C" void k3_00A3CAF0(x32::Cpu& c) { k3a_00A3CAF0(c); }   // K3 direct target

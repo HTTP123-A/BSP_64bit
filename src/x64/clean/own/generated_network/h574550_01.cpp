@@ -29,7 +29,7 @@ void SessionRecordVector_InsertN(SessionRecordVector* self, u32, SessionRecord* 
             const s32 value4 = s32(self->sessionRecord_8.address - addressOf(sessionRecord_4)) / 160;
             value3 = value4;
         }
-        if (u32(0x1999999 - value3) < arg3) exe::function_570B10();
+        if (u32(s32(maxItems(160)) - value3) < arg3) exe::function_570B10();
         s32 value5{};
         if (!sessionRecord_4) {
             value5 = 0;
@@ -60,7 +60,7 @@ void SessionRecordVector_InsertN(SessionRecordVector* self, u32, SessionRecord* 
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x1999999 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(160)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!sessionRecord_4) {
                 value12 = 0;
@@ -102,7 +102,7 @@ void SessionRecordVector_InsertN(SessionRecordVector* self, u32, SessionRecord* 
 }
 
 x32::Rep rows[] = {
-    {0x574550, "auto_network", "SessionRecordVector_InsertN", GAME_MEMBER(SessionRecordVector_InsertN)},
+    {EXE_ROW(fn::network::BSP_SessionRecordVector_InsertN), "auto_network", "SessionRecordVector_InsertN", GAME_MEMBER(SessionRecordVector_InsertN)},
 };
 extern "C" const x32::Fn k3a_00574550 = GAME_MEMBER(SessionRecordVector_InsertN); extern "C" void k3_00574550(x32::Cpu& c) { k3a_00574550(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -5,31 +5,31 @@
 #include "xmenua4cd30e_types.h"
 
 namespace game::xmenua4cd30e {
-constexpr u32 kImport_BinkClose_4 = 0xCE23CC;   // import
-constexpr u32 kImport_BinkCopyToBuffer_28 = 0xCE23A8;   // import
-constexpr u32 kImport_BinkDoFrame_4 = 0xCE23A4;   // import
-constexpr u32 kImport_BinkNextFrame_4 = 0xCE23AC;   // import
-constexpr u32 kTable_MovieDecoder = 0xD24E78;   // table of functions
-constexpr u32 kTable_MovieTextureBase = 0xD24ED8;   // table of functions
-constexpr u32 kText_Closing_movie_s = 0xD24E50;   // "Closing movie %s"
-inline u8& g_E12F34 = global<u8>(0xE12F34);
-inline u8& g_F8BC01 = global<u8>(0xF8BC01);
-inline Ref<Object_17>& g_F8D394 = global<Ref<Object_17>>(0xF8D394);
-inline Ref<Platform>& g_109CF04 = global<Ref<Platform>>(0x109CF04);
+constexpr u32 kImport_BinkClose_4 = game::exe::var::import::binkw32_BinkClose_4;   // import
+constexpr u32 kImport_BinkCopyToBuffer_28 = game::exe::var::import::binkw32_BinkCopyToBuffer_28;   // import
+constexpr u32 kImport_BinkDoFrame_4 = game::exe::var::import::binkw32_BinkDoFrame_4;   // import
+constexpr u32 kImport_BinkNextFrame_4 = game::exe::var::import::binkw32_BinkNextFrame_4;   // import
+constexpr u32 kTable_MovieDecoder = game::exe::var::rdata::movieDecoderVtable;   // table of functions
+constexpr u32 kTable_MovieTextureBase = game::exe::var::rdata::rdata_D24ED8;   // table of functions
+constexpr u32 kText_Closing_movie_s = game::exe::var::text::Closing_movie_s;   // "Closing movie %s"
+inline u8& g_E12F34 = global<u8>(game::exe::var::data::textCursorOff);
+inline u8& g_F8BC01 = global<u8>(game::exe::var::data::data_F8BC01);
+inline Ref<Object_17>& g_F8D394 = global<Ref<Object_17>>(game::exe::var::mission::renderer);
+inline Ref<Platform>& g_109CF04 = global<Ref<Platform>>(game::exe::var::application);
 namespace exe {
-inline MovieDecoder* MovieDecoder_ConstructState(Word self) { return callVia<MovieDecoder*>(k3_00A4CEE0, 0xA4CEE0, self); }
-inline s32 InputManager_Update(Word self, Word a1) { return call<s32>(0xA92C40, self, {a1}); }
-inline u8 KeyCharMap_Translate(Word self, Word a1) { return callVia<u8>(k3_00A96450, 0xA96450, self, {a1}); }
-inline s32 Platform_EnableAndClearTextInput(Word self, Word a1) { return callVia<s32>(k3_00A965A0, 0xA965A0, self, {a1}); }
-inline bool TextContext_AcceptsInputChar(Word self, Word a1) { return call<bool>(0xAB6D30, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2}); }
-inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, 0x425F40, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(0x4BEC00, self); }
-inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, 0x531030, self, {a1}); }
+inline MovieDecoder* MovieDecoder_ConstructState(Word self) { return callVia<MovieDecoder*>(k3_00A4CEE0, game::exe::fn::other::BSP_MovieDecoder_ConstructState, self); }
+inline s32 InputManager_Update(Word self, Word a1) { return call<s32>(game::exe::fn::input::update, self, {a1}); }
+inline u8 KeyCharMap_Translate(Word self, Word a1) { return callVia<u8>(k3_00A96450, game::exe::fn::other::BSP_KeyCharMap_Translate, self, {a1}); }
+inline s32 Platform_EnableAndClearTextInput(Word self, Word a1) { return callVia<s32>(k3_00A965A0, game::exe::fn::camera::BSP_Platform_EnableAndClearTextInput, self, {a1}); }
+inline bool TextContext_AcceptsInputChar(Word self, Word a1) { return call<bool>(game::exe::fn::camera::BSP_TextContext_AcceptsInputChar, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2}); }
+inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
+inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
 }
 }

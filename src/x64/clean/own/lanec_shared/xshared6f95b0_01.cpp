@@ -25,7 +25,7 @@ CommandClass* function_6F95B0(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -53,7 +53,7 @@ CommandClass* function_6F9600(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -81,7 +81,7 @@ CommandClass* function_6F9650(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -109,7 +109,7 @@ CommandClass* function_6F96A0(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -137,7 +137,7 @@ CommandClass* function_6F96F0(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -165,7 +165,7 @@ CommandClass* function_6F9740(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -193,7 +193,7 @@ CommandClass* function_6F9790(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -221,7 +221,7 @@ CommandClass* function_6F97E0(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -249,7 +249,7 @@ CommandClass* function_6F9830(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -277,7 +277,7 @@ CommandClass* function_6F9880(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -305,7 +305,7 @@ CommandClass* function_6F98D0(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -333,7 +333,7 @@ CommandClass* function_6F9920(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -361,7 +361,7 @@ CommandClass* function_6F9970(CommandClass* self, u32 arg1) {
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_2);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_2);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -445,10 +445,10 @@ void enter_6FCAD0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x6E2A20u, 0x6FCAD8u);  // BombProjectile_Destruct
+    enter(c, entry - 4, game::exe::fn::weapons::BSP_BombProjectile_Destruct, game::exe::fn::shared::fn_6FCAD0 + 0x8);  // BombProjectile_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at6FCAE8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x6FCAE5u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_6FCAD0 + 0x15);  // _free_00bf6989
 at6FCAE8:
     eax = esi;
     esi = word4;
@@ -464,31 +464,31 @@ DepthCharge* function_6FCC20(DepthCharge* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6F95B0, "lanec_shared", "function_6F95B0", GAME_MEMBER(function_6F95B0)},
-    {0x6F9600, "lanec_shared", "function_6F9600", GAME_MEMBER(function_6F9600)},
-    {0x6F9650, "lanec_shared", "function_6F9650", GAME_MEMBER(function_6F9650)},
-    {0x6F96A0, "lanec_shared", "function_6F96A0", GAME_MEMBER(function_6F96A0)},
-    {0x6F96F0, "lanec_shared", "function_6F96F0", GAME_MEMBER(function_6F96F0)},
-    {0x6F9740, "lanec_shared", "function_6F9740", GAME_MEMBER(function_6F9740)},
-    {0x6F9790, "lanec_shared", "function_6F9790", GAME_MEMBER(function_6F9790)},
-    {0x6F97E0, "lanec_shared", "function_6F97E0", GAME_MEMBER(function_6F97E0)},
-    {0x6F9830, "lanec_shared", "function_6F9830", GAME_MEMBER(function_6F9830)},
-    {0x6F9880, "lanec_shared", "function_6F9880", GAME_MEMBER(function_6F9880)},
-    {0x6F98D0, "lanec_shared", "function_6F98D0", GAME_MEMBER(function_6F98D0)},
-    {0x6F9920, "lanec_shared", "function_6F9920", GAME_MEMBER(function_6F9920)},
-    {0x6F9970, "lanec_shared", "function_6F9970", GAME_MEMBER(function_6F9970)},
-    {0x6F9AA0, "lanec_shared", "function_6F9AA0", GAME_STDCALL(function_6F9AA0)},
-    {0x6F9D30, "lanec_shared", "ReturnZero_NoStackArguments", GAME_STDCALL(ReturnZero_NoStackArguments)},
-    {0x6FB370, "lanec_shared", "CruiserClass_ReconCategory4", GAME_STDCALL(CruiserClass_ReconCategory4)},
-    {0x6FB390, "lanec_shared", "function_6FB390", GAME_MEMBER(function_6FB390)},
-    {0x6FB3A0, "lanec_shared", "function_6FB3A0", GAME_MEMBER(function_6FB3A0)},
-    {0x6FB3B0, "lanec_shared", "function_6FB3B0", GAME_MEMBER(function_6FB3B0)},
-    {0x6FB3C0, "lanec_shared", "function_6FB3C0", GAME_MEMBER(function_6FB3C0)},
-    {0x6FB680, "lanec_shared", "UnitDebugInspector_OnTargetGone", GAME_MEMBER(UnitDebugInspector_OnTargetGone)},
-    {0x6FB8C0, "lanec_shared", "function_6FB8C0", GAME_MEMBER(function_6FB8C0)},
-    {0x6FBCC0, "lanec_shared", "function_6FBCC0", GAME_MEMBER(function_6FBCC0)},
-    {0x6FCAD0, "lanec_shared", "sub_6FCAD0", enter_6FCAD0},
-    {0x6FCC20, "lanec_shared", "function_6FCC20", GAME_MEMBER(function_6FCC20)},
+    {EXE_ROW(fn::shared::function_6F95B0), "lanec_shared", "function_6F95B0", GAME_MEMBER(function_6F95B0)},
+    {EXE_ROW(fn::shared::function_6F9600), "lanec_shared", "function_6F9600", GAME_MEMBER(function_6F9600)},
+    {EXE_ROW(fn::shared::function_6F9650), "lanec_shared", "function_6F9650", GAME_MEMBER(function_6F9650)},
+    {EXE_ROW(fn::shared::function_6F96A0), "lanec_shared", "function_6F96A0", GAME_MEMBER(function_6F96A0)},
+    {EXE_ROW(fn::shared::function_6F96F0), "lanec_shared", "function_6F96F0", GAME_MEMBER(function_6F96F0)},
+    {EXE_ROW(fn::shared::function_6F9740), "lanec_shared", "function_6F9740", GAME_MEMBER(function_6F9740)},
+    {EXE_ROW(fn::shared::function_6F9790), "lanec_shared", "function_6F9790", GAME_MEMBER(function_6F9790)},
+    {EXE_ROW(fn::shared::function_6F97E0), "lanec_shared", "function_6F97E0", GAME_MEMBER(function_6F97E0)},
+    {EXE_ROW(fn::shared::function_6F9830), "lanec_shared", "function_6F9830", GAME_MEMBER(function_6F9830)},
+    {EXE_ROW(fn::shared::function_6F9880), "lanec_shared", "function_6F9880", GAME_MEMBER(function_6F9880)},
+    {EXE_ROW(fn::shared::function_6F98D0), "lanec_shared", "function_6F98D0", GAME_MEMBER(function_6F98D0)},
+    {EXE_ROW(fn::shared::function_6F9920), "lanec_shared", "function_6F9920", GAME_MEMBER(function_6F9920)},
+    {EXE_ROW(fn::shared::function_6F9970), "lanec_shared", "function_6F9970", GAME_MEMBER(function_6F9970)},
+    {EXE_ROW(fn::shared::function_6F9AA0), "lanec_shared", "function_6F9AA0", GAME_STDCALL(function_6F9AA0)},
+    {EXE_ROW(fn::shared::ReturnZero_NoStackArguments), "lanec_shared", "ReturnZero_NoStackArguments", GAME_STDCALL(ReturnZero_NoStackArguments)},
+    {EXE_ROW(fn::shared::CruiserClass_ReconCategory4), "lanec_shared", "CruiserClass_ReconCategory4", GAME_STDCALL(CruiserClass_ReconCategory4)},
+    {EXE_ROW(fn::shared::function_6FB390), "lanec_shared", "function_6FB390", GAME_MEMBER(function_6FB390)},
+    {EXE_ROW(fn::shared::function_6FB3A0), "lanec_shared", "function_6FB3A0", GAME_MEMBER(function_6FB3A0)},
+    {EXE_ROW(fn::shared::function_6FB3B0), "lanec_shared", "function_6FB3B0", GAME_MEMBER(function_6FB3B0)},
+    {EXE_ROW(fn::shared::function_6FB3C0), "lanec_shared", "function_6FB3C0", GAME_MEMBER(function_6FB3C0)},
+    {EXE_ROW(fn::shared::UnitDebugInspector_OnTargetGone), "lanec_shared", "UnitDebugInspector_OnTargetGone", GAME_MEMBER(UnitDebugInspector_OnTargetGone)},
+    {EXE_ROW(fn::shared::function_6FB8C0), "lanec_shared", "function_6FB8C0", GAME_MEMBER(function_6FB8C0)},
+    {EXE_ROW(fn::shared::function_6FBCC0), "lanec_shared", "function_6FBCC0", GAME_MEMBER(function_6FBCC0)},
+    {s32(game::exe::fn::shared::fn_6FCAD0), "lanec_shared", "sub_6FCAD0", enter_6FCAD0},
+    {EXE_ROW(fn::shared::function_6FCC20), "lanec_shared", "function_6FCC20", GAME_MEMBER(function_6FCC20)},
 };
 const bool installed = install(rows);
 }  // namespace

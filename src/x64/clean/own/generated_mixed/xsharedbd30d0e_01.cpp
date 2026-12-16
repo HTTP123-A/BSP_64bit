@@ -7,7 +7,7 @@ namespace game::xsharedbd30d0e {
 namespace {
 // BD30D0
 void RandomThreads_Shutdown() {
-    exe::CriticalSection_DestroyOwned(0x1090AC0u);
+    exe::CriticalSection_DestroyOwned(game::exe::var::data::data_1090AC0);
 }
 
 // BD30F0
@@ -124,18 +124,18 @@ void FrameJobPool_UnwindBase(FrameJobPool* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBD30D0, "auto_mixed", "RandomThreads_Shutdown", GAME_STDCALL(RandomThreads_Shutdown)},
-    {0xBD30F0, "auto_mixed", "RefCounted_DestroyBase", GAME_MEMBER(RefCounted_DestroyBase)},
-    {0xBD5680, "auto_mixed", "TaggedValue_Equals", GAME_MEMBER(TaggedValue_Equals)},
-    {0xBDCB30, "auto_mixed", "FileBlock_Destroy", GAME_MEMBER(FileBlock_Destroy)},
-    {0xBE0A30, "auto_mixed", "FileBlock_Construct", GAME_MEMBER(FileBlock_Construct)},
-    {0xBE2700, "auto_mixed", "AllocationStats_ReadZeroedBudget", GAME_STDCALL(AllocationStats_ReadZeroedBudget)},
-    {0xBE2720, "auto_mixed", "AllocationStats_ReadZeroedBudgetVariant", GAME_STDCALL(AllocationStats_ReadZeroedBudgetVariant)},
-    {0xBE2900, "auto_mixed", "AllocationStats_Construct", GAME_MEMBER(AllocationStats_Construct)},
-    {0xBE2AC0, "auto_mixed", "WindowPlatformBase_Construct", GAME_MEMBER(WindowPlatformBase_Construct)},
-    {0xBE2B10, "auto_mixed", "WindowPlatformBase_Destroy", GAME_MEMBER(WindowPlatformBase_Destroy)},
-    {0xBE2BA0, "auto_mixed", "FrameJobPool_ThreadEntry", GAME_STDCALL(FrameJobPool_ThreadEntry)},
-    {0xBE2C30, "auto_mixed", "FrameJobPool_UnwindBase", GAME_MEMBER(FrameJobPool_UnwindBase)},
+    {EXE_ROW(fn::app::BSP_RandomThreads_Shutdown), "auto_mixed", "RandomThreads_Shutdown", GAME_STDCALL(RandomThreads_Shutdown)},
+    {EXE_ROW(fn::counted::end), "auto_mixed", "RefCounted_DestroyBase", GAME_MEMBER(RefCounted_DestroyBase)},
+    {EXE_ROW(fn::taggedValue::equals), "auto_mixed", "TaggedValue_Equals", GAME_MEMBER(TaggedValue_Equals)},
+    {EXE_ROW(fn::other::BSP_FileBlock_Destroy), "auto_mixed", "FileBlock_Destroy", GAME_MEMBER(FileBlock_Destroy)},
+    {EXE_ROW(fn::other::BSP_FileBlock_Construct), "auto_mixed", "FileBlock_Construct", GAME_MEMBER(FileBlock_Construct)},
+    {EXE_ROW(fn::mixed::AllocationStats_ReadZeroedBudget), "auto_mixed", "AllocationStats_ReadZeroedBudget", GAME_STDCALL(AllocationStats_ReadZeroedBudget)},
+    {EXE_ROW(fn::mixed::AllocationStats_ReadZeroedBudgetVariant), "auto_mixed", "AllocationStats_ReadZeroedBudgetVariant", GAME_STDCALL(AllocationStats_ReadZeroedBudgetVariant)},
+    {EXE_ROW(fn::other::BSP_AllocationStats_Construct), "auto_mixed", "AllocationStats_Construct", GAME_MEMBER(AllocationStats_Construct)},
+    {EXE_ROW(fn::other::BSP_WindowPlatformBase_Construct), "auto_mixed", "WindowPlatformBase_Construct", GAME_MEMBER(WindowPlatformBase_Construct)},
+    {EXE_ROW(fn::other::BSP_WindowPlatformBase_Destroy), "auto_mixed", "WindowPlatformBase_Destroy", GAME_MEMBER(WindowPlatformBase_Destroy)},
+    {EXE_ROW(fn::app::BSP_FrameJobPool_ThreadEntry), "auto_mixed", "FrameJobPool_ThreadEntry", GAME_STDCALL(FrameJobPool_ThreadEntry)},
+    {EXE_ROW(fn::mixed::FrameJobPool_UnwindBase), "auto_mixed", "FrameJobPool_UnwindBase", GAME_MEMBER(FrameJobPool_UnwindBase)},
 };
 extern "C" const x32::Fn k3a_00BD5680 = GAME_MEMBER(TaggedValue_Equals); extern "C" void k3_00BD5680(x32::Cpu& c) { k3a_00BD5680(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BDCB30 = GAME_MEMBER(FileBlock_Destroy); extern "C" void k3_00BDCB30(x32::Cpu& c) { k3a_00BDCB30(c); }   // K3 direct target

@@ -166,7 +166,7 @@ void UnitInstance_SpawnSinkingWreckDebris(UnitInstance* self, Object_2* object, 
 }
 
 x32::Rep rows[] = {
-    {0x935540, "auto_effects", "UnitInstance_SpawnSinkingWreckDebris", GAME_REGISTERS(UnitInstance_SpawnSinkingWreckDebris)},
+    {EXE_ROW(fn::ships::BSP_UnitInstance_SpawnSinkingWreckDebris), "auto_effects", "UnitInstance_SpawnSinkingWreckDebris", GAME_REGISTERS(UnitInstance_SpawnSinkingWreckDebris)},
 };
 const bool installed = install(rows);
 }  // namespace

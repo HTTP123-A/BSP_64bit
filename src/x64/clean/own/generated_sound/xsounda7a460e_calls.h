@@ -7,7 +7,7 @@
 namespace game::xsounda7a460e {
 
 namespace exe {
-inline s32 SoundManager_DirtyClassEntries(Word self, Word a1) { return callVia<s32>(k3_00A7A3F0, 0xA7A3F0, self, {a1}); }
-inline s32 function_C2DDEE(Word a1, Word a2) { return call<s32>(0xC2DDEE, 0, {a1, a2}); }
+inline s32 SoundManager_DirtyClassEntries(Word self, Word a1) { return callVia<s32>(k3_00A7A3F0, game::exe::fn::sound::BSP_SoundManager_DirtyClassEntries, self, {a1}); }
+inline s32 function_C2DDEE(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DDEE, 0, {a1, a2}); }
 }
 }

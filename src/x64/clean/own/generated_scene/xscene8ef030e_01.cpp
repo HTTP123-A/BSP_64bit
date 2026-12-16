@@ -195,18 +195,18 @@ SceneProperty* SceneProperty_ConstructType10RawStorage(SceneProperty* self, s32 
 }
 
 x32::Rep rows[] = {
-    {0x8EF030, "auto_scene", "ScenePropertyReader_Destruct", GAME_MEMBER(ScenePropertyReader_Destruct)},
-    {0x8EF080, "auto_scene", "function_8EF080", GAME_MEMBER(function_8EF080)},
-    {0x8EF140, "auto_scene", "ScenePropertyRecord_ConstructType0", GAME_MEMBER(ScenePropertyRecord_ConstructType0)},
-    {0x8EF170, "auto_scene", "SceneFloatProperty_Construct", GAME_MEMBER(SceneFloatProperty_Construct)},
-    {0x8EF1B0, "auto_scene", "SceneProperty_ConstructType2StringRawStorage", GAME_MEMBER(SceneProperty_ConstructType2StringRawStorage)},
-    {0x8EF1F0, "auto_scene", "ScenePropertyRecord_ConstructType3Byte", GAME_MEMBER(ScenePropertyRecord_ConstructType3Byte)},
-    {0x8EF230, "auto_scene", "SceneProperty_ConstructType4RawStorage", GAME_MEMBER(SceneProperty_ConstructType4RawStorage)},
-    {0x8EF270, "auto_scene", "SceneProperty_ConstructType7RawStorage", GAME_MEMBER(SceneProperty_ConstructType7RawStorage)},
-    {0x8EF2B0, "auto_scene", "SceneProperty_ConstructType5RawStorage", GAME_MEMBER(SceneProperty_ConstructType5RawStorage)},
-    {0x8EF2F0, "auto_scene", "SceneProperty_ConstructType8RawStorage", GAME_MEMBER(SceneProperty_ConstructType8RawStorage)},
-    {0x8EF360, "auto_scene", "SceneProperty_ConstructFourByteArrayRawStorage", GAME_MEMBER(SceneProperty_ConstructFourByteArrayRawStorage)},
-    {0x8EF3E0, "auto_scene", "SceneProperty_ConstructType10RawStorage", GAME_MEMBER(SceneProperty_ConstructType10RawStorage)},
+    {EXE_ROW(fn::scene::ScenePropertyReader_Destruct), "auto_scene", "ScenePropertyReader_Destruct", GAME_MEMBER(ScenePropertyReader_Destruct)},
+    {EXE_ROW(fn::scene::function_8EF080), "auto_scene", "function_8EF080", GAME_MEMBER(function_8EF080)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyRecord_ConstructType0), "auto_scene", "ScenePropertyRecord_ConstructType0", GAME_MEMBER(ScenePropertyRecord_ConstructType0)},
+    {EXE_ROW(fn::other::BSP_SceneFloatProperty_Construct), "auto_scene", "SceneFloatProperty_Construct", GAME_MEMBER(SceneFloatProperty_Construct)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ConstructType2StringRawStorage), "auto_scene", "SceneProperty_ConstructType2StringRawStorage", GAME_MEMBER(SceneProperty_ConstructType2StringRawStorage)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyRecord_ConstructType3Byte), "auto_scene", "ScenePropertyRecord_ConstructType3Byte", GAME_MEMBER(ScenePropertyRecord_ConstructType3Byte)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ConstructType4RawStorage), "auto_scene", "SceneProperty_ConstructType4RawStorage", GAME_MEMBER(SceneProperty_ConstructType4RawStorage)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ConstructType7RawStorage), "auto_scene", "SceneProperty_ConstructType7RawStorage", GAME_MEMBER(SceneProperty_ConstructType7RawStorage)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ConstructType5RawStorage), "auto_scene", "SceneProperty_ConstructType5RawStorage", GAME_MEMBER(SceneProperty_ConstructType5RawStorage)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ConstructType8RawStorage), "auto_scene", "SceneProperty_ConstructType8RawStorage", GAME_MEMBER(SceneProperty_ConstructType8RawStorage)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ConstructFourByteArrayRawStora), "auto_scene", "SceneProperty_ConstructFourByteArrayRawStorage", GAME_MEMBER(SceneProperty_ConstructFourByteArrayRawStorage)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ConstructType10RawStorage), "auto_scene", "SceneProperty_ConstructType10RawStorage", GAME_MEMBER(SceneProperty_ConstructType10RawStorage)},
 };
 extern "C" const x32::Fn k3a_008EF1B0 = GAME_MEMBER(SceneProperty_ConstructType2StringRawStorage); extern "C" void k3_008EF1B0(x32::Cpu& c) { k3a_008EF1B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008EF2B0 = GAME_MEMBER(SceneProperty_ConstructType5RawStorage); extern "C" void k3_008EF2B0(x32::Cpu& c) { k3a_008EF2B0(c); }   // K3 direct target

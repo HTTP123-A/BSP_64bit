@@ -21,8 +21,8 @@ BombProjectile* function_6E2760(BombProjectile* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6E2750, "auto_weapons", "function_6E2750", GAME_MEMBER(function_6E2750)},
-    {0x6E2760, "auto_weapons", "function_6E2760", GAME_MEMBER(function_6E2760)},
+    {EXE_ROW(fn::weapons::function_6E2750), "auto_weapons", "function_6E2750", GAME_MEMBER(function_6E2750)},
+    {EXE_ROW(fn::weapons::function_6E2760), "auto_weapons", "function_6E2760", GAME_MEMBER(function_6E2760)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xsceneadc4d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneadc4d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsceneadc4d0 {
@@ -178,7 +179,7 @@ atAE6B45:
     esi -= 0x30u;
     word14 = esi;
     ecx = esi + ebp;
-    enter(c, entry - 0x14, 0xAE6840u, 0xAE6B51u);  // FoliageTypeRecord_Assign
+    enter(c, entry - 0x14, game::exe::fn::ocean::BSP_FoliageTypeRecord_Assign, game::exe::fn::shared::fn_AE6B10 + 0x41);  // FoliageTypeRecord_Assign
     if (esi != edi) goto atAE6B45;
 atAE6B55:
     edi = word10;
@@ -190,19 +191,21 @@ atAE6B55:
 }
 
 x32::Rep rows[] = {
-    {0xADC4D0, "lanec_scene", "function_ADC4D0", GAME_STDCALL(function_ADC4D0)},
-    {0xADD160, "lanec_scene", "function_ADD160", GAME_MEMBER(function_ADD160)},
-    {0xADEB40, "lanec_scene", "Vector3f_TripleProduct", GAME_STDCALL(Vector3f_TripleProduct)},
-    {0xADFA60, "lanec_scene", "function_ADFA60", GAME_STDCALL(function_ADFA60)},
-    {0xADFB00, "lanec_scene", "TerrainBlock_MinHeight", GAME_STDCALL(TerrainBlock_MinHeight)},
-    {0xADFB10, "lanec_scene", "TerrainBlock_MaxHeight", GAME_STDCALL(TerrainBlock_MaxHeight)},
-    {0xADFC90, "lanec_scene", "function_ADFC90", GAME_MEMBER(function_ADFC90)},
-    {0xAE0200, "lanec_scene", "function_AE0200", GAME_MEMBER(function_AE0200)},
-    {0xAE0390, "lanec_scene", "TerrainBlockU8_WriteChunk", GAME_MEMBER(TerrainBlockU8_WriteChunk)},
-    {0xAE0750, "lanec_scene", "ShadowEntry_Return_AE0750", GAME_STDCALL(ShadowEntry_Return_AE0750)},
-    {0xAE2CA0, "lanec_scene", "ShadowEntry_Return_AE2CA0", GAME_STDCALL(ShadowEntry_Return_AE2CA0)},
-    {0xAE6B10, "lanec_scene", "sub_AE6B10", enter_AE6B10},
+    {EXE_ROW(fn::scene::function_ADC4D0), "lanec_scene", "function_ADC4D0", GAME_STDCALL(function_ADC4D0)},
+    {EXE_ROW(fn::scene::function_ADD160), "lanec_scene", "function_ADD160", GAME_MEMBER(function_ADD160)},
+    {EXE_ROW(fn::scene::Vector3f_TripleProduct), "lanec_scene", "Vector3f_TripleProduct", GAME_STDCALL(Vector3f_TripleProduct)},
+    {EXE_ROW(fn::scene::function_ADFA60), "lanec_scene", "function_ADFA60", GAME_STDCALL(function_ADFA60)},
+    {EXE_ROW(fn::scene::TerrainBlock_MinHeight_ADFB00), "lanec_scene", "TerrainBlock_MinHeight", GAME_STDCALL(TerrainBlock_MinHeight)},
+    {EXE_ROW(fn::scene::TerrainBlock_MaxHeight_ADFB10), "lanec_scene", "TerrainBlock_MaxHeight", GAME_STDCALL(TerrainBlock_MaxHeight)},
+    {EXE_ROW(fn::scene::function_ADFC90), "lanec_scene", "function_ADFC90", GAME_MEMBER(function_ADFC90)},
+    {EXE_ROW(fn::scene::function_AE0200), "lanec_scene", "function_AE0200", GAME_MEMBER(function_AE0200)},
+    {EXE_ROW(fn::scene::TerrainBlockU8_WriteChunk), "lanec_scene", "TerrainBlockU8_WriteChunk", GAME_MEMBER(TerrainBlockU8_WriteChunk)},
+    {EXE_ROW(fn::render::BSP_ShadowEntry_Return_00ae0750), "lanec_scene", "ShadowEntry_Return_AE0750", GAME_STDCALL(ShadowEntry_Return_AE0750)},
+    {EXE_ROW(fn::render::BSP_ShadowEntry_Return_00ae2ca0), "lanec_scene", "ShadowEntry_Return_AE2CA0", GAME_STDCALL(ShadowEntry_Return_AE2CA0)},
+    {s32(game::exe::fn::shared::fn_AE6B10), "lanec_scene", "sub_AE6B10", enter_AE6B10},
 };
+extern "C" const x32::Fn k3a_00AE0750 = GAME_STDCALL(ShadowEntry_Return_AE0750); extern "C" void k3_00AE0750(x32::Cpu& c) { k3a_00AE0750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE2CA0 = GAME_STDCALL(ShadowEntry_Return_AE2CA0); extern "C" void k3_00AE2CA0(x32::Cpu& c) { k3a_00AE2CA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

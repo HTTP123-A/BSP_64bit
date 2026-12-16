@@ -1,6 +1,7 @@
 // xscript839640_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript839640_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript839640 {
@@ -165,10 +166,10 @@ void enter_847610(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x846A80u, 0x847618u);  // Shipyard_Destruct
+    enter(c, entry - 4, game::exe::fn::ships::BSP_Shipyard_Destruct, game::exe::fn::shared::fn_847610 + 0x8);  // Shipyard_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at847628;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x847625u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_847610 + 0x15);  // _free_00bf6989
 at847628:
     eax = esi;
     esi = word4;
@@ -276,7 +277,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
         value = 0u;
     } while (false);
     do {
-        if (self->entity_0[21].get() == pointer<Entity>(0xE08F68)) {
+        if (self->entity_0[21].get() == pointer<Entity>(game::exe::var::ai::moveOrder)) {
             entityPose_224 = exe::CommandTarget_ResolveObject(as<CommandTarget>(self->items_58));
             value = (value & 0xFF00FFFFu) | 0x10000u;
             if (entityPose_224 == self->entityPose_224.get()) break;
@@ -305,7 +306,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             exe::WeaponDirector_RaiseCommandStage(self, value3);
             break;
         }
-        if (self->entity_0[21].get() == pointer<Entity>(0xE08F68) && s32(self->items_58[1]) != 0 && !self->entity_0[18]) {
+        if (self->entity_0[21].get() == pointer<Entity>(game::exe::var::ai::moveOrder) && s32(self->items_58[1]) != 0 && !self->entity_0[18]) {
             if (entityPose_3D0->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_3D0, value2);
             const float x_FC = entityPose_3D0->field_FC;
             local.field_0 = entityPose_3D0->field_104;
@@ -323,7 +324,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             }
         }
     } while (false);
-    if (self->entity_0[21].get() == pointer<Entity>(0xE08F88)) exe::WeaponDirector_RaiseCommandStage(self, 1);
+    if (self->entity_0[21].get() == pointer<Entity>(game::exe::var::ai::patrol)) exe::WeaponDirector_RaiseCommandStage(self, 1);
     auto* filledSlotCount = exe::WeaponDirector_FilledSlotCount(self);
     if (s32(addressOf(filledSlotCount)) > 1 && s32(self->entity_0[18].address) < 1) {
         const s32 result = callVirtual<s32>(self->entity_0[21].get(), 3 /* SetName */);
@@ -333,7 +334,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             auto* entity_0 = self->entity_0[value4].get();
             if (entity_0) {
                 const s32 result2 = callVirtual<s32>(entity_0, 3 /* SetName */);
-                if (result2 == 1 || result2 == 2 || entity_0 == pointer<Entity>(0xE08F68)) {
+                if (result2 == 1 || result2 == 2 || entity_0 == pointer<Entity>(game::exe::var::ai::moveOrder)) {
                     auto* commandTarget = as<CommandTarget>(advance(self, s32(addressOf(object)) * 28 + 88));
                     auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
                     if (resolveObject) {
@@ -366,7 +367,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             }
         }
     }
-    if (s32(self->entity_0[18].address) < 2 && self->entity_0[21].get() == pointer<Entity>(0xE08F80) && self->field_1A4) {
+    if (s32(self->entity_0[18].address) < 2 && self->entity_0[21].get() == pointer<Entity>(game::exe::var::ai::followPath) && self->field_1A4) {
         math.field_0 = self->entityPose_224->field_35C->field_26C * 1.2f;
         float maxFloatByRef = exe::Math_MaxFloatByRef(&math, &exe::GameTuning_GetSingleton(0)->field_370);
         s32 value_1AC = self->entityPose_224->entityPose_3D0->field_1AC;
@@ -389,7 +390,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             z &= 0xFFFFFF00u;
         } while (false);
         const float result4 = callVirtualFloat(self->entityPose_224->entityPose_3D0.get(), 20);
-        if (exe::EntityCommand_PathCursorFollowStep(exe::WeaponDirector_CommandPathCursor(self, 0), &local, maxFloatByRef, z, result4, 0x3ecccccd, 0)) {
+        if (exe::EntityCommand_PathCursorFollowStep(exe::WeaponDirector_CommandPathCursor(self, 0), &local, maxFloatByRef, z, result4, s32(floatBits(0.4f)), 0)) {
             exe::WeaponDirector_RaiseCommandStage(self, 2);
             exe::NativeString_Assign(&math, kText_finished);
             auto* entityPose_2244 = self->entityPose_224.get();
@@ -419,7 +420,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
         if (self->entity_0[18].get() == pointer<Entity>(0x2) && s32(addressOf(exe::WeaponDirector_FilledSlotCount(self))) <= 1) {
             if (at<u8>(self->entity_0[14], 60) == 0) {
                 auto* entity_02 = self->entity_0[21].get();
-                if (entity_02 != pointer<Entity>(0xE08F90) && entity_02 != pointer<Entity>(0xE08F98) && entity_02 != pointer<Entity>(0xE08FA0)) {
+                if (entity_02 != pointer<Entity>(game::exe::var::ai::returnToMap) && entity_02 != pointer<Entity>(game::exe::var::returnToBaseOrder) && entity_02 != pointer<Entity>(game::exe::var::ship::moveCommand)) {
                     value = (value & 0xFFFF00FFu) | 0x100u;
                     break;
                 }
@@ -470,32 +471,36 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
 }
 
 x32::Rep rows[] = {
-    {0x839640, "lanec_script", "STL_CopyBackwardSettingsKeyedStrings", GAME_CDECL(STL_CopyBackwardSettingsKeyedStrings)},
-    {0x839AB0, "lanec_script", "STL_CopyBackwardSettingsRecords30", GAME_CDECL(STL_CopyBackwardSettingsRecords30)},
-    {0x8429D0, "lanec_script", "function_8429D0", GAME_STDCALL(function_8429D0)},
-    {0x8434C0, "lanec_script", "function_8434C0", GAME_STDCALL(function_8434C0)},
-    {0x844610, "lanec_script", "Shipyard_CountAvailableOfClass", GAME_MEMBER(Shipyard_CountAvailableOfClass)},
-    {0x846B40, "lanec_script", "function_846B40", GAME_STDCALL(function_846B40)},
-    {0x846B50, "lanec_script", "function_846B50", GAME_STDCALL(function_846B50)},
-    {0x846B60, "lanec_script", "function_846B60", GAME_STDCALL(function_846B60)},
-    {0x846B70, "lanec_script", "shipyard_empty_slot95", GAME_STDCALL(shipyard_empty_slot95)},
-    {0x846B80, "lanec_script", "shipyard_empty_slot96", GAME_STDCALL(shipyard_empty_slot96)},
-    {0x846B90, "lanec_script", "function_846B90", GAME_STDCALL(function_846B90)},
-    {0x8473F0, "lanec_script", "STL_CopyShipyardSlots", GAME_CDECL(STL_CopyShipyardSlots)},
-    {0x847480, "lanec_script", "STL_CopyBackwardShipyardSlots", GAME_CDECL(STL_CopyBackwardShipyardSlots)},
-    {0x847610, "lanec_script", "sub_847610", enter_847610},
-    {0x847BD0, "lanec_script", "STL_UncheckedCopyBackwardShipyardSlots", GAME_CDECL(STL_UncheckedCopyBackwardShipyardSlots)},
-    {0x847E20, "lanec_script", "STL_UncheckedCopyShipyardSlots", GAME_CDECL(STL_UncheckedCopyShipyardSlots)},
-    {0x849070, "lanec_script", "STL_CopyBackwardShipyardStock", GAME_CDECL(STL_CopyBackwardShipyardStock)},
-    {0x84C4E0, "lanec_script", "STGun_FireIfReady", GAME_MEMBER(STGun_FireIfReady)},
-    {0x84C990, "lanec_script", "small_recon_plane_class_recon_category", GAME_STDCALL(small_recon_plane_class_recon_category)},
-    {0x84C9B0, "lanec_script", "function_84C9B0", GAME_MEMBER(function_84C9B0)},
-    {0x84C9C0, "lanec_script", "function_84C9C0", GAME_MEMBER(function_84C9C0)},
-    {0x84C9D0, "lanec_script", "function_84C9D0", GAME_MEMBER(function_84C9D0)},
-    {0x84C9E0, "lanec_script", "function_84C9E0", GAME_MEMBER(function_84C9E0)},
-    {0x84D910, "lanec_script", "PlaneSquadronCommandBlock_AllowsCategory24", GAME_STDCALL(PlaneSquadronCommandBlock_AllowsCategory24)},
-    {0x84E010, "lanec_script", "PlaneSquadronCommandBlock_Step", GAME_MEMBER(PlaneSquadronCommandBlock_Step)},
+    {EXE_ROW(fn::other::STL_CopyBackwardSettingsKeyedStrings_00839640), "lanec_script", "STL_CopyBackwardSettingsKeyedStrings", GAME_CDECL(STL_CopyBackwardSettingsKeyedStrings)},
+    {EXE_ROW(fn::script::STL_CopyBackwardSettingsRecords30), "lanec_script", "STL_CopyBackwardSettingsRecords30", GAME_CDECL(STL_CopyBackwardSettingsRecords30)},
+    {EXE_ROW(fn::script::function_8429D0), "lanec_script", "function_8429D0", GAME_STDCALL(function_8429D0)},
+    {EXE_ROW(fn::script::function_8434C0), "lanec_script", "function_8434C0", GAME_STDCALL(function_8434C0)},
+    {EXE_ROW(fn::ships::BSP_Shipyard_CountAvailableOfClass), "lanec_script", "Shipyard_CountAvailableOfClass", GAME_MEMBER(Shipyard_CountAvailableOfClass)},
+    {EXE_ROW(fn::script::function_846B40), "lanec_script", "function_846B40", GAME_STDCALL(function_846B40)},
+    {EXE_ROW(fn::script::function_846B50), "lanec_script", "function_846B50", GAME_STDCALL(function_846B50)},
+    {EXE_ROW(fn::script::function_846B60), "lanec_script", "function_846B60", GAME_STDCALL(function_846B60)},
+    {EXE_ROW(fn::script::shipyard_empty_slot95), "lanec_script", "shipyard_empty_slot95", GAME_STDCALL(shipyard_empty_slot95)},
+    {EXE_ROW(fn::script::shipyard_empty_slot96), "lanec_script", "shipyard_empty_slot96", GAME_STDCALL(shipyard_empty_slot96)},
+    {EXE_ROW(fn::script::function_846B90), "lanec_script", "function_846B90", GAME_STDCALL(function_846B90)},
+    {EXE_ROW(fn::ships::STL_CopyShipyardSlots_008473F0), "lanec_script", "STL_CopyShipyardSlots", GAME_CDECL(STL_CopyShipyardSlots)},
+    {EXE_ROW(fn::ships::STL_CopyBackwardShipyardSlots_00847480), "lanec_script", "STL_CopyBackwardShipyardSlots", GAME_CDECL(STL_CopyBackwardShipyardSlots)},
+    {s32(game::exe::fn::shared::fn_847610), "lanec_script", "sub_847610", enter_847610},
+    {EXE_ROW(fn::script::STL_UncheckedCopyBackwardShipyardSlots), "lanec_script", "STL_UncheckedCopyBackwardShipyardSlots", GAME_CDECL(STL_UncheckedCopyBackwardShipyardSlots)},
+    {EXE_ROW(fn::ships::STL_UncheckedCopyShipyardSlots_00847E20), "lanec_script", "STL_UncheckedCopyShipyardSlots", GAME_CDECL(STL_UncheckedCopyShipyardSlots)},
+    {EXE_ROW(fn::ships::STL_CopyBackwardShipyardStock_00849070), "lanec_script", "STL_CopyBackwardShipyardStock", GAME_CDECL(STL_CopyBackwardShipyardStock)},
+    {EXE_ROW(fn::script::STGun_FireIfReady), "lanec_script", "STGun_FireIfReady", GAME_MEMBER(STGun_FireIfReady)},
+    {EXE_ROW(fn::script::small_recon_plane_class_recon_category), "lanec_script", "small_recon_plane_class_recon_category", GAME_STDCALL(small_recon_plane_class_recon_category)},
+    {EXE_ROW(fn::script::function_84C9B0), "lanec_script", "function_84C9B0", GAME_MEMBER(function_84C9B0)},
+    {EXE_ROW(fn::script::function_84C9C0), "lanec_script", "function_84C9C0", GAME_MEMBER(function_84C9C0)},
+    {EXE_ROW(fn::script::function_84C9D0), "lanec_script", "function_84C9D0", GAME_MEMBER(function_84C9D0)},
+    {EXE_ROW(fn::script::function_84C9E0), "lanec_script", "function_84C9E0", GAME_MEMBER(function_84C9E0)},
+    {EXE_ROW(fn::script::PlaneSquadronCommandBlock_AllowsCategory24), "lanec_script", "PlaneSquadronCommandBlock_AllowsCategory24", GAME_STDCALL(PlaneSquadronCommandBlock_AllowsCategory24)},
+    {EXE_ROW(fn::script::PlaneSquadronCommandBlock_Step), "lanec_script", "PlaneSquadronCommandBlock_Step", GAME_MEMBER(PlaneSquadronCommandBlock_Step)},
 };
+extern "C" const x32::Fn k3a_00839640 = GAME_CDECL(STL_CopyBackwardSettingsKeyedStrings); extern "C" void k3_00839640(x32::Cpu& c) { k3a_00839640(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008473F0 = GAME_CDECL(STL_CopyShipyardSlots); extern "C" void k3_008473F0(x32::Cpu& c) { k3a_008473F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00847E20 = GAME_CDECL(STL_UncheckedCopyShipyardSlots); extern "C" void k3_00847E20(x32::Cpu& c) { k3a_00847E20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00849070 = GAME_CDECL(STL_CopyBackwardShipyardStock); extern "C" void k3_00849070(x32::Cpu& c) { k3a_00849070(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

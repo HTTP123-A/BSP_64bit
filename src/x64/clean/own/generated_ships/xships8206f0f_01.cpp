@@ -817,7 +817,7 @@ s32 TroopTransport_LaunchLandingCraft(SubmarineUnit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8206F0, "auto_ships", "TroopTransport_LaunchLandingCraft", GAME_MEMBER(TroopTransport_LaunchLandingCraft)},
+    {EXE_ROW(fn::ships::TroopTransport_LaunchLandingCraft), "auto_ships", "TroopTransport_LaunchLandingCraft", GAME_MEMBER(TroopTransport_LaunchLandingCraft)},
 };
 const bool installed = install(rows);
 }  // namespace

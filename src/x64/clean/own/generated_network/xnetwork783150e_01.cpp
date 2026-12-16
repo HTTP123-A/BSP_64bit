@@ -216,7 +216,7 @@ void SessionTransport_SerializeMessage(SessionTransport* self, Object_16* peer, 
     auto* bitCursor_D40 = peer->bitCursor_D40[message->field_4].get();
     s32 value = s32(bitCursor_D40->field_C) + s32(bitCursor_D40->field_8.address - bitCursor_D40->field_0.address) * 8;
     if (value == 0) {
-        exe::BitCursor_WriteSignedWordBits(bitCursor_D40, global<u16>(0xF876B0), 16);
+        exe::BitCursor_WriteSignedWordBits(bitCursor_D40, global<u16>(game::exe::var::stepNumber), 16);
         exe::BitCursor_WriteSignedWordBits(bitCursor_D40, part<u16>(message->field_4, 0), 3);
         value = s32(bitCursor_D40->field_C) + s32(bitCursor_D40->field_8.address - bitCursor_D40->field_0.address) * 8;
     }
@@ -232,7 +232,7 @@ void SessionTransport_SerializeMessage(SessionTransport* self, Object_16* peer, 
         bitCursor_D40->field_8.address = addressOf(child_0);
         bitCursor_D40->field_C = 0u;
         *child_0 = 0;
-        exe::BitCursor_WriteSignedWordBits(bitCursor_D40, global<u16>(0xF876B0), 16);
+        exe::BitCursor_WriteSignedWordBits(bitCursor_D40, global<u16>(game::exe::var::stepNumber), 16);
         exe::BitCursor_WriteSignedWordBits(bitCursor_D40, part<u16>(message->field_4, 0), 3);
         exe::BitCursor_AppendMsbPackedBits(bitCursor_D40, local, value3);
     }
@@ -291,17 +291,17 @@ s32 SessionTransport_FlushClient(MNetworkClientXLive* self, Object_21* object, O
 }
 
 x32::Rep rows[] = {
-    {0x783150, "auto_network", "function_783150", GAME_MEMBER(function_783150)},
-    {0x7833E0, "auto_network", "SessionTarget_UpdateTickHistory", GAME_MEMBER(SessionTarget_UpdateTickHistory)},
-    {0x783490, "auto_network", "SessionTransport_FlushTargetBuffers", GAME_MEMBER(SessionTransport_FlushTargetBuffers)},
-    {0x783540, "auto_network", "LanHostRecord_SetBlob88", GAME_MEMBER(LanHostRecord_SetBlob88)},
-    {0x783970, "auto_network", "SessionTargetHistory_ScalarDelete", GAME_MEMBER(SessionTargetHistory_ScalarDelete)},
-    {0x7839D0, "auto_network", "SessionTarget_Construct", GAME_MEMBER(SessionTarget_Construct)},
-    {0x783B90, "auto_network", "SessionTarget_Destroy", GAME_MEMBER(SessionTarget_Destroy)},
-    {0x783C80, "auto_network", "SessionTransport_SerializeMessage", GAME_MEMBER(SessionTransport_SerializeMessage)},
-    {0x783DC0, "auto_network", "SessionTransport_SendLocked", GAME_MEMBER(SessionTransport_SendLocked)},
-    {0x783E00, "auto_network", "SessionTransport_FlushHost", GAME_MEMBER(SessionTransport_FlushHost)},
-    {0x783EA0, "auto_network", "SessionTransport_FlushClient", GAME_MEMBER(SessionTransport_FlushClient)},
+    {EXE_ROW(fn::network::function_783150), "auto_network", "function_783150", GAME_MEMBER(function_783150)},
+    {EXE_ROW(fn::ai::BSP_SessionTarget_UpdateTickHistory), "auto_network", "SessionTarget_UpdateTickHistory", GAME_MEMBER(SessionTarget_UpdateTickHistory)},
+    {EXE_ROW(fn::ai::BSP_SessionTransport_FlushTargetBuffers), "auto_network", "SessionTransport_FlushTargetBuffers", GAME_MEMBER(SessionTransport_FlushTargetBuffers)},
+    {EXE_ROW(fn::other::BSP_LanHostRecord_SetBlob88), "auto_network", "LanHostRecord_SetBlob88", GAME_MEMBER(LanHostRecord_SetBlob88)},
+    {EXE_ROW(fn::network::SessionTargetHistory_ScalarDelete), "auto_network", "SessionTargetHistory_ScalarDelete", GAME_MEMBER(SessionTargetHistory_ScalarDelete)},
+    {EXE_ROW(fn::ai::BSP_SessionTarget_Construct), "auto_network", "SessionTarget_Construct", GAME_MEMBER(SessionTarget_Construct)},
+    {EXE_ROW(fn::ai::BSP_SessionTarget_Destroy), "auto_network", "SessionTarget_Destroy", GAME_MEMBER(SessionTarget_Destroy)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_SerializeMessage), "auto_network", "SessionTransport_SerializeMessage", GAME_MEMBER(SessionTransport_SerializeMessage)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_SendLocked), "auto_network", "SessionTransport_SendLocked", GAME_MEMBER(SessionTransport_SendLocked)},
+    {EXE_ROW(fn::network::SessionTransport_FlushHost), "auto_network", "SessionTransport_FlushHost", GAME_MEMBER(SessionTransport_FlushHost)},
+    {EXE_ROW(fn::network::SessionTransport_FlushClient), "auto_network", "SessionTransport_FlushClient", GAME_MEMBER(SessionTransport_FlushClient)},
 };
 extern "C" const x32::Fn k3a_007833E0 = GAME_MEMBER(SessionTarget_UpdateTickHistory); extern "C" void k3_007833E0(x32::Cpu& c) { k3a_007833E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00783490 = GAME_MEMBER(SessionTransport_FlushTargetBuffers); extern "C" void k3_00783490(x32::Cpu& c) { k3a_00783490(c); }   // K3 direct target

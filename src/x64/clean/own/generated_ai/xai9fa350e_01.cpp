@@ -24,7 +24,7 @@ void BotApproachTargetRef_SetAimError(BotApproachTargetRef* self, Vec3* error) {
 // 9FA620
 void BotTaskGun_ReseedAimWander(BotTaskGun* self) {
     Vector2f vector2f{};
-    vector2f.field_0 = exe::Random_UniformFloatRange(1, 0x3dcccccd, 1.0f);
+    vector2f.field_0 = exe::Random_UniformFloatRange(1, s32(floatBits(0.1f)), 1.0f);
     vector2f.field_4 = exe::Random_UniformFloatRange(1, -1.0f, 1.0f);
     const float reciprocalLength = exe::Vector2f_ReciprocalLength(&vector2f);
     const float x = reciprocalLength * vector2f.field_4;
@@ -232,18 +232,18 @@ BotPathLegLock* function_9FB150(BotPathLegLock* self, u32 arg1) {
 void enter_9FADA0(Cpu& c) { enterPrivate(c, 1, [&] { return BotApproachTargetRef_Update(incoming<BotApproachTargetRef*>(c.ecx), incoming<Object_11*>(c.eax), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9FA350, "auto_ai", "BotApproachTargetRef_ResetAimOffset", GAME_MEMBER(BotApproachTargetRef_ResetAimOffset)},
-    {0x9FA380, "auto_ai", "BotApproachTargetRef_SetAimError", GAME_MEMBER(BotApproachTargetRef_SetAimError)},
-    {0x9FA620, "auto_ai", "BotTaskGun_ReseedAimWander", GAME_MEMBER(BotTaskGun_ReseedAimWander)},
-    {0x9FA7E0, "auto_ai", "BotTaskGun_AimWanderStep", GAME_MEMBER(BotTaskGun_AimWanderStep)},
-    {0x9FA9F0, "auto_ai", "BotPathLegLock_Construct", GAME_MEMBER(BotPathLegLock_Construct)},
-    {0x9FAA40, "auto_ai", "BotPathLegManager_Construct", GAME_MEMBER(BotPathLegManager_Construct)},
-    {0x9FAA90, "auto_ai", "BotPathLegManager_ScalarDelete", GAME_MEMBER(BotPathLegManager_ScalarDelete)},
-    {0x9FAB60, "auto_ai", "BotTaskGun_InitAimParameters", GAME_MEMBER(BotTaskGun_InitAimParameters)},
-    {0x9FABE0, "auto_ai", "Bot_SetDirectionFromHeadingPitch", GAME_MEMBER(Bot_SetDirectionFromHeadingPitch)},
-    {0x9FACC0, "auto_ai", "BotApproachTargetRef_Save", GAME_MEMBER(BotApproachTargetRef_Save)},
-    {0x9FADA0, "auto_ai", "BotApproachTargetRef_Update", enter_9FADA0},
-    {0x9FB150, "auto_ai", "function_9FB150", GAME_MEMBER(function_9FB150)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_ResetAimOffset), "auto_ai", "BotApproachTargetRef_ResetAimOffset", GAME_MEMBER(BotApproachTargetRef_ResetAimOffset)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_SetAimError), "auto_ai", "BotApproachTargetRef_SetAimError", GAME_MEMBER(BotApproachTargetRef_SetAimError)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskGun_ReseedAimWander), "auto_ai", "BotTaskGun_ReseedAimWander", GAME_MEMBER(BotTaskGun_ReseedAimWander)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskGun_AimWanderStep), "auto_ai", "BotTaskGun_AimWanderStep", GAME_MEMBER(BotTaskGun_AimWanderStep)},
+    {EXE_ROW(fn::ai::BotPathLegLock_Construct), "auto_ai", "BotPathLegLock_Construct", GAME_MEMBER(BotPathLegLock_Construct)},
+    {EXE_ROW(fn::ai::BotPathLegManager_Construct), "auto_ai", "BotPathLegManager_Construct", GAME_MEMBER(BotPathLegManager_Construct)},
+    {EXE_ROW(fn::ai::BotPathLegManager_ScalarDelete), "auto_ai", "BotPathLegManager_ScalarDelete", GAME_MEMBER(BotPathLegManager_ScalarDelete)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskGun_InitAimParameters), "auto_ai", "BotTaskGun_InitAimParameters", GAME_MEMBER(BotTaskGun_InitAimParameters)},
+    {EXE_ROW(fn::ai::BSP_Bot_SetDirectionFromHeadingPitch), "auto_ai", "Bot_SetDirectionFromHeadingPitch", GAME_MEMBER(Bot_SetDirectionFromHeadingPitch)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_Save), "auto_ai", "BotApproachTargetRef_Save", GAME_MEMBER(BotApproachTargetRef_Save)},
+    {s32(game::exe::fn::ai::BSP_BotApproachTargetRef_Update), "auto_ai", "BotApproachTargetRef_Update", enter_9FADA0},
+    {EXE_ROW(fn::ai::function_9FB150), "auto_ai", "function_9FB150", GAME_MEMBER(function_9FB150)},
 };
 extern "C" const x32::Fn k3a_009FA620 = GAME_MEMBER(BotTaskGun_ReseedAimWander); extern "C" void k3_009FA620(x32::Cpu& c) { k3a_009FA620(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FA7E0 = GAME_MEMBER(BotTaskGun_AimWanderStep); extern "C" void k3_009FA7E0(x32::Cpu& c) { k3a_009FA7E0(c); }   // K3 direct target

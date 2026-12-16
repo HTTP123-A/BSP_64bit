@@ -20,7 +20,7 @@ void enter_4E60E0(Cpu& c) {
     word8 = ecx;
     wordC = 0x40u;
     word10 = edx;
-    enter(c, entry - 0x10, 0xBF7289u, 0x4E60F6u);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_FormatString64 + 0x16);
     c.esp = entry + 4; return;
 }
 
@@ -39,13 +39,13 @@ void enter_4F9A80(Cpu& c) {
     word8 = ecx;
     wordC = 0x80u;
     word10 = edx;
-    enter(c, entry - 0x10, 0xBF7289u, 0x4F9A99u);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_FormatString128 + 0x19);
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0x4E60E0, "auto_effects", "FormatString64", enter_4E60E0},
-    {0x4F9A80, "auto_effects", "FormatString128", enter_4F9A80},
+    {s32(game::exe::fn::other::BSP_FormatString64), "auto_effects", "FormatString64", enter_4E60E0},
+    {s32(game::exe::fn::other::BSP_FormatString128), "auto_effects", "FormatString128", enter_4F9A80},
 };
 const bool installed = install(rows);
 }  // namespace

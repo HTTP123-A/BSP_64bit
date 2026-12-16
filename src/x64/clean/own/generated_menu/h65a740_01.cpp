@@ -45,7 +45,7 @@ void HudSupportManagerScreen_UpdatePayloadStrip(HudSupportManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x65A740, "auto_menu", "HudSupportManagerScreen_UpdatePayloadStrip", GAME_MEMBER(HudSupportManagerScreen_UpdatePayloadStrip)},
+    {EXE_ROW(fn::weapons::BSP_HudSupportManagerScreen_UpdatePayloadStrip), "auto_menu", "HudSupportManagerScreen_UpdatePayloadStrip", GAME_MEMBER(HudSupportManagerScreen_UpdatePayloadStrip)},
 };
 const bool installed = install(rows);
 }  // namespace

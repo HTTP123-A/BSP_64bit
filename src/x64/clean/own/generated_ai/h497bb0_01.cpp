@@ -118,7 +118,7 @@ void LandingLane_UpdateFormation(LandingLane* self, float time, bool always) {
 }
 
 x32::Rep rows[] = {
-    {0x497BB0, "auto_ai", "LandingLane_UpdateFormation", GAME_MEMBER(LandingLane_UpdateFormation)},
+    {EXE_ROW(fn::planes::BSP_LandingLane_UpdateFormation), "auto_ai", "LandingLane_UpdateFormation", GAME_MEMBER(LandingLane_UpdateFormation)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -67,12 +67,12 @@ u32 GuiSound_Update(GuiSound* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xA8A3D0, "auto_sound", "SpatialSoundChannel_Destruct", GAME_MEMBER(SpatialSoundChannel_Destruct)},
-    {0xA8A700, "auto_sound", "SpatialSoundChannel_Configure", GAME_MEMBER(SpatialSoundChannel_Configure)},
-    {0xAA1890, "auto_sound", "GuiSound_DefaultOrCopyFactory", GAME_MEMBER(GuiSound_DefaultOrCopyFactory)},
-    {0xACD0D0, "auto_sound", "GuiSound_GetOwnTypeId", GAME_STDCALL(GuiSound_GetOwnTypeId)},
-    {0xACD0E0, "auto_sound", "GuiSound_GetTypeName", GAME_STDCALL(GuiSound_GetTypeName)},
-    {0xACD2C0, "auto_sound", "GuiSound_Update", GAME_MEMBER(GuiSound_Update)},
+    {EXE_ROW(fn::sound::SpatialSoundChannel_Destruct), "auto_sound", "SpatialSoundChannel_Destruct", GAME_MEMBER(SpatialSoundChannel_Destruct)},
+    {EXE_ROW(fn::sound::SpatialSoundChannel_Configure), "auto_sound", "SpatialSoundChannel_Configure", GAME_MEMBER(SpatialSoundChannel_Configure)},
+    {EXE_ROW(fn::guiSound::defaultOrCopyFactory), "auto_sound", "GuiSound_DefaultOrCopyFactory", GAME_MEMBER(GuiSound_DefaultOrCopyFactory)},
+    {EXE_ROW(fn::sound::GuiSound_GetOwnTypeId), "auto_sound", "GuiSound_GetOwnTypeId", GAME_STDCALL(GuiSound_GetOwnTypeId)},
+    {EXE_ROW(fn::sound::GuiSound_GetTypeName), "auto_sound", "GuiSound_GetTypeName", GAME_STDCALL(GuiSound_GetTypeName)},
+    {EXE_ROW(fn::sound::GuiSound_Update), "auto_sound", "GuiSound_Update", GAME_MEMBER(GuiSound_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

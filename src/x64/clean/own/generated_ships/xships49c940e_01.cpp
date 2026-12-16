@@ -33,9 +33,9 @@ s32 function_49E3E0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x49C940, "auto_ships", "PointAnnouncement_Create_Provisional", GAME_MEMBER(PointAnnouncement_Create_Provisional)},
-    {0x49CD60, "auto_ships", "function_49CD60", GAME_MEMBER(function_49CD60)},
-    {0x49E3E0, "auto_ships", "function_49E3E0", GAME_MEMBER(function_49E3E0)},
+    {EXE_ROW(fn::other::BSP_PointAnnouncement_Create_Provisional), "auto_ships", "PointAnnouncement_Create_Provisional", GAME_MEMBER(PointAnnouncement_Create_Provisional)},
+    {EXE_ROW(fn::ships::fn_49CD60), "auto_ships", "function_49CD60", GAME_MEMBER(function_49CD60)},
+    {EXE_ROW(fn::ships::fn_49E3E0), "auto_ships", "function_49E3E0", GAME_MEMBER(function_49E3E0)},
 };
 extern "C" const x32::Fn k3a_0049CD60 = GAME_MEMBER(function_49CD60); extern "C" void k3_0049CD60(x32::Cpu& c) { k3a_0049CD60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0049E3E0 = GAME_MEMBER(function_49E3E0); extern "C" void k3_0049E3E0(x32::Cpu& c) { k3a_0049E3E0(c); }   // K3 direct target

@@ -85,9 +85,9 @@ CommandEventSubscription* CommandEventSubscription_Construct(CommandEventSubscri
 }
 
 x32::Rep rows[] = {
-    {0x97B9F0, "auto_mission", "function_97B9F0", GAME_MEMBER(function_97B9F0)},
-    {0x97BA70, "auto_mission", "function_97BA70", GAME_STDCALL(function_97BA70)},
-    {0x97C8A0, "auto_mission", "CommandEventSubscription_Construct", GAME_MEMBER(CommandEventSubscription_Construct)},
+    {EXE_ROW(fn::mission::fn_97B9F0), "auto_mission", "function_97B9F0", GAME_MEMBER(function_97B9F0)},
+    {EXE_ROW(fn::mission::function_97BA70), "auto_mission", "function_97BA70", GAME_STDCALL(function_97BA70)},
+    {EXE_ROW(fn::mission::CommandEventSubscription_Construct), "auto_mission", "CommandEventSubscription_Construct", GAME_MEMBER(CommandEventSubscription_Construct)},
 };
 extern "C" const x32::Fn k3a_0097B9F0 = GAME_MEMBER(function_97B9F0); extern "C" void k3_0097B9F0(x32::Cpu& c) { k3a_0097B9F0(c); }   // K3 direct target
 const bool installed = install(rows);

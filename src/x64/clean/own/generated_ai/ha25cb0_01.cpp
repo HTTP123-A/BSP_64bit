@@ -47,7 +47,7 @@ void AiPlanner_Defend_DebugDrawStripped(AiPlanner* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA25CB0, "auto_ai", "AiPlanner_Defend_DebugDrawStripped", GAME_MEMBER(AiPlanner_Defend_DebugDrawStripped)},
+    {EXE_ROW(fn::ai::AiPlanner_Defend_DebugDrawStripped), "auto_ai", "AiPlanner_Defend_DebugDrawStripped", GAME_MEMBER(AiPlanner_Defend_DebugDrawStripped)},
 };
 const bool installed = install(rows);
 }  // namespace

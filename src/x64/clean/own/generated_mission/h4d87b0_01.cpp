@@ -71,7 +71,7 @@ void Game_CheckMultiplayerPlayerCount(Game* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4D87B0, "auto_mission", "Game_CheckMultiplayerPlayerCount", GAME_MEMBER(Game_CheckMultiplayerPlayerCount)},
+    {EXE_ROW(fn::mission::checkPlayers), "auto_mission", "Game_CheckMultiplayerPlayerCount", GAME_MEMBER(Game_CheckMultiplayerPlayerCount)},
 };
 const bool installed = install(rows);
 }  // namespace

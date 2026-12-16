@@ -45,7 +45,7 @@ inline void GatherChase(u32 cam, float dt, void* s, void* i) {
     LoadChase(cam, s);
     auto& in = *static_cast<cam64::ChaseIn*>(i); in = {};
     ReadMoment(in, cam, dt);                      // vt+130 = the plane
-    const u32 game = M<u32>(0xE188A8);
+    const u32 game = M<u32>(int(::game::exe::var::theGame));
     in.hasGround = game && M<u32>(game + 0x19CC);
     Load(&in.tune, Tuning(), kChaseTuning);
     const u32 plane = M<u32>(cam + 0x388);
@@ -83,7 +83,7 @@ inline void GatherCockpit(u32 cam, float dt, void* s, void* i) {
 }
 inline void ApplyCockpit(u32 cam, const void* s, const void* b, const cam64::Published& out) {
     const auto &c = *static_cast<const CockpitCam*>(s), &before = *static_cast<const CockpitCam*>(b);
-    if (before.seat && !c.seat) This<u32>(0x42D9A0, cam + 0x3C0, 0u);         // gives the reference back
+    if (before.seat && !c.seat) This<u32>(int(::game::exe::fn::effects::PointEffect_ConsumeParentReference), cam + 0x3C0, 0u);         // gives the reference back
     Store(static_cast<const Mover*>(&c), static_cast<const Mover*>(&before), cam, kMover); Store(&c, &before, cam, kCockpit);
     Deliver(out, cam);
 }

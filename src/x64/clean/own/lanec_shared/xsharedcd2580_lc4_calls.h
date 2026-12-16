@@ -4,9 +4,9 @@
 #include "xsharedcd2580_lc4_types.h"
 
 namespace game::xsharedcd2580_lc4 {
-constexpr u32 kFunction_CE0AA0 = 0xCE0AA0;
+constexpr u32 kFunction_CE0AA0 = game::exe::fn::shared::fn_CE0AA0;
 namespace exe {
-inline s32 GuiCurvePool_Construct(Word self) { return call<s32>(0xABC570, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 GuiCurvePool_Construct(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiCurvePool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

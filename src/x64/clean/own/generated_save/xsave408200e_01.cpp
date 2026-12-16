@@ -142,11 +142,11 @@ void ArchiveTextWriter_EmitKey(ArchiveTextWriter* self, s32 arg1, s32 arg2) {
         if (u8(addressOf(self)) == 0) {
             exe::NativeString_Resize(&string3, 1, 0);
             auto* characters2 = string3.characters.get();
-            if (characters2) std::memcpy(characters2, pointer<void>(0xCF5980u), u32(string3.length));
+            if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::rdata::rdata_CF5980), u32(string3.length));
             if (arg1 == 0) {
-                exe::NativeString_Assign(&string5, 0xce436c);
+                exe::NativeString_Assign(&string5, s32(game::exe::var::rdata::rdata_CE436C));
                 exe::NativeString_Assign(&string4, arg2);
-                exe::NativeString_Assign(&string2, 0xce436c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE436C));
                 auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(&string3, &string8, &string2), &string7, &string4), &string6, &string5);
                 string3.assign(*concat);
                 string6.destroy();
@@ -191,7 +191,7 @@ void ArchiveTextWriter_EmitKey(ArchiveTextWriter* self, s32 arg1, s32 arg2) {
         }
         else {
             auto* characters3 = string3.characters.get();
-            if (!characters3) characters3 = pointer<char>(0x109CEE5);
+            if (!characters3) characters3 = pointer<char>(game::exe::var::data::data_109CEE5);
             exe::function_BFB08B(characters3, string3.length, 1, global_109CEE0);
         }
     }
@@ -216,7 +216,7 @@ s32* PcStorage_GetZeroPair(s32* a, s32* b) {
 s32 PcStorage_GetRootPath(PcStorage* self) {
     const s32 value_534 = self->field_534;
     if (value_534 != 0) return value_534;
-    return 0x109db8c;
+    return s32(game::exe::var::strings::missing);
 }
 
 // ---- functions whose arguments come in registers
@@ -224,16 +224,16 @@ void enter_414DB0(Cpu& c) { enterPrivate(c, 0, [&] { return EntityPose_RefreshWo
 void enter_414E10(Cpu& c) { enterPrivate(c, 0, [&] { return EntityPose_GetDerivedAffineInverse(incoming<EntityPose*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x408200, "auto_save", "LegacySboString_AssignCString", GAME_MEMBER(LegacySboString_AssignCString)},
-    {0x410CD0, "auto_save", "EnumNodePool_Trim14h", GAME_MEMBER(EnumNodePool_Trim14h)},
-    {0x412070, "auto_save", "ByteGrid_SampleNeighbor", GAME_REGISTERS(ByteGrid_SampleNeighbor)},
-    {0x414CD0, "auto_save", "Vector3f_TransformAffinePointCopy", GAME_REGISTERS(Vector3f_TransformAffinePointCopy)},
-    {0x414D10, "auto_save", "Vector3f_TransformAffinePointViaScratch", GAME_REGISTERS(Vector3f_TransformAffinePointViaScratch)},
-    {0x414DB0, "auto_save", "EntityPose_RefreshWorld", enter_414DB0},
-    {0x414E10, "auto_save", "EntityPose_GetDerivedAffineInverse", enter_414E10},
-    {0xBD7B30, "auto_save", "ArchiveTextWriter_EmitKey", GAME_MEMBER(ArchiveTextWriter_EmitKey)},
-    {0xBEAA80, "auto_save", "PcStorage_GetZeroPair", GAME_STDCALL(PcStorage_GetZeroPair)},
-    {0xBEAB30, "auto_save", "PcStorage_GetRootPath", GAME_MEMBER(PcStorage_GetRootPath)},
+    {EXE_ROW(fn::save::LegacySboString_AssignCString), "auto_save", "LegacySboString_AssignCString", GAME_MEMBER(LegacySboString_AssignCString)},
+    {EXE_ROW(fn::save::EnumNodePool_Trim14h), "auto_save", "EnumNodePool_Trim14h", GAME_MEMBER(EnumNodePool_Trim14h)},
+    {EXE_ROW(fn::save::ByteGrid_SampleNeighbor), "auto_save", "ByteGrid_SampleNeighbor", GAME_REGISTERS(ByteGrid_SampleNeighbor)},
+    {EXE_ROW(fn::other::BSP_Vector3f_TransformAffinePointCopy), "auto_save", "Vector3f_TransformAffinePointCopy", GAME_REGISTERS(Vector3f_TransformAffinePointCopy)},
+    {EXE_ROW(fn::other::BSP_Vector3f_TransformAffinePointViaScratch), "auto_save", "Vector3f_TransformAffinePointViaScratch", GAME_REGISTERS(Vector3f_TransformAffinePointViaScratch)},
+    {s32(game::exe::fn::entity::refreshWorld), "auto_save", "EntityPose_RefreshWorld", enter_414DB0},
+    {s32(game::exe::fn::entity::inverseOf), "auto_save", "EntityPose_GetDerivedAffineInverse", enter_414E10},
+    {EXE_ROW(fn::save::ArchiveTextWriter_EmitKey), "auto_save", "ArchiveTextWriter_EmitKey", GAME_MEMBER(ArchiveTextWriter_EmitKey)},
+    {EXE_ROW(fn::save::PcStorage_GetZeroPair), "auto_save", "PcStorage_GetZeroPair", GAME_STDCALL(PcStorage_GetZeroPair)},
+    {EXE_ROW(fn::save::PcStorage_GetRootPath), "auto_save", "PcStorage_GetRootPath", GAME_MEMBER(PcStorage_GetRootPath)},
 };
 extern "C" const x32::Fn k3a_00414CD0 = GAME_REGISTERS(Vector3f_TransformAffinePointCopy); extern "C" void k3_00414CD0(x32::Cpu& c) { k3a_00414CD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00414D10 = GAME_REGISTERS(Vector3f_TransformAffinePointViaScratch); extern "C" void k3_00414D10(x32::Cpu& c) { k3a_00414D10(c); }   // K3 direct target

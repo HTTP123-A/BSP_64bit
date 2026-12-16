@@ -211,18 +211,18 @@ s32 Resource_LoadWithGameFactory(Resource* self) {
 void enter_70BEE0(Cpu& c) { enterPrivate(c, 1, [&] { return FlagModel_Setup(incoming<FlagModel*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x70BEE0, "auto_scene", "FlagModel_Setup", enter_70BEE0},
-    {0x711A20, "auto_scene", "SceneNode_SetNumberingRecursive", GAME_REGISTERS(SceneNode_SetNumberingRecursive)},
-    {0x711BE0, "auto_scene", "ModelInstance_SetNumbering", GAME_MEMBER(ModelInstance_SetNumbering)},
-    {0x714910, "auto_scene", "function_714910", GAME_MEMBER(function_714910)},
-    {0x714960, "auto_scene", "function_714960", GAME_MEMBER(function_714960)},
-    {0x717E80, "auto_scene", "GameResourceParsers_Register", GAME_MEMBER(GameResourceParsers_Register)},
-    {0x717F20, "auto_scene", "GameResource_ContainsNamedPointGroup", GAME_MEMBER(GameResource_ContainsNamedPointGroup)},
-    {0x718710, "auto_scene", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x718790, "auto_scene", "function_718790", GAME_MEMBER(function_718790)},
-    {0x718810, "auto_scene", "GameResource_Destroy", GAME_MEMBER(GameResource_Destroy)},
-    {0x718870, "auto_scene", "GameResource_LookupNamedPointGroup", GAME_MEMBER(GameResource_LookupNamedPointGroup)},
-    {0x7188A0, "auto_scene", "Resource_LoadWithGameFactory", GAME_MEMBER(Resource_LoadWithGameFactory)},
+    {s32(game::exe::fn::models::BSP_FlagModel_Setup), "auto_scene", "FlagModel_Setup", enter_70BEE0},
+    {EXE_ROW(fn::other::BSP_SceneNode_SetNumberingRecursive), "auto_scene", "SceneNode_SetNumberingRecursive", GAME_REGISTERS(SceneNode_SetNumberingRecursive)},
+    {EXE_ROW(fn::modelInstance::setNumbering), "auto_scene", "ModelInstance_SetNumbering", GAME_MEMBER(ModelInstance_SetNumbering)},
+    {EXE_ROW(fn::scene::function_714910), "auto_scene", "function_714910", GAME_MEMBER(function_714910)},
+    {EXE_ROW(fn::scene::function_714960), "auto_scene", "function_714960", GAME_MEMBER(function_714960)},
+    {EXE_ROW(fn::scene::GameResourceParsers_Register), "auto_scene", "GameResourceParsers_Register", GAME_MEMBER(GameResourceParsers_Register)},
+    {EXE_ROW(fn::files::BSP_GameResource_ContainsNamedPointGroup), "auto_scene", "GameResource_ContainsNamedPointGroup", GAME_MEMBER(GameResource_ContainsNamedPointGroup)},
+    {EXE_ROW(fn::scene::CG_scalar_deleting_dtor_718710), "auto_scene", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::scene::function_718790), "auto_scene", "function_718790", GAME_MEMBER(function_718790)},
+    {EXE_ROW(fn::scene::GameResource_Destroy), "auto_scene", "GameResource_Destroy", GAME_MEMBER(GameResource_Destroy)},
+    {EXE_ROW(fn::files::BSP_GameResource_LookupNamedPointGroup), "auto_scene", "GameResource_LookupNamedPointGroup", GAME_MEMBER(GameResource_LookupNamedPointGroup)},
+    {EXE_ROW(fn::effect::load), "auto_scene", "Resource_LoadWithGameFactory", GAME_MEMBER(Resource_LoadWithGameFactory)},
 };
 extern "C" const x32::Fn k3a_00711BE0 = GAME_MEMBER(ModelInstance_SetNumbering); extern "C" void k3_00711BE0(x32::Cpu& c) { k3a_00711BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00717F20 = GAME_MEMBER(GameResource_ContainsNamedPointGroup); extern "C" void k3_00717F20(x32::Cpu& c) { k3a_00717F20(c); }   // K3 direct target

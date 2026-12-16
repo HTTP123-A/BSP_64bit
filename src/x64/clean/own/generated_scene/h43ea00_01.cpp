@@ -14,7 +14,7 @@ void NativeStringVector_EraseUnordered(StringVector* self, const Ref<String>* pl
 }
 
 x32::Rep rows[] = {
-    {0x43EA00, "auto_scene", "NativeStringVector_EraseUnordered", GAME_MEMBER(NativeStringVector_EraseUnordered)},
+    {EXE_ROW(fn::other::BSP_NativeStringVector_EraseUnordered), "auto_scene", "NativeStringVector_EraseUnordered", GAME_MEMBER(NativeStringVector_EraseUnordered)},
 };
 extern "C" const x32::Fn k3a_0043EA00 = GAME_MEMBER(NativeStringVector_EraseUnordered); extern "C" void k3_0043EA00(x32::Cpu& c) { k3a_0043EA00(c); }   // K3 direct target
 const bool installed = install(rows);

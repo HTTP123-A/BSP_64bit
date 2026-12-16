@@ -7,8 +7,8 @@
 namespace game::xships4a4520e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 function_49CD60(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0049CD60, 0x49CD60, self, {a1, a2, a3, a4, a5}); }
-inline s32 STL_Vector_InsertN_VectorElements(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x49F360, self, {a1, a2, a3, a4}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 function_49CD60(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0049CD60, game::exe::fn::ships::fn_49CD60, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_Vector_InsertN_VectorElements(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0049F360, game::exe::fn::other::STL_Vector_InsertN_VectorElements_0049F360, self, {a1, a2, a3, a4}); }
 }
 }

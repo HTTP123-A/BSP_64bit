@@ -98,9 +98,9 @@ LuaValue* LuaValue_FormatSourceText(LuaValue* self, LuaObject* object) {
         exe::NativeString_DestroyStorage(&string3);
     }
     else {
-        exe::NativeString_Assign(&string2, 0xce436c);
+        exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE436C));
         exe::NativeString_Assign(&string, exe::LuaObject_GetString(object));
-        exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Assign(&string4, 0xce436c), &string3, &string), self, &string2);
+        exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Assign(&string4, s32(game::exe::var::rdata::rdata_CE436C)), &string3, &string), self, &string2);
         exe::NativeString_DestroyStorage(&string3);
         exe::NativeString_DestroyStorage(&string4);
     }
@@ -131,11 +131,11 @@ void enter_43C530(Cpu& c) {
     word4 = ebp;
     ebp = (entry - 4);
     low4 = 0xFFFFFFFFu;
-    low8 = 0xC5F4DBu;
+    low8 = game::exe::fn::eh::BSP_LuaTable_DumpSourceText;
     eax = memory<u32>(x32::g_fs);
     lowC = eax;
     memory<u32>(x32::g_fs) = (aligned - 0xC);
-    eax = memory<u32>(0x109CECCu);
+    eax = memory<u32>(game::exe::var::mission::storage);
     lowA8 = ebx;
     lowAC = esi;
     lowB0 = edi;
@@ -149,7 +149,7 @@ void enter_43C530(Cpu& c) {
     lowB8 = edx;
     ecx = aligned - 0x94;
     low4 = edi;
-    enter(c, aligned - 0xB8, 0x41DD40u, 0x43C582u);  // NativeString_Resize
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x52);  // NativeString_Resize
     ebx = low94;
     { const u32 left = ebx, right = edi, result = u32(left - right); carry = left < right; zero = result == 0; }
     esi = low90;
@@ -157,30 +157,30 @@ void enter_43C530(Cpu& c) {
     lowB4 = ebx;
     lowB8 = 0x20u;
     lowBC = esi;
-    enter(c, aligned - 0xBC, 0xBF79F0u, 0x43C597u);  // _memset
+    enter(c, aligned - 0xBC, game::exe::fn::other::memset, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x67);  // _memset
 at43C59A:
     if (esi == edi) goto at43C5AA;
     lowB4 = ebx;
     lowB8 = 9;
     lowBC = esi;
-    enter(c, aligned - 0xBC, 0xBF79F0u, 0x43C5A7u);  // _memset
+    enter(c, aligned - 0xBC, game::exe::fn::other::memset, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x77);  // _memset
 at43C5AA:
     { const u32 left = arg1, right = edi, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
     ecx = aligned - 0xA4;
     if (!less) goto at43C65B;
-    lowB4 = 0xCE43A0u;
-    enter(c, aligned - 0xB4, 0x41E870u, 0x43C5C1u);  // NativeString_Assign
+    lowB4 = game::exe::var::rdata::rdata_CE43A0;
+    enter(c, aligned - 0xB4, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x91);  // NativeString_Assign
     ecx = aligned - 0xA4;
     lowB4 = ecx;
     edx = aligned - 0x9C;
     lowB8 = edx;
     ecx = aligned - 0x94;
     part<u8>(low4, 0) = u8(1);
-    enter(c, aligned - 0xB8, 0x4261A0u, 0x43C5DCu);  // NativeString_Concat
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0xAC);  // NativeString_Concat
     ecx = low8C;
     lowB4 = eax;
     part<u8>(low4, 0) = u8(2);
-    enter(c, aligned - 0xB4, 0xBD49B0u, 0x43C5EEu);  // SaveStorage_AppendArchiveBytes
+    enter(c, aligned - 0xB4, game::exe::fn::mission::appendText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0xBE);  // SaveStorage_AppendArchiveBytes
     eax = low98;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(low4, 0) = u8(1);
@@ -190,9 +190,9 @@ at43C5AA:
     ecx += 1;
     lowB8 = ecx;
     lowBC = eax;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C60Eu);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0xDE);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C615u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0xE5);  // SizedStoragePool_ReturnBlock
 at43C615:
     ecx = lowA0;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
@@ -203,9 +203,9 @@ at43C615:
     eax += 1;
     lowB8 = eax;
     lowBC = ecx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C635u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x105);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C63Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x10C);  // SizedStoragePool_ReturnBlock
 at43C63C:
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
     low4 = 0xFFFFFFFFu;
@@ -216,19 +216,19 @@ at43C63C:
     lowBC = esi;
     goto at43CBF7;
 at43C65B:
-    lowB4 = 0xCE439Cu;
-    enter(c, aligned - 0xB4, 0x41E870u, 0x43C665u);  // NativeString_Assign
+    lowB4 = game::exe::var::rdata::rdata_CE439C;
+    enter(c, aligned - 0xB4, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x135);  // NativeString_Assign
     eax = aligned - 0xA4;
     lowB4 = eax;
     ecx = aligned - 0x9C;
     lowB8 = ecx;
     ecx = aligned - 0x94;
     part<u8>(low4, 0) = u8(3);
-    enter(c, aligned - 0xB8, 0x4261A0u, 0x43C680u);  // NativeString_Concat
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x150);  // NativeString_Concat
     ecx = low8C;
     lowB4 = eax;
     part<u8>(low4, 0) = u8(4);
-    enter(c, aligned - 0xB4, 0xBD49B0u, 0x43C692u);  // SaveStorage_AppendArchiveBytes
+    enter(c, aligned - 0xB4, game::exe::fn::mission::appendText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x162);  // SaveStorage_AppendArchiveBytes
     eax = low98;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(low4, 0) = u8(3);
@@ -238,9 +238,9 @@ at43C65B:
     ecx += 1;
     lowB8 = ecx;
     lowBC = eax;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C6B2u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x182);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C6B9u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x189);  // SizedStoragePool_ReturnBlock
 at43C6B9:
     ecx = lowA0;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
@@ -251,15 +251,15 @@ at43C6B9:
     eax += 1;
     lowB8 = eax;
     lowBC = ecx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C6D9u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x1A9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C6E0u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x1B0);  // SizedStoragePool_ReturnBlock
 at43C6E0:
     ecx = aligned - 0x24;
-    enter(c, aligned - 0xB0, 0xB65F50u, 0x43C6ECu);  // LuaObject_Construct
+    enter(c, aligned - 0xB0, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x1BC);  // LuaObject_Construct
     ecx = aligned - 0x38;
     part<u8>(low4, 0) = u8(5);
-    enter(c, aligned - 0xB0, 0xB65F50u, 0x43C6FDu);  // LuaObject_Construct
+    enter(c, aligned - 0xB0, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x1CD);  // LuaObject_Construct
     esi = low74;
     edx = aligned - 0x38;
     lowB4 = edx;
@@ -267,11 +267,11 @@ at43C6E0:
     lowB8 = eax;
     ecx = esi;
     part<u8>(low4, 0) = u8(6);
-    enter(c, aligned - 0xB8, 0xB67080u, 0x43C71Du);  // LuaObject_IterateFirst
+    enter(c, aligned - 0xB8, game::exe::fn::mission::firstPair, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x1ED);  // LuaObject_IterateFirst
     ecx = aligned - 0x24;
     lowB4 = ecx;
     ecx = esi;
-    enter(c, aligned - 0xB4, 0xB66420u, 0x43C72Cu);  // LuaObject_IsUnbound
+    enter(c, aligned - 0xB4, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x1FC);  // LuaObject_IsUnbound
     if (u8(eax) != 0) goto at43CAEC;
 at43C734:
     lowB4 = 1;
@@ -279,15 +279,15 @@ at43C734:
     ecx = aligned - 0x88;
     low88 = edi;
     low84 = edi;
-    enter(c, aligned - 0xB8, 0x41DD40u, 0x43C749u);  // NativeString_Resize
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x219);  // NativeString_Resize
     eax = low84;
     if (eax == edi) goto at43C767;
     edx = low88;
     edx += 1;
     lowB4 = edx;
-    lowB8 = 0xCE4398u;  // "] ="
+    lowB8 = game::exe::var::rdata::rdata_CE4398;  // "] ="
     lowBC = eax;
-    enter(c, aligned - 0xBC, 0xBF7680u, 0x43C764u);  // _memcpy
+    enter(c, aligned - 0xBC, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x234);  // _memcpy
 at43C767:
     lowB4 = 1;
     lowB8 = 2;
@@ -295,20 +295,20 @@ at43C767:
     part<u8>(low4, 0) = u8(7);
     low9C = edi;
     low98 = edi;
-    enter(c, aligned - 0xB8, 0x41DD40u, 0x43C784u);  // NativeString_Resize
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x254);  // NativeString_Resize
     ebx = low98;
     if (ebx == edi) goto at43C7A2;
     eax = low9C;
     eax += 1;
     lowB4 = eax;
-    lowB8 = 0xCE4394u;
+    lowB8 = game::exe::var::rdata::rdata_CE4394;
     lowBC = ebx;
-    enter(c, aligned - 0xBC, 0xBF7680u, 0x43C79Fu);  // _memcpy
+    enter(c, aligned - 0xBC, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x26F);  // _memcpy
 at43C7A2:
     edx = aligned - 0x24;
     ecx = aligned - 0x40;
     part<u8>(low4, 0) = u8(8);
-    enter(c, aligned - 0xB0, 0x43C1C0u, 0x43C7BAu);  // LuaValue_FormatSourceText
+    enter(c, aligned - 0xB0, game::exe::fn::script::BSP_LuaValue_FormatSourceText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x28A);  // LuaValue_FormatSourceText
     esi = eax;
     ecx = aligned - 0x9C;
     lowB4 = ecx;
@@ -316,25 +316,25 @@ at43C7A2:
     lowB8 = edx;
     ecx = aligned - 0x94;
     part<u8>(low4, 0) = u8(9);
-    enter(c, aligned - 0xB8, 0x4261A0u, 0x43C7D7u);  // NativeString_Concat
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x2A7);  // NativeString_Concat
     lowB4 = esi;
     ecx = aligned - 0x50;
     lowB8 = ecx;
     ecx = eax;
     part<u8>(low4, 0) = u8(0xAu);
-    enter(c, aligned - 0xB8, 0x4261A0u, 0x43C7ECu);  // NativeString_Concat
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x2BC);  // NativeString_Concat
     edx = aligned - 0x88;
     lowB4 = edx;
     ecx = aligned - 0x68;
     lowB8 = ecx;
     ecx = eax;
     part<u8>(low4, 0) = u8(0xBu);
-    enter(c, aligned - 0xB8, 0x4261A0u, 0x43C805u);  // NativeString_Concat
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x2D5);  // NativeString_Concat
     esi = low8C;
     lowB4 = eax;
     ecx = esi;
     part<u8>(low4, 0) = u8(0xCu);
-    enter(c, aligned - 0xB4, 0xBD49B0u, 0x43C819u);  // SaveStorage_AppendArchiveBytes
+    enter(c, aligned - 0xB4, game::exe::fn::mission::appendText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x2E9);  // SaveStorage_AppendArchiveBytes
     eax = low64;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(low4, 0) = u8(0xBu);
@@ -344,9 +344,9 @@ at43C7A2:
     ecx += 1;
     lowB8 = ecx;
     lowBC = eax;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C839u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x309);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C840u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x310);  // SizedStoragePool_ReturnBlock
 at43C840:
     ecx = low4C;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
@@ -357,9 +357,9 @@ at43C840:
     eax += 1;
     lowB8 = eax;
     lowBC = ecx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C860u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x330);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C867u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x337);  // SizedStoragePool_ReturnBlock
 at43C867:
     ecx = low54;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
@@ -370,9 +370,9 @@ at43C867:
     eax += 1;
     lowB8 = eax;
     lowBC = ecx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C887u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x357);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C88Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x35E);  // SizedStoragePool_ReturnBlock
 at43C88E:
     ecx = low3C;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
@@ -383,9 +383,9 @@ at43C88E:
     eax += 1;
     lowB8 = eax;
     lowBC = ecx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C8AEu);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x37E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C8B5u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x385);  // SizedStoragePool_ReturnBlock
 at43C8B5:
     { const u32 left = ebx, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(low4, 0) = u8(7);
@@ -395,9 +395,9 @@ at43C8B5:
     eax += 1;
     lowB8 = eax;
     lowBC = ebx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C8D1u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x3A1);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C8D8u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x3A8);  // SizedStoragePool_ReturnBlock
 at43C8D8:
     ecx = low84;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
@@ -408,12 +408,12 @@ at43C8D8:
     eax += 1;
     lowB8 = eax;
     lowBC = ecx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C8F8u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x3C8);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C8FFu);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x3CF);  // SizedStoragePool_ReturnBlock
 at43C8FF:
     ecx = aligned - 0x38;
-    enter(c, aligned - 0xB0, 0xB661B0u, 0x43C908u);  // LuaObject_IsTable
+    enter(c, aligned - 0xB0, game::exe::fn::luaObject::isTable, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x3D8);  // LuaObject_IsTable
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     lowB4 = 1;
     if (zero) goto at43C9A1;
@@ -421,21 +421,21 @@ at43C8FF:
     ecx = aligned - 0x80;
     low80 = edi;
     low7C = edi;
-    enter(c, aligned - 0xB8, 0x41DD40u, 0x43C925u);  // NativeString_Resize
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x3F5);  // NativeString_Resize
     eax = low7C;
     if (eax == edi) goto at43C943;
     edx = low80;
     edx += 1;
     lowB4 = edx;
-    lowB8 = 0xCE4390u;
+    lowB8 = game::exe::var::rdata::rdata_CE4390;
     lowBC = eax;
-    enter(c, aligned - 0xBC, 0xBF7680u, 0x43C940u);  // _memcpy
+    enter(c, aligned - 0xBC, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x410);  // _memcpy
 at43C943:
     eax = aligned - 0x80;
     lowB4 = eax;
     ecx = esi;
     part<u8>(low4, 0) = u8(0xDu);
-    enter(c, aligned - 0xB4, 0xBD49B0u, 0x43C957u);  // SaveStorage_AppendArchiveBytes
+    enter(c, aligned - 0xB4, game::exe::fn::mission::appendText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x427);  // SaveStorage_AppendArchiveBytes
     eax = low7C;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(low4, 0) = u8(6);
@@ -445,9 +445,9 @@ at43C943:
     ecx += 1;
     lowB8 = ecx;
     lowBC = eax;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43C977u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x447);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43C97Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x44E);  // SizedStoragePool_ReturnBlock
 at43C97E:
     ecx = arg2;
     edx = arg1;
@@ -457,44 +457,44 @@ at43C97E:
     edx = low78;
     edx += 1;
     ecx = aligned - 0x38;
-    enter(c, aligned - 0xB8, 0x43C530u, 0x43C99Cu);  // LuaTable_DumpSourceText
+    enter(c, aligned - 0xB8, game::exe::fn::script::BSP_LuaTable_DumpSourceText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x46C);  // LuaTable_DumpSourceText
     goto at43CABD;
 at43C9A1:
     lowB8 = 2;
     ecx = aligned - 0xA4;
     lowA4 = edi;
     lowA0 = edi;
-    enter(c, aligned - 0xB8, 0x41DD40u, 0x43C9B4u);  // NativeString_Resize
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x484);  // NativeString_Resize
     esi = lowA0;
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
     ebx = lowA4;
     if (zero) goto at43C9D2;
     eax = ebx + 1;
     lowB4 = eax;
-    lowB8 = 0xCE438Cu;
+    lowB8 = game::exe::var::rdata::rdata_CE438C;
     lowBC = esi;
-    enter(c, aligned - 0xBC, 0xBF7680u, 0x43C9CFu);  // _memcpy
+    enter(c, aligned - 0xBC, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x49F);  // _memcpy
 at43C9D2:
     edx = aligned - 0x38;
     ecx = aligned - 0x70;
     part<u8>(low4, 0) = u8(0xEu);
-    enter(c, aligned - 0xB0, 0x43C1C0u, 0x43C9E7u);  // LuaValue_FormatSourceText
+    enter(c, aligned - 0xB0, game::exe::fn::script::BSP_LuaValue_FormatSourceText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x4B7);  // LuaValue_FormatSourceText
     lowB4 = eax;
-    edx = 0xCE3A90u;
+    edx = game::exe::var::rdata::rdata_CE3A90;
     ecx = aligned - 0x60;
     part<u8>(low4, 0) = u8(0xFu);
-    enter(c, aligned - 0xB4, 0x43C130u, 0x43C9FEu);  // NativeString_ConstructPrefixedHeader
+    enter(c, aligned - 0xB4, game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x4CE);  // NativeString_ConstructPrefixedHeader
     ecx = aligned - 0xA4;
     lowB4 = ecx;
     edx = aligned - 0x48;
     lowB8 = edx;
     ecx = eax;
     part<u8>(low4, 0) = u8(0x10u);
-    enter(c, aligned - 0xB8, 0x4261A0u, 0x43CA17u);  // NativeString_Concat
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x4E7);  // NativeString_Concat
     ecx = low8C;
     lowB4 = eax;
     part<u8>(low4, 0) = u8(0x11u);
-    enter(c, aligned - 0xB4, 0xBD49B0u, 0x43CA29u);  // SaveStorage_AppendArchiveBytes
+    enter(c, aligned - 0xB4, game::exe::fn::mission::appendText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x4F9);  // SaveStorage_AppendArchiveBytes
     eax = low44;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(low4, 0) = u8(0x10u);
@@ -504,9 +504,9 @@ at43C9D2:
     ecx += 1;
     lowB8 = ecx;
     lowBC = eax;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43CA49u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x519);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43CA50u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x520);  // SizedStoragePool_ReturnBlock
 at43CA50:
     ecx = low5C;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
@@ -517,9 +517,9 @@ at43CA50:
     eax += 1;
     lowB8 = eax;
     lowBC = ecx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43CA70u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x540);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43CA77u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x547);  // SizedStoragePool_ReturnBlock
 at43CA77:
     ecx = low6C;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
@@ -530,9 +530,9 @@ at43CA77:
     eax += 1;
     lowB8 = eax;
     lowBC = ecx;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43CA97u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x567);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43CA9Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x56E);  // SizedStoragePool_ReturnBlock
 at43CA9E:
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(low4, 0) = u8(6);
@@ -541,9 +541,9 @@ at43CA9E:
     eax = ebx + 1;
     lowB8 = eax;
     lowBC = esi;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43CAB6u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x586);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43CABDu);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x58D);  // SizedStoragePool_ReturnBlock
 at43CABD:
     esi = low74;
     eax = aligned - 0x38;
@@ -551,17 +551,17 @@ at43CABD:
     ecx = aligned - 0x24;
     lowB8 = ecx;
     ecx = esi;
-    enter(c, aligned - 0xB8, 0xB67190u, 0x43CAD5u);  // LuaObject_IterateNext
+    enter(c, aligned - 0xB8, game::exe::fn::mission::nextPair, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x5A5);  // LuaObject_IterateNext
     edx = aligned - 0x24;
     lowB4 = edx;
     ecx = esi;
-    enter(c, aligned - 0xB4, 0xB66420u, 0x43CAE4u);  // LuaObject_IsUnbound
+    enter(c, aligned - 0xB4, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x5B4);  // LuaObject_IsUnbound
     if (u8(eax) == 0) goto at43C734;
 at43CAEC:
     { const u32 left = low78, right = edi, result = u32(left - right); zero = result == 0; }
-    ebx = 0xCE4388u;
+    ebx = game::exe::var::rdata::rdata_CE4388;
     if (!zero) goto at43CAFC;
-    ebx = 0xCE4384u;
+    ebx = game::exe::var::rdata::rdata_CE4384;
 at43CAFC:
     eax = ebx;
     lowA4 = edi;
@@ -575,7 +575,7 @@ at43CB10:
     lowB4 = 1;
     lowB8 = eax;
     ecx = aligned - 0xA4;
-    enter(c, aligned - 0xB8, 0x41DD40u, 0x43CB27u);  // NativeString_Resize
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x5F7);  // NativeString_Resize
     esi = lowA0;
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
     edi = lowA4;
@@ -584,7 +584,7 @@ at43CB10:
     lowB4 = eax;
     lowB8 = ebx;
     lowBC = esi;
-    enter(c, aligned - 0xBC, 0xBF7680u, 0x43CB3Eu);  // _memcpy
+    enter(c, aligned - 0xBC, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x60E);  // _memcpy
 at43CB41:
     ecx = aligned - 0xA4;
     lowB4 = ecx;
@@ -593,11 +593,11 @@ at43CB41:
     lowB8 = edx;
     ecx = aligned - 0x94;
     part<u8>(low4, 0) = u8(u8(ebx));
-    enter(c, aligned - 0xB8, 0x4261A0u, 0x43CB5Du);  // NativeString_Concat
+    enter(c, aligned - 0xB8, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x62D);  // NativeString_Concat
     ecx = low8C;
     lowB4 = eax;
     part<u8>(low4, 0) = u8(0x13u);
-    enter(c, aligned - 0xB4, 0xBD49B0u, 0x43CB6Fu);  // SaveStorage_AppendArchiveBytes
+    enter(c, aligned - 0xB4, game::exe::fn::mission::appendText, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x63F);  // SaveStorage_AppendArchiveBytes
     eax = low6C;
     { const u32 result = u32(eax); zero = result == 0; }
     part<u8>(low4, 0) = u8(u8(ebx));
@@ -607,9 +607,9 @@ at43CB41:
     ecx += 1;
     lowB8 = ecx;
     lowBC = eax;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43CB8Eu);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x65E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43CB95u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x665);  // SizedStoragePool_ReturnBlock
 at43CB95:
     { const u32 result = u32(esi); zero = result == 0; }
     part<u8>(low4, 0) = u8(6);
@@ -618,16 +618,16 @@ at43CB95:
     eax = edi + 1;
     lowB8 = eax;
     lowBC = esi;
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43CBADu);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x67D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43CBB4u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x684);  // SizedStoragePool_ReturnBlock
 at43CBB4:
     ecx = aligned - 0x38;
     part<u8>(low4, 0) = u8(5);
-    enter(c, aligned - 0xB0, 0xB67700u, 0x43CBC5u);  // LuaObject_Destruct
+    enter(c, aligned - 0xB0, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x695);  // LuaObject_Destruct
     ecx = aligned - 0x24;
     part<u8>(low4, 0) = u8(0);
-    enter(c, aligned - 0xB0, 0xB67700u, 0x43CBD9u);  // LuaObject_Destruct
+    enter(c, aligned - 0xB0, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x6A9);  // LuaObject_Destruct
     eax = low90;
     { const u32 result = u32(eax); zero = result == 0; }
     low4 = 0xFFFFFFFFu;
@@ -638,9 +638,9 @@ at43CBB4:
     lowB8 = ecx;
     lowBC = eax;
 at43CBF7:
-    enter(c, aligned - 0xBC, 0x419CC0u, 0x43CBFCu);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xBC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x6CC);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xBC, 0xBD1510u, 0x43CC03u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xBC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_LuaTable_DumpSourceText + 0x6D3);  // SizedStoragePool_ReturnBlock
 at43CC03:
     ecx = lowC;
     edi = lowB0;
@@ -792,7 +792,7 @@ void DeviceEntity_OnKilledLua(GunBase* self) {
                     value = *child_4 + 12;
                 }
                 else {
-                    value = 0xf87574;
+                    value = game::exe::var::nowhere;
                 }
                 if (self->field_C8 == 0) exe::EntityPose_RefreshWorld(self, child_4);
                 exe::Vector3f_TransformProjectPoint(&string, value, &self->field_CC, 0);
@@ -848,7 +848,7 @@ void function_4413D0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -856,18 +856,18 @@ void function_4413D0() {
 void enter_441210(Cpu& c) { enterPrivate(c, 0, [&] { return LuaObjectVector_Tidy(incoming<LuaObjectVector*>(c.ecx), incoming<LuaObject*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x422490, "auto_script", "function_422490", GAME_STDCALL(function_422490)},
-    {0x42A9A0, "auto_script", "function_42A9A0", GAME_MEMBER(function_42A9A0)},
-    {0x42C090, "auto_script", "RandomWander_Evaluate", GAME_MEMBER(RandomWander_Evaluate)},
-    {0x43C1C0, "auto_script", "LuaValue_FormatSourceText", GAME_REGISTERS(LuaValue_FormatSourceText)},
-    {0x43C530, "auto_script", "LuaTable_DumpSourceText", enter_43C530},
-    {0x43D8F0, "auto_script", "LuaTable_CopyIntoPropertyBag", GAME_REGISTERS(LuaTable_CopyIntoPropertyBag)},
-    {0x440AC0, "auto_script", "GunClass_ReadLuaExplosionEfx", GAME_MEMBER(GunClass_ReadLuaExplosionEfx)},
-    {0x440CF0, "auto_script", "function_440CF0", GAME_MEMBER(function_440CF0)},
-    {0x440F50, "auto_script", "DeviceEntity_OnKilledLua", GAME_MEMBER(DeviceEntity_OnKilledLua)},
-    {0x441210, "auto_script", "LuaObjectVector_Tidy", enter_441210},
-    {0x4413C0, "auto_script", "thunk_BSP_LuaObjectVector_Tidy", GAME_MEMBER(thunk_BSP_LuaObjectVector_Tidy)},
-    {0x4413D0, "auto_script", "function_4413D0", GAME_STDCALL(function_4413D0)},
+    {EXE_ROW(fn::script::fn_422490), "auto_script", "function_422490", GAME_STDCALL(function_422490)},
+    {EXE_ROW(fn::script::setShakeDecayCall), "auto_script", "function_42A9A0", GAME_MEMBER(function_42A9A0)},
+    {EXE_ROW(fn::script::BSP_RandomWander_Evaluate), "auto_script", "RandomWander_Evaluate", GAME_MEMBER(RandomWander_Evaluate)},
+    {EXE_ROW(fn::script::BSP_LuaValue_FormatSourceText), "auto_script", "LuaValue_FormatSourceText", GAME_REGISTERS(LuaValue_FormatSourceText)},
+    {s32(game::exe::fn::script::BSP_LuaTable_DumpSourceText), "auto_script", "LuaTable_DumpSourceText", enter_43C530},
+    {EXE_ROW(fn::luaTable::copyIntoPropertyBag), "auto_script", "LuaTable_CopyIntoPropertyBag", GAME_REGISTERS(LuaTable_CopyIntoPropertyBag)},
+    {EXE_ROW(fn::weapons::BSP_GunClass_ReadLuaExplosionEfx), "auto_script", "GunClass_ReadLuaExplosionEfx", GAME_MEMBER(GunClass_ReadLuaExplosionEfx)},
+    {EXE_ROW(fn::script::fn_440CF0), "auto_script", "function_440CF0", GAME_MEMBER(function_440CF0)},
+    {EXE_ROW(fn::device::isActive), "auto_script", "DeviceEntity_OnKilledLua", GAME_MEMBER(DeviceEntity_OnKilledLua)},
+    {s32(game::exe::fn::script::BSP_LuaObjectVector_Tidy), "auto_script", "LuaObjectVector_Tidy", enter_441210},
+    {EXE_ROW(fn::script::thunk_BSP_LuaObjectVector_Tidy), "auto_script", "thunk_BSP_LuaObjectVector_Tidy", GAME_MEMBER(thunk_BSP_LuaObjectVector_Tidy)},
+    {EXE_ROW(fn::script::fn_4413D0), "auto_script", "function_4413D0", GAME_STDCALL(function_4413D0)},
 };
 extern "C" const x32::Fn k3a_00422490 = GAME_STDCALL(function_422490); extern "C" void k3_00422490(x32::Cpu& c) { k3a_00422490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043C1C0 = GAME_REGISTERS(LuaValue_FormatSourceText); extern "C" void k3_0043C1C0(x32::Cpu& c) { k3a_0043C1C0(c); }   // K3 direct target

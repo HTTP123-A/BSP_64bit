@@ -23,49 +23,49 @@ void enter_4654D0(Cpu& c) {
     edx = memory<u32>(eax + 0x5C);
     wordC = 8;
     ecx = esi;
-    enter(c, entry - 0xC, edx, 0x4654EBu);
+    enter(c, entry - 0xC, edx, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x1B);
     if (u8(eax) == 0) goto at465565;
     edi += 0x2Cu;
-    wordC = 0xCE5490u;  // "Surface"
+    wordC = game::exe::var::text::Surface;  // "Surface"
     ecx = edi;
-    enter(c, entry - 0xC, 0x425850u, 0x4654FEu);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0xC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x2E);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at465510;
     wordC = 0;
     ecx = esi;
-    enter(c, entry - 0xC, 0x8528B0u, 0x46550Bu);  // SubmarineUnit_SetDepthLevel
+    enter(c, entry - 0xC, game::exe::fn::shipAi::setDepthLevel, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x3B);  // SubmarineUnit_SetDepthLevel
     edi = word8;
     esi = word4;
     c.esp = entry + 8; return;
 at465510:
-    wordC = 0xCE5418u;  // "Periscope"
+    wordC = game::exe::var::text::Periscope;  // "Periscope"
     ecx = edi;
-    enter(c, entry - 0xC, 0x425850u, 0x46551Cu);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0xC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x4C);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at46552E;
     wordC = 1;
     ecx = esi;
-    enter(c, entry - 0xC, 0x8528B0u, 0x465529u);  // SubmarineUnit_SetDepthLevel
+    enter(c, entry - 0xC, game::exe::fn::shipAi::setDepthLevel, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x59);  // SubmarineUnit_SetDepthLevel
     edi = word8;
     esi = word4;
     c.esp = entry + 8; return;
 at46552E:
-    wordC = 0xCE5484u;  // "Underwater"
+    wordC = game::exe::var::text::Underwater;  // "Underwater"
     ecx = edi;
-    enter(c, entry - 0xC, 0x425850u, 0x46553Au);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0xC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x6A);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at46554C;
     wordC = 2;
     ecx = esi;
-    enter(c, entry - 0xC, 0x8528B0u, 0x465547u);  // SubmarineUnit_SetDepthLevel
+    enter(c, entry - 0xC, game::exe::fn::shipAi::setDepthLevel, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x77);  // SubmarineUnit_SetDepthLevel
     edi = word8;
     esi = word4;
     c.esp = entry + 8; return;
 at46554C:
-    wordC = 0xCE5478u;  // "Maxdepth"
+    wordC = game::exe::var::text::Maxdepth;  // "Maxdepth"
     ecx = edi;
-    enter(c, entry - 0xC, 0x425850u, 0x465558u);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0xC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x88);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at465565;
     wordC = 3;
     ecx = esi;
-    enter(c, entry - 0xC, 0x8528B0u, 0x465565u);  // SubmarineUnit_SetDepthLevel
+    enter(c, entry - 0xC, game::exe::fn::shipAi::setDepthLevel, game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth + 0x95);  // SubmarineUnit_SetDepthLevel
 at465565:
     edi = word8;
     esi = word4;
@@ -73,7 +73,7 @@ at465565:
 }
 
 x32::Rep rows[] = {
-    {0x4654D0, "auto_ships", "EntityCommand_SetSubmarineDepth", enter_4654D0},
+    {s32(game::exe::fn::ships::BSP_EntityCommand_SetSubmarineDepth), "auto_ships", "EntityCommand_SetSubmarineDepth", enter_4654D0},
 };
 const bool installed = install(rows);
 }  // namespace

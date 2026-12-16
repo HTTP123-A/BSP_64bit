@@ -39,9 +39,9 @@ void UnitGunneryAi_AttachToTickElement(UnitGunneryAi* self, TickSubnode* tickSub
     self->field_AC = 3;
     const s32 value_77 = self->field_77;
     const s32 value_78 = self->field_78;
-    self->field_70 = 0x1010101;
-    at<s32>(self, 116) = 0x1010101;
-    at<s32>(self, 120) = 0x1010101;
+    self->field_70 = game::exe::var::data::data_1010101;
+    at<s32>(self, 116) = game::exe::var::data::data_1010101;
+    at<s32>(self, 120) = game::exe::var::data::data_1010101;
     self->field_77 = u8(value_77);
     self->field_78 = u8(value_78);
     exe::UnitGunneryAi_CreateDirectorBridge(self);
@@ -125,16 +125,16 @@ void GunBot_Attach(GunBot* self, TickSubnode* unit2) {
 }
 
 x32::Rep rows[] = {
-    {0x864BD0, "auto_ai", "UnitGunneryAi_AttachToTickElement", GAME_MEMBER(UnitGunneryAi_AttachToTickElement)},
-    {0x864CA0, "auto_ai", "UnitGunneryAi_AddGunToTargetRecord", GAME_MEMBER(UnitGunneryAi_AddGunToTargetRecord)},
-    {0x8FB4C0, "auto_ai", "AAGunnerBot_GetBulletThrowMul", GAME_MEMBER(AAGunnerBot_GetBulletThrowMul)},
-    {0x8FB4E0, "auto_ai", "TailGunnerBot_GetBulletThrowMul", GAME_MEMBER(TailGunnerBot_GetBulletThrowMul)},
-    {0x8FB500, "auto_ai", "AAFlakBot_GetBulletThrowMul", GAME_MEMBER(AAFlakBot_GetBulletThrowMul)},
-    {0x8FB530, "auto_ai", "GunBot_GetLevelRowField14TorpedoClass", GAME_MEMBER(GunBot_GetLevelRowField14TorpedoClass)},
-    {0x8FB550, "auto_ai", "TorpedoBot_GetBulletThrowMul", GAME_MEMBER(TorpedoBot_GetBulletThrowMul)},
-    {0x8FB570, "auto_ai", "DepthChargeBot_GetBulletThrowMul", GAME_MEMBER(DepthChargeBot_GetBulletThrowMul)},
-    {0x8FB590, "auto_ai", "GunBot_AcceptsTargetDepthChargeClass", GAME_STDCALL(GunBot_AcceptsTargetDepthChargeClass)},
-    {0x8FBC80, "auto_ai", "GunBot_Attach", GAME_MEMBER(GunBot_Attach)},
+    {EXE_ROW(fn::ai::UnitGunneryAi_AttachToTickElement), "auto_ai", "UnitGunneryAi_AttachToTickElement", GAME_MEMBER(UnitGunneryAi_AttachToTickElement)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_AddGunToTargetRecord), "auto_ai", "UnitGunneryAi_AddGunToTargetRecord", GAME_MEMBER(UnitGunneryAi_AddGunToTargetRecord)},
+    {EXE_ROW(fn::ai::AAGunnerBot_GetBulletThrowMul), "auto_ai", "AAGunnerBot_GetBulletThrowMul", GAME_MEMBER(AAGunnerBot_GetBulletThrowMul)},
+    {EXE_ROW(fn::ai::TailGunnerBot_GetBulletThrowMul), "auto_ai", "TailGunnerBot_GetBulletThrowMul", GAME_MEMBER(TailGunnerBot_GetBulletThrowMul)},
+    {EXE_ROW(fn::ai::AAFlakBot_GetBulletThrowMul), "auto_ai", "AAFlakBot_GetBulletThrowMul", GAME_MEMBER(AAFlakBot_GetBulletThrowMul)},
+    {EXE_ROW(fn::ai::GunBot_GetLevelRowField14TorpedoClass), "auto_ai", "GunBot_GetLevelRowField14TorpedoClass", GAME_MEMBER(GunBot_GetLevelRowField14TorpedoClass)},
+    {EXE_ROW(fn::ai::TorpedoBot_GetBulletThrowMul), "auto_ai", "TorpedoBot_GetBulletThrowMul", GAME_MEMBER(TorpedoBot_GetBulletThrowMul)},
+    {EXE_ROW(fn::ai::DepthChargeBot_GetBulletThrowMul), "auto_ai", "DepthChargeBot_GetBulletThrowMul", GAME_MEMBER(DepthChargeBot_GetBulletThrowMul)},
+    {EXE_ROW(fn::ai::GunBot_AcceptsTargetDepthChargeClass), "auto_ai", "GunBot_AcceptsTargetDepthChargeClass", GAME_STDCALL(GunBot_AcceptsTargetDepthChargeClass)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_Attach), "auto_ai", "GunBot_Attach", GAME_MEMBER(GunBot_Attach)},
 };
 extern "C" const x32::Fn k3a_00864CA0 = GAME_MEMBER(UnitGunneryAi_AddGunToTargetRecord); extern "C" void k3_00864CA0(x32::Cpu& c) { k3a_00864CA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008FBC80 = GAME_MEMBER(GunBot_Attach); extern "C" void k3_008FBC80(x32::Cpu& c) { k3a_008FBC80(c); }   // K3 direct target

@@ -14,7 +14,7 @@ GuiWidget* GuiManager_FindWidgetByDottedPath(GuiManager* self) {
     exe::NativeString_Resize(&string3, 1, 1);
     auto* characters = string3.characters.get();
     const s32 length2 = string3.length;
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A70u), u32(length2 + 1));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::dot), u32(length2 + 1));
     String string{};
     exe::NativeString_Concat(self, &string, &string3);
     if (characters) {
@@ -25,7 +25,7 @@ GuiWidget* GuiManager_FindWidgetByDottedPath(GuiManager* self) {
     do {
         auto* characters2 = string.characters.get();
         if (characters2 && string.length != 0) {
-            strcspn = exe::strcspn(characters2, 0xce3a70);
+            strcspn = exe::strcspn(characters2, s32(game::exe::var::strings::dot));
             if (strcspn != string.length) break;
         }
         strcspn = -1;
@@ -64,7 +64,7 @@ GuiWidget* GuiManager_FindWidgetByDottedPath(GuiManager* self) {
                         do {
                             characters5 = string.characters.get();
                             if (characters5 && length3 != 0) {
-                                strcspn2 = exe::strcspn(characters5, 0xce3a70);
+                                strcspn2 = exe::strcspn(characters5, s32(game::exe::var::strings::dot));
                                 if (strcspn2 != string.length) break;
                             }
                             strcspn2 = -1;
@@ -202,10 +202,10 @@ s32 GameSettings_GetLanguageFontPath(GameSettings* self) {
     auto* object_10 = g_F88974.get();
     const s32 value = self->width * 32;
     auto* object = as<Object_11>(advance(object_10, value + 24));
-    if (at<s32>(object_10, value + 24) == 0) return 0xce3a0c;
+    if (at<s32>(object_10, value + 24) == 0) return s32(game::exe::var::strings::empty);
     const s32 value_4 = object->field_4;
     if (value_4 != 0) return value_4;
-    return 0xf88a3c;
+    return s32(game::exe::var::data::data_F88A3C);
 }
 
 // 8D48C0
@@ -213,7 +213,7 @@ s32 GameSettings_GetLanguageFontPath(GameSettings* self) {
 s32 Settings_GetLanguageLockitId(Settings* self) {
     const s32 value = at<s32>(g_F88974, self->groups * 32 + 12);
     if (value != 0) return value;
-    return 0xf88a3c;
+    return s32(game::exe::var::data::data_F88A3C);
 }
 
 // 8D5340
@@ -236,17 +236,17 @@ StringBuilder* StringBuilder_CopyConstruct(StringBuilder* self, String* string) 
 }
 
 x32::Rep rows[] = {
-    {0x8C8C20, "auto_menu", "GuiManager_FindWidgetByDottedPath", GAME_MEMBER(GuiManager_FindWidgetByDottedPath)},
-    {0x8D41C0, "auto_menu", "Settings_ResetGameDefaults", GAME_MEMBER(Settings_ResetGameDefaults)},
-    {0x8D4210, "auto_menu", "Settings_VideoModeDiffers", GAME_MEMBER(Settings_VideoModeDiffers)},
-    {0x8D4260, "auto_menu", "Settings_GetUnitLabelKey", GAME_MEMBER(Settings_GetUnitLabelKey)},
-    {0x8D4390, "auto_menu", "TextScanner_AcceptKeyword", GAME_MEMBER(TextScanner_AcceptKeyword)},
-    {0x8D4520, "auto_menu", "Settings_ResetVideoDefaults", GAME_MEMBER(Settings_ResetVideoDefaults)},
-    {0x8D45C0, "auto_menu", "function_8D45C0", GAME_STDCALL(function_8D45C0)},
-    {0x8D4820, "auto_menu", "Settings_ResetControlDefaults", GAME_MEMBER(Settings_ResetControlDefaults)},
-    {0x8D4890, "auto_menu", "GameSettings_GetLanguageFontPath", GAME_MEMBER(GameSettings_GetLanguageFontPath)},
-    {0x8D48C0, "auto_menu", "Settings_GetLanguageLockitId", GAME_MEMBER(Settings_GetLanguageLockitId)},
-    {0x8D5340, "auto_menu", "StringBuilder_CopyConstruct", GAME_MEMBER(StringBuilder_CopyConstruct)},
+    {EXE_ROW(fn::menu::GuiManager_FindWidgetByDottedPath), "auto_menu", "GuiManager_FindWidgetByDottedPath", GAME_MEMBER(GuiManager_FindWidgetByDottedPath)},
+    {EXE_ROW(fn::mission::resetGameSettings), "auto_menu", "Settings_ResetGameDefaults", GAME_MEMBER(Settings_ResetGameDefaults)},
+    {EXE_ROW(fn::other::BSP_Settings_VideoModeDiffers), "auto_menu", "Settings_VideoModeDiffers", GAME_MEMBER(Settings_VideoModeDiffers)},
+    {EXE_ROW(fn::other::BSP_Settings_GetUnitLabelKey), "auto_menu", "Settings_GetUnitLabelKey", GAME_MEMBER(Settings_GetUnitLabelKey)},
+    {EXE_ROW(fn::menu::TextScanner_AcceptKeyword), "auto_menu", "TextScanner_AcceptKeyword", GAME_MEMBER(TextScanner_AcceptKeyword)},
+    {EXE_ROW(fn::other::BSP_Settings_ResetVideoDefaults), "auto_menu", "Settings_ResetVideoDefaults", GAME_MEMBER(Settings_ResetVideoDefaults)},
+    {EXE_ROW(fn::menu::fn_8D45C0), "auto_menu", "function_8D45C0", GAME_STDCALL(function_8D45C0)},
+    {EXE_ROW(fn::mission::resetControls), "auto_menu", "Settings_ResetControlDefaults", GAME_MEMBER(Settings_ResetControlDefaults)},
+    {EXE_ROW(fn::hud::BSP_GameSettings_GetLanguageFontPath), "auto_menu", "GameSettings_GetLanguageFontPath", GAME_MEMBER(GameSettings_GetLanguageFontPath)},
+    {EXE_ROW(fn::other::BSP_Settings_GetLanguageLockitId), "auto_menu", "Settings_GetLanguageLockitId", GAME_MEMBER(Settings_GetLanguageLockitId)},
+    {EXE_ROW(fn::other::BSP_StringBuilder_CopyConstruct), "auto_menu", "StringBuilder_CopyConstruct", GAME_MEMBER(StringBuilder_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_008D4820 = GAME_MEMBER(Settings_ResetControlDefaults); extern "C" void k3_008D4820(x32::Cpu& c) { k3a_008D4820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008D41C0 = GAME_MEMBER(Settings_ResetGameDefaults); extern "C" void k3_008D41C0(x32::Cpu& c) { k3a_008D41C0(c); }   // K3 direct target

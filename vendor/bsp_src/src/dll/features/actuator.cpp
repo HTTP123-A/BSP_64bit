@@ -30,8 +30,8 @@
 
 namespace ultra::actuator {
 namespace {
-constexpr uintptr_t kChanStep = 0x7DE1E0, kClock = 0xF876A4;
-constexpr uintptr_t kSiteChan1 = 0x7DE3B1, kSiteChan2 = 0x7DE3D8, kSiteChan3 = 0x7DE400;
+constexpr uintptr_t kChanStep = ::game::exe::fn::planes::stepActuator, kClock = ::game::exe::var::gameTime;
+constexpr uintptr_t kSiteChan1 = 0x7DE3B1, kSiteChan2 = 0x7DE3D8, kSiteChan3 = ::game::exe::fn::other::fn_7DE400;
 using StepFn = void(__thiscall*)(uint8_t* ch, float dt);
 const auto ChanOrig = reinterpret_cast<StepFn>(kChanStep);
 volatile long g_calls, g_moving, g_diff, g_unread;

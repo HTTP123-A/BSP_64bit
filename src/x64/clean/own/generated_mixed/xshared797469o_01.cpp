@@ -19,46 +19,46 @@ void enter_7996C0(Cpu& c) {
     word4 = ebx;
     word8 = esi;
     wordC = edi;
-    word10 = 0xD046D4u;
-    word14 = 0xD046C4u;  // "moviecamera.log"
-    enter(c, entry - 0x14, 0xBF838Eu, 0x7996D2u);  // _fopen
-    { const u8 left = memory<u8>(0xF871BAu), right = 0, result = u8(left - right); zero = result == 0; }
+    word10 = game::exe::var::text::at;
+    word14 = game::exe::var::text::moviecamera_log;  // "moviecamera.log"
+    enter(c, entry - 0x14, game::exe::fn::mission::openFile, game::exe::fn::camera::BSP_MovieCameraLog_Append + 0x12);  // _fopen
+    { const u8 left = memory<u8>(game::exe::var::data::data_F871BA), right = 0, result = u8(left - right); zero = result == 0; }
     esi = eax;
     if (!zero) goto at7996F9;
     word10 = esi;
     word14 = 9;
     word18 = 1;
-    word1C = 0xD046B8u;
-    enter(c, entry - 0x1C, 0xBFB08Bu, 0x7996EFu);
-    memory<u8>(0xF871BAu) = u8(1);
+    word1C = game::exe::var::rdata::rdata_D046B8;
+    enter(c, entry - 0x1C, game::exe::fn::mission::writeToFile, game::exe::fn::camera::BSP_MovieCameraLog_Append + 0x2F);
+    memory<u8>(game::exe::var::data::data_F871BA) = u8(1);
 at7996F9:
     edi = arg2;
     { const u32 result = u32(edi); zero = result == 0; }
     eax = edi;
     if (!zero) goto at799708;
-    eax = 0xF871BBu;
+    eax = game::exe::var::data::data_F871BB;
 at799708:
     ebx = arg1;
     word10 = esi;
     word14 = ebx;
     word18 = 1;
     word1C = eax;
-    enter(c, entry - 0x1C, 0xBFB08Bu, 0x799716u);
+    enter(c, entry - 0x1C, game::exe::fn::mission::writeToFile, game::exe::fn::camera::BSP_MovieCameraLog_Append + 0x56);
     word20 = esi;
     word24 = 1;
     word28 = 1;
-    word2C = 0xCE4390u;
-    enter(c, entry - 0x2C, 0xBFB08Bu, 0x799725u);
+    word2C = game::exe::var::rdata::rdata_CE4390;
+    enter(c, entry - 0x2C, game::exe::fn::mission::writeToFile, game::exe::fn::camera::BSP_MovieCameraLog_Append + 0x65);
     word30 = esi;
-    enter(c, entry - 0x30, 0xBF8081u, 0x79972Bu);
+    enter(c, entry - 0x30, game::exe::fn::mission::closeFile, game::exe::fn::camera::BSP_MovieCameraLog_Append + 0x6B);
     if (edi == 0) goto at799745;
     word10 = 1;
     ebx += 1;
     word14 = ebx;
     word18 = edi;
-    enter(c, entry - 0x18, 0x419CC0u, 0x79973Eu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x18, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_MovieCameraLog_Append + 0x7E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x18, 0xBD1510u, 0x799745u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_MovieCameraLog_Append + 0x85);  // SizedStoragePool_ReturnBlock
 at799745:
     edi = wordC;
     esi = word8;
@@ -67,7 +67,7 @@ at799745:
 }
 
 x32::Rep rows[] = {
-    {0x7996C0, "auto_mixed", "MovieCameraLog_Append", enter_7996C0},
+    {s32(game::exe::fn::camera::BSP_MovieCameraLog_Append), "auto_mixed", "MovieCameraLog_Append", enter_7996C0},
 };
 const bool installed = install(rows);
 }  // namespace

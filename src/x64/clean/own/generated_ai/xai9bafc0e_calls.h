@@ -5,21 +5,21 @@
 #include "xai9bafc0e_types.h"
 
 namespace game::xai9bafc0e {
-constexpr u32 kTable_BotTaskLeaveAlone = 0xD20658;   // table of functions
-constexpr u32 kTable_BotTaskPullUp = 0xD20568;   // table of functions
-constexpr u32 kTable_BotTaskTightTurn = 0xD205E0;   // table of functions
-constexpr u32 kText_leavealone = 0xD206C0;   // "leavealone"
-constexpr u32 kText_left = 0xD20368;   // "left"
-constexpr u32 kText_pullup = 0xD205D4;   // "pullup"
-constexpr u32 kText_refPitch = 0xD20350;   // "refPitch"
-constexpr u32 kText_safePitch = 0xD2035C;   // "safePitch"
-constexpr u32 kText_started = 0xD20348;   // "started"
-constexpr u32 kText_tightturn = 0xD2064C;   // "tightturn"
+constexpr u32 kTable_BotTaskLeaveAlone = game::exe::var::rdata::rdata_D20658;   // table of functions
+constexpr u32 kTable_BotTaskPullUp = game::exe::var::rdata::rdata_D20568;   // table of functions
+constexpr u32 kTable_BotTaskTightTurn = game::exe::var::rdata::rdata_D205E0;   // table of functions
+constexpr u32 kText_leavealone = game::exe::var::text::leavealone;   // "leavealone"
+constexpr u32 kText_left = game::exe::var::text::left;   // "left"
+constexpr u32 kText_pullup = game::exe::var::text::pullup;   // "pullup"
+constexpr u32 kText_refPitch = game::exe::var::text::refPitch;   // "refPitch"
+constexpr u32 kText_safePitch = game::exe::var::text::safePitch;   // "safePitch"
+constexpr u32 kText_started = game::exe::var::text::started;   // "started"
+constexpr u32 kText_tightturn = game::exe::var::text::tightturn;   // "tightturn"
 namespace exe {
-inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, 0x99C6F0, self, {a1, a2}); }
-inline s32 BotTaskConditioned_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BA830, 0x9BA830, self, {a1, a2}); }
-inline s32 BotTaskConditioned_DestructBody(Word self) { return callVia<s32>(k3_009BAF60, 0x9BAF60, self); }
-inline BotTaskPullUp* BotTaskPullUp_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<BotTaskPullUp*>(k3_009BB180, 0x9BB180, self, {a1, a2}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, game::exe::fn::ai::BSP_BotTask_ConstructBase, self, {a1, a2}); }
+inline s32 BotTaskConditioned_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BA830, game::exe::fn::ai::BSP_BotTaskConditioned_ConstructFromStream, self, {a1, a2}); }
+inline s32 BotTaskConditioned_DestructBody(Word self) { return callVia<s32>(k3_009BAF60, game::exe::fn::ai::BSP_BotTaskConditioned_DestructBody, self); }
+inline BotTaskPullUp* BotTaskPullUp_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<BotTaskPullUp*>(k3_009BB180, game::exe::fn::ai::BSP_BotTaskPullUp_ConstructFromStream, self, {a1, a2}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 }
 }

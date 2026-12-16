@@ -8,7 +8,7 @@ namespace {
 void function_CE0DD0(s32 value) {
     const s32 global_108FF34 = g_108FF34;
     if (global_108FF34 != 0) {
-        exe::STL_NativeStringRange_Destroy(global_108FF34, g_108FF38, 0x108FF30u, value);
+        exe::STL_NativeStringRange_Destroy(global_108FF34, g_108FF38, game::exe::var::data::data_108FF30, value);
         exe::free(g_108FF34);
     }
     g_108FF34 = 0;
@@ -22,8 +22,8 @@ void function_CE0E70() {
 }
 
 x32::Rep rows[] = {
-    {0xCE0DD0, "lanec_shared", "function_CE0DD0", GAME_MEMBER(function_CE0DD0)},
-    {0xCE0E70, "lanec_shared", "function_CE0E70", GAME_STDCALL(function_CE0E70)},
+    {EXE_ROW(fn::shared::fn_CE0DD0), "lanec_shared", "function_CE0DD0", GAME_MEMBER(function_CE0DD0)},
+    {EXE_ROW(fn::shared::fn_CE0E70), "lanec_shared", "function_CE0E70", GAME_STDCALL(function_CE0E70)},
 };
 const bool installed = install(rows);
 }  // namespace

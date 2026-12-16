@@ -61,7 +61,7 @@ void BotTaskDogfight_UpdateApproach(BotTaskDogfight* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x9AAC70, "auto_ai", "BotTaskDogfight_UpdateApproach", GAME_MEMBER(BotTaskDogfight_UpdateApproach)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_UpdateApproach), "auto_ai", "BotTaskDogfight_UpdateApproach", GAME_MEMBER(BotTaskDogfight_UpdateApproach)},
 };
 const bool installed = install(rows);
 }  // namespace

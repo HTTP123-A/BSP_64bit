@@ -12,7 +12,7 @@ void BotTaskDogfight_DestructBody(BotTaskDogfight* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9AB370, "auto_ai", "BotTaskDogfight_DestructBody", GAME_MEMBER(BotTaskDogfight_DestructBody)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_DestructBody), "auto_ai", "BotTaskDogfight_DestructBody", GAME_MEMBER(BotTaskDogfight_DestructBody)},
 };
 extern "C" const x32::Fn k3a_009AB370 = GAME_MEMBER(BotTaskDogfight_DestructBody); extern "C" void k3_009AB370(x32::Cpu& c) { k3a_009AB370(c); }   // K3 direct target
 const bool installed = install(rows);

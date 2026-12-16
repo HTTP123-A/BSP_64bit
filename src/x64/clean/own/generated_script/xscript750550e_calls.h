@@ -5,38 +5,38 @@
 #include "xscript750550e_types.h"
 
 namespace game::xscript750550e {
-constexpr u32 kTable_SquadOrdnanceTrigger = 0xD005C0;   // table of functions
-constexpr u32 kText_CarrierEscort = 0xD01918;   // "CarrierEscort"
-constexpr u32 kText_DeckCamera = 0xD018F4;   // "DeckCamera"
-constexpr u32 kText_HorzAngle = 0xD018E8;   // "HorzAngle"
-constexpr u32 kText_MaxLandingPlanesOnBoard = 0xD01900;   // "MaxLandingPlanesOnBoard"
-constexpr u32 kText_Position = 0xCE68B4;   // "Position"
-constexpr u32 kText_RunwayLength = 0xCF8AD8;   // "RunwayLength"
-constexpr u32 kText_RunwayWidth = 0xCF8AE8;   // "RunwayWidth"
-constexpr u32 kText_VertAngle = 0xD018DC;   // "VertAngle"
-constexpr u32 kText_thisTable = 0xCE7494;   // "thisTable"
-inline s32& g_E188A8 = global<s32>(0xE188A8);
+constexpr u32 kTable_SquadOrdnanceTrigger = game::exe::var::rdata::rdata_D005C0;   // table of functions
+constexpr u32 kText_CarrierEscort = game::exe::var::text::CarrierEscort;   // "CarrierEscort"
+constexpr u32 kText_DeckCamera = game::exe::var::text::DeckCamera;   // "DeckCamera"
+constexpr u32 kText_HorzAngle = game::exe::var::text::HorzAngle;   // "HorzAngle"
+constexpr u32 kText_MaxLandingPlanesOnBoard = game::exe::var::text::MaxLandingPlanesOnBoard;   // "MaxLandingPlanesOnBoard"
+constexpr u32 kText_Position = game::exe::var::text::Position;   // "Position"
+constexpr u32 kText_RunwayLength = game::exe::var::text::RunwayLength;   // "RunwayLength"
+constexpr u32 kText_RunwayWidth = game::exe::var::text::RunwayWidth;   // "RunwayWidth"
+constexpr u32 kText_VertAngle = game::exe::var::text::VertAngle;   // "VertAngle"
+constexpr u32 kText_thisTable = game::exe::var::text::thisTable;   // "thisTable"
+inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
 namespace exe {
-inline s32 Matrix_BuildRotationX(Word self, Word edx_) { return callRegisters<s32>(0xB64640, self, edx_); }
-inline s32 Matrix_BuildRotationY(Word self, Word edx_) { return callRegisters<s32>(0xB646E0, self, edx_); }
-inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
-inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
-inline bool LuaReference_GetBooleanOrDefault(Word self, Word a1) { return callVia<bool>(k3_00B662F0, 0xB662F0, self, {a1}); }
-inline s32 LuaObject_Assign(Word self, Word a1) { return call<s32>(0xB67690, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<LuaObject*>(0xB67980, self, {a1}); }
-inline s32 LuaObject_GetVector3(Word self, Word a1) { return call<s32>(0xB67A80, self, {a1}); }
-inline s32 LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<s32>(0xB68100, self, {a1, a2}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
-inline s32 Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<s32>(0x413920, self, {a1, a2}); }
-inline GameplaySettings* GameSettings_GetSingleton(Word self) { return call<GameplaySettings*>(0x424C40, self); }
-inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(0x4260B0, self, {a1}); }
-inline s32 ProximityTrigger_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_0074FEE0, 0x74FEE0, self, {a1, a2, a3, a4, a5, a6, a7}); }
-inline s32 LineOfSightTrigger_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_007500E0, 0x7500E0, self, {a1, a2}); }
-inline s32 ShipClass_ReadLuaFields(Word self, Word a1) { return call<s32>(0x831840, self, {a1}); }
-inline Object_10* GameplaySettings_GetShipTuningBlock(Word self) { return call<Object_10*>(0x837DE0, self); }
+inline s32 Matrix_BuildRotationX(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::ship::moveRamps, self, edx_); }
+inline s32 Matrix_BuildRotationY(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::matrix::buildRotationY, self, edx_); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
+inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
+inline bool LuaReference_GetBooleanOrDefault(Word self, Word a1) { return callVia<bool>(k3_00B662F0, game::exe::fn::script::BSP_LuaReference_GetBooleanOrDefault, self, {a1}); }
+inline s32 LuaObject_Assign(Word self, Word a1) { return callVia<s32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
+inline s32 LuaObject_GetVector3(Word self, Word a1) { return callVia<s32>(k3_00B67A80, game::exe::fn::script::BSP_LuaObject_GetVector3, self, {a1}); }
+inline s32 LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::units::valueAtString, self, {a1, a2}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline s32 Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
+inline GameplaySettings* GameSettings_GetSingleton(Word self) { return call<GameplaySettings*>(game::exe::fn::settings::get, self); }
+inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NativeString_FromInt, self, {a1}); }
+inline s32 ProximityTrigger_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_0074FEE0, game::exe::fn::other::BSP_ProximityTrigger_Construct, self, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 LineOfSightTrigger_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_007500E0, game::exe::fn::other::BSP_LineOfSightTrigger_Construct, self, {a1, a2}); }
+inline s32 ShipClass_ReadLuaFields(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipClass_ReadLuaFields, self, {a1}); }
+inline Object_10* GameplaySettings_GetShipTuningBlock(Word self) { return call<Object_10*>(game::exe::fn::ships::BSP_GameplaySettings_GetShipTuningBlock, self); }
 }
 }

@@ -12,13 +12,13 @@ void FrontEndScreens_SetLevel2Set(s32) {                                  // a l
         exe::function_4F8480(&screens, &added);
     }
     g_E18CDC = 1;
-    exe::function_4F81D0(0xE18D08u, &screens);
+    exe::function_4F81D0(game::exe::var::data::data_E18D08, &screens);
     exe::FrontEndScreens_RecomputeRequests();
     if (screens.first) exe::free(screens.first);
 }
 
 x32::Rep rows[] = {
-    {0x4F85D0, "auto_menu", "FrontEndScreens_SetLevel2Set", GAME_CDECL(FrontEndScreens_SetLevel2Set)},
+    {EXE_ROW(fn::frontEndScreens::setLevel2Set), "auto_menu", "FrontEndScreens_SetLevel2Set", GAME_CDECL(FrontEndScreens_SetLevel2Set)},
 };
 extern "C" const x32::Fn k3a_004F85D0 = GAME_CDECL(FrontEndScreens_SetLevel2Set); extern "C" void k3_004F85D0(x32::Cpu& c) { k3a_004F85D0(c); }   // K3 direct target
 const bool installed = install(rows);

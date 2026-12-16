@@ -5,10 +5,10 @@
 #include "xshared875960m_types.h"
 
 namespace game::xshared875960m {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
 namespace exe {
-inline s32 TickSubList_UnlinkNode(Word self, Word a1) { return callVia<s32>(k3_00874E60, 0x874E60, self, {a1}); }
-inline Object_3* PendingRegistry_Get(Word self) { return call<Object_3*>(0x875280, self); }
+inline s32 TickSubList_UnlinkNode(Word self, Word a1) { return callVia<s32>(k3_00874E60, game::exe::fn::other::BSP_TickSubList_UnlinkNode, self, {a1}); }
+inline Object_3* PendingRegistry_Get(Word self) { return call<Object_3*>(game::exe::fn::shared::lockOfTree, self); }
 }
 }

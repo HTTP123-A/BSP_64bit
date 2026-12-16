@@ -1,6 +1,7 @@
 // xweapons815340_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons815340_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xweapons815340 {
@@ -96,7 +97,7 @@ bool Ship_TorpedoThreatens(SubmarineUnit* self, s32 refreshWorld, s32 arg1) {
     Math math{};
     math.field_4 = exe::Vector3_LengthFloatThreshold(&vector3);
     math2.field_0 = bitsOf(math.field_4 / pointer<EntityPose>(value_0)->field_314->field_E4);
-    math.field_8 = exe::Math_InterpolateClamped(2.0f, 0x3fb2b8c3, 6.0f, 0x3f490fdb, math2.field_0);
+    math.field_8 = exe::Math_InterpolateClamped(2.0f, 0x3fb2b8c3, 6.0f, s32(floatBits(0.7853982f)), math2.field_0);
     math.field_0 = bitsOf(pointer<EntityPose>(value_0)->field_46C);
     math2.field_0 = bitsOf(exe::Vector3_CompassHeading(&vector3));
     exe::Math_WrapAngleInPlace_Provisional(&math);
@@ -151,12 +152,12 @@ void enter_819880(Cpu& c) {
     word4 = esi;
     esi = ecx;
     ecx = memory<u32>(esi + 0x1018);
-    enter(c, entry - 4, 0x92BD30u, 0x81988Eu);  // UnitController_ClearHullShapeFields
+    enter(c, entry - 4, game::exe::fn::hullBody::clearHullShape, game::exe::fn::shared::fn_819880 + 0xE);  // UnitController_ClearHullShapeFields
     ecx = esi;
-    enter(c, entry - 4, 0x818970u, 0x819895u);  // ShipUnit_StopWreckEffects
+    enter(c, entry - 4, game::exe::fn::ships::BSP_ShipUnit_StopWreckEffects, game::exe::fn::shared::fn_819880 + 0x15);  // ShipUnit_StopWreckEffects
     ecx = esi;
     esi = word4;
-    { leaveTo(c, entry, 0x95D400u); return; }  // Unit_ReleaseEffects_0095D400
+    { leaveTo(c, entry, game::exe::fn::planes::releaseUnitEffects); return; }  // Unit_ReleaseEffects_0095D400
 }
 
 // 81A920
@@ -441,32 +442,39 @@ void enter_81F380(Cpu& c) { enterPrivate(c, 1, [&] { return function_81F380(inco
 void enter_81F390(Cpu& c) { enterPrivate(c, 1, [&] { return function_81F390(incoming<UnitVehicleBase*>(c.ecx), incoming<s32>(c.edi), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x815340, "lanec_weapons", "STL_UninitializedCopy8", GAME_REGISTERS(STL_UninitializedCopy8)},
-    {0x815D20, "lanec_weapons", "SceneNode_ToggleKotelRopeNodes", GAME_MEMBER(SceneNode_ToggleKotelRopeNodes)},
-    {0x8173E0, "lanec_weapons", "Ship_TorpedoThreatens", enter_8173E0},
-    {0x817C10, "lanec_weapons", "STL_UninitializedFillN8", GAME_REGISTERS(STL_UninitializedFillN8)},
-    {0x817E00, "lanec_weapons", "STL_CopyRefPtr", GAME_CDECL(STL_CopyRefPtr)},
-    {0x819880, "lanec_weapons", "sub_819880", enter_819880},
-    {0x81A920, "lanec_weapons", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {0x81BFE0, "lanec_weapons", "SessionMessage_SHIP_CREATE_Instantiate", enter_81BFE0},
-    {0x81F360, "lanec_weapons", "function_81F360", enter_81F360},
-    {0x81F370, "lanec_weapons", "function_81F370", enter_81F370},
-    {0x81F380, "lanec_weapons", "function_81F380", enter_81F380},
-    {0x81F390, "lanec_weapons", "function_81F390", enter_81F390},
-    {0x827FB0, "lanec_weapons", "ShipClass_LandsTroops", GAME_MEMBER(ShipClass_LandsTroops)},
-    {0x828D60, "lanec_weapons", "STL_CopyBackward24", GAME_CDECL(STL_CopyBackward24)},
-    {0x828DD0, "lanec_weapons", "STL_CopyBackward40", GAME_CDECL(STL_CopyBackward40)},
-    {0x829CD0, "lanec_weapons", "ShipIndexedPointArray_PushBack", GAME_MEMBER(ShipIndexedPointArray_PushBack)},
-    {0x82ADC0, "lanec_weapons", "ShipClass_NavigationGroup570", GAME_MEMBER(ShipClass_NavigationGroup570)},
-    {0x82E060, "lanec_weapons", "STL_CopyBackwardIdleRecords", GAME_CDECL(STL_CopyBackwardIdleRecords)},
-    {0x82E740, "lanec_weapons", "STL_UncheckedCopyBackwardIdleRecords", GAME_CDECL(STL_UncheckedCopyBackwardIdleRecords)},
-    {0x82E810, "lanec_weapons", "STL_CopyBackwardTrafficRecords", GAME_CDECL(STL_CopyBackwardTrafficRecords)},
-    {0x82EBB0, "lanec_weapons", "STL_UncheckedCopyBackwardTrafficRecords", GAME_CDECL(STL_UncheckedCopyBackwardTrafficRecords)},
-    {0x835840, "lanec_weapons", "WeaponDirector_DetectedTarget", GAME_MEMBER(WeaponDirector_DetectedTarget)},
-    {0x8360C0, "lanec_weapons", "WeaponDirector_VisitProperties", GAME_MEMBER(WeaponDirector_VisitProperties)},
-    {0x8367B0, "lanec_weapons", "function_8367B0", GAME_MEMBER(function_8367B0)},
-    {0x838530, "lanec_weapons", "WeaponHitAccuracyProfile_Evaluate", GAME_MEMBER(WeaponHitAccuracyProfile_Evaluate)},
+    {EXE_ROW(fn::app::STL_UninitializedCopy8_00815340), "lanec_weapons", "STL_UninitializedCopy8", GAME_REGISTERS(STL_UninitializedCopy8)},
+    {EXE_ROW(fn::other::BSP_SceneNode_ToggleKotelRopeNodes), "lanec_weapons", "SceneNode_ToggleKotelRopeNodes", GAME_MEMBER(SceneNode_ToggleKotelRopeNodes)},
+    {s32(game::exe::fn::weapons::BSP_Ship_TorpedoThreatens), "lanec_weapons", "Ship_TorpedoThreatens", enter_8173E0},
+    {EXE_ROW(fn::weapons::STL_UninitializedFillN8), "lanec_weapons", "STL_UninitializedFillN8", GAME_REGISTERS(STL_UninitializedFillN8)},
+    {EXE_ROW(fn::other::STL_CopyRefPtr_00817E00), "lanec_weapons", "STL_CopyRefPtr", GAME_CDECL(STL_CopyRefPtr)},
+    {s32(game::exe::fn::shared::fn_819880), "lanec_weapons", "sub_819880", enter_819880},
+    {EXE_ROW(fn::weapons::STL_CopyBackward8), "lanec_weapons", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
+    {s32(game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_Instantiate), "lanec_weapons", "SessionMessage_SHIP_CREATE_Instantiate", enter_81BFE0},
+    {s32(game::exe::fn::ships::fn_81F360), "lanec_weapons", "function_81F360", enter_81F360},
+    {s32(game::exe::fn::ships::fn_81F370), "lanec_weapons", "function_81F370", enter_81F370},
+    {s32(game::exe::fn::ships::fn_81F380), "lanec_weapons", "function_81F380", enter_81F380},
+    {s32(game::exe::fn::ships::fn_81F390), "lanec_weapons", "function_81F390", enter_81F390},
+    {EXE_ROW(fn::weapons::ShipClass_LandsTroops), "lanec_weapons", "ShipClass_LandsTroops", GAME_MEMBER(ShipClass_LandsTroops)},
+    {EXE_ROW(fn::other::STL_CopyBackward24_00828D60), "lanec_weapons", "STL_CopyBackward24", GAME_CDECL(STL_CopyBackward24)},
+    {EXE_ROW(fn::other::STL_CopyBackward40_00828DD0), "lanec_weapons", "STL_CopyBackward40", GAME_CDECL(STL_CopyBackward40)},
+    {EXE_ROW(fn::weapons::ShipIndexedPointArray_PushBack), "lanec_weapons", "ShipIndexedPointArray_PushBack", GAME_MEMBER(ShipIndexedPointArray_PushBack)},
+    {EXE_ROW(fn::shipClass::navigationGroup570), "lanec_weapons", "ShipClass_NavigationGroup570", GAME_MEMBER(ShipClass_NavigationGroup570)},
+    {EXE_ROW(fn::other::STL_CopyBackwardIdleRecords_0082E060), "lanec_weapons", "STL_CopyBackwardIdleRecords", GAME_CDECL(STL_CopyBackwardIdleRecords)},
+    {EXE_ROW(fn::weapons::STL_UncheckedCopyBackwardIdleRecords), "lanec_weapons", "STL_UncheckedCopyBackwardIdleRecords", GAME_CDECL(STL_UncheckedCopyBackwardIdleRecords)},
+    {EXE_ROW(fn::other::STL_CopyBackwardTrafficRecords_0082E810), "lanec_weapons", "STL_CopyBackwardTrafficRecords", GAME_CDECL(STL_CopyBackwardTrafficRecords)},
+    {EXE_ROW(fn::weapons::STL_UncheckedCopyBackwardTrafficRecords), "lanec_weapons", "STL_UncheckedCopyBackwardTrafficRecords", GAME_CDECL(STL_UncheckedCopyBackwardTrafficRecords)},
+    {EXE_ROW(fn::weapons::WeaponDirector_DetectedTarget), "lanec_weapons", "WeaponDirector_DetectedTarget", GAME_MEMBER(WeaponDirector_DetectedTarget)},
+    {EXE_ROW(fn::weapons::BSP_WeaponDirector_VisitProperties), "lanec_weapons", "WeaponDirector_VisitProperties", GAME_MEMBER(WeaponDirector_VisitProperties)},
+    {EXE_ROW(fn::weapons::function_8367B0), "lanec_weapons", "function_8367B0", GAME_MEMBER(function_8367B0)},
+    {EXE_ROW(fn::settings::accuracyOf), "lanec_weapons", "WeaponHitAccuracyProfile_Evaluate", GAME_MEMBER(WeaponHitAccuracyProfile_Evaluate)},
 };
+extern "C" const x32::Fn k3a_00815340 = GAME_REGISTERS(STL_UninitializedCopy8); extern "C" void k3_00815340(x32::Cpu& c) { k3a_00815340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00815D20 = GAME_MEMBER(SceneNode_ToggleKotelRopeNodes); extern "C" void k3_00815D20(x32::Cpu& c) { k3a_00815D20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00817E00 = GAME_CDECL(STL_CopyRefPtr); extern "C" void k3_00817E00(x32::Cpu& c) { k3a_00817E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00828D60 = GAME_CDECL(STL_CopyBackward24); extern "C" void k3_00828D60(x32::Cpu& c) { k3a_00828D60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00828DD0 = GAME_CDECL(STL_CopyBackward40); extern "C" void k3_00828DD0(x32::Cpu& c) { k3a_00828DD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082E060 = GAME_CDECL(STL_CopyBackwardIdleRecords); extern "C" void k3_0082E060(x32::Cpu& c) { k3a_0082E060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082E810 = GAME_CDECL(STL_CopyBackwardTrafficRecords); extern "C" void k3_0082E810(x32::Cpu& c) { k3a_0082E810(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

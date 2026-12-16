@@ -5,11 +5,11 @@
 #include "xweapons864880e_types.h"
 
 namespace game::xweapons864880e {
-constexpr u32 kTable_DamageableClass = 0xD0E13C;   // table of functions
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
+constexpr u32 kTable_DamageableClass = game::exe::var::rdata::rdata_D0E13C;   // table of functions
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, 0x438E40, self); }
-inline Object_3* std_Tree_Buynode() { return call<Object_3*>(0x877FA0, 0); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
+inline Object_3* std_Tree_Buynode() { return callVia<Object_3*>(k3_00877FA0, game::exe::fn::other::std_Tree_Buynode, 0); }
 }
 }

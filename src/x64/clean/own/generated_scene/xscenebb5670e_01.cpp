@@ -48,7 +48,7 @@ void PakRegistry_EnterFileBlock(PakArchiveRegistry* self, s32 extra, String* str
         const s32 selectDeviceInMounts = exe::VFS_SelectDeviceInMounts(g_109CEEC, &string2, &string2);
         ++self->list14;
         const s32 list14 = self->list14;
-        exe::NativeString_Assign(&pakRegistry.field_8, 0xce3a70);
+        exe::NativeString_Assign(&pakRegistry.field_8, s32(game::exe::var::strings::dot));
         const s32 mountSystemPath = exe::VFS_MountSystemPath(g_109CEEC, &pakRegistry, &pakRegistry.field_8, list14, 0, selectDeviceInMounts);
         auto* pakArchiveRegistrySlots = &self->list18;
         const s32 value_8 = pakArchiveRegistrySlots->field_8;
@@ -104,7 +104,7 @@ s32 MpakProvider_OpenFile(MpakProvider* self, Object_7* object, u32 arg2) {
     }
     g_109CEEC->field_18 = value_10;
     s32 value_42 = object->field_4;
-    if (value_42 == 0) value_42 = 0x10904f0;
+    if (value_42 == 0) value_42 = game::exe::var::data::data_10904F0;
     exe::function_4254B0(value_42, kText_PAK_open_s_deviceid_d, value_42, value_10);
     const s32 value_40 = self->field_40;
     s32 value_402{};
@@ -128,7 +128,7 @@ void function_BB5D20() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -143,7 +143,7 @@ void function_BB5D90() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -260,18 +260,18 @@ void enter_BB5770(Cpu& c) { enterPrivate(c, 1, [&] { return PakRegistry_EnterFil
 void enter_BB5AC0(Cpu& c) { enterPrivate(c, 0, [&] { return Scene_ResolvePreloadAliases(incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xBB5670, "auto_scene", "PakRegistry_ConstructBlockPackageName", GAME_REGISTERS(PakRegistry_ConstructBlockPackageName)},
-    {0xBB5770, "auto_scene", "PakRegistry_EnterFileBlock", enter_BB5770},
-    {0xBB5AC0, "auto_scene", "Scene_ResolvePreloadAliases", enter_BB5AC0},
-    {0xBB5BB0, "auto_scene", "MpakProvider_OpenFile", GAME_MEMBER(MpakProvider_OpenFile)},
-    {0xBB5D20, "auto_scene", "function_BB5D20", GAME_STDCALL(function_BB5D20)},
-    {0xBB5D90, "auto_scene", "function_BB5D90", GAME_STDCALL(function_BB5D90)},
-    {0xBB6280, "auto_scene", "function_BB6280", GAME_CDECL(function_BB6280)},
-    {0xBB6310, "auto_scene", "function_BB6310", GAME_MEMBER(function_BB6310)},
-    {0xBB6500, "auto_scene", "MpakDirectoryRecord_Destroy", GAME_MEMBER(MpakDirectoryRecord_Destroy)},
-    {0xBB65A0, "auto_scene", "MpakFileRecord_CopyConstruct", GAME_MEMBER(MpakFileRecord_CopyConstruct)},
-    {0xBB6630, "auto_scene", "MpakDirectoryRecord_CopyConstruct", GAME_MEMBER(MpakDirectoryRecord_CopyConstruct)},
-    {0xBB6870, "auto_scene", "MpakFileRecord_Construct", GAME_MEMBER(MpakFileRecord_Construct)},
+    {EXE_ROW(fn::files::BSP_PakRegistry_ConstructBlockPackageName), "auto_scene", "PakRegistry_ConstructBlockPackageName", GAME_REGISTERS(PakRegistry_ConstructBlockPackageName)},
+    {s32(game::exe::fn::files::BSP_PakRegistry_EnterFileBlock), "auto_scene", "PakRegistry_EnterFileBlock", enter_BB5770},
+    {s32(game::exe::fn::other::BSP_Scene_ResolvePreloadAliases), "auto_scene", "Scene_ResolvePreloadAliases", enter_BB5AC0},
+    {EXE_ROW(fn::scene::MpakProvider_OpenFile), "auto_scene", "MpakProvider_OpenFile", GAME_MEMBER(MpakProvider_OpenFile)},
+    {EXE_ROW(fn::scene::fn_BB5D20), "auto_scene", "function_BB5D20", GAME_STDCALL(function_BB5D20)},
+    {EXE_ROW(fn::scene::fn_BB5D90), "auto_scene", "function_BB5D90", GAME_STDCALL(function_BB5D90)},
+    {EXE_ROW(fn::scene::fn_BB6280), "auto_scene", "function_BB6280", GAME_CDECL(function_BB6280)},
+    {EXE_ROW(fn::scene::fn_BB6310), "auto_scene", "function_BB6310", GAME_MEMBER(function_BB6310)},
+    {EXE_ROW(fn::files::BSP_MpakDirectoryRecord_Destroy), "auto_scene", "MpakDirectoryRecord_Destroy", GAME_MEMBER(MpakDirectoryRecord_Destroy)},
+    {EXE_ROW(fn::files::BSP_MpakFileRecord_CopyConstruct), "auto_scene", "MpakFileRecord_CopyConstruct", GAME_MEMBER(MpakFileRecord_CopyConstruct)},
+    {EXE_ROW(fn::files::BSP_MpakDirectoryRecord_CopyConstruct), "auto_scene", "MpakDirectoryRecord_CopyConstruct", GAME_MEMBER(MpakDirectoryRecord_CopyConstruct)},
+    {EXE_ROW(fn::scene::MpakFileRecord_Construct), "auto_scene", "MpakFileRecord_Construct", GAME_MEMBER(MpakFileRecord_Construct)},
 };
 extern "C" const x32::Fn k3a_00BB5D20 = GAME_STDCALL(function_BB5D20); extern "C" void k3_00BB5D20(x32::Cpu& c) { k3a_00BB5D20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB5D90 = GAME_STDCALL(function_BB5D90); extern "C" void k3_00BB5D90(x32::Cpu& c) { k3a_00BB5D90(c); }   // K3 direct target

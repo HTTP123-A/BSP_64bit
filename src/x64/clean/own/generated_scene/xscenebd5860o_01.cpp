@@ -16,9 +16,9 @@ void enter_BD5860(Cpu& c) {
     esi = ecx;
     eax = memory<u32>(esi + 0xC);
     word8 = eax;
-    memory<u32>(esi) = 0xD68340u;
-    enter(c, entry - 8, 0xBF8081u, 0xBD5872u);
-    memory<u32>(esi) = 0xCE3784u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D68340;
+    enter(c, entry - 8, game::exe::fn::mission::closeFile, game::exe::fn::files::BSP_StdioFileStream_Destroy + 0x12);
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CE3784;
     esi = word4;
     c.esp = entry + 4; return;
 }
@@ -35,13 +35,13 @@ void enter_BD5D20(Cpu& c) {
     esi = ecx;
     eax = memory<u32>(esi + 0xC);
     word8 = eax;
-    memory<u32>(esi) = 0xD68340u;
-    enter(c, entry - 8, 0xBF8081u, 0xBD5D32u);
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D68340;
+    enter(c, entry - 8, game::exe::fn::mission::closeFile, game::exe::fn::scene::fn_BD5D20 + 0x12);
     { const u8 result = u8(part<u8>(arg1, 0) & 1); zero = result == 0; }
-    memory<u32>(esi) = 0xCE3784u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CE3784;
     if (zero) goto atBD5D4B;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0xBD5D48u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::scene::fn_BD5D20 + 0x28);  // _free
 atBD5D4B:
     eax = esi;
     esi = word4;
@@ -49,8 +49,8 @@ atBD5D4B:
 }
 
 x32::Rep rows[] = {
-    {0xBD5860, "auto_scene", "StdioFileStream_Destroy", enter_BD5860},
-    {0xBD5D20, "auto_scene", "sub_BD5D20", enter_BD5D20},
+    {s32(game::exe::fn::files::BSP_StdioFileStream_Destroy), "auto_scene", "StdioFileStream_Destroy", enter_BD5860},
+    {s32(game::exe::fn::scene::fn_BD5D20), "auto_scene", "sub_BD5D20", enter_BD5D20},
 };
 const bool installed = install(rows);
 }  // namespace

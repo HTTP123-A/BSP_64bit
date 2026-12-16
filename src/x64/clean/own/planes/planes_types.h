@@ -3,13 +3,13 @@
 #pragma once
 #include "../ai/units.h"
 #include "../shared/geometry.h"
+#include "../shared/views.h"
 #include "planes_calls.h"
 
 namespace game::planes {
 using ai::kSquadron; using ai::kPlane; using ai::kShip; using ai::kVehicle; using ai::kKamikaze;
 using Unit = ai::Unit;
 // FIELD: in an object of its own; MORE: in a class that adds fields behind those of ai::Unit
-#define FIELD(offset, type, name) struct { u8 before_##name[offset]; type name; }
 #define MORE(offset, type, name) struct { u8 before_##name[(offset) - sizeof(Unit)]; type name; }
 
 struct Plane;
@@ -26,21 +26,21 @@ inline s32 pilotRoleOwner(const Unit* u) { return at<s32>(u, 0x1B0); }          
 constexpr s32 kNobody = 8;
 inline bool isKind(const Unit* u, s32 kind) { return callVirtual<bool>(u, 23, {kind}); }
 inline const Matrix& worldPose(const Unit* u) {
-    if (u->poseIsFresh == 0) call(calls::kRefreshWorld, u);
+    if (u->poseIsFresh == 0) call(::game::exe::fn::entity::refreshWorld, u);
     return at<Matrix>(u, 0xCC);
 }
 inline const Matrix& worldInverse(const Unit* u) {
     if (at<u8>(u, 0x10C) == 0) {
-        call(calls::kRefreshWorld, u);
+        call(::game::exe::fn::entity::refreshWorld, u);
         at<u8>(u, 0x10C) = 1;
-        callRegisters(calls::kInvertPose, &at<Matrix>(u, 0x110), &at<Matrix>(u, 0xCC));
+        callRegisters(::game::exe::fn::math::invertAffine, &at<Matrix>(u, 0x110), &at<Matrix>(u, 0xCC));
     }
     return at<Matrix>(u, 0x110);
 }
-inline Vec3 velocityOf(const Unit* u) { Vec3 room; return *callVirtual<const Vec3*>(u, 13, {&room}); }
-inline void watch(const void* observed, const void* observer) { callRegisters(calls::kWatch, observed, observer); }
-inline void unwatch(const void* observed, const void* observer) { callRegisters(calls::kStopWatching, observed, observer); }
-inline void kill(const Unit* u, s32 how) { call(calls::kKill, u, {how}); }
+inline Vec3 velocityOf(const Unit* u) { Vec3 room; callVirtual(u, 13, {&room}); return room; }   // the answer is written into room (the exe reads room, not the returned pointer)
+inline void watch(const void* observed, const void* observer) { callRegisters(::game::exe::fn::entity::watch, observed, observer); }
+inline void unwatch(const void* observed, const void* observer) { callRegisters(::game::exe::fn::entity::watchEnds, observed, observer); }
+inline void kill(const Unit* u, s32 how) { call(::game::exe::fn::entity::remove, u, {how}); }
 
 // ---- the class of a plane: what a modder sets in the Lua tables of the vehicle classes
 struct PlaneClass {
@@ -317,11 +317,11 @@ struct Squadron : Unit {
 AT(Squadron, type, 0x35C); AT(Squadron, planes, 0x3CC); AT(Squadron, racksHaveChanged, 0x3EC);
 
 // ---- the game
-inline ai::Game* theGame() { return global<Ref<ai::Game>>(calls::kGame).get(); }
-inline u32 ownedByGame(u32 offset) { return x32::m32(x32::m32(calls::kGame) + offset); }                // an object the game holds that has no type here yet
+inline ai::Game* theGame() { return global<Ref<ai::Game>>(::game::exe::var::theGame).get(); }
+inline u32 ownedByGame(u32 offset) { return x32::m32(x32::m32(::game::exe::var::theGame) + offset); }                // an object the game holds that has no type here yet
 inline bool isGuest() { return theGame() && theGame()->sessionMode == 2; }                         // another machine decides
-inline u32 currentStep() { return global<u16>(calls::kStepParity); }                               // 0 or 1: which half of the double fields is valid ?
-inline bool isComputer(const Unit* unit, s32 player) { return call<bool>(calls::kIsComputerPlayer, unit, {player}); }
+inline u32 currentStep() { return global<u16>(::game::exe::var::pictureParity); }                               // 0 or 1: which half of the double fields is valid ?
+inline bool isComputer(const Unit* unit, s32 player) { return call<bool>(::game::exe::fn::entity::isComputerPlayer, unit, {player}); }
 inline const Vec3 kNoVector{0.0f, 0.0f, 0.0f};
 
 // ---- messages: what changes goes through them, so that a replay or another machine can follow. The receiver does the work
@@ -334,7 +334,7 @@ struct Message {
     union { u32 words[7]; u8 bytes[28]; float numbers[7]; };
     Message(u8 kind, u32 ofTable) {
         std::memset(words, 0, sizeof words);
-        call(calls::kBeginMessage, this, {kind});
+        call(::game::exe::fn::message::construct, this, {kind});
         table = ofTable;
         isReliable = 1;
         unknown18 = 0;
@@ -342,5 +342,5 @@ struct Message {
     }
 };
 AT(Message, words, 0x20);
-inline void route(const Unit* unit, const Message& m, s32 to) { call(calls::kRouteMessage, unit, {&m, to, 0}); }
+inline void route(const Unit* unit, const Message& m, s32 to) { call(::game::exe::fn::message::sendToHost, unit, {&m, to, 0}); }
 }  // namespace game::planes

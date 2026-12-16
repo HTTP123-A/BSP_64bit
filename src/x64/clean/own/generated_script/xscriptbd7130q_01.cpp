@@ -34,11 +34,11 @@ void enter_BD7130(Cpu& c) {
     edi = edi;
 atBD7160:
     ecx = esi;
-    enter(c, entry - 0x10, 0xB67700u, 0xBD7167u);  // LuaObject_Destruct
+    enter(c, entry - 0x10, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaObjectVector_PopBack + 0x37);  // LuaObject_Destruct
     esi += 0x14u;
     if (esi != edi) goto atBD7160;
 atBD716E:
-    memory<u32>(ebx + 8) += 0xFFFFFFECu;
+    memory<u32>(ebx + 8) += u32(-20);
     esi = word10;
 atBD7173:
     edi = wordC;
@@ -49,7 +49,7 @@ atBD7174:
 }
 
 x32::Rep rows[] = {
-    {0xBD7130, "auto_script", "LuaObjectVector_PopBack", enter_BD7130},
+    {s32(game::exe::fn::script::BSP_LuaObjectVector_PopBack), "auto_script", "LuaObjectVector_PopBack", enter_BD7130},
 };
 const bool installed = install(rows);
 }  // namespace

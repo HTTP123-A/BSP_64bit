@@ -62,26 +62,26 @@ void SceneRecord_ReadWeatherFogAndCloudLights(SceneRecord* self, Object_7* recor
             auto* find6 = exe::ScenePropertyBag_Find(value_C, kText_RainSpeed);
             const s32 value_C2 = find6->field_C;
             if (value_C2 != 0) {
-                auto* find7 = exe::ScenePropertyBag_Find(value_C2, 0xce9a38);
+                auto* find7 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::passName));
                 const float x = find7->type != 0 ? floatOf(find7->field_C) : float(find7->field_C);
                 record->field_9F8 = x;
-                auto* find8 = exe::ScenePropertyBag_Find(value_C2, 0xce9a34);
+                auto* find8 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE9A34));
                 const float x2 = find8->type != 0 ? floatOf(find8->field_C) : float(find8->field_C);
                 record->field_9FC = x2;
-                auto* find9 = exe::ScenePropertyBag_Find(value_C2, 0xce9a30);
+                auto* find9 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE9A30));
                 const float x3 = find9->type != 0 ? floatOf(find9->field_C) : float(find9->field_C);
                 record->field_A00 = x3;
             }
             if (exe::ScenePropertyBag_FindByCString_A(value_C, kText_RainColor) != 0) {
                 auto* result = exe::ScenePropertyBag_FindByCString_B(value_C, kText_RainColor);
                 const s32 value_C3 = result->field_C;
-                auto* find10 = exe::ScenePropertyBag_Find(value_C3, 0xce60ec);
+                auto* find10 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60EC));
                 record->field_A06 = part<u8>(find10->field_C, 0);
-                auto* find11 = exe::ScenePropertyBag_Find(value_C3, 0xce60e8);
+                auto* find11 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60E8));
                 record->field_A05 = part<u8>(find11->field_C, 0);
-                auto* find12 = exe::ScenePropertyBag_Find(value_C3, 0xce60e4);
+                auto* find12 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60E4));
                 record->field_A04 = part<u8>(find12->field_C, 0);
-                auto* find13 = exe::ScenePropertyBag_Find(value_C3, 0xce608c);
+                auto* find13 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE608C));
                 record->field_A07 = part<u8>(find13->field_C, 0);
             }
             if (exe::ScenePropertyBag_Find(value_C, kText_RainDropLengthMin)) {
@@ -151,23 +151,23 @@ void SceneRecord_ReadWeatherFogAndCloudLights(SceneRecord* self, Object_7* recor
             auto* result2 = exe::ScenePropertyBag_FindByCString_B(value_C4, kText_FogColor);
             const s32 value_C5 = result2->field_C;
             if (value_C5 != 0) {
-                auto* find29 = exe::ScenePropertyBag_Find(value_C5, 0xce60ec);
+                auto* find29 = exe::ScenePropertyBag_Find(value_C5, s32(game::exe::var::rdata::rdata_CE60EC));
                 const float x18 = find29->type != 0 ? floatOf(find29->field_C) : float(find29->field_C);
                 auto* color = &record->field_A10;
                 color->field_0 = x18;
-                auto* find30 = exe::ScenePropertyBag_Find(value_C5, 0xce60e8);
+                auto* find30 = exe::ScenePropertyBag_Find(value_C5, s32(game::exe::var::rdata::rdata_CE60E8));
                 const float x19 = find30->type != 0 ? floatOf(find30->field_C) : float(find30->field_C);
                 record->field_A10.field_4 = x19;
-                auto* find31 = exe::ScenePropertyBag_Find(value_C5, 0xce60e4);
+                auto* find31 = exe::ScenePropertyBag_Find(value_C5, s32(game::exe::var::rdata::rdata_CE60E4));
                 const float x20 = find31->type != 0 ? floatOf(find31->field_C) : float(find31->field_C);
                 record->field_A10.field_8 = x20;
-                auto* find32 = exe::ScenePropertyBag_Find(value_C5, 0xce9304);
+                auto* find32 = exe::ScenePropertyBag_Find(value_C5, s32(game::exe::var::rdata::rdata_CE9304));
                 const float x21 = find32->type != 0 ? floatOf(find32->field_C) : float(find32->field_C);
                 color->field_0 *= x21;
                 color->field_4 = x21 * color->field_4;
                 color->field_8 *= x21;
                 color->field_C = x21 * color->field_C;
-                auto* find33 = exe::ScenePropertyBag_Find(value_C5, 0xce9304);
+                auto* find33 = exe::ScenePropertyBag_Find(value_C5, s32(game::exe::var::rdata::rdata_CE9304));
                 const float x22 = find33->type != 0 ? floatOf(find33->field_C) : float(find33->field_C);
                 record->field_A10.field_C = x22;
                 if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color);
@@ -188,16 +188,16 @@ void SceneRecord_ReadWeatherFogAndCloudLights(SceneRecord* self, Object_7* recor
                 s32 value2 = 0;
                 for (;;) {
                     const s32 value_0 = local.items_0[value2];
-                    auto* find34 = exe::ScenePropertyBag_Find(value_0, 0xce60ec);
+                    auto* find34 = exe::ScenePropertyBag_Find(value_0, s32(game::exe::var::rdata::rdata_CE60EC));
                     const float x23 = find34->type != 0 ? floatOf(find34->field_C) : float(find34->field_C);
                     at<float>(object, -8) = x23;
-                    auto* find35 = exe::ScenePropertyBag_Find(value_0, 0xce60e8);
+                    auto* find35 = exe::ScenePropertyBag_Find(value_0, s32(game::exe::var::rdata::rdata_CE60E8));
                     const float x24 = find35->type != 0 ? floatOf(find35->field_C) : float(find35->field_C);
                     at<float>(object, -4) = x24;
-                    auto* find36 = exe::ScenePropertyBag_Find(value_0, 0xce60e4);
+                    auto* find36 = exe::ScenePropertyBag_Find(value_0, s32(game::exe::var::rdata::rdata_CE60E4));
                     const float x25 = find36->type != 0 ? floatOf(find36->field_C) : float(find36->field_C);
                     object->field_0 = x25;
-                    auto* find37 = exe::ScenePropertyBag_Find(value_0, 0xce9304);
+                    auto* find37 = exe::ScenePropertyBag_Find(value_0, s32(game::exe::var::rdata::rdata_CE9304));
                     const float x26 = find37->type != 0 ? floatOf(find37->field_C) : float(find37->field_C);
                     ++value2;
                     auto* object2 = advance(object, 16);
@@ -219,14 +219,14 @@ void SceneRecord_ReadWeatherFogAndCloudLights(SceneRecord* self, Object_7* recor
             auto* result8 = exe::ScenePropertyBag_FindByCString_B(value_C7, kText_Ambient);
             const s32 value_C8 = result8->field_C;
             if (value_C8 != 0) {
-                auto* find39 = exe::ScenePropertyBag_Find(value_C8, 0xce60ec);
+                auto* find39 = exe::ScenePropertyBag_Find(value_C8, s32(game::exe::var::rdata::rdata_CE60EC));
                 const float x27 = find39->type != 0 ? floatOf(find39->field_C) : float(find39->field_C);
                 auto* color2 = &record->field_1014;
                 color2->field_0 = x27;
-                auto* find40 = exe::ScenePropertyBag_Find(value_C8, 0xce60e8);
+                auto* find40 = exe::ScenePropertyBag_Find(value_C8, s32(game::exe::var::rdata::rdata_CE60E8));
                 const float x28 = find40->type != 0 ? floatOf(find40->field_C) : float(find40->field_C);
                 record->field_1014.field_4 = x28;
-                auto* find41 = exe::ScenePropertyBag_Find(value_C8, 0xce60e4);
+                auto* find41 = exe::ScenePropertyBag_Find(value_C8, s32(game::exe::var::rdata::rdata_CE60E4));
                 const float x29 = find41->type != 0 ? floatOf(find41->field_C) : float(find41->field_C);
                 record->field_1014.field_8 = x29;
                 if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color2);
@@ -234,14 +234,14 @@ void SceneRecord_ReadWeatherFogAndCloudLights(SceneRecord* self, Object_7* recor
             auto* result9 = exe::ScenePropertyBag_FindByCString_B(value_C7, kText_Sun);
             const s32 value_C9 = result9->field_C;
             if (value_C9 != 0) {
-                auto* find42 = exe::ScenePropertyBag_Find(value_C9, 0xce60ec);
+                auto* find42 = exe::ScenePropertyBag_Find(value_C9, s32(game::exe::var::rdata::rdata_CE60EC));
                 const float x30 = find42->type != 0 ? floatOf(find42->field_C) : float(find42->field_C);
                 auto* color3 = &record->field_1024;
                 color3->field_0 = x30;
-                auto* find43 = exe::ScenePropertyBag_Find(value_C9, 0xce60e8);
+                auto* find43 = exe::ScenePropertyBag_Find(value_C9, s32(game::exe::var::rdata::rdata_CE60E8));
                 const float x31 = find43->type != 0 ? floatOf(find43->field_C) : float(find43->field_C);
                 record->field_1024.field_4 = x31;
-                auto* find44 = exe::ScenePropertyBag_Find(value_C9, 0xce60e4);
+                auto* find44 = exe::ScenePropertyBag_Find(value_C9, s32(game::exe::var::rdata::rdata_CE60E4));
                 const float x33 = find44->type != 0 ? floatOf(find44->field_C) : float(find44->field_C);
                 record->field_1024.field_8 = x33;
                 if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color3);
@@ -249,14 +249,14 @@ void SceneRecord_ReadWeatherFogAndCloudLights(SceneRecord* self, Object_7* recor
             auto* result10 = exe::ScenePropertyBag_FindByCString_B(value_C7, kText_Bottom);
             const s32 value_C10 = result10->field_C;
             if (value_C10 != 0) {
-                auto* find45 = exe::ScenePropertyBag_Find(value_C10, 0xce60ec);
+                auto* find45 = exe::ScenePropertyBag_Find(value_C10, s32(game::exe::var::rdata::rdata_CE60EC));
                 const float x34 = find45->type != 0 ? floatOf(find45->field_C) : float(find45->field_C);
                 auto* color4 = &record->field_1034;
                 color4->field_0 = x34;
-                auto* find46 = exe::ScenePropertyBag_Find(value_C10, 0xce60e8);
+                auto* find46 = exe::ScenePropertyBag_Find(value_C10, s32(game::exe::var::rdata::rdata_CE60E8));
                 const float x35 = find46->type != 0 ? floatOf(find46->field_C) : float(find46->field_C);
                 record->field_1034.field_4 = x35;
-                auto* find47 = exe::ScenePropertyBag_Find(value_C10, 0xce60e4);
+                auto* find47 = exe::ScenePropertyBag_Find(value_C10, s32(game::exe::var::rdata::rdata_CE60E4));
                 const float x36 = find47->type != 0 ? floatOf(find47->field_C) : float(find47->field_C);
                 record->field_1034.field_8 = x36;
                 if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color4);
@@ -552,18 +552,18 @@ void enter_4E9E40(Cpu& c) { enterPrivate(c, 4, [&] { return SceneCloud_Instantia
 void enter_4F0CC0(Cpu& c) { enterPrivate(c, 4, [&] { return Wreck_CreateFromScene(incoming<s32>(c.edx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<u32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x4E9920, "auto_effects", "SceneCloud_RegisterClass", GAME_MEMBER(SceneCloud_RegisterClass)},
-    {0x4E9E40, "auto_effects", "SceneCloud_Instantiate", enter_4E9E40},
-    {0x4ECA30, "auto_effects", "SceneRecord_ReadWeatherFogAndCloudLights", GAME_REGISTERS(SceneRecord_ReadWeatherFogAndCloudLights)},
-    {0x4F0CC0, "auto_effects", "Wreck_CreateFromScene", enter_4F0CC0},
-    {0x53D300, "auto_effects", "function_53D300", GAME_MEMBER(function_53D300)},
-    {0x53DC70, "auto_effects", "FreeCameraEffectEntry_Construct", GAME_MEMBER(FreeCameraEffectEntry_Construct)},
-    {0x53E030, "auto_effects", "FreeCameraEffectEntry_CopyConstruct", GAME_MEMBER(FreeCameraEffectEntry_CopyConstruct)},
-    {0x53E0E0, "auto_effects", "HudFreeCameraScreen_AcquireTestEffects", GAME_MEMBER(HudFreeCameraScreen_AcquireTestEffects)},
-    {0x53E850, "auto_effects", "TMPL_List_Clear", GAME_MEMBER(TMPL_List_Clear)},
-    {0x53E890, "auto_effects", "function_53E890", GAME_STDCALL(function_53E890)},
-    {0x53EB10, "auto_effects", "function_53EB10", GAME_MEMBER(function_53EB10)},
-    {0x53EE00, "auto_effects", "FreeCameraEffect_Update", GAME_MEMBER(FreeCameraEffect_Update)},
+    {EXE_ROW(fn::ocean::BSP_SceneCloud_RegisterClass), "auto_effects", "SceneCloud_RegisterClass", GAME_MEMBER(SceneCloud_RegisterClass)},
+    {s32(game::exe::fn::ocean::BSP_SceneCloud_Instantiate), "auto_effects", "SceneCloud_Instantiate", enter_4E9E40},
+    {EXE_ROW(fn::render::BSP_SceneRecord_ReadWeatherFogAndCloudLights), "auto_effects", "SceneRecord_ReadWeatherFogAndCloudLights", GAME_REGISTERS(SceneRecord_ReadWeatherFogAndCloudLights)},
+    {s32(game::exe::fn::other::BSP_Wreck_CreateFromScene), "auto_effects", "Wreck_CreateFromScene", enter_4F0CC0},
+    {EXE_ROW(fn::effects::fn_53D300), "auto_effects", "function_53D300", GAME_MEMBER(function_53D300)},
+    {EXE_ROW(fn::camera::BSP_FreeCameraEffectEntry_Construct), "auto_effects", "FreeCameraEffectEntry_Construct", GAME_MEMBER(FreeCameraEffectEntry_Construct)},
+    {EXE_ROW(fn::camera::BSP_FreeCameraEffectEntry_CopyConstruct), "auto_effects", "FreeCameraEffectEntry_CopyConstruct", GAME_MEMBER(FreeCameraEffectEntry_CopyConstruct)},
+    {EXE_ROW(fn::camera::BSP_HudFreeCameraScreen_AcquireTestEffects), "auto_effects", "HudFreeCameraScreen_AcquireTestEffects", GAME_MEMBER(HudFreeCameraScreen_AcquireTestEffects)},
+    {EXE_ROW(fn::other::TMPL_List_Clear_0053e850), "auto_effects", "TMPL_List_Clear", GAME_MEMBER(TMPL_List_Clear)},
+    {EXE_ROW(fn::effects::fn_53E890), "auto_effects", "function_53E890", GAME_STDCALL(function_53E890)},
+    {EXE_ROW(fn::effects::fn_53EB10), "auto_effects", "function_53EB10", GAME_MEMBER(function_53EB10)},
+    {EXE_ROW(fn::camera::BSP_FreeCameraEffect_Update), "auto_effects", "FreeCameraEffect_Update", GAME_MEMBER(FreeCameraEffect_Update)},
 };
 extern "C" const x32::Fn k3a_0053D300 = GAME_MEMBER(function_53D300); extern "C" void k3_0053D300(x32::Cpu& c) { k3a_0053D300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0053E030 = GAME_MEMBER(FreeCameraEffectEntry_CopyConstruct); extern "C" void k3_0053E030(x32::Cpu& c) { k3a_0053E030(c); }   // K3 direct target

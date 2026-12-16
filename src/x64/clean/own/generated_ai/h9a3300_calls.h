@@ -5,7 +5,7 @@
 namespace game::h9a3300 {
 
 namespace exe {
-inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }
-inline float Weapon_DropFallTime(Word self, Word a1) { return callFloatVia(k3_007BCC80, 0x7BCC80, self, {a1}); }
+inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(game::exe::fn::entity::refreshWorld, self); }
+inline float Weapon_DropFallTime(Word self, Word a1) { return callFloatVia(k3_007BCC80, game::exe::fn::weapon::dropFallTime, self, {a1}); }
 }
 }

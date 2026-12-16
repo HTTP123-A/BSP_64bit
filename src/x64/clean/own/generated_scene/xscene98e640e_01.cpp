@@ -168,16 +168,16 @@ void std_basic_filebuf_dtor(StdBasicStreambuf* self) {
 }
 
 x32::Rep rows[] = {
-    {0x98E640, "auto_scene", "function_98E640", GAME_MEMBER(function_98E640)},
-    {0x98E6A0, "auto_scene", "function_98E6A0", GAME_MEMBER(function_98E6A0)},
-    {0x98E770, "auto_scene", "function_98E770", GAME_MEMBER(function_98E770)},
-    {0x98E810, "auto_scene", "StdBasicStreambuf_SeekoffFailure", GAME_STDCALL(StdBasicStreambuf_SeekoffFailure)},
-    {0x98E830, "auto_scene", "StdBasicStreambuf_SeekposFailure", GAME_STDCALL(StdBasicStreambuf_SeekposFailure)},
-    {0x98F180, "auto_scene", "function_98F180", GAME_MEMBER(function_98F180)},
-    {0x990740, "auto_scene", "std_basic_filebuf_seekoff", GAME_MEMBER(std_basic_filebuf_seekoff)},
-    {0x990820, "auto_scene", "std_basic_filebuf_seekpos", GAME_MEMBER(std_basic_filebuf_seekpos)},
-    {0x990910, "auto_scene", "std_runtime_error_ctor", GAME_MEMBER(std_runtime_error_ctor)},
-    {0x990A70, "auto_scene", "std_basic_filebuf_dtor", GAME_MEMBER(std_basic_filebuf_dtor)},
+    {EXE_ROW(fn::scene::fn_98E640), "auto_scene", "function_98E640", GAME_MEMBER(function_98E640)},
+    {EXE_ROW(fn::scene::function_98E6A0), "auto_scene", "function_98E6A0", GAME_MEMBER(function_98E6A0)},
+    {EXE_ROW(fn::scene::function_98E770), "auto_scene", "function_98E770", GAME_MEMBER(function_98E770)},
+    {EXE_ROW(fn::scene::StdBasicStreambuf_SeekoffFailure), "auto_scene", "StdBasicStreambuf_SeekoffFailure", GAME_STDCALL(StdBasicStreambuf_SeekoffFailure)},
+    {EXE_ROW(fn::scene::StdBasicStreambuf_SeekposFailure), "auto_scene", "StdBasicStreambuf_SeekposFailure", GAME_STDCALL(StdBasicStreambuf_SeekposFailure)},
+    {EXE_ROW(fn::scene::fn_98F180), "auto_scene", "function_98F180", GAME_MEMBER(function_98F180)},
+    {EXE_ROW(fn::scene::std_basic_filebuf_seekoff), "auto_scene", "std_basic_filebuf_seekoff", GAME_MEMBER(std_basic_filebuf_seekoff)},
+    {EXE_ROW(fn::scene::std_basic_filebuf_seekpos), "auto_scene", "std_basic_filebuf_seekpos", GAME_MEMBER(std_basic_filebuf_seekpos)},
+    {EXE_ROW(fn::other::std_runtime_error_ctor_00990910), "auto_scene", "std_runtime_error_ctor", GAME_MEMBER(std_runtime_error_ctor)},
+    {EXE_ROW(fn::scene::std_basic_filebuf_dtor), "auto_scene", "std_basic_filebuf_dtor", GAME_MEMBER(std_basic_filebuf_dtor)},
 };
 extern "C" const x32::Fn k3a_0098F180 = GAME_MEMBER(function_98F180); extern "C" void k3_0098F180(x32::Cpu& c) { k3a_0098F180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00990910 = GAME_MEMBER(std_runtime_error_ctor); extern "C" void k3_00990910(x32::Cpu& c) { k3a_00990910(c); }   // K3 direct target

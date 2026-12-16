@@ -24,7 +24,7 @@ void DYN_BoxBox_ClipQuadToRectangle(DYN* self, s32 extra, s32 extra2, s32 arg1, 
 void enter_C34BA0(Cpu& c) { enterPrivate(c, 3, [&] { return DYN_BoxBox_ClipQuadToRectangle(incoming<DYN*>(c.ecx), incoming<s32>(c.edx), incoming<s32>(c.edi), incomingArgument<s32>(c, 0), incomingArgument<Object_2*>(c, 1), incomingArgument<s32>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0xC34BA0, "auto_physics", "DYN_BoxBox_ClipQuadToRectangle", enter_C34BA0},
+    {s32(game::exe::fn::other::DYN_BoxBox_ClipQuadToRectangle_00C34BA0), "auto_physics", "DYN_BoxBox_ClipQuadToRectangle", enter_C34BA0},
 };
 const bool installed = install(rows);
 }  // namespace

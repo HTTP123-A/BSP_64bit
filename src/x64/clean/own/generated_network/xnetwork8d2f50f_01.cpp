@@ -34,7 +34,7 @@ void MultiGlobals_LoadLobbyTables(MultiGlobals* self) {
         const s32 integer = exe::LuaObject_GetInteger(&luaObject6);
         local = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject5, advance(&string, 16), kText_Latency_Min), 0);
         exe::LuaObject_Destruct(advance(&string, 16), 0);
-        string.length = bitsOf(exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject5, advance(&string, 16), kText_Latency_Max), 0x4479c000));
+        string.length = bitsOf(exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject5, advance(&string, 16), kText_Latency_Max), s32(floatBits(999.0f))));
         exe::LuaObject_Destruct(advance(&string, 16), 0);
         at<float>(&string, 12) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject5, advance(&string, 16), kText_Packet_Drop), 0);
         exe::LuaObject_Destruct(advance(&string, 16), 0);
@@ -238,13 +238,13 @@ void MultiGlobals_LoadLobbyTables(MultiGlobals* self) {
         if (child_28 == child_2C) break;
         if (!p3) p3 = pointer<void>(at<s32>(&string, 76));
         s32 value_4 = child_28->field_4;
-        if (value_4 == 0) value_4 = 0xf88951;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_F88951;
         const s32 result2 = exe::function_BF8417(value_4);
         if (result2 != 0) {
             auto* new_4 = as<Object_14>(exe::operator_new(child_28->field_8 + 1));
             at<s32>(&string, 12) = addressOf(new_4);
             auto* child_C = child_28->field_C.get();
-            if (!child_C) child_C = pointer<Object_13>(0xF88951);
+            if (!child_C) child_C = pointer<Object_13>(game::exe::var::data::data_F88951);
             do {
                 value_04 = child_C->field_0;
                 new_4->field_0 = u8(value_04);
@@ -252,23 +252,23 @@ void MultiGlobals_LoadLobbyTables(MultiGlobals* self) {
                 new_4 = advance(new_4, 1);
             } while (u8(value_04) != 0);
             s32 value_42 = child_28->field_4;
-            if (value_42 == 0) value_42 = 0xf88951;
+            if (value_42 == 0) value_42 = game::exe::var::data::data_F88951;
             string.length = exe::function_BF8417(value_42);
             local = 1e-45f;
             *exe::function_5C49C0(exe::function_5C6850(&self->field_28, &local), &string) = 1;
             s32 value_43 = child_28->field_4;
-            if (value_43 == 0) value_43 = 0xf88951;
+            if (value_43 == 0) value_43 = game::exe::var::data::data_F88951;
             string.length = exe::function_BF8417(value_43);
             local = 1e-45f;
             (*exe::function_5732C0(exe::function_575E80(&self->field_10, &local), &string)).address = 0;
             s32 value_44 = child_28->field_4;
-            if (value_44 == 0) value_44 = 0xf88951;
+            if (value_44 == 0) value_44 = game::exe::var::data::data_F88951;
             string.length = exe::function_BF8417(value_44);
             local = 1e-45f;
             auto* result3 = as<Ref<Object_14>>(exe::function_5732C0(exe::function_575E80(&self->field_34, &local), &string));
             (*result3).address = at<s32>(&string, 12);
             s32 value_45 = child_28->field_4;
-            if (value_45 == 0) value_45 = 0xf88951;
+            if (value_45 == 0) value_45 = game::exe::var::data::data_F88951;
             string.length = exe::function_BF8417(value_45);
             local = 1e-45f;
             const s32 value2 = at<s32>(&string, 8) + 1;
@@ -288,7 +288,7 @@ void MultiGlobals_LoadLobbyTables(MultiGlobals* self) {
         const s32 integerOrDefault = exe::LuaReference_GetIntegerOrDefault(exe::LuaObject_GetByName(&luaObject9, advance(&string, 16), kText_DropRatePlayedMinimum), 0);
         self->field_B8 = integerOrDefault;
         exe::LuaObject_Destruct(advance(&string, 16), integerOrDefault);
-        self->field_BC = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject9, advance(&string, 16), kText_HighDropRatePercent), 0x3dcccccd);
+        self->field_BC = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject9, advance(&string, 16), kText_HighDropRatePercent), s32(floatBits(0.1f)));
         exe::LuaObject_Destruct(advance(&string, 16), 0);
     }
     struct { LuaObject part; u8 rest[16]; } luaObject10_{};
@@ -308,7 +308,7 @@ void MultiGlobals_LoadLobbyTables(MultiGlobals* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8D2F50, "auto_network", "MultiGlobals_LoadLobbyTables", GAME_MEMBER(MultiGlobals_LoadLobbyTables)},
+    {EXE_ROW(fn::network::BSP_MultiGlobals_LoadLobbyTables), "auto_network", "MultiGlobals_LoadLobbyTables", GAME_MEMBER(MultiGlobals_LoadLobbyTables)},
 };
 const bool installed = install(rows);
 }  // namespace

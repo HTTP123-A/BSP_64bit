@@ -51,7 +51,7 @@ float* corners;
 void noteShow(Cpu& c) { notesOfCase += "show " + about(floatArgument(c, 1)); leaveStub(c, 2, 0); }
 void drops() {
     closeness = 2e-5f;
-    static const bool isSet = x32::set_fn(calls::kShowNode, noteShow, "show") && x32::set_fn(calls::kShowDistortion, [](Cpu& c) { notesOfCase += say("listen %X %d; ", argument(c, 1), argument(c, 2) & 0xFF); leaveStub(c, 2, 0); }, "listen");
+    static const bool isSet = x32::set_fn(::game::exe::fn::node::setVisibility, noteShow, "show") && x32::set_fn(::game::exe::fn::effects::showDistortion, [](Cpu& c) { notesOfCase += say("listen %X %d; ", argument(c, 1), argument(c, 2) & 0xFF); leaveStub(c, 2, 0); }, "listen");
     (void)isSet;
     check("step", 0xBC12F0, 150, [](Run& run, Random& r) {
         ModelWorld w(run, r);
@@ -69,7 +69,7 @@ void drops() {
     });
     check("draw", 0xBC2340, 80, [](Run& run, Random& r) {
         static u32* part;
-        static const bool isReady = x32::set_fn(calls::kGeometry, [](Cpu& c) { leaveStub(c, 1, 0x77); }, "geometry") && x32::set_fn(calls::kPart, [](Cpu& c) { leaveStub(c, 1, addressOf(part)); }, "part") && x32::set_fn(calls::kVertexStream, [](Cpu& c) { leaveStub(c, 1, addressOf(part + 16)); }, "stream");
+        static const bool isReady = x32::set_fn(::game::exe::fn::effects::geometry, [](Cpu& c) { leaveStub(c, 1, 0x77); }, "geometry") && x32::set_fn(::game::exe::fn::effects::part, [](Cpu& c) { leaveStub(c, 1, addressOf(part)); }, "part") && x32::set_fn(::game::exe::fn::effects::vertexStream, [](Cpu& c) { leaveStub(c, 1, addressOf(part + 16)); }, "stream");
         (void)isReady;
         ModelWorld w(run, r);
         u32* d = newDrops(run, r, r.below(6));
@@ -97,7 +97,7 @@ void drops() {
         return show(d) + notesOfCase + say("%d %d", textures[0][1], textures[1][1]);
     });
     check("construct", 0xBC2030, 2, [](Run& run, Random& r) {
-        static const bool isReady = x32::set_fn(calls::kGeneratedModel, [](Cpu& c) { notesOfCase += effects::show(*nameArgument(c, 1)); leaveStub(c, 1, c.ecx); }, "model");
+        static const bool isReady = x32::set_fn(::game::exe::fn::effects::generatedModel, [](Cpu& c) { notesOfCase += effects::show(*nameArgument(c, 1)); leaveStub(c, 1, c.ecx); }, "model");
         (void)isReady;
         ModelWorld w(run, r);
         auto* d = static_cast<u32*>(std::memset(fresh<u32>(0x80), 0x55, 0x200));
@@ -105,7 +105,7 @@ void drops() {
         return say("%d ", answer == addressOf(d)) + wordsOf(d, 0, 4) + wordsOf(d, 0x184, 0x1D8) + notesOfCase;
     });
     check("destroy", 0xBC1F30, 20, [](Run& run, Random& r) {
-        static const bool isReady = x32::set_fn(calls::kEndModel, [](Cpu& c) { notesOfCase += say("end %X %X", c.ecx, x32::m32(c.ecx)); leaveStub(c, 0, 0); }, "end");
+        static const bool isReady = x32::set_fn(::game::exe::fn::effects::endModel, [](Cpu& c) { notesOfCase += say("end %X %X", c.ecx, x32::m32(c.ecx)); leaveStub(c, 0, 0); }, "end");
         (void)isReady;
         ModelWorld w(run, r);
         u32* d = newDrops(run, r, r.below(5));

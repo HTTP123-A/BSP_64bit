@@ -22,7 +22,7 @@ void SaveReader_ReadUnitHandle(SaveReader* self, Object_2* reader) {
 }
 
 x32::Rep rows[] = {
-    {0x6E6B10, "auto_weapons", "SaveReader_ReadUnitHandle", GAME_MEMBER(SaveReader_ReadUnitHandle)},
+    {EXE_ROW(fn::other::BSP_SaveReader_ReadUnitHandle), "auto_weapons", "SaveReader_ReadUnitHandle", GAME_MEMBER(SaveReader_ReadUnitHandle)},
 };
 extern "C" const x32::Fn k3a_006E6B10 = GAME_MEMBER(SaveReader_ReadUnitHandle); extern "C" void k3_006E6B10(x32::Cpu& c) { k3a_006E6B10(c); }   // K3 direct target
 const bool installed = install(rows);

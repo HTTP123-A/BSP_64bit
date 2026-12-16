@@ -21,7 +21,7 @@ void enter_98D5C0(Cpu& c) {
     word18 = edx;
     edx = 0xBu;
     wordC = 8;
-    enter(c, entry - 0x18, 0x98D4E0u, 0x98D5E2u);  // HardwareRegistry_ReadValue
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_HardwareRegistry_ReadValue, game::exe::fn::other::BSP_HardwareRegistry_ReadQword + 0x22);  // HardwareRegistry_ReadValue
     ecx = word8;
     memory<u32>(esi) = ecx;
     esi = word10;
@@ -41,7 +41,7 @@ void enter_994310(Cpu& c) {
     u32 &word80 = memory<u32>(entry - 0x80), &word84 = memory<u32>(entry - 0x84), &word88 = memory<u32>(entry - 0x88), &word8C = memory<u32>(entry - 0x8C);
     u32 &word90 = memory<u32>(entry - 0x90), &word94 = memory<u32>(entry - 0x94);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCAD048u;
+    word8 = game::exe::fn::eh::BSP_XLiveStatsBlock_ResetValues;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -54,11 +54,11 @@ void enter_994310(Cpu& c) {
     word7C = edi;
     word68 = ecx;
     if (carry || zero) goto at994340;
-    enter(c, entry - 0x7C, 0xBF6713u, 0x994340u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x7C, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::resetOnlineStatistics + 0x30);  // LIBCRT_unmatched_00bf6713
 at994340:
     edi = memory<u32>(ebx + 4);
     if (edi <= memory<u32>(ebx + 8)) goto at99434D;
-    enter(c, entry - 0x7C, 0xBF6713u, 0x99434Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x7C, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::resetOnlineStatistics + 0x3D);  // LIBCRT_unmatched_00bf6713
 at99434D:
     word80 = esi;
     word84 = ebx;
@@ -67,13 +67,13 @@ at99434D:
     eax = entry - 0x64;
     word90 = eax;
     ecx = ebx;
-    enter(c, entry - 0x90, 0x993B70u, 0x99435Du);
+    enter(c, entry - 0x90, game::exe::fn::network::fn_993B70, game::exe::fn::mission::resetOnlineStatistics + 0x4D);
     eax = 0x18CCu;
     word6C = eax;
     ebx = 0;
     goto at994370;
 at994370:
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edi = memory<u32>(eax + ecx);
     if (edi == ebx) goto at99441F;
     if (memory<u8>(edi + 9) != u8(ebx)) goto at99441F;
@@ -94,7 +94,7 @@ at9943A4:
     word8C = 1;
     word90 = eax;
     ecx = esi;
-    enter(c, entry - 0x90, 0x41DD40u, 0x9943B9u);  // NativeString_Resize
+    enter(c, entry - 0x90, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::mission::resetOnlineStatistics + 0xA9);  // NativeString_Resize
     eax = memory<u32>(esi + 4);
     if (eax == ebx) goto at9943D0;
     esi = memory<u32>(esi);
@@ -102,19 +102,19 @@ at9943A4:
     word8C = esi;
     word90 = ebp;
     word94 = eax;
-    enter(c, entry - 0x94, 0xBF7680u, 0x9943CDu);  // _memcpy
+    enter(c, entry - 0x94, game::exe::fn::other::memcpy, game::exe::fn::mission::resetOnlineStatistics + 0xBD);  // _memcpy
 at9943D0:
     eax = memory<u32>(edi + 0x80);
     edi = memory<u32>(edi + 0x84);
     word8C = edi;
     word90 = eax;
     ecx = entry - 0x5C;
-    enter(c, entry - 0x90, 0x993140u, 0x9943E7u);  // XLiveStatsField_Construct
+    enter(c, entry - 0x90, game::exe::fn::network::BSP_XLiveStatsField_Construct, game::exe::fn::mission::resetOnlineStatistics + 0xD7);  // XLiveStatsField_Construct
     ecx = word68;
     word80 = eax;
     ecx += 0x64u;
     word4 = ebx;
-    enter(c, entry - 0x80, 0x994240u, 0x9943F8u);
+    enter(c, entry - 0x80, game::exe::fn::other::fn_994240, game::exe::fn::mission::resetOnlineStatistics + 0xE8);
     eax = word50;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -124,9 +124,9 @@ at9943D0:
     ecx += 1;
     word84 = ecx;
     word88 = eax;
-    enter(c, entry - 0x88, 0x419CC0u, 0x994418u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x88, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::mission::resetOnlineStatistics + 0x108);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x88, 0xBD1510u, 0x99441Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x88, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::mission::resetOnlineStatistics + 0x10F);  // SizedStoragePool_ReturnBlock
 at99441F:
     eax = word6C;
     eax += 4;
@@ -145,8 +145,8 @@ at99441F:
 }
 
 x32::Rep rows[] = {
-    {0x98D5C0, "auto_menu", "HardwareRegistry_ReadQword", enter_98D5C0},
-    {0x994310, "auto_menu", "XLiveStatsBlock_ResetValues", enter_994310},
+    {s32(game::exe::fn::other::BSP_HardwareRegistry_ReadQword), "auto_menu", "HardwareRegistry_ReadQword", enter_98D5C0},
+    {s32(game::exe::fn::mission::resetOnlineStatistics), "auto_menu", "XLiveStatsBlock_ResetValues", enter_994310},
 };
 const bool installed = install(rows);
 }  // namespace

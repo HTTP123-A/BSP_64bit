@@ -48,7 +48,7 @@ struct LaunchMessage : Message {
     uint8_t unknown1C = 0, unknown1D[3];
     int32_t slot;
     uint8_t flag, unknown25[3];                                              // ? third argument
-    LaunchMessage(int32_t slot_, bool flag_) : Message(131, 0xD03554), slot(slot_), flag(flag_) {}
+    LaunchMessage(int32_t slot_, bool flag_) : Message(131, ::game::exe::var::script::text2v), slot(slot_), flag(flag_) {}
 };
 void launchAirBaseSlot(Call& call) {
     AirBase* const base = baseArgument(call);
@@ -109,11 +109,11 @@ void removeShipyardStockOf(Call& call) {
 struct OwnerMessage : Message {
     int32_t player;
     uint8_t byScript = 1, unknown21[3];                                      // ?
-    explicit OwnerMessage(int32_t player_) : Message(211, 0xCFADBC), player(player_) {}
+    explicit OwnerMessage(int32_t player_) : Message(211, ::game::exe::vtable::CommandBuilding), player(player_) {}
 };
 struct LevelMessage : Message {
     int32_t level, second;                                                   // ? third argument of the script, 0 without
-    LevelMessage(int32_t level_, int32_t second_) : Message(212, 0xCFADD0), level(level_), second(second_) {}
+    LevelMessage(int32_t level_, int32_t second_) : Message(212, ::game::exe::var::script::text02o), level(level_), second(second_) {}
 };
 void setCommandBuildingOwnerPlayer(Call& call) {
     const Unit* const building = call.object(0);
@@ -136,7 +136,7 @@ void getCapturePercentage(Call& call) {
 struct SpawnPointMessage : Message {
     int32_t player;
     uint8_t isActive, unknown21[3];
-    SpawnPointMessage(int32_t player_, bool on) : Message(191, 0xD02EC0), player(player_), isActive(on) {}
+    SpawnPointMessage(int32_t player_, bool on) : Message(191, ::game::exe::vtable::LuaBinding), player(player_), isActive(on) {}
 };
 template <bool on> void switchSpawnpoint(Call& call) {
     SpawnPoint* const point = call.object<SpawnPoint>(0);

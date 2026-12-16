@@ -94,7 +94,7 @@ void Projectile_TickAdvance(ProjectileTickableEntity* self, float x1) {
         const s32 value6 = at<s32>(self, -104);
         const s32 value7 = at<s32>(self, -100);
         const s32 value8 = at<s32>(self, -96);
-        exe::Projectile_SweepStepSegment(projectile, value5, value6, value7, value8, value_FC, value_100, value_104, p3, value4, at<s32>(self, -208), 0xF87574u, p4);
+        exe::Projectile_SweepStepSegment(projectile, value5, value6, value7, value8, value_FC, value_100, value_104, p3, value4, at<s32>(self, -208), game::exe::var::nowhere, p4);
     }
     if (at<float>(self, -128) > at<float>(pointer<u8>(at<s32>(self, -208)), 84)) {
         exe::Observer_NotifySlot0C(at<s32>(self, -8), 0, 0);
@@ -106,8 +106,8 @@ void Projectile_TickAdvance(ProjectileTickableEntity* self, float x1) {
 void enter_6E1F00(Cpu& c) { enterPrivate(c, 2, [&] { return BombRack_DropCone(incoming<DepthChargeProjectile*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0), incomingArgument<Vec3*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x6E1F00, "auto_weapons", "BombRack_DropCone", enter_6E1F00},
-    {0x6E6490, "auto_weapons", "Projectile_TickAdvance", GAME_MEMBER(Projectile_TickAdvance)},
+    {s32(game::exe::fn::weapons::BSP_BombRack_DropCone), "auto_weapons", "BombRack_DropCone", enter_6E1F00},
+    {EXE_ROW(fn::shot::shellStep), "auto_weapons", "Projectile_TickAdvance", GAME_MEMBER(Projectile_TickAdvance)},
 };
 const bool installed = install(rows);
 }  // namespace

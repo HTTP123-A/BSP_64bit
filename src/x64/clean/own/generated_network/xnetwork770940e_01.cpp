@@ -218,18 +218,18 @@ SessionMessage* SessionMessage_COUNTDOWN_ConstructText(SessionMessage* self, Str
 }
 
 x32::Rep rows[] = {
-    {0x770940, "auto_network", "Session_BroadcastCountdownStop", GAME_MEMBER(Session_BroadcastCountdownStop)},
-    {0x7709C0, "auto_network", "Session_ReceiveCountdown", GAME_STDCALL(Session_ReceiveCountdown)},
-    {0x770AF0, "auto_network", "Session_SendMessageToSecondaryFirstPeer", GAME_MEMBER(Session_SendMessageToSecondaryFirstPeer)},
-    {0x770B50, "auto_network", "Session_SendMessageToNonlocalPeer", GAME_MEMBER(Session_SendMessageToNonlocalPeer)},
-    {0x770BD0, "auto_network", "Session_HostRelayToTeam", GAME_MEMBER(Session_HostRelayToTeam)},
-    {0x770C50, "auto_network", "Session_SendToUnmutedPlayers", GAME_MEMBER(Session_SendToUnmutedPlayers)},
-    {0x770D40, "auto_network", "Session_SendToTeamUnmuted", GAME_MEMBER(Session_SendToTeamUnmuted)},
-    {0x770E40, "auto_network", "Session_SetModeHost", GAME_MEMBER(Session_SetModeHost)},
-    {0x770FF0, "auto_network", "SessionMessage08_BuildSceneName", GAME_MEMBER(SessionMessage08_BuildSceneName)},
-    {0x7710E0, "auto_network", "SessionMessage18_BuildSubScene", GAME_MEMBER(SessionMessage18_BuildSubScene)},
-    {0x771190, "auto_network", "SessionMessage09_BuildSceneIndex", GAME_MEMBER(SessionMessage09_BuildSceneIndex)},
-    {0x771240, "auto_network", "SessionMessage_COUNTDOWN_ConstructText", GAME_MEMBER(SessionMessage_COUNTDOWN_ConstructText)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastCountdownStop), "auto_network", "Session_BroadcastCountdownStop", GAME_MEMBER(Session_BroadcastCountdownStop)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveCountdown), "auto_network", "Session_ReceiveCountdown", GAME_STDCALL(Session_ReceiveCountdown)},
+    {EXE_ROW(fn::planes::sendBySecondWay), "auto_network", "Session_SendMessageToSecondaryFirstPeer", GAME_MEMBER(Session_SendMessageToSecondaryFirstPeer)},
+    {EXE_ROW(fn::mission::sendToPeer), "auto_network", "Session_SendMessageToNonlocalPeer", GAME_MEMBER(Session_SendMessageToNonlocalPeer)},
+    {EXE_ROW(fn::network::Session_HostRelayToTeam), "auto_network", "Session_HostRelayToTeam", GAME_MEMBER(Session_HostRelayToTeam)},
+    {EXE_ROW(fn::network::BSP_Session_SendToUnmutedPlayers), "auto_network", "Session_SendToUnmutedPlayers", GAME_MEMBER(Session_SendToUnmutedPlayers)},
+    {EXE_ROW(fn::network::BSP_Session_SendToTeamUnmuted), "auto_network", "Session_SendToTeamUnmuted", GAME_MEMBER(Session_SendToTeamUnmuted)},
+    {EXE_ROW(fn::network::BSP_Session_SetModeHost), "auto_network", "Session_SetModeHost", GAME_MEMBER(Session_SetModeHost)},
+    {EXE_ROW(fn::network::BSP_SessionMessage08_BuildSceneName), "auto_network", "SessionMessage08_BuildSceneName", GAME_MEMBER(SessionMessage08_BuildSceneName)},
+    {EXE_ROW(fn::network::BSP_SessionMessage18_BuildSubScene), "auto_network", "SessionMessage18_BuildSubScene", GAME_MEMBER(SessionMessage18_BuildSubScene)},
+    {EXE_ROW(fn::network::BSP_SessionMessage09_BuildSceneIndex), "auto_network", "SessionMessage09_BuildSceneIndex", GAME_MEMBER(SessionMessage09_BuildSceneIndex)},
+    {EXE_ROW(fn::hud::BSP_SessionMessage_COUNTDOWN_ConstructText), "auto_network", "SessionMessage_COUNTDOWN_ConstructText", GAME_MEMBER(SessionMessage_COUNTDOWN_ConstructText)},
 };
 extern "C" const x32::Fn k3a_00770940 = GAME_MEMBER(Session_BroadcastCountdownStop); extern "C" void k3_00770940(x32::Cpu& c) { k3a_00770940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007709C0 = GAME_STDCALL(Session_ReceiveCountdown); extern "C" void k3_007709C0(x32::Cpu& c) { k3a_007709C0(c); }   // K3 direct target

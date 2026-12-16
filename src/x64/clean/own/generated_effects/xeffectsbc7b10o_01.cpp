@@ -15,7 +15,7 @@ void enter_BC7B10(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
     word4 = ecx;
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE4B48u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE4B48));
     part<u16>(arg1, 0) = c.cw;
     eax = part<u16>(arg1, 0);
     eax |= 0xC00u;
@@ -52,13 +52,13 @@ atBC7FB2:
     eax = eax << 4;
     wordC = ebp;
     word10 = eax;
-    enter(c, entry - 0x10, 0xBF55BEu, 0xBC7FC8u);  // operator_new
+    enter(c, entry - 0x10, game::exe::fn::memory::takeBytes, game::exe::fn::render::BSP_LightningSegmentVector_Reserve + 0x28);  // operator_new
     edx = 0;
     { const u32 left = memory<u32>(esi + 4), right = edx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     ebp = eax;
     if (less || zero) goto atBC803E;
     word10 = ebx;
-    ebx = 0xFFFFFFE4u;
+    ebx = u32(-28);
     ecx = ebp + 0x1C;
     ebx -= ebp;
 atBC7FE0:
@@ -98,7 +98,7 @@ atBC8032:
 atBC803E:
     ecx = memory<u32>(esi);
     word10 = ecx;
-    enter(c, entry - 0x10, 0xBF6989u, 0xBC8046u);  // _free_00bf6989
+    enter(c, entry - 0x10, game::exe::fn::crt::free, game::exe::fn::render::BSP_LightningSegmentVector_Reserve + 0xA6);  // _free_00bf6989
     memory<u32>(esi) = ebp;
     memory<u32>(esi + 8) = edi;
     ebp = wordC;
@@ -109,8 +109,8 @@ atBC804F:
 }
 
 x32::Rep rows[] = {
-    {0xBC7B10, "auto_effects", "CloudPuff_SetAlpha", enter_BC7B10},
-    {0xBC7FA0, "auto_effects", "LightningSegmentVector_Reserve", enter_BC7FA0},
+    {s32(game::exe::fn::ocean::BSP_CloudPuff_SetAlpha), "auto_effects", "CloudPuff_SetAlpha", enter_BC7B10},
+    {s32(game::exe::fn::render::BSP_LightningSegmentVector_Reserve), "auto_effects", "LightningSegmentVector_Reserve", enter_BC7FA0},
 };
 const bool installed = install(rows);
 }  // namespace

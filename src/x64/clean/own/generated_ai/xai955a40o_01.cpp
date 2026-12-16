@@ -17,7 +17,7 @@ void enter_955A40(Cpu& c) {
     u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
     word4 = ecx;
     fpu.push(part<float>(arg1, 0));
-    fpu.push(memory<double>(0xCE3938u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3938));
     fpu[1] = fpu.sub(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     part<float>(arg1, 0) = float(fpu.pop());
@@ -57,7 +57,7 @@ at955A8D:
     fpu.push(memory<float>(ecx + eax * 4));
     part<float>(word14, 0) = float(fpu.pop());
     part<float>(word18, 0) = float(fpu.pop());
-    enter(c, entry - 0x18, 0x419010u, 0x955AC1u);  // Math_InterpolateClamped
+    enter(c, entry - 0x18, game::exe::fn::math::rampThroughTwo, game::exe::fn::shipAi::rangeCurveSample + 0x81);  // Math_InterpolateClamped
     ecx = word4;
     c.esp = entry + 8; return;
 }
@@ -89,33 +89,33 @@ at97B8E0:
     if (zero) goto at97B8EB;
     if (esi == ebp) goto at97B8F0;
 at97B8EB:
-    enter(c, entry - 0x18, 0xBF6713u, 0x97B8F0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_WarningChannel_Evaluate + 0x30);  // LIBCRT_unmatched_00bf6713
 at97B8F0:
     if (edi == ebx) goto at97B947;
     if (esi != 0) goto at97B8FD;
-    enter(c, entry - 0x18, 0xBF6713u, 0x97B8FDu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_WarningChannel_Evaluate + 0x3D);  // LIBCRT_unmatched_00bf6713
 at97B8FD:
     if (edi != memory<u32>(esi + 4)) goto at97B907;
-    enter(c, entry - 0x18, 0xBF6713u, 0x97B907u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_WarningChannel_Evaluate + 0x47);  // LIBCRT_unmatched_00bf6713
 at97B907:
     ecx = memory<u32>(edi + 0x14);
     edx = memory<u32>(ecx);
     eax = arg2;
     edx = memory<u32>(edx + 0xC);
     word1C = eax;
-    enter(c, entry - 0x1C, edx, 0x97B916u);
+    enter(c, entry - 0x1C, edx, game::exe::fn::script::BSP_WarningChannel_Evaluate + 0x56);
     if (u8(eax) == 0) goto at97B934;
     if (edi != memory<u32>(esi + 4)) goto at97B924;
-    enter(c, entry - 0x18, 0xBF6713u, 0x97B924u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_WarningChannel_Evaluate + 0x64);  // LIBCRT_unmatched_00bf6713
 at97B924:
     eax = memory<u32>(edi + 0x14);
     ecx = arg3;
     eax += 4;
     word1C = eax;
-    enter(c, entry - 0x1C, 0x450540u, 0x97B934u);  // STL_CheckedNativeStringVector_Append_00450540
+    enter(c, entry - 0x1C, game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, game::exe::fn::script::BSP_WarningChannel_Evaluate + 0x74);  // STL_CheckedNativeStringVector_Append_00450540
 at97B934:
     ecx = entry - 8;
-    enter(c, entry - 0x18, 0x966960u, 0x97B93Du);
+    enter(c, entry - 0x18, game::exe::fn::other::fn_966960, game::exe::fn::script::BSP_WarningChannel_Evaluate + 0x7D);
     edi = word4;
     esi = word8;
     goto at97B8E0;
@@ -128,8 +128,8 @@ at97B947:
 }
 
 x32::Rep rows[] = {
-    {0x955A40, "auto_ai", "ShipAi_RangeCurveSample", enter_955A40},
-    {0x97B8C0, "auto_ai", "WarningChannel_Evaluate", enter_97B8C0},
+    {s32(game::exe::fn::shipAi::rangeCurveSample), "auto_ai", "ShipAi_RangeCurveSample", enter_955A40},
+    {s32(game::exe::fn::script::BSP_WarningChannel_Evaluate), "auto_ai", "WarningChannel_Evaluate", enter_97B8C0},
 };
 const bool installed = install(rows);
 }  // namespace

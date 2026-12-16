@@ -5,12 +5,12 @@
 #include "xsharedcd8c30_lc4_types.h"
 
 namespace game::xsharedcd8c30_lc4 {
-constexpr u32 kText_PERF_3D_SCENE_RENDER = 0xD68704;   // "PERF_3D_SCENE_RENDER"
-constexpr u32 kText_PERF_QUAD_TREE_NODE_RENDER = 0xD6871C;   // "PERF_QUAD_TREE_NODE_RENDER"
-inline s32& g_E15118 = global<s32>(0xE15118);
-inline s32& g_109DB18 = global<s32>(0x109DB18);
-inline s32& g_109DB1C = global<s32>(0x109DB1C);
+constexpr u32 kText_PERF_3D_SCENE_RENDER = game::exe::var::text::PERF_3D_SCENE_RENDER;   // "PERF_3D_SCENE_RENDER"
+constexpr u32 kText_PERF_QUAD_TREE_NODE_RENDER = game::exe::var::text::PERF_QUAD_TREE_NODE_RENDER;   // "PERF_QUAD_TREE_NODE_RENDER"
+inline s32& g_E15118 = global<s32>(game::exe::var::data::data_E15118);
+inline s32& g_109DB18 = global<s32>(game::exe::var::data::data_109DB18);
+inline s32& g_109DB1C = global<s32>(game::exe::var::data::data_109DB1C);
 namespace exe {
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 }
 }

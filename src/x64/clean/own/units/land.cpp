@@ -1,6 +1,8 @@
 // land.cpp - tanks and trucks, and the convoys in which they drive along a road.
 #include "units.h"
+#include "../exe/addresses.h"
 
+namespace units { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace units {
 namespace {
 // ---- one vehicle
@@ -20,11 +22,11 @@ enum SceneState : s32 { kPlaced = 1 };
 
 const Entity* effectNode(const Vehicle* vehicle) { return reinterpret_cast<const Entity*>(static_cast<uintptr_t>(x32::m32(addressOf(vehicle) + 0x4A4))); }
 void initialize(Vehicle* vehicle) {
-    call(calls::kInitializeScene, vehicle);
+    call(exe::fn::units::initializeScene, vehicle);
     const bool isPlaced = vehicle->scene && vehicle->scene->state == kPlaced;
     if (isPlaced && vehicle->sessionNumber && theGame()->sessionMode != kGuest) {
         if (void* memory = allocate(kGunnerBytes)) {
-            setRef(vehicle->gunners, call<void*>(calls::kGunners, memory));
+            setRef(vehicle->gunners, call<void*>(exe::fn::units::gunners, memory));
             callVirtual(vehicle->gunners.get(), kStartGunners, {addressOf(vehicle) + kTurretsAt});
         }
     }
@@ -38,12 +40,12 @@ void initialize(Vehicle* vehicle) {
 }
 void vehicleDestroyed(Vehicle* vehicle) {
     if (vehicle->cause == Cause::Destroyed) explode(vehicle, vehicle->type.get());
-    call(calls::kUnitDestroyed, vehicle);
+    call(exe::fn::planes::unitLost, vehicle);
     stopEffects(vehicle->smoke);
     leaveWorld(vehicle, vehicle->cause);
 }
 Vehicle* makeVehicle(UnitClass* type, u32 parent) {
-    auto* vehicle = create<Vehicle>(kVehicleBytes, calls::kLandVehicle, parent);
+    auto* vehicle = create<Vehicle>(kVehicleBytes, exe::fn::units::landVehicle, parent);
     if (!vehicle) return nullptr;
     vehicle->type.set(type);
     x32::m32(addressOf(vehicle) + kClassAgainAt) = addressOf(type);       // ?
@@ -74,7 +76,7 @@ struct Drive {                                                            // the
 };
 AT(Drive, road, 0x34); AT(Drive, speed, 0x58); AT(Drive, stands, 0x98); AT(Drive, along, 0x9C); AT(Drive, driven, 0xA4);
 
-float healthOf(const Vehicle* vehicle) { return vehicle ? callFloat(calls::kHealth, vehicle) : 0.0f; }
+float healthOf(const Vehicle* vehicle) { return vehicle ? callFloat(exe::fn::entity::health, vehicle) : 0.0f; }
 float health(const Convoy* convoy) {                                      // 0 .. 1, lost vehicles count as 0
     if (convoy->vehicles.isEmpty()) return 0.0f;
     if (convoy->oneHealth > 0.0f) return healthOf(convoy->vehicles[0].get());
@@ -93,7 +95,7 @@ void vehicleLost(Convoy* convoy, const Vehicle* lost) {
 }
 void vehicleKilled(Vehicle* vehicle) {
     if (vehicle->convoy) vehicleLost(vehicle->convoy.get(), vehicle);
-    call(calls::kSceneHandleGone, vehicle);
+    call(exe::fn::units::sceneHandleGone, vehicle);
 }
 void drive(Drive* convoy, float seconds) {                                // the road is a ring
     if (!convoy->stands) {
@@ -102,7 +104,7 @@ void drive(Drive* convoy, float seconds) {                                // the
         if (convoy->along >= length) convoy->along = 0.0f;
         convoy->driven += seconds * std::fabs(convoy->speed);
     }
-    call(calls::kPlaceConvoy, addressOf(convoy) - Drive::kAt);
+    call(exe::fn::units::placeConvoy, addressOf(convoy) - Drive::kAt);
 }
 void keepPlace(Drive* convoy) { convoy->alongSaved = convoy->along; }
 void drawBetweenSteps(Drive* convoy, float seconds) { if (!convoy->stands) convoy->along = convoy->alongSaved + convoy->step(seconds); }
@@ -130,7 +132,7 @@ bool takeHit(HitTarget* target, const Hit* hit) {
     if (goneSince(target) > 0.0f) return true;                            // ?
     UnitClass* type = target->type->looks.get();
     s32 worst = 0;
-    const float damage = hit->part == -1 ? callFloat(calls::kWorstPart, hit, {&worst, armourOf(type)}) : callFloat(calls::kHullDamage, hit, {armourOf(type)});
+    const float damage = hit->part == -1 ? callFloat(exe::fn::units::worstPart, hit, {&worst, armourOf(type)}) : callFloat(exe::fn::ship::rollFromTorpedo, hit, {armourOf(type)});
     if (damage <= 0.0f) return true;
     target->damage += damage;
     if (target->damage < kDamageOfEnd) return true;

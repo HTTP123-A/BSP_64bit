@@ -5,39 +5,39 @@
 #include "xai9f3ba0e_types.h"
 
 namespace game::xai9f3ba0e {
-constexpr u32 kTable_AutoTargetBase = 0xD21B40;   // table of functions
-constexpr u32 kTable_ShipAiGunBot = 0xD21808;   // table of functions
-constexpr u32 kTable_ShipAiGunBot_ = 0xD217F0;   // table of functions
-constexpr u32 kTable_ShipAiGunBot__ = 0xD21ACC;   // table of functions
-constexpr u32 kTable_ShipAiGunBot___ = 0xD21AC8;   // table of functions
-constexpr u32 kTable_ShipAiGunBot____ = 0xD21AC4;   // table of functions
-constexpr u32 kText_x = 0xD05704;   // "@>{"
+constexpr u32 kTable_AutoTargetBase = game::exe::var::rdata::rdata_D21B40;   // table of functions
+constexpr u32 kTable_ShipAiGunBot = game::exe::var::rdata::rdata_D21808;   // table of functions
+constexpr u32 kTable_ShipAiGunBot_ = game::exe::var::rdata::rdata_D217F0;   // table of functions
+constexpr u32 kTable_ShipAiGunBot__ = game::exe::var::rdata::rdata_D21ACC;   // table of functions
+constexpr u32 kTable_ShipAiGunBot___ = game::exe::var::rdata::rdata_D21AC8;   // table of functions
+constexpr u32 kTable_ShipAiGunBot____ = game::exe::var::rdata::rdata_D21AC4;   // table of functions
+constexpr u32 kText_x = game::exe::var::rdata::rdata_D05704;   // "@>{"
 namespace exe {
-inline s32 ShipAi_PredictTrackCrossing(Word self, Word a1, Word a2) { return call<s32>(0x9D8CE0, self, {a1, a2}); }
-inline ShipAi* ShipAi_FindNeighbourNode(Word self, Word a1) { return callVia<ShipAi*>(k3_009DA690, 0x9DA690, self, {a1}); }
-inline s32 ShipAiBrain_Destruct(Word self) { return callVia<s32>(k3_009E8C10, 0x9E8C10, self); }
-inline s32 ShipAi_NeighbourPassSideWindow(Word self) { return call<s32>(0x9EF350, self); }
-inline s32 ShipAi_RefreshTurnClearance(Word self, Word a1) { return call<s32>(0x9EF910, self, {a1}); }
-inline s32 ShipAi_OrderTailNeighbourPass(Word self, Word a1) { return call<s32>(0x9F0100, self, {a1}); }
-inline s32 ShipAi_BrainConstruct(Word self, Word a1) { return call<s32>(0x9F39C0, self, {a1}); }
-inline ShipAiGunBot* ShipAiGunBot_Construct(Word self, Word a1) { return callVia<ShipAiGunBot*>(k3_009F3BA0, 0x9F3BA0, self, {a1}); }
-inline s32 ShipAi_DriveOrderRing(Word self, Word a1) { return call<s32>(0x9F3F80, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 BotStateRegistry_NameOrUndefined(Word self, Word a1) { return callVia<s32>(k3_00411430, 0x411430, self, {a1}); }
-inline float Math_ClampFloatByRef(Word self, Word edx_, Word a1) { return callFloatRegisters(0x415620, self, edx_, {a1}); }
-inline s32 Math_ClampInPlace(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00415690, 0x415690, self, edx_, {a1}); }
-inline float UnitGroup_GetSpeedCeiling(Word self) { return callFloatVia(k3_0070D0F0, 0x70D0F0, self); }
-inline float UnitGroup_ReduceMemberSpeeds(Word self) { return callFloatVia(k3_0070D140, 0x70D140, self); }
-inline float UnitGroup_GetMaxFollowerTurnRadius(Word self) { return callFloatVia(k3_0070E3C0, 0x70E3C0, self); }
-inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, 0x7293D0, self); }
-inline s32 GunBot_ConstructBase(Word self, Word a1) { return call<s32>(0x72BBD0, self, {a1}); }
-inline bool UnitInstance_IsOccupantOwner(Word self) { return callVia<bool>(k3_00778890, 0x778890, self); }
-template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(0x7788B0, self, {Word(a)...}); }
-inline bool Unit_ClassHasAttackSlot(Word self) { return callVia<bool>(k3_00779AA0, 0x779AA0, self); }
-inline float UnitInstance_GetReferenceSpeed(Word self) { return callFloatVia(k3_0080FC30, 0x80FC30, self); }
-inline s32 UnitHeadingCommand_SetLimitedTarget(Word self, Word a1) { return callVia<s32>(k3_00811960, 0x811960, self, {a1}); }
-inline float ShipClass_GetTurnRadius(Word self) { return callFloatVia(k3_0082E850, 0x82E850, self); }
-inline s32 UnitGunneryAi_SetFlag7DClearGunTargets(Word self, Word a1) { return callVia<s32>(k3_00863780, 0x863780, self, {a1}); }
-inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, 0x8FBC80, self, {a1}); }
+inline s32 ShipAi_PredictTrackCrossing(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_PredictTrackCrossing, self, {a1, a2}); }
+inline ShipAi* ShipAi_FindNeighbourNode(Word self, Word a1) { return callVia<ShipAi*>(k3_009DA690, game::exe::fn::ships::BSP_ShipAi_FindNeighbourNode, self, {a1}); }
+inline s32 ShipAiBrain_Destruct(Word self) { return callVia<s32>(k3_009E8C10, game::exe::fn::ships::BSP_ShipAiBrain_Destruct, self); }
+inline s32 ShipAi_NeighbourPassSideWindow(Word self) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_NeighbourPassSideWindow, self); }
+inline s32 ShipAi_RefreshTurnClearance(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_RefreshTurnClearance, self, {a1}); }
+inline s32 ShipAi_OrderTailNeighbourPass(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_OrderTailNeighbourPass, self, {a1}); }
+inline s32 ShipAi_BrainConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_BrainConstruct, self, {a1}); }
+inline ShipAiGunBot* ShipAiGunBot_Construct(Word self, Word a1) { return callVia<ShipAiGunBot*>(k3_009F3BA0, game::exe::fn::weapons::BSP_ShipAiGunBot_Construct, self, {a1}); }
+inline s32 ShipAi_DriveOrderRing(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_DriveOrderRing, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 BotStateRegistry_NameOrUndefined(Word self, Word a1) { return callVia<s32>(k3_00411430, game::exe::fn::other::BSP_BotStateRegistry_NameOrUndefined, self, {a1}); }
+inline float Math_ClampFloatByRef(Word self, Word edx_, Word a1) { return callFloatRegistersVia(k3_00415620, game::exe::fn::other::BSP_Math_ClampFloatByRef, self, edx_, {a1}); }
+inline s32 Math_ClampInPlace(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00415690, game::exe::fn::other::BSP_Math_ClampInPlace, self, edx_, {a1}); }
+inline float UnitGroup_GetSpeedCeiling(Word self) { return callFloatVia(k3_0070D0F0, game::exe::fn::other::BSP_UnitGroup_GetSpeedCeiling, self); }
+inline float UnitGroup_ReduceMemberSpeeds(Word self) { return callFloatVia(k3_0070D140, game::exe::fn::other::BSP_UnitGroup_ReduceMemberSpeeds, self); }
+inline float UnitGroup_GetMaxFollowerTurnRadius(Word self) { return callFloatVia(k3_0070E3C0, game::exe::fn::other::BSP_UnitGroup_GetMaxFollowerTurnRadius, self); }
+inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, game::exe::fn::other::BSP_TickSubnodeOwner_DestructBase, self); }
+inline s32 GunBot_ConstructBase(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
+inline bool UnitInstance_IsOccupantOwner(Word self) { return callVia<bool>(k3_00778890, game::exe::fn::entity::isOccupantOwner, self); }
+template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(game::exe::fn::unit::isFormationFollower, self, {Word(a)...}); }
+inline bool Unit_ClassHasAttackSlot(Word self) { return callVia<bool>(k3_00779AA0, game::exe::fn::plane::isKamikaze, self); }
+inline float UnitInstance_GetReferenceSpeed(Word self) { return callFloatVia(k3_0080FC30, game::exe::fn::hullBody::referenceSpeed, self); }
+inline s32 UnitHeadingCommand_SetLimitedTarget(Word self, Word a1) { return callVia<s32>(k3_00811960, game::exe::fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget, self, {a1}); }
+inline float ShipClass_GetTurnRadius(Word self) { return callFloatVia(k3_0082E850, game::exe::fn::ship::turnRadius, self); }
+inline s32 UnitGunneryAi_SetFlag7DClearGunTargets(Word self, Word a1) { return callVia<s32>(k3_00863780, game::exe::fn::unitGunneryAi::setFlag7DClearGunTargets, self, {a1}); }
+inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, game::exe::fn::weapons::BSP_GunBot_Attach, self, {a1}); }
 }
 }

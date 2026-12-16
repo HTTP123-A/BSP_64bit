@@ -5,57 +5,57 @@
 #include "xmenu524dc0e_types.h"
 
 namespace game::xmenu524dc0e {
-constexpr u32 kTable_ObserverHandleDerived = 0xCE75CC;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_Stearring = 0xCECE3C;   // "Stearring"
-constexpr u32 kText_ingame_sections_engine = 0xCECE24;   // "ingame.sections_engine"
-constexpr u32 kText_ingame_sections_fuel = 0xCECE0C;   // "ingame.sections_fuel"
-constexpr u32 kText_ingame_sections_magazine = 0xCECE48;   // "ingame.sections_magazine"
-constexpr u32 kText_none = 0xCE43EC;   // "none"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
-inline Ref<Object_21>& g_E188A8 = global<Ref<Object_21>>(0xE188A8);
-inline Ref<Object_26>& g_E198C4 = global<Ref<Object_26>>(0xE198C4);
+constexpr u32 kTable_ObserverHandleDerived = game::exe::vtable::EntityWatcherB;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_Stearring = game::exe::var::text::Stearring;   // "Stearring"
+constexpr u32 kText_ingame_sections_engine = game::exe::var::text::ingame_sections_engine;   // "ingame.sections_engine"
+constexpr u32 kText_ingame_sections_fuel = game::exe::var::text::ingame_sections_fuel;   // "ingame.sections_fuel"
+constexpr u32 kText_ingame_sections_magazine = game::exe::var::text::ingame_sections_magazine;   // "ingame.sections_magazine"
+constexpr u32 kText_none = game::exe::var::text::none;   // "none"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
+inline Ref<Object_21>& g_E188A8 = global<Ref<Object_21>>(game::exe::var::theGame);
+inline Ref<Object_26>& g_E198C4 = global<Ref<Object_26>>(game::exe::var::view);
 namespace exe {
-inline s32 InputManager_SetContextLevel(Word self, Word a1, Word a2) { return call<s32>(0xA933F0, self, {a1, a2}); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(0xB6DB70, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
-inline Object_20* GlobalConfig_GetSingleton(Word self) { return call<Object_20*>(0x432650, self); }
-inline s32 HitRecord_Reset(Word self) { return call<s32>(0x470470, self); }
-inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, 0x4704B0, self); }
-inline EntityPose* Game_GetControlledVehicle() { return call<EntityPose*>(0x4B4B00, 0); }
-inline s32 ObserverLink_DestroyBase(Word self) { return callVia<s32>(k3_004B7EF0, 0x4B7EF0, self); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(0x4BEC00, self); }
-inline s32 function_521760(Word self) { return call<s32>(0x521760, self); }
-inline ObserverHandleDerived* function_521AA0(Word self) { return call<ObserverHandleDerived*>(0x521AA0, self); }
-inline float HudUnitPickScreen_ScreenCentreDistanceSq(Word a1) { return callFloat(0x522050, 0, {a1}); }
-inline bool HudUnitPick_UnitInLineOfSight(Word a1) { return call<bool>(0x5220C0, 0, {a1}); }
-inline s32 ObserverHandle_Construct(Word self, Word a1) { return callVia<s32>(k3_00523480, 0x523480, self, {a1}); }
-inline s32 TMPL_PtrFloatHeap_MakeHeap(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_005237C0, 0x5237C0, self, edx_, {a1, a2}); }
-inline s32 TMPL_PtrFloat_InsertionSort(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00523810, 0x523810, self, edx_, {a1}); }
-inline s32 TMPL_PtrFloat_UnguardedPartition(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00523B70, 0x523B70, self, edx_, {a1}); }
-inline s32 TMPL_ObserverHandle_DestroyRange(Word a1, Word a2) { return callVia<s32>(k3_00524560, 0x524560, 0, {a1, a2}); }
-inline s32 TMPL_ObserverHandle_FillRange(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00524690, 0x524690, 0, {a1, a2, a3}); }
-inline s32 TMPL_PtrFloatHeap_SortHeap(Word self, Word edx_) { return callRegistersVia<s32>(k3_005247D0, 0x5247D0, self, edx_); }
-inline ObserverHandleDerived* TMPL_ObserverHandle_UninitCopy(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<ObserverHandleDerived*>(k3_00524820, 0x524820, self, edx_, {a1, a2, a3, a4}); }
-inline Object_3* function_5249F0(Word a1, Word a2, Word a3) { return callVia<Object_3*>(k3_005249F0, 0x5249F0, 0, {a1, a2, a3}); }
-inline s32 TMPL_ObserverHandle_UninitFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00524A90, 0x524A90, self, edx_, {a1, a2, a3, a4}); }
-inline Object_2* function_524DC0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_2*>(k3_00524DC0, 0x524DC0, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_524E60(Word a1, Word a2, Word a3) { return call<s32>(0x524E60, 0, {a1, a2, a3}); }
-inline s32 TMPL_PtrFloat_IntroSortLoop(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00524E90, 0x524E90, self, edx_, {a1}); }
-inline ObserverHandleDerived* function_524FF0(Word self, Word a1, Word a2, Word a3) { return callVia<ObserverHandleDerived*>(k3_00524FF0, 0x524FF0, self, {a1, a2, a3}); }
-inline s32 function_525030() { return callVia<s32>(k3_00525030, 0x525030, 0); }
-inline ObserverHandleDerived* function_525640(Word self, Word a1, Word a2, Word a3) { return call<ObserverHandleDerived*>(0x525640, self, {a1, a2, a3}); }
-inline EntityPose* HudMapScreen_PickNearestUnit(Word self, Word a1) { return callVia<EntityPose*>(k3_005A1310, 0x5A1310, self, {a1}); }
-inline u8 SzurkeNyil_ContainsUnit(Word self, Word a1) { return call<u8>(0x8DDF90, self, {a1}); }
-inline s32 GunBot_InterceptSolution(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x901C20, self, edx_, {a1, a2, a3, a4}); }
-inline bool SpatialIndex_QuerySegmentExcluding(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<bool>(0x9043A0, 0, {a1, a2, a3, a4, a5}); }
-inline EntityPose* EntityAncestor(Word self, Word a1) { return callVia<EntityPose*>(k3_00923810, 0x923810, self, {a1}); }
-inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(0x927F10, 0, {a1}); }
+inline s32 InputManager_SetContextLevel(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::input::setContext, self, {a1, a2}); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline Object_20* GlobalConfig_GetSingleton(Word self) { return callVia<Object_20*>(k3_00432650, game::exe::fn::score::settings, self); }
+inline s32 HitRecord_Reset(Word self) { return call<s32>(game::exe::fn::hit::reset, self); }
+inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, game::exe::fn::hit::letGo, self); }
+inline EntityPose* Game_GetControlledVehicle() { return call<EntityPose*>(game::exe::fn::hud::playerUnit, 0); }
+inline s32 ObserverLink_DestroyBase(Word self) { return callVia<s32>(k3_004B7EF0, game::exe::fn::mission::endLink, self); }
+inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
+inline s32 function_521760(Word self) { return callVia<s32>(k3_00521760, game::exe::fn::other::fn_521760, self); }
+inline ObserverHandleDerived* function_521AA0(Word self) { return callVia<ObserverHandleDerived*>(k3_00521AA0, game::exe::fn::menu::fn_521AA0, self); }
+inline float HudUnitPickScreen_ScreenCentreDistanceSq(Word a1) { return callFloat(game::exe::fn::hud::BSP_HudUnitPickScreen_ScreenCentreDistanceSq, 0, {a1}); }
+inline bool HudUnitPick_UnitInLineOfSight(Word a1) { return call<bool>(game::exe::fn::entity::isInSight, 0, {a1}); }
+inline s32 ObserverHandle_Construct(Word self, Word a1) { return callVia<s32>(k3_00523480, game::exe::fn::other::BSP_ObserverHandle_Construct_00523480, self, {a1}); }
+inline s32 TMPL_PtrFloatHeap_MakeHeap(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_005237C0, game::exe::fn::other::TMPL_PtrFloatHeap_MakeHeap_005237c0, self, edx_, {a1, a2}); }
+inline s32 TMPL_PtrFloat_InsertionSort(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00523810, game::exe::fn::other::TMPL_PtrFloat_InsertionSort_00523810, self, edx_, {a1}); }
+inline s32 TMPL_PtrFloat_UnguardedPartition(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00523B70, game::exe::fn::other::TMPL_PtrFloat_UnguardedPartition_00523b70, self, edx_, {a1}); }
+inline s32 TMPL_ObserverHandle_DestroyRange(Word a1, Word a2) { return callVia<s32>(k3_00524560, game::exe::fn::other::TMPL_ObserverHandle_DestroyRange_00524560, 0, {a1, a2}); }
+inline s32 TMPL_ObserverHandle_FillRange(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00524690, game::exe::fn::other::TMPL_ObserverHandle_FillRange_00524690, 0, {a1, a2, a3}); }
+inline s32 TMPL_PtrFloatHeap_SortHeap(Word self, Word edx_) { return callRegistersVia<s32>(k3_005247D0, game::exe::fn::other::TMPL_PtrFloatHeap_SortHeap_005247d0, self, edx_); }
+inline ObserverHandleDerived* TMPL_ObserverHandle_UninitCopy(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<ObserverHandleDerived*>(k3_00524820, game::exe::fn::app::TMPL_ObserverHandle_UninitCopy_00524820, self, edx_, {a1, a2, a3, a4}); }
+inline Object_3* function_5249F0(Word a1, Word a2, Word a3) { return callVia<Object_3*>(k3_005249F0, game::exe::fn::menu::fn_5249F0, 0, {a1, a2, a3}); }
+inline s32 TMPL_ObserverHandle_UninitFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00524A90, game::exe::fn::app::TMPL_ObserverHandle_UninitFillN_00524a90, self, edx_, {a1, a2, a3, a4}); }
+inline Object_2* function_524DC0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_2*>(k3_00524DC0, game::exe::fn::menu::fn_524DC0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_524E60(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00524E60, game::exe::fn::other::fn_524E60, 0, {a1, a2, a3}); }
+inline s32 TMPL_PtrFloat_IntroSortLoop(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00524E90, game::exe::fn::other::TMPL_PtrFloat_IntroSortLoop_00524e90, self, edx_, {a1}); }
+inline ObserverHandleDerived* function_524FF0(Word self, Word a1, Word a2, Word a3) { return callVia<ObserverHandleDerived*>(k3_00524FF0, game::exe::fn::menu::fn_524FF0, self, {a1, a2, a3}); }
+inline s32 function_525030() { return callVia<s32>(k3_00525030, game::exe::fn::menu::fn_525030, 0); }
+inline ObserverHandleDerived* function_525640(Word self, Word a1, Word a2, Word a3) { return callVia<ObserverHandleDerived*>(k3_00525640, game::exe::fn::other::fn_525640, self, {a1, a2, a3}); }
+inline EntityPose* HudMapScreen_PickNearestUnit(Word self, Word a1) { return callVia<EntityPose*>(k3_005A1310, game::exe::fn::hud::BSP_HudMapScreen_PickNearestUnit, self, {a1}); }
+inline u8 SzurkeNyil_ContainsUnit(Word self, Word a1) { return call<u8>(game::exe::fn::hud::isTarget, self, {a1}); }
+inline s32 GunBot_InterceptSolution(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::crew::leadTarget, self, edx_, {a1, a2, a3, a4}); }
+inline bool SpatialIndex_QuerySegmentExcluding(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<bool>(game::exe::fn::other::BSP_SpatialIndex_QuerySegmentExcluding, 0, {a1, a2, a3, a4, a5}); }
+inline EntityPose* EntityAncestor(Word self, Word a1) { return callVia<EntityPose*>(k3_00923810, game::exe::fn::entity::ancestor, self, {a1}); }
+inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(game::exe::fn::entity::isComputerPlayer, 0, {a1}); }
 }
 }

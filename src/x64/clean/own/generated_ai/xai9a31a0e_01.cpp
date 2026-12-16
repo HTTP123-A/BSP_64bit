@@ -43,7 +43,7 @@ BotApproachDepthCharge* BotApproachDepthCharge_Construct(BotApproachDepthCharge*
     auto* runSpeed30 = self->runSpeed30.get();
     self->speedRatio24 = kTable_BotApproachDepthCharge;
     self->elapsed54 = 0;
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0x3f666666, 0x3f8ccccd);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.9f)), s32(floatBits(1.1f)));
     self->stickHalf58 = exe::PlaneClass_LevelFlightSpeed(runSpeed30) * uniformFloatRange;
     auto* singleton2 = exe::GameTuning_GetSingleton(0);
     auto* singleton3 = exe::GameTuning_GetSingleton(0);
@@ -55,7 +55,7 @@ BotApproachDepthCharge* BotApproachDepthCharge_Construct(BotApproachDepthCharge*
     self->fallLead64 = singleton6->field_494;
     auto* singleton7 = exe::GameTuning_GetSingleton(0);
     auto* runSpeed302 = self->runSpeed30.get();
-    const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, 0x3f8ccccd, 0x3fa66666);
+    const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, s32(floatBits(1.1f)), s32(floatBits(1.3f)));
     const float x = uniformFloatRange2 * runSpeed302->field_268;
     const float x_4A8 = singleton7->field_4A8;
     self->field_4C = 0.0f;
@@ -151,7 +151,7 @@ void BotStateDepthChargeAttackRun_Tick(BotStateDepthChargeAttackRun* self, float
     paletteRetains->field_2C0 = addWrappedAngle;
     paletteRetains->field_2CC = 2;
     auto* unit_02 = pilotBot->unit_0.get();
-    exe::PilotBot_CommandCruiseAltitude(pilotBot, unit_02->field_3C + unit_02->field_34, unit_02->field_40, unit_02->firstChild, 0x3f666666);
+    exe::PilotBot_CommandCruiseAltitude(pilotBot, unit_02->field_3C + unit_02->field_34, unit_02->field_40, unit_02->firstChild, s32(floatBits(0.9f)));
     auto* paletteRetains2 = pilotBot->unit_0->paletteRetains.get();
     paletteRetains2->field_278 = 0.98f;
     paletteRetains2->field_27C = 1;
@@ -228,25 +228,25 @@ void BotStateDepthChargeTurnTo_Tick(BotApproachDepthCharge* self, u32) {
     paletteRetains2->field_2D8 = 1;
     auto* unit_02 = pilotBot->unit_0.get();
     const s32 value_38 = unit_02->field_38;
-    exe::PilotBot_CommandCruiseAltitude(pilotBot, value_38, unit_02->field_40 * 1.4f, unit_02->firstChild, 0x3f19999a);
+    exe::PilotBot_CommandCruiseAltitude(pilotBot, value_38, unit_02->field_40 * 1.4f, unit_02->firstChild, s32(floatBits(0.6f)));
 }
 
 // ---- functions whose arguments come in registers
 void enter_9A3930(Cpu& c) { enterPrivate(c, 0, [&] { return BotStateFollow_DestructBody(incoming<BotStateFollow*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x9A31A0, "auto_ai", "BotApproachDepthCharge_PickAimOffset", GAME_MEMBER(BotApproachDepthCharge_PickAimOffset)},
-    {0x9A3290, "auto_ai", "BotApproachDepthCharge_UpdateStickHalfLength", GAME_MEMBER(BotApproachDepthCharge_UpdateStickHalfLength)},
-    {0x9A3390, "auto_ai", "BotApproachDepthCharge_Construct", GAME_MEMBER(BotApproachDepthCharge_Construct)},
-    {0x9A35A0, "auto_ai", "BotApproachDepthCharge_GetAimPoint", GAME_MEMBER(BotApproachDepthCharge_GetAimPoint)},
-    {0x9A35D0, "auto_ai", "BotApproachDepthCharge_ConstructFromStream", GAME_MEMBER(BotApproachDepthCharge_ConstructFromStream)},
-    {0x9A36A0, "auto_ai", "BotStateDepthChargeAttackRun_Construct", GAME_MEMBER(BotStateDepthChargeAttackRun_Construct)},
-    {0x9A3770, "auto_ai", "BotStateDepthChargeAttackRun_Tick", GAME_MEMBER(BotStateDepthChargeAttackRun_Tick)},
-    {0x9A3930, "auto_ai", "BotStateFollow_DestructBody", enter_9A3930},
-    {0x9A39C0, "auto_ai", "BotStateDepthChargeLeave_Enter", GAME_MEMBER(BotStateDepthChargeLeave_Enter)},
-    {0x9A39F0, "auto_ai", "BotStateDepthChargeLeave_Tick", GAME_MEMBER(BotStateDepthChargeLeave_Tick)},
-    {0x9A3AE0, "auto_ai", "BotStateDepthChargeTurnTo_Enter", GAME_MEMBER(BotStateDepthChargeTurnTo_Enter)},
-    {0x9A3B70, "auto_ai", "BotStateDepthChargeTurnTo_Tick", GAME_MEMBER(BotStateDepthChargeTurnTo_Tick)},
+    {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_PickAimOffset), "auto_ai", "BotApproachDepthCharge_PickAimOffset", GAME_MEMBER(BotApproachDepthCharge_PickAimOffset)},
+    {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_UpdateStickHalfLength), "auto_ai", "BotApproachDepthCharge_UpdateStickHalfLength", GAME_MEMBER(BotApproachDepthCharge_UpdateStickHalfLength)},
+    {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_Construct), "auto_ai", "BotApproachDepthCharge_Construct", GAME_MEMBER(BotApproachDepthCharge_Construct)},
+    {EXE_ROW(fn::ai::BotApproachDepthCharge_GetAimPoint), "auto_ai", "BotApproachDepthCharge_GetAimPoint", GAME_MEMBER(BotApproachDepthCharge_GetAimPoint)},
+    {EXE_ROW(fn::files::BSP_BotApproachDepthCharge_ConstructFromStream), "auto_ai", "BotApproachDepthCharge_ConstructFromStream", GAME_MEMBER(BotApproachDepthCharge_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotStateDepthChargeAttackRun_Construct), "auto_ai", "BotStateDepthChargeAttackRun_Construct", GAME_MEMBER(BotStateDepthChargeAttackRun_Construct)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeAttackRun_Tick), "auto_ai", "BotStateDepthChargeAttackRun_Tick", GAME_MEMBER(BotStateDepthChargeAttackRun_Tick)},
+    {s32(game::exe::fn::other::BSP_BotStateFollow_DestructBody), "auto_ai", "BotStateFollow_DestructBody", enter_9A3930},
+    {EXE_ROW(fn::ai::BotStateDepthChargeLeave_Enter), "auto_ai", "BotStateDepthChargeLeave_Enter", GAME_MEMBER(BotStateDepthChargeLeave_Enter)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeLeave_Tick), "auto_ai", "BotStateDepthChargeLeave_Tick", GAME_MEMBER(BotStateDepthChargeLeave_Tick)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeTurnTo_Enter), "auto_ai", "BotStateDepthChargeTurnTo_Enter", GAME_MEMBER(BotStateDepthChargeTurnTo_Enter)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeTurnTo_Tick), "auto_ai", "BotStateDepthChargeTurnTo_Tick", GAME_MEMBER(BotStateDepthChargeTurnTo_Tick)},
 };
 extern "C" const x32::Fn k3a_009A31A0 = GAME_MEMBER(BotApproachDepthCharge_PickAimOffset); extern "C" void k3_009A31A0(x32::Cpu& c) { k3a_009A31A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A3290 = GAME_MEMBER(BotApproachDepthCharge_UpdateStickHalfLength); extern "C" void k3_009A3290(x32::Cpu& c) { k3a_009A3290(c); }   // K3 direct target

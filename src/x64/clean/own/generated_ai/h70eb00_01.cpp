@@ -43,7 +43,7 @@ bool ObserverMember_TargetWithinRange(ObserverMember* self, float range) {
 }
 
 x32::Rep rows[] = {
-    {0x70EB00, "auto_ai", "ObserverMember_TargetWithinRange", GAME_MEMBER(ObserverMember_TargetWithinRange)},
+    {EXE_ROW(fn::observerMember::targetWithinRange), "auto_ai", "ObserverMember_TargetWithinRange", GAME_MEMBER(ObserverMember_TargetWithinRange)},
 };
 const bool installed = install(rows);
 }  // namespace

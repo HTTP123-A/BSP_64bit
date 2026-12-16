@@ -72,9 +72,9 @@ void MissionTree_ReadGroupFromLua(MissionTree* self, Object_4* object) {
 }
 
 x32::Rep rows[] = {
-    {0x5C8880, "auto_script", "function_5C8880", GAME_CDECL(function_5C8880)},
-    {0x5C92F0, "auto_script", "function_5C92F0", GAME_MEMBER(function_5C92F0)},
-    {0x5C9F70, "auto_script", "MissionTree_ReadGroupFromLua", GAME_MEMBER(MissionTree_ReadGroupFromLua)},
+    {EXE_ROW(fn::script::fn_5C8880), "auto_script", "function_5C8880", GAME_CDECL(function_5C8880)},
+    {EXE_ROW(fn::script::fn_5C92F0), "auto_script", "function_5C92F0", GAME_MEMBER(function_5C92F0)},
+    {EXE_ROW(fn::script::BSP_MissionTree_ReadGroupFromLua), "auto_script", "MissionTree_ReadGroupFromLua", GAME_MEMBER(MissionTree_ReadGroupFromLua)},
 };
 extern "C" const x32::Fn k3a_005C8880 = GAME_CDECL(function_5C8880); extern "C" void k3_005C8880(x32::Cpu& c) { k3a_005C8880(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C92F0 = GAME_MEMBER(function_5C92F0); extern "C" void k3_005C92F0(x32::Cpu& c) { k3a_005C92F0(c); }   // K3 direct target

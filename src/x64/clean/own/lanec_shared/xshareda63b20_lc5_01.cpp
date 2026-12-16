@@ -18,13 +18,13 @@ void enter_A63B20(Cpu& c) {
     word8 = ecx;
     wordC = esi;
     esi = ecx;
-    enter(c, entry - 0xC, 0xBFD2C7u, 0xA63B2Cu);  // _clock
+    enter(c, entry - 0xC, game::exe::fn::other::clock, game::exe::fn::shared::fn_A63B20 + 0xC);  // _clock
     word8 = eax;
     fpu.push(part<s32>(word8, 0));
     ecx = esi;
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCE47A0u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE47A0));
     memory<double>(entry - 0x14) = fpu.pop();
-    enter(c, entry - 0x14, 0xA679D0u, 0xA63B45u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_A679D0, game::exe::fn::shared::fn_A63B20 + 0x25);
     eax = 1;
     esi = wordC;
     ebp = word4;
@@ -32,7 +32,7 @@ void enter_A63B20(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xA63B20, "lanec_shared", "sub_A63B20", enter_A63B20},
+    {s32(game::exe::fn::shared::fn_A63B20), "lanec_shared", "sub_A63B20", enter_A63B20},
 };
 const bool installed = install(rows);
 }  // namespace

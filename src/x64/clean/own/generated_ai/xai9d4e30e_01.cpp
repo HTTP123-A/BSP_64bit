@@ -44,13 +44,13 @@ s32 read_NavigatorBot_parameters(NamedObject* self, LuaObject* luaObject, s32 ar
 
 // 9D5E10
 s32 ShipAiDebug_ColourRecordA() {
-    if (g_F8A69C & 1) return 0xf8a68c;
-    global<u32>(0xF8A69C) |= 1;
+    if (g_F8A69C & 1) return s32(game::exe::var::data::data_F8A68C);
+    global<u32>(game::exe::var::data::data_F8A69C) |= 1;
     g_F8A68C = 0.5f;
     g_F8A690 = 0.5f;
     g_F8A694 = 0.5f;
     g_F8A698 = 1.0f;
-    return 0xf8a68c;
+    return s32(game::exe::var::data::data_F8A68C);
 }
 
 // 9D5EB0
@@ -410,13 +410,13 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
         debugDraw.field_20 = 1.0f;
         debugDraw.field_24 = 1.0f;
         if (!(g_F8A6C4 & 1)) {
-            global<u32>(0xF8A6C4) |= 1;
+            global<u32>(game::exe::var::data::data_F8A6C4) |= 1;
             g_F8A6B4 = 0.0f;
             g_F8A6B8 = 1.0f;
             g_F8A6BC = 0.0f;
             g_F8A6C0 = 1.0f;
         }
-        exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A6B4u, 2e+01f, &debugDraw.field_18, 1);
+        exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A6B4, 2e+01f, &debugDraw.field_18, 1);
         if (self->field_31 == 0) {
             const u32 global_F8A6B0 = g_F8A6B0;
             if (!(global_F8A6B0 & 1)) {
@@ -434,21 +434,21 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
                     g_F8A6AC = 1.0f;
                 }
             }
-            const s32 value2 = global<s32>(0xF8A6A0);
-            const s32 value3 = global<s32>(0xF8A6A4);
-            const s32 value4 = global<s32>(0xF8A6A8);
-            const s32 value5 = global<s32>(0xF8A6AC);
+            const s32 value2 = global<s32>(game::exe::var::data::data_F8A6A0);
+            const s32 value3 = global<s32>(game::exe::var::data::data_F8A6A4);
+            const s32 value4 = global<s32>(game::exe::var::data::data_F8A6A8);
+            const s32 value5 = global<s32>(game::exe::var::data::data_F8A6AC);
             exe::DebugDraw_LineRgbaFloats(&debugDraw.field_C, &debugDraw, value2, value3, value4, value5, value2, value3, value4, value5);
         }
         else {
             if (!(g_F8A6C4 & 1)) {
-                global<u32>(0xF8A6C4) |= 1;
+                global<u32>(game::exe::var::data::data_F8A6C4) |= 1;
                 g_F8A6B4 = 0.0f;
                 g_F8A6B8 = 1.0f;
                 g_F8A6BC = 0.0f;
                 g_F8A6C0 = 1.0f;
             }
-            exe::DebugDraw_LineRgbaFloatsOneColour(&debugDraw.field_C, &debugDraw, global<s32>(0xF8A6B4), global<s32>(0xF8A6B8), global<s32>(0xF8A6BC), global<s32>(0xF8A6C0));
+            exe::DebugDraw_LineRgbaFloatsOneColour(&debugDraw.field_C, &debugDraw, global<s32>(game::exe::var::data::data_F8A6B4), global<s32>(game::exe::var::data::data_F8A6B8), global<s32>(game::exe::var::data::data_F8A6BC), global<s32>(game::exe::var::data::data_F8A6C0));
         }
         exe::ShipAiDebug_DrawPathTree(self->shipAiDebug_20);
     }
@@ -466,22 +466,22 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
     debugDraw.field_20 = 1.0f;
     debugDraw.field_24 = 1.0f;
     if (!(g_F8A6C4 & 1)) {
-        global<u32>(0xF8A6C4) |= 1;
+        global<u32>(game::exe::var::data::data_F8A6C4) |= 1;
         g_F8A6B4 = 0.0f;
         g_F8A6B8 = 1.0f;
         g_F8A6BC = 0.0f;
         g_F8A6C0 = 1.0f;
     }
-    exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A6B4u, 2e+01f, &debugDraw.field_18, 1);
+    exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A6B4, 2e+01f, &debugDraw.field_18, 1);
     if (self->field_32 != 0) {
         if (!(g_F8A6C4 & 1)) {
-            global<u32>(0xF8A6C4) |= 1;
+            global<u32>(game::exe::var::data::data_F8A6C4) |= 1;
             g_F8A6B4 = 0.0f;
             g_F8A6B8 = 1.0f;
             g_F8A6BC = 0.0f;
             g_F8A6C0 = 1.0f;
         }
-        exe::DebugDraw_LineRgbaFloatsOneColour(&debugDraw.field_C, &debugDraw, global<s32>(0xF8A6B4), global<s32>(0xF8A6B8), global<s32>(0xF8A6BC), global<s32>(0xF8A6C0));
+        exe::DebugDraw_LineRgbaFloatsOneColour(&debugDraw.field_C, &debugDraw, global<s32>(game::exe::var::data::data_F8A6B4), global<s32>(game::exe::var::data::data_F8A6B8), global<s32>(game::exe::var::data::data_F8A6BC), global<s32>(game::exe::var::data::data_F8A6C0));
         exe::ShipAiDebug_DrawPathTree(self->shipAiDebug_24);
         return;
     }
@@ -501,27 +501,27 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
             g_F8A6AC = 1.0f;
         }
     }
-    const s32 value7 = global<s32>(0xF8A6A0);
-    const s32 value8 = global<s32>(0xF8A6A4);
-    const s32 value9 = global<s32>(0xF8A6A8);
-    const s32 value10 = global<s32>(0xF8A6AC);
+    const s32 value7 = global<s32>(game::exe::var::data::data_F8A6A0);
+    const s32 value8 = global<s32>(game::exe::var::data::data_F8A6A4);
+    const s32 value9 = global<s32>(game::exe::var::data::data_F8A6A8);
+    const s32 value10 = global<s32>(game::exe::var::data::data_F8A6AC);
     exe::DebugDraw_LineRgbaFloats(&debugDraw.field_C, &debugDraw, value7, value8, value9, value10, value7, value8, value9, value10);
     exe::ShipAiDebug_DrawPathTree(self->shipAiDebug_24);
 }
 
 x32::Rep rows[] = {
-    {0x9D4E30, "auto_ai", "BotTask_MakeTorpedo", GAME_REGISTERS(BotTask_MakeTorpedo)},
-    {0x9D53B0, "auto_ai", "read_NavigatorBot_parameters", GAME_MEMBER(read_NavigatorBot_parameters)},
-    {0x9D5E10, "auto_ai", "ShipAiDebug_ColourRecordA", GAME_STDCALL(ShipAiDebug_ColourRecordA)},
-    {0x9D5EB0, "auto_ai", "ShipAiPathNode_ObserverDestructBody", GAME_MEMBER(ShipAiPathNode_ObserverDestructBody)},
-    {0x9D60F0, "auto_ai", "ShipAiObserverMember_DestructBody", GAME_MEMBER(ShipAiObserverMember_DestructBody)},
-    {0x9D66B0, "auto_ai", "PassSideMessage_Construct", GAME_MEMBER(PassSideMessage_Construct)},
-    {0x9D7040, "auto_ai", "ShipAiPathNode_ObserverDestructBody2", GAME_MEMBER(ShipAiPathNode_ObserverDestructBody2)},
-    {0x9D7AF0, "auto_ai", "ShipAi_ObstacleNodePassCorner", GAME_MEMBER(ShipAi_ObstacleNodePassCorner)},
-    {0x9D8860, "auto_ai", "ShipAi_ObstacleNodeSupportPoint", GAME_MEMBER(ShipAi_ObstacleNodeSupportPoint)},
-    {0x9D8A30, "auto_ai", "ShipAi_ObstacleNodeClosestPoint", GAME_MEMBER(ShipAi_ObstacleNodeClosestPoint)},
-    {0x9D91D0, "auto_ai", "function_9D91D0", GAME_MEMBER(function_9D91D0)},
-    {0x9D98C0, "auto_ai", "ShipAiDebug_DrawPathTree", GAME_MEMBER(ShipAiDebug_DrawPathTree)},
+    {EXE_ROW(fn::weapons::BSP_BotTask_MakeTorpedo), "auto_ai", "BotTask_MakeTorpedo", GAME_REGISTERS(BotTask_MakeTorpedo)},
+    {EXE_ROW(fn::ai::read_NavigatorBot_parameters), "auto_ai", "read_NavigatorBot_parameters", GAME_MEMBER(read_NavigatorBot_parameters)},
+    {EXE_ROW(fn::ships::BSP_ShipAiDebug_ColourRecordA), "auto_ai", "ShipAiDebug_ColourRecordA", GAME_STDCALL(ShipAiDebug_ColourRecordA)},
+    {EXE_ROW(fn::ships::BSP_ShipAiPathNode_ObserverDestructBody), "auto_ai", "ShipAiPathNode_ObserverDestructBody", GAME_MEMBER(ShipAiPathNode_ObserverDestructBody)},
+    {EXE_ROW(fn::ships::BSP_ShipAiObserverMember_DestructBody), "auto_ai", "ShipAiObserverMember_DestructBody", GAME_MEMBER(ShipAiObserverMember_DestructBody)},
+    {EXE_ROW(fn::passSideMessage::construct), "auto_ai", "PassSideMessage_Construct", GAME_MEMBER(PassSideMessage_Construct)},
+    {EXE_ROW(fn::ai::ShipAiPathNode_ObserverDestructBody2), "auto_ai", "ShipAiPathNode_ObserverDestructBody2", GAME_MEMBER(ShipAiPathNode_ObserverDestructBody2)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodePassCorner), "auto_ai", "ShipAi_ObstacleNodePassCorner", GAME_MEMBER(ShipAi_ObstacleNodePassCorner)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeSupportPoint), "auto_ai", "ShipAi_ObstacleNodeSupportPoint", GAME_MEMBER(ShipAi_ObstacleNodeSupportPoint)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeClosestPoint), "auto_ai", "ShipAi_ObstacleNodeClosestPoint", GAME_MEMBER(ShipAi_ObstacleNodeClosestPoint)},
+    {EXE_ROW(fn::ai::function_9D91D0), "auto_ai", "function_9D91D0", GAME_MEMBER(function_9D91D0)},
+    {EXE_ROW(fn::render::BSP_ShipAiDebug_DrawPathTree), "auto_ai", "ShipAiDebug_DrawPathTree", GAME_MEMBER(ShipAiDebug_DrawPathTree)},
 };
 extern "C" const x32::Fn k3a_009D4E30 = GAME_REGISTERS(BotTask_MakeTorpedo); extern "C" void k3_009D4E30(x32::Cpu& c) { k3a_009D4E30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D5EB0 = GAME_MEMBER(ShipAiPathNode_ObserverDestructBody); extern "C" void k3_009D5EB0(x32::Cpu& c) { k3a_009D5EB0(c); }   // K3 direct target

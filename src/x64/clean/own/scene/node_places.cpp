@@ -5,7 +5,7 @@
 
 namespace game {
 // ---- place. A node keeps its place in the world and the way back until it or a node above it moves
-void placeInWorld(SceneNode* node) { if (!(node->state & kPlaceKnown)) call(scene::kFindWorldPlace, node); }
+void placeInWorld(SceneNode* node) { if (!(node->state & kPlaceKnown)) call(::game::exe::fn::node::refreshWorld, node); }
 const Matrix& inverseWorldOf(SceneNode* node) {
     if (!(node->state & kInverseKnown)) {
         placeInWorld(node);
@@ -32,7 +32,7 @@ void forgetPlace(SceneNode* self) {                                       // the
     if (!(self->state & kPlaceKnown)) return;                             // then nothing below it is known either
     self->sizeState &= ~kWorldSizeKnown;
     self->state &= ~(kPlaceKnown | kInverseKnown);
-    if (self->firstChild) call(kForgetWorldPlace, self);
+    if (self->firstChild) call(::game::exe::fn::scene::forgetWorldPlace, self);
 }
 void setPlace(SceneNode* self, const Matrix* place) {
     self->place = *place;
@@ -40,7 +40,7 @@ void setPlace(SceneNode* self, const Matrix* place) {
     self->sizeState &= ~kWorldSizeKnown;
     self->state = 0;
     tellGroup(self);
-    if (self->firstChild) call(kForgetWorldPlace, self);
+    if (self->firstChild) call(::game::exe::fn::scene::forgetWorldPlace, self);
 }
 const Matrix* inverseWorld(SceneNode* self) { return &inverseWorldOf(self); }
 void placeFromWorld(SceneNode* self) {                                    // the other way round: beside the parent, from the world
@@ -52,7 +52,7 @@ void sizeChanged(SceneNode* self) { self->sizeState &= ~0x3Cu; tellGroup(self); 
 void worldSizeChanged(SceneNode* self) { self->sizeState &= ~kWorldSizeKnown; tellGroup(self); }
 const Sphere* worldSphereOfGroup(GroupNode* self) {
     if (!(self->sizeState & kWorldSizeKnown)) {
-        if (self->findsOwnSize) call(kSizeOfMembers, self);
+        if (self->findsOwnSize) call(::game::exe::fn::scene::sizeOfMembers, self);
         else { placeInWorld(self); self->worldSphere = inWorld(self->sphere, self->worldPlace); }
         self->sizeState |= kWorldSizeKnown;
     }
@@ -66,7 +66,7 @@ void moveNodeOf(Entity* self) {
     SceneNode* node = self->node.get();
     if (!node) return;
     if (self->carrier) {
-        if (!self->worldKnown) call(kRefreshPlace, self);
+        if (!self->worldKnown) call(::game::exe::fn::entity::refreshWorld, self);
         callVirtual(node, kSetWorldPlace, {&self->worldPlace});
     } else if (callVirtual<bool>(self, kIsTurned)) {
         Matrix memory;
@@ -97,19 +97,19 @@ void setParent(SceneNode* self, SceneNode* parent) {
     SceneNode* before = self->parent.get();
     if (before == parent) return;
     if (before) {
-        call(kUnlinkChild, before, {self});
-        if (self->group) { call(kLeaveGroup, self->group, {self}); self->group.address = 0; }
-    } else call(kSetRoot, self, {0});
+        call(::game::exe::fn::scene::unlinkChild, before, {self});
+        if (self->group) { call(::game::exe::fn::scene::leaveGroup, self->group, {self}); self->group.address = 0; }
+    } else call(::game::exe::fn::ship::initModel, self, {0});
     if (parent) {
-        const u32 group = callVirtual<bool>(parent, kIsKind, {call(kTypeGroup, 0)}) ? addressOf(parent) : parent->group.address;
-        call(kAddChild, parent, {self});
+        const u32 group = callVirtual<bool>(parent, kIsKind, {call(::game::exe::fn::scene::typeGroup, 0)}) ? addressOf(parent) : parent->group.address;
+        call(::game::exe::fn::node::addChild, parent, {self});
         if (group) callVirtual(self, kGroupChanged, {group});
-        else call(kLeaveGroups, self);
+        else call(::game::exe::fn::scene::leaveGroups, self);
     } else {                                                              // on its own in the same scene
         const u32 scene = self->root.address;
         self->parent.address = self->root.address = self->group.address = 0;
-        call(kSetRoot, self, {scene});
-        call(kLeaveGroups, self);
+        call(::game::exe::fn::ship::initModel, self, {scene});
+        call(::game::exe::fn::scene::leaveGroups, self);
     }
     forgetPlace(self);
     callVirtual(self, kParentChanged);
@@ -126,8 +126,8 @@ void drawChildren(SceneNode* self, u32 context, float detail, float visibility, 
     forChildren(self->firstChild.get(), [&](SceneNode* child) { callVirtual(child, kDraw, {context, detail, visibility * self->visibility, inside}); });
 }
 void releaseNode(SceneNode* self) {                                       // the children first; the node itself goes with its last user
-    for (u32 i = 0; i < static_cast<u32>(self->lights.count); ++i) call(kLightForgetsNode, self->lights[static_cast<s32>(i)], {self});
-    call(kSetLightCount, &self->lights, {0});
+    for (u32 i = 0; i < static_cast<u32>(self->lights.count); ++i) call(::game::exe::fn::scene::lightForgetsNode, self->lights[static_cast<s32>(i)], {self});
+    call(::game::exe::fn::scene::setLightCount, &self->lights, {0});
     while (SceneNode* child = self->firstChild.get()) {
         self->firstChild = child->next;
         if (child->next) child->next->previous.address = 0;
@@ -137,7 +137,7 @@ void releaseNode(SceneNode* self) {                                       // the
     if (self->isReleased) return;
     self->root.address = self->parent.address = self->firstChild.address = self->previous.address = self->next.address = 0;
     self->isReleased = 1;
-    if (self->group) { call(kLeaveGroup, self->group, {self}); self->group.address = 0; }
+    if (self->group) { call(::game::exe::fn::scene::leaveGroup, self->group, {self}); self->group.address = 0; }
     if (_InterlockedDecrement(reinterpret_cast<long*>(&self->users)) == 0) callVirtual(self, 0);
 }
 
@@ -146,15 +146,15 @@ struct LightNode : SceneNode { u8 h[0x78]; Sphere reach; };
 static_assert(offsetof(LightNode, reach) == 0x1EC);
 void setLighting(SceneNode* self, CountedObject* lighting, bool children) {
     if (self->lighting.get() != lighting) {
-        if (self->lighting) call(kLightLeaves, self->lighting, {self});
+        if (self->lighting) call(::game::exe::fn::scene::lightLeaves, self->lighting, {self});
         self->lighting.set(lighting);
-        if (self->lighting) call(kLightEnters, self->lighting, {self});
+        if (self->lighting) call(::game::exe::fn::scene::lightEnters, self->lighting, {self});
     }
     if (children) forChildren(self->firstChild.get(), [lighting](SceneNode* child) { callVirtual(child, kSetLighting, {lighting, 1}); });
 }
 void removeLighting(SceneNode* self, CountedObject* lighting, bool children) {                    // only if it is this one
     if (self->lighting.get() == lighting && lighting) {
-        call(kLightLeaves, lighting, {self});
+        call(::game::exe::fn::scene::lightLeaves, lighting, {self});
         self->lighting.set(nullptr);
     }
     if (children) forChildren(self->firstChild.get(), [lighting](SceneNode* child) { callVirtual(child, kRemoveLighting, {lighting, 1}); });
@@ -164,13 +164,13 @@ bool isReached(SceneNode* self, const LightNode* light) {
     return length(way) < light->reach.radius + callVirtual<const Sphere*>(self, kWorldSphere)->radius;
 }
 bool isModel(SceneNode* self) {
-    for (const u32 type : {kModelType, kTypeSkinModel, kTypeBoneModel}) if (callVirtual<bool>(self, kIsKind, {call(type, 0)})) return true;
+    for (const u32 type : {::game::exe::fn::render::modelType, ::game::exe::fn::scene::typeSkinModel, ::game::exe::fn::scene::typeBoneModel}) if (callVirtual<bool>(self, kIsKind, {call(type, 0)})) return true;
     return false;
 }
 void addLight(SceneNode* self, LightNode* light) {                        // to all models it reaches
-    if (callVirtual<bool>(self, kIsKind, {call(kTypeGroup, 0)})) {
+    if (callVirtual<bool>(self, kIsKind, {call(::game::exe::fn::scene::typeGroup, 0)})) {
         if (!isReached(self, light)) return;                              // a group knows how far its members go
-    } else if (isModel(self) && isReached(self, light)) call(kAppendLight, self, {light});
+    } else if (isModel(self) && isReached(self, light)) call(::game::exe::fn::scene::appendLight, self, {light});
     forChildren(self->firstChild.get(), [light](SceneNode* child) { addLight(child, light); });
 }
 bool eraseLight(Array<u32>* self, const u32* light) {
@@ -179,8 +179,8 @@ bool eraseLight(Array<u32>* self, const u32* light) {
 }
 
 Scene* constructScene(Scene* self, const String* name) {
-    call(kBeginWeakOwner, self);
-    self->table = 0xD62D48;
+    call(::game::exe::fn::render::startLinked, self);
+    self->table = ::game::exe::vtable::DestroySceneTable;
     self->first.address = 0;
     self->name = {};
     self->lighting.address = 0;

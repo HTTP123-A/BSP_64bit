@@ -11,7 +11,7 @@ void function_A39550(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA39550, "auto_network", "function_A39550", GAME_MEMBER(function_A39550)},
+    {EXE_ROW(fn::network::fn_A39550), "auto_network", "function_A39550", GAME_MEMBER(function_A39550)},
 };
 extern "C" const x32::Fn k3a_00A39550 = GAME_MEMBER(function_A39550); extern "C" void k3_00A39550(x32::Cpu& c) { k3a_00A39550(c); }   // K3 direct target
 const bool installed = install(rows);

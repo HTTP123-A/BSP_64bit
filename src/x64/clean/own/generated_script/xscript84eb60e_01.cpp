@@ -11,7 +11,7 @@ void Stationary_ResetLuaClassTable() {
 }
 
 x32::Rep rows[] = {
-    {0x84EB60, "auto_script", "Stationary_ResetLuaClassTable", GAME_STDCALL(Stationary_ResetLuaClassTable)},
+    {EXE_ROW(fn::script::BSP_Stationary_ResetLuaClassTable), "auto_script", "Stationary_ResetLuaClassTable", GAME_STDCALL(Stationary_ResetLuaClassTable)},
 };
 extern "C" const x32::Fn k3a_0084EB60 = GAME_STDCALL(Stationary_ResetLuaClassTable); extern "C" void k3_0084EB60(x32::Cpu& c) { k3a_0084EB60(c); }   // K3 direct target
 const bool installed = install(rows);

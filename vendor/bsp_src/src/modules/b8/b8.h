@@ -19,14 +19,14 @@ template <class R = u32, class... X> inline R Std(u32 va, X... x) { return reint
 template <class R = u32, class... X> inline R Fast(u32 va, u32 ecx, u32 edx, X... x) { return reinterpret_cast<R(__fastcall*)(u32, u32, X...)>(va)(ecx, edx, x...); }
 template <class R = u32, class... X> inline R Virt(u32 self, u32 slotOffset, X... x) { return This<R>(M(M(self) + slotOffset), self, x...); }
 // pooled block back to the engine: 419CC0 GetSingleton (its 3 pushed words belong to BD1510) + BD1510 ReturnBlock(p, size, 1)
-inline void PoolReturn(u32 p, u32 size) { This<void>(0xBD1510u, Cdecl<u32>(0x419CC0u), p, size, 1u); }
+inline void PoolReturn(u32 p, u32 size) { This<void>(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, Cdecl<u32>(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton), p, size, 1u); }
 // the exe's string {length, char*}
 struct Str {
     u32 len = 0, p = 0;
     Str() = default;
     explicit Str(u32 cstr) { Assign(cstr, static_cast<u32>(strlen(reinterpret_cast<const char*>(cstr)))); }
     Str(const Str&) = delete; Str& operator=(const Str&) = delete;
-    void Assign(u32 cstr, u32 n) { This<void>(0x41DD40u, A(this), n, 1u); if (p) memcpy(reinterpret_cast<void*>(p), reinterpret_cast<const void*>(cstr), n + 1); }   // 41DD40 Resize(n, keep)
+    void Assign(u32 cstr, u32 n) { This<void>(::game::exe::fn::other::BSP_NativeString_Resize, A(this), n, 1u); if (p) memcpy(reinterpret_cast<void*>(p), reinterpret_cast<const void*>(cstr), n + 1); }   // 41DD40 Resize(n, keep)
     ~Str() { if (p) PoolReturn(p, len + 1); }
 };
 // one row = one hooked function. keepEdx = false only if the function returns something in EDX

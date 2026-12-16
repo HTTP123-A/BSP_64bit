@@ -1,6 +1,7 @@
 // xmission4293f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission4293f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmission4293f0 {
@@ -216,7 +217,7 @@ void Game_EnterFrontEndShell(Game* self) {
         exe::LoadingScreen_Begin(0);
         exe::FileBlock_Destroy(&fileBlock);
     }
-    exe::LoadingScreen_ReportProgress(0x3dcccccd);
+    exe::LoadingScreen_ReportProgress(s32(floatBits(0.1f)));
     exe::Game_OnInit(g_E188A8);
     exe::Game_PollPlatformSessionEvents(self);
     if (self->state != 3) {
@@ -318,7 +319,7 @@ void enter_53BAB0(Cpu& c) {
     word8 = ecx;
     wordC = 0x210u;
     word10 = edx;
-    enter(c, entry - 0x10, 0xBF7289u, 0x53BAC9u);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::app::BSP_FrameStats_Printf + 0x19);
     c.esp = entry + 4; return;
 }
 
@@ -362,260 +363,260 @@ void enter_53BCC0(Cpu& c) {
     { const u32 left = memory<u32>(esi + 8), right = 1, result = u32(left - right); zero = result == 0; }
     push(c, 1);
     memory<u8>(esp + 0xB4) = u8(0);
-    push(c, 0xCE3A0Cu);
+    push(c, game::exe::var::strings::empty);
     if (!zero) goto at53BFAC;
     ecx = memory<u32>(esi + 0x10);
-    enter(c, esp, 0xABBE50u, 0x53BCF0u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x30);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x18);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53BCFFu);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x3F);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x1C);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53BD0Eu);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x4E);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x14);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53BD1Du);  // GuiText_SetLocalisedCString
-    { const u32 bits = memory<u32>(0xD7A238u); x1 = {}; x1.u[0] = bits; }
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x5D);  // GuiText_SetLocalisedCString
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A238); x1 = {}; x1.u[0] = bits; }
     { const u32 bits = memory<u32>(ebp + 8); x0 = {}; x0.u[0] = bits; }
     if (!(x1.f[0] > x0.f[0])) goto at53BD37;
     memory<u32>(esp + 0x20) = x1.u[0];
     goto at53BD52;
 at53BD37:
-    { const u32 bits = memory<u32>(0xCE4C04u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE4C04); x1 = {}; x1.u[0] = bits; }
     if (!(x0.f[0] > x1.f[0])) goto at53BD4C;
     memory<u32>(esp + 0x20) = x1.u[0];
     goto at53BD52;
 at53BD4C:
     memory<u32>(esp + 0x20) = x0.u[0];
 at53BD52:
-    ecx = memory<u32>(0x109CEFCu);
+    ecx = memory<u32>(game::exe::var::data::data_109CEFC);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 4);
-    enter(c, esp, edx, 0x53BD5Fu);
+    enter(c, esp, edx, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x9F);
     memory<u32>(esp + 0x28) = eax;
     fpu.push(memory<s32>(esp + 0x28));
     esp -= 8;
     eax = esp + 0xB8;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEDB38u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDB38));
     memory<float>(esp + 0x30) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x28));
     memory<double>(esp) = fpu.pop();
-    push(c, 0xCEDB2Cu);  // "FPS:%.1f"
+    push(c, game::exe::var::text::FPS_1f);  // "FPS:%.1f"
     push(c, eax);
-    enter(c, esp, 0x53BAB0u, 0x53BD8Du);  // FrameStats_Printf
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_Printf, game::exe::fn::app::BSP_FrameStats_FormatLines + 0xCD);  // FrameStats_Printf
     esp += 0x10u;
     push(c, 1);
     ecx = esp + 0xB4;
     push(c, ecx);
     ecx = memory<u32>(esi + 0x20);
-    enter(c, esp, 0xABBE50u, 0x53BDA2u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0xE2);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x24);
     push(c, 1);
     edx = esp + 0xB4;
     push(c, edx);
-    enter(c, esp, 0xABBE50u, 0x53BDB4u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0xF4);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x28);
     push(c, 1);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53BDC6u);  // GuiText_SetLocalisedCString
-    ecx = memory<u32>(0xF8D394u);
-    enter(c, esp, 0xB1FEF0u, 0x53BDD1u);  // D3D9Renderer_GetDevice
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x106);  // GuiText_SetLocalisedCString
+    ecx = memory<u32>(game::exe::var::mission::renderer);
+    enter(c, esp, game::exe::fn::render::BSP_D3D9Renderer_GetDevice, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x111);  // D3D9Renderer_GetDevice
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx + 0x10);
     push(c, eax);
-    enter(c, esp, edx, 0x53BDD9u);
+    enter(c, esp, edx, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x119);
     { const u32 result = u32(eax); less = s32(result) < 0; }
     memory<u32>(esp + 0x24) = eax;
     fpu.push(memory<s32>(esp + 0x24));
     if (!less) goto at53BDEB;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 at53BDEB:
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEDB38u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDB38));
     esp -= 8;
     eax = esp + 0xB8;
     memory<double>(esp) = fpu.pop();
-    push(c, 0xCEDB20u);  // "VidM:%.1f"
+    push(c, game::exe::var::text::VidM_1f);  // "VidM:%.1f"
     push(c, eax);
-    enter(c, esp, 0x53BAB0u, 0x53BE09u);  // FrameStats_Printf
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_Printf, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x149);  // FrameStats_Printf
     esp += 0x10u;
     push(c, 1);
     ecx = esp + 0xB4;
     push(c, ecx);
     ecx = memory<u32>(esi + 0x2C);
-    enter(c, esp, 0xABBE50u, 0x53BE1Eu);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x15E);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x30);
     push(c, 1);
     edx = esp + 0xB4;
     push(c, edx);
-    enter(c, esp, 0xABBE50u, 0x53BE30u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x170);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x34);
     push(c, 1);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53BE42u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x182);  // GuiText_SetLocalisedCString
     fpu.push(memory<float>(esp + 0x28));
     esp -= 8;
     memory<double>(esp) = fpu.pop();
     ecx = esp + 0xB8;
-    push(c, 0xCEDB14u);  // "MEM:%.1f"
+    push(c, game::exe::var::text::MEM_1f);  // "MEM:%.1f"
     push(c, ecx);
-    enter(c, esp, 0x53BAB0u, 0x53BE5Eu);  // FrameStats_Printf
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_Printf, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x19E);  // FrameStats_Printf
     ecx = memory<u32>(esi + 0x38);
     esp += 0x10u;
     push(c, 1);
     edx = esp + 0xB4;
     push(c, edx);
-    enter(c, esp, 0xABBE50u, 0x53BE73u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x1B3);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x3C);
     push(c, 1);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53BE85u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x1C5);  // GuiText_SetLocalisedCString
     push(c, 1);
     ecx = esp + 0xB4;
     push(c, ecx);
     ecx = memory<u32>(esi + 0x40);
-    enter(c, esp, 0xABBE50u, 0x53BE97u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x1D7);  // GuiText_SetLocalisedCString
     fpu.push(memory<float>(esi + 0x68));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE47A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE47A0));
     eax = truncated(fpu.pop());  // to a whole number
     push(c, eax);
     edx = esp + 0xB4;
-    push(c, 0xCEDB08u);  // "APP:%dms"
+    push(c, game::exe::var::text::APP_dms);  // "APP:%dms"
     push(c, edx);
-    enter(c, esp, 0x53BAB0u, 0x53BEB8u);  // FrameStats_Printf
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_Printf, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x1F8);  // FrameStats_Printf
     ecx = memory<u32>(esi + 0x44);
     esp += 0xCu;
     push(c, 1);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53BECDu);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x20D);  // GuiText_SetLocalisedCString
     push(c, 1);
     ecx = esp + 0xB4;
     push(c, ecx);
     ecx = memory<u32>(esi + 0x48);
-    enter(c, esp, 0xABBE50u, 0x53BEDFu);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x21F);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x4C);
     push(c, 1);
     edx = esp + 0xB4;
     push(c, edx);
-    enter(c, esp, 0xABBE50u, 0x53BEF1u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x231);  // GuiText_SetLocalisedCString
     fpu.push(memory<float>(esi + 0x6C));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE47A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE47A0));
     eax = truncated(fpu.pop());  // to a whole number
     push(c, eax);
     eax = esp + 0xB4;
-    push(c, 0xCEDAFCu);  // "GAM:%dms"
+    push(c, game::exe::var::text::GAM_dms);  // "GAM:%dms"
     push(c, eax);
-    enter(c, esp, 0x53BAB0u, 0x53BF12u);  // FrameStats_Printf
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_Printf, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x252);  // FrameStats_Printf
     esp += 0xCu;
     push(c, 1);
     ecx = esp + 0xB4;
     push(c, ecx);
     ecx = memory<u32>(esi + 0x50);
-    enter(c, esp, 0xABBE50u, 0x53BF27u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x267);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x54);
     push(c, 1);
     edx = esp + 0xB4;
     push(c, edx);
-    enter(c, esp, 0xABBE50u, 0x53BF39u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x279);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x58);
     push(c, 1);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53BF4Bu);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x28B);  // GuiText_SetLocalisedCString
     fpu.push(memory<float>(esi + 0x70));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE47A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE47A0));
     eax = truncated(fpu.pop());  // to a whole number
     push(c, eax);
     ecx = esp + 0xB4;
-    push(c, 0xCEDAF0u);  // "REN:%dms"
+    push(c, game::exe::var::text::REN_dms);  // "REN:%dms"
     push(c, ecx);
-    enter(c, esp, 0x53BAB0u, 0x53BF6Cu);  // FrameStats_Printf
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_Printf, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x2AC);  // FrameStats_Printf
     ecx = memory<u32>(esi + 0x5C);
     esp += 0xCu;
     push(c, 1);
     edx = esp + 0xB4;
     push(c, edx);
-    enter(c, esp, 0xABBE50u, 0x53BF81u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x2C1);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x60);
     push(c, 1);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53BF93u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x2D3);  // GuiText_SetLocalisedCString
     push(c, 1);
     ecx = esp + 0xB4;
     push(c, ecx);
     ecx = memory<u32>(esi + 0x64);
-    enter(c, esp, 0xABBE50u, 0x53BFA5u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x2E5);  // GuiText_SetLocalisedCString
     esi = pop(c);
     esp = ebp;
     ebp = pop(c);
     c.esp = esp + 8; return;
 at53BFAC:
     ecx = memory<u32>(esi + 0x20);
-    enter(c, esp, 0xABBE50u, 0x53BFB4u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x2F4);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x24);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53BFC3u);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x303);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x28);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53BFD2u);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x312);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x2C);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53BFE1u);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x321);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x30);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53BFF0u);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x330);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x34);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53BFFFu);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x33F);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x38);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C00Eu);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x34E);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x3C);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C01Du);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x35D);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x40);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C02Cu);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x36C);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x44);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C03Bu);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x37B);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x48);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C04Au);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x38A);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x4C);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C059u);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x399);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x50);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C068u);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x3A8);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x54);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C077u);  // GuiText_SetLocalisedCString
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x3B7);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x58);
     push(c, 1);
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0xABBE50u, 0x53C086u);  // GuiText_SetLocalisedCString
-    edx = memory<u32>(0xE188A8u);
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x3C6);  // GuiText_SetLocalisedCString
+    edx = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(edx + 0x1FE4) == 0) goto at53C276;
     ecx = memory<u32>(edx + 0x2078);
     if (ecx != 0) goto at53C0A9;
@@ -633,9 +634,9 @@ at53C0A9:
     memory<u32>(esp + 0x24) = eax;
     fpu.push(memory<s32>(esp + 0x24));
     if (!less) goto at53C0D9;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 at53C0D9:
-    fpu.push(memory<double>(0xCEDAE8u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CEDAE8));
     ecx = memory<u32>(edx + 0x2078);
     { const u32 result = u32(ecx); zero = result == 0; }
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
@@ -656,7 +657,7 @@ at53C0F7:
     memory<u32>(esp + 0x24) = eax;
     fpu.push(memory<s32>(esp + 0x24));
     if (!less) goto at53C124;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 at53C124:
     eax = memory<u32>(edx + 0x2078);
     fpu[0] = fpu.mul(fpu[0], fpu[1]);
@@ -670,7 +671,7 @@ at53C13A:
     memory<u32>(esp + 0x24) = eax;
     fpu.push(memory<s32>(esp + 0x24));
     if (!less) goto at53C152;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 at53C152:
     eax = memory<u32>(edx + 0x2078);
     fpu[0] = fpu.mul(fpu[0], fpu[1]);
@@ -682,7 +683,7 @@ at53C168:
     ecx = memory<u32>(eax + 0x8C);
     fpu.push(memory<s32>(eax + 0x8C));
     if (s32(ecx) >= 0) goto at53C17E;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 at53C17E:
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     esp -= 0x18u;
@@ -694,15 +695,15 @@ at53C17E:
     memory<double>(esp + 8) = fpu[0];
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     memory<double>(esp) = fpu.pop();
-    push(c, 0xCEDACCu);  // "UP:_%.1fK_(%.2fK,%.2fK)  "
+    push(c, game::exe::var::text::UP_1fK_2fK_2fK);  // "UP:_%.1fK_(%.2fK,%.2fK)  "
     push(c, edx);
-    enter(c, esp, 0x4F9A80u, 0x53C1ABu);  // FormatString128
+    enter(c, esp, game::exe::fn::other::BSP_FormatString128, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x4EB);  // FormatString128
     eax = esp + 0x50;
     push(c, eax);
     ecx = esp + 0xD4;
     push(c, 0x210u);
     push(c, ecx);
-    enter(c, esp, 0xBF97CBu, 0x53C1C2u);
+    enter(c, esp, game::exe::fn::other::fn_BF97CB, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x502);
     fpu.push(memory<float>(esp + 0x58));
     esp += 0x14u;
     memory<double>(esp + 0x10) = fpu[0];
@@ -711,16 +712,16 @@ at53C17E:
     memory<double>(esp + 8) = fpu[0];
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     memory<double>(esp) = fpu.pop();
-    push(c, 0xCEDAB0u);  // "DN:_%.1fK_(%.2fK,%.2fK)  "
+    push(c, game::exe::var::text::DN_1fK_2fK_2fK);  // "DN:_%.1fK_(%.2fK,%.2fK)  "
     push(c, edx);
-    enter(c, esp, 0x4F9A80u, 0x53C1E9u);  // FormatString128
+    enter(c, esp, game::exe::fn::other::BSP_FormatString128, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x529);  // FormatString128
     eax = esp + 0x50;
     push(c, eax);
     ecx = esp + 0xD4;
     push(c, 0x210u);
     push(c, ecx);
-    enter(c, esp, 0xBF97CBu, 0x53C200u);
-    ecx = memory<u32>(0xE188A8u);
+    enter(c, esp, game::exe::fn::other::fn_BF97CB, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x540);
+    ecx = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(ecx + 0x2078);
     esp += 0x2Cu;
     if (eax == 0) goto at53C217;
@@ -729,8 +730,8 @@ at53C17E:
 at53C217:
     ecx = memory<u32>(ecx + 0x207C);
 at53C21D:
-    enter(c, esp, 0x53BB40u, 0x53C222u);  // FrameStats_ResetAccumulators
-    eax = memory<u32>(0xE188A8u);
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_ResetAccumulators, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x562);  // FrameStats_ResetAccumulators
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(eax + 0x1FE4) != 2) goto at53C238;
     ecx = memory<u32>(eax + 0x2174);
     goto at53C23E;
@@ -743,128 +744,128 @@ at53C23E:
     push(c, edx);
     push(c, eax);
     ecx = esp + 0x3C;
-    push(c, 0xCEDA98u);  // " GMsg:_%d,_%d,_%d   "
+    push(c, game::exe::var::text::GMsg_d_d_d);  // " GMsg:_%d,_%d,_%d   "
     push(c, ecx);
-    enter(c, esp, 0x4F9A80u, 0x53C25Cu);  // FormatString128
+    enter(c, esp, game::exe::fn::other::BSP_FormatString128, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x59C);  // FormatString128
     edx = esp + 0x44;
     push(c, edx);
     eax = esp + 0xC8;
     push(c, 0x210u);
     push(c, eax);
-    enter(c, esp, 0xBF97CBu, 0x53C273u);
+    enter(c, esp, game::exe::fn::other::fn_BF97CB, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x5B3);
     esp += 0x20u;
 at53C276:
-    { const u32 bits = memory<u32>(0xD7A238u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A238); x1 = {}; x1.u[0] = bits; }
     { const u32 bits = memory<u32>(ebp + 8); x0 = {}; x0.u[0] = bits; }
     if (!(x1.f[0] > x0.f[0])) goto at53C293;
     memory<u32>(esp + 0x20) = x1.u[0];
     goto at53C405;
 at53C293:
-    { const u32 bits = memory<u32>(0xCE4C04u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE4C04); x1 = {}; x1.u[0] = bits; }
     if (!(x0.f[0] > x1.f[0])) goto at53C3EE;
     x0 = x1;
     memory<u32>(esp + 0x20) = x0.u[0];
 at53C2AD:
     fpu.push(memory<float>(esp + 0x20));
     esp -= 8;
-    fpu[0] = fpu.div(memory<double>(0xCE47A0u), fpu[0]);
+    fpu[0] = fpu.div(memory<double>(game::exe::var::rdata::rdata_CE47A0), fpu[0]);
     edx = truncated(x0.f[0]);
     eax = esp + 0x38;
     memory<double>(esp) = fpu.pop();
     push(c, edx);
-    push(c, 0xCEDA84u);  // " FPS:_%d/%.1fms    "
+    push(c, game::exe::var::text::FPS_d_1fms);  // " FPS:_%d/%.1fms    "
     push(c, eax);
 at53C2CC:
-    enter(c, esp, 0x4F9A80u, 0x53C2D1u);  // FormatString128
+    enter(c, esp, game::exe::fn::other::BSP_FormatString128, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x611);  // FormatString128
     esp += 0x14u;
     ecx = esp + 0x30;
     push(c, ecx);
     edx = esp + 0xB4;
     push(c, 0x210u);
     push(c, edx);
-    enter(c, esp, 0xBF97CBu, 0x53C2EBu);
-    ecx = memory<u32>(0x109CEFCu);
+    enter(c, esp, game::exe::fn::other::fn_BF97CB, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x62B);
+    ecx = memory<u32>(game::exe::var::data::data_109CEFC);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 4);
     esp += 0xCu;
-    enter(c, esp, edx, 0x53C2FBu);
+    enter(c, esp, edx, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x63B);
     memory<u32>(esp + 0x24) = eax;
     fpu.push(memory<s32>(esp + 0x24));
     esp -= 8;
     eax = esp + 0x38;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEDB38u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDB38));
     memory<float>(esp + 0x2C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x2C));
     memory<double>(esp) = fpu.pop();
-    push(c, 0xCEDA74u);  // " MEM:_%.1fM  "
+    push(c, game::exe::var::text::MEM_1fM);  // " MEM:_%.1fM  "
     push(c, eax);
-    enter(c, esp, 0x4F9A80u, 0x53C326u);  // FormatString128
+    enter(c, esp, game::exe::fn::other::BSP_FormatString128, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x666);  // FormatString128
     ecx = esp + 0x40;
     push(c, ecx);
     edx = esp + 0xC4;
     push(c, 0x210u);
     push(c, edx);
-    enter(c, esp, 0xBF97CBu, 0x53C33Du);
+    enter(c, esp, game::exe::fn::other::fn_BF97CB, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x67D);
     ecx = memory<u32>(esi + 0x10);
     esp += 0x1Cu;
     push(c, 0);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53C352u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x692);  // GuiText_SetLocalisedCString
     { const u32 bits = memory<u32>(esi + 0x7C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x20) = x0.u[0];
     fpu.push(memory<float>(esp + 0x20));
-    fpu[0] = fpu.div(memory<double>(0xCE47A0u), fpu[0]);
+    fpu[0] = fpu.div(memory<double>(game::exe::var::rdata::rdata_CE47A0), fpu[0]);
     eax = truncated(fpu.pop());  // to a whole number
     ecx = truncated(memory<float>(esp + 0x20));
     push(c, eax);
     push(c, ecx);
     edx = esp + 0xB8;
-    push(c, 0xCEDA60u);  // "min: %d fps/%dms"
+    push(c, game::exe::var::text::min_d_fps_dms);  // "min: %d fps/%dms"
     push(c, edx);
-    enter(c, esp, 0x53BAB0u, 0x53C386u);  // FrameStats_Printf
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_Printf, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x6C6);  // FrameStats_Printf
     ecx = memory<u32>(esi + 0x18);
     esp += 0x10u;
     push(c, 1);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53C39Bu);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x6DB);  // GuiText_SetLocalisedCString
     { const u32 bits = memory<u32>(esi + 0x80); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x20) = x0.u[0];
     fpu.push(memory<float>(esp + 0x20));
-    fpu[0] = fpu.div(memory<double>(0xCE47A0u), fpu[0]);
+    fpu[0] = fpu.div(memory<double>(game::exe::var::rdata::rdata_CE47A0), fpu[0]);
     eax = truncated(fpu.pop());  // to a whole number
     ecx = truncated(memory<float>(esp + 0x20));
     push(c, eax);
     push(c, ecx);
     edx = esp + 0xB8;
-    push(c, 0xCEDA4Cu);  // "max: %d fps/%dms"
+    push(c, game::exe::var::text::max_d_fps_dms);  // "max: %d fps/%dms"
     push(c, edx);
-    enter(c, esp, 0x53BAB0u, 0x53C3D2u);  // FrameStats_Printf
+    enter(c, esp, game::exe::fn::app::BSP_FrameStats_Printf, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x712);  // FrameStats_Printf
     ecx = memory<u32>(esi + 0x1C);
     esp += 0x10u;
     push(c, 1);
     eax = esp + 0xB4;
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x53C3E7u);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::app::BSP_FrameStats_FormatLines + 0x727);  // GuiText_SetLocalisedCString
     esi = pop(c);
     esp = ebp;
     ebp = pop(c);
     c.esp = esp + 8; return;
 at53C3EE:
-    { const u32 bits = memory<u32>(0xCE38B8u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x1 = {}; x1.u[0] = bits; }
     { const double left = x1.f[0], right = x0.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     memory<u32>(esp + 0x20) = x0.u[0];
     if (carry || zero) goto at53C2AD;
 at53C405:
     fpu.push(memory<float>(esp + 0x20));
     { const double copy = fpu[0]; fpu.push(copy); }
-    fpu[0] = fpu.div(memory<double>(0xCE47A0u), fpu[0]);
+    fpu[0] = fpu.div(memory<double>(game::exe::var::rdata::rdata_CE47A0), fpu[0]);
     eax = truncated(fpu.pop());  // to a whole number
     push(c, eax);
     esp -= 8;
     memory<double>(esp) = fpu.pop();
-    push(c, 0xCEDA38u);  // " FPS:_%.1f/%dms  "
+    push(c, game::exe::var::text::FPS_1f_dms);  // " FPS:_%.1f/%dms  "
     ecx = esp + 0x40;
     push(c, ecx);
     goto at53C2CC;
@@ -888,7 +889,7 @@ s32 STL_allocator_allocate(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 24)));
@@ -959,7 +960,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -1098,32 +1099,44 @@ float PerfCounter_TicksToSeconds(PerfCounter* self) {
 void enter_45F970(Cpu& c) { enterPrivate(c, 1, [&] { return EngineMovie_Advance(incoming<EngineMovie*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x4293F0, "lanec_mission", "BitCursor_ReadNumericFloat", GAME_MEMBER(BitCursor_ReadNumericFloat)},
-    {0x4295C0, "lanec_mission", "BitCursor_WriteNumericFloat", GAME_MEMBER(BitCursor_WriteNumericFloat)},
-    {0x44D0C0, "lanec_mission", "STL_NativeStringRange_UninitializedCopy", GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy)},
-    {0x45F970, "lanec_mission", "EngineMovie_Advance", enter_45F970},
-    {0x4E4000, "lanec_mission", "Game_EnterFrontEndShell", GAME_MEMBER(Game_EnterFrontEndShell)},
-    {0x53BAB0, "lanec_mission", "FrameStats_Printf", enter_53BAB0},
-    {0x53BB40, "lanec_mission", "FrameStats_ResetAccumulators", GAME_MEMBER(FrameStats_ResetAccumulators)},
-    {0x53BCC0, "lanec_mission", "FrameStats_FormatLines", enter_53BCC0},
-    {0x5663B0, "lanec_mission", "function_5663B0", GAME_MEMBER(function_5663B0)},
-    {0x750F90, "lanec_mission", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
-    {0x751800, "lanec_mission", "MetricStringData_Construct", GAME_MEMBER(MetricStringData_Construct)},
-    {0x7520A0, "lanec_mission", "Metric_AddString", GAME_MEMBER(Metric_AddString)},
-    {0x752360, "lanec_mission", "STL_inst_752360", GAME_REGISTERS(STL_inst_752360)},
-    {0x7526D0, "lanec_mission", "STL_inst_7526D0", GAME_MEMBER(STL_inst_7526D0)},
-    {0x752900, "lanec_mission", "STL_inst_752900", GAME_REGISTERS(STL_inst_752900)},
-    {0x754260, "lanec_mission", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x754380, "lanec_mission", "STL_inst_754380", GAME_MEMBER(STL_inst_754380)},
-    {0x755520, "lanec_mission", "STL_inst_755520", GAME_MEMBER(STL_inst_755520)},
-    {0x76A750, "lanec_mission", "function_76A750", GAME_STDCALL(function_76A750)},
-    {0x783FA0, "lanec_mission", "function_783FA0", GAME_MEMBER(function_783FA0)},
-    {0x7BA2E0, "lanec_mission", "Math_HeadingToDirectionXZ", GAME_MEMBER(Math_HeadingToDirectionXZ)},
-    {0x86B0B0, "lanec_mission", "STL_inst_86B0B0", GAME_MEMBER(STL_inst_86B0B0)},
-    {0xA4D41C, "lanec_mission", "function_A4D41C", GAME_STDCALL(function_A4D41C)},
-    {0xBE3300, "lanec_mission", "ProfilerCounterRecord_Reset", GAME_MEMBER(ProfilerCounterRecord_Reset)},
-    {0xBE3360, "lanec_mission", "PerfCounter_TicksToSeconds", GAME_MEMBER(PerfCounter_TicksToSeconds)},
+    {EXE_ROW(fn::reader::float32), "lanec_mission", "BitCursor_ReadNumericFloat", GAME_MEMBER(BitCursor_ReadNumericFloat)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteNumericFloat), "lanec_mission", "BitCursor_WriteNumericFloat", GAME_MEMBER(BitCursor_WriteNumericFloat)},
+    {EXE_ROW(fn::app::STL_NativeStringRange_UninitializedCopy_0044D0C0), "lanec_mission", "STL_NativeStringRange_UninitializedCopy", GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy)},
+    {s32(game::exe::fn::planes::BSP_EngineMovie_Advance), "lanec_mission", "EngineMovie_Advance", enter_45F970},
+    {EXE_ROW(fn::mission::Game_EnterFrontEndShell), "lanec_mission", "Game_EnterFrontEndShell", GAME_MEMBER(Game_EnterFrontEndShell)},
+    {s32(game::exe::fn::app::BSP_FrameStats_Printf), "lanec_mission", "FrameStats_Printf", enter_53BAB0},
+    {EXE_ROW(fn::app::BSP_FrameStats_ResetAccumulators), "lanec_mission", "FrameStats_ResetAccumulators", GAME_MEMBER(FrameStats_ResetAccumulators)},
+    {s32(game::exe::fn::app::BSP_FrameStats_FormatLines), "lanec_mission", "FrameStats_FormatLines", enter_53BCC0},
+    {EXE_ROW(fn::network::fn_5663B0), "lanec_mission", "function_5663B0", GAME_MEMBER(function_5663B0)},
+    {EXE_ROW(fn::other::STL_allocator_allocate_00750f90), "lanec_mission", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
+    {EXE_ROW(fn::other::BSP_MetricStringData_Construct), "lanec_mission", "MetricStringData_Construct", GAME_MEMBER(MetricStringData_Construct)},
+    {EXE_ROW(fn::mission::Metric_AddString), "lanec_mission", "Metric_AddString", GAME_MEMBER(Metric_AddString)},
+    {EXE_ROW(fn::other::STL_inst_00752360), "lanec_mission", "STL_inst_752360", GAME_REGISTERS(STL_inst_752360)},
+    {EXE_ROW(fn::mission::STL_inst_7526D0), "lanec_mission", "STL_inst_7526D0", GAME_MEMBER(STL_inst_7526D0)},
+    {EXE_ROW(fn::other::STL_inst_00752900), "lanec_mission", "STL_inst_752900", GAME_REGISTERS(STL_inst_752900)},
+    {EXE_ROW(fn::other::STL_xlen_throw_00754260), "lanec_mission", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::other::STL_inst_00754380), "lanec_mission", "STL_inst_754380", GAME_MEMBER(STL_inst_754380)},
+    {EXE_ROW(fn::mission::STL_inst_755520), "lanec_mission", "STL_inst_755520", GAME_MEMBER(STL_inst_755520)},
+    {EXE_ROW(fn::mission::fn_76A750), "lanec_mission", "function_76A750", GAME_STDCALL(function_76A750)},
+    {EXE_ROW(fn::network::fn_783FA0), "lanec_mission", "function_783FA0", GAME_MEMBER(function_783FA0)},
+    {EXE_ROW(fn::other::BSP_Math_HeadingToDirectionXZ), "lanec_mission", "Math_HeadingToDirectionXZ", GAME_MEMBER(Math_HeadingToDirectionXZ)},
+    {EXE_ROW(fn::other::STL_inst_0086b0b0), "lanec_mission", "STL_inst_86B0B0", GAME_MEMBER(STL_inst_86B0B0)},
+    {EXE_ROW(fn::mission::function_A4D41C), "lanec_mission", "function_A4D41C", GAME_STDCALL(function_A4D41C)},
+    {EXE_ROW(fn::mission::ProfilerCounterRecord_Reset), "lanec_mission", "ProfilerCounterRecord_Reset", GAME_MEMBER(ProfilerCounterRecord_Reset)},
+    {EXE_ROW(fn::mission::PerfCounter_TicksToSeconds), "lanec_mission", "PerfCounter_TicksToSeconds", GAME_MEMBER(PerfCounter_TicksToSeconds)},
 };
+extern "C" const x32::Fn k3a_004293F0 = GAME_MEMBER(BitCursor_ReadNumericFloat); extern "C" void k3_004293F0(x32::Cpu& c) { k3a_004293F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004295C0 = GAME_MEMBER(BitCursor_WriteNumericFloat); extern "C" void k3_004295C0(x32::Cpu& c) { k3a_004295C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044D0C0 = GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy); extern "C" void k3_0044D0C0(x32::Cpu& c) { k3a_0044D0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005663B0 = GAME_MEMBER(function_5663B0); extern "C" void k3_005663B0(x32::Cpu& c) { k3a_005663B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00750F90 = GAME_MEMBER(STL_allocator_allocate); extern "C" void k3_00750F90(x32::Cpu& c) { k3a_00750F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00751800 = GAME_MEMBER(MetricStringData_Construct); extern "C" void k3_00751800(x32::Cpu& c) { k3a_00751800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00752360 = GAME_REGISTERS(STL_inst_752360); extern "C" void k3_00752360(x32::Cpu& c) { k3a_00752360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00754260 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_00754260(x32::Cpu& c) { k3a_00754260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00754380 = GAME_MEMBER(STL_inst_754380); extern "C" void k3_00754380(x32::Cpu& c) { k3a_00754380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076A750 = GAME_STDCALL(function_76A750); extern "C" void k3_0076A750(x32::Cpu& c) { k3a_0076A750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00783FA0 = GAME_MEMBER(function_783FA0); extern "C" void k3_00783FA0(x32::Cpu& c) { k3a_00783FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0086B0B0 = GAME_MEMBER(STL_inst_86B0B0); extern "C" void k3_0086B0B0(x32::Cpu& c) { k3a_0086B0B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

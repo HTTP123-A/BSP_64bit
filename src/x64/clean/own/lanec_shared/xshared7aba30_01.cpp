@@ -1,6 +1,7 @@
 // xshared7aba30_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared7aba30_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared7aba30 {
 namespace {
@@ -177,32 +178,35 @@ void BotTaskState_Base_Exit() {
 }
 
 x32::Rep rows[] = {
-    {0x7ABA30, "lanec_shared", "function_7ABA30", GAME_MEMBER(function_7ABA30)},
-    {0x7ABA40, "lanec_shared", "function_7ABA40", GAME_MEMBER(function_7ABA40)},
-    {0x7AC960, "lanec_shared", "function_7AC960", GAME_STDCALL(function_7AC960)},
-    {0x7AC970, "lanec_shared", "path_source_zero", GAME_STDCALL(path_source_zero)},
-    {0x7AD070, "lanec_shared", "function_7AD070", GAME_MEMBER(function_7AD070)},
-    {0x7AD940, "lanec_shared", "write_path_insert", GAME_MEMBER(write_path_insert)},
-    {0x7AD990, "lanec_shared", "read_path_insert", GAME_MEMBER(read_path_insert)},
-    {0x7B0B00, "lanec_shared", "PathComponent_SavePoints", GAME_MEMBER(PathComponent_SavePoints)},
-    {0x7B0B90, "lanec_shared", "path_entity_noop", GAME_STDCALL(path_entity_noop)},
-    {0x7B0C90, "lanec_shared", "read_path_create_points", GAME_MEMBER(read_path_create_points)},
-    {0x7B0D30, "lanec_shared", "PathEntity_SaveEntityAndPoints", GAME_MEMBER(PathEntity_SaveEntityAndPoints)},
-    {0x7B0DA0, "lanec_shared", "function_7B0DA0", GAME_STDCALL(function_7B0DA0)},
-    {0x7B0DB0, "lanec_shared", "function_7B0DB0", GAME_MEMBER(function_7B0DB0)},
-    {0x7B0ED0, "lanec_shared", "function_7B0ED0", GAME_MEMBER(function_7B0ED0)},
-    {0x7B1010, "lanec_shared", "path_cursor_index", GAME_MEMBER(path_cursor_index)},
-    {0x7B1050, "lanec_shared", "function_7B1050", GAME_MEMBER(function_7B1050)},
-    {0x7B1BE0, "lanec_shared", "PathComponent_Destruct", GAME_MEMBER(PathComponent_Destruct)},
-    {0x7B2920, "lanec_shared", "function_7B2920", GAME_MEMBER(function_7B2920)},
-    {0x7B2B70, "lanec_shared", "function_7B2B70", GAME_MEMBER(function_7B2B70)},
-    {0x7B32C0, "lanec_shared", "NetPath_Sub170_Slot0", GAME_STDCALL(NetPath_Sub170_Slot0)},
-    {0x7B32D0, "lanec_shared", "NetPath_Slot180_Noop", GAME_STDCALL(NetPath_Slot180_Noop)},
-    {0x7B32E0, "lanec_shared", "NetPath_Slot18C_Noop", GAME_STDCALL(NetPath_Slot18C_Noop)},
-    {0x7B3350, "lanec_shared", "PathReplicator_EntityNetId", GAME_MEMBER(PathReplicator_EntityNetId)},
-    {0x7B3DB0, "lanec_shared", "TRIV_body", GAME_STDCALL(TRIV_body)},
-    {0x7B3DC0, "lanec_shared", "BotTaskState_Base_Exit", GAME_STDCALL(BotTaskState_Base_Exit)},
+    {EXE_ROW(fn::shared::function_7ABA30), "lanec_shared", "function_7ABA30", GAME_MEMBER(function_7ABA30)},
+    {EXE_ROW(fn::shared::function_7ABA40), "lanec_shared", "function_7ABA40", GAME_MEMBER(function_7ABA40)},
+    {EXE_ROW(fn::shared::function_7AC960), "lanec_shared", "function_7AC960", GAME_STDCALL(function_7AC960)},
+    {EXE_ROW(fn::shared::path_source_zero), "lanec_shared", "path_source_zero", GAME_STDCALL(path_source_zero)},
+    {EXE_ROW(fn::camera_and_input::fn_7AD070), "lanec_shared", "function_7AD070", GAME_MEMBER(function_7AD070)},
+    {EXE_ROW(fn::shared::write_path_insert), "lanec_shared", "write_path_insert", GAME_MEMBER(write_path_insert)},
+    {EXE_ROW(fn::shared::read_path_insert), "lanec_shared", "read_path_insert", GAME_MEMBER(read_path_insert)},
+    {EXE_ROW(fn::shared::PathComponent_SavePoints), "lanec_shared", "PathComponent_SavePoints", GAME_MEMBER(PathComponent_SavePoints)},
+    {EXE_ROW(fn::shared::path_entity_noop), "lanec_shared", "path_entity_noop", GAME_STDCALL(path_entity_noop)},
+    {EXE_ROW(fn::shared::read_path_create_points), "lanec_shared", "read_path_create_points", GAME_MEMBER(read_path_create_points)},
+    {EXE_ROW(fn::other::BSP_PathEntity_SaveEntityAndPoints_004e6660), "lanec_shared", "PathEntity_SaveEntityAndPoints", GAME_MEMBER(PathEntity_SaveEntityAndPoints)},
+    {EXE_ROW(fn::shared::function_7B0DA0), "lanec_shared", "function_7B0DA0", GAME_STDCALL(function_7B0DA0)},
+    {EXE_ROW(fn::shared::function_7B0DB0), "lanec_shared", "function_7B0DB0", GAME_MEMBER(function_7B0DB0)},
+    {EXE_ROW(fn::shared::function_7B0ED0), "lanec_shared", "function_7B0ED0", GAME_MEMBER(function_7B0ED0)},
+    {EXE_ROW(fn::shared::path_cursor_index), "lanec_shared", "path_cursor_index", GAME_MEMBER(path_cursor_index)},
+    {EXE_ROW(fn::shared::function_7B1050), "lanec_shared", "function_7B1050", GAME_MEMBER(function_7B1050)},
+    {EXE_ROW(fn::other::BSP_PathComponent_Destruct_007b1be0), "lanec_shared", "PathComponent_Destruct", GAME_MEMBER(PathComponent_Destruct)},
+    {EXE_ROW(fn::shared::function_7B2920), "lanec_shared", "function_7B2920", GAME_MEMBER(function_7B2920)},
+    {EXE_ROW(fn::shared::function_7B2B70), "lanec_shared", "function_7B2B70", GAME_MEMBER(function_7B2B70)},
+    {EXE_ROW(fn::shared::NetPath_Sub170_Slot0), "lanec_shared", "NetPath_Sub170_Slot0", GAME_STDCALL(NetPath_Sub170_Slot0)},
+    {EXE_ROW(fn::shared::NetPath_Slot180_Noop), "lanec_shared", "NetPath_Slot180_Noop", GAME_STDCALL(NetPath_Slot180_Noop)},
+    {EXE_ROW(fn::shared::NetPath_Slot18C_Noop), "lanec_shared", "NetPath_Slot18C_Noop", GAME_STDCALL(NetPath_Slot18C_Noop)},
+    {EXE_ROW(fn::shared::PathReplicator_EntityNetId), "lanec_shared", "PathReplicator_EntityNetId", GAME_MEMBER(PathReplicator_EntityNetId)},
+    {EXE_ROW(fn::shared::TRIV_body), "lanec_shared", "TRIV_body", GAME_STDCALL(TRIV_body)},
+    {EXE_ROW(fn::shared::BotTaskState_Base_Exit), "lanec_shared", "BotTaskState_Base_Exit", GAME_STDCALL(BotTaskState_Base_Exit)},
 };
+extern "C" const x32::Fn k3a_007AD070 = GAME_MEMBER(function_7AD070); extern "C" void k3_007AD070(x32::Cpu& c) { k3a_007AD070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B0D30 = GAME_MEMBER(PathEntity_SaveEntityAndPoints); extern "C" void k3_007B0D30(x32::Cpu& c) { k3a_007B0D30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B1BE0 = GAME_MEMBER(PathComponent_Destruct); extern "C" void k3_007B1BE0(x32::Cpu& c) { k3a_007B1BE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

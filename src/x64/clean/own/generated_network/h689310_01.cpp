@@ -58,7 +58,7 @@ void MultiMenu_RefreshOnlinePlayerList() {
 }
 
 x32::Rep rows[] = {
-    {0x689310, "auto_network", "MultiMenu_RefreshOnlinePlayerList", GAME_STDCALL(MultiMenu_RefreshOnlinePlayerList)},
+    {EXE_ROW(fn::hud::BSP_MultiMenu_RefreshOnlinePlayerList), "auto_network", "MultiMenu_RefreshOnlinePlayerList", GAME_STDCALL(MultiMenu_RefreshOnlinePlayerList)},
 };
 extern "C" const x32::Fn k3a_00689310 = GAME_STDCALL(MultiMenu_RefreshOnlinePlayerList); extern "C" void k3_00689310(x32::Cpu& c) { k3a_00689310(c); }   // K3 direct target
 const bool installed = install(rows);

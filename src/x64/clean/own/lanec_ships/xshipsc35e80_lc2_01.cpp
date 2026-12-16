@@ -288,7 +288,7 @@ bool DYN_ConvexHull_CleanupPoints(Object_1* out, u32 count, Object_2* source, s3
 void enter_C35E80(Cpu& c) { enterPrivate(c, 6, [&] { return DYN_ConvexHull_CleanupPoints(incoming<Object_1*>(c.edx), incomingArgument<u32>(c, 0), incomingArgument<Object_2*>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<u32*>(c, 3), incomingArgument<float>(c, 4), incomingArgument<Vec3*>(c, 5)); }); }
 
 x32::Rep rows[] = {
-    {0xC35E80, "lanec_ships", "DYN_ConvexHull_CleanupPoints", enter_C35E80},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_CleanupPoints_00C35E80), "lanec_ships", "DYN_ConvexHull_CleanupPoints", enter_C35E80},
 };
 const bool installed = install(rows);
 }  // namespace

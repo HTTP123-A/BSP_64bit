@@ -89,8 +89,8 @@ bool function_C58EB0(ContactList* contacts, const Shape* first, const Pose* firs
         triangle.lowest = middleOf(triangle.corners);
         triangle.highest = triangle.lowest;
         Workspace workspace;
-        workspace.bufferA = 0x109EA50;
-        workspace.bufferB = 0x109ECC0;
+        workspace.bufferA = game::exe::var::motion::directions;
+        workspace.bufferB = game::exe::var::data::data_109ECC0;
         ContactList found;
         if (exe::DYN_GeneralConvex_IntersectComposed(&ground, other, &pose, &workspace, &found, &triangle)) {
             contacts->items[contacts->count] = found.items[0];
@@ -118,7 +118,7 @@ bool function_C58EB0(ContactList* contacts, const Shape* first, const Pose* firs
 }
 
 x32::Rep rows[] = {
-    {0xC58EB0, "auto_mixed", "function_C58EB0", GAME_STDCALL(function_C58EB0)},
+    {EXE_ROW(fn::mixed::function_C58EB0), "auto_mixed", "function_C58EB0", GAME_STDCALL(function_C58EB0)},
 };
 const bool installed = install(rows);
 }  // namespace

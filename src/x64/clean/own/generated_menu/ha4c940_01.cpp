@@ -10,7 +10,7 @@ s32 MovieFileBase_ScalarDelete_VtordispThunk(MovieFileBase* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xA4C940, "auto_menu", "MovieFileBase_ScalarDelete_VtordispThunk", GAME_MEMBER(MovieFileBase_ScalarDelete_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieFileBase_ScalarDelete_VtordispThunk), "auto_menu", "MovieFileBase_ScalarDelete_VtordispThunk", GAME_MEMBER(MovieFileBase_ScalarDelete_VtordispThunk)},
 };
 const bool installed = install(rows);
 }  // namespace

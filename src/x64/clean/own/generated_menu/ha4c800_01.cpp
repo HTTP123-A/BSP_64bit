@@ -10,7 +10,7 @@ bool MovieDecoder_Open_VtordispThunk(MovieDecoder* self, s32 arg1, s32 arg2, s32
 }
 
 x32::Rep rows[] = {
-    {0xA4C800, "auto_menu", "MovieDecoder_Open_VtordispThunk", GAME_MEMBER(MovieDecoder_Open_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieDecoder_Open_VtordispThunk), "auto_menu", "MovieDecoder_Open_VtordispThunk", GAME_MEMBER(MovieDecoder_Open_VtordispThunk)},
 };
 const bool installed = install(rows);
 }  // namespace

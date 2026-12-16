@@ -71,7 +71,7 @@ s32 HudSupportManagerScreen_Exit(HudSupportManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x662470, "auto_menu", "HudSupportManagerScreen_Exit", GAME_MEMBER(HudSupportManagerScreen_Exit)},
+    {EXE_ROW(fn::menu::HudSupportManagerScreen_Exit), "auto_menu", "HudSupportManagerScreen_Exit", GAME_MEMBER(HudSupportManagerScreen_Exit)},
 };
 const bool installed = install(rows);
 }  // namespace

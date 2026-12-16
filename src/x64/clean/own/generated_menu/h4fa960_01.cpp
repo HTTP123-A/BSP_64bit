@@ -9,7 +9,7 @@ namespace {
 s32 function_4FA960(Object_1* self) { return s32(u32(s64(self->field_4)) * 108u) + self->field_14; }
 
 x32::Rep rows[] = {
-    {0x4FA960, "auto_menu", "function_4FA960", GAME_MEMBER(function_4FA960)},
+    {EXE_ROW(fn::menu::fn_4FA960), "auto_menu", "function_4FA960", GAME_MEMBER(function_4FA960)},
 };
 extern "C" const x32::Fn k3a_004FA960 = GAME_MEMBER(function_4FA960); extern "C" void k3_004FA960(x32::Cpu& c) { k3a_004FA960(c); }   // K3 direct target
 const bool installed = install(rows);

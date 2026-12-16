@@ -208,18 +208,18 @@ s32 function_4E63F0() {
 }
 
 x32::Rep rows[] = {
-    {0x4D48A0, "auto_mixed", "PooledStringList_CopyConstruct", GAME_MEMBER(PooledStringList_CopyConstruct)},
-    {0x4D4AB0, "auto_mixed", "GameRecord_00ce78fc_Destruct", GAME_MEMBER(GameRecord_00ce78fc_Destruct)},
-    {0x4D6900, "auto_mixed", "function_4D6900", GAME_MEMBER(function_4D6900)},
-    {0x4D6BA0, "auto_mixed", "ParticipantRecord_Construct", GAME_MEMBER(ParticipantRecord_Construct)},
-    {0x4D9D60, "auto_mixed", "GameRecord_00ce7aac_Destruct", GAME_MEMBER(GameRecord_00ce7aac_Destruct)},
-    {0x4DB240, "auto_mixed", "PromptResult_SetPresence", GAME_MEMBER(PromptResult_SetPresence)},
-    {0x4DB260, "auto_mixed", "PromptResult_CloseHostedGame", GAME_MEMBER(PromptResult_CloseHostedGame)},
-    {0x4E5960, "auto_mixed", "function_4E5960", GAME_STDCALL(function_4E5960)},
-    {0x4E59C0, "auto_mixed", "function_4E59C0", GAME_STDCALL(function_4E59C0)},
-    {0x4E5A20, "auto_mixed", "function_4E5A20", GAME_STDCALL(function_4E5A20)},
-    {0x4E5A80, "auto_mixed", "function_4E5A80", GAME_STDCALL(function_4E5A80)},
-    {0x4E63F0, "auto_mixed", "function_4E63F0", GAME_STDCALL(function_4E63F0)},
+    {EXE_ROW(fn::other::BSP_PooledStringList_CopyConstruct), "auto_mixed", "PooledStringList_CopyConstruct", GAME_MEMBER(PooledStringList_CopyConstruct)},
+    {EXE_ROW(fn::mixed::GameRecord_00ce78fc_Destruct), "auto_mixed", "GameRecord_00ce78fc_Destruct", GAME_MEMBER(GameRecord_00ce78fc_Destruct)},
+    {EXE_ROW(fn::shared::fn_4D6900), "auto_mixed", "function_4D6900", GAME_MEMBER(function_4D6900)},
+    {EXE_ROW(fn::mixed::ParticipantRecord_Construct), "auto_mixed", "ParticipantRecord_Construct", GAME_MEMBER(ParticipantRecord_Construct)},
+    {EXE_ROW(fn::mixed::GameRecord_00ce7aac_Destruct), "auto_mixed", "GameRecord_00ce7aac_Destruct", GAME_MEMBER(GameRecord_00ce7aac_Destruct)},
+    {EXE_ROW(fn::other::BSP_PromptResult_SetPresence), "auto_mixed", "PromptResult_SetPresence", GAME_MEMBER(PromptResult_SetPresence)},
+    {EXE_ROW(fn::other::BSP_PromptResult_CloseHostedGame), "auto_mixed", "PromptResult_CloseHostedGame", GAME_MEMBER(PromptResult_CloseHostedGame)},
+    {EXE_ROW(fn::mixed::function_4E5960), "auto_mixed", "function_4E5960", GAME_STDCALL(function_4E5960)},
+    {EXE_ROW(fn::mixed::function_4E59C0), "auto_mixed", "function_4E59C0", GAME_STDCALL(function_4E59C0)},
+    {EXE_ROW(fn::mixed::function_4E5A20), "auto_mixed", "function_4E5A20", GAME_STDCALL(function_4E5A20)},
+    {EXE_ROW(fn::mixed::function_4E5A80), "auto_mixed", "function_4E5A80", GAME_STDCALL(function_4E5A80)},
+    {EXE_ROW(fn::mixed::function_4E63F0), "auto_mixed", "function_4E63F0", GAME_STDCALL(function_4E63F0)},
 };
 extern "C" const x32::Fn k3a_004D48A0 = GAME_MEMBER(PooledStringList_CopyConstruct); extern "C" void k3_004D48A0(x32::Cpu& c) { k3a_004D48A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D6900 = GAME_MEMBER(function_4D6900); extern "C" void k3_004D6900(x32::Cpu& c) { k3a_004D6900(c); }   // K3 direct target

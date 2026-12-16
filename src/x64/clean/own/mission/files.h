@@ -1,5 +1,6 @@
 // files.h - files and folders of the saves. All calls go through the import table of the game, so paths are treated like those of the game itself.
 #pragma once
+#include <functional>
 #include "mission_game.h"
 #include <string>
 
@@ -14,7 +15,8 @@ bool touch(const std::string& path);                                      // mak
 u64 timeOf(const std::string& path);                                      // 0 = no such file
 void makeFolder(const std::string& path);
 void eraseFolder(const std::string& path);                                // an empty one
-bool hasRoom(const std::string& folder, u64 bytes);
+bool hasRoom(const char* folder, u64 bytes);
 std::string documents();                                                  // the folder of the user
-std::vector<std::string> namesIn(const std::string& pattern);
+u32 eachName(const char* pattern, const std::function<void(const char*)>& visit);   // returns the open search (~0u when nothing was found)
+void closeSearch(u32 search);
 }  // namespace mission::files

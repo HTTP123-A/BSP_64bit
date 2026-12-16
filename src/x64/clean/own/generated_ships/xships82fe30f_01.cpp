@@ -686,7 +686,7 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x82FE30, "auto_ships", "ShipClass_BindModelData_Provisional", GAME_MEMBER(ShipClass_BindModelData_Provisional)},
+    {EXE_ROW(fn::models::BSP_ShipClass_BindModelData_Provisional), "auto_ships", "ShipClass_BindModelData_Provisional", GAME_MEMBER(ShipClass_BindModelData_Provisional)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -633,18 +633,18 @@ TStack_PAVZElement___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet* f
 }
 
 x32::Rep rows[] = {
-    {0x94CF80, "auto_mixed", "function_94CF80", GAME_MEMBER(function_94CF80)},
-    {0x94D050, "auto_mixed", "function_94D050", GAME_MEMBER(function_94D050)},
-    {0x94D0B0, "auto_mixed", "function_94D0B0", GAME_MEMBER(function_94D0B0)},
-    {0x94D0C0, "auto_mixed", "function_94D0C0", GAME_MEMBER(function_94D0C0)},
-    {0x94D0D0, "auto_mixed", "function_94D0D0", GAME_MEMBER(function_94D0D0)},
-    {0x94D0E0, "auto_mixed", "function_94D0E0", GAME_MEMBER(function_94D0E0)},
-    {0x94D0F0, "auto_mixed", "function_94D0F0", GAME_MEMBER(function_94D0F0)},
-    {0x94D140, "auto_mixed", "function_94D140", GAME_MEMBER(function_94D140)},
-    {0x94D190, "auto_mixed", "function_94D190", GAME_MEMBER(function_94D190)},
-    {0x94D280, "auto_mixed", "function_94D280", GAME_MEMBER(function_94D280)},
-    {0x94D6A0, "auto_mixed", "function_94D6A0", GAME_MEMBER(function_94D6A0)},
-    {0x94D950, "auto_mixed", "function_94D950", GAME_MEMBER(function_94D950)},
+    {EXE_ROW(fn::shared::fn_94CF80), "auto_mixed", "function_94CF80", GAME_MEMBER(function_94CF80)},
+    {EXE_ROW(fn::shared::fn_94D050), "auto_mixed", "function_94D050", GAME_MEMBER(function_94D050)},
+    {EXE_ROW(fn::mixed::function_94D0B0), "auto_mixed", "function_94D0B0", GAME_MEMBER(function_94D0B0)},
+    {EXE_ROW(fn::mixed::function_94D0C0), "auto_mixed", "function_94D0C0", GAME_MEMBER(function_94D0C0)},
+    {EXE_ROW(fn::mixed::function_94D0D0), "auto_mixed", "function_94D0D0", GAME_MEMBER(function_94D0D0)},
+    {EXE_ROW(fn::mixed::function_94D0E0), "auto_mixed", "function_94D0E0", GAME_MEMBER(function_94D0E0)},
+    {EXE_ROW(fn::mixed::function_94D0F0), "auto_mixed", "function_94D0F0", GAME_MEMBER(function_94D0F0)},
+    {EXE_ROW(fn::shared::fn_94D140), "auto_mixed", "function_94D140", GAME_MEMBER(function_94D140)},
+    {EXE_ROW(fn::shared::fn_94D190), "auto_mixed", "function_94D190", GAME_MEMBER(function_94D190)},
+    {EXE_ROW(fn::shared::fn_94D280), "auto_mixed", "function_94D280", GAME_MEMBER(function_94D280)},
+    {EXE_ROW(fn::shared::fn_94D6A0), "auto_mixed", "function_94D6A0", GAME_MEMBER(function_94D6A0)},
+    {EXE_ROW(fn::shared::fn_94D950), "auto_mixed", "function_94D950", GAME_MEMBER(function_94D950)},
 };
 extern "C" const x32::Fn k3a_0094CF80 = GAME_MEMBER(function_94CF80); extern "C" void k3_0094CF80(x32::Cpu& c) { k3a_0094CF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0094D050 = GAME_MEMBER(function_94D050); extern "C" void k3_0094D050(x32::Cpu& c) { k3a_0094D050(c); }   // K3 direct target

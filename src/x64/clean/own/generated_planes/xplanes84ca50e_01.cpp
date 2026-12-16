@@ -55,7 +55,7 @@ PlaneSquadronCommandBlock* PlaneSquadronCommandBlock_Construct(PlaneSquadronComm
     do {
         exe::CommandControllerBase_Construct(self, value);
         self->table = kTable_PlaneSquadronCommandBlock;
-        self->field_1C = 0xd0bd7c;
+        self->field_1C = game::exe::var::rdata::rdata_D0BD7C;
         self->planeSquadron_224.address = addressOf(squadron);
         self->field_228 = 0;
         const bool result = callVirtual<bool>(squadron->field_35C.get(), 6, {19});
@@ -157,7 +157,7 @@ bool function_84DA60(PlaneSquadronCommandBlock* self, CommandTarget* commandTarg
 // 84DAE0
 bool PlaneSquadronCommandBlock_SlotOrderStillValid(PlaneSquadronCommandBlock* self, s32 arg1) {
     if (!exe::WeaponDirector_SlotHasActiveOrder(self, arg1)) return false;
-    if (arg1 == 0 && self->entity_54.get() == pointer<Entity>(0xE08F68)) {
+    if (arg1 == 0 && self->entity_54.get() == pointer<Entity>(game::exe::var::ai::moveOrder)) {
         auto* commandTarget = &self->field_58;
         if (exe::CommandTarget_ResolveObject(commandTarget)) {
             auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
@@ -171,7 +171,7 @@ bool PlaneSquadronCommandBlock_SlotOrderStillValid(PlaneSquadronCommandBlock* se
 // 84DB50
 void PilotOrder_ApplyAndRaiseAttackMode(PlaneSquadronCommandBlock* self, s32 arg1) {
     exe::WeaponDirector_ResetCompletionState(self, arg1);
-    if (self->entity_16C.get() == pointer<Entity>(0xE08FA0)) exe::PlaneSquadron_EndLandingAndRequestLeader(self->planeSquadron_224);
+    if (self->entity_16C.get() == pointer<Entity>(game::exe::var::ship::moveCommand)) exe::PlaneSquadron_EndLandingAndRequestLeader(self->planeSquadron_224);
     exe::SquadronAutoTarget_ClearLatches(self->squadronAutoTarget_38, arg1);
     exe::PilotControl_SetAttackMode(self->planeSquadron_224, 1);
 }
@@ -185,29 +185,29 @@ u8 PlaneSquadronCommandBlock_AcceptsQueuedCommand(PlaneSquadronCommandBlock* sel
     if (filledSlotCount <= 0) return 1;
     const s32 value = filledSlotCount - 1;
     Entity* entity2 = pointer<Entity>(at<s32>(self, (value + 3) * 28));
-    if (entity2 != pointer<Entity>(0xE08FA0) && entity2 != pointer<Entity>(0xE08F98) && entity2 != pointer<Entity>(0xE08F90)) {
-        if (entity2 != pointer<Entity>(0xE08F68) || !exe::CommandTarget_ResolveObject(advance(self, value * 28 + 88))) {
+    if (entity2 != pointer<Entity>(game::exe::var::ship::moveCommand) && entity2 != pointer<Entity>(game::exe::var::returnToBaseOrder) && entity2 != pointer<Entity>(game::exe::var::ai::returnToMap)) {
+        if (entity2 != pointer<Entity>(game::exe::var::ai::moveOrder) || !exe::CommandTarget_ResolveObject(advance(self, value * 28 + 88))) {
             if (exe::Entity_VKindIs1Or2(entity2) == 0) return 1;
             return exe::Entity_VKindIs1Or2(entity);
         }
-        if (exe::Entity_VKindIs1Or2(entity) != 0 || entity == pointer<Entity>(0xE08F68) || entity == pointer<Entity>(0xE08F80)) return 1;
+        if (exe::Entity_VKindIs1Or2(entity) != 0 || entity == pointer<Entity>(game::exe::var::ai::moveOrder) || entity == pointer<Entity>(game::exe::var::ai::followPath)) return 1;
     }
     return 0;
 }
 
 x32::Rep rows[] = {
-    {0x84CA50, "auto_planes", "SmallReconPlaneClass_CreateUnitInstance", GAME_MEMBER(SmallReconPlaneClass_CreateUnitInstance)},
-    {0x84CAE0, "auto_planes", "SmallReconPlane_RegisterInWorldLists", GAME_MEMBER(SmallReconPlane_RegisterInWorldLists)},
-    {0x84CB30, "auto_planes", "SmallReconPlane_UnlinkFromWorldLists", GAME_MEMBER(SmallReconPlane_UnlinkFromWorldLists)},
-    {0x84D810, "auto_planes", "PlaneSquadronCommandBlock_Construct", GAME_MEMBER(PlaneSquadronCommandBlock_Construct)},
-    {0x84D8F0, "auto_planes", "PlaneSquadronCommandBlock_AllowsCategory48", GAME_STDCALL(PlaneSquadronCommandBlock_AllowsCategory48)},
-    {0x84D930, "auto_planes", "PlaneSquadronCommandBlock_AllowsCategory28", GAME_STDCALL(PlaneSquadronCommandBlock_AllowsCategory28)},
-    {0x84D960, "auto_planes", "PlaneSquadronCommandBlock_Slot50", GAME_MEMBER(PlaneSquadronCommandBlock_Slot50)},
-    {0x84D980, "auto_planes", "function_84D980", GAME_MEMBER(function_84D980)},
-    {0x84DA60, "auto_planes", "function_84DA60", GAME_MEMBER(function_84DA60)},
-    {0x84DAE0, "auto_planes", "PlaneSquadronCommandBlock_SlotOrderStillValid", GAME_MEMBER(PlaneSquadronCommandBlock_SlotOrderStillValid)},
-    {0x84DB50, "auto_planes", "PilotOrder_ApplyAndRaiseAttackMode", GAME_MEMBER(PilotOrder_ApplyAndRaiseAttackMode)},
-    {0x84DB90, "auto_planes", "PlaneSquadronCommandBlock_AcceptsQueuedCommand", GAME_MEMBER(PlaneSquadronCommandBlock_AcceptsQueuedCommand)},
+    {EXE_ROW(fn::planes::SmallReconPlaneClass_CreateUnitInstance), "auto_planes", "SmallReconPlaneClass_CreateUnitInstance", GAME_MEMBER(SmallReconPlaneClass_CreateUnitInstance)},
+    {EXE_ROW(fn::planes::SmallReconPlane_RegisterInWorldLists), "auto_planes", "SmallReconPlane_RegisterInWorldLists", GAME_MEMBER(SmallReconPlane_RegisterInWorldLists)},
+    {EXE_ROW(fn::planes::SmallReconPlane_UnlinkFromWorldLists), "auto_planes", "SmallReconPlane_UnlinkFromWorldLists", GAME_MEMBER(SmallReconPlane_UnlinkFromWorldLists)},
+    {EXE_ROW(fn::planes::BSP_PlaneSquadronCommandBlock_Construct), "auto_planes", "PlaneSquadronCommandBlock_Construct", GAME_MEMBER(PlaneSquadronCommandBlock_Construct)},
+    {EXE_ROW(fn::planes::PlaneSquadronCommandBlock_AllowsCategory48), "auto_planes", "PlaneSquadronCommandBlock_AllowsCategory48", GAME_STDCALL(PlaneSquadronCommandBlock_AllowsCategory48)},
+    {EXE_ROW(fn::planes::PlaneSquadronCommandBlock_AllowsCategory28), "auto_planes", "PlaneSquadronCommandBlock_AllowsCategory28", GAME_STDCALL(PlaneSquadronCommandBlock_AllowsCategory28)},
+    {EXE_ROW(fn::planes::PlaneSquadronCommandBlock_Slot50), "auto_planes", "PlaneSquadronCommandBlock_Slot50", GAME_MEMBER(PlaneSquadronCommandBlock_Slot50)},
+    {EXE_ROW(fn::planes::function_84D980), "auto_planes", "function_84D980", GAME_MEMBER(function_84D980)},
+    {EXE_ROW(fn::planes::function_84DA60), "auto_planes", "function_84DA60", GAME_MEMBER(function_84DA60)},
+    {EXE_ROW(fn::planes::PlaneSquadronCommandBlock_SlotOrderStillValid), "auto_planes", "PlaneSquadronCommandBlock_SlotOrderStillValid", GAME_MEMBER(PlaneSquadronCommandBlock_SlotOrderStillValid)},
+    {EXE_ROW(fn::planes::PilotOrder_ApplyAndRaiseAttackMode), "auto_planes", "PilotOrder_ApplyAndRaiseAttackMode", GAME_MEMBER(PilotOrder_ApplyAndRaiseAttackMode)},
+    {EXE_ROW(fn::planes::PlaneSquadronCommandBlock_AcceptsQueuedCommand), "auto_planes", "PlaneSquadronCommandBlock_AcceptsQueuedCommand", GAME_MEMBER(PlaneSquadronCommandBlock_AcceptsQueuedCommand)},
 };
 extern "C" const x32::Fn k3a_0084D810 = GAME_MEMBER(PlaneSquadronCommandBlock_Construct); extern "C" void k3_0084D810(x32::Cpu& c) { k3a_0084D810(c); }   // K3 direct target
 const bool installed = install(rows);

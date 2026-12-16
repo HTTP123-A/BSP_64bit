@@ -1,6 +1,7 @@
 // xshared68a970_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared68a970_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared68a970 {
@@ -14,10 +15,10 @@ void enter_68A970(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x68A910u, 0x68A978u);  // HudCommonOverlayScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudCommonOverlayScreen_Destruct, game::exe::fn::shared::fn_68A970 + 0x8);  // HudCommonOverlayScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at68A988;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x68A985u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_68A970 + 0x15);  // _free
 at68A988:
     eax = esi;
     esi = word4;
@@ -269,32 +270,42 @@ Object_27* function_6BFB30(Object_26* self, Object_27* object, s32 arg2, Object_
 }
 
 x32::Rep rows[] = {
-    {0x68A970, "lanec_shared", "sub_68A970", enter_68A970},
-    {0x6935B0, "lanec_shared", "ObserverEndpoint_NoOp08", GAME_STDCALL(ObserverEndpoint_NoOp08)},
-    {0x6935C0, "lanec_shared", "function_6935C0", GAME_STDCALL(function_6935C0)},
-    {0x696470, "lanec_shared", "GuiListbox_ReadDefaultInput", GAME_REGISTERS(GuiListbox_ReadDefaultInput)},
-    {0x69B790, "lanec_shared", "STL_Copy20_69B790", GAME_CDECL(STL_Copy20_69B790)},
-    {0x69B810, "lanec_shared", "STL_CopyBackward20_69B810", GAME_CDECL(STL_CopyBackward20_69B810)},
-    {0x6B8700, "lanec_shared", "function_6B8700", GAME_MEMBER(function_6B8700)},
-    {0x6BA440, "lanec_shared", "ignore_argument_004f16f0", GAME_STDCALL(ignore_argument_004f16f0)},
-    {0x6BA7B0, "lanec_shared", "function_6BA7B0", GAME_MEMBER(function_6BA7B0)},
-    {0x6BBBD0, "lanec_shared", "STL_Fill20_6BBBD0", GAME_CDECL(STL_Fill20_6BBBD0)},
-    {0x6BBCA0, "lanec_shared", "STL_Fill20_6BBCA0", GAME_CDECL(STL_Fill20_6BBCA0)},
-    {0x6BBE70, "lanec_shared", "STL_Copy20_6BBE70", GAME_CDECL(STL_Copy20_6BBE70)},
-    {0x6BBF80, "lanec_shared", "STL_CopyBackward20_6BBF80", GAME_CDECL(STL_CopyBackward20_6BBF80)},
-    {0x6BBFF0, "lanec_shared", "STL_CopyBackward20_6BBFF0", GAME_CDECL(STL_CopyBackward20_6BBFF0)},
-    {0x6BD600, "lanec_shared", "LandingSlotMessage_ScalarDelete", GAME_MEMBER(LandingSlotMessage_ScalarDelete)},
-    {0x6BD980, "lanec_shared", "function_6BD980", GAME_MEMBER(function_6BD980)},
-    {0x6BE920, "lanec_shared", "function_6BE920", GAME_CDECL(function_6BE920)},
-    {0x6BEB10, "lanec_shared", "function_6BEB10", GAME_CDECL(function_6BEB10)},
-    {0x6BEBD0, "lanec_shared", "function_6BEBD0", GAME_CDECL(function_6BEBD0)},
-    {0x6BEC70, "lanec_shared", "function_6BEC70", GAME_REGISTERS(function_6BEC70)},
-    {0x6BECF0, "lanec_shared", "function_6BECF0", GAME_REGISTERS(function_6BECF0)},
-    {0x6BEDB0, "lanec_shared", "airbase_message_delete_006bdd80", GAME_MEMBER(airbase_message_delete_006bdd80)},
-    {0x6BEDD0, "lanec_shared", "function_6BEDD0", GAME_MEMBER(function_6BEDD0)},
-    {0x6BEDF0, "lanec_shared", "function_6BEDF0", GAME_MEMBER(function_6BEDF0)},
-    {0x6BFB30, "lanec_shared", "function_6BFB30", GAME_MEMBER(function_6BFB30)},
+    {s32(game::exe::fn::shared::fn_68A970), "lanec_shared", "sub_68A970", enter_68A970},
+    {EXE_ROW(fn::shared::ObserverEndpoint_NoOp08), "lanec_shared", "ObserverEndpoint_NoOp08", GAME_STDCALL(ObserverEndpoint_NoOp08)},
+    {EXE_ROW(fn::shared::function_6935C0), "lanec_shared", "function_6935C0", GAME_STDCALL(function_6935C0)},
+    {EXE_ROW(fn::camera::BSP_GuiListbox_ReadDefaultInput), "lanec_shared", "GuiListbox_ReadDefaultInput", GAME_REGISTERS(GuiListbox_ReadDefaultInput)},
+    {EXE_ROW(fn::other::STL_Copy20_0069b790), "lanec_shared", "STL_Copy20_69B790", GAME_CDECL(STL_Copy20_69B790)},
+    {EXE_ROW(fn::other::STL_CopyBackward20_0069b810), "lanec_shared", "STL_CopyBackward20_69B810", GAME_CDECL(STL_CopyBackward20_69B810)},
+    {EXE_ROW(fn::shared::function_6B8700), "lanec_shared", "function_6B8700", GAME_MEMBER(function_6B8700)},
+    {EXE_ROW(fn::shared::ignore_argument_004f16f0), "lanec_shared", "ignore_argument_004f16f0", GAME_STDCALL(ignore_argument_004f16f0)},
+    {EXE_ROW(fn::shared::function_6BA7B0), "lanec_shared", "function_6BA7B0", GAME_MEMBER(function_6BA7B0)},
+    {EXE_ROW(fn::other::STL_Fill20_006bbbd0), "lanec_shared", "STL_Fill20_6BBBD0", GAME_CDECL(STL_Fill20_6BBBD0)},
+    {EXE_ROW(fn::other::STL_Fill20_006bbca0), "lanec_shared", "STL_Fill20_6BBCA0", GAME_CDECL(STL_Fill20_6BBCA0)},
+    {EXE_ROW(fn::other::STL_Copy20_006bbe70), "lanec_shared", "STL_Copy20_6BBE70", GAME_CDECL(STL_Copy20_6BBE70)},
+    {EXE_ROW(fn::other::STL_CopyBackward20_006bbf80), "lanec_shared", "STL_CopyBackward20_6BBF80", GAME_CDECL(STL_CopyBackward20_6BBF80)},
+    {EXE_ROW(fn::other::STL_CopyBackward20_006bbff0), "lanec_shared", "STL_CopyBackward20_6BBFF0", GAME_CDECL(STL_CopyBackward20_6BBFF0)},
+    {EXE_ROW(fn::shared::LandingSlotMessage_ScalarDelete), "lanec_shared", "LandingSlotMessage_ScalarDelete", GAME_MEMBER(LandingSlotMessage_ScalarDelete)},
+    {EXE_ROW(fn::shared::function_6BD980), "lanec_shared", "function_6BD980", GAME_MEMBER(function_6BD980)},
+    {EXE_ROW(fn::planes::fn_6BE920), "lanec_shared", "function_6BE920", GAME_CDECL(function_6BE920)},
+    {EXE_ROW(fn::shared::function_6BEB10), "lanec_shared", "function_6BEB10", GAME_CDECL(function_6BEB10)},
+    {EXE_ROW(fn::shared::function_6BEBD0), "lanec_shared", "function_6BEBD0", GAME_CDECL(function_6BEBD0)},
+    {EXE_ROW(fn::planes::fn_6BEC70), "lanec_shared", "function_6BEC70", GAME_REGISTERS(function_6BEC70)},
+    {EXE_ROW(fn::planes::fn_6BECF0), "lanec_shared", "function_6BECF0", GAME_REGISTERS(function_6BECF0)},
+    {EXE_ROW(fn::shared::airbase_message_delete_006bdd80), "lanec_shared", "airbase_message_delete_006bdd80", GAME_MEMBER(airbase_message_delete_006bdd80)},
+    {EXE_ROW(fn::shared::function_6BEDD0), "lanec_shared", "function_6BEDD0", GAME_MEMBER(function_6BEDD0)},
+    {EXE_ROW(fn::shared::function_6BEDF0), "lanec_shared", "function_6BEDF0", GAME_MEMBER(function_6BEDF0)},
+    {EXE_ROW(fn::shared::function_6BFB30), "lanec_shared", "function_6BFB30", GAME_MEMBER(function_6BFB30)},
 };
+extern "C" const x32::Fn k3a_0069B790 = GAME_CDECL(STL_Copy20_69B790); extern "C" void k3_0069B790(x32::Cpu& c) { k3a_0069B790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069B810 = GAME_CDECL(STL_CopyBackward20_69B810); extern "C" void k3_0069B810(x32::Cpu& c) { k3a_0069B810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BBBD0 = GAME_CDECL(STL_Fill20_6BBBD0); extern "C" void k3_006BBBD0(x32::Cpu& c) { k3a_006BBBD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BBCA0 = GAME_CDECL(STL_Fill20_6BBCA0); extern "C" void k3_006BBCA0(x32::Cpu& c) { k3a_006BBCA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BBE70 = GAME_CDECL(STL_Copy20_6BBE70); extern "C" void k3_006BBE70(x32::Cpu& c) { k3a_006BBE70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BBF80 = GAME_CDECL(STL_CopyBackward20_6BBF80); extern "C" void k3_006BBF80(x32::Cpu& c) { k3a_006BBF80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BBFF0 = GAME_CDECL(STL_CopyBackward20_6BBFF0); extern "C" void k3_006BBFF0(x32::Cpu& c) { k3a_006BBFF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BE920 = GAME_CDECL(function_6BE920); extern "C" void k3_006BE920(x32::Cpu& c) { k3a_006BE920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BEC70 = GAME_REGISTERS(function_6BEC70); extern "C" void k3_006BEC70(x32::Cpu& c) { k3a_006BEC70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BECF0 = GAME_REGISTERS(function_6BECF0); extern "C" void k3_006BECF0(x32::Cpu& c) { k3a_006BECF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

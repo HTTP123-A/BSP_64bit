@@ -266,18 +266,18 @@ Object_24* PilotParkPredicate_ReadPlaneID(PilotBot* self, Object_25* object) {
 }
 
 x32::Rep rows[] = {
-    {0x953740, "auto_planes", "SmallReconPlaneClass_IsKindOf", GAME_STDCALL(SmallReconPlaneClass_IsKindOf)},
-    {0x953770, "auto_planes", "VehicleClass_ConstructLargeReconPlane", GAME_MEMBER(VehicleClass_ConstructLargeReconPlane)},
-    {0x9537B0, "auto_planes", "LargeReconPlaneClass_GetClassName", GAME_STDCALL(LargeReconPlaneClass_GetClassName)},
-    {0x9537D0, "auto_planes", "LargeReconPlaneClass_IsKindOf", GAME_STDCALL(LargeReconPlaneClass_IsKindOf)},
-    {0x954650, "auto_planes", "Plane_PredictPositionAfter", GAME_MEMBER(Plane_PredictPositionAfter)},
-    {0x955D60, "auto_planes", "list_clear_free_values", GAME_MEMBER(list_clear_free_values)},
-    {0x95F1C0, "auto_planes", "VehicleClass_DestructBase", GAME_MEMBER(VehicleClass_DestructBase)},
-    {0x95FEE0, "auto_planes", "VehicleClass_ConstructAirField", GAME_MEMBER(VehicleClass_ConstructAirField)},
-    {0x95FF20, "auto_planes", "function_95FF20", GAME_STDCALL(function_95FF20)},
-    {0x95FF30, "auto_planes", "AirfieldClass_IsKindOf", GAME_STDCALL(AirfieldClass_IsKindOf)},
-    {0x999A60, "auto_planes", "PilotParkPredicate_PlaneByte184IsZero", GAME_MEMBER(PilotParkPredicate_PlaneByte184IsZero)},
-    {0x99A940, "auto_planes", "PilotParkPredicate_ReadPlaneID", GAME_MEMBER(PilotParkPredicate_ReadPlaneID)},
+    {EXE_ROW(fn::planes::SmallReconPlaneClass_IsKindOf), "auto_planes", "SmallReconPlaneClass_IsKindOf", GAME_STDCALL(SmallReconPlaneClass_IsKindOf)},
+    {EXE_ROW(fn::planes::VehicleClass_ConstructLargeReconPlane), "auto_planes", "VehicleClass_ConstructLargeReconPlane", GAME_MEMBER(VehicleClass_ConstructLargeReconPlane)},
+    {EXE_ROW(fn::planes::LargeReconPlaneClass_GetClassName), "auto_planes", "LargeReconPlaneClass_GetClassName", GAME_STDCALL(LargeReconPlaneClass_GetClassName)},
+    {EXE_ROW(fn::planes::LargeReconPlaneClass_IsKindOf), "auto_planes", "LargeReconPlaneClass_IsKindOf", GAME_STDCALL(LargeReconPlaneClass_IsKindOf)},
+    {EXE_ROW(fn::planes::Plane_PredictPositionAfter), "auto_planes", "Plane_PredictPositionAfter", GAME_MEMBER(Plane_PredictPositionAfter)},
+    {EXE_ROW(fn::other::list_clear_free_values_00955d60), "auto_planes", "list_clear_free_values", GAME_MEMBER(list_clear_free_values)},
+    {EXE_ROW(fn::other::BSP_VehicleClass_DestructBase), "auto_planes", "VehicleClass_DestructBase", GAME_MEMBER(VehicleClass_DestructBase)},
+    {EXE_ROW(fn::planes::BSP_VehicleClass_ConstructAirField), "auto_planes", "VehicleClass_ConstructAirField", GAME_MEMBER(VehicleClass_ConstructAirField)},
+    {EXE_ROW(fn::planes::function_95FF20), "auto_planes", "function_95FF20", GAME_STDCALL(function_95FF20)},
+    {EXE_ROW(fn::planes::AirfieldClass_IsKindOf), "auto_planes", "AirfieldClass_IsKindOf", GAME_STDCALL(AirfieldClass_IsKindOf)},
+    {EXE_ROW(fn::planes::PilotParkPredicate_PlaneByte184IsZero), "auto_planes", "PilotParkPredicate_PlaneByte184IsZero", GAME_MEMBER(PilotParkPredicate_PlaneByte184IsZero)},
+    {EXE_ROW(fn::planes::PilotParkPredicate_ReadPlaneID), "auto_planes", "PilotParkPredicate_ReadPlaneID", GAME_MEMBER(PilotParkPredicate_ReadPlaneID)},
 };
 extern "C" const x32::Fn k3a_00955D60 = GAME_MEMBER(list_clear_free_values); extern "C" void k3_00955D60(x32::Cpu& c) { k3a_00955D60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0095F1C0 = GAME_MEMBER(VehicleClass_DestructBase); extern "C" void k3_0095F1C0(x32::Cpu& c) { k3a_0095F1C0(c); }   // K3 direct target

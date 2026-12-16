@@ -82,13 +82,13 @@ void function_662A00() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x651370, "auto_ships", "HudUnitView_EnsureSubmarineCamera", GAME_MEMBER(HudUnitView_EnsureSubmarineCamera)},
-    {0x662A00, "auto_ships", "function_662A00", GAME_STDCALL(function_662A00)},
+    {EXE_ROW(fn::ships::BSP_HudUnitView_EnsureSubmarineCamera), "auto_ships", "HudUnitView_EnsureSubmarineCamera", GAME_MEMBER(HudUnitView_EnsureSubmarineCamera)},
+    {EXE_ROW(fn::ships::fn_662A00), "auto_ships", "function_662A00", GAME_STDCALL(function_662A00)},
 };
 extern "C" const x32::Fn k3a_00651370 = GAME_MEMBER(HudUnitView_EnsureSubmarineCamera); extern "C" void k3_00651370(x32::Cpu& c) { k3a_00651370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00662A00 = GAME_STDCALL(function_662A00); extern "C" void k3_00662A00(x32::Cpu& c) { k3a_00662A00(c); }   // K3 direct target

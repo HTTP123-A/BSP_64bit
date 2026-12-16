@@ -41,7 +41,7 @@ void BotApproachKamikaze_Update(BotApproachKamikaze* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x9AF0A0, "auto_ai", "BotApproachKamikaze_Update", GAME_MEMBER(BotApproachKamikaze_Update)},
+    {EXE_ROW(fn::other::BSP_BotApproachKamikaze_Update), "auto_ai", "BotApproachKamikaze_Update", GAME_MEMBER(BotApproachKamikaze_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

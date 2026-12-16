@@ -21,21 +21,21 @@ void enter_A3EBD0(Cpu& c) {
     ebx = 0;
     word9C = ebx;
     ebp = ecx;
-    enter(c, entry - 0x9C, 0xA4D572u, 0xA3EBE3u);
+    enter(c, entry - 0x9C, game::exe::fn::network::fn_A4D572, game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio + 0x13);
     esi = eax;
     word9C = 0x80u;
     eax = entry - 0x80;
     wordA0 = eax;
     wordA4 = ebx;
     word8C = ebx;
-    enter(c, entry - 0xA4, 0xA4D566u, 0xA3EBF9u);
+    enter(c, entry - 0xA4, game::exe::fn::network::fn_A4D566, game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio + 0x29);
     if (eax == 0) goto atA3EC01;
     part<u8>(word80, 0) = u8(u8(ebx));
 atA3EC01:
     ecx = entry - 0x88;
     word9C = ecx;
     wordA0 = ebx;
-    enter(c, entry - 0xA0, 0xA4D56Cu, 0xA3EC0Cu);
+    enter(c, entry - 0xA0, game::exe::fn::network::fn_A4D56C, game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio + 0x3C);
     if (eax == 0) goto atA3EC18;
     word88 = ebx;
     word84 = ebx;
@@ -48,7 +48,7 @@ atA3EC29:
     word9C = edx;
     wordA0 = 0xFEu;
     wordA4 = ebx;
-    enter(c, entry - 0xA4, 0xA4D482u, 0xA3EC3Eu);
+    enter(c, entry - 0xA4, game::exe::fn::network::fn_A4D482, game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio + 0x6E);
     if (eax == 0) goto atA3EC46;
     word8C = ebx;
 atA3EC46:
@@ -85,14 +85,14 @@ atA3ECA5:
     if (eax == ebx) goto atA3ECC1;
 atA3ECA9:
     ecx = ebp;
-    enter(c, entry - 0x98, 0xA3E6A0u, 0xA3ECB0u);  // XLiveManager_RestartSignin_Provisional
+    enter(c, entry - 0x98, game::exe::fn::network::BSP_XLiveManager_RestartSignin_Provisional, game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio + 0xE0);  // XLiveManager_RestartSignin_Provisional
     goto atA3ECC1;
 atA3ECB2:
     eax = memory<u32>(ebp + 0x20);
     if (eax == ebx) goto atA3ECC1;
     if (esi == ebx) goto atA3ECC1;
     ecx = 0;
-    enter(c, entry - 0x98, eax, 0xA3ECC1u);
+    enter(c, entry - 0x98, eax, game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio + 0xF1);
 atA3ECC1:
     { const u32 left = word8C, right = ebx, result = u32(left - right); zero = result == 0; }
     edx = word88;
@@ -116,7 +116,7 @@ atA3ECFB:
 }
 
 x32::Rep rows[] = {
-    {0xA3EBD0, "auto_network", "XLiveManager_RefreshCachedLocalUser_Provisional", enter_A3EBD0},
+    {s32(game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio), "auto_network", "XLiveManager_RefreshCachedLocalUser_Provisional", enter_A3EBD0},
 };
 const bool installed = install(rows);
 }  // namespace

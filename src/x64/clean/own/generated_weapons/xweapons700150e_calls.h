@@ -6,6 +6,6 @@
 namespace game::xweapons700150e {
 
 namespace exe {
-inline s32 BulletClass_ResolveLinkedClass(Word self, Word ebx_) { return callWith<s32>(0x6E97F0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 BulletClass_ResolveLinkedClass(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::weapons::BSP_BulletClass_ResolveLinkedClass, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

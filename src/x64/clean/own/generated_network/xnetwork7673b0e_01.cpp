@@ -158,18 +158,18 @@ s32 SessionMessage_PLANE_CREATE_IsType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7673B0, "auto_network", "SessionMessage_VOICEDATA_Construct", GAME_MEMBER(SessionMessage_VOICEDATA_Construct)},
-    {0x767460, "auto_network", "SessionMessage_VOICEDATA_Write", GAME_MEMBER(SessionMessage_VOICEDATA_Write)},
-    {0x767490, "auto_network", "SessionMessage_VOICEDATA_Read", GAME_MEMBER(SessionMessage_VOICEDATA_Read)},
-    {0x7674C0, "auto_network", "SessionMessage_VOICEDATA_Destruct", GAME_MEMBER(SessionMessage_VOICEDATA_Destruct)},
-    {0x767500, "auto_network", "function_767500", GAME_MEMBER(function_767500)},
-    {0x767570, "auto_network", "SessionMessage69_Construct", GAME_MEMBER(SessionMessage69_Construct)},
-    {0x767600, "auto_network", "SessionMessage69_MatchesType", GAME_STDCALL(SessionMessage69_MatchesType)},
-    {0x767610, "auto_network", "SessionMessage69_Destroy", GAME_MEMBER(SessionMessage69_Destroy)},
-    {0x7676C0, "auto_network", "SessionMessage_PATH_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_CREATE_ConstructForRead)},
-    {0x767710, "auto_network", "SessionMessage_PATH_CREATE_IsType", GAME_STDCALL(SessionMessage_PATH_CREATE_IsType)},
-    {0x767740, "auto_network", "SessionMessage_PATH_CREATE_Destruct", GAME_MEMBER(SessionMessage_PATH_CREATE_Destruct)},
-    {0x7677E0, "auto_network", "SessionMessage_PLANE_CREATE_IsType", GAME_STDCALL(SessionMessage_PLANE_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_VOICEDATA_Construct), "auto_network", "SessionMessage_VOICEDATA_Construct", GAME_MEMBER(SessionMessage_VOICEDATA_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VOICEDATA_Write), "auto_network", "SessionMessage_VOICEDATA_Write", GAME_MEMBER(SessionMessage_VOICEDATA_Write)},
+    {EXE_ROW(fn::network::SessionMessage_VOICEDATA_Read), "auto_network", "SessionMessage_VOICEDATA_Read", GAME_MEMBER(SessionMessage_VOICEDATA_Read)},
+    {EXE_ROW(fn::sound::BSP_SessionMessage_VOICEDATA_Destruct), "auto_network", "SessionMessage_VOICEDATA_Destruct", GAME_MEMBER(SessionMessage_VOICEDATA_Destruct)},
+    {EXE_ROW(fn::network::function_767500), "auto_network", "function_767500", GAME_MEMBER(function_767500)},
+    {EXE_ROW(fn::network::BSP_SessionMessage69_Construct), "auto_network", "SessionMessage69_Construct", GAME_MEMBER(SessionMessage69_Construct)},
+    {EXE_ROW(fn::network::SessionMessage69_MatchesType), "auto_network", "SessionMessage69_MatchesType", GAME_STDCALL(SessionMessage69_MatchesType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage69_Destroy), "auto_network", "SessionMessage69_Destroy", GAME_MEMBER(SessionMessage69_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_CREATE_ConstructForRead), "auto_network", "SessionMessage_PATH_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_CREATE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_CREATE_IsType), "auto_network", "SessionMessage_PATH_CREATE_IsType", GAME_STDCALL(SessionMessage_PATH_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_CREATE_Destruct), "auto_network", "SessionMessage_PATH_CREATE_Destruct", GAME_MEMBER(SessionMessage_PATH_CREATE_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CREATE_IsType), "auto_network", "SessionMessage_PLANE_CREATE_IsType", GAME_STDCALL(SessionMessage_PLANE_CREATE_IsType)},
 };
 extern "C" const x32::Fn k3a_007674C0 = GAME_MEMBER(SessionMessage_VOICEDATA_Destruct); extern "C" void k3_007674C0(x32::Cpu& c) { k3a_007674C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00767610 = GAME_MEMBER(SessionMessage69_Destroy); extern "C" void k3_00767610(x32::Cpu& c) { k3a_00767610(c); }   // K3 direct target

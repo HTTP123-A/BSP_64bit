@@ -161,17 +161,17 @@ s32 CG_scalar_deleting_dtor_005193b0_Adjustor10(ShipCamera* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x4F13E0, "auto_mixed", "function_4F13E0", GAME_MEMBER(function_4F13E0)},
-    {0x4F13F0, "auto_mixed", "function_4F13F0", GAME_MEMBER(function_4F13F0)},
-    {0x4F1720, "auto_mixed", "function_4F1720", GAME_MEMBER(function_4F1720)},
-    {0x4F1730, "auto_mixed", "function_4F1730", GAME_MEMBER(function_4F1730)},
-    {0x4F18C0, "auto_mixed", "function_4F18C0", GAME_STDCALL(function_4F18C0)},
-    {0x4F60E0, "auto_mixed", "function_4F60E0", GAME_MEMBER(function_4F60E0)},
-    {0x4F9AB0, "auto_mixed", "Char_ToUpperAscii", GAME_MEMBER(Char_ToUpperAscii)},
-    {0x506C80, "auto_mixed", "StringVector_Assign", GAME_MEMBER(StringVector_Assign)},
-    {0x519350, "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor170)},
-    {0x519360, "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor24)},
-    {0x519370, "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor10)},
+    {EXE_ROW(fn::mixed::function_4F13E0), "auto_mixed", "function_4F13E0", GAME_MEMBER(function_4F13E0)},
+    {EXE_ROW(fn::mixed::function_4F13F0), "auto_mixed", "function_4F13F0", GAME_MEMBER(function_4F13F0)},
+    {EXE_ROW(fn::mixed::function_4F1720), "auto_mixed", "function_4F1720", GAME_MEMBER(function_4F1720)},
+    {EXE_ROW(fn::mixed::function_4F1730), "auto_mixed", "function_4F1730", GAME_MEMBER(function_4F1730)},
+    {EXE_ROW(fn::mixed::function_4F18C0), "auto_mixed", "function_4F18C0", GAME_STDCALL(function_4F18C0)},
+    {EXE_ROW(fn::shared::fn_4F60E0), "auto_mixed", "function_4F60E0", GAME_MEMBER(function_4F60E0)},
+    {EXE_ROW(fn::mixed::Char_ToUpperAscii), "auto_mixed", "Char_ToUpperAscii", GAME_MEMBER(Char_ToUpperAscii)},
+    {EXE_ROW(fn::other::BSP_StringVector_Assign), "auto_mixed", "StringVector_Assign", GAME_MEMBER(StringVector_Assign)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_005193b0_Adjustor170), "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor170)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_005193b0_Adjustor24), "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor24)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_005193b0_Adjustor10), "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor10)},
 };
 extern "C" const x32::Fn k3a_004F60E0 = GAME_MEMBER(function_4F60E0); extern "C" void k3_004F60E0(x32::Cpu& c) { k3a_004F60E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00506C80 = GAME_MEMBER(StringVector_Assign); extern "C" void k3_00506C80(x32::Cpu& c) { k3a_00506C80(c); }   // K3 direct target

@@ -24,9 +24,9 @@ bool VfsOpenVisitor_HasStream(VFS* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBD5DA0, "lanec_shared", "function_BD5DA0", GAME_MEMBER(function_BD5DA0)},
-    {0xBD7A30, "lanec_shared", "function_BD7A30", GAME_MEMBER(function_BD7A30)},
-    {0xBD9040, "lanec_shared", "VfsOpenVisitor_HasStream", GAME_MEMBER(VfsOpenVisitor_HasStream)},
+    {EXE_ROW(fn::shared::function_BD5DA0), "lanec_shared", "function_BD5DA0", GAME_MEMBER(function_BD5DA0)},
+    {EXE_ROW(fn::shared::function_BD7A30), "lanec_shared", "function_BD7A30", GAME_MEMBER(function_BD7A30)},
+    {EXE_ROW(fn::shared::VfsOpenVisitor_HasStream), "lanec_shared", "VfsOpenVisitor_HasStream", GAME_MEMBER(VfsOpenVisitor_HasStream)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -5,10 +5,6 @@
 namespace menu {
 namespace {
 constexpr char kModule[] = "menu_story";
-namespace fn {
-constexpr u32 kEndText = 0x734140, kStartText = 0x733BB0, kEraseText = 0x734D20, kSetCountdown = 0x5BCA80, kHideCountdown = 0x5BCAB0, kTextVisibility = 0x5B5D20, kCallLua = 0x887E50, kEndArguments = 0x733D50;
-constexpr u32 kCopyPart = 0x5FD6F0, kEndPart = 0x4C5720, kEase = 0x78FCF0, kBeginKey = 0x791020, kMoveKey = 0x795650;
-}  // namespace fn
 
 // ---- texts of a mission, one after the other
 struct WaitingText { u32 table; String text, speaker; u32 arguments; };     // arguments: Lua values for the text, belong to it until it is shown
@@ -30,7 +26,6 @@ struct Narrative {
     u32 arguments;
 };
 AT_OFFSET(Narrative, text, 0x2C); AT_OFFSET(Narrative, countsDown, 0x3C); AT_OFFSET(Narrative, whenDone, 0x4C); AT_OFFSET(Narrative, arguments, 0x54);
-constexpr u32 kStaysForEver = 0xCFE9C4;
 
 void runWhenDone(Narrative* n) {
     if (n->whenDone.isEmpty()) return;
@@ -38,18 +33,18 @@ void runWhenDone(Narrative* n) {
     n->whenDone.assign(std::string_view());
     const Word arguments = n->arguments;
     n->arguments = 0;
-    call(fn::kCallLua, ofGame<Ref<void>>(0x1A08), {0, &function, arguments, 0, -1});
+    call(exe::fn::menu::callLua, ofGame<Ref<void>>(0x1A08), {0, &function, arguments, 0, -1});
     alignas(4) u32 holder = arguments.value;
-    call(fn::kEndArguments, &holder);
+    call(exe::fn::menu::endArguments, &holder);
 }
 bool stepCountdown(Narrative* n) {                                        // true = a text of the countdown is shown
-    const float left = n->countdown - (global<float>(calls::kNow) - n->countdownStart);
+    const float left = n->countdown - (global<float>(exe::var::gameTime) - n->countdownStart);
     if (left > 0) {
-        call(fn::kSetCountdown, hudScreen(0x58), {left / n->countdown, left});
+        call(exe::fn::menu::setCountdown, hudScreen(0x58), {left / n->countdown, left});
         return true;
     }
     n->countsDown = 0;
-    call(fn::kHideCountdown, hudScreen(0x58));
+    call(exe::fn::menu::hideCountdown, hudScreen(0x58));
     runWhenDone(n);
     return false;
 }
@@ -60,7 +55,7 @@ void stepPhase(Narrative* n, float seconds) {
         if (n->visibility >= 1) n->phase = Phase::kStays;
         break;
     case Phase::kStays:
-        if (!sameName(n->text, &global<char>(kStaysForEver))) n->staysFor -= seconds;
+        if (!sameName(n->text, &global<char>(exe::var::menu::staysForEver))) n->staysFor -= seconds;
         if (n->staysFor <= 0) n->phase = Phase::kGoes;
         n->visibility = 1;
         break;
@@ -71,22 +66,22 @@ void stepPhase(Narrative* n, float seconds) {
 bool startWaiting(Narrative* n) {
     if (n->waiting.isEmpty()) return false;
     auto* first = n->waiting.head->next.get();
-    callFloat(fn::kStartText, n, {&first->value.text, &first->value.speaker, first->value.arguments});
+    callFloat(exe::fn::menu::startText, n, {&first->value.text, &first->value.speaker, first->value.arguments});
     first->value.arguments = 0;
     u32 next[2];
-    call(fn::kEraseText, &n->waiting, {next, &n->waiting, n->waiting.head->next});
+    call(exe::fn::menu::eraseText, &n->waiting, {next, &n->waiting, n->waiting.head->next});
     return true;
 }
 bool updateNarrative(Narrative* n, float) {                               // true = something is shown
-    if (n->isActive && actionPressed(0xE7)) call(fn::kEndText, n);
+    if (n->isActive && actionPressed(0xE7)) call(exe::fn::menu::endText, n);
     const float seconds = ofGame<float>(0x21F0);
     const bool counts = n->countsDown && stepCountdown(n);
     if (!n->isActive) return startWaiting(n) || counts;
     stepPhase(n, seconds);
-    call(fn::kTextVisibility, hudScreen(0xA4), {n->visibility});
+    call(exe::fn::menu::textVisibility, hudScreen(0xA4), {n->visibility});
     if (n->visibility > 0) return true;
     if (n->phase != Phase::kGoes) return counts;
-    call(fn::kEndText, n);
+    call(exe::fn::menu::endText, n);
     return !n->waiting.isEmpty() || counts;
 }
 
@@ -129,9 +124,9 @@ float weightOf(CameraKey* key, void* camera, float seconds) {
     if (key->start > now) return 0;
     u32 state[7];
     std::memcpy(state, track + 0x394, sizeof state);
-    if (!key->hasBegun) call(fn::kBeginKey, key, {camera, seconds});
+    if (!key->hasBegun) call(exe::fn::menu::beginKey, key, {camera, seconds});
     if (key->follower) callVirtual(key->follower.get(), 3, {before - key->start, state, seconds});
-    call(fn::kMoveKey, key);
+    call(exe::fn::menu::moveKey, key);
     const float since = now - key->start;
     if (since >= key->length) return 1;
     key->isFull = 0;
@@ -144,7 +139,7 @@ struct WideString { s32 length; Ref<u16> characters; };
 WideString* widen(WideString* to, const char* from) {
     to->length = 0;
     to->characters.address = 0;
-    callVia<u32>(k3_004C53E0, 0x4C53E0, to, {std::strlen(from), 1});
+    callVia<u32>(k3_004C53E0, ::game::exe::fn::menu::resizeWide, to, {std::strlen(from), 1});
     if (to->characters) for (u16* at = to->characters.get(); (*at = static_cast<u8>(*from)) != 0; ++at) ++from;
     return to;
 }
@@ -159,6 +154,9 @@ x32::Rep rows[] = {
     MENU_ROW(0x795C10, weightOf),
     MENU_ROW(0x4C5E60, widen),
 };
+extern "C" const x32::Fn k3a_004C5720 = (game::entryOf<x32::CC_THISCALL, &destroyPart>()); extern "C" void k3_004C5720(x32::Cpu& c) { k3a_004C5720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C5E60 = (game::entryOf<x32::CC_THISCALL, &widen>()); extern "C" void k3_004C5E60(x32::Cpu& c) { k3a_004C5E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FD6F0 = (game::entryOf<x32::CC_THISCALL, &copyPart>()); extern "C" void k3_005FD6F0(x32::Cpu& c) { k3a_005FD6F0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu

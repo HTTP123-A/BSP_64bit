@@ -23,9 +23,9 @@ TextureResourceBase* function_B199E0(TextureResourceBase* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xB18EA0, "lanec_effects", "function_B18EA0", GAME_STDCALL(function_B18EA0)},
-    {0xB199D0, "lanec_effects", "function_B199D0", GAME_STDCALL(function_B199D0)},
-    {0xB199E0, "lanec_effects", "function_B199E0", GAME_MEMBER(function_B199E0)},
+    {EXE_ROW(fn::effects::function_B18EA0), "lanec_effects", "function_B18EA0", GAME_STDCALL(function_B18EA0)},
+    {EXE_ROW(fn::effects::function_B199D0), "lanec_effects", "function_B199D0", GAME_STDCALL(function_B199D0)},
+    {EXE_ROW(fn::effects::function_B199E0), "lanec_effects", "function_B199E0", GAME_MEMBER(function_B199E0)},
 };
 const bool installed = install(rows);
 }  // namespace

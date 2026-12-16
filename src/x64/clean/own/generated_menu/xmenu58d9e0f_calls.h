@@ -5,19 +5,19 @@
 #include "xmenu58d9e0f_types.h"
 
 namespace game::xmenu58d9e0f {
-constexpr u32 kText_Icon = 0xCED1BC;   // "_Icon"
-constexpr u32 kText_mission_mapflag = 0xCEFB90;   // "mission_mapflag_"
-constexpr u32 kText_mission_mappoint = 0xCEFBA4;   // "mission_mappoint_"
-inline Ref<Object_5>& g_E198AC = global<Ref<Object_5>>(0xE198AC);
+constexpr u32 kText_Icon = game::exe::var::text::Icon;   // "_Icon"
+constexpr u32 kText_mission_mapflag = game::exe::var::text::mission_mapflag;   // "mission_mapflag_"
+constexpr u32 kText_mission_mappoint = game::exe::var::text::mission_mappoint;   // "mission_mappoint_"
+inline Ref<Object_5>& g_E198AC = global<Ref<Object_5>>(game::exe::var::menus::main);
 namespace exe {
-inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return call<s32>(0xAA7DC0, self, {a1}); }
-inline s32 function_AA83F0(Word self) { return callVia<s32>(k3_00AA83F0, 0xAA83F0, self); }
-inline GuiWidget* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiWidget*>(0xAAB4C0, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(0x4261A0, self, {a1, a2}); }
-inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(0x4263B0, self, {a1, a2}); }
-inline s32 function_43DB60(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x43DB60, self, {a1, a2, a3, a4}); }
-inline s32 function_43DCA0(Word self, Word a1) { return call<s32>(0x43DCA0, self, {a1}); }
+inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setLocalPlace, self, {a1}); }
+inline s32 function_AA83F0(Word self) { return callVia<s32>(k3_00AA83F0, game::exe::fn::network::fn_AA83F0, self); }
+inline GuiWidget* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiWidget*>(game::exe::fn::widget::clone, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
+inline s32 function_43DB60(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::addPowerUpIcon, self, {a1, a2, a3, a4}); }
+inline s32 function_43DCA0(Word self, Word a1) { return callVia<s32>(k3_0043DCA0, game::exe::fn::other::fn_43DCA0, self, {a1}); }
 }
 }

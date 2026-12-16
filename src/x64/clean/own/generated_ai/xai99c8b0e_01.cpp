@@ -55,13 +55,13 @@ void PilotBot_ShapeTerrainBand(PilotBot* self, s32 arg1, float x2, float x3, flo
     if (arg1 == 0) {
         x_264 = self->field_264;
         value3 = 0;
-        value2 = 0x3eb33333;
+        value2 = floatBits(0.35f);
         value = 0x3f800000;
     }
     else {
         x_264 = 1.3f;
         value3 = 0x3f800000;
-        value2 = 0x3fd9999a;
+        value2 = floatBits(1.7f);
         value = 0;
     }
     local = exe::Math_InterpolateClamped(x_264, value3, value2, value, local2);
@@ -93,7 +93,7 @@ void PilotBot_ShapeTerrainBand(PilotBot* self, s32 arg1, float x2, float x3, flo
                 local = levelFlightSpeed + 2e+01f;
                 const s32 local4 = bitsOf(local);
                 local = planeClass_2F8->topSpeed * 1.8f;
-                const float interpolateClamped = exe::Math_InterpolateClamped(0x3e99999a, local, 0x3f333333, local4, x);
+                const float interpolateClamped = exe::Math_InterpolateClamped(s32(floatBits(0.3f)), local, s32(floatBits(0.7f)), local4, x);
                 auto* plane_2F4 = self->plane_2F4.get();
                 local = interpolateClamped;
                 const float local5 = local;
@@ -143,7 +143,7 @@ void PilotBot_ShapeTerrainBand(PilotBot* self, s32 arg1, float x2, float x3, flo
             interpolateClamped2 = 0.3f;
         }
         else {
-            interpolateClamped2 = exe::Math_InterpolateClamped(0, 0x3e99999a, 0x3da3d70a, 0.5f, x);
+            interpolateClamped2 = exe::Math_InterpolateClamped(0, s32(floatBits(0.3f)), s32(floatBits(0.08f)), 0.5f, x);
         }
         local -= interpolateClamped2;
         const float local7 = local;
@@ -153,7 +153,7 @@ void PilotBot_ShapeTerrainBand(PilotBot* self, s32 arg1, float x2, float x3, flo
                 x2 = local + x2;
             }
             else {
-                const float interpolateClamped3 = exe::Math_InterpolateClamped(0, 0x3a83126f, 0x3dcccccd, 0x3f8ccccd, x);
+                const float interpolateClamped3 = exe::Math_InterpolateClamped(0, s32(floatBits(0.001f)), s32(floatBits(0.1f)), s32(floatBits(1.1f)), x);
                 local = interpolateClamped3 * local;
                 x2 = local + x2;
             }
@@ -171,7 +171,7 @@ void PilotBot_ShapeTerrainBand(PilotBot* self, s32 arg1, float x2, float x3, flo
             interpolateClamped4 = 0.3f;
         }
         else {
-            interpolateClamped4 = exe::Math_InterpolateClamped(0, 0x3e99999a, 0x3da3d70a, 0.5f, x);
+            interpolateClamped4 = exe::Math_InterpolateClamped(0, s32(floatBits(0.3f)), s32(floatBits(0.08f)), 0.5f, x);
         }
         local -= interpolateClamped4;
         const float local8 = local;
@@ -181,7 +181,7 @@ void PilotBot_ShapeTerrainBand(PilotBot* self, s32 arg1, float x2, float x3, flo
                 x3 -= local;
             }
             else {
-                const float interpolateClamped5 = exe::Math_InterpolateClamped(0, 0x3a83126f, 0x3dcccccd, 0x3f8ccccd, x);
+                const float interpolateClamped5 = exe::Math_InterpolateClamped(0, s32(floatBits(0.001f)), s32(floatBits(0.1f)), s32(floatBits(1.1f)), x);
                 local = interpolateClamped5 * local;
                 x3 -= local;
             }
@@ -215,21 +215,21 @@ void enter_99D0A0(Cpu& c) {
     word20 = esi;
     esi = ecx;
     if (memory<u32>(esi + 0x2F0) != 0) goto at99D0BC;
-    fpu.push(memory<float>(0xCE3800u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3800));
     esi = word20;
     c.esp = entry + 8; return;
 at99D0BC:
     { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
-    if (!(x0.f[0] > memory<float>(0xD7A218u))) goto at99D0D3;
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218))) goto at99D0D3;
     word1C = x0.u[0];
     goto at99D0E5;
 at99D0D3:
-    { const u32 bits = memory<u32>(0xD7A208u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x1 = {}; x1.u[0] = bits; }
     x1.f[0] -= x0.f[0];
     word1C = x1.u[0];
 at99D0E5:
     fpu.push(part<float>(word1C, 0));
-    fpu.push(memory<double>(0xD7A3A0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A3A0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at99D102;
@@ -240,7 +240,7 @@ at99D0E5:
 at99D102:
     word24 = ebx;
     word28 = edi;
-    enter(c, entry - 0x28, 0x42E740u, 0x99D109u);  // GameTuning_GetSingleton
+    enter(c, entry - 0x28, game::exe::fn::settings::tuning, game::exe::fn::planes::BSP_PilotBot_HeadingDiffCalc + 0x69);  // GameTuning_GetSingleton
     ebx = memory<u32>(esi + 0x2F0);
     { const u32 bits = memory<u32>(ebx + 0xC64); x0 = {}; x0.u[0] = bits; }
     edi = eax;
@@ -265,12 +265,12 @@ at99D140:
 at99D161:
     eax = entry - 0xC;
     word10 = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE380Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE380C); x0 = {}; x0.u[0] = bits; }
     word2C = eax;
     edx = edi + 0x58;
     ecx = entry - 0x1C;
     wordC = x0.u[0];
-    enter(c, entry - 0x2C, 0x415690u, 0x99D186u);  // Math_ClampInPlace
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_Math_ClampInPlace, game::exe::fn::planes::BSP_PilotBot_HeadingDiffCalc + 0xE6);  // Math_ClampInPlace
     fpu.push(part<float>(word1C, 0));
     ecx = memory<u32>(esi + 0x2F4);
     part<float>(word2C, 0) = float(fpu.pop());
@@ -282,22 +282,22 @@ at99D161:
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(0.0);
     part<float>(word3C, 0) = float(fpu.pop());
-    enter(c, entry - 0x3C, 0x419010u, 0x99D1B9u);  // Math_InterpolateClamped
+    enter(c, entry - 0x3C, game::exe::fn::math::rampThroughTwo, game::exe::fn::planes::BSP_PilotBot_HeadingDiffCalc + 0x119);  // Math_InterpolateClamped
     part<float>(word18, 0) = float(fpu.pop());
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx + 0x5C);
     word2C = 0x10u;
     ecx = ebx;
-    enter(c, entry - 0x2C, eax, 0x99D1C8u);
+    enter(c, entry - 0x2C, eax, game::exe::fn::planes::BSP_PilotBot_HeadingDiffCalc + 0x128);
     if (u8(eax) != 0) goto at99D1DB;
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx + 0x5C);
     word2C = 0x16u;
     ecx = ebx;
-    enter(c, entry - 0x2C, eax, 0x99D1D7u);
+    enter(c, entry - 0x2C, eax, game::exe::fn::planes::BSP_PilotBot_HeadingDiffCalc + 0x137);
     if (u8(eax) == 0) goto at99D1F0;
 at99D1DB:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     if (x0.f[0] > part<float>(word18, 0)) goto at99D1F0;
     word18 = x0.u[0];
 at99D1F0:
@@ -322,7 +322,7 @@ at99D1F0:
     esi = memory<u32>(esi + 0x2F4);
     fpu.push(memory<float>(esi + 0x1B0));
     { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
-    { const double left = x0.f[0], right = memory<float>(0xD7A218u); carry = !(left >= right); }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_D7A218); carry = !(left >= right); }
     part<float>(word1C, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x1C8));
     edi = word28;
@@ -351,7 +351,7 @@ at99D1F0:
     part<float>(word8, 0) = float(fpu.pop());
     fpu.push(part<float>(word8, 0));
     std::swap(fpu[0], fpu[1]);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3D40u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D40));
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     part<float>(word8, 0) = float(fpu.pop());
     fpu.push(part<float>(word8, 0));
@@ -360,7 +360,7 @@ at99D1F0:
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     part<float>(wordC, 0) = float(fpu.pop());
     if (carry) goto at99D2E2;
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(wordC, 0);
     arg1 = x0.u[0];
     fpu.push(part<float>(arg1, 0));
@@ -519,17 +519,17 @@ Vec3* function_9A1C30(BotTaskCloseToShip* self, s32 extra, Vec3* to) {
 void enter_9A1C30(Cpu& c) { enterPrivate(c, 1, [&] { return function_9A1C30(incoming<BotTaskCloseToShip*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x99C8B0, "auto_ai", "BotTask_ConstructBaseFromStream", GAME_MEMBER(BotTask_ConstructBaseFromStream)},
-    {0x99CAB0, "auto_ai", "PilotBot_ShapeTerrainBand", GAME_MEMBER(PilotBot_ShapeTerrainBand)},
-    {0x99D060, "auto_ai", "BotTask_SaveBase", GAME_MEMBER(BotTask_SaveBase)},
-    {0x99D0A0, "auto_ai", "PilotBot_HeadingDiffCalc", enter_99D0A0},
-    {0x99EBB0, "auto_ai", "BotTaskFactory_Register", GAME_MEMBER(BotTaskFactory_Register)},
-    {0x99EBE0, "auto_ai", "BotTaskFactory_Unregister", GAME_MEMBER(BotTaskFactory_Unregister)},
-    {0x9A17D0, "auto_ai", "PilotBot_UpdateAvoidance", GAME_MEMBER(PilotBot_UpdateAvoidance)},
-    {0x9A1A20, "auto_ai", "BotTask_CommandedHeading", GAME_MEMBER(BotTask_CommandedHeading)},
-    {0x9A1A90, "auto_ai", "BotTask_DescribeAvoidFlags", GAME_MEMBER(BotTask_DescribeAvoidFlags)},
-    {0x9A1BF0, "auto_ai", "BotApproachCloseToShip_Destruct", GAME_MEMBER(BotApproachCloseToShip_Destruct)},
-    {0x9A1C30, "auto_ai", "function_9A1C30", enter_9A1C30},
+    {EXE_ROW(fn::ai::BSP_BotTask_ConstructBaseFromStream), "auto_ai", "BotTask_ConstructBaseFromStream", GAME_MEMBER(BotTask_ConstructBaseFromStream)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_ShapeTerrainBand), "auto_ai", "PilotBot_ShapeTerrainBand", GAME_MEMBER(PilotBot_ShapeTerrainBand)},
+    {EXE_ROW(fn::ai::BSP_BotTask_SaveBase), "auto_ai", "BotTask_SaveBase", GAME_MEMBER(BotTask_SaveBase)},
+    {s32(game::exe::fn::planes::BSP_PilotBot_HeadingDiffCalc), "auto_ai", "PilotBot_HeadingDiffCalc", enter_99D0A0},
+    {EXE_ROW(fn::ai::BSP_BotTaskFactory_Register), "auto_ai", "BotTaskFactory_Register", GAME_MEMBER(BotTaskFactory_Register)},
+    {EXE_ROW(fn::ai::BSP_BotTaskFactory_Unregister), "auto_ai", "BotTaskFactory_Unregister", GAME_MEMBER(BotTaskFactory_Unregister)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_UpdateAvoidance), "auto_ai", "PilotBot_UpdateAvoidance", GAME_MEMBER(PilotBot_UpdateAvoidance)},
+    {EXE_ROW(fn::ai::BSP_BotTask_CommandedHeading), "auto_ai", "BotTask_CommandedHeading", GAME_MEMBER(BotTask_CommandedHeading)},
+    {EXE_ROW(fn::ai::BSP_BotTask_DescribeAvoidFlags), "auto_ai", "BotTask_DescribeAvoidFlags", GAME_MEMBER(BotTask_DescribeAvoidFlags)},
+    {EXE_ROW(fn::ai::BotApproachCloseToShip_Destruct), "auto_ai", "BotApproachCloseToShip_Destruct", GAME_MEMBER(BotApproachCloseToShip_Destruct)},
+    {s32(game::exe::fn::AI::fn_9A1C30), "auto_ai", "function_9A1C30", enter_9A1C30},
 };
 extern "C" const x32::Fn k3a_0099C8B0 = GAME_MEMBER(BotTask_ConstructBaseFromStream); extern "C" void k3_0099C8B0(x32::Cpu& c) { k3a_0099C8B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099D060 = GAME_MEMBER(BotTask_SaveBase); extern "C" void k3_0099D060(x32::Cpu& c) { k3a_0099D060(c); }   // K3 direct target

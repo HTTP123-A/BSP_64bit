@@ -8,7 +8,7 @@ namespace {
 // 8E8EA0
 // to polish: block left with break
 Object_2* function_8E8EA0(Length_error_std* self, Object_2* object, u32 arg2, Object_3* object2, Object_4* object3) {
-    if (self->field_8 >= 0x115B1E4u) {
+    if (self->field_8 >= game::exe::var::rsrc::rsrc_115B1E4) {
         CharacterString characterString{};
         characterString.field_18 = 15;
         characterString.field_14 = 0;
@@ -18,7 +18,7 @@ Object_2* function_8E8EA0(Length_error_std* self, Object_2* object, u32 arg2, Ob
         Logic_error_std& logic_error_std = logic_error_std_.part;
         exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_length_error_std;
-        exe::throwException(&logic_error_std, 0xd83f98);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     }
     auto* child_4 = self->field_4.get();
     auto* buyNode = exe::STL_PowerupClassMap_BuyNode(child_4, object2, child_4, object3, 0);
@@ -385,7 +385,7 @@ void CommandBuildingPowerupBinding_InitFromProperties(CommandBuildingPowerupBind
             characters = string2.characters.get();
             length2 = string2.length;
             if (characters) {
-                const s32 strstr = exe::strstr(characters, 0xcf5980);
+                const s32 strstr = exe::strstr(characters, s32(game::exe::var::rdata::rdata_CF5980));
                 if (strstr != 0 && strstr - s32(addressOf(characters)) > 0) {
                     if (length2 == 0) {
                         characters2 = nullptr;
@@ -410,7 +410,7 @@ void CommandBuildingPowerupBinding_InitFromProperties(CommandBuildingPowerupBind
                                     else {
                                         value2 = 0;
                                     }
-                                    value3 = exe::strcspn(string2.characters.get() + value2, 0xd16288) + value2;
+                                    value3 = exe::strcspn(string2.characters.get() + value2, s32(game::exe::var::rdata::rdata_D16288)) + value2;
                                     if (value3 == length2) value3 = -1;
                                 }
                             } while (false);
@@ -464,15 +464,15 @@ void CommandBuildingPowerupBinding_InitFromProperties(CommandBuildingPowerupBind
 s32 SceneTokenizer_DecodeQuotedStringFragment(SceneTokenizer* self) {
     if (!self) {
         g_F88C50 = addressOf(self);
-        return 0xf88c50;
+        return s32(game::exe::var::data::data_F88C50);
     }
     s32 base = self->base;
     Object_31* object{};
     if (u8(base) == 0) {
-        object = pointer<Object_31>(0xF88C50);
+        object = pointer<Object_31>(game::exe::var::data::data_F88C50);
     }
     else {
-        object = pointer<Object_31>(0xF88C50);
+        object = pointer<Object_31>(game::exe::var::data::data_F88C50);
         do {
             if (u8(base) == 92) {
                 const s32 value = s8(self->field_1);
@@ -499,7 +499,7 @@ s32 SceneTokenizer_DecodeQuotedStringFragment(SceneTokenizer* self) {
         } while (u8(base) != 0);
     }
     object->field_0 = 0;
-    return 0xf88c50;
+    return s32(game::exe::var::data::data_F88C50);
 }
 
 // 8EEF30
@@ -550,18 +550,18 @@ void function_8EEF30(Object_32* self, s32 extra, Object_32* object, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x8E8EA0, "auto_scene", "function_8E8EA0", GAME_MEMBER(function_8E8EA0)},
-    {0x8E9810, "auto_scene", "function_8E9810", GAME_MEMBER(function_8E9810)},
-    {0x8E9A70, "auto_scene", "CommandBuildingPowerupBinding_Destruct", GAME_MEMBER(CommandBuildingPowerupBinding_Destruct)},
-    {0x8EA780, "auto_scene", "function_8EA780", GAME_MEMBER(function_8EA780)},
-    {0x8EB4A0, "auto_scene", "PowerupClassMap_LookupOrInsert", GAME_MEMBER(PowerupClassMap_LookupOrInsert)},
-    {0x8EB710, "auto_scene", "PowerUpManager_BroadcastCommandBuildingBindings", GAME_STDCALL(PowerUpManager_BroadcastCommandBuildingBindings)},
-    {0x8EC420, "auto_scene", "function_8EC420", GAME_MEMBER(function_8EC420)},
-    {0x8EC460, "auto_scene", "PowerupRandomNameMap_LookupOrInsert", GAME_MEMBER(PowerupRandomNameMap_LookupOrInsert)},
-    {0x8ED4B0, "auto_scene", "CommandBuildingPowerupBinding_GrantToOwner", GAME_MEMBER(CommandBuildingPowerupBinding_GrantToOwner)},
-    {0x8ED720, "auto_scene", "CommandBuildingPowerupBinding_InitFromProperties", GAME_MEMBER(CommandBuildingPowerupBinding_InitFromProperties)},
-    {0x8EE670, "auto_scene", "SceneTokenizer_DecodeQuotedStringFragment", GAME_MEMBER(SceneTokenizer_DecodeQuotedStringFragment)},
-    {0x8EEF30, "auto_scene", "function_8EEF30", GAME_REGISTERS(function_8EEF30)},
+    {EXE_ROW(fn::scene::fn_8E8EA0), "auto_scene", "function_8E8EA0", GAME_MEMBER(function_8E8EA0)},
+    {EXE_ROW(fn::scene::fn_8E9810), "auto_scene", "function_8E9810", GAME_MEMBER(function_8E9810)},
+    {EXE_ROW(fn::camera::BSP_CommandBuildingPowerupBinding_Destruct), "auto_scene", "CommandBuildingPowerupBinding_Destruct", GAME_MEMBER(CommandBuildingPowerupBinding_Destruct)},
+    {EXE_ROW(fn::scene::fn_8EA780), "auto_scene", "function_8EA780", GAME_MEMBER(function_8EA780)},
+    {EXE_ROW(fn::other::BSP_PowerupClassMap_LookupOrInsert), "auto_scene", "PowerupClassMap_LookupOrInsert", GAME_MEMBER(PowerupClassMap_LookupOrInsert)},
+    {EXE_ROW(fn::camera::BSP_PowerUpManager_BroadcastCommandBuildingBindi), "auto_scene", "PowerUpManager_BroadcastCommandBuildingBindings", GAME_STDCALL(PowerUpManager_BroadcastCommandBuildingBindings)},
+    {EXE_ROW(fn::scene::fn_8EC420), "auto_scene", "function_8EC420", GAME_MEMBER(function_8EC420)},
+    {EXE_ROW(fn::mission::variantsOf), "auto_scene", "PowerupRandomNameMap_LookupOrInsert", GAME_MEMBER(PowerupRandomNameMap_LookupOrInsert)},
+    {EXE_ROW(fn::units::grantPowerUp), "auto_scene", "CommandBuildingPowerupBinding_GrantToOwner", GAME_MEMBER(CommandBuildingPowerupBinding_GrantToOwner)},
+    {EXE_ROW(fn::camera::BSP_CommandBuildingPowerupBinding_InitFromProper), "auto_scene", "CommandBuildingPowerupBinding_InitFromProperties", GAME_MEMBER(CommandBuildingPowerupBinding_InitFromProperties)},
+    {EXE_ROW(fn::scene::SceneTokenizer_DecodeQuotedStringFragment), "auto_scene", "SceneTokenizer_DecodeQuotedStringFragment", GAME_MEMBER(SceneTokenizer_DecodeQuotedStringFragment)},
+    {EXE_ROW(fn::scene::function_8EEF30), "auto_scene", "function_8EEF30", GAME_REGISTERS(function_8EEF30)},
 };
 extern "C" const x32::Fn k3a_008E8EA0 = GAME_MEMBER(function_8E8EA0); extern "C" void k3_008E8EA0(x32::Cpu& c) { k3a_008E8EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E9810 = GAME_MEMBER(function_8E9810); extern "C" void k3_008E9810(x32::Cpu& c) { k3a_008E9810(c); }   // K3 direct target

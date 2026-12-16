@@ -51,7 +51,7 @@ UpVal *luaF_newupval (lua_State *L) {
 
 UpVal *luaF_findupval (lua_State *L, StkId level) {
   global_State *g = G(L);
-  GCObject * P32 *pp = &L->openupval;
+  P32P(GCObject) *pp = &L->openupval;
   UpVal *p;
   UpVal *uv;
   while ((p = ngcotouv(*pp)) != NULL && p->v >= level) {
@@ -139,11 +139,11 @@ Proto *luaF_newproto (lua_State *L) {
 
 void luaF_freeproto (lua_State *L, Proto *f) {
   luaM_freearray(L, f->code, f->sizecode, Instruction);
-  luaM_freearray(L, f->p, f->sizep, Proto * P32);
+  luaM_freearray(L, f->p, f->sizep, P32P(Proto));
   luaM_freearray(L, f->k, f->sizek, TValue);
   luaM_freearray(L, f->lineinfo, f->sizelineinfo, int);
   luaM_freearray(L, f->locvars, f->sizelocvars, struct LocVar);
-  luaM_freearray(L, f->upvalues, f->sizeupvalues, TString * P32);
+  luaM_freearray(L, f->upvalues, f->sizeupvalues, P32P(TString));
   luaM_free(L, f);
 }
 

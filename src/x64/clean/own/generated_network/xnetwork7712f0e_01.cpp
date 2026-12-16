@@ -371,17 +371,17 @@ void enter_771990(Cpu& c) { enterPrivate(c, 2, [&] { return Session_SwapSlotRequ
 void enter_771AC0(Cpu& c) { enterPrivate(c, 2, [&] { return Session_SwapSlotAccept(incoming<Session*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<MultiGameLobby*>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x7712F0, "auto_network", "Session_ClientEnterPlay", GAME_MEMBER(Session_ClientEnterPlay)},
-    {0x7713A0, "auto_network", "Session_UpdateStartGate", GAME_MEMBER(Session_UpdateStartGate)},
-    {0x7717A0, "auto_network", "Session_HostRefreshScene", GAME_MEMBER(Session_HostRefreshScene)},
-    {0x7718F0, "auto_network", "Session_RequestSelectPlayer", GAME_MEMBER(Session_RequestSelectPlayer)},
-    {0x771990, "auto_network", "Session_SwapSlotRequest", enter_771990},
-    {0x771AC0, "auto_network", "Session_SwapSlotAccept", enter_771AC0},
-    {0x771CC0, "auto_network", "Session_SwapSlotRefuse", GAME_MEMBER(Session_SwapSlotRefuse)},
-    {0x771DD0, "auto_network", "Session_RequestPlayerReady", GAME_MEMBER(Session_RequestPlayerReady)},
-    {0x771E80, "auto_network", "Session_RequestSlotAiEnable", GAME_MEMBER(Session_RequestSlotAiEnable)},
-    {0x771F20, "auto_network", "Session_RequestPlayerSurrender", GAME_MEMBER(Session_RequestPlayerSurrender)},
-    {0x771FC0, "auto_network", "Session_ReceiveLetsPlay", GAME_MEMBER(Session_ReceiveLetsPlay)},
+    {EXE_ROW(fn::network::BSP_Session_ClientEnterPlay), "auto_network", "Session_ClientEnterPlay", GAME_MEMBER(Session_ClientEnterPlay)},
+    {EXE_ROW(fn::network::Session_UpdateStartGate), "auto_network", "Session_UpdateStartGate", GAME_MEMBER(Session_UpdateStartGate)},
+    {EXE_ROW(fn::network::BSP_Session_HostRefreshScene), "auto_network", "Session_HostRefreshScene", GAME_MEMBER(Session_HostRefreshScene)},
+    {EXE_ROW(fn::network::BSP_Session_RequestSelectPlayer), "auto_network", "Session_RequestSelectPlayer", GAME_MEMBER(Session_RequestSelectPlayer)},
+    {s32(game::exe::fn::network::BSP_Session_SwapSlotRequest), "auto_network", "Session_SwapSlotRequest", enter_771990},
+    {s32(game::exe::fn::network::BSP_Session_SwapSlotAccept), "auto_network", "Session_SwapSlotAccept", enter_771AC0},
+    {EXE_ROW(fn::network::BSP_Session_SwapSlotRefuse), "auto_network", "Session_SwapSlotRefuse", GAME_MEMBER(Session_SwapSlotRefuse)},
+    {EXE_ROW(fn::network::BSP_Session_RequestPlayerReady), "auto_network", "Session_RequestPlayerReady", GAME_MEMBER(Session_RequestPlayerReady)},
+    {EXE_ROW(fn::network::BSP_Session_RequestSlotAiEnable), "auto_network", "Session_RequestSlotAiEnable", GAME_MEMBER(Session_RequestSlotAiEnable)},
+    {EXE_ROW(fn::render::BSP_Session_RequestPlayerSurrender), "auto_network", "Session_RequestPlayerSurrender", GAME_MEMBER(Session_RequestPlayerSurrender)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveLetsPlay), "auto_network", "Session_ReceiveLetsPlay", GAME_MEMBER(Session_ReceiveLetsPlay)},
 };
 extern "C" const x32::Fn k3a_007712F0 = GAME_MEMBER(Session_ClientEnterPlay); extern "C" void k3_007712F0(x32::Cpu& c) { k3a_007712F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007717A0 = GAME_MEMBER(Session_HostRefreshScene); extern "C" void k3_007717A0(x32::Cpu& c) { k3a_007717A0(c); }   // K3 direct target

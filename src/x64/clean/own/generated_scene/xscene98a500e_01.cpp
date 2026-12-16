@@ -301,14 +301,14 @@ void enter_98E4E0(Cpu& c) {
     ebp = ecx;
     ebx = memory<u32>(ebp + 0x38);
     { const u32 result = u32(ebx); zero = result == 0; }
-    memory<u32>(ebp) = 0xD1D214u;
+    memory<u32>(ebp) = game::exe::var::rdata::rdata_D1D214;
     if (zero) goto at98E545;
     word10 = edi;
     edi = memory<u32>(ebx);
     if (edi == 0) goto at98E53B;
     word14 = 0;
     ecx = entry - 4;
-    enter(c, entry - 0x14, 0xBF5993u, 0x98E505u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_BF5993, game::exe::fn::scene::fn_98E4E0 + 0x25);
     eax = memory<u32>(edi + 4);
     { const u32 result = u32(eax); carry = false; zero = result == 0; }
     if (carry || zero) goto at98E517;
@@ -323,18 +323,18 @@ at98E517:
     esi = ~esi;
     ecx = entry - 4;
     esi &= edi;
-    enter(c, entry - 0x14, 0xBF59B4u, 0x98E52Cu);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_BF59B4, game::exe::fn::scene::fn_98E4E0 + 0x4C);
     if (esi == 0) goto at98E53A;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax);
     word18 = 1;
     ecx = esi;
-    enter(c, entry - 0x18, edx, 0x98E53Au);
+    enter(c, entry - 0x18, edx, game::exe::fn::scene::fn_98E4E0 + 0x5A);
 at98E53A:
     esi = word14;
 at98E53B:
     word14 = ebx;
-    enter(c, entry - 0x14, 0xBF65ACu, 0x98E541u);  // _free
+    enter(c, entry - 0x14, game::exe::fn::ship::deleteSlot, game::exe::fn::scene::fn_98E4E0 + 0x61);  // _free
     edi = word10;
 at98E545:
     ecx = ebp + 4;
@@ -345,9 +345,9 @@ atBF5F19:
     word4 = esi;
     esi = ecx;
     word8 = memory<u32>(esi);
-    enter(c, entry - 8, 0xBF62C9u, 0xBF5F23u);
+    enter(c, entry - 8, game::exe::fn::other::fn_BF62C9, game::exe::fn::other::fn_BF5EC3 + 0x60);
     wordC = memory<u32>(esi);
-    enter(c, entry - 0xC, 0xBF65ACu, 0xBF5F2Au);  // _free
+    enter(c, entry - 0xC, game::exe::fn::ship::deleteSlot, game::exe::fn::other::fn_BF5EC3 + 0x67);  // _free
     ecx = wordC;
     ecx = word8;
     esi = word4;
@@ -365,18 +365,18 @@ s32 function_98E5A0(StdBasicStreambuf* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x98A500, "auto_scene", "SpatialIndex_DetachNode", GAME_MEMBER(SpatialIndex_DetachNode)},
-    {0x98A920, "auto_scene", "SpatialNode_SetLocalBounds", GAME_MEMBER(SpatialNode_SetLocalBounds)},
-    {0x98B130, "auto_scene", "SpatialIndex_NearestUnitOnSegment", GAME_MEMBER(SpatialIndex_NearestUnitOnSegment)},
-    {0x98B530, "auto_scene", "SpatialNode_MergeChildBounds", GAME_MEMBER(SpatialNode_MergeChildBounds)},
-    {0x98B920, "auto_scene", "SpatialNode_AttachAsChild", GAME_MEMBER(SpatialNode_AttachAsChild)},
-    {0x98BA10, "auto_scene", "SpatialIndex_AttachNode", GAME_MEMBER(SpatialIndex_AttachNode)},
-    {0x98DF50, "auto_scene", "function_98DF50", GAME_MEMBER(function_98DF50)},
-    {0x98E210, "auto_scene", "function_98E210", GAME_MEMBER(function_98E210)},
-    {0x98E250, "auto_scene", "function_98E250", GAME_MEMBER(function_98E250)},
-    {0x98E4E0, "auto_scene", "sub_98E4E0", enter_98E4E0},
-    {0x98E560, "auto_scene", "function_98E560", GAME_STDCALL(function_98E560)},
-    {0x98E5A0, "auto_scene", "function_98E5A0", GAME_MEMBER(function_98E5A0)},
+    {EXE_ROW(fn::other::BSP_SpatialIndex_DetachNode), "auto_scene", "SpatialIndex_DetachNode", GAME_MEMBER(SpatialIndex_DetachNode)},
+    {EXE_ROW(fn::physics::setLocalBox), "auto_scene", "SpatialNode_SetLocalBounds", GAME_MEMBER(SpatialNode_SetLocalBounds)},
+    {EXE_ROW(fn::hit::nearestUnitOnLine), "auto_scene", "SpatialIndex_NearestUnitOnSegment", GAME_MEMBER(SpatialIndex_NearestUnitOnSegment)},
+    {EXE_ROW(fn::other::BSP_SpatialNode_MergeChildBounds), "auto_scene", "SpatialNode_MergeChildBounds", GAME_MEMBER(SpatialNode_MergeChildBounds)},
+    {EXE_ROW(fn::other::BSP_SpatialNode_AttachAsChild), "auto_scene", "SpatialNode_AttachAsChild", GAME_MEMBER(SpatialNode_AttachAsChild)},
+    {EXE_ROW(fn::physics::putInTree), "auto_scene", "SpatialIndex_AttachNode", GAME_MEMBER(SpatialIndex_AttachNode)},
+    {EXE_ROW(fn::scene::function_98DF50), "auto_scene", "function_98DF50", GAME_MEMBER(function_98DF50)},
+    {EXE_ROW(fn::scene::fn_98E210), "auto_scene", "function_98E210", GAME_MEMBER(function_98E210)},
+    {EXE_ROW(fn::scene::fn_98E250), "auto_scene", "function_98E250", GAME_MEMBER(function_98E250)},
+    {s32(game::exe::fn::scene::fn_98E4E0), "auto_scene", "sub_98E4E0", enter_98E4E0},
+    {EXE_ROW(fn::scene::function_98E560), "auto_scene", "function_98E560", GAME_STDCALL(function_98E560)},
+    {EXE_ROW(fn::scene::function_98E5A0), "auto_scene", "function_98E5A0", GAME_MEMBER(function_98E5A0)},
 };
 extern "C" const x32::Fn k3a_0098A500 = GAME_MEMBER(SpatialIndex_DetachNode); extern "C" void k3_0098A500(x32::Cpu& c) { k3a_0098A500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098B130 = GAME_MEMBER(SpatialIndex_NearestUnitOnSegment); extern "C" void k3_0098B130(x32::Cpu& c) { k3a_0098B130(c); }   // K3 direct target

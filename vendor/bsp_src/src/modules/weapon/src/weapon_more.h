@@ -9,18 +9,18 @@
 namespace weapon {
 
 enum : u32 {
-    X_CRT_INVALID_PARAM = 0xBF6713,       // _invalid_parameter_noinfo (vector at() ngoai bien) - exe khong tro ve
-    X_PARTICLE_LOCK_GET = 0x72B740,       // cdecl() -> eax = singleton; [eax+4] = CRITICAL_SECTION* (co the 0)
-    X_NODE_PREPEND_CHILD = 0xB6E010,      // thiscall(node, child), ret 4
-    X_VEC12_AT = 0x4181A0,                // thiscall(vec, idx), ret 4 -> eax = &begin[idx] (phan tu 12 byte)
-    IAT_ENTER_CS = 0xCE2218,              // [IAT] stdcall(cs)  (EnterCriticalSection)
-    IAT_LEAVE_CS = 0xCE2210,              // [IAT] stdcall(cs)
-    IAT_INTERLOCKED_INC = 0xCE221C,       // [IAT] stdcall(long*) -> eax
-    IAT_INTERLOCKED_DEC = 0xCE2220,       // [IAT] stdcall(long*) -> eax
-    G_MOD_ON = 0xE0C978,                  // byte: bat modifier
-    G_MODS = 0xF88C30,                    // con tro bang modifier
-    G_IDENTITY_M44 = 0xE1AE30,            // 16 float ma tran don vi
-    G_PLAYER_UNIT = 0xE188D8,             // con tro don vi nguoi choi
+    X_CRT_INVALID_PARAM = ::game::exe::fn::crt::invalidParameter,       // _invalid_parameter_noinfo (vector at() ngoai bien) - exe khong tro ve
+    X_PARTICLE_LOCK_GET = ::game::exe::fn::effect::lockOwner,       // cdecl() -> eax = singleton; [eax+4] = CRITICAL_SECTION* (co the 0)
+    X_NODE_PREPEND_CHILD = ::game::exe::fn::node::addChild,      // thiscall(node, child), ret 4
+    X_VEC12_AT = ::game::exe::fn::weapons::fn_4181A0,                // thiscall(vec, idx), ret 4 -> eax = &begin[idx] (phan tu 12 byte)
+    IAT_ENTER_CS = ::game::exe::var::imports::enterCriticalSection,              // [IAT] stdcall(cs)  (EnterCriticalSection)
+    IAT_LEAVE_CS = ::game::exe::var::imports::leaveCriticalSection,              // [IAT] stdcall(cs)
+    IAT_INTERLOCKED_INC = ::game::exe::var::imports::interlockedIncrement,       // [IAT] stdcall(long*) -> eax
+    IAT_INTERLOCKED_DEC = ::game::exe::var::imports::interlockedDecrement,       // [IAT] stdcall(long*) -> eax
+    G_MOD_ON = ::game::exe::var::modifiersOn,                  // byte: bat modifier
+    G_MODS = ::game::exe::var::modifiers,                    // con tro bang modifier
+    G_IDENTITY_M44 = ::game::exe::var::data::data_E1AE30,            // 16 float ma tran don vi
+    G_PLAYER_UNIT = ::game::exe::var::playerObject,             // con tro don vi nguoi choi
 };
 
 // std::vector<T*>::operator[] co kiem bien (0x728110 va inline): begin = [v+4], end = [v+8].
@@ -108,19 +108,19 @@ inline void gun_set_barrel_reload_timer_72cf00(E& e, u32 gun, u32 idx, float t, 
 //  - vong dan [440h]/[444h] (bit 1 = co vet), tao dan qua vt[1E0h] (huong) + CreateProjectile 0x72BF10
 //    (cls[CCh] > 1: chum CCh vien quanh huong, ban kinh cls[D0h]); vt[5Ch](24h) -> message S_T_GUN_FIRE.
 enum : u32 {
-    X_POINTFX_CREATE_WITH_PARENT = 0x8687C0,  // fastcall(ecx = &out, edx = parent node, ref, M*, 1, 0, 0) ret 14h -> eax
-    X_POINTFX_CREATE_FROM_M = 0x868420,       // fastcall(ecx = &out, edx = mgr, ref, M*, 0, 0) ret 10h -> eax
-    X_REFPTR_ASSIGN_G = 0x4845D0,             // thiscall(slot, src*), ret 4
-    X_GUNFX_SET_MIX = 0x72AA10,               // thiscall(fx, float), ret 4
-    X_POINTFX_SET_REL_MATRIX = 0x72AA80,      // thiscall(fx, M*), ret 4
-    X_GUN_START_LOOPED_FX = 0x732210,         // thiscall(eff, gun), ret 4
-    X_GUN_STOP_LOOPED_FX = 0x731EF0,          // thiscall(eff, gun), ret 4
-    X_GAME_SETTINGS = 0x424C40,               // () -> eax
-    X_GUNCLASS_VALUE_FOR_KIND = 0x836EB0,     // thiscall(settings, unit), ret 4 -> st0
-    X_TARGET_ADD_SHAKE = 0x42C3D0,            // thiscall(cam, float), ret 4
-    X_MATRIX_LOOK_AT = 0xB63F10,              // fastcall(ecx = &outM, edx = &eye, dir*, up.x, up.y, up.z) ret 10h
-    X_MATRIX_TRANSPOSE = 0x6FDD00,            // thiscall(M)
-    X_GUN_CREATE_PROJECTILE = 0x72BF10,       // thiscall(gun, a1, shot*, flag), ret 0Ch
+    X_POINTFX_CREATE_WITH_PARENT = ::game::exe::fn::effect::startOnNode,  // fastcall(ecx = &out, edx = parent node, ref, M*, 1, 0, 0) ret 14h -> eax
+    X_POINTFX_CREATE_FROM_M = ::game::exe::fn::effect::startAtMatrix,       // fastcall(ecx = &out, edx = mgr, ref, M*, 0, 0) ret 10h -> eax
+    X_REFPTR_ASSIGN_G = ::game::exe::fn::effect::keepEffect,             // thiscall(slot, src*), ret 4
+    X_GUNFX_SET_MIX = ::game::exe::fn::gunEffectSet::setMix,               // thiscall(fx, float), ret 4
+    X_POINTFX_SET_REL_MATRIX = ::game::exe::fn::effect::moveEffect,      // thiscall(fx, M*), ret 4
+    X_GUN_START_LOOPED_FX = ::game::exe::fn::gun::startFeel,         // thiscall(eff, gun), ret 4
+    X_GUN_STOP_LOOPED_FX = ::game::exe::fn::gun::stopLoopedEffect,          // thiscall(eff, gun), ret 4
+    X_GAME_SETTINGS = ::game::exe::fn::settings::get,               // () -> eax
+    X_GUNCLASS_VALUE_FOR_KIND = ::game::exe::fn::gun::torpedoPauseFor,     // thiscall(settings, unit), ret 4 -> st0
+    X_TARGET_ADD_SHAKE = ::game::exe::fn::effect::shakeCamera,            // thiscall(cam, float), ret 4
+    X_MATRIX_LOOK_AT = ::game::exe::fn::cameraInput::lookAt,              // fastcall(ecx = &outM, edx = &eye, dir*, up.x, up.y, up.z) ret 10h
+    X_MATRIX_TRANSPOSE = ::game::exe::fn::other::BSP_Matrix4x4_TransposeInPlace_006fdd00,            // thiscall(M)
+    X_GUN_CREATE_PROJECTILE = ::game::exe::fn::gun::createShot,       // thiscall(gun, a1, shot*, flag), ret 0Ch
 };
 
 template <class E>
@@ -310,10 +310,10 @@ inline void gun_spawn_shot_and_effects_72f830(E& e, u32 gun, u32 a1, u32 pos, u3
 // Ghi q[28h..34h] = min(tran*max(q[18h]/5, 1), tong theo nhom) va tra min(..., tong tat ca).
 // 12 nhom sung (unit+394h + 12*i: dem / dau danh sach), tam toi da nhom unit+430h[i].
 enum : u32 {
-    X_GUN_COUNT_READY_BARRELS = 0x727D70,   // thiscall(gun, float), ret 4 -> eax
-    X_AMMO_RECORD_ASSIGN = 0x95CF80,        // thiscall(rec, src*), ret 4
-    X_WEAPON_HIT_PROB_RANGE = 0x6EB060,     // thiscall(bulletcls, float r, float x), ret 8 -> st0
-    X_GUN_CAN_BEAR_AT_RANGE = 0x85B7D0,     // thiscall(gun, bulletcls, float yaw, float r), ret 0Ch -> al
+    X_GUN_COUNT_READY_BARRELS = ::game::exe::fn::weapons::BSP_Gun_CountReadyBarrels,   // thiscall(gun, float), ret 4 -> eax
+    X_AMMO_RECORD_ASSIGN = ::game::exe::fn::weapons::ammo_record_assign_0095cf80,        // thiscall(rec, src*), ret 4
+    X_WEAPON_HIT_PROB_RANGE = ::game::exe::fn::weapons::BSP_Weapon_HitProbabilityForRange,     // thiscall(bulletcls, float r, float x), ret 8 -> st0
+    X_GUN_CAN_BEAR_AT_RANGE = ::game::exe::fn::weapons::BSP_Gun_CanBearAtRange,     // thiscall(gun, bulletcls, float yaw, float r), ret 0Ch -> al
 };
 // 0x415690 BSP_Math_ClampInPlace: fastcall(x*, lo*) (hi*)
 template <class E>
@@ -426,16 +426,16 @@ inline float unit_rate_expected_damage_95eb40(E& e, u32 unit, u32 q) {
 //  D) ngoi no cang: quet Recon (vt[5Ch](0Fh)), diem gan nhat trong dt (ban kinh cls[70h]) -> dat vi tri,
 //     HitRecord + Projectile_OnImpact, hieu ung [338h], Kill(1).
 enum : u32 {
-    X_ROCKET_FLIGHT_TIME = 0x809E10,        // thiscall(r, float z), ret 4 -> st0
-    X_MATRIX_SET_FORWARD = 0x42D5E0,        // thiscall(M, V3*), ret 4
-    X_SCENE_INVALIDATE_POSE = 0x42ED50,     // thiscall(ent)
-    X_ENTITY_SET_WORLD_POS = 0x6E8040,      // thiscall(ent, V3*), ret 4
-    X_HITRECORD_RESET = 0x470470,           // thiscall(hr)
-    X_HITRECORD_SET_SHOT = 0x470350,        // thiscall(hr, x), ret 4
-    X_HITRECORD_DESTROY = 0x4704B0,         // thiscall(hr)
-    X_PROJECTILE_ON_IMPACT = 0x84BC60,      // fastcall(ecx = proj, dl = 1, 1, info*, 3, 0xF87574) ret 10h
-    X_MISSION_ENTITY_KILL = 0x926D90,       // thiscall(ent, int), ret 4
-    G_FORCE_PROXIMITY = 0xF874FD,           // byte
+    X_ROCKET_FLIGHT_TIME = ::game::exe::fn::render::BSP_Rocket_FlightTimeToRange,        // thiscall(r, float z), ret 4 -> st0
+    X_MATRIX_SET_FORWARD = ::game::exe::fn::other::BSP_Matrix_SetForwardOrthonormalize,        // thiscall(M, V3*), ret 4
+    X_SCENE_INVALIDATE_POSE = ::game::exe::fn::entity::forgetWorld,     // thiscall(ent)
+    X_ENTITY_SET_WORLD_POS = ::game::exe::fn::other::BSP_Entity_SetWorldPositionDirect,      // thiscall(ent, V3*), ret 4
+    X_HITRECORD_RESET = ::game::exe::fn::hit::reset,           // thiscall(hr)
+    X_HITRECORD_SET_SHOT = ::game::exe::fn::hit::setShot,        // thiscall(hr, x), ret 4
+    X_HITRECORD_DESTROY = ::game::exe::fn::hit::letGo,         // thiscall(hr)
+    X_PROJECTILE_ON_IMPACT = ::game::exe::fn::hit::shotHits,      // fastcall(ecx = proj, dl = 1, 1, info*, 3, 0xF87574) ret 10h
+    X_MISSION_ENTITY_KILL = ::game::exe::fn::entity::remove,       // thiscall(ent, int), ret 4
+    G_FORCE_PROXIMITY = ::game::exe::var::anyHoming,           // byte
 };
 // 0x415550 BSP_Math_MaxFloatByRef: (a > b) ? a : b
 inline float max_by_ref_415550(float a, float b) { return a > b ? a : b; }
@@ -588,7 +588,7 @@ prox:
         e.w32(info + 0x24, e.r32(rp));
         e.w32(info + 0x28, e.r32(rp + 4));
         e.w32(info + 0x2C, e.r32(rp + 8));
-        call_fc(e, X_PROJECTILE_ON_IMPACT, r + 0x310, 1u, {1u, info, 3u, 0xF87574u}, RET_VOID);
+        call_fc(e, X_PROJECTILE_ON_IMPACT, r + 0x310, 1u, {1u, info, 3u, ::game::exe::var::nowhere}, RET_VOID);
         if (e.r32(r + 0x338) != 0) {
             pose_refresh(e, r);
             call_v(e, X_POINTFX_SET_WORLD_POINT, e.r32(r + 0x338), {rp});
@@ -610,28 +610,28 @@ inline void rocket_air_step_80a000(E& e, u32 r, float dt) {
 // + 0x954210, roi theo loai: 1/2 ngam theo huong (0x957BD0 -> cap goc local), 3 ngam dan dao (0x957740 + SolveGravityArc),
 // 4 ngu loi (huong), 5 nhu 3 nhung chi sung kind 9. vt[1E8h](ban) = bat/tat co lenh ban.
 enum : u32 {
-    X_HANDLE_RESOLVE = 0x521E30,           // fastcall(ecx = u16 handle) -> eax
-    X_UNIT_AIM_ACCEPTS_DEVICE = 0x954210,  // thiscall(unit, type, gun), ret 8 -> al
-    X_UNIT_AIM_DIR_FROM_MSG = 0x957BD0,    // fastcall(ecx = unit, edx = gun, x, y, z, yaw, pitch, ent, V3* out) ret 1Ch
-    X_DEVICE_AIM_TO_LOCAL = 0x955830,      // fastcall(ecx = gun, edx = V3* dir, float* a, float* b) ret 8
-    X_REFPTR_ARRAY_AT_GROW = 0x5472D0,     // thiscall(arr, idx), ret 4 -> eax (= &slot)
-    X_UNIT_ROLE_AI_HELD = 0x521E70,        // thiscall(ent, idx), ret 4 -> al
-    X_GUN_RELEASE_PLAYER = 0x729F70,       // thiscall(gun)
-    X_GUN_AIM_IF_FN6 = 0x84C500,           // thiscall(gun, x), ret 4
-    X_UNIT_SET_GUN_AIM_RECORD = 0x859830,  // thiscall(gun, x, y, z, yaw, pitch), ret 14h
-    X_OPERATOR_NEW = 0xBF681B,             // cdecl(size) -> eax
-    X_GUNBOT_AIM_VALUE = 0x8FB520,         // thiscall(bot) -> st0
-    X_GUN_SET_SHOT_COMMAND = 0x72AC20,     // thiscall(gun, cmd*), ret 4
-    X_PARTY_SLOT_AI_HELD = 0x927F10,       // stdcall(slot), ret 4 -> al
-    X_UNIT_IS_LOCAL_ROLE = 0x927F30,       // thiscall(unit, x), ret 4 -> al
-    X_AIM_RESOLVE_RAY = 0x957740,          // fastcall(ecx = unit, edx = V3* p, V3* dir, V3* out, gun) ret 0Ch
-    X_GUN_SOLVE_GRAVITY_ARC = 0x955630,    // da port (fn 20) - goi qua exe de giu do thi goi
-    X_TURNING_GUN_SET_TARGET = 0x85ABA0,   // da port (fn 7)
-    X_GUN_FIRE_WINDOW = 0x7F60A0,          // da port (fn 5)
-    X_TG_FILTER_HEADING = 0x85AB50,        // thiscall(gun, float, float), ret 8 -> st0
-    X_GUN_TORPEDO_SWIM_DEPTH = 0x72C970,   // da port (fn 29)
-    X_TORPEDO_SHOT_CMD_CTOR = 0x7311B0,    // thiscall(cmd, float, float, unit), ret 0Ch -> eax
-    G_TORPEDO_FILTER_ARC = 0xE0B588,       // float (0.785398185)
+    X_HANDLE_RESOLVE = ::game::exe::fn::entity::ofHandle,           // fastcall(ecx = u16 handle) -> eax
+    X_UNIT_AIM_ACCEPTS_DEVICE = ::game::exe::fn::unit::gunAimAcceptsDevice,  // thiscall(unit, type, gun), ret 8 -> al
+    X_UNIT_AIM_DIR_FROM_MSG = ::game::exe::fn::other::fn_957BD0,    // fastcall(ecx = unit, edx = gun, x, y, z, yaw, pitch, ent, V3* out) ret 1Ch
+    X_DEVICE_AIM_TO_LOCAL = ::game::exe::fn::other::BSP_Device_AimDirectionToLocalPair,      // fastcall(ecx = gun, edx = V3* dir, float* a, float* b) ret 8
+    X_REFPTR_ARRAY_AT_GROW = ::game::exe::fn::other::TMPL_RefPtrArray_AtGrow_005472d0,     // thiscall(arr, idx), ret 4 -> eax (= &slot)
+    X_UNIT_ROLE_AI_HELD = ::game::exe::fn::entity::computerHolds,        // thiscall(ent, idx), ret 4 -> al
+    X_GUN_RELEASE_PLAYER = ::game::exe::fn::weapons::BSP_Gun_ReleasePlayerControl,       // thiscall(gun)
+    X_GUN_AIM_IF_FN6 = ::game::exe::fn::weapons::BSP_Gun_ApplyAimMessageIfFunction6,           // thiscall(gun, x), ret 4
+    X_UNIT_SET_GUN_AIM_RECORD = ::game::exe::fn::weapons::BSP_Unit_SetGunAimRecord,  // thiscall(gun, x, y, z, yaw, pitch), ret 14h
+    X_OPERATOR_NEW = ::game::exe::fn::crt::newMemory,             // cdecl(size) -> eax
+    X_GUNBOT_AIM_VALUE = ::game::exe::fn::weapons::fn_8FB520,         // thiscall(bot) -> st0
+    X_GUN_SET_SHOT_COMMAND = ::game::exe::fn::gun::giveOrder,     // thiscall(gun, cmd*), ret 4
+    X_PARTY_SLOT_AI_HELD = ::game::exe::fn::entity::isComputerPlayer,       // stdcall(slot), ret 4 -> al
+    X_UNIT_IS_LOCAL_ROLE = ::game::exe::fn::unit::isLocalPlayersRole,       // thiscall(unit, x), ret 4 -> al
+    X_AIM_RESOLVE_RAY = ::game::exe::fn::other::BSP_Aim_ResolveRayToWorldPoint,          // fastcall(ecx = unit, edx = V3* p, V3* dir, V3* out, gun) ret 0Ch
+    X_GUN_SOLVE_GRAVITY_ARC = ::game::exe::fn::weapons::BSP_Gun_SolveGravityArc,    // da port (fn 20) - goi qua exe de giu do thi goi
+    X_TURNING_GUN_SET_TARGET = ::game::exe::fn::turningGun::orderAngles,   // da port (fn 7)
+    X_GUN_FIRE_WINDOW = ::game::exe::fn::gunPlatform::anglesInFireWindow,          // da port (fn 5)
+    X_TG_FILTER_HEADING = ::game::exe::fn::weapons::BSP_TurningGun_FilterHeadingToTraverse,        // thiscall(gun, float, float), ret 8 -> st0
+    X_GUN_TORPEDO_SWIM_DEPTH = ::game::exe::fn::gun::torpedoDepthFor,   // da port (fn 29)
+    X_TORPEDO_SHOT_CMD_CTOR = ::game::exe::fn::shotOrder::torpedoOrder,    // thiscall(cmd, float, float, unit), ret 0Ch -> eax
+    G_TORPEDO_FILTER_ARC = ::game::exe::var::torpedoYawSearch,       // float (0.785398185)
 };
 template <class E>
 inline float abs_sub_wrapped(float a, float b) { return fabs_bits(sub_wrapped_438b10(a, b)); }
@@ -685,7 +685,7 @@ inline void unit_apply_gun_aim_msg_959c20(E& e, u32 u, u32 msg) {
                 u32 p = call_i(e, X_OPERATOR_NEW, 0, {8u});
                 if (p != 0) {
                     const float v = call_f(e, X_GUNBOT_AIM_VALUE, e.r32(g + 0x394), {});
-                    e.w32(p, 0xCFE4F8);
+                    e.w32(p, ::game::exe::vtable::FlakOrder);
                     e.wf(p + 4, v);
                 }
                 call_v(e, X_GUN_SET_SHOT_COMMAND, g, {p});
@@ -794,26 +794,26 @@ inline void unit_apply_gun_aim_msg_959c20(E& e, u32 u, u32 msg) {
 // Moi chu ky cfg[88h]: cap nhat/xoa ban ghi, roi voi 12 nhom sung: gom ung vien (Recon, sap xep giam dan theo
 // (uu tien bang 0xE19BF8, diem)), them danh sach tu muc tieu lenh / muc tieu chon (khoang cach), gan cho tung sung.
 enum : u32 {
-    X_GLOBAL_CONFIG = 0x432650,             // () -> eax
-    X_GUNNERY_VIS_AGE = 0x862C30,           // thiscall(vis, float), ret 4
-    X_GUNNERY_BRIDGE_APPLY = 0x8624C0,      // thiscall(b, x), ret 4
-    X_GUNNERY_RECORD_UPDATE = 0x862CD0,     // thiscall(rec)
-    X_TREE_ERASE = 0x863BF0,                // thiscall(map, it* out, cont, node), ret 0Ch
-    X_GUNNERY_SCORE = 0x863990,             // thiscall(ai, grp, ent, float* out), ret 0Ch -> al
-    X_ENT_AI_SUPPRESS_GUNNERY = 0x862440,   // thiscall(ent) -> al
-    X_GUNNERY_VIS_TEST = 0x864D90,          // thiscall(vis, ent), ret 4 -> al
-    X_WD_NEWEST_TARGET = 0x71EBF0,          // thiscall(wd) -> eax
-    X_CMDTARGET_RESOLVE = 0x521EA0,         // thiscall(t) -> eax
-    X_ENTLIST_CLEAR = 0x63BCD0,             // thiscall(list)
-    X_ENTLIST_BEGIN = 0x42EE00,             // thiscall(list, it* out), ret 4
-    X_ENTLIST_END = 0x42EDD0,               // thiscall(list, it* out), ret 4
-    X_GUN_IS_TORPEDO_LAUNCHER = 0x5459E0,   // thiscall(gun) -> al
-    X_GUN_MIN_AIR_RANGE = 0x729B90,         // thiscall(gun) -> st0
-    X_GUN_BOT_SLOT_ACCEPTS = 0x729BC0,      // thiscall(gun, ent), ret 4 -> al
-    X_GUN_SET_BOT_FIRE_TARGET = 0x727F10,   // thiscall(gun, ent, bool), ret 8
-    X_GUNNERY_ADD_GUN_TO_RECORD = 0x864CA0, // thiscall(ai, ent, gun), ret 8
-    X_GUN_CLEAR_BOT_FIRE_TARGET = 0x728000, // da port (fn 40)
-    G_GUNNERY_PRIORITY = 0xE19BF8,          // int[12][0x61]
+    X_GLOBAL_CONFIG = ::game::exe::fn::score::settings,             // () -> eax
+    X_GUNNERY_VIS_AGE = ::game::exe::fn::weapons::BSP_UnitGunneryVisibility_Age,           // thiscall(vis, float), ret 4
+    X_GUNNERY_BRIDGE_APPLY = ::game::exe::fn::weapons::BSP_UnitGunneryDirectorBridge_Apply,      // thiscall(b, x), ret 4
+    X_GUNNERY_RECORD_UPDATE = ::game::exe::fn::weapons::BSP_GunneryTargetRecord_Update,     // thiscall(rec)
+    X_TREE_ERASE = ::game::exe::fn::other::STL_Tree_Erase_00863bf0,                // thiscall(map, it* out, cont, node), ret 0Ch
+    X_GUNNERY_SCORE = ::game::exe::fn::weapons::BSP_UnitGunneryAi_ScoreCandidate,             // thiscall(ai, grp, ent, float* out), ret 0Ch -> al
+    X_ENT_AI_SUPPRESS_GUNNERY = ::game::exe::fn::weapons::BSP_Entity_UnitAiSuppressesGunnery,   // thiscall(ent) -> al
+    X_GUNNERY_VIS_TEST = ::game::exe::fn::weapons::BSP_UnitGunneryVisibility_Test,          // thiscall(vis, ent), ret 4 -> al
+    X_WD_NEWEST_TARGET = ::game::exe::fn::weapons::BSP_WeaponDirector_NewestCommandTarget,          // thiscall(wd) -> eax
+    X_CMDTARGET_RESOLVE = ::game::exe::fn::crew::orderedTarget,         // thiscall(t) -> eax
+    X_ENTLIST_CLEAR = ::game::exe::fn::AI::fn_63BCD0,             // thiscall(list)
+    X_ENTLIST_BEGIN = ::game::exe::fn::AI::fn_42EE00,             // thiscall(list, it* out), ret 4
+    X_ENTLIST_END = ::game::exe::fn::AI::fn_42EDD0,               // thiscall(list, it* out), ret 4
+    X_GUN_IS_TORPEDO_LAUNCHER = ::game::exe::fn::weapons::BSP_Gun_IsTorpedoClassLauncher,   // thiscall(gun) -> al
+    X_GUN_MIN_AIR_RANGE = ::game::exe::fn::weapons::BSP_Gun_MinimumAirEngagementRange,         // thiscall(gun) -> st0
+    X_GUN_BOT_SLOT_ACCEPTS = ::game::exe::fn::weapons::BSP_Gun_BotSlotAcceptsTarget,      // thiscall(gun, ent), ret 4 -> al
+    X_GUN_SET_BOT_FIRE_TARGET = ::game::exe::fn::weapons::BSP_Gun_SetBotFireTarget,   // thiscall(gun, ent, bool), ret 8
+    X_GUNNERY_ADD_GUN_TO_RECORD = ::game::exe::fn::weapons::BSP_UnitGunneryAi_AddGunToTargetRecord, // thiscall(ai, ent, gun), ret 8
+    X_GUN_CLEAR_BOT_FIRE_TARGET = ::game::exe::fn::gun::forgetTarget, // da port (fn 40)
+    G_GUNNERY_PRIORITY = ::game::exe::var::targetRanks,          // int[12][0x61]
 };
 // 0x862110: ++iterator cay (MSVC _Tree: [0] trai, [4] cha, [8] phai, byte [15h] = nil). it = {cont, node}.
 template <class E>
@@ -997,11 +997,11 @@ map_done:
 
 // ------------------------------------------------------------------ ham nho (fn 58..69)
 enum : u32 {
-    X_RECON_FILTER_UNDETECTED = 0x803D40,   // fastcall(ecx = recon, edx = ent) -> eax
-    X_DEVCLASS_REGISTRY_GET = 0x441780,     // () -> eax
-    X_DEVCLASS_RESIZE_SLOTS = 0x440180,     // thiscall(reg, n), ret 4
-    G_PILOT_TABLE = 0xF8A30C,               // con tro bang (phan tu 248h)
-    G_FIRING_GUN_REGISTRY = 0xF87294,
+    X_RECON_FILTER_UNDETECTED = ::game::exe::fn::other::BSP_Recon_FilterUndetectedUnit,   // fastcall(ecx = recon, edx = ent) -> eax
+    X_DEVCLASS_REGISTRY_GET = ::game::exe::fn::weapons::BSP_DeviceClassRegistry_GetSingleton,     // () -> eax
+    X_DEVCLASS_RESIZE_SLOTS = ::game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots,     // thiscall(reg, n), ret 4
+    G_PILOT_TABLE = ::game::exe::var::data::data_F8A30C,               // con tro bang (phan tu 248h)
+    G_FIRING_GUN_REGISTRY = ::game::exe::var::data::data_F87294,
 };
 // 0x6E7C40 BSP_Bullet_BulletBlock (thiscall b) -> eax = b ? b + 170h : 0
 inline u32 bullet_block_6e7c40(u32 b) { return b != 0 ? b + 0x170 : 0u; }
@@ -1012,7 +1012,7 @@ template <class E> inline float pilot_aim_throw_mul_999610(E& e, u32 p) {
     return e.rf(e.r32(p + 0x34) * 0x248 + e.r32(G_PILOT_TABLE) + 0x250);
 }
 // 0x9BB9F0 BSP_BotTaskFlikFlak_GetName -> eax = "flikflak" (0xD207B0)
-inline u32 bot_task_flikflak_name_9bb9f0() { return 0xD207B0u; }
+inline u32 bot_task_flikflak_name_9bb9f0() { return ::game::exe::var::text::flikflak; }
 // 0x72BCB0 BSP_GunBot_DefaultSlot24_One -> st0 = 1
 inline float gunbot_default_slot24_72bcb0() { return 1.0f; }
 // 0x71F150 BSP_WeaponDirector_FireTarget (thiscall wd) -> ResolveObject(NewestCommandTarget(wd))
@@ -1044,18 +1044,18 @@ template <class E> inline void weapon_director_set_avoidance_720e50(E& e, u32 wd
 // 0x7B98A0 BSP_FiringGunRegistry_DestructUnwind (thiscall r): [F87294] = 0, vtable r = 0xCE3818
 template <class E> inline void firing_gun_registry_unwind_7b98a0(E& e, u32 r) {
     e.w32(G_FIRING_GUN_REGISTRY, 0);
-    e.w32(r, 0xCE3818);
+    e.w32(r, ::game::exe::vtable::NoTable);
 }
 
 // ------------------------------------------------------------------ ham nho (fn 70..77)
 enum : u32 {
-    X_ENTCMD_ACTIVE_TARGET_DESC = 0x71EB60,  // thiscall(wd) -> eax
-    X_WD_INTERNAL_CLEAR_PRIMARY = 0x720850,  // thiscall(wd, slot), ret 4
-    X_GUNBOT_CONSTRUCT_BASE = 0x72BBD0,      // thiscall(bot, x), ret 4
-    G_GUNBOT_BALLISTIC_DEFAULT = 0xE1999C,
-    X_INPUT_CONTEXTS_PUSH = 0x4D8A50,        // cdecl(game, 7 int) -> eax
-    X_GUN_IS_ARTILLERY_KIND = 0x5459B0,      // thiscall(gun) -> al
-    X_GUNDEV_FUNCTION_IS_8_OR_9 = 0x80F750,  // thiscall(gun) -> al
+    X_ENTCMD_ACTIVE_TARGET_DESC = ::game::exe::fn::planes::orderedTarget,  // thiscall(wd) -> eax
+    X_WD_INTERNAL_CLEAR_PRIMARY = ::game::exe::fn::director::clearQueued,  // thiscall(wd, slot), ret 4
+    X_GUNBOT_CONSTRUCT_BASE = ::game::exe::fn::weapons::BSP_GunBot_ConstructBase,      // thiscall(bot, x), ret 4
+    G_GUNBOT_BALLISTIC_DEFAULT = ::game::exe::var::data::data_E1999C,
+    X_INPUT_CONTEXTS_PUSH = ::game::exe::fn::camera::BSP_GameInputContexts_PushLevel_004d8a50,        // cdecl(game, 7 int) -> eax
+    X_GUN_IS_ARTILLERY_KIND = ::game::exe::fn::gun::isArtillery,      // thiscall(gun) -> al
+    X_GUNDEV_FUNCTION_IS_8_OR_9 = ::game::exe::fn::weapons::BSP_GunDevice_FunctionIs8Or9,  // thiscall(gun) -> al
 };
 // 0x71EDA0 BSP_WeaponDirector_ActiveTargetObject (thiscall wd) -> eax
 template <class E> inline u32 weapon_director_active_target_71eda0(E& e, u32 wd) {
@@ -1077,8 +1077,8 @@ inline u32 gunbot_angle_within_tol_6dee40(float a, float b, float tol) {
 // 0x8FEFD0 BSP_GunBot_ConstructBallisticClass (thiscall bot) -> eax = bot
 template <class E> inline u32 gunbot_construct_ballistic_8fefd0(E& e, u32 bot) {
     call_v(e, X_GUNBOT_CONSTRUCT_BASE, bot, {e.r32(G_GUNBOT_BALLISTIC_DEFAULT)});
-    e.w32(bot, 0xD18238);
-    e.w32(bot + 0x1C, 0xD18220);
+    e.w32(bot, ::game::exe::var::rdata::rdata_D18238);
+    e.w32(bot + 0x1C, ::game::exe::var::rdata::rdata_D18220);
     e.wf(bot + 0x64, 0.0f);
     e.w32(bot + 0x68, 0);
     return bot;
@@ -1110,10 +1110,10 @@ template <class E> inline u8 unit_aim_msg_accepts_device_954210(E& e, u32 unit, 
 
 // ------------------------------------------------------------------ bot bom/ngu loi/ten lua nho (fn 77..80)
 enum : u32 {
-    X_UNIT_REQUEST_ORDNANCE_RELEASE = 0x7BBBA0,  // thiscall(unit)
-    X_BOTTASK_ROCKET_CONSTRUCT = 0x7B6A40,       // thiscall(task, a, b), ret 8 -> eax
-    X_BOTTASK_TORPEDO_SET_STATE = 0x9D3E40,      // thiscall(task, state*), ret 4
-    G_TORPEDO_ENTRY_FLAG = 0xE17BF2,             // byte
+    X_UNIT_REQUEST_ORDNANCE_RELEASE = ::game::exe::fn::planes::releaseOrdnance,  // thiscall(unit)
+    X_BOTTASK_ROCKET_CONSTRUCT = ::game::exe::fn::weapons::BSP_BotTaskRocket_Construct,       // thiscall(task, a, b), ret 8 -> eax
+    X_BOTTASK_TORPEDO_SET_STATE = ::game::exe::fn::network::BotTaskTorpedo_SetState,      // thiscall(task, state*), ret 4
+    G_TORPEDO_ENTRY_FLAG = ::game::exe::var::ai::squadronsStayValue,             // byte
 };
 // 0x9C7FF0 BSP_BotTaskDiveBomb_DumpRemainingRounds (thiscall t): tha het [424h] qua 0x7BBBA0 neu [u+72Ch].vt[38h]();
 // [424h] = 0; tail vt[8] cua trang thai [310h].

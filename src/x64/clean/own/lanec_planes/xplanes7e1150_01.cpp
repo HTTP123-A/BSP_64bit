@@ -1,6 +1,7 @@
 // xplanes7e1150_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes7e1150_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes7e1150 {
 namespace {
@@ -218,7 +219,7 @@ void plane_squadron_follow_leader_pose(BSP* self, s32 extra, u32) {
 char* PlaneSquadron_GetDisplayName(PlaneSquadron* self) {
     if (self->field_358 == 0) {
         if (!(g_F87450 & 1)) {
-            global<u32>(0xF87450) |= 1;
+            global<u32>(game::exe::var::data::data_F87450) |= 1;
             g_F87448.length = 0;
             g_F87448.characters.address = 0;
             exe::function_BF6FF5(kFunction_CDDE70);
@@ -229,14 +230,14 @@ char* PlaneSquadron_GetDisplayName(PlaneSquadron* self) {
         }
         else {
             child_54 = self->field_160.get();
-            if (!child_54) child_54 = pointer<char>(0xF87445);
+            if (!child_54) child_54 = pointer<char>(game::exe::var::data::data_F87445);
         }
         String string2{};
         exe::NativeString_Assign(&string2, child_54);
         String string{};
         exe::NativeString_Assign(&string, kText_x);
         String string6{};
-        auto* assign = exe::NativeString_Assign(&string6, 0xce3a70);
+        auto* assign = exe::NativeString_Assign(&string6, s32(game::exe::var::strings::dot));
         String string3{};
         String string4{};
         String string5{};
@@ -255,7 +256,7 @@ char* PlaneSquadron_GetDisplayName(PlaneSquadron* self) {
         auto* p = self->field_15C == 0 ? self->field_158.get() : self->field_160.get();
         if (p) return p;
     }
-    return pointer<char>(0xF87445);
+    return pointer<char>(game::exe::var::data::data_F87445);
 }
 
 // 7F3D40
@@ -320,7 +321,7 @@ void PlaneSquadron_BuildDebugText(PlaneSquadron* self, u32, CommandTarget* comma
     characterString.field_4 = 0;
     if (characterString.field_28.field_18 >= 16u) exe::free_BF65AC(characterString.field_28.field_4);
     auto* buildDebugString = exe::BotTask_BuildDebugString(advance(&characterString, 96), exe::DebugString_AppendLabel(&characterString.field_28, kText_x__, exe::DebugString_FromInt(&characterString.field_B4, self->field_3CC)), kText_x___);
-    exe::STL_String_AppendSubstr(advance(&characterString, 152), exe::BotTask_BuildDebugString(advance(&characterString, 68), exe::BotTask_BuildDebugString(&characterString, buildDebugString, at<s32>(pointer<u8>(at<s32>(pointer<u8>(part<s32>(self->carrier, 0)), 1336)), 84)), 0xce584c), 0, -1);
+    exe::STL_String_AppendSubstr(advance(&characterString, 152), exe::BotTask_BuildDebugString(advance(&characterString, 68), exe::BotTask_BuildDebugString(&characterString, buildDebugString, at<s32>(pointer<u8>(at<s32>(pointer<u8>(part<s32>(self->carrier, 0)), 1336)), 84)), s32(game::exe::var::rdata::rdata_CE584C)), 0, -1);
     if (characterString.field_5C >= 16u) exe::free_BF65AC(characterString.field_48);
     characterString.field_5C = 15u;
     characterString.field_58 = 0;
@@ -355,7 +356,7 @@ void PlaneSquadron_BuildDebugText(PlaneSquadron* self, u32, CommandTarget* comma
     characterString.field_94 = 15u;
     characterString.field_90 = 0;
     characterString.field_80 = 0;
-    s32 assignCounted = exe::CharacterString_AssignCounted(advance(&characterString, 124), 0xce3a0c, 0);
+    s32 assignCounted = exe::CharacterString_AssignCounted(advance(&characterString, 124), s32(game::exe::var::strings::empty), 0);
     if (commandTarget->isUnit != 0) {
         auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
         auto* fromInt2 = exe::DebugString_FromInt(&characterString.field_B4, resolveObject->field_174);
@@ -424,7 +425,7 @@ s32 function_7F7A50(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 28)));
@@ -439,32 +440,39 @@ void function_7F7D90(SessionMessageRoot* self) {
 void enter_7F22E0(Cpu& c) { enterPrivate(c, 1, [&] { return plane_squadron_follow_leader_pose(incoming<BSP*>(c.ecx), incoming<s32>(c.eax), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7E1150, "lanec_planes", "function_7E1150", GAME_MEMBER(function_7E1150)},
-    {0x7E1D30, "lanec_planes", "function_7E1D30", GAME_REGISTERS(function_7E1D30)},
-    {0x7E23B0, "lanec_planes", "engine_step_rpm_noop", GAME_STDCALL(engine_step_rpm_noop)},
-    {0x7E23C0, "lanec_planes", "engine_apply_spin_noop", GAME_STDCALL(engine_apply_spin_noop)},
-    {0x7E23D0, "lanec_planes", "engine_blur_blend_noop", GAME_STDCALL(engine_blur_blend_noop)},
-    {0x7E29A0, "lanec_planes", "ObserverSet_Remove", GAME_MEMBER(ObserverSet_Remove)},
-    {0x7EB0D0, "lanec_planes", "function_7EB0D0", GAME_MEMBER(function_7EB0D0)},
-    {0x7ED450, "lanec_planes", "plane_squadron_leader_position", GAME_MEMBER(plane_squadron_leader_position)},
-    {0x7ED500, "lanec_planes", "PlaneSquadron_LeaderFirstOrdnance", GAME_MEMBER(PlaneSquadron_LeaderFirstOrdnance)},
-    {0x7EE150, "lanec_planes", "PlaneSquadron_MaxMember908", GAME_MEMBER(PlaneSquadron_MaxMember908)},
-    {0x7EF690, "lanec_planes", "SessionMessage_PLANESQUADRON_ATTACKRUN_Write", GAME_MEMBER(SessionMessage_PLANESQUADRON_ATTACKRUN_Write)},
-    {0x7EF6C0, "lanec_planes", "SessionMessage_PLANESQUADRON_ATTACKRUN_Read", GAME_MEMBER(SessionMessage_PLANESQUADRON_ATTACKRUN_Read)},
-    {0x7EFA70, "lanec_planes", "function_7EFA70", GAME_MEMBER(function_7EFA70)},
-    {0x7EFA80, "lanec_planes", "PlaneSquadron_GetSubobject310", GAME_MEMBER(PlaneSquadron_GetSubobject310)},
-    {0x7EFAA0, "lanec_planes", "plane_squadron_true", GAME_STDCALL(plane_squadron_true)},
-    {0x7EFAB0, "lanec_planes", "plane_squadron_noop", GAME_STDCALL(plane_squadron_noop)},
-    {0x7EFAC0, "lanec_planes", "PlaneSquadron_Slot18C_Noop", GAME_STDCALL(PlaneSquadron_Slot18C_Noop)},
-    {0x7F0BF0, "lanec_planes", "PilotBotSettings_SaveToArchive", GAME_MEMBER(PilotBotSettings_SaveToArchive)},
-    {0x7F22E0, "lanec_planes", "plane_squadron_follow_leader_pose", enter_7F22E0},
-    {0x7F35C0, "lanec_planes", "PlaneSquadron_GetDisplayName", GAME_MEMBER(PlaneSquadron_GetDisplayName)},
-    {0x7F3D40, "lanec_planes", "DebugString_AppendLabel", GAME_CDECL(DebugString_AppendLabel)},
-    {0x7F3DF0, "lanec_planes", "DebugString_FromInt", GAME_REGISTERS(DebugString_FromInt)},
-    {0x7F3E50, "lanec_planes", "PlaneSquadron_BuildDebugText", GAME_MEMBER(PlaneSquadron_BuildDebugText)},
-    {0x7F7A50, "lanec_planes", "function_7F7A50", GAME_MEMBER(function_7F7A50)},
-    {0x7F7D90, "lanec_planes", "function_7F7D90", GAME_MEMBER(function_7F7D90)},
+    {EXE_ROW(fn::planes::function_7E1150), "lanec_planes", "function_7E1150", GAME_MEMBER(function_7E1150)},
+    {EXE_ROW(fn::planes::fn_7E1D30), "lanec_planes", "function_7E1D30", GAME_REGISTERS(function_7E1D30)},
+    {EXE_ROW(fn::planes::engine_step_rpm_noop), "lanec_planes", "engine_step_rpm_noop", GAME_STDCALL(engine_step_rpm_noop)},
+    {EXE_ROW(fn::planes::engine_apply_spin_noop), "lanec_planes", "engine_apply_spin_noop", GAME_STDCALL(engine_apply_spin_noop)},
+    {EXE_ROW(fn::planes::engine_blur_blend_noop), "lanec_planes", "engine_blur_blend_noop", GAME_STDCALL(engine_blur_blend_noop)},
+    {EXE_ROW(fn::other::BSP_ObserverSet_Remove_007e29a0), "lanec_planes", "ObserverSet_Remove", GAME_MEMBER(ObserverSet_Remove)},
+    {EXE_ROW(fn::planes::function_7EB0D0), "lanec_planes", "function_7EB0D0", GAME_MEMBER(function_7EB0D0)},
+    {EXE_ROW(fn::planes::plane_squadron_leader_position), "lanec_planes", "plane_squadron_leader_position", GAME_MEMBER(plane_squadron_leader_position)},
+    {EXE_ROW(fn::planes::BSP_PlaneSquadron_LeaderFirstOrdnance), "lanec_planes", "PlaneSquadron_LeaderFirstOrdnance", GAME_MEMBER(PlaneSquadron_LeaderFirstOrdnance)},
+    {EXE_ROW(fn::planeSquadron::maxMember908), "lanec_planes", "PlaneSquadron_MaxMember908", GAME_MEMBER(PlaneSquadron_MaxMember908)},
+    {EXE_ROW(fn::planes::SessionMessage_PLANESQUADRON_ATTACKRUN_Write), "lanec_planes", "SessionMessage_PLANESQUADRON_ATTACKRUN_Write", GAME_MEMBER(SessionMessage_PLANESQUADRON_ATTACKRUN_Write)},
+    {EXE_ROW(fn::planes::SessionMessage_PLANESQUADRON_ATTACKRUN_Read), "lanec_planes", "SessionMessage_PLANESQUADRON_ATTACKRUN_Read", GAME_MEMBER(SessionMessage_PLANESQUADRON_ATTACKRUN_Read)},
+    {EXE_ROW(fn::planes::function_7EFA70), "lanec_planes", "function_7EFA70", GAME_MEMBER(function_7EFA70)},
+    {EXE_ROW(fn::planes::PlaneSquadron_GetSubobject310), "lanec_planes", "PlaneSquadron_GetSubobject310", GAME_MEMBER(PlaneSquadron_GetSubobject310)},
+    {EXE_ROW(fn::planes::plane_squadron_true), "lanec_planes", "plane_squadron_true", GAME_STDCALL(plane_squadron_true)},
+    {EXE_ROW(fn::planes::plane_squadron_noop), "lanec_planes", "plane_squadron_noop", GAME_STDCALL(plane_squadron_noop)},
+    {EXE_ROW(fn::planes::PlaneSquadron_Slot18C_Noop), "lanec_planes", "PlaneSquadron_Slot18C_Noop", GAME_STDCALL(PlaneSquadron_Slot18C_Noop)},
+    {EXE_ROW(fn::planes::BSP_PilotBotSettings_SaveToArchive), "lanec_planes", "PilotBotSettings_SaveToArchive", GAME_MEMBER(PilotBotSettings_SaveToArchive)},
+    {s32(game::exe::fn::planes::BSP_plane_squadron_follow_leader_pose_007f22e0), "lanec_planes", "plane_squadron_follow_leader_pose", enter_7F22E0},
+    {EXE_ROW(fn::planes::PlaneSquadron_GetDisplayName), "lanec_planes", "PlaneSquadron_GetDisplayName", GAME_MEMBER(PlaneSquadron_GetDisplayName)},
+    {EXE_ROW(fn::other::BSP_DebugString_AppendLabel), "lanec_planes", "DebugString_AppendLabel", GAME_CDECL(DebugString_AppendLabel)},
+    {EXE_ROW(fn::other::BSP_DebugString_FromInt), "lanec_planes", "DebugString_FromInt", GAME_REGISTERS(DebugString_FromInt)},
+    {EXE_ROW(fn::planes::PlaneSquadron_BuildDebugText), "lanec_planes", "PlaneSquadron_BuildDebugText", GAME_MEMBER(PlaneSquadron_BuildDebugText)},
+    {EXE_ROW(fn::save::fn_7F7A50), "lanec_planes", "function_7F7A50", GAME_MEMBER(function_7F7A50)},
+    {EXE_ROW(fn::network::fn_7F7D90), "lanec_planes", "function_7F7D90", GAME_MEMBER(function_7F7D90)},
 };
+extern "C" const x32::Fn k3a_007E1D30 = GAME_REGISTERS(function_7E1D30); extern "C" void k3_007E1D30(x32::Cpu& c) { k3a_007E1D30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007E29A0 = GAME_MEMBER(ObserverSet_Remove); extern "C" void k3_007E29A0(x32::Cpu& c) { k3a_007E29A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007ED500 = GAME_MEMBER(PlaneSquadron_LeaderFirstOrdnance); extern "C" void k3_007ED500(x32::Cpu& c) { k3a_007ED500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F3D40 = GAME_CDECL(DebugString_AppendLabel); extern "C" void k3_007F3D40(x32::Cpu& c) { k3a_007F3D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F3DF0 = GAME_REGISTERS(DebugString_FromInt); extern "C" void k3_007F3DF0(x32::Cpu& c) { k3a_007F3DF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7A50 = GAME_MEMBER(function_7F7A50); extern "C" void k3_007F7A50(x32::Cpu& c) { k3a_007F7A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7D90 = GAME_MEMBER(function_7F7D90); extern "C" void k3_007F7D90(x32::Cpu& c) { k3a_007F7D90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -40,7 +40,7 @@ void FlareGeometry_WriteDiscFan(Geometry* geometry, const Size* radius, u32 coun
 }
 
 x32::Rep rows[] = {
-    {0xB8B980, "auto_effects", "FlareGeometry_WriteDiscFan", GAME_STDCALL(FlareGeometry_WriteDiscFan)},
+    {EXE_ROW(fn::other::BSP_FlareGeometry_WriteDiscFan), "auto_effects", "FlareGeometry_WriteDiscFan", GAME_STDCALL(FlareGeometry_WriteDiscFan)},
 };
 extern "C" const x32::Fn k3a_00B8B980 = GAME_STDCALL(FlareGeometry_WriteDiscFan); extern "C" void k3_00B8B980(x32::Cpu& c) { k3a_00B8B980(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -10,7 +10,7 @@ void function_5F9470(Object_1* self, s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0x5F9470, "auto_script", "function_5F9470", GAME_MEMBER(function_5F9470)},
+    {EXE_ROW(fn::script::function_5F9470), "auto_script", "function_5F9470", GAME_MEMBER(function_5F9470)},
 };
 const bool installed = install(rows);
 }  // namespace

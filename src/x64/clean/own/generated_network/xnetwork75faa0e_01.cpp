@@ -141,18 +141,18 @@ void SessionMessage86_Read(SessionMessage86* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x75FAA0, "auto_network", "SessionMessage_VOICECHANGE_Read", GAME_MEMBER(SessionMessage_VOICECHANGE_Read)},
-    {0x75FB00, "auto_network", "SessionMessage_PLAYERUNLOCKUNIT_Construct", GAME_MEMBER(SessionMessage_PLAYERUNLOCKUNIT_Construct)},
-    {0x75FB70, "auto_network", "SessionMessage_SERVERDLCUNLOCK_Construct", GAME_MEMBER(SessionMessage_SERVERDLCUNLOCK_Construct)},
-    {0x75FBF0, "auto_network", "SessionMessage_SERVERDLCUNLOCK_IsType", GAME_STDCALL(SessionMessage_SERVERDLCUNLOCK_IsType)},
-    {0x75FC00, "auto_network", "SessionMessage_SERVERDLCUNLOCK_Write", GAME_MEMBER(SessionMessage_SERVERDLCUNLOCK_Write)},
-    {0x75FC30, "auto_network", "SessionMessage_SERVERDLCUNLOCK_Read", GAME_MEMBER(SessionMessage_SERVERDLCUNLOCK_Read)},
-    {0x75FC80, "auto_network", "SessionMessage_FRAGILE_SETHP_Construct", GAME_MEMBER(SessionMessage_FRAGILE_SETHP_Construct)},
-    {0x75FCE0, "auto_network", "SessionMessageD2Or46_TypeMatches", GAME_STDCALL(SessionMessageD2Or46_TypeMatches)},
-    {0x75FD10, "auto_network", "SessionMessageD2Or46_Write", GAME_MEMBER(SessionMessageD2Or46_Write)},
-    {0x75FD60, "auto_network", "SessionMessageD2Or46_Read", GAME_MEMBER(SessionMessageD2Or46_Read)},
-    {0x75FDB0, "auto_network", "SessionMessage86_Write", GAME_MEMBER(SessionMessage86_Write)},
-    {0x75FE00, "auto_network", "SessionMessage86_Read", GAME_MEMBER(SessionMessage86_Read)},
+    {EXE_ROW(fn::network::SessionMessage_VOICECHANGE_Read), "auto_network", "SessionMessage_VOICECHANGE_Read", GAME_MEMBER(SessionMessage_VOICECHANGE_Read)},
+    {EXE_ROW(fn::network::SessionMessage_PLAYERUNLOCKUNIT_Construct), "auto_network", "SessionMessage_PLAYERUNLOCKUNIT_Construct", GAME_MEMBER(SessionMessage_PLAYERUNLOCKUNIT_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SERVERDLCUNLOCK_Construct), "auto_network", "SessionMessage_SERVERDLCUNLOCK_Construct", GAME_MEMBER(SessionMessage_SERVERDLCUNLOCK_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SERVERDLCUNLOCK_IsType), "auto_network", "SessionMessage_SERVERDLCUNLOCK_IsType", GAME_STDCALL(SessionMessage_SERVERDLCUNLOCK_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SERVERDLCUNLOCK_Write), "auto_network", "SessionMessage_SERVERDLCUNLOCK_Write", GAME_MEMBER(SessionMessage_SERVERDLCUNLOCK_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SERVERDLCUNLOCK_Read), "auto_network", "SessionMessage_SERVERDLCUNLOCK_Read", GAME_MEMBER(SessionMessage_SERVERDLCUNLOCK_Read)},
+    {EXE_ROW(fn::network::SessionMessage_FRAGILE_SETHP_Construct), "auto_network", "SessionMessage_FRAGILE_SETHP_Construct", GAME_MEMBER(SessionMessage_FRAGILE_SETHP_Construct)},
+    {EXE_ROW(fn::network::SessionMessageD2Or46_TypeMatches), "auto_network", "SessionMessageD2Or46_TypeMatches", GAME_STDCALL(SessionMessageD2Or46_TypeMatches)},
+    {EXE_ROW(fn::network::SessionMessageD2Or46_Write), "auto_network", "SessionMessageD2Or46_Write", GAME_MEMBER(SessionMessageD2Or46_Write)},
+    {EXE_ROW(fn::network::SessionMessageD2Or46_Read), "auto_network", "SessionMessageD2Or46_Read", GAME_MEMBER(SessionMessageD2Or46_Read)},
+    {EXE_ROW(fn::network::SessionMessage86_Write), "auto_network", "SessionMessage86_Write", GAME_MEMBER(SessionMessage86_Write)},
+    {EXE_ROW(fn::network::SessionMessage86_Read), "auto_network", "SessionMessage86_Read", GAME_MEMBER(SessionMessage86_Read)},
 };
 const bool installed = install(rows);
 }  // namespace

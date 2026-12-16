@@ -102,8 +102,8 @@ void LogicalVertexBuffer_RestoreAfterDeviceReset(LogicalVertexBuffer* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB49D00, "auto_render", "LogicalVertexBuffer_SaveForDeviceReset", GAME_MEMBER(LogicalVertexBuffer_SaveForDeviceReset)},
-    {0xB49DC0, "auto_render", "LogicalVertexBuffer_RestoreAfterDeviceReset", GAME_MEMBER(LogicalVertexBuffer_RestoreAfterDeviceReset)},
+    {EXE_ROW(fn::render::BSP_LogicalVertexBuffer_SaveForDeviceReset), "auto_render", "LogicalVertexBuffer_SaveForDeviceReset", GAME_MEMBER(LogicalVertexBuffer_SaveForDeviceReset)},
+    {EXE_ROW(fn::render::BSP_LogicalVertexBuffer_RestoreAfterDeviceReset), "auto_render", "LogicalVertexBuffer_RestoreAfterDeviceReset", GAME_MEMBER(LogicalVertexBuffer_RestoreAfterDeviceReset)},
 };
 const bool installed = install(rows);
 }  // namespace

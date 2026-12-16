@@ -5,12 +5,12 @@
 #include "xships887120e_types.h"
 
 namespace game::xships887120e {
-constexpr u32 kTable_MissionLua = 0xD0E6F4;   // table of functions
+constexpr u32 kTable_MissionLua = game::exe::var::rdata::rdata_D0E6F4;   // table of functions
 namespace exe {
-inline s32 function_4C8B80(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C8B80, 0x4C8B80, self, {a1, a2}); }
-inline s32 LuaMachine_GetTop(Word self) { return callVia<s32>(k3_006B7E70, 0x6B7E70, self); }
-inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, 0x6EDF00, self, {a1}); }
-inline s32 variant_clear(Word self) { return callVia<s32>(k3_00886920, 0x886920, self); }
-inline s32 MissionLua_BuildVariantFromStack(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x886E00, self, {a1, a2, a3, a4}); }
+inline s32 function_4C8B80(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
+inline s32 LuaMachine_GetTop(Word self) { return callVia<s32>(k3_006B7E70, game::exe::fn::script::BSP_LuaMachine_GetTop, self); }
+inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, game::exe::fn::luaVariantVector::pushBack, self, {a1}); }
+inline s32 variant_clear(Word self) { return callVia<s32>(k3_00886920, game::exe::fn::other::variant_clear_00886920, self); }
+inline s32 MissionLua_BuildVariantFromStack(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::script::BSP_MissionLua_BuildVariantFromStack, self, {a1, a2, a3, a4}); }
 }
 }

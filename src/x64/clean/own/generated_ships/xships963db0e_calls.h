@@ -5,9 +5,9 @@
 #include "xships963db0e_types.h"
 
 namespace game::xships963db0e {
-constexpr u32 kTable_VehicleClass = 0xD1AE38;   // table of functions
-constexpr u32 kTable_VehicleClass_ = 0xD1AE34;   // table of functions
+constexpr u32 kTable_VehicleClass = game::exe::var::rdata::rdata_D1AE38;   // table of functions
+constexpr u32 kTable_VehicleClass_ = game::exe::var::rdata::rdata_D1AE34;   // table of functions
 namespace exe {
-inline s32 ShipClass_ConstructBase(Word self) { return callVia<s32>(k3_00963380, 0x963380, self); }
+inline s32 ShipClass_ConstructBase(Word self) { return callVia<s32>(k3_00963380, game::exe::fn::shipClass::construct, self); }
 }
 }

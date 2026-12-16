@@ -18,15 +18,15 @@ void enter_CC8DB0(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCD9470u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCC8DBAu);
+    word4 = game::exe::fn::shared::fn_CD9470;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CC8DB0 + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCC89F0, "lanec_shared", "function_CC89F0", GAME_STDCALL(function_CC89F0)},
-    {0xCC8DB0, "lanec_shared", "sub_CC8DB0", enter_CC8DB0},
+    {EXE_ROW(fn::shared::function_CC89F0), "lanec_shared", "function_CC89F0", GAME_STDCALL(function_CC89F0)},
+    {s32(game::exe::fn::shared::fn_CC8DB0), "lanec_shared", "sub_CC8DB0", enter_CC8DB0},
 };
 const bool installed = install(rows);
 }  // namespace

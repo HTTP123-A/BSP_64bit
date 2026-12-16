@@ -220,18 +220,18 @@ NetEntityCreateMessage* NetEntityCreateMessage_ConstructForRead(NetEntityCreateM
 }
 
 x32::Rep rows[] = {
-    {0x766550, "auto_network", "SessionMessage_COUNTDOWN_Destruct", GAME_MEMBER(SessionMessage_COUNTDOWN_Destruct)},
-    {0x7665D0, "auto_network", "SessionMessage_METRICSSESSION_Construct", GAME_MEMBER(SessionMessage_METRICSSESSION_Construct)},
-    {0x766660, "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct)},
-    {0x7666C0, "auto_network", "SessionMessage_SESSION_MANAGER_Construct", GAME_MEMBER(SessionMessage_SESSION_MANAGER_Construct)},
-    {0x7668E0, "auto_network", "NetEntityCreateMessage_Destruct", GAME_MEMBER(NetEntityCreateMessage_Destruct)},
-    {0x7669F0, "auto_network", "function_7669F0", GAME_MEMBER(function_7669F0)},
-    {0x766D00, "auto_network", "SessionMessage66_Construct", GAME_MEMBER(SessionMessage66_Construct)},
-    {0x766D90, "auto_network", "SessionMessage66_MatchesType", GAME_STDCALL(SessionMessage66_MatchesType)},
-    {0x766DA0, "auto_network", "SessionMessage66_Destroy", GAME_MEMBER(SessionMessage66_Destroy)},
-    {0x766E30, "auto_network", "function_766E30", GAME_MEMBER(function_766E30)},
-    {0x766EF0, "auto_network", "SessionMessage_MOTHERSHIP_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_ConstructForRead)},
-    {0x766F60, "auto_network", "NetEntityCreateMessage_ConstructForRead", GAME_MEMBER(NetEntityCreateMessage_ConstructForRead)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_COUNTDOWN_Destruct), "auto_network", "SessionMessage_COUNTDOWN_Destruct", GAME_MEMBER(SessionMessage_COUNTDOWN_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_METRICSSESSION_Construct), "auto_network", "SessionMessage_METRICSSESSION_Construct", GAME_MEMBER(SessionMessage_METRICSSESSION_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_INFERIORLIST_Cons_766660), "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SESSION_MANAGER_Construct), "auto_network", "SessionMessage_SESSION_MANAGER_Construct", GAME_MEMBER(SessionMessage_SESSION_MANAGER_Construct)},
+    {EXE_ROW(fn::other::BSP_NetEntityCreateMessage_Destruct), "auto_network", "NetEntityCreateMessage_Destruct", GAME_MEMBER(NetEntityCreateMessage_Destruct)},
+    {EXE_ROW(fn::network::function_7669F0), "auto_network", "function_7669F0", GAME_MEMBER(function_7669F0)},
+    {EXE_ROW(fn::network::SessionMessage66_Construct), "auto_network", "SessionMessage66_Construct", GAME_MEMBER(SessionMessage66_Construct)},
+    {EXE_ROW(fn::network::SessionMessage66_MatchesType), "auto_network", "SessionMessage66_MatchesType", GAME_STDCALL(SessionMessage66_MatchesType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage66_Destroy), "auto_network", "SessionMessage66_Destroy", GAME_MEMBER(SessionMessage66_Destroy)},
+    {EXE_ROW(fn::network::function_766E30), "auto_network", "function_766E30", GAME_MEMBER(function_766E30)},
+    {EXE_ROW(fn::network::SessionMessage_MOTHERSHIP_CREATE_ConstructForRea), "auto_network", "SessionMessage_MOTHERSHIP_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_ConstructForRead)},
+    {EXE_ROW(fn::other::BSP_NetEntityCreateMessage_ConstructForRead), "auto_network", "NetEntityCreateMessage_ConstructForRead", GAME_MEMBER(NetEntityCreateMessage_ConstructForRead)},
 };
 extern "C" const x32::Fn k3a_00766550 = GAME_MEMBER(SessionMessage_COUNTDOWN_Destruct); extern "C" void k3_00766550(x32::Cpu& c) { k3a_00766550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007668E0 = GAME_MEMBER(NetEntityCreateMessage_Destruct); extern "C" void k3_007668E0(x32::Cpu& c) { k3a_007668E0(c); }   // K3 direct target

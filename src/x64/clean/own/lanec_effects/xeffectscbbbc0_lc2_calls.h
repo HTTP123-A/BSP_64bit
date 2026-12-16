@@ -7,6 +7,6 @@
 namespace game::xeffectscbbbc0_lc2 {
 
 namespace exe {
-inline s32 SystemSingletonGuard_Destroy(Word self) { return callVia<s32>(k3_00411EE0, 0x411EE0, self); }
+inline s32 SystemSingletonGuard_Destroy(Word self) { return callVia<s32>(k3_00411EE0, game::exe::fn::app::BSP_SystemSingletonGuard_Destroy, self); }
 }
 }

@@ -30,7 +30,7 @@ void enter_B1C1B0(Cpu& c) {
 atB1C1D0:
     ecx = memory<u32>(ebx + esi * 4);
     edx = ebp;
-    enter(c, esp, memory<u32>(esp + 0x1C), 0xB1C1D9u);
+    enter(c, esp, memory<u32>(esp + 0x1C), game::exe::fn::render::BSP_RenderEntries_PushHeap + 0x29);
     if (u8(eax) == 0) goto atB1C1F5;
     eax = memory<u32>(ebx + esi * 4);
     memory<u32>(ebx + edi * 4) = eax;
@@ -59,7 +59,7 @@ atB1C1FF:
 }
 
 x32::Rep rows[] = {
-    {0xB1C1B0, "auto_render", "RenderEntries_PushHeap", enter_B1C1B0},
+    {s32(game::exe::fn::render::BSP_RenderEntries_PushHeap), "auto_render", "RenderEntries_PushHeap", enter_B1C1B0},
 };
 const bool installed = install(rows);
 }  // namespace

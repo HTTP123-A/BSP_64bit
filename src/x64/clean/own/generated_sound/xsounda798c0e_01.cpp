@@ -22,8 +22,8 @@ s32 SoundSystem_GetResourceOwner(SoundSystem* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA798C0, "auto_sound", "Sound_SetStartTimer", GAME_MEMBER(Sound_SetStartTimer)},
-    {0xA79910, "auto_sound", "SoundSystem_GetResourceOwner", GAME_MEMBER(SoundSystem_GetResourceOwner)},
+    {EXE_ROW(fn::sound::Sound_SetStartTimer), "auto_sound", "Sound_SetStartTimer", GAME_MEMBER(Sound_SetStartTimer)},
+    {EXE_ROW(fn::files::BSP_SoundSystem_GetResourceOwner), "auto_sound", "SoundSystem_GetResourceOwner", GAME_MEMBER(SoundSystem_GetResourceOwner)},
 };
 extern "C" const x32::Fn k3a_00A79910 = GAME_MEMBER(SoundSystem_GetResourceOwner); extern "C" void k3_00A79910(x32::Cpu& c) { k3a_00A79910(c); }   // K3 direct target
 const bool installed = install(rows);

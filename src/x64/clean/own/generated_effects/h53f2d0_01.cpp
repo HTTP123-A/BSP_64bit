@@ -97,7 +97,7 @@ void HudFreeCameraScreen_UpdateEffects(HudFreeCameraScreen* self, float x1, s32 
                 }
                 child_86 = self->field_8.get();
                 value_387 = pointer<Object_10>(value)->field_38;
-                value3 = self->field_8->items_0[value_387].matrix_28 ? 0xe17bf8 : 0;
+                value3 = self->field_8->items_0[value_387].matrix_28 ? s32(game::exe::var::data::data_E17BF8) : 0;
                 if (value3 != 0) {
                     matrix4 = g_E188A8.get();
                     matrix.field_4 = bitsOf(0.0f);
@@ -208,7 +208,7 @@ void HudFreeCameraScreen_UpdateEffects(HudFreeCameraScreen* self, float x1, s32 
                     }
                     child_8 = self->field_8.get();
                     value_382 = pointer<Object_10>(value)->field_38;
-                    value2 = self->field_8->items_0[value_382].matrix_2C ? 0xe17bf8 : 0;
+                    value2 = self->field_8->items_0[value_382].matrix_2C ? s32(game::exe::var::data::data_E17BF8) : 0;
                     if (value2 != 0) {
                         matrix.field_4 = bitsOf(0.0f);
                         matrix.field_8 = 0.0f;
@@ -280,7 +280,7 @@ void HudFreeCameraScreen_UpdateEffects(HudFreeCameraScreen* self, float x1, s32 
                     }
                     child_812 = self->field_8.get();
                     value_3813 = pointer<Object_10>(value)->field_38;
-                    value4 = self->field_8->items_0[value_3813].matrix_28 ? 0xe17bf8 : 0;
+                    value4 = self->field_8->items_0[value_3813].matrix_28 ? s32(game::exe::var::data::data_E17BF8) : 0;
                     if (value4 != 0) {
                         matrix.field_4 = bitsOf(0.0f);
                         matrix.field_8 = 0.0f;
@@ -348,7 +348,7 @@ void HudFreeCameraScreen_UpdateEffects(HudFreeCameraScreen* self, float x1, s32 
 }
 
 x32::Rep rows[] = {
-    {0x53F2D0, "auto_effects", "HudFreeCameraScreen_UpdateEffects", GAME_MEMBER(HudFreeCameraScreen_UpdateEffects)},
+    {EXE_ROW(fn::camera::BSP_HudFreeCameraScreen_UpdateEffects), "auto_effects", "HudFreeCameraScreen_UpdateEffects", GAME_MEMBER(HudFreeCameraScreen_UpdateEffects)},
 };
 const bool installed = install(rows);
 }  // namespace

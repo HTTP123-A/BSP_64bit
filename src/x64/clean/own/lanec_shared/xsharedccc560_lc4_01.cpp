@@ -12,8 +12,8 @@ void enter_CCC560(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCDB660u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCC56Au);
+    word4 = game::exe::fn::shared::fn_CDB660;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCC560 + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -25,15 +25,15 @@ void enter_CCC570(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCDB320u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCC57Au);
+    word4 = game::exe::fn::shared::fn_CDB320;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCC570 + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCCC560, "lanec_shared", "sub_CCC560", enter_CCC560},
-    {0xCCC570, "lanec_shared", "sub_CCC570", enter_CCC570},
+    {s32(game::exe::fn::shared::fn_CCC560), "lanec_shared", "sub_CCC560", enter_CCC560},
+    {s32(game::exe::fn::shared::fn_CCC570), "lanec_shared", "sub_CCC570", enter_CCC570},
 };
 const bool installed = install(rows);
 }  // namespace

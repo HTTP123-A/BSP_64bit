@@ -117,7 +117,7 @@ void EnumTable_ClearCEnums(EnumTable* self) {
                     at<s32>(child_0, 8) = 0;
                 }
                 child_0->destroy();
-                call(imported(kImport_EnterCriticalSection), 0, {0xE175F4u});
+                call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_E175F4});
                 ++g_E1760C;
                 value2 = at<s32>(child_0, 16);
                 object2 = g_E17610.get()[s32(value2)].get();
@@ -126,7 +126,7 @@ void EnumTable_ClearCEnums(EnumTable* self) {
                 object2->field_580 = u16(object2->field_580 + 1);
                 if (value2 < g_E1761C) g_E1761C = value2;
                 --g_E1760C;
-                call(imported(kImport_LeaveCriticalSection), 0, {0xE175F4u});
+                call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_E175F4});
                 if (!string) break;
                 child_0 = string;
             }
@@ -186,17 +186,17 @@ void ReferencePointerVector_Tidy(ReferencePointerVector* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4C8B80, "auto_mixed", "function_4C8B80", GAME_MEMBER(function_4C8B80)},
-    {0x4C95D0, "auto_mixed", "LocalisedEntry_Construct", GAME_MEMBER(LocalisedEntry_Construct)},
-    {0x4C9A60, "auto_mixed", "thunk_BSP_GamePointerBlocks_DestroyActualStorage", GAME_MEMBER(thunk_BSP_GamePointerBlocks_DestroyActualStorage)},
-    {0x4CC970, "auto_mixed", "function_4CC970", GAME_STDCALL(function_4CC970)},
-    {0x4CDC20, "auto_mixed", "NativeStringVector_Append", GAME_MEMBER(NativeStringVector_Append)},
-    {0x4D05E0, "auto_mixed", "PooledStringList_ClearStorage", GAME_MEMBER(PooledStringList_ClearStorage)},
-    {0x4D0760, "auto_mixed", "EnumTable_ClearCEnums", GAME_MEMBER(EnumTable_ClearCEnums)},
-    {0x4D0A10, "auto_mixed", "PooledStringList_DestroyStorage", GAME_MEMBER(PooledStringList_DestroyStorage)},
-    {0x4D0A90, "auto_mixed", "function_4D0A90", GAME_MEMBER(function_4D0A90)},
-    {0x4D0EB0, "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x4D3A30, "auto_mixed", "ReferencePointerVector_Tidy", GAME_MEMBER(ReferencePointerVector_Tidy)},
+    {EXE_ROW(fn::shared::fn_4C8B80), "auto_mixed", "function_4C8B80", GAME_MEMBER(function_4C8B80)},
+    {EXE_ROW(fn::other::BSP_LocalisedEntry_Construct), "auto_mixed", "LocalisedEntry_Construct", GAME_MEMBER(LocalisedEntry_Construct)},
+    {EXE_ROW(fn::mixed::thunk_BSP_GamePointerBlocks_DestroyActualStorage), "auto_mixed", "thunk_BSP_GamePointerBlocks_DestroyActualStorage", GAME_MEMBER(thunk_BSP_GamePointerBlocks_DestroyActualStorage)},
+    {EXE_ROW(fn::mixed::function_4CC970), "auto_mixed", "function_4CC970", GAME_STDCALL(function_4CC970)},
+    {EXE_ROW(fn::stringArray::append), "auto_mixed", "NativeStringVector_Append", GAME_MEMBER(NativeStringVector_Append)},
+    {EXE_ROW(fn::other::BSP_PooledStringList_ClearStorage), "auto_mixed", "PooledStringList_ClearStorage", GAME_MEMBER(PooledStringList_ClearStorage)},
+    {EXE_ROW(fn::other::BSP_EnumTable_ClearCEnums), "auto_mixed", "EnumTable_ClearCEnums", GAME_MEMBER(EnumTable_ClearCEnums)},
+    {EXE_ROW(fn::mixed::PooledStringList_DestroyStorage), "auto_mixed", "PooledStringList_DestroyStorage", GAME_MEMBER(PooledStringList_DestroyStorage)},
+    {EXE_ROW(fn::mixed::function_4D0A90), "auto_mixed", "function_4D0A90", GAME_MEMBER(function_4D0A90)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_4D0EB0), "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::mixed::ReferencePointerVector_Tidy), "auto_mixed", "ReferencePointerVector_Tidy", GAME_MEMBER(ReferencePointerVector_Tidy)},
 };
 extern "C" const x32::Fn k3a_004C8B80 = GAME_MEMBER(function_4C8B80); extern "C" void k3_004C8B80(x32::Cpu& c) { k3a_004C8B80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C95D0 = GAME_MEMBER(LocalisedEntry_Construct); extern "C" void k3_004C95D0(x32::Cpu& c) { k3a_004C95D0(c); }   // K3 direct target

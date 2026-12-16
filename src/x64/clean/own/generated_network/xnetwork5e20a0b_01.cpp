@@ -14,11 +14,11 @@ void enter_5E20A0(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(ecx + 0x60C);
     wordC = ebx;
     word10 = esi;
-    esi = memory<u32>(0xF1AF2Cu);
+    esi = memory<u32>(game::exe::var::data::data_F1AF2C);
     edx = u32(s32(eax) >> 31);
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(esi); eax = u32(number / by); edx = u32(number % by); }
     ebx = 0;
@@ -30,7 +30,7 @@ void enter_5E20A0(Cpu& c) {
     ebp = ebx + 2;
     goto at5E20D0;
 at5E20D0:
-    eax = memory<u32>(0xE198ACu);
+    eax = memory<u32>(game::exe::var::menus::main);
     esi = memory<u32>(eax + 0x5C);
     eax = memory<u32>(esi + 0x28);
     esi += 0x24u;
@@ -45,13 +45,13 @@ at5E20D0:
     eax += edx;
     if (edi < eax) goto at5E2101;
 at5E20FC:
-    enter(c, entry - 0x18, 0xBF6713u, 0x5E2101u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_MultiGameLobby_CurrentMapName + 0x61);  // LIBCRT_unmatched_00bf6713
 at5E2101:
     eax = edi;
     eax = eax * 0x434u;
     eax += memory<u32>(esi + 4);
     if (memory<u8>(eax + 0x424) == 0) goto at5E2135;
-    ecx = memory<u32>(0xE19564u);
+    ecx = memory<u32>(game::exe::var::menu::setModeValue);
     word8 = ecx;
     edx = entry - 8;
     ecx = entry - 4;
@@ -61,21 +61,21 @@ at5E2101:
     ecx = eax + 0x428;
     goto at5E2155;
 at5E2135:
-    edx = memory<u32>(0xE19564u);
+    edx = memory<u32>(game::exe::var::menu::setModeValue);
     word4 = edx;
     word8 = ebp;
-    enter(c, entry - 0x18, 0x576B10u, 0x5E2148u);  // MultiLobbyOptionRegistry_GetSingleton
+    enter(c, entry - 0x18, game::exe::fn::network::BSP_MultiLobbyOptionRegistry_GetSingleton, game::exe::fn::network::BSP_MultiGameLobby_CurrentMapName + 0xA8);  // MultiLobbyOptionRegistry_GetSingleton
     ecx = entry - 4;
     word1C = ecx;
     edx = entry - 8;
     word20 = edx;
     ecx = eax + 0x28;
 at5E2155:
-    enter(c, entry - 0x20, 0x5C6850u, 0x5E215Au);
+    enter(c, entry - 0x20, game::exe::fn::network::fn_5C6850, game::exe::fn::network::BSP_MultiGameLobby_CurrentMapName + 0xBA);
     ecx = eax;
-    enter(c, entry - 0x1C, 0x5C49C0u, 0x5E2161u);
+    enter(c, entry - 0x1C, game::exe::fn::network::fn_5C49C0, game::exe::fn::network::BSP_MultiGameLobby_CurrentMapName + 0xC1);
     if (memory<u8>(eax) == 1) goto at5E2180;
-    ecx = memory<u32>(0xF1AF2Cu);
+    ecx = memory<u32>(game::exe::var::data::data_F1AF2C);
     eax = ecx + edi + 1;
     edx = u32(s32(eax) >> 31);
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(ecx); eax = u32(number / by); edx = u32(number % by); }
@@ -84,13 +84,13 @@ at5E2155:
     edi = edx;
     if (less) goto at5E20D0;
 at5E2180:
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     ebp = word18;
 at5E2187:
     if (edi == memory<u32>(ecx + 0x60C)) goto at5E219B;
     word18 = edi;
-    memory<u32>(0xE19594u) = edi;
-    enter(c, entry - 0x18, 0x4C6890u, 0x5E219Bu);  // Game_SelectSceneRecord
+    memory<u32>(game::exe::var::data::data_E19594) = edi;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_Game_SelectSceneRecord, game::exe::fn::network::BSP_MultiGameLobby_CurrentMapName + 0xFB);  // Game_SelectSceneRecord
 at5E219B:
     edi = word14;
     esi = word10;
@@ -99,7 +99,7 @@ at5E219B:
 }
 
 x32::Rep rows[] = {
-    {0x5E20A0, "auto_network", "MultiGameLobby_CurrentMapName", enter_5E20A0},
+    {s32(game::exe::fn::network::BSP_MultiGameLobby_CurrentMapName), "auto_network", "MultiGameLobby_CurrentMapName", enter_5E20A0},
 };
 const bool installed = install(rows);
 }  // namespace

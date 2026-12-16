@@ -5,21 +5,21 @@
 #include "xshared9b34b0e_types.h"
 
 namespace game::xshared9b34b0e {
-constexpr u32 kTable_AutoTargetBase = 0xD21B40;   // table of functions
-constexpr u32 kTable_BotApproachMoveOnPath = 0xD20838;   // table of functions
-constexpr u32 kTable_BotApproachMoveTo = 0xD209CC;   // table of functions
-constexpr u32 kTable_CG = 0xD21B50;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-inline s32& g_F8AAFC = global<s32>(0xF8AAFC);
-inline s32& g_F8BFD8 = global<s32>(0xF8BFD8);
-inline s32& g_F8BFE4 = global<s32>(0xF8BFE4);
-inline s32& g_F8C278 = global<s32>(0xF8C278);
+constexpr u32 kTable_AutoTargetBase = game::exe::var::rdata::rdata_D21B40;   // table of functions
+constexpr u32 kTable_BotApproachMoveOnPath = game::exe::var::rdata::rdata_D20838;   // table of functions
+constexpr u32 kTable_BotApproachMoveTo = game::exe::var::rdata::rdata_D209CC;   // table of functions
+constexpr u32 kTable_CG = game::exe::var::rdata::rdata_D21B50;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+inline s32& g_F8AAFC = global<s32>(game::exe::var::data::data_F8AAFC);
+inline s32& g_F8BFD8 = global<s32>(game::exe::var::data::data_F8BFD8);
+inline s32& g_F8BFE4 = global<s32>(game::exe::var::data::data_F8BFE4);
+inline s32& g_F8C278 = global<s32>(game::exe::var::data::data_F8C278);
 namespace exe {
-inline s32 BotTaskLand_DestructBody(Word self) { return callVia<s32>(k3_009B3F50, 0x9B3F50, self); }
-inline s32 function_AA85B0(Word self, Word a1) { return callVia<s32>(k3_00AA85B0, 0xAA85B0, self, {a1}); }
-inline s32 NamedPointerList_Destroy(Word self) { return callVia<s32>(k3_00AFEE90, 0xAFEE90, self); }
-inline s32 NamedPointerListArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00AFF0B0, 0xAFF0B0, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, 0x42BCA0, self); }
+inline s32 BotTaskLand_DestructBody(Word self) { return callVia<s32>(k3_009B3F50, game::exe::fn::ai::BSP_BotTaskLand_DestructBody, self); }
+inline s32 function_AA85B0(Word self, Word a1) { return callVia<s32>(k3_00AA85B0, game::exe::fn::shared::fn_AA85B0, self, {a1}); }
+inline s32 NamedPointerList_Destroy(Word self) { return callVia<s32>(k3_00AFEE90, game::exe::fn::other::BSP_NamedPointerList_Destroy, self); }
+inline s32 NamedPointerListArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00AFF0B0, game::exe::fn::other::BSP_NamedPointerListArray_Reserve, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, game::exe::fn::ai::BSP_TargetObserver_Destruct, self); }
 }
 }

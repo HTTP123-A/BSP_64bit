@@ -54,7 +54,7 @@ void Dyn_LCPSolver2_WriteBackVelocities(Object_1* object) {
 void enter_C37C40(Cpu& c) { enterPrivate(c, 0, [&] { return Dyn_LCPSolver2_WriteBackVelocities(incoming<Object_1*>(c.edx)); }); }
 
 x32::Rep rows[] = {
-    {0xC37C40, "lanec_physics", "Dyn_LCPSolver2_WriteBackVelocities", enter_C37C40},
+    {s32(game::exe::fn::other::Dyn_LCPSolver2_WriteBackVelocities), "lanec_physics", "Dyn_LCPSolver2_WriteBackVelocities", enter_C37C40},
 };
 const bool installed = install(rows);
 }  // namespace

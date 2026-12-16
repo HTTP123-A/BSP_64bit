@@ -17,7 +17,7 @@ s32 LuaBinding_RemoveListener(LuaBinding* self) {
     }
     String string{};
     if (!(g_F8879C & 1)) {
-        global<u32>(0xF8879C) |= 1;
+        global<u32>(game::exe::var::data::data_F8879C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters2 = string.characters.get();
         g_F88798 = 0;
@@ -51,7 +51,7 @@ s32 LuaBinding_RemoveListener(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8C6990, "auto_script", "LuaBinding_RemoveListener", GAME_MEMBER(LuaBinding_RemoveListener)},
+    {EXE_ROW(fn::script::LuaBinding_RemoveListener), "auto_script", "LuaBinding_RemoveListener", GAME_MEMBER(LuaBinding_RemoveListener)},
 };
 const bool installed = install(rows);
 }  // namespace

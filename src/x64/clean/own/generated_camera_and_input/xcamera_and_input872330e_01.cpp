@@ -138,7 +138,7 @@ void InputSubscription_Save(InputSubscription* self, ArchiveWriter* archiveWrite
     Object_16 local{};
     local.field_0 = 0;
     s32 value_8 = self->field_8;
-    if (value_8 == 0) value_8 = 0xf8a0c8;
+    if (value_8 == 0) value_8 = game::exe::var::data::data_F8A0C8;
     local.field_4 = value_8;
     callVirtual(archiveWriter, 3, {0, kText_callback, local.field_0, local.field_4});
     exe::ArchiveWriter_SaveIntSet(archiveWriter, &self->inputId, 0, kText_inputID);
@@ -151,18 +151,18 @@ void InputSubscription_Load(InputSubscription* self, ArchiveReader* archiveReade
 }
 
 x32::Rep rows[] = {
-    {0x872330, "auto_camera_and_input", "GamepadForce_ConstantRequestExpired", GAME_MEMBER(GamepadForce_ConstantRequestExpired)},
-    {0x8723B0, "auto_camera_and_input", "GamepadForce_FadingRequestValue", GAME_MEMBER(GamepadForce_FadingRequestValue)},
-    {0x872470, "auto_camera_and_input", "GamepadForce_AlternatingRequestValue", GAME_MEMBER(GamepadForce_AlternatingRequestValue)},
-    {0x8724A0, "auto_camera_and_input", "GamepadForce_AlternatingRequestExpired", GAME_MEMBER(GamepadForce_AlternatingRequestExpired)},
-    {0x8724C0, "auto_camera_and_input", "delete_native_force_request_base", GAME_MEMBER(delete_native_force_request_base)},
-    {0x88B410, "auto_camera_and_input", "named_pair_assign", GAME_MEMBER(named_pair_assign)},
-    {0x8C89D0, "auto_camera_and_input", "HackInputPress_Construct", GAME_MEMBER(HackInputPress_Construct)},
-    {0x8CFC10, "auto_camera_and_input", "function_8CFC10", GAME_MEMBER(function_8CFC10)},
-    {0x8D0060, "auto_camera_and_input", "HackInput_QueuePress", GAME_MEMBER(HackInput_QueuePress)},
-    {0x8D4950, "auto_camera_and_input", "GameSettings_ReleaseInputSettings", GAME_STDCALL(GameSettings_ReleaseInputSettings)},
-    {0x96EA70, "auto_camera_and_input", "InputSubscription_Save", GAME_MEMBER(InputSubscription_Save)},
-    {0x972750, "auto_camera_and_input", "InputSubscription_Load", GAME_MEMBER(InputSubscription_Load)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_ConstantRequestExpired), "auto_camera_and_input", "GamepadForce_ConstantRequestExpired", GAME_MEMBER(GamepadForce_ConstantRequestExpired)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_FadingRequestValue), "auto_camera_and_input", "GamepadForce_FadingRequestValue", GAME_MEMBER(GamepadForce_FadingRequestValue)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_AlternatingRequestValue), "auto_camera_and_input", "GamepadForce_AlternatingRequestValue", GAME_MEMBER(GamepadForce_AlternatingRequestValue)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_AlternatingRequestExpired), "auto_camera_and_input", "GamepadForce_AlternatingRequestExpired", GAME_MEMBER(GamepadForce_AlternatingRequestExpired)},
+    {EXE_ROW(fn::camera_and_input::delete_native_force_request_base), "auto_camera_and_input", "delete_native_force_request_base", GAME_MEMBER(delete_native_force_request_base)},
+    {EXE_ROW(fn::other::named_pair_assign_0088b410), "auto_camera_and_input", "named_pair_assign", GAME_MEMBER(named_pair_assign)},
+    {EXE_ROW(fn::camera::BSP_HackInputPress_Construct), "auto_camera_and_input", "HackInputPress_Construct", GAME_MEMBER(HackInputPress_Construct)},
+    {EXE_ROW(fn::camera_and_input::fn_8CFC10), "auto_camera_and_input", "function_8CFC10", GAME_MEMBER(function_8CFC10)},
+    {EXE_ROW(fn::hackInput::queuePress), "auto_camera_and_input", "HackInput_QueuePress", GAME_MEMBER(HackInput_QueuePress)},
+    {EXE_ROW(fn::camera_and_input::GameSettings_ReleaseInputSettings), "auto_camera_and_input", "GameSettings_ReleaseInputSettings", GAME_STDCALL(GameSettings_ReleaseInputSettings)},
+    {EXE_ROW(fn::camera_and_input::InputSubscription_Save), "auto_camera_and_input", "InputSubscription_Save", GAME_MEMBER(InputSubscription_Save)},
+    {EXE_ROW(fn::camera_and_input::InputSubscription_Load), "auto_camera_and_input", "InputSubscription_Load", GAME_MEMBER(InputSubscription_Load)},
 };
 extern "C" const x32::Fn k3a_0088B410 = GAME_MEMBER(named_pair_assign); extern "C" void k3_0088B410(x32::Cpu& c) { k3a_0088B410(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008C89D0 = GAME_MEMBER(HackInputPress_Construct); extern "C" void k3_008C89D0(x32::Cpu& c) { k3a_008C89D0(c); }   // K3 direct target

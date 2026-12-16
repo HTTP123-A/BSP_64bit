@@ -391,17 +391,17 @@ NamedClassBase* WreckClass_GetOrCreateActivated(WreckClass* self) {
 
 // 4B6980
 CloudLightColours* CloudLightColours_ConstructDefault(CloudLightColours* self) {
-    self->field_0 = 0x3e4ccccd;
-    self->field_4 = 0x3e4ccccd;
-    self->field_8 = 0x3e4ccccd;
+    self->field_0 = floatBits(0.2f);
+    self->field_4 = floatBits(0.2f);
+    self->field_8 = floatBits(0.2f);
     self->field_C = 0;
-    self->field_10 = 0x3f4ccccd;
-    self->field_14 = 0x3f4ccccd;
-    self->field_18 = 0x3f4ccccd;
+    self->field_10 = floatBits(0.8f);
+    self->field_14 = floatBits(0.8f);
+    self->field_18 = floatBits(0.8f);
     self->field_1C = 0;
-    self->field_20 = 0x3dcccccd;
-    self->field_24 = 0x3dcccccd;
-    self->field_28 = 0x3e99999a;
+    self->field_20 = floatBits(0.1f);
+    self->field_24 = floatBits(0.1f);
+    self->field_28 = floatBits(0.3f);
     self->field_2C = 0;
     return self;
 }
@@ -413,18 +413,18 @@ void LiveEffectManager_UnwindBase(LiveEffectManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4B2030, "auto_effects", "WreckClass_CreateInstance", GAME_MEMBER(WreckClass_CreateInstance)},
-    {0x4B2590, "auto_effects", "Wreck_Destruct", GAME_MEMBER(Wreck_Destruct)},
-    {0x4B2760, "auto_effects", "Wreck_PlaceOnSurface", GAME_MEMBER(Wreck_PlaceOnSurface)},
-    {0x4B2A70, "auto_effects", "function_4B2A70", GAME_STDCALL(function_4B2A70)},
-    {0x4B3480, "auto_effects", "Wreck_SEntityInit", GAME_MEMBER(Wreck_SEntityInit)},
-    {0x4B3B50, "auto_effects", "WreckClassRegistry_Construct", GAME_MEMBER(WreckClassRegistry_Construct)},
-    {0x4B3BC0, "auto_effects", "WreckClassRegistry_Destruct", GAME_MEMBER(WreckClassRegistry_Destruct)},
-    {0x4B3D20, "auto_effects", "WreckClass_GetOrCreate", GAME_MEMBER(WreckClass_GetOrCreate)},
-    {0x4B3E60, "auto_effects", "WreckClassRegistry_Clear", GAME_MEMBER(WreckClassRegistry_Clear)},
-    {0x4B3F10, "auto_effects", "WreckClass_GetOrCreateActivated", GAME_MEMBER(WreckClass_GetOrCreateActivated)},
-    {0x4B6980, "auto_effects", "CloudLightColours_ConstructDefault", GAME_MEMBER(CloudLightColours_ConstructDefault)},
-    {0x4B7F50, "auto_effects", "LiveEffectManager_UnwindBase", GAME_MEMBER(LiveEffectManager_UnwindBase)},
+    {EXE_ROW(fn::effects::WreckClass_CreateInstance), "auto_effects", "WreckClass_CreateInstance", GAME_MEMBER(WreckClass_CreateInstance)},
+    {EXE_ROW(fn::other::BSP_Wreck_Destruct), "auto_effects", "Wreck_Destruct", GAME_MEMBER(Wreck_Destruct)},
+    {EXE_ROW(fn::render::BSP_Wreck_PlaceOnSurface), "auto_effects", "Wreck_PlaceOnSurface", GAME_MEMBER(Wreck_PlaceOnSurface)},
+    {EXE_ROW(fn::effects::function_4B2A70), "auto_effects", "function_4B2A70", GAME_STDCALL(function_4B2A70)},
+    {EXE_ROW(fn::effects::Wreck_SEntityInit), "auto_effects", "Wreck_SEntityInit", GAME_MEMBER(Wreck_SEntityInit)},
+    {EXE_ROW(fn::effects::WreckClassRegistry_Construct), "auto_effects", "WreckClassRegistry_Construct", GAME_MEMBER(WreckClassRegistry_Construct)},
+    {EXE_ROW(fn::effects::WreckClassRegistry_Destruct), "auto_effects", "WreckClassRegistry_Destruct", GAME_MEMBER(WreckClassRegistry_Destruct)},
+    {EXE_ROW(fn::other::BSP_WreckClass_GetOrCreate), "auto_effects", "WreckClass_GetOrCreate", GAME_MEMBER(WreckClass_GetOrCreate)},
+    {EXE_ROW(fn::other::BSP_WreckClassRegistry_Clear), "auto_effects", "WreckClassRegistry_Clear", GAME_MEMBER(WreckClassRegistry_Clear)},
+    {EXE_ROW(fn::other::BSP_WreckClass_GetOrCreateActivated), "auto_effects", "WreckClass_GetOrCreateActivated", GAME_MEMBER(WreckClass_GetOrCreateActivated)},
+    {EXE_ROW(fn::render::BSP_CloudLightColours_ConstructDefault), "auto_effects", "CloudLightColours_ConstructDefault", GAME_MEMBER(CloudLightColours_ConstructDefault)},
+    {EXE_ROW(fn::effects::LiveEffectManager_UnwindBase), "auto_effects", "LiveEffectManager_UnwindBase", GAME_MEMBER(LiveEffectManager_UnwindBase)},
 };
 extern "C" const x32::Fn k3a_004B2590 = GAME_MEMBER(Wreck_Destruct); extern "C" void k3_004B2590(x32::Cpu& c) { k3a_004B2590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B2760 = GAME_MEMBER(Wreck_PlaceOnSurface); extern "C" void k3_004B2760(x32::Cpu& c) { k3a_004B2760(c); }   // K3 direct target

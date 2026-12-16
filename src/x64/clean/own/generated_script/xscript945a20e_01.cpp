@@ -9,7 +9,7 @@ namespace {
 s32 SpawnManager_LuaRemoveByID(SpawnManager* self, LuaBinding* luaBinding) {
     String string{};
     if (!(g_F89B68 & 1)) {
-        global<u32>(0xF89B68) |= 1;
+        global<u32>(game::exe::var::data::data_F89B68) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F89B64 = 0;
@@ -111,7 +111,7 @@ s32 SpawnManager_LuaSpawnNew(SpawnManager* self, s32 extra, LuaBinding* luaBindi
     Object_11 local2{};
     local2.spawnManager_1C.address = addressOf(self);
     if (!(g_F89B70 & 1)) {
-        global<u32>(0xF89B70) |= 1;
+        global<u32>(game::exe::var::data::data_F89B70) |= 1;
         exe::NativeString_Assign(&local2.field_14, kText_luakod);
         auto* characters = local2.field_14.characters.get();
         g_F89B6C = 0;
@@ -131,7 +131,7 @@ s32 SpawnManager_LuaSpawnNew(SpawnManager* self, s32 extra, LuaBinding* luaBindi
     const s32 integerOrDefault2 = exe::LuaReference_GetIntegerOrDefault(exe::LuaObject_GetByName(&local2.field_58, &local2.field_6C, kText_player), -1);
     local2.field_44 = integerOrDefault2;
     exe::LuaObject_Destruct(&local2.field_6C, integerOrDefault2);
-    exe::LuaObject_Destruct(&matrix.field_54, exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&local2.field_58, &matrix.field_54, kText_callback), extra, &local2.field_50, 0xce3a0c));
+    exe::LuaObject_Destruct(&matrix.field_54, exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&local2.field_58, &matrix.field_54, kText_callback), extra, &local2.field_50, s32(game::exe::var::strings::empty)));
     local2.field_80.site = 1e+02f;
     local2.field_88 = 1e+02f;
     local2.field_8C = 5e+02f;
@@ -142,7 +142,7 @@ s32 SpawnManager_LuaSpawnNew(SpawnManager* self, s32 extra, LuaBinding* luaBindi
     LuaObject luaObject{};
     exe::LuaObject_GetByName(&local2.field_58, &luaObject, kText_excludeRadiusOverride);
     exe::SpawnRequest_ReadExcludeRadius(&local2.field_80, luaObject.words, luaObject.kind, luaObject.index, luaObject.accuracy20percentRange, luaObject.tracked);
-    exe::LuaObject_Destruct(&matrix.field_40, exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&local2.field_58, &matrix.field_40, kText_id), extra, &local2.field_38, 0xce3a0c));
+    exe::LuaObject_Destruct(&matrix.field_40, exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&local2.field_58, &matrix.field_40, kText_id), extra, &local2.field_38, s32(game::exe::var::strings::empty)));
     exe::LuaObject_GetByName(&local2.field_58, &local2.field_B0, kText_groupMembers);
     local2.field_4 = 0;
     local2.sizedStoragePool_8.address = 0;
@@ -271,12 +271,12 @@ void enter_946390(Cpu& c) { enterPrivate(c, 0, [&] { return LuaBinding_SpawnNewI
 void enter_949750(Cpu& c) { enterPrivate(c, 1, [&] { return SpawnManager_LuaSpawnNew(incoming<SpawnManager*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<LuaBinding*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x945A20, "auto_script", "SpawnManager_LuaRemoveByID", GAME_MEMBER(SpawnManager_LuaRemoveByID)},
-    {0x945C30, "auto_script", "SpawnMember_Construct", GAME_MEMBER(SpawnMember_Construct)},
-    {0x946380, "auto_script", "LuaBinding_SpawnNewIDIsRequested", enter_946380},
-    {0x946390, "auto_script", "LuaBinding_SpawnNewIDRemove", enter_946390},
-    {0x949750, "auto_script", "SpawnManager_LuaSpawnNew", enter_949750},
-    {0x94C480, "auto_script", "LuaBinding_SpawnNew", GAME_MEMBER(LuaBinding_SpawnNew)},
+    {EXE_ROW(fn::script::BSP_SpawnManager_LuaRemoveByID), "auto_script", "SpawnManager_LuaRemoveByID", GAME_MEMBER(SpawnManager_LuaRemoveByID)},
+    {EXE_ROW(fn::other::BSP_SpawnMember_Construct), "auto_script", "SpawnMember_Construct", GAME_MEMBER(SpawnMember_Construct)},
+    {s32(game::exe::fn::camera::BSP_LuaBinding_SpawnNewIDIsRequested), "auto_script", "LuaBinding_SpawnNewIDIsRequested", enter_946380},
+    {s32(game::exe::fn::camera::BSP_LuaBinding_SpawnNewIDRemove), "auto_script", "LuaBinding_SpawnNewIDRemove", enter_946390},
+    {s32(game::exe::fn::script::BSP_SpawnManager_LuaSpawnNew), "auto_script", "SpawnManager_LuaSpawnNew", enter_949750},
+    {EXE_ROW(fn::script::LuaBinding_SpawnNew), "auto_script", "LuaBinding_SpawnNew", GAME_MEMBER(LuaBinding_SpawnNew)},
 };
 extern "C" const x32::Fn k3a_00945C30 = GAME_MEMBER(SpawnMember_Construct); extern "C" void k3_00945C30(x32::Cpu& c) { k3a_00945C30(c); }   // K3 direct target
 const bool installed = install(rows);

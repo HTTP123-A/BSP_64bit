@@ -72,9 +72,9 @@ BombViewCamera* BombViewCamera_Construct(BombViewCamera* self) {
 void enter_435210(Cpu& c) { enterPrivate(c, 0, [&] { return TorpedoViewCamera_Destruct(incoming<TorpedoViewCamera*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4307F0, "auto_weapons", "BombViewCamera_SetTarget", GAME_MEMBER(BombViewCamera_SetTarget)},
-    {0x435210, "auto_weapons", "TorpedoViewCamera_Destruct", enter_435210},
-    {0x435280, "auto_weapons", "BombViewCamera_Construct", GAME_MEMBER(BombViewCamera_Construct)},
+    {EXE_ROW(fn::weapons::BSP_BombViewCamera_SetTarget), "auto_weapons", "BombViewCamera_SetTarget", GAME_MEMBER(BombViewCamera_SetTarget)},
+    {s32(game::exe::fn::weapons::BSP_TorpedoViewCamera_Destruct), "auto_weapons", "TorpedoViewCamera_Destruct", enter_435210},
+    {EXE_ROW(fn::weapons::BSP_BombViewCamera_Construct), "auto_weapons", "BombViewCamera_Construct", GAME_MEMBER(BombViewCamera_Construct)},
 };
 extern "C" const x32::Fn k3a_004307F0 = GAME_MEMBER(BombViewCamera_SetTarget); extern "C" void k3_004307F0(x32::Cpu& c) { k3a_004307F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00435280 = GAME_MEMBER(BombViewCamera_Construct); extern "C" void k3_00435280(x32::Cpu& c) { k3a_00435280(c); }   // K3 direct target

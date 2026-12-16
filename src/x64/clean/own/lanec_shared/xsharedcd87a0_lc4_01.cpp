@@ -15,8 +15,8 @@ s32 function_CD8860() {
 }
 
 x32::Rep rows[] = {
-    {0xCD87A0, "lanec_shared", "function_CD87A0", GAME_STDCALL(function_CD87A0)},
-    {0xCD8860, "lanec_shared", "function_CD8860", GAME_STDCALL(function_CD8860)},
+    {EXE_ROW(fn::shared::function_CD87A0), "lanec_shared", "function_CD87A0", GAME_STDCALL(function_CD87A0)},
+    {EXE_ROW(fn::shared::function_CD8860), "lanec_shared", "function_CD8860", GAME_STDCALL(function_CD8860)},
 };
 const bool installed = install(rows);
 }  // namespace

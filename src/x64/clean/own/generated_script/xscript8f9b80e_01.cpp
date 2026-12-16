@@ -41,8 +41,8 @@ void function_8F9D30(Object_2* self, s32 extra, s32* to, u32, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x8F9B80, "auto_script", "function_8F9B80", GAME_REGISTERS(function_8F9B80)},
-    {0x8F9D30, "auto_script", "function_8F9D30", GAME_REGISTERS(function_8F9D30)},
+    {EXE_ROW(fn::script::function_8F9B80), "auto_script", "function_8F9B80", GAME_REGISTERS(function_8F9B80)},
+    {EXE_ROW(fn::script::function_8F9D30), "auto_script", "function_8F9D30", GAME_REGISTERS(function_8F9D30)},
 };
 const bool installed = install(rows);
 }  // namespace

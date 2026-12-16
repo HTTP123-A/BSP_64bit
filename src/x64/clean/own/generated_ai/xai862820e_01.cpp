@@ -89,7 +89,7 @@ void UnitGunneryAi_SetFlag7DClearGunTargets(UnitGunneryAi* self, s32 arg1) {
 
 // 8637D0
 bool UnitGunneryAi_AnyCategoryAcceptsTarget(UnitGunneryAi* self, EntityPose* entityPose) {
-    auto* p = pointer<s32>(0xE0A510);
+    auto* p = pointer<s32>(game::exe::var::categories::antiAir);
     s32 value = 0;
     while (table_E0A510[value] < 12) {
         const s32 p2 = *p;
@@ -97,14 +97,14 @@ bool UnitGunneryAi_AnyCategoryAcceptsTarget(UnitGunneryAi* self, EntityPose* ent
             return true;
         }
         ++value;
-        p = pointer<s32>(value * 4 + 0xe0a510);
+        p = pointer<s32>(value * 4 + game::exe::var::categories::antiAir);
     }
     return false;
 }
 
 // 863840
 bool UnitGunneryAi_ArtilleryGroupAcceptsTarget(UnitGunneryAi* self, EntityPose* entityPose) {
-    auto* p = pointer<s32>(0xE0A4F8);
+    auto* p = pointer<s32>(game::exe::var::categories::artillery);
     s32 value = 0;
     while (table_E0A4F8[value] < 12) {
         const s32 p2 = *p;
@@ -112,14 +112,14 @@ bool UnitGunneryAi_ArtilleryGroupAcceptsTarget(UnitGunneryAi* self, EntityPose* 
             return true;
         }
         ++value;
-        p = pointer<s32>(value * 4 + 0xe0a4f8);
+        p = pointer<s32>(value * 4 + game::exe::var::categories::artillery);
     }
     return false;
 }
 
 // 8638B0
 bool UnitGunneryAi_DepthChargeGroupAcceptsTarget(UnitGunneryAi* self, EntityPose* entityPose) {
-    auto* p = pointer<s32>(0xE0A528);
+    auto* p = pointer<s32>(game::exe::var::categories::depthCharges);
     s32 value = 0;
     while (table_E0A528[value] < 12) {
         const s32 p2 = *p;
@@ -127,14 +127,14 @@ bool UnitGunneryAi_DepthChargeGroupAcceptsTarget(UnitGunneryAi* self, EntityPose
             return true;
         }
         ++value;
-        p = pointer<s32>(value * 4 + 0xe0a528);
+        p = pointer<s32>(value * 4 + game::exe::var::categories::depthCharges);
     }
     return false;
 }
 
 // 863920
 bool UnitGunneryAi_TorpedoGroupAcceptsTarget(UnitGunneryAi* self, EntityPose* entityPose) {
-    auto* p = pointer<s32>(0xE0A520);
+    auto* p = pointer<s32>(game::exe::var::categories::torpedoes);
     s32 value = 0;
     while (table_E0A520[value] < 12) {
         const s32 p2 = *p;
@@ -142,7 +142,7 @@ bool UnitGunneryAi_TorpedoGroupAcceptsTarget(UnitGunneryAi* self, EntityPose* en
             return true;
         }
         ++value;
-        p = pointer<s32>(value * 4 + 0xe0a520);
+        p = pointer<s32>(value * 4 + game::exe::var::categories::torpedoes);
     }
     return false;
 }
@@ -294,18 +294,18 @@ UnitGunneryAi* UnitGunneryAi_Construct(UnitGunneryAi* self) {
 }
 
 x32::Rep rows[] = {
-    {0x862820, "auto_ai", "UnitGunneryAi_TargetClassAllowed", GAME_MEMBER(UnitGunneryAi_TargetClassAllowed)},
-    {0x8636A0, "auto_ai", "UnitGunneryAi_InstallPolicies", GAME_MEMBER(UnitGunneryAi_InstallPolicies)},
-    {0x863780, "auto_ai", "UnitGunneryAi_SetFlag7DClearGunTargets", GAME_MEMBER(UnitGunneryAi_SetFlag7DClearGunTargets)},
-    {0x8637D0, "auto_ai", "UnitGunneryAi_AnyCategoryAcceptsTarget", GAME_MEMBER(UnitGunneryAi_AnyCategoryAcceptsTarget)},
-    {0x863840, "auto_ai", "UnitGunneryAi_ArtilleryGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_ArtilleryGroupAcceptsTarget)},
-    {0x8638B0, "auto_ai", "UnitGunneryAi_DepthChargeGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_DepthChargeGroupAcceptsTarget)},
-    {0x863920, "auto_ai", "UnitGunneryAi_TorpedoGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_TorpedoGroupAcceptsTarget)},
-    {0x863990, "auto_ai", "UnitGunneryAi_ScoreCandidate", GAME_MEMBER(UnitGunneryAi_ScoreCandidate)},
-    {0x863A80, "auto_ai", "UnitGunneryAi_CreateDirectorBridge", GAME_MEMBER(UnitGunneryAi_CreateDirectorBridge)},
-    {0x864380, "auto_ai", "UnitGunneryAi_Destruct", GAME_MEMBER(UnitGunneryAi_Destruct)},
-    {0x864500, "auto_ai", "function_864500", GAME_MEMBER(function_864500)},
-    {0x864580, "auto_ai", "UnitGunneryAi_Construct", GAME_MEMBER(UnitGunneryAi_Construct)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_TargetClassAllowed), "auto_ai", "UnitGunneryAi_TargetClassAllowed", GAME_MEMBER(UnitGunneryAi_TargetClassAllowed)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_InstallPolicies), "auto_ai", "UnitGunneryAi_InstallPolicies", GAME_MEMBER(UnitGunneryAi_InstallPolicies)},
+    {EXE_ROW(fn::unitGunneryAi::setFlag7DClearGunTargets), "auto_ai", "UnitGunneryAi_SetFlag7DClearGunTargets", GAME_MEMBER(UnitGunneryAi_SetFlag7DClearGunTargets)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_AnyCategoryAcceptsTarget), "auto_ai", "UnitGunneryAi_AnyCategoryAcceptsTarget", GAME_MEMBER(UnitGunneryAi_AnyCategoryAcceptsTarget)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_ArtilleryGroupAcceptsTarget), "auto_ai", "UnitGunneryAi_ArtilleryGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_ArtilleryGroupAcceptsTarget)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_DepthChargeGroupAcceptsTarget), "auto_ai", "UnitGunneryAi_DepthChargeGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_DepthChargeGroupAcceptsTarget)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_TorpedoGroupAcceptsTarget), "auto_ai", "UnitGunneryAi_TorpedoGroupAcceptsTarget", GAME_MEMBER(UnitGunneryAi_TorpedoGroupAcceptsTarget)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_ScoreCandidate), "auto_ai", "UnitGunneryAi_ScoreCandidate", GAME_MEMBER(UnitGunneryAi_ScoreCandidate)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_CreateDirectorBridge), "auto_ai", "UnitGunneryAi_CreateDirectorBridge", GAME_MEMBER(UnitGunneryAi_CreateDirectorBridge)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_Destruct), "auto_ai", "UnitGunneryAi_Destruct", GAME_MEMBER(UnitGunneryAi_Destruct)},
+    {EXE_ROW(fn::ai::function_864500), "auto_ai", "function_864500", GAME_MEMBER(function_864500)},
+    {EXE_ROW(fn::units::gunners), "auto_ai", "UnitGunneryAi_Construct", GAME_MEMBER(UnitGunneryAi_Construct)},
 };
 extern "C" const x32::Fn k3a_00862820 = GAME_MEMBER(UnitGunneryAi_TargetClassAllowed); extern "C" void k3_00862820(x32::Cpu& c) { k3a_00862820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008636A0 = GAME_MEMBER(UnitGunneryAi_InstallPolicies); extern "C" void k3_008636A0(x32::Cpu& c) { k3a_008636A0(c); }   // K3 direct target

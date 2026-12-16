@@ -279,18 +279,18 @@ void DestroyNativeInstanceGenerator(DestroyNativeInstanceGenerator_2* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB1B890, "auto_scene", "WorldParameterTable_SetRecord", GAME_MEMBER(WorldParameterTable_SetRecord)},
-    {0xB23180, "auto_scene", "PhysicalIndexBuffer_ReleaseForReset", GAME_MEMBER(PhysicalIndexBuffer_ReleaseForReset)},
-    {0xB28370, "auto_scene", "HardwareLayoutTree_InitializeNode", GAME_MEMBER(HardwareLayoutTree_InitializeNode)},
-    {0xB29CD0, "auto_scene", "HardwareLayoutTree_AllocateNode", GAME_STDCALL(HardwareLayoutTree_AllocateNode)},
-    {0xB2F540, "auto_scene", "HardwareLayoutTree_InsertPair", GAME_MEMBER(HardwareLayoutTree_InsertPair)},
-    {0xB3C650, "auto_scene", "CockpitHelper_SetAttachedNode", GAME_MEMBER(CockpitHelper_SetAttachedNode)},
-    {0xB450D0, "auto_scene", "BuildingInstanceGenerator_Construct", GAME_MEMBER(BuildingInstanceGenerator_Construct)},
-    {0xB4B390, "auto_scene", "PhysicalIndexBuffer_UnregisterLogicalStream", GAME_MEMBER(PhysicalIndexBuffer_UnregisterLogicalStream)},
-    {0xB4EE70, "auto_scene", "DistortionOwner_ClearResources_D61F1C", GAME_MEMBER(DistortionOwner_ClearResources_D61F1C)},
-    {0xB556F0, "auto_scene", "WriteNativeGenericInstance", GAME_MEMBER(WriteNativeGenericInstance)},
-    {0xB55B20, "auto_scene", "InstanceGenerator_ConstructDeclarations", GAME_MEMBER(InstanceGenerator_ConstructDeclarations)},
-    {0xB55BE0, "auto_scene", "DestroyNativeInstanceGenerator", GAME_MEMBER(DestroyNativeInstanceGenerator)},
+    {EXE_ROW(fn::scene::WorldParameterTable_SetRecord), "auto_scene", "WorldParameterTable_SetRecord", GAME_MEMBER(WorldParameterTable_SetRecord)},
+    {EXE_ROW(fn::other::BSP_PhysicalIndexBuffer_ReleaseForReset), "auto_scene", "PhysicalIndexBuffer_ReleaseForReset", GAME_MEMBER(PhysicalIndexBuffer_ReleaseForReset)},
+    {EXE_ROW(fn::app::BSP_HardwareLayoutTree_InitializeNode), "auto_scene", "HardwareLayoutTree_InitializeNode", GAME_MEMBER(HardwareLayoutTree_InitializeNode)},
+    {EXE_ROW(fn::scene::HardwareLayoutTree_AllocateNode), "auto_scene", "HardwareLayoutTree_AllocateNode", GAME_STDCALL(HardwareLayoutTree_AllocateNode)},
+    {EXE_ROW(fn::other::BSP_HardwareLayoutTree_InsertPair), "auto_scene", "HardwareLayoutTree_InsertPair", GAME_MEMBER(HardwareLayoutTree_InsertPair)},
+    {EXE_ROW(fn::planes::attachCockpit), "auto_scene", "CockpitHelper_SetAttachedNode", GAME_MEMBER(CockpitHelper_SetAttachedNode)},
+    {EXE_ROW(fn::other::BSP_BuildingInstanceGenerator_Construct), "auto_scene", "BuildingInstanceGenerator_Construct", GAME_MEMBER(BuildingInstanceGenerator_Construct)},
+    {EXE_ROW(fn::scene::PhysicalIndexBuffer_UnregisterLogicalStream), "auto_scene", "PhysicalIndexBuffer_UnregisterLogicalStream", GAME_MEMBER(PhysicalIndexBuffer_UnregisterLogicalStream)},
+    {EXE_ROW(fn::files::BSP_DistortionOwner_ClearResources_D61F1C), "auto_scene", "DistortionOwner_ClearResources_D61F1C", GAME_MEMBER(DistortionOwner_ClearResources_D61F1C)},
+    {EXE_ROW(fn::scene::WriteNativeGenericInstance), "auto_scene", "WriteNativeGenericInstance", GAME_MEMBER(WriteNativeGenericInstance)},
+    {EXE_ROW(fn::other::BSP_InstanceGenerator_ConstructDeclarations), "auto_scene", "InstanceGenerator_ConstructDeclarations", GAME_MEMBER(InstanceGenerator_ConstructDeclarations)},
+    {EXE_ROW(fn::scene::DestroyNativeInstanceGenerator), "auto_scene", "DestroyNativeInstanceGenerator", GAME_MEMBER(DestroyNativeInstanceGenerator)},
 };
 extern "C" const x32::Fn k3a_00B23180 = GAME_MEMBER(PhysicalIndexBuffer_ReleaseForReset); extern "C" void k3_00B23180(x32::Cpu& c) { k3a_00B23180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B2F540 = GAME_MEMBER(HardwareLayoutTree_InsertPair); extern "C" void k3_00B2F540(x32::Cpu& c) { k3a_00B2F540(c); }   // K3 direct target

@@ -5,34 +5,34 @@
 #include "xscript746b90e_types.h"
 
 namespace game::xscript746b90e {
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_AirField = 0xCE5738;   // "AirField"
-constexpr u32 kText_BattleShip = 0xCEB7F0;   // "BattleShip"
-constexpr u32 kText_Bomber = 0xCFF608;   // "Bomber"
-constexpr u32 kText_Cargo = 0xCEB7E0;   // "Cargo"
-constexpr u32 kText_Cruiser = 0xCEB7E8;   // "Cruiser"
-constexpr u32 kText_Destroyer = 0xCEB7D4;   // "Destroyer"
-constexpr u32 kText_DiveBomber = 0xCFF620;   // "DiveBomber"
-constexpr u32 kText_Fighter = 0xCEBBE8;   // "Fighter"
-constexpr u32 kText_Kamikaze = 0xCFA714;   // "Kamikaze"
-constexpr u32 kText_LandFort = 0xCE5864;   // "LandFort"
-constexpr u32 kText_LandVehicle = 0xCE5858;   // "LandVehicle"
-constexpr u32 kText_LandingShip = 0xCEB7BC;   // "LandingShip"
-constexpr u32 kText_MotherShip = 0xCEB7FC;   // "MotherShip"
-constexpr u32 kText_ReconPlane = 0xCFF62C;   // "ReconPlane"
-constexpr u32 kText_Shipyard = 0xCE56E8;   // "Shipyard"
-constexpr u32 kText_Submarine = 0xCEB7B0;   // "Submarine"
-constexpr u32 kText_TorpedoBoat = 0xCEB7C8;   // "TorpedoBoat"
-constexpr u32 kText_TorpedoBomber = 0xCFF610;   // "TorpedoBomber"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_AirField = game::exe::var::text::AirField;   // "AirField"
+constexpr u32 kText_BattleShip = game::exe::var::text::BattleShip;   // "BattleShip"
+constexpr u32 kText_Bomber = game::exe::var::text::Bomber;   // "Bomber"
+constexpr u32 kText_Cargo = game::exe::var::text::Cargo;   // "Cargo"
+constexpr u32 kText_Cruiser = game::exe::var::text::Cruiser;   // "Cruiser"
+constexpr u32 kText_Destroyer = game::exe::var::text::Destroyer;   // "Destroyer"
+constexpr u32 kText_DiveBomber = game::exe::var::text::DiveBomber;   // "DiveBomber"
+constexpr u32 kText_Fighter = game::exe::var::text::Fighter;   // "Fighter"
+constexpr u32 kText_Kamikaze = game::exe::var::text::Kamikaze;   // "Kamikaze"
+constexpr u32 kText_LandFort = game::exe::var::text::LandFort;   // "LandFort"
+constexpr u32 kText_LandVehicle = game::exe::var::text::LandVehicle;   // "LandVehicle"
+constexpr u32 kText_LandingShip = game::exe::var::text::LandingShip;   // "LandingShip"
+constexpr u32 kText_MotherShip = game::exe::var::text::MotherShip;   // "MotherShip"
+constexpr u32 kText_ReconPlane = game::exe::var::text::ReconPlane;   // "ReconPlane"
+constexpr u32 kText_Shipyard = game::exe::var::text::Shipyard;   // "Shipyard"
+constexpr u32 kText_Submarine = game::exe::var::text::Submarine;   // "Submarine"
+constexpr u32 kText_TorpedoBoat = game::exe::var::text::TorpedoBoat;   // "TorpedoBoat"
+constexpr u32 kText_TorpedoBomber = game::exe::var::text::TorpedoBomber;   // "TorpedoBomber"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 namespace exe {
-inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
+inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
 }
 }

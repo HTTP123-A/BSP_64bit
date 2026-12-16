@@ -19,6 +19,7 @@ struct Port { uint32_t va; uint32_t (*fn)(PortMem&, uint32_t, const uint32_t*); 
 #define A3P(fid, name, kind, f) {fid, &a3::f<PortMem>},
 constexpr Port kPorts[] = {
 #include "gen_src/modules/ai/a3_tasks/ports_list.inc"
+#include "exe/addresses.h"
 };
 const A3Fn* row(uint32_t va) { for (const A3Fn& f : kA3Fn) if (f.va == va) return &f; return nullptr; }
 template <int I> void entry(x32::Cpu& c) {
@@ -31,7 +32,7 @@ void compose(x32::Cpu& c) { const x32::u32 sp = c.esp, ax = c.eax, cx = c.ecx, d
 void party(x32::Cpu& c) { const x32::u32 sp = c.esp, ax = c.eax, cx = c.ecx, dx = c.edx; { PortMem m(c); a4s2pc::party_think_a181a0(m, cx); } c.ecx = cx; c.edx = dx; x32::port_return(c, sp, ax, 0, 0, 0); }
 template <int... I> bool reg(std::integer_sequence<int, I...>) {
     ((row(kPorts[I].va) ? x32::reg_fn("a3tasks", kPorts[I].va, &entry<I>, row(kPorts[I].va)->name) : (void)0), ...);
-    x32::reg_fn("a4s2", 0xA2E720, compose, "coordinator_compose"); x32::reg_fn("a4s2", 0xA181A0, party, "party_think"); return true;
+    x32::reg_fn("a4s2", ::game::exe::fn::aiGroups::composePass, compose, "coordinator_compose"); x32::reg_fn("a4s2", ::game::exe::fn::aiPartyBrain::think, party, "party_think"); return true;
 }
 const bool done = reg(std::make_integer_sequence<int, (int)std::size(kPorts)>{});
 }

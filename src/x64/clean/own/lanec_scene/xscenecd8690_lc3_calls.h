@@ -5,23 +5,23 @@
 #include "xscenecd8690_lc3_types.h"
 
 namespace game::xscenecd8690_lc3 {
-constexpr u32 kText_cRenderMeshResource = 0xD637A4;   // "cRenderMeshResource"
-constexpr u32 kText_cSkinedMeshResource = 0xD637B8;   // "cSkinedMeshResource"
-inline Ref<TypeId>& g_1090210 = global<Ref<TypeId>>(0x1090210);
-inline Ref<TypeId>& g_1090214 = global<Ref<TypeId>>(0x1090214);
-inline u8& g_1090440 = global<u8>(0x1090440);
-inline u8& g_1090441 = global<u8>(0x1090441);
-inline s32& g_1090444 = global<s32>(0x1090444);
-inline Ref<TypeId>& g_1090448 = global<Ref<TypeId>>(0x1090448);
-inline Ref<TypeId>& g_109044C = global<Ref<TypeId>>(0x109044C);
-inline s32& g_1090450 = global<s32>(0x1090450);
-inline s32& g_1090454 = global<s32>(0x1090454);
-inline s32& g_1090458 = global<s32>(0x1090458);
-inline Ref<TypeId>& g_109045C = global<Ref<TypeId>>(0x109045C);
-inline Ref<TypeId>& g_1090460 = global<Ref<TypeId>>(0x1090460);
-inline s32& g_1090464 = global<s32>(0x1090464);
+constexpr u32 kText_cRenderMeshResource = game::exe::var::text::cRenderMeshResource;   // "cRenderMeshResource"
+constexpr u32 kText_cSkinedMeshResource = game::exe::var::text::cSkinedMeshResource;   // "cSkinedMeshResource"
+inline Ref<TypeId>& g_1090210 = global<Ref<TypeId>>(game::exe::var::data::sceneResourceType);
+inline Ref<TypeId>& g_1090214 = global<Ref<TypeId>>(game::exe::var::data::sceneResourceTypeHigh);
+inline u8& g_1090440 = global<u8>(game::exe::var::data::data_1090440);
+inline u8& g_1090441 = global<u8>(game::exe::var::data::data_1090441);
+inline s32& g_1090444 = global<s32>(game::exe::var::data::meshResourceType);
+inline Ref<TypeId>& g_1090448 = global<Ref<TypeId>>(game::exe::var::data::data_1090448);
+inline Ref<TypeId>& g_109044C = global<Ref<TypeId>>(game::exe::var::data::data_109044C);
+inline s32& g_1090450 = global<s32>(game::exe::var::data::data_1090450);
+inline s32& g_1090454 = global<s32>(game::exe::var::data::data_1090454);
+inline s32& g_1090458 = global<s32>(game::exe::var::data::data_1090458);
+inline Ref<TypeId>& g_109045C = global<Ref<TypeId>>(game::exe::var::data::data_109045C);
+inline Ref<TypeId>& g_1090460 = global<Ref<TypeId>>(game::exe::var::data::data_1090460);
+inline s32& g_1090464 = global<s32>(game::exe::var::data::data_1090464);
 namespace exe {
-inline s32 InitializeSceneResource(Word self) { return callVia<s32>(k3_00B869C0, 0xB869C0, self); }
-inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, 0x6FAC20, self); }
+inline s32 InitializeSceneResource(Word self) { return callVia<s32>(k3_00B869C0, game::exe::fn::files::BSP_InitializeSceneResource_00b869c0, self); }
+inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }
 }

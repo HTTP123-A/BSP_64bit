@@ -180,10 +180,10 @@ template<class E> struct WeaponHost : WeaponViews<E> {
     bool modifiersEnabled() const { return e.r8(G_MOD_ON) != 0; }
     u32 unk_F876A4() const { return e.r32(G_F876A4); }
     WeaponField<E,u32> reference(u32 address) const { return {e,address}; }
-    void setTriggerMessageTable(u32 message) { e.w32(message, 0xCFDE50); }
-    void setBaseMessageTable(u32 message) { e.w32(message, 0xCE4974); }
-    void readTypeString(u32 reader, u32 out) { readCommandString(reader, {0, 0xCE4AD0, 0, out}); }
-    bool isTorpedoCommand(u32 string) { return (nativeStringEqCi(string, {0xCFB414}) & 0xff) != 0; }
+    void setTriggerMessageTable(u32 message) { e.w32(message, ::game::exe::vtable::TriggerMessage); }
+    void setBaseMessageTable(u32 message) { e.w32(message, ::game::exe::vtable::Message); }
+    void readTypeString(u32 reader, u32 out) { readCommandString(reader, {0, ::game::exe::var::strings::type, 0, out}); }
+    bool isTorpedoCommand(u32 string) { return (nativeStringEqCi(string, {::game::exe::var::text::torpedo}) & 0xff) != 0; }
 };
 
 // 0x4142E0 retains the dot product in x87 until the final component store.

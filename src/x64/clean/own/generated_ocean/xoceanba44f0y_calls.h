@@ -5,49 +5,49 @@
 #include "xoceanba44f0y_types.h"
 
 namespace game::xoceanba44f0y {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kText_WaterParticle_mshd = 0xD63C1C;   // "WaterParticle.mshd"
-constexpr u32 kText_WaterParticle_mvfm = 0xD63BCC;   // "WaterParticle.mvfm"
-constexpr u32 kText_WaterParticles = 0xD63BBC;   // "WaterParticles"
-constexpr u32 kText_cColor = 0xD63BE0;   // "cColor"
-constexpr u32 kText_cMyTime = 0xD63BE8;   // "cMyTime"
-constexpr u32 kText_cTex1 = 0xD63BF8;   // "cTex1"
-constexpr u32 kText_cTex2 = 0xD63BF0;   // "cTex2"
-constexpr u32 kText_cVolumeCorner = 0xD63C00;   // "cVolumeCorner"
-constexpr u32 kText_cVolumeSize = 0xD63C10;   // "cVolumeSize"
-constexpr u32 kText_projocean_mvfm = 0xD5EDD0;   // "projocean.mvfm"
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kText_WaterParticle_mshd = game::exe::var::text::WaterParticle_mshd;   // "WaterParticle.mshd"
+constexpr u32 kText_WaterParticle_mvfm = game::exe::var::text::WaterParticle_mvfm;   // "WaterParticle.mvfm"
+constexpr u32 kText_WaterParticles = game::exe::var::text::WaterParticles;   // "WaterParticles"
+constexpr u32 kText_cColor = game::exe::var::text::cColor;   // "cColor"
+constexpr u32 kText_cMyTime = game::exe::var::text::cMyTime;   // "cMyTime"
+constexpr u32 kText_cTex1 = game::exe::var::text::cTex1;   // "cTex1"
+constexpr u32 kText_cTex2 = game::exe::var::text::cTex2;   // "cTex2"
+constexpr u32 kText_cVolumeCorner = game::exe::var::text::cVolumeCorner;   // "cVolumeCorner"
+constexpr u32 kText_cVolumeSize = game::exe::var::text::cVolumeSize;   // "cVolumeSize"
+constexpr u32 kText_projocean_mvfm = game::exe::var::text::projocean_mvfm;   // "projocean.mvfm"
 inline s32& g_0 = global<s32>(0x0);
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline u32& g_E13A88 = global<u32>(0xE13A88);
-inline u32* const table_E13A8C = &global<u32>(0xE13A8C);
-inline u8& g_E1444C = global<u8>(0xE1444C);
-inline u8& g_E1444D = global<u8>(0xE1444D);
-inline Ref<Object_28>& g_F8D394 = global<Ref<Object_28>>(0xF8D394);
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline u32& g_E13A88 = global<u32>(game::exe::var::ocean::dustRandomState);
+inline u32* const table_E13A8C = &global<u32>(game::exe::var::data::data_E13A8C);
+inline u8& g_E1444C = global<u8>(game::exe::var::data::data_E1444C);
+inline u8& g_E1444D = global<u8>(game::exe::var::data::data_E1444D);
+inline Ref<Object_28>& g_F8D394 = global<Ref<Object_28>>(game::exe::var::mission::renderer);
 namespace exe {
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
-inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(0xB18A40, self, {a1, a2}); }
-inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18AA0, self, {a1, a2}); }
-inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB18AC0, self, {a1, a2, a3}); }
-inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(0xB6D890, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
-inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(0xB73B60, 0); }
-inline s32 Geometry_SetIndexStream(Word self, Word a1) { return call<s32>(0xB73B70, self, {a1}); }
-inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(0xB73BB0, self, {a1, a2}); }
-inline s32 MeshObject_ClearDrawSectionOwners(Word self) { return call<s32>(0xB73C10, self); }
-inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(0xB73C60, self, {a1}); }
-inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(0xB73D70, self); }
-inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(0xB74640, self, {a1}); }
-inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(0xB74EB0, 0); }
-inline Node* GeneratedModel_Construct(Word self, Word a1) { return call<Node*>(0xB75030, self, {a1}); }
-inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
-inline DrawSection* DrawSection_Construct(Word self) { return call<DrawSection*>(0xB857F0, self); }
-inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(0xB85B80, self, {a1}); }
-inline DrawSection* DrawSectionPool_AllocateStaticSlot() { return call<DrawSection*>(0xB85EE0, 0); }
-inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
-inline s32 DrawSection_SetVertexLayout(Word self, Word a1) { return call<s32>(0xB86650, self, {a1}); }
-inline Object_6* OceanHeightGenerator_GetCurrentStream(Word self) { return callVia<Object_6*>(k3_00BA7080, 0xBA7080, self); }
-inline s32 RandomState_Refill(Word self) { return call<s32>(0xBF0D20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }
-inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setOwner, self, {a1, a2}); }
+inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::colourOfMaterial, self, {a1, a2}); }
+inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::render::floats4, self, {a1, a2, a3}); }
+inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(game::exe::fn::ship::initModel, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
+inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(game::exe::fn::menu::allocateMesh, 0); }
+inline s32 Geometry_SetIndexStream(Word self, Word a1) { return call<s32>(game::exe::fn::menu::setNumbers, self, {a1}); }
+inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setCorners, self, {a1, a2}); }
+inline s32 MeshObject_ClearDrawSectionOwners(Word self) { return call<s32>(game::exe::fn::mesh::forgetSections, self); }
+inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(game::exe::fn::menu::appendSection, self, {a1}); }
+inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(game::exe::fn::menu::constructMesh, self); }
+inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(game::exe::fn::effects::geometry, self, {a1}); }
+inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(game::exe::fn::menu::allocateNode, 0); }
+inline Node* GeneratedModel_Construct(Word self, Word a1) { return call<Node*>(game::exe::fn::effects::generatedModel, self, {a1}); }
+inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
+inline DrawSection* DrawSection_Construct(Word self) { return call<DrawSection*>(game::exe::fn::render::startSection, self); }
+inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(game::exe::fn::render::addStream, self, {a1}); }
+inline DrawSection* DrawSectionPool_AllocateStaticSlot() { return call<DrawSection*>(game::exe::fn::section::take, 0); }
+inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(game::exe::fn::section::setMaterial, self, {a1}); }
+inline s32 DrawSection_SetVertexLayout(Word self, Word a1) { return call<s32>(game::exe::fn::render::setLayout, self, {a1}); }
+inline Object_6* OceanHeightGenerator_GetCurrentStream(Word self) { return callVia<Object_6*>(k3_00BA7080, game::exe::fn::files::BSP_OceanHeightGenerator_GetCurrentStream, self); }
+inline s32 RandomState_Refill(Word self) { return call<s32>(game::exe::fn::other::BSP_RandomState_Refill, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline DrawSection* DrawSection_Create() { return call<DrawSection*>(game::exe::fn::menu::createSection, 0); }
+inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(game::exe::fn::menu::createMaterial, self); }
 }
 }

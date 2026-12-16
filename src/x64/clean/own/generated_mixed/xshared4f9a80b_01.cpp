@@ -14,7 +14,7 @@ void enter_4FDBA0(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC68808u;
+    word8 = game::exe::fn::other::EH_handler_00c68808;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -24,12 +24,12 @@ void enter_4FDBA0(Cpu& c) {
     word18 = edi;
     word10 = esi;
     edi = 0;
-    memory<u32>(esi) = 0xCEB198u;
+    memory<u32>(esi) = game::exe::var::rdata::loadingQueueVtable;
     setLow(ecx, 1);
     word4 = edi;
     memory<u32>(esi + 4) = edi;
     memory<u32>(esi + 8) = edi;
-    enter(c, entry - 0x18, 0xBD1970u, 0x4FDBD7u);  // Event_Create
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_Event_Create, game::exe::fn::other::BSP_LoadingQueue_Construct + 0x37);  // Event_Create
     ecx = wordC;
     memory<u32>(esi + 0xC) = eax;
     memory<u32>(esi + 0x10) = edi;
@@ -44,7 +44,7 @@ void enter_4FDBA0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x4FDBA0, "auto_mixed", "LoadingQueue_Construct", enter_4FDBA0},
+    {s32(game::exe::fn::other::BSP_LoadingQueue_Construct), "auto_mixed", "LoadingQueue_Construct", enter_4FDBA0},
 };
 const bool installed = install(rows);
 }  // namespace

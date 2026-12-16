@@ -71,12 +71,12 @@ void UnitGroup_ProduceMemberSlots(UnitGroup* self, s32 arg1) {
     object->field_10 = local2;
     auto* singleton2 = exe::GameSettings_GetSingleton(0);
     const float x_42C = singleton2->field_42C;
-    object->field_14 = at<float>(0xE08FE0, arg1 * 8) * x_42C;
-    object->field_24 = at<float>(0xE08FE4, arg1 * 8) * x_42C;
-    object->field_18 = at<float>(0xE090A8, arg1 * 8) * x_42C;
-    object->field_28 = at<float>(0xE090AC, arg1 * 8) * x_42C;
-    object->field_1C = at<float>(0xE09170, arg1 * 8) * x_42C;
-    object->field_2C = x_42C * at<float>(0xE09174, arg1 * 8);
+    object->field_14 = at<float>(game::exe::var::data::data_E08FE0, arg1 * 8) * x_42C;
+    object->field_24 = at<float>(game::exe::var::data::data_E08FE4, arg1 * 8) * x_42C;
+    object->field_18 = at<float>(game::exe::var::data::data_E090A8, arg1 * 8) * x_42C;
+    object->field_28 = at<float>(game::exe::var::data::data_E090AC, arg1 * 8) * x_42C;
+    object->field_1C = at<float>(game::exe::var::data::data_E09170, arg1 * 8) * x_42C;
+    object->field_2C = x_42C * at<float>(game::exe::var::data::data_E09174, arg1 * 8);
 }
 
 // 70EF30
@@ -196,7 +196,7 @@ float Gun_TorpedoBotAccuracyOrOne(Gun* self, s32 arg1) {
 
 // 72BC70
 s32 GunBot_DefaultSlot14_EmptyName() {
-    return 0xce3a0c;
+    return s32(game::exe::var::strings::empty);
 }
 
 // 72BC80
@@ -206,18 +206,18 @@ s32 GunBot_SetSkillIndex(GunBot* self, s32 index) {
 }
 
 x32::Rep rows[] = {
-    {0x70ECF0, "auto_ai", "UnitGroup_CreateFromScene", GAME_MEMBER(UnitGroup_CreateFromScene)},
-    {0x70ED30, "auto_ai", "UnitGroup_ProduceMemberSlots", GAME_MEMBER(UnitGroup_ProduceMemberSlots)},
-    {0x70EF30, "auto_ai", "UnitGroup_AddMember", GAME_MEMBER(UnitGroup_AddMember)},
-    {0x71C5B0, "auto_ai", "GunBotBase_AcceptsMessageGameUnitMsg", GAME_STDCALL(GunBotBase_AcceptsMessageGameUnitMsg)},
-    {0x721030, "auto_ai", "GameUnitMessage_ReadTargetDescriptor", GAME_MEMBER(GameUnitMessage_ReadTargetDescriptor)},
-    {0x727E70, "auto_ai", "Gun_SetBotSkill", GAME_MEMBER(Gun_SetBotSkill)},
-    {0x727F10, "auto_ai", "Gun_SetBotFireTarget", GAME_MEMBER(Gun_SetBotFireTarget)},
-    {0x728000, "auto_ai", "Gun_ClearBotFireTarget", GAME_MEMBER(Gun_ClearBotFireTarget)},
-    {0x7293D0, "auto_ai", "TickSubnodeOwner_DestructBase", GAME_MEMBER(TickSubnodeOwner_DestructBase)},
-    {0x729F40, "auto_ai", "Gun_TorpedoBotAccuracyOrOne", GAME_MEMBER(Gun_TorpedoBotAccuracyOrOne)},
-    {0x72BC70, "auto_ai", "GunBot_DefaultSlot14_EmptyName", GAME_STDCALL(GunBot_DefaultSlot14_EmptyName)},
-    {0x72BC80, "auto_ai", "GunBot_SetSkillIndex", GAME_MEMBER(GunBot_SetSkillIndex)},
+    {EXE_ROW(fn::ai::UnitGroup_CreateFromScene), "auto_ai", "UnitGroup_CreateFromScene", GAME_MEMBER(UnitGroup_CreateFromScene)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_ProduceMemberSlots), "auto_ai", "UnitGroup_ProduceMemberSlots", GAME_MEMBER(UnitGroup_ProduceMemberSlots)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_AddMember), "auto_ai", "UnitGroup_AddMember", GAME_MEMBER(UnitGroup_AddMember)},
+    {EXE_ROW(fn::ai::GunBotBase_AcceptsMessageGameUnitMsg), "auto_ai", "GunBotBase_AcceptsMessageGameUnitMsg", GAME_STDCALL(GunBotBase_AcceptsMessageGameUnitMsg)},
+    {EXE_ROW(fn::ai::BSP_GameUnitMessage_ReadTargetDescriptor), "auto_ai", "GameUnitMessage_ReadTargetDescriptor", GAME_MEMBER(GameUnitMessage_ReadTargetDescriptor)},
+    {EXE_ROW(fn::ai::Gun_SetBotSkill), "auto_ai", "Gun_SetBotSkill", GAME_MEMBER(Gun_SetBotSkill)},
+    {EXE_ROW(fn::weapons::BSP_Gun_SetBotFireTarget), "auto_ai", "Gun_SetBotFireTarget", GAME_MEMBER(Gun_SetBotFireTarget)},
+    {EXE_ROW(fn::gun::forgetTarget), "auto_ai", "Gun_ClearBotFireTarget", GAME_MEMBER(Gun_ClearBotFireTarget)},
+    {EXE_ROW(fn::other::BSP_TickSubnodeOwner_DestructBase), "auto_ai", "TickSubnodeOwner_DestructBase", GAME_MEMBER(TickSubnodeOwner_DestructBase)},
+    {EXE_ROW(fn::weapons::BSP_Gun_TorpedoBotAccuracyOrOne), "auto_ai", "Gun_TorpedoBotAccuracyOrOne", GAME_MEMBER(Gun_TorpedoBotAccuracyOrOne)},
+    {EXE_ROW(fn::ai::GunBot_DefaultSlot14_EmptyName), "auto_ai", "GunBot_DefaultSlot14_EmptyName", GAME_STDCALL(GunBot_DefaultSlot14_EmptyName)},
+    {EXE_ROW(fn::ai::GunBot_SetSkillIndex), "auto_ai", "GunBot_SetSkillIndex", GAME_MEMBER(GunBot_SetSkillIndex)},
 };
 extern "C" const x32::Fn k3a_0070ED30 = GAME_MEMBER(UnitGroup_ProduceMemberSlots); extern "C" void k3_0070ED30(x32::Cpu& c) { k3a_0070ED30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0070EF30 = GAME_MEMBER(UnitGroup_AddMember); extern "C" void k3_0070EF30(x32::Cpu& c) { k3a_0070EF30(c); }   // K3 direct target

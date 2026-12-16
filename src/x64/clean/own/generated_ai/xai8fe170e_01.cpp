@@ -20,7 +20,7 @@ void GunBot_ReadTargetTypeProperties(GunBot* self, Object_3* object) {
     if (s32(self->items_0[0]) != 0) {
         callVirtual(child_0, 4, {0, kText_eId, 1, &local});
         part<u16>(self->items_0, 2) = part<u16>(local.field_0, 0);
-        callVirtual(child_0, 4, {0, 0xd1806c, 4, &self->field_4});
+        callVirtual(child_0, 4, {0, s32(game::exe::var::rdata::rdata_D1806C), 4, &self->field_4});
     }
     if (s32(self->items_0[1]) != 0) callVirtual(child_0, 4, {0, kText_pos, 5, &self->field_8});
     callVirtual(child_0, 4, {0, kText_range, 2, &self->field_14});
@@ -37,7 +37,7 @@ void GunBot_WriteTargetTypeProperties(GunBot* self, Object_5* object) {
     callVirtual(object, 2);
     if (s32(self->items_0[0]) != 0) {
         callVirtual(object, 3, {0, kText_eId, 1, part<u16>(self->items_0, 2)});
-        callVirtual(object, 3, {0, 0xd1806c, 4, self->field_4});
+        callVirtual(object, 3, {0, s32(game::exe::var::rdata::rdata_D1806C), 4, self->field_4});
     }
     if (s32(self->items_0[1]) != 0) callVirtual(object, 3, {0, kText_pos, 5, &self->field_8});
     callVirtual(object, 3, {0, kText_range, 2, self->field_14});
@@ -134,18 +134,18 @@ void GunBot_AttachBallisticClass(GunBot* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x8FE170, "auto_ai", "GunBot_ReadTargetTypeProperties", GAME_MEMBER(GunBot_ReadTargetTypeProperties)},
-    {0x8FE2A0, "auto_ai", "GunBot_WriteTargetTypeProperties", GAME_MEMBER(GunBot_WriteTargetTypeProperties)},
-    {0x8FE660, "auto_ai", "GunBot_ReadBaseProperties", GAME_MEMBER(GunBot_ReadBaseProperties)},
-    {0x8FE6D0, "auto_ai", "GunBot_WriteBaseProperties", GAME_MEMBER(GunBot_WriteBaseProperties)},
-    {0x8FE740, "auto_ai", "GunBot_ConstructLeadClass", GAME_MEMBER(GunBot_ConstructLeadClass)},
-    {0x8FE790, "auto_ai", "GunBot_SetFireTargetThunk", GAME_MEMBER(GunBot_SetFireTargetThunk)},
-    {0x8FE7A0, "auto_ai", "GunBot_ClearFireTargetLeadClass", GAME_MEMBER(GunBot_ClearFireTargetLeadClass)},
-    {0x8FE800, "auto_ai", "GunBot_ReadPropertiesLeadClass", GAME_MEMBER(GunBot_ReadPropertiesLeadClass)},
-    {0x8FE8F0, "auto_ai", "GunBot_WritePropertiesLeadClass", GAME_MEMBER(GunBot_WritePropertiesLeadClass)},
-    {0x8FE9F0, "auto_ai", "GunBot_ConstructTurretClass", GAME_MEMBER(GunBot_ConstructTurretClass)},
-    {0x8FEA40, "auto_ai", "GunBot_SetFireTargetTurretClass", GAME_MEMBER(GunBot_SetFireTargetTurretClass)},
-    {0x8FF040, "auto_ai", "GunBot_AttachBallisticClass", GAME_MEMBER(GunBot_AttachBallisticClass)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_ReadTargetTypeProperties), "auto_ai", "GunBot_ReadTargetTypeProperties", GAME_MEMBER(GunBot_ReadTargetTypeProperties)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_WriteTargetTypeProperties), "auto_ai", "GunBot_WriteTargetTypeProperties", GAME_MEMBER(GunBot_WriteTargetTypeProperties)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_ReadBaseProperties), "auto_ai", "GunBot_ReadBaseProperties", GAME_MEMBER(GunBot_ReadBaseProperties)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_WriteBaseProperties), "auto_ai", "GunBot_WriteBaseProperties", GAME_MEMBER(GunBot_WriteBaseProperties)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_ConstructLeadClass), "auto_ai", "GunBot_ConstructLeadClass", GAME_MEMBER(GunBot_ConstructLeadClass)},
+    {EXE_ROW(fn::ai::GunBot_SetFireTargetThunk), "auto_ai", "GunBot_SetFireTargetThunk", GAME_MEMBER(GunBot_SetFireTargetThunk)},
+    {EXE_ROW(fn::ai::GunBot_ClearFireTargetLeadClass), "auto_ai", "GunBot_ClearFireTargetLeadClass", GAME_MEMBER(GunBot_ClearFireTargetLeadClass)},
+    {EXE_ROW(fn::ai::GunBot_ReadPropertiesLeadClass), "auto_ai", "GunBot_ReadPropertiesLeadClass", GAME_MEMBER(GunBot_ReadPropertiesLeadClass)},
+    {EXE_ROW(fn::ai::GunBot_WritePropertiesLeadClass), "auto_ai", "GunBot_WritePropertiesLeadClass", GAME_MEMBER(GunBot_WritePropertiesLeadClass)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_ConstructTurretClass), "auto_ai", "GunBot_ConstructTurretClass", GAME_MEMBER(GunBot_ConstructTurretClass)},
+    {EXE_ROW(fn::ai::GunBot_SetFireTargetTurretClass), "auto_ai", "GunBot_SetFireTargetTurretClass", GAME_MEMBER(GunBot_SetFireTargetTurretClass)},
+    {EXE_ROW(fn::ai::GunBot_AttachBallisticClass), "auto_ai", "GunBot_AttachBallisticClass", GAME_MEMBER(GunBot_AttachBallisticClass)},
 };
 extern "C" const x32::Fn k3a_008FE170 = GAME_MEMBER(GunBot_ReadTargetTypeProperties); extern "C" void k3_008FE170(x32::Cpu& c) { k3a_008FE170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008FE2A0 = GAME_MEMBER(GunBot_WriteTargetTypeProperties); extern "C" void k3_008FE2A0(x32::Cpu& c) { k3a_008FE2A0(c); }   // K3 direct target

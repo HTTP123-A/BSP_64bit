@@ -35,8 +35,8 @@ void enter_70CB40(Cpu& c) { enterPrivate(c, 1, [&] { return function_70CB40(inco
 void enter_70CB50(Cpu& c) { enterPrivate(c, 1, [&] { return function_70CB50(incoming<FlakProjectile*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x70CB40, "auto_weapons", "function_70CB40", enter_70CB40},
-    {0x70CB50, "auto_weapons", "function_70CB50", enter_70CB50},
+    {s32(game::exe::fn::weapons::fn_70CB40), "auto_weapons", "function_70CB40", enter_70CB40},
+    {s32(game::exe::fn::weapons::fn_70CB50), "auto_weapons", "function_70CB50", enter_70CB50},
 };
 const bool installed = install(rows);
 }  // namespace

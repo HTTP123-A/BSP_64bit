@@ -109,7 +109,7 @@ void UnitInstance_InitHealthAndParts(UnitTickableEntity* self) {
             if (allocate3) {
                 s32* p2 = pointer<s32>(*child_50 + 8);
                 const s32 result2 = callVirtual<s32>(self, 100 /* ReturnSix */);
-                construct = exe::UnitPartInstance_Construct(allocate3, self, call<s32>(u32(*p2), child_50, {result2, 0x3f733333}));
+                construct = exe::UnitPartInstance_Construct(allocate3, self, call<s32>(u32(*p2), child_50, {result2, s32(floatBits(0.95f))}));
                 break;
             }
         }
@@ -149,8 +149,8 @@ void UnitInstance_InitHealthAndParts(UnitTickableEntity* self) {
 }
 
 x32::Rep rows[] = {
-    {0x872F40, "auto_sound", "EffectSoundInstance_Update", GAME_MEMBER(EffectSoundInstance_Update)},
-    {0x87BCC0, "auto_sound", "UnitInstance_InitHealthAndParts", GAME_MEMBER(UnitInstance_InitHealthAndParts)},
+    {EXE_ROW(fn::sound::EffectSoundInstance_Update), "auto_sound", "EffectSoundInstance_Update", GAME_MEMBER(EffectSoundInstance_Update)},
+    {EXE_ROW(fn::unitInstance::initHealthAndParts), "auto_sound", "UnitInstance_InitHealthAndParts", GAME_MEMBER(UnitInstance_InitHealthAndParts)},
 };
 const bool installed = install(rows);
 }  // namespace

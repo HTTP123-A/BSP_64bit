@@ -312,7 +312,7 @@ void function_5BFD80() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -449,16 +449,16 @@ Object_12* function_5C01D0(Length_error_std* self, Object_12* object, Length_err
 }
 
 x32::Rep rows[] = {
-    {0x5B9D40, "auto_menu", "Unknown_VtCF0ED8_Destruct", GAME_MEMBER(Unknown_VtCF0ED8_Destruct)},
-    {0x5BA6D0, "auto_menu", "function_5BA6D0", GAME_MEMBER(function_5BA6D0)},
-    {0x5BA7B0, "auto_menu", "Unknown_VtCF0ED8_Construct", GAME_MEMBER(Unknown_VtCF0ED8_Construct)},
-    {0x5BD050, "auto_menu", "function_5BD050", GAME_MEMBER(function_5BD050)},
-    {0x5BDB10, "auto_menu", "function_5BDB10", GAME_MEMBER(function_5BDB10)},
-    {0x5BDB50, "auto_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x5BE240, "auto_menu", "HudMinimapScreen_LoadLayout", GAME_MEMBER(HudMinimapScreen_LoadLayout)},
-    {0x5BFD80, "auto_menu", "function_5BFD80", GAME_STDCALL(function_5BFD80)},
-    {0x5BFF00, "auto_menu", "function_5BFF00", GAME_MEMBER(function_5BFF00)},
-    {0x5C01D0, "auto_menu", "function_5C01D0", GAME_MEMBER(function_5C01D0)},
+    {EXE_ROW(fn::menu::Unknown_VtCF0ED8_Destruct), "auto_menu", "Unknown_VtCF0ED8_Destruct", GAME_MEMBER(Unknown_VtCF0ED8_Destruct)},
+    {EXE_ROW(fn::menu::fn_5BA6D0), "auto_menu", "function_5BA6D0", GAME_MEMBER(function_5BA6D0)},
+    {EXE_ROW(fn::other::Unknown_VtCF0ED8_Construct_005ba7b0), "auto_menu", "Unknown_VtCF0ED8_Construct", GAME_MEMBER(Unknown_VtCF0ED8_Construct)},
+    {EXE_ROW(fn::menu::fn_5BD050), "auto_menu", "function_5BD050", GAME_MEMBER(function_5BD050)},
+    {EXE_ROW(fn::menu::function_5BDB10), "auto_menu", "function_5BDB10", GAME_MEMBER(function_5BDB10)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor), "auto_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::menu::HudMinimapScreen_LoadLayout), "auto_menu", "HudMinimapScreen_LoadLayout", GAME_MEMBER(HudMinimapScreen_LoadLayout)},
+    {EXE_ROW(fn::menu::function_5BFD80), "auto_menu", "function_5BFD80", GAME_STDCALL(function_5BFD80)},
+    {EXE_ROW(fn::menu::fn_5BFF00), "auto_menu", "function_5BFF00", GAME_MEMBER(function_5BFF00)},
+    {EXE_ROW(fn::menu::function_5C01D0), "auto_menu", "function_5C01D0", GAME_MEMBER(function_5C01D0)},
 };
 extern "C" const x32::Fn k3a_005BA7B0 = GAME_MEMBER(Unknown_VtCF0ED8_Construct); extern "C" void k3_005BA7B0(x32::Cpu& c) { k3a_005BA7B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005BD050 = GAME_MEMBER(function_5BD050); extern "C" void k3_005BD050(x32::Cpu& c) { k3a_005BD050(c); }   // K3 direct target

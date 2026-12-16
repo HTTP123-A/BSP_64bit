@@ -169,7 +169,7 @@ BotTaskDropKamikaze* BotTaskDropKamikaze_Construct(BotTaskDropKamikaze* self, Ob
     auto* botApproachDropKamikaze = as<BotApproachDropKamikaze>(self->items_3F8);
     exe::BotApproachDropKamikaze_Construct(botApproachDropKamikaze, object, arg2);
     Unit* unit2 = pointer<Unit>(part<s32>(self->items_3F8, 4));
-    self->field_0 = 0xd1fc70;
+    self->field_0 = game::exe::var::rdata::rdata_D1FC70;
     botApproachDropKamikaze->speedRatio24 = kTable_BotTaskDropKamikaze;
     part<s32>(self->items_3F8, 196) = kTable_BotTaskDropKamikaze_;
     const bool isSquadronFlightLeader = exe::Unit_IsSquadronFlightLeader(unit2);
@@ -189,7 +189,7 @@ bool BotStateDropKamikazeFollow_ReleasePending(BotStateDropKamikazeFollow* self)
 
 // 9ADD20
 s32 Static00F8A424_Get() {
-    return 0xf8a424;
+    return s32(game::exe::var::data::data_F8A424);
 }
 
 // 9ADD30
@@ -208,7 +208,7 @@ bool BotTaskDropKamikaze_IsAttackState(BotTaskDropKamikaze* self, void* to) {
 
 // 9ADDC0
 s32 BotTaskDropKamikaze_CommandClass() {
-    return 0xe08f30;
+    return s32(game::exe::var::ai::cmdBombKamikaze);
 }
 
 // 9ADDE0
@@ -220,18 +220,18 @@ s32 BotTaskDropKamikaze_GetName() {
 void enter_9ADAE0(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskDropKamikaze_DestructApproachBlock(incoming<BotTaskDropKamikaze*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x9AD5E0, "auto_ai", "BotStateDropKamikazeRelease_Tick", GAME_MEMBER(BotStateDropKamikazeRelease_Tick)},
-    {0x9AD6A0, "auto_ai", "BotStateDropKamikazeRelease_Enter", GAME_MEMBER(BotStateDropKamikazeRelease_Enter)},
-    {0x9AD720, "auto_ai", "BotApproachDropKamikaze_Construct", GAME_MEMBER(BotApproachDropKamikaze_Construct)},
-    {0x9AD920, "auto_ai", "BotApproachDropKamikaze_ConstructFromBag", GAME_MEMBER(BotApproachDropKamikaze_ConstructFromBag)},
-    {0x9ADAE0, "auto_ai", "BotTaskDropKamikaze_DestructApproachBlock", enter_9ADAE0},
-    {0x9ADBF0, "auto_ai", "BotTaskDropKamikaze_Construct", GAME_MEMBER(BotTaskDropKamikaze_Construct)},
-    {0x9ADCC0, "auto_ai", "BotStateDropKamikazeFollow_ReleasePending", GAME_MEMBER(BotStateDropKamikazeFollow_ReleasePending)},
-    {0x9ADD20, "auto_ai", "Static00F8A424_Get", GAME_STDCALL(Static00F8A424_Get)},
-    {0x9ADD30, "auto_ai", "thunk_TRIV_body_0099b6e0", GAME_STDCALL(thunk_TRIV_body_0099b6e0)},
-    {0x9ADD40, "auto_ai", "BotTaskDropKamikaze_IsAttackState", GAME_MEMBER(BotTaskDropKamikaze_IsAttackState)},
-    {0x9ADDC0, "auto_ai", "BotTaskDropKamikaze_CommandClass", GAME_STDCALL(BotTaskDropKamikaze_CommandClass)},
-    {0x9ADDE0, "auto_ai", "BotTaskDropKamikaze_GetName", GAME_STDCALL(BotTaskDropKamikaze_GetName)},
+    {EXE_ROW(fn::ai::BotStateDropKamikazeRelease_Tick), "auto_ai", "BotStateDropKamikazeRelease_Tick", GAME_MEMBER(BotStateDropKamikazeRelease_Tick)},
+    {EXE_ROW(fn::ai::BotStateDropKamikazeRelease_Enter), "auto_ai", "BotStateDropKamikazeRelease_Enter", GAME_MEMBER(BotStateDropKamikazeRelease_Enter)},
+    {EXE_ROW(fn::other::BSP_BotApproachDropKamikaze_Construct), "auto_ai", "BotApproachDropKamikaze_Construct", GAME_MEMBER(BotApproachDropKamikaze_Construct)},
+    {EXE_ROW(fn::other::BSP_BotApproachDropKamikaze_ConstructFromBag), "auto_ai", "BotApproachDropKamikaze_ConstructFromBag", GAME_MEMBER(BotApproachDropKamikaze_ConstructFromBag)},
+    {s32(game::exe::fn::ai::BSP_BotTaskDropKamikaze_DestructApproachBlock), "auto_ai", "BotTaskDropKamikaze_DestructApproachBlock", enter_9ADAE0},
+    {EXE_ROW(fn::ai::BSP_BotTaskDropKamikaze_Construct), "auto_ai", "BotTaskDropKamikaze_Construct", GAME_MEMBER(BotTaskDropKamikaze_Construct)},
+    {EXE_ROW(fn::other::BSP_BotStateDropKamikazeFollow_ReleasePending), "auto_ai", "BotStateDropKamikazeFollow_ReleasePending", GAME_MEMBER(BotStateDropKamikazeFollow_ReleasePending)},
+    {EXE_ROW(fn::ai::Static00F8A424_Get), "auto_ai", "Static00F8A424_Get", GAME_STDCALL(Static00F8A424_Get)},
+    {EXE_ROW(fn::ai::thunk_TRIV_body_0099b6e0), "auto_ai", "thunk_TRIV_body_0099b6e0", GAME_STDCALL(thunk_TRIV_body_0099b6e0)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDropKamikaze_IsAttackState), "auto_ai", "BotTaskDropKamikaze_IsAttackState", GAME_MEMBER(BotTaskDropKamikaze_IsAttackState)},
+    {EXE_ROW(fn::ai::BotTaskDropKamikaze_CommandClass), "auto_ai", "BotTaskDropKamikaze_CommandClass", GAME_STDCALL(BotTaskDropKamikaze_CommandClass)},
+    {EXE_ROW(fn::ai::BotTaskDropKamikaze_GetName), "auto_ai", "BotTaskDropKamikaze_GetName", GAME_STDCALL(BotTaskDropKamikaze_GetName)},
 };
 extern "C" const x32::Fn k3a_009AD920 = GAME_MEMBER(BotApproachDropKamikaze_ConstructFromBag); extern "C" void k3_009AD920(x32::Cpu& c) { k3a_009AD920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009ADBF0 = GAME_MEMBER(BotTaskDropKamikaze_Construct); extern "C" void k3_009ADBF0(x32::Cpu& c) { k3a_009ADBF0(c); }   // K3 direct target

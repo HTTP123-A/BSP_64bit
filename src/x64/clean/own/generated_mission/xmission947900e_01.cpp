@@ -171,7 +171,7 @@ void SpawnRequest_CreateMembers(SpawnRequest* self, s32 arg1) {
         construct->field_28C = self->field_7C;
         exe::SceneUnit_DeferHierarchyToProperties(sceneUnit_4, 0, &local.field_50);
         s32 value_8 = object->field_8;
-        if (value_8 == 0) value_8 = 0xf89b40;
+        if (value_8 == 0) value_8 = game::exe::var::data::data_F89B40;
         SizedStoragePool* sizedStoragePool{};
         if (value_8 == 0) {
             sizedStoragePool = nullptr;
@@ -266,7 +266,7 @@ void insert_n_record(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::function_946A80();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_946A80();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -289,7 +289,7 @@ void insert_n_record(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -433,18 +433,18 @@ Object_43* function_96C630(Object_42* self, Object_43* object, u32* to) {
 }
 
 x32::Rep rows[] = {
-    {0x947900, "auto_mission", "function_947900", GAME_MEMBER(function_947900)},
-    {0x947A30, "auto_mission", "SpawnRequest_RunCompletion", GAME_MEMBER(SpawnRequest_RunCompletion)},
-    {0x947BC0, "auto_mission", "spawn_message_construct", GAME_MEMBER(spawn_message_construct)},
-    {0x9483D0, "auto_mission", "SpawnRequest_CreateMembers", GAME_MEMBER(SpawnRequest_CreateMembers)},
-    {0x9487D0, "auto_mission", "function_9487D0", GAME_MEMBER(function_9487D0)},
-    {0x9488F0, "auto_mission", "insert_n_record", GAME_MEMBER(insert_n_record)},
-    {0x948BB0, "auto_mission", "spawn_request_destroy", GAME_MEMBER(spawn_request_destroy)},
-    {0x949530, "auto_mission", "SpawnManager_EnqueueRequest", GAME_MEMBER(SpawnManager_EnqueueRequest)},
-    {0x95BA60, "auto_mission", "VehicleClass_MarkPartyRequired", GAME_REGISTERS(VehicleClass_MarkPartyRequired)},
-    {0x95BAB0, "auto_mission", "VehicleClass_IsEnemyOfLocalParty", GAME_MEMBER(VehicleClass_IsEnemyOfLocalParty)},
-    {0x9681D0, "auto_mission", "Unit_IsActiveForHitChannel", GAME_STDCALL(Unit_IsActiveForHitChannel)},
-    {0x96C630, "auto_mission", "function_96C630", GAME_MEMBER(function_96C630)},
+    {EXE_ROW(fn::mission::fn_947900), "auto_mission", "function_947900", GAME_MEMBER(function_947900)},
+    {EXE_ROW(fn::other::BSP_SpawnRequest_RunCompletion), "auto_mission", "SpawnRequest_RunCompletion", GAME_MEMBER(SpawnRequest_RunCompletion)},
+    {EXE_ROW(fn::other::spawn_message_construct_00947bc0), "auto_mission", "spawn_message_construct", GAME_MEMBER(spawn_message_construct)},
+    {EXE_ROW(fn::mission::SpawnRequest_CreateMembers), "auto_mission", "SpawnRequest_CreateMembers", GAME_MEMBER(SpawnRequest_CreateMembers)},
+    {EXE_ROW(fn::mission::function_9487D0), "auto_mission", "function_9487D0", GAME_MEMBER(function_9487D0)},
+    {EXE_ROW(fn::mission::insert_n_record), "auto_mission", "insert_n_record", GAME_MEMBER(insert_n_record)},
+    {EXE_ROW(fn::other::spawn_request_destroy_00948bb0), "auto_mission", "spawn_request_destroy", GAME_MEMBER(spawn_request_destroy)},
+    {EXE_ROW(fn::spawnManager::enqueueRequest), "auto_mission", "SpawnManager_EnqueueRequest", GAME_MEMBER(SpawnManager_EnqueueRequest)},
+    {EXE_ROW(fn::mission::needUnitClass), "auto_mission", "VehicleClass_MarkPartyRequired", GAME_REGISTERS(VehicleClass_MarkPartyRequired)},
+    {EXE_ROW(fn::other::BSP_VehicleClass_IsEnemyOfLocalParty), "auto_mission", "VehicleClass_IsEnemyOfLocalParty", GAME_MEMBER(VehicleClass_IsEnemyOfLocalParty)},
+    {EXE_ROW(fn::mission::Unit_IsActiveForHitChannel), "auto_mission", "Unit_IsActiveForHitChannel", GAME_STDCALL(Unit_IsActiveForHitChannel)},
+    {EXE_ROW(fn::mission::fn_96C630), "auto_mission", "function_96C630", GAME_MEMBER(function_96C630)},
 };
 extern "C" const x32::Fn k3a_00947900 = GAME_MEMBER(function_947900); extern "C" void k3_00947900(x32::Cpu& c) { k3a_00947900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00947A30 = GAME_MEMBER(SpawnRequest_RunCompletion); extern "C" void k3_00947A30(x32::Cpu& c) { k3a_00947A30(c); }   // K3 direct target

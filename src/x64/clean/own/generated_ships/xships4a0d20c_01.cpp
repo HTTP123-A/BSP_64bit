@@ -19,7 +19,7 @@ void enter_4A0D20(Cpu& c) {
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
     eax = memory<u32>(x32::g_fs);
-    push(c, 0xC639AEu);
+    push(c, game::exe::fn::eh::BSP_LandingTroop_DisembarkSoldiers);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
     esp -= 0x4CCu;
@@ -131,20 +131,20 @@ at4A0ED2:
     { const u32 left = edi, right = edi, result = u32(left - right); zero = result == 0; }
     ebp = memory<u32>(edi + 4);
     if (zero) goto at4A0EDE;
-    enter(c, esp, 0xBF6713u, 0x4A0EDEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1BE);  // LIBCRT_unmatched_00bf6713
 at4A0EDE:
     if (esi == ebp) goto at4A0F18;
     if (esi != memory<u32>(edi + 4)) goto at4A0EEC;
-    enter(c, esp, 0xBF6713u, 0x4A0EECu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1CC);  // LIBCRT_unmatched_00bf6713
 at4A0EEC:
-    { const u32 bits = memory<u32>(0xCE38B8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x38) = x0.u[0];
     if (esi != memory<u32>(edi + 4)) goto at4A0F03;
-    enter(c, esp, 0xBF6713u, 0x4A0F03u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1E3);  // LIBCRT_unmatched_00bf6713
 at4A0F03:
     memory<u32>(esi + 0x34) = 6;
     if (esi != memory<u32>(edi + 4)) goto at4A0F14;
-    enter(c, esp, 0xBF6713u, 0x4A0F14u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1F4);  // LIBCRT_unmatched_00bf6713
 at4A0F14:
     esi = memory<u32>(esi);
     goto at4A0ED2;
@@ -213,7 +213,7 @@ at4A0FCE:
     ecx = 0;
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A0FE5u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x2C5);  // Random_UniformFloatRange
     memory<float>(esp + 0x7C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x80));
     esp -= 8;
@@ -221,7 +221,7 @@ at4A0FCE:
     ecx = 0;
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A1003u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x2E3);  // Random_UniformFloatRange
     memory<float>(esp + 0x80) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x84));
     esp -= 8;
@@ -229,7 +229,7 @@ at4A0FCE:
     ecx = 0;
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A1024u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x304);  // Random_UniformFloatRange
     memory<float>(esp + 0x84) = float(fpu.pop());
     ebp = 0;
     { const u32 left = memory<u32>(ebx + 0x4C), right = ebp, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
@@ -364,14 +364,14 @@ at4A11D2:
     eax = esp + 0x3BC;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x7AF800u, 0x4A11E3u);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x4C3);  // ScenePath_TransformPointToWorld
     ebp += 0xFFFFFFFFu;
     push(c, ebp);
     ecx = esp + 0x3EC;
     push(c, ecx);
     ecx = esi;
     edi = eax;
-    enter(c, esp, 0x7AF800u, 0x4A11F8u);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x4D8);  // ScenePath_TransformPointToWorld
     fpu.push(memory<float>(eax));
     fpu[0] = fpu.sub(fpu[0], memory<float>(edi));
     memory<float>(esp + 0x40) = float(fpu.pop());
@@ -393,14 +393,14 @@ at4A11D2:
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     memory<float>(esp + 0x40) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(memory<float>(esp + 0x40));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
     if (carry || zero) goto at4A1281;
     fpu[0] = fpu.root(fpu[0]);  // sqrt
     memory<float>(esp + 0x40) = float(fpu.pop());
-    { const u32 bits = memory<u32>(0xCE38B8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x0 = {}; x0.u[0] = bits; }
     if (x0.f[0] > memory<float>(esp + 0x40)) goto at4A1283;
 at4A125C:
     memory<u8>(esp + 0x1B) = u8(1);
@@ -435,20 +435,20 @@ at4A1292:
     ecx = 0 - ecx;
     ecx |= eax;
     push(c, ecx);
-    enter(c, esp, 0xBF55BEu, 0x4A12ADu);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x58D);  // operator_new
     edi = memory<u32>(esp + 0x40);
     esi = eax;
     esp += 4;
     ecx = edi;
     memory<u32>(esp + 0x40) = esi;
     ebp = 0;
-    enter(c, esp, 0x415870u, 0x4A12C3u);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x5A3);
     if (s32(eax) <= 0) goto at4A13A5;
     esi += 8;
     edi = edi;
 at4A12D0:
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     push(c, ebp);
     ecx = edi;
     memory<u32>(esi - 8) = x1.u[0];
@@ -467,7 +467,7 @@ at4A12D0:
     memory<u32>(esi + 0x2C) = x0.u[0];
     memory<u32>(esi + 0x30) = x0.u[0];
     memory<u32>(esi + 0x34) = x1.u[0];
-    enter(c, esp, 0x7B05E0u, 0x4A1332u);
+    enter(c, esp, game::exe::fn::shared::fn_7B05E0, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x612);
     memory<float>(esp + 0x38) = float(fpu.pop());
     { const u32 bits = memory<u32>(edi + 0x1C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x200) = x0.u[0];
@@ -480,7 +480,7 @@ at4A12D0:
     fpu.push(memory<float>(esp + 0x18C));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xCE6638u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE6638));
     memory<float>(esp + 0x38) = float(fpu.pop());
 at4A1377:
     fpu.push(memory<float>(esp + 0x38));
@@ -492,11 +492,11 @@ at4A1377:
     push(c, ecx);
     ecx = edi;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x7B03C0u, 0x4A1390u);  // CameraPath_SampleWorld
+    enter(c, esp, game::exe::fn::camera::BSP_CameraPath_SampleWorld, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x670);  // CameraPath_SampleWorld
     ecx = edi;
     ebp += 1;
     esi += 0x40u;
-    enter(c, esp, 0x415870u, 0x4A139Du);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x67D);
     if (s32(ebp) < s32(eax)) goto at4A12D0;
 at4A13A5:
     if (memory<u8>(esp + 0x1B) != 0) goto at4A16D6;
@@ -505,11 +505,11 @@ at4A13A5:
     eax = esp + 0x3D4;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x7AF800u, 0x4A13C5u);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x6A5);  // ScenePath_TransformPointToWorld
     push(c, eax);
     push(c, 4);
     ecx = esi;
-    enter(c, esp, 0x7AD180u, 0x4A13CFu);  // PathPoints_SetPointLocal
+    enter(c, esp, game::exe::fn::other::BSP_PathPoints_SetPointLocal, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x6AF);  // PathPoints_SetPointLocal
     ecx = memory<u32>(edi + 8);
     if (ecx != 0) goto at4A13DA;
     eax = 0;
@@ -524,11 +524,11 @@ at4A13E2:
     ecx = esp + 0xD8;
     push(c, ecx);
     ecx = edi;
-    enter(c, esp, 0x7AF800u, 0x4A13F5u);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x6D5);  // ScenePath_TransformPointToWorld
     ecx = memory<u32>(esp + 0x48);
     ebp = 0;
     esi = 0;
-    enter(c, esp, 0x415870u, 0x4A1402u);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x6E2);
     eax -= 2;
     if (s32(eax) <= 0) goto at4A14FF;
     fpu.push(memory<float>(esp + 0xDC));
@@ -597,7 +597,7 @@ at4A14E5:
     ecx = memory<u32>(esp + 0x48);
     esi += 1;
     edi += 0xCu;
-    enter(c, esp, 0x415870u, 0x4A14F4u);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x7D4);
     eax -= 2;
     if (s32(esi) < s32(eax)) goto at4A1430;
 at4A14FF:
@@ -605,13 +605,13 @@ at4A14FF:
     edx = ebp - 1;
     ecx = esi;
     memory<u32>(esp + 0x1C) = edx;
-    enter(c, esp, 0x415870u, 0x4A1511u);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x7F1);
     eax += memory<u32>(esp + 0x1C);
     if (s32(ebp) >= s32(eax)) goto at4A1567;
     edi = esp + 0x360;
 at4A1520:
     ecx = esi;
-    enter(c, esp, 0x415870u, 0x4A1527u);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x807);
     ecx = eax;
     eax = ebp;
     ecx -= 1;
@@ -621,7 +621,7 @@ at4A1520:
     push(c, edx);
     edx = esp + 0x3A4;
     push(c, edx);
-    enter(c, esp, 0x7AF800u, 0x4A1541u);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x821);  // ScenePath_TransformPointToWorld
     fpu.push(memory<float>(eax));
     memory<float>(edi - 8) = float(fpu.pop());
     ecx = esi;
@@ -631,13 +631,13 @@ at4A1520:
     edi += 0xCu;
     fpu.push(memory<float>(eax + 8));
     memory<float>(edi - 0xC) = float(fpu.pop());
-    enter(c, esp, 0x415870u, 0x4A155Fu);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x83F);
     eax += memory<u32>(esp + 0x1C);
     if (s32(ebp) < s32(eax)) goto at4A1520;
 at4A1567:
     ecx = esi;
     edi = 0;
-    enter(c, esp, 0x415870u, 0x4A1570u);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x850);
     eax -= 1;
     if (s32(eax) <= 0) goto at4A159D;
     ebp = esp + 0x358;
@@ -646,11 +646,11 @@ at4A1580:
     push(c, ebp);
     push(c, edi);
     ecx = esi;
-    enter(c, esp, 0x7AD180u, 0x4A1589u);  // PathPoints_SetPointLocal
+    enter(c, esp, game::exe::fn::other::BSP_PathPoints_SetPointLocal, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x869);  // PathPoints_SetPointLocal
     ecx = esi;
     edi += 1;
     ebp += 0xCu;
-    enter(c, esp, 0x415870u, 0x4A1596u);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x876);
     eax -= 1;
     if (s32(edi) < s32(eax)) goto at4A1580;
 at4A159D:
@@ -739,7 +739,7 @@ at4A16D6:
     memory<float>(esp + 0x1C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x1C));
     memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(memory<float>(esp + 0x10));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -768,7 +768,7 @@ at4A1732:
     memory<float>(esp + 0x68) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x68));
     memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(memory<float>(esp + 0x10));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -805,13 +805,13 @@ at4A17C2:
     eax = esp + 0x404;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x7AF800u, 0x4A17DCu);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xABC);  // ScenePath_TransformPointToWorld
     push(c, ebp);
     ecx = esp + 0x3E0;
     push(c, ecx);
     ecx = esi;
     edi = eax;
-    enter(c, esp, 0x7AF800u, 0x4A17EEu);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xACE);  // ScenePath_TransformPointToWorld
     fpu.push(memory<float>(eax));
     fpu[0] = fpu.sub(fpu[0], memory<float>(edi));
     memory<float>(esp + 0x1C) = float(fpu.pop());
@@ -876,7 +876,7 @@ at4A187E:
     memory<float>(esp + 0x5C) = float(fpu.pop());
     if (!zero) goto at4A18C6;
     ecx = esi;
-    enter(c, esp, 0x7AF150u, 0x4A18C6u);  // CameraPath_DeriveKnots
+    enter(c, esp, game::exe::fn::camera::BSP_CameraPath_DeriveKnots, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xBA6);  // CameraPath_DeriveKnots
 at4A18C6:
     eax = memory<u32>(esp + 0x30);
     edx = memory<u32>(esp + 0x44);
@@ -886,7 +886,7 @@ at4A18C6:
     push(c, edx);
     ecx = esi;
     edi += eax;
-    enter(c, esp, 0x7B05E0u, 0x4A18DFu);
+    enter(c, esp, game::exe::fn::shared::fn_7B05E0, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xBBF);
     eax = memory<u32>(edi);
     ecx = memory<u32>(eax + 0x2C);
     ecx += 1;
@@ -896,7 +896,7 @@ at4A18C6:
 at4A18F1:
     fpu.push(memory<float>(esp + 0x1C));
     memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(memory<float>(esp + 0x10));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -938,16 +938,16 @@ at4A1938:
     ecx = 0 - ecx;
     ecx |= eax;
     push(c, ecx);
-    enter(c, esp, 0xBF55BEu, 0x4A1983u);  // operator_new
-    { const u32 bits = memory<u32>(0xCE69D0u); x0 = {}; x0.u[0] = bits; }
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xC63);  // operator_new
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE69D0); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x98) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE69CCu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE69CC); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0xA0) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE3800u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x0 = {}; x0.u[0] = bits; }
     esp += 4;
     { const u32 left = memory<u32>(ebx + 0xDC), right = 0, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x164) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE69C8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE69C8); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x1C) = eax;
     memory<u32>(esp + 0x16C) = x0.u[0];
     if (zero) goto at4A1AF8;
@@ -957,7 +957,7 @@ at4A1938:
     push(c, 1);
     edx = esp + 0x3F8;
     push(c, edx);
-    enter(c, esp, eax, 0x4A19F5u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xCD5);
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     ecx = memory<u32>(ebx + 0xDC);
     edx = memory<u32>(ecx);
@@ -968,7 +968,7 @@ at4A1938:
     eax = esp + 0x410;
     push(c, eax);
     memory<u32>(esp + 0xA4) = x0.u[0];
-    enter(c, esp, edx, 0x4A1A2Au);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xD0A);
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     ecx = memory<u32>(ebx + 0x48);
     memory<u32>(esp + 0x300) = x0.u[0];
@@ -1017,7 +1017,7 @@ at4A1A6A:
     memory<float>(esp + 0x164) = float(fpu[0]);
     fpu.push(memory<float>(esp + 0x10));
     memory<float>(esp + 0x16C) = float(fpu[0]);
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     fpu[3] = fpu.add(fpu[3], fpu[0]); fpu.drop();
@@ -1055,7 +1055,7 @@ at4A1B34:
     ecx = 0;
     if (s32(memory<u32>(esp + 0x34)) >= s32(eax)) goto at4A1B71;
     fpu.push(0.0);
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= memory<float>(ebx + 0x28);
     memory<float>(esp + 4) = float(fpu.pop());
     memory<u32>(esp) = x0.u[0];
@@ -1066,7 +1066,7 @@ at4A1B71:
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
 at4A1B7D:
-    enter(c, esp, 0xBD2F10u, 0x4A1B82u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xE62);  // Random_UniformFloatRange
     memory<float>(esp + 0x50) = float(fpu.pop());
     ecx = memory<u32>(esp + 0x30);
     fpu.push(memory<float>(ebx + 0x34));
@@ -1080,11 +1080,11 @@ at4A1B7D:
     eax += ecx;
     memory<float>(esp) = float(fpu.pop());
     ecx = 0;
-    enter(c, esp, 0xBD2F10u, 0x4A1BADu);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xE8D);  // Random_UniformFloatRange
     memory<float>(esp + 0x10) = float(fpu.pop());
     { const u32 bits = memory<u32>(esp + 0x50); x0 = {}; x0.u[0] = bits; }
     fpu.push(memory<float>(esp + 0x10));
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     memory<float>(esp + 0x1E4) = float(fpu.pop());
     eax = 0;
     memory<u32>(esp + 0x1B8) = eax;
@@ -1107,16 +1107,16 @@ at4A1B7D:
     memory<u32>(esp + 0x1E0) = x0.u[0];
     memory<u32>(esp + 0x1E4) = x0.u[0];
     memory<u32>(esp + 0x1F4) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE6448u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE6448); x0 = {}; x0.u[0] = bits; }
     push(c, edi);
     ecx = esi;
     memory<u32>(esp + 0x1E0) = x1.u[0];
     memory<u32>(esp + 0x1FC) = x0.u[0];
-    enter(c, esp, 0x488E30u, 0x4A1C69u);
+    enter(c, esp, game::exe::fn::ships::fn_488E30, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xF49);
     push(c, 1);
     ecx = esi;
     ebp = eax;
-    enter(c, esp, 0x490130u, 0x4A1C74u);
+    enter(c, esp, game::exe::fn::other::fn_490130, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xF54);
     x0.f[0] = float(s32(memory<u32>(esp + 0x2C)));
     memory<u32>(edi + 4) = ebp;
     eax = memory<u32>(ebp + 4);
@@ -1130,10 +1130,10 @@ at4A1B7D:
     memory<u32>(esp + 0x154) = x0.u[0];
     memory<u32>(esp + 0x2F0) = x0.u[0];
     if (!zero) goto at4A1CBB;
-    enter(c, esp, 0xBF6713u, 0x4A1CBBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xF9B);  // LIBCRT_unmatched_00bf6713
 at4A1CBB:
     if (edi != memory<u32>(esi + 4)) goto at4A1CC5;
-    enter(c, esp, 0xBF6713u, 0x4A1CC5u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xFA5);  // LIBCRT_unmatched_00bf6713
 at4A1CC5:
     { const u32 bits = memory<u32>(esp + 0x2E8); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x1C) = x0.u[0];
@@ -1142,7 +1142,7 @@ at4A1CC5:
     { const u32 bits = memory<u32>(esp + 0x2F0); x0 = {}; x0.u[0] = bits; }
     push(c, 0x2Cu);
     memory<u32>(edi + 0x24) = x0.u[0];
-    enter(c, esp, 0xBF681Bu, 0x4A1CF0u);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xFD0);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0x20) = eax;
     ebp = 0;
@@ -1153,7 +1153,7 @@ at4A1CC5:
     ecx = memory<u32>(ecx + 0x14);
     push(c, ecx);
     ecx = eax;
-    enter(c, esp, 0x7B28C0u, 0x4A1D13u);  // PathComponent_Construct
+    enter(c, esp, game::exe::fn::other::BSP_PathComponent_Construct, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0xFF3);  // PathComponent_Construct
     ebp = eax;
 at4A1D15:
     eax = memory<u32>(esi + 4);
@@ -1161,15 +1161,15 @@ at4A1D15:
     { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x4E4) = 0xFFFFFFFFu;
     if (!zero) goto at4A1D2F;
-    enter(c, esp, 0xBF6713u, 0x4A1D2Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x100F);  // LIBCRT_unmatched_00bf6713
 at4A1D2F:
     if (edi != memory<u32>(esi + 4)) goto at4A1D39;
-    enter(c, esp, 0xBF6713u, 0x4A1D39u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1019);  // LIBCRT_unmatched_00bf6713
 at4A1D39:
     ecx = memory<u32>(esp + 0x3C);
     memory<u32>(edi + 0x18) = ebp;
     memory<u32>(esp + 0x4C) = 0;
-    enter(c, esp, 0x415870u, 0x4A1D4Du);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x102D);
     if (s32(eax) <= 0) goto at4A2662;
     ebp = memory<u32>(esp + 0x40);
     ebp += 8;
@@ -1193,7 +1193,7 @@ at4A1D5C:
 at4A1DC8:
     ecx = memory<u32>(edi + 0x3C);
     if (ecx == 0) goto at4A1DD4;
-    enter(c, esp, 0x414DB0u, 0x4A1DD4u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x10B4);  // EntityPose_RefreshWorld
 at4A1DD4:
     eax = memory<u32>(edi + 0x3C);
     if (eax == 0) goto at4A1DF3;
@@ -1202,7 +1202,7 @@ at4A1DD4:
     edx = esp + 0x45C;
     push(c, edx);
     ecx = edi + 0x74;
-    enter(c, esp, 0x413920u, 0x4A1DF1u);  // Matrix_Multiply4x4
+    enter(c, esp, game::exe::fn::ship::multiplied, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x10D1);  // Matrix_Multiply4x4
     goto at4A1DF6;
 at4A1DF3:
     eax = edi + 0x74;
@@ -1251,11 +1251,11 @@ at4A1E68:
     push(c, ecx);
     eax = esp + 0x41C;
     memory<u32>(esp + 0x324) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     push(c, eax);
     ecx = esp + 0x320;
     memory<u32>(esp + 0x32C) = x0.u[0];
-    enter(c, esp, 0xB62D10u, 0x4A1EBEu);  // Vector4f_Transform
+    enter(c, esp, game::exe::fn::other::BSP_Vector4f_Transform, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x119E);  // Vector4f_Transform
     fpu.push(memory<float>(eax));
     memory<float>(esp + 0x214) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -1282,15 +1282,15 @@ at4A1E68:
     memory<float>(esp + 0x2D8) = float(fpu.pop());
     edi = memory<u32>(eax + 4);
     if (edi != eax) goto at4A1F39;
-    enter(c, esp, 0xBF6713u, 0x4A1F39u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1219);  // LIBCRT_unmatched_00bf6713
 at4A1F39:
     if (edi != memory<u32>(esi + 4)) goto at4A1F43;
-    enter(c, esp, 0xBF6713u, 0x4A1F43u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1223);  // LIBCRT_unmatched_00bf6713
 at4A1F43:
     ecx = esp + 0x2D0;
     push(c, ecx);
     ecx = memory<u32>(edi + 0x18);
-    enter(c, esp, 0x7AD330u, 0x4A1F53u);  // PathPoints_AddPointLocal
+    enter(c, esp, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1233);  // PathPoints_AddPointLocal
     fpu.push(memory<double>(esp + 0x20));
     edi = memory<u32>(ebx + 0xDC);
     memory<float>(esp + 0x10) = float(fpu.pop());
@@ -1299,7 +1299,7 @@ at4A1F43:
     fpu[0] = std::fabs(fpu[0]);
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A2B0u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A2B0));
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0xD0));
     memory<float>(esp + 0xD0) = float(fpu.pop());
     if (zero) goto at4A1F97;
@@ -1308,7 +1308,7 @@ at4A1F43:
 at4A1F97:
     ecx = memory<u32>(edi + 0x3C);
     if (ecx == 0) goto at4A1FA3;
-    enter(c, esp, 0x414DB0u, 0x4A1FA3u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1283);  // EntityPose_RefreshWorld
 at4A1FA3:
     eax = memory<u32>(edi + 0x3C);
     if (eax == 0) goto at4A1FC2;
@@ -1317,7 +1317,7 @@ at4A1FA3:
     edx = esp + 0x49C;
     push(c, edx);
     ecx = edi + 0x74;
-    enter(c, esp, 0x413920u, 0x4A1FC0u);  // Matrix_Multiply4x4
+    enter(c, esp, game::exe::fn::ship::multiplied, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x12A0);  // Matrix_Multiply4x4
     goto at4A1FC5;
 at4A1FC2:
     eax = edi + 0x74;
@@ -1366,11 +1366,11 @@ at4A2037:
     push(c, ecx);
     eax = esp + 0x43C;
     memory<u32>(esp + 0x344) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     push(c, eax);
     ecx = esp + 0x340;
     memory<u32>(esp + 0x34C) = x0.u[0];
-    enter(c, esp, 0xB62D10u, 0x4A208Du);  // Vector4f_Transform
+    enter(c, esp, game::exe::fn::other::BSP_Vector4f_Transform, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x136D);  // Vector4f_Transform
     fpu.push(memory<float>(eax));
     memory<float>(esp + 0x228) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -1397,10 +1397,10 @@ at4A2037:
     memory<float>(esp + 0x2E4) = float(fpu.pop());
     edi = memory<u32>(eax + 4);
     if (edi != eax) goto at4A2108;
-    enter(c, esp, 0xBF6713u, 0x4A2108u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x13E8);  // LIBCRT_unmatched_00bf6713
 at4A2108:
     if (edi != memory<u32>(esi + 4)) goto at4A2112;
-    enter(c, esp, 0xBF6713u, 0x4A2112u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x13F2);  // LIBCRT_unmatched_00bf6713
 at4A2112:
     ecx = esp + 0x2DC;
     push(c, ecx);
@@ -1438,27 +1438,27 @@ at4A211F:
     memory<u32>(esp + 0x118) = x0.u[0];
     { const u32 bits = memory<u32>(ebp + 0x34); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x11C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF8758Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8758C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0xF0) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87590u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87590); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0xF4) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87594u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87594); x0 = {}; x0.u[0] = bits; }
     ecx = esp + 0xE0;
     memory<u32>(esp + 0xF8) = x0.u[0];
-    enter(c, esp, 0x85DAD0u, 0x4A223Eu);  // Matrix_OrthonormalizeFromRowYThenZ
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x151E);  // Matrix_OrthonormalizeFromRowYThenZ
     if (s32(memory<u32>(esp + 0x4C)) > 0) goto at4A24B7;
     if (memory<u8>(esp + 0x37) == 0) goto at4A24B7;
     ecx = memory<u32>(esp + 0x3C);
     push(c, 0);
     edx = esp + 0x3B0;
     push(c, edx);
-    enter(c, esp, 0x7AF800u, 0x4A2267u);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1547);  // ScenePath_TransformPointToWorld
     ecx = memory<u32>(esp + 0x3C);
     edi = eax;
     push(c, 1);
     eax = esp + 0x3C8;
     push(c, eax);
-    enter(c, esp, 0x7AF800u, 0x4A227Cu);  // ScenePath_TransformPointToWorld
+    enter(c, esp, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x155C);  // ScenePath_TransformPointToWorld
     fpu.push(memory<float>(eax));
     fpu[0] = fpu.sub(fpu[0], memory<float>(edi));
     memory<float>(esp + 0xB4) = float(fpu.pop());
@@ -1507,7 +1507,7 @@ at4A2312:
     memory<u32>(esp + 0xB0) = x0.u[0];
 at4A2320:
     fpu.push(memory<float>(esp + 0xB0));
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     { const double copy = fpu[0]; fpu.push(copy); }
     ecx = ebx + 0x58;
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0xB4));
@@ -1523,7 +1523,7 @@ at4A2320:
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0xC4));
     memory<float>(esp + 0x180) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x178));
-    fpu.push(memory<double>(0xD7A308u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x25C) = float(fpu.pop());
@@ -1547,7 +1547,7 @@ at4A2320:
     memory<float>(esp + 0x354) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x130));
     memory<float>(esp + 0x358) = float(fpu.pop());
-    enter(c, esp, 0xB62D10u, 0x4A241Du);  // Vector4f_Transform
+    enter(c, esp, game::exe::fn::other::BSP_Vector4f_Transform, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x16FD);  // Vector4f_Transform
     fpu.push(memory<float>(eax));
     memory<float>(esp + 0x244) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -1574,25 +1574,25 @@ at4A2320:
     memory<float>(esp + 0x2CC) = float(fpu.pop());
     edi = memory<u32>(eax + 4);
     if (edi != eax) goto at4A2498;
-    enter(c, esp, 0xBF6713u, 0x4A2498u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1778);  // LIBCRT_unmatched_00bf6713
 at4A2498:
     if (edi != memory<u32>(esi + 4)) goto at4A24A2;
-    enter(c, esp, 0xBF6713u, 0x4A24A2u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1782);  // LIBCRT_unmatched_00bf6713
 at4A24A2:
     ecx = memory<u32>(edi + 0x18);
     eax = esp + 0x2C4;
     push(c, eax);
-    enter(c, esp, 0x7AD330u, 0x4A24B2u);  // PathPoints_AddPointLocal
+    enter(c, esp, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1792);  // PathPoints_AddPointLocal
     goto at4A254F;
 at4A24B7:
-    fpu.push(memory<float>(0xCE54A0u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE54A0));
     esp -= 8;
     memory<float>(esp + 4) = float(fpu.pop());
     ecx = 0;
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A24D0u);  // Random_UniformFloatRange
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE69C0u));
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x17B0);  // Random_UniformFloatRange
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE69C0));
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x50));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
@@ -1623,11 +1623,11 @@ at4A254F:
     push(c, ecx);
     edx = esp + 0x42C;
     memory<u32>(esp + 0x334) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     push(c, edx);
     ecx = esp + 0x330;
     memory<u32>(esp + 0x33C) = x0.u[0];
-    enter(c, esp, 0xB62D10u, 0x4A25AEu);  // Vector4f_Transform
+    enter(c, esp, game::exe::fn::other::BSP_Vector4f_Transform, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x188E);  // Vector4f_Transform
     fpu.push(memory<float>(eax));
     memory<float>(esp + 0x260) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -1654,22 +1654,22 @@ at4A254F:
     memory<float>(esp + 0x2FC) = float(fpu.pop());
     edi = memory<u32>(eax + 4);
     if (edi != eax) goto at4A2629;
-    enter(c, esp, 0xBF6713u, 0x4A2629u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1909);  // LIBCRT_unmatched_00bf6713
 at4A2629:
     if (edi != memory<u32>(esi + 4)) goto at4A2633;
-    enter(c, esp, 0xBF6713u, 0x4A2633u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1913);  // LIBCRT_unmatched_00bf6713
 at4A2633:
     eax = esp + 0x2F4;
     push(c, eax);
 at4A263B:
     ecx = memory<u32>(edi + 0x18);
-    enter(c, esp, 0x7AD330u, 0x4A2643u);  // PathPoints_AddPointLocal
+    enter(c, esp, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1923);  // PathPoints_AddPointLocal
     edi = memory<u32>(esp + 0x4C);
     ecx = memory<u32>(esp + 0x3C);
     edi += 1;
     memory<u32>(esp + 0x4C) = edi;
     ebp += 0x40u;
-    enter(c, esp, 0x415870u, 0x4A265Au);
+    enter(c, esp, game::exe::fn::script::pathPointCountCall, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x193A);
     if (s32(edi) < s32(eax)) goto at4A1D5C;
 at4A2662:
     fpu.push(memory<float>(esp + 0x54));
@@ -1747,7 +1747,7 @@ at4A275B:
     if (memory<u8>(esp + 0x1B) != 0) goto at4A2A01;
     fpu.push(memory<float>(esp + 0x68));
     memory<float>(esp + 0x20) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(memory<float>(esp + 0x20));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -1766,7 +1766,7 @@ at4A27A2:
     ecx = memory<u32>(ebx + 0x48);
     ebp = memory<u32>(esp + 0x30);
     memory<float>(esp + 0x20) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     edi = ecx + ebp * 4;
     fpu.push(memory<float>(esp + 0x20));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
@@ -1788,7 +1788,7 @@ at4A27E8:
     eax = edx;
     esp -= 8;
     ecx = 0;
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x28) = float(fpu.pop());
@@ -1811,7 +1811,7 @@ at4A27E8:
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A2858u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1B38);  // Random_UniformFloatRange
     fpu[0] = fpu.add(fpu[0], memory<s32>(esp + 0x44));
     ecx = memory<u32>(ebx + 0x48);
     edx = memory<u32>(ecx + ebp * 4);
@@ -1844,9 +1844,9 @@ at4A27E8:
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A28EBu);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1BCB);  // Random_UniformFloatRange
     fpu.push(memory<s32>(esp + 0x64));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     memory<float>(esp + 0x20) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x138));
@@ -1881,26 +1881,26 @@ at4A27E8:
     memory<float>(esp + 0x314) = float(fpu.pop());
     edi = memory<u32>(eax + 4);
     if (edi != eax) goto at4A29BE;
-    enter(c, esp, 0xBF6713u, 0x4A29BEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1C9E);  // LIBCRT_unmatched_00bf6713
 at4A29BE:
     if (edi != memory<u32>(esi + 4)) goto at4A29C8;
-    enter(c, esp, 0xBF6713u, 0x4A29C8u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1CA8);  // LIBCRT_unmatched_00bf6713
 at4A29C8:
     ecx = esp + 0x30C;
     push(c, ecx);
     ecx = memory<u32>(edi + 0x18);
-    enter(c, esp, 0x7AD330u, 0x4A29D8u);  // PathPoints_AddPointLocal
+    enter(c, esp, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1CB8);  // PathPoints_AddPointLocal
     eax = memory<u32>(esi + 4);
     edi = memory<u32>(eax + 4);
     if (edi != eax) goto at4A29E7;
-    enter(c, esp, 0xBF6713u, 0x4A29E7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1CC7);  // LIBCRT_unmatched_00bf6713
 at4A29E7:
     if (edi != memory<u32>(esi + 4)) goto at4A29F1;
-    enter(c, esp, 0xBF6713u, 0x4A29F1u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1CD1);  // LIBCRT_unmatched_00bf6713
 at4A29F1:
     ecx = memory<u32>(edi + 0x18);
     if (memory<u8>(ecx + 0x18) != 0) goto at4A2A05;
-    enter(c, esp, 0x7AF150u, 0x4A29FFu);  // CameraPath_DeriveKnots
+    enter(c, esp, game::exe::fn::camera::BSP_CameraPath_DeriveKnots, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1CDF);  // CameraPath_DeriveKnots
     goto at4A2A05;
 at4A2A01:
     ebp = memory<u32>(esp + 0x30);
@@ -1913,7 +1913,7 @@ at4A2A05:
     edx = ecx;
     edi = memory<u32>(edx + 0xC);
     ecx = 0;
-    enter(c, esp, 0xBD2FC0u, 0x4A2A24u);  // RandomThreads_NextU32
+    enter(c, esp, game::exe::fn::random::bits, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1D04);  // RandomThreads_NextU32
     edx = 0;
     { const u64 number = wide(eax, edx); const u32 by = edi; eax = u32(number / by); edx = u32(number % by); }
     eax = memory<u32>(esp + 0x30);
@@ -1933,11 +1933,11 @@ at4A2A05:
     { const u32 left = eax, right = memory<u32>(esi + 4), result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x2B4) = eax;
     if (!zero) goto at4A2A61;
-    enter(c, esp, 0xBF6713u, 0x4A2A61u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1D41);  // LIBCRT_unmatched_00bf6713
 at4A2A61:
     ecx = memory<u32>(esp + 0x2B4);
     if (ecx != memory<u32>(esi + 4)) goto at4A2A72;
-    enter(c, esp, 0xBF6713u, 0x4A2A72u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1D52);  // LIBCRT_unmatched_00bf6713
 at4A2A72:
     edx = memory<u32>(edi);
     fpu.push(memory<float>(edx + 4));
@@ -1947,7 +1947,7 @@ at4A2A72:
     ecx = 0;
     fpu.push(memory<float>(eax + 8));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A2A8Eu);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1D6E);  // Random_UniformFloatRange
     ecx = memory<u32>(esp + 0x2B4);
     ebp = memory<u32>(esp + 0x30);
     memory<float>(ecx + 0x3C) = float(fpu.pop());
@@ -1963,15 +1963,15 @@ at4A2A9C:
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A2AC6u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1DA6);  // Random_UniformFloatRange
     goto at4A2AEA;
 at4A2AC8:
     eax = memory<u32>(eax);
     fpu.push(memory<float>(eax + 0x28));
     memory<float>(esp + 4) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3868u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3868));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A2ADFu);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1DBF);  // Random_UniformFloatRange
     ecx = memory<u32>(esp + 0x1C);
     edx = memory<u32>(esp + 0x2C);
     fpu[0] = fpu.add(fpu[0], memory<s32>(ecx + edx * 4));
@@ -1980,20 +1980,20 @@ at4A2AEA:
     memory<double>(esp + 0x20) = fpu.pop();
     ebp = memory<u32>(eax + 4);
     if (ebp != eax) goto at4A2AFD;
-    enter(c, esp, 0xBF6713u, 0x4A2AFDu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1DDD);  // LIBCRT_unmatched_00bf6713
 at4A2AFD:
     if (ebp != memory<u32>(esi + 4)) goto at4A2B07;
-    enter(c, esp, 0xBF6713u, 0x4A2B07u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1DE7);  // LIBCRT_unmatched_00bf6713
 at4A2B07:
     fpu.push(memory<double>(esp + 0x20));
     memory<float>(ebp + 0x40) = float(fpu.pop());
     eax = memory<u32>(esi + 4);
     ebp = memory<u32>(eax + 4);
     if (ebp != eax) goto at4A2B1D;
-    enter(c, esp, 0xBF6713u, 0x4A2B1Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1DFD);  // LIBCRT_unmatched_00bf6713
 at4A2B1D:
     if (ebp != memory<u32>(esi + 4)) goto at4A2B27;
-    enter(c, esp, 0xBF6713u, 0x4A2B27u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1E07);  // LIBCRT_unmatched_00bf6713
 at4A2B27:
     ecx = memory<u32>(esp + 0x2C);
     eax = truncated(memory<float>(ebp + 0x40));
@@ -2018,7 +2018,7 @@ at4A2B27:
     x0.f[0] = float(s32(memory<u32>(eax + 0x30)));
     ecx = 0;
     memory<u32>(esp) = x0.u[0];
-    enter(c, esp, 0xBD2F10u, 0x4A2B7Bu);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1E5B);  // Random_UniformFloatRange
     eax = truncated(fpu.pop());  // to a whole number
     memory<u32>(esp + 0x38) += 1;
     memory<u32>(esp + 0x28) = eax;
@@ -2048,25 +2048,25 @@ at4A2BD7:
     eax = memory<u32>(esp + 0x78);
     eax = eax + eax * 2 + 0x2D;
     edi = ebx + eax * 4;
-    push(c, 0x47B9F0u);
+    push(c, game::exe::fn::other::Unknown_Blob40_GreaterByFloat8_0047b9f0);
     ecx = edi;
     memory<u32>(esp + 0x18) = 0;
-    enter(c, esp, 0x49F6A0u, 0x4A2C01u);  // STL_List_Sort_0049f6a0
+    enter(c, esp, game::exe::fn::other::STL_List_Sort_0049f6a0, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1EE1);  // STL_List_Sort_0049f6a0
     ecx = memory<u32>(edi + 4);
     esi = memory<u32>(ecx);
 at4A2C06:
     { const u32 left = edi, right = edi, result = u32(left - right); zero = result == 0; }
     ebp = memory<u32>(edi + 4);
     if (zero) goto at4A2C12;
-    enter(c, esp, 0xBF6713u, 0x4A2C12u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1EF2);  // LIBCRT_unmatched_00bf6713
 at4A2C12:
     if (esi == ebp) goto at4A2F6E;
     if (esi != memory<u32>(edi + 4)) goto at4A2C24;
-    enter(c, esp, 0xBF6713u, 0x4A2C24u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1F04);  // LIBCRT_unmatched_00bf6713
 at4A2C24:
     if (memory<u32>(esi + 0x34) != 0) goto at4A2F5D;
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     edx = esp + 0x1B4;
     push(c, edx);
     ecx = esp + 0x274;
@@ -2086,14 +2086,14 @@ at4A2C24:
     memory<u32>(esp + 0x1EC) = x0.u[0];
     memory<u32>(esp + 0x1F0) = x0.u[0];
     memory<u32>(esp + 0x1F4) = x1.u[0];
-    enter(c, esp, 0x4134F0u, 0x4A2CDDu);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1FBD);  // Matrix_Copy4x4X87
     fpu.push(memory<float>(esp + 0x60));
     esp -= 8;
     memory<float>(esp + 4) = float(fpu.pop());
     ecx = 0;
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A2CF4u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x1FD4);  // Random_UniformFloatRange
     memory<float>(esp + 0x20) = float(fpu.pop());
     ecx = memory<u32>(esp + 0x48);
     fpu.push(memory<float>(ecx + 0x1C));
@@ -2123,16 +2123,16 @@ at4A2D3A:
     fpu.push(memory<float>(esp + 0x2C));
 at4A2D46:
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x7AFD60u, 0x4A2D4Eu);  // CameraPath_SampleWorldLinear
+    enter(c, esp, game::exe::fn::camera::BSP_CameraPath_SampleWorldLinear, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x202E);  // CameraPath_SampleWorldLinear
     ecx = esp + 0x270;
-    enter(c, esp, 0x85DAD0u, 0x4A2D5Au);  // Matrix_OrthonormalizeFromRowYThenZ
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x203A);  // Matrix_OrthonormalizeFromRowYThenZ
     fpu.push(memory<float>(esp + 0x60));
     esp -= 8;
     memory<float>(esp + 4) = float(fpu.pop());
     ecx = 0;
     fpu.push(0.0);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xBD2F10u, 0x4A2D71u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x2051);  // Random_UniformFloatRange
     memory<float>(esp + 0x20) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x20));
     eax = memory<u32>(esp + 0x30);
@@ -2159,7 +2159,7 @@ at4A2D46:
     eax = memory<u32>(eax + ecx);
     if (memory<u8>(eax + 0x38) != 0) goto at4A2E6E;
     fpu.push(memory<float>(esp + 0x54));
-    fpu.push(memory<double>(0xD7A308u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x1A8) = float(fpu.pop());
@@ -2180,7 +2180,7 @@ at4A2D46:
     memory<float>(esp + 0x2A8) = float(fpu.pop());
     goto at4A2E74;
 at4A2E6E:
-    fpu.push(memory<double>(0xD7A308u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
 at4A2E74:
     { const u32 left = esi, right = memory<u32>(edi + 4), result = u32(left - right); zero = result == 0; }
     fpu.push(memory<float>(esp + 0x54));
@@ -2201,21 +2201,21 @@ at4A2E74:
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x1FC));
     memory<float>(esp + 0x2C0) = float(fpu.pop());
     if (!zero) goto at4A2EE2;
-    enter(c, esp, 0xBF6713u, 0x4A2EE2u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x21C2);  // LIBCRT_unmatched_00bf6713
 at4A2EE2:
     ecx = memory<u32>(esi + 0x18);
     edx = esp + 0x2B8;
     push(c, edx);
-    enter(c, esp, 0x7AD330u, 0x4A2EF2u);  // PathPoints_AddPointLocal
+    enter(c, esp, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x21D2);  // PathPoints_AddPointLocal
     if (esi != memory<u32>(edi + 4)) goto at4A2EFC;
-    enter(c, esp, 0xBF6713u, 0x4A2EFCu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x21DC);  // LIBCRT_unmatched_00bf6713
 at4A2EFC:
     ecx = memory<u32>(esi + 0x18);
     eax = esp + 0x2A0;
     push(c, eax);
-    enter(c, esp, 0x7AD330u, 0x4A2F0Cu);  // PathPoints_AddPointLocal
+    enter(c, esp, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x21EC);  // PathPoints_AddPointLocal
     if (esi != memory<u32>(edi + 4)) goto at4A2F16;
-    enter(c, esp, 0xBF6713u, 0x4A2F16u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x21F6);  // LIBCRT_unmatched_00bf6713
 at4A2F16:
     { const u32 bits = memory<u32>(esp + 0x290); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x28) = x0.u[0];
@@ -2224,26 +2224,26 @@ at4A2F16:
     { const u32 bits = memory<u32>(esp + 0x298); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x30) = x0.u[0];
     if (esi != memory<u32>(edi + 4)) goto at4A2F4A;
-    enter(c, esp, 0xBF6713u, 0x4A2F4Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x222A);  // LIBCRT_unmatched_00bf6713
 at4A2F4A:
     ecx = memory<u32>(esi + 0x18);
     if (memory<u8>(ecx + 0x18) != 0) goto at4A2F58;
-    enter(c, esp, 0x7AF150u, 0x4A2F58u);  // CameraPath_DeriveKnots
+    enter(c, esp, game::exe::fn::camera::BSP_CameraPath_DeriveKnots, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x2238);  // CameraPath_DeriveKnots
 at4A2F58:
     memory<u32>(esp + 0x14) += 1;
 at4A2F5D:
     if (esi != memory<u32>(edi + 4)) goto at4A2F67;
-    enter(c, esp, 0xBF6713u, 0x4A2F67u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x2247);  // LIBCRT_unmatched_00bf6713
 at4A2F67:
     esi = memory<u32>(esi);
     goto at4A2C06;
 at4A2F6E:
     ecx = memory<u32>(esp + 0x1C);
     push(c, ecx);
-    enter(c, esp, 0xBF6989u, 0x4A2F78u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x2258);  // _free_00bf6989
     edx = memory<u32>(esp + 0x44);
     push(c, edx);
-    enter(c, esp, 0xBF6989u, 0x4A2F82u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers + 0x2262);  // _free_00bf6989
     ebp = memory<u32>(esp + 0x38);
     esp += 8;
 at4A2F89:
@@ -2265,7 +2265,7 @@ at4A2F9D:
 }
 
 x32::Rep rows[] = {
-    {0x4A0D20, "auto_ships", "LandingTroop_DisembarkSoldiers", enter_4A0D20},
+    {s32(game::exe::fn::planes::BSP_LandingTroop_DisembarkSoldiers), "auto_ships", "LandingTroop_DisembarkSoldiers", enter_4A0D20},
 };
 const bool installed = install(rows);
 }  // namespace

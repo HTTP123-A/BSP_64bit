@@ -24,8 +24,8 @@ void PlaneEngineSound_StepParams(PlaneEngineSound* self, float dt) {
 }
 
 x32::Rep rows[] = {
-    {0x7787C0, "auto_sound", "VoiceMuteTable_ClearMuted", GAME_MEMBER(VoiceMuteTable_ClearMuted)},
-    {0x7DE490, "auto_sound", "PlaneEngineSound_StepParams", GAME_MEMBER(PlaneEngineSound_StepParams)},
+    {EXE_ROW(fn::sound::BSP_VoiceMuteTable_ClearMuted), "auto_sound", "VoiceMuteTable_ClearMuted", GAME_MEMBER(VoiceMuteTable_ClearMuted)},
+    {EXE_ROW(fn::planes::BSP_PlaneEngineSound_StepParams), "auto_sound", "PlaneEngineSound_StepParams", GAME_MEMBER(PlaneEngineSound_StepParams)},
 };
 extern "C" const x32::Fn k3a_007787C0 = GAME_MEMBER(VoiceMuteTable_ClearMuted); extern "C" void k3_007787C0(x32::Cpu& c) { k3a_007787C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007DE490 = GAME_MEMBER(PlaneEngineSound_StepParams); extern "C" void k3_007DE490(x32::Cpu& c) { k3a_007DE490(c); }   // K3 direct target

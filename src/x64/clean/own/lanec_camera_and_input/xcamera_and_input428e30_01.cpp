@@ -1,6 +1,7 @@
 // xcamera_and_input428e30_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input428e30_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xcamera_and_input428e30 {
@@ -171,7 +172,7 @@ float Plane_BombLoadFactor(Plane* self) {
         else {
             auto* child_538 = self->field_538.get();
             const float result = callVirtualFloat(pointer<void>(at<s32>(&self->field_974, value * 4)), 133);
-            interpolateClamped = exe::Math_InterpolateClamped(0, 1.0f, 0x3f4ccccd, child_538->field_15C, result);
+            interpolateClamped = exe::Math_InterpolateClamped(0, 1.0f, s32(floatBits(0.8f)), child_538->field_15C, result);
         }
     }
     if (self->field_BC8 == 0) return interpolateClamped;
@@ -237,7 +238,7 @@ Entity* Entity_NarrowToClass6(Entity* self) {
 // 861DC0
 void UnitGunneryAi_SetDepthChargeGroupAllowed(UnitGunneryAi* self, s32 allowed) {
     const s32 value = u8(allowed);
-    auto* p = pointer<s32>(0xE0A528);
+    auto* p = pointer<s32>(game::exe::var::categories::depthCharges);
     s32 value2 = 0;
     while (table_E0A528[value2] < 12) {
         const s32 p2 = *p;
@@ -248,7 +249,7 @@ void UnitGunneryAi_SetDepthChargeGroupAllowed(UnitGunneryAi* self, s32 allowed) 
             self->items_80[p2] = 3;
         }
         ++value2;
-        p = pointer<s32>(value2 * 4 + 0xe0a528);
+        p = pointer<s32>(value2 * 4 + game::exe::var::categories::depthCharges);
     }
     self->field_78 = u8(value);
 }
@@ -346,31 +347,42 @@ s32 TrackItem_GetTrackCount(TrackItem* self) {
 }
 
 x32::Rep rows[] = {
-    {0x428E30, "lanec_camera_and_input", "BitCursor_ReadWordBits", GAME_MEMBER(BitCursor_ReadWordBits)},
-    {0x429120, "lanec_camera_and_input", "BitCursor_WriteWordBits", GAME_MEMBER(BitCursor_WriteWordBits)},
-    {0x429FD0, "lanec_camera_and_input", "CharacterString_AssignCString", GAME_MEMBER(CharacterString_AssignCString)},
-    {0x47C2A0, "lanec_camera_and_input", "Matrix_BuildFromEulerYXZ", GAME_REGISTERS(Matrix_BuildFromEulerYXZ)},
-    {0x48DA50, "lanec_camera_and_input", "STL_NativeStringRange_Assign", GAME_CDECL(STL_NativeStringRange_Assign)},
-    {0x4954F0, "lanec_camera_and_input", "STL_CheckedNativeStringVector_EraseRange", GAME_MEMBER(STL_CheckedNativeStringVector_EraseRange)},
-    {0x5BCBD0, "lanec_camera_and_input", "function_5BCBD0", GAME_MEMBER(function_5BCBD0)},
-    {0x694D30, "lanec_camera_and_input", "STL_remove_observer_edge_ptr", GAME_REGISTERS(STL_remove_observer_edge_ptr)},
-    {0x6EAFE0, "lanec_camera_and_input", "BulletClass_AcquireAndFinalise", GAME_REGISTERS(BulletClass_AcquireAndFinalise)},
-    {0x715BB0, "lanec_camera_and_input", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
-    {0x716BE0, "lanec_camera_and_input", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
-    {0x717980, "lanec_camera_and_input", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {0x7C0F40, "lanec_camera_and_input", "Plane_BombLoadFactor", GAME_MEMBER(Plane_BombLoadFactor)},
-    {0x8042B0, "lanec_camera_and_input", "ReconList_Clear", GAME_MEMBER(ReconList_Clear)},
-    {0x804D20, "lanec_camera_and_input", "ReconList_DestroyPayloads", GAME_MEMBER(ReconList_DestroyPayloads)},
-    {0x815010, "lanec_camera_and_input", "Entity_NarrowToClass6", GAME_MEMBER(Entity_NarrowToClass6)},
-    {0x861DC0, "lanec_camera_and_input", "UnitGunneryAi_SetDepthChargeGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetDepthChargeGroupAllowed)},
-    {0x924B10, "lanec_camera_and_input", "STL_list_BuyNodeEntityPtr", GAME_STDCALL(STL_list_BuyNodeEntityPtr)},
-    {0x928380, "lanec_camera_and_input", "EntityList_AppendCopiesOf", GAME_MEMBER(EntityList_AppendCopiesOf)},
-    {0x92BF30, "lanec_camera_and_input", "UnitController_AddHullTorque", GAME_MEMBER(UnitController_AddHullTorque)},
-    {0xADA490, "lanec_camera_and_input", "function_ADA490", GAME_MEMBER(function_ADA490)},
-    {0xB40AC0, "lanec_camera_and_input", "MaterialRenderStates_Reserve", GAME_MEMBER(MaterialRenderStates_Reserve)},
-    {0xB89150, "lanec_camera_and_input", "ResourceInstanceMap_ClearNodes", GAME_MEMBER(ResourceInstanceMap_ClearNodes)},
-    {0xB8A2D0, "lanec_camera_and_input", "TrackItem_GetTrackCount", GAME_MEMBER(TrackItem_GetTrackCount)},
+    {EXE_ROW(fn::reader::bits), "lanec_camera_and_input", "BitCursor_ReadWordBits", GAME_MEMBER(BitCursor_ReadWordBits)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteWordBits), "lanec_camera_and_input", "BitCursor_WriteWordBits", GAME_MEMBER(BitCursor_WriteWordBits)},
+    {EXE_ROW(fn::other::BSP_CharacterString_AssignCString), "lanec_camera_and_input", "CharacterString_AssignCString", GAME_MEMBER(CharacterString_AssignCString)},
+    {EXE_ROW(fn::other::BSP_Matrix_BuildFromEulerYXZ), "lanec_camera_and_input", "Matrix_BuildFromEulerYXZ", GAME_REGISTERS(Matrix_BuildFromEulerYXZ)},
+    {EXE_ROW(fn::other::STL_NativeStringRange_Assign_0048da50), "lanec_camera_and_input", "STL_NativeStringRange_Assign", GAME_CDECL(STL_NativeStringRange_Assign)},
+    {EXE_ROW(fn::other::STL_CheckedNativeStringVector_EraseRange_004954f), "lanec_camera_and_input", "STL_CheckedNativeStringVector_EraseRange", GAME_MEMBER(STL_CheckedNativeStringVector_EraseRange)},
+    {EXE_ROW(fn::camera_and_input::function_5BCBD0), "lanec_camera_and_input", "function_5BCBD0", GAME_MEMBER(function_5BCBD0)},
+    {EXE_ROW(fn::other::STL_remove_observer_edge_ptr_00694d30), "lanec_camera_and_input", "STL_remove_observer_edge_ptr", GAME_REGISTERS(STL_remove_observer_edge_ptr)},
+    {EXE_ROW(fn::shot::classOf), "lanec_camera_and_input", "BulletClass_AcquireAndFinalise", GAME_REGISTERS(BulletClass_AcquireAndFinalise)},
+    {EXE_ROW(fn::camera_and_input::STL_UninitCopy8), "lanec_camera_and_input", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
+    {EXE_ROW(fn::camera_and_input::STL_UninitFillN8), "lanec_camera_and_input", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
+    {EXE_ROW(fn::camera_and_input::STL_CopyBackward8), "lanec_camera_and_input", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
+    {EXE_ROW(fn::planes::bombLoad), "lanec_camera_and_input", "Plane_BombLoadFactor", GAME_MEMBER(Plane_BombLoadFactor)},
+    {EXE_ROW(fn::other::BSP_ReconList_Clear), "lanec_camera_and_input", "ReconList_Clear", GAME_MEMBER(ReconList_Clear)},
+    {EXE_ROW(fn::reconList::destroyPayloads), "lanec_camera_and_input", "ReconList_DestroyPayloads", GAME_MEMBER(ReconList_DestroyPayloads)},
+    {EXE_ROW(fn::camera_and_input::Entity_NarrowToClass6), "lanec_camera_and_input", "Entity_NarrowToClass6", GAME_MEMBER(Entity_NarrowToClass6)},
+    {EXE_ROW(fn::commander::allowDepthCharges), "lanec_camera_and_input", "UnitGunneryAi_SetDepthChargeGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetDepthChargeGroupAllowed)},
+    {EXE_ROW(fn::other::STL_list_BuyNodeEntityPtr_00924b10), "lanec_camera_and_input", "STL_list_BuyNodeEntityPtr", GAME_STDCALL(STL_list_BuyNodeEntityPtr)},
+    {EXE_ROW(fn::camera_and_input::EntityList_AppendCopiesOf), "lanec_camera_and_input", "EntityList_AppendCopiesOf", GAME_MEMBER(EntityList_AppendCopiesOf)},
+    {EXE_ROW(fn::camera_and_input::UnitController_AddHullTorque), "lanec_camera_and_input", "UnitController_AddHullTorque", GAME_MEMBER(UnitController_AddHullTorque)},
+    {EXE_ROW(fn::scene::fn_ADA490), "lanec_camera_and_input", "function_ADA490", GAME_MEMBER(function_ADA490)},
+    {EXE_ROW(fn::camera_and_input::MaterialRenderStates_Reserve), "lanec_camera_and_input", "MaterialRenderStates_Reserve", GAME_MEMBER(MaterialRenderStates_Reserve)},
+    {EXE_ROW(fn::files::BSP_ResourceInstanceMap_ClearNodes), "lanec_camera_and_input", "ResourceInstanceMap_ClearNodes", GAME_MEMBER(ResourceInstanceMap_ClearNodes)},
+    {EXE_ROW(fn::other::BSP_TrackItem_GetTrackCount), "lanec_camera_and_input", "TrackItem_GetTrackCount", GAME_MEMBER(TrackItem_GetTrackCount)},
 };
+extern "C" const x32::Fn k3a_00428E30 = GAME_MEMBER(BitCursor_ReadWordBits); extern "C" void k3_00428E30(x32::Cpu& c) { k3a_00428E30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429120 = GAME_MEMBER(BitCursor_WriteWordBits); extern "C" void k3_00429120(x32::Cpu& c) { k3a_00429120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429FD0 = GAME_MEMBER(CharacterString_AssignCString); extern "C" void k3_00429FD0(x32::Cpu& c) { k3a_00429FD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048DA50 = GAME_CDECL(STL_NativeStringRange_Assign); extern "C" void k3_0048DA50(x32::Cpu& c) { k3a_0048DA50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004954F0 = GAME_MEMBER(STL_CheckedNativeStringVector_EraseRange); extern "C" void k3_004954F0(x32::Cpu& c) { k3a_004954F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00694D30 = GAME_REGISTERS(STL_remove_observer_edge_ptr); extern "C" void k3_00694D30(x32::Cpu& c) { k3a_00694D30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008042B0 = GAME_MEMBER(ReconList_Clear); extern "C" void k3_008042B0(x32::Cpu& c) { k3a_008042B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00924B10 = GAME_STDCALL(STL_list_BuyNodeEntityPtr); extern "C" void k3_00924B10(x32::Cpu& c) { k3a_00924B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADA490 = GAME_MEMBER(function_ADA490); extern "C" void k3_00ADA490(x32::Cpu& c) { k3a_00ADA490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B89150 = GAME_MEMBER(ResourceInstanceMap_ClearNodes); extern "C" void k3_00B89150(x32::Cpu& c) { k3a_00B89150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B8A2D0 = GAME_MEMBER(TrackItem_GetTrackCount); extern "C" void k3_00B8A2D0(x32::Cpu& c) { k3a_00B8A2D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

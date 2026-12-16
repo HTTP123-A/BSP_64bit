@@ -13,13 +13,13 @@ s32 DummyTargetVehicle_GetName(DummyTargetVehicle* self) {
     }
     const s32 value_160 = self->field_160;
     if (value_160 != 0) return value_160;
-    return 0xe19ac2;
+    return s32(game::exe::var::data::data_E19AC2);
 }
 
 // 700A20
 DummyTarget* DummyTarget_Construct(DummyTarget* self, s32 arg1) {
     exe::Dummy2D_Construct(self, arg1);
-    self->field_0 = 0xcfd018;
+    self->field_0 = game::exe::var::rdata::rdata_CFD018;
     self->field_10 = kTable_DummyTarget;
     self->field_24 = kTable_DummyTarget_;
     self->field_170 = kTable_DummyTarget__;
@@ -252,18 +252,18 @@ float UnitGroup_GetSpeedCeiling(UnitGroup* self) {
 }
 
 x32::Rep rows[] = {
-    {0x700840, "auto_ai", "DummyTargetVehicle_GetName", GAME_MEMBER(DummyTargetVehicle_GetName)},
-    {0x700A20, "auto_ai", "DummyTarget_Construct", GAME_MEMBER(DummyTarget_Construct)},
-    {0x701170, "auto_ai", "DummyTargetVehicle_Create", GAME_MEMBER(DummyTargetVehicle_Create)},
-    {0x701250, "auto_ai", "DummyTargetVehicle_HitOnTheFly", GAME_MEMBER(DummyTargetVehicle_HitOnTheFly)},
-    {0x701460, "auto_ai", "DummyTarget_FixedStepTick", GAME_MEMBER(DummyTarget_FixedStepTick)},
-    {0x7016C0, "auto_ai", "DummyTargetVehicle_InitAll", GAME_MEMBER(DummyTargetVehicle_InitAll)},
-    {0x70D030, "auto_ai", "UnitGroup_IndexOfMember", GAME_MEMBER(UnitGroup_IndexOfMember)},
-    {0x70D060, "auto_ai", "UnitGroup_MemberAt", GAME_MEMBER(UnitGroup_MemberAt)},
-    {0x70D070, "auto_ai", "UnitGroup_MemberRecordAt", GAME_MEMBER(UnitGroup_MemberRecordAt)},
-    {0x70D080, "auto_ai", "UnitGroup_FindMemberRecord", GAME_MEMBER(UnitGroup_FindMemberRecord)},
-    {0x70D0C0, "auto_ai", "UnitGroup_SetLeader", GAME_MEMBER(UnitGroup_SetLeader)},
-    {0x70D0F0, "auto_ai", "UnitGroup_GetSpeedCeiling", GAME_MEMBER(UnitGroup_GetSpeedCeiling)},
+    {EXE_ROW(fn::ai::DummyTargetVehicle_GetName), "auto_ai", "DummyTargetVehicle_GetName", GAME_MEMBER(DummyTargetVehicle_GetName)},
+    {EXE_ROW(fn::ai::BSP_DummyTarget_Construct), "auto_ai", "DummyTarget_Construct", GAME_MEMBER(DummyTarget_Construct)},
+    {EXE_ROW(fn::ai::BSP_DummyTargetVehicle_Create), "auto_ai", "DummyTargetVehicle_Create", GAME_MEMBER(DummyTargetVehicle_Create)},
+    {EXE_ROW(fn::ai::DummyTargetVehicle_HitOnTheFly), "auto_ai", "DummyTargetVehicle_HitOnTheFly", GAME_MEMBER(DummyTargetVehicle_HitOnTheFly)},
+    {EXE_ROW(fn::ai::DummyTarget_FixedStepTick), "auto_ai", "DummyTarget_FixedStepTick", GAME_MEMBER(DummyTarget_FixedStepTick)},
+    {EXE_ROW(fn::ai::DummyTargetVehicle_InitAll), "auto_ai", "DummyTargetVehicle_InitAll", GAME_MEMBER(DummyTargetVehicle_InitAll)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_IndexOfMember), "auto_ai", "UnitGroup_IndexOfMember", GAME_MEMBER(UnitGroup_IndexOfMember)},
+    {EXE_ROW(fn::unitGroup::memberAt), "auto_ai", "UnitGroup_MemberAt", GAME_MEMBER(UnitGroup_MemberAt)},
+    {EXE_ROW(fn::unitGroup::memberRecordAt), "auto_ai", "UnitGroup_MemberRecordAt", GAME_MEMBER(UnitGroup_MemberRecordAt)},
+    {EXE_ROW(fn::formation::stationOf), "auto_ai", "UnitGroup_FindMemberRecord", GAME_MEMBER(UnitGroup_FindMemberRecord)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_SetLeader), "auto_ai", "UnitGroup_SetLeader", GAME_MEMBER(UnitGroup_SetLeader)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_GetSpeedCeiling), "auto_ai", "UnitGroup_GetSpeedCeiling", GAME_MEMBER(UnitGroup_GetSpeedCeiling)},
 };
 extern "C" const x32::Fn k3a_00700A20 = GAME_MEMBER(DummyTarget_Construct); extern "C" void k3_00700A20(x32::Cpu& c) { k3a_00700A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00701170 = GAME_MEMBER(DummyTargetVehicle_Create); extern "C" void k3_00701170(x32::Cpu& c) { k3a_00701170(c); }   // K3 direct target

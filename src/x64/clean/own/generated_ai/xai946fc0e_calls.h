@@ -5,28 +5,28 @@
 #include "xai946fc0e_types.h"
 
 namespace game::xai946fc0e {
-constexpr u32 kTable_BotCondition = 0xD05840;   // table of functions
-constexpr u32 kTable_BotConditionTimed = 0xD1EA00;   // table of functions
-constexpr u32 kTable_KillSubscription = 0xD1B670;   // table of functions
-constexpr u32 kTable_KillSubscription_ = 0xD1AF88;   // table of functions
-constexpr u32 kTable_TargetSubscription = 0xD1B6FC;   // table of functions
-constexpr u32 kText_callback = 0xCE49C0;   // "callback"
-constexpr u32 kText_entity = 0xCE5818;   // "entity"
-constexpr u32 kText_target = 0xCFD964;   // "target"
-inline float& g_E0CFB4 = global<float>(0xE0CFB4);
-inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(0xE188A8);
-inline float& g_F876A4 = global<float>(0xF876A4);
+constexpr u32 kTable_BotCondition = game::exe::var::rdata::rdata_D05840;   // table of functions
+constexpr u32 kTable_BotConditionTimed = game::exe::var::rdata::rdata_D1EA00;   // table of functions
+constexpr u32 kTable_KillSubscription = game::exe::var::rdata::rdata_D1B670;   // table of functions
+constexpr u32 kTable_KillSubscription_ = game::exe::var::rdata::subscriptionVtable;   // table of functions
+constexpr u32 kTable_TargetSubscription = game::exe::var::rdata::rdata_D1B6FC;   // table of functions
+constexpr u32 kText_callback = game::exe::var::text::callback;   // "callback"
+constexpr u32 kText_entity = game::exe::var::text::entity;   // "entity"
+constexpr u32 kText_target = game::exe::var::text::target;   // "target"
+inline float& g_E0CFB4 = global<float>(game::exe::var::data::data_E0CFB4);
+inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(game::exe::var::theGame);
+inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
-inline s32 SessionMessage66_Destroy(Word self) { return callVia<s32>(k3_00766DA0, 0x766DA0, self); }
-inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return callVia<s32>(k3_00770AF0, 0x770AF0, self, {a1}); }
-inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, 0x7B8AD0, self); }
-inline float queued_resource_usage_for_team(Word a1) { return callFloatVia(k3_009469F0, 0x9469F0, 0, {a1}); }
-inline s32 spawn_message_construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00947BC0, 0x947BC0, self, {a1, a2, a3, a4, a5, a6, a7}); }
-inline s32 spawn_manager_handle_message(Word self, Word a1, Word a2) { return call<s32>(0x94B600, self, {a1, a2}); }
-inline Object_16* function_96BA00() { return call<Object_16*>(0x96BA00, 0); }
-inline s32 function_971840(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x971840, self, {a1, a2, a3, a4, a5}); }
-inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x9721C0, self, edx_, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline s32 SessionMessage66_Destroy(Word self) { return callVia<s32>(k3_00766DA0, game::exe::fn::network::BSP_SessionMessage66_Destroy, self); }
+inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return callVia<s32>(k3_00770AF0, game::exe::fn::planes::sendBySecondWay, self, {a1}); }
+inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
+inline float queued_resource_usage_for_team(Word a1) { return callFloatVia(k3_009469F0, game::exe::fn::files::queued_resource_usage_for_team_009469f0, 0, {a1}); }
+inline s32 spawn_message_construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00947BC0, game::exe::fn::other::spawn_message_construct_00947bc0, self, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 spawn_manager_handle_message(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::spawn_manager_handle_message_0094b600, self, {a1, a2}); }
+inline Object_16* function_96BA00() { return callVia<Object_16*>(k3_0096BA00, game::exe::fn::other::fn_96BA00, 0); }
+inline s32 function_971840(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_971840, self, {a1, a2, a3, a4, a5}); }
+inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
 }
 }

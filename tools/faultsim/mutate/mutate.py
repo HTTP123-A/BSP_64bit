@@ -15,11 +15,13 @@ Prints the table: class, mutants, caught by the build, caught by the judge, miss
 import os, re, sys, random, subprocess, collections, json, time
 a = [x for x in sys.argv[1:] if not x.startswith('--')]; opts = [x for x in sys.argv[1:] if x.startswith('--')]
 BUILD, RES = a[0], a[1]; K = int(a[2]) if len(a) > 2 else 20; SEED = int(a[3]) if len(a) > 3 else 1
+CAP = next((o.split('=', 1)[1] for o in opts if o.startswith('--cap=')), '')   # flight captures: cases start from real states + one boundary change (ORA_CAPTURE_EDGE)
+O4 = os.environ.get('O4FS', os.path.expanduser('~/bsp_ci/agents/autocpp_judge/o4fs5'))   # judge objects: o4fs2 + cmp edges that fire, COM ecx rule, heap sizes, Rep-list restore (make_fsjudge.py o4fs5, 16.12 evening)
 CLASSES = next((o.split('=', 1)[1].split(',') for o in opts if o.startswith('--classes=')), ['conv', 'offby1', 'dropcheck', 'byvalue', 'ptrsize', 'heap', 'uninit'])
-H = os.path.expanduser('~/bsp_ci/agents/faultsim'); B = H + '/builds/' + BUILD; O = H + '/out/mut_%s_%d' % (BUILD, SEED); os.makedirs(O, exist_ok=True)
+H = os.path.expanduser('~/bsp_ci/agents/faultsim'); B = H + '/builds/' + BUILD; O = H + '/out/mut_%s_%d%s' % (BUILD, SEED, os.environ.get('MUT_TAG', '')); os.makedirs(O, exist_ok=True)
 A = os.path.expanduser('~/bsp_ci/agents/autocpp_ora'); E = os.path.expanduser('~/bsp_ci/agents/laneE_scene')
 F = ('-std=c++20 -I%s/rt_gcc -w -fwrapv -fno-strict-aliasing -fno-delete-null-pointer-checks -fno-aggressive-loop-optimizations -ffp-contract=off -fno-math-errno -fno-stack-protector '
-     '-fcf-protection=none -fno-tree-vectorize -fpermissive -fno-pie -O1 -include %s/std_first.h -include %s/rt_gcc/pre_gcc.h -include clean/pre_x64.h -Iclean -I. -Igs/src '
+     '-fcf-protection=none -fno-tree-vectorize -fpermissive -fno-pie -O1 -ftrivial-auto-var-init=pattern -include %s/std_first.h -include %s/rt_gcc/pre_gcc.h -include clean/pre_x64.h -Iclean -I. -Igs/src '
      '-Igs/src/modules/lua_cpp -Igs/src/modules/gui -Igs/src/modules/render_core -Igs/src/modules/ocean/include' % (A, E, A)).split()
 # ---- rows: equal, with cases, in a generated / lane C text
 equal = {}
@@ -96,7 +98,12 @@ for cl in CLASSES:
         if cl == 'byvalue': NL = y
         else: NL = list(L); NL[i] = y if isinstance(i, int) and i else NL[i]
         if cl != 'ptrsize' and NL == L: continue
-        M.append(dict(cls=cl, va=va, file=p, types=tp if T2 else None, new='\n'.join(text[:s] + NL + text[e:]), newtypes=T2, what=what)); n += 1
+        hit = None                                                  # reach marker: fs_hit(id) just before the changed line, when that line starts a statement
+        if cl not in ('ptrsize', 'byvalue') and isinstance(i, int) and i > 0:
+            prev = next((x for x in reversed(NL[:i]) if x.strip() and not x.strip().startswith('//')), '')
+            if prev.rstrip().endswith((';', '{', '}')) and not NL[i].lstrip().startswith(('}', 'else', 'case ', 'default')):
+                hit = len(M); NL = NL[:i] + ['%sfs_hit(%d);' % (re.match(r'\s*', NL[i])[0], hit)] + NL[i:]
+        M.append(dict(cls=cl, va=va, hit=hit, var=(re.findall(r'(\w+)(?: = 0(?:u|\.0f)?|\{\});', what) or [''])[0] if cl == 'uninit' else '', file=p, types=tp if T2 else None, new='extern "C" void fs_hit(int);\n' + '\n'.join(text[:s] + NL + text[e:]), newtypes=T2, what=what)); n += 1
 print('# mutants: ' + ', '.join('%s %d' % (c, sum(m['cls'] == c for m in M)) for c in CLASSES), flush=True)
 # ---- batches: a file (and a types header) at most once in a batch
 batches = []
@@ -107,6 +114,8 @@ for m in M:
     else: batches.append(dict(keys=set(keys), m=[m]))
 objs = [l.strip() for l in open(B + '/objs.txt') if l.strip()]
 def objname(p): return 'o/' + p[len('clean/'):].replace('/', '_')[:-4] + '.o'
+open(O + '/fs_hit.cpp', 'w').write('#include <cstdio>\n#include <cstdlib>\n#include <set>\nextern "C" void fs_hit(int id) { static std::set<int> s; if (!s.insert(id).second) return; const char* f = getenv("ORA_HIT_OUT"); if (!f) return; if (FILE* o = fopen(f, "a")) { fprintf(o, "%d\\n", id); fclose(o); } }\n')
+subprocess.run(['g++', '-O1', '-c', O + '/fs_hit.cpp', '-o', O + '/fs_hit.o'], check=True)
 res = []
 for bi, b in enumerate(batches):
     D = '%s/b%d' % (O, bi); os.makedirs(D + '/src', exist_ok=True); jobs = []
@@ -119,34 +128,53 @@ for bi, b in enumerate(batches):
             calls = re.sub(r'_types\.h$', '_calls.h', m['types']); ct = open(B + '/' + calls, encoding='utf-8', errors='replace').read().replace('#include "%s"' % os.path.basename(m['types']), '#include "%s/%s"' % (ov, os.path.basename(m['types'])))
             open(ov + '/' + os.path.basename(calls), 'w', encoding='utf-8').write(ct); m['new2'] = m['new2'].replace('#include "%s"' % os.path.basename(calls), '#include "%s/%s"' % (ov, os.path.basename(calls))); open(src, 'w', encoding='utf-8').write(m['new2'])
         m['obj'] = '%s/%s' % (D, os.path.basename(objname(m['file']))); m['src'] = src
-        jobs.append((m, subprocess.Popen(['nice', '-n', '19', 'g++', *F, '-c', src, '-o', m['obj']], cwd=B, stderr=subprocess.PIPE, text=True, errors='replace')))
+        jobs.append((m, subprocess.Popen(['nice', '-n', '19', 'g++', *[f for f in F if f != '-w'], '-Wuninitialized', '-Wmaybe-uninitialized', '-c', src, '-o', m['obj']], cwd=B, stderr=subprocess.PIPE, text=True, errors='replace', env=dict(os.environ, LC_ALL='C'))))
     for m, p in jobs:
         err = p.communicate()[1]; os.remove(m['src']); m['built'] = p.returncode == 0
         if not m['built']: m['verdict'] = 'build'; m['detail'] = (re.findall(r'error: ([^\n]+)', err) or ['?'])[0][:140]
+        elif m['cls'] == 'uninit' and m['var'] and re.search(r"['\u2018\"]%s(?:\.\w+)*['\u2019\"] (?:is|may be) used uninitialized" % re.escape(m['var']), err):   # the build's uninit lint (build_judge.sh uninit.txt, gate U1)
+            m['built'] = False; m['verdict'] = 'build'; m['detail'] = 'uninit lint: ' + m['var']
     live = [m for m in b['m'] if m['built']]
     if live:
         gone = {objname(m['file']) for m in live}; L2 = [x for x in objs if x not in gone] + [m['obj'] for m in live]
         open(D + '/objs.txt', 'w').write('\n'.join(L2) + '\n')
         r = subprocess.run('cd %s && nice -n 19 g++ -no-pie -static -Wl,-Ttext-segment=0x70000000 -o %s/judge $(cat %s/objs.txt) $(ls $HOME/bsp_ci/agents/faultsim/fix_o/*.o 2>/dev/null) stubs.o $(cat defsym.txt) '
-                           '$HOME/bsp_ci/agents/autocpp_judge/fsset/*.o $HOME/bsp_ci/agents/autocpp_judge/o/cov/*.o $HOME/bsp_ci/agents/autocpp_judge/o4fs/g_patch.o $HOME/bsp_ci/agents/autocpp_judge/o4fs/cmp.o '
-                           '$HOME/bsp_ci/agents/autocpp_judge/o4fs/rt.o $HOME/bsp_ci/agents/autocpp_judge/o4fs/world.o %s/o/uc.o $HOME/bsp_ci/agents/autocpp_judge/o4fs/batch.o -Wl,--whole-archive %s/o/core.a '
-                           '-Wl,--no-whole-archive -Wl,--allow-multiple-definition -ldl -lpthread > %s/link.log 2>&1' % (B, D, D, A, A, D), shell=True)
+                           '$HOME/bsp_ci/agents/autocpp_judge/fsset/*.o $(ls o_cov/*.o 2>/dev/null || echo $HOME/bsp_ci/agents/autocpp_judge/o/cov/*.o) %s/fs_hit.o %s/g_patch.o %s/cmp.o '
+                           '%s/rt.o %s/world.o %s/o/uc.o %s/batch.o -Wl,--whole-archive %s/o/core.a '
+                           '-Wl,--no-whole-archive -Wl,--allow-multiple-definition -ldl -lpthread > %s/link.log 2>&1' % (B, D, D, O, O4, O4, O4, O4, A, O4, A, D), shell=True)
         if r.returncode:
             for m in live: m['verdict'] = 'infra'; m['detail'] = 'link'
             continue
         open(D + '/rows.lst', 'w').write(''.join('%08X\n' % m['va'] for m in live))
-        env = dict(os.environ, ORA=D + '/judge', ORA_GUARD='1', ORA_FS_OUT=D + '/res.fs', ORA_SWITCHES=B + ('/sw.ini' if os.path.exists(B + '/sw.ini') else '/sw_all.txt'), FS_DATA=H + '/zdata')
+        env = dict(os.environ, JUDGE=B, ORA=D + '/judge', ORA_GUARD='1', ORA_FS_OUT=D + '/res.fs', ORA_SWITCHES=B + ('/sw.ini' if os.path.exists(B + '/sw.ini') else '/sw_all.txt'), FS_DATA=H + '/zdata', ORA_HIT_OUT=D + '/hit.txt', **({'ORA_CAPTURE': CAP, 'ORA_CAPTURE_EDGE': '1'} if CAP else {}))
         out = subprocess.run(['nice', '-n', '19', 'python3', H + '/orabatch.py', '--list', D + '/rows.lst', '-j', '12', '--timeout', '300', '--n', '80', '--tol', '1e-5'], env=env, capture_output=True, text=True, errors='replace').stdout
         V = {int(l.split('\t')[0], 16): l.split('\t') for l in out.splitlines() if re.match(r'[0-9A-F]{8}\t', l)}
         heap = {int(l.split('\t')[0], 16) for l in (open(D + '/res.fs', errors='replace') if os.path.exists(D + '/res.fs') else []) if '\tCPP\t' in l}
+        os.path.exists(D + '/judge') and not os.environ.get('MUT_KEEP') and os.remove(D + '/judge')   # 150 MB per batch; big's disk is full (16.12). MUT_KEEP=1 keeps it
+        hits = {int(x) for x in (open(D + '/hit.txt').read().split() if os.path.exists(D + '/hit.txt') else []) if x.isdigit()}
         for m in live:
+            m['reached'] = None if m.get('hit') is None else m['hit'] in hits
             v = V.get(m['va']); m['verdict'] = 'heap' if m['va'] in heap else (v[3] if v else 'lost'); m['detail'] = (v[5] if v and len(v) > 5 else '')[:140]
     print('batch %d: %s' % (bi, ' '.join('%s:%08X=%s' % (m['cls'], m['va'], m['verdict']) for m in b['m'])), flush=True)
 # ---- table
-CAUGHT_J = {'diff', 'crash', 'abi', 'died', 'heap'}; IN = {'nocase', 'timeout', 'infra', 'lost', 'nobody', 'nofunc'}
+CAUGHT_J = {'diff', 'crash', 'abi', 'died', 'heap'}; IN = {'nocase', 'timeout', 'infra', 'lost', 'nobody', 'nofunc', 'equivalent'}
+# equivalent mutants (16.12, coordinator: out of the denominator WITH a reason): mutate/equivalent.tsv lines "CLASS<TAB>VA<TAB>reason" (# comments)
+EQ = {}
+for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'equivalent.tsv'), encoding='utf-8') if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'equivalent.tsv')) else []:
+    q = l.rstrip('\n').split('\t')
+    if len(q) >= 3 and not l.startswith('#'): EQ[(q[0], int(q[1], 16))] = q[2]
+for m in M:
+    if (m['cls'], m['va']) in EQ and m.get('verdict') not in CAUGHT_J | {'build'}: m['detail'] = 'equivalent: ' + EQ[(m['cls'], m['va'])]; m['verdict'] = 'equivalent'
 json.dump([{k: v for k, v in m.items() if k not in ('new', 'new2', 'newtypes')} for m in M], open(O + '/mutants.json', 'w'), indent=0)
-print('\nclass      mutants  build  judge  missed  inconcl.  caught (of decided)')
+print('\nclass      mutants  build  judge  missed  unreached  inconcl.  caught/decided  caught/reached')
+T = {}
 for cl in CLASSES:
-    G = [m for m in M if m['cls'] == cl]; nb = sum(m['verdict'] == 'build' for m in G); nj = sum(m['verdict'] in CAUGHT_J for m in G); ni = sum(m['verdict'] in IN for m in G); nm = len(G) - nb - nj - ni
-    print('%-10s %7d %6d %6d %7d %9d   %s' % (cl, len(G), nb, nj, nm, ni, '%.0f %%' % (100.0 * (nb + nj) / (len(G) - ni)) if len(G) > ni else '-'))
-print('\nmissed:'); [print('  %s %08X %s: %s' % (m['cls'], m['va'], m['file'].split('/')[-1], m['what'])) for m in M if m['verdict'] not in CAUGHT_J | IN | {'build'}]
+    G = [m for m in M if m['cls'] == cl]; nb = sum(m['verdict'] == 'build' for m in G); nj = sum(m['verdict'] in CAUGHT_J for m in G); ni = sum(m['verdict'] in IN for m in G)
+    nu = sum(m['verdict'] not in CAUGHT_J | IN | {'build'} and m.get('reached') is False for m in G); nm = len(G) - nb - nj - ni - nu
+    dec = len(G) - ni; rea = nb + nj + nm
+    T[cl] = dict(mutants=len(G), build=nb, judge=nj, missed=nm, unreached=nu, inconclusive=ni, rate_decided=round(100.0 * (nb + nj) / dec, 1) if dec else None, rate_reached=round(100.0 * (nb + nj) / rea, 1) if rea else None)
+    print('%-10s %7d %6d %6d %7d %10d %9d   %14s  %14s' % (cl, len(G), nb, nj, nm, nu, ni, '%.0f %%' % T[cl]['rate_decided'] if dec else '-', '%.0f %%' % T[cl]['rate_reached'] if rea else '-'))
+json.dump(dict(build=BUILD, seed=SEED, k=K, cap=bool(CAP), classes=T, when=time.strftime('%Y-%m-%d %H:%M')), open(O + '/table.json', 'w'), indent=1)
+print('\nmissed (reached or unknown):'); [print('  %s %08X %s: %s' % (m['cls'], m['va'], m['file'].split('/')[-1], m['what'])) for m in M if m['verdict'] not in CAUGHT_J | IN | {'build'} and m.get('reached') is not False]
+print('equivalent (out of the denominator):'); [print('  %s %08X: %s' % (m['cls'], m['va'], m['detail'])) for m in M if m['verdict'] == 'equivalent']
+print('unreached:'); [print('  %s %08X %s: %s' % (m['cls'], m['va'], m['file'].split('/')[-1], m['what'])) for m in M if m['verdict'] not in CAUGHT_J | IN | {'build'} and m.get('reached') is False]

@@ -30,7 +30,7 @@ atAED114:
     ebx = ebx;
 atAED120:
     ecx = ebp;
-    enter(c, entry - 0x10, 0xBE99D0u, 0xAED127u);  // StructuredNode_ReadFloat
+    enter(c, entry - 0x10, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::fn_AED100 + 0x27);  // StructuredNode_ReadFloat
     part<float>(arg1, 0) = float(fpu.pop());
     eax = memory<u32>(esi);
     fpu.push(part<float>(arg1, 0));
@@ -40,7 +40,7 @@ atAED120:
     word1C = ecx;
     ecx = esi;
     part<float>(word1C, 0) = float(fpu.pop());
-    enter(c, entry - 0x1C, edx, 0xAED13Eu);
+    enter(c, entry - 0x1C, edx, game::exe::fn::scene::fn_AED100 + 0x3E);
     eax = memory<u32>(esi + 0x2C);
     edi += 1;
     if (s32(edi) < s32(eax)) goto atAED120;
@@ -252,15 +252,15 @@ void TerrainFloatBlock_Destruct(TerrainFloatBlock* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAED100, "auto_scene", "sub_AED100", enter_AED100},
-    {0xAED210, "auto_scene", "TerrainGridU8_ResizeFill", GAME_MEMBER(TerrainGridU8_ResizeFill)},
-    {0xAED2D0, "auto_scene", "TerrainGridF32_Resize", GAME_MEMBER(TerrainGridF32_Resize)},
-    {0xAED820, "auto_scene", "TerrainFloatLayer_GetQuantized8", GAME_MEMBER(TerrainFloatLayer_GetQuantized8)},
-    {0xAED890, "auto_scene", "TerrainFloatLayer_Fill", GAME_MEMBER(TerrainFloatLayer_Fill)},
-    {0xAED9A0, "auto_scene", "TerrainBlock_ConstructBase", GAME_MEMBER(TerrainBlock_ConstructBase)},
-    {0xAEDA80, "auto_scene", "TerrainBlock_DestructGrid", GAME_MEMBER(TerrainBlock_DestructGrid)},
-    {0xAEDAC0, "auto_scene", "TerrainFloatBlock_Construct", GAME_MEMBER(TerrainFloatBlock_Construct)},
-    {0xAEDB60, "auto_scene", "TerrainFloatBlock_Destruct", GAME_MEMBER(TerrainFloatBlock_Destruct)},
+    {s32(game::exe::fn::scene::fn_AED100), "auto_scene", "sub_AED100", enter_AED100},
+    {EXE_ROW(fn::ocean::BSP_TerrainGridU8_ResizeFill), "auto_scene", "TerrainGridU8_ResizeFill", GAME_MEMBER(TerrainGridU8_ResizeFill)},
+    {EXE_ROW(fn::ocean::BSP_TerrainGridF32_Resize), "auto_scene", "TerrainGridF32_Resize", GAME_MEMBER(TerrainGridF32_Resize)},
+    {EXE_ROW(fn::scene::TerrainFloatLayer_GetQuantized8), "auto_scene", "TerrainFloatLayer_GetQuantized8", GAME_MEMBER(TerrainFloatLayer_GetQuantized8)},
+    {EXE_ROW(fn::scene::TerrainFloatLayer_Fill), "auto_scene", "TerrainFloatLayer_Fill", GAME_MEMBER(TerrainFloatLayer_Fill)},
+    {EXE_ROW(fn::ocean::BSP_TerrainBlock_ConstructBase), "auto_scene", "TerrainBlock_ConstructBase", GAME_MEMBER(TerrainBlock_ConstructBase)},
+    {EXE_ROW(fn::ocean::BSP_TerrainBlock_DestructGrid), "auto_scene", "TerrainBlock_DestructGrid", GAME_MEMBER(TerrainBlock_DestructGrid)},
+    {EXE_ROW(fn::ocean::BSP_TerrainFloatBlock_Construct), "auto_scene", "TerrainFloatBlock_Construct", GAME_MEMBER(TerrainFloatBlock_Construct)},
+    {EXE_ROW(fn::scene::TerrainFloatBlock_Destruct), "auto_scene", "TerrainFloatBlock_Destruct", GAME_MEMBER(TerrainFloatBlock_Destruct)},
 };
 extern "C" const x32::Fn k3a_00AED210 = GAME_MEMBER(TerrainGridU8_ResizeFill); extern "C" void k3_00AED210(x32::Cpu& c) { k3a_00AED210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AED2D0 = GAME_MEMBER(TerrainGridF32_Resize); extern "C" void k3_00AED2D0(x32::Cpu& c) { k3a_00AED2D0(c); }   // K3 direct target

@@ -8,7 +8,6 @@
 namespace game {
 namespace {
 using namespace scene;
-constexpr u32 kTableOfSingleton = 0xCE3818;
 
 struct Named { String name; Ref<void> object; };
 using NameTree = Tree<Named>;
@@ -43,76 +42,76 @@ bool registerParser(ResourceManager* self, void* parser) {                // fal
     String name;
     name.construct();
     callVirtual(parser, 1, {&name});
-    const bool isNew = !findName(self->parsers, kParserFind, &name);
+    const bool isNew = !findName(self->parsers, ::game::exe::fn::scene::parserFind, &name);
     if (isNew) {
         Named entry{name, {}};                                            // the tree makes its own copy of the text
         setRef(entry.object, parser);
         u32 answer[3];
-        call(kParserInsert, &self->parsers, {answer, &entry});
+        call(::game::exe::fn::scene::parserInsert, &self->parsers, {answer, &entry});
     }
     name.destroy();
     return isNew;
 }
 ResourceManager* constructManager(ResourceManager* self) {
-    self->table = 0xD63128;
+    self->table = ::game::exe::vtable::ConstructManagerTable;
     auto* files = static_cast<u32*>(allocate(4));                         // opens the files; only a table of functions
-    *files = 0xD63060;
+    *files = ::game::exe::var::scene::constructManagerValue;
     setRef(self->files, static_cast<void*>(files));
-    startTree(self->parsers, kParserTreeHead);
-    startTree(self->loaded, kLoadedTreeHead);
-    for (u32 parser : {kMeshParser, kSkinnedMeshParser, kSkinnedAnimationParser, kMatrixMeshParser, kCameraParser, kGroupParser}) registerParser(self, call<void*>(parser, 0));
+    startTree(self->parsers, ::game::exe::fn::scene::parserTreeHead);
+    startTree(self->loaded, ::game::exe::fn::scene::loadedTreeHead);
+    for (u32 parser : {::game::exe::fn::scene::meshParser, ::game::exe::fn::scene::skinnedMeshParser, ::game::exe::fn::scene::skinnedAnimationParser, ::game::exe::fn::scene::matrixMeshParser, ::game::exe::fn::scene::cameraParser, ::game::exe::fn::scene::groupParser}) registerParser(self, call<void*>(parser, 0));
     return self;
 }
 void endManagerBase(u32* self) {
-    global<u32>(0x10901C4) = 0;
-    *self = kTableOfSingleton;
+    global<u32>(::game::exe::var::scene::endManagerBaseValue) = 0;
+    *self = ::game::exe::vtable::NoTable;
 }
 void destroyManager(ResourceManager* self) {
-    self->table = 0xD63128;
+    self->table = ::game::exe::vtable::ConstructManagerTable;
     if (self->files) callVirtual(self->files.get(), 0, {1});
-    endTree(self->loaded, kLoadedEraseAll);
-    endTree(self->parsers, kParserEraseAll);
+    endTree(self->loaded, ::game::exe::fn::scene::loadedEraseAll);
+    endTree(self->parsers, ::game::exe::fn::scene::parserEraseAll);
     endManagerBase(&self->table);
 }
 void forgetName(ResourceManager* self, const String* name) {
-    if (auto* node = findName(self->loaded, kLoadedFind, name)) {
+    if (auto* node = findName(self->loaded, ::game::exe::fn::scene::loadedFind, name)) {
         NamePlace next;
-        call(kLoadedErase, &self->loaded, {&next, &self->loaded, node});
+        call(::game::exe::fn::scene::loadedErase, &self->loaded, {&next, &self->loaded, node});
     }
 }
 void forgetAllNames(ResourceManager* self) {
     NameTree& tree = self->loaded;
     NameTree::Node* head = tree.head.get();
-    call(kLoadedFree, &tree, {head->parent});
+    call(::game::exe::fn::scene::loadedFree, &tree, {head->parent});
     setRef(head->left, head); setRef(head->parent, head); setRef(head->right, head);
     tree.count = 0;
 }
 u32 loadWithOwnFiles(ResourceManager* self, u32 name) {                 // name: a String; the mesh code names it in its log lines
     const mesh_streams::ReadingFile reading(x32::gp<const String>(name) ? x32::gp<const String>(name)->text() : nullptr);
-    return call(kLoad, self, {name, self->files});
+    return call(::game::exe::fn::effects::loadResource, self, {name, self->files});
 }
 
 // ---- registry of generated resources: a name and the object that makes the resource
 struct Registry { u32 table; NameTree factories; };
 Registry* constructRegistry(Registry* self) {
-    self->table = 0xD5E594;
-    startTree(self->factories, kFactoryTreeHead);
+    self->table = ::game::exe::vtable::ConstructRegistryTable;
+    startTree(self->factories, ::game::exe::fn::scene::factoryTreeHead);
     return self;
 }
 void endRegistryBase(u32* self) {
-    global<u32>(0xF8D41C) = 0;
-    *self = kTableOfSingleton;
+    global<u32>(::game::exe::var::scene::endRegistryBaseValue) = 0;
+    *self = ::game::exe::vtable::NoTable;
 }
 void destroyRegistry(Registry* self) {
-    endTree(self->factories, kFactoryEraseAll);
+    endTree(self->factories, ::game::exe::fn::scene::factoryEraseAll);
     endRegistryBase(&self->table);
 }
 u32 createResource(Registry* self, const String* name) {
-    const auto* node = findName(self->factories, kFactoryFind, name);
+    const auto* node = findName(self->factories, ::game::exe::fn::scene::factoryFind, name);
     return node ? callVirtual(node->value.object.get(), 1) : 0;
 }
 void registerFactory(Registry* self, const String* name, void* factory) {
-    if (!findName(self->factories, kFactoryFind, name)) setRef(*call<Ref<void>*>(kFactoryPlace, &self->factories, {name}), factory);
+    if (!findName(self->factories, ::game::exe::fn::scene::factoryFind, name)) setRef(*call<Ref<void>*>(::game::exe::fn::scene::factoryPlace, &self->factories, {name}), factory);
 }
 
 // ---- the one-of-a-kind objects
@@ -125,7 +124,7 @@ template <u32 KEPT_AT, u32 SIZE, u32 CONSTRUCT, u32 TABLE = 0> void* theObject()
         call(CONSTRUCT, object);
         if (TABLE != 0) *static_cast<u32*>(object) = TABLE;
         setRef(kept, object);
-        call(kEndSingleton, &singletons(), {object});
+        call(::game::exe::fn::scene::endSingleton, &singletons(), {object});
     }
     return kept.get();
 }
@@ -144,19 +143,20 @@ x32::Rep rows[] = {
     {0xB1B5F0, "scene_manager", "destroyRegistry", GAME_MEMBER(destroyRegistry)},
     {0xB19E90, "scene_manager", "createResource", GAME_MEMBER(createResource)},
     {0xB1B3A0, "scene_manager", "registerFactory", GAME_MEMBER(registerFactory)},
-    SINGLETON(0x4C1400, 0x10901C4, sizeof(ResourceManager) + 8, 0xB81040)
-    SINGLETON(0xB1B730, 0xF8D41C, sizeof(Registry), 0xB1AA70, 0xD5E59C)
+    SINGLETON(0x4C1400, ::game::exe::var::scene::endManagerBaseValue, sizeof(ResourceManager) + 8, ::game::exe::fn::resourceManager::construct)
+    SINGLETON(0xB1B730, ::game::exe::var::scene::endRegistryBaseValue, sizeof(Registry), ::game::exe::fn::resourceRegistry::constructTreeProfile, ::game::exe::vtable::ResourceRegistry)
     // locks and lists of 8 bytes
-    SINGLETON(0x4C1570, 0xF878FC, 8, 0x4BD150)
-    SINGLETON(0x875280, 0xF878CC, 8, 0x874BC0)
-    SINGLETON(0x875340, 0xF878C8, 8, 0x874C40)
-    SINGLETON(0x924480, 0x109CE90, 8, 0x924050)
-    SINGLETON(0x924810, 0xF899E4, 8, 0x924100)
-    SINGLETON(0x9248D0, 0xF899E8, 8, 0x924180)
-    SINGLETON(0x924990, 0xF899EC, 8, 0x924200)
-    SINGLETON(0x928240, 0xF899FC, 8, 0x928080)
-    SINGLETON(0xB3E730, 0x108FEDC, 8, 0xB61D50)
+    SINGLETON(0x4C1570, ::game::exe::var::missionEntityLock::at, 8, ::game::exe::fn::missionEntityLock::construct)
+    SINGLETON(0x875280, ::game::exe::var::singleton::keptAt, 8, ::game::exe::fn::pendingRegistry::constructRaw8)
+    SINGLETON(0x875340, ::game::exe::var::singleton::keptAt2, 8, ::game::exe::fn::fixedStepCallbackRegistry::construct)
+    SINGLETON(0x924480, ::game::exe::var::singleton::keptAt3, 8, ::game::exe::fn::weakOwnerMutex::construct)
+    SINGLETON(0x924810, ::game::exe::var::entityRegistry::at, 8, ::game::exe::fn::entityRegistry::constructPendingInitLock)
+    SINGLETON(0x9248D0, ::game::exe::var::pendingEntityLock::at, 8, ::game::exe::fn::pendingEntityLock::construct)
+    SINGLETON(0x924990, ::game::exe::var::singleton::keptAt4, 8, ::game::exe::fn::singleton::construct)
+    SINGLETON(0x928240, ::game::exe::var::entityRegistry::at2, 8, ::game::exe::fn::entityRegistry::constructSceneLock)
+    SINGLETON(0xB3E730, ::game::exe::var::singleton::keptAt5, 8, ::game::exe::fn::bsp::resourceSupportConstruct)
 };
+extern "C" const x32::Fn k3a_00B1B730 = (GAME_STDCALL((theObject<::game::exe::var::scene::endRegistryBaseValue, sizeof(Registry), ::game::exe::fn::resourceRegistry::constructTreeProfile, ::game::exe::vtable::ResourceRegistry>))); extern "C" void k3_00B1B730(x32::Cpu& c) { k3a_00B1B730(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19E90 = GAME_MEMBER(createResource); extern "C" void k3_00B19E90(x32::Cpu& c) { k3a_00B19E90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B80A50 = GAME_MEMBER(registerParser); extern "C" void k3_00B80A50(x32::Cpu& c) { k3a_00B80A50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B80D70 = GAME_MEMBER(loadWithOwnFiles); extern "C" void k3_00B80D70(x32::Cpu& c) { k3a_00B80D70(c); }   // K3 direct target

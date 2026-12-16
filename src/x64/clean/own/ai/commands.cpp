@@ -2,6 +2,7 @@
 #include "commands.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
+#include "../exe/addresses.h"
 
 namespace game::ai {
 // ---- made by the groups
@@ -27,14 +28,14 @@ static void beginRoute(Route& route, u32 table) {
     route.attemptsLeft = kRouteAttempts;
 }
 static CautiousMoveCommand* constructCautiousMove(CautiousMoveCommand* command, Group* group, const Vec3* place) {
-    command->table = tables::kCautiousMove;
+    command->table = ::game::exe::vtable::CautiousMove;
     setRef(command->group, group);
     command->place = *place;
-    beginRoute(command->route, tables::kCautiousMoveRoute);
+    beginRoute(command->route, ::game::exe::vtable::CautiousMoveRoute);
     return command;
 }
 static MoveCommand* constructRegroupingMove(MoveCommand* command, Group* group, const Vec3* place) {
-    command->table = tables::kRegroupingMove;
+    command->table = ::game::exe::vtable::RegroupingMove;
     setRef(command->group, group);
     command->place = *place;
     return command;
@@ -50,16 +51,16 @@ static AttackCommand* beginAttack(AttackCommand* command, Group* group, Group* t
     if (target) watch(target, &observer);
     return command;
 }
-static AttackCommand* constructAttack(AttackCommand* command, Group* group, Group* target) { return beginAttack(command, group, target, tables::kAttack, tables::kAttackObserver); }
+static AttackCommand* constructAttack(AttackCommand* command, Group* group, Group* target) { return beginAttack(command, group, target, ::game::exe::vtable::AiAttack, ::game::exe::vtable::AttackObserver); }
 static AttackCommand* constructMoveToAttack(AttackCommand* command, Group* group, Group* target) {
-    return beginAttack(command, group, target, tables::kMoveToAttack, tables::kMoveToAttackObserver);
+    return beginAttack(command, group, target, ::game::exe::vtable::MoveToAttack, ::game::exe::vtable::MoveToAttackObserver);
 }
 static AttackCommand* constructCloseAttack(AttackCommand* command, Group* group, Group* target) {
-    return beginAttack(command, group, target, tables::kCloseAttack, tables::kCloseAttackObserver);
+    return beginAttack(command, group, target, ::game::exe::vtable::CloseAttack, ::game::exe::vtable::CloseAttackObserver);
 }
 static CautiousAttackCommand* constructCautiousAttack(CautiousAttackCommand* command, Group* group, Group* target) {
-    beginAttack(command, group, target, tables::kCautiousAttack, tables::kCautiousAttackObserver);
-    beginRoute(command->route, tables::kCautiousAttackRoute);
+    beginAttack(command, group, target, ::game::exe::vtable::CautiousAttack, ::game::exe::vtable::CautiousAttackObserver);
+    beginRoute(command->route, ::game::exe::vtable::CautiousAttackRoute);
     return command;
 }
 Command* newCautiousMove(Group* group, const Vec3& place) { return constructCautiousMove(create<CautiousMoveCommand>(0, group), group, &place); }
@@ -74,7 +75,7 @@ static Command* cloneAttack(const AttackCommand* command, Group* group) { return
 
 // ---- the end
 static Command* destroyPlain(Command* command, u8 freeMemory) {
-    command->table = tables::kCommand;
+    command->table = ::game::exe::vtable::AiCommand;
     if ((freeMemory & 1) != 0) release(command);
     return command;
 }
@@ -85,7 +86,7 @@ static Command* destroyAttack(AttackCommand* command, u8 freeMemory) {
 static Command* destroyByObserver(Observer* self, u8 freeMemory) { return destroyAttack(commandOf(self), freeMemory); }
 static void targetIsGone(Observer* self, const Group* gone) {
     AttackCommand* command = commandOf(self);
-    if (command->target.get() == gone) setCommand(command->group.get(), newPlainCommand(tables::kIdle, command->group.get()));
+    if (command->target.get() == gone) setCommand(command->group.get(), newPlainCommand(::game::exe::vtable::AiIdle, command->group.get()));
 }
 
 // ---- what a command says about itself
@@ -121,14 +122,14 @@ x32::Rep rows[] = {
     {0xA10890, "ai_rules", "constructMoveToAttack", GAME_MEMBER(constructMoveToAttack)},
     {0xA109B0, "ai_rules", "constructCautiousAttack", GAME_MEMBER(constructCautiousAttack)},
     {0xA10AE0, "ai_rules", "constructCloseAttack", GAME_MEMBER(constructCloseAttack)},
-    {0xA0FF80, "ai_rules", "cloneNonControl", GAME_MEMBER(clonePlain<tables::kNonControl>)},
-    {0xA0FFC0, "ai_rules", "cloneSelling", GAME_MEMBER(clonePlain<tables::kSelling>)},
-    {0xA10000, "ai_rules", "cloneIdle", GAME_MEMBER(clonePlain<tables::kIdle>)},
-    {0xA10090, "ai_rules", "cloneDefendPosition", GAME_MEMBER(clonePlain<tables::kDefendPosition>)},
-    {0xA100C0, "ai_rules", "cloneRetreat", GAME_MEMBER(clonePlain<tables::kRetreat>)},
-    {0xA10500, "ai_rules", "cloneMoveTo", GAME_MEMBER(cloneMove<tables::kMoveTo>)},
-    {0xA10580, "ai_rules", "cloneRegroupingMove", GAME_MEMBER(cloneMove<tables::kRegroupingMove>)},
-    {0xA105C0, "ai_rules", "clonePatrolTo", GAME_MEMBER(cloneMove<tables::kPatrolTo>)},
+    {0xA0FF80, "ai_rules", "cloneNonControl", GAME_MEMBER(clonePlain<::game::exe::vtable::NonControl>)},
+    {0xA0FFC0, "ai_rules", "cloneSelling", GAME_MEMBER(clonePlain<::game::exe::vtable::AiSelling>)},
+    {0xA10000, "ai_rules", "cloneIdle", GAME_MEMBER(clonePlain<::game::exe::vtable::AiIdle>)},
+    {0xA10090, "ai_rules", "cloneDefendPosition", GAME_MEMBER(clonePlain<::game::exe::vtable::DefendPosition>)},
+    {0xA100C0, "ai_rules", "cloneRetreat", GAME_MEMBER(clonePlain<::game::exe::vtable::AiRetreat>)},
+    {0xA10500, "ai_rules", "cloneMoveTo", GAME_MEMBER(cloneMove<::game::exe::vtable::MoveTo>)},
+    {0xA10580, "ai_rules", "cloneRegroupingMove", GAME_MEMBER(cloneMove<::game::exe::vtable::RegroupingMove>)},
+    {0xA105C0, "ai_rules", "clonePatrolTo", GAME_MEMBER(cloneMove<::game::exe::vtable::PatrolTo>)},
     {0xA12C60, "ai_rules", "cloneMoveToAttack", GAME_MEMBER(cloneAttack)},
     {0xA12D40, "ai_rules", "cloneCautiousAttack", GAME_MEMBER(cloneAttack)},
     {0xA0FCA0, "ai_rules", "destroyCommand", GAME_MEMBER(destroyPlain)},

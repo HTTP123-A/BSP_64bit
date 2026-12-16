@@ -17,7 +17,7 @@ void BotTaskLand_DestructBody(BotTaskLand* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9B3F50, "auto_ai", "BotTaskLand_DestructBody", GAME_MEMBER(BotTaskLand_DestructBody)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLand_DestructBody), "auto_ai", "BotTaskLand_DestructBody", GAME_MEMBER(BotTaskLand_DestructBody)},
 };
 extern "C" const x32::Fn k3a_009B3F50 = GAME_MEMBER(BotTaskLand_DestructBody); extern "C" void k3_009B3F50(x32::Cpu& c) { k3a_009B3F50(c); }   // K3 direct target
 const bool installed = install(rows);

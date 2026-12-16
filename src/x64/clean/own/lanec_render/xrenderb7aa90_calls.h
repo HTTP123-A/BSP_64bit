@@ -4,10 +4,10 @@
 #include "xrenderb7aa90_types.h"
 
 namespace game::xrenderb7aa90 {
-constexpr u32 kText_Iq = 0xCFD7DC;   // "`Iq"
-inline s32& g_109018C = global<s32>(0x109018C);
-inline s32& g_109019C = global<s32>(0x109019C);
+constexpr u32 kText_Iq = game::exe::var::text::Iq;   // "`Iq"
+inline s32& g_109018C = global<s32>(game::exe::var::render::lightType);
+inline s32& g_109019C = global<s32>(game::exe::var::render::sunType);
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

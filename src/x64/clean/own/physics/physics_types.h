@@ -15,7 +15,10 @@ struct World; struct Body; struct Shape; struct Manifold; struct Proxy; struct C
 // ---- lists of the engine
 template <class T> void appendPacked(Array<T>& list, const T& item) {     // grows to 2 n + 2, as everywhere in this engine
     if (list.count == list.capacity) list.reserve(2 * list.capacity + 2);
-    list.items[list.count++] = item;
+    Ref<T> slot;
+    slot.address = list.items.address + static_cast<u32>(list.count) * sizeof(T);
+    if (slot) *slot.get() = item;                                         // as the engine's placement new (C34F70): no place, no copy; the count grows all the same
+    ++list.count;
 }
 template <class T> s32 indexOf(const Array<Ref<T>>& list, const T* item) {
     for (s32 i = 0; i < list.count; ++i) if (list[i].get() == item) return i;
@@ -254,7 +257,7 @@ struct SolveTask { Ref<u32> table; s32 slot; Ref<World> world; s32 first, last; 
 struct Meeting { Ref<Manifold> manifold; Ref<Shape> a, b; };              // a listener wants to hear of it
 struct CollisionSystem {
     static constexpr int kKinds = 6;
-    Ref<void> unused[kKinds * kKinds];                                    // the engine's tests for two shapes of these kinds
+    Ref<void> tests[kKinds * kKinds];                                     // the engine's tests for two shapes of these kinds: [kind a * kKinds + kind b], 0 = they never touch
     Ref<void> rays[kKinds];                                               // its searches along a line
     Ref<World> world;
     Ref<BroadPhase> broadPhase;

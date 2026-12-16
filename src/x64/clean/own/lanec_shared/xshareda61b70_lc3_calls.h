@@ -4,13 +4,13 @@
 #include "xshareda61b70_lc3_types.h"
 
 namespace game::xshareda61b70_lc3 {
-constexpr u32 kText_FILE = 0xD5796C;   // "FILE*"
+constexpr u32 kText_FILE = game::exe::var::text::FILE;   // "FILE*"
 namespace exe {
-inline s32 aux_close(Word esi_) { return callWith<s32>(0xA64480, {{&Cpu::esi, esi_}}, {}); }
-inline s32 function_A673D0(Word self) { return call<s32>(0xA673D0, self); }
-inline s32 function_A679D0(Word self, Word a1, Word a2) { return call<s32>(0xA679D0, self, {a1, a2}); }
-inline s32* luaL_checkudata(Word self, Word edx_, Word a1) { return callRegisters<s32*>(0xA6A3C0, self, edx_, {a1}); }
-inline float luaL_checknumber(Word self, Word edx_) { return callFloatRegisters(0xA6A5A0, self, edx_); }
-inline s32 function_BFE3F8() { return call<s32>(0xBFE3F8, 0); }
+inline s32 aux_close(Word esi_) { return callWith<s32>(game::exe::fn::other::aux_close, {{&Cpu::esi, esi_}}, {}); }
+inline s32 function_A673D0(Word self) { return call<s32>(game::exe::fn::other::fn_A673D0, self); }
+inline s32 function_A679D0(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_A679D0, self, {a1, a2}); }
+inline s32* luaL_checkudata(Word self, Word edx_, Word a1) { return callRegisters<s32*>(game::exe::fn::other::luaL_checkudata, self, edx_, {a1}); }
+inline float luaL_checknumber(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::luaL_checknumber, self, edx_); }
+inline s32 function_BFE3F8() { return call<s32>(game::exe::fn::other::fn_BFE3F8, 0); }
 }
 }

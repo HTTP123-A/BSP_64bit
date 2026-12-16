@@ -19,13 +19,13 @@ void drawLine(const Vec3& from, const Vec3& to, const Vec4& colour) { drawLine(f
 void line(const Vec3* from, const Vec3* to, const Vec4& a, const Vec4& b) { drawLine(*from, *to, packed(a), packed(b)); }
 void lineOfOneColour(const Vec3* from, const Vec3* to, const Vec4& colour) { drawLine(*from, *to, colour); }
 void arrow(const Vec3* from, const Vec3* to, const Vec4& a, const Vec4& b) {            // the head lies flat before the camera, a tenth as long as the arrow
-    constexpr u32 kGame = 0xE188A8, kCameraAt = 0x19FC;
+    constexpr u32 kCameraAt = 0x19FC;
     const Colour end = packed(b);
     drawLine(*from, *to, packed(a), end);
     const Vec3 way = *to - *from;
     const float size = length(way);
     if (size <= 0) return;
-    const Vec3 direction = way * (1 / size), side = cross(worldOf(global<Ref<Camera>>(global<u32>(kGame) + kCameraAt).get()).front.v, direction);
+    const Vec3 direction = way * (1 / size), side = cross(worldOf(global<Ref<Camera>>(global<u32>(::game::exe::var::theGame) + kCameraAt).get()).front.v, direction);
     if (length(side) <= 0.01f) return;
     const Vec3 back = *to - direction * (0.1f * size), wing = unit(side) * (0.1f * 0.1f * size);
     const Vec3 left = back + wing, right = back - wing;
@@ -55,9 +55,8 @@ void circle(const Vec3* middle, const Vec4* colour, float radius) {
     drawArc(0, kPi / 32, kParts, *colour, [&](float at) { return *middle + Vec3{std::sin(at) * radius, 0, std::cos(at) * radius}; });
 }
 void arcAroundAxis(const Vec3* middle, const Vec3* axis, float radius, float start, float angle, const Vec4* colour, int partsOfTurn) {
-    constexpr u32 kMakeRightAngled = 0x85DC80;
     Matrix frame = Matrix::of({{{1, 0, 0}, {axis->y, axis->z, axis->x}, *axis}, *middle});                                 // the second: anything that is not along the axis
-    call(kMakeRightAngled, &frame);
+    call(::game::exe::fn::math::makeSquare, &frame);
     arcInFrame(&frame, colour, radius, start, angle, partsOfTurn);
 }
 void circleAroundAxis(const Vec3* middle, const Vec3* axis, float radius, const Vec4* colour, int parts) { arcAroundAxis(middle, axis, radius, 0, kTurn, colour, parts); }

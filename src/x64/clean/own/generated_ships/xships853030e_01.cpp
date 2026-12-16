@@ -242,9 +242,9 @@ void SubmarineUnit_SEntityInit(SubmarineUnit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x853030, "auto_ships", "function_853030", GAME_MEMBER(function_853030)},
-    {0x853040, "auto_ships", "function_853040", GAME_MEMBER(function_853040)},
-    {0x853630, "auto_ships", "SubmarineUnit_SEntityInit", GAME_MEMBER(SubmarineUnit_SEntityInit)},
+    {EXE_ROW(fn::ships::function_853030), "auto_ships", "function_853030", GAME_MEMBER(function_853030)},
+    {EXE_ROW(fn::ships::function_853040), "auto_ships", "function_853040", GAME_MEMBER(function_853040)},
+    {EXE_ROW(fn::ships::SubmarineUnit_SEntityInit), "auto_ships", "SubmarineUnit_SEntityInit", GAME_MEMBER(SubmarineUnit_SEntityInit)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -26,8 +26,8 @@ void SessionMessage_VEHICLE_GUN_CONTROL_Write(SessionMessage* self, BitCursor* b
     exe::BitCursor_WriteBoolean(bitCursor, self->field_1A.field_0);
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, at<s32>(&self->field_1A, 2), 3);
     exe::BitCursor_WriteNumericFloatArray(bitCursor, &self->entries, 3, 0, 1, 0x7f7fffff, 32);
-    exe::BitCursor_WriteNumericFloat(bitCursor, self->position, 0, 1, 0x40c9999a, 18);
-    exe::BitCursor_WriteNumericFloat(bitCursor, self->field_30, 0, 1, 0x40c9999a, 18);
+    exe::BitCursor_WriteNumericFloat(bitCursor, self->position, 0, 1, s32(floatBits(6.3f)), 18);
+    exe::BitCursor_WriteNumericFloat(bitCursor, self->field_30, 0, 1, s32(floatBits(6.3f)), 18);
     exe::BitCursor_WriteBoolean(bitCursor, self->field_34.field_0);
     exe::BitCursor_WriteBoolean(bitCursor, at<u8>(&self->field_34, 1));
     exe::BitCursor_WriteBoolean(bitCursor, at<u8>(&self->field_34, 2));
@@ -43,8 +43,8 @@ void SessionMessage_VEHICLE_GUN_CONTROL_Read(SessionMessage* self, s32 arg1) {
     exe::BitCursor_ReadBoolean(bitCursor, &self->field_1A);
     exe::BitCursor_ReadUnsignedDword(bitCursor, advance(&self->field_1A, 2), 3);
     exe::BitCursor_ReadNumericFloatArray(bitCursor, &self->entries, 3, 0, 1, 0x7f7fffff, 32);
-    exe::BitCursor_ReadNumericFloat(bitCursor, &self->position, 0, 1, 0x40c9999a, 18);
-    exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_30, 0, 1, 0x40c9999a, 18);
+    exe::BitCursor_ReadNumericFloat(bitCursor, &self->position, 0, 1, s32(floatBits(6.3f)), 18);
+    exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_30, 0, 1, s32(floatBits(6.3f)), 18);
     exe::BitCursor_ReadBoolean(bitCursor, &self->field_34);
     exe::BitCursor_ReadBoolean(bitCursor, advance(&self->field_34, 1));
     auto* object = advance(&self->field_34, 2);
@@ -215,31 +215,31 @@ SessionMessage* function_762560(SessionMessage* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x75FE70, "lanec_network", "SessionMessage86_ScalarDelete", GAME_MEMBER(SessionMessage86_ScalarDelete)},
-    {0x75FF40, "lanec_network", "function_75FF40", GAME_MEMBER(function_75FF40)},
-    {0x75FFF0, "lanec_network", "SessionMessage_VEHICLE_GUN_CONTROL_Write", GAME_MEMBER(SessionMessage_VEHICLE_GUN_CONTROL_Write)},
-    {0x7600D0, "lanec_network", "SessionMessage_VEHICLE_GUN_CONTROL_Read", GAME_MEMBER(SessionMessage_VEHICLE_GUN_CONTROL_Read)},
-    {0x760550, "lanec_network", "SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Write", GAME_MEMBER(SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Write)},
-    {0x7605A0, "lanec_network", "SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Read", GAME_MEMBER(SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Read)},
-    {0x7605F0, "lanec_network", "function_7605F0", GAME_MEMBER(function_7605F0)},
-    {0x760610, "lanec_network", "CG_scalar_deleting_dtor_760610", GAME_MEMBER(CG_scalar_deleting_dtor_760610)},
-    {0x760630, "lanec_network", "function_760630", GAME_MEMBER(function_760630)},
-    {0x760650, "lanec_network", "CG_scalar_deleting_dtor_760650", GAME_MEMBER(CG_scalar_deleting_dtor_760650)},
-    {0x760790, "lanec_network", "function_760790", GAME_MEMBER(function_760790)},
-    {0x7608C0, "lanec_network", "function_7608C0", GAME_MEMBER(function_7608C0)},
-    {0x760BD0, "lanec_network", "RepairAddDamageMessage_ScalarDelete", GAME_MEMBER(RepairAddDamageMessage_ScalarDelete)},
-    {0x760BF0, "lanec_network", "CG_scalar_deleting_dtor_760BF0", GAME_MEMBER(CG_scalar_deleting_dtor_760BF0)},
-    {0x761060, "lanec_network", "SessionMessage_SHIP_TORPEDOGENERATE_HACK_Write", GAME_MEMBER(SessionMessage_SHIP_TORPEDOGENERATE_HACK_Write)},
-    {0x7617C0, "lanec_network", "SessionMessage106_ScalarDelete", GAME_MEMBER(SessionMessage106_ScalarDelete)},
-    {0x761990, "lanec_network", "SessionMessage107_ScalarDelete", GAME_MEMBER(SessionMessage107_ScalarDelete)},
-    {0x761A60, "lanec_network", "SessionMessage108_ScalarDelete", GAME_MEMBER(SessionMessage108_ScalarDelete)},
-    {0x761B30, "lanec_network", "SessionMessage109_ScalarDelete", GAME_MEMBER(SessionMessage109_ScalarDelete)},
-    {0x761C00, "lanec_network", "SessionMessage110_ScalarDelete", GAME_MEMBER(SessionMessage110_ScalarDelete)},
-    {0x761CB0, "lanec_network", "delete_native_session_message111", GAME_MEMBER(delete_native_session_message111)},
-    {0x761FF0, "lanec_network", "SessionMessage_SHIP_LEAK_Write", GAME_MEMBER(SessionMessage_SHIP_LEAK_Write)},
-    {0x762500, "lanec_network", "CG_scalar_deleting_dtor_762500", GAME_MEMBER(CG_scalar_deleting_dtor_762500)},
-    {0x762540, "lanec_network", "function_762540", GAME_MEMBER(function_762540)},
-    {0x762560, "lanec_network", "function_762560", GAME_MEMBER(function_762560)},
+    {EXE_ROW(fn::network::SessionMessage86_ScalarDelete), "lanec_network", "SessionMessage86_ScalarDelete", GAME_MEMBER(SessionMessage86_ScalarDelete)},
+    {EXE_ROW(fn::network::function_75FF40), "lanec_network", "function_75FF40", GAME_MEMBER(function_75FF40)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_GUN_CONTROL_Write), "lanec_network", "SessionMessage_VEHICLE_GUN_CONTROL_Write", GAME_MEMBER(SessionMessage_VEHICLE_GUN_CONTROL_Write)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_GUN_CONTROL_Read), "lanec_network", "SessionMessage_VEHICLE_GUN_CONTROL_Read", GAME_MEMBER(SessionMessage_VEHICLE_GUN_CONTROL_Read)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Write), "lanec_network", "SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Write", GAME_MEMBER(SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Write)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Read), "lanec_network", "SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Read", GAME_MEMBER(SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Read)},
+    {EXE_ROW(fn::network::function_7605F0), "lanec_network", "function_7605F0", GAME_MEMBER(function_7605F0)},
+    {EXE_ROW(fn::network::CG_scalar_deleting_dtor_760610), "lanec_network", "CG_scalar_deleting_dtor_760610", GAME_MEMBER(CG_scalar_deleting_dtor_760610)},
+    {EXE_ROW(fn::network::function_760630), "lanec_network", "function_760630", GAME_MEMBER(function_760630)},
+    {EXE_ROW(fn::network::CG_scalar_deleting_dtor_760650), "lanec_network", "CG_scalar_deleting_dtor_760650", GAME_MEMBER(CG_scalar_deleting_dtor_760650)},
+    {EXE_ROW(fn::network::function_760790), "lanec_network", "function_760790", GAME_MEMBER(function_760790)},
+    {EXE_ROW(fn::network::function_7608C0), "lanec_network", "function_7608C0", GAME_MEMBER(function_7608C0)},
+    {EXE_ROW(fn::network::RepairAddDamageMessage_ScalarDelete), "lanec_network", "RepairAddDamageMessage_ScalarDelete", GAME_MEMBER(RepairAddDamageMessage_ScalarDelete)},
+    {EXE_ROW(fn::network::CG_scalar_deleting_dtor_760BF0), "lanec_network", "CG_scalar_deleting_dtor_760BF0", GAME_MEMBER(CG_scalar_deleting_dtor_760BF0)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_TORPEDOGENERATE_HACK_Write), "lanec_network", "SessionMessage_SHIP_TORPEDOGENERATE_HACK_Write", GAME_MEMBER(SessionMessage_SHIP_TORPEDOGENERATE_HACK_Write)},
+    {EXE_ROW(fn::network::SessionMessage106_ScalarDelete), "lanec_network", "SessionMessage106_ScalarDelete", GAME_MEMBER(SessionMessage106_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage107_ScalarDelete), "lanec_network", "SessionMessage107_ScalarDelete", GAME_MEMBER(SessionMessage107_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage108_ScalarDelete), "lanec_network", "SessionMessage108_ScalarDelete", GAME_MEMBER(SessionMessage108_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage109_ScalarDelete), "lanec_network", "SessionMessage109_ScalarDelete", GAME_MEMBER(SessionMessage109_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage110_ScalarDelete), "lanec_network", "SessionMessage110_ScalarDelete", GAME_MEMBER(SessionMessage110_ScalarDelete)},
+    {EXE_ROW(fn::network::delete_native_session_message111), "lanec_network", "delete_native_session_message111", GAME_MEMBER(delete_native_session_message111)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LEAK_Write), "lanec_network", "SessionMessage_SHIP_LEAK_Write", GAME_MEMBER(SessionMessage_SHIP_LEAK_Write)},
+    {EXE_ROW(fn::network::CG_scalar_deleting_dtor_762500), "lanec_network", "CG_scalar_deleting_dtor_762500", GAME_MEMBER(CG_scalar_deleting_dtor_762500)},
+    {EXE_ROW(fn::network::function_762540), "lanec_network", "function_762540", GAME_MEMBER(function_762540)},
+    {EXE_ROW(fn::network::function_762560), "lanec_network", "function_762560", GAME_MEMBER(function_762560)},
 };
 const bool installed = install(rows);
 }  // namespace

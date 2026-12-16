@@ -5,51 +5,51 @@
 #include "xai9fb190e_types.h"
 
 namespace game::xai9fb190e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_BotApproachTargetRef = 0xD21CB4;   // table of functions
-constexpr u32 kTable_ObserverHandleDerived = 0xCE75CC;   // table of functions
-constexpr u32 kText_bullpos = 0xD21CA0;   // "bullpos"
-constexpr u32 kText_error = 0xD21C98;   // "error"
-constexpr u32 kText_precision = 0xD21CA8;   // "precision"
-constexpr u32 kText_projtime = 0xD21C8C;   // "projtime"
-constexpr u32 kText_vehicle = 0xD21C84;   // "vehicle"
-inline float& g_F87574 = global<float>(0xF87574);
-inline float& g_F87578 = global<float>(0xF87578);
-inline float& g_F8757C = global<float>(0xF8757C);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_BotApproachTargetRef = game::exe::var::rdata::rdata_D21CB4;   // table of functions
+constexpr u32 kTable_ObserverHandleDerived = game::exe::vtable::EntityWatcherB;   // table of functions
+constexpr u32 kText_bullpos = game::exe::var::text::bullpos;   // "bullpos"
+constexpr u32 kText_error = game::exe::var::text::error;   // "error"
+constexpr u32 kText_precision = game::exe::var::text::precision;   // "precision"
+constexpr u32 kText_projtime = game::exe::var::text::projtime;   // "projtime"
+constexpr u32 kText_vehicle = game::exe::var::text::vehicle;   // "vehicle"
+inline float& g_F87574 = global<float>(game::exe::var::nowhere);
+inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
+inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 namespace exe {
-inline BotPathLegManager* BotPathLegManager_Get(Word self) { return call<BotPathLegManager*>(0x9BD400, self); }
-inline s32 PilotBot_OpportunisticRocketRangeSlot(Word self) { return callVia<s32>(k3_009F99B0, 0x9F99B0, self); }
-inline s32 BotApproachTargetRef_PickBodyFrameAimOffset(Word self) { return callVia<s32>(k3_009FA260, 0x9FA260, self); }
-inline s32 BotApproachTargetRef_Update(Word self, Word a1) { return call<s32>(0x9FADA0, self, {a1}); }
-inline Object_17* BotPathLegLock_Get(Word self) { return call<Object_17*>(0x9FB010, self); }
-inline s32 BotApproachTargetRef_BindTarget(Word self, Word a1) { return callVia<s32>(k3_009FB190, 0x9FB190, self, {a1}); }
-inline s32 PilotBot_CommandPitchFromAltitude(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FB800, 0x9FB800, self, {a1, a2}); }
-inline s32 BotPathLegManager_Register(Word self, Word a1, Word a2) { return call<s32>(0x9FC000, self, {a1, a2}); }
-inline s32 BotPathLegManager_Remove(Word self, Word a1) { return callVia<s32>(k3_009FC1C0, 0x9FC1C0, self, {a1}); }
-inline s32 PilotBot_OpportunisticRocketSetRocketRef(Word self, Word a1) { return call<s32>(0x9FCF90, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 ArchiveReaderRef_Destroy(Word self) { return callVia<s32>(k3_00410630, 0x410630, self); }
-inline s32 Vector3f_TransformAffinePointViaScratch(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00414D10, 0x414D10, self, edx_, {a1}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 EntityPose_GetDerivedAffineInverse(Word self) { return call<s32>(0x414E10, self); }
-inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415550, self, edx_); }
-inline float Math_ClampFloatByRef(Word self, Word edx_, Word a1) { return callFloatRegisters(0x415620, self, edx_, {a1}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
-inline Vector3* Vector3f_SubtractTo(Word self, Word a1, Word a2) { return call<Vector3*>(0x427C90, self, {a1, a2}); }
-inline Vector3f* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vector3f*>(0x427EB0, self); }
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
-inline Object_10* GameTuning_GetSingleton(Word self) { return call<Object_10*>(0x42E740, self); }
-inline bool UnitInstance_IsAliveAndVisible(Word self) { return callVia<bool>(k3_0043F080, 0x43F080, self); }
-inline bool Unit_UsesSmallTurnRollLimit(Word self) { return call<bool>(0x47B880, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline s32 Unit_RequestOrdnanceRelease(Word self) { return callVia<s32>(k3_007BBBA0, 0x7BBBA0, self); }
-inline s32 Unit_FindAimRocket(Word self, Word a1, Word a2) { return callVia<s32>(k3_007C1EB0, 0x7C1EB0, self, {a1, a2}); }
-inline float Rocket_FlightTimeToRange(Word self, Word a1) { return callFloatVia(k3_00809E10, 0x809E10, self, {a1}); }
-inline s32 Rocket_SetHomingTarget(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0080AA20, 0x80AA20, self, {a1, a2, a3}); }
-inline s32 EntityAncestor(Word self, Word a1) { return callVia<s32>(k3_00923810, 0x923810, self, {a1}); }
+inline BotPathLegManager* BotPathLegManager_Get(Word self) { return callVia<BotPathLegManager*>(k3_009BD400, game::exe::fn::other::BSP_BotPathLegManager_Get, self); }
+inline s32 PilotBot_OpportunisticRocketRangeSlot(Word self) { return callVia<s32>(k3_009F99B0, game::exe::fn::weapons::BSP_PilotBot_OpportunisticRocketRangeSlot, self); }
+inline s32 BotApproachTargetRef_PickBodyFrameAimOffset(Word self) { return callVia<s32>(k3_009FA260, game::exe::fn::ai::BSP_BotApproachTargetRef_PickBodyFrameAimOffset, self); }
+inline s32 BotApproachTargetRef_Update(Word self, Word a1) { return call<s32>(game::exe::fn::ai::BSP_BotApproachTargetRef_Update, self, {a1}); }
+inline Object_17* BotPathLegLock_Get(Word self) { return call<Object_17*>(game::exe::fn::other::BSP_BotPathLegLock_Get, self); }
+inline s32 BotApproachTargetRef_BindTarget(Word self, Word a1) { return callVia<s32>(k3_009FB190, game::exe::fn::ai::BSP_BotApproachTargetRef_BindTarget, self, {a1}); }
+inline s32 PilotBot_CommandPitchFromAltitude(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FB800, game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude, self, {a1, a2}); }
+inline s32 BotPathLegManager_Register(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_BotPathLegManager_Register, self, {a1, a2}); }
+inline s32 BotPathLegManager_Remove(Word self, Word a1) { return callVia<s32>(k3_009FC1C0, game::exe::fn::other::BSP_BotPathLegManager_Remove, self, {a1}); }
+inline s32 PilotBot_OpportunisticRocketSetRocketRef(Word self, Word a1) { return callVia<s32>(k3_009FCF90, game::exe::fn::weapons::BSP_PilotBot_OpportunisticRocketSetRocketRef, self, {a1}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 ArchiveReaderRef_Destroy(Word self) { return callVia<s32>(k3_00410630, game::exe::fn::files::BSP_ArchiveReaderRef_Destroy, self); }
+inline s32 Vector3f_TransformAffinePointViaScratch(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00414D10, game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch, self, edx_, {a1}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 EntityPose_GetDerivedAffineInverse(Word self) { return call<s32>(game::exe::fn::entity::inverseOf, self); }
+inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
+inline float Math_ClampFloatByRef(Word self, Word edx_, Word a1) { return callFloatRegistersVia(k3_00415620, game::exe::fn::other::BSP_Math_ClampFloatByRef, self, edx_, {a1}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline Vector3* Vector3f_SubtractTo(Word self, Word a1, Word a2) { return call<Vector3*>(game::exe::fn::other::BSP_Vector3f_SubtractTo, self, {a1, a2}); }
+inline Vector3f* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vector3f*>(game::exe::fn::entity::worldPosition, self); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(game::exe::fn::math::length, self); }
+inline Object_10* GameTuning_GetSingleton(Word self) { return call<Object_10*>(game::exe::fn::settings::tuning, self); }
+inline bool UnitInstance_IsAliveAndVisible(Word self) { return callVia<bool>(k3_0043F080, game::exe::fn::entity::isAliveAndVisible, self); }
+inline bool Unit_UsesSmallTurnRollLimit(Word self) { return call<bool>(game::exe::fn::planes::turnsWell, self); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Unit_RequestOrdnanceRelease(Word self) { return callVia<s32>(k3_007BBBA0, game::exe::fn::planes::releaseOrdnance, self); }
+inline s32 Unit_FindAimRocket(Word self, Word a1, Word a2) { return callVia<s32>(k3_007C1EB0, game::exe::fn::weapons::BSP_Unit_FindAimRocket, self, {a1, a2}); }
+inline float Rocket_FlightTimeToRange(Word self, Word a1) { return callFloatVia(k3_00809E10, game::exe::fn::render::BSP_Rocket_FlightTimeToRange, self, {a1}); }
+inline s32 Rocket_SetHomingTarget(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0080AA20, game::exe::fn::weapons::BSP_Rocket_SetHomingTarget, self, {a1, a2, a3}); }
+inline s32 EntityAncestor(Word self, Word a1) { return callVia<s32>(k3_00923810, game::exe::fn::entity::ancestor, self, {a1}); }
 }
 }

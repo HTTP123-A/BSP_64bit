@@ -5,6 +5,6 @@
 namespace game::ha4c800 {
 
 namespace exe {
-inline bool MovieDecoder_Open(Word self, Word a1, Word a2, Word a3) { return callVia<bool>(k3_00A4CA40, 0xA4CA40, self, {a1, a2, a3}); }
+inline bool MovieDecoder_Open(Word self, Word a1, Word a2, Word a3) { return callVia<bool>(k3_00A4CA40, game::exe::fn::other::BSP_MovieDecoder_Open, self, {a1, a2, a3}); }
 }
 }

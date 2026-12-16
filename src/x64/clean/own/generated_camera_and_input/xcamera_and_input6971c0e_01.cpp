@@ -190,7 +190,7 @@ void InputBinding_GetDisplayName(String* string, Object_14* object) {
     if (object->field_0 == 2 && exe::InputBackend_GetDeviceByClassAndIndex_Provisional(g_F8BBF4, 2, object->field_4)) {
         auto* provisional = exe::InputBackend_GetDeviceByClassAndIndex_Provisional(g_F8BBF4, 2, object->field_4);
         if (!provisional) {
-            exe::NativeString_AssignCString(string, 0xce3a0c);
+            exe::NativeString_AssignCString(string, s32(game::exe::var::strings::empty));
         }
         else {
             String string2{};
@@ -209,18 +209,18 @@ Object_17* function_69E750(Object_16* self, Object_17* object, s32 arg2, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0x6971C0, "auto_camera_and_input", "NativeInputModifierVector_PushBack", GAME_MEMBER(NativeInputModifierVector_PushBack)},
-    {0x697220, "auto_camera_and_input", "NativeInputModifierVector_Resize", GAME_MEMBER(NativeInputModifierVector_Resize)},
-    {0x6974F0, "auto_camera_and_input", "InputConfiguration_DecodeDescriptor", GAME_MEMBER(InputConfiguration_DecodeDescriptor)},
-    {0x698680, "auto_camera_and_input", "InputConfiguration_Construct", GAME_MEMBER(InputConfiguration_Construct)},
-    {0x699B80, "auto_camera_and_input", "InputConfiguration_SetDeviceFlags", GAME_MEMBER(InputConfiguration_SetDeviceFlags)},
-    {0x699BF0, "auto_camera_and_input", "InputSettings_SuppressAlternateBinding", GAME_MEMBER(InputSettings_SuppressAlternateBinding)},
-    {0x69C8A0, "auto_camera_and_input", "function_69C8A0", GAME_CDECL(function_69C8A0)},
-    {0x69D580, "auto_camera_and_input", "function_69D580", GAME_CDECL(function_69D580)},
-    {0x69DD80, "auto_camera_and_input", "function_69DD80", GAME_CDECL(function_69DD80)},
-    {0x69E1F0, "auto_camera_and_input", "function_69E1F0", GAME_MEMBER(function_69E1F0)},
-    {0x69E500, "auto_camera_and_input", "InputBinding_GetDisplayName", GAME_STDCALL(InputBinding_GetDisplayName)},
-    {0x69E750, "auto_camera_and_input", "function_69E750", GAME_MEMBER(function_69E750)},
+    {EXE_ROW(fn::camera_and_input::NativeInputModifierVector_PushBack), "auto_camera_and_input", "NativeInputModifierVector_PushBack", GAME_MEMBER(NativeInputModifierVector_PushBack)},
+    {EXE_ROW(fn::camera::BSP_NativeInputModifierVector_Resize), "auto_camera_and_input", "NativeInputModifierVector_Resize", GAME_MEMBER(NativeInputModifierVector_Resize)},
+    {EXE_ROW(fn::camera_and_input::InputConfiguration_DecodeDescriptor), "auto_camera_and_input", "InputConfiguration_DecodeDescriptor", GAME_MEMBER(InputConfiguration_DecodeDescriptor)},
+    {EXE_ROW(fn::camera_and_input::InputConfiguration_Construct), "auto_camera_and_input", "InputConfiguration_Construct", GAME_MEMBER(InputConfiguration_Construct)},
+    {EXE_ROW(fn::camera::BSP_InputConfiguration_SetDeviceFlags), "auto_camera_and_input", "InputConfiguration_SetDeviceFlags", GAME_MEMBER(InputConfiguration_SetDeviceFlags)},
+    {EXE_ROW(fn::camera::BSP_InputSettings_SuppressAlternateBinding), "auto_camera_and_input", "InputSettings_SuppressAlternateBinding", GAME_MEMBER(InputSettings_SuppressAlternateBinding)},
+    {EXE_ROW(fn::camera_and_input::function_69C8A0), "auto_camera_and_input", "function_69C8A0", GAME_CDECL(function_69C8A0)},
+    {EXE_ROW(fn::camera_and_input::fn_69D580), "auto_camera_and_input", "function_69D580", GAME_CDECL(function_69D580)},
+    {EXE_ROW(fn::camera_and_input::fn_69DD80), "auto_camera_and_input", "function_69DD80", GAME_CDECL(function_69DD80)},
+    {EXE_ROW(fn::camera_and_input::fn_69E1F0), "auto_camera_and_input", "function_69E1F0", GAME_MEMBER(function_69E1F0)},
+    {EXE_ROW(fn::camera_and_input::InputBinding_GetDisplayName), "auto_camera_and_input", "InputBinding_GetDisplayName", GAME_STDCALL(InputBinding_GetDisplayName)},
+    {EXE_ROW(fn::camera_and_input::fn_69E750), "auto_camera_and_input", "function_69E750", GAME_MEMBER(function_69E750)},
 };
 extern "C" const x32::Fn k3a_00697220 = GAME_MEMBER(NativeInputModifierVector_Resize); extern "C" void k3_00697220(x32::Cpu& c) { k3a_00697220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00699B80 = GAME_MEMBER(InputConfiguration_SetDeviceFlags); extern "C" void k3_00699B80(x32::Cpu& c) { k3a_00699B80(c); }   // K3 direct target

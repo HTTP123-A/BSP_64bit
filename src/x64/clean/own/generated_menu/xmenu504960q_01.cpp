@@ -20,7 +20,7 @@ void enter_504960(Cpu& c) {
     esi = ecx;
     if (s32(ebp) <= s32(memory<u32>(esi + 8))) goto at504973;
     wordC = ebp;
-    enter(c, entry - 0xC, 0x5017A0u, 0x504973u);  // TMPL_RefPtrArray_Reserve_005017a0
+    enter(c, entry - 0xC, game::exe::fn::other::TMPL_RefPtrArray_Reserve_005017a0, game::exe::fn::other::TMPL_RefPtrArray_Resize_00504960 + 0x13);  // TMPL_RefPtrArray_Reserve_005017a0
 at504973:
     eax = memory<u32>(esi + 4);
     if (s32(eax) >= s32(ebp)) goto at504996;
@@ -48,12 +48,12 @@ at5049A0:
     if (zero) goto at5049CF;
     eax = edi + 4;
     word14 = eax;
-    enter(c, entry - 0x14, memory<u32>(0xCE2220u), 0x5049BDu);
+    enter(c, entry - 0x14, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::other::TMPL_RefPtrArray_Resize_00504960 + 0x5D);
     if (eax != 0) goto at5049C9;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x10, eax, 0x5049C9u);
+    enter(c, entry - 0x10, eax, game::exe::fn::other::TMPL_RefPtrArray_Resize_00504960 + 0x69);
 at5049C9:
     memory<u32>(ebx) = 0;
 at5049CF:
@@ -68,7 +68,7 @@ at5049D6:
 }
 
 x32::Rep rows[] = {
-    {0x504960, "auto_menu", "TMPL_RefPtrArray_Resize", enter_504960},
+    {s32(game::exe::fn::other::TMPL_RefPtrArray_Resize_00504960), "auto_menu", "TMPL_RefPtrArray_Resize", enter_504960},
 };
 const bool installed = install(rows);
 }  // namespace

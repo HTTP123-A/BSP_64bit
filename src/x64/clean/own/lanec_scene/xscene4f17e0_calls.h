@@ -4,8 +4,8 @@
 #include "xscene4f17e0_types.h"
 
 namespace game::xscene4f17e0 {
-inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(0xE188A8);
+inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(game::exe::var::theGame);
 namespace exe {
-inline bool SzurkeNyil_ContainsUnit(Word self, Word a1) { return call<bool>(0x8DDF90, self, {a1}); }
+inline bool SzurkeNyil_ContainsUnit(Word self, Word a1) { return call<bool>(game::exe::fn::hud::isTarget, self, {a1}); }
 }
 }

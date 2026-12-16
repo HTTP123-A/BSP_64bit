@@ -11,7 +11,7 @@ void BotStateFollow_Exit(BotStateFollow* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9BDE40, "auto_ai", "BotStateFollow_Exit", GAME_MEMBER(BotStateFollow_Exit)},
+    {EXE_ROW(fn::other::BSP_BotStateFollow_Exit), "auto_ai", "BotStateFollow_Exit", GAME_MEMBER(BotStateFollow_Exit)},
 };
 extern "C" const x32::Fn k3a_009BDE40 = GAME_MEMBER(BotStateFollow_Exit); extern "C" void k3_009BDE40(x32::Cpu& c) { k3a_009BDE40(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -1,6 +1,7 @@
 // xscenebb71f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebb71f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebb71f0 {
 namespace {
@@ -25,9 +26,10 @@ bool MpakProvider_RejectOperationDefault(u32, u32, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xBB71F0, "lanec_scene", "STL_MpakDirectoryVector_Destroy", GAME_MEMBER(STL_MpakDirectoryVector_Destroy)},
-    {0xBB79E0, "lanec_scene", "MpakProvider_RejectOperationDefault", GAME_STDCALL(MpakProvider_RejectOperationDefault)},
+    {EXE_ROW(fn::files::STL_MpakDirectoryVector_Destroy_00bb71f0), "lanec_scene", "STL_MpakDirectoryVector_Destroy", GAME_MEMBER(STL_MpakDirectoryVector_Destroy)},
+    {EXE_ROW(fn::scene::MpakProvider_RejectOperationDefault), "lanec_scene", "MpakProvider_RejectOperationDefault", GAME_STDCALL(MpakProvider_RejectOperationDefault)},
 };
+extern "C" const x32::Fn k3a_00BB71F0 = GAME_MEMBER(STL_MpakDirectoryVector_Destroy); extern "C" void k3_00BB71F0(x32::Cpu& c) { k3a_00BB71F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

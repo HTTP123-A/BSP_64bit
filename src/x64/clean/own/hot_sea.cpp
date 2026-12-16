@@ -2,6 +2,7 @@
 // The transform itself is modules/ocean (AVX2, about 0.1 ms), fast enough to run where the game asks for it.
 #include "hot.h"
 #include "bsp_ocean.h"
+#include "exe/addresses.h"
 
 namespace {
 using namespace hot;
@@ -29,12 +30,11 @@ struct SeaField {
 AT(SeaField, heightScale, 0xB8); AT(SeaField, highestWave, 0x104); AT(SeaField, levels, 0x2B0);
 static_assert(sizeof(SeaCell) == 24 && sizeof(SeaLevel) == 12);
 
-constexpr u32 kSeaMoves = 0xE130B4;
 constexpr int kUploadSlot = 3;
 
 void advance(Cpu& c) {
     SeaSpectrum& sea = *self<SeaSpectrum>(c);
-    if (global<u8>(kSeaMoves) != 0) {
+    if (global<u8>(::game::exe::var::hotSea::seaMoves) != 0) {
         bspo::advance({sea.initial.begin.get(), sea.frequency.begin.get(), sea.choppiness.begin.get()}, argument<float>(c, 0),
                       {sea.height.begin.get(), sea.shift.begin.get(), sea.slope.begin.get()}, bspo::Fpu::Pc24);
     }

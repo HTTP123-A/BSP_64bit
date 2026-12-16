@@ -35,7 +35,7 @@ s32 BotTaskDropKamikaze_UpdateCruiseProfile(BotTaskDropKamikaze* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9AE9D0, "auto_ai", "BotTaskDropKamikaze_UpdateCruiseProfile", GAME_MEMBER(BotTaskDropKamikaze_UpdateCruiseProfile)},
+    {EXE_ROW(fn::ai::BotTaskDropKamikaze_UpdateCruiseProfile), "auto_ai", "BotTaskDropKamikaze_UpdateCruiseProfile", GAME_MEMBER(BotTaskDropKamikaze_UpdateCruiseProfile)},
 };
 const bool installed = install(rows);
 }  // namespace

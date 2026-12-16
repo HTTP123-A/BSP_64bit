@@ -24,14 +24,14 @@ String* NoseArt_GetTexturePath(String* result, s32 part) {
         exe::NativeString_Concat(exe::NativeString_Assign(&folder, kText_models_Textures_noseart), result, &name);
     }
     else {
-        exe::NativeString_Assign(result, 0xCE3A0C);                       // ""
+        exe::NativeString_Assign(result, s32(game::exe::var::strings::empty));                       // ""
     }
     exe::LuaObject_Destruct(&texture);
     return result;
 }
 
 x32::Rep rows[] = {
-    {0x7F9CB0, "auto_render", "NoseArt_GetTexturePath", GAME_REGISTERS(NoseArt_GetTexturePath)},
+    {EXE_ROW(fn::render::BSP_NoseArt_GetTexturePath), "auto_render", "NoseArt_GetTexturePath", GAME_REGISTERS(NoseArt_GetTexturePath)},
 };
 extern "C" const x32::Fn k3a_007F9CB0 = GAME_REGISTERS(NoseArt_GetTexturePath); extern "C" void k3_007F9CB0(x32::Cpu& c) { k3a_007F9CB0(c); }   // K3 direct target
 const bool installed = install(rows);

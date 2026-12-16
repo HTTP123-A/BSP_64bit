@@ -5,35 +5,35 @@
 #include "xai8fe170e_types.h"
 
 namespace game::xai8fe170e {
-constexpr u32 kTable_GunBot = 0xD180A0;   // table of functions
-constexpr u32 kTable_GunBot_ = 0xD18088;   // table of functions
-constexpr u32 kTable_GunBot__ = 0xD18140;   // table of functions
-constexpr u32 kTable_GunBot___ = 0xD18124;   // table of functions
-constexpr u32 kText_actAngleErr = 0xD180FC;   // "actAngleErr"
-constexpr u32 kText_angleErrTick = 0xD18108;   // "angleErrTick"
-constexpr u32 kText_bot = 0xCF904C;   // "_bot"
-constexpr u32 kText_calcTick = 0xD18118;   // "calcTick"
-constexpr u32 kText_dAngleErr = 0xD180F0;   // "dAngleErr"
-constexpr u32 kText_eId = 0xD18070;   // "eId"
-constexpr u32 kText_level = 0xCFE9B8;   // "level"
-constexpr u32 kText_pos = 0xCF8FA4;   // "pos"
-constexpr u32 kText_process = 0xD1807C;   // "_process"
-constexpr u32 kText_range = 0xD18064;   // "range"
-constexpr u32 kText_trgType = 0xD18074;   // "trgType"
-inline s32& g_E19998 = global<s32>(0xE19998);
-inline s32& g_E199A0 = global<s32>(0xE199A0);
+constexpr u32 kTable_GunBot = game::exe::var::rdata::rdata_D180A0;   // table of functions
+constexpr u32 kTable_GunBot_ = game::exe::var::rdata::rdata_D18088;   // table of functions
+constexpr u32 kTable_GunBot__ = game::exe::var::rdata::rdata_D18140;   // table of functions
+constexpr u32 kTable_GunBot___ = game::exe::var::rdata::rdata_D18124;   // table of functions
+constexpr u32 kText_actAngleErr = game::exe::var::text::actAngleErr;   // "actAngleErr"
+constexpr u32 kText_angleErrTick = game::exe::var::text::angleErrTick;   // "angleErrTick"
+constexpr u32 kText_bot = game::exe::var::text::bot;   // "_bot"
+constexpr u32 kText_calcTick = game::exe::var::text::calcTick;   // "calcTick"
+constexpr u32 kText_dAngleErr = game::exe::var::text::dAngleErr;   // "dAngleErr"
+constexpr u32 kText_eId = game::exe::var::text::eId;   // "eId"
+constexpr u32 kText_level = game::exe::var::text::level;   // "level"
+constexpr u32 kText_pos = game::exe::var::text::pos;   // "pos"
+constexpr u32 kText_process = game::exe::var::text::process;   // "_process"
+constexpr u32 kText_range = game::exe::var::text::range;   // "range"
+constexpr u32 kText_trgType = game::exe::var::text::trgType;   // "trgType"
+inline s32& g_E19998 = global<s32>(game::exe::var::skills::bullet);
+inline s32& g_E199A0 = global<s32>(game::exe::var::skills::spot);
 namespace exe {
-inline s32 GunBot_SetFireTarget(Word self, Word a1) { return callVia<s32>(k3_006DF170, 0x6DF170, self, {a1}); }
-inline s32 GunBot_ConstructBase(Word self, Word a1) { return call<s32>(0x72BBD0, self, {a1}); }
-inline s32 GunBot_ClearFireTarget(Word self) { return callVia<s32>(k3_0072BD50, 0x72BD50, self); }
-inline s32 function_8746F0(Word a1) { return call<s32>(0x8746F0, 0, {a1}); }
-inline s32 function_874700(Word a1) { return call<s32>(0x874700, 0, {a1}); }
-inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, 0x8FBC80, self, {a1}); }
-inline s32 AAFlakBot_RollError(Word self) { return callVia<s32>(k3_008FDBE0, 0x8FDBE0, self); }
-inline s32 GunBot_ReadTargetTypeProperties(Word self, Word a1) { return callVia<s32>(k3_008FE170, 0x8FE170, self, {a1}); }
-inline s32 GunBot_WriteTargetTypeProperties(Word self, Word a1) { return callVia<s32>(k3_008FE2A0, 0x8FE2A0, self, {a1}); }
-inline s32 GunBot_ReadBaseProperties(Word self, Word a1) { return callVia<s32>(k3_008FE660, 0x8FE660, self, {a1}); }
-inline s32 GunBot_WriteBaseProperties(Word self, Word a1) { return callVia<s32>(k3_008FE6D0, 0x8FE6D0, self, {a1}); }
-inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(0x927F10, 0, {a1}); }
+inline s32 GunBot_SetFireTarget(Word self, Word a1) { return callVia<s32>(k3_006DF170, game::exe::fn::weapons::BSP_GunBot_SetFireTarget, self, {a1}); }
+inline s32 GunBot_ConstructBase(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
+inline s32 GunBot_ClearFireTarget(Word self) { return callVia<s32>(k3_0072BD50, game::exe::fn::weapons::BSP_GunBot_ClearFireTarget, self); }
+inline s32 function_8746F0(Word a1) { return callVia<s32>(k3_008746F0, game::exe::fn::AI::fn_8746F0, 0, {a1}); }
+inline s32 function_874700(Word a1) { return callVia<s32>(k3_00874700, game::exe::fn::AI::fn_874700, 0, {a1}); }
+inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, game::exe::fn::weapons::BSP_GunBot_Attach, self, {a1}); }
+inline s32 AAFlakBot_RollError(Word self) { return callVia<s32>(k3_008FDBE0, game::exe::fn::crew::newError, self); }
+inline s32 GunBot_ReadTargetTypeProperties(Word self, Word a1) { return callVia<s32>(k3_008FE170, game::exe::fn::weapons::BSP_GunBot_ReadTargetTypeProperties, self, {a1}); }
+inline s32 GunBot_WriteTargetTypeProperties(Word self, Word a1) { return callVia<s32>(k3_008FE2A0, game::exe::fn::weapons::BSP_GunBot_WriteTargetTypeProperties, self, {a1}); }
+inline s32 GunBot_ReadBaseProperties(Word self, Word a1) { return callVia<s32>(k3_008FE660, game::exe::fn::weapons::BSP_GunBot_ReadBaseProperties, self, {a1}); }
+inline s32 GunBot_WriteBaseProperties(Word self, Word a1) { return callVia<s32>(k3_008FE6D0, game::exe::fn::weapons::BSP_GunBot_WriteBaseProperties, self, {a1}); }
+inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(game::exe::fn::entity::isComputerPlayer, 0, {a1}); }
 }
 }

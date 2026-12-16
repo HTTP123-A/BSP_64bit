@@ -10,7 +10,7 @@ void BotTaskMoveOnPath_Destroy(BotTaskMoveOnPath* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9BD9D0, "auto_ai", "BotTaskMoveOnPath_Destroy", GAME_MEMBER(BotTaskMoveOnPath_Destroy)},
+    {EXE_ROW(fn::ai::BSP_BotTaskMoveOnPath_Destroy), "auto_ai", "BotTaskMoveOnPath_Destroy", GAME_MEMBER(BotTaskMoveOnPath_Destroy)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -5,7 +5,7 @@
 
 namespace l46g3 {
 using l46::u8; using l46::u32; using l46::M;
-__forceinline bool Guard() { return M<u8>(0x108D6DC) != 0; }
+__forceinline bool Guard() { return M<u8>(int(::game::exe::var::render::guardFlag)) != 0; }
 __forceinline u32 Dev(u32 self) { return M<u32>(self + 0x1A10); }
 template <class... T> __forceinline u32 DCall(u32 dev, u32 off, T... a) {   // IDirect3DDevice9 slot (stdcall)
     return reinterpret_cast<u32(__stdcall*)(u32, T...)>(static_cast<uintptr_t>(M<u32>(M<u32>(dev) + off)))(dev, a...);
@@ -14,8 +14,8 @@ __forceinline void RefSet(u32 slot, u32 p) {   // ref-counted slot assign (inlin
     const u32 old = M<u32>(slot);
     if (old == p) return;
     M<u32>(slot) = p;
-    if (p) l46::ExeStd<u32>(M<u32>(0xCE221C), p + 4);
-    if (old && !l46::ExeStd<u32>(M<u32>(0xCE2220), old + 4)) l46::VCall<void>(old, 0);
+    if (p) l46::ExeStd<u32>(M<u32>(int(::game::exe::var::imports::interlockedIncrement)), p + 4);
+    if (old && !l46::ExeStd<u32>(M<u32>(int(::game::exe::var::imports::interlockedDecrement)), old + 4)) l46::VCall<void>(old, 0);
 }
 }  // namespace l46g3
 
@@ -40,12 +40,12 @@ l46::u8 __fastcall l46_b1fe50(l46::u32 self) { return l46::M<l46::u8>(self + 0x1
 // stream vslots: the exe calls them through the vtable; when the slot is the exe's own B48CF0 / B48DC0 our body is called directly
 __forceinline l46::u32 l46g3_native_vb(l46::u32 s) {
     const l46::u32 fn = l46::M<l46::u32>(l46::M<l46::u32>(s) + 0x2C);
-    if (fn == 0xB48CF0u) return l46_b48cf0(s, fn);
+    if (fn == ::game::exe::fn::render::BSP_D3D9LogicalVertexStream_GetBuffer) return l46_b48cf0(s, fn);
     return reinterpret_cast<l46g3_fn0>(static_cast<uintptr_t>(fn))(s, l46::M<l46::u32>(s));   // EDX = vtable, as the exe
 }
 __forceinline l46::u32 l46g3_native_ib(l46::u32 s) {
     const l46::u32 fn = l46::M<l46::u32>(l46::M<l46::u32>(s) + 0x28);
-    if (fn == 0xB48DC0u) return l46_b48dc0(s, fn);
+    if (fn == ::game::exe::fn::render::BSP_D3D9LogicalIndexStream_GetBuffer) return l46_b48dc0(s, fn);
     return reinterpret_cast<l46g3_fn0>(static_cast<uintptr_t>(fn))(s, l46::M<l46::u32>(s));
 }
 
@@ -165,12 +165,12 @@ template <bool Q> __forceinline void Transpose(u32* d, u32 s) {
 __forceinline void Copy4(u32* d, u32 s) { _mm_store_si128(reinterpret_cast<__m128i*>(d), _mm_loadu_si128(reinterpret_cast<const __m128i*>(static_cast<uintptr_t>(s)))); }
 __forceinline u32 Fb(float f) { return _mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(f))); }
 // fild dword; (negative: + [CE3978h] = 2^32); fstp float = unsigned -> float, one rounding
-__forceinline float UFloat(u32 v) { double d = static_cast<double>(static_cast<int>(v)); if (static_cast<int>(v) < 0) d += M<float>(0xCE3978); return static_cast<float>(d); }
+__forceinline float UFloat(u32 v) { double d = static_cast<double>(static_cast<int>(v)); if (static_cast<int>(v) < 0) d += M<float>(int(::game::exe::var::rdata::rdata_CE3978)); return static_cast<float>(d); }
 using UploadFn = void(__fastcall*)(u32, u32, u32, u32, u32);
 // the CALL rel32 at `site`: its current target (vanilla -> our body)
 __forceinline void Upload(u32 site, u32 vanilla, UploadFn body, u32 data) {
     const u32 t = site + 5 + M<u32>(site + 1);
-    const u32 ren = M<u32>(0xF8D394), n = M<u32>(0xE13078);
+    const u32 ren = M<u32>(int(::game::exe::var::mission::renderer)), n = M<u32>(int(::game::exe::var::data::data_E13078));
     if (t == vanilla && body) body(ren, data, 0, data, n);
     else reinterpret_cast<UploadFn>(static_cast<uintptr_t>(t))(ren, data, 0, data, n);
 }
@@ -181,32 +181,32 @@ void __fastcall l46_b46a70(l46::u32 ctx, l46::u32 cam) {
     using namespace l46g3;
     using l46::ExeThis; using l46::VCall;
     alignas(16) u32 c[77 * 4];
-    Transpose<true>(c + 0, M<u32>(0xF8D39C) + 0x1D8);                                   // c0..c3   view (render service +1D8h)
-    if (!(M<u8>(cam + 0x5C) & 2)) ExeThis<void>(0xB6DB70, cam);
+    Transpose<true>(c + 0, M<u32>(int(::game::exe::var::ship::updateSubmarine)) + 0x1D8);                                   // c0..c3   view (render service +1D8h)
+    if (!(M<u8>(cam + 0x5C) & 2)) ExeThis<void>(int(::game::exe::fn::node::refreshWorld), cam);
     c[24] = M<u32>(cam + 0x120); c[25] = M<u32>(cam + 0x124); c[26] = M<u32>(cam + 0x128);     // c6.xyz
-    Transpose<true>(c + 28, ExeThis<u32>(0xB6FCB0, cam));                              // c7..c10
-    if (!(M<u8>(cam + 0x5C) & 2)) ExeThis<void>(0xB6DB70, cam);
+    Transpose<true>(c + 28, ExeThis<u32>(int(::game::exe::fn::cameraInput::viewOfCamera), cam));                              // c7..c10
+    if (!(M<u8>(cam + 0x5C) & 2)) ExeThis<void>(int(::game::exe::fn::node::refreshWorld), cam);
     Transpose<true>(c + 44, cam + 0xF0);                                                // c11..c14
-    Transpose<true>(c + 60, ExeThis<u32>(0xB70490, cam));                              // c15..c18
-    Transpose<true>(c + 92, ExeThis<u32>(0xB6FCF0, cam));                              // c23..c26
-    Transpose<true>(c + 76, ExeThis<u32>(0xB70510, cam));                              // c19..c22
-    for (int i = 0; i < 16; i += 4) Copy4(c + 108 + i, 0x108FC30 + 4 * i);                // c27..c30 (globals)
-    u32 p = ExeThis<u32>(0xB70FE0, cam);
+    Transpose<true>(c + 60, ExeThis<u32>(int(::game::exe::fn::planes::viewOfCamera), cam));                              // c15..c18
+    Transpose<true>(c + 92, ExeThis<u32>(int(::game::exe::fn::render::projection), cam));                              // c23..c26
+    Transpose<true>(c + 76, ExeThis<u32>(int(::game::exe::fn::camera::BSP_Camera_GetInverseViewProjection), cam));                              // c19..c22
+    for (int i = 0; i < 16; i += 4) Copy4(c + 108 + i, int(::game::exe::var::data::data_108FC30) + 4 * i);                // c27..c30 (globals)
+    u32 p = ExeThis<u32>(int(::game::exe::fn::effects::rightOfCamera), cam);
     c[124] = M<u32>(p); c[125] = M<u32>(p + 4); c[126] = M<u32>(p + 8);                       // c31.xyz
-    p = ExeThis<u32>(0xB70EA0, cam);
+    p = ExeThis<u32>(int(::game::exe::fn::render::up), cam);
     c[128] = M<u32>(p); c[129] = M<u32>(p + 4); c[130] = M<u32>(p + 8);                       // c32.xyz
-    c[132] = M<u32>(M<u32>(0x1090AB0) + 4);                                              // c33: x, singleton [+18h], two fld getters
-    c[133] = M<u32>(l46::ExeCdecl<u32>(0x4DE4B0) + 0x18);
-    c[134] = QuietS(M<u32>(M<u32>(0xF8C274) + 0x2C));
-    c[135] = QuietS(M<u32>(M<u32>(0xF8C210) + 8));
-    const u32 q = VCall<u32>(M<u32>(0x1090AB0), 0x1C);                                   // c34.x = int64 [q] / int64 [q+8]
+    c[132] = M<u32>(M<u32>(int(::game::exe::var::timer)) + 4);                                              // c33: x, singleton [+18h], two fld getters
+    c[133] = M<u32>(l46::ExeCdecl<u32>(int(::game::exe::fn::render::clock)) + 0x18);
+    c[134] = QuietS(M<u32>(M<u32>(int(::game::exe::var::effects::particleWorld)) + 0x2C));
+    c[135] = QuietS(M<u32>(M<u32>(int(::game::exe::var::hotScene::detailOptions)) + 8));
+    const u32 q = VCall<u32>(M<u32>(int(::game::exe::var::timer)), 0x1C);                                   // c34.x = int64 [q] / int64 [q+8]
     c[136] = Fb(static_cast<float>(static_cast<double>(M<int64_t>(q)) / static_cast<double>(M<int64_t>(q + 8))));
-    const u32 rs = M<u32>(0xF8D39C) + 0x84;
+    const u32 rs = M<u32>(int(::game::exe::var::ship::updateSubmarine)) + 0x84;
     c[137] = Fb(static_cast<float>(M<u8>(rs + 0x24)));
     c[138] = M<u32>(rs + 0x28);
     c[139] = Fb(1.0f / M<float>(cam + 0x1C4));
     c[300] = Fb(static_cast<float>(M<u8>(cam + 0x174)));                                // c75.xy
-    c[301] = Fb(static_cast<float>(M<u8>(M<u32>(0xF8C210) + 0x11)));
+    c[301] = Fb(static_cast<float>(M<u8>(M<u32>(int(::game::exe::var::hotScene::detailOptions)) + 0x11)));
     if (const u32 li = M<u32>(cam + 0x184)) {                                             // light: c35..c41, c72..c74
         c[288] = QuietS(M<u32>(li + 0x80)); c[289] = QuietS(M<u32>(li + 0x84));
         c[292] = QuietS(M<u32>(li + 0x88)); c[293] = QuietS(M<u32>(li + 0x8C)); c[294] = QuietS(M<u32>(li + 0x90));
@@ -218,13 +218,13 @@ void __fastcall l46_b46a70(l46::u32 ctx, l46::u32 cam) {
     }
     if (const u32 e = ctx ? M<u32>(ctx + 0x1C) : 0) {                                      // scene: c42..c52, then c53..c70, c76
         const u32 head = M<u32>(e + 0x1C), first = M<u32>(head);
-        if (first == head) l46::ExeCdecl<void>(0xBF6713);                                  // empty list: _invalid_parameter_noinfo (as the exe)
+        if (first == head) l46::ExeCdecl<void>(int(::game::exe::fn::crt::invalidParameter));                                  // empty list: _invalid_parameter_noinfo (as the exe)
         const u32 ls = M<u32>(e + 0x10), ob = M<u32>(first + 8);
         if (M<u32>(cam + 0x198) == 3) { Copy4(c + 172, ls + 0x28); Copy4(c + 176, ob + 0x1B4); }
         else { Copy4(c + 172, ls + 0x18); Copy4(c + 176, ob + 0x184); }
         Copy4(c + 180, ob + 0x194);
         c[208] = M<u32>(ob + 0x1E0); c[209] = M<u32>(ob + 0x1E4); c[210] = M<u32>(ob + 0x1E8);
-        c[168] = M<u32>(0xCFAD80);
+        c[168] = M<u32>(int(::game::exe::var::rdata::rdata_CFAD80));
         for (int i = 0; i < 24; i += 4) Copy4(c + 184 + i, ls + 0x38 + 4 * i);
         if (const u32 sh = M<u32>(ob + 0x174)) {
             Transpose<false>(c + 212, sh + 0x144); Transpose<false>(c + 228, sh + 0x184);
@@ -240,20 +240,20 @@ void __fastcall l46_b46a70(l46::u32 ctx, l46::u32 cam) {
     }
     if (const u32 t = M<u32>(cam + 0x43C)) Copy4(c + 284, t);                             // c71
 #ifndef L46_NO_G2
-    Upload(0xB47611, 0xB21820, &l46_b21820, l46::A(c));
-    Upload(0xB47629, 0xB218C0, &l46_b218c0, l46::A(c));
+    Upload(0xB47611, int(::game::exe::fn::render::BSP_D3D9Renderer_SetVertexShaderConstantsF), &l46_b21820, l46::A(c));
+    Upload(0xB47629, int(::game::exe::fn::render::BSP_D3D9Renderer_SetPixelShaderConstantsF), &l46_b218c0, l46::A(c));
 #else
-    Upload(0xB47611, 0xB21820, nullptr, l46::A(c));
-    Upload(0xB47629, 0xB218C0, nullptr, l46::A(c));
+    Upload(0xB47611, int(::game::exe::fn::render::BSP_D3D9Renderer_SetVertexShaderConstantsF), nullptr, l46::A(c));
+    Upload(0xB47629, int(::game::exe::fn::render::BSP_D3D9Renderer_SetPixelShaderConstantsF), nullptr, l46::A(c));
 #endif
 }
 // mode 2: the exe's code once (it calls the device through the same sites); the counters of the two uploads move as the bodies predict
 void l46_check_b46a70(l46::Frame& f) {
-    const l46::u32 ren = l46::M<l46::u32>(0xF8D394), n = l46::M<l46::u32>(0xE13078);
+    const l46::u32 ren = l46::M<l46::u32>(int(::game::exe::var::mission::renderer)), n = l46::M<l46::u32>(int(::game::exe::var::data::data_E13078));
     const l46::u32 vs = l46::M<l46::u32>(ren + 0x1BE0), ps = l46::M<l46::u32>(ren + 0x1BE4);
     l46::OldThis<void>(l46::L46_B46A70, f.ecx, f.edx);
-    const bool plain = l46::M<l46::u8>(0x108D6DC) == 0 && l46::M<l46::u32>(0xB47612) == 0xB21820u - 0xB47616u &&
-                       l46::M<l46::u32>(0xB4762A) == 0xB218C0u - 0xB4762Eu;
+    const bool plain = l46::M<l46::u8>(int(::game::exe::var::render::guardFlag)) == 0 && l46::M<l46::u32>(0xB47612) == ::game::exe::fn::render::BSP_D3D9Renderer_SetVertexShaderConstantsF - 0xB47616u &&
+                       l46::M<l46::u32>(0xB4762A) == ::game::exe::fn::render::BSP_D3D9Renderer_SetPixelShaderConstantsF - 0xB4762Eu;
     f.ok = !plain || (l46::M<l46::u32>(ren + 0x1BE0) == vs + (n << 4) && l46::M<l46::u32>(ren + 0x1BE4) == ps + (n << 4));
 }
 }  // extern "C"

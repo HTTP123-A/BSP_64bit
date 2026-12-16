@@ -203,7 +203,7 @@ OceanWaveField* OceanWaveFieldBase_Construct(OceanWaveField* self, Scene* scene)
 }
 
 x32::Rep rows[] = {
-    {0xBA1400, "auto_ocean", "OceanWaveFieldBase_Construct", GAME_MEMBER(OceanWaveFieldBase_Construct)},
+    {EXE_ROW(fn::ocean::fieldBase), "auto_ocean", "OceanWaveFieldBase_Construct", GAME_MEMBER(OceanWaveFieldBase_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

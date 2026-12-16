@@ -14,7 +14,7 @@ char* LuaBinding_MovCam_RefPos_Radius(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_MovCam_RefPos_Radius_failed));
     string.destroy();
     if (!(g_F8838C & 1)) {
-        global<u32>(0xF8838C) |= 1;
+        global<u32>(game::exe::var::data::data_F8838C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88388 = 0;
@@ -94,7 +94,7 @@ char* LuaBinding_MovCam_RefPos_Radius(LuaBinding* self) {
         luaObject.owned = exe::LuaObject_GetNumber(exe::LuaObject_ArgumentAt(advance(&luaObject, 24), &luaObject, 3));
         exe::LuaObject_Destruct(&luaObject, 0);
     }
-    string2.construct(pointer<char>(0xCE3A0Cu));
+    string2.construct(pointer<char>(game::exe::var::strings::empty));
     char* dword0C3{};
     do {
         dword0C3 = exe::NativeTaggedB6_ReadDword0C(advance(&luaObject, 24));
@@ -172,7 +172,7 @@ char* LuaBinding_MovCam_RefPos_Radius(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8B4270, "auto_script", "LuaBinding_MovCam_RefPos_Radius", GAME_MEMBER(LuaBinding_MovCam_RefPos_Radius)},
+    {EXE_ROW(fn::script::LuaBinding_MovCam_RefPos_Radius), "auto_script", "LuaBinding_MovCam_RefPos_Radius", GAME_MEMBER(LuaBinding_MovCam_RefPos_Radius)},
 };
 const bool installed = install(rows);
 }  // namespace

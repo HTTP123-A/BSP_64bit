@@ -1,11 +1,11 @@
 // simple_functions.cpp - functions the compiler of the game made once per class: type tests, deleting, the one-of-a-kind parsers. One body each here, the classes are in simple_rows.inc.
 #include "../shared/memory.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 
 namespace game {
 namespace {
 using namespace scene;
-constexpr u32 kTableOfSingleton = 0xCE3818, kTableOfParser = 0xCFD7D0;
 
 // the game numbers its classes; a class lists its own number, then those of its bases
 template <u32 FIRST, u32 END> bool hasType(void*, u32 type) {
@@ -22,7 +22,7 @@ template <u32 MADE, int BASES, u32 MAKE_BASE, u32 BASE, u32 NAME> void describeT
     self[1 + BASES] = NAME;
     call(MAKE_BASE, BASE);
     for (int i = 0; i < BASES; ++i) self[1 + i] = global<u32>(BASE + 4 * i);
-    u32& next = x32::gp<u32>(call(kTypeCounter, 0))[1];
+    u32& next = x32::gp<u32>(call(::game::exe::fn::scene::typeCounter, 0))[1];
     self[0] = next++;
 }
 
@@ -35,19 +35,19 @@ template <u32 KEPT_AT, u32 TABLE, u32 SINGLETON_TABLE> Parser* theParser() {
         auto* parser = static_cast<Parser*>(allocate(sizeof(Parser)));
         *parser = {TABLE, SINGLETON_TABLE};
         setRef(kept, parser);
-        call(kEndSingleton, &singletons(), {&parser->singletonTable});    // deleted at the end of the game
+        call(::game::exe::fn::scene::endSingleton, &singletons(), {&parser->singletonTable});    // deleted at the end of the game
     }
     return kept.get();
 }
 template <u32 KEPT_AT, u32 TABLE> Parser* deleteParser(Parser* self, u32 flags) {
     global<u32>(KEPT_AT) = 0;
-    *self = {TABLE, kTableOfSingleton};
+    *self = {TABLE, ::game::exe::vtable::NoTable};
     if (flags & 1) release(self);
     return self;
 }
 template <u32 KEPT_AT> u32* deleteSingleton(u32* self, u32 flags) {
     global<u32>(KEPT_AT) = 0;
-    *self = kTableOfSingleton;
+    *self = ::game::exe::vtable::NoTable;
     if (flags & 1) release(self);
     return self;
 }
@@ -71,6 +71,13 @@ void tooLong() { x32::gstop(&cpu(), "a list of the game has grown too long"); }
 x32::Rep rows[] = {
 #include "simple_rows.inc"
 };
+extern "C" const x32::Fn k3a_006F9A80 = (GAME_STDCALL(typeNumber<::game::exe::var::physics::kinds>)); extern "C" void k3_006F9A80(x32::Cpu& c) { k3a_006F9A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00721C90 = (GAME_STDCALL(typeNumber<::game::exe::var::data::collisionTypeNumber>)); extern "C" void k3_00721C90(x32::Cpu& c) { k3a_00721C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00737090 = (GAME_MEMBER((deleteParser<::game::exe::var::mpkgFactory::keptAt, ::game::exe::vtable::FileStoreFactory>))); extern "C" void k3_00737090(x32::Cpu& c) { k3a_00737090(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6F110 = (GAME_MEMBER((describeType<::game::exe::var::describeType::made, 1, ::game::exe::fn::scene::rootType, ::game::exe::var::scene::rootTypeId, ::game::exe::var::scene::textC3dNode>))); extern "C" void k3_00B6F110(x32::Cpu& c) { k3a_00B6F110(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B74310 = (GAME_STDCALL(typeNumber<::game::exe::var::describeType::base2>)); extern "C" void k3_00B74310(x32::Cpu& c) { k3a_00B74310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B8A120 = (GAME_STDCALL(typeNumber<::game::exe::var::data::data_1090278>)); extern "C" void k3_00B8A120(x32::Cpu& c) { k3a_00B8A120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B8F920 = (GAME_STDCALL(typeNumber<::game::exe::var::data::data_1090344>)); extern "C" void k3_00B8F920(x32::Cpu& c) { k3a_00B8F920(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

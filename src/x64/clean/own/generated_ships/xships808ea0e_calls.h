@@ -5,31 +5,31 @@
 #include "xships808ea0e_types.h"
 
 namespace game::xships808ea0e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_RepairZoneArea = 0xD09018;   // table of functions
-constexpr u32 kTable_SensorClassRegistry = 0xD08FF4;   // table of functions
-constexpr u32 kText_RepairZoneArea = 0xD09008;   // "RepairZoneArea"
-inline Ref<Object_1>& g_F874E4 = global<Ref<Object_1>>(0xF874E4);
-inline Ref<Object_18>& g_F874F0 = global<Ref<Object_18>>(0xF874F0);
-inline u32& g_F874F4 = global<u32>(0xF874F4);
-inline u32& g_F874F8 = global<u32>(0xF874F8);
-inline s32& g_F89A0C = global<s32>(0xF89A0C);
-inline s32& g_F89A10 = global<s32>(0xF89A10);
-inline Ref<Object_14>& g_F89A54 = global<Ref<Object_14>>(0xF89A54);
-inline s32& g_F89A60 = global<s32>(0xF89A60);
-inline Ref<Object_13>& g_F89AA8 = global<Ref<Object_13>>(0xF89AA8);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_RepairZoneArea = game::exe::var::rdata::rdata_D09018;   // table of functions
+constexpr u32 kTable_SensorClassRegistry = game::exe::var::rdata::rdata_D08FF4;   // table of functions
+constexpr u32 kText_RepairZoneArea = game::exe::var::text::RepairZoneArea;   // "RepairZoneArea"
+inline Ref<Object_1>& g_F874E4 = global<Ref<Object_1>>(game::exe::var::data::data_F874E4);
+inline Ref<Object_18>& g_F874F0 = global<Ref<Object_18>>(game::exe::var::ship::zoneAround);
+inline u32& g_F874F4 = global<u32>(game::exe::var::buoys::count);
+inline u32& g_F874F8 = global<u32>(game::exe::var::data::data_F874F8);
+inline s32& g_F89A0C = global<s32>(game::exe::var::planes::lowNumbers);
+inline s32& g_F89A10 = global<s32>(game::exe::var::data::endOfFirstUnits);
+inline Ref<Object_14>& g_F89A54 = global<Ref<Object_14>>(game::exe::var::data::firstUnitTable);
+inline s32& g_F89A60 = global<s32>(game::exe::var::planes::highNumbers);
+inline Ref<Object_13>& g_F89AA8 = global<Ref<Object_13>>(game::exe::var::data::secondUnitTable);
 namespace exe {
-inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, 0xBD0C30, self, {a1}); }
-inline Object_18* operator_new(Word a1) { return call<Object_18*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline Object_17* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<Object_17*>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(0x415350, 0); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline ScenePath* Entity_PathInterfaceForKind(Word self) { return callVia<ScenePath*>(k3_007AC9D0, 0x7AC9D0, self); }
-inline Vec3* ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return call<Vec3*>(0x7AF800, self, {a1, a2}); }
-inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, 0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
-inline Entity* EntityRegistry_FindEntityByName(Word self, Word a1) { return callVia<Entity*>(k3_00925A90, 0x925A90, self, {a1}); }
+inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
+inline Object_18* operator_new(Word a1) { return call<Object_18*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline Object_17* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<Object_17*>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline ScenePath* Entity_PathInterfaceForKind(Word self) { return callVia<ScenePath*>(k3_007AC9D0, game::exe::fn::entity::pathOf, self); }
+inline Vec3* ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return call<Vec3*>(game::exe::fn::planes::pointOfPath, self, {a1, a2}); }
+inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
+inline Entity* EntityRegistry_FindEntityByName(Word self, Word a1) { return callVia<Entity*>(k3_00925A90, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, self, {a1}); }
 }
 }

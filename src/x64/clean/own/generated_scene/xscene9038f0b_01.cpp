@@ -17,7 +17,7 @@ void enter_9038F0(Cpu& c) {
     u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
     u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
     u32 &word28 = memory<u32>(entry - 0x28);
-    { const u32 bits = memory<u32>(0xD7A240u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A240); x0 = {}; x0.u[0] = bits; }
     word14 = ebx;
     ebx = arg1;
     word18 = ebp;
@@ -39,7 +39,7 @@ at903920:
     ecx = edi;
     fpu.push(memory<float>(ebx));
     part<float>(word28, 0) = float(fpu.pop());
-    enter(c, entry - 0x28, eax, 0x903941u);
+    enter(c, entry - 0x28, eax, game::exe::fn::other::BSP_World_GroundNormalAt + 0x51);
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(word10, 0));
     fpu.push(part<float>(arg1, 0));
@@ -54,7 +54,7 @@ at903961:
     if (esi != 0) goto at903920;
     edi = word20;
 at903969:
-    fpu.push(memory<double>(0xCE6658u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE6658));
     fpu.push(part<float>(word10, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; } fpu.drop();
      fpu.drop();
@@ -69,7 +69,7 @@ at903969:
     ecx = ebp;
     part<float>(word24, 0) = float(fpu.pop());
     word28 = eax;
-    enter(c, entry - 0x28, edx, 0x90399Bu);
+    enter(c, entry - 0x28, edx, game::exe::fn::other::BSP_World_GroundNormalAt + 0xAB);
     fpu.push(memory<float>(eax));
     ecx = arg2;
     memory<float>(ecx) = float(fpu.pop());
@@ -109,22 +109,22 @@ void enter_906800(Cpu& c) {
     edi += 4;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428C70u, 0x906818u);  // BitCursor_ReadUnsignedByte
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, game::exe::fn::network::BSP_SessionMessage21_Read + 0x18);  // BitCursor_ReadUnsignedByte
     wordC = 6;
     ecx = esi + 0x1C;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906825u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x25);  // BitCursor_ReadSignedDword
     wordC = 8;
     edx = entry + 4;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906833u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x33);  // BitCursor_ReadSignedDword
     eax = arg1;
     { const u32 left = eax, right = 0x17u, result = u32(left - right); carry = left < right; zero = result == 0; }
     memory<u32>(esi + 0x18) = eax;
     if (!carry && !zero) goto at906AA7;
-    eax = memory<u8>(eax + 0x906AD0);
+    eax = memory<u8>(eax + game::exe::fn::network::BSP_SessionMessage21_Read + 0x2D0);
     switch (eax) {
     case 0: goto at906851;
     case 1: goto at9069AB;
@@ -135,85 +135,85 @@ void enter_906800(Cpu& c) {
     case 6: goto at906A75;
     case 7: goto at906A8A;
     case 8: goto at906A9C;
-    default: x32::trap(c, 0x90684Au); return;
+    default: x32::trap(c, game::exe::fn::network::BSP_SessionMessage21_Read + 0x4A); return;
     }
 at906851:
     wordC = 3;
     ecx = esi + 0x2C;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x90685Eu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x5E);  // BitCursor_ReadSignedDword
     wordC = 4;
     edx = esi + 0x30;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x90686Bu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x6B);  // BitCursor_ReadSignedDword
     wordC = 4;
     eax = esi + 0x34;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906878u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x78);  // BitCursor_ReadSignedDword
     wordC = 5;
     ecx = esi + 0x78;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906885u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x85);  // BitCursor_ReadSignedDword
     wordC = 3;
     edx = esi + 0x68;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906892u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x92);  // BitCursor_ReadSignedDword
     wordC = 3;
     eax = esi + 0x6C;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x90689Fu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x9F);  // BitCursor_ReadSignedDword
     wordC = 4;
     ecx = esi + 0x74;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9068ACu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0xAC);  // BitCursor_ReadSignedDword
     wordC = 4;
     edx = esi + 0x70;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9068B9u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0xB9);  // BitCursor_ReadSignedDword
     wordC = 0x20u;
     eax = esi + 0x38;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9068C6u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0xC6);  // BitCursor_ReadSignedDword
     wordC = 0x20u;
     ecx = esi + 0x3C;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9068D3u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0xD3);  // BitCursor_ReadSignedDword
     wordC = 0x20u;
     edx = esi + 0x40;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9068E0u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0xE0);  // BitCursor_ReadSignedDword
     wordC = 0x20u;
     eax = esi + 0x44;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9068EDu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0xED);  // BitCursor_ReadSignedDword
     wordC = 0x20u;
     ecx = esi + 0x48;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9068FAu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0xFA);  // BitCursor_ReadSignedDword
     wordC = 0x20u;
     edx = esi + 0x4C;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906907u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x107);  // BitCursor_ReadSignedDword
     wordC = 0x20u;
     eax = esi + 0x50;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906914u);  // BitCursor_ReadSignedDword
-    fpu.push(memory<float>(0xD7A248u));
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x114);  // BitCursor_ReadSignedDword
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A248));
     wordC = 0x20u;
     word10 = ecx;
     part<float>(word10, 0) = float(fpu.pop());
@@ -222,8 +222,8 @@ at906851:
     ecx = esi + 0x28;
     word1C = ecx;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x4293F0u, 0x90692Fu);  // BitCursor_ReadNumericFloat
-    fpu.push(memory<float>(0xD7A248u));
+    enter(c, entry - 0x1C, game::exe::fn::reader::float32, game::exe::fn::network::BSP_SessionMessage21_Read + 0x12F);  // BitCursor_ReadNumericFloat
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A248));
     wordC = 0x20u;
     word10 = ecx;
     part<float>(word10, 0) = float(fpu.pop());
@@ -232,8 +232,8 @@ at906851:
     edx = esi + 0x20;
     word1C = edx;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x4293F0u, 0x90694Au);  // BitCursor_ReadNumericFloat
-    fpu.push(memory<float>(0xD7A248u));
+    enter(c, entry - 0x1C, game::exe::fn::reader::float32, game::exe::fn::network::BSP_SessionMessage21_Read + 0x14A);  // BitCursor_ReadNumericFloat
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A248));
     wordC = 0x20u;
     word10 = ecx;
     part<float>(word10, 0) = float(fpu.pop());
@@ -242,37 +242,37 @@ at906851:
     eax = esi + 0x24;
     word1C = eax;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x4293F0u, 0x906965u);  // BitCursor_ReadNumericFloat
+    enter(c, entry - 0x1C, game::exe::fn::reader::float32, game::exe::fn::network::BSP_SessionMessage21_Read + 0x165);  // BitCursor_ReadNumericFloat
     wordC = 6;
     ecx = esi + 0x54;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906972u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x172);  // BitCursor_ReadSignedDword
     wordC = 6;
     edx = esi + 0x58;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x90697Fu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x17F);  // BitCursor_ReadSignedDword
     wordC = 6;
     eax = esi + 0x5C;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x90698Cu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x18C);  // BitCursor_ReadSignedDword
     wordC = 6;
     ecx = esi + 0x60;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906999u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x199);  // BitCursor_ReadSignedDword
     wordC = 0x20u;
     esi += 0x64u;
     word10 = esi;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9069A6u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x1A6);  // BitCursor_ReadSignedDword
     edi = word8;
     esi = word4;
     c.esp = entry + 8; return;
 at9069AB:
-    fpu.push(memory<float>(0xD7A248u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A248));
     wordC = 0x20u;
     word10 = ecx;
     part<float>(word10, 0) = float(fpu.pop());
@@ -281,7 +281,7 @@ at9069AB:
     esi += 0x28u;
     word1C = esi;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x4293F0u, 0x9069C6u);  // BitCursor_ReadNumericFloat
+    enter(c, entry - 0x1C, game::exe::fn::reader::float32, game::exe::fn::network::BSP_SessionMessage21_Read + 0x1C6);  // BitCursor_ReadNumericFloat
     edi = word8;
     esi = word4;
     c.esp = entry + 8; return;
@@ -289,13 +289,13 @@ at9069CB:
     edx = esi + 0x7C;
     wordC = edx;
     ecx = edi;
-    enter(c, entry - 0xC, 0x428DF0u, 0x9069D6u);  // BitCursor_ReadByteLengthString
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_BitCursor_ReadByteLengthString, game::exe::fn::network::BSP_SessionMessage21_Read + 0x1D6);  // BitCursor_ReadByteLengthString
 at9069D6:
     esi += 0x188u;
     wordC = 0x20u;
     word10 = esi;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9069E6u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x1E6);  // BitCursor_ReadSignedDword
     edi = word8;
     esi = word4;
     c.esp = entry + 8; return;
@@ -304,8 +304,8 @@ at9069EB:
     eax = esi + 0x180;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x9069FBu);  // BitCursor_ReadSignedDword
-    fpu.push(memory<float>(0xD7A248u));
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x1FB);  // BitCursor_ReadSignedDword
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A248));
     wordC = 0x20u;
     word10 = ecx;
     part<float>(word10, 0) = float(fpu.pop());
@@ -314,7 +314,7 @@ at9069EB:
     esi += 0x18Cu;
     word1C = esi;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x4293F0u, 0x906A19u);  // BitCursor_ReadNumericFloat
+    enter(c, entry - 0x1C, game::exe::fn::reader::float32, game::exe::fn::network::BSP_SessionMessage21_Read + 0x219);  // BitCursor_ReadNumericFloat
     edi = word8;
     esi = word4;
     c.esp = entry + 8; return;
@@ -323,43 +323,43 @@ at906A1E:
     ecx = esi + 0x180;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906A2Eu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x22E);  // BitCursor_ReadSignedDword
     wordC = 3;
     edx = esi + 0x17C;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906A3Eu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x23E);  // BitCursor_ReadSignedDword
     wordC = 6;
     eax = esi + 0x184;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906A4Eu);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x24E);  // BitCursor_ReadSignedDword
     goto at9069D6;
 at906A50:
     wordC = 6;
     ecx = esi + 0x180;
     word10 = ecx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906A60u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x260);  // BitCursor_ReadSignedDword
     wordC = 3;
     edx = esi + 0x17C;
     word10 = edx;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906A70u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x270);  // BitCursor_ReadSignedDword
     goto at9069D6;
 at906A75:
     wordC = 6;
     eax = esi + 0x180;
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906A85u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x285);  // BitCursor_ReadSignedDword
     goto at9069D6;
 at906A8A:
     esi += 0x50u;
     wordC = 0x20u;
     word10 = esi;
     ecx = edi;
-    enter(c, entry - 0x10, 0x428D30u, 0x906A97u);  // BitCursor_ReadSignedDword
+    enter(c, entry - 0x10, game::exe::fn::reader::word, game::exe::fn::network::BSP_SessionMessage21_Read + 0x297);  // BitCursor_ReadSignedDword
     edi = word8;
     esi = word4;
     c.esp = entry + 8; return;
@@ -367,7 +367,7 @@ at906A9C:
     esi += 0x7Cu;
     wordC = esi;
     ecx = edi;
-    enter(c, entry - 0xC, 0x428DF0u, 0x906AA7u);  // BitCursor_ReadByteLengthString
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_BitCursor_ReadByteLengthString, game::exe::fn::network::BSP_SessionMessage21_Read + 0x2A7);  // BitCursor_ReadByteLengthString
 at906AA7:
     edi = word8;
     esi = word4;
@@ -375,8 +375,8 @@ at906AA7:
 }
 
 x32::Rep rows[] = {
-    {0x9038F0, "auto_scene", "World_GroundNormalAt", enter_9038F0},
-    {0x906800, "auto_scene", "SessionMessage21_Read", enter_906800},
+    {s32(game::exe::fn::other::BSP_World_GroundNormalAt), "auto_scene", "World_GroundNormalAt", enter_9038F0},
+    {s32(game::exe::fn::network::BSP_SessionMessage21_Read), "auto_scene", "SessionMessage21_Read", enter_906800},
 };
 const bool installed = install(rows);
 }  // namespace

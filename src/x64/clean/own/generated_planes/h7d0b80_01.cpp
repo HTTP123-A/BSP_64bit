@@ -116,7 +116,7 @@ void Plane_HandleStateMessageKinds(Plane* self, StateMessage* message) {
 }
 
 x32::Rep rows[] = {
-    {0x7D0B80, "auto_planes", "Plane_HandleStateMessageKinds", GAME_MEMBER(Plane_HandleStateMessageKinds)},
+    {EXE_ROW(fn::planes::Plane_HandleStateMessageKinds), "auto_planes", "Plane_HandleStateMessageKinds", GAME_MEMBER(Plane_HandleStateMessageKinds)},
 };
 const bool installed = install(rows);
 }  // namespace

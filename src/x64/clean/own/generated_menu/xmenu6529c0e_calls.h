@@ -5,14 +5,14 @@
 #include "xmenu6529c0e_types.h"
 
 namespace game::xmenu6529c0e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 namespace exe {
-inline Object_18* GuiWidget_GetSize(Word self) { return call<Object_18*>(0xAA6740, self); }
-inline Vec3* GuiWidget_GetLocalPosition(Word self) { return call<Vec3*>(0xAA67F0, self); }
-inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return call<s32>(0xAA7DC0, self, {a1}); }
-inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(0xAA8240, self, {a1}); }
-inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, 0x4BCA50, self); }
+inline Object_18* GuiWidget_GetSize(Word self) { return call<Object_18*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline Vec3* GuiWidget_GetLocalPosition(Word self) { return call<Vec3*>(game::exe::fn::hud::BSP_GuiWidget_GetLocalPosition, self); }
+inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setLocalPlace, self, {a1}); }
+inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setPlace, self, {a1}); }
+inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
 }
 }

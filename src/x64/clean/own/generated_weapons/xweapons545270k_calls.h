@@ -6,6 +6,6 @@
 namespace game::xweapons545270k {
 
 namespace exe {
-inline s32 CameraMover_OrbitTargetFromYaw(Word self, Word a1) { return call<s32>(0x42C940, self, {a1}); }
+inline s32 CameraMover_OrbitTargetFromYaw(Word self, Word a1) { return call<s32>(game::exe::fn::weaponGroups::turnCamera, self, {a1}); }
 }
 }

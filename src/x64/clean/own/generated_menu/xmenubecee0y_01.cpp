@@ -22,7 +22,7 @@ s32 Win32Platform_CreateWindowAndDevice(Object_1* object, String* string, s32 ar
     local3.field_1C = 0;
     local3.field_20 = 0;
     local3.field_24.address = addressOf(characters);
-    if (!characters) local3.field_24.address = addressOf(pointer<char>(0x109DB8D));
+    if (!characters) local3.field_24.address = addressOf(pointer<char>(game::exe::var::data::data_109DB8D));
     call(imported(kImport_RegisterClassA), 0, {&local3});
     Object_3 local{};
     local.field_4 = 0;
@@ -33,7 +33,7 @@ s32 Win32Platform_CreateWindowAndDevice(Object_1* object, String* string, s32 ar
     auto* characters2 = string->characters.get();
     const s32 value = local.field_8 - local.field_0;
     const s32 value2 = local.field_C - local.field_4;
-    if (!characters2) characters2 = pointer<char>(0x109DB8D);
+    if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_109DB8D);
     const s32 result = call<s32>(imported(kImport_CreateWindowExA), 0, {0, characters2, characters2, 0xc00000, arg5, arg6, value, value2, 0, 0, arg11, object});
     object->field_30 = result;
     if (u8(arg3) == 0) {
@@ -97,7 +97,7 @@ s32 Win32Platform_CreateWindowAndDevice(Object_1* object, String* string, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0xBECEE0, "auto_menu", "Win32Platform_CreateWindowAndDevice", GAME_CDECL(Win32Platform_CreateWindowAndDevice)},
+    {EXE_ROW(fn::menu::Win32Platform_CreateWindowAndDevice), "auto_menu", "Win32Platform_CreateWindowAndDevice", GAME_CDECL(Win32Platform_CreateWindowAndDevice)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -20,8 +20,8 @@ void FailureSubscription_Load(FailureSubscription* self, ArchiveReader* archiveR
 }
 
 x32::Rep rows[] = {
-    {0x9726D0, "auto_script", "ExitZoneSubscription_Load", GAME_MEMBER(ExitZoneSubscription_Load)},
-    {0x972810, "auto_script", "FailureSubscription_Load", GAME_MEMBER(FailureSubscription_Load)},
+    {EXE_ROW(fn::script::ExitZoneSubscription_Load), "auto_script", "ExitZoneSubscription_Load", GAME_MEMBER(ExitZoneSubscription_Load)},
+    {EXE_ROW(fn::script::FailureSubscription_Load), "auto_script", "FailureSubscription_Load", GAME_MEMBER(FailureSubscription_Load)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -18,7 +18,7 @@ void function_4D4270(Object_1* self, u32, ReferencePointerRange* referencePointe
     const u32 value = referencePointerRange_4 ? u32(self->field_C - s32(addressOf(referencePointerRange_4)) >> 2) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = referencePointerRange_4 ? s32(self->referencePointerRange_8.address - addressOf(referencePointerRange_4)) >> 2 : 0;
-        if (u32(0x3fffffff - value2) < arg3) exe::function_4CF5B0();
+        if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_4CF5B0();
         const s32 value3 = referencePointerRange_4 ? s32(self->referencePointerRange_8.address - addressOf(referencePointerRange_4)) >> 2 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             auto* referencePointerRange_8 = self->referencePointerRange_8.get();
@@ -40,7 +40,7 @@ void function_4D4270(Object_1* self, u32, ReferencePointerRange* referencePointe
         }
         else {
             const s32 value6 = value >> 1;
-            auto* bad_alloc_std = u32(0x3fffffff - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(4)) - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
             const s32 value7 = referencePointerRange_4 ? s32(self->referencePointerRange_8.address - addressOf(referencePointerRange_4)) >> 2 : 0;
             if (addressOf(bad_alloc_std) < u32(value7 + s32(arg3))) {
                 const s32 value8 = referencePointerRange_4 ? s32(self->referencePointerRange_8.address - addressOf(referencePointerRange_4)) >> 2 : 0;
@@ -118,7 +118,7 @@ void VehicleClassLua_GetUnlockDlcMinimum(s32 index, s32 out, String* host) {
     if (out == -1) {
         exe::NativeString_Resize(host, 1, 0);
         auto* characters = host->characters.get();
-        if (characters) std::memcpy(characters, pointer<void>(0xCE43BCu), u32(host->length));
+        if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_CE43BC), u32(host->length));
         return;
     }
     char local2[20]{};
@@ -128,7 +128,7 @@ void VehicleClassLua_GetUnlockDlcMinimum(s32 index, s32 out, String* host) {
     exe::LuaObject_GetByIndex(local2, local, out);
     String string{};
     char local4[20]{};
-    auto* result = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(local, local4, kText_UnlockDLCMinimum), index, &string, 0xce43bc);
+    auto* result = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(local, local4, kText_UnlockDLCMinimum), index, &string, s32(game::exe::var::rdata::rdata_CE43BC));
     String* resize{};
     if (host == result) {
         resize = result;
@@ -289,18 +289,18 @@ s32 function_54D3C0(Object_11* self) {
 void enter_4FD8D0(Cpu& c) { enterPrivate(c, 2, [&] { return VehicleClassLua_GetUnlockDlcMinimum(incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<String*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x4D4270, "auto_script", "function_4D4270", GAME_MEMBER(function_4D4270)},
-    {0x4FAB40, "auto_script", "VehicleClassLua_IsHeavyCruiser", GAME_STDCALL(VehicleClassLua_IsHeavyCruiser)},
-    {0x4FD7C0, "auto_script", "VehicleClassLua_GetType", GAME_STDCALL(VehicleClassLua_GetType)},
-    {0x4FD8D0, "auto_script", "VehicleClassLua_GetUnlockDlcMinimum", enter_4FD8D0},
-    {0x4FDA50, "auto_script", "VehicleClassLua_GetNameOrNoUnlock", GAME_STDCALL(VehicleClassLua_GetNameOrNoUnlock)},
-    {0x4FDF20, "auto_script", "LuaObject_ReadStringField_4FDF20", GAME_REGISTERS(LuaObject_ReadStringField_4FDF20)},
-    {0x4FE080, "auto_script", "LuaObject_ReadStringField_4FE080", GAME_REGISTERS(LuaObject_ReadStringField_4FE080)},
-    {0x4FE130, "auto_script", "LuaObject_ReadStringField_4FE130", GAME_REGISTERS(LuaObject_ReadStringField_4FE130)},
-    {0x4FE1E0, "auto_script", "LuaObject_ReadStringByIndex", GAME_REGISTERS(LuaObject_ReadStringByIndex)},
-    {0x501D10, "auto_script", "TacticalLibrary_ReadLuaStringField", GAME_REGISTERS(TacticalLibrary_ReadLuaStringField)},
-    {0x548360, "auto_script", "HudWeaponGroupScreen_TriggerAAHint", GAME_MEMBER(HudWeaponGroupScreen_TriggerAAHint)},
-    {0x54D3C0, "auto_script", "function_54D3C0", GAME_MEMBER(function_54D3C0)},
+    {EXE_ROW(fn::script::function_4D4270), "auto_script", "function_4D4270", GAME_MEMBER(function_4D4270)},
+    {EXE_ROW(fn::script::BSP_VehicleClassLua_IsHeavyCruiser), "auto_script", "VehicleClassLua_IsHeavyCruiser", GAME_STDCALL(VehicleClassLua_IsHeavyCruiser)},
+    {EXE_ROW(fn::script::BSP_VehicleClassLua_GetType), "auto_script", "VehicleClassLua_GetType", GAME_STDCALL(VehicleClassLua_GetType)},
+    {s32(game::exe::fn::script::BSP_VehicleClassLua_GetUnlockDlcMinimum), "auto_script", "VehicleClassLua_GetUnlockDlcMinimum", enter_4FD8D0},
+    {EXE_ROW(fn::script::BSP_VehicleClassLua_GetNameOrNoUnlock), "auto_script", "VehicleClassLua_GetNameOrNoUnlock", GAME_STDCALL(VehicleClassLua_GetNameOrNoUnlock)},
+    {EXE_ROW(fn::script::BSP_LuaObject_ReadStringField_004fdf20), "auto_script", "LuaObject_ReadStringField_4FDF20", GAME_REGISTERS(LuaObject_ReadStringField_4FDF20)},
+    {EXE_ROW(fn::script::BSP_LuaObject_ReadStringField_004fe080), "auto_script", "LuaObject_ReadStringField_4FE080", GAME_REGISTERS(LuaObject_ReadStringField_4FE080)},
+    {EXE_ROW(fn::script::BSP_LuaObject_ReadStringField_004fe130), "auto_script", "LuaObject_ReadStringField_4FE130", GAME_REGISTERS(LuaObject_ReadStringField_4FE130)},
+    {EXE_ROW(fn::script::BSP_LuaObject_ReadStringByIndex_004fe1e0), "auto_script", "LuaObject_ReadStringByIndex", GAME_REGISTERS(LuaObject_ReadStringByIndex)},
+    {EXE_ROW(fn::script::BSP_TacticalLibrary_ReadLuaStringField), "auto_script", "TacticalLibrary_ReadLuaStringField", GAME_REGISTERS(TacticalLibrary_ReadLuaStringField)},
+    {EXE_ROW(fn::weaponGroups::showAaHint), "auto_script", "HudWeaponGroupScreen_TriggerAAHint", GAME_MEMBER(HudWeaponGroupScreen_TriggerAAHint)},
+    {EXE_ROW(fn::script::hintSecondsCall), "auto_script", "function_54D3C0", GAME_MEMBER(function_54D3C0)},
 };
 extern "C" const x32::Fn k3a_004FAB40 = GAME_STDCALL(VehicleClassLua_IsHeavyCruiser); extern "C" void k3_004FAB40(x32::Cpu& c) { k3a_004FAB40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FD7C0 = GAME_STDCALL(VehicleClassLua_GetType); extern "C" void k3_004FD7C0(x32::Cpu& c) { k3a_004FD7C0(c); }   // K3 direct target

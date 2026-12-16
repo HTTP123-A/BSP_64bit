@@ -1,19 +1,24 @@
 # pack_player.py - the player package from a player.py build (coordinator 16/12: player packages come from player.py, no hand links).
-#   python -B tools/build/pack_player.py LABEL --ini REPLACE_INI [--freeze out/player/freeze] [--out out/package]
+#   python -B tools/build/pack_player.py LABEL [--freeze out/player/freeze] [--out out/package]
 # Writes OUT/LABEL/BSP64 (+ SHA256.txt beside it). Installs nothing, starts nothing.
 #   layout (G6, docs/proposals/g6_one_exe.md):
 #       Battlestations Pacific x64.exe  = boot.exe (the launcher is inside it; bsp_guest is a resource of it)
 #       boot.ini, README.txt, setup\ (tools/setup), user\ (copy of the newest saves backup + xlive_stub.ini, as make_package.py)
 #       bin\boot.pdb, bin\build.txt, bin\clean\replace.ini, bin\bsp_ultra.ini, bin\renderer\analysis (local.json "shaders"; the renderer itself is linked into the exe),
 #       bin\imports\films\bink64\ (LGPL: bink64.dll + its source: the one file besides the exe)
-# --ini: the switches of the build (a train's switches.ini or a package's bin\clean\replace.ini); a key repeated inside one [section] keeps its last line
+# The switches of the build: ONE tracked file, config/game/replace.ini (coordinator 16/12: nothing lives only in an out\ folder; edit it there, commit);
+# a key repeated inside one [section] keeps its last line
 # (autotrain obj/pack.py rule). Player check (autotrain obj/playercheck.py, class 45) on the result.
 import glob, hashlib, json, os, re, shutil, subprocess, sys, time, zipfile
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
 X = REPO + '/src/x64'
 a = sys.argv[1:]; opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d
-if not a or a[0].startswith('--') or '--ini' not in a: sys.exit(open(__file__).read().split('\nimport')[0])
+if not a or a[0].startswith('--'): sys.exit(open(__file__).read().split('\nimport')[0])
+if '--ini' in a: sys.exit('pack_player: --ini is gone; the switches are config/game/replace.ini (tracked). Edit that file.')
+INI = REPO + '/config/game/replace.ini'
 LABEL = a[0]; LAYOUT = 'g6'; FZ = opt('--freeze', REPO + '/out/player/freeze'); OUT = opt('--out', REPO + '/out/package') + '/' + LABEL
+_b = json.load(open(FZ + '/build.json')) if os.path.exists(FZ + '/build.json') else None     # written by player.py link only when no unit FAILED (17/12)
+if not _b or _b.get('failed'): sys.exit('pack_player: %s/build.json %s: the build had FAILED units or did not link; no package' % (FZ, 'missing' if not _b else 'lists ' + ' '.join(_b['failed'])))
 P = OUT + '/BSP64'; EXE = 'Battlestations Pacific x64.exe'
 SET = json.load(open(REPO + '/local.json')) if os.path.exists(REPO + '/local.json') else json.load(open('C:/BSP/BSP_Source/local.json'))
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
@@ -55,7 +60,7 @@ def main():
     put(FZ + '/boot.exe', EXE); put(FZ + '/boot.pdb', 'bin/boot.pdb')
     text_file(X + '/package/boot.ini', 'boot.ini', build); text_file(X + '/package/README.txt', 'README.txt', build)
     open(P + '/bin/build.txt', 'w').write(LABEL + '\n')
-    os.makedirs(P + '/bin/clean', exist_ok=True); open(P + '/bin/clean/replace.ini', 'w', encoding='utf-8', newline='\r\n' if b'\r\n' in open(opt('--ini'), 'rb').read() else '\n').write(ini_text(opt('--ini')))   # line ends kept (make_package.py copies the file)
+    os.makedirs(P + '/bin/clean', exist_ok=True); open(P + '/bin/clean/replace.ini', 'w', encoding='utf-8', newline='\r\n' if b'\r\n' in open(INI, 'rb').read() else '\n').write(ini_text(INI))   # line ends kept (make_package.py copies the file)
     put(REPO + '/config/game/bsp_ultra.ini', 'bin/bsp_ultra.ini')         # 16/12: the settings of this source tree; boot.exe reads them when neither user\ nor the game folder has a bsp_ultra.ini
     shutil.copytree(SET['shaders'], P + '/bin/renderer/analysis')
     for f in sorted(glob.glob(REPO + '/src/x64/renderer/shaders/*/*.hlsl')):   # our shaders over the stock ones (ship_gloss, 16/12); a fresh time, so the host's cso cache compiles them again

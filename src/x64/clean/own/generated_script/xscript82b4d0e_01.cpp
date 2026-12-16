@@ -24,7 +24,7 @@ Object_2* function_82B4D0(Object_1* self, Object_1* object, Object_2* object2, u
 }
 
 x32::Rep rows[] = {
-    {0x82B4D0, "auto_script", "function_82B4D0", GAME_REGISTERS(function_82B4D0)},
+    {EXE_ROW(fn::script::fn_82B4D0), "auto_script", "function_82B4D0", GAME_REGISTERS(function_82B4D0)},
 };
 extern "C" const x32::Fn k3a_0082B4D0 = GAME_REGISTERS(function_82B4D0); extern "C" void k3_0082B4D0(x32::Cpu& c) { k3a_0082B4D0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -26,7 +26,7 @@ void ParticleRows_SortDescending(s32 first, s32 last, ParticleRow* rows) {
 }
 
 x32::Rep rows[] = {
-    {0xB05420, "auto_effects", "ParticleRows_SortDescending", GAME_REGISTERS(ParticleRows_SortDescending)},
+    {EXE_ROW(fn::effects::BSP_ParticleRows_SortDescending), "auto_effects", "ParticleRows_SortDescending", GAME_REGISTERS(ParticleRows_SortDescending)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -95,8 +95,8 @@ BitCursor* BitCursor_WriteBits(BitCursor* self, Object_3* object, u32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x428BB0, "auto_weapons", "BitCursor_ReadBits", GAME_MEMBER(BitCursor_ReadBits)},
-    {0x428F50, "auto_weapons", "BitCursor_WriteBits", GAME_MEMBER(BitCursor_WriteBits)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadBits), "auto_weapons", "BitCursor_ReadBits", GAME_MEMBER(BitCursor_ReadBits)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteBits), "auto_weapons", "BitCursor_WriteBits", GAME_MEMBER(BitCursor_WriteBits)},
 };
 extern "C" const x32::Fn k3a_00428BB0 = GAME_MEMBER(BitCursor_ReadBits); extern "C" void k3_00428BB0(x32::Cpu& c) { k3a_00428BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00428F50 = GAME_MEMBER(BitCursor_WriteBits); extern "C" void k3_00428F50(x32::Cpu& c) { k3a_00428F50(c); }   // K3 direct target

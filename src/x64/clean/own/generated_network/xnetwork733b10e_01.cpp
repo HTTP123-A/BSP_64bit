@@ -182,7 +182,7 @@ void LandConvoy_AttachAndBuildRoster(LandConvoy* self) {
         if (characters2) std::memcpy(characters2, pointer<void>(kText_Type), u32(length4 + 1));
         auto* concatInt2 = exe::NativeString_ConcatInt(&local.field_18, &local.field_28, local.field_4.characters);
         s32 value_42 = concatInt2->field_4;
-        if (value_42 == 0) value_42 = 0xe1aec0;
+        if (value_42 == 0) value_42 = game::exe::var::data::data_E1AEC0;
         auto* find10 = exe::ScenePropertyBag_Find(self->field_C0->field_8, value_42);
         const s32 value5 = find10 && find10->field_4 == 6 ? find10->field_C : 0;
         auto* characters3 = as<SizedStoragePool>(local.field_28.characters.get());
@@ -208,7 +208,7 @@ void LandConvoy_AttachAndBuildRoster(LandConvoy* self) {
             if (characters) std::memcpy(characters, pointer<void>(kText_Position), u32(length3 + 1));
             concatInt = exe::NativeString_ConcatInt(&local.field_10, &local.field_30, local.field_20.length);
             value_4 = concatInt->field_4;
-            if (value_4 == 0) value_4 = 0xe1aec0;
+            if (value_4 == 0) value_4 = game::exe::var::data::data_E1AEC0;
             find9 = exe::ScenePropertyBag_Find(local.field_0, value_4);
             value_C = find9->field_C;
             local.field_30.destroy();
@@ -277,12 +277,12 @@ void LandConvoy_AttachAndBuildRoster(LandConvoy* self) {
                     result = advance(result, 1);
                     object3 = advance(object3, 1);
                 } while (u8(value_02) != 0);
-                exe::function_BF97CB(as<Object_12>(local.items_38), 128, 0xceed40);
+                exe::function_BF97CB(as<Object_12>(local.items_38), 128, s32(game::exe::var::rdata::rdata_CEED40));
                 const s32 value10 = local.field_4.length + 1;
                 local.field_4.length = value10;
                 exe::LandConvoy_BuildMemberName(&local.field_10, value10);
                 auto* characters4 = as<SizedStoragePool>(local.field_10.characters.get());
-                if (!characters4) characters4 = pointer<SizedStoragePool>(0xE1AEC0);
+                if (!characters4) characters4 = pointer<SizedStoragePool>(game::exe::var::data::data_E1AEC0);
                 exe::function_BF97CB(as<Object_12>(local.items_38), 128, characters4);
                 auto* object2 = as<Object_12>(local.items_38);
                 do {
@@ -434,18 +434,18 @@ void Vt00CFF354_Destruct(Vt00CFF354* self) {
 }
 
 x32::Rep rows[] = {
-    {0x733B10, "auto_network", "SessionMessage_MISSIONINFO_Construct", GAME_MEMBER(SessionMessage_MISSIONINFO_Construct)},
-    {0x735510, "auto_network", "XLiveApplication_SetContextSix", GAME_MEMBER(XLiveApplication_SetContextSix)},
-    {0x735520, "auto_network", "XLiveApplication_SetContextFour", GAME_MEMBER(XLiveApplication_SetContextFour)},
-    {0x737D60, "auto_network", "XLiveApplication_ApplyProfileName", GAME_STDCALL(XLiveApplication_ApplyProfileName)},
-    {0x741180, "auto_network", "SessionMessage_LANDCONVOY_CREATE_Destruct", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Destruct)},
-    {0x741420, "auto_network", "SessionMessage_LANDCONVOY_CREATE_IsType", GAME_STDCALL(SessionMessage_LANDCONVOY_CREATE_IsType)},
-    {0x741450, "auto_network", "SessionMessage_LANDCONVOY_CREATE_Write", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Write)},
-    {0x741570, "auto_network", "SessionMessage_LANDCONVOY_CREATE_Read", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Read)},
-    {0x741A40, "auto_network", "SessionMessage_LANDCONVOY_CREATE_Construct", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Construct)},
-    {0x743450, "auto_network", "LandConvoy_AttachAndBuildRoster", GAME_MEMBER(LandConvoy_AttachAndBuildRoster)},
-    {0x743B70, "auto_network", "SessionMessage_LANDCONVOY_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_CreateEntity)},
-    {0x743D80, "auto_network", "Vt00CFF354_Destruct", GAME_MEMBER(Vt00CFF354_Destruct)},
+    {EXE_ROW(fn::script::BSP_SessionMessage_MISSIONINFO_Construct), "auto_network", "SessionMessage_MISSIONINFO_Construct", GAME_MEMBER(SessionMessage_MISSIONINFO_Construct)},
+    {EXE_ROW(fn::hud::BSP_XLiveApplication_SetContextSix), "auto_network", "XLiveApplication_SetContextSix", GAME_MEMBER(XLiveApplication_SetContextSix)},
+    {EXE_ROW(fn::hud::BSP_XLiveApplication_SetContextFour), "auto_network", "XLiveApplication_SetContextFour", GAME_MEMBER(XLiveApplication_SetContextFour)},
+    {EXE_ROW(fn::network::BSP_XLiveApplication_ApplyProfileName), "auto_network", "XLiveApplication_ApplyProfileName", GAME_STDCALL(XLiveApplication_ApplyProfileName)},
+    {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_Destruct), "auto_network", "SessionMessage_LANDCONVOY_CREATE_Destruct", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_IsType), "auto_network", "SessionMessage_LANDCONVOY_CREATE_IsType", GAME_STDCALL(SessionMessage_LANDCONVOY_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_Write), "auto_network", "SessionMessage_LANDCONVOY_CREATE_Write", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_Read), "auto_network", "SessionMessage_LANDCONVOY_CREATE_Read", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Read)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_LANDCONVOY_CREATE_Construct), "auto_network", "SessionMessage_LANDCONVOY_CREATE_Construct", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Construct)},
+    {EXE_ROW(fn::network::LandConvoy_AttachAndBuildRoster), "auto_network", "LandConvoy_AttachAndBuildRoster", GAME_MEMBER(LandConvoy_AttachAndBuildRoster)},
+    {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_CreateEntity), "auto_network", "SessionMessage_LANDCONVOY_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_CreateEntity)},
+    {EXE_ROW(fn::network::Vt00CFF354_Destruct), "auto_network", "Vt00CFF354_Destruct", GAME_MEMBER(Vt00CFF354_Destruct)},
 };
 extern "C" const x32::Fn k3a_00733B10 = GAME_MEMBER(SessionMessage_MISSIONINFO_Construct); extern "C" void k3_00733B10(x32::Cpu& c) { k3a_00733B10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00741A40 = GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Construct); extern "C" void k3_00741A40(x32::Cpu& c) { k3a_00741A40(c); }   // K3 direct target

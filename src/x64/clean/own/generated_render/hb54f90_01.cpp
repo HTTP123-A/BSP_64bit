@@ -104,7 +104,7 @@ void BloomOwner_Initialize_D62150(BloomOwner* self, ShadowTextureHolder* shadowT
 }
 
 x32::Rep rows[] = {
-    {0xB54F90, "auto_render", "BloomOwner_Initialize_D62150", GAME_MEMBER(BloomOwner_Initialize_D62150)},
+    {EXE_ROW(fn::app::BSP_BloomOwner_Initialize_D62150), "auto_render", "BloomOwner_Initialize_D62150", GAME_MEMBER(BloomOwner_Initialize_D62150)},
 };
 const bool installed = install(rows);
 }  // namespace

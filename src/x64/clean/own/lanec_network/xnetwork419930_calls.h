@@ -5,32 +5,32 @@
 #include "xnetwork419930_types.h"
 
 namespace game::xnetwork419930 {
-constexpr u32 kTable_UnitMessage = 0xD034C8;   // table of functions
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
-inline s32& g_F89A0C = global<s32>(0xF89A0C);
-inline s32& g_F89A10 = global<s32>(0xF89A10);
-inline Ref<Object_3>& g_F89A54 = global<Ref<Object_3>>(0xF89A54);
-inline s32& g_F89A60 = global<s32>(0xF89A60);
-inline Ref<Object_2>& g_F89AA8 = global<Ref<Object_2>>(0xF89AA8);
+constexpr u32 kTable_UnitMessage = game::exe::var::rdata::rdata_D034C8;   // table of functions
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline s32& g_F89A0C = global<s32>(game::exe::var::planes::lowNumbers);
+inline s32& g_F89A10 = global<s32>(game::exe::var::data::endOfFirstUnits);
+inline Ref<Object_3>& g_F89A54 = global<Ref<Object_3>>(game::exe::var::data::firstUnitTable);
+inline s32& g_F89A60 = global<s32>(game::exe::var::planes::highNumbers);
+inline Ref<Object_2>& g_F89AA8 = global<Ref<Object_2>>(game::exe::var::data::secondUnitTable);
 namespace exe {
-inline Object_27* function_9F5860(Word self) { return call<Object_27*>(0x9F5860, self); }
-inline bool AutoTarget_OwnerCanEngageKind(Word a1, Word a2) { return callVia<bool>(k3_009F59F0, 0x9F59F0, 0, {a1, a2}); }
-inline s32 function_A32930(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0xA32930, self, edx_, {a1, a2, a3, a4}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
-inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x432050, self, edx_, {a1, a2}); }
-inline s32 function_43F640(Word self) { return call<s32>(0x43F640, self); }
-inline s32 function_4413D0() { return callVia<s32>(k3_004413D0, 0x4413D0, 0); }
-inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x44ADA0, self, edx_, {a1, a2, a3, a4}); }
-inline Object_39* STL_ParticipantPairList_AllocateNode(Word a1, Word a2, Word a3) { return call<Object_39*>(0x4C3700, 0, {a1, a2, a3}); }
-inline s32 STL_ParticipantPairList_GrowCountChecked(Word self, Word a1) { return call<s32>(0x4CE990, self, {a1}); }
-inline s32 STL_ParticipantPairList_InsertCopiesBefore(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x4D0D50, self, {a1, a2, a3, a4}); }
-inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return call<s32>(0x557BC0, self, {a1}); }
-inline s32 function_5735B0(Word self, Word a1) { return call<s32>(0x5735B0, self, {a1}); }
-inline bool Game_PointOutsideMapBounds(Word self, Word a1) { return callVia<bool>(k3_0071C4F0, 0x71C4F0, self, {a1}); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline bool Unit_CommandBlocksAutoAction(Word self, Word a1) { return call<bool>(0x811F50, self, {a1}); }
+inline Object_27* function_9F5860(Word self) { return callVia<Object_27*>(k3_009F5860, game::exe::fn::AI::fn_9F5860, self); }
+inline bool AutoTarget_OwnerCanEngageKind(Word a1, Word a2) { return callVia<bool>(k3_009F59F0, game::exe::fn::ai::BSP_AutoTarget_OwnerCanEngageKind, 0, {a1, a2}); }
+inline s32 function_A32930(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00A32930, game::exe::fn::AI::fn_A32930, self, edx_, {a1, a2, a3, a4}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(game::exe::fn::math::length, self); }
+inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00432050, game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, self, edx_, {a1, a2}); }
+inline s32 function_43F640(Word self) { return callVia<s32>(k3_0043F640, game::exe::fn::other::fn_43F640, self); }
+inline s32 function_4413D0() { return callVia<s32>(k3_004413D0, game::exe::fn::script::fn_4413D0, 0); }
+inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0044ADA0, game::exe::fn::other::STL_inst_0044ada0, self, edx_, {a1, a2, a3, a4}); }
+inline Object_39* STL_ParticipantPairList_AllocateNode(Word a1, Word a2, Word a3) { return callVia<Object_39*>(k3_004C3700, game::exe::fn::other::STL_ParticipantPairList_AllocateNode, 0, {a1, a2, a3}); }
+inline s32 STL_ParticipantPairList_GrowCountChecked(Word self, Word a1) { return callVia<s32>(k3_004CE990, game::exe::fn::other::STL_ParticipantPairList_GrowCountChecked, self, {a1}); }
+inline s32 STL_ParticipantPairList_InsertCopiesBefore(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_004D0D50, game::exe::fn::other::STL_ParticipantPairList_InsertCopiesBefore, self, {a1, a2, a3, a4}); }
+inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00557BC0, game::exe::fn::other::STL_CheckedNativeStringVector_CopyConstruct_0055, self, {a1}); }
+inline s32 function_5735B0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_5735B0, self, {a1}); }
+inline bool Game_PointOutsideMapBounds(Word self, Word a1) { return callVia<bool>(k3_0071C4F0, game::exe::fn::planes::isOutsideMap, self, {a1}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline bool Unit_CommandBlocksAutoAction(Word self, Word a1) { return call<bool>(game::exe::fn::border::leavesOnItsOwn, self, {a1}); }
 }
 }

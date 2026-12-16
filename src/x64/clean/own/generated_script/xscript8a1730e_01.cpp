@@ -10,7 +10,7 @@ s32 LuaBinding_AvoidZoneDebugLayer(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_AvoidZoneDebugLayer_failed));
     string.destroy();
     if (!(g_F87EDC & 1)) {
-        global<u32>(0xF87EDC) |= 1;
+        global<u32>(game::exe::var::data::data_F87EDC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87ED8 = 0;
@@ -43,7 +43,7 @@ s32 LuaBinding_SetSingleThread(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SetSingleThread_failed));
     string.destroy();
     if (!(g_F87EE4 & 1)) {
-        global<u32>(0xF87EE4) |= 1;
+        global<u32>(game::exe::var::data::data_F87EE4) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87EE0 = 0;
@@ -71,8 +71,8 @@ s32 LuaBinding_SetSingleThread(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8A1730, "auto_script", "LuaBinding_AvoidZoneDebugLayer", GAME_MEMBER(LuaBinding_AvoidZoneDebugLayer)},
-    {0x8A1890, "auto_script", "LuaBinding_SetSingleThread", GAME_MEMBER(LuaBinding_SetSingleThread)},
+    {EXE_ROW(fn::script::LuaBinding_AvoidZoneDebugLayer), "auto_script", "LuaBinding_AvoidZoneDebugLayer", GAME_MEMBER(LuaBinding_AvoidZoneDebugLayer)},
+    {EXE_ROW(fn::script::LuaBinding_SetSingleThread), "auto_script", "LuaBinding_SetSingleThread", GAME_MEMBER(LuaBinding_SetSingleThread)},
 };
 const bool installed = install(rows);
 }  // namespace

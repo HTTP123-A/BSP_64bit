@@ -2,7 +2,9 @@
 #include "clouds.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <algorithm>
+#include "../exe/addresses.h"
 
+namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 namespace {
 struct CloudLook {                                                        // the same for all clouds; the materials point at these numbers
@@ -12,14 +14,14 @@ struct CloudLook {                                                        // the
     Colour4 ambientOfScene, diffuseOfScene, specularOfScene;
 };
 static_assert(sizeof(CloudLook) == 0x7C - 0x10 + 0x10);
-CloudLook& look() { return global<CloudLook>(0x1090924); }
-float density() { return global<float>(0x1090908); }
-float blurRadius() { return global<float>(0x1090904); }
+CloudLook& look() { return global<CloudLook>(::game::exe::var::effects::lookValue); }
+float density() { return global<float>(::game::exe::var::effects::densityValue); }
+float blurRadius() { return global<float>(::game::exe::var::effects::blurRadiusValue); }
 struct ElementOfCloud { u8 unknown00[0x20]; Ref<void> material; };
 struct IndexBuffer { enum { kOpen = 3, kClose = 4 }; };
 
 Vec3 unitOrNothing(Vec3 v) { const float size = length(v); return size > 0.0f ? v * (1.0f / size) : Vec3{0, 0, 0}; }
-const Matrix& toLocal(const SceneNode* node) { return *call<const Matrix*>(calls::kInverseWorld, node); }
+const Matrix& toLocal(const SceneNode* node) { return *call<const Matrix*>(exe::fn::physics::matrixToPart, node); }
 Vec3 turnedBy(Vec3 v, const Matrix& m) { return m.turn().right * v.x + m.turn().up * v.y + m.turn().front * v.z; }
 }  // namespace
 
@@ -27,7 +29,7 @@ Vec3 turnedBy(Vec3 v, const Matrix& m) { return m.turn().right * v.x + m.turn().
 void CloudKind::addPuff(Vec3 place, float angle, float size) {
     constexpr int kMake = 3;
     for (const Ref<Puff>& puff : puffs) if (length(place - puff->place) <= puff->size * 0.45f + size * 0.5f) return;
-    auto* made = callVirtual<Puff*>(global<Ref<void>>(calls::kPuffFactory).get(), kMake, {puffs.count, &place, angle, size});
+    auto* made = callVirtual<Puff*>(global<Ref<void>>(exe::var::effects::puffFactory).get(), kMake, {puffs.count, &place, angle, size});
     if (!made) return;
     Ref<Puff> one;
     setRef(one, made);
@@ -72,7 +74,7 @@ float CloudKind::computeLight(int which, Vec3 toLight, float thinness, float blu
     sortFrom(toLight * -1.0f);
     const Vec3 eye = toLight * kLightDistance, middle{0, 0, 0}, up = toLight.y > 0.9f ? Vec3{0, 0, 1} : Vec3{0, 1, 0};
     Matrix view;
-    callRegisters(calls::kLookAt, &view, &eye, {&middle, up.x, up.y, up.z});
+    callRegisters(exe::fn::cameraInput::lookAt, &view, &eye, {&middle, up.x, up.y, up.z});
     float sum = 0.0f;
     for (s32 i = 0; i < puffs.count; ++i) {
         puffs[i]->light[which] = lightThrough(i, thinness, view);
@@ -97,7 +99,7 @@ void Cloud::light() {
     const Vec3 ways[2] = {kind->sky->sun->direction, {0.0f, -1.0f, 0.0f}};
     for (int which = 0; which < 2; ++which) brightness[which] = kind->computeLight(which, unit(turnedBy(unit(ways[which]), inverse)), density(), blurRadius());
     auto* to = callVirtual<PuffCorner*>(corners.get(), kOpen, {0, 0, 0});
-    if (to) callVia<u32>(k3_00BC33B0, 0xBC33B0, kind, {to});
+    if (to) callVia<u32>(k3_00BC33B0, ::game::exe::fn::weatherLayerSet::forEachLayerSlot8, kind, {to});
     callVirtual(corners.get(), kClose);
     hasLight = 1;
 }
@@ -119,36 +121,36 @@ void Cloud::drift(const Sky& sky, float seconds) {
     callVirtual(this, kSetPlace, {&now});
 }
 void Cloud::setMaterial() {
-    const auto* element = call<const ElementOfCloud*>(calls::kPart, call<void*>(calls::kGeometry, this, {0}), {0});
+    const auto* element = call<const ElementOfCloud*>(exe::fn::effects::part, call<void*>(exe::fn::effects::geometry, this, {0}), {0});
     void* material = element->material.get();
     const auto set = [material](u32 function, const char* name, const void* value) { const OwnedString text(name); call(function, material, {&text, value}); };
     const Sky& sky = *static_cast<const Ref<Sky>*>(material)[3].get();    // whom the material belongs to
     CloudLook& l = look();
-    set(calls::kNumberOfMaterial, "cScale", scale);
-    set(calls::kNumberOfMaterial, "cAlpha", alpha);
+    set(exe::fn::effects::numberOfMaterial, "cScale", scale);
+    set(exe::fn::effects::numberOfMaterial, "cAlpha", alpha);
     l.diffuse = l.diffuseOfScene;
     l.diffuse.alpha = std::clamp(reinterpret_cast<const float*>(this)[0xAC / 4], 0.0f, 1.0f);                                  // how much of the node is seen
-    set(calls::kColourOfMaterial, "cCloudDiffuseColor", &l.diffuse);
-    set(calls::kColourOfMaterial, "cCloudSpecularColor", &l.specularOfScene);
+    set(exe::fn::effects::colourOfMaterial, "cCloudDiffuseColor", &l.diffuse);
+    set(exe::fn::effects::colourOfMaterial, "cCloudSpecularColor", &l.specularOfScene);
     l.sun = sky.sunColour;
     l.shadow = sky.shadowColour;
     l.toSun = sky.sun->direction;
-    set(calls::kVectorOfMaterial, "cLightDir01", &l.toSun);
-    set(calls::kColourOfMaterial, "cColor01", &l.sun);
-    set(calls::kColourOfMaterial, "cColor02", &l.shadow);
+    set(exe::fn::effects::vectorOfMaterial, "cLightDir01", &l.toSun);
+    set(exe::fn::effects::colourOfMaterial, "cColor01", &l.sun);
+    set(exe::fn::effects::colourOfMaterial, "cColor02", &l.shadow);
     const Colour4 &a = sky.ambientColour, &b = l.ambientOfScene;
     l.ambient = {a.red * b.red, a.green * b.green, a.blue * b.blue, a.alpha * b.alpha};
-    set(calls::kColourOfMaterial, "cCloudAmbientColor", &l.ambient);
-    void* renderer = global<Ref<void>>(calls::kRenderService).get();
-    call(calls::kTextureOfMaterial, material, {3, call(calls::kMapShadow, renderer)});
-    call(calls::kTextureOfMaterial, material, {4, call(calls::kShipShadow, renderer)});
+    set(exe::fn::effects::colourOfMaterial, "cCloudAmbientColor", &l.ambient);
+    void* renderer = global<Ref<void>>(exe::var::ship::updateSubmarine).get();
+    call(exe::fn::material::setTextureSlot, material, {3, call(exe::fn::effects::mapShadow, renderer)});
+    call(exe::fn::material::setTextureSlot, material, {4, call(exe::fn::effects::shipShadow, renderer)});
 }
 void Cloud::step(SceneNode* camera, float seconds) {
     constexpr float kFadesFrom = 2000.0f, kFadesWithin = 600.0f;
     light();
     const Vec3 eye = camera->world().place.v;
     const float faded = std::clamp((distanceFrom(eye, place()) - kFadesFrom) / kFadesWithin, 0.0f, 1.0f);
-    call(calls::kShowNode, this, {opacity * (1.0f - faded), 0});
+    call(exe::fn::node::setVisibility, this, {opacity * (1.0f - faded), 0});
     if (faded == 1.0f) return returnWhenUnseen(eye);
     const Sky& sky = *kind->sky.get();
     if (sky.hasWind && movesWithWind) drift(sky, seconds);
@@ -157,7 +159,7 @@ void Cloud::step(SceneNode* camera, float seconds) {
 }
 
 void Sky::step(SceneNode* camera, float seconds) {
-    if (!isShown) { call(calls::kShowNode, nodes, {0.0f, 0}); return; }
+    if (!isShown) { call(exe::fn::node::setVisibility, nodes, {0.0f, 0}); return; }
     const Vec3 front = camera->world().front.v;
     Vec3 &right = axes[1], &up = axes[2];
     up = unit(cross(cross(front, up), front));
@@ -204,11 +206,11 @@ void sortForCamera(Cloud* cloud, SceneNode* camera) {                     // the
     const Matrix& inverse = toLocal(cloud);
     const Vec3 front = turnedBy(eye.front.v, inverse);
     if (dot(cloud->lastFront, front) > kStillTheSame) return;
-    if (call(calls::kIsInView, camera, {callVirtual<void*>(cloud, kSphere)}) == kOutside) return;
+    if (call(exe::fn::effects::isInView, camera, {callVirtual<void*>(cloud, kSphere)}) == kOutside) return;
     cloud->lastFront = front;
     cloud->lastCamera = eye.place.v;
     cloud->kind->sortFrom(inverse.pose().toWorld(eye.place.v));
-    void* buffer = reinterpret_cast<Ref<void>*>(call<u8*>(calls::kGeometry, cloud, {0}) + 0x60)->get();
+    void* buffer = reinterpret_cast<Ref<void>*>(call<u8*>(exe::fn::effects::geometry, cloud, {0}) + 0x60)->get();
     if (auto* index = callVirtual<u16*>(buffer, IndexBuffer::kOpen, {0, 0, 0}))
         for (const Ref<Puff>& puff : cloud->kind->puffs)
             for (int corner : {0, 1, 2, 2, 3, 0}) *index++ = static_cast<u16>(puff->number * 4 + corner);

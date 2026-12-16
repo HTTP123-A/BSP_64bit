@@ -124,7 +124,7 @@ void HudShipStatusScreen_Register(Unknown* self) {
 }
 
 x32::Rep rows[] = {
-    {0x64BB90, "auto_ships", "HudShipStatusScreen_Register", GAME_MEMBER(HudShipStatusScreen_Register)},
+    {EXE_ROW(fn::ships::HudShipStatusScreen_Register), "auto_ships", "HudShipStatusScreen_Register", GAME_MEMBER(HudShipStatusScreen_Register)},
 };
 const bool installed = install(rows);
 }  // namespace

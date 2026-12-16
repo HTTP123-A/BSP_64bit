@@ -16,7 +16,7 @@ void VFS_ApplyFirstAlias(VFS* self, String* name) {
 }
 
 x32::Rep rows[] = {
-    {0xBDCA80, "auto_scene", "VFS_ApplyFirstAlias", GAME_MEMBER(VFS_ApplyFirstAlias)},
+    {EXE_ROW(fn::scene::VFS_ApplyFirstAlias), "auto_scene", "VFS_ApplyFirstAlias", GAME_MEMBER(VFS_ApplyFirstAlias)},
 };
 const bool installed = install(rows);
 }  // namespace

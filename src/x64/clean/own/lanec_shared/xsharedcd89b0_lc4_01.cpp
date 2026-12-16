@@ -6,19 +6,19 @@ namespace game::xsharedcd89b0_lc4 {
 namespace {
 // CD89B0
 s32 function_CD89B0() {
-    exe::CloudRenderModelPool_Construct(0x10909F4u);
+    exe::CloudRenderModelPool_Construct(game::exe::var::data::data_10909F4);
     return exe::function_BF6FF5(kFunction_CE0FE0);
 }
 
 // CD89D0
 s32 function_CD89D0() {
-    exe::CloudPlaneModelPool_Construct(0x1090A2Cu);
+    exe::CloudPlaneModelPool_Construct(game::exe::var::data::data_1090A2C);
     return exe::function_BF6FF5(kFunction_CE0FF0);
 }
 
 x32::Rep rows[] = {
-    {0xCD89B0, "lanec_shared", "function_CD89B0", GAME_STDCALL(function_CD89B0)},
-    {0xCD89D0, "lanec_shared", "function_CD89D0", GAME_STDCALL(function_CD89D0)},
+    {EXE_ROW(fn::shared::function_CD89B0), "lanec_shared", "function_CD89B0", GAME_STDCALL(function_CD89B0)},
+    {EXE_ROW(fn::shared::function_CD89D0), "lanec_shared", "function_CD89D0", GAME_STDCALL(function_CD89D0)},
 };
 const bool installed = install(rows);
 }  // namespace

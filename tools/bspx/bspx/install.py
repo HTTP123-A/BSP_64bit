@@ -1,22 +1,23 @@
 """bspx install FOLDER NAME "NOTE": install a 64-bit package (a BSP64 folder) into out\\game. Python port of
-MOD\\tools\\maintenance\\install_pkg.sh (ad7c, 15/12), with the same guarantees:
+MOD\\tools\\maintenance\\install_pkg.py (the 16/12 installer, lane B / G6) with the same guarantees; bspx is the one path now.
 
-  1. refuses while the game runs: "Battlestations Pacific x64.exe", boot.exe, bsp_guest.exe, or any program started from
-     out\\ (or from the target folder); also asks tools\\build\\playing.py (the bspx game guard);
-  2. lock check BEFORE anything is copied: every file of the game that the package overwrites must open for read+write
-     with no sharing; if one does not, nothing is installed and the holders are named;
-  3. full backup of bin\\, the launcher, boot.ini, user\\ and the help file into MOD\\_backup_game64\\<old build>_<time>,
-     compared byte by byte with the game before going on; the saves (user\\) also go to D:\\BSP_backup\\saves_x64\\<time>;
-  4. copy of the launcher and bin\\, then a byte compare of every package file with what landed in the game;
-  5. any error in step 4: bin\\ and the launcher come back from the backup (the broken bin\\ is moved into the backup
-     folder as bin_failed, not deleted), compared again, exit 1;
-  6. saves (user\\) and boot.ini are never written; both are checked unchanged at the end;
-  7. one line in both install logs (MOD\\install_log.txt, out\\game\\_ultra_tools\\docs\\install_log.txt) and in
-     MOD\\docs\\handoff\\COORDINATOR.md, as the old script wrote them.
+  Both package layouts: old = start.exe as root exe + bin\\boot.exe + bin\\bsp_guest.exe + bin\\renderer\\bsp_r4.dll;
+  g6 = "Battlestations Pacific x64.exe" itself is the root exe (BSP_GUEST resource inside), data in bin\\.
+  1. refuses while the game runs (playing.py must say exactly 1 = closed; 2 = its own error = refuse), or any program runs from out\\;
+  2. plan: add (missing), replace (differs), skip (same bytes: not touched, so hard links such as bin\\renderer\\analysis stay links);
+     old-layout files the g6 package has not (bin\\boot.exe, bin\\bsp_guest.exe, bin\\renderer\\bsp_r4.dll) are moved away;
+  3. lock check of every file that is replaced or moved BEFORE anything changes; held -> nothing installed, exit 1, holders named;
+  4. nothing is deleted: replaced files are MOVED (rename) to <backup>\\files; the backup folder is MOD\\_backup_game64\\<old build>_<date_time>;
+     when that is on another drive than out\\game (a junction to E:) the moved files go to out\\_install_backup\\<name>\\files on the game's drive
+     and <backup>\\MOVED_TO.txt says where; user\\ and boot.ini are copied into the backup, the saves also to D:\\BSP_backup\\saves_x64\\<time>;
+  5. a replaced file is a NEW file (never written through a hard link); copy, then byte compare; any error -> every step rolled back
+     (files this install added go to <backup>\\failed, moved files come back), "ROLLED BACK, nothing changed", exit 1;
+  6. user\\ and boot.ini are never written; SAVES_UNCHANGED is printed after the check;
+  7. bin\\build.txt = NAME; one line in both install logs (MOD\\install_log.txt, out\\game\\_ultra_tools\\docs\\install_log.txt) and in
+     MOD\\docs\\handoff\\COORDINATOR.md, text as install_pkg.py wrote it.
 
-With --game DIR (a scratch copy for tests) every side path moves next to DIR (DIR_bspx_side\\...): the real backup
-folder, the real logs and D:\\BSP_backup are not touched. BSPX_INSTALL_FAULT=copy|compare simulates a failure (only
-with --game, never on the real game) to test the rollback.
+With --game DIR (a scratch copy for tests) every side path moves next to DIR (DIR_bspx_side\\...): the real backup folder, the real logs and
+D:\\BSP_backup are not touched. Test switches (only with --game): BSPX_INSTALL_FAULT=copy|compare|at:<file>, BSPX_INSTALL_BACKUP_ROOT=<folder>.
 """
 import datetime
 import filecmp
@@ -28,6 +29,7 @@ from . import core, winproc
 from .core import P, Refused
 
 LAUNCHER = 'Battlestations Pacific x64.exe'
+OLD_ONLY = [os.path.join('bin', 'boot.exe'), os.path.join('bin', 'bsp_guest.exe'), os.path.join('bin', 'renderer', 'bsp_r4.dll')]   # old-layout files a g6 package has not
 GAME_NAMES = ('battlestations pacific x64.exe', 'boot.exe', 'bsp_guest.exe')
 
 
@@ -107,6 +109,22 @@ def sides(game, real):
     }
 
 
+def _layout(root):
+    return 'g6' if not os.path.exists(os.path.join(root, 'bin', 'boot.exe')) else 'old'
+
+
+def _md5(p):
+    h = hashlib.md5()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _same(a, b):
+    return os.path.getsize(a) == os.path.getsize(b) and _md5(a) == _md5(b)
+
+
 def install(ctx, pkg, name, note, game=None):
     say = ctx.log.say
     real_game = P['game']
@@ -116,136 +134,164 @@ def install(ctx, pkg, name, note, game=None):
         raise Refused('--game %s overlaps the real game folder' % game)
     fault = os.environ.get('BSPX_INSTALL_FAULT', '') if not real else ''
     S = sides(game, real)
+    if not real and os.environ.get('BSPX_INSTALL_BACKUP_ROOT'):
+        S['backup_root'] = os.environ['BSPX_INSTALL_BACKUP_ROOT']
     pkg = os.path.abspath(pkg)
-    say('install %s (%s) from %s into %s%s' % (name, note, pkg, game, '' if real else '   [scratch: side files in %s_bspx_side]' % _norm(game)))
+    G = game
+    say('install %s (%s) from %s into %s%s' % (name, note, pkg, G, '' if real else '   [scratch: side files in %s_bspx_side]' % _norm(G)))
 
     # 0. the package and the game folder look right
-    for f in (os.path.join(pkg, 'bin', 'boot.exe'), os.path.join(pkg, 'bin', 'clean', 'replace.ini'), os.path.join(pkg, LAUNCHER)):
-        if not os.path.isfile(f):
-            raise Refused('not a BSP64 package: missing %s' % f)
-    for f in (os.path.join(game, 'bin', 'build.txt'), os.path.join(game, LAUNCHER), os.path.join(game, 'boot.ini')):
-        if not os.path.isfile(f):
-            raise Refused('not an installed game folder: missing %s' % f)
-    if not os.path.isdir(os.path.join(game, 'user')):
-        raise Refused('not an installed game folder: missing %s' % os.path.join(game, 'user'))
+    if not os.path.isfile(os.path.join(pkg, LAUNCHER)) or not os.path.isfile(os.path.join(pkg, 'bin', 'clean', 'replace.ini')):
+        raise Refused('STOP: %s is not a package (no root exe or bin\\clean\\replace.ini)' % pkg)
+    if not os.path.isfile(os.path.join(G, LAUNCHER)) and not os.path.isfile(os.path.join(G, 'start.exe')):
+        raise Refused('not an installed game folder: missing %s' % os.path.join(G, LAUNCHER))
+    new, old = _layout(pkg), _layout(G)
+    if new == 'g6':
+        with open(os.path.join(pkg, LAUNCHER), 'rb') as h:
+            if 'BSP_GUEST'.encode('utf-16-le') not in h.read():
+                raise Refused('STOP: g6 package whose root exe has no BSP_GUEST resource')
 
     # 1. the game must not run. BSPX_INSTALL_SCRATCH_WHILE_PLAYING=1 (scratch folder only, for tests of bspx itself) looks only
-    #    at programs started from the scratch folder; the real game is always guarded.
+    #    at programs started from the scratch folder; the real game is always guarded (playing.py exit 1 only).
     if not real and os.environ.get('BSPX_INSTALL_SCRATCH_WHILE_PLAYING') == '1':
         say('scratch test: the real game is not asked (BSPX_INSTALL_SCRATCH_WHILE_PLAYING=1)')
-        g = [x for x in game_processes(game) if x[2] and _norm(x[2]).startswith(_norm(game) + os.sep)]
+        g = [x for x in game_processes(G) if x[2] and _norm(x[2]).startswith(_norm(G) + os.sep)]
     else:
         core.guard(ctx, 'install')
-        g = game_processes(game)
+        g = game_processes(G)
     if g:
-        raise Refused('game runs: ' + ', '.join('%s %d' % (n, pid) for pid, n, _ in g))
+        raise Refused('STOP: game runs: ' + ', '.join('%s %d' % (n, pid) for pid, n, _ in g))
 
-    # 2. lock check of every file the package overwrites
-    targets = [os.path.join(game, r) for r in _files(pkg) if os.path.isfile(os.path.join(game, r))]
+    # 2. the plan
+    pkgfiles = [LAUNCHER] + [f for f in ('README.txt',) if os.path.isfile(os.path.join(pkg, f))] + [os.path.join('bin', f) for f in _files(os.path.join(pkg, 'bin'))]
+    plan = []
+    for f in pkgfiles:
+        t = os.path.join(G, f)
+        if not os.path.exists(t):
+            plan.append(('add', f))
+        elif not _same(os.path.join(pkg, f), t):
+            plan.append(('replace', f))
+    away = [f for f in OLD_ONLY if new == 'g6' and os.path.exists(os.path.join(G, f)) and f not in pkgfiles]
+
+    # 3. lock check of every file that is replaced or moved
+    targets = [os.path.join(G, f) for k, f in plan if k == 'replace'] + [os.path.join(G, f) for f in away]
     busy = [t for t in targets if winproc.locked(t)]
-    say('lock check: %d files the package overwrites, %d in use' % (len(targets), len(busy)))
+    say('lock check: %d files replaced or moved, %d in use' % (len(targets), len(busy)))
     if busy:
+        say('STOP: files in use, nothing installed:')
         for t in busy[:20]:
-            say('  in use: %s' % t)
+            say('  ' + t)
         for h in winproc.holders(busy[:50]):
             say('  held by %s' % h)
-        raise Refused('STOP: files in use, nothing installed')
+        return 1
+    oldname = 'none'
+    if os.path.isfile(os.path.join(G, 'bin', 'build.txt')):
+        with open(os.path.join(G, 'bin', 'build.txt'), encoding='utf-8', errors='replace') as h:
+            oldname = h.read().strip() or 'none'
+    t0 = datetime.datetime.now()
+    T, H, D = t0.strftime('%Y%m%d_%H%M%S'), t0.strftime('%H:%M'), t0.strftime('%d/%m/%Y')
+    B = os.path.join(S['backup_root'], '%s_%s' % (oldname.replace(' ', '_'), T))
     if ctx.dry:
-        say('DRY-RUN: lock check passed; would back up bin\\, launcher, boot.ini, user\\ into %s, copy, compare, log' % S['backup_root'])
+        say('DRY-RUN: %s -> %s layout, add %d, replace %d, move away %d, same %d; backup would be %s'
+            % (oldname, new, sum(k == 'add' for k, _ in plan), sum(k == 'replace' for k, _ in plan), len(away), len(pkgfiles) - len(plan), B))
         return 0
 
-    # 3. backup
-    t = datetime.datetime.now()
-    T, H, D = t.strftime('%Y%m%d_%H%M'), t.strftime('%H:%M'), t.strftime('%d/%m/%Y')
-    with open(os.path.join(game, 'bin', 'build.txt'), encoding='utf-8', errors='replace') as h:
-        old = ''.join(h.read().split()) or 'unknown'
-    B = _free_name(os.path.join(S['backup_root'], '%s_%s' % (old, T)))
+    # 4. backup folder, moved files
+    B = _free_name(B)
     os.makedirs(B)
-    say('backup -> %s' % B)
-    _copytree(os.path.join(game, 'bin'), os.path.join(B, 'bin'))
-    for f in (LAUNCHER, 'boot.ini', 'README.txt', 'HUONG_DAN.txt'):
-        if os.path.isfile(os.path.join(game, f)):
-            shutil.copy2(os.path.join(game, f), os.path.join(B, f))
-    _copytree(os.path.join(game, 'user'), os.path.join(B, 'user'))
-    if not _equal_trees(os.path.join(game, 'bin'), os.path.join(B, 'bin')) or not _equal_trees(os.path.join(game, 'user'), os.path.join(B, 'user')):
-        raise Refused('STOP: the backup differs from the game (nothing installed yet): %s' % B)
-    saves = _free_name(os.path.join(S['saves_root'], T))
-    _copytree(os.path.join(game, 'user'), saves)
-    say('backup checked byte by byte; saves also in %s' % saves)
-    user_before = _hashes(os.path.join(game, 'user'))
-    with open(os.path.join(game, 'boot.ini'), 'rb') as h:
-        bootini_before = h.read()
+    same_vol = os.stat(B).st_dev == os.stat(G).st_dev
+    MV = os.path.join(B if same_vol else os.path.join(os.path.dirname(G), '_install_backup', os.path.basename(B)), 'files')
+    FL = os.path.join(os.path.dirname(MV), 'failed')
+    os.makedirs(MV)
+    if not same_vol:
+        with open(os.path.join(B, 'MOVED_TO.txt'), 'w') as h:
+            h.write('the files this install moved out of %s are in\n%s\n(same drive as the game: renamed, never copied)\n' % (G, MV))
+    say('install %s (%s layout) over %s (%s layout): add %d, replace %d, move away %d, same %d; backup %s%s'
+        % (name, new, oldname, old, sum(k == 'add' for k, _ in plan), sum(k == 'replace' for k, _ in plan), len(away), len(pkgfiles) - len(plan), B,
+           '' if same_vol else ', moved files in ' + MV))
+    if os.path.exists(os.path.join(G, 'boot.ini')):
+        shutil.copy2(os.path.join(G, 'boot.ini'), os.path.join(B, 'boot.ini'))
+    user0 = _hashes(os.path.join(G, 'user')) if os.path.isdir(os.path.join(G, 'user')) else {}
+    if os.path.isdir(os.path.join(G, 'user')):
+        shutil.copytree(os.path.join(G, 'user'), os.path.join(B, 'user'))
+        shutil.copytree(os.path.join(G, 'user'), _free_name(os.path.join(S['saves_root'], T)))
+    touched = {f: _md5(os.path.join(G, f)) for k, f in plan if k == 'replace'}
+    touched.update({f: _md5(os.path.join(G, f)) for f in away})
+    journal = []                                      # ('moved', f): G\f is now MV\f ; ('added', f): G\f is from the package
 
-    # 4. copy, compare; 5. rollback on any error
     def rollback(why):
-        say('STOP: copy failed (%s) - rolling back to %s' % (why, B))
-        failed = _free_name(os.path.join(B, 'bin_failed'))
-        try:
-            os.rename(os.path.join(game, 'bin'), failed)           # kept for a look, not deleted
-            say('the broken bin\\ is kept in %s' % failed)
-        except OSError:
-            shutil.rmtree(os.path.join(game, 'bin'), ignore_errors=True)   # other drive: the backup is the truth
-        _copytree(os.path.join(B, 'bin'), os.path.join(game, 'bin'))
-        shutil.copy2(os.path.join(B, LAUNCHER), os.path.join(game, LAUNCHER))
-        ok = _equal_trees(os.path.join(B, 'bin'), os.path.join(game, 'bin')) and filecmp.cmp(os.path.join(B, LAUNCHER), os.path.join(game, LAUNCHER), shallow=False)
-        say('ROLLED BACK, nothing changed' if ok else 'ROLLBACK DIFFERS: restore %s by hand' % B)
+        say('STOP: %s - rolling back' % why)
+        for k, f in reversed(journal):
+            t = os.path.join(G, f)
+            if os.path.exists(t):                     # what this install put there: to <backup>\failed (moved, not deleted)
+                q = os.path.join(FL, f)
+                os.makedirs(os.path.dirname(q), exist_ok=True)
+                os.replace(t, q)
+            if k == 'moved':
+                os.makedirs(os.path.dirname(t), exist_ok=True)
+                os.replace(os.path.join(MV, f), t)
+        bad = [f for f, h in touched.items() if not os.path.exists(os.path.join(G, f)) or _md5(os.path.join(G, f)) != h] \
+            + [f for k, f in journal if k == 'added' and os.path.exists(os.path.join(G, f))]
+        say('ROLLED BACK, nothing changed' if not bad else 'ROLLBACK INCOMPLETE: %s' % bad[:10])
         return 1
 
+    # 5. move, copy, compare
     try:
-        shutil.copy2(os.path.join(pkg, LAUNCHER), os.path.join(game, LAUNCHER))
+        for f in away:
+            q = os.path.join(MV, f)
+            os.makedirs(os.path.dirname(q), exist_ok=True)
+            os.replace(os.path.join(G, f), q)
+            journal.append(('moved', f))
         n = 0
-        for r in _files(os.path.join(pkg, 'bin')):
-            dst = os.path.join(game, 'bin', r)
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copy2(os.path.join(pkg, 'bin', r), dst)
+        for k, f in plan:
+            t = os.path.join(G, f)
+            if k == 'replace':
+                q = os.path.join(MV, f)
+                os.makedirs(os.path.dirname(q), exist_ok=True)
+                os.replace(t, q)
+                journal.append(('moved', f))
+            os.makedirs(os.path.dirname(t), exist_ok=True)
+            if k == 'add':
+                journal.append(('added', f))
+            shutil.copy2(os.path.join(pkg, f), t)
             n += 1
-            if fault == 'copy' and n == 3:
-                raise OSError('BSPX_INSTALL_FAULT=copy (simulated)')
-    except OSError as e:
-        return rollback('%s' % e)
-    if fault == 'compare':
-        with open(os.path.join(game, 'bin', 'build.txt'), 'ab') as h:
-            h.write(b' simulated damage')
-    diff = _same_tree(os.path.join(pkg, 'bin'), os.path.join(game, 'bin'))
-    if not filecmp.cmp(os.path.join(pkg, LAUNCHER), os.path.join(game, LAUNCHER), shallow=False):
-        diff.append('..\\' + LAUNCHER)
-    if diff:
-        for d in diff[:5]:
-            say('  differs after copy: %s' % d)
-        return rollback('files differ after copy')
-    say('copied %d files of bin\\ + launcher, all equal to the package' % n)
-
-    # the help file: README.txt from B10.7 on (HUONG_DAN.txt before); a stale one of the other name goes into the backup
-    if os.path.isfile(os.path.join(pkg, 'README.txt')):
-        shutil.copy2(os.path.join(pkg, 'README.txt'), os.path.join(game, 'README.txt'))
-        if os.path.isfile(os.path.join(game, 'HUONG_DAN.txt')):
-            os.replace(os.path.join(game, 'HUONG_DAN.txt'), _free_name(os.path.join(B, 'HUONG_DAN.removed.txt')))
-    elif os.path.isfile(os.path.join(pkg, 'HUONG_DAN.txt')):
-        shutil.copy2(os.path.join(pkg, 'HUONG_DAN.txt'), os.path.join(game, 'HUONG_DAN.txt'))
+            if fault == 'at:' + f or (fault == 'copy' and n == 3):
+                raise OSError('simulated failure (BSPX_INSTALL_FAULT=%s)' % fault)
+        if fault == 'compare' and plan:
+            with open(os.path.join(G, plan[0][1]), 'ab') as h:
+                h.write(b' simulated damage')
+        diff = [f for k, f in plan if not _same(os.path.join(pkg, f), os.path.join(G, f))]
+        if diff:
+            return rollback('files differ after copy: %s' % diff[:5])
+        if _layout(G) != new:
+            return rollback('layout after install is %s, not %s' % (_layout(G), new))
+    except Exception as e:
+        return rollback('%s: %s' % (type(e).__name__, e))
+    say('copied %d files, all equal to the package' % n)
 
     # 6. saves and boot.ini unchanged
-    saves_ok = _hashes(os.path.join(game, 'user')) == user_before
-    with open(os.path.join(game, 'boot.ini'), 'rb') as h:
-        bootini_ok = h.read() == bootini_before
-    say('SAVES_UNCHANGED' if saves_ok else 'WARNING: user\\ changed during the install (backup: %s)' % os.path.join(B, 'user'))
-    say('BOOT_INI_UNCHANGED' if bootini_ok else 'WARNING: boot.ini changed during the install (backup: %s)' % os.path.join(B, 'boot.ini'))
-    for l in bootini_before.decode('latin-1').splitlines():
-        if 'less_draws' in l:
-            say('  boot.ini: %s' % l.strip())
+    saves_ok = (_hashes(os.path.join(G, 'user')) if os.path.isdir(os.path.join(G, 'user')) else {}) == user0
+    say('SAVES_UNCHANGED' if saves_ok else 'WARNING: user\\ CHANGED during the install (backup: %s)' % os.path.join(B, 'user'))
+    bootini_ok = not os.path.exists(os.path.join(B, 'boot.ini')) or _same(os.path.join(B, 'boot.ini'), os.path.join(G, 'boot.ini'))
+    if not bootini_ok:
+        say('boot.ini CHANGED (backup: %s)' % os.path.join(B, 'boot.ini'))
+    if 'README.txt' in pkgfiles and os.path.exists(os.path.join(G, 'HUONG_DAN.txt')):   # a stale help file of the old name: moved to the backup
+        os.replace(os.path.join(G, 'HUONG_DAN.txt'), os.path.join(MV, 'HUONG_DAN.txt'))
 
     # 7. build name, logs
-    with open(os.path.join(game, 'bin', 'build.txt'), 'w', encoding='utf-8', newline='') as h:
+    with open(os.path.join(G, 'bin', 'build.txt'), 'w', newline='') as h:
         h.write(name)
-    with open(os.path.join(game, 'bin', 'boot.exe'), 'rb') as h:
+    with open(os.path.join(G, LAUNCHER if new == 'g6' else os.path.join('bin', 'boot.exe')), 'rb') as h:
         sha = hashlib.sha256(h.read()).hexdigest()[:12]
-    rel = os.path.basename(B)
-    line = '%s %s %s (boot.exe %s) -> out\\game. %s Lùi: _backup_game64\\%s.' % (D, H, name, sha, note, rel)
+    bk = os.path.basename(B)
+    line = '%s %s %s (%s layout, boot.exe %s) -> out\\game. %s L\u00f9i: _backup_game64\\%s.\n' % (D, H, name, new, sha, note, bk)
     for f in S['logs']:
-        os.makedirs(os.path.dirname(f), exist_ok=True)
-        with open(f, 'a', encoding='utf-8', newline='\n') as h:
-            h.write(line + '\n')
+        if os.path.isdir(os.path.dirname(f)) or not real:
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            with open(f, 'a', encoding='utf-8', newline='') as h:
+                h.write(line)
     os.makedirs(os.path.dirname(S['coordinator']), exist_ok=True)
-    with open(S['coordinator'], 'a', encoding='utf-8', newline='\n') as h:
-        h.write('- %s CÀI %s (boot.exe %s). %s Lùi: %s.\n' % (H, name, sha, note, rel))
-    say('installed %s %s, backup %s' % (name, sha, B))
+    with open(S['coordinator'], 'a', encoding='utf-8', newline='') as h:
+        h.write('- %s C\u00c0I %s (%s layout, boot.exe %s). %s L\u00f9i: %s.\n' % (H, name, new, sha, note, bk))
+    say('installed %s (%s layout) %s, backup %s' % (name, new, sha, B))
     return 0 if saves_ok and bootini_ok else 4

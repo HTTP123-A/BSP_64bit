@@ -66,10 +66,10 @@ void PointsArray_PushBack(PointsArray* self, Vec3* to) {
 }
 
 x32::Rep rows[] = {
-    {0x74BC50, "auto_ships", "function_74BC50", GAME_MEMBER(function_74BC50)},
-    {0x74CD30, "auto_ships", "UnitInstance_AddDamageParentAware", GAME_MEMBER(UnitInstance_AddDamageParentAware)},
-    {0x74D190, "auto_ships", "PointsArray_ReserveCapacity", GAME_MEMBER(PointsArray_ReserveCapacity)},
-    {0x74D450, "auto_ships", "PointsArray_PushBack", GAME_MEMBER(PointsArray_PushBack)},
+    {EXE_ROW(fn::ships::function_74BC50), "auto_ships", "function_74BC50", GAME_MEMBER(function_74BC50)},
+    {EXE_ROW(fn::ships::UnitInstance_AddDamageParentAware), "auto_ships", "UnitInstance_AddDamageParentAware", GAME_MEMBER(UnitInstance_AddDamageParentAware)},
+    {EXE_ROW(fn::other::BSP_PointsArray_ReserveCapacity), "auto_ships", "PointsArray_ReserveCapacity", GAME_MEMBER(PointsArray_ReserveCapacity)},
+    {EXE_ROW(fn::other::BSP_PointsArray_PushBack_0074d450), "auto_ships", "PointsArray_PushBack", GAME_MEMBER(PointsArray_PushBack)},
 };
 extern "C" const x32::Fn k3a_0074D190 = GAME_MEMBER(PointsArray_ReserveCapacity); extern "C" void k3_0074D190(x32::Cpu& c) { k3a_0074D190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0074D450 = GAME_MEMBER(PointsArray_PushBack); extern "C" void k3_0074D450(x32::Cpu& c) { k3a_0074D450(c); }   // K3 direct target

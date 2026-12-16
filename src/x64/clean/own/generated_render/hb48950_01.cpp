@@ -9,7 +9,7 @@ void HardwareVertexLayout_DestroyFourDeclarationRecords(HardwareVertexLayout* se
 }
 
 x32::Rep rows[] = {
-    {0xB48950, "auto_render", "HardwareVertexLayout_DestroyFourDeclarationRecords", GAME_MEMBER(HardwareVertexLayout_DestroyFourDeclarationRecords)},
+    {EXE_ROW(fn::render::HardwareVertexLayout_DestroyFourDeclarationRecor), "auto_render", "HardwareVertexLayout_DestroyFourDeclarationRecords", GAME_MEMBER(HardwareVertexLayout_DestroyFourDeclarationRecords)},
 };
 const bool installed = install(rows);
 }  // namespace

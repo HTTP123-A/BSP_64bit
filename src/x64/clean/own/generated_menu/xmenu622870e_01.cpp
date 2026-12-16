@@ -82,7 +82,7 @@ void function_623FA0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -97,7 +97,7 @@ void function_624010() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -152,18 +152,18 @@ void function_625A00(Object_10* self) {
 }
 
 x32::Rep rows[] = {
-    {0x622870, "auto_menu", "RewardsRecord10_CopyConstruct", GAME_MEMBER(RewardsRecord10_CopyConstruct)},
-    {0x622E30, "auto_menu", "RewardsScreen_StepPage", GAME_MEMBER(RewardsScreen_StepPage)},
-    {0x6230B0, "auto_menu", "function_6230B0", GAME_CDECL(function_6230B0)},
-    {0x623130, "auto_menu", "function_623130", GAME_CDECL(function_623130)},
-    {0x623FA0, "auto_menu", "function_623FA0", GAME_STDCALL(function_623FA0)},
-    {0x624010, "auto_menu", "function_624010", GAME_STDCALL(function_624010)},
-    {0x6242D0, "auto_menu", "function_6242D0", GAME_CDECL(function_6242D0)},
-    {0x625340, "auto_menu", "function_625340", GAME_MEMBER(function_625340)},
-    {0x6253E0, "auto_menu", "function_6253E0", GAME_MEMBER(function_6253E0)},
-    {0x6255E0, "auto_menu", "function_6255E0", GAME_STDCALL(function_6255E0)},
-    {0x625980, "auto_menu", "function_625980", GAME_MEMBER(function_625980)},
-    {0x625A00, "auto_menu", "function_625A00", GAME_MEMBER(function_625A00)},
+    {EXE_ROW(fn::other::BSP_RewardsRecord10_CopyConstruct), "auto_menu", "RewardsRecord10_CopyConstruct", GAME_MEMBER(RewardsRecord10_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_StepPage), "auto_menu", "RewardsScreen_StepPage", GAME_MEMBER(RewardsScreen_StepPage)},
+    {EXE_ROW(fn::menu::fn_6230B0), "auto_menu", "function_6230B0", GAME_CDECL(function_6230B0)},
+    {EXE_ROW(fn::menu::fn_623130), "auto_menu", "function_623130", GAME_CDECL(function_623130)},
+    {EXE_ROW(fn::menu::fn_623FA0), "auto_menu", "function_623FA0", GAME_STDCALL(function_623FA0)},
+    {EXE_ROW(fn::menu::fn_624010), "auto_menu", "function_624010", GAME_STDCALL(function_624010)},
+    {EXE_ROW(fn::menu::fn_6242D0), "auto_menu", "function_6242D0", GAME_CDECL(function_6242D0)},
+    {EXE_ROW(fn::menu::fn_625340), "auto_menu", "function_625340", GAME_MEMBER(function_625340)},
+    {EXE_ROW(fn::menu::fn_6253E0), "auto_menu", "function_6253E0", GAME_MEMBER(function_6253E0)},
+    {EXE_ROW(fn::menu::fn_6255E0), "auto_menu", "function_6255E0", GAME_STDCALL(function_6255E0)},
+    {EXE_ROW(fn::menu::fn_625980), "auto_menu", "function_625980", GAME_MEMBER(function_625980)},
+    {EXE_ROW(fn::menu::fn_625A00), "auto_menu", "function_625A00", GAME_MEMBER(function_625A00)},
 };
 extern "C" const x32::Fn k3a_00622870 = GAME_MEMBER(RewardsRecord10_CopyConstruct); extern "C" void k3_00622870(x32::Cpu& c) { k3a_00622870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00622E30 = GAME_MEMBER(RewardsScreen_StepPage); extern "C" void k3_00622E30(x32::Cpu& c) { k3a_00622E30(c); }   // K3 direct target

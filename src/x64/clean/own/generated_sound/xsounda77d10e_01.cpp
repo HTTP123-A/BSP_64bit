@@ -45,9 +45,9 @@ void StreamedDialogLogical_Destroy(StreamedDialogLogical* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA77D10, "auto_sound", "StreamedDialogPhysicalPair_Destroy", GAME_MEMBER(StreamedDialogPhysicalPair_Destroy)},
-    {0xA77DD0, "auto_sound", "StreamedDialogConfiguration_Destroy", GAME_MEMBER(StreamedDialogConfiguration_Destroy)},
-    {0xA780B0, "auto_sound", "StreamedDialogLogical_Destroy", GAME_MEMBER(StreamedDialogLogical_Destroy)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogPhysicalPair_Destroy), "auto_sound", "StreamedDialogPhysicalPair_Destroy", GAME_MEMBER(StreamedDialogPhysicalPair_Destroy)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogConfiguration_Destroy), "auto_sound", "StreamedDialogConfiguration_Destroy", GAME_MEMBER(StreamedDialogConfiguration_Destroy)},
+    {EXE_ROW(fn::sound::StreamedDialogLogical_Destroy), "auto_sound", "StreamedDialogLogical_Destroy", GAME_MEMBER(StreamedDialogLogical_Destroy)},
 };
 extern "C" const x32::Fn k3a_00A77DD0 = GAME_MEMBER(StreamedDialogConfiguration_Destroy); extern "C" void k3_00A77DD0(x32::Cpu& c) { k3a_00A77DD0(c); }   // K3 direct target
 const bool installed = install(rows);

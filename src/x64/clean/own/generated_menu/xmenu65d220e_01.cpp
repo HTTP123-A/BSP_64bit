@@ -430,17 +430,17 @@ void* function_667E30(Object_28* self, u32* key) {
 }
 
 x32::Rep rows[] = {
-    {0x65E870, "auto_menu", "HudRadialIcon_SetLargeIconAlpha", GAME_STDCALL(HudRadialIcon_SetLargeIconAlpha)},
-    {0x65EE90, "auto_menu", "HudSupportManagerScreen_SyncCatalogCursor", GAME_MEMBER(HudSupportManagerScreen_SyncCatalogCursor)},
-    {0x65FBF0, "auto_menu", "HudSupportManagerScreen_UpdateSlotHighlights", GAME_MEMBER(HudSupportManagerScreen_UpdateSlotHighlights)},
-    {0x661240, "auto_menu", "HudSupportManagerScreen_BeginScrollBack", GAME_MEMBER(HudSupportManagerScreen_BeginScrollBack)},
-    {0x6619E0, "auto_menu", "HudSupportManagerScreen_LayoutScrollRows", GAME_MEMBER(HudSupportManagerScreen_LayoutScrollRows)},
-    {0x662020, "auto_menu", "HudSupportManager_HighlightLoadout", GAME_MEMBER(HudSupportManager_HighlightLoadout)},
-    {0x665D20, "auto_menu", "function_665D20", GAME_MEMBER(function_665D20)},
-    {0x667C90, "auto_menu", "function_667C90", GAME_MEMBER(function_667C90)},
-    {0x667D30, "auto_menu", "function_667D30", GAME_MEMBER(function_667D30)},
-    {0x667D60, "auto_menu", "function_667D60", GAME_MEMBER(function_667D60)},
-    {0x667E30, "auto_menu", "function_667E30", GAME_MEMBER(function_667E30)},
+    {EXE_ROW(fn::hud::BSP_HudRadialIcon_SetLargeIconAlpha), "auto_menu", "HudRadialIcon_SetLargeIconAlpha", GAME_STDCALL(HudRadialIcon_SetLargeIconAlpha)},
+    {EXE_ROW(fn::menu::HudSupportManagerScreen_SyncCatalogCursor), "auto_menu", "HudSupportManagerScreen_SyncCatalogCursor", GAME_MEMBER(HudSupportManagerScreen_SyncCatalogCursor)},
+    {EXE_ROW(fn::render::BSP_HudSupportManagerScreen_UpdateSlotHighlights), "auto_menu", "HudSupportManagerScreen_UpdateSlotHighlights", GAME_MEMBER(HudSupportManagerScreen_UpdateSlotHighlights)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_BeginScrollBack), "auto_menu", "HudSupportManagerScreen_BeginScrollBack", GAME_MEMBER(HudSupportManagerScreen_BeginScrollBack)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_LayoutScrollRows), "auto_menu", "HudSupportManagerScreen_LayoutScrollRows", GAME_MEMBER(HudSupportManagerScreen_LayoutScrollRows)},
+    {EXE_ROW(fn::render::BSP_HudSupportManager_HighlightLoadout), "auto_menu", "HudSupportManager_HighlightLoadout", GAME_MEMBER(HudSupportManager_HighlightLoadout)},
+    {EXE_ROW(fn::menu::fn_665D20), "auto_menu", "function_665D20", GAME_MEMBER(function_665D20)},
+    {EXE_ROW(fn::menu::fn_667C90), "auto_menu", "function_667C90", GAME_MEMBER(function_667C90)},
+    {EXE_ROW(fn::menu::fn_667D30), "auto_menu", "function_667D30", GAME_MEMBER(function_667D30)},
+    {EXE_ROW(fn::menu::fn_667D60), "auto_menu", "function_667D60", GAME_MEMBER(function_667D60)},
+    {EXE_ROW(fn::menu::function_667E30), "auto_menu", "function_667E30", GAME_MEMBER(function_667E30)},
 };
 extern "C" const x32::Fn k3a_0065E870 = GAME_STDCALL(HudRadialIcon_SetLargeIconAlpha); extern "C" void k3_0065E870(x32::Cpu& c) { k3a_0065E870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006619E0 = GAME_MEMBER(HudSupportManagerScreen_LayoutScrollRows); extern "C" void k3_006619E0(x32::Cpu& c) { k3a_006619E0(c); }   // K3 direct target

@@ -27,9 +27,9 @@ void LuaStateOwner_DoBuffer(LuaStateOwner* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xB65E20, "auto_script", "LuaStateOwner_ConstructBorrowedWithDoFile", GAME_MEMBER(LuaStateOwner_ConstructBorrowedWithDoFile)},
-    {0xB65E80, "auto_script", "LuaStateOwner_Close", GAME_MEMBER(LuaStateOwner_Close)},
-    {0xB65EC0, "auto_script", "LuaStateOwner_DoBuffer", GAME_MEMBER(LuaStateOwner_DoBuffer)},
+    {EXE_ROW(fn::script::BSP_LuaStateOwner_ConstructBorrowedWithDoFile), "auto_script", "LuaStateOwner_ConstructBorrowedWithDoFile", GAME_MEMBER(LuaStateOwner_ConstructBorrowedWithDoFile)},
+    {EXE_ROW(fn::mission::closeScripts), "auto_script", "LuaStateOwner_Close", GAME_MEMBER(LuaStateOwner_Close)},
+    {EXE_ROW(fn::script::BSP_LuaStateOwner_DoBuffer), "auto_script", "LuaStateOwner_DoBuffer", GAME_MEMBER(LuaStateOwner_DoBuffer)},
 };
 extern "C" const x32::Fn k3a_00B65E20 = GAME_MEMBER(LuaStateOwner_ConstructBorrowedWithDoFile); extern "C" void k3_00B65E20(x32::Cpu& c) { k3a_00B65E20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B65E80 = GAME_MEMBER(LuaStateOwner_Close); extern "C" void k3_00B65E80(x32::Cpu& c) { k3a_00B65E80(c); }   // K3 direct target

@@ -76,12 +76,12 @@ void named_row_fill(Object_8* object, Object_8* object2, Object_9* object3) {
 }
 
 x32::Rep rows[] = {
-    {0x939F20, "auto_ships", "UnitController_ConstructVariantC", GAME_MEMBER(UnitController_ConstructVariantC)},
-    {0x939F40, "auto_ships", "UnitController_ConstructVariantD", GAME_MEMBER(UnitController_ConstructVariantD)},
-    {0x93A8B0, "auto_ships", "named_row_find", GAME_REGISTERS(named_row_find)},
-    {0x93A9E0, "auto_ships", "named_row_find_iterator", GAME_REGISTERS(named_row_find_iterator)},
-    {0x93AD30, "auto_ships", "named_row_copy_construct", GAME_MEMBER(named_row_copy_construct)},
-    {0x93AD90, "auto_ships", "named_row_fill", GAME_CDECL(named_row_fill)},
+    {EXE_ROW(fn::unitLife::submarineBody), "auto_ships", "UnitController_ConstructVariantC", GAME_MEMBER(UnitController_ConstructVariantC)},
+    {EXE_ROW(fn::unitLife::landingShipBody), "auto_ships", "UnitController_ConstructVariantD", GAME_MEMBER(UnitController_ConstructVariantD)},
+    {EXE_ROW(fn::other::named_row_find_0093a8b0), "auto_ships", "named_row_find", GAME_REGISTERS(named_row_find)},
+    {EXE_ROW(fn::other::named_row_find_iterator_0093a9e0), "auto_ships", "named_row_find_iterator", GAME_REGISTERS(named_row_find_iterator)},
+    {EXE_ROW(fn::other::named_row_copy_construct_0093ad30), "auto_ships", "named_row_copy_construct", GAME_MEMBER(named_row_copy_construct)},
+    {EXE_ROW(fn::other::named_row_fill_0093ad90), "auto_ships", "named_row_fill", GAME_CDECL(named_row_fill)},
 };
 extern "C" const x32::Fn k3a_0093A8B0 = GAME_REGISTERS(named_row_find); extern "C" void k3_0093A8B0(x32::Cpu& c) { k3a_0093A8B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093A9E0 = GAME_REGISTERS(named_row_find_iterator); extern "C" void k3_0093A9E0(x32::Cpu& c) { k3a_0093A9E0(c); }   // K3 direct target

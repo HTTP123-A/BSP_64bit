@@ -7,6 +7,6 @@
 namespace game::xscript839ce0e {
 
 namespace exe {
-inline s32 SettingsRecord30_Assign(Word self, Word a1) { return callVia<s32>(k3_00839490, 0x839490, self, {a1}); }
+inline s32 SettingsRecord30_Assign(Word self, Word a1) { return callVia<s32>(k3_00839490, game::exe::fn::other::BSP_SettingsRecord30_Assign, self, {a1}); }
 }
 }

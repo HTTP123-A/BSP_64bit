@@ -17,7 +17,7 @@ void DialogChannelRecords_Resize(DialogChannelRecords* self, s32 count) {
 }
 
 x32::Rep rows[] = {
-    {0xA78EC0, "auto_scene", "DialogChannelRecords_Resize", GAME_MEMBER(DialogChannelRecords_Resize)},
+    {EXE_ROW(fn::other::BSP_DialogChannelRecords_Resize), "auto_scene", "DialogChannelRecords_Resize", GAME_MEMBER(DialogChannelRecords_Resize)},
 };
 const bool installed = install(rows);
 }  // namespace

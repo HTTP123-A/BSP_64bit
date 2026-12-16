@@ -4,31 +4,26 @@
 namespace menu {
 namespace {
 constexpr char kModule[] = "menu_widget_models";
-namespace fn {
-constexpr u32 kAllocateNode = 0xB74EB0, kConstructNode = 0xB75030, kAllocateMesh = 0xB73B60, kConstructMesh = 0xB73D70, kSetMesh = 0xB75170, kCreateSection = 0x533FA0, kAppendSection = 0xB73C60;
-constexpr u32 kCreateMaterial = 0x535320, kSetMaterial = 0xB864C0, kSetOwner = 0xB18A40, kSetVertices = 0xB73BB0, kRebuildLayout = 0xB865A0, kSetParent = 0xB6E680, kLeaveScene = 0xB6D890, kSetVisibility = 0xB6DA70;
-constexpr u32 kResources = 0x4C1400, kLoadResource = 0xB80D70, kSetUpModel = 0xACC8A0;
-}  // namespace fn
 void drop(void* counted) { Counted<CountedObject> last; setRef(last, static_cast<CountedObject*>(counted)); last.set(nullptr); }          // gives up a reference that a function of the game left with us
 
 void* makeNode(const char* name) {
-    void* node = call<void*>(fn::kAllocateNode, 0x184);
-    if (node) { const OwnedString text(name); node = call<void*>(fn::kConstructNode, node, {&text}); }
+    void* node = call<void*>(exe::fn::menu::allocateNode, 0x184);
+    if (node) { const OwnedString text(name); node = call<void*>(exe::fn::effects::generatedModel, node, {&text}); }
     if (node) field<u32>(node, 0x138) &= ~3u;
     return node;
 }
 void* makeMesh(void* node) {
-    void* mesh = call<void*>(fn::kAllocateMesh, 0xBC);
-    if (mesh) mesh = call<void*>(fn::kConstructMesh, mesh);
-    call(fn::kSetMesh, node, {0, mesh, -1.0f, -1.0f});
+    void* mesh = call<void*>(exe::fn::menu::allocateMesh, 0xBC);
+    if (mesh) mesh = call<void*>(exe::fn::menu::constructMesh, mesh);
+    call(exe::fn::menu::setMesh, node, {0, mesh, -1.0f, -1.0f});
     return mesh;
 }
-void* makeMaterial(const char* file) { const OwnedString text(file); return call<void*>(fn::kCreateMaterial, &text); }
+void* makeMaterial(const char* file) { const OwnedString text(file); return call<void*>(exe::fn::menu::createMaterial, &text); }
 void addTextSection(void* mesh) {
-    void* section = call<void*>(fn::kCreateSection, 0);
-    call(fn::kAppendSection, mesh, {section});
+    void* section = call<void*>(exe::fn::menu::createSection, 0);
+    call(exe::fn::menu::appendSection, mesh, {section});
     void* material = makeMaterial("guidefault.mshd");
-    call(fn::kSetMaterial, section, {material});
+    call(exe::fn::section::setMaterial, section, {material});
     drop(section);
     drop(material);
 }
@@ -40,12 +35,12 @@ void ensureSections(TextWidget* w) {
         drop(mesh);
     }
     if (!w->node) return;
-    if (call(kHasGeometry, w->node)) {
+    if (call(exe::fn::menu::hasGeometry, w->node)) {
         void* mesh = geometryOf(w);
-        if (!call(kElements, mesh)) addTextSection(mesh);
+        if (!call(exe::fn::menu::elements, mesh)) addTextSection(mesh);
     }
-    call(fn::kSetParent, w->shadow, {w->hasShadow ? w->node.address : 0});
-    if (!w->hasShadow) call(fn::kLeaveScene, w->shadow, {0});
+    call(exe::fn::node::putBelow, w->shadow, {w->hasShadow ? w->node.address : 0});
+    if (!w->hasShadow) call(exe::fn::ship::initModel, w->shadow, {0});
 }
 
 struct Section { u32 table, users, kind, first, vertices, unknown14, triangles; };
@@ -53,26 +48,26 @@ void ensureCursor(TextWidget* w) {                                        // a s
     if (w->cursor) return;
     void* cursor = makeNode("gui_cursor");
     setRef(w->cursor, cursor);
-    call(fn::kSetParent, cursor, {w->node});
+    call(exe::fn::node::putBelow, cursor, {w->node});
     alignas(16) const float inFront[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -1, 1};
     callVirtual(cursor, 14, {inFront});
-    call(fn::kSetVisibility, cursor, {0.0f, 0});
+    call(exe::fn::node::setVisibility, cursor, {0.0f, 0});
     void* mesh = makeMesh(cursor);
-    void* device = object<void>(0xF8D394);
+    void* device = object<void>(::game::exe::var::mission::renderer);
     void* format;
     { const OwnedString name("simplecolor.mvfm"); format = callVirtual<void*>(device, 14, {&name}); }
     void* vertices = callVirtual<void*>(device, 23, {4, 1, format});
-    call(fn::kSetVertices, mesh, {0, vertices});
+    call(exe::fn::menu::setCorners, mesh, {0, vertices});
     drop(format);
     drop(vertices);
-    auto* section = call<Section*>(fn::kCreateSection, 0);
+    auto* section = call<Section*>(exe::fn::menu::createSection, 0);
     section->kind = 5; section->first = 0; section->vertices = 4; section->unknown14 = 0; section->triangles = 2;
     void* material = makeMaterial("GuiCursor.mshd");
-    call(fn::kSetOwner, material, {w, 1});
-    call(fn::kSetMaterial, section, {material});
+    call(exe::fn::menu::setOwner, material, {w, 1});
+    call(exe::fn::section::setMaterial, section, {material});
     drop(material);
-    call(fn::kRebuildLayout, section, {mesh});
-    call(fn::kAppendSection, mesh, {section});
+    call(exe::fn::menu::rebuildLayout, section, {mesh});
+    call(exe::fn::menu::appendSection, mesh, {section});
     drop(section);
     drop(mesh);
 }
@@ -82,15 +77,15 @@ bool loadModel(ModelWidget* w, const String* file) {
     w->model.address = 0;
     if (&w->file != file) w->file.assign(file->view());
     if (file->isEmpty()) return false;
-    void* resource = call<void*>(fn::kLoadResource, call<void*>(fn::kResources, 0), {file});
+    void* resource = call<void*>(exe::fn::effects::loadDefaultResource, call<void*>(exe::fn::effects::resources, 0), {file});
     if (!resource) return false;
     setRef(w->resource, callVirtual<CountedObject*>(resource, 2, {6, 1.0f}));
     drop(resource);
     if (!w->resource) return false;
     w->model = field<Ref<void>>(w->resource.get(), 0xC);
     if (!w->model) return false;
-    call(fn::kSetParent, w->model, {w->node});
-    call(fn::kSetUpModel, w, {w->node});
+    call(exe::fn::node::putBelow, w->model, {w->node});
+    call(exe::fn::menu::setUpModel, w, {w->node});
     return true;
 }
 
@@ -100,8 +95,8 @@ void closePart(void* reader) { callVirtual(reader, 2); }
 struct FrameProperties : Widget { GAP(EC, 100); u8 hasTexture; GAP(101, 104); String shader; Vec2 border, corner; };
 AT_OFFSET(FrameProperties, shader, 0x104);
 void readFrame(FrameProperties* w, void* reader) {
-    call(kReadWidget, w, {reader});
-    const Property nothing(kTextProperty, calls::kEmptyText);
+    call(exe::fn::menu::readWidget, w, {reader});
+    const Property nothing(kTextProperty, exe::var::strings::empty);
     readProperty(reader, "HasTexture", Property::at(kYesNoProperty, &w->hasTexture), {kYesNoProperty, 1});
     readProperty(reader, "ShaderName", Property::at(kTextProperty, &w->shader), nothing);
     const Vec2 border{0.058333f, 0.058333f}, corner{0.077777f, 0.077777f};

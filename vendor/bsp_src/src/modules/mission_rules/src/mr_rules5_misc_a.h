@@ -14,52 +14,52 @@
 namespace mr {
 
 // ------------------------------------------------------------------ exe addresses (capstone / PE)
-constexpr u32 MA_VARIANT_VT = 0xD0E6F4;     // MissionLuaVariant vtable
-constexpr u32 MA_S_EMPTY = 0xF87904;        // "" used when a NativeString ptr is null
-constexpr u32 MA_S_EMPTY2 = 0xCE3A0C;       // "" (DialogChannelRecord ctor)
-constexpr u32 MA_ALLOC_LINK = 0x6EDEA0;     // MissionLuaVariant_AllocateLinkRecord (map head), ret 0 -> eax
-constexpr u32 MA_TREE_ERASE = 0x6EE960;     // std::_Tree erase(out, first{c,n}, last{c,n}), ret 14h
-constexpr u32 MA_TREE_COPY = 0x781890;      // map copy from src, ret 4
-constexpr u32 MA_SCOPE_IDX = 0x803750;      // ReconTableScope_ConstructIndexed(table, index), ret 8
-constexpr u32 MA_SCOPE_NAME = 0x8037D0;     // ReconTableScope_ConstructNamed(table, name), ret 8
-constexpr u32 MA_ADVANCE = 0x6EDA20;        // MissionLuaVariant_AdvancePair (map iterator ++), ecx = &it, ret 0
-constexpr u32 MA_SETTOP = 0xA673E0;         // lua_settop fastcall (ecx = L, edx = -2), ret 0
-constexpr u32 MA_COPYNAME = 0x781540;       // key CopyName(NativeString* out) -> out, ret 4
-constexpr u32 MA_SET_NS = 0x6B8320;         // LuaTable_SetNumberString(float key, char* v), ret 8
-constexpr u32 MA_SET_SS = 0x6B8360;         // LuaTable_SetStringString(char* key, char* v), ret 8
-constexpr u32 MA_SET_NN = 0x6B82A0;         // LuaTable_SetNumberNumber(float key, float v), ret 8
-constexpr u32 MA_SET_SN = 0x6B8260;         // LuaTable_SetStringNumber(char* key, float v), ret 8
-constexpr u32 MA_MSG_BASE = 0x75B430;       // SessionMessage_ConstructBase(type), ret 4
-constexpr u32 MA_POSMSG_VT = 0xD02F24;      // position message vtable
-constexpr u32 MA_RACE_FIRST = 0xF87464;     // vector<RaceRecord*> {F87460 obj: +4 first, +8 last}
-constexpr u32 MA_RACE_LAST = 0xF87468;
-constexpr u32 MA_RACE_VEC = 0xF87460;
-constexpr u32 MA_RACE_RESIZE = 0x800090;    // RacePointerTable_Resize(n, fill), ret 8
-constexpr u32 MA_RACE_VT = 0xD08D20;        // RaceRecord vtable (+4 Load(LuaObject*))
-constexpr u32 MA_S_RACE_FILE = 0xD08D34;    // script name (0x1C chars + NUL)
-constexpr u32 MA_S_RACE_TABLE = 0xD08D2C;   // global table name
-constexpr u32 MA_STRICMP = 0xBF7FBF;        // _stricmp (cdecl)
-constexpr u32 MA_LSO_CTOR = 0xB66BD0;       // LuaStateOwner_Construct, ret 0
-constexpr u32 MA_LSO_OPEN = 0xB6A020;       // LuaStateOwner_Open(1), ret 4
-constexpr u32 MA_LSO_RUN = 0xB69D40;        // LuaStateOwner_RunScriptWithOverrides(NativeString*, 0), ret 8
-constexpr u32 MA_LSO_GLOBALS = 0xB67980;    // LuaStateOwner_GetGlobals(out), ret 4
-constexpr u32 MA_LSO_CLOSE = 0xB669A0;      // LuaStateOwner dtor, ret 0
-constexpr u32 MA_LO_BYNAME = 0xB67800;      // LuaObject_GetByName(out, name), ret 8
-constexpr u32 MA_LO_CTOR = 0xB65F50;        // LuaObject_Construct, ret 0
-constexpr u32 MA_LO_FIRST = 0xB67080;       // LuaObject_IterateFirst(key, value), ret 8
-constexpr u32 MA_LO_NEXT = 0xB67190;        // LuaObject_IterateNext(key, value), ret 8
-constexpr u32 MA_LO_UNBOUND = 0xB66420;     // LuaObject_IsUnbound(key) -> al, ret 4
-constexpr u32 MA_LO_GETINT = 0xB66290;      // LuaObject_GetInteger -> eax, ret 0
-constexpr u32 MA_LO_DTOR = 0xB67700;        // LuaObject_Destruct, ret 0
-constexpr u32 MA_IAT_DEC = 0xCE2220;        // [IAT] InterlockedDecrement (stdcall)
-constexpr u32 MA_CREC_DTOR = 0x41E7A0;      // CountedRecord_Destruct (element 30h), ret 0
-constexpr u32 MA_EH_VEC_DTOR = 0xBF7C6E;    // `eh vector destructor iterator'(p, size, count, dtor), ret 10h
-constexpr u32 MA_PTRARR_RESIZE = 0x41F370;  // CountedPtrArray_Resize(n), ret 4
-constexpr u32 MA_FREE2 = 0xBF6989;          // free thunk (jmp BF65AC), cdecl - called through its own address
-constexpr u32 MA_DESTROY_RANGE = 0x421470;  // ecx = first, edx = last, (vec*, owner), ret 8
-constexpr u32 MA_GS_RELEASE_INPUT = 0x8D4950;   // GameSettings_ReleaseInputSettings, ret 0
-constexpr u32 MA_STRVEC_RESIZE = 0x427110;  // NativeStringVector_Resize(n), ret 4
-constexpr u32 MA_GAMESETTINGS = 0xF88980;   // static GameSettings (ecx of CDEEC0)
+constexpr u32 MA_VARIANT_VT = ::game::exe::var::rdata::rdata_D0E6F4;     // MissionLuaVariant vtable
+constexpr u32 MA_S_EMPTY = ::game::exe::var::data::data_F87904;        // "" used when a NativeString ptr is null
+constexpr u32 MA_S_EMPTY2 = ::game::exe::var::strings::empty;       // "" (DialogChannelRecord ctor)
+constexpr u32 MA_ALLOC_LINK = ::game::exe::fn::script::BSP_MissionLuaVariant_AllocateLinkRecord;     // MissionLuaVariant_AllocateLinkRecord (map head), ret 0 -> eax
+constexpr u32 MA_TREE_ERASE = ::game::exe::fn::other::fn_6EE960;     // std::_Tree erase(out, first{c,n}, last{c,n}), ret 14h
+constexpr u32 MA_TREE_COPY = ::game::exe::fn::other::fn_781890;      // map copy from src, ret 4
+constexpr u32 MA_SCOPE_IDX = ::game::exe::fn::other::BSP_ReconTableScope_ConstructIndexed;      // ReconTableScope_ConstructIndexed(table, index), ret 8
+constexpr u32 MA_SCOPE_NAME = ::game::exe::fn::other::BSP_ReconTableScope_ConstructNamed;     // ReconTableScope_ConstructNamed(table, name), ret 8
+constexpr u32 MA_ADVANCE = ::game::exe::fn::script::BSP_MissionLuaVariant_AdvancePair;        // MissionLuaVariant_AdvancePair (map iterator ++), ecx = &it, ret 0
+constexpr u32 MA_SETTOP = ::game::exe::fn::other::fn_A673E0;         // lua_settop fastcall (ecx = L, edx = -2), ret 0
+constexpr u32 MA_COPYNAME = ::game::exe::fn::other::BSP_NetTableSyncEntity_CopyName;       // key CopyName(NativeString* out) -> out, ret 4
+constexpr u32 MA_SET_NS = ::game::exe::fn::script::LuaTable_SetNumberString;         // LuaTable_SetNumberString(float key, char* v), ret 8
+constexpr u32 MA_SET_SS = ::game::exe::fn::script::LuaTable_SetStringString;         // LuaTable_SetStringString(char* key, char* v), ret 8
+constexpr u32 MA_SET_NN = ::game::exe::fn::script::LuaTable_SetNumberNumber;         // LuaTable_SetNumberNumber(float key, float v), ret 8
+constexpr u32 MA_SET_SN = ::game::exe::fn::script::LuaTable_SetStringNumber;         // LuaTable_SetStringNumber(char* key, float v), ret 8
+constexpr u32 MA_MSG_BASE = ::game::exe::fn::message::construct;       // SessionMessage_ConstructBase(type), ret 4
+constexpr u32 MA_POSMSG_VT = ::game::exe::var::planes::turnMessage;      // position message vtable
+constexpr u32 MA_RACE_FIRST = ::game::exe::var::data::data_F87464;     // vector<RaceRecord*> {F87460 obj: +4 first, +8 last}
+constexpr u32 MA_RACE_LAST = ::game::exe::var::data::data_F87468;
+constexpr u32 MA_RACE_VEC = ::game::exe::var::data::data_F87460;
+constexpr u32 MA_RACE_RESIZE = ::game::exe::fn::other::BSP_RacePointerTable_Resize;    // RacePointerTable_Resize(n, fill), ret 8
+constexpr u32 MA_RACE_VT = ::game::exe::var::rdata::rdata_D08D20;        // RaceRecord vtable (+4 Load(LuaObject*))
+constexpr u32 MA_S_RACE_FILE = ::game::exe::var::text::Scripts_datatables_Races_lua;    // script name (0x1C chars + NUL)
+constexpr u32 MA_S_RACE_TABLE = ::game::exe::var::text::Races;   // global table name
+constexpr u32 MA_STRICMP = ::game::exe::fn::other::stricmp;        // _stricmp (cdecl)
+constexpr u32 MA_LSO_CTOR = ::game::exe::fn::mission::constructScripts;       // LuaStateOwner_Construct, ret 0
+constexpr u32 MA_LSO_OPEN = ::game::exe::fn::mission::openScripts;       // LuaStateOwner_Open(1), ret 4
+constexpr u32 MA_LSO_RUN = ::game::exe::fn::mission::runFile;        // LuaStateOwner_RunScriptWithOverrides(NativeString*, 0), ret 8
+constexpr u32 MA_LSO_GLOBALS = ::game::exe::fn::lua::globals;    // LuaStateOwner_GetGlobals(out), ret 4
+constexpr u32 MA_LSO_CLOSE = ::game::exe::fn::mission::endScripts;      // LuaStateOwner dtor, ret 0
+constexpr u32 MA_LO_BYNAME = ::game::exe::fn::lua::byName;      // LuaObject_GetByName(out, name), ret 8
+constexpr u32 MA_LO_CTOR = ::game::exe::fn::luaObject::construct;        // LuaObject_Construct, ret 0
+constexpr u32 MA_LO_FIRST = ::game::exe::fn::mission::firstPair;       // LuaObject_IterateFirst(key, value), ret 8
+constexpr u32 MA_LO_NEXT = ::game::exe::fn::mission::nextPair;        // LuaObject_IterateNext(key, value), ret 8
+constexpr u32 MA_LO_UNBOUND = ::game::exe::fn::mission::pairsOver;     // LuaObject_IsUnbound(key) -> al, ret 4
+constexpr u32 MA_LO_GETINT = ::game::exe::fn::scriptArgs::toInteger;      // LuaObject_GetInteger -> eax, ret 0
+constexpr u32 MA_LO_DTOR = ::game::exe::fn::lua::end;        // LuaObject_Destruct, ret 0
+constexpr u32 MA_IAT_DEC = ::game::exe::var::imports::interlockedDecrement;        // [IAT] InterlockedDecrement (stdcall)
+constexpr u32 MA_CREC_DTOR = ::game::exe::fn::other::BSP_CountedRecord_Destruct;      // CountedRecord_Destruct (element 30h), ret 0
+constexpr u32 MA_EH_VEC_DTOR = ::game::exe::fn::other::fn_BF7C6E;    // `eh vector destructor iterator'(p, size, count, dtor), ret 10h
+constexpr u32 MA_PTRARR_RESIZE = ::game::exe::fn::other::BSP_CountedPtrArray_Resize;  // CountedPtrArray_Resize(n), ret 4
+constexpr u32 MA_FREE2 = ::game::exe::fn::crt::free;          // free thunk (jmp BF65AC), cdecl - called through its own address
+constexpr u32 MA_DESTROY_RANGE = ::game::exe::fn::mission::fn_421470;  // ecx = first, edx = last, (vec*, owner), ret 8
+constexpr u32 MA_GS_RELEASE_INPUT = ::game::exe::fn::camera_and_input::GameSettings_ReleaseInputSettings;   // GameSettings_ReleaseInputSettings, ret 0
+constexpr u32 MA_STRVEC_RESIZE = ::game::exe::fn::stringArray::resize;  // NativeStringVector_Resize(n), ret 4
+constexpr u32 MA_GAMESETTINGS = ::game::exe::var::settingsObject;   // static GameSettings (ecx of CDEEC0)
 
 // NativeString block release: pool = GetSingleton(); pool->ReturnBlock(ptr, len + 1, 1)
 template <class E>
@@ -195,7 +195,7 @@ void ma_variant_store_885a70(E& e, u32 s, u32 key, u32 table) {
             c = e.r32(it);
         }
         const u32 L = e.r32(e.r32(scope + 4) + 4);
-        e.call(MA_SETTOP, L, nullptr, 0, RET_VOID, 0xFFFFFFFEu);
+        e.call(MA_SETTOP, L, nullptr, 0, RET_VOID, uint32_t(-2));
     }
     e.local_release(mk);
 }
@@ -318,7 +318,7 @@ inline void ma_vec_free(E& e, u32 v) {
 // 0083B120 GameSettings_Destruct (dtor body, vtable CE3994 -> base CE3818) ret 0.
 template <class E>
 void ma_settings_dtor_83b120(E& e, u32 s) {
-    e.w32(s, 0xCE3994);
+    e.w32(s, ::game::exe::var::text::LB);
     for (u32 i = 0;; ++i) {
         const u32 first = e.r32(s + 0x664);
         if (first == 0 || i >= (u32)((i32)(e.r32(s + 0x668) - first) >> 2)) break;
@@ -339,7 +339,7 @@ void ma_settings_dtor_83b120(E& e, u32 s) {
     e.w32(s + 0x740, 0);
     e.w32(s + 0x744, 0);
     e.w32(s + 0x748, 0);
-    call_v(e, MA_EH_VEC_DTOR, s + 0x72C, {s + 0x72C, 4, 2, 0x41DE40});
+    call_v(e, MA_EH_VEC_DTOR, s + 0x72C, {s + 0x72C, 4, 2, ::game::exe::fn::other::BSP_RefCountedHandle_Release});
     call_v(e, MA_PTRARR_RESIZE, s + 0x6B8, {0});
     call_v(e, MA_FREE2, 0, {e.r32(s + 0x6B8)});
     ma_vec_free(e, s + 0x674);
@@ -364,14 +364,14 @@ void ma_settings_dtor_83b120(E& e, u32 s) {
         e.w32(s + 0x3A4, 0);
     }
     ma_vec_free(e, s + 0x1E0);
-    e.w32(0xF8753C, 0);
-    e.w32(s, 0xCE3818);
+    e.w32(::game::exe::var::data::shipGlobals, 0);
+    e.w32(s, ::game::exe::vtable::NoTable);
 }
 
 // 008D78D0 GameSettings_Destroy (dtor, vtable D15D58) ret 0.
 template <class E>
 void ma_settings_destroy_8d78d0(E& e, u32 s) {
-    e.w32(s, 0xD15D58);
+    e.w32(s, ::game::exe::var::rdata::rdata_D15D58);
     call_v(e, MA_GS_RELEASE_INPUT, s, {});
     if (e.r32(s + 0xB8)) ma_pool_free(e, e.r32(s + 0xB8), e.r32(s + 0xB4));
     call_v(e, MA_STRVEC_RESIZE, s + 0xA4, {0});

@@ -86,8 +86,8 @@ void Unknown_VtCF5E30_Destruct(Unknown* self) {
 }
 
 x32::Rep rows[] = {
-    {0x64D590, "auto_ships", "HudShipScreen45_SetUnit", GAME_MEMBER(HudShipScreen45_SetUnit)},
-    {0x64D740, "auto_ships", "Unknown_VtCF5E30_Destruct", GAME_MEMBER(Unknown_VtCF5E30_Destruct)},
+    {EXE_ROW(fn::ships::BSP_HudShipScreen45_SetUnit), "auto_ships", "HudShipScreen45_SetUnit", GAME_MEMBER(HudShipScreen45_SetUnit)},
+    {EXE_ROW(fn::ships::Unknown_VtCF5E30_Destruct), "auto_ships", "Unknown_VtCF5E30_Destruct", GAME_MEMBER(Unknown_VtCF5E30_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

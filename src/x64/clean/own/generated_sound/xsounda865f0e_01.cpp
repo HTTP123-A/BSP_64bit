@@ -32,7 +32,7 @@ s32 DialogTable_FindRecordByName(DialogTable* self, Object_2* actualNameHeader) 
 }
 
 x32::Rep rows[] = {
-    {0xA865F0, "auto_sound", "DialogTable_FindRecordByName", GAME_MEMBER(DialogTable_FindRecordByName)},
+    {EXE_ROW(fn::other::BSP_DialogTable_FindRecordByName), "auto_sound", "DialogTable_FindRecordByName", GAME_MEMBER(DialogTable_FindRecordByName)},
 };
 extern "C" const x32::Fn k3a_00A865F0 = GAME_MEMBER(DialogTable_FindRecordByName); extern "C" void k3_00A865F0(x32::Cpu& c) { k3a_00A865F0(c); }   // K3 direct target
 const bool installed = install(rows);

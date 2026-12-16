@@ -5,10 +5,10 @@
 #include "xsharedcd8df0_lc4_types.h"
 
 namespace game::xsharedcd8df0_lc4 {
-constexpr u32 kText_PERF_GAME_ENDRENDER = 0xD687A4;   // "PERF_GAME_ENDRENDER"
-inline s32& g_E15118 = global<s32>(0xE15118);
-inline s32& g_109DB34 = global<s32>(0x109DB34);
+constexpr u32 kText_PERF_GAME_ENDRENDER = game::exe::var::text::PERF_GAME_ENDRENDER;   // "PERF_GAME_ENDRENDER"
+inline s32& g_E15118 = global<s32>(game::exe::var::data::data_E15118);
+inline s32& g_109DB34 = global<s32>(game::exe::var::data::data_109DB34);
 namespace exe {
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 }
 }

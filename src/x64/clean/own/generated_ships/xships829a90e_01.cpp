@@ -48,12 +48,12 @@ s32 function_82AED0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x829A90, "auto_ships", "function_829A90", GAME_CDECL(function_829A90)},
-    {0x829C90, "auto_ships", "function_829C90", GAME_REGISTERS(function_829C90)},
-    {0x82A1B0, "auto_ships", "function_82A1B0", GAME_CDECL(function_82A1B0)},
-    {0x82A2E0, "auto_ships", "function_82A2E0", GAME_REGISTERS(function_82A2E0)},
-    {0x82AB30, "auto_ships", "function_82AB30", GAME_CDECL(function_82AB30)},
-    {0x82AED0, "auto_ships", "function_82AED0", GAME_MEMBER(function_82AED0)},
+    {EXE_ROW(fn::ships::function_829A90), "auto_ships", "function_829A90", GAME_CDECL(function_829A90)},
+    {EXE_ROW(fn::ships::fn_829C90), "auto_ships", "function_829C90", GAME_REGISTERS(function_829C90)},
+    {EXE_ROW(fn::ships::fn_82A1B0), "auto_ships", "function_82A1B0", GAME_CDECL(function_82A1B0)},
+    {EXE_ROW(fn::ships::fn_82A2E0), "auto_ships", "function_82A2E0", GAME_REGISTERS(function_82A2E0)},
+    {EXE_ROW(fn::ships::fn_82AB30), "auto_ships", "function_82AB30", GAME_CDECL(function_82AB30)},
+    {EXE_ROW(fn::ships::fn_82AED0), "auto_ships", "function_82AED0", GAME_MEMBER(function_82AED0)},
 };
 extern "C" const x32::Fn k3a_0082A1B0 = GAME_CDECL(function_82A1B0); extern "C" void k3_0082A1B0(x32::Cpu& c) { k3a_0082A1B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082AB30 = GAME_CDECL(function_82AB30); extern "C" void k3_0082AB30(x32::Cpu& c) { k3a_0082AB30(c); }   // K3 direct target

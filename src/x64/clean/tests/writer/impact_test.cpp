@@ -81,7 +81,7 @@ void makeWorld(Random& r) {
     static const u32 unknown = addressFor(note<&s_other>), kind = addressFor(noteKind), told = addressFor(noteTold), ignored = addressFor(noteIgnored), radius = addressFor(noteRadius), swims = addressFor(noteSwims),
         ends = addressFor(noteEnds), out = addressFor(note<&s_comesOut>), in = addressFor(note<&s_divesIn>), steers = addressFor(noteSteers);
     const std::pair<u32, x32::Fn> replaced[] = {
-        {guns::calls::kRefreshWorld, noteRefresh}, {guns::calls::kRandomBetween, noteRandom}, {0x84B6F0, noteSpawn}, {0x84B000, noteMessage}, {0x77C2A0, note<&s_route>}, {0x926D90, note<&s_kill>}, {0x926E80, noteQueue},
+        {::game::exe::fn::entity::refreshWorld, noteRefresh}, {::game::exe::fn::random::between, noteRandom}, {0x84B6F0, noteSpawn}, {0x84B000, noteMessage}, {0x77C2A0, note<&s_route>}, {0x926D90, note<&s_kill>}, {0x926E80, noteQueue},
         {0x84BAD0, noteExplode}, {0x42E630, noteIndex}, {0x98B370, noteSweep}, {0x84B380, noteWater<0>}, {0x84B4B0, noteWater<1>}, {0x7BC4E0, note<&s_crash>}, {0xBD2FC0, noteWord}, {0x480BF0, note<&s_stops>},
         {0x4B0F80, note<&s_plays>}, {0x480C20, note<&s_group>}};
     static bool isReady = false;
@@ -117,7 +117,7 @@ void makeWorld(Random& r) {
     for (Vec3& v : w.segments) v = any();
     if (r.chance(5)) w.segments[1] = w.segments[0];
     w.along = r.chance(30) ? Vec3{0, 0, 0} : any();
-    global<u32>(calls::kGame) = addressOf(w.game);
+    global<u32>(::game::exe::var::theGame) = addressOf(w.game);
     w.game[0x1FE4 / 4] = static_cast<u32>(r.below(3));
     w.game[0x21D0 / 4] = addressOf(w.holder);
     // landings: a tree of at most two, the second to the right of the first

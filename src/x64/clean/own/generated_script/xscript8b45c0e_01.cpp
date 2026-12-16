@@ -12,7 +12,7 @@ s32 LuaScoring_SetShipScore(LuaScoring* self) {
     string.construct(pointer<char>(kText_luaMW_Scoring_SetShipScore_failed));
     string.destroy();
     if (!(g_F884CC & 1)) {
-        global<u32>(0xF884CC) |= 1;
+        global<u32>(game::exe::var::data::data_F884CC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F884C8 = 0;
@@ -70,7 +70,7 @@ s32 LuaScoring_SetShipScore(LuaScoring* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8BA0F0, "auto_script", "LuaScoring_SetShipScore", GAME_MEMBER(LuaScoring_SetShipScore)},
+    {EXE_ROW(fn::script::LuaScoring_SetShipScore), "auto_script", "LuaScoring_SetShipScore", GAME_MEMBER(LuaScoring_SetShipScore)},
 };
 const bool installed = install(rows);
 }  // namespace

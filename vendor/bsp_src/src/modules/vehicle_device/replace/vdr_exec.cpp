@@ -124,9 +124,9 @@ extern "C" u32 __cdecl vdx_Run(const uint8_t* plan, u32 size, u32* result) {
         case OP_SECPUSH: {   // 0087CE00..0087CEB6
             u32 proto[12];
             __stosd(reinterpret_cast<unsigned long*>(proto), 0, 12);
-            proto[10] = proto[11] = 0x41200000u;   // 10.0f [00CE38B8]
+            proto[10] = proto[11] = ::game::exe::floatBits(1e+01f);   // 10.0f [00CE38B8]
             reinterpret_cast<F1>(exe::SecPushBack)(obj + 0x18, 0, P(proto));
-            proto[0] = 0xD0DF04u;
+            proto[0] = ::game::exe::var::rdata::rdata_D0DF04;
             ReleaseTmp(&proto[9]);
             const u32 last = M(obj + 0x20);
             if (!last) return EX_NOELEM;
@@ -136,7 +136,7 @@ extern "C" u32 __cdecl vdx_Run(const uint8_t* plan, u32 size, u32* result) {
         case OP_FAKEPUSH: {   // 0087D2BB..0087D337
             const u32 vec = obj + 8, first = M(vec + 4);
             const u32 n = first ? (M(vec + 8) - first) >> 4 : 0;
-            Proto16 p{{0xBF800000u, 0xFFFFFFFFu, 0, 0}};   // {-1.0f, -1, (stack garbage in the exe, overwritten), null}
+            Proto16 p{{::game::exe::floatBits(-1.0f), 0xFFFFFFFFu, 0, 0}};   // {-1.0f, -1, (stack garbage in the exe, overwritten), null}
             reinterpret_cast<FFake>(exe::FakeResize)(vec, 0, n + 1, p);
             if (!M(vec + 4)) return EX_NOELEM;
             elem = M(vec + 4) + 16 * n;

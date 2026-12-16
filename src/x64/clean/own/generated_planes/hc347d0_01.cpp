@@ -37,7 +37,7 @@ void enter_C347D0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xC347D0, "auto_planes", "DYN_ClipQuad_LowerPlane", enter_C347D0},
+    {s32(game::exe::fn::planes::DYN_ClipQuad_LowerPlane_00C347D0), "auto_planes", "DYN_ClipQuad_LowerPlane", enter_C347D0},
 };
 const bool installed = install(rows);
 }  // namespace

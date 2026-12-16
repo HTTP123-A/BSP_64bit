@@ -118,7 +118,7 @@ void GameCameraModifier_Evaluate(GameCameraModifier* self, float time, u32, floa
 }
 
 x32::Rep rows[] = {
-    {0x795EE0, "auto_camera_and_input", "GameCameraModifier_Evaluate", GAME_MEMBER(GameCameraModifier_Evaluate)},
+    {EXE_ROW(fn::camera_and_input::GameCameraModifier_Evaluate), "auto_camera_and_input", "GameCameraModifier_Evaluate", GAME_MEMBER(GameCameraModifier_Evaluate)},
 };
 const bool installed = install(rows);
 }  // namespace

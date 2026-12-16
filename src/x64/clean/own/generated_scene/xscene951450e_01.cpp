@@ -19,17 +19,17 @@ void traffic_record_vector_destroy(TrafficRecordVector* self) {
 void SceneFile_ReadTrafficBlock(SceneFile* self, SceneTokenizer* sceneTokenizer) {
     exe::TrafficRecordVector_Clear(self);
     exe::SceneTokenizer_ExpectToken(sceneTokenizer, kText_traffic);
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer, 0xce4d38);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer, s32(game::exe::var::rdata::rdata_CE4D38));
     s32 value = 1;
     for (;;) {
         if (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), kText_item) == 0) {
             exe::SceneFile_ReadTrafficItem(self, self, sceneTokenizer);
         }
         else {
-            if (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), 0xce4d38) == 0) {
+            if (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), s32(game::exe::var::rdata::rdata_CE4D38)) == 0) {
                 ++value;
             }
-            else if (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), 0xce4cd4) == 0) --value;
+            else if (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), s32(game::exe::var::rdata::rdata_CE4CD4)) == 0) --value;
             exe::SceneTokenizer_ConsumeToken(sceneTokenizer);
         }
         if (value <= 0) {
@@ -202,18 +202,18 @@ void function_95B860(s32 value, Object_14* object) {
 }
 
 x32::Rep rows[] = {
-    {0x951450, "auto_scene", "traffic_record_vector_destroy", GAME_MEMBER(traffic_record_vector_destroy)},
-    {0x9514B0, "auto_scene", "SceneFile_ReadTrafficBlock", GAME_MEMBER(SceneFile_ReadTrafficBlock)},
-    {0x951560, "auto_scene", "EntityIdTable_Reset", GAME_MEMBER(EntityIdTable_Reset)},
-    {0x951660, "auto_scene", "EntityIdTable_Construct", GAME_MEMBER(EntityIdTable_Construct)},
-    {0x9516B0, "auto_scene", "EntityRegistry_DestroyIdTableSlotsPlain", GAME_MEMBER(EntityRegistry_DestroyIdTableSlotsPlain)},
-    {0x9516D0, "auto_scene", "EntityIdTable_Release", GAME_MEMBER(EntityIdTable_Release)},
-    {0x951720, "auto_scene", "EntityIdTable_RebuildFreeList", GAME_MEMBER(EntityIdTable_RebuildFreeList)},
-    {0x951790, "auto_scene", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x951E30, "auto_scene", "VehicleClass_ConstructCommandBuilding", GAME_MEMBER(VehicleClass_ConstructCommandBuilding)},
-    {0x955FA0, "auto_scene", "function_955FA0", GAME_REGISTERS(function_955FA0)},
-    {0x9598D0, "auto_scene", "VehicleClass_ActivateModelResourceAndEntries", GAME_MEMBER(VehicleClass_ActivateModelResourceAndEntries)},
-    {0x95B860, "auto_scene", "function_95B860", GAME_MEMBER(function_95B860)},
+    {EXE_ROW(fn::other::traffic_record_vector_destroy_00951450), "auto_scene", "traffic_record_vector_destroy", GAME_MEMBER(traffic_record_vector_destroy)},
+    {EXE_ROW(fn::scene::SceneFile_ReadTrafficBlock), "auto_scene", "SceneFile_ReadTrafficBlock", GAME_MEMBER(SceneFile_ReadTrafficBlock)},
+    {EXE_ROW(fn::other::BSP_EntityIdTable_Reset), "auto_scene", "EntityIdTable_Reset", GAME_MEMBER(EntityIdTable_Reset)},
+    {EXE_ROW(fn::other::BSP_EntityIdTable_Construct), "auto_scene", "EntityIdTable_Construct", GAME_MEMBER(EntityIdTable_Construct)},
+    {EXE_ROW(fn::scene::EntityRegistry_DestroyIdTableSlotsPlain), "auto_scene", "EntityRegistry_DestroyIdTableSlotsPlain", GAME_MEMBER(EntityRegistry_DestroyIdTableSlotsPlain)},
+    {EXE_ROW(fn::other::BSP_EntityIdTable_Release), "auto_scene", "EntityIdTable_Release", GAME_MEMBER(EntityIdTable_Release)},
+    {EXE_ROW(fn::scene::EntityIdTable_RebuildFreeList), "auto_scene", "EntityIdTable_RebuildFreeList", GAME_MEMBER(EntityIdTable_RebuildFreeList)},
+    {EXE_ROW(fn::scene::CG_scalar_deleting_dtor_951790), "auto_scene", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::other::BSP_VehicleClass_ConstructCommandBuilding), "auto_scene", "VehicleClass_ConstructCommandBuilding", GAME_MEMBER(VehicleClass_ConstructCommandBuilding)},
+    {EXE_ROW(fn::scene::fn_955FA0), "auto_scene", "function_955FA0", GAME_REGISTERS(function_955FA0)},
+    {EXE_ROW(fn::models::BSP_VehicleClass_ActivateModelResourceAndEntries), "auto_scene", "VehicleClass_ActivateModelResourceAndEntries", GAME_MEMBER(VehicleClass_ActivateModelResourceAndEntries)},
+    {EXE_ROW(fn::scene::fn_95B860), "auto_scene", "function_95B860", GAME_MEMBER(function_95B860)},
 };
 extern "C" const x32::Fn k3a_00951450 = GAME_MEMBER(traffic_record_vector_destroy); extern "C" void k3_00951450(x32::Cpu& c) { k3a_00951450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00951660 = GAME_MEMBER(EntityIdTable_Construct); extern "C" void k3_00951660(x32::Cpu& c) { k3a_00951660(c); }   // K3 direct target

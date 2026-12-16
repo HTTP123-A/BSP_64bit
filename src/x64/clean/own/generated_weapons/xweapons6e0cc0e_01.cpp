@@ -10,7 +10,7 @@ void thunk_BSP_ObserverMember9348_Destruct(ObserverMember9348* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6E0CC0, "auto_weapons", "thunk_BSP_ObserverMember9348_Destruct", GAME_MEMBER(thunk_BSP_ObserverMember9348_Destruct)},
+    {EXE_ROW(fn::weapons::thunk_BSP_ObserverMember9348_Destruct), "auto_weapons", "thunk_BSP_ObserverMember9348_Destruct", GAME_MEMBER(thunk_BSP_ObserverMember9348_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

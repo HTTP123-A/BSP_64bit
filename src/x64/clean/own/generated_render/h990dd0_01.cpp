@@ -11,7 +11,7 @@ u8* std_ctype_char_do_toupper_range(StdCtypeChar* self, u8* to, u8* to2) {
 }
 
 x32::Rep rows[] = {
-    {0x990DD0, "auto_render", "std_ctype_char_do_toupper_range", GAME_MEMBER(std_ctype_char_do_toupper_range)},
+    {EXE_ROW(fn::render::std_ctype_char_do_toupper_range), "auto_render", "std_ctype_char_do_toupper_range", GAME_MEMBER(std_ctype_char_do_toupper_range)},
 };
 const bool installed = install(rows);
 }  // namespace

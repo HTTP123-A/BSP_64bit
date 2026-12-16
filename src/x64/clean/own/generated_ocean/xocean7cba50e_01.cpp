@@ -198,7 +198,7 @@ void PlaneBowWaveVector_InsertN(PlaneBowWaveVector* self, u32, s32 arg2, u32 arg
     const u32 value = value_4 == 0 ? 0u : u32(self->field_C - value_4 >> 4);
     if (arg3 != 0u) {
         const s32 value2 = value_4 != 0 ? s32(self->planeBowWaveDefinition_8.address) - value_4 >> 4 : 0;
-        if (u32(0xfffffff - value2) < arg3) exe::function_7CDA90();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_7CDA90();
         const s32 value3 = value_4 != 0 ? s32(self->planeBowWaveDefinition_8.address) - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             auto* planeBowWaveDefinition_8 = self->planeBowWaveDefinition_8.get();
@@ -221,7 +221,7 @@ void PlaneBowWaveVector_InsertN(PlaneBowWaveVector* self, u32, s32 arg2, u32 arg
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? s32(self->planeBowWaveDefinition_8.address) - value_4 >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? s32(self->planeBowWaveDefinition_8.address) - value_4 >> 4 : 0;
@@ -507,18 +507,18 @@ void UnitInstance_UpdateBowWave(UnitInstance* self, float x1) {
 void enter_815E20(Cpu& c) { enterPrivate(c, 1, [&] { return UnitWake_HandoffPoseAndTrail(incoming<UnitWake*>(c.ecx), incoming<Object_8*>(c.eax), incomingArgument<EntityPose*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7CBA50, "auto_ocean", "Plane_WaterSurfaceStep", GAME_MEMBER(Plane_WaterSurfaceStep)},
-    {0x7CC2D0, "auto_ocean", "PlaneControlMode_OnWaterContact", GAME_MEMBER(PlaneControlMode_OnWaterContact)},
-    {0x7CCD80, "auto_ocean", "function_7CCD80", GAME_CDECL(function_7CCD80)},
-    {0x7CD2F0, "auto_ocean", "PlaneBowWaveDefinition_FillRetainedCopies", GAME_REGISTERS(PlaneBowWaveDefinition_FillRetainedCopies)},
-    {0x7CDDB0, "auto_ocean", "PlaneBowWave_FillCopiesAt", GAME_MEMBER(PlaneBowWave_FillCopiesAt)},
-    {0x7CF4B0, "auto_ocean", "PlaneBowWaveVector_InsertN", GAME_MEMBER(PlaneBowWaveVector_InsertN)},
-    {0x7D5890, "auto_ocean", "Plane_CreateBowWaveEffects", GAME_MEMBER(Plane_CreateBowWaveEffects)},
-    {0x80FA50, "auto_ocean", "UnitMessage_SetFireOrWaterDamage_Construct", GAME_MEMBER(UnitMessage_SetFireOrWaterDamage_Construct)},
-    {0x8144A0, "auto_ocean", "ShipUnit_RouteLeakCheatWater", GAME_MEMBER(ShipUnit_RouteLeakCheatWater)},
-    {0x815680, "auto_ocean", "UnitWake_CopySamples", GAME_MEMBER(UnitWake_CopySamples)},
-    {0x815E20, "auto_ocean", "UnitWake_HandoffPoseAndTrail", enter_815E20},
-    {0x834820, "auto_ocean", "UnitInstance_UpdateBowWave", GAME_MEMBER(UnitInstance_UpdateBowWave)},
+    {EXE_ROW(fn::planes::swimStep), "auto_ocean", "Plane_WaterSurfaceStep", GAME_MEMBER(Plane_WaterSurfaceStep)},
+    {EXE_ROW(fn::ocean::PlaneControlMode_OnWaterContact), "auto_ocean", "PlaneControlMode_OnWaterContact", GAME_MEMBER(PlaneControlMode_OnWaterContact)},
+    {EXE_ROW(fn::ocean::fn_7CCD80), "auto_ocean", "function_7CCD80", GAME_CDECL(function_7CCD80)},
+    {EXE_ROW(fn::planes::BSP_PlaneBowWaveDefinition_FillRetainedCopies), "auto_ocean", "PlaneBowWaveDefinition_FillRetainedCopies", GAME_REGISTERS(PlaneBowWaveDefinition_FillRetainedCopies)},
+    {EXE_ROW(fn::planes::BSP_PlaneBowWave_FillCopiesAt), "auto_ocean", "PlaneBowWave_FillCopiesAt", GAME_MEMBER(PlaneBowWave_FillCopiesAt)},
+    {EXE_ROW(fn::ocean::PlaneBowWaveVector_InsertN), "auto_ocean", "PlaneBowWaveVector_InsertN", GAME_MEMBER(PlaneBowWaveVector_InsertN)},
+    {EXE_ROW(fn::planes::BSP_Plane_CreateBowWaveEffects), "auto_ocean", "Plane_CreateBowWaveEffects", GAME_MEMBER(Plane_CreateBowWaveEffects)},
+    {EXE_ROW(fn::unitMessage::setFireOrWaterDamageConstruct), "auto_ocean", "UnitMessage_SetFireOrWaterDamage_Construct", GAME_MEMBER(UnitMessage_SetFireOrWaterDamage_Construct)},
+    {EXE_ROW(fn::ocean::ShipUnit_RouteLeakCheatWater), "auto_ocean", "ShipUnit_RouteLeakCheatWater", GAME_MEMBER(ShipUnit_RouteLeakCheatWater)},
+    {EXE_ROW(fn::ocean::BSP_UnitWake_CopySamples), "auto_ocean", "UnitWake_CopySamples", GAME_MEMBER(UnitWake_CopySamples)},
+    {s32(game::exe::fn::ocean::BSP_UnitWake_HandoffPoseAndTrail), "auto_ocean", "UnitWake_HandoffPoseAndTrail", enter_815E20},
+    {EXE_ROW(fn::ocean::UnitInstance_UpdateBowWave), "auto_ocean", "UnitInstance_UpdateBowWave", GAME_MEMBER(UnitInstance_UpdateBowWave)},
 };
 extern "C" const x32::Fn k3a_007CCD80 = GAME_CDECL(function_7CCD80); extern "C" void k3_007CCD80(x32::Cpu& c) { k3a_007CCD80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007CD2F0 = GAME_REGISTERS(PlaneBowWaveDefinition_FillRetainedCopies); extern "C" void k3_007CD2F0(x32::Cpu& c) { k3a_007CD2F0(c); }   // K3 direct target

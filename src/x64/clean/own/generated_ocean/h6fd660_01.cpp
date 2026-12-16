@@ -47,7 +47,7 @@ void DepthChargeShot_WaterEntry(DepthChargeShot* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6FD660, "auto_ocean", "DepthChargeShot_WaterEntry", GAME_MEMBER(DepthChargeShot_WaterEntry)},
+    {EXE_ROW(fn::ocean::DepthChargeShot_WaterEntry), "auto_ocean", "DepthChargeShot_WaterEntry", GAME_MEMBER(DepthChargeShot_WaterEntry)},
 };
 const bool installed = install(rows);
 }  // namespace

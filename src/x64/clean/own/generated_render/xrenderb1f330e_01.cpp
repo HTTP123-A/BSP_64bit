@@ -192,18 +192,18 @@ void RendererRecords20_Reserve(RendererRecords20* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xB1F330, "auto_render", "RenderCommandQueue_Destroy", GAME_MEMBER(RenderCommandQueue_Destroy)},
-    {0xB1F5E0, "auto_render", "RenderCommandQueue_SubmitDrawable", GAME_MEMBER(RenderCommandQueue_SubmitDrawable)},
-    {0xB1F850, "auto_render", "Viewport_Construct", GAME_MEMBER(Viewport_Construct)},
-    {0xB1F8F0, "auto_render", "Viewport_DeletingDestructor", GAME_MEMBER(Viewport_DeletingDestructor)},
-    {0xB1F9F0, "auto_render", "FrameTargets_ResizeRecords", GAME_MEMBER(FrameTargets_ResizeRecords)},
-    {0xB1FC00, "auto_render", "FrameTargets_Destroy", GAME_MEMBER(FrameTargets_Destroy)},
-    {0xB1FEE0, "auto_render", "function_B1FEE0", GAME_MEMBER(function_B1FEE0)},
-    {0xB20C50, "auto_render", "Platform_IsActiveAndFocused", GAME_MEMBER(Platform_IsActiveAndFocused)},
-    {0xB21110, "auto_render", "Renderer_DestroyOptionalGuard", GAME_MEMBER(Renderer_DestroyOptionalGuard)},
-    {0xB21740, "auto_render", "D3D9Renderer_StartWorker", GAME_MEMBER(D3D9Renderer_StartWorker)},
-    {0xB22360, "auto_render", "RendererRecordGuard_DestroyBase", GAME_MEMBER(RendererRecordGuard_DestroyBase)},
-    {0xB22940, "auto_render", "RendererRecords20_Reserve", GAME_MEMBER(RendererRecords20_Reserve)},
+    {EXE_ROW(fn::render::RenderCommandQueue_Destroy), "auto_render", "RenderCommandQueue_Destroy", GAME_MEMBER(RenderCommandQueue_Destroy)},
+    {EXE_ROW(fn::render::BSP_RenderCommandQueue_SubmitDrawable), "auto_render", "RenderCommandQueue_SubmitDrawable", GAME_MEMBER(RenderCommandQueue_SubmitDrawable)},
+    {EXE_ROW(fn::render::startViewport), "auto_render", "Viewport_Construct", GAME_MEMBER(Viewport_Construct)},
+    {EXE_ROW(fn::render::Viewport_DeletingDestructor), "auto_render", "Viewport_DeletingDestructor", GAME_MEMBER(Viewport_DeletingDestructor)},
+    {EXE_ROW(fn::ai::BSP_FrameTargets_ResizeRecords), "auto_render", "FrameTargets_ResizeRecords", GAME_MEMBER(FrameTargets_ResizeRecords)},
+    {EXE_ROW(fn::render::FrameTargets_Destroy), "auto_render", "FrameTargets_Destroy", GAME_MEMBER(FrameTargets_Destroy)},
+    {EXE_ROW(fn::render::function_B1FEE0), "auto_render", "function_B1FEE0", GAME_MEMBER(function_B1FEE0)},
+    {EXE_ROW(fn::other::BSP_Platform_IsActiveAndFocused), "auto_render", "Platform_IsActiveAndFocused", GAME_MEMBER(Platform_IsActiveAndFocused)},
+    {EXE_ROW(fn::render::Renderer_DestroyOptionalGuard), "auto_render", "Renderer_DestroyOptionalGuard", GAME_MEMBER(Renderer_DestroyOptionalGuard)},
+    {EXE_ROW(fn::render::D3D9Renderer_StartWorker), "auto_render", "D3D9Renderer_StartWorker", GAME_MEMBER(D3D9Renderer_StartWorker)},
+    {EXE_ROW(fn::render::RendererRecordGuard_DestroyBase), "auto_render", "RendererRecordGuard_DestroyBase", GAME_MEMBER(RendererRecordGuard_DestroyBase)},
+    {EXE_ROW(fn::render::BSP_RendererRecords20_Reserve), "auto_render", "RendererRecords20_Reserve", GAME_MEMBER(RendererRecords20_Reserve)},
 };
 extern "C" const x32::Fn k3a_00B1F850 = GAME_MEMBER(Viewport_Construct); extern "C" void k3_00B1F850(x32::Cpu& c) { k3a_00B1F850(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1F9F0 = GAME_MEMBER(FrameTargets_ResizeRecords); extern "C" void k3_00B1F9F0(x32::Cpu& c) { k3a_00B1F9F0(c); }   // K3 direct target

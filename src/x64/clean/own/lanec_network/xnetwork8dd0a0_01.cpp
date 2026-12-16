@@ -1,6 +1,7 @@
 // xnetwork8dd0a0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork8dd0a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork8dd0a0 {
@@ -156,7 +157,7 @@ void STL_Receive28Vector_InsertCopies(Object_17* self, u32, s32 arg2, u32 arg3, 
             const s32 value5 = value4 / 28;
             value_42 = value5;
         }
-        if (u32(0x9249249 - value_42) < arg3) exe::function_8DE5F0();
+        if (u32(s32(maxItems(28)) - value_42) < arg3) exe::function_8DE5F0();
         s32 value_43 = self->field_4;
         if (value_43 != 0) {
             const s32 value6 = self->field_8 - value_43;
@@ -188,7 +189,7 @@ void STL_Receive28Vector_InsertCopies(Object_17* self, u32, s32 arg2, u32 arg3, 
         }
         else {
             const s32 value16 = value >> 1;
-            auto* bad_alloc_std = u32(0x9249249 - value16) >= value ? pointer<Bad_alloc_std>(s32(value) + value16) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(28)) - value16) >= value ? pointer<Bad_alloc_std>(s32(value) + value16) : nullptr;
             s32 value_44 = self->field_4;
             if (value_44 != 0) {
                 const s32 value17 = self->field_8 - value_44;
@@ -492,32 +493,39 @@ s32 read_ArtilleryGunnerBot_parameters(RobotConfig* self, LuaObject* luaObject, 
 }
 
 x32::Rep rows[] = {
-    {0x8DD0A0, "lanec_network", "SessionMessage62_Write", GAME_MEMBER(SessionMessage62_Write)},
-    {0x8DD0E0, "lanec_network", "SessionMessage62_Read", GAME_MEMBER(SessionMessage62_Read)},
-    {0x8DDBE0, "lanec_network", "ObjectiveSync_DescribeObjectives", GAME_MEMBER(ObjectiveSync_DescribeObjectives)},
-    {0x8DE660, "lanec_network", "STL_Receive28Range_Destroy", GAME_REGISTERS(STL_Receive28Range_Destroy)},
-    {0x8DF000, "lanec_network", "ObjectiveSync_ReadObjectives", GAME_MEMBER(ObjectiveSync_ReadObjectives)},
-    {0x8E0EC0, "lanec_network", "STL_PointerList_Resize", GAME_MEMBER(STL_PointerList_Resize)},
-    {0x8E1060, "lanec_network", "STL_Receive28Vector_InsertCopies", GAME_MEMBER(STL_Receive28Vector_InsertCopies)},
-    {0x8E17C0, "lanec_network", "STL_Receive28Vector_Resize", GAME_MEMBER(STL_Receive28Vector_Resize)},
-    {0x8E2543, "lanec_network", "sub_8E2543", enter_8E2543},
-    {0x8E5610, "lanec_network", "function_8E5610", GAME_MEMBER(function_8E5610)},
-    {0x8E57C0, "lanec_network", "function_8E57C0", GAME_MEMBER(function_8E57C0)},
-    {0x8E57F0, "lanec_network", "function_8E57F0", GAME_MEMBER(function_8E57F0)},
-    {0x8E5AA0, "lanec_network", "STL_List_BuyNode_8E5AA0", GAME_STDCALL(STL_List_BuyNode_8E5AA0)},
-    {0x8E8480, "lanec_network", "STL_List_BuyNode_8E8480", GAME_STDCALL(STL_List_BuyNode_8E8480)},
-    {0x8E9680, "lanec_network", "STL_List_PushBack", GAME_MEMBER(STL_List_PushBack)},
-    {0x8EB670, "lanec_network", "STL_Construct_PowerupItem", GAME_REGISTERS(STL_Construct_PowerupItem)},
-    {0x8F7C60, "lanec_network", "function_8F7C60", GAME_STDCALL(function_8F7C60)},
-    {0x8FB770, "lanec_network", "RobotConfig_ReadParametersBase", GAME_STDCALL(RobotConfig_ReadParametersBase)},
-    {0x8FB780, "lanec_network", "entity_predicate_true", GAME_STDCALL(entity_predicate_true)},
-    {0x8FB8D0, "lanec_network", "Math_SolveInterceptTime", GAME_REGISTERS(Math_SolveInterceptTime)},
-    {0x8FBFC0, "lanec_network", "AAFlakBot_AcceptsTarget", GAME_MEMBER(AAFlakBot_AcceptsTarget)},
-    {0x8FC010, "lanec_network", "TorpedoBot_AcceptsTarget", GAME_MEMBER(TorpedoBot_AcceptsTarget)},
-    {0x8FC4D0, "lanec_network", "sub_8FC4D0", enter_8FC4D0},
-    {0x8FC4F0, "lanec_network", "sub_8FC4F0", enter_8FC4F0},
-    {0x8FD370, "lanec_network", "read_ArtilleryGunnerBot_parameters", GAME_MEMBER(read_ArtilleryGunnerBot_parameters)},
+    {EXE_ROW(fn::network::SessionMessage62_Write), "lanec_network", "SessionMessage62_Write", GAME_MEMBER(SessionMessage62_Write)},
+    {EXE_ROW(fn::network::SessionMessage62_Read), "lanec_network", "SessionMessage62_Read", GAME_MEMBER(SessionMessage62_Read)},
+    {EXE_ROW(fn::network::ObjectiveSync_DescribeObjectives), "lanec_network", "ObjectiveSync_DescribeObjectives", GAME_MEMBER(ObjectiveSync_DescribeObjectives)},
+    {EXE_ROW(fn::other::STL_Receive28Range_Destroy_008de660), "lanec_network", "STL_Receive28Range_Destroy", GAME_REGISTERS(STL_Receive28Range_Destroy)},
+    {EXE_ROW(fn::network::ObjectiveSync_ReadObjectives), "lanec_network", "ObjectiveSync_ReadObjectives", GAME_MEMBER(ObjectiveSync_ReadObjectives)},
+    {EXE_ROW(fn::other::STL_PointerList_Resize_008e0ec0), "lanec_network", "STL_PointerList_Resize", GAME_MEMBER(STL_PointerList_Resize)},
+    {EXE_ROW(fn::other::STL_Receive28Vector_InsertCopies_008e1060), "lanec_network", "STL_Receive28Vector_InsertCopies", GAME_MEMBER(STL_Receive28Vector_InsertCopies)},
+    {EXE_ROW(fn::other::STL_Receive28Vector_Resize_008e17c0), "lanec_network", "STL_Receive28Vector_Resize", GAME_MEMBER(STL_Receive28Vector_Resize)},
+    {s32(game::exe::fn::shared::fn_8E2543), "lanec_network", "sub_8E2543", enter_8E2543},
+    {EXE_ROW(fn::network::function_8E5610), "lanec_network", "function_8E5610", GAME_MEMBER(function_8E5610)},
+    {EXE_ROW(fn::mission::fn_8E57C0), "lanec_network", "function_8E57C0", GAME_MEMBER(function_8E57C0)},
+    {EXE_ROW(fn::mission::fn_8E57F0), "lanec_network", "function_8E57F0", GAME_MEMBER(function_8E57F0)},
+    {EXE_ROW(fn::network::STL_List_BuyNode_8E5AA0), "lanec_network", "STL_List_BuyNode_8E5AA0", GAME_STDCALL(STL_List_BuyNode_8E5AA0)},
+    {EXE_ROW(fn::other::STL_List_BuyNode_008E8480), "lanec_network", "STL_List_BuyNode_8E8480", GAME_STDCALL(STL_List_BuyNode_8E8480)},
+    {EXE_ROW(fn::other::STL_List_PushBack_008E9680), "lanec_network", "STL_List_PushBack", GAME_MEMBER(STL_List_PushBack)},
+    {EXE_ROW(fn::other::STL_Construct_PowerupItem_008EB670), "lanec_network", "STL_Construct_PowerupItem", GAME_REGISTERS(STL_Construct_PowerupItem)},
+    {EXE_ROW(fn::network::function_8F7C60), "lanec_network", "function_8F7C60", GAME_STDCALL(function_8F7C60)},
+    {EXE_ROW(fn::network::RobotConfig_ReadParametersBase), "lanec_network", "RobotConfig_ReadParametersBase", GAME_STDCALL(RobotConfig_ReadParametersBase)},
+    {EXE_ROW(fn::network::entity_predicate_true), "lanec_network", "entity_predicate_true", GAME_STDCALL(entity_predicate_true)},
+    {EXE_ROW(fn::network::Math_SolveInterceptTime), "lanec_network", "Math_SolveInterceptTime", GAME_REGISTERS(Math_SolveInterceptTime)},
+    {EXE_ROW(fn::network::AAFlakBot_AcceptsTarget), "lanec_network", "AAFlakBot_AcceptsTarget", GAME_MEMBER(AAFlakBot_AcceptsTarget)},
+    {EXE_ROW(fn::network::TorpedoBot_AcceptsTarget), "lanec_network", "TorpedoBot_AcceptsTarget", GAME_MEMBER(TorpedoBot_AcceptsTarget)},
+    {s32(game::exe::fn::shared::fn_8FC4D0), "lanec_network", "sub_8FC4D0", enter_8FC4D0},
+    {s32(game::exe::fn::shared::fn_8FC4F0), "lanec_network", "sub_8FC4F0", enter_8FC4F0},
+    {EXE_ROW(fn::network::read_ArtilleryGunnerBot_parameters), "lanec_network", "read_ArtilleryGunnerBot_parameters", GAME_MEMBER(read_ArtilleryGunnerBot_parameters)},
 };
+extern "C" const x32::Fn k3a_008DE660 = GAME_REGISTERS(STL_Receive28Range_Destroy); extern "C" void k3_008DE660(x32::Cpu& c) { k3a_008DE660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E1060 = GAME_MEMBER(STL_Receive28Vector_InsertCopies); extern "C" void k3_008E1060(x32::Cpu& c) { k3a_008E1060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E57C0 = GAME_MEMBER(function_8E57C0); extern "C" void k3_008E57C0(x32::Cpu& c) { k3a_008E57C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E57F0 = GAME_MEMBER(function_8E57F0); extern "C" void k3_008E57F0(x32::Cpu& c) { k3a_008E57F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E8480 = GAME_STDCALL(STL_List_BuyNode_8E8480); extern "C" void k3_008E8480(x32::Cpu& c) { k3a_008E8480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E9680 = GAME_MEMBER(STL_List_PushBack); extern "C" void k3_008E9680(x32::Cpu& c) { k3a_008E9680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EB670 = GAME_REGISTERS(STL_Construct_PowerupItem); extern "C" void k3_008EB670(x32::Cpu& c) { k3a_008EB670(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -16,7 +16,7 @@ void MissionLua_PushArgumentRecord(MissionLua* self, LuaMachine* env) {
     }
     case 1: {
         auto* missionLuaVariant_4 = self->numVal->missionLuaVariant_4.get();
-        if (!missionLuaVariant_4) missionLuaVariant_4 = pointer<MissionLuaVariant>(0xF87904);
+        if (!missionLuaVariant_4) missionLuaVariant_4 = pointer<MissionLuaVariant>(game::exe::var::data::data_F87904);
         exe::LuaMachine_PushString(env, missionLuaVariant_4);
         return;
     }
@@ -75,7 +75,7 @@ void MissionScript_RunFile(MissionScript* self, s32 arg1) {
     String string5{};
     auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(&string2, &string5, &string3), &string4, &string);
     auto* characters2 = concat->characters.get();
-    if (!characters2) characters2 = pointer<char>(0xF87904);
+    if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_F87904);
     exe::MissionLuaHost_RunScriptWithVariants(self, characters2, 1);
     string4.destroy();
     string5.destroy();
@@ -89,8 +89,8 @@ void MissionScript_RunFile(MissionScript* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x885DA0, "auto_script", "MissionLua_PushArgumentRecord", GAME_MEMBER(MissionLua_PushArgumentRecord)},
-    {0x8860B0, "auto_script", "MissionScript_RunFile", GAME_MEMBER(MissionScript_RunFile)},
+    {EXE_ROW(fn::script::BSP_MissionLua_PushArgumentRecord), "auto_script", "MissionLua_PushArgumentRecord", GAME_MEMBER(MissionLua_PushArgumentRecord)},
+    {EXE_ROW(fn::script::BSP_MissionScript_RunFile), "auto_script", "MissionScript_RunFile", GAME_MEMBER(MissionScript_RunFile)},
 };
 extern "C" const x32::Fn k3a_00885DA0 = GAME_MEMBER(MissionLua_PushArgumentRecord); extern "C" void k3_00885DA0(x32::Cpu& c) { k3a_00885DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008860B0 = GAME_MEMBER(MissionScript_RunFile); extern "C" void k3_008860B0(x32::Cpu& c) { k3a_008860B0(c); }   // K3 direct target

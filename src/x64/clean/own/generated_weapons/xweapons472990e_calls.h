@@ -4,9 +4,9 @@
 #include "xweapons472990e_types.h"
 
 namespace game::xweapons472990e {
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-inline s32& g_E18690 = global<s32>(0xE18690);
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+inline s32& g_E18690 = global<s32>(game::exe::var::data::data_E18690);
 namespace exe {
-inline Object_4* function_4736C0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_4*>(0x4736C0, self, {a1, a2, a3, a4}); }
+inline Object_4* function_4736C0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_4*>(game::exe::fn::other::fn_4736C0, self, {a1, a2, a3, a4}); }
 }
 }

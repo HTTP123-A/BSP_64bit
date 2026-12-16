@@ -5,13 +5,13 @@
 #include "xsceneaedd00_types.h"
 
 namespace game::xsceneaedd00 {
-constexpr u32 kTable_TerrainBlock = 0xD5D75C;   // table of functions
-constexpr u32 kTable_TerrainBlock_ = 0xD5D6B0;   // table of functions
+constexpr u32 kTable_TerrainBlock = game::exe::var::rdata::rdata_D5D75C;   // table of functions
+constexpr u32 kTable_TerrainBlock_ = game::exe::var::rdata::rdata_D5D6B0;   // table of functions
 namespace exe {
-inline float RandomThreads_DrawUnsignedFraction(Word self) { return callFloatVia(k3_00BD2F40, 0xBD2F40, self); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline float* operator_new(Word a1) { return call<float*>(0xBF55BE, 0, {a1}); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline float RandomThreads_DrawUnsignedFraction(Word self) { return callFloatVia(k3_00BD2F40, game::exe::fn::effects::randomFraction, self); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline float* operator_new(Word a1) { return call<float*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }
 }

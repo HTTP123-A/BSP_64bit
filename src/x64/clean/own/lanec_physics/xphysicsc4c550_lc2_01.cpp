@@ -41,7 +41,7 @@ void DynSap_RetireEndpointPairs(Object_1* object, Object_2* object2) {
 void enter_C4C550(Cpu& c) { enterPrivate(c, 1, [&] { return DynSap_RetireEndpointPairs(incoming<Object_1*>(c.ebx), incomingArgument<Object_2*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xC4C550, "lanec_physics", "DynSap_RetireEndpointPairs", enter_C4C550},
+    {s32(game::exe::fn::other::BSP_DynSap_RetireEndpointPairs_00C4C550), "lanec_physics", "DynSap_RetireEndpointPairs", enter_C4C550},
 };
 const bool installed = install(rows);
 }  // namespace

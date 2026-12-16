@@ -155,7 +155,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
                     value = -1;
                 }
                 else {
-                    p5 = pointer<s32>(0xE08138);
+                    p5 = pointer<s32>(game::exe::var::data::meshCategoryWords);
                     value = 0;
                     leave2 = false;
                     do {
@@ -164,7 +164,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
                             break;
                         }
                         ++value;
-                        p5 = pointer<s32>(value * 4 + 0xe08138);
+                        p5 = pointer<s32>(value * 4 + game::exe::var::data::meshCategoryWords);
                     } while (table_E08138[value] != 0);
                     if (leave2) {
                         if (characterString.field_18 >= 16u) break;
@@ -244,7 +244,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x879AD0, "auto_scene", "DamageableClass_BindModelPoints", GAME_MEMBER(DamageableClass_BindModelPoints)},
+    {EXE_ROW(fn::models::BSP_DamageableClass_BindModelPoints_00879ad0), "auto_scene", "DamageableClass_BindModelPoints", GAME_MEMBER(DamageableClass_BindModelPoints)},
 };
 const bool installed = install(rows);
 }  // namespace

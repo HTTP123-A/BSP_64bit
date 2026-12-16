@@ -47,9 +47,9 @@ Object_4* function_8484A0(Object_4* self, Object_5* object) {
 }
 
 x32::Rep rows[] = {
-    {0x8482F0, "auto_ships", "function_8482F0", GAME_CDECL(function_8482F0)},
-    {0x848380, "auto_ships", "Shipyard_Allocate", GAME_MEMBER(Shipyard_Allocate)},
-    {0x8484A0, "auto_ships", "function_8484A0", GAME_MEMBER(function_8484A0)},
+    {EXE_ROW(fn::ships::fn_8482F0), "auto_ships", "function_8482F0", GAME_CDECL(function_8482F0)},
+    {EXE_ROW(fn::ships::Shipyard_Allocate), "auto_ships", "Shipyard_Allocate", GAME_MEMBER(Shipyard_Allocate)},
+    {EXE_ROW(fn::ships::fn_8484A0), "auto_ships", "function_8484A0", GAME_MEMBER(function_8484A0)},
 };
 extern "C" const x32::Fn k3a_008482F0 = GAME_CDECL(function_8482F0); extern "C" void k3_008482F0(x32::Cpu& c) { k3a_008482F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008484A0 = GAME_MEMBER(function_8484A0); extern "C" void k3_008484A0(x32::Cpu& c) { k3a_008484A0(c); }   // K3 direct target

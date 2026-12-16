@@ -202,8 +202,8 @@ void tickWarnings(ShipBrain* brain, float seconds) {
     }
     brain->warningLeft += brain->warningInterval - seconds;
     const u8* flags = reinterpret_cast<const u8*>(brain);
-    if (flags[kTorpedo]) playWarning(kTorpedoWarning, brain->ship.get());
-    if (flags[kCollision]) playWarning(kCollisionWarning, brain->ship.get());
+    if (flags[kTorpedo]) playWarning(::game::exe::fn::shipAi::torpedoWarning, brain->ship.get());
+    if (flags[kCollision]) playWarning(::game::exe::fn::shipAi::collisionWarning, brain->ship.get());
 }
 
 // ---- the forbidden zones near the ship. The list is made for a larger box, so that it lasts for some time

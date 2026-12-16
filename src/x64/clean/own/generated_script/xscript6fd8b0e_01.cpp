@@ -82,11 +82,11 @@ void LuaObject_ReadNumberField(LuaObject* self, float* to, s32 arg1, s32 arg2, s
 }
 
 x32::Rep rows[] = {
-    {0x6FE6A0, "auto_script", "DestroyerClass_ReadLuaFields", GAME_MEMBER(DestroyerClass_ReadLuaFields)},
-    {0x6FE780, "auto_script", "LuaTable_ReadNumberOrDefault", GAME_REGISTERS(LuaTable_ReadNumberOrDefault)},
-    {0x6FF170, "auto_script", "DummyKamikazePlaneClass_ReadLuaFields", GAME_MEMBER(DummyKamikazePlaneClass_ReadLuaFields)},
-    {0x700290, "auto_script", "LuaObject_ReadNumberFieldOr", GAME_REGISTERS(LuaObject_ReadNumberFieldOr)},
-    {0x7003B0, "auto_script", "LuaObject_ReadNumberField", GAME_REGISTERS(LuaObject_ReadNumberField)},
+    {EXE_ROW(fn::script::DestroyerClass_ReadLuaFields), "auto_script", "DestroyerClass_ReadLuaFields", GAME_MEMBER(DestroyerClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::BSP_LuaTable_ReadNumberOrDefault), "auto_script", "LuaTable_ReadNumberOrDefault", GAME_REGISTERS(LuaTable_ReadNumberOrDefault)},
+    {EXE_ROW(fn::script::DummyKamikazePlaneClass_ReadLuaFields), "auto_script", "DummyKamikazePlaneClass_ReadLuaFields", GAME_MEMBER(DummyKamikazePlaneClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::BSP_LuaObject_ReadNumberFieldOr_00700290), "auto_script", "LuaObject_ReadNumberFieldOr", GAME_REGISTERS(LuaObject_ReadNumberFieldOr)},
+    {EXE_ROW(fn::script::BSP_LuaObject_ReadNumberField_007003b0), "auto_script", "LuaObject_ReadNumberField", GAME_REGISTERS(LuaObject_ReadNumberField)},
 };
 const bool installed = install(rows);
 }  // namespace

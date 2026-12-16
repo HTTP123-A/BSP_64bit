@@ -49,11 +49,11 @@ void MissionLuaHost_CallNamedThreadSafe(MissionLuaHost* self, Object_6* object, 
                 local.field_8 = 0;
                 exe::String_SplitNonemptyOnByte(string, 46, &local);
                 s32 value_4 = local.field_0->field_4;
-                if (value_4 == 0) value_4 = 0xf87904;
+                if (value_4 == 0) value_4 = game::exe::var::data::data_F87904;
                 exe::LuaMachine_GetGlobal(self->luaMachine, value_4);
                 for (s32 i = 1; i < local.field_4; ++i) {
                     s32 value = at<s32>(local.field_0, i * 8 + 4);
-                    if (value == 0) value = 0xf87904;
+                    if (value == 0) value = game::exe::var::data::data_F87904;
                     exe::LuaMachine_PushString(self->luaMachine, value);
                     exe::LuaMachine_GetTable(self->luaMachine, -2);
                     exe::LuaMachine_Remove(self->luaMachine, -2);
@@ -62,7 +62,7 @@ void MissionLuaHost_CallNamedThreadSafe(MissionLuaHost* self, Object_6* object, 
                 if (object && object->field_0 != 0) {
                     exe::LuaMachine_GetGlobal(self->luaMachine, kText_thisTable);
                     s32 value_42 = object->field_4;
-                    if (value_42 == 0) value_42 = 0xf87904;
+                    if (value_42 == 0) value_42 = game::exe::var::data::data_F87904;
                     exe::LuaMachine_PushString(self->luaMachine, value_42);
                     exe::LuaMachine_GetTable(self->luaMachine, -2);
                     exe::LuaMachine_Remove(self->luaMachine, -2);
@@ -148,9 +148,9 @@ void call_queue_destroy(MissionLuaCallQueue* self) {
 }
 
 x32::Rep rows[] = {
-    {0x887D90, "auto_script", "MissionLuaCallQueue_Clear", GAME_MEMBER(MissionLuaCallQueue_Clear)},
-    {0x887E50, "auto_script", "MissionLuaHost_CallNamedThreadSafe", GAME_MEMBER(MissionLuaHost_CallNamedThreadSafe)},
-    {0x8882B0, "auto_script", "call_queue_destroy", GAME_MEMBER(call_queue_destroy)},
+    {EXE_ROW(fn::script::BSP_MissionLuaCallQueue_Clear), "auto_script", "MissionLuaCallQueue_Clear", GAME_MEMBER(MissionLuaCallQueue_Clear)},
+    {EXE_ROW(fn::menu::callLua), "auto_script", "MissionLuaHost_CallNamedThreadSafe", GAME_MEMBER(MissionLuaHost_CallNamedThreadSafe)},
+    {EXE_ROW(fn::script::call_queue_destroy), "auto_script", "call_queue_destroy", GAME_MEMBER(call_queue_destroy)},
 };
 extern "C" const x32::Fn k3a_00887D90 = GAME_MEMBER(MissionLuaCallQueue_Clear); extern "C" void k3_00887D90(x32::Cpu& c) { k3a_00887D90(c); }   // K3 direct target
 const bool installed = install(rows);

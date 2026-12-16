@@ -77,7 +77,7 @@ float BotPathLegManager_Altitude(BotPathLegManager* self, Plane* plane, Vec3* po
 }
 
 x32::Rep rows[] = {
-    {0x9FC260, "auto_ai", "BotPathLegManager_Altitude", GAME_MEMBER(BotPathLegManager_Altitude)},
+    {EXE_ROW(fn::other::BSP_BotPathLegManager_Altitude), "auto_ai", "BotPathLegManager_Altitude", GAME_MEMBER(BotPathLegManager_Altitude)},
 };
 extern "C" const x32::Fn k3a_009FC260 = GAME_MEMBER(BotPathLegManager_Altitude); extern "C" void k3_009FC260(x32::Cpu& c) { k3a_009FC260(c); }   // K3 direct target
 const bool installed = install(rows);

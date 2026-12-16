@@ -10,7 +10,7 @@ void BitCursor_ReadNumericFloatArray(BitCursor* self, s32 values, u32 count, s32
 }
 
 x32::Rep rows[] = {
-    {0x4294F0, "auto_mixed", "BitCursor_ReadNumericFloatArray", GAME_MEMBER(BitCursor_ReadNumericFloatArray)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadNumericFloatArray), "auto_mixed", "BitCursor_ReadNumericFloatArray", GAME_MEMBER(BitCursor_ReadNumericFloatArray)},
 };
 extern "C" const x32::Fn k3a_004294F0 = GAME_MEMBER(BitCursor_ReadNumericFloatArray); extern "C" void k3_004294F0(x32::Cpu& c) { k3a_004294F0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -23,9 +23,9 @@ s32 UnitGameObject_GetSceneHandle(Battleship* self) {
 void enter_6D0D40(Cpu& c) { enterPrivate(c, 0, [&] { return UnitInstance_ReactToHealthChange(incoming<AirField*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x6D0D40, "auto_ships", "UnitInstance_ReactToHealthChange", enter_6D0D40},
-    {0x6D1DF0, "auto_ships", "UnitInstance_ModelPointer360", GAME_MEMBER(UnitInstance_ModelPointer360)},
-    {0x6D1E80, "auto_ships", "UnitGameObject_GetSceneHandle", GAME_MEMBER(UnitGameObject_GetSceneHandle)},
+    {s32(game::exe::fn::other::BSP_UnitInstance_ReactToHealthChange), "auto_ships", "UnitInstance_ReactToHealthChange", enter_6D0D40},
+    {EXE_ROW(fn::ships::UnitInstance_ModelPointer360), "auto_ships", "UnitInstance_ModelPointer360", GAME_MEMBER(UnitInstance_ModelPointer360)},
+    {EXE_ROW(fn::ships::UnitGameObject_GetSceneHandle), "auto_ships", "UnitGameObject_GetSceneHandle", GAME_MEMBER(UnitGameObject_GetSceneHandle)},
 };
 const bool installed = install(rows);
 }  // namespace

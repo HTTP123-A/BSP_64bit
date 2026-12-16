@@ -17,7 +17,7 @@ void enter_48DC40(Cpu& c) {
     u32 &wordC = memory<u32>(entry - 0xC), &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54);
     u32 &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC62AFEu;
+    word8 = game::exe::fn::eh::BSP_SoldierType_ConstructFromLua;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -28,7 +28,7 @@ void enter_48DC40(Cpu& c) {
     esi = ecx;
     ebp = esi + 8;
     ebx = 0;
-    memory<u32>(esi) = 0xCE66DCu;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CE66DC;
     memory<u32>(esi + 4) = eax;
     word5C = edi;
     word4C = esi;
@@ -36,178 +36,178 @@ void enter_48DC40(Cpu& c) {
     memory<u32>(ebp + 4) = ebx;
     memory<u32>(ebp + 8) = ebx;
     edi = arg2;
-    word60 = 0xCE65B4u;  // "Weight"
+    word60 = game::exe::var::text::Weight;  // "Weight"
     ecx = entry - 0x20;
     word64 = ecx;
     ecx = edi;
     word4 = ebx;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DC96u);  // LuaObject_GetByName
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x56);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x5C, 0xB66270u, 0x48DCA2u);  // LuaObject_GetNumber
+    enter(c, entry - 0x5C, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x62);  // LuaObject_GetNumber
     memory<float>(esi + 0x14) = float(fpu.pop());
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DCB2u);  // LuaObject_Destruct
-    word60 = 0xCE66D0u;  // "FireChance"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x72);  // LuaObject_Destruct
+    word60 = game::exe::var::text::FireChance;  // "FireChance"
     edx = entry - 0x20;
     word64 = edx;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DCC3u);  // LuaObject_GetByName
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x83);  // LuaObject_GetByName
     fpu.push(0.0);
     word60 = ecx;
     part<float>(word60, 0) = float(fpu.pop());
     ecx = eax;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x60, 0xB66330u, 0x48DCD5u);  // LuaReference_GetFloatOrDefault
+    enter(c, entry - 0x60, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x95);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x18) = float(fpu.pop());
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DCE5u);  // LuaObject_Destruct
-    word60 = 0xCE66C8u;  // "Damage"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0xA5);  // LuaObject_Destruct
+    word60 = game::exe::var::text::Damage;  // "Damage"
     eax = entry - 0x20;
     word64 = eax;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DCF6u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3850u));
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0xB6);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3850));
     word60 = ecx;
     ecx = eax;
     part<float>(word60, 0) = float(fpu.pop());
     part<u8>(word4, 0) = u8(3);
-    enter(c, entry - 0x60, 0xB66330u, 0x48DD0Cu);  // LuaReference_GetFloatOrDefault
+    enter(c, entry - 0x60, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0xCC);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1C) = float(fpu.pop());
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DD1Cu);  // LuaObject_Destruct
-    word60 = 0xCE66BCu;  // "MinDistance"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0xDC);  // LuaObject_Destruct
+    word60 = game::exe::var::text::MinDistance;  // "MinDistance"
     ecx = entry - 0x20;
     word64 = ecx;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DD2Du);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3850u));
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0xED);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3850));
     word60 = ecx;
     ecx = eax;
     part<float>(word60, 0) = float(fpu.pop());
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x60, 0xB66330u, 0x48DD43u);  // LuaReference_GetFloatOrDefault
+    enter(c, entry - 0x60, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x103);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x20) = float(fpu.pop());
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DD53u);  // LuaObject_Destruct
-    word60 = 0xCE66B0u;  // "MaxDistance"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x113);  // LuaObject_Destruct
+    word60 = game::exe::var::text::MaxDistance;  // "MaxDistance"
     edx = entry - 0x20;
     word64 = edx;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DD64u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE38B8u));
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x124);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
     word60 = ecx;
     ecx = eax;
     part<float>(word60, 0) = float(fpu.pop());
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x60, 0xB66330u, 0x48DD7Au);  // LuaReference_GetFloatOrDefault
+    enter(c, entry - 0x60, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x13A);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x24) = float(fpu.pop());
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DD8Au);  // LuaObject_Destruct
-    word60 = 0xCE66A4u;  // "MaxEntity"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x14A);  // LuaObject_Destruct
+    word60 = game::exe::var::text::MaxEntity;  // "MaxEntity"
     eax = entry - 0x20;
     word64 = eax;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DD9Bu);  // LuaObject_GetByName
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x15B);  // LuaObject_GetByName
     word60 = 0x14u;
     ecx = eax;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x60, 0xB66380u, 0x48DDA9u);  // LuaReference_GetIntegerOrDefault
+    enter(c, entry - 0x60, game::exe::fn::luaReference::getIntegerOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x169);  // LuaReference_GetIntegerOrDefault
     ecx = entry - 0x20;
     memory<u32>(esi + 0x2C) = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DDB9u);  // LuaObject_Destruct
-    word60 = 0xCE6698u;  // "MininRow"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x179);  // LuaObject_Destruct
+    word60 = game::exe::var::text::MininRow;  // "MininRow"
     ecx = entry - 0x20;
     word64 = ecx;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DDCAu);  // LuaObject_GetByName
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x18A);  // LuaObject_GetByName
     word60 = 1;
     ecx = eax;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x60, 0xB66380u, 0x48DDD8u);  // LuaReference_GetIntegerOrDefault
+    enter(c, entry - 0x60, game::exe::fn::luaReference::getIntegerOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x198);  // LuaReference_GetIntegerOrDefault
     ecx = entry - 0x20;
     memory<u32>(esi + 0x30) = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DDE8u);  // LuaObject_Destruct
-    word60 = 0xCE668Cu;  // "MaxinRow"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x1A8);  // LuaObject_Destruct
+    word60 = game::exe::var::text::MaxinRow;  // "MaxinRow"
     edx = entry - 0x20;
     word64 = edx;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DDF9u);  // LuaObject_GetByName
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x1B9);  // LuaObject_GetByName
     word60 = 2;
     ecx = eax;
     part<u8>(word4, 0) = u8(8);
-    enter(c, entry - 0x60, 0xB66380u, 0x48DE07u);  // LuaReference_GetIntegerOrDefault
+    enter(c, entry - 0x60, game::exe::fn::luaReference::getIntegerOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x1C7);  // LuaReference_GetIntegerOrDefault
     ecx = entry - 0x20;
     memory<u32>(esi + 0x34) = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DE17u);  // LuaObject_Destruct
-    word60 = 0xCE6684u;  // "Defence"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x1D7);  // LuaObject_Destruct
+    word60 = game::exe::var::text::Defence;  // "Defence"
     eax = entry - 0x20;
     word64 = eax;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DE28u);  // LuaObject_GetByName
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x1E8);  // LuaObject_GetByName
     word60 = ebx;
     ecx = eax;
     part<u8>(word4, 0) = u8(9);
-    enter(c, entry - 0x60, 0xB662F0u, 0x48DE35u);  // LuaReference_GetBooleanOrDefault
+    enter(c, entry - 0x60, game::exe::fn::script::BSP_LuaReference_GetBooleanOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x1F5);  // LuaReference_GetBooleanOrDefault
     ecx = entry - 0x20;
     memory<u8>(esi + 0x39) = u8(u8(eax));
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DE45u);  // LuaObject_Destruct
-    word60 = 0xCE6678u;  // "OutingDelay"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x205);  // LuaObject_Destruct
+    word60 = game::exe::var::text::OutingDelay;  // "OutingDelay"
     ecx = entry - 0x20;
     word64 = ecx;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DE56u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE380Cu));
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x216);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE380C));
     word60 = ecx;
     ecx = eax;
     part<float>(word60, 0) = float(fpu.pop());
     part<u8>(word4, 0) = u8(0xAu);
-    enter(c, entry - 0x60, 0xB66330u, 0x48DE6Cu);  // LuaReference_GetFloatOrDefault
+    enter(c, entry - 0x60, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x22C);  // LuaReference_GetFloatOrDefault
     ecx = entry - 0x20;
     memory<float>(esi + 0x28) = float(fpu.pop());
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DE7Cu);  // LuaObject_Destruct
-    word60 = 0xCE666Cu;  // "FakeEffects"
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x23C);  // LuaObject_Destruct
+    word60 = game::exe::var::text::FakeEffects;  // "FakeEffects"
     edx = entry - 0x48;
     word64 = edx;
     ecx = edi;
-    enter(c, entry - 0x64, 0xB67800u, 0x48DE8Du);  // LuaObject_GetByName
+    enter(c, entry - 0x64, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x24D);  // LuaObject_GetByName
     ecx = entry - 0x48;
     part<u8>(word4, 0) = u8(0xBu);
-    enter(c, entry - 0x5C, 0xB65FB0u, 0x48DE9Bu);  // LuaObject_IsNil
+    enter(c, entry - 0x5C, game::exe::fn::planes::luaIsNil, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x25B);  // LuaObject_IsNil
     if (u8(eax) != 0) goto at48DFA2;
     ecx = entry - 0x48;
-    enter(c, entry - 0x5C, 0xB661B0u, 0x48DEACu);  // LuaObject_IsTable
+    enter(c, entry - 0x5C, game::exe::fn::luaObject::isTable, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x26C);  // LuaObject_IsTable
     if (u8(eax) == 0) goto at48DFA2;
     ecx = entry - 0x20;
-    enter(c, entry - 0x5C, 0xB65F50u, 0x48DEBDu);  // LuaObject_Construct
+    enter(c, entry - 0x5C, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x27D);  // LuaObject_Construct
     ecx = entry - 0x34;
     part<u8>(word4, 0) = u8(0xCu);
-    enter(c, entry - 0x5C, 0xB65F50u, 0x48DECBu);  // LuaObject_Construct
+    enter(c, entry - 0x5C, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x28B);  // LuaObject_Construct
     eax = entry - 0x34;
     word60 = eax;
     ecx = entry - 0x20;
     word64 = ecx;
     ecx = entry - 0x48;
     part<u8>(word4, 0) = u8(0xDu);
-    enter(c, entry - 0x64, 0xB67080u, 0x48DEE3u);  // LuaObject_IterateFirst
+    enter(c, entry - 0x64, game::exe::fn::mission::firstPair, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x2A3);  // LuaObject_IterateFirst
     edx = entry - 0x34;
     word60 = edx;
     ecx = entry - 0x48;
-    enter(c, entry - 0x60, 0xB66420u, 0x48DEF1u);  // LuaObject_IsUnbound
+    enter(c, entry - 0x60, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x2B1);  // LuaObject_IsUnbound
     if (u8(eax) != 0) goto at48DF86;
 at48DF00:
     word60 = 0x14u;
-    enter(c, entry - 0x60, 0xBF681Bu, 0x48DF07u);  // operator_new_00bf681b
+    enter(c, entry - 0x60, game::exe::fn::crt::newMemory, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x2C7);  // operator_new_00bf681b
     arg1 = eax;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(0xEu);
@@ -215,7 +215,7 @@ at48DF00:
     ecx = entry - 0x34;
     word60 = ecx;
     ecx = eax;
-    enter(c, entry - 0x60, 0x487770u, 0x48DF23u);  // SoldierFakeEffect_ConstructFromLua
+    enter(c, entry - 0x60, game::exe::fn::script::BSP_SoldierFakeEffect_ConstructFromLua, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x2E3);  // SoldierFakeEffect_ConstructFromLua
     edi = eax;
     goto at48DF29;
 at48DF27:
@@ -231,7 +231,7 @@ at48DF29:
 at48DF42:
     word60 = eax;
     ecx = ebp;
-    enter(c, entry - 0x60, 0x482510u, 0x48DF4Au);  // PodPointerArray_Reserve_00482510
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_PodPointerArray_Reserve_00482510, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x30A);  // PodPointerArray_Reserve_00482510
 at48DF4A:
     edx = memory<u32>(ebp + 4);
     eax = memory<u32>(ebp);
@@ -245,23 +245,23 @@ at48DF59:
     edx = entry - 0x20;
     word64 = edx;
     ecx = entry - 0x48;
-    enter(c, entry - 0x64, 0xB67190u, 0x48DF70u);  // LuaObject_IterateNext
+    enter(c, entry - 0x64, game::exe::fn::mission::nextPair, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x330);  // LuaObject_IterateNext
     eax = entry - 0x34;
     word60 = eax;
     ecx = entry - 0x48;
-    enter(c, entry - 0x60, 0xB66420u, 0x48DF7Eu);  // LuaObject_IsUnbound
+    enter(c, entry - 0x60, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x33E);  // LuaObject_IsUnbound
     if (u8(eax) == 0) goto at48DF00;
 at48DF86:
     ecx = entry - 0x34;
     part<u8>(word4, 0) = u8(0xCu);
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DF94u);  // LuaObject_Destruct
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x354);  // LuaObject_Destruct
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(0xBu);
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DFA2u);  // LuaObject_Destruct
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x362);  // LuaObject_Destruct
 at48DFA2:
     ecx = entry - 0x48;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0xB67700u, 0x48DFAFu);  // LuaObject_Destruct
+    enter(c, entry - 0x5C, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoldierType_ConstructFromLua + 0x36F);  // LuaObject_Destruct
     ecx = wordC;
     edi = word5C;
     eax = esi;
@@ -288,7 +288,7 @@ at4A5AA8:
     eax = entry + 4;
     word1C = eax;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x4A5750u, 0x4A5AB4u);
+    enter(c, entry - 0x1C, game::exe::fn::scene::fn_4A5750, game::exe::fn::hullBody::forgetPieces + 0x14);
     ecx = memory<u32>(eax + 4);
     if (ecx == 0) goto at4A5AFC;
     edx = memory<u32>(eax + 8);
@@ -298,7 +298,7 @@ at4A5AA8:
     eax = entry + 4;
     word1C = eax;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x4A5750u, 0x4A5AD1u);
+    enter(c, entry - 0x1C, game::exe::fn::scene::fn_4A5750, game::exe::fn::hullBody::forgetPieces + 0x31);
     esi = eax;
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto at4A5AE4;
@@ -307,7 +307,7 @@ at4A5AA8:
     { const u32 old = u32(s32(ecx)); const u32 result = u32(u32(s32(ecx) >> 2)); ecx = result; zero = result == 0; }
     if (!zero) goto at4A5AE9;
 at4A5AE4:
-    enter(c, entry - 0x18, 0xBF6713u, 0x4A5AE9u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::hullBody::forgetPieces + 0x49);  // LIBCRT_unmatched_00bf6713
 at4A5AE9:
     edx = memory<u32>(esi + 4);
     ecx = memory<u32>(edx);
@@ -315,7 +315,7 @@ at4A5AE9:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax);
     word1C = 1;
-    enter(c, entry - 0x1C, edx, 0x4A5AFAu);
+    enter(c, entry - 0x1C, edx, game::exe::fn::hullBody::forgetPieces + 0x5A);
     goto at4A5AA8;
 at4A5AFC:
     eax = entry + 4;
@@ -323,7 +323,7 @@ at4A5AFC:
     ecx = entry - 0x10;
     word20 = ecx;
     ecx = edi;
-    enter(c, entry - 0x20, 0x48CF20u, 0x4A5B0Du);  // STL_Tree_Find_0048cf20
+    enter(c, entry - 0x20, game::exe::fn::other::STL_Tree_Find_0048cf20, game::exe::fn::hullBody::forgetPieces + 0x6D);  // STL_Tree_Find_0048cf20
     edx = memory<u32>(eax + 4);
     eax = memory<u32>(eax);
     word1C = edx;
@@ -331,15 +331,15 @@ at4A5AFC:
     ecx = entry - 8;
     word24 = ecx;
     ecx = edi;
-    enter(c, entry - 0x24, 0x491F40u, 0x4A5B20u);  // STL_Tree_EraseIterator_00491f40
+    enter(c, entry - 0x24, game::exe::fn::other::STL_Tree_EraseIterator_00491f40, game::exe::fn::hullBody::forgetPieces + 0x80);  // STL_Tree_EraseIterator_00491f40
     edi = word18;
     esi = word14;
     c.esp = entry + 8; return;
 }
 
 x32::Rep rows[] = {
-    {0x48DC40, "auto_script", "SoldierType_ConstructFromLua", enter_48DC40},
-    {0x4A5AA0, "auto_script", "BreakupRegistry_DestroyUnitEntries", enter_4A5AA0},
+    {s32(game::exe::fn::script::BSP_SoldierType_ConstructFromLua), "auto_script", "SoldierType_ConstructFromLua", enter_48DC40},
+    {s32(game::exe::fn::hullBody::forgetPieces), "auto_script", "BreakupRegistry_DestroyUnitEntries", enter_4A5AA0},
 };
 const bool installed = install(rows);
 }  // namespace

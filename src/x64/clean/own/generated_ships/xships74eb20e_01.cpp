@@ -34,9 +34,9 @@ bool ShipClass_DeriveTurnFieldsThunk(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x74EB20, "auto_ships", "ship_sink_write", GAME_MEMBER(ship_sink_write)},
-    {0x74EB80, "auto_ships", "ship_sink_read", GAME_MEMBER(ship_sink_read)},
-    {0x758140, "auto_ships", "ShipClass_DeriveTurnFieldsThunk", GAME_MEMBER(ShipClass_DeriveTurnFieldsThunk)},
+    {EXE_ROW(fn::ships::ship_sink_write), "auto_ships", "ship_sink_write", GAME_MEMBER(ship_sink_write)},
+    {EXE_ROW(fn::ships::ship_sink_read), "auto_ships", "ship_sink_read", GAME_MEMBER(ship_sink_read)},
+    {EXE_ROW(fn::ships::ShipClass_DeriveTurnFieldsThunk), "auto_ships", "ShipClass_DeriveTurnFieldsThunk", GAME_MEMBER(ShipClass_DeriveTurnFieldsThunk)},
 };
 const bool installed = install(rows);
 }  // namespace

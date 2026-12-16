@@ -77,7 +77,7 @@ void MissionLoad_ResolveEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 a
         auto* sizedStoragePool_44 = local.sizedStoragePool_4.get();
         leave = false;
         if (sizedStoragePool_44) {
-            if (exe::stricmp(sizedStoragePool_44, 0xceb488) == 0) {
+            if (exe::stricmp(sizedStoragePool_44, s32(game::exe::var::rdata::rdata_CEB488)) == 0) {
                 value2 = 0;
                 setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
                 sizedStoragePool_4 = local.sizedStoragePool_4.get();
@@ -97,7 +97,7 @@ void MissionLoad_ResolveEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 a
             sizedStoragePool_42 = local.sizedStoragePool_4.get();
             if (sizedStoragePool_42) break;
         }
-        sizedStoragePool_42 = pointer<SizedStoragePool>(0xE198FC);
+        sizedStoragePool_42 = pointer<SizedStoragePool>(game::exe::var::data::data_E198FC);
     } while (false);
     if (!leave) {
         const s32 value = u16(exe::function_BF8417(sizedStoragePool_42));
@@ -163,7 +163,7 @@ void MissionLoad_ResolveEntityRefByNumberKey(s32 arg1, s32 arg2, s32 arg3, s32 a
         auto* sizedStoragePool_43 = local.sizedStoragePool_4.get();
         leave = false;
         if (sizedStoragePool_43) {
-            if (exe::stricmp(sizedStoragePool_43, 0xceb488) == 0) {
+            if (exe::stricmp(sizedStoragePool_43, s32(game::exe::var::rdata::rdata_CEB488)) == 0) {
                 value3 = 0;
                 exe::LuaObject_SetLightUserdataAtIndex(&luaObject2, value, value3);
                 sizedStoragePool_4 = local.sizedStoragePool_4.get();
@@ -177,7 +177,7 @@ void MissionLoad_ResolveEntityRefByNumberKey(s32 arg1, s32 arg2, s32 arg3, s32 a
             sizedStoragePool_42 = local.sizedStoragePool_4.get();
             if (sizedStoragePool_42) break;
         }
-        sizedStoragePool_42 = pointer<SizedStoragePool>(0xE198FC);
+        sizedStoragePool_42 = pointer<SizedStoragePool>(game::exe::var::data::data_E198FC);
     } while (false);
     if (!leave) {
         const s32 value2 = u16(exe::function_BF8417(sizedStoragePool_42));
@@ -294,18 +294,18 @@ ScenePosition* ScenePosition_FromNamedEntity(ScenePosition* self, ScenePropertyB
 void enter_6AC260(Cpu& c) { enterPrivate(c, 1, [&] { return Entity_ForwardXZNormalized(incoming<Entity*>(c.ecx), incoming<EntityPose*>(c.eax), incomingArgument<Vec3*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x696340, "auto_scene", "ObserverEndpoint_NotifySlot08", GAME_MEMBER(ObserverEndpoint_NotifySlot08)},
-    {0x6AC260, "auto_scene", "Entity_ForwardXZNormalized", enter_6AC260},
-    {0x6AC490, "auto_scene", "BuildingPad_SetOccupant", GAME_MEMBER(BuildingPad_SetOccupant)},
-    {0x6AC4D0, "auto_scene", "EntryList_RegisterWithManager21D0", GAME_MEMBER(EntryList_RegisterWithManager21D0)},
-    {0x6AE280, "auto_scene", "MissionLoad_ResolveEntityRefByStringKey", GAME_STDCALL(MissionLoad_ResolveEntityRefByStringKey)},
-    {0x6AE870, "auto_scene", "MissionLoad_ResolveEntityRefByNumberKey", GAME_STDCALL(MissionLoad_ResolveEntityRefByNumberKey)},
-    {0x6AF3D0, "auto_scene", "EntityNetworkId_FromNameStub", GAME_STDCALL(EntityNetworkId_FromNameStub)},
-    {0x6AFE80, "auto_scene", "MissionEntityNameMap_Construct", GAME_MEMBER(MissionEntityNameMap_Construct)},
-    {0x6AFEC0, "auto_scene", "MissionEntityNameMap_ScalarDeletingDestructor", GAME_MEMBER(MissionEntityNameMap_ScalarDeletingDestructor)},
-    {0x6BC030, "auto_scene", "Entity_VKindIs1Or2", GAME_MEMBER(Entity_VKindIs1Or2)},
-    {0x6D2120, "auto_scene", "Entity_NthPartOfType0C", GAME_MEMBER(Entity_NthPartOfType0C)},
-    {0x6D2190, "auto_scene", "ScenePosition_FromNamedEntity", GAME_REGISTERS(ScenePosition_FromNamedEntity)},
+    {EXE_ROW(fn::other::BSP_ObserverEndpoint_NotifySlot08), "auto_scene", "ObserverEndpoint_NotifySlot08", GAME_MEMBER(ObserverEndpoint_NotifySlot08)},
+    {s32(game::exe::fn::other::BSP_Entity_ForwardXZNormalized), "auto_scene", "Entity_ForwardXZNormalized", enter_6AC260},
+    {EXE_ROW(fn::buildingPad::setOccupant), "auto_scene", "BuildingPad_SetOccupant", GAME_MEMBER(BuildingPad_SetOccupant)},
+    {EXE_ROW(fn::other::BSP_EntryList_RegisterWithManager21D0), "auto_scene", "EntryList_RegisterWithManager21D0", GAME_MEMBER(EntryList_RegisterWithManager21D0)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey), "auto_scene", "MissionLoad_ResolveEntityRefByStringKey", GAME_STDCALL(MissionLoad_ResolveEntityRefByStringKey)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_ResolveEntityRefByNumberKey), "auto_scene", "MissionLoad_ResolveEntityRefByNumberKey", GAME_STDCALL(MissionLoad_ResolveEntityRefByNumberKey)},
+    {EXE_ROW(fn::units::numberForName), "auto_scene", "EntityNetworkId_FromNameStub", GAME_STDCALL(EntityNetworkId_FromNameStub)},
+    {EXE_ROW(fn::script::BSP_MissionEntityNameMap_Construct), "auto_scene", "MissionEntityNameMap_Construct", GAME_MEMBER(MissionEntityNameMap_Construct)},
+    {EXE_ROW(fn::scene::MissionEntityNameMap_ScalarDeletingDestructor), "auto_scene", "MissionEntityNameMap_ScalarDeletingDestructor", GAME_MEMBER(MissionEntityNameMap_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::planes::isAttackOrder), "auto_scene", "Entity_VKindIs1Or2", GAME_MEMBER(Entity_VKindIs1Or2)},
+    {EXE_ROW(fn::other::BSP_Entity_NthPartOfType0C), "auto_scene", "Entity_NthPartOfType0C", GAME_MEMBER(Entity_NthPartOfType0C)},
+    {EXE_ROW(fn::other::BSP_ScenePosition_FromNamedEntity), "auto_scene", "ScenePosition_FromNamedEntity", GAME_REGISTERS(ScenePosition_FromNamedEntity)},
 };
 extern "C" const x32::Fn k3a_00696340 = GAME_MEMBER(ObserverEndpoint_NotifySlot08); extern "C" void k3_00696340(x32::Cpu& c) { k3a_00696340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006AC490 = GAME_MEMBER(BuildingPad_SetOccupant); extern "C" void k3_006AC490(x32::Cpu& c) { k3a_006AC490(c); }   // K3 direct target

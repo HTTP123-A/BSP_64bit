@@ -56,7 +56,7 @@ void HudPlaneScreen_UpdateInstruments(HudPlaneScreen* self, float dt, s32 a, s32
     local3 = x - local3 * 0.104f;
     exe::GuiWidget_SetLocalY(guiWidget, local3);
     if (!(g_E19690 & 1)) {
-        global<u32>(0xE19690) |= 1;
+        global<u32>(game::exe::var::data::data_E19690) |= 1;
         g_E1968C = 1.4660766f;
     }
     const float x_E84 = self->entityPose_168->field_E84;
@@ -487,7 +487,7 @@ void HudPlaneScreen_UpdateInstruments(HudPlaneScreen* self, float dt, s32 a, s32
 }
 
 x32::Rep rows[] = {
-    {0x609BD0, "lanec_planes", "HudPlaneScreen_UpdateInstruments", GAME_MEMBER(HudPlaneScreen_UpdateInstruments)},
+    {EXE_ROW(fn::plane::instruments), "lanec_planes", "HudPlaneScreen_UpdateInstruments", GAME_MEMBER(HudPlaneScreen_UpdateInstruments)},
 };
 const bool installed = install(rows);
 }  // namespace

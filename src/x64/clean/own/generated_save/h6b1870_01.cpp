@@ -90,7 +90,7 @@ void MissionSave_NameTablesByStringKey(const String* parentPath, u32 keyIsString
 }
 
 x32::Rep rows[] = {
-    {0x6B1870, "auto_save", "MissionSave_NameTablesByStringKey", GAME_REGISTERS(MissionSave_NameTablesByStringKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_NameTablesByStringKey), "auto_save", "MissionSave_NameTablesByStringKey", GAME_REGISTERS(MissionSave_NameTablesByStringKey)},
 };
 const bool installed = install(rows);
 }  // namespace

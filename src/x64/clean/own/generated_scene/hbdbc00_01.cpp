@@ -13,7 +13,7 @@ s32 VfsNameProbeVisitor_ReadProvider(VFS* self, Object_3* object, String* string
 }
 
 x32::Rep rows[] = {
-    {0xBDBC00, "auto_scene", "VfsNameProbeVisitor_ReadProvider", GAME_MEMBER(VfsNameProbeVisitor_ReadProvider)},
+    {EXE_ROW(fn::scene::VfsNameProbeVisitor_ReadProvider), "auto_scene", "VfsNameProbeVisitor_ReadProvider", GAME_MEMBER(VfsNameProbeVisitor_ReadProvider)},
 };
 const bool installed = install(rows);
 }  // namespace

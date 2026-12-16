@@ -5,21 +5,21 @@
 #include "xsounda882c0e_types.h"
 
 namespace game::xsounda882c0e {
-constexpr u32 kTable_SoundAuxiliaryTree = 0xD5B460;   // table of functions
-constexpr u32 kTable_SoundSystem = 0xD5B44C;   // table of functions
-inline Ref<Object_3>& g_F8BBCC = global<Ref<Object_3>>(0xF8BBCC);
+constexpr u32 kTable_SoundAuxiliaryTree = game::exe::var::rdata::rdata_D5B460;   // table of functions
+constexpr u32 kTable_SoundSystem = game::exe::var::rdata::rdata_D5B44C;   // table of functions
+inline Ref<Object_3>& g_F8BBCC = global<Ref<Object_3>>(game::exe::var::mission::dialogs);
 namespace exe {
-inline s32 SoundSystem_Close(Word self, Word edi_) { return callWith<s32>(0xA7E240, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {}); }
-inline s32 SoundConfigurationEffects_Shutdown(Word self) { return call<s32>(0xA7F560, self); }
-inline s32 SoundSystem_DestructBase(Word self, Word ebx_) { return callWith<s32>(0xA816B0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 SoundSampleCache_ClearAndResetWord(Word self) { return callVia<s32>(k3_00A82C00, 0xA82C00, self); }
-inline s32 SoundAuxiliaryTree_RegisterSingletonBase_Provisional(Word self) { return call<s32>(0xA880E0, self); }
-inline s32 SoundAuxiliaryTree_UnregisterSingletonBase_Provisional(Word self) { return call<s32>(0xA88180, self); }
-inline Object_6* STL_SoundNameTree_AllocateBlackNode_Provisional() { return call<Object_6*>(0xA88270, 0); }
-inline s32 STL_SoundSampleTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xA88490, self, {a1, a2, a3, a4, a5}); }
-inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return callVia<s32>(k3_00BCFCA0, 0xBCFCA0, self, {a1}); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(0x415350, 0); }
+inline s32 SoundSystem_Close(Word self, Word edi_) { return callWith<s32>(game::exe::fn::sound::BSP_SoundSystem_Close, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {}); }
+inline s32 SoundConfigurationEffects_Shutdown(Word self) { return call<s32>(game::exe::fn::sound::BSP_SoundConfigurationEffects_Shutdown, self); }
+inline s32 SoundSystem_DestructBase(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::sound::BSP_SoundSystem_DestructBase, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 SoundSampleCache_ClearAndResetWord(Word self) { return callVia<s32>(k3_00A82C00, game::exe::fn::sound::BSP_SoundSampleCache_ClearAndResetWord, self); }
+inline s32 SoundAuxiliaryTree_RegisterSingletonBase_Provisional(Word self) { return call<s32>(game::exe::fn::sound::BSP_SoundAuxiliaryTree_RegisterSingletonBase_Pro, self); }
+inline s32 SoundAuxiliaryTree_UnregisterSingletonBase_Provisional(Word self) { return call<s32>(game::exe::fn::sound::BSP_SoundAuxiliaryTree_UnregisterSingletonBase_P, self); }
+inline Object_6* STL_SoundNameTree_AllocateBlackNode_Provisional() { return callVia<Object_6*>(k3_00A88270, game::exe::fn::sound::STL_SoundNameTree_AllocateBlackNode_Provisional, 0); }
+inline s32 STL_SoundSampleTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::sound::STL_SoundSampleTree_EraseRange, self, {a1, a2, a3, a4, a5}); }
+inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return callVia<s32>(k3_00BCFCA0, game::exe::fn::shared::forgetSingleton, self, {a1}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
 }
 }

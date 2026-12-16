@@ -170,10 +170,10 @@ s32 PlaneSquadron_AttachLuaSelfAndSpawnPlanes(PlaneSquadron* self) {
             value_43 = local.field_4;
             result->field_C0 = spawnDescriptorCopy;
             if (value_43 == 1) {
-                exe::NativeString_Assign(&string2, 0xcf100c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CF100C));
                 concat = exe::NativeString_Concat(&self->name, &string5, &string2);
                 characters3 = concat->characters.get();
-                if (!characters3) characters3 = pointer<char>(0xF87445);
+                if (!characters3) characters3 = pointer<char>(game::exe::var::data::data_F87445);
                 string7 = &result->field_154;
                 if (!characters3) {
                     value4 = 0;
@@ -196,7 +196,7 @@ s32 PlaneSquadron_AttachLuaSelfAndSpawnPlanes(PlaneSquadron* self) {
                 buildMemberName = exe::LandConvoy_BuildMemberName(&landConvoy, local.field_0 + 1);
                 concat2 = exe::NativeString_Concat(exe::NativeString_Concat(&self->name, &string4, &string), &string3, buildMemberName);
                 characters5 = concat2->characters.get();
-                if (!characters5) characters5 = pointer<char>(0xF87445);
+                if (!characters5) characters5 = pointer<char>(game::exe::var::data::data_F87445);
                 string6 = &result->field_154;
                 if (!characters5) {
                     value5 = 0;
@@ -535,12 +535,12 @@ char* RocketClass_ReadLuaFields(RocketClass* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x7AAF50, "auto_script", "LuaObject_GetFloatField", GAME_REGISTERS(LuaObject_GetFloatField)},
-    {0x7AC780, "auto_script", "MParatrooperClass_ReadLuaFields", GAME_MEMBER(MParatrooperClass_ReadLuaFields)},
-    {0x7F4580, "auto_script", "PlaneSquadron_AttachLuaSelfAndSpawnPlanes", GAME_MEMBER(PlaneSquadron_AttachLuaSelfAndSpawnPlanes)},
-    {0x7FFC00, "auto_script", "RaceRecord_ReadLua", GAME_MEMBER(RaceRecord_ReadLua)},
-    {0x8082A0, "auto_script", "SensorClassTable_LoadFromLua", GAME_MEMBER(SensorClassTable_LoadFromLua)},
-    {0x809CB0, "auto_script", "RocketClass_ReadLuaFields", GAME_MEMBER(RocketClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::BSP_LuaObject_GetFloatField_007aaf50), "auto_script", "LuaObject_GetFloatField", GAME_REGISTERS(LuaObject_GetFloatField)},
+    {EXE_ROW(fn::script::MParatrooperClass_ReadLuaFields), "auto_script", "MParatrooperClass_ReadLuaFields", GAME_MEMBER(MParatrooperClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::PlaneSquadron_AttachLuaSelfAndSpawnPlanes), "auto_script", "PlaneSquadron_AttachLuaSelfAndSpawnPlanes", GAME_MEMBER(PlaneSquadron_AttachLuaSelfAndSpawnPlanes)},
+    {EXE_ROW(fn::script::RaceRecord_ReadLua), "auto_script", "RaceRecord_ReadLua", GAME_MEMBER(RaceRecord_ReadLua)},
+    {EXE_ROW(fn::script::SensorClassTable_LoadFromLua), "auto_script", "SensorClassTable_LoadFromLua", GAME_MEMBER(SensorClassTable_LoadFromLua)},
+    {EXE_ROW(fn::script::RocketClass_ReadLuaFields), "auto_script", "RocketClass_ReadLuaFields", GAME_MEMBER(RocketClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -8,8 +8,8 @@ namespace {
 // 813DC0
 void UnitStateMessage_Serialize(SessionMessage* self, BitCursor* bitCursor) {
     exe::SessionMessage_WriteExtendedHeader(self, bitCursor);
-    exe::BitCursor_WriteNumericFloat(bitCursor, self->field_28, 0, 1, 0x46bb8000, 22);
-    exe::BitCursor_WriteNumericFloat(bitCursor, self->field_30, 0, 1, 0x46bb8000, 22);
+    exe::BitCursor_WriteNumericFloat(bitCursor, self->field_28, 0, 1, s32(floatBits(2.4e+04f)), 22);
+    exe::BitCursor_WriteNumericFloat(bitCursor, self->field_30, 0, 1, s32(floatBits(2.4e+04f)), 22);
     exe::BitCursor_WriteNumericFloat(bitCursor, self->entries, 0, 1, 0x40490fdb, 16);
     exe::BitCursor_WriteNumericFloat(bitCursor, self->field_24, 0, 1, 1.5f, 10);
     exe::BitCursor_WriteNumericFloat(bitCursor, self->field_34, 0, 1, 5e+01f, 12);
@@ -48,7 +48,7 @@ s32 LuaBinding_LoadCheckpoint(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_LoadCheckpoint_failed));
     string.destroy();
     if (!(g_F881CC & 1)) {
-        global<u32>(0xF881CC) |= 1;
+        global<u32>(game::exe::var::data::data_F881CC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F881C8 = 0;
@@ -77,7 +77,7 @@ s32 LuaBinding_SaveCheckpoint(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SaveCheckpoint_failed));
     string.destroy();
     if (!(g_F881D4 & 1)) {
-        global<u32>(0xF881D4) |= 1;
+        global<u32>(game::exe::var::data::data_F881D4) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F881D0 = 0;
@@ -232,7 +232,7 @@ s32 StringListWarning_SaveArchive(StringListWarning* self, Object_26* object) {
         Object_29* object2 = pointer<Object_29>(self->field_70 + s32(value * 8));
         local.field_0 = 0;
         s32 value_4 = object2->field_4;
-        if (value_4 == 0) value_4 = 0xf8a0c8;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_F8A0C8;
         local.field_4 = value_4;
         callVirtual(object, 3, {1, value, local.field_0, local.field_4});
         ++value;
@@ -243,18 +243,18 @@ s32 StringListWarning_SaveArchive(StringListWarning* self, Object_26* object) {
 void enter_8D5030(Cpu& c) { enterPrivate(c, 0, [&] { return Settings_RefreshDownloadedContent(incoming<Settings*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x813DC0, "auto_save", "UnitStateMessage_Serialize", GAME_MEMBER(UnitStateMessage_Serialize)},
-    {0x84C800, "auto_save", "STGun_ReadArchive", GAME_MEMBER(STGun_ReadArchive)},
-    {0x8ACA30, "auto_save", "LuaBinding_LoadCheckpoint", GAME_MEMBER(LuaBinding_LoadCheckpoint)},
-    {0x8ACB70, "auto_save", "LuaBinding_SaveCheckpoint", GAME_MEMBER(LuaBinding_SaveCheckpoint)},
-    {0x8D47F0, "auto_save", "LanguageCatalog_DestroyScannerHolder", GAME_MEMBER(LanguageCatalog_DestroyScannerHolder)},
-    {0x8D5030, "auto_save", "Settings_RefreshDownloadedContent", enter_8D5030},
-    {0x8D79A0, "auto_save", "Settings_CompleteProfileRestore", GAME_STDCALL(Settings_CompleteProfileRestore)},
-    {0x903D80, "auto_save", "MatrixInterpolator_WriteArchive", GAME_MEMBER(MatrixInterpolator_WriteArchive)},
-    {0x904250, "auto_save", "function_904250", GAME_STDCALL(function_904250)},
-    {0x96B640, "auto_save", "function_96B640", GAME_STDCALL(function_96B640)},
-    {0x96D2F0, "auto_save", "EntityWarning_SaveArchive", GAME_MEMBER(EntityWarning_SaveArchive)},
-    {0x96D330, "auto_save", "StringListWarning_SaveArchive", GAME_MEMBER(StringListWarning_SaveArchive)},
+    {EXE_ROW(fn::save::UnitStateMessage_Serialize), "auto_save", "UnitStateMessage_Serialize", GAME_MEMBER(UnitStateMessage_Serialize)},
+    {EXE_ROW(fn::save::STGun_ReadArchive), "auto_save", "STGun_ReadArchive", GAME_MEMBER(STGun_ReadArchive)},
+    {EXE_ROW(fn::save::LuaBinding_LoadCheckpoint), "auto_save", "LuaBinding_LoadCheckpoint", GAME_MEMBER(LuaBinding_LoadCheckpoint)},
+    {EXE_ROW(fn::save::LuaBinding_SaveCheckpoint), "auto_save", "LuaBinding_SaveCheckpoint", GAME_MEMBER(LuaBinding_SaveCheckpoint)},
+    {EXE_ROW(fn::save::LanguageCatalog_DestroyScannerHolder), "auto_save", "LanguageCatalog_DestroyScannerHolder", GAME_MEMBER(LanguageCatalog_DestroyScannerHolder)},
+    {s32(game::exe::fn::other::BSP_Settings_RefreshDownloadedContent), "auto_save", "Settings_RefreshDownloadedContent", enter_8D5030},
+    {EXE_ROW(fn::mission::settingsRead), "auto_save", "Settings_CompleteProfileRestore", GAME_STDCALL(Settings_CompleteProfileRestore)},
+    {EXE_ROW(fn::save::MatrixInterpolator_WriteArchive), "auto_save", "MatrixInterpolator_WriteArchive", GAME_MEMBER(MatrixInterpolator_WriteArchive)},
+    {EXE_ROW(fn::save::fn_904250), "auto_save", "function_904250", GAME_STDCALL(function_904250)},
+    {EXE_ROW(fn::save::fn_96B640), "auto_save", "function_96B640", GAME_STDCALL(function_96B640)},
+    {EXE_ROW(fn::save::EntityWarning_SaveArchive), "auto_save", "EntityWarning_SaveArchive", GAME_MEMBER(EntityWarning_SaveArchive)},
+    {EXE_ROW(fn::save::StringListWarning_SaveArchive), "auto_save", "StringListWarning_SaveArchive", GAME_MEMBER(StringListWarning_SaveArchive)},
 };
 extern "C" const x32::Fn k3a_0096B640 = GAME_STDCALL(function_96B640); extern "C" void k3_0096B640(x32::Cpu& c) { k3a_0096B640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00904250 = GAME_STDCALL(function_904250); extern "C" void k3_00904250(x32::Cpu& c) { k3a_00904250(c); }   // K3 direct target

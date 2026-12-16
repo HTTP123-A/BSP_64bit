@@ -27,7 +27,7 @@ Angles* Camera_DirectionAngleDelta(Angles* result, float fromX, float fromY, flo
 }
 
 x32::Rep rows[] = {
-    {0x794750, "auto_camera_and_input", "Camera_DirectionAngleDelta", GAME_MEMBER(Camera_DirectionAngleDelta)},
+    {EXE_ROW(fn::camera::directionAngleDelta), "auto_camera_and_input", "Camera_DirectionAngleDelta", GAME_MEMBER(Camera_DirectionAngleDelta)},
 };
 extern "C" const x32::Fn k3a_00794750 = GAME_MEMBER(Camera_DirectionAngleDelta); extern "C" void k3_00794750(x32::Cpu& c) { k3a_00794750(c); }   // K3 direct target
 const bool installed = install(rows);

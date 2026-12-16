@@ -69,9 +69,9 @@ SpatialSoundEvent* SpatialSoundEvent_Construct(SpatialSoundEvent* self, s32 arg1
 }
 
 x32::Rep rows[] = {
-    {0xA89C60, "auto_sound", "SoundEvent_GetProgressConstant", GAME_STDCALL(SoundEvent_GetProgressConstant)},
-    {0xA89D00, "auto_sound", "SoundEvent_GetAudibility", GAME_MEMBER(SoundEvent_GetAudibility)},
-    {0xA89DC0, "auto_sound", "SpatialSoundEvent_Construct", GAME_MEMBER(SpatialSoundEvent_Construct)},
+    {EXE_ROW(fn::sound::SoundEvent_GetProgressConstant), "auto_sound", "SoundEvent_GetProgressConstant", GAME_STDCALL(SoundEvent_GetProgressConstant)},
+    {EXE_ROW(fn::sound::SoundEvent_GetAudibility), "auto_sound", "SoundEvent_GetAudibility", GAME_MEMBER(SoundEvent_GetAudibility)},
+    {EXE_ROW(fn::sound::BSP_SpatialSoundEvent_Construct), "auto_sound", "SpatialSoundEvent_Construct", GAME_MEMBER(SpatialSoundEvent_Construct)},
 };
 extern "C" const x32::Fn k3a_00A89DC0 = GAME_MEMBER(SpatialSoundEvent_Construct); extern "C" void k3_00A89DC0(x32::Cpu& c) { k3a_00A89DC0(c); }   // K3 direct target
 const bool installed = install(rows);

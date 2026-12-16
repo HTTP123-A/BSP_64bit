@@ -354,18 +354,18 @@ void enter_605B20(Cpu& c) { enterPrivate(c, 1, [&] { return HudPlaneScreen_StepL
 void enter_606800(Cpu& c) { enterPrivate(c, 0, [&] { return PlaneCockpitCamera_Destruct(incoming<PlaneCockpitCamera*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x605B20, "auto_planes", "HudPlaneScreen_StepLowAltitudeBlink", enter_605B20},
-    {0x605E50, "auto_planes", "PlaneHudScreen_EnsureChaseCamera", GAME_MEMBER(PlaneHudScreen_EnsureChaseCamera)},
-    {0x6065D0, "auto_planes", "PlaneCockpitCamera_Construct", GAME_MEMBER(PlaneCockpitCamera_Construct)},
-    {0x6067D0, "auto_planes", "CG_scalar_deleting_dtor_00606880_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_00606880_Adjustor10)},
-    {0x6067E0, "auto_planes", "PlaneCockpitCamera_ScalarDeletingDtor_Adjustor170", GAME_MEMBER(PlaneCockpitCamera_ScalarDeletingDtor_Adjustor170)},
-    {0x6067F0, "auto_planes", "CG_scalar_deleting_dtor_00606880_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_00606880_Adjustor24)},
-    {0x606800, "auto_planes", "PlaneCockpitCamera_Destruct", enter_606800},
-    {0x6068A0, "auto_planes", "PlaneHudScreen_UpdateViewFov", GAME_MEMBER(PlaneHudScreen_UpdateViewFov)},
-    {0x606950, "auto_planes", "HudPlaneScreen_Destruct", GAME_MEMBER(HudPlaneScreen_Destruct)},
-    {0x606A80, "auto_planes", "HudPlaneScreen_GetScreenId", GAME_STDCALL(HudPlaneScreen_GetScreenId)},
-    {0x606A90, "auto_planes", "HudPlaneScreen_Register", GAME_MEMBER(HudPlaneScreen_Register)},
-    {0x607F60, "auto_planes", "PlaneHudScreen_EnsureCockpitCamera", GAME_MEMBER(PlaneHudScreen_EnsureCockpitCamera)},
+    {s32(game::exe::fn::planes::BSP_HudPlaneScreen_StepLowAltitudeBlink), "auto_planes", "HudPlaneScreen_StepLowAltitudeBlink", enter_605B20},
+    {EXE_ROW(fn::planes::BSP_PlaneHudScreen_EnsureChaseCamera), "auto_planes", "PlaneHudScreen_EnsureChaseCamera", GAME_MEMBER(PlaneHudScreen_EnsureChaseCamera)},
+    {EXE_ROW(fn::planes::BSP_PlaneCockpitCamera_Construct), "auto_planes", "PlaneCockpitCamera_Construct", GAME_MEMBER(PlaneCockpitCamera_Construct)},
+    {EXE_ROW(fn::planes::CG_scalar_deleting_dtor_00606880_Adjustor10), "auto_planes", "CG_scalar_deleting_dtor_00606880_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_00606880_Adjustor10)},
+    {EXE_ROW(fn::planes::PlaneCockpitCamera_ScalarDeletingDtor_Adjustor17), "auto_planes", "PlaneCockpitCamera_ScalarDeletingDtor_Adjustor170", GAME_MEMBER(PlaneCockpitCamera_ScalarDeletingDtor_Adjustor170)},
+    {EXE_ROW(fn::planes::CG_scalar_deleting_dtor_00606880_Adjustor24), "auto_planes", "CG_scalar_deleting_dtor_00606880_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_00606880_Adjustor24)},
+    {s32(game::exe::fn::planes::BSP_PlaneCockpitCamera_Destruct), "auto_planes", "PlaneCockpitCamera_Destruct", enter_606800},
+    {EXE_ROW(fn::planes::BSP_PlaneHudScreen_UpdateViewFov), "auto_planes", "PlaneHudScreen_UpdateViewFov", GAME_MEMBER(PlaneHudScreen_UpdateViewFov)},
+    {EXE_ROW(fn::planes::HudPlaneScreen_Destruct), "auto_planes", "HudPlaneScreen_Destruct", GAME_MEMBER(HudPlaneScreen_Destruct)},
+    {EXE_ROW(fn::planes::HudPlaneScreen_GetScreenId), "auto_planes", "HudPlaneScreen_GetScreenId", GAME_STDCALL(HudPlaneScreen_GetScreenId)},
+    {EXE_ROW(fn::planes::HudPlaneScreen_Register), "auto_planes", "HudPlaneScreen_Register", GAME_MEMBER(HudPlaneScreen_Register)},
+    {EXE_ROW(fn::planes::BSP_PlaneHudScreen_EnsureCockpitCamera), "auto_planes", "PlaneHudScreen_EnsureCockpitCamera", GAME_MEMBER(PlaneHudScreen_EnsureCockpitCamera)},
 };
 extern "C" const x32::Fn k3a_00605E50 = GAME_MEMBER(PlaneHudScreen_EnsureChaseCamera); extern "C" void k3_00605E50(x32::Cpu& c) { k3a_00605E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006065D0 = GAME_MEMBER(PlaneCockpitCamera_Construct); extern "C" void k3_006065D0(x32::Cpu& c) { k3a_006065D0(c); }   // K3 direct target

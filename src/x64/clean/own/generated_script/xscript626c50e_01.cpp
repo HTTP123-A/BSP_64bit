@@ -35,7 +35,7 @@ void LuaOptionTables_ApplyDefaultStrings() {
                 subscript->assign(*string);
                 s32 global_E196D02 = g_E196D0;
                 if (global_E196D02 == 0 || i >= u32(g_E196D4 - global_E196D02 >> 3)) global_E196D02 = g_E196D0;
-                const bool result = exe::function_48F230(exe::function_48F930(0xE196FCu, &local, i));
+                const bool result = exe::function_48F230(exe::function_48F930(game::exe::var::data::data_E196FC, &local, i));
                 at<s32>(exe::STL_StringIntMap_Subscript(p, global_E196D02 + s32(i * 8)), 8) = result;
                 global_E196D4 = g_E196D4;
                 global_E196D0 = g_E196D0;
@@ -65,7 +65,7 @@ void LuaOptionTables_ApplyDefaultStrings() {
                 auto* global_E19718 = g_E19718.get();
                 local.field_4.address = addressOf(global_E19718);
                 local.field_8 = 0u;
-                local.field_0 = 0xe19710;
+                local.field_0 = game::exe::var::data::data_E19710;
                 exe::STL_BitIterator_Advance(&local, j);
                 auto* child_4 = local.field_4.get();
                 const u32 value_8 = local.field_8;
@@ -101,7 +101,7 @@ void LuaOptionTables_ApplyDefaultStrings() {
                 auto* global_E1972C = g_E1972C.get();
                 local.field_4.address = addressOf(global_E1972C);
                 local.field_8 = 0u;
-                local.field_0 = 0xe19724;
+                local.field_0 = game::exe::var::data::data_E19724;
                 exe::STL_BitIterator_Advance(&local, k);
                 auto* child_42 = local.field_4.get();
                 const u32 value_82 = local.field_8;
@@ -136,7 +136,7 @@ void LuaOptionTables_ApplyDefaultStrings() {
                 subscript4->assign(*string4);
                 s32 global_E196D03 = g_E196D0;
                 if (global_E196D03 == 0 || m >= u32(g_E196D4 - global_E196D03 >> 3)) global_E196D03 = g_E196D0;
-                const bool result2 = exe::function_48F230(exe::function_48F930(0xE196FCu, &local, m));
+                const bool result2 = exe::function_48F230(exe::function_48F930(game::exe::var::data::data_E196FC, &local, m));
                 at<s32>(exe::STL_StringIntMap_Subscript(p2, global_E196D03 + s32(m * 8)), 8) = result2;
                 global_E196D4 = g_E196D4;
                 global_E196D0 = g_E196D0;
@@ -166,7 +166,7 @@ void LuaOptionTables_ApplyDefaultStrings() {
                 auto* global_E197182 = g_E19718.get();
                 local.field_4.address = addressOf(global_E197182);
                 local.field_8 = 0u;
-                local.field_0 = 0xe19710;
+                local.field_0 = game::exe::var::data::data_E19710;
                 exe::STL_BitIterator_Advance(&local, n);
                 auto* child_43 = local.field_4.get();
                 const u32 value_83 = local.field_8;
@@ -202,7 +202,7 @@ void LuaOptionTables_ApplyDefaultStrings() {
                 auto* global_E1972C2 = g_E1972C.get();
                 local.field_4.address = addressOf(global_E1972C2);
                 local.field_8 = 0u;
-                local.field_0 = 0xe19724;
+                local.field_0 = game::exe::var::data::data_E19724;
                 exe::STL_BitIterator_Advance(&local, index);
                 auto* child_44 = local.field_4.get();
                 const u32 value_84 = local.field_8;
@@ -229,7 +229,7 @@ void function_647370() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -272,7 +272,7 @@ void Game_ClearMissionLuaGlobals() {
     string.construct(pointer<char>(kText_thisTable));
     exe::LuaObject_Destruct(&luaObject, exe::LuaObject_SetNil(exe::LuaStateOwner_GetGlobals(&g_E188A8->field_1A0C, &luaObject), &string));
     string.destroy();
-    auto* object = pointer<Object_21>(0xE08DF0);
+    auto* object = pointer<Object_21>(game::exe::var::data::data_E08DF0);
     String string2{};
     struct { LuaObject part; u8 rest[13]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
@@ -282,17 +282,17 @@ void Game_ClearMissionLuaGlobals() {
         exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_SetNil(exe::LuaStateOwner_GetGlobals(&g_E188A8->field_1A0C, &luaObject2), &string2));
         string2.destroy();
         object = advance(object, 4);
-        if (s32(addressOf(object)) >= 0xe08dfc) return;
+        if (s32(addressOf(object)) >= s32(game::exe::var::data::data_E08DFC)) return;
     }
 }
 
 x32::Rep rows[] = {
-    {0x626C50, "auto_script", "LuaOptionTables_ApplyDefaultStrings", GAME_STDCALL(LuaOptionTables_ApplyDefaultStrings)},
-    {0x647370, "auto_script", "function_647370", GAME_STDCALL(function_647370)},
-    {0x64A8E0, "auto_script", "HudShipScreen45_TriggerUnitPing", GAME_MEMBER(HudShipScreen45_TriggerUnitPing)},
-    {0x6529D0, "auto_script", "function_6529D0", GAME_MEMBER(function_6529D0)},
-    {0x692FB0, "auto_script", "AwardTracker_TriggerForcedHint", GAME_MEMBER(AwardTracker_TriggerForcedHint)},
-    {0x6AD600, "auto_script", "Game_ClearMissionLuaGlobals", GAME_STDCALL(Game_ClearMissionLuaGlobals)},
+    {EXE_ROW(fn::luaOptionTables::applyDefaultStrings), "auto_script", "LuaOptionTables_ApplyDefaultStrings", GAME_STDCALL(LuaOptionTables_ApplyDefaultStrings)},
+    {EXE_ROW(fn::script::fn_647370), "auto_script", "function_647370", GAME_STDCALL(function_647370)},
+    {EXE_ROW(fn::script::HudShipScreen45_TriggerUnitPing), "auto_script", "HudShipScreen45_TriggerUnitPing", GAME_MEMBER(HudShipScreen45_TriggerUnitPing)},
+    {EXE_ROW(fn::script::function_6529D0), "auto_script", "function_6529D0", GAME_MEMBER(function_6529D0)},
+    {EXE_ROW(fn::awardTracker::triggerForcedHint), "auto_script", "AwardTracker_TriggerForcedHint", GAME_MEMBER(AwardTracker_TriggerForcedHint)},
+    {EXE_ROW(fn::script::BSP_Game_ClearMissionLuaGlobals), "auto_script", "Game_ClearMissionLuaGlobals", GAME_STDCALL(Game_ClearMissionLuaGlobals)},
 };
 extern "C" const x32::Fn k3a_00647370 = GAME_STDCALL(function_647370); extern "C" void k3_00647370(x32::Cpu& c) { k3a_00647370(c); }   // K3 direct target
 const bool installed = install(rows);

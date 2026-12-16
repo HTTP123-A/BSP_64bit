@@ -24,7 +24,7 @@ Object_3* find_robot_config(s32 value) {
     u32 local[2]{};
     exe::construct_borrowed_cstring_key(local, value);
     Object_2 local2{};
-    exe::STL_robot_registry_find(0xF89994u, &local2, local);
+    exe::STL_robot_registry_find(game::exe::var::data::data_F89994, &local2, local);
     exe::destroy_cstring_key(local);
     auto* object_1 = g_F89998.get();
     auto* child_4 = local2.field_4.get();
@@ -37,7 +37,7 @@ Object_1* clear_robot_registry() {
     auto* child_0 = g_F89998->field_0.get();
     Object_4 local{};
     local.field_4.address = addressOf(child_0);
-    local.field_0 = 0xf89994;
+    local.field_0 = game::exe::var::data::data_F89994;
     for (;;) {
         auto* object_1 = g_F89998.get();
         if (child_0 == object_1) break;
@@ -46,7 +46,7 @@ Object_1* clear_robot_registry() {
         exe::function_8FE0B0(&local);
         child_0 = local.field_4.get();
     }
-    exe::function_9009D0(0xF89994u, g_F89998->field_4);
+    exe::function_9009D0(game::exe::var::data::data_F89994, g_F89998->field_4);
     auto* object_12 = g_F89998.get();
     object_12->field_4.address = addressOf(object_12);
     auto* object_13 = g_F89998.get();
@@ -72,7 +72,7 @@ Object_6* function_900F50(Out_of_range_std* self, Object_6* object, s32 arg2, Ob
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_1* child_43{};
     Object_1* child_8{};
@@ -350,7 +350,7 @@ void function_946B90() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -358,17 +358,17 @@ void function_946B90() {
 void enter_92BD00(Cpu& c) { enterPrivate(c, 0, [&] { return UnitParts_DisableLandAvoidance(incoming<UnitParts*>(c.ecx), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0x9009D0, "auto_ai", "function_9009D0", GAME_MEMBER(function_9009D0)},
-    {0x900AF0, "auto_ai", "find_robot_config", GAME_MEMBER(find_robot_config)},
-    {0x900BB0, "auto_ai", "clear_robot_registry", GAME_STDCALL(clear_robot_registry)},
-    {0x900F50, "auto_ai", "function_900F50", GAME_MEMBER(function_900F50)},
-    {0x903580, "auto_ai", "TorpedoBot_SetFireTargetFlag", GAME_MEMBER(TorpedoBot_SetFireTargetFlag)},
-    {0x9035A0, "auto_ai", "TorpedoBot_SetFireTarget", GAME_MEMBER(TorpedoBot_SetFireTarget)},
-    {0x905300, "auto_ai", "SlotCounter_Increment", GAME_MEMBER(SlotCounter_Increment)},
-    {0x914EF0, "auto_ai", "BotScheduler_Update", GAME_MEMBER(BotScheduler_Update)},
-    {0x922990, "auto_ai", "Target_FakedTypeFamily", GAME_REGISTERS(Target_FakedTypeFamily)},
-    {0x92BD00, "auto_ai", "UnitParts_DisableLandAvoidance", enter_92BD00},
-    {0x946B90, "auto_ai", "function_946B90", GAME_STDCALL(function_946B90)},
+    {EXE_ROW(fn::AI::fn_9009D0), "auto_ai", "function_9009D0", GAME_MEMBER(function_9009D0)},
+    {EXE_ROW(fn::ai::find_robot_config_00900af0), "auto_ai", "find_robot_config", GAME_MEMBER(find_robot_config)},
+    {EXE_ROW(fn::ai::clear_robot_registry_00900bb0), "auto_ai", "clear_robot_registry", GAME_STDCALL(clear_robot_registry)},
+    {EXE_ROW(fn::ai::function_900F50), "auto_ai", "function_900F50", GAME_MEMBER(function_900F50)},
+    {EXE_ROW(fn::ai::TorpedoBot_SetFireTargetFlag), "auto_ai", "TorpedoBot_SetFireTargetFlag", GAME_MEMBER(TorpedoBot_SetFireTargetFlag)},
+    {EXE_ROW(fn::ai::TorpedoBot_SetFireTarget), "auto_ai", "TorpedoBot_SetFireTarget", GAME_MEMBER(TorpedoBot_SetFireTarget)},
+    {EXE_ROW(fn::other::BSP_SlotCounter_Increment), "auto_ai", "SlotCounter_Increment", GAME_MEMBER(SlotCounter_Increment)},
+    {EXE_ROW(fn::ai::BotScheduler_Update), "auto_ai", "BotScheduler_Update", GAME_MEMBER(BotScheduler_Update)},
+    {EXE_ROW(fn::ai::BSP_Target_FakedTypeFamily), "auto_ai", "Target_FakedTypeFamily", GAME_REGISTERS(Target_FakedTypeFamily)},
+    {s32(game::exe::fn::unitParts::disableLandAvoidance), "auto_ai", "UnitParts_DisableLandAvoidance", enter_92BD00},
+    {EXE_ROW(fn::ai::function_946B90), "auto_ai", "function_946B90", GAME_STDCALL(function_946B90)},
 };
 extern "C" const x32::Fn k3a_009009D0 = GAME_MEMBER(function_9009D0); extern "C" void k3_009009D0(x32::Cpu& c) { k3a_009009D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00900AF0 = GAME_MEMBER(find_robot_config); extern "C" void k3_00900AF0(x32::Cpu& c) { k3a_00900AF0(c); }   // K3 direct target

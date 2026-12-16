@@ -10,7 +10,7 @@ void* Object_FieldAt8Accessor(Object* self) {
 }
 
 x32::Rep rows[] = {
-    {0xC32000, "lanec_shared", "Object_FieldAt8Accessor", GAME_MEMBER(Object_FieldAt8Accessor)},
+    {EXE_ROW(fn::object::fieldAt8Accessor), "lanec_shared", "Object_FieldAt8Accessor", GAME_MEMBER(Object_FieldAt8Accessor)},
 };
 const bool installed = install(rows);
 }  // namespace

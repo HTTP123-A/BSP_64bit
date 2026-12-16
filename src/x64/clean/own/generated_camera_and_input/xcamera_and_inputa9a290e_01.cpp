@@ -17,8 +17,8 @@ MouseInputDevice* MouseInputDevice_Construct(MouseInputDevice* self, Object_2* o
     self->doubleClickSeconds = 0;
     self->field_22C = 0;
     self->field_228 = 0;
-    callInterface(object, 3, {0xd78eec, p, 0});
-    callInterface((*p).get(), 11, {0xd795fc});
+    callInterface(object, 3, {s32(game::exe::var::rdata::rdata_D78EEC), p, 0});
+    callInterface((*p).get(), 11, {s32(game::exe::var::rdata::rdata_D795FC)});
     self->globals = 0;
     self->field_235 = call<s32>(imported(kImport_GetSystemMetrics), 0, {23}) != 0;
     const s32 result = call<s32>(imported(kImport_GetDoubleClickTime), 0);
@@ -38,8 +38,8 @@ KeyboardInputDevice* KeyboardInputDevice_Construct(KeyboardInputDevice* self, Ob
     exe::KeyboardInputDevice_InitializeState_Provisional(self);
     auto* p = &self->field_30C;
     self->assignedSlot = kTable_KeyboardInputDevice;
-    callInterface(object, 3, {0xd78efc, p, 0});
-    callInterface((*p).get(), 11, {0xd79804});
+    callInterface(object, 3, {s32(game::exe::var::rdata::rdata_D78EFC), p, 0});
+    callInterface((*p).get(), 11, {s32(game::exe::var::rdata::rdata_D79804)});
     Object_7* table = pointer<Object_7>((*p)->table);
     const s32 provisional = exe::Platform_GetWindow_Provisional(g_109CF04);
     auto* p2 = (*p).get();
@@ -166,18 +166,18 @@ s32 select_native_mouse_control(MouseDevice* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA9A290, "auto_camera_and_input", "MouseInputDevice_Construct", GAME_MEMBER(MouseInputDevice_Construct)},
-    {0xA9A380, "auto_camera_and_input", "MouseInput_GetDoubleClickSeconds", GAME_MEMBER(MouseInput_GetDoubleClickSeconds)},
-    {0xA9A3E0, "auto_camera_and_input", "KeyboardInputDevice_Construct", GAME_MEMBER(KeyboardInputDevice_Construct)},
-    {0xA9A470, "auto_camera_and_input", "CG_scalar_deleting_dtor_A9A470", GAME_MEMBER(CG_scalar_deleting_dtor_A9A470)},
-    {0xA9A5A0, "auto_camera_and_input", "XInputDevice_Construct", GAME_MEMBER(XInputDevice_Construct)},
-    {0xA9A610, "auto_camera_and_input", "XInputDevice_QueryDown", GAME_MEMBER(XInputDevice_QueryDown)},
-    {0xA9A660, "auto_camera_and_input", "XInputDevice_Value", GAME_MEMBER(XInputDevice_Value)},
-    {0xA9A7C0, "auto_camera_and_input", "CG_scalar_deleting_dtor_A9A7C0", GAME_MEMBER(CG_scalar_deleting_dtor_A9A7C0)},
-    {0xA9AA40, "auto_camera_and_input", "XInputDevice_ConstructControlName", GAME_STDCALL(XInputDevice_ConstructControlName)},
-    {0xA9AAB0, "auto_camera_and_input", "native_mouse_has_activity", GAME_MEMBER(native_mouse_has_activity)},
-    {0xA9AAE0, "auto_camera_and_input", "native_mouse_buttons_active", GAME_MEMBER(native_mouse_buttons_active)},
-    {0xA9AB10, "auto_camera_and_input", "select_native_mouse_control", GAME_MEMBER(select_native_mouse_control)},
+    {EXE_ROW(fn::camera::BSP_MouseInputDevice_Construct), "auto_camera_and_input", "MouseInputDevice_Construct", GAME_MEMBER(MouseInputDevice_Construct)},
+    {EXE_ROW(fn::camera_and_input::MouseInput_GetDoubleClickSeconds), "auto_camera_and_input", "MouseInput_GetDoubleClickSeconds", GAME_MEMBER(MouseInput_GetDoubleClickSeconds)},
+    {EXE_ROW(fn::camera::BSP_KeyboardInputDevice_Construct), "auto_camera_and_input", "KeyboardInputDevice_Construct", GAME_MEMBER(KeyboardInputDevice_Construct)},
+    {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor_A9A470), "auto_camera_and_input", "CG_scalar_deleting_dtor_A9A470", GAME_MEMBER(CG_scalar_deleting_dtor_A9A470)},
+    {EXE_ROW(fn::camera::BSP_XInputDevice_Construct), "auto_camera_and_input", "XInputDevice_Construct", GAME_MEMBER(XInputDevice_Construct)},
+    {EXE_ROW(fn::camera_and_input::XInputDevice_QueryDown), "auto_camera_and_input", "XInputDevice_QueryDown", GAME_MEMBER(XInputDevice_QueryDown)},
+    {EXE_ROW(fn::camera_and_input::XInputDevice_Value), "auto_camera_and_input", "XInputDevice_Value", GAME_MEMBER(XInputDevice_Value)},
+    {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor_A9A7C0), "auto_camera_and_input", "CG_scalar_deleting_dtor_A9A7C0", GAME_MEMBER(CG_scalar_deleting_dtor_A9A7C0)},
+    {EXE_ROW(fn::camera_and_input::XInputDevice_ConstructControlName), "auto_camera_and_input", "XInputDevice_ConstructControlName", GAME_STDCALL(XInputDevice_ConstructControlName)},
+    {EXE_ROW(fn::camera_and_input::native_mouse_has_activity), "auto_camera_and_input", "native_mouse_has_activity", GAME_MEMBER(native_mouse_has_activity)},
+    {EXE_ROW(fn::camera_and_input::native_mouse_buttons_active), "auto_camera_and_input", "native_mouse_buttons_active", GAME_MEMBER(native_mouse_buttons_active)},
+    {EXE_ROW(fn::camera_and_input::select_native_mouse_control), "auto_camera_and_input", "select_native_mouse_control", GAME_MEMBER(select_native_mouse_control)},
 };
 extern "C" const x32::Fn k3a_00A9A290 = GAME_MEMBER(MouseInputDevice_Construct); extern "C" void k3_00A9A290(x32::Cpu& c) { k3a_00A9A290(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A9A3E0 = GAME_MEMBER(KeyboardInputDevice_Construct); extern "C" void k3_00A9A3E0(x32::Cpu& c) { k3a_00A9A3E0(c); }   // K3 direct target

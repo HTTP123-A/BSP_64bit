@@ -38,7 +38,7 @@ at4CC955:
     esi -= 0x60u;
     word14 = esi;
     ecx = esi + ebp;
-    enter(c, entry - 0x14, 0x4C9220u, 0x4CC961u);  // LocalisedEntry_Assign
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_LocalisedEntry_Assign, game::exe::fn::network::fn_4CC920 + 0x41);  // LocalisedEntry_Assign
     if (esi != edi) goto at4CC955;
 at4CC965:
     edi = word10;
@@ -50,7 +50,7 @@ at4CC965:
 }
 
 x32::Rep rows[] = {
-    {0x4CC920, "auto_network", "sub_4CC920", enter_4CC920},
+    {s32(game::exe::fn::network::fn_4CC920), "auto_network", "sub_4CC920", enter_4CC920},
 };
 const bool installed = install(rows);
 }  // namespace

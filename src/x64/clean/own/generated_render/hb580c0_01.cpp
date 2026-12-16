@@ -17,7 +17,7 @@ void ShaderConstantRows_Resize(ShaderConstantRows* self, s32 count) {
 }
 
 x32::Rep rows[] = {
-    {0xB580C0, "auto_render", "ShaderConstantRows_Resize", GAME_MEMBER(ShaderConstantRows_Resize)},
+    {EXE_ROW(fn::render::BSP_ShaderConstantRows_Resize), "auto_render", "ShaderConstantRows_Resize", GAME_MEMBER(ShaderConstantRows_Resize)},
 };
 const bool installed = install(rows);
 }  // namespace

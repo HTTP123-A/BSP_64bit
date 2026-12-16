@@ -4,9 +4,9 @@
 #include "xshipsc47ff0e_types.h"
 
 namespace game::xshipsc47ff0e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
 namespace exe {
-inline s32 DYN_Body_ClearManifolds(Word a1) { return call<s32>(0xC43AA0, 0, {a1}); }
+inline s32 DYN_Body_ClearManifolds(Word a1) { return call<s32>(game::exe::fn::other::DYN_Body_ClearManifolds_00C43AA0, 0, {a1}); }
 }
 }

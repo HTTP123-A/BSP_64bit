@@ -5,46 +5,46 @@
 #include "xai9d0c10e_types.h"
 
 namespace game::xai9d0c10e {
-constexpr u32 kTable_BotTaskTorpedo = 0xD213C8;   // table of functions
-constexpr u32 kTable_BotTaskTorpedo_ = 0xD213C0;   // table of functions
-constexpr u32 kTable_BotTaskTorpedo__ = 0xD213BC;   // table of functions
-inline u8& g_E17BF2 = global<u8>(0xE17BF2);
-inline u32& g_F876B0 = global<u32>(0xF876B0);
+constexpr u32 kTable_BotTaskTorpedo = game::exe::var::rdata::rdata_D213C8;   // table of functions
+constexpr u32 kTable_BotTaskTorpedo_ = game::exe::var::rdata::rdata_D213C0;   // table of functions
+constexpr u32 kTable_BotTaskTorpedo__ = game::exe::var::rdata::rdata_D213BC;   // table of functions
+inline u8& g_E17BF2 = global<u8>(game::exe::var::ai::squadronsStayValue);
+inline u32& g_F876B0 = global<u32>(game::exe::var::stepNumber);
 namespace exe {
-inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, 0x99C6F0, self, {a1, a2}); }
-inline s32 BotStateFollow_Enter_Provisional(Word self) { return callVia<s32>(k3_009BED80, 0x9BED80, self); }
-inline s32 BotStateFollow_Tick(Word self, Word a1) { return call<s32>(0x9C1FD0, self, {a1}); }
-inline s32 BotApproachTorpedo_RedrawAimError(Word self) { return callVia<s32>(k3_009D02A0, 0x9D02A0, self); }
-inline s32 BotStateTorpedoGoAway_UpdateGeometry(Word self) { return callVia<s32>(k3_009D0C10, 0x9D0C10, self); }
-inline PlaneSquadron* BotApproachTorpedo_UpdateRunTime(Word self) { return call<PlaneSquadron*>(0x9D1360, self); }
-inline float BotApproachTorpedo_TimeToTarget(Word self) { return callFloatVia(k3_009D1500, 0x9D1500, self); }
-inline s32 BotStateTorpedoPrepare_ReleaseGated(Word self, Word a1) { return callVia<s32>(k3_009D25A0, 0x9D25A0, self, {a1}); }
-inline s32 BotTaskTorpedo_ConstructStates(Word self, Word a1, Word a2) { return call<s32>(0x9D2DA0, self, {a1, a2}); }
-inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, 0x9F9980, self, {a1}); }
-inline s32 PilotBot_CommandHeadingToPoint(Word self, Word a1) { return callVia<s32>(k3_009F9E40, 0x9F9E40, self, {a1}); }
-inline float Bot_FlyToPointHeading(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callFloat(0x9FD570, self, {a1, a2, a3, a4, a5, a6}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 BotStateRegistry_Destroy(Word self) { return callVia<s32>(k3_004116D0, 0x4116D0, self); }
-inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414C60, 0x414C60, self); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Geometry_HeadingAngle(Word self) { return callFloat(0x414EB0, self); }
-inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415510, self, edx_); }
-inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415550, self, edx_); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
-inline Object_12* GameTuning_GetSingleton(Word self) { return call<Object_12*>(0x42E740, self); }
-inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(0x438AA0, 0, {a1, a2}); }
-inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(0x438B10, 0, {a1, a2}); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, 0x6CDD70, self); }
-inline s32 LandSharedState_Destroy(Word self, Word ebx_) { return callWith<s32>(0x7B45F0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline float Unit_LargestAaGunRange(Word self) { return callFloatVia(k3_007B5BE0, 0x7B5BE0, self); }
-inline s32 LandMoveToState_Destroy(Word self) { return call<s32>(0x7B65E0, self); }
-inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, 0x7B8AD0, self); }
-inline s32 Unit_RequestOrdnanceRelease(Word self) { return callVia<s32>(k3_007BBBA0, 0x7BBBA0, self); }
-inline float Weapon_DropFallTime(Word self, Word a1) { return callFloatVia(k3_007BCC80, 0x7BCC80, self, {a1}); }
-inline float WeaponController_TorpedoRunValue(Word self) { return callFloat(0x7BCFA0, self); }
-template <class... A> s32 PlaneSquadron_AssignFormationIndices(Word self, A... a) { return callVia<s32>(k3_007ED260, 0x7ED260, self, {Word(a)...}); }
-inline s32 Bot_NearFieldUnitAvoidanceProbe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x7F0280, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, game::exe::fn::ai::BSP_BotTask_ConstructBase, self, {a1, a2}); }
+inline s32 BotStateFollow_Enter_Provisional(Word self) { return callVia<s32>(k3_009BED80, game::exe::fn::other::BSP_BotStateFollow_Enter_Provisional, self); }
+inline s32 BotStateFollow_Tick(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotStateFollow_Tick, self, {a1}); }
+inline s32 BotApproachTorpedo_RedrawAimError(Word self) { return callVia<s32>(k3_009D02A0, game::exe::fn::render::BSP_BotApproachTorpedo_RedrawAimError, self); }
+inline s32 BotStateTorpedoGoAway_UpdateGeometry(Word self) { return callVia<s32>(k3_009D0C10, game::exe::fn::weapons::BSP_BotStateTorpedoGoAway_UpdateGeometry, self); }
+inline PlaneSquadron* BotApproachTorpedo_UpdateRunTime(Word self) { return call<PlaneSquadron*>(game::exe::fn::weapons::BSP_BotApproachTorpedo_UpdateRunTime, self); }
+inline float BotApproachTorpedo_TimeToTarget(Word self) { return callFloatVia(k3_009D1500, game::exe::fn::weapons::BSP_BotApproachTorpedo_TimeToTarget, self); }
+inline s32 BotStateTorpedoPrepare_ReleaseGated(Word self, Word a1) { return callVia<s32>(k3_009D25A0, game::exe::fn::weapons::BSP_BotStateTorpedoPrepare_ReleaseGated, self, {a1}); }
+inline s32 BotTaskTorpedo_ConstructStates(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::weapons::BSP_BotTaskTorpedo_ConstructStates, self, {a1, a2}); }
+inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
+inline s32 PilotBot_CommandHeadingToPoint(Word self, Word a1) { return callVia<s32>(k3_009F9E40, game::exe::fn::planes::BSP_PilotBot_CommandHeadingToPoint, self, {a1}); }
+inline float Bot_FlyToPointHeading(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callFloat(game::exe::fn::ai::BSP_Bot_FlyToPointHeading, self, {a1, a2, a3, a4, a5, a6}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 BotStateRegistry_Destroy(Word self) { return callVia<s32>(k3_004116D0, game::exe::fn::other::BSP_BotStateRegistry_Destroy, self); }
+inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414C60, game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, self); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline float Geometry_HeadingAngle(Word self) { return callFloat(game::exe::fn::other::BSP_Geometry_HeadingAngle, self); }
+inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
+inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline Object_12* GameTuning_GetSingleton(Word self) { return call<Object_12*>(game::exe::fn::settings::tuning, self); }
+inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::turnBetween, 0, {a1, a2}); }
+inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, game::exe::fn::followObserverMember::destroy, self); }
+inline s32 LandSharedState_Destroy(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_LandSharedState_Destroy, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline float Unit_LargestAaGunRange(Word self) { return callFloatVia(k3_007B5BE0, game::exe::fn::weapons::BSP_Unit_LargestAaGunRange, self); }
+inline s32 LandMoveToState_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_LandMoveToState_Destroy, self); }
+inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
+inline s32 Unit_RequestOrdnanceRelease(Word self) { return callVia<s32>(k3_007BBBA0, game::exe::fn::planes::releaseOrdnance, self); }
+inline float Weapon_DropFallTime(Word self, Word a1) { return callFloatVia(k3_007BCC80, game::exe::fn::weapon::dropFallTime, self, {a1}); }
+inline float WeaponController_TorpedoRunValue(Word self) { return callFloat(game::exe::fn::weapons::BSP_WeaponController_TorpedoRunValue, self); }
+template <class... A> s32 PlaneSquadron_AssignFormationIndices(Word self, A... a) { return callVia<s32>(k3_007ED260, game::exe::fn::planes::numberPlanes, self, {Word(a)...}); }
+inline s32 Bot_NearFieldUnitAvoidanceProbe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(game::exe::fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe, self, {a1, a2, a3, a4, a5, a6}); }
 }
 }

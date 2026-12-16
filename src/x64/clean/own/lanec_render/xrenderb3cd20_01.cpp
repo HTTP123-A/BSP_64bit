@@ -15,8 +15,8 @@ s32 D3D9Surface_GetSampleCount(D3D9Surface* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB3CD20, "lanec_render", "D3D9Surface_GetHeight", GAME_MEMBER(D3D9Surface_GetHeight)},
-    {0xB3CD30, "lanec_render", "D3D9Surface_GetSampleCount", GAME_MEMBER(D3D9Surface_GetSampleCount)},
+    {EXE_ROW(fn::render::D3D9Surface_GetHeight), "lanec_render", "D3D9Surface_GetHeight", GAME_MEMBER(D3D9Surface_GetHeight)},
+    {EXE_ROW(fn::render::D3D9Surface_GetSampleCount), "lanec_render", "D3D9Surface_GetSampleCount", GAME_MEMBER(D3D9Surface_GetSampleCount)},
 };
 const bool installed = install(rows);
 }  // namespace

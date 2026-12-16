@@ -56,8 +56,8 @@ void ReferencePayload_CopyRawStorage(ReferencePayload* self, Object_5* object) {
 }
 
 x32::Rep rows[] = {
-    {0x87C640, "auto_weapons", "DamageableClass_ConstructBase", GAME_MEMBER(DamageableClass_ConstructBase)},
-    {0x8F0340, "auto_weapons", "ReferencePayload_CopyRawStorage", GAME_MEMBER(ReferencePayload_CopyRawStorage)},
+    {EXE_ROW(fn::deviceClass::construct), "auto_weapons", "DamageableClass_ConstructBase", GAME_MEMBER(DamageableClass_ConstructBase)},
+    {EXE_ROW(fn::weapons::BSP_ReferencePayload_CopyRawStorage), "auto_weapons", "ReferencePayload_CopyRawStorage", GAME_MEMBER(ReferencePayload_CopyRawStorage)},
 };
 extern "C" const x32::Fn k3a_0087C640 = GAME_MEMBER(DamageableClass_ConstructBase); extern "C" void k3_0087C640(x32::Cpu& c) { k3a_0087C640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F0340 = GAME_MEMBER(ReferencePayload_CopyRawStorage); extern "C" void k3_008F0340(x32::Cpu& c) { k3a_008F0340(c); }   // K3 direct target

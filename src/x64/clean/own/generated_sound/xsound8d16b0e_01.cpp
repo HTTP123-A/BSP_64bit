@@ -12,7 +12,7 @@ char* LuaBinding_SoundFade(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SoundFade_failed));
     string.destroy();
     if (!(g_F88908 & 1)) {
-        global<u32>(0xF88908) |= 1;
+        global<u32>(game::exe::var::data::data_F88908) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88904 = 0;
@@ -97,7 +97,7 @@ s32 GameSettings_GetVoiceLanguageName(GameSettings* self) {
     if (u8(value) != 0) return kText_authentic;
     const s32 value2 = at<s32>(g_F88974, self->width * 32 + 20);
     if (value2 != 0) return value2;
-    return 0xf88a3c;
+    return s32(game::exe::var::data::data_F88A3C);
 }
 
 // 8DBE90
@@ -124,7 +124,7 @@ void ObjectiveSounds_PlayThrottled(ObjectiveSounds* self, s32 arg1) {
     if (!(g_F876A4 > self->field_18 + 1.0f)) return;
     String string{};
     if (!(g_F88C1C & 1)) {
-        global<u32>(0xF88C1C) |= 1;
+        global<u32>(game::exe::var::data::data_F88C1C) |= 1;
         exe::NativeString_Assign(&string, kText_InGameGUI);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -157,12 +157,12 @@ void singleton_base_destruct(s32* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8D16B0, "auto_sound", "LuaBinding_SoundFade", GAME_MEMBER(LuaBinding_SoundFade)},
-    {0x8D41F0, "auto_sound", "Settings_ResetAudioDefaults", GAME_MEMBER(Settings_ResetAudioDefaults)},
-    {0x8D57A0, "auto_sound", "GameSettings_GetVoiceLanguageName", GAME_MEMBER(GameSettings_GetVoiceLanguageName)},
-    {0x8DBE90, "auto_sound", "GlobalConfig_AssignObjectiveSound", GAME_MEMBER(GlobalConfig_AssignObjectiveSound)},
-    {0x8DD460, "auto_sound", "ObjectiveSounds_PlayThrottled", GAME_MEMBER(ObjectiveSounds_PlayThrottled)},
-    {0x93F520, "auto_sound", "singleton_base_destruct", GAME_MEMBER(singleton_base_destruct)},
+    {EXE_ROW(fn::sound::LuaBinding_SoundFade), "auto_sound", "LuaBinding_SoundFade", GAME_MEMBER(LuaBinding_SoundFade)},
+    {EXE_ROW(fn::sound::BSP_Settings_ResetAudioDefaults), "auto_sound", "Settings_ResetAudioDefaults", GAME_MEMBER(Settings_ResetAudioDefaults)},
+    {EXE_ROW(fn::sound::BSP_GameSettings_GetVoiceLanguageName), "auto_sound", "GameSettings_GetVoiceLanguageName", GAME_MEMBER(GameSettings_GetVoiceLanguageName)},
+    {EXE_ROW(fn::script::BSP_GlobalConfig_AssignObjectiveSound), "auto_sound", "GlobalConfig_AssignObjectiveSound", GAME_MEMBER(GlobalConfig_AssignObjectiveSound)},
+    {EXE_ROW(fn::mission::playSoundThrottled), "auto_sound", "ObjectiveSounds_PlayThrottled", GAME_MEMBER(ObjectiveSounds_PlayThrottled)},
+    {EXE_ROW(fn::sound::singleton_base_destruct), "auto_sound", "singleton_base_destruct", GAME_MEMBER(singleton_base_destruct)},
 };
 extern "C" const x32::Fn k3a_008DBE90 = GAME_MEMBER(GlobalConfig_AssignObjectiveSound); extern "C" void k3_008DBE90(x32::Cpu& c) { k3a_008DBE90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008D41F0 = GAME_MEMBER(Settings_ResetAudioDefaults); extern "C" void k3_008D41F0(x32::Cpu& c) { k3a_008D41F0(c); }   // K3 direct target

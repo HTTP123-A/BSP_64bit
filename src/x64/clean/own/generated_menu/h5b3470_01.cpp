@@ -253,7 +253,7 @@ void HudMapScreen_BuildPlayerList(HudMapScreen* self, s32 extra) {
 void enter_5B3470(Cpu& c) { enterPrivate(c, 0, [&] { return HudMapScreen_BuildPlayerList(incoming<HudMapScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5B3470, "auto_menu", "HudMapScreen_BuildPlayerList", enter_5B3470},
+    {s32(game::exe::fn::hud::BSP_HudMapScreen_BuildPlayerList), "auto_menu", "HudMapScreen_BuildPlayerList", enter_5B3470},
 };
 const bool installed = install(rows);
 }  // namespace

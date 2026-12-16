@@ -7,6 +7,6 @@
 namespace game::xships758390e {
 
 namespace exe {
-inline s32 ShipInstance_OnHealthChanged(Word self) { return callVia<s32>(k3_00827A90, 0x827A90, self); }
+inline s32 ShipInstance_OnHealthChanged(Word self) { return callVia<s32>(k3_00827A90, game::exe::fn::ships::BSP_ShipInstance_OnHealthChanged, self); }
 }
 }

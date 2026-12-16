@@ -42,7 +42,7 @@ void enter_4B6720(Cpu& c) {
     edx = entry - 0x18;
     ecx = entry - 0x10;
     word24 = x0.u[0];
-    enter(c, entry - 0x34, 0x4F3730u, 0x4B679Au);  // Math_SegmentCrossing2D
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_Math_SegmentCrossing2D, game::exe::fn::other::BSP_Math_SegmentCrossing2D_Float3 + 0x7A);  // Math_SegmentCrossing2D
     ecx = arg3;
     { const u32 bits = word8; x0 = {}; x0.u[0] = bits; }
     memory<u32>(ecx) = x0.u[0];
@@ -54,7 +54,7 @@ void enter_4B6720(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x4B6720, "auto_scene", "Math_SegmentCrossing2D_Float3", enter_4B6720},
+    {s32(game::exe::fn::other::BSP_Math_SegmentCrossing2D_Float3), "auto_scene", "Math_SegmentCrossing2D_Float3", enter_4B6720},
 };
 const bool installed = install(rows);
 }  // namespace

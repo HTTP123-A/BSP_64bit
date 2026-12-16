@@ -37,7 +37,7 @@ void enter_C34240(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xC34240, "auto_planes", "DYN_ClipPolygon_UpperPlane", enter_C34240},
+    {s32(game::exe::fn::planes::DYN_ClipPolygon_UpperPlane_00C34240), "auto_planes", "DYN_ClipPolygon_UpperPlane", enter_C34240},
 };
 const bool installed = install(rows);
 }  // namespace

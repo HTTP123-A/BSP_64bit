@@ -22,7 +22,7 @@ void OptionsScreen_ResetToDefaults(OptionsScreen* self) {
     object->field_14 = 0;
     object->field_18 = 0;
     s32 global_F88A38 = g_F88A38;
-    if (global_F88A38 == 0) global_F88A38 = 0xe19654;
+    if (global_F88A38 == 0) global_F88A38 = game::exe::var::data::data_E19654;
     void* p = &self->field_B0;
     s32 local{};
     local = 0;
@@ -36,7 +36,7 @@ void OptionsScreen_ResetToDefaults(OptionsScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5EFAB0, "auto_menu", "OptionsScreen_ResetToDefaults", GAME_MEMBER(OptionsScreen_ResetToDefaults)},
+    {EXE_ROW(fn::optionsScreen::resetToDefaults), "auto_menu", "OptionsScreen_ResetToDefaults", GAME_MEMBER(OptionsScreen_ResetToDefaults)},
 };
 extern "C" const x32::Fn k3a_005EFAB0 = GAME_MEMBER(OptionsScreen_ResetToDefaults); extern "C" void k3_005EFAB0(x32::Cpu& c) { k3a_005EFAB0(c); }   // K3 direct target
 const bool installed = install(rows);

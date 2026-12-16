@@ -1,6 +1,7 @@
 // xplanes7beee0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes7beee0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes7beee0 {
 namespace {
@@ -81,7 +82,7 @@ s32 WeaponController_FirstSlotOrdnance(WeaponController* self) {
     }
     const s32 value_14 = result->field_14;
     if (value_14 != 0) return value_14;
-    return 0xf872d5;
+    return s32(game::exe::var::data::data_F872D5);
 }
 
 // 7C6500
@@ -663,32 +664,34 @@ void enter_7BEEE0(Cpu& c) { enterPrivate(c, 0, [&] { return PlaneTickElement_Com
 void enter_7CDF20(Cpu& c) { enterPrivate(c, 0, [&] { return Plane_AttachLuaAndReadType(incoming<Plane*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x7BEEE0, "lanec_planes", "PlaneTickElement_CommitStepPose", enter_7BEEE0},
-    {0x7C3290, "lanec_planes", "STL_UninitCopy", GAME_CDECL(STL_UninitCopy)},
-    {0x7C3670, "lanec_planes", "function_7C3670", GAME_MEMBER(function_7C3670)},
-    {0x7C3F60, "lanec_planes", "WeaponController_FirstSlotOrdnance", GAME_MEMBER(WeaponController_FirstSlotOrdnance)},
-    {0x7C6500, "lanec_planes", "PlaneTickElement_AdvancePose", GAME_MEMBER(PlaneTickElement_AdvancePose)},
-    {0x7CA5F0, "lanec_planes", "Plane_SetGunFireEffects", GAME_MEMBER(Plane_SetGunFireEffects)},
-    {0x7CAF10, "lanec_planes", "Plane_LimitAndResetControls", GAME_MEMBER(Plane_LimitAndResetControls)},
-    {0x7CDF20, "lanec_planes", "Plane_AttachLuaAndReadType", enter_7CDF20},
-    {0x7CFCF0, "lanec_planes", "PlaneClass_Slot1C_Return0F", GAME_STDCALL(PlaneClass_Slot1C_Return0F)},
-    {0x7D0360, "lanec_planes", "function_7D0360", GAME_MEMBER(function_7D0360)},
-    {0x7D0370, "lanec_planes", "function_7D0370", GAME_MEMBER(function_7D0370)},
-    {0x7D0380, "lanec_planes", "function_7D0380", GAME_MEMBER(function_7D0380)},
-    {0x7D0390, "lanec_planes", "function_7D0390", GAME_MEMBER(function_7D0390)},
-    {0x7D77B0, "lanec_planes", "function_7D77B0", GAME_MEMBER(function_7D77B0)},
-    {0x7D77C0, "lanec_planes", "function_7D77C0", GAME_MEMBER(function_7D77C0)},
-    {0x7D77D0, "lanec_planes", "function_7D77D0", GAME_MEMBER(function_7D77D0)},
-    {0x7D77E0, "lanec_planes", "function_7D77E0", GAME_MEMBER(function_7D77E0)},
-    {0x7D7850, "lanec_planes", "MPlaneBomberClass_Create", GAME_MEMBER(MPlaneBomberClass_Create)},
-    {0x7D9F60, "lanec_planes", "Plane_PublishStepPose_Unlocked", GAME_MEMBER(Plane_PublishStepPose_Unlocked)},
-    {0x7DDA20, "lanec_planes", "MPlaneFighter_Sub_Slot0_Return0A", GAME_STDCALL(MPlaneFighter_Sub_Slot0_Return0A)},
-    {0x7DDA40, "lanec_planes", "function_7DDA40", GAME_MEMBER(function_7DDA40)},
-    {0x7DDA50, "lanec_planes", "function_7DDA50", GAME_MEMBER(function_7DDA50)},
-    {0x7DDA60, "lanec_planes", "function_7DDA60", GAME_MEMBER(function_7DDA60)},
-    {0x7DDA70, "lanec_planes", "function_7DDA70", GAME_MEMBER(function_7DDA70)},
-    {0x7DECC0, "lanec_planes", "function_7DECC0", GAME_MEMBER(function_7DECC0)},
+    {s32(game::exe::fn::planes::BSP_PlaneTickElement_CommitStepPose), "lanec_planes", "PlaneTickElement_CommitStepPose", enter_7BEEE0},
+    {EXE_ROW(fn::app::STL_UninitCopy_007c3290), "lanec_planes", "STL_UninitCopy", GAME_CDECL(STL_UninitCopy)},
+    {EXE_ROW(fn::shared::fn_7C3670), "lanec_planes", "function_7C3670", GAME_MEMBER(function_7C3670)},
+    {EXE_ROW(fn::weapons::BSP_WeaponController_FirstSlotOrdnance), "lanec_planes", "WeaponController_FirstSlotOrdnance", GAME_MEMBER(WeaponController_FirstSlotOrdnance)},
+    {EXE_ROW(fn::planes::PlaneTickElement_AdvancePose), "lanec_planes", "PlaneTickElement_AdvancePose", GAME_MEMBER(PlaneTickElement_AdvancePose)},
+    {EXE_ROW(fn::planes::Plane_SetGunFireEffects), "lanec_planes", "Plane_SetGunFireEffects", GAME_MEMBER(Plane_SetGunFireEffects)},
+    {EXE_ROW(fn::planes::Plane_LimitAndResetControls), "lanec_planes", "Plane_LimitAndResetControls", GAME_MEMBER(Plane_LimitAndResetControls)},
+    {s32(game::exe::fn::planes::BSP_Plane_AttachLuaAndReadType), "lanec_planes", "Plane_AttachLuaAndReadType", enter_7CDF20},
+    {EXE_ROW(fn::planes::PlaneClass_Slot1C_Return0F), "lanec_planes", "PlaneClass_Slot1C_Return0F", GAME_STDCALL(PlaneClass_Slot1C_Return0F)},
+    {EXE_ROW(fn::planes::function_7D0360), "lanec_planes", "function_7D0360", GAME_MEMBER(function_7D0360)},
+    {EXE_ROW(fn::planes::function_7D0370), "lanec_planes", "function_7D0370", GAME_MEMBER(function_7D0370)},
+    {EXE_ROW(fn::planes::function_7D0380), "lanec_planes", "function_7D0380", GAME_MEMBER(function_7D0380)},
+    {EXE_ROW(fn::planes::function_7D0390), "lanec_planes", "function_7D0390", GAME_MEMBER(function_7D0390)},
+    {EXE_ROW(fn::planes::function_7D77B0), "lanec_planes", "function_7D77B0", GAME_MEMBER(function_7D77B0)},
+    {EXE_ROW(fn::planes::function_7D77C0), "lanec_planes", "function_7D77C0", GAME_MEMBER(function_7D77C0)},
+    {EXE_ROW(fn::planes::function_7D77D0), "lanec_planes", "function_7D77D0", GAME_MEMBER(function_7D77D0)},
+    {EXE_ROW(fn::planes::function_7D77E0), "lanec_planes", "function_7D77E0", GAME_MEMBER(function_7D77E0)},
+    {EXE_ROW(fn::planes::MPlaneBomberClass_Create), "lanec_planes", "MPlaneBomberClass_Create", GAME_MEMBER(MPlaneBomberClass_Create)},
+    {EXE_ROW(fn::planes::BSP_Plane_PublishStepPose_Unlocked), "lanec_planes", "Plane_PublishStepPose_Unlocked", GAME_MEMBER(Plane_PublishStepPose_Unlocked)},
+    {EXE_ROW(fn::planes::MPlaneFighter_Sub_Slot0_Return0A), "lanec_planes", "MPlaneFighter_Sub_Slot0_Return0A", GAME_STDCALL(MPlaneFighter_Sub_Slot0_Return0A)},
+    {EXE_ROW(fn::planes::function_7DDA40), "lanec_planes", "function_7DDA40", GAME_MEMBER(function_7DDA40)},
+    {EXE_ROW(fn::planes::function_7DDA50), "lanec_planes", "function_7DDA50", GAME_MEMBER(function_7DDA50)},
+    {EXE_ROW(fn::planes::function_7DDA60), "lanec_planes", "function_7DDA60", GAME_MEMBER(function_7DDA60)},
+    {EXE_ROW(fn::planes::function_7DDA70), "lanec_planes", "function_7DDA70", GAME_MEMBER(function_7DDA70)},
+    {EXE_ROW(fn::planes::function_7DECC0), "lanec_planes", "function_7DECC0", GAME_MEMBER(function_7DECC0)},
 };
+extern "C" const x32::Fn k3a_007C3290 = GAME_CDECL(STL_UninitCopy); extern "C" void k3_007C3290(x32::Cpu& c) { k3a_007C3290(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C3F60 = GAME_MEMBER(WeaponController_FirstSlotOrdnance); extern "C" void k3_007C3F60(x32::Cpu& c) { k3a_007C3F60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

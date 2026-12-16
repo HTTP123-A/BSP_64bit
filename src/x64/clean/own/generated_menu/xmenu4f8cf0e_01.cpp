@@ -110,7 +110,7 @@ s32 function_4F9BB0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 108)));
@@ -128,7 +128,7 @@ s32 function_4F9C10(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 44)));
@@ -136,13 +136,13 @@ s32 function_4F9C10(Bad_alloc_std* self) {
 
 // 4F9D30
 s32 Color_StaticWhite() {
-    if (g_E18D60 & 1) return 0xe18d50;
-    global<u32>(0xE18D60) |= 1;
+    if (g_E18D60 & 1) return s32(game::exe::var::data::data_E18D50);
+    global<u32>(game::exe::var::data::data_E18D60) |= 1;
     g_E18D50 = 1.0f;
     g_E18D54 = 1.0f;
     g_E18D58 = 1.0f;
     g_E18D5C = 1.0f;
-    return 0xe18d50;
+    return s32(game::exe::var::data::data_E18D50);
 }
 
 // 4FA890
@@ -183,18 +183,18 @@ s32 TacticalLibraryView_NextEntry(TacticalLibraryView* self) {
 void enter_4F8CF0(Cpu& c) { enterPrivate(c, 0, [&] { return MoviePlayer_Initialize(incoming<MoviePlayer*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4F8CF0, "auto_menu", "MoviePlayer_Initialize", enter_4F8CF0},
-    {0x4F8F40, "auto_menu", "function_4F8F40", GAME_MEMBER(function_4F8F40)},
-    {0x4F91A0, "auto_menu", "TacticalLibraryScreen_OnFocus", GAME_MEMBER(TacticalLibraryScreen_OnFocus)},
-    {0x4F9300, "auto_menu", "function_4F9300", GAME_MEMBER(function_4F9300)},
-    {0x4F9360, "auto_menu", "function_4F9360", GAME_MEMBER(function_4F9360)},
-    {0x4F9950, "auto_menu", "function_4F9950", GAME_MEMBER(function_4F9950)},
-    {0x4F9BB0, "auto_menu", "function_4F9BB0", GAME_MEMBER(function_4F9BB0)},
-    {0x4F9C10, "auto_menu", "function_4F9C10", GAME_MEMBER(function_4F9C10)},
-    {0x4F9D30, "auto_menu", "Color_StaticWhite", GAME_STDCALL(Color_StaticWhite)},
-    {0x4FA890, "auto_menu", "function_4FA890", GAME_MEMBER(function_4FA890)},
-    {0x4FA9C0, "auto_menu", "function_4FA9C0", GAME_MEMBER(function_4FA9C0)},
-    {0x4FAA00, "auto_menu", "TacticalLibraryView_NextEntry", GAME_MEMBER(TacticalLibraryView_NextEntry)},
+    {s32(game::exe::fn::app::BSP_MoviePlayer_Initialize), "auto_menu", "MoviePlayer_Initialize", enter_4F8CF0},
+    {EXE_ROW(fn::menu::function_4F8F40), "auto_menu", "function_4F8F40", GAME_MEMBER(function_4F8F40)},
+    {EXE_ROW(fn::menu::TacticalLibraryScreen_OnFocus), "auto_menu", "TacticalLibraryScreen_OnFocus", GAME_MEMBER(TacticalLibraryScreen_OnFocus)},
+    {EXE_ROW(fn::menu::fn_4F9300), "auto_menu", "function_4F9300", GAME_MEMBER(function_4F9300)},
+    {EXE_ROW(fn::menu::fn_4F9360), "auto_menu", "function_4F9360", GAME_MEMBER(function_4F9360)},
+    {EXE_ROW(fn::menu::fn_4F9950), "auto_menu", "function_4F9950", GAME_MEMBER(function_4F9950)},
+    {EXE_ROW(fn::menu::fn_4F9BB0), "auto_menu", "function_4F9BB0", GAME_MEMBER(function_4F9BB0)},
+    {EXE_ROW(fn::menu::fn_4F9C10), "auto_menu", "function_4F9C10", GAME_MEMBER(function_4F9C10)},
+    {EXE_ROW(fn::other::BSP_Color_StaticWhite), "auto_menu", "Color_StaticWhite", GAME_STDCALL(Color_StaticWhite)},
+    {EXE_ROW(fn::menu::fn_4FA890), "auto_menu", "function_4FA890", GAME_MEMBER(function_4FA890)},
+    {EXE_ROW(fn::menu::fn_4FA9C0), "auto_menu", "function_4FA9C0", GAME_MEMBER(function_4FA9C0)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryView_NextEntry), "auto_menu", "TacticalLibraryView_NextEntry", GAME_MEMBER(TacticalLibraryView_NextEntry)},
 };
 extern "C" const x32::Fn k3a_004F9300 = GAME_MEMBER(function_4F9300); extern "C" void k3_004F9300(x32::Cpu& c) { k3a_004F9300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F9360 = GAME_MEMBER(function_4F9360); extern "C" void k3_004F9360(x32::Cpu& c) { k3a_004F9360(c); }   // K3 direct target

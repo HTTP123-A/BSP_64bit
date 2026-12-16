@@ -30,7 +30,7 @@ void CreditsScreen_Enter(CreditsScreen* self, s32 extra) {
     exe::SoundStream_RequestStop(g_E198AC->soundStream_50);
     string2.length = 0;
     string2.characters.address = 0;
-    auto* object = pointer<Object_6>(0xE18E64);
+    auto* object = pointer<Object_6>(game::exe::var::data::data_E18E64);
     Object_6* object2{};
     for (;;) {
         object2 = advance(object, 1);
@@ -39,7 +39,7 @@ void CreditsScreen_Enter(CreditsScreen* self, s32 extra) {
     }
     exe::NativeString_Resize(&string2, advance(object2, -0xE18E65), 1);
     auto* characters = string2.characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xE18E64u), u32(string2.length + 1));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::data::data_E18E64), u32(string2.length + 1));
     exe::SoundStream_Start(g_E198AC->soundStream_54, &string2);
     string2.destroy();
     auto* soundStream_542 = g_E198AC->soundStream_54.get();
@@ -49,10 +49,10 @@ void CreditsScreen_Enter(CreditsScreen* self, s32 extra) {
     exe::FrontEndFrame_SetTitle(&string2, extra);
     string2.destroy();
     advance(&string2, 12)->construct(pointer<char>(kText_globals_back));
-    advance(&string2, 28)->construct(pointer<char>(0xCE3A0Cu));
-    advance(&string2, 20)->construct(pointer<char>(0xCE3A0Cu));
-    advance(&string2, 36)->construct(pointer<char>(0xCE3A0Cu));
-    string2.construct(pointer<char>(0xCE3A0Cu));
+    advance(&string2, 28)->construct(pointer<char>(game::exe::var::strings::empty));
+    advance(&string2, 20)->construct(pointer<char>(game::exe::var::strings::empty));
+    advance(&string2, 36)->construct(pointer<char>(game::exe::var::strings::empty));
+    string2.construct(pointer<char>(game::exe::var::strings::empty));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, 0, &string2, 1, 0, advance(&string2, 36), 1, 0, advance(&string2, 20), 1, 0, advance(&string2, 28), 1, -93, advance(&string2, 12), 2);
     string2.destroy();
@@ -133,14 +133,14 @@ void CreditsScreen_Enter(CreditsScreen* self, s32 extra) {
                 object4 = pointer<Object_12>(object3->field_4 + at<s32>(&string2, 8));
                 value_8 = object4->field_8;
                 if (value_8 != 0) {
-                    strstr = exe::strstr(value_8, 0xced1c4);
+                    strstr = exe::strstr(value_8, s32(game::exe::var::rdata::rdata_CED1C4));
                     if (strstr != 0 && strstr - object4->field_8 != -1) {
                         result = exe::function_52D290(object3, value);
                         characters2 = result->field_4.characters.get();
-                        if (!characters2) characters2 = pointer<char>(0xE18E64);
+                        if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_E18E64);
                         exe::WideString_ConstructFromCString(advance(&string2, 72), characters2);
                         value4 = at<s32>(&string2, 76);
-                        value5 = value4 != 0 ? value4 : 0xe18e68;
+                        value5 = value4 != 0 ? value4 : s32(game::exe::var::data::data_E18E68);
                         exe::CreditsScreen_FormatWide(local4, value5, 8482);
                         exe::GuiText_SubmitUtf16(cloneSubtree, exe::WideString_ConstructFromWide(advance(&string2, 64), local4));
                         value9 = at<s32>(&string2, 68);
@@ -295,7 +295,7 @@ void CreditsScreen_Enter(CreditsScreen* self, s32 extra) {
 void enter_52EE30(Cpu& c) { enterPrivate(c, 0, [&] { return CreditsScreen_Enter(incoming<CreditsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x52EE30, "auto_menu", "CreditsScreen_Enter", enter_52EE30},
+    {s32(game::exe::fn::other::BSP_CreditsScreen_Enter), "auto_menu", "CreditsScreen_Enter", enter_52EE30},
 };
 const bool installed = install(rows);
 }  // namespace

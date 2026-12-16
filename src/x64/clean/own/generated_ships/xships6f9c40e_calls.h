@@ -4,9 +4,9 @@
 #include "xships6f9c40e_types.h"
 
 namespace game::xships6f9c40e {
-constexpr u32 kTable_ConvexHullArrays = 0xCFB69C;   // table of functions
-constexpr u32 kTable_ConvexHullArrays2 = 0xCFB6A0;   // table of functions
+constexpr u32 kTable_ConvexHullArrays = game::exe::vtable::Corner;   // table of functions
+constexpr u32 kTable_ConvexHullArrays2 = game::exe::vtable::Side;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }
 }

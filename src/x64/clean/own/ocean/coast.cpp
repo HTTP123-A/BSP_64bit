@@ -94,8 +94,8 @@ void tellCurve(Trail* self) {
 }
 void shareMesh(Trail* self, Model* with) {
     VertexStream* stream = self->resource->geometry->streams[0].get();
-    call(calls::kSetStream, with->geometry, {0, stream});
-    call(calls::kRebuildLayout, sectionOf(with), {self->geometry});
+    call(::game::exe::fn::menu::setCorners, with->geometry, {0, stream});
+    call(::game::exe::fn::menu::rebuildLayout, sectionOf(with), {self->geometry});
 }
 bool drawTrail(Trail* self, const u8* view, u32) {
     constexpr u32 kPassAt = 0x198, kWaterPass = 4;
@@ -147,18 +147,18 @@ void makeProfile(ProfileMaker* self, RowProfile* out, float unknown0, float at, 
 struct TrailResource : CountedObject { u8 a[4]; Counted<Geometry> geometry; u8 b[4]; Counted<CountedObject> unknown14; Array<u32> first, second; };
 AT(TrailResource, unknown14, 0x14); AT(TrailResource, second, 0x24);
 void destructTrailResource(TrailResource* self) {
-    self->table = 0xD63F94;
+    self->table = ::game::exe::vtable::DestructTrailResourceTable;
     self->unknown14.set(nullptr);
     self->geometry.set(nullptr);
     self->second.destroy();
     self->first.destroy();
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 struct SprayResource : CountedObject { Counted<CountedObject> first, second; };
 void destructSprayResource(SprayResource* self) {
-    self->table = 0xD64094;
+    self->table = ::game::exe::vtable::WaterSprayResource;
     clearAll(self->second, self->first);
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 
 x32::Rep rows[] = {

@@ -15,7 +15,7 @@ void BotApproach_SteerToPoint(BotApproach* self, Object_2* point) {
 }
 
 x32::Rep rows[] = {
-    {0x9F9D90, "auto_ai", "BotApproach_SteerToPoint", GAME_MEMBER(BotApproach_SteerToPoint)},
+    {EXE_ROW(fn::other::BSP_BotApproach_SteerToPoint), "auto_ai", "BotApproach_SteerToPoint", GAME_MEMBER(BotApproach_SteerToPoint)},
 };
 const bool installed = install(rows);
 }  // namespace

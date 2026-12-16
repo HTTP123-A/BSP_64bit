@@ -68,7 +68,7 @@ GuiWidget* MultiErrorScreen_OnActivate(MultiErrorScreen* self, Object_6* object)
     if (result != pointer<GuiWidget>(0x3)) return result;
     callVirtual(object, 19, {1.0f});
     auto* guiWidget_F0 = object->guiWidget_F0.get();
-    if (!guiWidget_F0) guiWidget_F0 = pointer<GuiWidget>(0xE19538);
+    if (!guiWidget_F0) guiWidget_F0 = pointer<GuiWidget>(game::exe::var::data::data_E19538);
     if (guiWidget_F0->vtable == 162) {
         if (self->field_48 == 4 && g_E08898 == 4) {
             auto* result2 = exe::function_A4D446(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 0, 0, 0, -1);
@@ -78,7 +78,7 @@ GuiWidget* MultiErrorScreen_OnActivate(MultiErrorScreen* self, Object_6* object)
         return exe::Session_SetMode(&g_E188A8->field_1EF0, 0);
     }
     auto* guiWidget_F02 = object->guiWidget_F0.get();
-    if (!guiWidget_F02) guiWidget_F02 = pointer<GuiWidget>(0xE19538);
+    if (!guiWidget_F02) guiWidget_F02 = pointer<GuiWidget>(game::exe::var::data::data_E19538);
     if (guiWidget_F02->vtable != 163) return guiWidget_F0;
     exe::MultiErrorScreen_Dismiss();
     return exe::Session_SetMode(&g_E188A8->field_1EF0, 0);
@@ -136,14 +136,14 @@ void MultiErrorScreen_ShowMessage(MultiErrorScreen* self, s32 extra) {
             if (g_E188A8->field_1FE4 != 1) {
                 value2 = kText_ingame_multi_gameclosed_xbox;
                 exe::GuiText_SetLocalisedCString(guiText_14, extra, value2, 1);
-                value = 0xce3a0c;
+                value = game::exe::var::strings::empty;
                 exe::GuiText_SetLocalisedCString(self->buttonB, extra, value, 1);
                 exe::MultiErrorScreen_LayoutButtons(self);
                 return;
             }
             value2 = kText_FE_multi_terminated;
             exe::GuiText_SetLocalisedCString(guiText_14, extra, value2, 1);
-            value = 0xce3a0c;
+            value = game::exe::var::strings::empty;
             exe::GuiText_SetLocalisedCString(self->buttonB, extra, value, 1);
             exe::MultiErrorScreen_LayoutButtons(self);
             return;
@@ -164,12 +164,12 @@ void MultiErrorScreen_ShowMessage(MultiErrorScreen* self, s32 extra) {
             }
             else {
                 if (global_E08898 == 4) {
-                    exe::GuiText_SetLocalisedCString(self->guiText_14, extra, 0xce3a0c, 0);
+                    exe::GuiText_SetLocalisedCString(self->guiText_14, extra, s32(game::exe::var::strings::empty), 0);
                     exe::GuiText_SetLocalisedCString(self->guiText_14, extra, kText_FE_multi_connerr_dlcfail, 1);
-                    const s32 concat = exe::WideString_Concat(&self->guiText_14->text, &wideString, 0xE1953Cu);
+                    const s32 concat = exe::WideString_Concat(&self->guiText_14->text, &wideString, game::exe::var::data::data_E1953C);
                     exe::GuiText_SubmitUtf16(self->guiText_14, concat);
                     exe::WideString_Destruct(&wideString);
-                    value = 0xce3a0c;
+                    value = game::exe::var::strings::empty;
                     exe::GuiText_SetLocalisedCString(self->buttonB, extra, value, 1);
                     exe::MultiErrorScreen_LayoutButtons(self);
                     return;
@@ -180,13 +180,13 @@ void MultiErrorScreen_ShowMessage(MultiErrorScreen* self, s32 extra) {
                     if (!result) {
                         value2 = kText_FE_multi_connerr;
                         exe::GuiText_SetLocalisedCString(guiText_14, extra, value2, 1);
-                        value = 0xce3a0c;
+                        value = game::exe::var::strings::empty;
                         exe::GuiText_SetLocalisedCString(self->buttonB, extra, value, 1);
                         exe::MultiErrorScreen_LayoutButtons(self);
                         return;
                     }
-                    exe::GuiText_SetLocalisedCString(guiText_14, extra, 0xce3a0c, 1);
-                    exe::GuiText_SetLocalisedCString(self->buttonB, extra, 0xce3a0c, 0);
+                    exe::GuiText_SetLocalisedCString(guiText_14, extra, s32(game::exe::var::strings::empty), 1);
+                    exe::GuiText_SetLocalisedCString(self->buttonB, extra, s32(game::exe::var::strings::empty), 0);
                     value = kText_FE_multi_sessoff;
                     exe::GuiText_SetLocalisedCString(self->buttonB, extra, value, 1);
                     exe::MultiErrorScreen_LayoutButtons(self);
@@ -205,7 +205,7 @@ void MultiErrorScreen_ShowMessage(MultiErrorScreen* self, s32 extra) {
     }
     guiText_14 = self->guiText_14.get();
     exe::GuiText_SetLocalisedCString(guiText_14, extra, value2, 1);
-    value = 0xce3a0c;
+    value = game::exe::var::strings::empty;
     exe::GuiText_SetLocalisedCString(self->buttonB, extra, value, 1);
     exe::MultiErrorScreen_LayoutButtons(self);
 }
@@ -249,7 +249,7 @@ void MultiErrorScreen_Enter(MultiErrorScreen* self) {
     String string3{};
     auto* concat = exe::NativeString_Concat(exe::NativeString_ConstructByte(&string3, -94), &string2, constructByte);
     s32 value_4 = concat->field_4;
-    if (value_4 == 0) value_4 = 0xe19536;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_E19536;
     WideString wideString{};
     exe::WideString_ConstructFromCString(&wideString, value_4);
     string2.destroy();
@@ -282,11 +282,11 @@ void MultiErrorScreen_Enter(MultiErrorScreen* self) {
         guiWidget_282->field_1B8 = length3;
         guiWidget_282->field_1BC = 0.011111111f;
         exe::TextContext_ClearGlyphChildren(self->guiWidget_20);
-        exe::GuiText_SetLocalisedCString(self->guiWidget_20, 0, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(self->guiWidget_20, 0, s32(game::exe::var::strings::empty), 1);
         exe::TextContext_ClearGlyphChildren(self->guiWidget_24);
-        exe::GuiText_SetLocalisedCString(self->guiWidget_24, 0, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(self->guiWidget_24, 0, s32(game::exe::var::strings::empty), 1);
         exe::TextContext_ClearGlyphChildren(self->guiWidget_28);
-        exe::GuiText_SetLocalisedCString(self->guiWidget_28, 0, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(self->guiWidget_28, 0, s32(game::exe::var::strings::empty), 1);
         const s32 value = (self->field_50 + 3) * 16;
         auto* object = as<Object_2>(&self->base[value]);
         exe::GuiText_SetLocalisedSource(self->guiWidget_20, 0, object->field_4, 1);
@@ -491,7 +491,7 @@ u8* HudPauseMultiScreen_OnActivate(HudPauseMultiScreen* self, Object_16* object)
     callVirtual(object, 19, {1.0f});
     auto* child_4 = object->field_EC.field_4.get();
     auto* object2 = &object->field_EC;
-    if (!child_4) child_4 = pointer<u8>(0xE19554);
+    if (!child_4) child_4 = pointer<u8>(game::exe::var::data::data_E19554);
     if (*child_4 == 162) {
         const s32 left = self->left;
         Object_18* object3 = pointer<Object_18>(at<s32>(self, -4));
@@ -499,13 +499,13 @@ u8* HudPauseMultiScreen_OnActivate(HudPauseMultiScreen* self, Object_16* object)
         return call<u8*>(u32(object3->field_4), advance(self, -4), {inst, left});
     }
     auto* child_42 = object2->field_4.get();
-    if (!child_42) child_42 = pointer<u8>(0xE19554);
+    if (!child_42) child_42 = pointer<u8>(game::exe::var::data::data_E19554);
     if (*child_42 == 183) return child_42;
     auto* child_43 = object2->field_4.get();
-    if (!child_43) child_43 = pointer<u8>(0xE19554);
+    if (!child_43) child_43 = pointer<u8>(game::exe::var::data::data_E19554);
     if (*child_43 == 184) return child_43;
     auto* child_44 = object2->field_4.get();
-    if (!child_44) child_44 = pointer<u8>(0xE19554);
+    if (!child_44) child_44 = pointer<u8>(game::exe::var::data::data_E19554);
     if (*child_44 != 163) return child_44;
     return exe::Game_TogglePauseMenu(g_E188A8);
 }
@@ -515,18 +515,18 @@ void enter_5D2440(Cpu& c) { enterPrivate(c, 0, [&] { return MultiErrorScreen_Reg
 void enter_5D24F0(Cpu& c) { enterPrivate(c, 0, [&] { return MultiErrorScreen_ShowMessage(incoming<MultiErrorScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5D20A0, "auto_menu", "MultiErrorScreen_LayoutButtons", GAME_MEMBER(MultiErrorScreen_LayoutButtons)},
-    {0x5D2240, "auto_menu", "MultiErrorScreen_Update", GAME_MEMBER(MultiErrorScreen_Update)},
-    {0x5D2310, "auto_menu", "MultiErrorScreen_OnActivate", GAME_MEMBER(MultiErrorScreen_OnActivate)},
-    {0x5D23E0, "auto_menu", "MultiErrorScreen_OnButton", GAME_MEMBER(MultiErrorScreen_OnButton)},
-    {0x5D2440, "auto_menu", "MultiErrorScreen_Register", enter_5D2440},
-    {0x5D24F0, "auto_menu", "MultiErrorScreen_ShowMessage", enter_5D24F0},
-    {0x5D26D0, "auto_menu", "MultiErrorScreen_Enter", GAME_MEMBER(MultiErrorScreen_Enter)},
-    {0x5D2EB0, "auto_menu", "MultiErrorScreen_Destruct", GAME_MEMBER(MultiErrorScreen_Destruct)},
-    {0x5D2F90, "auto_menu", "MultiErrorScreen_Construct", GAME_MEMBER(MultiErrorScreen_Construct)},
-    {0x5D3440, "auto_menu", "GuiListener_FocusTextDim", GAME_STDCALL(GuiListener_FocusTextDim)},
-    {0x5D35A0, "auto_menu", "GuiListener_RefreshTextDim", GAME_STDCALL(GuiListener_RefreshTextDim)},
-    {0x5D3790, "auto_menu", "HudPauseMultiScreen_OnActivate", GAME_MEMBER(HudPauseMultiScreen_OnActivate)},
+    {EXE_ROW(fn::other::BSP_MultiErrorScreen_LayoutButtons), "auto_menu", "MultiErrorScreen_LayoutButtons", GAME_MEMBER(MultiErrorScreen_LayoutButtons)},
+    {EXE_ROW(fn::menu::MultiErrorScreen_Update), "auto_menu", "MultiErrorScreen_Update", GAME_MEMBER(MultiErrorScreen_Update)},
+    {EXE_ROW(fn::menu::MultiErrorScreen_OnActivate), "auto_menu", "MultiErrorScreen_OnActivate", GAME_MEMBER(MultiErrorScreen_OnActivate)},
+    {EXE_ROW(fn::menu::MultiErrorScreen_OnButton), "auto_menu", "MultiErrorScreen_OnButton", GAME_MEMBER(MultiErrorScreen_OnButton)},
+    {s32(game::exe::fn::other::BSP_MultiErrorScreen_Register), "auto_menu", "MultiErrorScreen_Register", enter_5D2440},
+    {s32(game::exe::fn::multiErrorScreen::showMessage), "auto_menu", "MultiErrorScreen_ShowMessage", enter_5D24F0},
+    {EXE_ROW(fn::menu::MultiErrorScreen_Enter), "auto_menu", "MultiErrorScreen_Enter", GAME_MEMBER(MultiErrorScreen_Enter)},
+    {EXE_ROW(fn::other::BSP_MultiErrorScreen_Destruct_005d2eb0), "auto_menu", "MultiErrorScreen_Destruct", GAME_MEMBER(MultiErrorScreen_Destruct)},
+    {EXE_ROW(fn::other::BSP_MultiErrorScreen_Construct), "auto_menu", "MultiErrorScreen_Construct", GAME_MEMBER(MultiErrorScreen_Construct)},
+    {EXE_ROW(fn::menu::GuiListener_FocusTextDim), "auto_menu", "GuiListener_FocusTextDim", GAME_STDCALL(GuiListener_FocusTextDim)},
+    {EXE_ROW(fn::menu::GuiListener_RefreshTextDim), "auto_menu", "GuiListener_RefreshTextDim", GAME_STDCALL(GuiListener_RefreshTextDim)},
+    {EXE_ROW(fn::menu::HudPauseMultiScreen_OnActivate), "auto_menu", "HudPauseMultiScreen_OnActivate", GAME_MEMBER(HudPauseMultiScreen_OnActivate)},
 };
 extern "C" const x32::Fn k3a_005D20A0 = GAME_MEMBER(MultiErrorScreen_LayoutButtons); extern "C" void k3_005D20A0(x32::Cpu& c) { k3a_005D20A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D2F90 = GAME_MEMBER(MultiErrorScreen_Construct); extern "C" void k3_005D2F90(x32::Cpu& c) { k3a_005D2F90(c); }   // K3 direct target

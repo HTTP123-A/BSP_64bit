@@ -5,44 +5,44 @@
 #include "xnetwork5d57f0e_types.h"
 
 namespace game::xnetwork5d57f0e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kText_map_001_Icon = 0xCF2098;   // "map_001_Icon"
-constexpr u32 kText_settings_Group = 0xCEEE78;   // "settings_Group"
-inline s32& g_E08958 = global<s32>(0xE08958);
-inline s32& g_E0895C = global<s32>(0xE0895C);
-inline s32& g_E08960 = global<s32>(0xE08960);
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
-inline u32& g_E19564 = global<u32>(0xE19564);
-inline u32& g_E19568 = global<u32>(0xE19568);
-inline Ref<Object_7>& g_E198AC = global<Ref<Object_7>>(0xE198AC);
-inline Ref<MenuManager>& g_E198B4 = global<Ref<MenuManager>>(0xE198B4);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kText_map_001_Icon = game::exe::var::text::map_001_Icon;   // "map_001_Icon"
+constexpr u32 kText_settings_Group = game::exe::var::text::settings_Group;   // "settings_Group"
+inline s32& g_E08958 = global<s32>(game::exe::var::data::data_E08958);
+inline s32& g_E0895C = global<s32>(game::exe::var::data::data_E0895C);
+inline s32& g_E08960 = global<s32>(game::exe::var::data::data_E08960);
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline u32& g_E19564 = global<u32>(game::exe::var::menu::setModeValue);
+inline u32& g_E19568 = global<u32>(game::exe::var::menu::setModeValue2);
+inline Ref<Object_7>& g_E198AC = global<Ref<Object_7>>(game::exe::var::menus::main);
+inline Ref<MenuManager>& g_E198B4 = global<Ref<MenuManager>>(game::exe::var::menus::network);
 namespace exe {
-inline s32 InputManager_Update(Word self, Word a1) { return call<s32>(0xA92C40, self, {a1}); }
-inline s32 GuiListbox_SelectIndex(Word self, Word a1) { return call<s32>(0xA9C7C0, self, {a1}); }
-inline s32 GuiListbox_GetSelectedIndex(Word self) { return call<s32>(0xA9C920, self); }
-inline s32 GuiListbox_Clear(Word self) { return call<s32>(0xA9CDC0, self); }
-inline s32 GuiListbox_ClearOtherTwo(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA9CDF0, self, edx_, {a1}); }
-inline s32 GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<s32>(0xAA6750, self, {a1}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(0xAA7E00, self, {a1, a2}); }
-inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(0xAA8240, self, {a1}); }
-inline s32 GUI_SetStateTextureAndUV(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB2690, 0xAB2690, self, {a1, a2, a3}); }
-inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(0x425D10, self); }
-inline s32 Game_SetGameMode(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BC890, 0x4BC890, self, {a1, a2}); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(0x4BEC00, self); }
-inline Object_23* ProfileHintsOwner_GetSingleton(Word self) { return call<Object_23*>(0x4C1E90, self); }
-inline bool TacticalLibrary_CountAvailableMapsForSide(Word self, Word a1, Word a2) { return callVia<bool>(k3_004FD500, 0x4FD500, self, {a1, a2}); }
-inline s32 TacticalLibraryScreen_Leave(Word self, Word ebx_) { return callWith<s32>(0x515BC0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 MenuPromptScreen_DismissSlot(Word self, Word a1) { return call<s32>(0x532A20, self, {a1}); }
-inline bool MultiGameLobby_IsSettingsOpen(Word self) { return callVia<bool>(k3_005D5490, 0x5D5490, self); }
-inline s32 GuiScroller_SetAutoScroll(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00683300, 0x683300, self, {a1, a2, a3}); }
-inline s32 GuiScroller_EndThumbDrag(Word self) { return callVia<s32>(k3_00683320, 0x683320, self); }
-inline s32 GuiScroller_SetScrollRange(Word self, Word a1) { return callVia<s32>(k3_006834A0, 0x6834A0, self, {a1}); }
-inline s32 GuiScroller_AttachContent(Word self, Word a1) { return callVia<s32>(k3_00683790, 0x683790, self, {a1}); }
-inline bool MenuManager_HasScreen(Word self, Word a1, Word a2) { return callVia<bool>(k3_00687860, 0x687860, self, {a1, a2}); }
-inline s32 Session_BroadcastMultiSettings(Word self, Word a1) { return callVia<s32>(k3_0076C9C0, 0x76C9C0, self, {a1}); }
-inline s32 Session_SwapSlotAccept(Word self, Word a1, Word a2) { return call<s32>(0x771AC0, self, {a1, a2}); }
-inline s32 Session_SwapSlotRefuse(Word self, Word a1, Word a2) { return call<s32>(0x771CC0, self, {a1, a2}); }
-inline s32 Session_BroadcastSceneIndex(Word self) { return callVia<s32>(k3_00772390, 0x772390, self); }
-inline s32 Session_BroadcastSubScene(Word self, Word a1, Word a2) { return callVia<s32>(k3_00772430, 0x772430, self, {a1, a2}); }
+inline s32 InputManager_Update(Word self, Word a1) { return call<s32>(game::exe::fn::input::update, self, {a1}); }
+inline s32 GuiListbox_SelectIndex(Word self, Word a1) { return call<s32>(game::exe::fn::listbox::selectRow, self, {a1}); }
+inline s32 GuiListbox_GetSelectedIndex(Word self) { return call<s32>(game::exe::fn::listbox::selectedRow, self); }
+inline s32 GuiListbox_Clear(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiListbox_Clear, self); }
+inline s32 GuiListbox_ClearOtherTwo(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::hud::BSP_GuiListbox_ClearOtherTwo, self, edx_, {a1}); }
+inline s32 GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::place, self, {a1}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setPlace, self, {a1}); }
+inline s32 GUI_SetStateTextureAndUV(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB2690, game::exe::fn::render::BSP_GUI_SetStateTextureAndUV, self, {a1, a2, a3}); }
+inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(game::exe::fn::mission::promptScreen, self); }
+inline s32 Game_SetGameMode(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BC890, game::exe::fn::menu::setGameMode, self, {a1, a2}); }
+inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
+inline Object_23* ProfileHintsOwner_GetSingleton(Word self) { return call<Object_23*>(game::exe::fn::mission::hintsOwner, self); }
+inline bool TacticalLibrary_CountAvailableMapsForSide(Word self, Word a1, Word a2) { return callVia<bool>(k3_004FD500, game::exe::fn::other::BSP_TacticalLibrary_CountAvailableMapsForSide, self, {a1, a2}); }
+inline s32 TacticalLibraryScreen_Leave(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_Leave, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 MenuPromptScreen_DismissSlot(Word self, Word a1) { return call<s32>(game::exe::fn::menu::dismissPrompt, self, {a1}); }
+inline bool MultiGameLobby_IsSettingsOpen(Word self) { return callVia<bool>(k3_005D5490, game::exe::fn::network::BSP_MultiGameLobby_IsSettingsOpen, self); }
+inline s32 GuiScroller_SetAutoScroll(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00683300, game::exe::fn::hud::BSP_GuiScroller_SetAutoScroll, self, {a1, a2, a3}); }
+inline s32 GuiScroller_EndThumbDrag(Word self) { return callVia<s32>(k3_00683320, game::exe::fn::hud::BSP_GuiScroller_EndThumbDrag, self); }
+inline s32 GuiScroller_SetScrollRange(Word self, Word a1) { return callVia<s32>(k3_006834A0, game::exe::fn::hud::BSP_GuiScroller_SetScrollRange, self, {a1}); }
+inline s32 GuiScroller_AttachContent(Word self, Word a1) { return callVia<s32>(k3_00683790, game::exe::fn::hud::BSP_GuiScroller_AttachContent, self, {a1}); }
+inline bool MenuManager_HasScreen(Word self, Word a1, Word a2) { return callVia<bool>(k3_00687860, game::exe::fn::hud::BSP_MenuManager_HasScreen, self, {a1, a2}); }
+inline s32 Session_BroadcastMultiSettings(Word self, Word a1) { return callVia<s32>(k3_0076C9C0, game::exe::fn::network::BSP_Session_BroadcastMultiSettings, self, {a1}); }
+inline s32 Session_SwapSlotAccept(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_Session_SwapSlotAccept, self, {a1, a2}); }
+inline s32 Session_SwapSlotRefuse(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_Session_SwapSlotRefuse, self, {a1, a2}); }
+inline s32 Session_BroadcastSceneIndex(Word self) { return callVia<s32>(k3_00772390, game::exe::fn::network::BSP_Session_BroadcastSceneIndex, self); }
+inline s32 Session_BroadcastSubScene(Word self, Word a1, Word a2) { return callVia<s32>(k3_00772430, game::exe::fn::network::BSP_Session_BroadcastSubScene, self, {a1, a2}); }
 }
 }

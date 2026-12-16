@@ -2574,7 +2574,7 @@
 005F4C90	proven	auto_menu	menu	235	16/16	150	by hand	OptionsScreen_RefreshGameRows	aa993bcd7768	bcd1d9db4157
 005F5070	proven	auto_menu	menu	99	4/4	150	passed	OptionsScreen_RefreshGamePageRows	3820049b0487	0a868c0738f4
 005F54F0	proven	auto_menu	menu	315	29/32	608	known	OptionsScreen_BuildMainList	91f324b0aeab	9fcaef5daddd
-005F58F0	weak	auto_menu	menu	64	3/4	603	known	OptionsScreen_BuildGamePage	d455321d5d1c	c6e93115e142
+005F58F0	weak	auto_menu	menu	64	3/4	603	by hand	OptionsScreen_BuildGamePage	d455321d5d1c	c6e93115e142
 005F5AF0	proven	auto_menu	menu	23	0/0	229	known	function_5F5AF0	727f52c28658	368900fc14a9
 005F5B30	proven	auto_menu	menu	15	4/4	177	known	function_5F5B30	d51eb1116cc1	b45fd0582ef5
 005F5BD0	weak	auto_menu	menu	190	13/18	606	known	OptionsScreen_Enter	6711d7340cc7	9d0adfd636e8

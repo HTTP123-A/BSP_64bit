@@ -11,7 +11,7 @@ s32 lua_object_is_entity_or_vector3(LuaValue* self) {
 }
 
 x32::Rep rows[] = {
-    {0x88BA00, "auto_script", "lua_object_is_entity_or_vector3", GAME_MEMBER(lua_object_is_entity_or_vector3)},
+    {EXE_ROW(fn::script::lua_object_is_entity_or_vector3), "auto_script", "lua_object_is_entity_or_vector3", GAME_MEMBER(lua_object_is_entity_or_vector3)},
 };
 const bool installed = install(rows);
 }  // namespace

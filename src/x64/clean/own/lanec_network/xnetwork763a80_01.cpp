@@ -1,6 +1,7 @@
 // xnetwork763a80_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork763a80_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork763a80 {
 namespace {
@@ -219,32 +220,33 @@ SessionMessage* function_767970(SessionMessage* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x763A80, "lanec_network", "SessionMessage64_Read", GAME_MEMBER(SessionMessage64_Read)},
-    {0x763B20, "lanec_network", "SessionMessage64_ScalarDelete", GAME_MEMBER(SessionMessage64_ScalarDelete)},
-    {0x763BD0, "lanec_network", "SessionMessage_PARATROOPER_LANDINGPOS_Write", GAME_MEMBER(SessionMessage_PARATROOPER_LANDINGPOS_Write)},
-    {0x763C30, "lanec_network", "SessionMessage_PARATROOPER_LANDINGPOS_Read", GAME_MEMBER(SessionMessage_PARATROOPER_LANDINGPOS_Read)},
-    {0x763C90, "lanec_network", "function_763C90", GAME_MEMBER(function_763C90)},
-    {0x763E30, "lanec_network", "SessionMessageRoot_StoreVtable", GAME_MEMBER(SessionMessageRoot_StoreVtable)},
-    {0x763EC0, "lanec_network", "function_763EC0", GAME_MEMBER(function_763EC0)},
-    {0x7640B0, "lanec_network", "SessionMessage91_ScalarDelete", GAME_MEMBER(SessionMessage91_ScalarDelete)},
-    {0x764200, "lanec_network", "SessionMessage94_ScalarDelete", GAME_MEMBER(SessionMessage94_ScalarDelete)},
-    {0x7643C0, "lanec_network", "SessionMessage21_ScalarDelete", GAME_MEMBER(SessionMessage21_ScalarDelete)},
-    {0x764470, "lanec_network", "SessionMessage22_ScalarDelete", GAME_MEMBER(SessionMessage22_ScalarDelete)},
-    {0x764530, "lanec_network", "SessionMessage_HIGHLVLAI_SPAWNBANN_Write", GAME_MEMBER(SessionMessage_HIGHLVLAI_SPAWNBANN_Write)},
-    {0x764560, "lanec_network", "SessionMessage_HIGHLVLAI_SPAWNBANN_Read", GAME_MEMBER(SessionMessage_HIGHLVLAI_SPAWNBANN_Read)},
-    {0x764590, "lanec_network", "function_764590", GAME_MEMBER(function_764590)},
-    {0x764650, "lanec_network", "function_764650", GAME_MEMBER(function_764650)},
-    {0x764890, "lanec_network", "SessionMessage36_ScalarDelete", GAME_MEMBER(SessionMessage36_ScalarDelete)},
-    {0x764940, "lanec_network", "function_764940", GAME_MEMBER(function_764940)},
-    {0x764C20, "lanec_network", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
-    {0x764D20, "lanec_network", "SessionMessage88_ScalarDelete", GAME_MEMBER(SessionMessage88_ScalarDelete)},
-    {0x7653F0, "lanec_network", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {0x765680, "lanec_network", "SessionMessage_VOICEOVER_Write", GAME_MEMBER(SessionMessage_VOICEOVER_Write)},
-    {0x7656B0, "lanec_network", "SessionMessage_VOICEOVER_Read", GAME_MEMBER(SessionMessage_VOICEOVER_Read)},
-    {0x766790, "lanec_network", "function_766790", GAME_MEMBER(function_766790)},
-    {0x767450, "lanec_network", "SessionMessage_VOICEDATA_IsType", GAME_STDCALL(SessionMessage_VOICEDATA_IsType)},
-    {0x767970, "lanec_network", "function_767970", GAME_MEMBER(function_767970)},
+    {EXE_ROW(fn::network::SessionMessage64_Read), "lanec_network", "SessionMessage64_Read", GAME_MEMBER(SessionMessage64_Read)},
+    {EXE_ROW(fn::network::SessionMessage64_ScalarDelete), "lanec_network", "SessionMessage64_ScalarDelete", GAME_MEMBER(SessionMessage64_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage_PARATROOPER_LANDINGPOS_Write), "lanec_network", "SessionMessage_PARATROOPER_LANDINGPOS_Write", GAME_MEMBER(SessionMessage_PARATROOPER_LANDINGPOS_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PARATROOPER_LANDINGPOS_Read), "lanec_network", "SessionMessage_PARATROOPER_LANDINGPOS_Read", GAME_MEMBER(SessionMessage_PARATROOPER_LANDINGPOS_Read)},
+    {EXE_ROW(fn::network::function_763C90), "lanec_network", "function_763C90", GAME_MEMBER(function_763C90)},
+    {EXE_ROW(fn::network::SessionMessageRoot_StoreVtable), "lanec_network", "SessionMessageRoot_StoreVtable", GAME_MEMBER(SessionMessageRoot_StoreVtable)},
+    {EXE_ROW(fn::network::function_763EC0), "lanec_network", "function_763EC0", GAME_MEMBER(function_763EC0)},
+    {EXE_ROW(fn::network::SessionMessage91_ScalarDelete), "lanec_network", "SessionMessage91_ScalarDelete", GAME_MEMBER(SessionMessage91_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage94_ScalarDelete), "lanec_network", "SessionMessage94_ScalarDelete", GAME_MEMBER(SessionMessage94_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage21_ScalarDelete), "lanec_network", "SessionMessage21_ScalarDelete", GAME_MEMBER(SessionMessage21_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage22_ScalarDelete), "lanec_network", "SessionMessage22_ScalarDelete", GAME_MEMBER(SessionMessage22_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage_HIGHLVLAI_SPAWNBANN_Write), "lanec_network", "SessionMessage_HIGHLVLAI_SPAWNBANN_Write", GAME_MEMBER(SessionMessage_HIGHLVLAI_SPAWNBANN_Write)},
+    {EXE_ROW(fn::network::SessionMessage_HIGHLVLAI_SPAWNBANN_Read), "lanec_network", "SessionMessage_HIGHLVLAI_SPAWNBANN_Read", GAME_MEMBER(SessionMessage_HIGHLVLAI_SPAWNBANN_Read)},
+    {EXE_ROW(fn::network::function_764590), "lanec_network", "function_764590", GAME_MEMBER(function_764590)},
+    {EXE_ROW(fn::network::function_764650), "lanec_network", "function_764650", GAME_MEMBER(function_764650)},
+    {EXE_ROW(fn::network::SessionMessage36_ScalarDelete), "lanec_network", "SessionMessage36_ScalarDelete", GAME_MEMBER(SessionMessage36_ScalarDelete)},
+    {EXE_ROW(fn::network::function_764940), "lanec_network", "function_764940", GAME_MEMBER(function_764940)},
+    {EXE_ROW(fn::network::STL_UninitFillN8), "lanec_network", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
+    {EXE_ROW(fn::network::SessionMessage88_ScalarDelete), "lanec_network", "SessionMessage88_ScalarDelete", GAME_MEMBER(SessionMessage88_ScalarDelete)},
+    {EXE_ROW(fn::network::STL_CopyBackward8), "lanec_network", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
+    {EXE_ROW(fn::network::SessionMessage_VOICEOVER_Write), "lanec_network", "SessionMessage_VOICEOVER_Write", GAME_MEMBER(SessionMessage_VOICEOVER_Write)},
+    {EXE_ROW(fn::network::SessionMessage_VOICEOVER_Read), "lanec_network", "SessionMessage_VOICEOVER_Read", GAME_MEMBER(SessionMessage_VOICEOVER_Read)},
+    {EXE_ROW(fn::network::fn_766790), "lanec_network", "function_766790", GAME_MEMBER(function_766790)},
+    {EXE_ROW(fn::network::SessionMessage_VOICEDATA_IsType), "lanec_network", "SessionMessage_VOICEDATA_IsType", GAME_STDCALL(SessionMessage_VOICEDATA_IsType)},
+    {EXE_ROW(fn::network::function_767970), "lanec_network", "function_767970", GAME_MEMBER(function_767970)},
 };
+extern "C" const x32::Fn k3a_00766790 = GAME_MEMBER(function_766790); extern "C" void k3_00766790(x32::Cpu& c) { k3a_00766790(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

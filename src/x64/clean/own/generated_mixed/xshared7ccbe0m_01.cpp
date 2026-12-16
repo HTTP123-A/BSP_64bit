@@ -22,35 +22,35 @@ void enter_7CCBE0(Cpu& c) {
     push(c, ebp);
     push(c, edi);
     edi = ecx;
-    enter(c, esp, edx, 0x7CCC0Au);
+    enter(c, esp, edx, game::exe::fn::shared::fn_7CCBE0 + 0x2A);
     ebp = eax;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x10);
     ecx = edi;
-    enter(c, esp, edx, 0x7CCC15u);
+    enter(c, esp, edx, game::exe::fn::shared::fn_7CCBE0 + 0x35);
     edi = pop(c);
     { const u32 left = ebp, right = eax, result = u32(left - right); zero = result == 0; }
     ebp = pop(c);
     if (zero) goto at7CCC77;
     eax = 1;
-    if ((memory<u8>(0xF872E0u) & u8(eax)) != 0) goto at7CCC4F;
-    memory<u32>(0xF872E0u) |= eax;
-    push(c, 0xCDDC90u);
-    memory<u32>(0xF872D8u) = 0;
-    memory<u32>(0xF872DCu) = 0;
-    enter(c, esp, 0xBF6FF5u, 0x7CCC4Cu);
+    if ((memory<u8>(game::exe::var::data::data_F872E0) & u8(eax)) != 0) goto at7CCC4F;
+    memory<u32>(game::exe::var::data::data_F872E0) |= eax;
+    push(c, game::exe::fn::other::fn_CDDC90);
+    memory<u32>(game::exe::var::data::data_F872D8) = 0;
+    memory<u32>(game::exe::var::data::data_F872DC) = 0;
+    enter(c, esp, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_7CCBE0 + 0x6C);
     esp += 4;
 at7CCC4F:
     ecx = memory<u32>(esi + 0x9D4);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x14);
-    enter(c, esp, edx, 0x7CCC5Cu);
+    enter(c, esp, edx, game::exe::fn::shared::fn_7CCBE0 + 0x7C);
     push(c, eax);
-    ecx = 0xF872D8u;
-    enter(c, esp, 0x41E350u, 0x7CCC67u);  // NativeString_AssignCString
-    eax = memory<u32>(0xF872DCu);
+    ecx = game::exe::var::data::data_F872D8;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_AssignCString, game::exe::fn::shared::fn_7CCBE0 + 0x87);  // NativeString_AssignCString
+    eax = memory<u32>(game::exe::var::data::data_F872DC);
     if (eax != 0) goto at7CCC99;
-    eax = 0xF872D5u;
+    eax = game::exe::var::data::data_F872D5;
     esi = pop(c);
     c.esp = esp + 4; return;
 at7CCC77:
@@ -62,7 +62,7 @@ at7CCC88:
     esi = memory<u32>(esi + 0x158);
 at7CCC8E:
     if (esi != 0) goto at7CCC97;
-    esi = 0xF872D5u;
+    esi = game::exe::var::data::data_F872D5;
 at7CCC97:
     eax = esi;
 at7CCC99:
@@ -87,8 +87,8 @@ at7ED4C4:
 }
 
 x32::Rep rows[] = {
-    {0x7CCBE0, "auto_mixed", "sub_7CCBE0", enter_7CCBE0},
-    {0x7ED4B0, "auto_mixed", "sub_7ED4B0", enter_7ED4B0},
+    {s32(game::exe::fn::shared::fn_7CCBE0), "auto_mixed", "sub_7CCBE0", enter_7CCBE0},
+    {s32(game::exe::fn::shared::fn_7ED4B0), "auto_mixed", "sub_7ED4B0", enter_7ED4B0},
 };
 const bool installed = install(rows);
 }  // namespace

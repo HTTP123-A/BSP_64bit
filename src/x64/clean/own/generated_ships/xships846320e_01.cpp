@@ -64,17 +64,17 @@ void Shipyard_TickAdvance(Shipyard* self, float x1) {
                             local3.field_0 = 1;
                             local3.field_2 = child_48->field_174;
                         }
-                        value2 = 0xe08ef8;
+                        value2 = game::exe::var::orders;
                     }
                     else if (!child_48) {
                         local3.field_0 = 0;
                         local3.field_2 = 0;
-                        value2 = 0xe08f78;
+                        value2 = game::exe::var::attackMoveOrder;
                     }
                     else {
                         local3.field_0 = 1;
                         local3.field_2 = child_48->field_174;
-                        value2 = 0xe08f78;
+                        value2 = game::exe::var::attackMoveOrder;
                     }
                     auto* entity_30 = child_43->entity_30.get();
                     local3.field_14 = 0.0f;
@@ -136,8 +136,8 @@ u8 Shipyard_ReadStockProperties(Shipyard* self, LuaObject* luaObject, Object_14*
 }
 
 x32::Rep rows[] = {
-    {0x846320, "auto_ships", "Shipyard_TickAdvance", GAME_MEMBER(Shipyard_TickAdvance)},
-    {0x846640, "auto_ships", "Shipyard_ReadStockProperties", GAME_MEMBER(Shipyard_ReadStockProperties)},
+    {EXE_ROW(fn::ships::Shipyard_TickAdvance), "auto_ships", "Shipyard_TickAdvance", GAME_MEMBER(Shipyard_TickAdvance)},
+    {EXE_ROW(fn::ships::Shipyard_ReadStockProperties), "auto_ships", "Shipyard_ReadStockProperties", GAME_MEMBER(Shipyard_ReadStockProperties)},
 };
 const bool installed = install(rows);
 }  // namespace

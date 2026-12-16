@@ -270,18 +270,18 @@ PlaneActuatorBlock* PlaneActuatorBlock_Construct(PlaneActuatorBlock* self, Objec
 }
 
 x32::Rep rows[] = {
-    {0x7D7A10, "auto_planes", "OwnedPtrHolder_Destruct", GAME_MEMBER(OwnedPtrHolder_Destruct)},
-    {0x7D7EA0, "auto_planes", "PlaneFlightController_Construct", GAME_MEMBER(PlaneFlightController_Construct)},
-    {0x7D7FF0, "auto_planes", "function_7D7FF0", GAME_MEMBER(function_7D7FF0)},
-    {0x7DD9B0, "auto_planes", "MPlaneFighter_Construct", GAME_MEMBER(MPlaneFighter_Construct)},
-    {0x7DDAE0, "auto_planes", "MPlaneFighterClass_Create", GAME_MEMBER(MPlaneFighterClass_Create)},
-    {0x7DDE00, "auto_planes", "PlaneSubRecord_InitDefaults", GAME_MEMBER(PlaneSubRecord_InitDefaults)},
-    {0x7DDEA0, "auto_planes", "PlaneSubBlock_ResetTimer40", GAME_MEMBER(PlaneSubBlock_ResetTimer40)},
-    {0x7DECF0, "auto_planes", "PlaneNeighbours_Destruct", GAME_MEMBER(PlaneNeighbours_Destruct)},
-    {0x7E2300, "auto_planes", "PlaneEngineBase_Bind", GAME_MEMBER(PlaneEngineBase_Bind)},
-    {0x7E23E0, "auto_planes", "PlaneEngine_OnDestroyed", GAME_MEMBER(PlaneEngine_OnDestroyed)},
-    {0x7E2510, "auto_planes", "PlaneRecord_InitZero", GAME_MEMBER(PlaneRecord_InitZero)},
-    {0x7EABC0, "auto_planes", "PlaneActuatorBlock_Construct", GAME_MEMBER(PlaneActuatorBlock_Construct)},
+    {EXE_ROW(fn::other::BSP_OwnedPtrHolder_Destruct_00D06848), "auto_planes", "OwnedPtrHolder_Destruct", GAME_MEMBER(OwnedPtrHolder_Destruct)},
+    {EXE_ROW(fn::render::BSP_PlaneFlightController_Construct), "auto_planes", "PlaneFlightController_Construct", GAME_MEMBER(PlaneFlightController_Construct)},
+    {EXE_ROW(fn::planes::function_7D7FF0), "auto_planes", "function_7D7FF0", GAME_MEMBER(function_7D7FF0)},
+    {EXE_ROW(fn::planes::BSP_MPlaneFighter_Construct), "auto_planes", "MPlaneFighter_Construct", GAME_MEMBER(MPlaneFighter_Construct)},
+    {EXE_ROW(fn::planes::MPlaneFighterClass_Create), "auto_planes", "MPlaneFighterClass_Create", GAME_MEMBER(MPlaneFighterClass_Create)},
+    {EXE_ROW(fn::planes::BSP_PlaneSubRecord_InitDefaults_007dde00), "auto_planes", "PlaneSubRecord_InitDefaults", GAME_MEMBER(PlaneSubRecord_InitDefaults)},
+    {EXE_ROW(fn::planes::stopLoops), "auto_planes", "PlaneSubBlock_ResetTimer40", GAME_MEMBER(PlaneSubBlock_ResetTimer40)},
+    {EXE_ROW(fn::planes::PlaneNeighbours_Destruct), "auto_planes", "PlaneNeighbours_Destruct", GAME_MEMBER(PlaneNeighbours_Destruct)},
+    {EXE_ROW(fn::planes::BSP_PlaneEngineBase_Bind), "auto_planes", "PlaneEngineBase_Bind", GAME_MEMBER(PlaneEngineBase_Bind)},
+    {EXE_ROW(fn::planes::setEngineOnFire), "auto_planes", "PlaneEngine_OnDestroyed", GAME_MEMBER(PlaneEngine_OnDestroyed)},
+    {EXE_ROW(fn::planes::BSP_PlaneRecord_InitZero_007e2510), "auto_planes", "PlaneRecord_InitZero", GAME_MEMBER(PlaneRecord_InitZero)},
+    {EXE_ROW(fn::models::BSP_PlaneActuatorBlock_Construct), "auto_planes", "PlaneActuatorBlock_Construct", GAME_MEMBER(PlaneActuatorBlock_Construct)},
 };
 extern "C" const x32::Fn k3a_007D7A10 = GAME_MEMBER(OwnedPtrHolder_Destruct); extern "C" void k3_007D7A10(x32::Cpu& c) { k3a_007D7A10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007DD9B0 = GAME_MEMBER(MPlaneFighter_Construct); extern "C" void k3_007DD9B0(x32::Cpu& c) { k3a_007DD9B0(c); }   // K3 direct target

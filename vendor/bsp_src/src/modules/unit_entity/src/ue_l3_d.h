@@ -7,28 +7,28 @@
 
 namespace ue {
 
-constexpr u32 l3d_kEnterCs = 0xCE2218, l3d_kLeaveCs = 0xCE2210;      // IAT EnterCriticalSection / LeaveCriticalSection
-constexpr u32 l3d_kGame = 0xE188A8;
-constexpr u32 l3d_kFree = 0xBF65AC, l3d_kFree2 = 0xBF6989, l3d_kOperatorNew = 0xBF55BE;
-constexpr u32 l3d_kStockAvailable = 0x6BF230;    // thiscall(ops)(out8*, cls) ret 8 -> eax = out {have, limit}
-constexpr u32 l3d_kSlotCapacity = 0x6BD460;      // thiscall(ops)(slot) ret 4 -> eax
-constexpr u32 l3d_kPublishSlot = 0x6BF150;       // thiscall(ops)(slot) ret 4
-constexpr u32 l3d_kCommittedPlanes = 0x6BD3F0;   // thiscall(ops) -> eax
-constexpr u32 l3d_kCanFillSlot = 0x6C0E70;       // thiscall(ops)(slot, cls, n) ret 0Ch -> al
-constexpr u32 l3d_kFillSlot = 0x6C0F00;          // thiscall(ops)(slot, cls, n) ret 0Ch
-constexpr u32 l3d_kVehicleClassGetOrCreate = 0x964790;   // ECX = name, DL = create -> eax
-constexpr u32 l3d_kBroadcast = 0x77C7B0;         // thiscall(owner)(msg, x) ret 8
-constexpr u32 l3d_kNotifySlot0C = 0x696350;      // ECX = owner, EDX = code, (x) ret 4
-constexpr u32 l3d_kSendToPeer = 0x779FC0;        // thiscall(owner)(peer, msg) ret 8
-constexpr u32 l3d_kSetSlotMsgConstruct = 0x6BD800;       // thiscall(msg)(ops, slot) ret 8
-constexpr u32 l3d_kLandingSlotMsgConstruct = 0x6BD520;   // thiscall(msg)(ops, slot) ret 8 -> eax = msg
-constexpr u32 l3d_kQueueAppendRecord = 0x6BF720;         // thiscall(queue)(rec*) ret 4
-constexpr u32 l3d_kSlotRecordCopyConstruct = 0x65CAF0;   // thiscall(dst)(src) ret 4
-constexpr u32 l3d_kObserverUnregisterPair = 0x6952A0;    // ECX = subject, EDX = pair
-constexpr u32 l3d_kCallbackOwnerDestroy = 0x695870;      // thiscall(p)
-constexpr u32 l3d_kListClear6c1430 = 0x6C1430;           // thiscall(list)
-constexpr u32 l3d_kCsDestroyOwned = 0x41CC80;            // thiscall(p)
-constexpr u32 l3d_kListErase6c93f0 = 0x6C93F0;           // thiscall(list)(out*, list, first, list, head) ret 14h
+constexpr u32 l3d_kEnterCs = ::game::exe::var::imports::enterCriticalSection, l3d_kLeaveCs = ::game::exe::var::imports::leaveCriticalSection;      // IAT EnterCriticalSection / LeaveCriticalSection
+constexpr u32 l3d_kGame = ::game::exe::var::theGame;
+constexpr u32 l3d_kFree = ::game::exe::fn::ship::deleteSlot, l3d_kFree2 = ::game::exe::fn::crt::free, l3d_kOperatorNew = ::game::exe::fn::memory::takeBytes;
+constexpr u32 l3d_kStockAvailable = ::game::exe::fn::planes::stockOf;    // thiscall(ops)(out8*, cls) ret 8 -> eax = out {have, limit}
+constexpr u32 l3d_kSlotCapacity = ::game::exe::fn::other::BSP_AirOps_SlotCapacity;      // thiscall(ops)(slot) ret 4 -> eax
+constexpr u32 l3d_kPublishSlot = ::game::exe::fn::planes::publishSlot;       // thiscall(ops)(slot) ret 4
+constexpr u32 l3d_kCommittedPlanes = ::game::exe::fn::planes::committed;   // thiscall(ops) -> eax
+constexpr u32 l3d_kCanFillSlot = ::game::exe::fn::other::BSP_AirOps_CanFillSlot;       // thiscall(ops)(slot, cls, n) ret 0Ch -> al
+constexpr u32 l3d_kFillSlot = ::game::exe::fn::planes::fillSlot;          // thiscall(ops)(slot, cls, n) ret 0Ch
+constexpr u32 l3d_kVehicleClassGetOrCreate = ::game::exe::fn::unitClass::byNumber;   // ECX = name, DL = create -> eax
+constexpr u32 l3d_kBroadcast = ::game::exe::fn::unit::sendToOthers;         // thiscall(owner)(msg, x) ret 8
+constexpr u32 l3d_kNotifySlot0C = ::game::exe::fn::entity::runsOut;      // ECX = owner, EDX = code, (x) ret 4
+constexpr u32 l3d_kSendToPeer = ::game::exe::fn::network::BSP_Entity_SendMessageToPeer;        // thiscall(owner)(peer, msg) ret 8
+constexpr u32 l3d_kSetSlotMsgConstruct = ::game::exe::fn::planes::slotIsSetMessage;       // thiscall(msg)(ops, slot) ret 8
+constexpr u32 l3d_kLandingSlotMsgConstruct = ::game::exe::fn::planes::slotMessage;   // thiscall(msg)(ops, slot) ret 8 -> eax = msg
+constexpr u32 l3d_kQueueAppendRecord = ::game::exe::fn::other::BSP_AirOpsQueue_AppendRecord;         // thiscall(queue)(rec*) ret 4
+constexpr u32 l3d_kSlotRecordCopyConstruct = ::game::exe::fn::planes::copySlot;   // thiscall(dst)(src) ret 4
+constexpr u32 l3d_kObserverUnregisterPair = ::game::exe::fn::entity::watchEnds;    // ECX = subject, EDX = pair
+constexpr u32 l3d_kCallbackOwnerDestroy = ::game::exe::fn::observer::end;      // thiscall(p)
+constexpr u32 l3d_kListClear6c1430 = ::game::exe::fn::other::STL_List_Clear_006c1430;           // thiscall(list)
+constexpr u32 l3d_kCsDestroyOwned = ::game::exe::fn::effects::endLock;            // thiscall(p)
+constexpr u32 l3d_kListErase6c93f0 = ::game::exe::fn::other::fn_6C93F0;           // thiscall(list)(out*, list, first, list, head) ret 14h
 
 // lock helper of the exe (ScopedLock local {CE37FC, cs}): enter + [cs+18h]++ / [cs+18h]-- + leave
 template <class E> inline void l3d_lock(E& e, u32 cs) {
@@ -65,7 +65,7 @@ template <class E> void airops_apply_slot_setup_6c47f0(E& e, u32 s, u32 m) {
 
 // ---------------------------------------------------------------- 006CA410 BSP_AirOpsBlock_Destruct (blk)
 template <class E> void airops_block_destruct_6ca410(E& e, u32 s) {
-    e.w32(s, 0xCF88A0);
+    e.w32(s, ::game::exe::var::rdata::rdata_CF88A0);
     call_v(e, l3d_kCsDestroyOwned, s + 4, {});
     call_v(e, l3d_kCsDestroyOwned, s + 8, {});
     call_v(e, l3d_kCsDestroyOwned, s + 0xC, {});
@@ -101,8 +101,8 @@ template <class E> void airops_block_destruct_6ca410(E& e, u32 s) {
         call_v(e, l3d_kFree2, 0, {e.r32(s + 0x4C)});
     }
     call_v(e, 0x65B590, s + 0x40, {});
-    call_v(e, 0x653390, s + 0x24, {});                                 // BSP_ObserverMember_Cleanup
-    call_v(e, 0x487110, s + 0x10, {});                                 // BSP_AwardIndexList_DestroyActualStorage
+    call_v(e, ::game::exe::fn::other::BSP_ObserverMember_Cleanup, s + 0x24, {});                                 // BSP_ObserverMember_Cleanup
+    call_v(e, ::game::exe::fn::other::BSP_AwardIndexList_DestroyActualStorage, s + 0x10, {});                                 // BSP_AwardIndexList_DestroyActualStorage
 }
 
 // ---------------------------------------------------------------- 006C0B50 BSP_AirOps_QueueIncoming (ops)(unit) ret 4 -> eax
@@ -145,7 +145,7 @@ template <class E> u32 airops_queue_incoming_6c0b50(E& e, u32 s, u32 u) {
         e.w32(r + 0x2C, 4);
         e.w32(r + 0x30, 0);
         if (e.r8(r + 0x34)) {
-            e.w32(r + 0x30, 0x40A00000u);                               // [CE3850] 5.0f
+            e.w32(r + 0x30, ::game::exe::floatBits(5.0f));                               // [CE3850] 5.0f
             e.w8(r + 0x34, 0);
         }
         const u32 a0 = 0;
@@ -216,15 +216,15 @@ template <class E> void l3d_slots_push_default(E& e, u32 s) {
     const u32 mark = e.local_mark();
     const u32 t = e.local(0x58);
     for (u32 o = 0; o < 0x58; o += 4) e.w32(t + o, 0);             // padding bytes after +24h/+34h/+48h: stack garbage in the exe
-    e.w32(t, 0xCF6564);
+    e.w32(t, ::game::exe::vtable::PlanesSlot);
     e.w32(t + 0xC, 3);
     e.w8(t + 0x24, 1);
-    e.w32(t + 0x14, 0xCF6514);
+    e.w32(t + 0x14, ::game::exe::vtable::SquadronWatcher);
     e.w32(t + 0x2C, 1);
     e.w32(t + 0x30, 0);
     e.w8(t + 0x34, 0);
     e.w8(t + 0x48, 1);
-    e.w32(t + 0x38, 0xCF652C);
+    e.w32(t + 0x38, ::game::exe::vtable::SlotTarget);
     e.w32(t + 0x50, 9);
     e.w32(t + 0x54, s);
     if (e.r32(v + 4) == e.r32(v + 8)) {                            // 6C7F26 full: grow
@@ -243,11 +243,11 @@ template <class E> void l3d_slots_push_default(E& e, u32 s) {
     const u32 d = e.r32(v + 4) * 0x58 + e.r32(v);
     if (d) call_v(e, l3d_kSlotRecordCopyConstruct, d, {t});
     e.w32(v + 4, e.r32(v + 4) + 1);
-    e.w32(t, 0xCF6564);                                             // inline ~AirOpsSlotRecord of the temporary
-    e.w32(t + 0x38, 0xCF64AC);
+    e.w32(t, ::game::exe::vtable::PlanesSlot);                                             // inline ~AirOpsSlotRecord of the temporary
+    e.w32(t + 0x38, ::game::exe::var::rdata::rdata_CF64AC);
     if (e.r32(t + 0x4C)) e.call(l3d_kObserverUnregisterPair, e.r32(t + 0x4C), nullptr, 0, RET_VOID, t + 0x38);
     call_v(e, l3d_kCallbackOwnerDestroy, t + 0x38, {});
-    e.w32(t + 0x14, 0xCF6494);
+    e.w32(t + 0x14, ::game::exe::var::rdata::rdata_CF6494);
     if (e.r32(t + 0x28)) e.call(l3d_kObserverUnregisterPair, e.r32(t + 0x28), nullptr, 0, RET_VOID, t + 0x14);
     call_v(e, l3d_kCallbackOwnerDestroy, t + 0x14, {});
     e.local_release(mark);
@@ -269,9 +269,9 @@ template <class E> void airops_resize_slots_6c7e20(E& e, u32 s, u32 n) {
 }
 
 // ---------------------------------------------------------------- 006C83B0 BSP_AirOps_ApplySlotRecordMessage84 (ops)(msg) ret 4
-constexpr u32 l3d_kVehicleClassGetOrCreateThunk = 0x7B8A80;   // ECX = name (mov dl,1; jmp 964790), EDX passes through
-constexpr u32 l3d_kCheckSquadronHandle = 0x6BD620;            // thiscall(msg) -> eax
-constexpr u32 l3d_kObserverRegisterPair = 0x694A60;           // ECX = subject, EDX = pair
+constexpr u32 l3d_kVehicleClassGetOrCreateThunk = ::game::exe::fn::plane::classOf;   // ECX = name (mov dl,1; jmp 964790), EDX passes through
+constexpr u32 l3d_kCheckSquadronHandle = ::game::exe::fn::planes::AirOpsSlot_CheckSquadronHandle;            // thiscall(msg) -> eax
+constexpr u32 l3d_kObserverRegisterPair = ::game::exe::fn::entity::watch;           // ECX = subject, EDX = pair
 template <class E> void airops_apply_slot_record_msg84_6c83b0(E& e, u32 s, u32 m) {
     const u32 idx = e.r32(m + 0x20);
     if (idx >= e.r32(s + 0x50)) {                                       // 6C83E8 grow the slot vector up to idx
@@ -294,7 +294,7 @@ template <class E> void airops_apply_slot_record_msg84_6c83b0(E& e, u32 s, u32 m
     e.w32(r + 0x2C, st_);
     e.w32(r + 0x30, 0);
     if (e.r8(r + 0x34)) {
-        e.w32(r + 0x30, 0x40A00000u);                                   // [CE3850] 5.0f
+        e.w32(r + 0x30, ::game::exe::floatBits(5.0f));                                   // [CE3850] 5.0f
         e.w8(r + 0x34, 0);
     }
     const u32 sq = call_i(e, l3d_kCheckSquadronHandle, m, {});
@@ -308,13 +308,13 @@ template <class E> void airops_apply_slot_record_msg84_6c83b0(E& e, u32 s, u32 m
 }
 
 // ---------------------------------------------------------------- 006D4EB0 BSP_AirOpsStockSnapshot_Read (snap)(bitreader) ret 4
-constexpr u32 l3d_kBitReadDword = 0x428D10;    // thiscall(cursor)(out*, bits) ret 8 (*out = 0 then ReadBits)
-constexpr u32 l3d_kBitReadWord = 0x428E30;     // thiscall(cursor)(out16*, bits) ret 8
-constexpr u32 l3d_kVec12Resize = 0x6CA010;     // thiscall(vec)(n, T{3 dwords} by value) ret 10h
-constexpr u32 l3d_kVec20Resize = 0x6CA0F0;     // thiscall(vec)(n, T{5 dwords} by value) ret 18h
+constexpr u32 l3d_kBitReadDword = ::game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword;    // thiscall(cursor)(out*, bits) ret 8 (*out = 0 then ReadBits)
+constexpr u32 l3d_kBitReadWord = ::game::exe::fn::reader::bits;     // thiscall(cursor)(out16*, bits) ret 8
+constexpr u32 l3d_kVec12Resize = ::game::exe::fn::planes::fn_6CA010;     // thiscall(vec)(n, T{3 dwords} by value) ret 10h
+constexpr u32 l3d_kVec20Resize = ::game::exe::fn::planes::fn_6CA0F0;     // thiscall(vec)(n, T{5 dwords} by value) ret 18h
 template <class E> inline void l3d_vec_check(E& e, u32 v, u32 i, i32 esz) {   // checked operator[]: _invalid_parameter_noinfo
     const u32 b = e.r32(v + 4);
-    if (!b || i >= (u32)((i32)(e.r32(v + 8) - b) / esz)) call_v(e, 0xBF6713, 0, {});
+    if (!b || i >= (u32)((i32)(e.r32(v + 8) - b) / esz)) call_v(e, ::game::exe::fn::crt::invalidParameter, 0, {});
 }
 template <class E> void airops_stock_snapshot_read_6d4eb0(E& e, u32 s, u32 rd) {
     const u32 cur = rd + 4;
@@ -346,23 +346,23 @@ template <class E> void airops_stock_snapshot_read_6d4eb0(E& e, u32 s, u32 rd) {
 
 // ---------------------------------------------------------------- 006CCDA0 BSP_AirOps_SlotCommand (ops)(slot, cmd, tgt, x50, commit) ret 14h -> eax
 // eax: 0 = no class / bad state, 1 = done (or would be done when commit = 0), 2 = refused.
-constexpr u32 l3d_kFreeStockForClass = 0x6BF330;   // thiscall(ops)(cls) ret 4 -> eax
-constexpr u32 l3d_kAssignSlotClass = 0x6BC6F0;     // thiscall(rec)(cls, n) ret 8
-constexpr u32 l3d_kSlotSetTarget = 0x6C4F70;       // thiscall(rec)(tgt) ret 4
-constexpr u32 l3d_kQueueSlot = 0x6CA640;           // thiscall(ops)(slot) ret 4
-constexpr u32 l3d_kCancelQueuedSlot = 0x6CC5C0;    // thiscall(ops)(slot) ret 4
-constexpr u32 l3d_kHoldFire = 0x71BED0;            // thiscall(director)
-constexpr u32 l3d_kCmdTargetFromEntity = 0x465080; // thiscall(ct)(ent, f) ret 8 -> eax
-constexpr u32 l3d_kCmdTargetInitPosition = 0x468560;   // thiscall(ct)(pos*, f) ret 8 -> eax
-constexpr u32 l3d_kPoseWorldPosRefreshed = 0x427EB0;   // thiscall(ent) -> eax = &pos
-constexpr u32 l3d_kIssueCommand = 0x77D600;        // thiscall(ent)(cmd_id, ct*, 1) ret 0Ch
-constexpr u32 l3d_kTargetWithinRange = 0x6BC5E0;   // thiscall(sq) -> al
-constexpr u32 l3d_kRefreshAirborneCount = 0x6BC730;    // thiscall(rec)
+constexpr u32 l3d_kFreeStockForClass = ::game::exe::fn::planes::leftOf;   // thiscall(ops)(cls) ret 4 -> eax
+constexpr u32 l3d_kAssignSlotClass = ::game::exe::fn::planes::setClassOfSlot;     // thiscall(rec)(cls, n) ret 8
+constexpr u32 l3d_kSlotSetTarget = ::game::exe::fn::ai::BSP_AirOpsSlot_SetTarget;       // thiscall(rec)(tgt) ret 4
+constexpr u32 l3d_kQueueSlot = ::game::exe::fn::planes::queueSlot;           // thiscall(ops)(slot) ret 4
+constexpr u32 l3d_kCancelQueuedSlot = ::game::exe::fn::other::BSP_AirOps_CancelQueuedSlot;    // thiscall(ops)(slot) ret 4
+constexpr u32 l3d_kHoldFire = ::game::exe::fn::weapons::BSP_WeaponDirector_HoldFire;            // thiscall(director)
+constexpr u32 l3d_kCmdTargetFromEntity = ::game::exe::fn::planes::targetOfUnit; // thiscall(ct)(ent, f) ret 8 -> eax
+constexpr u32 l3d_kCmdTargetInitPosition = ::game::exe::fn::planes::targetOfPlace;   // thiscall(ct)(pos*, f) ret 8 -> eax
+constexpr u32 l3d_kPoseWorldPosRefreshed = ::game::exe::fn::entity::worldPosition;   // thiscall(ent) -> eax = &pos
+constexpr u32 l3d_kIssueCommand = ::game::exe::fn::unit::orderGiven;        // thiscall(ent)(cmd_id, ct*, 1) ret 0Ch
+constexpr u32 l3d_kTargetWithinRange = ::game::exe::fn::ai::BSP_AirOps_SquadronTargetWithinRange;   // thiscall(sq) -> al
+constexpr u32 l3d_kRefreshAirborneCount = ::game::exe::fn::other::BSP_AirOpsSlot_RefreshAirborneCount;    // thiscall(rec)
 template <class E> inline void l3d_slot_set_state(E& e, u32 r, u32 st_) {   // [r+2Ch] = st, [r+30h] = 0 or 5.0 once
     e.w32(r + 0x2C, st_);
     e.w32(r + 0x30, 0);
     if (e.r8(r + 0x34)) {
-        e.w32(r + 0x30, 0x40A00000u);                                   // [CE3850] 5.0f
+        e.w32(r + 0x30, ::game::exe::floatBits(5.0f));                                   // [CE3850] 5.0f
         e.w8(r + 0x34, 0);
     }
 }
@@ -429,7 +429,7 @@ template <class E> u32 airops_slot_command_6ccda0(E& e, u32 s, u32 slot, u32 cmd
             if (!go) return 1;
             const u32 wd = call_i(e, vfn(e, sq, 0x114), sq, {});
             call_v(e, l3d_kHoldFire, wd, {});
-            issue(sq, 0xE08FA0, true, e.r32(s + 0x7C));
+            issue(sq, ::game::exe::var::ship::moveCommand, true, e.r32(s + 0x7C));
             l3d_slot_set_state(e, r, 4);
             call_v(e, l3d_kPublishSlot, s, {slot});
             return 1;
@@ -437,13 +437,13 @@ template <class E> u32 airops_slot_command_6ccda0(E& e, u32 s, u32 slot, u32 cmd
         if (call_i(e, l3d_kTargetWithinRange, sq, {}) & 0xFF) {
             if (cmd != 3) return 2;
             if (!go) return 1;
-            issue(sq, 0xE08EF8, true, tgt);
+            issue(sq, ::game::exe::var::orders, true, tgt);
             call_v(e, l3d_kPublishSlot, s, {slot});
             return 1;
         }
         if (cmd != 1) return 2;
         if (!go) return 1;
-        issue(sq, 0xE08F68, false, 0);
+        issue(sq, ::game::exe::var::ai::moveOrder, false, 0);
         call_v(e, l3d_kPublishSlot, s, {slot});
         return 1;
     }
@@ -451,8 +451,8 @@ template <class E> u32 airops_slot_command_6ccda0(E& e, u32 s, u32 slot, u32 cmd
         if (cmd == 2) return 2;
         if (!go) return 1;
         const u32 sq = e.r32(r + 0x28);
-        if (cmd == 3) issue(sq, 0xE08EF8, true, tgt);
-        else issue(sq, 0xE08F68, false, 0);
+        if (cmd == 3) issue(sq, ::game::exe::var::orders, true, tgt);
+        else issue(sq, ::game::exe::var::ai::moveOrder, false, 0);
         call_v(e, l3d_kRefreshAirborneCount, r, {});
         if (e.r32(r + 0x2C) == 2) e.w32(r + 0xC, e.r32(r + 8));
         l3d_slot_set_state(e, r, 3);
@@ -466,12 +466,12 @@ template <class E> u32 airops_slot_command_6ccda0(E& e, u32 s, u32 slot, u32 cmd
 // Every 2 s (game time [F876A4]): AI carrier fills one ready slot (status 1/5) with fighters (class type 13h) when the
 // count of launched type-13h squadrons is below [ops+E8h]; else picks a class key from the weighted tree [ops+ECh]
 // (random draw) against a local std::map<int,int> of launched planes per type and fills the slot with that type.
-constexpr u32 l3d_kSlotStateFromSquadronCmd = 0x6BD230;   // thiscall(ops)(slot, 1) ret 8
-constexpr u32 l3d_kIntMapBuyHead = 0x6BFDB0;              // thiscall(map) -> eax = head node (18h)
-constexpr u32 l3d_kIntMapIndex = 0x6CAB40;                // thiscall(map)(const int* key) ret 4 -> eax = &value
-constexpr u32 l3d_kIntMapErase = 0x6C9DC0;                // thiscall(map)(out*, map, first, map, head) ret 14h
-constexpr u32 l3d_kTreeIterInc = 0x6BAE90;                // thiscall(it{cont, node})
-constexpr u32 l3d_kRandomFraction = 0xBD2F40;             // ECX = stream -> st0
+constexpr u32 l3d_kSlotStateFromSquadronCmd = ::game::exe::fn::ai::BSP_AirOps_SlotStateFromSquadronCommand;   // thiscall(ops)(slot, 1) ret 8
+constexpr u32 l3d_kIntMapBuyHead = ::game::exe::fn::other::fn_6BFDB0;              // thiscall(map) -> eax = head node (18h)
+constexpr u32 l3d_kIntMapIndex = ::game::exe::fn::ai::function_6CAB40;                // thiscall(map)(const int* key) ret 4 -> eax = &value
+constexpr u32 l3d_kIntMapErase = ::game::exe::fn::other::fn_6C9DC0;                // thiscall(map)(out*, map, first, map, head) ret 14h
+constexpr u32 l3d_kTreeIterInc = ::game::exe::fn::other::fn_6BAE90;                // thiscall(it{cont, node})
+constexpr u32 l3d_kRandomFraction = ::game::exe::fn::effects::randomFraction;             // ECX = stream -> st0
 template <class E> inline void l3d_fill_from_list(E& e, u32 s, u32 slot, bool any_key, u32 key) {   // 6CD993 / 6CDB69
     for (u32 n = e.r32(e.r32(s + 0x44));;) {
         if (n == e.r32(s + 0x44)) return;
@@ -488,7 +488,7 @@ template <class E> inline void l3d_fill_from_list(E& e, u32 s, u32 slot, bool an
 }
 template <class R, class E> void airops_ai_launch_tick_6cd810(E& e, u32 s, u32 /*dt*/) {
     if (!e.r32(s + 0xF4)) return;
-    const u32 g = e.r32(0xF876A4);
+    const u32 g = e.r32(::game::exe::var::gameTime);
     if (fbits(e.r32(s + 0xF8)) > fbits(g)) return;                     // 6CD850 fcompi; ja
     e.wf(s + 0xF8, st<R>((R)fbits(g) + (R)2.0));                       // fadd qword [D7A308] 2.0
     if (e.r8(s + 0x1C) || e.r8(s + 0x1D)) return;
@@ -601,21 +601,21 @@ template <class R, class E> void airops_ai_launch_tick_6cd810(E& e, u32 s, u32 /
 // ---------------------------------------------------------------- 006C6630 BSP_AirOpsBlock_GetProperty (ops)(lua, name*) ret 8
 // Lua property getter: "<CF8880>" / "<CF86B8>" -> table of the stock list [ops+40h]; "<CF86E8>" -> table of slots;
 // "<CF8860>" -> slot count. NativeString locals {len, ptr}: destructor inline = pool ReturnBlock(ptr, len+1, 1).
-constexpr u32 l3d_kStricmp = 0xBF7FBF;            // cdecl(a, b) -> eax
-constexpr u32 l3d_kStrEqualsCI = 0x425850;        // thiscall(str)(cstr) ret 4 -> al
-constexpr u32 l3d_kStrAssign = 0x41E870;          // thiscall(str)(cstr) ret 4
-constexpr u32 l3d_kStrResize = 0x41DD40;          // thiscall(str)(n, keep) ret 8
-constexpr u32 l3d_kStrFromInt = 0x4260B0;         // thiscall(str)(int) ret 4 -> eax = str
-constexpr u32 l3d_kMemcpy = 0xBF7680;             // cdecl(dst, src, n)
-constexpr u32 l3d_kPoolGet = 0x419CC0, l3d_kPoolReturn = 0xBD1510;   // -> eax / thiscall(pool)(p, n, 1) ret 0Ch
-constexpr u32 l3d_kLuaNewTable = 0xB67930;        // thiscall(lua)(out obj*) ret 4
-constexpr u32 l3d_kLuaSetNewTableAt = 0xB66670;   // thiscall(obj)(i) ret 4
-constexpr u32 l3d_kLuaGetByIndex = 0xB67720;      // thiscall(obj)(out obj*, i) ret 8
-constexpr u32 l3d_kLuaSetStrInt = 0xB67460;       // thiscall(obj)(str*, int) ret 8
-constexpr u32 l3d_kLuaSetCString = 0xB66790;      // thiscall(obj)(key, cstr) ret 8
-constexpr u32 l3d_kLuaDestruct = 0xB67700;        // thiscall(obj)
-constexpr u32 l3d_kLuaPushInteger = 0xB664B0;     // thiscall(lua)(int) ret 4
-constexpr u32 l3d_kScopedCsConstruct = 0x411EB0;  // thiscall(lock)(cs) ret 4
+constexpr u32 l3d_kStricmp = ::game::exe::fn::other::stricmp;            // cdecl(a, b) -> eax
+constexpr u32 l3d_kStrEqualsCI = ::game::exe::fn::nativeString::equalsCStringInsensitive;        // thiscall(str)(cstr) ret 4 -> al
+constexpr u32 l3d_kStrAssign = ::game::exe::fn::other::BSP_NativeString_Assign;          // thiscall(str)(cstr) ret 4
+constexpr u32 l3d_kStrResize = ::game::exe::fn::other::BSP_NativeString_Resize;          // thiscall(str)(n, keep) ret 8
+constexpr u32 l3d_kStrFromInt = ::game::exe::fn::other::BSP_NativeString_FromInt;         // thiscall(str)(int) ret 4 -> eax = str
+constexpr u32 l3d_kMemcpy = ::game::exe::fn::other::memcpy;             // cdecl(dst, src, n)
+constexpr u32 l3d_kPoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, l3d_kPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock;   // -> eax / thiscall(pool)(p, n, 1) ret 0Ch
+constexpr u32 l3d_kLuaNewTable = ::game::exe::fn::luaObject::newTable;        // thiscall(lua)(out obj*) ret 4
+constexpr u32 l3d_kLuaSetNewTableAt = ::game::exe::fn::mission::setTableAtIndex;   // thiscall(obj)(i) ret 4
+constexpr u32 l3d_kLuaGetByIndex = ::game::exe::fn::lua::byIndex;      // thiscall(obj)(out obj*, i) ret 8
+constexpr u32 l3d_kLuaSetStrInt = ::game::exe::fn::scriptArgs::setField;       // thiscall(obj)(str*, int) ret 8
+constexpr u32 l3d_kLuaSetCString = ::game::exe::fn::mission::setTextAtName;      // thiscall(obj)(key, cstr) ret 8
+constexpr u32 l3d_kLuaDestruct = ::game::exe::fn::lua::end;        // thiscall(obj)
+constexpr u32 l3d_kLuaPushInteger = ::game::exe::fn::planes::pushNumber;     // thiscall(lua)(int) ret 4
+constexpr u32 l3d_kScopedCsConstruct = ::game::exe::fn::mixed::ScopedCriticalSection_Construct;  // thiscall(lock)(cs) ret 4
 template <class E> inline void l3d_str_free(E& e, u32 str) {            // inline ~NativeString
     const u32 p = e.r32(str + 4);
     if (!p) return;
@@ -638,8 +638,8 @@ template <class E> void airops_block_get_property_6c6630(E& e, u32 s, u32 lua, u
     const u32 tab = e.local(0x14), row = e.local(0x14), str = e.local(8), lk = e.local(8);
     bool list = false;
     const u32 cn = e.r32(name + 4);
-    if (cn && call_i(e, l3d_kStricmp, 0, {cn, 0xCF8880}) == 0) list = true;
-    if (!list && (call_i(e, l3d_kStrEqualsCI, name, {0xCF86B8}) & 0xFF)) list = true;
+    if (cn && call_i(e, l3d_kStricmp, 0, {cn, ::game::exe::var::text::planes}) == 0) list = true;
+    if (!list && (call_i(e, l3d_kStrEqualsCI, name, {::game::exe::var::text::stock}) & 0xFF)) list = true;
     if (list) {                                                         // 6C6949 stock list
         const u32 cs = e.r32(s + 0xC);
         l3d_lock(e, cs);
@@ -651,11 +651,11 @@ template <class E> void airops_block_get_property_6c6630(E& e, u32 s, u32 lua, u
             call_v(e, l3d_kLuaSetNewTableAt, tab, {idx});
             call_v(e, l3d_kLuaGetByIndex, tab, {row, idx});
             ++idx;
-            l3d_str_from_lit(e, str, 0xCF8878, 7);
+            l3d_str_from_lit(e, str, ::game::exe::var::text::classid, 7);
             if (n == e.r32(L + 4)) invalid_param(e);
             call_v(e, l3d_kLuaSetStrInt, row, {str, e.r32(e.r32(n + 8) + 0x70)});
             l3d_str_free(e, str);
-            l3d_str_from_lit(e, str, 0xCF86D8, 5);
+            l3d_str_from_lit(e, str, ::game::exe::var::text::count, 5);
             if (n == e.r32(L + 4)) invalid_param(e);
             call_v(e, l3d_kLuaSetStrInt, row, {str, e.r32(n + 0xC)});
             l3d_str_free(e, str);
@@ -665,7 +665,7 @@ template <class E> void airops_block_get_property_6c6630(E& e, u32 s, u32 lua, u
         }
         call_v(e, l3d_kLuaDestruct, tab, {});
         l3d_unlock(e, cs);
-    } else if (call_i(e, l3d_kStrEqualsCI, name, {0xCF86E8}) & 0xFF) {   // 6C66A4 slot table
+    } else if (call_i(e, l3d_kStrEqualsCI, name, {::game::exe::var::text::slots}) & 0xFF) {   // 6C66A4 slot table
         const u32 cs = e.r32(s + 0xC);
         l3d_lock(e, cs);
         call_v(e, l3d_kLuaNewTable, lua, {tab});
@@ -673,27 +673,27 @@ template <class E> void airops_block_get_property_6c6630(E& e, u32 s, u32 lua, u
             const u32 r = e.r32(s + 0x4C) + i * 0x58;
             call_v(e, l3d_kLuaSetNewTableAt, tab, {i + 1});
             call_v(e, l3d_kLuaGetByIndex, tab, {row, i + 1});
-            l3d_set_str_int(e, row, str, 0xCE7324, e.r32(r + 0x2C));
+            l3d_set_str_int(e, row, str, ::game::exe::var::text::state, e.r32(r + 0x2C));
             if (e.r32(r + 4)) {
-                call_v(e, l3d_kStrAssign, str, {0xCF8878});
+                call_v(e, l3d_kStrAssign, str, {::game::exe::var::text::classid});
                 call_v(e, l3d_kLuaSetStrInt, row, {str, e.r32(e.r32(r + 4) + 0x70)});
                 l3d_str_free(e, str);
-                l3d_set_str_int(e, row, str, 0xCF86D8, e.r32(r + 8));
-                l3d_set_str_int(e, row, str, 0xCF86CC, e.r32(r + 0x10));
+                l3d_set_str_int(e, row, str, ::game::exe::var::text::count, e.r32(r + 8));
+                l3d_set_str_int(e, row, str, ::game::exe::var::text::equipment, e.r32(r + 0x10));
             }
             const u32 sq = e.r32(r + 0x28);
             if (sq) {
                 const u32 f = call_i(e, l3d_kStrFromInt, str, {(u32)e.r16(sq + 0x174)});
                 u32 p = e.r32(f + 4);
-                if (!p) p = 0xE19940;
-                call_v(e, l3d_kLuaSetCString, row, {0xCF886C, p});
+                if (!p) p = ::game::exe::var::planes::emptyText;
+                call_v(e, l3d_kLuaSetCString, row, {::game::exe::var::text::squadron, p});
                 l3d_str_free(e, str);
             }
             call_v(e, l3d_kLuaDestruct, row, {});
         }
         call_v(e, l3d_kLuaDestruct, tab, {});
         l3d_unlock(e, cs);
-    } else if (call_i(e, l3d_kStrEqualsCI, name, {0xCF8860}) & 0xFF) {   // 6C6908 slot count
+    } else if (call_i(e, l3d_kStrEqualsCI, name, {::game::exe::var::text::numSlots}) & 0xFF) {   // 6C6908 slot count
         call_v(e, l3d_kScopedCsConstruct, lk, {e.r32(s + 0xC)});
         call_v(e, l3d_kLuaPushInteger, lua, {e.r32(s + 0x50)});
         const u32 cs = e.r32(lk + 4);
@@ -705,9 +705,9 @@ template <class E> void airops_block_get_property_6c6630(E& e, u32 s, u32 lua, u
 // ---------------------------------------------------------------- 006C3F80 BSP_AirOpsBlock_UpdateFollowRecord (blk)(rec) ret 4
 // rec = {unit, f4 dist, f8 out, b0C, b0D, st10}; scans the follow records [blk+A8h] (14h each) under lock [blk+8] and
 // writes rec.f8 (throttle factor) from BSP_Math_InterpolateClamped (stdcall 5 floats ret 14h -> st0).
-constexpr u32 l3d_kInterpClamped = 0x419010;      // stdcall(a0..a4 floats) ret 14h -> st0
-constexpr u32 l3d_kGameTuning = 0x42E740;         // -> eax
-constexpr u32 l3d_kF001 = 0x3C23D70Au;            // [D7A238] 0.01f
+constexpr u32 l3d_kInterpClamped = ::game::exe::fn::math::rampThroughTwo;      // stdcall(a0..a4 floats) ret 14h -> st0
+constexpr u32 l3d_kGameTuning = ::game::exe::fn::settings::tuning;         // -> eax
+constexpr u32 l3d_kF001 = ::game::exe::floatBits(0.01f);            // [D7A238] 0.01f
 template <class R> inline R l3d_dc(u32 hi) {      // double constants = double(float) (CE65D0 0.4f, CEC160 1.2f, ...)
     return (R)(double)fbits(hi);
 }
@@ -726,7 +726,7 @@ template <class R, class E> void airops_block_update_follow_record_6c3f80(E& e, 
     bool f12 = true;
     if (four || three || oflag || (self_lead && st10 == 2)) f12 = false;
     const u32 r4 = e.r32(rec + 4);
-    u32 best = 0x497423F0u, m = 0x497423F0u;                           // [CF87D0] 999999.0f
+    u32 best = ::game::exe::floatBits(999999.0f), m = ::game::exe::floatBits(999999.0f);                           // [CF87D0] 999999.0f
     u32 cnt = 0;
     const u32 cs = e.r32(s + 8);
     l3d_lock(e, cs);
@@ -758,7 +758,7 @@ template <class R, class E> void airops_block_update_follow_record_6c3f80(E& e, 
         if (!self_lead && oflag == 0 && u == lead) {
             take = true;
         } else {
-            const float T = e.rf(0xE08E50);
+            const float T = e.rf(::game::exe::var::data::data_E08E50);
             if (-T > d) {
                 take = true;
             } else if (d > T) {
@@ -791,7 +791,7 @@ template <class R, class E> void airops_block_update_follow_record_6c3f80(E& e, 
         const R sp = (R)call_d(e, vfn(e, unit, 0x38), unit, {});
         const float a = st<R>((R)fbits(r4) / sp);                       // fdivr qword
         const u32 tgt = e.r32(s + 0x3C);
-        const float t = st<R>((R)e.rf(0xF876A4) - (R)e.rf(tgt + 0x40));
+        const float t = st<R>((R)e.rf(::game::exe::var::gameTime) - (R)e.rf(tgt + 0x40));
         const float tc = (0.0f > t) ? 0.0f : t;
         const u32 tun504 = x87copy(e.r32(call_i(e, l3d_kGameTuning, 0, {}) + 0x504));
         const u32 a4 = bitsf(st<R>((R)tc + (R)a));
@@ -799,7 +799,7 @@ template <class R, class E> void airops_block_update_follow_record_6c3f80(E& e, 
         e.wf(rec + 8, (float)call_d(e, l3d_kInterpClamped, 0, {a0, l3d_kF001, tun504, 0x3F800000u, a4}));
         const R q = (R)fbits(x87copy(e.r32(call_i(e, l3d_kGameTuning, 0, {}) + 0x504))) * (R)0.25;
         if (!(q > (R)a)) return;                                        // jbe
-        const R q2 = (R)fbits(x87copy(e.r32(call_i(e, l3d_kGameTuning, 0, {}) + 0x504))) * l3d_dc<R>(0x3ECCCCCDu);
+        const R q2 = (R)fbits(x87copy(e.r32(call_i(e, l3d_kGameTuning, 0, {}) + 0x504))) * l3d_dc<R>(::game::exe::floatBits(0.4f));
         if (!(q2 > (R)tc)) {
             if (call_i(e, vfn(e, tgt, 0x30), tgt, {}) & 0xFF) return;
         }
@@ -808,18 +808,18 @@ template <class R, class E> void airops_block_update_follow_record_6c3f80(E& e, 
     }
     const float sp = (float)call_d(e, vfn(e, unit, 0x38), unit, {});   // 6C441C
     const u32 tun504 = x87copy(e.r32(call_i(e, l3d_kGameTuning, 0, {}) + 0x504));
-    const float L = st<R>((R)fbits(tun504) * l3d_dc<R>(0x3F99999Au));  // 1.2f
+    const float L = st<R>((R)fbits(tun504) * l3d_dc<R>(::game::exe::floatBits(1.2f)));  // 1.2f
     const float q = st<R>((R)fbits(m) / (R)sp);
     float r1;
-    const R lim = (R)L * (four ? l3d_dc<R>(0x3ECCCCCDu) : (R)0.5);     // 0.4f / 0.5
+    const R lim = (R)L * (four ? l3d_dc<R>(::game::exe::floatBits(0.4f)) : (R)0.5);     // 0.4f / 0.5
     if (lim > (R)q) {
         r1 = 0.0f;
     } else {
         u32 a3, a2, a0;
         if (four) {
-            a3 = 0x3F8CCCCDu;                                           // [CE6448] 1.1f
-            a2 = bitsf(st<R>(l3d_dc<R>(0x3F8CCCCDu) * (R)L));
-            a0 = bitsf(st<R>((R)L * l3d_dc<R>(0x3F333333u)));          // 0.7f
+            a3 = ::game::exe::floatBits(1.1f);                                           // [CE6448] 1.1f
+            a2 = bitsf(st<R>(l3d_dc<R>(::game::exe::floatBits(1.1f)) * (R)L));
+            a0 = bitsf(st<R>((R)L * l3d_dc<R>(::game::exe::floatBits(0.7f))));          // 0.7f
         } else {
             a3 = 0x40000000u;                                           // 2.0f
             a2 = bitsf(st<R>((R)1.25 * (R)L));
@@ -829,7 +829,7 @@ template <class R, class E> void airops_block_update_follow_record_6c3f80(E& e, 
     }
     const float w = st<R>(((R)L * (R)(i32)cnt) * (R)sp + (R)fbits(best));
     const u32 a4 = bitsf(st<R>(((R)fbits(r4) - (R)w) / (R)fbits(r4)));
-    const float r2 = (float)call_d(e, l3d_kInterpClamped, 0, {0xBE19999Au, l3d_kF001, 0x3E19999Au, 0x40000000u, a4});
+    const float r2 = (float)call_d(e, l3d_kInterpClamped, 0, {::game::exe::floatBits(-0.15f), l3d_kF001, ::game::exe::floatBits(0.15f), 0x40000000u, a4});
     e.wf(rec + 8, (r2 > r1) ? r1 : r2);
 }
 

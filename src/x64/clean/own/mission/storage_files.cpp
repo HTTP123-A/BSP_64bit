@@ -10,6 +10,7 @@ constexpr u64 kRoomForPlayer = 1048576;
 constexpr char kLoadFailed[] = "globals.loadfailed", kSaveFailed[] = "globals.savefailed", kSaving[] = "globals.saving_pc", kAskErase[] = "globals.deleteslot";
 }  // namespace
 
+static const char* textOf(const String& s) { return s.characters ? s.characters.get() : &game::global<char>(::game::exe::var::strings::missing); }   // what the exe hands to Windows
 std::string Storage::pathOf(const String& name, const char* file) const { return std::string(folder.view()) + "\\" + name.text() + "\\" + file; }
 void Storage::findFolder() {
     std::string path = files::documents();
@@ -19,23 +20,30 @@ void Storage::findFolder() {
 }
 bool Storage::isPlayer(const String& name) const { return files::exists(pathOf(name, kValid)); }
 bool Storage::hasStoredFile(const String& name, s32 kind) const { return isPlayer(name) && files::exists(pathOf(name, kFileNames[kind])); }
-bool Storage::hasRoom() const { return files::hasRoom(std::string(folder.view()), kRoomForPlayer); }
-void Storage::listPlayers(Vector<String>& names) const {
-    for (const std::string& found : files::namesIn(std::string(pattern.view()))) {
+bool Storage::hasRoom() const {                                         // as BEB810: asks every entry of the folder (answer unused), then the disk
+    files::eachName(textOf(pattern), [this](const char* found) {             // the search is not closed, as the exe
         const OwnedString name(found);
-        if (isPlayer(name)) names.append(name);
-    }
+        callVirtual<bool>(this, kIsPlayerSlot, {&name});
+    });
+    return files::hasRoom(textOf(folder), kRoomForPlayer);
 }
-void Storage::newestPlayer(String& newest) const {
-    newest.construct("");
-    u64 best = 0;
-    for (const std::string& found : files::namesIn(std::string(pattern.view()))) {
+void Storage::listPlayers(Vector<String>& names) const {                // as BEBD90: each entry through table slot 8, the search is not closed
+    files::eachName(textOf(pattern), [&](const char* found) {
         const OwnedString name(found);
-        const u64 time = isPlayer(name) ? files::timeOf(pathOf(name, kValid)) : 0;
-        if (time <= best) continue;
+        if (callVirtual<bool>(this, kIsPlayerSlot, {&name})) names.append(name);
+    });
+}
+void Storage::newestPlayer(String& newest) const {                      // as BEB630: each entry through table slot 8, the search is closed even when nothing was found
+    newest.construct();
+    u64 best = 0;
+    files::closeSearch(files::eachName(textOf(pattern), [&](const char* found) {
+        const OwnedString name(found);
+        if (!callVirtual<bool>(this, kIsPlayerSlot, {&name})) return;
+        const u64 time = files::timeOf(pathOf(name, kValid));
+        if (time <= best) return;
         best = time;
         newest.assign(found);
-    }
+    }));
 }
 void Storage::setValid(const String& name) { if (!files::touch(pathOf(name, kValid)) || !isPlayer(name)) hasFailed = 1; }
 void Storage::clearValid(const String& name) {
@@ -49,9 +57,13 @@ void Storage::erasePlayer(const String& name) {
     files::eraseFolder(std::string(folder.view()) + "\\" + name.text());
     if (isPlayer(name)) hasFailed = 1;
 }
-void Storage::writeFile() {
-    hasFailed = !files::write(pathOf(writeName, kFileNames[writeKind]), block.get(), static_cast<u32>(blockUsed));
-    if (!hasFailed) dropBlock();
+void Storage::writeFile() {                                              // as BD37B0: the kind of storage writes (table slot 11), the block goes when it worked
+    hasFailed = 0;
+    callVirtual(this, kWriteFileSlot, {&writeName, writeKind, block.address, blockUsed});
+    if (hasFailed) return;
+    game::release(block.get());
+    block = {};
+    writeState = 0;
 }
 
 // ---- the steps. A request ends with result = kReady or kFailed
@@ -60,17 +72,21 @@ void Storage::fail(const char* text) {
     result = kFailed;
     request = kNoRequest;
 }
-// The mark "valid" goes away before the first file is written and comes back after the last one, so a player with half a file is not offered any more
+// The mark "valid" goes away before the first file is written and comes back after the last one, so a player with half a file is not offered any more.
+// As BEB9B0: the files are reached through the table of the storage (slots 2, 9, 13, 14, 15), not by our own members.
 void Storage::updateWriting() {
     if (result == kReady || result == kFailed) {
         if (request == kWriteAll) {
-            makeFolder(writeName);
-            if (!hasFailed) clearValid(writeName);
+            callVirtual(this, kMakeFolderSlot, {&writeName});
             if (hasFailed) return fail(kSaveFailed);
+            callVirtual(this, kClearValidSlot, {&writeName});
+            if (hasFailed) return fail(kSaveFailed);
+            ask(OwnedString(kSaving), false, false, false);
             writeKind = kSettings;
+        } else {
+            ask(OwnedString(kSaving), false, false, false);
+            callVirtual(this, kClearValidSlot, {&writeName});                 // its failure is not looked at
         }
-        ask(OwnedString(kSaving), false, false, false);
-        if (request == kWriteOne) clearValid(writeName);
         openBlock();
         result = kWaitsForText;
         return;
@@ -87,7 +103,7 @@ void Storage::updateWriting() {
         openBlock();
         return;
     }
-    setValid(writeName);
+    callVirtual(this, kSetValidSlot, {&writeName});
     result = kReady;
     request = kNoRequest;
 }
@@ -98,25 +114,24 @@ void Storage::updateErasing() {
         return;
     }
     if (result != kWaitsForAnswer) return;
-    result = kFailed;
     if (answer == kYes) {
         hasFailed = 0;
-        erasePlayer(eraseName);
+        callVirtual(this, kErasePlayerSlot, {&eraseName});
         result = hasFailed ? kFailed : kReady;
-    }
+    } else result = kFailed;
     request = kNoRequest;
 }
 void Storage::update() {
     switch (request) {
     case kCheck:
-        canWrite = 1;
+        canWrite = callVirtual<bool>(this, kCanWriteSlot);
         result = kReady;
         request = kNoRequest;
         break;
     case kRead:
         loadFile();
-        if (hasFailed) return fail(kLoadFailed);
-        setValid(readName);                                               // the player who was read last is the one to start with next time
+        if (hasFailed) ask(OwnedString(kLoadFailed), false, false, true);
+        else callVirtual(this, kSetValidSlot, {&readName});               // the player who was read last is the one to start with next time
         result = hasFailed ? kFailed : kReady;
         request = kNoRequest;
         break;
@@ -157,7 +172,7 @@ void eraseFile(Storage* storage, const String* name, s32 kind) {
     files::erase(path);
     if (files::exists(path)) storage->hasFailed = 1;
 }
-void erasePlayer(Storage* storage) { storage->hasFailed = 0; storage->erasePlayer(storage->eraseName); }
+void erasePlayer(Storage* storage) { storage->hasFailed = 0; callVirtual(storage, Storage::kErasePlayerSlot, {&storage->eraseName}); }   // as BD3530: through the table (slot 13)
 bool exists(const Storage* storage, const String* name, const char* file) { return files::exists(storage->pathOf(*name, file)); }
 u32* timeOf(const Storage* storage, u32* to, const String* name, const char* file) {
     const u64 time = files::timeOf(storage->pathOf(*name, file));

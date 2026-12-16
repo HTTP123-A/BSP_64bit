@@ -2,16 +2,16 @@
 //
 // Places: "world" = metres in the world, "grid" = in samples from the corner of the first tile, "sample" = whole numbers of that.
 #include "terrain.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include <emmintrin.h>
 
 namespace game {
 const Matrix& worldOf(SceneNode* node) {
-    if (!(node->state & kPlaceKnown)) call(scene::kFindWorldPlace, node);
+    if (!(node->state & kPlaceKnown)) call(::game::exe::fn::node::refreshWorld, node);
     return node->worldPlace;
 }
 namespace {
-constexpr u32 kToWorld = 0x4142E0, kReadBytes = 0xBE9A20, kReadFloat = 0xBE99D0;
 constexpr float kRaisedMetres = 60.0f, kRaisedValues = 255.0f;            // the raised layer: one byte for 0 ... 60 m
 
 s32 cut(double v) { return _mm_cvttsd_si32(_mm_set_sd(v)); }              // towards 0, as the game; too large: 0x80000000
@@ -172,12 +172,12 @@ template <class V> float* blockSample(HeightBlock* b, float* out, s32 x, s32 z) 
     return out;
 }
 template <class V> void blockRead(HeightBlock* b, void* file) {
-    b->base = callFloat(kReadFloat, file);
-    b->valuesPerMetre = callFloat(kReadFloat, file);
+    b->base = callFloat(::game::exe::fn::scene::fileReadFloat, file);
+    b->valuesPerMetre = callFloat(::game::exe::fn::scene::fileReadFloat, file);
     b->step = 1.0f / b->valuesPerMetre;
     for (s32 z = 0; z < b->rows; ++z) for (s32 x = 0; x < b->columns; ++x) {
         V v = 0;
-        call(kReadBytes, file, {&v, sizeof v});
+        call(::game::exe::fn::scene::readBytes, file, {&v, sizeof v});
         valueOf<V>(b, x, z) = v;
     }
 }
@@ -236,6 +236,8 @@ x32::Rep rows[] = {
     ROW(0xAED020, "blockRange", blockRange)
     ROW(0xADEB00, "findTileRange", findTileRange)
 };
+extern "C" const x32::Fn k3a_00ADAC30 = (GAME_MEMBER((tilesWide))); extern "C" void k3_00ADAC30(x32::Cpu& c) { k3a_00ADAC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADAC40 = (GAME_MEMBER((tilesDeep))); extern "C" void k3_00ADAC40(x32::Cpu& c) { k3a_00ADAC40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

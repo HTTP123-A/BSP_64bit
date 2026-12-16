@@ -29,10 +29,10 @@ String* RendererLua_ResolveStringOverride(RendererLua* self, char* to, String* s
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_GetByNativeString(exe::LuaStateOwner_GetGlobals(&self->field_4, &luaObject2), &luaObject, arg2));
     String* result{};
     if (!exe::LuaObject_IsNil(&luaObject)) {
-        result = exe::LuaObject_ConstructStringOrDefault(&luaObject, to, string, 0xce3a0c);
+        result = exe::LuaObject_ConstructStringOrDefault(&luaObject, to, string, s32(game::exe::var::strings::empty));
     }
     else {
-        result = exe::NativeString_Assign(string, 0xF8D438u);
+        result = exe::NativeString_Assign(string, game::exe::var::data::data_F8D438);
     }
     exe::LuaObject_Destruct(&luaObject, result);
     return string;
@@ -161,11 +161,11 @@ String* ShaderField_FromLuaTable(LuaObject* luaObject) {
 void enter_B1BC70(Cpu& c) { enterPrivate(c, 2, [&] { return RendererLua_ResolveStringOverride(incoming<RendererLua*>(c.ecx), incoming<char*>(c.ebx), incomingArgument<String*>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xB1BB90, "auto_script", "RendererLuaOwner_Construct", GAME_MEMBER(RendererLuaOwner_Construct)},
-    {0xB1BBF0, "auto_script", "RendererLuaOwner_Destruct", GAME_MEMBER(RendererLuaOwner_Destruct)},
-    {0xB1BC70, "auto_script", "RendererLua_ResolveStringOverride", enter_B1BC70},
-    {0xB1BD20, "auto_script", "LuaGlobals_SetFieldsNamedByStringEntries", GAME_MEMBER(LuaGlobals_SetFieldsNamedByStringEntries)},
-    {0xB573F0, "auto_script", "ShaderField_FromLuaTable", GAME_STDCALL(ShaderField_FromLuaTable)},
+    {EXE_ROW(fn::render::BSP_RendererLuaOwner_Construct), "auto_script", "RendererLuaOwner_Construct", GAME_MEMBER(RendererLuaOwner_Construct)},
+    {EXE_ROW(fn::script::RendererLuaOwner_Destruct), "auto_script", "RendererLuaOwner_Destruct", GAME_MEMBER(RendererLuaOwner_Destruct)},
+    {s32(game::exe::fn::render::BSP_RendererLua_ResolveStringOverride), "auto_script", "RendererLua_ResolveStringOverride", enter_B1BC70},
+    {EXE_ROW(fn::script::BSP_LuaGlobals_SetFieldsNamedByStringEntries), "auto_script", "LuaGlobals_SetFieldsNamedByStringEntries", GAME_MEMBER(LuaGlobals_SetFieldsNamedByStringEntries)},
+    {EXE_ROW(fn::render::BSP_ShaderField_FromLuaTable), "auto_script", "ShaderField_FromLuaTable", GAME_STDCALL(ShaderField_FromLuaTable)},
 };
 extern "C" const x32::Fn k3a_00B1BB90 = GAME_MEMBER(RendererLuaOwner_Construct); extern "C" void k3_00B1BB90(x32::Cpu& c) { k3a_00B1BB90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1BD20 = GAME_MEMBER(LuaGlobals_SetFieldsNamedByStringEntries); extern "C" void k3_00B1BD20(x32::Cpu& c) { k3a_00B1BD20(c); }   // K3 direct target

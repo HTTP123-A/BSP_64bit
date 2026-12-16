@@ -80,7 +80,7 @@ void Unit_ReadCommonLuaProperties(UnitGameObject* self) {
 }
 
 x32::Rep rows[] = {
-    {0x95E5B0, "auto_script", "Unit_ReadCommonLuaProperties", GAME_MEMBER(Unit_ReadCommonLuaProperties)},
+    {EXE_ROW(fn::planes::readUnitProperties), "auto_script", "Unit_ReadCommonLuaProperties", GAME_MEMBER(Unit_ReadCommonLuaProperties)},
 };
 const bool installed = install(rows);
 }  // namespace

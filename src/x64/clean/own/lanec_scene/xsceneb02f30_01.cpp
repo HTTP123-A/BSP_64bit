@@ -25,8 +25,8 @@ s32 NativeParticleConeDefinition_GenerateChild(ConeEmissionDefinition* self, Obj
 }
 
 x32::Rep rows[] = {
-    {0xB02F30, "lanec_scene", "SphereEmitter_ProduceChildTransform", GAME_MEMBER(SphereEmitter_ProduceChildTransform)},
-    {0xB03AC0, "lanec_scene", "NativeParticleConeDefinition_GenerateChild", GAME_MEMBER(NativeParticleConeDefinition_GenerateChild)},
+    {EXE_ROW(fn::scene::SphereEmitter_ProduceChildTransform), "lanec_scene", "SphereEmitter_ProduceChildTransform", GAME_MEMBER(SphereEmitter_ProduceChildTransform)},
+    {EXE_ROW(fn::scene::NativeParticleConeDefinition_GenerateChild), "lanec_scene", "NativeParticleConeDefinition_GenerateChild", GAME_MEMBER(NativeParticleConeDefinition_GenerateChild)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -690,18 +690,18 @@ void PostEffectState_InitializeDust(PostEffectState* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB4D270, "auto_effects", "PostEffectCapture_SetSurfaceIndex", GAME_MEMBER(PostEffectCapture_SetSurfaceIndex)},
-    {0xB4D500, "auto_effects", "PostEffect_SampleOffsetsBloom15", GAME_STDCALL(PostEffect_SampleOffsetsBloom15)},
-    {0xB4D980, "auto_effects", "PostEffect_SampleOffsetsGaussBlur5x5", GAME_STDCALL(PostEffect_SampleOffsetsGaussBlur5x5)},
-    {0xB4DCC0, "auto_effects", "PostEffect_DrawFullscreenPrimitive", GAME_MEMBER(PostEffect_DrawFullscreenPrimitive)},
-    {0xB4DEF0, "auto_effects", "PostEffect_SubmitCurrentEntry", GAME_MEMBER(PostEffect_SubmitCurrentEntry)},
-    {0xB4E1F0, "auto_effects", "PostEffect20Owner_Destroy", GAME_MEMBER(PostEffect20Owner_Destroy)},
-    {0xB4E2F0, "auto_effects", "PostEffectOwner_Destroy", GAME_MEMBER(PostEffectOwner_Destroy)},
-    {0xB4E470, "auto_effects", "PostEffect20h_Construct", GAME_MEMBER(PostEffect20h_Construct)},
-    {0xB4E840, "auto_effects", "PostEffect24h_Construct", GAME_MEMBER(PostEffect24h_Construct)},
-    {0xB4ED30, "auto_effects", "PostEffectPass_GetExtent", GAME_MEMBER(PostEffectPass_GetExtent)},
-    {0xB51BD0, "auto_effects", "PostEffectDrawRecord_Construct", GAME_MEMBER(PostEffectDrawRecord_Construct)},
-    {0xB52860, "auto_effects", "PostEffectState_InitializeDust", GAME_MEMBER(PostEffectState_InitializeDust)},
+    {EXE_ROW(fn::render::BSP_PostEffectCapture_SetSurfaceIndex), "auto_effects", "PostEffectCapture_SetSurfaceIndex", GAME_MEMBER(PostEffectCapture_SetSurfaceIndex)},
+    {EXE_ROW(fn::other::BSP_PostEffect_SampleOffsetsBloom15), "auto_effects", "PostEffect_SampleOffsetsBloom15", GAME_STDCALL(PostEffect_SampleOffsetsBloom15)},
+    {EXE_ROW(fn::other::BSP_PostEffect_SampleOffsetsGaussBlur5x5), "auto_effects", "PostEffect_SampleOffsetsGaussBlur5x5", GAME_STDCALL(PostEffect_SampleOffsetsGaussBlur5x5)},
+    {EXE_ROW(fn::postEffect::drawFullscreenPrimitive), "auto_effects", "PostEffect_DrawFullscreenPrimitive", GAME_MEMBER(PostEffect_DrawFullscreenPrimitive)},
+    {EXE_ROW(fn::other::BSP_PostEffect_SubmitCurrentEntry), "auto_effects", "PostEffect_SubmitCurrentEntry", GAME_MEMBER(PostEffect_SubmitCurrentEntry)},
+    {EXE_ROW(fn::effects::PostEffect20Owner_Destroy), "auto_effects", "PostEffect20Owner_Destroy", GAME_MEMBER(PostEffect20Owner_Destroy)},
+    {EXE_ROW(fn::effects::PostEffectOwner_Destroy), "auto_effects", "PostEffectOwner_Destroy", GAME_MEMBER(PostEffectOwner_Destroy)},
+    {EXE_ROW(fn::other::BSP_PostEffect20h_Construct), "auto_effects", "PostEffect20h_Construct", GAME_MEMBER(PostEffect20h_Construct)},
+    {EXE_ROW(fn::other::BSP_PostEffect24h_Construct), "auto_effects", "PostEffect24h_Construct", GAME_MEMBER(PostEffect24h_Construct)},
+    {EXE_ROW(fn::render::sizeOf), "auto_effects", "PostEffectPass_GetExtent", GAME_MEMBER(PostEffectPass_GetExtent)},
+    {EXE_ROW(fn::render::BSP_PostEffectDrawRecord_Construct), "auto_effects", "PostEffectDrawRecord_Construct", GAME_MEMBER(PostEffectDrawRecord_Construct)},
+    {EXE_ROW(fn::app::BSP_PostEffectState_InitializeDust), "auto_effects", "PostEffectState_InitializeDust", GAME_MEMBER(PostEffectState_InitializeDust)},
 };
 extern "C" const x32::Fn k3a_00B4D270 = GAME_MEMBER(PostEffectCapture_SetSurfaceIndex); extern "C" void k3_00B4D270(x32::Cpu& c) { k3a_00B4D270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4DEF0 = GAME_MEMBER(PostEffect_SubmitCurrentEntry); extern "C" void k3_00B4DEF0(x32::Cpu& c) { k3a_00B4DEF0(c); }   // K3 direct target

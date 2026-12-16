@@ -20,7 +20,7 @@ void function_4F6B80(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::function_4F5D10();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_4F5D10();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -43,7 +43,7 @@ void function_4F6B80(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -237,17 +237,17 @@ Ref<s32>* LoadingQueue_OnFileStoreReady(LoadingQueue* self, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x4F6AE0, "auto_scene", "function_4F6AE0", GAME_MEMBER(function_4F6AE0)},
-    {0x4F6B80, "auto_scene", "function_4F6B80", GAME_MEMBER(function_4F6B80)},
-    {0x4FBA10, "auto_scene", "PointGroup_CountPoints", GAME_MEMBER(PointGroup_CountPoints)},
-    {0x4FC150, "auto_scene", "FileStoreFactory_GetSingleton", GAME_STDCALL(FileStoreFactory_GetSingleton)},
-    {0x4FE700, "auto_scene", "LoadingWork_ConstructByValue", GAME_MEMBER(LoadingWork_ConstructByValue)},
-    {0x501620, "auto_scene", "LoadingQueue_StartWork", GAME_MEMBER(LoadingQueue_StartWork)},
-    {0x501670, "auto_scene", "LoadingWorkItems_Erase", GAME_MEMBER(LoadingWorkItems_Erase)},
-    {0x501720, "auto_scene", "LoadingWork_CopyConstruct", GAME_MEMBER(LoadingWork_CopyConstruct)},
-    {0x5018A0, "auto_scene", "ReserveNativeLoadingWorkItems", GAME_MEMBER(ReserveNativeLoadingWorkItems)},
-    {0x504790, "auto_scene", "LoadingJob_EnsureFileBlock", GAME_MEMBER(LoadingJob_EnsureFileBlock)},
-    {0x504850, "auto_scene", "LoadingQueue_OnFileStoreReady", GAME_MEMBER(LoadingQueue_OnFileStoreReady)},
+    {EXE_ROW(fn::scene::fn_4F6AE0), "auto_scene", "function_4F6AE0", GAME_MEMBER(function_4F6AE0)},
+    {EXE_ROW(fn::scene::function_4F6B80), "auto_scene", "function_4F6B80", GAME_MEMBER(function_4F6B80)},
+    {EXE_ROW(fn::other::BSP_PointGroup_CountPoints), "auto_scene", "PointGroup_CountPoints", GAME_MEMBER(PointGroup_CountPoints)},
+    {EXE_ROW(fn::menu::files), "auto_scene", "FileStoreFactory_GetSingleton", GAME_STDCALL(FileStoreFactory_GetSingleton)},
+    {EXE_ROW(fn::other::BSP_LoadingWork_ConstructByValue), "auto_scene", "LoadingWork_ConstructByValue", GAME_MEMBER(LoadingWork_ConstructByValue)},
+    {EXE_ROW(fn::scene::LoadingQueue_StartWork), "auto_scene", "LoadingQueue_StartWork", GAME_MEMBER(LoadingQueue_StartWork)},
+    {EXE_ROW(fn::scene::LoadingWorkItems_Erase), "auto_scene", "LoadingWorkItems_Erase", GAME_MEMBER(LoadingWorkItems_Erase)},
+    {EXE_ROW(fn::other::BSP_LoadingWork_CopyConstruct), "auto_scene", "LoadingWork_CopyConstruct", GAME_MEMBER(LoadingWork_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_ReserveNativeLoadingWorkItems), "auto_scene", "ReserveNativeLoadingWorkItems", GAME_MEMBER(ReserveNativeLoadingWorkItems)},
+    {EXE_ROW(fn::scene::LoadingJob_EnsureFileBlock), "auto_scene", "LoadingJob_EnsureFileBlock", GAME_MEMBER(LoadingJob_EnsureFileBlock)},
+    {EXE_ROW(fn::scene::LoadingQueue_OnFileStoreReady), "auto_scene", "LoadingQueue_OnFileStoreReady", GAME_MEMBER(LoadingQueue_OnFileStoreReady)},
 };
 extern "C" const x32::Fn k3a_004F6AE0 = GAME_MEMBER(function_4F6AE0); extern "C" void k3_004F6AE0(x32::Cpu& c) { k3a_004F6AE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FC150 = GAME_STDCALL(FileStoreFactory_GetSingleton); extern "C" void k3_004FC150(x32::Cpu& c) { k3a_004FC150(c); }   // K3 direct target

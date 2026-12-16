@@ -5,80 +5,80 @@
 #include "xmenu44ef30e_types.h"
 
 namespace game::xmenu44ef30e {
-constexpr u32 kTable_DialogCommand = 0xCE49DC;   // table of functions
-constexpr u32 kTable_LuaReader = 0xCE44FC;   // table of functions
-constexpr u32 kTable_LuaReader_ = 0xCE374C;   // table of functions
-constexpr u32 kTable_Record40 = 0xCE4B40;   // table of functions
-constexpr u32 kText_DialogCharacters = 0xCE4B78;   // "DialogCharacters"
-constexpr u32 kText_DialogColors = 0xCE4B50;   // "DialogColors"
-constexpr u32 kText_DialogDefaultPauseTime = 0xCE4B60;   // "DialogDefaultPauseTime"
-constexpr u32 kText_Scripts_datatables_DialogGlobals_lua = 0xCE4B8C;   // "Scripts/datatables/DialogGlobals.lua"
-constexpr u32 kText_active = 0xCE4A08;   // "active"
-constexpr u32 kText_breakRequested = 0xCE4A28;   // "breakRequested"
-constexpr u32 kText_characterID = 0xCE49FC;   // "characterID"
-constexpr u32 kText_defaultPause = 0xCE4A50;   // "defaultPause"
-constexpr u32 kText_lastPanel = 0xCE4A1C;   // "lastPanel"
-constexpr u32 kText_name = 0xCE49B8;   // "name"
-constexpr u32 kText_nextUnit = 0xCE4A44;   // "nextUnit"
-constexpr u32 kText_panelStates = 0xCE4A10;   // "panelStates"
-constexpr u32 kText_picture = 0xCE4994;   // "picture"
-constexpr u32 kText_priority = 0xCE4A84;   // "priority"
-constexpr u32 kText_requestTime = 0xCE4A78;   // "requestTime"
-constexpr u32 kText_sequence = 0xCE4A38;   // "sequence"
-constexpr u32 kText_suppressInterruptMsg = 0xCE4A60;   // "suppressInterruptMsg"
-inline Ref<Object_22>& g_E188A8 = global<Ref<Object_22>>(0xE188A8);
-inline Ref<Object_29>& g_E198C4 = global<Ref<Object_29>>(0xE198C4);
-inline s32& g_F876A4 = global<s32>(0xF876A4);
+constexpr u32 kTable_DialogCommand = game::exe::var::rdata::rdata_CE49DC;   // table of functions
+constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_Record40 = game::exe::var::rdata::panelSequenceEntryVtable;   // table of functions
+constexpr u32 kText_DialogCharacters = game::exe::var::text::DialogCharacters;   // "DialogCharacters"
+constexpr u32 kText_DialogColors = game::exe::var::text::DialogColors;   // "DialogColors"
+constexpr u32 kText_DialogDefaultPauseTime = game::exe::var::text::DialogDefaultPauseTime;   // "DialogDefaultPauseTime"
+constexpr u32 kText_Scripts_datatables_DialogGlobals_lua = game::exe::var::text::Scripts_datatables_DialogGlobals_lua;   // "Scripts/datatables/DialogGlobals.lua"
+constexpr u32 kText_active = game::exe::var::text::active;   // "active"
+constexpr u32 kText_breakRequested = game::exe::var::text::breakRequested;   // "breakRequested"
+constexpr u32 kText_characterID = game::exe::var::text::characterID;   // "characterID"
+constexpr u32 kText_defaultPause = game::exe::var::text::defaultPause;   // "defaultPause"
+constexpr u32 kText_lastPanel = game::exe::var::text::lastPanel;   // "lastPanel"
+constexpr u32 kText_name = game::exe::var::text::name;   // "name"
+constexpr u32 kText_nextUnit = game::exe::var::text::nextUnit;   // "nextUnit"
+constexpr u32 kText_panelStates = game::exe::var::text::panelStates;   // "panelStates"
+constexpr u32 kText_picture = game::exe::var::text::picture;   // "picture"
+constexpr u32 kText_priority = game::exe::var::text::priority;   // "priority"
+constexpr u32 kText_requestTime = game::exe::var::text::requestTime;   // "requestTime"
+constexpr u32 kText_sequence = game::exe::var::text::sequence;   // "sequence"
+constexpr u32 kText_suppressInterruptMsg = game::exe::var::text::suppressInterruptMsg;   // "suppressInterruptMsg"
+inline Ref<Object_22>& g_E188A8 = global<Ref<Object_22>>(game::exe::var::theGame);
+inline Ref<Object_29>& g_E198C4 = global<Ref<Object_29>>(game::exe::var::view);
+inline s32& g_F876A4 = global<s32>(game::exe::var::gameTime);
 namespace exe {
-inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline bool LuaObject_IsUnbound(Word a1) { return callVia<bool>(k3_00B66420, 0xB66420, 0, {a1}); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(0xB66BD0, self); }
-inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(0xB66FA0, self, {a1}); }
-inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, 0xB67080, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(0xB67190, self, {a1, a2}); }
-inline LuaObject* LuaObject_Assign(Word self, Word a1) { return call<LuaObject*>(0xB67690, self, {a1}); }
-inline LuaObject* LuaObject_Destruct(Word self, Word eax_) { return callWith<LuaObject*>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67720, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<LuaObject*>(0xB67980, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(0xB69D40, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, self, {a1}); }
-inline LuaObject* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<LuaObject*>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
-inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, 0x435C40, self, {a1}); }
-inline LuaObject* LuaObjectVector_PushBack(Word self, Word a1) { return call<LuaObject*>(0x442220, self, {a1}); }
-inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, 0x443D00, 0, {a1, a2}); }
-inline u32 function_449390(Word self) { return call<u32>(0x449390, self); }
-inline s32 function_44A790(Word self, Word a1) { return call<s32>(0x44A790, self, {a1}); }
-inline s32 PanelSequenceSlot_Destroy(Word self) { return call<s32>(0x44B530, self); }
-inline Object_28* PanelSequenceMap_Find(Word self, Word a1, Word a2) { return callVia<Object_28*>(k3_0044BA00, 0x44BA00, self, {a1, a2}); }
-inline u32 DialogCommand_CreateFromArchive(Word self) { return call<u32>(0x44BE50, self); }
-inline PanelSequenceSlot* STL_PanelSequenceSlotRange_Copy(Word a1, Word a2, Word a3) { return call<PanelSequenceSlot*>(0x44CF00, 0, {a1, a2, a3}); }
-inline u32 function_44CFE0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<u32>(0x44CFE0, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_44D250() { return callVia<s32>(k3_0044D250, 0x44D250, 0); }
-inline LuaObject* STL_inst(Word self, Word a1) { return call<LuaObject*>(0x44DA70, self, {a1}); }
-inline s32 function_44DC40(Word self, Word a1) { return callVia<s32>(k3_0044DC40, 0x44DC40, self, {a1}); }
-inline s32 function_44E6E0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x44E6E0, self, {a1, a2, a3, a4}); }
-inline s32 function_44EB90(Word self, Word a1) { return call<s32>(0x44EB90, self, {a1}); }
-inline Object_14* PanelPalette_ValueForKey(Word self, Word a1) { return callVia<Object_14*>(k3_0044EC00, 0x44EC00, self, {a1}); }
-inline Object_1* function_44EF30(Word self, Word a1) { return callVia<Object_1*>(k3_0044EF30, 0x44EF30, self, {a1}); }
-inline s32 PanelCharacterMap_LookupOrInsert(Word self, Word a1) { return call<s32>(0x44F220, self, {a1}); }
-inline Record40* Record40_CE4B40_CopyConstruct(Word self, Word a1) { return callVia<Record40*>(k3_0044F380, 0x44F380, self, {a1}); }
-inline s32 PanelSequenceEntry_Destroy(Word self) { return call<s32>(0x44FFF0, self); }
-inline s32 PanelSequencePair_Destroy(Word self) { return callVia<s32>(k3_00450110, 0x450110, self); }
-inline String* function_4503D0(Word self, Word a1, Word a2) { return callVia<String*>(k3_004503D0, 0x4503D0, self, {a1, a2}); }
-inline s32 function_450600(Word self, Word a1) { return call<s32>(0x450600, self, {a1}); }
-inline s32 PanelSequenceMap_EraseIterator(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x451020, self, {a1, a2, a3}); }
-inline s32 PanelSequenceMap_DestroySubtree(Word self, Word a1) { return callVia<s32>(k3_004512E0, 0x4512E0, self, {a1}); }
-inline Object_30* function_4515E0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_30*>(0x4515E0, self, {a1, a2, a3, a4}); }
-inline Object_31* PanelSequenceMap_LookupOrInsert(Word self, Word a1) { return callVia<Object_31*>(k3_00451920, 0x451920, self, {a1}); }
-inline s32 PanelOwner_StopVoice(Word self) { return call<s32>(0x5B68D0, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline bool LuaObject_IsUnbound(Word a1) { return callVia<bool>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::copyConstruct, self, {a1}); }
+inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline LuaObject* LuaObject_Assign(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
+inline LuaObject* LuaObject_Destruct(Word self, Word eax_) { return callWith<LuaObject*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
+inline LuaObject* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<LuaObject*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
+inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, game::exe::fn::menu::equalNames, self, {a1}); }
+inline LuaObject* LuaObjectVector_PushBack(Word self, Word a1) { return call<LuaObject*>(game::exe::fn::saved::appendLua, self, {a1}); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
+inline u32 function_449390(Word self) { return callVia<u32>(k3_00449390, game::exe::fn::other::fn_449390, self); }
+inline s32 function_44A790(Word self, Word a1) { return callVia<s32>(k3_0044A790, game::exe::fn::other::fn_44A790, self, {a1}); }
+inline s32 PanelSequenceSlot_Destroy(Word self) { return callVia<s32>(k3_0044B530, game::exe::fn::other::BSP_PanelSequenceSlot_Destroy, self); }
+inline Object_28* PanelSequenceMap_Find(Word self, Word a1, Word a2) { return callVia<Object_28*>(k3_0044BA00, game::exe::fn::other::BSP_PanelSequenceMap_Find, self, {a1, a2}); }
+inline u32 DialogCommand_CreateFromArchive(Word self) { return call<u32>(game::exe::fn::files::BSP_DialogCommand_CreateFromArchive, self); }
+inline PanelSequenceSlot* STL_PanelSequenceSlotRange_Copy(Word a1, Word a2, Word a3) { return callVia<PanelSequenceSlot*>(k3_0044CF00, game::exe::fn::other::STL_PanelSequenceSlotRange_Copy, 0, {a1, a2, a3}); }
+inline u32 function_44CFE0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<u32>(k3_0044CFE0, game::exe::fn::other::fn_44CFE0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_44D250() { return callVia<s32>(k3_0044D250, game::exe::fn::menu::fn_44D250, 0); }
+inline LuaObject* STL_inst(Word self, Word a1) { return callVia<LuaObject*>(k3_0044DA70, game::exe::fn::other::STL_inst_0044da70, self, {a1}); }
+inline s32 function_44DC40(Word self, Word a1) { return callVia<s32>(k3_0044DC40, game::exe::fn::menu::fn_44DC40, self, {a1}); }
+inline s32 function_44E6E0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_44E6E0, self, {a1, a2, a3, a4}); }
+inline s32 function_44EB90(Word self, Word a1) { return callVia<s32>(k3_0044EB90, game::exe::fn::other::fn_44EB90, self, {a1}); }
+inline Object_14* PanelPalette_ValueForKey(Word self, Word a1) { return callVia<Object_14*>(k3_0044EC00, game::exe::fn::other::BSP_PanelPalette_ValueForKey, self, {a1}); }
+inline Object_1* function_44EF30(Word self, Word a1) { return callVia<Object_1*>(k3_0044EF30, game::exe::fn::menu::fn_44EF30, self, {a1}); }
+inline s32 PanelCharacterMap_LookupOrInsert(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_PanelCharacterMap_LookupOrInsert, self, {a1}); }
+inline Record40* Record40_CE4B40_CopyConstruct(Word self, Word a1) { return callVia<Record40*>(k3_0044F380, game::exe::fn::other::BSP_Record40_CE4B40_CopyConstruct, self, {a1}); }
+inline s32 PanelSequenceEntry_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_PanelSequenceEntry_Destroy, self); }
+inline s32 PanelSequencePair_Destroy(Word self) { return callVia<s32>(k3_00450110, game::exe::fn::other::BSP_PanelSequencePair_Destroy, self); }
+inline String* function_4503D0(Word self, Word a1, Word a2) { return callVia<String*>(k3_004503D0, game::exe::fn::menu::fn_4503D0, self, {a1, a2}); }
+inline s32 function_450600(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_450600, self, {a1}); }
+inline s32 PanelSequenceMap_EraseIterator(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00451020, game::exe::fn::other::BSP_PanelSequenceMap_EraseIterator, self, {a1, a2, a3}); }
+inline s32 PanelSequenceMap_DestroySubtree(Word self, Word a1) { return callVia<s32>(k3_004512E0, game::exe::fn::other::BSP_PanelSequenceMap_DestroySubtree, self, {a1}); }
+inline Object_30* function_4515E0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_30*>(game::exe::fn::other::fn_4515E0, self, {a1, a2, a3, a4}); }
+inline Object_31* PanelSequenceMap_LookupOrInsert(Word self, Word a1) { return callVia<Object_31*>(k3_00451920, game::exe::fn::other::BSP_PanelSequenceMap_LookupOrInsert, self, {a1}); }
+inline s32 PanelOwner_StopVoice(Word self) { return callVia<s32>(k3_005B68D0, game::exe::fn::sound::BSP_PanelOwner_StopVoice, self); }
 }
 }

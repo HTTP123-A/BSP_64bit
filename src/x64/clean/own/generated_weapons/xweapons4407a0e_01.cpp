@@ -99,12 +99,12 @@ GunRecord* GunRecord_Construct(GunRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4407A0, "auto_weapons", "VehicleClass_GetUnderwaterArmourDefault", GAME_MEMBER(VehicleClass_GetUnderwaterArmourDefault)},
-    {0x441360, "auto_weapons", "DeviceClassRegistry_Destroy", GAME_MEMBER(DeviceClassRegistry_Destroy)},
-    {0x441760, "auto_weapons", "NativeLegacyOutOfRange_Copy", GAME_MEMBER(NativeLegacyOutOfRange_Copy)},
-    {0x441780, "auto_weapons", "DeviceClassRegistry_GetSingleton", GAME_STDCALL(DeviceClassRegistry_GetSingleton)},
-    {0x4420D0, "auto_weapons", "DeviceClass_Destruct", GAME_MEMBER(DeviceClass_Destruct)},
-    {0x4427A0, "auto_weapons", "GunRecord_Construct", GAME_MEMBER(GunRecord_Construct)},
+    {EXE_ROW(fn::weapons::VehicleClass_GetUnderwaterArmourDefault), "auto_weapons", "VehicleClass_GetUnderwaterArmourDefault", GAME_MEMBER(VehicleClass_GetUnderwaterArmourDefault)},
+    {EXE_ROW(fn::weapons::DeviceClassRegistry_Destroy), "auto_weapons", "DeviceClassRegistry_Destroy", GAME_MEMBER(DeviceClassRegistry_Destroy)},
+    {EXE_ROW(fn::weapons::NativeLegacyOutOfRange_Copy), "auto_weapons", "NativeLegacyOutOfRange_Copy", GAME_MEMBER(NativeLegacyOutOfRange_Copy)},
+    {EXE_ROW(fn::weapons::BSP_DeviceClassRegistry_GetSingleton), "auto_weapons", "DeviceClassRegistry_GetSingleton", GAME_STDCALL(DeviceClassRegistry_GetSingleton)},
+    {EXE_ROW(fn::weapons::BSP_DeviceClass_Destruct), "auto_weapons", "DeviceClass_Destruct", GAME_MEMBER(DeviceClass_Destruct)},
+    {EXE_ROW(fn::weapons::BSP_GunRecord_Construct), "auto_weapons", "GunRecord_Construct", GAME_MEMBER(GunRecord_Construct)},
 };
 extern "C" const x32::Fn k3a_00441780 = GAME_STDCALL(DeviceClassRegistry_GetSingleton); extern "C" void k3_00441780(x32::Cpu& c) { k3a_00441780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004420D0 = GAME_MEMBER(DeviceClass_Destruct); extern "C" void k3_004420D0(x32::Cpu& c) { k3a_004420D0(c); }   // K3 direct target

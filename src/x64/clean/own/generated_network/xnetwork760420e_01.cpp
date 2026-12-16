@@ -148,18 +148,18 @@ void SessionMessage_HITWARNING_Read(SessionMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x760420, "auto_network", "SessionMessage_VEHICLE_SET_RACE_Write", GAME_MEMBER(SessionMessage_VEHICLE_SET_RACE_Write)},
-    {0x760470, "auto_network", "SessionMessage_VEHICLE_SET_RACE_Read", GAME_MEMBER(SessionMessage_VEHICLE_SET_RACE_Read)},
-    {0x7604C0, "auto_network", "SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Construct", GAME_MEMBER(SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Construct)},
-    {0x760520, "auto_network", "SessionMessage_VEHICLE_SHIPYARD_LAUNCH_IsType", GAME_STDCALL(SessionMessage_VEHICLE_SHIPYARD_LAUNCH_IsType)},
-    {0x760680, "auto_network", "SessionMessage_HITMARKER_Construct", GAME_MEMBER(SessionMessage_HITMARKER_Construct)},
-    {0x7606F0, "auto_network", "SessionMessage_HITMARKER_IsType", GAME_MEMBER(SessionMessage_HITMARKER_IsType)},
-    {0x760710, "auto_network", "SessionMessage_HITMARKER_Write", GAME_MEMBER(SessionMessage_HITMARKER_Write)},
-    {0x760750, "auto_network", "SessionMessage_HITMARKER_Read", GAME_MEMBER(SessionMessage_HITMARKER_Read)},
-    {0x7607B0, "auto_network", "SessionMessage_HITWARNING_Construct", GAME_MEMBER(SessionMessage_HITWARNING_Construct)},
-    {0x760830, "auto_network", "SessionMessage_HITWARNING_IsType", GAME_MEMBER(SessionMessage_HITWARNING_IsType)},
-    {0x760850, "auto_network", "SessionMessage_HITWARNING_Write", GAME_MEMBER(SessionMessage_HITWARNING_Write)},
-    {0x760880, "auto_network", "SessionMessage_HITWARNING_Read", GAME_MEMBER(SessionMessage_HITWARNING_Read)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SET_RACE_Write), "auto_network", "SessionMessage_VEHICLE_SET_RACE_Write", GAME_MEMBER(SessionMessage_VEHICLE_SET_RACE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SET_RACE_Read), "auto_network", "SessionMessage_VEHICLE_SET_RACE_Read", GAME_MEMBER(SessionMessage_VEHICLE_SET_RACE_Read)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Construct), "auto_network", "SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Construct", GAME_MEMBER(SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SHIPYARD_LAUNCH_IsType), "auto_network", "SessionMessage_VEHICLE_SHIPYARD_LAUNCH_IsType", GAME_STDCALL(SessionMessage_VEHICLE_SHIPYARD_LAUNCH_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_HITMARKER_Construct), "auto_network", "SessionMessage_HITMARKER_Construct", GAME_MEMBER(SessionMessage_HITMARKER_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_HITMARKER_IsType), "auto_network", "SessionMessage_HITMARKER_IsType", GAME_MEMBER(SessionMessage_HITMARKER_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_HITMARKER_Write), "auto_network", "SessionMessage_HITMARKER_Write", GAME_MEMBER(SessionMessage_HITMARKER_Write)},
+    {EXE_ROW(fn::network::SessionMessage_HITMARKER_Read), "auto_network", "SessionMessage_HITMARKER_Read", GAME_MEMBER(SessionMessage_HITMARKER_Read)},
+    {EXE_ROW(fn::network::SessionMessage_HITWARNING_Construct), "auto_network", "SessionMessage_HITWARNING_Construct", GAME_MEMBER(SessionMessage_HITWARNING_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_HITWARNING_IsType), "auto_network", "SessionMessage_HITWARNING_IsType", GAME_MEMBER(SessionMessage_HITWARNING_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_HITWARNING_Write), "auto_network", "SessionMessage_HITWARNING_Write", GAME_MEMBER(SessionMessage_HITWARNING_Write)},
+    {EXE_ROW(fn::network::SessionMessage_HITWARNING_Read), "auto_network", "SessionMessage_HITWARNING_Read", GAME_MEMBER(SessionMessage_HITWARNING_Read)},
 };
 const bool installed = install(rows);
 }  // namespace

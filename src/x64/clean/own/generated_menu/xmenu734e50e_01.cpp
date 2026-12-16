@@ -88,7 +88,7 @@ u8 MissionNarrative_Update(MissionNarrative* self, u32) {
             auto* string2 = &self->field_4C;
             if (string2->length != 0) {
                 exe::NativeString_CopyConstruct(&string, string2);
-                exe::NativeString_AssignCString(string2, 0xce3a0c);
+                exe::NativeString_AssignCString(string2, s32(game::exe::var::strings::empty));
                 const s32 value_54 = self->field_54;
                 luaArgsHolder.field_0 = floatOf(value_54);
                 self->field_54 = 0;
@@ -129,7 +129,7 @@ u8 MissionNarrative_Update(MissionNarrative* self, u32) {
     else {
         const s32 value3 = value_18 - 1;
         if (value_18 == 1) {
-            exe::NativeString_Assign(&string, 0xcfe9c4);
+            exe::NativeString_Assign(&string, s32(game::exe::var::menu::staysForEver));
             const s32 value4 = exe::NativeString_NotEqualCaseInsensitive(&self->field_2C, &string);
             string.destroy();
             if (u8(value4) != 0) self->field_20 -= x_21F0;
@@ -265,7 +265,7 @@ void* MovieFactory_CreateDecoder(u32) {
 void FontSystem_LoadDefinitions() {
     struct { String part; u8 rest[8]; } string2_{};
     String& string2 = string2_.part;
-    exe::NativeString_Assign(advance(&string2, 8), exe::GameSettings_GetLanguageFontPath(0xF88980u));
+    exe::NativeString_Assign(advance(&string2, 8), exe::GameSettings_GetLanguageFontPath(game::exe::var::settingsObject));
     string2.construct(pointer<char>(kText_Fonts_Fonts_lua));
     String string{};
     string.construct(pointer<char>(kText_Fonts));
@@ -289,7 +289,7 @@ void function_73C340() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -371,7 +371,7 @@ void SystemOptions_ProbeHardware() {
             local4.field_40C = 0;
             std::memset(&local4.field_40E, 0, 8190u);
             exe::Localization_AlreadyRunningMessage(languageFromOptions, 7);
-            exe::LocalizedMessage_Format(4096, &local4.field_40C, 0xcff128);
+            exe::LocalizedMessage_Format(4096, &local4.field_40C, s32(game::exe::var::rdata::rdata_CFF128));
             const s32 alreadyRunningMessage = exe::Localization_AlreadyRunningMessage(languageFromOptions, 6);
             if (call<s32>(imported(kImport_MessageBoxW), 0, {0, &local4.field_40C, alreadyRunningMessage, 52}) == 6) {
                 exe::HardwareInfo_WriteDefaultOptionsFile(&local4.field_C40C, kText_options_txt);
@@ -392,18 +392,18 @@ void SystemOptions_ProbeHardware() {
 }
 
 x32::Rep rows[] = {
-    {0x734E50, "auto_menu", "NarrativeList_ReplaceAll", GAME_MEMBER(NarrativeList_ReplaceAll)},
-    {0x735030, "auto_menu", "MissionNarrative_Construct", GAME_MEMBER(MissionNarrative_Construct)},
-    {0x735080, "auto_menu", "MissionNarrative_Destruct", GAME_MEMBER(MissionNarrative_Destruct)},
-    {0x735100, "auto_menu", "MissionNarrative_Update", GAME_MEMBER(MissionNarrative_Update)},
-    {0x7361A0, "auto_menu", "Singleton_Destroy_7361A0", GAME_STDCALL(Singleton_Destroy_7361A0)},
-    {0x736250, "auto_menu", "Singleton_Destroy_736250", GAME_STDCALL(Singleton_Destroy_736250)},
-    {0x736300, "auto_menu", "Singleton_Destroy_736300", GAME_STDCALL(Singleton_Destroy_736300)},
-    {0x7363B0, "auto_menu", "Singleton_Destroy_0109cf14", GAME_STDCALL(Singleton_Destroy_0109cf14)},
-    {0x737730, "auto_menu", "MovieFactory_CreateDecoder", GAME_STDCALL(MovieFactory_CreateDecoder)},
-    {0x73BAE0, "auto_menu", "FontSystem_LoadDefinitions", GAME_STDCALL(FontSystem_LoadDefinitions)},
-    {0x73C340, "auto_menu", "function_73C340", GAME_STDCALL(function_73C340)},
-    {0x73C3B0, "auto_menu", "SystemOptions_ProbeHardware", GAME_STDCALL(SystemOptions_ProbeHardware)},
+    {EXE_ROW(fn::narrativeList::replaceAll), "auto_menu", "NarrativeList_ReplaceAll", GAME_MEMBER(NarrativeList_ReplaceAll)},
+    {EXE_ROW(fn::menu::MissionNarrative_Construct), "auto_menu", "MissionNarrative_Construct", GAME_MEMBER(MissionNarrative_Construct)},
+    {EXE_ROW(fn::menu::MissionNarrative_Destruct), "auto_menu", "MissionNarrative_Destruct", GAME_MEMBER(MissionNarrative_Destruct)},
+    {EXE_ROW(fn::menu::MissionNarrative_Update), "auto_menu", "MissionNarrative_Update", GAME_MEMBER(MissionNarrative_Update)},
+    {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8bbf8), "auto_menu", "Singleton_Destroy_7361A0", GAME_STDCALL(Singleton_Destroy_7361A0)},
+    {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8bc5c), "auto_menu", "Singleton_Destroy_736250", GAME_STDCALL(Singleton_Destroy_736250)},
+    {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8bf44), "auto_menu", "Singleton_Destroy_736300", GAME_STDCALL(Singleton_Destroy_736300)},
+    {EXE_ROW(fn::app::BSP_Singleton_Destroy_0109cf14), "auto_menu", "Singleton_Destroy_0109cf14", GAME_STDCALL(Singleton_Destroy_0109cf14)},
+    {EXE_ROW(fn::menu::MovieFactory_CreateDecoder), "auto_menu", "MovieFactory_CreateDecoder", GAME_STDCALL(MovieFactory_CreateDecoder)},
+    {EXE_ROW(fn::hud::BSP_FontSystem_LoadDefinitions), "auto_menu", "FontSystem_LoadDefinitions", GAME_STDCALL(FontSystem_LoadDefinitions)},
+    {EXE_ROW(fn::menu::fn_73C340), "auto_menu", "function_73C340", GAME_STDCALL(function_73C340)},
+    {EXE_ROW(fn::other::BSP_SystemOptions_ProbeHardware), "auto_menu", "SystemOptions_ProbeHardware", GAME_STDCALL(SystemOptions_ProbeHardware)},
 };
 extern "C" const x32::Fn k3a_00734E50 = GAME_MEMBER(NarrativeList_ReplaceAll); extern "C" void k3_00734E50(x32::Cpu& c) { k3a_00734E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007361A0 = GAME_STDCALL(Singleton_Destroy_7361A0); extern "C" void k3_007361A0(x32::Cpu& c) { k3a_007361A0(c); }   // K3 direct target

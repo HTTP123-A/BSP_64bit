@@ -208,7 +208,7 @@ void DirectionalShadow_FitCascade(DirectionalShadow* self, float nearPlane, floa
 }
 
 x32::Rep rows[] = {
-    {0xA8BD20, "auto_render", "DirectionalShadow_FitCascade", GAME_MEMBER(DirectionalShadow_FitCascade)},
+    {EXE_ROW(fn::render::BSP_DirectionalShadow_FitCascade), "auto_render", "DirectionalShadow_FitCascade", GAME_MEMBER(DirectionalShadow_FitCascade)},
 };
 const bool installed = install(rows);
 }  // namespace

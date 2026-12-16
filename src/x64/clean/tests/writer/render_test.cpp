@@ -314,7 +314,7 @@ void testService() {
     }); };
     distortion(0xB0D170, "addDistortion", 2); distortion(0xB0D180, "forgetDistortion", 0); distortion(0xB0D190, "releaseDistortion", 0); distortion(0xB0D7B0, "setWatched", 1);
     // nodes take themselves out of the list: the recorder does it for them
-    replaceCalls({{render::calls::kSetScene, "leaveScene", "Tw", [](Call& c) { at(as<Node>(c.self())->parent.address + 0xC) = as<Node>(c.self())->next.address; }}});
+    replaceCalls({{::game::exe::fn::ship::initModel, "leaveScene", "Tw", [](Call& c) { at(as<Node>(c.self())->parent.address + 0xC) = as<Node>(c.self())->next.address; }}});
     check("emptyScene", 0xB4EC90, 20, 0, {}, [](Run& run, Random& r) {
         const u32 d = thing(kinds.node), scene = thing(kinds.node);
         at(d + 0x3C) = scene;
@@ -329,7 +329,7 @@ void testService() {
     check("setLastLabel", 0xB1CB50, 10, 0, {}, [=](Run& run, Random& r) { const u32 q = queue(r); run(0xB1CB50, (q), {block(r, 0x20)}); });
     checkFields("modeOf", 0xB1BF90, kResult, "");
     static const u32 workerTable = makeTable({{3, "beginFrame", "T"}, {5, "endFrame", "T", [](Call& c) { c.leave(4); }}, {70, "startThread", "Twww", [](Call& c) { c.leave(3); }}, {71, "stopThread", "T"}});
-    const auto worker = [] { global<u32>(render::calls::kRenderer) = thing(workerTable); };
+    const auto worker = [] { global<u32>(::game::exe::var::mission::renderer) = thing(workerTable); };
     check("setMode", 0xB1C460, 30, 0, {}, [=](Run& run, Random& r) { worker(); const u32 q = queue(r); run(0xB1C460, (q), {r.below(3)}); });
     check("startThread", 0xB1C4A0, 2, kResult, {}, [=](Run& run, Random&) { worker(); run(0xB1C4A0, 0, {0x11, 0x22, 0x33}); });
     check("resetMode", 0xB1C4B0, 10, kResult, {}, [=](Run& run, Random& r) { worker(); const u32 q = queue(r); run(0xB1C4B0, (q)); });

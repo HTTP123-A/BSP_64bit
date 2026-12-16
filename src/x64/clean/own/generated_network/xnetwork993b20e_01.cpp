@@ -55,7 +55,7 @@ void function_993CD0(Object_1* self, u32, XLiveStatsBlock* xLiveStatsBlock, u32 
             const s32 value4 = s32(self->xLiveStatsBlock_8.address - addressOf(xLiveStatsBlock_4)) / 80;
             value3 = value4;
         }
-        if (u32(0x3333333 - value3) < arg3) exe::function_993850();
+        if (u32(s32(maxItems(80)) - value3) < arg3) exe::function_993850();
         s32 value5{};
         if (!xLiveStatsBlock_4) {
             value5 = 0;
@@ -86,7 +86,7 @@ void function_993CD0(Object_1* self, u32, XLiveStatsBlock* xLiveStatsBlock, u32 
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x3333333 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(80)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!xLiveStatsBlock_4) {
                 value12 = 0;
@@ -232,17 +232,17 @@ void XLiveStatsBlock_Destruct(XLiveStatsBlock* self) {
 }
 
 x32::Rep rows[] = {
-    {0x993B20, "auto_network", "function_993B20", GAME_MEMBER(function_993B20)},
-    {0x993B70, "auto_network", "function_993B70", GAME_MEMBER(function_993B70)},
-    {0x993C90, "auto_network", "function_993C90", GAME_MEMBER(function_993C90)},
-    {0x993CD0, "auto_network", "function_993CD0", GAME_MEMBER(function_993CD0)},
-    {0x993FD0, "auto_network", "function_993FD0", GAME_MEMBER(function_993FD0)},
-    {0x994080, "auto_network", "XLiveStatsBlock_Construct", GAME_MEMBER(XLiveStatsBlock_Construct)},
-    {0x994100, "auto_network", "XLiveSystem_IsLiveMode", GAME_MEMBER(XLiveSystem_IsLiveMode)},
-    {0x994110, "auto_network", "XLiveSystem_IsSystemLinkMode", GAME_MEMBER(XLiveSystem_IsSystemLinkMode)},
-    {0x994120, "auto_network", "XLiveSystem_SetNetworkMode", GAME_MEMBER(XLiveSystem_SetNetworkMode)},
-    {0x994130, "auto_network", "XLiveSystemBase_SetString_Slot18", GAME_MEMBER(XLiveSystemBase_SetString_Slot18)},
-    {0x994180, "auto_network", "XLiveStatsBlock_Destruct", GAME_MEMBER(XLiveStatsBlock_Destruct)},
+    {EXE_ROW(fn::network::fn_993B20), "auto_network", "function_993B20", GAME_MEMBER(function_993B20)},
+    {EXE_ROW(fn::network::fn_993B70), "auto_network", "function_993B70", GAME_MEMBER(function_993B70)},
+    {EXE_ROW(fn::network::fn_993C90), "auto_network", "function_993C90", GAME_MEMBER(function_993C90)},
+    {EXE_ROW(fn::network::fn_993CD0), "auto_network", "function_993CD0", GAME_MEMBER(function_993CD0)},
+    {EXE_ROW(fn::network::function_993FD0), "auto_network", "function_993FD0", GAME_MEMBER(function_993FD0)},
+    {EXE_ROW(fn::network::BSP_XLiveStatsBlock_Construct), "auto_network", "XLiveStatsBlock_Construct", GAME_MEMBER(XLiveStatsBlock_Construct)},
+    {EXE_ROW(fn::network::XLiveSystem_IsLiveMode), "auto_network", "XLiveSystem_IsLiveMode", GAME_MEMBER(XLiveSystem_IsLiveMode)},
+    {EXE_ROW(fn::network::XLiveSystem_IsSystemLinkMode), "auto_network", "XLiveSystem_IsSystemLinkMode", GAME_MEMBER(XLiveSystem_IsSystemLinkMode)},
+    {EXE_ROW(fn::network::XLiveSystem_SetNetworkMode), "auto_network", "XLiveSystem_SetNetworkMode", GAME_MEMBER(XLiveSystem_SetNetworkMode)},
+    {EXE_ROW(fn::network::XLiveSystemBase_SetString_Slot18), "auto_network", "XLiveSystemBase_SetString_Slot18", GAME_MEMBER(XLiveSystemBase_SetString_Slot18)},
+    {EXE_ROW(fn::network::BSP_XLiveStatsBlock_Destruct), "auto_network", "XLiveStatsBlock_Destruct", GAME_MEMBER(XLiveStatsBlock_Destruct)},
 };
 extern "C" const x32::Fn k3a_00993B20 = GAME_MEMBER(function_993B20); extern "C" void k3_00993B20(x32::Cpu& c) { k3a_00993B20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00993B70 = GAME_MEMBER(function_993B70); extern "C" void k3_00993B70(x32::Cpu& c) { k3a_00993B70(c); }   // K3 direct target

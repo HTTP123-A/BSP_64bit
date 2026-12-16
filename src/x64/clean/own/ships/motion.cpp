@@ -116,7 +116,7 @@ void stepShip(u8* vehiclePart, float seconds) {
     ship->landingPause = std::max(ship->landingPause - seconds, 0.0f);
     thiscall<void, ::game::exe::fn::ship::stepDock>(ship, seconds);                                 // the dock
     stepContacts(ship, seconds);
-    if (ship->stepsToLaunch != 0 && --ship->stepsToLaunch == 0) thiscall<void, ::game::exe::fn::ship::launchNow>(ship);
+    if (ship->stepsToLaunch != 0 && --ship->stepsToLaunch == 0) thiscall<void, ::game::exe::fn::unitInstance::routeShipyardLaunch>(ship);
     if (!ship->isDead) ship->sinkingSeconds = 0.0f;
     else if (sink(ship, seconds)) return;
     if (isGuided(ship)) followEstimate(ship);
@@ -131,7 +131,7 @@ void stepShip(u8* vehiclePart, float seconds) {
         ship->formationPause += settings().formationPause;
         thiscall<void, ::game::exe::fn::formation::step>(ship->formation.get());
     }
-    if (ship->endTime != 0.0f) thiscall<void, ::game::exe::fn::ship::stepEnd>(ship);
+    if (ship->endTime != 0.0f) thiscall<void, ::game::exe::fn::unitInstance::expireAtScheduledTime>(ship);
 }
 
 // ---- soundings of a submarine: one point of the ground around it per step, thirteen make a round

@@ -5,15 +5,15 @@
 #include "xscene8f4c50e_types.h"
 
 namespace game::xscene8f4c50e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_CEnum = 0xD16508;   // table of functions
-constexpr u32 kTable_CEnum_ = 0xD162C0;   // table of functions
-inline s32& g_E17564 = global<s32>(0xE17564);
-inline Ref<Ref<Object_5>>& g_E17568 = global<Ref<Ref<Object_5>>>(0xE17568);
-inline u32& g_E17574 = global<u32>(0xE17574);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_CEnum = game::exe::var::rdata::rdata_D16508;   // table of functions
+constexpr u32 kTable_CEnum_ = game::exe::vtable::CEnum;   // table of functions
+inline s32& g_E17564 = global<s32>(game::exe::var::data::data_E17564);
+inline Ref<Ref<Object_5>>& g_E17568 = global<Ref<Ref<Object_5>>>(game::exe::var::data::data_E17568);
+inline u32& g_E17574 = global<u32>(game::exe::var::data::data_E17574);
 namespace exe {
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 EnumSymbolMap_Clear(Word self) { return callVia<s32>(k3_008F4B60, 0x8F4B60, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 EnumSymbolMap_Clear(Word self) { return callVia<s32>(k3_008F4B60, game::exe::fn::enumSymbolMap::clear, self); }
 }
 }

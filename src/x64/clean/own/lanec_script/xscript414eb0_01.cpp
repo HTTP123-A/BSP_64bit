@@ -1,6 +1,7 @@
 // xscript414eb0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript414eb0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript414eb0 {
@@ -52,12 +53,12 @@ void enter_6DEFF0(Cpu& c) {
     esi = ecx;
     ecx = 1;
     part<float>(word18, 0) = float(fpu.pop());
-    enter(c, entry - 0x18, 0xBD2F10u, 0x6DF00Eu);  // Random_UniformFloatRange
+    enter(c, entry - 0x18, game::exe::fn::random::between, game::exe::fn::weapons::BSP_GunBot_RerollAimErrorEnvelope + 0x1E);  // Random_UniformFloatRange
     part<float>(wordC, 0) = float(fpu.pop());
     eax = memory<u32>(esi + 0x34);
     fpu.push(0.0);
     fpu.push(part<float>(wordC, 0));
-    edx = memory<u32>(0xE19990u);
+    edx = memory<u32>(game::exe::var::data::data_E19990);
     ecx = eax * 8;
     ecx -= eax;
     { const u32 bits = memory<u32>(edx + ecx * 4 + 0x10); x0 = {}; x0.u[0] = bits; }
@@ -73,7 +74,7 @@ at6DF045:
     x1 = {};
     { const u32 bits = wordC; x0 = {}; x0.u[0] = bits; }
     if (!(x1.f[0] > x0.f[0])) goto at6DF065;
-    { const u32 bits = memory<u32>(0xD7A208u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x1 = {}; x1.u[0] = bits; }
     x1.f[0] -= x0.f[0];
     wordC = x1.u[0];
 at6DF065:
@@ -93,7 +94,7 @@ at6DF065:
     { const u32 bits = word8; x0 = {}; x0.u[0] = bits; }
 at6DF08B:
     eax = memory<u32>(esi + 0x34);
-    edx = memory<u32>(0xE19990u);
+    edx = memory<u32>(game::exe::var::data::data_E19990);
     ecx = eax * 8;
     ecx -= eax;
     fpu.push(memory<float>(edx + ecx * 4 + 0xC));
@@ -102,15 +103,15 @@ at6DF08B:
     fpu.push(0.0);
     wordC = x0.u[0];
     part<float>(word18, 0) = float(fpu.pop());
-    enter(c, entry - 0x18, 0xBD2F10u, 0x6DF0BDu);  // Random_UniformFloatRange
+    enter(c, entry - 0x18, game::exe::fn::random::between, game::exe::fn::weapons::BSP_GunBot_RerollAimErrorEnvelope + 0xCD);  // Random_UniformFloatRange
     fpu[0] = fpu.mul(fpu[0], part<float>(wordC, 0));
     ecx = 1;
     part<float>(word4, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3D9Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3D9C));
     part<float>(word14, 0) = float(fpu.pop());
     fpu.push(0.0);
     part<float>(word18, 0) = float(fpu.pop());
-    enter(c, entry - 0x18, 0xBD2F10u, 0x6DF0E1u);  // Random_UniformFloatRange
+    enter(c, entry - 0x18, game::exe::fn::random::between, game::exe::fn::weapons::BSP_GunBot_RerollAimErrorEnvelope + 0xF1);  // Random_UniformFloatRange
     part<float>(wordC, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x6C));
     memory<float>(esi + 0x64) = float(fpu.pop());
@@ -322,7 +323,7 @@ s32 luaZ_openspace(s32 value, Object_10* object, u32 arg1) {
     const u32 value_8 = object->field_8;
     if (arg1 <= value_8) return object->field_0;
     if (arg1 < 32u) arg1 = 32u;
-    if (arg1 + 1 > 0xFFFFFFFDu) {
+    if (arg1 + 1 > u32(-3)) {
         const s32 toobig = exe::luaM_toobig(value);
         object->field_8 = arg1;
         object->field_0 = toobig;
@@ -402,31 +403,40 @@ void enter_4254B0(Cpu& c) { enterPrivate(c, 0, [&] { return function_4254B0(inco
 void enter_A6D040(Cpu& c) { enterPrivate(c, 0, [&] { return luaC_linkupval(incoming<Object_4*>(c.ecx), incoming<Object_5*>(c.edx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x414EB0, "lanec_script", "Geometry_HeadingAngle", GAME_MEMBER(Geometry_HeadingAngle)},
-    {0x415620, "lanec_script", "Math_ClampFloatByRef", GAME_REGISTERS(Math_ClampFloatByRef)},
-    {0x4254B0, "lanec_script", "function_4254B0", enter_4254B0},
-    {0x6DEE40, "lanec_script", "GunBot_AngleWithinTolerance", GAME_STDCALL(GunBot_AngleWithinTolerance)},
-    {0x6DEFF0, "lanec_script", "GunBot_RerollAimErrorEnvelope", enter_6DEFF0},
-    {0x80E160, "lanec_script", "UnitInstance_WeaponDirectorDirect", GAME_MEMBER(UnitInstance_WeaponDirectorDirect)},
-    {0x8252C0, "lanec_script", "UnitInstance_UpdateEngineAudio", GAME_MEMBER(UnitInstance_UpdateEngineAudio)},
-    {0x8762A0, "lanec_script", "function_8762A0", GAME_MEMBER(function_8762A0)},
-    {0x92BE80, "lanec_script", "UnitController_UpdateStub", GAME_STDCALL(UnitController_UpdateStub)},
-    {0x9D80C0, "lanec_script", "ShipAi_ObstacleNodePointInNearBox", GAME_MEMBER(ShipAi_ObstacleNodePointInNearBox)},
-    {0xA68900, "lanec_script", "luaE_freethread", GAME_REGISTERS(luaE_freethread)},
-    {0xA6D040, "lanec_script", "luaC_linkupval", enter_A6D040},
-    {0xA70040, "lanec_script", "luaF_freeupval", GAME_REGISTERS(luaF_freeupval)},
-    {0xA70070, "lanec_script", "luaF_close", GAME_REGISTERS(luaF_close)},
-    {0xA70170, "lanec_script", "luaF_freeproto", GAME_REGISTERS(luaF_freeproto)},
-    {0xA70200, "lanec_script", "luaF_freeclosure", GAME_REGISTERS(luaF_freeclosure)},
-    {0xA70230, "lanec_script", "luaF_getlocalname", GAME_REGISTERS(luaF_getlocalname)},
-    {0xA70400, "lanec_script", "luaZ_openspace", GAME_REGISTERS(luaZ_openspace)},
-    {0xA709F0, "lanec_script", "luaM_toobig", GAME_MEMBER(luaM_toobig)},
-    {0xAD3E70, "lanec_script", "function_AD3E70", GAME_MEMBER(function_AD3E70)},
-    {0xAD4370, "lanec_script", "STL_Tree_LboundU16", GAME_MEMBER(STL_Tree_LboundU16)},
-    {0xB1F6E0, "lanec_script", "FrameTargets_GetDepthSurface", GAME_MEMBER(FrameTargets_GetDepthSurface)},
-    {0xB72B40, "lanec_script", "MeshObject_GetCount58", GAME_MEMBER(MeshObject_GetCount58)},
-    {0xB84C60, "lanec_script", "AmbientLight_GetColor", GAME_MEMBER(AmbientLight_GetColor)},
+    {EXE_ROW(fn::other::BSP_Geometry_HeadingAngle), "lanec_script", "Geometry_HeadingAngle", GAME_MEMBER(Geometry_HeadingAngle)},
+    {EXE_ROW(fn::other::BSP_Math_ClampFloatByRef), "lanec_script", "Math_ClampFloatByRef", GAME_REGISTERS(Math_ClampFloatByRef)},
+    {s32(game::exe::fn::planes::complain), "lanec_script", "function_4254B0", enter_4254B0},
+    {EXE_ROW(fn::weapons::BSP_GunBot_AngleWithinTolerance), "lanec_script", "GunBot_AngleWithinTolerance", GAME_STDCALL(GunBot_AngleWithinTolerance)},
+    {s32(game::exe::fn::weapons::BSP_GunBot_RerollAimErrorEnvelope), "lanec_script", "GunBot_RerollAimErrorEnvelope", enter_6DEFF0},
+    {EXE_ROW(fn::unitInstance::weaponDirectorDirect), "lanec_script", "UnitInstance_WeaponDirectorDirect", GAME_MEMBER(UnitInstance_WeaponDirectorDirect)},
+    {EXE_ROW(fn::script::UnitInstance_UpdateEngineAudio), "lanec_script", "UnitInstance_UpdateEngineAudio", GAME_MEMBER(UnitInstance_UpdateEngineAudio)},
+    {EXE_ROW(fn::script::function_8762A0), "lanec_script", "function_8762A0", GAME_MEMBER(function_8762A0)},
+    {EXE_ROW(fn::other::BSP_UnitController_UpdateStub), "lanec_script", "UnitController_UpdateStub", GAME_STDCALL(UnitController_UpdateStub)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodePointInNearBox), "lanec_script", "ShipAi_ObstacleNodePointInNearBox", GAME_MEMBER(ShipAi_ObstacleNodePointInNearBox)},
+    {EXE_ROW(fn::script::luaE_freethread), "lanec_script", "luaE_freethread", GAME_REGISTERS(luaE_freethread)},
+    {s32(game::exe::fn::script::luaC_linkupval), "lanec_script", "luaC_linkupval", enter_A6D040},
+    {EXE_ROW(fn::script::luaF_freeupval), "lanec_script", "luaF_freeupval", GAME_REGISTERS(luaF_freeupval)},
+    {EXE_ROW(fn::script::luaF_close), "lanec_script", "luaF_close", GAME_REGISTERS(luaF_close)},
+    {EXE_ROW(fn::script::luaF_freeproto), "lanec_script", "luaF_freeproto", GAME_REGISTERS(luaF_freeproto)},
+    {EXE_ROW(fn::script::luaF_freeclosure), "lanec_script", "luaF_freeclosure", GAME_REGISTERS(luaF_freeclosure)},
+    {EXE_ROW(fn::script::luaF_getlocalname), "lanec_script", "luaF_getlocalname", GAME_REGISTERS(luaF_getlocalname)},
+    {EXE_ROW(fn::script::luaZ_openspace), "lanec_script", "luaZ_openspace", GAME_REGISTERS(luaZ_openspace)},
+    {EXE_ROW(fn::script::luaM_toobig), "lanec_script", "luaM_toobig", GAME_MEMBER(luaM_toobig)},
+    {EXE_ROW(fn::script::function_AD3E70), "lanec_script", "function_AD3E70", GAME_MEMBER(function_AD3E70)},
+    {EXE_ROW(fn::other::STL_Tree_LboundU16_00ad4370), "lanec_script", "STL_Tree_LboundU16", GAME_MEMBER(STL_Tree_LboundU16)},
+    {EXE_ROW(fn::render::depthOf), "lanec_script", "FrameTargets_GetDepthSurface", GAME_MEMBER(FrameTargets_GetDepthSurface)},
+    {EXE_ROW(fn::menu::elements), "lanec_script", "MeshObject_GetCount58", GAME_MEMBER(MeshObject_GetCount58)},
+    {EXE_ROW(fn::render::BSP_AmbientLight_GetColor), "lanec_script", "AmbientLight_GetColor", GAME_MEMBER(AmbientLight_GetColor)},
 };
+extern "C" const x32::Fn k3a_00415620 = GAME_REGISTERS(Math_ClampFloatByRef); extern "C" void k3_00415620(x32::Cpu& c) { k3a_00415620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080E160 = GAME_MEMBER(UnitInstance_WeaponDirectorDirect); extern "C" void k3_0080E160(x32::Cpu& c) { k3a_0080E160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092BE80 = GAME_STDCALL(UnitController_UpdateStub); extern "C" void k3_0092BE80(x32::Cpu& c) { k3a_0092BE80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A70070 = GAME_REGISTERS(luaF_close); extern "C" void k3_00A70070(x32::Cpu& c) { k3a_00A70070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A70230 = GAME_REGISTERS(luaF_getlocalname); extern "C" void k3_00A70230(x32::Cpu& c) { k3a_00A70230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A70400 = GAME_REGISTERS(luaZ_openspace); extern "C" void k3_00A70400(x32::Cpu& c) { k3a_00A70400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A709F0 = GAME_MEMBER(luaM_toobig); extern "C" void k3_00A709F0(x32::Cpu& c) { k3a_00A709F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD4370 = GAME_MEMBER(STL_Tree_LboundU16); extern "C" void k3_00AD4370(x32::Cpu& c) { k3a_00AD4370(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B84C60 = GAME_MEMBER(AmbientLight_GetColor); extern "C" void k3_00B84C60(x32::Cpu& c) { k3a_00B84C60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

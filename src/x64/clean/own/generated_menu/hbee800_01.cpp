@@ -20,7 +20,7 @@ Object_2* TextScanner_AcceptToken(TextScanner* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBEE800, "auto_menu", "TextScanner_AcceptToken", GAME_MEMBER(TextScanner_AcceptToken)},
+    {EXE_ROW(fn::mission::takeWord), "auto_menu", "TextScanner_AcceptToken", GAME_MEMBER(TextScanner_AcceptToken)},
 };
 extern "C" const x32::Fn k3a_00BEE800 = GAME_MEMBER(TextScanner_AcceptToken); extern "C" void k3_00BEE800(x32::Cpu& c) { k3a_00BEE800(c); }   // K3 direct target
 const bool installed = install(rows);

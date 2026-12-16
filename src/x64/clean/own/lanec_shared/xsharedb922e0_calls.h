@@ -4,10 +4,10 @@
 #include "xsharedb922e0_types.h"
 
 namespace game::xsharedb922e0 {
-constexpr u32 kTable_ResourceInterface = 0xD63208;   // table of functions
-inline s32& g_109042C = global<s32>(0x109042C);
-inline s32& g_1090468 = global<s32>(0x1090468);
+constexpr u32 kTable_ResourceInterface = game::exe::var::rdata::rdata_D63208;   // table of functions
+inline s32& g_109042C = global<s32>(game::exe::var::data::data_109042C);
+inline s32& g_1090468 = global<s32>(game::exe::var::data::data_1090468);
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

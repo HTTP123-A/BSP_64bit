@@ -135,9 +135,9 @@ u8 MultiModeSelectorScreen_Update(MultiModeSelectorScreen* self, float x1) {
         }
         if (self->field_E0 == 0) {
             exe::GuiScroller_Update(&self->field_3C, 1);
-            exe::NativeString_Assign(advance(&string, 32), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 32), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 24), kText_globals_back);
-            const s32 value = self->field_96 != 0 ? kText_globals_scroll_menu : 0xce3a0c;
+            const s32 value = self->field_96 != 0 ? kText_globals_scroll_menu : s32(game::exe::var::strings::empty);
             exe::NativeString_Assign(advance(&string, 16), value);
             exe::NativeString_Assign(advance(&string, 8), kText_globals_navigate);
             const u32 assign = exe::NativeString_Assign(&string, kText_globals_select);
@@ -171,7 +171,7 @@ u8 MultiModeSelectorScreen_Update(MultiModeSelectorScreen* self, float x1) {
                 exe::MultiModeSelectorScreen_StepOption(self, -1);
             }
             if (self->field_F8 == 3) {
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(advance(&string, 8), kText_globals_back);
                 exe::NativeString_Assign(advance(&string, 16), kText_globals_change);
                 exe::NativeString_Assign(advance(&string, 24), kText_globals_navigate);
@@ -187,11 +187,11 @@ u8 MultiModeSelectorScreen_Update(MultiModeSelectorScreen* self, float x1) {
             const s32 value_F8 = self->field_F8;
             if (value_F8 == 0 || value_F8 == 1 || value_F8 == 2) self->field_FC -= x1;
             if (value_F8 == 1 && 0.0f > self->field_FC) {
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(advance(&string, 8), kText_globals_back);
-                exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
-                exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
-                exe::NativeString_Assign(advance(&string, 32), 0xce3a0c);
+                exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
+                exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
+                exe::NativeString_Assign(advance(&string, 32), s32(game::exe::var::strings::empty));
                 auto* mainMenuCommandBar3 = g_E1930C.get();
                 exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar3, 0, advance(&string, 32), 0, 0, advance(&string, 24), 1, 0, advance(&string, 16), 1, -93, advance(&string, 8), 2, 0, &string, 1);
                 exe::NativeString_DestroyStorage(advance(&string, 32));
@@ -252,10 +252,10 @@ u8* MultiModeSelectorScreen_HandleGuiEvent(MultiModeSelectorScreen* self, GuiWid
     if (result != pointer<u8>(0x3)) {
         if (self->field_D4 == 0) {
             if (guiWidget == self->guiWidget_28.get()) {
-                exe::GuiScroller_SetAutoScroll(&self->field_30, 2, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->field_30, 2, s32(floatBits(0.004f)), 1);
             }
             else if (guiWidget == self->guiWidget_24.get()) {
-                exe::GuiScroller_SetAutoScroll(&self->field_30, 1, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->field_30, 1, s32(floatBits(0.004f)), 1);
             }
             else if (guiWidget == self->guiWidget_90.get()) exe::GuiScroller_BeginThumbDrag(&self->field_30);
         }
@@ -273,7 +273,7 @@ u8* MultiModeSelectorScreen_HandleGuiEvent(MultiModeSelectorScreen* self, GuiWid
         return result3;
     }
     auto* child_F0 = guiWidget->field_F0.get();
-    if (!child_F0) child_F0 = pointer<u8>(0xE19618);
+    if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E19618);
     if (*child_F0 == 162) {
         if (self->field_D4 == 0) {
             return call<u8*>(u32(at<s32>(pointer<u8>(at<s32>(self, -4)), 4)), advance(self, -4), {guiWidget, self->field_14});
@@ -281,7 +281,7 @@ u8* MultiModeSelectorScreen_HandleGuiEvent(MultiModeSelectorScreen* self, GuiWid
         return exe::MultiModeSelectorScreen_RefreshMapList(advance(self, -12));
     }
     auto* child_F02 = guiWidget->field_F0.get();
-    if (!child_F02) child_F02 = pointer<u8>(0xE19618);
+    if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E19618);
     if (*child_F02 == 163) return exe::MultiModeSelectorScreen_GoBack(advance(self, -12));
     auto* object = &self->field_B4;
     s32 value = 0;
@@ -353,7 +353,7 @@ void function_5EE120() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -439,18 +439,18 @@ s32 OptionsScreen_RefreshFocus(Object_21* object) {
 void enter_5ECA90(Cpu& c) { enterPrivate(c, 0, [&] { return MultiModeSelectorScreen_GoBack(incoming<MultiModeSelectorScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5ECA90, "auto_menu", "MultiModeSelectorScreen_GoBack", enter_5ECA90},
-    {0x5ECB70, "auto_menu", "MultiModeSelectorScreen_CollectChildren", GAME_MEMBER(MultiModeSelectorScreen_CollectChildren)},
-    {0x5ECBA0, "auto_menu", "MultiModeSelectorScreen_StepOption", GAME_MEMBER(MultiModeSelectorScreen_StepOption)},
-    {0x5ECD80, "auto_menu", "MultiModeSelectorScreen_Update", GAME_MEMBER(MultiModeSelectorScreen_Update)},
-    {0x5ED450, "auto_menu", "MultiModeSelectorScreen_HandleGuiEvent", GAME_MEMBER(MultiModeSelectorScreen_HandleGuiEvent)},
-    {0x5ED5D0, "auto_menu", "HudObjectivesScreen_SetExpanded", GAME_MEMBER(HudObjectivesScreen_SetExpanded)},
-    {0x5EDF30, "auto_menu", "HudObjectivesScreen_Destruct", GAME_MEMBER(HudObjectivesScreen_Destruct)},
-    {0x5EE010, "auto_menu", "HudObjectivesScreen_Register", GAME_MEMBER(HudObjectivesScreen_Register)},
-    {0x5EE120, "auto_menu", "function_5EE120", GAME_STDCALL(function_5EE120)},
-    {0x5EEA00, "auto_menu", "HudObjectivesScreen_Enter", GAME_MEMBER(HudObjectivesScreen_Enter)},
-    {0x5EF600, "auto_menu", "OptionsScreen_OnFocus", GAME_STDCALL(OptionsScreen_OnFocus)},
-    {0x5EF8D0, "auto_menu", "OptionsScreen_RefreshFocus", GAME_STDCALL(OptionsScreen_RefreshFocus)},
+    {s32(game::exe::fn::other::BSP_MultiModeSelectorScreen_GoBack), "auto_menu", "MultiModeSelectorScreen_GoBack", enter_5ECA90},
+    {EXE_ROW(fn::menu::MultiModeSelectorScreen_CollectChildren), "auto_menu", "MultiModeSelectorScreen_CollectChildren", GAME_MEMBER(MultiModeSelectorScreen_CollectChildren)},
+    {EXE_ROW(fn::other::BSP_MultiModeSelectorScreen_StepOption), "auto_menu", "MultiModeSelectorScreen_StepOption", GAME_MEMBER(MultiModeSelectorScreen_StepOption)},
+    {EXE_ROW(fn::menu::MultiModeSelectorScreen_Update), "auto_menu", "MultiModeSelectorScreen_Update", GAME_MEMBER(MultiModeSelectorScreen_Update)},
+    {EXE_ROW(fn::menu::MultiModeSelectorScreen_HandleGuiEvent), "auto_menu", "MultiModeSelectorScreen_HandleGuiEvent", GAME_MEMBER(MultiModeSelectorScreen_HandleGuiEvent)},
+    {EXE_ROW(fn::hudObjectivesScreen::setExpanded), "auto_menu", "HudObjectivesScreen_SetExpanded", GAME_MEMBER(HudObjectivesScreen_SetExpanded)},
+    {EXE_ROW(fn::script::BSP_HudObjectivesScreen_Destruct), "auto_menu", "HudObjectivesScreen_Destruct", GAME_MEMBER(HudObjectivesScreen_Destruct)},
+    {EXE_ROW(fn::menu::HudObjectivesScreen_Register), "auto_menu", "HudObjectivesScreen_Register", GAME_MEMBER(HudObjectivesScreen_Register)},
+    {EXE_ROW(fn::menu::function_5EE120), "auto_menu", "function_5EE120", GAME_STDCALL(function_5EE120)},
+    {EXE_ROW(fn::menu::HudObjectivesScreen_Enter), "auto_menu", "HudObjectivesScreen_Enter", GAME_MEMBER(HudObjectivesScreen_Enter)},
+    {EXE_ROW(fn::menu::OptionsScreen_OnFocus), "auto_menu", "OptionsScreen_OnFocus", GAME_STDCALL(OptionsScreen_OnFocus)},
+    {EXE_ROW(fn::menu::OptionsScreen_RefreshFocus), "auto_menu", "OptionsScreen_RefreshFocus", GAME_STDCALL(OptionsScreen_RefreshFocus)},
 };
 extern "C" const x32::Fn k3a_005ECBA0 = GAME_MEMBER(MultiModeSelectorScreen_StepOption); extern "C" void k3_005ECBA0(x32::Cpu& c) { k3a_005ECBA0(c); }   // K3 direct target
 const bool installed = install(rows);

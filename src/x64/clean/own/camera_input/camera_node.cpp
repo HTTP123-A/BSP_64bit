@@ -16,17 +16,17 @@ enum { kSetLocal = 11, kSetPlace = 12, kSetMatrix = 13 };                 // vir
 
 const Matrix& CameraNode::projectionMatrix() {
     if (hasToCompute(kProjection)) {
-        callRegisters(calls::kPerspective, &lens, 0, {fieldOfView, aspect, nearest, farthest});
+        callRegisters(::game::exe::fn::cameraInput::perspective, &lens, 0, {fieldOfView, aspect, nearest, farthest});
         projection = lens;
     }
     return projection;
 }
 const Matrix& CameraNode::viewProjectionMatrix() {
-    if (hasToCompute(kViewProjection)) viewProjection = product(*call<const Matrix*>(calls::kViewOfCamera, this), projectionMatrix());
+    if (hasToCompute(kViewProjection)) viewProjection = product(*call<const Matrix*>(::game::exe::fn::cameraInput::viewOfCamera, this), projectionMatrix());
     return viewProjection;
 }
 const Matrix& CameraNode::inverseMatrix() {
-    if (hasToCompute(kInverse)) callRegisters(calls::kInverse, &inverseViewProjection, &viewProjectionMatrix());
+    if (hasToCompute(kInverse)) callRegisters(::game::exe::fn::cameraInput::inverse, &inverseViewProjection, &viewProjectionMatrix());
     return inverseViewProjection;
 }
 void CameraNode::computeAxes() {
@@ -45,8 +45,8 @@ void CameraNode::rememberWay() {
 }
 void CameraNode::turnTo(Vec3 from) {
     Matrix view, pose;
-    callRegisters(calls::kLookAt, &view, &from, {&target, kUpwards.x, kUpwards.y, kUpwards.z});
-    callRegisters(calls::kInverseOfPose, &pose, &view);
+    callRegisters(::game::exe::fn::cameraInput::lookAt, &view, &from, {&target, kUpwards.x, kUpwards.y, kUpwards.z});
+    callRegisters(::game::exe::fn::cameraInput::inverseOfPose, &pose, &view);
     callVirtual(this, kSetMatrix, {&pose});
 }
 
@@ -80,12 +80,12 @@ void lookFromAlong(CameraNode* camera, const Vec3* place, const Vec3* direction)
 }
 void setLocalPlace(CameraNode* camera, const Vec3* place) {
     camera->kept &= ~CameraNode::kChangedWithPlace;
-    call(calls::kSetLocalPlace, camera, {place});
+    call(::game::exe::fn::cameraInput::setLocalPlace, camera, {place});
     camera->rememberWay();
 }
 void setLocalMatrix(CameraNode* camera, const Matrix* matrix) {
     camera->kept &= ~CameraNode::kChangedWithPlace;
-    call(calls::kSetLocalMatrix, camera, {matrix});
+    call(::game::exe::fn::cameraInput::setLocalMatrix, camera, {matrix});
     camera->rememberWay();
 }
 void rememberWay(CameraNode* camera) { camera->rememberWay(); }
@@ -103,7 +103,7 @@ void* depthScaleOf(const CameraNode* camera) { return camera->depthScale.get(); 
 void setDepthScale(CameraNode* camera, u32 scale) { camera->depthScale.address = scale; }
 void clearPicture(CameraNode* camera) {
     constexpr int kClear = 2;
-    callVirtual(global<Ref<void>>(calls::kRenderer).get(), kClear, {0, 0, camera->clearFlags, &camera->clearColour, camera->clearDepth, camera->clearStencil});
+    callVirtual(global<Ref<void>>(::game::exe::var::mission::renderer).get(), kClear, {0, 0, camera->clearFlags, &camera->clearColour, camera->clearDepth, camera->clearStencil});
 }
 
 x32::Rep rows[] = {

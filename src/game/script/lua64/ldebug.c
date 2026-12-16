@@ -27,7 +27,7 @@
 
 
 
-static const char *getfuncname (lua_State *L, CallInfo *ci, const char * P32 *name);
+static const char *getfuncname (lua_State *L, CallInfo *ci, P32P(const char) *name);
 
 
 static int currentpc (lua_State *L, CallInfo *ci) {
@@ -474,7 +474,7 @@ static const char *kname (Proto *p, int c) {
 
 
 static const char *getobjname (lua_State *L, CallInfo *ci, int stackpos,
-                               const char * P32 *name) {
+                               P32P(const char) *name) {
   if (isLua(ci)) {  /* a Lua function? */
     Proto *p = ci_func(ci)->l.p;
     int pc = currentpc(L, ci);
@@ -520,7 +520,7 @@ static const char *getobjname (lua_State *L, CallInfo *ci, int stackpos,
 }
 
 
-static const char *getfuncname (lua_State *L, CallInfo *ci, const char * P32 *name) {
+static const char *getfuncname (lua_State *L, CallInfo *ci, P32P(const char) *name) {
   Instruction i;
   if ((isLua(ci) && ci->tailcalls > 0) || !isLua(ci - 1))
     return NULL;  /* calling function is not Lua (or is unknown) */
@@ -544,7 +544,7 @@ static int isinstack (CallInfo *ci, const TValue *o) {
 
 
 void luaG_typeerror (lua_State *L, const TValue *o, const char *op) {
-  const char * P32 name = NULL;
+  P32P(const char) name = NULL;
   const char *t = luaT_typenames[ttype(o)];
   const char *kind = (isinstack(L->ci, o)) ?
                          getobjname(L, L->ci, cast_int(o - L->base), &name) :

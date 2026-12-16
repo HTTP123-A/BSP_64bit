@@ -236,18 +236,18 @@ void XLiveSystem_RefreshFriends(XLiveSystem* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA44920, "auto_network", "function_A44920", GAME_REGISTERS(function_A44920)},
-    {0xA44B60, "auto_network", "function_A44B60", GAME_REGISTERS(function_A44B60)},
-    {0xA44E20, "auto_network", "function_A44E20", GAME_REGISTERS(function_A44E20)},
-    {0xA45010, "auto_network", "XLiveSystem_SetVoiceMaskByName", GAME_MEMBER(XLiveSystem_SetVoiceMaskByName)},
-    {0xA45240, "auto_network", "function_A45240", GAME_REGISTERS(function_A45240)},
-    {0xA453C0, "auto_network", "function_A453C0", GAME_REGISTERS(function_A453C0)},
-    {0xA454F0, "auto_network", "XLiveSystem_SetStringAndRefresh_Slot1C", GAME_MEMBER(XLiveSystem_SetStringAndRefresh_Slot1C)},
-    {0xA45510, "auto_network", "function_A45510", GAME_MEMBER(function_A45510)},
-    {0xA45620, "auto_network", "function_A45620", GAME_MEMBER(function_A45620)},
-    {0xA456D0, "auto_network", "function_A456D0", GAME_STDCALL(function_A456D0)},
-    {0xA45C20, "auto_network", "XLiveSystem_AddFriend", GAME_MEMBER(XLiveSystem_AddFriend)},
-    {0xA45C60, "auto_network", "XLiveSystem_RefreshFriends", GAME_MEMBER(XLiveSystem_RefreshFriends)},
+    {EXE_ROW(fn::network::fn_A44920), "auto_network", "function_A44920", GAME_REGISTERS(function_A44920)},
+    {EXE_ROW(fn::network::fn_A44B60), "auto_network", "function_A44B60", GAME_REGISTERS(function_A44B60)},
+    {EXE_ROW(fn::network::fn_A44E20), "auto_network", "function_A44E20", GAME_REGISTERS(function_A44E20)},
+    {EXE_ROW(fn::network::XLiveSystem_SetVoiceMaskByName), "auto_network", "XLiveSystem_SetVoiceMaskByName", GAME_MEMBER(XLiveSystem_SetVoiceMaskByName)},
+    {EXE_ROW(fn::network::fn_A45240), "auto_network", "function_A45240", GAME_REGISTERS(function_A45240)},
+    {EXE_ROW(fn::network::fn_A453C0), "auto_network", "function_A453C0", GAME_REGISTERS(function_A453C0)},
+    {EXE_ROW(fn::network::XLiveSystem_SetStringAndRefresh_Slot1C), "auto_network", "XLiveSystem_SetStringAndRefresh_Slot1C", GAME_MEMBER(XLiveSystem_SetStringAndRefresh_Slot1C)},
+    {EXE_ROW(fn::network::fn_A45510), "auto_network", "function_A45510", GAME_MEMBER(function_A45510)},
+    {EXE_ROW(fn::network::fn_A45620), "auto_network", "function_A45620", GAME_MEMBER(function_A45620)},
+    {EXE_ROW(fn::network::fn_A456D0), "auto_network", "function_A456D0", GAME_STDCALL(function_A456D0)},
+    {EXE_ROW(fn::network::XLiveSystem_AddFriend), "auto_network", "XLiveSystem_AddFriend", GAME_MEMBER(XLiveSystem_AddFriend)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_RefreshFriends), "auto_network", "XLiveSystem_RefreshFriends", GAME_MEMBER(XLiveSystem_RefreshFriends)},
 };
 extern "C" const x32::Fn k3a_00A44920 = GAME_REGISTERS(function_A44920); extern "C" void k3_00A44920(x32::Cpu& c) { k3a_00A44920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A44B60 = GAME_REGISTERS(function_A44B60); extern "C" void k3_00A44B60(x32::Cpu& c) { k3a_00A44B60(c); }   // K3 direct target

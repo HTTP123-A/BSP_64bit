@@ -5,17 +5,17 @@
 #include "xscene8f9c20e_types.h"
 
 namespace game::xscene8f9c20e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-inline s32& g_CE221C = global<s32>(0xCE221C);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement);
 namespace exe {
-inline s32 Party_RelativeTo(Word self, Word edx_) { return callRegistersVia<s32>(k3_00803510, 0x803510, self, edx_); }
-inline s32 function_8F9FD0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x8F9FD0, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_8FA1A0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x8FA1A0, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_8FA220(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x8FA220, self, {a1, a2, a3, a4, a5}); }
-inline s32 STL_RefPtrVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x8FA2A0, self, {a1, a2, a3, a4}); }
-inline s32 STL_RefPtrVector_InsertN_8FA740(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x8FA740, self, {a1, a2, a3, a4}); }
-inline s32 STL_RefPtrVector_InsertN_8FAA00(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x8FAA00, self, {a1, a2, a3, a4}); }
-inline s32 SceneNode_DestroySubtree(Word self) { return callVia<s32>(k3_009035E0, 0x9035E0, self); }
-inline bool World_GroundHeightAt(Word self, Word a1, Word a2) { return call<bool>(0x903860, self, {a1, a2}); }
+inline s32 Party_RelativeTo(Word self, Word edx_) { return callRegistersVia<s32>(k3_00803510, game::exe::fn::entity::areHostile, self, edx_); }
+inline s32 function_8F9FD0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_008F9FD0, game::exe::fn::scene::fn_8F9FD0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_8FA1A0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_008FA1A0, game::exe::fn::scene::fn_8FA1A0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_8FA220(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_008FA220, game::exe::fn::scene::fn_8FA220, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_RefPtrVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_008FA2A0, game::exe::fn::other::STL_RefPtrVector_InsertN_008FA2A0, self, {a1, a2, a3, a4}); }
+inline s32 STL_RefPtrVector_InsertN_8FA740(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_008FA740, game::exe::fn::other::STL_RefPtrVector_InsertN_008FA740, self, {a1, a2, a3, a4}); }
+inline s32 STL_RefPtrVector_InsertN_8FAA00(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_008FAA00, game::exe::fn::other::STL_RefPtrVector_InsertN_008FAA00, self, {a1, a2, a3, a4}); }
+inline s32 SceneNode_DestroySubtree(Word self) { return callVia<s32>(k3_009035E0, game::exe::fn::other::BSP_SceneNode_DestroySubtree, self); }
+inline bool World_GroundHeightAt(Word self, Word a1, Word a2) { return call<bool>(game::exe::fn::planes::groundHeight, self, {a1, a2}); }
 }
 }

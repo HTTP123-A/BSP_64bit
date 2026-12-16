@@ -20,10 +20,10 @@ void enter_C5C7A0(Cpu& c) {
     u32 &word3C = memory<u32>(entry - 0x3C);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCC8564u;
+    word8 = game::exe::fn::eh::Dyn_LCPSolver_PreStepGroup;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     { const u32 left = memory<u32>(eax + 0x70), right = 0, result = u32(left - right); zero = result == 0; }
     word2C = ebx;
     ebx = eax + 0x70;
@@ -32,10 +32,10 @@ void enter_C5C7A0(Cpu& c) {
     if (!zero) goto atC5C7DF;
     esi = memory<u32>(eax + 4);
     word38 = 0x19u;
-    word3C = 0xD79EF4u;  // "SolverPreStep"
-    enter(c, entry - 0x3C, 0xC50390u, 0xC5C7D8u);  // Dyn_ProfileNode_AppendChild_00C50390
+    word3C = game::exe::var::text::SolverPreStep;  // "SolverPreStep"
+    enter(c, entry - 0x3C, game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390, game::exe::fn::other::Dyn_LCPSolver_PreStepGroup + 0x38);  // Dyn_ProfileNode_AppendChild_00C50390
     memory<u32>(ebx) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
 atC5C7DF:
     ebp = memory<u32>(ebx);
     ecx = memory<u32>(eax + 4);
@@ -50,19 +50,19 @@ atC5C7DF:
     word4 = 0;
     esi = edi;
     memory<u32>(edi + 0xEA68) = edx;
-    enter(c, entry - 0x34, 0xC35160u, 0xC5C813u);  // Dyn_LCPSolver2_SizeManifoldRowBlock
+    enter(c, entry - 0x34, game::exe::fn::other::Dyn_LCPSolver2_SizeManifoldRowBlock, game::exe::fn::other::Dyn_LCPSolver_PreStepGroup + 0x73);  // Dyn_LCPSolver2_SizeManifoldRowBlock
     fpu.push(part<float>(arg2, 0));
     word38 = ecx;
     part<float>(word38, 0) = float(fpu.pop());
     word3C = edi;
-    enter(c, entry - 0x3C, 0xC4F140u, 0xC5C821u);  // Dyn_LCPSolver2_BuildConstraintRows
+    enter(c, entry - 0x3C, game::exe::fn::other::Dyn_LCPSolver2_BuildConstraintRows, game::exe::fn::other::Dyn_LCPSolver_PreStepGroup + 0x81);  // Dyn_LCPSolver2_BuildConstraintRows
     esi = memory<u32>(edi + 4);
     memory<u32>(edi + 0xEAC0) = esi;
     if (s32(esi) <= s32(memory<u32>(edi + 0xEA70))) goto atC5C86C;
     eax = memory<u32>(edi + 0xEA6C);
     if (eax == 0) goto atC5C845;
     word38 = eax;
-    enter(c, entry - 0x38, 0xBF6989u, 0xC5C842u);  // _free_00bf6989
+    enter(c, entry - 0x38, game::exe::fn::crt::free, game::exe::fn::other::Dyn_LCPSolver_PreStepGroup + 0xA2);  // _free_00bf6989
 atC5C845:
     ecx = 0;
     eax = esi;
@@ -72,7 +72,7 @@ atC5C845:
     ecx = 0 - ecx;
     ecx |= eax;
     word38 = ecx;
-    enter(c, entry - 0x38, 0xBF55BEu, 0xC5C85Du);  // operator_new
+    enter(c, entry - 0x38, game::exe::fn::memory::takeBytes, game::exe::fn::other::Dyn_LCPSolver_PreStepGroup + 0xBD);  // operator_new
     memory<u32>(edi + 0xEA6C) = eax;
     memory<u32>(edi + 0xEA70) = esi;
 atC5C86C:
@@ -108,13 +108,13 @@ atC5C880:
     if (s32(edx) < s32(memory<u32>(edi + 0xEA70))) goto atC5C880;
 atC5C8F3:
     ecx = edi;
-    enter(c, entry - 0x34, 0xC437D0u, 0xC5C8FAu);  // Dyn_LCPSolver2_ApplyWarmStart
+    enter(c, entry - 0x34, game::exe::fn::other::Dyn_LCPSolver2_ApplyWarmStart, game::exe::fn::other::Dyn_LCPSolver_PreStepGroup + 0x15A);  // Dyn_LCPSolver2_ApplyWarmStart
     { const u64 time = x32::rdtsc(); eax = u32(time); edx = u32(time >> 32); }
     { const u32 left = eax, right = ebx, result = u32(left - right); eax = result; carry = left < right; }
     edx = edx - word24 - u32(carry);
     { const u32 left = memory<u32>(ebp + 0x38), right = eax, result = u32(left + right); memory<u32>(ebp + 0x38) = result; carry = result < left; }
     memory<u32>(ebp + 0x30) = eax;
-    eax = memory<u32>(0x109E9F8u);
+    eax = memory<u32>(game::exe::var::data::data_109E9F8);
     memory<u32>(ebp + 0x3C) = memory<u32>(ebp + 0x3C) + edx + u32(carry);
     memory<u32>(ebp + 0x34) = edx;
     memory<u32>(ebp + 0x40) += 1;
@@ -130,7 +130,7 @@ atC5C8F3:
 }
 
 x32::Rep rows[] = {
-    {0xC5C7A0, "lanec_physics", "Dyn_LCPSolver_PreStepGroup", enter_C5C7A0},
+    {s32(game::exe::fn::other::Dyn_LCPSolver_PreStepGroup), "lanec_physics", "Dyn_LCPSolver_PreStepGroup", enter_C5C7A0},
 };
 const bool installed = install(rows);
 }  // namespace

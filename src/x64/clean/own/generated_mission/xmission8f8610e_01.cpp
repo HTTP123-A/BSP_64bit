@@ -55,7 +55,7 @@ void register_robot_config(Object_5* self, LuaObject* luaObject) {
     Object_7 local2{};
     exe::transfer_cstring_key(&local2, &local);
     local2.field_8.address = addressOf(self);
-    exe::STL_robot_registry_insert_unique(0xF89994u, &luaObject2, &local2);
+    exe::STL_robot_registry_insert_unique(game::exe::var::data::data_F89994, &luaObject2, &local2);
     exe::destroy_cstring_key(&local2);
     exe::LuaObject_Destruct(&luaObject3, exe::LuaObject_Destruct(&luaObject4, exe::destroy_cstring_key(&local)));
 }
@@ -387,18 +387,18 @@ Object_17* function_908500(Object_17* self, u16* to, s32 arg1, Object_18* object
 void enter_8F8680(Cpu& c) { enterPrivate(c, 0, [&] { return SpawnRefFrame_GetMatrix(incoming<SpawnRefFrame*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x8F8610, "auto_mission", "SpawnRefFrame_CopyConstruct", GAME_MEMBER(SpawnRefFrame_CopyConstruct)},
-    {0x8F8680, "auto_mission", "SpawnRefFrame_GetMatrix", enter_8F8680},
-    {0x9013D0, "auto_mission", "register_robot_config", GAME_REGISTERS(register_robot_config)},
-    {0x901610, "auto_mission", "load_robot_config", GAME_STDCALL(load_robot_config)},
-    {0x9063C0, "auto_mission", "function_9063C0", GAME_REGISTERS(function_9063C0)},
-    {0x9076B0, "auto_mission", "function_9076B0", GAME_REGISTERS(function_9076B0)},
-    {0x907750, "auto_mission", "function_907750", GAME_REGISTERS(function_907750)},
-    {0x907EB0, "auto_mission", "function_907EB0", GAME_REGISTERS(function_907EB0)},
-    {0x907F40, "auto_mission", "function_907F40", GAME_REGISTERS(function_907F40)},
-    {0x907F80, "auto_mission", "function_907F80", GAME_REGISTERS(function_907F80)},
-    {0x908190, "auto_mission", "function_908190", GAME_MEMBER(function_908190)},
-    {0x908500, "auto_mission", "function_908500", GAME_REGISTERS(function_908500)},
+    {EXE_ROW(fn::app::BSP_SpawnRefFrame_CopyConstruct), "auto_mission", "SpawnRefFrame_CopyConstruct", GAME_MEMBER(SpawnRefFrame_CopyConstruct)},
+    {s32(game::exe::fn::spawnRefFrame::getMatrix), "auto_mission", "SpawnRefFrame_GetMatrix", enter_8F8680},
+    {EXE_ROW(fn::ai::register_robot_config_009013d0), "auto_mission", "register_robot_config", GAME_REGISTERS(register_robot_config)},
+    {EXE_ROW(fn::mission::load_robot_config), "auto_mission", "load_robot_config", GAME_STDCALL(load_robot_config)},
+    {EXE_ROW(fn::mission::fn_9063C0), "auto_mission", "function_9063C0", GAME_REGISTERS(function_9063C0)},
+    {EXE_ROW(fn::mission::fn_9076B0), "auto_mission", "function_9076B0", GAME_REGISTERS(function_9076B0)},
+    {EXE_ROW(fn::mission::fn_907750), "auto_mission", "function_907750", GAME_REGISTERS(function_907750)},
+    {EXE_ROW(fn::mission::fn_907EB0), "auto_mission", "function_907EB0", GAME_REGISTERS(function_907EB0)},
+    {EXE_ROW(fn::mission::fn_907F40), "auto_mission", "function_907F40", GAME_REGISTERS(function_907F40)},
+    {EXE_ROW(fn::mission::fn_907F80), "auto_mission", "function_907F80", GAME_REGISTERS(function_907F80)},
+    {EXE_ROW(fn::mission::function_908190), "auto_mission", "function_908190", GAME_MEMBER(function_908190)},
+    {EXE_ROW(fn::mission::function_908500), "auto_mission", "function_908500", GAME_REGISTERS(function_908500)},
 };
 extern "C" const x32::Fn k3a_008F8610 = GAME_MEMBER(SpawnRefFrame_CopyConstruct); extern "C" void k3_008F8610(x32::Cpu& c) { k3a_008F8610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00907750 = GAME_REGISTERS(function_907750); extern "C" void k3_00907750(x32::Cpu& c) { k3a_00907750(c); }   // K3 direct target

@@ -207,12 +207,12 @@ void RepairZoneArea_UpdateFromOwnerPose(RepairZoneArea* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x808EA0, "auto_ships", "SensorClassRegistry_GetSingleton", GAME_STDCALL(SensorClassRegistry_GetSingleton)},
-    {0x809290, "auto_ships", "CreateMessageStoreCarrierType", GAME_MEMBER(CreateMessageStoreCarrierType)},
-    {0x809380, "auto_ships", "RepairZoneArea_ResolvePath", GAME_MEMBER(RepairZoneArea_ResolvePath)},
-    {0x809740, "auto_ships", "RepairZoneArea_Construct", GAME_MEMBER(RepairZoneArea_Construct)},
-    {0x809820, "auto_ships", "RepairZoneArea_Destruct", GAME_MEMBER(RepairZoneArea_Destruct)},
-    {0x809940, "auto_ships", "RepairZoneArea_UpdateFromOwnerPose", GAME_MEMBER(RepairZoneArea_UpdateFromOwnerPose)},
+    {EXE_ROW(fn::ships::SensorClassRegistry_GetSingleton), "auto_ships", "SensorClassRegistry_GetSingleton", GAME_STDCALL(SensorClassRegistry_GetSingleton)},
+    {EXE_ROW(fn::planes::BSP_CreateMessageStoreCarrierType), "auto_ships", "CreateMessageStoreCarrierType", GAME_MEMBER(CreateMessageStoreCarrierType)},
+    {EXE_ROW(fn::ships::RepairZoneArea_ResolvePath), "auto_ships", "RepairZoneArea_ResolvePath", GAME_MEMBER(RepairZoneArea_ResolvePath)},
+    {EXE_ROW(fn::ships::RepairZoneArea_Construct), "auto_ships", "RepairZoneArea_Construct", GAME_MEMBER(RepairZoneArea_Construct)},
+    {EXE_ROW(fn::ships::RepairZoneArea_Destruct), "auto_ships", "RepairZoneArea_Destruct", GAME_MEMBER(RepairZoneArea_Destruct)},
+    {EXE_ROW(fn::ships::RepairZoneArea_UpdateFromOwnerPose), "auto_ships", "RepairZoneArea_UpdateFromOwnerPose", GAME_MEMBER(RepairZoneArea_UpdateFromOwnerPose)},
 };
 extern "C" const x32::Fn k3a_00809290 = GAME_MEMBER(CreateMessageStoreCarrierType); extern "C" void k3_00809290(x32::Cpu& c) { k3a_00809290(c); }   // K3 direct target
 const bool installed = install(rows);

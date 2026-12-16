@@ -4,10 +4,10 @@
 #include "xships8039e0e_types.h"
 
 namespace game::xships8039e0e {
-constexpr u32 kTable_ReconTableScope = 0xD08E5C;   // table of functions
-inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(0xE188A8);
+constexpr u32 kTable_ReconTableScope = game::exe::var::rdata::rdata_D08E5C;   // table of functions
+inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(game::exe::var::theGame);
 namespace exe {
-inline s32 function_A673E0(Word self, Word edx_, Word eax_) { return callWith<s32>(0xA673E0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
-inline s32 ReconTableScope_ConstructNamed(Word self, Word a1, Word a2) { return call<s32>(0x8037D0, self, {a1, a2}); }
+inline s32 function_A673E0(Word self, Word edx_, Word eax_) { return callWith<s32>(game::exe::fn::other::fn_A673E0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
+inline s32 ReconTableScope_ConstructNamed(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_ReconTableScope_ConstructNamed, self, {a1, a2}); }
 }
 }

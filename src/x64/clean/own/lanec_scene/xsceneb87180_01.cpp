@@ -19,8 +19,8 @@ ModelFactory* ModelFactory_ScalarDelete(ModelFactory* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xB87180, "lanec_scene", "PlainNodeFactory_ScalarDelete", GAME_MEMBER(PlainNodeFactory_ScalarDelete)},
-    {0xB871B0, "lanec_scene", "ModelFactory_ScalarDelete", GAME_MEMBER(ModelFactory_ScalarDelete)},
+    {EXE_ROW(fn::scene::PlainNodeFactory_ScalarDelete), "lanec_scene", "PlainNodeFactory_ScalarDelete", GAME_MEMBER(PlainNodeFactory_ScalarDelete)},
+    {EXE_ROW(fn::scene::ModelFactory_ScalarDelete), "lanec_scene", "ModelFactory_ScalarDelete", GAME_MEMBER(ModelFactory_ScalarDelete)},
 };
 const bool installed = install(rows);
 }  // namespace

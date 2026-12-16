@@ -6,7 +6,7 @@
 namespace game::xscriptbcf3c0_lc3 {
 
 namespace exe {
-inline s32 scan_tree(Word self, Word eax_, Word a1) { return callWith<s32>(0xBCE180, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
-inline s32 function_BCF1C0(Word esi_, Word a1) { return callWith<s32>(0xBCF1C0, {{&Cpu::esi, esi_}}, {a1}); }
+inline s32 scan_tree(Word self, Word eax_, Word a1) { return callWith<s32>(game::exe::fn::other::scan_tree, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
+inline s32 function_BCF1C0(Word esi_, Word a1) { return callWith<s32>(game::exe::fn::script::fn_BCF1C0, {{&Cpu::esi, esi_}}, {a1}); }
 }
 }

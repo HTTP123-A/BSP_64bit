@@ -179,20 +179,20 @@ void __fastcall dogfightRule(DogfightTask* task, int, float) {
 // ---- installing
 #define ROW(VA, FUNCTION, BYTES, GROUP, CALLS) {VA, #FUNCTION, reinterpret_cast<const void*>(&FUNCTION), BYTES, &GROUP, &CALLS}
 const Row kRows[] = {
-    ROW(0x41BC20, terrainHeight, 8, g_avoid, g_terrainCalls),
-    ROW(0x417FA0, cellAt, 12, g_avoid, g_cellCalls),
-    ROW(0x419FC0, distanceToCoast, 4, g_avoid, g_coastCalls),
-    ROW(0x4158E0, firstCoastHit, 12, g_avoid, g_hitCalls),
-    ROW(0x415970, limitTurn, 16, g_avoid, g_turnCalls),
-    ROW(0x415D70, turnRoom, 24, g_avoid, g_roomCalls),
-    ROW(0x416B50, isInside, 4, g_avoid, g_insideCalls),
-    ROW(0x416F30, nearestBoundary, 20, g_avoid, g_boundaryCalls),
-    ROW(0x4171F0, distanceToWay, 8, g_avoid, g_wayCalls),
-    ROW(0x41AEA0, zoneSide, 12, g_avoid, g_sideCalls),
-    ROW(0x41B290, slideAlong, 12, g_avoid, g_slideCalls),
-    ROW(0x9CC690, strafeRule, 4, g_pilot, g_strafeCalls),
-    ROW(0x7B7050, rocketRule, 4, g_pilot, g_rocketCalls),
-    ROW(0x9AAFA0, dogfightRule, 4, g_pilot, g_dogfightCalls),
+    ROW(::game::exe::fn::planes::groundForPilots, terrainHeight, 8, g_avoid, g_terrainCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZoneLayer_WorldToCell, cellAt, 12, g_avoid, g_cellCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZoneSegmentList_PointDistance, distanceToCoast, 4, g_avoid, g_coastCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZoneSegmentList_NearestHit, firstCoastHit, 12, g_avoid, g_hitCalls),
+    ROW(::game::exe::fn::shipAi::refreshZones, limitTurn, 16, g_avoid, g_turnCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_SelectedEndpointClearance_00415D70, turnRoom, 24, g_avoid, g_roomCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_ContainsPoint, isInside, 4, g_avoid, g_insideCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_ClosestOffsetBoundaryPoint, nearestBoundary, 20, g_avoid, g_boundaryCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_MinSegmentBoundaryDistance, distanceToWay, 8, g_avoid, g_wayCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_DistanceAndBoundaryDirection, zoneSide, 12, g_avoid, g_sideCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_SlackTangent, slideAlong, 12, g_avoid, g_slideCalls),
+    ROW(::game::exe::fn::ai::BSP_BotTaskStrafe_StateRule, strafeRule, 4, g_pilot, g_strafeCalls),
+    ROW(::game::exe::fn::weapons::BSP_BotTaskRocket_Rule, rocketRule, 4, g_pilot, g_rocketCalls),
+    ROW(::game::exe::fn::ai::BSP_BotTaskDogfight_UpdateTransitions_Provisiona, dogfightRule, 4, g_pilot, g_dogfightCalls),
 };
 template <class F> void forEachRow(F f) {
     for (const Row& r : kRows) f(r);

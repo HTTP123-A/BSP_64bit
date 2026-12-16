@@ -6,7 +6,7 @@
 namespace game::xscenece0e20_lc3 {
 
 namespace exe {
-inline s32 NativeNodePool_Destroy(Word self) { return call<s32>(0xB6E3D0, self); }
-inline s32 CameraPool_Destruct(Word self) { return call<s32>(0xB71120, self); }
+inline s32 NativeNodePool_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_NativeNodePool_Destroy, self); }
+inline s32 CameraPool_Destruct(Word self) { return call<s32>(game::exe::fn::camera::BSP_CameraPool_Destruct, self); }
 }
 }

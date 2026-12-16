@@ -195,9 +195,9 @@ u32 frameclock_init_bedbd0(E& e, u32 s) {
 // rebuilt (same as scene_lod HOOK_NOTES): the base ctor 0xBEDE00 stays in the exe.
 template <class E>
 u32 frameclock_construct_bedfb0(E& e, u32 s) {
-    call_v(e, 0xBEDE00, s, {});
+    call_v(e, ::game::exe::fn::app::BSP_FrameClockBase_Construct, s, {});
     e.w32(s + 4, 0);
-    e.w32(s, 0xD68D50);
+    e.w32(s, ::game::exe::var::rdata::rdata_D68D50);
     static const u8 zero[] = {0x08, 0x0C, 0x10, 0x14, 0x1C};
     for (u8 o : zero) e.w32(s + o, 0);
     e.w32(s + 0x18, 1);

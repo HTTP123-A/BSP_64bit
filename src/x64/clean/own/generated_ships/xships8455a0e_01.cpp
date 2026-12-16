@@ -66,9 +66,9 @@ s32 function_8459C0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x8455A0, "auto_ships", "Shipyard_ClearObservedUnitRecords", GAME_MEMBER(Shipyard_ClearObservedUnitRecords)},
-    {0x8457E0, "auto_ships", "Shipyard_ConsumeStock", GAME_MEMBER(Shipyard_ConsumeStock)},
-    {0x8459C0, "auto_ships", "function_8459C0", GAME_MEMBER(function_8459C0)},
+    {EXE_ROW(fn::ships::Shipyard_ClearObservedUnitRecords), "auto_ships", "Shipyard_ClearObservedUnitRecords", GAME_MEMBER(Shipyard_ClearObservedUnitRecords)},
+    {EXE_ROW(fn::shipyard::consumeStock), "auto_ships", "Shipyard_ConsumeStock", GAME_MEMBER(Shipyard_ConsumeStock)},
+    {EXE_ROW(fn::ships::fn_8459C0), "auto_ships", "function_8459C0", GAME_MEMBER(function_8459C0)},
 };
 extern "C" const x32::Fn k3a_008459C0 = GAME_MEMBER(function_8459C0); extern "C" void k3_008459C0(x32::Cpu& c) { k3a_008459C0(c); }   // K3 direct target
 const bool installed = install(rows);

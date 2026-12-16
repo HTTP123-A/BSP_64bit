@@ -17,7 +17,7 @@ void enter_65DAD6(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x65DAD6, "auto_mixed", "sub_65DAD6", enter_65DAD6},
+    {s32(game::exe::fn::shared::fn_65DAD6), "auto_mixed", "sub_65DAD6", enter_65DAD6},
 };
 const bool installed = install(rows);
 }  // namespace

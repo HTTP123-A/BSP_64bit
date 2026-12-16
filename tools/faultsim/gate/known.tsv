@@ -1,1 +1,15 @@
 # known.tsv - rows of the U3 sweep that are diff/crash/abi and understood (address<TAB>why). The gate fails on any other.
+00B007F0	endSprite (own/effects/particle_states.cpp endPicture): the exe also does sub [0xF8D388],1 (live sprite count); the only other reference is add [0xF8D388],1 at 0xB094C5, nothing reads it (raw scan of the exe 16.12). Waived by fault sim 16.12 (B10.23 replay c2008).
+00B6FE50	setClearColour (own/camera_input/camera_node.cpp): void row; the exe leaves the colour in eax (mov eax,[esp+4]), C++ leaves eax undefined. Only a diff if a caller reads eax after the call (none known). Waived 16.12 (B10.23 replay c2387).
+00BD1120	shared_memory take: judge glue - the pool accounting hook sits in this row's own C++ body (take/put), the exe side of the row itself is not counted. Pool behaviour is checked through every row that uses the pool.
+00BD1510	shared_memory put: judge glue, same as 00BD1120.
+mod:no_online_block	ON PURPOSE (src/x64/clean/own/no_online.cpp, switches no_statistics / no_xlive_pipe): the publisher's online statistics (iostdnet/iometrics 0xA4D610..0xA5DE34) and the static xlive.lib pipe (..0xA607D0) answer "not signed in, nothing to send" where the game enters them; the exe's own code would start the library / pipe. The judge runs these rows as left_out (ends the case), so every one is a diff by construction (515 rows in gate_0dad3932e). Verified 16.12 by fault sim.
+0080CA60	lane C ai row (lanec_ai): the exe copies a stack local nobody sets (garbage in the exe), our C++ zeroes it -> diff on a value that has no meaning. Waived by the coordinator 16.12.
+008386F0	artifact: denormal vs 0 (x87 result below float range) (weapon_accuracy; triaged 16.12 agent 4 on B10.28 judge_o7, faultsim_data/B10.25/true_list_1612.tsv)
+00860AD0	artifact: float 1-2 ULP (tolerance rule 11/12) (render_debug_lines; triaged 16.12 agent 4 on B10.28 judge_o7, faultsim_data/B10.25/true_list_1612.tsv)
+008726C0	artifact: both sides uninitialized (exe stack fill EE, C++ -ftrivial-auto-var-init FE) (effect_cpp; triaged 16.12 agent 4 on B10.28 judge_o7, faultsim_data/B10.25/true_list_1612.tsv)
+00A96F40	artifact: both sides uninitialized (exe stack fill EE, C++ -ftrivial-auto-var-init FE) (gui_cpp; triaged 16.12 agent 4 on B10.28 judge_o7, faultsim_data/B10.25/true_list_1612.tsv)
+00B70200	artifact: float 1-2 ULP (tolerance rule 11/12) (scene_camera; triaged 16.12 agent 4 on B10.28 judge_o7, faultsim_data/B10.25/true_list_1612.tsv)
+00ADB3A0	artifact: denormal vs 0 (x87 result below float range) (scene_terrain; triaged 16.12 agent 4 on B10.28 judge_o7, faultsim_data/B10.25/true_list_1612.tsv)
+004D80D0	artifact: give-back size 0x7FFFFFFF (CRT hook size of a captured block, judge glue) (auto_mission; U5 capture replay, triaged 16.12 agent 4)
+00ABC920	artifact: give-back size 0x7FFFFFFF (CRT hook size of a captured block, judge glue) (menu_shapes; U5 capture replay, triaged 16.12 agent 4)

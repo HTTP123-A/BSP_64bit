@@ -57,8 +57,8 @@ void MissionScoring_RecordRepairCompleted(MissionScoring* self, UnitInstance* un
 }
 
 x32::Rep rows[] = {
-    {0x90F1A0, "auto_ships", "MissionScoring_AddSlotShipScore", GAME_MEMBER(MissionScoring_AddSlotShipScore)},
-    {0x914100, "auto_ships", "MissionScoring_RecordRepairCompleted", GAME_MEMBER(MissionScoring_RecordRepairCompleted)},
+    {EXE_ROW(fn::missionScoring::addSlotShipScore), "auto_ships", "MissionScoring_AddSlotShipScore", GAME_MEMBER(MissionScoring_AddSlotShipScore)},
+    {EXE_ROW(fn::events::countRepair), "auto_ships", "MissionScoring_RecordRepairCompleted", GAME_MEMBER(MissionScoring_RecordRepairCompleted)},
 };
 extern "C" const x32::Fn k3a_00914100 = GAME_MEMBER(MissionScoring_RecordRepairCompleted); extern "C" void k3_00914100(x32::Cpu& c) { k3a_00914100(c); }   // K3 direct target
 const bool installed = install(rows);

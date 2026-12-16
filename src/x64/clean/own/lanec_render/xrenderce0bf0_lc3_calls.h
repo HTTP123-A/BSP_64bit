@@ -6,7 +6,7 @@
 namespace game::xrenderce0bf0_lc3 {
 
 namespace exe {
-inline s32 NativeMaterialPool_Destroy(Word self) { return call<s32>(0xB180D0, self); }
-inline s32 NativeMaterialParameterPool_Destroy(Word self) { return call<s32>(0xB18470, self); }
+inline s32 NativeMaterialPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_NativeMaterialPool_Destroy, self); }
+inline s32 NativeMaterialParameterPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_NativeMaterialParameterPool_Destroy, self); }
 }
 }

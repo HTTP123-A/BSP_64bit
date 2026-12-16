@@ -14,7 +14,7 @@ u8 MultiMenu_ApplyPendingInterface(MultiMenu* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x687800, "auto_network", "MultiMenu_ApplyPendingInterface", GAME_MEMBER(MultiMenu_ApplyPendingInterface)},
+    {EXE_ROW(fn::network::MultiMenu_ApplyPendingInterface), "auto_network", "MultiMenu_ApplyPendingInterface", GAME_MEMBER(MultiMenu_ApplyPendingInterface)},
 };
 const bool installed = install(rows);
 }  // namespace

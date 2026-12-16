@@ -6,8 +6,8 @@
 namespace game::xnetworka427d0e {
 
 namespace exe {
-inline s32 XLiveVoice_RemoveRemoteTalker(Word self, Word a1, Word a2) { return call<s32>(0xA49680, self, {a1, a2}); }
-inline s32 XLiveVoice_SetTalkerMuteListFlag(Word self, Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(0xA49780, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
-inline s32 XLiveVoice_IsRemoteTalking(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xA49840, self, {a1, a2, a3}); }
+inline s32 XLiveVoice_RemoveRemoteTalker(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::sound::BSP_XLiveVoice_RemoveRemoteTalker, self, {a1, a2}); }
+inline s32 XLiveVoice_SetTalkerMuteListFlag(Word self, Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::sound::BSP_XLiveVoice_SetTalkerMuteListFlag, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
+inline s32 XLiveVoice_IsRemoteTalking(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::sound::BSP_XLiveVoice_IsRemoteTalking, self, {a1, a2, a3}); }
 }
 }

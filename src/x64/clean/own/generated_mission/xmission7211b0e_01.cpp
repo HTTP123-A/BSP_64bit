@@ -250,7 +250,7 @@ void MissionCountdown_Stop(MissionCountdown* self, float* to) {
     self->field_3C = 0;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     auto* luaVariantVector_54 = self->luaVariantVector_54.get();
     if (luaVariantVector_54) {
         exe::LuaVariantVector_Resize(luaVariantVector_54, 0);
@@ -261,18 +261,18 @@ void MissionCountdown_Stop(MissionCountdown* self, float* to) {
 }
 
 x32::Rep rows[] = {
-    {0x7211B0, "auto_mission", "CommandTargetDescriptor_Read", GAME_MEMBER(CommandTargetDescriptor_Read)},
-    {0x721280, "auto_mission", "CommandControllerStateMessage_Build", GAME_MEMBER(CommandControllerStateMessage_Build)},
-    {0x7212E0, "auto_mission", "CommandControllerStateMessage_WriteBody", GAME_MEMBER(CommandControllerStateMessage_WriteBody)},
-    {0x721340, "auto_mission", "CommandControllerStateMessage_ReadBody", GAME_MEMBER(CommandControllerStateMessage_ReadBody)},
-    {0x7216D0, "auto_mission", "GameUnitMessage_CommandFromOrdinal", GAME_MEMBER(GameUnitMessage_CommandFromOrdinal)},
-    {0x721760, "auto_mission", "CommandRecord_Build", GAME_MEMBER(CommandRecord_Build)},
-    {0x7217C0, "auto_mission", "CommandTargetDescriptor_ToTarget", GAME_MEMBER(CommandTargetDescriptor_ToTarget)},
-    {0x721890, "auto_mission", "CommandControllerStateMessage_Apply_721890", GAME_MEMBER(CommandControllerStateMessage_Apply_721890)},
-    {0x721970, "auto_mission", "CommandControllerStateMessage_Apply_721970", GAME_MEMBER(CommandControllerStateMessage_Apply_721970)},
-    {0x7219C0, "auto_mission", "CommandControllerSnapshotMessage_Apply", GAME_MEMBER(CommandControllerSnapshotMessage_Apply)},
-    {0x730B50, "auto_mission", "ShotCommandBase_StoreVtable", GAME_MEMBER(ShotCommandBase_StoreVtable)},
-    {0x7340A0, "auto_mission", "MissionCountdown_Stop", GAME_MEMBER(MissionCountdown_Stop)},
+    {EXE_ROW(fn::ai::BSP_CommandTargetDescriptor_Read), "auto_mission", "CommandTargetDescriptor_Read", GAME_MEMBER(CommandTargetDescriptor_Read)},
+    {EXE_ROW(fn::director::buildBase), "auto_mission", "CommandControllerStateMessage_Build", GAME_MEMBER(CommandControllerStateMessage_Build)},
+    {EXE_ROW(fn::other::BSP_CommandControllerStateMessage_WriteBody), "auto_mission", "CommandControllerStateMessage_WriteBody", GAME_MEMBER(CommandControllerStateMessage_WriteBody)},
+    {EXE_ROW(fn::other::BSP_CommandControllerStateMessage_ReadBody), "auto_mission", "CommandControllerStateMessage_ReadBody", GAME_MEMBER(CommandControllerStateMessage_ReadBody)},
+    {EXE_ROW(fn::other::BSP_GameUnitMessage_CommandFromOrdinal), "auto_mission", "GameUnitMessage_CommandFromOrdinal", GAME_MEMBER(GameUnitMessage_CommandFromOrdinal)},
+    {EXE_ROW(fn::other::BSP_CommandRecord_Build), "auto_mission", "CommandRecord_Build", GAME_MEMBER(CommandRecord_Build)},
+    {EXE_ROW(fn::ai::BSP_CommandTargetDescriptor_ToTarget), "auto_mission", "CommandTargetDescriptor_ToTarget", GAME_MEMBER(CommandTargetDescriptor_ToTarget)},
+    {EXE_ROW(fn::director::applyBase), "auto_mission", "CommandControllerStateMessage_Apply_721890", GAME_MEMBER(CommandControllerStateMessage_Apply_721890)},
+    {EXE_ROW(fn::mission::CommandControllerStateMessage_Apply_721970), "auto_mission", "CommandControllerStateMessage_Apply_721970", GAME_MEMBER(CommandControllerStateMessage_Apply_721970)},
+    {EXE_ROW(fn::mission::CommandControllerSnapshotMessage_Apply), "auto_mission", "CommandControllerSnapshotMessage_Apply", GAME_MEMBER(CommandControllerSnapshotMessage_Apply)},
+    {EXE_ROW(fn::mission::ShotCommandBase_StoreVtable), "auto_mission", "ShotCommandBase_StoreVtable", GAME_MEMBER(ShotCommandBase_StoreVtable)},
+    {EXE_ROW(fn::missionCountdown::stop), "auto_mission", "MissionCountdown_Stop", GAME_MEMBER(MissionCountdown_Stop)},
 };
 extern "C" const x32::Fn k3a_007211B0 = GAME_MEMBER(CommandTargetDescriptor_Read); extern "C" void k3_007211B0(x32::Cpu& c) { k3a_007211B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00721280 = GAME_MEMBER(CommandControllerStateMessage_Build); extern "C" void k3_00721280(x32::Cpu& c) { k3a_00721280(c); }   // K3 direct target

@@ -229,5 +229,4 @@ inline Point directionTo(float heading) { return {std::sin(heading), std::cos(he
 inline void setDepthLevel(Submarine* submarine, s32 level) { callVia<u32>(k3_008528B0, ::game::exe::fn::shipAi::setDepthLevel, submarine, {level}); }
 inline float speedAhead(const Ship* ship) { return callFloat(::game::exe::fn::body::axisSpeed, ship->controller); }                            // metres per second, below 0 = astern
 inline void playWarning(u32 function, const Ship* ship) { call(function, global<Ref<void>>(::game::exe::var::missionEvents), {ship}); }
-constexpr u32 kTorpedoWarning = ::game::exe::fn::shipAi::torpedoWarning, kCollisionWarning = ::game::exe::fn::shipAi::collisionWarning;
 }  // namespace game::ai

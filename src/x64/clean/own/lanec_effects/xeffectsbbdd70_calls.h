@@ -4,7 +4,7 @@
 #include "xeffectsbbdd70_types.h"
 
 namespace game::xeffectsbbdd70 {
-inline s32& g_1090910 = global<s32>(0x1090910);
+inline s32& g_1090910 = global<s32>(game::exe::var::data::data_1090910);
 namespace exe {
 
 }

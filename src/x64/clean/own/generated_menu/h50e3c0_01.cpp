@@ -41,7 +41,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
     stringVector.field_6C = -1;
     exe::NativeString_Resize(&stringVector.field_74, 0, 0);
     SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(at<s32>(&stringVector.field_74, 4));
-    if (sizedStoragePool) std::memcpy(sizedStoragePool, pointer<void>(0xCE3A0Cu), u32(at<s32>(&stringVector.field_74, 0)));
+    if (sizedStoragePool) std::memcpy(sizedStoragePool, pointer<void>(game::exe::var::strings::empty), u32(at<s32>(&stringVector.field_74, 0)));
     stringVector.field_4.address = 0;
     stringVector.field_8.address = 0;
     stringVector.field_C = 0;
@@ -157,7 +157,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
                 child_42 = stringVector.field_4.get();
             }
             s32 value6 = at<s32>(child_42, value3 * 8 + 4);
-            if (value6 == 0) value6 = 0xe18d78;
+            if (value6 == 0) value6 = game::exe::var::data::emptyText;
             exe::LuaObject_Assign(&stringVector.field_94, exe::LuaObject_GetByIndex(&stringVector.field_CC, &stringVector.field_A8, exe::function_BF8417(value6)));
             exe::LuaObject_Destruct(&stringVector.field_A8);
             const s32 string = exe::LuaObject_GetString(exe::LuaObject_GetByName(&stringVector.field_94, &stringVector.field_E8, kText_Type));
@@ -210,7 +210,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
                 child_43 = stringVector.field_4.get();
             }
             s32 value9 = at<s32>(child_43, value3 * 8 + 4);
-            if (value9 == 0) value9 = 0xe18d78;
+            if (value9 == 0) value9 = game::exe::var::data::emptyText;
             const s32 result = exe::function_BF8417(value9);
             auto* child_44 = stringVector.field_4.get();
             auto* child_8 = stringVector.field_8.get();
@@ -261,7 +261,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
         at<s32>(&stringVector.field_24, 4) = addressOf(child_45);
         auto* object2 = as<Object_9>(advance(child_45, at<s32>(&stringVector.field_18, 0) * 8));
         s32 value_42 = object2->field_4;
-        if (value_42 == 0) value_42 = 0xe18d78;
+        if (value_42 == 0) value_42 = game::exe::var::data::emptyText;
         const s32 result2 = exe::function_BF8417(value_42);
         auto* tacticalLibraryScreen_20 = stringVector.tacticalLibraryScreen_20.get();
         at<s32>(&stringVector.field_10, 0) = result2;
@@ -386,7 +386,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
 }
 
 x32::Rep rows[] = {
-    {0x50E3C0, "auto_menu", "TacticalLibraryScreen_OpenEntryAsUnlocks", GAME_MEMBER(TacticalLibraryScreen_OpenEntryAsUnlocks)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_OpenEntryAsUnlocks), "auto_menu", "TacticalLibraryScreen_OpenEntryAsUnlocks", GAME_MEMBER(TacticalLibraryScreen_OpenEntryAsUnlocks)},
 };
 extern "C" const x32::Fn k3a_0050E3C0 = GAME_MEMBER(TacticalLibraryScreen_OpenEntryAsUnlocks); extern "C" void k3_0050E3C0(x32::Cpu& c) { k3a_0050E3C0(c); }   // K3 direct target
 const bool installed = install(rows);

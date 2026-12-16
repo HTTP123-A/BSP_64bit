@@ -51,7 +51,7 @@ void leaveLandingPlace(const u8* place) {                                    // 
 }
 void isWrecked(LandingShip* ship) {
     if (ship->landingPlace) thiscall<void, ::game::exe::fn::ship::isWrecked>(ship->landingPlace.get());
-    thiscall<void, ::game::exe::fn::landingShip::wreck>(ship);
+    thiscall<void, ::game::exe::fn::unitInstance::onWrecked>(ship);
 }
 
 // ---- on the beach

@@ -4,7 +4,7 @@
 namespace game::h8023b0 {
 namespace {
 // 8023B0
-constexpr u32 kPool = 0xF87478, kLightning = 0x10909B4;
+constexpr u32 kPool = game::exe::var::data::data_F87478, kLightning = game::exe::var::ocean::lightning;
 enum DeviceFunction { kGetDeclaration = 14, kGetLayout = 16, kMakeVertexBuffer = 23, kMakeIndexBuffer = 24, kGetTexture = 25 };
 enum VertexBufferFunction { kLockVertices = 4, kUnlockVertices = 5 };
 enum IndexBufferFunction { kLockIndices = 3, kUnlockIndices = 4 };
@@ -188,7 +188,7 @@ RainModel* RainEmitter_Build(const RainParameters* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8023B0, "auto_effects", "RainEmitter_Build", GAME_MEMBER(RainEmitter_Build)},
+    {EXE_ROW(fn::effects::BSP_RainEmitter_Build), "auto_effects", "RainEmitter_Build", GAME_MEMBER(RainEmitter_Build)},
 };
 const bool installed = install(rows);
 }  // namespace

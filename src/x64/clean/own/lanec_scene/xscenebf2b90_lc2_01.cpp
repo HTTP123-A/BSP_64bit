@@ -20,7 +20,7 @@ void ErrorReporter_Destroy(ErrorReporter* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBF2B90, "lanec_scene", "ErrorReporter_Destroy", GAME_MEMBER(ErrorReporter_Destroy)},
+    {EXE_ROW(fn::scene::ErrorReporter_Destroy), "lanec_scene", "ErrorReporter_Destroy", GAME_MEMBER(ErrorReporter_Destroy)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -16,7 +16,7 @@ void PartShape_CopyLocalBounds(PartShape* self, Vec3* minimum, Vec3* maximum) {
 }
 
 x32::Rep rows[] = {
-    {0x723170, "auto_ships", "PartShape_CopyLocalBounds", GAME_MEMBER(PartShape_CopyLocalBounds)},
+    {EXE_ROW(fn::other::BSP_PartShape_CopyLocalBounds), "auto_ships", "PartShape_CopyLocalBounds", GAME_MEMBER(PartShape_CopyLocalBounds)},
 };
 extern "C" const x32::Fn k3a_00723170 = GAME_MEMBER(PartShape_CopyLocalBounds); extern "C" void k3_00723170(x32::Cpu& c) { k3a_00723170(c); }   // K3 direct target
 const bool installed = install(rows);

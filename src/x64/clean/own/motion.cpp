@@ -8,6 +8,7 @@
 #include "gen_src/modules/physics/hook/shipphys.h"
 #include <atomic>
 #include <vector>
+#include "exe/addresses.h"
 namespace {
 using x32::Cpu; using x32::u32; using x32::u8; using plaw::M; using x64::Keep;
 // the translated original, with a reason in the log (40 lines in all)
@@ -27,16 +28,16 @@ template <u32 VA> void ship(Cpu& c) {
     static const struct Const { shk::Tuning t; bool subFade = false, heel2; Const() { memset(&t, 0, sizeof t); slaw::GatherConstants(t); heel2 = ultra::shipphys::HeelLaw(t.heel, subFade); x32::glog("motion: ships on, heel %s", heel2 ? "HEEL2" : t.patch.heel ? "of the exe file" : "none"); } } k;
     if (slaw::ForceOf(ctrl) != VA) return old_way(c, VA, "called for another kind of ship");
     shk::Tuning t = k.t; slaw::GatherTuning(t);
-    slaw::Heel h{}; if (k.heel2) { h.on = true; h.subFade = k.subFade; h.state = ultra::shipphys::HeelOf(&M<u8>(ctrl), &M<u8>(M<u32>(ctrl + 0x1C)), h.unitType); h.step = M<u32>(0xF876B0); }
+    slaw::Heel h{}; if (k.heel2) { h.on = true; h.subFade = k.subFade; h.state = ultra::shipphys::HeelOf(&M<u8>(ctrl), &M<u8>(M<u32>(ctrl + 0x1C)), h.unitType); h.step = M<u32>(::game::exe::var::stepNumber); }
     shk::Rec r; float pool[shk::kElem * shk::kElemF + shk::kLeak * shk::kLeakF]; const Keep keep(c, 4);
     if (const char* no = slaw::Gather(r, pool, ctrl, dt, 0.0f, false, pc, t, h, nullptr)) { c.ecx = keep.cx; c.edx = keep.dx; return old_way(c, VA, no); }
     const shk::Rec in = r; shk::Compute(r, t, pool); slaw::Apply(in, r.s, pool + shk::kElemF * r.n, ctrl, h.state);
 }
 // ---- planes: flight law, void thiscall(controller, float step, float a1, float a2, vector* or 0)
 void plane(Cpu& c) {
-    const u32 ctl = c.ecx, pc = plaw::PcFlag(); if (pc == ~0u) return old_way(c, 0x7DB680, kPrecision);
+    const u32 ctl = c.ecx, pc = plaw::PcFlag(); if (pc == ~0u) return old_way(c, ::game::exe::fn::planes::coreLaw, kPrecision);
     const Keep keep(c, 16); plk::Tuning t; plk::Rec r; plaw::GatherTuning(t);
-    plaw::Gather(r, ctl, arg(c, 0), arg(c, 1), arg(c, 2), x32::m32(c.esp + 16), M<u8>(0x7DBE34) == 0xE9, pc);   // patch CEILJET of the exe file
+    plaw::Gather(r, ctl, arg(c, 0), arg(c, 1), arg(c, 2), x32::m32(c.esp + 16), M<u8>(::game::exe::fn::motion::back) == 0xE9, pc);   // patch CEILJET of the exe file
     const plk::Rec before = r; plk::Compute(r, t); plaw::Apply(r, before, ctl);
 }
 // ---- bodies: own/physics/integrate.cpp (0xC41550 speeds, 0xC5B1B0 positions, both precisions; same switch motion_bodies)
@@ -44,8 +45,8 @@ void put(u32 a, const void* s, size_t n) { memcpy(x32::gp(a), s, n); }
 // ---- do two convex shapes touch, and where: bool 0xC53010(solver, contact, shape A), ecx = pose of A, eax = pose of B, edx = shape B; pops 12
 const char* shape(gjk::Shape& s, u32 at) {
     switch (M<u32>(M<u32>(at) + 0xC)) {                                    // its support function says what it is
-    case 0xC38970: s.kind = gjk::kSphere; break; case 0xC38470: s.kind = gjk::kBox; break; case 0xC38810: s.kind = gjk::kCylinder; break;
-    case 0x405D80: s.kind = gjk::kTriangle; break; case 0xC385B0: s.kind = gjk::kHull; break; default: return "a kind of shape this code does not know"; }
+    case ::game::exe::fn::motion::shapeCall: s.kind = gjk::kSphere; break; case ::game::exe::fn::motion::shapeCall2: s.kind = gjk::kBox; break; case ::game::exe::fn::motion::shapeCall3: s.kind = gjk::kCylinder; break;
+    case ::game::exe::fn::dyn::triangleShapeVslot3: s.kind = gjk::kTriangle; break; case ::game::exe::fn::dyn::convexMeshShapeSupportPointF64Interface: s.kind = gjk::kHull; break; default: return "a kind of shape this code does not know"; }
     const u32 body = M<u32>(at + 4); if (!body) return "a shape without a body";
     plaw::Read(s.lo, at + 0xC, 24); plaw::Read(s.local, at + 0x34); plaw::Read(s.body, body + 8);
     if (s.kind == gjk::kHull) { const u32 h = M<u32>(at + 0x210); s.hull = {x32::gp<const gjk::HullVertex>(M<u32>(h)), x32::gp<const uint16_t>(M<u32>(h + 0xC)), x32::gp<const int16_t>(h + 0x4A)}; }
@@ -54,9 +55,9 @@ const char* shape(gjk::Shape& s, u32 at) {
 }
 void touch(Cpu& c) {
     const u32 pc = plaw::PcFlag(), contact = x32::m32(c.esp + 8); gjk::Shape a, b; const char* no = pc == ~0u ? kPrecision : shape(a, x32::m32(c.esp + 12)); if (!no) no = shape(b, c.edx);
-    if (no) return old_way(c, 0xC53010, no);
+    if (no) return old_way(c, ::game::exe::fn::dyn::generalConvexIntersectComposed, no);
     float pa[12], pb[12]; plaw::Read(pa, c.ecx); plaw::Read(pb, c.eax); gjk::Contact r;
-    const bool hit = gjk::Intersect(pc ? 24 : 53, a, pa, b, pb, M<const gjk::Directions>(0x109EA50), r);
+    const bool hit = gjk::Intersect(pc ? 24 : 53, a, pa, b, pb, M<const gjk::Directions>(::game::exe::var::motion::directions), r);
     if (hit) { M<u32>(contact) = 1; put(contact + 4, &r, sizeof r); }
     c.eax = hit; c.esp += 16;
 }

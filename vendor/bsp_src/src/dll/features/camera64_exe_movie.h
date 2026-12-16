@@ -108,7 +108,7 @@ template <class Runner> void PlaceFollow(Runner& run, u32 mod, float elapsed, fl
     M<float>(mod + 0xC) = c.last; M<float>(key + 0xCC) = c.smooth;
     if (!c.run) return;
     Store(&c, &before, other, kFollow);
-    if (c.gunShake) This<void>(0x7C7800, parent, other);
+    if (c.gunShake) This<void>(int(::game::exe::fn::weapons::BSP_Plane_SyncCockpitCameraGunShake), parent, other);
     VCall<void>(other, 0xDC, c.dt);
     cam64::FollowPose p;
     cam64::FollowPoseIn pin;
@@ -180,7 +180,7 @@ template <class Runner> void SamplePath(Runner& run, u32 path, u32 kind, float t
 
 // ---- 790390
 template <class Runner> void StepFixedDriver(Runner& run, u32 cam) {
-    const u32 game = M<u32>(0xE188A8), element = cam + 0x170;
+    const u32 game = M<u32>(int(::game::exe::var::theGame)), element = cam + 0x170;
     cam64::FixedDriver c;
     cam64::Published none;
     c.owed = M<float>(cam + 0x53C);
@@ -221,7 +221,7 @@ public:
         if (IsKind(parent, 0x20)) { bone = M<u32>(parent + 0x3CC); if (!bone) bone = M<u32>(parent + 0x3C8); }
         in.hasBone = bone != 0;
         if (!bone) return;
-        if (!(M<u8>(bone + 0x5C) & 2)) This<void>(0xB6DB70, bone);            // the bone's own lazy pose
+        if (!(M<u8>(bone + 0x5C) & 2)) This<void>(int(::game::exe::fn::node::refreshWorld), bone);            // the bone's own lazy pose
         in.bone = M<cam64::Mat4>(bone + 0xF0);
     }
     void KeepKey(u32 track, u32 i, const MovieKey& k) const { MovieKey was; const u32 key = KeyId(track, i); Load(&was, key, kMovieKey); Store(&k, &was, key, kMovieKey); }
@@ -231,23 +231,23 @@ public:
     void BeginModifier(u32 track, u32 i, float offset) const { VCall<void>(Modifier(track, i), 0x18, cam_, offset); }
     void StepModifier(u32 track, u32 i, float elapsed) {
         const u32 m = Modifier(track, i);
-        if (M<u32>(M<u32>(m) + 8) == 0x7A0340) StepStick(run_, m, elapsed, cam_ + 0x394);
+        if (M<u32>(M<u32>(m) + 8) == ::game::exe::fn::camera_and_input::OrbitInputModifier_Step) StepStick(run_, m, elapsed, cam_ + 0x394);
         else VCall<void>(m, 8, elapsed, cam_ + 0x394);
     }
     void PlaceModifier(u32 track, u32 i, float elapsed, float offset) {
         const u32 m = Modifier(track, i);
-        if (M<u32>(M<u32>(m) + 0xC) == 0x795EE0) PlaceFollow(run_, m, elapsed, offset);
+        if (M<u32>(M<u32>(m) + 0xC) == ::game::exe::fn::camera_and_input::GameCameraModifier_Evaluate) PlaceFollow(run_, m, elapsed, offset);
         else VCall<void>(m, 0xC, elapsed, cam_ + 0x394, offset);
     }
     void DropModifier(u32 m) const { VCall<void>(m, 0, 1u); }
     void ResetModifier(u32 m) const { VCall<void>(m, 0x2C); }
-    void KeyEnded(u32 track, u32 i) { This<void>(0x887E50, M<u32>(M<u32>(0xE188A8) + 0x1A08), 0u, KeyId(track, i) + 0xFC, 0u, 0u, 0xFFFFFFFFu); }
+    void KeyEnded(u32 track, u32 i) { This<void>(int(::game::exe::fn::menu::callLua), M<u32>(M<u32>(int(::game::exe::var::theGame)) + 0x1A08), 0u, KeyId(track, i) + 0xFC, 0u, 0u, 0xFFFFFFFFu); }
 
     void LoadMovie(Movie& c, cam64::MovieIn& in) {
         Load(static_cast<Mover*>(&c), cam_, kMover); Load(&c, cam_, kMovie);
         was_ = c;
         ReadMoment(in, cam_, dt_);
-        const u32 game = M<u32>(0xE188A8), inputs = M<u32>(reinterpret_cast<u32(__cdecl*)()>(0x4BEC00)() + 4);
+        const u32 game = M<u32>(int(::game::exe::var::theGame)), inputs = M<u32>(reinterpret_cast<u32(__cdecl*)()>(0x4BEC00)() + 4);
         in.running = M<u8>(cam_ + 0x391);
         in.hasKeys = M<u32>(cam_ + 0x508) && M<u32>(cam_ + 0x484);
         in.hasCurrent = M<u32>(cam_ + 0x514) != 0;
@@ -275,14 +275,14 @@ public:
     }
     void KeepLook() const { M<cam64::Vec3>(cam_ + 0x384) = M<cam64::Vec3>(cam_ + 0x418); }
 
-    bool Pressed(u32 action) const { return This<u8>(0x4C43C0, M<u32>(0xE188A8), action) != 0; }
+    bool Pressed(u32 action) const { return This<u8>(int(::game::exe::fn::input::actionPressed), M<u32>(int(::game::exe::var::theGame)), action) != 0; }
     u32 CurrentKey() const { const u32 k = M<u32>(cam_ + 0x514); u32 i = 0; while (KeyId(cam64::kEyeTrack, i) != k) ++i; return i; }
     void SetCurrent(u32 i) const { M<u32>(cam_ + 0x514) = KeyId(cam64::kEyeTrack, i); }
     void LoadEdit(u32 i, MovieEdit& e, cam64::MovieEditIn& in) {
         const u32 key = KeyId(cam64::kEyeTrack, i), n = Keys(cam64::kEyeTrack), parent = M<u32>(key + 0x1C);
         Load(&e, key, kEditKey); Load(&e, cam_, kEditCam);
         wasEdit_ = e;
-        in.clock = M<float>(M<u32>(0xE188A8) + 0x64C);
+        in.clock = M<float>(M<u32>(int(::game::exe::var::theGame)) + 0x64C);
         in.editTime = M<float>(cam_ + 0x3B4);
         in.up = M<u8>(cam_ + 0x398); in.down = M<u8>(cam_ + 0x39A); in.rewind = Pressed(0x86);
         in.hasBefore = i > 0; in.hasAfter = i + 1 < n;
@@ -337,7 +337,7 @@ template <class Runner> void StepMovieFirst(Runner& run, u32 element, float dt) 
     }
     for (const u32 track : {0x2A4u, 0x328u}) {                                // the running keys tick their modifiers and events (78E630)
         const u32 end = M<u32>(element + track + 0x6C);
-        for (u32 p = M<u32>(end); p != end; p = M<u32>(p)) { const u32 key = M<u32>(p + 8), phase = M<u32>(key + 0xF8); if (phase != cam64::kKeyWaits && phase != cam64::kKeyGone) This<void>(0x78E630, key, dt); }
+        for (u32 p = M<u32>(end); p != end; p = M<u32>(p)) { const u32 key = M<u32>(p + 8), phase = M<u32>(key + 0xF8); if (phase != cam64::kKeyWaits && phase != cam64::kKeyGone) This<void>(int(::game::exe::fn::app::BSP_MovieKeyframe_Tick), key, dt); }
     }
 }
 

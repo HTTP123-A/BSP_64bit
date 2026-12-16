@@ -213,18 +213,18 @@ void enter_A93920(Cpu& c) { enterPrivate(c, 1, [&] { return InputManager_Unregis
 void enter_A93C80(Cpu& c) { enterPrivate(c, 3, [&] { return InputAction_Configure(incoming<InputAction*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0), incomingArgument<Object_14*>(c, 1), incomingArgument<s32>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0xA93750, "auto_camera_and_input", "InputManager_InstallActionBinding", GAME_MEMBER(InputManager_InstallActionBinding)},
-    {0xA937E0, "auto_camera_and_input", "NativeInputBindingVector_Assign", GAME_MEMBER(NativeInputBindingVector_Assign)},
-    {0xA93830, "auto_camera_and_input", "InputManager_AppendDescriptorBinding", GAME_MEMBER(InputManager_AppendDescriptorBinding)},
-    {0xA93880, "auto_camera_and_input", "InputAction_ClearRegistration", GAME_MEMBER(InputAction_ClearRegistration)},
-    {0xA93900, "auto_camera_and_input", "NativeInputBindingVector_CopyConstruct", GAME_MEMBER(NativeInputBindingVector_CopyConstruct)},
-    {0xA93920, "auto_camera_and_input", "InputManager_UnregisterAction", enter_A93920},
-    {0xA93940, "auto_camera_and_input", "NativeInputActionRecord_Construct", GAME_MEMBER(NativeInputActionRecord_Construct)},
-    {0xA939C0, "auto_camera_and_input", "NativeInputActionRecord_Destroy", GAME_MEMBER(NativeInputActionRecord_Destroy)},
-    {0xA93A80, "auto_camera_and_input", "NativeInputActionRecord_CopyConstruct", GAME_MEMBER(NativeInputActionRecord_CopyConstruct)},
-    {0xA93B30, "auto_camera_and_input", "NativeInputActionVector_Reserve", GAME_MEMBER(NativeInputActionVector_Reserve)},
-    {0xA93C10, "auto_camera_and_input", "NativeInputActionVector_Resize", GAME_MEMBER(NativeInputActionVector_Resize)},
-    {0xA93C80, "auto_camera_and_input", "InputAction_Configure", enter_A93C80},
+    {EXE_ROW(fn::planes::BSP_InputManager_InstallActionBinding), "auto_camera_and_input", "InputManager_InstallActionBinding", GAME_MEMBER(InputManager_InstallActionBinding)},
+    {EXE_ROW(fn::camera::BSP_NativeInputBindingVector_Assign), "auto_camera_and_input", "NativeInputBindingVector_Assign", GAME_MEMBER(NativeInputBindingVector_Assign)},
+    {EXE_ROW(fn::camera_and_input::InputManager_AppendDescriptorBinding), "auto_camera_and_input", "InputManager_AppendDescriptorBinding", GAME_MEMBER(InputManager_AppendDescriptorBinding)},
+    {EXE_ROW(fn::camera::BSP_InputAction_ClearRegistration), "auto_camera_and_input", "InputAction_ClearRegistration", GAME_MEMBER(InputAction_ClearRegistration)},
+    {EXE_ROW(fn::camera_and_input::NativeInputBindingVector_CopyConstruct), "auto_camera_and_input", "NativeInputBindingVector_CopyConstruct", GAME_MEMBER(NativeInputBindingVector_CopyConstruct)},
+    {s32(game::exe::fn::camera::BSP_InputManager_UnregisterAction), "auto_camera_and_input", "InputManager_UnregisterAction", enter_A93920},
+    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Construct), "auto_camera_and_input", "NativeInputActionRecord_Construct", GAME_MEMBER(NativeInputActionRecord_Construct)},
+    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Destroy), "auto_camera_and_input", "NativeInputActionRecord_Destroy", GAME_MEMBER(NativeInputActionRecord_Destroy)},
+    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_CopyConstruct), "auto_camera_and_input", "NativeInputActionRecord_CopyConstruct", GAME_MEMBER(NativeInputActionRecord_CopyConstruct)},
+    {EXE_ROW(fn::camera::BSP_NativeInputActionVector_Reserve), "auto_camera_and_input", "NativeInputActionVector_Reserve", GAME_MEMBER(NativeInputActionVector_Reserve)},
+    {EXE_ROW(fn::camera::BSP_NativeInputActionVector_Resize), "auto_camera_and_input", "NativeInputActionVector_Resize", GAME_MEMBER(NativeInputActionVector_Resize)},
+    {s32(game::exe::fn::camera::BSP_InputAction_Configure), "auto_camera_and_input", "InputAction_Configure", enter_A93C80},
 };
 extern "C" const x32::Fn k3a_00A937E0 = GAME_MEMBER(NativeInputBindingVector_Assign); extern "C" void k3_00A937E0(x32::Cpu& c) { k3a_00A937E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93A80 = GAME_MEMBER(NativeInputActionRecord_CopyConstruct); extern "C" void k3_00A93A80(x32::Cpu& c) { k3a_00A93A80(c); }   // K3 direct target

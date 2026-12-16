@@ -113,7 +113,7 @@ void MultiGameLobbyScreen_RefreshPlayerRows(MultiGameLobbyScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5D73A0, "auto_network", "MultiGameLobbyScreen_RefreshPlayerRows", GAME_MEMBER(MultiGameLobbyScreen_RefreshPlayerRows)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobbyScreen_RefreshPlayerRows), "auto_network", "MultiGameLobbyScreen_RefreshPlayerRows", GAME_MEMBER(MultiGameLobbyScreen_RefreshPlayerRows)},
 };
 const bool installed = install(rows);
 }  // namespace

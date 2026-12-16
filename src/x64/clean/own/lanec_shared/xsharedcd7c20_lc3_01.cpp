@@ -6,12 +6,12 @@ namespace game::xsharedcd7c20_lc3 {
 namespace {
 // CD7C20
 s32 PhysicalIndexBufferPool_StaticInitialize() {
-    exe::PhysicalBufferPool_Construct(0x108FDA8u);
+    exe::PhysicalBufferPool_Construct(game::exe::var::render::indexBuffers);
     return exe::function_BF6FF5(kFunction_PhysicalIndexBufferPool_StaticShutdown);
 }
 
 x32::Rep rows[] = {
-    {0xCD7C20, "lanec_shared", "PhysicalIndexBufferPool_StaticInitialize", GAME_STDCALL(PhysicalIndexBufferPool_StaticInitialize)},
+    {EXE_ROW(fn::shared::PhysicalIndexBufferPool_StaticInitialize), "lanec_shared", "PhysicalIndexBufferPool_StaticInitialize", GAME_STDCALL(PhysicalIndexBufferPool_StaticInitialize)},
 };
 const bool installed = install(rows);
 }  // namespace

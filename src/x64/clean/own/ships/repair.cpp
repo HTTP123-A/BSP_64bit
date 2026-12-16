@@ -60,10 +60,10 @@ void burn(Repair* r, float seconds) { suffer(r, seconds, r->fire, r->fireSum, r-
 void flood(Repair* r, float seconds) { suffer(r, seconds, r->water, r->waterSum, r->waterRate, repairSpeed(r, r->first == kRepairWater ? settings().waterFirst : 1.0f)); }
 void stepRepair(Repair* r, float seconds) {
     thiscall<void, ::game::exe::fn::ship::stepRepair>(r, seconds);
-    thiscall<void, ::game::exe::fn::repair::stepA>(r, seconds);
-    thiscall<void, ::game::exe::fn::repair::stepB>(r, seconds);
-    thiscall<void, ::game::exe::fn::repair::stepC>(r, seconds);
-    thiscall<void, ::game::exe::fn::repair::stepD>(r, seconds);
+    thiscall<void, ::game::exe::fn::repairTask::repairSubObjects>(r, seconds);
+    thiscall<void, ::game::exe::fn::repairTask::repairFailures>(r, seconds);
+    thiscall<void, ::game::exe::fn::repairTask::applyWaterDamage>(r, seconds);
+    thiscall<void, ::game::exe::fn::repairTask::applyFireDamage>(r, seconds);
     const bool fightsDanger = r->first == kRepairWater || r->first == kRepairFire;
     if (!fightsDanger || r->water != 0.0f || r->fire != 0.0f || r->isReported) return;
     r->isReported = 1;                                                       // the crew saved the ship: that counts
@@ -177,7 +177,7 @@ void setPoints(Ship* ship, s32 kind, s32 count) {
     }
     for (s32 before = -1; ship->repairLevels[kind] > count && ship->repairLevels[kind] != before;) {
         before = ship->repairLevels[kind];
-        thiscall<void, ::game::exe::fn::ship::repairDone>(ship, kind);
+        thiscall<void, ::game::exe::fn::unitInstance::lowerRepairLevel>(ship, kind);
     }
 }
 s32 repairKindOf(u32 length, Ref<char> characters) {                         // the string belongs to us

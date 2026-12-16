@@ -265,7 +265,7 @@ void function_6F1900() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -323,31 +323,31 @@ CommandBuilding* CompilerGlue_SessionMessage_CompilerScalarDelete(CommandBuildin
 }
 
 x32::Rep rows[] = {
-    {0x6EA240, "lanec_weapons", "bullet_class_unavailable_aux", GAME_STDCALL(bullet_class_unavailable_aux)},
-    {0x6EB060, "lanec_weapons", "Weapon_HitProbabilityForRange", GAME_MEMBER(Weapon_HitProbabilityForRange)},
-    {0x6EB1D0, "lanec_weapons", "CargoClass_ReconCategory5", GAME_STDCALL(CargoClass_ReconCategory5)},
-    {0x6EB1F0, "lanec_weapons", "function_6EB1F0", GAME_MEMBER(function_6EB1F0)},
-    {0x6EB200, "lanec_weapons", "function_6EB200", GAME_MEMBER(function_6EB200)},
-    {0x6EB210, "lanec_weapons", "function_6EB210", GAME_MEMBER(function_6EB210)},
-    {0x6EB220, "lanec_weapons", "function_6EB220", GAME_MEMBER(function_6EB220)},
-    {0x6EB5C0, "lanec_weapons", "Plane_IsLaunching", GAME_MEMBER(Plane_IsLaunching)},
-    {0x6EBA20, "lanec_weapons", "function_6EBA20", GAME_MEMBER(function_6EBA20)},
-    {0x6EBA50, "lanec_weapons", "vehicle_launched_message_read", GAME_MEMBER(vehicle_launched_message_read)},
-    {0x6EBB10, "lanec_weapons", "plane_takeoff_message_write", GAME_MEMBER(plane_takeoff_message_write)},
-    {0x6EBB40, "lanec_weapons", "plane_takeoff_message_read", GAME_MEMBER(plane_takeoff_message_read)},
-    {0x6EBB70, "lanec_weapons", "function_6EBB70", GAME_MEMBER(function_6EBB70)},
-    {0x6EC100, "lanec_weapons", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x6EC120, "lanec_weapons", "function_6EC120", GAME_MEMBER(function_6EC120)},
-    {0x6EC740, "lanec_weapons", "function_6EC740", GAME_STDCALL(function_6EC740)},
-    {0x6EC750, "lanec_weapons", "function_6EC750", GAME_STDCALL(function_6EC750)},
-    {0x6EC760, "lanec_weapons", "function_6EC760", GAME_STDCALL(function_6EC760)},
-    {0x6EC7A0, "lanec_weapons", "function_6EC7A0", GAME_STDCALL(function_6EC7A0)},
-    {0x6F0E20, "lanec_weapons", "FogCloudField_Update", GAME_MEMBER(FogCloudField_Update)},
-    {0x6F13E0, "lanec_weapons", "FogCloudRecord_Assign", GAME_MEMBER(FogCloudRecord_Assign)},
-    {0x6F1900, "lanec_weapons", "function_6F1900", GAME_STDCALL(function_6F1900)},
-    {0x6F1C80, "lanec_weapons", "FogCloudField_Build", GAME_MEMBER(FogCloudField_Build)},
-    {0x6F1F80, "lanec_weapons", "CommandBuilding_Die", GAME_STDCALL(CommandBuilding_Die)},
-    {0x6F3210, "lanec_weapons", "CompilerGlue_SessionMessage_CompilerScalarDelete", GAME_MEMBER(CompilerGlue_SessionMessage_CompilerScalarDelete)},
+    {EXE_ROW(fn::weapons::bullet_class_unavailable_aux), "lanec_weapons", "bullet_class_unavailable_aux", GAME_STDCALL(bullet_class_unavailable_aux)},
+    {EXE_ROW(fn::weapons::BSP_Weapon_HitProbabilityForRange), "lanec_weapons", "Weapon_HitProbabilityForRange", GAME_MEMBER(Weapon_HitProbabilityForRange)},
+    {EXE_ROW(fn::weapons::CargoClass_ReconCategory5), "lanec_weapons", "CargoClass_ReconCategory5", GAME_STDCALL(CargoClass_ReconCategory5)},
+    {EXE_ROW(fn::weapons::function_6EB1F0), "lanec_weapons", "function_6EB1F0", GAME_MEMBER(function_6EB1F0)},
+    {EXE_ROW(fn::weapons::function_6EB200), "lanec_weapons", "function_6EB200", GAME_MEMBER(function_6EB200)},
+    {EXE_ROW(fn::weapons::function_6EB210), "lanec_weapons", "function_6EB210", GAME_MEMBER(function_6EB210)},
+    {EXE_ROW(fn::weapons::function_6EB220), "lanec_weapons", "function_6EB220", GAME_MEMBER(function_6EB220)},
+    {EXE_ROW(fn::weapons::Plane_IsLaunching), "lanec_weapons", "Plane_IsLaunching", GAME_MEMBER(Plane_IsLaunching)},
+    {EXE_ROW(fn::weapons::function_6EBA20), "lanec_weapons", "function_6EBA20", GAME_MEMBER(function_6EBA20)},
+    {EXE_ROW(fn::weapons::vehicle_launched_message_read), "lanec_weapons", "vehicle_launched_message_read", GAME_MEMBER(vehicle_launched_message_read)},
+    {EXE_ROW(fn::weapons::plane_takeoff_message_write), "lanec_weapons", "plane_takeoff_message_write", GAME_MEMBER(plane_takeoff_message_write)},
+    {EXE_ROW(fn::weapons::plane_takeoff_message_read), "lanec_weapons", "plane_takeoff_message_read", GAME_MEMBER(plane_takeoff_message_read)},
+    {EXE_ROW(fn::weapons::function_6EBB70), "lanec_weapons", "function_6EBB70", GAME_MEMBER(function_6EBB70)},
+    {EXE_ROW(fn::weapons::CG_scalar_deleting_dtor), "lanec_weapons", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::weapons::function_6EC120), "lanec_weapons", "function_6EC120", GAME_MEMBER(function_6EC120)},
+    {EXE_ROW(fn::weapons::function_6EC740), "lanec_weapons", "function_6EC740", GAME_STDCALL(function_6EC740)},
+    {EXE_ROW(fn::weapons::function_6EC750), "lanec_weapons", "function_6EC750", GAME_STDCALL(function_6EC750)},
+    {EXE_ROW(fn::weapons::function_6EC760), "lanec_weapons", "function_6EC760", GAME_STDCALL(function_6EC760)},
+    {EXE_ROW(fn::weapons::function_6EC7A0), "lanec_weapons", "function_6EC7A0", GAME_STDCALL(function_6EC7A0)},
+    {EXE_ROW(fn::weapons::FogCloudField_Update), "lanec_weapons", "FogCloudField_Update", GAME_MEMBER(FogCloudField_Update)},
+    {EXE_ROW(fn::render::BSP_FogCloudRecord_Assign), "lanec_weapons", "FogCloudRecord_Assign", GAME_MEMBER(FogCloudRecord_Assign)},
+    {EXE_ROW(fn::weapons::function_6F1900), "lanec_weapons", "function_6F1900", GAME_STDCALL(function_6F1900)},
+    {EXE_ROW(fn::weapons::FogCloudField_Build), "lanec_weapons", "FogCloudField_Build", GAME_MEMBER(FogCloudField_Build)},
+    {EXE_ROW(fn::weapons::CommandBuilding_Die), "lanec_weapons", "CommandBuilding_Die", GAME_STDCALL(CommandBuilding_Die)},
+    {EXE_ROW(fn::weapons::CompilerGlue_SessionMessage_CompilerScalarDelete_6F3210), "lanec_weapons", "CompilerGlue_SessionMessage_CompilerScalarDelete", GAME_MEMBER(CompilerGlue_SessionMessage_CompilerScalarDelete)},
 };
 const bool installed = install(rows);
 }  // namespace

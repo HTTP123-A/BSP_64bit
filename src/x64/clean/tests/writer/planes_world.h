@@ -79,7 +79,7 @@ inline void leaveWith(Cpu& c, char kind, u32 hash, int words) {
     case 'y': leaveStub(c, words, hash % 5 == 0 ? 0 : addressOf(w.points)); return;
     case 'z': leaveStub(c, words, hash % 5 == 0 ? 0 : addressOf(w.path)); return;
     case 'l': leaveStub(c, words, addressOf(&w.path[2])); return;
-    case 'o': { static constexpr u32 orders[] = {calls::kOrderCancel, calls::kOrderCancel, calls::kOrderClear, calls::kOrderSmart, calls::kOrderMoveTo, calls::kOrderGoHome, calls::kOrderLand}; leaveStub(c, words, orders[hash % 7]); return; }
+    case 'o': { static constexpr u32 orders[] = {::game::exe::var::planes::orderCancel, ::game::exe::var::planes::orderCancel, ::game::exe::var::ai::stopOrder, ::game::exe::var::orders, ::game::exe::var::attackMoveOrder, ::game::exe::var::returnToBaseOrder, ::game::exe::var::ship::moveCommand}; leaveStub(c, words, orders[hash % 7]); return; }
     case 'N': leaveStub(c, words, hash % 5 == 0 ? 0 : addressOf(w.node[hash & 1])); return;
     case 'I': leaveStub(c, words, hash % 5 == 0 ? 0 : addressOf(w.fieldPath)); return;
     case 'k': leaveStub(c, words, addressOf(w.fieldPath)); return;
@@ -96,7 +96,7 @@ inline void leaveWith(Cpu& c, char kind, u32 hash, int words) {
     case 'C': leaveStub(c, words, addressOf(&w.cls[hash & 1])); return;
     case 'd': leaveStub(c, words, hash & 2 ? addressOf(w.director) : 0); return;
     case 'P': leaveStub(c, words, hash % 8 == 0 ? 0 : addressOf(w.property[hash & 1])); return;
-    case 'O': { static constexpr u32 orders[] = {calls::kOrderLeave, calls::kOrderMoveTo, calls::kOrderMoveOnPath, calls::kOrderAttackMove, 0}; leaveStub(c, words, orders[hash % 5]); return; }
+    case 'O': { static constexpr u32 orders[] = {::game::exe::var::ai::returnToMap, ::game::exe::var::attackMoveOrder, ::game::exe::var::ai::followPath, ::game::exe::var::ai::moveOrder, 0}; leaveStub(c, words, orders[hash % 5]); return; }
     default: leaveStub(c, words, hash);
     }
 }
@@ -140,7 +140,7 @@ inline void noteCallee(Cpu& c, const Callee& f) {
         }
     }
     const size_t asked = text.find('~');                                     // the answer must not hang on the last digit of a number
-    if (f.name[0] != '!' && !(f.address == calls::kShowNode && c.ecx == 0)) answer(text + ")");                               // ! = a question that changes nothing: whether it is asked at all does not matter
+    if (f.name[0] != '!' && !(f.address == ::game::exe::fn::node::setVisibility && c.ecx == 0)) answer(text + ")");                               // ! = a question that changes nothing: whether it is asked at all does not matter
     u32 steady = seed;
     for (char letter : asked == std::string::npos ? text : text.substr(0, asked)) steady = (steady ^ static_cast<u8>(letter)) * 0x01000193;
     steady ^= steady >> 13; steady *= 0x5bd1e995; steady ^= steady >> 15;
@@ -149,7 +149,7 @@ inline void noteCallee(Cpu& c, const Callee& f) {
     if (f.answer == 'S') { const u32 to = argument(c, 1); x32::m32(to) = steady >> 4 & 7; x32::m32(to + 4) = steady >> 8 & 7; if (world->stockDebt) { --world->stockDebt; x32::m32(to) = static_cast<u32>(-2); } leaveStub(c, words, to); return; }
     if (f.answer == 'X') { const float a = static_cast<float>(steady % 628) * 0.01f; Matrix m = Matrix::of({turnFromAngles(0, a, 0), {static_cast<float>(steady >> 8 & 63), 5.0f + static_cast<float>(steady >> 14 & 63), 7.0f}}); std::memcpy(x32::gp<Matrix>(argument(c, 1)), &m, sizeof m); leaveStub(c, words, argument(c, 1)); return; }
     if (f.answer == 'v') { auto* v = x32::gp<Vec3>(argument(c, 2)); *v = {static_cast<float>(steady % 90), static_cast<float>(steady >> 8 & 31) - 5.0f, 3.0f}; leaveStub(c, words, argument(c, 2)); return; }
-    if (f.answer == 'w' || f.answer == 'b') { const u32 to = f.answer == 'w' ? c.ecx : argument(c, 1); for (u32 i = 0; i < 0x1C; i += 4) x32::m32(to + i) = 0; x32::m32(to) = steady % 4 == 0 ? 0 : calls::kOrderLand; x32::m32(to + 0xC) = 0x42000000; leaveStub(c, words, to); return; }
+    if (f.answer == 'w' || f.answer == 'b') { const u32 to = f.answer == 'w' ? c.ecx : argument(c, 1); for (u32 i = 0; i < 0x1C; i += 4) x32::m32(to + i) = 0; x32::m32(to) = steady % 4 == 0 ? 0 : ::game::exe::var::ship::moveCommand; x32::m32(to + 0xC) = 0x42000000; leaveStub(c, words, to); return; }
     if (f.answer == 'Z') { if (argument(c, 1)) x32::gp<float>(argument(c, 1))[0] = static_cast<float>(steady >> 8 & 2047); leaveStub(c, words, steady % 5 == 0 ? 0 : addressOf(&world->holders[steady % 3])); return; }
     if (f.answer == 'H') { if (argument(c, 2)) x32::gp<float>(argument(c, 2))[0] = static_cast<float>(steady >> 8 & 2047); leaveStub(c, words, steady >> 4 & 1); return; }
     if (f.answer == 'J') { auto* v = x32::gp<float>(argument(c, 1)); v[0] = v[1] = v[2] = 1.0f; v[3] = static_cast<float>(steady >> 8 & 3); leaveStub(c, words, argument(c, 1)); return; }
@@ -168,7 +168,7 @@ inline void noteCallee(Cpu& c, const Callee& f) {
 template <const auto& TABLE, size_t I> void noteEntry(Cpu& c) {
     const u32 ecx = c.ecx;
     noteCallee(c, TABLE[I]);
-    if (TABLE[I].address == calls::kNumberPlanes) c.ecx = ecx;               // the exe counts on it
+    if (TABLE[I].address == ::game::exe::fn::planes::numberPlanes) c.ecx = ecx;               // the exe counts on it
 }
 template <const auto& TABLE, class USE, size_t... I> void eachEntry(USE use, std::index_sequence<I...>) { (use(TABLE[I], &noteEntry<TABLE, I>), ...); }
 template <const auto& TABLE, class USE> void eachEntry(USE use) { eachEntry<TABLE>(use, std::make_index_sequence<std::size(TABLE)>()); }
@@ -347,16 +347,16 @@ inline void makeHolders(Random& r) {
         if (i > 0) { setRef(h.previous, &w.holders[i - 1]); setRef(w.holders[i - 1].next, &h); }
     }
     setRef(w.holderList.first, &w.holders[0]); setRef(w.holderList.last, &w.holders[2]); w.holderList.count = 3;
-    global<HolderList>(calls::kHolders) = w.holderList;
+    global<HolderList>(::game::exe::var::planes::holders) = w.holderList;
     for (auto& p : w.property) { p[0] = 0; p[1] = r.chance(80) ? 6 : 1; p[2] = 0; p[3] = r.chance(80) ? addressOf(w.loose) : 0; }
     at<u32>(w.reader, 0) = addressOf(tables->reader); at<u32>(w.director, 0) = addressOf(tables->director);
-    global<u32>(calls::kWarnings) = addressOf(w.hud); global<u32>(calls::kHiddenStock) = addressOf(w.map);
+    global<u32>(::game::exe::var::missionEvents) = addressOf(w.hud); global<u32>(::game::exe::var::mission::unitStock) = addressOf(w.map);
     w.landing = {{addressOf(planeAt(r.below(kPlanes)))}, r.number(0, 2), r.number(-1, 1), static_cast<u8>(r.chance(20)), 0, {}, 1 + r.below(4)};
     w.queued = {{addressOf(&w.squadron)}, 5, 1, 0.5f, 0.25f};
     for (u32 i = 0; i < 16; ++i) w.numbered[i][3] = addressOf(&w.plane[i % 3]);
     const u32 low[2] = {1, 8}, high[2] = {8, 16};
-    std::memcpy(&global<u32>(calls::kLowNumbers), low, 8); std::memcpy(&global<u32>(calls::kHighNumbers), high, 8);
-    global<u32>(calls::kLowNumbers + 0x48) = addressOf(w.numbered); global<u32>(calls::kHighNumbers + 0x48) = addressOf(w.numbered);
+    std::memcpy(&global<u32>(::game::exe::var::planes::lowNumbers), low, 8); std::memcpy(&global<u32>(::game::exe::var::planes::highNumbers), high, 8);
+    global<u32>(::game::exe::var::planes::lowNumbers + 0x48) = addressOf(w.numbered); global<u32>(::game::exe::var::planes::highNumbers + 0x48) = addressOf(w.numbered);
 }
 inline std::string sayBase(const AirBase& b) {                               // what lies on the heap
     std::string text = "queue ";
@@ -374,10 +374,10 @@ inline std::string sayBase(const AirBase& b) {                               // 
 inline void makeFlightNumbers(Random& r) {
     for (u32 at = 0xF872FC; at <= 0xF87410; at += 4) global<float>(at) = r.number(0.1f, 1.5f);
     const auto pair = [&](u32 from, u32 to, float low, float high) { global<float>(from) = low + r.number(0, 0.1f); global<float>(to) = high + r.number(0, 0.1f); };
-    pair(calls::kStallFrom, calls::kStallTo, 0.7f, 1.2f); pair(calls::kAuthorityFrom, calls::kAuthorityTo, 0.3f, 1.2f); pair(calls::kResponseFrom, calls::kResponseTo, 0.2f, 1.5f);
-    pair(calls::kTaxiFrom, calls::kTaxiTo, 5, 25); pair(calls::kWaterSlow, calls::kWaterFast, 8, 25); pair(calls::kDiveFrom, calls::kDiveTo, 0.1f, 1);
-    pair(calls::kWaterUpTo, calls::kWaterUpFrom, 0.3f, 0.9f); pair(calls::kSteepFrom, calls::kSteepTo, -0.5f, 0.3f);
-    global<float>(calls::kTumbleLeast) = 1; global<float>(calls::kTumbleMost) = 2;
+    pair(::game::exe::var::planes::stallFrom, ::game::exe::var::planes::stallTo, 0.7f, 1.2f); pair(::game::exe::var::planes::authorityFrom, ::game::exe::var::planes::authorityTo, 0.3f, 1.2f); pair(::game::exe::var::planes::responseFrom, ::game::exe::var::planes::responseTo, 0.2f, 1.5f);
+    pair(::game::exe::var::planes::taxiFrom, ::game::exe::var::planes::taxiTo, 5, 25); pair(::game::exe::var::planes::waterSlow, ::game::exe::var::planes::waterFast, 8, 25); pair(::game::exe::var::planes::diveFrom, ::game::exe::var::planes::diveTo, 0.1f, 1);
+    pair(::game::exe::var::planes::waterUpTo, ::game::exe::var::planes::waterUpFrom, 0.3f, 0.9f); pair(::game::exe::var::planes::steepFrom, ::game::exe::var::planes::steepTo, -0.5f, 0.3f);
+    global<float>(::game::exe::var::planes::tumbleLeast) = 1; global<float>(::game::exe::var::planes::tumbleMost) = 2;
 }
 template <class T> void setVector(void* place, T* first, s32 count) { at<u32>(place, 4) = addressOf(first); at<u32>(place, 8) = at<u32>(place, 12) = addressOf(first + count); }
 inline void makeBodies(Random& r) {                                          // class data with lists, engines, effects
@@ -443,7 +443,7 @@ inline void makeFlock(Random& r) {                                           // 
         if (i > 0) setRef(w.planeNodes[i - 1].previous, &w.planeNodes[i]);
     }
     setRef(reinterpret_cast<ai::UnitChain*>(w.map)[7].last, &w.planeNodes[0]);
-    for (u32 order = calls::kOrderSmart; order <= calls::kOrderLand; order += 8) global<u32>(order) = addressOf(tables->order);
+    for (u32 order = ::game::exe::var::orders; order <= ::game::exe::var::ship::moveCommand; order += 8) global<u32>(order) = addressOf(tables->order);
     for (int i = 0; i < kPlanes; ++i) at<u32>(planeAt(i), 0x804) = r.chance(50) ? addressOf(w.loose) : 0;
     for (PlaneClass& c : w.cls) c.table = addressOf(tables->cls);
     Squadron* s = squadron();
@@ -455,7 +455,7 @@ inline void makeFlock(Random& r) {                                           // 
     hud[0] = addressOf(tables->hud); hud[1] = static_cast<u32>(r.below(2)); hud[8] = r.chance(15) ? 0x2Bu : static_cast<u32>(r.below(2)); hud[7] = 1; hud[14] = r.chance(70) ? 1u : 2u;
     w.path[0] = addressOf(tables->path);
     at<u32>(w.director, 0x188) = r.chance(20);
-    for (u32 i = 0; i < 4; ++i) { static constexpr u32 kinds[] = {calls::kOrderMoveOnPath, calls::kOrderAttackMove, calls::kOrderLand, calls::kOrderMoveOnPath}; at<u32>(w.director, 0x54 + 0x1C * i) = kinds[r.below(4)]; }
+    for (u32 i = 0; i < 4; ++i) { static constexpr u32 kinds[] = {::game::exe::var::ai::followPath, ::game::exe::var::ai::moveOrder, ::game::exe::var::ship::moveCommand, ::game::exe::var::ai::followPath}; at<u32>(w.director, 0x54 + 0x1C * i) = kinds[r.below(4)]; }
     u8* n = w.neighbourhood;
     at<u32>(w.neighbourOwner, 0x28) = r.chance(90) ? addressOf(planeAt(r.below(kPlanes))) : 0;
     at<u32>(n, 4) = addressOf(w.neighbourOwner);
@@ -526,7 +526,7 @@ inline void makeStep(Plane* p, Random& r) {                                  // 
     at<u32>(theGame(), 0x5FC) = addressOf(&w.other); at<s32>(&w.other, 0x908) = r.below(4);
     at<u32>(theGame(), 0x21A0) = addressOf(w.hud);
     at<u32>(squadron(), 0x34C) = addressOf(w.loose);
-    global<u8>(calls::kHasModifiers) = r.chance(70); global<u32>(calls::kModifiers) = r.chance(80) ? addressOf(w.hud) : 0; at<u32>(w.hud, 0xF4) = r.chance(80);
+    global<u8>(::game::exe::var::modifiersOn) = r.chance(70); global<u32>(::game::exe::var::modifiers) = r.chance(80) ? addressOf(w.hud) : 0; at<u32>(w.hud, 0xF4) = r.chance(80);
     w.loadout[1] = r.chance(85) ? addressOf(w.loadNode[0]) : 0;
     for (u32 i = 0; i < 3; ++i) { w.loadNode[i][1] = i < 2 && r.chance(70) ? addressOf(w.loadNode[i + 1]) : 0; w.loadNode[i][2] = addressOf(w.load[i]); w.load[i][1] = 5 + static_cast<u32>(r.below(2)); w.load[i][2] = static_cast<u32>(r.below(4)); }
 }
@@ -577,7 +577,7 @@ inline void makeWorld(Random& r) {
     for (size_t i = 0; i < sizeof w.tuning / 4; ++i) at<float>(w.tuning, static_cast<u32>(4 * i)) = r.number(0.5f, 2);
     at<float>(w.tuning, 0x4F0) = r.number(40, 120); at<float>(w.tuning, 0x4E4) = 0.06f;
     at<float>(w.tuning, 0x5B4) = 0.3f; at<float>(w.tuning, 0x5B8) = 1.1f;
-    global<u32>(calls::kGame) = addressOf(w.game);
+    global<u32>(::game::exe::var::theGame) = addressOf(w.game);
     theGame()->sessionMode = r.below(3); theGame()->localPlayer = 0;
     setRef(theGame()->world, reinterpret_cast<ai::World*>(w.map));
     for (int i = 0; i < 8; ++i) setRef(theGame()->players[i], reinterpret_cast<ai::Player*>(w.player[i]));
@@ -590,9 +590,9 @@ inline void makeWorld(Random& r) {
     w.target = {static_cast<u8>(r.chance(50)), static_cast<u8>(r.chance(50)), 7, {}, anyVec(r, 500), 3.0f};
     at<u32>(w.holder[0], 0x0C) = r.chance(85) ? addressOf(w.holder[1]) : 0;
     at<u32>(w.holder[1], 0x68) = addressOf(w.hud);
-    global<u32>(calls::kCockpitHolder) = addressOf(w.holder[0]); global<u32>(calls::kHudHolder) = addressOf(w.holder[1]);
-    global<u32>(calls::kWatchedSquadron) = r.chance(60) ? addressOf(s) : 0;
-    global<game::u16>(calls::kStepParity) = static_cast<game::u16>(r.below(2));
+    global<u32>(::game::exe::var::ship::updateSubmarine) = addressOf(w.holder[0]); global<u32>(::game::exe::var::view) = addressOf(w.holder[1]);
+    global<u32>(::game::exe::var::playerObject) = r.chance(60) ? addressOf(s) : 0;
+    global<game::u16>(::game::exe::var::pictureParity) = static_cast<game::u16>(r.below(2));
     global<Vec3>(0xF87574) = kNoVector; global<Vec3>(0xF8758C) = {0.0f, 1.0f, 0.0f};
     at<u32>(w.launch, 0) = addressOf(tables->launch); at<u32>(w.launch, 4) = r.chance(90) ? addressOf(w.parent) : 0; at<u32>(w.parent, 0x28) = r.chance(90) ? addressOf(&w.ship) : 0;
     at<float>(w.launch, 0x1C) = r.chance(60) ? 0.01f : 1.0f; at<u32>(w.launch, 0x34) = r.chance(85) ? addressOf(s) : 0;
@@ -605,7 +605,7 @@ inline void makeWorld(Random& r) {
     at<u32>(w.hit, 4) = r.chance(80) ? addressOf(&w.other) : 0; at<s32>(w.hit, 0x34) = r.chance(50) ? -1 : 2; at<u32>(w.hit, 0x38) = addressOf(w.zone);
     w.camera[0] = addressOf(tables->camera); w.news[0] = addressOf(tables->news);
     at<u32>(theGame(), 0x1ED4) = r.chance(80) ? addressOf(w.camera) : 0; at<s32>(theGame(), 0x5D4) = r.chance(80) ? 13 : 2; at<u32>(theGame(), 0x19EC) = addressOf(&w.other);
-    global<game::u16>(calls::kNextStep) = static_cast<game::u16>(r.below(2));
+    global<game::u16>(::game::exe::var::planes::nextStep) = static_cast<game::u16>(r.below(2));
     makeBodies(r);
     makeFlock(r);
     makeHolders(r);

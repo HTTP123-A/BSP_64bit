@@ -9,7 +9,7 @@ void function_CD7F40() {
     if (g_10900C4 != 0) return;
     g_10900C4 = 1;
     g_10900D4 = kText_cAnimTrack;
-    exe::InitializeSceneResource(0x1090210u);
+    exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
     auto* typeId = g_1090214.get();
     g_10900CC = g_1090210;
     g_10900D0.address = addressOf(typeId);
@@ -20,7 +20,7 @@ void function_CD7F40() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7F40, "lanec_shared", "function_CD7F40", GAME_STDCALL(function_CD7F40)},
+    {EXE_ROW(fn::shared::function_CD7F40), "lanec_shared", "function_CD7F40", GAME_STDCALL(function_CD7F40)},
 };
 const bool installed = install(rows);
 }  // namespace

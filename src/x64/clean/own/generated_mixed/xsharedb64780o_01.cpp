@@ -28,10 +28,10 @@ void enter_B64780(Cpu& c) {
     x0 = {};
     { const u32 bits = wordC; x1 = {}; x1.u[0] = bits; }
     { const u32 bits = word8; x2 = {}; x2.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xD7A208u); x3 = {}; x3.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x3 = {}; x3.u[0] = bits; }
     memory<u32>(eax) = x1.u[0];
     memory<u32>(eax + 0x14) = x1.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     x3.f[0] -= x2.f[0];
     memory<u32>(eax + 4) = x2.u[0];
     memory<u32>(eax + 8) = x0.u[0];
@@ -51,7 +51,7 @@ void enter_B64780(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xB64780, "auto_mixed", "Matrix_BuildRotationZ", enter_B64780},
+    {s32(game::exe::fn::matrix::buildRotationZ), "auto_mixed", "Matrix_BuildRotationZ", enter_B64780},
 };
 const bool installed = install(rows);
 }  // namespace

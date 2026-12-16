@@ -6,7 +6,7 @@
 namespace game::xscenece0f00_lc3 {
 
 namespace exe {
-inline s32 GroupPool_Destroy(Word self) { return call<s32>(0xB8EC80, self); }
-inline s32 Mit_PoolAllocator_400_32_Destruct(Word self) { return call<s32>(0xB90090, self); }
+inline s32 GroupPool_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_GroupPool_Destroy, self); }
+inline s32 Mit_PoolAllocator_400_32_Destruct(Word self) { return call<s32>(game::exe::fn::other::Mit_PoolAllocator_400_32_Destruct, self); }
 }
 }

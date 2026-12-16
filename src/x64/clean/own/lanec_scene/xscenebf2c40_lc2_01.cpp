@@ -24,7 +24,7 @@ ErrorReporter* ErrorReporter_Construct(ErrorReporter* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBF2C40, "lanec_scene", "ErrorReporter_Construct", GAME_MEMBER(ErrorReporter_Construct)},
+    {EXE_ROW(fn::scene::ErrorReporter_Construct), "lanec_scene", "ErrorReporter_Construct", GAME_MEMBER(ErrorReporter_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

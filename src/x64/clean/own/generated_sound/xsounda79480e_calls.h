@@ -5,15 +5,15 @@
 #include "xsounda79480e_types.h"
 
 namespace game::xsounda79480e {
-constexpr u32 kText_def = 0xCF779C;   // ".def"
+constexpr u32 kText_def = game::exe::var::text::def;   // ".def"
 namespace exe {
-inline s32 LogicalDialogRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00A78230, 0xA78230, self, {a1}); }
-inline Object_4* SoundStreamTable_Construct(Word self, Word a1) { return callVia<Object_4*>(k3_00A79150, 0xA79150, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
+inline s32 LogicalDialogRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00A78230, game::exe::fn::other::BSP_LogicalDialogRecord_Assign, self, {a1}); }
+inline Object_4* SoundStreamTable_Construct(Word self, Word a1) { return callVia<Object_4*>(k3_00A79150, game::exe::fn::files::BSP_SoundStreamTable_Construct, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 }
 }

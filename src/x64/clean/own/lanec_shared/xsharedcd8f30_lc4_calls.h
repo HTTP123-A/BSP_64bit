@@ -4,8 +4,8 @@
 #include "xsharedcd8f30_lc4_types.h"
 
 namespace game::xsharedcd8f30_lc4 {
-inline double& g_109DB48 = global<double>(0x109DB48);
+inline double& g_109DB48 = global<double>(game::exe::var::data::data_109DB48);
 namespace exe {
-inline float PerfCounter_CalibrateTicksPerSecond() { return callFloat(0xBE3310, 0); }
+inline float PerfCounter_CalibrateTicksPerSecond() { return callFloat(game::exe::fn::other::BSP_PerfCounter_CalibrateTicksPerSecond, 0); }
 }
 }

@@ -43,12 +43,12 @@ void Win32Platform_Slot10_NoOp(u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xBE7CB0, "lanec_scene", "FileStore_RejectPendingOpen", GAME_STDCALL(FileStore_RejectPendingOpen)},
-    {0xBE7CC0, "lanec_scene", "FileStore_TickNoOp", GAME_STDCALL(FileStore_TickNoOp)},
-    {0xBEA0D0, "lanec_scene", "StructuredReader_ConstructWithStream", GAME_MEMBER(StructuredReader_ConstructWithStream)},
-    {0xBEA7E0, "lanec_scene", "function_BEA7E0", GAME_STDCALL(function_BEA7E0)},
-    {0xBEA7F0, "lanec_scene", "function_BEA7F0", GAME_STDCALL(function_BEA7F0)},
-    {0xBEC140, "lanec_scene", "Win32Platform_Slot10_NoOp", GAME_STDCALL(Win32Platform_Slot10_NoOp)},
+    {EXE_ROW(fn::scene::FileStore_RejectPendingOpen), "lanec_scene", "FileStore_RejectPendingOpen", GAME_STDCALL(FileStore_RejectPendingOpen)},
+    {EXE_ROW(fn::scene::FileStore_TickNoOp), "lanec_scene", "FileStore_TickNoOp", GAME_STDCALL(FileStore_TickNoOp)},
+    {EXE_ROW(fn::scene::StructuredReader_ConstructWithStream), "lanec_scene", "StructuredReader_ConstructWithStream", GAME_MEMBER(StructuredReader_ConstructWithStream)},
+    {EXE_ROW(fn::scene::function_BEA7E0), "lanec_scene", "function_BEA7E0", GAME_STDCALL(function_BEA7E0)},
+    {EXE_ROW(fn::scene::function_BEA7F0), "lanec_scene", "function_BEA7F0", GAME_STDCALL(function_BEA7F0)},
+    {EXE_ROW(fn::scene::Win32Platform_Slot10_NoOp), "lanec_scene", "Win32Platform_Slot10_NoOp", GAME_STDCALL(Win32Platform_Slot10_NoOp)},
 };
 const bool installed = install(rows);
 }  // namespace

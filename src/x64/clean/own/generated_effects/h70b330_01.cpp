@@ -202,7 +202,7 @@ void GameGrid_InitializeBuffers(GameGrid* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x70B330, "auto_effects", "GameGrid_InitializeBuffers", GAME_MEMBER(GameGrid_InitializeBuffers)},
+    {EXE_ROW(fn::app::BSP_GameGrid_InitializeBuffers), "auto_effects", "GameGrid_InitializeBuffers", GAME_MEMBER(GameGrid_InitializeBuffers)},
 };
 const bool installed = install(rows);
 }  // namespace

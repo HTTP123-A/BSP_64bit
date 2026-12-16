@@ -14,7 +14,7 @@ void enter_505620(Cpu& c) {
     eax = 1;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x4FB310u, 0x50562Du);  // ReserveNativeLoadingJobPointers
+    enter(c, esp, game::exe::fn::other::BSP_ReserveNativeLoadingJobPointers, game::exe::fn::shared::fn_505620 + 0xD);  // ReserveNativeLoadingJobPointers
     edx = memory<u32>(esi + 4);
     eax = memory<u32>(esi);
     eax = eax + edx * 4;
@@ -31,7 +31,7 @@ at50563B:
 }
 
 x32::Rep rows[] = {
-    {0x505620, "auto_mixed", "sub_505620", enter_505620},
+    {s32(game::exe::fn::shared::fn_505620), "auto_mixed", "sub_505620", enter_505620},
 };
 const bool installed = install(rows);
 }  // namespace

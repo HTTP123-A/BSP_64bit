@@ -366,18 +366,18 @@ Object_31* record_uninit_copy(Object_30* self, Object_30* object, Object_31* obj
 }
 
 x32::Rep rows[] = {
-    {0x910F10, "auto_mission", "function_910F10", GAME_MEMBER(function_910F10)},
-    {0x911470, "auto_mission", "function_911470", GAME_MEMBER(function_911470)},
-    {0x91CCD0, "auto_mission", "ScoringManager_Destruct", GAME_MEMBER(ScoringManager_Destruct)},
-    {0x91D640, "auto_mission", "ScoringManager_Construct", GAME_MEMBER(ScoringManager_Construct)},
-    {0x943E40, "auto_mission", "SpawnManager_RemoveRequest", GAME_MEMBER(SpawnManager_RemoveRequest)},
-    {0x944130, "auto_mission", "spawn_member_construct", GAME_MEMBER(spawn_member_construct)},
-    {0x9444C0, "auto_mission", "spawn_member_copy_backward", GAME_CDECL(spawn_member_copy_backward)},
-    {0x945CF0, "auto_mission", "record_fill", GAME_CDECL(record_fill)},
-    {0x945E00, "auto_mission", "record_swap", GAME_REGISTERS(record_swap)},
-    {0x9460B0, "auto_mission", "record_rotate", GAME_REGISTERS(record_rotate)},
-    {0x9462B0, "auto_mission", "spawn_member_pop_heap", GAME_REGISTERS(spawn_member_pop_heap)},
-    {0x946480, "auto_mission", "record_uninit_copy", GAME_REGISTERS(record_uninit_copy)},
+    {EXE_ROW(fn::mission::function_910F10), "auto_mission", "function_910F10", GAME_MEMBER(function_910F10)},
+    {EXE_ROW(fn::mission::fn_911470), "auto_mission", "function_911470", GAME_MEMBER(function_911470)},
+    {EXE_ROW(fn::mission::ScoringManager_Destruct), "auto_mission", "ScoringManager_Destruct", GAME_MEMBER(ScoringManager_Destruct)},
+    {EXE_ROW(fn::other::BSP_ScoringManager_Construct), "auto_mission", "ScoringManager_Construct", GAME_MEMBER(ScoringManager_Construct)},
+    {EXE_ROW(fn::mission::SpawnManager_RemoveRequest), "auto_mission", "SpawnManager_RemoveRequest", GAME_MEMBER(SpawnManager_RemoveRequest)},
+    {EXE_ROW(fn::mission::spawn_member_construct), "auto_mission", "spawn_member_construct", GAME_MEMBER(spawn_member_construct)},
+    {EXE_ROW(fn::other::spawn_member_copy_backward_009444c0), "auto_mission", "spawn_member_copy_backward", GAME_CDECL(spawn_member_copy_backward)},
+    {EXE_ROW(fn::other::record_fill_00945cf0), "auto_mission", "record_fill", GAME_CDECL(record_fill)},
+    {EXE_ROW(fn::other::record_swap_00945e00), "auto_mission", "record_swap", GAME_REGISTERS(record_swap)},
+    {EXE_ROW(fn::other::record_rotate_009460b0), "auto_mission", "record_rotate", GAME_REGISTERS(record_rotate)},
+    {EXE_ROW(fn::other::spawn_member_pop_heap_009462b0), "auto_mission", "spawn_member_pop_heap", GAME_REGISTERS(spawn_member_pop_heap)},
+    {EXE_ROW(fn::app::record_uninit_copy_00946480), "auto_mission", "record_uninit_copy", GAME_REGISTERS(record_uninit_copy)},
 };
 extern "C" const x32::Fn k3a_00911470 = GAME_MEMBER(function_911470); extern "C" void k3_00911470(x32::Cpu& c) { k3a_00911470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0091D640 = GAME_MEMBER(ScoringManager_Construct); extern "C" void k3_0091D640(x32::Cpu& c) { k3a_0091D640(c); }   // K3 direct target

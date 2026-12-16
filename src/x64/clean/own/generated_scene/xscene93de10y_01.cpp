@@ -102,7 +102,7 @@ GeneratedModel* MapScene_BuildQuad(MapScene* self, s32 arg1, s32 arg2, s32 arg3,
         exe::Material_RegisterFloatParameter(forEffectName, &string, &self->field_14);
         string.destroy();
         exe::NativeString_Assign(&string, kText_cAspectRatio);
-        exe::Material_RegisterFloatParameter(forEffectName, &string, 0xd19720);
+        exe::Material_RegisterFloatParameter(forEffectName, &string, s32(game::exe::var::rdata::rdata_D19720));
         string.destroy();
     }
     else if (arg1 != 14 && arg1 == 12) {
@@ -110,7 +110,7 @@ GeneratedModel* MapScene_BuildQuad(MapScene* self, s32 arg1, s32 arg2, s32 arg3,
         exe::Material_RegisterFloatParameter(forEffectName, &string, &self->field_14.field_4);
         exe::NativeString_DestroyStorage(&string);
         exe::NativeString_Assign(&string, kText_cStaticShot_Size_OffsetX_OffsetY);
-        exe::Material_RegisterFloat3Parameter(forEffectName, &string, 0xE1891Cu);
+        exe::Material_RegisterFloat3Parameter(forEffectName, &string, game::exe::var::ocean::shadowLook);
         exe::NativeString_DestroyStorage(&string);
     }
     create->primitiveType = 5;
@@ -161,7 +161,7 @@ void Warning_SaveArchive(Warning* self, Object_16* object) {
     Object_17 local{};
     local.field_0 = 0;
     s32 value_8 = self->field_8;
-    if (value_8 == 0) value_8 = 0xf8a0c8;
+    if (value_8 == 0) value_8 = game::exe::var::data::data_F8A0C8;
     local.field_4 = value_8;
     callVirtual(object, 3, {0, kText_id, local.field_0, local.field_4});
     callVirtual(object, 3, {0, kText_state, 1, self->state});
@@ -238,8 +238,8 @@ void Warning_SaveArchive(Warning* self, Object_16* object) {
 }
 
 x32::Rep rows[] = {
-    {0x93DE10, "auto_scene", "MapScene_BuildQuad", GAME_MEMBER(MapScene_BuildQuad)},
-    {0x96CF10, "auto_scene", "Warning_SaveArchive", GAME_MEMBER(Warning_SaveArchive)},
+    {EXE_ROW(fn::other::BSP_MapScene_BuildQuad), "auto_scene", "MapScene_BuildQuad", GAME_MEMBER(MapScene_BuildQuad)},
+    {EXE_ROW(fn::files::BSP_Warning_SaveArchive), "auto_scene", "Warning_SaveArchive", GAME_MEMBER(Warning_SaveArchive)},
 };
 const bool installed = install(rows);
 }  // namespace

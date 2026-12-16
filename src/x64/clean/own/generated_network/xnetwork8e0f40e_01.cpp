@@ -135,7 +135,7 @@ void enter_8E1930(Cpu& c) {
     u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
     u32 &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C), &word54 = memory<u32>(entry - 0x54);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCA3B0Bu;
+    word8 = game::exe::fn::eh::BSP_SessionMessage55_Read;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -151,18 +151,18 @@ void enter_8E1930(Cpu& c) {
     word3C = eax;
     ecx = ebx;
     word20 = edi;
-    enter(c, entry - 0x3C, 0x428C70u, 0x8E1966u);  // BitCursor_ReadUnsignedByte
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, game::exe::fn::network::BSP_SessionMessage55_Read + 0x36);  // BitCursor_ReadUnsignedByte
     word38 = 8;
     ecx = entry + 4;
     word3C = ecx;
     ecx = ebx;
-    enter(c, entry - 0x3C, 0x428D10u, 0x8E1974u);  // BitCursor_ReadUnsignedDword
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, game::exe::fn::network::BSP_SessionMessage55_Read + 0x44);  // BitCursor_ReadUnsignedDword
     edx = arg1;
     edi += 0x18u;
     word38 = 0;
     word3C = edx;
     ecx = edi;
-    enter(c, entry - 0x3C, 0x8E0EC0u, 0x8E1985u);  // STL_PointerList_Resize_008e0ec0
+    enter(c, entry - 0x3C, game::exe::fn::other::STL_PointerList_Resize_008e0ec0, game::exe::fn::network::BSP_SessionMessage55_Read + 0x55);  // STL_PointerList_Resize_008e0ec0
     eax = memory<u32>(edi + 4);
     ebp = memory<u32>(eax);
     word10 = ebp;
@@ -171,50 +171,50 @@ at8E1990:
     { const u32 left = edi, right = edi, result = u32(left - right); zero = result == 0; }
     esi = memory<u32>(edi + 4);
     if (zero) goto at8E199C;
-    enter(c, entry - 0x34, 0xBF6713u, 0x8E199Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x34, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_SessionMessage55_Read + 0x6C);  // LIBCRT_unmatched_00bf6713
 at8E199C:
     if (ebp == esi) goto at8E1B79;
     word38 = 0x2Cu;
-    enter(c, entry - 0x38, 0xBF681Bu, 0x8E19ABu);  // operator_new_00bf681b
+    enter(c, entry - 0x38, game::exe::fn::crt::newMemory, game::exe::fn::network::BSP_SessionMessage55_Read + 0x7B);  // operator_new_00bf681b
     word1C = eax;
     esi = 0;
     { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
     word4 = esi;
     if (zero) goto at8E19C5;
     ecx = eax;
-    enter(c, entry - 0x34, 0x8E08F0u, 0x8E19C3u);  // SessionMessage55Entry_Construct
+    enter(c, entry - 0x34, game::exe::fn::network::BSP_SessionMessage55Entry_Construct, game::exe::fn::network::BSP_SessionMessage55_Read + 0x93);  // SessionMessage55Entry_Construct
     esi = eax;
 at8E19C5:
     { const u32 left = ebp, right = memory<u32>(edi + 4), result = u32(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
     if (!zero) goto at8E19D7;
-    enter(c, entry - 0x34, 0xBF6713u, 0x8E19D7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x34, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_SessionMessage55_Read + 0xA7);  // LIBCRT_unmatched_00bf6713
 at8E19D7:
     eax = esi + 4;
     word38 = eax;
     ecx = ebx;
     memory<u32>(ebp + 8) = esi;
     word1C = eax;
-    enter(c, entry - 0x38, 0x429F20u, 0x8E19E9u);  // BitCursor_ReadOwnedString
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_BitCursor_ReadOwnedString, game::exe::fn::network::BSP_SessionMessage55_Read + 0xB9);  // BitCursor_ReadOwnedString
     eax = esi + 0xC;
     word38 = eax;
     ecx = ebx;
-    enter(c, entry - 0x38, 0x429F20u, 0x8E19F4u);  // BitCursor_ReadOwnedString
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_BitCursor_ReadOwnedString, game::exe::fn::network::BSP_SessionMessage55_Read + 0xC4);  // BitCursor_ReadOwnedString
     word38 = 2;
     ecx = esi + 0x18;
     word3C = ecx;
     ecx = ebx;
-    enter(c, entry - 0x3C, 0x428D10u, 0x8E1A01u);  // BitCursor_ReadUnsignedDword
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, game::exe::fn::network::BSP_SessionMessage55_Read + 0xD1);  // BitCursor_ReadUnsignedDword
     word38 = 2;
     esi += 0x1Cu;
     word3C = esi;
     ecx = ebx;
-    enter(c, entry - 0x3C, 0x428D10u, 0x8E1A0Eu);  // BitCursor_ReadUnsignedDword
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, game::exe::fn::network::BSP_SessionMessage55_Read + 0xDE);  // BitCursor_ReadUnsignedDword
     word38 = 8;
     edx = entry + 4;
     word3C = edx;
     ecx = ebx;
-    enter(c, entry - 0x3C, 0x428D10u, 0x8E1A1Cu);  // BitCursor_ReadUnsignedDword
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, game::exe::fn::network::BSP_SessionMessage55_Read + 0xEC);  // BitCursor_ReadUnsignedDword
     { const u32 left = arg1, right = 0, result = u32(left - right); carry = left < right; zero = result == 0; }
     word24 = 0;
     if (carry || zero) goto at8E1B5A;
@@ -240,7 +240,7 @@ at8E1A55:
     memory<u32>(ecx + 4) = 0;
     word54 = eax;
     ecx = edi;
-    enter(c, entry - 0x54, 0x8E17C0u, 0x8E1A76u);  // STL_Receive28Vector_Resize_008e17c0
+    enter(c, entry - 0x54, game::exe::fn::other::STL_Receive28Vector_Resize_008e17c0, game::exe::fn::network::BSP_SessionMessage55_Read + 0x146);  // STL_Receive28Vector_Resize_008e17c0
     eax = memory<u32>(edi + 4);
     if (eax == 0) goto at8E1A95;
     ecx = memory<u32>(edi + 8);
@@ -267,7 +267,7 @@ at8E1A95:
     eax += edx;
     if (esi < eax) goto at8E1AC0;
 at8E1ABB:
-    enter(c, entry - 0x34, 0xBF6713u, 0x8E1AC0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x34, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_SessionMessage55_Read + 0x190);  // LIBCRT_unmatched_00bf6713
 at8E1AC0:
     ecx = memory<u32>(edi + 4);
     ebp = word1C;
@@ -279,7 +279,7 @@ at8E1AC0:
     word38 = 1;
     word3C = edx;
     ecx = esi;
-    enter(c, entry - 0x3C, 0x41DD40u, 0x8E1AE4u);  // NativeString_Resize
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::network::BSP_SessionMessage55_Read + 0x1B4);  // NativeString_Resize
     if (memory<u32>(ebp) == 0) goto at8E1AFD;
     eax = memory<u32>(esi);
     ecx = memory<u32>(ebp + 4);
@@ -287,22 +287,22 @@ at8E1AC0:
     word38 = eax;
     word3C = ecx;
     word40 = edx;
-    enter(c, entry - 0x40, 0xBF7680u, 0x8E1AFAu);  // _memcpy
+    enter(c, entry - 0x40, game::exe::fn::other::memcpy, game::exe::fn::network::BSP_SessionMessage55_Read + 0x1CA);  // _memcpy
 at8E1AFD:
     ebp = esi + 8;
     word38 = ebp;
     ecx = ebx;
-    enter(c, entry - 0x38, 0x428D70u, 0x8E1B08u);  // BitCursor_ReadBoolean
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_BitCursor_ReadBoolean, game::exe::fn::network::BSP_SessionMessage55_Read + 0x1D8);  // BitCursor_ReadBoolean
     if (memory<u8>(ebp) == 0) goto at8E1B24;
     word38 = 0xCu;
     eax = esi + 0xA;
     word3C = eax;
     ecx = ebx;
-    enter(c, entry - 0x3C, 0x428E30u, 0x8E1B1Bu);  // BitCursor_ReadWordBits
+    enter(c, entry - 0x3C, game::exe::fn::reader::bits, game::exe::fn::network::BSP_SessionMessage55_Read + 0x1EB);  // BitCursor_ReadWordBits
     memory<u32>(esi + 0xC) = 0;
     goto at8E1B41;
 at8E1B24:
-    fpu.push(memory<float>(0xD7A248u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A248));
     word38 = 0x20u;
     word3C = ecx;
     part<float>(word3C, 0) = float(fpu.pop());
@@ -312,7 +312,7 @@ at8E1B24:
     esi += 0x10u;
     word4C = esi;
     ecx = ebx;
-    enter(c, entry - 0x4C, 0x4294F0u, 0x8E1B41u);  // BitCursor_ReadNumericFloatArray
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_BitCursor_ReadNumericFloatArray, game::exe::fn::network::BSP_SessionMessage55_Read + 0x211);  // BitCursor_ReadNumericFloatArray
 at8E1B41:
     eax = word24;
     eax += 1;
@@ -324,7 +324,7 @@ at8E1B5A:
     edi = word20;
     edi += 0x18u;
     if (ebp != memory<u32>(edi + 4)) goto at8E1B6B;
-    enter(c, entry - 0x34, 0xBF6713u, 0x8E1B6Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x34, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_SessionMessage55_Read + 0x23B);  // LIBCRT_unmatched_00bf6713
 at8E1B6B:
     ecx = memory<u32>(ebp);
     word10 = ecx;
@@ -413,17 +413,17 @@ void SessionMessage69_Write(SessionMessage69* self, BitCursor* bitCursor) {
 }
 
 x32::Rep rows[] = {
-    {0x8E0F40, "auto_network", "function_8E0F40", GAME_MEMBER(function_8E0F40)},
-    {0x8E0FC0, "auto_network", "function_8E0FC0", GAME_MEMBER(function_8E0FC0)},
-    {0x8E1380, "auto_network", "SessionMessage55_ConstructObjCreateSnapshot", GAME_MEMBER(SessionMessage55_ConstructObjCreateSnapshot)},
-    {0x8E1480, "auto_network", "SessionMessage55_Destroy", GAME_MEMBER(SessionMessage55_Destroy)},
-    {0x8E1530, "auto_network", "SessionMessage_CreateTypes55To62", GAME_MEMBER(SessionMessage_CreateTypes55To62)},
-    {0x8E1930, "auto_network", "SessionMessage55_Read", enter_8E1930},
-    {0x8E47E0, "auto_network", "SessionMessage67_Write", GAME_MEMBER(SessionMessage67_Write)},
-    {0x8E4850, "auto_network", "SessionMessage67_Read", GAME_MEMBER(SessionMessage67_Read)},
-    {0x8E48C0, "auto_network", "SessionMessage68_Write", GAME_MEMBER(SessionMessage68_Write)},
-    {0x8E4990, "auto_network", "SessionMessage68_Read", GAME_MEMBER(SessionMessage68_Read)},
-    {0x8E4A60, "auto_network", "SessionMessage69_Write", GAME_MEMBER(SessionMessage69_Write)},
+    {EXE_ROW(fn::network::fn_8E0F40), "auto_network", "function_8E0F40", GAME_MEMBER(function_8E0F40)},
+    {EXE_ROW(fn::network::fn_8E0FC0), "auto_network", "function_8E0FC0", GAME_MEMBER(function_8E0FC0)},
+    {EXE_ROW(fn::network::SessionMessage55_ConstructObjCreateSnapshot), "auto_network", "SessionMessage55_ConstructObjCreateSnapshot", GAME_MEMBER(SessionMessage55_ConstructObjCreateSnapshot)},
+    {EXE_ROW(fn::network::SessionMessage55_Destroy), "auto_network", "SessionMessage55_Destroy", GAME_MEMBER(SessionMessage55_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage_CreateTypes55To62), "auto_network", "SessionMessage_CreateTypes55To62", GAME_MEMBER(SessionMessage_CreateTypes55To62)},
+    {s32(game::exe::fn::network::BSP_SessionMessage55_Read), "auto_network", "SessionMessage55_Read", enter_8E1930},
+    {EXE_ROW(fn::network::SessionMessage67_Write), "auto_network", "SessionMessage67_Write", GAME_MEMBER(SessionMessage67_Write)},
+    {EXE_ROW(fn::network::SessionMessage67_Read), "auto_network", "SessionMessage67_Read", GAME_MEMBER(SessionMessage67_Read)},
+    {EXE_ROW(fn::network::SessionMessage68_Write), "auto_network", "SessionMessage68_Write", GAME_MEMBER(SessionMessage68_Write)},
+    {EXE_ROW(fn::network::SessionMessage68_Read), "auto_network", "SessionMessage68_Read", GAME_MEMBER(SessionMessage68_Read)},
+    {EXE_ROW(fn::network::SessionMessage69_Write), "auto_network", "SessionMessage69_Write", GAME_MEMBER(SessionMessage69_Write)},
 };
 extern "C" const x32::Fn k3a_008E0F40 = GAME_MEMBER(function_8E0F40); extern "C" void k3_008E0F40(x32::Cpu& c) { k3a_008E0F40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E0FC0 = GAME_MEMBER(function_8E0FC0); extern "C" void k3_008E0FC0(x32::Cpu& c) { k3a_008E0FC0(c); }   // K3 direct target

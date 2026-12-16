@@ -7,7 +7,7 @@ namespace game::xai9bb820e {
 namespace {
 // 9BB820
 s32 function_9BB820() {
-    return 0xf8a488;
+    return s32(game::exe::var::data::data_F8A488);
 }
 
 // 9BB830
@@ -45,7 +45,7 @@ BotTaskFlikFlak* BotTaskFlikFlak_Construct(BotTaskFlikFlak* self, BotTask* botTa
 
 // 9BB9D0
 s32 BotTaskFlikFlak_Slot5C() {
-    return 0xf8a4c8;
+    return s32(game::exe::var::data::data_F8A4C8);
 }
 
 // 9BBA10
@@ -59,7 +59,7 @@ BotTaskFlikFlak* BotTaskFlikFlak_ConstructFromStream(BotTaskFlikFlak* self, s32 
 
 // 9BBBB0
 s32 BotTaskSplitS_GetRobotsRow() {
-    return 0xf8a498;
+    return s32(game::exe::var::data::data_F8A498);
 }
 
 // 9BBBE0
@@ -108,18 +108,18 @@ BotTaskFlikFlak* BotTask_MakeFlikFlak(BotTask* self, s32 extra) {
 }
 
 x32::Rep rows[] = {
-    {0x9BB820, "auto_ai", "function_9BB820", GAME_STDCALL(function_9BB820)},
-    {0x9BB830, "auto_ai", "BotTaskBarrelRoll_GetName", GAME_STDCALL(BotTaskBarrelRoll_GetName)},
-    {0x9BB850, "auto_ai", "BotTaskBarrelRoll_ConstructFromStream", GAME_MEMBER(BotTaskBarrelRoll_ConstructFromStream)},
-    {0x9BB910, "auto_ai", "BotTaskFlikFlak_Construct", GAME_MEMBER(BotTaskFlikFlak_Construct)},
-    {0x9BB9D0, "auto_ai", "BotTaskFlikFlak_Slot5C", GAME_STDCALL(BotTaskFlikFlak_Slot5C)},
-    {0x9BBA10, "auto_ai", "BotTaskFlikFlak_ConstructFromStream", GAME_MEMBER(BotTaskFlikFlak_ConstructFromStream)},
-    {0x9BBBB0, "auto_ai", "BotTaskSplitS_GetRobotsRow", GAME_STDCALL(BotTaskSplitS_GetRobotsRow)},
-    {0x9BBBE0, "auto_ai", "BotTaskSplitS_GetName", GAME_STDCALL(BotTaskSplitS_GetName)},
-    {0x9BBC00, "auto_ai", "BotTaskSplitS_ConstructFromStream", GAME_MEMBER(BotTaskSplitS_ConstructFromStream)},
-    {0x9BBCF0, "auto_ai", "function_9BBCF0", GAME_MEMBER(function_9BBCF0)},
-    {0x9BC030, "auto_ai", "BotTask_MakeTightTurn", GAME_REGISTERS(BotTask_MakeTightTurn)},
-    {0x9BC0A0, "auto_ai", "BotTask_MakeFlikFlak", GAME_REGISTERS(BotTask_MakeFlikFlak)},
+    {EXE_ROW(fn::ai::function_9BB820), "auto_ai", "function_9BB820", GAME_STDCALL(function_9BB820)},
+    {EXE_ROW(fn::ai::BotTaskBarrelRoll_GetName), "auto_ai", "BotTaskBarrelRoll_GetName", GAME_STDCALL(BotTaskBarrelRoll_GetName)},
+    {EXE_ROW(fn::ai::BSP_BotTaskBarrelRoll_ConstructFromStream), "auto_ai", "BotTaskBarrelRoll_ConstructFromStream", GAME_MEMBER(BotTaskBarrelRoll_ConstructFromStream)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskFlikFlak_Construct), "auto_ai", "BotTaskFlikFlak_Construct", GAME_MEMBER(BotTaskFlikFlak_Construct)},
+    {EXE_ROW(fn::ai::BotTaskFlikFlak_Slot5C), "auto_ai", "BotTaskFlikFlak_Slot5C", GAME_STDCALL(BotTaskFlikFlak_Slot5C)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskFlikFlak_ConstructFromStream), "auto_ai", "BotTaskFlikFlak_ConstructFromStream", GAME_MEMBER(BotTaskFlikFlak_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotTaskSplitS_GetRobotsRow), "auto_ai", "BotTaskSplitS_GetRobotsRow", GAME_STDCALL(BotTaskSplitS_GetRobotsRow)},
+    {EXE_ROW(fn::ai::BotTaskSplitS_GetName), "auto_ai", "BotTaskSplitS_GetName", GAME_STDCALL(BotTaskSplitS_GetName)},
+    {EXE_ROW(fn::ai::BSP_BotTaskSplitS_ConstructFromStream), "auto_ai", "BotTaskSplitS_ConstructFromStream", GAME_MEMBER(BotTaskSplitS_ConstructFromStream)},
+    {EXE_ROW(fn::ai::function_9BBCF0), "auto_ai", "function_9BBCF0", GAME_MEMBER(function_9BBCF0)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeTightTurn), "auto_ai", "BotTask_MakeTightTurn", GAME_REGISTERS(BotTask_MakeTightTurn)},
+    {EXE_ROW(fn::weapons::BSP_BotTask_MakeFlikFlak), "auto_ai", "BotTask_MakeFlikFlak", GAME_REGISTERS(BotTask_MakeFlikFlak)},
 };
 extern "C" const x32::Fn k3a_009BB850 = GAME_MEMBER(BotTaskBarrelRoll_ConstructFromStream); extern "C" void k3_009BB850(x32::Cpu& c) { k3a_009BB850(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BB910 = GAME_MEMBER(BotTaskFlikFlak_Construct); extern "C" void k3_009BB910(x32::Cpu& c) { k3a_009BB910(c); }   // K3 direct target

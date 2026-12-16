@@ -60,7 +60,7 @@ void MissionLua_BuildVariantFromStack(MissionLua* self, Variant* out, s32 index,
 }
 
 x32::Rep rows[] = {
-    {0x886E00, "auto_script", "MissionLua_BuildVariantFromStack", GAME_MEMBER(MissionLua_BuildVariantFromStack)},
+    {EXE_ROW(fn::script::BSP_MissionLua_BuildVariantFromStack), "auto_script", "MissionLua_BuildVariantFromStack", GAME_MEMBER(MissionLua_BuildVariantFromStack)},
 };
 const bool installed = install(rows);
 }  // namespace

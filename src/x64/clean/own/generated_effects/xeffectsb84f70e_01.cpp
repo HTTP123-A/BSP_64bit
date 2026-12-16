@@ -277,7 +277,7 @@ void enter_B8C8A0(Cpu& c) {
     wordC8 = edi;
     if (!zero) goto atB8C8C0;
     ecx = esi;
-    enter(c, entry - 0xC8, 0xB6DB70u, 0xB8C8C0u);  // Transform_RefreshWorldMatrix
+    enter(c, entry - 0xC8, game::exe::fn::node::refreshWorld, game::exe::fn::other::BSP_Flare_WriteQuadProjected + 0x20);  // Transform_RefreshWorldMatrix
 atB8C8C0:
     { const u32 bits = memory<u32>(esi + 0xF0); x0 = {}; x0.u[0] = bits; }
     word54 = x0.u[0];
@@ -289,7 +289,7 @@ atB8C8C0:
     word4C = x0.u[0];
     if (!zero) goto atB8C8FC;
     ecx = esi;
-    enter(c, entry - 0xC8, 0xB6DB70u, 0xB8C8FCu);  // Transform_RefreshWorldMatrix
+    enter(c, entry - 0xC8, game::exe::fn::node::refreshWorld, game::exe::fn::other::BSP_Flare_WriteQuadProjected + 0x5C);  // Transform_RefreshWorldMatrix
 atB8C8FC:
     { const u32 bits = memory<u32>(esi + 0x100); x0 = {}; x0.u[0] = bits; }
     edi = arg2;
@@ -299,19 +299,19 @@ atB8C8FC:
     { const u32 bits = memory<u32>(esi + 0x108); x0 = {}; x0.u[0] = bits; }
     esi = arg1;
     word84 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD63418u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D63418); x0 = {}; x0.u[0] = bits; }
     word30 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     word2C = x0.u[0];
     ebx = 0;
     goto atB8C960;
 atB8C960:
-    fpu.push(memory<float>(ebx + 0xE13088));
+    fpu.push(memory<float>(ebx + game::exe::var::data::data_E13088));
     { const u32 bits = memory<u32>(edi + 0x10); x0 = {}; x0.u[0] = bits; }
     fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x34));
     word28 = x0.u[0];
     part<float>(wordB4, 0) = float(fpu.pop());
-    fpu.push(memory<float>(ebx + 0xE1308C));
+    fpu.push(memory<float>(ebx + game::exe::var::data::data_E1308C));
     fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x38));
     part<float>(wordB0, 0) = float(fpu.pop());
     fpu.push(part<float>(word28, 0));
@@ -395,15 +395,15 @@ atB8C960:
     part<float>(wordA4, 0) = float(fpu.pop());
     fpu.push(part<float>(word58, 0));
     part<float>(wordA0, 0) = float(fpu.pop());
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     ecx = memory<u32>(ebp + 0x1BC);
     word9C = x0.u[0];
-    enter(c, entry - 0xC8, 0xB70490u, 0xB8CAF6u);  // Camera_GetViewProjectionMatrix
+    enter(c, entry - 0xC8, game::exe::fn::planes::viewOfCamera, game::exe::fn::other::BSP_Flare_WriteQuadProjected + 0x256);  // Camera_GetViewProjectionMatrix
     wordCC = eax;
     eax = entry - 0x10;
     wordD0 = eax;
     ecx = entry - 0xA8;
-    enter(c, entry - 0xD0, 0xB62D10u, 0xB8CB08u);  // Vector4f_Transform
+    enter(c, entry - 0xD0, game::exe::fn::other::BSP_Vector4f_Transform, game::exe::fn::other::BSP_Flare_WriteQuadProjected + 0x268);  // Vector4f_Transform
     fpu.push(memory<float>(eax));
     part<float>(wordA8, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -440,7 +440,7 @@ atB8C960:
     part<float>(wordCC, 0) = float(fpu.pop());
     wordD0 = edx;
     ecx = edi + 0x18;
-    enter(c, entry - 0xD0, 0xB8C520u, 0xB8CBACu);  // Color32_Scale
+    enter(c, entry - 0xD0, game::exe::fn::other::BSP_Color32_Scale, game::exe::fn::other::BSP_Flare_WriteQuadProjected + 0x30C);  // Color32_Scale
     eax = memory<u32>(eax);
     memory<u32>(esi + 0x10) = eax;
     memory<u32>(esi + 0x14) = 0;
@@ -494,17 +494,17 @@ atB8C960:
 }
 
 x32::Rep rows[] = {
-    {0xB84F70, "auto_effects", "SystemFogOwner_ScalarDeletingDestructor", GAME_MEMBER(SystemFogOwner_ScalarDeletingDestructor)},
-    {0xB84FA0, "auto_effects", "SystemFogOwner_SetDirectionalColor28", GAME_MEMBER(SystemFogOwner_SetDirectionalColor28)},
-    {0xB84FD0, "auto_effects", "FogOwner_GetDirectionalColor", GAME_MEMBER(FogOwner_GetDirectionalColor)},
-    {0xB85200, "auto_effects", "Model_GetDiffuseColorByEffect_Provisional", GAME_REGISTERS(Model_GetDiffuseColorByEffect_Provisional)},
-    {0xB85310, "auto_effects", "Model_SetTextureSlotByEffect_Provisional", GAME_REGISTERS(Model_SetTextureSlotByEffect_Provisional)},
-    {0xB85B30, "auto_effects", "RefChain_UnlinkAndRelease", GAME_MEMBER(RefChain_UnlinkAndRelease)},
-    {0xB8B350, "auto_effects", "Flare_CentreWeight", GAME_MEMBER(Flare_CentreWeight)},
-    {0xB8B3B0, "auto_effects", "Flare_EdgeFade", GAME_MEMBER(Flare_EdgeFade)},
-    {0xB8C520, "auto_effects", "Color32_Scale", GAME_MEMBER(Color32_Scale)},
-    {0xB8C6B0, "auto_effects", "Flare_WriteQuadColour", GAME_MEMBER(Flare_WriteQuadColour)},
-    {0xB8C8A0, "auto_effects", "Flare_WriteQuadProjected", enter_B8C8A0},
+    {EXE_ROW(fn::effects::SystemFogOwner_ScalarDeletingDestructor), "auto_effects", "SystemFogOwner_ScalarDeletingDestructor", GAME_MEMBER(SystemFogOwner_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::ocean::fogDirection), "auto_effects", "SystemFogOwner_SetDirectionalColor28", GAME_MEMBER(SystemFogOwner_SetDirectionalColor28)},
+    {EXE_ROW(fn::render::BSP_FogOwner_GetDirectionalColor), "auto_effects", "FogOwner_GetDirectionalColor", GAME_MEMBER(FogOwner_GetDirectionalColor)},
+    {EXE_ROW(fn::models::BSP_Model_GetDiffuseColorByEffect_Provisional), "auto_effects", "Model_GetDiffuseColorByEffect_Provisional", GAME_REGISTERS(Model_GetDiffuseColorByEffect_Provisional)},
+    {EXE_ROW(fn::render::BSP_Model_SetTextureSlotByEffect_Provisional), "auto_effects", "Model_SetTextureSlotByEffect_Provisional", GAME_REGISTERS(Model_SetTextureSlotByEffect_Provisional)},
+    {EXE_ROW(fn::other::BSP_RefChain_UnlinkAndRelease), "auto_effects", "RefChain_UnlinkAndRelease", GAME_MEMBER(RefChain_UnlinkAndRelease)},
+    {EXE_ROW(fn::other::BSP_Flare_CentreWeight), "auto_effects", "Flare_CentreWeight", GAME_MEMBER(Flare_CentreWeight)},
+    {EXE_ROW(fn::other::BSP_Flare_EdgeFade), "auto_effects", "Flare_EdgeFade", GAME_MEMBER(Flare_EdgeFade)},
+    {EXE_ROW(fn::other::BSP_Color32_Scale), "auto_effects", "Color32_Scale", GAME_MEMBER(Color32_Scale)},
+    {EXE_ROW(fn::other::BSP_Flare_WriteQuadColour), "auto_effects", "Flare_WriteQuadColour", GAME_MEMBER(Flare_WriteQuadColour)},
+    {s32(game::exe::fn::other::BSP_Flare_WriteQuadProjected), "auto_effects", "Flare_WriteQuadProjected", enter_B8C8A0},
 };
 extern "C" const x32::Fn k3a_00B85310 = GAME_REGISTERS(Model_SetTextureSlotByEffect_Provisional); extern "C" void k3_00B85310(x32::Cpu& c) { k3a_00B85310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B85B30 = GAME_MEMBER(RefChain_UnlinkAndRelease); extern "C" void k3_00B85B30(x32::Cpu& c) { k3a_00B85B30(c); }   // K3 direct target

@@ -4,6 +4,6 @@
 namespace game::h9ac0b0 {
 
 namespace exe {
-inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }
+inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(game::exe::fn::entity::refreshWorld, self); }
 }
 }

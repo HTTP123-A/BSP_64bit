@@ -4,9 +4,9 @@
 #include "xscenebd9200e_types.h"
 
 namespace game::xscenebd9200e {
-constexpr u32 kTable_VFS = 0xD68380;   // table of functions
+constexpr u32 kTable_VFS = game::exe::var::rdata::rdata_D68380;   // table of functions
 namespace exe {
-inline s32 VFS_AdvanceMountIterator(Word self) { return call<s32>(0xBD97E0, self); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
+inline s32 VFS_AdvanceMountIterator(Word self) { return call<s32>(game::exe::fn::files::BSP_VFS_AdvanceMountIterator, self); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
 }
 }

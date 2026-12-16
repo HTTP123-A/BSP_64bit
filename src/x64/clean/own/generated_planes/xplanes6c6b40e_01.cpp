@@ -57,7 +57,7 @@ void function_6C8A70() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -72,7 +72,7 @@ void function_6C8AE0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -87,7 +87,7 @@ void function_6C8B50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -305,18 +305,18 @@ CG* CG_scalar_deleting_dtor(CG* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6C6B40, "auto_planes", "thunk_BSP_AirOpsSquadronKillObserver_OnNotify", GAME_MEMBER(thunk_BSP_AirOpsSquadronKillObserver_OnNotify)},
-    {0x6C7030, "auto_planes", "function_6C7030", GAME_MEMBER(function_6C7030)},
-    {0x6C71C0, "auto_planes", "AirOpsCallbackList_Destruct", GAME_MEMBER(AirOpsCallbackList_Destruct)},
-    {0x6C8A70, "auto_planes", "function_6C8A70", GAME_STDCALL(function_6C8A70)},
-    {0x6C8AE0, "auto_planes", "function_6C8AE0", GAME_STDCALL(function_6C8AE0)},
-    {0x6C8B50, "auto_planes", "function_6C8B50", GAME_STDCALL(function_6C8B50)},
-    {0x6C9310, "auto_planes", "thunk_BSP_AirOpsCallbackList8888_OnNotify", GAME_MEMBER(thunk_BSP_AirOpsCallbackList8888_OnNotify)},
-    {0x6CA010, "auto_planes", "function_6CA010", GAME_MEMBER(function_6CA010)},
-    {0x6CA0F0, "auto_planes", "function_6CA0F0", GAME_MEMBER(function_6CA0F0)},
-    {0x6CAC00, "auto_planes", "AirOpsBlock_ConstructBase", GAME_MEMBER(AirOpsBlock_ConstructBase)},
-    {0x6CC800, "auto_planes", "AirOpsStockSnapshot_Capture", GAME_MEMBER(AirOpsStockSnapshot_Capture)},
-    {0x6CDD40, "auto_planes", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::planes::thunk_BSP_AirOpsSquadronKillObserver_OnNotify), "auto_planes", "thunk_BSP_AirOpsSquadronKillObserver_OnNotify", GAME_MEMBER(thunk_BSP_AirOpsSquadronKillObserver_OnNotify)},
+    {EXE_ROW(fn::planes::function_6C7030), "auto_planes", "function_6C7030", GAME_MEMBER(function_6C7030)},
+    {EXE_ROW(fn::planes::AirOpsCallbackList_Destruct), "auto_planes", "AirOpsCallbackList_Destruct", GAME_MEMBER(AirOpsCallbackList_Destruct)},
+    {EXE_ROW(fn::planes::fn_6C8A70), "auto_planes", "function_6C8A70", GAME_STDCALL(function_6C8A70)},
+    {EXE_ROW(fn::planes::fn_6C8AE0), "auto_planes", "function_6C8AE0", GAME_STDCALL(function_6C8AE0)},
+    {EXE_ROW(fn::planes::fn_6C8B50), "auto_planes", "function_6C8B50", GAME_STDCALL(function_6C8B50)},
+    {EXE_ROW(fn::planes::thunk_BSP_AirOpsCallbackList8888_OnNotify), "auto_planes", "thunk_BSP_AirOpsCallbackList8888_OnNotify", GAME_MEMBER(thunk_BSP_AirOpsCallbackList8888_OnNotify)},
+    {EXE_ROW(fn::planes::fn_6CA010), "auto_planes", "function_6CA010", GAME_MEMBER(function_6CA010)},
+    {EXE_ROW(fn::planes::fn_6CA0F0), "auto_planes", "function_6CA0F0", GAME_MEMBER(function_6CA0F0)},
+    {EXE_ROW(fn::unitLife::constructAirBase), "auto_planes", "AirOpsBlock_ConstructBase", GAME_MEMBER(AirOpsBlock_ConstructBase)},
+    {EXE_ROW(fn::other::BSP_AirOpsStockSnapshot_Capture), "auto_planes", "AirOpsStockSnapshot_Capture", GAME_MEMBER(AirOpsStockSnapshot_Capture)},
+    {EXE_ROW(fn::planes::CG_scalar_deleting_dtor), "auto_planes", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
 };
 extern "C" const x32::Fn k3a_006C8A70 = GAME_STDCALL(function_6C8A70); extern "C" void k3_006C8A70(x32::Cpu& c) { k3a_006C8A70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006C8AE0 = GAME_STDCALL(function_6C8AE0); extern "C" void k3_006C8AE0(x32::Cpu& c) { k3a_006C8AE0(c); }   // K3 direct target

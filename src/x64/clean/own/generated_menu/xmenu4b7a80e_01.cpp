@@ -75,22 +75,22 @@ void enter_4BB600(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = memory<u32>(0xF8ABE8u);
+    ecx = memory<u32>(game::exe::var::users);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0xA3E510u, 0x4BB60Eu);  // XenonSystemManager_HasSelectedUser
+    enter(c, entry - 4, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, game::exe::fn::other::BSP_Platform_SelectedUserLiveByte + 0xE);  // XenonSystemManager_HasSelectedUser
     if (u8(eax) == 0) goto at4BB61E;
     ecx = esi;
-    enter(c, entry - 4, 0xA3EAD0u, 0x4BB619u);  // XenonSystemManager_GetSelectedSignInState
+    enter(c, entry - 4, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, game::exe::fn::other::BSP_Platform_SelectedUserLiveByte + 0x19);  // XenonSystemManager_GetSelectedSignInState
     if (eax == 2) goto at4BB622;
 at4BB61E:
     setLow(eax, 0);
     esi = word4;
     c.esp = entry + 4; return;
 at4BB622:
-    ecx = memory<u32>(0xF8ABE8u);
+    ecx = memory<u32>(game::exe::var::users);
     esi = word4;
-    { leaveTo(c, entry, 0xA3EB20u); return; }  // XenonSystemManager_GetActiveSlotByte118
+    { leaveTo(c, entry, game::exe::fn::other::BSP_XenonSystemManager_GetActiveSlotByte118); return; }  // XenonSystemManager_GetActiveSlotByte118
 }
 
 // 4BC830
@@ -145,7 +145,7 @@ void Screenshot_BeginSequence() {
     for (;;) {
         s32 global_E1899C = g_E1899C;
         ++g_E08210;
-        if (global_E1899C == 0) global_E1899C = 0xe18b1c;
+        if (global_E1899C == 0) global_E1899C = game::exe::var::data::data_E18B1C;
         exe::FormatString512(local, kText_s_04d, global_E1899C, g_E08210);
         const s32 result = exe::function_BF94C6(local);
         if (result == 0) {
@@ -218,18 +218,18 @@ s32 FrontEndFrame_GetOrCreate() {
 }
 
 x32::Rep rows[] = {
-    {0x4B7A80, "auto_menu", "function_4B7A80", GAME_MEMBER(function_4B7A80)},
-    {0x4B7D60, "auto_menu", "function_4B7D60", GAME_MEMBER(function_4B7D60)},
-    {0x4BAC20, "auto_menu", "Game_RaiseOptionsMenu", GAME_MEMBER(Game_RaiseOptionsMenu)},
-    {0x4BB600, "auto_menu", "Platform_SelectedUserLiveByte", enter_4BB600},
-    {0x4BC830, "auto_menu", "function_4BC830", GAME_STDCALL(function_4BC830)},
-    {0x4BCDF0, "auto_menu", "function_4BCDF0", GAME_MEMBER(function_4BCDF0)},
-    {0x4BCE80, "auto_menu", "function_4BCE80", GAME_MEMBER(function_4BCE80)},
-    {0x4BCEC0, "auto_menu", "function_4BCEC0", GAME_MEMBER(function_4BCEC0)},
-    {0x4BEA40, "auto_menu", "CutscenePlayerPtr_Delete", GAME_MEMBER(CutscenePlayerPtr_Delete)},
-    {0x4BFBF0, "auto_menu", "Screenshot_BeginSequence", GAME_STDCALL(Screenshot_BeginSequence)},
-    {0x4BFC70, "auto_menu", "Game_RaiseMultiplayerMenu", GAME_MEMBER(Game_RaiseMultiplayerMenu)},
-    {0x4C1AC0, "auto_menu", "FrontEndFrame_GetOrCreate", GAME_STDCALL(FrontEndFrame_GetOrCreate)},
+    {EXE_ROW(fn::menu::fn_4B7A80), "auto_menu", "function_4B7A80", GAME_MEMBER(function_4B7A80)},
+    {EXE_ROW(fn::menu::fn_4B7D60), "auto_menu", "function_4B7D60", GAME_MEMBER(function_4B7D60)},
+    {EXE_ROW(fn::menu::Game_RaiseOptionsMenu), "auto_menu", "Game_RaiseOptionsMenu", GAME_MEMBER(Game_RaiseOptionsMenu)},
+    {s32(game::exe::fn::other::BSP_Platform_SelectedUserLiveByte), "auto_menu", "Platform_SelectedUserLiveByte", enter_4BB600},
+    {EXE_ROW(fn::menu::fn_4BC830), "auto_menu", "function_4BC830", GAME_STDCALL(function_4BC830)},
+    {EXE_ROW(fn::menu::fn_4BCDF0), "auto_menu", "function_4BCDF0", GAME_MEMBER(function_4BCDF0)},
+    {EXE_ROW(fn::menu::function_4BCE80), "auto_menu", "function_4BCE80", GAME_MEMBER(function_4BCE80)},
+    {EXE_ROW(fn::menu::function_4BCEC0), "auto_menu", "function_4BCEC0", GAME_MEMBER(function_4BCEC0)},
+    {EXE_ROW(fn::menu::CutscenePlayerPtr_Delete), "auto_menu", "CutscenePlayerPtr_Delete", GAME_MEMBER(CutscenePlayerPtr_Delete)},
+    {EXE_ROW(fn::other::BSP_Screenshot_BeginSequence), "auto_menu", "Screenshot_BeginSequence", GAME_STDCALL(Screenshot_BeginSequence)},
+    {EXE_ROW(fn::hud::BSP_Game_RaiseMultiplayerMenu), "auto_menu", "Game_RaiseMultiplayerMenu", GAME_MEMBER(Game_RaiseMultiplayerMenu)},
+    {EXE_ROW(fn::menu::frameOwner), "auto_menu", "FrontEndFrame_GetOrCreate", GAME_STDCALL(FrontEndFrame_GetOrCreate)},
 };
 extern "C" const x32::Fn k3a_004B7D60 = GAME_MEMBER(function_4B7D60); extern "C" void k3_004B7D60(x32::Cpu& c) { k3a_004B7D60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BC830 = GAME_STDCALL(function_4BC830); extern "C" void k3_004BC830(x32::Cpu& c) { k3a_004BC830(c); }   // K3 direct target

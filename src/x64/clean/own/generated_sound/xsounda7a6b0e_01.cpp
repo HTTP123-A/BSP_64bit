@@ -21,7 +21,7 @@ float SoundChannel_GetPcmProgress(SoundChannel* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA7A6B0, "auto_sound", "SoundChannel_GetPcmProgress", GAME_MEMBER(SoundChannel_GetPcmProgress)},
+    {EXE_ROW(fn::sound::SoundChannel_GetPcmProgress), "auto_sound", "SoundChannel_GetPcmProgress", GAME_MEMBER(SoundChannel_GetPcmProgress)},
 };
 const bool installed = install(rows);
 }  // namespace

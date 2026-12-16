@@ -42,7 +42,7 @@ Object_2* function_BCF3C0(Object_1* object) {
 void enter_BCF3C0(Cpu& c) { enterPrivate(c, 0, [&] { return function_BCF3C0(incoming<Object_1*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xBCF3C0, "lanec_script", "function_BCF3C0", enter_BCF3C0},
+    {s32(game::exe::fn::script::fn_BCF3C0), "lanec_script", "function_BCF3C0", enter_BCF3C0},
 };
 const bool installed = install(rows);
 }  // namespace

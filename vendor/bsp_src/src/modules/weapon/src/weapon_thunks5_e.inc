@@ -3,13 +3,13 @@ extern "C" void __fastcall weapon32_rocket_goaway_enter_7b5f10(u32 s, u32) { CNT
 extern "C" void __fastcall weapon32_rocket_attack_run_tick_7b4f60(u32 s, u32, u32 dt) { CNT(205); Game32Env e; w5e::rocket_attack_run_tick_7b4f60(e, s, F(dt)); }
 extern "C" void __fastcall weapon32_rocket_go_towards_tick_7b4980(u32 s, u32, u32 dt) { CNT(206); Game32Env e; w5e::rocket_go_towards_tick_7b4980(e, s, F(dt)); }
 extern "C" void __fastcall weapon32_rocket_goaway_tick_7b6240(u32 s, u32, u32 dt) { CNT(207); Game32Env e; w5e::rocket_goaway_tick_7b6240(e, s, F(dt)); }
-static const u32 tick208_521ea0 = 0x521EA0;
-static const u32 tick208_803510 = 0x803510;
-static const u32 tick208_8fbce0 = 0x8FBCE0;
-static const u32 tick208_8fc219 = 0x8FC219;
-static const u32 tick208_8fc38a = 0x8FC38A;
-static const u32 tick208_8fc3eb = 0x8FC3EB;
-static const u32 tick208_927f10 = 0x927F10;
+static const u32 tick208_521ea0 = ::game::exe::fn::crew::orderedTarget;
+static const u32 tick208_803510 = ::game::exe::fn::entity::areHostile;
+static const u32 tick208_8fbce0 = ::game::exe::fn::crew::rest;
+static const u32 tick208_8fc219 = ::game::exe::fn::other::fn_8FC219;
+static const u32 tick208_8fc38a = ::game::exe::fn::other::fn_8FC38A;
+static const u32 tick208_8fc3eb = ::game::exe::fn::other::fn_8FC3EB;
+static const u32 tick208_927f10 = ::game::exe::fn::entity::isComputerPlayer;
 static u32 __fastcall tick208_argument(u32 bot, u32* target) {
     guns::PcScope precision(guns::pc_bits_now() ? guns::PC53 : guns::PC24);
     Game32Env e;
@@ -134,10 +134,10 @@ static void __fastcall old_weapon32_gunbot_turret_aim_fire_tick_8ffa20(u32 s, u3
 extern "C" void __fastcall weapon32_gunbot_turret_aim_fire_tick_8ffa20(u32 s, u32, u32 dt) { const Weapon64Hooks* const h = weapon64_weapon_hooks; if (h && h->spot) h->spot(s, F(dt), &old_weapon32_gunbot_turret_aim_fire_tick_8ffa20); else old_weapon32_gunbot_turret_aim_fire_tick_8ffa20(s, 0, F(dt)); }
 extern "C" void __fastcall weapon32_gunbot_read_props_turret_8feac0(u32 s, u32, u32 v) { CNT(211); Game32Env e; w5e::gunbot_read_props_turret_8feac0(e, s, v); }
 extern "C" void __fastcall weapon32_gunbot_write_props_turret_8fecf0(u32 s, u32, u32 v) { CNT(212); Game32Env e; w5e::gunbot_write_props_turret_8fecf0(e, s, v); }
-static const u32 tick213_child_521ea0 = 0x521EA0;
-static const u32 tick213_child_803510 = 0x803510;
-static const u32 tick213_child_8fbce0 = 0x8FBCE0;
-static const u32 tick213_child_927f10 = 0x927F10;
+static const u32 tick213_child_521ea0 = ::game::exe::fn::crew::orderedTarget;
+static const u32 tick213_child_803510 = ::game::exe::fn::entity::areHostile;
+static const u32 tick213_child_8fbce0 = ::game::exe::fn::crew::rest;
+static const u32 tick213_child_927f10 = ::game::exe::fn::entity::isComputerPlayer;
 static u32 __fastcall tick213_argument(u32 bot, u32 dt) {
     guns::PcScope precision(guns::pc_bits_now() ? guns::PC53 : guns::PC24);
     Game32Env e;

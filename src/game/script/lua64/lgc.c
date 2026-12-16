@@ -127,7 +127,7 @@ static void marktmu (global_State *g) {
 size_t luaC_separateudata (lua_State *L, int all) {
   global_State *g = G(L);
   size_t deadmem = 0;
-  GCObject * P32 *p = &g->mainthread->next;
+  P32P(GCObject) *p = &g->mainthread->next;
   GCObject *curr;
   while ((curr = *p) != NULL) {
     if (!(iswhite(curr) || all) || isfinalized(gco2u(curr)))
@@ -308,11 +308,11 @@ static l_mem propagatemark (global_State *g) {
       g->gray = p->gclist;
       traverseproto(g, p);
       return sizeof(Proto) + sizeof(Instruction) * p->sizecode +
-                             sizeof(Proto * P32) * p->sizep +
+                             sizeof(P32P(Proto)) * p->sizep +
                              sizeof(TValue) * p->sizek + 
                              sizeof(int) * p->sizelineinfo +
                              sizeof(LocVar) * p->sizelocvars +
-                             sizeof(TString * P32) * p->sizeupvalues;
+                             sizeof(P32P(TString)) * p->sizeupvalues;
     }
     default: lua_assert(0); return 0;
   }
@@ -403,7 +403,7 @@ static void freeobj (lua_State *L, GCObject *o) {
 #define sweepwholelist(L,p)	sweeplist(L,p,MAX_LUMEM)
 
 
-static GCObject * P32 *sweeplist (lua_State *L, GCObject * P32 *p, lu_mem count) {
+static P32P(GCObject) *sweeplist (lua_State *L, P32P(GCObject) *p, lu_mem count) {
   GCObject *curr;
   global_State *g = G(L);
   int deadmask = otherwhite(g);

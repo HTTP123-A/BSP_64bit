@@ -242,12 +242,12 @@ MaterialEffect* MaterialEffectRegistry_Load(String* string, u32) {
             exe::MaterialEffect_AssignName(construct, string);
             if (construct) break;
         }
-        exe::NativeString_Assign(advance(&string3, 16), 0xce4390);
+        exe::NativeString_Assign(advance(&string3, 16), s32(game::exe::var::rdata::rdata_CE4390));
         exe::NativeString_Concat(exe::NativeString_ConstructPrefixedHeader(advance(&string3, 24), kText_cannot_find_shader_in_shaderfx, p, string), &string2, advance(&string3, 16));
         advance(&string3, 24)->destroy();
         advance(&string3, 16)->destroy();
         auto* characters2 = string2.characters.get();
-        if (!characters2) characters2 = pointer<char>(0x108D5A4);
+        if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_108D5A4);
         call(imported(kImport_OutputDebugStringA), 0, {characters2});
         string2.destroy();
         exe::NativeString_Assign(advance(&string3, 16), kText_error_shfx);
@@ -288,18 +288,18 @@ MaterialEffectCacheEntry* MaterialEffectCacheEntry_CopyConstruct(MaterialEffectC
 void enter_B1B680(Cpu& c) { enterPrivate(c, 0, [&] { return ParticleClock_Destroy(incoming<ParticleClock*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xB18900, "auto_effects", "Material_ConstructWithEffect", GAME_MEMBER(Material_ConstructWithEffect)},
-    {0xB18D50, "auto_effects", "MaterialEffect_DestroyElevenNameHeaders", GAME_MEMBER(MaterialEffect_DestroyElevenNameHeaders)},
-    {0xB18D60, "auto_effects", "MaterialEffectBase_Construct", GAME_MEMBER(MaterialEffectBase_Construct)},
-    {0xB18E90, "auto_effects", "function_B18E90", GAME_STDCALL(function_B18E90)},
-    {0xB18EB0, "auto_effects", "MaterialEffectBase_Destroy", GAME_MEMBER(MaterialEffectBase_Destroy)},
-    {0xB18F70, "auto_effects", "MaterialEffect_AssignName", GAME_MEMBER(MaterialEffect_AssignName)},
-    {0xB19000, "auto_effects", "MaterialEffectBase_RefreshTextures", GAME_MEMBER(MaterialEffectBase_RefreshTextures)},
-    {0xB1B680, "auto_effects", "ParticleClock_Destroy", enter_B1B680},
-    {0xB2E940, "auto_effects", "MaterialEffectRegistry_ResolveKey", GAME_STDCALL(MaterialEffectRegistry_ResolveKey)},
-    {0xB2EBB0, "auto_effects", "MaterialEffectRegistry_Load", GAME_STDCALL(MaterialEffectRegistry_Load)},
-    {0xB2FA10, "auto_effects", "MaterialEffectCacheEntry_DestroyStorage", GAME_MEMBER(MaterialEffectCacheEntry_DestroyStorage)},
-    {0xB2FD10, "auto_effects", "MaterialEffectCacheEntry_CopyConstruct", GAME_MEMBER(MaterialEffectCacheEntry_CopyConstruct)},
+    {EXE_ROW(fn::render::BSP_Material_ConstructWithEffect), "auto_effects", "Material_ConstructWithEffect", GAME_MEMBER(Material_ConstructWithEffect)},
+    {EXE_ROW(fn::effects::MaterialEffect_DestroyElevenNameHeaders), "auto_effects", "MaterialEffect_DestroyElevenNameHeaders", GAME_MEMBER(MaterialEffect_DestroyElevenNameHeaders)},
+    {EXE_ROW(fn::render::BSP_MaterialEffectBase_Construct), "auto_effects", "MaterialEffectBase_Construct", GAME_MEMBER(MaterialEffectBase_Construct)},
+    {EXE_ROW(fn::effects::function_B18E90), "auto_effects", "function_B18E90", GAME_STDCALL(function_B18E90)},
+    {EXE_ROW(fn::render::BSP_MaterialEffectBase_Destroy), "auto_effects", "MaterialEffectBase_Destroy", GAME_MEMBER(MaterialEffectBase_Destroy)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_AssignName), "auto_effects", "MaterialEffect_AssignName", GAME_MEMBER(MaterialEffect_AssignName)},
+    {EXE_ROW(fn::effects::MaterialEffectBase_RefreshTextures), "auto_effects", "MaterialEffectBase_RefreshTextures", GAME_MEMBER(MaterialEffectBase_RefreshTextures)},
+    {s32(game::exe::fn::effects::BSP_ParticleClock_Destroy), "auto_effects", "ParticleClock_Destroy", enter_B1B680},
+    {EXE_ROW(fn::effects::MaterialEffectRegistry_ResolveKey), "auto_effects", "MaterialEffectRegistry_ResolveKey", GAME_STDCALL(MaterialEffectRegistry_ResolveKey)},
+    {EXE_ROW(fn::effects::MaterialEffectRegistry_Load), "auto_effects", "MaterialEffectRegistry_Load", GAME_STDCALL(MaterialEffectRegistry_Load)},
+    {EXE_ROW(fn::render::BSP_MaterialEffectCacheEntry_DestroyStorage), "auto_effects", "MaterialEffectCacheEntry_DestroyStorage", GAME_MEMBER(MaterialEffectCacheEntry_DestroyStorage)},
+    {EXE_ROW(fn::render::BSP_MaterialEffectCacheEntry_CopyConstruct), "auto_effects", "MaterialEffectCacheEntry_CopyConstruct", GAME_MEMBER(MaterialEffectCacheEntry_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00B18900 = GAME_MEMBER(Material_ConstructWithEffect); extern "C" void k3_00B18900(x32::Cpu& c) { k3a_00B18900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B18EB0 = GAME_MEMBER(MaterialEffectBase_Destroy); extern "C" void k3_00B18EB0(x32::Cpu& c) { k3a_00B18EB0(c); }   // K3 direct target

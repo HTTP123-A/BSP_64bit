@@ -5,37 +5,37 @@
 #include "xscene8f5670e_types.h"
 
 namespace game::xscene8f5670e {
-constexpr u32 kTable_PropertyTreeLibrary = 0xD1650C;   // table of functions
-constexpr u32 kTable_PropertyTreeLibrary_ = 0xD162C8;   // table of functions
-constexpr u32 kTable_ScenePropertyBag = 0xD16504;   // table of functions
-constexpr u32 kTable_ScenePropertyBag_ = 0xD162C4;   // table of functions
-constexpr u32 kText_CPropTreeLibrary_Load = 0xD1653C;   // "CPropTreeLibrary::Load "
-constexpr u32 kText_enum = 0xD1652C;   // "enum"
-constexpr u32 kText_properties = 0xCE568C;   // "properties"
-constexpr u32 kText_x = 0xD16534;   // ";{}=:()"
-inline Ref<SceneNameHash>& g_E18678 = global<Ref<SceneNameHash>>(0xE18678);
-inline Ref<EnumTable>& g_E1867C = global<Ref<EnumTable>>(0xE1867C);
+constexpr u32 kTable_PropertyTreeLibrary = game::exe::var::rdata::rdata_D1650C;   // table of functions
+constexpr u32 kTable_PropertyTreeLibrary_ = game::exe::vtable::PropertyTreeLibrary;   // table of functions
+constexpr u32 kTable_ScenePropertyBag = game::exe::var::rdata::rdata_D16504;   // table of functions
+constexpr u32 kTable_ScenePropertyBag_ = game::exe::vtable::ScenePropertyBag;   // table of functions
+constexpr u32 kText_CPropTreeLibrary_Load = game::exe::var::text::CPropTreeLibrary_Load;   // "CPropTreeLibrary::Load "
+constexpr u32 kText_enum = game::exe::var::text::enum_;   // "enum"
+constexpr u32 kText_properties = game::exe::var::text::properties;   // "properties"
+constexpr u32 kText_x = game::exe::var::rdata::rdata_D16534;   // ";{}=:()"
+inline Ref<SceneNameHash>& g_E18678 = global<Ref<SceneNameHash>>(game::exe::var::data::data_E18678);
+inline Ref<EnumTable>& g_E1867C = global<Ref<EnumTable>>(game::exe::var::data::data_E1867C);
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(0x4261A0, self, {a1, a2}); }
-inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, 0x438E10, self, edx_); }
-inline ScenePropertyBag* SceneDatabase_LookupNameTableValue(Word self, Word ebx_, Word a1) { return callWith<ScenePropertyBag*>(0x469B60, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline SceneEnum* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<SceneEnum*>(0x48E960, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, 0x8D8960, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(0x8D8A70, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(0x8D9930, self, {a1}); }
-inline Object_10* SceneTokenizer_ReadToken(Word self) { return call<Object_10*>(0x8D9980, self); }
-inline SceneTokenizer* SceneTokenizer_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<SceneTokenizer*>(k3_008D9CF0, 0x8D9CF0, self, {a1, a2, a3}); }
-inline s32 SceneNameHash_InsertOrReplace(Word self, Word a1, Word a2) { return callVia<s32>(k3_008F29A0, 0x8F29A0, self, {a1, a2}); }
-inline s32 EnumTable_InsertOrReplaceCEnumByName(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0x8F2B90, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline u8 EnumTable_ContainsName(Word self, Word ebx_, Word a1) { return callWith<u8>(0x8F2C10, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline u8 SceneNameHash_ContainsName(Word self, Word ebx_, Word a1) { return callWith<u8>(0x8F2DB0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 SceneEnum_ReadSymbols(Word self, Word a1) { return callVia<s32>(k3_008F31A0, 0x8F31A0, self, {a1}); }
-inline s32 PropertyLibraryMap_ClearOwnedBags(Word self) { return call<s32>(0x8F4C50, self); }
-inline SceneEnum* CEnum_ConstructStorage(Word self) { return callVia<SceneEnum*>(k3_008F4DD0, 0x8F4DD0, self); }
-inline s32 ScenePropertyBag_Parse(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x8F5A00, self, {a1, a2, a3}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
+inline ScenePropertyBag* SceneDatabase_LookupNameTableValue(Word self, Word ebx_, Word a1) { return callWith<ScenePropertyBag*>(game::exe::fn::other::BSP_SceneDatabase_LookupNameTableValue, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline SceneEnum* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<SceneEnum*>(game::exe::fn::other::BSP_EnumTable_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
+inline Object_10* SceneTokenizer_ReadToken(Word self) { return call<Object_10*>(game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
+inline SceneTokenizer* SceneTokenizer_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<SceneTokenizer*>(k3_008D9CF0, game::exe::fn::other::BSP_SceneTokenizer_Construct, self, {a1, a2, a3}); }
+inline s32 SceneNameHash_InsertOrReplace(Word self, Word a1, Word a2) { return callVia<s32>(k3_008F29A0, game::exe::fn::other::BSP_SceneNameHash_InsertOrReplace, self, {a1, a2}); }
+inline s32 EnumTable_InsertOrReplaceCEnumByName(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::BSP_EnumTable_InsertOrReplaceCEnumByName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline u8 EnumTable_ContainsName(Word self, Word ebx_, Word a1) { return callWith<u8>(game::exe::fn::other::BSP_EnumTable_ContainsName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline u8 SceneNameHash_ContainsName(Word self, Word ebx_, Word a1) { return callWith<u8>(game::exe::fn::other::BSP_SceneNameHash_ContainsName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 SceneEnum_ReadSymbols(Word self, Word a1) { return callVia<s32>(k3_008F31A0, game::exe::fn::other::BSP_SceneEnum_ReadSymbols, self, {a1}); }
+inline s32 PropertyLibraryMap_ClearOwnedBags(Word self) { return call<s32>(game::exe::fn::propertyLibraryMap::clearOwnedBags, self); }
+inline SceneEnum* CEnum_ConstructStorage(Word self) { return callVia<SceneEnum*>(k3_008F4DD0, game::exe::fn::other::BSP_CEnum_ConstructStorage, self); }
+inline s32 ScenePropertyBag_Parse(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_ScenePropertyBag_Parse, self, {a1, a2, a3}); }
 }
 }

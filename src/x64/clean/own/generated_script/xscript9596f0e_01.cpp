@@ -145,12 +145,12 @@ Scene* Scene_ClassPreloadAliasForLuaClass(Scene* self, s32 extra) {
 }
 
 x32::Rep rows[] = {
-    {0x9596F0, "auto_script", "function_9596F0", GAME_CDECL(function_9596F0)},
-    {0x9597E0, "auto_script", "uninitialized_copy_14", GAME_REGISTERS(uninitialized_copy_14)},
-    {0x95A740, "auto_script", "uninitialized_fill_n_14", GAME_REGISTERS(uninitialized_fill_n_14)},
-    {0x95C090, "auto_script", "function_95C090", GAME_MEMBER(function_95C090)},
-    {0x95C0F0, "auto_script", "function_95C0F0", GAME_MEMBER(function_95C0F0)},
-    {0x95C1C0, "auto_script", "Scene_ClassPreloadAliasForLuaClass", GAME_REGISTERS(Scene_ClassPreloadAliasForLuaClass)},
+    {EXE_ROW(fn::script::fn_9596F0), "auto_script", "function_9596F0", GAME_CDECL(function_9596F0)},
+    {EXE_ROW(fn::app::uninitialized_copy_14_009597e0), "auto_script", "uninitialized_copy_14", GAME_REGISTERS(uninitialized_copy_14)},
+    {EXE_ROW(fn::app::uninitialized_fill_n_14_0095a740), "auto_script", "uninitialized_fill_n_14", GAME_REGISTERS(uninitialized_fill_n_14)},
+    {EXE_ROW(fn::script::fn_95C090), "auto_script", "function_95C090", GAME_MEMBER(function_95C090)},
+    {EXE_ROW(fn::script::fn_95C0F0), "auto_script", "function_95C0F0", GAME_MEMBER(function_95C0F0)},
+    {EXE_ROW(fn::script::Scene_ClassPreloadAliasForLuaClass), "auto_script", "Scene_ClassPreloadAliasForLuaClass", GAME_REGISTERS(Scene_ClassPreloadAliasForLuaClass)},
 };
 extern "C" const x32::Fn k3a_009596F0 = GAME_CDECL(function_9596F0); extern "C" void k3_009596F0(x32::Cpu& c) { k3a_009596F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009597E0 = GAME_REGISTERS(uninitialized_copy_14); extern "C" void k3_009597E0(x32::Cpu& c) { k3a_009597E0(c); }   // K3 direct target

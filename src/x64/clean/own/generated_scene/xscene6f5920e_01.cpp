@@ -663,17 +663,17 @@ String* MessageMap_BuildPath(String* string, String* string2) {
 }
 
 x32::Rep rows[] = {
-    {0x6F5920, "auto_scene", "CommandBuilding_IsSelectable", GAME_MEMBER(CommandBuilding_IsSelectable)},
-    {0x6F5960, "auto_scene", "CommandBuilding_CaptureRangeSquared", GAME_MEMBER(CommandBuilding_CaptureRangeSquared)},
-    {0x6F5AE0, "auto_scene", "CommandBuilding_Destruct", GAME_MEMBER(CommandBuilding_Destruct)},
-    {0x6F5C10, "auto_scene", "CommandBuilding_Allocate", GAME_MEMBER(CommandBuilding_Allocate)},
-    {0x6F6740, "auto_scene", "CommandBuilding_InitAll", GAME_MEMBER(CommandBuilding_InitAll)},
-    {0x6F6760, "auto_scene", "CommandBuilding_CaptureTick", GAME_MEMBER(CommandBuilding_CaptureTick)},
-    {0x6FC480, "auto_scene", "ElevatorPlatform_Tick", GAME_MEMBER(ElevatorPlatform_Tick)},
-    {0x700B60, "auto_scene", "DummyTarget_DetachFromWorldLists", GAME_MEMBER(DummyTarget_DetachFromWorldLists)},
-    {0x700DD0, "auto_scene", "DummyTargetBulletClass_CreateEntity", GAME_MEMBER(DummyTargetBulletClass_CreateEntity)},
-    {0x7021C0, "auto_scene", "MessageLoad_InitRecord", GAME_STDCALL(MessageLoad_InitRecord)},
-    {0x702A80, "auto_scene", "MessageMap_BuildPath", GAME_STDCALL(MessageMap_BuildPath)},
+    {EXE_ROW(fn::scene::CommandBuilding_IsSelectable), "auto_scene", "CommandBuilding_IsSelectable", GAME_MEMBER(CommandBuilding_IsSelectable)},
+    {EXE_ROW(fn::scene::CommandBuilding_CaptureRangeSquared), "auto_scene", "CommandBuilding_CaptureRangeSquared", GAME_MEMBER(CommandBuilding_CaptureRangeSquared)},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_Destruct), "auto_scene", "CommandBuilding_Destruct", GAME_MEMBER(CommandBuilding_Destruct)},
+    {EXE_ROW(fn::scene::CommandBuilding_Allocate), "auto_scene", "CommandBuilding_Allocate", GAME_MEMBER(CommandBuilding_Allocate)},
+    {EXE_ROW(fn::scene::CommandBuilding_InitAll), "auto_scene", "CommandBuilding_InitAll", GAME_MEMBER(CommandBuilding_InitAll)},
+    {EXE_ROW(fn::scene::CommandBuilding_CaptureTick), "auto_scene", "CommandBuilding_CaptureTick", GAME_MEMBER(CommandBuilding_CaptureTick)},
+    {EXE_ROW(fn::planes::stepElevator), "auto_scene", "ElevatorPlatform_Tick", GAME_MEMBER(ElevatorPlatform_Tick)},
+    {EXE_ROW(fn::scene::DummyTarget_DetachFromWorldLists), "auto_scene", "DummyTarget_DetachFromWorldLists", GAME_MEMBER(DummyTarget_DetachFromWorldLists)},
+    {EXE_ROW(fn::scene::DummyTargetBulletClass_CreateEntity), "auto_scene", "DummyTargetBulletClass_CreateEntity", GAME_MEMBER(DummyTargetBulletClass_CreateEntity)},
+    {EXE_ROW(fn::app::BSP_MessageLoad_InitRecord_007021c0), "auto_scene", "MessageLoad_InitRecord", GAME_STDCALL(MessageLoad_InitRecord)},
+    {EXE_ROW(fn::other::BSP_MessageMap_BuildPath), "auto_scene", "MessageMap_BuildPath", GAME_STDCALL(MessageMap_BuildPath)},
 };
 extern "C" const x32::Fn k3a_00702A80 = GAME_STDCALL(MessageMap_BuildPath); extern "C" void k3_00702A80(x32::Cpu& c) { k3a_00702A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007021C0 = GAME_STDCALL(MessageLoad_InitRecord); extern "C" void k3_007021C0(x32::Cpu& c) { k3a_007021C0(c); }   // K3 direct target

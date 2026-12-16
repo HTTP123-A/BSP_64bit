@@ -83,7 +83,7 @@ s32 LandingPoint_ReadPaths(LandingPoint* self) {
         }
         string3.destroy();
         auto* characters2 = string2.characters.get();
-        if (!characters2) characters2 = pointer<char>(0xE198ED);
+        if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_E198ED);
         auto* find = exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, characters2);
         if (find && find->type == 6) {
             auto* scenePropertyBag_C = find->scenePropertyBag_C.get();
@@ -160,9 +160,9 @@ LandingSlotMessage* LandingSlotMessage_Construct(LandingSlotMessage* self, Objec
 void enter_6ACB40(Cpu& c) { enterPrivate(c, 0, [&] { return LandingPoint_Destruct(incoming<LandingPoint*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x6ACB40, "auto_ships", "LandingPoint_Destruct", enter_6ACB40},
-    {0x6ACDC0, "auto_ships", "LandingPoint_ReadPaths", GAME_MEMBER(LandingPoint_ReadPaths)},
-    {0x6BD520, "auto_ships", "LandingSlotMessage_Construct", GAME_MEMBER(LandingSlotMessage_Construct)},
+    {s32(game::exe::fn::planes::BSP_LandingPoint_Destruct), "auto_ships", "LandingPoint_Destruct", enter_6ACB40},
+    {EXE_ROW(fn::ships::LandingPoint_ReadPaths), "auto_ships", "LandingPoint_ReadPaths", GAME_MEMBER(LandingPoint_ReadPaths)},
+    {EXE_ROW(fn::planes::slotMessage), "auto_ships", "LandingSlotMessage_Construct", GAME_MEMBER(LandingSlotMessage_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

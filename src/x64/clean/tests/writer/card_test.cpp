@@ -51,7 +51,7 @@ u32 makeDevice(Random& r) {
     global<u8>(d + 0x1D8A) = r.chance(20); global<u8>(d + 0x1D8B) = r.chance(50); at(d + 0x1D90) = static_cast<u32>(r.below(8) < 6 ? 0 : r.below(3));
     at(d + 0x19AC) = r.chance(50);
     at(d + 0x1974) = 0x1974; at(d + 0x1978) = 0x1978;
-    global<u32>(render::calls::kRenderer) = d;
+    global<u32>(::game::exe::var::mission::renderer) = d;
     return d;
 }
 void sayDevice(u32 d) {

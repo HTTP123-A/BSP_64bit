@@ -110,7 +110,7 @@ s32 EffectTraceLine_ReadLua(EffectTracer* self, LuaObject* luaObject) {
         else {
             exe::LuaObject_Destruct(advance(&string, 340), exe::NativeString_Assign(advance(&string, 20), exe::LuaObject_GetString(exe::LuaObject_GetByName(luaObject, advance(&string, 340), kText_TextureName))));
             particleTexture = pointer<ParticleTexture>(at<s32>(&string, 24));
-            if (!particleTexture) particleTexture = pointer<ParticleTexture>(0xF87570);
+            if (!particleTexture) particleTexture = pointer<ParticleTexture>(game::exe::var::data::data_F87570);
             const s32 countFrames = exe::ParticleTexture_CountFrames(particleTexture, particleTexture);
             ParticleTexture* particleTexture2{};
             if (countFrames == 0) {
@@ -150,7 +150,7 @@ s32 EffectTraceLine_ReadLua(EffectTracer* self, LuaObject* luaObject) {
                 do {
                     exe::ParticleTexture_ConstructFrameName(advance(&string, 8), particleTexture, value5);
                     ParticleTexture* particleTexture3 = pointer<ParticleTexture>(at<s32>(&string, 12));
-                    if (!particleTexture3) particleTexture3 = pointer<ParticleTexture>(0xF87570);
+                    if (!particleTexture3) particleTexture3 = pointer<ParticleTexture>(game::exe::var::data::data_F87570);
                     auto* item3 = exe::TextureAtlas_FindItem(g_F8C26C, particleTexture3);
                     at<s32>(&string, 16) = addressOf(item3);
                     if (!item3) {
@@ -229,11 +229,11 @@ s32 EffectTraceLine_ReadLua(EffectTracer* self, LuaObject* luaObject) {
     }
     at<float>(self, -20) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 280), kText_TailLength), 16.0f);
     exe::LuaObject_Destruct(advance(&string, 280), 0);
-    at<float>(self, -16) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 320), kText_HeadRadius), 0x3f4ccccd);
+    at<float>(self, -16) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 320), kText_HeadRadius), s32(floatBits(0.8f)));
     exe::LuaObject_Destruct(advance(&string, 320), 0);
     at<float>(self, -12) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 360), kText_BulletLifeTime), 2.0f);
     exe::LuaObject_Destruct(advance(&string, 360), 0);
-    at<float>(self, -8) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 400), kText_BulletFadeBegin), 0x3fcccccd);
+    at<float>(self, -8) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 400), kText_BulletFadeBegin), s32(floatBits(1.6f)));
     exe::LuaObject_Destruct(advance(&string, 400), 0);
     at<float>(self, -4) = at<float>(self, -12) - at<float>(self, -8);
     const bool isNil = exe::LuaObject_IsNil(exe::LuaObject_GetByName(luaObject, advance(&string, 440), kText_TailColor));
@@ -361,12 +361,12 @@ s32 EffectShake_ReadLua(EffectShake* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x8566B0, "auto_script", "TorpedoClass_ReadLuaFields", GAME_MEMBER(TorpedoClass_ReadLuaFields)},
-    {0x858700, "auto_script", "EffectTraceLine_ReadLua", GAME_MEMBER(EffectTraceLine_ReadLua)},
-    {0x85F500, "auto_script", "WaterMineClass_ReadLuaFields", GAME_MEMBER(WaterMineClass_ReadLuaFields)},
-    {0x861C20, "auto_script", "FlagGridCC_SetCell", GAME_MEMBER(FlagGridCC_SetCell)},
-    {0x868BF0, "auto_script", "EffectComponent_ReadLuaBase", GAME_MEMBER(EffectComponent_ReadLuaBase)},
-    {0x868DE0, "auto_script", "EffectShake_ReadLua", GAME_MEMBER(EffectShake_ReadLua)},
+    {EXE_ROW(fn::script::TorpedoClass_ReadLuaFields), "auto_script", "TorpedoClass_ReadLuaFields", GAME_MEMBER(TorpedoClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::EffectTraceLine_ReadLua), "auto_script", "EffectTraceLine_ReadLua", GAME_MEMBER(EffectTraceLine_ReadLua)},
+    {EXE_ROW(fn::script::WaterMineClass_ReadLuaFields), "auto_script", "WaterMineClass_ReadLuaFields", GAME_MEMBER(WaterMineClass_ReadLuaFields)},
+    {EXE_ROW(fn::flagGridCC::setCell), "auto_script", "FlagGridCC_SetCell", GAME_MEMBER(FlagGridCC_SetCell)},
+    {EXE_ROW(fn::script::BSP_EffectComponent_ReadLuaBase), "auto_script", "EffectComponent_ReadLuaBase", GAME_MEMBER(EffectComponent_ReadLuaBase)},
+    {EXE_ROW(fn::script::EffectShake_ReadLua), "auto_script", "EffectShake_ReadLua", GAME_MEMBER(EffectShake_ReadLua)},
 };
 extern "C" const x32::Fn k3a_00868BF0 = GAME_MEMBER(EffectComponent_ReadLuaBase); extern "C" void k3_00868BF0(x32::Cpu& c) { k3a_00868BF0(c); }   // K3 direct target
 const bool installed = install(rows);

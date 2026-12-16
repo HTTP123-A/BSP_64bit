@@ -27,7 +27,7 @@ s32 function_5EF810(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -94,10 +94,10 @@ void enter_5FFD80(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5FF980u, 0x5FFD88u);  // HudPauseScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudPauseScreen_Destruct, game::exe::fn::shared::fn_5FFD80 + 0x8);  // HudPauseScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5FFD98;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5FFD95u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5FFD80 + 0x15);  // _free
 at5FFD98:
     eax = esi;
     esi = word4;
@@ -176,31 +176,31 @@ void SessionMessage196_Read(SessionMessage196* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x5EF4F0, "lanec_menu", "function_5EF4F0", GAME_STDCALL(function_5EF4F0)},
-    {0x5EF5F0, "lanec_menu", "function_5EF5F0", GAME_STDCALL(function_5EF5F0)},
-    {0x5EF810, "lanec_menu", "function_5EF810", GAME_MEMBER(function_5EF810)},
-    {0x5EFCD0, "lanec_menu", "PromptResult_OptionsDefaults", GAME_MEMBER(PromptResult_OptionsDefaults)},
-    {0x5F9640, "lanec_menu", "function_5F9640", GAME_STDCALL(function_5F9640)},
-    {0x5F96B0, "lanec_menu", "SessionMessage81_Write", GAME_MEMBER(SessionMessage81_Write)},
-    {0x5F96D0, "lanec_menu", "SessionMessage81_Read", GAME_MEMBER(SessionMessage81_Read)},
-    {0x5F97D0, "lanec_menu", "SessionMessage188_ScalarDelete", GAME_MEMBER(SessionMessage188_ScalarDelete)},
-    {0x5F9A00, "lanec_menu", "SessionMessage81_ScalarDelete", GAME_MEMBER(SessionMessage81_ScalarDelete)},
-    {0x5FAD60, "lanec_menu", "HudOrderScreen_CollectChildren", GAME_MEMBER(HudOrderScreen_CollectChildren)},
-    {0x5FC640, "lanec_menu", "PromptResult_SetQuitFlag", GAME_MEMBER(PromptResult_SetQuitFlag)},
-    {0x5FFA90, "lanec_menu", "HudPauseScreen_IsSelfManaged", GAME_STDCALL(HudPauseScreen_IsSelfManaged)},
-    {0x5FFD80, "lanec_menu", "sub_5FFD80", enter_5FFD80},
-    {0x6047B0, "lanec_menu", "HudPauseCheatScreen_IsSelfManaged", GAME_STDCALL(HudPauseCheatScreen_IsSelfManaged)},
-    {0x6047C0, "lanec_menu", "HudPauseCheatScreen_Enter", GAME_STDCALL(HudPauseCheatScreen_Enter)},
-    {0x6047D0, "lanec_menu", "HudPauseCheatScreen_Exit", GAME_STDCALL(HudPauseCheatScreen_Exit)},
-    {0x604800, "lanec_menu", "HudPauseCheatScreen_Update", GAME_STDCALL(HudPauseCheatScreen_Update)},
-    {0x604950, "lanec_menu", "HudPauseCheatScreen_CollectChildren", GAME_MEMBER(HudPauseCheatScreen_CollectChildren)},
-    {0x604EC0, "lanec_menu", "HudPlaneEffectsScreen_OnObjectReleased", GAME_MEMBER(HudPlaneEffectsScreen_OnObjectReleased)},
-    {0x605190, "lanec_menu", "PlaneChaseCamera_GetViewKind", GAME_STDCALL(PlaneChaseCamera_GetViewKind)},
-    {0x6051B0, "lanec_menu", "CG_scalar_deleting_dtor_00605250_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_00605250_Adjustor10)},
-    {0x6051C0, "lanec_menu", "CG_scalar_deleting_dtor_00605250_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_00605250_Adjustor170)},
-    {0x6051D0, "lanec_menu", "CG_scalar_deleting_dtor_00605250_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_00605250_Adjustor24)},
-    {0x6052E0, "lanec_menu", "SessionMessage196_Write", GAME_MEMBER(SessionMessage196_Write)},
-    {0x605300, "lanec_menu", "SessionMessage196_Read", GAME_MEMBER(SessionMessage196_Read)},
+    {EXE_ROW(fn::menu::fn_5EF4F0), "lanec_menu", "function_5EF4F0", GAME_STDCALL(function_5EF4F0)},
+    {EXE_ROW(fn::menu::function_5EF5F0), "lanec_menu", "function_5EF5F0", GAME_STDCALL(function_5EF5F0)},
+    {EXE_ROW(fn::menu::function_5EF810), "lanec_menu", "function_5EF810", GAME_MEMBER(function_5EF810)},
+    {EXE_ROW(fn::other::BSP_PromptResult_OptionsDefaults_005efcd0), "lanec_menu", "PromptResult_OptionsDefaults", GAME_MEMBER(PromptResult_OptionsDefaults)},
+    {EXE_ROW(fn::shared::fn_5F9640), "lanec_menu", "function_5F9640", GAME_STDCALL(function_5F9640)},
+    {EXE_ROW(fn::menu::SessionMessage81_Write), "lanec_menu", "SessionMessage81_Write", GAME_MEMBER(SessionMessage81_Write)},
+    {EXE_ROW(fn::menu::SessionMessage81_Read), "lanec_menu", "SessionMessage81_Read", GAME_MEMBER(SessionMessage81_Read)},
+    {EXE_ROW(fn::menu::SessionMessage188_ScalarDelete), "lanec_menu", "SessionMessage188_ScalarDelete", GAME_MEMBER(SessionMessage188_ScalarDelete)},
+    {EXE_ROW(fn::menu::SessionMessage81_ScalarDelete), "lanec_menu", "SessionMessage81_ScalarDelete", GAME_MEMBER(SessionMessage81_ScalarDelete)},
+    {EXE_ROW(fn::menu::HudOrderScreen_CollectChildren), "lanec_menu", "HudOrderScreen_CollectChildren", GAME_MEMBER(HudOrderScreen_CollectChildren)},
+    {EXE_ROW(fn::other::BSP_PromptResult_SetQuitFlag_005fc640), "lanec_menu", "PromptResult_SetQuitFlag", GAME_MEMBER(PromptResult_SetQuitFlag)},
+    {EXE_ROW(fn::menu::HudPauseScreen_IsSelfManaged), "lanec_menu", "HudPauseScreen_IsSelfManaged", GAME_STDCALL(HudPauseScreen_IsSelfManaged)},
+    {s32(game::exe::fn::shared::fn_5FFD80), "lanec_menu", "sub_5FFD80", enter_5FFD80},
+    {EXE_ROW(fn::menu::HudPauseCheatScreen_IsSelfManaged), "lanec_menu", "HudPauseCheatScreen_IsSelfManaged", GAME_STDCALL(HudPauseCheatScreen_IsSelfManaged)},
+    {EXE_ROW(fn::menu::HudPauseCheatScreen_Enter), "lanec_menu", "HudPauseCheatScreen_Enter", GAME_STDCALL(HudPauseCheatScreen_Enter)},
+    {EXE_ROW(fn::menu::HudPauseCheatScreen_Exit), "lanec_menu", "HudPauseCheatScreen_Exit", GAME_STDCALL(HudPauseCheatScreen_Exit)},
+    {EXE_ROW(fn::menu::HudPauseCheatScreen_Update), "lanec_menu", "HudPauseCheatScreen_Update", GAME_STDCALL(HudPauseCheatScreen_Update)},
+    {EXE_ROW(fn::menu::HudPauseCheatScreen_CollectChildren), "lanec_menu", "HudPauseCheatScreen_CollectChildren", GAME_MEMBER(HudPauseCheatScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::HudPlaneEffectsScreen_OnObjectReleased), "lanec_menu", "HudPlaneEffectsScreen_OnObjectReleased", GAME_MEMBER(HudPlaneEffectsScreen_OnObjectReleased)},
+    {EXE_ROW(fn::menu::PlaneChaseCamera_GetViewKind), "lanec_menu", "PlaneChaseCamera_GetViewKind", GAME_STDCALL(PlaneChaseCamera_GetViewKind)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00605250_Adjustor10), "lanec_menu", "CG_scalar_deleting_dtor_00605250_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_00605250_Adjustor10)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00605250_Adjustor170), "lanec_menu", "CG_scalar_deleting_dtor_00605250_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_00605250_Adjustor170)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_00605250_Adjustor24), "lanec_menu", "CG_scalar_deleting_dtor_00605250_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_00605250_Adjustor24)},
+    {EXE_ROW(fn::menu::SessionMessage196_Write), "lanec_menu", "SessionMessage196_Write", GAME_MEMBER(SessionMessage196_Write)},
+    {EXE_ROW(fn::menu::SessionMessage196_Read), "lanec_menu", "SessionMessage196_Read", GAME_MEMBER(SessionMessage196_Read)},
 };
 const bool installed = install(rows);
 }  // namespace

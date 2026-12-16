@@ -8,7 +8,7 @@ namespace {
 s32 LuaBinding_AISetSpawnSceneUnitsWeightMul(LuaBinding* self) {
     String string{};
     if (!(g_F8ABB0 & 1)) {
-        global<u32>(0xF8ABB0) |= 1;
+        global<u32>(game::exe::var::data::data_F8ABB0) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const u32 characters = string.characters.address;
         g_F8ABAC = 0;
@@ -57,7 +57,7 @@ s32 LuaBinding_AISetQuickSpawnTargetPos(LuaBinding* self) {
     struct { String part; u8 rest[4]; } string_{};
     String& string = string_.part;
     if (!(g_F8ABB8 & 1)) {
-        global<u32>(0xF8ABB8) |= 1;
+        global<u32>(game::exe::var::data::data_F8ABB8) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const u32 characters = string.characters.address;
         g_F8ABB4 = 0;
@@ -106,7 +106,7 @@ s32 LuaBinding_AISetQuickSpawnTargetPos(LuaBinding* self) {
 s32 LuaBinding_AIGetTargetWeight(LuaBinding* self) {
     String string{};
     if (!(g_F8ABC0 & 1)) {
-        global<u32>(0xF8ABC0) |= 1;
+        global<u32>(game::exe::var::data::data_F8ABC0) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const u32 characters = string.characters.address;
         g_F8ABBC = 0;
@@ -162,7 +162,7 @@ s32 LuaBinding_AIGetTargetWeight(LuaBinding* self) {
 s32 LuaBinding_AISetTargetWeight(LuaBinding* self) {
     String string{};
     if (!(g_F8ABC8 & 1)) {
-        global<u32>(0xF8ABC8) |= 1;
+        global<u32>(game::exe::var::data::data_F8ABC8) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const u32 characters = string.characters.address;
         g_F8ABC4 = 0;
@@ -331,7 +331,7 @@ s32 LuaBinding_AISetTargetWeight(LuaBinding* self) {
 // A38960
 s32 LuaBinding_AIReloadGlobals(LuaBinding* self) {
     if (!(g_F8ABD0 & 1)) {
-        global<u32>(0xF8ABD0) |= 1;
+        global<u32>(game::exe::var::data::data_F8ABD0) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_luakod);
         const u32 characters = string.characters.address;
@@ -356,11 +356,11 @@ s32 LuaBinding_AIReloadGlobals(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA37EB0, "auto_script", "LuaBinding_AISetSpawnSceneUnitsWeightMul", GAME_MEMBER(LuaBinding_AISetSpawnSceneUnitsWeightMul)},
-    {0xA38010, "auto_script", "LuaBinding_AISetQuickSpawnTargetPos", GAME_MEMBER(LuaBinding_AISetQuickSpawnTargetPos)},
-    {0xA38200, "auto_script", "LuaBinding_AIGetTargetWeight", GAME_MEMBER(LuaBinding_AIGetTargetWeight)},
-    {0xA38430, "auto_script", "LuaBinding_AISetTargetWeight", GAME_MEMBER(LuaBinding_AISetTargetWeight)},
-    {0xA38960, "auto_script", "LuaBinding_AIReloadGlobals", GAME_MEMBER(LuaBinding_AIReloadGlobals)},
+    {EXE_ROW(fn::script::LuaBinding_AISetSpawnSceneUnitsWeightMul), "auto_script", "LuaBinding_AISetSpawnSceneUnitsWeightMul", GAME_MEMBER(LuaBinding_AISetSpawnSceneUnitsWeightMul)},
+    {EXE_ROW(fn::script::LuaBinding_AISetQuickSpawnTargetPos), "auto_script", "LuaBinding_AISetQuickSpawnTargetPos", GAME_MEMBER(LuaBinding_AISetQuickSpawnTargetPos)},
+    {EXE_ROW(fn::script::LuaBinding_AIGetTargetWeight), "auto_script", "LuaBinding_AIGetTargetWeight", GAME_MEMBER(LuaBinding_AIGetTargetWeight)},
+    {EXE_ROW(fn::script::LuaBinding_AISetTargetWeight), "auto_script", "LuaBinding_AISetTargetWeight", GAME_MEMBER(LuaBinding_AISetTargetWeight)},
+    {EXE_ROW(fn::script::LuaBinding_AIReloadGlobals), "auto_script", "LuaBinding_AIReloadGlobals", GAME_MEMBER(LuaBinding_AIReloadGlobals)},
 };
 const bool installed = install(rows);
 }  // namespace

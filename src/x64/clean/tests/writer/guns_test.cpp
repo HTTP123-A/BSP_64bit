@@ -82,12 +82,12 @@ void makeTables() {
     counted[0] = addressFor(note<&s_endCounted>);
     tableOfGuns = addressOf(guns); tableOfObjects = addressOf(objects); tableOfCounted = addressOf(counted);
     const std::pair<u32, x32::Fn> replaced[] = {
-        {calls::kRefreshWorld, noteRefresh}, {calls::kInvert, noteInvert}, {calls::kSetNodeFlags, note<&s_setFlags>}, {calls::kClearNodeFlags, note<&s_clearFlags>},
-        {calls::kSetUpGun, note<&s_setUpGun>}, {calls::kOrderAngles, note<&s_order>}, {calls::kTurnModel, noteTurnModel}, {calls::kIsLocalPlayer, note<&s_localPlayer>},
-        {calls::kForgetTarget, note<&s_forgetTarget>}, {calls::kSetReload, noteReload}, {calls::kRearmBarrel, note<&s_rearm>}, {calls::kStopEffect, note<&s_stopEffect>},
-        {calls::kStopLoopedEffect, note<&s_stopLooped>}, {calls::kDeviceIsActive, note<&s_isActive>}, {calls::kRemoveGun, note<&s_removeGun>}, {calls::kLoadedTubes, noteLoaded},
-        {calls::kExpectedDamage, noteDamage}, {calls::kFindAmongNeighbours, note<&s_findNear>}, {calls::kRandomBetween, noteRandom}, {calls::kSettings, noteSettings},
-        {calls::kEndCounted, note<&s_endCounted>}};
+        {::game::exe::fn::entity::refreshWorld, noteRefresh}, {::game::exe::fn::math::invertAffine, noteInvert}, {::game::exe::fn::node::setFlags, note<&s_setFlags>}, {::game::exe::fn::node::clearFlags, note<&s_clearFlags>},
+        {::game::exe::fn::gun::setUp, note<&s_setUpGun>}, {::game::exe::fn::turningGun::orderAngles, note<&s_order>}, {::game::exe::fn::turningGun::turnModel, noteTurnModel}, {::game::exe::fn::unit::isLocalPlayersRole, note<&s_localPlayer>},
+        {::game::exe::fn::gun::forgetTarget, note<&s_forgetTarget>}, {::game::exe::fn::gun::setReload, noteReload}, {::game::exe::fn::gun::rearmBarrel, note<&s_rearm>}, {::game::exe::fn::pointEffect::stopAllParts, note<&s_stopEffect>},
+        {::game::exe::fn::gun::stopLoopedEffect, note<&s_stopLooped>}, {::game::exe::fn::device::isActive, note<&s_isActive>}, {::game::exe::fn::unit::removeGun, note<&s_removeGun>}, {::game::exe::fn::unit::loadedTubes, noteLoaded},
+        {::game::exe::fn::unit::expectedDamage, noteDamage}, {::game::exe::fn::plane::findTarget, note<&s_findNear>}, {::game::exe::fn::random::between, noteRandom}, {::game::exe::fn::settings::get, noteSettings},
+        {::game::exe::fn::counted::end, note<&s_endCounted>}};
     for (const auto& [address, f] : replaced) x32::set_fn(address, f, "note");
 }
 
@@ -210,10 +210,10 @@ void makeWorld(Random& r) {
     for (int i = 8; i < 12; ++i) w.sent[i] = std::bit_cast<u32>(anyAngle(r));
     for (int i = 0; i < 4; ++i) reinterpret_cast<u8*>(w.sent)[0x34 + i] = r.chance(60);
     reinterpret_cast<u8*>(w.sent)[0x1D] = r.chance(85);
-    const u32 lists[4] = {calls::kArtillery, calls::kAntiAir, calls::kTorpedoes, calls::kDepthCharges};
+    const u32 lists[4] = {::game::exe::var::categories::artillery, ::game::exe::var::categories::antiAir, ::game::exe::var::categories::torpedoes, ::game::exe::var::categories::depthCharges};
     const s32 categories[4][5] = {{2, 3, 4, 6, 12}, {1, 5, 6, 12, 12}, {7, 12}, {8, 12}};
     for (int i = 0; i < 4; ++i) for (int k = 0; k < (i < 2 ? 5 : 2); ++k) x32::m32(lists[i] + 4 * static_cast<u32>(k)) = static_cast<u32>(i < 2 && k == 4 ? 12 : categories[i][k]);
-    if (r.chance(50)) x32::m32(calls::kDepthCharges) = 0;
+    if (r.chance(50)) x32::m32(::game::exe::var::categories::depthCharges) = 0;
 }
 
 // ---- what came out
@@ -279,7 +279,7 @@ void run() {
         for (int i = 0; i < n; ++i) list.append({addressOf(&w.effects[i])}); run(0x7F7070, &list); return say("%d %d %d left %d", w.effects[0].users, w.effects[1].users, w.effects[2].users, list.count); });
     // turrets
     test1("aimAllToRest", 0x80E290, [](Run& run, Random&, World& w, Gun&) { run(0x80E290, &w.unit); return std::string(); });
-    test1("noteAim", 0x859830, [](Run& run, Random& r, World& w, Gun&) { global<float>(calls::kGameTime) = r.number(0, 9);
+    test1("noteAim", 0x859830, [](Run& run, Random& r, World& w, Gun&) { global<float>(::game::exe::var::clockA8) = r.number(0, 9);
         run(0x859830, &w.unit, {r.number(-9, 9), r.number(-9, 9), r.number(-9, 9), anyAngle(r), anyAngle(r)}); std::string text; const float* f = reinterpret_cast<const float*>(reinterpret_cast<const u8*>(&w.unit) + 0x4A0);
         for (int i = 0; i < 7; ++i) text += say("%.3f ", f[i]); return text; });
     test1("setUp", 0x85A3D0, [](Run& run, Random&, World&, Gun& g) -> std::string {
@@ -311,7 +311,7 @@ void run() {
         run(0x81DCB0, &w.unit); return reloads(w); });
     test1("setTorpedoStock", 0x81F8B0, [reloads](Run& run, Random& r, World& w, Gun&) { run(0x81F8B0, &w.unit, {r.below(30) - 2}); return say("spare %d ", w.unit.spareTorpedoes) + reloads(w); });
     test1("walk", 0x952080, [](Run& run, Random& r, World& w, Gun&) {
-        const u32 list = r.chance(50) ? calls::kArtillery : calls::kAntiAir; std::string text;
+        const u32 list = r.chance(50) ? ::game::exe::var::categories::artillery : ::game::exe::var::categories::antiAir; std::string text;
         run(0x952080, &w.unit, {list, w.walk});
         for (int i = 0; i < 20 && w.walk[1]; ++i) { text += say("%d %s ", w.walk[0], nameOf(static_cast<u32>(w.walk[1])).c_str()); run(0x9520E0, &w.unit, {list, w.walk}); }
         return text + say("end %d %d", w.walk[0], w.walk[1]); });

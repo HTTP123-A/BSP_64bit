@@ -49,7 +49,7 @@ float RandomState_NormalFloat(RandomState* self, float mean, float sigma) {
 }
 
 x32::Rep rows[] = {
-    {0xBF0DF0, "lanec_ocean", "RandomState_NormalFloat", GAME_MEMBER(RandomState_NormalFloat)},
+    {EXE_ROW(fn::other::BSP_RandomState_NormalFloat_00bf0df0), "lanec_ocean", "RandomState_NormalFloat", GAME_MEMBER(RandomState_NormalFloat)},
 };
 const bool installed = install(rows);
 }  // namespace

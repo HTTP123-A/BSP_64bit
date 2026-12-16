@@ -194,7 +194,7 @@ s32 GoAroundModifier_ParseLua(GoAroundModifier* self, LuaObject* table) {
 }
 
 x32::Rep rows[] = {
-    {0x7A3100, "auto_script", "GoAroundModifier_ParseLua", GAME_MEMBER(GoAroundModifier_ParseLua)},
+    {EXE_ROW(fn::script::GoAroundModifier_ParseLua), "auto_script", "GoAroundModifier_ParseLua", GAME_MEMBER(GoAroundModifier_ParseLua)},
 };
 const bool installed = install(rows);
 }  // namespace

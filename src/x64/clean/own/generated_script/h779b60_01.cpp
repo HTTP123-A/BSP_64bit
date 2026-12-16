@@ -27,7 +27,7 @@ bool Unit_IsLocalPlayersRoleSlot(Unit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x779B60, "auto_script", "Unit_IsLocalPlayersRoleSlot", GAME_MEMBER(Unit_IsLocalPlayersRoleSlot)},
+    {EXE_ROW(fn::unit::isLocalPlayersRoleSlot), "auto_script", "Unit_IsLocalPlayersRoleSlot", GAME_MEMBER(Unit_IsLocalPlayersRoleSlot)},
 };
 const bool installed = install(rows);
 }  // namespace

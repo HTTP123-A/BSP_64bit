@@ -87,7 +87,7 @@ atBC9914:
     case 30: goto atBC9EDE;
     case 31: goto atBC9F0F;
     case 32: goto atBC9F24;
-    default: x32::trap(c, 0xBC9914u); return;
+    default: x32::trap(c, game::exe::fn::scene::fn_BC9890 + 0x84); return;
     }
 atBC991B:
     if (memory<u32>(edi + 8) != 0) goto atBC992C;
@@ -115,14 +115,14 @@ atBC9959:
     word48 = 0;
     edx = 0;
     ecx = 0;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9973u);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0xE3);
     memory<u32>(edi + 0x14) = eax;
     part<u8>(word20, 0) = u8(0x1Fu);
     part<u8>(word20, 1) = u8(0x8Bu);
     ecx = memory<u32>(edi + 0x14);
     word48 = 2;
     edx = entry - 0x20;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC998Eu);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0xFE);
     ebx = 0;
     memory<u32>(edi + 0x14) = eax;
     eax = word34;
@@ -147,7 +147,7 @@ atBC99A8:
     setLow(edx, u8(edx) & 0xFu);
     if (u8(edx) == 8) goto atBC99EF;
     eax = word2C;
-    memory<u32>(eax + 0x18) = 0xD65514u;  // "unknown compression method"
+    memory<u32>(eax + 0x18) = game::exe::var::text::unknown_compression_method;  // "unknown compression method"
     eax = word34;
     goto atBCAAC8;
 atBC99EF:
@@ -161,13 +161,13 @@ atBC99EF:
     if (carry || zero) goto atBC9A1A;
     edx = word2C;
     eax = word34;
-    memory<u32>(edx + 0x18) = 0xD65500u;  // "invalid window size"
+    memory<u32>(edx + 0x18) = game::exe::var::text::invalid_window_size;  // "invalid window size"
     goto atBCAAC8;
 atBC9A1A:
     word48 = 0;
     edx = 0;
     ecx = 0;
-    enter(c, entry - 0x48, 0xBCD720u, 0xBC9A25u);  // adler32
+    enter(c, entry - 0x48, game::exe::fn::scene::adler32, game::exe::fn::scene::fn_BC9890 + 0x195);  // adler32
     ecx = word2C;
     ebx = ebx >> 8;
     ebx = ~ebx;
@@ -184,7 +184,7 @@ atBC9A1A:
 atBC9A4D:
     edx = word2C;
     eax = word34;
-    memory<u32>(edx + 0x18) = 0xD654E8u;  // "incorrect header check"
+    memory<u32>(edx + 0x18) = game::exe::var::text::incorrect_header_check;  // "incorrect header check"
     goto atBCAAC8;
 atBC9A61:
     if (esi >= 0x10u) goto atBC9A8E;
@@ -206,12 +206,12 @@ atBC9A8E:
     memory<u32>(edi + 0x10) = ebx;
     if (zero) goto atBC9AA6;
     ecx = word2C;
-    memory<u32>(ecx + 0x18) = 0xD65514u;  // "unknown compression method"
+    memory<u32>(ecx + 0x18) = game::exe::var::text::unknown_compression_method;  // "unknown compression method"
     goto atBCAAC8;
 atBC9AA6:
     if ((ebx & 0xE000u) == 0) goto atBC9ABE;
     edx = word2C;
-    memory<u32>(edx + 0x18) = 0xD654CCu;  // "unknown header flags set"
+    memory<u32>(edx + 0x18) = game::exe::var::text::unknown_header_flags_set;  // "unknown header flags set"
     goto atBCAAC8;
 atBC9ABE:
     if ((ebx & 0x200u) == 0) goto atBC9AE6;
@@ -221,7 +221,7 @@ atBC9ABE:
     ecx = memory<u32>(edi + 0x14);
     word48 = 2;
     edx = entry - 0x20;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9ADFu);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x24F);
     memory<u32>(edi + 0x14) = eax;
     eax = word34;
 atBC9AE6:
@@ -257,7 +257,7 @@ atBC9B1B:
     ecx = memory<u32>(edi + 0x14);
     word48 = 4;
     edx = entry - 0x20;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9B4Fu);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x2BF);
     memory<u32>(edi + 0x14) = eax;
     eax = word34;
 atBC9B56:
@@ -287,7 +287,7 @@ atBC9B8B:
     ecx = memory<u32>(edi + 0x14);
     word48 = 2;
     edx = entry - 0x20;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9BADu);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x31D);
     memory<u32>(edi + 0x14) = eax;
     eax = word34;
 atBC9BB4:
@@ -320,7 +320,7 @@ atBC9BF4:
     ecx = memory<u32>(edi + 0x14);
     word48 = 2;
     edx = entry - 0x20;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9C19u);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x389);
     memory<u32>(edi + 0x14) = eax;
     eax = word34;
 atBC9C20:
@@ -345,7 +345,7 @@ atBC9C4A:
     ecx = memory<u32>(edi + 0x14);
     word48 = eax;
     edx = ebp;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9C65u);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x3D5);
     ecx = word30;
     memory<u32>(edi + 0x14) = eax;
     eax = word34;
@@ -377,7 +377,7 @@ atBC9CB3:
     word48 = ecx;
     ecx = memory<u32>(edi + 0x14);
     edx = ebp;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9CCBu);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x43B);
     ecx = word30;
     memory<u32>(edi + 0x14) = eax;
     eax = word34;
@@ -408,7 +408,7 @@ atBC9D15:
     ecx = memory<u32>(edi + 0x14);
     word48 = edx;
     edx = ebp;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9D2Fu);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x49F);
     ecx = word30;
     memory<u32>(edi + 0x14) = eax;
     eax = word34;
@@ -440,7 +440,7 @@ atBC9D89:
     ecx = memory<u16>(edi + 0x14);
     if (ebx == ecx) goto atBC9DA1;
     edx = word2C;
-    memory<u32>(edx + 0x18) = 0xD654B8u;  // "header crc mismatch"
+    memory<u32>(edx + 0x18) = game::exe::var::text::header_crc_mismatch;  // "header crc mismatch"
     goto atBCAAC8;
 atBC9DA1:
     ebx = 0;
@@ -450,7 +450,7 @@ atBC9DA9:
     word48 = 0;
     edx = 0;
     ecx = 0;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBC9DB4u);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x524);
     ecx = word2C;
     memory<u32>(edi + 0x14) = eax;
     memory<u32>(ecx + 0x30) = eax;
@@ -495,7 +495,7 @@ atBC9E2C:
     word48 = 0;
     edx = 0;
     ecx = 0;
-    enter(c, entry - 0x48, 0xBCD720u, 0xBC9E41u);  // adler32
+    enter(c, entry - 0x48, game::exe::fn::scene::adler32, game::exe::fn::scene::fn_BC9890 + 0x5B1);  // adler32
     edx = word2C;
     memory<u32>(edi + 0x14) = eax;
     memory<u32>(edx + 0x30) = eax;
@@ -540,7 +540,7 @@ atBC9EA7:
     case 1: goto atBC9EDE;
     case 2: goto atBC9F0F;
     case 3: goto atBC9F24;
-    default: x32::trap(c, 0xBC9EC2u); return;
+    default: x32::trap(c, game::exe::fn::scene::fn_BC9890 + 0x632); return;
     }
 atBC9EC9:
     ebx = ebx >> 2;
@@ -550,9 +550,9 @@ atBC9EC9:
     goto atBCAACE;
 atBC9EDE:
     ebx = ebx >> 2;
-    memory<u32>(edi + 0x44) = 0xD64AC8u;
+    memory<u32>(edi + 0x44) = game::exe::var::rdata::rdata_D64AC8;
     memory<u32>(edi + 0x4C) = 9;
-    memory<u32>(edi + 0x48) = 0xD652C8u;
+    memory<u32>(edi + 0x48) = game::exe::var::rdata::rdata_D652C8;
     memory<u32>(edi + 0x50) = 5;
     memory<u32>(edi) = 0x12u;
     word28 = ebx;
@@ -566,7 +566,7 @@ atBC9F0F:
     goto atBCAACE;
 atBC9F24:
     edx = word2C;
-    memory<u32>(edx + 0x18) = 0xD654A4u;  // "invalid block type"
+    memory<u32>(edx + 0x18) = game::exe::var::text::invalid_block_type;  // "invalid block type"
     memory<u32>(edi) = 0x1Bu;
 atBC9F35:
     ebx = ebx >> 2;
@@ -602,7 +602,7 @@ atBC9F7E:
     edx = edx >> 16;
     if (ecx == edx) goto atBC9FA1;
     ecx = word2C;
-    memory<u32>(ecx + 0x18) = 0xD65484u;  // "invalid stored block lengths"
+    memory<u32>(ecx + 0x18) = game::exe::var::text::invalid_stored_block_lengths;  // "invalid stored block lengths"
     goto atBCAAC8;
 atBC9FA1:
     ebx = 0;
@@ -630,7 +630,7 @@ atBC9FD9:
     word48 = edx;
     word4C = ebp;
     word50 = eax;
-    enter(c, entry - 0x50, 0xBF7680u, 0xBC9FF1u);  // _memcpy
+    enter(c, entry - 0x50, game::exe::fn::other::memcpy, game::exe::fn::scene::fn_BC9890 + 0x761);  // _memcpy
     eax = word30;
     word34 -= eax;
     word24 -= eax;
@@ -696,7 +696,7 @@ atBCA0A5:
     if (carry) goto atBCA0A5;
 atBCA0C9:
     edx = memory<u32>(edi + 0x60);
-    edx = memory<u16>(edx * 2 + 0xD65348);
+    edx = memory<u16>(edx * 2 + game::exe::var::rdata::rdata_D65348);
     ecx = u8(ebx);
     ecx &= 7;
     memory<u16>(edi + edx * 2 + 0x68) = u16(u16(ecx));
@@ -713,7 +713,7 @@ atBCA0F5:
     ecx = 1;
 atBCA104:
     edx = memory<u32>(edi + 0x60);
-    edx = memory<u16>(edx * 2 + 0xD65348);
+    edx = memory<u16>(edx * 2 + game::exe::var::rdata::rdata_D65348);
     memory<u16>(edi + edx * 2 + 0x68) = u16(0);
     memory<u32>(edi + 0x60) += ecx;
     if (memory<u32>(edi + 0x60) < eax) goto atBCA104;
@@ -731,17 +731,17 @@ atBCA11E:
     edx = edi + 0x68;
     ecx = 0;
     memory<u32>(eax) = 7;
-    enter(c, entry - 0x54, 0xBCD290u, 0xBCA14Au);
+    enter(c, entry - 0x54, game::exe::fn::scene::fn_BCD290, game::exe::fn::scene::fn_BC9890 + 0x8BA);
     { const u32 result = u32(eax); zero = result == 0; }
     word10 = eax;
     if (zero) goto atBCA176;
     eax = word2C;
-    memory<u32>(eax + 0x18) = 0xD65468u;  // "invalid code lengths set"
+    memory<u32>(eax + 0x18) = game::exe::var::text::invalid_code_lengths_set;  // "invalid code lengths set"
     eax = word34;
     goto atBCAAC8;
 atBCA166:
     edx = word2C;
-    memory<u32>(edx + 0x18) = 0xD65444u;  // "too many length or distance symbols"
+    memory<u32>(edx + 0x18) = game::exe::var::text::too_many_length_or_distance_symbols;  // "too many length or distance symbols"
     goto atBCAAC8;
 atBCA176:
     eax = word34;
@@ -885,7 +885,7 @@ atBCA31C:
     edx += 3;
     word30 = edx;
     ebx = ebx >> 3;
-    edx = 0xFFFFFFFDu;
+    edx = u32(-3);
     goto atBCA380;
 atBCA334:
     edx = ecx + 7;
@@ -912,7 +912,7 @@ atBCA36A:
     edx += 0xBu;
     word30 = edx;
     ebx = ebx >> 7;
-    edx = 0xFFFFFFF9u;
+    edx = u32(-7);
 atBCA380:
     edx -= ecx;
     ecx = word30;
@@ -941,11 +941,11 @@ atBCA3C8:
     goto atBCA3F7;
 atBCA3D9:
     edx = word2C;
-    memory<u32>(edx + 0x18) = 0xD65428u;  // "invalid bit length repeat"
+    memory<u32>(edx + 0x18) = game::exe::var::text::invalid_bit_length_repeat;  // "invalid bit length repeat"
     goto atBCA3F1;
 atBCA3E6:
     eax = word2C;
-    memory<u32>(eax + 0x18) = 0xD65428u;  // "invalid bit length repeat"
+    memory<u32>(eax + 0x18) = game::exe::var::text::invalid_bit_length_repeat;  // "invalid bit length repeat"
 atBCA3F1:
     memory<u32>(edi) = 0x1Bu;
 atBCA3F7:
@@ -963,13 +963,13 @@ atBCA3F7:
     edx = edi + 0x68;
     ecx = 1;
     memory<u32>(eax) = 9;
-    enter(c, entry - 0x54, 0xBCD290u, 0xBCA428u);
+    enter(c, entry - 0x54, game::exe::fn::scene::fn_BCD290, game::exe::fn::scene::fn_BC9890 + 0xB98);
     { const u32 result = u32(eax); zero = result == 0; }
     word10 = eax;
     if (zero) goto atBCA444;
     edx = word2C;
     eax = word34;
-    memory<u32>(edx + 0x18) = 0xD6540Cu;  // "invalid literal/lengths set"
+    memory<u32>(edx + 0x18) = game::exe::var::text::invalid_literal_lengths_set;  // "invalid literal/lengths set"
     goto atBCAAC8;
 atBCA444:
     eax = memory<u32>(edi + 0x64);
@@ -986,12 +986,12 @@ atBCA444:
     edx = edi + edx * 2 + 0x68;
     ecx = 2;
     memory<u32>(eax) = 6;
-    enter(c, entry - 0x54, 0xBCD290u, 0xBCA474u);
+    enter(c, entry - 0x54, game::exe::fn::scene::fn_BCD290, game::exe::fn::scene::fn_BC9890 + 0xBE4);
     { const u32 result = u32(eax); zero = result == 0; }
     word10 = eax;
     if (zero) goto atBCA490;
     eax = word2C;
-    memory<u32>(eax + 0x18) = 0xD653F4u;  // "invalid distances set"
+    memory<u32>(eax + 0x18) = game::exe::var::text::invalid_distances_set;  // "invalid distances set"
     eax = word34;
     goto atBCAAC8;
 atBCA490:
@@ -1011,7 +1011,7 @@ atBCA49A:
     memory<u32>(ecx) = ebp;
     memory<u32>(edi + 0x30) = ebx;
     memory<u32>(edi + 0x34) = esi;
-    enter(c, entry - 0x44, 0xBCCDD0u, 0xBCA4D3u);
+    enter(c, entry - 0x44, game::exe::fn::scene::fn_BCCDD0, game::exe::fn::scene::fn_BC9890 + 0xC43);
     eax = word2C;
     ecx = memory<u32>(eax + 0xC);
     edx = memory<u32>(eax + 0x10);
@@ -1146,7 +1146,7 @@ atBCA662:
 atBCA66D:
     if ((u8(edx) & 0x40u) == 0) goto atBCA682;
     edx = word2C;
-    memory<u32>(edx + 0x18) = 0xD653D8u;  // "invalid literal/length code"
+    memory<u32>(edx + 0x18) = game::exe::var::text::invalid_literal_length_code;  // "invalid literal/length code"
     goto atBCAAC8;
 atBCA682:
     edx &= 0xFu;
@@ -1288,7 +1288,7 @@ atBCA80D:
     word28 = ebx;
     if (zero) goto atBCA836;
     edx = word2C;
-    memory<u32>(edx + 0x18) = 0xD653C0u;  // "invalid distance code"
+    memory<u32>(edx + 0x18) = game::exe::var::text::invalid_distance_code;  // "invalid distance code"
     goto atBCAAC8;
 atBCA836:
     ecx = edx;
@@ -1329,7 +1329,7 @@ atBCA893:
     ecx += word18;
     if (memory<u32>(edi + 0x3C) <= ecx) goto atBCA8B3;
     edx = word2C;
-    memory<u32>(edx + 0x18) = 0xD653A0u;  // "invalid distance too far back"
+    memory<u32>(edx + 0x18) = game::exe::var::text::invalid_distance_too_far_back;  // "invalid distance too far back"
     goto atBCAAC8;
 atBCA8B3:
     memory<u32>(edi) = 0x16u;
@@ -1438,10 +1438,10 @@ atBCA9D8:
     { const u32 left = memory<u32>(edi + 0x10), right = 0, result = u32(left - right); zero = result == 0; }
     word48 = eax;
     if (zero) goto atBCAA0B;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBCAA09u);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x1179);
     goto atBCAA10;
 atBCAA0B:
-    enter(c, entry - 0x48, 0xBCD720u, 0xBCAA10u);  // adler32
+    enter(c, entry - 0x48, game::exe::fn::scene::adler32, game::exe::fn::scene::fn_BC9890 + 0x1180);  // adler32
 atBCAA10:
     ecx = word2C;
     memory<u32>(edi + 0x14) = eax;
@@ -1467,7 +1467,7 @@ atBCAA1E:
 atBCAA4D:
     if (ecx == memory<u32>(edi + 0x14)) goto atBCAA62;
     ecx = word2C;
-    memory<u32>(ecx + 0x18) = 0xD65388u;  // "incorrect data check"
+    memory<u32>(ecx + 0x18) = game::exe::var::text::incorrect_data_check;  // "incorrect data check"
     goto atBCAAC8;
 atBCAA62:
     ebx = 0;
@@ -1495,14 +1495,14 @@ atBCAA90:
 atBCAAB8:
     if (ebx == memory<u32>(edi + 0x18)) goto atBCAB14;
     ecx = word2C;
-    memory<u32>(ecx + 0x18) = 0xD65370u;  // "incorrect length check"
+    memory<u32>(ecx + 0x18) = game::exe::var::text::incorrect_length_check;  // "incorrect length check"
 atBCAAC8:
     memory<u32>(edi) = 0x1Bu;
 atBCAACE:
     ecx = memory<u32>(edi);
     if (ecx <= 0x1Cu) goto atBC9914;
 atBCAAD9:
-    eax = 0xFFFFFFFEu;
+    eax = u32(-2);
 atBCAADE:
     esi = word44;
     ebp = word40;
@@ -1535,7 +1535,7 @@ atBCAB1E:
     word10 = 1;
     goto atBCAB30;
 atBCAB28:
-    word10 = 0xFFFFFFFDu;
+    word10 = u32(-3);
 atBCAB30:
     ecx = word2C;
     edx = word1C;
@@ -1554,14 +1554,14 @@ atBCAB30:
 atBCAB61:
     eax = word18;
     ebx = word2C;
-    enter(c, entry - 0x44, 0xBC97B0u, 0xBCAB6Eu);
+    enter(c, entry - 0x44, game::exe::fn::scene::fn_BC97B0, game::exe::fn::scene::fn_BC9890 + 0x12DE);
     if (eax == 0) goto atBCAB85;
     memory<u32>(edi) = 0x1Cu;
 atBCAB78:
     esi = word44;
     ebp = word40;
     ebx = word3C;
-    eax = 0xFFFFFFFCu;
+    eax = u32(-4);
     edi = word38;
     c.esp = entry + 4; return;
 atBCAB85:
@@ -1581,10 +1581,10 @@ atBCAB85:
     { const u32 left = memory<u32>(edi + 0x10), right = 0, result = u32(left - right); zero = result == 0; }
     word48 = ebx;
     if (zero) goto atBCABC0;
-    enter(c, entry - 0x48, 0xBCDDF0u, 0xBCABBEu);
+    enter(c, entry - 0x48, game::exe::fn::scene::fn_BCDDF0, game::exe::fn::scene::fn_BC9890 + 0x132E);
     goto atBCABC5;
 atBCABC0:
-    enter(c, entry - 0x48, 0xBCD720u, 0xBCABC5u);  // adler32
+    enter(c, entry - 0x48, game::exe::fn::scene::adler32, game::exe::fn::scene::fn_BC9890 + 0x1335);  // adler32
 atBCABC5:
     memory<u32>(edi + 0x14) = eax;
     memory<u32>(esi + 0x30) = eax;
@@ -1611,7 +1611,7 @@ atBCABFC:
     esi = word44;
     ebp = word40;
     ebx = word3C;
-    eax = 0xFFFFFFFBu;
+    eax = u32(-5);
     edi = word38;
     c.esp = entry + 4; return;
 atBCAC15:
@@ -1622,13 +1622,13 @@ atBCAC15:
     edi = word38;
     c.esp = entry + 4; return;
 atBCAC21:
-    eax = 0xFFFFFFFEu;
+    eax = u32(-2);
     edi = word38;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xBC9890, "lanec_scene", "sub_BC9890", enter_BC9890},
+    {s32(game::exe::fn::scene::fn_BC9890), "lanec_scene", "sub_BC9890", enter_BC9890},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -82,7 +82,7 @@ u8 Session_DispatchEntityKindMessage(Session* self, Object_2* object, s32* to) {
 }
 
 x32::Rep rows[] = {
-    {0x77FE80, "auto_network", "Session_DispatchEntityKindMessage", GAME_MEMBER(Session_DispatchEntityKindMessage)},
+    {EXE_ROW(fn::network::BSP_Session_DispatchEntityKindMessage), "auto_network", "Session_DispatchEntityKindMessage", GAME_MEMBER(Session_DispatchEntityKindMessage)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -167,9 +167,9 @@ void WarningManager_DispatchAmmoTypeChannel(WarningManager* self, PlaneSquadron*
 }
 
 x32::Rep rows[] = {
-    {0x952140, "auto_weapons", "function_952140", GAME_STDCALL(function_952140)},
-    {0x977690, "auto_weapons", "WarningManager_ReportTorpedo", GAME_MEMBER(WarningManager_ReportTorpedo)},
-    {0x984BA0, "auto_weapons", "WarningManager_DispatchAmmoTypeChannel", GAME_MEMBER(WarningManager_DispatchAmmoTypeChannel)},
+    {EXE_ROW(fn::gunGroups::atEnd), "auto_weapons", "function_952140", GAME_STDCALL(function_952140)},
+    {EXE_ROW(fn::shipAi::torpedoWarning), "auto_weapons", "WarningManager_ReportTorpedo", GAME_MEMBER(WarningManager_ReportTorpedo)},
+    {EXE_ROW(fn::weapons::BSP_WarningManager_DispatchAmmoTypeChannel), "auto_weapons", "WarningManager_DispatchAmmoTypeChannel", GAME_MEMBER(WarningManager_DispatchAmmoTypeChannel)},
 };
 extern "C" const x32::Fn k3a_00984BA0 = GAME_MEMBER(WarningManager_DispatchAmmoTypeChannel); extern "C" void k3_00984BA0(x32::Cpu& c) { k3a_00984BA0(c); }   // K3 direct target
 const bool installed = install(rows);

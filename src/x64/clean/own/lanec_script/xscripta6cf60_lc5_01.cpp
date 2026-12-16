@@ -35,10 +35,10 @@ void enter_A6FBB0(Cpu& c) {
     word24 = edx;
     word28 = 0;
     edx = 0;
-    enter(c, entry - 0x28, 0xA70A10u, 0xA6FBEEu);  // luaM_realloc_
+    enter(c, entry - 0x28, game::exe::fn::script::luaM_realloc, game::exe::fn::script::fn_A6FBB0 + 0x3E);  // luaM_realloc_
     goto atA6FBF5;
 atA6FBF0:
-    enter(c, entry - 0x20, 0xA709F0u, 0xA6FBF5u);  // luaM_toobig
+    enter(c, entry - 0x20, game::exe::fn::script::luaM_toobig, game::exe::fn::script::fn_A6FBB0 + 0x45);  // luaM_toobig
 atA6FBF5:
     { const u32 result = u32(edi); zero = result == 0; less = s32(result) < 0; }
     ebx = memory<u32>(ebx + 0x10);
@@ -86,7 +86,7 @@ atA6FC4B:
     word24 = 0;
     word28 = ecx;
     ecx = word14;
-    enter(c, entry - 0x28, 0xA70A10u, 0xA6FC5Fu);  // luaM_realloc_
+    enter(c, entry - 0x28, game::exe::fn::script::luaM_realloc, game::exe::fn::script::fn_A6FBB0 + 0xAF);  // luaM_realloc_
     memory<u32>(ebx) = esi;
     memory<u32>(ebx + 8) = edi;
     esi = word20;
@@ -98,7 +98,7 @@ atA6FC65:
 }
 
 x32::Rep rows[] = {
-    {0xA6FBB0, "lanec_script", "sub_A6FBB0", enter_A6FBB0},
+    {s32(game::exe::fn::script::fn_A6FBB0), "lanec_script", "sub_A6FBB0", enter_A6FBB0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -32,28 +32,34 @@ void removePair(BroadPhase& list, Pair* pair) {
     removeItem(pair->b->pairs, pair);
     list.pairs.giveBack(pair);
 }
-void moveBehind(Bound* bound, Bound* place) {
-    if (bound == place || place->next.get() == bound) return;
+bool moveBehind(Bound* bound, Bound* place) {
+    if (bound == place || place->next.get() == bound) return false;
     bound->next->previous = bound->previous;
     bound->previous->next = bound->next;
     setRef(bound->previous, place);
     bound->next = place->next;
     setRef(place->next->previous, bound);
     setRef(place->next, bound);
+    return true;
 }
 
 // Bound goes to its place in the sorted list of this axis, pairs begin and end on the way
 class Sorter {
 public:
     Sorter(BroadPhase& list, Proxy* proxy, int axis) : list_(list), bounds_(list.bounds[axis]), proxy_(proxy), axis_(axis) {}
-    void up(Bound* bound) {
+    bool up(Bound* bound) {                                               // true: it moved
         Bound* at = bound->next.get();
         for (; at != &bounds_.tail && at->value < bound->value; at = at->next.get()) passed(at, bound->isLow() ? kEnds : kBegins, !bound->isLow());
-        moveBehind(bound, at->previous.get());
+        return moveBehind(bound, at->previous.get());
     }
     void down(Bound* bound) {
         Bound* at = bound->previous.get();
         for (; at != &bounds_.head && at->value > bound->value; at = at->previous.get()) passed(at, bound->isLow() ? kBegins : kEnds, !bound->isLow());
+        moveBehind(bound, at);
+    }
+    void insert(Bound* bound) {                                           // a new end goes down to its place, no pairs (C36E20)
+        Bound* at = bound->previous.get();
+        while (at != &bounds_.head && at->value > bound->value) at = at->previous.get();
         moveBehind(bound, at);
     }
 private:
@@ -73,14 +79,11 @@ private:
 
 void moveOnAxis(BroadPhase& list, Proxy* proxy, int axis) {
     Bound *low = proxy->low[axis].get(), *high = proxy->high[axis].get();
-    const bool isUp = axisOf(proxy->box.high, axis) > high->value;
     low->value = axisOf(proxy->box.low, axis);
     high->value = axisOf(proxy->box.high, axis);
     Sorter sorter(list, proxy, axis);
-    for (Bound* bound : {isUp ? high : low, isUp ? low : high}) {         // the end in front first: a box that jumps far never meets itself
-        sorter.up(bound);
-        sorter.down(bound);
-    }
+    for (Bound* bound : {low, high})                                      // as the exe C4BE10: the lower end first; up, and down only when it did not go up
+        if (!sorter.up(bound)) sorter.down(bound);
 }
 void takeBounds(BroadPhase& list, Proxy* proxy) {
     for (int axis = 0; axis < 3; ++axis) {
@@ -160,16 +163,21 @@ void moveProxy(BroadPhase& list, Proxy* proxy) {
     for (int axis = 0; axis < 3; ++axis) moveOnAxis(list, proxy, axis);
 }
 void sortProxies(BroadPhase& list) {
-    if (static_cast<u32>(list.added.count) > kManyAdded) sortEverything(list);
-    else {
-        for (Proxy& proxy : list.movable) moveProxy(list, &proxy);
-        for (const Ref<Proxy>& proxy : list.added) {
-            takeBounds(list, proxy.get());
-            for (int axis = 0; axis < 3; ++axis)
-                for (Bound* bound : {proxy->low[axis].get(), proxy->high[axis].get()}) Sorter(list, proxy.get(), axis).down(bound);
-        }
+    if (static_cast<u32>(list.added.count) > kManyAdded) {
+        sortEverything(list);
+        list.added.count = 0;
+        return;
+    }
+    // as the exe C4C320 / C4C2A0: first the new ones (their ends on axes 0 and 1 put in place without pairs, axis 2 moved with its pairs), then every movable box on all axes
+    for (const Ref<Proxy>& proxy : list.added) {
+        takeBounds(list, proxy.get());
+        for (int axis = 0; axis < 2; ++axis)
+            for (Bound* bound : {proxy->low[axis].get(), proxy->high[axis].get()}) Sorter(list, proxy.get(), axis).insert(bound);
+        moveOnAxis(list, proxy.get(), 2);
     }
     list.added.count = 0;
+    for (Proxy& proxy : list.movable)
+        for (int axis = 0; axis < 3; ++axis) moveOnAxis(list, &proxy, axis);
 }
 
 // ---- the table of the list

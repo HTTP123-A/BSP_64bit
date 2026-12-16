@@ -155,7 +155,7 @@ void function_8DE5F0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -222,18 +222,18 @@ SessionMessage55Entry* SessionMessage55Entry_ReadProperties(SessionMessage55Entr
 }
 
 x32::Rep rows[] = {
-    {0x8DD040, "auto_network", "SessionMessage62_Construct", GAME_MEMBER(SessionMessage62_Construct)},
-    {0x8DD070, "auto_network", "SessionMessage62_MatchesType", GAME_MEMBER(SessionMessage62_MatchesType)},
-    {0x8DD120, "auto_network", "SessionMessage62_Destroy", GAME_MEMBER(SessionMessage62_Destroy)},
-    {0x8DD6A0, "auto_network", "SessionMessage56_ConstructObjAdd", GAME_MEMBER(SessionMessage56_ConstructObjAdd)},
-    {0x8DD780, "auto_network", "SessionMessage57_ConstructObjAddEntity", GAME_MEMBER(SessionMessage57_ConstructObjAddEntity)},
-    {0x8DD820, "auto_network", "SessionMessage58_ConstructObjRemoveEntity", GAME_MEMBER(SessionMessage58_ConstructObjRemoveEntity)},
-    {0x8DD8C0, "auto_network", "SessionMessage59_ConstructObjAddPosition", GAME_MEMBER(SessionMessage59_ConstructObjAddPosition)},
-    {0x8DD970, "auto_network", "SessionMessage60_ConstructObjRemovePosition", GAME_MEMBER(SessionMessage60_ConstructObjRemovePosition)},
-    {0x8DDA20, "auto_network", "SessionMessage61_ConstructObjCompleted", GAME_MEMBER(SessionMessage61_ConstructObjCompleted)},
-    {0x8DDB00, "auto_network", "SessionMessage62_ConstructObjFailed", GAME_MEMBER(SessionMessage62_ConstructObjFailed)},
-    {0x8DE5F0, "auto_network", "function_8DE5F0", GAME_STDCALL(function_8DE5F0)},
-    {0x8DEC10, "auto_network", "SessionMessage55Entry_ReadProperties", GAME_MEMBER(SessionMessage55Entry_ReadProperties)},
+    {EXE_ROW(fn::network::BSP_SessionMessage62_Construct), "auto_network", "SessionMessage62_Construct", GAME_MEMBER(SessionMessage62_Construct)},
+    {EXE_ROW(fn::network::SessionMessage62_MatchesType), "auto_network", "SessionMessage62_MatchesType", GAME_MEMBER(SessionMessage62_MatchesType)},
+    {EXE_ROW(fn::mission::messageFailedEnd), "auto_network", "SessionMessage62_Destroy", GAME_MEMBER(SessionMessage62_Destroy)},
+    {EXE_ROW(fn::mission::messageAdd), "auto_network", "SessionMessage56_ConstructObjAdd", GAME_MEMBER(SessionMessage56_ConstructObjAdd)},
+    {EXE_ROW(fn::network::BSP_SessionMessage57_ConstructObjAddEntity), "auto_network", "SessionMessage57_ConstructObjAddEntity", GAME_MEMBER(SessionMessage57_ConstructObjAddEntity)},
+    {EXE_ROW(fn::network::BSP_SessionMessage58_ConstructObjRemoveEntity), "auto_network", "SessionMessage58_ConstructObjRemoveEntity", GAME_MEMBER(SessionMessage58_ConstructObjRemoveEntity)},
+    {EXE_ROW(fn::mission::messageAddPlace), "auto_network", "SessionMessage59_ConstructObjAddPosition", GAME_MEMBER(SessionMessage59_ConstructObjAddPosition)},
+    {EXE_ROW(fn::mission::messageRemovePlace), "auto_network", "SessionMessage60_ConstructObjRemovePosition", GAME_MEMBER(SessionMessage60_ConstructObjRemovePosition)},
+    {EXE_ROW(fn::mission::messageCompleted), "auto_network", "SessionMessage61_ConstructObjCompleted", GAME_MEMBER(SessionMessage61_ConstructObjCompleted)},
+    {EXE_ROW(fn::mission::messageFailed), "auto_network", "SessionMessage62_ConstructObjFailed", GAME_MEMBER(SessionMessage62_ConstructObjFailed)},
+    {EXE_ROW(fn::network::fn_8DE5F0), "auto_network", "function_8DE5F0", GAME_STDCALL(function_8DE5F0)},
+    {EXE_ROW(fn::network::BSP_SessionMessage55Entry_ReadProperties), "auto_network", "SessionMessage55Entry_ReadProperties", GAME_MEMBER(SessionMessage55Entry_ReadProperties)},
 };
 extern "C" const x32::Fn k3a_008DD040 = GAME_MEMBER(SessionMessage62_Construct); extern "C" void k3_008DD040(x32::Cpu& c) { k3a_008DD040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DD780 = GAME_MEMBER(SessionMessage57_ConstructObjAddEntity); extern "C" void k3_008DD780(x32::Cpu& c) { k3a_008DD780(c); }   // K3 direct target

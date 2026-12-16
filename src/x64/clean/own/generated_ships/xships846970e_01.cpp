@@ -35,7 +35,7 @@ void function_8471A0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -105,12 +105,12 @@ Object_11* function_848220(Object_10* self, Object_11* object, s32 arg2, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0x846970, "auto_ships", "ShipyardSlot_CopyConstruct", GAME_MEMBER(ShipyardSlot_CopyConstruct)},
-    {0x8471A0, "auto_ships", "function_8471A0", GAME_STDCALL(function_8471A0)},
-    {0x847340, "auto_ships", "function_847340", GAME_REGISTERS(function_847340)},
-    {0x847FE0, "auto_ships", "function_847FE0", GAME_CDECL(function_847FE0)},
-    {0x8481E0, "auto_ships", "function_8481E0", GAME_MEMBER(function_8481E0)},
-    {0x848220, "auto_ships", "function_848220", GAME_MEMBER(function_848220)},
+    {EXE_ROW(fn::ships::BSP_ShipyardSlot_CopyConstruct), "auto_ships", "ShipyardSlot_CopyConstruct", GAME_MEMBER(ShipyardSlot_CopyConstruct)},
+    {EXE_ROW(fn::ships::fn_8471A0), "auto_ships", "function_8471A0", GAME_STDCALL(function_8471A0)},
+    {EXE_ROW(fn::ships::fn_847340), "auto_ships", "function_847340", GAME_REGISTERS(function_847340)},
+    {EXE_ROW(fn::ships::fn_847FE0), "auto_ships", "function_847FE0", GAME_CDECL(function_847FE0)},
+    {EXE_ROW(fn::ships::fn_8481E0), "auto_ships", "function_8481E0", GAME_MEMBER(function_8481E0)},
+    {EXE_ROW(fn::ships::fn_848220), "auto_ships", "function_848220", GAME_MEMBER(function_848220)},
 };
 extern "C" const x32::Fn k3a_00846970 = GAME_MEMBER(ShipyardSlot_CopyConstruct); extern "C" void k3_00846970(x32::Cpu& c) { k3a_00846970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008471A0 = GAME_STDCALL(function_8471A0); extern "C" void k3_008471A0(x32::Cpu& c) { k3a_008471A0(c); }   // K3 direct target

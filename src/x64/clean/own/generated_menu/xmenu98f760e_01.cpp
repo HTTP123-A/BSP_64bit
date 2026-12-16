@@ -67,7 +67,7 @@ LegacySboString* function_98F9A0(LegacySboString* self, s32 extra, u32 arg1, s32
     if (u32(-1 - self->field_14) <= arg1) exe::function_BF5695(extra);
     if (arg1 != 0u) {
         const s32 value = self->field_14 + s32(arg1);
-        if (u32(value) > 0xFFFFFFFEu) exe::function_BF5695(extra);
+        if (u32(value) > u32(-2)) exe::function_BF5695(extra);
         const u32 value_18 = self->field_18;
         if (value_18 >= u32(value)) {
             if (value == 0) {
@@ -137,7 +137,7 @@ void enter_992480(Cpu& c) {
     push(c, ebp);
     ebp = esp;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCACE50u);
+    push(c, game::exe::fn::eh::fn_992480);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -153,7 +153,7 @@ void enter_992480(Cpu& c) {
     ecx = ebp - 0x24;
     memory<u32>(ebp - 0x18) = edi;
     memory<u8>(ebp - 0x11) = u8(0);
-    enter(c, esp, 0x991E80u, 0x9924B7u);
+    enter(c, esp, game::exe::fn::menu::fn_991E80, game::exe::fn::menu::fn_992480 + 0x37);
     { const u8 left = memory<u8>(ebp - 0x20), right = 0, result = u8(left - right); zero = result == 0; }
     memory<u32>(ebp - 4) = edi;
     if (zero) goto at992557;
@@ -162,19 +162,19 @@ void enter_992480(Cpu& c) {
     eax = ebp - 0x1C;
     push(c, eax);
     ecx += esi;
-    enter(c, esp, 0x98DD80u, 0x9924D4u);
+    enter(c, esp, game::exe::fn::render::fn_98DD80, game::exe::fn::menu::fn_992480 + 0x54);
     push(c, eax);
     memory<u8>(ebp - 4) = u8(1);
-    enter(c, esp, 0x9911F0u, 0x9924DEu);  // std_use_facet_009911f0
+    enter(c, esp, game::exe::fn::other::std_use_facet_009911f0, game::exe::fn::menu::fn_992480 + 0x5E);  // std_use_facet_009911f0
     esp += 4;
     ecx = ebp - 0x1C;
     ebx = eax;
     memory<u8>(ebp - 4) = u8(0);
-    enter(c, esp, 0x98DAF0u, 0x9924EFu);
+    enter(c, esp, game::exe::fn::render::fn_98DAF0, game::exe::fn::menu::fn_992480 + 0x6F);
     ecx = memory<u32>(ebp + 0xC);
     push(c, 0xFFFFFFFFu);
     push(c, edi);
-    enter(c, esp, 0x4087F0u, 0x9924FAu);  // LegacySboString_Erase
+    enter(c, esp, game::exe::fn::other::BSP_LegacySboString_Erase, game::exe::fn::menu::fn_992480 + 0x7A);  // LegacySboString_Erase
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = eax + esi;
@@ -182,11 +182,11 @@ void enter_992480(Cpu& c) {
     { const u32 result = u32(eax); zero = result == 0; less = s32(result) < 0; }
     memory<u8>(ebp - 4) = u8(2);
     if (less || zero) goto at992514;
-    { const u32 left = eax, right = 0xFFFFFFFEu, result = u32(left - right); carry = left < right; }
+    { const u32 left = eax, right = u32(-2), result = u32(left - right); carry = left < right; }
     edi = eax;
     if (carry) goto at992519;
 at992514:
-    edi = 0xFFFFFFFEu;
+    edi = u32(-2);
 at992519:
     ecx = memory<u32>(ecx + 0x28);
     eax = memory<u32>(ecx + 0x20);
@@ -199,7 +199,7 @@ at992519:
 at992533:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x10);
-    enter(c, esp, edx, 0x99253Au);
+    enter(c, esp, edx, game::exe::fn::menu::fn_992480 + 0xBA);
     ebx = ebx;
 at992540:
     { const u32 result = u32(edi); carry = false; zero = result == 0; }
@@ -229,7 +229,7 @@ at99256E:
 at992587:
     push(c, 0);
     push(c, eax);
-    enter(c, esp, 0x991000u, 0x99258Fu);  // std_ios_base_clear_00991000
+    enter(c, esp, game::exe::fn::other::std_ios_base_clear_00991000, game::exe::fn::menu::fn_992480 + 0x10F);  // std_ios_base_clear_00991000
 at99258F:
     eax = memory<u32>(ebp - 0x24);
     edx = memory<u32>(eax);
@@ -239,7 +239,7 @@ at99258F:
     memory<u32>(ebp - 4) = 0xFFFFFFFFu;
     if (zero) goto at9925AE;
     ecx = eax + 4;
-    enter(c, esp, 0xBF5F37u, 0x9925AEu);
+    enter(c, esp, game::exe::fn::other::fn_BF5F37, game::exe::fn::menu::fn_992480 + 0x12E);
 at9925AE:
     ecx = memory<u32>(ebp - 0xC);
     edi = pop(c);
@@ -257,13 +257,13 @@ at9925C1:
     ecx = memory<u32>(ebp + 0xC);
     push(c, eax);
     push(c, 1);
-    enter(c, esp, 0x98F9A0u, 0x9925D8u);
+    enter(c, esp, game::exe::fn::menu::fn_98F9A0, game::exe::fn::menu::fn_992480 + 0x158);
     eax = memory<u32>(esi);
     ecx = memory<u32>(eax + 4);
     ecx = memory<u32>(ecx + esi + 0x28);
     memory<u8>(ebp - 0x11) = u8(1);
     edi -= 1;
-    enter(c, esp, 0x98F3B0u, 0x9925EDu);
+    enter(c, esp, game::exe::fn::render::fn_98F3B0, game::exe::fn::menu::fn_992480 + 0x16D);
     goto at992540;
 }
 
@@ -309,17 +309,17 @@ CG* CG_scalar_deleting_dtor(CG* self, u32 arg1) {
 void enter_98F9A0(Cpu& c) { enterPrivate(c, 2, [&] { return function_98F9A0(incoming<LegacySboString*>(c.ecx), incoming<s32>(c.ebp), incomingArgument<u32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x98F760, "auto_menu", "function_98F760", GAME_MEMBER(function_98F760)},
-    {0x98F7B0, "auto_menu", "function_98F7B0", GAME_MEMBER(function_98F7B0)},
-    {0x98F950, "auto_menu", "function_98F950", GAME_MEMBER(function_98F950)},
-    {0x98F9A0, "auto_menu", "function_98F9A0", enter_98F9A0},
-    {0x991910, "auto_menu", "function_991910", GAME_MEMBER(function_991910)},
-    {0x991E80, "auto_menu", "function_991E80", GAME_MEMBER(function_991E80)},
-    {0x992480, "auto_menu", "sub_992480", enter_992480},
-    {0x9927D0, "auto_menu", "HardwareInfo_Construct", GAME_MEMBER(HardwareInfo_Construct)},
-    {0xA3F3D0, "auto_menu", "OnlineSignin_RequestUser", GAME_MEMBER(OnlineSignin_RequestUser)},
-    {0xA4C5A0, "auto_menu", "function_A4C5A0", GAME_MEMBER(function_A4C5A0)},
-    {0xA4C620, "auto_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::menu::function_98F760), "auto_menu", "function_98F760", GAME_MEMBER(function_98F760)},
+    {EXE_ROW(fn::menu::function_98F7B0), "auto_menu", "function_98F7B0", GAME_MEMBER(function_98F7B0)},
+    {EXE_ROW(fn::menu::function_98F950), "auto_menu", "function_98F950", GAME_MEMBER(function_98F950)},
+    {s32(game::exe::fn::menu::fn_98F9A0), "auto_menu", "function_98F9A0", enter_98F9A0},
+    {EXE_ROW(fn::menu::fn_991910), "auto_menu", "function_991910", GAME_MEMBER(function_991910)},
+    {EXE_ROW(fn::menu::fn_991E80), "auto_menu", "function_991E80", GAME_MEMBER(function_991E80)},
+    {s32(game::exe::fn::menu::fn_992480), "auto_menu", "sub_992480", enter_992480},
+    {EXE_ROW(fn::other::BSP_HardwareInfo_Construct), "auto_menu", "HardwareInfo_Construct", GAME_MEMBER(HardwareInfo_Construct)},
+    {EXE_ROW(fn::other::BSP_OnlineSignin_RequestUser), "auto_menu", "OnlineSignin_RequestUser", GAME_MEMBER(OnlineSignin_RequestUser)},
+    {EXE_ROW(fn::menu::function_A4C5A0), "auto_menu", "function_A4C5A0", GAME_MEMBER(function_A4C5A0)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_A4C620), "auto_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
 };
 extern "C" const x32::Fn k3a_00991910 = GAME_MEMBER(function_991910); extern "C" void k3_00991910(x32::Cpu& c) { k3a_00991910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009927D0 = GAME_MEMBER(HardwareInfo_Construct); extern "C" void k3_009927D0(x32::Cpu& c) { k3a_009927D0(c); }   // K3 direct target

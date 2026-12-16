@@ -26,7 +26,7 @@ void ShaderSource_AppendFormattedLine(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xB35110, "auto_render", "ShaderSource_AppendFormattedLine", ShaderSource_AppendFormattedLine},
+    {s32(game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine), "auto_render", "ShaderSource_AppendFormattedLine", ShaderSource_AppendFormattedLine},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -2,6 +2,7 @@
 // The state stays in guest memory, byte for byte as the exe keeps it, so the parts that still run translated (io, os, debug, opening of the libraries, files)
 // work on the same objects. Switch in clean\replace.ini: lua64 (all rows or none).
 #include "../replace/x64/reg_common.inc"
+#include "../../x64/clean/own/shared/va_places.h"
 extern "C" {
 #include "../../runtime/crt2008/crt/crt2008_math.h"
 }
@@ -26,7 +27,32 @@ extern "C" {
 #undef call
 #undef small
 #undef hyper
+#if defined(_MSC_VER)
 #define P32 __ptr32 __uptr
+#define P32P(T) T * P32              // a pointer field of 4 bytes inside guest objects (make_p4.py writes P32P(T) for "T * P32")
+#else
+// gcc/clang have no __ptr32: a 4-byte handle that behaves like the pointer (the guest is mapped at its own addresses below 4 GB, as in the
+// MSVC build, where __uptr zero-extends the same 32 bits)
+template <class T> struct p32 {
+    uint32_t v;
+    p32() = default;
+    p32(T* p) : v(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p))) {}
+    template <class U> explicit p32(U* p) : v(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p))) {}
+    p32& operator=(T* p) { v = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); return *this; }
+    T* get() const { return reinterpret_cast<T*>(static_cast<uintptr_t>(v)); }
+    operator T*() const { return get(); }
+    template <class U> explicit operator U*() const { return reinterpret_cast<U*>(static_cast<uintptr_t>(v)); }
+    template <class I, std::enable_if_t<std::is_integral_v<I>, int> = 0> explicit operator I() const { return static_cast<I>(v); }   // (lu_mem)p: the 32 bits
+    T* operator->() const { return get(); }
+    T* operator++() { *this = get() + 1; return get(); }                 // the new value, as a pointer: "c ? p : ++q" has one type
+    T* operator--() { *this = get() - 1; return get(); }
+    T* operator++(int) { T* o = get(); *this = o + 1; return o; }
+    T* operator--(int) { T* o = get(); *this = o - 1; return o; }
+    p32& operator+=(ptrdiff_t n) { *this = get() + n; return *this; }
+    p32& operator-=(ptrdiff_t n) { *this = get() - n; return *this; }
+};
+#define P32P(T) p32<T>
+#endif
 #define size_t unsigned int          // as in the exe: lengths in objects, sizes in byte code, limits
 #define ptrdiff_t int
 struct lua_State;
@@ -40,6 +66,12 @@ static void* lua64_alloc(u32 f, void* ud, void* p, unsigned osize, unsigned nsiz
 [[noreturn]] static void lua64_throw(lua_State* L, int code);
 #define LUA_CORE
 #define LUA_LIB
+#if !defined(_MSC_VER)
+#define luaall_c                     // gcc/clang: one block, so the core functions are static (MSVC accepts extern-then-static, gcc does not)
+#include "lua64/luaconf.h"
+#undef LUAI_DATA
+#define LUAI_DATA extern             // the data stay declarations (luaall_c would make them definitions without a value)
+#endif
 #define CRT2008_NO 1
 #include "lua64/vm64_num.c"
 #include "lua64/lapi.c"
@@ -94,7 +126,7 @@ static_assert(sizeof(lua_State) == 0x78 && sizeof(global_State) == 0x100 && offs
 
 // ---- errors. The exe: longjmp, which first lets the handlers of the game frames in between run (RtlUnwind on the guest's chain). Here: the same unwind, then a
 // C++ throw of a type of its own, which takes away the x64 frames. The block that waits for it lies on the guest stack, L->errorJmp holds its address as in the exe
-struct lua_longjmp { lua_longjmp* P32 previous; int status; u32 fs, esp, ebp, ebx, esi, edi, top, df; unsigned short cw; };
+struct lua_longjmp { P32P(lua_longjmp) previous; int status; u32 fs, esp, ebp, ebx, esi, edi, top, df; unsigned short cw; };
 struct LuaError { lua_longjmp* to; };
 static void lua64_throw(lua_State* L, int code) {
     Cpu& c = *x32::cur(); lua_longjmp* j = L->errorJmp; j->status = code;
@@ -146,7 +178,11 @@ template <class F> struct Sig; template <class R, class... P> struct Sig<R(P...)
     if constexpr (std::is_void_v<R>) std::apply(F, a); else leave(c, std::apply(F, a)); c.esp = in.at; } };
 template <auto F> void api(Cpu& c) { Sig<std::remove_pointer_t<decltype(F)>>::template go<F>(c); }
 // a list of arguments of the exe (4-byte words, 8-byte doubles) as an x64 list
+#if defined(_MSC_VER)
 struct Args { unsigned long long v[64]; int n = 0; Args(const char* f, u32 sp) { for (; *f; ++f) if (*f == '%') { const char t = *++f; if (!t) break; if (t == 'f') { v[n++] = *x32::gp<unsigned long long>(sp); sp += 8; } else if (strchr("sdcp", t)) { v[n++] = m32(sp); sp += 4; } if (n == 64) lua64_stop("too many arguments of lua_pushfstring"); } } va_list list() { return (va_list)v; } };
+#else
+struct Args { unsigned long long v[64]; int n = 0; VaPlaces places; Args(const char* f, u32 sp) { for (; *f; ++f) if (*f == '%') { const char t = *++f; if (!t) break; if (t == 'f') { v[n++] = *x32::gp<unsigned long long>(sp); sp += 8; } else if (strchr("sdcp", t)) { v[n++] = m32(sp); sp += 4; } if (n == 64) lua64_stop("too many arguments of lua_pushfstring"); } } std::decay_t<va_list> list() { return places.over(v); } };
+#endif
 static void pushvf(Cpu& c) { enter(c); Args a(x32::gp<char>(c.edx), m32(c.esp + 4)); leave(c, lua_pushvfstring(x32::gp<lua_State>(c.ecx), x32::gp<char>(c.edx), a.list())); c.esp += 8; }
 static void pushf(Cpu& c) { enter(c); const char* f = x32::gp<char>(m32(c.esp + 8)); Args a(f, c.esp + 12); leave(c, lua_pushvfstring(x32::gp<lua_State>(m32(c.esp + 4)), f, a.list())); c.esp += 4; }
 static void pushf_raw(Cpu& c) { enter(c); const char* f = x32::gp<char>(m32(c.esp + 8)); Args a(f, c.esp + 12); leave(c, luaO_pushvfstring(x32::gp<lua_State>(m32(c.esp + 4)), f, a.list())); c.esp += 4; }

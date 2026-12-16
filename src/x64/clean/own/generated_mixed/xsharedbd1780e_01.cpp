@@ -113,7 +113,7 @@ void RandomThreads_UnregisterCurrent() {
         s32 global_1090AEC = g_1090AEC;
         table_1090AC4[value] = 0;
         if (value == global_1090AEC - 1 && global_1090AEC >= 1) {
-            Object_6* object = pointer<Object_6>(global_1090AEC * 4 + 0x1090ac0);
+            Object_6* object = pointer<Object_6>(global_1090AEC * 4 + game::exe::var::data::data_1090AC0);
             while (object->field_0 == 0) {
                 --global_1090AEC;
                 --object;
@@ -132,18 +132,18 @@ void RandomThreads_UnregisterCurrent() {
 void enter_BD1780(Cpu& c) { enterPrivate(c, 0, [&] { return GameAllocator_Allocate(incoming<GameAllocator*>(c.ecx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xBD1780, "auto_mixed", "GameAllocator_Allocate", enter_BD1780},
-    {0xBD17A0, "auto_mixed", "GameAllocator_Release", GAME_CDECL(GameAllocator_Release)},
-    {0xBD17C0, "auto_mixed", "Event_Wait", GAME_MEMBER(Event_Wait)},
-    {0xBD1840, "auto_mixed", "function_BD1840", GAME_MEMBER(function_BD1840)},
-    {0xBD1910, "auto_mixed", "Event_Signal", GAME_MEMBER(Event_Signal)},
-    {0xBD1920, "auto_mixed", "Event_IsSignaled", GAME_MEMBER(Event_IsSignaled)},
-    {0xBD1960, "auto_mixed", "Event_Reset", GAME_MEMBER(Event_Reset)},
-    {0xBD19B0, "auto_mixed", "Event_DeletingDestruct", GAME_MEMBER(Event_DeletingDestruct)},
-    {0xBD2E00, "auto_mixed", "RandomState_ConstructDefault", GAME_MEMBER(RandomState_ConstructDefault)},
-    {0xBD2E20, "auto_mixed", "RandomThreads_Initialize", GAME_STDCALL(RandomThreads_Initialize)},
-    {0xBD2FC0, "auto_mixed", "RandomThreads_NextU32", GAME_MEMBER(RandomThreads_NextU32)},
-    {0xBD3050, "auto_mixed", "RandomThreads_UnregisterCurrent", GAME_STDCALL(RandomThreads_UnregisterCurrent)},
+    {s32(game::exe::fn::other::BSP_GameAllocator_Allocate), "auto_mixed", "GameAllocator_Allocate", enter_BD1780},
+    {EXE_ROW(fn::other::BSP_GameAllocator_Release), "auto_mixed", "GameAllocator_Release", GAME_CDECL(GameAllocator_Release)},
+    {EXE_ROW(fn::mixed::Event_Wait), "auto_mixed", "Event_Wait", GAME_MEMBER(Event_Wait)},
+    {EXE_ROW(fn::mixed::function_BD1840), "auto_mixed", "function_BD1840", GAME_MEMBER(function_BD1840)},
+    {EXE_ROW(fn::mixed::Event_Signal), "auto_mixed", "Event_Signal", GAME_MEMBER(Event_Signal)},
+    {EXE_ROW(fn::mixed::Event_IsSignaled), "auto_mixed", "Event_IsSignaled", GAME_MEMBER(Event_IsSignaled)},
+    {EXE_ROW(fn::mixed::Event_Reset), "auto_mixed", "Event_Reset", GAME_MEMBER(Event_Reset)},
+    {EXE_ROW(fn::mixed::Event_DeletingDestruct), "auto_mixed", "Event_DeletingDestruct", GAME_MEMBER(Event_DeletingDestruct)},
+    {EXE_ROW(fn::other::BSP_RandomState_ConstructDefault), "auto_mixed", "RandomState_ConstructDefault", GAME_MEMBER(RandomState_ConstructDefault)},
+    {EXE_ROW(fn::app::BSP_RandomThreads_Initialize), "auto_mixed", "RandomThreads_Initialize", GAME_STDCALL(RandomThreads_Initialize)},
+    {EXE_ROW(fn::random::bits), "auto_mixed", "RandomThreads_NextU32", GAME_MEMBER(RandomThreads_NextU32)},
+    {EXE_ROW(fn::shared::threadEnds), "auto_mixed", "RandomThreads_UnregisterCurrent", GAME_STDCALL(RandomThreads_UnregisterCurrent)},
 };
 extern "C" const x32::Fn k3a_00BD17A0 = GAME_CDECL(GameAllocator_Release); extern "C" void k3_00BD17A0(x32::Cpu& c) { k3a_00BD17A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD2FC0 = GAME_MEMBER(RandomThreads_NextU32); extern "C" void k3_00BD2FC0(x32::Cpu& c) { k3a_00BD2FC0(c); }   // K3 direct target

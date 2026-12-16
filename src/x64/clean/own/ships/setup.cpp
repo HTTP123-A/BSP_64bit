@@ -21,8 +21,14 @@ constexpr u32 kUnknownShare = 0x164, kDecals = 0x168;                        // 
 
 // ---- parts and numbers
 const DamageSection* findSection(const BuildingClass* kind, s32 part, s32 section) {                 // the first one if there is none
-    for (const DamageSection* s = kind->sections.get(); s != kind->sectionsEnd.get(); ++s)
+    const auto count = [kind] {                                           // as 876E20: std::vector size, the signed byte difference / 48, 0 without a list
+        return kind->sections ? static_cast<u32>(static_cast<s32>(kind->sectionsEnd.address - kind->sections.address) / static_cast<s32>(sizeof(DamageSection))) : 0u;
+    };
+    for (u32 i = 0; i < count(); ++i) {
+        const DamageSection* s = kind->sections.get() + i;
         if (s->part == part && s->section == section) return s;
+    }
+    if (count() == 0) game::call(::game::exe::fn::crt::invalidParameter, 0);     // front() of an empty vector: the checked library complains
     return kind->sections.get();
 }
 constexpr Kind kNumbered{27};                                              // ? other things with a number
@@ -69,7 +75,7 @@ void initModel(Ship* unit) {
     vcall<void, exe::slot::node::setPlace2>(node, &unit->place());
     thiscall<void, ::game::exe::fn::ship::initModel>(node, reinterpret_cast<const u32*>(theGame())[0x19EC / 4]);
     thiscall<void, ::game::exe::fn::unit::bindLuaClass>(unit, unit->shipClass->createMessage, vcall<const void*, exe::slot::unit::scriptClass>(unit));                // the class in the scripts
-    valueAt<u32>(unit, kDecals) = thiscall<u32, ::game::exe::fn::decals::newSet>(global<Ref<void>>(::game::exe::var::ship::initModel).get());
+    valueAt<u32>(unit, kDecals) = thiscall<u32, ::game::exe::fn::decalList::registerOwner>(global<Ref<void>>(::game::exe::var::ship::initModel).get());
     if (const SceneValues* const scene = sceneOf(unit)) {
         if (scene->find("MinLevel")) unit->sceneValues.address = thiscall<u32, ::game::exe::fn::scenePropertyBag::clone>(scene);
         if (const SceneValue* const value = scene->find("XOceanReflect")) value->flag ? thiscall<void, ::game::exe::fn::node::setFlags>(node, kReflects) : thiscall<void, ::game::exe::fn::node::clearFlags>(node, kReflects);

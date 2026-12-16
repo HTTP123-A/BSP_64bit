@@ -97,7 +97,7 @@ VoiceLine* VoiceLine_Construct(VoiceLine* self, Object_1* object, Unit* unit2, O
                     exe::NativeString_Resize(&string2, 1, 1);
                     auto* characters = string2.characters.get();
                     const s32 length2 = string2.length;
-                    if (characters) std::memcpy(characters, pointer<void>(0xCF100Cu), u32(length2 + 1));
+                    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_CF100C), u32(length2 + 1));
                     if (length2 != 0) {
                         const s32 length3 = string.length;
                         exe::NativeString_Resize(&string, length3 + length2, 1);
@@ -176,7 +176,7 @@ VoiceLine* VoiceLine_Construct(VoiceLine* self, Object_1* object, Unit* unit2, O
         exe::VoiceManager_StartClip(g_E198C4->voiceManager_A4, self->field_18, kTable_VoiceLine_, value5, at<s32>(&string2, 8), local);
     }
     auto* characters2 = string.characters.get();
-    if (!characters2) characters2 = pointer<char>(0xE1952E);
+    if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_E1952E);
     exe::function_4254B0(characters2, kText_Message_displayed_s, characters2);
     string.destroy();
     if (object2 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&object2->field_4}) == 0) callVirtual(object2, 0);
@@ -184,8 +184,8 @@ VoiceLine* VoiceLine_Construct(VoiceLine* self, Object_1* object, Unit* unit2, O
 }
 
 x32::Rep rows[] = {
-    {0x5BA4B0, "auto_sound", "function_5BA4B0", GAME_MEMBER(function_5BA4B0)},
-    {0x5BABB0, "auto_sound", "VoiceLine_Construct", GAME_MEMBER(VoiceLine_Construct)},
+    {EXE_ROW(fn::sound::fn_5BA4B0), "auto_sound", "function_5BA4B0", GAME_MEMBER(function_5BA4B0)},
+    {EXE_ROW(fn::sound::VoiceLine_Construct), "auto_sound", "VoiceLine_Construct", GAME_MEMBER(VoiceLine_Construct)},
 };
 extern "C" const x32::Fn k3a_005BA4B0 = GAME_MEMBER(function_5BA4B0); extern "C" void k3_005BA4B0(x32::Cpu& c) { k3a_005BA4B0(c); }   // K3 direct target
 const bool installed = install(rows);

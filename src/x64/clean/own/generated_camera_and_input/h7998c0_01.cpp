@@ -31,7 +31,7 @@ void MovCam_SetPosRotZoom(MovCam* self, float x, float y, float z, float pitch, 
 }
 
 x32::Rep rows[] = {
-    {0x7998C0, "auto_camera_and_input", "MovCam_SetPosRotZoom", GAME_MEMBER(MovCam_SetPosRotZoom)},
+    {EXE_ROW(fn::movCam::setPosRotZoom), "auto_camera_and_input", "MovCam_SetPosRotZoom", GAME_MEMBER(MovCam_SetPosRotZoom)},
 };
 const bool installed = install(rows);
 }  // namespace

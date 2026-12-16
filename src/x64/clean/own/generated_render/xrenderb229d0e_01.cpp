@@ -248,18 +248,18 @@ RendererSingletonSubobject* RendererSingletonSubobject_Construct(RendererSinglet
 }
 
 x32::Rep rows[] = {
-    {0xB229D0, "auto_render", "RendererRecords24_Reserve", GAME_MEMBER(RendererRecords24_Reserve)},
-    {0xB22A70, "auto_render", "RendererRecords40_Reserve", GAME_MEMBER(RendererRecords40_Reserve)},
-    {0xB23120, "auto_render", "RendererCapabilityRecords_Resize", GAME_MEMBER(RendererCapabilityRecords_Resize)},
-    {0xB231C0, "auto_render", "PhysicalIndexBuffer_Rewind", GAME_MEMBER(PhysicalIndexBuffer_Rewind)},
-    {0xB23360, "auto_render", "Matrix4f_CopyTransposeMixedFloat", GAME_REGISTERS(Matrix4f_CopyTransposeMixedFloat)},
-    {0xB23750, "auto_render", "RendererRecordGuard_Construct", GAME_MEMBER(RendererRecordGuard_Construct)},
-    {0xB256F0, "auto_render", "RendererRecords20_PushBack", GAME_MEMBER(RendererRecords20_PushBack)},
-    {0xB25750, "auto_render", "RendererRecords24_Append", GAME_MEMBER(RendererRecords24_Append)},
-    {0xB257B0, "auto_render", "RendererRecords40_Append", GAME_MEMBER(RendererRecords40_Append)},
-    {0xB25E60, "auto_render", "RendererCapabilityRecords_CopyAssign", GAME_MEMBER(RendererCapabilityRecords_CopyAssign)},
-    {0xB25EF0, "auto_render", "HardwareLayoutPair_Copy", GAME_MEMBER(HardwareLayoutPair_Copy)},
-    {0xB25F40, "auto_render", "RendererSingletonSubobject_Construct", GAME_MEMBER(RendererSingletonSubobject_Construct)},
+    {EXE_ROW(fn::render::BSP_RendererRecords24_Reserve), "auto_render", "RendererRecords24_Reserve", GAME_MEMBER(RendererRecords24_Reserve)},
+    {EXE_ROW(fn::render::BSP_RendererRecords40_Reserve), "auto_render", "RendererRecords40_Reserve", GAME_MEMBER(RendererRecords40_Reserve)},
+    {EXE_ROW(fn::render::BSP_RendererCapabilityRecords_Resize), "auto_render", "RendererCapabilityRecords_Resize", GAME_MEMBER(RendererCapabilityRecords_Resize)},
+    {EXE_ROW(fn::render::PhysicalIndexBuffer_Rewind), "auto_render", "PhysicalIndexBuffer_Rewind", GAME_MEMBER(PhysicalIndexBuffer_Rewind)},
+    {EXE_ROW(fn::render::Matrix4f_CopyTransposeMixedFloat), "auto_render", "Matrix4f_CopyTransposeMixedFloat", GAME_REGISTERS(Matrix4f_CopyTransposeMixedFloat)},
+    {EXE_ROW(fn::render::RendererRecordGuard_Construct), "auto_render", "RendererRecordGuard_Construct", GAME_MEMBER(RendererRecordGuard_Construct)},
+    {EXE_ROW(fn::render::BSP_RendererRecords20_PushBack_00b256f0), "auto_render", "RendererRecords20_PushBack", GAME_MEMBER(RendererRecords20_PushBack)},
+    {EXE_ROW(fn::render::BSP_RendererRecords24_Append), "auto_render", "RendererRecords24_Append", GAME_MEMBER(RendererRecords24_Append)},
+    {EXE_ROW(fn::render::BSP_RendererRecords40_Append), "auto_render", "RendererRecords40_Append", GAME_MEMBER(RendererRecords40_Append)},
+    {EXE_ROW(fn::render::BSP_RendererCapabilityRecords_CopyAssign), "auto_render", "RendererCapabilityRecords_CopyAssign", GAME_MEMBER(RendererCapabilityRecords_CopyAssign)},
+    {EXE_ROW(fn::other::BSP_HardwareLayoutPair_Copy), "auto_render", "HardwareLayoutPair_Copy", GAME_MEMBER(HardwareLayoutPair_Copy)},
+    {EXE_ROW(fn::render::BSP_RendererSingletonSubobject_Construct), "auto_render", "RendererSingletonSubobject_Construct", GAME_MEMBER(RendererSingletonSubobject_Construct)},
 };
 extern "C" const x32::Fn k3a_00B22A70 = GAME_MEMBER(RendererRecords40_Reserve); extern "C" void k3_00B22A70(x32::Cpu& c) { k3a_00B22A70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B256F0 = GAME_MEMBER(RendererRecords20_PushBack); extern "C" void k3_00B256F0(x32::Cpu& c) { k3a_00B256F0(c); }   // K3 direct target

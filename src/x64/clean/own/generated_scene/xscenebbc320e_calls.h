@@ -5,33 +5,33 @@
 #include "xscenebbc320e_types.h"
 
 namespace game::xscenebbc320e {
-constexpr u32 kImport_CreateEventA = 0xCE22B8;   // import
-constexpr u32 kTable_Atmosphere = 0xD64518;   // table of functions
-constexpr u32 kTable_Event = 0xD6821C;   // table of functions
-constexpr u32 kTable_GeneratedModel = 0xD649E8;   // table of functions
-constexpr u32 kTable_PhysicalStream = 0xD5C104;   // table of functions
-constexpr u32 kTable_PlayerProfile = 0xCE3784;   // table of functions
-constexpr u32 kTable_RawInflateStream = 0xD64400;   // table of functions
-constexpr u32 kTable_StdioFileStream = 0xD68340;   // table of functions
-constexpr u32 kTable_StdioFileStream_ = 0xD68350;   // table of functions
-constexpr u32 kTable_VFS = 0xD68380;   // table of functions
-constexpr u32 kText_wb = 0xD1D430;   // "wb"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline s32& g_109CEE0 = global<s32>(0x109CEE0);
-inline u8& g_109CEE4 = global<u8>(0x109CEE4);
+constexpr u32 kImport_CreateEventA = game::exe::var::import::kernel32_CreateEventA;   // import
+constexpr u32 kTable_Atmosphere = game::exe::var::rdata::rdata_D64518;   // table of functions
+constexpr u32 kTable_Event = game::exe::var::rdata::rdata_D6821C;   // table of functions
+constexpr u32 kTable_GeneratedModel = game::exe::var::rdata::rdata_D649E8;   // table of functions
+constexpr u32 kTable_PhysicalStream = game::exe::vtable::CountedObject;   // table of functions
+constexpr u32 kTable_PlayerProfile = game::exe::var::rdata::rdata_CE3784;   // table of functions
+constexpr u32 kTable_RawInflateStream = game::exe::var::rdata::rdata_D64400;   // table of functions
+constexpr u32 kTable_StdioFileStream = game::exe::var::rdata::rdata_D68340;   // table of functions
+constexpr u32 kTable_StdioFileStream_ = game::exe::var::rdata::rdata_D68350;   // table of functions
+constexpr u32 kTable_VFS = game::exe::var::rdata::rdata_D68380;   // table of functions
+constexpr u32 kText_wb = game::exe::var::text::wb;   // "wb"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline s32& g_109CEE0 = global<s32>(game::exe::var::data::data_109CEE0);
+inline u8& g_109CEE4 = global<u8>(game::exe::var::mission::scrambled);
 namespace exe {
-inline s32 NativeModelPool_ReturnCanonicalSlot(Word self) { return call<s32>(0xB748C0, self); }
-inline s32 Model_Destroy(Word self) { return call<s32>(0xB750C0, self); }
-inline s32 function_BCACB0(Word self) { return call<s32>(0xBCACB0, self); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 ArchiveTextWriter_EmitIndent(Word self) { return call<s32>(0xBD6990, self); }
-inline s32 ArchiveTextWriter_EmitTerminator(Word self, Word ebx_) { return callWith<s32>(0xBD6AC0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 ArchiveTextWriter_EmitString(Word a1, Word a2) { return call<s32>(0xBD6BD0, 0, {a1, a2}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 function_BF8081(Word a1) { return call<s32>(0xBF8081, 0, {a1}); }
-inline s32 fopen(Word a1, Word a2) { return call<s32>(0xBF838E, 0, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 WeakOwner_Destroy(Word self) { return callVia<s32>(k3_00925540, 0x925540, self); }
+inline s32 NativeModelPool_ReturnCanonicalSlot(Word self) { return call<s32>(game::exe::fn::effects::giveNode, self); }
+inline s32 Model_Destroy(Word self) { return call<s32>(game::exe::fn::effects::endModel, self); }
+inline s32 function_BCACB0(Word self) { return callVia<s32>(k3_00BCACB0, game::exe::fn::scene::fn_BCACB0, self); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 ArchiveTextWriter_EmitIndent(Word self) { return call<s32>(game::exe::fn::files::BSP_ArchiveTextWriter_EmitIndent, self); }
+inline s32 ArchiveTextWriter_EmitTerminator(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::files::BSP_ArchiveTextWriter_EmitTerminator, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 ArchiveTextWriter_EmitString(Word a1, Word a2) { return call<s32>(game::exe::fn::files::BSP_ArchiveTextWriter_EmitString, 0, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 function_BF8081(Word a1) { return call<s32>(game::exe::fn::mission::closeFile, 0, {a1}); }
+inline s32 fopen(Word a1, Word a2) { return call<s32>(game::exe::fn::mission::openFile, 0, {a1, a2}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 WeakOwner_Destroy(Word self) { return callVia<s32>(k3_00925540, game::exe::fn::render::endLinked, self); }
 }
 }

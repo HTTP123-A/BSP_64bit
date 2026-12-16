@@ -18,19 +18,19 @@ void std_ios_base_clear(Vtable_D1D474* self, u32 arg1, s32 arg2) {
         exe::LegacySboString_ConstructFromCString(&vtable_D1D46C.field_28, kText_ios_base_badbit_set);
         exe::std_runtime_error_ctor(&vtable_D1D46C, &vtable_D1D46C.field_28);
         vtable_D1D46C.field_0 = kTable_vtable_D1D474;
-        exe::throwException(&vtable_D1D46C, 0xde17b4);
+        exe::throwException(&vtable_D1D46C, s32(game::exe::var::rdata::rdata_DE17B4));
         vtable_D1D46C2 = &vtable_D1D46C;
     }
     if (addressOf(vtable_D1D46C2) & 2) {
         exe::LegacySboString_ConstructFromCString(&vtable_D1D46C.field_28, kText_ios_base_failbit_set);
         exe::std_runtime_error_ctor(&vtable_D1D46C, &vtable_D1D46C.field_28);
         vtable_D1D46C.field_0 = kTable_vtable_D1D474;
-        exe::throwException(&vtable_D1D46C, 0xde17b4);
+        exe::throwException(&vtable_D1D46C, s32(game::exe::var::rdata::rdata_DE17B4));
     }
     exe::LegacySboString_ConstructFromCString(&vtable_D1D46C.field_6C, kText_ios_base_eofbit_set);
     exe::std_runtime_error_ctor(&vtable_D1D46C.field_44, &vtable_D1D46C.field_6C);
     vtable_D1D46C.field_44 = kTable_vtable_D1D474;
-    exe::throwException(&vtable_D1D46C.field_44, 0xde17b4);
+    exe::throwException(&vtable_D1D46C.field_44, s32(game::exe::var::rdata::rdata_DE17B4));
 }
 
 // 991120
@@ -70,7 +70,7 @@ StdCodecvt* std_facet_ctor(StdCodecvt* self, s32 arg1) {
     self->field_4 = arg1;
     self->field_0 = kTable_StdCodecvt;
     u32 local[29]{};
-    exe::std_Locinfo_ctor(local, 0xd08204);
+    exe::std_Locinfo_ctor(local, s32(game::exe::var::rdata::rdata_D08204));
     exe::function_98FB50(local);
     return self;
 }
@@ -156,7 +156,7 @@ s32 ContentPath_Compose(s32 arg1, s32 arg2, char* to) {
     exe::NativeString_Resize(&string, 1, 1);
     auto* characters = string.characters.get();
     const s32 length2 = string.length;
-    if (characters) std::memcpy(characters, pointer<void>(0xCE7894u), u32(length2 + 1));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_CE7894), u32(length2 + 1));
     exe::NativeString_Concat(&string2, arg1, &string);
     if (characters) {
         auto* singleton = exe::SizedStoragePool_GetSingleton(0);
@@ -227,18 +227,18 @@ float GGame_WorldEdgeOverrun(GGame* self, Vec3* p, float margin) {
 void enter_9BE0F0(Cpu& c) { enterPrivate(c, 1, [&] { return MoveToTarget_ConstructFromEntity(incoming<MoveToTarget*>(c.ecx), incoming<s32>(c.eax), incomingArgument<EntityPose*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x991000, "auto_scene", "std_ios_base_clear", GAME_MEMBER(std_ios_base_clear)},
-    {0x991120, "auto_scene", "function_991120", GAME_MEMBER(function_991120)},
-    {0x991150, "auto_scene", "function_991150", GAME_MEMBER(function_991150)},
-    {0x9916C0, "auto_scene", "std_facet_ctor", GAME_MEMBER(std_facet_ctor)},
-    {0x9919D0, "auto_scene", "std_facet_Getcat", GAME_CDECL(std_facet_Getcat)},
-    {0x991A40, "auto_scene", "std_basic_ostream_flush", GAME_MEMBER(std_basic_ostream_flush)},
-    {0x992370, "auto_scene", "std_basic_filebuf_open", GAME_MEMBER(std_basic_filebuf_open)},
-    {0x994770, "auto_scene", "ContentPath_Compose", GAME_STDCALL(ContentPath_Compose)},
-    {0x9B1E30, "auto_scene", "LandTarget_IsKind9", GAME_MEMBER(LandTarget_IsKind9)},
-    {0x9BE0F0, "auto_scene", "MoveToTarget_ConstructFromEntity", enter_9BE0F0},
-    {0x9BE140, "auto_scene", "MoveToTargetEntity_GetEntity", GAME_MEMBER(MoveToTargetEntity_GetEntity)},
-    {0x9FA510, "auto_scene", "GGame_WorldEdgeOverrun", GAME_MEMBER(GGame_WorldEdgeOverrun)},
+    {EXE_ROW(fn::other::std_ios_base_clear_00991000), "auto_scene", "std_ios_base_clear", GAME_MEMBER(std_ios_base_clear)},
+    {EXE_ROW(fn::scene::function_991120), "auto_scene", "function_991120", GAME_MEMBER(function_991120)},
+    {EXE_ROW(fn::scene::fn_991150), "auto_scene", "function_991150", GAME_MEMBER(function_991150)},
+    {EXE_ROW(fn::other::std_facet_ctor_009916c0), "auto_scene", "std_facet_ctor", GAME_MEMBER(std_facet_ctor)},
+    {EXE_ROW(fn::other::std_facet_Getcat_009919d0), "auto_scene", "std_facet_Getcat", GAME_CDECL(std_facet_Getcat)},
+    {EXE_ROW(fn::files::std_basic_ostream_flush_00991a40), "auto_scene", "std_basic_ostream_flush", GAME_MEMBER(std_basic_ostream_flush)},
+    {EXE_ROW(fn::other::std_basic_filebuf_open_00992370), "auto_scene", "std_basic_filebuf_open", GAME_MEMBER(std_basic_filebuf_open)},
+    {EXE_ROW(fn::other::BSP_ContentPath_Compose), "auto_scene", "ContentPath_Compose", GAME_STDCALL(ContentPath_Compose)},
+    {EXE_ROW(fn::models::BSP_LandTarget_IsKind9), "auto_scene", "LandTarget_IsKind9", GAME_MEMBER(LandTarget_IsKind9)},
+    {s32(game::exe::fn::ai::BSP_MoveToTarget_ConstructFromEntity), "auto_scene", "MoveToTarget_ConstructFromEntity", enter_9BE0F0},
+    {EXE_ROW(fn::scene::MoveToTargetEntity_GetEntity), "auto_scene", "MoveToTargetEntity_GetEntity", GAME_MEMBER(MoveToTargetEntity_GetEntity)},
+    {EXE_ROW(fn::other::BSP_GGame_WorldEdgeOverrun), "auto_scene", "GGame_WorldEdgeOverrun", GAME_MEMBER(GGame_WorldEdgeOverrun)},
 };
 extern "C" const x32::Fn k3a_00991000 = GAME_MEMBER(std_ios_base_clear); extern "C" void k3_00991000(x32::Cpu& c) { k3a_00991000(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00991150 = GAME_MEMBER(function_991150); extern "C" void k3_00991150(x32::Cpu& c) { k3a_00991150(c); }   // K3 direct target

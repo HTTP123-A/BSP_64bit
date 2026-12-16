@@ -85,7 +85,7 @@ void function_AE7190(Object_2* self, u32, FoliageTypeRecord* foliageTypeRecord, 
             const s32 value4 = s32(self->foliageTypeRecord_8.address - addressOf(foliageTypeRecord_4)) / 48;
             value3 = value4;
         }
-        if (u32(0x5555555 - value3) < arg3) exe::function_AE69D0();
+        if (u32(s32(maxItems(48)) - value3) < arg3) exe::function_AE69D0();
         s32 value5{};
         if (!foliageTypeRecord_4) {
             value5 = 0;
@@ -116,7 +116,7 @@ void function_AE7190(Object_2* self, u32, FoliageTypeRecord* foliageTypeRecord, 
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x5555555 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(48)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!foliageTypeRecord_4) {
                 value12 = 0;
@@ -293,18 +293,18 @@ s32 function_AE7E40(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0xAE6D00, "auto_scene", "function_AE6D00", GAME_CDECL(function_AE6D00)},
-    {0xAE6F40, "auto_scene", "function_AE6F40", GAME_MEMBER(function_AE6F40)},
-    {0xAE6FB0, "auto_scene", "function_AE6FB0", GAME_MEMBER(function_AE6FB0)},
-    {0xAE7030, "auto_scene", "function_AE7030", GAME_MEMBER(function_AE7030)},
-    {0xAE7190, "auto_scene", "function_AE7190", GAME_MEMBER(function_AE7190)},
-    {0xAE7470, "auto_scene", "FoliageTypeGroup_CopyConstruct", GAME_MEMBER(FoliageTypeGroup_CopyConstruct)},
-    {0xAE74F0, "auto_scene", "function_AE74F0", GAME_MEMBER(function_AE74F0)},
-    {0xAE7700, "auto_scene", "function_AE7700", GAME_MEMBER(function_AE7700)},
-    {0xAE7850, "auto_scene", "function_AE7850", GAME_CDECL(function_AE7850)},
-    {0xAE7A20, "auto_scene", "function_AE7A20", GAME_CDECL(function_AE7A20)},
-    {0xAE7AE0, "auto_scene", "function_AE7AE0", GAME_CDECL(function_AE7AE0)},
-    {0xAE7E40, "auto_scene", "function_AE7E40", GAME_MEMBER(function_AE7E40)},
+    {EXE_ROW(fn::scene::fn_AE6D00), "auto_scene", "function_AE6D00", GAME_CDECL(function_AE6D00)},
+    {EXE_ROW(fn::scene::fn_AE6F40), "auto_scene", "function_AE6F40", GAME_MEMBER(function_AE6F40)},
+    {EXE_ROW(fn::scene::fn_AE6FB0), "auto_scene", "function_AE6FB0", GAME_MEMBER(function_AE6FB0)},
+    {EXE_ROW(fn::scene::fn_AE7030), "auto_scene", "function_AE7030", GAME_MEMBER(function_AE7030)},
+    {EXE_ROW(fn::scene::fn_AE7190), "auto_scene", "function_AE7190", GAME_MEMBER(function_AE7190)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeGroup_CopyConstruct), "auto_scene", "FoliageTypeGroup_CopyConstruct", GAME_MEMBER(FoliageTypeGroup_CopyConstruct)},
+    {EXE_ROW(fn::scene::fn_AE74F0), "auto_scene", "function_AE74F0", GAME_MEMBER(function_AE74F0)},
+    {EXE_ROW(fn::scene::function_AE7700), "auto_scene", "function_AE7700", GAME_MEMBER(function_AE7700)},
+    {EXE_ROW(fn::scene::fn_AE7850), "auto_scene", "function_AE7850", GAME_CDECL(function_AE7850)},
+    {EXE_ROW(fn::scene::fn_AE7A20), "auto_scene", "function_AE7A20", GAME_CDECL(function_AE7A20)},
+    {EXE_ROW(fn::scene::fn_AE7AE0), "auto_scene", "function_AE7AE0", GAME_CDECL(function_AE7AE0)},
+    {EXE_ROW(fn::scene::fn_AE7E40), "auto_scene", "function_AE7E40", GAME_MEMBER(function_AE7E40)},
 };
 extern "C" const x32::Fn k3a_00AE6D00 = GAME_CDECL(function_AE6D00); extern "C" void k3_00AE6D00(x32::Cpu& c) { k3a_00AE6D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE6F40 = GAME_MEMBER(function_AE6F40); extern "C" void k3_00AE6F40(x32::Cpu& c) { k3a_00AE6F40(c); }   // K3 direct target

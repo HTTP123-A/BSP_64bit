@@ -14,7 +14,7 @@ void enter_6EE0D0(Cpu& c) {
     u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC83008u;
+    word8 = game::exe::fn::eh::BSP_LuaVariantPair_Construct;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -24,12 +24,12 @@ void enter_6EE0D0(Cpu& c) {
     esi = ecx;
     word18 = eax;
     word10 = esi;
-    enter(c, entry - 0x18, 0x884EF0u, 0x6EE0F7u);  // lua_key_copy_00884ef0
+    enter(c, entry - 0x18, game::exe::fn::script::lua_key_copy_00884ef0, game::exe::fn::script::BSP_LuaVariantPair_Construct + 0x27);  // lua_key_copy_00884ef0
     ecx = arg2;
     word18 = ecx;
     ecx = esi + 0x10;
     word4 = 0;
-    enter(c, entry - 0x18, 0x886DA0u, 0x6EE10Cu);  // variant_copy_construct_00886da0
+    enter(c, entry - 0x18, game::exe::fn::other::variant_copy_construct_00886da0, game::exe::fn::script::BSP_LuaVariantPair_Construct + 0x3C);  // variant_copy_construct_00886da0
     ecx = wordC;
     eax = esi;
     esi = word14;
@@ -38,7 +38,7 @@ void enter_6EE0D0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x6EE0D0, "auto_script", "LuaVariantPair_Construct", enter_6EE0D0},
+    {s32(game::exe::fn::script::BSP_LuaVariantPair_Construct), "auto_script", "LuaVariantPair_Construct", enter_6EE0D0},
 };
 const bool installed = install(rows);
 }  // namespace

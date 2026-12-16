@@ -5,26 +5,26 @@
 #include "xscene467cc0e_types.h"
 
 namespace game::xscene467cc0e {
-constexpr u32 kText_GroupName = 0xCE55C0;   // "GroupName"
-constexpr u32 kText_Index = 0xCE55B4;   // "Index"
-constexpr u32 kText_group = 0xCE55CC;   // "group"
-constexpr u32 kText_groups = 0xCE55E4;   // "groups"
+constexpr u32 kText_GroupName = game::exe::var::text::GroupName;   // "GroupName"
+constexpr u32 kText_Index = game::exe::var::text::Index;   // "Index"
+constexpr u32 kText_group = game::exe::var::text::group;   // "group"
+constexpr u32 kText_groups = game::exe::var::text::groups;   // "groups"
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, 0x438E10, self, edx_); }
-inline s32 SceneNameHash_IteratorBegin(Word self) { return callVia<s32>(k3_00466BB0, 0x466BB0, self); }
-inline bool SceneNameHash_IteratorNext(Word self) { return callVia<bool>(k3_00466C00, 0x466C00, self); }
-inline s32 PodPointerArray_Reserve(Word self, Word a1) { return call<s32>(0x4674F0, self, {a1}); }
-inline s32 RawList_ClearStorage(Word self) { return callVia<s32>(k3_004683B0, 0x4683B0, self); }
-inline s32 STL_MapNativeStringPtr_Find(Word self, Word a1, Word a2) { return call<s32>(0x468CD0, self, {a1, a2}); }
-inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, 0x8D8960, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(0x8D8A70, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(0x8D9930, self, {a1}); }
-inline s32 SceneTokenizer_ReadToken(Word self) { return call<s32>(0x8D9980, self); }
-inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return call<s32>(0x8D9AD0, self, {a1}); }
-inline u32 SceneProperty_ArrayElementCount(Word self) { return callVia<u32>(k3_008EF7F0, 0x8EF7F0, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
+inline s32 SceneNameHash_IteratorBegin(Word self) { return callVia<s32>(k3_00466BB0, game::exe::fn::other::BSP_SceneNameHash_IteratorBegin, self); }
+inline bool SceneNameHash_IteratorNext(Word self) { return callVia<bool>(k3_00466C00, game::exe::fn::other::BSP_SceneNameHash_IteratorNext, self); }
+inline s32 PodPointerArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_004674F0, game::exe::fn::other::BSP_PodPointerArray_Reserve, self, {a1}); }
+inline s32 RawList_ClearStorage(Word self) { return callVia<s32>(k3_004683B0, game::exe::fn::other::BSP_RawList_ClearStorage_004683B0, self); }
+inline s32 STL_MapNativeStringPtr_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_00468CD0, game::exe::fn::other::STL_MapNativeStringPtr_Find, self, {a1, a2}); }
+inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
+inline s32 SceneTokenizer_ReadToken(Word self) { return call<s32>(game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
+inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_SceneTokenizer_ReadInt, self, {a1}); }
+inline u32 SceneProperty_ArrayElementCount(Word self) { return callVia<u32>(k3_008EF7F0, game::exe::fn::other::BSP_SceneProperty_ArrayElementCount, self); }
 }
 }

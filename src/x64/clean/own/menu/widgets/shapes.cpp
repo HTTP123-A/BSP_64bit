@@ -13,40 +13,40 @@ void lineLoaded(Line* w) { widgetLoaded(w); callVirtual(w, 20, {&w->colour}); ca
 void lineReset(Line* w) {
     w->points.clear();
     w->unknownFC = 0;
-    call(0xAC2690, w, {4});                                               // room for four points
+    call(::game::exe::fn::guiLine::ensureCapacity, w, {4});                                               // room for four points
     auto* element = static_cast<u32*>(firstElement(w));
     element[4] = element[6] = 0;
 }
-void lineAddPoint(Line* w, float x, float y) { const Vec2 point{x, y}; call(0x4222C0, &w->points, {&point}); }
+void lineAddPoint(Line* w, float x, float y) { const Vec2 point{x, y}; call(::game::exe::fn::menu::cam4PairPush, &w->points, {&point}); }
 
 // ---- curve
 struct Curve : Widget { GAP(EC, F8); Array<float> widths; GAP(104, 10C); Array<Vec2> points; GAP(118, 124); float unknown124, unknown128; GAP(12C, 140); };
 AT_OFFSET(Curve, points, 0x10C); AT_OFFSET(Curve, unknown124, 0x124);
 void curveLoaded(Curve* w) { widgetLoaded(w); w->isActive = 1; }
-void curveClear(Curve* w) { w->points.count = 0; callVia<u32>(k3_00818030, 0x818030, &w->widths, {0}); }
+void curveClear(Curve* w) { w->points.count = 0; callVia<u32>(k3_00818030, ::game::exe::fn::floatArray::resize, &w->widths, {0}); }
 void curveAdd(Curve* w, const Vec2* point, float width) { w->points.append(*point); w->widths.append(width); }
 void curveStart(Curve* w) {
-    w->table = 0xD5C7F8;
+    w->table = ::game::exe::vtable::GuiCurve;
     for (u32 offset = 0xEC; offset <= 0x13C; offset += 4) if (offset != 0x130) field<u32>(w, offset) = 0;
     w->unknown124 = w->unknown128 = 1;
 }
-Curve* curveConstruct(Curve* w) { call(kConstructWidget, w, {kCurve}); curveStart(w); return w; }
-Curve* curveCopy(Curve* w, const Widget* from) { call(kCopyWidget, w, {from}); curveStart(w); return w; }                             // its points are not copied
+Curve* curveConstruct(Curve* w) { call(exe::fn::menu::constructWidget, w, {kCurve}); curveStart(w); return w; }
+Curve* curveCopy(Curve* w, const Widget* from) { call(exe::fn::menu::copyWidget, w, {from}); curveStart(w); return w; }                             // its points are not copied
 
 // ---- section of a circle
 struct Section : Widget { String textureName; GAP(F4, 114); Counted<CountedObject> texture; float textureArea[4]; GAP(128, 12C); };
 AT_OFFSET(Section, texture, 0x114);
 void sectionDestroy(Section* w) {
-    w->table = 0xD5C8E8;
+    w->table = ::game::exe::vtable::MenuSection;
     w->texture.set(nullptr);
     w->textureName.destroy();
-    call(kDestroyWidget, w);
+    call(exe::fn::menu::destroyWidget, w);
 }
 void sectionSetTexture(Section* w, const String* name) {
-    if (call<bool>(kEqualNames, &w->textureName, {name})) return;
+    if (call<bool>(exe::fn::menu::equalNames, &w->textureName, {name})) return;
     w->textureName.assign(name->view());
     Vec2 size;
-    w->texture.address = call(0xAA2660, guiManager(), {&w->textureName, w->textureArea, &size, 1.0f});
+    w->texture.address = call(::game::exe::fn::gui::textureOf, guiManager(), {&w->textureName, w->textureArea, &size, 1.0f});
     callVirtual(w, 31);
 }
 
@@ -56,8 +56,8 @@ static_assert(sizeof(FrameState) == 0x2C);
 struct Frame : Widget { s16 state; GAP(EE, F0); Vector<FrameState> states; u8 isFixed; GAP(101, 104); String shader; Vec2 border, corner; };
 AT_OFFSET(Frame, isFixed, 0x100); static_assert(sizeof(Frame) == 0x11C);
 Frame* frameConstruct(Frame* w) {
-    call(kConstructWidget, w, {kFrame});
-    w->table = 0xD5D130;
+    call(exe::fn::menu::constructWidget, w, {kFrame});
+    w->table = ::game::exe::vtable::GuiFrameBoxCopy;
     w->state = -1;
     w->states.construct();
     w->isFixed = 1;
@@ -67,10 +67,10 @@ Frame* frameConstruct(Frame* w) {
     return w;
 }
 void frameDestroy(Frame* w) {
-    w->table = 0xD5D130;
+    w->table = ::game::exe::vtable::GuiFrameBoxCopy;
     w->shader.destroy();
-    call(0xAD21B0, &w->states);
-    call(kDestroyWidget, w);
+    call(::game::exe::fn::stl::vectorTidyDestroy, &w->states);
+    call(exe::fn::menu::destroyWidget, w);
 }
 s32 frameStates(const Frame* w) { return w->states.size(); }
 void frameLoaded(Frame* w) { widgetLoaded(w); callVirtual(w, 33, {0}); }
@@ -87,22 +87,22 @@ void framePlace(Frame* w, const Vec2* place) {
     w->states[w->state].place = *place;
     callVirtual(w, 34);
 }
-Vec2* frameStateSize(Frame* w, Vec2* to, s32 index) { callRegisters(0xACEB70, to, w->states[index].texture); return to; }
+Vec2* frameStateSize(Frame* w, Vec2* to, s32 index) { callRegisters(::game::exe::fn::guiFrameBox::textureNativeSize, to, w->states[index].texture); return to; }
 
 // ---- model
 void modelDestroy(ModelWidget* w) {
-    w->table = 0xD5CF38;
+    w->table = ::game::exe::vtable::MenuModel;
     w->resource.set(nullptr);
     w->animation.destroy();
     w->file.destroy();
-    call(kDestroyWidget, w);
+    call(exe::fn::menu::destroyWidget, w);
 }
 void modelSetTransform(ModelWidget* w, const Vec3* turn, const Vec3* place) {
     w->turn = *turn;
     w->place = *place;
     alignas(16) float matrix[16];
     const Vec3 position = w->place, zero{};
-    const u32 made = callRegistersVia<u32>(k3_00B64470, 0xB64470, matrix, &zero, {&position, &w->turn});
+    const u32 made = callRegistersVia<u32>(k3_00B64470, ::game::exe::fn::matrix::composeEulerScaleTranslation, matrix, &zero, {&position, &w->turn});
     callVirtual(w->model.get(), 14, {made});
 }
 
@@ -110,20 +110,20 @@ void modelSetTransform(ModelWidget* w, const Vec3* turn, const Vec3* place) {
 struct Layer : Widget { Counted<CountedObject> scene; u32 camera; u8 ownsScene; GAP(F5, FC); s32 priority; String name; };
 AT_OFFSET(Layer, name, 0x100);
 void layerDestroy(Layer* w) {
-    w->table = 0xD5BE38;
+    w->table = ::game::exe::vtable::GuiLayer;
     if (!w->ownsScene) w->scene.set(nullptr);
     else {
-        call(0xAA4B30, guiManager(), {w->camera});
-        if (w->scene) call(0xB72250, w->scene);
+        call(::game::exe::fn::guiManager::removeCameraStore, guiManager(), {w->camera});
+        if (w->scene) call(::game::exe::fn::nativeScene::release, w->scene);
         w->scene.address = 0;
     }
     w->name.destroy();
-    call(kDestroyWidget, w);
+    call(exe::fn::menu::destroyWidget, w);
 }
 void layerSetName(Layer* w, const String* name) { if (&w->name != name) w->name.assign(name->view()); }
 void layerWrite(Layer* w, void* writer) {
     writeProperty(writer, "Priority", w->priority, 0);
-    call(kWriteWidget, w, {writer});
+    call(exe::fn::menu::writeWidget, w, {writer});
 }
 void writeWhole(void* writer, u32 nameType, u32 name, s32 value, s32 otherwise) {
     if (!sameProperty(value, otherwise)) callVirtual(writer, 3, {nameType, name, kWholeProperty, value});
@@ -133,13 +133,13 @@ void writeWhole(void* writer, u32 nameType, u32 name, s32 value, s32 otherwise) 
 struct ClipBox : Widget { GAP(EC, 104); Vec2 border; };
 constexpr Vec2 kUsualBorder{0.1f, 0.1f};
 void clipRead(ClipBox* w, void* reader) {
-    call(kReadWidget, w, {reader});
+    call(exe::fn::menu::readWidget, w, {reader});
     const Vec2 usual = kUsualBorder;
     readProperty(reader, "BorderWidth", Property::at(kPairProperty, &w->border), Property::at(kPairProperty, &usual));
     callVirtual(w, 9);
 }
 void clipWrite(ClipBox* w, void* writer) {
-    call(kWriteWidget, w, {writer});
+    call(exe::fn::menu::writeWidget, w, {writer});
     const Vec2 usual = kUsualBorder;
     writeProperty(writer, "BorderWidth", Property::at(kPairProperty, &w->border), Property::at(kPairProperty, &usual));
 }
@@ -148,8 +148,8 @@ void clipWrite(ClipBox* w, void* writer) {
 struct Grid : Widget { Vector<u8> columns; u32 unknownFC, unknown100; Vec2 cellSize; u8 unknown10C; GAP(10D, 110); float unknown110, unknown114; Ref<Widget> group; float unknown11C, unknown120; };
 static_assert(sizeof(Grid) == 0x124);
 Grid* gridConstruct(Grid* w) {
-    call(kConstructWidget, w, {kGrid});
-    w->table = 0xD5CE60;
+    call(exe::fn::menu::constructWidget, w, {kGrid});
+    w->table = ::game::exe::vtable::GuiGridCopy;
     w->columns.construct();
     w->unknownFC = w->unknown100 = 0;
     w->cellSize = {};
@@ -159,34 +159,34 @@ Grid* gridConstruct(Grid* w) {
     return w;
 }
 void gridDestroy(Grid* w) {
-    w->table = 0xD5CE60;
-    callVia<u32>(k3_00ACB9B0, 0xACB9B0, w, {0});                                               // no cells
+    w->table = ::game::exe::vtable::GuiGridCopy;
+    callVia<u32>(k3_00ACB9B0, ::game::exe::fn::guiGrid::setCellCount, w, {0});                                               // no cells
     if (w->columns.first) {
-        callRegisters(0xACA730, w->columns.first, w->columns.last, {&w->columns, w});
+        callRegisters(::game::exe::fn::stl::dwordVectorRecordRangeDestroy, w->columns.first, w->columns.last, {&w->columns, w});
         game::release(w->columns.first.get());
     }
     w->columns.construct();
-    call(kDestroyWidget, w);
+    call(exe::fn::menu::destroyWidget, w);
 }
-void gridRead(Grid* w, void* reader) { call(kReadWidget, w, {reader}); readProperty(reader, "CellSize", Property::at(kPairProperty, &w->cellSize)); }
+void gridRead(Grid* w, void* reader) { call(exe::fn::menu::readWidget, w, {reader}); readProperty(reader, "CellSize", Property::at(kPairProperty, &w->cellSize)); }
 void gridConstructed(Grid* w) {                                           // what is shown in the cells hangs below a group
-    call(calls::kGuiManager, 0);                                          // makes the manager if there is none yet
+    call(exe::fn::gui::managerOf, 0);                                          // makes the manager if there is none yet
     const OwnedString name("Visual_Group");
-    setRef(w->group, callRegisters<Widget*>(0xAA6640, kGroup, &name, {0}));
-    call(0xAAA5A0, w, {w->group, 0});
+    setRef(w->group, callRegisters<Widget*>(::game::exe::fn::guiWidget::createWithSceneNode, kGroup, &name, {0}));
+    call(::game::exe::fn::menu::attach, w, {w->group, 0});
 }
 
 // ---- button
 struct Button : Widget { u32 unknownEC; Ref<Widget> label; String labelName; };
 void buttonRead(Button* w, void* reader) {
-    call(kReadWidget, w, {reader});
-    readProperty(reader, "Label", Property::at(kTextProperty, &w->labelName), {kTextProperty, calls::kEmptyText});
-    if (!w->labelName.isEmpty()) setRef(w->label, call<Widget*>(0xAA7E00, w, {&w->labelName, 1}));
+    call(exe::fn::menu::readWidget, w, {reader});
+    readProperty(reader, "Label", Property::at(kTextProperty, &w->labelName), {kTextProperty, exe::var::strings::empty});
+    if (!w->labelName.isEmpty()) setRef(w->label, call<Widget*>(::game::exe::fn::widget::findChild, w, {&w->labelName, 1}));
     if (w->label) callVirtual(w->label.get(), 32, {w->isDisabled ? 3 : 0});
 }
 void buttonWrite(Button* w, void* writer) {
-    call(kWriteWidget, w, {writer});
-    writeProperty(writer, "Label", {kTextProperty, w->labelName.characters ? w->labelName.characters.address : 0xF8BD44}, {kTextProperty, calls::kEmptyText});
+    call(exe::fn::menu::writeWidget, w, {writer});
+    writeProperty(writer, "Label", {kTextProperty, w->labelName.characters ? w->labelName.characters.address : ::game::exe::var::menu::buttonWriteValue}, {kTextProperty, exe::var::strings::empty});
 }
 
 x32::Rep rows[] = {

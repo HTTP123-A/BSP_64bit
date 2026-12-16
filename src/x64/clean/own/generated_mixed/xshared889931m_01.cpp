@@ -23,7 +23,7 @@ void enter_88D6C0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x88D6C0, "auto_mixed", "sub_88D6C0", enter_88D6C0},
+    {s32(game::exe::fn::shared::fn_88D6C0), "auto_mixed", "sub_88D6C0", enter_88D6C0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -775,7 +775,7 @@ void DYN_GeneralConvex_ReduceSimplex(Object_1* work) {
 void enter_C3CC30(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_GeneralConvex_ReduceSimplex(incoming<Object_1*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xC3CC30, "auto_physics", "DYN_GeneralConvex_ReduceSimplex", enter_C3CC30},
+    {s32(game::exe::fn::other::DYN_GeneralConvex_ReduceSimplex_00C3CC30), "auto_physics", "DYN_GeneralConvex_ReduceSimplex", enter_C3CC30},
 };
 const bool installed = install(rows);
 }  // namespace

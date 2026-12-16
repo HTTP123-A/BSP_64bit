@@ -31,8 +31,8 @@ Object_5* function_488E30(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x484F10, "auto_ships", "function_484F10", GAME_MEMBER(function_484F10)},
-    {0x488E30, "auto_ships", "function_488E30", GAME_STDCALL(function_488E30)},
+    {EXE_ROW(fn::ships::fn_484F10), "auto_ships", "function_484F10", GAME_MEMBER(function_484F10)},
+    {EXE_ROW(fn::ships::fn_488E30), "auto_ships", "function_488E30", GAME_STDCALL(function_488E30)},
 };
 extern "C" const x32::Fn k3a_00484F10 = GAME_MEMBER(function_484F10); extern "C" void k3_00484F10(x32::Cpu& c) { k3a_00484F10(c); }   // K3 direct target
 const bool installed = install(rows);

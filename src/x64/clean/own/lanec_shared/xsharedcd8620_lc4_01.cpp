@@ -6,12 +6,12 @@ namespace game::xsharedcd8620_lc4 {
 namespace {
 // CD8620
 s32 function_CD8620() {
-    exe::Mit_PoolAllocator_404_32_Construct(0x10903F0u);
+    exe::Mit_PoolAllocator_404_32_Construct(game::exe::var::scene::backValue4);
     return exe::function_BF6FF5(kFunction_CE0F30);
 }
 
 x32::Rep rows[] = {
-    {0xCD8620, "lanec_shared", "function_CD8620", GAME_STDCALL(function_CD8620)},
+    {EXE_ROW(fn::shared::function_CD8620), "lanec_shared", "function_CD8620", GAME_STDCALL(function_CD8620)},
 };
 const bool installed = install(rows);
 }  // namespace

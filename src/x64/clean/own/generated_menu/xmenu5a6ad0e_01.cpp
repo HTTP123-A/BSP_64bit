@@ -1316,17 +1316,17 @@ void HudMapScreen_GetOrCreateLayer(HudMapScreen* self, Unit* unit2) {
 }
 
 x32::Rep rows[] = {
-    {0x5A6AD0, "auto_menu", "HudMap_CreateUnitMarkerModel", GAME_MEMBER(HudMap_CreateUnitMarkerModel)},
-    {0x5A7550, "auto_menu", "HudMapArrowWidget_SetWaypointPath", GAME_MEMBER(HudMapArrowWidget_SetWaypointPath)},
-    {0x5A7AF0, "auto_menu", "function_5A7AF0", GAME_MEMBER(function_5A7AF0)},
-    {0x5A7C20, "auto_menu", "HudMapIcon_RefreshPowerUpIcons", GAME_MEMBER(HudMapIcon_RefreshPowerUpIcons)},
-    {0x5A8420, "auto_menu", "HudMapIcon_RefreshUnitBadge", GAME_MEMBER(HudMapIcon_RefreshUnitBadge)},
-    {0x5A91E0, "auto_menu", "HudMap_BuildCaptureRadiusModel", GAME_MEMBER(HudMap_BuildCaptureRadiusModel)},
-    {0x5AAAD0, "auto_menu", "HudMapScreen_SetUnitHighlight", GAME_MEMBER(HudMapScreen_SetUnitHighlight)},
-    {0x5AAAF0, "auto_menu", "function_5AAAF0", GAME_MEMBER(function_5AAAF0)},
-    {0x5AAC00, "auto_menu", "HudMapIcon_RefreshCarriedUnitIcons", GAME_MEMBER(HudMapIcon_RefreshCarriedUnitIcons)},
-    {0x5B25D0, "auto_menu", "HudMapScreen_UpdateMarkerModels", GAME_MEMBER(HudMapScreen_UpdateMarkerModels)},
-    {0x5B2CB0, "auto_menu", "HudMapScreen_GetOrCreateLayer", GAME_MEMBER(HudMapScreen_GetOrCreateLayer)},
+    {EXE_ROW(fn::models::BSP_HudMap_CreateUnitMarkerModel), "auto_menu", "HudMap_CreateUnitMarkerModel", GAME_MEMBER(HudMap_CreateUnitMarkerModel)},
+    {EXE_ROW(fn::hud::BSP_HudMapArrowWidget_SetWaypointPath), "auto_menu", "HudMapArrowWidget_SetWaypointPath", GAME_MEMBER(HudMapArrowWidget_SetWaypointPath)},
+    {EXE_ROW(fn::menu::fn_5A7AF0), "auto_menu", "function_5A7AF0", GAME_MEMBER(function_5A7AF0)},
+    {EXE_ROW(fn::hud::BSP_HudMapIcon_RefreshPowerUpIcons), "auto_menu", "HudMapIcon_RefreshPowerUpIcons", GAME_MEMBER(HudMapIcon_RefreshPowerUpIcons)},
+    {EXE_ROW(fn::hud::BSP_HudMapIcon_RefreshUnitBadge), "auto_menu", "HudMapIcon_RefreshUnitBadge", GAME_MEMBER(HudMapIcon_RefreshUnitBadge)},
+    {EXE_ROW(fn::models::BSP_HudMap_BuildCaptureRadiusModel), "auto_menu", "HudMap_BuildCaptureRadiusModel", GAME_MEMBER(HudMap_BuildCaptureRadiusModel)},
+    {EXE_ROW(fn::hudMapScreen::setUnitHighlight), "auto_menu", "HudMapScreen_SetUnitHighlight", GAME_MEMBER(HudMapScreen_SetUnitHighlight)},
+    {EXE_ROW(fn::menu::fn_5AAAF0), "auto_menu", "function_5AAAF0", GAME_MEMBER(function_5AAAF0)},
+    {EXE_ROW(fn::hud::BSP_HudMapIcon_RefreshCarriedUnitIcons), "auto_menu", "HudMapIcon_RefreshCarriedUnitIcons", GAME_MEMBER(HudMapIcon_RefreshCarriedUnitIcons)},
+    {EXE_ROW(fn::models::BSP_HudMapScreen_UpdateMarkerModels), "auto_menu", "HudMapScreen_UpdateMarkerModels", GAME_MEMBER(HudMapScreen_UpdateMarkerModels)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_GetOrCreateLayer), "auto_menu", "HudMapScreen_GetOrCreateLayer", GAME_MEMBER(HudMapScreen_GetOrCreateLayer)},
 };
 extern "C" const x32::Fn k3a_005A7AF0 = GAME_MEMBER(function_5A7AF0); extern "C" void k3_005A7AF0(x32::Cpu& c) { k3a_005A7AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005A91E0 = GAME_MEMBER(HudMap_BuildCaptureRadiusModel); extern "C" void k3_005A91E0(x32::Cpu& c) { k3a_005A91E0(c); }   // K3 direct target

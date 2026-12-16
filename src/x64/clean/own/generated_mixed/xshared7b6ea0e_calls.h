@@ -5,19 +5,19 @@
 #include "xshared7b6ea0e_types.h"
 
 namespace game::xshared7b6ea0e {
-constexpr u32 kTable_FiringGunRegistry = 0xD05A80;   // table of functions
-constexpr u32 kTable_PlaneFlightController = 0xD06844;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-inline s32& g_F87294 = global<s32>(0xF87294);
-inline s32& g_F87440 = global<s32>(0xF87440);
+constexpr u32 kTable_FiringGunRegistry = game::exe::var::rdata::rdata_D05A80;   // table of functions
+constexpr u32 kTable_PlaneFlightController = game::exe::vtable::PlanesDynamics;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+inline s32& g_F87294 = global<s32>(game::exe::var::data::data_F87294);
+inline s32& g_F87440 = global<s32>(game::exe::var::data::data_F87440);
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, 0x41CC80, self); }
-inline s32 ProjectileShot_SetAirMode(Word self, Word a1) { return callVia<s32>(k3_006E6410, 0x6E6410, self, {a1}); }
-inline s32 BotTaskRocket_Destruct(Word self) { return callVia<s32>(k3_007B7E10, 0x7B7E10, self); }
-inline s32 PodArray64_Reserve(Word self, Word a1) { return callVia<s32>(k3_007BD600, 0x7BD600, self, {a1}); }
-inline s32 STL_DestroyRange(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x7CD3F0, self, edx_, {a1, a2}); }
-inline s32 VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<s32>(0x964790, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
+inline s32 ProjectileShot_SetAirMode(Word self, Word a1) { return callVia<s32>(k3_006E6410, game::exe::fn::other::BSP_ProjectileShot_SetAirMode, self, {a1}); }
+inline s32 BotTaskRocket_Destruct(Word self) { return callVia<s32>(k3_007B7E10, game::exe::fn::weapons::BSP_BotTaskRocket_Destruct, self); }
+inline s32 PodArray64_Reserve(Word self, Word a1) { return callVia<s32>(k3_007BD600, game::exe::fn::other::BSP_PodArray64_Reserve, self, {a1}); }
+inline s32 STL_DestroyRange(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_007CD3F0, game::exe::fn::other::STL_DestroyRange_007cd3f0, self, edx_, {a1, a2}); }
+inline s32 VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<s32>(game::exe::fn::unitClass::byNumber, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

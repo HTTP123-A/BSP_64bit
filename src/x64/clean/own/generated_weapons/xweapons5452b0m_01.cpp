@@ -18,14 +18,14 @@ void enter_550450(Cpu& c) {
     { const u32 result = u32(ebx); zero = result == 0; }
     ecx = eax;
     if (!zero) goto at550472;
-    eax = memory<u32>(ecx + 0xE1932C);
+    eax = memory<u32>(ecx + game::exe::var::data::data_E1932C);
     if (eax == 0) goto at550659;
-    edi = memory<u32>(ecx + 0xE19330);
+    edi = memory<u32>(ecx + game::exe::var::data::data_E19330);
     goto at550486;
 at550472:
-    eax = memory<u32>(ecx + 0xE193AC);
+    eax = memory<u32>(ecx + game::exe::var::data::data_E193AC);
     if (eax == 0) goto at550659;
-    edi = memory<u32>(ecx + 0xE193B0);
+    edi = memory<u32>(ecx + game::exe::var::data::data_E193B0);
 at550486:
     edi -= eax;
     eax = 0x92492493u;
@@ -39,36 +39,36 @@ at550486:
     { const u32 result = u32(ebx); zero = result == 0; }
     push(c, 0);
     if (!zero) goto at5504B1;
-    ecx = ecx + 0xE19328;
+    ecx = ecx + s32(game::exe::var::data::data_E19328);
     goto at5504B7;
 at5504B1:
-    ecx = ecx + 0xE193A8;
+    ecx = ecx + s32(game::exe::var::data::data_E193A8);
 at5504B7:
-    enter(c, esp, 0x54ED40u, 0x5504BCu);
+    enter(c, esp, game::exe::fn::menu::fn_54ED40, game::exe::fn::shared::fn_550450 + 0x6C);
     { const u32 bits = memory<u32>(esi + 0x20); x0 = {}; x0.u[0] = bits; }
-    { const double left = x0.f[0], right = memory<float>(0xCE6630u); carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_CE6630); carry = !(left >= right); zero = sameOrUnordered(left, right); }
     ebx = eax;
     if (!carry && !zero) goto at55057E;
     eax = memory<u32>(esi + 0x24);
     edx = eax * 8;
     edx -= eax;
     if (memory<u8>(ebx + edx * 4 + 0x18) == 0) goto at55057E;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     push(c, 0x11Au);
-    enter(c, esp, 0x4C43C0u, 0x5504F7u);  // InputAction_WasPressedThisFrame
+    enter(c, esp, game::exe::fn::input::actionPressed, game::exe::fn::shared::fn_550450 + 0xA7);  // InputAction_WasPressedThisFrame
     if (u8(eax) == 0) goto at55050F;
-    eax = memory<u32>(0xE198C4u);
+    eax = memory<u32>(game::exe::var::view);
     ecx = memory<u32>(eax + 0xBC);
-    enter(c, esp, 0x6529E0u, 0x55050Bu);
+    enter(c, esp, game::exe::fn::shared::fn_6529E0, game::exe::fn::shared::fn_550450 + 0xBB);
     if (u8(eax) == 0) goto at55057E;
 at55050F:
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     push(c, 0x11Bu);
-    enter(c, esp, 0x4C43C0u, 0x55051Fu);  // InputAction_WasPressedThisFrame
+    enter(c, esp, game::exe::fn::input::actionPressed, game::exe::fn::shared::fn_550450 + 0xCF);  // InputAction_WasPressedThisFrame
     if (u8(eax) == 0) goto at5505C3;
-    ecx = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(game::exe::var::view);
     ecx = memory<u32>(ecx + 0xBC);
-    enter(c, esp, 0x6529E0u, 0x550538u);
+    enter(c, esp, game::exe::fn::shared::fn_6529E0, game::exe::fn::shared::fn_550450 + 0xE8);
     if (u8(eax) != 0) goto at5505C3;
     edx = memory<u32>(esi + 0x24);
     eax = edi + edx - 1;
@@ -113,7 +113,7 @@ at5505BB:
     memory<u32>(esi + 0x20) = x0.u[0];
 at5505C3:
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     esp -= 0xCu;
     eax = esp;
     memory<u32>(eax) = x0.u[0];
@@ -125,7 +125,7 @@ at5505C3:
     edi = memory<u32>(ebx + edx * 4 + 4);
     if (memory<u8>(edi + 0xC8) != 0) goto at550601;
     ecx = edi;
-    enter(c, esp, 0x414DB0u, 0x550601u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::shared::fn_550450 + 0x1B1);  // EntityPose_RefreshWorld
 at550601:
     eax = memory<u32>(esi + 0x24);
     ecx = eax * 8;
@@ -133,23 +133,23 @@ at550601:
     ebx = memory<u32>(ebx + ecx * 4);
     if (memory<u8>(ebx + 0xC8) != 0) goto at550620;
     ecx = ebx;
-    enter(c, esp, 0x414DB0u, 0x550620u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::shared::fn_550450 + 0x1D0);  // EntityPose_RefreshWorld
 at550620:
     edi += 0xFCu;
     push(c, edi);
     edx = ebx + 0xFC;
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB63F10u, 0x550636u);  // Matrix_BuildLookAt
+    enter(c, esp, game::exe::fn::cameraInput::lookAt, game::exe::fn::shared::fn_550450 + 0x1E6);  // Matrix_BuildLookAt
     edx = eax;
     ecx = esp + 0xC;
-    enter(c, esp, 0xB63B30u, 0x550641u);  // Matrix_InvertOrthogonalScaledAffine
+    enter(c, esp, game::exe::fn::cameraInput::inverseOfPose, game::exe::fn::shared::fn_550450 + 0x1F1);  // Matrix_InvertOrthogonalScaledAffine
     ecx = memory<u32>(esi + 0x1C);
     edx = esp + 0xC;
     push(c, edx);
     ecx += 0x74u;
-    enter(c, esp, 0x4134F0u, 0x550651u);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::shared::fn_550450 + 0x201);  // Matrix_Copy4x4X87
     ecx = memory<u32>(esi + 0x1C);
-    enter(c, esp, 0x42ED50u, 0x550659u);  // SceneNode_InvalidateSubtreePose
+    enter(c, esp, game::exe::fn::entity::forgetWorld, game::exe::fn::shared::fn_550450 + 0x209);  // SceneNode_InvalidateSubtreePose
 at550659:
     edi = pop(c);
     esi = pop(c);
@@ -161,7 +161,7 @@ at550659:
 // ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
-    {0x550450, "auto_weapons", "sub_550450", enter_550450},
+    {s32(game::exe::fn::shared::fn_550450), "auto_weapons", "sub_550450", enter_550450},
 };
 const bool installed = install(rows);
 }  // namespace

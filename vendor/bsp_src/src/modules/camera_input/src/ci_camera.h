@@ -9,7 +9,7 @@
 #include "ci_input.h"
 
 namespace ci {
-enum : u32 { kScene = 0x00E188A8, kGetVP = 0x00B70490, kGetInvVP = 0x00B70510 };
+enum : u32 { kScene = ::game::exe::var::theGame, kGetVP = ::game::exe::fn::planes::viewOfCamera, kGetInvVP = int(::game::exe::fn::camera::BSP_Camera_GetInverseViewProjection) };
 namespace k {
 constexpr float kPi = 3.1415927410125732f, k2Pi = 6.2831854820251465f;
 // 00438B10: wrap(a - b) into (-pi, pi]; stdcall(a, b) -> st0
@@ -141,7 +141,7 @@ template <class E> u32 UnprojectScreenRay_439F50(E& e, u32 cam, u32 nearOut, flo
 //   +384h yaw, +388h pitch, +3ECh/+3F0h pitch limits, +3F4h has yaw target.  Camera +1D4h near plane.
 // Globals: [00E18DA8] saved near plane, [00E188D8] player unit (vt +5Ch is-kind(id) -> al, +0C8h heading -> st0),
 //   [00E198C4] HUD (+40h -> +1Ch), [00E081A0] lens flare object. Actions (InputManager +4): 114 yaw axis, 115 pitch axis, 116 zoom axis.
-enum : u32 { kSavedNear = 0x00E18DA8, kUnit = 0x00E188D8, kHud = 0x00E198C4, kLensFlare = 0x00E081A0 };
+enum : u32 { kSavedNear = ::game::exe::var::data::nearPlaneBefore, kUnit = ::game::exe::var::playerObject, kHud = ::game::exe::var::view, kLensFlare = int(::game::exe::var::sky::sunFlareState) };
 template <class E> float ActionValue(E& e, u32 idx) { return e.rf(e.r32(e.r32(kMgr) + 4) + idx * 0x30 + 0x24); }
 // 0042A9C0 thiscall(mover, on)
 template <class E> void MoverSetZoomOn_42A9C0(E& e, u32 m, u8 on) { e.w8(m + 0x3A0, on); }
@@ -156,7 +156,7 @@ template <class E> void BinocAddClampedPitch_51E650(E& e, u32 m, float d) {
 }
 // 0051E6E0 thiscall(binoculars)
 template <class E> void BinocApplyFov_51E6E0(E& e, u32 b) {
-    e.call(0x004DC940, e.r32(kScene), {e.r32(b + 0x38), 1});   // Game_SetViewFov(fov scale, 1)
+    e.call(::game::exe::fn::session::setUnitView, e.r32(kScene), {e.r32(b + 0x38), 1});   // Game_SetViewFov(fov scale, 1)
     const u32 m = e.r32(b + 0x40);
     if (!m) return;
     MoverSetZoomOn_42A9C0(e, m, e.r32(b + 0x30) == 1);
@@ -173,17 +173,17 @@ template <class E> void BinocUpdateZoom_51E7E0(E& e, u32 b) {
             e.wf(b + 0x38, 1.0f); e.wf(b + 0x28, 1.0f);
             const float g = e.rf(kSavedNear);
             e.w32(b + 0x30, 0); e.w8(b + 0x35, 1); e.w8(b + 0x2C, 0); e.w8(b + 0x2D, 0); e.w8(b + 0x2E, 0);
-            if (!(g == 0.0f)) if (u32 m = e.r32(b + 0x40)) if (u32 cam = e.r32(m + 0x1BC)) e.call(0x00B6FBF0, cam, {bf(e.rf(kSavedNear))});
+            if (!(g == 0.0f)) if (u32 m = e.r32(b + 0x40)) if (u32 cam = e.r32(m + 0x1BC)) e.call(::game::exe::fn::camera::setValue1D4, cam, {bf(e.rf(kSavedNear))});
         }
     } else if (st == 0) {
         if (e.rf(b + 0x38) == 1.0f) {
             const u32 m = e.r32(b + 0x40);
             e.w32(b + 0x30, 1); e.w8(b + 0x34, 1); e.wf(b + 0x38, 1.0f);
-            if (m) if (u32 cam = e.r32(m + 0x1BC)) { e.w32(kSavedNear, e.r32(cam + 0x1D4)); e.call(0x00B6FBF0, cam, {bf(1.5f)}); }
+            if (m) if (u32 cam = e.r32(m + 0x1BC)) { e.w32(kSavedNear, e.r32(cam + 0x1D4)); e.call(::game::exe::fn::camera::setValue1D4, cam, {bf(1.5f)}); }
         }
     }
     const u32 u = e.r32(kUnit);
-    if (e.vb(u, 0x5C, {6})) e.call(0x00817380, e.r32(kUnit), {e.r32(b + 0x30) == 1 ? 1u : 0u});   // Unit_BroadcastControlledPartFlag
+    if (e.vb(u, 0x5C, {6})) e.call(::game::exe::fn::menu::Unit_BroadcastControlledPartFlag, e.r32(kUnit), {e.r32(b + 0x30) == 1 ? 1u : 0u});   // Unit_BroadcastControlledPartFlag
     BinocApplyFov_51E6E0(e, b);
 }
 // 0051EF00 thiscall(binoculars, dt)
@@ -201,13 +201,13 @@ template <class E> void BinocUpdateRaise_51EF00(E& e, u32 b, float dt) {
     if (!e.r32(b + 0x40)) return;
     if (e.r32(b + 0x30) == 1) {
         const u32 a[6] = {e.r32(b + 0x3C), bf(dt), b + 0x2C, b + 0x2D, b + 0x2E, 0};
-        e.raw(0x0051EAA0, b + 0x38, b + 0x28, a, 6, R_EAX);   // zoom stepper (g3: ZoomStepper_51EAA0), fastcall
+        e.raw(int(::game::exe::fn::camera::BSP_HudBinoculars_StepInputAxes), b + 0x38, b + 0x28, a, 6, R_EAX);   // zoom stepper (g3: ZoomStepper_51EAA0), fastcall
         BinocApplyFov_51E6E0(e, b);
         e.v(e.r32(b + 0x20), 0x34, {1});
-        e.call(0x00452BD0, kLensFlare, {bf(dt), e.r32(b + 0x38)});   // LensFlare_UpdateFromCamera(dt, scale)
+        e.call(::game::exe::fn::camera::BSP_LensFlare_UpdateFromCamera, kLensFlare, {bf(dt), e.r32(b + 0x38)});   // LensFlare_UpdateFromCamera(dt, scale)
     } else {
         e.v(e.r32(b + 0x20), 0x34, {0});
-        e.call(0x00452B80, kLensFlare, {0});                         // LensFlare_SetEnabled(false)
+        e.call(::game::exe::fn::sky::sunFlares, kLensFlare, {0});                         // LensFlare_SetEnabled(false)
     }
 }
 // 0051F050 fastcall(ECX mover, EDX bool* recenter; turnScale, dt) ret 8: free look with actions 114/115 (clamped +-50),
@@ -217,11 +217,11 @@ template <class E> void BinocTurnMover_51F050(E& e, u32 m, u32 rec, float scale,
     auto clamp50 = [](float v) { return -50.0f > v ? -50.0f : (v > 50.0f ? 50.0f : v); };
     const float ix = clamp50(ActionValue(e, 114)), iy = clamp50(ActionValue(e, 115));
     float z = 0.5f < scale ? 0.5f : scale;
-    u32 cfg = e.call(0x00432650, 0);   // GlobalConfig_GetSingleton, +4 look sensitivity
+    u32 cfg = e.call(::game::exe::fn::score::settings, 0);   // GlobalConfig_GetSingleton, +4 look sensitivity
     const float dyaw = (((z * -1.0f) * dt) * ix) * e.rf(cfg + 4);
     e.wf(m + 0x384, k::WrapAdd(e.rf(m + 0x384), dyaw));
     z = 0.5f < scale ? 0.5f : scale;
-    cfg = e.call(0x00432650, 0);
+    cfg = e.call(::game::exe::fn::score::settings, 0);
     const float dpitch = (((z * 0.5f) * dt) * iy) * e.rf(cfg + 4);
     BinocAddClampedPitch_51E650(e, m, dpitch);
     if (!e.r8(rec)) { if (WasPressed_4C43C0(e, 0x75)) e.w8(rec, 1); return; }
@@ -236,13 +236,13 @@ template <class E> void BinocTurnMover_51F050(E& e, u32 m, u32 rec, float scale,
 // ---------------- small camera / input leaves (listings 11/12)
 // 0045AF70 thiscall(track, a1..a5 floats, bool second) ret 18h: ShakeList_Add(track + (second ? 1DCh : 1E8h), a1..a5)
 template <class E> void MovieTrackAddShake_45AF70(E& e, u32 t, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u8 second) {
-    e.call(0x0045A320, t + (second ? 0x1DC : 0x1E8), {a1, a2, a3, a4, a5});
+    e.call(::game::exe::fn::menu::ShakeList_Add, t + (second ? 0x1DC : 0x1E8), {a1, a2, a3, a4, a5});
 }
 // 0042DA30 thiscall(mover, out) -> eax out: world matrix of the camera node (+1BCh, +F0h, refreshed when +5Ch bit 2 clear) or identity
 template <class E> u32 MoverGetCameraNodeWorld_42DA30(E& e, u32 m, u32 out) {
     const u32 cam = e.r32(m + 0x1BC);
     if (cam) {
-        if (!(e.r8(cam + 0x5C) & 2)) e.call(0x00B6DB70, cam);   // Transform_RefreshWorldMatrix
+        if (!(e.r8(cam + 0x5C) & 2)) e.call(::game::exe::fn::node::refreshWorld, cam);   // Transform_RefreshWorldMatrix
         for (u32 i = 0; i < 64; i += 4) e.w32(out + i, e.r32(cam + 0xF0 + i));
         return out;
     }
@@ -250,9 +250,9 @@ template <class E> u32 MoverGetCameraNodeWorld_42DA30(E& e, u32 m, u32 out) {
     return out;
 }
 // 00435410 thiscall(mover, dt): base step = ApplyShakeAndPublishPose (004329D0)
-template <class E> void MoverStepBase_435410(E& e, u32 m, float dt) { e.call(0x004329D0, m, {bf(dt)}); }
+template <class E> void MoverStepBase_435410(E& e, u32 m, float dt) { e.call(::game::exe::fn::camera::BSP_CameraMover_ApplyShakeAndPublishPose, m, {bf(dt)}); }
 // 0078E8E0 thiscall(movie camera): Entity_InheritRaceAndActivate, +391h = 0, fov +410h = 0.698132 (40 deg)
-template <class E> void HudMovieCameraStop_78E8E0(E& e, u32 o) { e.call(0x0042A910, o); e.w8(o + 0x391, 0); e.w32(o + 0x410, 0x3F32B8C3u); }
+template <class E> void HudMovieCameraStop_78E8E0(E& e, u32 o) { e.call(::game::exe::fn::other::BSP_Entity_InheritRaceAndActivate, o); e.w8(o + 0x391, 0); e.w32(o + 0x410, 0x3F32B8C3u); }
 // 00A93EA0 thiscall(dev, ctl) -> al 0
 template <class E> u32 DeviceQuery1CFalse_A93EA0(E&, u32, u32) { return 0; }
 // 0053D2C0 thiscall(observer, released): forget the pressed widget
@@ -262,9 +262,9 @@ inline u32 ControlBindingScreenId_555800() { return 0xF; }
 // 00B71360 thiscall(camera): queue the camera on the renderer [00F8D394] (vt A0h camera, A4h viewport, 8 clear)
 template <class E> void CameraExecuteFrameCommand_B71360(E& e, u32 c) {
     if (!e.r8(c + 0x17C)) return;
-    e.v(e.r32(0x00F8D394), 0xA0, {c});
-    e.v(e.r32(0x00F8D394), 0xA4, {e.r32(c + 0x180)});
-    e.v(e.r32(0x00F8D394), 0x08, {0, 0, e.r32(c + 0x188), c + 0x190, e.r32(c + 0x18C), e.r32(c + 0x194)});
+    e.v(e.r32(int(::game::exe::var::mission::renderer)), 0xA0, {c});
+    e.v(e.r32(int(::game::exe::var::mission::renderer)), 0xA4, {e.r32(c + 0x180)});
+    e.v(e.r32(int(::game::exe::var::mission::renderer)), 0x08, {0, 0, e.r32(c + 0x188), c + 0x190, e.r32(c + 0x18C), e.r32(c + 0x194)});
 }
 // 00B71490 / 00B71460 / 00B71400 thiscall(camera, m): drop the VP/frustum caches (flags +2F0h &= FFFFFE4Bh) then set view
 // (inverse of m through vt +34h) / world matrix (00B6E870) / world position (00B6DAE0), then RefreshWorldDirectionAndTarget.
@@ -272,13 +272,13 @@ template <class E> void CameraSetViewMatrix_B71490(E& e, u32 c, u32 m) {
     e.w32(c + 0x2F0, e.r32(c + 0x2F0) & 0xFFFFFE4Bu);
     const u32 mk = e.mark(), tmp = e.local(64);
     const u32 a[1] = {0};
-    const u32 inv = e.raw(0x00B63B30, tmp, m, a, 0, R_EAX).eax;   // Matrix_InvertOrthogonalScaledAffine (ECX dst, EDX src)
+    const u32 inv = e.raw(int(::game::exe::fn::cameraInput::inverseOfPose), tmp, m, a, 0, R_EAX).eax;   // Matrix_InvertOrthogonalScaledAffine (ECX dst, EDX src)
     e.v(c, 0x34, {inv});
     e.release(mk);
-    e.call(0x00B70660, c);
+    e.call(::game::exe::fn::scene::cameraMoved, c);
 }
-template <class E> void CameraSetWorldMatrix_B71460(E& e, u32 c, u32 m) { e.w32(c + 0x2F0, e.r32(c + 0x2F0) & 0xFFFFFE4Bu); e.call(0x00B6E870, c, {m}); e.call(0x00B70660, c); }
-template <class E> void CameraSetWorldPosition_B71400(E& e, u32 c, u32 p) { e.w32(c + 0x2F0, e.r32(c + 0x2F0) & 0xFFFFFE4Bu); e.call(0x00B6DAE0, c, {p}); e.call(0x00B70660, c); }
+template <class E> void CameraSetWorldMatrix_B71460(E& e, u32 c, u32 m) { e.w32(c + 0x2F0, e.r32(c + 0x2F0) & 0xFFFFFE4Bu); e.call(::game::exe::fn::scene::setNodeWorldPlace, c, {m}); e.call(::game::exe::fn::scene::cameraMoved, c); }
+template <class E> void CameraSetWorldPosition_B71400(E& e, u32 c, u32 p) { e.w32(c + 0x2F0, e.r32(c + 0x2F0) & 0xFFFFFE4Bu); e.call(::game::exe::fn::scene::setNodeWorldPosition, c, {p}); e.call(::game::exe::fn::scene::cameraMoved, c); }
 // frustum planes at +2F4h, rebuilt when +2F0h bit 4 is clear
 template <class E> void CameraEnsureFrustum(E& e, u32 c) {
     const u32 fl = e.r32(c + 0x2F0);
@@ -286,18 +286,18 @@ template <class E> void CameraEnsureFrustum(E& e, u32 c) {
     e.w32(c + 0x2F0, fl | 4);
     const u32 vp = e.call(kGetVP, c);
     const u32 mk = e.mark(), planes = e.local(0x60);
-    e.call(0x00B653F0, planes, {vp});               // Frustum_ExtractAndNormalize
-    e.call(0x00B658E0, c + 0x2F4, {planes, 7});     // PlaneSet_AssignSixFrustumPlanes
+    e.call(::game::exe::fn::other::BSP_Frustum_ExtractAndNormalize, planes, {vp});               // Frustum_ExtractAndNormalize
+    e.call(::game::exe::fn::planes::BSP_PlaneSet_AssignSixFrustumPlanes, c + 0x2F4, {planes, 7});     // PlaneSet_AssignSixFrustumPlanes
     e.release(mk);
 }
 // 00B71530 thiscall(camera, sphere) -> eax ; 00B71590 thiscall(camera, aabb) -> eax
-template <class E> u32 CameraClassifySphere_B71530(E& e, u32 c, u32 s) { CameraEnsureFrustum(e, c); return e.call(0x00B651E0, c + 0x2F4, {s, 0}); }
-template <class E> u32 CameraClassifyAabb_B71590(E& e, u32 c, u32 b) { CameraEnsureFrustum(e, c); return e.call(0x00B65710, c + 0x2F4, {b}); }
+template <class E> u32 CameraClassifySphere_B71530(E& e, u32 c, u32 s) { CameraEnsureFrustum(e, c); return e.call(::game::exe::fn::planes::BSP_NativePlaneSet_ClassifySphere, c + 0x2F4, {s, 0}); }
+template <class E> u32 CameraClassifyAabb_B71590(E& e, u32 c, u32 b) { CameraEnsureFrustum(e, c); return e.call(::game::exe::fn::scene::boxInPlanes, c + 0x2F4, {b}); }
 // 004D6410 thiscall(contexts, idx, x): level set idx (vector at +560h + 16*idx) <- x, apply, then input context 1Dh gets the
 // highest non-empty level set index (4..2, else 1) when idx < 4.
 template <class E> void GameInputSetLevelSet_4D6410(E& e, u32 g, u32 idx, u32 x) {
-    e.call(0x004D3740, g + (idx + 0x56) * 16, {x});
-    e.call(0x004C4300, g, {idx});
+    e.call(::game::exe::fn::byteList::assign, g + (idx + 0x56) * 16, {x});
+    e.call(::game::exe::fn::camera::BSP_GameInputContexts_ApplyLevels, g, {idx});
     u32 top = 4;
     for (u32 p = g + 0x5A4;; p -= 0x10) {
         const u32 b = e.r32(p);
@@ -309,9 +309,9 @@ template <class E> void GameInputSetLevelSet_4D6410(E& e, u32 g, u32 idx, u32 x)
 // 0067C970: drop the first active pad, reconfigure class 2 (pads), set [00E1987C]
 template <class E> void GameRebindPrimaryInput_67C970(E& e) {
     const u32 be = e.r32(kBackend), b = e.r32(be + 0xB8);
-    if (b && (i32(e.r32(be + 0xBC) - b) >> 2)) if (u32 d = e.r32(b)) e.call(0x00A90EE0, e.r32(kBackend), {d});
-    e.call(0x00A917E0, e.r32(kBackend), {2, 1, 0});
-    e.w8(0x00E1987C, 1);
+    if (b && (i32(e.r32(be + 0xBC) - b) >> 2)) if (u32 d = e.r32(b)) e.call(::game::exe::fn::camera::BSP_InputBackend_RemoveActiveDevice_Provisional, e.r32(kBackend), {d});
+    e.call(::game::exe::fn::camera::BSP_InputBackend_ConfigureClass, e.r32(kBackend), {2, 1, 0});
+    e.w8(int(::game::exe::var::data::data_E1987C), 1);
 }
 // ---------------- CameraMover core (0042EF90 / 0042F0C0 / 004329D0)
 // Mover: +74h/+84h/+94h rows of the look basis, +A4h camera position, +C8h pose valid, +CCh world pose, +FCh world position,
@@ -324,15 +324,15 @@ template <class E> void HitRecordReset_470470(E& e, u32 r) {
     for (u32 o = 0x38; o <= 0x44; o += 4) e.w32(r + o, 0);
     e.w32(r, 0); e.w32(r + 4, 0); e.wf(r + 0x50, 0); e.wf(r + 0x4C, 0); e.wf(r + 0x48, 0); e.w8(r + 0x2C, 0);
 }
-template <class E> void HitRecordDestroy_4704B0(E& e, u32 r) { if (u32 p = e.r32(r + 0x3C)) e.call(0x00BF6989, 0, {p}); }   // operator delete
+template <class E> void HitRecordDestroy_4704B0(E& e, u32 r) { if (u32 p = e.r32(r + 0x3C)) e.call(::game::exe::fn::crt::free, 0, {p}); }   // operator delete
 // 0042EF90 thiscall(mover, other point v3*) -> al: segment from the camera to the midpoint; on a hit the camera moves there.
 template <class E> u32 MoverClipToWorld_42EF90(E& e, u32 m, u32 q) {
     const u32 mk = e.mark(), rec = e.local(0x58), mid = e.local(16);
     HitRecordReset_470470(e, rec);
     const V3 p = e.rv(m + 0xA4), o = e.rv(q);
     e.wv(mid, {(p.x + o.x) * 0.5f, (p.y + o.y) * 0.5f, (p.z + o.z) * 0.5f});
-    const u32 sp = e.call(0x0042E630, 0);   // SpatialIndex_GetSingleton
-    const u32 hit = u8(e.call(0x0098ADD0, sp, {mid, m + 0xA4, 0, rec, 0}));   // SpatialIndex_QuerySegment
+    const u32 sp = e.call(::game::exe::fn::hit::space, 0);   // SpatialIndex_GetSingleton
+    const u32 hit = u8(e.call(::game::exe::fn::hit::lineThroughTree, sp, {mid, m + 0xA4, 0, rec, 0}));   // SpatialIndex_QuerySegment
     if (hit) e.wv(m + 0xA4, e.rv(rec + 8));
     HitRecordDestroy_4704B0(e, rec);
     e.release(mk);
@@ -344,7 +344,7 @@ template <class E> u32 MoverClipToWorld_42EF90(E& e, u32 m, u32 q) {
 template <class E> void MoverKeepAboveWater_42F0C0(E& e, u32 m) {
     const u32 t = e.v(m, 0x130);
     if (!t) return;
-    if (!e.r8(t + 0xC8)) { e.call(0x00414DB0, t); if (!e.r8(t + 0xC8)) e.call(0x00414DB0, t); }   // EntityPose_RefreshWorld
+    if (!e.r8(t + 0xC8)) { e.call(::game::exe::fn::entity::refreshWorld, t); if (!e.r8(t + 0xC8)) e.call(::game::exe::fn::entity::refreshWorld, t); }   // EntityPose_RefreshWorld
     V3 P = e.rv(m + 0xA4);
     const V3 T = e.rv(t + 0xFC), F = e.rv(t + 0xDC), d = P - T;
     float D = F.x * d.x + F.y * d.y + F.z * d.z;
@@ -353,15 +353,15 @@ template <class E> void MoverKeepAboveWater_42F0C0(E& e, u32 m) {
     const u32 mode = e.v(m, 0x128);
     const V3 r0 = e.rv(m + 0x74), r1 = e.rv(m + 0x84), r2 = e.rv(m + 0x94);
     const u32 mk = e.mark(), rec = e.local(0x58), seg = e.local(0xC4);   // seg = list of up to 8 segments (18h each), number of segments at +C0h
-    for (u32 row = 0x00E08088; row < 0x00E080C4; row += 0xC) {
+    for (u32 row = ::game::exe::var::data::data_E08088; row < int(::game::exe::var::data::data_E080C4); row += 0xC) {
         const float a = e.rf(row), b = e.rf(row + 4), c = e.rf(row + 8);
         const V3 X = P + r0 * a + r1 * b;
         const V3 S = X + r2 * c;
         V3 end = S;
         const u32 scene = e.r32(kScene);
         if (scene && e.r32(scene + 0x19F0) && mode) {
-            float hQ = e.callf(0x0078CF20, e.r32(scene + 0x19F0), {bf(Q.x), bf(Q.z)});   // GameWorld_SampleWaterHeight
-            float hS = e.callf(0x0078CF20, e.r32(e.r32(kScene) + 0x19F0), {bf(S.x), bf(S.z)});
+            float hQ = e.callf(int(::game::exe::fn::sea::waveHeight), e.r32(scene + 0x19F0), {bf(Q.x), bf(Q.z)});   // GameWorld_SampleWaterHeight
+            float hS = e.callf(int(::game::exe::fn::sea::waveHeight), e.r32(e.r32(kScene) + 0x19F0), {bf(S.x), bf(S.z)});
             if (mode == 1) { if (Q.y > hQ) hQ = Q.y; if (1.5f > hS) hS = 1.5f; }
             if (hS > S.y && Q.y >= hQ) {
                 end.y = hS;
@@ -370,9 +370,9 @@ template <class E> void MoverKeepAboveWater_42F0C0(E& e, u32 m) {
         }
         e.wv(seg, Q); e.wv(seg + 12, end); e.w32(seg + 0xC0, 1);   // 42F49D. Without the count 98B370 swept garbage: camera under water (A56, L 13/12)
         HitRecordReset_470470(e, rec);
-        const u32 sp = e.call(0x0042E630, 0);
+        const u32 sp = e.call(::game::exe::fn::hit::space, 0);
         const u32 filt = e.v(t, 0xB0);   // 42F4CC: rec is pushed before this getter but belongs to the sweep (ret 0Ch); L 13/12
-        if (u8(e.call(0x0098B370, sp, {seg, filt, rec}))) end = e.rv(rec + 8);   // SpatialIndex_SweepSegments
+        if (u8(e.call(::game::exe::fn::hit::meetsObject, sp, {seg, filt, rec}))) end = e.rv(rec + 8);   // SpatialIndex_SweepSegments
         P = P + (end - S);
         HitRecordDestroy_4704B0(e, rec);
     }
@@ -384,24 +384,24 @@ template <class E> void MoverApplyShake_4329D0(E& e, u32 m, float dt) {
     if (!e.r8(m + 0x380)) return;
     if (e.r8(m + 0x33C)) { e.w8(m + 0x33C, 0); return; }
     if (e.r32(m + 0x1BC)) {
-        if (!e.r8(e.r32(kScene) + 0x634) && e.rf(m + 0x1C0) > 0.0f && e.r8(0x00F88990)) {
+        if (!e.r8(e.r32(kScene) + 0x634) && e.rf(m + 0x1C0) > 0.0f && e.r8(int(::game::exe::var::data::data_F88990))) {
             const float lim = 0.03f, r = lim <= dt ? lim : dt;   // 00415510 MinFloatByRef(dt, 0.03)
             const float v = (1.0f - (r * e.rf(m + 0x1CC)) * 8.0f) * e.rf(m + 0x1C0);
             e.wf(m + 0x1C0, v);
             const float fl = e.rf(m + 0x1C8);
             if (fl + 9.999999747378752e-05f > v) e.wf(m + 0x1C0, fl);
-            e.call(0x00432650, 0);   // GlobalConfig_GetSingleton (result unused)
+            e.call(::game::exe::fn::score::settings, 0);   // GlobalConfig_GetSingleton (result unused)
         }
         const V3 ph = e.rv(m + 0x1DC) * dt;
         e.wf(m + 0x1E8, ph.x + e.rf(m + 0x1E8)); e.wf(m + 0x1EC, e.rf(m + 0x1EC) + ph.y); e.wf(m + 0x1F0, e.rf(m + 0x1F0) + ph.z);
         MoverKeepAboveWater_42F0C0(e, m);
-        e.call(0x0042ED50, m);   // SceneNode_InvalidateSubtreePose
-        if (!e.r8(m + 0xC8)) e.call(0x00414DB0, m);
+        e.call(::game::exe::fn::entity::forgetWorld, m);   // SceneNode_InvalidateSubtreePose
+        if (!e.r8(m + 0xC8)) e.call(::game::exe::fn::entity::refreshWorld, m);
         e.v(e.r32(m + 0x1BC), 0x34, {m + 0xCC});
         e.w8(m + 0x1F4, 0);
     }
     if (dt > 0.0f) {
-        if (!e.r8(m + 0xC8)) e.call(0x00414DB0, m);
+        if (!e.r8(m + 0xC8)) e.call(::game::exe::fn::entity::refreshWorld, m);
         const V3 d = e.rv(m + 0xFC) - e.rv(m + 0x1A4);
         e.wv(m + 0x1B0, {d.x / dt, d.y / dt, d.z / dt});
         const V3 v = e.rv(m + 0x1B0);
@@ -412,9 +412,9 @@ template <class E> void MoverApplyShake_4329D0(E& e, u32 m, float dt) {
         }
         e.wv(e.r32(m + 0x1BC) + 0x1B8, e.rv(m + 0x1B0));
     }
-    if (!e.r8(m + 0xC8)) e.call(0x00414DB0, m);
+    if (!e.r8(m + 0xC8)) e.call(::game::exe::fn::entity::refreshWorld, m);
     e.wv(m + 0x1A4, e.rv(m + 0xFC));
 }
 // 0045BE40 thiscall(track): destroy the two shake lists (+1E8h, +1DCh) then the entity track base
-template <class E> void MovieTrackDestroy_45BE40(E& e, u32 t) { e.call(0x004569A0, t + 0x1E8); e.call(0x004569A0, t + 0x1DC); e.call(0x0045B220, t); }
+template <class E> void MovieTrackDestroy_45BE40(E& e, u32 t) { e.call(::game::exe::fn::menu::MovieList_Destroy, t + 0x1E8); e.call(::game::exe::fn::menu::MovieList_Destroy, t + 0x1DC); e.call(::game::exe::fn::other::BSP_MovieEntityTrack_Destroy, t); }
 }  // namespace ci

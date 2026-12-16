@@ -26,7 +26,7 @@ void enter_4BB630(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x4BB630, "auto_mission", "Game_BindParticipantRecordToSlot", enter_4BB630},
+    {s32(game::exe::fn::other::BSP_Game_BindParticipantRecordToSlot), "auto_mission", "Game_BindParticipantRecordToSlot", enter_4BB630},
 };
 const bool installed = install(rows);
 }  // namespace

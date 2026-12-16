@@ -37,7 +37,7 @@ void* function_A079B0(Object_1* self, Object_2* key) {
 }
 
 x32::Rep rows[] = {
-    {0xA079B0, "auto_ai", "function_A079B0", GAME_MEMBER(function_A079B0)},
+    {EXE_ROW(fn::ai::function_A079B0), "auto_ai", "function_A079B0", GAME_MEMBER(function_A079B0)},
 };
 const bool installed = install(rows);
 }  // namespace

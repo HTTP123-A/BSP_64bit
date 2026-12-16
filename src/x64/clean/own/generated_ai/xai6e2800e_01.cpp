@@ -173,18 +173,18 @@ void DummyTargetVehicle_TickAdvance(DummyTargetVehicle* self, float x1) {
 void enter_6F7DD0(Cpu& c) { enterPrivate(c, 1, [&] { return TargetDescriptor_ResolvePosition(incoming<TargetDescriptor*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x6E2800, "auto_ai", "BombProjectile_VSlot1A4_SetBothTrue", GAME_STDCALL(BombProjectile_VSlot1A4_SetBothTrue)},
-    {0x6E3260, "auto_ai", "TargetState_FieldE0NotPositive", GAME_MEMBER(TargetState_FieldE0NotPositive)},
-    {0x6E3D90, "auto_ai", "rack_set_bot_skill_forward", enter_6E3D90},
-    {0x6EA6B0, "auto_ai", "DummyTargetClass_Construct", GAME_MEMBER(DummyTargetClass_Construct)},
-    {0x6F2BD0, "auto_ai", "command_building_apply_fire_target_order", GAME_MEMBER(command_building_apply_fire_target_order)},
-    {0x6F7DD0, "auto_ai", "TargetDescriptor_ResolvePosition", enter_6F7DD0},
-    {0x6FF570, "auto_ai", "Dummy2D_Activate", GAME_MEMBER(Dummy2D_Activate)},
-    {0x700260, "auto_ai", "DummyTargetVehicle_Activate", GAME_MEMBER(DummyTargetVehicle_Activate)},
-    {0x7004F0, "auto_ai", "DummyTarget_CopyVector734", GAME_MEMBER(DummyTarget_CopyVector734)},
-    {0x700520, "auto_ai", "DummyTarget_Activate", GAME_MEMBER(DummyTarget_Activate)},
-    {0x700590, "auto_ai", "DummyTargetVehicle_Construct", GAME_MEMBER(DummyTargetVehicle_Construct)},
-    {0x700660, "auto_ai", "DummyTargetVehicle_TickAdvance", GAME_MEMBER(DummyTargetVehicle_TickAdvance)},
+    {EXE_ROW(fn::ai::BombProjectile_VSlot1A4_SetBothTrue), "auto_ai", "BombProjectile_VSlot1A4_SetBothTrue", GAME_STDCALL(BombProjectile_VSlot1A4_SetBothTrue)},
+    {EXE_ROW(fn::ai::BSP_TargetState_FieldE0NotPositive), "auto_ai", "TargetState_FieldE0NotPositive", GAME_MEMBER(TargetState_FieldE0NotPositive)},
+    {s32(game::exe::fn::ai::BSP_rack_set_bot_skill_forward_006e3d90), "auto_ai", "rack_set_bot_skill_forward", enter_6E3D90},
+    {EXE_ROW(fn::shotClass::makeDummyTarget), "auto_ai", "DummyTargetClass_Construct", GAME_MEMBER(DummyTargetClass_Construct)},
+    {EXE_ROW(fn::ai::command_building_apply_fire_target_order), "auto_ai", "command_building_apply_fire_target_order", GAME_MEMBER(command_building_apply_fire_target_order)},
+    {s32(game::exe::fn::orderTarget::position), "auto_ai", "TargetDescriptor_ResolvePosition", enter_6F7DD0},
+    {EXE_ROW(fn::other::BSP_Dummy2D_Activate), "auto_ai", "Dummy2D_Activate", GAME_MEMBER(Dummy2D_Activate)},
+    {EXE_ROW(fn::ai::DummyTargetVehicle_Activate), "auto_ai", "DummyTargetVehicle_Activate", GAME_MEMBER(DummyTargetVehicle_Activate)},
+    {EXE_ROW(fn::ai::DummyTarget_CopyVector734), "auto_ai", "DummyTarget_CopyVector734", GAME_MEMBER(DummyTarget_CopyVector734)},
+    {EXE_ROW(fn::ai::DummyTarget_Activate), "auto_ai", "DummyTarget_Activate", GAME_MEMBER(DummyTarget_Activate)},
+    {EXE_ROW(fn::ai::BSP_DummyTargetVehicle_Construct), "auto_ai", "DummyTargetVehicle_Construct", GAME_MEMBER(DummyTargetVehicle_Construct)},
+    {EXE_ROW(fn::ai::DummyTargetVehicle_TickAdvance), "auto_ai", "DummyTargetVehicle_TickAdvance", GAME_MEMBER(DummyTargetVehicle_TickAdvance)},
 };
 extern "C" const x32::Fn k3a_006FF570 = GAME_MEMBER(Dummy2D_Activate); extern "C" void k3_006FF570(x32::Cpu& c) { k3a_006FF570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00700590 = GAME_MEMBER(DummyTargetVehicle_Construct); extern "C" void k3_00700590(x32::Cpu& c) { k3a_00700590(c); }   // K3 direct target

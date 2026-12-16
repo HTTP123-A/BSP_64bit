@@ -13,7 +13,7 @@ s32 function_843320(Object_1* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x843320, "auto_ships", "function_843320", GAME_MEMBER(function_843320)},
+    {EXE_ROW(fn::ships::fn_843320), "auto_ships", "function_843320", GAME_MEMBER(function_843320)},
 };
 extern "C" const x32::Fn k3a_00843320 = GAME_MEMBER(function_843320); extern "C" void k3_00843320(x32::Cpu& c) { k3a_00843320(c); }   // K3 direct target
 const bool installed = install(rows);

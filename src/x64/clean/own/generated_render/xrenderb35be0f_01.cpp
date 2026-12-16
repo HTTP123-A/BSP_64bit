@@ -454,7 +454,7 @@ void ShaderBuilder_AppendVertexSystemFields(ShaderBuilder* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB35BE0, "auto_render", "ShaderBuilder_AppendVertexSystemFields", GAME_MEMBER(ShaderBuilder_AppendVertexSystemFields)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendVertexSystemFields), "auto_render", "ShaderBuilder_AppendVertexSystemFields", GAME_MEMBER(ShaderBuilder_AppendVertexSystemFields)},
 };
 const bool installed = install(rows);
 }  // namespace

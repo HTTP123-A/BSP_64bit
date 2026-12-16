@@ -1,1 +1,1 @@
-K3 batch 1 from batch1.tsv: 706 targets, 1972 sites edited in 896 files, 0 sites not found, thunks in 362 row files
+K3 batch 1 from batch4.tsv: 7365 targets, 3012 sites edited in 910 files, 0 sites not found, thunks in 23 row files

@@ -57,7 +57,7 @@ void Session_ReceiveRemovePlayer(Session* self, Object_3* object, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x773420, "auto_network", "Session_ReceiveRemovePlayer", GAME_MEMBER(Session_ReceiveRemovePlayer)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveRemovePlayer), "auto_network", "Session_ReceiveRemovePlayer", GAME_MEMBER(Session_ReceiveRemovePlayer)},
 };
 const bool installed = install(rows);
 }  // namespace

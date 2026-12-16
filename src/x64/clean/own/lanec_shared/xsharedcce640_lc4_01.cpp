@@ -12,16 +12,16 @@ void enter_CCE640(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    eax = memory<u32>(0xE19A68u);
+    eax = memory<u32>(game::exe::var::data::data_E19A68);
     eax += 1;
-    word4 = 0xE08F20u;
-    ecx = 0xE19A6Cu;
-    memory<u32>(0xE19A68u) = eax;
-    memory<u32>(0xE08F24u) = eax;
-    enter(c, entry - 4, 0x6F7D40u, 0xCCE661u);  // CommandList_Append
-    word4 = 0xCDC7E0u;
-    memory<u32>(0xE08F20u) = 0xCFB41Cu;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCE675u);
+    word4 = game::exe::var::ai::cmdBomb;
+    ecx = game::exe::var::data::data_E19A6C;
+    memory<u32>(game::exe::var::data::data_E19A68) = eax;
+    memory<u32>(game::exe::var::data::data_E08F24) = eax;
+    enter(c, entry - 4, game::exe::fn::other::BSP_CommandList_Append, game::exe::fn::shared::fn_CCE640 + 0x21);  // CommandList_Append
+    word4 = game::exe::fn::shared::fn_CDC7E0;
+    memory<u32>(game::exe::var::ai::cmdBomb) = game::exe::var::rdata::rdata_CFB41C;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCE640 + 0x35);
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -33,23 +33,23 @@ void enter_CCE680(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    eax = memory<u32>(0xE19A68u);
+    eax = memory<u32>(game::exe::var::data::data_E19A68);
     eax += 1;
-    word4 = 0xE08F28u;
-    ecx = 0xE19A6Cu;
-    memory<u32>(0xE19A68u) = eax;
-    memory<u32>(0xE08F2Cu) = eax;
-    enter(c, entry - 4, 0x6F7D40u, 0xCCE6A1u);  // CommandList_Append
-    word4 = 0xCDC820u;
-    memory<u32>(0xE08F28u) = 0xCFB43Cu;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCE6B5u);
+    word4 = game::exe::var::ai::cmdBombDive;
+    ecx = game::exe::var::data::data_E19A6C;
+    memory<u32>(game::exe::var::data::data_E19A68) = eax;
+    memory<u32>(game::exe::var::data::data_E08F2C) = eax;
+    enter(c, entry - 4, game::exe::fn::other::BSP_CommandList_Append, game::exe::fn::shared::fn_CCE680 + 0x21);  // CommandList_Append
+    word4 = game::exe::fn::shared::fn_CDC820;
+    memory<u32>(game::exe::var::ai::cmdBombDive) = game::exe::var::rdata::rdata_CFB43C;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCE680 + 0x35);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCCE640, "lanec_shared", "sub_CCE640", enter_CCE640},
-    {0xCCE680, "lanec_shared", "sub_CCE680", enter_CCE680},
+    {s32(game::exe::fn::shared::fn_CCE640), "lanec_shared", "sub_CCE640", enter_CCE640},
+    {s32(game::exe::fn::shared::fn_CCE680), "lanec_shared", "sub_CCE680", enter_CCE680},
 };
 const bool installed = install(rows);
 }  // namespace

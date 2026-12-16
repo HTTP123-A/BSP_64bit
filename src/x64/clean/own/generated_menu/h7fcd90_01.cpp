@@ -48,7 +48,7 @@ void Rewards_EvaluateRankAward(Rewards* self, bool onlyNew) {
 }
 
 x32::Rep rows[] = {
-    {0x7FCD90, "auto_menu", "Rewards_EvaluateRankAward", GAME_MEMBER(Rewards_EvaluateRankAward)},
+    {EXE_ROW(fn::script::BSP_Rewards_EvaluateRankAward), "auto_menu", "Rewards_EvaluateRankAward", GAME_MEMBER(Rewards_EvaluateRankAward)},
 };
 const bool installed = install(rows);
 }  // namespace

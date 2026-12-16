@@ -134,7 +134,7 @@ Application* Application_CreateFileAccessLog(Application* self, s32 arg1, s32 ar
 Application* Application_ConstructLifetimeSingleton(Application* self) {
     exe::Singleton_Register_0109cf00(self);
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     string.destroy();
     self->field_0 = kTable_Application___;
     return self;
@@ -232,18 +232,18 @@ void Application_Shutdown(Application* self) {
 }
 
 x32::Rep rows[] = {
-    {0x72A0D0, "auto_mixed", "function_72A0D0", GAME_MEMBER(function_72A0D0)},
-    {0x730B60, "auto_mixed", "function_730B60", GAME_MEMBER(function_730B60)},
-    {0x731380, "auto_mixed", "function_731380", GAME_MEMBER(function_731380)},
-    {0x735D00, "auto_mixed", "MpkgFactory_SecondaryDeletingDestructor", GAME_MEMBER(MpkgFactory_SecondaryDeletingDestructor)},
-    {0x736930, "auto_mixed", "Singleton_Destroy", GAME_STDCALL(Singleton_Destroy)},
-    {0x7369E0, "auto_mixed", "Singleton_Destroy_01090490", GAME_STDCALL(Singleton_Destroy_01090490)},
-    {0x7378B0, "auto_mixed", "function_7378B0", GAME_MEMBER(function_7378B0)},
-    {0x737970, "auto_mixed", "Application_Construct", GAME_MEMBER(Application_Construct)},
-    {0x7379A0, "auto_mixed", "Application_Destruct", GAME_MEMBER(Application_Destruct)},
-    {0x737C40, "auto_mixed", "Application_CreateFileAccessLog", GAME_MEMBER(Application_CreateFileAccessLog)},
-    {0x737E20, "auto_mixed", "Application_ConstructLifetimeSingleton", GAME_MEMBER(Application_ConstructLifetimeSingleton)},
-    {0x737F30, "auto_mixed", "Application_Shutdown", GAME_MEMBER(Application_Shutdown)},
+    {EXE_ROW(fn::mixed::function_72A0D0), "auto_mixed", "function_72A0D0", GAME_MEMBER(function_72A0D0)},
+    {EXE_ROW(fn::mixed::function_730B60), "auto_mixed", "function_730B60", GAME_MEMBER(function_730B60)},
+    {EXE_ROW(fn::mixed::function_731380), "auto_mixed", "function_731380", GAME_MEMBER(function_731380)},
+    {EXE_ROW(fn::mixed::MpkgFactory_SecondaryDeletingDestructor), "auto_mixed", "MpkgFactory_SecondaryDeletingDestructor", GAME_MEMBER(MpkgFactory_SecondaryDeletingDestructor)},
+    {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8d420), "auto_mixed", "Singleton_Destroy", GAME_STDCALL(Singleton_Destroy)},
+    {EXE_ROW(fn::app::BSP_Singleton_Destroy_01090490), "auto_mixed", "Singleton_Destroy_01090490", GAME_STDCALL(Singleton_Destroy_01090490)},
+    {EXE_ROW(fn::mixed::function_7378B0), "auto_mixed", "function_7378B0", GAME_MEMBER(function_7378B0)},
+    {EXE_ROW(fn::app::BSP_Application_Construct), "auto_mixed", "Application_Construct", GAME_MEMBER(Application_Construct)},
+    {EXE_ROW(fn::app::BSP_Application_Destruct), "auto_mixed", "Application_Destruct", GAME_MEMBER(Application_Destruct)},
+    {EXE_ROW(fn::app::BSP_Application_CreateFileAccessLog), "auto_mixed", "Application_CreateFileAccessLog", GAME_MEMBER(Application_CreateFileAccessLog)},
+    {EXE_ROW(fn::app::BSP_Application_ConstructLifetimeSingleton), "auto_mixed", "Application_ConstructLifetimeSingleton", GAME_MEMBER(Application_ConstructLifetimeSingleton)},
+    {EXE_ROW(fn::app::BSP_Application_Shutdown), "auto_mixed", "Application_Shutdown", GAME_MEMBER(Application_Shutdown)},
 };
 extern "C" const x32::Fn k3a_00736930 = GAME_STDCALL(Singleton_Destroy); extern "C" void k3_00736930(x32::Cpu& c) { k3a_00736930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007369E0 = GAME_STDCALL(Singleton_Destroy_01090490); extern "C" void k3_007369E0(x32::Cpu& c) { k3a_007369E0(c); }   // K3 direct target

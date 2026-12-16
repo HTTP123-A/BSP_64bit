@@ -61,7 +61,7 @@ void MultiSessionBrowserScreen_JoinSession(MultiSessionBrowserScreen* self, s32 
 void enter_57A9C0(Cpu& c) { enterPrivate(c, 2, [&] { return MultiSessionBrowserScreen_JoinSession(incoming<MultiSessionBrowserScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_2*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x57A9C0, "auto_network", "MultiSessionBrowserScreen_JoinSession", enter_57A9C0},
+    {s32(game::exe::fn::network::BSP_MultiSessionBrowserScreen_JoinSession), "auto_network", "MultiSessionBrowserScreen_JoinSession", enter_57A9C0},
 };
 const bool installed = install(rows);
 }  // namespace

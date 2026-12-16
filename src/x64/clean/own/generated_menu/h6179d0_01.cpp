@@ -221,7 +221,7 @@ void HudPowerupCarousel_RebuildSlots(HudPowerupCarousel* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6179D0, "auto_menu", "HudPowerupCarousel_RebuildSlots", GAME_MEMBER(HudPowerupCarousel_RebuildSlots)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupCarousel_RebuildSlots), "auto_menu", "HudPowerupCarousel_RebuildSlots", GAME_MEMBER(HudPowerupCarousel_RebuildSlots)},
 };
 const bool installed = install(rows);
 }  // namespace

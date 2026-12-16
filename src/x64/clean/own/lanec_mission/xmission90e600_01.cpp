@@ -1,6 +1,7 @@
 // xmission90e600_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission90e600_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmission90e600 {
@@ -27,7 +28,7 @@ void function_90E600(s32 value, Object_1* object) {
 // to polish: block left with break
 String* LuaTable_FormatSummary(String* string, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     LuaObject& luaObject2 = argumentObject<LuaObject>(2);
-    exe::NativeString_Assign(string, 0xce4d38);
+    exe::NativeString_Assign(string, s32(game::exe::var::rdata::rdata_CE4D38));
     struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_Construct(&luaObject);
@@ -53,7 +54,7 @@ String* LuaTable_FormatSummary(String* string, s32 arg2, s32 arg3, s32 arg4, s32
             leave = true;
             break;
         }
-        string2.construct(pointer<char>(0xCE55BCu));
+        string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE55BC));
         auto* characters = string2.characters.get();
         auto* concat = exe::NativeString_Concat(exe::LuaValue_FormatSourceText(&luaValue, &luaObject), &string5, &string2);
         const s32 value_0 = concat->field_0;
@@ -106,7 +107,7 @@ String* LuaTable_FormatSummary(String* string, s32 arg2, s32 arg3, s32 arg4, s32
         exe::NativeString_Resize(&string4, 1, 1);
         auto* characters2 = string4.characters.get();
         const s32 length7 = string4.length;
-        if (characters2) std::memcpy(characters2, pointer<void>(0xCE4BFCu), u32(length7 + 1));
+        if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::rdata::rdata_CE4BFC), u32(length7 + 1));
         if (length7 != 0) {
             const s32 length8 = string->length;
             exe::NativeString_Resize(string, length8 + length7, 1);
@@ -141,7 +142,7 @@ String* LuaTable_FormatSummary(String* string, s32 arg2, s32 arg3, s32 arg4, s32
     s32 resize = exe::NativeString_Resize(&string4, 1, 1);
     auto* characters4 = string4.characters.get();
     const s32 length11 = string4.length;
-    if (characters4) resize = addressOf(std::memcpy(characters4, pointer<void>(0xCE4CD4u), u32(length11 + 1)));
+    if (characters4) resize = addressOf(std::memcpy(characters4, pointer<void>(game::exe::var::rdata::rdata_CE4CD4), u32(length11 + 1)));
     if (length11 != 0) {
         const s32 length12 = string->length;
         exe::NativeString_Resize(string, length12 + length11, 1);
@@ -258,10 +259,10 @@ void enter_92A220(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x92A040u, 0x92A228u);  // TickableGameEntityDestruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_TickableGameEntityDestruct, game::exe::fn::shared::fn_92A220 + 0x8);  // TickableGameEntityDestruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at92A238;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x92A235u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_92A220 + 0x15);  // _free_00bf6989
 at92A238:
     eax = esi;
     esi = word4;
@@ -513,17 +514,17 @@ float SoundOverlay_AxisStep(SoundOverlay* self, float x1) {
         if (1e+03f > x1) {
             const float x5 = u8(addressOf(self)) == 0 ? -1e+02f : 1e+02f;
             x4 = x1 + x5;
-            value = 0x42c80000;
+            value = floatBits(1e+02f);
         }
         else if (4e+03f > x1) {
             const float x6 = u8(addressOf(self)) == 0 ? -2e+02f : 2e+02f;
             x4 = x1 + x6;
-            value = 0x43480000;
+            value = floatBits(2e+02f);
         }
         else {
             const float x7 = u8(addressOf(self)) == 0 ? -5e+02f : 5e+02f;
             x4 = x1 + x7;
-            value = 0x43fa0000;
+            value = floatBits(5e+02f);
         }
         roundToStep = exe::Math_RoundToStep(x4, value);
     }
@@ -536,32 +537,39 @@ float SoundOverlay_AxisStep(SoundOverlay* self, float x1) {
 void enter_924690(Cpu& c) { enterPrivate(c, 3, [&] { return EntityAddDecal(incoming<AnimEntity*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0x90E600, "lanec_mission", "function_90E600", GAME_MEMBER(function_90E600)},
-    {0x920F00, "lanec_mission", "LuaTable_FormatSummary", GAME_STDCALL(LuaTable_FormatSummary)},
-    {0x923020, "lanec_mission", "function_923020", GAME_STDCALL(function_923020)},
-    {0x923030, "lanec_mission", "function_923030", GAME_STDCALL(function_923030)},
-    {0x923060, "lanec_mission", "sub_923060", enter_923060},
-    {0x924690, "lanec_mission", "EntityAddDecal", enter_924690},
-    {0x924D90, "lanec_mission", "EntityWriteArchive", GAME_MEMBER(EntityWriteArchive)},
-    {0x926390, "lanec_mission", "MissionEntity_OnDestroyedHook", GAME_MEMBER(MissionEntity_OnDestroyedHook)},
-    {0x9277F0, "lanec_mission", "sub_9277F0", enter_9277F0},
-    {0x927800, "lanec_mission", "function_927800", GAME_STDCALL(function_927800)},
-    {0x928790, "lanec_mission", "function_928790", GAME_MEMBER(function_928790)},
-    {0x9287A0, "lanec_mission", "function_9287A0", GAME_MEMBER(function_9287A0)},
-    {0x929FF0, "lanec_mission", "function_929FF0", GAME_STDCALL(function_929FF0)},
-    {0x92A220, "lanec_mission", "sub_92A220", enter_92A220},
-    {0x92CD70, "lanec_mission", "function_92CD70", GAME_CDECL(function_92CD70)},
-    {0x92D000, "lanec_mission", "GroundRayMarch", GAME_MEMBER(GroundRayMarch)},
-    {0x92E0B0, "lanec_mission", "function_92E0B0", GAME_CDECL(function_92E0B0)},
-    {0x92E110, "lanec_mission", "function_92E110", GAME_CDECL(function_92E110)},
-    {0x92FD50, "lanec_mission", "two_vector_element_destroy", GAME_MEMBER(two_vector_element_destroy)},
-    {0x92FFC0, "lanec_mission", "function_92FFC0", GAME_MEMBER(function_92FFC0)},
-    {0x931D90, "lanec_mission", "function_931D90", GAME_CDECL(function_931D90)},
-    {0x93C300, "lanec_mission", "ShipSystems_PickRandomFailure", GAME_MEMBER(ShipSystems_PickRandomFailure)},
-    {0x93EEE0, "lanec_mission", "Math_RoundToStep", GAME_STDCALL(Math_RoundToStep)},
-    {0x93EFC0, "lanec_mission", "Matrix44_NotEqual", GAME_MEMBER(Matrix44_NotEqual)},
-    {0x93F280, "lanec_mission", "SoundOverlay_AxisStep", GAME_MEMBER(SoundOverlay_AxisStep)},
+    {EXE_ROW(fn::mission::fn_90E600), "lanec_mission", "function_90E600", GAME_MEMBER(function_90E600)},
+    {EXE_ROW(fn::script::BSP_LuaTable_FormatSummary), "lanec_mission", "LuaTable_FormatSummary", GAME_STDCALL(LuaTable_FormatSummary)},
+    {EXE_ROW(fn::mission::function_923020), "lanec_mission", "function_923020", GAME_STDCALL(function_923020)},
+    {EXE_ROW(fn::mission::function_923030), "lanec_mission", "function_923030", GAME_STDCALL(function_923030)},
+    {s32(game::exe::fn::shared::fn_923060), "lanec_mission", "sub_923060", enter_923060},
+    {s32(game::exe::fn::effects::BSP_EntityAddDecal), "lanec_mission", "EntityAddDecal", enter_924690},
+    {EXE_ROW(fn::saved::writeEntity), "lanec_mission", "EntityWriteArchive", GAME_MEMBER(EntityWriteArchive)},
+    {EXE_ROW(fn::mission::MissionEntity_OnDestroyedHook), "lanec_mission", "MissionEntity_OnDestroyedHook", GAME_MEMBER(MissionEntity_OnDestroyedHook)},
+    {s32(game::exe::fn::shared::fn_9277F0), "lanec_mission", "sub_9277F0", enter_9277F0},
+    {EXE_ROW(fn::mission::function_927800), "lanec_mission", "function_927800", GAME_STDCALL(function_927800)},
+    {EXE_ROW(fn::mission::function_928790), "lanec_mission", "function_928790", GAME_MEMBER(function_928790)},
+    {EXE_ROW(fn::mission::function_9287A0), "lanec_mission", "function_9287A0", GAME_MEMBER(function_9287A0)},
+    {EXE_ROW(fn::mission::function_929FF0), "lanec_mission", "function_929FF0", GAME_STDCALL(function_929FF0)},
+    {s32(game::exe::fn::shared::fn_92A220), "lanec_mission", "sub_92A220", enter_92A220},
+    {EXE_ROW(fn::effects::fn_92CD70), "lanec_mission", "function_92CD70", GAME_CDECL(function_92CD70)},
+    {EXE_ROW(fn::mission::GroundRayMarch), "lanec_mission", "GroundRayMarch", GAME_MEMBER(GroundRayMarch)},
+    {EXE_ROW(fn::mission::function_92E0B0), "lanec_mission", "function_92E0B0", GAME_CDECL(function_92E0B0)},
+    {EXE_ROW(fn::mission::function_92E110), "lanec_mission", "function_92E110", GAME_CDECL(function_92E110)},
+    {EXE_ROW(fn::other::two_vector_element_destroy_0092fd50), "lanec_mission", "two_vector_element_destroy", GAME_MEMBER(two_vector_element_destroy)},
+    {EXE_ROW(fn::effects::fn_92FFC0), "lanec_mission", "function_92FFC0", GAME_MEMBER(function_92FFC0)},
+    {EXE_ROW(fn::ships::fn_931D90), "lanec_mission", "function_931D90", GAME_CDECL(function_931D90)},
+    {EXE_ROW(fn::mission::ShipSystems_PickRandomFailure), "lanec_mission", "ShipSystems_PickRandomFailure", GAME_MEMBER(ShipSystems_PickRandomFailure)},
+    {EXE_ROW(fn::other::BSP_Math_RoundToStep), "lanec_mission", "Math_RoundToStep", GAME_STDCALL(Math_RoundToStep)},
+    {EXE_ROW(fn::other::BSP_Matrix44_NotEqual), "lanec_mission", "Matrix44_NotEqual", GAME_MEMBER(Matrix44_NotEqual)},
+    {EXE_ROW(fn::sound::BSP_SoundOverlay_AxisStep), "lanec_mission", "SoundOverlay_AxisStep", GAME_MEMBER(SoundOverlay_AxisStep)},
 };
+extern "C" const x32::Fn k3a_0090E600 = GAME_MEMBER(function_90E600); extern "C" void k3_0090E600(x32::Cpu& c) { k3a_0090E600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00924D90 = GAME_MEMBER(EntityWriteArchive); extern "C" void k3_00924D90(x32::Cpu& c) { k3a_00924D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092CD70 = GAME_CDECL(function_92CD70); extern "C" void k3_0092CD70(x32::Cpu& c) { k3a_0092CD70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092FFC0 = GAME_MEMBER(function_92FFC0); extern "C" void k3_0092FFC0(x32::Cpu& c) { k3a_0092FFC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00931D90 = GAME_CDECL(function_931D90); extern "C" void k3_00931D90(x32::Cpu& c) { k3a_00931D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093EEE0 = GAME_STDCALL(Math_RoundToStep); extern "C" void k3_0093EEE0(x32::Cpu& c) { k3a_0093EEE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093F280 = GAME_MEMBER(SoundOverlay_AxisStep); extern "C" void k3_0093F280(x32::Cpu& c) { k3a_0093F280(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

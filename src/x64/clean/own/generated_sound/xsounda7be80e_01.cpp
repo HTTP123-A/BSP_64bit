@@ -19,8 +19,8 @@ Object_1* SoundInstance_DefaultFindParameter(Object_1* object, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xA7BE80, "auto_sound", "SoundInstance_DefaultSlot34NoOp", GAME_STDCALL(SoundInstance_DefaultSlot34NoOp)},
-    {0xA7BEA0, "auto_sound", "SoundInstance_DefaultFindParameter", GAME_STDCALL(SoundInstance_DefaultFindParameter)},
+    {EXE_ROW(fn::sound::SoundInstance_DefaultSlot34NoOp), "auto_sound", "SoundInstance_DefaultSlot34NoOp", GAME_STDCALL(SoundInstance_DefaultSlot34NoOp)},
+    {EXE_ROW(fn::sound::SoundInstance_DefaultFindParameter), "auto_sound", "SoundInstance_DefaultFindParameter", GAME_STDCALL(SoundInstance_DefaultFindParameter)},
 };
 const bool installed = install(rows);
 }  // namespace

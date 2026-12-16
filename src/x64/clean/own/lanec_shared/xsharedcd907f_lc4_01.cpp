@@ -12,10 +12,10 @@ void enter_CD907F(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = 0x109DCA8u;
-    enter(c, entry, 0xBF58D4u, 0xCD9089u);
-    word4 = 0xCE10FAu;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCD9093u);
+    ecx = game::exe::var::data::data_109DCA8;
+    enter(c, entry, game::exe::fn::shared::fn_BF58D4, game::exe::fn::shared::fn_CD907F + 0xA);
+    word4 = game::exe::fn::shared::fn_CE10FA;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CD907F + 0x14);
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -27,15 +27,15 @@ void enter_CD9095(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCE1104u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCD909Fu);
+    word4 = game::exe::fn::shared::fn_CE1104;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CD9095 + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCD907F, "lanec_shared", "sub_CD907F", enter_CD907F},
-    {0xCD9095, "lanec_shared", "sub_CD9095", enter_CD9095},
+    {s32(game::exe::fn::shared::fn_CD907F), "lanec_shared", "sub_CD907F", enter_CD907F},
+    {s32(game::exe::fn::shared::fn_CD9095), "lanec_shared", "sub_CD9095", enter_CD9095},
 };
 const bool installed = install(rows);
 }  // namespace

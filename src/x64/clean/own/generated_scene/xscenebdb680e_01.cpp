@@ -16,7 +16,7 @@ void enter_BDB680(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCC6038u;
+    word8 = game::exe::fn::eh::BSP_VfsDeviceRouteVisitor_Destroy;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -33,12 +33,12 @@ void enter_BDB680(Cpu& c) {
     eax += 1;
     word1C = eax;
     word20 = ecx;
-    enter(c, entry - 0x20, 0x419CC0u, 0xBDB6BBu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x20, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::files::BSP_VfsDeviceRouteVisitor_Destroy + 0x3B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x20, 0xBD1510u, 0xBDB6C2u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::files::BSP_VfsDeviceRouteVisitor_Destroy + 0x42);  // SizedStoragePool_ReturnBlock
 atBDB6C2:
     ecx = wordC;
-    memory<u32>(esi) = 0xD68380u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D68380;
     esi = word14;
     memory<u32>(x32::g_fs) = ecx;
     c.esp = entry + 4; return;
@@ -235,7 +235,7 @@ Object_13* VFS_FindExtensionPrefixPair(VFS* self, Object_13* object, String* str
     for (s32 i = 0; i < length2; ++i) {
         if (characters[i] == 92) characters[i] = 47;
     }
-    if (!characters) characters = pointer<char>(0x109CEF0);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_109CEF0);
     if (characters[length2 - 1] != 47) exe::NativeString_AppendByte(&string3, 47);
     auto* vfs = advance(physicalDirectory.vfs_0.get(), 84);
     s32 result = exe::VFS_ExtensionPrefixUpperBound(vfs, &string4);
@@ -313,18 +313,18 @@ s32 VFS_LoadWholeFile_Provisional(VFS* self, String* string, char* to) {
 }
 
 x32::Rep rows[] = {
-    {0xBDB680, "auto_scene", "VfsDeviceRouteVisitor_Destroy", enter_BDB680},
-    {0xBDB6E0, "auto_scene", "VfsEnumerationVisitor_Destroy", GAME_MEMBER(VfsEnumerationVisitor_Destroy)},
-    {0xBDB740, "auto_scene", "VFS_OverlappedVisitor_Destroy", GAME_MEMBER(VFS_OverlappedVisitor_Destroy)},
-    {0xBDB970, "auto_scene", "Path_CanonicalizeAndDiscard", GAME_STDCALL(Path_CanonicalizeAndDiscard)},
-    {0xBDBE20, "auto_scene", "VfsEnumerationVisitor_Construct", GAME_MEMBER(VfsEnumerationVisitor_Construct)},
-    {0xBDBFD0, "auto_scene", "NameList_FindInsensitive", GAME_REGISTERS(NameList_FindInsensitive)},
-    {0xBDC100, "auto_scene", "VFS_OverlappedVisitor_Construct", GAME_MEMBER(VFS_OverlappedVisitor_Construct)},
-    {0xBDC1D0, "auto_scene", "VFS_OverlappedVisitor_IsAccepted", GAME_MEMBER(VFS_OverlappedVisitor_IsAccepted)},
-    {0xBDC1E0, "auto_scene", "VFS_OverlappedVisitor_VisitMount", GAME_MEMBER(VFS_OverlappedVisitor_VisitMount)},
-    {0xBDC230, "auto_scene", "VFS_FindSearchGroup", GAME_MEMBER(VFS_FindSearchGroup)},
-    {0xBDC3F0, "auto_scene", "VFS_FindExtensionPrefixPair", GAME_MEMBER(VFS_FindExtensionPrefixPair)},
-    {0xBDC8B0, "auto_scene", "VFS_LoadWholeFile_Provisional", GAME_MEMBER(VFS_LoadWholeFile_Provisional)},
+    {s32(game::exe::fn::files::BSP_VfsDeviceRouteVisitor_Destroy), "auto_scene", "VfsDeviceRouteVisitor_Destroy", enter_BDB680},
+    {EXE_ROW(fn::files::BSP_VfsEnumerationVisitor_Destroy), "auto_scene", "VfsEnumerationVisitor_Destroy", GAME_MEMBER(VfsEnumerationVisitor_Destroy)},
+    {EXE_ROW(fn::files::BSP_VFS_OverlappedVisitor_Destroy), "auto_scene", "VFS_OverlappedVisitor_Destroy", GAME_MEMBER(VFS_OverlappedVisitor_Destroy)},
+    {EXE_ROW(fn::other::BSP_Path_CanonicalizeAndDiscard), "auto_scene", "Path_CanonicalizeAndDiscard", GAME_STDCALL(Path_CanonicalizeAndDiscard)},
+    {EXE_ROW(fn::files::BSP_VfsEnumerationVisitor_Construct), "auto_scene", "VfsEnumerationVisitor_Construct", GAME_MEMBER(VfsEnumerationVisitor_Construct)},
+    {EXE_ROW(fn::scene::NameList_FindInsensitive), "auto_scene", "NameList_FindInsensitive", GAME_REGISTERS(NameList_FindInsensitive)},
+    {EXE_ROW(fn::files::BSP_VFS_OverlappedVisitor_Construct), "auto_scene", "VFS_OverlappedVisitor_Construct", GAME_MEMBER(VFS_OverlappedVisitor_Construct)},
+    {EXE_ROW(fn::scene::VFS_OverlappedVisitor_IsAccepted), "auto_scene", "VFS_OverlappedVisitor_IsAccepted", GAME_MEMBER(VFS_OverlappedVisitor_IsAccepted)},
+    {EXE_ROW(fn::scene::VFS_OverlappedVisitor_VisitMount), "auto_scene", "VFS_OverlappedVisitor_VisitMount", GAME_MEMBER(VFS_OverlappedVisitor_VisitMount)},
+    {EXE_ROW(fn::files::BSP_VFS_FindSearchGroup), "auto_scene", "VFS_FindSearchGroup", GAME_MEMBER(VFS_FindSearchGroup)},
+    {EXE_ROW(fn::files::BSP_VFS_FindExtensionPrefixPair), "auto_scene", "VFS_FindExtensionPrefixPair", GAME_MEMBER(VFS_FindExtensionPrefixPair)},
+    {EXE_ROW(fn::scene::VFS_LoadWholeFile_Provisional), "auto_scene", "VFS_LoadWholeFile_Provisional", GAME_MEMBER(VFS_LoadWholeFile_Provisional)},
 };
 extern "C" const x32::Fn k3a_00BDB6E0 = GAME_MEMBER(VfsEnumerationVisitor_Destroy); extern "C" void k3_00BDB6E0(x32::Cpu& c) { k3a_00BDB6E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BDB740 = GAME_MEMBER(VFS_OverlappedVisitor_Destroy); extern "C" void k3_00BDB740(x32::Cpu& c) { k3a_00BDB740(c); }   // K3 direct target

@@ -53,7 +53,7 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
         }
         }
         if (self->field_254 != 0) {
-            exe::NativeString_Assign(&string2, 0xce3a0c);
+            exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
             exe::FrontEndFrame_Select(-1, -1, 0, &string2);
             string2.destroy();
         }
@@ -89,9 +89,9 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
                     return;
                 }
                 if (optionsScreen->field_252 != 0) {
-                    exe::NativeString_Assign(&string4, 0xce3a0c);
+                    exe::NativeString_Assign(&string4, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_dlcchanged);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string4, 0, 0, string.length, string.characters, 1);
                     string3.destroy();
@@ -108,9 +108,9 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
                     optionsScreen->field_260 = 0.1f;
                     return;
                 }
-                exe::NativeString_Assign(&string3, 0xce3a0c);
+                exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_saveconfirm);
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton2, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
             }
@@ -136,16 +136,16 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
                         optionsScreen->field_260 = 0.1f;
                         return;
                     }
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_saveconfirm);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton3, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
                 }
                 else {
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_dlcchanged);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton4 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton4, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
                 }
@@ -201,16 +201,16 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
                         optionsScreen->field_260 = 0.1f;
                         return;
                     }
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_saveconfirm);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton5 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton5, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
                 }
                 else {
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_dlcchanged);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton6 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton6, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
                 }
@@ -229,16 +229,16 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
                     optionsScreen->field_260 = 0.1f;
                     return;
                 }
-                exe::NativeString_Assign(&string3, 0xce3a0c);
+                exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_saveconfirm);
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton7 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton7, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
             }
             else {
-                exe::NativeString_Assign(&string3, 0xce3a0c);
+                exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_dlcchanged);
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton8 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton8, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
             }
@@ -256,16 +256,16 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
                     optionsScreen->field_260 = 0.1f;
                     return;
                 }
-                exe::NativeString_Assign(&string3, 0xce3a0c);
+                exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_saveconfirm);
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton9 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton9, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
             }
             else {
-                exe::NativeString_Assign(&string3, 0xce3a0c);
+                exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_dlcchanged);
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton10 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton10, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
             }
@@ -298,16 +298,16 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
                         optionsScreen->field_260 = 0.1f;
                         return;
                     }
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_saveconfirm);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton11 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton11, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
                 }
                 else {
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_dlcchanged);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton12 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton12, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
                 }
@@ -327,16 +327,16 @@ void OptionsScreen_ActivateListRow(OptionsScreen* self, u32 extra, s32 extra2, u
                         optionsScreen->field_260 = 0.1f;
                         return;
                     }
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_saveconfirm);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton13 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton13, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
                 }
                 else {
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string4, kText_FE_xbox_xsm_dlcchanged);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton14 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton14, 0, &string4, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, 1);
                 }
@@ -378,7 +378,7 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
     if (at<float>(self, 596) != 0.0f) return;
     callVirtual(pointer<void>(arg1), 19, {1.0f});
     auto* child_F0 = pointer<GuiText>(arg1)->field_F0.get();
-    if (!child_F0) child_F0 = pointer<u8>(0xE19658);
+    if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E19658);
     if (*child_F0 == 167) {
         const s32 global_E19650 = g_E19650;
         if (global_E19650 == 1) {
@@ -423,10 +423,10 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
         return;
     }
     auto* child_F02 = pointer<GuiText>(arg1)->field_F0.get();
-    if (!child_F02) child_F02 = pointer<u8>(0xE19658);
+    if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E19658);
     if (*child_F02 != 162) {
         auto* child_F03 = pointer<GuiText>(arg1)->field_F0.get();
-        if (!child_F03) child_F03 = pointer<u8>(0xE19658);
+        if (!child_F03) child_F03 = pointer<u8>(game::exe::var::data::data_E19658);
         if (*child_F03 == 163) {
             auto* optionsScreen = advance(self, -12);
             if (g_E19650 != 0) {
@@ -437,7 +437,7 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
             return;
         }
         auto* child_F04 = pointer<GuiText>(arg1)->field_F0.get();
-        if (!child_F04) child_F04 = pointer<u8>(0xE19658);
+        if (!child_F04) child_F04 = pointer<u8>(game::exe::var::data::data_E19658);
         if (*child_F04 == 165 && g_E19650 == 4) {
             const s32 value_10D = self->field_10D;
             auto* controlLayoutScreen_44 = g_E198B8->controlLayoutScreen_44.get();
@@ -463,10 +463,10 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
                 return;
             }
             if (optionsScreen2->field_252 != 0) {
-                exe::NativeString_Assign(&string3, 0xce3a0c);
+                exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string2, kText_FE_xbox_xsm_dlcchanged);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton, 0, &string2, 1, kFunction_PromptResult_OptionsApply, 0, &string3, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                 string2.destroy();
@@ -483,10 +483,10 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
                 optionsScreen2->field_260 = 0.1f;
                 return;
             }
-            exe::NativeString_Assign(&string2, 0xce3a0c);
+            exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_saveconfirm);
             at<s32>(&string, 8) = 1;
-            exe::NativeString_Assign(&string, 0xce3a0c);
+            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
             auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
             exe::MenuPromptScreen_Raise(singleton2, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
         }
@@ -503,18 +503,18 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
                     optionsScreen2->field_260 = 0.1f;
                     return;
                 }
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_saveconfirm);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton3, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
             else {
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_dlcchanged);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton4 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton4, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
@@ -534,18 +534,18 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
                     optionsScreen2->field_260 = 0.1f;
                     return;
                 }
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_saveconfirm);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton5 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton5, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
             else {
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_dlcchanged);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton6 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton6, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
@@ -563,18 +563,18 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
                     optionsScreen2->field_260 = 0.1f;
                     return;
                 }
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_saveconfirm);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton7 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton7, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
             else {
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_dlcchanged);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton8 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton8, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
@@ -602,18 +602,18 @@ void OptionsScreen_HandleListEvent(OptionsScreen* self, u32 extra, s32 arg1) {
                     optionsScreen2->field_260 = 0.1f;
                     return;
                 }
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_saveconfirm);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton9 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton9, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
             else {
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_dlcchanged);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton10 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton10, 0, &string3, 1, kFunction_PromptResult_OptionsApply, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
@@ -725,7 +725,7 @@ void HudOrder_IssueMoveToEntity(FrontEnd* entity, EntityPose* host) {
     part<u8>(local.field_0, 0) = 0;
     local.field_2 = 0;
     local.field_14 = 0.0f;
-    exe::Entity_IssueCommand(g_E188D8, 0xE08F68u, &local, 1);
+    exe::Entity_IssueCommand(g_E188D8, game::exe::var::ai::moveOrder, &local, 1);
 }
 
 // 5F9BB0
@@ -740,7 +740,7 @@ void HudOrder_ReleaseAndReturnToBase() {
     part<u8>(local.field_0, 0) = 0;
     local.field_2 = 0;
     local.field_14 = 0.0f;
-    exe::Entity_IssueCommand(g_E188D8, 0xE08F98u, &local, 1);
+    exe::Entity_IssueCommand(g_E188D8, game::exe::var::returnToBaseOrder, &local, 1);
     g_E198C4->field_68->field_190 = 1;
 }
 
@@ -757,14 +757,14 @@ void HudOrder_LeaveOrDisband() {
         local.field_4 = 0;
         part<u8>(local.field_0, 0) = 0;
         local.field_2 = 0;
-        value = 0xe08fb8;
+        value = game::exe::var::data::data_E08FB8;
     }
     else {
         local.field_0 = 0;
         local.field_4 = 0;
         part<u8>(local.field_0, 0) = 0;
         local.field_2 = 0;
-        value = 0xe08fb0;
+        value = game::exe::var::data::data_E08FB0;
     }
     local.field_8 = g_F87574;
     local.field_C = g_F87578;
@@ -779,16 +779,16 @@ void enter_5F8960(Cpu& c) { enterPrivate(c, 1, [&] { return OptionsScreen_Handle
 void enter_5F9B20(Cpu& c) { enterPrivate(c, 1, [&] { return HudOrder_IssueMoveToEntity(incoming<FrontEnd*>(c.eax), incomingArgument<EntityPose*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x5F7C40, "auto_menu", "OptionsScreen_ActivateListRow", enter_5F7C40},
-    {0x5F8960, "auto_menu", "OptionsScreen_HandleListEvent", enter_5F8960},
-    {0x5F9490, "auto_menu", "HudOrderScreen_HideAll", GAME_MEMBER(HudOrderScreen_HideAll)},
-    {0x5F9580, "auto_menu", "HudOrderScreen_TogglePermanentOrder", GAME_MEMBER(HudOrderScreen_TogglePermanentOrder)},
-    {0x5F9820, "auto_menu", "Clock_F88C28AheadOfFixedStep", GAME_STDCALL(Clock_F88C28AheadOfFixedStep)},
-    {0x5F9840, "auto_menu", "HudOrder_CanAttackMove", GAME_STDCALL(HudOrder_CanAttackMove)},
-    {0x5F98F0, "auto_menu", "Unit_WithinFriendlyCaptureRadius", GAME_MEMBER(Unit_WithinFriendlyCaptureRadius)},
-    {0x5F9B20, "auto_menu", "HudOrder_IssueMoveToEntity", enter_5F9B20},
-    {0x5F9BB0, "auto_menu", "HudOrder_ReleaseAndReturnToBase", GAME_STDCALL(HudOrder_ReleaseAndReturnToBase)},
-    {0x5F9C40, "auto_menu", "HudOrder_LeaveOrDisband", GAME_STDCALL(HudOrder_LeaveOrDisband)},
+    {s32(game::exe::fn::other::BSP_OptionsScreen_ActivateListRow), "auto_menu", "OptionsScreen_ActivateListRow", enter_5F7C40},
+    {s32(game::exe::fn::other::BSP_OptionsScreen_HandleListEvent), "auto_menu", "OptionsScreen_HandleListEvent", enter_5F8960},
+    {EXE_ROW(fn::hud::BSP_HudOrderScreen_HideAll), "auto_menu", "HudOrderScreen_HideAll", GAME_MEMBER(HudOrderScreen_HideAll)},
+    {EXE_ROW(fn::hud::BSP_HudOrderScreen_TogglePermanentOrder), "auto_menu", "HudOrderScreen_TogglePermanentOrder", GAME_MEMBER(HudOrderScreen_TogglePermanentOrder)},
+    {EXE_ROW(fn::app::BSP_Clock_F88C28AheadOfFixedStep), "auto_menu", "Clock_F88C28AheadOfFixedStep", GAME_STDCALL(Clock_F88C28AheadOfFixedStep)},
+    {EXE_ROW(fn::ai::BSP_HudOrder_CanAttackMove), "auto_menu", "HudOrder_CanAttackMove", GAME_STDCALL(HudOrder_CanAttackMove)},
+    {EXE_ROW(fn::unit::withinFriendlyCaptureRadius), "auto_menu", "Unit_WithinFriendlyCaptureRadius", GAME_MEMBER(Unit_WithinFriendlyCaptureRadius)},
+    {s32(game::exe::fn::hud::BSP_HudOrder_IssueMoveToEntity), "auto_menu", "HudOrder_IssueMoveToEntity", enter_5F9B20},
+    {EXE_ROW(fn::hud::BSP_HudOrder_ReleaseAndReturnToBase), "auto_menu", "HudOrder_ReleaseAndReturnToBase", GAME_STDCALL(HudOrder_ReleaseAndReturnToBase)},
+    {EXE_ROW(fn::hud::BSP_HudOrder_LeaveOrDisband), "auto_menu", "HudOrder_LeaveOrDisband", GAME_STDCALL(HudOrder_LeaveOrDisband)},
 };
 extern "C" const x32::Fn k3a_005F9490 = GAME_MEMBER(HudOrderScreen_HideAll); extern "C" void k3_005F9490(x32::Cpu& c) { k3a_005F9490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F9580 = GAME_MEMBER(HudOrderScreen_TogglePermanentOrder); extern "C" void k3_005F9580(x32::Cpu& c) { k3a_005F9580(c); }   // K3 direct target

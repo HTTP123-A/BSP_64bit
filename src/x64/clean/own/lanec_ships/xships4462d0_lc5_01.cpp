@@ -41,34 +41,34 @@ at4462E0:
     eax = u32(s32(eax) >> 5);
     if (ebp < eax) goto at446310;
 at44630B:
-    enter(c, entry - 0x60, 0xBF6713u, 0x446310u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x60, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x40);  // LIBCRT_unmatched_00bf6713
 at446310:
     eax = memory<u32>(edi + 0x14);
     ecx = word4C;
     esi = memory<u32>(eax + ecx + 0xC);
     ecx = esi;
-    enter(c, entry - 0x60, 0xC32000u, 0x446322u);  // Object_FieldAt8Accessor
-    edx = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x60, game::exe::fn::object::fieldAt8Accessor, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x52);  // Object_FieldAt8Accessor
+    edx = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(edx + 0x19F0);
     ebx = eax;
     fpu.push(memory<float>(ebx + 0x2C));
     part<float>(word64, 0) = float(fpu.pop());
     fpu.push(memory<float>(ebx + 0x24));
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x78CF20u, 0x446345u);  // GameWorld_SampleWaterHeight
+    enter(c, entry - 0x68, game::exe::fn::sea::waveHeight, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x75);  // GameWorld_SampleWaterHeight
     eax = entry - 0x24;
     part<float>(word34, 0) = float(fpu.pop());
     word64 = eax;
     ecx = entry - 0x18;
     word68 = ecx;
     ecx = esi;
-    enter(c, entry - 0x68, 0xC31F90u, 0x44635Au);
+    enter(c, entry - 0x68, game::exe::fn::ship::sprayAbove, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x8A);
     fpu.push(part<float>(word24, 0));
     fpu[0] = fpu.sub(fpu[0], part<float>(word18, 0));
     { const u32 bits = memory<u32>(ebx + 4); x0 = {}; x0.u[0] = bits; }
     x2 = {};
     { const double left = x0.f[0], right = x2.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
-    { const u32 bits = memory<u32>(0xD7A208u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x1 = {}; x1.u[0] = bits; }
     part<float>(word30, 0) = float(fpu.pop());
     fpu.push(part<float>(word20, 0));
     fpu[0] = fpu.sub(fpu[0], part<float>(word14, 0));
@@ -109,7 +109,7 @@ at4463E3:
     fpu.push(part<float>(word40, 0));
     fpu[0] = fpu.mul(fpu[0], part<float>(word28, 0));
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(memory<float>(ebx + 0x28));
     part<float>(word3C, 0) = float(fpu.pop());
@@ -141,7 +141,7 @@ at4463E3:
     goto at44647B;
 at44645A:
     { const u32 bits = word3C; x0 = {}; x0.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     if (!(x0.f[0] > x1.f[0])) goto at446475;
     word50 = x1.u[0];
     goto at44647B;
@@ -155,13 +155,13 @@ at44647B:
     eax = u32(s32(eax) >> 5);
     if (ebp < eax) goto at446493;
 at44648E:
-    enter(c, entry - 0x60, 0xBF6713u, 0x446493u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x60, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x1C3);  // LIBCRT_unmatched_00bf6713
 at446493:
     ebx = memory<u32>(edi + 0x14);
     ebx += word4C;
     ecx = esi;
-    enter(c, entry - 0x60, 0xC31FC0u, 0x4464A1u);  // Dyn_Body_GetMass
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3DC0u));
+    enter(c, entry - 0x60, game::exe::fn::other::Dyn_Body_GetMass, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x1D1);  // Dyn_Body_GetMass
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3DC0));
     x0 = {};
     edx = entry - 0xC;
     fpu[0] = fpu.mul(fpu[0], part<float>(word50, 0));
@@ -173,23 +173,23 @@ at446493:
     part<float>(word34, 0) = float(fpu.pop());
     fpu.push(part<float>(word34, 0));
     part<float>(word8, 0) = float(fpu.pop());
-    enter(c, entry - 0x64, 0xC32050u, 0x4464D5u);
-    fpu.push(memory<float>(0xE0819Cu));
+    enter(c, entry - 0x64, game::exe::fn::ships::fn_C32050, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x205);
+    fpu.push(memory<float>(game::exe::var::data::data_E0819C));
     fpu[0] = fpu.mul(fpu[0], part<float>(word50, 0));
     word64 = ecx;
     ecx = esi;
     part<float>(word34, 0) = float(fpu.pop());
     fpu.push(part<float>(word34, 0));
     part<float>(word64, 0) = float(fpu.pop());
-    enter(c, entry - 0x64, 0xC37DE0u, 0x4464F2u);  // Dyn_Body_SetAngularDamping
-    fpu.push(memory<float>(0xE0819Cu));
+    enter(c, entry - 0x64, game::exe::fn::other::Dyn_Body_SetAngularDamping, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x222);  // Dyn_Body_SetAngularDamping
+    fpu.push(memory<float>(game::exe::var::data::data_E0819C));
     word64 = ecx;
     fpu[0] = fpu.mul(fpu[0], part<float>(word50, 0));
     ecx = esi;
     part<float>(word34, 0) = float(fpu.pop());
     fpu.push(part<float>(word34, 0));
     part<float>(word64, 0) = float(fpu.pop());
-    enter(c, entry - 0x64, 0xC37E00u, 0x44650Fu);  // Dyn_Body_SetLinearDamping
+    enter(c, entry - 0x64, game::exe::fn::other::Dyn_Body_SetLinearDamping, game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep + 0x23F);  // Dyn_Body_SetLinearDamping
     ebp += 1;
     word4C += 0x20u;
     goto at4462E0;
@@ -221,7 +221,7 @@ void enter_468A90(Cpu& c) {
     edi |= 0x20u;
     edi = edi >> 5;
     if (ebp != 0) goto at468AAE;
-    ebp = 0xE18560u;
+    ebp = game::exe::var::data::data_E18560;
 at468AAE:
     { const u32 left = esi, right = edi, result = u32(left - right); carry = left < right; }
     ebx = esi;
@@ -229,7 +229,7 @@ at468AAE:
 at468AB4:
     eax = u32(s32(s8(memory<u8>(ebp))));
     word14 = eax;
-    enter(c, entry - 0x14, 0xBF924Eu, 0x468ABEu);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_BF924E, game::exe::fn::other::BSP_SceneClassMap_BucketInsensitive + 0x2E);
     eax = u8(eax);
     ecx = esi;
     ecx = ecx << 5;
@@ -252,8 +252,8 @@ at468ADD:
 }
 
 x32::Rep rows[] = {
-    {0x4462D0, "lanec_ships", "GameDynamicsList_ApplyBuoyancyStep", enter_4462D0},
-    {0x468A90, "lanec_ships", "SceneClassMap_BucketInsensitive", enter_468A90},
+    {s32(game::exe::fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep), "lanec_ships", "GameDynamicsList_ApplyBuoyancyStep", enter_4462D0},
+    {s32(game::exe::fn::other::BSP_SceneClassMap_BucketInsensitive), "lanec_ships", "SceneClassMap_BucketInsensitive", enter_468A90},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -56,7 +56,7 @@ s32 DYN_ConvexHull_GenerateTriangles(HullResult* result, const HullDescription* 
 void enter_C5DAE0(Cpu& c) { enterPrivate(c, 1, [&] { return DYN_ConvexHull_GenerateTriangles(incoming<HullResult*>(c.eax), incomingArgument<HullDescription*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xC5DAE0, "auto_ships", "DYN_ConvexHull_GenerateTriangles", enter_C5DAE0},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_GenerateTriangles_00C5DAE0), "auto_ships", "DYN_ConvexHull_GenerateTriangles", enter_C5DAE0},
 };
 const bool installed = install(rows);
 }  // namespace

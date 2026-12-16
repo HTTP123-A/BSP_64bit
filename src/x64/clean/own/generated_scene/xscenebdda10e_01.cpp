@@ -112,7 +112,7 @@ void VFS_RegisterProviderFactory(VFS* self, s32 arg1) {
 bool UnmountNativeVfsName(BSP* self, Object_13* object, s32 arg2) {
     Path path{};
     exe::Path_CanonicalizeMountName(&path, arg2);
-    exe::NativeString_TrimRightSet(&path, 0xce7898);
+    exe::NativeString_TrimRightSet(&path, s32(game::exe::var::rdata::rdata_CE7898));
     auto* vfsMountTree = &self->field_3C;
     auto* child_0 = self->field_3C.field_4->field_0.get();
     VFS vfs{};
@@ -194,7 +194,7 @@ void VFS_EnterFileBlock(VFS* self, String* name, s32 arg) {
     }
     if (*p != 0) {
         auto* characters = name->characters.get();
-        if (!characters) characters = pointer<char>(0x109CEF0);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_109CEF0);
         exe::function_4254B0_2(growSizeChecked, kText_FileBlock_s, characters);
     }
 }
@@ -246,18 +246,18 @@ void VFSRequestPayload_DestroyStorage(VFSRequestPayload* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBDDA10, "auto_scene", "VFS_OpenFileOverlapped", GAME_MEMBER(VFS_OpenFileOverlapped)},
-    {0xBDEC00, "auto_scene", "NativeVfsPairVector_PushBack", GAME_MEMBER(NativeVfsPairVector_PushBack)},
-    {0xBDEC70, "auto_scene", "NativeVfsPairVector_Resize", GAME_MEMBER(NativeVfsPairVector_Resize)},
-    {0xBDEEC0, "auto_scene", "NativeVfsPriorityRecord_ConstructConsumePayload", GAME_REGISTERS(NativeVfsPriorityRecord_ConstructConsumePayload)},
-    {0xBDF590, "auto_scene", "VFS_AddAlias", GAME_MEMBER(VFS_AddAlias)},
-    {0xBDF940, "auto_scene", "VFS_ClearAliases", GAME_MEMBER(VFS_ClearAliases)},
-    {0xBE0660, "auto_scene", "VFS_RegisterProviderFactory", GAME_MEMBER(VFS_RegisterProviderFactory)},
-    {0xBE0750, "auto_scene", "UnmountNativeVfsName", GAME_MEMBER(UnmountNativeVfsName)},
-    {0xBE0980, "auto_scene", "VFS_EnterFileBlock", GAME_MEMBER(VFS_EnterFileBlock)},
-    {0xBE10A0, "auto_scene", "VfsSearchGroupPayload_Construct", GAME_MEMBER(VfsSearchGroupPayload_Construct)},
-    {0xBE1130, "auto_scene", "VfsEnumerationVisitor_CollectMount", GAME_MEMBER(VfsEnumerationVisitor_CollectMount)},
-    {0xBE1220, "auto_scene", "VFSRequestPayload_DestroyStorage", GAME_MEMBER(VFSRequestPayload_DestroyStorage)},
+    {EXE_ROW(fn::scene::VFS_OpenFileOverlapped), "auto_scene", "VFS_OpenFileOverlapped", GAME_MEMBER(VFS_OpenFileOverlapped)},
+    {EXE_ROW(fn::files::BSP_NativeVfsPairVector_PushBack), "auto_scene", "NativeVfsPairVector_PushBack", GAME_MEMBER(NativeVfsPairVector_PushBack)},
+    {EXE_ROW(fn::nativeVfsPairVector::resize), "auto_scene", "NativeVfsPairVector_Resize", GAME_MEMBER(NativeVfsPairVector_Resize)},
+    {EXE_ROW(fn::weapons::BSP_NativeVfsPriorityRecord_ConstructConsumePayl), "auto_scene", "NativeVfsPriorityRecord_ConstructConsumePayload", GAME_REGISTERS(NativeVfsPriorityRecord_ConstructConsumePayload)},
+    {EXE_ROW(fn::files::BSP_VFS_AddAlias), "auto_scene", "VFS_AddAlias", GAME_MEMBER(VFS_AddAlias)},
+    {EXE_ROW(fn::files::BSP_VFS_ClearAliases), "auto_scene", "VFS_ClearAliases", GAME_MEMBER(VFS_ClearAliases)},
+    {EXE_ROW(fn::files::BSP_VFS_RegisterProviderFactory), "auto_scene", "VFS_RegisterProviderFactory", GAME_MEMBER(VFS_RegisterProviderFactory)},
+    {EXE_ROW(fn::files::BSP_UnmountNativeVfsName), "auto_scene", "UnmountNativeVfsName", GAME_MEMBER(UnmountNativeVfsName)},
+    {EXE_ROW(fn::vfs::enterFileBlock), "auto_scene", "VFS_EnterFileBlock", GAME_MEMBER(VFS_EnterFileBlock)},
+    {EXE_ROW(fn::weapons::BSP_VfsSearchGroupPayload_Construct), "auto_scene", "VfsSearchGroupPayload_Construct", GAME_MEMBER(VfsSearchGroupPayload_Construct)},
+    {EXE_ROW(fn::scene::VfsEnumerationVisitor_CollectMount), "auto_scene", "VfsEnumerationVisitor_CollectMount", GAME_MEMBER(VfsEnumerationVisitor_CollectMount)},
+    {EXE_ROW(fn::weapons::BSP_VFSRequestPayload_DestroyStorage), "auto_scene", "VFSRequestPayload_DestroyStorage", GAME_MEMBER(VFSRequestPayload_DestroyStorage)},
 };
 extern "C" const x32::Fn k3a_00BDEC00 = GAME_MEMBER(NativeVfsPairVector_PushBack); extern "C" void k3_00BDEC00(x32::Cpu& c) { k3a_00BDEC00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BDEC70 = GAME_MEMBER(NativeVfsPairVector_Resize); extern "C" void k3_00BDEC70(x32::Cpu& c) { k3a_00BDEC70(c); }   // K3 direct target

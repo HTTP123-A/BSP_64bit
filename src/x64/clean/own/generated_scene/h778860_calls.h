@@ -5,6 +5,6 @@
 namespace game::h778860 {
 
 namespace exe {
-inline s32 WeaponDirector_SlotPathObject(Word self, Word a1) { return callVia<s32>(k3_0071BFC0, 0x71BFC0, self, {a1}); }
+inline s32 WeaponDirector_SlotPathObject(Word self, Word a1) { return callVia<s32>(k3_0071BFC0, game::exe::fn::planes::pathOfSlot, self, {a1}); }
 }
 }

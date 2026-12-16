@@ -796,7 +796,7 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
         }
         else {
             value_158 = child_8->field_158;
-            if (value_158 == 0) value_158 = 0xe17654;
+            if (value_158 == 0) value_158 = game::exe::var::data::data_E17654;
         }
         const s32 result = exe::function_BF75B3(value_158, kText_AvoidZone, 9);
         if (result == 0) {
@@ -1065,18 +1065,18 @@ void TargetObserver_Destruct(TargetObserver* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4224C0, "auto_ai", "AvoidZoneSegmentList_RefillFromManager", GAME_MEMBER(AvoidZoneSegmentList_RefillFromManager)},
-    {0x423190, "auto_ai", "AvoidZone_EnsureCornerClearanceScale", GAME_MEMBER(AvoidZone_EnsureCornerClearanceScale)},
-    {0x423520, "auto_ai", "AvoidZone_CornerOffsetPoint", GAME_MEMBER(AvoidZone_CornerOffsetPoint)},
-    {0x4235A0, "auto_ai", "AvoidZoneDraftScratch_Destruct", GAME_MEMBER(AvoidZoneDraftScratch_Destruct)},
-    {0x423AF0, "auto_ai", "AvoidZoneRegistry_ResetLayers", GAME_MEMBER(AvoidZoneRegistry_ResetLayers)},
-    {0x423C50, "auto_ai", "AvoidZoneManager_BuildDraftPhysicsForExistingGroup", GAME_MEMBER(AvoidZoneManager_BuildDraftPhysicsForExistingGroup)},
-    {0x424730, "auto_ai", "AvoidZoneRegistry_Construct", GAME_MEMBER(AvoidZoneRegistry_Construct)},
-    {0x4248A0, "auto_ai", "AvoidZoneRegistry_LoadFromStream", GAME_MEMBER(AvoidZoneRegistry_LoadFromStream)},
-    {0x424A00, "auto_ai", "thunk_STL_Vector_TidyDestroy", GAME_MEMBER(thunk_STL_Vector_TidyDestroy)},
-    {0x424A10, "auto_ai", "GameplayTuningSettings_Construct", GAME_MEMBER(GameplayTuningSettings_Construct)},
-    {0x424D00, "auto_ai", "AvoidZoneManager_RebuildFromScene", GAME_MEMBER(AvoidZoneManager_RebuildFromScene)},
-    {0x42BCA0, "auto_ai", "TargetObserver_Destruct", GAME_MEMBER(TargetObserver_Destruct)},
+    {EXE_ROW(fn::avoidZoneSegmentList::refillFromManager), "auto_ai", "AvoidZoneSegmentList_RefillFromManager", GAME_MEMBER(AvoidZoneSegmentList_RefillFromManager)},
+    {EXE_ROW(fn::avoidZone::ensureCornerClearanceScale), "auto_ai", "AvoidZone_EnsureCornerClearanceScale", GAME_MEMBER(AvoidZone_EnsureCornerClearanceScale)},
+    {EXE_ROW(fn::avoidZone::cornerOffsetPoint), "auto_ai", "AvoidZone_CornerOffsetPoint", GAME_MEMBER(AvoidZone_CornerOffsetPoint)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneDraftScratch_Destruct), "auto_ai", "AvoidZoneDraftScratch_Destruct", GAME_MEMBER(AvoidZoneDraftScratch_Destruct)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneRegistry_ResetLayers), "auto_ai", "AvoidZoneRegistry_ResetLayers", GAME_MEMBER(AvoidZoneRegistry_ResetLayers)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_BuildDraftPhysicsForExistin), "auto_ai", "AvoidZoneManager_BuildDraftPhysicsForExistingGroup", GAME_MEMBER(AvoidZoneManager_BuildDraftPhysicsForExistingGroup)},
+    {EXE_ROW(fn::ai::AvoidZoneRegistry_Construct), "auto_ai", "AvoidZoneRegistry_Construct", GAME_MEMBER(AvoidZoneRegistry_Construct)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneRegistry_LoadFromStream), "auto_ai", "AvoidZoneRegistry_LoadFromStream", GAME_MEMBER(AvoidZoneRegistry_LoadFromStream)},
+    {EXE_ROW(fn::ai::thunk_STL_Vector_TidyDestroy), "auto_ai", "thunk_STL_Vector_TidyDestroy", GAME_MEMBER(thunk_STL_Vector_TidyDestroy)},
+    {EXE_ROW(fn::ai::GameplayTuningSettings_Construct), "auto_ai", "GameplayTuningSettings_Construct", GAME_MEMBER(GameplayTuningSettings_Construct)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_RebuildFromScene), "auto_ai", "AvoidZoneManager_RebuildFromScene", GAME_MEMBER(AvoidZoneManager_RebuildFromScene)},
+    {EXE_ROW(fn::ai::BSP_TargetObserver_Destruct), "auto_ai", "TargetObserver_Destruct", GAME_MEMBER(TargetObserver_Destruct)},
 };
 extern "C" const x32::Fn k3a_004224C0 = GAME_MEMBER(AvoidZoneSegmentList_RefillFromManager); extern "C" void k3_004224C0(x32::Cpu& c) { k3a_004224C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00423190 = GAME_MEMBER(AvoidZone_EnsureCornerClearanceScale); extern "C" void k3_00423190(x32::Cpu& c) { k3a_00423190(c); }   // K3 direct target

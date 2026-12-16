@@ -20,7 +20,7 @@ void enter_441FD0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x441FD0, "lanec_shared", "sub_441FD0", enter_441FD0},
+    {s32(game::exe::fn::shared::fn_441FD0), "lanec_shared", "sub_441FD0", enter_441FD0},
 };
 const bool installed = install(rows);
 }  // namespace

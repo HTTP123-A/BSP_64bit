@@ -4,6 +4,6 @@
 namespace game::h780090 {
 
 namespace exe {
-inline bool Session_DispatchEntityKindMessage(Word self, Word a1, Word a2) { return call<bool>(0x77FE80, self, {a1, a2}); }
+inline bool Session_DispatchEntityKindMessage(Word self, Word a1, Word a2) { return call<bool>(game::exe::fn::network::BSP_Session_DispatchEntityKindMessage, self, {a1, a2}); }
 }
 }

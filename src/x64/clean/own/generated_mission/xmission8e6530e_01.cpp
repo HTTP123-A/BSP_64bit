@@ -182,7 +182,7 @@ Object_26* function_8E90A0(Out_of_range_std* self, Object_26* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_27* child_43{};
     Object_27* child_8{};
@@ -601,18 +601,18 @@ SpawnSpec* SpawnSpec_SetField0C_Provisional(SpawnSpec* self, s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0x8E6530, "auto_mission", "function_8E6530", GAME_MEMBER(function_8E6530)},
-    {0x8E6B10, "auto_mission", "PowerupModifier_InitFromMessage68", GAME_MEMBER(PowerupModifier_InitFromMessage68)},
-    {0x8E6D30, "auto_mission", "PowerUpManager_OnPowerupBindingMessage", GAME_MEMBER(PowerUpManager_OnPowerupBindingMessage)},
-    {0x8E7DA0, "auto_mission", "function_8E7DA0", GAME_MEMBER(function_8E7DA0)},
-    {0x8E8370, "auto_mission", "function_8E8370", GAME_MEMBER(function_8E8370)},
-    {0x8E90A0, "auto_mission", "function_8E90A0", GAME_MEMBER(function_8E90A0)},
-    {0x8E99F0, "auto_mission", "function_8E99F0", GAME_MEMBER(function_8E99F0)},
-    {0x8EBBE0, "auto_mission", "function_8EBBE0", GAME_STDCALL(function_8EBBE0)},
-    {0x8EC050, "auto_mission", "function_8EC050", GAME_MEMBER(function_8EC050)},
-    {0x8EDAD0, "auto_mission", "PowerupConfig_Destruct", GAME_MEMBER(PowerupConfig_Destruct)},
-    {0x8EE020, "auto_mission", "PowerUpManager_OnPowerupMessage", GAME_MEMBER(PowerUpManager_OnPowerupMessage)},
-    {0x8EF7C0, "auto_mission", "SpawnSpec_SetField0C_Provisional", GAME_MEMBER(SpawnSpec_SetField0C_Provisional)},
+    {EXE_ROW(fn::mission::function_8E6530), "auto_mission", "function_8E6530", GAME_MEMBER(function_8E6530)},
+    {EXE_ROW(fn::app::BSP_PowerupModifier_InitFromMessage68), "auto_mission", "PowerupModifier_InitFromMessage68", GAME_MEMBER(PowerupModifier_InitFromMessage68)},
+    {EXE_ROW(fn::camera::BSP_PowerUpManager_OnPowerupBindingMessage), "auto_mission", "PowerUpManager_OnPowerupBindingMessage", GAME_MEMBER(PowerUpManager_OnPowerupBindingMessage)},
+    {EXE_ROW(fn::mission::fn_8E7DA0), "auto_mission", "function_8E7DA0", GAME_MEMBER(function_8E7DA0)},
+    {EXE_ROW(fn::mission::function_8E8370), "auto_mission", "function_8E8370", GAME_MEMBER(function_8E8370)},
+    {EXE_ROW(fn::mission::function_8E90A0), "auto_mission", "function_8E90A0", GAME_MEMBER(function_8E90A0)},
+    {EXE_ROW(fn::mission::fn_8E99F0), "auto_mission", "function_8E99F0", GAME_MEMBER(function_8E99F0)},
+    {EXE_ROW(fn::mission::fn_8EBBE0), "auto_mission", "function_8EBBE0", GAME_STDCALL(function_8EBBE0)},
+    {EXE_ROW(fn::mission::fn_8EC050), "auto_mission", "function_8EC050", GAME_MEMBER(function_8EC050)},
+    {EXE_ROW(fn::mission::PowerupConfig_Destruct), "auto_mission", "PowerupConfig_Destruct", GAME_MEMBER(PowerupConfig_Destruct)},
+    {EXE_ROW(fn::other::BSP_PowerUpManager_OnPowerupMessage), "auto_mission", "PowerUpManager_OnPowerupMessage", GAME_MEMBER(PowerUpManager_OnPowerupMessage)},
+    {EXE_ROW(fn::other::BSP_SpawnSpec_SetField0C_Provisional), "auto_mission", "SpawnSpec_SetField0C_Provisional", GAME_MEMBER(SpawnSpec_SetField0C_Provisional)},
 };
 extern "C" const x32::Fn k3a_008E6B10 = GAME_MEMBER(PowerupModifier_InitFromMessage68); extern "C" void k3_008E6B10(x32::Cpu& c) { k3a_008E6B10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E6D30 = GAME_MEMBER(PowerUpManager_OnPowerupBindingMessage); extern "C" void k3_008E6D30(x32::Cpu& c) { k3a_008E6D30(c); }   // K3 direct target

@@ -132,9 +132,9 @@ s32 CommandBuildingClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject)
 }
 
 x32::Rep rows[] = {
-    {0x6EE890, "auto_script", "MissionLuaVariantMap_DestroySubtree", GAME_MEMBER(MissionLuaVariantMap_DestroySubtree)},
-    {0x6EEAF0, "auto_script", "MissionLuaVariant_InitializeHeader", GAME_MEMBER(MissionLuaVariant_InitializeHeader)},
-    {0x6F4360, "auto_script", "CommandBuildingClass_ReadLuaFields", GAME_MEMBER(CommandBuildingClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::BSP_MissionLuaVariantMap_DestroySubtree), "auto_script", "MissionLuaVariantMap_DestroySubtree", GAME_MEMBER(MissionLuaVariantMap_DestroySubtree)},
+    {EXE_ROW(fn::script::BSP_MissionLuaVariant_InitializeHeader), "auto_script", "MissionLuaVariant_InitializeHeader", GAME_MEMBER(MissionLuaVariant_InitializeHeader)},
+    {EXE_ROW(fn::script::CommandBuildingClass_ReadLuaFields), "auto_script", "CommandBuildingClass_ReadLuaFields", GAME_MEMBER(CommandBuildingClass_ReadLuaFields)},
 };
 extern "C" const x32::Fn k3a_006EE890 = GAME_MEMBER(MissionLuaVariantMap_DestroySubtree); extern "C" void k3_006EE890(x32::Cpu& c) { k3a_006EE890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006EEAF0 = GAME_MEMBER(MissionLuaVariant_InitializeHeader); extern "C" void k3_006EEAF0(x32::Cpu& c) { k3a_006EEAF0(c); }   // K3 direct target

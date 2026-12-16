@@ -11,7 +11,7 @@ void GuiScrollbar_ReadProperties(GuiScrollbar* self, Object_2* object) {
     String string{};
     string.length = 0;
     string.characters.address = 0;
-    callVirtual(object, 3, {0, kText_Alignment, 0, &string, 0, 0xce3a0c});
+    callVirtual(object, 3, {0, kText_Alignment, 0, &string, 0, s32(game::exe::var::strings::empty)});
     auto* characters = string.characters.get();
     if (characters && exe::stricmp(characters, kText_Vertical) == 0) {
         self->field_F8 = 0;
@@ -169,7 +169,7 @@ void function_ACA6C0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -285,18 +285,18 @@ Object_22* function_ACB170(Object_21* self, Object_22* object, s32 arg2, Object_
 }
 
 x32::Rep rows[] = {
-    {0xAC85A0, "auto_menu", "GuiScrollbar_ReadProperties", GAME_MEMBER(GuiScrollbar_ReadProperties)},
-    {0xAC8770, "auto_menu", "GuiScrollbar_DescribeProperties", GAME_MEMBER(GuiScrollbar_DescribeProperties)},
-    {0xAC8A80, "auto_menu", "GuiScrollbar_LayoutChildren", GAME_MEMBER(GuiScrollbar_LayoutChildren)},
-    {0xACA540, "auto_menu", "GuiGrid_SyncScrollbars", GAME_MEMBER(GuiGrid_SyncScrollbars)},
-    {0xACA6C0, "auto_menu", "function_ACA6C0", GAME_STDCALL(function_ACA6C0)},
-    {0xACA7E0, "auto_menu", "function_ACA7E0", GAME_MEMBER(function_ACA7E0)},
-    {0xACA980, "auto_menu", "function_ACA980", GAME_CDECL(function_ACA980)},
-    {0xACABA0, "auto_menu", "function_ACABA0", GAME_REGISTERS(function_ACABA0)},
-    {0xACACA0, "auto_menu", "function_ACACA0", GAME_REGISTERS(function_ACACA0)},
-    {0xACAF10, "auto_menu", "function_ACAF10", GAME_CDECL(function_ACAF10)},
-    {0xACAFD0, "auto_menu", "function_ACAFD0", GAME_REGISTERS(function_ACAFD0)},
-    {0xACB170, "auto_menu", "function_ACB170", GAME_MEMBER(function_ACB170)},
+    {EXE_ROW(fn::menu::GuiScrollbar_ReadProperties), "auto_menu", "GuiScrollbar_ReadProperties", GAME_MEMBER(GuiScrollbar_ReadProperties)},
+    {EXE_ROW(fn::menu::GuiScrollbar_DescribeProperties), "auto_menu", "GuiScrollbar_DescribeProperties", GAME_MEMBER(GuiScrollbar_DescribeProperties)},
+    {EXE_ROW(fn::menu::GuiScrollbar_LayoutChildren), "auto_menu", "GuiScrollbar_LayoutChildren", GAME_MEMBER(GuiScrollbar_LayoutChildren)},
+    {EXE_ROW(fn::menu::GuiGrid_SyncScrollbars), "auto_menu", "GuiGrid_SyncScrollbars", GAME_MEMBER(GuiGrid_SyncScrollbars)},
+    {EXE_ROW(fn::menu::fn_ACA6C0), "auto_menu", "function_ACA6C0", GAME_STDCALL(function_ACA6C0)},
+    {EXE_ROW(fn::menu::fn_ACA7E0), "auto_menu", "function_ACA7E0", GAME_MEMBER(function_ACA7E0)},
+    {EXE_ROW(fn::menu::fn_ACA980), "auto_menu", "function_ACA980", GAME_CDECL(function_ACA980)},
+    {EXE_ROW(fn::menu::fn_ACABA0), "auto_menu", "function_ACABA0", GAME_REGISTERS(function_ACABA0)},
+    {EXE_ROW(fn::menu::fn_ACACA0), "auto_menu", "function_ACACA0", GAME_REGISTERS(function_ACACA0)},
+    {EXE_ROW(fn::menu::fn_ACAF10), "auto_menu", "function_ACAF10", GAME_CDECL(function_ACAF10)},
+    {EXE_ROW(fn::menu::fn_ACAFD0), "auto_menu", "function_ACAFD0", GAME_REGISTERS(function_ACAFD0)},
+    {EXE_ROW(fn::menu::fn_ACB170), "auto_menu", "function_ACB170", GAME_MEMBER(function_ACB170)},
 };
 extern "C" const x32::Fn k3a_00ACA6C0 = GAME_STDCALL(function_ACA6C0); extern "C" void k3_00ACA6C0(x32::Cpu& c) { k3a_00ACA6C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ACA7E0 = GAME_MEMBER(function_ACA7E0); extern "C" void k3_00ACA7E0(x32::Cpu& c) { k3a_00ACA7E0(c); }   // K3 direct target

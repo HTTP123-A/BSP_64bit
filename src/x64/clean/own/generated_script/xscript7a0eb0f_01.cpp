@@ -600,7 +600,7 @@ void MovieCameraKeyframe_ParseLua(MovieCameraKeyframe* self, Object_4* object, L
 }
 
 x32::Rep rows[] = {
-    {0x7A0EB0, "auto_script", "MovieCameraKeyframe_ParseLua", GAME_MEMBER(MovieCameraKeyframe_ParseLua)},
+    {EXE_ROW(fn::camera::MovieCameraKeyframe_ParseLua), "auto_script", "MovieCameraKeyframe_ParseLua", GAME_MEMBER(MovieCameraKeyframe_ParseLua)},
 };
 const bool installed = install(rows);
 }  // namespace

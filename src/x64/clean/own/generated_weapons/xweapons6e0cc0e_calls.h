@@ -6,6 +6,6 @@
 namespace game::xweapons6e0cc0e {
 
 namespace exe {
-inline s32 ObserverMember9348_Destruct(Word self) { return call<s32>(0x6E0860, self); }
+inline s32 ObserverMember9348_Destruct(Word self) { return call<s32>(game::exe::fn::director::destructTargetWatcher, self); }
 }
 }

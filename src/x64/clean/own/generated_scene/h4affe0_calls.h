@@ -5,9 +5,9 @@
 namespace game::h4affe0 {
 
 namespace exe {
-inline s32 NativeTaggedB6_ReadDword38(Word self) { return call<s32>(0xB6D980, self); }
-inline void Node_SetWord50(Word self, Word a1) { call(0xB6DCA0, self, {a1}); }
-inline SoldierGlobals* SoldierGlobals_GetSingleton() { return call<SoldierGlobals*>(0x485520, 0); }
-inline void ClassEntity37_SEntityInitBase(Word self) { callVia<u32>(k3_0048DBD0, 0x48DBD0, self); }
+inline s32 NativeTaggedB6_ReadDword38(Word self) { return call<s32>(game::exe::fn::other::BSP_NativeTaggedB6_ReadDword38_00b6d980, self); }
+inline void Node_SetWord50(Word self, Word a1) { call(game::exe::fn::other::BSP_Node_SetWord50, self, {a1}); }
+inline SoldierGlobals* SoldierGlobals_GetSingleton() { return callVia<SoldierGlobals*>(k3_00485520, game::exe::fn::scene::soldierSettings, 0); }
+inline void ClassEntity37_SEntityInitBase(Word self) { callVia<u32>(k3_0048DBD0, game::exe::fn::app::BSP_ClassEntity37_SEntityInitBase, self); }
 }
 }

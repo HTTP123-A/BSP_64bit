@@ -6,6 +6,6 @@
 namespace game::xsharedce0f80_lc4 {
 
 namespace exe {
-inline s32 WaterdropsPool_Destroy(Word self) { return call<s32>(0xBC27C0, self); }
+inline s32 WaterdropsPool_Destroy(Word self) { return call<s32>(game::exe::fn::ocean::BSP_WaterdropsPool_Destroy, self); }
 }
 }

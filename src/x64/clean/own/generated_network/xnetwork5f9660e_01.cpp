@@ -99,18 +99,18 @@ s32 SessionMessage161_IsType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x5F9660, "auto_network", "SessionMessage81_Construct", GAME_MEMBER(SessionMessage81_Construct)},
-    {0x5F9690, "auto_network", "SessionMessage81_MatchesType", GAME_STDCALL(SessionMessage81_MatchesType)},
-    {0x5F97A0, "auto_network", "SessionMessage188_IsType", GAME_STDCALL(SessionMessage188_IsType)},
-    {0x6052B0, "auto_network", "SessionMessage196_IsType", GAME_STDCALL(SessionMessage196_IsType)},
-    {0x64A770, "auto_network", "SessionMessage160_Construct", GAME_MEMBER(SessionMessage160_Construct)},
-    {0x64A7A0, "auto_network", "SessionMessage160_IsType", GAME_STDCALL(SessionMessage160_IsType)},
-    {0x64A7C0, "auto_network", "SessionMessage160_Write", GAME_MEMBER(SessionMessage160_Write)},
-    {0x64A7E0, "auto_network", "SessionMessage160_Read", GAME_MEMBER(SessionMessage160_Read)},
-    {0x64A820, "auto_network", "SessionMessage148_Construct", GAME_MEMBER(SessionMessage148_Construct)},
-    {0x64A850, "auto_network", "SessionMessage148_IsType", GAME_STDCALL(SessionMessage148_IsType)},
-    {0x650310, "auto_network", "SessionMessage161_Construct", GAME_MEMBER(SessionMessage161_Construct)},
-    {0x650360, "auto_network", "SessionMessage161_IsType", GAME_STDCALL(SessionMessage161_IsType)},
+    {EXE_ROW(fn::network::SessionMessage81_Construct), "auto_network", "SessionMessage81_Construct", GAME_MEMBER(SessionMessage81_Construct)},
+    {EXE_ROW(fn::network::SessionMessage81_MatchesType), "auto_network", "SessionMessage81_MatchesType", GAME_STDCALL(SessionMessage81_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage188_IsType), "auto_network", "SessionMessage188_IsType", GAME_STDCALL(SessionMessage188_IsType)},
+    {EXE_ROW(fn::network::SessionMessage196_IsType), "auto_network", "SessionMessage196_IsType", GAME_STDCALL(SessionMessage196_IsType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage160_Construct), "auto_network", "SessionMessage160_Construct", GAME_MEMBER(SessionMessage160_Construct)},
+    {EXE_ROW(fn::network::SessionMessage160_IsType), "auto_network", "SessionMessage160_IsType", GAME_STDCALL(SessionMessage160_IsType)},
+    {EXE_ROW(fn::network::SessionMessage160_Write), "auto_network", "SessionMessage160_Write", GAME_MEMBER(SessionMessage160_Write)},
+    {EXE_ROW(fn::network::SessionMessage160_Read), "auto_network", "SessionMessage160_Read", GAME_MEMBER(SessionMessage160_Read)},
+    {EXE_ROW(fn::sessionMessage148::construct), "auto_network", "SessionMessage148_Construct", GAME_MEMBER(SessionMessage148_Construct)},
+    {EXE_ROW(fn::network::SessionMessage148_IsType), "auto_network", "SessionMessage148_IsType", GAME_STDCALL(SessionMessage148_IsType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage161_Construct), "auto_network", "SessionMessage161_Construct", GAME_MEMBER(SessionMessage161_Construct)},
+    {EXE_ROW(fn::network::SessionMessage161_IsType), "auto_network", "SessionMessage161_IsType", GAME_STDCALL(SessionMessage161_IsType)},
 };
 extern "C" const x32::Fn k3a_0064A820 = GAME_MEMBER(SessionMessage148_Construct); extern "C" void k3_0064A820(x32::Cpu& c) { k3a_0064A820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00650310 = GAME_MEMBER(SessionMessage161_Construct); extern "C" void k3_00650310(x32::Cpu& c) { k3a_00650310(c); }   // K3 direct target

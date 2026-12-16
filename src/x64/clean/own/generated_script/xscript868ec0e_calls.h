@@ -5,17 +5,17 @@
 #include "xscript868ec0e_types.h"
 
 namespace game::xscript868ec0e {
-constexpr u32 kText_PowerType = 0xD0D444;   // "PowerType"
-constexpr u32 kText_Radius = 0xCE5B54;   // "Radius"
-constexpr u32 kText_StartMagnitude = 0xD0D45C;   // "StartMagnitude"
-constexpr u32 kText_TimeTotal = 0xD0D438;   // "TimeTotal"
+constexpr u32 kText_PowerType = game::exe::var::text::PowerType;   // "PowerType"
+constexpr u32 kText_Radius = game::exe::var::text::Radius;   // "Radius"
+constexpr u32 kText_StartMagnitude = game::exe::var::text::StartMagnitude;   // "StartMagnitude"
+constexpr u32 kText_TimeTotal = game::exe::var::text::TimeTotal;   // "TimeTotal"
 namespace exe {
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline s32 EffectComponent_ReadLuaBase(Word self, Word a1) { return callVia<s32>(k3_00868BF0, 0x868BF0, self, {a1}); }
-inline s32 EffectRumble_ReadLuaBase(Word self, Word a1) { return callVia<s32>(k3_00868EC0, 0x868EC0, self, {a1}); }
-inline s32 ConstantForceEvent_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00873450, 0x873450, self, {a1, a2}); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 EffectComponent_ReadLuaBase(Word self, Word a1) { return callVia<s32>(k3_00868BF0, game::exe::fn::script::BSP_EffectComponent_ReadLuaBase, self, {a1}); }
+inline s32 EffectRumble_ReadLuaBase(Word self, Word a1) { return callVia<s32>(k3_00868EC0, game::exe::fn::script::BSP_EffectRumble_ReadLuaBase, self, {a1}); }
+inline s32 ConstantForceEvent_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00873450, game::exe::fn::other::BSP_ConstantForceEvent_Construct, self, {a1, a2}); }
 }
 }

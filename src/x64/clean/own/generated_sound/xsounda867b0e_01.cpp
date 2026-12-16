@@ -41,7 +41,7 @@ void SoundStream_Start(SoundStream* self, s32* to) {
     }
     auto* characters = self->field_2C.characters.get();
     const s32 value_1C = self->dialogTable_3C->field_1C;
-    if (!characters) characters = pointer<char>(0xF8BBEE);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_F8BBEE);
     const s32 value_44 = g_F8BBD8->field_44;
     if (exe::function_C2DED2(value_44, characters, (u8(value_1C) != 0 ? 2 : 0) | 0x100C0u, 0, &self->field_40) == 43) {
         exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
@@ -248,12 +248,12 @@ s32 SoundSystem_GetStreamSpeakerLayout(SoundSystem* self) {
 void enter_A86F40(Cpu& c) { enterPrivate(c, 0, [&] { return SoundStream_RequestStop(incoming<SoundStream*>(c.ecx), incoming<String*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xA867B0, "auto_sound", "SoundStream_Start", GAME_MEMBER(SoundStream_Start)},
-    {0xA868B0, "auto_sound", "SoundStreamControls_Resize", GAME_MEMBER(SoundStreamControls_Resize)},
-    {0xA86DE0, "auto_sound", "SoundStream_OnReady", GAME_MEMBER(SoundStream_OnReady)},
-    {0xA86F40, "auto_sound", "SoundStream_RequestStop", enter_A86F40},
-    {0xA877D0, "auto_sound", "SoundStream_Construct", GAME_MEMBER(SoundStream_Construct)},
-    {0xA87B60, "auto_sound", "SoundSystem_GetStreamSpeakerLayout", GAME_MEMBER(SoundSystem_GetStreamSpeakerLayout)},
+    {EXE_ROW(fn::files::BSP_SoundStream_Start), "auto_sound", "SoundStream_Start", GAME_MEMBER(SoundStream_Start)},
+    {EXE_ROW(fn::files::BSP_SoundStreamControls_Resize), "auto_sound", "SoundStreamControls_Resize", GAME_MEMBER(SoundStreamControls_Resize)},
+    {EXE_ROW(fn::sound::SoundStream_OnReady), "auto_sound", "SoundStream_OnReady", GAME_MEMBER(SoundStream_OnReady)},
+    {s32(game::exe::fn::files::BSP_SoundStream_RequestStop), "auto_sound", "SoundStream_RequestStop", enter_A86F40},
+    {EXE_ROW(fn::files::BSP_SoundStream_Construct), "auto_sound", "SoundStream_Construct", GAME_MEMBER(SoundStream_Construct)},
+    {EXE_ROW(fn::sound::SoundSystem_GetStreamSpeakerLayout), "auto_sound", "SoundSystem_GetStreamSpeakerLayout", GAME_MEMBER(SoundSystem_GetStreamSpeakerLayout)},
 };
 extern "C" const x32::Fn k3a_00A867B0 = GAME_MEMBER(SoundStream_Start); extern "C" void k3_00A867B0(x32::Cpu& c) { k3a_00A867B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A868B0 = GAME_MEMBER(SoundStreamControls_Resize); extern "C" void k3_00A868B0(x32::Cpu& c) { k3a_00A868B0(c); }   // K3 direct target

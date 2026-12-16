@@ -162,18 +162,18 @@ SessionMessage33* SessionMessage33_Construct(SessionMessage33* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7657C0, "auto_network", "SessionMessage67_MatchesType", GAME_STDCALL(SessionMessage67_MatchesType)},
-    {0x7657D0, "auto_network", "SessionMessage67_Destroy", GAME_MEMBER(SessionMessage67_Destroy)},
-    {0x765850, "auto_network", "SessionMessage68_Construct", GAME_MEMBER(SessionMessage68_Construct)},
-    {0x7658B0, "auto_network", "SessionMessage68_MatchesType", GAME_STDCALL(SessionMessage68_MatchesType)},
-    {0x7658C0, "auto_network", "SessionMessage68_Destroy", GAME_MEMBER(SessionMessage68_Destroy)},
-    {0x765940, "auto_network", "SessionMessage_MANAGE_DIALOGS_Construct", GAME_MEMBER(SessionMessage_MANAGE_DIALOGS_Construct)},
-    {0x765A20, "auto_network", "SessionMessage84_Construct", GAME_MEMBER(SessionMessage84_Construct)},
-    {0x765A90, "auto_network", "SessionMessage84_MatchesType", GAME_STDCALL(SessionMessage84_MatchesType)},
-    {0x765AB0, "auto_network", "SessionMessage84_Write", GAME_MEMBER(SessionMessage84_Write)},
-    {0x765B10, "auto_network", "SessionMessage84_Read", GAME_MEMBER(SessionMessage84_Read)},
-    {0x765B70, "auto_network", "SessionMessage84_Destroy", GAME_MEMBER(SessionMessage84_Destroy)},
-    {0x765BD0, "auto_network", "SessionMessage33_Construct", GAME_MEMBER(SessionMessage33_Construct)},
+    {EXE_ROW(fn::network::SessionMessage67_MatchesType), "auto_network", "SessionMessage67_MatchesType", GAME_STDCALL(SessionMessage67_MatchesType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage67_Destroy), "auto_network", "SessionMessage67_Destroy", GAME_MEMBER(SessionMessage67_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage68_Construct), "auto_network", "SessionMessage68_Construct", GAME_MEMBER(SessionMessage68_Construct)},
+    {EXE_ROW(fn::network::SessionMessage68_MatchesType), "auto_network", "SessionMessage68_MatchesType", GAME_STDCALL(SessionMessage68_MatchesType)},
+    {EXE_ROW(fn::mission::messageModifierEnd), "auto_network", "SessionMessage68_Destroy", GAME_MEMBER(SessionMessage68_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage_MANAGE_DIALOGS_Construct), "auto_network", "SessionMessage_MANAGE_DIALOGS_Construct", GAME_MEMBER(SessionMessage_MANAGE_DIALOGS_Construct)},
+    {EXE_ROW(fn::network::SessionMessage84_Construct), "auto_network", "SessionMessage84_Construct", GAME_MEMBER(SessionMessage84_Construct)},
+    {EXE_ROW(fn::network::SessionMessage84_MatchesType), "auto_network", "SessionMessage84_MatchesType", GAME_STDCALL(SessionMessage84_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage84_Write), "auto_network", "SessionMessage84_Write", GAME_MEMBER(SessionMessage84_Write)},
+    {EXE_ROW(fn::network::SessionMessage84_Read), "auto_network", "SessionMessage84_Read", GAME_MEMBER(SessionMessage84_Read)},
+    {EXE_ROW(fn::network::BSP_SessionMessage84_Destroy), "auto_network", "SessionMessage84_Destroy", GAME_MEMBER(SessionMessage84_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage33_Construct), "auto_network", "SessionMessage33_Construct", GAME_MEMBER(SessionMessage33_Construct)},
 };
 extern "C" const x32::Fn k3a_007657D0 = GAME_MEMBER(SessionMessage67_Destroy); extern "C" void k3_007657D0(x32::Cpu& c) { k3a_007657D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00765B70 = GAME_MEMBER(SessionMessage84_Destroy); extern "C" void k3_00765B70(x32::Cpu& c) { k3a_00765B70(c); }   // K3 direct target

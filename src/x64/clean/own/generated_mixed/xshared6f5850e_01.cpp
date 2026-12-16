@@ -125,7 +125,7 @@ s32 Dummy2D_GetName(Dummy2D* self) {
         value_14 = self->field_160;
     }
     if (value_14 != 0) return value_14;
-    return 0xe19ab4;
+    return s32(game::exe::var::data::data_E19AB4);
 }
 
 // ---- functions whose arguments come in registers
@@ -135,18 +135,18 @@ void enter_6F5870(Cpu& c) { enterPrivate(c, 1, [&] { return function_6F5870(inco
 void enter_6F5880(Cpu& c) { enterPrivate(c, 1, [&] { return function_6F5880(incoming<CommandBuilding*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x6F5850, "auto_mixed", "function_6F5850", enter_6F5850},
-    {0x6F5860, "auto_mixed", "function_6F5860", enter_6F5860},
-    {0x6F5870, "auto_mixed", "function_6F5870", enter_6F5870},
-    {0x6F5880, "auto_mixed", "function_6F5880", enter_6F5880},
-    {0x6F58D0, "auto_mixed", "land_fort_constant_million", GAME_STDCALL(land_fort_constant_million)},
-    {0x6F9AB0, "auto_mixed", "function_6F9AB0", GAME_STDCALL(function_6F9AB0)},
-    {0x6FAC20, "auto_mixed", "TypeId_GetCounterSingleton", GAME_STDCALL(TypeId_GetCounterSingleton)},
-    {0x6FB9F0, "auto_mixed", "UnitDebugInspector_Destruct", GAME_MEMBER(UnitDebugInspector_Destruct)},
-    {0x6FBBC0, "auto_mixed", "UnitDebugInspector_FrameCallback", GAME_MEMBER(UnitDebugInspector_FrameCallback)},
-    {0x6FBC10, "auto_mixed", "Vt00CF88F8_Destruct", GAME_MEMBER(Vt00CF88F8_Destruct)},
-    {0x6FE8B0, "auto_mixed", "Dummy2D_Destruct", GAME_MEMBER(Dummy2D_Destruct)},
-    {0x6FEB00, "auto_mixed", "Dummy2D_GetName", GAME_MEMBER(Dummy2D_GetName)},
+    {s32(game::exe::fn::shared::fn_6F5850), "auto_mixed", "function_6F5850", enter_6F5850},
+    {s32(game::exe::fn::shared::fn_6F5860), "auto_mixed", "function_6F5860", enter_6F5860},
+    {s32(game::exe::fn::shared::fn_6F5870), "auto_mixed", "function_6F5870", enter_6F5870},
+    {s32(game::exe::fn::shared::fn_6F5880), "auto_mixed", "function_6F5880", enter_6F5880},
+    {EXE_ROW(fn::mixed::land_fort_constant_million), "auto_mixed", "land_fort_constant_million", GAME_STDCALL(land_fort_constant_million)},
+    {EXE_ROW(fn::mixed::function_6F9AB0), "auto_mixed", "function_6F9AB0", GAME_STDCALL(function_6F9AB0)},
+    {EXE_ROW(fn::scene::typeCounter), "auto_mixed", "TypeId_GetCounterSingleton", GAME_STDCALL(TypeId_GetCounterSingleton)},
+    {EXE_ROW(fn::other::BSP_UnitDebugInspector_Destruct), "auto_mixed", "UnitDebugInspector_Destruct", GAME_MEMBER(UnitDebugInspector_Destruct)},
+    {EXE_ROW(fn::mixed::UnitDebugInspector_FrameCallback), "auto_mixed", "UnitDebugInspector_FrameCallback", GAME_MEMBER(UnitDebugInspector_FrameCallback)},
+    {EXE_ROW(fn::mixed::Vt00CF88F8_Destruct), "auto_mixed", "Vt00CF88F8_Destruct", GAME_MEMBER(Vt00CF88F8_Destruct)},
+    {EXE_ROW(fn::other::BSP_Dummy2D_Destruct), "auto_mixed", "Dummy2D_Destruct", GAME_MEMBER(Dummy2D_Destruct)},
+    {EXE_ROW(fn::mixed::Dummy2D_GetName), "auto_mixed", "Dummy2D_GetName", GAME_MEMBER(Dummy2D_GetName)},
 };
 extern "C" const x32::Fn k3a_006FAC20 = GAME_STDCALL(TypeId_GetCounterSingleton); extern "C" void k3_006FAC20(x32::Cpu& c) { k3a_006FAC20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FB9F0 = GAME_MEMBER(UnitDebugInspector_Destruct); extern "C" void k3_006FB9F0(x32::Cpu& c) { k3a_006FB9F0(c); }   // K3 direct target

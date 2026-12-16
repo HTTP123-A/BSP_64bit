@@ -4,8 +4,8 @@
 #include "xshipsc32860_lc2_types.h"
 
 namespace game::xshipsc32860_lc2 {
-inline Ref<Ref<Object_1>>& g_109EA00 = global<Ref<Ref<Object_1>>>(0x109EA00);
-inline s32& g_109EA04 = global<s32>(0x109EA04);
+inline Ref<Ref<Object_1>>& g_109EA00 = global<Ref<Ref<Object_1>>>(game::exe::var::data::data_109EA00);
+inline s32& g_109EA04 = global<s32>(game::exe::var::data::data_109EA04);
 namespace exe {
 
 }

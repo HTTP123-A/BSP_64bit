@@ -9,7 +9,7 @@ void function_CD76F0() {
     if (g_F8C138 != 0) return;
     g_F8C138 = 1;
     g_F8C180 = kText_cGuiClipBox;
-    exe::GuiElement_TypeIdInit(0xF8BC88u);
+    exe::GuiElement_TypeIdInit(game::exe::var::menu::nameBaseClassValue);
     auto* typeId = g_F8BC8C.get();
     g_F8C178 = g_F8BC88;
     g_F8C17C.address = addressOf(typeId);
@@ -21,13 +21,13 @@ void function_CD76F0() {
 
 // CD7740
 s32 function_CD7740() {
-    exe::GuiFrameBoxPool_Construct(0xF8C188u);
+    exe::GuiFrameBoxPool_Construct(game::exe::var::data::data_F8C188);
     return exe::function_BF6FF5(kFunction_CE0B40);
 }
 
 x32::Rep rows[] = {
-    {0xCD76F0, "lanec_shared", "function_CD76F0", GAME_STDCALL(function_CD76F0)},
-    {0xCD7740, "lanec_shared", "function_CD7740", GAME_STDCALL(function_CD7740)},
+    {EXE_ROW(fn::shared::function_CD76F0), "lanec_shared", "function_CD76F0", GAME_STDCALL(function_CD76F0)},
+    {EXE_ROW(fn::shared::function_CD7740), "lanec_shared", "function_CD7740", GAME_STDCALL(function_CD7740)},
 };
 const bool installed = install(rows);
 }  // namespace

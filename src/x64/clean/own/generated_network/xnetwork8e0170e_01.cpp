@@ -236,18 +236,18 @@ void function_8E0DA0(s32 value, u32, Object_22* object, s32 arg3, s32 arg4) {
 }
 
 x32::Rep rows[] = {
-    {0x8E0170, "auto_network", "SessionMessage55_Construct", GAME_MEMBER(SessionMessage55_Construct)},
-    {0x8E0320, "auto_network", "SessionMessage55_MatchesType", GAME_MEMBER(SessionMessage55_MatchesType)},
-    {0x8E0350, "auto_network", "SessionMessage55_ResolveReceivedHandles", GAME_MEMBER(SessionMessage55_ResolveReceivedHandles)},
-    {0x8E0600, "auto_network", "SessionMessage55_Write", GAME_MEMBER(SessionMessage55_Write)},
-    {0x8E07D0, "auto_network", "function_8E07D0", GAME_CDECL(function_8E07D0)},
-    {0x8E0860, "auto_network", "function_8E0860", GAME_CDECL(function_8E0860)},
-    {0x8E08F0, "auto_network", "SessionMessage55Entry_Construct", GAME_MEMBER(SessionMessage55Entry_Construct)},
-    {0x8E0950, "auto_network", "SessionMessage55Receive_CopyConstruct", GAME_MEMBER(SessionMessage55Receive_CopyConstruct)},
-    {0x8E09C0, "auto_network", "function_8E09C0", GAME_CDECL(function_8E09C0)},
-    {0x8E0A20, "auto_network", "function_8E0A20", GAME_CDECL(function_8E0A20)},
-    {0x8E0AA0, "auto_network", "function_8E0AA0", GAME_CDECL(function_8E0AA0)},
-    {0x8E0DA0, "auto_network", "function_8E0DA0", GAME_MEMBER(function_8E0DA0)},
+    {EXE_ROW(fn::network::BSP_SessionMessage55_Construct), "auto_network", "SessionMessage55_Construct", GAME_MEMBER(SessionMessage55_Construct)},
+    {EXE_ROW(fn::network::SessionMessage55_MatchesType), "auto_network", "SessionMessage55_MatchesType", GAME_MEMBER(SessionMessage55_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage55_ResolveReceivedHandles), "auto_network", "SessionMessage55_ResolveReceivedHandles", GAME_MEMBER(SessionMessage55_ResolveReceivedHandles)},
+    {EXE_ROW(fn::network::SessionMessage55_Write), "auto_network", "SessionMessage55_Write", GAME_MEMBER(SessionMessage55_Write)},
+    {EXE_ROW(fn::network::fn_8E07D0), "auto_network", "function_8E07D0", GAME_CDECL(function_8E07D0)},
+    {EXE_ROW(fn::network::fn_8E0860), "auto_network", "function_8E0860", GAME_CDECL(function_8E0860)},
+    {EXE_ROW(fn::network::BSP_SessionMessage55Entry_Construct), "auto_network", "SessionMessage55Entry_Construct", GAME_MEMBER(SessionMessage55Entry_Construct)},
+    {EXE_ROW(fn::network::BSP_SessionMessage55Receive_CopyConstruct), "auto_network", "SessionMessage55Receive_CopyConstruct", GAME_MEMBER(SessionMessage55Receive_CopyConstruct)},
+    {EXE_ROW(fn::network::fn_8E09C0), "auto_network", "function_8E09C0", GAME_CDECL(function_8E09C0)},
+    {EXE_ROW(fn::network::fn_8E0A20), "auto_network", "function_8E0A20", GAME_CDECL(function_8E0A20)},
+    {EXE_ROW(fn::network::function_8E0AA0), "auto_network", "function_8E0AA0", GAME_CDECL(function_8E0AA0)},
+    {EXE_ROW(fn::network::fn_8E0DA0), "auto_network", "function_8E0DA0", GAME_MEMBER(function_8E0DA0)},
 };
 extern "C" const x32::Fn k3a_008E0170 = GAME_MEMBER(SessionMessage55_Construct); extern "C" void k3_008E0170(x32::Cpu& c) { k3a_008E0170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E07D0 = GAME_CDECL(function_8E07D0); extern "C" void k3_008E07D0(x32::Cpu& c) { k3a_008E07D0(c); }   // K3 direct target

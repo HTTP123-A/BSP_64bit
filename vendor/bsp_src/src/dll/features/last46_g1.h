@@ -24,9 +24,9 @@ __declspec(safebuffers) u32 __fastcall l46_414db0_dirty(u32 self) {   // no /GS 
     u32 src = self + 0x74;
     if (const u32 p = M<u32>(self + 0x3C)) {                    // 414DBF
         if (!M<u8>(p + 0xC8)) l46_414db0_dirty(p);              // 414DC6: parent first (direct, same chain; its clean test inlined)
-        src = l46::ExeThis<u32>(0x413920, self + 0x74, A(tmp), M<u32>(self + 0x3C) + 0xCC);   // 414DCB re-reads the parent
+        src = l46::ExeThis<u32>(int(::game::exe::fn::ship::multiplied), self + 0x74, A(tmp), M<u32>(self + 0x3C) + 0xCC);   // 414DCB re-reads the parent
     }
-    const u32 r = l46::ExeThis<u32>(0x4134F0, self + 0xCC, src);  // Matrix_Copy4x4X87(src) -> this
+    const u32 r = l46::ExeThis<u32>(int(::game::exe::fn::other::BSP_Matrix_Copy4x4X87), self + 0xCC, src);  // Matrix_Copy4x4X87(src) -> this
     M<u8>(self + 0xC8) = 1;
     M<u8>(self + 0x10C) = 0;
     return r;
@@ -91,7 +91,7 @@ u32 __fastcall l46_b200b0(u32 self) { return M<u32>(self + 0x1B48); }   // D3D9R
 
 // AF0990 GraphicsSingleton_00f8c278_Get(): the object once it exists; the first call (creation under the lifetime manager's lock) runs the exe code
 u32 __cdecl l46_af0990() {
-    if (const u32 g = M<u32>(0xF8C278)) return g;
+    if (const u32 g = M<u32>(int(::game::exe::var::data::data_F8C278))) return g;
     ++l46_fallback[l46::L46_AF0990];
     return l46::OldCdecl<u32>(l46::L46_AF0990);
 }
@@ -104,12 +104,12 @@ u32 __fastcall l46_b73c60(u32 self, u32, u32 sec) {
     if (M<int>(self + 0x58) == cap) {
         int n = cap + cap;
         if (n <= 4) n = 4;                                      // B73C6E jg: signed
-        l46::ExeThis<void>(0xB72E10, v, n);                     // MeshSectionPointers_Reserve
+        l46::ExeThis<void>(int(::game::exe::fn::sectionArray::reserve), v, n);                     // MeshSectionPointers_Reserve
     }
     const u32 p = M<u32>(v) + M<u32>(v + 4) * 4;
     if (p) M<u32>(p) = sec;
     M<u32>(v + 4) += 1;
-    return l46::ExeStd<u32>(M<u32>(0xCE221C), sec + 4);
+    return l46::ExeStd<u32>(M<u32>(int(::game::exe::var::imports::interlockedIncrement)), sec + 4);
 }
 
 // ---- mode 2 checks: run the exe code once, compare what the body would have done

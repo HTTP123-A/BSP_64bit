@@ -25,7 +25,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
     }
     if (self->view == 3 && exe::MoviePlayer_IsPlaying(g_E18D48) && exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 75)) {
         exe::MoviePlayer_Stop(g_E18D48);
-        exe::NativeString_Assign(advance(&string, 8), 0xE18D78u);
+        exe::NativeString_Assign(advance(&string, 8), game::exe::var::data::emptyText);
         exe::SoundStream_Start(g_E198AC->soundStream_50, advance(&string, 8));
         advance(&string, 8)->destroy();
         exe::SoundStream_RequestFadeIn(g_E198AC->soundStream_50);
@@ -65,7 +65,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
             at<s32>(&string, 8) = addressOf(inst);
             auto* result4 = callVirtual<Object_18*>(inst, 10 /* GetCurrentNodeName */);
             s32 value_42 = result4->field_4;
-            if (value_42 == 0) value_42 = 0xe18d78;
+            if (value_42 == 0) value_42 = game::exe::var::data::emptyText;
             const s32 result = exe::function_BF8417(value_42);
             auto* child_42 = object2->field_4.get();
             const s32 value4 = result * 44;
@@ -271,7 +271,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
             exe::NativeString_Assign(advance(&string, 28), kText_globals_scroll_menu);
             exe::NativeString_Assign(advance(&string, 16), kText_globals_navigate);
             exe::NativeString_Assign(&string, kText_globals_3dview);
-            exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
             auto* mainMenuCommandBar = g_E1930C.get();
             exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, 0, advance(&string, 8), 0, -89, &string, 1, -77, advance(&string, 16), 1, -78, advance(&string, 28), 1, -93, advance(&string, 36), 2);
             advance(&string, 8)->destroy();
@@ -301,10 +301,10 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
                     exe::TacticalLibraryScreen_ShowOrderOfBattlePage(self, 1);
                     break;
                 }
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(advance(&string, 8), kText_globals_back);
                 exe::NativeString_Assign(advance(&string, 16), kText_globals_navigate);
-                exe::NativeString_Assign(advance(&string, 28), 0xce3a0c);
+                exe::NativeString_Assign(advance(&string, 28), s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(advance(&string, 36), kText_globals_continue);
                 auto* mainMenuCommandBar2 = g_E1930C.get();
                 exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar2, -94, advance(&string, 36), 0, 0, advance(&string, 28), 1, -77, advance(&string, 16), 1, -93, advance(&string, 8), 2, 0, &string, 1);
@@ -341,7 +341,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
                 }
                 auto* result8 = callVirtual<Object_23*>(exe::function_A9CA00(self->listbox), 10);
                 s32 value_47 = result8->field_4;
-                if (value_47 == 0) value_47 = 0xe18d78;
+                if (value_47 == 0) value_47 = game::exe::var::data::emptyText;
                 exe::TacticalLibraryScreen_SelectOrderOfBattleSide(self, exe::function_BF8417(value_47));
                 exe::NativeString_Assign(&string, kText_globals_back);
                 exe::NativeString_Assign(advance(&string, 8), kText_globals_3dview);
@@ -397,7 +397,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
 void enter_5162B0(Cpu& c) { enterPrivate(c, 1, [&] { return TacticalLibraryScreen_Update(incoming<TacticalLibraryScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x5162B0, "auto_menu", "TacticalLibraryScreen_Update", enter_5162B0},
+    {s32(game::exe::fn::other::BSP_TacticalLibraryScreen_Update), "auto_menu", "TacticalLibraryScreen_Update", enter_5162B0},
 };
 const bool installed = install(rows);
 }  // namespace

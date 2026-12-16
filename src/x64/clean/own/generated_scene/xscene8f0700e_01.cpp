@@ -51,17 +51,17 @@ SceneProperty* SceneProperty_AssignValueFrom(SceneProperty* self, Object_4* actu
 // 8F0800
 // to polish: 2 places without a name
 CString* skip_native_scene_group(SceneTokenizer* sceneTokenizer) {
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer, 0xce4d38);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer, s32(game::exe::var::rdata::rdata_CE4D38));
     s32 value = 1;
     Object_7* object{};
     Object_7* object2{};
     Object_7* object3{};
     for (;;) {
-        auto* stricmp = exe::stricmp(exe::SceneTokenizer_ReadToken(sceneTokenizer), 0xce4cd4);
+        auto* stricmp = exe::stricmp(exe::SceneTokenizer_ReadToken(sceneTokenizer), s32(game::exe::var::rdata::rdata_CE4CD4));
         if (!stricmp) {
             --value;
         }
-        else if (!exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), 0xce55bc)) {
+        else if (!exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), s32(game::exe::var::rdata::rdata_CE55BC))) {
             exe::SceneTokenizer_ConsumeToken(sceneTokenizer);
             bool leave = false;
             for (;;) {
@@ -82,13 +82,13 @@ CString* skip_native_scene_group(SceneTokenizer* sceneTokenizer) {
                     leave = true;
                     break;
                 }
-                if (!exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), 0xce5698)) break;
+                if (!exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), s32(game::exe::var::rdata::rdata_CE5698))) break;
                 exe::SceneTokenizer_ReadToken(sceneTokenizer);
             }
             if (!leave) stricmp = exe::SceneTokenizer_ConsumeToken(sceneTokenizer);
         }
         else {
-            stricmp = exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), 0xce4d38);
+            stricmp = exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), s32(game::exe::var::rdata::rdata_CE4D38));
             if (!stricmp) {
                 stricmp = exe::SceneTokenizer_ConsumeToken(sceneTokenizer);
                 ++value;
@@ -120,7 +120,7 @@ s32 SceneEnumTable_FindNameByValue(SceneEnumTable* self, s32 arg1) {
     }
     const s32 value_4 = child_0->field_4;
     if (value_4 != 0) return value_4;
-    return 0xf89450;
+    return s32(game::exe::var::data::emptyPropertyName);
 }
 
 // 8F0D80
@@ -138,7 +138,7 @@ s32 SceneEnumDecl_FindNameByValue(SceneEnumDecl* self, s32 arg1) {
     }
     const s32 value_4 = child_4->field_4;
     if (value_4 != 0) return value_4;
-    return 0xf89450;
+    return s32(game::exe::var::data::emptyPropertyName);
 }
 
 // 8F0DF0
@@ -148,7 +148,7 @@ s32 SceneProperty_GetStringValue(SceneProperty* self) {
     if (type == 4) return exe::SceneEnumDecl_FindNameByValue(self->sceneEnumDecl_28, self->field_C.field_0);
     const s32 enumDeclaration = self->enumDeclaration;
     if (enumDeclaration != 0) return enumDeclaration;
-    return 0xce3a0c;
+    return s32(game::exe::var::strings::empty);
 }
 
 // 8F1790
@@ -182,7 +182,7 @@ void EnumTable_InsertOrReplaceCEnum(EnumTable* self, String* string, String* str
         node->field_8.address = local.field_4.address;
         return;
     }
-    auto* allocate14h = exe::EnumNodePool_Allocate14h(0xE175E8u);
+    auto* allocate14h = exe::EnumNodePool_Allocate14h(game::exe::var::enumTableNodePool::object);
     if (!allocate14h) {
         allocate14h = nullptr;
     }
@@ -247,7 +247,7 @@ String* ScenePropertyBag_Find(ScenePropertyBag* self, String* name) {
     String string{};
     if (strchr != 0) {
         Object_23* object = pointer<Object_23>(strchr - s32(addressOf(child_0)));
-        std::memcpy(pointer<void>(0xF89658u), child_0, addressOf(object));
+        std::memcpy(pointer<void>(game::exe::var::data::data_F89658), child_0, addressOf(object));
         object->field_F89658 = 0;
         exe::NativeString_Assign(&string, &g_F89658);
         auto* borrowedKeyNode = exe::PropertyMap_FindBorrowedKeyNode(&self->field_4, &string, &local);
@@ -342,7 +342,7 @@ void EnumSymbolMap_InsertWord(EnumSymbolMap* self, String* string, String* strin
         node->field_8.address = local.field_4.address;
         return;
     }
-    auto* allocate14h = exe::EnumNodePool_Allocate14h(0xE17578u);
+    auto* allocate14h = exe::EnumNodePool_Allocate14h(game::exe::var::enumSymbolNodePool::object);
     if (!allocate14h) {
         allocate14h = nullptr;
     }
@@ -373,7 +373,7 @@ void PropertyMap_InsertOrReplaceNode_Provisional(PropertyMap* self, String* stri
         at<s32>(borrowedKeyNode, 8) = local.field_4.address;
         return;
     }
-    auto* allocate14h = exe::EnumNodePool_Allocate14h(0xE175B0u);
+    auto* allocate14h = exe::EnumNodePool_Allocate14h(game::exe::var::data::data_E175B0);
     if (!allocate14h) {
         allocate14h = nullptr;
     }
@@ -390,18 +390,18 @@ void PropertyMap_InsertOrReplaceNode_Provisional(PropertyMap* self, String* stri
 }
 
 x32::Rep rows[] = {
-    {0x8F0700, "auto_scene", "SceneProperty_AssignValueFrom", GAME_MEMBER(SceneProperty_AssignValueFrom)},
-    {0x8F0800, "auto_scene", "skip_native_scene_group", GAME_STDCALL(skip_native_scene_group)},
-    {0x8F0B00, "auto_scene", "SceneEnumTable_FindNameByValue", GAME_MEMBER(SceneEnumTable_FindNameByValue)},
-    {0x8F0D80, "auto_scene", "SceneEnumDecl_FindNameByValue", GAME_MEMBER(SceneEnumDecl_FindNameByValue)},
-    {0x8F0DF0, "auto_scene", "SceneProperty_GetStringValue", GAME_MEMBER(SceneProperty_GetStringValue)},
-    {0x8F1790, "auto_scene", "function_8F1790", GAME_REGISTERS(function_8F1790)},
-    {0x8F17E0, "auto_scene", "EnumTable_InsertOrReplaceCEnum", GAME_MEMBER(EnumTable_InsertOrReplaceCEnum)},
-    {0x8F18B0, "auto_scene", "PropertyMap_RenameKey", GAME_MEMBER(PropertyMap_RenameKey)},
-    {0x8F2260, "auto_scene", "ScenePropertyBag_Find", GAME_MEMBER(ScenePropertyBag_Find)},
-    {0x8F23E0, "auto_scene", "ScenePropertyBag_AssignExistingFrom", GAME_MEMBER(ScenePropertyBag_AssignExistingFrom)},
-    {0x8F2850, "auto_scene", "EnumSymbolMap_InsertWord", GAME_MEMBER(EnumSymbolMap_InsertWord)},
-    {0x8F28F0, "auto_scene", "PropertyMap_InsertOrReplaceNode_Provisional", GAME_MEMBER(PropertyMap_InsertOrReplaceNode_Provisional)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_AssignValueFrom), "auto_scene", "SceneProperty_AssignValueFrom", GAME_MEMBER(SceneProperty_AssignValueFrom)},
+    {EXE_ROW(fn::scene::skip_native_scene_group), "auto_scene", "skip_native_scene_group", GAME_STDCALL(skip_native_scene_group)},
+    {EXE_ROW(fn::scene::SceneEnumTable_FindNameByValue), "auto_scene", "SceneEnumTable_FindNameByValue", GAME_MEMBER(SceneEnumTable_FindNameByValue)},
+    {EXE_ROW(fn::other::BSP_SceneEnumDecl_FindNameByValue), "auto_scene", "SceneEnumDecl_FindNameByValue", GAME_MEMBER(SceneEnumDecl_FindNameByValue)},
+    {EXE_ROW(fn::sceneProperty::getStringValue), "auto_scene", "SceneProperty_GetStringValue", GAME_MEMBER(SceneProperty_GetStringValue)},
+    {EXE_ROW(fn::scene::function_8F1790), "auto_scene", "function_8F1790", GAME_REGISTERS(function_8F1790)},
+    {EXE_ROW(fn::other::BSP_EnumTable_InsertOrReplaceCEnum), "auto_scene", "EnumTable_InsertOrReplaceCEnum", GAME_MEMBER(EnumTable_InsertOrReplaceCEnum)},
+    {EXE_ROW(fn::other::BSP_PropertyMap_RenameKey), "auto_scene", "PropertyMap_RenameKey", GAME_MEMBER(PropertyMap_RenameKey)},
+    {EXE_ROW(fn::scenePropertyBag::find), "auto_scene", "ScenePropertyBag_Find", GAME_MEMBER(ScenePropertyBag_Find)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyBag_AssignExistingFrom), "auto_scene", "ScenePropertyBag_AssignExistingFrom", GAME_MEMBER(ScenePropertyBag_AssignExistingFrom)},
+    {EXE_ROW(fn::other::BSP_EnumSymbolMap_InsertWord), "auto_scene", "EnumSymbolMap_InsertWord", GAME_MEMBER(EnumSymbolMap_InsertWord)},
+    {EXE_ROW(fn::other::BSP_PropertyMap_InsertOrReplaceNode_Provisional), "auto_scene", "PropertyMap_InsertOrReplaceNode_Provisional", GAME_MEMBER(PropertyMap_InsertOrReplaceNode_Provisional)},
 };
 extern "C" const x32::Fn k3a_008F0700 = GAME_MEMBER(SceneProperty_AssignValueFrom); extern "C" void k3_008F0700(x32::Cpu& c) { k3a_008F0700(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F0D80 = GAME_MEMBER(SceneEnumDecl_FindNameByValue); extern "C" void k3_008F0D80(x32::Cpu& c) { k3a_008F0D80(c); }   // K3 direct target

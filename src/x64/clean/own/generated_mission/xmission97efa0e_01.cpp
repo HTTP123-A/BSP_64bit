@@ -36,7 +36,7 @@ void WarningManager_AddListener(WarningManager* self, WarningManager* warningMan
 }
 
 x32::Rep rows[] = {
-    {0x980C10, "auto_mission", "WarningManager_AddListener", GAME_MEMBER(WarningManager_AddListener)},
+    {EXE_ROW(fn::warningManager::addListener), "auto_mission", "WarningManager_AddListener", GAME_MEMBER(WarningManager_AddListener)},
 };
 const bool installed = install(rows);
 }  // namespace

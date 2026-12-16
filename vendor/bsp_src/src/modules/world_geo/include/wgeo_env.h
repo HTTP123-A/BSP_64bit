@@ -145,10 +145,10 @@ struct HarnessEnv {
     // double on the stack (0xBFA7B0 ceil). The harness runs the REAL exe CRT in Unicorn on the exe side and computes
     // these natively on the C++ side (compared with the ULP / relative threshold); the game DLL calls the exe CRT.
     static bool crt_native(u32 target, double in, const u32* args, int n, CallRet& r) {
-        if (target == 0xBFA910) { r.st0 = std::log(in); return true; }                 // _CIlog (ST0)
-        if (target == 0xBF7030) { r.st0 = std::sqrt(in); return true; }                // _CIsqrt (ST0)
-        if (target == 0xBF7420) { r.eax = (u32)ftol2(in); return true; }               // _ftol2 (ST0, SSE2 path)
-        if (target == 0xBFA7B0 && n == 2) {                                              // ceil(double on stack)
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bfa910) { r.st0 = std::log(in); return true; }                 // _CIlog (ST0)
+        if (target == ::game::exe::fn::libcrt::sqrt) { r.st0 = std::sqrt(in); return true; }                // _CIsqrt (ST0)
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bf7420) { r.eax = (u32)ftol2(in); return true; }               // _ftol2 (ST0, SSE2 path)
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bfa7b0 && n == 2) {                                              // ceil(double on stack)
             const uint64_t b = (uint64_t)args[0] | ((uint64_t)args[1] << 32);
             double v;
             std::memcpy(&v, &b, 8);
@@ -348,7 +348,7 @@ template <class E>
 inline u32 vfn(E& e, u32 obj, u32 off) { return e.r32(e.r32(obj) + off); }
 
 // _invalid_parameter_noinfo (checked iterators): never returns in the game; called through the exe like the original.
-constexpr u32 kInvalidParam = 0xBF6713;
+constexpr u32 kInvalidParam = ::game::exe::fn::crt::invalidParameter;
 template <class E>
 inline void invalid_param(E& e) { call_v(e, kInvalidParam, 0, {}); }
 

@@ -25,7 +25,7 @@ BotTaskRocket* BotTaskRocket_Construct(BotTaskRocket* self, s32 arg1, s32 arg2) 
 
 // 7B6CD0
 s32 BotTaskRocket_CommandClass() {
-    return 0xe08f48;
+    return s32(game::exe::var::ai::withValue3);
 }
 
 // 7B6CF0
@@ -63,7 +63,7 @@ s32 BotTaskRocket_IsStillValid(BotTaskRocket* self) {
     auto* child_404 = self->field_404.get();
     if (!child_404) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_404, 69);
-    if (result && (exe::WeaponDirector_CurrentCommand(result) == 0xe08f48 || exe::WeaponDirector_CurrentCommand(result) == 0xe08f78)) {
+    if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::withValue3 || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
         const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         const s32 value_468 = self->field_468;
         if (value_468 == 0 || resolveObject == value_468) return 1;
@@ -150,18 +150,18 @@ LegacySboString* BotTaskRocket_DebugName(BotTaskRocket* self, LegacySboString* l
 }
 
 x32::Rep rows[] = {
-    {0x7B6A40, "auto_ai", "BotTaskRocket_Construct", GAME_MEMBER(BotTaskRocket_Construct)},
-    {0x7B6CD0, "auto_ai", "BotTaskRocket_CommandClass", GAME_STDCALL(BotTaskRocket_CommandClass)},
-    {0x7B6CF0, "auto_ai", "BotTaskRocket_GetName", GAME_STDCALL(BotTaskRocket_GetName)},
-    {0x7B6EE0, "auto_ai", "StateMachine_SetCurrentState", GAME_MEMBER(StateMachine_SetCurrentState)},
-    {0x7B6F50, "auto_ai", "BotTaskRocket_SetState", GAME_MEMBER(BotTaskRocket_SetState)},
-    {0x7B6F90, "auto_ai", "BotTaskRocket_StepResult", GAME_MEMBER(BotTaskRocket_StepResult)},
-    {0x7B7200, "auto_ai", "BotTaskRocket_IsStillValid", GAME_MEMBER(BotTaskRocket_IsStillValid)},
-    {0x7B7830, "auto_ai", "bot_task_point_result", GAME_MEMBER(bot_task_point_result)},
-    {0x7B7870, "auto_ai", "PilotBot_OpportunisticRocketSetTarget", GAME_MEMBER(PilotBot_OpportunisticRocketSetTarget)},
-    {0x7B7BA0, "auto_ai", "BotTaskRocket_Stop", GAME_MEMBER(BotTaskRocket_Stop)},
-    {0x7B7E70, "auto_ai", "BotTask_BuildDebugString", GAME_CDECL(BotTask_BuildDebugString)},
-    {0x7B7F20, "auto_ai", "BotTaskRocket_DebugName", GAME_MEMBER(BotTaskRocket_DebugName)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskRocket_Construct), "auto_ai", "BotTaskRocket_Construct", GAME_MEMBER(BotTaskRocket_Construct)},
+    {EXE_ROW(fn::ai::BotTaskRocket_CommandClass), "auto_ai", "BotTaskRocket_CommandClass", GAME_STDCALL(BotTaskRocket_CommandClass)},
+    {EXE_ROW(fn::ai::BotTaskRocket_GetName), "auto_ai", "BotTaskRocket_GetName", GAME_STDCALL(BotTaskRocket_GetName)},
+    {EXE_ROW(fn::stateMachine::setCurrentState), "auto_ai", "StateMachine_SetCurrentState", GAME_MEMBER(StateMachine_SetCurrentState)},
+    {EXE_ROW(fn::ai::BotTaskRocket_SetState), "auto_ai", "BotTaskRocket_SetState", GAME_MEMBER(BotTaskRocket_SetState)},
+    {EXE_ROW(fn::ai::BotTaskRocket_StepResult), "auto_ai", "BotTaskRocket_StepResult", GAME_MEMBER(BotTaskRocket_StepResult)},
+    {EXE_ROW(fn::ai::BotTaskRocket_IsStillValid), "auto_ai", "BotTaskRocket_IsStillValid", GAME_MEMBER(BotTaskRocket_IsStillValid)},
+    {EXE_ROW(fn::ai::bot_task_point_result), "auto_ai", "bot_task_point_result", GAME_MEMBER(bot_task_point_result)},
+    {EXE_ROW(fn::weapons::BSP_PilotBot_OpportunisticRocketSetTarget), "auto_ai", "PilotBot_OpportunisticRocketSetTarget", GAME_MEMBER(PilotBot_OpportunisticRocketSetTarget)},
+    {EXE_ROW(fn::ai::BotTaskRocket_Stop), "auto_ai", "BotTaskRocket_Stop", GAME_MEMBER(BotTaskRocket_Stop)},
+    {EXE_ROW(fn::ai::BSP_BotTask_BuildDebugString), "auto_ai", "BotTask_BuildDebugString", GAME_CDECL(BotTask_BuildDebugString)},
+    {EXE_ROW(fn::ai::BotTaskRocket_DebugName), "auto_ai", "BotTaskRocket_DebugName", GAME_MEMBER(BotTaskRocket_DebugName)},
 };
 extern "C" const x32::Fn k3a_007B6A40 = GAME_MEMBER(BotTaskRocket_Construct); extern "C" void k3_007B6A40(x32::Cpu& c) { k3a_007B6A40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B6EE0 = GAME_MEMBER(StateMachine_SetCurrentState); extern "C" void k3_007B6EE0(x32::Cpu& c) { k3a_007B6EE0(c); }   // K3 direct target

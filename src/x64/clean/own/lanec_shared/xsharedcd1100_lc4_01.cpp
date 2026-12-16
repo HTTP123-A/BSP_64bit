@@ -12,16 +12,16 @@ void enter_CD1100(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = 0xF87478u;
-    enter(c, entry, 0x800C60u, 0xCD110Au);  // Mit_PoolAllocator_532_2_Construct
-    word4 = 0xCDE020u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCD1114u);
+    ecx = game::exe::var::data::data_F87478;
+    enter(c, entry, game::exe::fn::other::Mit_PoolAllocator_532_2_Construct, game::exe::fn::shared::fn_CD1100 + 0xA);  // Mit_PoolAllocator_532_2_Construct
+    word4 = game::exe::fn::shared::fn_CDE020;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CD1100 + 0x14);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCD1100, "lanec_shared", "sub_CD1100", enter_CD1100},
+    {s32(game::exe::fn::shared::fn_CD1100), "lanec_shared", "sub_CD1100", enter_CD1100},
 };
 const bool installed = install(rows);
 }  // namespace

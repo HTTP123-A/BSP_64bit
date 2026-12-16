@@ -22,13 +22,13 @@ void SoundResource_LoadEventProject_Provisional(SoundResource* self) {
     exe::function_C2DDEE(&local.field_4, 0);
     s32 value_18 = self->field_18;
     auto* child_48 = g_F8BBD8->field_48.get();
-    if (value_18 == 0) value_18 = 0xf8bbec;
+    if (value_18 == 0) value_18 = game::exe::var::data::data_F8BBEC;
     if (callVirtual<s32>(child_48, 9, {child_48, value_18, 0, &self->field_8}) == 43) {
         exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
     }
     exe::function_C2DDEE(&local, 0);
     s32 value_182 = self->field_18;
-    if (value_182 == 0) value_182 = 0xf8bbec;
+    if (value_182 == 0) value_182 = game::exe::var::data::data_F8BBEC;
     exe::function_4254B0(value_182, kText_SOUND_EVENT_s_mem_d, value_182, local.field_0 - local.field_4);
     self->field_28 = local.field_0 - local.field_4;
 }
@@ -82,11 +82,11 @@ void SoundSampleCache_RemoveByPointer(SoundSampleCache* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xA818D0, "auto_sound", "SoundSample_HasResourceWord08_Provisional", GAME_MEMBER(SoundSample_HasResourceWord08_Provisional)},
-    {0xA818E0, "auto_sound", "SoundSample_GetFmodSound", GAME_MEMBER(SoundSample_GetFmodSound)},
-    {0xA82720, "auto_sound", "SoundResource_LoadEventProject_Provisional", GAME_MEMBER(SoundResource_LoadEventProject_Provisional)},
-    {0xA82AE0, "auto_sound", "SoundSampleDescriptor_Copy", GAME_MEMBER(SoundSampleDescriptor_Copy)},
-    {0xA82B70, "auto_sound", "SoundSampleCache_RemoveByPointer", GAME_MEMBER(SoundSampleCache_RemoveByPointer)},
+    {EXE_ROW(fn::files::BSP_SoundSample_HasResourceWord08_Provisional), "auto_sound", "SoundSample_HasResourceWord08_Provisional", GAME_MEMBER(SoundSample_HasResourceWord08_Provisional)},
+    {EXE_ROW(fn::sound::SoundSample_GetFmodSound), "auto_sound", "SoundSample_GetFmodSound", GAME_MEMBER(SoundSample_GetFmodSound)},
+    {EXE_ROW(fn::sound::SoundResource_LoadEventProject_Provisional), "auto_sound", "SoundResource_LoadEventProject_Provisional", GAME_MEMBER(SoundResource_LoadEventProject_Provisional)},
+    {EXE_ROW(fn::sound::SoundSampleDescriptor_Copy), "auto_sound", "SoundSampleDescriptor_Copy", GAME_MEMBER(SoundSampleDescriptor_Copy)},
+    {EXE_ROW(fn::sound::BSP_SoundSampleCache_RemoveByPointer), "auto_sound", "SoundSampleCache_RemoveByPointer", GAME_MEMBER(SoundSampleCache_RemoveByPointer)},
 };
 extern "C" const x32::Fn k3a_00A82B70 = GAME_MEMBER(SoundSampleCache_RemoveByPointer); extern "C" void k3_00A82B70(x32::Cpu& c) { k3a_00A82B70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A818D0 = GAME_MEMBER(SoundSample_HasResourceWord08_Provisional); extern "C" void k3_00A818D0(x32::Cpu& c) { k3a_00A818D0(c); }   // K3 direct target

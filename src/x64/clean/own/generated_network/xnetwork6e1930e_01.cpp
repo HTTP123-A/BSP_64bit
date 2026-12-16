@@ -172,18 +172,18 @@ s32 SessionMessage_PLANE_TAKEOFF_IsType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6E1930, "auto_network", "SessionMessage_BOMB_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_BOMB_CREATE_CreateEntity)},
-    {0x6E38E0, "auto_network", "Session_ModeFieldIsZeroOrOne", GAME_MEMBER(Session_ModeFieldIsZeroOrOne)},
-    {0x6E3A60, "auto_network", "SessionMessage_BOMBPLATFORM_RELOAD_Construct", GAME_MEMBER(SessionMessage_BOMBPLATFORM_RELOAD_Construct)},
-    {0x6E3AA0, "auto_network", "SessionMessage_BOMBPLATFORM_RELOAD_IsType", GAME_STDCALL(SessionMessage_BOMBPLATFORM_RELOAD_IsType)},
-    {0x6E3B80, "auto_network", "SessionMessage_MULTIBOMBPLATFORM_GENERATE_IsType", GAME_STDCALL(SessionMessage_MULTIBOMBPLATFORM_GENERATE_IsType)},
-    {0x6E47E0, "auto_network", "SessionMessage_BOMBPLATFORM_FIRE_Construct", GAME_MEMBER(SessionMessage_BOMBPLATFORM_FIRE_Construct)},
-    {0x6E4870, "auto_network", "SessionMessage_BOMBPLATFORM_FIRE_IsType", GAME_STDCALL(SessionMessage_BOMBPLATFORM_FIRE_IsType)},
-    {0x6E6270, "auto_network", "Session_ModeFilterMatches", GAME_MEMBER(Session_ModeFilterMatches)},
-    {0x6EB9C0, "auto_network", "SessionMessage_VEHICLE_ADD_LAUNCHED_Construct", GAME_MEMBER(SessionMessage_VEHICLE_ADD_LAUNCHED_Construct)},
-    {0x6EBA00, "auto_network", "SessionMessage_VEHICLE_ADD_LAUNCHED_IsType", GAME_STDCALL(SessionMessage_VEHICLE_ADD_LAUNCHED_IsType)},
-    {0x6EBA90, "auto_network", "SessionMessage_PLANE_TAKEOFF_Construct", GAME_MEMBER(SessionMessage_PLANE_TAKEOFF_Construct)},
-    {0x6EBAE0, "auto_network", "SessionMessage_PLANE_TAKEOFF_IsType", GAME_STDCALL(SessionMessage_PLANE_TAKEOFF_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_BOMB_CREATE_CreateEntity), "auto_network", "SessionMessage_BOMB_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_BOMB_CREATE_CreateEntity)},
+    {EXE_ROW(fn::session::decides), "auto_network", "Session_ModeFieldIsZeroOrOne", GAME_MEMBER(Session_ModeFieldIsZeroOrOne)},
+    {EXE_ROW(fn::rack::reloadMessage), "auto_network", "SessionMessage_BOMBPLATFORM_RELOAD_Construct", GAME_MEMBER(SessionMessage_BOMBPLATFORM_RELOAD_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_BOMBPLATFORM_RELOAD_IsType), "auto_network", "SessionMessage_BOMBPLATFORM_RELOAD_IsType", GAME_STDCALL(SessionMessage_BOMBPLATFORM_RELOAD_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MULTIBOMBPLATFORM_GENERATE_IsType), "auto_network", "SessionMessage_MULTIBOMBPLATFORM_GENERATE_IsType", GAME_STDCALL(SessionMessage_MULTIBOMBPLATFORM_GENERATE_IsType)},
+    {EXE_ROW(fn::rack::fireMessage), "auto_network", "SessionMessage_BOMBPLATFORM_FIRE_Construct", GAME_MEMBER(SessionMessage_BOMBPLATFORM_FIRE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_BOMBPLATFORM_FIRE_IsType), "auto_network", "SessionMessage_BOMBPLATFORM_FIRE_IsType", GAME_STDCALL(SessionMessage_BOMBPLATFORM_FIRE_IsType)},
+    {EXE_ROW(fn::session::modeFilterMatches), "auto_network", "Session_ModeFilterMatches", GAME_MEMBER(Session_ModeFilterMatches)},
+    {EXE_ROW(fn::rack::planeAddedMessage), "auto_network", "SessionMessage_VEHICLE_ADD_LAUNCHED_Construct", GAME_MEMBER(SessionMessage_VEHICLE_ADD_LAUNCHED_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_ADD_LAUNCHED_IsType), "auto_network", "SessionMessage_VEHICLE_ADD_LAUNCHED_IsType", GAME_STDCALL(SessionMessage_VEHICLE_ADD_LAUNCHED_IsType)},
+    {EXE_ROW(fn::rack::takeOffMessage), "auto_network", "SessionMessage_PLANE_TAKEOFF_Construct", GAME_MEMBER(SessionMessage_PLANE_TAKEOFF_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_TAKEOFF_IsType), "auto_network", "SessionMessage_PLANE_TAKEOFF_IsType", GAME_STDCALL(SessionMessage_PLANE_TAKEOFF_IsType)},
 };
 extern "C" const x32::Fn k3a_006EB9C0 = GAME_MEMBER(SessionMessage_VEHICLE_ADD_LAUNCHED_Construct); extern "C" void k3_006EB9C0(x32::Cpu& c) { k3a_006EB9C0(c); }   // K3 direct target
 const bool installed = install(rows);

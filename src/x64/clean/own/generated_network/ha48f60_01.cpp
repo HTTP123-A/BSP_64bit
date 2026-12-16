@@ -33,7 +33,7 @@ void XLiveVoice_ApplyMuteListToRemoteTalkers(XLiveVoice* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA48F60, "auto_network", "XLiveVoice_ApplyMuteListToRemoteTalkers", GAME_MEMBER(XLiveVoice_ApplyMuteListToRemoteTalkers)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_ApplyMuteListToRemoteTalkers), "auto_network", "XLiveVoice_ApplyMuteListToRemoteTalkers", GAME_MEMBER(XLiveVoice_ApplyMuteListToRemoteTalkers)},
 };
 extern "C" const x32::Fn k3a_00A48F60 = GAME_MEMBER(XLiveVoice_ApplyMuteListToRemoteTalkers); extern "C" void k3_00A48F60(x32::Cpu& c) { k3a_00A48F60(c); }   // K3 direct target
 const bool installed = install(rows);

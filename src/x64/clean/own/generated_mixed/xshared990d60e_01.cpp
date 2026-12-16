@@ -17,7 +17,7 @@ void enter_990D60(Cpu& c) {
     ecx += 8;
     word4 = ecx;
     word8 = eax;
-    enter(c, entry - 8, 0xBF576Au, 0x990D6Fu);
+    enter(c, entry - 8, game::exe::fn::other::fn_BF576A, game::exe::fn::other::std_ctype_char_do_tolower_00990d60 + 0xF);
     c.esp = entry + 8; return;
 }
 
@@ -104,22 +104,22 @@ s32 LAND_GetTypeName() {
 
 // 9B33E0
 s32 Static00E08FA0_Get() {
-    return 0xe08fa0;
+    return s32(game::exe::var::ship::moveCommand);
 }
 
 x32::Rep rows[] = {
-    {0x990D60, "auto_mixed", "std_ctype_char_do_tolower", enter_990D60},
-    {0x991730, "auto_mixed", "StdCodecvt_DoOutNoConv", GAME_STDCALL(StdCodecvt_DoOutNoConv)},
-    {0x991770, "auto_mixed", "StdCodecvt_DoUnshiftNoConv", GAME_STDCALL(StdCodecvt_DoUnshiftNoConv)},
-    {0x991790, "auto_mixed", "StdCodecvt_DoLength", GAME_STDCALL(StdCodecvt_DoLength)},
-    {0x991840, "auto_mixed", "function_991840", GAME_MEMBER(function_991840)},
-    {0x992330, "auto_mixed", "StdBasicFilebuf_Imbue", GAME_MEMBER(StdBasicFilebuf_Imbue)},
-    {0x994DC0, "auto_mixed", "ContentPackageArray_Assign", GAME_MEMBER(ContentPackageArray_Assign)},
-    {0x994E10, "auto_mixed", "ContentPackageList_Destruct", GAME_MEMBER(ContentPackageList_Destruct)},
-    {0x9967C0, "auto_mixed", "function_9967C0", GAME_MEMBER(function_9967C0)},
-    {0x9AF970, "auto_mixed", "Vt00D1FDB8_Destruct", GAME_MEMBER(Vt00D1FDB8_Destruct)},
-    {0x9B33C0, "auto_mixed", "LAND_GetTypeName", GAME_STDCALL(LAND_GetTypeName)},
-    {0x9B33E0, "auto_mixed", "Static00E08FA0_Get", GAME_STDCALL(Static00E08FA0_Get)},
+    {s32(game::exe::fn::other::std_ctype_char_do_tolower_00990d60), "auto_mixed", "std_ctype_char_do_tolower", enter_990D60},
+    {EXE_ROW(fn::mixed::StdCodecvt_DoOutNoConv), "auto_mixed", "StdCodecvt_DoOutNoConv", GAME_STDCALL(StdCodecvt_DoOutNoConv)},
+    {EXE_ROW(fn::mixed::StdCodecvt_DoUnshiftNoConv), "auto_mixed", "StdCodecvt_DoUnshiftNoConv", GAME_STDCALL(StdCodecvt_DoUnshiftNoConv)},
+    {EXE_ROW(fn::mixed::StdCodecvt_DoLength), "auto_mixed", "StdCodecvt_DoLength", GAME_STDCALL(StdCodecvt_DoLength)},
+    {EXE_ROW(fn::mixed::function_991840), "auto_mixed", "function_991840", GAME_MEMBER(function_991840)},
+    {EXE_ROW(fn::mixed::StdBasicFilebuf_Imbue), "auto_mixed", "StdBasicFilebuf_Imbue", GAME_MEMBER(StdBasicFilebuf_Imbue)},
+    {EXE_ROW(fn::other::BSP_ContentPackageArray_Assign), "auto_mixed", "ContentPackageArray_Assign", GAME_MEMBER(ContentPackageArray_Assign)},
+    {EXE_ROW(fn::other::BSP_ContentPackageList_Destruct), "auto_mixed", "ContentPackageList_Destruct", GAME_MEMBER(ContentPackageList_Destruct)},
+    {EXE_ROW(fn::mixed::function_9967C0), "auto_mixed", "function_9967C0", GAME_MEMBER(function_9967C0)},
+    {EXE_ROW(fn::mixed::Vt00D1FDB8_Destruct), "auto_mixed", "Vt00D1FDB8_Destruct", GAME_MEMBER(Vt00D1FDB8_Destruct)},
+    {EXE_ROW(fn::mixed::LAND_GetTypeName), "auto_mixed", "LAND_GetTypeName", GAME_STDCALL(LAND_GetTypeName)},
+    {EXE_ROW(fn::mixed::Static00E08FA0_Get), "auto_mixed", "Static00E08FA0_Get", GAME_STDCALL(Static00E08FA0_Get)},
 };
 extern "C" const x32::Fn k3a_00994DC0 = GAME_MEMBER(ContentPackageArray_Assign); extern "C" void k3_00994DC0(x32::Cpu& c) { k3a_00994DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00994E10 = GAME_MEMBER(ContentPackageList_Destruct); extern "C" void k3_00994E10(x32::Cpu& c) { k3a_00994E10(c); }   // K3 direct target

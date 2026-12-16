@@ -69,12 +69,12 @@ bool BotTaskDepthCharge_OnHit(BotTaskDepthCharge* self, u32) {
 
 // 9A54D0
 s32 BotTaskDepthCharge_GetCommandClass() {
-    return 0xe08f38;
+    return s32(game::exe::var::ai::captureAttack);
 }
 
 // 9A54E0
 s32 BotTaskDepthCharge_Slot5C() {
-    return 0xf8a370;
+    return s32(game::exe::var::data::data_F8A370);
 }
 
 // 9A5500
@@ -103,18 +103,18 @@ bool BotStateDepthChargeTurnTo_IsAimReady(BotStateDepthChargeTurnTo* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9A5240, "auto_ai", "BotTaskDepthCharge_Construct", GAME_MEMBER(BotTaskDepthCharge_Construct)},
-    {0x9A5330, "auto_ai", "BotStateDepthChargePrepare_Arm", GAME_MEMBER(BotStateDepthChargePrepare_Arm)},
-    {0x9A5390, "auto_ai", "BotStateDepthChargeTurnTo_ShouldGiveUp", GAME_MEMBER(BotStateDepthChargeTurnTo_ShouldGiveUp)},
-    {0x9A53B0, "auto_ai", "BotStateDepthChargeGoAway_IsFinished", GAME_MEMBER(BotStateDepthChargeGoAway_IsFinished)},
-    {0x9A5420, "auto_ai", "BotTaskDepthCharge_IsAttackState", GAME_MEMBER(BotTaskDepthCharge_IsAttackState)},
-    {0x9A54B0, "auto_ai", "BotTaskDepthCharge_GetTarget", GAME_MEMBER(BotTaskDepthCharge_GetTarget)},
-    {0x9A54C0, "auto_ai", "BotTaskDepthCharge_OnHit", GAME_MEMBER(BotTaskDepthCharge_OnHit)},
-    {0x9A54D0, "auto_ai", "BotTaskDepthCharge_GetCommandClass", GAME_STDCALL(BotTaskDepthCharge_GetCommandClass)},
-    {0x9A54E0, "auto_ai", "BotTaskDepthCharge_Slot5C", GAME_STDCALL(BotTaskDepthCharge_Slot5C)},
-    {0x9A5500, "auto_ai", "BotTaskDepthCharge_GetName", GAME_STDCALL(BotTaskDepthCharge_GetName)},
-    {0x9A5600, "auto_ai", "function_9A5600", GAME_MEMBER(function_9A5600)},
-    {0x9A5610, "auto_ai", "BotStateDepthChargeTurnTo_IsAimReady", GAME_MEMBER(BotStateDepthChargeTurnTo_IsAimReady)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDepthCharge_Construct), "auto_ai", "BotTaskDepthCharge_Construct", GAME_MEMBER(BotTaskDepthCharge_Construct)},
+    {EXE_ROW(fn::other::BSP_BotStateDepthChargePrepare_Arm), "auto_ai", "BotStateDepthChargePrepare_Arm", GAME_MEMBER(BotStateDepthChargePrepare_Arm)},
+    {EXE_ROW(fn::other::BSP_BotStateDepthChargeTurnTo_ShouldGiveUp), "auto_ai", "BotStateDepthChargeTurnTo_ShouldGiveUp", GAME_MEMBER(BotStateDepthChargeTurnTo_ShouldGiveUp)},
+    {EXE_ROW(fn::other::BSP_BotStateDepthChargeGoAway_IsFinished), "auto_ai", "BotStateDepthChargeGoAway_IsFinished", GAME_MEMBER(BotStateDepthChargeGoAway_IsFinished)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDepthCharge_IsAttackState), "auto_ai", "BotTaskDepthCharge_IsAttackState", GAME_MEMBER(BotTaskDepthCharge_IsAttackState)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_GetTarget), "auto_ai", "BotTaskDepthCharge_GetTarget", GAME_MEMBER(BotTaskDepthCharge_GetTarget)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_OnHit), "auto_ai", "BotTaskDepthCharge_OnHit", GAME_MEMBER(BotTaskDepthCharge_OnHit)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_GetCommandClass), "auto_ai", "BotTaskDepthCharge_GetCommandClass", GAME_STDCALL(BotTaskDepthCharge_GetCommandClass)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_Slot5C), "auto_ai", "BotTaskDepthCharge_Slot5C", GAME_STDCALL(BotTaskDepthCharge_Slot5C)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_GetName), "auto_ai", "BotTaskDepthCharge_GetName", GAME_STDCALL(BotTaskDepthCharge_GetName)},
+    {EXE_ROW(fn::ai::function_9A5600), "auto_ai", "function_9A5600", GAME_MEMBER(function_9A5600)},
+    {EXE_ROW(fn::other::BSP_BotStateDepthChargeTurnTo_IsAimReady), "auto_ai", "BotStateDepthChargeTurnTo_IsAimReady", GAME_MEMBER(BotStateDepthChargeTurnTo_IsAimReady)},
 };
 extern "C" const x32::Fn k3a_009A5240 = GAME_MEMBER(BotTaskDepthCharge_Construct); extern "C" void k3_009A5240(x32::Cpu& c) { k3a_009A5240(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A5330 = GAME_MEMBER(BotStateDepthChargePrepare_Arm); extern "C" void k3_009A5330(x32::Cpu& c) { k3a_009A5330(c); }   // K3 direct target

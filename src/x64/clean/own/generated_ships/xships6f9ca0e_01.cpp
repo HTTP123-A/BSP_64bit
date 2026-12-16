@@ -60,12 +60,12 @@ void function_6FF6E0(DummySubmarine* self) {
 void enter_6FF6A0(Cpu& c) { enterPrivate(c, 1, [&] { return DummySubmarineClass_VSlot28_Finalise(incoming<DummySubmarineClass*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x6F9CA0, "auto_ships", "ConvexHullArrays2_Destruct", GAME_MEMBER(ConvexHullArrays2_Destruct)},
-    {0x6FBC20, "auto_ships", "OwnedPtrWithDefault_Assign", GAME_MEMBER(OwnedPtrWithDefault_Assign)},
-    {0x6FBF00, "auto_ships", "ElevatorPlatform_ReadState", GAME_MEMBER(ElevatorPlatform_ReadState)},
-    {0x6FF6A0, "auto_ships", "DummySubmarineClass_VSlot28_Finalise", enter_6FF6A0},
-    {0x6FF6D0, "auto_ships", "DummySubmarine_PlaceStepPose", GAME_MEMBER(DummySubmarine_PlaceStepPose)},
-    {0x6FF6E0, "auto_ships", "function_6FF6E0", GAME_MEMBER(function_6FF6E0)},
+    {EXE_ROW(fn::ships::BSP_ConvexHullArrays2_Destruct), "auto_ships", "ConvexHullArrays2_Destruct", GAME_MEMBER(ConvexHullArrays2_Destruct)},
+    {EXE_ROW(fn::other::BSP_OwnedPtrWithDefault_Assign_006fbc20), "auto_ships", "OwnedPtrWithDefault_Assign", GAME_MEMBER(OwnedPtrWithDefault_Assign)},
+    {EXE_ROW(fn::other::BSP_ElevatorPlatform_ReadState), "auto_ships", "ElevatorPlatform_ReadState", GAME_MEMBER(ElevatorPlatform_ReadState)},
+    {s32(game::exe::fn::ships::BSP_DummySubmarineClass_VSlot28_Finalise), "auto_ships", "DummySubmarineClass_VSlot28_Finalise", enter_6FF6A0},
+    {EXE_ROW(fn::ships::DummySubmarine_PlaceStepPose), "auto_ships", "DummySubmarine_PlaceStepPose", GAME_MEMBER(DummySubmarine_PlaceStepPose)},
+    {EXE_ROW(fn::ships::function_6FF6E0), "auto_ships", "function_6FF6E0", GAME_MEMBER(function_6FF6E0)},
 };
 extern "C" const x32::Fn k3a_006FBC20 = GAME_MEMBER(OwnedPtrWithDefault_Assign); extern "C" void k3_006FBC20(x32::Cpu& c) { k3a_006FBC20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FBF00 = GAME_MEMBER(ElevatorPlatform_ReadState); extern "C" void k3_006FBF00(x32::Cpu& c) { k3a_006FBF00(c); }   // K3 direct target

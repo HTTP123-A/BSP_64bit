@@ -4,8 +4,8 @@
 #include "xsounda781c0e_types.h"
 
 namespace game::xsounda781c0e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kTable_StreamedDialogLogicalProfileB = 0xD58E64;   // table of functions
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kTable_StreamedDialogLogicalProfileB = game::exe::var::rdata::rdata_D58E64;   // table of functions
 namespace exe {
 
 }

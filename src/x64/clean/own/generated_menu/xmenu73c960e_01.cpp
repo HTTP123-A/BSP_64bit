@@ -83,7 +83,7 @@ void Entity_SetGuiName(LargeReconPlaneUnitInstance* self, String* string, s32 ar
     auto* string3 = &self->field_15C;
     string3->assign(*string);
     auto* characters = string3->characters.get();
-    if (!characters) characters = pointer<char>(0xF87158);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_F87158);
     struct { String part; u8 rest[8]; } string2_{};
     String& string2 = string2_.part;
     at<s32>(&string2, 12) = addressOf(characters);
@@ -225,18 +225,18 @@ void MovieCameraKeyframe_SetFixedPosition(MovieCameraKeyframe* self, Vec3* to) {
 }
 
 x32::Rep rows[] = {
-    {0x73C960, "auto_menu", "LocaleTableManager_Construct", GAME_MEMBER(LocaleTableManager_Construct)},
-    {0x73C9F0, "auto_menu", "LocaleTableManager_Destroy", GAME_MEMBER(LocaleTableManager_Destroy)},
-    {0x779C60, "auto_menu", "Unit_UpdateOwnerHudState", GAME_MEMBER(Unit_UpdateOwnerHudState)},
-    {0x77D3F0, "auto_menu", "Entity_SetGuiName", GAME_MEMBER(Entity_SetGuiName)},
-    {0x78E470, "auto_menu", "function_78E470", GAME_MEMBER(function_78E470)},
-    {0x78E540, "auto_menu", "MovieKeyframe_SetEvent", GAME_MEMBER(MovieKeyframe_SetEvent)},
-    {0x78E630, "auto_menu", "MovieKeyframe_Tick", GAME_MEMBER(MovieKeyframe_Tick)},
-    {0x78FCC0, "auto_menu", "MovieCameraKeyframe_GetPosition", GAME_MEMBER(MovieCameraKeyframe_GetPosition)},
-    {0x7911E0, "auto_menu", "MovieCameraKeyframe_Step", GAME_MEMBER(MovieCameraKeyframe_Step)},
-    {0x791360, "auto_menu", "MovieKeyframe_WriteBits", GAME_MEMBER(MovieKeyframe_WriteBits)},
-    {0x793400, "auto_menu", "function_793400", GAME_MEMBER(function_793400)},
-    {0x795BD0, "auto_menu", "MovieCameraKeyframe_SetFixedPosition", GAME_MEMBER(MovieCameraKeyframe_SetFixedPosition)},
+    {EXE_ROW(fn::other::BSP_LocaleTableManager_Construct), "auto_menu", "LocaleTableManager_Construct", GAME_MEMBER(LocaleTableManager_Construct)},
+    {EXE_ROW(fn::menu::LocaleTableManager_Destroy), "auto_menu", "LocaleTableManager_Destroy", GAME_MEMBER(LocaleTableManager_Destroy)},
+    {EXE_ROW(fn::planes::updateHud), "auto_menu", "Unit_UpdateOwnerHudState", GAME_MEMBER(Unit_UpdateOwnerHudState)},
+    {EXE_ROW(fn::planes::setNameOfUnit), "auto_menu", "Entity_SetGuiName", GAME_MEMBER(Entity_SetGuiName)},
+    {EXE_ROW(fn::menu::fn_78E470), "auto_menu", "function_78E470", GAME_MEMBER(function_78E470)},
+    {EXE_ROW(fn::app::BSP_MovieKeyframe_SetEvent), "auto_menu", "MovieKeyframe_SetEvent", GAME_MEMBER(MovieKeyframe_SetEvent)},
+    {EXE_ROW(fn::app::BSP_MovieKeyframe_Tick), "auto_menu", "MovieKeyframe_Tick", GAME_MEMBER(MovieKeyframe_Tick)},
+    {EXE_ROW(fn::camera::MovieCameraKeyframe_GetPosition), "auto_menu", "MovieCameraKeyframe_GetPosition", GAME_MEMBER(MovieCameraKeyframe_GetPosition)},
+    {EXE_ROW(fn::camera::MovieCameraKeyframe_Step), "auto_menu", "MovieCameraKeyframe_Step", GAME_MEMBER(MovieCameraKeyframe_Step)},
+    {EXE_ROW(fn::app::BSP_MovieKeyframe_WriteBits), "auto_menu", "MovieKeyframe_WriteBits", GAME_MEMBER(MovieKeyframe_WriteBits)},
+    {EXE_ROW(fn::menu::fn_793400), "auto_menu", "function_793400", GAME_MEMBER(function_793400)},
+    {EXE_ROW(fn::menu::MovieCameraKeyframe_SetFixedPosition), "auto_menu", "MovieCameraKeyframe_SetFixedPosition", GAME_MEMBER(MovieCameraKeyframe_SetFixedPosition)},
 };
 extern "C" const x32::Fn k3a_0073C960 = GAME_MEMBER(LocaleTableManager_Construct); extern "C" void k3_0073C960(x32::Cpu& c) { k3a_0073C960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078E540 = GAME_MEMBER(MovieKeyframe_SetEvent); extern "C" void k3_0078E540(x32::Cpu& c) { k3a_0078E540(c); }   // K3 direct target

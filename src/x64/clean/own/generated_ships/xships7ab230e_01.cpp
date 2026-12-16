@@ -43,8 +43,8 @@ bool handle_message(MParatrooper* self, Object_5* object) {
 }
 
 x32::Rep rows[] = {
-    {0x7AB230, "auto_ships", "MParatrooper_SetLandingPos", GAME_MEMBER(MParatrooper_SetLandingPos)},
-    {0x7AB330, "auto_ships", "handle_message", GAME_MEMBER(handle_message)},
+    {EXE_ROW(fn::planes::BSP_MParatrooper_SetLandingPos), "auto_ships", "MParatrooper_SetLandingPos", GAME_MEMBER(MParatrooper_SetLandingPos)},
+    {EXE_ROW(fn::ships::handle_message), "auto_ships", "handle_message", GAME_MEMBER(handle_message)},
 };
 extern "C" const x32::Fn k3a_007AB230 = GAME_MEMBER(MParatrooper_SetLandingPos); extern "C" void k3_007AB230(x32::Cpu& c) { k3a_007AB230(c); }   // K3 direct target
 const bool installed = install(rows);

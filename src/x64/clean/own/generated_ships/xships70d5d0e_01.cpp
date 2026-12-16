@@ -186,12 +186,12 @@ Object_11* UnitPartCollisionShape_CopyConstruct(Object_11* destination, Object_1
 }
 
 x32::Rep rows[] = {
-    {0x70D5D0, "auto_ships", "ShipGroup_StationExtent", GAME_MEMBER(ShipGroup_StationExtent)},
-    {0x70E450, "auto_ships", "ShipGroup_ControllerAreaKey", GAME_MEMBER(ShipGroup_ControllerAreaKey)},
-    {0x70F720, "auto_ships", "UnitPartCollisionShape_TestSphere", GAME_MEMBER(UnitPartCollisionShape_TestSphere)},
-    {0x710AD0, "auto_ships", "UnitPartInstance_AttachSpatialNode", GAME_MEMBER(UnitPartInstance_AttachSpatialNode)},
-    {0x710B80, "auto_ships", "UnitPartInstance_DetachSpatialNode", GAME_MEMBER(UnitPartInstance_DetachSpatialNode)},
-    {0x711020, "auto_ships", "UnitPartCollisionShape_CopyConstruct", GAME_STDCALL(UnitPartCollisionShape_CopyConstruct)},
+    {EXE_ROW(fn::ships::BSP_ShipGroup_StationExtent_0070d5d0), "auto_ships", "ShipGroup_StationExtent", GAME_MEMBER(ShipGroup_StationExtent)},
+    {EXE_ROW(fn::ships::BSP_ShipGroup_ControllerAreaKey), "auto_ships", "ShipGroup_ControllerAreaKey", GAME_MEMBER(ShipGroup_ControllerAreaKey)},
+    {EXE_ROW(fn::ships::UnitPartCollisionShape_TestSphere), "auto_ships", "UnitPartCollisionShape_TestSphere", GAME_MEMBER(UnitPartCollisionShape_TestSphere)},
+    {EXE_ROW(fn::other::BSP_UnitPartInstance_AttachSpatialNode), "auto_ships", "UnitPartInstance_AttachSpatialNode", GAME_MEMBER(UnitPartInstance_AttachSpatialNode)},
+    {EXE_ROW(fn::other::BSP_UnitPartInstance_DetachSpatialNode), "auto_ships", "UnitPartInstance_DetachSpatialNode", GAME_MEMBER(UnitPartInstance_DetachSpatialNode)},
+    {EXE_ROW(fn::other::BSP_UnitPartCollisionShape_CopyConstruct), "auto_ships", "UnitPartCollisionShape_CopyConstruct", GAME_STDCALL(UnitPartCollisionShape_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_0070E450 = GAME_MEMBER(ShipGroup_ControllerAreaKey); extern "C" void k3_0070E450(x32::Cpu& c) { k3a_0070E450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00710AD0 = GAME_MEMBER(UnitPartInstance_AttachSpatialNode); extern "C" void k3_00710AD0(x32::Cpu& c) { k3a_00710AD0(c); }   // K3 direct target

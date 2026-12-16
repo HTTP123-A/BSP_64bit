@@ -150,18 +150,18 @@ void Session_ReceiveMovCamNewAddPosition(Session* self, Object_14* object, u32) 
 void enter_76D220(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ResetOnlineFlag74(incoming<s32>(c.ebx), incomingArgument<ScoreSyncMessage*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x76D220, "auto_network", "Session_ResetOnlineFlag74", enter_76D220},
-    {0x76D260, "auto_network", "Session_HostReceiveSceneTerm", GAME_STDCALL(Session_HostReceiveSceneTerm)},
-    {0x76D280, "auto_network", "Session_BroadcastMusicControlSetLevel", GAME_MEMBER(Session_BroadcastMusicControlSetLevel)},
-    {0x76D310, "auto_network", "Session_BroadcastBlackout", GAME_MEMBER(Session_BroadcastBlackout)},
-    {0x76D390, "auto_network", "Session_BroadcastMovCamHandModeTargeted", GAME_MEMBER(Session_BroadcastMovCamHandModeTargeted)},
-    {0x76D420, "auto_network", "Session_ReceiveMovCamHandModeTargeted", GAME_STDCALL(Session_ReceiveMovCamHandModeTargeted)},
-    {0x76D460, "auto_network", "Session_BroadcastMovCamRefPosModePolar", GAME_MEMBER(Session_BroadcastMovCamRefPosModePolar)},
-    {0x76D510, "auto_network", "Session_BroadcastMovCamRefPosModeRadius", GAME_MEMBER(Session_BroadcastMovCamRefPosModeRadius)},
-    {0x76D5B0, "auto_network", "Session_BroadcastMovCamPathWalkPointProperty", GAME_MEMBER(Session_BroadcastMovCamPathWalkPointProperty)},
-    {0x76D660, "auto_network", "Session_BroadcastMovCamSetDeviationFactor", GAME_MEMBER(Session_BroadcastMovCamSetDeviationFactor)},
-    {0x76D6D0, "auto_network", "Session_BroadcastMovCamNewAddPosition", GAME_MEMBER(Session_BroadcastMovCamNewAddPosition)},
-    {0x76D760, "auto_network", "Session_ReceiveMovCamNewAddPosition", GAME_MEMBER(Session_ReceiveMovCamNewAddPosition)},
+    {s32(game::exe::fn::network::BSP_Session_ResetOnlineFlag74), "auto_network", "Session_ResetOnlineFlag74", enter_76D220},
+    {EXE_ROW(fn::network::BSP_Session_HostReceiveSceneTerm), "auto_network", "Session_HostReceiveSceneTerm", GAME_STDCALL(Session_HostReceiveSceneTerm)},
+    {EXE_ROW(fn::sound::BSP_Session_BroadcastMusicControlSetLevel), "auto_network", "Session_BroadcastMusicControlSetLevel", GAME_MEMBER(Session_BroadcastMusicControlSetLevel)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastBlackout), "auto_network", "Session_BroadcastBlackout", GAME_MEMBER(Session_BroadcastBlackout)},
+    {EXE_ROW(fn::network::Session_BroadcastMovCamHandModeTargeted), "auto_network", "Session_BroadcastMovCamHandModeTargeted", GAME_MEMBER(Session_BroadcastMovCamHandModeTargeted)},
+    {EXE_ROW(fn::ai::BSP_Session_ReceiveMovCamHandModeTargeted), "auto_network", "Session_ReceiveMovCamHandModeTargeted", GAME_STDCALL(Session_ReceiveMovCamHandModeTargeted)},
+    {EXE_ROW(fn::network::Session_BroadcastMovCamRefPosModePolar), "auto_network", "Session_BroadcastMovCamRefPosModePolar", GAME_MEMBER(Session_BroadcastMovCamRefPosModePolar)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastMovCamRefPosModeRadius), "auto_network", "Session_BroadcastMovCamRefPosModeRadius", GAME_MEMBER(Session_BroadcastMovCamRefPosModeRadius)},
+    {EXE_ROW(fn::network::Session_BroadcastMovCamPathWalkPointProperty), "auto_network", "Session_BroadcastMovCamPathWalkPointProperty", GAME_MEMBER(Session_BroadcastMovCamPathWalkPointProperty)},
+    {EXE_ROW(fn::network::Session_BroadcastMovCamSetDeviationFactor), "auto_network", "Session_BroadcastMovCamSetDeviationFactor", GAME_MEMBER(Session_BroadcastMovCamSetDeviationFactor)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastMovCamNewAddPosition), "auto_network", "Session_BroadcastMovCamNewAddPosition", GAME_MEMBER(Session_BroadcastMovCamNewAddPosition)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamNewAddPosition), "auto_network", "Session_ReceiveMovCamNewAddPosition", GAME_MEMBER(Session_ReceiveMovCamNewAddPosition)},
 };
 extern "C" const x32::Fn k3a_0076D280 = GAME_MEMBER(Session_BroadcastMusicControlSetLevel); extern "C" void k3_0076D280(x32::Cpu& c) { k3a_0076D280(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D420 = GAME_STDCALL(Session_ReceiveMovCamHandModeTargeted); extern "C" void k3_0076D420(x32::Cpu& c) { k3a_0076D420(c); }   // K3 direct target

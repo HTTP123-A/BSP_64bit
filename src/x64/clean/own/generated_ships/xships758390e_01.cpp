@@ -10,7 +10,7 @@ void ShipInstance_OnHealthChangedThunk(ShipInstance* self) {
 }
 
 x32::Rep rows[] = {
-    {0x758390, "auto_ships", "ShipInstance_OnHealthChangedThunk", GAME_MEMBER(ShipInstance_OnHealthChangedThunk)},
+    {EXE_ROW(fn::ships::ShipInstance_OnHealthChangedThunk), "auto_ships", "ShipInstance_OnHealthChangedThunk", GAME_MEMBER(ShipInstance_OnHealthChangedThunk)},
 };
 const bool installed = install(rows);
 }  // namespace

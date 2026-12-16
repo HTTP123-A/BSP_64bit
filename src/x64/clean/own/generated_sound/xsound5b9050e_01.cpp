@@ -23,11 +23,11 @@ void VoiceManager_StartClip(VoiceManager* self, s32 arg1, s32 arg2, Object_3* ob
     exe::VoiceSlot_Destroy(&voiceSlot);
     if (exe::VoiceSlot_PollState(voiceSlot2) == 0) {
         auto* child_4 = local2.field_4.get();
-        const s32 value = child_4->field_4 == 0 ? 0xe1952e : child_4->field_4;
+        const s32 value = child_4->field_4 == 0 ? s32(game::exe::var::data::data_E1952E) : child_4->field_4;
         exe::function_4254B0(value, kText_Message_sound_NOT_FOUND_for_s_d, value, local2.field_8);
     }
     auto* child_42 = local2.field_4.get();
-    const s32 value2 = child_42->field_4 == 0 ? 0xe1952e : child_42->field_4;
+    const s32 value2 = child_42->field_4 == 0 ? s32(game::exe::var::data::data_E1952E) : child_42->field_4;
     exe::function_4254B0(value2, kText_Message_sound_played_for_s_d, value2, local2.field_8);
     if (voiceManager_C && call<s32>(imported(kImport_InterlockedDecrement), 0, {&voiceManager_C->field_4}) == 0) {
         callVirtual(voiceManager_C, 0);
@@ -180,8 +180,8 @@ void VoicePanel_BeginRecord(VoicePanel* self, s32 arg1, Object_3* object, float 
         callVirtual(self->field_30.get(), 13, {0});
         callVirtual(self->guiWidget_3C.get(), 13 /* SetVisible */, {0});
         callVirtual(self->guiWidget_40.get(), 13 /* SetVisible */, {0});
-        exe::GuiText_SetLocalisedCString(self->guiText_34, object, 0xce3a0c, 1);
-        exe::GuiText_SetLocalisedCString(self->guiText_38, object, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(self->guiText_34, object, s32(game::exe::var::strings::empty), 1);
+        exe::GuiText_SetLocalisedCString(self->guiText_38, object, s32(game::exe::var::strings::empty), 1);
     }
     if (exe::VoiceManager_PollScheduledPlayback(self)) {
         self->field_8C = 0.0f;
@@ -193,12 +193,12 @@ void VoicePanel_BeginRecord(VoicePanel* self, s32 arg1, Object_3* object, float 
 }
 
 x32::Rep rows[] = {
-    {0x5B9050, "auto_sound", "VoiceManager_StartClip", GAME_MEMBER(VoiceManager_StartClip)},
-    {0x5B9160, "auto_sound", "VoiceLine_Destroy", GAME_MEMBER(VoiceLine_Destroy)},
-    {0x5B9300, "auto_sound", "VoiceManager_StartScheduledRecord", GAME_MEMBER(VoiceManager_StartScheduledRecord)},
-    {0x5B93D0, "auto_sound", "VoiceManager_AdmitScheduledRecord", GAME_MEMBER(VoiceManager_AdmitScheduledRecord)},
-    {0x5B9490, "auto_sound", "VoicePanel_ResetRows", GAME_MEMBER(VoicePanel_ResetRows)},
-    {0x5B94D0, "auto_sound", "VoicePanel_BeginRecord", GAME_MEMBER(VoicePanel_BeginRecord)},
+    {EXE_ROW(fn::sound::BSP_VoiceManager_StartClip), "auto_sound", "VoiceManager_StartClip", GAME_MEMBER(VoiceManager_StartClip)},
+    {EXE_ROW(fn::sound::VoiceLine_Destroy), "auto_sound", "VoiceLine_Destroy", GAME_MEMBER(VoiceLine_Destroy)},
+    {EXE_ROW(fn::sound::BSP_VoiceManager_StartScheduledRecord), "auto_sound", "VoiceManager_StartScheduledRecord", GAME_MEMBER(VoiceManager_StartScheduledRecord)},
+    {EXE_ROW(fn::sound::BSP_VoiceManager_AdmitScheduledRecord), "auto_sound", "VoiceManager_AdmitScheduledRecord", GAME_MEMBER(VoiceManager_AdmitScheduledRecord)},
+    {EXE_ROW(fn::sound::VoicePanel_ResetRows), "auto_sound", "VoicePanel_ResetRows", GAME_MEMBER(VoicePanel_ResetRows)},
+    {EXE_ROW(fn::sound::VoicePanel_BeginRecord), "auto_sound", "VoicePanel_BeginRecord", GAME_MEMBER(VoicePanel_BeginRecord)},
 };
 extern "C" const x32::Fn k3a_005B9050 = GAME_MEMBER(VoiceManager_StartClip); extern "C" void k3_005B9050(x32::Cpu& c) { k3a_005B9050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005B9300 = GAME_MEMBER(VoiceManager_StartScheduledRecord); extern "C" void k3_005B9300(x32::Cpu& c) { k3a_005B9300(c); }   // K3 direct target

@@ -17,25 +17,25 @@ void enter_877B18(Cpu& c) {
     esi = ecx;
     if (memory<u32>(esi + 0x358) == edi) goto at877B7B;
     push(c, edi);
-    enter(c, esp, 0x876EC0u, 0x877B2Eu);  // UnitInstance_SetModelGroupState
-    eax = memory<u32>(0xE188A8u);
+    enter(c, esp, game::exe::fn::unit::setLook, game::exe::fn::shared::fn_877B18 + 0x16);  // UnitInstance_SetModelGroupState
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(eax + 0x1FE4) != 1) goto at877B7B;
     push(c, 0x56u);
     ecx = esp + 0xC;
-    enter(c, esp, 0x75B430u, 0x877B47u);  // SessionMessage_ConstructBase
+    enter(c, esp, game::exe::fn::message::construct, game::exe::fn::shared::fn_877B18 + 0x2F);  // SessionMessage_ConstructBase
     eax = 0;
     memory<u16>(esp + 0x20) = u16(u16(eax));
     memory<u8>(esp + 0x22) = u8(u8(eax));
     memory<u32>(esp + 0xC) = 1;
     memory<u8>(esp + 0x24) = u8(u8(eax));
-    memory<u32>(esp + 8) = 0xD02D6Cu;
+    memory<u32>(esp + 8) = game::exe::var::rdata::rdata_D02D6C;
     memory<u32>(esp + 0x28) = edi;
     push(c, eax);
     ecx = esp + 0xC;
     push(c, ecx);
     ecx = esi;
     memory<u32>(esp + 0x3C) = eax;
-    enter(c, esp, 0x77C7B0u, 0x877B7Bu);  // SessionOwner_BroadcastMessage
+    enter(c, esp, game::exe::fn::unit::sendToOthers, game::exe::fn::shared::fn_877B18 + 0x63);  // SessionOwner_BroadcastMessage
 at877B7B:
     ecx = memory<u32>(esp + 0x2C);
     edi = pop(c);
@@ -46,7 +46,7 @@ at877B7B:
 }
 
 x32::Rep rows[] = {
-    {0x877B18, "auto_mixed", "sub_877B18", enter_877B18},
+    {s32(game::exe::fn::shared::fn_877B18), "auto_mixed", "sub_877B18", enter_877B18},
 };
 const bool installed = install(rows);
 }  // namespace

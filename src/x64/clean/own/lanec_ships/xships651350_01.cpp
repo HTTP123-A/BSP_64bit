@@ -1,6 +1,7 @@
 // xships651350_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships651350_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xships651350 {
@@ -198,10 +199,10 @@ void enter_67B0F0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x67B040u, 0x67B0F8u);  // HudTacticalSheetScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudTacticalSheetScreen_Destruct, game::exe::fn::shared::fn_67B0F0 + 0x8);  // HudTacticalSheetScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at67B108;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x67B105u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_67B0F0 + 0x15);  // _free
 at67B108:
     eax = esi;
     esi = word4;
@@ -224,32 +225,37 @@ void HudCursorScreen_Exit() {
 }
 
 x32::Rep rows[] = {
-    {0x651350, "lanec_ships", "HudSubmarineScreen_CollectChildren", GAME_MEMBER(HudSubmarineScreen_CollectChildren)},
-    {0x656420, "lanec_ships", "SessionMessage130_ScalarDelete", GAME_MEMBER(SessionMessage130_ScalarDelete)},
-    {0x6565F0, "lanec_ships", "SessionMessage168_Write", GAME_MEMBER(SessionMessage168_Write)},
-    {0x656630, "lanec_ships", "SessionMessage168_Read", GAME_MEMBER(SessionMessage168_Read)},
-    {0x6566F0, "lanec_ships", "SessionMessage169_Write", GAME_MEMBER(SessionMessage169_Write)},
-    {0x656730, "lanec_ships", "SessionMessage169_Read", GAME_MEMBER(SessionMessage169_Read)},
-    {0x656770, "lanec_ships", "SessionMessage167_ScalarDelete", GAME_MEMBER(SessionMessage167_ScalarDelete)},
-    {0x656790, "lanec_ships", "SessionMessage168_ScalarDelete", GAME_MEMBER(SessionMessage168_ScalarDelete)},
-    {0x6567B0, "lanec_ships", "SessionMessage169_ScalarDelete", GAME_MEMBER(SessionMessage169_ScalarDelete)},
-    {0x659D40, "lanec_ships", "STL_List_BuyNode_659D40", GAME_STDCALL(STL_List_BuyNode_659D40)},
-    {0x65B090, "lanec_ships", "ObserverRef_OnObservedReleased", GAME_MEMBER(ObserverRef_OnObservedReleased)},
-    {0x664070, "lanec_ships", "STL_UninitCopy_LegacySboString", GAME_REGISTERS(STL_UninitCopy_LegacySboString)},
-    {0x6652C0, "lanec_ships", "STL_List_PushFront", GAME_MEMBER(STL_List_PushFront)},
-    {0x665EF0, "lanec_ships", "STL_List_PushBack", GAME_MEMBER(STL_List_PushBack)},
-    {0x669660, "lanec_ships", "STL_allocator_construct_669660", GAME_REGISTERS(STL_allocator_construct_669660)},
-    {0x669FF0, "lanec_ships", "STL_allocator_construct_669FF0", GAME_STDCALL(STL_allocator_construct_669FF0)},
-    {0x66B260, "lanec_ships", "STL_List_BuyNode_66B260", GAME_STDCALL(STL_List_BuyNode_66B260)},
-    {0x66B2F0, "lanec_ships", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
-    {0x67AF30, "lanec_ships", "HudTacticalSheetScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(HudTacticalSheetScreen_OnListboxSelectionChangedNoOp)},
-    {0x67AF80, "lanec_ships", "HudTacticalSheetScreen_IsSelfManaged", GAME_STDCALL(HudTacticalSheetScreen_IsSelfManaged)},
-    {0x67B0E0, "lanec_ships", "HudTacticalSheetScreen_OnListboxActivate", GAME_MEMBER(HudTacticalSheetScreen_OnListboxActivate)},
-    {0x67B0F0, "lanec_ships", "sub_67B0F0", enter_67B0F0},
-    {0x67B2A0, "lanec_ships", "HudTacticalSheetScreen_CollectChildren", GAME_MEMBER(HudTacticalSheetScreen_CollectChildren)},
-    {0x67B320, "lanec_ships", "HudCursorScreen_GetScreenId", GAME_STDCALL(HudCursorScreen_GetScreenId)},
-    {0x67B330, "lanec_ships", "HudCursorScreen_Exit", GAME_STDCALL(HudCursorScreen_Exit)},
+    {EXE_ROW(fn::ships::HudSubmarineScreen_CollectChildren), "lanec_ships", "HudSubmarineScreen_CollectChildren", GAME_MEMBER(HudSubmarineScreen_CollectChildren)},
+    {EXE_ROW(fn::ships::SessionMessage130_ScalarDelete), "lanec_ships", "SessionMessage130_ScalarDelete", GAME_MEMBER(SessionMessage130_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessage168_Write), "lanec_ships", "SessionMessage168_Write", GAME_MEMBER(SessionMessage168_Write)},
+    {EXE_ROW(fn::ships::SessionMessage168_Read), "lanec_ships", "SessionMessage168_Read", GAME_MEMBER(SessionMessage168_Read)},
+    {EXE_ROW(fn::ships::SessionMessage169_Write), "lanec_ships", "SessionMessage169_Write", GAME_MEMBER(SessionMessage169_Write)},
+    {EXE_ROW(fn::ships::SessionMessage169_Read), "lanec_ships", "SessionMessage169_Read", GAME_MEMBER(SessionMessage169_Read)},
+    {EXE_ROW(fn::ships::SessionMessage167_ScalarDelete), "lanec_ships", "SessionMessage167_ScalarDelete", GAME_MEMBER(SessionMessage167_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessage168_ScalarDelete), "lanec_ships", "SessionMessage168_ScalarDelete", GAME_MEMBER(SessionMessage168_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessage169_ScalarDelete), "lanec_ships", "SessionMessage169_ScalarDelete", GAME_MEMBER(SessionMessage169_ScalarDelete)},
+    {EXE_ROW(fn::other::STL_List_BuyNode_00659D40), "lanec_ships", "STL_List_BuyNode_659D40", GAME_STDCALL(STL_List_BuyNode_659D40)},
+    {EXE_ROW(fn::ships::ObserverRef_OnObservedReleased), "lanec_ships", "ObserverRef_OnObservedReleased", GAME_MEMBER(ObserverRef_OnObservedReleased)},
+    {EXE_ROW(fn::ships::STL_UninitCopy_LegacySboString), "lanec_ships", "STL_UninitCopy_LegacySboString", GAME_REGISTERS(STL_UninitCopy_LegacySboString)},
+    {EXE_ROW(fn::ships::STL_List_PushFront), "lanec_ships", "STL_List_PushFront", GAME_MEMBER(STL_List_PushFront)},
+    {EXE_ROW(fn::stl::listPushBack), "lanec_ships", "STL_List_PushBack", GAME_MEMBER(STL_List_PushBack)},
+    {EXE_ROW(fn::other::STL_allocator_construct_00669660), "lanec_ships", "STL_allocator_construct_669660", GAME_REGISTERS(STL_allocator_construct_669660)},
+    {EXE_ROW(fn::other::STL_allocator_construct_00669FF0), "lanec_ships", "STL_allocator_construct_669FF0", GAME_STDCALL(STL_allocator_construct_669FF0)},
+    {EXE_ROW(fn::other::STL_List_BuyNode_0066B260), "lanec_ships", "STL_List_BuyNode_66B260", GAME_STDCALL(STL_List_BuyNode_66B260)},
+    {EXE_ROW(fn::ships::STL_Tree_BuyNode), "lanec_ships", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
+    {EXE_ROW(fn::ships::HudTacticalSheetScreen_OnListboxSelectionChanged), "lanec_ships", "HudTacticalSheetScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(HudTacticalSheetScreen_OnListboxSelectionChangedNoOp)},
+    {EXE_ROW(fn::ships::HudTacticalSheetScreen_IsSelfManaged), "lanec_ships", "HudTacticalSheetScreen_IsSelfManaged", GAME_STDCALL(HudTacticalSheetScreen_IsSelfManaged)},
+    {EXE_ROW(fn::ships::HudTacticalSheetScreen_OnListboxActivate), "lanec_ships", "HudTacticalSheetScreen_OnListboxActivate", GAME_MEMBER(HudTacticalSheetScreen_OnListboxActivate)},
+    {s32(game::exe::fn::shared::fn_67B0F0), "lanec_ships", "sub_67B0F0", enter_67B0F0},
+    {EXE_ROW(fn::ships::HudTacticalSheetScreen_CollectChildren), "lanec_ships", "HudTacticalSheetScreen_CollectChildren", GAME_MEMBER(HudTacticalSheetScreen_CollectChildren)},
+    {EXE_ROW(fn::ships::HudCursorScreen_GetScreenId), "lanec_ships", "HudCursorScreen_GetScreenId", GAME_STDCALL(HudCursorScreen_GetScreenId)},
+    {EXE_ROW(fn::ships::HudCursorScreen_Exit), "lanec_ships", "HudCursorScreen_Exit", GAME_STDCALL(HudCursorScreen_Exit)},
 };
+extern "C" const x32::Fn k3a_00659D40 = GAME_STDCALL(STL_List_BuyNode_659D40); extern "C" void k3_00659D40(x32::Cpu& c) { k3a_00659D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00665EF0 = GAME_MEMBER(STL_List_PushBack); extern "C" void k3_00665EF0(x32::Cpu& c) { k3a_00665EF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00669660 = GAME_REGISTERS(STL_allocator_construct_669660); extern "C" void k3_00669660(x32::Cpu& c) { k3a_00669660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00669FF0 = GAME_STDCALL(STL_allocator_construct_669FF0); extern "C" void k3_00669FF0(x32::Cpu& c) { k3a_00669FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0066B260 = GAME_STDCALL(STL_List_BuyNode_66B260); extern "C" void k3_0066B260(x32::Cpu& c) { k3a_0066B260(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -21,7 +21,7 @@ s32 LuaBinding_LogToFile(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_LogToFile_failed));
     string.destroy();
     if (!(g_F87914 & 1)) {
-        global<u32>(0xF87914) |= 1;
+        global<u32>(game::exe::var::data::data_F87914) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87910 = 0;
@@ -43,8 +43,8 @@ s32 LuaBinding_LogToFile(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x88BBC0, "auto_script", "variant_array_walk", GAME_MEMBER(variant_array_walk)},
-    {0x88BC00, "auto_script", "LuaBinding_LogToFile", GAME_MEMBER(LuaBinding_LogToFile)},
+    {EXE_ROW(fn::other::variant_array_walk_0088bbc0), "auto_script", "variant_array_walk", GAME_MEMBER(variant_array_walk)},
+    {EXE_ROW(fn::script::LuaBinding_LogToFile), "auto_script", "LuaBinding_LogToFile", GAME_MEMBER(LuaBinding_LogToFile)},
 };
 extern "C" const x32::Fn k3a_0088BBC0 = GAME_MEMBER(variant_array_walk); extern "C" void k3_0088BBC0(x32::Cpu& c) { k3a_0088BBC0(c); }   // K3 direct target
 const bool installed = install(rows);

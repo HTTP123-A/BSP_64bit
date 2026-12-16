@@ -15,7 +15,7 @@ void enter_4EC0EA(Cpu& c) {
     const Fpu fpu{c};
     bool zero = false;
     memory<x32::Xmm>(esi + 0xBBC) = x0;
-    enter(c, esp, 0x8F2260u, 0x4EC0F6u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0xC);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC103;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC108;
@@ -24,131 +24,131 @@ at4EC103:
 at4EC108:
     ebp = memory<u32>(esp + 0x10);
     memory<u32>(esi + 0xBC0) = x0.u[0];
-    push(c, 0xCE9688u);  // "Waves"
+    push(c, game::exe::var::text::Waves);  // "Waves"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC120u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x36);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 6) goto at4EC32D;
-    push(c, 0xCE9688u);  // "Waves"
+    push(c, game::exe::var::text::Waves);  // "Waves"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC136u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x4C);  // ScenePropertyBag_Find
     edi = memory<u32>(eax + 0xC);
-    push(c, 0xCE9678u);  // "WindDirection"
+    push(c, game::exe::var::text::WindDirection);  // "WindDirection"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC145u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x5B);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC152;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC157;
 at4EC152:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC157:
-    push(c, 0xCE966Cu);  // "WindSpeed"
+    push(c, game::exe::var::text::WindSpeed);  // "WindSpeed"
     ecx = edi;
     memory<u32>(esi + 0x9DC) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC16Bu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x81);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC178;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC17D;
 at4EC178:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC17D:
-    push(c, 0xCE9660u);  // "WaveHeight"
+    push(c, game::exe::var::text::WaveHeight);  // "WaveHeight"
     ecx = edi;
     memory<u32>(esi + 0x9E0) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC191u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0xA7);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC19E;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC1A3;
 at4EC19E:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC1A3:
-    push(c, 0xCE964Cu);  // "ChoppyWavesFactor"
+    push(c, game::exe::var::text::ChoppyWavesFactor);  // "ChoppyWavesFactor"
     ecx = edi;
     goto atCE1B70;
 at4EC1B2:
-    enter(c, esp, 0x8F2260u, 0x4EC1B7u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0xCD);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC1C4;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC1C9;
 at4EC1C4:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC1C9:
-    push(c, 0xCE9640u);  // "HeightScale"
+    push(c, game::exe::var::text::HeightScale);  // "HeightScale"
     ecx = edi;
     goto atCE1B85;
 at4EC1D8:
-    enter(c, esp, 0x8F2260u, 0x4EC1DDu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0xF3);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC1EA;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC1EF;
 at4EC1EA:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC1EF:
-    push(c, 0xCE9638u);  // "Falloff"
+    push(c, game::exe::var::text::Falloff);  // "Falloff"
     ecx = edi;
     memory<u32>(esi + 0x9EC) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC203u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x119);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC210;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC215;
 at4EC210:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC215:
-    push(c, 0xCE962Cu);  // "LayerScale"
+    push(c, game::exe::var::text::LayerScale);  // "LayerScale"
     ecx = edi;
     memory<u32>(esi + 0x9BC) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC229u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x13F);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC236;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC23B;
 at4EC236:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC23B:
-    push(c, 0xCE9620u);  // "TimeScale"
+    push(c, game::exe::var::text::TimeScale);  // "TimeScale"
     ecx = edi;
     memory<u32>(esi + 0x9C0) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC24Fu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x165);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC25C;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC261;
 at4EC25C:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC261:
-    push(c, 0xCE960Cu);  // "1WaveDampeningDepth"
+    push(c, game::exe::var::text::n1WaveDampeningDepth);  // "1WaveDampeningDepth"
     ecx = edi;
     memory<u32>(esi + 0x9C4) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC275u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x18B);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC282;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC287;
 at4EC282:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC287:
-    push(c, 0xCE95F8u);  // "1WaveDampeningPower"
+    push(c, game::exe::var::text::n1WaveDampeningPower);  // "1WaveDampeningPower"
     ecx = edi;
     memory<u32>(esi + 0x9C8) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC29Bu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x1B1);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC2A8;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC2AD;
 at4EC2A8:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC2AD:
-    push(c, 0xCE95E4u);  // "1WaveDampeningScale"
+    push(c, game::exe::var::text::n1WaveDampeningScale);  // "1WaveDampeningScale"
     ecx = edi;
     memory<u32>(esi + 0x9CC) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC2C1u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x1D7);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC2CE;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC2D3;
 at4EC2CE:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC2D3:
-    push(c, 0xCE95D4u);  // "1WaveDampModel"
+    push(c, game::exe::var::text::n1WaveDampModel);  // "1WaveDampModel"
     ecx = edi;
     memory<u32>(esi + 0x9D0) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC2E7u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x1FD);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x4EC2EEu);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x204);  // SceneProperty_GetStringValue
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = esi + 0x9D4;
@@ -167,89 +167,89 @@ at4EC30F:
     push(c, 0);
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, 0x41DD40u, 0x4EC319u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4EC0EA + 0x22F);  // NativeString_Resize
     eax = memory<u32>(ebx + 4);
     if (eax == 0) goto at4EC32D;
     ecx = memory<u32>(ebx);
     push(c, ecx);
     push(c, edi);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x4EC32Au);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4EC0EA + 0x240);  // _memcpy
     esp += 0xCu;
 at4EC32D:
-    push(c, 0xCE95C8u);  // "NormalMaps"
+    push(c, game::exe::var::text::NormalMaps);  // "NormalMaps"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC339u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x24F);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 6) goto at4EC485;
-    push(c, 0xCE95C8u);  // "NormalMaps"
+    push(c, game::exe::var::text::NormalMaps);  // "NormalMaps"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC34Fu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x265);  // ScenePropertyBag_Find
     edi = memory<u32>(eax + 0xC);
-    push(c, 0xCE95B8u);  // "layer0_Scale"
+    push(c, game::exe::var::text::layer0_Scale);  // "layer0_Scale"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC35Eu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x274);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC36B;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC370;
 at4EC36B:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC370:
-    push(c, 0xCE95A4u);  // "layer0_ScrollSpeed"
+    push(c, game::exe::var::text::layer0_ScrollSpeed);  // "layer0_ScrollSpeed"
     ecx = edi;
     memory<u32>(esi + 0xBF0) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC384u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x29A);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC391;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC396;
 at4EC391:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC396:
-    push(c, 0xCE9594u);  // "layer1_Scale"
+    push(c, game::exe::var::text::layer1_Scale);  // "layer1_Scale"
     ecx = edi;
     memory<u32>(esi + 0xC00) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC3AAu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x2C0);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC3B7;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC3BC;
 at4EC3B7:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC3BC:
-    push(c, 0xCE9580u);  // "layer1_ScrollSpeed"
+    push(c, game::exe::var::text::layer1_ScrollSpeed);  // "layer1_ScrollSpeed"
     ecx = edi;
     memory<u32>(esi + 0xBF4) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC3D0u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x2E6);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC3DD;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC3E2;
 at4EC3DD:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC3E2:
-    push(c, 0xCE9570u);  // "layer2_Scale"
+    push(c, game::exe::var::text::layer2_Scale);  // "layer2_Scale"
     ecx = edi;
     memory<u32>(esi + 0xC04) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC3F6u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x30C);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC403;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC408;
 at4EC403:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC408:
-    push(c, 0xCE955Cu);  // "layer2_ScrollSpeed"
+    push(c, game::exe::var::text::layer2_ScrollSpeed);  // "layer2_ScrollSpeed"
     ecx = edi;
     memory<u32>(esi + 0xBF8) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC41Cu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x332);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC429;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC42E;
 at4EC429:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC42E:
-    push(c, 0xCE5FECu);  // "Texture"
+    push(c, game::exe::var::text::Texture);  // "Texture"
     ecx = edi;
     memory<u32>(esi + 0xC08) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC442u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x358);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x4EC449u);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x35F);  // SceneProperty_GetStringValue
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = esi + 0xC10;
@@ -267,94 +267,94 @@ at4EC467:
     push(c, 0);
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, 0x41DD40u, 0x4EC471u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4EC0EA + 0x387);  // NativeString_Resize
     eax = memory<u32>(ebx + 4);
     if (eax == 0) goto at4EC485;
     edx = memory<u32>(ebx);
     push(c, edx);
     push(c, edi);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x4EC482u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4EC0EA + 0x398);  // _memcpy
     esp += 0xCu;
 at4EC485:
-    push(c, 0xCE9554u);  // "Foam"
+    push(c, game::exe::var::text::Foam);  // "Foam"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC491u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x3A7);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 6) goto at4EC644;
     ecx = memory<u32>(esp + 0x10);
-    push(c, 0xCE9554u);  // "Foam"
-    enter(c, esp, 0x8F2260u, 0x4EC4A9u);  // ScenePropertyBag_Find
+    push(c, game::exe::var::text::Foam);  // "Foam"
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x3BF);  // ScenePropertyBag_Find
     edi = memory<u32>(eax + 0xC);
-    push(c, 0xCE954Cu);  // "UseFoam"
+    push(c, game::exe::var::text::UseFoam);  // "UseFoam"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC4B8u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x3CE);  // ScenePropertyBag_Find
     setLow(eax, memory<u8>(eax + 0xC));
-    push(c, 0xCE9540u);  // "ScrollSpeed"
+    push(c, game::exe::var::text::ScrollSpeed);  // "ScrollSpeed"
     ecx = edi;
     memory<u8>(esi + 0x99C) = u8(u8(eax));
-    enter(c, esp, 0x8F2260u, 0x4EC4CDu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x3E3);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC4DA;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC4DF;
 at4EC4DA:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC4DF:
-    push(c, 0xCE952Cu);  // "NoiseScrollSpeed"
+    push(c, game::exe::var::text::NoiseScrollSpeed);  // "NoiseScrollSpeed"
     ecx = edi;
     memory<u32>(esi + 0x990) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC4F3u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x409);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC500;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC505;
 at4EC500:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC505:
-    push(c, 0xCE9524u);  // "Height"
+    push(c, game::exe::var::text::Height);  // "Height"
     ecx = edi;
     memory<u32>(esi + 0x994) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC519u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x42F);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC526;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC52B;
 at4EC526:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC52B:
-    push(c, 0xCE9518u);  // "FadeRange"
+    push(c, game::exe::var::text::FadeRange);  // "FadeRange"
     ecx = edi;
     memory<u32>(esi + 0x9A0) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC53Fu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x455);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC54C;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC551;
 at4EC54C:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC551:
-    push(c, 0xCE60ACu);  // "Scale"
+    push(c, game::exe::var::text::Scale);  // "Scale"
     ecx = edi;
     memory<u32>(esi + 0x998) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC565u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x47B);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC572;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC577;
 at4EC572:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC577:
-    push(c, 0xCE950Cu);  // "NoiseScale"
+    push(c, game::exe::var::text::NoiseScale);  // "NoiseScale"
     ecx = edi;
     memory<u32>(esi + 0x9A4) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC58Bu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x4A1);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC598;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC59D;
 at4EC598:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC59D:
-    push(c, 0xCE5FECu);  // "Texture"
+    push(c, game::exe::var::text::Texture);  // "Texture"
     ecx = edi;
     memory<u32>(esi + 0x9A8) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC5B1u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x4C7);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x4EC5B8u);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x4CE);  // SceneProperty_GetStringValue
     ebx = eax;
     { const u32 result = u32(ebx); zero = result == 0; }
     ebp = esi + 0x9AC;
@@ -372,21 +372,21 @@ at4EC5D6:
     push(c, 0);
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, 0x41DD40u, 0x4EC5E0u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4EC0EA + 0x4F6);  // NativeString_Resize
     eax = memory<u32>(ebp + 4);
     if (eax == 0) goto at4EC5F5;
     ecx = memory<u32>(ebp);
     push(c, ecx);
     push(c, ebx);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x4EC5F2u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4EC0EA + 0x508);  // _memcpy
     esp += 0xCu;
 at4EC5F5:
-    push(c, 0xCE94FCu);  // "NoiseTexture"
+    push(c, game::exe::var::text::NoiseTexture);  // "NoiseTexture"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC601u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x517);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x4EC608u);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x51E);  // SceneProperty_GetStringValue
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = esi + 0x9B4;
@@ -404,36 +404,36 @@ at4EC626:
     push(c, 0);
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, 0x41DD40u, 0x4EC630u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4EC0EA + 0x546);  // NativeString_Resize
     eax = memory<u32>(ebx + 4);
     if (eax == 0) goto at4EC644;
     edx = memory<u32>(ebx);
     push(c, edx);
     push(c, edi);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x4EC641u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4EC0EA + 0x557);  // _memcpy
     esp += 0xCu;
 at4EC644:
     ebp = memory<u32>(esp + 0x10);
-    push(c, 0xCE94F0u);  // "Caustics"
+    push(c, game::exe::var::text::Caustics);  // "Caustics"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC654u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x56A);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC77C;
-    push(c, 0xCE94F0u);  // "Caustics"
+    push(c, game::exe::var::text::Caustics);  // "Caustics"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC668u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x57E);  // ScenePropertyBag_Find
     ebx = memory<u32>(eax + 0xC);
-    push(c, 0xCE94E0u);  // "CausticsColor"
+    push(c, game::exe::var::text::CausticsColor);  // "CausticsColor"
     ecx = ebx;
-    enter(c, esp, 0x4772C0u, 0x4EC677u);  // ScenePropertyBag_FindByCString_A
+    enter(c, esp, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, game::exe::fn::shared::fn_4EC0EA + 0x58D);  // ScenePropertyBag_FindByCString_A
     if (eax == 0) goto at4EC713;
-    push(c, 0xCE94E0u);  // "CausticsColor"
+    push(c, game::exe::var::text::CausticsColor);  // "CausticsColor"
     ecx = ebx;
-    enter(c, esp, 0x4773A0u, 0x4EC68Bu);  // ScenePropertyBag_FindByCString_B
+    enter(c, esp, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, game::exe::fn::shared::fn_4EC0EA + 0x5A1);  // ScenePropertyBag_FindByCString_B
     edi = memory<u32>(eax + 0xC);
-    push(c, 0xCE60ECu);
+    push(c, game::exe::var::rdata::rdata_CE60EC);
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC69Au);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x5B0);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC6A7;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC6AC;
@@ -441,20 +441,20 @@ at4EC6A7:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC6AC:
     ebp = esi + 0xABC;
-    push(c, 0xCE60E8u);
+    push(c, game::exe::var::rdata::rdata_CE60E8);
     ecx = edi;
     memory<u32>(ebp) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC6C3u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x5D9);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC6D0;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC6D5;
 at4EC6D0:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC6D5:
-    push(c, 0xCE60E4u);
+    push(c, game::exe::var::rdata::rdata_CE60E4);
     ecx = edi;
     memory<u32>(esi + 0xAC0) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC6E9u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x5FF);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC6F6;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC6FB;
@@ -462,17 +462,17 @@ at4EC6F6:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC6FB:
     memory<u32>(esi + 0xAC4) = x0.u[0];
-    if (memory<u8>(0xF88A0Cu) == 0) goto at4EC713;
+    if (memory<u8>(game::exe::var::data::sceneOption1) == 0) goto at4EC713;
     ecx = ebp;
-    enter(c, esp, 0x4E5C00u, 0x4EC713u);  // Color_LinearizeRgbGamma22
+    enter(c, esp, game::exe::fn::render::BSP_Color_LinearizeRgbGamma22, game::exe::fn::shared::fn_4EC0EA + 0x629);  // Color_LinearizeRgbGamma22
 at4EC713:
-    push(c, 0xCE94D0u);  // "CausticsScale"
+    push(c, game::exe::var::text::CausticsScale);  // "CausticsScale"
     ecx = ebx;
-    enter(c, esp, 0x8F2260u, 0x4EC71Fu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x635);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC749;
-    push(c, 0xCE94D0u);  // "CausticsScale"
+    push(c, game::exe::var::text::CausticsScale);  // "CausticsScale"
     ecx = ebx;
-    enter(c, esp, 0x8F2260u, 0x4EC72Fu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x645);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC73C;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC741;
@@ -481,37 +481,37 @@ at4EC73C:
 at4EC741:
     memory<u32>(esi + 0xAB8) = x0.u[0];
 at4EC749:
-    push(c, 0xCE94C0u);  // "CausticsType"
+    push(c, game::exe::var::text::CausticsType);  // "CausticsType"
     ecx = ebx;
-    enter(c, esp, 0x8F2260u, 0x4EC755u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x66B);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC778;
-    push(c, 0xCE94C0u);  // "CausticsType"
+    push(c, game::exe::var::text::CausticsType);  // "CausticsType"
     ecx = ebx;
-    enter(c, esp, 0x8F2260u, 0x4EC765u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x67B);  // ScenePropertyBag_Find
     ecx = eax;
-    enter(c, esp, 0x8F0DF0u, 0x4EC76Cu);  // SceneProperty_GetStringValue
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x682);  // SceneProperty_GetStringValue
     push(c, eax);
     ecx = esi + 0xACC;
-    enter(c, esp, 0x41E350u, 0x4EC778u);  // NativeString_AssignCString
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_AssignCString, game::exe::fn::shared::fn_4EC0EA + 0x68E);  // NativeString_AssignCString
 at4EC778:
     ebp = memory<u32>(esp + 0x10);
 at4EC77C:
-    push(c, 0xCE94BCu);  // "Fog"
+    push(c, game::exe::var::text::Fog);  // "Fog"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC788u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x69E);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC9D9;
-    push(c, 0xCE94BCu);  // "Fog"
+    push(c, game::exe::var::text::Fog);  // "Fog"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC79Cu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x6B2);  // ScenePropertyBag_Find
     edi = memory<u32>(eax + 0xC);
     if (edi == 0) goto at4EC9D9;
-    push(c, 0xCE94A8u);  // "UWExpDistMaxdist"
+    push(c, game::exe::var::text::UWExpDistMaxdist);  // "UWExpDistMaxdist"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC7B3u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x6C9);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC7DD;
-    push(c, 0xCE94A8u);  // "UWExpDistMaxdist"
+    push(c, game::exe::var::text::UWExpDistMaxdist);  // "UWExpDistMaxdist"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC7C3u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x6D9);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC7D0;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC7D5;
@@ -520,13 +520,13 @@ at4EC7D0:
 at4EC7D5:
     memory<u32>(esi + 0xA94) = x0.u[0];
 at4EC7DD:
-    push(c, 0xCE9494u);  // "UWExpDistMinvalue"
+    push(c, game::exe::var::text::UWExpDistMinvalue);  // "UWExpDistMinvalue"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC7E9u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x6FF);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC821;
-    push(c, 0xCE9494u);  // "UWExpDistMinvalue"
+    push(c, game::exe::var::text::UWExpDistMinvalue);  // "UWExpDistMinvalue"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC7F9u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x70F);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC806;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC80B;
@@ -535,16 +535,16 @@ at4EC806:
 at4EC80B:
     memory<u32>(esp + 0x10) = x0.u[0];
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE6638u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE6638));
     memory<float>(esi + 0xA98) = float(fpu.pop());
 at4EC821:
-    push(c, 0xCE9480u);  // "UWExpHeightCutdepth"
+    push(c, game::exe::var::text::UWExpHeightCutdepth);  // "UWExpHeightCutdepth"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC82Du);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x743);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC857;
-    push(c, 0xCE9480u);  // "UWExpHeightCutdepth"
+    push(c, game::exe::var::text::UWExpHeightCutdepth);  // "UWExpHeightCutdepth"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC83Du);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x753);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC84A;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC84F;
@@ -553,13 +553,13 @@ at4EC84A:
 at4EC84F:
     memory<u32>(esi + 0xA9C) = x0.u[0];
 at4EC857:
-    push(c, 0xCE946Cu);  // "UWExpHeightMaxdepth"
+    push(c, game::exe::var::text::UWExpHeightMaxdepth);  // "UWExpHeightMaxdepth"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC863u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x779);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC88D;
-    push(c, 0xCE946Cu);  // "UWExpHeightMaxdepth"
+    push(c, game::exe::var::text::UWExpHeightMaxdepth);  // "UWExpHeightMaxdepth"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC873u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x789);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC880;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC885;
@@ -568,13 +568,13 @@ at4EC880:
 at4EC885:
     memory<u32>(esi + 0xAA0) = x0.u[0];
 at4EC88D:
-    push(c, 0xCE9458u);  // "UWExpHeightMaxvalue"
+    push(c, game::exe::var::text::UWExpHeightMaxvalue);  // "UWExpHeightMaxvalue"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC899u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x7AF);  // ScenePropertyBag_Find
     if (eax == 0) goto at4EC8D1;
-    push(c, 0xCE9458u);  // "UWExpHeightMaxvalue"
+    push(c, game::exe::var::text::UWExpHeightMaxvalue);  // "UWExpHeightMaxvalue"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC8A9u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x7BF);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC8B6;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC8BB;
@@ -583,21 +583,21 @@ at4EC8B6:
 at4EC8BB:
     memory<u32>(esp + 0x10) = x0.u[0];
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE6638u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE6638));
     memory<float>(esi + 0xAA4) = float(fpu.pop());
 at4EC8D1:
-    push(c, 0xCE944Cu);  // "UWFogColor"
+    push(c, game::exe::var::text::UWFogColor);  // "UWFogColor"
     ecx = edi;
-    enter(c, esp, 0x4772C0u, 0x4EC8DDu);  // ScenePropertyBag_FindByCString_A
+    enter(c, esp, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, game::exe::fn::shared::fn_4EC0EA + 0x7F3);  // ScenePropertyBag_FindByCString_A
     if (eax == 0) goto at4EC9D9;
-    push(c, 0xCE944Cu);  // "UWFogColor"
+    push(c, game::exe::var::text::UWFogColor);  // "UWFogColor"
     ecx = edi;
-    enter(c, esp, 0x4773A0u, 0x4EC8F1u);  // ScenePropertyBag_FindByCString_B
+    enter(c, esp, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, game::exe::fn::shared::fn_4EC0EA + 0x807);  // ScenePropertyBag_FindByCString_B
     edi = memory<u32>(eax + 0xC);
     if (edi == 0) goto at4EC9D9;
-    push(c, 0xCE60ECu);
+    push(c, game::exe::var::rdata::rdata_CE60EC);
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC908u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x81E);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC915;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC91A;
@@ -605,30 +605,30 @@ at4EC915:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC91A:
     ebx = esi + 0xAA8;
-    push(c, 0xCE60E8u);
+    push(c, game::exe::var::rdata::rdata_CE60E8);
     ecx = edi;
     memory<u32>(ebx) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC930u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x846);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC93D;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC942;
 at4EC93D:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC942:
-    push(c, 0xCE60E4u);
+    push(c, game::exe::var::rdata::rdata_CE60E4);
     ecx = edi;
     memory<u32>(esi + 0xAAC) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC956u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x86C);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC963;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC968;
 at4EC963:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC968:
-    push(c, 0xCE9304u);
+    push(c, game::exe::var::rdata::rdata_CE9304);
     ecx = edi;
     memory<u32>(esi + 0xAB0) = x0.u[0];
-    enter(c, esp, 0x8F2260u, 0x4EC97Cu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x892);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC989;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC98E;
@@ -640,10 +640,10 @@ at4EC98E:
     push(c, ecx);
     ecx = ebx;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x4E5D20u, 0x4EC9A3u);  // Color_ScaleRgbaByScalar
-    push(c, 0xCE9440u);  // "MaxDarken"
+    enter(c, esp, game::exe::fn::other::BSP_Color_ScaleRgbaByScalar, game::exe::fn::shared::fn_4EC0EA + 0x8B9);  // Color_ScaleRgbaByScalar
+    push(c, game::exe::var::text::MaxDarken);  // "MaxDarken"
     ecx = edi;
-    enter(c, esp, 0x8F2260u, 0x4EC9AFu);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x8C5);  // ScenePropertyBag_Find
     if (memory<u32>(eax + 4) != 0) goto at4EC9BC;
     x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
     goto at4EC9C1;
@@ -651,13 +651,13 @@ at4EC9BC:
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
 at4EC9C1:
     memory<u32>(esi + 0xAB4) = x0.u[0];
-    if (memory<u8>(0xF88A0Cu) == 0) goto at4EC9D9;
+    if (memory<u8>(game::exe::var::data::sceneOption1) == 0) goto at4EC9D9;
     ecx = ebx;
-    enter(c, esp, 0x4E5C00u, 0x4EC9D9u);  // Color_LinearizeRgbGamma22
+    enter(c, esp, game::exe::fn::render::BSP_Color_LinearizeRgbGamma22, game::exe::fn::shared::fn_4EC0EA + 0x8EF);  // Color_LinearizeRgbGamma22
 at4EC9D9:
-    push(c, 0xCE9430u);  // "WaterParticle"
+    push(c, game::exe::var::text::WaterParticle);  // "WaterParticle"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4EC9E5u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x8FB);  // ScenePropertyBag_Find
     { const u32 result = u32(eax); zero = result == 0; }
     edi = pop(c);
     ebx = pop(c);
@@ -665,11 +665,11 @@ at4EC9D9:
     if (memory<u32>(eax + 4) != 6) goto at4EC9FB;
     ecx = memory<u32>(eax + 0xC);
     edx = esi;
-    enter(c, esp, 0x4EB180u, 0x4EC9FBu);  // SceneRecord_ReadAnimatedTextureFrames
+    enter(c, esp, game::exe::fn::render::BSP_SceneRecord_ReadAnimatedTextureFrames, game::exe::fn::shared::fn_4EC0EA + 0x911);  // SceneRecord_ReadAnimatedTextureFrames
 at4EC9FB:
-    push(c, 0xCE9428u);  // "Beam"
+    push(c, game::exe::var::text::Beam);  // "Beam"
     ecx = ebp;
-    enter(c, esp, 0x8F2260u, 0x4ECA07u);  // ScenePropertyBag_Find
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x91D);  // ScenePropertyBag_Find
     if (eax == 0) goto at4ECA20;
     if (memory<u32>(eax + 4) != 6) goto at4ECA20;
     ecx = memory<u32>(eax + 0xC);
@@ -677,7 +677,7 @@ at4EC9FB:
     esi = pop(c);
     ebp = pop(c);
     esp += 4;
-    { leaveTo(c, esp, 0x4EB5A0u); return; }  // SceneRecord_ReadWaterBeamParticles
+    { leaveTo(c, esp, game::exe::fn::ocean::BSP_SceneRecord_ReadWaterBeamParticles); return; }  // SceneRecord_ReadWaterBeamParticles
 at4ECA20:
     esi = pop(c);
     ebp = pop(c);
@@ -685,11 +685,11 @@ at4ECA20:
     c.esp = esp + 4; return;
 atCE1B70:
     memory<u32>(esi + 0x9E4) = x0.u[0];
-    memory<u32>(0x109FF00u) = x0.u[0];
+    memory<u32>(game::exe::var::weather::waveHeight) = x0.u[0];
     goto at4EC1B2;
 atCE1B85:
     memory<u32>(esi + 0x9E8) = x0.u[0];
-    memory<u32>(0x109FF04u) = x0.u[0];
+    memory<u32>(game::exe::var::weather::choppiness) = x0.u[0];
     goto at4EC1D8;
 }
 
@@ -722,7 +722,7 @@ void enter_5072C0(Cpu& c) {
     u32 &word4D0 = memory<u32>(entry - 0x4D0), &word4D4 = memory<u32>(entry - 0x4D4), &word4D8 = memory<u32>(entry - 0x4D8), &word4DC = memory<u32>(entry - 0x4DC);
     u32 &word4E0 = memory<u32>(entry - 0x4E0), &word4E4 = memory<u32>(entry - 0x4E4);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC69649u;
+    word8 = game::exe::fn::eh::BSP_TacticalLibraryPreview_OnModelLoaded;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -735,7 +735,7 @@ void enter_5072C0(Cpu& c) {
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     word490 = ecx;
     if (!zero) goto at5072FA;
-    eax = 0xE18D78u;
+    eax = game::exe::var::data::emptyText;
 at5072FA:
     ecx = memory<u32>(edi + 0x14);
     edx = memory<u32>(edi + 0x10);
@@ -746,11 +746,11 @@ at5072FA:
     word4D4 = ecx;
     word4D8 = edx;
     word4DC = eax;
-    word4E0 = 0xCEB918u;
-    enter(c, entry - 0x4E0, 0x4254B0u, 0x507317u);
+    word4E0 = game::exe::var::text::ModelLoadedCallback_actdata_s_0x_x_0x_x;
+    enter(c, entry - 0x4E0, game::exe::fn::planes::complain, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x57);
     word4E4 = 0x1ACu;
     memory<u32>(edi + 0x10) = esi;
-    enter(c, entry - 0x4E4, 0xBF681Bu, 0x507324u);  // operator_new_00bf681b
+    enter(c, entry - 0x4E4, game::exe::fn::crt::newMemory, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x64);  // operator_new_00bf681b
     esi = eax;
     word48C = esi;
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -763,11 +763,11 @@ at5072FA:
     word4D0 = ecx;
     part<float>(word4D0, 0) = float(fpu.pop());
     word4D4 = ebx;
-    enter(c, entry - 0x4D4, edx, 0x507349u);
+    enter(c, entry - 0x4D4, edx, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x89);
     word4D0 = eax;
     word4D4 = ebx;
     ecx = esi;
-    enter(c, entry - 0x4D4, 0x7135C0u, 0x507352u);  // UnitPartInstance_Construct
+    enter(c, entry - 0x4D4, game::exe::fn::ship::makeModel, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x92);  // UnitPartInstance_Construct
     ecx = eax;
     word4B8 = eax;
     goto at507360;
@@ -782,13 +782,13 @@ at507360:
     word4 = ebp;
     word488 = eax;
     memory<u32>(edi + 0x14) = ecx;
-    enter(c, entry - 0x4D0, 0x710BB0u, 0x507380u);  // ModelGroups_SelectVisibleGroup
+    enter(c, entry - 0x4D0, game::exe::fn::models::BSP_ModelGroups_SelectVisibleGroup, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xC0);  // ModelGroups_SelectVisibleGroup
 at507380:
     word4D0 = ebx;
     ecx = entry - 0xCC;
-    word4D4 = 0xCEB90Cu;  // "fizika_%02d"
+    word4D4 = game::exe::var::text::fizika_02d;  // "fizika_%02d"
     word4D8 = ecx;
-    enter(c, entry - 0x4D8, 0x4F9A80u, 0x507393u);  // FormatString128
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_FormatString128, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xD3);  // FormatString128
     eax = 0;
     word4B4 = eax;
     word4B0 = eax;
@@ -803,11 +803,11 @@ at5073B5:
     esi = eax;
     if (zero) goto at507421;
     edi = esi + 1;
-    enter(c, entry - 0x4CC, 0x419CC0u, 0x5073CCu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4CC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x10C);  // SizedStoragePool_GetSingleton
     word4D0 = 1;
     word4D4 = edi;
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xBD1120u, 0x5073D6u);  // SizedStoragePool_AllocateBlock
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x116);  // SizedStoragePool_AllocateBlock
     edi = eax;
     eax = word4B0;
     if (eax == 0) goto at5073F7;
@@ -816,9 +816,9 @@ at5073B5:
     ecx += 1;
     word4D4 = ecx;
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x5073F0u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x130);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x5073F7u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x137);  // SizedStoragePool_ReturnBlock
 at5073F7:
     word4B0 = edi;
     word4B4 = esi;
@@ -830,7 +830,7 @@ at5073F7:
     ecx = entry - 0xCC;
     word4D4 = ecx;
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0xBF7680u, 0x50741Eu);  // _memcpy
+    enter(c, entry - 0x4D8, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x15E);  // _memcpy
 at507421:
     esi = 0;
     word474 = esi;
@@ -848,7 +848,7 @@ at507421:
     eax = entry - 0x478;
     word4D4 = eax;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x4D4, 0xB6F9A0u, 0x50746Bu);  // Node_CollectDescendantsMatching
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_Node_CollectDescendantsMatching, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1AB);  // Node_CollectDescendantsMatching
     edi = 0;
     ecx = ecx;
 at507470:
@@ -859,13 +859,13 @@ at507470:
     eax = u32(s32(eax) >> 2);
     if (edi >= eax) goto at50753C;
     ecx = memory<u32>(ecx + edi * 4);
-    enter(c, entry - 0x4CC, 0xB6D800u, 0x507495u);  // Node_GetNameHeader
+    enter(c, entry - 0x4CC, game::exe::fn::node::nameOf, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1D5);  // Node_GetNameHeader
     esi = eax;
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto at5074B7;
-    word4D0 = 0xCEB900u;  // "ep_fizika"
+    word4D0 = game::exe::var::text::ep_fizika;  // "ep_fizika"
     word4D4 = eax;
-    enter(c, entry - 0x4D4, 0xBF9440u, 0x5074A9u);  // _strstr
+    enter(c, entry - 0x4D4, game::exe::fn::other::strstr, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1E9);  // _strstr
     if (eax == 0) goto at5074B7;
     eax -= memory<u32>(esi + 4);
     if (eax != ebp) goto at507532;
@@ -877,7 +877,7 @@ at5074B7:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto at5074D5;
 at5074CC:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x5074D1u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x211);  // LIBCRT_unmatched_00bf6713
     ecx = word474;
 at5074D5:
     fpu.push(0.0);
@@ -885,7 +885,7 @@ at5074D5:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = memory<u32>(ecx + edi * 4);
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x5074E5u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x225);  // SceneNode_SetVisibilityFactor
     ecx = word474;
     if (ecx == 0) goto at5074FA;
     eax = word470;
@@ -893,11 +893,11 @@ at5074D5:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto at507503;
 at5074FA:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x5074FFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x23F);  // LIBCRT_unmatched_00bf6713
     ecx = word474;
 at507503:
     ecx = memory<u32>(ecx + edi * 4);
-    { const u32 bits = memory<u32>(0xCE4BC8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE4BC8); x0 = {}; x0.u[0] = bits; }
     word450 = x0.u[0];
     word44C = x0.u[0];
     word448 = x0.u[0];
@@ -905,7 +905,7 @@ at507503:
     edx = memory<u32>(edx + 0x2C);
     eax = entry - 0x450;
     word4D0 = eax;
-    enter(c, entry - 0x4D0, edx, 0x507532u);
+    enter(c, entry - 0x4D0, edx, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x272);
 at507532:
     edi += 1;
     esi = 0;
@@ -920,7 +920,7 @@ at50753C:
     word438 = esi;
     if (zero) goto at50756A;
     word4D0 = ecx;
-    enter(c, entry - 0x4D0, 0xBF65ACu, 0x507567u);  // _free
+    enter(c, entry - 0x4D0, game::exe::fn::ship::deleteSlot, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x2A7);  // _free
 at50756A:
     ecx = word4B0;
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -934,18 +934,18 @@ at50756A:
     eax += 1;
     word4D4 = eax;
     word4D8 = ecx;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x507595u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x2D5);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x50759Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x2DC);  // SizedStoragePool_ReturnBlock
 at50759C:
     ebx += 1;
     if (s32(ebx) < 20) goto at507380;
     ebp = word4B8;
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB8F4u;  // "hajobelso"
+    word4D0 = game::exe::var::text::hajobelso;  // "hajobelso"
     eax = entry - 0x418;
     word4D4 = eax;
-    enter(c, entry - 0x4D4, 0x71BA20u, 0x5075C4u);  // Node_CollectChildrenByNamePrefix
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_Node_CollectChildrenByNamePrefix, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x304);  // Node_CollectChildrenByNamePrefix
     word4 = 5;
     esi = 0;
 at5075D1:
@@ -960,7 +960,7 @@ at5075D1:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = memory<u32>(ecx + esi * 4);
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x5075FCu);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x33C);  // SceneNode_SetVisibilityFactor
     ecx = word414;
     if (ecx == 0) goto at507617;
     eax = word410;
@@ -968,11 +968,11 @@ at5075D1:
     eax = u32(s32(eax) >> 2);
     if (esi < eax) goto at507623;
 at507617:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x50761Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x35C);  // LIBCRT_unmatched_00bf6713
     ecx = word414;
 at507623:
     ecx = memory<u32>(ecx + esi * 4);
-    { const u32 bits = memory<u32>(0xCE4BC8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE4BC8); x0 = {}; x0.u[0] = bits; }
     word450 = x0.u[0];
     word44C = x0.u[0];
     word448 = x0.u[0];
@@ -980,13 +980,13 @@ at507623:
     edx = memory<u32>(edx + 0x2C);
     eax = entry - 0x450;
     word4D0 = eax;
-    enter(c, entry - 0x4D0, edx, 0x507652u);
+    enter(c, entry - 0x4D0, edx, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x392);
     esi += 1;
     goto at5075D1;
 at50765A:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB8ECu;  // "rotor"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x50766Au);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor;  // "rotor"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x3AA);  // Model_FindNoteNode
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     word4B8 = edi;
@@ -996,7 +996,7 @@ at50765A:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = edi;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507687u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x3C7);  // SceneNode_SetVisibilityFactor
     ebx = word490;
     eax = memory<u32>(ebx + 0x428);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -1022,7 +1022,7 @@ at5076A7:
 at5076C4:
     edi = memory<u32>(esi + 8);
     if (eax <= edi) goto at5076D0;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x5076D0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x410);  // LIBCRT_unmatched_00bf6713
 at5076D0:
     eax = entry - 0x4B8;
     word4D0 = eax;
@@ -1031,11 +1031,11 @@ at5076D0:
     ecx = entry - 0x498;
     word4DC = ecx;
     ecx = esi;
-    enter(c, entry - 0x4DC, 0x505D50u, 0x5076E3u);  // STL_CheckedDwordVector_InsertOne_00505d50
+    enter(c, entry - 0x4DC, game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x423);  // STL_CheckedDwordVector_InsertOne_00505d50
 at5076E3:
     edi = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= edi) goto at5076F0;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x5076F0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x430);  // LIBCRT_unmatched_00bf6713
 at5076F0:
     eax = edi - 4;
     { const u32 left = eax, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -1043,11 +1043,11 @@ at5076F0:
     if (!carry && !zero) goto at507701;
     if (eax >= memory<u32>(esi + 4)) goto at507706;
 at507701:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507706u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x446);  // LIBCRT_unmatched_00bf6713
 at507706:
-    edi += 0xFFFFFFFCu;
+    edi += u32(-4);
     if (edi < memory<u32>(esi + 8)) goto at507713;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507713u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x453);  // LIBCRT_unmatched_00bf6713
 at507713:
     eax = memory<u32>(esi + 4);
     if (eax != 0) goto at50771E;
@@ -1062,37 +1062,37 @@ at507726:
     word4D0 = edx;
     esi += 0xFFFFFFFFu;
     word4D4 = esi;
-    word4D8 = 0xCEB8DCu;  // "+Rotor %d=0x%x"
-    enter(c, entry - 0x4D8, 0x4254B0u, 0x507737u);
+    word4D8 = game::exe::var::text::Rotor_d_0x_x_CEB8DC;  // "+Rotor %d=0x%x"
+    enter(c, entry - 0x4D8, game::exe::fn::planes::complain, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x477);
     goto at507740;
 at50773C:
     ebx = word490;
 at507740:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB8D0u;  // "rotor_still"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507750u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still;  // "rotor_still"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x490);  // Model_FindNoteNode
     if (eax == 0) goto at507763;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507763u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x4A3);  // SceneNode_SetVisibilityFactor
 at507763:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB8C0u;  // "rotor_still_dam"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507773u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still_dam;  // "rotor_still_dam"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x4B3);  // Model_FindNoteNode
     if (eax == 0) goto at507786;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507786u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x4C6);  // SceneNode_SetVisibilityFactor
 at507786:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB8B8u;  // "rotor0"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507796u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor0;  // "rotor0"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x4D6);  // Model_FindNoteNode
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     word4B8 = edi;
@@ -1102,7 +1102,7 @@ at507786:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = edi;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x5077B3u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x4F3);  // SceneNode_SetVisibilityFactor
     eax = memory<u32>(ebx + 0x428);
     { const u32 result = u32(eax); zero = result == 0; }
     esi = ebx + 0x424;
@@ -1127,7 +1127,7 @@ at5077CF:
 at5077EC:
     edi = memory<u32>(esi + 8);
     if (eax <= edi) goto at5077F8;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x5077F8u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x538);  // LIBCRT_unmatched_00bf6713
 at5077F8:
     eax = entry - 0x4B8;
     word4D0 = eax;
@@ -1136,11 +1136,11 @@ at5077F8:
     ecx = entry - 0x498;
     word4DC = ecx;
     ecx = esi;
-    enter(c, entry - 0x4DC, 0x505D50u, 0x50780Bu);  // STL_CheckedDwordVector_InsertOne_00505d50
+    enter(c, entry - 0x4DC, game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x54B);  // STL_CheckedDwordVector_InsertOne_00505d50
 at50780B:
     edi = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= edi) goto at507818;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507818u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x558);  // LIBCRT_unmatched_00bf6713
 at507818:
     eax = edi - 4;
     { const u32 left = eax, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -1148,11 +1148,11 @@ at507818:
     if (!carry && !zero) goto at507829;
     if (eax >= memory<u32>(esi + 4)) goto at50782E;
 at507829:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x50782Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x56E);  // LIBCRT_unmatched_00bf6713
 at50782E:
-    edi += 0xFFFFFFFCu;
+    edi += u32(-4);
     if (edi < memory<u32>(esi + 8)) goto at50783B;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x50783Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x57B);  // LIBCRT_unmatched_00bf6713
 at50783B:
     eax = memory<u32>(esi + 4);
     if (eax != 0) goto at507846;
@@ -1167,34 +1167,34 @@ at50784E:
     word4D0 = edx;
     esi += 0xFFFFFFFFu;
     word4D4 = esi;
-    word4D8 = 0xCEB8DCu;  // "+Rotor %d=0x%x"
-    enter(c, entry - 0x4D8, 0x4254B0u, 0x50785Fu);
+    word4D8 = game::exe::var::text::Rotor_d_0x_x_CEB8DC;  // "+Rotor %d=0x%x"
+    enter(c, entry - 0x4D8, game::exe::fn::planes::complain, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x59F);
 at507862:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB8A8u;  // "rotor_still0"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507872u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still0;  // "rotor_still0"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x5B2);  // Model_FindNoteNode
     if (eax == 0) goto at507885;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507885u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x5C5);  // SceneNode_SetVisibilityFactor
 at507885:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB894u;  // "rotor_still_dam0"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507895u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still_dam0;  // "rotor_still_dam0"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x5D5);  // Model_FindNoteNode
     if (eax == 0) goto at5078A8;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x5078A8u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x5E8);  // SceneNode_SetVisibilityFactor
 at5078A8:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB88Cu;  // "rotor1"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x5078B8u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor1;  // "rotor1"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x5F8);  // Model_FindNoteNode
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     word4B8 = edi;
@@ -1204,7 +1204,7 @@ at5078A8:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = edi;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x5078D5u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x615);  // SceneNode_SetVisibilityFactor
     eax = memory<u32>(ebx + 0x428);
     { const u32 result = u32(eax); zero = result == 0; }
     esi = ebx + 0x424;
@@ -1229,7 +1229,7 @@ at5078F1:
 at50790E:
     edi = memory<u32>(esi + 8);
     if (eax <= edi) goto at50791A;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x50791Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x65A);  // LIBCRT_unmatched_00bf6713
 at50791A:
     eax = entry - 0x4B8;
     word4D0 = eax;
@@ -1238,11 +1238,11 @@ at50791A:
     ecx = entry - 0x498;
     word4DC = ecx;
     ecx = esi;
-    enter(c, entry - 0x4DC, 0x505D50u, 0x50792Du);  // STL_CheckedDwordVector_InsertOne_00505d50
+    enter(c, entry - 0x4DC, game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x66D);  // STL_CheckedDwordVector_InsertOne_00505d50
 at50792D:
     edi = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= edi) goto at50793A;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x50793Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x67A);  // LIBCRT_unmatched_00bf6713
 at50793A:
     eax = edi - 4;
     { const u32 left = eax, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -1250,11 +1250,11 @@ at50793A:
     if (!carry && !zero) goto at50794B;
     if (eax >= memory<u32>(esi + 4)) goto at507950;
 at50794B:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507950u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x690);  // LIBCRT_unmatched_00bf6713
 at507950:
-    edi += 0xFFFFFFFCu;
+    edi += u32(-4);
     if (edi < memory<u32>(esi + 8)) goto at50795D;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x50795Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x69D);  // LIBCRT_unmatched_00bf6713
 at50795D:
     eax = memory<u32>(esi + 4);
     if (eax != 0) goto at507968;
@@ -1269,34 +1269,34 @@ at507970:
     word4D0 = edx;
     esi += 0xFFFFFFFFu;
     word4D4 = esi;
-    word4D8 = 0xCEB8DCu;  // "+Rotor %d=0x%x"
-    enter(c, entry - 0x4D8, 0x4254B0u, 0x507981u);
+    word4D8 = game::exe::var::text::Rotor_d_0x_x_CEB8DC;  // "+Rotor %d=0x%x"
+    enter(c, entry - 0x4D8, game::exe::fn::planes::complain, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x6C1);
 at507984:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB87Cu;  // "rotor_still1"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507994u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still1;  // "rotor_still1"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x6D4);  // Model_FindNoteNode
     if (eax == 0) goto at5079A7;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x5079A7u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x6E7);  // SceneNode_SetVisibilityFactor
 at5079A7:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB868u;  // "rotor_still_dam1"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x5079B7u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still_dam1;  // "rotor_still_dam1"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x6F7);  // Model_FindNoteNode
     if (eax == 0) goto at5079CA;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x5079CAu);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x70A);  // SceneNode_SetVisibilityFactor
 at5079CA:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB860u;  // "rotor2"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x5079DAu);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor2;  // "rotor2"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x71A);  // Model_FindNoteNode
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     word4B8 = edi;
@@ -1306,7 +1306,7 @@ at5079CA:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = edi;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x5079F7u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x737);  // SceneNode_SetVisibilityFactor
     eax = memory<u32>(ebx + 0x428);
     { const u32 result = u32(eax); zero = result == 0; }
     esi = ebx + 0x424;
@@ -1331,7 +1331,7 @@ at507A13:
 at507A30:
     edi = memory<u32>(esi + 8);
     if (eax <= edi) goto at507A3C;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507A3Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x77C);  // LIBCRT_unmatched_00bf6713
 at507A3C:
     eax = entry - 0x4B8;
     word4D0 = eax;
@@ -1340,11 +1340,11 @@ at507A3C:
     ecx = entry - 0x498;
     word4DC = ecx;
     ecx = esi;
-    enter(c, entry - 0x4DC, 0x505D50u, 0x507A4Fu);  // STL_CheckedDwordVector_InsertOne_00505d50
+    enter(c, entry - 0x4DC, game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x78F);  // STL_CheckedDwordVector_InsertOne_00505d50
 at507A4F:
     edi = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= edi) goto at507A5C;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507A5Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x79C);  // LIBCRT_unmatched_00bf6713
 at507A5C:
     eax = edi - 4;
     { const u32 left = eax, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -1352,11 +1352,11 @@ at507A5C:
     if (!carry && !zero) goto at507A6D;
     if (eax >= memory<u32>(esi + 4)) goto at507A72;
 at507A6D:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507A72u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x7B2);  // LIBCRT_unmatched_00bf6713
 at507A72:
-    edi += 0xFFFFFFFCu;
+    edi += u32(-4);
     if (edi < memory<u32>(esi + 8)) goto at507A7F;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507A7Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x7BF);  // LIBCRT_unmatched_00bf6713
 at507A7F:
     eax = memory<u32>(esi + 4);
     if (eax != 0) goto at507A8A;
@@ -1371,34 +1371,34 @@ at507A92:
     word4D0 = edx;
     esi += 0xFFFFFFFFu;
     word4D4 = esi;
-    word4D8 = 0xCEB8DCu;  // "+Rotor %d=0x%x"
-    enter(c, entry - 0x4D8, 0x4254B0u, 0x507AA3u);
+    word4D8 = game::exe::var::text::Rotor_d_0x_x_CEB8DC;  // "+Rotor %d=0x%x"
+    enter(c, entry - 0x4D8, game::exe::fn::planes::complain, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x7E3);
 at507AA6:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB850u;  // "rotor_still2"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507AB6u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still2;  // "rotor_still2"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x7F6);  // Model_FindNoteNode
     if (eax == 0) goto at507AC9;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507AC9u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x809);  // SceneNode_SetVisibilityFactor
 at507AC9:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB83Cu;  // "rotor_still_dam2"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507AD9u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still_dam2;  // "rotor_still_dam2"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x819);  // Model_FindNoteNode
     if (eax == 0) goto at507AEC;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507AECu);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x82C);  // SceneNode_SetVisibilityFactor
 at507AEC:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB834u;  // "rotor3"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507AFCu);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor3;  // "rotor3"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x83C);  // Model_FindNoteNode
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     word4B8 = edi;
@@ -1408,7 +1408,7 @@ at507AEC:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = edi;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507B19u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x859);  // SceneNode_SetVisibilityFactor
     eax = memory<u32>(ebx + 0x428);
     { const u32 result = u32(eax); zero = result == 0; }
     esi = ebx + 0x424;
@@ -1433,7 +1433,7 @@ at507B35:
 at507B52:
     edi = memory<u32>(esi + 8);
     if (eax <= edi) goto at507B5E;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507B5Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x89E);  // LIBCRT_unmatched_00bf6713
 at507B5E:
     eax = entry - 0x4B8;
     word4D0 = eax;
@@ -1442,11 +1442,11 @@ at507B5E:
     ecx = entry - 0x498;
     word4DC = ecx;
     ecx = esi;
-    enter(c, entry - 0x4DC, 0x505D50u, 0x507B71u);  // STL_CheckedDwordVector_InsertOne_00505d50
+    enter(c, entry - 0x4DC, game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x8B1);  // STL_CheckedDwordVector_InsertOne_00505d50
 at507B71:
     edi = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= edi) goto at507B7E;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507B7Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x8BE);  // LIBCRT_unmatched_00bf6713
 at507B7E:
     eax = edi - 4;
     { const u32 left = eax, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -1454,11 +1454,11 @@ at507B7E:
     if (!carry && !zero) goto at507B8F;
     if (eax >= memory<u32>(esi + 4)) goto at507B94;
 at507B8F:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507B94u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x8D4);  // LIBCRT_unmatched_00bf6713
 at507B94:
-    edi += 0xFFFFFFFCu;
+    edi += u32(-4);
     if (edi < memory<u32>(esi + 8)) goto at507BA1;
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507BA1u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x8E1);  // LIBCRT_unmatched_00bf6713
 at507BA1:
     eax = memory<u32>(esi + 4);
     if (eax != 0) goto at507BAC;
@@ -1473,30 +1473,30 @@ at507BB4:
     word4D0 = edx;
     esi += 0xFFFFFFFFu;
     word4D4 = esi;
-    word4D8 = 0xCEB8DCu;  // "+Rotor %d=0x%x"
-    enter(c, entry - 0x4D8, 0x4254B0u, 0x507BC5u);
+    word4D8 = game::exe::var::text::Rotor_d_0x_x_CEB8DC;  // "+Rotor %d=0x%x"
+    enter(c, entry - 0x4D8, game::exe::fn::planes::complain, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x905);
 at507BC8:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB824u;  // "rotor_still3"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507BD8u);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still3;  // "rotor_still3"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x918);  // Model_FindNoteNode
     if (eax == 0) goto at507BEB;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507BEBu);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x92B);  // SceneNode_SetVisibilityFactor
 at507BEB:
     ecx = memory<u32>(ebp + 0x160);
-    word4D0 = 0xCEB810u;  // "rotor_still_dam3"
-    enter(c, entry - 0x4D0, 0x71AD50u, 0x507BFBu);  // Model_FindNoteNode
+    word4D0 = game::exe::var::text::rotor_still_dam3;  // "rotor_still_dam3"
+    enter(c, entry - 0x4D0, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x93B);  // Model_FindNoteNode
     if (eax == 0) goto at507C0E;
     fpu.push(0.0);
     word4D0 = 0;
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507C0Eu);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x94E);  // SceneNode_SetVisibilityFactor
 at507C0E:
     edi = 0;
     word4A4 = edi;
@@ -1509,15 +1509,15 @@ at507C0E:
     part<u8>(word4, 0) = u8(u8(ebx));
     word4B4 = edi;
     word4B0 = edi;
-    enter(c, entry - 0x4D4, 0x41DD40u, 0x507C39u);  // NativeString_Resize
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x979);  // NativeString_Resize
     eax = word4B0;
     if (eax == edi) goto at507C57;
     ecx = word4B4;
     ecx += 1;
     word4D0 = ecx;
-    word4D4 = 0xCE3A0Cu;
+    word4D4 = game::exe::var::strings::empty;
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0xBF7680u, 0x507C54u);  // _memcpy
+    enter(c, entry - 0x4D8, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x994);  // _memcpy
 at507C57:
     ecx = word488;
     edx = entry - 0x4B4;
@@ -1525,7 +1525,7 @@ at507C57:
     eax = entry - 0x4A8;
     word4D4 = eax;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x4D4, 0xB6F9A0u, 0x507C72u);  // Node_CollectDescendantsMatching
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_Node_CollectDescendantsMatching, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x9B2);  // Node_CollectDescendantsMatching
     ecx = word4B0;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(u8(ebx));
@@ -1535,12 +1535,12 @@ at507C57:
     eax += 1;
     word4D4 = eax;
     word4D8 = ecx;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x507C91u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x9D1);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x507C98u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x9D8);  // SizedStoragePool_ReturnBlock
 at507C98:
     ecx = entry - 0x4A8;
-    enter(c, entry - 0x4CC, 0x4FA3D0u, 0x507CA1u);
+    enter(c, entry - 0x4CC, game::exe::fn::menu::fn_4FA3D0, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x9E1);
     { const u32 result = u32(eax); carry = false; zero = result == 0; }
     esi = word4A4;
     if (carry || zero) goto at507CDA;
@@ -1551,39 +1551,39 @@ at507CB0:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto at507CCA;
 at507CC1:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x507CC6u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xA06);  // LIBCRT_unmatched_00bf6713
     esi = word4A4;
 at507CCA:
     ecx = entry - 0x4A8;
     edi += 1;
-    enter(c, entry - 0x4CC, 0x4FA3D0u, 0x507CD6u);
+    enter(c, entry - 0x4CC, game::exe::fn::menu::fn_4FA3D0, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xA16);
     if (edi < eax) goto at507CB0;
 at507CDA:
     { const u32 result = u32(esi); zero = result == 0; }
     part<u8>(word4, 0) = u8(5);
     if (zero) goto at507CEF;
     word4D0 = esi;
-    enter(c, entry - 0x4D0, 0xBF65ACu, 0x507CECu);  // _free
+    enter(c, entry - 0x4D0, game::exe::fn::ship::deleteSlot, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xA2C);  // _free
 at507CEF:
     ebx = word490;
     ecx = memory<u32>(ebx + 0xC);
     word4D0 = ecx;
     ecx = word488;
-    enter(c, entry - 0x4D0, 0xB6D890u, 0x507D00u);  // Node_PropagateRootRegistration
-    edx = memory<u32>(0xE198ACu);
+    enter(c, entry - 0x4D0, game::exe::fn::ship::initModel, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xA40);  // Node_PropagateRootRegistration
+    edx = memory<u32>(game::exe::var::menus::main);
     eax = memory<u32>(edx + 0x70);
     ecx = memory<u32>(eax + 0xB8);
-    enter(c, entry - 0x4CC, 0xA9CA00u, 0x507D14u);
+    enter(c, entry - 0x4CC, game::exe::fn::other::fn_A9CA00, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xA54);
     edx = memory<u32>(eax);
     ecx = eax;
     eax = memory<u32>(edx + 0x28);
-    enter(c, entry - 0x4CC, eax, 0x507D1Du);
+    enter(c, entry - 0x4CC, eax, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xA5D);
     eax = memory<u32>(eax + 4);
     if (eax != 0) goto at507D29;
-    eax = 0xE18D78u;
+    eax = game::exe::var::data::emptyText;
 at507D29:
     word4D0 = eax;
-    enter(c, entry - 0x4D0, 0xBF8417u, 0x507D2Fu);
+    enter(c, entry - 0x4D0, game::exe::fn::other::fn_BF8417, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xA6F);
     edi = arg2;
     eax = memory<u32>(edi + 0x18);
     esi = 0;
@@ -1596,7 +1596,7 @@ at507D29:
     eax = memory<u32>(eax + 0xC);
     ecx = word488;
     word4D0 = eax;
-    enter(c, entry - 0x4D0, 0xB6E680u, 0x507D68u);  // Node_SetParent
+    enter(c, entry - 0x4D0, game::exe::fn::node::putBelow, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xAA8);  // Node_SetParent
     word4A4 = esi;
     word4A0 = esi;
     word49C = esi;
@@ -1606,15 +1606,15 @@ at507D29:
     part<u8>(word4, 0) = u8(8);
     word458 = esi;
     word454 = esi;
-    enter(c, entry - 0x4D4, 0x41DD40u, 0x507D94u);  // NativeString_Resize
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xAD4);  // NativeString_Resize
     eax = word454;
     if (eax == esi) goto at507DB2;
     edx = word458;
     edx += 1;
     word4D0 = edx;
-    word4D4 = 0xCE442Cu;  // "underwater"
+    word4D4 = game::exe::var::text::underwater;  // "underwater"
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0xBF7680u, 0x507DAFu);  // _memcpy
+    enter(c, entry - 0x4D8, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xAEF);  // _memcpy
 at507DB2:
     eax = memory<u32>(ebx + 0x48C);
     eax = memory<u32>(eax + 0x160);
@@ -1625,7 +1625,7 @@ at507DB2:
     word4D4 = edx;
     ecx = eax;
     part<u8>(word4, 0) = u8(9);
-    enter(c, entry - 0x4D4, 0xB6F9A0u, 0x507DDAu);  // Node_CollectDescendantsMatching
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_Node_CollectDescendantsMatching, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xB1A);  // Node_CollectDescendantsMatching
     eax = word454;
     { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(8);
@@ -1635,9 +1635,9 @@ at507DB2:
     ecx += 1;
     word4D4 = ecx;
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x507DFAu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xB3A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x507E01u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xB41);  // SizedStoragePool_ReturnBlock
 at507E01:
     esi = 0;
 at507E03:
@@ -1652,7 +1652,7 @@ at507E03:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = memory<u32>(ecx + esi * 4);
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x507E28u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xB68);  // SceneNode_SetVisibilityFactor
     esi += 1;
     goto at507E03;
 at507E2D:
@@ -1660,109 +1660,109 @@ at507E2D:
     part<u8>(word4, 0) = u8(5);
     if (zero) goto at50903C;
     word4D0 = ecx;
-    enter(c, entry - 0x4D0, 0xBF65ACu, 0x507E43u);  // _free
+    enter(c, entry - 0x4D0, game::exe::fn::ship::deleteSlot, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xB83);  // _free
     goto at50903C;
 at507E4B:
     word4D0 = esi;
     ecx = ebp;
     memory<u32>(ebx + 0x48C) = ebp;
-    enter(c, entry - 0x4D0, 0x711BE0u, 0x507E59u);  // ModelInstance_SetNumbering
-    ecx = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x4D0, game::exe::fn::modelInstance::setNumbering, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xB99);  // ModelInstance_SetNumbering
+    ecx = memory<u32>(game::exe::var::theGame);
     eax = entry - 0x154;
     ecx += 0x1A0Cu;
     word4D0 = eax;
-    enter(c, entry - 0x4D0, 0xB67980u, 0x507E72u);  // LuaStateOwner_GetGlobals
-    word4D0 = 0xCE5880u;  // "VehicleClass"
+    enter(c, entry - 0x4D0, game::exe::fn::lua::globals, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xBB2);  // LuaStateOwner_GetGlobals
+    word4D0 = game::exe::var::text::VehicleClass;  // "VehicleClass"
     ecx = entry - 0x334;
     word4D4 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0xAu);
-    enter(c, entry - 0x4D4, 0xB67800u, 0x507E8Eu);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xBCE);  // LuaObject_GetByName
     ecx = entry - 0x154;
     part<u8>(word4, 0) = u8(0xCu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x507EA2u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xBE2);  // LuaObject_Destruct
     edx = memory<u32>(edi + 0x1C);
     word4D0 = edx;
     eax = entry - 0x390;
     word4D4 = eax;
     ecx = entry - 0x334;
-    enter(c, entry - 0x4D4, 0xB67720u, 0x507EBAu);  // LuaObject_GetByIndex
-    ecx = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byIndex, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xBFA);  // LuaObject_GetByIndex
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = entry - 0x2F8;
     ecx += 0x1A0Cu;
     word4D0 = edx;
     part<u8>(word4, 0) = u8(0xDu);
-    enter(c, entry - 0x4D0, 0xB67980u, 0x507EDBu);  // LuaStateOwner_GetGlobals
-    word4D0 = 0xCE44BCu;  // "DeviceClass"
+    enter(c, entry - 0x4D0, game::exe::fn::lua::globals, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xC1B);  // LuaStateOwner_GetGlobals
+    word4D0 = game::exe::var::text::DeviceClass;  // "DeviceClass"
     ecx = entry - 0x348;
     word4D4 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0xEu);
-    enter(c, entry - 0x4D4, 0xB67800u, 0x507EF7u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xC37);  // LuaObject_GetByName
     ecx = entry - 0x2F8;
     part<u8>(word4, 0) = u8(0x10u);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x507F0Bu);  // LuaObject_Destruct
-    word4D0 = 0xCE4780u;  // "Type"
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xC4B);  // LuaObject_Destruct
+    word4D0 = game::exe::var::planes::nameType;  // "Type"
     edx = entry - 0x1E0;
     word4D4 = edx;
     ecx = entry - 0x390;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x507F24u);  // LuaObject_GetByName
-    word4D0 = 0xCEB808u;  // "unknown"
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xC64);  // LuaObject_GetByName
+    word4D0 = game::exe::var::text::unknown;  // "unknown"
     ecx = entry - 0x4B4;
     word4D4 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x11u);
-    enter(c, entry - 0x4D4, 0xB685C0u, 0x507F3Du);  // LuaObject_ConstructStringOrDefault
+    enter(c, entry - 0x4D4, game::exe::fn::script::BSP_LuaObject_ConstructStringOrDefault, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xC7D);  // LuaObject_ConstructStringOrDefault
     ecx = entry - 0x1E0;
     part<u8>(word4, 0) = u8(0x13u);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x507F51u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xC91);  // LuaObject_Destruct
     eax = word4B0;
     if (eax == esi) goto at507FF8;
-    word4D0 = 0xCEB7FCu;  // "MotherShip"
+    word4D0 = game::exe::var::text::MotherShip;  // "MotherShip"
     word4D4 = eax;
-    enter(c, entry - 0x4D4, 0xBF7FBFu, 0x507F68u);  // __stricmp
+    enter(c, entry - 0x4D4, game::exe::fn::other::stricmp, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xCA8);  // __stricmp
     setLow(eax, (eax == 0) ? 1 : 0);
     if (u8(eax) != 0) goto at508035;
     eax = word4B0;
     if (eax == esi) goto at507FF8;
-    word4D0 = 0xCEB7F0u;  // "BattleShip"
+    word4D0 = game::exe::var::text::BattleShip;  // "BattleShip"
     word4D4 = eax;
-    enter(c, entry - 0x4D4, 0xBF7FBFu, 0x507F8Bu);  // __stricmp
+    enter(c, entry - 0x4D4, game::exe::fn::other::stricmp, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xCCB);  // __stricmp
     setLow(eax, (eax == 0) ? 1 : 0);
     if (u8(eax) != 0) goto at508035;
     eax = word4B0;
     if (eax == esi) goto at507FF8;
-    word4D0 = 0xCEB7E8u;  // "Cruiser"
+    word4D0 = game::exe::var::text::Cruiser;  // "Cruiser"
     word4D4 = eax;
-    enter(c, entry - 0x4D4, 0xBF7FBFu, 0x507FAEu);  // __stricmp
+    enter(c, entry - 0x4D4, game::exe::fn::other::stricmp, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xCEE);  // __stricmp
     setLow(eax, (eax == 0) ? 1 : 0);
     if (u8(eax) != 0) goto at508035;
     eax = word4B0;
     if (eax == esi) goto at507FF8;
-    word4D0 = 0xCEB7E0u;  // "Cargo"
+    word4D0 = game::exe::var::text::Cargo;  // "Cargo"
     word4D4 = eax;
-    enter(c, entry - 0x4D4, 0xBF7FBFu, 0x507FCDu);  // __stricmp
+    enter(c, entry - 0x4D4, game::exe::fn::other::stricmp, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xD0D);  // __stricmp
     setLow(eax, (eax == 0) ? 1 : 0);
     if (u8(eax) != 0) goto at508035;
     eax = word4B0;
     if (eax == esi) goto at507FF8;
-    word4D0 = 0xCEB7D4u;  // "Destroyer"
+    word4D0 = game::exe::var::text::Destroyer;  // "Destroyer"
     word4D4 = eax;
-    enter(c, entry - 0x4D4, 0xBF7FBFu, 0x507FECu);  // __stricmp
+    enter(c, entry - 0x4D4, game::exe::fn::other::stricmp, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xD2C);  // __stricmp
     setLow(eax, (eax == 0) ? 1 : 0);
     if (u8(eax) != 0) goto at508035;
 at507FF8:
-    word4D0 = 0xCEB7C8u;  // "TorpedoBoat"
+    word4D0 = game::exe::var::text::TorpedoBoat;  // "TorpedoBoat"
     ecx = entry - 0x4B4;
-    enter(c, entry - 0x4D0, 0x425850u, 0x508006u);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x4D0, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xD46);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at508035;
-    word4D0 = 0xCEB7BCu;  // "LandingShip"
+    word4D0 = game::exe::var::text::LandingShip;  // "LandingShip"
     ecx = entry - 0x4B4;
-    enter(c, entry - 0x4D0, 0x425850u, 0x508018u);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x4D0, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xD58);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at508035;
-    word4D0 = 0xCEB7B0u;  // "Submarine"
+    word4D0 = game::exe::var::text::Submarine;  // "Submarine"
     ecx = entry - 0x4B4;
-    enter(c, entry - 0x4D0, 0x425850u, 0x50802Au);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x4D0, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xD6A);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at508035;
     eax = 1;
     goto at508037;
@@ -1771,20 +1771,20 @@ at508035:
 at508037:
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     memory<u8>(ebx + 0x4CC) = u8(u8(eax));
-    ecx = 0xCEB7A4u;  // "NotShip!"
+    ecx = game::exe::var::text::NotShip;  // "NotShip!"
     if (!zero) goto at50804B;
-    ecx = 0xCEB79Cu;  // "Ship"
+    ecx = game::exe::var::text::Ship;  // "Ship"
 at50804B:
     eax = word4B0;
     if (eax != esi) goto at508058;
-    eax = 0xE18D78u;
+    eax = game::exe::var::data::emptyText;
 at508058:
     word4D0 = ecx;
     word4D4 = eax;
-    word4D8 = 0xCEB76Cu;  // "GIAchievements::ModelLoadedCallback:Type=%s %s"
-    enter(c, entry - 0x4D8, 0x4254B0u, 0x508064u);
+    word4D8 = game::exe::var::text::GIAchievements_ModelLoadedCallback_Type;  // "GIAchievements::ModelLoadedCallback:Type=%s %s"
+    enter(c, entry - 0x4D8, game::exe::fn::planes::complain, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xDA4);
     if (memory<u8>(ebx + 0x4CC) == 0) goto at50807A;
-    { const u32 bits = memory<u32>(0xCEB4D4u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEB4D4); x0 = {}; x0.u[0] = bits; }
     goto at50807D;
 at50807A:
     x0 = {};
@@ -1797,17 +1797,17 @@ at50807D:
     eax = memory<u32>(eax + 0x44);
     edx = entry - 0x11C;
     word4D0 = edx;
-    enter(c, entry - 0x4D0, eax, 0x5080A0u);
+    enter(c, entry - 0x4D0, eax, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xDE0);
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
     setLow(eax, memory<u8>(ebx + 0x4CC));
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     word4B8 = x0.u[0];
     fpu.push(part<float>(word4B8, 0));
     if (zero) goto at5080C1;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A2B0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A2B0));
     goto at5080C7;
 at5080C1:
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3D78u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D78));
 at5080C7:
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     memory<float>(ebx + 0x84) = float(fpu.pop());
@@ -1819,10 +1819,10 @@ at5080C7:
     edx = memory<u32>(edx + 0x44);
     eax = entry - 0x12C;
     word4D0 = eax;
-    enter(c, entry - 0x4D0, edx, 0x5080F3u);
+    enter(c, entry - 0x4D0, edx, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xE33);
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A208u); x2 = {}; x2.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xD7A24Cu); x3 = {}; x3.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x3 = {}; x3.u[0] = bits; }
     x1 = x2;
     x1.f[0] -= memory<float>(eax);
     x2.f[0] -= memory<float>(eax + 8);
@@ -1835,7 +1835,7 @@ at5080C7:
     memory<u32>(edi + 0x40) = x0.u[0];
     memory<u32>(edi + 0x44) = x0.u[0];
     memory<u32>(edi + 0x4C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCEB4D4u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEB4D4); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x20) = x3.u[0];
     memory<u32>(edi + 0x34) = x3.u[0];
     memory<u32>(edi + 0x48) = x3.u[0];
@@ -1846,9 +1846,9 @@ at5080C7:
 at50816A:
     eax = word4B0;
     if (eax == esi) goto at508263;
-    word4D0 = 0xCEB7B0u;  // "Submarine"
+    word4D0 = game::exe::var::text::Submarine;  // "Submarine"
     word4D4 = eax;
-    enter(c, entry - 0x4D4, 0xBF7FBFu, 0x508181u);  // __stricmp
+    enter(c, entry - 0x4D4, game::exe::fn::other::stricmp, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xEC1);  // __stricmp
     setLow(eax, (eax == 0) ? 1 : 0);
     if (u8(eax) == 0) goto at508263;
     word474 = esi;
@@ -1860,15 +1860,15 @@ at50816A:
     part<u8>(word4, 0) = u8(0x14u);
     word468 = esi;
     word464 = esi;
-    enter(c, entry - 0x4D4, 0x41DD40u, 0x5081BAu);  // NativeString_Resize
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xEFA);  // NativeString_Resize
     eax = word464;
     if (eax == esi) goto at5081D8;
     ecx = word468;
     ecx += 1;
     word4D0 = ecx;
-    word4D4 = 0xCEB764u;  // "water"
+    word4D4 = game::exe::var::text::water;  // "water"
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0xBF7680u, 0x5081D5u);  // _memcpy
+    enter(c, entry - 0x4D8, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xF15);  // _memcpy
 at5081D8:
     edx = memory<u32>(ebx + 0x48C);
     eax = memory<u32>(edx + 0x160);
@@ -1879,7 +1879,7 @@ at5081D8:
     word4D4 = edx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x15u);
-    enter(c, entry - 0x4D4, 0xB6F9A0u, 0x508200u);  // Node_CollectDescendantsMatching
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_Node_CollectDescendantsMatching, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xF40);  // Node_CollectDescendantsMatching
     eax = word464;
     { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(0x14u);
@@ -1889,9 +1889,9 @@ at5081D8:
     ecx += 1;
     word4D4 = ecx;
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x508220u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xF60);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x508227u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xF67);  // SizedStoragePool_ReturnBlock
 at508227:
     esi = 0;
 at508230:
@@ -1906,12 +1906,12 @@ at508230:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = memory<u32>(ecx + esi * 4);
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x508255u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xF95);  // SceneNode_SetVisibilityFactor
     esi += 1;
     goto at508230;
 at50825A:
     word4D0 = ecx;
-    enter(c, entry - 0x4D0, 0xBF65ACu, 0x508260u);  // _free
+    enter(c, entry - 0x4D0, game::exe::fn::ship::deleteSlot, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xFA0);  // _free
 at508263:
     esi = 0;
     word4A4 = esi;
@@ -1923,15 +1923,15 @@ at508263:
     part<u8>(word4, 0) = u8(0x16u);
     word460 = esi;
     word45C = esi;
-    enter(c, entry - 0x4D4, 0x41DD40u, 0x50828Eu);  // NativeString_Resize
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xFCE);  // NativeString_Resize
     eax = word45C;
     if (eax == esi) goto at5082AC;
     ecx = word460;
     ecx += 1;
     word4D0 = ecx;
-    word4D4 = 0xCEB754u;  // "szarny letorik"
+    word4D4 = game::exe::var::text::szarny_letorik;  // "szarny letorik"
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0xBF7680u, 0x5082A9u);  // _memcpy
+    enter(c, entry - 0x4D8, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0xFE9);  // _memcpy
 at5082AC:
     edx = memory<u32>(ebx + 0x48C);
     eax = memory<u32>(edx + 0x160);
@@ -1942,7 +1942,7 @@ at5082AC:
     word4D4 = edx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x17u);
-    enter(c, entry - 0x4D4, 0xB6F9A0u, 0x5082D4u);  // Node_CollectDescendantsMatching
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_Node_CollectDescendantsMatching, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1014);  // Node_CollectDescendantsMatching
     eax = word45C;
     { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(0x16u);
@@ -1952,9 +1952,9 @@ at5082AC:
     ecx += 1;
     word4D4 = ecx;
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x5082F4u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1034);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x5082FBu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x103B);  // SizedStoragePool_ReturnBlock
 at5082FB:
     esi = 0;
     ecx = ecx;
@@ -1970,36 +1970,36 @@ at508300:
     word4D4 = ecx;
     part<float>(word4D4, 0) = float(fpu.pop());
     ecx = memory<u32>(ecx + esi * 4);
-    enter(c, entry - 0x4D4, 0xB6DA70u, 0x508325u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4D4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1065);  // SceneNode_SetVisibilityFactor
     esi += 1;
     goto at508300;
 at50832A:
-    word4D0 = 0xCEB740u;  // "UnitlibViewDistance"
+    word4D0 = game::exe::var::text::UnitlibViewDistance;  // "UnitlibViewDistance"
     eax = entry - 0x2D0;
     word4D4 = eax;
     ecx = entry - 0x390;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508343u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1083);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(word4, 0) = u8(0x18u);
-    enter(c, entry - 0x4CC, 0xB66050u, 0x508352u);  // LuaObject_IsNumber
+    enter(c, entry - 0x4CC, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1092);  // LuaObject_IsNumber
     ecx = entry - 0x2D0;
     setLow(ebx, u8(eax));
     part<u8>(word4, 0) = u8(0x16u);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508368u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x10A8);  // LuaObject_Destruct
     if (u8(ebx) == 0) goto at5083B1;
-    word4D0 = 0xCEB740u;  // "UnitlibViewDistance"
+    word4D0 = game::exe::var::text::UnitlibViewDistance;  // "UnitlibViewDistance"
     ecx = entry - 0x17C;
     word4D4 = ecx;
     ecx = entry - 0x390;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508385u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x10C5);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(word4, 0) = u8(0x19u);
-    enter(c, entry - 0x4CC, 0xB66270u, 0x508394u);  // LuaObject_GetNumber
+    enter(c, entry - 0x4CC, game::exe::fn::scriptArgs::toNumber, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x10D4);  // LuaObject_GetNumber
     esi = word490;
     ecx = entry - 0x17C;
     memory<float>(esi + 0x7C) = float(fpu.pop());
     part<u8>(word4, 0) = u8(0x16u);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x5083AFu);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x10EF);  // LuaObject_Destruct
     goto at5083BE;
 at5083B1:
     esi = word490;
@@ -2007,54 +2007,54 @@ at5083B1:
     memory<float>(esi + 0x7C) = float(fpu.pop());
 at5083BE:
     { const u32 bits = memory<u32>(esi + 0x7C); x0 = {}; x0.u[0] = bits; }
-    word4D0 = 0xCEB734u;  // "Platforms"
+    word4D0 = game::exe::var::text::Platforms;  // "Platforms"
     edx = entry - 0x37C;
     word4D4 = edx;
     ecx = entry - 0x390;
-    memory<u32>(0xE084F8u) = x0.u[0];
-    enter(c, entry - 0x4D4, 0xB67800u, 0x5083E4u);  // LuaObject_GetByName
+    memory<u32>(game::exe::var::data::data_E084F8) = x0.u[0];
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1124);  // LuaObject_GetByName
     ecx = entry - 0x37C;
     part<u8>(word4, 0) = u8(0x1Au);
-    enter(c, entry - 0x4CC, 0xB661B0u, 0x5083F8u);  // LuaObject_IsTable
+    enter(c, entry - 0x4CC, game::exe::fn::luaObject::isTable, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1138);  // LuaObject_IsTable
     if (u8(eax) == 0) goto at508E9E;
     ecx = entry - 0x3C0;
-    enter(c, entry - 0x4CC, 0xB65F50u, 0x50840Cu);  // LuaObject_Construct
+    enter(c, entry - 0x4CC, game::exe::fn::luaObject::construct, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x114C);  // LuaObject_Construct
     ecx = entry - 0x434;
     part<u8>(word4, 0) = u8(0x1Bu);
-    enter(c, entry - 0x4CC, 0xB65F50u, 0x508420u);  // LuaObject_Construct
+    enter(c, entry - 0x4CC, game::exe::fn::luaObject::construct, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1160);  // LuaObject_Construct
     eax = entry - 0x434;
     word4D0 = eax;
     ecx = entry - 0x3C0;
     word4D4 = ecx;
     ecx = entry - 0x37C;
     part<u8>(word4, 0) = u8(0x1Cu);
-    enter(c, entry - 0x4D4, 0xB67080u, 0x508444u);  // LuaObject_IterateFirst
+    enter(c, entry - 0x4D4, game::exe::fn::mission::firstPair, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1184);  // LuaObject_IterateFirst
     edx = entry - 0x3C0;
     word4D0 = edx;
     ecx = entry - 0x37C;
-    enter(c, entry - 0x4D0, 0xB66420u, 0x508458u);  // LuaObject_IsUnbound
+    enter(c, entry - 0x4D0, game::exe::fn::mission::pairsOver, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1198);  // LuaObject_IsUnbound
     if (u8(eax) != 0) goto at508E6B;
 at508460:
     ecx = entry - 0x3C0;
-    enter(c, entry - 0x4CC, 0xB66A60u, 0x50846Cu);  // LuaObject_IsInteger
+    enter(c, entry - 0x4CC, game::exe::fn::mission::isWhole, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x11AC);  // LuaObject_IsInteger
     if (u8(eax) == 0) goto at508E33;
-    word4D0 = 0xCEB730u;  // "Gun"
+    word4D0 = game::exe::var::text::Gun;  // "Gun"
     eax = entry - 0x280;
     word4D4 = eax;
     ecx = entry - 0x434;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x50848Du);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x11CD);  // LuaObject_GetByName
     ebx = word4AC;
     ebx |= 1;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x1Du);
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB661B0u, 0x5084A7u);  // LuaObject_IsTable
+    enter(c, entry - 0x4CC, game::exe::fn::luaObject::isTable, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x11E7);  // LuaObject_IsTable
     if (u8(eax) == 0) goto at508509;
-    word4D0 = 0xCEB730u;  // "Gun"
+    word4D0 = game::exe::var::text::Gun;  // "Gun"
     ecx = entry - 0x1B8;
     word4D4 = ecx;
     ecx = entry - 0x434;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x5084C4u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1204);  // LuaObject_GetByName
     word4D0 = 1;
     edx = entry - 0x2A8;
     ebx |= 2;
@@ -2062,12 +2062,12 @@ at508460:
     ecx = eax;
     word4 = 0x1Eu;
     word4AC = ebx;
-    enter(c, entry - 0x4D4, 0xB67720u, 0x5084E7u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byIndex, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1227);  // LuaObject_GetByIndex
     ebx |= 4;
     ecx = eax;
     word4 = 0x1Fu;
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB66A60u, 0x508500u);  // LuaObject_IsInteger
+    enter(c, entry - 0x4CC, game::exe::fn::mission::isWhole, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1240);  // LuaObject_IsInteger
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     part<u8>(word4BC, 3) = u8(0);
     if (!zero) goto at50850E;
@@ -2080,7 +2080,7 @@ at50850E:
     ebx &= 0xFFFFFFFBu;
     ecx = entry - 0x2A8;
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508531u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1271);  // LuaObject_Destruct
 at508531:
     { const u8 result = u8(u8(ebx) & 2); zero = result == 0; }
     word4 = 0x1Du;
@@ -2088,7 +2088,7 @@ at508531:
     ebx &= 0xFFFFFFFDu;
     ecx = entry - 0x1B8;
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508554u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1294);  // LuaObject_Destruct
 at508554:
     { const u8 result = u8(u8(ebx) & 1); zero = result == 0; }
     word4 = 0x1Cu;
@@ -2096,78 +2096,78 @@ at508554:
     ebx &= 0xFFFFFFFEu;
     ecx = entry - 0x280;
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508577u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x12B7);  // LuaObject_Destruct
 at508577:
     if (part<u8>(word4BC, 3) != 0) goto at508E33;
-    word4D0 = 0xCEB730u;  // "Gun"
+    word4D0 = game::exe::var::text::Gun;  // "Gun"
     eax = entry - 0x258;
     word4D4 = eax;
     ecx = entry - 0x434;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x50859Bu);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x12DB);  // LuaObject_GetByName
     word4D0 = 1;
     ecx = entry - 0x168;
     word4D4 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x20u);
-    enter(c, entry - 0x4D4, 0xB67720u, 0x5085B4u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byIndex, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x12F4);  // LuaObject_GetByIndex
     ecx = eax;
     part<u8>(word4, 0) = u8(0x21u);
-    enter(c, entry - 0x4CC, 0xB66290u, 0x5085C3u);  // LuaObject_GetInteger
+    enter(c, entry - 0x4CC, game::exe::fn::scriptArgs::toInteger, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1303);  // LuaObject_GetInteger
     ecx = entry - 0x168;
     ebp = eax;
     part<u8>(word4, 0) = u8(0x20u);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x5085D9u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1319);  // LuaObject_Destruct
     ecx = entry - 0x258;
     part<u8>(word4, 0) = u8(0x1Cu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x5085EDu);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x132D);  // LuaObject_Destruct
     word4D0 = ebp;
     edx = entry - 0x230;
     word4D4 = edx;
     ecx = entry - 0x348;
-    enter(c, entry - 0x4D4, 0xB67720u, 0x508602u);  // LuaObject_GetByIndex
-    word4D0 = 0xCE5FD0u;  // "Mesh"
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byIndex, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1342);  // LuaObject_GetByIndex
+    word4D0 = game::exe::var::scene::textMesh;  // "Mesh"
     ecx = entry - 0x190;
     word4D4 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x22u);
-    enter(c, entry - 0x4D4, 0xB67800u, 0x50861Eu);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x135E);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(word4, 0) = u8(0x23u);
-    enter(c, entry - 0x4CC, 0xB660A0u, 0x50862Du);  // LuaObject_IsString
+    enter(c, entry - 0x4CC, game::exe::fn::script::BSP_LuaObject_IsString, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x136D);  // LuaObject_IsString
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     ecx = entry - 0x190;
     setLow(ebx, (zero) ? 1 : 0);
     part<u8>(word4, 0) = u8(0x22u);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508646u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1386);  // LuaObject_Destruct
     ecx = entry - 0x230;
     part<u8>(word4, 0) = u8(0x1Cu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x50865Au);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x139A);  // LuaObject_Destruct
     if (u8(ebx) != 0) goto at508E33;
     word4D0 = 4;
     ebx = 0;
     edi = 0xFu;
-    word4D4 = 0xCEB728u;  // "slot"
+    word4D4 = game::exe::var::text::slot;  // "slot"
     ecx = entry - 0x3AC;
     word394 = edi;
     word398 = ebx;
     part<u8>(word3A8, 0) = u8(u8(ebx));
-    enter(c, entry - 0x4D4, 0x408720u, 0x508691u);  // CharacterString_AssignCounted
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x13D1);  // CharacterString_AssignCounted
     ecx = entry - 0x3C0;
     part<u8>(word4, 0) = u8(0x24u);
-    enter(c, entry - 0x4CC, 0xB66290u, 0x5086A5u);  // LuaObject_GetInteger
+    enter(c, entry - 0x4CC, game::exe::fn::scriptArgs::toInteger, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x13E5);  // LuaObject_GetInteger
     word4D0 = eax;
     eax = arg2;
     ecx = memory<u32>(eax + 0x10);
     edx = entry - 0x3AC;
     word4D4 = edx;
-    enter(c, entry - 0x4D4, 0x718000u, 0x5086BDu);  // GameResource_FindLastNamedPointGroup
+    enter(c, entry - 0x4D4, game::exe::fn::files::BSP_GameResource_FindLastNamedPointGroup, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x13FD);  // GameResource_FindLastNamedPointGroup
     { const u32 left = word394, right = 0x10u, result = u32(left - right); carry = left < right; }
     esi = eax;
     part<u8>(word4, 0) = u8(0x1Cu);
     if (carry) goto at5086E1;
     ecx = word3A8;
     word4D0 = ecx;
-    enter(c, entry - 0x4D0, 0xBF65ACu, 0x5086DEu);  // _free
+    enter(c, entry - 0x4D0, game::exe::fn::ship::deleteSlot, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x141E);  // _free
 at5086E1:
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     word394 = edi;
@@ -2186,7 +2186,7 @@ at5086E1:
     eax += edx;
     if (s32(eax) <= 2) goto at508E33;
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     eax = memory<u32>(esi + 0x48);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     word400 = x1.u[0];
@@ -2216,7 +2216,7 @@ at5086E1:
     eax += edx;
     if (eax != 0) goto at5087E6;
 at5087E1:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x5087E6u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1526);  // LIBCRT_unmatched_00bf6713
 at5087E6:
     eax = memory<u32>(esi + 0x48);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -2237,7 +2237,7 @@ at5087E6:
     ecx += edx;
     if (ecx != 0) goto at508832;
 at50882D:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x508832u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1572);  // LIBCRT_unmatched_00bf6713
 at508832:
     eax = memory<u32>(esi + 0x48);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -2253,7 +2253,7 @@ at508832:
     eax += edx;
     if (eax > 2) goto at50885A;
 at508855:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x50885Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x159A);  // LIBCRT_unmatched_00bf6713
 at50885A:
     eax = memory<u32>(esi + 0x48);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -2283,7 +2283,7 @@ at50885A:
     eax += edx;
     if (eax != 0) goto at5088BB;
 at5088B6:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x5088BBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x15FB);  // LIBCRT_unmatched_00bf6713
 at5088BB:
     eax = memory<u32>(esi + 0x48);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -2299,7 +2299,7 @@ at5088BB:
     eax += edx;
     if (eax > 1) goto at5088E3;
 at5088DE:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x5088E3u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1623);  // LIBCRT_unmatched_00bf6713
 at5088E3:
     eax = memory<u32>(esi + 0x48);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -2329,7 +2329,7 @@ at5088E3:
     ecx += edx;
     if (ecx != 0) goto at508944;
 at50893F:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x508944u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1684);  // LIBCRT_unmatched_00bf6713
 at508944:
     edi = memory<u32>(esi + 0x48);
     if (edi == 0) goto at508965;
@@ -2343,7 +2343,7 @@ at508944:
     eax += edx;
     if (eax > 2) goto at50896A;
 at508965:
-    enter(c, entry - 0x4CC, 0xBF6713u, 0x50896Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x4CC, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x16AA);  // LIBCRT_unmatched_00bf6713
 at50896A:
     esi = memory<u32>(esi + 0x48);
     fpu.push(memory<float>(esi + 0x18));
@@ -2366,7 +2366,7 @@ at50896A:
     part<float>(word440, 0) = float(fpu.pop());
     fpu.push(part<float>(word4B8, 0));
     part<float>(word43C, 0) = float(fpu.pop());
-    enter(c, entry - 0x4D0, 0x4F9B30u, 0x5089C6u);  // Vector3f_Cross
+    enter(c, entry - 0x4D0, game::exe::fn::other::BSP_Vector3f_Cross, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1706);  // Vector3f_Cross
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 4); x1 = {}; x1.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 8); x2 = {}; x2.u[0] = bits; }
@@ -2374,54 +2374,54 @@ at50896A:
     word3F0 = x0.u[0];
     word3EC = x1.u[0];
     word3E8 = x2.u[0];
-    enter(c, entry - 0x4CC, 0x85DC80u, 0x5089FBu);  // Matrix_OrthonormalizeBasisRows
+    enter(c, entry - 0x4CC, game::exe::fn::math::makeSquare, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x173B);  // Matrix_OrthonormalizeBasisRows
     x0 = {};
-    word4D0 = 0xCEB71Cu;  // "RestAngles"
+    word4D0 = game::exe::var::text::RestAngles;  // "RestAngles"
     eax = entry - 0x140;
     word4D4 = eax;
     ecx = entry - 0x434;
     word420 = x0.u[0];
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508A20u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1760);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(word4, 0) = u8(0x25u);
-    enter(c, entry - 0x4CC, 0xB661B0u, 0x508A2Fu);  // LuaObject_IsTable
+    enter(c, entry - 0x4CC, game::exe::fn::luaObject::isTable, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x176F);  // LuaObject_IsTable
     ecx = entry - 0x140;
     setLow(ebx, u8(eax));
     part<u8>(word4, 0) = u8(0x1Cu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508A45u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1785);  // LuaObject_Destruct
     if (u8(ebx) == 0) goto at508A8F;
-    word4D0 = 0xCEB71Cu;  // "RestAngles"
+    word4D0 = game::exe::var::text::RestAngles;  // "RestAngles"
     ecx = entry - 0x208;
     word4D4 = ecx;
     ecx = entry - 0x434;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508A62u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x17A2);  // LuaObject_GetByName
     edx = entry - 0x450;
     word4D0 = edx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x26u);
-    enter(c, entry - 0x4D0, 0xB679F0u, 0x508A76u);  // LuaObject_GetVector2
+    enter(c, entry - 0x4D0, game::exe::fn::script::BSP_LuaObject_GetVector2, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x17B6);  // LuaObject_GetVector2
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     word420 = x0.u[0];
     ecx = entry - 0x208;
     goto at508CF7;
 at508A8F:
-    word4D0 = 0xCEB714u;  // "Windows"
+    word4D0 = game::exe::var::text::Windows;  // "Windows"
     eax = entry - 0x2E4;
     word4D4 = eax;
     ecx = entry - 0x434;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508AA8u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x17E8);  // LuaObject_GetByName
     ebx = word4AC;
     ebx |= 8;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x27u);
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB661B0u, 0x508AC2u);  // LuaObject_IsTable
+    enter(c, entry - 0x4CC, game::exe::fn::luaObject::isTable, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1802);  // LuaObject_IsTable
     if (u8(eax) == 0) goto at508B24;
-    word4D0 = 0xCEB714u;  // "Windows"
+    word4D0 = game::exe::var::text::Windows;  // "Windows"
     ecx = entry - 0x30C;
     word4D4 = ecx;
     ecx = entry - 0x434;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508ADFu);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x181F);  // LuaObject_GetByName
     word4D0 = 1;
     edx = entry - 0x320;
     ebx |= 0x10u;
@@ -2429,12 +2429,12 @@ at508A8F:
     ecx = eax;
     word4 = 0x28u;
     word4AC = ebx;
-    enter(c, entry - 0x4D4, 0xB67720u, 0x508B02u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byIndex, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1842);  // LuaObject_GetByIndex
     ebx |= 0x20u;
     ecx = eax;
     word4 = 0x29u;
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB661B0u, 0x508B1Bu);  // LuaObject_IsTable
+    enter(c, entry - 0x4CC, game::exe::fn::luaObject::isTable, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x185B);  // LuaObject_IsTable
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     part<u8>(word4BC, 3) = u8(1);
     if (!zero) goto at508B29;
@@ -2447,7 +2447,7 @@ at508B29:
     ebx &= 0xFFFFFFDFu;
     ecx = entry - 0x320;
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508B4Cu);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x188C);  // LuaObject_Destruct
 at508B4C:
     { const u8 result = u8(u8(ebx) & 0x10u); zero = result == 0; }
     word4 = 0x27u;
@@ -2455,7 +2455,7 @@ at508B4C:
     ebx &= 0xFFFFFFEFu;
     ecx = entry - 0x30C;
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508B6Fu);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x18AF);  // LuaObject_Destruct
 at508B6F:
     { const u8 result = u8(u8(ebx) & 8); zero = result == 0; }
     word4 = 0x1Cu;
@@ -2463,85 +2463,85 @@ at508B6F:
     ebx &= 0xFFFFFFF7u;
     ecx = entry - 0x2E4;
     word4AC = ebx;
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508B92u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x18D2);  // LuaObject_Destruct
 at508B92:
     if (part<u8>(word4BC, 3) == 0) goto at508D04;
-    word4D0 = 0xCEB714u;  // "Windows"
+    word4D0 = game::exe::var::text::Windows;  // "Windows"
     eax = entry - 0x2BC;
     word4D4 = eax;
     ecx = entry - 0x434;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508BB6u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x18F6);  // LuaObject_GetByName
     word4D0 = 1;
     ecx = entry - 0x35C;
     word4D4 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x2Au);
-    enter(c, entry - 0x4D4, 0xB67720u, 0x508BCFu);  // LuaObject_GetByIndex
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byIndex, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x190F);  // LuaObject_GetByIndex
     ecx = entry - 0x2BC;
     part<u8>(word4, 0) = u8(0x2Cu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508BE3u);  // LuaObject_Destruct
-    word4D0 = 0xCEB704u;  // "MinHorzAngle"
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1923);  // LuaObject_Destruct
+    word4D0 = game::exe::var::text::MinHorzAngle;  // "MinHorzAngle"
     edx = entry - 0x26C;
     word4D4 = edx;
     ecx = entry - 0x35C;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508BFCu);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x193C);  // LuaObject_GetByName
     esi = eax;
-    word4D0 = 0xCEB6F4u;  // "MaxHorzAngle"
+    word4D0 = game::exe::var::text::MaxHorzAngle;  // "MaxHorzAngle"
     eax = entry - 0x294;
     word4D4 = eax;
     ecx = entry - 0x35C;
     part<u8>(word4, 0) = u8(0x2Du);
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508C1Fu);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x195F);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(word4, 0) = u8(0x2Eu);
-    enter(c, entry - 0x4CC, 0xB66270u, 0x508C2Eu);  // LuaObject_GetNumber
+    enter(c, entry - 0x4CC, game::exe::fn::scriptArgs::toNumber, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x196E);  // LuaObject_GetNumber
     memory<double>(entry - 0x480) = fpu.pop();
     ecx = esi;
-    enter(c, entry - 0x4CC, 0xB66270u, 0x508C39u);  // LuaObject_GetNumber
+    enter(c, entry - 0x4CC, game::exe::fn::scriptArgs::toNumber, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1979);  // LuaObject_GetNumber
     fpu[0] = fpu.add(fpu[0], memory<double>(entry - 0x480));
     ecx = entry - 0x294;
     part<u8>(word4, 0) = u8(0x2Du);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     part<float>(word420, 0) = float(fpu.pop());
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508C5Eu);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x199E);  // LuaObject_Destruct
     ecx = entry - 0x26C;
     part<u8>(word4, 0) = u8(0x2Cu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508C72u);  // LuaObject_Destruct
-    word4D0 = 0xCEB6E4u;  // "MinVertAngle"
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x19B2);  // LuaObject_Destruct
+    word4D0 = game::exe::var::text::MinVertAngle;  // "MinVertAngle"
     ecx = entry - 0x21C;
     word4D4 = ecx;
     ecx = entry - 0x35C;
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508C8Bu);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x19CB);  // LuaObject_GetByName
     esi = eax;
-    word4D0 = 0xCEB6D4u;  // "MaxVertAngle"
+    word4D0 = game::exe::var::text::MaxVertAngle;  // "MaxVertAngle"
     edx = entry - 0x244;
     word4D4 = edx;
     ecx = entry - 0x35C;
     part<u8>(word4, 0) = u8(0x2Fu);
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508CAEu);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x19EE);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(word4, 0) = u8(0x30u);
-    enter(c, entry - 0x4CC, 0xB66270u, 0x508CBDu);  // LuaObject_GetNumber
+    enter(c, entry - 0x4CC, game::exe::fn::scriptArgs::toNumber, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x19FD);  // LuaObject_GetNumber
      fpu.drop();
     ecx = esi;
-    enter(c, entry - 0x4CC, 0xB66270u, 0x508CC6u);  // LuaObject_GetNumber
+    enter(c, entry - 0x4CC, game::exe::fn::scriptArgs::toNumber, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A06);  // LuaObject_GetNumber
      fpu.drop();
     ecx = entry - 0x244;
     part<u8>(word4, 0) = u8(0x2Fu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508CDCu);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A1C);  // LuaObject_Destruct
     ecx = entry - 0x21C;
     part<u8>(word4, 0) = u8(0x2Cu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508CF0u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A30);  // LuaObject_Destruct
     ecx = entry - 0x35C;
 at508CF7:
     part<u8>(word4, 0) = u8(0x1Cu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508D04u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A44);  // LuaObject_Destruct
 at508D04:
     word4D0 = 0x60u;
-    enter(c, entry - 0x4D0, 0xBF681Bu, 0x508D0Bu);  // operator_new_00bf681b
+    enter(c, entry - 0x4D0, game::exe::fn::crt::newMemory, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A4B);  // operator_new_00bf681b
     if (eax == 0) goto at508D1D;
     ecx = eax;
-    enter(c, entry - 0x4CC, 0x4FCFC0u, 0x508D19u);  // TacticalLibraryPreviewModel_Construct
+    enter(c, entry - 0x4CC, game::exe::fn::models::BSP_TacticalLibraryPreviewModel_Construct, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A59);  // TacticalLibraryPreviewModel_Construct
     ebx = eax;
     goto at508D1F;
 at508D1D:
@@ -2551,16 +2551,16 @@ at508D1F:
     eax = entry - 0x1CC;
     word4D4 = eax;
     ecx = entry - 0x348;
-    enter(c, entry - 0x4D4, 0xB67720u, 0x508D34u);  // LuaObject_GetByIndex
-    word4D0 = 0xCE5FD0u;  // "Mesh"
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byIndex, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A74);  // LuaObject_GetByIndex
+    word4D0 = game::exe::var::scene::textMesh;  // "Mesh"
     ecx = entry - 0x1F4;
     word4D4 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x31u);
-    enter(c, entry - 0x4D4, 0xB67800u, 0x508D50u);  // LuaObject_GetByName
+    enter(c, entry - 0x4D4, game::exe::fn::lua::byName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A90);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(word4, 0) = u8(0x32u);
-    enter(c, entry - 0x4CC, 0xB662B0u, 0x508D5Fu);  // LuaObject_GetString
+    enter(c, entry - 0x4CC, game::exe::fn::lua::text, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1A9F);  // LuaObject_GetString
     edi = eax;
     { const u32 result = u32(edi); zero = result == 0; }
     esi = ebx + 8;
@@ -2579,72 +2579,72 @@ at508D7F:
     word4D0 = 0;
     word4D4 = eax;
     ecx = esi;
-    enter(c, entry - 0x4D4, 0x41DD40u, 0x508D89u);  // NativeString_Resize
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1AC9);  // NativeString_Resize
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto at508D9D;
     ecx = memory<u32>(esi);
     word4D0 = ecx;
     word4D4 = edi;
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0xBF7680u, 0x508D9Au);  // _memcpy
+    enter(c, entry - 0x4D8, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1ADA);  // _memcpy
 at508D9D:
     ecx = entry - 0x1F4;
     part<u8>(word4, 0) = u8(0x31u);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508DB1u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1AF1);  // LuaObject_Destruct
     ecx = entry - 0x1CC;
     part<u8>(word4, 0) = u8(0x1Cu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508DC5u);  // LuaObject_Destruct
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1B05);  // LuaObject_Destruct
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(word420, 0);
     edx = entry - 0x48C;
     ecx = entry - 0x4C;
     memory<u32>(ebx + 0x18) = 1;
     word48C = x0.u[0];
-    enter(c, entry - 0x4CC, 0xB646E0u, 0x508DF3u);  // Matrix_BuildRotationY
+    enter(c, entry - 0x4CC, game::exe::fn::matrix::buildRotationY, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1B33);  // Matrix_BuildRotationY
     word4D0 = eax;
     ecx = entry - 0x10C;
-    enter(c, entry - 0x4D0, 0x4134F0u, 0x508E00u);  // Matrix_Copy4x4X87
+    enter(c, entry - 0x4D0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1B40);  // Matrix_Copy4x4X87
     edx = entry - 0x400;
     word4D0 = edx;
     eax = entry - 0xCC;
     word4D4 = eax;
     ecx = entry - 0x10C;
-    enter(c, entry - 0x4D4, 0x413920u, 0x508E1Cu);  // Matrix_Multiply4x4
+    enter(c, entry - 0x4D4, game::exe::fn::ship::multiplied, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1B5C);  // Matrix_Multiply4x4
     word4D0 = eax;
     ecx = ebx + 0x20;
-    enter(c, entry - 0x4D0, 0x4134F0u, 0x508E25u);  // Matrix_Copy4x4X87
+    enter(c, entry - 0x4D0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1B65);  // Matrix_Copy4x4X87
     word4D0 = ebx;
     word4D4 = esi;
-    enter(c, entry - 0x4D4, 0x4FDE20u, 0x508E2Cu);  // LoadingQueue_GetInstance
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_LoadingQueue_GetInstance, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1B6C);  // LoadingQueue_GetInstance
     ecx = eax;
-    enter(c, entry - 0x4D4, 0x504D20u, 0x508E33u);  // LoadingQueue_SubmitWork
+    enter(c, entry - 0x4D4, game::exe::fn::other::BSP_LoadingQueue_SubmitWork, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1B73);  // LoadingQueue_SubmitWork
 at508E33:
     ecx = entry - 0x434;
     word4D0 = ecx;
     edx = entry - 0x3C0;
     word4D4 = edx;
     ecx = entry - 0x37C;
-    enter(c, entry - 0x4D4, 0xB67190u, 0x508E4Fu);  // LuaObject_IterateNext
+    enter(c, entry - 0x4D4, game::exe::fn::mission::nextPair, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1B8F);  // LuaObject_IterateNext
     eax = entry - 0x3C0;
     word4D0 = eax;
     ecx = entry - 0x37C;
-    enter(c, entry - 0x4D0, 0xB66420u, 0x508E63u);  // LuaObject_IsUnbound
+    enter(c, entry - 0x4D0, game::exe::fn::mission::pairsOver, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1BA3);  // LuaObject_IsUnbound
     if (u8(eax) == 0) goto at508460;
 at508E6B:
     ecx = entry - 0x434;
     part<u8>(word4, 0) = u8(0x1Bu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508E7Fu);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1BBF);  // LuaObject_Destruct
     ecx = entry - 0x3C0;
     part<u8>(word4, 0) = u8(0x1Au);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508E93u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1BD3);  // LuaObject_Destruct
     edi = arg2;
     esi = word490;
 at508E9E:
     if (memory<u8>(esi + 0x4CC) == 0) goto at508FA2;
-    word4D0 = 0xCEB6C0u;  // "PartAnims.Wings.1"
+    word4D0 = game::exe::var::text::PartAnims_Wings_1;  // "PartAnims.Wings.1"
     ecx = entry - 0x408;
     part<u8>(word4BC, 3) = u8(1);
-    enter(c, entry - 0x4D0, 0x41E870u, 0x508EC1u);  // NativeString_Assign
+    enter(c, entry - 0x4D0, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1C01);  // NativeString_Assign
     ecx = entry - 0x4B9;
     word4D0 = ecx;
     edx = entry - 0x408;
@@ -2654,17 +2654,17 @@ at508E9E:
     word4D8 = eax;
     ecx = entry - 0x390;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x4D8, 0xB68D70u, 0x508EEBu);  // LuaObject_ResolveDotPath
+    enter(c, entry - 0x4D8, game::exe::fn::script::BSP_LuaObject_ResolveDotPath, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1C2B);  // LuaObject_ResolveDotPath
     fpu.push(0.0);
     word4D0 = ecx;
     part<float>(word4D0, 0) = float(fpu.pop());
     ecx = eax;
     part<u8>(word4, 0) = u8(0x34u);
-    enter(c, entry - 0x4D0, 0xB66330u, 0x508F00u);  // LuaReference_GetFloatOrDefault
+    enter(c, entry - 0x4D0, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1C40);  // LuaReference_GetFloatOrDefault
     part<float>(word48C, 0) = float(fpu.pop());
     ecx = entry - 0x1A4;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508F17u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1C57);  // LuaObject_Destruct
     eax = word404;
     esi = 0;
     { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
@@ -2675,14 +2675,14 @@ at508E9E:
     ecx += 1;
     word4D4 = ecx;
     word4D8 = eax;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x508F3Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1C7F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x508F46u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1C86);  // SizedStoragePool_ReturnBlock
 at508F46:
     if (part<u8>(word4BC, 3) == 0) goto at508FA4;
-    word4D0 = 0xCE4830u;  // "default"
+    word4D0 = game::exe::var::text::default_;  // "default"
     ecx = entry - 0x498;
-    enter(c, entry - 0x4D0, 0x41E870u, 0x508F5Bu);  // NativeString_Assign
+    enter(c, entry - 0x4D0, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1C9B);  // NativeString_Assign
     fpu.push(part<float>(word48C, 0));
     word4D0 = ecx;
     ecx = entry - 0x498;
@@ -2690,7 +2690,7 @@ at508F46:
     word4D4 = ecx;
     ecx = word488;
     part<u8>(word4, 0) = u8(0x35u);
-    enter(c, entry - 0x4D4, 0xB6E110u, 0x508F79u);  // Node_ApplyAnimationByName
+    enter(c, entry - 0x4D4, game::exe::fn::models::BSP_Node_ApplyAnimationByName, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1CB9);  // Node_ApplyAnimationByName
     ecx = word494;
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(0x1Au);
@@ -2700,20 +2700,20 @@ at508F46:
     eax += 1;
     word4D4 = eax;
     word4D8 = ecx;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x508F99u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1CD9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x508FA0u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1CE0);  // SizedStoragePool_ReturnBlock
     goto at508FA4;
 at508FA2:
     esi = 0;
 at508FA4:
     ecx = entry - 0x37C;
     part<u8>(word4, 0) = u8(0x16u);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x508FB8u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1CF8);  // LuaObject_Destruct
     eax = word4A4;
     if (eax == esi) goto at508FC9;
     word4D0 = eax;
-    enter(c, entry - 0x4D0, 0xBF65ACu, 0x508FC6u);  // _free
+    enter(c, entry - 0x4D0, game::exe::fn::ship::deleteSlot, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1D06);  // _free
 at508FC9:
     ecx = word4B0;
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -2727,19 +2727,19 @@ at508FC9:
     eax += 1;
     word4D4 = eax;
     word4D8 = ecx;
-    enter(c, entry - 0x4D8, 0x419CC0u, 0x508FF5u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D8, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1D35);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D8, 0xBD1510u, 0x508FFCu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D8, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1D3C);  // SizedStoragePool_ReturnBlock
 at508FFC:
     ecx = entry - 0x348;
     part<u8>(word4, 0) = u8(0xDu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x509010u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1D50);  // LuaObject_Destruct
     ecx = entry - 0x390;
     part<u8>(word4, 0) = u8(0xCu);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x509024u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1D64);  // LuaObject_Destruct
     ecx = entry - 0x334;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x4CC, 0xB67700u, 0x509038u);  // LuaObject_Destruct
+    enter(c, entry - 0x4CC, game::exe::fn::lua::end, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1D78);  // LuaObject_Destruct
     ebx = word490;
 at50903C:
     ecx = word488;
@@ -2747,17 +2747,17 @@ at50903C:
     edx = memory<u32>(edx + 0x38);
     eax = edi + 0x20;
     word4D0 = eax;
-    enter(c, entry - 0x4D0, edx, 0x50904Bu);
+    enter(c, entry - 0x4D0, edx, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1D8B);
     word48C = edi;
     eax = entry - 0x48C;
     word4D0 = eax;
     ecx = ebx + 0x5C4;
     part<u8>(word4, 0) = u8(0x36u);
-    enter(c, entry - 0x4D0, 0x504870u, 0x509067u);  // TMPL_RefPtrArray_PushBack_00504870
+    enter(c, entry - 0x4D0, game::exe::fn::other::TMPL_RefPtrArray_PushBack_00504870, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1DA7);  // TMPL_RefPtrArray_PushBack_00504870
     ecx = edi + 4;
     word4D0 = ecx;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x4D0, memory<u32>(0xCE2220u), 0x509079u);
+    enter(c, entry - 0x4D0, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1DB9);
     { const u32 result = u32(eax); zero = result == 0; }
     esi = word4CC;
     ebp = word4C8;
@@ -2765,17 +2765,17 @@ at50903C:
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x4C4, eax, 0x509087u);
+    enter(c, entry - 0x4C4, eax, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1DC7);
 at509087:
-    word4C8 = 0xCEB6BCu;  // "gun"
+    word4C8 = game::exe::var::text::gun;  // "gun"
     ecx = entry - 0x498;
-    enter(c, entry - 0x4C8, 0x41E870u, 0x509095u);  // NativeString_Assign
-    { const u32 bits = memory<u32>(0xCE3800u); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0x4C8, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1DD5);  // NativeString_Assign
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x0 = {}; x0.u[0] = bits; }
     ecx = memory<u32>(ebx + 0x48C);
     word4A8 = x0.u[0];
     word4A4 = x0.u[0];
     word4A0 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     word49C = x0.u[0];
     eax = memory<u32>(ecx + 0x160);
     eax = memory<u32>(eax + 0xC);
@@ -2784,7 +2784,7 @@ at509087:
     edx = entry - 0x498;
     ecx = eax;
     part<u8>(word4, 0) = u8(0x37u);
-    enter(c, entry - 0x4C8, 0xB85200u, 0x5090E4u);  // Model_GetDiffuseColorByEffect_Provisional
+    enter(c, entry - 0x4C8, game::exe::fn::models::BSP_Model_GetDiffuseColorByEffect_Provisional, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1E24);  // Model_GetDiffuseColorByEffect_Provisional
     eax = word494;
     { const u32 result = u32(eax); zero = result == 0; }
     part<u8>(word4, 0) = u8(5);
@@ -2794,26 +2794,26 @@ at509087:
     ecx += 1;
     word4CC = ecx;
     word4D0 = eax;
-    enter(c, entry - 0x4D0, 0x419CC0u, 0x509104u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4D0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1E44);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4D0, 0xBD1510u, 0x50910Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4D0, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1E4B);  // SizedStoragePool_ReturnBlock
 at50910B:
     eax = memory<u32>(ebx + 0x48C);
     ecx = memory<u32>(eax + 0x160);
-    word4C8 = 0xCEB6ACu;  // "belsocockpit"
-    enter(c, entry - 0x4C8, 0x71AD50u, 0x509121u);  // Model_FindNoteNode
+    word4C8 = game::exe::var::text::belsocockpit;  // "belsocockpit"
+    enter(c, entry - 0x4C8, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1E61);  // Model_FindNoteNode
     if (eax == 0) goto at509134;
     fpu.push(0.0);
     word4C8 = 0;
     word4CC = ecx;
     part<float>(word4CC, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4CC, 0xB6DA70u, 0x509134u);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4CC, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1E74);  // SceneNode_SetVisibilityFactor
 at509134:
     ecx = memory<u32>(ebx + 0x48C);
     ecx = memory<u32>(ecx + 0x160);
-    word4C8 = 0xCEB69Cu;  // "kulsocockpit"
-    enter(c, entry - 0x4C8, 0x71AD50u, 0x50914Au);  // Model_FindNoteNode
+    word4C8 = game::exe::var::text::kulsocockpit;  // "kulsocockpit"
+    enter(c, entry - 0x4C8, game::exe::fn::node::find, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1E8A);  // Model_FindNoteNode
     { const u32 result = u32(eax); zero = result == 0; }
     edi = word4C4;
     ebx = word4C0;
@@ -2823,12 +2823,12 @@ at509134:
     word4C4 = ecx;
     part<float>(word4C4, 0) = float(fpu.pop());
     ecx = eax;
-    enter(c, entry - 0x4C4, 0xB6DA70u, 0x50915Fu);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 0x4C4, game::exe::fn::node::setVisibility, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1E9F);  // SceneNode_SetVisibilityFactor
 at50915F:
     eax = word414;
     if (eax == 0) goto at509173;
     word4C0 = eax;
-    enter(c, entry - 0x4C0, 0xBF65ACu, 0x509170u);  // _free
+    enter(c, entry - 0x4C0, game::exe::fn::ship::deleteSlot, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded + 0x1EB0);  // _free
 at509173:
     ecx = wordC;
     memory<u32>(x32::g_fs) = ecx;
@@ -2836,8 +2836,8 @@ at509173:
 }
 
 x32::Rep rows[] = {
-    {0x4EC0EA, "auto_mixed", "sub_4EC0EA", enter_4EC0EA},
-    {0x5072C0, "auto_mixed", "TacticalLibraryPreview_OnModelLoaded", enter_5072C0},
+    {s32(game::exe::fn::shared::fn_4EC0EA), "auto_mixed", "sub_4EC0EA", enter_4EC0EA},
+    {s32(game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded), "auto_mixed", "TacticalLibraryPreview_OnModelLoaded", enter_5072C0},
 };
 const bool installed = install(rows);
 }  // namespace

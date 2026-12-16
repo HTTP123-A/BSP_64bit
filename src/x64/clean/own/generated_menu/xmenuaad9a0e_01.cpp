@@ -11,10 +11,10 @@ void GuiMovie_DescribeProperties(GuiMovie* self, Object_2* object) {
     s32 secondPair = self->secondPair;
     Object_4 local{};
     local.field_0 = 0;
-    local.field_4 = 0xce3a0c;
+    local.field_4 = game::exe::var::strings::empty;
     TaggedValue taggedValue{};
     taggedValue.tag = 0;
-    if (secondPair == 0) secondPair = 0xf8bd94;
+    if (secondPair == 0) secondPair = game::exe::var::data::data_F8BD94;
     taggedValue.value = secondPair;
     if (!exe::TaggedValue_Equals(&taggedValue, &local)) {
         callVirtual(object, 3, {0, kText_MovieName, taggedValue.tag, taggedValue.value});
@@ -186,23 +186,23 @@ void function_AAEB60() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0xAAD9A0, "auto_menu", "GuiMovie_DescribeProperties", GAME_MEMBER(GuiMovie_DescribeProperties)},
-    {0xAADF40, "auto_menu", "GuiMovie_Update", GAME_MEMBER(GuiMovie_Update)},
-    {0xAAE0C0, "auto_menu", "function_AAE0C0", GAME_CDECL(function_AAE0C0)},
-    {0xAAE130, "auto_menu", "function_AAE130", GAME_CDECL(function_AAE130)},
-    {0xAAE230, "auto_menu", "function_AAE230", GAME_CDECL(function_AAE230)},
-    {0xAAE2A0, "auto_menu", "function_AAE2A0", GAME_CDECL(function_AAE2A0)},
-    {0xAAE3F0, "auto_menu", "GuiStringRecord24_CopyConstruct", GAME_MEMBER(GuiStringRecord24_CopyConstruct)},
-    {0xAAE520, "auto_menu", "function_AAE520", GAME_CDECL(function_AAE520)},
-    {0xAAE580, "auto_menu", "function_AAE580", GAME_CDECL(function_AAE580)},
-    {0xAAE5F0, "auto_menu", "function_AAE5F0", GAME_CDECL(function_AAE5F0)},
-    {0xAAE650, "auto_menu", "function_AAE650", GAME_CDECL(function_AAE650)},
-    {0xAAEB60, "auto_menu", "function_AAEB60", GAME_STDCALL(function_AAEB60)},
+    {EXE_ROW(fn::menu::GuiMovie_DescribeProperties), "auto_menu", "GuiMovie_DescribeProperties", GAME_MEMBER(GuiMovie_DescribeProperties)},
+    {EXE_ROW(fn::menu::GuiMovie_Update), "auto_menu", "GuiMovie_Update", GAME_MEMBER(GuiMovie_Update)},
+    {EXE_ROW(fn::menu::fn_AAE0C0), "auto_menu", "function_AAE0C0", GAME_CDECL(function_AAE0C0)},
+    {EXE_ROW(fn::menu::fn_AAE130), "auto_menu", "function_AAE130", GAME_CDECL(function_AAE130)},
+    {EXE_ROW(fn::menu::fn_AAE230), "auto_menu", "function_AAE230", GAME_CDECL(function_AAE230)},
+    {EXE_ROW(fn::menu::fn_AAE2A0), "auto_menu", "function_AAE2A0", GAME_CDECL(function_AAE2A0)},
+    {EXE_ROW(fn::hud::BSP_GuiStringRecord24_CopyConstruct), "auto_menu", "GuiStringRecord24_CopyConstruct", GAME_MEMBER(GuiStringRecord24_CopyConstruct)},
+    {EXE_ROW(fn::menu::fn_AAE520), "auto_menu", "function_AAE520", GAME_CDECL(function_AAE520)},
+    {EXE_ROW(fn::menu::fn_AAE580), "auto_menu", "function_AAE580", GAME_CDECL(function_AAE580)},
+    {EXE_ROW(fn::menu::function_AAE5F0), "auto_menu", "function_AAE5F0", GAME_CDECL(function_AAE5F0)},
+    {EXE_ROW(fn::menu::function_AAE650), "auto_menu", "function_AAE650", GAME_CDECL(function_AAE650)},
+    {EXE_ROW(fn::menu::fn_AAEB60), "auto_menu", "function_AAEB60", GAME_STDCALL(function_AAEB60)},
 };
 extern "C" const x32::Fn k3a_00AAE0C0 = GAME_CDECL(function_AAE0C0); extern "C" void k3_00AAE0C0(x32::Cpu& c) { k3a_00AAE0C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AAE130 = GAME_CDECL(function_AAE130); extern "C" void k3_00AAE130(x32::Cpu& c) { k3a_00AAE130(c); }   // K3 direct target

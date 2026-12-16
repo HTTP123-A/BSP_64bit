@@ -27,9 +27,9 @@ void ReconScanClassIds_ResetSingletonBase(ReconScanClassIds* self) {
 }
 
 x32::Rep rows[] = {
-    {0x803860, "auto_ships", "ReconTableScope_Destruct", GAME_MEMBER(ReconTableScope_Destruct)},
-    {0x803880, "auto_ships", "function_803880", GAME_MEMBER(function_803880)},
-    {0x8039C0, "auto_ships", "ReconScanClassIds_ResetSingletonBase", GAME_MEMBER(ReconScanClassIds_ResetSingletonBase)},
+    {EXE_ROW(fn::ships::ReconTableScope_Destruct), "auto_ships", "ReconTableScope_Destruct", GAME_MEMBER(ReconTableScope_Destruct)},
+    {EXE_ROW(fn::ships::function_803880), "auto_ships", "function_803880", GAME_MEMBER(function_803880)},
+    {EXE_ROW(fn::ships::ReconScanClassIds_ResetSingletonBase), "auto_ships", "ReconScanClassIds_ResetSingletonBase", GAME_MEMBER(ReconScanClassIds_ResetSingletonBase)},
 };
 const bool installed = install(rows);
 }  // namespace

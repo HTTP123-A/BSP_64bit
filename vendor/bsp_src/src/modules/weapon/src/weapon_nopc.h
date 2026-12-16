@@ -3,5 +3,5 @@
 // and everything its code references never reach guns::pc_mode() nor unknown external code -> it needs no PcScope.
 // nopc_check.py check re-proves the table on the final object. Default (no bit) = today's PcScope.
 #pragma once
-constexpr unsigned weapon_nopc_bits[8] = {0xBFEFFFFEu, 0xFF1FBF01u, 0xFFFDBFFFu, 0xFFFFFFFFu, 0x99FFFFFFu, 0x918ACDBFu, 0xBE180241u, 0x001D64F6u};
+constexpr unsigned weapon_nopc_bits[8] = {0xBFEFFFFEu, 0xFF1FBF01u, 0xFFFDBFFFu, 0xFFFFFFFFu, 0x99FFFFFFu, 0x918ACDBFu, ::game::exe::floatBits(-0.1484461f), 0x001D64F6u};
 

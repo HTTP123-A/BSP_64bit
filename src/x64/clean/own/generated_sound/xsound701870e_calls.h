@@ -5,9 +5,9 @@
 #include "xsound701870e_types.h"
 
 namespace game::xsound701870e {
-inline Ref<AlternateVoice>& g_F8BBCC = global<Ref<AlternateVoice>>(0xF8BBCC);
+inline Ref<AlternateVoice>& g_F8BBCC = global<Ref<AlternateVoice>>(game::exe::var::mission::dialogs);
 namespace exe {
-inline s32 StreamedDialogManager_SetChannelVolumeByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A78330, 0xA78330, self, {a1, a2}); }
-inline s32 AlternateVoice_SetNamedVolume(Word self, Word a1, Word a2) { return callVia<s32>(k3_00701870, 0x701870, self, {a1, a2}); }
+inline s32 StreamedDialogManager_SetChannelVolumeByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A78330, game::exe::fn::files::BSP_StreamedDialogManager_SetChannelVolumeByName, self, {a1, a2}); }
+inline s32 AlternateVoice_SetNamedVolume(Word self, Word a1, Word a2) { return callVia<s32>(k3_00701870, game::exe::fn::sound::BSP_AlternateVoice_SetNamedVolume, self, {a1, a2}); }
 }
 }

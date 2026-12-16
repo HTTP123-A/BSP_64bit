@@ -20,24 +20,24 @@ void readEffect(Counted<EffectClass>& type, const Properties* said) {
     const Property* name = said->find("Effect");
     if (!name) return;
     Counted<EffectClass> found{};
-    callRegisters(calls::kEffectByName, &found, name->number, {0});
+    callRegisters(::game::exe::fn::units::effectByName, &found, name->number, {0});
     type.set(found.get());
     found.set(nullptr);
 }
 bool isNewInScene(const Entity* entity) { return entity->scene->state == 1; }
 void activateEffect(EffectThing* thing) {
-    call(calls::kActivateEntity, thing);
+    call(::game::exe::fn::units::activateEntity, thing);
     if (isNewInScene(thing)) readEffect(thing->type, thing->scene->properties.get());
 }
 void endEffect(EffectThing* thing) {
     setTables(thing, calls::kEffectTables);
     if (thing->effect) {
-        call(calls::kStopEffect, thing->effect);
+        call(::game::exe::fn::pointEffect::stopAllParts, thing->effect);
         thing->effect->isLeftAlone = 1;
     }
     thing->effect.set(nullptr);
     thing->type.set(nullptr);
-    call(calls::kEndEntity, thing);
+    call(::game::exe::fn::units::endEntity, thing);
 }
 
 // ---- an effect that comes again and again
@@ -56,7 +56,7 @@ float realOf(const Property* said, float otherwise) {
     return said->type == Property::kReal ? said->real : static_cast<float>(said->number);
 }
 void activateRepeated(RepeatedThing* thing) {
-    call(calls::kActivateEntity, thing);
+    call(::game::exe::fn::units::activateEntity, thing);
     if (!isNewInScene(thing)) return;
     const Properties* said = thing->scene->properties.get();
     thing->repeated.period = realOf(said->find("Period"), 1.0f);
@@ -73,7 +73,7 @@ void tickRepeated(Repeated* part, float seconds) {
     Counted<EffectClass> given{};                                         // the function of the game takes it over
     given.set(part->type.get());
     Counted<Effect> made{};
-    callRegisters(calls::kEffectOnMatrix, &made, theGame()->effectRoot, {given.address, &thing->world, 0, 0});
+    callRegisters(::game::exe::fn::effect::startAtMatrix, &made, theGame()->effectRoot, {given.address, &thing->world, 0, 0});
     part->effect.set(made.get());
     made.set(nullptr);
     if (part->effect) part->effect->isLeftAlone = 1;
@@ -85,13 +85,13 @@ constexpr u32 kMarkBytes = 0x1E4;
 constexpr int kAttach = 38;
 Entity* makeMark(u32, const char* name, const Entity* parent, const Matrix* place, u32, u32) {
     const std::string_view text = name ? name : "";
-    auto* mark = static_cast<Entity*>(call<void*>(calls::kNew, 0, {kMarkBytes}));
+    auto* mark = static_cast<Entity*>(call<void*>(::game::exe::fn::memory::takeBytes, 0, {kMarkBytes}));
     if (!mark) return nullptr;
     std::memset(static_cast<void*>(mark), 0, kMarkBytes);
     String given;                                                         // the function of the game frees it
     given.construct(text);
-    const u32 number = call(calls::kNumberForName, x32::m32(addressOf(theGame()) + 0x21D8), {given.length, given.characters}) & 0xFFFF;
-    call(calls::kConstructEntity, mark, {0, number});
+    const u32 number = call(::game::exe::fn::units::numberForName, x32::m32(addressOf(theGame()) + 0x21D8), {given.length, given.characters}) & 0xFFFF;
+    call(::game::exe::fn::units::constructEntity, mark, {0, number});
     setTables(mark, calls::kMarkTables);
     mark->exactKind = kMark;
     callVirtual(mark, kAttach, {parent, theGame()->world, place});
@@ -112,9 +112,9 @@ AT(Event, isOver, 0xC); AT(Event, thing, 0x24); AT(Event, depth, 0x28);
 void fire(Event* event) {
     event->isOver = 1;
     if (event->function.isEmpty()) return;
-    call(calls::kCallScript, x32::m32(addressOf(theGame()) + 0x1A08), {0, &event->function, 0, 0, -1});
+    call(::game::exe::fn::menu::callLua, x32::m32(addressOf(theGame()) + 0x1A08), {0, &event->function, 0, 0, -1});
 }
-bool isWithoutOwner(const Event* event) { return !event->isOver && event->thing && !call<Entity*>(calls::kOwner, event->thing, {1}); }
+bool isWithoutOwner(const Event* event) { return !event->isOver && event->thing && !call<Entity*>(::game::exe::fn::entity::ancestor, event->thing, {1}); }
 bool isGone(const Event* event) { return !event->isOver && (!event->thing || event->thing->removed); }
 bool isSunk(const Event* event) { return isGone(event) || (!event->isOver && placeOf(event->thing.get()).y < event->depth); }
 
@@ -136,7 +136,7 @@ void keepPlaceOnly(PathReference* reference) {                            // fro
 u32 skillOf(const Entity* thing) {                                        // by the mission file: 1 unless it says something else
     const Properties* said = thing->scene->properties.get();
     if (const Property* skill = said->find("Skill")) return static_cast<u32>(skill->number);
-    if (const Property* crew = said->find("Crew")) return call(calls::kSkillOfCrew, crew->number);
+    if (const Property* crew = said->find("Crew")) return call(::game::exe::fn::units::skillOfCrew, crew->number);
     return 1;
 }
 // Colours of the map and the marks: four tables, for the own side, the enemy, neutral things and unknown ones
@@ -147,21 +147,21 @@ u32 colourFor(s32 side, s32 otherSide, s32 which) {
     const bool areKnown = static_cast<u32>(side) <= 1 && static_cast<u32>(otherSide) <= 1;
     if (otherSide != kUnknown && otherSide != kNeutral && side != kNeutral && !areKnown) {
         static constexpr float kBlack[4] = {0, 0, 0, 1};
-        float* black = &global<float>(calls::kDefaultColour);
+        float* black = &global<float>(::game::exe::var::units::defaultColour);
         std::memcpy(black, kBlack, sizeof kBlack);
-        return calls::kDefaultColour;
+        return ::game::exe::var::units::defaultColour;
     }
     const Table table = otherSide == kUnknown ? kUnknownTable : otherSide == kNeutral || side == kNeutral ? kNeutralTable : side == otherSide ? kOwn : kEnemy;
-    return calls::kRelationColours + table * kTableBytes + static_cast<u32>(which) * kColourBytes;
+    return ::game::exe::var::units::relationColours + table * kTableBytes + static_cast<u32>(which) * kColourBytes;
 }
 void afterEndScene(s32 choice) {                                          // of the player, when the mission is over
     enum : s32 { kAgain = 1, kAgainFromStart = 3 };                       // ?
     constexpr u32 kLoadMission = 11;                                      // ? state of the game
-    call(calls::kEndScene, theGame(), {0});
+    call(::game::exe::fn::units::endScene, theGame(), {0});
     if (choice != kAgain && choice != kAgainFromStart) return;
-    if (choice == kAgainFromStart) call(calls::kForgetCheckpoint, call(calls::kProfiles, 0));
-    call(calls::kAskForState, theGame(), {kLoadMission});
-    call(calls::kLeavePause, x32::m32(global<u32>(calls::kHud) + 0xD8));
+    if (choice == kAgainFromStart) call(::game::exe::fn::mission::clearCheckpoint, call(::game::exe::fn::mission::checkpoints, 0));
+    call(::game::exe::fn::menu::requestState, theGame(), {kLoadMission});
+    call(::game::exe::fn::mission::closePauseMenu, x32::m32(global<u32>(::game::exe::var::view) + 0xD8));
 }
 }  // namespace
 

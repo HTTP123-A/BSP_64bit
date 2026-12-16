@@ -19,7 +19,7 @@ float BotApproachKamikaze_DistanceToAimPoint(BotApproachKamikaze* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9AC0B0, "auto_ai", "BotApproachKamikaze_DistanceToAimPoint", GAME_MEMBER(BotApproachKamikaze_DistanceToAimPoint)},
+    {EXE_ROW(fn::other::BSP_BotApproachKamikaze_DistanceToAimPoint), "auto_ai", "BotApproachKamikaze_DistanceToAimPoint", GAME_MEMBER(BotApproachKamikaze_DistanceToAimPoint)},
 };
 extern "C" const x32::Fn k3a_009AC0B0 = GAME_MEMBER(BotApproachKamikaze_DistanceToAimPoint); extern "C" void k3_009AC0B0(x32::Cpu& c) { k3a_009AC0B0(c); }   // K3 direct target
 const bool installed = install(rows);

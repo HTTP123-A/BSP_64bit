@@ -58,7 +58,7 @@ void VehicleClassStockQueue_Append(VehicleClassStockQueue* self) {
     }
     if (!yes) {
         auto* result = exe::function_4857F0(object_7, object_7->field_4, &local);
-        exe::function_48FC80(0xF8A0ACu, 1);
+        exe::function_48FC80(game::exe::var::data::data_F8A0AC, 1);
         object_7->field_4.address = addressOf(result);
         (*result->field_4.get()).address = addressOf(result);
     }
@@ -92,7 +92,7 @@ void VehicleClassCensus_Append(VehicleClassCensus* self) {
     if (!yes) {
         auto* object_114 = g_F8A0A0.get();
         if (!object_114 || u32(s32(addressOf(object_113) - addressOf(object_114)) >> 2) >= u32(g_F8A0A8 - s32(g_F8A0A0.address) >> 2)) {
-            exe::function_441F30(0xF8A09Cu, &local.field_4, 0xF8A09Cu, object_113, &local);
+            exe::function_441F30(game::exe::var::data::data_F8A09C, &local.field_4, game::exe::var::data::data_F8A09C, object_113, &local);
             return;
         }
         object_113->vehicleClassCensus_0.address = addressOf(self);
@@ -118,133 +118,133 @@ void enter_95C640(Cpu& c) {
     ebp = (entry - 4);
     eax = memory<u32>(x32::g_fs);
     low4 = 0xFFFFFFFFu;
-    low8 = 0xCA9370u;
+    low8 = game::exe::fn::eh::BSP_VehicleClass_RegisterPreload;
     lowC = eax;
     memory<u32>(x32::g_fs) = (aligned - 0xC);
     lowC4 = esi;
     lowC8 = edi;
     esi = ecx;
-    enter(c, aligned - 0xC8, 0x437F50u, 0x95C66Au);  // VehicleClassRegistry_GetSingleton
+    enter(c, aligned - 0xC8, game::exe::fn::mission::unitClasses, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x2A);  // VehicleClassRegistry_GetSingleton
     esi = memory<u32>(eax + esi * 4 + 0x10);
     if (esi == 0x2ACu) goto at95C9EE;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     eax = aligned - 0x4C;
     ecx += 0x1A0Cu;
     lowCC = eax;
-    enter(c, aligned - 0xCC, 0xB67980u, 0x95C690u);  // LuaStateOwner_GetGlobals
-    lowCC = 0xCE5880u;  // "VehicleClass"
+    enter(c, aligned - 0xCC, game::exe::fn::lua::globals, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x50);  // LuaStateOwner_GetGlobals
+    lowCC = game::exe::var::text::VehicleClass;  // "VehicleClass"
     ecx = aligned - 0x60;
     lowD0 = ecx;
     ecx = eax;
     low4 = 0;
-    enter(c, aligned - 0xD0, 0xB67800u, 0x95C6ACu);  // LuaObject_GetByName
+    enter(c, aligned - 0xD0, game::exe::fn::lua::byName, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x6C);  // LuaObject_GetByName
     ecx = aligned - 0x4C;
     part<u8>(low4, 0) = u8(2);
-    enter(c, aligned - 0xC8, 0xB67700u, 0x95C6BDu);  // LuaObject_Destruct
+    enter(c, aligned - 0xC8, game::exe::fn::lua::end, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x7D);  // LuaObject_Destruct
     lowCC = esi;
     edx = aligned - 0x74;
     lowD0 = edx;
     ecx = aligned - 0x60;
-    enter(c, aligned - 0xD0, 0xB67720u, 0x95C6CCu);  // LuaObject_GetByIndex
-    lowCC = 0xCE4780u;  // "Type"
+    enter(c, aligned - 0xD0, game::exe::fn::lua::byIndex, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x8C);  // LuaObject_GetByIndex
+    lowCC = game::exe::var::planes::nameType;  // "Type"
     eax = aligned - 0x38;
     lowD0 = eax;
     ecx = aligned - 0x74;
     part<u8>(low4, 0) = u8(3);
-    enter(c, aligned - 0xD0, 0xB67800u, 0x95C6EAu);  // LuaObject_GetByName
+    enter(c, aligned - 0xD0, game::exe::fn::lua::byName, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0xAA);  // LuaObject_GetByName
     ecx = eax;
     part<u8>(low4, 0) = u8(4);
-    enter(c, aligned - 0xC8, 0xB662B0u, 0x95C6F9u);  // LuaObject_GetString
+    enter(c, aligned - 0xC8, game::exe::fn::lua::text, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0xB9);  // LuaObject_GetString
     lowCC = eax;
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x41E870u, 0x95C703u);  // NativeString_Assign
+    enter(c, aligned - 0xCC, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0xC3);  // NativeString_Assign
     ecx = aligned - 0x38;
     part<u8>(low4, 0) = u8(6);
-    enter(c, aligned - 0xC8, 0xB67700u, 0x95C717u);  // LuaObject_Destruct
-    lowCC = 0xCEB7BCu;  // "LandingShip"
+    enter(c, aligned - 0xC8, game::exe::fn::lua::end, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0xD7);  // LuaObject_Destruct
+    lowCC = game::exe::var::text::LandingShip;  // "LandingShip"
     ecx = aligned - 0x88;
     lowD0 = ecx;
     ecx = aligned - 0x74;
-    enter(c, aligned - 0xD0, 0xB67800u, 0x95C72Au);  // LuaObject_GetByName
+    enter(c, aligned - 0xD0, game::exe::fn::lua::byName, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0xEA);  // LuaObject_GetByName
     lowCC = 0;
     ecx = eax;
     part<u8>(low4, 0) = u8(7);
-    enter(c, aligned - 0xCC, 0xB66380u, 0x95C73Bu);  // LuaReference_GetIntegerOrDefault
+    enter(c, aligned - 0xCC, game::exe::fn::luaReference::getIntegerOrDefault, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0xFB);  // LuaReference_GetIntegerOrDefault
     ecx = aligned - 0x88;
     edi = eax;
     part<u8>(low4, 0) = u8(6);
-    enter(c, aligned - 0xC8, 0xB67700u, 0x95C74Eu);  // LuaObject_Destruct
+    enter(c, aligned - 0xC8, game::exe::fn::lua::end, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x10E);  // LuaObject_Destruct
     if (edi == 0) goto at95C759;
     ecx = edi;
-    enter(c, aligned - 0xC8, 0x95C550u, 0x95C759u);  // VehicleClassCensus_Append
+    enter(c, aligned - 0xC8, game::exe::fn::other::BSP_VehicleClassCensus_Append, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x119);  // VehicleClassCensus_Append
 at95C759:
     ecx = esi;
-    enter(c, aligned - 0xC8, 0x95C550u, 0x95C760u);  // VehicleClassCensus_Append
-    lowCC = 0xCEB7D4u;  // "Destroyer"
+    enter(c, aligned - 0xC8, game::exe::fn::other::BSP_VehicleClassCensus_Append, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x120);  // VehicleClassCensus_Append
+    lowCC = game::exe::var::text::Destroyer;  // "Destroyer"
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x425850u, 0x95C76Eu);  // NativeString_EqualsCStringInsensitive
+    enter(c, aligned - 0xCC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x12E);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at95C7F8;
-    lowCC = 0xCEB7E8u;  // "Cruiser"
+    lowCC = game::exe::var::text::Cruiser;  // "Cruiser"
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x425850u, 0x95C784u);  // NativeString_EqualsCStringInsensitive
+    enter(c, aligned - 0xCC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x144);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at95C7F8;
-    lowCC = 0xCEB7BCu;  // "LandingShip"
+    lowCC = game::exe::var::text::LandingShip;  // "LandingShip"
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x425850u, 0x95C796u);  // NativeString_EqualsCStringInsensitive
+    enter(c, aligned - 0xCC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x156);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at95C7F8;
-    lowCC = 0xCEB7E0u;  // "Cargo"
+    lowCC = game::exe::var::text::Cargo;  // "Cargo"
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x425850u, 0x95C7A8u);  // NativeString_EqualsCStringInsensitive
+    enter(c, aligned - 0xCC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x168);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at95C7F8;
-    lowCC = 0xCEB7F0u;  // "BattleShip"
+    lowCC = game::exe::var::text::BattleShip;  // "BattleShip"
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x425850u, 0x95C7BAu);  // NativeString_EqualsCStringInsensitive
+    enter(c, aligned - 0xCC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x17A);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at95C7F8;
-    lowCC = 0xCEB7B0u;  // "Submarine"
+    lowCC = game::exe::var::text::Submarine;  // "Submarine"
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x425850u, 0x95C7CCu);  // NativeString_EqualsCStringInsensitive
+    enter(c, aligned - 0xCC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x18C);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at95C7F8;
-    lowCC = 0xCEB7C8u;  // "TorpedoBoat"
+    lowCC = game::exe::var::text::TorpedoBoat;  // "TorpedoBoat"
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x425850u, 0x95C7DEu);  // NativeString_EqualsCStringInsensitive
+    enter(c, aligned - 0xCC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x19E);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) != 0) goto at95C7F8;
-    lowCC = 0xCEB7FCu;  // "MotherShip"
+    lowCC = game::exe::var::text::MotherShip;  // "MotherShip"
     ecx = aligned - 0xBC;
-    enter(c, aligned - 0xCC, 0x425850u, 0x95C7F0u);  // NativeString_EqualsCStringInsensitive
+    enter(c, aligned - 0xCC, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x1B0);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at95C9A2;
 at95C7F8:
-    lowCC = 0xCE9258u;  // ".Catapult.LaunchedClass"
+    lowCC = game::exe::var::text::Catapult_LaunchedClass;  // ".Catapult.LaunchedClass"
     ecx = aligned - 0xB0;
-    enter(c, aligned - 0xCC, 0x41E870u, 0x95C806u);  // NativeString_Assign
+    enter(c, aligned - 0xCC, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x1C6);  // NativeString_Assign
     lowCC = esi;
     ecx = aligned - 0xA8;
     part<u8>(low4, 0) = u8(8);
-    enter(c, aligned - 0xCC, 0x4260B0u, 0x95C818u);  // NativeString_FromInt
+    enter(c, aligned - 0xCC, game::exe::fn::other::BSP_NativeString_FromInt, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x1D8);  // NativeString_FromInt
     esi = eax;
-    lowCC = 0xCE9248u;  // "VehicleClass."
+    lowCC = game::exe::var::text::VehicleClass_CE9248;  // "VehicleClass."
     ecx = aligned - 0x90;
     part<u8>(low4, 0) = u8(9);
-    enter(c, aligned - 0xCC, 0x41E870u, 0x95C830u);  // NativeString_Assign
+    enter(c, aligned - 0xCC, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x1F0);  // NativeString_Assign
     lowCC = esi;
     edx = aligned - 0x98;
     lowD0 = edx;
     ecx = eax;
     part<u8>(low4, 0) = u8(0xAu);
-    enter(c, aligned - 0xD0, 0x4261A0u, 0x95C845u);  // NativeString_Concat
+    enter(c, aligned - 0xD0, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x205);  // NativeString_Concat
     ecx = aligned - 0xB0;
     lowCC = ecx;
     edx = aligned - 0xA0;
     lowD0 = edx;
     ecx = eax;
     part<u8>(low4, 0) = u8(0xBu);
-    enter(c, aligned - 0xD0, 0x4261A0u, 0x95C85Eu);  // NativeString_Concat
+    enter(c, aligned - 0xD0, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x21E);  // NativeString_Concat
     esi = eax;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     eax = aligned - 0x24;
     ecx += 0x1A0Cu;
     lowCC = eax;
     part<u8>(low4, 0) = u8(0xCu);
-    enter(c, aligned - 0xCC, 0xB67980u, 0x95C881u);  // LuaStateOwner_GetGlobals
+    enter(c, aligned - 0xCC, game::exe::fn::lua::globals, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x241);  // LuaStateOwner_GetGlobals
     ecx = aligned - 0xB1;
     lowCC = ecx;
     lowD0 = esi;
@@ -252,18 +252,18 @@ at95C7F8:
     lowD4 = edx;
     ecx = eax;
     part<u8>(low4, 0) = u8(0xDu);
-    enter(c, aligned - 0xD4, 0xB68D70u, 0x95C89Bu);  // LuaObject_ResolveDotPath
+    enter(c, aligned - 0xD4, game::exe::fn::script::BSP_LuaObject_ResolveDotPath, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x25B);  // LuaObject_ResolveDotPath
     lowCC = 0xFFFFFFFFu;
     ecx = eax;
     part<u8>(low4, 0) = u8(0xEu);
-    enter(c, aligned - 0xCC, 0xB66380u, 0x95C8ACu);  // LuaReference_GetIntegerOrDefault
+    enter(c, aligned - 0xCC, game::exe::fn::luaReference::getIntegerOrDefault, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x26C);  // LuaReference_GetIntegerOrDefault
     ecx = aligned - 0x88;
     esi = eax;
     part<u8>(low4, 0) = u8(0xDu);
-    enter(c, aligned - 0xC8, 0xB67700u, 0x95C8BFu);  // LuaObject_Destruct
+    enter(c, aligned - 0xC8, game::exe::fn::lua::end, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x27F);  // LuaObject_Destruct
     ecx = aligned - 0x24;
     part<u8>(low4, 0) = u8(0xCu);
-    enter(c, aligned - 0xC8, 0xB67700u, 0x95C8D3u);  // LuaObject_Destruct
+    enter(c, aligned - 0xC8, game::exe::fn::lua::end, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x293);  // LuaObject_Destruct
     eax = low9C;
     { const u32 result = u32(eax); zero = result == 0; }
     part<u8>(low4, 0) = u8(0xBu);
@@ -273,9 +273,9 @@ at95C7F8:
     ecx += 1;
     lowD0 = ecx;
     lowD4 = eax;
-    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C8F3u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xD4, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x2B3);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C8FAu);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xD4, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x2BA);  // SizedStoragePool_ReturnBlock
 at95C8FA:
     ecx = low94;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -286,9 +286,9 @@ at95C8FA:
     eax += 1;
     lowD0 = eax;
     lowD4 = ecx;
-    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C91Au);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xD4, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x2DA);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C921u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xD4, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x2E1);  // SizedStoragePool_ReturnBlock
 at95C921:
     ecx = low8C;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -299,9 +299,9 @@ at95C921:
     eax += 1;
     lowD0 = eax;
     lowD4 = ecx;
-    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C941u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xD4, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x301);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C948u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xD4, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x308);  // SizedStoragePool_ReturnBlock
 at95C948:
     ecx = lowA4;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -312,9 +312,9 @@ at95C948:
     eax += 1;
     lowD0 = eax;
     lowD4 = ecx;
-    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C968u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xD4, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x328);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C96Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xD4, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x32F);  // SizedStoragePool_ReturnBlock
 at95C96F:
     ecx = lowAC;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -325,13 +325,13 @@ at95C96F:
     eax += 1;
     lowD0 = eax;
     lowD4 = ecx;
-    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C98Fu);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xD4, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x34F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C996u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xD4, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x356);  // SizedStoragePool_ReturnBlock
 at95C996:
     if (s32(esi) <= -1) goto at95C9A2;
     ecx = esi;
-    enter(c, aligned - 0xC8, 0x95C550u, 0x95C9A2u);  // VehicleClassCensus_Append
+    enter(c, aligned - 0xC8, game::exe::fn::other::BSP_VehicleClassCensus_Append, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x362);  // VehicleClassCensus_Append
 at95C9A2:
     ecx = lowB8;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -342,16 +342,16 @@ at95C9A2:
     eax += 1;
     lowD0 = eax;
     lowD4 = ecx;
-    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C9C2u);  // SizedStoragePool_GetSingleton
+    enter(c, aligned - 0xD4, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x382);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C9C9u);  // SizedStoragePool_ReturnBlock
+    enter(c, aligned - 0xD4, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x389);  // SizedStoragePool_ReturnBlock
 at95C9C9:
     ecx = aligned - 0x74;
     part<u8>(low4, 0) = u8(2);
-    enter(c, aligned - 0xC8, 0xB67700u, 0x95C9DAu);  // LuaObject_Destruct
+    enter(c, aligned - 0xC8, game::exe::fn::lua::end, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x39A);  // LuaObject_Destruct
     ecx = aligned - 0x60;
     low4 = 0xFFFFFFFFu;
-    enter(c, aligned - 0xC8, 0xB67700u, 0x95C9EEu);  // LuaObject_Destruct
+    enter(c, aligned - 0xC8, game::exe::fn::lua::end, game::exe::fn::other::BSP_VehicleClass_RegisterPreload + 0x3AE);  // LuaObject_Destruct
 at95C9EE:
     ecx = lowC;
     edi = lowC8;
@@ -650,18 +650,18 @@ void enter_95CA10(Cpu& c) { enterPrivate(c, 0, [&] { return SceneFile_DrainStock
 void enter_95DB40(Cpu& c) { enterPrivate(c, 0, [&] { return VehicleClassModelData_Destruct(incoming<VehicleClassModelData*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x95BA30, "auto_scene", "VehicleClassRegistry_Clear", GAME_MEMBER(VehicleClassRegistry_Clear)},
-    {0x95BF50, "auto_scene", "function_95BF50", GAME_MEMBER(function_95BF50)},
-    {0x95C4D0, "auto_scene", "VehicleClassStockQueue_Append", GAME_MEMBER(VehicleClassStockQueue_Append)},
-    {0x95C550, "auto_scene", "VehicleClassCensus_Append", GAME_MEMBER(VehicleClassCensus_Append)},
-    {0x95C640, "auto_scene", "VehicleClass_RegisterPreload", enter_95C640},
-    {0x95CA10, "auto_scene", "SceneFile_DrainStockClassQueue", enter_95CA10},
-    {0x95D3C0, "auto_scene", "unit_clear_vector660", GAME_MEMBER(unit_clear_vector660)},
-    {0x95DB40, "auto_scene", "VehicleClassModelData_Destruct", enter_95DB40},
-    {0x95F500, "auto_scene", "VehicleClass_BindModelData", GAME_MEMBER(VehicleClass_BindModelData)},
-    {0x968370, "auto_scene", "Entity_LocalRelation", GAME_MEMBER(Entity_LocalRelation)},
-    {0x968400, "auto_scene", "Entity_IsLocalSide", GAME_MEMBER(Entity_IsLocalSide)},
-    {0x96F270, "auto_scene", "EntityWarning_Destruct", GAME_MEMBER(EntityWarning_Destruct)},
+    {EXE_ROW(fn::other::BSP_VehicleClassRegistry_Clear), "auto_scene", "VehicleClassRegistry_Clear", GAME_MEMBER(VehicleClassRegistry_Clear)},
+    {EXE_ROW(fn::scene::function_95BF50), "auto_scene", "function_95BF50", GAME_MEMBER(function_95BF50)},
+    {EXE_ROW(fn::other::BSP_VehicleClassStockQueue_Append), "auto_scene", "VehicleClassStockQueue_Append", GAME_MEMBER(VehicleClassStockQueue_Append)},
+    {EXE_ROW(fn::other::BSP_VehicleClassCensus_Append), "auto_scene", "VehicleClassCensus_Append", GAME_MEMBER(VehicleClassCensus_Append)},
+    {s32(game::exe::fn::other::BSP_VehicleClass_RegisterPreload), "auto_scene", "VehicleClass_RegisterPreload", enter_95C640},
+    {s32(game::exe::fn::files::BSP_SceneFile_DrainStockClassQueue), "auto_scene", "SceneFile_DrainStockClassQueue", enter_95CA10},
+    {EXE_ROW(fn::other::unit_clear_vector660_0095d3c0), "auto_scene", "unit_clear_vector660", GAME_MEMBER(unit_clear_vector660)},
+    {s32(game::exe::fn::models::BSP_VehicleClassModelData_Destruct), "auto_scene", "VehicleClassModelData_Destruct", enter_95DB40},
+    {EXE_ROW(fn::models::BSP_VehicleClass_BindModelData), "auto_scene", "VehicleClass_BindModelData", GAME_MEMBER(VehicleClass_BindModelData)},
+    {EXE_ROW(fn::scene::Entity_LocalRelation), "auto_scene", "Entity_LocalRelation", GAME_MEMBER(Entity_LocalRelation)},
+    {EXE_ROW(fn::scene::Entity_IsLocalSide), "auto_scene", "Entity_IsLocalSide", GAME_MEMBER(Entity_IsLocalSide)},
+    {EXE_ROW(fn::other::BSP_EntityWarning_Destruct), "auto_scene", "EntityWarning_Destruct", GAME_MEMBER(EntityWarning_Destruct)},
 };
 extern "C" const x32::Fn k3a_0095C4D0 = GAME_MEMBER(VehicleClassStockQueue_Append); extern "C" void k3_0095C4D0(x32::Cpu& c) { k3a_0095C4D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0095D3C0 = GAME_MEMBER(unit_clear_vector660); extern "C" void k3_0095D3C0(x32::Cpu& c) { k3a_0095D3C0(c); }   // K3 direct target

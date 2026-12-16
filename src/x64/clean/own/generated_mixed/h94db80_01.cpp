@@ -13,7 +13,7 @@ bool NameMap_Contains(NameMap* self, u32 key) {
 }
 
 x32::Rep rows[] = {
-    {0x94DB80, "auto_mixed", "NameMap_Contains", GAME_MEMBER(NameMap_Contains)},
+    {EXE_ROW(fn::mixed::NameMap_Contains), "auto_mixed", "NameMap_Contains", GAME_MEMBER(NameMap_Contains)},
 };
 const bool installed = install(rows);
 }  // namespace

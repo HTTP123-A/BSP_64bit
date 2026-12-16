@@ -6,17 +6,17 @@ namespace game::xsharedcd7ff0_lc4 {
 namespace {
 // CD7FF0
 void function_CD7FF0() {
-    exe::TypeInfo_InitializeCameraAnimator(0x10900ECu);
+    exe::TypeInfo_InitializeCameraAnimator(game::exe::var::data::data_10900EC);
 }
 
 // CD8000
 void function_CD8000() {
-    exe::Optimized3dNodeAnimator_InitializeTypeInfo(0x10900FCu);
+    exe::Optimized3dNodeAnimator_InitializeTypeInfo(game::exe::var::hotDraw::skinnedAnimator);
 }
 
 x32::Rep rows[] = {
-    {0xCD7FF0, "lanec_shared", "function_CD7FF0", GAME_STDCALL(function_CD7FF0)},
-    {0xCD8000, "lanec_shared", "function_CD8000", GAME_STDCALL(function_CD8000)},
+    {EXE_ROW(fn::shared::function_CD7FF0), "lanec_shared", "function_CD7FF0", GAME_STDCALL(function_CD7FF0)},
+    {EXE_ROW(fn::shared::function_CD8000), "lanec_shared", "function_CD8000", GAME_STDCALL(function_CD8000)},
 };
 const bool installed = install(rows);
 }  // namespace

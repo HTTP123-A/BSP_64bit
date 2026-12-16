@@ -57,7 +57,7 @@ void UnitWake_SampleAtDistance(UnitWake* self, float distance, Vec3* position, V
 }
 
 x32::Rep rows[] = {
-    {0x810630, "auto_render", "UnitWake_SampleAtDistance", GAME_MEMBER(UnitWake_SampleAtDistance)},
+    {EXE_ROW(fn::ship::pointOnWake), "auto_render", "UnitWake_SampleAtDistance", GAME_MEMBER(UnitWake_SampleAtDistance)},
 };
 const bool installed = install(rows);
 }  // namespace

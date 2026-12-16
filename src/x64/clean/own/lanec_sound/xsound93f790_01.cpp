@@ -1,6 +1,7 @@
 // xsound93f790_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound93f790_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound93f790 {
 namespace {
@@ -219,32 +220,35 @@ s32 function_952930(UnitGameObject* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x93F790, "lanec_sound", "array12_find_pair", GAME_MEMBER(array12_find_pair)},
-    {0x93FA70, "lanec_sound", "sound_overlay_place_label", GAME_MEMBER(sound_overlay_place_label)},
-    {0x9413B0, "lanec_sound", "function_9413B0", GAME_MEMBER(function_9413B0)},
-    {0x94D030, "lanec_sound", "function_94D030", GAME_MEMBER(function_94D030)},
-    {0x951AC0, "lanec_sound", "function_951AC0", GAME_STDCALL(function_951AC0)},
-    {0x951AD0, "lanec_sound", "function_951AD0", GAME_STDCALL(function_951AD0)},
-    {0x951B10, "lanec_sound", "function_951B10", GAME_STDCALL(function_951B10)},
-    {0x951B20, "lanec_sound", "function_951B20", GAME_STDCALL(function_951B20)},
-    {0x951BD0, "lanec_sound", "function_951BD0", GAME_STDCALL(function_951BD0)},
-    {0x951BF0, "lanec_sound", "function_951BF0", GAME_STDCALL(function_951BF0)},
-    {0x951C00, "lanec_sound", "function_951C00", GAME_STDCALL(function_951C00)},
-    {0x951CB0, "lanec_sound", "function_951CB0", GAME_STDCALL(function_951CB0)},
-    {0x951CD0, "lanec_sound", "function_951CD0", GAME_STDCALL(function_951CD0)},
-    {0x951CE0, "lanec_sound", "function_951CE0", GAME_STDCALL(function_951CE0)},
-    {0x951D90, "lanec_sound", "function_951D90", GAME_STDCALL(function_951D90)},
-    {0x951DC0, "lanec_sound", "function_951DC0", GAME_STDCALL(function_951DC0)},
-    {0x951E00, "lanec_sound", "function_951E00", GAME_STDCALL(function_951E00)},
-    {0x951E10, "lanec_sound", "function_951E10", GAME_STDCALL(function_951E10)},
-    {0x951E50, "lanec_sound", "function_951E50", GAME_STDCALL(function_951E50)},
-    {0x951E60, "lanec_sound", "function_951E60", GAME_STDCALL(function_951E60)},
-    {0x952050, "lanec_sound", "Unit_ObserverNoop", GAME_STDCALL(Unit_ObserverNoop)},
-    {0x952060, "lanec_sound", "function_952060", GAME_STDCALL(function_952060)},
-    {0x952070, "lanec_sound", "function_952070", GAME_STDCALL(function_952070)},
-    {0x952640, "lanec_sound", "UnitGunneryCategoryHeader_Construct", GAME_MEMBER(UnitGunneryCategoryHeader_Construct)},
-    {0x952930, "lanec_sound", "function_952930", GAME_MEMBER(function_952930)},
+    {EXE_ROW(fn::other::array12_find_pair_0093f790), "lanec_sound", "array12_find_pair", GAME_MEMBER(array12_find_pair)},
+    {EXE_ROW(fn::sound::sound_overlay_place_label_0093fa70), "lanec_sound", "sound_overlay_place_label", GAME_MEMBER(sound_overlay_place_label)},
+    {EXE_ROW(fn::AI::fn_9413B0), "lanec_sound", "function_9413B0", GAME_MEMBER(function_9413B0)},
+    {EXE_ROW(fn::sound::function_94D030), "lanec_sound", "function_94D030", GAME_MEMBER(function_94D030)},
+    {EXE_ROW(fn::sound::function_951AC0), "lanec_sound", "function_951AC0", GAME_STDCALL(function_951AC0)},
+    {EXE_ROW(fn::sound::function_951AD0), "lanec_sound", "function_951AD0", GAME_STDCALL(function_951AD0)},
+    {EXE_ROW(fn::sound::function_951B10), "lanec_sound", "function_951B10", GAME_STDCALL(function_951B10)},
+    {EXE_ROW(fn::sound::function_951B20), "lanec_sound", "function_951B20", GAME_STDCALL(function_951B20)},
+    {EXE_ROW(fn::sound::function_951BD0), "lanec_sound", "function_951BD0", GAME_STDCALL(function_951BD0)},
+    {EXE_ROW(fn::sound::function_951BF0), "lanec_sound", "function_951BF0", GAME_STDCALL(function_951BF0)},
+    {EXE_ROW(fn::sound::function_951C00), "lanec_sound", "function_951C00", GAME_STDCALL(function_951C00)},
+    {EXE_ROW(fn::sound::function_951CB0), "lanec_sound", "function_951CB0", GAME_STDCALL(function_951CB0)},
+    {EXE_ROW(fn::sound::function_951CD0), "lanec_sound", "function_951CD0", GAME_STDCALL(function_951CD0)},
+    {EXE_ROW(fn::sound::function_951CE0), "lanec_sound", "function_951CE0", GAME_STDCALL(function_951CE0)},
+    {EXE_ROW(fn::sound::function_951D90), "lanec_sound", "function_951D90", GAME_STDCALL(function_951D90)},
+    {EXE_ROW(fn::sound::function_951DC0), "lanec_sound", "function_951DC0", GAME_STDCALL(function_951DC0)},
+    {EXE_ROW(fn::sound::function_951E00), "lanec_sound", "function_951E00", GAME_STDCALL(function_951E00)},
+    {EXE_ROW(fn::sound::function_951E10), "lanec_sound", "function_951E10", GAME_STDCALL(function_951E10)},
+    {EXE_ROW(fn::sound::function_951E50), "lanec_sound", "function_951E50", GAME_STDCALL(function_951E50)},
+    {EXE_ROW(fn::sound::function_951E60), "lanec_sound", "function_951E60", GAME_STDCALL(function_951E60)},
+    {EXE_ROW(fn::sound::Unit_ObserverNoop), "lanec_sound", "Unit_ObserverNoop", GAME_STDCALL(Unit_ObserverNoop)},
+    {EXE_ROW(fn::sound::function_952060), "lanec_sound", "function_952060", GAME_STDCALL(function_952060)},
+    {EXE_ROW(fn::sound::function_952070), "lanec_sound", "function_952070", GAME_STDCALL(function_952070)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryCategoryHeader_Construct), "lanec_sound", "UnitGunneryCategoryHeader_Construct", GAME_MEMBER(UnitGunneryCategoryHeader_Construct)},
+    {EXE_ROW(fn::sound::function_952930), "lanec_sound", "function_952930", GAME_MEMBER(function_952930)},
 };
+extern "C" const x32::Fn k3a_0093F790 = GAME_MEMBER(array12_find_pair); extern "C" void k3_0093F790(x32::Cpu& c) { k3a_0093F790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093FA70 = GAME_MEMBER(sound_overlay_place_label); extern "C" void k3_0093FA70(x32::Cpu& c) { k3a_0093FA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009413B0 = GAME_MEMBER(function_9413B0); extern "C" void k3_009413B0(x32::Cpu& c) { k3a_009413B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

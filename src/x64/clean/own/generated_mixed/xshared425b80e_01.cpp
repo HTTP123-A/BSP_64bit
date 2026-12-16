@@ -94,16 +94,16 @@ Matrix* Matrix_SetRotationYNegated(Matrix* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x427110, "auto_mixed", "NativeStringVector_Resize", GAME_MEMBER(NativeStringVector_Resize)},
-    {0x427AC0, "auto_mixed", "NativeStringVector_Size", GAME_MEMBER(NativeStringVector_Size)},
-    {0x428D10, "auto_mixed", "BitCursor_ReadUnsignedDword", GAME_MEMBER(BitCursor_ReadUnsignedDword)},
-    {0x428D70, "auto_mixed", "BitCursor_ReadBoolean", GAME_MEMBER(BitCursor_ReadBoolean)},
-    {0x42AC00, "auto_mixed", "GlobalConfigOwner_DestructSingletonBase", GAME_MEMBER(GlobalConfigOwner_DestructSingletonBase)},
-    {0x42AE80, "auto_mixed", "Vector3f_DivideByScalarInPlace", GAME_MEMBER(Vector3f_DivideByScalarInPlace)},
-    {0x42B0D0, "auto_mixed", "function_42B0D0", GAME_MEMBER(function_42B0D0)},
-    {0x42B0E0, "auto_mixed", "function_42B0E0", GAME_MEMBER(function_42B0E0)},
-    {0x42B0F0, "auto_mixed", "function_42B0F0", GAME_MEMBER(function_42B0F0)},
-    {0x42B490, "auto_mixed", "Matrix_SetRotationYNegated", GAME_MEMBER(Matrix_SetRotationYNegated)},
+    {EXE_ROW(fn::stringArray::resize), "auto_mixed", "NativeStringVector_Resize", GAME_MEMBER(NativeStringVector_Resize)},
+    {EXE_ROW(fn::other::BSP_NativeStringVector_Size), "auto_mixed", "NativeStringVector_Size", GAME_MEMBER(NativeStringVector_Size)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadUnsignedDword), "auto_mixed", "BitCursor_ReadUnsignedDword", GAME_MEMBER(BitCursor_ReadUnsignedDword)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadBoolean), "auto_mixed", "BitCursor_ReadBoolean", GAME_MEMBER(BitCursor_ReadBoolean)},
+    {EXE_ROW(fn::mixed::GlobalConfigOwner_DestructSingletonBase), "auto_mixed", "GlobalConfigOwner_DestructSingletonBase", GAME_MEMBER(GlobalConfigOwner_DestructSingletonBase)},
+    {EXE_ROW(fn::other::BSP_Vector3f_DivideByScalarInPlace), "auto_mixed", "Vector3f_DivideByScalarInPlace", GAME_MEMBER(Vector3f_DivideByScalarInPlace)},
+    {EXE_ROW(fn::mixed::function_42B0D0), "auto_mixed", "function_42B0D0", GAME_MEMBER(function_42B0D0)},
+    {EXE_ROW(fn::mixed::function_42B0E0), "auto_mixed", "function_42B0E0", GAME_MEMBER(function_42B0E0)},
+    {EXE_ROW(fn::mixed::function_42B0F0), "auto_mixed", "function_42B0F0", GAME_MEMBER(function_42B0F0)},
+    {EXE_ROW(fn::other::BSP_Matrix_SetRotationYNegated), "auto_mixed", "Matrix_SetRotationYNegated", GAME_MEMBER(Matrix_SetRotationYNegated)},
 };
 extern "C" const x32::Fn k3a_00427110 = GAME_MEMBER(NativeStringVector_Resize); extern "C" void k3_00427110(x32::Cpu& c) { k3a_00427110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00428D10 = GAME_MEMBER(BitCursor_ReadUnsignedDword); extern "C" void k3_00428D10(x32::Cpu& c) { k3a_00428D10(c); }   // K3 direct target

@@ -13,7 +13,7 @@ void BotStateRegistry_ReadCurrent(BotStateRegistry* self, Object_2* slot, Object
 }
 
 x32::Rep rows[] = {
-    {0x411170, "auto_ai", "BotStateRegistry_ReadCurrent", GAME_MEMBER(BotStateRegistry_ReadCurrent)},
+    {EXE_ROW(fn::other::BSP_BotStateRegistry_ReadCurrent), "auto_ai", "BotStateRegistry_ReadCurrent", GAME_MEMBER(BotStateRegistry_ReadCurrent)},
 };
 extern "C" const x32::Fn k3a_00411170 = GAME_MEMBER(BotStateRegistry_ReadCurrent); extern "C" void k3_00411170(x32::Cpu& c) { k3a_00411170(c); }   // K3 direct target
 const bool installed = install(rows);

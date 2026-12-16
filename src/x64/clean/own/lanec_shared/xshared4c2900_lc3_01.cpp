@@ -13,7 +13,7 @@ void enter_4C2900(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
     word4 = 0x1Cu;
-    enter(c, entry - 4, 0xBF681Bu, 0x4C2907u);  // operator_new_00bf681b
+    enter(c, entry - 4, game::exe::fn::crt::newMemory, game::exe::fn::shared::fn_4C2900 + 0x7);  // operator_new_00bf681b
     if (eax == 0) goto at4C2914;
     memory<u32>(eax) = 0;
 at4C2914:
@@ -52,7 +52,7 @@ void enter_4D23D0(Cpu& c) {
     if (zero) goto at4D23EA;
     if (edi == esi) goto at4D23EF;
 at4D23EA:
-    enter(c, entry - 0x18, 0xBF6713u, 0x4D23EFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_4D23D0 + 0x1F);  // LIBCRT_unmatched_00bf6713
 at4D23EF:
     ebx = arg3;
     if (ebx != ebp) goto at4D2450;
@@ -62,14 +62,14 @@ at4D23EF:
     if (zero) goto at4D2406;
     if (eax == esi) goto at4D240B;
 at4D2406:
-    enter(c, entry - 0x18, 0xBF6713u, 0x4D240Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_4D23D0 + 0x3B);  // LIBCRT_unmatched_00bf6713
 at4D240B:
     if (arg5 != ebp) goto at4D2450;
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(ecx + 4);
     word1C = edx;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x4C1FF0u, 0x4D241Fu);
+    enter(c, entry - 0x1C, game::exe::fn::other::fn_4C1FF0, game::exe::fn::shared::fn_4D23D0 + 0x4F);
     eax = memory<u32>(esi + 4);
     memory<u32>(eax + 4) = eax;
     eax = memory<u32>(esi + 4);
@@ -91,17 +91,17 @@ at4D2450:
     if (edi == 0) goto at4D245A;
     if (edi == arg4) goto at4D245F;
 at4D245A:
-    enter(c, entry - 0x18, 0xBF6713u, 0x4D245Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_4D23D0 + 0x8F);  // LIBCRT_unmatched_00bf6713
 at4D245F:
     if (ebx == arg5) goto at4D2486;
     ecx = entry + 8;
-    enter(c, entry - 0x18, 0x4B7C70u, 0x4D246Eu);
+    enter(c, entry - 0x18, game::exe::fn::other::fn_4B7C70, game::exe::fn::shared::fn_4D23D0 + 0x9E);
     word1C = ebx;
     word20 = edi;
     edx = entry - 8;
     word24 = edx;
     ecx = esi;
-    enter(c, entry - 0x24, 0x4D01E0u, 0x4D247Cu);
+    enter(c, entry - 0x24, game::exe::fn::other::fn_4D01E0, game::exe::fn::shared::fn_4D23D0 + 0xAC);
     ebx = arg3;
     edi = arg2;
     goto at4D2450;
@@ -117,8 +117,8 @@ at4D2486:
 }
 
 x32::Rep rows[] = {
-    {0x4C2900, "lanec_shared", "sub_4C2900", enter_4C2900},
-    {0x4D23D0, "lanec_shared", "sub_4D23D0", enter_4D23D0},
+    {s32(game::exe::fn::shared::fn_4C2900), "lanec_shared", "sub_4C2900", enter_4C2900},
+    {s32(game::exe::fn::shared::fn_4D23D0), "lanec_shared", "sub_4D23D0", enter_4D23D0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -6,7 +6,7 @@ namespace game::xsharedcd9230_lc4 {
 namespace {
 // CD9230
 s32 function_CD9230() {
-    return call<s32>(imported(kImport_DeleteCriticalSection), 0, {0x109ECD8u});
+    return call<s32>(imported(kImport_DeleteCriticalSection), 0, {game::exe::var::data::data_109ECD8});
 }
 
 // CD9250
@@ -15,8 +15,8 @@ s32 function_CD9250() {
 }
 
 x32::Rep rows[] = {
-    {0xCD9230, "lanec_shared", "function_CD9230", GAME_STDCALL(function_CD9230)},
-    {0xCD9250, "lanec_shared", "function_CD9250", GAME_STDCALL(function_CD9250)},
+    {EXE_ROW(fn::shared::fn_CD9230), "lanec_shared", "function_CD9230", GAME_STDCALL(function_CD9230)},
+    {EXE_ROW(fn::shared::fn_CD9250), "lanec_shared", "function_CD9250", GAME_STDCALL(function_CD9250)},
 };
 const bool installed = install(rows);
 }  // namespace

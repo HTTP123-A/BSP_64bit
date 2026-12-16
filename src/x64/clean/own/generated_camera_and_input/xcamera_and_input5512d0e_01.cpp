@@ -75,7 +75,7 @@ void function_556D50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -154,18 +154,18 @@ void MovCam_ResetAccelTime(MovCam* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5512D0, "auto_camera_and_input", "function_5512D0", GAME_MEMBER(function_5512D0)},
-    {0x551390, "auto_camera_and_input", "IdleCameraShotVector_PushBack", GAME_MEMBER(IdleCameraShotVector_PushBack)},
-    {0x556D50, "auto_camera_and_input", "function_556D50", GAME_STDCALL(function_556D50)},
-    {0x557200, "auto_camera_and_input", "TMPL_Vector_ConstructN", GAME_MEMBER(TMPL_Vector_ConstructN)},
-    {0x55BA00, "auto_camera_and_input", "TMPL_StringPair_CopyConstruct", GAME_MEMBER(TMPL_StringPair_CopyConstruct)},
-    {0x5CAFA0, "auto_camera_and_input", "MovCam_SetOverviewHeight", GAME_MEMBER(MovCam_SetOverviewHeight)},
-    {0x5CAFB0, "auto_camera_and_input", "MovCam_ResetDeviationFactor", GAME_MEMBER(MovCam_ResetDeviationFactor)},
-    {0x5CAFC0, "auto_camera_and_input", "MovCam_ResetOverviewHeight", GAME_MEMBER(MovCam_ResetOverviewHeight)},
-    {0x5CB900, "auto_camera_and_input", "MovCam_SetSpeedLimits", GAME_MEMBER(MovCam_SetSpeedLimits)},
-    {0x5CB940, "auto_camera_and_input", "MovCam_SetAccelTime", GAME_MEMBER(MovCam_SetAccelTime)},
-    {0x5CB970, "auto_camera_and_input", "MovCam_ResetSpeedLimits", GAME_MEMBER(MovCam_ResetSpeedLimits)},
-    {0x5CB9C0, "auto_camera_and_input", "MovCam_ResetAccelTime", GAME_MEMBER(MovCam_ResetAccelTime)},
+    {EXE_ROW(fn::camera_and_input::fn_5512D0), "auto_camera_and_input", "function_5512D0", GAME_MEMBER(function_5512D0)},
+    {EXE_ROW(fn::camera::BSP_IdleCameraShotVector_PushBack), "auto_camera_and_input", "IdleCameraShotVector_PushBack", GAME_MEMBER(IdleCameraShotVector_PushBack)},
+    {EXE_ROW(fn::camera_and_input::fn_556D50), "auto_camera_and_input", "function_556D50", GAME_STDCALL(function_556D50)},
+    {EXE_ROW(fn::other::TMPL_Vector_ConstructN_00557200), "auto_camera_and_input", "TMPL_Vector_ConstructN", GAME_MEMBER(TMPL_Vector_ConstructN)},
+    {EXE_ROW(fn::camera_and_input::TMPL_StringPair_CopyConstruct), "auto_camera_and_input", "TMPL_StringPair_CopyConstruct", GAME_MEMBER(TMPL_StringPair_CopyConstruct)},
+    {EXE_ROW(fn::movCam::setOverviewHeight), "auto_camera_and_input", "MovCam_SetOverviewHeight", GAME_MEMBER(MovCam_SetOverviewHeight)},
+    {EXE_ROW(fn::movCam::resetDeviationFactor), "auto_camera_and_input", "MovCam_ResetDeviationFactor", GAME_MEMBER(MovCam_ResetDeviationFactor)},
+    {EXE_ROW(fn::movCam::resetOverviewHeight), "auto_camera_and_input", "MovCam_ResetOverviewHeight", GAME_MEMBER(MovCam_ResetOverviewHeight)},
+    {EXE_ROW(fn::movCam::setSpeedLimits), "auto_camera_and_input", "MovCam_SetSpeedLimits", GAME_MEMBER(MovCam_SetSpeedLimits)},
+    {EXE_ROW(fn::movCam::setAccelTime), "auto_camera_and_input", "MovCam_SetAccelTime", GAME_MEMBER(MovCam_SetAccelTime)},
+    {EXE_ROW(fn::camera_and_input::MovCam_ResetSpeedLimits), "auto_camera_and_input", "MovCam_ResetSpeedLimits", GAME_MEMBER(MovCam_ResetSpeedLimits)},
+    {EXE_ROW(fn::movCam::resetAccelTime), "auto_camera_and_input", "MovCam_ResetAccelTime", GAME_MEMBER(MovCam_ResetAccelTime)},
 };
 extern "C" const x32::Fn k3a_005512D0 = GAME_MEMBER(function_5512D0); extern "C" void k3_005512D0(x32::Cpu& c) { k3a_005512D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00551390 = GAME_MEMBER(IdleCameraShotVector_PushBack); extern "C" void k3_00551390(x32::Cpu& c) { k3a_00551390(c); }   // K3 direct target

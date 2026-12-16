@@ -91,7 +91,7 @@ void RepairTask_SetSectionFailureEffect(RepairTask* self, s32 arg1, s32 arg2, s3
     }
     else {
         auto* object = &self->fireTick30;
-        const u32 value2 = at<s32>(object->field_4, arg1 * 4) != 0 ? 0xE186ECu : 0u;
+        const u32 value2 = at<s32>(object->field_4, arg1 * 4) != 0 ? game::exe::var::data::data_E186EC : 0u;
         if (value2 == 0u) {
             auto* damageSection = exe::UnitTickableEntity_FindDamageSection(self->waterTick2c, arg1, arg2);
             if (damageSection) {
@@ -174,7 +174,7 @@ s32 function_952B60(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 68)));
@@ -315,23 +315,23 @@ void function_95A680() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x933BB0, "auto_effects", "ShipSystems_SinkSprayEffect", GAME_MEMBER(ShipSystems_SinkSprayEffect)},
-    {0x93AA90, "auto_effects", "RepairTask_SetSectionFailureEffect", GAME_MEMBER(RepairTask_SetSectionFailureEffect)},
-    {0x94F9E0, "auto_effects", "SingleEffectEntity_Update", GAME_MEMBER(SingleEffectEntity_Update)},
-    {0x952B60, "auto_effects", "function_952B60", GAME_MEMBER(function_952B60)},
-    {0x952DF0, "auto_effects", "copy_44", GAME_CDECL(copy_44)},
-    {0x952F30, "auto_effects", "copy_backward_44", GAME_CDECL(copy_backward_44)},
-    {0x955030, "auto_effects", "function_955030", GAME_CDECL(function_955030)},
-    {0x955090, "auto_effects", "fill_44", GAME_CDECL(fill_44)},
-    {0x9551F0, "auto_effects", "function_9551F0", GAME_CDECL(function_9551F0)},
-    {0x9552B0, "auto_effects", "function_9552B0", GAME_REGISTERS(function_9552B0)},
-    {0x958670, "auto_effects", "function_958670", GAME_MEMBER(function_958670)},
-    {0x95A680, "auto_effects", "function_95A680", GAME_STDCALL(function_95A680)},
+    {EXE_ROW(fn::shipSystems::sinkSprayEffect), "auto_effects", "ShipSystems_SinkSprayEffect", GAME_MEMBER(ShipSystems_SinkSprayEffect)},
+    {EXE_ROW(fn::effects::RepairTask_SetSectionFailureEffect), "auto_effects", "RepairTask_SetSectionFailureEffect", GAME_MEMBER(RepairTask_SetSectionFailureEffect)},
+    {EXE_ROW(fn::effects::SingleEffectEntity_Update), "auto_effects", "SingleEffectEntity_Update", GAME_MEMBER(SingleEffectEntity_Update)},
+    {EXE_ROW(fn::effects::fn_952B60), "auto_effects", "function_952B60", GAME_MEMBER(function_952B60)},
+    {EXE_ROW(fn::other::copy_44_00952df0), "auto_effects", "copy_44", GAME_CDECL(copy_44)},
+    {EXE_ROW(fn::other::copy_backward_44_00952f30), "auto_effects", "copy_backward_44", GAME_CDECL(copy_backward_44)},
+    {EXE_ROW(fn::effects::fn_955030), "auto_effects", "function_955030", GAME_CDECL(function_955030)},
+    {EXE_ROW(fn::other::fill_44_00955090), "auto_effects", "fill_44", GAME_CDECL(fill_44)},
+    {EXE_ROW(fn::effects::function_9551F0), "auto_effects", "function_9551F0", GAME_CDECL(function_9551F0)},
+    {EXE_ROW(fn::effects::fn_9552B0), "auto_effects", "function_9552B0", GAME_REGISTERS(function_9552B0)},
+    {EXE_ROW(fn::effects::fn_958670), "auto_effects", "function_958670", GAME_MEMBER(function_958670)},
+    {EXE_ROW(fn::effects::fn_95A680), "auto_effects", "function_95A680", GAME_STDCALL(function_95A680)},
 };
 extern "C" const x32::Fn k3a_00933BB0 = GAME_MEMBER(ShipSystems_SinkSprayEffect); extern "C" void k3_00933BB0(x32::Cpu& c) { k3a_00933BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00952B60 = GAME_MEMBER(function_952B60); extern "C" void k3_00952B60(x32::Cpu& c) { k3a_00952B60(c); }   // K3 direct target

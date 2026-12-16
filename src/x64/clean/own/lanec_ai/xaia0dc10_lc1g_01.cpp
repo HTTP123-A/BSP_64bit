@@ -28,7 +28,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
     auto* characters = string->characters.get();
     local.field_5C = 1.0f;
     if (characters) {
-        const s32 strstr = exe::strstr(characters, 0xce5698);
+        const s32 strstr = exe::strstr(characters, s32(game::exe::var::rdata::rdata_CE5698));
         if (strstr != 0) {
             const s32 value = strstr - s32(string->characters.address);
             if (value != -1) {
@@ -76,7 +76,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                         else {
                             value4 = 0;
                         }
-                        const s32 strstr2 = exe::strstr(characters3 + value4, 0xce5698);
+                        const s32 strstr2 = exe::strstr(characters3 + value4, s32(game::exe::var::rdata::rdata_CE5698));
                         if (strstr2 != 0) {
                             String* string5 = pointer<String>(at<s32>(&string3, 8));
                             const s32 value5 = strstr2 - s32(string5->characters.address);
@@ -185,7 +185,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                         else {
                                             value13 = 0;
                                         }
-                                        const s32 strstr3 = exe::strstr(characters4 + value13, 0xce5698);
+                                        const s32 strstr3 = exe::strstr(characters4 + value13, s32(game::exe::var::rdata::rdata_CE5698));
                                         if (strstr3 != 0) {
                                             const s32 value14 = strstr3 - s32(string6->characters.address);
                                             if (value14 != -1) {
@@ -193,13 +193,13 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                                 as<String>(&aiDebug2)->assign(*substring2);
                                                 as<String>(&aiDebug)->destroy();
                                                 auto* sizedStoragePool_4 = aiDebug2.sizedStoragePool_4.get();
-                                                if (!sizedStoragePool_4) sizedStoragePool_4 = pointer<char>(0xF8A728);
+                                                if (!sizedStoragePool_4) sizedStoragePool_4 = pointer<char>(game::exe::var::data::data_F8A728);
                                                 local.field_0 = bitsOf(exe::function_BFA66C(sizedStoragePool_4));
                                                 auto* substring3 = exe::NativeString_Substring(string6, &aiDebug, value14 + 1, 0x7fffffff);
                                                 as<String>(&aiDebug2)->assign(*substring3);
                                                 as<String>(&aiDebug)->destroy();
                                                 auto* sizedStoragePool_42 = aiDebug2.sizedStoragePool_4.get();
-                                                if (!sizedStoragePool_42) sizedStoragePool_42 = pointer<char>(0xF8A728);
+                                                if (!sizedStoragePool_42) sizedStoragePool_42 = pointer<char>(game::exe::var::data::data_F8A728);
                                                 local.field_5C = exe::function_BFA66C(sizedStoragePool_42);
                                                 leave = true;
                                             }
@@ -211,7 +211,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                     as<String>(&aiDebug2)->assign(*substring4);
                                     as<String>(&aiDebug)->destroy();
                                     auto* sizedStoragePool_43 = aiDebug2.sizedStoragePool_4.get();
-                                    if (!sizedStoragePool_43) sizedStoragePool_43 = pointer<char>(0xF8A728);
+                                    if (!sizedStoragePool_43) sizedStoragePool_43 = pointer<char>(game::exe::var::data::data_F8A728);
                                     local.field_0 = bitsOf(exe::function_BFA66C(sizedStoragePool_43));
                                 }
                                 aiDebug.field_0 = 0;
@@ -235,7 +235,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                     auto* child_74 = local.field_74.get();
                                     if (!child_74 || addressOf(string7) >= u32(local.field_78 - s32(addressOf(child_74)) >> 2)) break;
                                     auto* child_742 = child_74[s32(addressOf(string7))].get();
-                                    local.field_C.construct(pointer<char>(0xCE4390u));
+                                    local.field_C.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
                                     local.field_4.construct(pointer<char>(kText_cost));
                                     string2.construct(pointer<char>(kText_x));
                                     auto* characters5 = string2.characters.get();
@@ -291,10 +291,10 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                         child_302 = local.field_30.get();
                                     }
                                     const s32 child_3022 = child_302[s32(addressOf(string8))];
-                                    string2.construct(pointer<char>(0xCE4390u));
+                                    string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
                                     local.field_4.construct(pointer<char>(kText_cost));
                                     local.field_C.construct(pointer<char>(kText_x));
-                                    as<String>(&aiDebug)->construct(pointer<char>(0xCEED40u));
+                                    as<String>(&aiDebug)->construct(pointer<char>(game::exe::var::rdata::rdata_CEED40));
                                     auto* sizedStoragePool_46 = aiDebug.sizedStoragePool_4.get();
                                     auto* describeClass2 = exe::AiDebug_DescribeClass(&local.field_44, child_2022, sizedStoragePool_46, child_3022);
                                     auto* concat3 = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_ConcatInt(exe::NativeString_Concat(exe::NativeString_FromInt(&local.field_3C, child_2022->field_70), &local.field_D8, &aiDebug), &local.field_A8, child_3022), &local.field_BC, &local.field_C), &local.field_90, describeClass2), &local.field_98, &local.field_4);
@@ -325,7 +325,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                     ++at<s32>(&string3, 8);
                                     string8 = pointer<String>(at<s32>(&string3, 8));
                                 }
-                                string2.construct(pointer<char>(0xCE4390u));
+                                string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
                                 as<String>(&aiDebug)->construct(pointer<char>(kText_resourceLimit));
                                 auto* sizedStoragePool_47 = aiDebug.sizedStoragePool_4.get();
                                 auto* concat5 = exe::NativeString_Concat(exe::NativeString_ConcatFloat(&aiDebug, &local.field_3C, local.field_0), &local.field_44, &string2);
@@ -343,7 +343,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                     exe::SizedStoragePool_ReturnBlock(singleton6, singleton6, sizedStoragePool_47, value17, 1);
                                 }
                                 string2.destroy();
-                                string2.construct(pointer<char>(0xCE4390u));
+                                string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
                                 as<String>(&aiDebug)->construct(pointer<char>(kText_overWeighFactor));
                                 auto* sizedStoragePool_48 = aiDebug.sizedStoragePool_4.get();
                                 auto* concat6 = exe::NativeString_Concat(exe::NativeString_ConcatFloat(&aiDebug, &local.field_3C, local.field_5C), &local.field_44, &string2);
@@ -403,7 +403,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                 local.field_84 = 0;
                                 local.field_88 = 0;
                                 local.field_8C = 0;
-                                exe::AiGroup_MatchFinalWeight(&local.field_80, &local.field_C4, &local.field_70, local.field_0, local.field_5C, 0xF87574u, 0, 1, 1e+02f);
+                                exe::AiGroup_MatchFinalWeight(&local.field_80, &local.field_C4, &local.field_70, local.field_0, local.field_5C, game::exe::var::nowhere, 0, 1, 1e+02f);
                                 aiDebug.field_0 = 0;
                                 aiDebug.sizedStoragePool_4.address = 0;
                                 exe::NativeString_Resize(&aiDebug, 27, 1);
@@ -428,7 +428,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                     value_84 = local.field_84;
                                     local.field_0 = value_04;
                                     if (value_84 == 0 || value_04 >= u32(local.field_88 - value_84 >> 5)) break;
-                                    string2.construct(pointer<char>(0xCE4390u));
+                                    string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
                                     do {
                                         value_842 = local.field_84;
                                         if (value_842 != 0) {
@@ -585,7 +585,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0xA0DC10, "lanec_ai", "AiDebug_EvaluateAttackerQuery", GAME_REGISTERS(AiDebug_EvaluateAttackerQuery)},
+    {EXE_ROW(fn::ai::AiDebug_EvaluateAttackerQuery), "lanec_ai", "AiDebug_EvaluateAttackerQuery", GAME_REGISTERS(AiDebug_EvaluateAttackerQuery)},
 };
 const bool installed = install(rows);
 }  // namespace

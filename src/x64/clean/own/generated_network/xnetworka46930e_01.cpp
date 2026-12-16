@@ -346,7 +346,7 @@ void XLiveSystem_AddLanLocalPlayer(XLiveSystem* self, s32 arg1) {
         characterString.field_38 = 0;
         if (object->field_0 == 0) object = &object_18->field_68C;
         s32 value_4 = object->field_4;
-        if (value_4 == 0) value_4 = 0xf8ac01;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_F8AC01;
         exe::CharacterString_AssignCounted(&characterString, value_4, s32(std::strlen(as<char>(pointer<void>(value_4)))));
         characterString.field_3A = 1;
         Object_28 local{};
@@ -447,18 +447,18 @@ u8 XLiveSystem_IsOnlineStarted(XLiveSystem* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA46930, "auto_network", "XLiveSystem_JoinPlayer", GAME_MEMBER(XLiveSystem_JoinPlayer)},
-    {0xA46B80, "auto_network", "function_A46B80", GAME_MEMBER(function_A46B80)},
-    {0xA46C30, "auto_network", "function_A46C30", GAME_REGISTERS(function_A46C30)},
-    {0xA46D60, "auto_network", "XLiveSystem_LeaveSession", GAME_MEMBER(XLiveSystem_LeaveSession)},
-    {0xA46EE0, "auto_network", "XLiveSystem_Shutdown", GAME_MEMBER(XLiveSystem_Shutdown)},
-    {0xA46F30, "auto_network", "XLiveSystem_LeaveSessionIfPlayersListed", GAME_MEMBER(XLiveSystem_LeaveSessionIfPlayersListed)},
-    {0xA46F60, "auto_network", "XLiveSystem_BeginSessionSearch", GAME_MEMBER(XLiveSystem_BeginSessionSearch)},
-    {0xA47130, "auto_network", "XLiveSystem_AddLocalPlayerRecord", GAME_MEMBER(XLiveSystem_AddLocalPlayerRecord)},
-    {0xA47220, "auto_network", "XLiveSystem_AddLanLocalPlayer", GAME_MEMBER(XLiveSystem_AddLanLocalPlayer)},
-    {0xA47560, "auto_network", "function_A47560", GAME_STDCALL(function_A47560)},
-    {0xA475A0, "auto_network", "XLiveSystem_Destruct", GAME_MEMBER(XLiveSystem_Destruct)},
-    {0xA47890, "auto_network", "XLiveSystem_IsOnlineStarted", GAME_MEMBER(XLiveSystem_IsOnlineStarted)},
+    {EXE_ROW(fn::network::XLiveSystem_JoinPlayer), "auto_network", "XLiveSystem_JoinPlayer", GAME_MEMBER(XLiveSystem_JoinPlayer)},
+    {EXE_ROW(fn::network::fn_A46B80), "auto_network", "function_A46B80", GAME_MEMBER(function_A46B80)},
+    {EXE_ROW(fn::network::fn_A46C30), "auto_network", "function_A46C30", GAME_REGISTERS(function_A46C30)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_LeaveSession), "auto_network", "XLiveSystem_LeaveSession", GAME_MEMBER(XLiveSystem_LeaveSession)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_Shutdown), "auto_network", "XLiveSystem_Shutdown", GAME_MEMBER(XLiveSystem_Shutdown)},
+    {EXE_ROW(fn::network::XLiveSystem_LeaveSessionIfPlayersListed), "auto_network", "XLiveSystem_LeaveSessionIfPlayersListed", GAME_MEMBER(XLiveSystem_LeaveSessionIfPlayersListed)},
+    {EXE_ROW(fn::network::XLiveSystem_BeginSessionSearch), "auto_network", "XLiveSystem_BeginSessionSearch", GAME_MEMBER(XLiveSystem_BeginSessionSearch)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_AddLocalPlayerRecord), "auto_network", "XLiveSystem_AddLocalPlayerRecord", GAME_MEMBER(XLiveSystem_AddLocalPlayerRecord)},
+    {EXE_ROW(fn::network::XLiveSystem_AddLanLocalPlayer), "auto_network", "XLiveSystem_AddLanLocalPlayer", GAME_MEMBER(XLiveSystem_AddLanLocalPlayer)},
+    {EXE_ROW(fn::network::fn_A47560), "auto_network", "function_A47560", GAME_STDCALL(function_A47560)},
+    {EXE_ROW(fn::network::XLiveSystem_Destruct), "auto_network", "XLiveSystem_Destruct", GAME_MEMBER(XLiveSystem_Destruct)},
+    {EXE_ROW(fn::network::XLiveSystem_IsOnlineStarted), "auto_network", "XLiveSystem_IsOnlineStarted", GAME_MEMBER(XLiveSystem_IsOnlineStarted)},
 };
 extern "C" const x32::Fn k3a_00A46B80 = GAME_MEMBER(function_A46B80); extern "C" void k3_00A46B80(x32::Cpu& c) { k3a_00A46B80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A46C30 = GAME_REGISTERS(function_A46C30); extern "C" void k3_00A46C30(x32::Cpu& c) { k3a_00A46C30(c); }   // K3 direct target

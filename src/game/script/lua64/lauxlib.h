@@ -31,7 +31,7 @@ LUALIB_API void (luaL_setn) (lua_State *L, int t, int n);
 
 
 typedef struct luaL_Reg {
-  const char * P32 name;
+  P32P(const char) name;
   lua_CFunction func;
 } luaL_Reg;
 

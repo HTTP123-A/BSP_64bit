@@ -5,41 +5,41 @@
 #include "xrender990e90e_types.h"
 
 namespace game::xrender990e90e {
-constexpr u32 kTable_ShadowTargetExtents = 0xD5B558;   // table of functions
-constexpr u32 kTable_StdCtypeChar = 0xD1D48C;   // table of functions
-constexpr u32 kTable_facet_locale_std = 0xD692B8;   // table of functions
+constexpr u32 kTable_ShadowTargetExtents = game::exe::var::rdata::rdata_D5B558;   // table of functions
+constexpr u32 kTable_StdCtypeChar = game::exe::var::rdata::rdata_D1D48C;   // table of functions
+constexpr u32 kTable_facet_locale_std = game::exe::var::rdata::rdata_D692B8;   // table of functions
 namespace exe {
-inline s32 function_98DAF0(Word self) { return callVia<s32>(k3_0098DAF0, 0x98DAF0, self); }
-inline s32 function_98DD80(Word self, Word a1) { return callVia<s32>(k3_0098DD80, 0x98DD80, self, {a1}); }
-inline s32 function_98F3B0(Word self) { return callVia<s32>(k3_0098F3B0, 0x98F3B0, self); }
-inline s32 std_ctype_char_ctor(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00990C90, 0x990C90, self, {a1, a2, a3}); }
-inline s32 std_ios_base_clear(Word self, Word a1, Word a2) { return callVia<s32>(k3_00991000, 0x991000, self, {a1, a2}); }
-inline Object_4* std_use_facet(Word a1) { return callVia<Object_4*>(k3_009911F0, 0x9911F0, 0, {a1}); }
-inline s32 std_basic_ostream_flush(Word self) { return callVia<s32>(k3_00991A40, 0x991A40, self); }
-inline s32 ShadowTargetSingleton_Construct(Word self) { return call<s32>(0xA8A820, self); }
-inline s32 ShadowTargetSingleton_Destroy(Word self) { return call<s32>(0xA8A8C0, self); }
-inline s32 ShadowJob_DeletingDestructor(Word self, Word a1) { return callVia<s32>(k3_00A8DDE0, 0xA8DDE0, self, {a1}); }
-inline Scene* ShadowCommand_GetScene(Word self) { return call<Scene*>(0xB1BF20, self); }
-inline s32 ShadowCommand_GetContext(Word self) { return call<s32>(0xB1BF30, self); }
-inline s32 InstanceGroups_UploadAndQueue(Word self) { return call<s32>(0xB1E990, self); }
-inline Object_12* Viewport_GetOrigin(Word self) { return call<Object_12*>(0xB1F730, self); }
-inline Object_11* Viewport_GetSize(Word self) { return call<Object_11*>(0xB1F740, self); }
-inline s32 Matrix_OrthoOffCenterLH(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0xB62A10, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 Matrix_BuildLookAt(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0xB63F10, self, edx_, {a1, a2, a3, a4}); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(0xB6DB70, self); }
-inline s32 Camera_SetProjectionMatrix(Word self, Word a1) { return call<s32>(0xB6FD60, self, {a1}); }
-inline s32 Camera_SetContextDepthScalePointer(Word self, Word a1) { return callVia<s32>(k3_00B6FEC0, 0xB6FEC0, self, {a1}); }
-inline Object_22* Camera_GetViewProjectionMatrix(Word self) { return callVia<Object_22*>(k3_00B70490, 0xB70490, self); }
-inline s32 Camera_SetViewMatrix(Word self, Word a1) { return call<s32>(0xB71490, self, {a1}); }
-inline s32 Scene_TraverseVisibleNodes(Word self, Word a1) { return call<s32>(0xB72190, self, {a1}); }
-inline s32 Render_GetOverrideContextWord() { return call<s32>(0xB7AAE0, 0); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF672C, 0, {a1, a2, a3, a4}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline float Math_TangentX87Float(Word a1) { return callFloat(0x412E20, 0, {a1}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
-inline Object_21* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Object_21*>(0x413920, self, {a1, a2}); }
-inline Vec3* Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<Vec3*>(0x4142E0, self, {a1, a2}); }
-inline Vec3* Vector3f_Normalize(Word self, Word edx_) { return callRegisters<Vec3*>(0x419510, self, edx_); }
+inline s32 function_98DAF0(Word self) { return callVia<s32>(k3_0098DAF0, game::exe::fn::render::fn_98DAF0, self); }
+inline s32 function_98DD80(Word self, Word a1) { return callVia<s32>(k3_0098DD80, game::exe::fn::render::fn_98DD80, self, {a1}); }
+inline s32 function_98F3B0(Word self) { return callVia<s32>(k3_0098F3B0, game::exe::fn::render::fn_98F3B0, self); }
+inline s32 std_ctype_char_ctor(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00990C90, game::exe::fn::other::std_ctype_char_ctor_00990c90, self, {a1, a2, a3}); }
+inline s32 std_ios_base_clear(Word self, Word a1, Word a2) { return callVia<s32>(k3_00991000, game::exe::fn::other::std_ios_base_clear_00991000, self, {a1, a2}); }
+inline Object_4* std_use_facet(Word a1) { return callVia<Object_4*>(k3_009911F0, game::exe::fn::other::std_use_facet_009911f0, 0, {a1}); }
+inline s32 std_basic_ostream_flush(Word self) { return callVia<s32>(k3_00991A40, game::exe::fn::files::std_basic_ostream_flush_00991a40, self); }
+inline s32 ShadowTargetSingleton_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_ShadowTargetSingleton_Construct, self); }
+inline s32 ShadowTargetSingleton_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_ShadowTargetSingleton_Destroy, self); }
+inline s32 ShadowJob_DeletingDestructor(Word self, Word a1) { return callVia<s32>(k3_00A8DDE0, game::exe::fn::render::BSP_ShadowJob_DeletingDestructor, self, {a1}); }
+inline Scene* ShadowCommand_GetScene(Word self) { return callVia<Scene*>(k3_00B1BF20, game::exe::fn::render::BSP_ShadowCommand_GetScene, self); }
+inline s32 ShadowCommand_GetContext(Word self) { return callVia<s32>(k3_00B1BF30, game::exe::fn::render::BSP_ShadowCommand_GetContext, self); }
+inline s32 InstanceGroups_UploadAndQueue(Word self) { return call<s32>(game::exe::fn::other::BSP_InstanceGroups_UploadAndQueue, self); }
+inline Object_12* Viewport_GetOrigin(Word self) { return call<Object_12*>(game::exe::fn::render::BSP_Viewport_GetOrigin, self); }
+inline Object_11* Viewport_GetSize(Word self) { return call<Object_11*>(game::exe::fn::render::BSP_Viewport_GetSize, self); }
+inline s32 Matrix_OrthoOffCenterLH(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(game::exe::fn::matrix::orthoOffCenterLH, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 Matrix_BuildLookAt(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::cameraInput::lookAt, self, edx_, {a1, a2, a3, a4}); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 Camera_SetProjectionMatrix(Word self, Word a1) { return call<s32>(game::exe::fn::render::setProjection, self, {a1}); }
+inline s32 Camera_SetContextDepthScalePointer(Word self, Word a1) { return callVia<s32>(k3_00B6FEC0, game::exe::fn::camera::BSP_Camera_SetContextDepthScalePointer, self, {a1}); }
+inline Object_22* Camera_GetViewProjectionMatrix(Word self) { return callVia<Object_22*>(k3_00B70490, game::exe::fn::planes::viewOfCamera, self); }
+inline s32 Camera_SetViewMatrix(Word self, Word a1) { return call<s32>(game::exe::fn::render::setView, self, {a1}); }
+inline s32 Scene_TraverseVisibleNodes(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Scene_TraverseVisibleNodes, self, {a1}); }
+inline s32 Render_GetOverrideContextWord() { return call<s32>(game::exe::fn::render::BSP_Render_GetOverrideContextWord, 0); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline float Math_TangentX87Float(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_TangentX87Float, 0, {a1}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline Object_21* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Object_21*>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
+inline Vec3* Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<Vec3*>(game::exe::fn::ship::showImpact, self, {a1, a2}); }
+inline Vec3* Vector3f_Normalize(Word self, Word edx_) { return callRegisters<Vec3*>(game::exe::fn::other::BSP_Vector3f_Normalize, self, edx_); }
 }
 }

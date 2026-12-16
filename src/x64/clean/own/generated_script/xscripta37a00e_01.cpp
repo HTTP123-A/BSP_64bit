@@ -7,7 +7,7 @@ namespace {
 // A37A00
 s32 LuaBinding_AISetCommand(LuaBinding* self) {
     if (!(g_F8AB98 & 1)) {
-        global<u32>(0xF8AB98) |= 1;
+        global<u32>(game::exe::var::data::data_F8AB98) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
@@ -37,7 +37,7 @@ s32 LuaBinding_AISetCommand(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA37A00, "auto_script", "LuaBinding_AISetCommand", GAME_MEMBER(LuaBinding_AISetCommand)},
+    {EXE_ROW(fn::script::LuaBinding_AISetCommand), "auto_script", "LuaBinding_AISetCommand", GAME_MEMBER(LuaBinding_AISetCommand)},
 };
 const bool installed = install(rows);
 }  // namespace

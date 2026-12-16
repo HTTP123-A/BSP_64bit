@@ -1,6 +1,7 @@
 // xmenu7001e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu7001e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu7001e0 {
@@ -60,10 +61,10 @@ void enter_700BC0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x6FE8B0u, 0x700BC8u);  // Dummy2D_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_Dummy2D_Destruct, game::exe::fn::shared::fn_700BC0 + 0x8);  // Dummy2D_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at700BD8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x700BD5u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_700BC0 + 0x15);  // _free_00bf6989
 at700BD8:
     eax = esi;
     esi = word4;
@@ -267,32 +268,34 @@ void WeaponDirector_VSlot3C_Noop(u32) {
 }
 
 x32::Rep rows[] = {
-    {0x7001E0, "lanec_menu", "Class35_ShowsOnMinimap_False", GAME_STDCALL(Class35_ShowsOnMinimap_False)},
-    {0x7001F0, "lanec_menu", "function_7001F0", GAME_STDCALL(function_7001F0)},
-    {0x700200, "lanec_menu", "DummyTargetVehicleClass_ReconCategory13", GAME_STDCALL(DummyTargetVehicleClass_ReconCategory13)},
-    {0x700210, "lanec_menu", "DummyTargetVehicleClass_VSlot04_Zero", GAME_STDCALL(DummyTargetVehicleClass_VSlot04_Zero)},
-    {0x700220, "lanec_menu", "DummyTargetVehicle_VSlot17C_NoOp", GAME_STDCALL(DummyTargetVehicle_VSlot17C_NoOp)},
-    {0x700230, "lanec_menu", "DummyTargetVehicle_VSlot180_NoOp", GAME_STDCALL(DummyTargetVehicle_VSlot180_NoOp)},
-    {0x700240, "lanec_menu", "function_700240", GAME_STDCALL(function_700240)},
-    {0x700940, "lanec_menu", "ObserverMember_SetTarget", GAME_MEMBER(ObserverMember_SetTarget)},
-    {0x700BC0, "lanec_menu", "sub_700BC0", enter_700BC0},
-    {0x700BE0, "lanec_menu", "DummyTargetBulletClass_CreateProjectile", GAME_MEMBER(DummyTargetBulletClass_CreateProjectile)},
-    {0x703620, "lanec_menu", "STL_CopyBackward_MessageTimedKeys", GAME_CDECL(STL_CopyBackward_MessageTimedKeys)},
-    {0x709AC0, "lanec_menu", "Vector3f_Sub", GAME_REGISTERS(Vector3f_Sub)},
-    {0x70C0F0, "lanec_menu", "FlakBullet_WriteState", GAME_MEMBER(FlakBullet_WriteState)},
-    {0x70CEA0, "lanec_menu", "FlakBullet_Activate", GAME_MEMBER(FlakBullet_Activate)},
-    {0x715B50, "lanec_menu", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
-    {0x716BB0, "lanec_menu", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
-    {0x717900, "lanec_menu", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {0x71BC40, "lanec_menu", "DirectorPathBase_VSlot04_False", GAME_STDCALL(DirectorPathBase_VSlot04_False)},
-    {0x71BC50, "lanec_menu", "DirectorPathBase_VSlot08_Zero", GAME_STDCALL(DirectorPathBase_VSlot08_Zero)},
-    {0x71BC60, "lanec_menu", "DirectorPathBase_VSlot0C_False", GAME_STDCALL(DirectorPathBase_VSlot0C_False)},
-    {0x71BC80, "lanec_menu", "DirectorPathBase_VSlot14_MinusOne", GAME_STDCALL(DirectorPathBase_VSlot14_MinusOne)},
-    {0x71BC90, "lanec_menu", "DirectorPathBase_VSlot18_NoOp", GAME_STDCALL(DirectorPathBase_VSlot18_NoOp)},
-    {0x71BCA0, "lanec_menu", "DirectorPathBase_VSlot1C_NoOp", GAME_STDCALL(DirectorPathBase_VSlot1C_NoOp)},
-    {0x71BDD0, "lanec_menu", "function_71BDD0", GAME_STDCALL(function_71BDD0)},
-    {0x71C280, "lanec_menu", "WeaponDirector_VSlot3C_Noop", GAME_STDCALL(WeaponDirector_VSlot3C_Noop)},
+    {EXE_ROW(fn::menu::Class35_ShowsOnMinimap_False), "lanec_menu", "Class35_ShowsOnMinimap_False", GAME_STDCALL(Class35_ShowsOnMinimap_False)},
+    {EXE_ROW(fn::menu::function_7001F0), "lanec_menu", "function_7001F0", GAME_STDCALL(function_7001F0)},
+    {EXE_ROW(fn::menu::DummyTargetVehicleClass_ReconCategory13), "lanec_menu", "DummyTargetVehicleClass_ReconCategory13", GAME_STDCALL(DummyTargetVehicleClass_ReconCategory13)},
+    {EXE_ROW(fn::menu::DummyTargetVehicleClass_VSlot04_Zero), "lanec_menu", "DummyTargetVehicleClass_VSlot04_Zero", GAME_STDCALL(DummyTargetVehicleClass_VSlot04_Zero)},
+    {EXE_ROW(fn::menu::DummyTargetVehicle_VSlot17C_NoOp), "lanec_menu", "DummyTargetVehicle_VSlot17C_NoOp", GAME_STDCALL(DummyTargetVehicle_VSlot17C_NoOp)},
+    {EXE_ROW(fn::menu::DummyTargetVehicle_VSlot180_NoOp), "lanec_menu", "DummyTargetVehicle_VSlot180_NoOp", GAME_STDCALL(DummyTargetVehicle_VSlot180_NoOp)},
+    {EXE_ROW(fn::menu::function_700240), "lanec_menu", "function_700240", GAME_STDCALL(function_700240)},
+    {EXE_ROW(fn::ai::BSP_ObserverMember_SetTarget_00700940), "lanec_menu", "ObserverMember_SetTarget", GAME_MEMBER(ObserverMember_SetTarget)},
+    {s32(game::exe::fn::shared::fn_700BC0), "lanec_menu", "sub_700BC0", enter_700BC0},
+    {EXE_ROW(fn::menu::DummyTargetBulletClass_CreateProjectile), "lanec_menu", "DummyTargetBulletClass_CreateProjectile", GAME_MEMBER(DummyTargetBulletClass_CreateProjectile)},
+    {EXE_ROW(fn::menu::STL_CopyBackward_MessageTimedKeys), "lanec_menu", "STL_CopyBackward_MessageTimedKeys", GAME_CDECL(STL_CopyBackward_MessageTimedKeys)},
+    {EXE_ROW(fn::menu::Vector3f_Sub), "lanec_menu", "Vector3f_Sub", GAME_REGISTERS(Vector3f_Sub)},
+    {EXE_ROW(fn::menu::FlakBullet_WriteState), "lanec_menu", "FlakBullet_WriteState", GAME_MEMBER(FlakBullet_WriteState)},
+    {EXE_ROW(fn::menu::FlakBullet_Activate), "lanec_menu", "FlakBullet_Activate", GAME_MEMBER(FlakBullet_Activate)},
+    {EXE_ROW(fn::menu::STL_UninitCopy8_715B50), "lanec_menu", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
+    {EXE_ROW(fn::menu::STL_UninitFillN8), "lanec_menu", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
+    {EXE_ROW(fn::menu::STL_CopyBackward8_717900), "lanec_menu", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
+    {EXE_ROW(fn::menu::DirectorPathBase_VSlot04_False), "lanec_menu", "DirectorPathBase_VSlot04_False", GAME_STDCALL(DirectorPathBase_VSlot04_False)},
+    {EXE_ROW(fn::menu::DirectorPathBase_VSlot08_Zero), "lanec_menu", "DirectorPathBase_VSlot08_Zero", GAME_STDCALL(DirectorPathBase_VSlot08_Zero)},
+    {EXE_ROW(fn::menu::DirectorPathBase_VSlot0C_False), "lanec_menu", "DirectorPathBase_VSlot0C_False", GAME_STDCALL(DirectorPathBase_VSlot0C_False)},
+    {EXE_ROW(fn::menu::DirectorPathBase_VSlot14_MinusOne), "lanec_menu", "DirectorPathBase_VSlot14_MinusOne", GAME_STDCALL(DirectorPathBase_VSlot14_MinusOne)},
+    {EXE_ROW(fn::menu::DirectorPathBase_VSlot18_NoOp), "lanec_menu", "DirectorPathBase_VSlot18_NoOp", GAME_STDCALL(DirectorPathBase_VSlot18_NoOp)},
+    {EXE_ROW(fn::menu::DirectorPathBase_VSlot1C_NoOp), "lanec_menu", "DirectorPathBase_VSlot1C_NoOp", GAME_STDCALL(DirectorPathBase_VSlot1C_NoOp)},
+    {EXE_ROW(fn::save::fn_71BDD0), "lanec_menu", "function_71BDD0", GAME_STDCALL(function_71BDD0)},
+    {EXE_ROW(fn::menu::WeaponDirector_VSlot3C_Noop), "lanec_menu", "WeaponDirector_VSlot3C_Noop", GAME_STDCALL(WeaponDirector_VSlot3C_Noop)},
 };
+extern "C" const x32::Fn k3a_00700940 = GAME_MEMBER(ObserverMember_SetTarget); extern "C" void k3_00700940(x32::Cpu& c) { k3a_00700940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071BDD0 = GAME_STDCALL(function_71BDD0); extern "C" void k3_0071BDD0(x32::Cpu& c) { k3a_0071BDD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

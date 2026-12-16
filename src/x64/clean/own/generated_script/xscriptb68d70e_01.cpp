@@ -48,7 +48,7 @@ LuaObject* LuaObject_ResolveDotPath(LuaObject* self, LuaObject* luaObject, Strin
                 string3.length = 0;
                 string3.characters.address = 0;
                 if (characters && length2 != 0) {
-                    strcspn = exe::strcspn(characters, 0xce3a70);
+                    strcspn = exe::strcspn(characters, s32(game::exe::var::strings::dot));
                     if (strcspn != string2.length && strcspn >= 0) {
                         substring = exe::NativeString_Substring(&string2, &string4, 0, strcspn);
                         if (&string3 == substring) {
@@ -81,7 +81,7 @@ LuaObject* LuaObject_ResolveDotPath(LuaObject* self, LuaObject* luaObject, Strin
                 }
                 exe::NativeString_Resize(&string3, length2, 1);
                 if (length2 == 0) {
-                    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), 0u);
+                    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), 0u);
                     characters3 = string3.characters.get();
                 }
                 else {
@@ -106,9 +106,9 @@ LuaObject* LuaObject_ResolveDotPath(LuaObject* self, LuaObject* luaObject, Strin
                 exe::LuaObject_GetByNativeString(luaObject, &luaObject2, &string3);
                 const s32 kind2 = luaObject2.kind;
                 if (kind2 != 0 && kind2 == 2 && exe::function_A675A0(luaObject2.words->state, luaObject2.index) == 0) {
-                    auto* p2 = characters3 ? characters3 : pointer<char>(0x108FF2C);
+                    auto* p2 = characters3 ? characters3 : pointer<char>(game::exe::var::data::data_108FF2C);
                     auto* result = exe::function_BF8417(p2);
-                    if (result || (characters3 && exe::stricmp(characters3, 0xce43bc) == 0)) {
+                    if (result || (characters3 && exe::stricmp(characters3, s32(game::exe::var::rdata::rdata_CE43BC)) == 0)) {
                         exe::LuaObject_Assign(&luaObject2, exe::LuaObject_GetByIndex(luaObject, &luaObject2.owned, result));
                         if (luaObject2.accuracy50percentRange != 0) {
                             exe::LuaStateOwner_ReleaseTrackedObject(luaObject2.owned, result, &luaObject2.owned, luaObject2.accuracy60percentRange, 1);
@@ -303,12 +303,12 @@ void function_B69740(String* self, s32 extra, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xB68D70, "auto_script", "LuaObject_ResolveDotPath", GAME_MEMBER(LuaObject_ResolveDotPath)},
-    {0xB69380, "auto_script", "function_B69380", GAME_REGISTERS(function_B69380)},
-    {0xB69420, "auto_script", "function_B69420", GAME_REGISTERS(function_B69420)},
-    {0xB695E0, "auto_script", "function_B695E0", GAME_REGISTERS(function_B695E0)},
-    {0xB696C0, "auto_script", "function_B696C0", GAME_REGISTERS(function_B696C0)},
-    {0xB69740, "auto_script", "function_B69740", GAME_REGISTERS(function_B69740)},
+    {EXE_ROW(fn::script::BSP_LuaObject_ResolveDotPath), "auto_script", "LuaObject_ResolveDotPath", GAME_MEMBER(LuaObject_ResolveDotPath)},
+    {EXE_ROW(fn::script::fn_B69380), "auto_script", "function_B69380", GAME_REGISTERS(function_B69380)},
+    {EXE_ROW(fn::script::fn_B69420), "auto_script", "function_B69420", GAME_REGISTERS(function_B69420)},
+    {EXE_ROW(fn::script::fn_B695E0), "auto_script", "function_B695E0", GAME_REGISTERS(function_B695E0)},
+    {EXE_ROW(fn::script::fn_B696C0), "auto_script", "function_B696C0", GAME_REGISTERS(function_B696C0)},
+    {EXE_ROW(fn::script::fn_B69740), "auto_script", "function_B69740", GAME_REGISTERS(function_B69740)},
 };
 extern "C" const x32::Fn k3a_00B69380 = GAME_REGISTERS(function_B69380); extern "C" void k3_00B69380(x32::Cpu& c) { k3a_00B69380(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B69420 = GAME_REGISTERS(function_B69420); extern "C" void k3_00B69420(x32::Cpu& c) { k3a_00B69420(c); }   // K3 direct target

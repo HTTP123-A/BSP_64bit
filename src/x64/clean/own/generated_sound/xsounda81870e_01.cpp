@@ -16,8 +16,8 @@ bool SoundSample_HasFmodSound(SoundSample* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA81870, "auto_sound", "SoundSample_GetPcmLength", GAME_MEMBER(SoundSample_GetPcmLength)},
-    {0xA818C0, "auto_sound", "SoundSample_HasFmodSound", GAME_MEMBER(SoundSample_HasFmodSound)},
+    {EXE_ROW(fn::sound::BSP_SoundSample_GetPcmLength), "auto_sound", "SoundSample_GetPcmLength", GAME_MEMBER(SoundSample_GetPcmLength)},
+    {EXE_ROW(fn::sound::BSP_SoundSample_HasFmodSound), "auto_sound", "SoundSample_HasFmodSound", GAME_MEMBER(SoundSample_HasFmodSound)},
 };
 extern "C" const x32::Fn k3a_00A81870 = GAME_MEMBER(SoundSample_GetPcmLength); extern "C" void k3_00A81870(x32::Cpu& c) { k3a_00A81870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A818C0 = GAME_MEMBER(SoundSample_HasFmodSound); extern "C" void k3_00A818C0(x32::Cpu& c) { k3a_00A818C0(c); }   // K3 direct target

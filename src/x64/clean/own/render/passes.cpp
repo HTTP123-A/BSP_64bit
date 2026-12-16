@@ -10,7 +10,6 @@ struct SamplerValue { u32 sampler, state, value; };
 struct TextureUse { Ref<Texture> texture; u8 flag, a[3]; };
 static_assert(sizeof(StateValue) == 8 && sizeof(SamplerValue) == 12 && sizeof(TextureUse) == 8);
 template <class T> struct States : CountedObject { Array<T> values; };
-constexpr u32 kRenderStatesTable = 0xD61A2C, kSamplerStatesTable = 0xD61A34, kThirdStatesTable = 0xD61A3C;
 
 bool isSame(const StateValue& a, const StateValue& b) { return a.state == b.state && a.value == b.value; }
 bool isSame(const SamplerValue& a, const SamplerValue& b) { return a.sampler == b.sampler && a.state == b.state && a.value == b.value; }
@@ -20,7 +19,7 @@ template <class T> bool hasSameStates(const States<T>* self, const States<T>* ot
 }
 template <class T> void destructStates(States<T>* self) {
     self->values.destroy();
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 template <class T> States<T>* newStates(u32 table) {
     auto* states = static_cast<States<T>*>(allocate(sizeof(States<T>)));
@@ -52,7 +51,6 @@ struct Pass : CountedObject {
     Ref<Binding> bindings[4]; u32 bindingCount; Counted<CountedObject> unknown70, unknown74; s32 unknown78, unknown7C; u8 unknown80, a[3]; Counted<Texture> white;
 };
 AT(Pass, states, 0x18); AT(Pass, textures, 0x24); AT(Pass, moreSamplers, 0x48); AT(Pass, vertexShader, 0x54); AT(Pass, bindings, 0x5C); AT(Pass, bindingCount, 0x6C); AT(Pass, white, 0x84);
-constexpr u32 kPassBaseTable = 0xD62A80, kPassTable = 0xD61BE8;
 enum State : u32 {                                                        // as Direct3D 9 counts them
     kDepthTest = 7, kFillMode = 8, kDepthWrite = 14, kAlphaTest = 15, kSourceBlend = 19, kTargetBlend = 20, kCulling = 22, kDepthCompare = 23, kAlphaLimit = 24, kAlphaCompare = 25,
     kBlending = 27, kFog = 28, kFogTable = 35, kStencil = 52, kFirstStencil = 53, kLastStencil = 59, kFogVertex = 140, kPointSize = 154, kManySamples = 161, kColourWrite = 168,
@@ -110,14 +108,14 @@ void addBinding(Pass* self, u32 unknown0, CountedObject* unknown4, const String*
     setRef(self->bindings[self->bindingCount++], binding);
 }
 Pass* constructPassBase(Pass* self) {
-    constexpr u32 kStartRoot = 0xB17940, kSamplers = 16, kAlphaToCoverage = 0x304D3241;                                     // the last: "A2M0", understood by one maker's cards
-    call(kStartRoot, self);
-    self->table = kPassBaseTable;
+    constexpr u32 kSamplers = 16, kAlphaToCoverage = 0x304D3241; // the last: "A2M0", understood by one maker's cards
+    call(::game::exe::fn::render::startRoot, self);
+    self->table = ::game::exe::vtable::PassBase;
     self->textures = {}; self->moreStates = {}; self->moreThirds = self->moreSamplers = {};
     self->vertexShader.address = self->pixelShader.address = 0;
-    setRef(self->states, newStates<StateValue>(kRenderStatesTable));
-    setRef(self->samplers, newStates<SamplerValue>(kSamplerStatesTable));
-    setRef(self->thirds, newStates<SamplerValue>(kThirdStatesTable));
+    setRef(self->states, newStates<StateValue>(::game::exe::vtable::RenderStates));
+    setRef(self->samplers, newStates<SamplerValue>(::game::exe::vtable::SamplerStates));
+    setRef(self->thirds, newStates<SamplerValue>(::game::exe::vtable::ThirdStates));
     const StateValue states[] = {{kDepthBias, 0}, {kDepthSlope, 0}, {kDepthTest, 1}, {kDepthWrite, 1}, {kDepthCompare, 2}, {kAlphaTest, 0}, {kBlending, 0}, {kBlendHow, 1}, {kAlphaBlending, 0},
         {kAlphaBlendHow, 1}, {kCulling, 3}, {kFillMode, 3}, {kColourWrite, 15}, {kColourWrite1, 15}, {kColourWrite2, 15}, {kColourWrite3, 15}, {kCoverage, 0}, {kPointSize, kAlphaToCoverage}, {kManySamples, 1}};
     for (const StateValue& s : states) setState(self, s.state, s.value);
@@ -127,7 +125,7 @@ Pass* constructPassBase(Pass* self) {
     return self;
 }
 void destructPassBase(Pass* self) {
-    self->table = kPassBaseTable;
+    self->table = ::game::exe::vtable::PassBase;
     self->states.set(nullptr);
     clearAll(self->samplers, self->thirds);
     clearAll(self->vertexShader, self->pixelShader);
@@ -135,11 +133,11 @@ void destructPassBase(Pass* self) {
     self->moreThirds.destroy();
     self->moreStates.destroy();
     self->textures.destroy();
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 Pass* constructPass(Pass* self) {
     constructPassBase(self);
-    self->table = kPassTable;
+    self->table = ::game::exe::vtable::RenderPass;
     self->bindingCount = 0;
     self->unknown70.address = self->unknown74.address = 0;
     self->unknown78 = self->unknown7C = -1;
@@ -149,7 +147,7 @@ Pass* constructPass(Pass* self) {
     return self;
 }
 void destructPass(Pass* self) {
-    self->table = kPassTable;
+    self->table = ::game::exe::vtable::RenderPass;
     for (u32 i = 0; i < self->bindingCount; ++i) {
         if (!self->bindings[i]) continue;
         destructBinding(self->bindings[i].get());
@@ -161,11 +159,10 @@ void destructPass(Pass* self) {
     destructPassBase(self);
 }
 void shareStates(Pass* self) {                                            // equal lists of all passes become one
-    constexpr u32 kShareStates = 0xB26500, kShareThirds = 0xB265C0, kShareSamplers = 0xB26680;
     removeUnused(self);
-    self->states.address = call(kShareStates, renderer(), {self->states});
-    self->thirds.address = call(kShareThirds, renderer(), {self->thirds});
-    self->samplers.address = call(kShareSamplers, renderer(), {self->samplers});
+    self->states.address = call(::game::exe::fn::render::shareStates, renderer(), {self->states});
+    self->thirds.address = call(::game::exe::fn::render::shareThirds, renderer(), {self->thirds});
+    self->samplers.address = call(::game::exe::fn::render::shareSamplers, renderer(), {self->samplers});
 }
 
 // ---- shaders: when the card is lost they keep their code
@@ -198,26 +195,25 @@ template <u32 TABLE, u32 FORGET> void destructShader(Shader* self) {
     self->table = TABLE;
     call(FORGET, renderer(), {self});
     letGoOfCard(self->made);
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 
 // ---- how many points of a thing were seen
 enum QueryState : u32 { kAsked = 0, kNew = 1, kAnswered = 2 };
 struct Query : CountedObject { u32 state, seen; Ref<void> made; };
-constexpr u32 kQueryTable = 0xD62AD0, kQueryBaseTable = 0xD62AB0;
 namespace query { constexpr int kMake = 118, kIssue = 6, kGetData = 7, kForget = 10; constexpr u32 kOcclusion = 9, kEnd = 1, kBegin = 2; }
 void makeQuery(Query* self) { tell(graphicsCard(), query::kMake, query::kOcclusion, &self->made); }
 Query* constructQuery(Query* self) {
-    *self = {{kQueryTable, 1}, kNew, 0, {}};
+    *self = {{::game::exe::vtable::RenderQuery, 1}, kNew, 0, {}};
     makeQuery(self);
     return self;
 }
 void destructQuery(Query* self) {
-    self->table = kQueryTable;
+    self->table = ::game::exe::vtable::RenderQuery;
     letGoOfCard(self->made);
     callVirtual(renderer(), query::kForget, {self});
-    self->table = kQueryBaseTable;
-    call(calls::kEndCounted, self);
+    self->table = ::game::exe::vtable::QueryBase;
+    call(::game::exe::fn::counted::end, self);
 }
 void loseQuery(Query* self) { letGoOfCard(self->made); }
 bool beginQuery(Query* self) { return self->state == kAsked || !self->made || tell(self->made, query::kIssue, query::kBegin) == 0; }

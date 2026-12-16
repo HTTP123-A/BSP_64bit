@@ -6,6 +6,6 @@
 namespace game::xshipsc51740_lc2 {
 
 namespace exe {
-inline s32 DYN_ConvexHull_TriangleNormal(Word self, Word edx_, Word eax_, Word esi_) { return callWith<s32>(0xC48170, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}, {&Cpu::esi, esi_}}, {}); }
+inline s32 DYN_ConvexHull_TriangleNormal(Word self, Word edx_, Word eax_, Word esi_) { return callWith<s32>(game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}, {&Cpu::esi, esi_}}, {}); }
 }
 }

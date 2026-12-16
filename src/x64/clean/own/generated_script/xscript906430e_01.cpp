@@ -61,12 +61,12 @@ void SpawnDescriptorDestruct(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0x906430, "auto_script", "MissionResult_CallNamedScript", GAME_MEMBER(MissionResult_CallNamedScript)},
-    {0x90C480, "auto_script", "write_extended_mission_score", GAME_MEMBER(write_extended_mission_score)},
-    {0x91CC70, "auto_script", "read_extended_mission_score", GAME_MEMBER(read_extended_mission_score)},
-    {0x9222E0, "auto_script", "WatchRegistryRemove", GAME_MEMBER(WatchRegistryRemove)},
-    {0x922DE0, "auto_script", "SpawnDescriptorCopy", GAME_MEMBER(SpawnDescriptorCopy)},
-    {0x922E50, "auto_script", "SpawnDescriptorDestruct", GAME_MEMBER(SpawnDescriptorDestruct)},
+    {EXE_ROW(fn::script::BSP_MissionResult_CallNamedScript), "auto_script", "MissionResult_CallNamedScript", GAME_MEMBER(MissionResult_CallNamedScript)},
+    {EXE_ROW(fn::script::write_extended_mission_score), "auto_script", "write_extended_mission_score", GAME_MEMBER(write_extended_mission_score)},
+    {EXE_ROW(fn::script::read_extended_mission_score), "auto_script", "read_extended_mission_score", GAME_MEMBER(read_extended_mission_score)},
+    {EXE_ROW(fn::other::BSP_WatchRegistryRemove), "auto_script", "WatchRegistryRemove", GAME_MEMBER(WatchRegistryRemove)},
+    {EXE_ROW(fn::script::BSP_SpawnDescriptorCopy), "auto_script", "SpawnDescriptorCopy", GAME_MEMBER(SpawnDescriptorCopy)},
+    {EXE_ROW(fn::script::SpawnDescriptorDestruct), "auto_script", "SpawnDescriptorDestruct", GAME_MEMBER(SpawnDescriptorDestruct)},
 };
 extern "C" const x32::Fn k3a_00906430 = GAME_MEMBER(MissionResult_CallNamedScript); extern "C" void k3_00906430(x32::Cpu& c) { k3a_00906430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009222E0 = GAME_MEMBER(WatchRegistryRemove); extern "C" void k3_009222E0(x32::Cpu& c) { k3a_009222E0(c); }   // K3 direct target

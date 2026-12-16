@@ -56,7 +56,7 @@ s32 Shipyard_DescribeState(Shipyard* self, Object_3* object) {
             string.construct(as<char>(object4));
             characters = string.characters.get();
             local.field_0 = 0;
-            p = characters ? characters : pointer<char>(0xF87541);
+            p = characters ? characters : pointer<char>(game::exe::var::data::data_F87541);
             local.field_4.address = addressOf(p);
             callVirtual(object, 3, {0, &local2, local.field_0, local.field_4});
             if (characters) {
@@ -136,7 +136,7 @@ s32 Shipyard_DescribeState(Shipyard* self, Object_3* object) {
 }
 
 x32::Rep rows[] = {
-    {0x845C10, "auto_ships", "Shipyard_DescribeState", GAME_MEMBER(Shipyard_DescribeState)},
+    {EXE_ROW(fn::ships::Shipyard_DescribeState), "auto_ships", "Shipyard_DescribeState", GAME_MEMBER(Shipyard_DescribeState)},
 };
 const bool installed = install(rows);
 }  // namespace

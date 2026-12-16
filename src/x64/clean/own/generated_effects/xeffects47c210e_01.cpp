@@ -51,7 +51,7 @@ s32 function_47EB20(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 84)));
@@ -248,23 +248,23 @@ void function_490400() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x47C210, "auto_effects", "Matrix_MultiplyInto", GAME_MEMBER(Matrix_MultiplyInto)},
-    {0x47D250, "auto_effects", "Record54_Copy", GAME_MEMBER(Record54_Copy)},
-    {0x47EB20, "auto_effects", "function_47EB20", GAME_MEMBER(function_47EB20)},
-    {0x480BF0, "auto_effects", "SceneEntity_StopBlastEffect", GAME_MEMBER(SceneEntity_StopBlastEffect)},
-    {0x481C90, "auto_effects", "Vector3_ComponentMin", GAME_REGISTERS(Vector3_ComponentMin)},
-    {0x4841F0, "auto_effects", "function_4841F0", GAME_REGISTERS(function_4841F0)},
-    {0x486950, "auto_effects", "function_486950", GAME_CDECL(function_486950)},
-    {0x486C30, "auto_effects", "function_486C30", GAME_REGISTERS(function_486C30)},
-    {0x48A1E0, "auto_effects", "SoldierEntity_SpawnMuzzleEffect", GAME_MEMBER(SoldierEntity_SpawnMuzzleEffect)},
-    {0x48D330, "auto_effects", "function_48D330", GAME_MEMBER(function_48D330)},
-    {0x48E100, "auto_effects", "function_48E100", GAME_MEMBER(function_48E100)},
-    {0x490400, "auto_effects", "function_490400", GAME_STDCALL(function_490400)},
+    {EXE_ROW(fn::other::BSP_Matrix_MultiplyInto), "auto_effects", "Matrix_MultiplyInto", GAME_MEMBER(Matrix_MultiplyInto)},
+    {EXE_ROW(fn::other::BSP_Record54_Copy), "auto_effects", "Record54_Copy", GAME_MEMBER(Record54_Copy)},
+    {EXE_ROW(fn::effects::fn_47EB20), "auto_effects", "function_47EB20", GAME_MEMBER(function_47EB20)},
+    {EXE_ROW(fn::soldier::stops), "auto_effects", "SceneEntity_StopBlastEffect", GAME_MEMBER(SceneEntity_StopBlastEffect)},
+    {EXE_ROW(fn::effects::Vector3_ComponentMin), "auto_effects", "Vector3_ComponentMin", GAME_REGISTERS(Vector3_ComponentMin)},
+    {EXE_ROW(fn::effects::fn_4841F0), "auto_effects", "function_4841F0", GAME_REGISTERS(function_4841F0)},
+    {EXE_ROW(fn::effects::fn_486950), "auto_effects", "function_486950", GAME_CDECL(function_486950)},
+    {EXE_ROW(fn::effects::fn_486C30), "auto_effects", "function_486C30", GAME_REGISTERS(function_486C30)},
+    {EXE_ROW(fn::other::BSP_SoldierEntity_SpawnMuzzleEffect), "auto_effects", "SoldierEntity_SpawnMuzzleEffect", GAME_MEMBER(SoldierEntity_SpawnMuzzleEffect)},
+    {EXE_ROW(fn::effects::fn_48D330), "auto_effects", "function_48D330", GAME_MEMBER(function_48D330)},
+    {EXE_ROW(fn::effects::fn_48E100), "auto_effects", "function_48E100", GAME_MEMBER(function_48E100)},
+    {EXE_ROW(fn::effects::fn_490400), "auto_effects", "function_490400", GAME_STDCALL(function_490400)},
 };
 extern "C" const x32::Fn k3a_0047C210 = GAME_MEMBER(Matrix_MultiplyInto); extern "C" void k3_0047C210(x32::Cpu& c) { k3a_0047C210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0047EB20 = GAME_MEMBER(function_47EB20); extern "C" void k3_0047EB20(x32::Cpu& c) { k3a_0047EB20(c); }   // K3 direct target

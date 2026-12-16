@@ -1,6 +1,8 @@
-# playing.py - is a program running that was started from one of the folders in local.json ("owner_folders")?  Answers 0 = yes or not sure, 1 = no.
+# playing.py - is a program running that was started from one of the folders in local.json ("owner_folders")?  Answers 0 = yes (a game process runs, or its path cannot be read), 1 = no, really nothing runs, 2 = this script failed (error printed): NOT a safe answer.
+# Only exit 1 means "closed". Every caller must install/write only on exactly 1 (!= 1 -> do not write).
 # Asks Windows directly, without PowerShell: process list, then the full path of every process whose name fits.
 import ctypes, json, os, sys
+sys.excepthook = lambda t, v, tb: (print('playing.py: INTERNAL ERROR at load (%s: %s): do not install' % (t.__name__, v), file=sys.stderr), os._exit(2))   # a Python crash is exit 1 by default = would read as closed
 from ctypes import wintypes as w
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); K = ctypes.WinDLL('kernel32', use_last_error=True)
 NAMES = ('bsp.exe', 'bsp_hybrid.exe', 'battlestationspacific.exe', 'boot.exe', 'bsp64.exe'); START = 'battlestations'
@@ -29,6 +31,6 @@ if __name__ == '__main__':
         main()
     except SystemExit:
         raise
-    except Exception as x:                                   # 16/12: a crash here once said 1 = closed; unsure must mean 0
-        print('playing.py: cannot tell (%s): treat as running' % x)
-        sys.exit(0)
+    except Exception as x:                                   # 16/12: a crash used to exit 1 (= closed). Now 2 with the error printed; never 1.
+        print('playing.py: INTERNAL ERROR, cannot tell (%s: %s): do not install' % (type(x).__name__, x), file=sys.stderr)
+        sys.exit(2)

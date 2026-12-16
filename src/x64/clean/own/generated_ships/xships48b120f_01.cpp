@@ -380,7 +380,7 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x48B120, "auto_ships", "LandingTroop_TickMembers", GAME_MEMBER(LandingTroop_TickMembers)},
+    {EXE_ROW(fn::planes::BSP_LandingTroop_TickMembers), "auto_ships", "LandingTroop_TickMembers", GAME_MEMBER(LandingTroop_TickMembers)},
 };
 const bool installed = install(rows);
 }  // namespace

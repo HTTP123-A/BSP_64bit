@@ -6,7 +6,7 @@ namespace game::xrendercd8080_lc3 {
 namespace {
 // CD8080
 s32 DirectionalLightPool_StaticInitialize() {
-    exe::DirectionalLightPool_Construct(0x1090154u);
+    exe::DirectionalLightPool_Construct(game::exe::var::render::directLights);
     return exe::function_BF6FF5(kFunction_DirectionalLightPool_AtExitDestroy);
 }
 
@@ -15,7 +15,7 @@ void TypeInfo_StaticInitialize_cLight() {
     if (g_109010D != 0) return;
     g_109010D = 1;
     g_1090198 = kText_cLight;
-    exe::TypeInfo_Initialize3dNode(0x108FF90u);
+    exe::TypeInfo_Initialize3dNode(game::exe::var::describeType::base);
     auto* typeId = g_108FF94.get();
     g_1090190 = g_108FF90;
     g_1090194.address = addressOf(typeId);
@@ -26,8 +26,8 @@ void TypeInfo_StaticInitialize_cLight() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8080, "lanec_render", "DirectionalLightPool_StaticInitialize", GAME_STDCALL(DirectionalLightPool_StaticInitialize)},
-    {0xCD80A0, "lanec_render", "TypeInfo_StaticInitialize_cLight", GAME_STDCALL(TypeInfo_StaticInitialize_cLight)},
+    {EXE_ROW(fn::render::DirectionalLightPool_StaticInitialize), "lanec_render", "DirectionalLightPool_StaticInitialize", GAME_STDCALL(DirectionalLightPool_StaticInitialize)},
+    {EXE_ROW(fn::render::TypeInfo_StaticInitialize_cLight), "lanec_render", "TypeInfo_StaticInitialize_cLight", GAME_STDCALL(TypeInfo_StaticInitialize_cLight)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -20,7 +20,7 @@ void enter_754470(Cpu& c) {
     word4 = ebp;
     ebp = (entry - 4);
     word8 = 0xFFFFFFFFu;
-    wordC = 0xC88108u;
+    wordC = game::exe::fn::eh::STL_inst_00754470;
     eax = memory<u32>(x32::g_fs);
     word10 = eax;
     memory<u32>(x32::g_fs) = (entry - 0x10);
@@ -33,12 +33,12 @@ void enter_754470(Cpu& c) {
     word44 = edi;
     ecx = entry - 0x34;
     word18 = esi;
-    enter(c, entry - 0x44, 0xA529D0u, 0x7544A2u);
+    enter(c, entry - 0x44, game::exe::fn::other::fn_A529D0, game::exe::fn::other::STL_inst_00754470 + 0x32);
     edi += 0xCu;
     word44 = edi;
     ecx = entry - 0x28;
     word8 = 0;
-    enter(c, entry - 0x44, 0xA529D0u, 0x7544B5u);
+    enter(c, entry - 0x44, game::exe::fn::other::fn_A529D0, game::exe::fn::other::STL_inst_00754470 + 0x45);
     ecx = memory<u32>(esi + 4);
     { const u32 result = u32(ecx); zero = result == 0; }
     word8 = 1;
@@ -73,7 +73,7 @@ at754506:
     edx = 0xAAAAAAAu;
     edx -= eax;
     if (edx >= ebx) goto at754516;
-    enter(c, entry - 0x40, 0x754260u, 0x754516u);  // STL_xlen_throw_00754260
+    enter(c, entry - 0x40, game::exe::fn::other::STL_xlen_throw_00754260, game::exe::fn::other::STL_inst_00754470 + 0xA6);  // STL_xlen_throw_00754260
 at754516:
     if (ecx != 0) goto at75451E;
     eax = 0;
@@ -116,13 +116,13 @@ at754571:
     eax += ebx;
     if (edi >= eax) goto at754582;
     ecx = esi;
-    enter(c, entry - 0x40, 0x750A70u, 0x75457Eu);  // STL_Vector_Size_00750a70
+    enter(c, entry - 0x40, game::exe::fn::other::STL_Vector_Size_00750a70, game::exe::fn::other::STL_inst_00754470 + 0x10E);  // STL_Vector_Size_00750a70
     edi = eax;
     edi += ebx;
 at754582:
     edx = 0;
     ecx = edi;
-    enter(c, entry - 0x40, 0x750F90u, 0x75458Bu);  // STL_allocator_allocate_00750f90
+    enter(c, entry - 0x40, game::exe::fn::other::STL_allocator_allocate_00750f90, game::exe::fn::other::STL_inst_00754470 + 0x11B);  // STL_allocator_allocate_00750f90
     ecx = memory<u32>(esi + 4);
     part<u8>(word1C, 0) = u8(0);
     edx = word1C;
@@ -135,14 +135,14 @@ at754582:
     word50 = eax;
     arg4 = eax;
     part<u8>(word8, 0) = u8(2);
-    enter(c, entry - 0x50, 0x7522A0u, 0x7545AEu);  // STL_inst_007522a0
+    enter(c, entry - 0x50, game::exe::fn::other::STL_inst_007522a0, game::exe::fn::other::STL_inst_00754470 + 0x13E);  // STL_inst_007522a0
     ecx = entry - 0x34;
     word44 = ecx;
     word48 = ebx;
     word4C = eax;
     ecx = esi;
     arg3 = eax;
-    enter(c, entry - 0x4C, 0x752CE0u, 0x7545BEu);  // STL_inst_00752ce0
+    enter(c, entry - 0x4C, game::exe::fn::other::STL_inst_00752ce0, game::exe::fn::other::STL_inst_00754470 + 0x14E);  // STL_inst_00752ce0
     edx = memory<u32>(esi + 8);
     part<u8>(word1C, 0) = u8(0);
     ecx = word1C;
@@ -153,7 +153,7 @@ at754582:
     ecx = arg2;
     word4C = esi;
     word50 = eax;
-    enter(c, entry - 0x50, 0x7522A0u, 0x7545DAu);  // STL_inst_007522a0
+    enter(c, entry - 0x50, game::exe::fn::other::STL_inst_007522a0, game::exe::fn::other::STL_inst_00754470 + 0x16A);  // STL_inst_007522a0
     ecx = memory<u32>(esi + 4);
     { const u32 result = u32(ecx); zero = result == 0; }
     word8 = 1;
@@ -176,10 +176,10 @@ at754602:
     edx = memory<u32>(esi + 8);
     word44 = eax;
     word48 = esi;
-    enter(c, entry - 0x48, 0x752900u, 0x754615u);  // STL_inst_00752900
+    enter(c, entry - 0x48, game::exe::fn::other::STL_inst_00752900, game::exe::fn::other::STL_inst_00754470 + 0x1A5);  // STL_inst_00752900
     eax = memory<u32>(esi + 4);
     word44 = eax;
-    enter(c, entry - 0x44, 0xBF65ACu, 0x75461Eu);  // _free
+    enter(c, entry - 0x44, game::exe::fn::ship::deleteSlot, game::exe::fn::other::STL_inst_00754470 + 0x1AE);  // _free
 at754621:
     eax = arg4;
     ecx = edi + edi * 2;
@@ -214,7 +214,7 @@ at754660:
     word48 = ecx;
     word4C = edi;
     ecx = esi;
-    enter(c, entry - 0x4C, 0x752D20u, 0x75469Eu);  // STL_inst_00752d20
+    enter(c, entry - 0x4C, game::exe::fn::other::STL_inst_00752d20, game::exe::fn::other::STL_inst_00754470 + 0x22E);  // STL_inst_00752d20
     ecx = memory<u32>(esi + 8);
     edx = entry - 0x34;
     word44 = edx;
@@ -231,7 +231,7 @@ at754660:
     word4C = ecx;
     ecx = esi;
     part<u8>(word8, 0) = u8(4);
-    enter(c, entry - 0x4C, 0x752CE0u, 0x7546C9u);  // STL_inst_00752ce0
+    enter(c, entry - 0x4C, game::exe::fn::other::STL_inst_00752ce0, game::exe::fn::other::STL_inst_00754470 + 0x259);  // STL_inst_00752ce0
     eax = arg4;
     memory<u32>(esi + 8) += eax;
     esi = memory<u32>(esi + 8);
@@ -241,7 +241,7 @@ at754660:
     word48 = esi;
     word4C = edi;
     word8 = 1;
-    enter(c, entry - 0x4C, 0x751A80u, 0x7546E6u);  // STL_inst_00751a80
+    enter(c, entry - 0x4C, game::exe::fn::other::STL_inst_00751a80, game::exe::fn::other::STL_inst_00754470 + 0x276);  // STL_inst_00751a80
     goto at75474F;
 at754714:
     ebx = ebx + ebx * 2;
@@ -255,27 +255,27 @@ at754714:
     word4C = eax;
     ecx = esi;
     arg3 = eax;
-    enter(c, entry - 0x4C, 0x752D20u, 0x75472Eu);  // STL_inst_00752d20
+    enter(c, entry - 0x4C, game::exe::fn::other::STL_inst_00752d20, game::exe::fn::other::STL_inst_00754470 + 0x2BE);  // STL_inst_00752d20
     ecx = arg3;
     memory<u32>(esi + 8) = eax;
     eax = arg4;
     word44 = eax;
     word48 = ecx;
     word4C = edi;
-    enter(c, entry - 0x4C, 0x7528A0u, 0x75473Fu);  // STL_inst_007528a0
+    enter(c, entry - 0x4C, game::exe::fn::other::STL_inst_007528a0, game::exe::fn::other::STL_inst_00754470 + 0x2CF);  // STL_inst_007528a0
     edx = entry - 0x34;
     word50 = edx;
     ebx += edi;
     word54 = ebx;
     word58 = edi;
-    enter(c, entry - 0x58, 0x751A80u, 0x75474Cu);  // STL_inst_00751a80
+    enter(c, entry - 0x58, game::exe::fn::other::STL_inst_00751a80, game::exe::fn::other::STL_inst_00754470 + 0x2DC);  // STL_inst_00751a80
 at75474F:
     ecx = entry - 0x28;
     word8 = 6;
-    enter(c, entry - 0x40, 0xA53210u, 0x75475Eu);
+    enter(c, entry - 0x40, game::exe::fn::other::fn_A53210, game::exe::fn::other::STL_inst_00754470 + 0x2EE);
     ecx = entry - 0x34;
     word8 = 0xFFFFFFFFu;
-    enter(c, entry - 0x40, 0xA53210u, 0x75476Du);
+    enter(c, entry - 0x40, game::exe::fn::other::fn_A53210, game::exe::fn::other::STL_inst_00754470 + 0x2FD);
     ecx = word10;
     edi = word40;
     esi = word3C;
@@ -286,7 +286,7 @@ at75474F:
 }
 
 x32::Rep rows[] = {
-    {0x754470, "lanec_mission", "STL_inst", enter_754470},
+    {s32(game::exe::fn::other::STL_inst_00754470), "lanec_mission", "STL_inst", enter_754470},
 };
 const bool installed = install(rows);
 }  // namespace

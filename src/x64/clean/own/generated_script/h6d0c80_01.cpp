@@ -12,7 +12,7 @@ void AirField_InitLuaAndWeaponDirector(AirField* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6D0C80, "auto_script", "AirField_InitLuaAndWeaponDirector", GAME_MEMBER(AirField_InitLuaAndWeaponDirector)},
+    {EXE_ROW(fn::script::AirField_InitLuaAndWeaponDirector), "auto_script", "AirField_InitLuaAndWeaponDirector", GAME_MEMBER(AirField_InitLuaAndWeaponDirector)},
 };
 const bool installed = install(rows);
 }  // namespace

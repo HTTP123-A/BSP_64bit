@@ -1,19 +1,19 @@
 // texture_cache.cpp - the three caches of the renderer (textures, effects, vertex declarations) and how a texture is asked for by name.
 #include "textures.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 
 namespace game {
 namespace scene {
-void normalize(String& path) { constexpr u32 kNormalize = 0xBEE690; call(kNormalize, &path); }
-bool findFile(String& name) { constexpr u32 kFiles = 0x109CEEC, kFind = 0xBDF4C0; return call<bool>(kFind, global<Ref<void>>(kFiles), {&name}); }
+void normalize(String& path) { call(::game::exe::fn::effects::normalizePath, &path); }
+bool findFile(String& name) { return call<bool>(::game::exe::fn::effects::resolveName, global<Ref<void>>(::game::exe::var::mission::fileSystem), {&name}); }
 void takeSmallLetters(String& text) {
     for (s32 i = 0; i < text.length; ++i)
         if (char& c = text.characters.get()[i]; c >= 'A' && c <= 'Z') c += 'a' - 'A';
 }
 void log(const char* format, const char* text) {                          // both must lie in memory the game can reach
-    constexpr u32 kLog = 0x4254B0;
     const OwnedString low{format}, what{text};
-    call(kLog, 0, {low.text(), what.text()});
+    call(::game::exe::fn::planes::complain, 0, {low.text(), what.text()});
 }
 Texture* loadTexture(const String& name) { return callVirtual<Texture*>(renderer(), kRendererLoadTexture, {&name, 0}); }
 }  // namespace scene
@@ -39,13 +39,12 @@ CachedResource* findByFile(ResourceCache* self, const String& file) {
     return nullptr;
 }
 void remember(ResourceCache* self, const String& file, const String& name, ResourceItem* resource) {
-    constexpr u32 kFiles = 0x109CEEC, kFileDate = 0xBDD340;
     CachedResource entry;
     Element<CachedResource>::begin(entry);
     entry.name.assign(file.view());
     entry.names.append(file);
     if (!sameName(file, name)) entry.names.append(name);
-    call(kFileDate, global<Ref<void>>(kFiles), {&entry.date, &file});
+    call(::game::exe::fn::effects::fileDate, global<Ref<void>>(::game::exe::var::mission::fileSystem), {&entry.date, &file});
     setRef(entry.resource, resource);
     if (self->entries.count == self->entries.capacity) self->entries.reserve(std::max(64, 2 * self->entries.capacity));
     self->entries.append(entry);
@@ -54,8 +53,7 @@ void remember(ResourceCache* self, const String& file, const String& name, Resou
 // The resource for a name. addUse: the caller gets a use of his own also when the file is loaded only now; a resource that was there is always given out that way.
 // mayLoad = false: only looks. kind goes through to the loader
 template <BytesOf BYTES> ResourceItem* take(ResourceCache* self, const String* asked, u32 kind, bool addUse, bool mayLoad) {
-    constexpr u32 kSystem = 0x109CF04, kKeepAlive = 0xBECCD0;
-    call(kKeepAlive, global<Ref<void>>(kSystem));                         // Windows must not think the game hangs while it loads
+    call(::game::exe::fn::effects::pumpMessages, global<Ref<void>>(::game::exe::var::application));                         // Windows must not think the game hangs while it loads
     OwnedString name{asked->view()};
     normalize(name);
     if (const CachedResource* entry = findByAnyName(self, name)) return callVirtual<ResourceItem*>(self, kGiveOut, {entry->resource});
@@ -106,15 +104,14 @@ void takeBack(void*, ResourceItem* r) { letGo(r); }
 String* copyName(void*, String* to, const String* name, u32) { to->construct(name->view()); return to; }
 
 // ---- textures: a file that is not there shows error.tga
-constexpr u32 kTakeTexture = 0xB30B40, kTakeEffect = 0xB31090, kTakeDeclaration = 0xB305F0, kPrepareMissing = 0xB31BD0;
 void prepareMissing(TextureCache* self) {
     self->missingName.assign("error.tga");
     self->isReady = true;
     findFile(self->missingName);
-    self->missing.address = call(kTakeTexture, self, {&self->missingName, 0, 1, 1});
+    self->missing.address = call(::game::exe::fn::scene::takeTexture, self, {&self->missingName, 0, 1, 1});
 }
 String* findTextureFile(TextureCache* self, String* to, const String* name, u32) {
-    if (!self->isReady) call(kPrepareMissing, self);
+    if (!self->isReady) call(::game::exe::fn::scene::prepareMissing, self);
     to->construct(name->view());
     if (!findFile(*to)) {
         log("ERROR: TEXTURE NOT FOUND:%s", name->text());
@@ -123,12 +120,11 @@ String* findTextureFile(TextureCache* self, String* to, const String* name, u32)
     return to;
 }
 void endTextureCache(TextureCache* self) {
-    constexpr u32 kTable = 0xD5F088, kBaseTable = 0xD5F038;
-    self->table = kTable;
+    self->table = ::game::exe::vtable::D3D9Renderer;
     letGo(self->missing.get());
     self->missing.address = 0;
     self->missingName.destroy();
-    endCache<bytesOfOther, kBaseTable>(self);
+    endCache<bytesOfOther, ::game::exe::vtable::TextureCacheBase>(self);
 }
 
 // ---- functions of the renderer
@@ -137,14 +133,13 @@ template <u32 CACHE_AT, u32 TAKE> ResourceItem* ask(Renderer* self, const String
     takeSmallLetters(small);
     return call<ResourceItem*>(TAKE, reinterpret_cast<u8*>(self) + CACHE_AT, {&small, kind, addUse, mayLoad});
 }
-ResourceItem* askTexture(Renderer* self, const String* name, u32 kind) { const RendererGuard guard; return ask<kTextureCacheAt, kTakeTexture>(self, name, kind, false, true); }
-ResourceItem* knownTexture(Renderer* self, const String* name, u32 kind) { const RendererGuard guard; return ask<kTextureCacheAt, kTakeTexture>(self, name, kind, false, false); }
-ResourceItem* askEffect(Renderer* self, const String* name) { const RendererGuard guard; return ask<kEffectCacheAt, kTakeEffect>(self, name, 0, true, true); }
-ResourceItem* askDeclaration(Renderer* self, const String* name) { return ask<kDeclarationCacheAt, kTakeDeclaration>(self, name, 0, true, true); }
+ResourceItem* askTexture(Renderer* self, const String* name, u32 kind) { const RendererGuard guard; return ask<kTextureCacheAt, ::game::exe::fn::scene::takeTexture>(self, name, kind, false, true); }
+ResourceItem* knownTexture(Renderer* self, const String* name, u32 kind) { const RendererGuard guard; return ask<kTextureCacheAt, ::game::exe::fn::scene::takeTexture>(self, name, kind, false, false); }
+ResourceItem* askEffect(Renderer* self, const String* name) { const RendererGuard guard; return ask<kEffectCacheAt, ::game::exe::fn::scene::takeEffect>(self, name, 0, true, true); }
+ResourceItem* askDeclaration(Renderer* self, const String* name) { return ask<kDeclarationCacheAt, ::game::exe::fn::scene::takeDeclaration>(self, name, 0, true, true); }
 void forgetTextureName(Renderer* self, const String* name) {
-    constexpr u32 kForget = 0xB31DC0;
     const RendererGuard guard;
-    call(kForget, reinterpret_cast<u8*>(self) + kTextureCacheAt, {name});
+    call(::game::exe::fn::scene::forget, reinterpret_cast<u8*>(self) + kTextureCacheAt, {name});
 }
 
 // ---- pieces of the caches that other code of the exe still calls
@@ -193,6 +188,11 @@ x32::Rep rows[] = {
     ROW(0xB305D0, "clearEntries", clearEntries)
     ROW(0xB305E0, "clearEntries", clearEntries)
 };
+extern "C" const x32::Fn k3a_00B30410 = (GAME_MEMBER(resizeEntries)); extern "C" void k3_00B30410(x32::Cpu& c) { k3a_00B30410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B31630 = (GAME_MEMBER(clear<bytesOfDeclaration>)); extern "C" void k3_00B31630(x32::Cpu& c) { k3a_00B31630(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B316C0 = (GAME_MEMBER(clear<bytesOfOther>)); extern "C" void k3_00B316C0(x32::Cpu& c) { k3a_00B316C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B31750 = (GAME_MEMBER(clear<bytesOfOther>)); extern "C" void k3_00B31750(x32::Cpu& c) { k3a_00B31750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B32370 = (GAME_MEMBER(endTextureCache)); extern "C" void k3_00B32370(x32::Cpu& c) { k3a_00B32370(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

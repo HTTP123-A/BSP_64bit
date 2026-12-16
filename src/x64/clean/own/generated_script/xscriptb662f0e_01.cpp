@@ -58,12 +58,12 @@ LuaFundamentals* LuaFundamentals_ScalarDeletingDestructor(LuaFundamentals* self,
 }
 
 x32::Rep rows[] = {
-    {0xB662F0, "auto_script", "LuaReference_GetBooleanOrDefault", GAME_MEMBER(LuaReference_GetBooleanOrDefault)},
-    {0xB66330, "auto_script", "LuaReference_GetFloatOrDefault", GAME_MEMBER(LuaReference_GetFloatOrDefault)},
-    {0xB66380, "auto_script", "LuaReference_GetIntegerOrDefault", GAME_MEMBER(LuaReference_GetIntegerOrDefault)},
-    {0xB66420, "auto_script", "LuaObject_IsUnbound", GAME_STDCALL(LuaObject_IsUnbound)},
-    {0xB667D0, "auto_script", "LuaFundamentals_DestroySingletonBase", GAME_MEMBER(LuaFundamentals_DestroySingletonBase)},
-    {0xB66B80, "auto_script", "LuaFundamentals_ScalarDeletingDestructor", GAME_MEMBER(LuaFundamentals_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::script::BSP_LuaReference_GetBooleanOrDefault), "auto_script", "LuaReference_GetBooleanOrDefault", GAME_MEMBER(LuaReference_GetBooleanOrDefault)},
+    {EXE_ROW(fn::luaReference::getFloatOrDefault), "auto_script", "LuaReference_GetFloatOrDefault", GAME_MEMBER(LuaReference_GetFloatOrDefault)},
+    {EXE_ROW(fn::luaReference::getIntegerOrDefault), "auto_script", "LuaReference_GetIntegerOrDefault", GAME_MEMBER(LuaReference_GetIntegerOrDefault)},
+    {EXE_ROW(fn::mission::pairsOver), "auto_script", "LuaObject_IsUnbound", GAME_STDCALL(LuaObject_IsUnbound)},
+    {EXE_ROW(fn::script::LuaFundamentals_DestroySingletonBase), "auto_script", "LuaFundamentals_DestroySingletonBase", GAME_MEMBER(LuaFundamentals_DestroySingletonBase)},
+    {EXE_ROW(fn::script::LuaFundamentals_ScalarDeletingDestructor), "auto_script", "LuaFundamentals_ScalarDeletingDestructor", GAME_MEMBER(LuaFundamentals_ScalarDeletingDestructor)},
 };
 extern "C" const x32::Fn k3a_00B662F0 = GAME_MEMBER(LuaReference_GetBooleanOrDefault); extern "C" void k3_00B662F0(x32::Cpu& c) { k3a_00B662F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B66330 = GAME_MEMBER(LuaReference_GetFloatOrDefault); extern "C" void k3_00B66330(x32::Cpu& c) { k3a_00B66330(c); }   // K3 direct target

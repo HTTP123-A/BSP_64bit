@@ -17,9 +17,9 @@ void enter_9540D0(Cpu& c) {
     word10 = edi;
     eax = entry - 8;
     word14 = eax;
-    word18 = 0xE0A520u;
+    word18 = game::exe::var::categories::torpedoes;
     edi = ecx;
-    enter(c, entry - 0x18, 0x952080u, 0x9540E6u);  // device_list_first_00952080
+    enter(c, entry - 0x18, game::exe::fn::gunGroups::first, game::exe::fn::other::BSP_Unit_AssignRoleOwnerCollectionA + 0x16);  // device_list_first_00952080
     esi = word4;
     if (esi == 0) goto at954160;
     word14 = ebx;
@@ -37,7 +37,7 @@ at954104:
     edx = memory<u32>(edx + 0x154);
     word18 = eax;
     word1C = 0;
-    enter(c, entry - 0x1C, edx, 0x954114u);
+    enter(c, entry - 0x1C, edx, game::exe::fn::other::BSP_Unit_AssignRoleOwnerCollectionA + 0x44);
     goto at954146;
 at954116:
     if (esi == 0) goto at95411F;
@@ -50,7 +50,7 @@ at954121:
     edx = memory<u32>(eax + 0x154);
     word18 = 8;
     word1C = 0;
-    enter(c, entry - 0x1C, edx, 0x95412Fu);
+    enter(c, entry - 0x1C, edx, game::exe::fn::other::BSP_Unit_AssignRoleOwnerCollectionA + 0x5F);
     if (esi == 0) goto at954138;
     ecx = memory<u32>(esi + 8);
     goto at95413A;
@@ -60,13 +60,13 @@ at95413A:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x1E8);
     word18 = 0;
-    enter(c, entry - 0x18, edx, 0x954146u);
+    enter(c, entry - 0x18, edx, game::exe::fn::other::BSP_Unit_AssignRoleOwnerCollectionA + 0x76);
 at954146:
     eax = entry - 8;
     word18 = eax;
-    word1C = 0xE0A520u;
+    word1C = game::exe::var::categories::torpedoes;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x9520E0u, 0x954157u);  // device_list_next_009520e0
+    enter(c, entry - 0x1C, game::exe::fn::gunGroups::next, game::exe::fn::other::BSP_Unit_AssignRoleOwnerCollectionA + 0x87);  // device_list_next_009520e0
     esi = word4;
     if (esi != 0) goto at9540F3;
     ebx = word14;
@@ -77,7 +77,7 @@ at954160:
 }
 
 x32::Rep rows[] = {
-    {0x9540D0, "auto_ships", "Unit_AssignRoleOwnerCollectionA", enter_9540D0},
+    {s32(game::exe::fn::other::BSP_Unit_AssignRoleOwnerCollectionA), "auto_ships", "Unit_AssignRoleOwnerCollectionA", enter_9540D0},
 };
 const bool installed = install(rows);
 }  // namespace

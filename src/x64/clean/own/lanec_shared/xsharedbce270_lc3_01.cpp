@@ -260,7 +260,7 @@ Object_3* function_BCE270(s32 value, Object_1* object, Object_3* object2) {
 void enter_BCE270(Cpu& c) { enterPrivate(c, 0, [&] { return function_BCE270(incoming<s32>(c.ecx), incoming<Object_1*>(c.edx), incoming<Object_3*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xBCE270, "lanec_shared", "function_BCE270", enter_BCE270},
+    {s32(game::exe::fn::shared::fn_BCE270), "lanec_shared", "function_BCE270", enter_BCE270},
 };
 const bool installed = install(rows);
 }  // namespace

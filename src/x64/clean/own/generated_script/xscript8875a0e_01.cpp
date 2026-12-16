@@ -16,7 +16,7 @@ MissionLuaResultSink* MissionLuaResultSink_Construct(MissionLuaResultSink* self)
 }
 
 x32::Rep rows[] = {
-    {0x8875D0, "auto_script", "MissionLuaResultSink_Construct", GAME_MEMBER(MissionLuaResultSink_Construct)},
+    {EXE_ROW(fn::ships::BSP_MissionLuaResultSink_Construct), "auto_script", "MissionLuaResultSink_Construct", GAME_MEMBER(MissionLuaResultSink_Construct)},
 };
 extern "C" const x32::Fn k3a_008875D0 = GAME_MEMBER(MissionLuaResultSink_Construct); extern "C" void k3_008875D0(x32::Cpu& c) { k3a_008875D0(c); }   // K3 direct target
 const bool installed = install(rows);

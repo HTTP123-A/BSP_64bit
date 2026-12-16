@@ -66,6 +66,12 @@ cut('lbaselib.c','static const luaL_Reg co_funcs',None); cut('lmathlib.c','stati
 cut('lauxlib.c','typedef struct LoadF','typedef struct LoadS'); cut('lauxlib.c','static void *l_alloc',None)
 open(D+'/natives.inc','w',newline='\n').write(''.join('{0x%X, &%s},\n'%(v,n) for v,n in sorted(L.items())))
 sub('luaconf.h','#define LUA_INTEGER	ptrdiff_t','#define LUA_INTEGER	int'); sub('luaconf.h','#define luai_numpow(a,b)	vm64_pow(a,b)','#define luai_numpow(a,b)	crt2008_pow(a, b, vm64_pc == 24 ? 0x7F : 0x27F)')
+# "T * P32" -> "P32P(T)": lua64.cpp spells it __ptr32 __uptr for MSVC (the same tokens as before) and a 4-byte handle class for gcc/clang
+_TY=r'(?:(?:const|struct) )*(?:P32P\((?:[^()]|\([^()]*\))*\)|\w+)'; _P32=re.compile(r'('+_TY+r') \* P32\b')
+def p32types(t):
+    prev=None
+    while prev!=t: prev=t; t=_P32.sub(lambda m:'P32P(%s)'%m[1],t)
+    return t
 for f,t in F.items():
-    t=re.sub(r'^#include [<"](?!l|vm64)[^\n]*\n','',t,flags=re.M); open(D+'/'+f,'w',encoding='latin1',newline='\n').write(t)
+    t=p32types(t); t=re.sub(r'^#include [<"](?!l|vm64)[^\n]*\n','',t,flags=re.M); open(D+'/'+f,'w',encoding='latin1',newline='\n').write(t)
 print(len(F),'files')

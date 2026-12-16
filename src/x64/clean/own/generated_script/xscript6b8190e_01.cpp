@@ -93,18 +93,18 @@ s32 LuaStack_Next(LuaStack* self, s32 index) {
 }
 
 x32::Rep rows[] = {
-    {0x6B8190, "auto_script", "LuaInstance_PushGlobalTableIfNil", GAME_MEMBER(LuaInstance_PushGlobalTableIfNil)},
-    {0x6B8210, "auto_script", "LuaInstance_PopTable", GAME_MEMBER(LuaInstance_PopTable)},
-    {0x6B8260, "auto_script", "LuaTable_SetStringNumber", GAME_MEMBER(LuaTable_SetStringNumber)},
-    {0x6B82A0, "auto_script", "LuaTable_SetNumberNumber", GAME_MEMBER(LuaTable_SetNumberNumber)},
-    {0x6B8320, "auto_script", "LuaTable_SetNumberString", GAME_MEMBER(LuaTable_SetNumberString)},
-    {0x6B8360, "auto_script", "LuaTable_SetStringString", GAME_MEMBER(LuaTable_SetStringString)},
-    {0x6B8390, "auto_script", "LuaInstance_SetFieldNil", GAME_MEMBER(LuaInstance_SetFieldNil)},
-    {0x6B8460, "auto_script", "LuaMachine_GetGlobal", GAME_MEMBER(LuaMachine_GetGlobal)},
-    {0x6B84B0, "auto_script", "LuaMachine_CreateTable", GAME_MEMBER(LuaMachine_CreateTable)},
-    {0x6B84D0, "auto_script", "LuaInstance_SetTable", GAME_MEMBER(LuaInstance_SetTable)},
-    {0x6B8530, "auto_script", "LuaMachine_ProtectedCall", GAME_MEMBER(LuaMachine_ProtectedCall)},
-    {0x6B85B0, "auto_script", "LuaStack_Next", GAME_MEMBER(LuaStack_Next)},
+    {EXE_ROW(fn::script::BSP_LuaInstance_PushGlobalTableIfNil), "auto_script", "LuaInstance_PushGlobalTableIfNil", GAME_MEMBER(LuaInstance_PushGlobalTableIfNil)},
+    {EXE_ROW(fn::script::BSP_LuaInstance_PopTable), "auto_script", "LuaInstance_PopTable", GAME_MEMBER(LuaInstance_PopTable)},
+    {EXE_ROW(fn::script::LuaTable_SetStringNumber), "auto_script", "LuaTable_SetStringNumber", GAME_MEMBER(LuaTable_SetStringNumber)},
+    {EXE_ROW(fn::script::LuaTable_SetNumberNumber), "auto_script", "LuaTable_SetNumberNumber", GAME_MEMBER(LuaTable_SetNumberNumber)},
+    {EXE_ROW(fn::script::LuaTable_SetNumberString), "auto_script", "LuaTable_SetNumberString", GAME_MEMBER(LuaTable_SetNumberString)},
+    {EXE_ROW(fn::script::LuaTable_SetStringString), "auto_script", "LuaTable_SetStringString", GAME_MEMBER(LuaTable_SetStringString)},
+    {EXE_ROW(fn::script::LuaInstance_SetFieldNil), "auto_script", "LuaInstance_SetFieldNil", GAME_MEMBER(LuaInstance_SetFieldNil)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_GetGlobal), "auto_script", "LuaMachine_GetGlobal", GAME_MEMBER(LuaMachine_GetGlobal)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_CreateTable), "auto_script", "LuaMachine_CreateTable", GAME_MEMBER(LuaMachine_CreateTable)},
+    {EXE_ROW(fn::script::LuaInstance_SetTable), "auto_script", "LuaInstance_SetTable", GAME_MEMBER(LuaInstance_SetTable)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_ProtectedCall), "auto_script", "LuaMachine_ProtectedCall", GAME_MEMBER(LuaMachine_ProtectedCall)},
+    {EXE_ROW(fn::script::BSP_LuaStack_Next), "auto_script", "LuaStack_Next", GAME_MEMBER(LuaStack_Next)},
 };
 extern "C" const x32::Fn k3a_006B8190 = GAME_MEMBER(LuaInstance_PushGlobalTableIfNil); extern "C" void k3_006B8190(x32::Cpu& c) { k3a_006B8190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B8210 = GAME_MEMBER(LuaInstance_PopTable); extern "C" void k3_006B8210(x32::Cpu& c) { k3a_006B8210(c); }   // K3 direct target

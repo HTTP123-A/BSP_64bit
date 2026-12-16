@@ -18,7 +18,7 @@ void enter_9C3EA0(Cpu& c) {
     u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
     u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCAFA3Bu;
+    word8 = game::exe::fn::eh::BSP_DiveBombApproach_Construct;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -28,24 +28,24 @@ void enter_9C3EA0(Cpu& c) {
     esi = ecx;
     word1C = edi;
     word10 = esi;
-    enter(c, entry - 0x1C, 0x42E740u, 0x9C3EC4u);  // GameTuning_GetSingleton
+    enter(c, entry - 0x1C, game::exe::fn::settings::tuning, game::exe::fn::weapons::BSP_DiveBombApproach_Construct + 0x24);  // GameTuning_GetSingleton
     fpu.push(memory<float>(eax + 0x4D8));
     edi = arg1;
     word20 = ecx;
     part<float>(word20, 0) = float(fpu.pop());
     word24 = edi;
     ecx = esi;
-    enter(c, entry - 0x24, 0x9F9CE0u, 0x9C3EDAu);  // BotApproach_ConstructSpeedReference
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference, game::exe::fn::weapons::BSP_DiveBombApproach_Construct + 0x3A);  // BotApproach_ConstructSpeedReference
     eax = arg2;
     word20 = eax;
     ecx = esi + 0x30;
-    memory<u32>(esi) = 0xD20C48u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D20C48;
     memory<u32>(esi + 0x2C) = 0;
-    enter(c, entry - 0x20, 0x9FB200u, 0x9C3EF4u);  // BotApproachTargetRef_Construct
+    enter(c, entry - 0x20, game::exe::fn::ai::BSP_BotApproachTargetRef_Construct, game::exe::fn::weapons::BSP_DiveBombApproach_Construct + 0x54);  // BotApproachTargetRef_Construct
     ecx = memory<u32>(esi + 8);
     fpu.push(memory<float>(ecx + 0x188));
     eax = memory<u32>(esi + 0x14);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEFFB0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEFFB0));
     ecx = 1;
     word4 = 0;
     memory<float>(esi + 0xA4) = float(fpu.pop());
@@ -53,37 +53,37 @@ void enter_9C3EA0(Cpu& c) {
     part<float>(word20, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x38));
     part<float>(word24, 0) = float(fpu.pop());
-    enter(c, entry - 0x24, 0xBD2F10u, 0x9C3F2Eu);  // Random_UniformFloatRange
+    enter(c, entry - 0x24, game::exe::fn::random::between, game::exe::fn::weapons::BSP_BotDiveBombApproach_DriftRateA4_Store + 0x18);  // Random_UniformFloatRange
     memory<float>(esi + 0xA8) = float(fpu.pop());
-    enter(c, entry - 0x1C, 0x42E740u, 0x9C3F39u);  // GameTuning_GetSingleton
+    enter(c, entry - 0x1C, game::exe::fn::settings::tuning, game::exe::fn::weapons::BSP_BotDiveBombApproach_DriftRateA4_Store + 0x23);  // GameTuning_GetSingleton
     fpu.push(memory<float>(eax + 0x4CC));
     memory<float>(esi + 0xAC) = float(fpu.pop());
-    enter(c, entry - 0x1C, 0x42E740u, 0x9C3F4Au);  // GameTuning_GetSingleton
+    enter(c, entry - 0x1C, game::exe::fn::settings::tuning, game::exe::fn::weapons::BSP_BotDiveBombApproach_BeginAltRange_Store + 0xB);  // GameTuning_GetSingleton
     ebp = eax;
-    enter(c, entry - 0x1C, 0x42E740u, 0x9C3F51u);  // GameTuning_GetSingleton
+    enter(c, entry - 0x1C, game::exe::fn::settings::tuning, game::exe::fn::weapons::BSP_BotDiveBombApproach_BeginAltRange_Store + 0x12);  // GameTuning_GetSingleton
     fpu.push(memory<float>(ebp + 0x4D0));
     fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 0x4CC));
     ebp = memory<u32>(esi + 8);
     ecx = 1;
     memory<float>(esi + 0xB0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE74F8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE74F8));
     part<float>(word20, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xCE3D30u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3D30));
     part<float>(word24, 0) = float(fpu.pop());
-    enter(c, entry - 0x24, 0xBD2F10u, 0x9C3F86u);  // Random_UniformFloatRange
+    enter(c, entry - 0x24, game::exe::fn::random::between, game::exe::fn::weapons::dive_bomb_approach_ctor_class_desc_load + 0x29);  // Random_UniformFloatRange
     fpu[0] = fpu.mul(fpu[0], memory<float>(ebp + 0x268));
     ebp = memory<u32>(esi + 8);
     ecx = 1;
     memory<float>(esi + 0xB4) = float(fpu.pop());
-    fpu.push(memory<float>(0xCF4848u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CF4848));
     part<float>(word20, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xD06BB4u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D06BB4));
     part<float>(word24, 0) = float(fpu.pop());
-    enter(c, entry - 0x24, 0xBD2F10u, 0x9C3FB5u);  // Random_UniformFloatRange
+    enter(c, entry - 0x24, game::exe::fn::random::between, game::exe::fn::weapons::dive_bomb_approach_ctor_class_desc_load + 0x58);  // Random_UniformFloatRange
     fpu[0] = fpu.mul(fpu[0], memory<float>(ebp + 0x268));
     x0 = {};
     memory<u32>(esi + 0xC0) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCFDEB0u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFDEB0); x0 = {}; x0.u[0] = bits; }
     part<float>(arg1, 0) = float(fpu.pop());
     memory<u32>(esi + 0xC4) = x0.u[0];
     fpu.push(part<float>(arg1, 0));
@@ -98,9 +98,9 @@ void enter_9C3EA0(Cpu& c) {
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
     std::swap(fpu[0], fpu[1]);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     part<float>(arg2, 0) = float(fpu.pop());
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCF8850u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF8850));
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(part<float>(arg2, 0));
     fpu.push(part<float>(arg1, 0));
@@ -115,7 +115,7 @@ at9C4045:
     memory<u32>(esi + 0xD4) = x0.u[0];
     if (memory<u8>(edi + 0xC8) != 0) goto at9C405D;
     ecx = edi;
-    enter(c, entry - 0x1C, 0x414DB0u, 0x9C405Du);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x1C, game::exe::fn::entity::refreshWorld, game::exe::fn::weapons::dive_bomb_approach_ctor_class_desc_load + 0x100);  // EntityPose_RefreshWorld
 at9C405D:
     fpu.push(memory<float>(edi + 0xFC));
     ecx = esi;
@@ -124,7 +124,7 @@ at9C405D:
     memory<float>(esi + 0xDC) = float(fpu.pop());
     fpu.push(memory<float>(edi + 0x104));
     memory<float>(esi + 0xE0) = float(fpu.pop());
-    enter(c, entry - 0x1C, 0x9C3DA0u, 0x9C4088u);  // BotTaskDiveBombApproach_RedrawAimError
+    enter(c, entry - 0x1C, game::exe::fn::render::BSP_BotTaskDiveBombApproach_RedrawAimError, game::exe::fn::weapons::dive_bomb_approach_ctor_class_desc_load + 0x12B);  // BotTaskDiveBombApproach_RedrawAimError
     ecx = wordC;
     edi = word1C;
     eax = esi;
@@ -135,7 +135,7 @@ at9C405D:
 }
 
 x32::Rep rows[] = {
-    {0x9C3EA0, "auto_weapons", "DiveBombApproach_Construct", enter_9C3EA0},
+    {s32(game::exe::fn::weapons::BSP_DiveBombApproach_Construct), "auto_weapons", "DiveBombApproach_Construct", enter_9C3EA0},
 };
 const bool installed = install(rows);
 }  // namespace

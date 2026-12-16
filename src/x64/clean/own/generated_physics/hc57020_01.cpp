@@ -13,7 +13,7 @@ void enter_C57020(Cpu& c) {
     const u32 entry = c.esp;
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
     u32 &word10 = memory<u32>(entry - 0x10);
-    ecx = memory<u32>(0x109E9F8u);
+    ecx = memory<u32>(game::exe::var::data::data_109E9F8);
     { const u32 left = memory<u32>(ecx + eax * 4 + 0xC), right = 0, result = u32(left - right); zero = result == 0; }
     word4 = ebx;
     ebx = ecx + eax * 4 + 0xC;
@@ -23,8 +23,8 @@ void enter_C57020(Cpu& c) {
     wordC = eax;
     eax = arg1;
     word10 = eax;
-    enter(c, entry - 0x10, 0xC50390u, 0xC57041u);  // Dyn_ProfileNode_AppendChild_00C50390
-    ecx = memory<u32>(0x109E9F8u);
+    enter(c, entry - 0x10, game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390, game::exe::fn::other::Dyn_ProfileScope_Enter_00C57020 + 0x21);  // Dyn_ProfileNode_AppendChild_00C50390
+    ecx = memory<u32>(game::exe::var::data::data_109E9F8);
     memory<u32>(ebx) = eax;
     esi = word8;
 atC5704A:
@@ -42,7 +42,7 @@ atC5704A:
 }
 
 x32::Rep rows[] = {
-    {0xC57020, "auto_physics", "Dyn_ProfileScope_Enter", enter_C57020},
+    {s32(game::exe::fn::other::Dyn_ProfileScope_Enter_00C57020), "auto_physics", "Dyn_ProfileScope_Enter", enter_C57020},
 };
 const bool installed = install(rows);
 }  // namespace

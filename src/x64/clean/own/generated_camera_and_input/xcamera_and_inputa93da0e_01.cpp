@@ -188,18 +188,18 @@ void GamepadForce_RemoveCurrentRequest(GamepadForce* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA93DA0, "auto_camera_and_input", "InputActionOwner_Construct", GAME_MEMBER(InputActionOwner_Construct)},
-    {0xA93DD0, "auto_camera_and_input", "InputActionOwner_Destroy", GAME_MEMBER(InputActionOwner_Destroy)},
-    {0xA93E70, "auto_camera_and_input", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
-    {0xA93EF0, "auto_camera_and_input", "function_A93EF0", GAME_MEMBER(function_A93EF0)},
-    {0xA93F30, "auto_camera_and_input", "GamepadInputDevice_HasActivity", GAME_MEMBER(GamepadInputDevice_HasActivity)},
-    {0xA93F60, "auto_camera_and_input", "native_gamepad_buttons_active", GAME_MEMBER(native_gamepad_buttons_active)},
-    {0xA93F90, "auto_camera_and_input", "GamepadForce_ConstantRequestUpdate", GAME_MEMBER(GamepadForce_ConstantRequestUpdate)},
-    {0xA94440, "auto_camera_and_input", "select_native_gamepad_control", GAME_MEMBER(select_native_gamepad_control)},
-    {0xA94BC0, "auto_camera_and_input", "GamepadForce_SetRequestPayload", GAME_MEMBER(GamepadForce_SetRequestPayload)},
-    {0xA94C50, "auto_camera_and_input", "GamepadForce_SetEnabled", GAME_MEMBER(GamepadForce_SetEnabled)},
-    {0xA95410, "auto_camera_and_input", "GamepadForce_RemoveRequest", GAME_MEMBER(GamepadForce_RemoveRequest)},
-    {0xA957F0, "auto_camera_and_input", "GamepadForce_RemoveCurrentRequest", GAME_MEMBER(GamepadForce_RemoveCurrentRequest)},
+    {EXE_ROW(fn::camera_and_input::InputActionOwner_Construct), "auto_camera_and_input", "InputActionOwner_Construct", GAME_MEMBER(InputActionOwner_Construct)},
+    {EXE_ROW(fn::camera_and_input::InputActionOwner_Destroy), "auto_camera_and_input", "InputActionOwner_Destroy", GAME_MEMBER(InputActionOwner_Destroy)},
+    {EXE_ROW(fn::camera_and_input::CG_adjustor_thunk), "auto_camera_and_input", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
+    {EXE_ROW(fn::camera_and_input::function_A93EF0), "auto_camera_and_input", "function_A93EF0", GAME_MEMBER(function_A93EF0)},
+    {EXE_ROW(fn::camera_and_input::GamepadInputDevice_HasActivity), "auto_camera_and_input", "GamepadInputDevice_HasActivity", GAME_MEMBER(GamepadInputDevice_HasActivity)},
+    {EXE_ROW(fn::camera_and_input::native_gamepad_buttons_active), "auto_camera_and_input", "native_gamepad_buttons_active", GAME_MEMBER(native_gamepad_buttons_active)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_ConstantRequestUpdate), "auto_camera_and_input", "GamepadForce_ConstantRequestUpdate", GAME_MEMBER(GamepadForce_ConstantRequestUpdate)},
+    {EXE_ROW(fn::camera_and_input::select_native_gamepad_control), "auto_camera_and_input", "select_native_gamepad_control", GAME_MEMBER(select_native_gamepad_control)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_SetRequestPayload), "auto_camera_and_input", "GamepadForce_SetRequestPayload", GAME_MEMBER(GamepadForce_SetRequestPayload)},
+    {EXE_ROW(fn::input::setPadShaking), "auto_camera_and_input", "GamepadForce_SetEnabled", GAME_MEMBER(GamepadForce_SetEnabled)},
+    {EXE_ROW(fn::camera::BSP_GamepadForce_RemoveRequest), "auto_camera_and_input", "GamepadForce_RemoveRequest", GAME_MEMBER(GamepadForce_RemoveRequest)},
+    {EXE_ROW(fn::camera::BSP_GamepadForce_RemoveCurrentRequest), "auto_camera_and_input", "GamepadForce_RemoveCurrentRequest", GAME_MEMBER(GamepadForce_RemoveCurrentRequest)},
 };
 extern "C" const x32::Fn k3a_00A94C50 = GAME_MEMBER(GamepadForce_SetEnabled); extern "C" void k3_00A94C50(x32::Cpu& c) { k3a_00A94C50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A95410 = GAME_MEMBER(GamepadForce_RemoveRequest); extern "C" void k3_00A95410(x32::Cpu& c) { k3a_00A95410(c); }   // K3 direct target

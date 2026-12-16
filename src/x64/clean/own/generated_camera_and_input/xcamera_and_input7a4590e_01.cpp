@@ -403,7 +403,7 @@ void enter_7A6710(Cpu& c) {
     ebx = esi + 0x38C;
     word50 = edi;
     word54 = eax;
-    enter(c, entry - 0x54, 0x7A4EF0u, 0x7A672Bu);  // MovCam_SeedAnglesFromVehicleCamera
+    enter(c, entry - 0x54, game::exe::fn::camera::BSP_MovCam_SeedAnglesFromVehicleCamera, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x1B);  // MovCam_SeedAnglesFromVehicleCamera
     edi = arg1;
     ecx = memory<u32>(ebx);
     memory<u32>(esi + 0x388) = edi;
@@ -413,12 +413,12 @@ void enter_7A6710(Cpu& c) {
     eax = edi + 1;
     word54 = eax;
     ecx = ebp;
-    enter(c, entry - 0x54, 0x5CD640u, 0x7A6753u);  // VehicleCameraArray_Resize
+    enter(c, entry - 0x54, game::exe::fn::camera::BSP_VehicleCameraArray_Resize, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x43);  // VehicleCameraArray_Resize
 at7A6753:
     x0 = {};
     edi = edi * 0x5Cu;
     ecx = memory<u32>(ebp);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     eax = edi + ecx + 0x38;
     word3C = x0.u[0];
     word38 = x0.u[0];
@@ -442,12 +442,12 @@ at7A6753:
     word18 = x1.u[0];
     word8 = x0.u[0];
     word4 = x1.u[0];
-    enter(c, entry - 0x54, 0x4134F0u, 0x7A67E6u);  // Matrix_Copy4x4X87
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0xD6);  // Matrix_Copy4x4X87
     ecx = memory<u32>(esi + 0x4D0);
     ebp = memory<u32>(esi + 0x388);
     word54 = ebx;
     ecx += 0x70u;
-    enter(c, entry - 0x54, 0x7A4E10u, 0x7A67FBu);
+    enter(c, entry - 0x54, game::exe::fn::camera_and_input::fn_7A4E10, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0xEB);
     edi = eax;
     eax = memory<u32>(edi + 4);
     if (eax == 0) goto at7A6810;
@@ -456,7 +456,7 @@ at7A6753:
     ecx = u32(s32(ecx) >> 3);
     if (ebp < ecx) goto at7A6815;
 at7A6810:
-    enter(c, entry - 0x50, 0xBF6713u, 0x7A6815u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x50, game::exe::fn::crt::invalidParameter, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x105);  // LIBCRT_unmatched_00bf6713
 at7A6815:
     eax = memory<u32>(edi + 4);
     fpu.push(memory<float>(eax + ebp * 8));
@@ -467,7 +467,7 @@ at7A6815:
     memory<float>(esi + 0x3C8) = float(fpu.pop());
     ecx = memory<u32>(esi + 0x4D0);
     ecx += 0x64u;
-    enter(c, entry - 0x54, 0x7A0AC0u, 0x7A683Cu);
+    enter(c, entry - 0x54, game::exe::fn::camera_and_input::fn_7A0AC0, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x12C);
     ecx = memory<u32>(esi + 0x388);
     memory<u32>(eax) = ecx;
     edx = memory<u32>(ebx);
@@ -478,7 +478,7 @@ at7A6815:
     ecx = edi + 1;
     word54 = ecx;
     ecx = ebx;
-    enter(c, entry - 0x54, 0x5CD640u, 0x7A6868u);  // VehicleCameraArray_Resize
+    enter(c, entry - 0x54, game::exe::fn::camera::BSP_VehicleCameraArray_Resize, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x158);  // VehicleCameraArray_Resize
 at7A6868:
     edi = edi * 0x5Cu;
     edi += memory<u32>(ebx);
@@ -492,7 +492,7 @@ at7A6868:
     word5C = 1;
     word60 = edx;
     ecx = ebx;
-    enter(c, entry - 0x60, 0x41DD40u, 0x7A6893u);  // NativeString_Resize
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x183);  // NativeString_Resize
     if (memory<u32>(edi) == 0) goto at7A68AB;
     eax = memory<u32>(ebx);
     ecx = memory<u32>(edi + 4);
@@ -500,16 +500,16 @@ at7A6868:
     word5C = eax;
     word60 = ecx;
     word64 = edx;
-    enter(c, entry - 0x64, 0xBF7680u, 0x7A68A8u);  // _memcpy
+    enter(c, entry - 0x64, game::exe::fn::other::memcpy, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x198);  // _memcpy
 at7A68AB:
     ecx = memory<u32>(esi + 0x4D0);
-    enter(c, entry - 0x58, 0x5CC5E0u, 0x7A68B6u);  // MovCam_ShowModeText
+    enter(c, entry - 0x58, game::exe::fn::hud::BSP_MovCam_ShowModeText, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x1A6);  // MovCam_ShowModeText
     eax = memory<u32>(esi + 0x170);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     edx = memory<u32>(eax + 0xC);
     ecx = esi + 0x170;
     memory<u32>(esi + 0x460) = x0.u[0];
-    enter(c, entry - 0x50, edx, 0x7A68D7u);
+    enter(c, entry - 0x50, edx, game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera + 0x1C7);
     edi = word50;
     esi = word4C;
     ebp = word48;
@@ -608,17 +608,17 @@ void MovCam_SetHandModeTargeted(MovCam* self, Observer* entity, s32 a, s32 b) {
 void enter_7A6A30(Cpu& c) { enterPrivate(c, 1, [&] { return MovCam_OnObservedReleased(incoming<MovCam*>(c.ecx), incoming<s32>(c.eax), incomingArgument<EntityPose*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7A4590, "auto_camera_and_input", "function_7A4590", GAME_MEMBER(function_7A4590)},
-    {0x7A5A00, "auto_camera_and_input", "MovCam_BeginPathWalk", GAME_MEMBER(MovCam_BeginPathWalk)},
-    {0x7A6270, "auto_camera_and_input", "MovCam_SetMode1FlagBit1", GAME_MEMBER(MovCam_SetMode1FlagBit1)},
-    {0x7A6310, "auto_camera_and_input", "MovCam_SetMode1FlagBit0", GAME_MEMBER(MovCam_SetMode1FlagBit0)},
-    {0x7A63B0, "auto_camera_and_input", "MovCam_SetRefPosPointImpl", GAME_MEMBER(MovCam_SetRefPosPointImpl)},
-    {0x7A66D0, "auto_camera_and_input", "movcam_set_cinematic", GAME_MEMBER(movcam_set_cinematic)},
-    {0x7A6710, "auto_camera_and_input", "MovCam_EnterVehicleCamera", enter_7A6710},
-    {0x7A68F0, "auto_camera_and_input", "MovCam_OnActivate", GAME_MEMBER(MovCam_OnActivate)},
-    {0x7A6910, "auto_camera_and_input", "MovCam_SetTarget", GAME_MEMBER(MovCam_SetTarget)},
-    {0x7A6A30, "auto_camera_and_input", "MovCam_OnObservedReleased", enter_7A6A30},
-    {0x7A6B40, "auto_camera_and_input", "MovCam_SetHandModeTargeted", GAME_MEMBER(MovCam_SetHandModeTargeted)},
+    {EXE_ROW(fn::camera_and_input::fn_7A4590), "auto_camera_and_input", "function_7A4590", GAME_MEMBER(function_7A4590)},
+    {EXE_ROW(fn::other::BSP_MovCam_BeginPathWalk), "auto_camera_and_input", "MovCam_BeginPathWalk", GAME_MEMBER(MovCam_BeginPathWalk)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetMode1FlagBit1), "auto_camera_and_input", "MovCam_SetMode1FlagBit1", GAME_MEMBER(MovCam_SetMode1FlagBit1)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetMode1FlagBit0), "auto_camera_and_input", "MovCam_SetMode1FlagBit0", GAME_MEMBER(MovCam_SetMode1FlagBit0)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetRefPosPointImpl), "auto_camera_and_input", "MovCam_SetRefPosPointImpl", GAME_MEMBER(MovCam_SetRefPosPointImpl)},
+    {EXE_ROW(fn::camera_and_input::movcam_set_cinematic), "auto_camera_and_input", "movcam_set_cinematic", GAME_MEMBER(movcam_set_cinematic)},
+    {s32(game::exe::fn::camera::BSP_MovCam_EnterVehicleCamera), "auto_camera_and_input", "MovCam_EnterVehicleCamera", enter_7A6710},
+    {EXE_ROW(fn::camera_and_input::MovCam_OnActivate), "auto_camera_and_input", "MovCam_OnActivate", GAME_MEMBER(MovCam_OnActivate)},
+    {EXE_ROW(fn::ai::BSP_MovCam_SetTarget), "auto_camera_and_input", "MovCam_SetTarget", GAME_MEMBER(MovCam_SetTarget)},
+    {s32(game::exe::fn::other::BSP_MovCam_OnObservedReleased), "auto_camera_and_input", "MovCam_OnObservedReleased", enter_7A6A30},
+    {EXE_ROW(fn::movCam::setHandModeTargeted), "auto_camera_and_input", "MovCam_SetHandModeTargeted", GAME_MEMBER(MovCam_SetHandModeTargeted)},
 };
 extern "C" const x32::Fn k3a_007A4590 = GAME_MEMBER(function_7A4590); extern "C" void k3_007A4590(x32::Cpu& c) { k3a_007A4590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007A5A00 = GAME_MEMBER(MovCam_BeginPathWalk); extern "C" void k3_007A5A00(x32::Cpu& c) { k3a_007A5A00(c); }   // K3 direct target

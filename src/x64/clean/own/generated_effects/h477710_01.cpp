@@ -19,38 +19,38 @@ CloudInstance* CloudEntity_ApplySceneProperties(CloudEntity* self) {
             if (!cloudInstance_342) {
                 auto* result = exe::ScenePropertyBag_FindByCString_B(child_C0->scenePropertyBag_8, kText_InsideColor);
                 auto* scenePropertyBag_C = result->scenePropertyBag_C.get();
-                auto* find = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60ec);
+                auto* find = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60EC));
                 const float x = find->field_4 != 0 ? find->field_C : float(s32(bitsOf(find->field_C)));
-                auto* find2 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60e8);
+                auto* find2 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60E8));
                 const float x2 = find2->field_4 != 0 ? find2->field_C : float(s32(bitsOf(find2->field_C)));
-                auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60e4);
+                auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60E4));
                 const float x3 = find3->field_4 != 0 ? find3->field_C : float(s32(bitsOf(find3->field_C)));
                 exe::CloudInstance_SetInsideColor(x, x2, x3, 1.0f);
                 auto* result2 = exe::ScenePropertyBag_FindByCString_B(self->field_C0->scenePropertyBag_8, kText_Ambient);
                 auto* scenePropertyBag_C2 = result2->scenePropertyBag_C.get();
-                auto* find4 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, 0xce60ec);
+                auto* find4 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, s32(game::exe::var::rdata::rdata_CE60EC));
                 const float x4 = find4->field_4 != 0 ? find4->field_C : float(s32(bitsOf(find4->field_C)));
-                auto* find5 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, 0xce60e8);
+                auto* find5 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, s32(game::exe::var::rdata::rdata_CE60E8));
                 const float x5 = find5->field_4 != 0 ? find5->field_C : float(s32(bitsOf(find5->field_C)));
-                auto* find6 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, 0xce60e4);
+                auto* find6 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, s32(game::exe::var::rdata::rdata_CE60E4));
                 const float x6 = find6->field_4 != 0 ? find6->field_C : float(s32(bitsOf(find6->field_C)));
                 exe::CloudInstance_SetAmbientColor(x4, x5, x6, 1.0f);
                 auto* result3 = exe::ScenePropertyBag_FindByCString_B(self->field_C0->scenePropertyBag_8, kText_Diffuse);
                 auto* scenePropertyBag_C3 = result3->scenePropertyBag_C.get();
-                auto* find7 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, 0xce60ec);
+                auto* find7 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, s32(game::exe::var::rdata::rdata_CE60EC));
                 const float x7 = find7->field_4 != 0 ? find7->field_C : float(s32(bitsOf(find7->field_C)));
-                auto* find8 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, 0xce60e8);
+                auto* find8 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, s32(game::exe::var::rdata::rdata_CE60E8));
                 const float x8 = find8->field_4 != 0 ? find8->field_C : float(s32(bitsOf(find8->field_C)));
-                auto* find9 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, 0xce60e4);
+                auto* find9 = exe::ScenePropertyBag_Find(scenePropertyBag_C3, s32(game::exe::var::rdata::rdata_CE60E4));
                 const float x9 = find9->field_4 != 0 ? find9->field_C : float(s32(bitsOf(find9->field_C)));
                 exe::CloudInstance_SetDiffuseColor(x7, x8, x9, 1.0f);
                 auto* result4 = exe::ScenePropertyBag_FindByCString_B(self->field_C0->scenePropertyBag_8, kText_Specular);
                 auto* scenePropertyBag_C4 = result4->scenePropertyBag_C.get();
-                auto* find10 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, 0xce60ec);
+                auto* find10 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, s32(game::exe::var::rdata::rdata_CE60EC));
                 const float x10 = find10->field_4 != 0 ? find10->field_C : float(s32(bitsOf(find10->field_C)));
-                auto* find11 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, 0xce60e8);
+                auto* find11 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, s32(game::exe::var::rdata::rdata_CE60E8));
                 const float x11 = find11->field_4 != 0 ? find11->field_C : float(s32(bitsOf(find11->field_C)));
-                auto* find12 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, 0xce60e4);
+                auto* find12 = exe::ScenePropertyBag_Find(scenePropertyBag_C4, s32(game::exe::var::rdata::rdata_CE60E4));
                 const float x12 = find12->field_4 != 0 ? find12->field_C : float(s32(bitsOf(find12->field_C)));
                 exe::CloudInstance_SetSpecularColor(x10, x11, x12, 1.0f);
                 auto* find13 = exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Density);
@@ -100,16 +100,16 @@ CloudInstance* CloudEntity_ApplySceneProperties(CloudEntity* self) {
                     else {
                         auto* result5 = exe::ScenePropertyBag_FindByCString_B(self->field_C0->scenePropertyBag_8, kText_xBaseCol);
                         auto* scenePropertyBag_C5 = result5->scenePropertyBag_C.get();
-                        auto* find19 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, 0xce60ec);
+                        auto* find19 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, s32(game::exe::var::rdata::rdata_CE60EC));
                         const float x18 = find19->field_4 != 0 ? find19->field_C : float(s32(bitsOf(find19->field_C)));
                         g_E186C4 = x18;
-                        auto* find20 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, 0xce60e8);
+                        auto* find20 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, s32(game::exe::var::rdata::rdata_CE60E8));
                         const float x19 = find20->field_4 != 0 ? find20->field_C : float(s32(bitsOf(find20->field_C)));
                         g_E186C8 = x19;
-                        auto* find21 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, 0xce60e4);
+                        auto* find21 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, s32(game::exe::var::rdata::rdata_CE60E4));
                         const float x20 = find21->field_4 != 0 ? find21->field_C : float(s32(bitsOf(find21->field_C)));
                         g_E186CC = x20;
-                        auto* find22 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, 0xce608c);
+                        auto* find22 = exe::ScenePropertyBag_Find(scenePropertyBag_C5, s32(game::exe::var::rdata::rdata_CE608C));
                         x17 = find22->field_4 != 0 ? find22->field_C : float(s32(bitsOf(find22->field_C)));
                     }
                     g_E186D0 = x17;
@@ -122,13 +122,13 @@ CloudInstance* CloudEntity_ApplySceneProperties(CloudEntity* self) {
                     else {
                         auto* result6 = exe::ScenePropertyBag_FindByCString_B(self->field_C0->scenePropertyBag_8, kText_xSkyCol);
                         auto* scenePropertyBag_C6 = result6->scenePropertyBag_C.get();
-                        auto* find23 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, 0xce60ec);
+                        auto* find23 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, s32(game::exe::var::rdata::rdata_CE60EC));
                         const float x22 = find23->field_4 != 0 ? find23->field_C : float(s32(bitsOf(find23->field_C)));
                         g_E186AC = x22;
-                        auto* find24 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, 0xce60e8);
+                        auto* find24 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, s32(game::exe::var::rdata::rdata_CE60E8));
                         const float x23 = find24->field_4 != 0 ? find24->field_C : float(s32(bitsOf(find24->field_C)));
                         g_E186B0 = x23;
-                        auto* find25 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, 0xce60e4);
+                        auto* find25 = exe::ScenePropertyBag_Find(scenePropertyBag_C6, s32(game::exe::var::rdata::rdata_CE60E4));
                         x21 = find25->field_4 != 0 ? find25->field_C : float(s32(bitsOf(find25->field_C)));
                     }
                     g_E186B4 = x21;
@@ -141,13 +141,13 @@ CloudInstance* CloudEntity_ApplySceneProperties(CloudEntity* self) {
                     else {
                         auto* result7 = exe::ScenePropertyBag_FindByCString_B(self->field_C0->scenePropertyBag_8, kText_xSunCol);
                         auto* scenePropertyBag_C7 = result7->scenePropertyBag_C.get();
-                        auto* find26 = exe::ScenePropertyBag_Find(scenePropertyBag_C7, 0xce60ec);
+                        auto* find26 = exe::ScenePropertyBag_Find(scenePropertyBag_C7, s32(game::exe::var::rdata::rdata_CE60EC));
                         const float x25 = find26->field_4 != 0 ? find26->field_C : float(s32(bitsOf(find26->field_C)));
                         g_E186B8 = x25;
-                        auto* find27 = exe::ScenePropertyBag_Find(scenePropertyBag_C7, 0xce60e8);
+                        auto* find27 = exe::ScenePropertyBag_Find(scenePropertyBag_C7, s32(game::exe::var::rdata::rdata_CE60E8));
                         const float x26 = find27->field_4 != 0 ? find27->field_C : float(s32(bitsOf(find27->field_C)));
                         g_E186BC = x26;
-                        auto* find28 = exe::ScenePropertyBag_Find(scenePropertyBag_C7, 0xce60e4);
+                        auto* find28 = exe::ScenePropertyBag_Find(scenePropertyBag_C7, s32(game::exe::var::rdata::rdata_CE60E4));
                         x24 = find28->field_4 != 0 ? find28->field_C : float(s32(bitsOf(find28->field_C)));
                     }
                     g_E186C0 = x24;
@@ -196,10 +196,10 @@ CloudInstance* CloudEntity_ApplySceneProperties(CloudEntity* self) {
                         exe::Material_RegisterFloat4ArrayParameter(material_20, &local.field_1C, &g_E186C4, 1);
                         local.field_1C.destroy();
                         exe::NativeString_Assign(&local.field_2C, kText_cSkyColor);
-                        exe::Material_RegisterFloat3Parameter(material_20, &local.field_2C, 0xE186ACu);
+                        exe::Material_RegisterFloat3Parameter(material_20, &local.field_2C, game::exe::var::data::data_E186AC);
                         local.field_2C.destroy();
                         exe::NativeString_Assign(&local.field_14, kText_cSunColor);
-                        exe::Material_RegisterFloat3Parameter(material_20, &local.field_14, 0xE186B8u);
+                        exe::Material_RegisterFloat3Parameter(material_20, &local.field_14, game::exe::var::data::data_E186B8);
                         local.field_14.destroy();
                         exe::NativeString_Assign(&local.field_24, kText_cRim_Back);
                         exe::Material_RegisterFloat2Parameter(material_20, &local.field_24, &g_E186D4);
@@ -409,14 +409,14 @@ CloudInstance* CloudEntity_ApplySceneProperties(CloudEntity* self) {
                 else if (cloudInstance_342 == pointer<CloudInstance>(0x2)) {
                     auto* result9 = exe::ScenePropertyBag_FindByCString_B(child_C0->scenePropertyBag_8, kText_Diffuse);
                     auto* scenePropertyBag_C8 = result9->scenePropertyBag_C.get();
-                    auto* find32 = exe::ScenePropertyBag_Find(scenePropertyBag_C8, 0xce60ec);
+                    auto* find32 = exe::ScenePropertyBag_Find(scenePropertyBag_C8, s32(game::exe::var::rdata::rdata_CE60EC));
                     const float x39 = find32->field_4 != 0 ? find32->field_C : float(s32(bitsOf(find32->field_C)));
                     auto* p = &self->field_194;
                     *p = x39;
-                    auto* find33 = exe::ScenePropertyBag_Find(scenePropertyBag_C8, 0xce60e8);
+                    auto* find33 = exe::ScenePropertyBag_Find(scenePropertyBag_C8, s32(game::exe::var::rdata::rdata_CE60E8));
                     const float x40 = find33->field_4 != 0 ? find33->field_C : float(s32(bitsOf(find33->field_C)));
                     self->field_198 = x40;
-                    auto* find34 = exe::ScenePropertyBag_Find(scenePropertyBag_C8, 0xce60e4);
+                    auto* find34 = exe::ScenePropertyBag_Find(scenePropertyBag_C8, s32(game::exe::var::rdata::rdata_CE60E4));
                     const float x41 = find34->field_4 != 0 ? find34->field_C : float(s32(bitsOf(find34->field_C)));
                     self->field_19C = x41;
                     auto* find35 = exe::ScenePropertyBag_Find(self->field_C0->scenePropertyBag_8, kText_Scale);
@@ -441,7 +441,7 @@ CloudInstance* CloudEntity_ApplySceneProperties(CloudEntity* self) {
 }
 
 x32::Rep rows[] = {
-    {0x477710, "auto_effects", "CloudEntity_ApplySceneProperties", GAME_MEMBER(CloudEntity_ApplySceneProperties)},
+    {EXE_ROW(fn::effects::CloudEntity_ApplySceneProperties), "auto_effects", "CloudEntity_ApplySceneProperties", GAME_MEMBER(CloudEntity_ApplySceneProperties)},
 };
 const bool installed = install(rows);
 }  // namespace

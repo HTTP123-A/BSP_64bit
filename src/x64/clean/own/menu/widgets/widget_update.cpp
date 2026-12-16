@@ -5,11 +5,6 @@
 namespace menu {
 namespace {
 constexpr char kModule[] = "menu_widget_update";
-namespace fn {
-constexpr u32 kAdvanceEntry = 0xAD39A0, kResizeEntries = 0xAA77B0, kPointerIsOver = 0xAA6A40, kUpdateWidget = 0xAA87B0, kDevice = 0x4BA6D0;
-constexpr u32 kFitHighlight = 0xAC0820, kSetPlace = 0xAA8240, kVisibilityOfNode = 0xA9ABD0, kFirstUsableRow = 0xA9C310, kPlaceHighlight = 0xA9C540;
-constexpr u32 kUsualInput = 0xF8BC08, kAfterInput = 0xF8BC0C;             // variables that hold functions
-}  // namespace fn
 
 // ---- a widget
 struct Pointer { u32 table; GAP(4, C); u8 isDown[0x100], wasDown[0x100]; };
@@ -36,10 +31,10 @@ void followPress(Widget* w, const Pointer* pointer) {
     if (isNew) tell(w, kDoubleClick);
 }
 void followPointer(Widget* w) {
-    const bool isOver = call<bool>(fn::kPointerIsOver, w);
+    const bool isOver = call<bool>(exe::fn::menu::pointerIsOver, w);
     if (isOver != (w->hovered != 0)) callVirtual(w->listener.get(), kHoverChanged, {w, isOver});
     w->hovered = isOver;
-    const auto& pointers = object<InputDevices>(calls::kInputDevices)->pointers;
+    const auto& pointers = object<InputDevices>(exe::var::inputDevices)->pointers;
     if (pointers.isEmpty() || !pointers[0]) return;
     const Pointer* pointer = pointers[0].get();
     if (w->doubleClickMode) return followPress(w, pointer);
@@ -58,8 +53,8 @@ void update(Widget* w, float seconds) {
         if (isVisible(child) || hasEntry(child)) callVirtual(child, 16, {seconds});                       // hidden ones only while they fade or move
     }
     for (s32 i = 0; i < w->timedEntries.count; ++i) {
-        if (!w->timedEntries[i] || call<bool>(fn::kAdvanceEntry, w->timedEntries[i], {seconds, w})) continue;
-        if (i >= w->timedEntries.count) call(fn::kResizeEntries, &w->timedEntries, {i + 1});              // the entry may have thrown the others away
+        if (!w->timedEntries[i] || call<bool>(exe::fn::menu::advanceEntry, w->timedEntries[i], {seconds, w})) continue;
+        if (i >= w->timedEntries.count) call(exe::fn::menu::resizeEntries, &w->timedEntries, {i + 1});              // the entry may have thrown the others away
         Ref<void>& done = w->timedEntries[i];
         if (done) callVirtual(done.get(), 0, {1});
         done.address = 0;
@@ -71,25 +66,25 @@ void update(Widget* w, float seconds) {
 struct Wishes { bool up, down, take; };
 Wishes askInput(const ListBox* w) {
     alignas(4) u8 up[4] = {}, down[4] = {}, take[4] = {};
-    callRegisters(w->inputFilter ? w->inputFilter : global<u32>(fn::kUsualInput), up, down, {take});
+    callRegisters(w->inputFilter ? w->inputFilter : global<u32>(exe::var::menu::usualInput), up, down, {take});
     return {up[0] != 0, down[0] != 0, take[0] != 0};
 }
 bool takeIsPressed() {                                                    // the button that takes a row, on the keyboard (0) or the game pad (2)
-    const void* keyboard = call<void*>(fn::kDevice, object<void>(calls::kInputDevices), {0, 0});
-    const void* pad = call<void*>(fn::kDevice, object<void>(calls::kInputDevices), {2, 0});
+    const void* keyboard = call<void*>(exe::fn::menu::device, object<void>(exe::var::inputDevices), {0, 0});
+    const void* pad = call<void*>(exe::fn::menu::device, object<void>(exe::var::inputDevices), {2, 0});
     return (keyboard && callVirtual<bool>(keyboard, 11)) || (pad && callVirtual<bool>(pad, 11));
 }
 void takeRow(ListBox* w) {
     Widget* row = chosenRow(w);
     if (w->rowListener && row && !row->isDisabled) callVirtual(w->rowListener.get(), 1, {row, w});
-    callRegisters(global<u32>(fn::kAfterInput), 0, 1);
+    callRegisters(global<u32>(exe::var::menu::afterInput), 0, 1);
 }
 void updateList(ListBox* w, float seconds) {
     if (w->isDisabled || !w->isActive || !isVisible(w) || field<u8>(guiManager(), 0x70)) return;
-    call(fn::kUpdateWidget, w, {seconds});
+    call(exe::fn::menu::updateWidget, w, {seconds});
     if (w->highlightIsHigh && w->unknown168 > 0) w->unknown168 -= seconds;
     if (!callVirtual<bool>(w, 35)) { chooseNone(w); redrawRows(w); }      // no row can be chosen
-    else if (w->chosen.address == w->rows.head.address) call(fn::kFirstUsableRow, w);
+    else if (w->chosen.address == w->rows.head.address) call(exe::fn::menu::firstUsableRow, w);
 
     const Wishes wishes = askInput(w);
     if (wishes.take) { if (takeIsPressed()) takeRow(w); }
@@ -100,11 +95,11 @@ void updateList(ListBox* w, float seconds) {
             lookOfRow(w, node, node == w->chosen.get() ? RowLook::kChosen : node->value->isDisabled ? RowLook::kOutOfUse : RowLook::kNormal);
     Widget* row = chosenRow(w);
     Widget* highlight = highlightOf(w);
-    if (w->hasOwnHighlight) { call(fn::kPlaceHighlight, w, {row, w->highlightIsHigh, placeOf(highlight).z}); return; }
+    if (w->hasOwnHighlight) { call(exe::fn::menu::placeHighlight, w, {row, w->highlightIsHigh, placeOf(highlight).z}); return; }
     show(highlight, row != nullptr);
-    if (row) callRegisters(fn::kFitHighlight, row, highlight, {0.0f});
+    if (row) callRegisters(exe::fn::menu::fitHighlight, row, highlight, {0.0f});
 }
-void setResolvedPlace(Widget* w, const Vec3& place) { call(fn::kSetPlace, w, {&place}); }
+void setResolvedPlace(Widget* w, const Vec3& place) { call(exe::fn::widget::setPlace, w, {&place}); }
 void placeHighlight(ListBox* w, Widget* row, bool isHigh, float depth) {
     Widget* h = highlightOf(w);
     if (!h) return;
@@ -114,8 +109,8 @@ void placeHighlight(ListBox* w, Widget* row, bool isHigh, float depth) {
     const void* node = row->node.get();
     const void* above = field<Ref<void>>(node, 0x30).get();
     const float own = field<float>(node, 0xAC);
-    show(h, (above ? callFloat(fn::kVisibilityOfNode, above) * own : own) != 0);
-    callRegisters(fn::kFitHighlight, row, h, {w->unknown124});
+    show(h, (above ? callFloat(exe::fn::menu::visibilityOfNode, above) * own : own) != 0);
+    callRegisters(exe::fn::menu::fitHighlight, row, h, {w->unknown124});
     w->highlightPlace = placeOf(h);
     const float up = isHigh ? 0.001f : -0.002f, higher = isHigh ? -0.002f : -0.006f;
     const Vec3 to{w->highlightPlace.x + w->highlightOffset.x, w->highlightPlace.y + w->highlightOffset.y, w->highlightPlace.z + w->highlightOffset.z};
@@ -135,21 +130,21 @@ void drawLayers(DrawManager* m) {
     CameraPlace at{addressOf(&m->cameras), m->cameras.head->left};
     while (at.node.address != m->cameras.head.address) {
         const LayerCamera* layer = at.node->value.get();
-        if (layer->widgets > 0) call(0xAA3E00, m, {layer->scene, layer->camera});
-        call(0x4BDA70, &at);                                              // the next one in the order of the tree
+        if (layer->widgets > 0) call(::game::exe::fn::guiManager::submitLayerPass, m, {layer->scene, layer->camera});
+        call(::game::exe::fn::guiCameraStoreTree::incrementIterator, &at);                                              // the next one in the order of the tree
     }
 }
 struct Display { GAP(0, D); u8 isWide; GAP(E, 10); float aspect; };
 struct ScreenSize { GAP(0, C); s32 width, height; };
 void setFlatProjection(void* camera, float left, float right, float bottom, float top, float nearest, float farthest) {
     constexpr float kNormal = 1.33333337f, kWide = 1.77777779f;
-    const auto* display = object<Display>(0x109CF04);
+    const auto* display = object<Display>(::game::exe::var::application);
     const float aspect = display->isWide ? kWide : kNormal, across = aspect / kNormal, upright = aspect / display->aspect;
     alignas(16) float matrix[16];
-    call(0xB6FD60, camera, {call(0xB62A10, matrix, {left * across, right * across, bottom * upright, top * upright, nearest, farthest})});
-    const auto* screen = callVirtual<const ScreenSize*>(object<void>(0xF8D394), 12);
+    call(::game::exe::fn::render::setProjection, camera, {call(::game::exe::fn::matrix::orthoOffCenterLH, matrix, {left * across, right * across, bottom * upright, top * upright, nearest, farthest})});
+    const auto* screen = callVirtual<const ScreenSize*>(object<void>(::game::exe::var::mission::renderer), 12);
     const s32 size[2] = {screen->width, screen->height};
-    callVia<u32>(k3_00B1F940, 0xB1F940, call<void*>(0xB6FDE0, camera), {size});
+    callVia<u32>(k3_00B1F940, ::game::exe::fn::render::viewportSize, call<void*>(::game::exe::fn::render::viewport, camera), {size});
 }
 
 x32::Rep rows[] = {

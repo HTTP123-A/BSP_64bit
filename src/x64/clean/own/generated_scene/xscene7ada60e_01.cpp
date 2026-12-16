@@ -322,18 +322,18 @@ void enter_7AF800(Cpu& c) { enterPrivate(c, 2, [&] { return ScenePath_TransformP
 void enter_7B0900(Cpu& c) { enterPrivate(c, 2, [&] { return ScenePath_NearestPointIndexWorld(incoming<ScenePath*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0), incomingArgument<float*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x7ADA60, "auto_scene", "PathSource_NearestIndex", GAME_MEMBER(PathSource_NearestIndex)},
-    {0x7ADB90, "auto_scene", "PathCursor_PointAtIndex", GAME_MEMBER(PathCursor_PointAtIndex)},
-    {0x7ADC30, "auto_scene", "EntityCommand_SlotHasNoLegs", GAME_MEMBER(EntityCommand_SlotHasNoLegs)},
-    {0x7ADC60, "auto_scene", "EntityCommand_IsOnFinalLeg", GAME_MEMBER(EntityCommand_IsOnFinalLeg)},
-    {0x7ADCC0, "auto_scene", "EntityCommand_PathCursorNextIndex", GAME_MEMBER(EntityCommand_PathCursorNextIndex)},
-    {0x7AE930, "auto_scene", "Point3PtrArray_DistanceToLine", GAME_MEMBER(Point3PtrArray_DistanceToLine)},
-    {0x7AED10, "auto_scene", "Point3PtrArray_NearestPointIndex", GAME_MEMBER(Point3PtrArray_NearestPointIndex)},
-    {0x7AF110, "auto_scene", "PathComponent_SavePoints", GAME_MEMBER(PathComponent_SavePoints)},
-    {0x7AF740, "auto_scene", "ScenePath_PointToWorldCached", GAME_MEMBER(ScenePath_PointToWorldCached)},
-    {0x7AF800, "auto_scene", "ScenePath_TransformPointToWorld", enter_7AF800},
-    {0x7B0900, "auto_scene", "ScenePath_NearestPointIndexWorld", enter_7B0900},
-    {0x7B0B40, "auto_scene", "Path_SaveEntityAndPoints", GAME_MEMBER(Path_SaveEntityAndPoints)},
+    {EXE_ROW(fn::scene::PathSource_NearestIndex), "auto_scene", "PathSource_NearestIndex", GAME_MEMBER(PathSource_NearestIndex)},
+    {EXE_ROW(fn::other::BSP_PathCursor_PointAtIndex), "auto_scene", "PathCursor_PointAtIndex", GAME_MEMBER(PathCursor_PointAtIndex)},
+    {EXE_ROW(fn::entityCommand::slotHasNoLegs), "auto_scene", "EntityCommand_SlotHasNoLegs", GAME_MEMBER(EntityCommand_SlotHasNoLegs)},
+    {EXE_ROW(fn::entityCommand::isOnFinalLeg), "auto_scene", "EntityCommand_IsOnFinalLeg", GAME_MEMBER(EntityCommand_IsOnFinalLeg)},
+    {EXE_ROW(fn::scene::EntityCommand_PathCursorNextIndex), "auto_scene", "EntityCommand_PathCursorNextIndex", GAME_MEMBER(EntityCommand_PathCursorNextIndex)},
+    {EXE_ROW(fn::scene::Point3PtrArray_DistanceToLine), "auto_scene", "Point3PtrArray_DistanceToLine", GAME_MEMBER(Point3PtrArray_DistanceToLine)},
+    {EXE_ROW(fn::other::BSP_Point3PtrArray_NearestPointIndex), "auto_scene", "Point3PtrArray_NearestPointIndex", GAME_MEMBER(Point3PtrArray_NearestPointIndex)},
+    {EXE_ROW(fn::scene::PathComponent_SavePoints), "auto_scene", "PathComponent_SavePoints", GAME_MEMBER(PathComponent_SavePoints)},
+    {EXE_ROW(fn::other::BSP_ScenePath_PointToWorldCached), "auto_scene", "ScenePath_PointToWorldCached", GAME_MEMBER(ScenePath_PointToWorldCached)},
+    {s32(game::exe::fn::planes::pointOfPath), "auto_scene", "ScenePath_TransformPointToWorld", enter_7AF800},
+    {s32(game::exe::fn::other::BSP_ScenePath_NearestPointIndexWorld), "auto_scene", "ScenePath_NearestPointIndexWorld", enter_7B0900},
+    {EXE_ROW(fn::path::saveEntityAndPoints), "auto_scene", "Path_SaveEntityAndPoints", GAME_MEMBER(Path_SaveEntityAndPoints)},
 };
 extern "C" const x32::Fn k3a_007ADB90 = GAME_MEMBER(PathCursor_PointAtIndex); extern "C" void k3_007ADB90(x32::Cpu& c) { k3a_007ADB90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007ADC30 = GAME_MEMBER(EntityCommand_SlotHasNoLegs); extern "C" void k3_007ADC30(x32::Cpu& c) { k3a_007ADC30(c); }   // K3 direct target

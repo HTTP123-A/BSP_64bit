@@ -38,7 +38,7 @@ void DynRadix_RemoveSlot(Object_1* object, Object_2* object2) {
 void enter_C40CC0(Cpu& c) { enterPrivate(c, 0, [&] { return DynRadix_RemoveSlot(incoming<Object_1*>(c.eax), incoming<Object_2*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xC40CC0, "lanec_physics", "DynRadix_RemoveSlot", enter_C40CC0},
+    {s32(game::exe::fn::other::BSP_DynRadix_RemoveSlot_00C40CC0), "lanec_physics", "DynRadix_RemoveSlot", enter_C40CC0},
 };
 const bool installed = install(rows);
 }  // namespace

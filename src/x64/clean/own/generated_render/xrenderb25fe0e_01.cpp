@@ -60,7 +60,7 @@ void D3D9Renderer_DrawDebugFrustum(D3D9Renderer* self, s32 arg1, Camera* camera)
     callVirtual(self, 77 /* BindVertexStream */, {0, 0});
     callVirtual(self, 78 /* BindIndexStream */, {0, 0});
     if (self->field_1D90 == 0 && self->field_1D8A == 0) {
-        callInterface(self->field_1A10.get(), 84, {2, 0, 8, 12, 0xE13038u, 101, 0x108D4D0u, 12});
+        callInterface(self->field_1A10.get(), 84, {2, 0, 8, 12, game::exe::var::data::data_E13038, 101, game::exe::var::data::data_108D4D0, 12});
     }
     exe::D3D9Renderer_SetRenderStateCached(self, 8, 2);
     exe::D3D9Renderer_SetRenderStateCached(self, 7, 1);
@@ -153,7 +153,7 @@ void D3D9Renderer_DrawDebugTextureQuad320(D3D9Renderer* self, s32 arg1) {
     exe::FUN(self, 1, 4, 1);
     exe::D3D9Renderer_SetRenderStateCached(self, 60, -1);
     callVirtual(self, 76 /* BindTexture */, {0, 0});
-    call(u32(global_CE2274), 0, {0xce4cd4});
+    call(u32(global_CE2274), 0, {s32(game::exe::var::rdata::rdata_CE4CD4)});
     if (g_108D6DC != 0) exe::Renderer_LeaveOptionalGuard(self, value);
 }
 
@@ -306,18 +306,18 @@ void D3D9Renderer_EndStructuredRoot() {
 }
 
 x32::Rep rows[] = {
-    {0xB25FE0, "auto_render", "RendererSingletonSubobject_Destroy", GAME_MEMBER(RendererSingletonSubobject_Destroy)},
-    {0xB26130, "auto_render", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0xB26A10, "auto_render", "D3D9Renderer_DrawDebugFrustum", GAME_MEMBER(D3D9Renderer_DrawDebugFrustum)},
-    {0xB27440, "auto_render", "D3D9Renderer_DrawDebugTextureQuad320", GAME_MEMBER(D3D9Renderer_DrawDebugTextureQuad320)},
-    {0xB27780, "auto_render", "D3D9Renderer_DrawDebugTextureQuad512", GAME_MEMBER(D3D9Renderer_DrawDebugTextureQuad512)},
-    {0xB27E80, "auto_render", "RenderCache_ConstructBanks", GAME_MEMBER(RenderCache_ConstructBanks)},
-    {0xB282B0, "auto_render", "HardwareLayoutPair_Construct", GAME_MEMBER(HardwareLayoutPair_Construct)},
-    {0xB283F0, "auto_render", "RendererBase_Construct", GAME_MEMBER(RendererBase_Construct)},
-    {0xB28480, "auto_render", "function_B28480", GAME_STDCALL(function_B28480)},
-    {0xB284D0, "auto_render", "function_B284D0", GAME_MEMBER(function_B284D0)},
-    {0xB284E0, "auto_render", "RendererBase_Destroy", GAME_MEMBER(RendererBase_Destroy)},
-    {0xB28570, "auto_render", "D3D9Renderer_EndStructuredRoot", GAME_STDCALL(D3D9Renderer_EndStructuredRoot)},
+    {EXE_ROW(fn::render::BSP_RendererSingletonSubobject_Destroy), "auto_render", "RendererSingletonSubobject_Destroy", GAME_MEMBER(RendererSingletonSubobject_Destroy)},
+    {EXE_ROW(fn::render::CG_scalar_deleting_dtor), "auto_render", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::render::D3D9Renderer_DrawDebugFrustum), "auto_render", "D3D9Renderer_DrawDebugFrustum", GAME_MEMBER(D3D9Renderer_DrawDebugFrustum)},
+    {EXE_ROW(fn::render::D3D9Renderer_DrawDebugTextureQuad320), "auto_render", "D3D9Renderer_DrawDebugTextureQuad320", GAME_MEMBER(D3D9Renderer_DrawDebugTextureQuad320)},
+    {EXE_ROW(fn::render::D3D9Renderer_DrawDebugTextureQuad512), "auto_render", "D3D9Renderer_DrawDebugTextureQuad512", GAME_MEMBER(D3D9Renderer_DrawDebugTextureQuad512)},
+    {EXE_ROW(fn::render::RenderCache_ConstructBanks), "auto_render", "RenderCache_ConstructBanks", GAME_MEMBER(RenderCache_ConstructBanks)},
+    {EXE_ROW(fn::other::BSP_HardwareLayoutPair_Construct), "auto_render", "HardwareLayoutPair_Construct", GAME_MEMBER(HardwareLayoutPair_Construct)},
+    {EXE_ROW(fn::render::BSP_RendererBase_Construct), "auto_render", "RendererBase_Construct", GAME_MEMBER(RendererBase_Construct)},
+    {EXE_ROW(fn::render::function_B28480), "auto_render", "function_B28480", GAME_STDCALL(function_B28480)},
+    {EXE_ROW(fn::render::function_B284D0), "auto_render", "function_B284D0", GAME_MEMBER(function_B284D0)},
+    {EXE_ROW(fn::render::RendererBase_Destroy), "auto_render", "RendererBase_Destroy", GAME_MEMBER(RendererBase_Destroy)},
+    {EXE_ROW(fn::render::D3D9Renderer_EndStructuredRoot), "auto_render", "D3D9Renderer_EndStructuredRoot", GAME_STDCALL(D3D9Renderer_EndStructuredRoot)},
 };
 extern "C" const x32::Fn k3a_00B283F0 = GAME_MEMBER(RendererBase_Construct); extern "C" void k3_00B283F0(x32::Cpu& c) { k3a_00B283F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B282B0 = GAME_MEMBER(HardwareLayoutPair_Construct); extern "C" void k3_00B282B0(x32::Cpu& c) { k3a_00B282B0(c); }   // K3 direct target

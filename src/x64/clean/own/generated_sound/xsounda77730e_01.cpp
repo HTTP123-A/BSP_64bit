@@ -102,12 +102,12 @@ void StreamedDialogManager_ClearChannels(StreamedDialogManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA77730, "auto_sound", "StreamedDialogManager_IsDialogPlaying", GAME_MEMBER(StreamedDialogManager_IsDialogPlaying)},
-    {0xA77760, "auto_sound", "StreamedDialogManager_SetAllPaused", GAME_MEMBER(StreamedDialogManager_SetAllPaused)},
-    {0xA77840, "auto_sound", "StreamedDialogManager_SetChannelByte4E", GAME_MEMBER(StreamedDialogManager_SetChannelByte4E)},
-    {0xA77860, "auto_sound", "StreamedDialogManager_SetTargetLevel", GAME_MEMBER(StreamedDialogManager_SetTargetLevel)},
-    {0xA77BB0, "auto_sound", "LogicalDialogConfiguration_ClearReferences", GAME_MEMBER(LogicalDialogConfiguration_ClearReferences)},
-    {0xA77C10, "auto_sound", "StreamedDialogManager_ClearChannels", GAME_MEMBER(StreamedDialogManager_ClearChannels)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogManager_IsDialogPlaying), "auto_sound", "StreamedDialogManager_IsDialogPlaying", GAME_MEMBER(StreamedDialogManager_IsDialogPlaying)},
+    {EXE_ROW(fn::mission::pauseDialogs), "auto_sound", "StreamedDialogManager_SetAllPaused", GAME_MEMBER(StreamedDialogManager_SetAllPaused)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogManager_SetChannelByte4E), "auto_sound", "StreamedDialogManager_SetChannelByte4E", GAME_MEMBER(StreamedDialogManager_SetChannelByte4E)},
+    {EXE_ROW(fn::ai::BSP_StreamedDialogManager_SetTargetLevel), "auto_sound", "StreamedDialogManager_SetTargetLevel", GAME_MEMBER(StreamedDialogManager_SetTargetLevel)},
+    {EXE_ROW(fn::other::BSP_LogicalDialogConfiguration_ClearReferences), "auto_sound", "LogicalDialogConfiguration_ClearReferences", GAME_MEMBER(LogicalDialogConfiguration_ClearReferences)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogManager_ClearChannels), "auto_sound", "StreamedDialogManager_ClearChannels", GAME_MEMBER(StreamedDialogManager_ClearChannels)},
 };
 extern "C" const x32::Fn k3a_00A77760 = GAME_MEMBER(StreamedDialogManager_SetAllPaused); extern "C" void k3_00A77760(x32::Cpu& c) { k3a_00A77760(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A77BB0 = GAME_MEMBER(LogicalDialogConfiguration_ClearReferences); extern "C" void k3_00A77BB0(x32::Cpu& c) { k3a_00A77BB0(c); }   // K3 direct target

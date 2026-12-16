@@ -6,10 +6,9 @@ namespace game::ocean {
 namespace {
 // ---- painted textures: light on the sea floor, surf. The factory of each is known by name
 struct Factory { u32 table; };
-constexpr u32 kCausticsTable = 0xD64470, kOwnCausticsTable = 0xD644E8, kSurfTable = 0xD644AC, kOwnSurfTable = 0xD644F0, kFactoryRegistry = 0xB1B730;
 template <u32 TABLE> void registerFactory(Factory* self, const String* name) {
     self->table = TABLE;
-    callVirtual(call<const void*>(kFactoryRegistry, 0), 1, {name, self});
+    callVirtual(call<const void*>(::game::exe::fn::ocean::factoryRegistry, 0), 1, {name, self});
 }
 struct Factories { Ref<Factory> caustics, surf[3]; };
 template <u32 TABLE, u32 OWN_TABLE> Ref<Factory> makeFactory(std::string_view name) {
@@ -21,24 +20,22 @@ template <u32 TABLE, u32 OWN_TABLE> Ref<Factory> makeFactory(std::string_view na
 }
 Factories* constructFactories(Factories* self) {
     constexpr std::string_view kNames[3] = {"ShoreWaveTextureSource0", "ShoreWaveTextureSource1", "ShoreWaveTextureSource2"};
-    self->caustics = makeFactory<kCausticsTable, kOwnCausticsTable>("CausticsTextureSource");
-    for (int i = 0; i < 3; ++i) self->surf[i] = makeFactory<kSurfTable, kOwnSurfTable>(kNames[i]);
+    self->caustics = makeFactory<::game::exe::vtable::OceanCaustics, ::game::exe::vtable::OwnCaustics>("CausticsTextureSource");
+    for (int i = 0; i < 3; ++i) self->surf[i] = makeFactory<::game::exe::vtable::OceanSurf, ::game::exe::vtable::OwnSurf>(kNames[i]);
     return self;
 }
 void createFactories() {
-    constexpr u32 kFactories = 0x1090900;
-    global<u32>(kFactories) = addressOf(constructFactories(static_cast<Factories*>(allocate(sizeof(Factories)))));
+    global<u32>(::game::exe::var::ocean::factories) = addressOf(constructFactories(static_cast<Factories*>(allocate(sizeof(Factories)))));
 }
 void* createSurfSource() {
-    constexpr u32 kStartSource = 0xC30470, kSourceTable = 0xD644B4, kSourceSize = 0x34;
+    constexpr u32 kSourceSize = 0x34;
     auto* source = static_cast<u32*>(allocate(kSourceSize));
-    call(kStartSource, source);
-    *source = kSourceTable;
+    call(::game::exe::fn::ocean::startSource, source);
+    *source = ::game::exe::vtable::OceanSource;
     return source;
 }
 bool isTextureSource(u32 type) {
-    constexpr u32 kFirstType = 0x109E9D4, kEndType = 0x109E9E4;
-    for (u32 at = kFirstType; at != kEndType; at += 4) if (global<u32>(at) == type) return true;
+    for (u32 at = ::game::exe::var::ocean::firstType; at != ::game::exe::var::ocean::endType; at += 4) if (global<u32>(at) == type) return true;
     return false;
 }
 void ignoreConstants(u32, u32, u32, u32, u32) {}
@@ -74,11 +71,11 @@ struct WeatherObject : CountedObject { u32 unknown8; Vec3 unknownC; float unknow
 static_assert(sizeof(WeatherObject) == 0x20);
 WeatherObject* constructWeatherBase(WeatherObject* self) {
     self->users = 1;
-    self->table = 0xD649DC;
+    self->table = ::game::exe::vtable::RefCountedBase;
     return self;
 }
 WeatherObject* constructWeather(WeatherObject* self, u32 unknown8, const Vec3* unknownC, float unknown18, float unknown1C) {
-    *self = {{0xD64940, 1}, unknown8, *unknownC, unknown18, unknown1C};
+    *self = {{::game::exe::vtable::Puff, 1}, unknown8, *unknownC, unknown18, unknown1C};
     return self;
 }
 WeatherObject* createWeather(void*, u32 unknown8, const Vec3* unknownC, float unknown18, float unknown1C) {
@@ -94,8 +91,8 @@ void drawLayers(LayerSet* self, u32 buffer) {
 u32 layerNumber(LayerSet* self, s32 i) { return self->layers[i]->number; }
 
 x32::Rep rows[] = {
-    {0xBBC5F0, "ocean_sky", "registerCaustics", GAME_MEMBER(registerFactory<kCausticsTable>)},
-    {0xBBC740, "ocean_sky", "registerSurf", GAME_MEMBER(registerFactory<kSurfTable>)},
+    {0xBBC5F0, "ocean_sky", "registerCaustics", GAME_MEMBER(registerFactory<::game::exe::vtable::OceanCaustics>)},
+    {0xBBC740, "ocean_sky", "registerSurf", GAME_MEMBER(registerFactory<::game::exe::vtable::OceanSurf>)},
     {0xBBC900, "ocean_sky", "constructFactories", GAME_MEMBER(constructFactories)},
     {0xBBCB40, "ocean_sky", "createFactories", GAME_STDCALL(createFactories)},
     {0xBBC810, "ocean_sky", "createSurfSource", GAME_STDCALL(createSurfSource)},

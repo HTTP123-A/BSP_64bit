@@ -34,7 +34,7 @@ void MissionEntity_OnKilledReleaseLuaSelf(NavPoint* self) {
 #undef KEY
 
 x32::Rep rows[] = {
-    {0x928C80, "auto_script", "MissionEntity_OnKilledReleaseLuaSelf", GAME_MEMBER(MissionEntity_OnKilledReleaseLuaSelf)},
+    {EXE_ROW(fn::script::MissionEntity_OnKilledReleaseLuaSelf), "auto_script", "MissionEntity_OnKilledReleaseLuaSelf", GAME_MEMBER(MissionEntity_OnKilledReleaseLuaSelf)},
 };
 const bool installed = install(rows);
 }  // namespace

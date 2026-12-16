@@ -417,18 +417,18 @@ void HudSupportManager_CollectCatalog(HudSupportManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0x667FB0, "auto_menu", "function_667FB0", GAME_MEMBER(function_667FB0)},
-    {0x6681D0, "auto_menu", "function_6681D0", GAME_MEMBER(function_6681D0)},
-    {0x668230, "auto_menu", "function_668230", GAME_MEMBER(function_668230)},
-    {0x668290, "auto_menu", "function_668290", GAME_MEMBER(function_668290)},
-    {0x6682F0, "auto_menu", "function_6682F0", GAME_MEMBER(function_6682F0)},
-    {0x668350, "auto_menu", "function_668350", GAME_MEMBER(function_668350)},
-    {0x6683D0, "auto_menu", "StringVectorHolder_Destruct", GAME_MEMBER(StringVectorHolder_Destruct)},
-    {0x6684C0, "auto_menu", "function_6684C0", GAME_MEMBER(function_6684C0)},
-    {0x668540, "auto_menu", "IntListIntRecord_Assign_668540", GAME_MEMBER(IntListIntRecord_Assign_668540)},
-    {0x668570, "auto_menu", "HudSupportManagerScreen_SelectionHealth", GAME_MEMBER(HudSupportManagerScreen_SelectionHealth)},
-    {0x6697A0, "auto_menu", "IntListIntRecord_Assign_6697A0", GAME_MEMBER(IntListIntRecord_Assign_6697A0)},
-    {0x6697E0, "auto_menu", "HudSupportManager_CollectCatalog", GAME_MEMBER(HudSupportManager_CollectCatalog)},
+    {EXE_ROW(fn::menu::fn_667FB0), "auto_menu", "function_667FB0", GAME_MEMBER(function_667FB0)},
+    {EXE_ROW(fn::menu::function_6681D0), "auto_menu", "function_6681D0", GAME_MEMBER(function_6681D0)},
+    {EXE_ROW(fn::menu::function_668230), "auto_menu", "function_668230", GAME_MEMBER(function_668230)},
+    {EXE_ROW(fn::menu::function_668290), "auto_menu", "function_668290", GAME_MEMBER(function_668290)},
+    {EXE_ROW(fn::menu::fn_6682F0), "auto_menu", "function_6682F0", GAME_MEMBER(function_6682F0)},
+    {EXE_ROW(fn::menu::function_668350), "auto_menu", "function_668350", GAME_MEMBER(function_668350)},
+    {EXE_ROW(fn::other::BSP_StringVectorHolder_Destruct_006683D0), "auto_menu", "StringVectorHolder_Destruct", GAME_MEMBER(StringVectorHolder_Destruct)},
+    {EXE_ROW(fn::menu::fn_6684C0), "auto_menu", "function_6684C0", GAME_MEMBER(function_6684C0)},
+    {EXE_ROW(fn::other::BSP_IntListIntRecord_Assign_00668540), "auto_menu", "IntListIntRecord_Assign_668540", GAME_MEMBER(IntListIntRecord_Assign_668540)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_SelectionHealth), "auto_menu", "HudSupportManagerScreen_SelectionHealth", GAME_MEMBER(HudSupportManagerScreen_SelectionHealth)},
+    {EXE_ROW(fn::other::BSP_IntListIntRecord_Assign_006697A0), "auto_menu", "IntListIntRecord_Assign_6697A0", GAME_MEMBER(IntListIntRecord_Assign_6697A0)},
+    {EXE_ROW(fn::menu::HudSupportManager_CollectCatalog), "auto_menu", "HudSupportManager_CollectCatalog", GAME_MEMBER(HudSupportManager_CollectCatalog)},
 };
 extern "C" const x32::Fn k3a_00667FB0 = GAME_MEMBER(function_667FB0); extern "C" void k3_00667FB0(x32::Cpu& c) { k3a_00667FB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006682F0 = GAME_MEMBER(function_6682F0); extern "C" void k3_006682F0(x32::Cpu& c) { k3a_006682F0(c); }   // K3 direct target

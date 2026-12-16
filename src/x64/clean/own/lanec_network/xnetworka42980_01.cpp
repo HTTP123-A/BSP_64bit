@@ -1,6 +1,7 @@
 // xnetworka42980_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka42980_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetworka42980 {
@@ -83,7 +84,7 @@ void enter_A449A0(Cpu& c) {
     u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
     u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCB4408u;
+    word8 = game::exe::fn::eh::fn_A449A0;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -122,7 +123,7 @@ atA449E0:
     eax = memory<u32>(esi);
     word24 = 1;
     word28 = eax;
-    enter(c, entry - 0x28, 0x41DD40u, 0xA44A1Au);  // NativeString_Resize
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_A449A0 + 0x7A);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto atA44A33;
     eax = memory<u32>(edi + 8);
     edx = memory<u32>(esi + 4);
@@ -130,7 +131,7 @@ atA449E0:
     eax = memory<u32>(edi + 0xC);
     word28 = edx;
     word2C = eax;
-    enter(c, entry - 0x2C, 0xBF7680u, 0xA44A30u);  // _memcpy
+    enter(c, entry - 0x2C, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_A449A0 + 0x90);  // _memcpy
 atA44A33:
     ecx = memory<u32>(ebx + 0x10);
     memory<u32>(edi + 0x10) = ecx;
@@ -164,14 +165,14 @@ atA44A5C:
     word24 = 1;
     word28 = ebp;
     ecx = edi;
-    enter(c, entry - 0x28, 0x41DD40u, 0xA44A8Eu);  // NativeString_Resize
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_A449A0 + 0xEE);  // NativeString_Resize
     if (ebp == 0) goto atA44AA2;
     eax = memory<u32>(edi);
     edx = memory<u32>(edi + 4);
     word24 = eax;
     word28 = ebx;
     word2C = edx;
-    enter(c, entry - 0x2C, 0xBF7680u, 0xA44A9Fu);  // _memcpy
+    enter(c, entry - 0x2C, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_A449A0 + 0xFF);  // _memcpy
 atA44AA2:
     { const u32 result = u32(ebx); zero = result == 0; }
     eax = arg6;
@@ -186,9 +187,9 @@ atA44AA2:
     ebp += 1;
     word28 = ebp;
     word2C = ebx;
-    enter(c, entry - 0x2C, 0x419CC0u, 0xA44ACFu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x2C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::shared::fn_A449A0 + 0x12F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x2C, 0xBD1510u, 0xA44AD6u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::shared::fn_A449A0 + 0x136);  // SizedStoragePool_ReturnBlock
 atA44AD6:
     ecx = wordC;
     edi = word20;
@@ -336,32 +337,33 @@ bool XLiveSystem_ReturnTrue_Slot138(u32) {
 }
 
 x32::Rep rows[] = {
-    {0xA42980, "lanec_network", "XLiveSystem_Nop_Slot160", GAME_STDCALL(XLiveSystem_Nop_Slot160)},
-    {0xA42990, "lanec_network", "XLiveSystem_ReturnFalse_Slot164", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot164)},
-    {0xA42AA0, "lanec_network", "XLiveSystem_ReturnTrue_Slot30", GAME_STDCALL(XLiveSystem_ReturnTrue_Slot30)},
-    {0xA43300, "lanec_network", "XLiveSystem_Nop_Slot50", GAME_STDCALL(XLiveSystem_Nop_Slot50)},
-    {0xA43460, "lanec_network", "XLiveSystem_HostRefreshSessionInfo_Copy", GAME_MEMBER(XLiveSystem_HostRefreshSessionInfo_Copy)},
-    {0xA44340, "lanec_network", "function_A44340", GAME_MEMBER(function_A44340)},
-    {0xA446A0, "lanec_network", "function_A446A0", GAME_MEMBER(function_A446A0)},
-    {0xA44820, "lanec_network", "XLiveSystem_IgnoreString_Slot9C", GAME_STDCALL(XLiveSystem_IgnoreString_Slot9C)},
-    {0xA449A0, "lanec_network", "sub_A449A0", enter_A449A0},
-    {0xA47350, "lanec_network", "STL_XLiveStatRecordVector_Assign", GAME_MEMBER(STL_XLiveStatRecordVector_Assign)},
-    {0xA478F0, "lanec_network", "XLiveSystem_ReturnTrue_Slot1A8", GAME_STDCALL(XLiveSystem_ReturnTrue_Slot1A8)},
-    {0xA47930, "lanec_network", "XLiveSystem_Nop_SlotF8", GAME_STDCALL(XLiveSystem_Nop_SlotF8)},
-    {0xA47940, "lanec_network", "XLiveSystem_Nop_SlotFC", GAME_STDCALL(XLiveSystem_Nop_SlotFC)},
-    {0xA47950, "lanec_network", "XLiveSystem_Nop_Slot100", GAME_STDCALL(XLiveSystem_Nop_Slot100)},
-    {0xA47960, "lanec_network", "XLiveSystem_Nop_Slot104", GAME_STDCALL(XLiveSystem_Nop_Slot104)},
-    {0xA47970, "lanec_network", "XLiveSystem_ReturnFalse_Slot10C", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot10C)},
-    {0xA47980, "lanec_network", "XLiveSystem_ReturnFalse_Slot110", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot110)},
-    {0xA47990, "lanec_network", "XLiveSystem_ReturnZeroFloat_Slot108", GAME_STDCALL(XLiveSystem_ReturnZeroFloat_Slot108)},
-    {0xA479A0, "lanec_network", "XLiveSystem_ReturnFalse_Slot114", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot114)},
-    {0xA479B0, "lanec_network", "XLiveSystem_ReturnFalse_Slot11C", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot11C)},
-    {0xA479C0, "lanec_network", "XLiveSystem_Nop_Slot118", GAME_STDCALL(XLiveSystem_Nop_Slot118)},
-    {0xA479D0, "lanec_network", "XLiveSystem_ReturnTrue_SlotE8", GAME_STDCALL(XLiveSystem_ReturnTrue_SlotE8)},
-    {0xA479E0, "lanec_network", "XLiveSystem_Nop_SlotF0", GAME_STDCALL(XLiveSystem_Nop_SlotF0)},
-    {0xA47A00, "lanec_network", "XLiveSystem_ReturnTrue_Slot134", GAME_STDCALL(XLiveSystem_ReturnTrue_Slot134)},
-    {0xA47A10, "lanec_network", "XLiveSystem_ReturnTrue_Slot138", GAME_STDCALL(XLiveSystem_ReturnTrue_Slot138)},
+    {EXE_ROW(fn::network::XLiveSystem_Nop_Slot160), "lanec_network", "XLiveSystem_Nop_Slot160", GAME_STDCALL(XLiveSystem_Nop_Slot160)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnFalse_Slot164), "lanec_network", "XLiveSystem_ReturnFalse_Slot164", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot164)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnTrue_Slot30), "lanec_network", "XLiveSystem_ReturnTrue_Slot30", GAME_STDCALL(XLiveSystem_ReturnTrue_Slot30)},
+    {EXE_ROW(fn::network::XLiveSystem_Nop_Slot50), "lanec_network", "XLiveSystem_Nop_Slot50", GAME_STDCALL(XLiveSystem_Nop_Slot50)},
+    {EXE_ROW(fn::network::XLiveSystem_HostRefreshSessionInfo_Copy), "lanec_network", "XLiveSystem_HostRefreshSessionInfo_Copy", GAME_MEMBER(XLiveSystem_HostRefreshSessionInfo_Copy)},
+    {EXE_ROW(fn::network::fn_A44340), "lanec_network", "function_A44340", GAME_MEMBER(function_A44340)},
+    {EXE_ROW(fn::network::fn_A446A0), "lanec_network", "function_A446A0", GAME_MEMBER(function_A446A0)},
+    {EXE_ROW(fn::network::XLiveSystem_IgnoreString_Slot9C), "lanec_network", "XLiveSystem_IgnoreString_Slot9C", GAME_STDCALL(XLiveSystem_IgnoreString_Slot9C)},
+    {s32(game::exe::fn::shared::fn_A449A0), "lanec_network", "sub_A449A0", enter_A449A0},
+    {EXE_ROW(fn::network::STL_XLiveStatRecordVector_Assign_00a47350), "lanec_network", "STL_XLiveStatRecordVector_Assign", GAME_MEMBER(STL_XLiveStatRecordVector_Assign)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnTrue_Slot1A8), "lanec_network", "XLiveSystem_ReturnTrue_Slot1A8", GAME_STDCALL(XLiveSystem_ReturnTrue_Slot1A8)},
+    {EXE_ROW(fn::network::XLiveSystem_Nop_SlotF8), "lanec_network", "XLiveSystem_Nop_SlotF8", GAME_STDCALL(XLiveSystem_Nop_SlotF8)},
+    {EXE_ROW(fn::network::XLiveSystem_Nop_SlotFC), "lanec_network", "XLiveSystem_Nop_SlotFC", GAME_STDCALL(XLiveSystem_Nop_SlotFC)},
+    {EXE_ROW(fn::network::XLiveSystem_Nop_Slot100), "lanec_network", "XLiveSystem_Nop_Slot100", GAME_STDCALL(XLiveSystem_Nop_Slot100)},
+    {EXE_ROW(fn::network::XLiveSystem_Nop_Slot104), "lanec_network", "XLiveSystem_Nop_Slot104", GAME_STDCALL(XLiveSystem_Nop_Slot104)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnFalse_Slot10C), "lanec_network", "XLiveSystem_ReturnFalse_Slot10C", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot10C)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnFalse_Slot110), "lanec_network", "XLiveSystem_ReturnFalse_Slot110", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot110)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnZeroFloat_Slot108), "lanec_network", "XLiveSystem_ReturnZeroFloat_Slot108", GAME_STDCALL(XLiveSystem_ReturnZeroFloat_Slot108)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnFalse_Slot114), "lanec_network", "XLiveSystem_ReturnFalse_Slot114", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot114)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnFalse_Slot11C), "lanec_network", "XLiveSystem_ReturnFalse_Slot11C", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot11C)},
+    {EXE_ROW(fn::network::XLiveSystem_Nop_Slot118), "lanec_network", "XLiveSystem_Nop_Slot118", GAME_STDCALL(XLiveSystem_Nop_Slot118)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnTrue_SlotE8), "lanec_network", "XLiveSystem_ReturnTrue_SlotE8", GAME_STDCALL(XLiveSystem_ReturnTrue_SlotE8)},
+    {EXE_ROW(fn::network::XLiveSystem_Nop_SlotF0), "lanec_network", "XLiveSystem_Nop_SlotF0", GAME_STDCALL(XLiveSystem_Nop_SlotF0)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnTrue_Slot134), "lanec_network", "XLiveSystem_ReturnTrue_Slot134", GAME_STDCALL(XLiveSystem_ReturnTrue_Slot134)},
+    {EXE_ROW(fn::network::XLiveSystem_ReturnTrue_Slot138), "lanec_network", "XLiveSystem_ReturnTrue_Slot138", GAME_STDCALL(XLiveSystem_ReturnTrue_Slot138)},
 };
+extern "C" const x32::Fn k3a_00A47350 = GAME_MEMBER(STL_XLiveStatRecordVector_Assign); extern "C" void k3_00A47350(x32::Cpu& c) { k3a_00A47350(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

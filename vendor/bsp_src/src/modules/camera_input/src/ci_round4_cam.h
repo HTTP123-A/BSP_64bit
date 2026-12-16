@@ -52,7 +52,7 @@ template <class E> u32 MatInvertGeneral_B632D0(E& e, u32 out, u32 in) {
     return out;
 }
 
-enum : u32 { kCam4InvalidParam = 0x00BF6713, kCam4SampleLinear = 0x007AFAC0 };
+enum : u32 { kCam4InvalidParam = ::game::exe::fn::crt::invalidParameter, kCam4SampleLinear = int(::game::exe::fn::camera::BSP_CameraPath_SampleLocalLinear) };
 
 // 007AFE80 thiscall(path, float t, float* outPos, float* outTan, bool clampEnds) ret 10h: Hermite sample of a camera path.
 //  path +8/+Ch = vector<Key*> (first/last), byte +24h = looped. Key: +0 pos, +Ch tangent, +18h start, +1Ch duration.
@@ -120,19 +120,19 @@ inline u32 Cam4Clamp415690(u32 x, u32 lo, u32 hi) {
 // 004C7070 DiagnosticPrintf cdecl(host, float x, float y, fmt, ...): the harness child model takes the fixed 4 words
 // (host, x, y, fmt); the game gets every vararg (doubles as 2 words). Debug text only.
 template <class E> void Cam4Printf(E& e, std::initializer_list<u32> a) {
-    if constexpr (std::is_same<E, HarnessEnv>::value) e.raw(0x004C7070, 0, 0, a.begin(), 4, R_EAX);
-    else e.raw(0x004C7070, 0, 0, a.begin(), int(a.size()), R_EAX);
+    if constexpr (std::is_same<E, HarnessEnv>::value) e.raw(int(::game::exe::fn::other::BSP_DiagnosticPrintf), 0, 0, a.begin(), 4, R_EAX);
+    else e.raw(int(::game::exe::fn::other::BSP_DiagnosticPrintf), 0, 0, a.begin(), int(a.size()), R_EAX);
 }
 inline void Cam4Dbl(u32* w, float f) { const double d = f; std::memcpy(w, &d, 8); }
 
 enum : u32 {
-    kCam4Host = 0x00E188A8, kCam4ScreenH = 0x00F88994, kCam4InputMgr = 0x004BEC00, kCam4WasPressed = 0x004C43C0,
-    kCam4TrackSyncTime = 0x00797A00, kCam4TrackAdvance = 0x00797AF0, kCam4TrackMaxTime = 0x00797CD0,
-    kCam4PoseAffineInv = 0x00414E10, kCam4XformDir = 0x0042D0D0, kCam4KeySetFixedPos = 0x00795BD0,
-    kCam4KeyConvertAnchor = 0x00795D90, kCam4TrackFront = 0x00796EE0, kCam4TimeSpan = 0x00798E70,
-    kCam4TrackEvaluate = 0x00798130, kCam4FindKeyById = 0x00797C60, kCam4StrCat = 0x00BF97CB,
-    kCam4ResetCues = 0x00797DA0, kCam4DivScalar = 0x0042AE80, kCam4GroundHeight = 0x00903860,
-    kCam4SetFov = 0x00B6FBB0, kCam4StepBase = 0x00435410, kCam4WorldPos = 0x00427EB0,
+    kCam4Host = ::game::exe::var::theGame, kCam4ScreenH = ::game::exe::var::menu::cam4ScreenH, kCam4InputMgr = ::game::exe::fn::input::get, kCam4WasPressed = ::game::exe::fn::input::actionPressed,
+    kCam4TrackSyncTime = ::game::exe::fn::menu::MovieCameraTrack_SyncTimeToCurrentKey, kCam4TrackAdvance = ::game::exe::fn::menu::MovieCameraTrack_AdvanceCurrentKey, kCam4TrackMaxTime = ::game::exe::fn::menu::function_797CD0,
+    kCam4PoseAffineInv = ::game::exe::fn::entity::inverseOf, kCam4XformDir = ::game::exe::fn::entity::intoWorld, kCam4KeySetFixedPos = ::game::exe::fn::menu::MovieCameraKeyframe_SetFixedPosition,
+    kCam4KeyConvertAnchor = ::game::exe::fn::menu::MovieCameraKeyframe_ConvertAnchorSpace, kCam4TrackFront = ::game::exe::fn::menu::function_796EE0, kCam4TimeSpan = ::game::exe::fn::menu::HudMovieCamera_GetTimeSpan,
+    kCam4TrackEvaluate = ::game::exe::fn::menu::MovieCameraTrack_Evaluate, kCam4FindKeyById = ::game::exe::fn::menu::MovieCameraTrack_FindKeyById, kCam4StrCat = ::game::exe::fn::other::fn_BF97CB,
+    kCam4ResetCues = ::game::exe::fn::menu::MovieCameraTrack_ResetCuesAfterRewind, kCam4DivScalar = ::game::exe::fn::other::BSP_Vector3f_DivideByScalarInPlace, kCam4GroundHeight = ::game::exe::fn::planes::groundHeight,
+    kCam4SetFov = ::game::exe::fn::camera::setValue1C4, kCam4StepBase = ::game::exe::fn::camera::BSP_CameraMover_StepBase, kCam4WorldPos = ::game::exe::fn::entity::worldPosition,
 };
 // 0079A3B0 thiscall(cam, float dt) ret 4: movie camera per-frame update (+ the in-game CAMERA EDITOR, debug draw).
 //  cam: +391h playing, +3B0h time, +3B4h saved time, +3BCh editor field (0..8), +39Ch..3ACh 5 axes (actions 7Ch..80h +24h),
@@ -281,35 +281,35 @@ template <class E> void HudMovieCameraUpdate_79A3B0(E& e, u32 s, float dt) {
         auto X = [&](u32 sel, i32 a, i32 b) { return bf(float(H - (e.r32(s + 0x3BC) == sel ? a : b))); };
         auto host = [&]() { return e.r32(kCam4Host); };
         u32 d2[2];
-        Cam4Printf(e, {host(), bf(float(H - 0xF0)), bf(20.0f), 0x00D04B08});
+        Cam4Printf(e, {host(), bf(float(H - 0xF0)), bf(20.0f), int(::game::exe::var::text::CAMERA_EDITOR)});
         Cam4Dbl(d2, e.rf(T));
-        Cam4Printf(e, {host(), X(1, 250, 220), bf(40.0f), 0x00D04AF4, d2[0], d2[1]});
+        Cam4Printf(e, {host(), X(1, 250, 220), bf(40.0f), int(::game::exe::var::text::BlendTime_2f), d2[0], d2[1]});
         const u32 Kp = e.r32(s + 0x514);
         const float px = e.rf(Kp + 0x40), py = e.rf(Kp + 0x44), pz = e.rf(Kp + 0x48);
-        Cam4Printf(e, {host(), X(2, 250, 220), bf(60.0f), 0x00D04AE4, e.r32(s + 0x518)});
+        Cam4Printf(e, {host(), X(2, 250, 220), bf(60.0f), int(::game::exe::var::text::Camera_Pos_d), e.r32(s + 0x518)});
         bool label = false;
-        u32 msg = 0x00D04A28;   // "NOT VALID POSITION"
+        u32 msg = ::game::exe::var::text::NOT_VALID_POSITION;   // "NOT VALID POSITION"
         if (e.r8(K + 0x27)) {
-            if (e.r32(K + 0xE4)) msg = 0x00D04AD0;   // "MOVING BY MODIFIER"
+            if (e.r32(K + 0xE4)) msg = ::game::exe::var::text::MOVING_BY_MODIFIER;   // "MOVING BY MODIFIER"
             else {
                 label = true;
                 const u32 ent = e.r32(K + 0x1C);
-                if (ent) { const u32 nm = e.v(ent, 0x10); Cam4Printf(e, {host(), X(2, 230, 200), bf(72.0f), 0x00D04AC0, nm}); }
-                else Cam4Printf(e, {host(), X(2, 230, 200), bf(72.0f), 0x00D04AB0});
-                Cam4Dbl(d2, px); Cam4Printf(e, {host(), X(2, 230, 200), bf(86.0f), 0x00D04AA4, d2[0], d2[1]});
-                Cam4Dbl(d2, py); Cam4Printf(e, {host(), X(2, 230, 200), bf(98.0f), 0x00D04A98, d2[0], d2[1]});
-                Cam4Dbl(d2, pz); Cam4Printf(e, {host(), X(2, 230, 200), bf(110.0f), 0x00D04A90, d2[0], d2[1]});
+                if (ent) { const u32 nm = e.v(ent, 0x10); Cam4Printf(e, {host(), X(2, 230, 200), bf(72.0f), int(::game::exe::var::text::Parent_s), nm}); }
+                else Cam4Printf(e, {host(), X(2, 230, 200), bf(72.0f), int(::game::exe::var::text::Parent_NONE)});
+                Cam4Dbl(d2, px); Cam4Printf(e, {host(), X(2, 230, 200), bf(86.0f), int(::game::exe::var::text::X_2f), d2[0], d2[1]});
+                Cam4Dbl(d2, py); Cam4Printf(e, {host(), X(2, 230, 200), bf(98.0f), int(::game::exe::var::text::Y_2f), d2[0], d2[1]});
+                Cam4Dbl(d2, pz); Cam4Printf(e, {host(), X(2, 230, 200), bf(110.0f), int(::game::exe::var::text::Z_2f), d2[0], d2[1]});
                 const u32 buf = e.local(0x80);
                 const i32 am = e.ri(K + 0x2C);
                 const char* txt = am == 3 ? "Trans: Keep All" : am == 1 ? "Trans: Keep Y" : am == 2 ? "Trans: Keep Z" : "Trans: Keep None";
                 for (u32 q = 0; ; ++q) { e.w8(buf + q, u8(txt[q])); if (!txt[q]) break; }
-                if (e.r8(K + 0x30)) e.call(kCam4StrCat, 0, {buf, 0x80, 0x00D04A40});
+                if (e.r8(K + 0x30)) e.call(kCam4StrCat, 0, {buf, 0x80, int(::game::exe::var::text::thennone)});
                 Cam4Printf(e, {host(), X(3, 250, 220), bf(124.0f), buf});
             }
         }
         if (!label) Cam4Printf(e, {host(), X(2, 230, 200), bf(72.0f), msg});
         const u32 fields[5] = {0xF0, 0xF4, 0xC4, 0xD4, 0xCC};
-        const u32 fmts[5] = {0x00D04A14, 0x00D04A00, 0x00D049F0, 0x00D049D8, 0x00D049C0};
+        const u32 fmts[5] = {int(::game::exe::var::text::StartTime_2f), int(::game::exe::var::text::BlendTime_2f_D04A00), int(::game::exe::var::text::Zoom_2f), int(::game::exe::var::text::NonLinearBlend_2f), int(::game::exe::var::text::SmoothTime_2f)};
         for (u32 q = 0; q < 5; ++q) {
             Cam4Dbl(d2, e.rf(K + fields[q]));
             Cam4Printf(e, {host(), X(4 + q, 250, 220), bf(140.0f + 20.0f * float(q)), fmts[q], d2[0], d2[1]});
@@ -420,21 +420,21 @@ template <class E> void HudMovieCameraUpdate_79A3B0(E& e, u32 s, float dt) {
         Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(yv), fmt, w[0], w[1], w[2], w[3], w[4], w[5]});
     };
     const float cw[3] = {fb(Tp[0]), ty, fb(Tp[2])}, tw[3] = {fb(Q[0]), fb(Q[1]), fb(Q[2])};
-    if (camPar) P3(10.0f, 0x00D04980, cp); else Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(10.0f), 0x00D04970});
-    P3(24.0f, 0x00D0494C, co);
-    P3(38.0f, 0x00D0492C, cw);
-    Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(52.0f), 0x00D04914, camTrans});
-    if (trgPar) P3(110.0f, 0x00D048F0, tpp); else Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(110.0f), 0x00D048E0});
-    P3(124.0f, 0x00D048BC, to);
-    P3(138.0f, 0x00D0489C, tw);
-    Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(152.0f), 0x00D04884, trgTrans});
+    if (camPar) P3(10.0f, int(::game::exe::var::text::CAM_PARENT_08_2f_08_2f_08_2f), cp); else Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(10.0f), int(::game::exe::var::text::NO_CAM_PARENT)});
+    P3(24.0f, int(::game::exe::var::text::CAM_OFFSET_08_2f_08_2f_08_2f), co);
+    P3(38.0f, int(::game::exe::var::text::CAM_WORLD_08_2f_08_2f_08_2f), cw);
+    Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(52.0f), int(::game::exe::var::text::CAM_trans_d), camTrans});
+    if (trgPar) P3(110.0f, int(::game::exe::var::text::TRG_PARENT_08_2f_08_2f_08_2f), tpp); else Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(110.0f), int(::game::exe::var::text::NO_TRG_PARENT)});
+    P3(124.0f, int(::game::exe::var::text::TRG_OFFSET_08_2f_08_2f_08_2f), to);
+    P3(138.0f, int(::game::exe::var::text::TRG_WORLD_08_2f_08_2f_08_2f), tw);
+    Cam4Printf(e, {e.r32(kCam4Host), bf(400.0f), bf(152.0f), int(::game::exe::var::text::TRG_trans_d), trgTrans});
     e.release(mk);
 }
 
 // ---------------------------------------------------------------- MovCam helpers (007A49A0 / 007A4EF0)
 enum : u32 {
-    kCam4DeckList = 0x007A4590, kCam4PodResize = 0x00468050, kCam4RandRange = 0x00BD2F10, kCam4VehCamPose = 0x0079F710,
-    kCam4AngleVec = 0x007A4E10, kCam4PairPush = 0x004222C0, kCam4CountSlot = 0x007A0AC0, kCam4VehCamResize = 0x005CD640,
+    kCam4DeckList = ::game::exe::fn::camera_and_input::fn_7A4590, kCam4PodResize = ::game::exe::fn::other::BSP_PodPointerArray_Resize, kCam4RandRange = ::game::exe::fn::random::between, kCam4VehCamPose = ::game::exe::fn::camera::BSP_MovCam_GetVehicleCameraPose,
+    kCam4AngleVec = ::game::exe::fn::camera_and_input::fn_7A4E10, kCam4PairPush = ::game::exe::fn::menu::cam4PairPush, kCam4CountSlot = ::game::exe::fn::camera_and_input::fn_7A0AC0, kCam4VehCamResize = ::game::exe::fn::camera::BSP_VehicleCameraArray_Resize,
 };
 // 007A49A0 thiscall(movcam, entity, useDistance, group) ret 0Ch -> eax camera id (-1 none): random deck camera of a group.
 //  entity vt +5Ch (5) must be true and entity +538h -> +BCh camera set non-null. For each camera of DeckList(+Ch, group):

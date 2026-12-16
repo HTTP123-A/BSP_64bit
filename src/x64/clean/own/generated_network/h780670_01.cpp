@@ -19,7 +19,7 @@ void Session_DispatchQueuedMessage(Object_1* object, Object_1* object2) {
         auto* child_4 = object_3->field_4.get();
         local.address = addressOf(object);
         auto* allocateMessageNode = exe::SessionDeferred_AllocateMessageNode(object_3, child_4, &local);
-        exe::STL_xlen_throw(0xF871A0u, 1);
+        exe::STL_xlen_throw(game::exe::var::data::data_F871A0, 1);
         object_3->field_4.address = addressOf(allocateMessageNode);
         (*allocateMessageNode->field_4.get()).address = addressOf(allocateMessageNode);
         return;
@@ -66,7 +66,7 @@ void Session_DispatchQueuedMessage(Object_1* object, Object_1* object2) {
 void enter_780670(Cpu& c) { enterPrivate(c, 1, [&] { return Session_DispatchQueuedMessage(incoming<Object_1*>(c.edx), incomingArgument<Object_1*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x780670, "auto_network", "Session_DispatchQueuedMessage", enter_780670},
+    {s32(game::exe::fn::network::BSP_Session_DispatchQueuedMessage), "auto_network", "Session_DispatchQueuedMessage", enter_780670},
 };
 const bool installed = install(rows);
 }  // namespace

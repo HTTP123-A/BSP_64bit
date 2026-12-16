@@ -1,9 +1,10 @@
 // particle_draw.cpp - streaks and pictures on the water: four corners each in the vertex buffer of the model. Standing pictures are drawn by the module effect_cpp.
 #include "particle_model.h"
+#include "../exe/addresses.h"
 
+namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 namespace {
-constexpr u32 kNextPictures = 0xB0C8B0;                                   // goes on with picture and nextPicture of a particle
 
 struct Look { u32 colour; bool isAdditive; const Picture *now, *next; float pictureMix; };
 u32 packed(Vec3 colour, float opacity, bool isAdditive) {
@@ -13,7 +14,7 @@ u32 packed(Vec3 colour, float opacity, bool isAdditive) {
 }
 const Picture* pictureOf(const ParticleKind& kind, float number) { return &kind.pictures[kind.pictureNumber(static_cast<s32>(std::floor(number)))]; }
 bool findLook(const ParticleKind& kind, Particle& p, float share, Look& look) {                                              // false: not to be seen
-    if (kind.isAnimated) callFloat(kNextPictures, &p);
+    if (kind.isAnimated) callFloat(exe::fn::effects::nextPictures, &p);
     const float opacity = kind.opacity->at(share) * p.opacityShare * p.layer->opacity;
     if (opacity < kFaintest || kind.pictures.isEmpty()) return false;
     look.isAdditive = kind.isAdditive == 1;

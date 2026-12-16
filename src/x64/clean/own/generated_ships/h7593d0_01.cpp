@@ -37,7 +37,7 @@ void MotherShip_InitAll(MotherShip* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7593D0, "auto_ships", "MotherShip_InitAll", GAME_MEMBER(MotherShip_InitAll)},
+    {EXE_ROW(fn::ships::MotherShip_InitAll), "auto_ships", "MotherShip_InitAll", GAME_MEMBER(MotherShip_InitAll)},
 };
 const bool installed = install(rows);
 }  // namespace

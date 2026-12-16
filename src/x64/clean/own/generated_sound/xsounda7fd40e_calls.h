@@ -5,21 +5,21 @@
 #include "xsounda7fd40e_types.h"
 
 namespace game::xsounda7fd40e {
-constexpr u32 kFunction_FourVectorRecord_Construct = 0x432380;
-constexpr u32 kFunction_PointerSlot_ConstructNull = 0x54D440;
-constexpr u32 kFunction_PointerSlot_ConstructNull_ = 0x4BA0D0;
-constexpr u32 kFunction_RefCountedPointerSlot_Destroy = 0x524180;
-constexpr u32 kFunction_RefCountedPointerSlot_Destroy_ = 0x4C3810;
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_SoundListenerOwner = 0xD5AEC4;   // table of functions
-constexpr u32 kTable_SoundSystem = 0xD5B000;   // table of functions
+constexpr u32 kFunction_FourVectorRecord_Construct = game::exe::fn::other::BSP_FourVectorRecord_Construct_00432380;
+constexpr u32 kFunction_PointerSlot_ConstructNull = game::exe::fn::other::BSP_PointerSlot_ConstructNull_0054d440;
+constexpr u32 kFunction_PointerSlot_ConstructNull_ = game::exe::fn::other::BSP_PointerSlot_ConstructNull_004ba0d0;
+constexpr u32 kFunction_RefCountedPointerSlot_Destroy = game::exe::fn::other::BSP_RefCountedPointerSlot_Destroy_00524180;
+constexpr u32 kFunction_RefCountedPointerSlot_Destroy_ = game::exe::fn::other::BSP_RefCountedPointerSlot_Destroy_004c3810;
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_SoundListenerOwner = game::exe::var::rdata::rdata_D5AEC4;   // table of functions
+constexpr u32 kTable_SoundSystem = game::exe::var::rdata::rdata_D5B000;   // table of functions
 namespace exe {
-inline s32 SoundSystem_RegisterSingletonBase_Provisional(Word self) { return call<s32>(0xA7B190, self); }
-inline s32 SoundListenerTable_Resize(Word self, Word a1) { return callVia<s32>(k3_00A7D910, 0xA7D910, self, {a1}); }
-inline SoundListenerOwner* SoundListenerOwner_Construct_Provisional(Word self) { return callVia<SoundListenerOwner*>(k3_00A7FD40, 0xA7FD40, self); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xBF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
+inline s32 SoundSystem_RegisterSingletonBase_Provisional(Word self) { return call<s32>(game::exe::fn::sound::BSP_SoundSystem_RegisterSingletonBase_Provisiona, self); }
+inline s32 SoundListenerTable_Resize(Word self, Word a1) { return callVia<s32>(k3_00A7D910, game::exe::fn::sound::BSP_SoundListenerTable_Resize, self, {a1}); }
+inline SoundListenerOwner* SoundListenerOwner_Construct_Provisional(Word self) { return callVia<SoundListenerOwner*>(k3_00A7FD40, game::exe::fn::sound::BSP_SoundListenerOwner_Construct_Provisional, self); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
 }
 }

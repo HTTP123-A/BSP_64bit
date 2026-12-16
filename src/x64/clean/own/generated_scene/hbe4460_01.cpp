@@ -11,7 +11,7 @@ void Stream_WriteLengthPrefixedString(MemoryStream* self, const String* string, 
 }
 
 x32::Rep rows[] = {
-    {0xBE4460, "auto_scene", "Stream_WriteLengthPrefixedString", GAME_MEMBER(Stream_WriteLengthPrefixedString)},
+    {EXE_ROW(fn::scene::Stream_WriteLengthPrefixedString), "auto_scene", "Stream_WriteLengthPrefixedString", GAME_MEMBER(Stream_WriteLengthPrefixedString)},
 };
 const bool installed = install(rows);
 }  // namespace

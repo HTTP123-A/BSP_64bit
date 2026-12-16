@@ -96,7 +96,7 @@ void PlaneSquadron_FormationStationPoint(PlaneSquadron* self, s32 number, Statio
 }
 
 x32::Rep rows[] = {
-    {0x7F23A0, "auto_ai", "PlaneSquadron_FormationStationPoint", GAME_MEMBER(PlaneSquadron_FormationStationPoint)},
+    {EXE_ROW(fn::planes::placeInFormation), "auto_ai", "PlaneSquadron_FormationStationPoint", GAME_MEMBER(PlaneSquadron_FormationStationPoint)},
 };
 const bool installed = install(rows);
 }  // namespace

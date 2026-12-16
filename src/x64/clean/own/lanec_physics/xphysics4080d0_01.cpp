@@ -1,6 +1,7 @@
 // xphysics4080d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xphysics4080d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xphysics4080d0 {
@@ -33,7 +34,7 @@ void DYN_EdgeHashMap_Clear(Object_5* object) {
         if (object2) {
             for (;;) {
                 child_10 = object2->field_10.get();
-                call(u32(global_CE2218), 0, {0x109ED34u});
+                call(u32(global_CE2218), 0, {game::exe::var::data::data_109ED34});
                 ++g_109ED4C;
                 value_14 = object2->field_14;
                 object3 = g_109ED50.get()[value_14].get();
@@ -42,7 +43,7 @@ void DYN_EdgeHashMap_Clear(Object_5* object) {
                 object3->field_D00 = u16(object3->field_D00 + 1);
                 if (u32(value_14) < u32(g_109ED5C)) g_109ED5C = value_14;
                 --g_109ED4C;
-                call(imported(kImport_LeaveCriticalSection), 0, {0x109ED34u});
+                call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ED34});
                 if (!child_10) break;
                 object2 = child_10;
             }
@@ -331,7 +332,7 @@ s32 function_5804B0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 2)));
@@ -369,7 +370,7 @@ void STL_Vector_InsertN(Object_49* self, u32, s32 arg2, u32 arg3, Object_50* obj
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 2) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
-    if (u32(0x3fffffff - value2) < arg3) exe::STL_xlen_throw();
+    if (u32(s32(maxItems(4)) - value2) < arg3) exe::STL_xlen_throw();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -390,7 +391,7 @@ void STL_Vector_InsertN(Object_49* self, u32, s32 arg2, u32 arg3, Object_50* obj
         return;
     }
     const s32 value7 = value >> 1;
-    u32 value8 = u32(0x3fffffff - value7) >= value ? u32(s32(value) + value7) : 0u;
+    u32 value8 = u32(s32(maxItems(4)) - value7) >= value ? u32(s32(value) + value7) : 0u;
     const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (value8 < u32(value9 + s32(arg3))) {
         const s32 value10 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
@@ -576,30 +577,45 @@ void enter_408470(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_EdgeHashMap_Copy
 void enter_40DA40(Cpu& c) { enterPrivate(c, 0, [&] { return Mit_PoolAllocator_20_128_PageConstruct(incoming<Object_10*>(c.eax), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0x4080D0, "lanec_physics", "DYN_EdgeHashMap_CopyKeyValue", enter_4080D0},
-    {0x408340, "lanec_physics", "DYN_EdgeHashMap_Clear", GAME_STDCALL(DYN_EdgeHashMap_Clear)},
-    {0x408470, "lanec_physics", "DYN_EdgeHashMap_CopyValue", enter_408470},
-    {0x40DA40, "lanec_physics", "Mit_PoolAllocator_20_128_PageConstruct", enter_40DA40},
-    {0x4857F0, "lanec_physics", "function_4857F0", GAME_STDCALL(function_4857F0)},
-    {0x55A3A0, "lanec_physics", "STL_StringVectorRange_Destroy", GAME_REGISTERS(STL_StringVectorRange_Destroy)},
-    {0x55B520, "lanec_physics", "STL_InputDevice_ConstructEmpty", GAME_MEMBER(STL_InputDevice_ConstructEmpty)},
-    {0x55B690, "lanec_physics", "STL_InputDeviceRecord_Destroy", GAME_MEMBER(STL_InputDeviceRecord_Destroy)},
-    {0x55B8B0, "lanec_physics", "STL_InputDevicePair_Destroy", GAME_MEMBER(STL_InputDevicePair_Destroy)},
-    {0x55B920, "lanec_physics", "STL_InputDeviceRecord_CopyConstruct", GAME_MEMBER(STL_InputDeviceRecord_CopyConstruct)},
-    {0x55BA80, "lanec_physics", "STL_InputDevicePair_Construct", GAME_MEMBER(STL_InputDevicePair_Construct)},
-    {0x55C110, "lanec_physics", "STL_InputDeviceMap_Index_N9C", GAME_MEMBER(STL_InputDeviceMap_Index_N9C)},
-    {0x5804B0, "lanec_physics", "function_5804B0", GAME_MEMBER(function_5804B0)},
-    {0x696D40, "lanec_physics", "STL_UninitCopy", GAME_REGISTERS(STL_UninitCopy)},
-    {0x697440, "lanec_physics", "STL_CopyBackward", GAME_CDECL(STL_CopyBackward)},
-    {0x697990, "lanec_physics", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x6A1A20, "lanec_physics", "STL_StringWordVectorPair_Construct", GAME_MEMBER(STL_StringWordVectorPair_Construct)},
-    {0x6A44B0, "lanec_physics", "STL_WordVectorMap_Index_N28", GAME_MEMBER(STL_WordVectorMap_Index_N28)},
-    {0x6FAD70, "lanec_physics", "ConvexObject_ReadPayload", GAME_MEMBER(ConvexObject_ReadPayload)},
-    {0x715B20, "lanec_physics", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
-    {0x7178C0, "lanec_physics", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {0x82A280, "lanec_physics", "STL_UninitializedFillN24", GAME_REGISTERS(STL_UninitializedFillN24)},
-    {0xBE9A10, "lanec_physics", "StructuredNodeHandle_SkipU32", GAME_MEMBER(StructuredNodeHandle_SkipU32)},
+    {s32(game::exe::fn::other::DYN_EdgeHashMap_CopyKeyValue_004080D0), "lanec_physics", "DYN_EdgeHashMap_CopyKeyValue", enter_4080D0},
+    {EXE_ROW(fn::other::DYN_EdgeHashMap_Clear_00408340), "lanec_physics", "DYN_EdgeHashMap_Clear", GAME_STDCALL(DYN_EdgeHashMap_Clear)},
+    {s32(game::exe::fn::other::DYN_EdgeHashMap_CopyValue_00408470), "lanec_physics", "DYN_EdgeHashMap_CopyValue", enter_408470},
+    {s32(game::exe::fn::other::Mit_PoolAllocator_20_128_PageConstruct_0040DA40), "lanec_physics", "Mit_PoolAllocator_20_128_PageConstruct", enter_40DA40},
+    {EXE_ROW(fn::shared::makeValueNode), "lanec_physics", "function_4857F0", GAME_STDCALL(function_4857F0)},
+    {EXE_ROW(fn::other::STL_StringVectorRange_Destroy_0055A3A0), "lanec_physics", "STL_StringVectorRange_Destroy", GAME_REGISTERS(STL_StringVectorRange_Destroy)},
+    {EXE_ROW(fn::camera::STL_InputDevice_ConstructEmpty_0055B520), "lanec_physics", "STL_InputDevice_ConstructEmpty", GAME_MEMBER(STL_InputDevice_ConstructEmpty)},
+    {EXE_ROW(fn::camera::STL_InputDeviceRecord_Destroy_0055B690), "lanec_physics", "STL_InputDeviceRecord_Destroy", GAME_MEMBER(STL_InputDeviceRecord_Destroy)},
+    {EXE_ROW(fn::camera::STL_InputDevicePair_Destroy_0055B8B0), "lanec_physics", "STL_InputDevicePair_Destroy", GAME_MEMBER(STL_InputDevicePair_Destroy)},
+    {EXE_ROW(fn::camera::STL_InputDeviceRecord_CopyConstruct_0055b920), "lanec_physics", "STL_InputDeviceRecord_CopyConstruct", GAME_MEMBER(STL_InputDeviceRecord_CopyConstruct)},
+    {EXE_ROW(fn::camera::STL_InputDevicePair_Construct_0055BA80), "lanec_physics", "STL_InputDevicePair_Construct", GAME_MEMBER(STL_InputDevicePair_Construct)},
+    {EXE_ROW(fn::inputSettings::ofDevice), "lanec_physics", "STL_InputDeviceMap_Index_N9C", GAME_MEMBER(STL_InputDeviceMap_Index_N9C)},
+    {EXE_ROW(fn::scene::fn_5804B0), "lanec_physics", "function_5804B0", GAME_MEMBER(function_5804B0)},
+    {EXE_ROW(fn::app::STL_UninitCopy_00696d40), "lanec_physics", "STL_UninitCopy", GAME_REGISTERS(STL_UninitCopy)},
+    {EXE_ROW(fn::other::STL_CopyBackward_00697440), "lanec_physics", "STL_CopyBackward", GAME_CDECL(STL_CopyBackward)},
+    {EXE_ROW(fn::physics::STL_Vector_InsertN), "lanec_physics", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::other::STL_StringWordVectorPair_Construct_006A1A20), "lanec_physics", "STL_StringWordVectorPair_Construct", GAME_MEMBER(STL_StringWordVectorPair_Construct)},
+    {EXE_ROW(fn::other::STL_WordVectorMap_Index_N28_006A44B0), "lanec_physics", "STL_WordVectorMap_Index_N28", GAME_MEMBER(STL_WordVectorMap_Index_N28)},
+    {EXE_ROW(fn::physics::ConvexObject_ReadPayload), "lanec_physics", "ConvexObject_ReadPayload", GAME_MEMBER(ConvexObject_ReadPayload)},
+    {EXE_ROW(fn::physics::STL_UninitCopy8), "lanec_physics", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
+    {EXE_ROW(fn::physics::STL_CopyBackward8), "lanec_physics", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
+    {EXE_ROW(fn::app::STL_UninitializedFillN24_0082A280), "lanec_physics", "STL_UninitializedFillN24", GAME_REGISTERS(STL_UninitializedFillN24)},
+    {EXE_ROW(fn::other::BSP_StructuredNodeHandle_SkipU32), "lanec_physics", "StructuredNodeHandle_SkipU32", GAME_MEMBER(StructuredNodeHandle_SkipU32)},
 };
+extern "C" const x32::Fn k3a_004857F0 = GAME_STDCALL(function_4857F0); extern "C" void k3_004857F0(x32::Cpu& c) { k3a_004857F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055A3A0 = GAME_REGISTERS(STL_StringVectorRange_Destroy); extern "C" void k3_0055A3A0(x32::Cpu& c) { k3a_0055A3A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055B520 = GAME_MEMBER(STL_InputDevice_ConstructEmpty); extern "C" void k3_0055B520(x32::Cpu& c) { k3a_0055B520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055B690 = GAME_MEMBER(STL_InputDeviceRecord_Destroy); extern "C" void k3_0055B690(x32::Cpu& c) { k3a_0055B690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055B8B0 = GAME_MEMBER(STL_InputDevicePair_Destroy); extern "C" void k3_0055B8B0(x32::Cpu& c) { k3a_0055B8B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055B920 = GAME_MEMBER(STL_InputDeviceRecord_CopyConstruct); extern "C" void k3_0055B920(x32::Cpu& c) { k3a_0055B920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055BA80 = GAME_MEMBER(STL_InputDevicePair_Construct); extern "C" void k3_0055BA80(x32::Cpu& c) { k3a_0055BA80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055C110 = GAME_MEMBER(STL_InputDeviceMap_Index_N9C); extern "C" void k3_0055C110(x32::Cpu& c) { k3a_0055C110(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005804B0 = GAME_MEMBER(function_5804B0); extern "C" void k3_005804B0(x32::Cpu& c) { k3a_005804B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00696D40 = GAME_REGISTERS(STL_UninitCopy); extern "C" void k3_00696D40(x32::Cpu& c) { k3a_00696D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00697440 = GAME_CDECL(STL_CopyBackward); extern "C" void k3_00697440(x32::Cpu& c) { k3a_00697440(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A1A20 = GAME_MEMBER(STL_StringWordVectorPair_Construct); extern "C" void k3_006A1A20(x32::Cpu& c) { k3a_006A1A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A44B0 = GAME_MEMBER(STL_WordVectorMap_Index_N28); extern "C" void k3_006A44B0(x32::Cpu& c) { k3a_006A44B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082A280 = GAME_REGISTERS(STL_UninitializedFillN24); extern "C" void k3_0082A280(x32::Cpu& c) { k3a_0082A280(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE9A10 = GAME_MEMBER(StructuredNodeHandle_SkipU32); extern "C" void k3_00BE9A10(x32::Cpu& c) { k3a_00BE9A10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

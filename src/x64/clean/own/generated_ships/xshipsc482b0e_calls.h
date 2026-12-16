@@ -6,6 +6,6 @@
 namespace game::xshipsc482b0e {
 
 namespace exe {
-inline float Math_SqrtFloat(Word a1) { return callFloat(0x4011D0, 0, {a1}); }
+inline float Math_SqrtFloat(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_SqrtFloat, 0, {a1}); }
 }
 }

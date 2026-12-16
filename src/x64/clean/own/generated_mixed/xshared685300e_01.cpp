@@ -184,18 +184,18 @@ s32 ObjectHandle_FromObject(ObjectHandle* self) {
 }
 
 x32::Rep rows[] = {
-    {0x685300, "auto_mixed", "LogoSequence_LoadTable", GAME_MEMBER(LogoSequence_LoadTable)},
-    {0x693550, "auto_mixed", "ObserverEndpoint_InvokeCallbackSlot04", GAME_REGISTERS(ObserverEndpoint_InvokeCallbackSlot04)},
-    {0x693560, "auto_mixed", "ObserverEndpoint_InvokeCallbackSlot08", GAME_REGISTERS(ObserverEndpoint_InvokeCallbackSlot08)},
-    {0x694EA0, "auto_mixed", "CG_scalar_deleting_dtor_694EA0", GAME_MEMBER(CG_scalar_deleting_dtor_694EA0)},
-    {0x695ED0, "auto_mixed", "ObserverDispatchOwner_Construct", GAME_MEMBER(ObserverDispatchOwner_Construct)},
-    {0x695F40, "auto_mixed", "CG_scalar_deleting_dtor_695F40", GAME_MEMBER(CG_scalar_deleting_dtor_695F40)},
-    {0x696350, "auto_mixed", "Observer_NotifySlot0C", GAME_REGISTERS(Observer_NotifySlot0C)},
-    {0x696590, "auto_mixed", "function_696590", GAME_REGISTERS(function_696590)},
-    {0x69BA20, "auto_mixed", "SingletonBase_Destruct", GAME_MEMBER(SingletonBase_Destruct)},
-    {0x6AC220, "auto_mixed", "function_6AC220", GAME_MEMBER(function_6AC220)},
-    {0x6AD080, "auto_mixed", "ObjectHandle_Resolve", GAME_MEMBER(ObjectHandle_Resolve)},
-    {0x6AD0C0, "auto_mixed", "ObjectHandle_FromObject", GAME_MEMBER(ObjectHandle_FromObject)},
+    {EXE_ROW(fn::mixed::LogoSequence_LoadTable), "auto_mixed", "LogoSequence_LoadTable", GAME_MEMBER(LogoSequence_LoadTable)},
+    {EXE_ROW(fn::other::BSP_ObserverEndpoint_InvokeCallbackSlot04), "auto_mixed", "ObserverEndpoint_InvokeCallbackSlot04", GAME_REGISTERS(ObserverEndpoint_InvokeCallbackSlot04)},
+    {EXE_ROW(fn::other::BSP_ObserverEndpoint_InvokeCallbackSlot08), "auto_mixed", "ObserverEndpoint_InvokeCallbackSlot08", GAME_REGISTERS(ObserverEndpoint_InvokeCallbackSlot08)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_694EA0), "auto_mixed", "CG_scalar_deleting_dtor_694EA0", GAME_MEMBER(CG_scalar_deleting_dtor_694EA0)},
+    {EXE_ROW(fn::mixed::ObserverDispatchOwner_Construct), "auto_mixed", "ObserverDispatchOwner_Construct", GAME_MEMBER(ObserverDispatchOwner_Construct)},
+    {EXE_ROW(fn::mixed::CG_scalar_deleting_dtor_695F40), "auto_mixed", "CG_scalar_deleting_dtor_695F40", GAME_MEMBER(CG_scalar_deleting_dtor_695F40)},
+    {EXE_ROW(fn::entity::runsOut), "auto_mixed", "Observer_NotifySlot0C", GAME_REGISTERS(Observer_NotifySlot0C)},
+    {EXE_ROW(fn::shared::fn_696590), "auto_mixed", "function_696590", GAME_REGISTERS(function_696590)},
+    {EXE_ROW(fn::mixed::SingletonBase_Destruct), "auto_mixed", "SingletonBase_Destruct", GAME_MEMBER(SingletonBase_Destruct)},
+    {EXE_ROW(fn::ai::buildingPadOccupant), "auto_mixed", "function_6AC220", GAME_MEMBER(function_6AC220)},
+    {EXE_ROW(fn::other::BSP_ObjectHandle_Resolve), "auto_mixed", "ObjectHandle_Resolve", GAME_MEMBER(ObjectHandle_Resolve)},
+    {EXE_ROW(fn::other::BSP_ObjectHandle_FromObject), "auto_mixed", "ObjectHandle_FromObject", GAME_MEMBER(ObjectHandle_FromObject)},
 };
 extern "C" const x32::Fn k3a_00696350 = GAME_REGISTERS(Observer_NotifySlot0C); extern "C" void k3_00696350(x32::Cpu& c) { k3a_00696350(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006AC220 = GAME_MEMBER(function_6AC220); extern "C" void k3_006AC220(x32::Cpu& c) { k3a_006AC220(c); }   // K3 direct target

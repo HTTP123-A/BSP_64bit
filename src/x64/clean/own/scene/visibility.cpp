@@ -18,12 +18,12 @@ struct SeenGame {                                                         // the
     u8 d[0x1ED4 - 0x1A00]; Ref<void> cameraPlace;
 };
 static_assert(offsetof(SeenGame, cameraPlace) == 0x1ED4);
-SeenGame* theGame() { return global<Ref<SeenGame>>(kGame).get(); }
-bool isSeen(const Box& box) { return call<bool>(kGameSees, theGame(), {&box}); }
+SeenGame* theGame() { return global<Ref<SeenGame>>(::game::exe::var::theGame).get(); }
+bool isSeen(const Box& box) { return call<bool>(::game::exe::fn::scene::gameSees, theGame(), {&box}); }
 void endEntity(Ref<Entity>& entity) {
     if (!entity) return;
     callVirtual(entity.get(), kSetOwner, {0});
-    call(kEndEntity, entity, {2});
+    call(::game::exe::fn::entity::remove, entity, {2});
     entity.address = 0;
 }
 
@@ -63,16 +63,16 @@ void refreshTraffic(CellGrid* self, Ref<FourBlocks>* blocks, const Box* box) {
         cellsOfBox(self, box, &firstX, &lastX, &firstZ, &lastZ);
         for (s32 x = firstX; x <= lastX; ++x)
             for (s32 z = firstZ; z <= lastZ; ++z) {
-                auto* member = call<TrafficMember*>(kTrafficMember, self, {x, z});
+                auto* member = call<TrafficMember*>(::game::exe::fn::scene::trafficMember, self, {x, z});
                 if (!member) continue;
-                member->place.y = callFloat(kWaterHeight, theGame()->world, {member->place.x, member->place.z});
+                member->place.y = callFloat(::game::exe::fn::sea::waveHeight, theGame()->world, {member->place.x, member->place.z});
                 callVirtual(member, kRefresh);
             }
         return;
     }
-    if (!*blocks) setRef(*blocks, call<FourBlocks*>(kTrafficBoxes, allocate(sizeof(FourBlocks)), {box}));
+    if (!*blocks) setRef(*blocks, call<FourBlocks*>(::game::exe::fn::scene::trafficBoxes, allocate(sizeof(FourBlocks)), {box}));
     FourBlocks& four = *blocks->get();
-    for (int i = 0; i < 4; ++i) call(kTrafficCell, self, {&four.inner[i], &four.box[i]});
+    for (int i = 0; i < 4; ++i) call(::game::exe::fn::scene::trafficCell, self, {&four.inner[i], &four.box[i]});
 }
 struct TrafficGroup { u8 a[0x24]; s32 wanted; u8 b[0x70 - 0x28]; Vector<Ref<Entity>> shown; u8 c[0x94 - 0x80]; u8 isShown; };
 static_assert(offsetof(TrafficGroup, isShown) == 0x94 && offsetof(TrafficGroup, shown) == 0x70);
@@ -117,11 +117,11 @@ bool updateSoldier(Soldier* self, const Vec3* at) {
     auto* camera = static_cast<CameraPlace*>(game->cameraPlace.get());
     if (!camera) return self->isShown != 0;
     const float radius = radiusOf(*self);
-    if (!camera->isFresh) call(kRefreshPlace, camera);
+    if (!camera->isFresh) call(::game::exe::fn::entity::refreshWorld, camera);
     const Vec3 way{at->x - camera->at.x, at->y - camera->at.y, at->z - camera->at.z};
-    const float zoom = std::sin(callFloat(kCameraAngle, game->camera));
+    const float zoom = std::sin(callFloat(::game::exe::fn::scene::cameraAngle, game->camera));
     const float distance = std::sqrt(way.x * way.x + way.y * way.y + way.z * way.z) / radius * zoom;
-    const float limit = call<const float*>(kSoldierSettings, 0)[3] + self->extraDistance;
+    const float limit = call<const float*>(::game::exe::fn::scene::soldierSettings, 0)[3] + self->extraDistance;
     const Box box{{at->x - radius, at->y - radius, at->z - radius}, {at->x + radius, at->y + radius, at->z + radius}};
     const bool show = limit > distance && isSeen(box);
     if (show != (self->isShown != 0)) callVirtual(self, show ? kShow : kHide);
@@ -135,7 +135,7 @@ static_assert(offsetof(Unit, firstChild) == 0x48 && offsetof(Unit, parts) == 0x3
 void showUnit(Unit* self, bool show) {
     constexpr s32 kPartOfUnit = 4;                                        // other children decide for themselves
     for (Ref<Part>& part : self->parts)
-        if (part && part->node) call(kNodeVisible, part->node, {show ? 1.0f : 0.0f, 0});
+        if (part && part->node) call(::game::exe::fn::node::setVisibility, part->node, {show ? 1.0f : 0.0f, 0});
     for (Unit* child = self->firstChild.get(); child; child = child->next.get())
         if (callVirtual<bool>(child, kIsKind, {kPartOfUnit})) showUnit(child, show);
 }

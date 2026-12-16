@@ -28,13 +28,13 @@ void enter_A4C030(Cpu& c) {
 atA4C04C:
     push(c, esi);
     push(c, edi);
-    push(c, 0x109DD16u);
+    push(c, game::exe::var::data::data_109DD16);
     push(c, 0x2Cu);
-    enter(c, esp, 0xBFD017u, 0xA4C05Au);
+    enter(c, esp, game::exe::fn::other::fn_BFD017, game::exe::fn::network::BSP_XLiveIpc_Create + 0x2A);
     esi = eax;
     esp += 8;
     if (esi == ebx) goto atA4C0BE;
-    ebp = memory<u32>(0xCE22BCu);
+    ebp = memory<u32>(game::exe::var::import::kernel32_SetLastError);
     edi = 1;
     push(c, ebx);
     memory<u32>(esi) = ebx;
@@ -46,16 +46,16 @@ atA4C04C:
     memory<u32>(esi + 0x1C) = ebx;
     memory<u32>(esi + 0x24) = ebx;
     memory<u32>(esi + 0x28) = edi;
-    enter(c, esp, ebp, 0xA4C08Bu);
+    enter(c, esp, ebp, game::exe::fn::network::BSP_XLiveIpc_Create + 0x5B);
     push(c, ebx);
     push(c, ebx);
     push(c, edi);
     push(c, ebx);
-    enter(c, esp, memory<u32>(0xCE22B8u), 0xA4C095u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_CreateEventA), game::exe::fn::network::BSP_XLiveIpc_Create + 0x65);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esi + 8) = eax;
     if (!zero) goto atA4C0E7;
-    enter(c, esp, memory<u32>(0xCE2258u), 0xA4C0A2u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_GetLastError), game::exe::fn::network::BSP_XLiveIpc_Create + 0x72);
     edi = eax;
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     if (!zero) goto atA4C0D0;
@@ -82,7 +82,7 @@ atA4C0E7:
     push(c, esi);
     push(c, eax);
     push(c, ebx);
-    enter(c, esp, 0xA5DE34u, 0xA4C0EFu);  // XLivePipe_Open
+    enter(c, esp, game::exe::fn::network::BSP_XLivePipe_Open, game::exe::fn::network::BSP_XLiveIpc_Create + 0xBF);  // XLivePipe_Open
     if (s32(eax) < s32(ebx)) goto atA4C1BE;
     ecx = memory<u32>(esi);
     eax = esp + 0x10;
@@ -90,7 +90,7 @@ atA4C0E7:
     push(c, 8);
     push(c, ecx);
     memory<u32>(esi + 0x24) = edi;
-    enter(c, esp, 0xA5DF96u, 0xA4C109u);  // PipeIPC_SendXlivePipeCapacity_00a5df96
+    enter(c, esp, game::exe::fn::network::BSP_PipeIPC_SendXlivePipeCapacity_00a5df96, game::exe::fn::network::BSP_XLiveIpc_Create + 0xD9);  // PipeIPC_SendXlivePipeCapacity_00a5df96
     if (s32(eax) < s32(ebx)) goto atA4C1BE;
     eax = memory<u32>(esp + 0x10);
     eax += 4;
@@ -100,9 +100,9 @@ atA4C0E7:
     memory<u32>(esi + 0x1C) = ebx;
     goto atA4C1BE;
 atA4C12A:
-    push(c, 0x109DD16u);
+    push(c, game::exe::var::data::data_109DD16);
     push(c, eax);
-    enter(c, esp, 0xBFD012u, 0xA4C135u);
+    enter(c, esp, game::exe::fn::other::fn_BFD012, game::exe::fn::network::BSP_XLiveIpc_Create + 0x105);
     esp += 8;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esi + 0x18) = eax;
@@ -115,7 +115,7 @@ atA4C144:
     push(c, edx);
     push(c, 8);
     push(c, eax);
-    enter(c, esp, 0xA5DFCEu, 0xA4C153u);  // PipeIPC_ReceiveXlivePipeCapacity_00a5dfce
+    enter(c, esp, game::exe::fn::network::BSP_PipeIPC_ReceiveXlivePipeCapacity_00a5dfce, game::exe::fn::network::BSP_XLiveIpc_Create + 0x123);  // PipeIPC_ReceiveXlivePipeCapacity_00a5dfce
     edi = eax;
     if (s32(edi) < s32(ebx)) goto atA4C1BE;
     eax = memory<u32>(esp + 0x10);
@@ -126,9 +126,9 @@ atA4C144:
     memory<u32>(esi + 0x10) = ebx;
     goto atA4C1BE;
 atA4C16F:
-    push(c, 0x109DD16u);
+    push(c, game::exe::var::data::data_109DD16);
     push(c, eax);
-    enter(c, esp, 0xBFD012u, 0xA4C17Au);
+    enter(c, esp, game::exe::fn::other::fn_BFD012, game::exe::fn::network::BSP_XLiveIpc_Create + 0x14A);
     esp += 8;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esi + 0xC) = eax;
@@ -137,18 +137,18 @@ atA4C16F:
     goto atA4C1BE;
 atA4C189:
     push(c, ebx);
-    enter(c, esp, ebp, 0xA4C18Cu);
+    enter(c, esp, ebp, game::exe::fn::network::BSP_XLiveIpc_Create + 0x15C);
     push(c, ebx);
     push(c, ebx);
     push(c, esi);
-    push(c, 0xA4C000u);
+    push(c, game::exe::fn::network::BSP_XLiveIpc_ThreadEntry);
     push(c, ebx);
     push(c, ebx);
-    enter(c, esp, memory<u32>(0xCE2238u), 0xA4C19Cu);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_CreateThread), game::exe::fn::network::BSP_XLiveIpc_Create + 0x16C);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esi + 4) = eax;
     if (!zero) goto atA4C1BA;
-    enter(c, esp, 0xA4BC80u, 0xA4C1A8u);  // XLiveIpc_LastError
+    enter(c, esp, game::exe::fn::network::BSP_XLiveIpc_LastError, game::exe::fn::network::BSP_XLiveIpc_Create + 0x178);  // XLiveIpc_LastError
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     if (zero) goto atA4C1BA;
     if (less || zero) goto atA4C1B8;
@@ -162,34 +162,34 @@ atA4C1BE:
     eax = memory<u32>(esi);
     if (eax == ebx) goto atA4C1CC;
     push(c, eax);
-    enter(c, esp, 0xA5DE68u, 0xA4C1CAu);  // XLivePipe_Close
+    enter(c, esp, game::exe::fn::network::BSP_XLivePipe_Close, game::exe::fn::network::BSP_XLiveIpc_Create + 0x19A);  // XLivePipe_Close
     memory<u32>(esi) = ebx;
 atA4C1CC:
     eax = memory<u32>(esi + 8);
     if (eax == ebx) goto atA4C1DD;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE225Cu), 0xA4C1DAu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::closeHandle), game::exe::fn::network::BSP_XLiveIpc_Create + 0x1AA);
     memory<u32>(esi + 8) = ebx;
 atA4C1DD:
     eax = memory<u32>(esi + 0xC);
     if (eax == ebx) goto atA4C1F0;
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0xA4C1EAu);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::network::BSP_XLiveIpc_Create + 0x1BA);  // _free_00bf6989
     esp += 4;
     memory<u32>(esi + 0xC) = ebx;
 atA4C1F0:
     eax = memory<u32>(esi + 0x18);
     if (eax == ebx) goto atA4C203;
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0xA4C1FDu);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::network::BSP_XLiveIpc_Create + 0x1CD);  // _free_00bf6989
     esp += 4;
     memory<u32>(esi + 0x18) = ebx;
 atA4C203:
     push(c, esi);
-    enter(c, esp, 0xBF65ACu, 0xA4C209u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_XLiveIpc_Create + 0x1D9);  // _free
     esp += 4;
     push(c, ebx);
-    enter(c, esp, 0xBFBDBBu, 0xA4C212u);
+    enter(c, esp, game::exe::fn::other::fn_BFBDBB, game::exe::fn::network::BSP_XLiveIpc_Create + 0x1E2);
 atA4C212:
     ebp = memory<u32>(esp + 0x14);
     ebx = esi;
@@ -204,7 +204,7 @@ atA4C212:
 }
 
 x32::Rep rows[] = {
-    {0xA4C030, "auto_network", "XLiveIpc_Create", enter_A4C030},
+    {s32(game::exe::fn::network::BSP_XLiveIpc_Create), "auto_network", "XLiveIpc_Create", enter_A4C030},
 };
 const bool installed = install(rows);
 }  // namespace

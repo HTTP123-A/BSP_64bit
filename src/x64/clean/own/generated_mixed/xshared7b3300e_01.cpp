@@ -146,18 +146,18 @@ BotCondition* function_7B5920(BotCondition* self, u32 arg1) {
 void enter_7B4650(Cpu& c) { enterPrivate(c, 0, [&] { return LandSharedState_DestroyThunk(incoming<LandSharedState*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x7B3300, "auto_mixed", "function_7B3300", GAME_MEMBER(function_7B3300)},
-    {0x7B3310, "auto_mixed", "function_7B3310", GAME_MEMBER(function_7B3310)},
-    {0x7B3360, "auto_mixed", "function_7B3360", GAME_MEMBER(function_7B3360)},
-    {0x7B3450, "auto_mixed", "function_7B3450", GAME_MEMBER(function_7B3450)},
-    {0x7B34B0, "auto_mixed", "Point3PtrArray_AddPoint", GAME_MEMBER(Point3PtrArray_AddPoint)},
-    {0x7B3AA0, "auto_mixed", "function_7B3AA0", GAME_MEMBER(function_7B3AA0)},
-    {0x7B3BB0, "auto_mixed", "function_7B3BB0", GAME_MEMBER(function_7B3BB0)},
-    {0x7B3C90, "auto_mixed", "ObserverLockedLink_Destruct", GAME_MEMBER(ObserverLockedLink_Destruct)},
-    {0x7B4650, "auto_mixed", "LandSharedState_DestroyThunk", enter_7B4650},
-    {0x7B4E90, "auto_mixed", "Vector3_CompassHeading", GAME_MEMBER(Vector3_CompassHeading)},
-    {0x7B5910, "auto_mixed", "Vt00D05840_Destruct", GAME_MEMBER(Vt00D05840_Destruct)},
-    {0x7B5920, "auto_mixed", "function_7B5920", GAME_MEMBER(function_7B5920)},
+    {EXE_ROW(fn::mixed::function_7B3300), "auto_mixed", "function_7B3300", GAME_MEMBER(function_7B3300)},
+    {EXE_ROW(fn::mixed::function_7B3310), "auto_mixed", "function_7B3310", GAME_MEMBER(function_7B3310)},
+    {EXE_ROW(fn::mixed::function_7B3360), "auto_mixed", "function_7B3360", GAME_MEMBER(function_7B3360)},
+    {EXE_ROW(fn::mixed::function_7B3450), "auto_mixed", "function_7B3450", GAME_MEMBER(function_7B3450)},
+    {EXE_ROW(fn::other::BSP_Point3PtrArray_AddPoint), "auto_mixed", "Point3PtrArray_AddPoint", GAME_MEMBER(Point3PtrArray_AddPoint)},
+    {EXE_ROW(fn::mixed::function_7B3AA0), "auto_mixed", "function_7B3AA0", GAME_MEMBER(function_7B3AA0)},
+    {EXE_ROW(fn::mixed::function_7B3BB0), "auto_mixed", "function_7B3BB0", GAME_MEMBER(function_7B3BB0)},
+    {EXE_ROW(fn::mixed::ObserverLockedLink_Destruct), "auto_mixed", "ObserverLockedLink_Destruct", GAME_MEMBER(ObserverLockedLink_Destruct)},
+    {s32(game::exe::fn::other::BSP_LandSharedState_DestroyThunk_007b4650), "auto_mixed", "LandSharedState_DestroyThunk", enter_7B4650},
+    {EXE_ROW(fn::other::BSP_Vector3_CompassHeading), "auto_mixed", "Vector3_CompassHeading", GAME_MEMBER(Vector3_CompassHeading)},
+    {EXE_ROW(fn::mixed::Vt00D05840_Destruct), "auto_mixed", "Vt00D05840_Destruct", GAME_MEMBER(Vt00D05840_Destruct)},
+    {EXE_ROW(fn::mixed::function_7B5920), "auto_mixed", "function_7B5920", GAME_MEMBER(function_7B5920)},
 };
 extern "C" const x32::Fn k3a_007B34B0 = GAME_MEMBER(Point3PtrArray_AddPoint); extern "C" void k3_007B34B0(x32::Cpu& c) { k3a_007B34B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B4E90 = GAME_MEMBER(Vector3_CompassHeading); extern "C" void k3_007B4E90(x32::Cpu& c) { k3a_007B4E90(c); }   // K3 direct target

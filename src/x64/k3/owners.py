@@ -9,7 +9,7 @@
 #   exclude: k3/exclude.txt (addresses a gate logged as K3_BYPASS)
 import os, re, collections
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/'); SUB = os.path.dirname(W)
-ROWS = SUB + '/autotrain_x/clean/obj/t/reg/out_rows.txt'
+ROWS = os.environ.get('K3_ROWS', SUB + '/autotrain_x/clean/obj/t/reg/out_rows.txt')   # the register test's rows of the replace.ini that flies
 GENERIC = ('/clean/replace.cpp', '/clean/count_calls.cpp', '/clean/time_calls.cpp', '/runtime/rt.cpp', '/clean/tests/')
 def load(tree):
     """tree = the C++ tree that is linked (gen_src/dll present). Returns (rows {va: [(switch, on)]}, blocked {va: reason})"""

@@ -44,11 +44,11 @@ void Settings_ApplyAll(Settings* self) {
     auto* object_10 = g_F88974.get();
     s32 value{};
     if (at<s32>(object_10, groups * 32 + 24) == 0) {
-        value = 0xce3a0c;
+        value = game::exe::var::strings::empty;
     }
     else {
         value = at<s32>(object_10, groups * 32 + 28);
-        if (value == 0) value = 0xf88a3c;
+        if (value == 0) value = game::exe::var::data::data_F88A3C;
     }
     exe::NativeString_Assign(&string, value);
     advance(&string, 8)->construct(pointer<char>(kText_Fonts));
@@ -56,7 +56,7 @@ void Settings_ApplyAll(Settings* self) {
     advance(&string, 8)->destroy();
     string.destroy();
     s32 value2 = at<s32>(g_F88974, self->groups * 32 + 4);
-    if (value2 == 0) value2 = 0xf88a3c;
+    if (value2 == 0) value2 = game::exe::var::data::data_F88A3C;
     exe::NativeString_Assign(advance(&string, 8), value2);
     exe::Localization_SetLanguage(g_F8BC4C, advance(&string, 8));
     advance(&string, 8)->destroy();
@@ -159,7 +159,7 @@ void Settings_ApplyAll(Settings* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8D5B50, "auto_mixed", "Settings_ApplyAll", GAME_MEMBER(Settings_ApplyAll)},
+    {EXE_ROW(fn::menu::applySettings), "auto_mixed", "Settings_ApplyAll", GAME_MEMBER(Settings_ApplyAll)},
 };
 const bool installed = install(rows);
 }  // namespace

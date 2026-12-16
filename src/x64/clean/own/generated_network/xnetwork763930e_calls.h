@@ -5,24 +5,24 @@
 #include "xnetwork763930e_types.h"
 
 namespace game::xnetwork763930e {
-constexpr u32 kTable_SessionMessage = 0xD02C68;   // table of functions
-constexpr u32 kTable_SessionMessageA8 = 0xCF64EC;   // table of functions
-constexpr u32 kTable_SessionMessageA9 = 0xCF6500;   // table of functions
-constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
-constexpr u32 kTable_SessionMessage_ = 0xD03590;   // table of functions
-constexpr u32 kTable_SessionMessage__ = 0xD035A4;   // table of functions
-constexpr u32 kText_pge = 0xCF64D8;   // "pge"
-constexpr u32 kText_v = 0xD0357C;   // " ;v"
-inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(0xE188A8);
-inline s32& g_F89A0C = global<s32>(0xF89A0C);
-inline s32& g_F89A10 = global<s32>(0xF89A10);
-inline Ref<Object_6>& g_F89A54 = global<Ref<Object_6>>(0xF89A54);
-inline s32& g_F89A60 = global<s32>(0xF89A60);
-inline Ref<Object_5>& g_F89AA8 = global<Ref<Object_5>>(0xF89AA8);
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_D02C68;   // table of functions
+constexpr u32 kTable_SessionMessageA8 = game::exe::var::rdata::rdata_CF64EC;   // table of functions
+constexpr u32 kTable_SessionMessageA9 = game::exe::var::rdata::rdata_CF6500;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table of functions
+constexpr u32 kTable_SessionMessage_ = game::exe::var::rdata::rdata_D03590;   // table of functions
+constexpr u32 kTable_SessionMessage__ = game::exe::var::rdata::rdata_D035A4;   // table of functions
+constexpr u32 kText_pge = game::exe::var::text::pge;   // "pge"
+constexpr u32 kText_v = game::exe::var::rdata::rdata_D0357C;   // " ;v"
+inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(game::exe::var::theGame);
+inline s32& g_F89A0C = global<s32>(game::exe::var::planes::lowNumbers);
+inline s32& g_F89A10 = global<s32>(game::exe::var::data::endOfFirstUnits);
+inline Ref<Object_6>& g_F89A54 = global<Ref<Object_6>>(game::exe::var::data::firstUnitTable);
+inline s32& g_F89A60 = global<s32>(game::exe::var::planes::highNumbers);
+inline Ref<Object_5>& g_F89AA8 = global<Ref<Object_5>>(game::exe::var::data::secondUnitTable);
 namespace exe {
-inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, 0x428FF0, self, {a1, a2}); }
-inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return call<s32>(0x429070, self, {a1, a2}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(0x4290B0, self, {a1}); }
-inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return call<s32>(0x429120, self, {a1, a2}); }
+inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, game::exe::fn::other::BSP_BitCursor_WriteByteBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429070, game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429120, game::exe::fn::other::BSP_BitCursor_WriteWordBits, self, {a1, a2}); }
 }
 }

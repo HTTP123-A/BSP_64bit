@@ -31,11 +31,11 @@ void Session_SelectListedServer(Session* self, s32 arg1) {
     auto* string = &object_5->field_600;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
 }
 
 x32::Rep rows[] = {
-    {0x7701F0, "auto_network", "Session_SelectListedServer", GAME_MEMBER(Session_SelectListedServer)},
+    {EXE_ROW(fn::network::BSP_Session_SelectListedServer), "auto_network", "Session_SelectListedServer", GAME_MEMBER(Session_SelectListedServer)},
 };
 extern "C" const x32::Fn k3a_007701F0 = GAME_MEMBER(Session_SelectListedServer); extern "C" void k3_007701F0(x32::Cpu& c) { k3a_007701F0(c); }   // K3 direct target
 const bool installed = install(rows);

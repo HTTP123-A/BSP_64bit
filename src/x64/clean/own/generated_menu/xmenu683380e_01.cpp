@@ -263,7 +263,7 @@ FrontEndManager* FrontEndManager_ConstructBase(FrontEndManager* self) {
     self->active = 0;
     local.frontEndManager_0.address = addressOf(self);
     u32 local2[3]{};
-    exe::function_684C40(0xE19898u, local2, &local);
+    exe::function_684C40(game::exe::var::data::managerSet, local2, &local);
     return self;
 }
 
@@ -347,7 +347,7 @@ void MainMenu_Init(MainMenu* self, s32 extra) {
         g_E198B0 = 0;
         g_E08874 = 1;
     }
-    exe::LoadingScreen_ReportProgress(0x3ecccccd);
+    exe::LoadingScreen_ReportProgress(s32(floatBits(0.4f)));
     auto* allocate2 = as<MainMenuScreen>(allocate(1400u));
     Object_26* construct{};
     if (!allocate2) {
@@ -358,7 +358,7 @@ void MainMenu_Init(MainMenu* self, s32 extra) {
     }
     self->field_58.address = addressOf(construct);
     callVirtual(construct, 4);
-    exe::LoadingScreen_ReportProgress(0x3ee66666);
+    exe::LoadingScreen_ReportProgress(s32(floatBits(0.45f)));
     auto* allocate3 = as<MissionTreeScreen>(allocate(52u));
     Object_28* construct2{};
     if (!allocate3) {
@@ -380,7 +380,7 @@ void MainMenu_Init(MainMenu* self, s32 extra) {
     }
     self->field_60.address = addressOf(construct3);
     callVirtual(construct3, 4);
-    exe::LoadingScreen_ReportProgress(0x3f0ccccd);
+    exe::LoadingScreen_ReportProgress(s32(floatBits(0.55f)));
     auto* allocate5 = as<BriefingScreen>(allocate(312u));
     Object_32* construct4{};
     if (!allocate5) {
@@ -391,7 +391,7 @@ void MainMenu_Init(MainMenu* self, s32 extra) {
     }
     self->field_64.address = addressOf(construct4);
     callVirtual(construct4, 4);
-    exe::LoadingScreen_ReportProgress(0x3f4ccccd);
+    exe::LoadingScreen_ReportProgress(s32(floatBits(0.8f)));
     auto* allocate6 = as<CreditsScreen>(allocate(92u));
     Object_34* construct5{};
     if (!allocate6) {
@@ -402,7 +402,7 @@ void MainMenu_Init(MainMenu* self, s32 extra) {
     }
     self->field_68.address = addressOf(construct5);
     callVirtual(construct5, 4);
-    exe::LoadingScreen_ReportProgress(0x3f70a3d7);
+    exe::LoadingScreen_ReportProgress(s32(floatBits(0.94f)));
     auto* allocate7 = as<LeaderboardsScreen>(allocate(364u));
     Object_36* construct6{};
     if (!allocate7) {
@@ -413,7 +413,7 @@ void MainMenu_Init(MainMenu* self, s32 extra) {
     }
     self->field_6C.address = addressOf(construct6);
     callVirtual(construct6, 4);
-    exe::LoadingScreen_ReportProgress(0x3f75c28f);
+    exe::LoadingScreen_ReportProgress(s32(floatBits(0.96f)));
     auto* allocate8 = as<TacticalLibraryScreen>(allocate(1488u));
     Object_38* construct7{};
     if (!allocate8) {
@@ -437,18 +437,18 @@ void enter_685070(Cpu& c) { enterPrivate(c, 0, [&] { return LogoSequence_Advance
 void enter_686380(Cpu& c) { enterPrivate(c, 0, [&] { return MainMenu_Init(incoming<MainMenu*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x683380, "auto_menu", "GuiScroller_AttachScrollBar", GAME_MEMBER(GuiScroller_AttachScrollBar)},
-    {0x6833F0, "auto_menu", "GuiScroller_RecaptureBasePositions", GAME_MEMBER(GuiScroller_RecaptureBasePositions)},
-    {0x6834A0, "auto_menu", "GuiScroller_SetScrollRange", GAME_MEMBER(GuiScroller_SetScrollRange)},
-    {0x683610, "auto_menu", "GuiScroller_Construct", GAME_MEMBER(GuiScroller_Construct)},
-    {0x683680, "auto_menu", "GuiScroller_ScrollTowardStart", GAME_MEMBER(GuiScroller_ScrollTowardStart)},
-    {0x683700, "auto_menu", "GuiScroller_ScrollTowardEnd", GAME_MEMBER(GuiScroller_ScrollTowardEnd)},
-    {0x683790, "auto_menu", "GuiScroller_AttachContent", GAME_MEMBER(GuiScroller_AttachContent)},
-    {0x683A40, "auto_menu", "GuiScroller_BeginThumbDrag", GAME_MEMBER(GuiScroller_BeginThumbDrag)},
-    {0x684600, "auto_menu", "FrontEndManager_ApplyInterfaceRequest", GAME_MEMBER(FrontEndManager_ApplyInterfaceRequest)},
-    {0x684E10, "auto_menu", "FrontEndManager_ConstructBase", GAME_MEMBER(FrontEndManager_ConstructBase)},
-    {0x685070, "auto_menu", "LogoSequence_AdvanceOrFinish", enter_685070},
-    {0x686380, "auto_menu", "MainMenu_Init", enter_686380},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_AttachScrollBar), "auto_menu", "GuiScroller_AttachScrollBar", GAME_MEMBER(GuiScroller_AttachScrollBar)},
+    {EXE_ROW(fn::screen::recaptureScroller), "auto_menu", "GuiScroller_RecaptureBasePositions", GAME_MEMBER(GuiScroller_RecaptureBasePositions)},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_SetScrollRange), "auto_menu", "GuiScroller_SetScrollRange", GAME_MEMBER(GuiScroller_SetScrollRange)},
+    {EXE_ROW(fn::menu::constructScroller), "auto_menu", "GuiScroller_Construct", GAME_MEMBER(GuiScroller_Construct)},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_ScrollTowardStart), "auto_menu", "GuiScroller_ScrollTowardStart", GAME_MEMBER(GuiScroller_ScrollTowardStart)},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_ScrollTowardEnd), "auto_menu", "GuiScroller_ScrollTowardEnd", GAME_MEMBER(GuiScroller_ScrollTowardEnd)},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_AttachContent), "auto_menu", "GuiScroller_AttachContent", GAME_MEMBER(GuiScroller_AttachContent)},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_BeginThumbDrag), "auto_menu", "GuiScroller_BeginThumbDrag", GAME_MEMBER(GuiScroller_BeginThumbDrag)},
+    {EXE_ROW(fn::other::BSP_FrontEndManager_ApplyInterfaceRequest), "auto_menu", "FrontEndManager_ApplyInterfaceRequest", GAME_MEMBER(FrontEndManager_ApplyInterfaceRequest)},
+    {EXE_ROW(fn::menu::managerBase), "auto_menu", "FrontEndManager_ConstructBase", GAME_MEMBER(FrontEndManager_ConstructBase)},
+    {s32(game::exe::fn::logoSequence::advanceOrFinish), "auto_menu", "LogoSequence_AdvanceOrFinish", enter_685070},
+    {s32(game::exe::fn::hud::BSP_MainMenu_Init), "auto_menu", "MainMenu_Init", enter_686380},
 };
 extern "C" const x32::Fn k3a_00683380 = GAME_MEMBER(GuiScroller_AttachScrollBar); extern "C" void k3_00683380(x32::Cpu& c) { k3a_00683380(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006833F0 = GAME_MEMBER(GuiScroller_RecaptureBasePositions); extern "C" void k3_006833F0(x32::Cpu& c) { k3a_006833F0(c); }   // K3 direct target

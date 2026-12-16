@@ -78,8 +78,8 @@ LuaObject* CargoClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x6E9C50, "auto_script", "BulletClasses_ReloadFromLua", GAME_STDCALL(BulletClasses_ReloadFromLua)},
-    {0x6EB4A0, "auto_script", "CargoClass_ReadLuaFields", GAME_MEMBER(CargoClass_ReadLuaFields)},
+    {EXE_ROW(fn::weapons::BSP_BulletClasses_ReloadFromLua), "auto_script", "BulletClasses_ReloadFromLua", GAME_STDCALL(BulletClasses_ReloadFromLua)},
+    {EXE_ROW(fn::script::CargoClass_ReadLuaFields), "auto_script", "CargoClass_ReadLuaFields", GAME_MEMBER(CargoClass_ReadLuaFields)},
 };
 extern "C" const x32::Fn k3a_006E9C50 = GAME_STDCALL(BulletClasses_ReloadFromLua); extern "C" void k3_006E9C50(x32::Cpu& c) { k3a_006E9C50(c); }   // K3 direct target
 const bool installed = install(rows);

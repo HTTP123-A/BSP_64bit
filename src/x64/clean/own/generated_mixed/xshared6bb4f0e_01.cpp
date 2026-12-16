@@ -118,18 +118,18 @@ AirField* function_6D1DA0(AirField* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6BB4F0, "auto_mixed", "ObjectArray58_Destroy", GAME_MEMBER(ObjectArray58_Destroy)},
-    {0x6BC440, "auto_mixed", "airbase_do_launch_slot_write", GAME_MEMBER(airbase_do_launch_slot_write)},
-    {0x6BC470, "auto_mixed", "airbase_do_launch_slot_read", GAME_MEMBER(airbase_do_launch_slot_read)},
-    {0x6BDCE0, "auto_mixed", "airbase_set_orders_write", GAME_MEMBER(airbase_set_orders_write)},
-    {0x6BDD30, "auto_mixed", "airbase_set_orders_read", GAME_MEMBER(airbase_set_orders_read)},
-    {0x6CDD70, "auto_mixed", "FollowObserverMember_Destroy", GAME_MEMBER(FollowObserverMember_Destroy)},
-    {0x6CE8A0, "auto_mixed", "FollowObserverMember_CopyConstruct", GAME_MEMBER(FollowObserverMember_CopyConstruct)},
-    {0x6CEA10, "auto_mixed", "FollowObserverMember_Construct", GAME_MEMBER(FollowObserverMember_Construct)},
-    {0x6CEAD0, "auto_mixed", "SaveWriter_WriteObserverRef", GAME_MEMBER(SaveWriter_WriteObserverRef)},
-    {0x6D1D80, "auto_mixed", "function_6D1D80", GAME_MEMBER(function_6D1D80)},
-    {0x6D1D90, "auto_mixed", "function_6D1D90", GAME_MEMBER(function_6D1D90)},
-    {0x6D1DA0, "auto_mixed", "function_6D1DA0", GAME_MEMBER(function_6D1DA0)},
+    {EXE_ROW(fn::mixed::ObjectArray58_Destroy), "auto_mixed", "ObjectArray58_Destroy", GAME_MEMBER(ObjectArray58_Destroy)},
+    {EXE_ROW(fn::mixed::airbase_do_launch_slot_write), "auto_mixed", "airbase_do_launch_slot_write", GAME_MEMBER(airbase_do_launch_slot_write)},
+    {EXE_ROW(fn::mixed::airbase_do_launch_slot_read), "auto_mixed", "airbase_do_launch_slot_read", GAME_MEMBER(airbase_do_launch_slot_read)},
+    {EXE_ROW(fn::mixed::airbase_set_orders_write), "auto_mixed", "airbase_set_orders_write", GAME_MEMBER(airbase_set_orders_write)},
+    {EXE_ROW(fn::mixed::airbase_set_orders_read), "auto_mixed", "airbase_set_orders_read", GAME_MEMBER(airbase_set_orders_read)},
+    {EXE_ROW(fn::followObserverMember::destroy), "auto_mixed", "FollowObserverMember_Destroy", GAME_MEMBER(FollowObserverMember_Destroy)},
+    {EXE_ROW(fn::other::BSP_FollowObserverMember_CopyConstruct), "auto_mixed", "FollowObserverMember_CopyConstruct", GAME_MEMBER(FollowObserverMember_CopyConstruct)},
+    {EXE_ROW(fn::mixed::FollowObserverMember_Construct), "auto_mixed", "FollowObserverMember_Construct", GAME_MEMBER(FollowObserverMember_Construct)},
+    {EXE_ROW(fn::other::BSP_SaveWriter_WriteObserverRef), "auto_mixed", "SaveWriter_WriteObserverRef", GAME_MEMBER(SaveWriter_WriteObserverRef)},
+    {EXE_ROW(fn::mixed::function_6D1D80), "auto_mixed", "function_6D1D80", GAME_MEMBER(function_6D1D80)},
+    {EXE_ROW(fn::mixed::function_6D1D90), "auto_mixed", "function_6D1D90", GAME_MEMBER(function_6D1D90)},
+    {EXE_ROW(fn::mixed::function_6D1DA0), "auto_mixed", "function_6D1DA0", GAME_MEMBER(function_6D1DA0)},
 };
 extern "C" const x32::Fn k3a_006CDD70 = GAME_MEMBER(FollowObserverMember_Destroy); extern "C" void k3_006CDD70(x32::Cpu& c) { k3a_006CDD70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006CE8A0 = GAME_MEMBER(FollowObserverMember_CopyConstruct); extern "C" void k3_006CE8A0(x32::Cpu& c) { k3a_006CE8A0(c); }   // K3 direct target

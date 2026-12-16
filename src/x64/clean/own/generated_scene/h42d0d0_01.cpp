@@ -24,7 +24,7 @@ Vector3f* Vector3f_TransformDirectionOptionalNormalize(Vector3f* self, const Vec
 }
 
 x32::Rep rows[] = {
-    {0x42D0D0, "auto_scene", "Vector3f_TransformDirectionOptionalNormalize", GAME_REGISTERS(Vector3f_TransformDirectionOptionalNormalize)},
+    {EXE_ROW(fn::entity::intoWorld), "auto_scene", "Vector3f_TransformDirectionOptionalNormalize", GAME_REGISTERS(Vector3f_TransformDirectionOptionalNormalize)},
 };
 extern "C" const x32::Fn k3a_0042D0D0 = GAME_REGISTERS(Vector3f_TransformDirectionOptionalNormalize); extern "C" void k3_0042D0D0(x32::Cpu& c) { k3a_0042D0D0(c); }   // K3 direct target
 const bool installed = install(rows);

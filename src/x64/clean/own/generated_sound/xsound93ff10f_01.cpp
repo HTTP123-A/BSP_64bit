@@ -106,7 +106,7 @@ void SoundOverlay_Draw(s32 value, s32 arg1) {
                 exe::NativeString_Resize(&string2, 1, 1);
                 auto* characters = string2.characters.get();
                 const s32 length2 = string2.length;
-                if (characters) std::memcpy(characters, pointer<void>(0xCE7898u), u32(length2 + 1));
+                if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_CE7898), u32(length2 + 1));
                 const s32 reverseFindHeader = exe::NativeString_ReverseFindHeader(&string, &string2, 0x7fffffff);
                 if (characters) {
                     auto* singleton = exe::SizedStoragePool_GetSingleton(0);
@@ -122,7 +122,7 @@ void SoundOverlay_Draw(s32 value, s32 arg1) {
                 exe::NativeString_Resize(&string3, 1, 1);
                 auto* characters2 = string3.characters.get();
                 const s32 length3 = string3.length;
-                if (characters2) std::memcpy(characters2, pointer<void>(0xCE3A70u), u32(length3 + 1));
+                if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::strings::dot), u32(length3 + 1));
                 const s32 reverseFindHeader2 = exe::NativeString_ReverseFindHeader(&string, &string3, 0x7fffffff);
                 if (characters2) {
                     auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
@@ -153,7 +153,7 @@ void SoundOverlay_Draw(s32 value, s32 arg1) {
                 const float x5 = at<float>(&string2, 16) - camera.bounds;
                 auto* characters3 = string.characters.get();
                 const float x6 = std::sqrt(x_54 * x_54 + x4 * x4 + x5 * x5);
-                if (!string.characters) characters3 = pointer<char>(0xF89B30);
+                if (!string.characters) characters3 = pointer<char>(game::exe::var::data::data_F89B30);
                 const s32 value4 = s32(soundSampleOptions2.field_C);
                 const s32 value5 = s32(1e+02f * soundSampleOptions2.field_4);
                 exe::sprintf(local5, kText_s_d_s_d_d_dm_d, characters3, value5, value3, value4, s32(soundSampleOptions2.field_10), s32(x6), s32(at<float>(&string, 12) * 1e+02f));
@@ -165,14 +165,14 @@ void SoundOverlay_Draw(s32 value, s32 arg1) {
                     local.field_4 = pair->field_4;
                     if (part<s32>(child_02->items_0, 0) == s32(local.soundOverlay_C.address)) {
                         if (!(g_F89B2C & 1)) {
-                            global<u32>(0xF89B2C) |= 1;
+                            global<u32>(game::exe::var::data::data_F89B2C) |= 1;
                             g_F89B2A = 255;
                             g_F89B29 = 0;
                             g_F89B28 = 0;
                             g_F89B2B = 255;
                         }
                         soundSampleOptions.field_44 = addressOf(local5);
-                        soundSampleOptions.field_40 = global<s32>(0xF89B28);
+                        soundSampleOptions.field_40 = global<s32>(game::exe::var::data::data_F89B28);
                         soundSampleOptions.field_3C.field_0 = bitsOf(local.field_4);
                         soundSampleOptions.field_38 = bitsOf(local.field_0);
                         exe::Diagnostic_FormatLargeBuffer(g_E188A8, soundSampleOptions.field_38, soundSampleOptions.field_3C.field_0);
@@ -421,7 +421,7 @@ void SoundOverlay_Draw(s32 value, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x93FF10, "auto_sound", "SoundOverlay_Draw", GAME_MEMBER(SoundOverlay_Draw)},
+    {EXE_ROW(fn::sound::SoundOverlay_Draw), "auto_sound", "SoundOverlay_Draw", GAME_MEMBER(SoundOverlay_Draw)},
 };
 const bool installed = install(rows);
 }  // namespace

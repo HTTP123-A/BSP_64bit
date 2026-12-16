@@ -15,7 +15,7 @@ s32 SceneNameHash_BucketInsensitive(const String* name) {
 }
 
 x32::Rep rows[] = {
-    {0x4689D0, "auto_scene", "SceneNameHash_BucketInsensitive", GAME_STDCALL(SceneNameHash_BucketInsensitive)},
+    {EXE_ROW(fn::scene::SceneNameHash_BucketInsensitive), "auto_scene", "SceneNameHash_BucketInsensitive", GAME_STDCALL(SceneNameHash_BucketInsensitive)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -35,12 +35,12 @@ void MultiGameLobbyScreen_SetEditable(MultiGameLobbyScreen* self, u32 arg1) {
     callVirtual(self->field_94.get(), 24, {0});
     callVirtual(self->field_A8.get(), 24, {0});
     auto* object = &self->field_284;
-    auto* object2 = pointer<Object_11>(0xE1955C);
+    auto* object2 = pointer<Object_11>(game::exe::var::data::data_E1955C);
     do {
         object->field_0 = object2->field_0;
         object2 = advance(object2, 4);
         object = advance(object, 4);
-    } while (s32(addressOf(object2)) < 0xe19594);
+    } while (s32(addressOf(object2)) < s32(game::exe::var::data::data_E19594));
     self->field_2BC = g_E188A8->field_60C;
     self->field_2F8 = self->field_2F0;
     self->field_2FC = self->field_2F4;
@@ -212,16 +212,16 @@ void MultiGameLobby_ApplySettings() {
     const u32 global_E19564 = g_E19564;
     exe::Game_SetGameMode(g_E188A8, global_E19564 <= 3u ? g_E19568 : global_E19564, 0);
     auto* object = &g_E188A8->field_2020;
-    auto* object2 = pointer<Object_16>(0xE1955C);
+    auto* object2 = pointer<Object_16>(game::exe::var::data::data_E1955C);
     do {
         object->field_0 = object2->field_0;
         object2 = advance(object2, 4);
         object = advance(object, 4);
-    } while (s32(addressOf(object2)) < 0xe19594);
-    exe::Session_BroadcastMultiSettings(&g_E188A8->session, 0xE1955Cu);
+    } while (s32(addressOf(object2)) < s32(game::exe::var::data::data_E19594));
+    exe::Session_BroadcastMultiSettings(&g_E188A8->session, game::exe::var::data::data_E1955C);
     exe::Session_BroadcastSceneIndex(&g_E188A8->session);
     auto* game2 = g_E188A8.get();
-    if (game2->mission) exe::Session_BroadcastSubScene(&game2->session, 0xE195C4u, game2->mission->field_1098);
+    if (game2->mission) exe::Session_BroadcastSubScene(&game2->session, game::exe::var::data::data_E195C4, game2->mission->field_1098);
 }
 
 // 5D63A0
@@ -357,18 +357,18 @@ void MultiGameLobbyScreen_BuildMapPreview(MultiGameLobbyScreen* self) {
 void enter_5D57F0(Cpu& c) { enterPrivate(c, 0, [&] { return PromptResult_AcceptSlotSwap(incoming<PromptResult*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5D57F0, "auto_network", "PromptResult_AcceptSlotSwap", enter_5D57F0},
-    {0x5D5870, "auto_network", "MultiGameLobbyScreen_SetEditable", GAME_MEMBER(MultiGameLobbyScreen_SetEditable)},
-    {0x5D5930, "auto_network", "MultiGameLobbyScreen_FindSettingRow", GAME_MEMBER(MultiGameLobbyScreen_FindSettingRow)},
-    {0x5D5D50, "auto_network", "MultiGameLobbyScreen_OnActivate", GAME_MEMBER(MultiGameLobbyScreen_OnActivate)},
-    {0x5D6060, "auto_network", "MultiGameLobbyScreen_OnFocus", GAME_MEMBER(MultiGameLobbyScreen_OnFocus)},
-    {0x5D62B0, "auto_network", "MultiGameLobby_ApplySettings", GAME_STDCALL(MultiGameLobby_ApplySettings)},
-    {0x5D63A0, "auto_network", "MultiGameLobby_SelectedPlayerSlot", GAME_MEMBER(MultiGameLobby_SelectedPlayerSlot)},
-    {0x5D67E0, "auto_network", "MultiGameLobby_SetFocus", GAME_MEMBER(MultiGameLobby_SetFocus)},
-    {0x5D6BA0, "auto_network", "MultiGameLobby_SlotsMeetContentMasks", GAME_MEMBER(MultiGameLobby_SlotsMeetContentMasks)},
-    {0x5D6C10, "auto_network", "MultiGameLobbyScreen_RefreshMapAvailabilityIcon", GAME_MEMBER(MultiGameLobbyScreen_RefreshMapAvailabilityIcon)},
-    {0x5D6CD0, "auto_network", "Session_DismissLoadPrompt", GAME_MEMBER(Session_DismissLoadPrompt)},
-    {0x5D6E30, "auto_network", "MultiGameLobbyScreen_BuildMapPreview", GAME_MEMBER(MultiGameLobbyScreen_BuildMapPreview)},
+    {s32(game::exe::fn::other::BSP_PromptResult_AcceptSlotSwap), "auto_network", "PromptResult_AcceptSlotSwap", enter_5D57F0},
+    {EXE_ROW(fn::network::BSP_MultiGameLobbyScreen_SetEditable), "auto_network", "MultiGameLobbyScreen_SetEditable", GAME_MEMBER(MultiGameLobbyScreen_SetEditable)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobbyScreen_FindSettingRow), "auto_network", "MultiGameLobbyScreen_FindSettingRow", GAME_MEMBER(MultiGameLobbyScreen_FindSettingRow)},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_OnActivate), "auto_network", "MultiGameLobbyScreen_OnActivate", GAME_MEMBER(MultiGameLobbyScreen_OnActivate)},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_OnFocus), "auto_network", "MultiGameLobbyScreen_OnFocus", GAME_MEMBER(MultiGameLobbyScreen_OnFocus)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_ApplySettings), "auto_network", "MultiGameLobby_ApplySettings", GAME_STDCALL(MultiGameLobby_ApplySettings)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_SelectedPlayerSlot), "auto_network", "MultiGameLobby_SelectedPlayerSlot", GAME_MEMBER(MultiGameLobby_SelectedPlayerSlot)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_SetFocus), "auto_network", "MultiGameLobby_SetFocus", GAME_MEMBER(MultiGameLobby_SetFocus)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_SlotsMeetContentMasks), "auto_network", "MultiGameLobby_SlotsMeetContentMasks", GAME_MEMBER(MultiGameLobby_SlotsMeetContentMasks)},
+    {EXE_ROW(fn::hud::BSP_MultiGameLobbyScreen_RefreshMapAvailabilityI), "auto_network", "MultiGameLobbyScreen_RefreshMapAvailabilityIcon", GAME_MEMBER(MultiGameLobbyScreen_RefreshMapAvailabilityIcon)},
+    {EXE_ROW(fn::network::BSP_Session_DismissLoadPrompt), "auto_network", "Session_DismissLoadPrompt", GAME_MEMBER(Session_DismissLoadPrompt)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobbyScreen_BuildMapPreview), "auto_network", "MultiGameLobbyScreen_BuildMapPreview", GAME_MEMBER(MultiGameLobbyScreen_BuildMapPreview)},
 };
 extern "C" const x32::Fn k3a_005D5870 = GAME_MEMBER(MultiGameLobbyScreen_SetEditable); extern "C" void k3_005D5870(x32::Cpu& c) { k3a_005D5870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D62B0 = GAME_STDCALL(MultiGameLobby_ApplySettings); extern "C" void k3_005D62B0(x32::Cpu& c) { k3a_005D62B0(c); }   // K3 direct target

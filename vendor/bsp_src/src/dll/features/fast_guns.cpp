@@ -47,10 +47,10 @@ void Install() {
     if (!want && !nodes) return;
     fg::g.tab = fg::g_tab;
     fg::g.skipValid = IniInt("fast_guns", "skip_valid", 1) != 0;
-    const bool nodeHooks = Hooked(0xB6DB10) && Hooked(0xB6DB70) && Hooked(0xB6DA30) && Hooked(0xB6E870);
+    const bool nodeHooks = Hooked(::game::exe::fn::cameraInput::setLocalMatrix) && Hooked(::game::exe::fn::node::refreshWorld) && Hooked(::game::exe::fn::scene::forgetWorldPlace) && Hooked(::game::exe::fn::scene::setNodeWorldPlace);
     static const uint8_t kGroup[7] = {0x83, 0xA1, 0x38, 0x01, 0x00, 0x00, 0xC3};   // B6DBC0 / B6DBE0 are inlined: must be the original
     const bool plain = !memcmp(reinterpret_cast<const void*>(fg::X_GROUP_INVALIDATE), kGroup, 7) && !memcmp(reinterpret_cast<const void*>(fg::X_NODE_NOTIFY), kGroup, 6);
-    const bool gunHooks = Hooked(0x85A270) && Hooked(0x72B2D0) && Hooked(0x43FF40) && Hooked(0x859550);
+    const bool gunHooks = Hooked(::game::exe::fn::weapons::BSP_TurningGun_Update) && Hooked(::game::exe::fn::gun::updateRecoil) && Hooked(::game::exe::fn::gun::syncAnimation) && Hooked(::game::exe::fn::turningGun::turnModel);
     if (nodeHooks && plain) {
         bsp_fast_nodes = nodes;
         if (gunHooks) bsp_fast_guns = want;

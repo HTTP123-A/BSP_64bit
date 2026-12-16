@@ -347,7 +347,7 @@ s32 HudFormationScreen_Register(HudFormationScreen* self, s32 extra) {
 void enter_538F80(Cpu& c) { enterPrivate(c, 0, [&] { return HudFormationScreen_Register(incoming<HudFormationScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x538F80, "auto_ai", "HudFormationScreen_Register", enter_538F80},
+    {s32(game::exe::fn::ai::BSP_HudFormationScreen_Register), "auto_ai", "HudFormationScreen_Register", enter_538F80},
 };
 const bool installed = install(rows);
 }  // namespace

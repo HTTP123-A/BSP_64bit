@@ -36,7 +36,7 @@ void NativeVector14_Resize(GunBarrelTable* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x72B6D0, "auto_weapons", "NativeVector14_Resize", GAME_MEMBER(NativeVector14_Resize)},
+    {EXE_ROW(fn::gun::resizeModes), "auto_weapons", "NativeVector14_Resize", GAME_MEMBER(NativeVector14_Resize)},
 };
 extern "C" const x32::Fn k3a_0072B6D0 = GAME_MEMBER(NativeVector14_Resize); extern "C" void k3_0072B6D0(x32::Cpu& c) { k3a_0072B6D0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -343,7 +343,7 @@ Object_17* NativeShaderConstantRecord_DefaultConstruct_Provisional(Object_17* se
     string->characters.address = 0;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     self->field_1C = 55;
     return self;
 }
@@ -391,18 +391,18 @@ void RendererWorkerRecord_StopAndClose(RendererWorkerRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB57680, "auto_render", "ShaderConstantRow_Copy", GAME_MEMBER(ShaderConstantRow_Copy)},
-    {0xB576F0, "auto_render", "ShaderConstantRows_Reserve", GAME_MEMBER(ShaderConstantRows_Reserve)},
-    {0xB57800, "auto_render", "ShaderStateDefinitionArray_Reserve", GAME_MEMBER(ShaderStateDefinitionArray_Reserve)},
-    {0xB579B0, "auto_render", "ShaderDescriptor_ReadRenderStates", GAME_STDCALL(ShaderDescriptor_ReadRenderStates)},
-    {0xB57B50, "auto_render", "ShaderStateDefinitions_ReadSampler", GAME_MEMBER(ShaderStateDefinitions_ReadSampler)},
-    {0xB58050, "auto_render", "ShaderStateDefinitionArray_Append", GAME_MEMBER(ShaderStateDefinitionArray_Append)},
-    {0xB58200, "auto_render", "ShaderStateDefinitions_Register", GAME_MEMBER(ShaderStateDefinitions_Register)},
-    {0xB58320, "auto_render", "ShaderStateDefinitions_Destroy", GAME_MEMBER(ShaderStateDefinitions_Destroy)},
-    {0xB5B960, "auto_render", "ShaderConstants_FindByName", GAME_MEMBER(ShaderConstants_FindByName)},
-    {0xB5BB40, "auto_render", "NativeShaderConstantRecord_DefaultConstruct_Provisional", GAME_MEMBER(NativeShaderConstantRecord_DefaultConstruct_Provisional)},
-    {0xB5BC60, "auto_render", "NativeShaderConstantRecord_ConstructValues_Provisional", GAME_MEMBER(NativeShaderConstantRecord_ConstructValues_Provisional)},
-    {0xB5E050, "auto_render", "RendererWorkerRecord_StopAndClose", GAME_MEMBER(RendererWorkerRecord_StopAndClose)},
+    {EXE_ROW(fn::render::BSP_ShaderConstantRow_Copy), "auto_render", "ShaderConstantRow_Copy", GAME_MEMBER(ShaderConstantRow_Copy)},
+    {EXE_ROW(fn::render::BSP_ShaderConstantRows_Reserve), "auto_render", "ShaderConstantRows_Reserve", GAME_MEMBER(ShaderConstantRows_Reserve)},
+    {EXE_ROW(fn::render::BSP_ShaderStateDefinitionArray_Reserve), "auto_render", "ShaderStateDefinitionArray_Reserve", GAME_MEMBER(ShaderStateDefinitionArray_Reserve)},
+    {EXE_ROW(fn::render::BSP_ShaderDescriptor_ReadRenderStates), "auto_render", "ShaderDescriptor_ReadRenderStates", GAME_STDCALL(ShaderDescriptor_ReadRenderStates)},
+    {EXE_ROW(fn::render::BSP_ShaderStateDefinitions_ReadSampler), "auto_render", "ShaderStateDefinitions_ReadSampler", GAME_MEMBER(ShaderStateDefinitions_ReadSampler)},
+    {EXE_ROW(fn::render::BSP_ShaderStateDefinitionArray_Append), "auto_render", "ShaderStateDefinitionArray_Append", GAME_MEMBER(ShaderStateDefinitionArray_Append)},
+    {EXE_ROW(fn::render::BSP_ShaderStateDefinitions_Register), "auto_render", "ShaderStateDefinitions_Register", GAME_MEMBER(ShaderStateDefinitions_Register)},
+    {EXE_ROW(fn::render::ShaderStateDefinitions_Destroy), "auto_render", "ShaderStateDefinitions_Destroy", GAME_MEMBER(ShaderStateDefinitions_Destroy)},
+    {EXE_ROW(fn::render::BSP_ShaderConstants_FindByName), "auto_render", "ShaderConstants_FindByName", GAME_MEMBER(ShaderConstants_FindByName)},
+    {EXE_ROW(fn::render::BSP_NativeShaderConstantRecord_DefaultConstruct), "auto_render", "NativeShaderConstantRecord_DefaultConstruct_Provisional", GAME_MEMBER(NativeShaderConstantRecord_DefaultConstruct_Provisional)},
+    {EXE_ROW(fn::render::BSP_NativeShaderConstantRecord_ConstructValues_P), "auto_render", "NativeShaderConstantRecord_ConstructValues_Provisional", GAME_MEMBER(NativeShaderConstantRecord_ConstructValues_Provisional)},
+    {EXE_ROW(fn::render::BSP_RendererWorkerRecord_StopAndClose), "auto_render", "RendererWorkerRecord_StopAndClose", GAME_MEMBER(RendererWorkerRecord_StopAndClose)},
 };
 extern "C" const x32::Fn k3a_00B57680 = GAME_MEMBER(ShaderConstantRow_Copy); extern "C" void k3_00B57680(x32::Cpu& c) { k3a_00B57680(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B576F0 = GAME_MEMBER(ShaderConstantRows_Reserve); extern "C" void k3_00B576F0(x32::Cpu& c) { k3a_00B576F0(c); }   // K3 direct target

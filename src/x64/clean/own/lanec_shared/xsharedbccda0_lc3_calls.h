@@ -6,6 +6,6 @@
 namespace game::xsharedbccda0_lc3 {
 
 namespace exe {
-inline s32 malloc(Word a1) { return call<s32>(0xBF9F1A, 0, {a1}); }
+inline s32 malloc(Word a1) { return call<s32>(game::exe::fn::shared::malloc, 0, {a1}); }
 }
 }

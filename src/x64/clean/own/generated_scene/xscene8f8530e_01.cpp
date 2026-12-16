@@ -54,8 +54,8 @@ Object_6* function_8F9AC0(Object_5* self, Object_5* object, Object_6* object2, u
 }
 
 x32::Rep rows[] = {
-    {0x8F8530, "auto_scene", "SpawnRefFrame_ConstructFromEntity", GAME_MEMBER(SpawnRefFrame_ConstructFromEntity)},
-    {0x8F9AC0, "auto_scene", "function_8F9AC0", GAME_REGISTERS(function_8F9AC0)},
+    {EXE_ROW(fn::spawnRefFrame::constructFromEntity), "auto_scene", "SpawnRefFrame_ConstructFromEntity", GAME_MEMBER(SpawnRefFrame_ConstructFromEntity)},
+    {EXE_ROW(fn::scene::fn_8F9AC0), "auto_scene", "function_8F9AC0", GAME_REGISTERS(function_8F9AC0)},
 };
 extern "C" const x32::Fn k3a_008F8530 = GAME_MEMBER(SpawnRefFrame_ConstructFromEntity); extern "C" void k3_008F8530(x32::Cpu& c) { k3a_008F8530(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F9AC0 = GAME_REGISTERS(function_8F9AC0); extern "C" void k3_008F9AC0(x32::Cpu& c) { k3a_008F9AC0(c); }   // K3 direct target

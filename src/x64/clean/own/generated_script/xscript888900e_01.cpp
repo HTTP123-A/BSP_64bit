@@ -70,11 +70,11 @@ bool lua_object_is_kind2_entity(LuaObject* self) {
 }
 
 x32::Rep rows[] = {
-    {0x888960, "auto_script", "lua_object_ptr_field_888960", GAME_MEMBER(lua_object_ptr_field_888960)},
-    {0x8889C0, "auto_script", "LuaValue_IsEntityHandle", GAME_MEMBER(LuaValue_IsEntityHandle)},
-    {0x888AA0, "auto_script", "ObjectHandle_FromLuaTable", GAME_MEMBER(ObjectHandle_FromLuaTable)},
-    {0x888BE0, "auto_script", "lua_object_ptr_field_888BE0", GAME_MEMBER(lua_object_ptr_field_888BE0)},
-    {0x888C40, "auto_script", "lua_object_is_kind2_entity", GAME_MEMBER(lua_object_is_kind2_entity)},
+    {EXE_ROW(fn::script::lua_object_ptr_field_888960), "auto_script", "lua_object_ptr_field_888960", GAME_MEMBER(lua_object_ptr_field_888960)},
+    {EXE_ROW(fn::script::BSP_LuaValue_IsEntityHandle), "auto_script", "LuaValue_IsEntityHandle", GAME_MEMBER(LuaValue_IsEntityHandle)},
+    {EXE_ROW(fn::script::BSP_ObjectHandle_FromLuaTable), "auto_script", "ObjectHandle_FromLuaTable", GAME_MEMBER(ObjectHandle_FromLuaTable)},
+    {EXE_ROW(fn::script::lua_object_ptr_field_888BE0), "auto_script", "lua_object_ptr_field_888BE0", GAME_MEMBER(lua_object_ptr_field_888BE0)},
+    {EXE_ROW(fn::script::lua_object_is_kind2_entity_00888c40), "auto_script", "lua_object_is_kind2_entity", GAME_MEMBER(lua_object_is_kind2_entity)},
 };
 extern "C" const x32::Fn k3a_008889C0 = GAME_MEMBER(LuaValue_IsEntityHandle); extern "C" void k3_008889C0(x32::Cpu& c) { k3a_008889C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00888AA0 = GAME_MEMBER(ObjectHandle_FromLuaTable); extern "C" void k3_00888AA0(x32::Cpu& c) { k3a_00888AA0(c); }   // K3 direct target

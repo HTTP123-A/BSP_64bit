@@ -65,7 +65,7 @@ u32 PlaneDebris_Tick(PlaneDebrisSpawner* self, float x1) {
         const s32 value_40 = local.field_40;
         exe::function_495D40(object2, value4, value_0, value_42, value_8, value_C, value_10, value_14, value_18, value_1C, value_20, value_24, value_28, value_2C, value_30, value_34, value_38, value_3C, value_40, 0, 0, 0, 0);
         auto* result = exe::function_47BE80(object2, value2);
-        const s32 pickBySeed = exe::WeightedIndex_PickBySeed(&vector3f.planeDebrisSpawner_10->field_D, 0xE1877Cu);
+        const s32 pickBySeed = exe::WeightedIndex_PickBySeed(&vector3f.planeDebrisSpawner_10->field_D, game::exe::var::data::data_E1877C);
         result->field_50 = pickBySeed;
         s32 value5 = value - 1;
         if (pickBySeed >= 0) {
@@ -470,7 +470,7 @@ u32 PlaneDebris_Tick(PlaneDebrisSpawner* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x49B1F0, "lanec_effects", "PlaneDebris_Tick", GAME_MEMBER(PlaneDebris_Tick)},
+    {EXE_ROW(fn::effects::PlaneDebris_Tick), "lanec_effects", "PlaneDebris_Tick", GAME_MEMBER(PlaneDebris_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

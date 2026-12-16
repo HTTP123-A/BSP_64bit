@@ -54,7 +54,7 @@ void SceneRecord_ScatterClouds(SceneRecord* self) {
                     value2 = 0;
                 }
                 else {
-                    x4 = at<float>(0xE081DC, value3 * 24);
+                    x4 = at<float>(game::exe::var::data::data_E081DC, value3 * 24);
                     object3 = pointer<Object_6>(new_ + 8);
                     value2 = 0;
                     do {
@@ -75,7 +75,7 @@ void SceneRecord_ScatterClouds(SceneRecord* self) {
             at<float>(object4, i * 12 + -4) = uniformFloatRange4;
             value4 = value3 * 12;
             at<float>(object4, i * 12) = uniformFloatRange;
-            new_2[i] = at<float>(0xE081DC, value4 * 2);
+            new_2[i] = at<float>(game::exe::var::data::data_E081DC, value4 * 2);
             exe::Random_UniformFloatRange(1, -0x3FB6F025, 0x40490fdb);
             entityByName = exe::SceneDatabase_CreateEntityByName(g_E18680, i, value4 * 2 + kText_CloudSmall, kText_Cloud, 0);
             local.field_4 = 0.0f;
@@ -472,18 +472,18 @@ void SceneRecord_ApplyPostEffectProperties(SceneRecord* self, s32 extra) {
 }
 
 x32::Rep rows[] = {
-    {0x4BA870, "auto_effects", "SceneRecord_ScatterClouds", GAME_MEMBER(SceneRecord_ScatterClouds)},
-    {0x4BCA50, "auto_effects", "Game_GetEffectiveGameMode", GAME_MEMBER(Game_GetEffectiveGameMode)},
-    {0x4C9550, "auto_effects", "LiveEffectReferences_Resize", GAME_MEMBER(LiveEffectReferences_Resize)},
-    {0x4CAF50, "auto_effects", "EffectHandleVector_PushBack", GAME_MEMBER(EffectHandleVector_PushBack)},
-    {0x4CB160, "auto_effects", "EffectHandleVector_Resize", GAME_MEMBER(EffectHandleVector_Resize)},
-    {0x4CF700, "auto_effects", "EffectManager_Construct", GAME_MEMBER(EffectManager_Construct)},
-    {0x4DC410, "auto_effects", "ParticleRecordArray_Resize", GAME_MEMBER(ParticleRecordArray_Resize)},
-    {0x4DDA40, "auto_effects", "ParticleRecordContainer_ReleaseAll", GAME_MEMBER(ParticleRecordContainer_ReleaseAll)},
-    {0x4DDB40, "auto_effects", "ParticleRecordContainer_ReleaseSink", GAME_STDCALL(ParticleRecordContainer_ReleaseSink)},
-    {0x4DE290, "auto_effects", "ParticleRecordContainer_Destroy", GAME_MEMBER(ParticleRecordContainer_Destroy)},
-    {0x4E7220, "auto_effects", "SceneRecord_LoadCloudAreas", GAME_REGISTERS(SceneRecord_LoadCloudAreas)},
-    {0x4E8510, "auto_effects", "SceneRecord_ApplyPostEffectProperties", GAME_REGISTERS(SceneRecord_ApplyPostEffectProperties)},
+    {EXE_ROW(fn::ocean::BSP_SceneRecord_ScatterClouds), "auto_effects", "SceneRecord_ScatterClouds", GAME_MEMBER(SceneRecord_ScatterClouds)},
+    {EXE_ROW(fn::session::gameMode), "auto_effects", "Game_GetEffectiveGameMode", GAME_MEMBER(Game_GetEffectiveGameMode)},
+    {EXE_ROW(fn::other::BSP_LiveEffectReferences_Resize), "auto_effects", "LiveEffectReferences_Resize", GAME_MEMBER(LiveEffectReferences_Resize)},
+    {EXE_ROW(fn::other::BSP_EffectHandleVector_PushBack), "auto_effects", "EffectHandleVector_PushBack", GAME_MEMBER(EffectHandleVector_PushBack)},
+    {EXE_ROW(fn::other::BSP_EffectHandleVector_Resize), "auto_effects", "EffectHandleVector_Resize", GAME_MEMBER(EffectHandleVector_Resize)},
+    {EXE_ROW(fn::effects::EffectManager_Construct), "auto_effects", "EffectManager_Construct", GAME_MEMBER(EffectManager_Construct)},
+    {EXE_ROW(fn::effects::BSP_ParticleRecordArray_Resize), "auto_effects", "ParticleRecordArray_Resize", GAME_MEMBER(ParticleRecordArray_Resize)},
+    {EXE_ROW(fn::effects::BSP_ParticleRecordContainer_ReleaseAll), "auto_effects", "ParticleRecordContainer_ReleaseAll", GAME_MEMBER(ParticleRecordContainer_ReleaseAll)},
+    {EXE_ROW(fn::effects::ParticleRecordContainer_ReleaseSink), "auto_effects", "ParticleRecordContainer_ReleaseSink", GAME_STDCALL(ParticleRecordContainer_ReleaseSink)},
+    {EXE_ROW(fn::effects::BSP_ParticleRecordContainer_Destroy), "auto_effects", "ParticleRecordContainer_Destroy", GAME_MEMBER(ParticleRecordContainer_Destroy)},
+    {EXE_ROW(fn::ocean::BSP_SceneRecord_LoadCloudAreas), "auto_effects", "SceneRecord_LoadCloudAreas", GAME_REGISTERS(SceneRecord_LoadCloudAreas)},
+    {EXE_ROW(fn::other::BSP_SceneRecord_ApplyPostEffectProperties), "auto_effects", "SceneRecord_ApplyPostEffectProperties", GAME_REGISTERS(SceneRecord_ApplyPostEffectProperties)},
 };
 extern "C" const x32::Fn k3a_004BA870 = GAME_MEMBER(SceneRecord_ScatterClouds); extern "C" void k3_004BA870(x32::Cpu& c) { k3a_004BA870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C9550 = GAME_MEMBER(LiveEffectReferences_Resize); extern "C" void k3_004C9550(x32::Cpu& c) { k3a_004C9550(c); }   // K3 direct target

@@ -10,7 +10,7 @@ void Static_DestroyLuaRegion() {
 }
 
 x32::Rep rows[] = {
-    {0xCE0D60, "lanec_script", "Static_DestroyLuaRegion", GAME_STDCALL(Static_DestroyLuaRegion)},
+    {EXE_ROW(fn::script::BSP_Static_DestroyLuaRegion), "lanec_script", "Static_DestroyLuaRegion", GAME_STDCALL(Static_DestroyLuaRegion)},
 };
 const bool installed = install(rows);
 }  // namespace

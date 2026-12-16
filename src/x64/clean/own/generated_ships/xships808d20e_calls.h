@@ -5,13 +5,13 @@
 #include "xships808d20e_types.h"
 
 namespace game::xships808d20e {
-constexpr u32 kFunction_SensorTableRow_Destruct = 0x808230;
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-inline s32& g_F874E4 = global<s32>(0xF874E4);
+constexpr u32 kFunction_SensorTableRow_Destruct = game::exe::fn::other::BSP_SensorTableRow_Destruct_00808230;
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+inline s32& g_F874E4 = global<s32>(game::exe::var::data::data_F874E4);
 namespace exe {
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF7C6E, 0, {a1, a2, a3, a4}); }
-inline s32 TMPL_RefPtrArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00808C20, 0x808C20, self, {a1}); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
+inline s32 TMPL_RefPtrArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00808C20, game::exe::fn::other::TMPL_RefPtrArray_Resize_00808C20, self, {a1}); }
 }
 }

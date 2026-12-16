@@ -15,15 +15,13 @@
 #include <cstdio>
 #include <iterator>
 #include <mutex>
+#include "../exe/addresses.h"
 
+namespace fx { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace fx::water_rounds {
 namespace {
 using namespace game;
-constexpr u32 kGame = 0xE188A8, kGameWorld = 0x19F0;                      // [[E188A8] + 19F0h] = the GameWorld that 0x78CF20 asks
-constexpr u32 kWaveHeight = 0x78CF20;                                     // thiscall (world, x, z) -> st0: wave height * coverage, as the shell hit test asks it
-constexpr u32 kAppendPoint = 0xAF22B0;                                    // fastcall (line, point) + stack time, ret 4: what 0xAF2630 calls
-constexpr u32 kSpawnEffect = 0x84B6F0;                                    // fastcall (place of the description's pointer, where) + stack along
-constexpr u32 kEffectKinds = 0x4C1650, kEffectKind = 0x8700E0;            // the library; thiscall (library, out, number, isSure): the caller becomes a user
+constexpr u32 kGameWorld = 0x19F0; // [[E188A8] + 19F0h] = the GameWorld that 0x78CF20 asks
 
 // ---- the trace line (NativeTraceline, a ribbon model): layout read from 0xAF22B0
 struct TracePoint { float x, y, z, width, time; };
@@ -39,10 +37,10 @@ struct TraceLine {
 static_assert(offsetof(TraceLine, look) == 0x184 && offsetof(TraceLine, count) == 0x190 && offsetof(TraceLine, frozen) == 0x194);
 
 float seaHeight(float x, float z) {
-    const u32 game = global<u32>(kGame);
+    const u32 game = global<u32>(exe::var::theGame);
     const u32 world = game ? x32::m32(game + kGameWorld) : 0;
     if (!world) return 0.0f;                                              // menu, loading: sea level
-    const float h = callFloat(kWaveHeight, world, {x, z});
+    const float h = callFloat(exe::fn::sea::waveHeight, world, {x, z});
     return std::isfinite(h) && std::fabs(h) < 30.0f ? h : 0.0f;
 }
 
@@ -93,7 +91,7 @@ void setPoint(TraceLine* line, const Vec3* at, float time) {
                         const float k = std::clamp(above / (above - below), 0.0f, 1.0f);
                         const Vec3 from{last.x, last.y, last.z};
                         const Vec3 cut{last.x + (at->x - last.x) * k, seaLast + (seaAt - seaLast) * k, last.z + (at->z - last.z) * k};
-                        callRegisters(kAppendPoint, line, &cut, {time});
+                        callRegisters(exe::fn::fx::appendPoint, line, &cut, {time});
                         line->frozen = 1;
                         noteCut(cut, from, *at);
                         return;
@@ -102,7 +100,7 @@ void setPoint(TraceLine* line, const Vec3* at, float time) {
             }
         }
     }
-    callRegisters(kAppendPoint, line, at, {time});
+    callRegisters(exe::fn::fx::appendPoint, line, at, {time});
 }
 
 // 0x6E65F0 Projectile_ApplyWaterDrag (thiscall bullet, float seconds; ret 4). The exe: v -= v * seconds (time constant 1 s, a 20 mm round runs ~560 m).
@@ -142,12 +140,12 @@ void spawnBubbles() {
     if (now < notBefore) return;
     if (now - second > std::chrono::seconds(1)) { second = now; inSecond = 0; }
     Counted<CountedObject> kind{};
-    call(kEffectKind, call(kEffectKinds, 0), {&kind, bubbleEffect(), 0u});
+    call(exe::fn::effects::effectById, call(exe::fn::effects::effectKinds, 0), {&kind, bubbleEffect(), 0u});
     if (!kind) { notBefore = now + std::chrono::seconds(10); return; }   // not loaded in this mission (the table is gone after loading): ask again later
     for (int i = 0; i < n && inSecond < kBubblesPerSecond; ++i, ++inSecond) {
         const Cut& cut = todo[i];
         const Vec3 place{cut.place.x + cut.along.x * kBubbleDepth, cut.place.y + cut.along.y * kBubbleDepth, cut.place.z + cut.along.z * kBubbleDepth};
-        callRegisters(kSpawnEffect, &kind, &place, {&cut.along});
+        callRegisters(exe::fn::shot::endEffect, &kind, &place, {&cut.along});
     }
     kind.set(nullptr);                                                    // the library keeps its own user
 }
@@ -159,7 +157,7 @@ void showImpact(s32 surface, const u8* cls, s32 movement, const Vec3* place, con
         else if (movement == 2) field = 0x34;
     } else if (surface == 2) field = 0x24;
     else if (surface == 4) field = 0x3C;
-    if (field) callRegisters(kSpawnEffect, addressOf(cls) + field, place, {along});
+    if (field) callRegisters(exe::fn::shot::endEffect, addressOf(cls) + field, place, {along});
     if (surface == 2) spawnBubbles();
 }
 

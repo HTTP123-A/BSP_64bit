@@ -88,7 +88,7 @@ WeakOwnerMutex* WeakOwnerMutex_Delete(WeakOwnerMutex* self, u32 arg1) {
 // 925470
 WeakOwner* WeakHandle_Delete(WeakOwner* self, u32 arg1) {
     exe::RefCounted_DestroyBase(self);
-    if (arg1 & 1) exe::WeakHandlePool_ReturnSlot(0x109CE94u, self);
+    if (arg1 & 1) exe::WeakHandlePool_ReturnSlot(game::exe::var::data::data_109CE94, self);
     return self;
 }
 
@@ -103,7 +103,7 @@ WeakOwner* WeakOwner_Construct(WeakOwner* self) {
         call(imported(kImport_EnterCriticalSection), 0, {child_4});
         ++child_4->field_18;
     }
-    auto* allocateSlot = exe::WeakHandlePool_AllocateSlot(0x109CE94u);
+    auto* allocateSlot = exe::WeakHandlePool_AllocateSlot(game::exe::var::data::data_109CE94);
     if (!allocateSlot) {
         allocateSlot = nullptr;
     }
@@ -154,13 +154,13 @@ void MissionEntity_CancelPendingDestroy(MissionEntity* self) {
         Ref<MissionEntity> local{};
         if (self->field_5F != 0) {
             local.address = addressOf(self);
-            exe::function_781260(0xF899B4u, &local);
+            exe::function_781260(game::exe::var::data::data_F899B4, &local);
             self->field_5F = 0;
         }
         self->field_5E = 0;
         if (self->field_60 != 0) {
             local.address = addressOf(self);
-            exe::function_781260(0xF899A8u, &local);
+            exe::function_781260(game::exe::var::data::data_F899A8, &local);
             self->field_60 = 0;
         }
         self->field_5D = 0;
@@ -217,17 +217,17 @@ void HitRecordListClear(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0x925180, "auto_scene", "EntityRegistryFindByName", GAME_MEMBER(EntityRegistryFindByName)},
-    {0x9251F0, "auto_scene", "SceneNode_FindByQualifiedName", GAME_MEMBER(SceneNode_FindByQualifiedName)},
-    {0x9253A0, "auto_scene", "ThinkRecordPlacementCopy", GAME_REGISTERS(ThinkRecordPlacementCopy)},
-    {0x925430, "auto_scene", "WeakOwnerMutex_Delete", GAME_MEMBER(WeakOwnerMutex_Delete)},
-    {0x925470, "auto_scene", "WeakHandle_Delete", GAME_MEMBER(WeakHandle_Delete)},
-    {0x925490, "auto_scene", "WeakOwner_Construct", GAME_MEMBER(WeakOwner_Construct)},
-    {0x925660, "auto_scene", "EntityRegistry_DeletePendingInitLock", GAME_MEMBER(EntityRegistry_DeletePendingInitLock)},
-    {0x925740, "auto_scene", "CG_scalar_deleting_dtor_925740", GAME_MEMBER(CG_scalar_deleting_dtor_925740)},
-    {0x925A00, "auto_scene", "MissionEntity_CancelPendingDestroy", GAME_MEMBER(MissionEntity_CancelPendingDestroy)},
-    {0x925A90, "auto_scene", "EntityRegistry_FindEntityByName", GAME_MEMBER(EntityRegistry_FindEntityByName)},
-    {0x925BD0, "auto_scene", "HitRecordListClear", GAME_MEMBER(HitRecordListClear)},
+    {EXE_ROW(fn::other::BSP_EntityRegistryFindByName), "auto_scene", "EntityRegistryFindByName", GAME_MEMBER(EntityRegistryFindByName)},
+    {EXE_ROW(fn::other::BSP_SceneNode_FindByQualifiedName), "auto_scene", "SceneNode_FindByQualifiedName", GAME_MEMBER(SceneNode_FindByQualifiedName)},
+    {EXE_ROW(fn::other::BSP_ThinkRecordPlacementCopy), "auto_scene", "ThinkRecordPlacementCopy", GAME_REGISTERS(ThinkRecordPlacementCopy)},
+    {EXE_ROW(fn::scene::WeakOwnerMutex_Delete), "auto_scene", "WeakOwnerMutex_Delete", GAME_MEMBER(WeakOwnerMutex_Delete)},
+    {EXE_ROW(fn::scene::WeakHandle_Delete), "auto_scene", "WeakHandle_Delete", GAME_MEMBER(WeakHandle_Delete)},
+    {EXE_ROW(fn::render::startLinked), "auto_scene", "WeakOwner_Construct", GAME_MEMBER(WeakOwner_Construct)},
+    {EXE_ROW(fn::scene::EntityRegistry_DeletePendingInitLock), "auto_scene", "EntityRegistry_DeletePendingInitLock", GAME_MEMBER(EntityRegistry_DeletePendingInitLock)},
+    {EXE_ROW(fn::scene::CG_scalar_deleting_dtor_925740), "auto_scene", "CG_scalar_deleting_dtor_925740", GAME_MEMBER(CG_scalar_deleting_dtor_925740)},
+    {EXE_ROW(fn::gun::cancelRemoval), "auto_scene", "MissionEntity_CancelPendingDestroy", GAME_MEMBER(MissionEntity_CancelPendingDestroy)},
+    {EXE_ROW(fn::other::BSP_EntityRegistry_FindEntityByName), "auto_scene", "EntityRegistry_FindEntityByName", GAME_MEMBER(EntityRegistry_FindEntityByName)},
+    {EXE_ROW(fn::other::BSP_HitRecordListClear), "auto_scene", "HitRecordListClear", GAME_MEMBER(HitRecordListClear)},
 };
 extern "C" const x32::Fn k3a_00925180 = GAME_MEMBER(EntityRegistryFindByName); extern "C" void k3_00925180(x32::Cpu& c) { k3a_00925180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009251F0 = GAME_MEMBER(SceneNode_FindByQualifiedName); extern "C" void k3_009251F0(x32::Cpu& c) { k3a_009251F0(c); }   // K3 direct target

@@ -14,8 +14,8 @@ namespace wakeh {
 constexpr float g_wakeFadeEnd = 3500.f;   // camera distance (m) where the wake is gone (the PS fades it over the last 1000 m)
 constexpr uint32_t kMost = 16, kStale = 1800;   // ships the cbuffer holds; frames after the last list that it still counts
 constexpr int kTex = 768; constexpr float kTexel = 2.f;   // foam history: 768 x 2 m = 1536 m round the camera
-struct Cb { float head[4], box[4], light[4], map[4], map2[4], decay[4], diff[4], a[kMost][4], b[kMost][4], c[kMost][4], d[kMost][4], e[kMost][4], f[kMost][4]; };
-static_assert(sizeof(Cb) == 7 * 16 + 6 * kMost * 16, "cbWake");
+struct Cb { float head[4], box[4], light[4], map[4], map2[4], decay[4], diff[4], a[kMost][4], b[kMost][4], c[kMost][4], d[kMost][4], e[kMost][4], f[kMost][4], h[kMost][4]; };   // h: v8 (wkH)
+static_assert(sizeof(Cb) == 7 * 16 + 7 * kMost * 16, "cbWake");
 static std::vector<wake::Ship2> g_ships; static wake::Head g_head{};
 static uint32_t g_listFrame = 0, g_lists = 0, g_bad = 0, g_draws = 0, g_shipsDrawn = 0, g_csRuns = 0, g_lastShipFrame = 0, g_vsPatched = 0;
 static bool g_have = false, g_failed = false, g_foamOk = false;
@@ -58,7 +58,10 @@ static bool patchVs(Shader& s) {
         "    float dist = length(xz - eye.xz), fade = saturate(1.0 - (dist - 600.0) / 900.0);\n"   // vertex height gone at 1.5 km (grid cells 20-50 m there)
         "    if (fade <= 0.0) return 0.0;\n"
         "    float aa = max(0.6 * dist * 0.008, 0.5), h = 0.0;\n"                                     // projected grid cell ~ 0.8 % of the distance
-        "    if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) h = wkStruct(xz, aa).x;\n"
+        "    if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) {\n"
+        "        h = wkStruct(xz, aa).x;\n"
+        "        [loop] for (int i = 0; i < (int)wkHead.x; i++) { float2 q0 = xz - wkE[i].xy; if (dot(q0, q0) < wkE[i].z) h += wkArm(i, xz, aa).w; }\n"   // v8: Kelvin arm crests
+        "    }\n"
         "    float2 fuv = (xz - wkMap.xy) * wkMap.w;\n"
         "    if (all(fuv > 0.0) && all(fuv < 1.0)) h += wkChurn(xz, tWakeFoamV.SampleLevel(sWakeV, fuv, 0).r, wkD[0].w, aa).x;\n"
         "    return h * fade;\n"
@@ -96,7 +99,7 @@ static bool init() {
 
 static float smooth01(float a, float b, float x) { const float t = std::clamp((x - a) / (b - a), 0.f, 1.f); return t * t * (3.f - 2.f * t); }
 // One ship, ready for the shaders: every constant of the README (derive()), the bounding circle of its footprint.
-struct Prep { float d, D[2]; float a[4], b[4], c[4], dd[4], e[4], f[4]; float box[4]; };
+struct Prep { float d, D[2]; float a[4], b[4], c[4], dd[4], e[4], f[4], h[4]; float box[4]; };
 static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
     float fx = s.fwdX, fz = s.fwdZ; const float fl = sqrtf(fx * fx + fz * fz);
     if (!(fl > 1e-3f)) return false;
@@ -110,6 +113,10 @@ static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
     const float e = std::clamp((B / L) / 0.1f, 0.6f, 1.6f), plane = smooth01(0.45f, 0.9f, Fr);
     const float hBow = std::min(0.18f * e * V * V / (2.f * g), 0.5f * T + 0.05f * B) * (1.f - 0.5f * plane);
     const float hMid = std::min({0.25f * V * V * B / (g * L), 0.4f * T, 1.5f});
+    // v6 (19/12) SHIP_WAKE_K: hull fullness from the displacement-length ratio t / (L/100 m)^3 (DD ~1100-1400, CL ~2500, BB ~4200):
+    // phi 0 = fine destroyer (narrow, long hull wave) .. 1 = battleship (wide); unknown mass -> 0.5. Used: w_r here, ridge spread / length in the shaders.
+    constexpr float kDlrRef = 1000.f, kWrBase = 0.8f, kWrFull = 0.5f;
+    const float phi = s.mass > 0.f ? std::clamp(log2f(std::max(s.mass / ((L / 100.f) * (L / 100.f) * (L / 100.f)), 1.f) / kDlrRef) / 2.f, 0.f, 1.f) : 0.5f;
     float Rs = 0.f, turn = 0.f;
     if (std::isfinite(om) && fabsf(om) > V / (30.f * L)) { Rs = V / om; if (fabsf(Rs) < 1.2f * L) Rs = Rs < 0.f ? -1.2f * L : 1.2f * L; turn = std::clamp(2.f * L / fabsf(Rs), 0.f, 1.f); }
     const float reach = std::clamp(std::max(5.f * L, 2.5f * lam), 60.f, 1500.f);
@@ -126,9 +133,14 @@ static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
     o.a[0] = bx; o.a[1] = bz; o.a[2] = fx; o.a[3] = fz;
     o.b[0] = L; o.b[1] = B; o.b[2] = V; o.b[3] = k0;
     o.c[0] = 0.40f * hBow; o.c[1] = 0.25f * B; o.c[2] = hBow; o.c[3] = hMid;
-    o.dd[0] = std::min(0.25f * B + 0.03f * lam, 0.7f * B); o.dd[1] = Rs; o.dd[2] = turn; o.dd[3] = 0.04f + 0.012f * V;
+    // v8 (20/12, owner on B10.42): at a slow speed the wash, its churn and slick are ~0 (Froude gate: Burke 154 m at 4 m/s Fr 0.10 -> 0.29,
+    // cruise Fr >= 0.18 -> 1 = v7); the bow ridge x0.7 narrower (and x1.4 taller in the shader: a real ridge, not a smear); arm half-angle
+    // Kelvin 19.47 deg up to Fr 0.59, then Rabaud-Moisy 0.2 / Fr rad (fast short hulls: PT boats)
+    const float gate = smooth01(0.06f, 0.18f, Fr), tanArm = tanf(std::min(0.3398f, 0.2f / std::max(Fr, 0.05f)));
+    o.dd[0] = 0.7f * std::min(0.25f * B + 0.03f * lam, 0.7f * B) * (kWrBase + kWrFull * phi); o.dd[1] = Rs; o.dd[2] = turn; o.dd[3] = (0.04f + 0.012f * V) * gate;
     o.e[0] = cx; o.e[1] = cz; o.e[2] = r * r; o.e[3] = smooth01(0.08f, 0.6f, hBow);
-    o.f[0] = smooth01(1.f, 6.f, V); o.f[1] = plane; o.f[2] = 1.f / L; o.f[3] = reach;
+    o.f[0] = smooth01(1.f, 6.f, V) * gate; o.f[1] = plane; o.f[2] = phi; o.f[3] = reach;
+    o.h[0] = tanArm; o.h[1] = Fr; o.h[2] = gate; o.h[3] = 0.f;
     o.box[0] = cx - r; o.box[1] = cz - r; o.box[2] = cx + r; o.box[3] = cz + r;
     o.D[0] = 0.025f * B * V + 0.2f; o.D[1] = 0.05f * B * V + 0.5f;   // spreading of thick foam and slick (m^2/s); 18/12: wash x2 (1 B at the transom -> 2-3 B at 2 L)
     return true;
@@ -144,7 +156,7 @@ static bool runFoam(Cb& c, const float eye[3], float dt, float Hs, float Dthick,
     const int sx = g_originSet ? ox - g_ox : kTex, sz = g_originSet ? oz - g_oz : kTex;   // first run: nothing to keep
     g_ox = ox; g_oz = oz; g_originSet = true;
     c.map[0] = ox * kTexel; c.map[1] = oz * kTexel; c.map[2] = kTexel; c.map[3] = 1.f / (kTex * kTexel);
-    c.map2[0] = (float)std::clamp(sx, -kTex, kTex); c.map2[1] = (float)std::clamp(sz, -kTex, kTex); c.map2[2] = dt; c.map2[3] = (float)(g_frame & 1023);
+    c.map2[0] = (float)std::clamp(sx, -kTex, kTex); c.map2[1] = (float)std::clamp(sz, -kTex, kTex); c.map2[2] = dt;   // map2[3] = real time: set by the caller
     const float tauT = 30.f / (1.f + Hs / 2.f), tauN = 3.f / (1.f + Hs / 2.f), tauS = 150.f / (1.f + Hs / 3.f);   // README: 20-40 s thick foam (wash only), 3 s breaking foam (18/12), faster in a rough sea
     c.decay[0] = expf(-dt / tauT); c.decay[1] = expf(-dt / tauN); c.decay[2] = expf(-dt / tauS); c.decay[3] = (float)kTex;
     const float k = dt / (kTexel * kTexel);
@@ -184,13 +196,23 @@ static void beforeOcean(const float eye[3]) {
     c.light[0] = 100.f / std::max(g_v.oceanV5WakeLight, 1); c.light[1] = g_v.oceanV5WakeFoam / 100.f; c.light[2] = g_v.oceanV5WakeVs ? 1.f : 0.f; c.light[3] = Hs;
     for (uint32_t k = 0; k < n; k++) {
         const Prep& p = pick[k];
-        memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.dd, 16); memcpy(c.e[k], p.e, 16); memcpy(c.f[k], p.f, 16);
+        memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.dd, 16); memcpy(c.e[k], p.e, 16); memcpy(c.f[k], p.f, 16); memcpy(c.h[k], p.h, 16);
         c.box[0] = std::min(c.box[0], p.box[0]); c.box[1] = std::min(c.box[1], p.box[1]); c.box[2] = std::max(c.box[2], p.box[2]); c.box[3] = std::max(c.box[3], p.box[3]);
     }
     c.diff[3] = g_v.oceanV5WakeFoamLum / 10.f;   // PS: foam luminance at most this x the open sea (17/12b)
-    float dt = PSC[34][0]; if (!(dt >= 0.f && dt < 0.1f)) dt = 0.f;   // cElapsedTime
+    // v7 (19/12): decay / spreading on the real clock. PSC[34][0] (cElapsedTime of the game's ocean pass) runs with the ocean time, which
+    // is ~0.06 x real seconds in this game (memory: ocean time rate): foam then lived ~500 s instead of 30 s and spread into one wide flat
+    // sheet. The game's value only gates it (0 = paused). map2[3] = real time mod 1024 s (CS dither, PS foam drift).
+    static LARGE_INTEGER s_qf{}, s_q0{}, s_qLast{}; static double s_ratio = 0.0; static uint32_t s_ratioN = 0;
+    LARGE_INTEGER qn; QueryPerformanceCounter(&qn);
+    if (!s_qf.QuadPart) { QueryPerformanceFrequency(&s_qf); s_q0 = s_qLast = qn; }
+    const float dtReal = (float)(double(qn.QuadPart - s_qLast.QuadPart) / double(s_qf.QuadPart));   // since the last foam run (once a frame)
+    const float dtGame = PSC[34][0];
+    float dt = (dtGame > 0.f && std::isfinite(dtGame)) ? std::clamp(dtReal, 0.f, 0.1f) : 0.f;
+    if (dtGame > 0.f && dtReal > 0.f && dtReal < 0.1f && s_ratioN < 600) { s_ratio += dtGame / dtReal; if (++s_ratioN == 600) Log("ship wake: game ocean dt / real dt = %.3f (600 frames)", s_ratio / 600.0); }
+    c.map2[3] = (float)fmod(double(qn.QuadPart - s_q0.QuadPart) / double(s_qf.QuadPart), 1024.0);
     bool uploaded = false;
-    if (g_foamOk && g_csFrame != g_frame) { g_csFrame = g_frame; uploaded = runFoam(c, eye, dt, Hs, n ? pick[0].D[0] : 0.5f, n ? pick[0].D[1] : 1.f); }
+    if (g_foamOk && g_csFrame != g_frame) { g_csFrame = g_frame; s_qLast = qn; uploaded = runFoam(c, eye, dt, Hs, n ? pick[0].D[0] : 0.5f, n ? pick[0].D[1] : 1.f); }
     if (!uploaded) {   // second ocean draw of the frame (or no foam history): same origin, no CS
         c.map[0] = g_ox * kTexel; c.map[1] = g_oz * kTexel; c.map[2] = kTexel; c.map[3] = g_foamOk && g_originSet ? 1.f / (kTex * kTexel) : 0.f;
         D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;

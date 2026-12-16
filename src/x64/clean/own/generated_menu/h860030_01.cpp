@@ -21,7 +21,7 @@ void DebugDraw_ScreenLineRgbaFloats(DebugDraw* self, float x1, float x2, float x
 }
 
 x32::Rep rows[] = {
-    {0x860030, "auto_menu", "DebugDraw_ScreenLineRgbaFloats", GAME_MEMBER(DebugDraw_ScreenLineRgbaFloats)},
+    {EXE_ROW(fn::render::BSP_DebugDraw_ScreenLineRgbaFloats), "auto_menu", "DebugDraw_ScreenLineRgbaFloats", GAME_MEMBER(DebugDraw_ScreenLineRgbaFloats)},
 };
 const bool installed = install(rows);
 }  // namespace

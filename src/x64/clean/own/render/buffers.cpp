@@ -6,7 +6,7 @@ namespace game::render {
 namespace {
 namespace card { constexpr int kRelease = 2, kLock = 11, kUnlock = 12; }
 // ---- what a vertex is made of
-u32 sizeOfType(s32 type) { return global<u32>(0xD61CC0 + 4 * static_cast<u32>(type)); }
+u32 sizeOfType(s32 type) { return global<u32>(::game::exe::var::render::sizeOfTypeValue + 4 * static_cast<u32>(type)); }
 void resizeParts(Array<Part>* self, s32 count) {
     if (count > self->capacity) self->reserve(count);
     for (s32 i = self->count; i < count; ++i) (*self)[i] = Part{};
@@ -17,19 +17,18 @@ void clearDeclaration(Declaration* self) {
     for (auto& parts : self->byMeaning) parts.count = 0;
     self->stride = 0;
 }
-constexpr u32 kDeclarationTable = 0xD61D1C;
 Declaration* constructDeclaration(Declaration* self) {
     std::memset(static_cast<void*>(self), 0, sizeof(Declaration));
-    self->table = kDeclarationTable;
+    self->table = ::game::exe::vtable::RenderDeclaration;
     self->users = 1;
     return self;
 }
 void destructDeclaration(Declaration* self) {
-    self->table = kDeclarationTable;
+    self->table = ::game::exe::vtable::RenderDeclaration;
     clearDeclaration(self);
     for (int i = kMeanings - 1; i >= 0; --i) release(self->byMeaning[i].items.get());
     release(self->parts.items.get());
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 void addPart(Declaration* self, s32 type, s32 meaning, s32 offset) {
     constexpr s32 kNext = -1;
@@ -45,11 +44,10 @@ void addPart(Declaration* self, s32 type, s32 meaning, s32 offset) {
 }
 
 // ---- layouts: up to four declarations, one for each stream
-constexpr u32 kLayoutTable = 0xD61D10, kMadeLayoutTable = 0xD62AF4;
 Layout* constructLayout(Layout* self) {
     std::memset(static_cast<void*>(self), 0, offsetof(Layout, made));
     for (LayoutStream& stream : self->streams) stream.repeats = 1;
-    self->table = kLayoutTable;
+    self->table = ::game::exe::vtable::RenderLayout;
     self->users = 1;
     return self;
 }
@@ -61,21 +59,20 @@ void addDeclaration(Layout* self, Declaration* declaration) {
 }
 void destructLayout(Layout* self) {
     constexpr int kForgetLayout = 17;
-    self->table = kLayoutTable;
+    self->table = ::game::exe::vtable::RenderLayout;
     callVirtual(renderer(), kForgetLayout, {self});
     for (int i = 3; i >= 0; --i) self->streams[i].declaration.set(nullptr);
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 Layout* constructMadeLayout(Layout* self, Declaration* const* declarations) {
-    constexpr u32 kMake = 0xB60790;
     constructLayout(self);
     self->made.address = 0;
-    self->table = kMadeLayoutTable;
-    call(kMake, self, {declarations});
+    self->table = ::game::exe::vtable::MadeLayout;
+    call(::game::exe::fn::render::make, self, {declarations});
     return self;
 }
 void destructMadeLayout(Layout* self) {
-    self->table = kMadeLayoutTable;
+    self->table = ::game::exe::vtable::MadeLayout;
     letGoOfCard(self->made);
     destructLayout(self);
 }
@@ -89,7 +86,7 @@ template <u32 TABLE> Buffer* constructBuffer(Buffer* self) {
 }
 void destructBufferBase(Buffer* self) {
     self->streams.destroy();
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 template <u32 TABLE> void destructBuffer(Buffer* self) {
     self->table = TABLE;
@@ -97,7 +94,7 @@ template <u32 TABLE> void destructBuffer(Buffer* self) {
     destructBufferBase(self);
 }
 void* lockBuffer(Buffer* self, u32 size, u32 from, u32, u32* place, bool isReadOnly) {
-    constexpr u32 kNoDirtyUpdate = 0x800, kReadOnly = 0x10, kNoOverwrite = 0x1000, kDiscard = 0x2000, kNowhere = 0xF8D4B8;
+    constexpr u32 kNoDirtyUpdate = 0x800, kReadOnly = 0x10, kNoOverwrite = 0x1000, kDiscard = 0x2000;
     const bool isForOneFrame = (self->usage & kForOneFrame) != 0;
     u32 how = isReadOnly ? kNoDirtyUpdate | kReadOnly : kNoDirtyUpdate;
     if (isForOneFrame) {
@@ -106,7 +103,7 @@ void* lockBuffer(Buffer* self, u32 size, u32 from, u32, u32* place, bool isReadO
     }
     u32 memory = 0;
     if (self->made) tell(self->made, card::kLock, self->used + from, size, &memory, how);
-    else { self->used = 0; memory = kNowhere; }
+    else { self->used = 0; memory = ::game::exe::var::render::nowhere; }
     *place = self->used;
     if (isForOneFrame) self->used += size + from;
     ++self->locks;

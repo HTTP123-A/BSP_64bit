@@ -33,7 +33,7 @@ void function_A17230() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -58,7 +58,7 @@ void function_A17390(Object_2* self, u32, Object_1* object, u32 arg3, s32 arg4) 
         Object_1* object2 = pointer<Object_1>(value4 / 28);
         child_42 = object2;
     }
-    if (u32(0x9249249 - s32(addressOf(child_42))) < arg3) exe::function_A17230();
+    if (u32(s32(maxItems(28)) - s32(addressOf(child_42))) < arg3) exe::function_A17230();
     auto* child_43 = self->field_4.get();
     if (child_43) {
         const s32 value5 = s32(self->field_8.address - addressOf(child_43));
@@ -88,7 +88,7 @@ void function_A17390(Object_2* self, u32, Object_1* object, u32 arg3, s32 arg4) 
         return;
     }
     const s32 value13 = value >> 1;
-    auto* bad_alloc_std = u32(0x9249249 - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(28)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
     auto* child_44 = self->field_4.get();
     if (child_44) {
         const s32 value14 = s32(self->field_8.address - addressOf(child_44));
@@ -190,7 +190,7 @@ void AiPlanner_Capture_DebugDrawStripped(AiPlanner* self) {
             string.characters.address = 0;
             exe::AiPlanner_CaptureTargetScore(aiPlanner_24, entityPose_8, 0, &string);
             if (!(g_F8A9D0 & 1)) {
-                global<u32>(0xF8A9D0) |= 1;
+                global<u32>(game::exe::var::data::data_F8A9D0) |= 1;
                 g_F8A9C0 = 1.0f;
                 g_F8A9C4 = 1.0f;
                 g_F8A9C8 = 1.0f;
@@ -214,7 +214,7 @@ void function_A20190() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -229,7 +229,7 @@ void function_A20200() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -254,18 +254,18 @@ Object_17* function_A214F0(Object_17* self, Object_18* object) {
 }
 
 x32::Rep rows[] = {
-    {0xA169C0, "auto_ai", "function_A169C0", GAME_CDECL(function_A169C0)},
-    {0xA16E10, "auto_ai", "function_A16E10", GAME_MEMBER(function_A16E10)},
-    {0xA17230, "auto_ai", "function_A17230", GAME_STDCALL(function_A17230)},
-    {0xA17390, "auto_ai", "function_A17390", GAME_MEMBER(function_A17390)},
-    {0xA176A0, "auto_ai", "function_A176A0", GAME_MEMBER(function_A176A0)},
-    {0xA1D110, "auto_ai", "AiPlanner_DuelNeedsReplan", GAME_MEMBER(AiPlanner_DuelNeedsReplan)},
-    {0xA1E990, "auto_ai", "function_A1E990", GAME_MEMBER(function_A1E990)},
-    {0xA1F9C0, "auto_ai", "function_A1F9C0", GAME_MEMBER(function_A1F9C0)},
-    {0xA1FC30, "auto_ai", "AiPlanner_Capture_DebugDrawStripped", GAME_MEMBER(AiPlanner_Capture_DebugDrawStripped)},
-    {0xA20190, "auto_ai", "function_A20190", GAME_STDCALL(function_A20190)},
-    {0xA20200, "auto_ai", "function_A20200", GAME_STDCALL(function_A20200)},
-    {0xA214F0, "auto_ai", "function_A214F0", GAME_MEMBER(function_A214F0)},
+    {EXE_ROW(fn::AI::fn_A169C0), "auto_ai", "function_A169C0", GAME_CDECL(function_A169C0)},
+    {EXE_ROW(fn::AI::fn_A16E10), "auto_ai", "function_A16E10", GAME_MEMBER(function_A16E10)},
+    {EXE_ROW(fn::AI::fn_A17230), "auto_ai", "function_A17230", GAME_STDCALL(function_A17230)},
+    {EXE_ROW(fn::AI::fn_A17390), "auto_ai", "function_A17390", GAME_MEMBER(function_A17390)},
+    {EXE_ROW(fn::AI::fn_A176A0), "auto_ai", "function_A176A0", GAME_MEMBER(function_A176A0)},
+    {EXE_ROW(fn::ai::AiPlanner_DuelNeedsReplan), "auto_ai", "AiPlanner_DuelNeedsReplan", GAME_MEMBER(AiPlanner_DuelNeedsReplan)},
+    {EXE_ROW(fn::AI::fn_A1E990), "auto_ai", "function_A1E990", GAME_MEMBER(function_A1E990)},
+    {EXE_ROW(fn::AI::fn_A1F9C0), "auto_ai", "function_A1F9C0", GAME_MEMBER(function_A1F9C0)},
+    {EXE_ROW(fn::ai::AiPlanner_Capture_DebugDrawStripped), "auto_ai", "AiPlanner_Capture_DebugDrawStripped", GAME_MEMBER(AiPlanner_Capture_DebugDrawStripped)},
+    {EXE_ROW(fn::ai::function_A20190), "auto_ai", "function_A20190", GAME_STDCALL(function_A20190)},
+    {EXE_ROW(fn::AI::fn_A20200), "auto_ai", "function_A20200", GAME_STDCALL(function_A20200)},
+    {EXE_ROW(fn::AI::fn_A214F0), "auto_ai", "function_A214F0", GAME_MEMBER(function_A214F0)},
 };
 extern "C" const x32::Fn k3a_00A16E10 = GAME_MEMBER(function_A16E10); extern "C" void k3_00A16E10(x32::Cpu& c) { k3a_00A16E10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A17230 = GAME_STDCALL(function_A17230); extern "C" void k3_00A17230(x32::Cpu& c) { k3a_00A17230(c); }   // K3 direct target

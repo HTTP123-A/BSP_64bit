@@ -258,8 +258,8 @@ AiCommand* AiCommand_CreateFromLua(float self, s32 arg1, s32 arg2, s32 arg3, s32
 void enter_A13340(Cpu& c) { enterPrivate(c, 5, [&] { return AiCommand_CreateFromLua(incoming<float>(c.ecx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3), incomingArgument<s32>(c, 4)); }); }
 
 x32::Rep rows[] = {
-    {0x980E00, "auto_script", "function_980E00", GAME_MEMBER(function_980E00)},
-    {0xA13340, "auto_script", "AiCommand_CreateFromLua", enter_A13340},
+    {EXE_ROW(fn::script::hasListenerCall), "auto_script", "function_980E00", GAME_MEMBER(function_980E00)},
+    {s32(game::exe::fn::script::BSP_AiCommand_CreateFromLua), "auto_script", "AiCommand_CreateFromLua", enter_A13340},
 };
 const bool installed = install(rows);
 }  // namespace

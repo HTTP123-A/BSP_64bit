@@ -18,7 +18,7 @@ void enter_A79230(Cpu& c) {
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
     u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCB4F77u;
+    word8 = game::exe::fn::eh::BSP_StreamedDialogManager_Construct;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -27,26 +27,26 @@ void enter_A79230(Cpu& c) {
     word24 = esi;
     esi = ecx;
     word18 = esi;
-    enter(c, entry - 0x24, 0xA778D0u, 0xA79256u);  // StreamedDialogManager_ConstructBase
-    word28 = 0x4C87F0u;
-    word2C = 0x4C87D0u;
+    enter(c, entry - 0x24, game::exe::fn::files::BSP_StreamedDialogManager_ConstructBase, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x26);  // StreamedDialogManager_ConstructBase
+    word28 = game::exe::fn::files::BSP_StreamedDialogRecord_Destroy;
+    word2C = game::exe::fn::files::BSP_StreamedDialogRecord_Construct;
     word30 = 0x12u;
     word34 = 0x18u;
     eax = esi + 0x10;
     ebx = 0;
     word38 = eax;
     word4 = ebx;
-    memory<u32>(esi) = 0xD58F78u;
-    enter(c, entry - 0x38, 0xBF7CD1u, 0xA79279u);
-    word28 = 0x52E020u;
-    word2C = 0xA778C0u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D58F78;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_BF7CD1, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x49);
+    word28 = game::exe::fn::other::fn_52E020;
+    word2C = game::exe::fn::files::BSP_StreamedDialogReference_Construct;
     word30 = 0x12u;
     word34 = 4;
     ecx = esi + 0x1C0;
     word38 = ecx;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x38, 0xBF7CD1u, 0xA79298u);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0x38, game::exe::fn::other::fn_BF7CD1, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x68);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x218) = x0.u[0];
     memory<u32>(esi + 0x21C) = x0.u[0];
     memory<u32>(esi + 0x220) = x0.u[0];
@@ -61,12 +61,12 @@ void enter_A79230(Cpu& c) {
     word28 = 0x20u;
     part<u8>(word4, 0) = u8(3);
     memory<u32>(esi + 0x230) = ebx;
-    enter(c, entry - 0x28, 0xBF681Bu, 0xA79300u);  // operator_new_00bf681b
+    enter(c, entry - 0x28, game::exe::fn::crt::newMemory, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0xD0);  // operator_new_00bf681b
     if (eax == ebx) goto atA7933A;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
-    memory<u32>(eax) = 0xCEB130u;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax) = game::exe::vtable::EffectsCounted;
     memory<u32>(eax + 4) = 1;
-    memory<u32>(eax) = 0xD58F80u;
+    memory<u32>(eax) = game::exe::var::rdata::rdata_D58F80;
     memory<u32>(eax + 8) = ebx;
     memory<u32>(eax + 0xC) = ebx;
     memory<u32>(eax + 0x10) = ebx;
@@ -83,12 +83,12 @@ atA7933C:
     if (edi == ebx) goto atA79363;
     edx = edi + 4;
     word2C = edx;
-    enter(c, entry - 0x2C, memory<u32>(0xCE2220u), 0xA79351u);
+    enter(c, entry - 0x2C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x121);
     if (eax != 0) goto atA7935D;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax);
     ecx = edi;
-    enter(c, entry - 0x28, edx, 0xA7935Du);
+    enter(c, entry - 0x28, edx, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x12D);
 atA7935D:
     memory<u32>(esi + 0x22C) = ebx;
 atA79363:
@@ -98,21 +98,21 @@ atA79363:
     memory<u32>(esi + 0x22C) = ebp;
     word14 = ebx;
     word10 = ebx;
-    enter(c, entry - 0x30, 0x41DD40u, 0xA7937Eu);  // NativeString_Resize
+    enter(c, entry - 0x30, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x14E);  // NativeString_Resize
     eax = word10;
     if (eax == ebx) goto atA7939C;
     ecx = word14;
     ecx += 1;
     word2C = ecx;
-    word30 = 0xD58F88u;  // "sound/streamed_dialogs.def"
+    word30 = game::exe::var::text::sound_streamed_dialogs_def;  // "sound/streamed_dialogs.def"
     word34 = eax;
-    enter(c, entry - 0x34, 0xBF7680u, 0xA79399u);  // _memcpy
+    enter(c, entry - 0x34, game::exe::fn::other::memcpy, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x169);  // _memcpy
 atA7939C:
     ecx = memory<u32>(esi + 0x22C);
     edx = entry - 0x14;
     word2C = edx;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x2C, 0xA87060u, 0xA793B1u);  // DialogStreamTable_Parse
+    enter(c, entry - 0x2C, game::exe::fn::files::BSP_DialogStreamTable_Parse, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x181);  // DialogStreamTable_Parse
     eax = word10;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(3);
@@ -122,24 +122,24 @@ atA7939C:
     ecx += 1;
     word30 = ecx;
     word34 = eax;
-    enter(c, entry - 0x34, 0x419CC0u, 0xA793CEu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x34, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x19E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x34, 0xBD1510u, 0xA793D5u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x1A5);  // SizedStoragePool_ReturnBlock
 atA793D5:
     word2C = 0xCu;
-    enter(c, entry - 0x2C, 0xBF55BEu, 0xA793DCu);  // operator_new
+    enter(c, entry - 0x2C, game::exe::fn::memory::takeBytes, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x1AC);  // operator_new
     word14 = eax;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(5);
     if (zero) goto atA7940D;
-    word2C = 0xA77D10u;
-    word30 = 0xA77D00u;
+    word2C = game::exe::fn::files::BSP_StreamedDialogPhysicalPair_Destroy;
+    word30 = game::exe::fn::files::BSP_StreamedDialogPhysicalPair_Construct;
     word34 = 1;
     edi = eax + 4;
     word38 = 8;
     word3C = edi;
     memory<u32>(eax) = 1;
-    enter(c, entry - 0x3C, 0xBF7CD1u, 0xA79409u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_BF7CD1, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x1D9);
     eax = edi;
     goto atA7940F;
 atA7940D:
@@ -148,24 +148,24 @@ atA7940F:
     word2C = 0x5Cu;
     part<u8>(word4, 0) = u8(3);
     memory<u32>(esi + 4) = eax;
-    enter(c, entry - 0x2C, 0xBF681Bu, 0xA7941Eu);  // operator_new_00bf681b
+    enter(c, entry - 0x2C, game::exe::fn::crt::newMemory, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x1EE);  // operator_new_00bf681b
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     edi = word28;
     if (zero) goto atA79430;
     word28 = ebx;
     ecx = eax;
-    enter(c, entry - 0x28, 0xA78150u, 0xA7942Eu);  // StreamedDialogLogicalProfileA_Construct
+    enter(c, entry - 0x28, game::exe::fn::files::BSP_StreamedDialogLogicalProfileA_Construct, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x1FE);  // StreamedDialogLogicalProfileA_Construct
     goto atA79432;
 atA79430:
     eax = 0;
 atA79432:
     word28 = 0x5Cu;
     memory<u32>(esi + 8) = eax;
-    enter(c, entry - 0x28, 0xBF681Bu, 0xA7943Cu);  // operator_new_00bf681b
+    enter(c, entry - 0x28, game::exe::fn::crt::newMemory, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x20C);  // operator_new_00bf681b
     if (eax == ebx) goto atA79462;
     word28 = ebx;
     ecx = eax;
-    enter(c, entry - 0x28, 0xA781C0u, 0xA7944Bu);  // StreamedDialogLogicalProfileB_Construct
+    enter(c, entry - 0x28, game::exe::fn::files::BSP_StreamedDialogLogicalProfileB_Construct, game::exe::fn::files::BSP_StreamedDialogManager_Construct + 0x21B);  // StreamedDialogLogicalProfileB_Construct
     memory<u32>(esi + 0xC) = eax;
     eax = esi;
     esi = word24;
@@ -186,7 +186,7 @@ atA79462:
 }
 
 x32::Rep rows[] = {
-    {0xA79230, "auto_menu", "StreamedDialogManager_Construct", enter_A79230},
+    {s32(game::exe::fn::files::BSP_StreamedDialogManager_Construct), "auto_menu", "StreamedDialogManager_Construct", enter_A79230},
 };
 const bool installed = install(rows);
 }  // namespace

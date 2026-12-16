@@ -110,7 +110,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
     auto* string6 = &self->entry->field_64;
     exe::NativeString_Resize(string6, 1, 0);
     auto* characters5 = string6->characters.get();
-    if (characters5) std::memcpy(characters5, pointer<void>(0xCE3A90u), u32(string6->length));
+    if (characters5) std::memcpy(characters5, pointer<void>(game::exe::var::rdata::rdata_CE3A90), u32(string6->length));
     at<s32>(&string, 8) = 0;
     for (;;) {
         auto* object_7 = g_E19900.get();
@@ -147,7 +147,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         at<s32>(&string, 16) = addressOf(child_8);
         auto* object2 = advance(child_8, -108);
         at<s32>(&string, 16) = addressOf(object2);
-        string.construct(pointer<char>(0xCE3A0Cu));
+        string.construct(pointer<char>(game::exe::var::strings::empty));
         auto* characters6 = string.characters.get();
         auto* object_72 = g_E19900.get();
         const s32 value_42 = object_72->field_4;
@@ -162,7 +162,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
             characters6 = string.characters.get();
             std::memcpy(characters6 + length2, pointer<void>(object3->field_4), u32(value_0));
         }
-        if (!characters6) characters6 = pointer<char>(0xE18D78);
+        if (!characters6) characters6 = pointer<char>(game::exe::var::data::emptyText);
         advance(&string, 20)->construct(characters6);
         exe::GuiManager_GetOrCreate(0);
         Object_9* object4 = pointer<Object_9>(at<s32>(&string, 16));
@@ -296,7 +296,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
             yes8 = false;
         }
         else {
-            yes8 = exe::stricmp(value_410, 0xce60e4) == 0;
+            yes8 = exe::stricmp(value_410, s32(game::exe::var::rdata::rdata_CE60E4)) == 0;
         }
         advance(&string, 96)->destroy();
         Object_9* object5 = pointer<Object_9>(at<s32>(&string, 16));
@@ -332,7 +332,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x50FDB0, "auto_menu", "TacticalLibraryScreen_Register", GAME_MEMBER(TacticalLibraryScreen_Register)},
+    {EXE_ROW(fn::menu::TacticalLibraryScreen_Register), "auto_menu", "TacticalLibraryScreen_Register", GAME_MEMBER(TacticalLibraryScreen_Register)},
 };
 const bool installed = install(rows);
 }  // namespace

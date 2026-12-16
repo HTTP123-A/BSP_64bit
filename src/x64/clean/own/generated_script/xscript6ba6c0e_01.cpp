@@ -15,8 +15,8 @@ void function_6BA6D0(Object_2* self, s32 limit) {
 }
 
 x32::Rep rows[] = {
-    {0x6BA6C0, "auto_script", "function_6BA6C0", GAME_MEMBER(function_6BA6C0)},
-    {0x6BA6D0, "auto_script", "function_6BA6D0", GAME_MEMBER(function_6BA6D0)},
+    {EXE_ROW(fn::script::function_6BA6C0), "auto_script", "function_6BA6C0", GAME_MEMBER(function_6BA6C0)},
+    {EXE_ROW(fn::script::function_6BA6D0), "auto_script", "function_6BA6D0", GAME_MEMBER(function_6BA6D0)},
 };
 const bool installed = install(rows);
 }  // namespace

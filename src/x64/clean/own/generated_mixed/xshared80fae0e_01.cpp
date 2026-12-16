@@ -31,7 +31,7 @@ void enter_8138A0(Cpu& c) {
     u32 &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60);
     u32 &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
     { const u32 bits = memory<u32>(ecx + 0xBCC); x0 = {}; x0.u[0] = bits; }
-    { const double left = x0.f[0], right = memory<float>(0xCE3800u); carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_CE3800); carry = !(left >= right); zero = sameOrUnordered(left, right); }
     word30 = ebx;
     word34 = esi;
     ebx = 1;
@@ -40,12 +40,12 @@ void enter_8138A0(Cpu& c) {
     if (!carry && !zero) goto at8138C5;
     part<u8>(word2C, 0) = u8(0);
 at8138C5:
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     eax = 6;
     word3C = eax;
     edx = eax - 1;
     word28 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD0946Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D0946C); x0 = {}; x0.u[0] = bits; }
     esi = eax - 2;
     edi = eax - 3;
     eax = word28;
@@ -53,12 +53,12 @@ at8138C5:
     word44 = edx;
     word20 = x0.u[0];
     edx = word20;
-    { const u32 bits = memory<u32>(0xCED560u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CED560); x0 = {}; x0.u[0] = bits; }
     word48 = edx;
     word4C = esi;
     word18 = x0.u[0];
     eax = word18;
-    { const u32 bits = memory<u32>(0xCE4BC4u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE4BC4); x0 = {}; x0.u[0] = bits; }
     word50 = eax;
     word54 = edi;
     word10 = x0.u[0];
@@ -74,7 +74,7 @@ at8138C5:
     word64 = edx;
     word68 = eax;
     word6C = ecx;
-    enter(c, entry - 0x6C, 0x77B280u, 0x813942u);  // Replication_BuildSyncDelta
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_Replication_BuildSyncDelta, game::exe::fn::shared::fn_8138A0 + 0xA2);  // Replication_BuildSyncDelta
     edi = word38;
     esi = word34;
     ebx = word30;
@@ -205,18 +205,18 @@ s32 function_842A80(Object_14* self) {
 }
 
 x32::Rep rows[] = {
-    {0x80FAE0, "auto_mixed", "construct_unit_record_inner_element", GAME_MEMBER(construct_unit_record_inner_element)},
-    {0x8138A0, "auto_mixed", "sub_8138A0", enter_8138A0},
-    {0x814960, "auto_mixed", "LIBINST_find_float_equal", GAME_MEMBER(LIBINST_find_float_equal)},
-    {0x8153E0, "auto_mixed", "FloatArray_Reserve", GAME_MEMBER(FloatArray_Reserve)},
-    {0x818030, "auto_mixed", "FloatArray_Resize", GAME_MEMBER(FloatArray_Resize)},
-    {0x81ACF0, "auto_mixed", "function_81ACF0", GAME_MEMBER(function_81ACF0)},
-    {0x81B0A0, "auto_mixed", "PointsArray_Destroy", GAME_MEMBER(PointsArray_Destroy)},
-    {0x81B1F0, "auto_mixed", "TMPL_RefPtrArray_Destroy", GAME_MEMBER(TMPL_RefPtrArray_Destroy)},
-    {0x82CAD0, "auto_mixed", "function_82CAD0", GAME_MEMBER(function_82CAD0)},
-    {0x82E100, "auto_mixed", "function_82E100", GAME_MEMBER(function_82E100)},
-    {0x8355F0, "auto_mixed", "director_if_enabled", GAME_MEMBER(director_if_enabled)},
-    {0x842A80, "auto_mixed", "function_842A80", GAME_MEMBER(function_842A80)},
+    {EXE_ROW(fn::mixed::construct_unit_record_inner_element), "auto_mixed", "construct_unit_record_inner_element", GAME_MEMBER(construct_unit_record_inner_element)},
+    {s32(game::exe::fn::shared::fn_8138A0), "auto_mixed", "sub_8138A0", enter_8138A0},
+    {EXE_ROW(fn::mixed::LIBINST_find_float_equal), "auto_mixed", "LIBINST_find_float_equal", GAME_MEMBER(LIBINST_find_float_equal)},
+    {EXE_ROW(fn::other::BSP_FloatArray_Reserve), "auto_mixed", "FloatArray_Reserve", GAME_MEMBER(FloatArray_Reserve)},
+    {EXE_ROW(fn::floatArray::resize), "auto_mixed", "FloatArray_Resize", GAME_MEMBER(FloatArray_Resize)},
+    {EXE_ROW(fn::mixed::function_81ACF0), "auto_mixed", "function_81ACF0", GAME_MEMBER(function_81ACF0)},
+    {EXE_ROW(fn::mixed::PointsArray_Destroy), "auto_mixed", "PointsArray_Destroy", GAME_MEMBER(PointsArray_Destroy)},
+    {EXE_ROW(fn::mixed::TMPL_RefPtrArray_Destroy), "auto_mixed", "TMPL_RefPtrArray_Destroy", GAME_MEMBER(TMPL_RefPtrArray_Destroy)},
+    {EXE_ROW(fn::shared::fn_82CAD0), "auto_mixed", "function_82CAD0", GAME_MEMBER(function_82CAD0)},
+    {EXE_ROW(fn::mixed::function_82E100), "auto_mixed", "function_82E100", GAME_MEMBER(function_82E100)},
+    {EXE_ROW(fn::mixed::director_if_enabled), "auto_mixed", "director_if_enabled", GAME_MEMBER(director_if_enabled)},
+    {EXE_ROW(fn::mixed::function_842A80), "auto_mixed", "function_842A80", GAME_MEMBER(function_842A80)},
 };
 extern "C" const x32::Fn k3a_008153E0 = GAME_MEMBER(FloatArray_Reserve); extern "C" void k3_008153E0(x32::Cpu& c) { k3a_008153E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00818030 = GAME_MEMBER(FloatArray_Resize); extern "C" void k3_00818030(x32::Cpu& c) { k3a_00818030(c); }   // K3 direct target

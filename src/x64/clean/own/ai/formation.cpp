@@ -1,6 +1,7 @@
 // formation.cpp - how the members of a group keep together: who follows, who is left behind, where the ships stand, and the way around danger.
 #include "commands.h"
 #include "judgement.h"
+#include "../exe/addresses.h"
 
 namespace game::ai {
 
@@ -177,7 +178,7 @@ void landTroops(Command* command, const Group* target) {
     for (Ref<Unit> member : group->members) {
         if (!isShip(member.get()) || !carriesTroops(static_cast<Ship*>(member.get()))) continue;
         if (canLandHere(static_cast<Ship*>(member.get()))) {
-            tell(member.get(), kLandMessage, tables::kLandMessage, kHost);
+            tell(member.get(), kLandMessage, ::game::exe::vtable::LandMessage, kHost);
             continue;
         }
         if (!hasLooked) goal = landingGoal(group, target);
@@ -185,7 +186,7 @@ void landTroops(Command* command, const Group* target) {
         if (goal) sendIntoCircle(member.get(), goal);
     }
 }
-void sellFinished(Unit* unit) { tell(unit, kSellMessage, tables::kSellMessage, kEverybody); }
+void sellFinished(Unit* unit) { tell(unit, kSellMessage, ::game::exe::vtable::SellMessage, kEverybody); }
 
 // ---- attacks
 static void allowTorpedoesOfShips(Command* command) {
@@ -227,7 +228,7 @@ void runRoute(Route* route, const Group* group, const Vec3* goal) {
     if (!isUnderWay(path)) route->isRunning = 0;
     if (route->isRunning != 0 && pointsLeft(path) <= 0) return;
     if (isUnderWay(path)) {                                                  // an older way: stop first, plan at the next tick
-        giveOrder(leader, kStopOrder, Target{});
+        giveOrder(leader, ::game::exe::var::ai::stopOrder, Target{});
         route->isRunning = 0;
     } else planRoute(route, group, *goal, path);
 }

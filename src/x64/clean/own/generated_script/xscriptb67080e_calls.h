@@ -6,11 +6,11 @@
 namespace game::xscriptb67080e {
 
 namespace exe {
-inline s32 lua_checkstack(Word self, Word edx_) { return callRegisters<s32>(0xA672F0, self, edx_); }
-inline s32 function_A673D0(Word self) { return call<s32>(0xA673D0, self); }
-inline s32 function_A679C0(Word self) { return call<s32>(0xA679C0, self); }
-inline s32 lua_next(Word self, Word edx_) { return callRegisters<s32>(0xA683A0, self, edx_); }
-inline s32 LuaStateOwner_ReleaseTrackedObject(Word self, Word esi_, Word a1, Word a2, Word a3) { return callWith<s32>(0xB66DE0, {{&Cpu::ecx, self}, {&Cpu::esi, esi_}}, {a1, a2, a3}); }
+inline s32 lua_checkstack(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::lua_checkstack, self, edx_); }
+inline s32 function_A673D0(Word self) { return call<s32>(game::exe::fn::other::fn_A673D0, self); }
+inline s32 function_A679C0(Word self) { return call<s32>(game::exe::fn::other::fn_A679C0, self); }
+inline s32 lua_next(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::lua_next, self, edx_); }
+inline s32 LuaStateOwner_ReleaseTrackedObject(Word self, Word esi_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::script::BSP_LuaStateOwner_ReleaseTrackedObject, {{&Cpu::ecx, self}, {&Cpu::esi, esi_}}, {a1, a2, a3}); }
 inline s32 function_122F5E7(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x122F5E7, self, {a1, a2, a3}); }
 }
 }

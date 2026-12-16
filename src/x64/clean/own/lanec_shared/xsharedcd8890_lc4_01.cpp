@@ -6,12 +6,12 @@ namespace game::xsharedcd8890_lc4 {
 namespace {
 // CD8890
 s32 function_CD8890() {
-    exe::RandomState_Seed(0xE130C0u, 4357);
+    exe::RandomState_Seed(game::exe::var::ocean::randomState, 4357);
     return exe::function_BF6FF5(kFunction_CE0F70);
 }
 
 x32::Rep rows[] = {
-    {0xCD8890, "lanec_shared", "function_CD8890", GAME_STDCALL(function_CD8890)},
+    {EXE_ROW(fn::shared::function_CD8890), "lanec_shared", "function_CD8890", GAME_STDCALL(function_CD8890)},
 };
 const bool installed = install(rows);
 }  // namespace

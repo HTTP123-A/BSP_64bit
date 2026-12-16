@@ -17,7 +17,7 @@ void BotApproachDepthCharge_UpdateFallLead(BotApproachDepthCharge* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9A3300, "auto_ai", "BotApproachDepthCharge_UpdateFallLead", GAME_MEMBER(BotApproachDepthCharge_UpdateFallLead)},
+    {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_UpdateFallLead), "auto_ai", "BotApproachDepthCharge_UpdateFallLead", GAME_MEMBER(BotApproachDepthCharge_UpdateFallLead)},
 };
 extern "C" const x32::Fn k3a_009A3300 = GAME_MEMBER(BotApproachDepthCharge_UpdateFallLead); extern "C" void k3_009A3300(x32::Cpu& c) { k3a_009A3300(c); }   // K3 direct target
 const bool installed = install(rows);

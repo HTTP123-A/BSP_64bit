@@ -4,11 +4,11 @@
 #include "xships6ea870e_types.h"
 
 namespace game::xships6ea870e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_DummySubmarineClass = 0xCFA678;   // table of functions
-constexpr u32 kText_MDummySubmarine = 0xCFA6A4;   // "MDummySubmarine"
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_DummySubmarineClass = game::exe::var::rdata::rdata_CFA678;   // table of functions
+constexpr u32 kText_MDummySubmarine = game::exe::var::text::MDummySubmarine;   // "MDummySubmarine"
 namespace exe {
-inline s32 BulletClass_Construct(Word self) { return call<s32>(0x6E8320, self); }
+inline s32 BulletClass_Construct(Word self) { return call<s32>(game::exe::fn::shotClass::makeBullet, self); }
 }
 }

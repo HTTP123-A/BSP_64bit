@@ -66,7 +66,7 @@ void MultiSessionBrowserScreen_Register(MultiSessionBrowserScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x56F320, "auto_network", "MultiSessionBrowserScreen_Register", GAME_MEMBER(MultiSessionBrowserScreen_Register)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_Register), "auto_network", "MultiSessionBrowserScreen_Register", GAME_MEMBER(MultiSessionBrowserScreen_Register)},
 };
 const bool installed = install(rows);
 }  // namespace

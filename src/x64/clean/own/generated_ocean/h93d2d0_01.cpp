@@ -137,40 +137,40 @@ void MapScene_SetupOceanMaterials(MapScene* self, GeneratedModel* generatedModel
                         if (value6 >> 24 != 0u) {
                             if (u8(arg2) == 0) {
                                 advance(&string4, 8)->construct(pointer<char>(kText_cStaticShot_Size_OffsetX_OffsetY));
-                                exe::Material_RegisterFloat3Parameter(material_20, advance(&string4, 8), 0xE1891Cu);
+                                exe::Material_RegisterFloat3Parameter(material_20, advance(&string4, 8), game::exe::var::ocean::shadowLook);
                                 advance(&string4, 8)->destroy();
                                 advance(&string4, 16)->construct(pointer<char>(kText_cBasic___ShoreH_DirtH_SimpleDist_SimpleF));
-                                exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string4, 16), 0xE18928u, 1);
+                                exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string4, 16), game::exe::var::data::data_E18928, 1);
                                 advance(&string4, 16)->destroy();
                                 advance(&string4, 24)->construct(pointer<char>(kText_cSnoise___Div_Max_UV));
-                                exe::Material_RegisterFloat3Parameter(material_20, advance(&string4, 24), 0xE18938u);
+                                exe::Material_RegisterFloat3Parameter(material_20, advance(&string4, 24), game::exe::var::data::data_E18938);
                                 advance(&string4, 24)->destroy();
                                 advance(&string4, 40)->construct(pointer<char>(kText_cHnoise___Div_Max));
-                                exe::Material_RegisterFloat2Parameter(material_20, advance(&string4, 40), 0xE18944u);
+                                exe::Material_RegisterFloat2Parameter(material_20, advance(&string4, 40), game::exe::var::data::data_E18944);
                                 advance(&string4, 40)->destroy();
                                 if (!(g_F89B20 & 2)) {
-                                    global<u32>(0xF89B20) |= 2;
+                                    global<u32>(game::exe::var::data::data_F89B20) |= 2;
                                     g_F89B04 = g_E1894C;
                                     g_F89B0C = g_E18954;
                                 }
                                 g_F89B0C *= 3.0f;
                                 g_F89B08 = 1.0f;
                                 advance(&string4, 52)->construct(pointer<char>(kText_cGround___slope_UV_maskUV));
-                                exe::Material_RegisterFloat3Parameter(material_20, advance(&string4, 52), 0xF89B04u);
+                                exe::Material_RegisterFloat3Parameter(material_20, advance(&string4, 52), game::exe::var::data::data_F89B04);
                                 advance(&string4, 52)->destroy();
                                 advance(&string4, 68)->construct(pointer<char>(kText_cUW___slope_UV));
-                                exe::Material_RegisterFloat2Parameter(material_20, advance(&string4, 68), 0xE18958u);
+                                exe::Material_RegisterFloat2Parameter(material_20, advance(&string4, 68), game::exe::var::data::data_E18958);
                                 advance(&string4, 68)->destroy();
                                 advance(&string4, 80)->construct(pointer<char>(kText_cUWColor0));
-                                exe::Material_RegisterFloat4Parameter(material_20, advance(&string4, 80), 0xE18960u);
+                                exe::Material_RegisterFloat4Parameter(material_20, advance(&string4, 80), game::exe::var::data::data_E18960);
                                 advance(&string4, 80)->destroy();
                                 advance(&string4, 92)->construct(pointer<char>(kText_cUWColor1));
-                                exe::Material_RegisterFloat4Parameter(material_20, advance(&string4, 92), 0xE18970u);
+                                exe::Material_RegisterFloat4Parameter(material_20, advance(&string4, 92), game::exe::var::data::data_E18970);
                                 advance(&string4, 92)->destroy();
                                 advance(&string4, 108)->construct(pointer<char>(kText_cShadowFade));
                                 exe::Material_RegisterFloatParameter(material_20, advance(&string4, 108), at<s32>(&string4, 76) + 24);
                                 advance(&string4, 108)->destroy();
-                                if (!(g_F89B20 & 4)) global<u32>(0xF89B20) |= 4;
+                                if (!(g_F89B20 & 4)) global<u32>(game::exe::var::data::data_F89B20) |= 4;
                                 object_52 = g_E188A8.get();
                                 x2 = object_52->field_7128 - object_52->field_711C;
                                 at<s32>(&string4, 32) = 0;
@@ -182,7 +182,7 @@ void MapScene_SetupOceanMaterials(MapScene* self, GeneratedModel* generatedModel
                                 exe::NativeString_Resize(advance(&string4, 32), 10, 1);
                                 value2 = at<s32>(&string4, 36);
                                 if (value2 != 0) std::memcpy(pointer<void>(value2), pointer<void>(kText_cOceanSize), u32(at<s32>(&string4, 32) + 1));
-                                exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string4, 32), 0xF89AF4u, 1);
+                                exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string4, 32), game::exe::var::data::data_F89AF4, 1);
                                 advance(&string4, 32)->destroy();
                             }
                             else {
@@ -193,7 +193,7 @@ void MapScene_SetupOceanMaterials(MapScene* self, GeneratedModel* generatedModel
                                 advance(&string4, 100)->construct(pointer<char>(kText_cSmoothMapZoomLevel));
                                 exe::Material_RegisterFloatParameter(material_20, advance(&string4, 100), at<s32>(&string4, 76) + 20);
                                 advance(&string4, 100)->destroy();
-                                if (!(g_F89B20 & 1)) global<u32>(0xF89B20) |= 1;
+                                if (!(g_F89B20 & 1)) global<u32>(game::exe::var::data::data_F89B20) |= 1;
                                 object_5 = g_E188A8.get();
                                 x = object_5->field_7128 - object_5->field_711C;
                                 at<s32>(&string4, 60) = 0;
@@ -205,7 +205,7 @@ void MapScene_SetupOceanMaterials(MapScene* self, GeneratedModel* generatedModel
                                 exe::NativeString_Resize(advance(&string4, 60), 10, 1);
                                 value4 = at<s32>(&string4, 64);
                                 if (value4 != 0) std::memcpy(pointer<void>(value4), pointer<void>(kText_cOceanSize), u32(at<s32>(&string4, 60) + 1));
-                                exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string4, 60), 0xF89B10u, 1);
+                                exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string4, 60), game::exe::var::data::data_F89B10, 1);
                                 advance(&string4, 60)->destroy();
                                 if (result && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(result, 4)}) == 0) callVirtual(result, 0);
                             }
@@ -227,7 +227,7 @@ void MapScene_SetupOceanMaterials(MapScene* self, GeneratedModel* generatedModel
 }
 
 x32::Rep rows[] = {
-    {0x93D2D0, "auto_ocean", "MapScene_SetupOceanMaterials", GAME_MEMBER(MapScene_SetupOceanMaterials)},
+    {EXE_ROW(fn::render::BSP_MapScene_SetupOceanMaterials), "auto_ocean", "MapScene_SetupOceanMaterials", GAME_MEMBER(MapScene_SetupOceanMaterials)},
 };
 const bool installed = install(rows);
 }  // namespace

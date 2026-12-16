@@ -10,48 +10,48 @@
 namespace mr {
 
 // ------------------------------------------------------------------ exe addresses (capstone / PE)
-constexpr u32 MRC_LSO_CTOR = 0xB66BD0;     // LuaStateOwner_Construct (thiscall, ret 0)
-constexpr u32 MRC_LSO_OPEN = 0xB6A020;     // LuaStateOwner_Open(1), ret 4
-constexpr u32 MRC_LSO_RUN = 0xB69D40;      // LuaStateOwner_RunScriptWithOverrides(path, 0), ret 8
-constexpr u32 MRC_LSO_GLOBALS = 0xB67980;  // LuaStateOwner_GetGlobals(out LuaObject 14h), ret 4
-constexpr u32 MRC_LSO_CLOSE = 0xB669A0;    // LuaStateOwner_Close, ret 0
-constexpr u32 MRC_RD_CTOR = 0x4425C0;      // LuaReader_Construct(LuaObject by value 14h), ret 14h, eax = this
-constexpr u32 MRC_VEC_COPY = 0x44DA70;     // vector<LuaObject> copy ctor (ecx = dst, src), ret 4
-constexpr u32 MRC_VEC_TIDY = 0x441210;     // vector<LuaObject>::_Tidy, ret 0
-constexpr u32 MRC_RD_HAS = 0xBD5EB0;       // LuaReader_HasKey({kind, value}) -> al, ret 8
-constexpr u32 MRC_RD_ENTER = 0xBD8E20;     // LuaReader_EnterKey({kind, value}), ret 8
-constexpr u32 MRC_RD_ENUM = 0xBD5F50;      // LuaReader_EnumerateKeys(KeyList: {kind, value}[250], count +7D0), ret 4
-constexpr u32 MRC_RD_FIELD = 0xBD6830;     // LuaReader_ReadField(key {kind, value}, dst {kind, value}), ret 10h
-constexpr u32 MRC_RD_LEAVE = 0xBD7A20;     // LuaReader_LeaveKeyThunk (jmp BD7130, ret 0)
-constexpr u32 MRC_LUAOBJ_DTOR = 0xB67700;  // LuaObject_Destruct, ret 0
-constexpr u32 MRC_PROGRESS = 0x57C1A0;     // LoadingProgress_ReportPhase(ecx = 4, float), ret 4
-constexpr u32 MRC_MAP_INS = 0x705C50;      // MessageRecordMap_LookupOrInsert(NativeString*) -> record, ret 4
-constexpr u32 MRC_MAP_LB = 0x702300;       // MessageRecordMap_LowerBound(NativeString*) -> node, ret 4
-constexpr u32 MRC_READ_REC = 0x704590;     // MessageManager_ReadMessageRecord (fn 76, called through the exe)
-constexpr u32 MRC_UNLOADED = 0x702BD0;     // MessageRecord_AppendUnloadedTag, ret 0
-constexpr u32 MRC_LOAD = 0x706160;         // MessageManager_LoadActorsAndMessages (fn 117, called through the exe)
-constexpr u32 MRC_S_ACTORS = 0xCFD368;     // "Actors"
-constexpr u32 MRC_S_MESSAGES = 0xCFD35C;   // "Messages"
-constexpr u32 MRC_S_EMPTY = 0xE19AC3;      // key text of a null string
-constexpr u32 MRC_S_HASH = 0xCF828C;       // "#" (separator of UnloadMessageMap)
-constexpr u32 MRC_VOICE_ALL = 0xCFD2A0;    // const bool[4] voice dirs of the reload
-constexpr u32 MRC_STRICMP = 0xBF7FBF;      // _stricmp (cdecl)
-constexpr u32 MRC_CONCAT = 0x4261A0;       // NativeString_Concat(out, rhs) -> out, ret 8
-constexpr u32 MRC_CONCAT_INT = 0x4263B0;   // NativeString_ConcatInt(out, int) -> out, ret 8
-constexpr u32 MRC_SET_FIND = 0x4C7F10;     // NativeStringSet_Find(out iterator, key*), ret 8
-constexpr u32 MRC_SET_ERASE = 0x4CF8A0;    // RawStringTree_EraseIterator(out iterator, cont, node), ret 0Ch
-constexpr u32 MRC_BUILD_PATH = 0x702A80;   // MessageMap_BuildPath(out, name) -> out, ret 8
-constexpr u32 MRC_EH_VEC_DTOR = 0xBF7C6E;  // `eh vector destructor iterator'(p, size, n, dtor), stdcall ret 10h
-constexpr u32 MRC_EH_VEC_CTOR = 0xBF7CD1;  // `eh vector constructor iterator'(p, size, n, ctor, dtor), stdcall ret 14h
-constexpr u32 MRC_RLIST_CLEAR = 0x8042B0;  // ReconList_Clear, ret 0
-constexpr u32 MRC_RLIST_DESTROY = 0x804D20;  // ReconList_DestroyPayloads, ret 0
-constexpr u32 MRC_RLIST_DTOR = 0x804E00;   // ReconList dtor (eh vector element)
-constexpr u32 MRC_RLIST_CTOR = 0x8039B0;   // ReconList ctor (eh vector element)
-constexpr u32 MRC_RLIST_SPLICE = 0x8040E0; // ReconList_SpliceNode(src list, node), ret 8
-constexpr u32 MRC_RLIST_PUSH = 0x804C30;   // ReconList_PushBack(payload), ret 4
-constexpr u32 MRC_INTARR_RESERVE = 0x804030;  // IntArray_Reserve(n), ret 4
-constexpr u32 MRC_INTARR_ASSIGN = 0x8058C0;   // IntArray_Assign(const IntArray*), ret 4
-constexpr u32 MRC_STR_IEQ = 0x425850;      // NativeString_EqualsCStringInsensitive(const char*) -> al, ret 4
+constexpr u32 MRC_LSO_CTOR = ::game::exe::fn::mission::constructScripts;     // LuaStateOwner_Construct (thiscall, ret 0)
+constexpr u32 MRC_LSO_OPEN = ::game::exe::fn::mission::openScripts;     // LuaStateOwner_Open(1), ret 4
+constexpr u32 MRC_LSO_RUN = ::game::exe::fn::mission::runFile;      // LuaStateOwner_RunScriptWithOverrides(path, 0), ret 8
+constexpr u32 MRC_LSO_GLOBALS = ::game::exe::fn::lua::globals;  // LuaStateOwner_GetGlobals(out LuaObject 14h), ret 4
+constexpr u32 MRC_LSO_CLOSE = ::game::exe::fn::mission::endScripts;    // LuaStateOwner_Close, ret 0
+constexpr u32 MRC_RD_CTOR = ::game::exe::fn::script::BSP_LuaReader_Construct;      // LuaReader_Construct(LuaObject by value 14h), ret 14h, eax = this
+constexpr u32 MRC_VEC_COPY = ::game::exe::fn::other::STL_inst_0044da70;     // vector<LuaObject> copy ctor (ecx = dst, src), ret 4
+constexpr u32 MRC_VEC_TIDY = ::game::exe::fn::script::BSP_LuaObjectVector_Tidy;     // vector<LuaObject>::_Tidy, ret 0
+constexpr u32 MRC_RD_HAS = ::game::exe::fn::script::BSP_LuaReader_HasKey;       // LuaReader_HasKey({kind, value}) -> al, ret 8
+constexpr u32 MRC_RD_ENTER = ::game::exe::fn::saved::enterKey;     // LuaReader_EnterKey({kind, value}), ret 8
+constexpr u32 MRC_RD_ENUM = ::game::exe::fn::script::BSP_LuaReader_EnumerateKeys;      // LuaReader_EnumerateKeys(KeyList: {kind, value}[250], count +7D0), ret 4
+constexpr u32 MRC_RD_FIELD = ::game::exe::fn::saved::readField;     // LuaReader_ReadField(key {kind, value}, dst {kind, value}), ret 10h
+constexpr u32 MRC_RD_LEAVE = ::game::exe::fn::saved::leaveKey;     // LuaReader_LeaveKeyThunk (jmp BD7130, ret 0)
+constexpr u32 MRC_LUAOBJ_DTOR = ::game::exe::fn::lua::end;  // LuaObject_Destruct, ret 0
+constexpr u32 MRC_PROGRESS = ::game::exe::fn::other::BSP_LoadingProgress_ReportPhase;     // LoadingProgress_ReportPhase(ecx = 4, float), ret 4
+constexpr u32 MRC_MAP_INS = ::game::exe::fn::scene::MessageRecordMap_LookupOrInsert;      // MessageRecordMap_LookupOrInsert(NativeString*) -> record, ret 4
+constexpr u32 MRC_MAP_LB = ::game::exe::fn::other::BSP_MessageRecordMap_LowerBound;       // MessageRecordMap_LowerBound(NativeString*) -> node, ret 4
+constexpr u32 MRC_READ_REC = ::game::exe::fn::other::BSP_MessageManager_ReadMessageRecord;     // MessageManager_ReadMessageRecord (fn 76, called through the exe)
+constexpr u32 MRC_UNLOADED = ::game::exe::fn::mission::MessageRecord_AppendUnloadedTag;     // MessageRecord_AppendUnloadedTag, ret 0
+constexpr u32 MRC_LOAD = ::game::exe::fn::other::BSP_MessageManager_LoadActorsAndMessages;         // MessageManager_LoadActorsAndMessages (fn 117, called through the exe)
+constexpr u32 MRC_S_ACTORS = ::game::exe::var::text::Actors;     // "Actors"
+constexpr u32 MRC_S_MESSAGES = ::game::exe::var::text::Messages;   // "Messages"
+constexpr u32 MRC_S_EMPTY = ::game::exe::var::data::data_E19AC3;      // key text of a null string
+constexpr u32 MRC_S_HASH = ::game::exe::var::rdata::rdata_CF828C;       // "#" (separator of UnloadMessageMap)
+constexpr u32 MRC_VOICE_ALL = ::game::exe::var::rdata::rdata_CFD2A0;    // const bool[4] voice dirs of the reload
+constexpr u32 MRC_STRICMP = ::game::exe::fn::other::stricmp;      // _stricmp (cdecl)
+constexpr u32 MRC_CONCAT = ::game::exe::fn::other::BSP_NativeString_Concat;       // NativeString_Concat(out, rhs) -> out, ret 8
+constexpr u32 MRC_CONCAT_INT = ::game::exe::fn::other::BSP_NativeString_ConcatInt;   // NativeString_ConcatInt(out, int) -> out, ret 8
+constexpr u32 MRC_SET_FIND = ::game::exe::fn::other::BSP_NativeStringSet_Find;     // NativeStringSet_Find(out iterator, key*), ret 8
+constexpr u32 MRC_SET_ERASE = ::game::exe::fn::other::BSP_RawStringTree_EraseIterator_004cf8a0;    // RawStringTree_EraseIterator(out iterator, cont, node), ret 0Ch
+constexpr u32 MRC_BUILD_PATH = ::game::exe::fn::other::BSP_MessageMap_BuildPath;   // MessageMap_BuildPath(out, name) -> out, ret 8
+constexpr u32 MRC_EH_VEC_DTOR = ::game::exe::fn::other::fn_BF7C6E;  // `eh vector destructor iterator'(p, size, n, dtor), stdcall ret 10h
+constexpr u32 MRC_EH_VEC_CTOR = ::game::exe::fn::other::fn_BF7CD1;  // `eh vector constructor iterator'(p, size, n, ctor, dtor), stdcall ret 14h
+constexpr u32 MRC_RLIST_CLEAR = ::game::exe::fn::other::BSP_ReconList_Clear;  // ReconList_Clear, ret 0
+constexpr u32 MRC_RLIST_DESTROY = ::game::exe::fn::reconList::destroyPayloads;  // ReconList_DestroyPayloads, ret 0
+constexpr u32 MRC_RLIST_DTOR = ::game::exe::fn::scene::thunk_BSP_ReconList_Clear;   // ReconList dtor (eh vector element)
+constexpr u32 MRC_RLIST_CTOR = ::game::exe::fn::scene::ZeroTriple;   // ReconList ctor (eh vector element)
+constexpr u32 MRC_RLIST_SPLICE = ::game::exe::fn::other::BSP_ReconList_SpliceNode; // ReconList_SpliceNode(src list, node), ret 8
+constexpr u32 MRC_RLIST_PUSH = ::game::exe::fn::reconList::pushBack;   // ReconList_PushBack(payload), ret 4
+constexpr u32 MRC_INTARR_RESERVE = ::game::exe::fn::other::TMPL_IntArray_Reserve_00804030;  // IntArray_Reserve(n), ret 4
+constexpr u32 MRC_INTARR_ASSIGN = ::game::exe::fn::camera_and_input::TMPL_IntArray_Assign;   // IntArray_Assign(const IntArray*), ret 4
+constexpr u32 MRC_STR_IEQ = ::game::exe::fn::nativeString::equalsCStringInsensitive;      // NativeString_EqualsCStringInsensitive(const char*) -> al, ret 4
 
 // ================================================================== MessageManager
 // GetGlobals(ecx = LuaStateOwner, out) builds a LuaObject (it links itself into the state's object list) straight in
@@ -132,11 +132,11 @@ void msg_load_actors_706160_t(E& e, u32 s, u32 full, u32 script, u32 vdirs, u32 
     call_v(e, MRC_LSO_OPEN, LSO, {1});
     call_v(e, MRC_LSO_RUN, LSO, {script, 0});
     const u32 r = mrc_globals_reader(e, LSO, TMP);
-    e.w32(RD, 0xCE44FC);
+    e.w32(RD, ::game::exe::vtable::LuaReader);
     call_v(e, MRC_VEC_COPY, RD + 4, {r + 4});
-    e.w32(TMP, 0xCE44FC);                       // temporary reader dtor (inline)
+    e.w32(TMP, ::game::exe::vtable::LuaReader);                       // temporary reader dtor (inline)
     call_v(e, MRC_VEC_TIDY, TMP + 4, {});
-    e.w32(TMP, 0xCE374C);
+    e.w32(TMP, ::game::exe::var::rdata::rdata_CE374C);
     if ((call_i(e, MRC_RD_HAS, RD, {0, MRC_S_ACTORS}) & 0xFF) != 0) {
         call_v(e, MRC_RD_ENTER, RD, {0, MRC_S_ACTORS});
         mrc_keylist_reset(e, K1);
@@ -201,7 +201,7 @@ void msg_load_actors_706160_t(E& e, u32 s, u32 full, u32 script, u32 vdirs, u32 
     if (index != 0xFFFFFFFFu) call_v(e, MRC_RD_LEAVE, RD, {});
     call_v(e, MRC_RD_LEAVE, RD, {});
     // LuaReader dtor (inline): destroy the LuaObjects of the vector, free its buffer
-    e.w32(RD, 0xCE44FC);
+    e.w32(RD, ::game::exe::vtable::LuaReader);
     u32 f = e.r32(RD + 8);
     if (f) {
         const u32 l = e.r32(RD + 0xC);
@@ -214,7 +214,7 @@ void msg_load_actors_706160_t(E& e, u32 s, u32 full, u32 script, u32 vdirs, u32 
     e.w32(RD + 8, 0);
     e.w32(RD + 0xC, 0);
     e.w32(RD + 0x10, 0);
-    e.w32(RD, 0xCE374C);
+    e.w32(RD, ::game::exe::var::rdata::rdata_CE374C);
     call_v(e, MRC_LSO_CLOSE, LSO, {});
     e.local_release(mk);
 }
@@ -260,11 +260,11 @@ void msg_unload_map_706fc0(E& e, u32 s, u32 name, u32 index) {
 // NativeStrings +C and +4 back to the pool.
 template <class E>
 void narrative_entry_dtor_733dc0(E& e, u32 s) {
-    e.w32(s, 0xCFE960);
+    e.w32(s, ::game::exe::var::rdata::rdata_CFE960);
     const u32 v = e.r32(s + 0x14);
     if (v) {
-        call_v(e, 0x6B88E0, v, {0});             // LuaVariantVector_Resize(0)
-        call_v(e, 0xBF6989, 0, {e.r32(v)});      // free (jmp thunk)
+        call_v(e, ::game::exe::fn::script::BSP_LuaVariantVector_Resize, v, {0});             // LuaVariantVector_Resize(0)
+        call_v(e, ::game::exe::fn::crt::free, 0, {e.r32(v)});      // free (jmp thunk)
         call_v(e, G_FREE, 0, {v});
         e.w32(s + 0x14, 0);
     }
@@ -277,19 +277,19 @@ void narrative_entry_dtor_733dc0(E& e, u32 s) {
 // creates it as an empty table when nil (Lua API fastcall: ecx = lua_State, edx = arg).
 template <class E>
 u32 recon_scope_named_8037d0(E& e, u32 s, u32 lm, u32 name) {
-    e.w32(s, 0xD08E5C);
+    e.w32(s, ::game::exe::var::rdata::rdata_D08E5C);
     e.w32(s + 4, lm);
     const u32 L = e.r32(lm + 4);
-    call_x(e, 0xA672F0, L, 2, {}, RET_VOID);              // lua_checkstack
-    call_x(e, 0xA67A50, L, name, {}, RET_VOID);           // lua_pushstring
-    call_x(e, 0xA67CA0, L, 0xFFFFFFFEu, {}, RET_VOID);    // lua_gettable(-2)
-    if (call_x(e, 0xA675A0, L, 0xFFFFFFFFu, {}) == 0) {   // lua_type(-1) == nil
-        call_x(e, 0xA673E0, L, 0xFFFFFFFEu, {}, RET_VOID);   // lua_settop(-2)
-        call_x(e, 0xA67A50, L, name, {}, RET_VOID);
-        call_x(e, 0xA67D10, L, 0, {0}, RET_VOID);            // lua_createtable(0, 0)
-        call_x(e, 0xA67EA0, L, 0xFFFFFFFDu, {}, RET_VOID);   // lua_rawset(-3)
-        call_x(e, 0xA67A50, L, name, {}, RET_VOID);
-        call_x(e, 0xA67CA0, L, 0xFFFFFFFEu, {}, RET_VOID);
+    call_x(e, ::game::exe::fn::other::lua_checkstack, L, 2, {}, RET_VOID);              // lua_checkstack
+    call_x(e, ::game::exe::fn::other::fn_A67A50, L, name, {}, RET_VOID);           // lua_pushstring
+    call_x(e, 0xA67CA0, L, uint32_t(-2), {}, RET_VOID);    // lua_gettable(-2)
+    if (call_x(e, ::game::exe::fn::other::fn_A675A0, L, 0xFFFFFFFFu, {}) == 0) {   // lua_type(-1) == nil
+        call_x(e, ::game::exe::fn::other::fn_A673E0, L, uint32_t(-2), {}, RET_VOID);   // lua_settop(-2)
+        call_x(e, ::game::exe::fn::other::fn_A67A50, L, name, {}, RET_VOID);
+        call_x(e, ::game::exe::fn::other::fn_A67D10, L, 0, {0}, RET_VOID);            // lua_createtable(0, 0)
+        call_x(e, ::game::exe::fn::other::lua_rawset, L, uint32_t(-3), {}, RET_VOID);   // lua_rawset(-3)
+        call_x(e, ::game::exe::fn::other::fn_A67A50, L, name, {}, RET_VOID);
+        call_x(e, 0xA67CA0, L, uint32_t(-2), {}, RET_VOID);
     }
     return s;
 }
@@ -298,8 +298,8 @@ u32 recon_scope_named_8037d0(E& e, u32 s, u32 lm, u32 name) {
 // lists (+34 / +4C0 / +94C, step C), then the eh vector dtors and the bases.
 template <class E>
 void recon_destroy_slot_805240(E& e, u32 s) {
-    e.w32(s, 0xD08E94);
-    e.w32(s + 0x14, 0xD08E88);
+    e.w32(s, ::game::exe::vtable::UnitReportB);
+    e.w32(s + 0x14, ::game::exe::vtable::UnitReportB_observer);
     e.w32(G_RECON_SLOTS + 4u * e.r32(s + 0x28), 0);
     static const u32 lists[5] = {0xDD8, 0xDE4, 0xDF0, 0xDFC, 0xE08};
     for (int i = 0; i < 5; ++i) call_v(e, MRC_RLIST_CLEAR, s + lists[i], {});
@@ -314,8 +314,8 @@ void recon_destroy_slot_805240(E& e, u32 s) {
     call_v(e, MRC_EH_VEC_DTOR, 0, {s + 0x94C, 0xC, 0x61, MRC_RLIST_DTOR});
     call_v(e, MRC_EH_VEC_DTOR, 0, {s + 0x4C0, 0xC, 0x61, MRC_RLIST_DTOR});
     call_v(e, MRC_EH_VEC_DTOR, 0, {s + 0x34, 0xC, 0x61, MRC_RLIST_DTOR});
-    call_v(e, 0x695760, s + 0x14, {});   // ObserverEndpoint_Destruct
-    call_v(e, 0x695870, s, {});          // CallbackOwner_Destroy
+    call_v(e, ::game::exe::fn::observerEndpoint::destruct, s + 0x14, {});   // ObserverEndpoint_Destruct
+    call_v(e, ::game::exe::fn::observer::end, s, {});          // CallbackOwner_Destroy
 }
 
 // list {count +0, first +4, last +8}, node {prev +0, next +4, payload +8}: new node at the back (exe inline code;
@@ -376,7 +376,7 @@ void recon_group_convoy_805680(E& e, u32 s, u32 src, u32 dst) {
         if (!have) {
             g = call_i(e, G_NEW, 0, {0x1C});
             if (g) {
-                e.w32(g, 0xD08E78);
+                e.w32(g, ::game::exe::vtable::UnitReportA);
                 e.w32(g + 0x10, 0);
                 e.w32(g + 0x14, 0);
                 e.w32(g + 0x18, 0);
@@ -386,7 +386,7 @@ void recon_group_convoy_805680(E& e, u32 s, u32 src, u32 dst) {
                 e.w32(g + 8, call_i(e, vfn(e, o, 4), o, {}));
             }
             mrc_list_push(e, dst, g);
-            call_x(e, 0x694A60, lead, s, {}, RET_VOID);   // Observer_RegisterPair (ecx = leader, edx = slot)
+            call_x(e, ::game::exe::fn::entity::watch, lead, s, {}, RET_VOID);   // Observer_RegisterPair (ecx = leader, edx = slot)
         }
         mrc_list_push(e, g + 0x10, e.r32(node + 8));
         const u32 a = e.r32(e.r32(node + 8) + 0xC);
@@ -412,20 +412,20 @@ void recon_publish_rel_805d90(E& e, u32 lm, u32 units) {
         if (cat != 0x13) call_v(e, MRC_RLIST_PUSH, arr + 0xC * cat, {e.r32(n + 8)});
     }
     for (u32 k = 0; k < 0x13; ++k) {
-        call_v(e, 0x8037D0, scope, {lm, e.r32(0xE0B590 + 4 * k)});   // ReconTableScope_ConstructNamed
+        call_v(e, ::game::exe::fn::other::BSP_ReconTableScope_ConstructNamed, scope, {lm, e.r32(::game::exe::var::ship::categoryNamed + 4 * k)});   // ReconTableScope_ConstructNamed
         const u32 lst = arr + 0xC * k;
         if (e.r32(lst) != 0) {
             for (u32 n = e.r32(lst + 4); n; n = e.r32(n + 4)) {
                 const u32 id = e.r16(e.r32(e.r32(n + 8) + 4) + 0x174);
-                const u32 str = call_i(e, 0xBF9010, 0, {id, buf, 10});   // _itoa
-                call_v(e, 0x6B8120, lm, {str});                          // LuaMachine_PushString
-                call_v(e, 0x927BF0, e.r32(e.r32(n + 8) + 4), {lm});      // Unit_PushLuaSelfSlot
-                call_v(e, 0x6B84D0, lm, {0xFFFFFFFDu});                  // LuaInstance_SetTable(-3)
+                const u32 str = call_i(e, ::game::exe::fn::other::fn_BF9010, 0, {id, buf, 10});   // _itoa
+                call_v(e, ::game::exe::fn::script::BSP_LuaMachine_PushString, lm, {str});                          // LuaMachine_PushString
+                call_v(e, ::game::exe::fn::script::Unit_PushLuaSelfSlot, e.r32(e.r32(n + 8) + 4), {lm});      // Unit_PushLuaSelfSlot
+                call_v(e, ::game::exe::fn::script::LuaInstance_SetTable, lm, {uint32_t(-3)});                  // LuaInstance_SetTable(-3)
             }
         }
         const u32 L = e.r32(e.r32(scope + 4) + 4);
-        e.w32(scope, 0xD08E5C);
-        call_x(e, 0xA673E0, L, 0xFFFFFFFEu, {}, RET_VOID);              // lua_settop(-2)
+        e.w32(scope, ::game::exe::var::rdata::rdata_D08E5C);
+        call_x(e, ::game::exe::fn::other::fn_A673E0, L, uint32_t(-2), {}, RET_VOID);              // lua_settop(-2)
     }
     call_v(e, MRC_EH_VEC_DTOR, 0, {arr, 0xC, 0x13, MRC_RLIST_DTOR});
     e.local_release(mk);
@@ -450,7 +450,7 @@ inline void mrc_int_push(E& e, u32 a, u32 v) {
 // copy of +4 then 18h, 1Ah.
 template <class E>
 u32 recon_scan_ids_ctor_805f60(E& e, u32 s) {
-    e.w32(s, 0xD08EAC);
+    e.w32(s, ::game::exe::var::rdata::rdata_D08EAC);
     const u32 a = s + 4, b = s + 0x10;
     for (u32 i = 0; i < 3; ++i) e.w32(a + 4 * i, 0);
     for (u32 i = 0; i < 3; ++i) e.w32(b + 4 * i, 0);
@@ -468,14 +468,14 @@ u32 recon_scan_ids_ctor_805f60(E& e, u32 s) {
 template <class E>
 u32 recon_cat_from_name_85bd50(E& e, u32 s) {
     const u32 p = e.r32(s + 4);
-    if (p && call_i(e, MRC_STRICMP, 0, {p, 0xCEB7D4}) == 0) return 1;
-    static const u32 tab[18][2] = {{0xCEB7E8, 4}, {0xCEB7BC, 6}, {0xCEB7E0, 5}, {0xCEB7F0, 3}, {0xCEB7B0, 0xD},
-                                   {0xCEB7C8, 2}, {0xCEB7FC, 0}, {0xCFF62C, 0xB}, {0xD0D084, 0xB}, {0xD0D074, 0xB},
-                                   {0xCEBBE8, 0xA}, {0xCFF620, 8}, {0xCFF610, 9}, {0xCFA714, 0xC}, {0xD0D068, 7},
-                                   {0xCE5738, 0x10}, {0xCE56E8, 0x11}, {0xCE5858, 0xE}};
+    if (p && call_i(e, MRC_STRICMP, 0, {p, ::game::exe::var::text::Destroyer}) == 0) return 1;
+    static constexpr u32 tab[18][2] = {{::game::exe::var::text::Cruiser, 4}, {::game::exe::var::text::LandingShip, 6}, {::game::exe::var::text::Cargo, 5}, {::game::exe::var::text::BattleShip, 3}, {::game::exe::var::text::Submarine, 0xD},
+                                   {::game::exe::var::text::TorpedoBoat, 2}, {::game::exe::var::text::MotherShip, 0}, {::game::exe::var::text::ReconPlane, 0xB}, {::game::exe::var::text::SmallReconPlane, 0xB}, {::game::exe::var::text::LargeReconPlane, 0xB},
+                                   {::game::exe::var::text::Fighter, 0xA}, {::game::exe::var::text::DiveBomber, 8}, {::game::exe::var::text::TorpedoBomber, 9}, {::game::exe::var::text::Kamikaze, 0xC}, {::game::exe::var::text::LevelBomber, 7},
+                                   {::game::exe::var::text::AirField, 0x10}, {::game::exe::var::text::Shipyard, 0x11}, {::game::exe::var::text::LandVehicle, 0xE}};
     for (int i = 0; i < 18; ++i)
         if ((call_i(e, MRC_STR_IEQ, s, {tab[i][0]}) & 0xFF) != 0) return tab[i][1];
-    return (call_i(e, MRC_STR_IEQ, s, {0xCE5864}) & 0xFF) != 0 ? 0xFu : 0x13u;
+    return (call_i(e, MRC_STR_IEQ, s, {::game::exe::var::text::LandFort}) & 0xFF) != 0 ? 0xFu : 0x13u;
 }
 
 }  // namespace mr

@@ -4,7 +4,9 @@
 // The module effect_cpp has the steps of time for the same objects; it calls a FlyingEmitter "Particle" and a Particle "Emission".
 #pragma once
 #include "particle_kinds.h"
+#include "../exe/addresses.h"
 
+namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 struct ParticleModel;
 struct Layer;
@@ -20,7 +22,7 @@ struct SceneNode {                                                        // the
     Matrix local, worldMatrix;
     u8 unknown130[0x1C];
     const Matrix& world() const {
-        if (!(flags & kWorldIsFresh)) call(calls::kRefreshWorld, this);
+        if (!(flags & kWorldIsFresh)) call(exe::fn::node::refreshWorld, this);
         return worldMatrix;
     }
 };
@@ -207,10 +209,10 @@ FIELD_AT(TraceLook, mostPieces, 0x20); FIELD_AT(TraceLook, pictures, 0x4C); FIEL
 
 SceneNode* newLight(const SystemKind& system);                            // null: the pool of lights is empty
 Matrix* spaceOfObjects(const FlyingEmitter* from, Matrix* out);
-inline Vec3 wind() { return global<Vec3>(calls::kWind); }
-inline Lock* sceneLock() { return reinterpret_cast<Ref<Lock>*>(call<u8*>(calls::kSceneLock, 0) + 4)->get(); }
-inline float randomBetween(float low, float high) { return callFloat(calls::kRandomBetween, 0, {low, high}); }
-inline float randomFraction() { return callFloat(calls::kRandomFraction, 0); }
+inline Vec3 wind() { return global<Vec3>(exe::var::effects::wind); }
+inline Lock* sceneLock() { return reinterpret_cast<Ref<Lock>*>(call<u8*>(exe::fn::effect::lockOwner, 0) + 4)->get(); }
+inline float randomBetween(float low, float high) { return callFloat(exe::fn::random::between, 0, {low, high}); }
+inline float randomFraction() { return callFloat(exe::fn::effects::randomFraction, 0); }
 inline float randomValue(const Curve* curve) {                            // at birth
     const float factor = randomFactor(curve);
     return curve->at(0.0f) * factor;

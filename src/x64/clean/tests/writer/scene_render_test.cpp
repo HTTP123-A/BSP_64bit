@@ -40,7 +40,7 @@ u32 makeRenderer(Random& r) {
     const u32 d = addressOf(make(0x1D94));
     at(d) = rendererTable;
     at(d + 0x100) = r.chance(90); at(d + 0x1D90) = r.chance(5);
-    global<u32>(render::calls::kRenderer) = d;
+    global<u32>(::game::exe::var::mission::renderer) = d;
     global<u8>(0x108D6DC) = r.chance(40);                                 // a second thread runs: then the exe never sorts with jobs
     return d;
 }

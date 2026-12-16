@@ -22,7 +22,7 @@ void BotStateStrafeGoAway_ReplanBank(BotStateStrafeGoAway* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9CB780, "auto_ai", "BotStateStrafeGoAway_ReplanBank", GAME_MEMBER(BotStateStrafeGoAway_ReplanBank)},
+    {EXE_ROW(fn::other::BSP_BotStateStrafeGoAway_ReplanBank), "auto_ai", "BotStateStrafeGoAway_ReplanBank", GAME_MEMBER(BotStateStrafeGoAway_ReplanBank)},
 };
 extern "C" const x32::Fn k3a_009CB780 = GAME_MEMBER(BotStateStrafeGoAway_ReplanBank); extern "C" void k3_009CB780(x32::Cpu& c) { k3a_009CB780(c); }   // K3 direct target
 const bool installed = install(rows);

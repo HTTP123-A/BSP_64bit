@@ -1,6 +1,7 @@
 // xplanes6bfb90_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes6bfb90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes6bfb90 {
 namespace {
@@ -170,7 +171,7 @@ void STL_Vector_InsertN_6C9500(Object_10* self, u32, s32 arg2, u32 arg3, Object_
         const s32 value4 = (self->field_8 - value_42) / 20;
         value3 = value4;
     }
-    if (u32(0xccccccc - value3) < arg3) exe::function_6C8A70();
+    if (u32(s32(maxItems(20)) - value3) < arg3) exe::function_6C8A70();
     s32 value5{};
     if (value_42 == 0) {
         value5 = 0;
@@ -200,7 +201,7 @@ void STL_Vector_InsertN_6C9500(Object_10* self, u32, s32 arg2, u32 arg3, Object_
         return;
     }
     const s32 value12 = value >> 1;
-    auto* bad_alloc_std = u32(0xccccccc - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(20)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
     s32 value13{};
     if (value_42 == 0) {
         value13 = 0;
@@ -260,7 +261,7 @@ s32 STL_Vector_InsertN_6C97B0(Object_12* self, u32, s32 arg2, u32 arg3, Object_2
         const s32 value5 = (self->field_8 - value_42) / 12;
         value4 = value5;
     }
-    if (u32(0x15555555 - value4) < arg3) exe::function_6C8AE0();
+    if (u32(s32(maxItems(12)) - value4) < arg3) exe::function_6C8AE0();
     s32 value6{};
     if (value_42 == 0) {
         value6 = 0;
@@ -289,7 +290,7 @@ s32 STL_Vector_InsertN_6C97B0(Object_12* self, u32, s32 arg2, u32 arg3, Object_2
         return exe::function_6C0210(arg2, self->field_8 - value11, &local);
     }
     const s32 value13 = value >> 1;
-    auto* bad_alloc_std = u32(0x15555555 - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(12)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
     s32 value14{};
     if (value_42 == 0) {
         value14 = 0;
@@ -354,7 +355,7 @@ s32 STL_Vector_InsertN_6C9A50(Object_14* self, u32, s32 arg2, u32 arg3, Object_2
         const s32 value5 = (self->field_8 - value_42) / 20;
         value4 = value5;
     }
-    if (u32(0xccccccc - value4) < arg3) exe::function_6C8B50();
+    if (u32(s32(maxItems(20)) - value4) < arg3) exe::function_6C8B50();
     s32 value6{};
     if (value_42 == 0) {
         value6 = 0;
@@ -383,7 +384,7 @@ s32 STL_Vector_InsertN_6C9A50(Object_14* self, u32, s32 arg2, u32 arg3, Object_2
         return exe::STL_Fill20_6BBCA0(arg2, self->field_8 - value11, &local);
     }
     const s32 value13 = value >> 1;
-    auto* bad_alloc_std = u32(0xccccccc - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(20)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
     s32 value14{};
     if (value_42 == 0) {
         value14 = 0;
@@ -519,31 +520,43 @@ void AirOpsSite_VSlot50_Noop(u32, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x6BFB90, "lanec_planes", "STL_List_Clear", GAME_MEMBER(STL_List_Clear)},
-    {0x6C0240, "lanec_planes", "function_6C0240", GAME_CDECL(function_6C0240)},
-    {0x6C02F0, "lanec_planes", "STL_UninitFillN20_6C02F0", GAME_REGISTERS(STL_UninitFillN20_6C02F0)},
-    {0x6C03F0, "lanec_planes", "STL_UninitFillN20_6C03F0", GAME_REGISTERS(STL_UninitFillN20_6C03F0)},
-    {0x6C06A0, "lanec_planes", "STL_RemoveCopy20", GAME_REGISTERS(STL_RemoveCopy20)},
-    {0x6C06E0, "lanec_planes", "function_6C06E0", GAME_MEMBER(function_6C06E0)},
-    {0x6C4C40, "lanec_planes", "function_6C4C40", GAME_MEMBER(function_6C4C40)},
-    {0x6C4D00, "lanec_planes", "function_6C4D00", GAME_MEMBER(function_6C4D00)},
-    {0x6C4D40, "lanec_planes", "function_6C4D40", GAME_MEMBER(function_6C4D40)},
-    {0x6C6BB0, "lanec_planes", "function_6C6BB0", GAME_MEMBER(function_6C6BB0)},
-    {0x6C6C10, "lanec_planes", "function_6C6C10", GAME_MEMBER(function_6C6C10)},
-    {0x6C6F90, "lanec_planes", "STL_ListIter_RemoveCopy", GAME_REGISTERS(STL_ListIter_RemoveCopy)},
-    {0x6C71E0, "lanec_planes", "function_6C71E0", GAME_MEMBER(function_6C71E0)},
-    {0x6C9500, "lanec_planes", "STL_Vector_InsertN_6C9500", GAME_MEMBER(STL_Vector_InsertN_6C9500)},
-    {0x6C97B0, "lanec_planes", "STL_Vector_InsertN_6C97B0", GAME_MEMBER(STL_Vector_InsertN_6C97B0)},
-    {0x6C9A50, "lanec_planes", "STL_Vector_InsertN_6C9A50", GAME_MEMBER(STL_Vector_InsertN_6C9A50)},
-    {0x6CA5B0, "lanec_planes", "AirOpsBlock_VSlot14_Returns4", GAME_STDCALL(AirOpsBlock_VSlot14_Returns4)},
-    {0x6CD550, "lanec_planes", "AirOps_SlotStateFromSquadronCommand", GAME_MEMBER(AirOps_SlotStateFromSquadronCommand)},
-    {0x6CE290, "lanec_planes", "observer_scalar_delete", GAME_MEMBER(observer_scalar_delete)},
-    {0x6CE470, "lanec_planes", "function_6CE470", GAME_MEMBER(function_6CE470)},
-    {0x6CEBE0, "lanec_planes", "AirOpsSite_PlatformTickNoop", GAME_STDCALL(AirOpsSite_PlatformTickNoop)},
-    {0x6CEBF0, "lanec_planes", "function_6CEBF0", GAME_STDCALL(function_6CEBF0)},
-    {0x6CEC00, "lanec_planes", "function_6CEC00", GAME_STDCALL(function_6CEC00)},
-    {0x6CEC10, "lanec_planes", "AirOpsSite_VSlot50_Noop", GAME_STDCALL(AirOpsSite_VSlot50_Noop)},
+    {EXE_ROW(fn::other::STL_List_Clear_006bfb90), "lanec_planes", "STL_List_Clear", GAME_MEMBER(STL_List_Clear)},
+    {EXE_ROW(fn::planes::fn_6C0240), "lanec_planes", "function_6C0240", GAME_CDECL(function_6C0240)},
+    {EXE_ROW(fn::app::STL_UninitFillN20_006c02f0), "lanec_planes", "STL_UninitFillN20_6C02F0", GAME_REGISTERS(STL_UninitFillN20_6C02F0)},
+    {EXE_ROW(fn::app::STL_UninitFillN20_006c03f0), "lanec_planes", "STL_UninitFillN20_6C03F0", GAME_REGISTERS(STL_UninitFillN20_6C03F0)},
+    {EXE_ROW(fn::planes::STL_RemoveCopy20), "lanec_planes", "STL_RemoveCopy20", GAME_REGISTERS(STL_RemoveCopy20)},
+    {EXE_ROW(fn::planes::function_6C06E0), "lanec_planes", "function_6C06E0", GAME_MEMBER(function_6C06E0)},
+    {EXE_ROW(fn::planes::fn_6C4C40), "lanec_planes", "function_6C4C40", GAME_MEMBER(function_6C4C40)},
+    {EXE_ROW(fn::planes::fn_6C4D00), "lanec_planes", "function_6C4D00", GAME_MEMBER(function_6C4D00)},
+    {EXE_ROW(fn::planes::fn_6C4D40), "lanec_planes", "function_6C4D40", GAME_MEMBER(function_6C4D40)},
+    {EXE_ROW(fn::planes::fn_6C6BB0), "lanec_planes", "function_6C6BB0", GAME_MEMBER(function_6C6BB0)},
+    {EXE_ROW(fn::planes::fn_6C6C10), "lanec_planes", "function_6C6C10", GAME_MEMBER(function_6C6C10)},
+    {EXE_ROW(fn::other::STL_ListIter_RemoveCopy_006c6f90), "lanec_planes", "STL_ListIter_RemoveCopy", GAME_REGISTERS(STL_ListIter_RemoveCopy)},
+    {EXE_ROW(fn::planes::function_6C71E0), "lanec_planes", "function_6C71E0", GAME_MEMBER(function_6C71E0)},
+    {EXE_ROW(fn::planes::STL_Vector_InsertN_6C9500), "lanec_planes", "STL_Vector_InsertN_6C9500", GAME_MEMBER(STL_Vector_InsertN_6C9500)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_006c97b0), "lanec_planes", "STL_Vector_InsertN_6C97B0", GAME_MEMBER(STL_Vector_InsertN_6C97B0)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_006c9a50), "lanec_planes", "STL_Vector_InsertN_6C9A50", GAME_MEMBER(STL_Vector_InsertN_6C9A50)},
+    {EXE_ROW(fn::planes::AirOpsBlock_VSlot14_Returns4), "lanec_planes", "AirOpsBlock_VSlot14_Returns4", GAME_STDCALL(AirOpsBlock_VSlot14_Returns4)},
+    {EXE_ROW(fn::planes::AirOps_SlotStateFromSquadronCommand), "lanec_planes", "AirOps_SlotStateFromSquadronCommand", GAME_MEMBER(AirOps_SlotStateFromSquadronCommand)},
+    {EXE_ROW(fn::planes::observer_scalar_delete), "lanec_planes", "observer_scalar_delete", GAME_MEMBER(observer_scalar_delete)},
+    {EXE_ROW(fn::planes::function_6CE470), "lanec_planes", "function_6CE470", GAME_MEMBER(function_6CE470)},
+    {EXE_ROW(fn::planes::AirOpsSite_PlatformTickNoop), "lanec_planes", "AirOpsSite_PlatformTickNoop", GAME_STDCALL(AirOpsSite_PlatformTickNoop)},
+    {EXE_ROW(fn::planes::function_6CEBF0), "lanec_planes", "function_6CEBF0", GAME_STDCALL(function_6CEBF0)},
+    {EXE_ROW(fn::planes::function_6CEC00), "lanec_planes", "function_6CEC00", GAME_STDCALL(function_6CEC00)},
+    {EXE_ROW(fn::planes::AirOpsSite_VSlot50_Noop), "lanec_planes", "AirOpsSite_VSlot50_Noop", GAME_STDCALL(AirOpsSite_VSlot50_Noop)},
 };
+extern "C" const x32::Fn k3a_006BFB90 = GAME_MEMBER(STL_List_Clear); extern "C" void k3_006BFB90(x32::Cpu& c) { k3a_006BFB90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C0240 = GAME_CDECL(function_6C0240); extern "C" void k3_006C0240(x32::Cpu& c) { k3a_006C0240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C02F0 = GAME_REGISTERS(STL_UninitFillN20_6C02F0); extern "C" void k3_006C02F0(x32::Cpu& c) { k3a_006C02F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C03F0 = GAME_REGISTERS(STL_UninitFillN20_6C03F0); extern "C" void k3_006C03F0(x32::Cpu& c) { k3a_006C03F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C4C40 = GAME_MEMBER(function_6C4C40); extern "C" void k3_006C4C40(x32::Cpu& c) { k3a_006C4C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C4D00 = GAME_MEMBER(function_6C4D00); extern "C" void k3_006C4D00(x32::Cpu& c) { k3a_006C4D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C4D40 = GAME_MEMBER(function_6C4D40); extern "C" void k3_006C4D40(x32::Cpu& c) { k3a_006C4D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C6BB0 = GAME_MEMBER(function_6C6BB0); extern "C" void k3_006C6BB0(x32::Cpu& c) { k3a_006C6BB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C6C10 = GAME_MEMBER(function_6C6C10); extern "C" void k3_006C6C10(x32::Cpu& c) { k3a_006C6C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C6F90 = GAME_REGISTERS(STL_ListIter_RemoveCopy); extern "C" void k3_006C6F90(x32::Cpu& c) { k3a_006C6F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C97B0 = GAME_MEMBER(STL_Vector_InsertN_6C97B0); extern "C" void k3_006C97B0(x32::Cpu& c) { k3a_006C97B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C9A50 = GAME_MEMBER(STL_Vector_InsertN_6C9A50); extern "C" void k3_006C9A50(x32::Cpu& c) { k3a_006C9A50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -54,8 +54,8 @@ void MissionEntity_PublishLuaDead(MissionEntity* self) {
             exe::LuaVariantVector_PushBack(&luaVariantMap.field_C, &missionLua);
             exe::variant_destruct(&missionLua);
             exe::EntityInvokeThinkOnce(self, 0, &luaVariantMap.field_C);
-            exe::EntityList_EraseByEntity(0xF89AB0u, self);
-            exe::EntityList_EraseByEntity(0xF89ABCu, self);
+            exe::EntityList_EraseByEntity(game::exe::var::data::data_F89AB0, self);
+            exe::EntityList_EraseByEntity(game::exe::var::data::data_F89ABC, self);
             auto* child_45 = luaVariantMap.field_4.get();
             exe::function_6EE960(&luaVariantMap, &luaVariantMap.field_18, &luaVariantMap, child_45->field_0, &luaVariantMap, child_45);
             exe::free(luaVariantMap.field_4);
@@ -78,7 +78,7 @@ void MissionEntity_PublishLuaDead(MissionEntity* self) {
 }
 
 x32::Rep rows[] = {
-    {0x929800, "auto_script", "MissionEntity_PublishLuaDead", GAME_MEMBER(MissionEntity_PublishLuaDead)},
+    {EXE_ROW(fn::script::BSP_MissionEntity_PublishLuaDead), "auto_script", "MissionEntity_PublishLuaDead", GAME_MEMBER(MissionEntity_PublishLuaDead)},
 };
 const bool installed = install(rows);
 }  // namespace

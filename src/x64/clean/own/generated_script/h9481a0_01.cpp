@@ -29,7 +29,7 @@ void SpawnRequest_ReadExcludeRadius(SpawnRequest* self, s32, s32, s32, s32, s32)
 }
 
 x32::Rep rows[] = {
-    {0x9481A0, "auto_script", "SpawnRequest_ReadExcludeRadius", GAME_MEMBER(SpawnRequest_ReadExcludeRadius)},
+    {EXE_ROW(fn::other::BSP_SpawnRequest_ReadExcludeRadius), "auto_script", "SpawnRequest_ReadExcludeRadius", GAME_MEMBER(SpawnRequest_ReadExcludeRadius)},
 };
 extern "C" const x32::Fn k3a_009481A0 = GAME_MEMBER(SpawnRequest_ReadExcludeRadius); extern "C" void k3_009481A0(x32::Cpu& c) { k3a_009481A0(c); }   // K3 direct target
 const bool installed = install(rows);

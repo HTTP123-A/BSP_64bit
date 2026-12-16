@@ -11,12 +11,12 @@ void enter_CDAA60(Cpu& c) {
     using namespace plain;
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
-    ecx = 0xE0879Cu;
-    { leaveTo(c, entry, 0x4D2A80u); return; }  // Game_ClearPendingMissionName
+    ecx = game::exe::var::callFor::object;
+    { leaveTo(c, entry, game::exe::fn::script::BSP_Game_ClearPendingMissionName); return; }  // Game_ClearPendingMissionName
 }
 
 x32::Rep rows[] = {
-    {0xCDAA60, "lanec_shared", "sub_CDAA60", enter_CDAA60},
+    {s32(game::exe::fn::shared::fn_CDAA60), "lanec_shared", "sub_CDAA60", enter_CDAA60},
 };
 const bool installed = install(rows);
 }  // namespace

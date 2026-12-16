@@ -297,7 +297,7 @@ s32 BotStateKamikazeGoTowards_Tick(BotApproachKamikaze* self, u32) {
                 }
                 math.field_0 = float(value_04);
                 local2.field_0 = float(double(math.field_4) / local2.field_0);
-                const double interpolateClamped = exe::Math_InterpolateClamped(0x3f4ccccd, 0, 1.5f, 0x3e860a92, local2.field_0);
+                const double interpolateClamped = exe::Math_InterpolateClamped(s32(floatBits(0.8f)), 0, 1.5f, s32(floatBits(0.2617994f)), local2.field_0);
                 const double value_05 = local.field_0;
                 local3.field_0 = float(interpolateClamped + value_05);
                 at<double>(&local, 0) = value_05;
@@ -329,7 +329,7 @@ s32 BotStateKamikazeGoTowards_Tick(BotApproachKamikaze* self, u32) {
         at<double>(&local3, 0) = callVirtualFloat(profile8->profile.get(), 14);
         const double levelFlightSpeed = exe::PlaneClass_LevelFlightSpeed(pitch202);
         local3.field_0 = float(at<double>(&local3, 0) / levelFlightSpeed);
-        local2.field_0 = exe::Math_InterpolateClamped(0.5f, -0x4120990D, 0x3f8ccccd, 0x3db2b8c3, local3.field_0);
+        local2.field_0 = exe::Math_InterpolateClamped(0.5f, -0x4120990D, s32(floatBits(1.1f)), s32(floatBits(0.08726647f)), local3.field_0);
         if (!(local2.field_0 > math.field_0)) math.field_0 = local2.field_0;
     }
     s32 value8{};
@@ -384,18 +384,18 @@ s32 BotStateKamikazeGoTowards_Tick(BotApproachKamikaze* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x9AB500, "auto_ai", "BotTaskDogfight_Create", GAME_REGISTERS(BotTaskDogfight_Create)},
-    {0x9AB570, "auto_ai", "BotTask_MakeDogfight", GAME_REGISTERS(BotTask_MakeDogfight)},
-    {0x9AB630, "auto_ai", "BotTaskDogfightFactory_Create", GAME_STDCALL(BotTaskDogfightFactory_Create)},
-    {0x9AB740, "auto_ai", "BotTaskDropKamikaze_RegisterStateNames", GAME_MEMBER(BotTaskDropKamikaze_RegisterStateNames)},
-    {0x9AB850, "auto_ai", "BotApproachKamikaze_RedrawAltitudes", GAME_MEMBER(BotApproachKamikaze_RedrawAltitudes)},
-    {0x9AB920, "auto_ai", "BotApproachKamikaze_ConstructBase", GAME_MEMBER(BotApproachKamikaze_ConstructBase)},
-    {0x9ABAB0, "auto_ai", "BotApproachDropKamikaze_ConstructBase", GAME_MEMBER(BotApproachDropKamikaze_ConstructBase)},
-    {0x9ABBC0, "auto_ai", "BotPointAt4C_Get", GAME_MEMBER(BotPointAt4C_Get)},
-    {0x9ABBE0, "auto_ai", "BotApproachDropKamikaze_ConstructBaseFromBag", GAME_MEMBER(BotApproachDropKamikaze_ConstructBaseFromBag)},
-    {0x9ABF60, "auto_ai", "BotApproachKamikaze_RedrawAimError", GAME_MEMBER(BotApproachKamikaze_RedrawAimError)},
-    {0x9AC160, "auto_ai", "BotStateKamikazeGoTowards_Enter", GAME_MEMBER(BotStateKamikazeGoTowards_Enter)},
-    {0x9AC190, "auto_ai", "BotStateKamikazeGoTowards_Tick", GAME_MEMBER(BotStateKamikazeGoTowards_Tick)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_Create), "auto_ai", "BotTaskDogfight_Create", GAME_REGISTERS(BotTaskDogfight_Create)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeDogfight), "auto_ai", "BotTask_MakeDogfight", GAME_REGISTERS(BotTask_MakeDogfight)},
+    {EXE_ROW(fn::ai::BotTaskDogfightFactory_Create), "auto_ai", "BotTaskDogfightFactory_Create", GAME_STDCALL(BotTaskDogfightFactory_Create)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDropKamikaze_RegisterStateNames), "auto_ai", "BotTaskDropKamikaze_RegisterStateNames", GAME_MEMBER(BotTaskDropKamikaze_RegisterStateNames)},
+    {EXE_ROW(fn::render::BSP_BotApproachKamikaze_RedrawAltitudes), "auto_ai", "BotApproachKamikaze_RedrawAltitudes", GAME_MEMBER(BotApproachKamikaze_RedrawAltitudes)},
+    {EXE_ROW(fn::other::BSP_BotApproachKamikaze_ConstructBase), "auto_ai", "BotApproachKamikaze_ConstructBase", GAME_MEMBER(BotApproachKamikaze_ConstructBase)},
+    {EXE_ROW(fn::other::BSP_BotApproachDropKamikaze_ConstructBase), "auto_ai", "BotApproachDropKamikaze_ConstructBase", GAME_MEMBER(BotApproachDropKamikaze_ConstructBase)},
+    {EXE_ROW(fn::ai::BotPointAt4C_Get), "auto_ai", "BotPointAt4C_Get", GAME_MEMBER(BotPointAt4C_Get)},
+    {EXE_ROW(fn::other::BSP_BotApproachDropKamikaze_ConstructBaseFromBag), "auto_ai", "BotApproachDropKamikaze_ConstructBaseFromBag", GAME_MEMBER(BotApproachDropKamikaze_ConstructBaseFromBag)},
+    {EXE_ROW(fn::render::BSP_BotApproachKamikaze_RedrawAimError), "auto_ai", "BotApproachKamikaze_RedrawAimError", GAME_MEMBER(BotApproachKamikaze_RedrawAimError)},
+    {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_Enter), "auto_ai", "BotStateKamikazeGoTowards_Enter", GAME_MEMBER(BotStateKamikazeGoTowards_Enter)},
+    {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_Tick), "auto_ai", "BotStateKamikazeGoTowards_Tick", GAME_MEMBER(BotStateKamikazeGoTowards_Tick)},
 };
 extern "C" const x32::Fn k3a_009AB500 = GAME_REGISTERS(BotTaskDogfight_Create); extern "C" void k3_009AB500(x32::Cpu& c) { k3a_009AB500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AB570 = GAME_REGISTERS(BotTask_MakeDogfight); extern "C" void k3_009AB570(x32::Cpu& c) { k3a_009AB570(c); }   // K3 direct target

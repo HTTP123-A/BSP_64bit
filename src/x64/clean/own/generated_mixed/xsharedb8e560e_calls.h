@@ -5,28 +5,28 @@
 #include "xsharedb8e560e_types.h"
 
 namespace game::xsharedb8e560e {
-constexpr u32 kTable_MpkgProvider = 0xD64390;   // table of functions
-constexpr u32 kTable_PakArchiveRegistryReferenceBase = 0xD64178;   // table of functions
-constexpr u32 kTable_ProceduralFactory = 0xD64468;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-constexpr u32 kText_mpkg = 0xD1D818;   // ".mpkg"
-inline s32& g_10902E4 = global<s32>(0x10902E4);
-inline s32& g_10902F0 = global<s32>(0x10902F0);
-inline s32& g_1090438 = global<s32>(0x1090438);
-inline s32& g_1090490 = global<s32>(0x1090490);
-inline s32& g_10904E0 = global<s32>(0x10904E0);
+constexpr u32 kTable_MpkgProvider = game::exe::var::rdata::rdata_D64390;   // table of functions
+constexpr u32 kTable_PakArchiveRegistryReferenceBase = game::exe::var::rdata::rdata_D64178;   // table of functions
+constexpr u32 kTable_ProceduralFactory = game::exe::var::rdata::rdata_D64468;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+constexpr u32 kText_mpkg = game::exe::var::text::mpkg;   // ".mpkg"
+inline s32& g_10902E4 = global<s32>(game::exe::var::data::data_10902E4);
+inline s32& g_10902F0 = global<s32>(game::exe::var::data::data_10902F0);
+inline s32& g_1090438 = global<s32>(game::exe::var::data::data_1090438);
+inline s32& g_1090490 = global<s32>(game::exe::var::deleteSingleton::at4);
+inline s32& g_10904E0 = global<s32>(game::exe::var::data::data_10904E0);
 namespace exe {
-inline s32 FileProviderBase_Destroy(Word self) { return callVia<s32>(k3_00BB5380, 0xBB5380, self); }
-inline s32 FileProviderBase_Construct(Word self, Word a1) { return callVia<s32>(k3_00BB5590, 0xBB5590, self, {a1}); }
-inline MpkgArchive* MPKG_OpenDecodedArchive(Word self, Word a1) { return callVia<MpkgArchive*>(k3_00BB9920, 0xBB9920, self, {a1}); }
-inline s32 MpkgArchive_Destroy(Word self) { return call<s32>(0xBB9C10, self); }
-inline MpkgProvider* MpkgProvider_Construct(Word self, Word a1) { return callVia<MpkgProvider*>(k3_00BB9CB0, 0xBB9CB0, self, {a1}); }
-inline s32 MsarProvider_OpenEntryByIndex(Word self, Word a1) { return callVia<s32>(k3_00BBA500, 0xBBA500, self, {a1}); }
-inline s32 MSARFile_FindFileIndex(Word self, Word a1) { return callVia<s32>(k3_00BBA650, 0xBBA650, self, {a1}); }
-inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, 0xBD1860, 0); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
+inline s32 FileProviderBase_Destroy(Word self) { return callVia<s32>(k3_00BB5380, game::exe::fn::other::BSP_FileProviderBase_Destroy, self); }
+inline s32 FileProviderBase_Construct(Word self, Word a1) { return callVia<s32>(k3_00BB5590, game::exe::fn::other::BSP_FileProviderBase_Construct, self, {a1}); }
+inline MpkgArchive* MPKG_OpenDecodedArchive(Word self, Word a1) { return callVia<MpkgArchive*>(k3_00BB9920, game::exe::fn::files::BSP_MPKG_OpenDecodedArchive, self, {a1}); }
+inline s32 MpkgArchive_Destroy(Word self) { return call<s32>(game::exe::fn::files::BSP_MpkgArchive_Destroy, self); }
+inline MpkgProvider* MpkgProvider_Construct(Word self, Word a1) { return callVia<MpkgProvider*>(k3_00BB9CB0, game::exe::fn::other::BSP_MpkgProvider_Construct, self, {a1}); }
+inline s32 MsarProvider_OpenEntryByIndex(Word self, Word a1) { return callVia<s32>(k3_00BBA500, game::exe::fn::other::BSP_MsarProvider_OpenEntryByIndex, self, {a1}); }
+inline s32 MSARFile_FindFileIndex(Word self, Word a1) { return callVia<s32>(k3_00BBA650, game::exe::fn::files::BSP_MSARFile_FindFileIndex, self, {a1}); }
+inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 }
 }

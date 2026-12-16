@@ -227,7 +227,7 @@ void HudSupportManagerScreen_Destruct(HudSupportManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x672660, "auto_menu", "HudSupportManagerScreen_Destruct", GAME_MEMBER(HudSupportManagerScreen_Destruct)},
+    {EXE_ROW(fn::menu::HudSupportManagerScreen_Destruct), "auto_menu", "HudSupportManagerScreen_Destruct", GAME_MEMBER(HudSupportManagerScreen_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

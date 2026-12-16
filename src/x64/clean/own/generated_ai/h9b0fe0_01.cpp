@@ -68,7 +68,7 @@ void BotStateLandStandby_Tick(BotApproachLand* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x9B0FE0, "auto_ai", "BotStateLandStandby_Tick", GAME_MEMBER(BotStateLandStandby_Tick)},
+    {EXE_ROW(fn::ai::BotStateLandStandby_Tick), "auto_ai", "BotStateLandStandby_Tick", GAME_MEMBER(BotStateLandStandby_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

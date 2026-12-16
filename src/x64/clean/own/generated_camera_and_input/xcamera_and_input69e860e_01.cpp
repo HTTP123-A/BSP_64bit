@@ -30,7 +30,7 @@ void function_69F110() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -423,18 +423,18 @@ void InputSettings_Destruct(InputSettings* self) {
 }
 
 x32::Rep rows[] = {
-    {0x69E860, "auto_camera_and_input", "InputCodeVector_EqualsOrdered", GAME_REGISTERS(InputCodeVector_EqualsOrdered)},
-    {0x69F110, "auto_camera_and_input", "function_69F110", GAME_STDCALL(function_69F110)},
-    {0x6A1CC0, "auto_camera_and_input", "function_6A1CC0", GAME_CDECL(function_6A1CC0)},
-    {0x6A2160, "auto_camera_and_input", "function_6A2160", GAME_MEMBER(function_6A2160)},
-    {0x6A30C0, "auto_camera_and_input", "function_6A30C0", GAME_MEMBER(function_6A30C0)},
-    {0x6A9A40, "auto_camera_and_input", "InputSettings_SetBindingSlot", GAME_MEMBER(InputSettings_SetBindingSlot)},
-    {0x6A9E70, "auto_camera_and_input", "InputConfiguration_SetDeviceAxisValue", GAME_MEMBER(InputConfiguration_SetDeviceAxisValue)},
-    {0x6A9EA0, "auto_camera_and_input", "InputSettings_DeviceHasBindingKind2", GAME_MEMBER(InputSettings_DeviceHasBindingKind2)},
-    {0x6AA090, "auto_camera_and_input", "InputSettings_UseAlternateAxisSlots", GAME_MEMBER(InputSettings_UseAlternateAxisSlots)},
-    {0x6AA1C0, "auto_camera_and_input", "InputSettings_CopyPrimaryToShadow", GAME_MEMBER(InputSettings_CopyPrimaryToShadow)},
-    {0x6AA2D0, "auto_camera_and_input", "InputSettings_CopyShadowToPrimary", GAME_MEMBER(InputSettings_CopyShadowToPrimary)},
-    {0x6AA460, "auto_camera_and_input", "InputSettings_Destruct", GAME_MEMBER(InputSettings_Destruct)},
+    {EXE_ROW(fn::camera::BSP_InputCodeVector_EqualsOrdered), "auto_camera_and_input", "InputCodeVector_EqualsOrdered", GAME_REGISTERS(InputCodeVector_EqualsOrdered)},
+    {EXE_ROW(fn::camera_and_input::fn_69F110), "auto_camera_and_input", "function_69F110", GAME_STDCALL(function_69F110)},
+    {EXE_ROW(fn::camera_and_input::fn_6A1CC0), "auto_camera_and_input", "function_6A1CC0", GAME_CDECL(function_6A1CC0)},
+    {EXE_ROW(fn::camera_and_input::fn_6A2160), "auto_camera_and_input", "function_6A2160", GAME_MEMBER(function_6A2160)},
+    {EXE_ROW(fn::camera_and_input::fn_6A30C0), "auto_camera_and_input", "function_6A30C0", GAME_MEMBER(function_6A30C0)},
+    {EXE_ROW(fn::camera_and_input::InputSettings_SetBindingSlot), "auto_camera_and_input", "InputSettings_SetBindingSlot", GAME_MEMBER(InputSettings_SetBindingSlot)},
+    {EXE_ROW(fn::camera::BSP_InputConfiguration_SetDeviceAxisValue), "auto_camera_and_input", "InputConfiguration_SetDeviceAxisValue", GAME_MEMBER(InputConfiguration_SetDeviceAxisValue)},
+    {EXE_ROW(fn::camera_and_input::InputSettings_DeviceHasBindingKind2), "auto_camera_and_input", "InputSettings_DeviceHasBindingKind2", GAME_MEMBER(InputSettings_DeviceHasBindingKind2)},
+    {EXE_ROW(fn::camera::BSP_InputSettings_UseAlternateAxisSlots), "auto_camera_and_input", "InputSettings_UseAlternateAxisSlots", GAME_MEMBER(InputSettings_UseAlternateAxisSlots)},
+    {EXE_ROW(fn::camera_and_input::InputSettings_CopyPrimaryToShadow), "auto_camera_and_input", "InputSettings_CopyPrimaryToShadow", GAME_MEMBER(InputSettings_CopyPrimaryToShadow)},
+    {EXE_ROW(fn::inputSettings::copyShadowToPrimary), "auto_camera_and_input", "InputSettings_CopyShadowToPrimary", GAME_MEMBER(InputSettings_CopyShadowToPrimary)},
+    {EXE_ROW(fn::camera_and_input::InputSettings_Destruct), "auto_camera_and_input", "InputSettings_Destruct", GAME_MEMBER(InputSettings_Destruct)},
 };
 extern "C" const x32::Fn k3a_0069E860 = GAME_REGISTERS(InputCodeVector_EqualsOrdered); extern "C" void k3_0069E860(x32::Cpu& c) { k3a_0069E860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0069F110 = GAME_STDCALL(function_69F110); extern "C" void k3_0069F110(x32::Cpu& c) { k3a_0069F110(c); }   // K3 direct target

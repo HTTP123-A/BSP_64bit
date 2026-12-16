@@ -9,7 +9,7 @@ void AnimationResourceType_InitializeStatic() {
     if (g_1090264 != 0) return;
     g_1090264 = 1;
     g_1090274 = kText_cAnimationResource;
-    exe::InitializeSceneResource(0x1090210u);
+    exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
     auto* typeId = g_1090214.get();
     g_109026C = g_1090210;
     g_1090270.address = addressOf(typeId);
@@ -24,7 +24,7 @@ void BoneResourceType_InitializeStatic() {
     if (g_1090265 != 0) return;
     g_1090265 = 1;
     g_1090284 = kText_cBoneResource;
-    exe::InitializeSceneResource(0x1090210u);
+    exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
     auto* typeId = g_1090214.get();
     g_109027C = g_1090210;
     g_1090280.address = addressOf(typeId);
@@ -35,8 +35,8 @@ void BoneResourceType_InitializeStatic() {
 }
 
 x32::Rep rows[] = {
-    {0xCD82F0, "lanec_scene", "AnimationResourceType_InitializeStatic", GAME_STDCALL(AnimationResourceType_InitializeStatic)},
-    {0xCD8340, "lanec_scene", "BoneResourceType_InitializeStatic", GAME_STDCALL(BoneResourceType_InitializeStatic)},
+    {EXE_ROW(fn::scene::AnimationResourceType_InitializeStatic), "lanec_scene", "AnimationResourceType_InitializeStatic", GAME_STDCALL(AnimationResourceType_InitializeStatic)},
+    {EXE_ROW(fn::scene::BoneResourceType_InitializeStatic), "lanec_scene", "BoneResourceType_InitializeStatic", GAME_STDCALL(BoneResourceType_InitializeStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

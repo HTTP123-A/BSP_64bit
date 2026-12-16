@@ -46,7 +46,7 @@ s32 LuaBinding_PerfTimingEnd(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8D1DD0, "auto_script", "LuaBinding_PerfTimingEnd", GAME_MEMBER(LuaBinding_PerfTimingEnd)},
+    {EXE_ROW(fn::script::LuaBinding_PerfTimingEnd), "auto_script", "LuaBinding_PerfTimingEnd", GAME_MEMBER(LuaBinding_PerfTimingEnd)},
 };
 const bool installed = install(rows);
 }  // namespace

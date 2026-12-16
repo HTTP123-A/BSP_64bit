@@ -59,7 +59,7 @@ void BotStateLandAbort_Tick(BotApproachLand* self, u32) {
         math.field_0 = x_0 * 0.5f;
         const u32 value_0 = bitsOf(math.field_0);
         math.field_0 = 0.5f * -x_0;
-        const float interpolateClamped = exe::Math_InterpolateClamped(math.field_0, -0x40733333, value_0, 0x3f8ccccd, subtractWrappedAngle);
+        const float interpolateClamped = exe::Math_InterpolateClamped(math.field_0, -0x40733333, value_0, s32(floatBits(1.1f)), subtractWrappedAngle);
         child_184->field_288 = 1;
         child_184->field_284 = interpolateClamped;
         child_184->field_2D4 = 0;
@@ -175,7 +175,7 @@ void BotStateLandAbort_Tick(BotApproachLand* self, u32) {
     const float forwardSpeed = exe::PlaneFlight_ForwardSpeed(advance(botApproachLand_012->field_4.botApproachLand_0.get(), 2736));
     const s32 value_1EC = bitsOf(planeClass_8->field_1EC);
     const u32 cruiseSpeed = planeClass_8->cruiseSpeed;
-    child_187->field_2BC = exe::Math_InterpolateClamped(exe::PlaneClass_LevelFlightSpeed(planeClass_8), 0x3d567750, cruiseSpeed, value_1EC, forwardSpeed);
+    child_187->field_2BC = exe::Math_InterpolateClamped(exe::PlaneClass_LevelFlightSpeed(planeClass_8), s32(floatBits(0.05235988f)), cruiseSpeed, value_1EC, forwardSpeed);
     child_187->field_2D0 = 1;
 }
 
@@ -419,18 +419,18 @@ bool BotStateLandFinal_ParkRule(BotStateLandFinal* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9B09A0, "auto_ai", "BotStateLandAbort_Exit", GAME_MEMBER(BotStateLandAbort_Exit)},
-    {0x9B09C0, "auto_ai", "BotStateLandAbort_Tick", GAME_MEMBER(BotStateLandAbort_Tick)},
-    {0x9B1300, "auto_ai", "BotApproachLand_MinSpeed", GAME_MEMBER(BotApproachLand_MinSpeed)},
-    {0x9B13E0, "auto_ai", "BotStateLandBegin_Enter", GAME_MEMBER(BotStateLandBegin_Enter)},
-    {0x9B1E60, "auto_ai", "BotStateLandFinal_Enter", GAME_MEMBER(BotStateLandFinal_Enter)},
-    {0x9B1E90, "auto_ai", "BotStateLandFinal_Exit", GAME_MEMBER(BotStateLandFinal_Exit)},
-    {0x9B21A0, "auto_ai", "BotStateLandPark_Enter", GAME_MEMBER(BotStateLandPark_Enter)},
-    {0x9B21D0, "auto_ai", "BotApproachLand_DoneTest", GAME_MEMBER(BotApproachLand_DoneTest)},
-    {0x9B2E50, "auto_ai", "BotApproachLand_ConstructComposite", GAME_MEMBER(BotApproachLand_ConstructComposite)},
-    {0x9B3040, "auto_ai", "BotTaskLand_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskLand_ConstructApproachBlockFromStream)},
-    {0x9B3240, "auto_ai", "BotTaskLand_Construct", GAME_MEMBER(BotTaskLand_Construct)},
-    {0x9B3370, "auto_ai", "BotStateLandFinal_ParkRule", GAME_MEMBER(BotStateLandFinal_ParkRule)},
+    {EXE_ROW(fn::ai::BotStateLandAbort_Exit), "auto_ai", "BotStateLandAbort_Exit", GAME_MEMBER(BotStateLandAbort_Exit)},
+    {EXE_ROW(fn::ai::BotStateLandAbort_Tick), "auto_ai", "BotStateLandAbort_Tick", GAME_MEMBER(BotStateLandAbort_Tick)},
+    {EXE_ROW(fn::other::BSP_BotApproachLand_MinSpeed), "auto_ai", "BotApproachLand_MinSpeed", GAME_MEMBER(BotApproachLand_MinSpeed)},
+    {EXE_ROW(fn::ai::BotStateLandBegin_Enter), "auto_ai", "BotStateLandBegin_Enter", GAME_MEMBER(BotStateLandBegin_Enter)},
+    {EXE_ROW(fn::ai::BotStateLandFinal_Enter), "auto_ai", "BotStateLandFinal_Enter", GAME_MEMBER(BotStateLandFinal_Enter)},
+    {EXE_ROW(fn::ai::BotStateLandFinal_Exit), "auto_ai", "BotStateLandFinal_Exit", GAME_MEMBER(BotStateLandFinal_Exit)},
+    {EXE_ROW(fn::ai::BotStateLandPark_Enter), "auto_ai", "BotStateLandPark_Enter", GAME_MEMBER(BotStateLandPark_Enter)},
+    {EXE_ROW(fn::ai::BotApproachLand_DoneTest), "auto_ai", "BotApproachLand_DoneTest", GAME_MEMBER(BotApproachLand_DoneTest)},
+    {EXE_ROW(fn::other::BSP_BotApproachLand_ConstructComposite), "auto_ai", "BotApproachLand_ConstructComposite", GAME_MEMBER(BotApproachLand_ConstructComposite)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLand_ConstructApproachBlockFromStream), "auto_ai", "BotTaskLand_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskLand_ConstructApproachBlockFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLand_Construct), "auto_ai", "BotTaskLand_Construct", GAME_MEMBER(BotTaskLand_Construct)},
+    {EXE_ROW(fn::other::BSP_BotStateLandFinal_ParkRule), "auto_ai", "BotStateLandFinal_ParkRule", GAME_MEMBER(BotStateLandFinal_ParkRule)},
 };
 extern "C" const x32::Fn k3a_009B1300 = GAME_MEMBER(BotApproachLand_MinSpeed); extern "C" void k3_009B1300(x32::Cpu& c) { k3a_009B1300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B3040 = GAME_MEMBER(BotTaskLand_ConstructApproachBlockFromStream); extern "C" void k3_009B3040(x32::Cpu& c) { k3a_009B3040(c); }   // K3 direct target

@@ -14,7 +14,7 @@ void enter_4A4520(Cpu& c) {
     u32& esp = c.esp;
     bool zero = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC63B86u);
+    push(c, game::exe::fn::eh::launchTroops);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -27,7 +27,7 @@ void enter_4A4520(Cpu& c) {
     push(c, edi);
     push(c, esi);
     memory<u32>(esp + 0x14) = ebp;
-    enter(c, esp, memory<u32>(0xCE2218u), 0x4A454Cu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::landingTroopManager::launchTroops + 0x2C);
     memory<u32>(esi + 0x18) += 1;
     edi = memory<u32>(esp + 0x68);
     eax = memory<u32>(edi + 0x200);
@@ -38,11 +38,11 @@ at4A4566:
     { const u32 left = edi, right = edi, result = u32(left - right); zero = result == 0; }
     ebx = memory<u32>(edi + 4);
     if (zero) goto at4A4572;
-    enter(c, esp, 0xBF6713u, 0x4A4572u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x52);  // LIBCRT_unmatched_00bf6713
 at4A4572:
     if (esi == ebx) goto at4A487D;
     if (esi != memory<u32>(edi + 4)) goto at4A4584;
-    enter(c, esp, 0xBF6713u, 0x4A4584u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x64);  // LIBCRT_unmatched_00bf6713
 at4A4584:
     eax = memory<u32>(esi + 8);
     ecx = memory<u32>(eax);
@@ -65,7 +65,7 @@ at4A45AB:
     ebp += 0x28u;
     push(c, ecx);
     ecx = ebp;
-    enter(c, esp, 0x488630u, 0x4A45BFu);  // STL_Tree_Find_00488630
+    enter(c, esp, game::exe::fn::other::STL_Tree_Find_00488630, game::exe::fn::landingTroopManager::launchTroops + 0x9F);  // STL_Tree_Find_00488630
     edi = memory<u32>(eax);
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = memory<u32>(eax + 4);
@@ -75,22 +75,22 @@ at4A45AB:
     eax += 0x28u;
     if (edi == eax) goto at4A45DB;
 at4A45D6:
-    enter(c, esp, 0xBF6713u, 0x4A45DBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0xBB);  // LIBCRT_unmatched_00bf6713
 at4A45DB:
     if (ebx != ebp) goto at4A46AD;
     ebx = memory<u32>(esp + 0x68);
     if (esi != memory<u32>(ebx + 4)) goto at4A45F1;
-    enter(c, esp, 0xBF6713u, 0x4A45F1u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0xD1);  // LIBCRT_unmatched_00bf6713
 at4A45F1:
     edx = memory<u32>(esi + 8);
     memory<u32>(edx + 0x10) = 0;
     if (esi != memory<u32>(ebx + 4)) goto at4A4605;
-    enter(c, esp, 0xBF6713u, 0x4A4605u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0xE5);  // LIBCRT_unmatched_00bf6713
 at4A4605:
     eax = memory<u32>(esi + 8);
     push(c, 0xE4u);
     memory<u32>(eax + 0x14) = 1;
-    enter(c, esp, 0xBF681Bu, 0x4A4619u);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::landingTroopManager::launchTroops + 0xF9);  // operator_new_00bf681b
     edi = eax;
     esp += 4;
     memory<u32>(esp + 0x14) = edi;
@@ -99,7 +99,7 @@ at4A4605:
     memory<u32>(esp + 0x60) = ebp;
     if (zero) goto at4A4657;
     if (esi != memory<u32>(ebx + 4)) goto at4A4636;
-    enter(c, esp, 0xBF6713u, 0x4A4636u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x116);  // LIBCRT_unmatched_00bf6713
 at4A4636:
     ecx = memory<u32>(esp + 0x70);
     edx = memory<u32>(esp + 0x6C);
@@ -111,7 +111,7 @@ at4A4636:
     push(c, eax);
     push(c, edx);
     ecx = edi;
-    enter(c, esp, 0x4A0410u, 0x4A4653u);  // Unknown_VtCE66E0_Construct_004a0410
+    enter(c, esp, game::exe::fn::other::Unknown_VtCE66E0_Construct_004a0410, game::exe::fn::landingTroopManager::launchTroops + 0x133);  // Unknown_VtCE66E0_Construct_004a0410
     edi = eax;
     goto at4A4659;
 at4A4657:
@@ -120,7 +120,7 @@ at4A4659:
     { const u32 left = esi, right = memory<u32>(ebx + 4), result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x60) = 0xFFFFFFFFu;
     if (!zero) goto at4A466B;
-    enter(c, esp, 0xBF6713u, 0x4A466Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x14B);  // LIBCRT_unmatched_00bf6713
 at4A466B:
     eax = memory<u32>(esi + 8);
     ecx = memory<u32>(eax);
@@ -144,23 +144,23 @@ at4A468E:
     ecx = memory<u32>(esp + 0x18);
     ecx += 0x28u;
     memory<u32>(esp + 0x2C) = edi;
-    enter(c, esp, 0x4926A0u, 0x4A46A8u);  // STL_Tree_InsertEqual_004926A0
+    enter(c, esp, game::exe::fn::other::STL_Tree_InsertEqual_004926A0, game::exe::fn::landingTroopManager::launchTroops + 0x188);  // STL_Tree_InsertEqual_004926A0
     goto at4A4864;
 at4A46AD:
     { const u32 result = u32(edi); zero = result == 0; }
     edx = memory<u32>(esp + 0x70);
     ebp = memory<u32>(edx + 0x538);
     if (!zero) goto at4A46C0;
-    enter(c, esp, 0xBF6713u, 0x4A46C0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x1A0);  // LIBCRT_unmatched_00bf6713
 at4A46C0:
     if (ebx != memory<u32>(edi + 4)) goto at4A46CA;
-    enter(c, esp, 0xBF6713u, 0x4A46CAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x1AA);  // LIBCRT_unmatched_00bf6713
 at4A46CA:
     eax = memory<u32>(ebx + 0x10);
     eax = memory<u32>(eax + 0x44);
     if (memory<u32>(ebp + 0x814) != eax) goto at4A46F4;
     if (ebx != memory<u32>(edi + 4)) goto at4A46E2;
-    enter(c, esp, 0xBF6713u, 0x4A46E2u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x1C2);  // LIBCRT_unmatched_00bf6713
 at4A46E2:
     ecx = memory<u32>(ebx + 0x10);
     edx = memory<u32>(esp + 0x70);
@@ -169,7 +169,7 @@ at4A46E2:
 at4A46F4:
     eax = memory<u32>(esp + 0x68);
     if (esi != memory<u32>(eax + 4)) goto at4A4702;
-    enter(c, esp, 0xBF6713u, 0x4A4702u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x1E2);  // LIBCRT_unmatched_00bf6713
 at4A4702:
     eax = memory<u32>(esi + 8);
     ecx = memory<u32>(eax);
@@ -192,7 +192,7 @@ at4A4729:
     edx = esp + 0x1C;
     push(c, edx);
     ecx = ebp + 0x28;
-    enter(c, esp, 0x488630u, 0x4A473Fu);  // STL_Tree_Find_00488630
+    enter(c, esp, game::exe::fn::other::STL_Tree_Find_00488630, game::exe::fn::landingTroopManager::launchTroops + 0x21F);  // STL_Tree_Find_00488630
     ecx = memory<u32>(ebp + 0x2C);
     eax = ebp + 0x28;
     ebp = memory<u32>(esp + 0x18);
@@ -201,40 +201,40 @@ at4A4729:
     if (zero) goto at4A4755;
     if (ebp == eax) goto at4A475A;
 at4A4755:
-    enter(c, esp, 0xBF6713u, 0x4A475Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x23A);  // LIBCRT_unmatched_00bf6713
 at4A475A:
     edx = memory<u32>(esp + 0x1C);
     if (edx == memory<u32>(esp + 0x34)) goto at4A4787;
     if (ebp != 0) goto at4A476D;
-    enter(c, esp, 0xBF6713u, 0x4A476Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x24D);  // LIBCRT_unmatched_00bf6713
 at4A476D:
     eax = memory<u32>(esp + 0x1C);
     if (eax != memory<u32>(ebp + 4)) goto at4A477B;
-    enter(c, esp, 0xBF6713u, 0x4A477Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x25B);  // LIBCRT_unmatched_00bf6713
 at4A477B:
     ecx = memory<u32>(esp + 0x1C);
     ecx = memory<u32>(ecx + 0x10);
-    enter(c, esp, 0x48C190u, 0x4A4787u);  // LandingTroop_OnShipLeft
+    enter(c, esp, game::exe::fn::planes::BSP_LandingTroop_OnShipLeft, game::exe::fn::landingTroopManager::launchTroops + 0x267);  // LandingTroop_OnShipLeft
 at4A4787:
     if (ebx != memory<u32>(edi + 4)) goto at4A4791;
-    enter(c, esp, 0xBF6713u, 0x4A4791u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x271);  // LIBCRT_unmatched_00bf6713
 at4A4791:
     edx = memory<u32>(ebx + 0x10);
     ebx = memory<u32>(esp + 0x68);
     memory<u8>(edx + 0x20) = u8(1);
     if (esi != memory<u32>(ebx + 4)) goto at4A47A6;
-    enter(c, esp, 0xBF6713u, 0x4A47A6u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x286);  // LIBCRT_unmatched_00bf6713
 at4A47A6:
     eax = memory<u32>(esi + 8);
     memory<u32>(eax + 0x10) = 0;
     if (esi != memory<u32>(ebx + 4)) goto at4A47BA;
-    enter(c, esp, 0xBF6713u, 0x4A47BAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x29A);  // LIBCRT_unmatched_00bf6713
 at4A47BA:
     ecx = memory<u32>(esi + 8);
     ebp = 1;
     push(c, 0xE4u);
     memory<u32>(ecx + 0x14) = ebp;
-    enter(c, esp, 0xBF681Bu, 0x4A47CFu);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::landingTroopManager::launchTroops + 0x2AF);  // operator_new_00bf681b
     edi = eax;
     esp += 4;
     memory<u32>(esp + 0x14) = edi;
@@ -242,7 +242,7 @@ at4A47BA:
     memory<u32>(esp + 0x60) = ebp;
     if (zero) goto at4A480B;
     if (esi != memory<u32>(ebx + 4)) goto at4A47EA;
-    enter(c, esp, 0xBF6713u, 0x4A47EAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x2CA);  // LIBCRT_unmatched_00bf6713
 at4A47EA:
     edx = memory<u32>(esp + 0x70);
     eax = memory<u32>(esp + 0x6C);
@@ -254,7 +254,7 @@ at4A47EA:
     push(c, ecx);
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0x4A0410u, 0x4A4807u);  // Unknown_VtCE66E0_Construct_004a0410
+    enter(c, esp, game::exe::fn::other::Unknown_VtCE66E0_Construct_004a0410, game::exe::fn::landingTroopManager::launchTroops + 0x2E7);  // Unknown_VtCE66E0_Construct_004a0410
     edi = eax;
     goto at4A480D;
 at4A480B:
@@ -263,7 +263,7 @@ at4A480D:
     { const u32 left = esi, right = memory<u32>(ebx + 4), result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x60) = 0xFFFFFFFFu;
     if (!zero) goto at4A481F;
-    enter(c, esp, 0xBF6713u, 0x4A481Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x2FF);  // LIBCRT_unmatched_00bf6713
 at4A481F:
     eax = memory<u32>(esi + 8);
     ecx = memory<u32>(eax);
@@ -287,12 +287,12 @@ at4A4846:
     push(c, edx);
     ecx += 0x28u;
     memory<u32>(esp + 0x34) = edi;
-    enter(c, esp, 0x4926A0u, 0x4A4860u);  // STL_Tree_InsertEqual_004926A0
+    enter(c, esp, game::exe::fn::other::STL_Tree_InsertEqual_004926A0, game::exe::fn::landingTroopManager::launchTroops + 0x340);  // STL_Tree_InsertEqual_004926A0
 at4A4860:
     ebx = memory<u32>(esp + 0x68);
 at4A4864:
     if (esi != memory<u32>(ebx + 4)) goto at4A486E;
-    enter(c, esp, 0xBF6713u, 0x4A486Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::landingTroopManager::launchTroops + 0x34E);  // LIBCRT_unmatched_00bf6713
 at4A486E:
     esi = memory<u32>(esi);
     edi = memory<u32>(esp + 0x68);
@@ -302,7 +302,7 @@ at4A487D:
     eax = memory<u32>(ebp + 4);
     memory<u32>(eax + 0x18) += 0xFFFFFFFFu;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2210u), 0x4A488Bu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::landingTroopManager::launchTroops + 0x36B);
     ecx = memory<u32>(esp + 0x58);
     edi = pop(c);
     esi = pop(c);
@@ -340,8 +340,8 @@ void function_4A48D0(Object_1* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 }
 
 x32::Rep rows[] = {
-    {0x4A4520, "auto_ships", "LandingTroopManager_LaunchTroops", enter_4A4520},
-    {0x4A48D0, "auto_ships", "function_4A48D0", GAME_MEMBER(function_4A48D0)},
+    {s32(game::exe::fn::landingTroopManager::launchTroops), "auto_ships", "LandingTroopManager_LaunchTroops", enter_4A4520},
+    {EXE_ROW(fn::ships::fn_4A48D0), "auto_ships", "function_4A48D0", GAME_MEMBER(function_4A48D0)},
 };
 extern "C" const x32::Fn k3a_004A48D0 = GAME_MEMBER(function_4A48D0); extern "C" void k3_004A48D0(x32::Cpu& c) { k3a_004A48D0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -4,16 +4,16 @@
 
 namespace game {
 using namespace scene;
-bool NodeFile::hasMore() { return call<bool>(kFileHasMore, this); }
-u32 NodeFile::readNumber() { return call(kFileReadNumber, this); }
-float NodeFile::readFloat() { return callFloat(kFileReadFloat, this); }
+bool NodeFile::hasMore() { return call<bool>(::game::exe::fn::scene::fileHasMore, this); }
+u32 NodeFile::readNumber() { return call(::game::exe::fn::scene::fileReadNumber, this); }
+float NodeFile::readFloat() { return callFloat(::game::exe::fn::scene::fileReadFloat, this); }
 void NodeFile::readText(String& to) {
     String text;                                                          // the game makes it, we free it
-    call(kFileReadText, this, {&text});
+    call(::game::exe::fn::scene::fileReadText, this, {&text});
     to.assign(text.view());
     text.destroy();
 }
-void NodeFile::skip() { call(kFileSkip, this); }
-FilePartReader::FilePartReader(NodeFile& inside) { call(kFileOpenPart, &inside, {&file_}); }
-FilePartReader::~FilePartReader() { call(kFileClosePart, &file_); }
+void NodeFile::skip() { call(::game::exe::fn::scene::fileSkip, this); }
+FilePartReader::FilePartReader(NodeFile& inside) { call(::game::exe::fn::scene::fileOpenPart, &inside, {&file_}); }
+FilePartReader::~FilePartReader() { call(::game::exe::fn::scene::fileClosePart, &file_); }
 }  // namespace game

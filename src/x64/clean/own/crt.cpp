@@ -4,7 +4,10 @@
 // Arguments the exe's function would refuse (it reports and ends the program) and a changed locale go to the translation.
 #include "x64/reg_common.inc"
 #include "crt/crt2008_shim.h"
-#include <windows.h>
+#include "shared/va_places.h"
+#if defined(_WIN32)
+#include <windows.h>                                                        // unused by the code; kept so the MSVC object stays byte-equal (its .drectve / .rdata order)
+#endif
 namespace {
 using x32::Cpu; using x32::u32; using x32::u16; using x32::u8; using x32::u64; using x32::m32; using x32::gp; using s64 = int64_t; using s64 = int64_t;
 namespace k = crt2008;
@@ -80,7 +83,11 @@ F_(qsort_) { if (!a(c, 0) || !a(c, 2) || !a(c, 3)) return old<VA>(c); GuestCmp g
 F_(qsort_s_) { if (!a(c, 0) || !a(c, 2) || !a(c, 3)) return old<VA>(c); GuestCmp g{&c, a(c, 3), a(c, 4)}; k::qsort_ctx(as(c, 0), a(c, 1), a(c, 2), &cmp3, &g); c.esp += 4; }
 
 // ---- printf / scanf: the guest's argument list has 4-byte numbers and pointers and 8-byte doubles; x64 has one 8-byte place for each
+#if defined(_MSC_VER)
 struct Args { u64 v[128]; int n = 0; bool ok = true; void put(u64 x) { if (n < 128) v[n++] = x; else ok = false; } va_list list() { return (va_list)v; } };
+#else
+struct Args { u64 v[128]; int n = 0; bool ok = true; VaPlaces places; void put(u64 x) { if (n < 128) v[n++] = x; else ok = false; } std::decay_t<va_list> list() { return places.over(v); } };
+#endif
 void printf_args(Args& r, const char* f, u32 sp) {
     const auto word = [&] { const u32 v = m32(sp); sp += 4; r.put(v); };
     while (*f) {

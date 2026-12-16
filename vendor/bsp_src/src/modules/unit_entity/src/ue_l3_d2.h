@@ -12,13 +12,13 @@
 
 namespace ue {
 
-constexpr u32 l3d2_kBagFind = 0x8F2260;            // thiscall(bag)(const char* key) ret 4 -> eax = prop {.., +4 type, +0C value}
-constexpr u32 l3d2_kFormat32 = 0x467310;           // cdecl(char buf[32], fmt, int)
-constexpr u32 l3d2_kRegisterPartyStock = 0x6BCF40; // thiscall(bag)
-constexpr u32 l3d2_kAddStock = 0x6CA770;           // thiscall(ops)(cls, n) ret 8
-constexpr u32 l3d2_kSetStockX = 0x6BF430;          // thiscall(ops)(cls, x) ret 8
-constexpr u32 l3d2_kSnapStockCount = 0x6BC190;     // thiscall(snap) -> eax
-constexpr u32 l3d2_kSnapSlotCount = 0x6BC270;      // thiscall(snap) -> eax
+constexpr u32 l3d2_kBagFind = ::game::exe::fn::scenePropertyBag::find;            // thiscall(bag)(const char* key) ret 4 -> eax = prop {.., +4 type, +0C value}
+constexpr u32 l3d2_kFormat32 = ::game::exe::fn::other::BSP_FormatToBuffer32;           // cdecl(char buf[32], fmt, int)
+constexpr u32 l3d2_kRegisterPartyStock = ::game::exe::fn::planes::BSP_AirOps_RegisterPartyPlaneStock; // thiscall(bag)
+constexpr u32 l3d2_kAddStock = ::game::exe::fn::planes::addStock;           // thiscall(ops)(cls, n) ret 8
+constexpr u32 l3d2_kSetStockX = ::game::exe::fn::other::fn_6BF430;          // thiscall(ops)(cls, x) ret 8
+constexpr u32 l3d2_kSnapStockCount = ::game::exe::fn::planes::function_6BC190;     // thiscall(snap) -> eax
+constexpr u32 l3d2_kSnapSlotCount = ::game::exe::fn::planes::function_6BC270;      // thiscall(snap) -> eax
 
 template <class E> inline u32 l3d2_find(E& e, u32 bag, u32 key) { return call_i(e, l3d2_kBagFind, bag, {key}); }
 
@@ -33,7 +33,7 @@ template <class E> inline void l3d2_slot_state(E& e, u32 r, u32 st_) {   // [r+2
     e.w32(r + 0x2C, st_);
     e.w32(r + 0x30, 0);
     if (e.r8(r + 0x34)) {
-        e.w32(r + 0x30, 0x40A00000u);
+        e.w32(r + 0x30, ::game::exe::floatBits(5.0f));
         e.w8(r + 0x34, 0);
     }
 }
@@ -44,21 +44,21 @@ template <class E> void l3d2_load_bag(E& e, u32 s, u32 src) {
     call_v(e, l3d2_kRegisterPartyStock, bag, {});
     const u32 cs = e.r32(s + 0xC);
     l3d_lock(e, cs);
-    const u32 n = e.r32(l3d2_find(e, bag, 0xCE56FC) + 0xC);
+    const u32 n = e.r32(l3d2_find(e, bag, ::game::exe::var::text::NumSlots) + 0xC);
     l3d2_clear_slots(e, s);
     for (i32 k = (i32)n; k > 0; --k) l3d_slots_push_default(e, s);
-    e.w32(s + 0x58, e.r32(l3d2_find(e, bag, 0xCF88E8) + 0xC));
+    e.w32(s + 0x58, e.r32(l3d2_find(e, bag, ::game::exe::var::text::MaxInAirPlanes) + 0xC));
     const u32 mark = e.local_mark();
     const u32 buf = e.local(0x20);
     for (u32 k = 1; (i32)k <= 12; ++k) {                                // 6CB0D0 stock entries
-        call_v(e, l3d2_kFormat32, 0, {buf, 0xCE5718, k});
+        call_v(e, l3d2_kFormat32, 0, {buf, ::game::exe::var::text::PlaneStock_d, k});
         const u32 b = l3d2_find(e, bag, buf);
         if (!b || e.r32(b + 4) != 6) continue;
         const u32 sub = e.r32(b + 0xC);
         if (!sub) continue;
-        const u32 name = e.r32(l3d2_find(e, sub, 0xCE4780) + 0xC);
-        const u32 cnt = e.r32(l3d2_find(e, sub, 0xCE5710) + 0xC);
-        const u32 x = e.r32(l3d2_find(e, sub, 0xCF88DC) + 0xC);
+        const u32 name = e.r32(l3d2_find(e, sub, ::game::exe::var::planes::nameType) + 0xC);
+        const u32 cnt = e.r32(l3d2_find(e, sub, ::game::exe::var::text::Count) + 0xC);
+        const u32 x = e.r32(l3d2_find(e, sub, ::game::exe::var::text::SquadLimit) + 0xC);
         if (!cnt) continue;
         const u32 cls = e.call(l3d_kVehicleClassGetOrCreateThunk, name, nullptr, 0, RET_EAX, 1).eax;
         call_v(e, l3d2_kAddStock, s, {cls, cnt});
@@ -70,15 +70,15 @@ template <class E> void l3d2_load_bag(E& e, u32 s, u32 src) {
         const u32 cnt = e.r32(s + 0x50);
         l3d_unlock(e, cs2);
         if ((i32)idx >= (i32)cnt) break;
-        call_v(e, l3d2_kFormat32, 0, {buf, 0xCE56F4, idx + 1});
+        call_v(e, l3d2_kFormat32, 0, {buf, ::game::exe::var::text::Slot_d, idx + 1});
         const u32 b = l3d2_find(e, bag, buf);
         if (!b || e.r32(b + 4) != 6) continue;
         const u32 sub = e.r32(b + 0xC);
         if (!sub) continue;
-        const u32 name = e.r32(l3d2_find(e, sub, 0xCE4780) + 0xC);
-        const u32 num = e.r32(l3d2_find(e, sub, 0xCE5710) + 0xC);
-        const u32 x10 = e.r32(l3d2_find(e, sub, 0xCF88D8) + 0xC);
-        const u32 f = l3d2_find(e, sub, 0xCF88C8);
+        const u32 name = e.r32(l3d2_find(e, sub, ::game::exe::var::planes::nameType) + 0xC);
+        const u32 num = e.r32(l3d2_find(e, sub, ::game::exe::var::text::Count) + 0xC);
+        const u32 x10 = e.r32(l3d2_find(e, sub, ::game::exe::var::text::Arm) + 0xC);
+        const u32 f = l3d2_find(e, sub, ::game::exe::var::text::FakeAllocated);
         const bool launched = f && e.r32(f + 4) == 3 && e.r8(f + 0xC) != 0;
         if (!num) continue;
         const u32 cls = e.call(l3d_kVehicleClassGetOrCreateThunk, name, nullptr, 0, RET_EAX, 1).eax;
@@ -125,8 +125,8 @@ template <class E> void l3d2_load_snapshot(E& e, u32 s, u32 src) {
         chk(0x1C, 20, j);
         const u32 h = e.r16(e.r32(o + 0x1C) + j * 20 + 0xC);           // entity handle -> squadron
         u32 sq;
-        if ((i32)h < (i32)e.r32(0xF89A10)) sq = e.r32(((h - e.r32(0xF89A0C)) << 4) + e.r32(0xF89A54) + 0xC);
-        else sq = e.r32(((h - e.r32(0xF89A60)) << 4) + e.r32(0xF89AA8) + 0xC);
+        if ((i32)h < (i32)e.r32(::game::exe::var::data::endOfFirstUnits)) sq = e.r32(((h - e.r32(::game::exe::var::planes::lowNumbers)) << 4) + e.r32(::game::exe::var::data::firstUnitTable) + 0xC);
+        else sq = e.r32(((h - e.r32(::game::exe::var::planes::highNumbers)) << 4) + e.r32(::game::exe::var::data::secondUnitTable) + 0xC);
         chk(0x1C, 20, j);
         const u32 st_ = e.r32(e.r32(o + 0x1C) + j * 20 + 0x10);
         const u32 cls = name ? e.call(l3d_kVehicleClassGetOrCreateThunk, name, nullptr, 0, RET_EAX, 1).eax : 0u;
@@ -151,11 +151,11 @@ template <class E> void l3d2_load_snapshot(E& e, u32 s, u32 src) {
 // keeps its previous value exactly as in the exe. Reader R = F+44h (vt CE44FC, LuaObject vector R+4: begin R+8, end R+0Ch).
 // Keys/out descriptors are 8-byte structs passed by value {tag, value}: tag 0 = string key, 1 = int, 2 = float,
 // 3 = bool (byte), 4 = object; ReadField(R)(key, out) ret 10h, ReadFieldOrDefault(R)(key, out, def) ret 18h, vt+10h = ReadField.
-constexpr u32 l3d2_kEnterKey = 0xBD8E20, l3d2_kHasKey = 0xBD5EB0, l3d2_kReadField = 0xBD6830;
-constexpr u32 l3d2_kReadFieldOrDefault = 0xBD68D0, l3d2_kLeaveKey = 0xBD7A20, l3d2_kLuaObjectDestruct = 0xB67700;
-constexpr u32 l3d2_kList10BuyNode = 0x4857F0, l3d2_kList10IncSize = 0x48FC80;   // list [ops+10h] of dwords
-constexpr u32 l3d2_kList40BuyNode = 0x6BFAE0, l3d2_kList40IncSize = 0x6C8930;   // list [ops+40h] of {cls, n, x}
-constexpr u32 l3d2_kTrackRecordAdd = 0x6CAA10;                                   // thiscall(vec [ops+A4h])(rec*) ret 4
+constexpr u32 l3d2_kEnterKey = ::game::exe::fn::saved::enterKey, l3d2_kHasKey = ::game::exe::fn::script::BSP_LuaReader_HasKey, l3d2_kReadField = ::game::exe::fn::saved::readField;
+constexpr u32 l3d2_kReadFieldOrDefault = ::game::exe::fn::script::BSP_LuaReader_ReadFieldOrDefault, l3d2_kLeaveKey = ::game::exe::fn::saved::leaveKey, l3d2_kLuaObjectDestruct = ::game::exe::fn::lua::end;
+constexpr u32 l3d2_kList10BuyNode = ::game::exe::fn::shared::makeValueNode, l3d2_kList10IncSize = ::game::exe::fn::other::valueListGrow;   // list [ops+10h] of dwords
+constexpr u32 l3d2_kList40BuyNode = ::game::exe::fn::menu::STL_List_BuyNode12, l3d2_kList40IncSize = ::game::exe::fn::other::fn_6C8930;   // list [ops+40h] of {cls, n, x}
+constexpr u32 l3d2_kTrackRecordAdd = ::game::exe::fn::other::fn_6CAA10;                                   // thiscall(vec [ops+A4h])(rec*) ret 4
 template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
     const u32 R = L + 0x44;
     auto enter = [&](u32 t, u32 v) { call_v(e, l3d2_kEnterKey, R, {t, v}); };
@@ -164,9 +164,9 @@ template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
     auto rd = [&](u32 key, u32 t, u32 dst) { call_v(e, l3d2_kReadField, R, {0, key, t, dst}); };
     auto rdv = [&](u32 key, u32 t, u32 dst) { call_v(e, vfn(e, R, 0x10), R, {0, key, t, dst}); };   // vt+10h
     l3e_saved_lua_reader(e, e.r32(s + 0x7C), R);                       // 6CB8A0..6CB8B3
-    enter(0, 0xCF88BC);
-    if (has(0, 0xCF87B4)) {                                            // 6CB904 list [ops+10h]
-        enter(0, 0xCF87B4);
+    enter(0, ::game::exe::var::text::airBase);
+    if (has(0, ::game::exe::var::text::readySlots)) {                                            // 6CB904 list [ops+10h]
+        enter(0, ::game::exe::var::text::readySlots);
         for (e.w32(L + 0x14, 0); has(1, e.r32(L + 0x14)); e.w32(L + 0x14, e.r32(L + 0x14) + 1)) {
             call_v(e, l3d2_kReadField, R, {1, e.r32(L + 0x14), 1, L + 0x34});   // key {1, i} -> out {1, &F34}
             const u32 lst = s + 0x10, head = e.r32(s + 0x14);            // inline push_back
@@ -180,12 +180,12 @@ template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
     }
     const u32 cs1 = e.r32(s + 4);                                       // 6CB9BB queue [ops+84h]
     l3d_lock(e, cs1);
-    if (has(0, 0xCF87A0)) {
-        enter(0, 0xCF87A0);
+    if (has(0, ::game::exe::var::text::landingSquadrons)) {
+        enter(0, ::game::exe::var::text::landingSquadrons);
         for (u32 i = 0; has(1, i); ++i) {
             enter(1, i);
-            rdv(0xCF8794, 4, L + 0x34);
-            rd(0xCF8788, 1, L + 0x20);
+            rdv(::game::exe::var::text::squadronID, 4, L + 0x34);
+            rd(::game::exe::var::text::waitingPos, 1, L + 0x20);
             leave();
             const u32 rec = L + 0xC8;
             e.w32(rec, e.r32(L + 0x34));
@@ -200,16 +200,16 @@ template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
     l3d_unlock(e, cs1);
     const u32 cs2 = e.r32(s + 8);                                       // 6CBB31 tracked records [ops+A4h]
     l3d_lock(e, cs2);
-    if (has(0, 0xCF8778)) {
-        enter(0, 0xCF8778);
+    if (has(0, ::game::exe::var::text::landingPlanes)) {
+        enter(0, ::game::exe::var::text::landingPlanes);
         for (u32 i = 0; has(1, i); ++i) {
             enter(1, i);
-            rdv(0xCF8770, 4, L + 0x34);
-            rd(0xCF8764, 2, L + 0x20);
-            rd(0xCF8758, 2, L + 0x38);
-            rd(0xCF874C, 3, L + 0x1F);
-            rd(0xCF8744, 3, L + 0x67);
-            rdv(0xCE7324, 1, L + 0x28);
+            rdv(::game::exe::var::text::planeID, 4, L + 0x34);
+            rd(::game::exe::var::text::distance, 2, L + 0x20);
+            rd(::game::exe::var::text::speedmul, 2, L + 0x38);
+            rd(::game::exe::var::text::leftside, 3, L + 0x1F);
+            rd(::game::exe::var::text::abort, 3, L + 0x67);
+            rdv(::game::exe::var::text::state, 1, L + 0x28);
             leave();
             const u32 rec = L + 0xC8;
             e.w8(rec + 0xD, e.r8(L + 0x1F));
@@ -223,7 +223,7 @@ template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
         leave();
     }
     l3d_unlock(e, cs2);
-    rdv(0xCF8730, 4, L + 0x34);                                         // 6CBD7C squadron pair [ops+24h]
+    rdv(::game::exe::var::text::launchingSquadronID, 4, L + 0x34);                                         // 6CBD7C squadron pair [ops+24h]
     {
         const u32 sq = e.r32(L + 0x34), pair = s + 0x24, cur = e.r32(s + 0x38);
         if (cur != sq) {
@@ -232,15 +232,15 @@ template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
             if (sq) e.call(l3d_kObserverRegisterPair, sq, nullptr, 0, RET_VOID, pair);
         }
     }
-    rd(0xCF8720, 1, s + 0x58);
-    call_v(e, l3d2_kReadFieldOrDefault, R, {0, 0xCF8710, 3, s + 0x1C, 3, 0});   // default bool false (byte)
-    call_v(e, l3d2_kReadFieldOrDefault, R, {0, 0xCF8700, 3, s + 0x1D, 3, 0});
-    call_v(e, l3d2_kReadFieldOrDefault, R, {0, 0xCF86F0, 1, s + 0x20, 1, 3});
+    rd(::game::exe::var::text::maxInAirPlanes, 1, s + 0x58);
+    call_v(e, l3d2_kReadFieldOrDefault, R, {0, ::game::exe::var::text::runwayFailure, 3, s + 0x1C, 3, 0});   // default bool false (byte)
+    call_v(e, l3d2_kReadFieldOrDefault, R, {0, ::game::exe::var::text::hangarFailure, 3, s + 0x1D, 3, 0});
+    call_v(e, l3d2_kReadFieldOrDefault, R, {0, ::game::exe::var::text::suppplanetypes, 1, s + 0x20, 1, 3});
     const u32 cs3 = e.r32(s + 0xC);                                     // 6CBEC9 slots
     e.w32(L + 0x10, cs3);
     l3d_lock(e, cs3);
-    if (has(0, 0xCF86E8)) {
-        enter(0, 0xCF86E8);
+    if (has(0, ::game::exe::var::text::slots)) {
+        enter(0, ::game::exe::var::text::slots);
         e.w32(L + 0x18, 0);
         for (u32 j = 0;; ++j) {
             e.w32(L + 0x24, j);
@@ -248,12 +248,12 @@ template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
             if (!(e.r32(s + 0x50) > j)) l3d_slots_push_default(e, s);
             const u32 base = e.r32(s + 0x4C);
             enter(1, j);
-            rd(0xCF86E0, 1, L + 0x34);
-            rd(0xCF86D8, 1, L + 0x20);
-            rd(0xCF86CC, 1, L + 0x6C);
-            rdv(0xCF8794, 4, L + 0x38);
-            rdv(0xCF86C0, 4, L + 0x14);
-            rdv(0xCE7324, 1, L + 0x68);
+            rd(::game::exe::var::text::classID, 1, L + 0x34);
+            rd(::game::exe::var::text::count, 1, L + 0x20);
+            rd(::game::exe::var::text::equipment, 1, L + 0x6C);
+            rdv(::game::exe::var::text::squadronID, 4, L + 0x38);
+            rdv(::game::exe::var::text::targetID, 4, L + 0x14);
+            rdv(::game::exe::var::text::state, 1, L + 0x68);
             const u32 name = e.r32(L + 0x34);
             const u32 cls = name ? e.call(l3d_kVehicleClassGetOrCreateThunk, name, nullptr, 0, RET_EAX, 1).eax : 0u;
             const u32 r = base + e.r32(L + 0x18);
@@ -289,13 +289,13 @@ template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
         leave();
     }
     l3d_unlock(e, cs3);
-    if (has(0, 0xCF86B8)) {                                            // 6CC3F2 list [ops+40h]
-        enter(0, 0xCF86B8);
+    if (has(0, ::game::exe::var::text::stock)) {                                            // 6CC3F2 list [ops+40h]
+        enter(0, ::game::exe::var::text::stock);
         for (e.w32(L + 0x14, 0); has(1, e.r32(L + 0x14)); e.w32(L + 0x14, e.r32(L + 0x14) + 1)) {
             enter(1, e.r32(L + 0x14));
-            rd(0xCF86E0, 1, L + 0x6C);
-            rd(0xCF86D8, 1, L + 0x68);
-            rd(0xCF86AC, 1, L + 0x10);
+            rd(::game::exe::var::text::classID, 1, L + 0x6C);
+            rd(::game::exe::var::text::count, 1, L + 0x68);
+            rd(::game::exe::var::text::squadLimit, 1, L + 0x10);
             leave();
             const u32 cls = e.call(l3d_kVehicleClassGetOrCreateThunk, e.r32(L + 0x6C), nullptr, 0, RET_EAX, 1).eax;
             const u32 rec = L + 0xC8;
@@ -311,7 +311,7 @@ template <class E> void l3d2_load_lua(E& e, u32 s, u32 L) {
         leave();
     }
     leave();                                                            // 6CC55C: the outer key CF88BC
-    e.w32(R, 0xCE44FC);                                                 // inline ~LuaReader
+    e.w32(R, ::game::exe::vtable::LuaReader);                                                 // inline ~LuaReader
     const u32 b = e.r32(R + 8);
     if (b) {
         for (u32 p = b, end = e.r32(R + 0xC); p != end; p += 0x14) call_v(e, l3d2_kLuaObjectDestruct, p, {});

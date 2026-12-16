@@ -4,15 +4,15 @@
 #include "xships4060e0e_types.h"
 
 namespace game::xships4060e0e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-inline Ref<Ref<Object_2>>& g_109EA00 = global<Ref<Ref<Object_2>>>(0x109EA00);
-inline s32& g_109EA04 = global<s32>(0x109EA04);
-inline s32& g_109EA08 = global<s32>(0x109EA08);
-inline s32& g_109EA30 = global<s32>(0x109EA30);
-inline Ref<Ref<Object_4>>& g_109EA34 = global<Ref<Ref<Object_4>>>(0x109EA34);
-inline u32& g_109EA40 = global<u32>(0x109EA40);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+inline Ref<Ref<Object_2>>& g_109EA00 = global<Ref<Ref<Object_2>>>(game::exe::var::data::data_109EA00);
+inline s32& g_109EA04 = global<s32>(game::exe::var::data::data_109EA04);
+inline s32& g_109EA08 = global<s32>(game::exe::var::data::data_109EA08);
+inline s32& g_109EA30 = global<s32>(game::exe::var::data::data_109EA30);
+inline Ref<Ref<Object_4>>& g_109EA34 = global<Ref<Ref<Object_4>>>(game::exe::var::data::data_109EA34);
+inline u32& g_109EA40 = global<u32>(game::exe::var::data::data_109EA40);
 namespace exe {
-inline s32 DYN_Vector4_SetCapacity(Word eax_, Word esi_) { return callWith<s32>(0x40EE00, {{&Cpu::eax, eax_}, {&Cpu::esi, esi_}}, {}); }
+inline s32 DYN_Vector4_SetCapacity(Word eax_, Word esi_) { return callWith<s32>(game::exe::fn::other::DYN_Vector4_SetCapacity_0040EE00, {{&Cpu::eax, eax_}, {&Cpu::esi, esi_}}, {}); }
 }
 }

@@ -31,7 +31,7 @@ s32 vsub_iter_step_z(Object_1* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAEB310, "auto_scene", "vsub_iter_step_z", GAME_MEMBER(vsub_iter_step_z)},
+    {EXE_ROW(fn::other::vsub_iter_step_z_00aeb310), "auto_scene", "vsub_iter_step_z", GAME_MEMBER(vsub_iter_step_z)},
 };
 extern "C" const x32::Fn k3a_00AEB310 = GAME_MEMBER(vsub_iter_step_z); extern "C" void k3_00AEB310(x32::Cpu& c) { k3a_00AEB310(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -4,7 +4,7 @@
 namespace effects {
 void TraceLook::construct() {
     std::memset(static_cast<void*>(this), 0, sizeof(*this));
-    table = calls::kTraceLookTable;
+    table = exe::vtable::TraceLook;
     picturesRepeat = 1;
     pictureSpeed = 1.0f;
     width = 0.1f;
@@ -35,7 +35,7 @@ u32 randomColour(const Ref<Curve> (&curves)[3]) {                         // the
 }
 TraceLook* newLook(const TracerKind& kind) {
     auto* look = static_cast<TraceLook*>(allocate(sizeof(TraceLook)));
-    const TracerResources& shared = *call<TracerResources*>(calls::kTracerResourcesOf, 0);
+    const TracerResources& shared = *call<TracerResources*>(exe::fn::effects::tracerResourcesOf, 0);
     look->construct();
     look->width = randomValue(kind.width.get());
     look->widthSpeed = randomValue(kind.widthSpeed.get());
@@ -67,11 +67,11 @@ TraceLook* newLook(const TracerKind& kind) {
     return look;
 }
 Trace* newTrace() {
-    void* memory = call<void*>(calls::kNewTrace, 0);
+    void* memory = call<void*>(exe::fn::effects::newTrace, 0);
     if (!memory) return nullptr;
     const OwnedString name("Traceline");
-    call(calls::kTraceConstruct, memory, {&name});
-    *static_cast<u32*>(memory) = calls::kTraceTable;
+    call(exe::fn::effects::traceConstruct, memory, {&name});
+    *static_cast<u32*>(memory) = exe::vtable::EffectsTrace;
     return static_cast<Trace*>(memory);
 }
 void beginTracer(TracerKind* kind, Particle* p, FlyingEmitter* from) {

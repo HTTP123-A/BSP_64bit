@@ -53,7 +53,7 @@ BotTaskPullUp* BotTaskPullUp_ConstructFromStream(BotTaskPullUp* self, s32 arg1, 
 
 // 9BB2C0
 s32 BotTaskTightTurn_GetRobotsRow() {
-    return 0xf8a4b8;
+    return s32(game::exe::var::data::data_F8A4B8);
 }
 
 // 9BB2D0
@@ -86,7 +86,7 @@ BotTaskLeaveAlone* BotTaskLeaveAlone_Construct(BotTaskLeaveAlone* self, s32 arg1
 
 // 9BB6A0
 s32 BotTaskLeaveAlone_Slot5C() {
-    return 0xf8a4a8;
+    return s32(game::exe::var::data::data_F8A4A8);
 }
 
 // 9BB6C0
@@ -114,18 +114,18 @@ BotTaskLeaveAlone* BotTaskLeaveAlone_ConstructFromStream(BotTaskLeaveAlone* self
 }
 
 x32::Rep rows[] = {
-    {0x9BAFC0, "auto_ai", "BotTaskPullUp_Construct", GAME_MEMBER(BotTaskPullUp_Construct)},
-    {0x9BB150, "auto_ai", "BotTaskPullUp_GetName", GAME_STDCALL(BotTaskPullUp_GetName)},
-    {0x9BB170, "auto_ai", "BotTaskConditioned_DestructBodyThunk", GAME_MEMBER(BotTaskConditioned_DestructBodyThunk)},
-    {0x9BB180, "auto_ai", "BotTaskPullUp_ConstructFromStream", GAME_MEMBER(BotTaskPullUp_ConstructFromStream)},
-    {0x9BB2C0, "auto_ai", "BotTaskTightTurn_GetRobotsRow", GAME_STDCALL(BotTaskTightTurn_GetRobotsRow)},
-    {0x9BB2D0, "auto_ai", "BotTaskTightTurn_GetName", GAME_STDCALL(BotTaskTightTurn_GetName)},
-    {0x9BB2F0, "auto_ai", "BotTaskTightTurn_ConstructFromStream", GAME_MEMBER(BotTaskTightTurn_ConstructFromStream)},
-    {0x9BB640, "auto_ai", "BotTaskLeaveAlone_Construct", GAME_MEMBER(BotTaskLeaveAlone_Construct)},
-    {0x9BB6A0, "auto_ai", "BotTaskLeaveAlone_Slot5C", GAME_STDCALL(BotTaskLeaveAlone_Slot5C)},
-    {0x9BB6C0, "auto_ai", "BotTaskLeaveAlone_VSlot38_CountAbove10", GAME_MEMBER(BotTaskLeaveAlone_VSlot38_CountAbove10)},
-    {0x9BB6F0, "auto_ai", "BotTaskLeaveAlone_GetName", GAME_STDCALL(BotTaskLeaveAlone_GetName)},
-    {0x9BB710, "auto_ai", "BotTaskLeaveAlone_ConstructFromStream", GAME_MEMBER(BotTaskLeaveAlone_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotTaskPullUp_Construct), "auto_ai", "BotTaskPullUp_Construct", GAME_MEMBER(BotTaskPullUp_Construct)},
+    {EXE_ROW(fn::ai::BotTaskPullUp_GetName), "auto_ai", "BotTaskPullUp_GetName", GAME_STDCALL(BotTaskPullUp_GetName)},
+    {EXE_ROW(fn::ai::BotTaskConditioned_DestructBodyThunk), "auto_ai", "BotTaskConditioned_DestructBodyThunk", GAME_MEMBER(BotTaskConditioned_DestructBodyThunk)},
+    {EXE_ROW(fn::ai::BSP_BotTaskPullUp_ConstructFromStream), "auto_ai", "BotTaskPullUp_ConstructFromStream", GAME_MEMBER(BotTaskPullUp_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotTaskTightTurn_GetRobotsRow), "auto_ai", "BotTaskTightTurn_GetRobotsRow", GAME_STDCALL(BotTaskTightTurn_GetRobotsRow)},
+    {EXE_ROW(fn::ai::BotTaskTightTurn_GetName), "auto_ai", "BotTaskTightTurn_GetName", GAME_STDCALL(BotTaskTightTurn_GetName)},
+    {EXE_ROW(fn::ai::BSP_BotTaskTightTurn_ConstructFromStream), "auto_ai", "BotTaskTightTurn_ConstructFromStream", GAME_MEMBER(BotTaskTightTurn_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_Construct), "auto_ai", "BotTaskLeaveAlone_Construct", GAME_MEMBER(BotTaskLeaveAlone_Construct)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_Slot5C), "auto_ai", "BotTaskLeaveAlone_Slot5C", GAME_STDCALL(BotTaskLeaveAlone_Slot5C)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_VSlot38_CountAbove10), "auto_ai", "BotTaskLeaveAlone_VSlot38_CountAbove10", GAME_MEMBER(BotTaskLeaveAlone_VSlot38_CountAbove10)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_GetName), "auto_ai", "BotTaskLeaveAlone_GetName", GAME_STDCALL(BotTaskLeaveAlone_GetName)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLeaveAlone_ConstructFromStream), "auto_ai", "BotTaskLeaveAlone_ConstructFromStream", GAME_MEMBER(BotTaskLeaveAlone_ConstructFromStream)},
 };
 extern "C" const x32::Fn k3a_009BB180 = GAME_MEMBER(BotTaskPullUp_ConstructFromStream); extern "C" void k3_009BB180(x32::Cpu& c) { k3a_009BB180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BB2F0 = GAME_MEMBER(BotTaskTightTurn_ConstructFromStream); extern "C" void k3_009BB2F0(x32::Cpu& c) { k3a_009BB2F0(c); }   // K3 direct target

@@ -54,7 +54,7 @@ void ShipSystems_SinkGridEffects(ShipSystems* self) {
 }
 
 x32::Rep rows[] = {
-    {0x933DA0, "auto_effects", "ShipSystems_SinkGridEffects", GAME_MEMBER(ShipSystems_SinkGridEffects)},
+    {EXE_ROW(fn::shipSystems::sinkGridEffects), "auto_effects", "ShipSystems_SinkGridEffects", GAME_MEMBER(ShipSystems_SinkGridEffects)},
 };
 const bool installed = install(rows);
 }  // namespace

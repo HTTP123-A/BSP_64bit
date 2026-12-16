@@ -19,7 +19,7 @@ template <class R, class E> inline u32 look_at_b63f10(E& e, u32 out, u32 eye, u3
 
 // 0085E4D0 BSP_Matrix_RotateByAngularVelocity (ecx = out, edx = in, [4..C] = w.x, w.y, w.z, [10] = dt; ret 10h).
 // The look-at eye is the exe global vec3 at 0xF87574 (always zero, see mgf_geom3.h); out is untouched when |w| ~ 0.
-constexpr u32 kZeroVec3 = 0xF87574;
+constexpr u32 kZeroVec3 = ::game::exe::var::nowhere;
 template <class R, class E> inline void rotate_angvel_85e4d0(E& e, u32 out, u32 in, u32 wx, u32 wy, u32 wz, u32 dt) {
     const u32 w[3] = {wx, wy, wz};
     mgf::Vec3f v;
@@ -49,7 +49,7 @@ template <class R, class E> inline float weighted_score_6058a0(E& e, u32 self) {
     if (c) {
         const u32 res = ci(e, vt(c, 0x220), c, {0u});
         const u32 pose = e.r32(self + 0x168);
-        if (!(e.r32(pose + 0xC8) & 0xFF)) cv(e, 0x414DB0, pose, {});
+        if (!(e.r32(pose + 0xC8) & 0xFF)) cv(e, ::game::exe::fn::entity::refreshWorld, pose, {});
         in.has_child = true;
         in.num = mgf::float_of(e.r32(pose + 0x100));
         in.den = mgf::float_of(e.r32(res + 0xE0));
@@ -65,7 +65,7 @@ template <class R, class E> inline float weighted_score_6058a0(E& e, u32 self) {
         const u32 o = e.r32(self + 0x168);
         in.velocity = ld_raw<mgf::Vec3f>(e, ci(e, vt(o, 0x34), o, {tmp}));
         const u32 pose = e.r32(self + 0x168);
-        if (!(e.r32(pose + 0xC8) & 0xFF)) cv(e, 0x414DB0, pose, {});
+        if (!(e.r32(pose + 0xC8) & 0xFF)) cv(e, ::game::exe::fn::entity::refreshWorld, pose, {});
         in.row = ld_raw<mgf::Vec3f>(e, pose + 0xDC);
         e.local_release(mk);
     }
@@ -75,7 +75,7 @@ template <class R, class E> inline float weighted_score_6058a0(E& e, u32 self) {
 // 0092D000 BSP_GroundRayMarch (ecx = self, [4] = step, [8] = start, [C] = out; ret 0Ch) -> eax = the last al of the query.
 // ENV remains: 00903860 World_GroundHeightAt (ecx = [[self+1C]+30], point = out, &h; ret 8) per step; out is stored
 // before each query (the exe's out holds the same bits there). step must not alias out (the exe re-reads it).
-constexpr u32 kGroundHeightAt = 0x903860;
+constexpr u32 kGroundHeightAt = ::game::exe::fn::planes::groundHeight;
 template <class R, class E> inline u32 ground_march_92d000(E& e, u32 self, u32 step, u32 start, u32 out) {
     const mgf::Vec3f st = ld_raw<mgf::Vec3f>(e, step), s0 = ld_raw<mgf::Vec3f>(e, start);
     const u32 mk = e.local_mark();

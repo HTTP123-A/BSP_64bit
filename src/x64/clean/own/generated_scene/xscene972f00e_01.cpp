@@ -26,7 +26,7 @@ EntityWarning* EntityWarning_ConstructBase(EntityWarning* self, Observer* observ
     object->field_8 = 0;
     object->field_C = 0;
     object->field_10 = 0;
-    self->field_0 = 0xd1b230;
+    self->field_0 = game::exe::var::rdata::rdata_D1B230;
     object->field_0 = kTable_EntityWarning_;
     self->observer_80.address = addressOf(observer);
     exe::Observer_RegisterPair(observer, object);
@@ -37,7 +37,7 @@ EntityWarning* EntityWarning_ConstructBase(EntityWarning* self, Observer* observ
 EntityWarning* EntityWarning_ConstructWithId(EntityWarning* self, Observer* observer, String* string) {
     exe::EntityWarning_ConstructBase(self, observer, 0);
     auto* string2 = &self->field_4;
-    self->field_0 = 0xd1b26c;
+    self->field_0 = game::exe::var::rdata::rdata_D1B26C;
     part<s32>(self->items_6C, 0) = kTable_EntityWarning__;
     string2->assign(*string);
     return self;
@@ -239,18 +239,18 @@ void SpatialIndex_RemoveLooseNode(SpatialIndex* self, s32 extra) {
 }
 
 x32::Rep rows[] = {
-    {0x972F00, "auto_scene", "EntityKilledSubscription_Load", GAME_MEMBER(EntityKilledSubscription_Load)},
-    {0x973B60, "auto_scene", "EntityWarning_OnObservedReleased", GAME_MEMBER(EntityWarning_OnObservedReleased)},
-    {0x973BA0, "auto_scene", "EntityWarning_ConstructBase", GAME_MEMBER(EntityWarning_ConstructBase)},
-    {0x974150, "auto_scene", "EntityWarning_ConstructWithId", GAME_MEMBER(EntityWarning_ConstructWithId)},
-    {0x9761D0, "auto_scene", "WarningManager_IsEntityReportable", GAME_MEMBER(WarningManager_IsEntityReportable)},
-    {0x97D210, "auto_scene", "EntityKilledSubscription_Construct", GAME_MEMBER(EntityKilledSubscription_Construct)},
-    {0x97D2C0, "auto_scene", "EntityKilledSubscription_Destruct", GAME_MEMBER(EntityKilledSubscription_Destruct)},
-    {0x97F490, "auto_scene", "EntityWarning_Activate", GAME_MEMBER(EntityWarning_Activate)},
-    {0x98A2C0, "auto_scene", "SpatialNode_DetachFromParent", GAME_MEMBER(SpatialNode_DetachFromParent)},
-    {0x98A310, "auto_scene", "SpatialIndex_RegisterNodeCells", GAME_REGISTERS(SpatialIndex_RegisterNodeCells)},
-    {0x98A3D0, "auto_scene", "SpatialIndex_UnregisterNodeCells", GAME_REGISTERS(SpatialIndex_UnregisterNodeCells)},
-    {0x98A4C0, "auto_scene", "SpatialIndex_RemoveLooseNode", GAME_REGISTERS(SpatialIndex_RemoveLooseNode)},
+    {EXE_ROW(fn::scene::EntityKilledSubscription_Load), "auto_scene", "EntityKilledSubscription_Load", GAME_MEMBER(EntityKilledSubscription_Load)},
+    {EXE_ROW(fn::scene::EntityWarning_OnObservedReleased), "auto_scene", "EntityWarning_OnObservedReleased", GAME_MEMBER(EntityWarning_OnObservedReleased)},
+    {EXE_ROW(fn::mission::makeUnitWarning), "auto_scene", "EntityWarning_ConstructBase", GAME_MEMBER(EntityWarning_ConstructBase)},
+    {EXE_ROW(fn::other::BSP_EntityWarning_ConstructWithId), "auto_scene", "EntityWarning_ConstructWithId", GAME_MEMBER(EntityWarning_ConstructWithId)},
+    {EXE_ROW(fn::scene::WarningManager_IsEntityReportable), "auto_scene", "WarningManager_IsEntityReportable", GAME_MEMBER(WarningManager_IsEntityReportable)},
+    {EXE_ROW(fn::scene::EntityKilledSubscription_Construct), "auto_scene", "EntityKilledSubscription_Construct", GAME_MEMBER(EntityKilledSubscription_Construct)},
+    {EXE_ROW(fn::scene::EntityKilledSubscription_Destruct), "auto_scene", "EntityKilledSubscription_Destruct", GAME_MEMBER(EntityKilledSubscription_Destruct)},
+    {EXE_ROW(fn::scene::EntityWarning_Activate), "auto_scene", "EntityWarning_Activate", GAME_MEMBER(EntityWarning_Activate)},
+    {EXE_ROW(fn::other::BSP_SpatialNode_DetachFromParent), "auto_scene", "SpatialNode_DetachFromParent", GAME_MEMBER(SpatialNode_DetachFromParent)},
+    {EXE_ROW(fn::other::BSP_SpatialIndex_RegisterNodeCells), "auto_scene", "SpatialIndex_RegisterNodeCells", GAME_REGISTERS(SpatialIndex_RegisterNodeCells)},
+    {EXE_ROW(fn::other::BSP_SpatialIndex_UnregisterNodeCells), "auto_scene", "SpatialIndex_UnregisterNodeCells", GAME_REGISTERS(SpatialIndex_UnregisterNodeCells)},
+    {EXE_ROW(fn::other::BSP_SpatialIndex_RemoveLooseNode), "auto_scene", "SpatialIndex_RemoveLooseNode", GAME_REGISTERS(SpatialIndex_RemoveLooseNode)},
 };
 extern "C" const x32::Fn k3a_00973BA0 = GAME_MEMBER(EntityWarning_ConstructBase); extern "C" void k3_00973BA0(x32::Cpu& c) { k3a_00973BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00974150 = GAME_MEMBER(EntityWarning_ConstructWithId); extern "C" void k3_00974150(x32::Cpu& c) { k3a_00974150(c); }   // K3 direct target

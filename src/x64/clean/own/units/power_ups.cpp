@@ -50,15 +50,15 @@ struct PowerUpMessage { u32 words[0x1C / 4]; String unknown1C; u8 rest[0x40]; };
 void tellOthers(const Item& item, int player) {
     constexpr u32 kEnds = 2;
     PowerUpMessage message;
-    const u32 made = call(calls::kMakePowerUpMessage, &message, {player, &item, kEnds, item.building->key, 0});
-    call(calls::kSendToAll, addressOf(theGame()) + 0x1EF0, {made, 0});
+    const u32 made = call(::game::exe::fn::mission::messagePowerup, &message, {player, &item, kEnds, item.building->key, 0});
+    call(::game::exe::fn::mission::sendToAll, addressOf(theGame()) + 0x1EF0, {made, 0});
     message.unknown1C.destroy();
 }
 struct Hud { u8 unknown00[0xC0]; Ref<struct PowerUpScreen> powerUps; };
 struct PowerUpScreen { u8 unknown00[5]; u8 isShown; };
 void endItem(Manager* manager, int player, List<Item>::Node* node) {
     Item& item = node->value;
-    call(calls::kEndModifiers, &item);
+    call(::game::exe::fn::units::endModifiers, &item);
     if (theGame()->sessionMode == 1) tellOthers(item, player);
     if (item.type->how == PowerUpClass::kOverTime)
         for (List<Modifier>& list : manager->modifiers)
@@ -66,8 +66,8 @@ void endItem(Manager* manager, int player, List<Item>::Node* node) {
                 if (modifier.from.get() == &item) modifier.from.address = 0;
     item.modifiers.destroy();
     manager->items[player].erase(node);
-    const Hud* hud = global<Ref<Hud>>(calls::kHud).get();
-    if (hud && hud->powerUps && hud->powerUps->isShown) call(calls::kRebuildPowerUpLists, hud->powerUps);
+    const Hud* hud = global<Ref<Hud>>(::game::exe::var::view).get();
+    if (hud && hud->powerUps && hud->powerUps->isShown) call(::game::exe::fn::powerups::refresh, hud->powerUps);
 }
 void buildingLost(Manager* manager, const Entity* building) {             // ends the first item that it brought
     for (int player = 0; player < kPlayersWithItems; ++player) {
@@ -84,7 +84,7 @@ Entity* headquarters(const Entity* thing) { return callVirtual<Entity*>(thing, k
 void startAgain(Manager* manager, const Entity* building) {               // its time begins anew
     const u32 player = x32::m32(addressOf(building) + 0x30C);             // ?
     if (player >= kPlayersWithItems) return;
-    const float now = global<float>(calls::kTime);
+    const float now = global<float>(::game::exe::var::gameTime);
     for (Binding& binding : manager->bindings[player]) {
         if (binding.building.get() != building || !binding.isReady) continue;
         binding.isReady = 0;
@@ -105,7 +105,7 @@ void watchedHasNews(Manager* manager, const void* link, u32 news, u32) {
     const Entity* thing = watchedBy(link);
     const Entity* building = thing ? headquarters(thing) : nullptr;
     buildingLost(manager, building);
-    call(calls::kGrantPowerUp, manager, {building});
+    call(::game::exe::fn::units::grantPowerUp, manager, {building});
 }
 
 // ---- questions
@@ -113,7 +113,7 @@ float factorFor(const Manager* manager, u32 value, const Entity* unit) {  // all
     float factor = 1.0f;
     if (value >= kEffectKinds) return factor;
     for (const Modifier& modifier : manager->modifiers[value])
-        if (call<bool>(calls::kIsForUnit, 0, {&modifier, unit})) factor *= modifier.factor;
+        if (call<bool>(::game::exe::fn::units::isForUnit, 0, {&modifier, unit})) factor *= modifier.factor;
     return factor;
 }
 PowerUpClass* classByName(Manager* manager, const String* name) {
@@ -123,7 +123,7 @@ PowerUpClass* classByName(Manager* manager, const String* name) {
     };
     auto* node = manager->classes.find(*name, before);
     if (node == manager->classes.endNode()) return nullptr;
-    call(calls::kLoadPlaneClasses, &node->value.type);
+    call(::game::exe::fn::units::loadPlaneClasses, &node->value.type);
     return &node->value.type;
 }
 }  // namespace

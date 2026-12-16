@@ -1,6 +1,7 @@
 // xrenderb21b40_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb21b40_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb21b40 {
 namespace {
@@ -101,12 +102,14 @@ Ref<Object_2>* D3D9Renderer_BindTexture(D3D9Renderer* self, u32 arg1, Object_2* 
 }
 
 x32::Rep rows[] = {
-    {0xB21B40, "lanec_render", "D3D9Renderer_DrawPrimitive", GAME_MEMBER(D3D9Renderer_DrawPrimitive)},
-    {0xB23270, "lanec_render", "PhysicalVertexBuffer_ReleaseForReset", GAME_MEMBER(PhysicalVertexBuffer_ReleaseForReset)},
-    {0xB23710, "lanec_render", "AssignNativeRendererVertexOwner", GAME_REGISTERS(AssignNativeRendererVertexOwner)},
-    {0xB23F20, "lanec_render", "D3D9Renderer_BindVertexLayout", GAME_MEMBER(D3D9Renderer_BindVertexLayout)},
-    {0xB24710, "lanec_render", "D3D9Renderer_BindTexture", GAME_MEMBER(D3D9Renderer_BindTexture)},
+    {EXE_ROW(fn::render::D3D9Renderer_DrawPrimitive), "lanec_render", "D3D9Renderer_DrawPrimitive", GAME_MEMBER(D3D9Renderer_DrawPrimitive)},
+    {EXE_ROW(fn::render::lose), "lanec_render", "PhysicalVertexBuffer_ReleaseForReset", GAME_MEMBER(PhysicalVertexBuffer_ReleaseForReset)},
+    {EXE_ROW(fn::render::BSP_AssignNativeRendererVertexOwner), "lanec_render", "AssignNativeRendererVertexOwner", GAME_REGISTERS(AssignNativeRendererVertexOwner)},
+    {EXE_ROW(fn::render::D3D9Renderer_BindVertexLayout), "lanec_render", "D3D9Renderer_BindVertexLayout", GAME_MEMBER(D3D9Renderer_BindVertexLayout)},
+    {EXE_ROW(fn::render::D3D9Renderer_BindTexture), "lanec_render", "D3D9Renderer_BindTexture", GAME_MEMBER(D3D9Renderer_BindTexture)},
 };
+extern "C" const x32::Fn k3a_00B23270 = GAME_MEMBER(PhysicalVertexBuffer_ReleaseForReset); extern "C" void k3_00B23270(x32::Cpu& c) { k3a_00B23270(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B23710 = GAME_REGISTERS(AssignNativeRendererVertexOwner); extern "C" void k3_00B23710(x32::Cpu& c) { k3a_00B23710(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

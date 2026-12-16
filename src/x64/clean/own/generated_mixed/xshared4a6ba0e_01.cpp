@@ -109,18 +109,18 @@ void Singleton00F8A71C_DestructBase(Singleton00F8A71C* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4A6BA0, "auto_mixed", "function_4A6BA0", GAME_MEMBER(function_4A6BA0)},
-    {0x4A7140, "auto_mixed", "GameClassRegistry_ClearPublicationBase", GAME_MEMBER(GameClassRegistry_ClearPublicationBase)},
-    {0x4A7BA0, "auto_mixed", "function_4A7BA0", GAME_MEMBER(function_4A7BA0)},
-    {0x4A7BB0, "auto_mixed", "function_4A7BB0", GAME_MEMBER(function_4A7BB0)},
-    {0x4AAFE0, "auto_mixed", "function_4AAFE0", GAME_MEMBER(function_4AAFE0)},
-    {0x4AC8C0, "auto_mixed", "function_4AC8C0", GAME_MEMBER(function_4AC8C0)},
-    {0x4AC8D0, "auto_mixed", "function_4AC8D0", GAME_MEMBER(function_4AC8D0)},
-    {0x4AD380, "auto_mixed", "PtrVectorOwner00CE6F68_Destruct", GAME_MEMBER(PtrVectorOwner00CE6F68_Destruct)},
-    {0x4AF950, "auto_mixed", "SoldierRegistry_UnpublishAndBaseTail", GAME_MEMBER(SoldierRegistry_UnpublishAndBaseTail)},
-    {0x4B46E0, "auto_mixed", "function_4B46E0", GAME_MEMBER(function_4B46E0)},
-    {0x4B4A40, "auto_mixed", "function_4B4A40", GAME_STDCALL(function_4B4A40)},
-    {0x4B4E20, "auto_mixed", "Singleton00F8A71C_DestructBase", GAME_MEMBER(Singleton00F8A71C_DestructBase)},
+    {EXE_ROW(fn::mixed::function_4A6BA0), "auto_mixed", "function_4A6BA0", GAME_MEMBER(function_4A6BA0)},
+    {EXE_ROW(fn::mixed::GameClassRegistry_ClearPublicationBase), "auto_mixed", "GameClassRegistry_ClearPublicationBase", GAME_MEMBER(GameClassRegistry_ClearPublicationBase)},
+    {EXE_ROW(fn::mixed::function_4A7BA0), "auto_mixed", "function_4A7BA0", GAME_MEMBER(function_4A7BA0)},
+    {EXE_ROW(fn::mixed::function_4A7BB0), "auto_mixed", "function_4A7BB0", GAME_MEMBER(function_4A7BB0)},
+    {EXE_ROW(fn::mixed::function_4AAFE0), "auto_mixed", "function_4AAFE0", GAME_MEMBER(function_4AAFE0)},
+    {EXE_ROW(fn::mixed::function_4AC8C0), "auto_mixed", "function_4AC8C0", GAME_MEMBER(function_4AC8C0)},
+    {EXE_ROW(fn::mixed::function_4AC8D0), "auto_mixed", "function_4AC8D0", GAME_MEMBER(function_4AC8D0)},
+    {EXE_ROW(fn::mixed::PtrVectorOwner00CE6F68_Destruct), "auto_mixed", "PtrVectorOwner00CE6F68_Destruct", GAME_MEMBER(PtrVectorOwner00CE6F68_Destruct)},
+    {EXE_ROW(fn::mixed::SoldierRegistry_UnpublishAndBaseTail), "auto_mixed", "SoldierRegistry_UnpublishAndBaseTail", GAME_MEMBER(SoldierRegistry_UnpublishAndBaseTail)},
+    {EXE_ROW(fn::shared::fn_4B46E0), "auto_mixed", "function_4B46E0", GAME_MEMBER(function_4B46E0)},
+    {EXE_ROW(fn::mixed::function_4B4A40), "auto_mixed", "function_4B4A40", GAME_STDCALL(function_4B4A40)},
+    {EXE_ROW(fn::mixed::Singleton00F8A71C_DestructBase), "auto_mixed", "Singleton00F8A71C_DestructBase", GAME_MEMBER(Singleton00F8A71C_DestructBase)},
 };
 extern "C" const x32::Fn k3a_004B46E0 = GAME_MEMBER(function_4B46E0); extern "C" void k3_004B46E0(x32::Cpu& c) { k3a_004B46E0(c); }   // K3 direct target
 const bool installed = install(rows);

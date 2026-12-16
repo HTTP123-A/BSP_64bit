@@ -87,6 +87,26 @@ Each tool prints where it was found (PATH, py launcher, registry, folder search)
 recorded in `tools\setup\found_tools.json` (the build reads that file; PATH is never changed). Before installing, the Builder shows the free
 space of every drive and what each would need, suggests a drive and asks.
 
+### 2.1 The same checks from the command line: `bspx` (fresh machine)
+
+`tools\bspx` is the one command that wraps the install, build and check scripts (`bspx list` shows all of them). It needs only Python 3
+(the `py` launcher) and nothing else, so it also works on a PC that has just cloned the repository:
+
+```
+py -3 -B tools\bspx\bspx.py setup --check     rem the Builder check of setup.cmd (option 3): reports PASS / WARN / FAIL, changes nothing
+py -3 -B tools\bspx\bspx.py doctor            rem paths, local.json, tools, the game guard: read only
+py -3 -B tools\bspx\bspx.py setup             rem installs what is missing, then builds (same as setup.cmd option 2; asks first)
+```
+(`tools\bspx\bspx.cmd <command>` is the same thing; `py -3 -B tools\bspx\make.py` makes the single file `dist\bspx.pyz` that `bspx.cmd` prefers.)
+Exit code 0 = all fine, 1 = some FAIL line. On a fresh clone the `assets:` lines FAIL until you copy the port data ([section 5](#5-port-data-not-on-github)); that is expected (checked on a clean git worktree: tools PASS, 5 assets FAIL, nothing changed). `setup --check` never installs, never writes to the game folder and never starts the game. Its log is in `logs\bspx\` and the setup log in
+`%LOCALAPPDATA%\BSP64\`. On a fresh clone there is no `local.json` yet: `doctor` says so and still checks the rest. It is optional; to make
+one copy `local.json.example` and fill in only the keys you need (no machine addresses or user names are kept in git: other PCs for tests come
+from `local.json` or the environment).
+
+Installing a built package into your game folder uses the same tool: `bspx install <package folder> <build name> "<note>"`. It refuses while the game
+runs (or when it cannot tell), moves replaced files into a backup folder instead of deleting them, keeps your saves and `boot.ini`
+untouched and rolls everything back on an error. [3.6](#36-update-to-a-newer-build-keeping-your-saves) describes it for players.
+
 ## 3. Way A: player (built package)
 
 ### 3.1 What is in the package

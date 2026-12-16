@@ -335,18 +335,18 @@ void MovieCameraTrack_Update(MovieCameraTrack* self, s32 track, float time) {
 void enter_45BD90(Cpu& c) { enterPrivate(c, 1, [&] { return MovieCameraTrack_Update(incoming<MovieCameraTrack*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x458050, "auto_menu", "MovieRecord38_Assign", GAME_MEMBER(MovieRecord38_Assign)},
-    {0x458A70, "auto_menu", "MovieTrack_Unparent", GAME_MEMBER(MovieTrack_Unparent)},
-    {0x459EA0, "auto_menu", "function_459EA0", GAME_STDCALL(function_459EA0)},
-    {0x459FE0, "auto_menu", "function_459FE0", GAME_MEMBER(function_459FE0)},
-    {0x45A210, "auto_menu", "MovieTrack_InsertActionSorted", GAME_MEMBER(MovieTrack_InsertActionSorted)},
-    {0x45A320, "auto_menu", "ShakeList_Add", GAME_MEMBER(ShakeList_Add)},
-    {0x45B0A0, "auto_menu", "function_45B0A0", GAME_MEMBER(function_45B0A0)},
-    {0x45B100, "auto_menu", "MovieEntityTrack_Construct", GAME_MEMBER(MovieEntityTrack_Construct)},
-    {0x45B210, "auto_menu", "function_45B210", GAME_STDCALL(function_45B210)},
-    {0x45B220, "auto_menu", "MovieEntityTrack_Destroy", GAME_MEMBER(MovieEntityTrack_Destroy)},
-    {0x45BD00, "auto_menu", "MovieCameraTrack_Construct", GAME_MEMBER(MovieCameraTrack_Construct)},
-    {0x45BD90, "auto_menu", "MovieCameraTrack_Update", enter_45BD90},
+    {EXE_ROW(fn::menu::MovieRecord38_Assign), "auto_menu", "MovieRecord38_Assign", GAME_MEMBER(MovieRecord38_Assign)},
+    {EXE_ROW(fn::other::BSP_MovieTrack_Unparent), "auto_menu", "MovieTrack_Unparent", GAME_MEMBER(MovieTrack_Unparent)},
+    {EXE_ROW(fn::menu::fn_459EA0), "auto_menu", "function_459EA0", GAME_STDCALL(function_459EA0)},
+    {EXE_ROW(fn::menu::fn_459FE0), "auto_menu", "function_459FE0", GAME_MEMBER(function_459FE0)},
+    {EXE_ROW(fn::other::BSP_MovieTrack_InsertActionSorted), "auto_menu", "MovieTrack_InsertActionSorted", GAME_MEMBER(MovieTrack_InsertActionSorted)},
+    {EXE_ROW(fn::menu::ShakeList_Add), "auto_menu", "ShakeList_Add", GAME_MEMBER(ShakeList_Add)},
+    {EXE_ROW(fn::menu::function_45B0A0), "auto_menu", "function_45B0A0", GAME_MEMBER(function_45B0A0)},
+    {EXE_ROW(fn::other::BSP_MovieEntityTrack_Construct), "auto_menu", "MovieEntityTrack_Construct", GAME_MEMBER(MovieEntityTrack_Construct)},
+    {EXE_ROW(fn::menu::function_45B210), "auto_menu", "function_45B210", GAME_STDCALL(function_45B210)},
+    {EXE_ROW(fn::other::BSP_MovieEntityTrack_Destroy), "auto_menu", "MovieEntityTrack_Destroy", GAME_MEMBER(MovieEntityTrack_Destroy)},
+    {EXE_ROW(fn::camera::BSP_MovieCameraTrack_Construct), "auto_menu", "MovieCameraTrack_Construct", GAME_MEMBER(MovieCameraTrack_Construct)},
+    {s32(game::exe::fn::camera::BSP_MovieCameraTrack_Update), "auto_menu", "MovieCameraTrack_Update", enter_45BD90},
 };
 extern "C" const x32::Fn k3a_00458A70 = GAME_MEMBER(MovieTrack_Unparent); extern "C" void k3_00458A70(x32::Cpu& c) { k3a_00458A70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00459EA0 = GAME_STDCALL(function_459EA0); extern "C" void k3_00459EA0(x32::Cpu& c) { k3a_00459EA0(c); }   // K3 direct target

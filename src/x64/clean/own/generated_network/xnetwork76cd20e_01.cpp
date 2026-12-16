@@ -151,18 +151,18 @@ void enter_76CEA0(Cpu& c) { enterPrivate(c, 1, [&] { return Session_ReceiveCount
 void enter_76D1B0(Cpu& c) { enterPrivate(c, 0, [&] { return MMultiPlayer_ServerSendSceneScoring(incoming<MMultiPlayer*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x76CD20, "auto_network", "Session_ReceiveConnState", GAME_MEMBER(Session_ReceiveConnState)},
-    {0x76CD60, "auto_network", "SessionMessage33_Write", GAME_MEMBER(SessionMessage33_Write)},
-    {0x76CDD0, "auto_network", "SessionMessage33_Read", GAME_MEMBER(SessionMessage33_Read)},
-    {0x76CEA0, "auto_network", "Session_ReceiveCounter", enter_76CEA0},
-    {0x76CF30, "auto_network", "SessionMessage4D_SendPendingSelection", GAME_MEMBER(SessionMessage4D_SendPendingSelection)},
-    {0x76CFD0, "auto_network", "SessionMessage4D_ReceivePendingSelection", GAME_STDCALL(SessionMessage4D_ReceivePendingSelection)},
-    {0x76D030, "auto_network", "Session_ReceiveSceneLoad", GAME_STDCALL(Session_ReceiveSceneLoad)},
-    {0x76D090, "auto_network", "Session_HostReceiveSceneLoaded", GAME_STDCALL(Session_HostReceiveSceneLoaded)},
-    {0x76D0E0, "auto_network", "Session_ReceiveGameClosed", GAME_STDCALL(Session_ReceiveGameClosed)},
-    {0x76D140, "auto_network", "Session_HostReceiveQuit", GAME_MEMBER(Session_HostReceiveQuit)},
-    {0x76D170, "auto_network", "Session_ReceiveKicked", GAME_MEMBER(Session_ReceiveKicked)},
-    {0x76D1B0, "auto_network", "MMultiPlayer_ServerSendSceneScoring", enter_76D1B0},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveConnState), "auto_network", "Session_ReceiveConnState", GAME_MEMBER(Session_ReceiveConnState)},
+    {EXE_ROW(fn::network::SessionMessage33_Write), "auto_network", "SessionMessage33_Write", GAME_MEMBER(SessionMessage33_Write)},
+    {EXE_ROW(fn::network::SessionMessage33_Read), "auto_network", "SessionMessage33_Read", GAME_MEMBER(SessionMessage33_Read)},
+    {s32(game::exe::fn::network::BSP_Session_ReceiveCounter), "auto_network", "Session_ReceiveCounter", enter_76CEA0},
+    {EXE_ROW(fn::sessionMessage4D::sendPendingSelection), "auto_network", "SessionMessage4D_SendPendingSelection", GAME_MEMBER(SessionMessage4D_SendPendingSelection)},
+    {EXE_ROW(fn::network::BSP_SessionMessage4D_ReceivePendingSelection), "auto_network", "SessionMessage4D_ReceivePendingSelection", GAME_STDCALL(SessionMessage4D_ReceivePendingSelection)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveSceneLoad), "auto_network", "Session_ReceiveSceneLoad", GAME_STDCALL(Session_ReceiveSceneLoad)},
+    {EXE_ROW(fn::network::BSP_Session_HostReceiveSceneLoaded), "auto_network", "Session_HostReceiveSceneLoaded", GAME_STDCALL(Session_HostReceiveSceneLoaded)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveGameClosed), "auto_network", "Session_ReceiveGameClosed", GAME_STDCALL(Session_ReceiveGameClosed)},
+    {EXE_ROW(fn::network::BSP_Session_HostReceiveQuit), "auto_network", "Session_HostReceiveQuit", GAME_MEMBER(Session_HostReceiveQuit)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveKicked), "auto_network", "Session_ReceiveKicked", GAME_MEMBER(Session_ReceiveKicked)},
+    {s32(game::exe::fn::network::BSP_MMultiPlayer_ServerSendSceneScoring), "auto_network", "MMultiPlayer_ServerSendSceneScoring", enter_76D1B0},
 };
 extern "C" const x32::Fn k3a_0076CD20 = GAME_MEMBER(Session_ReceiveConnState); extern "C" void k3_0076CD20(x32::Cpu& c) { k3a_0076CD20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D030 = GAME_STDCALL(Session_ReceiveSceneLoad); extern "C" void k3_0076D030(x32::Cpu& c) { k3a_0076D030(c); }   // K3 direct target

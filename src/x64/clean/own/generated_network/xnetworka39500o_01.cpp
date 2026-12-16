@@ -16,19 +16,19 @@ void enter_A39500(Cpu& c) {
     esi = ecx;
     eax = memory<u32>(esi + 0x858);
     if (eax == 0xFFFFFFFFu) goto atA39532;
-    ecx = memory<u32>(0xF8ABDCu);
+    ecx = memory<u32>(game::exe::var::data::data_F8ABDC);
     word8 = 0;
     wordC = eax;
-    enter(c, entry - 0xC, 0xA3B870u, 0xA3951Cu);  // NetworkConsoleSend_ResetForSocket
+    enter(c, entry - 0xC, game::exe::fn::network::BSP_NetworkConsoleSend_ResetForSocket, game::exe::fn::network::BSP_cNetworkConsole_CloseSockets + 0x1C);  // NetworkConsoleSend_ResetForSocket
     eax = memory<u32>(esi + 0x858);
     word8 = eax;
-    enter(c, entry - 8, 0xA4D500u, 0xA39528u);  // XSocketClose
+    enter(c, entry - 8, game::exe::fn::net::close_socketsCall, game::exe::fn::network::BSP_cNetworkConsole_CloseSockets + 0x28);  // XSocketClose
     memory<u32>(esi + 0x858) = 0xFFFFFFFFu;
 atA39532:
     eax = memory<u32>(esi + 0x85C);
     if (eax == 0xFFFFFFFFu) goto atA3954D;
     word8 = eax;
-    enter(c, entry - 8, 0xA4D500u, 0xA39543u);  // XSocketClose
+    enter(c, entry - 8, game::exe::fn::net::close_socketsCall, game::exe::fn::network::BSP_cNetworkConsole_CloseSockets + 0x43);  // XSocketClose
     memory<u32>(esi + 0x85C) = 0xFFFFFFFFu;
 atA3954D:
     esi = word4;
@@ -211,8 +211,8 @@ atA3AA9B:
 }
 
 x32::Rep rows[] = {
-    {0xA39500, "auto_network", "cNetworkConsole_CloseSockets", enter_A39500},
-    {0xA3A8F0, "auto_network", "NetworkConsoleChannel_SelectSendPacket", enter_A3A8F0},
+    {s32(game::exe::fn::network::BSP_cNetworkConsole_CloseSockets), "auto_network", "cNetworkConsole_CloseSockets", enter_A39500},
+    {s32(game::exe::fn::network::BSP_NetworkConsoleChannel_SelectSendPacket), "auto_network", "NetworkConsoleChannel_SelectSendPacket", enter_A3A8F0},
 };
 const bool installed = install(rows);
 }  // namespace

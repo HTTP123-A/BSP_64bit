@@ -161,18 +161,18 @@ void BotStateMoveOnPathPath_Tick(BotApproachMoveOnPath* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x9BC110, "auto_ai", "BotTaskBarrelRollFactory_Create", GAME_STDCALL(BotTaskBarrelRollFactory_Create)},
-    {0x9BC180, "auto_ai", "BotTaskSplitSFactory_Create", GAME_STDCALL(BotTaskSplitSFactory_Create)},
-    {0x9BC1F0, "auto_ai", "BotTaskLeaveAloneFactory_Create", GAME_STDCALL(BotTaskLeaveAloneFactory_Create)},
-    {0x9BC260, "auto_ai", "BotTaskTightTurnFactory_Create", GAME_STDCALL(BotTaskTightTurnFactory_Create)},
-    {0x9BC2D0, "auto_ai", "BotTaskFlikFlakFactory_Create", GAME_STDCALL(BotTaskFlikFlakFactory_Create)},
-    {0x9BC3A0, "auto_ai", "BotTaskLeaveAlone_Tick", GAME_MEMBER(BotTaskLeaveAlone_Tick)},
-    {0x9BC5C0, "auto_ai", "BotTaskLeaveAlone_Describe", GAME_MEMBER(BotTaskLeaveAlone_Describe)},
-    {0x9BC690, "auto_ai", "function_9BC690", GAME_MEMBER(function_9BC690)},
-    {0x9BC760, "auto_ai", "BotApproachMoveOnPath_GetSteerPoint", GAME_MEMBER(BotApproachMoveOnPath_GetSteerPoint)},
-    {0x9BC780, "auto_ai", "BotApproachMoveOnPath_Construct", GAME_MEMBER(BotApproachMoveOnPath_Construct)},
-    {0x9BC7E0, "auto_ai", "BotApproachMoveOnPath_ConstructFromStream", GAME_MEMBER(BotApproachMoveOnPath_ConstructFromStream)},
-    {0x9BC8E0, "auto_ai", "BotStateMoveOnPathPath_Tick", GAME_MEMBER(BotStateMoveOnPathPath_Tick)},
+    {EXE_ROW(fn::ai::BotTaskBarrelRollFactory_Create), "auto_ai", "BotTaskBarrelRollFactory_Create", GAME_STDCALL(BotTaskBarrelRollFactory_Create)},
+    {EXE_ROW(fn::ai::BotTaskSplitSFactory_Create), "auto_ai", "BotTaskSplitSFactory_Create", GAME_STDCALL(BotTaskSplitSFactory_Create)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAloneFactory_Create), "auto_ai", "BotTaskLeaveAloneFactory_Create", GAME_STDCALL(BotTaskLeaveAloneFactory_Create)},
+    {EXE_ROW(fn::ai::BotTaskTightTurnFactory_Create), "auto_ai", "BotTaskTightTurnFactory_Create", GAME_STDCALL(BotTaskTightTurnFactory_Create)},
+    {EXE_ROW(fn::ai::BotTaskFlikFlakFactory_Create), "auto_ai", "BotTaskFlikFlakFactory_Create", GAME_STDCALL(BotTaskFlikFlakFactory_Create)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_Tick), "auto_ai", "BotTaskLeaveAlone_Tick", GAME_MEMBER(BotTaskLeaveAlone_Tick)},
+    {EXE_ROW(fn::ai::BotTaskLeaveAlone_Describe), "auto_ai", "BotTaskLeaveAlone_Describe", GAME_MEMBER(BotTaskLeaveAlone_Describe)},
+    {EXE_ROW(fn::ai::function_9BC690), "auto_ai", "function_9BC690", GAME_MEMBER(function_9BC690)},
+    {EXE_ROW(fn::ai::BotApproachMoveOnPath_GetSteerPoint), "auto_ai", "BotApproachMoveOnPath_GetSteerPoint", GAME_MEMBER(BotApproachMoveOnPath_GetSteerPoint)},
+    {EXE_ROW(fn::other::BSP_BotApproachMoveOnPath_Construct), "auto_ai", "BotApproachMoveOnPath_Construct", GAME_MEMBER(BotApproachMoveOnPath_Construct)},
+    {EXE_ROW(fn::files::BSP_BotApproachMoveOnPath_ConstructFromStream), "auto_ai", "BotApproachMoveOnPath_ConstructFromStream", GAME_MEMBER(BotApproachMoveOnPath_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotStateMoveOnPathPath_Tick), "auto_ai", "BotStateMoveOnPathPath_Tick", GAME_MEMBER(BotStateMoveOnPathPath_Tick)},
 };
 extern "C" const x32::Fn k3a_009BC780 = GAME_MEMBER(BotApproachMoveOnPath_Construct); extern "C" void k3_009BC780(x32::Cpu& c) { k3a_009BC780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BC7E0 = GAME_MEMBER(BotApproachMoveOnPath_ConstructFromStream); extern "C" void k3_009BC7E0(x32::Cpu& c) { k3a_009BC7E0(c); }   // K3 direct target

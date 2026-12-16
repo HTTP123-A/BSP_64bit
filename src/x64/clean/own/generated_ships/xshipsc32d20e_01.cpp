@@ -23,9 +23,9 @@ s32 function_C357D0(s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0xC32D20, "auto_ships", "DYN_ConvexHull_VertexCount", GAME_MEMBER(DYN_ConvexHull_VertexCount)},
-    {0xC357B0, "auto_ships", "function_C357B0", GAME_MEMBER(function_C357B0)},
-    {0xC357D0, "auto_ships", "function_C357D0", GAME_MEMBER(function_C357D0)},
+    {EXE_ROW(fn::render::DYN_ConvexHull_VertexCount_00C32D20), "auto_ships", "DYN_ConvexHull_VertexCount", GAME_MEMBER(DYN_ConvexHull_VertexCount)},
+    {EXE_ROW(fn::joint::setAnchor), "auto_ships", "function_C357B0", GAME_MEMBER(function_C357B0)},
+    {EXE_ROW(fn::joint::anchor), "auto_ships", "function_C357D0", GAME_MEMBER(function_C357D0)},
 };
 const bool installed = install(rows);
 }  // namespace

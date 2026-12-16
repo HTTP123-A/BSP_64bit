@@ -19,8 +19,8 @@ void LuaMachine_PushValue(LuaMachine* self, s32 index) {
 void enter_6B7E80(Cpu& c) { enterPrivate(c, 1, [&] { return LuaMachine_SetTop(incoming<LuaMachine*>(c.ecx), incoming<s32>(c.eax), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x6B7E80, "auto_script", "LuaMachine_SetTop", enter_6B7E80},
-    {0x6B7E90, "auto_script", "LuaMachine_PushValue", GAME_MEMBER(LuaMachine_PushValue)},
+    {s32(game::exe::fn::script::BSP_LuaMachine_SetTop), "auto_script", "LuaMachine_SetTop", enter_6B7E80},
+    {EXE_ROW(fn::script::BSP_LuaMachine_PushValue), "auto_script", "LuaMachine_PushValue", GAME_MEMBER(LuaMachine_PushValue)},
 };
 extern "C" const x32::Fn k3a_006B7E90 = GAME_MEMBER(LuaMachine_PushValue); extern "C" void k3_006B7E90(x32::Cpu& c) { k3a_006B7E90(c); }   // K3 direct target
 const bool installed = install(rows);

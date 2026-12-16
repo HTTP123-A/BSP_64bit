@@ -5,18 +5,18 @@
 #include "xnetwork75e3a0e_types.h"
 
 namespace game::xnetwork75e3a0e {
-constexpr u32 kTable_HudMovieScreen = 0xCF17F8;   // table of functions
-constexpr u32 kTable_Session = 0xD03124;   // table of functions
-constexpr u32 kTable_SessionMessage = 0xD02C68;   // table of functions
-constexpr u32 kTable_SessionMessage10 = 0xD03138;   // table of functions
-constexpr u32 kTable_SessionMessage11 = 0xD0314C;   // table of functions
-constexpr u32 kTable_SessionMessage20 = 0xD03174;   // table of functions
-constexpr u32 kTable_Session_ = 0xD03160;   // table of functions
-inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(0xE188A8);
+constexpr u32 kTable_HudMovieScreen = game::exe::var::rdata::rdata_CF17F8;   // table of functions
+constexpr u32 kTable_Session = game::exe::var::rdata::rdata_D03124;   // table of functions
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_D02C68;   // table of functions
+constexpr u32 kTable_SessionMessage10 = game::exe::var::rdata::rdata_D03138;   // table of functions
+constexpr u32 kTable_SessionMessage11 = game::exe::var::rdata::rdata_D0314C;   // table of functions
+constexpr u32 kTable_SessionMessage20 = game::exe::var::rdata::rdata_D03174;   // table of functions
+constexpr u32 kTable_Session_ = game::exe::var::rdata::rdata_D03160;   // table of functions
+inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(game::exe::var::theGame);
 namespace exe {
-inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, 0x428C70, self, {a1, a2}); }
-inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, 0x428D10, self, {a1, a2}); }
-inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, 0x428FF0, self, {a1, a2}); }
-inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return call<s32>(0x429070, self, {a1, a2}); }
+inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, self, {a1, a2}); }
+inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, self, {a1, a2}); }
+inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, game::exe::fn::other::BSP_BitCursor_WriteByteBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429070, game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits, self, {a1, a2}); }
 }
 }

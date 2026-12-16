@@ -185,7 +185,7 @@ void Renderer_DrawDebugSphereRecords(Renderer* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB2BB90, "auto_render", "Renderer_DrawDebugSphereRecords", GAME_MEMBER(Renderer_DrawDebugSphereRecords)},
+    {EXE_ROW(fn::render::drawBalls), "auto_render", "Renderer_DrawDebugSphereRecords", GAME_MEMBER(Renderer_DrawDebugSphereRecords)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -6,6 +6,6 @@
 namespace game::xsharedce0aa0_lc4 {
 
 namespace exe {
-inline s32 GuiCurvePool_Destroy(Word self) { return call<s32>(0xABC290, self); }
+inline s32 GuiCurvePool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiCurvePool_Destroy, self); }
 }
 }

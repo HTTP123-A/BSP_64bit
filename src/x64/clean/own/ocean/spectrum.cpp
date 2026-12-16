@@ -1,9 +1,9 @@
 // spectrum.cpp - the waves as frequencies: how strong each one is, the way back to heights, and heights and slopes at a place.
 #include "ocean_types.h"
+#include "../exe/addresses.h"
 
 namespace game::ocean {
 namespace {
-constexpr u32 kTable = 0xD638F8;
 constexpr float kShortestWave = 1e-8f;
 
 // ---- transform of one line of 64 values; direction 1 also divides by 64, -1 is the way back
@@ -93,7 +93,7 @@ void setAll(Spectrum* self, float windAngle, float windSpeed, float amplitude, f
     self->alignment = alignment;
     self->smallHeight = smallHeight;
     self->unknown8C = unknown;
-    call(calls::kBuildSpectrum, self);
+    call(::game::exe::fn::ocean::buildSpectrum, self);
 }
 void setEverything(Spectrum* self, u32, float windAngle, float windSpeed, float amplitude, float alignment, float smallHeight, float unknown) {
     setAll(self, windAngle, windSpeed, amplitude, alignment, smallHeight, unknown);
@@ -102,12 +102,12 @@ void setWind(Spectrum* self, float angle, float speed) {
     self->windCosine = std::cos(angle);
     self->windSine = std::sin(angle);
     self->windSpeed = speed;
-    call(calls::kBuildSpectrum, self);
+    call(::game::exe::fn::ocean::buildSpectrum, self);
 }
 void setAmplitude(Spectrum* self, float amplitude, float smallHeight) {
     self->amplitude = amplitude;
     self->smallHeight = smallHeight;
-    call(calls::kBuildSpectrum, self);
+    call(::game::exe::fn::ocean::buildSpectrum, self);
 }
 
 // ---- life
@@ -120,7 +120,7 @@ template <class T> void fill(Vector<T>* self, u32 count, const T* value) {
 }
 Spectrum* construct(Spectrum* self) {
     std::memset(static_cast<void*>(self), 0, sizeof(Spectrum));
-    self->table = kTable;
+    self->table = ::game::exe::vtable::Spectrum;
     self->users = 1;
     const Complex nothing{};
     const float zero = 0;
@@ -131,10 +131,10 @@ Spectrum* construct(Spectrum* self) {
     return self;
 }
 void destruct(Spectrum* self) {
-    self->table = kTable;
+    self->table = ::game::exe::vtable::Spectrum;
     for (auto* grid : {&self->choppiness, &self->frequency}) grid->destroy();
     for (auto* grid : {&self->slope, &self->shift, &self->height, &self->initial}) grid->destroy();
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 
 x32::Rep rows[] = {

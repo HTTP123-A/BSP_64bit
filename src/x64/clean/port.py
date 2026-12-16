@@ -2,7 +2,8 @@
 # writes clean\wrap\<module>.cpp (adapter rows + registration) and compiles them to clean\obj.   port.py overlay | build [module ...] | list
 # gen_src and wrap are generated: never edit, never commit.
 import sys,os,re,json,subprocess,hashlib,concurrent.futures as F
-C=os.path.dirname(os.path.abspath(__file__)); H=os.path.dirname(C); SRC=os.environ.get('BSP_SRC',os.path.join(os.path.dirname(os.path.dirname(H)),'vendor','bsp_src','src')); G=C+r'\gen_src'   # BSP_SRC default: the copy in this repository (vendor/bsp_src = world_readers_x64 25d6bca)
+C=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,C); import exe_rows   # row keys: 0x... or EXE_ROW(fn::name) (exe_rows.py)
+H=os.path.dirname(C); SRC=os.environ.get('BSP_SRC',os.path.join(os.path.dirname(os.path.dirname(H)),'vendor','bsp_src','src')); G=C+r'\gen_src'   # BSP_SRC default: the copy in this repository (vendor/bsp_src = world_readers_x64 25d6bca)
 env=dict(l.rstrip('\n').split('=',1) for l in open(H+'/proto/env64.txt',errors='replace') if '=' in l); P=env[next(x for x in env if x.upper()=='PATH')].split(';')
 CL=next(p+'\\cl.exe' for p in P if os.path.exists(p+'\\cl.exe'))
 def blocks(s):                                                           # (start, end, text) of __asm { } and one-line __asm
@@ -128,7 +129,7 @@ def entries(txt):                                                        # prepr
         q='::'.join(x[2:] for x in stack if x[:2]=='n:' and len(x)>2); q=(q+'::' if q else '')+m[4]
         if q not in seen: seen.add(q); out.append((CONV[m[3]],q))
     return out
-def flags(m): return ['/nologo','/c','/O2','/GS-','/EHs','/std:c++20','/bigobj','/fp:precise','/w','/FI'+C+r'\pre_x64.h','/DBSP_LIFT_PLAIN_COUNTER=1','/DDCALL_ENABLE=0','/DX64_PORT=1','/D_CRT_SECURE_NO_WARNINGS']+['/D'+d for d in m.get('def',[])]+['/I'+(G+'\\'+x.replace('/','\\')) for x in m['inc']]+['/I'+C]
+def flags(m): return ['/nologo','/c','/O2','/GS-','/EHs','/std:c++20','/bigobj','/fp:precise','/w','/Brepro','/source-charset:.1252','/execution-charset:.1252','/FI'+C+r'\pre_x64.h','/DBSP_LIFT_PLAIN_COUNTER=1','/DDCALL_ENABLE=0','/DX64_PORT=1','/D_CRT_SECURE_NO_WARNINGS']+['/D'+d for d in m.get('def',[])]+['/I'+(G+'\\'+x.replace('/','\\')) for x in m['inc']]+['/I'+C]
 sys.path.insert(0,os.path.dirname(C)+'/boot'); import run_lock          # 2 compilers in all lanes
 def cl(a):
     with run_lock.cl(): return subprocess.run([CL]+a,env=env,capture_output=True,creationflags=0x40)
@@ -140,7 +141,7 @@ def moved(name,m):                                                       # "move
     for own,vas in m.get('moved',{}).items():
         t=open(C+'\\own\\'+MOD[own]['own'].replace('/','\\'),encoding='utf-8').read()
         for v in vas:
-            a=int(v,16); assert re.search(r'\{0x0*%X\s*,\s*"%s"'%(a,own),t,re.I),'%s: moved row %s has no row in %s'%(name,v,own); out.append(a)
+            a=int(v,16); assert re.search(r'\{\s*%s\s*,\s*"%s"'%(exe_rows.key_of(a,exe_rows.names(C)),own),t,re.I),'%s: moved row %s has no row in %s'%(name,v,own); out.append(a)
     return out
 def build(name):
     m=MOD[name]

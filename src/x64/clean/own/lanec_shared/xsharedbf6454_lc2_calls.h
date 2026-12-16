@@ -4,7 +4,7 @@
 #include "xsharedbf6454_lc2_types.h"
 
 namespace game::xsharedbf6454_lc2 {
-constexpr u32 kTable_exception_std = 0xD69370;   // table of functions
+constexpr u32 kTable_exception_std = game::exe::var::rdata::rdata_D69370;   // table of functions
 namespace exe {
 
 }

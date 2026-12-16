@@ -9,7 +9,7 @@ Ref<Object_6>* LuaBinding_AICreateGroup(LuaBinding* self) {
     struct { Object_2 part; u8 rest[16]; } local_{};
     Object_2& local = local_.part;
     if (!(g_F8ABD8 & 1)) {
-        global<u32>(0xF8ABD8) |= 1;
+        global<u32>(game::exe::var::data::data_F8ABD8) |= 1;
         exe::NativeString_Assign(&local.field_10, kText_luakod);
         auto* characters = local.field_10.characters.get();
         g_F8ABD4 = 0;
@@ -96,7 +96,7 @@ Ref<Object_6>* LuaBinding_AICreateGroup(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA38A50, "auto_script", "LuaBinding_AICreateGroup", GAME_MEMBER(LuaBinding_AICreateGroup)},
+    {EXE_ROW(fn::script::LuaBinding_AICreateGroup), "auto_script", "LuaBinding_AICreateGroup", GAME_MEMBER(LuaBinding_AICreateGroup)},
 };
 const bool installed = install(rows);
 }  // namespace

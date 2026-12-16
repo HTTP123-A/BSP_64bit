@@ -3,23 +3,23 @@
 #include "h789560_types.h"
 
 namespace game::h789560 {
-constexpr u32 kImport_GetSystemTime = 0xCE226C;   // import
-constexpr u32 kText_client = 0xD0434C;   // "_client"
-constexpr u32 kText_csv = 0xD04344;   // ".csv"
-constexpr u32 kText_ns = 0xD04338;   // "ns_"
-constexpr u32 kText_recv = 0xD04330;   // "_recv_"
-constexpr u32 kText_send = 0xD0433C;   // "_send_"
-constexpr u32 kText_server = 0xD04354;   // "_server"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(0xE188A8);
-inline Ref<Object_11>& g_1090AB0 = global<Ref<Object_11>>(0x1090AB0);
-inline Ref<Object_7>& g_109CEEC = global<Ref<Object_7>>(0x109CEEC);
+constexpr u32 kImport_GetSystemTime = game::exe::var::imports::systemTime;   // import
+constexpr u32 kText_client = game::exe::var::text::client;   // "_client"
+constexpr u32 kText_csv = game::exe::var::text::csv;   // ".csv"
+constexpr u32 kText_ns = game::exe::var::text::ns;   // "ns_"
+constexpr u32 kText_recv = game::exe::var::text::recv;   // "_recv_"
+constexpr u32 kText_send = game::exe::var::text::send;   // "_send_"
+constexpr u32 kText_server = game::exe::var::text::server;   // "_server"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
+inline Ref<Object_11>& g_1090AB0 = global<Ref<Object_11>>(game::exe::var::timer);
+inline Ref<Object_7>& g_109CEEC = global<Ref<Object_7>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD1510, self, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(0x4263B0, self, {a1, a2}); }
-inline s32 NetworkPacketStatistics_WriteCsvRow(Word self) { return call<s32>(0x7884D0, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
+inline s32 NetworkPacketStatistics_WriteCsvRow(Word self) { return call<s32>(game::exe::fn::network::BSP_NetworkPacketStatistics_WriteCsvRow, self); }
 }
 }

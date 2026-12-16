@@ -105,18 +105,18 @@ void SingletonF87440_DestructUnwind(SingletonF87440* self) {
 void enter_7B8A80(Cpu& c) { enterPrivate(c, 0, [&] { return VehicleClass_GetOrCreateThunk(incoming<VehicleClass*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x7B6EA0, "auto_mixed", "function_7B6EA0", GAME_MEMBER(function_7B6EA0)},
-    {0x7B8A80, "auto_mixed", "VehicleClass_GetOrCreateThunk", enter_7B8A80},
-    {0x7B9010, "auto_mixed", "function_7B9010", GAME_MEMBER(function_7B9010)},
-    {0x7B9070, "auto_mixed", "projectile_set_air_mode_thunk", GAME_MEMBER(projectile_set_air_mode_thunk)},
-    {0x7C33E0, "auto_mixed", "function_7C33E0", GAME_MEMBER(function_7C33E0)},
-    {0x7C3FC0, "auto_mixed", "PodArray64_Destruct", GAME_MEMBER(PodArray64_Destruct)},
-    {0x7C4330, "auto_mixed", "LIBCOMP_reference_counted_vector_copy_a", GAME_REGISTERS(LIBCOMP_reference_counted_vector_copy_a)},
-    {0x7C4390, "auto_mixed", "LIBCOMP_reference_counted_vector_copy_b", GAME_REGISTERS(LIBCOMP_reference_counted_vector_copy_b)},
-    {0x7C6F20, "auto_mixed", "Record_DestructString3C", GAME_MEMBER(Record_DestructString3C)},
-    {0x7CDE80, "auto_mixed", "function_7CDE80", GAME_MEMBER(function_7CDE80)},
-    {0x7D79F0, "auto_mixed", "Vt00D06844_ScalarDeletingDestruct", GAME_MEMBER(Vt00D06844_ScalarDeletingDestruct)},
-    {0x7DDFB0, "auto_mixed", "SingletonF87440_DestructUnwind", GAME_MEMBER(SingletonF87440_DestructUnwind)},
+    {EXE_ROW(fn::mixed::function_7B6EA0), "auto_mixed", "function_7B6EA0", GAME_MEMBER(function_7B6EA0)},
+    {s32(game::exe::fn::plane::classOf), "auto_mixed", "VehicleClass_GetOrCreateThunk", enter_7B8A80},
+    {EXE_ROW(fn::shared::fn_7B9010), "auto_mixed", "function_7B9010", GAME_MEMBER(function_7B9010)},
+    {EXE_ROW(fn::mixed::projectile_set_air_mode_thunk), "auto_mixed", "projectile_set_air_mode_thunk", GAME_MEMBER(projectile_set_air_mode_thunk)},
+    {EXE_ROW(fn::mixed::function_7C33E0), "auto_mixed", "function_7C33E0", GAME_MEMBER(function_7C33E0)},
+    {EXE_ROW(fn::mixed::PodArray64_Destruct), "auto_mixed", "PodArray64_Destruct", GAME_MEMBER(PodArray64_Destruct)},
+    {EXE_ROW(fn::mixed::LIBCOMP_reference_counted_vector_copy_a), "auto_mixed", "LIBCOMP_reference_counted_vector_copy_a", GAME_REGISTERS(LIBCOMP_reference_counted_vector_copy_a)},
+    {EXE_ROW(fn::mixed::LIBCOMP_reference_counted_vector_copy_b), "auto_mixed", "LIBCOMP_reference_counted_vector_copy_b", GAME_REGISTERS(LIBCOMP_reference_counted_vector_copy_b)},
+    {EXE_ROW(fn::mixed::Record_DestructString3C), "auto_mixed", "Record_DestructString3C", GAME_MEMBER(Record_DestructString3C)},
+    {EXE_ROW(fn::mixed::function_7CDE80), "auto_mixed", "function_7CDE80", GAME_MEMBER(function_7CDE80)},
+    {EXE_ROW(fn::mixed::Vt00D06844_ScalarDeletingDestruct), "auto_mixed", "Vt00D06844_ScalarDeletingDestruct", GAME_MEMBER(Vt00D06844_ScalarDeletingDestruct)},
+    {EXE_ROW(fn::mixed::SingletonF87440_DestructUnwind), "auto_mixed", "SingletonF87440_DestructUnwind", GAME_MEMBER(SingletonF87440_DestructUnwind)},
 };
 extern "C" const x32::Fn k3a_007B9010 = GAME_MEMBER(function_7B9010); extern "C" void k3_007B9010(x32::Cpu& c) { k3a_007B9010(c); }   // K3 direct target
 const bool installed = install(rows);

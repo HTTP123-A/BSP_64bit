@@ -7,10 +7,10 @@
 namespace game::xmission97e2f0e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 function_492A00(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x492A00, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_979F90(Word self) { return callVia<s32>(k3_00979F90, 0x979F90, self); }
-inline s32 function_97E2F0(Word self, Word a1) { return callVia<s32>(k3_0097E2F0, 0x97E2F0, self, {a1}); }
-inline s32 function_97EE80(Word self, Word a1) { return callVia<s32>(k3_0097EE80, 0x97EE80, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 function_492A00(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_492A00, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_979F90(Word self) { return callVia<s32>(k3_00979F90, game::exe::fn::mission::fn_979F90, self); }
+inline s32 function_97E2F0(Word self, Word a1) { return callVia<s32>(k3_0097E2F0, game::exe::fn::mission::fn_97E2F0, self, {a1}); }
+inline s32 function_97EE80(Word self, Word a1) { return callVia<s32>(k3_0097EE80, game::exe::fn::mission::fn_97EE80, self, {a1}); }
 }
 }

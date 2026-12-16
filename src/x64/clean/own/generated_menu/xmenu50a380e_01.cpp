@@ -43,7 +43,7 @@ void TacticalLibrary_ReadVehicleClassRow(s32 arg1, s32 arg2, s32 arg3, u32) {
                             if (u8(isNil) != 0) {
                                 assign = exe::NativeString_Assign(&local.field_28, exe::LuaObject_GetString(&local.field_30));
                                 value = u8(value | 1);
-                                isNil = exe::NativeString_EqualsCStringInsensitive(assign, 0xce3a0c);
+                                isNil = exe::NativeString_EqualsCStringInsensitive(assign, s32(game::exe::var::strings::empty));
                                 if (u8(isNil) != 0) {
                                     value2 = 1;
                                     break;
@@ -281,7 +281,7 @@ void TacticalLibraryScreen_RebuildEntryList(TacticalLibraryScreen* self) {
     if (exe::function_A9CA00(self->listbox) != 0) {
         auto* result = callVirtual<Object_32*>(pointer<void>(exe::function_A9CA00(self->listbox)), 10);
         s32 value_4 = result->field_4;
-        if (value_4 == 0) value_4 = 0xe18d78;
+        if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
         if (exe::function_BF8417(value_4) == 99999) return;
     }
     struct { Object_31 part; u8 rest[4]; } local3_{};
@@ -362,7 +362,7 @@ void TacticalLibraryScreen_ShowSelectedGroup(TacticalLibraryScreen* self) {
     else {
         auto* result2 = callVirtual<Object_39*>(pointer<void>(exe::function_A9CA00(self->listbox)), 10);
         s32 value_4 = result2->field_4;
-        if (value_4 == 0) value_4 = 0xe18d78;
+        if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
         result = exe::function_BF8417(value_4);
         if (result == 99999u) return;
     }
@@ -615,7 +615,7 @@ void TacticalLibraryScreen_LoadMovieList(TacticalLibraryScreen* self) {
     s32 value7{};
     for (;;) {
         string.construct(pointer<char>(kText_fe_movies));
-        const s32 value8 = at<s32>(pointer<char>(value), 0xe08498);
+        const s32 value8 = at<s32>(pointer<char>(value), s32(game::exe::var::data::data_E08498));
         at<s32>(&string2, 8) = 0;
         at<s32>(&string2, 12) = 0;
         exe::NativeString_Resize(advance(&string2, 8), s32(std::strlen(as<char>(pointer<void>(value8)))), 1);
@@ -632,7 +632,7 @@ void TacticalLibraryScreen_LoadMovieList(TacticalLibraryScreen* self) {
             exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, value9, value10 + 1, 1);
         }
         s32 characters = string.characters.address;
-        if (characters == 0) characters = 0xe18d78;
+        if (characters == 0) characters = game::exe::var::data::emptyText;
         string2.construct(pointer<char>(characters));
         exe::GuiManager_GetOrCreate(0);
         auto* result = exe::GUI_ResolveTextureAndAtlasUV(&string2, advance(&string2, 24), local, 1.0f);
@@ -645,7 +645,7 @@ void TacticalLibraryScreen_LoadMovieList(TacticalLibraryScreen* self) {
             auto* singleton4 = exe::SizedStoragePool_GetSingleton(characters2);
             exe::SizedStoragePool_ReturnBlock(singleton4, singleton4, characters2, luaObject, 1);
         }
-        Object_46* object3 = pointer<Object_46>(at<s32>(pointer<char>(value), 0xe084c8));
+        Object_46* object3 = pointer<Object_46>(at<s32>(pointer<char>(value), s32(game::exe::var::data::data_E084C8)));
         at<s32>(&string2, 84) = 0;
         s32 value11{};
         if (!object3) {
@@ -683,7 +683,7 @@ void TacticalLibraryScreen_LoadMovieList(TacticalLibraryScreen* self) {
             value6 = at<s32>(&string2, 72);
             if (value6 != 0) std::memcpy(pointer<void>(value6), object3, u32(value7));
         } while (false);
-        Object_47* object4 = pointer<Object_47>(at<s32>(pointer<char>(value), 0xe084a8));
+        Object_47* object4 = pointer<Object_47>(at<s32>(pointer<char>(value), s32(game::exe::var::data::data_E084A8)));
         at<u8>(&string2, 88) = 1;
         s32 value13{};
         s32 value14{};
@@ -738,17 +738,17 @@ void TacticalLibraryScreen_LoadMovieList(TacticalLibraryScreen* self) {
 void enter_50AA10(Cpu& c) { enterPrivate(c, 0, [&] { return TacticalLibraryPreview_LoadVehicleModel(incoming<TacticalLibraryPreview*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x50A380, "auto_menu", "AwardTable_CopyStringRecordPair", GAME_MEMBER(AwardTable_CopyStringRecordPair)},
-    {0x50A400, "auto_menu", "TacticalLibrary_ReadVehicleClassRow", GAME_STDCALL(TacticalLibrary_ReadVehicleClassRow)},
-    {0x50A950, "auto_menu", "TacticalLibraryPreview_ClearRotors", GAME_MEMBER(TacticalLibraryPreview_ClearRotors)},
-    {0x50AA10, "auto_menu", "TacticalLibraryPreview_LoadVehicleModel", enter_50AA10},
-    {0x50ADF0, "auto_menu", "function_50ADF0", GAME_MEMBER(function_50ADF0)},
-    {0x50AE60, "auto_menu", "AwardTable_ConstructStringRecordPair", GAME_MEMBER(AwardTable_ConstructStringRecordPair)},
-    {0x50B2D0, "auto_menu", "TacticalLibraryScreen_Exit", GAME_MEMBER(TacticalLibraryScreen_Exit)},
-    {0x50B440, "auto_menu", "TacticalLibraryScreen_RebuildEntryList", GAME_MEMBER(TacticalLibraryScreen_RebuildEntryList)},
-    {0x50B730, "auto_menu", "TacticalLibraryScreen_ShowSelectedGroup", GAME_MEMBER(TacticalLibraryScreen_ShowSelectedGroup)},
-    {0x50B8E0, "auto_menu", "TacticalLibraryScreen_LoadPowerUpLib", GAME_MEMBER(TacticalLibraryScreen_LoadPowerUpLib)},
-    {0x50C300, "auto_menu", "TacticalLibraryScreen_LoadMovieList", GAME_MEMBER(TacticalLibraryScreen_LoadMovieList)},
+    {EXE_ROW(fn::menu::AwardTable_CopyStringRecordPair), "auto_menu", "AwardTable_CopyStringRecordPair", GAME_MEMBER(AwardTable_CopyStringRecordPair)},
+    {EXE_ROW(fn::other::BSP_TacticalLibrary_ReadVehicleClassRow), "auto_menu", "TacticalLibrary_ReadVehicleClassRow", GAME_STDCALL(TacticalLibrary_ReadVehicleClassRow)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryPreview_ClearRotors), "auto_menu", "TacticalLibraryPreview_ClearRotors", GAME_MEMBER(TacticalLibraryPreview_ClearRotors)},
+    {s32(game::exe::fn::models::BSP_TacticalLibraryPreview_LoadVehicleModel), "auto_menu", "TacticalLibraryPreview_LoadVehicleModel", enter_50AA10},
+    {EXE_ROW(fn::menu::fn_50ADF0), "auto_menu", "function_50ADF0", GAME_MEMBER(function_50ADF0)},
+    {EXE_ROW(fn::other::BSP_AwardTable_ConstructStringRecordPair), "auto_menu", "AwardTable_ConstructStringRecordPair", GAME_MEMBER(AwardTable_ConstructStringRecordPair)},
+    {EXE_ROW(fn::menu::TacticalLibraryScreen_Exit), "auto_menu", "TacticalLibraryScreen_Exit", GAME_MEMBER(TacticalLibraryScreen_Exit)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_RebuildEntryList), "auto_menu", "TacticalLibraryScreen_RebuildEntryList", GAME_MEMBER(TacticalLibraryScreen_RebuildEntryList)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_ShowSelectedGroup), "auto_menu", "TacticalLibraryScreen_ShowSelectedGroup", GAME_MEMBER(TacticalLibraryScreen_ShowSelectedGroup)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_LoadPowerUpLib), "auto_menu", "TacticalLibraryScreen_LoadPowerUpLib", GAME_MEMBER(TacticalLibraryScreen_LoadPowerUpLib)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_LoadMovieList), "auto_menu", "TacticalLibraryScreen_LoadMovieList", GAME_MEMBER(TacticalLibraryScreen_LoadMovieList)},
 };
 extern "C" const x32::Fn k3a_0050ADF0 = GAME_MEMBER(function_50ADF0); extern "C" void k3_0050ADF0(x32::Cpu& c) { k3a_0050ADF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050AE60 = GAME_MEMBER(AwardTable_ConstructStringRecordPair); extern "C" void k3_0050AE60(x32::Cpu& c) { k3a_0050AE60(c); }   // K3 direct target

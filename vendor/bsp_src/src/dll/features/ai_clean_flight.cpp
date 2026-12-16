@@ -198,14 +198,14 @@ bool __fastcall runIsReady(ApproachPhase* approach, int) {
 
 #define ROW(VA, FUNCTION, BYTES, GROUP, CALLS) {VA, #FUNCTION, reinterpret_cast<const void*>(&FUNCTION), BYTES, &GROUP, &CALLS}
 const Row kRows[] = {
-    ROW(0x7F0280, keepApart, 24, g_formation, g_apartCalls),
-    ROW(0x9BFD70, findStation, 0, g_formation, g_stationCalls),
-    ROW(0x9BECD0, blendSpeed, 12, g_formation, g_speedCalls),
-    ROW(0x9BEE30, followControls, 4, g_formation, g_controlCalls),
-    ROW(0x9C1FD0, follow, 4, g_formation, g_followCalls),
-    ROW(0x49A360, runPath, 4, g_clocks, g_pathCalls),
-    ROW(0x9CCED0, watchRange, 4, g_clocks, g_rangeCalls),
-    ROW(0x9CC2F0, runIsReady, 0, g_clocks, g_readyCalls),
+    ROW(::game::exe::fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe, keepApart, 24, g_formation, g_apartCalls),
+    ROW(::game::exe::fn::other::BSP_BotStateFollow_UpdateStationPoint, findStation, 0, g_formation, g_stationCalls),
+    ROW(::game::exe::fn::other::BSP_BotState_BlendDesiredSpeed, blendSpeed, 12, g_formation, g_speedCalls),
+    ROW(::game::exe::fn::other::BSP_BotStateFollow_CommandStep, followControls, 4, g_formation, g_controlCalls),
+    ROW(::game::exe::fn::other::BSP_BotStateFollow_Tick, follow, 4, g_formation, g_followCalls),
+    ROW(::game::exe::fn::other::BSP_PathRunner_Tick, runPath, 4, g_clocks, g_pathCalls),
+    ROW(::game::exe::fn::other::BSP_BotApproachStrafe_UpdateRange, watchRange, 4, g_clocks, g_rangeCalls),
+    ROW(::game::exe::fn::ai::BSP_BotTaskStrafe_ReadyForRun, runIsReady, 0, g_clocks, g_readyCalls),
 };
 }  // namespace
 Rows FlightRows() { return {kRows, static_cast<int>(sizeof kRows / sizeof kRows[0])}; }

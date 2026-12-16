@@ -22,7 +22,7 @@ void enter_B75720(Cpu& c) {
     ebx = memory<u32>(eax);
     { const u32 left = ebx, right = 5, result = u32(left - right); zero = result == 0; }
     word4 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     word18 = esi;
     word8 = x0.u[0];
     if (!zero) goto atB7574B;
@@ -37,7 +37,7 @@ atB7574B:
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
     std::swap(fpu[0], fpu[1]);
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xD7A2B0u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A2B0));
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
 atB75767:
     part<float>(word10, 0) = float(fpu.pop());
@@ -57,7 +57,7 @@ atB75767:
     part<float>(word28, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 8));
     part<float>(word2C, 0) = float(fpu.pop());
-    enter(c, entry - 0x2C, 0xB75610u, 0xB757AFu);  // AnimTrack_BezierSolve
+    enter(c, entry - 0x2C, game::exe::fn::models::BSP_AnimTrack_BezierSolve, game::exe::fn::models::BSP_AnimTrack_EvaluateBezierSegment + 0x8F);  // AnimTrack_BezierSolve
     fpu.push(memory<float>(eax + 4));
     esi = word18;
     { const u32 left = ebx, right = 5, result = u32(left - right); zero = result == 0; }
@@ -69,7 +69,7 @@ atB75767:
     goto atB757D1;
 atB757C8:
     fpu.push(memory<float>(eax + 0x1C));
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xD7A2B0u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A2B0));
 atB757D1:
     fpu.push(part<float>(arg1, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
@@ -89,12 +89,12 @@ atB757D1:
     fpu.push(part<float>(arg1, 0));
     part<float>(word20, 0) = float(fpu.pop());
     part<float>(word24, 0) = float(fpu.pop());
-    enter(c, entry - 0x24, 0xB75580u, 0xB75818u);  // AnimTrack_BezierValue
+    enter(c, entry - 0x24, game::exe::fn::models::BSP_AnimTrack_BezierValue, game::exe::fn::models::BSP_AnimTrack_EvaluateBezierSegment + 0xF8);  // AnimTrack_BezierValue
     c.esp = entry + 8; return;
 }
 
 x32::Rep rows[] = {
-    {0xB75720, "auto_scene", "AnimTrack_EvaluateBezierSegment", enter_B75720},
+    {s32(game::exe::fn::models::BSP_AnimTrack_EvaluateBezierSegment), "auto_scene", "AnimTrack_EvaluateBezierSegment", enter_B75720},
 };
 const bool installed = install(rows);
 }  // namespace

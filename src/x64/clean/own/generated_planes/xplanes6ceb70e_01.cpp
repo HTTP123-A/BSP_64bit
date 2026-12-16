@@ -269,17 +269,17 @@ Object_18* AirField_ReadRunwayProperties(AirField* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6CEB70, "auto_planes", "AirOpsSite_Destruct", GAME_MEMBER(AirOpsSite_Destruct)},
-    {0x6CED40, "auto_planes", "function_6CED40", GAME_REGISTERS(function_6CED40)},
-    {0x6CF100, "auto_planes", "AirOpsSite_Construct", GAME_MEMBER(AirOpsSite_Construct)},
-    {0x6CF1C0, "auto_planes", "AirOpsSite_ReadState", GAME_MEMBER(AirOpsSite_ReadState)},
-    {0x6CFA80, "auto_planes", "AirFieldSite_Create", GAME_MEMBER(AirFieldSite_Create)},
-    {0x6CFAE0, "auto_planes", "thunk_BSP_AirOpsSiteOccupants_OnNotify", GAME_MEMBER(thunk_BSP_AirOpsSiteOccupants_OnNotify)},
-    {0x6D1C20, "auto_planes", "AirField_Construct", GAME_MEMBER(AirField_Construct)},
-    {0x6D2E30, "auto_planes", "HitRecord_AppendPartHit", GAME_MEMBER(HitRecord_AppendPartHit)},
-    {0x6D3110, "auto_planes", "AirField_Allocate", GAME_MEMBER(AirField_Allocate)},
-    {0x6D3B10, "auto_planes", "AirField_Destruct", GAME_MEMBER(AirField_Destruct)},
-    {0x6D3C10, "auto_planes", "AirField_ReadRunwayProperties", GAME_MEMBER(AirField_ReadRunwayProperties)},
+    {EXE_ROW(fn::deck::destructBase), "auto_planes", "AirOpsSite_Destruct", GAME_MEMBER(AirOpsSite_Destruct)},
+    {EXE_ROW(fn::planes::function_6CED40), "auto_planes", "function_6CED40", GAME_REGISTERS(function_6CED40)},
+    {EXE_ROW(fn::other::BSP_AirOpsSite_Construct), "auto_planes", "AirOpsSite_Construct", GAME_MEMBER(AirOpsSite_Construct)},
+    {EXE_ROW(fn::other::BSP_AirOpsSite_ReadState), "auto_planes", "AirOpsSite_ReadState", GAME_MEMBER(AirOpsSite_ReadState)},
+    {EXE_ROW(fn::planes::BSP_AirFieldSite_Create), "auto_planes", "AirFieldSite_Create", GAME_MEMBER(AirFieldSite_Create)},
+    {EXE_ROW(fn::planes::thunk_BSP_AirOpsSiteOccupants_OnNotify), "auto_planes", "thunk_BSP_AirOpsSiteOccupants_OnNotify", GAME_MEMBER(thunk_BSP_AirOpsSiteOccupants_OnNotify)},
+    {EXE_ROW(fn::planes::BSP_AirField_Construct), "auto_planes", "AirField_Construct", GAME_MEMBER(AirField_Construct)},
+    {EXE_ROW(fn::planes::HitRecord_AppendPartHit), "auto_planes", "HitRecord_AppendPartHit", GAME_MEMBER(HitRecord_AppendPartHit)},
+    {EXE_ROW(fn::planes::AirField_Allocate), "auto_planes", "AirField_Allocate", GAME_MEMBER(AirField_Allocate)},
+    {EXE_ROW(fn::planes::BSP_AirField_Destruct), "auto_planes", "AirField_Destruct", GAME_MEMBER(AirField_Destruct)},
+    {EXE_ROW(fn::planes::AirField_ReadRunwayProperties), "auto_planes", "AirField_ReadRunwayProperties", GAME_MEMBER(AirField_ReadRunwayProperties)},
 };
 extern "C" const x32::Fn k3a_006CF1C0 = GAME_MEMBER(AirOpsSite_ReadState); extern "C" void k3_006CF1C0(x32::Cpu& c) { k3a_006CF1C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006D1C20 = GAME_MEMBER(AirField_Construct); extern "C" void k3_006D1C20(x32::Cpu& c) { k3a_006D1C20(c); }   // K3 direct target

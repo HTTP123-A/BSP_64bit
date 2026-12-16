@@ -38,7 +38,7 @@ Object_4* NativeVector10_PushBack(Object_1* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x6D1B60, "auto_planes", "NativeVector10_PushBack", GAME_MEMBER(NativeVector10_PushBack)},
+    {EXE_ROW(fn::planes::NativeVector10_PushBack), "auto_planes", "NativeVector10_PushBack", GAME_MEMBER(NativeVector10_PushBack)},
 };
 const bool installed = install(rows);
 }  // namespace

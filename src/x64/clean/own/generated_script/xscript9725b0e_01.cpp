@@ -18,7 +18,7 @@ void HitSubscription_Load(HitSubscription* self, ArchiveReader* archiveReader) {
 }
 
 x32::Rep rows[] = {
-    {0x9725B0, "auto_script", "HitSubscription_Load", GAME_MEMBER(HitSubscription_Load)},
+    {EXE_ROW(fn::script::HitSubscription_Load), "auto_script", "HitSubscription_Load", GAME_MEMBER(HitSubscription_Load)},
 };
 const bool installed = install(rows);
 }  // namespace

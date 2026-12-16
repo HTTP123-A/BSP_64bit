@@ -7,11 +7,11 @@
 namespace game::xships82ec10e {
 
 namespace exe {
-inline s32 TrafficRecord_Destruct(Word self) { return callVia<s32>(k3_0049F910, 0x49F910, self); }
-inline s32 TrafficRecord_Copy(Word self, Word a1) { return callVia<s32>(k3_0049FA70, 0x49FA70, self, {a1}); }
-inline s32 ShipIdleRecord_Destruct(Word self) { return callVia<s32>(k3_0082E280, 0x82E280, self); }
-inline ShipIdleRecord* STL_UncheckedCopyIdleRecords(Word a1, Word a2, Word a3) { return call<ShipIdleRecord*>(0x82E600, 0, {a1, a2, a3}); }
-inline TrafficRecord* STL_UncheckedCopyTrafficRecords(Word a1, Word a2, Word a3) { return call<TrafficRecord*>(0x82EAB0, 0, {a1, a2, a3}); }
-inline s32 STL_UninitializedFillNTrafficRecords(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x82F160, self, edx_, {a1, a2, a3, a4}); }
+inline s32 TrafficRecord_Destruct(Word self) { return callVia<s32>(k3_0049F910, game::exe::fn::other::BSP_TrafficRecord_Destruct, self); }
+inline s32 TrafficRecord_Copy(Word self, Word a1) { return callVia<s32>(k3_0049FA70, game::exe::fn::other::BSP_TrafficRecord_Copy, self, {a1}); }
+inline s32 ShipIdleRecord_Destruct(Word self) { return callVia<s32>(k3_0082E280, game::exe::fn::ships::BSP_ShipIdleRecord_Destruct, self); }
+inline ShipIdleRecord* STL_UncheckedCopyIdleRecords(Word a1, Word a2, Word a3) { return callVia<ShipIdleRecord*>(k3_0082E600, game::exe::fn::other::STL_UncheckedCopyIdleRecords_0082E600, 0, {a1, a2, a3}); }
+inline TrafficRecord* STL_UncheckedCopyTrafficRecords(Word a1, Word a2, Word a3) { return callVia<TrafficRecord*>(k3_0082EAB0, game::exe::fn::other::STL_UncheckedCopyTrafficRecords_0082EAB0, 0, {a1, a2, a3}); }
+inline s32 STL_UninitializedFillNTrafficRecords(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0082F160, game::exe::fn::app::STL_UninitializedFillNTrafficRecords_0082F160, self, edx_, {a1, a2, a3, a4}); }
 }
 }

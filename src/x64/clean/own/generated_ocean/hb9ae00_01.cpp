@@ -173,7 +173,7 @@ bool OceanWaveField_ComputeProjectorMatrices(OceanWaveField* self, Camera* camer
 }
 
 x32::Rep rows[] = {
-    {0xB9AE00, "auto_ocean", "OceanWaveField_ComputeProjectorMatrices", GAME_MEMBER(OceanWaveField_ComputeProjectorMatrices)},
+    {EXE_ROW(fn::ocean::projector), "auto_ocean", "OceanWaveField_ComputeProjectorMatrices", GAME_MEMBER(OceanWaveField_ComputeProjectorMatrices)},
 };
 const bool installed = install(rows);
 }  // namespace

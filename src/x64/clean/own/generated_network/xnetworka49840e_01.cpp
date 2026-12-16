@@ -178,18 +178,18 @@ s32 XLiveMatchmaking_ReleaseQosAndRelinkResults(XLiveMatchmaking* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA49840, "auto_network", "XLiveVoice_IsRemoteTalking", GAME_MEMBER(XLiveVoice_IsRemoteTalking)},
-    {0xA49920, "auto_network", "XLiveMatchmaking_RemoveResultAt", GAME_MEMBER(XLiveMatchmaking_RemoveResultAt)},
-    {0xA49990, "auto_network", "XLiveHostQos_RemoveEntryAt", GAME_MEMBER(XLiveHostQos_RemoveEntryAt)},
-    {0xA499D0, "auto_network", "XLiveSession_Construct", GAME_MEMBER(XLiveSession_Construct)},
-    {0xA49A00, "auto_network", "XLiveSession_FlagRestart_Provisional", GAME_MEMBER(XLiveSession_FlagRestart_Provisional)},
-    {0xA49B00, "auto_network", "XLiveSession_Start", GAME_MEMBER(XLiveSession_Start)},
-    {0xA49B30, "auto_network", "XLiveSession_End", GAME_MEMBER(XLiveSession_End)},
-    {0xA49B90, "auto_network", "XLiveSession_JoinRemotePlayer", GAME_MEMBER(XLiveSession_JoinRemotePlayer)},
-    {0xA49C10, "auto_network", "XLiveSession_StartQosListen", GAME_MEMBER(XLiveSession_StartQosListen)},
-    {0xA49C80, "auto_network", "XLiveSession_StopQosListen", GAME_MEMBER(XLiveSession_StopQosListen)},
-    {0xA49CF0, "auto_network", "XLiveMatchmaking_Construct", GAME_MEMBER(XLiveMatchmaking_Construct)},
-    {0xA49D20, "auto_network", "XLiveMatchmaking_ReleaseQosAndRelinkResults", GAME_MEMBER(XLiveMatchmaking_ReleaseQosAndRelinkResults)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_IsRemoteTalking), "auto_network", "XLiveVoice_IsRemoteTalking", GAME_MEMBER(XLiveVoice_IsRemoteTalking)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_RemoveResultAt), "auto_network", "XLiveMatchmaking_RemoveResultAt", GAME_MEMBER(XLiveMatchmaking_RemoveResultAt)},
+    {EXE_ROW(fn::network::BSP_XLiveHostQos_RemoveEntryAt), "auto_network", "XLiveHostQos_RemoveEntryAt", GAME_MEMBER(XLiveHostQos_RemoveEntryAt)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_Construct), "auto_network", "XLiveSession_Construct", GAME_MEMBER(XLiveSession_Construct)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_FlagRestart_Provisional), "auto_network", "XLiveSession_FlagRestart_Provisional", GAME_MEMBER(XLiveSession_FlagRestart_Provisional)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_Start), "auto_network", "XLiveSession_Start", GAME_MEMBER(XLiveSession_Start)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_End), "auto_network", "XLiveSession_End", GAME_MEMBER(XLiveSession_End)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_JoinRemotePlayer), "auto_network", "XLiveSession_JoinRemotePlayer", GAME_MEMBER(XLiveSession_JoinRemotePlayer)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_StartQosListen), "auto_network", "XLiveSession_StartQosListen", GAME_MEMBER(XLiveSession_StartQosListen)},
+    {EXE_ROW(fn::network::BSP_XLiveSession_StopQosListen), "auto_network", "XLiveSession_StopQosListen", GAME_MEMBER(XLiveSession_StopQosListen)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_Construct), "auto_network", "XLiveMatchmaking_Construct", GAME_MEMBER(XLiveMatchmaking_Construct)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_ReleaseQosAndRelinkResults), "auto_network", "XLiveMatchmaking_ReleaseQosAndRelinkResults", GAME_MEMBER(XLiveMatchmaking_ReleaseQosAndRelinkResults)},
 };
 extern "C" const x32::Fn k3a_00A49920 = GAME_MEMBER(XLiveMatchmaking_RemoveResultAt); extern "C" void k3_00A49920(x32::Cpu& c) { k3a_00A49920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49990 = GAME_MEMBER(XLiveHostQos_RemoveEntryAt); extern "C" void k3_00A49990(x32::Cpu& c) { k3a_00A49990(c); }   // K3 direct target

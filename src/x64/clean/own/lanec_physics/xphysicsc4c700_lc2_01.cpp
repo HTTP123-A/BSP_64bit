@@ -199,7 +199,7 @@ void DynSap_UpdateAxisEndpoints(u32 extra, s32 arg1, Object_1* object) {
 void enter_C4C700(Cpu& c) { enterPrivate(c, 2, [&] { return DynSap_UpdateAxisEndpoints(incoming<u32>(c.esi), incomingArgument<s32>(c, 0), incomingArgument<Object_1*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xC4C700, "lanec_physics", "DynSap_UpdateAxisEndpoints", enter_C4C700},
+    {s32(game::exe::fn::other::BSP_DynSap_UpdateAxisEndpoints_00C4C700), "lanec_physics", "DynSap_UpdateAxisEndpoints", enter_C4C700},
 };
 const bool installed = install(rows);
 }  // namespace

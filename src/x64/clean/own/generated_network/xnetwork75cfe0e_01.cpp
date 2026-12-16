@@ -202,18 +202,18 @@ SessionMessage04* SessionMessage04_Construct(SessionMessage04* self) {
 }
 
 x32::Rep rows[] = {
-    {0x75CFE0, "auto_network", "SessionMessage03_IsType", GAME_STDCALL(SessionMessage03_IsType)},
-    {0x75D010, "auto_network", "SessionMessage05_Construct", GAME_MEMBER(SessionMessage05_Construct)},
-    {0x75D0D0, "auto_network", "SessionMessage05_IsType", GAME_STDCALL(SessionMessage05_IsType)},
-    {0x75D0E0, "auto_network", "SessionMessage05_Write", GAME_MEMBER(SessionMessage05_Write)},
-    {0x75D1D0, "auto_network", "SessionMessage05_Read", GAME_MEMBER(SessionMessage05_Read)},
-    {0x75D2E0, "auto_network", "SessionMessage14_Construct", GAME_MEMBER(SessionMessage14_Construct)},
-    {0x75D350, "auto_network", "SessionMessage14_IsType", GAME_MEMBER(SessionMessage14_IsType)},
-    {0x75D3F0, "auto_network", "SessionMessage17_Construct", GAME_MEMBER(SessionMessage17_Construct)},
-    {0x75D470, "auto_network", "SessionMessage17_IsType", GAME_MEMBER(SessionMessage17_IsType)},
-    {0x75D4B0, "auto_network", "SessionMessage13_Construct", GAME_MEMBER(SessionMessage13_Construct)},
-    {0x75D530, "auto_network", "SessionMessage13_IsType", GAME_MEMBER(SessionMessage13_IsType)},
-    {0x75D5D0, "auto_network", "SessionMessage04_Construct", GAME_MEMBER(SessionMessage04_Construct)},
+    {EXE_ROW(fn::network::SessionMessage03_IsType), "auto_network", "SessionMessage03_IsType", GAME_STDCALL(SessionMessage03_IsType)},
+    {EXE_ROW(fn::network::SessionMessage05_Construct), "auto_network", "SessionMessage05_Construct", GAME_MEMBER(SessionMessage05_Construct)},
+    {EXE_ROW(fn::network::SessionMessage05_IsType), "auto_network", "SessionMessage05_IsType", GAME_STDCALL(SessionMessage05_IsType)},
+    {EXE_ROW(fn::network::SessionMessage05_Write), "auto_network", "SessionMessage05_Write", GAME_MEMBER(SessionMessage05_Write)},
+    {EXE_ROW(fn::network::SessionMessage05_Read), "auto_network", "SessionMessage05_Read", GAME_MEMBER(SessionMessage05_Read)},
+    {EXE_ROW(fn::network::SessionMessage14_Construct), "auto_network", "SessionMessage14_Construct", GAME_MEMBER(SessionMessage14_Construct)},
+    {EXE_ROW(fn::network::SessionMessage14_IsType), "auto_network", "SessionMessage14_IsType", GAME_MEMBER(SessionMessage14_IsType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage17_Construct), "auto_network", "SessionMessage17_Construct", GAME_MEMBER(SessionMessage17_Construct)},
+    {EXE_ROW(fn::network::SessionMessage17_IsType), "auto_network", "SessionMessage17_IsType", GAME_MEMBER(SessionMessage17_IsType)},
+    {EXE_ROW(fn::network::SessionMessage13_Construct), "auto_network", "SessionMessage13_Construct", GAME_MEMBER(SessionMessage13_Construct)},
+    {EXE_ROW(fn::network::SessionMessage13_IsType), "auto_network", "SessionMessage13_IsType", GAME_MEMBER(SessionMessage13_IsType)},
+    {EXE_ROW(fn::network::SessionMessage04_Construct), "auto_network", "SessionMessage04_Construct", GAME_MEMBER(SessionMessage04_Construct)},
 };
 extern "C" const x32::Fn k3a_0075D3F0 = GAME_MEMBER(SessionMessage17_Construct); extern "C" void k3_0075D3F0(x32::Cpu& c) { k3a_0075D3F0(c); }   // K3 direct target
 const bool installed = install(rows);

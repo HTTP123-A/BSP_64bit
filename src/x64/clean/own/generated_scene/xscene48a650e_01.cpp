@@ -92,7 +92,7 @@ Object_17* EnumSymbol_FindNode(EnumSymbol* self, String* string, s32* to) {
         do {
             if (child_8->field_0 == length2) {
                 s32 value_4 = child_8->field_4;
-                if (value_4 == 0) value_4 = 0xe186ed;
+                if (value_4 == 0) value_4 = game::exe::var::data::data_E186ED;
                 if (exe::CString_CompareInsensitive(exe::NativeString_DataOrEmpty(string), value_4) == 0) break;
             }
             child_8 = child_8->field_C.get();
@@ -120,7 +120,7 @@ void SceneEntity_SetName(SceneEntity* self, s32 arg1) {
 void ClassEntity37_SEntityInitBase(ClassEntity37* self) {
     exe::Entity_InheritRaceAndActivate(self);
     s32 value_8 = self->field_170->field_8;
-    if (value_8 == 0) value_8 = 0xe186ed;
+    if (value_8 == 0) value_8 = game::exe::var::data::data_E186ED;
     auto* string = &self->field_154;
     s32 value{};
     if (value_8 == 0) {
@@ -190,18 +190,18 @@ u8 ScenePropertyBag_Contains(ScenePropertyBag* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x48A650, "auto_scene", "TrafficRuntime_ViewGate", GAME_MEMBER(TrafficRuntime_ViewGate)},
-    {0x48C900, "auto_scene", "TrafficProxy_IsInView", GAME_MEMBER(TrafficProxy_IsInView)},
-    {0x48C920, "auto_scene", "SceneProxy_Destruct", GAME_MEMBER(SceneProxy_Destruct)},
-    {0x48CBB0, "auto_scene", "Manager21D0_IsEntryActiveAndSet", GAME_MEMBER(Manager21D0_IsEntryActiveAndSet)},
-    {0x48D100, "auto_scene", "function_48D100", GAME_MEMBER(function_48D100)},
-    {0x48D480, "auto_scene", "EnumSymbol_FindNode", GAME_MEMBER(EnumSymbol_FindNode)},
-    {0x48D6C0, "auto_scene", "SceneEntity_SetName", GAME_MEMBER(SceneEntity_SetName)},
-    {0x48DBD0, "auto_scene", "ClassEntity37_SEntityInitBase", GAME_MEMBER(ClassEntity37_SEntityInitBase)},
-    {0x48E1F0, "auto_scene", "TrafficStringPair_Construct", GAME_MEMBER(TrafficStringPair_Construct)},
-    {0x48E500, "auto_scene", "TrafficStringPair_CopyConstruct", GAME_MEMBER(TrafficStringPair_CopyConstruct)},
-    {0x48E840, "auto_scene", "EnumSymbol_ReadWord", GAME_MEMBER(EnumSymbol_ReadWord)},
-    {0x48E9F0, "auto_scene", "ScenePropertyBag_Contains", GAME_MEMBER(ScenePropertyBag_Contains)},
+    {EXE_ROW(fn::scene::TrafficRuntime_ViewGate), "auto_scene", "TrafficRuntime_ViewGate", GAME_MEMBER(TrafficRuntime_ViewGate)},
+    {EXE_ROW(fn::scene::TrafficProxy_IsInView), "auto_scene", "TrafficProxy_IsInView", GAME_MEMBER(TrafficProxy_IsInView)},
+    {EXE_ROW(fn::scene::SceneProxy_Destruct), "auto_scene", "SceneProxy_Destruct", GAME_MEMBER(SceneProxy_Destruct)},
+    {EXE_ROW(fn::other::BSP_Manager21D0_IsEntryActiveAndSet), "auto_scene", "Manager21D0_IsEntryActiveAndSet", GAME_MEMBER(Manager21D0_IsEntryActiveAndSet)},
+    {EXE_ROW(fn::scene::fn_48D100), "auto_scene", "function_48D100", GAME_MEMBER(function_48D100)},
+    {EXE_ROW(fn::other::BSP_EnumSymbol_FindNode), "auto_scene", "EnumSymbol_FindNode", GAME_MEMBER(EnumSymbol_FindNode)},
+    {EXE_ROW(fn::other::BSP_SceneEntity_SetName), "auto_scene", "SceneEntity_SetName", GAME_MEMBER(SceneEntity_SetName)},
+    {EXE_ROW(fn::app::BSP_ClassEntity37_SEntityInitBase), "auto_scene", "ClassEntity37_SEntityInitBase", GAME_MEMBER(ClassEntity37_SEntityInitBase)},
+    {EXE_ROW(fn::scene::TrafficStringPair_Construct), "auto_scene", "TrafficStringPair_Construct", GAME_MEMBER(TrafficStringPair_Construct)},
+    {EXE_ROW(fn::scene::TrafficStringPair_CopyConstruct), "auto_scene", "TrafficStringPair_CopyConstruct", GAME_MEMBER(TrafficStringPair_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_EnumSymbol_ReadWord), "auto_scene", "EnumSymbol_ReadWord", GAME_MEMBER(EnumSymbol_ReadWord)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyBag_Contains), "auto_scene", "ScenePropertyBag_Contains", GAME_MEMBER(ScenePropertyBag_Contains)},
 };
 extern "C" const x32::Fn k3a_0048CBB0 = GAME_MEMBER(Manager21D0_IsEntryActiveAndSet); extern "C" void k3_0048CBB0(x32::Cpu& c) { k3a_0048CBB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048D100 = GAME_MEMBER(function_48D100); extern "C" void k3_0048D100(x32::Cpu& c) { k3a_0048D100(c); }   // K3 direct target

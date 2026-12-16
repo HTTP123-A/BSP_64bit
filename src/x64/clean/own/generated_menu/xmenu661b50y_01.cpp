@@ -53,7 +53,7 @@ void HudSupportManager_StepSlotRingScroll(HudSupportManager* self, float dt) {
                 }
                 if (child_02->field_14 != 0 || !(1.0f - self->field_2BC > 0.6f)) break;
                 string2.construct(pointer<char>(kText_icon_L_Icon));
-                callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_AC, &string2, 1), 19, {0x3f19999a});
+                callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_AC, &string2, 1), 19, {s32(floatBits(0.6f))});
                 characters = string2.characters.get();
                 if (!characters) break;
                 length2 = string2.length;
@@ -90,7 +90,7 @@ void HudSupportManager_StepSlotRingScroll(HudSupportManager* self, float dt) {
                 }
                 if (child_04->field_14 != 0 || !(1.0f - self->field_2BC > 0.6f)) break;
                 string.construct(pointer<char>(kText_icon_L_Icon));
-                callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_B8, &string, 1), 19, {0x3f19999a});
+                callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_B8, &string, 1), 19, {s32(floatBits(0.6f))});
                 characters = string.characters.get();
                 if (!characters) break;
                 length2 = string.length;
@@ -145,7 +145,7 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
         if (child_0 == local6.field_10.get()) return;
         local2.field_0 = 0;
         s32 value_104 = child_0->field_10;
-        if (value_104 == 0) value_104 = 0xe198ec;
+        if (value_104 == 0) value_104 = game::exe::var::data::data_E198EC;
         local2.field_4 = value_104;
         callVirtual(writer, 1, {local2.field_0, local2.field_4});
         callVirtual(writer, 1, {0, kText_inputSettings});
@@ -161,7 +161,7 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
             if (!child_05) child_05 = local3.field_0.get();
             local2.field_0 = 0;
             value_10 = child_02->field_10;
-            if (value_10 == 0) value_10 = 0xe198ec;
+            if (value_10 == 0) value_10 = game::exe::var::data::data_E198EC;
             local2.field_4 = value_10;
             callVirtual(writer, 1, {local2.field_0, local2.field_4});
             value2 = 0;
@@ -228,7 +228,7 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
             local2.field_4 = bitsOf(x_14);
             local.field_0 = 0;
             value_103 = child_04->field_10;
-            if (value_103 == 0) value_103 = 0xe198ec;
+            if (value_103 == 0) value_103 = game::exe::var::data::data_E198EC;
             local.field_4 = value_103;
             callVirtual(writer, 3, {local.field_0, local.field_4, local2.field_0, local2.field_4});
             exe::increment_native_soldier_loop_iterator(&bsp);
@@ -242,8 +242,8 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
 }
 
 x32::Rep rows[] = {
-    {0x661B50, "auto_menu", "HudSupportManager_StepSlotRingScroll", GAME_MEMBER(HudSupportManager_StepSlotRingScroll)},
-    {0x6A51C0, "auto_menu", "InputSettings_WriteKeyboardArchive", GAME_MEMBER(InputSettings_WriteKeyboardArchive)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_StepSlotRingScroll), "auto_menu", "HudSupportManager_StepSlotRingScroll", GAME_MEMBER(HudSupportManager_StepSlotRingScroll)},
+    {EXE_ROW(fn::mission::writeKeyboard), "auto_menu", "InputSettings_WriteKeyboardArchive", GAME_MEMBER(InputSettings_WriteKeyboardArchive)},
 };
 const bool installed = install(rows);
 }  // namespace

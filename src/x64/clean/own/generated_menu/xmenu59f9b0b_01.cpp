@@ -24,7 +24,7 @@ void enter_5A2730(Cpu& c) {
     u32 &word6C = memory<u32>(entry - 0x6C), &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74), &word78 = memory<u32>(entry - 0x78);
     u32 &word7C = memory<u32>(entry - 0x7C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC71509u;
+    word8 = game::exe::fn::eh::BSP_HudMap_CreateConeModel;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -36,22 +36,22 @@ void enter_5A2730(Cpu& c) {
     ecx = 0x184u;
     ebp = 0;
     word48 = ebx;
-    enter(c, entry - 0x6C, 0xB74EB0u, 0x5A275Eu);  // NativeModelPool_AllocateCanonicalSlot
+    enter(c, entry - 0x6C, game::exe::fn::menu::allocateNode, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x2E);  // NativeModelPool_AllocateCanonicalSlot
     esi = eax;
     word38 = esi;
     { const u32 left = esi, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = ebp;
     if (zero) goto at5A279C;
-    word70 = 0xCF008Cu;  // "ACone"
+    word70 = game::exe::var::text::ACone;  // "ACone"
     ecx = entry - 0x30;
-    enter(c, entry - 0x70, 0x41E870u, 0x5A277Au);  // NativeString_Assign
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x4A);  // NativeString_Assign
     eax = entry - 0x30;
     ebx = 1;
     word70 = eax;
     ecx = esi;
     part<u8>(word4, 0) = u8(1);
     word48 = ebx;
-    enter(c, entry - 0x70, 0xB75030u, 0x5A2794u);  // GeneratedModel_Construct
+    enter(c, entry - 0x70, game::exe::fn::effects::generatedModel, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x64);  // GeneratedModel_Construct
     esi = eax;
     word50 = eax;
     goto at5A27A2;
@@ -70,18 +70,18 @@ at5A27A2:
     eax += 1;
     word74 = eax;
     word78 = ecx;
-    enter(c, entry - 0x78, 0x419CC0u, 0x5A27C6u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x78, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x96);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x78, 0xBD1510u, 0x5A27CDu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x78, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x9D);  // SizedStoragePool_ReturnBlock
 at5A27CD:
     ecx = 0xBCu;
-    enter(c, entry - 0x6C, 0xB73B60u, 0x5A27D7u);  // MeshObject_AllocationContextEntry
+    enter(c, entry - 0x6C, game::exe::fn::menu::allocateMesh, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0xA7);  // MeshObject_AllocationContextEntry
     word38 = eax;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
     word4 = 3;
     if (zero) goto at5A27F6;
     ecx = eax;
-    enter(c, entry - 0x6C, 0xB73D70u, 0x5A27EEu);  // MeshObject_Construct
+    enter(c, entry - 0x6C, game::exe::fn::menu::constructMesh, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0xBE);  // MeshObject_Construct
     ebx = eax;
     word54 = ebx;
     goto at5A27FC;
@@ -89,36 +89,36 @@ at5A27F6:
     word54 = ebp;
     ebx = ebp;
 at5A27FC:
-    fpu.push(memory<float>(0xD7A260u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
     part<float>(word70, 0) = float(fpu[0]);
     ecx = esi;
     part<float>(word74, 0) = float(fpu.pop());
     word78 = ebx;
     word7C = ebp;
     word4 = edi;
-    enter(c, entry - 0x7C, 0xB75170u, 0x5A2819u);  // GeneratedModel_SetGeometry
+    enter(c, entry - 0x7C, game::exe::fn::menu::setMesh, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0xE9);  // GeneratedModel_SetGeometry
     word70 = 1;
     word74 = 0x10u;
     ecx = entry - 0x38;
     word38 = ebp;
     word34 = ebp;
-    enter(c, entry - 0x74, 0x41DD40u, 0x5A282Eu);  // NativeString_Resize
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0xFE);  // NativeString_Resize
     eax = word34;
     if (eax == ebp) goto at5A284C;
     ecx = word38;
     ecx += 1;
     word70 = ecx;
-    word74 = 0xCF0078u;  // "SimpleColor.mvfm"
+    word74 = game::exe::var::text::SimpleColor_mvfm;  // "SimpleColor.mvfm"
     word78 = eax;
-    enter(c, entry - 0x78, 0xBF7680u, 0x5A2849u);  // _memcpy
+    enter(c, entry - 0x78, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x119);  // _memcpy
 at5A284C:
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x38);
     eax = entry - 0x38;
     word70 = eax;
     word4 = 4;
-    enter(c, entry - 0x70, edx, 0x5A2866u);
+    enter(c, entry - 0x70, edx, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x136);
     edi = eax;
     eax = word34;
     { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -129,60 +129,60 @@ at5A284C:
     ecx += 1;
     word74 = ecx;
     word78 = eax;
-    enter(c, entry - 0x78, 0x419CC0u, 0x5A2888u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x78, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x158);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x78, 0xBD1510u, 0x5A288Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x78, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x15F);  // SizedStoragePool_ReturnBlock
 at5A288F:
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x5C);
     word70 = edi;
     word74 = 1;
     word78 = 0x4Au;
-    enter(c, entry - 0x78, edx, 0x5A28A1u);
-    ebp = memory<u32>(0xCE2220u);
+    enter(c, entry - 0x78, edx, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x171);
+    ebp = memory<u32>(game::exe::var::imports::interlockedDecrement);
     esi = eax;
     eax = edi + 4;
     word70 = eax;
-    enter(c, entry - 0x70, ebp, 0x5A28AFu);
+    enter(c, entry - 0x70, ebp, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x17F);
     if (eax != 0) goto at5A28BB;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x6C, eax, 0x5A28BBu);
+    enter(c, entry - 0x6C, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x18B);
 at5A28BB:
     word70 = esi;
     word74 = 0;
     ecx = ebx;
-    enter(c, entry - 0x74, 0xB73BB0u, 0x5A28C5u);  // Geometry_SetVertexStream
+    enter(c, entry - 0x74, game::exe::fn::menu::setCorners, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x195);  // Geometry_SetVertexStream
     ecx = esi + 4;
     word70 = ecx;
-    enter(c, entry - 0x70, ebp, 0x5A28CBu);
+    enter(c, entry - 0x70, ebp, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x19B);
     if (eax != 0) goto at5A28D7;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, entry - 0x6C, eax, 0x5A28D7u);
+    enter(c, entry - 0x6C, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x1A7);
 at5A28D7:
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x60);
     word70 = 0x65u;
     word74 = 1;
     word78 = 0xD8u;
-    enter(c, entry - 0x78, eax, 0x5A28EDu);
+    enter(c, entry - 0x78, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x1BD);
     ecx = word54;
     ebx = eax;
     word70 = ebx;
-    enter(c, entry - 0x70, 0xB73B70u, 0x5A28F9u);  // Geometry_SetIndexStream
+    enter(c, entry - 0x70, game::exe::fn::menu::setNumbers, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x1C9);  // Geometry_SetIndexStream
     ecx = ebx + 4;
     word70 = ecx;
-    enter(c, entry - 0x70, ebp, 0x5A28FFu);
+    enter(c, entry - 0x70, ebp, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x1CF);
     if (eax != 0) goto at5A290B;
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx);
     ecx = ebx;
-    enter(c, entry - 0x6C, eax, 0x5A290Bu);
+    enter(c, entry - 0x6C, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x1DB);
 at5A290B:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
@@ -190,16 +190,16 @@ at5A290B:
     word74 = 0;
     word78 = 0;
     ecx = esi;
-    enter(c, entry - 0x78, eax, 0x5A291Au);
+    enter(c, entry - 0x78, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x1EA);
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx + 0xC);
     word70 = 0;
     word74 = 0;
     word78 = 0;
     ecx = ebx;
-    enter(c, entry - 0x78, eax, 0x5A2929u);
+    enter(c, entry - 0x78, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x1F9);
     word3C = eax;
-    enter(c, entry - 0x6C, 0x533FA0u, 0x5A2932u);  // DrawSection_Create
+    enter(c, entry - 0x6C, game::exe::fn::menu::createSection, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x202);  // DrawSection_Create
     word70 = 1;
     ebp = 0;
     word74 = 0x16u;
@@ -207,19 +207,19 @@ at5A290B:
     edi = eax;
     word30 = ebp;
     word2C = ebp;
-    enter(c, entry - 0x74, 0x41DD40u, 0x5A294Bu);  // NativeString_Resize
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x21B);  // NativeString_Resize
     eax = word2C;
     if (eax == ebp) goto at5A2969;
     ecx = word30;
     ecx += 1;
     word70 = ecx;
-    word74 = 0xCF0060u;  // "guialphawritediff.mshd"
+    word74 = game::exe::var::text::guialphawritediff_mshd;  // "guialphawritediff.mshd"
     word78 = eax;
-    enter(c, entry - 0x78, 0xBF7680u, 0x5A2966u);  // _memcpy
+    enter(c, entry - 0x78, game::exe::fn::other::memcpy, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x236);  // _memcpy
 at5A2969:
     ecx = entry - 0x30;
     word4 = 5;
-    enter(c, entry - 0x6C, 0x535320u, 0x5A297Au);  // Material_CreateForEffectName
+    enter(c, entry - 0x6C, game::exe::fn::menu::createMaterial, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x24A);  // Material_CreateForEffectName
     ecx = word2C;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     word38 = eax;
@@ -230,12 +230,12 @@ at5A2969:
     eax += 1;
     word74 = eax;
     word78 = ecx;
-    enter(c, entry - 0x78, 0x419CC0u, 0x5A299Eu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x78, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x26E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x78, 0xBD1510u, 0x5A29A5u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x78, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x275);  // SizedStoragePool_ReturnBlock
 at5A29A5:
     x1 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     setLow(eax, 0xFFu);
     memory<u32>(edi + 8) = 4;
     memory<u32>(edi + 0xC) = ebp;
@@ -275,15 +275,15 @@ at5A2A1C:
 at5A2A3F:
     fpu.push(part<float>(arg2, 0));
     ecx = 1;
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     word48 = 0x49u;
     fpu[0] = fpu.mul(fpu[0], fpu[1]);
-    fpu[0] = fpu.sub(memory<double>(0xCE3830u), fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3830), fpu[0]);
     part<float>(word58, 0) = float(fpu.pop());
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCF0058u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF0058));
     part<float>(word40, 0) = float(fpu.pop());
     fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A258u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A258));
     part<float>(word24, 0) = float(fpu.pop());
     { const u32 bits = word24; x1 = {}; x1.u[0] = bits; }
 at5A2A80:
@@ -360,18 +360,18 @@ at5A2B42:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x14);
     ecx = esi;
-    enter(c, entry - 0x6C, edx, 0x5A2B6Au);
+    enter(c, entry - 0x6C, edx, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x43A);
     eax = memory<u32>(ebx);
     edx = memory<u32>(eax + 0x10);
     ecx = ebx;
-    enter(c, entry - 0x6C, edx, 0x5A2B73u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x443);
     esi = word38;
     word70 = esi;
     ecx = edi;
-    enter(c, entry - 0x70, 0xB864C0u, 0x5A2B7Fu);  // DrawSection_SetMaterial
+    enter(c, entry - 0x70, game::exe::fn::section::setMaterial, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x44F);  // DrawSection_SetMaterial
     word70 = 0;
     ecx = esi;
-    enter(c, entry - 0x70, 0xB179F0u, 0x5A2B88u);  // Material_GetDiffuseColor
+    enter(c, entry - 0x70, game::exe::fn::menu::materialColour, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x458);  // Material_GetDiffuseColor
     ecx = word1C;
     edx = word18;
     memory<u32>(eax) = ecx;
@@ -382,43 +382,43 @@ at5A2B42:
     word70 = 0;
     ecx = esi;
     memory<u32>(eax + 0xC) = edx;
-    enter(c, entry - 0x70, 0xB179F0u, 0x5A2BACu);  // Material_GetDiffuseColor
-    { const u32 bits = memory<u32>(0xCE3800u); x0 = {}; x0.u[0] = bits; }
-    ebx = memory<u32>(0xCE2220u);
+    enter(c, entry - 0x70, game::exe::fn::menu::materialColour, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x47C);  // Material_GetDiffuseColor
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x0 = {}; x0.u[0] = bits; }
+    ebx = memory<u32>(game::exe::var::imports::interlockedDecrement);
     memory<u32>(eax + 0xC) = x0.u[0];
     eax = esi + 4;
     word70 = eax;
-    enter(c, entry - 0x70, ebx, 0x5A2BC5u);
+    enter(c, entry - 0x70, ebx, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x495);
     if (eax != 0) goto at5A2BD1;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, entry - 0x6C, eax, 0x5A2BD1u);
+    enter(c, entry - 0x6C, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x4A1);
 at5A2BD1:
     esi = word54;
     word70 = esi;
     ecx = edi;
-    enter(c, entry - 0x70, 0xB865A0u, 0x5A2BDDu);  // DrawSection_RebuildVertexLayout
+    enter(c, entry - 0x70, game::exe::fn::menu::rebuildLayout, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x4AD);  // DrawSection_RebuildVertexLayout
     word70 = edi;
     ecx = esi;
-    enter(c, entry - 0x70, 0xB73C60u, 0x5A2BE5u);  // Geometry_AppendDrawSection
+    enter(c, entry - 0x70, game::exe::fn::menu::appendSection, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x4B5);  // Geometry_AppendDrawSection
     ecx = edi + 4;
     word70 = ecx;
-    enter(c, entry - 0x70, ebx, 0x5A2BEBu);
+    enter(c, entry - 0x70, ebx, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x4BB);
     if (eax != 0) goto at5A2BF7;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x6C, eax, 0x5A2BF7u);
+    enter(c, entry - 0x6C, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x4C7);
 at5A2BF7:
     ecx = esi + 4;
     word70 = ecx;
-    enter(c, entry - 0x70, ebx, 0x5A2BFDu);
+    enter(c, entry - 0x70, ebx, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x4CD);
     if (eax != 0) goto at5A2C09;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, entry - 0x6C, eax, 0x5A2C09u);
+    enter(c, entry - 0x6C, eax, game::exe::fn::models::BSP_HudMap_CreateConeModel + 0x4D9);
 at5A2C09:
     ecx = wordC;
     eax = word50;
@@ -431,7 +431,7 @@ at5A2C09:
 }
 
 x32::Rep rows[] = {
-    {0x5A2730, "auto_menu", "HudMap_CreateConeModel", enter_5A2730},
+    {s32(game::exe::fn::models::BSP_HudMap_CreateConeModel), "auto_menu", "HudMap_CreateConeModel", enter_5A2730},
 };
 const bool installed = install(rows);
 }  // namespace

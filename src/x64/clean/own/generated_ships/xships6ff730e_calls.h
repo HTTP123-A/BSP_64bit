@@ -5,19 +5,19 @@
 #include "xships6ff730e_types.h"
 
 namespace game::xships6ff730e {
-constexpr u32 kTable_DummySubmarine = 0xCFCB2C;   // table of functions
-constexpr u32 kTable_DummySubmarine_ = 0xCFCB24;   // table of functions
-constexpr u32 kTable_DummySubmarine__ = 0xCFCB20;   // table of functions
-constexpr u32 kTable_DummySubmarine___ = 0xCFCB18;   // table of functions
-constexpr u32 kTable_DummySubmarine____ = 0xCFCAD8;   // table of functions
-constexpr u32 kTable_DummySubmarine_____ = 0xCFCAC0;   // table of functions
-constexpr u32 kTable_FrontEndManager = 0xCE3CF0;   // table of functions
+constexpr u32 kTable_DummySubmarine = game::exe::var::rdata::rdata_CFCB2C;   // table of functions
+constexpr u32 kTable_DummySubmarine_ = game::exe::var::rdata::rdata_CFCB24;   // table of functions
+constexpr u32 kTable_DummySubmarine__ = game::exe::var::rdata::rdata_CFCB20;   // table of functions
+constexpr u32 kTable_DummySubmarine___ = game::exe::var::rdata::rdata_CFCB18;   // table of functions
+constexpr u32 kTable_DummySubmarine____ = game::exe::var::rdata::rdata_CFCAD8;   // table of functions
+constexpr u32 kTable_DummySubmarine_____ = game::exe::var::rdata::rdata_CFCAC0;   // table of functions
+constexpr u32 kTable_FrontEndManager = game::exe::vtable::EntityWatcherC;   // table of functions
 namespace exe {
-inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, 0x42BCA0, self); }
-inline s32 BombProjectile_SetVisible(Word self, Word a1) { return callVia<s32>(k3_006E0B40, 0x6E0B40, self, {a1}); }
-inline s32 Dummy2D_Destruct(Word self) { return callVia<s32>(k3_006FE8B0, 0x6FE8B0, self); }
-inline s32 Dummy2D_Construct(Word self, Word a1) { return call<s32>(0x6FF3F0, self, {a1}); }
-inline s32 NetEntity_ReadReplicationState(Word self) { return call<s32>(0x77FAD0, self); }
-inline BSP* EntityAncestor(Word self, Word a1) { return callVia<BSP*>(k3_00923810, 0x923810, self, {a1}); }
+inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, game::exe::fn::ai::BSP_TargetObserver_Destruct, self); }
+inline s32 BombProjectile_SetVisible(Word self, Word a1) { return callVia<s32>(k3_006E0B40, game::exe::fn::shot::setVisible, self, {a1}); }
+inline s32 Dummy2D_Destruct(Word self) { return callVia<s32>(k3_006FE8B0, game::exe::fn::other::BSP_Dummy2D_Destruct, self); }
+inline s32 Dummy2D_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Dummy2D_Construct, self, {a1}); }
+inline s32 NetEntity_ReadReplicationState(Word self) { return call<s32>(game::exe::fn::entity::readState, self); }
+inline BSP* EntityAncestor(Word self, Word a1) { return callVia<BSP*>(k3_00923810, game::exe::fn::entity::ancestor, self, {a1}); }
 }
 }

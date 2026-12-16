@@ -4,9 +4,9 @@
 #include "xrendercd7b80_lc3_types.h"
 
 namespace game::xrendercd7b80_lc3 {
-constexpr u32 kFunction_Static_DestroyCubeTexturePool = 0xCE0CB0;
+constexpr u32 kFunction_Static_DestroyCubeTexturePool = game::exe::fn::render::BSP_Static_DestroyCubeTexturePool;
 namespace exe {
-inline s32 CubeTexturePool_Initialize(Word self) { return call<s32>(0xB3F090, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 CubeTexturePool_Initialize(Word self) { return call<s32>(game::exe::fn::render::BSP_CubeTexturePool_Initialize, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

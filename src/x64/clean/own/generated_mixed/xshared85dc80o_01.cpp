@@ -22,7 +22,7 @@ void enter_85DC80(Cpu& c) {
     ebx = esi + 0x20;
     word1C = edi;
     ecx = ebx;
-    enter(c, entry - 0x1C, 0x419440u, 0x85DC92u);  // Vector3f_Length
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::math::makeSquare + 0x12);  // Vector3f_Length
     part<float>(word10, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(word10, 0));
@@ -69,7 +69,7 @@ at85DCB7:
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[0] = std::fabs(fpu[0]);
     part<float>(word10, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xD0D0A0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D0D0A0));
     fpu.push(part<float>(word10, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -106,7 +106,7 @@ at85DCB7:
     fpu.push(memory<float>(esi + 8));
     fpu[0] = fpu.sub(fpu[0], part<float>(word4, 0));
     memory<float>(esi + 8) = float(fpu.pop());
-    enter(c, entry - 0x1C, 0x419510u, 0x85DD87u);  // Vector3f_Normalize
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_Vector3f_Normalize, game::exe::fn::math::makeSquare + 0x107);  // Vector3f_Normalize
     fpu.push(memory<float>(eax));
     word20 = ebx;
     memory<float>(esi) = float(fpu.pop());
@@ -116,9 +116,9 @@ at85DCB7:
     memory<float>(esi + 4) = float(fpu.pop());
     fpu.push(memory<float>(eax + 8));
     memory<float>(esi + 8) = float(fpu.pop());
-    enter(c, entry - 0x20, 0x4F9B30u, 0x85DDA3u);  // Vector3f_Cross
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_Vector3f_Cross, game::exe::fn::math::makeSquare + 0x123);  // Vector3f_Cross
     { const u32 bits = memory<u32>(eax); x2 = {}; x2.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 4); x3 = {}; x3.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 8); x4 = {}; x4.u[0] = bits; }
     x1 = x0;
@@ -131,7 +131,7 @@ at85DCB7:
     memory<u32>(edi) = x1.u[0];
     memory<u32>(edi + 4) = x2.u[0];
     memory<u32>(edi + 8) = x0.u[0];
-    enter(c, entry - 0x1C, 0x419510u, 0x85DDE4u);  // Vector3f_Normalize
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_Vector3f_Normalize, game::exe::fn::math::makeSquare + 0x164);  // Vector3f_Normalize
     fpu.push(memory<float>(eax));
     memory<float>(edi) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -162,7 +162,7 @@ at85DDFB:
     fpu.push(memory<float>(edi + 8));
     fpu[0] = fpu.sub(fpu[0], part<float>(word4, 0));
     memory<float>(edi + 8) = float(fpu.pop());
-    enter(c, entry - 0x1C, 0x419510u, 0x85DE3Au);  // Vector3f_Normalize
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_Vector3f_Normalize, game::exe::fn::math::makeSquare + 0x1BA);  // Vector3f_Normalize
     fpu.push(memory<float>(eax));
     word20 = ebx;
     memory<float>(edi) = float(fpu.pop());
@@ -172,7 +172,7 @@ at85DDFB:
     memory<float>(edi + 4) = float(fpu.pop());
     fpu.push(memory<float>(eax + 8));
     memory<float>(edi + 8) = float(fpu.pop());
-    enter(c, entry - 0x20, 0x4F9B30u, 0x85DE56u);  // Vector3f_Cross
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_Vector3f_Cross, game::exe::fn::math::makeSquare + 0x1D6);  // Vector3f_Cross
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 4); x1 = {}; x1.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 8); x2 = {}; x2.u[0] = bits; }
@@ -181,7 +181,7 @@ at85DDFB:
     memory<u32>(esi) = x0.u[0];
     memory<u32>(esi + 4) = x1.u[0];
     memory<u32>(esi + 8) = x2.u[0];
-    enter(c, entry - 0x1C, 0x419510u, 0x85DE7Du);  // Vector3f_Normalize
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_Vector3f_Normalize, game::exe::fn::math::makeSquare + 0x1FD);  // Vector3f_Normalize
     fpu.push(memory<float>(eax));
     memory<float>(esi) = float(fpu.pop());
     edi = word1C;
@@ -195,7 +195,7 @@ at85DDFB:
 }
 
 x32::Rep rows[] = {
-    {0x85DC80, "auto_mixed", "Matrix_OrthonormalizeBasisRows", enter_85DC80},
+    {s32(game::exe::fn::math::makeSquare), "auto_mixed", "Matrix_OrthonormalizeBasisRows", enter_85DC80},
 };
 const bool installed = install(rows);
 }  // namespace

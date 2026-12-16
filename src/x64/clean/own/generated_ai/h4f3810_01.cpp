@@ -25,7 +25,7 @@ bool Circle2D_TangentChord(Circle2D* self, Object_2* point, Object_3* middle, Ob
 }
 
 x32::Rep rows[] = {
-    {0x4F3810, "auto_ai", "Circle2D_TangentChord", GAME_MEMBER(Circle2D_TangentChord)},
+    {EXE_ROW(fn::other::BSP_Circle2D_TangentChord), "auto_ai", "Circle2D_TangentChord", GAME_MEMBER(Circle2D_TangentChord)},
 };
 extern "C" const x32::Fn k3a_004F3810 = GAME_MEMBER(Circle2D_TangentChord); extern "C" void k3_004F3810(x32::Cpu& c) { k3a_004F3810(c); }   // K3 direct target
 const bool installed = install(rows);

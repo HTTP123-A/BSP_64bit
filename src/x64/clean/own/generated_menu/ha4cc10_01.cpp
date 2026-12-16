@@ -19,7 +19,7 @@ void MovieDecoder_EnsureFrameSeconds(MovieDecoder* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA4CC10, "auto_menu", "MovieDecoder_EnsureFrameSeconds", GAME_MEMBER(MovieDecoder_EnsureFrameSeconds)},
+    {EXE_ROW(fn::app::BSP_MovieDecoder_EnsureFrameSeconds), "auto_menu", "MovieDecoder_EnsureFrameSeconds", GAME_MEMBER(MovieDecoder_EnsureFrameSeconds)},
 };
 extern "C" const x32::Fn k3a_00A4CC10 = GAME_MEMBER(MovieDecoder_EnsureFrameSeconds); extern "C" void k3_00A4CC10(x32::Cpu& c) { k3a_00A4CC10(c); }   // K3 direct target
 const bool installed = install(rows);

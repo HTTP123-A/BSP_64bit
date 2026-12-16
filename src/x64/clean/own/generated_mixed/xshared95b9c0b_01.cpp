@@ -19,7 +19,7 @@ void enter_95B9C0(Cpu& c) {
     esi = word4;
     c.esp = entry + 4; return;
 at95B9CB:
-    enter(c, entry - 4, 0x437F50u, 0x95B9D0u);  // VehicleClassRegistry_GetSingleton
+    enter(c, entry - 4, game::exe::fn::mission::unitClasses, game::exe::fn::other::BSP_VehicleClass_GetRegistryId + 0x10);  // VehicleClassRegistry_GetSingleton
     ecx = memory<u32>(esi + 0x70);
     eax = memory<u32>(eax + ecx * 4 + 0x2010);
     esi = word4;
@@ -27,7 +27,7 @@ at95B9CB:
 }
 
 x32::Rep rows[] = {
-    {0x95B9C0, "auto_mixed", "VehicleClass_GetRegistryId", enter_95B9C0},
+    {s32(game::exe::fn::other::BSP_VehicleClass_GetRegistryId), "auto_mixed", "VehicleClass_GetRegistryId", enter_95B9C0},
 };
 const bool installed = install(rows);
 }  // namespace

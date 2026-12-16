@@ -5,76 +5,76 @@
 #include "xsave7e0d20e_types.h"
 
 namespace game::xsave7e0d20e {
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_EQper = 0xD08A08;   // "EQper"
-constexpr u32 kText_EnableLAutDrop = 0xD089F8;   // "EnableLAutDrop"
-constexpr u32 kText_PilotBotSettings = 0xD089E4;   // "PilotBotSettings"
-constexpr u32 kText_RPM = 0xD06C4C;   // "RPM"
-constexpr u32 kText_VehicleClass = 0xCE5880;   // "VehicleClass"
-constexpr u32 kText_attackRun = 0xD08AC8;   // "attackRun"
-constexpr u32 kText_avoidGridTanClimbAngle = 0xD08A44;   // "avoidGridTanClimbAngle"
-constexpr u32 kText_classIndex = 0xD08A24;   // "classIndex"
-constexpr u32 kText_climbAngleTangent = 0xD08A10;   // "climbAngleTangent"
-constexpr u32 kText_collectedDamage = 0xD08A84;   // "collectedDamage"
-constexpr u32 kText_deadmeatSound = 0xD06C1C;   // "deadmeatSound"
-constexpr u32 kText_enablealtrnd = 0xD08958;   // "enablealtrnd"
-constexpr u32 kText_engines = 0xD06BFC;   // "engines"
-constexpr u32 kText_fallSound = 0xD06C04;   // "fallSound"
-constexpr u32 kText_flying = 0xCF9364;   // "flying"
-constexpr u32 kText_forcedLevel = 0xD08E7C;   // "forcedLevel"
-constexpr u32 kText_gameUnit = 0xCF8E4C;   // "gameUnit"
-constexpr u32 kText_homeBase = 0xD08A94;   // "homeBase"
-constexpr u32 kText_initialSize = 0xD08AAC;   // "initialSize"
-constexpr u32 kText_isInsideHomeBase = 0xD08A30;   // "isInsideHomeBase"
-constexpr u32 kText_maxattackalt = 0xD089D4;   // "maxattackalt"
-constexpr u32 kText_maxreleasealt = 0xD089B4;   // "maxreleasealt"
-constexpr u32 kText_maxtravelalt = 0xD089C4;   // "maxtravelalt"
-constexpr u32 kText_newattackalt = 0xD08988;   // "newattackalt"
-constexpr u32 kText_newreleasealt = 0xD08978;   // "newreleasealt"
-constexpr u32 kText_newtravelalt = 0xD08998;   // "newtravelalt"
-constexpr u32 kText_newtravelspd = 0xD08968;   // "newtravelspd"
-constexpr u32 kText_numFollowers = 0xD08AB8;   // "numFollowers"
-constexpr u32 kText_pCollectedDamage = 0xD08A70;   // "pCollectedDamage"
-constexpr u32 kText_planeSquadron = 0xD08AD4;   // "_planeSquadron"
-constexpr u32 kText_planes = 0xCF8880;   // "planes"
-constexpr u32 kText_psFormation = 0xD08AA0;   // "psFormation"
-constexpr u32 kText_retreatInProgress = 0xD08A5C;   // "retreatInProgress"
-constexpr u32 kText_running = 0xD06C50;   // "running"
-constexpr u32 kText_runningSound = 0xD06C2C;   // "runningSound"
-constexpr u32 kText_startStopTimer = 0xD06C3C;   // "startStopTimer"
-constexpr u32 kText_travelspeed = 0xD089A8;   // "travelspeed"
-constexpr u32 kText_value = 0xD06BF4;   // "value"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
-constexpr u32 kText_windSound = 0xD06C10;   // "windSound"
-inline s32& g_E188A8 = global<s32>(0xE188A8);
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_EQper = game::exe::var::text::EQper;   // "EQper"
+constexpr u32 kText_EnableLAutDrop = game::exe::var::text::EnableLAutDrop;   // "EnableLAutDrop"
+constexpr u32 kText_PilotBotSettings = game::exe::var::text::PilotBotSettings;   // "PilotBotSettings"
+constexpr u32 kText_RPM = game::exe::var::text::RPM;   // "RPM"
+constexpr u32 kText_VehicleClass = game::exe::var::text::VehicleClass;   // "VehicleClass"
+constexpr u32 kText_attackRun = game::exe::var::text::attackRun;   // "attackRun"
+constexpr u32 kText_avoidGridTanClimbAngle = game::exe::var::text::avoidGridTanClimbAngle;   // "avoidGridTanClimbAngle"
+constexpr u32 kText_classIndex = game::exe::var::text::classIndex;   // "classIndex"
+constexpr u32 kText_climbAngleTangent = game::exe::var::text::climbAngleTangent;   // "climbAngleTangent"
+constexpr u32 kText_collectedDamage = game::exe::var::text::collectedDamage;   // "collectedDamage"
+constexpr u32 kText_deadmeatSound = game::exe::var::text::deadmeatSound;   // "deadmeatSound"
+constexpr u32 kText_enablealtrnd = game::exe::var::text::enablealtrnd;   // "enablealtrnd"
+constexpr u32 kText_engines = game::exe::var::text::engines;   // "engines"
+constexpr u32 kText_fallSound = game::exe::var::text::fallSound;   // "fallSound"
+constexpr u32 kText_flying = game::exe::var::text::flying;   // "flying"
+constexpr u32 kText_forcedLevel = game::exe::var::text::forcedLevel;   // "forcedLevel"
+constexpr u32 kText_gameUnit = game::exe::var::text::gameUnit;   // "gameUnit"
+constexpr u32 kText_homeBase = game::exe::var::text::homeBase;   // "homeBase"
+constexpr u32 kText_initialSize = game::exe::var::text::initialSize;   // "initialSize"
+constexpr u32 kText_isInsideHomeBase = game::exe::var::text::isInsideHomeBase;   // "isInsideHomeBase"
+constexpr u32 kText_maxattackalt = game::exe::var::text::maxattackalt;   // "maxattackalt"
+constexpr u32 kText_maxreleasealt = game::exe::var::text::maxreleasealt;   // "maxreleasealt"
+constexpr u32 kText_maxtravelalt = game::exe::var::text::maxtravelalt;   // "maxtravelalt"
+constexpr u32 kText_newattackalt = game::exe::var::text::newattackalt;   // "newattackalt"
+constexpr u32 kText_newreleasealt = game::exe::var::text::newreleasealt;   // "newreleasealt"
+constexpr u32 kText_newtravelalt = game::exe::var::text::newtravelalt;   // "newtravelalt"
+constexpr u32 kText_newtravelspd = game::exe::var::text::newtravelspd;   // "newtravelspd"
+constexpr u32 kText_numFollowers = game::exe::var::text::numFollowers;   // "numFollowers"
+constexpr u32 kText_pCollectedDamage = game::exe::var::text::pCollectedDamage;   // "pCollectedDamage"
+constexpr u32 kText_planeSquadron = game::exe::var::text::planeSquadron;   // "_planeSquadron"
+constexpr u32 kText_planes = game::exe::var::text::planes;   // "planes"
+constexpr u32 kText_psFormation = game::exe::var::text::psFormation;   // "psFormation"
+constexpr u32 kText_retreatInProgress = game::exe::var::text::retreatInProgress;   // "retreatInProgress"
+constexpr u32 kText_running = game::exe::var::text::running;   // "running"
+constexpr u32 kText_runningSound = game::exe::var::text::runningSound;   // "runningSound"
+constexpr u32 kText_startStopTimer = game::exe::var::text::startStopTimer;   // "startStopTimer"
+constexpr u32 kText_travelspeed = game::exe::var::text::travelspeed;   // "travelspeed"
+constexpr u32 kText_value = game::exe::var::text::value;   // "value"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
+constexpr u32 kText_windSound = game::exe::var::text::windSound;   // "windSound"
+inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
 namespace exe {
-inline bool LuaObject_IsTable(Word self) { return call<bool>(0xB661B0, self); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(0xB67720, self, {a1, a2}); }
-inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(0xB67800, self, {a1, a2}); }
-inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<LuaObject*>(0xB67980, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD5010, self, {a1, a2, a3}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 ArchiveWriterRef_Destroy(Word self) { return callVia<s32>(k3_004107B0, 0x4107B0, self); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, 0x443D00, 0, {a1, a2}); }
-inline s32 ProfileBonusRecord_DestroyStrings(Word self) { return callVia<s32>(k3_0061F630, 0x61F630, self); }
-inline s32 function_71BDD0(Word a1) { return call<s32>(0x71BDD0, 0, {a1}); }
-inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return callVia<s32>(k3_0077C160, 0x77C160, self, {a1}); }
-inline s32 PlaneLerpPair_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0960, 0x7E0960, self, {a1, a2, a3}); }
-inline s32 PlaneTimedFlag_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0AB0, 0x7E0AB0, self, {a1, a2, a3}); }
-inline s32 PilotBotSettings_SaveToArchive(Word self, Word a1) { return call<s32>(0x7F0BF0, self, {a1}); }
-inline s32 STL_Tree_LowerBound(Word self, Word a1) { return call<s32>(0x7F8400, self, {a1}); }
-inline Object_14* function_7F8980(Word self, Word a1, Word a2) { return callVia<Object_14*>(k3_007F8980, 0x7F8980, self, {a1, a2}); }
-inline s32 STL_ProfileBonusRange_UninitFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x7FA590, self, edx_, {a1, a2, a3, a4}); }
-inline Object_23* ProfileCheckpointMap_FindOrInsert(Word self, Word a1) { return callVia<Object_23*>(k3_007FBED0, 0x7FBED0, self, {a1}); }
-inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x7FBFB0, self, {a1, a2, a3, a4}); }
-inline Object_24* function_7FC880(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_24*>(k3_007FC880, 0x7FC880, self, {a1, a2, a3, a4}); }
-inline s32 VehicleClass_GetRegistryId(Word self) { return call<s32>(0x95B9C0, self); }
+inline bool LuaObject_IsTable(Word self) { return callVia<bool>(k3_00B661B0, game::exe::fn::luaObject::isTable, self); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 ArchiveWriterRef_Destroy(Word self) { return callVia<s32>(k3_004107B0, game::exe::fn::files::BSP_ArchiveWriterRef_Destroy, self); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
+inline s32 ProfileBonusRecord_DestroyStrings(Word self) { return callVia<s32>(k3_0061F630, game::exe::fn::other::BSP_ProfileBonusRecord_DestroyStrings, self); }
+inline s32 function_71BDD0(Word a1) { return callVia<s32>(k3_0071BDD0, game::exe::fn::save::fn_71BDD0, 0, {a1}); }
+inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return callVia<s32>(k3_0077C160, game::exe::fn::other::BSP_NetEntity_WriteReplicationState, self, {a1}); }
+inline s32 PlaneLerpPair_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0960, game::exe::fn::planes::BSP_PlaneLerpPair_SaveToArchive, self, {a1, a2, a3}); }
+inline s32 PlaneTimedFlag_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0AB0, game::exe::fn::planes::BSP_PlaneTimedFlag_SaveToArchive, self, {a1, a2, a3}); }
+inline s32 PilotBotSettings_SaveToArchive(Word self, Word a1) { return call<s32>(game::exe::fn::planes::BSP_PilotBotSettings_SaveToArchive, self, {a1}); }
+inline s32 STL_Tree_LowerBound(Word self, Word a1) { return callVia<s32>(k3_007F8400, game::exe::fn::other::STL_Tree_LowerBound_007f8400, self, {a1}); }
+inline Object_14* function_7F8980(Word self, Word a1, Word a2) { return callVia<Object_14*>(k3_007F8980, game::exe::fn::save::fn_7F8980, self, {a1, a2}); }
+inline s32 STL_ProfileBonusRange_UninitFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_007FA590, game::exe::fn::app::STL_ProfileBonusRange_UninitFillN_007fa590, self, edx_, {a1, a2, a3, a4}); }
+inline Object_23* ProfileCheckpointMap_FindOrInsert(Word self, Word a1) { return callVia<Object_23*>(k3_007FBED0, game::exe::fn::other::BSP_ProfileCheckpointMap_FindOrInsert, self, {a1}); }
+inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_007FBFB0, game::exe::fn::other::STL_Vector_InsertN_007fbfb0, self, {a1, a2, a3, a4}); }
+inline Object_24* function_7FC880(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_24*>(k3_007FC880, game::exe::fn::save::fn_7FC880, self, {a1, a2, a3, a4}); }
+inline s32 VehicleClass_GetRegistryId(Word self) { return call<s32>(game::exe::fn::other::BSP_VehicleClass_GetRegistryId, self); }
 }
 }

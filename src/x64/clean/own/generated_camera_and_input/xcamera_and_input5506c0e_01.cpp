@@ -83,7 +83,7 @@ void function_550B50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -159,7 +159,7 @@ void IdleCameraShotVector_InsertN(IdleCameraShotVector* self, u32, IdleCameraSho
             IdleCameraShot* idleCameraShot3 = pointer<IdleCameraShot>(value4 / 28);
             idleCameraShot_42 = idleCameraShot3;
         }
-        if (u32(0x9249249 - s32(addressOf(idleCameraShot_42))) < arg3) exe::function_550B50();
+        if (u32(s32(maxItems(28)) - s32(addressOf(idleCameraShot_42))) < arg3) exe::function_550B50();
         auto* idleCameraShot_43 = self->idleCameraShot_4.get();
         if (idleCameraShot_43) {
             const s32 value5 = s32(self->idleCameraShot_8.address - addressOf(idleCameraShot_43));
@@ -191,7 +191,7 @@ void IdleCameraShotVector_InsertN(IdleCameraShotVector* self, u32, IdleCameraSho
         }
         else {
             const s32 value13 = value >> 1;
-            auto* bad_alloc_std = u32(0x9249249 - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(28)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
             auto* idleCameraShot_44 = self->idleCameraShot_4.get();
             if (idleCameraShot_44) {
                 const s32 value14 = s32(self->idleCameraShot_8.address - addressOf(idleCameraShot_44));
@@ -229,18 +229,18 @@ void IdleCameraShotVector_InsertN(IdleCameraShotVector* self, u32, IdleCameraSho
 }
 
 x32::Rep rows[] = {
-    {0x5506C0, "auto_camera_and_input", "IdleCameraShot_Assign", GAME_MEMBER(IdleCameraShot_Assign)},
-    {0x5507E0, "auto_camera_and_input", "IdleCameraShot_CopyConstruct", GAME_MEMBER(IdleCameraShot_CopyConstruct)},
-    {0x5508A0, "auto_camera_and_input", "TMPL_IdleCameraShot_Copy", GAME_CDECL(TMPL_IdleCameraShot_Copy)},
-    {0x550930, "auto_camera_and_input", "TMPL_IdleCameraShot_CopyBackward", GAME_CDECL(TMPL_IdleCameraShot_CopyBackward)},
-    {0x550A10, "auto_camera_and_input", "function_550A10", GAME_CDECL(function_550A10)},
-    {0x550B50, "auto_camera_and_input", "function_550B50", GAME_STDCALL(function_550B50)},
-    {0x550DD0, "auto_camera_and_input", "TMPL_IdleCameraShot_UninitFillN", GAME_MEMBER(TMPL_IdleCameraShot_UninitFillN)},
-    {0x550E10, "auto_camera_and_input", "TMPL_IdleCameraShot_DestroyRange", GAME_STDCALL(TMPL_IdleCameraShot_DestroyRange)},
-    {0x550E70, "auto_camera_and_input", "IdleCameraShotVector_Erase", GAME_MEMBER(IdleCameraShotVector_Erase)},
-    {0x550EF0, "auto_camera_and_input", "IdleCameraShotVector_Tidy_550EF0", GAME_MEMBER(IdleCameraShotVector_Tidy_550EF0)},
-    {0x550F70, "auto_camera_and_input", "IdleCameraShotVector_Tidy_550F70", GAME_MEMBER(IdleCameraShotVector_Tidy_550F70)},
-    {0x550FC0, "auto_camera_and_input", "IdleCameraShotVector_InsertN", GAME_MEMBER(IdleCameraShotVector_InsertN)},
+    {EXE_ROW(fn::camera::BSP_IdleCameraShot_Assign), "auto_camera_and_input", "IdleCameraShot_Assign", GAME_MEMBER(IdleCameraShot_Assign)},
+    {EXE_ROW(fn::camera::BSP_IdleCameraShot_CopyConstruct), "auto_camera_and_input", "IdleCameraShot_CopyConstruct", GAME_MEMBER(IdleCameraShot_CopyConstruct)},
+    {EXE_ROW(fn::camera::TMPL_IdleCameraShot_Copy_005508a0), "auto_camera_and_input", "TMPL_IdleCameraShot_Copy", GAME_CDECL(TMPL_IdleCameraShot_Copy)},
+    {EXE_ROW(fn::camera_and_input::TMPL_IdleCameraShot_CopyBackward), "auto_camera_and_input", "TMPL_IdleCameraShot_CopyBackward", GAME_CDECL(TMPL_IdleCameraShot_CopyBackward)},
+    {EXE_ROW(fn::camera_and_input::fn_550A10), "auto_camera_and_input", "function_550A10", GAME_CDECL(function_550A10)},
+    {EXE_ROW(fn::camera_and_input::fn_550B50), "auto_camera_and_input", "function_550B50", GAME_STDCALL(function_550B50)},
+    {EXE_ROW(fn::camera::TMPL_IdleCameraShot_UninitFillN_00550dd0), "auto_camera_and_input", "TMPL_IdleCameraShot_UninitFillN", GAME_MEMBER(TMPL_IdleCameraShot_UninitFillN)},
+    {EXE_ROW(fn::camera::TMPL_IdleCameraShot_DestroyRange_00550e10), "auto_camera_and_input", "TMPL_IdleCameraShot_DestroyRange", GAME_STDCALL(TMPL_IdleCameraShot_DestroyRange)},
+    {EXE_ROW(fn::camera::BSP_IdleCameraShotVector_Erase), "auto_camera_and_input", "IdleCameraShotVector_Erase", GAME_MEMBER(IdleCameraShotVector_Erase)},
+    {EXE_ROW(fn::camera::BSP_IdleCameraShotVector_Tidy), "auto_camera_and_input", "IdleCameraShotVector_Tidy_550EF0", GAME_MEMBER(IdleCameraShotVector_Tidy_550EF0)},
+    {EXE_ROW(fn::camera::BSP_IdleCameraShotVector_Tidy_00550f70), "auto_camera_and_input", "IdleCameraShotVector_Tidy_550F70", GAME_MEMBER(IdleCameraShotVector_Tidy_550F70)},
+    {EXE_ROW(fn::camera::BSP_IdleCameraShotVector_InsertN), "auto_camera_and_input", "IdleCameraShotVector_InsertN", GAME_MEMBER(IdleCameraShotVector_InsertN)},
 };
 extern "C" const x32::Fn k3a_005506C0 = GAME_MEMBER(IdleCameraShot_Assign); extern "C" void k3_005506C0(x32::Cpu& c) { k3a_005506C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005507E0 = GAME_MEMBER(IdleCameraShot_CopyConstruct); extern "C" void k3_005507E0(x32::Cpu& c) { k3a_005507E0(c); }   // K3 direct target

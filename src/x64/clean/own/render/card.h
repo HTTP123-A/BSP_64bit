@@ -3,6 +3,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/memory.h"
 #include "render_calls.h"
+#include "../exe/addresses.h"
 
 namespace game::render {
 using CardObject = Ref<void>;                                             // an object of Direct3D: its functions take the object as the first value on the stack
@@ -61,16 +62,16 @@ struct Device {                                                           // the
 };
 AT(Device, known, 0x34); AT(Device, worker, 0x1970); AT(Device, direct3d, 0x1990); AT(Device, queries, 0x19A0); AT(Device, newIndexes, 0x19C4); AT(Device, lines, 0x19E0); AT(Device, card, 0x1A10); AT(Device, screen, 0x1A28); AT(Device, textures, 0x1A74); AT(Device, effects, 0x1A98);
 AT(Device, vertexStreams, 0x1AAC); AT(Device, hasGammaRamp, 0x1B53); AT(Device, counters, 0x1B78); AT(Device, spaceLines, 0x1CF4); AT(Device, isNvidia, 0x1D88); AT(Device, pause, 0x1D90);
-inline Device* device() { return global<Ref<Device>>(calls::kRenderer).get(); }
+inline Device* device() { return global<Ref<Device>>(::game::exe::var::mission::renderer).get(); }
 
 class OptionalGuard {                                                     // the renderer is only locked when a second thread draws
 public:
-    explicit OptionalGuard(Device* owner) : owner_(owner) { if (isUsed()) entered_ = callVia<u32>(k3_00B33AD0, 0xB33AD0, owner) & 0xFF; }
-    ~OptionalGuard() { if (isUsed()) call(0xB33B00, owner_, {entered_}); }
+    explicit OptionalGuard(Device* owner) : owner_(owner) { if (isUsed()) entered_ = callVia<u32>(k3_00B33AD0, ::game::exe::fn::renderer::enterOptionalGuard, owner) & 0xFF; }
+    ~OptionalGuard() { if (isUsed()) call(::game::exe::fn::renderer::leaveOptionalGuard, owner_, {entered_}); }
     OptionalGuard(const OptionalGuard&) = delete;
     OptionalGuard& operator=(const OptionalGuard&) = delete;
 private:
-    static bool isUsed() { return global<u8>(0x108D6DC) != 0; }
+    static bool isUsed() { return global<u8>(::game::exe::var::render::guardFlag) != 0; }
     Device* owner_;
     u32 entered_ = 0;
 };

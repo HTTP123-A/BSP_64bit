@@ -77,11 +77,11 @@ bool SessionMessage85_MatchesType(s32 t) {
 void SessionMessage85_Read(SessionMessage85* self, s32 arg1) {
     BitCursor* bitCursor = pointer<BitCursor>(arg1 + 4);
     exe::BitCursor_ReadUnsignedByte(bitCursor, &self->field_10, 8);
-    exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_18, 0, 1, 0x46bb8000, 16);
+    exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_18, 0, 1, s32(floatBits(2.4e+04f)), 16);
     auto* p = &self->field_1C;
     exe::BitCursor_ReadNumericFloat(bitCursor, p, 0, 0, 8e+03f, 16);
     *p -= 2e+03f;
-    exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_20, 0, 1, 0x46bb8000, 16);
+    exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_20, 0, 1, s32(floatBits(2.4e+04f)), 16);
     exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_24, 0, 1, 0x40490fdb, 10);
     exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_28, 0, 1, 0x40490fdb, 10);
     exe::BitCursor_ReadNumericFloat(bitCursor, &self->field_2C, 0, 1, 0x40490fdb, 10);
@@ -97,7 +97,7 @@ void SessionMessage85_Write(SessionMessage85* self, BitCursor* bitCursor) {
         x_18 = -2.4e+04f;
     }
     else if (x_18 > 2.4e+04f) x_18 = 2.4e+04f;
-    exe::BitCursor_WriteNumericFloat(bitCursor, x_18, 0, 1, 0x46bb8000, 16);
+    exe::BitCursor_WriteNumericFloat(bitCursor, x_18, 0, 1, s32(floatBits(2.4e+04f)), 16);
     float x = self->field_1C + 2e+03f;
     if (0.0f > x) {
         x = 0.0f;
@@ -109,7 +109,7 @@ void SessionMessage85_Write(SessionMessage85* self, BitCursor* bitCursor) {
         x_20 = -2.4e+04f;
     }
     else if (x_20 > 2.4e+04f) x_20 = 2.4e+04f;
-    exe::BitCursor_WriteNumericFloat(bitCursor, x_20, 0, 1, 0x46bb8000, 16);
+    exe::BitCursor_WriteNumericFloat(bitCursor, x_20, 0, 1, s32(floatBits(2.4e+04f)), 16);
     exe::BitCursor_WriteNumericFloat(bitCursor, self->field_24, 0, 1, 0x40490fdb, 10);
     exe::BitCursor_WriteNumericFloat(bitCursor, self->field_28, 0, 1, 0x40490fdb, 10);
     exe::BitCursor_WriteNumericFloat(bitCursor, self->field_2C, 0, 1, 0x40490fdb, 10);
@@ -180,18 +180,18 @@ s32 SessionMessage100_MatchesType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x75BE60, "auto_network", "SessionMessage78_Read", GAME_MEMBER(SessionMessage78_Read)},
-    {0x75BEC0, "auto_network", "SessionMessage79_Write", GAME_MEMBER(SessionMessage79_Write)},
-    {0x75BF10, "auto_network", "SessionMessage79_Read", GAME_MEMBER(SessionMessage79_Read)},
-    {0x75BFB0, "auto_network", "SessionMessage80_Read", GAME_MEMBER(SessionMessage80_Read)},
-    {0x75C020, "auto_network", "SessionMessage85_Construct", GAME_MEMBER(SessionMessage85_Construct)},
-    {0x75C080, "auto_network", "SessionMessage85_MatchesType", GAME_STDCALL(SessionMessage85_MatchesType)},
-    {0x75C090, "auto_network", "SessionMessage85_Read", GAME_MEMBER(SessionMessage85_Read)},
-    {0x75C190, "auto_network", "SessionMessage85_Write", GAME_MEMBER(SessionMessage85_Write)},
-    {0x75C380, "auto_network", "SessionMessage99_Construct", GAME_MEMBER(SessionMessage99_Construct)},
-    {0x75C400, "auto_network", "SessionMessage99_MatchesType", GAME_STDCALL(SessionMessage99_MatchesType)},
-    {0x75C450, "auto_network", "SessionMessage100_Construct", GAME_MEMBER(SessionMessage100_Construct)},
-    {0x75C4D0, "auto_network", "SessionMessage100_MatchesType", GAME_STDCALL(SessionMessage100_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage78_Read), "auto_network", "SessionMessage78_Read", GAME_MEMBER(SessionMessage78_Read)},
+    {EXE_ROW(fn::network::SessionMessage79_Write), "auto_network", "SessionMessage79_Write", GAME_MEMBER(SessionMessage79_Write)},
+    {EXE_ROW(fn::network::SessionMessage79_Read), "auto_network", "SessionMessage79_Read", GAME_MEMBER(SessionMessage79_Read)},
+    {EXE_ROW(fn::network::SessionMessage80_Read), "auto_network", "SessionMessage80_Read", GAME_MEMBER(SessionMessage80_Read)},
+    {EXE_ROW(fn::network::SessionMessage85_Construct), "auto_network", "SessionMessage85_Construct", GAME_MEMBER(SessionMessage85_Construct)},
+    {EXE_ROW(fn::network::SessionMessage85_MatchesType), "auto_network", "SessionMessage85_MatchesType", GAME_STDCALL(SessionMessage85_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage85_Read), "auto_network", "SessionMessage85_Read", GAME_MEMBER(SessionMessage85_Read)},
+    {EXE_ROW(fn::network::SessionMessage85_Write), "auto_network", "SessionMessage85_Write", GAME_MEMBER(SessionMessage85_Write)},
+    {EXE_ROW(fn::network::SessionMessage99_Construct), "auto_network", "SessionMessage99_Construct", GAME_MEMBER(SessionMessage99_Construct)},
+    {EXE_ROW(fn::network::SessionMessage99_MatchesType), "auto_network", "SessionMessage99_MatchesType", GAME_STDCALL(SessionMessage99_MatchesType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage100_Construct), "auto_network", "SessionMessage100_Construct", GAME_MEMBER(SessionMessage100_Construct)},
+    {EXE_ROW(fn::network::SessionMessage100_MatchesType), "auto_network", "SessionMessage100_MatchesType", GAME_STDCALL(SessionMessage100_MatchesType)},
 };
 extern "C" const x32::Fn k3a_0075C450 = GAME_MEMBER(SessionMessage100_Construct); extern "C" void k3_0075C450(x32::Cpu& c) { k3a_0075C450(c); }   // K3 direct target
 const bool installed = install(rows);

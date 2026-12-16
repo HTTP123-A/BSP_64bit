@@ -513,18 +513,18 @@ void NetworkConsoleSend_RegisterSocket(NetworkConsoleSend* self, s32 arg1, s32 a
 }
 
 x32::Rep rows[] = {
-    {0xA3AD10, "auto_network", "NetworkConsoleChannel_Reset", GAME_MEMBER(NetworkConsoleChannel_Reset)},
-    {0xA3ADF0, "auto_network", "NetworkConsoleChannel_RequestDisconnect", GAME_MEMBER(NetworkConsoleChannel_RequestDisconnect)},
-    {0xA3AEA0, "auto_network", "NetworkConsoleTimer_IsDue", GAME_MEMBER(NetworkConsoleTimer_IsDue)},
-    {0xA3AEF0, "auto_network", "NetworkConsoleChannel_EstimateLatency", GAME_MEMBER(NetworkConsoleChannel_EstimateLatency)},
-    {0xA3B0F0, "auto_network", "NetworkConsoleChannel_GetAverageLatency", GAME_MEMBER(NetworkConsoleChannel_GetAverageLatency)},
-    {0xA3B150, "auto_network", "NetworkConsoleChannel_ReturnQueuesAndReset", GAME_MEMBER(NetworkConsoleChannel_ReturnQueuesAndReset)},
-    {0xA3B210, "auto_network", "NetworkConsoleChannel_QueuePacket", GAME_MEMBER(NetworkConsoleChannel_QueuePacket)},
-    {0xA3B420, "auto_network", "NetworkConsoleChannel_ProcessAcks", GAME_MEMBER(NetworkConsoleChannel_ProcessAcks)},
-    {0xA3B5F0, "auto_network", "NetworkConsoleChannel_ClassifyReceived", GAME_MEMBER(NetworkConsoleChannel_ClassifyReceived)},
-    {0xA3B6E0, "auto_network", "NetworkClient_StopThreads", GAME_MEMBER(NetworkClient_StopThreads)},
-    {0xA3B780, "auto_network", "NetworkConsoleSend_TickLatencyEstimates", GAME_MEMBER(NetworkConsoleSend_TickLatencyEstimates)},
-    {0xA3B7F0, "auto_network", "NetworkConsoleSend_RegisterSocket", GAME_MEMBER(NetworkConsoleSend_RegisterSocket)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_Reset), "auto_network", "NetworkConsoleChannel_Reset", GAME_MEMBER(NetworkConsoleChannel_Reset)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_RequestDisconnect), "auto_network", "NetworkConsoleChannel_RequestDisconnect", GAME_MEMBER(NetworkConsoleChannel_RequestDisconnect)},
+    {EXE_ROW(fn::network::NetworkConsoleTimer_IsDue), "auto_network", "NetworkConsoleTimer_IsDue", GAME_MEMBER(NetworkConsoleTimer_IsDue)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_EstimateLatency), "auto_network", "NetworkConsoleChannel_EstimateLatency", GAME_MEMBER(NetworkConsoleChannel_EstimateLatency)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_GetAverageLatency), "auto_network", "NetworkConsoleChannel_GetAverageLatency", GAME_MEMBER(NetworkConsoleChannel_GetAverageLatency)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ReturnQueuesAndReset), "auto_network", "NetworkConsoleChannel_ReturnQueuesAndReset", GAME_MEMBER(NetworkConsoleChannel_ReturnQueuesAndReset)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_QueuePacket), "auto_network", "NetworkConsoleChannel_QueuePacket", GAME_MEMBER(NetworkConsoleChannel_QueuePacket)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ProcessAcks), "auto_network", "NetworkConsoleChannel_ProcessAcks", GAME_MEMBER(NetworkConsoleChannel_ProcessAcks)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ClassifyReceived), "auto_network", "NetworkConsoleChannel_ClassifyReceived", GAME_MEMBER(NetworkConsoleChannel_ClassifyReceived)},
+    {EXE_ROW(fn::network::BSP_NetworkClient_StopThreads), "auto_network", "NetworkClient_StopThreads", GAME_MEMBER(NetworkClient_StopThreads)},
+    {EXE_ROW(fn::network::NetworkConsoleSend_TickLatencyEstimates), "auto_network", "NetworkConsoleSend_TickLatencyEstimates", GAME_MEMBER(NetworkConsoleSend_TickLatencyEstimates)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RegisterSocket), "auto_network", "NetworkConsoleSend_RegisterSocket", GAME_MEMBER(NetworkConsoleSend_RegisterSocket)},
 };
 extern "C" const x32::Fn k3a_00A3AD10 = GAME_MEMBER(NetworkConsoleChannel_Reset); extern "C" void k3_00A3AD10(x32::Cpu& c) { k3a_00A3AD10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3B150 = GAME_MEMBER(NetworkConsoleChannel_ReturnQueuesAndReset); extern "C" void k3_00A3B150(x32::Cpu& c) { k3a_00A3B150(c); }   // K3 direct target

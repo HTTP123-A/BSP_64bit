@@ -28,6 +28,13 @@ template <> struct Element<String> {
     static void assign(String& to, const String& from) { to.assign(from.view()); }
 };
 
+// ---- a larger block for the elements, as the game does it (Array 8D59C0, std::vector _Umove): first a copy of every element, then the end of every old one.
+// Never as bytes: an element may own memory or point into itself, and the copies take their blocks in the game's order.
+template <class T> void moveElements(T* to, T* from, s32 count) {
+    for (s32 i = 0; i < count; ++i) if (addressOf(&to[i]) != 0) Element<T>::copy(to[i], from[i]);                  // the game's placement new skips a null place
+    for (s32 i = 0; i < count; ++i) Element<T>::end(from[i]);
+}
+
 // ---- object with a count of its users; its table's function 0 deletes it when the last one lets go
 struct CountedObject { u32 table; s32 users; };
 template <class T> struct Counted : Ref<T> {
@@ -52,15 +59,20 @@ template <class T> struct Array {
     s32 count, capacity;
 
     T* begin() const { return items.get(); }
-    T* end() const { return items.get() + count; }
+    T* end() const { return items.get() + reach(); }
     T& operator[](s32 i) const { return items.get()[i]; }
+    s32 reach() const {                                                   // the elements a loop of the game sees: it runs from items while below items + count, 32-bit addresses
+        const u32 from = items.address, to = from + static_cast<u32>(count) * static_cast<u32>(sizeof(T));
+        return to > from ? static_cast<s32>((to - from) / static_cast<u32>(sizeof(T))) : 0;
+    }
     bool isEmpty() const { return count == 0; }
+    T* place(s32 i) const { return items.address + static_cast<u32>(i) * static_cast<u32>(sizeof(T)) != 0 ? &items[i] : nullptr; }   // where a new element goes; the game's placement new skips a null place
 
     void reserve(s32 wanted) {
         wanted = std::max(wanted, 1);
         if (wanted <= capacity) return;
         T* larger = allocateArray<T>(wanted);
-        if (count > 0) std::memcpy(static_cast<void*>(larger), items.get(), static_cast<size_t>(count) * sizeof(T));       // elements may be moved as bytes
+        moveElements(larger, items.get(), count);
         release(items.get());
         setRef(items, larger);
         capacity = wanted;
@@ -76,7 +88,7 @@ template <class T> struct Array {
         const T* from = &item;
         const s32 inside = from >= begin() && from < end() ? static_cast<s32>(from - begin()) : -1;                     // an element of this array
         if (count == capacity) reserve(2 * capacity);
-        Element<T>::copy(items[count], inside >= 0 ? items[inside] : item);
+        if (T* to = place(count)) Element<T>::copy(*to, inside >= 0 ? items[inside] : item);
         return items[count++];
     }
     void removeUnordered(s32 i) {                                         // the last element takes the place
@@ -96,10 +108,11 @@ template <class T> struct Vector {
     Ref<T> first, last, limit;
 
     T* begin() const { return first.get(); }
-    T* end() const { return last.get(); }
+    T* end() const { return first.get() + std::max(size(), 0); }        // the elements that size() counts, as the game's loops  for (i = 0; i < size(); ++i)
     T& operator[](s32 i) const { return first.get()[i]; }
-    s32 size() const { return first ? static_cast<s32>(last.get() - first.get()) : 0; }
-    s32 capacity() const { return first ? static_cast<s32>(limit.get() - first.get()) : 0; }
+    s32 size() const { return first ? elementsBetween(first, last) : 0; }
+    s32 capacity() const { return first ? elementsBetween(first, limit) : 0; }
+    static s32 elementsBetween(Ref<T> from, Ref<T> to) { return static_cast<s32>(to.address - from.address) / static_cast<s32>(sizeof(T)); }   // the library's signed division of the bytes
     bool isEmpty() const { return size() == 0; }
 
     void construct() { first.address = last.address = limit.address = 0; }
@@ -116,7 +129,7 @@ template <class T> struct Vector {
         if (wanted <= capacity()) return;
         const s32 count = size();
         T* larger = allocateArray<T>(wanted);
-        if (count > 0) std::memcpy(static_cast<void*>(larger), begin(), static_cast<size_t>(count) * sizeof(T));
+        moveElements(larger, begin(), count);
         release(first.get());
         setRef(first, larger);
         setRef(last, larger + count);

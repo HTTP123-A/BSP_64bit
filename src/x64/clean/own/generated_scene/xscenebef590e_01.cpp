@@ -162,18 +162,18 @@ void StreamWriter_WriteBytesAndDebit(StreamWriter* self, s32 arg1, s32 arg2, s32
 }
 
 x32::Rep rows[] = {
-    {0xBEF590, "auto_scene", "MemoryStream_Read", GAME_MEMBER(MemoryStream_Read)},
-    {0xBEF600, "auto_scene", "MemoryStream_GetSize", GAME_MEMBER(MemoryStream_GetSize)},
-    {0xBEF610, "auto_scene", "MemoryStream_GetData", GAME_MEMBER(MemoryStream_GetData)},
-    {0xBEF6D0, "auto_scene", "MemoryStream_CreateFromBacking", GAME_MEMBER(MemoryStream_CreateFromBacking)},
-    {0xBEF750, "auto_scene", "Stream_ConvertToMemory", GAME_MEMBER(Stream_ConvertToMemory)},
-    {0xBEF840, "auto_scene", "Stream_CopyRangeToMemory", GAME_MEMBER(Stream_CopyRangeToMemory)},
-    {0xBEF9C0, "auto_scene", "MemoryStream_Destroy", GAME_MEMBER(MemoryStream_Destroy)},
-    {0xBEFA40, "auto_scene", "MemoryStream_CreateFromCopy", GAME_MEMBER(MemoryStream_CreateFromCopy)},
-    {0xBF02C0, "auto_scene", "StreamWrapper_ReadFloatAndAccount", GAME_MEMBER(StreamWrapper_ReadFloatAndAccount)},
-    {0xBF0340, "auto_scene", "StreamWriter_WriteDwordAndDebit", GAME_MEMBER(StreamWriter_WriteDwordAndDebit)},
-    {0xBF0360, "auto_scene", "StreamWriter_WriteFloatAndDebit", GAME_MEMBER(StreamWriter_WriteFloatAndDebit)},
-    {0xBF03B0, "auto_scene", "StreamWriter_WriteBytesAndDebit", GAME_MEMBER(StreamWriter_WriteBytesAndDebit)},
+    {EXE_ROW(fn::scene::MemoryStream_Read), "auto_scene", "MemoryStream_Read", GAME_MEMBER(MemoryStream_Read)},
+    {EXE_ROW(fn::scene::MemoryStream_GetSize), "auto_scene", "MemoryStream_GetSize", GAME_MEMBER(MemoryStream_GetSize)},
+    {EXE_ROW(fn::scene::content), "auto_scene", "MemoryStream_GetData", GAME_MEMBER(MemoryStream_GetData)},
+    {EXE_ROW(fn::files::BSP_MemoryStream_CreateFromBacking), "auto_scene", "MemoryStream_CreateFromBacking", GAME_MEMBER(MemoryStream_CreateFromBacking)},
+    {EXE_ROW(fn::scene::toMemory), "auto_scene", "Stream_ConvertToMemory", GAME_MEMBER(Stream_ConvertToMemory)},
+    {EXE_ROW(fn::files::BSP_Stream_CopyRangeToMemory), "auto_scene", "Stream_CopyRangeToMemory", GAME_MEMBER(Stream_CopyRangeToMemory)},
+    {EXE_ROW(fn::scene::MemoryStream_Destroy), "auto_scene", "MemoryStream_Destroy", GAME_MEMBER(MemoryStream_Destroy)},
+    {EXE_ROW(fn::scene::MemoryStream_CreateFromCopy), "auto_scene", "MemoryStream_CreateFromCopy", GAME_MEMBER(MemoryStream_CreateFromCopy)},
+    {EXE_ROW(fn::files::BSP_StreamWrapper_ReadFloatAndAccount), "auto_scene", "StreamWrapper_ReadFloatAndAccount", GAME_MEMBER(StreamWrapper_ReadFloatAndAccount)},
+    {EXE_ROW(fn::files::BSP_StreamWriter_WriteDwordAndDebit), "auto_scene", "StreamWriter_WriteDwordAndDebit", GAME_MEMBER(StreamWriter_WriteDwordAndDebit)},
+    {EXE_ROW(fn::files::BSP_StreamWriter_WriteFloatAndDebit), "auto_scene", "StreamWriter_WriteFloatAndDebit", GAME_MEMBER(StreamWriter_WriteFloatAndDebit)},
+    {EXE_ROW(fn::files::BSP_StreamWriter_WriteBytesAndDebit), "auto_scene", "StreamWriter_WriteBytesAndDebit", GAME_MEMBER(StreamWriter_WriteBytesAndDebit)},
 };
 extern "C" const x32::Fn k3a_00BEF6D0 = GAME_MEMBER(MemoryStream_CreateFromBacking); extern "C" void k3_00BEF6D0(x32::Cpu& c) { k3a_00BEF6D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEF750 = GAME_MEMBER(Stream_ConvertToMemory); extern "C" void k3_00BEF750(x32::Cpu& c) { k3a_00BEF750(c); }   // K3 direct target

@@ -10,7 +10,7 @@ s32 SensorCategory_Unclassified() {
 }
 
 x32::Rep rows[] = {
-    {0x4F1740, "auto_ships", "SensorCategory_Unclassified", GAME_STDCALL(SensorCategory_Unclassified)},
+    {EXE_ROW(fn::ships::SensorCategory_Unclassified), "auto_ships", "SensorCategory_Unclassified", GAME_STDCALL(SensorCategory_Unclassified)},
 };
 const bool installed = install(rows);
 }  // namespace

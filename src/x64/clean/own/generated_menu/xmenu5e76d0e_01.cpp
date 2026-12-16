@@ -11,12 +11,12 @@ bool MainMenu_CheckLiveSignIn() {
     auto* xenonSystemManager = g_F8ABE8.get();
     Object_2 local{};
     if (!exe::XenonSystemManager_HasSelectedUser(xenonSystemManager) || exe::XenonSystemManager_GetSelectedSignInState(xenonSystemManager) != 2) {
-        exe::NativeString_Assign(&local.field_14, 0xce3a0c);
+        exe::NativeString_Assign(&local.field_14, s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(&local.field_C, kText_FE_pc_xsm_requireslive);
         struct { String part; u8 rest[4]; } string_{};
         String& string = string_.part;
         at<s32>(&string, 8) = 1;
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton, 2, &local.field_C, 2, 0, 0, &local.field_14, 0, 0, string.length, string.characters, at<s32>(&string, 8));
         local.field_C.destroy();
@@ -53,7 +53,7 @@ Object_17* MultiMainMenuScreen_HandleGuiEvent(MultiMainMenuScreen* self, s32 ext
         if (callVirtual<s32>(guiWidget, 23 /* GetTypeId */) == 3) {
             callVirtual(guiWidget, 19 /* SetAlpha */, {1.0f});
             auto* child_F0 = guiWidget->field_F0.get();
-            if (!child_F0) child_F0 = pointer<Object_17>(0xE1960C);
+            if (!child_F0) child_F0 = pointer<Object_17>(game::exe::var::data::data_E1960C);
             if (child_F0->field_0 == 162) {
                 auto* child_18 = self->field_18.get();
                 if (child_18->field_77 == 0) {
@@ -68,7 +68,7 @@ Object_17* MultiMainMenuScreen_HandleGuiEvent(MultiMainMenuScreen* self, s32 ext
             }
             else {
                 result = guiWidget->field_F0.get();
-                if (!result) result = pointer<Object_17>(0xE1960C);
+                if (!result) result = pointer<Object_17>(game::exe::var::data::data_E1960C);
                 if (result->field_0 == 163) result = exe::MultiMainMenu_RefreshOnlineState(advance(self, -12), extra);
             }
         }
@@ -91,7 +91,7 @@ Object_17* MultiMainMenuScreen_HandleGuiEvent(MultiMainMenuScreen* self, s32 ext
                         if (guiWidget != self->selectionF4.get()) break;
                         value = 1;
                     }
-                    exe::GuiScroller_SetAutoScroll(&self->field_60, value, 0x3b83126f, 1);
+                    exe::GuiScroller_SetAutoScroll(&self->field_60, value, s32(floatBits(0.004f)), 1);
                     result = callVirtual<Object_17*>(guiWidget, 34, {2, 0, 1.0f});
                 }
             }
@@ -247,9 +247,9 @@ void MultiMainMenuScreen_Update(MultiMainMenuScreen* self, s32 extra, u32 arg1) 
         if (value4 != 0) std::memcpy(pointer<void>(value4), pointer<void>(kText_globals_select), u32(at<s32>(&string, 32)));
         value3 = 0;
     }
-    advance(&string, 24)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 24)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string, 16)->construct(pointer<char>(kText_globals_back));
-    advance(&string, 8)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 8)->construct(pointer<char>(game::exe::var::strings::empty));
     string.construct(pointer<char>(kText_globals_navigate));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, value2, advance(&string, 32), value3, -77, &string, 1, 0, advance(&string, 8), 1, -93, advance(&string, 16), 2, 0, advance(&string, 24), 1);
@@ -265,10 +265,10 @@ u8* MultiModeSelectorWidgetListener_Current0C(MultiModeSelectorScreen* self, Gui
     auto* result = callVirtual<u8*>(guiText, 23 /* GetTypeId */);
     if (result == pointer<u8>(0x3)) {
         auto* child_F0 = guiText->field_F0.get();
-        if (!child_F0) child_F0 = pointer<u8>(0xE19618);
+        if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E19618);
         if (*child_F0 != 162) {
             auto* child_F02 = guiText->field_F0.get();
-            if (!child_F02) child_F02 = pointer<u8>(0xE19618);
+            if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E19618);
             if (*child_F02 != 163) return child_F02;
         }
         const float x = guiText->hovered == 0 ? 1.0f : 0.5f;
@@ -296,10 +296,10 @@ u8* MultiModeSelectorWidgetListener_Current18(MultiModeSelectorScreen* self, Gui
     auto* result = callVirtual<u8*>(guiText, 23 /* GetTypeId */);
     if (result == pointer<u8>(0x3)) {
         auto* child_F0 = guiText->field_F0.get();
-        if (!child_F0) child_F0 = pointer<u8>(0xE19618);
+        if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E19618);
         if (*child_F0 != 162) {
             auto* child_F02 = guiText->field_F0.get();
-            if (!child_F02) child_F02 = pointer<u8>(0xE19618);
+            if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E19618);
             if (*child_F02 != 163) return child_F02;
         }
         const float x = u8(arg2) == 0 ? 1.0f : 0.5f;
@@ -385,7 +385,7 @@ void MultiModeSelectorScreen_OnListboxSelectionChanged(MultiModeSelectorScreen* 
         if (global_E19614 <= 5) {
             exe::GuiText_SetLocalisedCString(self->guiText_20, extra, table_E089BC[global_E19614], 1);
             exe::GuiText_SetLocalisedCString(self->guiText_24, extra, table_E0898C[g_E19614], 1);
-            callVirtual(self->field_1C.get(), 34, {global<u16>(0xE19614), 0, 1.0f});
+            callVirtual(self->field_1C.get(), 34, {global<u16>(game::exe::var::menu::modeResetValue2), 0, 1.0f});
             auto* guiScroller = &self->field_34;
             exe::GuiScroller_AttachContent(guiScroller, 0);
             auto* size = exe::GuiWidget_GetSize(self->guiText_90);
@@ -515,11 +515,11 @@ void MultiModeSelectorScreen_RefreshMapList(MultiModeSelectorScreen* self) {
     callVirtual(frontEndScreen, 6 /* BaseEnter */);
     struct { String part; u8 rest[32]; } string_{};
     String& string = string_.part;
-    exe::NativeString_Assign(advance(&string, 32), 0xce3a0c);
-    exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
-    exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
-    exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(advance(&string, 32), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, 0, &string, 0, 0, advance(&string, 8), 1, 0, advance(&string, 16), 1, 0, advance(&string, 24), 2, 0, advance(&string, 32), 1);
     string.destroy();
@@ -686,18 +686,18 @@ void enter_5EBC90(Cpu& c) { enterPrivate(c, 2, [&] { return MultiModeSelectorScr
 void enter_5EC5B0(Cpu& c) { enterPrivate(c, 0, [&] { return MultiModeSelectorScreen_Enter(incoming<MultiModeSelectorScreen*>(c.ecx), incoming<u32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5E76D0, "auto_menu", "MainMenu_CheckLiveSignIn", GAME_STDCALL(MainMenu_CheckLiveSignIn)},
-    {0x5E97D0, "auto_menu", "MultiMainMenuScreen_HandleGuiEvent", enter_5E97D0},
-    {0x5EA2D0, "auto_menu", "MultiMainMenuScreen_Update", enter_5EA2D0},
-    {0x5EA990, "auto_menu", "MultiModeSelectorWidgetListener_Current0C", GAME_MEMBER(MultiModeSelectorWidgetListener_Current0C)},
-    {0x5EAAC0, "auto_menu", "MultiModeSelectorWidgetListener_Current18", GAME_MEMBER(MultiModeSelectorWidgetListener_Current18)},
-    {0x5EABC0, "auto_menu", "MultiModeSelectorScreen_Destruct", GAME_MEMBER(MultiModeSelectorScreen_Destruct)},
-    {0x5EAC60, "auto_menu", "MultiModeSelector_BeginJoin", GAME_MEMBER(MultiModeSelector_BeginJoin)},
-    {0x5EBC90, "auto_menu", "MultiModeSelectorScreen_OnListboxSelectionChanged", enter_5EBC90},
-    {0x5EBDD0, "auto_menu", "MultiModeSelectorScreen_RefreshServerInfo", GAME_MEMBER(MultiModeSelectorScreen_RefreshServerInfo)},
-    {0x5EC250, "auto_menu", "MultiModeSelectorScreen_RefreshMapList", GAME_MEMBER(MultiModeSelectorScreen_RefreshMapList)},
-    {0x5EC4C0, "auto_menu", "MultiModeSelectorScreen_SetCustomMode", GAME_MEMBER(MultiModeSelectorScreen_SetCustomMode)},
-    {0x5EC5B0, "auto_menu", "MultiModeSelectorScreen_Enter", enter_5EC5B0},
+    {EXE_ROW(fn::menu::MainMenu_CheckLiveSignIn), "auto_menu", "MainMenu_CheckLiveSignIn", GAME_STDCALL(MainMenu_CheckLiveSignIn)},
+    {s32(game::exe::fn::hud::BSP_MultiMainMenuScreen_HandleGuiEvent), "auto_menu", "MultiMainMenuScreen_HandleGuiEvent", enter_5E97D0},
+    {s32(game::exe::fn::hud::BSP_MultiMainMenuScreen_Update), "auto_menu", "MultiMainMenuScreen_Update", enter_5EA2D0},
+    {EXE_ROW(fn::menu::MultiModeSelectorWidgetListener_Current0C), "auto_menu", "MultiModeSelectorWidgetListener_Current0C", GAME_MEMBER(MultiModeSelectorWidgetListener_Current0C)},
+    {EXE_ROW(fn::menu::MultiModeSelectorWidgetListener_Current18), "auto_menu", "MultiModeSelectorWidgetListener_Current18", GAME_MEMBER(MultiModeSelectorWidgetListener_Current18)},
+    {EXE_ROW(fn::other::BSP_MultiModeSelectorScreen_Destruct), "auto_menu", "MultiModeSelectorScreen_Destruct", GAME_MEMBER(MultiModeSelectorScreen_Destruct)},
+    {EXE_ROW(fn::other::BSP_MultiModeSelector_BeginJoin), "auto_menu", "MultiModeSelector_BeginJoin", GAME_MEMBER(MultiModeSelector_BeginJoin)},
+    {s32(game::exe::fn::other::BSP_MultiModeSelectorScreen_OnListboxSelectionCh), "auto_menu", "MultiModeSelectorScreen_OnListboxSelectionChanged", enter_5EBC90},
+    {EXE_ROW(fn::other::BSP_MultiModeSelectorScreen_RefreshServerInfo), "auto_menu", "MultiModeSelectorScreen_RefreshServerInfo", GAME_MEMBER(MultiModeSelectorScreen_RefreshServerInfo)},
+    {EXE_ROW(fn::other::BSP_MultiModeSelectorScreen_RefreshMapList), "auto_menu", "MultiModeSelectorScreen_RefreshMapList", GAME_MEMBER(MultiModeSelectorScreen_RefreshMapList)},
+    {EXE_ROW(fn::models::BSP_MultiModeSelectorScreen_SetCustomMode), "auto_menu", "MultiModeSelectorScreen_SetCustomMode", GAME_MEMBER(MultiModeSelectorScreen_SetCustomMode)},
+    {s32(game::exe::fn::other::BSP_MultiModeSelectorScreen_Enter), "auto_menu", "MultiModeSelectorScreen_Enter", enter_5EC5B0},
 };
 extern "C" const x32::Fn k3a_005EAC60 = GAME_MEMBER(MultiModeSelector_BeginJoin); extern "C" void k3_005EAC60(x32::Cpu& c) { k3a_005EAC60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005EBDD0 = GAME_MEMBER(MultiModeSelectorScreen_RefreshServerInfo); extern "C" void k3_005EBDD0(x32::Cpu& c) { k3a_005EBDD0(c); }   // K3 direct target

@@ -177,17 +177,17 @@ void function_490050() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x489AF0, "auto_ships", "function_489AF0", GAME_MEMBER(function_489AF0)},
-    {0x48AF00, "auto_ships", "LandingTroop_SpawnMissingMemberEntities", GAME_MEMBER(LandingTroop_SpawnMissingMemberEntities)},
-    {0x48C190, "auto_ships", "LandingTroop_OnShipLeft", GAME_MEMBER(LandingTroop_OnShipLeft)},
-    {0x48CA60, "auto_ships", "Manager21D0_CountEntryEvent", GAME_MEMBER(Manager21D0_CountEntryEvent)},
-    {0x48CB30, "auto_ships", "Manager21D0_ClearEntryActive", GAME_MEMBER(Manager21D0_ClearEntryActive)},
-    {0x490050, "auto_ships", "function_490050", GAME_STDCALL(function_490050)},
+    {EXE_ROW(fn::ships::fn_489AF0), "auto_ships", "function_489AF0", GAME_MEMBER(function_489AF0)},
+    {EXE_ROW(fn::planes::BSP_LandingTroop_SpawnMissingMemberEntities), "auto_ships", "LandingTroop_SpawnMissingMemberEntities", GAME_MEMBER(LandingTroop_SpawnMissingMemberEntities)},
+    {EXE_ROW(fn::planes::BSP_LandingTroop_OnShipLeft), "auto_ships", "LandingTroop_OnShipLeft", GAME_MEMBER(LandingTroop_OnShipLeft)},
+    {EXE_ROW(fn::other::BSP_Manager21D0_CountEntryEvent), "auto_ships", "Manager21D0_CountEntryEvent", GAME_MEMBER(Manager21D0_CountEntryEvent)},
+    {EXE_ROW(fn::manager21D0::clearEntryActive), "auto_ships", "Manager21D0_ClearEntryActive", GAME_MEMBER(Manager21D0_ClearEntryActive)},
+    {EXE_ROW(fn::ships::function_490050), "auto_ships", "function_490050", GAME_STDCALL(function_490050)},
 };
 extern "C" const x32::Fn k3a_00489AF0 = GAME_MEMBER(function_489AF0); extern "C" void k3_00489AF0(x32::Cpu& c) { k3a_00489AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048C190 = GAME_MEMBER(LandingTroop_OnShipLeft); extern "C" void k3_0048C190(x32::Cpu& c) { k3a_0048C190(c); }   // K3 direct target

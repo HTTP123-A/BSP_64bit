@@ -50,7 +50,7 @@ template <class E>
 u32 transform_point_414d10(E& e, u32 out, u32 pt, u32 m) {
     const u32 mk = e.local_mark();
     const u32 t = e.local(12);
-    call_v(e, 0x4142E0, pt, {t, m});
+    call_v(e, ::game::exe::fn::ship::showImpact, pt, {t, m});
     e.w32(out, e.r32(t));
     e.w32(out + 4, e.r32(t + 4));
     e.w32(out + 8, e.r32(t + 8));
@@ -82,11 +82,11 @@ void unit_update_timers_956600(E& e, u32 s, u32 dtb) {
     if (0.0f > t2) {
         const u32 p = e.r32(s + 0x354);
         if (p && e.r32(p + 0xC) && ((i32)(e.r32(p + 0x10) - e.r32(p + 0xC)) >> 4) != 0) {
-            e.w32(s + 0x6D8, 0x3E4CCCCDu);   // 0.2f (0xCE54A0)
+            e.w32(s + 0x6D8, ::game::exe::floatBits(0.2f));   // 0.2f (0xCE54A0)
             const u32 c = e.r32(p + 0xC);
             const i32 cnt = c ? ((i32)(e.r32(p + 0x10) - c) >> 4) : 0;
             const i32 lim = (i32)e.r32(p + 0x2C);
-            const float hf = (float)call_d(e, 0x923BE0, s, {});
+            const float hf = (float)call_d(e, ::game::exe::fn::entity::health, s, {});
             if (e.rf(s + 0x364) > hf) {
                 const u32 pos = e.local(12), tout = e.local(12), l44 = e.local(4);
                 const u32 l14 = e.local(4), out24 = e.local(4), slot = e.local(4);
@@ -106,13 +106,13 @@ void unit_update_timers_956600(E& e, u32 s, u32 dtb) {
                     const i32 ei = (i32)e.r32(rec + 8);
                     if (ei < lim && ei >= 0) {
                         const u32 pt = e.r32(e.r32(s + 0x354) + 0x28) + (u32)ei * 12u;
-                        const u32 m = call_i(e, 0x42D7E0, s, {});
+                        const u32 m = call_i(e, ::game::exe::fn::other::BSP_EntityPose_GetWorldMatrix, s, {});
                         const u32 o = transform_point_414d10(e, tout, pt, m);
                         e.w32(pos, e.r32(o));
                         e.w32(pos + 4, e.r32(o + 4));
                         e.w32(pos + 8, e.r32(o + 8));
                     } else {
-                        if (!e.r8(s + 0xC8)) call_v(e, 0x414DB0, s, {});
+                        if (!e.r8(s + 0xC8)) call_v(e, ::game::exe::fn::entity::refreshWorld, s, {});
                         e.w32(pos, e.r32(s + 0xFC));
                         e.w32(pos + 4, e.r32(s + 0x100));
                         e.w32(pos + 8, e.r32(s + 0x104));
@@ -122,7 +122,7 @@ void unit_update_timers_956600(E& e, u32 s, u32 dtb) {
                         rec = vec16_at_8762a0(e, e.r32(s + 0x354) + 8, (u32)i);
                         const u32 a = e.r32(rec + 4);
                         const u32 r = call_i(e, vfn(e, s, 0x34), s, {l44});
-                        call_v(e, 0x49C940, e.r32(e.r32(kGameSingleton) + 0x21D0), {pos, r, a});
+                        call_v(e, ::game::exe::fn::other::BSP_PointAnnouncement_Create_Provisional, e.r32(e.r32(kGameSingleton) + 0x21D0), {pos, r, a});
                     }
                     rec = vec16_at_8762a0(e, e.r32(s + 0x354) + 8, (u32)i);
                     if (e.r32(rec + 0xC) == 0) continue;
@@ -132,14 +132,14 @@ void unit_update_timers_956600(E& e, u32 s, u32 dtb) {
                     refptr_copy_440490(e, slot, rec + 0xC);
                     {
                         const u32 a5[5] = {e.r32(slot), pos, 0, 0, 0};
-                        e.call(0x8689C0, out24, a5, 5, RET_EAX, parent);   // returns out24
+                        e.call(::game::exe::fn::planes::effectOnPart, out24, a5, 5, RET_EAX, parent);   // returns out24
                     }
                     refptr_assign_4845d0(e, l14, out24);
                     refptr_release_440a30(e, out24);
                     const u32 h = e.r32(l14);
                     if (h) {
                         e.w8(h + 9, 1);
-                        call_v(e, 0x866B70, h, {});
+                        call_v(e, ::game::exe::fn::effect::stop, h, {});
                     }
                     refptr_release_440a30(e, l14);
                 }
@@ -152,10 +152,10 @@ void unit_update_timers_956600(E& e, u32 s, u32 dtb) {
         const u32 c = e.r32(b + 0x130);
         if (c && e.r32(e.r32(c + 0x2C) + 0x10)) {
             u32 bp = 0;
-            if (e.r32(s + 0x714)) bp = call_i(e, 0xB78670, e.r32(e.r32(b + 0x130) + 0x2C), {s + 0x714});
-            const u32 g = x87copy(e.r32(0xF876A4));
+            if (e.r32(s + 0x714)) bp = call_i(e, ::game::exe::fn::scene::movementNumber, e.r32(e.r32(b + 0x130) + 0x2C), {s + 0x714});
+            const u32 g = x87copy(e.r32(::game::exe::var::gameTime));
             const u32 b2 = e.r32(e.r32(e.r32(s + 0x360) + 0x160) + 0xC);
-            const float u = (float)call_d(e, 0xB77480, e.r32(b2 + 0x130), {0});   // B6DC90
+            const float u = (float)call_d(e, ::game::exe::fn::models::BSP_AnimatorRegistry_GetFloat, e.r32(b2 + 0x130), {0});   // B6DC90
             const u32 vt = e.r32(b2);
             const float t = st<R>((R)fbits(g) - (R)e.rf(s + 0x710));
             const float m = (float)std::fmod((double)t, (double)u);
@@ -174,22 +174,22 @@ void unit_update_timers_956600(E& e, u32 s, u32 dtb) {
         e.wf(s + 0x2F4, st<R>((R)a - dt * (R)0.5));
         const u32 one = e.local(4);
         e.w32(one, 0x3F800000u);
-        e.call(0x415690, s + 0x2F4, &one, 1, RET_VOID, s + 0x2F8);
+        e.call(::game::exe::fn::other::BSP_Math_ClampInPlace, s + 0x2F4, &one, 1, RET_VOID, s + 0x2F8);
     }
     if (e.r32(s + 0x4A4)) {
-        const u32 mode = call_i(e, 0x4BCA50, e.r32(kGameSingleton), {});
+        const u32 mode = call_i(e, ::game::exe::fn::session::gameMode, e.r32(kGameSingleton), {});
         u32 val;
         if (mode == 9) {
-            if (e.r8(0xF87152) || e.r8(s + 0x2F0)) val = 0x3F800000u;
+            if (e.r8(::game::exe::var::showsAll) || e.r8(s + 0x2F0)) val = 0x3F800000u;
             else val = e.rf(s + 0x2F4) > 0.5f ? 0x3F800000u : 0u;
         } else if (e.r8(e.r32(kGameSingleton) + 0x61D)) {
             val = 0x3F800000u;
-        } else if (e.r8(0xF87152) || e.r8(s + 0x2F0)) {
+        } else if (e.r8(::game::exe::var::showsAll) || e.r8(s + 0x2F0)) {
             val = 0x3F800000u;
         } else {
             val = x87copy(e.r32(s + 0x2F4));
         }
-        call_v(e, 0xB6DA70, e.r32(s + 0x4A4), {val, 0});
+        call_v(e, ::game::exe::fn::node::setVisibility, e.r32(s + 0x4A4), {val, 0});
     }
     e.local_release(mk);
 }

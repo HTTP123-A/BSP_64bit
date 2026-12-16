@@ -73,7 +73,7 @@ void DynPairStorage_RetirePair(Object_1* object, Object_2* object2, Object_1* ob
 void enter_C4C5D0(Cpu& c) { enterPrivate(c, 2, [&] { return DynPairStorage_RetirePair(incoming<Object_1*>(c.eax), incomingArgument<Object_2*>(c, 0), incomingArgument<Object_1*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xC4C5D0, "lanec_physics", "DynPairStorage_RetirePair", enter_C4C5D0},
+    {s32(game::exe::fn::other::BSP_DynPairStorage_RetirePair_00C4C5D0), "lanec_physics", "DynPairStorage_RetirePair", enter_C4C5D0},
 };
 const bool installed = install(rows);
 }  // namespace

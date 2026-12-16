@@ -58,7 +58,7 @@ void TextureSource_PopulateAnimatedTextures(CausticsTextureSource* self, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0xC30570, "auto_render", "TextureSource_PopulateAnimatedTextures", GAME_MEMBER(TextureSource_PopulateAnimatedTextures)},
+    {EXE_ROW(fn::render::TextureSource_PopulateAnimatedTextures), "auto_render", "TextureSource_PopulateAnimatedTextures", GAME_MEMBER(TextureSource_PopulateAnimatedTextures)},
 };
 const bool installed = install(rows);
 }  // namespace

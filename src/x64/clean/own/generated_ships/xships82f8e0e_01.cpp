@@ -100,16 +100,16 @@ s32 function_843020(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 32)));
 }
 
 x32::Rep rows[] = {
-    {0x82F8E0, "auto_ships", "ShipClass_ResizeIdleRecords", GAME_MEMBER(ShipClass_ResizeIdleRecords)},
-    {0x82FD20, "auto_ships", "ShipClass_ResizeTrafficRecords", GAME_MEMBER(ShipClass_ResizeTrafficRecords)},
-    {0x843020, "auto_ships", "function_843020", GAME_MEMBER(function_843020)},
+    {EXE_ROW(fn::ships::BSP_ShipClass_ResizeIdleRecords), "auto_ships", "ShipClass_ResizeIdleRecords", GAME_MEMBER(ShipClass_ResizeIdleRecords)},
+    {EXE_ROW(fn::ships::BSP_ShipClass_ResizeTrafficRecords), "auto_ships", "ShipClass_ResizeTrafficRecords", GAME_MEMBER(ShipClass_ResizeTrafficRecords)},
+    {EXE_ROW(fn::ships::fn_843020), "auto_ships", "function_843020", GAME_MEMBER(function_843020)},
 };
 extern "C" const x32::Fn k3a_00843020 = GAME_MEMBER(function_843020); extern "C" void k3_00843020(x32::Cpu& c) { k3a_00843020(c); }   // K3 direct target
 const bool installed = install(rows);

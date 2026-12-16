@@ -210,18 +210,18 @@ void Session_ReceiveAiSkillLevel(Session* self, Object_15* object) {
 }
 
 x32::Rep rows[] = {
-    {0x76C560, "auto_network", "Session_AllRemotePlayersInState", GAME_MEMBER(Session_AllRemotePlayersInState)},
-    {0x76C5A0, "auto_network", "Session_ClearReceiveQueue", GAME_MEMBER(Session_ClearReceiveQueue)},
-    {0x76C600, "auto_network", "Session_DrainMessageQueue", GAME_MEMBER(Session_DrainMessageQueue)},
-    {0x76C740, "auto_network", "SessionHostInfo_Classify", GAME_STDCALL(SessionHostInfo_Classify)},
-    {0x76C790, "auto_network", "Session_KickPlayerPeer", GAME_MEMBER(Session_KickPlayerPeer)},
-    {0x76C840, "auto_network", "Session_HostSelectPlayer", GAME_MEMBER(Session_HostSelectPlayer)},
-    {0x76C9C0, "auto_network", "Session_BroadcastMultiSettings", GAME_MEMBER(Session_BroadcastMultiSettings)},
-    {0x76CA40, "auto_network", "Session_SetPlayerReady", GAME_MEMBER(Session_SetPlayerReady)},
-    {0x76CAF0, "auto_network", "Session_ReceiveReadyPlayer", GAME_MEMBER(Session_ReceiveReadyPlayer)},
-    {0x76CB30, "auto_network", "Session_ReceivePlayerUnlockUnit", GAME_MEMBER(Session_ReceivePlayerUnlockUnit)},
-    {0x76CC20, "auto_network", "Session_ReceiveAiEnable", GAME_MEMBER(Session_ReceiveAiEnable)},
-    {0x76CCD0, "auto_network", "Session_ReceiveAiSkillLevel", GAME_MEMBER(Session_ReceiveAiSkillLevel)},
+    {EXE_ROW(fn::network::BSP_Session_AllRemotePlayersInState), "auto_network", "Session_AllRemotePlayersInState", GAME_MEMBER(Session_AllRemotePlayersInState)},
+    {EXE_ROW(fn::network::Session_ClearReceiveQueue), "auto_network", "Session_ClearReceiveQueue", GAME_MEMBER(Session_ClearReceiveQueue)},
+    {EXE_ROW(fn::network::BSP_Session_DrainMessageQueue), "auto_network", "Session_DrainMessageQueue", GAME_MEMBER(Session_DrainMessageQueue)},
+    {EXE_ROW(fn::network::SessionHostInfo_Classify), "auto_network", "SessionHostInfo_Classify", GAME_STDCALL(SessionHostInfo_Classify)},
+    {EXE_ROW(fn::network::BSP_Session_KickPlayerPeer), "auto_network", "Session_KickPlayerPeer", GAME_MEMBER(Session_KickPlayerPeer)},
+    {EXE_ROW(fn::network::BSP_Session_HostSelectPlayer), "auto_network", "Session_HostSelectPlayer", GAME_MEMBER(Session_HostSelectPlayer)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastMultiSettings), "auto_network", "Session_BroadcastMultiSettings", GAME_MEMBER(Session_BroadcastMultiSettings)},
+    {EXE_ROW(fn::network::BSP_Session_SetPlayerReady), "auto_network", "Session_SetPlayerReady", GAME_MEMBER(Session_SetPlayerReady)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveReadyPlayer), "auto_network", "Session_ReceiveReadyPlayer", GAME_MEMBER(Session_ReceiveReadyPlayer)},
+    {EXE_ROW(fn::network::BSP_Session_ReceivePlayerUnlockUnit), "auto_network", "Session_ReceivePlayerUnlockUnit", GAME_MEMBER(Session_ReceivePlayerUnlockUnit)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveAiEnable), "auto_network", "Session_ReceiveAiEnable", GAME_MEMBER(Session_ReceiveAiEnable)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveAiSkillLevel), "auto_network", "Session_ReceiveAiSkillLevel", GAME_MEMBER(Session_ReceiveAiSkillLevel)},
 };
 extern "C" const x32::Fn k3a_0076C790 = GAME_MEMBER(Session_KickPlayerPeer); extern "C" void k3_0076C790(x32::Cpu& c) { k3a_0076C790(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C840 = GAME_MEMBER(Session_HostSelectPlayer); extern "C" void k3_0076C840(x32::Cpu& c) { k3a_0076C840(c); }   // K3 direct target

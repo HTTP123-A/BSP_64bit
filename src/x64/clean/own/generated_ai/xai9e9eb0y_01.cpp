@@ -220,8 +220,8 @@ void ShipAiSubAttack_FireStep(ShipAiSubAttack* self, float x1) {
         else {
             value_4C = bitsOf(self->seeded.field_50);
             x_502 = self->seeded.field_4C;
-            value3 = 0x3e800000;
-            value2 = 0x40400000;
+            value3 = floatBits(0.25f);
+            value2 = floatBits(3.0f);
         }
         do {
             const float interpolateClamped = exe::Math_InterpolateClamped(x_502, value3, value_4C, value2, value_0);
@@ -386,7 +386,7 @@ void ShipAiSubAttack_FireStep(ShipAiSubAttack* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x9E9EB0, "auto_ai", "ShipAiSubAttack_FireStep", GAME_MEMBER(ShipAiSubAttack_FireStep)},
+    {EXE_ROW(fn::ai::ShipAiSubAttack_FireStep), "auto_ai", "ShipAiSubAttack_FireStep", GAME_MEMBER(ShipAiSubAttack_FireStep)},
 };
 const bool installed = install(rows);
 }  // namespace

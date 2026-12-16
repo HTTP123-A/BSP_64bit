@@ -17,7 +17,7 @@ void function_BBAB40(NamedRecord* first, NamedRecord* last, const NamedRecord* v
 }
 
 x32::Rep rows[] = {
-    {0xBBAB40, "auto_scene", "function_BBAB40", GAME_CDECL(function_BBAB40)},
+    {EXE_ROW(fn::scene::fn_BBAB40), "auto_scene", "function_BBAB40", GAME_CDECL(function_BBAB40)},
 };
 extern "C" const x32::Fn k3a_00BBAB40 = GAME_CDECL(function_BBAB40); extern "C" void k3_00BBAB40(x32::Cpu& c) { k3a_00BBAB40(c); }   // K3 direct target
 const bool installed = install(rows);

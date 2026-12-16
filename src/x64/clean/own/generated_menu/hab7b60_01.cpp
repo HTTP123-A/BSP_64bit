@@ -9,7 +9,7 @@ void GuiText_DescribeProperties(GuiText* self, Object_2* object) {
     Object_3 local{};
     local.field_0 = 0;
     s32 value_1CC = self->field_1CC;
-    if (value_1CC == 0) value_1CC = 0xf8be4c;
+    if (value_1CC == 0) value_1CC = game::exe::var::data::emptyTextF8BE4C;
     local.field_4 = value_1CC;
     callVirtual(object, 3, {0, kText_Font, local.field_0, local.field_4});
     Object_5 local2{};
@@ -37,9 +37,9 @@ void GuiText_DescribeProperties(GuiText* self, Object_2* object) {
     }
     s32 value_F8 = self->field_F8;
     local2.field_0 = 0;
-    local2.field_4 = 0xce3a0c;
+    local2.field_4 = game::exe::var::strings::empty;
     taggedValue.tag = 0;
-    if (value_F8 == 0) value_F8 = 0xf8be4c;
+    if (value_F8 == 0) value_F8 = game::exe::var::data::emptyTextF8BE4C;
     taggedValue.value = value_F8;
     if (!exe::TaggedValue_Equals(&taggedValue, &local2)) {
         callVirtual(object, 3, {0, kText_DefaultText, taggedValue.tag, taggedValue.value});
@@ -47,9 +47,9 @@ void GuiText_DescribeProperties(GuiText* self, Object_2* object) {
     if (self->field_1C0 != 0) {
         s32 value_1C4 = self->field_1C4;
         local2.field_0 = 0;
-        local2.field_4 = 0xce3a0c;
+        local2.field_4 = game::exe::var::strings::empty;
         taggedValue.tag = 0;
-        if (value_1C4 == 0) value_1C4 = 0xf8be4c;
+        if (value_1C4 == 0) value_1C4 = game::exe::var::data::emptyTextF8BE4C;
         taggedValue.value = value_1C4;
         if (!exe::TaggedValue_Equals(&taggedValue, &local2)) {
             callVirtual(object, 3, {0, kText_ShaderName, taggedValue.tag, taggedValue.value});
@@ -111,7 +111,7 @@ void GuiText_DescribeProperties(GuiText* self, Object_2* object) {
         if (self->field_15C != 0) {
             local2.field_0 = 8;
             taggedValue.tag = 8;
-            local2.field_4 = 0xe12fd8;
+            local2.field_4 = game::exe::var::menu::textShadowPresetValue;
             taggedValue.value = addressOf(&self->field_168);
             if (!exe::TaggedValue_Equals(&taggedValue, &local2)) {
                 callVirtual(object, 3, {0, kText_ShadowColor, taggedValue.tag, taggedValue.value});
@@ -128,7 +128,7 @@ void GuiText_DescribeProperties(GuiText* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0xAB7B60, "auto_menu", "GuiText_DescribeProperties", GAME_MEMBER(GuiText_DescribeProperties)},
+    {EXE_ROW(fn::menu::GuiText_DescribeProperties), "auto_menu", "GuiText_DescribeProperties", GAME_MEMBER(GuiText_DescribeProperties)},
 };
 const bool installed = install(rows);
 }  // namespace

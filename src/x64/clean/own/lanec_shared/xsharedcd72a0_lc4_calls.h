@@ -5,16 +5,16 @@
 #include "xsharedcd72a0_lc4_types.h"
 
 namespace game::xsharedcd72a0_lc4 {
-constexpr u32 kText_cGuiCurve = 0xD5C7DC;   // "cGuiCurve"
-inline s32& g_F8BC88 = global<s32>(0xF8BC88);
-inline Ref<TypeId>& g_F8BC8C = global<Ref<TypeId>>(0xF8BC8C);
-inline u8& g_F8BE58 = global<u8>(0xF8BE58);
-inline s32& g_F8BE94 = global<s32>(0xF8BE94);
-inline s32& g_F8BE98 = global<s32>(0xF8BE98);
-inline Ref<TypeId>& g_F8BE9C = global<Ref<TypeId>>(0xF8BE9C);
-inline s32& g_F8BEA0 = global<s32>(0xF8BEA0);
+constexpr u32 kText_cGuiCurve = game::exe::var::text::cGuiCurve;   // "cGuiCurve"
+inline s32& g_F8BC88 = global<s32>(game::exe::var::menu::nameBaseClassValue);
+inline Ref<TypeId>& g_F8BC8C = global<Ref<TypeId>>(game::exe::var::menu::nameClassValue);
+inline u8& g_F8BE58 = global<u8>(game::exe::var::data::data_F8BE58);
+inline s32& g_F8BE94 = global<s32>(game::exe::var::data::guiCurveTypes);
+inline s32& g_F8BE98 = global<s32>(game::exe::var::data::data_F8BE98);
+inline Ref<TypeId>& g_F8BE9C = global<Ref<TypeId>>(game::exe::var::data::data_F8BE9C);
+inline s32& g_F8BEA0 = global<s32>(game::exe::var::data::guiCurveTypesEnd);
 namespace exe {
-inline s32 GuiElement_TypeIdInit(Word self) { return call<s32>(0xAA8200, self); }
-inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, 0x6FAC20, self); }
+inline s32 GuiElement_TypeIdInit(Word self) { return call<s32>(game::exe::fn::guiElement::typeIdInit, self); }
+inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }
 }

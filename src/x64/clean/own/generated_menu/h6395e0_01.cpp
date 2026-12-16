@@ -74,7 +74,7 @@ void InGameHudMarkers_ProjectPartBounds(u32, u32, u32, Object_1* object, float* 
 }
 
 x32::Rep rows[] = {
-    {0x6395E0, "auto_menu", "InGameHudMarkers_ProjectPartBounds", GAME_STDCALL(InGameHudMarkers_ProjectPartBounds)},
+    {EXE_ROW(fn::menu::InGameHudMarkers_ProjectPartBounds), "auto_menu", "InGameHudMarkers_ProjectPartBounds", GAME_STDCALL(InGameHudMarkers_ProjectPartBounds)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -3,10 +3,10 @@
 #include "h880000_types.h"
 
 namespace game::h880000 {
-inline Ref<Object_4>& g_E188A8 = global<Ref<Object_4>>(0xE188A8);
+inline Ref<Object_4>& g_E188A8 = global<Ref<Object_4>>(game::exe::var::theGame);
 namespace exe {
-inline void Landscape_TickTerrainNoOp(Word terrain, Word a1) { call(0xADA0C0, terrain, {a1}); }
-inline void Coastline_SetTime(Word self, Word a1) { callVia<u32>(k3_00BAEC50, 0xBAEC50, self, {a1}); }
-inline void CoastMesh_SetTime(Word self, Word a1) { callVia<u32>(k3_00BB0A90, 0xBB0A90, self, {a1}); }
+inline void Landscape_TickTerrainNoOp(Word terrain, Word a1) { callVia<u32>(k3_00ADA0C0, game::exe::fn::ocean::BSP_Landscape_TickTerrainNoOp, terrain, {a1}); }
+inline void Coastline_SetTime(Word self, Word a1) { callVia<u32>(k3_00BAEC50, game::exe::fn::other::BSP_Coastline_SetTime, self, {a1}); }
+inline void CoastMesh_SetTime(Word self, Word a1) { callVia<u32>(k3_00BB0A90, game::exe::fn::models::BSP_CoastMesh_SetTime, self, {a1}); }
 }
 }

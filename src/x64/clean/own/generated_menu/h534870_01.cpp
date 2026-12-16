@@ -7,11 +7,11 @@ namespace {
 // the picture of an order; the orders are known by the address of their record
 s32 orderPicture(u32 order) {
     switch (order) {
-    case 0xE08F10: case 0xE08F18: case 0xE08F20: case 0xE08F28: case 0xE08F30: case 0xE08F38:
-    case 0xE08F40: case 0xE08F48: case 0xE08F50: case 0xE08F58: case 0xE08F78: return 3;
-    case 0xE08F60: case 0xE08F68: case 0xE08F80: return 1;
-    case 0xE08F70: return 2;
-    case 0xE08FA0: return 4;
+    case game::exe::var::data::orderRecords: case game::exe::var::ai::withValue: case game::exe::var::ai::cmdBomb: case game::exe::var::ai::cmdBombDive: case game::exe::var::ai::cmdBombKamikaze: case game::exe::var::ai::captureAttack:
+    case game::exe::var::script::setTurnsValue: case game::exe::var::ai::withValue3: case game::exe::var::ai::withValue2: case game::exe::var::ai::land: case game::exe::var::attackMoveOrder: return 3;
+    case game::exe::var::data::data_E08F60: case game::exe::var::ai::moveOrder: case game::exe::var::ai::followPath: return 1;
+    case game::exe::var::script::setTurnsValue2: return 2;
+    case game::exe::var::ship::moveCommand: return 4;
     default: return 0;
     }
 }
@@ -59,7 +59,7 @@ void Hud_UnitOrderIcon(HudUnitPanel* self) {
 }
 
 x32::Rep rows[] = {
-    {0x534870, "auto_menu", "Hud_UnitOrderIcon", GAME_MEMBER(Hud_UnitOrderIcon)},
+    {EXE_ROW(fn::hud::BSP_Hud_UnitOrderIcon), "auto_menu", "Hud_UnitOrderIcon", GAME_MEMBER(Hud_UnitOrderIcon)},
 };
 extern "C" const x32::Fn k3a_00534870 = GAME_MEMBER(Hud_UnitOrderIcon); extern "C" void k3_00534870(x32::Cpu& c) { k3a_00534870(c); }   // K3 direct target
 const bool installed = install(rows);

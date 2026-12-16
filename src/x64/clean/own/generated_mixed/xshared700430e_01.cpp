@@ -154,18 +154,18 @@ bool function_729FD0(TurningGunBase* self, Object_13* object, u32) {
 void enter_70CBE0(Cpu& c) { enterPrivate(c, 1, [&] { return function_70CBE0(incoming<FlakProjectile*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x700430, "auto_mixed", "function_700430", GAME_MEMBER(function_700430)},
-    {0x700440, "auto_mixed", "function_700440", GAME_MEMBER(function_700440)},
-    {0x700450, "auto_mixed", "function_700450", GAME_MEMBER(function_700450)},
-    {0x700600, "auto_mixed", "function_700600", GAME_MEMBER(function_700600)},
-    {0x70CBE0, "auto_mixed", "function_70CBE0", enter_70CBE0},
-    {0x711C30, "auto_mixed", "PartNamedRecord_CopyLegacyName", GAME_MEMBER(PartNamedRecord_CopyLegacyName)},
-    {0x7265E0, "auto_mixed", "function_7265E0", GAME_MEMBER(function_7265E0)},
-    {0x727B60, "auto_mixed", "function_727B60", GAME_MEMBER(function_727B60)},
-    {0x7294E0, "auto_mixed", "function_7294E0", GAME_MEMBER(function_7294E0)},
-    {0x7294F0, "auto_mixed", "function_7294F0", GAME_MEMBER(function_7294F0)},
-    {0x729500, "auto_mixed", "function_729500", GAME_MEMBER(function_729500)},
-    {0x729FD0, "auto_mixed", "function_729FD0", GAME_MEMBER(function_729FD0)},
+    {EXE_ROW(fn::mixed::function_700430), "auto_mixed", "function_700430", GAME_MEMBER(function_700430)},
+    {EXE_ROW(fn::mixed::function_700440), "auto_mixed", "function_700440", GAME_MEMBER(function_700440)},
+    {EXE_ROW(fn::mixed::function_700450), "auto_mixed", "function_700450", GAME_MEMBER(function_700450)},
+    {EXE_ROW(fn::mixed::function_700600), "auto_mixed", "function_700600", GAME_MEMBER(function_700600)},
+    {s32(game::exe::fn::shared::fn_70CBE0), "auto_mixed", "function_70CBE0", enter_70CBE0},
+    {EXE_ROW(fn::other::BSP_PartNamedRecord_CopyLegacyName), "auto_mixed", "PartNamedRecord_CopyLegacyName", GAME_MEMBER(PartNamedRecord_CopyLegacyName)},
+    {EXE_ROW(fn::u16Vector::pushBack), "auto_mixed", "function_7265E0", GAME_MEMBER(function_7265E0)},
+    {EXE_ROW(fn::mixed::function_727B60), "auto_mixed", "function_727B60", GAME_MEMBER(function_727B60)},
+    {EXE_ROW(fn::mixed::function_7294E0), "auto_mixed", "function_7294E0", GAME_MEMBER(function_7294E0)},
+    {EXE_ROW(fn::mixed::function_7294F0), "auto_mixed", "function_7294F0", GAME_MEMBER(function_7294F0)},
+    {EXE_ROW(fn::mixed::function_729500), "auto_mixed", "function_729500", GAME_MEMBER(function_729500)},
+    {EXE_ROW(fn::mixed::function_729FD0), "auto_mixed", "function_729FD0", GAME_MEMBER(function_729FD0)},
 };
 extern "C" const x32::Fn k3a_00711C30 = GAME_MEMBER(PartNamedRecord_CopyLegacyName); extern "C" void k3_00711C30(x32::Cpu& c) { k3a_00711C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007265E0 = GAME_MEMBER(function_7265E0); extern "C" void k3_007265E0(x32::Cpu& c) { k3a_007265E0(c); }   // K3 direct target

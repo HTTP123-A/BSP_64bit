@@ -20,7 +20,7 @@ void DummyTargetVehicle_Update(DummyTargetVehicle* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x700770, "auto_ai", "DummyTargetVehicle_Update", GAME_MEMBER(DummyTargetVehicle_Update)},
+    {EXE_ROW(fn::ai::DummyTargetVehicle_Update), "auto_ai", "DummyTargetVehicle_Update", GAME_MEMBER(DummyTargetVehicle_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

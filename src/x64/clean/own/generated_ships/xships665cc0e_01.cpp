@@ -85,12 +85,12 @@ void LandingPoint_UpdatePaths(LandingPoint* self, Vector3f* position) {
 }
 
 x32::Rep rows[] = {
-    {0x665CC0, "auto_ships", "function_665CC0", GAME_CDECL(function_665CC0)},
-    {0x6680B0, "auto_ships", "function_6680B0", GAME_MEMBER(function_6680B0)},
-    {0x669490, "auto_ships", "function_669490", GAME_MEMBER(function_669490)},
-    {0x689FA0, "auto_ships", "InGameInterface_SetShipInputContexts", GAME_STDCALL(InGameInterface_SetShipInputContexts)},
-    {0x689FC0, "auto_ships", "InGameInterface_SetSubmarineInputContexts", GAME_STDCALL(InGameInterface_SetSubmarineInputContexts)},
-    {0x6AC370, "auto_ships", "LandingPoint_UpdatePaths", GAME_MEMBER(LandingPoint_UpdatePaths)},
+    {EXE_ROW(fn::ships::fn_665CC0), "auto_ships", "function_665CC0", GAME_CDECL(function_665CC0)},
+    {EXE_ROW(fn::ships::fn_6680B0), "auto_ships", "function_6680B0", GAME_MEMBER(function_6680B0)},
+    {EXE_ROW(fn::ships::fn_669490), "auto_ships", "function_669490", GAME_MEMBER(function_669490)},
+    {EXE_ROW(fn::ships::BSP_InGameInterface_SetShipInputContexts), "auto_ships", "InGameInterface_SetShipInputContexts", GAME_STDCALL(InGameInterface_SetShipInputContexts)},
+    {EXE_ROW(fn::ships::BSP_InGameInterface_SetSubmarineInputContexts), "auto_ships", "InGameInterface_SetSubmarineInputContexts", GAME_STDCALL(InGameInterface_SetSubmarineInputContexts)},
+    {EXE_ROW(fn::landingPoint::updatePaths), "auto_ships", "LandingPoint_UpdatePaths", GAME_MEMBER(LandingPoint_UpdatePaths)},
 };
 extern "C" const x32::Fn k3a_00665CC0 = GAME_CDECL(function_665CC0); extern "C" void k3_00665CC0(x32::Cpu& c) { k3a_00665CC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006680B0 = GAME_MEMBER(function_6680B0); extern "C" void k3_006680B0(x32::Cpu& c) { k3a_006680B0(c); }   // K3 direct target

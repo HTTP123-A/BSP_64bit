@@ -69,7 +69,7 @@ void function_78A360() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -82,7 +82,7 @@ void function_78B090(Object_9* self, u32, s32 arg2, u32 arg3, Object_10* object)
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 2) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
-    if (u32(0x3fffffff - value2) < arg3) exe::function_78A360();
+    if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_78A360();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -103,7 +103,7 @@ void function_78B090(Object_9* self, u32, s32 arg2, u32 arg3, Object_10* object)
         return;
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x3fffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(4)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
@@ -158,7 +158,7 @@ Object_16* function_78B6B0(Out_of_range_std* self, Object_16* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_8* child_43{};
     Object_8* child_8{};
@@ -454,18 +454,18 @@ NetPath* NetPath_Construct(NetPath* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x786BE0, "auto_network", "GamePeerRows_RemovePeer", GAME_MEMBER(GamePeerRows_RemovePeer)},
-    {0x788250, "auto_network", "NetworkPacketStatistics_FormatTypeColumn", GAME_MEMBER(NetworkPacketStatistics_FormatTypeColumn)},
-    {0x788380, "auto_network", "NetworkPacketStatistics_FormatField", GAME_MEMBER(NetworkPacketStatistics_FormatField)},
-    {0x78A360, "auto_network", "function_78A360", GAME_STDCALL(function_78A360)},
-    {0x78B090, "auto_network", "function_78B090", GAME_MEMBER(function_78B090)},
-    {0x78B400, "auto_network", "function_78B400", GAME_MEMBER(function_78B400)},
-    {0x78B6B0, "auto_network", "function_78B6B0", GAME_MEMBER(function_78B6B0)},
-    {0x78B980, "auto_network", "function_78B980", GAME_STDCALL(function_78B980)},
-    {0x78C0E0, "auto_network", "function_78C0E0", GAME_MEMBER(function_78C0E0)},
-    {0x7B0BF0, "auto_network", "SessionMessage_PATH_CREATE_Write", GAME_MEMBER(SessionMessage_PATH_CREATE_Write)},
-    {0x7B2950, "auto_network", "SessionMessage_PATH_CREATE_Construct", GAME_MEMBER(SessionMessage_PATH_CREATE_Construct)},
-    {0x7B3200, "auto_network", "NetPath_Construct", GAME_MEMBER(NetPath_Construct)},
+    {EXE_ROW(fn::network::BSP_GamePeerRows_RemovePeer), "auto_network", "GamePeerRows_RemovePeer", GAME_MEMBER(GamePeerRows_RemovePeer)},
+    {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_FormatTypeColumn), "auto_network", "NetworkPacketStatistics_FormatTypeColumn", GAME_MEMBER(NetworkPacketStatistics_FormatTypeColumn)},
+    {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_FormatField), "auto_network", "NetworkPacketStatistics_FormatField", GAME_MEMBER(NetworkPacketStatistics_FormatField)},
+    {EXE_ROW(fn::network::fn_78A360), "auto_network", "function_78A360", GAME_STDCALL(function_78A360)},
+    {EXE_ROW(fn::network::function_78B090), "auto_network", "function_78B090", GAME_MEMBER(function_78B090)},
+    {EXE_ROW(fn::network::fn_78B400), "auto_network", "function_78B400", GAME_MEMBER(function_78B400)},
+    {EXE_ROW(fn::network::function_78B6B0), "auto_network", "function_78B6B0", GAME_MEMBER(function_78B6B0)},
+    {EXE_ROW(fn::network::function_78B980), "auto_network", "function_78B980", GAME_STDCALL(function_78B980)},
+    {EXE_ROW(fn::network::fn_78C0E0), "auto_network", "function_78C0E0", GAME_MEMBER(function_78C0E0)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_CREATE_Write), "auto_network", "SessionMessage_PATH_CREATE_Write", GAME_MEMBER(SessionMessage_PATH_CREATE_Write)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_PATH_CREATE_Construct), "auto_network", "SessionMessage_PATH_CREATE_Construct", GAME_MEMBER(SessionMessage_PATH_CREATE_Construct)},
+    {EXE_ROW(fn::other::BSP_NetPath_Construct), "auto_network", "NetPath_Construct", GAME_MEMBER(NetPath_Construct)},
 };
 extern "C" const x32::Fn k3a_0078A360 = GAME_STDCALL(function_78A360); extern "C" void k3_0078A360(x32::Cpu& c) { k3a_0078A360(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078B400 = GAME_MEMBER(function_78B400); extern "C" void k3_0078B400(x32::Cpu& c) { k3a_0078B400(c); }   // K3 direct target

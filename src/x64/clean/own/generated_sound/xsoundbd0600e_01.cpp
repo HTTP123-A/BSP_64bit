@@ -86,9 +86,9 @@ void SingletonLifetime_MoveObjectAfter(SingletonLifetime* self, Object_3* object
 }
 
 x32::Rep rows[] = {
-    {0xBD0600, "auto_sound", "PointerVector_Reserve", GAME_MEMBER(PointerVector_Reserve)},
-    {0xBD0960, "auto_sound", "SingletonLifetime_Construct", GAME_MEMBER(SingletonLifetime_Construct)},
-    {0xBD0D70, "auto_sound", "SingletonLifetime_MoveObjectAfter", GAME_MEMBER(SingletonLifetime_MoveObjectAfter)},
+    {EXE_ROW(fn::other::BSP_PointerVector_Reserve), "auto_sound", "PointerVector_Reserve", GAME_MEMBER(PointerVector_Reserve)},
+    {EXE_ROW(fn::sound::SingletonLifetime_Construct), "auto_sound", "SingletonLifetime_Construct", GAME_MEMBER(SingletonLifetime_Construct)},
+    {EXE_ROW(fn::app::BSP_SingletonLifetime_MoveObjectAfter), "auto_sound", "SingletonLifetime_MoveObjectAfter", GAME_MEMBER(SingletonLifetime_MoveObjectAfter)},
 };
 extern "C" const x32::Fn k3a_00BD0600 = GAME_MEMBER(PointerVector_Reserve); extern "C" void k3_00BD0600(x32::Cpu& c) { k3a_00BD0600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD0D70 = GAME_MEMBER(SingletonLifetime_MoveObjectAfter); extern "C" void k3_00BD0D70(x32::Cpu& c) { k3a_00BD0D70(c); }   // K3 direct target

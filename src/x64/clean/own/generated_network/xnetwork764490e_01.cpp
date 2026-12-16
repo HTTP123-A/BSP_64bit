@@ -193,18 +193,18 @@ SessionMessage88* SessionMessage88_Construct(SessionMessage88* self) {
 }
 
 x32::Rep rows[] = {
-    {0x764490, "auto_network", "SessionMessage_HIGHLVLAI_SPAWNBANN_Construct", GAME_MEMBER(SessionMessage_HIGHLVLAI_SPAWNBANN_Construct)},
-    {0x764510, "auto_network", "SessionMessage_HIGHLVLAI_SPAWNBANN_IsType", GAME_MEMBER(SessionMessage_HIGHLVLAI_SPAWNBANN_IsType)},
-    {0x7645B0, "auto_network", "SessionMessage_SHIP_ERASEWRECK_Construct", GAME_MEMBER(SessionMessage_SHIP_ERASEWRECK_Construct)},
-    {0x764610, "auto_network", "SessionMessage_SHIP_ERASEWRECK_IsType", GAME_STDCALL(SessionMessage_SHIP_ERASEWRECK_IsType)},
-    {0x764670, "auto_network", "SessionMessage36_Construct", GAME_MEMBER(SessionMessage36_Construct)},
-    {0x7646E0, "auto_network", "SessionMessage36_IsType", GAME_STDCALL(SessionMessage36_IsType)},
-    {0x7647A0, "auto_network", "SessionMessage36_Write", GAME_MEMBER(SessionMessage36_Write)},
-    {0x764820, "auto_network", "SessionMessage36_Read", GAME_MEMBER(SessionMessage36_Read)},
-    {0x7648B0, "auto_network", "SessionMessage_WATERMINE_ARM_Construct", GAME_MEMBER(SessionMessage_WATERMINE_ARM_Construct)},
-    {0x764920, "auto_network", "SessionMessage_WATERMINE_ARM_IsType", GAME_STDCALL(SessionMessage_WATERMINE_ARM_IsType)},
-    {0x764960, "auto_network", "SessionMessage_CAMERA_Construct", GAME_MEMBER(SessionMessage_CAMERA_Construct)},
-    {0x764C80, "auto_network", "SessionMessage88_Construct", GAME_MEMBER(SessionMessage88_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_HIGHLVLAI_SPAWNBANN_Construct), "auto_network", "SessionMessage_HIGHLVLAI_SPAWNBANN_Construct", GAME_MEMBER(SessionMessage_HIGHLVLAI_SPAWNBANN_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_HIGHLVLAI_SPAWNBANN_IsType), "auto_network", "SessionMessage_HIGHLVLAI_SPAWNBANN_IsType", GAME_MEMBER(SessionMessage_HIGHLVLAI_SPAWNBANN_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_ERASEWRECK_Construct), "auto_network", "SessionMessage_SHIP_ERASEWRECK_Construct", GAME_MEMBER(SessionMessage_SHIP_ERASEWRECK_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_ERASEWRECK_IsType), "auto_network", "SessionMessage_SHIP_ERASEWRECK_IsType", GAME_STDCALL(SessionMessage_SHIP_ERASEWRECK_IsType)},
+    {EXE_ROW(fn::network::SessionMessage36_Construct), "auto_network", "SessionMessage36_Construct", GAME_MEMBER(SessionMessage36_Construct)},
+    {EXE_ROW(fn::network::SessionMessage36_IsType), "auto_network", "SessionMessage36_IsType", GAME_STDCALL(SessionMessage36_IsType)},
+    {EXE_ROW(fn::network::SessionMessage36_Write), "auto_network", "SessionMessage36_Write", GAME_MEMBER(SessionMessage36_Write)},
+    {EXE_ROW(fn::network::SessionMessage36_Read), "auto_network", "SessionMessage36_Read", GAME_MEMBER(SessionMessage36_Read)},
+    {EXE_ROW(fn::ocean::BSP_SessionMessage_WATERMINE_ARM_Construct), "auto_network", "SessionMessage_WATERMINE_ARM_Construct", GAME_MEMBER(SessionMessage_WATERMINE_ARM_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_WATERMINE_ARM_IsType), "auto_network", "SessionMessage_WATERMINE_ARM_IsType", GAME_STDCALL(SessionMessage_WATERMINE_ARM_IsType)},
+    {EXE_ROW(fn::camera::BSP_SessionMessage_CAMERA_Construct), "auto_network", "SessionMessage_CAMERA_Construct", GAME_MEMBER(SessionMessage_CAMERA_Construct)},
+    {EXE_ROW(fn::network::SessionMessage88_Construct), "auto_network", "SessionMessage88_Construct", GAME_MEMBER(SessionMessage88_Construct)},
 };
 extern "C" const x32::Fn k3a_00764960 = GAME_MEMBER(SessionMessage_CAMERA_Construct); extern "C" void k3_00764960(x32::Cpu& c) { k3a_00764960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007648B0 = GAME_MEMBER(SessionMessage_WATERMINE_ARM_Construct); extern "C" void k3_007648B0(x32::Cpu& c) { k3a_007648B0(c); }   // K3 direct target

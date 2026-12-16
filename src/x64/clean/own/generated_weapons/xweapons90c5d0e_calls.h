@@ -5,14 +5,14 @@
 #include "xweapons90c5d0e_types.h"
 
 namespace game::xweapons90c5d0e {
-constexpr u32 kImport_CreateDirectoryA = 0xCE227C;   // import
-constexpr u32 kImport_GetLastError = 0xCE2258;   // import
-constexpr u32 kImport_SHGetSpecialFolderPathA = 0xCE22F0;   // import
-constexpr u32 kText_Battlestations_Midway_save = 0xD18734;   // "\Battlestations-Midway\save"
+constexpr u32 kImport_CreateDirectoryA = game::exe::var::imports::createDirectory;   // import
+constexpr u32 kImport_GetLastError = game::exe::var::import::kernel32_GetLastError;   // import
+constexpr u32 kImport_SHGetSpecialFolderPathA = game::exe::var::imports::specialFolder;   // import
+constexpr u32 kText_Battlestations_Midway_save = game::exe::var::text::Battlestations_Midway_save;   // "\Battlestations-Midway\save"
 namespace exe {
-inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(0x4261A0, self, {a1, a2}); }
-inline s32 GlobalConfig_GetSingleton(Word self) { return call<s32>(0x432650, self); }
-inline float* function_90E740(Word self, Word a1) { return callVia<float*>(k3_0090E740, 0x90E740, self, {a1}); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 GlobalConfig_GetSingleton(Word self) { return callVia<s32>(k3_00432650, game::exe::fn::score::settings, self); }
+inline float* function_90E740(Word self, Word a1) { return callVia<float*>(k3_0090E740, game::exe::fn::score::ofKind, self, {a1}); }
 }
 }

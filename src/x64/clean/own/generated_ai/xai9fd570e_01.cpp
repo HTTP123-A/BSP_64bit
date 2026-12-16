@@ -35,7 +35,7 @@ s32 function_9FF4F0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 120)));
@@ -192,7 +192,7 @@ void* function_A025A0(Object_21* object, Object_21* object2, Object_22* object3)
 
 // A038C0
 void Ai_ForcedTargetWeightClear() {
-    exe::function_A01340(0xF8A734u, g_F8A738->field_4);
+    exe::function_A01340(game::exe::var::data::data_F8A734, g_F8A738->field_4);
     auto* object_29 = g_F8A738.get();
     object_29->field_4.address = addressOf(object_29);
     auto* object_292 = g_F8A738.get();
@@ -203,17 +203,17 @@ void Ai_ForcedTargetWeightClear() {
 }
 
 x32::Rep rows[] = {
-    {0x9FEC40, "auto_ai", "AiKey4_Less", GAME_STDCALL(AiKey4_Less)},
-    {0x9FF4F0, "auto_ai", "function_9FF4F0", GAME_MEMBER(function_9FF4F0)},
-    {0xA00370, "auto_ai", "function_A00370", GAME_MEMBER(function_A00370)},
-    {0xA00810, "auto_ai", "function_A00810", GAME_CDECL(function_A00810)},
-    {0xA00A00, "auto_ai", "function_A00A00", GAME_CDECL(function_A00A00)},
-    {0xA00BF0, "auto_ai", "function_A00BF0", GAME_CDECL(function_A00BF0)},
-    {0xA00F60, "auto_ai", "function_A00F60", GAME_REGISTERS(function_A00F60)},
-    {0xA01770, "auto_ai", "function_A01770", GAME_CDECL(function_A01770)},
-    {0xA01870, "auto_ai", "function_A01870", GAME_REGISTERS(function_A01870)},
-    {0xA025A0, "auto_ai", "function_A025A0", GAME_CDECL(function_A025A0)},
-    {0xA038C0, "auto_ai", "Ai_ForcedTargetWeightClear", GAME_STDCALL(Ai_ForcedTargetWeightClear)},
+    {EXE_ROW(fn::other::BSP_AiKey4_Less), "auto_ai", "AiKey4_Less", GAME_STDCALL(AiKey4_Less)},
+    {EXE_ROW(fn::AI::fn_9FF4F0), "auto_ai", "function_9FF4F0", GAME_MEMBER(function_9FF4F0)},
+    {EXE_ROW(fn::AI::fn_A00370), "auto_ai", "function_A00370", GAME_MEMBER(function_A00370)},
+    {EXE_ROW(fn::AI::fn_A00810), "auto_ai", "function_A00810", GAME_CDECL(function_A00810)},
+    {EXE_ROW(fn::AI::fn_A00A00), "auto_ai", "function_A00A00", GAME_CDECL(function_A00A00)},
+    {EXE_ROW(fn::AI::fn_A00BF0), "auto_ai", "function_A00BF0", GAME_CDECL(function_A00BF0)},
+    {EXE_ROW(fn::AI::fn_A00F60), "auto_ai", "function_A00F60", GAME_REGISTERS(function_A00F60)},
+    {EXE_ROW(fn::AI::fn_A01770), "auto_ai", "function_A01770", GAME_CDECL(function_A01770)},
+    {EXE_ROW(fn::AI::fn_A01870), "auto_ai", "function_A01870", GAME_REGISTERS(function_A01870)},
+    {EXE_ROW(fn::AI::fn_A025A0), "auto_ai", "function_A025A0", GAME_CDECL(function_A025A0)},
+    {EXE_ROW(fn::ai::BSP_Ai_ForcedTargetWeightClear), "auto_ai", "Ai_ForcedTargetWeightClear", GAME_STDCALL(Ai_ForcedTargetWeightClear)},
 };
 extern "C" const x32::Fn k3a_009FF4F0 = GAME_MEMBER(function_9FF4F0); extern "C" void k3_009FF4F0(x32::Cpu& c) { k3a_009FF4F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A01770 = GAME_CDECL(function_A01770); extern "C" void k3_00A01770(x32::Cpu& c) { k3a_00A01770(c); }   // K3 direct target

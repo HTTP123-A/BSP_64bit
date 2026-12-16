@@ -54,9 +54,9 @@ void BombClass_DestructBody(BombClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6E9B70, "auto_weapons", "BulletClassCache_Get", GAME_STDCALL(BulletClassCache_Get)},
-    {0x6EA1A0, "auto_weapons", "BulletClassCache_Clear", GAME_MEMBER(BulletClassCache_Clear)},
-    {0x6EA2C0, "auto_weapons", "BombClass_DestructBody", GAME_MEMBER(BombClass_DestructBody)},
+    {EXE_ROW(fn::shotClass::cache), "auto_weapons", "BulletClassCache_Get", GAME_STDCALL(BulletClassCache_Get)},
+    {EXE_ROW(fn::weapons::BSP_BulletClassCache_Clear), "auto_weapons", "BulletClassCache_Clear", GAME_MEMBER(BulletClassCache_Clear)},
+    {EXE_ROW(fn::weapons::BSP_BombClass_DestructBody), "auto_weapons", "BombClass_DestructBody", GAME_MEMBER(BombClass_DestructBody)},
 };
 extern "C" const x32::Fn k3a_006E9B70 = GAME_STDCALL(BulletClassCache_Get); extern "C" void k3_006E9B70(x32::Cpu& c) { k3a_006E9B70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006EA2C0 = GAME_MEMBER(BombClass_DestructBody); extern "C" void k3_006EA2C0(x32::Cpu& c) { k3a_006EA2C0(c); }   // K3 direct target

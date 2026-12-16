@@ -6,6 +6,6 @@
 namespace game::xsharedce0fe0_lc4 {
 
 namespace exe {
-inline s32 CloudRenderModelPool_Destroy(Word self) { return call<s32>(0xBC4FB0, self); }
+inline s32 CloudRenderModelPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_CloudRenderModelPool_Destroy, self); }
 }
 }

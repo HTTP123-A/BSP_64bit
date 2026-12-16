@@ -125,18 +125,18 @@ void SessionMessage_VOICECHANGE_Write(SessionMessage* self, BitCursor* bitCursor
 }
 
 x32::Rep rows[] = {
-    {0x75F6F0, "auto_network", "SessionMessage38_IsType", GAME_STDCALL(SessionMessage38_IsType)},
-    {0x75F700, "auto_network", "SessionMessage38_Write", GAME_MEMBER(SessionMessage38_Write)},
-    {0x75F730, "auto_network", "SessionMessage38_Read", GAME_MEMBER(SessionMessage38_Read)},
-    {0x75F780, "auto_network", "SessionMessage39_Construct", GAME_MEMBER(SessionMessage39_Construct)},
-    {0x75F800, "auto_network", "SessionMessage39_IsType", GAME_STDCALL(SessionMessage39_IsType)},
-    {0x75F890, "auto_network", "SessionMessage40_Construct", GAME_MEMBER(SessionMessage40_Construct)},
-    {0x75F910, "auto_network", "SessionMessage40_IsType", GAME_STDCALL(SessionMessage40_IsType)},
-    {0x75F920, "auto_network", "SessionMessage40_Write", GAME_MEMBER(SessionMessage40_Write)},
-    {0x75F970, "auto_network", "SessionMessage40_Read", GAME_MEMBER(SessionMessage40_Read)},
-    {0x75F9D0, "auto_network", "SessionMessage_VOICECHANGE_Construct", GAME_MEMBER(SessionMessage_VOICECHANGE_Construct)},
-    {0x75FA50, "auto_network", "SessionMessage_VOICECHANGE_IsType", GAME_STDCALL(SessionMessage_VOICECHANGE_IsType)},
-    {0x75FA60, "auto_network", "SessionMessage_VOICECHANGE_Write", GAME_MEMBER(SessionMessage_VOICECHANGE_Write)},
+    {EXE_ROW(fn::network::SessionMessage38_IsType), "auto_network", "SessionMessage38_IsType", GAME_STDCALL(SessionMessage38_IsType)},
+    {EXE_ROW(fn::network::SessionMessage38_Write), "auto_network", "SessionMessage38_Write", GAME_MEMBER(SessionMessage38_Write)},
+    {EXE_ROW(fn::network::SessionMessage38_Read), "auto_network", "SessionMessage38_Read", GAME_MEMBER(SessionMessage38_Read)},
+    {EXE_ROW(fn::network::SessionMessage39_Construct), "auto_network", "SessionMessage39_Construct", GAME_MEMBER(SessionMessage39_Construct)},
+    {EXE_ROW(fn::network::SessionMessage39_IsType), "auto_network", "SessionMessage39_IsType", GAME_STDCALL(SessionMessage39_IsType)},
+    {EXE_ROW(fn::network::SessionMessage40_Construct), "auto_network", "SessionMessage40_Construct", GAME_MEMBER(SessionMessage40_Construct)},
+    {EXE_ROW(fn::network::SessionMessage40_IsType), "auto_network", "SessionMessage40_IsType", GAME_STDCALL(SessionMessage40_IsType)},
+    {EXE_ROW(fn::network::SessionMessage40_Write), "auto_network", "SessionMessage40_Write", GAME_MEMBER(SessionMessage40_Write)},
+    {EXE_ROW(fn::network::SessionMessage40_Read), "auto_network", "SessionMessage40_Read", GAME_MEMBER(SessionMessage40_Read)},
+    {EXE_ROW(fn::network::SessionMessage_VOICECHANGE_Construct), "auto_network", "SessionMessage_VOICECHANGE_Construct", GAME_MEMBER(SessionMessage_VOICECHANGE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VOICECHANGE_IsType), "auto_network", "SessionMessage_VOICECHANGE_IsType", GAME_STDCALL(SessionMessage_VOICECHANGE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_VOICECHANGE_Write), "auto_network", "SessionMessage_VOICECHANGE_Write", GAME_MEMBER(SessionMessage_VOICECHANGE_Write)},
 };
 const bool installed = install(rows);
 }  // namespace

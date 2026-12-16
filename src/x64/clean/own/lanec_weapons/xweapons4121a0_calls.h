@@ -5,96 +5,96 @@
 #include "xweapons4121a0_types.h"
 
 namespace game::xweapons4121a0 {
-inline s32& g_E13078 = global<s32>(0xE13078);
-inline Ref<Foliage>& g_F8C210 = global<Ref<Foliage>>(0xF8C210);
-inline Ref<FoliageGroupManager>& g_F8C274 = global<Ref<FoliageGroupManager>>(0xF8C274);
-inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(0xF8D394);
-inline Ref<RenderService>& g_F8D39C = global<Ref<RenderService>>(0xF8D39C);
-inline float& g_108FC30 = global<float>(0x108FC30);
-inline float& g_108FC34 = global<float>(0x108FC34);
-inline float& g_108FC38 = global<float>(0x108FC38);
-inline float& g_108FC3C = global<float>(0x108FC3C);
-inline float& g_108FC40 = global<float>(0x108FC40);
-inline float& g_108FC44 = global<float>(0x108FC44);
-inline float& g_108FC48 = global<float>(0x108FC48);
-inline float& g_108FC4C = global<float>(0x108FC4C);
-inline float& g_108FC50 = global<float>(0x108FC50);
-inline float& g_108FC54 = global<float>(0x108FC54);
-inline float& g_108FC58 = global<float>(0x108FC58);
-inline float& g_108FC5C = global<float>(0x108FC5C);
-inline float& g_108FC60 = global<float>(0x108FC60);
-inline float& g_108FC64 = global<float>(0x108FC64);
-inline float& g_108FC68 = global<float>(0x108FC68);
-inline float& g_108FC6C = global<float>(0x108FC6C);
-inline Ref<ParticleClock>& g_1090AB0 = global<Ref<ParticleClock>>(0x1090AB0);
+inline s32& g_E13078 = global<s32>(game::exe::var::data::data_E13078);
+inline Ref<Foliage>& g_F8C210 = global<Ref<Foliage>>(game::exe::var::hotScene::detailOptions);
+inline Ref<FoliageGroupManager>& g_F8C274 = global<Ref<FoliageGroupManager>>(game::exe::var::effects::particleWorld);
+inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(game::exe::var::mission::renderer);
+inline Ref<RenderService>& g_F8D39C = global<Ref<RenderService>>(game::exe::var::ship::updateSubmarine);
+inline float& g_108FC30 = global<float>(game::exe::var::data::data_108FC30);
+inline float& g_108FC34 = global<float>(game::exe::var::data::data_108FC34);
+inline float& g_108FC38 = global<float>(game::exe::var::data::data_108FC38);
+inline float& g_108FC3C = global<float>(game::exe::var::data::data_108FC3C);
+inline float& g_108FC40 = global<float>(game::exe::var::data::data_108FC40);
+inline float& g_108FC44 = global<float>(game::exe::var::data::data_108FC44);
+inline float& g_108FC48 = global<float>(game::exe::var::data::data_108FC48);
+inline float& g_108FC4C = global<float>(game::exe::var::data::data_108FC4C);
+inline float& g_108FC50 = global<float>(game::exe::var::data::data_108FC50);
+inline float& g_108FC54 = global<float>(game::exe::var::data::data_108FC54);
+inline float& g_108FC58 = global<float>(game::exe::var::data::data_108FC58);
+inline float& g_108FC5C = global<float>(game::exe::var::data::data_108FC5C);
+inline float& g_108FC60 = global<float>(game::exe::var::data::data_108FC60);
+inline float& g_108FC64 = global<float>(game::exe::var::data::data_108FC64);
+inline float& g_108FC68 = global<float>(game::exe::var::data::data_108FC68);
+inline float& g_108FC6C = global<float>(game::exe::var::data::data_108FC6C);
+inline Ref<ParticleClock>& g_1090AB0 = global<Ref<ParticleClock>>(game::exe::var::timer);
 namespace exe {
-inline s32 node_bounds(Word self, Word a1, Word a2) { return callVia<s32>(k3_0098A710, 0x98A710, self, {a1, a2}); }
-inline bool ShipAi_SnapThrottleToProfile(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<bool>(0x9D6B40, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline Object_36* ShipAi_ObstacleNodePassCorner(Word self, Word a1, Word a2, Word a3) { return call<Object_36*>(0x9D7AF0, self, {a1, a2, a3}); }
-inline s32 ShipAi_ObstacleNodeSupportPoint(Word self, Word a1, Word a2) { return callVia<s32>(k3_009D8860, 0x9D8860, self, {a1, a2}); }
-inline float ShipAi_NeighbourClosingSpeed(Word self, Word a1, Word a2) { return callFloatVia(k3_009D8B90, 0x9D8B90, self, {a1, a2}); }
-inline float ShipAi_RudderFromHeadingError(Word self, Word a1) { return callFloatVia(k3_009DA250, 0x9DA250, self, {a1}); }
-inline float UnitBot_ComputeThrottleCeiling(Word self, Word a1, Word a2, Word a3) { return callFloatVia(k3_009EC7C0, 0x9EC7C0, self, {a1, a2, a3}); }
-inline s32 Bot_SubControllerForCommand(Word self, Word a1) { return callVia<s32>(k3_009F3D00, 0x9F3D00, self, {a1}); }
-inline float Foliage_GetScalar08(Word self) { return callFloat(0xAD5700, self); }
-inline u8 Foliage_GetByte11(Word self) { return callVia<u8>(k3_00AD5740, 0xAD5740, self); }
-inline float FoliageGroupManager_GetShaderTime(Word self) { return callFloat(0xAF0460, self); }
-inline Object_46* RenderService_GetRegion84(Word self) { return callVia<Object_46*>(k3_00B0CF30, 0xB0CF30, self); }
-inline u32 RenderService_GetSystemMatrix1D8(Word self) { return callVia<u32>(k3_00B0D100, 0xB0D100, self); }
-inline s32 D3D9Renderer_SetVertexShaderConstantsF(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB21820, self, {a1, a2, a3}); }
-inline s32 D3D9Renderer_SetPixelShaderConstantsF(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB218C0, self, {a1, a2, a3}); }
-inline s32 ShaderConstants_WriteTransposedMatrix(Word self, Word a1) { return call<s32>(0xB404A0, self, {a1}); }
-inline s32 Transform_InvalidateValidDescendants(Word self) { return call<s32>(0xB6DA30, self); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(0xB6DB70, self); }
-inline s32 Transform_DeriveLocalFromWorld(Word self) { return call<s32>(0xB6E7E0, self); }
-inline u32 Camera_GetViewMatrix(Word self) { return call<u32>(0xB6FCB0, self); }
-inline u32 Camera_GetProjectionMatrix(Word self) { return callVia<u32>(k3_00B6FCF0, 0xB6FCF0, self); }
-inline Object_61* Camera_GetContextDepthScale43C(Word self) { return callVia<Object_61*>(k3_00B6FEB0, 0xB6FEB0, self); }
-inline u32 Camera_GetViewProjectionMatrix(Word self) { return callVia<u32>(k3_00B70490, 0xB70490, self); }
-inline u32 Camera_GetInverseViewProjection(Word self) { return call<u32>(0xB70510, self); }
-inline Vec3* Camera_GetProjectedYAxis(Word self) { return call<Vec3*>(0xB70EA0, self); }
-inline Vec3* Camera_GetProjectedXAxis(Word self) { return call<Vec3*>(0xB70FE0, self); }
-inline Object_51* Scene_GetLightingOwner(Word self) { return call<Object_51*>(0xB72110, self); }
-inline Object_56* LightEnvironment_GetAmbientColor(Word self) { return callVia<Object_56*>(k3_00B7AA20, 0xB7AA20, self); }
-inline Object_54* LightEnvironment_GetMode3AmbientColor(Word self) { return call<Object_54*>(0xB7AA30, self); }
-inline Object_57* LightEnvironment_GetAmbientCubeFace(Word self, Word a1) { return callVia<Object_57*>(k3_00B7AA40, 0xB7AA40, self, {a1}); }
-inline Object_58* Light_GetShadowMapOwner(Word self) { return call<Object_58*>(0xB7AAB0, self); }
-inline Object_50* AmbientLight_GetColor(Word self) { return call<Object_50*>(0xB84C60, self); }
-inline Object_48* FogOwner_GetUnderwaterColor(Word self) { return call<Object_48*>(0xB84C90, self); }
-inline float FogOwner_LoadScalar68_X87(Word self) { return callFloatVia(k3_00B84CA0, 0xB84CA0, self); }
-inline float FogOwner_LoadScalar6C_X87(Word self) { return callFloatVia(k3_00B84CB0, 0xB84CB0, self); }
-inline float FogOwner_LoadScalar70_X87(Word self) { return callFloatVia(k3_00B84CC0, 0xB84CC0, self); }
-inline float FogOwner_LoadScalar74_X87(Word self) { return callFloatVia(k3_00B84CD0, 0xB84CD0, self); }
-inline float FogOwner_LoadScalar78_X87(Word self) { return callFloatVia(k3_00B84CE0, 0xB84CE0, self); }
-inline float FogOwner_LoadScalar7C_X87(Word self) { return callFloat(0xB84CF0, self); }
-inline float FogOwner_LoadScalar80_X87(Word self) { return callFloat(0xB84DA0, self); }
-inline float FogOwner_LoadScalar84_X87(Word self) { return callFloat(0xB84DB0, self); }
-inline float FogOwner_LoadScalar88_X87(Word self) { return callFloatVia(k3_00B84E20, 0xB84E20, self); }
-inline float FogOwner_LoadScalar8C_X87(Word self) { return callFloatVia(k3_00B84E30, 0xB84E30, self); }
-inline float FogOwner_LoadScalar90_X87(Word self) { return callFloatVia(k3_00B84E40, 0xB84E40, self); }
-inline Object_49* FogOwner_GetDirectionalColor(Word self, Word a1) { return call<Object_49*>(0xB84FD0, self, {a1}); }
-inline s32 function_C31F20(Word self, Word a1) { return callVia<s32>(k3_00C31F20, 0xC31F20, self, {a1}); }
-inline Object_19* Object_FieldAt8Accessor(Word self) { return call<Object_19*>(0xC32000, self); }
-inline s32 Dyn_Body_SetAngularVelocity(Word self, Word a1) { return callVia<s32>(k3_00C37E20, 0xC37E20, self, {a1}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
-inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415550, self, edx_); }
-inline s32 Math_ClampInPlace(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00415690, 0x415690, self, edx_, {a1}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
-inline float Vector3f_Length(Word self) { return callFloat(0x419440, self); }
-inline s32 Math_StepTowards(Word self, Word a1, Word a2) { return call<s32>(0x42AC60, self, {a1, a2}); }
-inline float Geometry_AsinClamped(Word a1) { return callFloat(0x42CF10, 0, {a1}); }
-inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(0x438AA0, 0, {a1, a2}); }
-inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(0x438B10, 0, {a1, a2}); }
-inline s32 STL_BitIterator_Advance(Word self, Word a1) { return call<s32>(0x48D3B0, self, {a1}); }
-inline Object_44* ParticleClock_GetSingleton(Word self) { return call<Object_44*>(0x4DE4B0, self); }
-inline Object_3* CommandTarget_ResolveObject(Word self) { return callVia<Object_3*>(k3_00521EA0, 0x521EA0, self); }
-inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, 0x71BE40, self); }
-inline s32 UnitOrderRing_SetWriteSlotParamA(Word self, Word a1) { return callVia<s32>(k3_0080E170, 0x80E170, self, {a1}); }
-inline s32 UnitOrderRing_SetWriteSlotParamB(Word self, Word a1) { return callVia<s32>(k3_0080E190, 0x80E190, self, {a1}); }
-inline float UnitInstance_ComputeYawRateFromRudder(Word self, Word a1) { return callFloat(0x811890, self, {a1}); }
-inline float UnitInstance_ApplyPropellerTurnAssist(Word self, Word a1) { return callFloatVia(k3_00825DE0, 0x825DE0, self, {a1}); }
-inline float ShipClass_ComputeRudderCurveDenominator(Word a1) { return callFloat(0x82E890, 0, {a1}); }
-inline float torpedo_bot_attack_range(Word self, Word a1, Word a2) { return callFloatVia(k3_00901BA0, 0x901BA0, self, {a1, a2}); }
-inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloat(0x92D730, self); }
+inline s32 node_bounds(Word self, Word a1, Word a2) { return callVia<s32>(k3_0098A710, game::exe::fn::other::node_bounds_0098a710, self, {a1, a2}); }
+inline bool ShipAi_SnapThrottleToProfile(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<bool>(game::exe::fn::planes::BSP_ShipAi_SnapThrottleToProfile, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline Object_36* ShipAi_ObstacleNodePassCorner(Word self, Word a1, Word a2, Word a3) { return call<Object_36*>(game::exe::fn::ships::BSP_ShipAi_ObstacleNodePassCorner, self, {a1, a2, a3}); }
+inline s32 ShipAi_ObstacleNodeSupportPoint(Word self, Word a1, Word a2) { return callVia<s32>(k3_009D8860, game::exe::fn::ships::BSP_ShipAi_ObstacleNodeSupportPoint, self, {a1, a2}); }
+inline float ShipAi_NeighbourClosingSpeed(Word self, Word a1, Word a2) { return callFloatVia(k3_009D8B90, game::exe::fn::ships::BSP_ShipAi_NeighbourClosingSpeed, self, {a1, a2}); }
+inline float ShipAi_RudderFromHeadingError(Word self, Word a1) { return callFloatVia(k3_009DA250, game::exe::fn::ships::BSP_ShipAi_RudderFromHeadingError, self, {a1}); }
+inline float UnitBot_ComputeThrottleCeiling(Word self, Word a1, Word a2, Word a3) { return callFloatVia(k3_009EC7C0, game::exe::fn::planes::BSP_UnitBot_ComputeThrottleCeiling, self, {a1, a2, a3}); }
+inline s32 Bot_SubControllerForCommand(Word self, Word a1) { return callVia<s32>(k3_009F3D00, game::exe::fn::ai::BSP_Bot_SubControllerForCommand, self, {a1}); }
+inline float Foliage_GetScalar08(Word self) { return callFloat(game::exe::fn::ocean::BSP_Foliage_GetScalar08, self); }
+inline u8 Foliage_GetByte11(Word self) { return callVia<u8>(k3_00AD5740, game::exe::fn::ocean::BSP_Foliage_GetByte11, self); }
+inline float FoliageGroupManager_GetShaderTime(Word self) { return callFloat(game::exe::fn::render::BSP_FoliageGroupManager_GetShaderTime, self); }
+inline Object_46* RenderService_GetRegion84(Word self) { return callVia<Object_46*>(k3_00B0CF30, game::exe::fn::render::BSP_RenderService_GetRegion84, self); }
+inline u32 RenderService_GetSystemMatrix1D8(Word self) { return callVia<u32>(k3_00B0D100, game::exe::fn::render::BSP_RenderService_GetSystemMatrix1D8, self); }
+inline s32 D3D9Renderer_SetVertexShaderConstantsF(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::render::BSP_D3D9Renderer_SetVertexShaderConstantsF, self, {a1, a2, a3}); }
+inline s32 D3D9Renderer_SetPixelShaderConstantsF(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::render::BSP_D3D9Renderer_SetPixelShaderConstantsF, self, {a1, a2, a3}); }
+inline s32 ShaderConstants_WriteTransposedMatrix(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_ShaderConstants_WriteTransposedMatrix, self, {a1}); }
+inline s32 Transform_InvalidateValidDescendants(Word self) { return call<s32>(game::exe::fn::scene::forgetWorldPlace, self); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 Transform_DeriveLocalFromWorld(Word self) { return call<s32>(game::exe::fn::other::BSP_Transform_DeriveLocalFromWorld, self); }
+inline u32 Camera_GetViewMatrix(Word self) { return call<u32>(game::exe::fn::cameraInput::viewOfCamera, self); }
+inline u32 Camera_GetProjectionMatrix(Word self) { return callVia<u32>(k3_00B6FCF0, game::exe::fn::render::projection, self); }
+inline Object_61* Camera_GetContextDepthScale43C(Word self) { return callVia<Object_61*>(k3_00B6FEB0, game::exe::fn::camera::BSP_Camera_GetContextDepthScale43C, self); }
+inline u32 Camera_GetViewProjectionMatrix(Word self) { return callVia<u32>(k3_00B70490, game::exe::fn::planes::viewOfCamera, self); }
+inline u32 Camera_GetInverseViewProjection(Word self) { return call<u32>(game::exe::fn::camera::BSP_Camera_GetInverseViewProjection, self); }
+inline Vec3* Camera_GetProjectedYAxis(Word self) { return call<Vec3*>(game::exe::fn::render::up, self); }
+inline Vec3* Camera_GetProjectedXAxis(Word self) { return call<Vec3*>(game::exe::fn::effects::rightOfCamera, self); }
+inline Object_51* Scene_GetLightingOwner(Word self) { return call<Object_51*>(game::exe::fn::render::BSP_Scene_GetLightingOwner, self); }
+inline Object_56* LightEnvironment_GetAmbientColor(Word self) { return callVia<Object_56*>(k3_00B7AA20, game::exe::fn::render::BSP_LightEnvironment_GetAmbientColor, self); }
+inline Object_54* LightEnvironment_GetMode3AmbientColor(Word self) { return callVia<Object_54*>(k3_00B7AA30, game::exe::fn::render::BSP_LightEnvironment_GetMode3AmbientColor, self); }
+inline Object_57* LightEnvironment_GetAmbientCubeFace(Word self, Word a1) { return callVia<Object_57*>(k3_00B7AA40, game::exe::fn::render::BSP_LightEnvironment_GetAmbientCubeFace, self, {a1}); }
+inline Object_58* Light_GetShadowMapOwner(Word self) { return call<Object_58*>(game::exe::fn::render::BSP_Light_GetShadowMapOwner, self); }
+inline Object_50* AmbientLight_GetColor(Word self) { return callVia<Object_50*>(k3_00B84C60, game::exe::fn::render::BSP_AmbientLight_GetColor, self); }
+inline Object_48* FogOwner_GetUnderwaterColor(Word self) { return callVia<Object_48*>(k3_00B84C90, game::exe::fn::render::BSP_FogOwner_GetUnderwaterColor, self); }
+inline float FogOwner_LoadScalar68_X87(Word self) { return callFloatVia(k3_00B84CA0, game::exe::fn::render::BSP_FogOwner_LoadScalar68_X87, self); }
+inline float FogOwner_LoadScalar6C_X87(Word self) { return callFloatVia(k3_00B84CB0, game::exe::fn::render::BSP_FogOwner_LoadScalar6C_X87, self); }
+inline float FogOwner_LoadScalar70_X87(Word self) { return callFloatVia(k3_00B84CC0, game::exe::fn::render::BSP_FogOwner_LoadScalar70_X87, self); }
+inline float FogOwner_LoadScalar74_X87(Word self) { return callFloatVia(k3_00B84CD0, game::exe::fn::render::BSP_FogOwner_LoadScalar74_X87, self); }
+inline float FogOwner_LoadScalar78_X87(Word self) { return callFloatVia(k3_00B84CE0, game::exe::fn::render::BSP_FogOwner_LoadScalar78_X87, self); }
+inline float FogOwner_LoadScalar7C_X87(Word self) { return callFloat(game::exe::fn::render::BSP_FogOwner_LoadScalar7C_X87, self); }
+inline float FogOwner_LoadScalar80_X87(Word self) { return callFloat(game::exe::fn::render::BSP_FogOwner_LoadScalar80_X87, self); }
+inline float FogOwner_LoadScalar84_X87(Word self) { return callFloatVia(k3_00B84DB0, game::exe::fn::render::BSP_FogOwner_LoadScalar84_X87, self); }
+inline float FogOwner_LoadScalar88_X87(Word self) { return callFloatVia(k3_00B84E20, game::exe::fn::render::BSP_FogOwner_LoadScalar88_X87, self); }
+inline float FogOwner_LoadScalar8C_X87(Word self) { return callFloatVia(k3_00B84E30, game::exe::fn::render::BSP_FogOwner_LoadScalar8C_X87, self); }
+inline float FogOwner_LoadScalar90_X87(Word self) { return callFloatVia(k3_00B84E40, game::exe::fn::render::BSP_FogOwner_LoadScalar90_X87, self); }
+inline Object_49* FogOwner_GetDirectionalColor(Word self, Word a1) { return call<Object_49*>(game::exe::fn::render::BSP_FogOwner_GetDirectionalColor, self, {a1}); }
+inline s32 function_C31F20(Word self, Word a1) { return callVia<s32>(k3_00C31F20, game::exe::fn::ships::fn_C31F20, self, {a1}); }
+inline Object_19* Object_FieldAt8Accessor(Word self) { return call<Object_19*>(game::exe::fn::object::fieldAt8Accessor, self); }
+inline s32 Dyn_Body_SetAngularVelocity(Word self, Word a1) { return callVia<s32>(k3_00C37E20, game::exe::fn::physics::setSpin, self, {a1}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
+inline s32 Math_ClampInPlace(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00415690, game::exe::fn::other::BSP_Math_ClampInPlace, self, edx_, {a1}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline float Vector3f_Length(Word self) { return callFloat(game::exe::fn::other::BSP_Vector3f_Length, self); }
+inline s32 Math_StepTowards(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::math::stepTowards, self, {a1, a2}); }
+inline float Geometry_AsinClamped(Word a1) { return callFloat(game::exe::fn::other::BSP_Geometry_AsinClamped, 0, {a1}); }
+inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::turnBetween, 0, {a1, a2}); }
+inline s32 STL_BitIterator_Advance(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {a1}); }
+inline Object_44* ParticleClock_GetSingleton(Word self) { return call<Object_44*>(game::exe::fn::render::clock, self); }
+inline Object_3* CommandTarget_ResolveObject(Word self) { return callVia<Object_3*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
+inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
+inline s32 UnitOrderRing_SetWriteSlotParamA(Word self, Word a1) { return callVia<s32>(k3_0080E170, game::exe::fn::other::BSP_UnitOrderRing_SetWriteSlotParamA, self, {a1}); }
+inline s32 UnitOrderRing_SetWriteSlotParamB(Word self, Word a1) { return callVia<s32>(k3_0080E190, game::exe::fn::other::BSP_UnitOrderRing_SetWriteSlotParamB, self, {a1}); }
+inline float UnitInstance_ComputeYawRateFromRudder(Word self, Word a1) { return callFloat(game::exe::fn::ship::yawRateNow, self, {a1}); }
+inline float UnitInstance_ApplyPropellerTurnAssist(Word self, Word a1) { return callFloatVia(k3_00825DE0, game::exe::fn::other::BSP_UnitInstance_ApplyPropellerTurnAssist, self, {a1}); }
+inline float ShipClass_ComputeRudderCurveDenominator(Word a1) { return callFloat(game::exe::fn::ships::BSP_ShipClass_ComputeRudderCurveDenominator, 0, {a1}); }
+inline float torpedo_bot_attack_range(Word self, Word a1, Word a2) { return callFloatVia(k3_00901BA0, game::exe::fn::torpedo::botAttackRange, self, {a1, a2}); }
+inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloat(game::exe::fn::body::axisSpeed, self); }
 }
 }

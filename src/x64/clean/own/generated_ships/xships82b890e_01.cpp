@@ -16,7 +16,7 @@ void function_82B890() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -31,13 +31,13 @@ void function_82B900() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x82B890, "auto_ships", "function_82B890", GAME_STDCALL(function_82B890)},
-    {0x82B900, "auto_ships", "function_82B900", GAME_STDCALL(function_82B900)},
+    {EXE_ROW(fn::ships::fn_82B890), "auto_ships", "function_82B890", GAME_STDCALL(function_82B890)},
+    {EXE_ROW(fn::ships::fn_82B900), "auto_ships", "function_82B900", GAME_STDCALL(function_82B900)},
 };
 extern "C" const x32::Fn k3a_0082B890 = GAME_STDCALL(function_82B890); extern "C" void k3_0082B890(x32::Cpu& c) { k3a_0082B890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082B900 = GAME_STDCALL(function_82B900); extern "C" void k3_0082B900(x32::Cpu& c) { k3a_0082B900(c); }   // K3 direct target

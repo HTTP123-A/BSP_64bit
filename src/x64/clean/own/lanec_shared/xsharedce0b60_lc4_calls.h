@@ -6,6 +6,6 @@
 namespace game::xsharedce0b60_lc4 {
 
 namespace exe {
-inline s32 BushGroupModelPool_Destroy(Word self) { return call<s32>(0xAE12F0, self); }
+inline s32 BushGroupModelPool_Destroy(Word self) { return call<s32>(game::exe::fn::models::BSP_BushGroupModelPool_Destroy, self); }
 }
 }

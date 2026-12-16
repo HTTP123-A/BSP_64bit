@@ -5,15 +5,15 @@
 #include "xmission5942a0e_types.h"
 
 namespace game::xmission5942a0e {
-inline Ref<Object_7>& g_E188A8 = global<Ref<Object_7>>(0xE188A8);
+inline Ref<Object_7>& g_E188A8 = global<Ref<Object_7>>(game::exe::var::theGame);
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x432050, self, edx_, {a1, a2}); }
-inline s32 StringVector_Assign(Word self, Word a1) { return callVia<s32>(k3_00506C80, 0x506C80, self, {a1}); }
-inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return call<s32>(0x557BC0, self, {a1}); }
-inline s32 MissionScoreRecord_Destruct(Word self) { return callVia<s32>(k3_00593570, 0x593570, self); }
-inline s32 MissionScoreRecord_Assign(Word self, Word a1) { return call<s32>(0x593CA0, self, {a1}); }
-inline s32 function_5C4A40(Word self, Word a1) { return call<s32>(0x5C4A40, self, {a1}); }
-inline u8 MissionProgress_IsCompleted(Word self, Word a1) { return callVia<u8>(k3_0090C560, 0x90C560, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00432050, game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, self, edx_, {a1, a2}); }
+inline s32 StringVector_Assign(Word self, Word a1) { return callVia<s32>(k3_00506C80, game::exe::fn::other::BSP_StringVector_Assign, self, {a1}); }
+inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00557BC0, game::exe::fn::other::STL_CheckedNativeStringVector_CopyConstruct_0055, self, {a1}); }
+inline s32 MissionScoreRecord_Destruct(Word self) { return callVia<s32>(k3_00593570, game::exe::fn::script::BSP_MissionScoreRecord_Destruct, self); }
+inline s32 MissionScoreRecord_Assign(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_Assign, self, {a1}); }
+inline s32 function_5C4A40(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_5C4A40, self, {a1}); }
+inline u8 MissionProgress_IsCompleted(Word self, Word a1) { return callVia<u8>(k3_0090C560, game::exe::fn::script::BSP_MissionProgress_IsCompleted, self, {a1}); }
 }
 }

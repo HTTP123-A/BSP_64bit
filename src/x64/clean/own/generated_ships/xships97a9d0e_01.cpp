@@ -123,12 +123,12 @@ void ShipLandedSubscription_Destruct(ShipLandedSubscription* self) {
 }
 
 x32::Rep rows[] = {
-    {0x97A9D0, "auto_ships", "LeakSubscription_Construct", GAME_MEMBER(LeakSubscription_Construct)},
-    {0x97AA50, "auto_ships", "LeakSubscription_Destruct", GAME_MEMBER(LeakSubscription_Destruct)},
-    {0x97AC10, "auto_ships", "RepairSubscription_Construct", GAME_MEMBER(RepairSubscription_Construct)},
-    {0x97ACC0, "auto_ships", "RepairSubscription_Destruct", GAME_MEMBER(RepairSubscription_Destruct)},
-    {0x97B230, "auto_ships", "ShipLandedSubscription_Construct", GAME_MEMBER(ShipLandedSubscription_Construct)},
-    {0x97B2B0, "auto_ships", "ShipLandedSubscription_Destruct", GAME_MEMBER(ShipLandedSubscription_Destruct)},
+    {EXE_ROW(fn::ships::LeakSubscription_Construct), "auto_ships", "LeakSubscription_Construct", GAME_MEMBER(LeakSubscription_Construct)},
+    {EXE_ROW(fn::ships::LeakSubscription_Destruct), "auto_ships", "LeakSubscription_Destruct", GAME_MEMBER(LeakSubscription_Destruct)},
+    {EXE_ROW(fn::ships::RepairSubscription_Construct), "auto_ships", "RepairSubscription_Construct", GAME_MEMBER(RepairSubscription_Construct)},
+    {EXE_ROW(fn::ships::RepairSubscription_Destruct), "auto_ships", "RepairSubscription_Destruct", GAME_MEMBER(RepairSubscription_Destruct)},
+    {EXE_ROW(fn::ships::ShipLandedSubscription_Construct), "auto_ships", "ShipLandedSubscription_Construct", GAME_MEMBER(ShipLandedSubscription_Construct)},
+    {EXE_ROW(fn::ships::ShipLandedSubscription_Destruct), "auto_ships", "ShipLandedSubscription_Destruct", GAME_MEMBER(ShipLandedSubscription_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

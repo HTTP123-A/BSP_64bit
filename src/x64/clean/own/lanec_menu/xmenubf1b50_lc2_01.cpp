@@ -117,7 +117,7 @@ String* ErrorReporter_ComposeMessage(ErrorReporter* self, String* out, Object_4*
         exe::NativeString_Resize(&string2, 1, 1);
         auto* characters5 = string2.characters.get();
         const s32 length7 = string2.length;
-        if (characters5) std::memcpy(characters5, pointer<void>(0xCE3A70u), u32(length7 + 1));
+        if (characters5) std::memcpy(characters5, pointer<void>(game::exe::var::strings::dot), u32(length7 + 1));
         if (length7 != 0) {
             const s32 length8 = out->length;
             exe::NativeString_Resize(out, length7 + length8, 1);
@@ -137,7 +137,7 @@ String* ErrorReporter_ComposeMessage(ErrorReporter* self, String* out, Object_4*
 }
 
 x32::Rep rows[] = {
-    {0xBF1B50, "lanec_menu", "ErrorReporter_ComposeMessage", GAME_MEMBER(ErrorReporter_ComposeMessage)},
+    {EXE_ROW(fn::other::BSP_ErrorReporter_ComposeMessage), "lanec_menu", "ErrorReporter_ComposeMessage", GAME_MEMBER(ErrorReporter_ComposeMessage)},
 };
 const bool installed = install(rows);
 }  // namespace

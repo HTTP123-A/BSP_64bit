@@ -20,8 +20,8 @@ float3 wkSeed(int i, float2 p) {
     [branch] if (u < 1.2 * L && av < 2.5 * B + 0.4 * L) {
         float bu = (u + 0.01 * L) / (0.04 * L + 0.25 * B), bv = v / (0.6 * B);
         thick = sb * exp(-bu * bu - bv * bv);                                                              // bow cushion
-        float dr = av - (0.15 * B + 0.30 * u), wq = 0.35 * wr;
-        thick = max(thick, sb * 0.9 * exp(-(dr * dr) / (wq * wq)) * exp(-max(u, 0.0) / (0.22 * L)) * smoothstep(-0.02 * L, 0.02 * L, u));   // ridge
+        float dr = av - (0.15 * B + wkRidgeS(i) * u), wq = 0.35 * wr;   // v6: spread and length per hull (wake_s2.hlsli)
+        thick = max(thick, sb * 0.9 * exp(-(dr * dr) / (wq * wq)) * exp(-max(u, 0.0) / (0.9 * wkRidgeL(i))) * smoothstep(-0.02 * L, 0.02 * L, u));   // ridge
         float so = 0.12 * B + 0.3;
         float side = sb * 0.7 * exp(-(out_ * out_) / (so * so)) * smoothstep(-0.02 * L, 0.05 * L, u) * (1.0 - smoothstep(0.45 * L, 0.75 * L, u));
         float sq = 0.15 * B + 0.3, uq = (u - 0.88 * L) / (0.1 * L);
@@ -35,23 +35,21 @@ float3 wkSeed(int i, float2 p) {
         float wash = sw * (1.0 + 0.8 * pl) * smoothstep(0.9 * L, 1.0 * L, u) * (1.0 - smoothstep(1.06 * L, 1.15 * L, u)) * exp(-vw * vw * vw * vw);
         // 18/12 (owner: "cow spots"): bow cushion, ridge and side move with the ship; kept 30 s they painted a filled band on both
         // sides. Long-lived (r) = the propeller wash, the stern quarter and the turn skid only; bow / ridge / side = breaking foam (g, 3 s)
-        float brk = saturate(max(thick, side));
+        float brk = saturate(max(thick, side)) * exp(-pow(max(out_ - 0.75 * B, 0.0) / (0.3 * B), 2.0));   // v8: bow wave foam within ~0.75 B of the side (no stain)
         thick = saturate(max(0.5 * quarter, max(skid, wash)));
         float slick = max(thick, saturate(wash * 1.2));
         // thin foam from the slope of the wake (only behind the bow and within 2.6 L), the near field + Kelvin of this ship
+        // v8 (owner on B10.42: a beige stain much wider than the beam): only within 0.6 B of the hull side; the arms get their foam line
+        // from wkArm (on the crest only), not from this slope test
+        float nearEnv = exp(-pow(max(out_ - 0.35 * B, 0.0) / (0.25 * B), 2.0));
         float thin = 0.0;
         [branch] if (u > 0.05 * L && V > 2.0) {
             float3 hs = wkShip(i, p, wkMap.z * 0.6);
-            thin = smoothstep(0.28, 0.45, length(hs.yz)) * smoothstep(2.0, 6.0, V) * smoothstep(0.05 * L, 0.25 * L, u) * 0.7;
+            thin = smoothstep(0.28, 0.45, length(hs.yz)) * smoothstep(2.0, 6.0, V) * smoothstep(0.05 * L, 0.25 * L, u) * 0.7 * nearEnv;
         }
         return float3(thick, max(thin, 0.8 * brk), slick);
     }
-    float thin = 0.0;
-    [branch] if (V > 2.0) {
-        float3 hs = wkShip(i, p, wkMap.z * 0.6);
-        thin = smoothstep(0.28, 0.45, length(hs.yz)) * smoothstep(2.0, 6.0, V) * (1.0 - smoothstep(1.5 * L, 2.6 * L, u)) * 0.7;
-    }
-    return float3(0.0, thin, 0.0);
+    return 0.0;   // v8: no slope foam away from the hull (was: Kelvin slope > 0.28 out to 2.6 L = the wide stain); the arms draw their own crest foam
 }
 
 [numthreads(8, 8, 1)]
@@ -60,21 +58,28 @@ void CS_WakeFoam(uint3 id : SV_DispatchThreadID) {
     int2 p = int2(id.xy);
     if (p.x >= N || p.y >= N) return;
     int2 s = p + int2(wkMap2.xy);                                    // the same water in the previous texture
-    float3 c = 0.0, nb = 0.0;
+    float3 c = 0.0, nb = 0.0; float ang = 0.0;
     if (all(s >= 1) && all(s < N - 1)) {
-        c = wkPrev.Load(int3(s, 0)).rgb;
+        float4 pv = wkPrev.Load(int3(s, 0));
+        c = pv.rgb; ang = pv.a;                                      // v7: a = flow angle / pi of the ship that laid this foam (kept, not spread)
         nb = wkPrev.Load(int3(s + int2(1, 0), 0)).rgb + wkPrev.Load(int3(s - int2(1, 0), 0)).rgb
            + wkPrev.Load(int3(s + int2(0, 1), 0)).rgb + wkPrev.Load(int3(s - int2(0, 1), 0)).rgb;
         c += wkDiff.xyz * (nb - 4.0 * c);
         c *= wkDecay.xyz;
     }
     float2 w = wkMap.xy + (float2(p) + 0.5) * wkMap.z;               // texel (x, y) -> world (x, z): y grows with z
+    // v7: seeds blend in over ~0.08 s (not max at once): a ship moving a fraction of a texel per frame no longer makes the fresh edge crawl
+    const float ks = 1.0 - exp(-wkMap2.z / 0.08);
+    float best = 0.0;
     [loop] for (int i = 0; i < (int)wkHead.x; i++) {
         float2 q0 = w - (wkA[i].xy - wkA[i].zw * (1.25 * wkB[i].x));
         float r = 1.7 * wkB[i].x + wkB[i].y;
         if (dot(q0, q0) > r * r) continue;
-        c = max(c, wkSeed(i, w));
+        float3 sd = wkSeed(i, w);
+        c = max(c, c + (sd - c) * ks);
+        float m = max(sd.r, sd.g);
+        if (m > 0.05 && m > best) { best = m; ang = frac(atan2(wkA[i].w, wkA[i].z) / WK_PI + 1.0); }   // fresh foam takes its ship's course
     }
-    float dz = (wkHash(float2(p) + wkMap2.w * float2(0.37, 0.71)) - 0.5) / 255.0;   // dithered rounding to 8 bits: no stall of the slow decay
-    wkOut[p] = float4(saturate(c + dz), 1.0);
+    float dz = (wkHash(float2(p) + wkMap2.w * float2(37.0, 71.0)) - 0.5) / 255.0;   // dithered rounding to 8 bits: no stall of the slow decay
+    wkOut[p] = float4(saturate(c + dz), ang);
 }

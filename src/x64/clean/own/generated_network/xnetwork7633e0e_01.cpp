@@ -227,18 +227,18 @@ void SessionMessage63_Read(SessionMessage63* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7633E0, "auto_network", "SessionMessage_AIRBASE_STOCKITEM_Construct", GAME_MEMBER(SessionMessage_AIRBASE_STOCKITEM_Construct)},
-    {0x763440, "auto_network", "SessionMessage_AIRBASE_APPEARREADYPLANE_Construct", GAME_MEMBER(SessionMessage_AIRBASE_APPEARREADYPLANE_Construct)},
-    {0x7634A0, "auto_network", "SessionMessage_AIRBASE_SETORDERS_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SETORDERS_Construct)},
-    {0x763500, "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Construct", GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Construct)},
-    {0x763600, "auto_network", "SessionMessage_BOMBPLATFORM_FIRE_Construct", GAME_MEMBER(SessionMessage_BOMBPLATFORM_FIRE_Construct)},
-    {0x763660, "auto_network", "SessionMessage_MULTIBOMBPLATFORM_GENERATE_Construct", GAME_MEMBER(SessionMessage_MULTIBOMBPLATFORM_GENERATE_Construct)},
-    {0x7636C0, "auto_network", "SessionMessage_CATAPULT_FIRE_Construct", GAME_MEMBER(SessionMessage_CATAPULT_FIRE_Construct)},
-    {0x763720, "auto_network", "SessionMessage63_Construct", GAME_MEMBER(SessionMessage63_Construct)},
-    {0x763790, "auto_network", "SessionMessage63_Destroy", GAME_MEMBER(SessionMessage63_Destroy)},
-    {0x7637A0, "auto_network", "SessionMessage63_MatchesType", GAME_MEMBER(SessionMessage63_MatchesType)},
-    {0x7637C0, "auto_network", "SessionMessage63_Write", GAME_MEMBER(SessionMessage63_Write)},
-    {0x763870, "auto_network", "SessionMessage63_Read", GAME_MEMBER(SessionMessage63_Read)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_STOCKITEM_Construct_7633E0), "auto_network", "SessionMessage_AIRBASE_STOCKITEM_Construct", GAME_MEMBER(SessionMessage_AIRBASE_STOCKITEM_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_APPEARREADYPLANE_Construc_763440), "auto_network", "SessionMessage_AIRBASE_APPEARREADYPLANE_Construct", GAME_MEMBER(SessionMessage_AIRBASE_APPEARREADYPLANE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SETORDERS_Construct), "auto_network", "SessionMessage_AIRBASE_SETORDERS_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SETORDERS_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Construc), "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Construct", GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_BOMBPLATFORM_FIRE_Construct), "auto_network", "SessionMessage_BOMBPLATFORM_FIRE_Construct", GAME_MEMBER(SessionMessage_BOMBPLATFORM_FIRE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_MULTIBOMBPLATFORM_GENERATE_Constr), "auto_network", "SessionMessage_MULTIBOMBPLATFORM_GENERATE_Construct", GAME_MEMBER(SessionMessage_MULTIBOMBPLATFORM_GENERATE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_CATAPULT_FIRE_Construct_7636C0), "auto_network", "SessionMessage_CATAPULT_FIRE_Construct", GAME_MEMBER(SessionMessage_CATAPULT_FIRE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage63_Construct), "auto_network", "SessionMessage63_Construct", GAME_MEMBER(SessionMessage63_Construct)},
+    {EXE_ROW(fn::network::SessionMessage63_Destroy), "auto_network", "SessionMessage63_Destroy", GAME_MEMBER(SessionMessage63_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage63_MatchesType), "auto_network", "SessionMessage63_MatchesType", GAME_MEMBER(SessionMessage63_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage63_Write), "auto_network", "SessionMessage63_Write", GAME_MEMBER(SessionMessage63_Write)},
+    {EXE_ROW(fn::network::SessionMessage63_Read), "auto_network", "SessionMessage63_Read", GAME_MEMBER(SessionMessage63_Read)},
 };
 const bool installed = install(rows);
 }  // namespace

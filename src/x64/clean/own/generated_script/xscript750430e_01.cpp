@@ -12,7 +12,7 @@ void LineOfSightTrigger_DestructBody(LineOfSightTrigger* self) {
 }
 
 x32::Rep rows[] = {
-    {0x750430, "auto_script", "LineOfSightTrigger_DestructBody", GAME_MEMBER(LineOfSightTrigger_DestructBody)},
+    {EXE_ROW(fn::script::LineOfSightTrigger_DestructBody), "auto_script", "LineOfSightTrigger_DestructBody", GAME_MEMBER(LineOfSightTrigger_DestructBody)},
 };
 const bool installed = install(rows);
 }  // namespace

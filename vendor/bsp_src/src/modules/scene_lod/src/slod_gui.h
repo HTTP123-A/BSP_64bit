@@ -69,8 +69,8 @@ void gui_set_visible_aa8530(E& e, u32 w, u32 a0) {
 }
 
 // ---------------------------------------------------------------- 00AC4450 BSP_GuiLayer_SetVisible (layer) (a0) ret 4
-constexpr u32 kNodePropagateRoot = 0xB6D890;    // BSP_Node_PropagateRootRegistration thiscall(node)(root)
-constexpr u32 kLayerVisibleHook = 0xF8BF4C;     // global fastcall fn ptr (ecx = layer->vt7C(), dl = visible)
+constexpr u32 kNodePropagateRoot = ::game::exe::fn::ship::initModel;    // BSP_Node_PropagateRootRegistration thiscall(node)(root)
+constexpr u32 kLayerVisibleHook = ::game::exe::var::data::data_F8BF4C;     // global fastcall fn ptr (ecx = layer->vt7C(), dl = visible)
 template <class E>
 void gui_layer_set_visible_ac4450(E& e, u32 l, u32 a0) {
     const u8 b = (u8)a0;
@@ -108,12 +108,12 @@ void commandbar_set_all_visible_543210(E& e, u32 bar, u32 a0) {
 }
 
 // ---------------------------------------------------------------- 004C6C70 BSP_Game_ApplyGuiVisibility (game)
-constexpr u32 kGA = 0xE198B4, kGB = 0xE198AC, kGC = 0xE198B8, kGD = 0xE198C4, kGE = 0xE194B4, kGF = 0xF8ABE8;
-constexpr u32 kIsBaseScreenActive = 0x68A140;   // BSP_InGameInterface_IsBaseScreenActive thiscall -> al
-constexpr u32 kMenuPromptScreen = 0x425D10;     // BSP_MenuPromptScreen_GetSingleton -> eax
-constexpr u32 kGuiManagerGet = 0x4C12B0;        // BSP_GuiManager_GetOrCreate -> eax
-constexpr u32 kGuiSetEnabled = 0xAA0E00;        // BSP_GuiManager_SetEnabled thiscall(mgr)(u32)
-constexpr u32 kGuiSetPointerVisible = 0xAA0E50; // BSP_GuiManager_SetPointerVisible thiscall(mgr)(u32)
+constexpr u32 kGA = ::game::exe::var::menus::network, kGB = ::game::exe::var::menus::main, kGC = ::game::exe::var::menus::options, kGD = ::game::exe::var::view, kGE = ::game::exe::var::data::loadingScreen, kGF = ::game::exe::var::users;
+constexpr u32 kIsBaseScreenActive = ::game::exe::fn::other::BSP_InGameInterface_IsBaseScreenActive;   // BSP_InGameInterface_IsBaseScreenActive thiscall -> al
+constexpr u32 kMenuPromptScreen = ::game::exe::fn::mission::promptScreen;     // BSP_MenuPromptScreen_GetSingleton -> eax
+constexpr u32 kGuiManagerGet = ::game::exe::fn::gui::managerOf;        // BSP_GuiManager_GetOrCreate -> eax
+constexpr u32 kGuiSetEnabled = ::game::exe::fn::guiManager::setEnabled;        // BSP_GuiManager_SetEnabled thiscall(mgr)(u32)
+constexpr u32 kGuiSetPointerVisible = ::game::exe::fn::hud::BSP_GuiManager_SetPointerVisible; // BSP_GuiManager_SetPointerVisible thiscall(mgr)(u32)
 template <class E>
 void game_apply_gui_visibility_4c6c70(E& e, u32 game) {
     auto flag3c = [&](u32 g) -> u8 { const u32 p = e.r32(g); return (p && e.r8(p + 0x3C)) ? 1 : 0; };
@@ -171,8 +171,8 @@ void game_apply_gui_visibility_4c6c70(E& e, u32 game) {
 // ---------------------------------------------------------------- 0059CEF0 BSP_HudMapIcon_UpdateSizeAndVisibility
 // thiscall(icon) (a0 invert) ret 4 -> eax: low byte = 1 when [0xF876A4] >= [icon+110h] (full size), upper bytes = the
 // EAX left by the last vcall (vt4C).
-constexpr u32 kHudMapZoom = 0xF876A4;           // global float (.bss)
-constexpr u32 kWidgetGetSize = 0xAA6740;        // BSP_GuiWidget_GetSize thiscall -> eax = float[2]*
+constexpr u32 kHudMapZoom = ::game::exe::var::gameTime;           // global float (.bss)
+constexpr u32 kWidgetGetSize = ::game::exe::fn::hud::BSP_GuiWidget_GetSize;        // BSP_GuiWidget_GetSize thiscall -> eax = float[2]*
 template <class R, class E>
 u32 hudmap_icon_update_59cef0_t(E& e, u32 icon, u32 a0) {
     float k = 1.0f;                                                       // 59CEF3 / 59CF0B

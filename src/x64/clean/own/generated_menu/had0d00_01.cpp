@@ -23,7 +23,7 @@ GuiRecord2C* GuiRecord2C_Assign(GuiRecord2C* self, Object_3* object) {
 }
 
 x32::Rep rows[] = {
-    {0xAD0D00, "auto_menu", "GuiRecord2C_Assign", GAME_MEMBER(GuiRecord2C_Assign)},
+    {EXE_ROW(fn::hud::BSP_GuiRecord2C_Assign), "auto_menu", "GuiRecord2C_Assign", GAME_MEMBER(GuiRecord2C_Assign)},
 };
 extern "C" const x32::Fn k3a_00AD0D00 = GAME_MEMBER(GuiRecord2C_Assign); extern "C" void k3_00AD0D00(x32::Cpu& c) { k3a_00AD0D00(c); }   // K3 direct target
 const bool installed = install(rows);

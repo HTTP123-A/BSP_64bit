@@ -4,7 +4,7 @@
 namespace game::h8750a0 {
 
 namespace exe {
-inline void Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { callRegisters(0xB63D50, self, edx_); }
-inline void EntityPose_RefreshWorld(Word self) { call(0x414DB0, self); }
+inline void Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { callRegisters(game::exe::fn::math::invertAffine, self, edx_); }
+inline void EntityPose_RefreshWorld(Word self) { call(game::exe::fn::entity::refreshWorld, self); }
 }
 }

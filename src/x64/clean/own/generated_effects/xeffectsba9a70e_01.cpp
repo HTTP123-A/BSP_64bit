@@ -42,7 +42,7 @@ void NativeTracerPoints_Reserve(Object_2* self, s32 arg1) {
 
 // BAC2B0
 void NativeTracerPool_ReturnStaticRawSlot(Node* self) {
-    exe::NativeTracerPool_ReturnRawSlot(0x109049Cu, self);
+    exe::NativeTracerPool_ReturnRawSlot(game::exe::var::data::data_109049C, self);
 }
 
 // BAC310
@@ -70,7 +70,7 @@ void NativeTracerPoints_Resize(Object_2* self, s32 arg1) {
 
 // BAC660
 s32 NativeTracerPool_AllocateStaticRawSlot() {
-    return exe::NativeTracerPool_AllocateRawSlot(0x109049Cu);
+    return exe::NativeTracerPool_AllocateRawSlot(game::exe::var::data::data_109049C);
 }
 
 // BAC670
@@ -168,7 +168,7 @@ void TracerParameterCurve_Destroy(TracerParameterCurve* self) {
 // BACB90
 Node* NativeTracer_ScalarDelete(Node* self, u32 arg1) {
     exe::NativeTracer_Destroy(self);
-    if (arg1 & 1) exe::NativeTracerPool_ReturnRawSlot(0x109049Cu, self);
+    if (arg1 & 1) exe::NativeTracerPool_ReturnRawSlot(game::exe::var::data::data_109049C, self);
     return self;
 }
 
@@ -312,18 +312,18 @@ Object_22* CloudManager_GetColour60(CloudManager* self, Object_22* object) {
 }
 
 x32::Rep rows[] = {
-    {0xBA9A70, "auto_effects", "RegisteredType4Tracer_SetFadeIn", GAME_MEMBER(RegisteredType4Tracer_SetFadeIn)},
-    {0xBAC070, "auto_effects", "NativeTracerPoints_Reserve", GAME_MEMBER(NativeTracerPoints_Reserve)},
-    {0xBAC2B0, "auto_effects", "NativeTracerPool_ReturnStaticRawSlot", GAME_MEMBER(NativeTracerPool_ReturnStaticRawSlot)},
-    {0xBAC310, "auto_effects", "NativeTracerPoints_Resize", GAME_MEMBER(NativeTracerPoints_Resize)},
-    {0xBAC660, "auto_effects", "NativeTracerPool_AllocateStaticRawSlot", GAME_STDCALL(NativeTracerPool_AllocateStaticRawSlot)},
-    {0xBAC670, "auto_effects", "TracerParameterCurve_AppendPoint", GAME_MEMBER(TracerParameterCurve_AppendPoint)},
-    {0xBAC970, "auto_effects", "NativeTracer_Destroy", GAME_MEMBER(NativeTracer_Destroy)},
-    {0xBACAA0, "auto_effects", "TracerParameterCurve_Construct", GAME_MEMBER(TracerParameterCurve_Construct)},
-    {0xBACB10, "auto_effects", "TracerParameterCurve_Destroy", GAME_MEMBER(TracerParameterCurve_Destroy)},
-    {0xBACB90, "auto_effects", "NativeTracer_ScalarDelete", GAME_MEMBER(NativeTracer_ScalarDelete)},
-    {0xBAD6F0, "auto_effects", "NativeTracer_Construct", GAME_MEMBER(NativeTracer_Construct)},
-    {0xBBCD30, "auto_effects", "CloudManager_GetColour60", GAME_MEMBER(CloudManager_GetColour60)},
+    {EXE_ROW(fn::effects::BSP_RegisteredType4Tracer_SetFadeIn), "auto_effects", "RegisteredType4Tracer_SetFadeIn", GAME_MEMBER(RegisteredType4Tracer_SetFadeIn)},
+    {EXE_ROW(fn::effects::BSP_NativeTracerPoints_Reserve), "auto_effects", "NativeTracerPoints_Reserve", GAME_MEMBER(NativeTracerPoints_Reserve)},
+    {EXE_ROW(fn::effects::NativeTracerPool_ReturnStaticRawSlot), "auto_effects", "NativeTracerPool_ReturnStaticRawSlot", GAME_MEMBER(NativeTracerPool_ReturnStaticRawSlot)},
+    {EXE_ROW(fn::effects::BSP_NativeTracerPoints_Resize), "auto_effects", "NativeTracerPoints_Resize", GAME_MEMBER(NativeTracerPoints_Resize)},
+    {EXE_ROW(fn::effects::BSP_NativeTracerPool_AllocateStaticRawSlot), "auto_effects", "NativeTracerPool_AllocateStaticRawSlot", GAME_STDCALL(NativeTracerPool_AllocateStaticRawSlot)},
+    {EXE_ROW(fn::effects::BSP_TracerParameterCurve_AppendPoint), "auto_effects", "TracerParameterCurve_AppendPoint", GAME_MEMBER(TracerParameterCurve_AppendPoint)},
+    {EXE_ROW(fn::effects::BSP_NativeTracer_Destroy), "auto_effects", "NativeTracer_Destroy", GAME_MEMBER(NativeTracer_Destroy)},
+    {EXE_ROW(fn::effects::BSP_TracerParameterCurve_Construct), "auto_effects", "TracerParameterCurve_Construct", GAME_MEMBER(TracerParameterCurve_Construct)},
+    {EXE_ROW(fn::effects::TracerParameterCurve_Destroy), "auto_effects", "TracerParameterCurve_Destroy", GAME_MEMBER(TracerParameterCurve_Destroy)},
+    {EXE_ROW(fn::effects::NativeTracer_ScalarDelete), "auto_effects", "NativeTracer_ScalarDelete", GAME_MEMBER(NativeTracer_ScalarDelete)},
+    {EXE_ROW(fn::effects::BSP_NativeTracer_Construct), "auto_effects", "NativeTracer_Construct", GAME_MEMBER(NativeTracer_Construct)},
+    {EXE_ROW(fn::effects::CloudManager_GetColour60), "auto_effects", "CloudManager_GetColour60", GAME_MEMBER(CloudManager_GetColour60)},
 };
 extern "C" const x32::Fn k3a_00BAC070 = GAME_MEMBER(NativeTracerPoints_Reserve); extern "C" void k3_00BAC070(x32::Cpu& c) { k3a_00BAC070(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BAC310 = GAME_MEMBER(NativeTracerPoints_Resize); extern "C" void k3_00BAC310(x32::Cpu& c) { k3a_00BAC310(c); }   // K3 direct target

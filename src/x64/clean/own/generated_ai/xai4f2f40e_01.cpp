@@ -241,18 +241,18 @@ bool Unit_RoleIsAiHeld(Unit* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x4F2F40, "auto_ai", "Geometry_NormalizeVector2DWithCutoff", GAME_MEMBER(Geometry_NormalizeVector2DWithCutoff)},
-    {0x4F3560, "auto_ai", "Math_RelativeEqualFloat", GAME_STDCALL(Math_RelativeEqualFloat)},
-    {0x4F3630, "auto_ai", "Math_SegmentParameters2D", GAME_REGISTERS(Math_SegmentParameters2D)},
-    {0x4F3970, "auto_ai", "Circle2f_TangentChord", GAME_MEMBER(Circle2f_TangentChord)},
-    {0x4F3BA0, "auto_ai", "Geometry_CircleSegmentIntersections", GAME_REGISTERS(Geometry_CircleSegmentIntersections)},
-    {0x4F4130, "auto_ai", "function_4F4130", GAME_MEMBER(function_4F4130)},
-    {0x4F47B0, "auto_ai", "Circle2f_Intersections", GAME_REGISTERS(Circle2f_Intersections)},
-    {0x4F4840, "auto_ai", "Circle2D_TangentPointsFrom", GAME_REGISTERS(Circle2D_TangentPointsFrom)},
-    {0x4F4880, "auto_ai", "Segment2f_ClipAgainstLine", GAME_REGISTERS(Segment2f_ClipAgainstLine)},
-    {0x4F49F0, "auto_ai", "Segment2f_SegmentDistance", GAME_REGISTERS(Segment2f_SegmentDistance)},
-    {0x4F62C0, "auto_ai", "function_4F62C0", GAME_MEMBER(function_4F62C0)},
-    {0x521E70, "auto_ai", "Unit_RoleIsAiHeld", GAME_MEMBER(Unit_RoleIsAiHeld)},
+    {EXE_ROW(fn::other::BSP_Geometry_NormalizeVector2DWithCutoff), "auto_ai", "Geometry_NormalizeVector2DWithCutoff", GAME_MEMBER(Geometry_NormalizeVector2DWithCutoff)},
+    {EXE_ROW(fn::other::BSP_Math_RelativeEqualFloat), "auto_ai", "Math_RelativeEqualFloat", GAME_STDCALL(Math_RelativeEqualFloat)},
+    {EXE_ROW(fn::other::BSP_Math_SegmentParameters2D), "auto_ai", "Math_SegmentParameters2D", GAME_REGISTERS(Math_SegmentParameters2D)},
+    {EXE_ROW(fn::circle2f::tangentChord), "auto_ai", "Circle2f_TangentChord", GAME_MEMBER(Circle2f_TangentChord)},
+    {EXE_ROW(fn::other::BSP_Geometry_CircleSegmentIntersections_004F3BA0), "auto_ai", "Geometry_CircleSegmentIntersections", GAME_REGISTERS(Geometry_CircleSegmentIntersections)},
+    {EXE_ROW(fn::AI::fn_4F4130), "auto_ai", "function_4F4130", GAME_MEMBER(function_4F4130)},
+    {EXE_ROW(fn::circle2f::intersections), "auto_ai", "Circle2f_Intersections", GAME_REGISTERS(Circle2f_Intersections)},
+    {EXE_ROW(fn::other::BSP_Circle2D_TangentPointsFrom), "auto_ai", "Circle2D_TangentPointsFrom", GAME_REGISTERS(Circle2D_TangentPointsFrom)},
+    {EXE_ROW(fn::ai::Segment2f_ClipAgainstLine), "auto_ai", "Segment2f_ClipAgainstLine", GAME_REGISTERS(Segment2f_ClipAgainstLine)},
+    {EXE_ROW(fn::other::BSP_Segment2f_SegmentDistance), "auto_ai", "Segment2f_SegmentDistance", GAME_REGISTERS(Segment2f_SegmentDistance)},
+    {EXE_ROW(fn::AI::fn_4F62C0), "auto_ai", "function_4F62C0", GAME_MEMBER(function_4F62C0)},
+    {EXE_ROW(fn::entity::computerHolds), "auto_ai", "Unit_RoleIsAiHeld", GAME_MEMBER(Unit_RoleIsAiHeld)},
 };
 extern "C" const x32::Fn k3a_004F3630 = GAME_REGISTERS(Math_SegmentParameters2D); extern "C" void k3_004F3630(x32::Cpu& c) { k3a_004F3630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F3BA0 = GAME_REGISTERS(Geometry_CircleSegmentIntersections); extern "C" void k3_004F3BA0(x32::Cpu& c) { k3a_004F3BA0(c); }   // K3 direct target

@@ -1,6 +1,7 @@
 // xshared74d210_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared74d210_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared74d210 {
@@ -87,10 +88,10 @@ void enter_74E4C0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x7D03A0u, 0x74E4C8u);  // PlaneUnitInstance_Destruct
+    enter(c, entry - 4, game::exe::fn::planes::BSP_PlaneUnitInstance_Destruct, game::exe::fn::shared::fn_74E4C0 + 0x8);  // PlaneUnitInstance_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at74E4D8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x74E4D5u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_74E4C0 + 0x15);  // _free_00bf6989
 at74E4D8:
     eax = esi;
     esi = word4;
@@ -208,31 +209,36 @@ Object_14* STL_inst_754E60(s32 arg1, s32 arg2, s32 arg3, Object_13* object, s32 
 void enter_74D710(Cpu& c) { enterPrivate(c, 0, [&] { return SessionMessage_GRNDVEHICLE_CREATE_CreateEntity(incoming<SessionMessage*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x74D210, "lanec_shared", "function_74D210", GAME_MEMBER(function_74D210)},
-    {0x74D710, "lanec_shared", "SessionMessage_GRNDVEHICLE_CREATE_CreateEntity", enter_74D710},
-    {0x74DD40, "lanec_shared", "function_74DD40", GAME_STDCALL(function_74DD40)},
-    {0x74DD50, "lanec_shared", "SensorCategory_SurfaceLandVehicle", GAME_STDCALL(SensorCategory_SurfaceLandVehicle)},
-    {0x74DDF0, "lanec_shared", "LandVehicle_InLocalObjectiveSet", GAME_MEMBER(LandVehicle_InLocalObjectiveSet)},
-    {0x74E170, "lanec_shared", "plane_observer", GAME_MEMBER(plane_observer)},
-    {0x74E180, "lanec_shared", "GameEntity_PlaceInWorldThunk", GAME_MEMBER(GameEntity_PlaceInWorldThunk)},
-    {0x74E190, "lanec_shared", "SensorCategory_Air", GAME_STDCALL(SensorCategory_Air)},
-    {0x74E1D0, "lanec_shared", "function_74E1D0", GAME_STDCALL(function_74E1D0)},
-    {0x74E2B0, "lanec_shared", "ReconPlaneClass_ReconCategory11", GAME_STDCALL(ReconPlaneClass_ReconCategory11)},
-    {0x74E340, "lanec_shared", "LargeReconPlaneClass_ReconCategory11", GAME_STDCALL(LargeReconPlaneClass_ReconCategory11)},
-    {0x74E4C0, "lanec_shared", "sub_74E4C0", enter_74E4C0},
-    {0x74EDA0, "lanec_shared", "function_74EDA0", GAME_MEMBER(function_74EDA0)},
-    {0x751240, "lanec_shared", "STL_inst_751240", GAME_CDECL(STL_inst_751240)},
-    {0x7519D0, "lanec_shared", "metric_int_data_deleting_dtor", GAME_MEMBER(metric_int_data_deleting_dtor)},
-    {0x7519F0, "lanec_shared", "metric_bool_data_deleting_dtor", GAME_MEMBER(metric_bool_data_deleting_dtor)},
-    {0x751A80, "lanec_shared", "STL_inst_751A80", GAME_CDECL(STL_inst_751A80)},
-    {0x751B10, "lanec_shared", "STL_inst_751B10", GAME_CDECL(STL_inst_751B10)},
-    {0x7522A0, "lanec_shared", "STL_inst_7522A0", GAME_REGISTERS(STL_inst_7522A0)},
-    {0x752970, "lanec_shared", "STL_inst_752970", GAME_REGISTERS(STL_inst_752970)},
-    {0x752C00, "lanec_shared", "SessionMessage_METRICSSESSION_Write", GAME_MEMBER(SessionMessage_METRICSSESSION_Write)},
-    {0x752C30, "lanec_shared", "SessionMessage_METRICSSESSION_Read", GAME_MEMBER(SessionMessage_METRICSSESSION_Read)},
-    {0x752CE0, "lanec_shared", "STL_inst_752CE0", GAME_MEMBER(STL_inst_752CE0)},
-    {0x754E60, "lanec_shared", "STL_inst_754E60", GAME_STDCALL(STL_inst_754E60)},
+    {EXE_ROW(fn::shared::function_74D210), "lanec_shared", "function_74D210", GAME_MEMBER(function_74D210)},
+    {s32(game::exe::fn::network::BSP_SessionMessage_GRNDVEHICLE_CREATE_CreateEnti), "lanec_shared", "SessionMessage_GRNDVEHICLE_CREATE_CreateEntity", enter_74D710},
+    {EXE_ROW(fn::shared::function_74DD40), "lanec_shared", "function_74DD40", GAME_STDCALL(function_74DD40)},
+    {EXE_ROW(fn::shared::SensorCategory_SurfaceLandVehicle), "lanec_shared", "SensorCategory_SurfaceLandVehicle", GAME_STDCALL(SensorCategory_SurfaceLandVehicle)},
+    {EXE_ROW(fn::shared::LandVehicle_InLocalObjectiveSet), "lanec_shared", "LandVehicle_InLocalObjectiveSet", GAME_MEMBER(LandVehicle_InLocalObjectiveSet)},
+    {EXE_ROW(fn::shared::plane_observer), "lanec_shared", "plane_observer", GAME_MEMBER(plane_observer)},
+    {EXE_ROW(fn::shared::GameEntity_PlaceInWorldThunk), "lanec_shared", "GameEntity_PlaceInWorldThunk", GAME_MEMBER(GameEntity_PlaceInWorldThunk)},
+    {EXE_ROW(fn::shared::SensorCategory_Air), "lanec_shared", "SensorCategory_Air", GAME_STDCALL(SensorCategory_Air)},
+    {EXE_ROW(fn::shared::function_74E1D0), "lanec_shared", "function_74E1D0", GAME_STDCALL(function_74E1D0)},
+    {EXE_ROW(fn::shared::ReconPlaneClass_ReconCategory11), "lanec_shared", "ReconPlaneClass_ReconCategory11", GAME_STDCALL(ReconPlaneClass_ReconCategory11)},
+    {EXE_ROW(fn::shared::LargeReconPlaneClass_ReconCategory11), "lanec_shared", "LargeReconPlaneClass_ReconCategory11", GAME_STDCALL(LargeReconPlaneClass_ReconCategory11)},
+    {s32(game::exe::fn::shared::fn_74E4C0), "lanec_shared", "sub_74E4C0", enter_74E4C0},
+    {EXE_ROW(fn::shared::function_74EDA0), "lanec_shared", "function_74EDA0", GAME_MEMBER(function_74EDA0)},
+    {EXE_ROW(fn::other::STL_inst_00751240), "lanec_shared", "STL_inst_751240", GAME_CDECL(STL_inst_751240)},
+    {EXE_ROW(fn::shared::metric_int_data_deleting_dtor), "lanec_shared", "metric_int_data_deleting_dtor", GAME_MEMBER(metric_int_data_deleting_dtor)},
+    {EXE_ROW(fn::shared::metric_bool_data_deleting_dtor), "lanec_shared", "metric_bool_data_deleting_dtor", GAME_MEMBER(metric_bool_data_deleting_dtor)},
+    {EXE_ROW(fn::other::STL_inst_00751a80), "lanec_shared", "STL_inst_751A80", GAME_CDECL(STL_inst_751A80)},
+    {EXE_ROW(fn::shared::STL_inst_751B10), "lanec_shared", "STL_inst_751B10", GAME_CDECL(STL_inst_751B10)},
+    {EXE_ROW(fn::other::STL_inst_007522a0), "lanec_shared", "STL_inst_7522A0", GAME_REGISTERS(STL_inst_7522A0)},
+    {EXE_ROW(fn::other::STL_inst_00752970), "lanec_shared", "STL_inst_752970", GAME_REGISTERS(STL_inst_752970)},
+    {EXE_ROW(fn::shared::SessionMessage_METRICSSESSION_Write), "lanec_shared", "SessionMessage_METRICSSESSION_Write", GAME_MEMBER(SessionMessage_METRICSSESSION_Write)},
+    {EXE_ROW(fn::shared::SessionMessage_METRICSSESSION_Read), "lanec_shared", "SessionMessage_METRICSSESSION_Read", GAME_MEMBER(SessionMessage_METRICSSESSION_Read)},
+    {EXE_ROW(fn::other::STL_inst_00752ce0), "lanec_shared", "STL_inst_752CE0", GAME_MEMBER(STL_inst_752CE0)},
+    {EXE_ROW(fn::shared::STL_inst_754E60), "lanec_shared", "STL_inst_754E60", GAME_STDCALL(STL_inst_754E60)},
 };
+extern "C" const x32::Fn k3a_00751240 = GAME_CDECL(STL_inst_751240); extern "C" void k3_00751240(x32::Cpu& c) { k3a_00751240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00751A80 = GAME_CDECL(STL_inst_751A80); extern "C" void k3_00751A80(x32::Cpu& c) { k3a_00751A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007522A0 = GAME_REGISTERS(STL_inst_7522A0); extern "C" void k3_007522A0(x32::Cpu& c) { k3a_007522A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00752970 = GAME_REGISTERS(STL_inst_752970); extern "C" void k3_00752970(x32::Cpu& c) { k3a_00752970(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00752CE0 = GAME_MEMBER(STL_inst_752CE0); extern "C" void k3_00752CE0(x32::Cpu& c) { k3a_00752CE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

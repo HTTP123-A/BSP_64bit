@@ -15,7 +15,7 @@ bool XLiveSystem_GetTitleUpdatePath(String* path) {
 }
 
 x32::Rep rows[] = {
-    {0xA3FF20, "auto_network", "XLiveSystem_GetTitleUpdatePath", GAME_STDCALL(XLiveSystem_GetTitleUpdatePath)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_GetTitleUpdatePath), "auto_network", "XLiveSystem_GetTitleUpdatePath", GAME_STDCALL(XLiveSystem_GetTitleUpdatePath)},
 };
 const bool installed = install(rows);
 }  // namespace

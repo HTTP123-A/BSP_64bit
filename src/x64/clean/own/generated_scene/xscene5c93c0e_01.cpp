@@ -64,7 +64,7 @@ void function_5C9530(Object_1* self, u32, u32 arg2, u32 arg3, s32 arg4) {
             const s32 value4 = s32(self->field_8 - value_4) / 1076;
             value3 = value4;
         }
-        if (u32(0x3ce835 - value3) < arg3) exe::function_5C4390();
+        if (u32(s32(maxItems(1076)) - value3) < arg3) exe::function_5C4390();
         s32 value5{};
         if (value_4 == 0u) {
             value5 = 0;
@@ -95,7 +95,7 @@ void function_5C9530(Object_1* self, u32, u32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0x3ce835 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(1076)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0u) {
                 value13 = 0;
@@ -321,7 +321,7 @@ void function_5CA5B0(Object_7* self, u32, MissionGroup* missionGroup, u32 arg3, 
             const s32 value4 = s32(self->missionGroup_8.address - addressOf(missionGroup_4)) / 52;
             value3 = value4;
         }
-        if (u32(0x4ec4ec4 - value3) < arg3) exe::function_5C4400();
+        if (u32(s32(maxItems(52)) - value3) < arg3) exe::function_5C4400();
         s32 value5{};
         if (!missionGroup_4) {
             value5 = 0;
@@ -352,7 +352,7 @@ void function_5CA5B0(Object_7* self, u32, MissionGroup* missionGroup, u32 arg3, 
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x4ec4ec4 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(52)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!missionGroup_4) {
                 value12 = 0;
@@ -394,18 +394,18 @@ void function_5CA5B0(Object_7* self, u32, MissionGroup* missionGroup, u32 arg3, 
 }
 
 x32::Rep rows[] = {
-    {0x5C93C0, "auto_scene", "function_5C93C0", GAME_MEMBER(function_5C93C0)},
-    {0x5C94F0, "auto_scene", "function_5C94F0", GAME_MEMBER(function_5C94F0)},
-    {0x5C9530, "auto_scene", "function_5C9530", GAME_MEMBER(function_5C9530)},
-    {0x5C9830, "auto_scene", "MissionGroup_CopyConstruct", GAME_MEMBER(MissionGroup_CopyConstruct)},
-    {0x5C9940, "auto_scene", "function_5C9940", GAME_MEMBER(function_5C9940)},
-    {0x5C9C10, "auto_scene", "function_5C9C10", GAME_MEMBER(function_5C9C10)},
-    {0x5C9CC0, "auto_scene", "MissionGroup_Assign", GAME_MEMBER(MissionGroup_Assign)},
-    {0x5C9F10, "auto_scene", "function_5C9F10", GAME_CDECL(function_5C9F10)},
-    {0x5CA1E0, "auto_scene", "function_5CA1E0", GAME_CDECL(function_5CA1E0)},
-    {0x5CA480, "auto_scene", "function_5CA480", GAME_MEMBER(function_5CA480)},
-    {0x5CA4C0, "auto_scene", "function_5CA4C0", GAME_STDCALL(function_5CA4C0)},
-    {0x5CA5B0, "auto_scene", "function_5CA5B0", GAME_MEMBER(function_5CA5B0)},
+    {EXE_ROW(fn::scene::fn_5C93C0), "auto_scene", "function_5C93C0", GAME_MEMBER(function_5C93C0)},
+    {EXE_ROW(fn::scene::fn_5C94F0), "auto_scene", "function_5C94F0", GAME_MEMBER(function_5C94F0)},
+    {EXE_ROW(fn::scene::fn_5C9530), "auto_scene", "function_5C9530", GAME_MEMBER(function_5C9530)},
+    {EXE_ROW(fn::script::BSP_MissionGroup_CopyConstruct), "auto_scene", "MissionGroup_CopyConstruct", GAME_MEMBER(MissionGroup_CopyConstruct)},
+    {EXE_ROW(fn::scene::fn_5C9940), "auto_scene", "function_5C9940", GAME_MEMBER(function_5C9940)},
+    {EXE_ROW(fn::scene::function_5C9C10), "auto_scene", "function_5C9C10", GAME_MEMBER(function_5C9C10)},
+    {EXE_ROW(fn::script::BSP_MissionGroup_Assign), "auto_scene", "MissionGroup_Assign", GAME_MEMBER(MissionGroup_Assign)},
+    {EXE_ROW(fn::scene::function_5C9F10), "auto_scene", "function_5C9F10", GAME_CDECL(function_5C9F10)},
+    {EXE_ROW(fn::scene::fn_5CA1E0), "auto_scene", "function_5CA1E0", GAME_CDECL(function_5CA1E0)},
+    {EXE_ROW(fn::scene::fn_5CA480), "auto_scene", "function_5CA480", GAME_MEMBER(function_5CA480)},
+    {EXE_ROW(fn::scene::fn_5CA4C0), "auto_scene", "function_5CA4C0", GAME_STDCALL(function_5CA4C0)},
+    {EXE_ROW(fn::scene::fn_5CA5B0), "auto_scene", "function_5CA5B0", GAME_MEMBER(function_5CA5B0)},
 };
 extern "C" const x32::Fn k3a_005C93C0 = GAME_MEMBER(function_5C93C0); extern "C" void k3_005C93C0(x32::Cpu& c) { k3a_005C93C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C94F0 = GAME_MEMBER(function_5C94F0); extern "C" void k3_005C94F0(x32::Cpu& c) { k3a_005C94F0(c); }   // K3 direct target

@@ -5,40 +5,40 @@
 #include "xmenu407290e_types.h"
 
 namespace game::xmenu407290e {
-constexpr u32 kFunction_AutoTest_FatalHook = 0x425B80;
-constexpr u32 kFunction_AutoTest_WatchdogThread = 0x4258D0;
-constexpr u32 kImport_CreateThread = 0xCE2238;   // import
-constexpr u32 kImport_GetCurrentThreadId = 0xCE223C;   // import
-constexpr u32 kText_LoadWaitQuit = 0xCE3AD8;   // "LoadWaitQuit"
-constexpr u32 kText_japan = 0xCE39D4;   // "japan"
-constexpr u32 kText_message = 0xCE49A4;   // "message"
-constexpr u32 kText_multi = 0xCE39CC;   // "multi"
-constexpr u32 kText_panel = 0xCE499C;   // "panel"
-constexpr u32 kText_time = 0xCE37A8;   // "time"
-constexpr u32 kText_training = 0xCE39C0;   // "training"
-constexpr u32 kText_usa = 0xCE3AD4;   // "usa"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline s32& g_E08060 = global<s32>(0xE08060);
-inline s32& g_E08064 = global<s32>(0xE08064);
-inline s32& g_E08068 = global<s32>(0xE08068);
-inline s32& g_E0806C = global<s32>(0xE0806C);
-inline s32& g_E17660 = global<s32>(0xE17660);
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
-inline Ref<Object_22>& g_1090AB0 = global<Ref<Object_22>>(0x1090AB0);
-inline s32& g_1090AB8 = global<s32>(0x1090AB8);
+constexpr u32 kFunction_AutoTest_FatalHook = game::exe::fn::other::BSP_AutoTest_FatalHook;
+constexpr u32 kFunction_AutoTest_WatchdogThread = game::exe::fn::other::BSP_AutoTest_WatchdogThread;
+constexpr u32 kImport_CreateThread = game::exe::var::import::kernel32_CreateThread;   // import
+constexpr u32 kImport_GetCurrentThreadId = game::exe::var::import::kernel32_GetCurrentThreadId;   // import
+constexpr u32 kText_LoadWaitQuit = game::exe::var::text::LoadWaitQuit;   // "LoadWaitQuit"
+constexpr u32 kText_japan = game::exe::var::text::japan;   // "japan"
+constexpr u32 kText_message = game::exe::var::text::message;   // "message"
+constexpr u32 kText_multi = game::exe::var::text::multi;   // "multi"
+constexpr u32 kText_panel = game::exe::var::text::panel;   // "panel"
+constexpr u32 kText_time = game::exe::var::text::time;   // "time"
+constexpr u32 kText_training = game::exe::var::text::training;   // "training"
+constexpr u32 kText_usa = game::exe::var::text::usa;   // "usa"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline s32& g_E08060 = global<s32>(game::exe::var::data::data_E08060);
+inline s32& g_E08064 = global<s32>(game::exe::var::data::data_E08064);
+inline s32& g_E08068 = global<s32>(game::exe::var::data::data_E08068);
+inline s32& g_E0806C = global<s32>(game::exe::var::data::data_E0806C);
+inline s32& g_E17660 = global<s32>(game::exe::var::data::data_E17660);
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Object_22>& g_1090AB0 = global<Ref<Object_22>>(game::exe::var::timer);
+inline s32& g_1090AB8 = global<s32>(game::exe::var::data::data_1090AB8);
 namespace exe {
-inline s32 GuiTextPool_Destroy(Word self) { return call<s32>(0xAB7420, self); }
-inline s32 String_SplitNonemptyOnByte(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BD20A0, 0xBD20A0, self, edx_, {a1}); }
-inline Object_14* operator_new(Word a1) { return call<Object_14*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 function_BF8417(Word a1) { return call<s32>(0xBF8417, 0, {a1}); }
-inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, 0x408120, self, {a1, a2, a3}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 CountedPtrArray_Reserve(Word self, Word a1) { return call<s32>(0x41E490, self, {a1}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
-inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, 0x427110, self, {a1}); }
-inline s32 VehicleClassPartyRows_Reserve(Word self, Word a1) { return callVia<s32>(k3_00435960, 0x435960, self, {a1}); }
-inline s32 Game_RequestState(Word self, Word a1) { return callVia<s32>(k3_004D7920, 0x4D7920, self, {a1}); }
+inline s32 GuiTextPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiTextPool_Destroy, self); }
+inline s32 String_SplitNonemptyOnByte(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BD20A0, game::exe::fn::other::BSP_String_SplitNonemptyOnByte, self, edx_, {a1}); }
+inline Object_14* operator_new(Word a1) { return call<Object_14*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 function_BF8417(Word a1) { return call<s32>(game::exe::fn::other::fn_BF8417, 0, {a1}); }
+inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, game::exe::fn::other::BSP_LegacySboString_AssignSubstring, self, {a1, a2, a3}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 CountedPtrArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_0041E490, game::exe::fn::other::BSP_CountedPtrArray_Reserve, self, {a1}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
+inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, game::exe::fn::stringArray::resize, self, {a1}); }
+inline s32 VehicleClassPartyRows_Reserve(Word self, Word a1) { return callVia<s32>(k3_00435960, game::exe::fn::other::BSP_VehicleClassPartyRows_Reserve, self, {a1}); }
+inline s32 Game_RequestState(Word self, Word a1) { return callVia<s32>(k3_004D7920, game::exe::fn::menu::requestState, self, {a1}); }
 }
 }

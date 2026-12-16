@@ -53,15 +53,15 @@ void XLiveSystem_PumpSigninUi(XLiveSystem* self) {
         object->field_14 = 0;
         object->field_18 = 0;
         local.field_0 = value_14;
-        if (value_14 == 0) local.field_0 = 0xf8abf8;
+        if (value_14 == 0) local.field_0 = game::exe::var::data::data_F8ABF8;
         const s32 value_C = local.field_C;
         local.field_4 = value_C;
-        if (value_C == 0) local.field_4 = 0xf8abf8;
+        if (value_C == 0) local.field_4 = game::exe::var::data::data_F8ABF8;
         if (self->field_3E8 == 0) {
             s32 value_1C = local.field_1C;
-            if (value_1C == 0) value_1C = 0xf8abf8;
+            if (value_1C == 0) value_1C = game::exe::var::data::data_F8ABF8;
             s32 value_24 = local.field_24;
-            if (value_24 == 0) value_24 = 0xf8abf8;
+            if (value_24 == 0) value_24 = game::exe::var::data::data_F8ABF8;
             if (exe::XShowMessageBoxUI(self->items_8C[202], value_24, value_1C, 2, &local, 0, 1, &self->field_3DC, object) == 997) {
                 self->items_8C[201] = 2;
                 exe::function_4254B0(kText_XenonSystemManager_ChangeState_To_d, 2);
@@ -174,7 +174,7 @@ void XLiveSystem_PumpSigninUi(XLiveSystem* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA40510, "auto_network", "XLiveSystem_PumpSigninUi", GAME_MEMBER(XLiveSystem_PumpSigninUi)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_PumpSigninUi), "auto_network", "XLiveSystem_PumpSigninUi", GAME_MEMBER(XLiveSystem_PumpSigninUi)},
 };
 const bool installed = install(rows);
 }  // namespace

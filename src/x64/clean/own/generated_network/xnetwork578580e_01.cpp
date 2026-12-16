@@ -13,7 +13,7 @@ void SessionBrowserRow_UpdatePingIcons(SessionBrowserRow* self, float x1) {
     at<s32>(&string, 8) = addressOf(self);
     string.length = -0xE086A8;
     s32 length2 = -0xE086A8;
-    auto* object = pointer<Object_3>(0xE0874C);
+    auto* object = pointer<Object_3>(game::exe::var::data::data_E0874C);
     s32 value = 0;
     String string2{};
     String string3{};
@@ -55,18 +55,18 @@ void SessionBrowserRow_UpdatePingIcons(SessionBrowserRow* self, float x1) {
             string3.destroy();
         }
         object = advance(object, 4);
-        if (s32(addressOf(object)) >= 0xe08760) break;
+        if (s32(addressOf(object)) >= s32(game::exe::var::data::data_E08760)) break;
         length2 = string.length;
     }
     const s32 value3 = value >= 2 ? value < 4 : 2;
-    auto* object6 = pointer<Object_5>(0xE0874C);
+    auto* object6 = pointer<Object_5>(game::exe::var::data::data_E0874C);
     for (;;) {
         const s32 value_0 = object6->field_0;
         string.construct(pointer<char>(value_0));
         callVirtual(exe::GuiWidget_FindChildByName(at<s32>(&string, 8), &string, 1), 34, {value3, 0, 1.0f});
         string.destroy();
         object6 = advance(object6, 4);
-        if (s32(addressOf(object6)) >= 0xe08760) return;
+        if (s32(addressOf(object6)) >= s32(game::exe::var::data::data_E08760)) return;
     }
 }
 
@@ -172,7 +172,7 @@ u32 MultiSessionBrowserScreen_AppendRecordRows(MultiSessionBrowserScreen* self) 
         exe::NativeString_Resize(&string6, 1, 1);
         auto* characters = string6.characters.get();
         const s32 length2 = string6.length;
-        if (characters) std::memcpy(characters, pointer<void>(0xCE7898u), u32(length2 + 1));
+        if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::rdata_CE7898), u32(length2 + 1));
         auto* concat = exe::NativeString_Concat(exe::NativeString_FromInt(&string10, object->field_28), &string9, &string6);
         auto* concatInt = exe::NativeString_ConcatInt(concat, &string8, object->field_2C);
         exe::GuiText_SetLocalisedSource(at<s32>(&string2, 8), 0, concatInt, 0);
@@ -207,29 +207,29 @@ u32 MultiSessionBrowserScreen_AppendRecordRows(MultiSessionBrowserScreen* self) 
         }
         else {
             if (!(g_E194A8 & 1)) {
-                global<u32>(0xE194A8) |= 1;
+                global<u32>(game::exe::var::data::data_E194A8) |= 1;
                 g_E19498 = 1.0f;
                 g_E1949C = 0.0f;
                 g_E194A0 = 0.0f;
                 g_E194A4 = 1.0f;
             }
-            callVirtual(pointer<void>(at<s32>(&string, 8)), 20, {0xE19498u});
+            callVirtual(pointer<void>(at<s32>(&string, 8)), 20, {game::exe::var::data::data_E19498});
             if (!(g_E194A8 & 1)) {
-                global<u32>(0xE194A8) |= 1;
+                global<u32>(game::exe::var::data::data_E194A8) |= 1;
                 g_E19498 = 1.0f;
                 g_E1949C = 0.0f;
                 g_E194A0 = 0.0f;
                 g_E194A4 = 1.0f;
             }
-            callVirtual(pointer<void>(at<s32>(&string4, 8)), 20, {0xE19498u});
+            callVirtual(pointer<void>(at<s32>(&string4, 8)), 20, {game::exe::var::data::data_E19498});
             if (!(g_E194A8 & 1)) {
-                global<u32>(0xE194A8) |= 1;
+                global<u32>(game::exe::var::data::data_E194A8) |= 1;
                 g_E19498 = 1.0f;
                 g_E1949C = 0.0f;
                 g_E194A0 = 0.0f;
                 g_E194A4 = 1.0f;
             }
-            callVirtual(pointer<void>(at<s32>(&string2, 8)), 20, {0xE19498u});
+            callVirtual(pointer<void>(at<s32>(&string2, 8)), 20, {game::exe::var::data::data_E19498});
         }
         auto* guiWidget_8 = local2.guiWidget_8.get();
         exe::GuiListbox_InsertRow(at<s32>(pointer<u8>(at<s32>(&string6, 8)), 48), guiWidget_8, 0, 0);
@@ -717,16 +717,16 @@ void MultiSessionBrowserScreen_Update(MultiSessionBrowserScreen* self, s32 arg1)
 }
 
 x32::Rep rows[] = {
-    {0x578580, "auto_network", "SessionBrowserRow_UpdatePingIcons", GAME_MEMBER(SessionBrowserRow_UpdatePingIcons)},
-    {0x5787E0, "auto_network", "MultiSessionBrowserScreen_OnListboxSelectionChanged", GAME_MEMBER(MultiSessionBrowserScreen_OnListboxSelectionChanged)},
-    {0x579980, "auto_network", "MultiSessionBrowserScreen_AppendRecordRows", GAME_MEMBER(MultiSessionBrowserScreen_AppendRecordRows)},
-    {0x57A680, "auto_network", "MultiSessionBrowserScreen_Enter", GAME_MEMBER(MultiSessionBrowserScreen_Enter)},
-    {0x57A910, "auto_network", "MultiSessionBrowserScreen_ApplyFilterEdit", GAME_MEMBER(MultiSessionBrowserScreen_ApplyFilterEdit)},
-    {0x57AC10, "auto_network", "MultiSessionBrowserScreen_FinishJoin", GAME_MEMBER(MultiSessionBrowserScreen_FinishJoin)},
-    {0x57AE50, "auto_network", "MultiSessionBrowserScreen_JoinSelected", GAME_MEMBER(MultiSessionBrowserScreen_JoinSelected)},
-    {0x57AEF0, "auto_network", "MultiSessionBrowserScreen_OnListboxActivate", GAME_MEMBER(MultiSessionBrowserScreen_OnListboxActivate)},
-    {0x57B530, "auto_network", "MultiSessionBrowserScreen_PollSessionList", GAME_MEMBER(MultiSessionBrowserScreen_PollSessionList)},
-    {0x57B600, "auto_network", "MultiSessionBrowserScreen_Update", GAME_MEMBER(MultiSessionBrowserScreen_Update)},
+    {EXE_ROW(fn::hud::BSP_SessionBrowserRow_UpdatePingIcons), "auto_network", "SessionBrowserRow_UpdatePingIcons", GAME_MEMBER(SessionBrowserRow_UpdatePingIcons)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan), "auto_network", "MultiSessionBrowserScreen_OnListboxSelectionChanged", GAME_MEMBER(MultiSessionBrowserScreen_OnListboxSelectionChanged)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_AppendRecordRows), "auto_network", "MultiSessionBrowserScreen_AppendRecordRows", GAME_MEMBER(MultiSessionBrowserScreen_AppendRecordRows)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_Enter), "auto_network", "MultiSessionBrowserScreen_Enter", GAME_MEMBER(MultiSessionBrowserScreen_Enter)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_ApplyFilterEdit), "auto_network", "MultiSessionBrowserScreen_ApplyFilterEdit", GAME_MEMBER(MultiSessionBrowserScreen_ApplyFilterEdit)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_FinishJoin), "auto_network", "MultiSessionBrowserScreen_FinishJoin", GAME_MEMBER(MultiSessionBrowserScreen_FinishJoin)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_JoinSelected), "auto_network", "MultiSessionBrowserScreen_JoinSelected", GAME_MEMBER(MultiSessionBrowserScreen_JoinSelected)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_OnListboxActivate), "auto_network", "MultiSessionBrowserScreen_OnListboxActivate", GAME_MEMBER(MultiSessionBrowserScreen_OnListboxActivate)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_PollSessionList), "auto_network", "MultiSessionBrowserScreen_PollSessionList", GAME_MEMBER(MultiSessionBrowserScreen_PollSessionList)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_Update), "auto_network", "MultiSessionBrowserScreen_Update", GAME_MEMBER(MultiSessionBrowserScreen_Update)},
 };
 extern "C" const x32::Fn k3a_00578580 = GAME_MEMBER(SessionBrowserRow_UpdatePingIcons); extern "C" void k3_00578580(x32::Cpu& c) { k3a_00578580(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0057A910 = GAME_MEMBER(MultiSessionBrowserScreen_ApplyFilterEdit); extern "C" void k3_0057A910(x32::Cpu& c) { k3a_0057A910(c); }   // K3 direct target

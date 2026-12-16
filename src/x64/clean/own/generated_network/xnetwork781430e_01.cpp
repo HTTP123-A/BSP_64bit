@@ -195,7 +195,7 @@ void MultiScore_SyncToPeer(MultiScore* self, u32 extra, Ref<Object_11>* to, u32)
                         exe::LuaObject_Destruct(&missionLuaVariant.field_50, isString);
                         exe::LuaObject_IterateNext(&netTableKey.field_18, &missionLuaVariant.field_C, &missionLuaVariant.field_20);
                     }
-                    auto* appendCString = exe::StringBuilder_AppendCString(exe::StringBuilder_AppendInt(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendInt(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendCString(exe::StringBuilder_Construct(&missionLuaVariant.field_34), extra, kText_MultiScore_save), extra, 0xcf5980), value_20), extra, kText_copy_table), extra, kText_MultiScore), extra, 0xcf5980), value_20), extra, kText_x);
+                    auto* appendCString = exe::StringBuilder_AppendCString(exe::StringBuilder_AppendInt(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendInt(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendCString(exe::StringBuilder_Construct(&missionLuaVariant.field_34), extra, kText_MultiScore_save), extra, s32(game::exe::var::rdata::rdata_CF5980)), value_20), extra, kText_copy_table), extra, kText_MultiScore), extra, s32(game::exe::var::rdata::rdata_CF5980)), value_20), extra, kText_x);
                     string.length = 0;
                     string.characters.address = 0;
                     char* characters{};
@@ -211,7 +211,7 @@ void MultiScore_SyncToPeer(MultiScore* self, u32 extra, Ref<Object_11>* to, u32)
                         if (appendCString->field_0 != 0) std::memcpy(characters, pointer<void>(appendCString->field_4), u32(length2));
                     }
                     exe::StringBuilder_Destroy(&missionLuaVariant.field_34);
-                    auto* p = characters ? characters : pointer<char>(0xF871AC);
+                    auto* p = characters ? characters : pointer<char>(game::exe::var::data::data_F871AC);
                     auto* doBuffer = exe::LuaStateOwner_DoBuffer(&luaStateOwner, p, length2);
                     if (missionLuaVariant.field_8 != 0) {
                         const s32 construct = exe::NetTableSyncMessage_Construct(&missionLuaVariantMap.field_24, &missionLuaVariant);
@@ -317,18 +317,18 @@ void SessionTransportBuffers_Destroy(SessionTransportBuffers* self) {
 void enter_782020(Cpu& c) { enterPrivate(c, 2, [&] { return MultiScore_SyncToPeer(incoming<MultiScore*>(c.ecx), incoming<u32>(c.ebx), incomingArgument<Ref<Object_11>*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x781430, "auto_network", "NetTableKey_SetString", GAME_MEMBER(NetTableKey_SetString)},
-    {0x781540, "auto_network", "NetTableSyncEntity_CopyName", GAME_MEMBER(NetTableSyncEntity_CopyName)},
-    {0x781590, "auto_network", "NetTableSyncMessage_Write", GAME_MEMBER(NetTableSyncMessage_Write)},
-    {0x782020, "auto_network", "MultiScore_SyncToPeer", enter_782020},
-    {0x782790, "auto_network", "function_782790", GAME_MEMBER(function_782790)},
-    {0x7827D0, "auto_network", "SessionTarget_ReleaseSlot", GAME_MEMBER(SessionTarget_ReleaseSlot)},
-    {0x782840, "auto_network", "SessionTransport_TickCountdown", GAME_MEMBER(SessionTransport_TickCountdown)},
-    {0x782870, "auto_network", "SessionTransport_StepCurrent", GAME_MEMBER(SessionTransport_StepCurrent)},
-    {0x782880, "auto_network", "MNetworkClient_OpenAndSetState2", GAME_MEMBER(MNetworkClient_OpenAndSetState2)},
-    {0x7828C0, "auto_network", "MNetworkClient_DisconnectAndSetState2", GAME_MEMBER(MNetworkClient_DisconnectAndSetState2)},
-    {0x783080, "auto_network", "SessionTransportBuffers_Construct", GAME_MEMBER(SessionTransportBuffers_Construct)},
-    {0x7830F0, "auto_network", "SessionTransportBuffers_Destroy", GAME_MEMBER(SessionTransportBuffers_Destroy)},
+    {EXE_ROW(fn::other::BSP_NetTableKey_SetString), "auto_network", "NetTableKey_SetString", GAME_MEMBER(NetTableKey_SetString)},
+    {EXE_ROW(fn::other::BSP_NetTableSyncEntity_CopyName), "auto_network", "NetTableSyncEntity_CopyName", GAME_MEMBER(NetTableSyncEntity_CopyName)},
+    {EXE_ROW(fn::network::NetTableSyncMessage_Write), "auto_network", "NetTableSyncMessage_Write", GAME_MEMBER(NetTableSyncMessage_Write)},
+    {s32(game::exe::fn::network::BSP_MultiScore_SyncToPeer), "auto_network", "MultiScore_SyncToPeer", enter_782020},
+    {EXE_ROW(fn::network::fn_782790), "auto_network", "function_782790", GAME_MEMBER(function_782790)},
+    {EXE_ROW(fn::ai::BSP_SessionTarget_ReleaseSlot), "auto_network", "SessionTarget_ReleaseSlot", GAME_MEMBER(SessionTarget_ReleaseSlot)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_TickCountdown), "auto_network", "SessionTransport_TickCountdown", GAME_MEMBER(SessionTransport_TickCountdown)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_StepCurrent), "auto_network", "SessionTransport_StepCurrent", GAME_MEMBER(SessionTransport_StepCurrent)},
+    {EXE_ROW(fn::network::MNetworkClient_OpenAndSetState2), "auto_network", "MNetworkClient_OpenAndSetState2", GAME_MEMBER(MNetworkClient_OpenAndSetState2)},
+    {EXE_ROW(fn::network::MNetworkClient_DisconnectAndSetState2), "auto_network", "MNetworkClient_DisconnectAndSetState2", GAME_MEMBER(MNetworkClient_DisconnectAndSetState2)},
+    {EXE_ROW(fn::network::BSP_SessionTransportBuffers_Construct), "auto_network", "SessionTransportBuffers_Construct", GAME_MEMBER(SessionTransportBuffers_Construct)},
+    {EXE_ROW(fn::network::SessionTransportBuffers_Destroy), "auto_network", "SessionTransportBuffers_Destroy", GAME_MEMBER(SessionTransportBuffers_Destroy)},
 };
 extern "C" const x32::Fn k3a_00781430 = GAME_MEMBER(NetTableKey_SetString); extern "C" void k3_00781430(x32::Cpu& c) { k3a_00781430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00781540 = GAME_MEMBER(NetTableSyncEntity_CopyName); extern "C" void k3_00781540(x32::Cpu& c) { k3a_00781540(c); }   // K3 direct target

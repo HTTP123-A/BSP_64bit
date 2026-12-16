@@ -22,7 +22,7 @@ void ShipIdleRecord_Destruct(ShipIdleRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0x82E280, "auto_ships", "ShipIdleRecord_Destruct", GAME_MEMBER(ShipIdleRecord_Destruct)},
+    {EXE_ROW(fn::ships::BSP_ShipIdleRecord_Destruct), "auto_ships", "ShipIdleRecord_Destruct", GAME_MEMBER(ShipIdleRecord_Destruct)},
 };
 extern "C" const x32::Fn k3a_0082E280 = GAME_MEMBER(ShipIdleRecord_Destruct); extern "C" void k3_0082E280(x32::Cpu& c) { k3a_0082E280(c); }   // K3 direct target
 const bool installed = install(rows);

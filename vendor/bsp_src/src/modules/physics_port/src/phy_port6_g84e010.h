@@ -15,12 +15,12 @@ inline u32 min_ref(u32 a, u32 b) { a = x87copy(a); b = x87copy(b); return fbits(
 inline u32 max_ref(u32 a, u32 b) { a = x87copy(a); b = x87copy(b); return fbits(a) > fbits(b) ? a : b; }
 
 enum : u32 {
-    SlotCount = 0x71BE60, ResolveObject = 0x521EA0, RaiseStage = 0x71D810, RaiseOverride = 0x71D9E0,
-    RefreshWorld = 0x414DB0, OptVecGetOrDef = 0x59BD20, WorldPos = 0x427EB0, VKindIs1Or2 = 0x6BC030,
-    GameTuning = 0x42E740, IsAiHeld = 0x927F10, FollowStep = 0x7ADD70, StrAssign = 0x41E870, ReportCommand = 0x984300,
-    PoolGet = 0x419CC0, PoolReturn = 0xBD1510, ResolveRTB = 0x7F16D0, SendClear = 0x71D880, IssueCommand = 0x71ECF0,
-    TargetFromEntity = 0x465080, HeadingToDir = 0x6BC0C0,
-    CmdT68 = 0xE08F68, CmdT80 = 0xE08F80, CmdT88 = 0xE08F88, CmdT90 = 0xE08F90, CmdT98 = 0xE08F98, CmdTA0 = 0xE08FA0
+    SlotCount = ::game::exe::fn::planes::countOrders, ResolveObject = ::game::exe::fn::crew::orderedTarget, RaiseStage = ::game::exe::fn::weapons::BSP_WeaponDirector_RaiseCommandStage, RaiseOverride = ::game::exe::fn::planes::raiseStage,
+    RefreshWorld = ::game::exe::fn::entity::refreshWorld, OptVecGetOrDef = ::game::exe::fn::other::BSP_OptionalVector3_GetOrDefault, WorldPos = ::game::exe::fn::entity::worldPosition, VKindIs1Or2 = ::game::exe::fn::planes::isAttackOrder,
+    GameTuning = ::game::exe::fn::settings::tuning, IsAiHeld = ::game::exe::fn::entity::isComputerPlayer, FollowStep = ::game::exe::fn::path::follow, StrAssign = ::game::exe::fn::other::BSP_NativeString_Assign, ReportCommand = ::game::exe::fn::missionScript::reportOrder,
+    PoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, PoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, ResolveRTB = ::game::exe::fn::planes::findWayHome, SendClear = ::game::exe::fn::planes::clearOrders, IssueCommand = ::game::exe::fn::planes::issueOrder,
+    TargetFromEntity = ::game::exe::fn::planes::targetOfUnit, HeadingToDir = ::game::exe::fn::math::directionOf,
+    CmdT68 = ::game::exe::var::ai::moveOrder, CmdT80 = ::game::exe::var::ai::followPath, CmdT88 = ::game::exe::var::ai::patrol, CmdT90 = ::game::exe::var::ai::returnToMap, CmdT98 = ::game::exe::var::returnToBaseOrder, CmdTA0 = ::game::exe::var::ship::moveCommand
 };
 
 }  // namespace p6g84e010
@@ -124,19 +124,19 @@ template <class E> void plane_squadron_cmd_block_step(E& e, u32 s) {
         const u32 p2 = plane();
         const float val = (float)call_d(e, vfn(e, p2, 0x50), p2, {});
         const u32 cur = e.r32(s + 0x1A4) + 0x10;               // 71BFF0(0) inline: [1A4h] (!= 0) + 10h
-        const u32 ok = call_i(e, FollowStep, cur, {F + 0x1C, x87copy(rad), l18, bitsf(val), 0x3ECCCCCDu, 0});
+        const u32 ok = call_i(e, FollowStep, cur, {F + 0x1C, x87copy(rad), l18, bitsf(val), ::game::exe::floatBits(0.4f), 0});
         if (ok & 0xFF) {
             raise(2);
-            call_v(e, StrAssign, F + 0x24, {0xD09FD8});
-            e.w32(F + 0x38, e.r32(0xF87574));
-            e.w32(F + 0x3C, e.r32(0xF87578));
-            e.w32(F + 0x40, e.r32(0xF8757C));
+            call_v(e, StrAssign, F + 0x24, {::game::exe::var::text::finished});
+            e.w32(F + 0x38, e.r32(::game::exe::var::nowhere));
+            e.w32(F + 0x3C, e.r32(::game::exe::var::data::data_F87578));
+            e.w32(F + 0x40, e.r32(::game::exe::var::data::data_F8757C));
             e.w16(F + 0x30, 0);
             e.w32(F + 0x34, 0);
             e.w8(F + 0x30, 0);
             e.w16(F + 0x32, 0);
             e.w32(F + 0x44, 0);
-            call_v(e, ReportCommand, e.r32(0xF8A0C4), {e.r32(s + 0x224), F + 0x30, CmdT80, F + 0x24});
+            call_v(e, ReportCommand, e.r32(::game::exe::var::missionEvents), {e.r32(s + 0x224), F + 0x30, CmdT80, F + 0x24});
             const u32 sp = e.r32(F + 0x28);
             if (sp) {
                 const u32 len = e.r32(F + 0x24) + 1;
@@ -184,7 +184,7 @@ template <class E> void plane_squadron_cmd_block_step(E& e, u32 s) {
         to595 = true;
     } else {
         const u32 c = e.r32(s + 0x224);
-        if (e.r8(c + 0x369) && e.r8(0xE17BF2)) {
+        if (e.r8(c + 0x369) && e.r8(::game::exe::var::ai::squadronsStayValue)) {
             to595 = true;
         } else if (e.r8(c + 0x368)) {
             to595 = true;
@@ -299,8 +299,8 @@ int dispatch6_g84e010(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, flo
     auto F = [&](int i) { return fbits(A(i)); };
     (void)e; (void)self; (void)eax; (void)st0; (void)A; (void)F;
     switch (fn) {
-    case 0x84E010: plane_squadron_cmd_block_step(e, self); return 0;
-    case 0x9D8CE0: ship_ai_predict_track_crossing(e, self, A(0), A(1)); return 0;
+    case ::game::exe::fn::script::PlaneSquadronCommandBlock_Step: plane_squadron_cmd_block_step(e, self); return 0;
+    case ::game::exe::fn::ships::BSP_ShipAi_PredictTrackCrossing: ship_ai_predict_track_crossing(e, self, A(0), A(1)); return 0;
     default: return 1;
     }
 }

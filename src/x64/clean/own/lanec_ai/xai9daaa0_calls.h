@@ -4,8 +4,8 @@
 #include "xai9daaa0_types.h"
 
 namespace game::xai9daaa0 {
-constexpr u32 kTable_Vt00D056D0 = 0xD056D0;   // table of functions
+constexpr u32 kTable_Vt00D056D0 = game::exe::var::rdata::rdata_D056D0;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

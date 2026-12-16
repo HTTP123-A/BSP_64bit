@@ -214,8 +214,8 @@ void HudMapScreen_HideUnusedArrowWidgets(HudMapScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x58F5B0, "auto_menu", "MainMenu_BindObjectiveGroups", GAME_MEMBER(MainMenu_BindObjectiveGroups)},
-    {0x59F9B0, "auto_menu", "HudMapScreen_HideUnusedArrowWidgets", GAME_MEMBER(HudMapScreen_HideUnusedArrowWidgets)},
+    {EXE_ROW(fn::script::BSP_MainMenu_BindObjectiveGroups), "auto_menu", "MainMenu_BindObjectiveGroups", GAME_MEMBER(MainMenu_BindObjectiveGroups)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_HideUnusedArrowWidgets), "auto_menu", "HudMapScreen_HideUnusedArrowWidgets", GAME_MEMBER(HudMapScreen_HideUnusedArrowWidgets)},
 };
 extern "C" const x32::Fn k3a_0059F9B0 = GAME_MEMBER(HudMapScreen_HideUnusedArrowWidgets); extern "C" void k3_0059F9B0(x32::Cpu& c) { k3a_0059F9B0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -2,17 +2,17 @@
 #include "render_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/mesh_streams.h"
+#include "../exe/addresses.h"
 
 namespace game::render {
 namespace {
 // ---- sections
 struct WholeSection : Section { u32 unknown54; u8 isIndexed, a[3]; Counted<CountedObject> unknown5C; Counted<CountedObject>& unknown38() { return *reinterpret_cast<Counted<CountedObject>*>(&bounds[5]); } };
-constexpr u32 kSectionTable = 0xD63194;
 AT(WholeSection, isIndexed, 0x58);
 Section* constructSection(WholeSection* self) {
     constexpr u32 kSize = 0x60;
     std::memset(static_cast<void*>(self), 0, kSize);
-    self->table = kSectionTable;
+    self->table = ::game::exe::vtable::RenderSection;
     self->users = 1;
     self->primitive = kTriangleList;
     self->bounds[0] = self->bounds[1] = self->bounds[2] = self->bounds[4] = 0;
@@ -21,7 +21,7 @@ Section* constructSection(WholeSection* self) {
     return self;
 }
 Section* createSection() {
-    auto* section = call<WholeSection*>(calls::kTakeSection, 0);
+    auto* section = call<WholeSection*>(::game::exe::fn::section::take, 0);
     return section ? constructSection(section) : nullptr;
 }
 void setMaterial(Section* self, Material* material) { self->material.set(material); }
@@ -47,11 +47,11 @@ void emptySection(Section* self) {
     self->layout.set(nullptr);
 }
 void destructSection(WholeSection* self) {
-    self->table = kSectionTable;
+    self->table = ::game::exe::vtable::RenderSection;
     self->unknown38().set(nullptr);
     self->unknown5C.set(nullptr);
     emptySection(self);
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 void rebuildLayout(Section* self, Geometry* from) {                       // after the streams of the geometry changed
     constexpr int kDeclarationOf = 9;
@@ -79,8 +79,11 @@ void forgetBounds(WholeGeometry* self) {
     self->bounds().isKnown = 0;
     self->bounds().sphere = {0, 0, 0, 0};
 }
-void forgetSections(Geometry* self) {
-    for (u32 i = 0; i < self->sectionCount; ++i) self->sections[i].set(nullptr);
+void forgetSections(Geometry* self) {                                     // as B73C10: each section has one user less, the list keeps its words, its count goes to 0
+    for (s32 i = 0; i < static_cast<s32>(self->sectionCount); ++i) {
+        Section* section = self->sections[i].get();
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&section->users)) == 0) callVirtual(section, 0);
+    }
     self->sectionCount = 0;
 }
 
@@ -111,15 +114,14 @@ Lighting* lightingOf(MaterialFields* self, u32) { return &self->lighting; }
 String* effectName(Effect* self) { return &self->name; }
 void setEffectOrder(Effect* self, s32 order) { self->order = order; }
 // a number of a shader by name: the material is told where its value stands
-constexpr u32 kAddParameter = 0xB17E10;
-template <u32 FLOATS, bool IS_MATRIX = false> u32 addNumber(Material* self, const String* name, const void* value) { return call(kAddParameter, self, {name, value, FLOATS, static_cast<u32>(IS_MATRIX)}); }
-u32 addList(Material* self, const String* name, const Vec4* values, u32 count) { return call(kAddParameter, self, {name, values, 4 * count, 0}); }
+template <u32 FLOATS, bool IS_MATRIX = false> u32 addNumber(Material* self, const String* name, const void* value) { return call(::game::exe::fn::render::addParameter, self, {name, value, FLOATS, static_cast<u32>(IS_MATRIX)}); }
+u32 addList(Material* self, const String* name, const Vec4* values, u32 count) { return call(::game::exe::fn::render::addParameter, self, {name, values, 4 * count, 0}); }
 
 // ---- where a camera draws to
 struct TargetFields : CountedObject { Counted<Surface> colours[4]; Counted<Surface> depth; u32 sizes[7], unknown38; u8 hasGamma; };
 AT(TargetFields, depth, 0x18); AT(TargetFields, hasGamma, 0x3C);
 TargetFields* constructTargets(TargetFields* self) {
-    self->table = 0xD5E600;
+    self->table = ::game::exe::vtable::FrameTargets;
     self->users = 1;
     std::memset(self->colours, 0, 0x38 - 8);
     self->unknown38 = 0;

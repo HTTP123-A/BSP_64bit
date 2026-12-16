@@ -42,7 +42,7 @@ void function_AE8070(Object_1* self, u32, FoliageTypeRecordVector* foliageTypeRe
             const s32 value4 = s32(self->foliageTypeRecordVector_8.address - addressOf(foliageTypeRecordVector_4)) / 24;
             value3 = value4;
         }
-        if (u32(0xaaaaaaa - value3) < arg3) exe::function_AD83D0();
+        if (u32(s32(maxItems(24)) - value3) < arg3) exe::function_AD83D0();
         s32 value5{};
         if (!foliageTypeRecordVector_4) {
             value5 = 0;
@@ -73,7 +73,7 @@ void function_AE8070(Object_1* self, u32, FoliageTypeRecordVector* foliageTypeRe
         }
         else {
             const s32 value11 = value >> 1;
-            u32 value12 = u32(0xaaaaaaa - value11) >= value ? u32(s32(value) + value11) : 0u;
+            u32 value12 = u32(s32(maxItems(24)) - value11) >= value ? u32(s32(value) + value11) : 0u;
             s32 value13{};
             if (!foliageTypeRecordVector_4) {
                 value13 = 0;
@@ -316,18 +316,18 @@ Object_14* function_AEB770(Object_14* self, Object_15* field) {
 }
 
 x32::Rep rows[] = {
-    {0xAE7EB0, "auto_scene", "function_AE7EB0", GAME_MEMBER(function_AE7EB0)},
-    {0xAE8070, "auto_scene", "function_AE8070", GAME_MEMBER(function_AE8070)},
-    {0xAE9870, "auto_scene", "TerrainWeakLink_Construct", GAME_MEMBER(TerrainWeakLink_Construct)},
-    {0xAE9930, "auto_scene", "TerrainWeakLink_Destruct", GAME_MEMBER(TerrainWeakLink_Destruct)},
-    {0xAEAAA0, "auto_scene", "vsub_cross", GAME_MEMBER(vsub_cross)},
-    {0xAEADE0, "auto_scene", "function_AEADE0", GAME_MEMBER(function_AEADE0)},
-    {0xAEAE70, "auto_scene", "function_AEAE70", GAME_MEMBER(function_AEAE70)},
-    {0xAEB0B0, "auto_scene", "vsub_iter_step_xz", GAME_MEMBER(vsub_iter_step_xz)},
-    {0xAEB430, "auto_scene", "vsub_iter_init", GAME_MEMBER(vsub_iter_init)},
-    {0xAEB680, "auto_scene", "vsub_iter_crosses", GAME_MEMBER(vsub_iter_crosses)},
-    {0xAEB6D0, "auto_scene", "vsub_iter_step", GAME_MEMBER(vsub_iter_step)},
-    {0xAEB770, "auto_scene", "function_AEB770", GAME_MEMBER(function_AEB770)},
+    {EXE_ROW(fn::scene::fn_AE7EB0), "auto_scene", "function_AE7EB0", GAME_MEMBER(function_AE7EB0)},
+    {EXE_ROW(fn::scene::function_AE8070), "auto_scene", "function_AE8070", GAME_MEMBER(function_AE8070)},
+    {EXE_ROW(fn::ocean::BSP_TerrainWeakLink_Construct), "auto_scene", "TerrainWeakLink_Construct", GAME_MEMBER(TerrainWeakLink_Construct)},
+    {EXE_ROW(fn::ocean::BSP_TerrainWeakLink_Destruct), "auto_scene", "TerrainWeakLink_Destruct", GAME_MEMBER(TerrainWeakLink_Destruct)},
+    {EXE_ROW(fn::other::vsub_cross_00aeaaa0), "auto_scene", "vsub_cross", GAME_MEMBER(vsub_cross)},
+    {EXE_ROW(fn::scene::fn_AEADE0), "auto_scene", "function_AEADE0", GAME_MEMBER(function_AEADE0)},
+    {EXE_ROW(fn::scene::function_AEAE70), "auto_scene", "function_AEAE70", GAME_MEMBER(function_AEAE70)},
+    {EXE_ROW(fn::other::vsub_iter_step_xz_00aeb0b0), "auto_scene", "vsub_iter_step_xz", GAME_MEMBER(vsub_iter_step_xz)},
+    {EXE_ROW(fn::scene::vsub_iter_init), "auto_scene", "vsub_iter_init", GAME_MEMBER(vsub_iter_init)},
+    {EXE_ROW(fn::scene::vsub_iter_crosses), "auto_scene", "vsub_iter_crosses", GAME_MEMBER(vsub_iter_crosses)},
+    {EXE_ROW(fn::scene::vsub_iter_step), "auto_scene", "vsub_iter_step", GAME_MEMBER(vsub_iter_step)},
+    {EXE_ROW(fn::scene::fn_AEB770), "auto_scene", "function_AEB770", GAME_MEMBER(function_AEB770)},
 };
 extern "C" const x32::Fn k3a_00AE7EB0 = GAME_MEMBER(function_AE7EB0); extern "C" void k3_00AE7EB0(x32::Cpu& c) { k3a_00AE7EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE9870 = GAME_MEMBER(TerrainWeakLink_Construct); extern "C" void k3_00AE9870(x32::Cpu& c) { k3a_00AE9870(c); }   // K3 direct target

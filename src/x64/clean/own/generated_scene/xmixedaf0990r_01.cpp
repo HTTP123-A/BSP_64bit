@@ -38,7 +38,7 @@ Object_1* GraphicsSingleton_00f8c278_Get() {
 }
 
 x32::Rep rows[] = {
-    {0xAF0990, "auto_scene", "GraphicsSingleton_00f8c278_Get", GAME_STDCALL(GraphicsSingleton_00f8c278_Get)},
+    {EXE_ROW(fn::app::BSP_GraphicsSingleton_00f8c278_Get), "auto_scene", "GraphicsSingleton_00f8c278_Get", GAME_STDCALL(GraphicsSingleton_00f8c278_Get)},
 };
 const bool installed = install(rows);
 }  // namespace

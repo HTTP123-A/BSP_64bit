@@ -54,8 +54,8 @@ void VoiceLine_CreateSubtitleWidgets(VoiceLine* self, s32 extra, s32* to) {
         callVirtual(child_A4->field_30.get(), 13, {0});
         callVirtual(child_A4->guiWidget_3C.get(), 13 /* SetVisible */, {0});
         callVirtual(child_A4->guiWidget_40.get(), 13 /* SetVisible */, {0});
-        exe::GuiText_SetLocalisedCString(child_A4->guiText_34, extra, 0xce3a0c, 1);
-        exe::GuiText_SetLocalisedCString(child_A4->guiText_38, extra, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(child_A4->guiText_34, extra, s32(game::exe::var::strings::empty), 1);
+        exe::GuiText_SetLocalisedCString(child_A4->guiText_38, extra, s32(game::exe::var::strings::empty), 1);
     }
     auto* child_5C = g_E198C4->field_A4->field_5C.get();
     float x4{};
@@ -99,7 +99,7 @@ void VoiceLine_CreateSubtitleWidgets(VoiceLine* self, s32 extra, s32* to) {
 void enter_5B8510(Cpu& c) { enterPrivate(c, 1, [&] { return VoiceLine_CreateSubtitleWidgets(incoming<VoiceLine*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x5B8510, "auto_sound", "VoiceLine_CreateSubtitleWidgets", enter_5B8510},
+    {s32(game::exe::fn::hud::BSP_VoiceLine_CreateSubtitleWidgets), "auto_sound", "VoiceLine_CreateSubtitleWidgets", enter_5B8510},
 };
 const bool installed = install(rows);
 }  // namespace

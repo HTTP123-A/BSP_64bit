@@ -127,18 +127,18 @@ Win32FileWriter* function_45C4D0(Win32FileWriter* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x4407E0, "auto_mixed", "function_4407E0", GAME_STDCALL(function_4407E0)},
-    {0x4407F0, "auto_mixed", "function_4407F0", GAME_STDCALL(function_4407F0)},
-    {0x443040, "auto_mixed", "catapult_class_kind", GAME_STDCALL(catapult_class_kind)},
-    {0x443050, "auto_mixed", "function_443050", GAME_STDCALL(function_443050)},
-    {0x448340, "auto_mixed", "function_448340", GAME_MEMBER(function_448340)},
-    {0x4483A0, "auto_mixed", "function_4483A0", GAME_STDCALL(function_4483A0)},
-    {0x4483C0, "auto_mixed", "function_4483C0", GAME_STDCALL(function_4483C0)},
-    {0x454970, "auto_mixed", "function_454970", GAME_MEMBER(function_454970)},
-    {0x455A80, "auto_mixed", "entity_track_find_time", GAME_MEMBER(entity_track_find_time)},
-    {0x456C30, "auto_mixed", "thunk_STL_List_Tidy", GAME_MEMBER(thunk_STL_List_Tidy)},
-    {0x45AFD0, "auto_mixed", "function_45AFD0", GAME_MEMBER(function_45AFD0)},
-    {0x45C4D0, "auto_mixed", "function_45C4D0", GAME_MEMBER(function_45C4D0)},
+    {EXE_ROW(fn::mixed::function_4407E0), "auto_mixed", "function_4407E0", GAME_STDCALL(function_4407E0)},
+    {EXE_ROW(fn::mixed::function_4407F0), "auto_mixed", "function_4407F0", GAME_STDCALL(function_4407F0)},
+    {EXE_ROW(fn::mixed::catapult_class_kind), "auto_mixed", "catapult_class_kind", GAME_STDCALL(catapult_class_kind)},
+    {EXE_ROW(fn::mixed::function_443050), "auto_mixed", "function_443050", GAME_STDCALL(function_443050)},
+    {EXE_ROW(fn::mixed::function_448340), "auto_mixed", "function_448340", GAME_MEMBER(function_448340)},
+    {EXE_ROW(fn::mixed::function_4483A0), "auto_mixed", "function_4483A0", GAME_STDCALL(function_4483A0)},
+    {EXE_ROW(fn::mixed::function_4483C0), "auto_mixed", "function_4483C0", GAME_STDCALL(function_4483C0)},
+    {EXE_ROW(fn::mixed::function_454970), "auto_mixed", "function_454970", GAME_MEMBER(function_454970)},
+    {EXE_ROW(fn::mixed::entity_track_find_time), "auto_mixed", "entity_track_find_time", GAME_MEMBER(entity_track_find_time)},
+    {EXE_ROW(fn::mixed::thunk_STL_List_Tidy), "auto_mixed", "thunk_STL_List_Tidy", GAME_MEMBER(thunk_STL_List_Tidy)},
+    {EXE_ROW(fn::shared::fn_45AFD0), "auto_mixed", "function_45AFD0", GAME_MEMBER(function_45AFD0)},
+    {EXE_ROW(fn::mixed::function_45C4D0), "auto_mixed", "function_45C4D0", GAME_MEMBER(function_45C4D0)},
 };
 extern "C" const x32::Fn k3a_0045AFD0 = GAME_MEMBER(function_45AFD0); extern "C" void k3_0045AFD0(x32::Cpu& c) { k3a_0045AFD0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -5,83 +5,83 @@
 #include "xmenu52fd80e_types.h"
 
 namespace game::xmenu52fd80e {
-constexpr u32 kTable_CreditsScreen = 0xCED200;   // table of functions
-constexpr u32 kTable_CreditsScreen_ = 0xCED1E0;   // table of functions
-constexpr u32 kTable_LuaReader = 0xCE44FC;   // table of functions
-constexpr u32 kTable_LuaReader_ = 0xCE374C;   // table of functions
-constexpr u32 kTable_bad_alloc_std = 0xD6923C;   // table of functions
-constexpr u32 kText_Accept_Text = 0xCED33C;   // "Accept_Text"
-constexpr u32 kText_Checkpoint_Text = 0xCED32C;   // "Checkpoint_Text"
-constexpr u32 kText_Credits = 0xCED24C;   // "Credits"
-constexpr u32 kText_Credits_Items = 0xCED228;   // "Credits_Items"
-constexpr u32 kText_DialogueBox = 0xCED308;   // "_DialogueBox"
-constexpr u32 kText_DialogueFarBlackPlane = 0xCED2DC;   // "_DialogueFarBlackPlane"
-constexpr u32 kText_FE_credits = 0xCED2C4;   // "FE_credits"
-constexpr u32 kText_Gamertag_Text = 0xCED37C;   // "Gamertag_Text"
-constexpr u32 kText_Message_Text = 0xCED36C;   // "Message_Text"
-constexpr u32 kText_No_Text = 0xCED348;   // "No_Text"
-constexpr u32 kText_Options_Listbox = 0xCED35C;   // "Options_Listbox"
-constexpr u32 kText_RowSpace = 0xCED238;   // "RowSpace"
-constexpr u32 kText_Scripts_datatables_Credits_lua = 0xCED254;   // "Scripts/datatables/Credits.lua"
-constexpr u32 kText_Speed = 0xCE69A4;   // "Speed"
-constexpr u32 kText_StartY = 0xCED244;   // "StartY"
-constexpr u32 kText_Yes_Text = 0xCED350;   // "Yes_Text"
-constexpr u32 kText_background_Icon = 0xCED31C;   // "background_Icon"
-constexpr u32 kText_category_template_Text = 0xCED2AC;   // "category_template_Text"
-constexpr u32 kText_clipbox_Clipbox = 0xCED284;   // "clipbox_Clipbox"
-constexpr u32 kText_dialog_BG_FrameBox = 0xCED2F4;   // "dialog_BG_FrameBox"
-constexpr u32 kText_moving_Group = 0xCED274;   // "moving_Group"
-constexpr u32 kText_person_template_Text = 0xCED294;   // "person_template_Text"
-inline Ref<Object_16>& g_E188A8 = global<Ref<Object_16>>(0xE188A8);
-inline Ref<FrontEndScreen>& g_E1930C = global<Ref<FrontEndScreen>>(0xE1930C);
-inline Ref<Object_11>& g_E198AC = global<Ref<Object_11>>(0xE198AC);
-inline Ref<Object_13>& g_E198B4 = global<Ref<Object_13>>(0xE198B4);
-inline Ref<Object_14>& g_E198B8 = global<Ref<Object_14>>(0xE198B8);
-inline s32& g_E198C4 = global<s32>(0xE198C4);
-inline Ref<FrontEndScreen>& g_E198C8 = global<Ref<FrontEndScreen>>(0xE198C8);
-inline u8& g_F88A30 = global<u8>(0xF88A30);
+constexpr u32 kTable_CreditsScreen = game::exe::var::rdata::rdata_CED200;   // table of functions
+constexpr u32 kTable_CreditsScreen_ = game::exe::var::rdata::rdata_CED1E0;   // table of functions
+constexpr u32 kTable_LuaReader = game::exe::vtable::LuaReader;   // table of functions
+constexpr u32 kTable_LuaReader_ = game::exe::var::rdata::rdata_CE374C;   // table of functions
+constexpr u32 kTable_bad_alloc_std = game::exe::var::rdata::rdata_D6923C;   // table of functions
+constexpr u32 kText_Accept_Text = game::exe::var::text::Accept_Text;   // "Accept_Text"
+constexpr u32 kText_Checkpoint_Text = game::exe::var::text::Checkpoint_Text;   // "Checkpoint_Text"
+constexpr u32 kText_Credits = game::exe::var::text::Credits;   // "Credits"
+constexpr u32 kText_Credits_Items = game::exe::var::text::Credits_Items;   // "Credits_Items"
+constexpr u32 kText_DialogueBox = game::exe::var::text::DialogueBox;   // "_DialogueBox"
+constexpr u32 kText_DialogueFarBlackPlane = game::exe::var::text::DialogueFarBlackPlane;   // "_DialogueFarBlackPlane"
+constexpr u32 kText_FE_credits = game::exe::var::text::FE_credits;   // "FE_credits"
+constexpr u32 kText_Gamertag_Text = game::exe::var::text::Gamertag_Text;   // "Gamertag_Text"
+constexpr u32 kText_Message_Text = game::exe::var::text::Message_Text;   // "Message_Text"
+constexpr u32 kText_No_Text = game::exe::var::text::No_Text;   // "No_Text"
+constexpr u32 kText_Options_Listbox = game::exe::var::text::Options_Listbox;   // "Options_Listbox"
+constexpr u32 kText_RowSpace = game::exe::var::text::RowSpace;   // "RowSpace"
+constexpr u32 kText_Scripts_datatables_Credits_lua = game::exe::var::text::Scripts_datatables_Credits_lua;   // "Scripts/datatables/Credits.lua"
+constexpr u32 kText_Speed = game::exe::var::text::Speed;   // "Speed"
+constexpr u32 kText_StartY = game::exe::var::text::StartY;   // "StartY"
+constexpr u32 kText_Yes_Text = game::exe::var::text::Yes_Text;   // "Yes_Text"
+constexpr u32 kText_background_Icon = game::exe::var::text::background_Icon;   // "background_Icon"
+constexpr u32 kText_category_template_Text = game::exe::var::text::category_template_Text;   // "category_template_Text"
+constexpr u32 kText_clipbox_Clipbox = game::exe::var::text::clipbox_Clipbox;   // "clipbox_Clipbox"
+constexpr u32 kText_dialog_BG_FrameBox = game::exe::var::text::dialog_BG_FrameBox;   // "dialog_BG_FrameBox"
+constexpr u32 kText_moving_Group = game::exe::var::text::moving_Group;   // "moving_Group"
+constexpr u32 kText_person_template_Text = game::exe::var::text::person_template_Text;   // "person_template_Text"
+inline Ref<Object_16>& g_E188A8 = global<Ref<Object_16>>(game::exe::var::theGame);
+inline Ref<FrontEndScreen>& g_E1930C = global<Ref<FrontEndScreen>>(game::exe::var::helpBar);
+inline Ref<Object_11>& g_E198AC = global<Ref<Object_11>>(game::exe::var::menus::main);
+inline Ref<Object_13>& g_E198B4 = global<Ref<Object_13>>(game::exe::var::menus::network);
+inline Ref<Object_14>& g_E198B8 = global<Ref<Object_14>>(game::exe::var::menus::options);
+inline s32& g_E198C4 = global<s32>(game::exe::var::view);
+inline Ref<FrontEndScreen>& g_E198C8 = global<Ref<FrontEndScreen>>(game::exe::var::menu::title);
+inline u8& g_F88A30 = global<u8>(game::exe::var::data::gamepadPresent);
 namespace exe {
-inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(0x4425C0, {{&Cpu::ecx, self}}, {}, arguments); }
-inline s32 GuiManager_ResetScreens(Word self) { return call<s32>(0xAA0F70, self); }
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(0xAA31F0, self, {a1}); }
-inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(0xAA5840, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, 0xAA6BC0, self, {a1, a2}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(0xAA7E00, self, {a1, a2}); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(0xB66BD0, self); }
-inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(0xB66FA0, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(0xB67800, self, {a1, a2}); }
-inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<LuaObject*>(0xB67980, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(0xB69D40, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, self, {a1}); }
-inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<char*>(0xBD1120, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline bool LuaReader_HasKey(Word self, Word a1, Word a2) { return call<bool>(0xBD5EB0, self, {a1, a2}); }
-inline s32 LuaReader_ReadField(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBD6830, self, {a1, a2, a3, a4}); }
-inline s32 LuaReader_LeaveKeyThunk(Word self) { return call<s32>(0xBD7A20, self); }
-inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return call<s32>(0xBD8E20, self, {a1, a2}); }
-inline s32 exception(Word self, Word a1) { return call<s32>(0xBF6340, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 LuaObjectVector_Tidy(Word self) { return call<s32>(0x441210, self); }
-inline s32 STL_inst(Word self, Word a1) { return call<s32>(0x44DA70, self, {a1}); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 WideString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C53E0, 0x4C53E0, self, {a1, a2}); }
-inline s32 WideString_ConstructFromCString(Word self, Word a1) { return call<s32>(0x4C5E60, self, {a1}); }
-inline s32 FrontEndScreen_Destruct(Word self) { return call<s32>(0x4F71A0, self); }
-inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
-inline s32 FrontEndScreen_CommitVisibility(Word self) { return call<s32>(0x4F83B0, self); }
-inline s32 CreditsScreen_ReadItemStyle(Word self, Word a1) { return call<s32>(0x52D9C0, self, {a1}); }
-inline s32 function_52EB00(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0052EB00, 0x52EB00, self, edx_, {a1, a2}); }
-inline s32 function_52FF10(Word self, Word a1) { return call<s32>(0x52FF10, self, {a1}); }
-inline s32 MenuPromptRecord_Destroy(Word self) { return call<s32>(0x530F90, self); }
-inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, 0x531030, self, {a1}); }
-inline s32 TextContext_SetGlyphReference(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00531130, 0x531130, self, {a1, a2, a3}); }
-inline s32 MenuPromptScreen_Refresh(Word self) { return call<s32>(0x532360, self); }
-inline s32 MenuPromptScreen_DismissSlot(Word self, Word a1) { return call<s32>(0x532A20, self, {a1}); }
+inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
+inline s32 GuiManager_ResetScreens(Word self) { return call<s32>(game::exe::fn::guiManager::resetScreens, self); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
+inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, game::exe::fn::menu::setListener, self, {a1, a2}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::copyConstruct, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
+inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline bool LuaReader_HasKey(Word self, Word a1, Word a2) { return callVia<bool>(k3_00BD5EB0, game::exe::fn::script::BSP_LuaReader_HasKey, self, {a1, a2}); }
+inline s32 LuaReader_ReadField(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BD6830, game::exe::fn::saved::readField, self, {a1, a2, a3, a4}); }
+inline s32 LuaReader_LeaveKeyThunk(Word self) { return call<s32>(game::exe::fn::saved::leaveKey, self); }
+inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BD8E20, game::exe::fn::saved::enterKey, self, {a1, a2}); }
+inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 LuaObjectVector_Tidy(Word self) { return call<s32>(game::exe::fn::script::BSP_LuaObjectVector_Tidy, self); }
+inline s32 STL_inst(Word self, Word a1) { return callVia<s32>(k3_0044DA70, game::exe::fn::other::STL_inst_0044da70, self, {a1}); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
+inline s32 WideString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C53E0, game::exe::fn::menu::resizeWide, self, {a1, a2}); }
+inline s32 WideString_ConstructFromCString(Word self, Word a1) { return callVia<s32>(k3_004C5E60, game::exe::fn::other::BSP_WideString_ConstructFromCString, self, {a1}); }
+inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
+inline s32 FrontEndScreen_Register(Word self) { return callVia<s32>(k3_004F71D0, game::exe::fn::weaponGroups::beginScreen, self); }
+inline s32 FrontEndScreen_CommitVisibility(Word self) { return callVia<s32>(k3_004F83B0, game::exe::fn::screen::commitVisibility, self); }
+inline s32 CreditsScreen_ReadItemStyle(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_CreditsScreen_ReadItemStyle, self, {a1}); }
+inline s32 function_52EB00(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0052EB00, game::exe::fn::menu::fn_52EB00, self, edx_, {a1, a2}); }
+inline s32 function_52FF10(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_52FF10, self, {a1}); }
+inline s32 MenuPromptRecord_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_MenuPromptRecord_Destroy, self); }
+inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
+inline s32 TextContext_SetGlyphReference(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00531130, game::exe::fn::hud::BSP_TextContext_SetGlyphReference, self, {a1, a2, a3}); }
+inline s32 MenuPromptScreen_Refresh(Word self) { return call<s32>(game::exe::fn::hud::BSP_MenuPromptScreen_Refresh, self); }
+inline s32 MenuPromptScreen_DismissSlot(Word self, Word a1) { return call<s32>(game::exe::fn::menu::dismissPrompt, self, {a1}); }
 }
 }

@@ -23,7 +23,7 @@ void BotStateDogfightAvoidTurn_Tick(BotTaskDogfight* self, float x1) {
         float x_C68 = child_42->field_4->field_C68;
         if (!(x_C68 > 0.0f)) x_C68 = -x_C68;
         auto* child_183 = child_42->field_18.get();
-        const float interpolateClamped = exe::Math_InterpolateClamped(0x3eb2b8c3, 0x3dcccccd, 0x3f5f66f3, self->field_20, x_C68);
+        const float interpolateClamped = exe::Math_InterpolateClamped(0x3eb2b8c3, s32(floatBits(0.1f)), 0x3f5f66f3, self->field_20, x_C68);
         child_183->field_2A0 = 1;
         child_183->field_29C = interpolateClamped;
         child_183->field_2D0 = 0;
@@ -47,20 +47,20 @@ void BotStateDogfightAvoidTurn_Tick(BotTaskDogfight* self, float x1) {
     if (0.0f > x_FC) {
         auto* child_43 = self->field_4.get();
         auto* child_186 = child_43->field_18.get();
-        child_186->field_290 = exe::Math_InterpolateClamped(0x3f4ccccd, 1.0f, -0x40B33333, -1.0f, x_F8 / x_FC);
+        child_186->field_290 = exe::Math_InterpolateClamped(s32(floatBits(0.8f)), 1.0f, -0x40B33333, -1.0f, x_F8 / x_FC);
         child_186->field_294 = 1;
         child_186->field_2CC = 0;
         return;
     }
     if (0.001f > x_FC) x_FC = 0.001f;
     auto* child_187 = self->field_4->field_18.get();
-    child_187->field_290 = exe::Math_InterpolateClamped(0x3c23d70a, -1.0f, -0x43DC28F6, 1.0f, x_F8 / x_FC);
+    child_187->field_290 = exe::Math_InterpolateClamped(s32(floatBits(0.01f)), -1.0f, -0x43DC28F6, 1.0f, x_F8 / x_FC);
     child_187->field_294 = 1;
     child_187->field_2CC = 0;
 }
 
 x32::Rep rows[] = {
-    {0x9A80E0, "auto_ai", "BotStateDogfightAvoidTurn_Tick", GAME_MEMBER(BotStateDogfightAvoidTurn_Tick)},
+    {EXE_ROW(fn::ai::BotStateDogfightAvoidTurn_Tick), "auto_ai", "BotStateDogfightAvoidTurn_Tick", GAME_MEMBER(BotStateDogfightAvoidTurn_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

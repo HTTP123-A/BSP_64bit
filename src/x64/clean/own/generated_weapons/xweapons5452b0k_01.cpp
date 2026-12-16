@@ -11,7 +11,7 @@ void HudWeaponGroupScreen_OrbitCamera(HudWeaponGroupScreen* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x5452B0, "auto_weapons", "HudWeaponGroupScreen_OrbitCamera", GAME_MEMBER(HudWeaponGroupScreen_OrbitCamera)},
+    {EXE_ROW(fn::weapons::BSP_HudWeaponGroupScreen_OrbitCamera), "auto_weapons", "HudWeaponGroupScreen_OrbitCamera", GAME_MEMBER(HudWeaponGroupScreen_OrbitCamera)},
 };
 const bool installed = install(rows);
 }  // namespace

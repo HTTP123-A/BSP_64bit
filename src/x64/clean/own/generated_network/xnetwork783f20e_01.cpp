@@ -22,7 +22,7 @@ void enter_7844E0(Cpu& c) {
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC8A50Cu;
+    word8 = game::exe::fn::eh::BSP_MNetwork_Destruct;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -32,7 +32,7 @@ void enter_7844E0(Cpu& c) {
     word20 = esi;
     word24 = edi;
     word10 = ebx;
-    memory<u32>(ebx) = 0xD04274u;
+    memory<u32>(ebx) = game::exe::var::rdata::rdata_D04274;
     eax = memory<u32>(ebx + 0xC);
     esi = memory<u32>(eax);
     edi = ebx + 8;
@@ -42,21 +42,21 @@ at784520:
     { const u32 left = edi, right = edi, result = u32(left - right); zero = result == 0; }
     ebp = memory<u32>(edi + 4);
     if (zero) goto at78452C;
-    enter(c, entry - 0x24, 0xBF6713u, 0x78452Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_MNetwork_Destruct + 0x4C);  // LIBCRT_unmatched_00bf6713
 at78452C:
     if (esi == ebp) goto at784557;
     if (esi != memory<u32>(edi + 4)) goto at78453A;
-    enter(c, entry - 0x24, 0xBF6713u, 0x78453Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_MNetwork_Destruct + 0x5A);  // LIBCRT_unmatched_00bf6713
 at78453A:
     ecx = memory<u32>(esi + 8);
     if (ecx == 0) goto at784549;
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
     word28 = 1;
-    enter(c, entry - 0x28, eax, 0x784549u);
+    enter(c, entry - 0x28, eax, game::exe::fn::network::BSP_MNetwork_Destruct + 0x69);
 at784549:
     if (esi != memory<u32>(edi + 4)) goto at784553;
-    enter(c, entry - 0x24, 0xBF6713u, 0x784553u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_MNetwork_Destruct + 0x73);  // LIBCRT_unmatched_00bf6713
 at784553:
     esi = memory<u32>(esi);
     goto at784520;
@@ -72,7 +72,7 @@ at784557:
 at784570:
     esi = memory<u32>(eax);
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x784578u);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x98);  // _free
     { const u32 left = esi, right = memory<u32>(edi + 4), result = u32(left - right); zero = result == 0; }
     eax = esi;
     if (!zero) goto at784570;
@@ -85,21 +85,21 @@ at784590:
     { const u32 left = esi, right = esi, result = u32(left - right); zero = result == 0; }
     ebp = memory<u32>(esi + 4);
     if (zero) goto at78459C;
-    enter(c, entry - 0x24, 0xBF6713u, 0x78459Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_MNetwork_Destruct + 0xBC);  // LIBCRT_unmatched_00bf6713
 at78459C:
     if (edi == ebp) goto at7845C7;
     if (edi != memory<u32>(esi + 4)) goto at7845AA;
-    enter(c, entry - 0x24, 0xBF6713u, 0x7845AAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_MNetwork_Destruct + 0xCA);  // LIBCRT_unmatched_00bf6713
 at7845AA:
     ecx = memory<u32>(edi + 8);
     if (ecx == 0) goto at7845B9;
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
     word28 = 1;
-    enter(c, entry - 0x28, eax, 0x7845B9u);
+    enter(c, entry - 0x28, eax, game::exe::fn::network::BSP_MNetwork_Destruct + 0xD9);
 at7845B9:
     if (edi != memory<u32>(esi + 4)) goto at7845C3;
-    enter(c, entry - 0x24, 0xBF6713u, 0x7845C3u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_MNetwork_Destruct + 0xE3);  // LIBCRT_unmatched_00bf6713
 at7845C3:
     edi = memory<u32>(edi);
     goto at784590;
@@ -115,26 +115,26 @@ at7845C7:
 at7845E0:
     edi = memory<u32>(eax);
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x7845E8u);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x108);  // _free
     { const u32 left = edi, right = memory<u32>(esi + 4), result = u32(left - right); zero = result == 0; }
     eax = edi;
     if (!zero) goto at7845E0;
 at7845F2:
     edi = memory<u32>(ebx + 0x44);
     { const u32 result = u32(edi); zero = result == 0; }
-    ebp = memory<u32>(0xCE2210u);
+    ebp = memory<u32>(game::exe::var::imports::leaveCriticalSection);
     if (zero) goto at784622;
     if (s32(memory<u32>(edi + 0x18)) <= 0) goto at784612;
 at784605:
     memory<u32>(edi + 0x18) += 0xFFFFFFFFu;
     word28 = edi;
-    enter(c, entry - 0x28, ebp, 0x78460Cu);
+    enter(c, entry - 0x28, ebp, game::exe::fn::network::BSP_MNetwork_Destruct + 0x12C);
     if (s32(memory<u32>(edi + 0x18)) > 0) goto at784605;
 at784612:
     word28 = edi;
-    enter(c, entry - 0x28, memory<u32>(0xCE2214u), 0x784619u);
+    enter(c, entry - 0x28, memory<u32>(game::exe::var::scene::endLock), game::exe::fn::network::BSP_MNetwork_Destruct + 0x139);
     word28 = edi;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x78461Fu);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x13F);  // _free
 at784622:
     edi = memory<u32>(ebx + 0x24);
     if (edi == 0) goto at78464D;
@@ -142,13 +142,13 @@ at784622:
 at784630:
     memory<u32>(edi + 0x18) += 0xFFFFFFFFu;
     word28 = edi;
-    enter(c, entry - 0x28, ebp, 0x784637u);
+    enter(c, entry - 0x28, ebp, game::exe::fn::network::BSP_MNetwork_Destruct + 0x157);
     if (s32(memory<u32>(edi + 0x18)) > 0) goto at784630;
 at78463D:
     word28 = edi;
-    enter(c, entry - 0x28, memory<u32>(0xCE2214u), 0x784644u);
+    enter(c, entry - 0x28, memory<u32>(game::exe::var::scene::endLock), game::exe::fn::network::BSP_MNetwork_Destruct + 0x164);
     word28 = edi;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x78464Au);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x16A);  // _free
 at78464D:
     edi = memory<u32>(ebx + 0x34);
     if (edi == 0) goto at78467D;
@@ -157,13 +157,13 @@ at78464D:
 at784660:
     memory<u32>(edi + 0x18) += 0xFFFFFFFFu;
     word28 = edi;
-    enter(c, entry - 0x28, ebp, 0x784667u);
+    enter(c, entry - 0x28, ebp, game::exe::fn::network::BSP_MNetwork_Destruct + 0x187);
     if (s32(memory<u32>(edi + 0x18)) > 0) goto at784660;
 at78466D:
     word28 = edi;
-    enter(c, entry - 0x28, memory<u32>(0xCE2214u), 0x784674u);
+    enter(c, entry - 0x28, memory<u32>(game::exe::var::scene::endLock), game::exe::fn::network::BSP_MNetwork_Destruct + 0x194);
     word28 = edi;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x78467Au);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x19A);  // _free
 at78467D:
     ecx = memory<u32>(esi + 4);
     eax = memory<u32>(ecx);
@@ -176,14 +176,14 @@ at78467D:
 at784696:
     edi = memory<u32>(eax);
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x78469Eu);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x1BE);  // _free
     { const u32 left = edi, right = memory<u32>(esi + 4), result = u32(left - right); zero = result == 0; }
     eax = edi;
     if (!zero) goto at784696;
 at7846A8:
     ecx = memory<u32>(esi + 4);
     word28 = ecx;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x7846B1u);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x1D1);  // _free
     ebp = 0;
     memory<u32>(esi + 4) = ebp;
     ecx = memory<u32>(ebx + 0x2C);
@@ -198,14 +198,14 @@ at7846A8:
 at7846D0:
     esi = memory<u32>(eax);
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x7846D8u);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x1F8);  // _free
     { const u32 left = esi, right = memory<u32>(ebx + 0x2C), result = u32(left - right); zero = result == 0; }
     eax = esi;
     if (!zero) goto at7846D0;
 at7846E2:
     edx = memory<u32>(ebx + 0x2C);
     word28 = edx;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x7846EBu);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x20B);  // _free
     memory<u32>(ebx + 0x2C) = ebp;
     ecx = memory<u32>(ebx + 0x1C);
     eax = memory<u32>(ecx);
@@ -218,14 +218,14 @@ at7846E2:
 at784706:
     esi = memory<u32>(eax);
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x78470Eu);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x22E);  // _free
     { const u32 left = esi, right = memory<u32>(ebx + 0x1C), result = u32(left - right); zero = result == 0; }
     eax = esi;
     if (!zero) goto at784706;
 at784718:
     eax = memory<u32>(ebx + 0x1C);
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x784721u);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x241);  // _free
     edi = word14;
     memory<u32>(ebx + 0x1C) = ebp;
     ecx = memory<u32>(edi + 4);
@@ -239,14 +239,14 @@ at784718:
 at784740:
     esi = memory<u32>(eax);
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x784748u);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x268);  // _free
     { const u32 left = esi, right = memory<u32>(edi + 4), result = u32(left - right); zero = result == 0; }
     eax = esi;
     if (!zero) goto at784740;
 at784752:
     ecx = memory<u32>(edi + 4);
     word28 = ecx;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x78475Bu);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_MNetwork_Destruct + 0x27B);  // _free
     ecx = wordC;
     memory<u32>(edi + 4) = ebp;
     edi = word24;
@@ -484,17 +484,17 @@ MNetworkClient* function_784F30(MNetworkClient* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x783F20, "auto_network", "function_783F20", GAME_MEMBER(function_783F20)},
-    {0x7844E0, "auto_network", "MNetwork_Destruct", enter_7844E0},
-    {0x784790, "auto_network", "SessionTransport_BroadcastExcept", GAME_MEMBER(SessionTransport_BroadcastExcept)},
-    {0x784830, "auto_network", "SessionTransport_BroadcastMessage", GAME_MEMBER(SessionTransport_BroadcastMessage)},
-    {0x7848F0, "auto_network", "SessionTransport_FlushPeerBuffers", GAME_MEMBER(SessionTransport_FlushPeerBuffers)},
-    {0x7849C0, "auto_network", "GamePeer_FlushMatchingRecords", GAME_MEMBER(GamePeer_FlushMatchingRecords)},
-    {0x784B10, "auto_network", "SessionTransport_KickPeer", GAME_MEMBER(SessionTransport_KickPeer)},
-    {0x784C40, "auto_network", "MNetworkServer_KickTimedOutPeers", GAME_MEMBER(MNetworkServer_KickTimedOutPeers)},
-    {0x784CD0, "auto_network", "MNetwork_ConsumeSinglePeerFlag1A", GAME_MEMBER(MNetwork_ConsumeSinglePeerFlag1A)},
-    {0x784E00, "auto_network", "LanHostRecord_Destruct", GAME_MEMBER(LanHostRecord_Destruct)},
-    {0x784F30, "auto_network", "function_784F30", GAME_MEMBER(function_784F30)},
+    {EXE_ROW(fn::network::fn_783F20), "auto_network", "function_783F20", GAME_MEMBER(function_783F20)},
+    {s32(game::exe::fn::network::BSP_MNetwork_Destruct), "auto_network", "MNetwork_Destruct", enter_7844E0},
+    {EXE_ROW(fn::network::BSP_SessionTransport_BroadcastExcept), "auto_network", "SessionTransport_BroadcastExcept", GAME_MEMBER(SessionTransport_BroadcastExcept)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_BroadcastMessage), "auto_network", "SessionTransport_BroadcastMessage", GAME_MEMBER(SessionTransport_BroadcastMessage)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_FlushPeerBuffers), "auto_network", "SessionTransport_FlushPeerBuffers", GAME_MEMBER(SessionTransport_FlushPeerBuffers)},
+    {EXE_ROW(fn::network::BSP_GamePeer_FlushMatchingRecords), "auto_network", "GamePeer_FlushMatchingRecords", GAME_MEMBER(GamePeer_FlushMatchingRecords)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_KickPeer), "auto_network", "SessionTransport_KickPeer", GAME_MEMBER(SessionTransport_KickPeer)},
+    {EXE_ROW(fn::network::BSP_MNetworkServer_KickTimedOutPeers), "auto_network", "MNetworkServer_KickTimedOutPeers", GAME_MEMBER(MNetworkServer_KickTimedOutPeers)},
+    {EXE_ROW(fn::network::BSP_MNetwork_ConsumeSinglePeerFlag1A), "auto_network", "MNetwork_ConsumeSinglePeerFlag1A", GAME_MEMBER(MNetwork_ConsumeSinglePeerFlag1A)},
+    {EXE_ROW(fn::network::LanHostRecord_Destruct), "auto_network", "LanHostRecord_Destruct", GAME_MEMBER(LanHostRecord_Destruct)},
+    {EXE_ROW(fn::network::function_784F30), "auto_network", "function_784F30", GAME_MEMBER(function_784F30)},
 };
 extern "C" const x32::Fn k3a_00783F20 = GAME_MEMBER(function_783F20); extern "C" void k3_00783F20(x32::Cpu& c) { k3a_00783F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00784790 = GAME_MEMBER(SessionTransport_BroadcastExcept); extern "C" void k3_00784790(x32::Cpu& c) { k3a_00784790(c); }   // K3 direct target

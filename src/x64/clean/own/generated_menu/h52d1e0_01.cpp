@@ -11,7 +11,7 @@ void FormatWide(u32 to, u32 format) {
 }
 
 x32::Rep rows[] = {
-    {0x52D1E0, "auto_menu", "FormatWide", GAME_CDECL(FormatWide)},
+    {EXE_ROW(fn::other::BSP_CreditsScreen_FormatWide), "auto_menu", "FormatWide", GAME_CDECL(FormatWide)},
 };
 extern "C" const x32::Fn k3a_0052D1E0 = GAME_CDECL(FormatWide); extern "C" void k3_0052D1E0(x32::Cpu& c) { k3a_0052D1E0(c); }   // K3 direct target
 const bool installed = install(rows);

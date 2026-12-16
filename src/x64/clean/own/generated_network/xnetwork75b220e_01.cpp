@@ -126,18 +126,18 @@ SessionMessage* SessionMessage_ConstructModeTwo(SessionMessage* self, s32 arg1) 
 }
 
 x32::Rep rows[] = {
-    {0x75B220, "auto_network", "SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_ConstructForRead", GAME_MEMBER(SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_ConstructForRead)},
-    {0x75B260, "auto_network", "SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_IsType", GAME_STDCALL(SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_IsType)},
-    {0x75B2A0, "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_ConstructForRead", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_ConstructForRead)},
-    {0x75B2D0, "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_Destruct", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_Destruct)},
-    {0x75B330, "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_IsType", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_IsType)},
-    {0x75B350, "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_Write", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_Write)},
-    {0x75B380, "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_Read", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_Read)},
-    {0x75B430, "auto_network", "SessionMessage_ConstructBase", GAME_MEMBER(SessionMessage_ConstructBase)},
-    {0x75B480, "auto_network", "SessionMessage_WriteExtendedHeader", GAME_MEMBER(SessionMessage_WriteExtendedHeader)},
-    {0x75B4C0, "auto_network", "SessionMessage_ReadExtendedHeader", GAME_MEMBER(SessionMessage_ReadExtendedHeader)},
-    {0x75B860, "auto_network", "SessionMessage_ConstructModeZero", GAME_MEMBER(SessionMessage_ConstructModeZero)},
-    {0x75B8A0, "auto_network", "SessionMessage_ConstructModeTwo", GAME_MEMBER(SessionMessage_ConstructModeTwo)},
+    {EXE_ROW(fn::network::SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_Constr), "auto_network", "SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_ConstructForRead", GAME_MEMBER(SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_IsType), "auto_network", "SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_IsType", GAME_STDCALL(SessionMessage_PLAYERSPAWNPOINT_SETACTIVE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAMNEW_ADDPOSITION_ConstructFo), "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_ConstructForRead", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_ConstructForRead)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_MOVCAMNEW_ADDPOSITION_Destruc), "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_Destruct", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAMNEW_ADDPOSITION_IsType), "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_IsType", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAMNEW_ADDPOSITION_Write), "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_Write", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAMNEW_ADDPOSITION_Read), "auto_network", "SessionMessage_MOVCAMNEW_ADDPOSITION_Read", GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_Read)},
+    {EXE_ROW(fn::message::construct), "auto_network", "SessionMessage_ConstructBase", GAME_MEMBER(SessionMessage_ConstructBase)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_WriteExtendedHeader), "auto_network", "SessionMessage_WriteExtendedHeader", GAME_MEMBER(SessionMessage_WriteExtendedHeader)},
+    {EXE_ROW(fn::message::readHeader), "auto_network", "SessionMessage_ReadExtendedHeader", GAME_MEMBER(SessionMessage_ReadExtendedHeader)},
+    {EXE_ROW(fn::network::SessionMessage_ConstructModeZero), "auto_network", "SessionMessage_ConstructModeZero", GAME_MEMBER(SessionMessage_ConstructModeZero)},
+    {EXE_ROW(fn::network::SessionMessage_ConstructModeTwo), "auto_network", "SessionMessage_ConstructModeTwo", GAME_MEMBER(SessionMessage_ConstructModeTwo)},
 };
 extern "C" const x32::Fn k3a_0075B2D0 = GAME_MEMBER(SessionMessage_MOVCAMNEW_ADDPOSITION_Destruct); extern "C" void k3_0075B2D0(x32::Cpu& c) { k3a_0075B2D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0075B480 = GAME_MEMBER(SessionMessage_WriteExtendedHeader); extern "C" void k3_0075B480(x32::Cpu& c) { k3a_0075B480(c); }   // K3 direct target

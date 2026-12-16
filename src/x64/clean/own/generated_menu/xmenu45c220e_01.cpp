@@ -18,7 +18,7 @@ s32 function_45C220(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 88)));
@@ -141,7 +141,7 @@ void CutscenePlayer_Destruct(CutscenePlayer* self) {
         self->field_6C.address = addressOf(object);
     }
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::VoiceManager_BeginSoundFade(g_E198C4->voiceManager_A4, 1.0f, 1.0f, &string);
     string.destroy();
     auto* child_683 = self->field_68.get();
@@ -164,7 +164,7 @@ void enter_45DB40(Cpu& c) {
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC60C80u;
+    word8 = game::exe::fn::eh::BSP_EngineMovie_Start;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -173,34 +173,34 @@ void enter_45DB40(Cpu& c) {
     esi = 0;
     word28 = esi;
     memory<u32>(ecx + 0x60) = 1;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     word2C = esi;
-    enter(c, entry - 0x2C, 0x4CD0F0u, 0x45DB71u);  // Game_SetCinematicMode
+    enter(c, entry - 0x2C, game::exe::fn::session::setCinematic, game::exe::fn::planes::BSP_EngineMovie_Start + 0x31);  // Game_SetCinematicMode
     word24 = 1;
     word28 = esi;
     ecx = entry - 0x1C;
     word1C = esi;
     word18 = esi;
-    enter(c, entry - 0x28, 0x41DD40u, 0x45DB85u);  // NativeString_Resize
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::planes::BSP_EngineMovie_Start + 0x45);  // NativeString_Resize
     eax = word18;
     if (eax == esi) goto at45DBA3;
     ecx = word1C;
     ecx += 1;
     word24 = ecx;
-    word28 = 0xCE3A0Cu;
+    word28 = game::exe::var::strings::empty;
     word2C = eax;
-    enter(c, entry - 0x2C, 0xBF7680u, 0x45DBA0u);  // _memcpy
+    enter(c, entry - 0x2C, game::exe::fn::other::memcpy, game::exe::fn::planes::BSP_EngineMovie_Start + 0x60);  // _memcpy
 at45DBA3:
-    fpu.push(memory<float>(0xD7A300u));
-    eax = memory<u32>(0xE198C4u);
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A300));
+    eax = memory<u32>(game::exe::var::view);
     ecx = memory<u32>(eax + 0xA4);
     edx = entry - 0x1C;
     word24 = edx;
     part<float>(word28, 0) = float(fpu.pop());
     word4 = esi;
-    fpu.push(memory<float>(0xCE4E0Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE4E0C));
     part<float>(word2C, 0) = float(fpu.pop());
-    enter(c, entry - 0x2C, 0x5B9BA0u, 0x45DBD2u);  // HudNarrativeScreen_ArmBlackoutFade
+    enter(c, entry - 0x2C, game::exe::fn::hudNarrativeScreen::armBlackoutFade, game::exe::fn::planes::BSP_EngineMovie_Start + 0x92);  // HudNarrativeScreen_ArmBlackoutFade
     ecx = word18;
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -210,34 +210,34 @@ at45DBA3:
     eax += 1;
     word28 = eax;
     word2C = ecx;
-    enter(c, entry - 0x2C, 0x419CC0u, 0x45DBF2u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x2C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_EngineMovie_Start + 0xB2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x2C, 0xBD1510u, 0x45DBF9u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_EngineMovie_Start + 0xB9);  // SizedStoragePool_ReturnBlock
 at45DBF9:
     word24 = 1;
     word28 = esi;
     ecx = entry - 0x14;
     word14 = esi;
     word10 = esi;
-    enter(c, entry - 0x28, 0x41DD40u, 0x45DC0Du);  // NativeString_Resize
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::planes::BSP_EngineMovie_Start + 0xCD);  // NativeString_Resize
     eax = word10;
     if (eax == esi) goto at45DC2B;
     ecx = word14;
     ecx += 1;
     word24 = ecx;
-    word28 = 0xCE3A0Cu;
+    word28 = game::exe::var::strings::empty;
     word2C = eax;
-    enter(c, entry - 0x2C, 0xBF7680u, 0x45DC28u);  // _memcpy
+    enter(c, entry - 0x2C, game::exe::fn::other::memcpy, game::exe::fn::planes::BSP_EngineMovie_Start + 0xE8);  // _memcpy
 at45DC2B:
     fpu.push(1.0);
-    eax = memory<u32>(0xE198C4u);
+    eax = memory<u32>(game::exe::var::view);
     ecx = memory<u32>(eax + 0xA4);
     edx = entry - 0x14;
     word24 = edx;
     part<float>(word28, 0) = float(fpu[0]);
     word4 = 1;
     part<float>(word2C, 0) = float(fpu.pop());
-    enter(c, entry - 0x2C, 0x5B9760u, 0x45DC54u);  // VoiceManager_BeginSoundFade
+    enter(c, entry - 0x2C, game::exe::fn::sound::BSP_VoiceManager_BeginSoundFade, game::exe::fn::planes::BSP_EngineMovie_Start + 0x114);  // VoiceManager_BeginSoundFade
     ecx = word10;
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -248,13 +248,13 @@ at45DC2B:
     eax += 1;
     word24 = eax;
     word28 = ecx;
-    enter(c, entry - 0x28, 0x419CC0u, 0x45DC75u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_EngineMovie_Start + 0x135);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28, 0xBD1510u, 0x45DC7Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_EngineMovie_Start + 0x13C);  // SizedStoragePool_ReturnBlock
 at45DC7C:
-    ecx = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(game::exe::var::view);
     ecx = memory<u32>(ecx + 0xA0);
-    enter(c, entry - 0x1C, 0x5CB160u, 0x45DC8Du);  // HudEngineMovieScreen_ShowBlackBarsImmediate
+    enter(c, entry - 0x1C, game::exe::fn::planes::BSP_HudEngineMovieScreen_ShowBlackBarsImmediate, game::exe::fn::planes::BSP_EngineMovie_Start + 0x14D);  // HudEngineMovieScreen_ShowBlackBarsImmediate
     ecx = wordC;
     memory<u32>(x32::g_fs) = ecx;
     c.esp = entry + 4; return;
@@ -298,7 +298,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
     string2.characters.address = 0;
     auto* sceneTokenizer_0 = local.sceneTokenizer_0.get();
     exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_Action);
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, 0xce4d38);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, s32(game::exe::var::rdata::rdata_CE4D38));
     exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_Type);
     exe::SceneTokenizer_ReadToken(sceneTokenizer_0);
     const s32 token = exe::SceneTokenizer_ReadToken(sceneTokenizer_0);
@@ -352,7 +352,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
             object_14 = g_E18554.get();
         } while (false);
         u8* p3 = pointer<u8>(at<s32>(object_14, value2 + 4));
-        if (!p3) p3 = pointer<u8>(0xE18511);
+        if (!p3) p3 = pointer<u8>(game::exe::var::data::data_E18511);
         do {
             characters3 = string5.characters.get();
             if (!characters3) {
@@ -514,7 +514,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
         create->field_3C = float_3;
         create->field_38 = float_4;
     }
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, 0xce4cd4);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, s32(game::exe::var::rdata::rdata_CE4CD4));
     exe::MovieTrack_InsertActionSorted(local.movieTrack_4, create);
     string3.destroy();
     string4.destroy();
@@ -532,7 +532,7 @@ void MovieSpline_ReadPoint(SceneTokenizer* sceneTokenizer, MovieTrack* movieTrac
     string2.characters.address = 0;
     auto* sceneTokenizer_0 = local.sceneTokenizer_0.get();
     exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_Point);
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, 0xce4d38);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, s32(game::exe::var::rdata::rdata_CE4D38));
     exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_PointType);
     exe::SceneTokenizer_ReadToken(sceneTokenizer_0);
     const s32 int_ = exe::SceneTokenizer_ReadInt(sceneTokenizer_0, &local);
@@ -577,7 +577,7 @@ void MovieSpline_ReadPoint(SceneTokenizer* sceneTokenizer, MovieTrack* movieTrac
     at<float>(&string2, 8) = exe::SceneTokenizer_ReadFloat(sceneTokenizer_0, &local);
     at<float>(&string2, 12) = exe::SceneTokenizer_ReadFloat(sceneTokenizer_0, &local);
     at<float>(&string2, 16) = exe::SceneTokenizer_ReadFloat(sceneTokenizer_0, &local);
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, 0xce4cd4);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, s32(game::exe::var::rdata::rdata_CE4CD4));
     String string{};
     string.length = 0;
     string.characters.address = 0;
@@ -644,18 +644,18 @@ s32 EngineMovie_CreateTrack(MovieEntityTrack* movieEntityTrack, char* to) {
 }
 
 x32::Rep rows[] = {
-    {0x45C220, "auto_menu", "function_45C220", GAME_MEMBER(function_45C220)},
-    {0x45C560, "auto_menu", "EngineMovie_UpdateTracks", GAME_MEMBER(EngineMovie_UpdateTracks)},
-    {0x45C5B0, "auto_menu", "EngineMovie_Rewind", GAME_MEMBER(EngineMovie_Rewind)},
-    {0x45C690, "auto_menu", "EngineMovie_FindTrackByEntity", GAME_MEMBER(EngineMovie_FindTrackByEntity)},
-    {0x45D840, "auto_menu", "MovieTrack_CopyName", GAME_MEMBER(MovieTrack_CopyName)},
-    {0x45D8A0, "auto_menu", "MovieTrack_SetEntityPath", GAME_MEMBER(MovieTrack_SetEntityPath)},
-    {0x45D930, "auto_menu", "CutscenePlayer_Destruct", GAME_MEMBER(CutscenePlayer_Destruct)},
-    {0x45DB40, "auto_menu", "EngineMovie_Start", enter_45DB40},
-    {0x45DDA0, "auto_menu", "EngineMovie_Reset", GAME_MEMBER(EngineMovie_Reset)},
-    {0x45E5E0, "auto_menu", "MovieAnimation_ReadAction", GAME_STDCALL(MovieAnimation_ReadAction)},
-    {0x45ECA0, "auto_menu", "MovieSpline_ReadPoint", GAME_STDCALL(MovieSpline_ReadPoint)},
-    {0x45EFB0, "auto_menu", "EngineMovie_CreateTrack", GAME_STDCALL(EngineMovie_CreateTrack)},
+    {EXE_ROW(fn::menu::fn_45C220), "auto_menu", "function_45C220", GAME_MEMBER(function_45C220)},
+    {EXE_ROW(fn::planes::BSP_EngineMovie_UpdateTracks), "auto_menu", "EngineMovie_UpdateTracks", GAME_MEMBER(EngineMovie_UpdateTracks)},
+    {EXE_ROW(fn::planes::BSP_EngineMovie_Rewind), "auto_menu", "EngineMovie_Rewind", GAME_MEMBER(EngineMovie_Rewind)},
+    {EXE_ROW(fn::planes::BSP_EngineMovie_FindTrackByEntity), "auto_menu", "EngineMovie_FindTrackByEntity", GAME_MEMBER(EngineMovie_FindTrackByEntity)},
+    {EXE_ROW(fn::other::BSP_MovieTrack_CopyName), "auto_menu", "MovieTrack_CopyName", GAME_MEMBER(MovieTrack_CopyName)},
+    {EXE_ROW(fn::other::BSP_MovieTrack_SetEntityPath), "auto_menu", "MovieTrack_SetEntityPath", GAME_MEMBER(MovieTrack_SetEntityPath)},
+    {EXE_ROW(fn::other::BSP_CutscenePlayer_Destruct), "auto_menu", "CutscenePlayer_Destruct", GAME_MEMBER(CutscenePlayer_Destruct)},
+    {s32(game::exe::fn::planes::BSP_EngineMovie_Start), "auto_menu", "EngineMovie_Start", enter_45DB40},
+    {EXE_ROW(fn::planes::BSP_EngineMovie_Reset), "auto_menu", "EngineMovie_Reset", GAME_MEMBER(EngineMovie_Reset)},
+    {EXE_ROW(fn::models::BSP_MovieAnimation_ReadAction), "auto_menu", "MovieAnimation_ReadAction", GAME_STDCALL(MovieAnimation_ReadAction)},
+    {EXE_ROW(fn::other::BSP_MovieSpline_ReadPoint), "auto_menu", "MovieSpline_ReadPoint", GAME_STDCALL(MovieSpline_ReadPoint)},
+    {EXE_ROW(fn::planes::BSP_EngineMovie_CreateTrack), "auto_menu", "EngineMovie_CreateTrack", GAME_STDCALL(EngineMovie_CreateTrack)},
 };
 extern "C" const x32::Fn k3a_0045C220 = GAME_MEMBER(function_45C220); extern "C" void k3_0045C220(x32::Cpu& c) { k3a_0045C220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0045C560 = GAME_MEMBER(EngineMovie_UpdateTracks); extern "C" void k3_0045C560(x32::Cpu& c) { k3a_0045C560(c); }   // K3 direct target

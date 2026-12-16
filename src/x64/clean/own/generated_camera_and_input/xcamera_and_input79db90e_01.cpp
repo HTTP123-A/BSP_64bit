@@ -71,7 +71,7 @@ void function_79DDD0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -217,7 +217,7 @@ void MovCam_EditVehicleCameraWindow(MovCam* self) {
                     vehicleCameraArray = pointer<VehicleCameraArray>(0x6);
                     break;
                 }
-                exe::NativeString_Assign(&string2, 0xce4bfc);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE4BFC));
                 exe::NativeString_Assign(&string4, kText_x_);
                 const s32 value3 = value2 != 0 ? kText_MaxVertAngle : kText_MinVertAngle;
                 exe::NativeString_Assign(&string5, value3);
@@ -242,7 +242,7 @@ void MovCam_EditVehicleCameraWindow(MovCam* self) {
                 vehicleCameraArray = pointer<VehicleCameraArray>(0x18);
             }
             else {
-                exe::NativeString_Assign(&string6, 0xce4bfc);
+                exe::NativeString_Assign(&string6, s32(game::exe::var::rdata::rdata_CE4BFC));
                 exe::NativeString_Assign(&string2, kText_x_);
                 const s32 value4 = value != 0 ? kText_MaxHorzAngle : kText_MinHorzAngle;
                 exe::NativeString_Assign(&string4, value4);
@@ -515,18 +515,18 @@ void GameCameraModifier_ReadBits(GameCameraModifier* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x79DB90, "auto_camera_and_input", "GoAroundModifier_Destruct", GAME_MEMBER(GoAroundModifier_Destruct)},
-    {0x79DC40, "auto_camera_and_input", "GameCameraModifier_Destruct", GAME_MEMBER(GameCameraModifier_Destruct)},
-    {0x79DDD0, "auto_camera_and_input", "function_79DDD0", GAME_STDCALL(function_79DDD0)},
-    {0x79F400, "auto_camera_and_input", "VehicleCameraArray_IndexOfName", GAME_REGISTERS(VehicleCameraArray_IndexOfName)},
-    {0x79F6D0, "auto_camera_and_input", "MovCam_AddInterpolator", GAME_MEMBER(MovCam_AddInterpolator)},
-    {0x79F710, "auto_camera_and_input", "MovCam_GetVehicleCameraPose", GAME_MEMBER(MovCam_GetVehicleCameraPose)},
-    {0x79F9E0, "auto_camera_and_input", "MovCam_EditVehicleCameraWindow", GAME_MEMBER(MovCam_EditVehicleCameraWindow)},
-    {0x7A0340, "auto_camera_and_input", "OrbitInputModifier_Step", GAME_MEMBER(OrbitInputModifier_Step)},
-    {0x7A06D0, "auto_camera_and_input", "GameCameraModifier_Construct", GAME_MEMBER(GameCameraModifier_Construct)},
-    {0x7A0AC0, "auto_camera_and_input", "function_7A0AC0", GAME_MEMBER(function_7A0AC0)},
-    {0x7A0DD0, "auto_camera_and_input", "MovCam_HasVehicleCameraPose", GAME_MEMBER(MovCam_HasVehicleCameraPose)},
-    {0x7A2A80, "auto_camera_and_input", "GameCameraModifier_ReadBits", GAME_MEMBER(GameCameraModifier_ReadBits)},
+    {EXE_ROW(fn::camera_and_input::GoAroundModifier_Destruct), "auto_camera_and_input", "GoAroundModifier_Destruct", GAME_MEMBER(GoAroundModifier_Destruct)},
+    {EXE_ROW(fn::camera_and_input::GameCameraModifier_Destruct), "auto_camera_and_input", "GameCameraModifier_Destruct", GAME_MEMBER(GameCameraModifier_Destruct)},
+    {EXE_ROW(fn::camera_and_input::function_79DDD0), "auto_camera_and_input", "function_79DDD0", GAME_STDCALL(function_79DDD0)},
+    {EXE_ROW(fn::camera_and_input::VehicleCameraArray_IndexOfName), "auto_camera_and_input", "VehicleCameraArray_IndexOfName", GAME_REGISTERS(VehicleCameraArray_IndexOfName)},
+    {EXE_ROW(fn::other::BSP_MovCam_AddInterpolator), "auto_camera_and_input", "MovCam_AddInterpolator", GAME_MEMBER(MovCam_AddInterpolator)},
+    {EXE_ROW(fn::camera::BSP_MovCam_GetVehicleCameraPose), "auto_camera_and_input", "MovCam_GetVehicleCameraPose", GAME_MEMBER(MovCam_GetVehicleCameraPose)},
+    {EXE_ROW(fn::camera::BSP_MovCam_EditVehicleCameraWindow), "auto_camera_and_input", "MovCam_EditVehicleCameraWindow", GAME_MEMBER(MovCam_EditVehicleCameraWindow)},
+    {EXE_ROW(fn::camera_and_input::OrbitInputModifier_Step), "auto_camera_and_input", "OrbitInputModifier_Step", GAME_MEMBER(OrbitInputModifier_Step)},
+    {EXE_ROW(fn::camera::BSP_GameCameraModifier_Construct), "auto_camera_and_input", "GameCameraModifier_Construct", GAME_MEMBER(GameCameraModifier_Construct)},
+    {EXE_ROW(fn::camera_and_input::fn_7A0AC0), "auto_camera_and_input", "function_7A0AC0", GAME_MEMBER(function_7A0AC0)},
+    {EXE_ROW(fn::camera::BSP_MovCam_HasVehicleCameraPose), "auto_camera_and_input", "MovCam_HasVehicleCameraPose", GAME_MEMBER(MovCam_HasVehicleCameraPose)},
+    {EXE_ROW(fn::camera_and_input::GameCameraModifier_ReadBits), "auto_camera_and_input", "GameCameraModifier_ReadBits", GAME_MEMBER(GameCameraModifier_ReadBits)},
 };
 extern "C" const x32::Fn k3a_0079F6D0 = GAME_MEMBER(MovCam_AddInterpolator); extern "C" void k3_0079F6D0(x32::Cpu& c) { k3a_0079F6D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0079F710 = GAME_MEMBER(MovCam_GetVehicleCameraPose); extern "C" void k3_0079F710(x32::Cpu& c) { k3a_0079F710(c); }   // K3 direct target

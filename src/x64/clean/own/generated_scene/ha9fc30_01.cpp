@@ -46,7 +46,7 @@ void* StringMap_InsertOrGet(StringMap* self, Object_2* object) {
         child_14 = child_14->field_14.get();
     }
     ++self->field_4000;
-    auto* allocate2 = exe::StringMapNodePool_Allocate(0xE1768Cu);
+    auto* allocate2 = exe::StringMapNodePool_Allocate(game::exe::var::data::data_E1768C);
     Object_3* copyConstruct{};
     if (!allocate2) {
         copyConstruct = nullptr;
@@ -63,7 +63,7 @@ void* StringMap_InsertOrGet(StringMap* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0xA9FC30, "auto_scene", "StringMap_InsertOrGet", GAME_MEMBER(StringMap_InsertOrGet)},
+    {EXE_ROW(fn::other::BSP_StringMap_InsertOrGet), "auto_scene", "StringMap_InsertOrGet", GAME_MEMBER(StringMap_InsertOrGet)},
 };
 extern "C" const x32::Fn k3a_00A9FC30 = GAME_MEMBER(StringMap_InsertOrGet); extern "C" void k3_00A9FC30(x32::Cpu& c) { k3a_00A9FC30(c); }   // K3 direct target
 const bool installed = install(rows);

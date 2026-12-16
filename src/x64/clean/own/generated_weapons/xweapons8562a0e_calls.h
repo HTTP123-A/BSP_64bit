@@ -5,23 +5,23 @@
 #include "xweapons8562a0e_types.h"
 
 namespace game::xweapons8562a0e {
-constexpr u32 kTable_TorpedoProjectile = 0xD0C3E8;   // table of functions
-constexpr u32 kTable_TorpedoProjectile_ = 0xD0C3CC;   // table of functions
-constexpr u32 kTable_TorpedoProjectile__ = 0xD0C3C4;   // table of functions
-constexpr u32 kTable_TorpedoProjectile___ = 0xD0C3C0;   // table of functions
-constexpr u32 kTable_TorpedoProjectile____ = 0xD0C3B8;   // table of functions
-constexpr u32 kTable_TorpedoProjectile_____ = 0xD0C378;   // table of functions
-constexpr u32 kTable_TorpedoProjectile______ = 0xD0C35C;   // table of functions
-inline s32& g_F89A0C = global<s32>(0xF89A0C);
-inline s32& g_F89A10 = global<s32>(0xF89A10);
-inline Ref<Object_8>& g_F89A54 = global<Ref<Object_8>>(0xF89A54);
-inline s32& g_F89A60 = global<s32>(0xF89A60);
-inline Ref<Object_8>& g_F89AA8 = global<Ref<Object_8>>(0xF89AA8);
+constexpr u32 kTable_TorpedoProjectile = game::exe::vtable::Torpedo;   // table of functions
+constexpr u32 kTable_TorpedoProjectile_ = game::exe::vtable::Torpedo_at10;   // table of functions
+constexpr u32 kTable_TorpedoProjectile__ = game::exe::vtable::Torpedo_at24;   // table of functions
+constexpr u32 kTable_TorpedoProjectile___ = game::exe::vtable::Torpedo_at170;   // table of functions
+constexpr u32 kTable_TorpedoProjectile____ = game::exe::vtable::Torpedo_at1E4;   // table of functions
+constexpr u32 kTable_TorpedoProjectile_____ = game::exe::vtable::Torpedo_at310;   // table of functions
+constexpr u32 kTable_TorpedoProjectile______ = game::exe::vtable::Torpedo_step;   // table of functions
+inline s32& g_F89A0C = global<s32>(game::exe::var::planes::lowNumbers);
+inline s32& g_F89A10 = global<s32>(game::exe::var::data::endOfFirstUnits);
+inline Ref<Object_8>& g_F89A54 = global<Ref<Object_8>>(game::exe::var::data::firstUnitTable);
+inline s32& g_F89A60 = global<s32>(game::exe::var::planes::highNumbers);
+inline Ref<Object_8>& g_F89AA8 = global<Ref<Object_8>>(game::exe::var::data::secondUnitTable);
 namespace exe {
-inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, 0x42BCA0, self); }
-inline s32 ObserverLink_DestroyBase(Word self) { return callVia<s32>(k3_004B7EF0, 0x4B7EF0, self); }
-inline Observer* Observer_RegisterPair(Word self, Word edx_) { return callRegisters<Observer*>(0x694A60, self, edx_); }
-inline Observer* Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<Observer*>(0x6952A0, self, edx_); }
-inline s32 BombProjectile_Destruct(Word self) { return callVia<s32>(k3_006E2A20, 0x6E2A20, self); }
+inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, game::exe::fn::ai::BSP_TargetObserver_Destruct, self); }
+inline s32 ObserverLink_DestroyBase(Word self) { return callVia<s32>(k3_004B7EF0, game::exe::fn::mission::endLink, self); }
+inline Observer* Observer_RegisterPair(Word self, Word edx_) { return callRegisters<Observer*>(game::exe::fn::entity::watch, self, edx_); }
+inline Observer* Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<Observer*>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 BombProjectile_Destruct(Word self) { return callVia<s32>(k3_006E2A20, game::exe::fn::weapons::BSP_BombProjectile_Destruct, self); }
 }
 }

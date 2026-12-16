@@ -12,7 +12,7 @@ void MissionScoring_SetSlotShipScore(MissionScoring* self, s32 arg1, s32 arg2, s
 }
 
 x32::Rep rows[] = {
-    {0x90F170, "auto_ships", "MissionScoring_SetSlotShipScore", GAME_MEMBER(MissionScoring_SetSlotShipScore)},
+    {EXE_ROW(fn::missionScoring::setSlotShipScore), "auto_ships", "MissionScoring_SetSlotShipScore", GAME_MEMBER(MissionScoring_SetSlotShipScore)},
 };
 extern "C" const x32::Fn k3a_0090F170 = GAME_MEMBER(MissionScoring_SetSlotShipScore); extern "C" void k3_0090F170(x32::Cpu& c) { k3a_0090F170(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -154,18 +154,18 @@ void TMPL_StringVecPair_Destroy(String* self) {
 }
 
 x32::Rep rows[] = {
-    {0x521EF0, "auto_mixed", "function_521EF0", GAME_STDCALL(function_521EF0)},
-    {0x5296A0, "auto_mixed", "WordArray_Reserve", GAME_MEMBER(WordArray_Reserve)},
-    {0x534550, "auto_mixed", "high_byte", GAME_MEMBER(high_byte)},
-    {0x534720, "auto_mixed", "Matrix_MakeUniformScale", GAME_MEMBER(Matrix_MakeUniformScale)},
-    {0x534810, "auto_mixed", "function_534810", GAME_MEMBER(function_534810)},
-    {0x53B9E0, "auto_mixed", "TMPL_Rec_ZeroInit", GAME_MEMBER(TMPL_Rec_ZeroInit)},
-    {0x53FF00, "auto_mixed", "TMPL_Rec30Vector_Tidy", GAME_MEMBER(TMPL_Rec30Vector_Tidy)},
-    {0x5457F0, "auto_mixed", "class_kind_matches_bits", GAME_MEMBER(class_kind_matches_bits)},
-    {0x5471B0, "auto_mixed", "RefCountedPointerArray_Resize", GAME_MEMBER(RefCountedPointerArray_Resize)},
-    {0x54D450, "auto_mixed", "word_ec", GAME_MEMBER(word_ec)},
-    {0x553060, "auto_mixed", "member_c", GAME_MEMBER(member_c)},
-    {0x5569A0, "auto_mixed", "TMPL_StringVecPair_Destroy", GAME_MEMBER(TMPL_StringVecPair_Destroy)},
+    {EXE_ROW(fn::mixed::function_521EF0), "auto_mixed", "function_521EF0", GAME_STDCALL(function_521EF0)},
+    {EXE_ROW(fn::other::BSP_WordArray_Reserve), "auto_mixed", "WordArray_Reserve", GAME_MEMBER(WordArray_Reserve)},
+    {EXE_ROW(fn::mixed::high_byte), "auto_mixed", "high_byte", GAME_MEMBER(high_byte)},
+    {EXE_ROW(fn::mixed::Matrix_MakeUniformScale), "auto_mixed", "Matrix_MakeUniformScale", GAME_MEMBER(Matrix_MakeUniformScale)},
+    {EXE_ROW(fn::mixed::function_534810), "auto_mixed", "function_534810", GAME_MEMBER(function_534810)},
+    {EXE_ROW(fn::mixed::TMPL_Rec_ZeroInit), "auto_mixed", "TMPL_Rec_ZeroInit", GAME_MEMBER(TMPL_Rec_ZeroInit)},
+    {EXE_ROW(fn::mixed::TMPL_Rec30Vector_Tidy), "auto_mixed", "TMPL_Rec30Vector_Tidy", GAME_MEMBER(TMPL_Rec30Vector_Tidy)},
+    {EXE_ROW(fn::mixed::class_kind_matches_bits), "auto_mixed", "class_kind_matches_bits", GAME_MEMBER(class_kind_matches_bits)},
+    {EXE_ROW(fn::mountArray::resize), "auto_mixed", "RefCountedPointerArray_Resize", GAME_MEMBER(RefCountedPointerArray_Resize)},
+    {EXE_ROW(fn::mixed::word_ec), "auto_mixed", "word_ec", GAME_MEMBER(word_ec)},
+    {EXE_ROW(fn::mixed::member_c), "auto_mixed", "member_c", GAME_MEMBER(member_c)},
+    {EXE_ROW(fn::mixed::TMPL_StringVecPair_Destroy), "auto_mixed", "TMPL_StringVecPair_Destroy", GAME_MEMBER(TMPL_StringVecPair_Destroy)},
 };
 extern "C" const x32::Fn k3a_005296A0 = GAME_MEMBER(WordArray_Reserve); extern "C" void k3_005296A0(x32::Cpu& c) { k3a_005296A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005471B0 = GAME_MEMBER(RefCountedPointerArray_Resize); extern "C" void k3_005471B0(x32::Cpu& c) { k3a_005471B0(c); }   // K3 direct target

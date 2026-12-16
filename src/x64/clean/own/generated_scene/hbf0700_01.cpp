@@ -17,7 +17,7 @@ void ResourceReaderBuffer_Resize(ResourceReaderBuffer* self, s32 count) {
 }
 
 x32::Rep rows[] = {
-    {0xBF0700, "auto_scene", "ResourceReaderBuffer_Resize", GAME_MEMBER(ResourceReaderBuffer_Resize)},
+    {EXE_ROW(fn::resourceReaderBuffer::resize), "auto_scene", "ResourceReaderBuffer_Resize", GAME_MEMBER(ResourceReaderBuffer_Resize)},
 };
 const bool installed = install(rows);
 }  // namespace

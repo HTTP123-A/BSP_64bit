@@ -36,7 +36,7 @@ at791CBA:
     { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
     arg1 = x0.u[0];
 at791CC6:
-    { const u32 bits = memory<u32>(0xCE3D08u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3D08); x0 = {}; x0.u[0] = bits; }
     wordC = x1.u[0];
     word10 = x1.u[0];
     arg3 = x1.u[0];
@@ -56,7 +56,7 @@ at791CE2:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791D18;
 at791D13:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791D18u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x88);  // LIBCRT_unmatched_00bf6713
 at791D18:
     eax = memory<u32>(esi + 0x18);
     fpu.push(memory<float>(eax + edi * 8));
@@ -71,7 +71,7 @@ at791D18:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791D3F;
 at791D3A:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791D3Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0xAF);  // LIBCRT_unmatched_00bf6713
 at791D3F:
     ecx = memory<u32>(esi + 0x18);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -83,7 +83,7 @@ at791D3F:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791D62;
 at791D5D:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791D62u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0xD2);  // LIBCRT_unmatched_00bf6713
 at791D62:
     edx = memory<u32>(esi + 0x18);
     { const u32 bits = memory<u32>(edx + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -97,7 +97,7 @@ at791D76:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791D8B;
 at791D86:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791D8Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0xFB);  // LIBCRT_unmatched_00bf6713
 at791D8B:
     fpu.push(part<float>(arg1, 0));
     eax = memory<u32>(esi + 0x18);
@@ -115,7 +115,7 @@ at791D8B:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791DBA;
 at791DB5:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791DBAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x12A);  // LIBCRT_unmatched_00bf6713
 at791DBA:
     ecx = memory<u32>(esi + 0x18);
     { const u32 bits = memory<u32>(ecx + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -126,12 +126,12 @@ at791DBA:
     word18 = x1.u[0];
     goto at791E39;
 at791DDF:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x2 = {}; x2.u[0] = bits; }
     if (!(x0.f[0] > x2.f[0])) goto at791DF4;
     word18 = x2.u[0];
     goto at791E39;
 at791DF4:
-    { const u32 bits = memory<u32>(0xCE3800u); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x2 = {}; x2.u[0] = bits; }
     if (!(x2.f[0] > x0.f[0])) goto at791E13;
 at791E01:
     fpu.push(part<float>(arg3, 0));
@@ -197,7 +197,7 @@ at791E94:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791EC4;
 at791EBF:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791EC4u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x234);  // LIBCRT_unmatched_00bf6713
 at791EC4:
     edx = memory<u32>(esi + 0x28);
     fpu.push(memory<float>(edx + edi * 8));
@@ -212,7 +212,7 @@ at791EC4:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791EEB;
 at791EE6:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791EEBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x25B);  // LIBCRT_unmatched_00bf6713
 at791EEB:
     eax = memory<u32>(esi + 0x28);
     { const u32 bits = memory<u32>(eax + edi * 8); x0 = {}; x0.u[0] = bits; }
@@ -225,7 +225,7 @@ at791EEB:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791F10;
 at791F0B:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791F10u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x280);  // LIBCRT_unmatched_00bf6713
 at791F10:
     ecx = memory<u32>(esi + 0x28);
     { const u32 bits = memory<u32>(ecx + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -240,7 +240,7 @@ at791F2A:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791F3F;
 at791F3A:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791F3Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x2AF);  // LIBCRT_unmatched_00bf6713
 at791F3F:
     fpu.push(part<float>(arg1, 0));
     edx = memory<u32>(esi + 0x28);
@@ -258,7 +258,7 @@ at791F3F:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at791F6E;
 at791F69:
-    enter(c, entry - 0x20, 0xBF6713u, 0x791F6Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x2DE);  // LIBCRT_unmatched_00bf6713
 at791F6E:
     eax = memory<u32>(esi + 0x28);
     { const u32 bits = memory<u32>(eax + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -269,12 +269,12 @@ at791F6E:
     word18 = x1.u[0];
     goto at791FED;
 at791F93:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x2 = {}; x2.u[0] = bits; }
     if (!(x0.f[0] > x2.f[0])) goto at791FA8;
     word18 = x2.u[0];
     goto at791FED;
 at791FA8:
-    { const u32 bits = memory<u32>(0xCE3800u); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x2 = {}; x2.u[0] = bits; }
     if (!(x2.f[0] > x0.f[0])) goto at791FC7;
 at791FB5:
     fpu.push(part<float>(arg3, 0));
@@ -341,7 +341,7 @@ at792050:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at792080;
 at79207B:
-    enter(c, entry - 0x20, 0xBF6713u, 0x792080u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x3F0);  // LIBCRT_unmatched_00bf6713
 at792080:
     ecx = memory<u32>(esi + 0x38);
     fpu.push(memory<float>(ecx + edi * 8));
@@ -355,7 +355,7 @@ at792080:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at7920A5;
 at7920A0:
-    enter(c, entry - 0x20, 0xBF6713u, 0x7920A5u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x415);  // LIBCRT_unmatched_00bf6713
 at7920A5:
     edx = memory<u32>(esi + 0x38);
     { const u32 bits = memory<u32>(edx + edi * 8); x0 = {}; x0.u[0] = bits; }
@@ -368,7 +368,7 @@ at7920A5:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at7920CA;
 at7920C5:
-    enter(c, entry - 0x20, 0xBF6713u, 0x7920CAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x43A);  // LIBCRT_unmatched_00bf6713
 at7920CA:
     eax = memory<u32>(esi + 0x38);
     { const u32 bits = memory<u32>(eax + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -383,7 +383,7 @@ at7920E4:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at7920F9;
 at7920F4:
-    enter(c, entry - 0x20, 0xBF6713u, 0x7920F9u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x469);  // LIBCRT_unmatched_00bf6713
 at7920F9:
     fpu.push(part<float>(arg1, 0));
     ecx = memory<u32>(esi + 0x38);
@@ -400,7 +400,7 @@ at7920F9:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at792126;
 at792121:
-    enter(c, entry - 0x20, 0xBF6713u, 0x792126u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x496);  // LIBCRT_unmatched_00bf6713
 at792126:
     edx = memory<u32>(esi + 0x38);
     { const u32 bits = memory<u32>(edx + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -411,12 +411,12 @@ at792126:
     word18 = x1.u[0];
     goto at7921A5;
 at79214B:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x2 = {}; x2.u[0] = bits; }
     if (!(x0.f[0] > x2.f[0])) goto at792160;
     word18 = x2.u[0];
     goto at7921A5;
 at792160:
-    { const u32 bits = memory<u32>(0xCE3800u); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x2 = {}; x2.u[0] = bits; }
     if (!(x2.f[0] > x0.f[0])) goto at79217F;
 at79216D:
     fpu.push(part<float>(arg3, 0));
@@ -507,7 +507,7 @@ at7921A5:
     ecx -= eax;
     { const u32 old = u32(s32(ecx)); const u32 result = u32(u32(s32(ecx) >> 3)); ecx = result; zero = result == 0; }
     if (zero) goto at7923AD;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     wordC = x1.u[0];
     arg3 = x1.u[0];
     word4 = x1.u[0];
@@ -527,7 +527,7 @@ at79229A:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at7922D0;
 at7922CB:
-    enter(c, entry - 0x20, 0xBF6713u, 0x7922D0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x640);  // LIBCRT_unmatched_00bf6713
 at7922D0:
     edx = memory<u32>(esi + 0x48);
     fpu.push(memory<float>(edx + edi * 8));
@@ -542,7 +542,7 @@ at7922D0:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at7922F7;
 at7922F2:
-    enter(c, entry - 0x20, 0xBF6713u, 0x7922F7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x667);  // LIBCRT_unmatched_00bf6713
 at7922F7:
     eax = memory<u32>(esi + 0x48);
     { const u32 bits = memory<u32>(eax + edi * 8); x0 = {}; x0.u[0] = bits; }
@@ -555,7 +555,7 @@ at7922F7:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at79231C;
 at792317:
-    enter(c, entry - 0x20, 0xBF6713u, 0x79231Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x68C);  // LIBCRT_unmatched_00bf6713
 at79231C:
     ecx = memory<u32>(esi + 0x48);
     { const u32 bits = memory<u32>(ecx + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -569,7 +569,7 @@ at792330:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at792345;
 at792340:
-    enter(c, entry - 0x20, 0xBF6713u, 0x792345u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x6B5);  // LIBCRT_unmatched_00bf6713
 at792345:
     fpu.push(part<float>(arg1, 0));
     edx = memory<u32>(esi + 0x48);
@@ -587,7 +587,7 @@ at792345:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at792374;
 at79236F:
-    enter(c, entry - 0x20, 0xBF6713u, 0x792374u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x6E4);  // LIBCRT_unmatched_00bf6713
 at792374:
     eax = memory<u32>(esi + 0x48);
     { const u32 bits = memory<u32>(eax + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -613,7 +613,7 @@ at7923AD:
     edx -= eax;
     { const u32 old = u32(s32(edx)); const u32 result = u32(u32(s32(edx) >> 3)); edx = result; zero = result == 0; }
     if (zero) goto at7924ED;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     wordC = x1.u[0];
     arg3 = x1.u[0];
     word4 = x1.u[0];
@@ -633,7 +633,7 @@ at7923E2:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at792418;
 at792413:
-    enter(c, entry - 0x20, 0xBF6713u, 0x792418u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x788);  // LIBCRT_unmatched_00bf6713
 at792418:
     eax = memory<u32>(esi + 0x58);
     fpu.push(memory<float>(eax + edi * 8));
@@ -648,7 +648,7 @@ at792418:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at79243F;
 at79243A:
-    enter(c, entry - 0x20, 0xBF6713u, 0x79243Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x7AF);  // LIBCRT_unmatched_00bf6713
 at79243F:
     ecx = memory<u32>(esi + 0x58);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -660,7 +660,7 @@ at79243F:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at792462;
 at79245D:
-    enter(c, entry - 0x20, 0xBF6713u, 0x792462u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x7D2);  // LIBCRT_unmatched_00bf6713
 at792462:
     edx = memory<u32>(esi + 0x58);
     { const u32 bits = memory<u32>(edx + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -673,7 +673,7 @@ at792473:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at792488;
 at792483:
-    enter(c, entry - 0x20, 0xBF6713u, 0x792488u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x7F8);  // LIBCRT_unmatched_00bf6713
 at792488:
     fpu.push(part<float>(arg1, 0));
     eax = memory<u32>(esi + 0x58);
@@ -691,7 +691,7 @@ at792488:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto at7924B7;
 at7924B2:
-    enter(c, entry - 0x20, 0xBF6713u, 0x7924B7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::script::BSP_GoAroundModifier_Evaluate + 0x827);  // LIBCRT_unmatched_00bf6713
 at7924B7:
     ecx = memory<u32>(esi + 0x58);
     { const u32 bits = memory<u32>(ecx + edi * 8 + 4); x0 = {}; x0.u[0] = bits; }
@@ -802,8 +802,8 @@ bool LuaObject_IsVector3Table(LuaObject* self) {
         }
         exe::NativeString_Assign(&string, exe::LuaObject_GetString(&luaObject));
         auto* characters = string.characters.get();
-        if ((!characters || exe::stricmp(characters, 0xceb488) != 0) && !exe::NativeString_EqualsCStringInsensitive(&string, 0xd045f8)) {
-            isUnbound = exe::NativeString_EqualsCStringInsensitive(&string, 0xcfd718);
+        if ((!characters || exe::stricmp(characters, s32(game::exe::var::rdata::rdata_CEB488)) != 0) && !exe::NativeString_EqualsCStringInsensitive(&string, s32(game::exe::var::rdata::rdata_D045F8))) {
+            isUnbound = exe::NativeString_EqualsCStringInsensitive(&string, s32(game::exe::var::rdata::rdata_CFD718));
             if (u8(isUnbound) == 0) {
                 if (!characters) {
                     exe::LuaObject_Destruct(&luaObject, exe::LuaObject_Destruct(&luaObject2, isUnbound));
@@ -836,12 +836,12 @@ bool LuaObject_IsVector3Table(LuaObject* self) {
 }
 
 x32::Rep rows[] = {
-    {0x791C90, "auto_script", "GoAroundModifier_Evaluate", enter_791C90},
-    {0x799350, "auto_script", "PodPointerArray_Assign", GAME_MEMBER(PodPointerArray_Assign)},
-    {0x79A040, "auto_script", "KeyframeEventKilled_Construct", GAME_MEMBER(KeyframeEventKilled_Construct)},
-    {0x79A070, "auto_script", "KeyframeEventKilled_Destruct", GAME_MEMBER(KeyframeEventKilled_Destruct)},
-    {0x79A0E0, "auto_script", "KeyframeEventSunk_Construct", GAME_MEMBER(KeyframeEventSunk_Construct)},
-    {0x79C040, "auto_script", "LuaObject_IsVector3Table", GAME_MEMBER(LuaObject_IsVector3Table)},
+    {s32(game::exe::fn::script::BSP_GoAroundModifier_Evaluate), "auto_script", "GoAroundModifier_Evaluate", enter_791C90},
+    {EXE_ROW(fn::other::BSP_PodPointerArray_Assign), "auto_script", "PodPointerArray_Assign", GAME_MEMBER(PodPointerArray_Assign)},
+    {EXE_ROW(fn::app::BSP_KeyframeEventKilled_Construct), "auto_script", "KeyframeEventKilled_Construct", GAME_MEMBER(KeyframeEventKilled_Construct)},
+    {EXE_ROW(fn::script::KeyframeEventKilled_Destruct), "auto_script", "KeyframeEventKilled_Destruct", GAME_MEMBER(KeyframeEventKilled_Destruct)},
+    {EXE_ROW(fn::app::BSP_KeyframeEventSunk_Construct), "auto_script", "KeyframeEventSunk_Construct", GAME_MEMBER(KeyframeEventSunk_Construct)},
+    {EXE_ROW(fn::script::BSP_LuaObject_IsVector3Table), "auto_script", "LuaObject_IsVector3Table", GAME_MEMBER(LuaObject_IsVector3Table)},
 };
 extern "C" const x32::Fn k3a_0079C040 = GAME_MEMBER(LuaObject_IsVector3Table); extern "C" void k3_0079C040(x32::Cpu& c) { k3a_0079C040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0079A040 = GAME_MEMBER(KeyframeEventKilled_Construct); extern "C" void k3_0079A040(x32::Cpu& c) { k3a_0079A040(c); }   // K3 direct target

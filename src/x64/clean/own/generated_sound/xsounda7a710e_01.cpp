@@ -33,8 +33,8 @@ void SoundConfiguredGroup_ReleaseEffects(SoundConfiguredGroup* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA7A710, "auto_sound", "SoundChannel_GetAudibility", GAME_MEMBER(SoundChannel_GetAudibility)},
-    {0xA7AAF0, "auto_sound", "SoundConfiguredGroup_ReleaseEffects", GAME_MEMBER(SoundConfiguredGroup_ReleaseEffects)},
+    {EXE_ROW(fn::sound::SoundChannel_GetAudibility), "auto_sound", "SoundChannel_GetAudibility", GAME_MEMBER(SoundChannel_GetAudibility)},
+    {EXE_ROW(fn::sound::BSP_SoundConfiguredGroup_ReleaseEffects), "auto_sound", "SoundConfiguredGroup_ReleaseEffects", GAME_MEMBER(SoundConfiguredGroup_ReleaseEffects)},
 };
 extern "C" const x32::Fn k3a_00A7AAF0 = GAME_MEMBER(SoundConfiguredGroup_ReleaseEffects); extern "C" void k3_00A7AAF0(x32::Cpu& c) { k3a_00A7AAF0(c); }   // K3 direct target
 const bool installed = install(rows);

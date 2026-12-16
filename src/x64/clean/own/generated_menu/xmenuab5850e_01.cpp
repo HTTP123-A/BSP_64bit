@@ -48,7 +48,7 @@ void function_AB59E0(Object_7* self, u32, s32 arg2, u32 arg3, s32 arg4) {
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 6) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 6;
-        if (u32(0x3ffffff - value2) < arg3) exe::function_AB4A70();
+        if (u32(s32(maxItems(64)) - value2) < arg3) exe::function_AB4A70();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 6 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -71,7 +71,7 @@ void function_AB59E0(Object_7* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0x3ffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(64)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 6 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 6 : 0;
@@ -159,7 +159,7 @@ s32 GuiIcon_AddState(GuiIcon* self, LogicalTextureBase* texture, Object_12* uv) 
         characters = guiTextureRef.field_4.characters.get();
         if (characters) {
             length2 = guiTextureRef.field_4.length;
-            characters2 = pointer<char>(0xCE3A0C);
+            characters2 = pointer<char>(game::exe::var::strings::empty);
             std::memcpy(characters, characters2, u32(length2));
         }
     } while (false);
@@ -350,7 +350,7 @@ bool TextContext_EnsureFontShader(TextContext* self) {
     if (self->field_1EC != 0) return false;
     struct { String part; u8 rest[8]; } string_{};
     String& string = string_.part;
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* string2 = &self->field_1C0;
     const s32 value = exe::NativeString_NotEqualCaseInsensitive(string2, &string);
     string.destroy();
@@ -384,18 +384,18 @@ bool TextContext_EnsureFontShader(TextContext* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAB5850, "auto_menu", "function_AB5850", GAME_MEMBER(function_AB5850)},
-    {0xAB58F0, "auto_menu", "function_AB58F0", GAME_MEMBER(function_AB58F0)},
-    {0xAB59E0, "auto_menu", "function_AB59E0", GAME_MEMBER(function_AB59E0)},
-    {0xAB6430, "auto_menu", "function_AB6430", GAME_MEMBER(function_AB6430)},
-    {0xAB64C0, "auto_menu", "GuiIcon_AddState", GAME_MEMBER(GuiIcon_AddState)},
-    {0xAB6D70, "auto_menu", "GuiText_ApplyAlignToBounds", GAME_MEMBER(GuiText_ApplyAlignToBounds)},
-    {0xAB7700, "auto_menu", "GuiText_ConstructMainGeometry", GAME_MEMBER(GuiText_ConstructMainGeometry)},
-    {0xAB7A40, "auto_menu", "GuiText_RegisterClipParameters", GAME_MEMBER(GuiText_RegisterClipParameters)},
-    {0xAB80C0, "auto_menu", "TextContext_ClearGlyphChildren", GAME_MEMBER(TextContext_ClearGlyphChildren)},
-    {0xAB81C0, "auto_menu", "WideString_ConstructCodeUnit", GAME_MEMBER(WideString_ConstructCodeUnit)},
-    {0xAB87D0, "auto_menu", "GuiText_PropagateStateToArrowIcons", GAME_MEMBER(GuiText_PropagateStateToArrowIcons)},
-    {0xAB8CE0, "auto_menu", "TextContext_EnsureFontShader", GAME_MEMBER(TextContext_EnsureFontShader)},
+    {EXE_ROW(fn::menu::function_AB5850), "auto_menu", "function_AB5850", GAME_MEMBER(function_AB5850)},
+    {EXE_ROW(fn::menu::function_AB58F0), "auto_menu", "function_AB58F0", GAME_MEMBER(function_AB58F0)},
+    {EXE_ROW(fn::menu::function_AB59E0), "auto_menu", "function_AB59E0", GAME_MEMBER(function_AB59E0)},
+    {EXE_ROW(fn::menu::function_AB6430), "auto_menu", "function_AB6430", GAME_MEMBER(function_AB6430)},
+    {EXE_ROW(fn::hud::BSP_GuiIcon_AddState), "auto_menu", "GuiIcon_AddState", GAME_MEMBER(GuiIcon_AddState)},
+    {EXE_ROW(fn::menu::GuiText_ApplyAlignToBounds), "auto_menu", "GuiText_ApplyAlignToBounds", GAME_MEMBER(GuiText_ApplyAlignToBounds)},
+    {EXE_ROW(fn::menu::GuiText_ConstructMainGeometry), "auto_menu", "GuiText_ConstructMainGeometry", GAME_MEMBER(GuiText_ConstructMainGeometry)},
+    {EXE_ROW(fn::menu::GuiText_RegisterClipParameters), "auto_menu", "GuiText_RegisterClipParameters", GAME_MEMBER(GuiText_RegisterClipParameters)},
+    {EXE_ROW(fn::menu::removeButtons), "auto_menu", "TextContext_ClearGlyphChildren", GAME_MEMBER(TextContext_ClearGlyphChildren)},
+    {EXE_ROW(fn::menu::WideString_ConstructCodeUnit), "auto_menu", "WideString_ConstructCodeUnit", GAME_MEMBER(WideString_ConstructCodeUnit)},
+    {EXE_ROW(fn::menu::GuiText_PropagateStateToArrowIcons), "auto_menu", "GuiText_PropagateStateToArrowIcons", GAME_MEMBER(GuiText_PropagateStateToArrowIcons)},
+    {EXE_ROW(fn::menu::ownShader), "auto_menu", "TextContext_EnsureFontShader", GAME_MEMBER(TextContext_EnsureFontShader)},
 };
 extern "C" const x32::Fn k3a_00AB64C0 = GAME_MEMBER(GuiIcon_AddState); extern "C" void k3_00AB64C0(x32::Cpu& c) { k3a_00AB64C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB80C0 = GAME_MEMBER(TextContext_ClearGlyphChildren); extern "C" void k3_00AB80C0(x32::Cpu& c) { k3a_00AB80C0(c); }   // K3 direct target

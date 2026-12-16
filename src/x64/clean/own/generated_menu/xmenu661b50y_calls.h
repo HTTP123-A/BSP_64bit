@@ -5,24 +5,24 @@
 #include "xmenu661b50y_types.h"
 
 namespace game::xmenu661b50y {
-constexpr u32 kText_deviceIdx = 0xCF8074;   // "deviceIdx"
-constexpr u32 kText_deviceType = 0xCF8080;   // "deviceType"
-constexpr u32 kText_icon_L_Icon = 0xCF4DDC;   // "icon_L_Icon"
-constexpr u32 kText_inputSettings = 0xCF808C;   // "inputSettings"
-constexpr u32 kText_key = 0xCF8070;   // "key"
-constexpr u32 kText_reverse = 0xCF8060;   // "reverse"
-constexpr u32 kText_sensitivitySettings = 0xCF804C;   // "sensitivitySettings"
-constexpr u32 kText_slider = 0xCF8068;   // "slider"
+constexpr u32 kText_deviceIdx = game::exe::var::text::deviceIdx;   // "deviceIdx"
+constexpr u32 kText_deviceType = game::exe::var::text::deviceType;   // "deviceType"
+constexpr u32 kText_icon_L_Icon = game::exe::var::text::icon_L_Icon;   // "icon_L_Icon"
+constexpr u32 kText_inputSettings = game::exe::var::text::inputSettings;   // "inputSettings"
+constexpr u32 kText_key = game::exe::var::text::key;   // "key"
+constexpr u32 kText_reverse = game::exe::var::text::reverse;   // "reverse"
+constexpr u32 kText_sensitivitySettings = game::exe::var::text::sensitivitySettings;   // "sensitivitySettings"
+constexpr u32 kText_slider = game::exe::var::text::slider;   // "slider"
 namespace exe {
-inline Object_8* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<Object_8*>(0xAA7E00, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 increment_native_soldier_loop_iterator(Word self) { return call<s32>(0x443880, self); }
-inline s32 STL_BitIterator_Advance(Word self, Word a1) { return call<s32>(0x48D3B0, self, {a1}); }
-inline s32 function_552DB0(Word self) { return call<s32>(0x552DB0, self); }
-inline s32 STL_InputDeviceIterator_Next(Word self) { return call<s32>(0x5540C0, self); }
-inline s32 HudRadialIcon_SetLargeIconAlpha(Word a1, Word a2) { return callVia<s32>(k3_0065E870, 0x65E870, 0, {a1, a2}); }
-inline Object_24* STL_BitVectorMap_Index_N2C(Word self, Word a1) { return call<Object_24*>(0x6A4CA0, self, {a1}); }
+inline Object_8* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<Object_8*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 increment_native_soldier_loop_iterator(Word self) { return callVia<s32>(k3_00443880, game::exe::fn::other::BSP_increment_native_soldier_loop_iterator_00443, self); }
+inline s32 STL_BitIterator_Advance(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {a1}); }
+inline s32 function_552DB0(Word self) { return callVia<s32>(k3_00552DB0, game::exe::fn::other::fn_552DB0, self); }
+inline s32 STL_InputDeviceIterator_Next(Word self) { return callVia<s32>(k3_005540C0, game::exe::fn::camera::STL_InputDeviceIterator_Next_005540C0, self); }
+inline s32 HudRadialIcon_SetLargeIconAlpha(Word a1, Word a2) { return callVia<s32>(k3_0065E870, game::exe::fn::hud::BSP_HudRadialIcon_SetLargeIconAlpha, 0, {a1, a2}); }
+inline Object_24* STL_BitVectorMap_Index_N2C(Word self, Word a1) { return callVia<Object_24*>(k3_006A4CA0, game::exe::fn::other::STL_BitVectorMap_Index_N2C_006A4CA0, self, {a1}); }
 }
 }

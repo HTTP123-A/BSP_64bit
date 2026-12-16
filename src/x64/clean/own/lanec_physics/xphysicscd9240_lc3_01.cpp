@@ -10,7 +10,7 @@ s32 DynConvexShapePool_StaticDestroy() {
 }
 
 x32::Rep rows[] = {
-    {0xCD9240, "lanec_physics", "DynConvexShapePool_StaticDestroy", GAME_STDCALL(DynConvexShapePool_StaticDestroy)},
+    {EXE_ROW(fn::other::BSP_DynConvexShapePool_StaticDestroy), "lanec_physics", "DynConvexShapePool_StaticDestroy", GAME_STDCALL(DynConvexShapePool_StaticDestroy)},
 };
 const bool installed = install(rows);
 }  // namespace

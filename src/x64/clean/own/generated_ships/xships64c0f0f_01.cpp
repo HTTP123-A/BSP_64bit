@@ -171,7 +171,7 @@ void HudShipStatusScreen_LoadLayout(Unknown* self) {
 }
 
 x32::Rep rows[] = {
-    {0x64C0F0, "auto_ships", "HudShipStatusScreen_LoadLayout", GAME_MEMBER(HudShipStatusScreen_LoadLayout)},
+    {EXE_ROW(fn::ships::HudShipStatusScreen_LoadLayout), "auto_ships", "HudShipStatusScreen_LoadLayout", GAME_MEMBER(HudShipStatusScreen_LoadLayout)},
 };
 const bool installed = install(rows);
 }  // namespace

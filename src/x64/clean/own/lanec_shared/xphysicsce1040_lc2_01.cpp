@@ -6,11 +6,11 @@ namespace game::xphysicsce1040_lc2 {
 namespace {
 // CE1040
 s32 WeakHandlePool_DestroyStatic() {
-    return exe::Pool128x16_Destroy(0x109CE94u);
+    return exe::Pool128x16_Destroy(game::exe::var::data::data_109CE94);
 }
 
 x32::Rep rows[] = {
-    {0xCE1040, "lanec_shared", "WeakHandlePool_DestroyStatic", GAME_STDCALL(WeakHandlePool_DestroyStatic)},
+    {EXE_ROW(fn::shared::WeakHandlePool_DestroyStatic), "lanec_shared", "WeakHandlePool_DestroyStatic", GAME_STDCALL(WeakHandlePool_DestroyStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -17,7 +17,7 @@ void enter_C320D0(Cpu& c) {
     u32 &word408 = memory<u32>(entry - 0x408), &word40C = memory<u32>(entry - 0x40C), &word410 = memory<u32>(entry - 0x410), &word414 = memory<u32>(entry - 0x414);
     u32 &word418 = memory<u32>(entry - 0x418), &word41C = memory<u32>(entry - 0x41C), &word420 = memory<u32>(entry - 0x420), &word424 = memory<u32>(entry - 0x424);
     u32 &word428 = memory<u32>(entry - 0x428), &word42C = memory<u32>(entry - 0x42C), &word430 = memory<u32>(entry - 0x430), &word434 = memory<u32>(entry - 0x434);
-    edx = memory<u32>(0x109E9F8u);
+    edx = memory<u32>(game::exe::var::data::data_109E9F8);
     edx = memory<u32>(edx + 0x10);
     word40C = ebx;
     word410 = ebp;
@@ -30,7 +30,7 @@ void enter_C320D0(Cpu& c) {
     word404 = ecx;
     fpu.push(double(memory<int64_t>(entry - 0x408)));
     word418 = edi;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A220u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A220));
     fpu.push(double(memory<int64_t>(edx + 0x38)));
     fpu[1] = fpu.div(fpu[1], fpu[0]); fpu.drop();
     if (carry) goto atC3210D;
@@ -44,15 +44,15 @@ atC32110:
     word428 = 0x3E8u;
     word42C = ecx;
     word430 = eax;
-    enter(c, entry - 0x430, 0xBF7D40u, 0xC32124u);
+    enter(c, entry - 0x430, game::exe::fn::other::fn_BF7D40, game::exe::fn::other::Dyn_ProfileNode_Report_00C320D0 + 0x54);
     word424 = eax;
     eax = memory<u32>(esi + 0x40);
     word428 = eax;
     word42C = edi;
     ecx = entry - 0x400;
-    word430 = 0xD79DA4u;  // "%s: Calls:%d Time:%d Perc:%.2f%%%%"
+    word430 = game::exe::var::text::s_Calls_d_Time_d_Perc_2f;  // "%s: Calls:%d Time:%d Perc:%.2f%%%%"
     word434 = ecx;
-    enter(c, entry - 0x434, 0x40CFC0u, 0xC32139u);  // Mit_FormatString1024_0040CFC0
+    enter(c, entry - 0x434, game::exe::fn::other::Mit_FormatString1024_0040CFC0, game::exe::fn::other::Dyn_ProfileNode_Report_00C320D0 + 0x69);  // Mit_FormatString1024_0040CFC0
     ebx = arg3;
     memory<u32>(ebx) += 0x14u;
     ebp = arg2;
@@ -60,7 +60,7 @@ atC32110:
     ecx = memory<u32>(ebp);
     eax = entry - 0x400;
     word41C = eax;
-    enter(c, entry - 0x41C, arg1, 0xC3215Eu);
+    enter(c, entry - 0x41C, arg1, game::exe::fn::other::Dyn_ProfileNode_Report_00C320D0 + 0x8E);
     edi = memory<u32>(esi + 4);
     ecx = memory<u32>(esi + 8);
     edx = edi;
@@ -77,7 +77,7 @@ atC32170:
     word408 = ecx;
     ecx = memory<u32>(edi);
     word424 = eax;
-    enter(c, entry - 0x424, 0xC320D0u, 0xC3218Fu);  // Dyn_ProfileNode_Report_00C320D0
+    enter(c, entry - 0x424, game::exe::fn::other::Dyn_ProfileNode_Report_00C320D0, game::exe::fn::other::Dyn_ProfileNode_Report_00C320D0 + 0xBF);  // Dyn_ProfileNode_Report_00C320D0
     ecx = memory<u32>(esi + 8);
     edx = memory<u32>(esi + 4);
     edi += 4;
@@ -92,7 +92,7 @@ atC3219F:
 }
 
 x32::Rep rows[] = {
-    {0xC320D0, "auto_physics", "Dyn_ProfileNode_Report", enter_C320D0},
+    {s32(game::exe::fn::other::Dyn_ProfileNode_Report_00C320D0), "auto_physics", "Dyn_ProfileNode_Report", enter_C320D0},
 };
 const bool installed = install(rows);
 }  // namespace

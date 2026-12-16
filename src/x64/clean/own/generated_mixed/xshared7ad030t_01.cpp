@@ -25,7 +25,7 @@ void enter_7AD030(Cpu& c) {
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto at7AD05B;
 at7AD04B:
-    enter(c, entry - 8, 0xBF6713u, 0x7AD050u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_7AD030 + 0x20);  // LIBCRT_unmatched_00bf6713
     eax = memory<u32>(esi + 8);
     eax = memory<u32>(eax + edi * 4);
     edi = word8;
@@ -46,7 +46,7 @@ void enter_8D5150(Cpu& c) {
     u32& esp = c.esp;
     bool zero = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCA2FC0u);
+    push(c, game::exe::fn::eh::BSP_Settings_BuildOptionsPath);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -63,21 +63,21 @@ void enter_8D5150(Cpu& c) {
     push(c, ebx);
     memory<u32>(esp + 0x140) = ebx;
     memory<u32>(esp + 0x30) = ebx;
-    enter(c, esp, memory<u32>(0xCE22F0u), 0x8D518Cu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::specialFolder), game::exe::fn::mission::optionsPath + 0x3C);
     push(c, 1);
     push(c, 0x17u);
     ecx = esp + 0x20;
     memory<u32>(esp + 0x20) = ebx;
     memory<u32>(esp + 0x24) = ebx;
-    enter(c, esp, 0x41DD40u, 0x8D51A1u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::mission::optionsPath + 0x51);  // NativeString_Resize
     eax = memory<u32>(esp + 0x1C);
     if (eax == ebx) goto at8D51BF;
     ecx = memory<u32>(esp + 0x18);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xD15AF0u);
+    push(c, game::exe::var::text::Battlestations_Pacific);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x8D51BCu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::mission::optionsPath + 0x6C);  // _memcpy
     esp += 0xCu;
 at8D51BF:
     eax = esp + 0x24;
@@ -94,7 +94,7 @@ at8D51E0:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0x18;
-    enter(c, esp, 0x41DD40u, 0x8D51F7u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::mission::optionsPath + 0xA7);  // NativeString_Resize
     esi = memory<u32>(esp + 0x14);
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     edi = memory<u32>(esp + 0x10);
@@ -104,7 +104,7 @@ at8D51E0:
     eax = esp + 0x28;
     push(c, eax);
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0x8D5212u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::mission::optionsPath + 0xC2);  // _memcpy
     esp += 0xCu;
 at8D5215:
     ebp = memory<u32>(esp + 0x138);
@@ -113,7 +113,7 @@ at8D5215:
     push(c, ebp);
     ecx = esp + 0x18;
     memory<u8>(esp + 0x138) = u8(2);
-    enter(c, esp, 0x4261A0u, 0x8D5233u);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::mission::optionsPath + 0xE3);  // NativeString_Concat
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x20) = 1;
     memory<u8>(esp + 0x130) = u8(1);
@@ -122,9 +122,9 @@ at8D5215:
     eax = edi + 1;
     push(c, eax);
     push(c, esi);
-    enter(c, esp, 0x419CC0u, 0x8D5253u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::mission::optionsPath + 0x103);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x8D525Au);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::mission::optionsPath + 0x10A);  // SizedStoragePool_ReturnBlock
 at8D525A:
     ecx = memory<u32>(esp + 0x1C);
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -135,32 +135,32 @@ at8D525A:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x8D527Au);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::mission::optionsPath + 0x12A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x8D5281u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::mission::optionsPath + 0x131);  // SizedStoragePool_ReturnBlock
 at8D5281:
     eax = memory<u32>(ebp + 4);
     if (eax != ebx) goto at8D528D;
-    eax = 0xF88A3Cu;
+    eax = game::exe::var::data::data_F88A3C;
 at8D528D:
     push(c, ebx);
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE227Cu), 0x8D5295u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::createDirectory), game::exe::fn::mission::optionsPath + 0x145);
     push(c, 1);
     push(c, 0xCu);
     ecx = esp + 0x18;
     memory<u32>(esp + 0x18) = ebx;
     memory<u32>(esp + 0x1C) = ebx;
-    enter(c, esp, 0x41DD40u, 0x8D52AAu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::mission::optionsPath + 0x15A);  // NativeString_Resize
     esi = memory<u32>(esp + 0x14);
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     edi = memory<u32>(esp + 0x10);
     if (zero) goto at8D52C8;
     edx = edi + 1;
     push(c, edx);
-    push(c, 0xD15AE0u);
+    push(c, game::exe::var::text::options_txt_D15AE0);
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0x8D52C5u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::mission::optionsPath + 0x175);  // _memcpy
     esp += 0xCu;
 at8D52C8:
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -171,13 +171,13 @@ at8D52C8:
     eax = ebx + edi;
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, 0x41DD40u, 0x8D52E7u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::mission::optionsPath + 0x197);  // NativeString_Resize
     ecx = memory<u32>(ebp + 4);
     push(c, edi);
     ecx += ebx;
     push(c, esi);
     push(c, ecx);
-    enter(c, esp, 0xBF7680u, 0x8D52F4u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::mission::optionsPath + 0x1A4);  // _memcpy
     esp += 0xCu;
     ebx = 0;
 at8D52F9:
@@ -188,9 +188,9 @@ at8D52F9:
     edi += 1;
     push(c, edi);
     push(c, esi);
-    enter(c, esp, 0x419CC0u, 0x8D5311u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::mission::optionsPath + 0x1C1);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x8D5318u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::mission::optionsPath + 0x1C8);  // SizedStoragePool_ReturnBlock
 at8D5318:
     ecx = memory<u32>(esp + 0x128);
     edi = pop(c);
@@ -204,8 +204,8 @@ at8D5318:
 }
 
 x32::Rep rows[] = {
-    {0x7AD030, "auto_mixed", "sub_7AD030", enter_7AD030},
-    {0x8D5150, "auto_mixed", "Settings_BuildOptionsPath", enter_8D5150},
+    {s32(game::exe::fn::shared::fn_7AD030), "auto_mixed", "sub_7AD030", enter_7AD030},
+    {s32(game::exe::fn::mission::optionsPath), "auto_mixed", "Settings_BuildOptionsPath", enter_8D5150},
 };
 const bool installed = install(rows);
 }  // namespace

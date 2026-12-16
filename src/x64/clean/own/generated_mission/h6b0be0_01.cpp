@@ -84,7 +84,7 @@ void MissionLoad_DecodeTableByNumberKey(u32, s32, s32, s32, s32, s32, float) {
 }
 
 x32::Rep rows[] = {
-    {0x6B0BE0, "auto_mission", "MissionLoad_DecodeTableByNumberKey", GAME_MEMBER(MissionLoad_DecodeTableByNumberKey)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_DecodeTableByNumberKey), "auto_mission", "MissionLoad_DecodeTableByNumberKey", GAME_MEMBER(MissionLoad_DecodeTableByNumberKey)},
 };
 const bool installed = install(rows);
 }  // namespace

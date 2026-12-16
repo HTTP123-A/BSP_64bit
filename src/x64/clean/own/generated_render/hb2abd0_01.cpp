@@ -100,7 +100,7 @@ void D3D9Renderer_ProcessDeviceReset(D3D9Renderer* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB2ABD0, "auto_render", "D3D9Renderer_ProcessDeviceReset", GAME_MEMBER(D3D9Renderer_ProcessDeviceReset)},
+    {EXE_ROW(fn::render::checkCard), "auto_render", "D3D9Renderer_ProcessDeviceReset", GAME_MEMBER(D3D9Renderer_ProcessDeviceReset)},
 };
 const bool installed = install(rows);
 }  // namespace

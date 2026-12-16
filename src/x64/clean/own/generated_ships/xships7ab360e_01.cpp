@@ -197,12 +197,12 @@ ReconTableScope* ReconTableScope_ConstructIndexed(ReconTableScope* self, Object_
 void enter_7AC000(Cpu& c) { enterPrivate(c, 1, [&] { return MParatrooper_StepLanding(incoming<MParatrooper*>(c.ecx), incoming<s32>(c.eax), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7AB360, "auto_ships", "MParatrooper_UpdateChuteAndTarget", GAME_MEMBER(MParatrooper_UpdateChuteAndTarget)},
-    {0x7AB7D0, "auto_ships", "MParatrooper_SendCreateMessage", GAME_MEMBER(MParatrooper_SendCreateMessage)},
-    {0x7AB8A0, "auto_ships", "MParatrooper_SetLandingPosAdjust120", GAME_MEMBER(MParatrooper_SetLandingPosAdjust120)},
-    {0x7AB8C0, "auto_ships", "MParatrooper_Construct", GAME_MEMBER(MParatrooper_Construct)},
-    {0x7AC000, "auto_ships", "MParatrooper_StepLanding", enter_7AC000},
-    {0x803750, "auto_ships", "ReconTableScope_ConstructIndexed", GAME_MEMBER(ReconTableScope_ConstructIndexed)},
+    {EXE_ROW(fn::ships::MParatrooper_UpdateChuteAndTarget), "auto_ships", "MParatrooper_UpdateChuteAndTarget", GAME_MEMBER(MParatrooper_UpdateChuteAndTarget)},
+    {EXE_ROW(fn::ships::MParatrooper_SendCreateMessage), "auto_ships", "MParatrooper_SendCreateMessage", GAME_MEMBER(MParatrooper_SendCreateMessage)},
+    {EXE_ROW(fn::ships::MParatrooper_SetLandingPosAdjust120), "auto_ships", "MParatrooper_SetLandingPosAdjust120", GAME_MEMBER(MParatrooper_SetLandingPosAdjust120)},
+    {EXE_ROW(fn::units::paratrooper), "auto_ships", "MParatrooper_Construct", GAME_MEMBER(MParatrooper_Construct)},
+    {s32(game::exe::fn::planes::BSP_MParatrooper_StepLanding), "auto_ships", "MParatrooper_StepLanding", enter_7AC000},
+    {EXE_ROW(fn::other::BSP_ReconTableScope_ConstructIndexed), "auto_ships", "ReconTableScope_ConstructIndexed", GAME_MEMBER(ReconTableScope_ConstructIndexed)},
 };
 extern "C" const x32::Fn k3a_00803750 = GAME_MEMBER(ReconTableScope_ConstructIndexed); extern "C" void k3_00803750(x32::Cpu& c) { k3a_00803750(c); }   // K3 direct target
 const bool installed = install(rows);

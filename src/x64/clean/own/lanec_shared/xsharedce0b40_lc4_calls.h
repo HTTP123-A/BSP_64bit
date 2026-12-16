@@ -6,7 +6,7 @@
 namespace game::xsharedce0b40_lc4 {
 
 namespace exe {
-inline s32 GuiFrameBoxPool_Destroy(Word self) { return call<s32>(0xACF490, self); }
-inline s32 GuiAnimIconPool_Destroy(Word self) { return call<s32>(0xAD31F0, self); }
+inline s32 GuiFrameBoxPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiFrameBoxPool_Destroy, self); }
+inline s32 GuiAnimIconPool_Destroy(Word self) { return call<s32>(game::exe::fn::models::BSP_GuiAnimIconPool_Destroy, self); }
 }
 }

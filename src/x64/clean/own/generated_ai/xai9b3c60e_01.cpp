@@ -193,13 +193,13 @@ BotApproachLevelBomb* BotApproachLevelBomb_ConstructBase(BotApproachLevelBomb* s
     self->timeErrorC4 = 0;
     exe::BotApproachTargetRef_Construct(&self->stepC8, arg2);
     self->field_A4 = 16.0f;
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0x3e99999a, 0x3f266666);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.3f)), s32(floatBits(0.65f)));
     const float longestRackStickTime = exe::Unit_LongestRackStickTime(unit2);
     auto* projtime74 = self->projtime74.get();
     self->field_A8 = longestRackStickTime * uniformFloatRange;
     self->field_AC = projtime74->field_188;
     self->field_B0 = 1.2e+03f;
-    const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, 0x3fcccccd, 0x3fe66666);
+    const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, s32(floatBits(1.6f)), s32(floatBits(1.8f)));
     const float x = uniformFloatRange2 * projtime74->field_268;
     self->field_C0 = 0.0f;
     self->field_C8 = 255;
@@ -236,7 +236,7 @@ BotStateLevelBombAttackRun* BotStateLevelBombAttackRun_Construct(BotStateLevelBo
 // 9B4BD0
 void BotStateLevelBombAttackRun_Enter(BotStateLevelBombAttackRun* self) {
     self->field_20 = 0.0f;
-    self->field_18 = exe::Random_UniformFloatRange(0, 0x3ecccccd, 0x3f333333);
+    self->field_18 = exe::Random_UniformFloatRange(0, s32(floatBits(0.4f)), s32(floatBits(0.7f)));
     self->field_24 = 0.0f;
 }
 
@@ -250,18 +250,18 @@ void BotStateFollow_DestructBody3(BotStateFollow* self, s32 extra) {
 void enter_9B55D0(Cpu& c) { enterPrivate(c, 0, [&] { return BotStateFollow_DestructBody3(incoming<BotStateFollow*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x9B3C60, "auto_ai", "BotTaskLand_UpdateCruiseProfile", GAME_MEMBER(BotTaskLand_UpdateCruiseProfile)},
-    {0x9B3CF0, "auto_ai", "BotTaskLand_StateRule", GAME_MEMBER(BotTaskLand_StateRule)},
-    {0x9B3FF0, "auto_ai", "BotTaskLand_Describe", GAME_MEMBER(BotTaskLand_Describe)},
-    {0x9B4120, "auto_ai", "BotTaskLand_ConstructFromStream", GAME_MEMBER(BotTaskLand_ConstructFromStream)},
-    {0x9B41C0, "auto_ai", "BotTask_MakeLand", GAME_REGISTERS(BotTask_MakeLand)},
-    {0x9B4230, "auto_ai", "BotTaskLandFactory_Create", GAME_STDCALL(BotTaskLandFactory_Create)},
-    {0x9B42D0, "auto_ai", "BotTaskLevelBomb_RegisterStateNames", GAME_MEMBER(BotTaskLevelBomb_RegisterStateNames)},
-    {0x9B4400, "auto_ai", "BotApproachLevelBomb_RedrawAimError", GAME_MEMBER(BotApproachLevelBomb_RedrawAimError)},
-    {0x9B44F0, "auto_ai", "BotApproachLevelBomb_ConstructBase", GAME_MEMBER(BotApproachLevelBomb_ConstructBase)},
-    {0x9B49B0, "auto_ai", "BotStateLevelBombAttackRun_Construct", GAME_MEMBER(BotStateLevelBombAttackRun_Construct)},
-    {0x9B4BD0, "auto_ai", "BotStateLevelBombAttackRun_Enter", GAME_MEMBER(BotStateLevelBombAttackRun_Enter)},
-    {0x9B55D0, "auto_ai", "BotStateFollow_DestructBody3", enter_9B55D0},
+    {EXE_ROW(fn::ai::BotTaskLand_UpdateCruiseProfile), "auto_ai", "BotTaskLand_UpdateCruiseProfile", GAME_MEMBER(BotTaskLand_UpdateCruiseProfile)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLand_StateRule), "auto_ai", "BotTaskLand_StateRule", GAME_MEMBER(BotTaskLand_StateRule)},
+    {EXE_ROW(fn::ai::BotTaskLand_Describe), "auto_ai", "BotTaskLand_Describe", GAME_MEMBER(BotTaskLand_Describe)},
+    {EXE_ROW(fn::ai::BSP_BotTaskLand_ConstructFromStream), "auto_ai", "BotTaskLand_ConstructFromStream", GAME_MEMBER(BotTaskLand_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeLand), "auto_ai", "BotTask_MakeLand", GAME_REGISTERS(BotTask_MakeLand)},
+    {EXE_ROW(fn::ai::BotTaskLandFactory_Create), "auto_ai", "BotTaskLandFactory_Create", GAME_STDCALL(BotTaskLandFactory_Create)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_RegisterStateNames), "auto_ai", "BotTaskLevelBomb_RegisterStateNames", GAME_MEMBER(BotTaskLevelBomb_RegisterStateNames)},
+    {EXE_ROW(fn::render::BSP_BotApproachLevelBomb_RedrawAimError), "auto_ai", "BotApproachLevelBomb_RedrawAimError", GAME_MEMBER(BotApproachLevelBomb_RedrawAimError)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachLevelBomb_ConstructBase), "auto_ai", "BotApproachLevelBomb_ConstructBase", GAME_MEMBER(BotApproachLevelBomb_ConstructBase)},
+    {EXE_ROW(fn::weapons::BSP_BotStateLevelBombAttackRun_Construct), "auto_ai", "BotStateLevelBombAttackRun_Construct", GAME_MEMBER(BotStateLevelBombAttackRun_Construct)},
+    {EXE_ROW(fn::ai::BotStateLevelBombAttackRun_Enter), "auto_ai", "BotStateLevelBombAttackRun_Enter", GAME_MEMBER(BotStateLevelBombAttackRun_Enter)},
+    {s32(game::exe::fn::other::BSP_BotStateFollow_DestructBody3), "auto_ai", "BotStateFollow_DestructBody3", enter_9B55D0},
 };
 extern "C" const x32::Fn k3a_009B3CF0 = GAME_MEMBER(BotTaskLand_StateRule); extern "C" void k3_009B3CF0(x32::Cpu& c) { k3a_009B3CF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B4120 = GAME_MEMBER(BotTaskLand_ConstructFromStream); extern "C" void k3_009B4120(x32::Cpu& c) { k3a_009B4120(c); }   // K3 direct target

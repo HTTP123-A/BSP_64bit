@@ -111,7 +111,7 @@ void BotStateCloseToShipStayClose_Tick(s32 value, float x1) {
     auto* botTaskCloseToShip_02 = pilotBot->botTaskCloseToShip_0.get();
     float x = entityPose_4->field_100 - botTaskCloseToShip_02->field_48;
     if (!(x > 0.0f)) x = -0.0f - x;
-    const float interpolateClamped = exe::Math_InterpolateClamped(2e+01f, 0x3e4ccccd, 1.2e+02f, 1.0f, x);
+    const float interpolateClamped = exe::Math_InterpolateClamped(2e+01f, s32(floatBits(0.2f)), 1.2e+02f, 1.0f, x);
     exe::PilotBot_CommandPitchFromAltitude(pilotBot, botTaskCloseToShip_02->field_48, interpolateClamped);
     auto* botTaskCloseToShip_03 = pilotBot->botTaskCloseToShip_0.get();
     auto* child_18 = botTaskCloseToShip_03->field_18.get();
@@ -210,7 +210,7 @@ BotTaskCloseToShip* BotTaskCloseToShip_Construct(BotTaskCloseToShip* self, Objec
     auto* botTaskCloseToShip = advance(self, 1016);
     exe::BotTaskCloseToShip_ConstructApproachBlock(botTaskCloseToShip, object->field_50, observer);
     auto* unit_3FC = self->unit_3FC.get();
-    self->field_0 = 0xd1f4e8;
+    self->field_0 = game::exe::var::rdata::rdata_D1F4E8;
     botTaskCloseToShip->field_0 = kTable_BotTaskCloseToShip__;
     self->field_448 = kTable_BotTaskCloseToShip___;
     self->field_550 = -1.0f;
@@ -225,7 +225,7 @@ BotTaskCloseToShip* BotTaskCloseToShip_Construct(BotTaskCloseToShip* self, Objec
 
 // 9A2800
 s32 BotTaskCloseToShip_GetRobotsRow() {
-    return 0xf8a320;
+    return s32(game::exe::var::data::data_F8A320);
 }
 
 // 9A2810
@@ -246,22 +246,22 @@ void BotTaskCloseToShip_AttackModeCountdown(BotTaskCloseToShip* self, float dt) 
 
 // 9A28B0
 s32 BotTaskCloseToShip_CommandClass() {
-    return 0xe08fa8;
+    return s32(game::exe::var::script::setTurnsValue3);
 }
 
 x32::Rep rows[] = {
-    {0x9A1C70, "auto_ai", "function_9A1C70", GAME_MEMBER(function_9A1C70)},
-    {0x9A1CA0, "auto_ai", "PointObserverElement_Construct", GAME_MEMBER(PointObserverElement_Construct)},
-    {0x9A1D60, "auto_ai", "BotApproachCloseToShip_Construct", GAME_MEMBER(BotApproachCloseToShip_Construct)},
-    {0x9A1F00, "auto_ai", "BotStateCloseToShipStayClose_Construct", GAME_MEMBER(BotStateCloseToShipStayClose_Construct)},
-    {0x9A1FC0, "auto_ai", "BotStateCloseToShipStayClose_TryDropOrdnance", GAME_MEMBER(BotStateCloseToShipStayClose_TryDropOrdnance)},
-    {0x9A2170, "auto_ai", "BotStateCloseToShipStayClose_Tick", GAME_MEMBER(BotStateCloseToShipStayClose_Tick)},
-    {0x9A2500, "auto_ai", "BotTaskCloseToShip_ConstructApproachBlock", GAME_MEMBER(BotTaskCloseToShip_ConstructApproachBlock)},
-    {0x9A2610, "auto_ai", "BotTaskCloseToShip_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskCloseToShip_ConstructApproachBlockFromStream)},
-    {0x9A2730, "auto_ai", "BotTaskCloseToShip_Construct", GAME_MEMBER(BotTaskCloseToShip_Construct)},
-    {0x9A2800, "auto_ai", "BotTaskCloseToShip_GetRobotsRow", GAME_STDCALL(BotTaskCloseToShip_GetRobotsRow)},
-    {0x9A2810, "auto_ai", "BotTaskCloseToShip_AttackModeCountdown", GAME_MEMBER(BotTaskCloseToShip_AttackModeCountdown)},
-    {0x9A28B0, "auto_ai", "BotTaskCloseToShip_CommandClass", GAME_STDCALL(BotTaskCloseToShip_CommandClass)},
+    {EXE_ROW(fn::ai::function_9A1C70), "auto_ai", "function_9A1C70", GAME_MEMBER(function_9A1C70)},
+    {EXE_ROW(fn::other::BSP_PointObserverElement_Construct), "auto_ai", "PointObserverElement_Construct", GAME_MEMBER(PointObserverElement_Construct)},
+    {EXE_ROW(fn::ships::BSP_BotApproachCloseToShip_Construct), "auto_ai", "BotApproachCloseToShip_Construct", GAME_MEMBER(BotApproachCloseToShip_Construct)},
+    {EXE_ROW(fn::ships::BSP_BotStateCloseToShipStayClose_Construct), "auto_ai", "BotStateCloseToShipStayClose_Construct", GAME_MEMBER(BotStateCloseToShipStayClose_Construct)},
+    {EXE_ROW(fn::ships::BSP_BotStateCloseToShipStayClose_TryDropOrdnance), "auto_ai", "BotStateCloseToShipStayClose_TryDropOrdnance", GAME_MEMBER(BotStateCloseToShipStayClose_TryDropOrdnance)},
+    {EXE_ROW(fn::ai::BotStateCloseToShipStayClose_Tick), "auto_ai", "BotStateCloseToShipStayClose_Tick", GAME_MEMBER(BotStateCloseToShipStayClose_Tick)},
+    {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_ConstructApproachBlock), "auto_ai", "BotTaskCloseToShip_ConstructApproachBlock", GAME_MEMBER(BotTaskCloseToShip_ConstructApproachBlock)},
+    {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_ConstructApproachBlockFro), "auto_ai", "BotTaskCloseToShip_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskCloseToShip_ConstructApproachBlockFromStream)},
+    {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_Construct), "auto_ai", "BotTaskCloseToShip_Construct", GAME_MEMBER(BotTaskCloseToShip_Construct)},
+    {EXE_ROW(fn::ai::BotTaskCloseToShip_GetRobotsRow), "auto_ai", "BotTaskCloseToShip_GetRobotsRow", GAME_STDCALL(BotTaskCloseToShip_GetRobotsRow)},
+    {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_AttackModeCountdown), "auto_ai", "BotTaskCloseToShip_AttackModeCountdown", GAME_MEMBER(BotTaskCloseToShip_AttackModeCountdown)},
+    {EXE_ROW(fn::ai::BotTaskCloseToShip_CommandClass), "auto_ai", "BotTaskCloseToShip_CommandClass", GAME_STDCALL(BotTaskCloseToShip_CommandClass)},
 };
 extern "C" const x32::Fn k3a_009A1CA0 = GAME_MEMBER(PointObserverElement_Construct); extern "C" void k3_009A1CA0(x32::Cpu& c) { k3a_009A1CA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A1D60 = GAME_MEMBER(BotApproachCloseToShip_Construct); extern "C" void k3_009A1D60(x32::Cpu& c) { k3a_009A1D60(c); }   // K3 direct target

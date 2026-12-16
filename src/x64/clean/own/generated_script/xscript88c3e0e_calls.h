@@ -5,46 +5,46 @@
 #include "xscript88c3e0e_types.h"
 
 namespace game::xscript88c3e0e {
-constexpr u32 kText_luaMW_AddWatch_failed = 0xD1144C;   // "luaMW_AddWatch failed:"
-constexpr u32 kText_luaMW_Assert_failed = 0xD11334;   // "luaMW_Assert failed:"
-constexpr u32 kText_luaMW_LogToConsole_failed = 0xD1148C;   // "luaMW_LogToConsole failed:"
-constexpr u32 kText_luaMW_RemoveWatch_failed = 0xD114A8;   // "luaMW_RemoveWatch failed:"
-constexpr u32 kText_luaMW_SETLOG_failed = 0xD1134C;   // "luaMW_SETLOG failed:"
-constexpr u32 kText_luaMW_SupportManagerEnable_failed = 0xD113D4;   // "luaMW_SupportManagerEnable failed:"
-constexpr u32 kText_luakod = 0xD11294;   // "luakod"
-inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(0xE188A8);
-inline Ref<Object_5>& g_E198C4 = global<Ref<Object_5>>(0xE198C4);
-inline s32& g_F87930 = global<s32>(0xF87930);
-inline u8& g_F87934 = global<u8>(0xF87934);
-inline s32& g_F87938 = global<s32>(0xF87938);
-inline u8& g_F8793C = global<u8>(0xF8793C);
-inline s32& g_F87958 = global<s32>(0xF87958);
-inline u8& g_F8795C = global<u8>(0xF8795C);
-inline s32& g_F87978 = global<s32>(0xF87978);
-inline u8& g_F8797C = global<u8>(0xF8797C);
-inline s32& g_F87988 = global<s32>(0xF87988);
-inline u8& g_F8798C = global<u8>(0xF8798C);
-inline s32& g_F87990 = global<s32>(0xF87990);
-inline u8& g_F87994 = global<u8>(0xF87994);
+constexpr u32 kText_luaMW_AddWatch_failed = game::exe::var::text::luaMW_AddWatch_failed;   // "luaMW_AddWatch failed:"
+constexpr u32 kText_luaMW_Assert_failed = game::exe::var::text::luaMW_Assert_failed;   // "luaMW_Assert failed:"
+constexpr u32 kText_luaMW_LogToConsole_failed = game::exe::var::text::luaMW_LogToConsole_failed;   // "luaMW_LogToConsole failed:"
+constexpr u32 kText_luaMW_RemoveWatch_failed = game::exe::var::text::luaMW_RemoveWatch_failed;   // "luaMW_RemoveWatch failed:"
+constexpr u32 kText_luaMW_SETLOG_failed = game::exe::var::text::luaMW_SETLOG_failed;   // "luaMW_SETLOG failed:"
+constexpr u32 kText_luaMW_SupportManagerEnable_failed = game::exe::var::text::luaMW_SupportManagerEnable_failed;   // "luaMW_SupportManagerEnable failed:"
+constexpr u32 kText_luakod = game::exe::var::text::luakod;   // "luakod"
+inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
+inline Ref<Object_5>& g_E198C4 = global<Ref<Object_5>>(game::exe::var::view);
+inline s32& g_F87930 = global<s32>(game::exe::var::data::data_F87930);
+inline u8& g_F87934 = global<u8>(game::exe::var::data::data_F87934);
+inline s32& g_F87938 = global<s32>(game::exe::var::data::data_F87938);
+inline u8& g_F8793C = global<u8>(game::exe::var::data::data_F8793C);
+inline s32& g_F87958 = global<s32>(game::exe::var::data::data_F87958);
+inline u8& g_F8795C = global<u8>(game::exe::var::data::data_F8795C);
+inline s32& g_F87978 = global<s32>(game::exe::var::data::data_F87978);
+inline u8& g_F8797C = global<u8>(game::exe::var::data::data_F8797C);
+inline s32& g_F87988 = global<s32>(game::exe::var::data::data_F87988);
+inline u8& g_F8798C = global<u8>(game::exe::var::data::data_F8798C);
+inline s32& g_F87990 = global<s32>(game::exe::var::data::data_F87990);
+inline u8& g_F87994 = global<u8>(game::exe::var::data::data_F87994);
 namespace exe {
-inline u8 LuaObject_IsBoolean(Word self) { return call<u8>(0xB66000, self); }
-inline u8 LuaObject_IsString(Word self) { return call<u8>(0xB660A0, self); }
-inline bool LuaObject_GetBoolean(Word self) { return call<bool>(0xB66250, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline s32 NativeTaggedB6_ReadDword0C(Word self) { return call<s32>(0xB663F0, self); }
-inline s32 LuaObject_ResultCount(Word self) { return call<s32>(0xB66400, self); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(0xB66C00, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB677E0, self, {a1, a2}); }
-inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 HudSupportManagerScreen_ListRemove(Word self, Word a1) { return callVia<s32>(k3_0065BBA0, 0x65BBA0, self, {a1}); }
-inline s32 STL_List_PushBack(Word self, Word a1) { return call<s32>(0x665EF0, self, {a1}); }
-inline s32 ObjectHandle_FromLuaTable(Word self) { return callVia<s32>(k3_00888AA0, 0x888AA0, self); }
-inline s32 WatchList_Add(Word self, Word a1, Word a2) { return call<s32>(0x922240, self, {a1, a2}); }
-inline s32 WatchRegistryRemove(Word self, Word a1, Word a2) { return callVia<s32>(k3_009222E0, 0x9222E0, self, {a1, a2}); }
+inline u8 LuaObject_IsBoolean(Word self) { return call<u8>(game::exe::fn::luaObject::isBoolean, self); }
+inline u8 LuaObject_IsString(Word self) { return callVia<u8>(k3_00B660A0, game::exe::fn::script::BSP_LuaObject_IsString, self); }
+inline bool LuaObject_GetBoolean(Word self) { return callVia<bool>(k3_00B66250, game::exe::fn::mission::yesNo, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline s32 NativeTaggedB6_ReadDword0C(Word self) { return callVia<s32>(k3_00B663F0, game::exe::fn::other::BSP_NativeTaggedB6_ReadDword0C_00b663f0, self); }
+inline s32 LuaObject_ResultCount(Word self) { return callVia<s32>(k3_00B66400, game::exe::fn::script::BSP_LuaObject_ResultCount, self); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B677E0, game::exe::fn::scriptArgs::argument, self, {a1, a2}); }
+inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return callVia<s32>(k3_00B679B0, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 HudSupportManagerScreen_ListRemove(Word self, Word a1) { return callVia<s32>(k3_0065BBA0, game::exe::fn::hudSupportManagerScreen::listRemove, self, {a1}); }
+inline s32 STL_List_PushBack(Word self, Word a1) { return callVia<s32>(k3_00665EF0, game::exe::fn::stl::listPushBack, self, {a1}); }
+inline s32 ObjectHandle_FromLuaTable(Word self) { return callVia<s32>(k3_00888AA0, game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, self); }
+inline s32 WatchList_Add(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_WatchList_Add, self, {a1, a2}); }
+inline s32 WatchRegistryRemove(Word self, Word a1, Word a2) { return callVia<s32>(k3_009222E0, game::exe::fn::other::BSP_WatchRegistryRemove, self, {a1, a2}); }
 }
 }

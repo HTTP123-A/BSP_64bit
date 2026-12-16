@@ -12,74 +12,74 @@ void enter_8AC2F8(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
     u32& esp = c.esp;
     bool zero = false;
-    push(c, 0xD13660u);  // "luaMW_RemoveUntouchableUnit failed:"
+    push(c, game::exe::var::text::luaMW_RemoveUntouchableUnit_failed);  // "luaMW_RemoveUntouchableUnit failed:"
     push(c, edi);
-    enter(c, esp, 0xBF7680u, 0x8AC303u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_8AC2F8 + 0xB);  // _memcpy
     esp += 0xCu;
     push(c, 1);
     push(c, esi);
     push(c, edi);
-    enter(c, esp, 0x419CC0u, 0x8AC30Fu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::shared::fn_8AC2F8 + 0x17);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x8AC316u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::shared::fn_8AC2F8 + 0x1E);  // SizedStoragePool_ReturnBlock
     edi |= 0xFFFFFFFFu;
-    if ((memory<u8>(0xF881ACu) & 1) != 0) goto at8AC36A;
-    memory<u32>(0xF881ACu) |= 1;
-    push(c, 0xD11294u);  // "luakod"
+    if ((memory<u8>(game::exe::var::data::data_F881AC) & 1) != 0) goto at8AC36A;
+    memory<u32>(game::exe::var::data::data_F881AC) |= 1;
+    push(c, game::exe::var::text::luakod);  // "luakod"
     ecx = esp + 0x14;
     memory<u32>(esp + 0x514) = ebp;
-    enter(c, esp, 0x41E870u, 0x8AC33Eu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::shared::fn_8AC2F8 + 0x46);  // NativeString_Assign
     ecx = memory<u32>(esp + 0x14);
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
-    memory<u32>(0xF881A8u) = ebp;
+    memory<u32>(game::exe::var::data::data_F881A8) = ebp;
     if (zero) goto at8AC363;
     eax = memory<u32>(esp + 0x10);
     push(c, 1);
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x8AC35Cu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::shared::fn_8AC2F8 + 0x64);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x8AC363u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::shared::fn_8AC2F8 + 0x6B);  // SizedStoragePool_ReturnBlock
 at8AC363:
     memory<u32>(esp + 0x510) = edi;
 at8AC36A:
     push(c, ebx);
     ecx = esp + 0x44;
-    enter(c, esp, 0xB66C00u, 0x8AC374u);  // LuaStateOwner_ConstructBorrowed
+    enter(c, esp, game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, game::exe::fn::shared::fn_8AC2F8 + 0x7C);  // LuaStateOwner_ConstructBorrowed
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x44;
     memory<u32>(esp + 0x514) = 1;
-    enter(c, esp, 0xB679B0u, 0x8AC38Du);  // LuaObject_OpenCallFrame
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, game::exe::fn::shared::fn_8AC2F8 + 0x95);  // LuaObject_OpenCallFrame
     push(c, ebp);
     ecx = esp + 0x30;
     push(c, ecx);
     setLow(ebx, 2);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x518) = u8(u8(ebx));
-    enter(c, esp, 0xB677E0u, 0x8AC3A5u);  // LuaObject_ArgumentAt
+    enter(c, esp, game::exe::fn::scriptArgs::argument, game::exe::fn::shared::fn_8AC2F8 + 0xAD);  // LuaObject_ArgumentAt
     ecx = eax;
     memory<u8>(esp + 0x510) = u8(3);
-    enter(c, esp, 0x888AA0u, 0x8AC3B4u);  // ObjectHandle_FromLuaTable
+    enter(c, esp, game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, game::exe::fn::shared::fn_8AC2F8 + 0xBC);  // ObjectHandle_FromLuaTable
     ecx = esp + 0x2C;
     esi = eax;
     memory<u8>(esp + 0x510) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0x8AC3C6u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::shared::fn_8AC2F8 + 0xCE);  // LuaObject_Destruct
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x140);
     ecx = esi;
-    enter(c, esp, eax, 0x8AC3D2u);
+    enter(c, esp, eax, game::exe::fn::shared::fn_8AC2F8 + 0xDA);
     ecx = esp + 0x18;
     memory<u8>(eax + 0x1D4) = u8(0);
-    enter(c, esp, 0xB66400u, 0x8AC3E2u);  // LuaObject_ResultCount
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_ResultCount, game::exe::fn::shared::fn_8AC2F8 + 0xEA);  // LuaObject_ResultCount
     ecx = esp + 0x18;
     esi = eax;
     memory<u8>(esp + 0x510) = u8(1);
-    enter(c, esp, 0xB67700u, 0x8AC3F5u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::shared::fn_8AC2F8 + 0xFD);  // LuaObject_Destruct
     ecx = esp + 0x40;
     memory<u32>(esp + 0x510) = edi;
-    enter(c, esp, 0xB669A0u, 0x8AC405u);  // LuaStateOwner_Close_00b669a0
+    enter(c, esp, game::exe::fn::mission::endScripts, game::exe::fn::shared::fn_8AC2F8 + 0x10D);  // LuaStateOwner_Close_00b669a0
     ecx = memory<u32>(esp + 0x508);
     edi = pop(c);
     eax = esi;
@@ -92,7 +92,7 @@ at8AC36A:
 }
 
 x32::Rep rows[] = {
-    {0x8AC2F8, "auto_mixed", "sub_8AC2F8", enter_8AC2F8},
+    {s32(game::exe::fn::shared::fn_8AC2F8), "auto_mixed", "sub_8AC2F8", enter_8AC2F8},
 };
 const bool installed = install(rows);
 }  // namespace

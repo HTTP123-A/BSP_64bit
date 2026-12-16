@@ -5,28 +5,28 @@
 #include "xai996e10e_types.h"
 
 namespace game::xai996e10e {
-constexpr u32 kText_angle = 0xD1EA98;   // "angle"
-constexpr u32 kText_dist2 = 0xD1EAA0;   // "dist2"
-constexpr u32 kText_farAway = 0xD1EA60;   // "farAway"
-constexpr u32 kText_heading = 0xCFE758;   // "heading"
-constexpr u32 kText_pID = 0xD1EA94;   // "pID"
-constexpr u32 kText_pos = 0xCF8FA4;   // "pos"
-constexpr u32 kText_turnTo = 0xD1EA74;   // "turnTo"
-constexpr u32 kText_type = 0xCE4AD0;   // "type"
-inline u16& g_F876B8 = global<u16>(0xF876B8);
-inline Ref<Object_12>& g_F8A30C = global<Ref<Object_12>>(0xF8A30C);
+constexpr u32 kText_angle = game::exe::var::text::angle;   // "angle"
+constexpr u32 kText_dist2 = game::exe::var::text::dist2;   // "dist2"
+constexpr u32 kText_farAway = game::exe::var::text::farAway;   // "farAway"
+constexpr u32 kText_heading = game::exe::var::text::heading;   // "heading"
+constexpr u32 kText_pID = game::exe::var::text::pID;   // "pID"
+constexpr u32 kText_pos = game::exe::var::text::pos;   // "pos"
+constexpr u32 kText_turnTo = game::exe::var::text::turnTo;   // "turnTo"
+constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
+inline u16& g_F876B8 = global<u16>(game::exe::var::pictureParity);
+inline Ref<Object_12>& g_F8A30C = global<Ref<Object_12>>(game::exe::var::data::data_F8A30C);
 namespace exe {
-inline s32 BotTargetCondition_Save(Word self, Word a1) { return callVia<s32>(k3_00996CA0, 0x996CA0, self, {a1}); }
-inline s32 BotTargetCondition_LoadTarget(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x996F50, self, edx_, {a1, a2}); }
-inline s32 PilotBot_SeedPlanSlots(Word self) { return call<s32>(0x99B450, self); }
-inline s32 BotTask_AbandonIfStale(Word self) { return callVia<s32>(k3_0099B740, 0x99B740, self); }
-inline bool BotTask_TickGatePasses(Word self) { return callVia<bool>(k3_0099C270, 0x99C270, self); }
-inline s32 PilotBot_PlanControls(Word self, Word a1) { return call<s32>(0x99D300, self, {a1}); }
-inline s32 PilotBot_UpdateAvoidance(Word self, Word a1) { return callVia<s32>(k3_009A17D0, 0x9A17D0, self, {a1}); }
-inline s32 BotTaskGun_Tick(Word self, Word a1) { return call<s32>(0x9FC7C0, self, {a1}); }
-inline s32 PilotBot_OpportunisticRocketTick(Word self, Word a1) { return callVia<s32>(k3_009FD0E0, 0x9FD0E0, self, {a1}); }
-inline s32* operator_new(Word a1) { return call<s32*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, 0x8FBC80, self, {a1}); }
+inline s32 BotTargetCondition_Save(Word self, Word a1) { return callVia<s32>(k3_00996CA0, game::exe::fn::ai::BSP_BotTargetCondition_Save, self, {a1}); }
+inline s32 BotTargetCondition_LoadTarget(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::ai::BSP_BotTargetCondition_LoadTarget, self, edx_, {a1, a2}); }
+inline s32 PilotBot_SeedPlanSlots(Word self) { return call<s32>(game::exe::fn::planes::BSP_PilotBot_SeedPlanSlots, self); }
+inline s32 BotTask_AbandonIfStale(Word self) { return callVia<s32>(k3_0099B740, game::exe::fn::ai::BSP_BotTask_AbandonIfStale, self); }
+inline bool BotTask_TickGatePasses(Word self) { return callVia<bool>(k3_0099C270, game::exe::fn::ai::BSP_BotTask_TickGatePasses, self); }
+inline s32 PilotBot_PlanControls(Word self, Word a1) { return call<s32>(game::exe::fn::planes::BSP_PilotBot_PlanControls, self, {a1}); }
+inline s32 PilotBot_UpdateAvoidance(Word self, Word a1) { return callVia<s32>(k3_009A17D0, game::exe::fn::planes::BSP_PilotBot_UpdateAvoidance, self, {a1}); }
+inline s32 BotTaskGun_Tick(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_BotTaskGun_Tick, self, {a1}); }
+inline s32 PilotBot_OpportunisticRocketTick(Word self, Word a1) { return callVia<s32>(k3_009FD0E0, game::exe::fn::weapons::BSP_PilotBot_OpportunisticRocketTick, self, {a1}); }
+inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, game::exe::fn::weapons::BSP_GunBot_Attach, self, {a1}); }
 }
 }

@@ -11,7 +11,7 @@ s32 function_BB6B60(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0xBB6B60, "auto_scene", "function_BB6B60", GAME_CDECL(function_BB6B60)},
+    {EXE_ROW(fn::scene::function_BB6B60), "auto_scene", "function_BB6B60", GAME_CDECL(function_BB6B60)},
 };
 const bool installed = install(rows);
 }  // namespace

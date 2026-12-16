@@ -214,7 +214,7 @@ Object_9* SoundResourceCache_LoadOrClone_Provisional(SoundResourceCache* self, S
 }
 
 x32::Rep rows[] = {
-    {0xA84740, "auto_sound", "SoundResourceCache_LoadOrClone_Provisional", GAME_MEMBER(SoundResourceCache_LoadOrClone_Provisional)},
+    {EXE_ROW(fn::files::BSP_SoundResourceCache_LoadOrClone_Provisional), "auto_sound", "SoundResourceCache_LoadOrClone_Provisional", GAME_MEMBER(SoundResourceCache_LoadOrClone_Provisional)},
 };
 extern "C" const x32::Fn k3a_00A84740 = GAME_MEMBER(SoundResourceCache_LoadOrClone_Provisional); extern "C" void k3_00A84740(x32::Cpu& c) { k3a_00A84740(c); }   // K3 direct target
 const bool installed = install(rows);

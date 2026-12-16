@@ -18,59 +18,59 @@ template <class M> uint32_t unit_atkapplies_7ee8f0(M& m, uint32_t u, const uint3
     else if (m.u32(u + 0x54) == side || side == 2) return 0;
     auto notArmoured = [&]() { return !vq(g, 0xE); };       // tail 7EE9FA / 7EEA0D
     switch (cmd) {
-    case 0xE08F78: return 1;
-    case 0xE08F28: {
+    case ::game::exe::var::attackMoveOrder: return 1;
+    case ::game::exe::var::ai::cmdBombDive: {
         bool bomber = vq(m.u32(u + 0x3D0), 0x10);
-        if ((uint8_t)m.call(0x7ED830, u, {lo})) return (b && bomber && vq(g, 0x1C)) ? 1 : 0;
-        if (b && bomber && (uint8_t)m.call(0x7ED7E0, u, {lo}) && !vq(g, 0xE)) return 1;
+        if ((uint8_t)m.call(::game::exe::fn::weapons::BSP_Unit_HasLevelBombOrdnance, u, {lo})) return (b && bomber && vq(g, 0x1C)) ? 1 : 0;
+        if (b && bomber && (uint8_t)m.call(::game::exe::fn::planes::hasBombs, u, {lo}) && !vq(g, 0xE)) return 1;
         return 0;
     }
-    case 0xE08F20:
+    case ::game::exe::var::ai::cmdBomb:
         if (!b) return 0;
         if (vq(m.u32(u + 0x3D0), 0x10)) return 0;
-        if (!(uint8_t)m.call(0x7ED7E0, u, {lo})) return 0;
+        if (!(uint8_t)m.call(::game::exe::fn::planes::hasBombs, u, {lo})) return 0;
         return notArmoured() ? 1 : 0;
-    case 0xE08F48:
+    case ::game::exe::var::ai::withValue3:
         if (!b) return 0;
-        if (!(uint8_t)m.call(0x7ED970, u, {lo})) return 0;
+        if (!(uint8_t)m.call(::game::exe::fn::weapons::BSP_Unit_HasRocketOrdnance, u, {lo})) return 0;
         return notArmoured() ? 1 : 0;
-    case 0xE08F18: {
-        if (!(uint8_t)m.call(0x7ED8D0, u, {lo})) return 0;
+    case ::game::exe::var::ai::withValue: {
+        if (!(uint8_t)m.call(::game::exe::fn::planes::hasTorpedoes, u, {lo})) return 0;
         bool ok = true;
-        uint32_t d = m.call(0x7B9230, m.u32(u + 0x3D0));
+        uint32_t d = m.call(::game::exe::fn::weapons::BSP_WeaponController_FirstSlotDescriptor, m.u32(u + 0x3D0));
         if (d && m.u32(d + 8) == 0xA) {
-            float x1 = m.f32(d + 0xF0), c = m.f32(0xD7A23C), x2 = m.f32(d + 0xF4);
+            float x1 = m.f32(d + 0xF0), c = m.f32(::game::exe::var::rdata::rdata_D7A23C), x2 = m.f32(d + 0xF4);
             if (x1 > c) ok = false;
             else if (!(c >= x2)) ok = false;                // comiss c, x2; jb (CF: less or unordered)
         }
         if (!b && ok) return 0;
-        return (uint8_t)m.call(0x828EC0, m.u32(g + 0x538)) ? 0 : 1;
+        return (uint8_t)m.call(::game::exe::fn::vehicleClass::isTorpedoProofSmallCraft, m.u32(g + 0x538)) ? 0 : 1;
     }
-    case 0xE08F38:
+    case ::game::exe::var::ai::captureAttack:
         if (!vq(g, 8)) return 0;
-        return (uint8_t)m.call(0x7EDA10, u, {lo}) ? 1 : 0;
-    case 0xE08F58: {
-        if (!(uint8_t)m.call(0x922B10, g)) return 0;
+        return (uint8_t)m.call(::game::exe::fn::unit::hasDepthChargeOrdnance, u, {lo}) ? 1 : 0;
+    case ::game::exe::var::ai::land: {
+        if (!(uint8_t)m.call(::game::exe::fn::planes::isFlyingTarget, g)) return 0;
         uint32_t c = m.u32(u + 0x3D0);
         if (m.u8(c + 0xC24) == 0) return 0;
         if (vq(c, 0x16)) return 0;
-        return (uint8_t)m.call(0x47B850, m.u32(u + 0x3D0)) ? 0 : 1;
+        return (uint8_t)m.call(::game::exe::fn::planes::isParkBomber, m.u32(u + 0x3D0)) ? 0 : 1;
     }
-    case 0xE08F50:
+    case ::game::exe::var::ai::withValue2:
         if (!b) return 0;
         if (!vq(m.u32(u + 0x3D0), 0x17)) return 0;
-        if (vq(g, 6) && (uint8_t)m.call(0x827F70, m.u32(g + 0x538)) && !(uint8_t)m.call(0x604A50, m.u32(u + 0x3D0)))
+        if (vq(g, 6) && (uint8_t)m.call(::game::exe::fn::mission::isSmallBoat, m.u32(g + 0x538)) && !(uint8_t)m.call(::game::exe::fn::models::BSP_Entity_IsKind17AndReady, m.u32(u + 0x3D0)))
             return 0;
         return 1;
-    case 0xE08F40: {
+    case ::game::exe::var::script::setTurnsValue: {
         if (!b && !vq(g, 0x41)) return 0;
         uint32_t c = m.u32(u + 0x3D0);
         if (m.u8(c + 0xC24) == 0) return 0;
-        return (uint8_t)m.call(0x47B850, c) ? 0 : 1;
+        return (uint8_t)m.call(::game::exe::fn::planes::isParkBomber, c) ? 0 : 1;
     }
-    case 0xE08F30:
+    case ::game::exe::var::ai::cmdBombKamikaze:
         if (!b) return 0;
-        return (uint8_t)m.call(0x7ED880, u, {lo}) ? 1 : 0;
+        return (uint8_t)m.call(::game::exe::fn::unit::hasDropKamikazeOrdnance, u, {lo}) ? 1 : 0;
     default: return 0;
     }
 }
@@ -81,15 +81,15 @@ template <class M> uint32_t unit_atkapplies_7ee8f0(M& m, uint32_t u, const uint3
 template <class M> uint32_t aip_escort_a26210(M& m, uint32_t t, const uint32_t*) {
     if (m.u32(t + 0x28) == 0) {
         uint32_t str = m.local(8);
-        m.call(0x41E870, str, {0xD23008});
-        m.call(0xA25B90, t, {str, 0, 1, 0xFFFFFFFFu});
+        m.call(::game::exe::fn::other::BSP_NativeString_Assign, str, {::game::exe::var::text::escort});
+        m.call(::game::exe::fn::ai::BSP_AiPlanner_QuickSpawn, t, {str, 0, 1, 0xFFFFFFFFu});
         uint32_t buf = m.u32(str + 4);
         if (buf) {
             uint32_t len1 = m.u32(str) + 1;
-            uint32_t pool = m.call(0x419CC0, len1);
-            m.call(0xBD1510, pool, {buf, len1, 1});
+            uint32_t pool = m.call(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, len1);
+            m.call(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {buf, len1, 1});
         }
-        m.call(0xA16450, m.u32(0xE0E344), {x87_pass(m.u32(0xCE3800))});
+        m.call(::game::exe::fn::other::BSP_AiParty_ScheduleThinkWithin, m.u32(::game::exe::var::ai::whoseValue), {x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3800))});
         return 0;
     }
     uint32_t head = m.u32(t + 0x24);
@@ -98,14 +98,14 @@ template <class M> uint32_t aip_escort_a26210(M& m, uint32_t t, const uint32_t*)
     if (first == head) { m.call(CRT_INVPARAM, c); c = 0; }
     uint32_t side = m.u32(t + 0x30);
     uint32_t g = m.u32(first + 8);
-    uint32_t cont = m.u32(m.u32(0xE188A8) + side * 4 + 0x21A4) + 0x18;
+    uint32_t cont = m.u32(m.u32(::game::exe::var::theGame) + side * 4 + 0x21A4) + 0x18;
     if (m.u32(cont + 8) == 0) {
-        m.call(0xA1CB80, t, {g, 0x3F800000u, 0});
+        m.call(::game::exe::fn::aiPlanner::chooseAttackTarget, t, {g, 0x3F800000u, 0});
         return 0;
     }
     c = m.u32(cont + 4);
     uint32_t best = 0;
-    uint32_t bestd = m.u32(0xCE4970);
+    uint32_t bestd = m.u32(::game::exe::var::rdata::rdata_CE4970);
     uint32_t it = m.local(8);
     m.w32(it, cont);
     m.w32(it + 4, m.u32(m.u32(cont + 4)));
@@ -119,16 +119,16 @@ template <class M> uint32_t aip_escort_a26210(M& m, uint32_t t, const uint32_t*)
         uint32_t e = m.u32(node + 0xC);
         uint32_t pos;
         if (m.u32(g + 0x5644) == 0) {
-            pos = 0xF87574;
+            pos = ::game::exe::var::nowhere;
         } else {
             uint32_t mh = m.u32(g + 0x5640);
             uint32_t mn = m.u32(mh);
             if (mn == mh) { m.call(CRT_INVPARAM, c); c = 0; }
             uint32_t le = m.u32(mn + 8);
-            if (m.u8(le + 0xC8) == 0) { m.call(0x414DB0, le); c = 0; }
+            if (m.u8(le + 0xC8) == 0) { m.call(::game::exe::fn::entity::refreshWorld, le); c = 0; }
             pos = le + 0xFC;
         }
-        if (m.u8(e + 0xC8) == 0) { m.call(0x414DB0, e); c = 0; }
+        if (m.u8(e + 0xC8) == 0) { m.call(::game::exe::fn::entity::refreshWorld, e); c = 0; }
         float dx = q(qb(x_sub(q(m.u32(e + 0xFC)), m.f32(pos), true)));
         float dz = q(qb(x_sub(q(m.u32(e + 0x104)), m.f32(pos + 8), true)));
         double xx = m.r((double)dx * dx), zz = m.r((double)dz * dz);
@@ -138,7 +138,7 @@ template <class M> uint32_t aip_escort_a26210(M& m, uint32_t t, const uint32_t*)
         else d2 = (float)m.r(zz + xx);
         d2 = q(qb(d2));
         if (q(bestd) > d2) { bestd = a3::fbits(d2); best = e; }
-        m.call(0x8DA530, it);
+        m.call(::game::exe::fn::other::fn_8DA530, it);
         c = 0;
         node = m.u32(it + 4);
         ic = m.u32(it);
@@ -146,23 +146,23 @@ template <class M> uint32_t aip_escort_a26210(M& m, uint32_t t, const uint32_t*)
     uint32_t bs = m.u32(best + 0x54);
     if (bs == m.u32(t + 0x30)) {
         uint32_t cc = m.local(12), r = m.local(12);
-        m.callr(0xA1CA60, cc, m.u32(t + 0x34), {0});
-        if (m.u8(best + 0xC8) == 0) m.call(0x414DB0, best);
+        m.callr(::game::exe::fn::ai::BSP_AiPlanner_TeamWeightedCentroid, cc, m.u32(t + 0x34), {0});
+        if (m.u8(best + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, best);
         float s[3];
         for (int i = 0; i < 3; ++i) s[i] = q(qb(x_add(q(m.u32(best + 0xFC + 4 * i)), m.f32(cc + 4 * i), true)));
-        double k = m.f64(0xD7A280);
+        double k = m.f64(::game::exe::var::rdata::rdata_D7A280);
         for (int i = 0; i < 3; ++i) {
             float v = s[i] != s[i] ? s[i] : (float)m.r((double)s[i] * k);
             m.w32(r + 4 * i, qb(v));
         }
-        m.call(0xA2C310, g, {r});
+        m.call(::game::exe::fn::other::BSP_AiGroup_OrderPatrolTo, g, {r});
     } else if (bs == m.u32(t + 0x34)) {
         uint32_t eg = m.u32(best + 0x16C);
         if (eg) {
-            m.call(0xA2CBD0, g, {eg, 0x3F800000u});
+            m.call(::game::exe::fn::aiGroup::orderAttackOnGroup, g, {eg, 0x3F800000u});
         } else {
-            if (m.u8(best + 0xC8) == 0) m.call(0x414DB0, best);
-            m.call(0xA2C310, g, {best + 0xFC});
+            if (m.u8(best + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, best);
+            m.call(::game::exe::fn::other::BSP_AiGroup_OrderPatrolTo, g, {best + 0xFC});
         }
     }
     return 0;
@@ -174,8 +174,8 @@ template <class M> uint32_t aip_escort_a26210(M& m, uint32_t t, const uint32_t*)
 // sum must beat the previous best, 4 stops) writes out = add (+ TargetWeight A08460 when useWeight).
 template <class M> uint32_t ai_forcedweight_a31db0(M& m, uint32_t att, const uint32_t* a) {
     uint32_t tgt = a[0], flag = a[1], out = a[2], ctx = a[3];
-    uint32_t mode = m.call(0x9FFC80, att);
-    if (m.u32(0xF8AB60) == 0 && m.u32(0xF8AB0C + mode * 12) == 0) return 0;
+    uint32_t mode = m.call(::game::exe::fn::ai::BSP_Ai_EffectiveGameModeIndex, att);
+    if (m.u32(::game::exe::var::data::data_F8AB60) == 0 && m.u32(::game::exe::var::data::data_F8AB0C + mode * 12) == 0) return 0;
     int32_t best = 0;
     auto match = [&](uint32_t e, uint32_t obj, uint32_t idoff, uint32_t isid) -> int32_t {
         if (m.u8(e + isid)) return m.u32(e + idoff) == m.u32(obj + 0x70) ? 2 : 0;
@@ -196,7 +196,7 @@ template <class M> uint32_t ai_forcedweight_a31db0(M& m, uint32_t att, const uin
                         if (s > best) {
                             m.w32(out, 0);
                             if (m.u8(e + 0x10)) {
-                                float w = m.callrf(0xA08460, att, ctx, {tgt, flag});
+                                float w = m.callrf(::game::exe::fn::ai::targetWeight, att, ctx, {tgt, flag});
                                 m.w32(out, qb(w));
                             }
                             best = s;
@@ -210,9 +210,9 @@ template <class M> uint32_t ai_forcedweight_a31db0(M& m, uint32_t att, const uin
         } while (e != m.u32(baseAddr) + (m.u32(cntAddr) << 5));
         return false;
     };
-    scan(0xF8AB5C, 0xF8AB60);
+    scan(::game::exe::var::data::data_F8AB5C, ::game::exe::var::data::data_F8AB60);
     if (best != 0) return 1;
-    scan(0xF8AB08 + mode * 12, 0xF8AB0C + mode * 12);
+    scan(::game::exe::var::data::data_F8AB08 + mode * 12, ::game::exe::var::data::data_F8AB0C + mode * 12);
     return best != 0 ? 1 : 0;
 }
 // 009FDF30 BSP_Ai_ClassWeightForClassId: fastcall(ecx = class id) -> ST0. Ids 6..28 map to a float of the active
@@ -222,7 +222,7 @@ template <class M> uint32_t ai_classweight_9fdf30(M& m, uint32_t id, const uint3
                                     0x34, 0x38, -1, 0x3C, 0x40, 0x2C, -1, -1, -1, 0x0C, 0x08};
     uint32_t k = id - 6;
     if (k > 0x16 || OFF[k] < 0) return 0x3F800000u;
-    uint32_t tu = m.call(0xA371A0, id);
+    uint32_t tu = m.call(::game::exe::fn::ai::activeModeTuning, id);
     return x87_pass(m.u32(tu + (uint32_t)OFF[k]));
 }
 
@@ -234,27 +234,27 @@ template <class M> uint32_t ai_capweight_a03510(M& m, uint32_t u, const uint32_t
     uint32_t k = m.u32(u + 0xC4) - 7;
     if (k > 0x3F) return 0;
     switch (MAP[k]) {
-    case 0: return x87_pass(m.u32(0xCE3958));
+    case 0: return x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3958));
     case 1: return 0x3F800000u;
-    case 2: return x87_pass(m.u32(0xCE3854));
-    case 3: return x87_pass(m.u32(0xCE3D34));
+    case 2: return x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3854));
+    case 3: return x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3D34));
     case 4: {
         uint32_t c = m.u32(u + 0x538);
-        return (uint8_t)m.call(m.u32(m.u32(c) + 0x2C), c) ? x87_pass(m.u32(0xCE3854)) : 0u;
+        return (uint8_t)m.call(m.u32(m.u32(c) + 0x2C), c) ? x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3854)) : 0u;
     }
     case 5:
-        return (uint8_t)m.call(0x827F70, m.u32(u + 0x538)) ? x87_pass(m.u32(0xD7A2F0)) : x87_pass(m.u32(0xD7A24C));
-    case 6: return x87_pass(m.u32(0xCE3850));
+        return (uint8_t)m.call(::game::exe::fn::mission::isSmallBoat, m.u32(u + 0x538)) ? x87_pass(m.u32(::game::exe::var::rdata::rdata_D7A2F0)) : x87_pass(m.u32(::game::exe::var::rdata::rdata_D7A24C));
+    case 6: return x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3850));
     case 7: {
-        uint32_t r = m.call(0x4C1570, u);
+        uint32_t r = m.call(::game::exe::fn::unitLife::unitsLock, u);
         uint32_t s1 = m.local(8), s2 = m.local(20), s3 = m.local(20);
-        m.call(0x411EB0, s1, {m.u32(r + 4)});
-        uint32_t o = m.call(0x927B40, u, {s2});
-        uint32_t o2 = m.call(0xB67800, o, {s3, 0xD21CF0});
-        float v = m.callf(0xB66330, o2, {0x3F800000u});
-        m.call(0xB67700, s3);
-        m.call(0xB67700, s2);
-        m.call(0x411EE0, s1);
+        m.call(::game::exe::fn::mixed::ScopedCriticalSection_Construct, s1, {m.u32(r + 4)});
+        uint32_t o = m.call(::game::exe::fn::scriptArgs::thisTableOf, u, {s2});
+        uint32_t o2 = m.call(::game::exe::fn::lua::byName, o, {s3, ::game::exe::var::text::CaptureWeight});
+        float v = m.callf(::game::exe::fn::luaReference::getFloatOrDefault, o2, {0x3F800000u});
+        m.call(::game::exe::fn::lua::end, s3);
+        m.call(::game::exe::fn::lua::end, s2);
+        m.call(::game::exe::fn::app::BSP_SystemSingletonGuard_Destroy, s1);
         return qb(v);
     }
     default: return 0;

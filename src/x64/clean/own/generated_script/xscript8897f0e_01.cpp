@@ -13,7 +13,7 @@ void LIBINST_copy_two_words(LIBINST* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x8897F0, "auto_script", "LIBINST_copy_two_words", GAME_REGISTERS(LIBINST_copy_two_words)},
+    {EXE_ROW(fn::script::LIBINST_copy_two_words), "auto_script", "LIBINST_copy_two_words", GAME_REGISTERS(LIBINST_copy_two_words)},
 };
 const bool installed = install(rows);
 }  // namespace

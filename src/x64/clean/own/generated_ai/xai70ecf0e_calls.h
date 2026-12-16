@@ -7,19 +7,19 @@
 namespace game::xai70ecf0e {
 
 namespace exe {
-inline s32 Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { return callRegisters<s32>(0xB63D50, self, edx_); }
-inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(0x4142E0, self, {a1, a2}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline EntityPose* GameSettings_GetSingleton(Word self) { return call<EntityPose*>(0x424C40, self); }
-inline EntityPose* Geometry_NormalizeVectorWithFloor(Word self) { return call<EntityPose*>(0x42B260, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline bool Observer_IsPairRegistered(Word self, Word edx_) { return callRegisters<bool>(0x694AF0, self, edx_); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline s32 UnitGroup_RefreshSpeedCeiling(Word self) { return callVia<s32>(k3_0070DA00, 0x70DA00, self); }
-inline UnitGroup* UnitGroup_Construct(Word self) { return callVia<UnitGroup*>(k3_0070DAB0, 0x70DAB0, self); }
-inline s32 UnitGroup_ReadSceneFields(Word self, Word a1) { return callVia<s32>(k3_0070E620, 0x70E620, self, {a1}); }
-inline s32 UnitGroup_ProduceMemberSlots(Word self, Word a1) { return callVia<s32>(k3_0070ED30, 0x70ED30, self, {a1}); }
-inline s32 Unit_DecomposeAgainstWake(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00811180, 0x811180, self, {a1, a2, a3}); }
-inline s32 TickSubnode_BaseCleanup(Word self) { return callVia<s32>(k3_00875B30, 0x875B30, self); }
+inline s32 Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::math::invertAffine, self, edx_); }
+inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ship::showImpact, self, {a1, a2}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline EntityPose* GameSettings_GetSingleton(Word self) { return call<EntityPose*>(game::exe::fn::settings::get, self); }
+inline EntityPose* Geometry_NormalizeVectorWithFloor(Word self) { return call<EntityPose*>(game::exe::fn::math::normalize, self); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline bool Observer_IsPairRegistered(Word self, Word edx_) { return callRegisters<bool>(game::exe::fn::entity::isWatching, self, edx_); }
+inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 UnitGroup_RefreshSpeedCeiling(Word self) { return callVia<s32>(k3_0070DA00, game::exe::fn::other::BSP_UnitGroup_RefreshSpeedCeiling, self); }
+inline UnitGroup* UnitGroup_Construct(Word self) { return callVia<UnitGroup*>(k3_0070DAB0, game::exe::fn::other::BSP_UnitGroup_Construct, self); }
+inline s32 UnitGroup_ReadSceneFields(Word self, Word a1) { return callVia<s32>(k3_0070E620, game::exe::fn::other::BSP_UnitGroup_ReadSceneFields, self, {a1}); }
+inline s32 UnitGroup_ProduceMemberSlots(Word self, Word a1) { return callVia<s32>(k3_0070ED30, game::exe::fn::other::BSP_UnitGroup_ProduceMemberSlots, self, {a1}); }
+inline s32 Unit_DecomposeAgainstWake(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00811180, game::exe::fn::ocean::BSP_Unit_DecomposeAgainstWake, self, {a1, a2, a3}); }
+inline s32 TickSubnode_BaseCleanup(Word self) { return callVia<s32>(k3_00875B30, game::exe::fn::other::BSP_TickSubnode_BaseCleanup, self); }
 }
 }

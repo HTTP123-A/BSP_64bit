@@ -5,26 +5,26 @@
 #include "xscene420250e_types.h"
 
 namespace game::xscene420250e {
-constexpr u32 kFunction_EntityRegistry_DestroyIdPair = 0xCDF500;
-constexpr u32 kFunction_EntityRegistry_DestroyPendingInitOwner = 0xCDF4C0;
-constexpr u32 kImport_WriteFile = 0xCE2290;   // import
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_PhysicalStream = 0xD691B0;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
-inline s32& g_F899D0 = global<s32>(0xF899D0);
-inline s32& g_F899D4 = global<s32>(0xF899D4);
-inline Ref<s32>& g_108D534 = global<Ref<s32>>(0x108D534);
-inline s32& g_108D538 = global<s32>(0x108D538);
+constexpr u32 kFunction_EntityRegistry_DestroyIdPair = game::exe::fn::other::BSP_EntityRegistry_DestroyIdPair;
+constexpr u32 kFunction_EntityRegistry_DestroyPendingInitOwner = game::exe::fn::app::BSP_EntityRegistry_DestroyPendingInitOwner;
+constexpr u32 kImport_WriteFile = game::exe::var::imports::writeFile;   // import
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_PhysicalStream = game::exe::var::rdata::rdata_D691B0;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
+inline s32& g_F899D0 = global<s32>(game::exe::var::data::data_F899D0);
+inline s32& g_F899D4 = global<s32>(game::exe::var::data::data_F899D4);
+inline Ref<s32>& g_108D534 = global<Ref<s32>>(game::exe::var::data::data_108D534);
+inline s32& g_108D538 = global<s32>(game::exe::var::data::data_108D538);
 namespace exe {
-inline s32 HardwareLayoutTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xB2F3A0, self, {a1, a2, a3, a4, a5}); }
-inline s32 PhysicalStream_Open(Word self, Word a1, Word a2) { return call<s32>(0xBF52A0, self, {a1, a2}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline s32 STL_list_BuySentinelNode() { return call<s32>(0x924A50, 0); }
-inline s32 EntityIdTable_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00951660, 0x951660, self, {a1, a2}); }
+inline s32 HardwareLayoutTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::BSP_HardwareLayoutTree_EraseRange, self, {a1, a2, a3, a4, a5}); }
+inline s32 PhysicalStream_Open(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::files::BSP_PhysicalStream_Open, self, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline s32 STL_list_BuySentinelNode() { return callVia<s32>(k3_00924A50, game::exe::fn::other::STL_list_BuySentinelNode_00924a50, 0); }
+inline s32 EntityIdTable_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00951660, game::exe::fn::other::BSP_EntityIdTable_Construct, self, {a1, a2}); }
 }
 }

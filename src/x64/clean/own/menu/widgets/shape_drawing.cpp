@@ -26,7 +26,7 @@ struct DrawnIcon : Widget {
 };
 static_assert(sizeof(IconPicture) == 0x40);
 AT_OFFSET(DrawnIcon, shader, 0x104); AT_OFFSET(DrawnIcon, area, 0x118); AT_OFFSET(DrawnIcon, isSmooth, 0x134);
-const float& heightOfIcons = global<float>(0xE12FD0);
+const float& heightOfIcons = global<float>(::game::exe::var::menu::valueValue);
 
 float between(float a, float b, float share) { return share >= 1.0f ? b : a + (b - a) * share; }
 void writeIcon(DrawnIcon* w, CornerStream* corners, const Edges* part, float left, float top, float right, float bottom, const Vec2* size) {
@@ -61,9 +61,9 @@ void drawIcon(DrawnIcon* w, s16 state) {
     Geometry* g = geometryOfNode(w->node.get());
     CornerStream* corners = cornersOf(g, 4);
     corners->lock(4);
-    const bool isNew = !call(kElements, g);
-    DrawnElement* e = isNew ? call<DrawnElement*>(0x533FA0, 0) : keep(elementOf(g));
-    const u8 isSmooth = call<bool>(0xAB2600, w);                          // a picture in its own size is drawn point by point
+    const bool isNew = !call(exe::fn::menu::elements, g);
+    DrawnElement* e = isNew ? call<DrawnElement*>(::game::exe::fn::menu::createSection, 0) : keep(elementOf(g));
+    const u8 isSmooth = call<bool>(::game::exe::fn::guiIcon::prefersBilinearFilter, w);                          // a picture in its own size is drawn point by point
     Material* m;
     if (!isNew && isSmooth == w->isSmooth) m = keep(e->material.get());
     else { w->isSmooth = isSmooth; m = iconMaterial(w); }
@@ -93,7 +93,7 @@ void drawIcon(DrawnIcon* w, s16 state) {
 struct FramePicture { Ref<void> texture; GAP(4, C); Vec2 pivot, size; Edges part; };
 struct DrawnFrame : Widget { s16 state; GAP(EE, F0); Vector<FramePicture> states; u8 hasPicture; GAP(101, 104); String shader; float left, right, top, bottom; };
 static_assert(sizeof(FramePicture) == 0x2C); AT_OFFSET(DrawnFrame, left, 0x10C);
-const float& heightOfFrames = global<float>(0xE1301C);
+const float& heightOfFrames = global<float>(::game::exe::var::menu::drawIconValue);
 
 void writeRectangle(CornerStream* corners, s32* next, const Rect* place, const Rect* part) {                 // two triangles
     static constexpr bool kRight[6] = {false, true, true, false, true, false}, kDown[6] = {false, false, true, false, true, true};
@@ -107,7 +107,7 @@ Thirds thirds(float from, float first, float middle, float last) { return {{from
 void writeFrame(DrawnFrame* w, CornerStream* corners, const Vec2* size) {
     const Edges& part = callVirtual<const FramePicture*>(w, 38, {static_cast<u16>(w->state)})->part;
     alignas(8) Vec2 whole;
-    callRegisters(0xACEB70, &whole, w->states[w->state].texture);         // size of the picture on the screen
+    callRegisters(::game::exe::fn::guiFrameBox::textureNativeSize, &whole, w->states[w->state].texture);         // size of the picture on the screen
     const float u = part.right - part.left, v = part.bottom - part.top, pictureWidth = whole.x * u, pictureHeight = whole.y * v;
     const float top = w->top * heightOfFrames, bottom = w->bottom * heightOfFrames;
     const float leftU = w->left / pictureWidth * u, rightU = w->right / pictureWidth * u;
@@ -127,8 +127,8 @@ void drawFrame(DrawnFrame* w, s16 state) {
     Geometry* g = geometryOfNode(w->node.get());
     CornerStream* corners = cornersOf(g, kCorners);
     corners->lock(kCorners);
-    const bool isNew = !call(kElements, g);
-    DrawnElement* e = isNew ? call<DrawnElement*>(0x533FA0, 0) : keep(elementOf(g));
+    const bool isNew = !call(exe::fn::menu::elements, g);
+    DrawnElement* e = isNew ? call<DrawnElement*>(::game::exe::fn::menu::createSection, 0) : keep(elementOf(g));
     Material* m = !isNew ? keep(e->material.get()) : !w->shader.isEmpty() ? newMaterial(&w->shader) : newMaterial(w->hasPicture ? "GuiDefault.mshd" : "guifade.mshd");
     linkWidgetConstants(w, m);
     e->kind = kTriangleList; e->firstNumber = e->firstCorner = 0; e->corners = kCorners; e->triangles = kCorners / 3;
@@ -217,7 +217,7 @@ void writeDisc(const Section* w, Arc arc, CornerStream* corners, CornerNumbers* 
 void drawSection(Section* w) {
     if (w->share < 0.0f) w->share = 0.0f;
     else if (w->share > 1.0f) w->share = 1.0f;
-    w->start = callFloat(0xABE960, 0, {w->start});                        // to 0..2 pi
+    w->start = callFloat(::game::exe::fn::guiSection::normalizeAngleProvisional, 0, {w->start});                        // to 0..2 pi
     Geometry* g = geometryOfNode(w->node.get());
     CornerStream* stream = cornersOf(g, 2 * kMostSlices + 2, 6 * kMostSlices);
     w->slices = static_cast<s32>(w->share * kMostSlices);
@@ -228,9 +228,9 @@ void drawSection(Section* w) {
         if (w->drawnAs == kRing) { writeRing(w, arc, stream, g->numbers.get()); corners = 2 * w->slices + 2; triangles = 2 * w->slices; }
         else { writeDisc(w, arc, stream, g->numbers.get()); corners = w->slices + 2; triangles = w->slices; }
     }
-    const bool isNew = !call(kElements, g);
+    const bool isNew = !call(exe::fn::menu::elements, g);
     DrawnElement* e;
-    if (isNew) { void* raw = call<void*>(0xB85EE0, 0x60); e = raw ? call<DrawnElement*>(0xB857F0, raw) : nullptr; }
+    if (isNew) { void* raw = call<void*>(::game::exe::fn::section::take, 0x60); e = raw ? call<DrawnElement*>(::game::exe::fn::render::startSection, raw) : nullptr; }
     else e = keep(elementOf(g));
     Material* m = isNew ? newMaterial("GuiDefault.mshd") : keep(e->material.get());
     linkNumber(m, "cOverbrightFactor", &field<float>(w, 0x94));

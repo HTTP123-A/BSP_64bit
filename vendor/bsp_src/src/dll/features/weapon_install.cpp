@@ -31,9 +31,9 @@ namespace {
 struct Pro { int fn; uint32_t addr; uint32_t plen; uint8_t bytes[16]; int seh; };   // seh: SEH-frame prologue (gen_weapon_hooks)
 const Pro kPro[] = {
 #include "weapon_hooks.inc"
-    {56, 0x00959C20, 7, {0x6A, 0xFF, 0x68, 0x81, 0x91, 0xCA, 0x00}, 0},   // ax lab BSP_Unit_ApplyGunAimMessage
-    {177, 0x00546A20, 6, {0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8}, 0},   // ax lab BSP_HudWeaponGroupScreen_Layout
-    {82, 0x00548300, 6, {0x83, 0x79, 0x40, 0x00, 0x74, 0x33}, 0},   // ax lab BSP_HudWeaponGroupScreen_UpdateGroupSight
+    {56, ::game::exe::fn::unit::applyGunAim, 7, {0x6A, 0xFF, 0x68, 0x81, 0x91, 0xCA, 0x00}, 0},   // ax lab BSP_Unit_ApplyGunAimMessage
+    {177, ::game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout, 6, {0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8}, 0},   // ax lab BSP_HudWeaponGroupScreen_Layout
+    {82, ::game::exe::fn::weaponGroups::updateSight, 6, {0x83, 0x79, 0x40, 0x00, 0x74, 0x33}, 0},   // ax lab BSP_HudWeaponGroupScreen_UpdateGroupSight
 };
 const Pro* FindPro(int fn, uint32_t addr) {
     for (const Pro& p : kPro) if (p.fn == fn && p.addr == addr) return &p;
@@ -60,15 +60,15 @@ void Install() {
     IniString("weapon", "replace_mask_hi3", "0", buf, sizeof buf);  // bit (fn - 192) for sites 192..255
     const unsigned long long maskHi3 = _strtoui64(buf, nullptr, 0);
     const bool seh = IniInt("weapon", "seh", 0) != 0;               // sites with an SEH-frame prologue (24 of 121): default off
-    if (!mask && !maskHi && !maskHi2 && !maskHi3 && !(::liftlab::Has(0x6D1E50) || ::liftlab::Has(0x6E7C40) || ::liftlab::Has(0x71EDA0) || ::liftlab::Has(0x7B6C00) || ::liftlab::Has(0x729FA0) || ::liftlab::Has(0x956450) || ::liftlab::Has(0x4724D0) || ::liftlab::Has(0x442170) || ::liftlab::Has(0x71F150) || ::liftlab::Has(0x8FC080) || ::liftlab::Has(0x9030C0) || ::liftlab::Has(0x728000) || ::liftlab::Has(0x9C7FF0) || ::liftlab::Has(0x9542B0) || ::liftlab::Has(0x9FE270))) return;
+    if (!mask && !maskHi && !maskHi2 && !maskHi3 && !(::liftlab::Has(::game::exe::fn::menu::WeaponKind_IsArtillery) || ::liftlab::Has(::game::exe::fn::weapons::Bullet_BulletBlock) || ::liftlab::Has(::game::exe::fn::weapons::WeaponDirector_ActiveTargetObject) || ::liftlab::Has(::game::exe::fn::ai::BotStateRocketGoTowards_Ready) || ::liftlab::Has(::game::exe::fn::weapons::BSP_Gun_OnActivated) || ::liftlab::Has(::game::exe::fn::weapons::BSP_PlaneTorpedoBomber_RegisterInWorldLists) || ::liftlab::Has(::game::exe::fn::menu::BulletVisualEntity_Construct) || ::liftlab::Has(::game::exe::fn::weapons::BSP_DeviceClassRegistry_Clear) || ::liftlab::Has(::game::exe::fn::weapons::WeaponDirector_FireTarget) || ::liftlab::Has(::game::exe::fn::scene::GunBot_DepthChargeTick) || ::liftlab::Has(::game::exe::fn::ai::GunBot_BallisticAimAndFireTick) || ::liftlab::Has(::game::exe::fn::gun::forgetTarget) || ::liftlab::Has(::game::exe::fn::weapons::BotTaskDiveBomb_DumpRemainingRounds) || ::liftlab::Has(::game::exe::fn::unit::hasWeaponGroup) || ::liftlab::Has(::game::exe::fn::shared::Ai_BulletTypeAccuracyForTarget))) return;
     weapon32_lift_checks = IniInt("hook", "lift_checks", 0) ? 1 : 0;   // once, before any HookJmp (1 = today's counter)
     weapon_replace_mask = mask; weapon_replace_mask_hi = maskHi;
     int ok = 0, bad = 0, nopro = 0, sehOff = 0;
     for (int k = 0; k < weapon32_nsites; k++) {
         const Weapon32Site& s = weapon32_sites[k];
         const bool on = s.fn >= 0 && (s.fn < 64 ? ((mask >> s.fn) & 1) : s.fn < 128 ? ((maskHi >> (s.fn - 64)) & 1) : s.fn < 192 ? ((maskHi2 >> (s.fn - 128)) & 1) : s.fn < 256 && ((maskHi3 >> (s.fn - 192)) & 1));
-        const bool labSite = s.addr == 0x6D1E50 || s.addr == 0x6E7C40 || s.addr == 0x71EDA0 || s.addr == 0x7B6C00 || s.addr == 0x729FA0 || s.addr == 0x956450 || s.addr == 0x4724D0 || s.addr == 0x442170 || s.addr == 0x71F150 || s.addr == 0x8FC080 || s.addr == 0x9030C0 || s.addr == 0x728000 || s.addr == 0x9C7FF0 || s.addr == 0x9542B0 || s.addr == 0x9FE270;
-        if ((s.addr == 0x959C20 || s.addr == 0x546A20 || s.addr == 0x548300) && !::liftlab::Force(s.addr)) continue;   // ax 13/12
+        const bool labSite = s.addr == ::game::exe::fn::menu::WeaponKind_IsArtillery || s.addr == ::game::exe::fn::weapons::Bullet_BulletBlock || s.addr == ::game::exe::fn::weapons::WeaponDirector_ActiveTargetObject || s.addr == ::game::exe::fn::ai::BotStateRocketGoTowards_Ready || s.addr == ::game::exe::fn::weapons::BSP_Gun_OnActivated || s.addr == ::game::exe::fn::weapons::BSP_PlaneTorpedoBomber_RegisterInWorldLists || s.addr == ::game::exe::fn::menu::BulletVisualEntity_Construct || s.addr == ::game::exe::fn::weapons::BSP_DeviceClassRegistry_Clear || s.addr == ::game::exe::fn::weapons::WeaponDirector_FireTarget || s.addr == ::game::exe::fn::scene::GunBot_DepthChargeTick || s.addr == ::game::exe::fn::ai::GunBot_BallisticAimAndFireTick || s.addr == ::game::exe::fn::gun::forgetTarget || s.addr == ::game::exe::fn::weapons::BotTaskDiveBomb_DumpRemainingRounds || s.addr == ::game::exe::fn::unit::hasWeaponGroup || s.addr == ::game::exe::fn::shared::Ai_BulletTypeAccuracyForTarget;
+        if ((s.addr == ::game::exe::fn::unit::applyGunAim || s.addr == ::game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout || s.addr == ::game::exe::fn::weaponGroups::updateSight) && !::liftlab::Force(s.addr)) continue;   // ax 13/12
         if (labSite ? !::liftlab::Has(s.addr) : !on) continue;
         const Pro* p = FindPro(s.fn, s.addr);
         if (!p) { ++nopro; Log("weapon port: site %d %s %08X skipped (not in weapon_hooks.inc: ret N mismatch or too short)", s.fn, s.name, s.addr); continue; }

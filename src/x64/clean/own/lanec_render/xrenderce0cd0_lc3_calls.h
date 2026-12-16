@@ -6,7 +6,7 @@
 namespace game::xrenderce0cd0_lc3 {
 
 namespace exe {
-inline s32 MaterialPassPool_Destroy(Word self) { return call<s32>(0xB40980, self); }
-inline s32 VertexDeclarationPool_Destroy(Word self) { return call<s32>(0xB47DF0, self); }
+inline s32 MaterialPassPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_MaterialPassPool_Destroy, self); }
+inline s32 VertexDeclarationPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_VertexDeclarationPool_Destroy, self); }
 }
 }

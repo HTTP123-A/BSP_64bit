@@ -122,8 +122,8 @@ void enter_C51480(Cpu& c) { enterPrivate(c, 1, [&] { return DYN_ConvexHull_Extru
 void enter_C517D0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_ConvexHull_OrthogonalVector(incoming<DYN*>(c.ecx), incoming<Vec3*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xC51480, "auto_ships", "DYN_ConvexHull_ExtrudeTriangle", enter_C51480},
-    {0xC517D0, "auto_ships", "DYN_ConvexHull_OrthogonalVector", enter_C517D0},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_ExtrudeTriangle_00C51480), "auto_ships", "DYN_ConvexHull_ExtrudeTriangle", enter_C51480},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_OrthogonalVector_00C517D0), "auto_ships", "DYN_ConvexHull_OrthogonalVector", enter_C517D0},
 };
 const bool installed = install(rows);
 }  // namespace

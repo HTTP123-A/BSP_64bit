@@ -26,7 +26,7 @@ bool ShipAi_ObstacleNodeEdgeRayClip(ShipAi* self, Object_2* a, Object_3* b, Obje
 }
 
 x32::Rep rows[] = {
-    {0x9D8210, "auto_ai", "ShipAi_ObstacleNodeEdgeRayClip", GAME_MEMBER(ShipAi_ObstacleNodeEdgeRayClip)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeEdgeRayClip), "auto_ai", "ShipAi_ObstacleNodeEdgeRayClip", GAME_MEMBER(ShipAi_ObstacleNodeEdgeRayClip)},
 };
 extern "C" const x32::Fn k3a_009D8210 = GAME_MEMBER(ShipAi_ObstacleNodeEdgeRayClip); extern "C" void k3_009D8210(x32::Cpu& c) { k3a_009D8210(c); }   // K3 direct target
 const bool installed = install(rows);

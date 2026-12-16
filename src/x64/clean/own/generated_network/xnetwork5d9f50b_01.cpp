@@ -13,10 +13,10 @@ void enter_5D9F50(Cpu& c) {
     bool zero = false;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    enter(c, entry, 0x5D63A0u, 0x5D9F55u);  // MultiGameLobby_SelectedPlayerSlot
+    enter(c, entry, game::exe::fn::network::BSP_MultiGameLobby_SelectedPlayerSlot, game::exe::fn::network::BSP_MultiGameLobby_RequestSelectedSlot + 0x5);  // MultiGameLobby_SelectedPlayerSlot
     if (eax == 0) goto at5D9F86;
     word4 = esi;
-    esi = memory<u32>(0xE188A8u);
+    esi = memory<u32>(game::exe::var::theGame);
     edx = memory<u32>(esi + 0x18EC);
     if (s32(edx) < 0) goto at5D9F78;
     if (s32(edx) > 7) goto at5D9F78;
@@ -29,13 +29,13 @@ at5D9F7A:
     esi = word4;
     if (zero) goto at5D9F86;
     ecx = eax;
-    { leaveTo(c, entry, 0x5D8530u); return; }  // MultiGameLobby_ConfirmKickPlayer
+    { leaveTo(c, entry, game::exe::fn::network::BSP_MultiGameLobby_ConfirmKickPlayer); return; }  // MultiGameLobby_ConfirmKickPlayer
 at5D9F86:
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0x5D9F50, "auto_network", "MultiGameLobby_RequestSelectedSlot", enter_5D9F50},
+    {s32(game::exe::fn::network::BSP_MultiGameLobby_RequestSelectedSlot), "auto_network", "MultiGameLobby_RequestSelectedSlot", enter_5D9F50},
 };
 const bool installed = install(rows);
 }  // namespace

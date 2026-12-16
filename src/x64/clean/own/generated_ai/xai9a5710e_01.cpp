@@ -165,7 +165,7 @@ void BotTaskDepthCharge_DebugDraw(BotTaskDepthCharge* self) {
             g_F8A350 = 1.0f;
         }
     }
-    exe::DebugDraw_WireSphereMarker(advance(&self->field_3F8, 240), 0xF8A344u, 1e+01f, 0xF8A344u, 0);
+    exe::DebugDraw_WireSphereMarker(advance(&self->field_3F8, 240), game::exe::var::data::data_F8A344, 1e+01f, game::exe::var::data::data_F8A344, 0);
     const u32 global_F8A340 = g_F8A340;
     if (!(global_F8A340 & 1)) {
         const u32 value2 = global_F8A340 | 1;
@@ -184,7 +184,7 @@ void BotTaskDepthCharge_DebugDraw(BotTaskDepthCharge* self) {
     }
     auto* botApproachDepthCharge = &self->field_3F8;
     u32 local[3]{};
-    const s32 wireSphereMarker = exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(*self->field_3F8.speedRatio24.get()), botApproachDepthCharge, {local}), 0xF8A330u, 1e+01f, 0xF8A330u, 0);
+    const s32 wireSphereMarker = exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(*self->field_3F8.speedRatio24.get()), botApproachDepthCharge, {local}), game::exe::var::data::data_F8A330, 1e+01f, game::exe::var::data::data_F8A330, 0);
     auto* dropBalance2c = self->field_3F8.dropBalance2c.get();
     if (dropBalance2c->poseIsFresh == 0) exe::EntityPose_RefreshWorld(dropBalance2c, wireSphereMarker);
     const float x = botApproachDepthCharge->fallLead64 + botApproachDepthCharge->releaseBias5c;
@@ -210,7 +210,7 @@ void BotTaskDepthCharge_DebugDraw(BotTaskDepthCharge* self) {
             g_F8A364 = 1.0f;
         }
     }
-    exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A358u, 1e+01f, 0xF8A358u, 0);
+    exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A358, 1e+01f, game::exe::var::data::data_F8A358, 0);
 }
 
 // 9A5D00
@@ -249,7 +249,7 @@ s32 BotTaskDepthCharge_IsCommandStillValid(BotTaskDepthCharge* self) {
     auto* aimAltSpread34 = self->field_3F8.aimAltSpread34.get();
     if (!aimAltSpread34) return 2;
     auto* result = callVirtual<WeaponDirector*>(aimAltSpread34, 69);
-    if (result && (exe::WeaponDirector_CurrentCommand(result) == 0xe08f38 || exe::WeaponDirector_CurrentCommand(result) == 0xe08f78)) {
+    if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::captureAttack || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
         auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         auto* child_94 = self->field_3F8.field_94.get();
         if (!child_94 || resolveObject == child_94) return 1;
@@ -309,18 +309,18 @@ void BotTaskDepthCharge_UpdateCruiseProfile(BotTaskDepthCharge* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9A5710, "auto_ai", "BotTaskDepthCharge_Flush", GAME_MEMBER(BotTaskDepthCharge_Flush)},
-    {0x9A5780, "auto_ai", "BotTaskDepthCharge_ShouldDropTarget_Provisional", GAME_MEMBER(BotTaskDepthCharge_ShouldDropTarget_Provisional)},
-    {0x9A57D0, "auto_ai", "BotTaskDepthCharge_EnterAttackState", GAME_MEMBER(BotTaskDepthCharge_EnterAttackState)},
-    {0x9A5870, "auto_ai", "BotTaskDepthCharge_UpdateState", GAME_MEMBER(BotTaskDepthCharge_UpdateState)},
-    {0x9A5AF0, "auto_ai", "BotTaskDepthCharge_DebugDraw", GAME_MEMBER(BotTaskDepthCharge_DebugDraw)},
-    {0x9A5D00, "auto_ai", "BotTaskDepthCharge_OnDropRequest", GAME_MEMBER(BotTaskDepthCharge_OnDropRequest)},
-    {0x9A5D50, "auto_ai", "BotTaskDepthCharge_WaitValue", GAME_MEMBER(BotTaskDepthCharge_WaitValue)},
-    {0x9A5D80, "auto_ai", "BotTaskDepthCharge_StepResult", GAME_MEMBER(BotTaskDepthCharge_StepResult)},
-    {0x9A5DB0, "auto_ai", "BotTaskDepthCharge_IsCommandStillValid", GAME_MEMBER(BotTaskDepthCharge_IsCommandStillValid)},
-    {0x9A5E60, "auto_ai", "BotApproachDepthCharge_Save", GAME_MEMBER(BotApproachDepthCharge_Save)},
-    {0x9A5ED0, "auto_ai", "BotTaskDepthCharge_Save", GAME_MEMBER(BotTaskDepthCharge_Save)},
-    {0x9A6500, "auto_ai", "BotTaskDepthCharge_UpdateCruiseProfile", GAME_MEMBER(BotTaskDepthCharge_UpdateCruiseProfile)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_Flush), "auto_ai", "BotTaskDepthCharge_Flush", GAME_MEMBER(BotTaskDepthCharge_Flush)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_ShouldDropTarget_Provisional), "auto_ai", "BotTaskDepthCharge_ShouldDropTarget_Provisional", GAME_MEMBER(BotTaskDepthCharge_ShouldDropTarget_Provisional)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDepthCharge_EnterAttackState), "auto_ai", "BotTaskDepthCharge_EnterAttackState", GAME_MEMBER(BotTaskDepthCharge_EnterAttackState)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDepthCharge_UpdateState), "auto_ai", "BotTaskDepthCharge_UpdateState", GAME_MEMBER(BotTaskDepthCharge_UpdateState)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_DebugDraw), "auto_ai", "BotTaskDepthCharge_DebugDraw", GAME_MEMBER(BotTaskDepthCharge_DebugDraw)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_OnDropRequest), "auto_ai", "BotTaskDepthCharge_OnDropRequest", GAME_MEMBER(BotTaskDepthCharge_OnDropRequest)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_WaitValue), "auto_ai", "BotTaskDepthCharge_WaitValue", GAME_MEMBER(BotTaskDepthCharge_WaitValue)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_StepResult), "auto_ai", "BotTaskDepthCharge_StepResult", GAME_MEMBER(BotTaskDepthCharge_StepResult)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_IsCommandStillValid), "auto_ai", "BotTaskDepthCharge_IsCommandStillValid", GAME_MEMBER(BotTaskDepthCharge_IsCommandStillValid)},
+    {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_Save), "auto_ai", "BotApproachDepthCharge_Save", GAME_MEMBER(BotApproachDepthCharge_Save)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_Save), "auto_ai", "BotTaskDepthCharge_Save", GAME_MEMBER(BotTaskDepthCharge_Save)},
+    {EXE_ROW(fn::ai::BotTaskDepthCharge_UpdateCruiseProfile), "auto_ai", "BotTaskDepthCharge_UpdateCruiseProfile", GAME_MEMBER(BotTaskDepthCharge_UpdateCruiseProfile)},
 };
 extern "C" const x32::Fn k3a_009A57D0 = GAME_MEMBER(BotTaskDepthCharge_EnterAttackState); extern "C" void k3_009A57D0(x32::Cpu& c) { k3a_009A57D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A5870 = GAME_MEMBER(BotTaskDepthCharge_UpdateState); extern "C" void k3_009A5870(x32::Cpu& c) { k3a_009A5870(c); }   // K3 direct target

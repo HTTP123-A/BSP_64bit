@@ -15,8 +15,8 @@ void ocean_default_slot6() {
 }
 
 x32::Rep rows[] = {
-    {0xB96E70, "lanec_ocean", "ocean_default_slot5", GAME_STDCALL(ocean_default_slot5)},
-    {0xB96E80, "lanec_ocean", "ocean_default_slot6", GAME_STDCALL(ocean_default_slot6)},
+    {EXE_ROW(fn::ocean::ocean_default_slot5), "lanec_ocean", "ocean_default_slot5", GAME_STDCALL(ocean_default_slot5)},
+    {EXE_ROW(fn::ocean::ocean_default_slot6), "lanec_ocean", "ocean_default_slot6", GAME_STDCALL(ocean_default_slot6)},
 };
 const bool installed = install(rows);
 }  // namespace

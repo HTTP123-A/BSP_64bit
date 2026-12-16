@@ -1,6 +1,7 @@
 // xnetwork767b90_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork767b90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork767b90 {
 namespace {
@@ -194,14 +195,16 @@ void function_774050(Length_error_std* self) {
 // to polish: 13 places without a name, block left with break
 void STL_List_Sort(Length_error_std* self) {
     if (self->field_8 < 2u) return;
-    struct { Length_error_std part; u8 rest[4]; } length_error_std_{};
-    Length_error_std& length_error_std = length_error_std_.part;
+    // the exe's frame (MSVC list::sort): _Templist at +0 (+4 head, +8 size), a scratch word at +10, then _Binlist[26] (12 bytes each) at +14.
+    // The text had them as separate small locals: BF7CD1 built 26 lists into a 28-byte local and the bins were read past their ends (fault sim crash 18/162).
+    struct Frame { u8 bytes[0x14 + 26 * 12]; } frame_{};
+    Length_error_std& length_error_std = *reinterpret_cast<Length_error_std*>(frame_.bytes);
+    static_assert(sizeof(Length_error_std) <= 0x14 + 4);
     length_error_std.field_4.address = addressOf(exe::function_76E990());
     length_error_std.field_8 = 0u;
     exe::function_BF7CD1(&length_error_std.field_14, 12, 26, kFunction_76F7B0, kFunction_774CE0);
-    Object_21 local{};
-    struct { Object_22 part; u8 rest[8]; } local3_{};
-    Object_22& local3 = local3_.part;
+    Object_21& local = *reinterpret_cast<Object_21*>(frame_.bytes + 0x14 + 8);                // &_Binlist[0].size
+    Object_22& local3 = *reinterpret_cast<Object_22*>(frame_.bytes + 0x14 + 24 * 12);         // _Binlist[24]
     u32 value{};
     if (self->field_8 == 0u) {
         value = 0u;
@@ -274,8 +277,7 @@ void STL_List_Sort(Length_error_std* self) {
     }
     if (value > 1u) {
         s32 value5 = value - 1;
-        struct { Object_22 part; u8 rest[260]; } local2_{};
-        Object_22& local2 = local2_.part;
+        Object_22& local2 = *reinterpret_cast<Object_22*>(frame_.bytes + 0x14 + 12);         // _Binlist[1]
         auto* object5 = &local2;
         for (;;) {
             exe::function_776050(object5, advance(object5, -12));
@@ -360,32 +362,43 @@ void function_786CA0(u32, u32, u32) {
 void enter_786C90(Cpu& c) { enterPrivate(c, 3, [&] { return function_786C90(incoming<s32>(c.eax), incomingArgument<u32>(c, 0), incomingArgument<u32>(c, 1), incomingArgument<u32>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0x767B90, "lanec_network", "function_767B90", GAME_MEMBER(function_767B90)},
-    {0x767CC0, "lanec_network", "function_767CC0", GAME_MEMBER(function_767CC0)},
-    {0x767D70, "lanec_network", "NetEntityCreateMessage_Write", GAME_MEMBER(NetEntityCreateMessage_Write)},
-    {0x767DD0, "lanec_network", "function_767DD0", GAME_MEMBER(function_767DD0)},
-    {0x7683B0, "lanec_network", "read_net_entity_create_thunk", GAME_MEMBER(read_net_entity_create_thunk)},
-    {0x76B630, "lanec_network", "function_76B630", GAME_STDCALL(function_76B630)},
-    {0x76BE10, "lanec_network", "SessionMessage2E_ResolveEntity", GAME_MEMBER(SessionMessage2E_ResolveEntity)},
-    {0x76BEA0, "lanec_network", "SessionMessage2F_ResolveEntity", GAME_MEMBER(SessionMessage2F_ResolveEntity)},
-    {0x76CE40, "lanec_network", "SessionMessage_MOVCAM_BLACKBAR_Write", GAME_MEMBER(SessionMessage_MOVCAM_BLACKBAR_Write)},
-    {0x76CE70, "lanec_network", "SessionMessage_MOVCAM_BLACKBAR_Read", GAME_MEMBER(SessionMessage_MOVCAM_BLACKBAR_Read)},
-    {0x76CED0, "lanec_network", "SessionMessage34_Write", GAME_MEMBER(SessionMessage34_Write)},
-    {0x76CF00, "lanec_network", "SessionMessage34_Read", GAME_MEMBER(SessionMessage34_Read)},
-    {0x76EA10, "lanec_network", "function_76EA10", GAME_STDCALL(function_76EA10)},
-    {0x76F6F0, "lanec_network", "function_76F6F0", GAME_MEMBER(function_76F6F0)},
-    {0x770FA0, "lanec_network", "LanHostRecord_CopyConstruct", GAME_MEMBER(LanHostRecord_CopyConstruct)},
-    {0x773FD0, "lanec_network", "function_773FD0", GAME_MEMBER(function_773FD0)},
-    {0x774050, "lanec_network", "function_774050", GAME_MEMBER(function_774050)},
-    {0x7765A0, "lanec_network", "STL_List_Sort", GAME_MEMBER(STL_List_Sort)},
-    {0x778800, "lanec_network", "function_778800", GAME_STDCALL(function_778800)},
-    {0x77BB00, "lanec_network", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
-    {0x781080, "lanec_network", "session_false_slot", GAME_STDCALL(session_false_slot)},
-    {0x7841A0, "lanec_network", "function_7841A0", GAME_STDCALL(function_7841A0)},
-    {0x784780, "lanec_network", "function_784780", GAME_STDCALL(function_784780)},
-    {0x786C90, "lanec_network", "function_786C90", enter_786C90},
-    {0x786CA0, "lanec_network", "function_786CA0", GAME_STDCALL(function_786CA0)},
+    {EXE_ROW(fn::network::function_767B90), "lanec_network", "function_767B90", GAME_MEMBER(function_767B90)},
+    {EXE_ROW(fn::network::function_767CC0), "lanec_network", "function_767CC0", GAME_MEMBER(function_767CC0)},
+    {EXE_ROW(fn::network::NetEntityCreateMessage_Write), "lanec_network", "NetEntityCreateMessage_Write", GAME_MEMBER(NetEntityCreateMessage_Write)},
+    {EXE_ROW(fn::network::function_767DD0), "lanec_network", "function_767DD0", GAME_MEMBER(function_767DD0)},
+    {EXE_ROW(fn::network::read_net_entity_create_thunk), "lanec_network", "read_net_entity_create_thunk", GAME_MEMBER(read_net_entity_create_thunk)},
+    {EXE_ROW(fn::network::function_76B630), "lanec_network", "function_76B630", GAME_STDCALL(function_76B630)},
+    {EXE_ROW(fn::network::BSP_SessionMessage2E_ResolveEntity), "lanec_network", "SessionMessage2E_ResolveEntity", GAME_MEMBER(SessionMessage2E_ResolveEntity)},
+    {EXE_ROW(fn::network::BSP_SessionMessage2F_ResolveEntity), "lanec_network", "SessionMessage2F_ResolveEntity", GAME_MEMBER(SessionMessage2F_ResolveEntity)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_BLACKBAR_Write), "lanec_network", "SessionMessage_MOVCAM_BLACKBAR_Write", GAME_MEMBER(SessionMessage_MOVCAM_BLACKBAR_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOVCAM_BLACKBAR_Read), "lanec_network", "SessionMessage_MOVCAM_BLACKBAR_Read", GAME_MEMBER(SessionMessage_MOVCAM_BLACKBAR_Read)},
+    {EXE_ROW(fn::network::SessionMessage34_Write), "lanec_network", "SessionMessage34_Write", GAME_MEMBER(SessionMessage34_Write)},
+    {EXE_ROW(fn::network::SessionMessage34_Read), "lanec_network", "SessionMessage34_Read", GAME_MEMBER(SessionMessage34_Read)},
+    {EXE_ROW(fn::network::fn_76EA10), "lanec_network", "function_76EA10", GAME_STDCALL(function_76EA10)},
+    {EXE_ROW(fn::network::fn_76F6F0), "lanec_network", "function_76F6F0", GAME_MEMBER(function_76F6F0)},
+    {EXE_ROW(fn::other::BSP_LanHostRecord_CopyConstruct), "lanec_network", "LanHostRecord_CopyConstruct", GAME_MEMBER(LanHostRecord_CopyConstruct)},
+    {EXE_ROW(fn::network::fn_773FD0), "lanec_network", "function_773FD0", GAME_MEMBER(function_773FD0)},
+    {EXE_ROW(fn::network::fn_774050), "lanec_network", "function_774050", GAME_MEMBER(function_774050)},
+    {EXE_ROW(fn::other::STL_List_Sort_007765a0), "lanec_network", "STL_List_Sort", GAME_MEMBER(STL_List_Sort)},
+    {EXE_ROW(fn::network::fn_778800), "lanec_network", "function_778800", GAME_STDCALL(function_778800)},
+    {EXE_ROW(fn::other::STL_List_BuyNode_0077bb00), "lanec_network", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
+    {EXE_ROW(fn::network::session_false_slot), "lanec_network", "session_false_slot", GAME_STDCALL(session_false_slot)},
+    {EXE_ROW(fn::network::fn_7841A0), "lanec_network", "function_7841A0", GAME_STDCALL(function_7841A0)},
+    {EXE_ROW(fn::network::function_784780), "lanec_network", "function_784780", GAME_STDCALL(function_784780)},
+    {s32(game::exe::fn::network::fn_786C90), "lanec_network", "function_786C90", enter_786C90},
+    {EXE_ROW(fn::network::fn_786CA0), "lanec_network", "function_786CA0", GAME_STDCALL(function_786CA0)},
 };
+extern "C" const x32::Fn k3a_0076BE10 = GAME_MEMBER(SessionMessage2E_ResolveEntity); extern "C" void k3_0076BE10(x32::Cpu& c) { k3a_0076BE10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076BEA0 = GAME_MEMBER(SessionMessage2F_ResolveEntity); extern "C" void k3_0076BEA0(x32::Cpu& c) { k3a_0076BEA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076EA10 = GAME_STDCALL(function_76EA10); extern "C" void k3_0076EA10(x32::Cpu& c) { k3a_0076EA10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076F6F0 = GAME_MEMBER(function_76F6F0); extern "C" void k3_0076F6F0(x32::Cpu& c) { k3a_0076F6F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00770FA0 = GAME_MEMBER(LanHostRecord_CopyConstruct); extern "C" void k3_00770FA0(x32::Cpu& c) { k3a_00770FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00773FD0 = GAME_MEMBER(function_773FD0); extern "C" void k3_00773FD0(x32::Cpu& c) { k3a_00773FD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00774050 = GAME_MEMBER(function_774050); extern "C" void k3_00774050(x32::Cpu& c) { k3a_00774050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00778800 = GAME_STDCALL(function_778800); extern "C" void k3_00778800(x32::Cpu& c) { k3a_00778800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077BB00 = GAME_STDCALL(STL_List_BuyNode); extern "C" void k3_0077BB00(x32::Cpu& c) { k3a_0077BB00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007841A0 = GAME_STDCALL(function_7841A0); extern "C" void k3_007841A0(x32::Cpu& c) { k3a_007841A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00786CA0 = GAME_STDCALL(function_786CA0); extern "C" void k3_00786CA0(x32::Cpu& c) { k3a_00786CA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

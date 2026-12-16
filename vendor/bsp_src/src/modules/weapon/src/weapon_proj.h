@@ -8,9 +8,9 @@
 namespace weapon {
 
 enum : u32 {
-    X_POSE_REFRESH_WORLD = 0x414DB0,      // thiscall(pose)
-    X_MATRIX_AFFINE_INVERSE = 0xB63D50,   // fastcall(ecx = out M, edx = in M) - BuildOrthogonalScaledAffineInverse
-    X_MSG_CONSTRUCT_BASE = 0x75B430,      // thiscall(msg, int type), ret 4
+    X_POSE_REFRESH_WORLD = ::game::exe::fn::entity::refreshWorld,      // thiscall(pose)
+    X_MATRIX_AFFINE_INVERSE = ::game::exe::fn::math::invertAffine,   // fastcall(ecx = out M, edx = in M) - BuildOrthogonalScaledAffineInverse
+    X_MSG_CONSTRUCT_BASE = ::game::exe::fn::message::construct,      // thiscall(msg, int type), ret 4
 };
 
 // 0x955630 BSP_Gun_SolveGravityArc: fastcall-ish (ecx = pose|0, edx = &dich, [esp+4] = &goc, speed, &pitch, &yaw; ret 10h)
@@ -85,7 +85,7 @@ inline u32 gun_aim_msg79_construct_954a10(E& e, u32 msg, const u32* a) {
     e.w8(msg + 0x1A, 0);
     e.w32(msg + 4, 0);
     e.w32(msg + 0x1C, a[0]);
-    e.w32(msg, 0xD032D0);
+    e.w32(msg, ::game::exe::var::rdata::rdata_D032D0);
     e.w32(msg + 0x20, a[1]);
     e.w32(msg + 0x24, a[2]);
     e.w32(msg + 0x28, a[3]);
@@ -104,14 +104,14 @@ inline u32 gun_aim_msg79_construct_954a10(E& e, u32 msg, const u32* a) {
 
 // ------------------------------------------------------------------ ngu loi
 enum : u32 {
-    X_OBSERVER_UNREGISTER = 0x6952A0,     // fastcall(ecx = doi tuong, edx = cap quan sat)
-    X_OBSERVER_REGISTER = 0x694A60,       // fastcall(ecx = doi tuong, edx = cap quan sat)
-    X_RECON_ENSURE_SLOT = 0x8053C0,       // thiscall(x) -> eax
-    X_WATER_SAMPLE_HEIGHT = 0x78CF20,     // thiscall(world, x, z; ret 8) -> st0
-    X_MODIFIER_PRODUCT = 0x8E6430,        // thiscall(mods, int kind, unit; ret 8) -> st0
-    G_GAME = 0xE188A8,                    // con tro game; +19F0h = the gioi nuoc
-    G_MODIFIERS_ON = 0xE0C978,            // byte
-    G_MODIFIERS = 0xF88C30,               // con tro; +13Ch != 0 -> co modifier
+    X_OBSERVER_UNREGISTER = ::game::exe::fn::entity::watchEnds,     // fastcall(ecx = doi tuong, edx = cap quan sat)
+    X_OBSERVER_REGISTER = ::game::exe::fn::entity::watch,       // fastcall(ecx = doi tuong, edx = cap quan sat)
+    X_RECON_ENSURE_SLOT = ::game::exe::fn::entity::knowledgeOf,       // thiscall(x) -> eax
+    X_WATER_SAMPLE_HEIGHT = ::game::exe::fn::sea::waveHeight,     // thiscall(world, x, z; ret 8) -> st0
+    X_MODIFIER_PRODUCT = ::game::exe::fn::sea::modifierProduct,        // thiscall(mods, int kind, unit; ret 8) -> st0
+    G_GAME = ::game::exe::var::theGame,                    // con tro game; +19F0h = the gioi nuoc
+    G_MODIFIERS_ON = ::game::exe::var::modifiersOn,            // byte
+    G_MODIFIERS = ::game::exe::var::modifiers,               // con tro; +13Ch != 0 -> co modifier
 };
 
 template <class E>
@@ -246,12 +246,12 @@ inline void torpedo_steer_856bb0(E& e, u32 t, float dt) {
 
 // ------------------------------------------------------------------ bom / ngu loi / dan (batch 3, 11/12)
 enum : u32 {
-    X_DEVICE_ON_KILLED_LUA = 0x440F50,     // thiscall(dev)
-    X_UNIT_REMOVE_GUN = 0x956BA0,          // thiscall(unit, gun), ret 4
-    X_ENTITY_AS_KIND08 = 0x72B990,         // thiscall(ent) -> eax
-    X_ENTITY_AS_KIND06 = 0x72B9B0,         // thiscall(ent) -> eax
-    X_UNIT_CAST_SUBMARINE = 0x465060,      // thiscall(ent) -> eax
-    X_SUB_PREDICT_DEPTH = 0x852410,        // thiscall(sub, float t), ret 4 -> st0
+    X_DEVICE_ON_KILLED_LUA = ::game::exe::fn::device::isActive,     // thiscall(dev)
+    X_UNIT_REMOVE_GUN = ::game::exe::fn::unit::removeGun,          // thiscall(unit, gun), ret 4
+    X_ENTITY_AS_KIND08 = ::game::exe::fn::entity::asSubmarine,         // thiscall(ent) -> eax
+    X_ENTITY_AS_KIND06 = ::game::exe::fn::entity::asShip,         // thiscall(ent) -> eax
+    X_UNIT_CAST_SUBMARINE = ::game::exe::fn::entity::castSubmarine,      // thiscall(ent) -> eax
+    X_SUB_PREDICT_DEPTH = ::game::exe::fn::entity::depthInFuture,        // thiscall(sub, float t), ret 4 -> st0
 };
 // 0x6E3FE0 BSP_MBombPlatform_HasRoundOfKind (thiscall plat, kind, bool loaded; ret 8) -> al.
 template <class E>
@@ -387,13 +387,13 @@ inline u32 unit_count_own_torpedoes_814390(E& e, u32 unit, u32 filter) {
 
 // ------------------------------------------------------------------ dan: effect bay (0x6E7250)
 enum : u32 {
-    X_POINTFX_SET_WORLD_POINT = 0x4842C0,     // thiscall(fx, V3*), ret 4
-    X_POINTFX_SET_WORLD_MATRIX = 0x53D9C0,    // thiscall(fx, M44*), ret 4
-    X_REFPTR_COPY = 0x440490,                 // thiscall(slot, RefPtr*), ret 4 (copy-construct)
-    X_POINTFX_CREATE_FROM_MATRIX = 0x868420,  // ecx = &out, edx = mgr, (RefPtr theo gia tri, M*, u8, 0), ret 10h -> eax
-    X_REFPTR_ASSIGN = 0x4845D0,               // thiscall(dst, src*), ret 4
-    X_REFPTR_RELEASE = 0x440A30,              // thiscall(slot)
-    X_EFFECT_UPDATE_CHILDREN = 0x867790,      // thiscall(fx, float, x), ret 8
+    X_POINTFX_SET_WORLD_POINT = ::game::exe::fn::shot::touchWater,     // thiscall(fx, V3*), ret 4
+    X_POINTFX_SET_WORLD_MATRIX = ::game::exe::fn::shot::splash,    // thiscall(fx, M44*), ret 4
+    X_REFPTR_COPY = ::game::exe::fn::shared::fn_440490,                 // thiscall(slot, RefPtr*), ret 4 (copy-construct)
+    X_POINTFX_CREATE_FROM_MATRIX = ::game::exe::fn::effect::startAtMatrix,  // ecx = &out, edx = mgr, (RefPtr theo gia tri, M*, u8, 0), ret 10h -> eax
+    X_REFPTR_ASSIGN = ::game::exe::fn::effect::keepEffect,               // thiscall(dst, src*), ret 4
+    X_REFPTR_RELEASE = ::game::exe::fn::planes::releaseEffect,              // thiscall(slot)
+    X_EFFECT_UPDATE_CHILDREN = ::game::exe::fn::other::BSP_Effect_UpdateChildren,      // thiscall(fx, float, x), ret 8
 };
 // 0x6E7250 BSP_bullet_update_effects (thiscall b, x; ret 4).
 //  - (b+170h)->vt[2Ch]() != 0 (dan da trung?): effect diem [194h] dat tai diem local [19Ch] qua ma tran the gioi cua

@@ -36,12 +36,12 @@ float LuaStack_ToFloat(LuaStack* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6B7EA0, "auto_script", "LuaMachine_Remove", GAME_MEMBER(LuaMachine_Remove)},
-    {0x6B7EC0, "auto_script", "LuaStack_Type", GAME_MEMBER(LuaStack_Type)},
-    {0x6B7EE0, "auto_script", "lua_stack_is_nil", GAME_MEMBER(lua_stack_is_nil)},
-    {0x6B7F00, "auto_script", "lua_stack_is_table", GAME_MEMBER(lua_stack_is_table)},
-    {0x6B7F60, "auto_script", "LuaStack_IsString", GAME_MEMBER(LuaStack_IsString)},
-    {0x6B8020, "auto_script", "LuaStack_ToFloat", GAME_MEMBER(LuaStack_ToFloat)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_Remove), "auto_script", "LuaMachine_Remove", GAME_MEMBER(LuaMachine_Remove)},
+    {EXE_ROW(fn::script::BSP_LuaStack_Type), "auto_script", "LuaStack_Type", GAME_MEMBER(LuaStack_Type)},
+    {EXE_ROW(fn::script::lua_stack_is_nil), "auto_script", "lua_stack_is_nil", GAME_MEMBER(lua_stack_is_nil)},
+    {EXE_ROW(fn::script::lua_stack_is_table), "auto_script", "lua_stack_is_table", GAME_MEMBER(lua_stack_is_table)},
+    {EXE_ROW(fn::script::BSP_LuaStack_IsString), "auto_script", "LuaStack_IsString", GAME_MEMBER(LuaStack_IsString)},
+    {EXE_ROW(fn::script::BSP_LuaStack_ToFloat), "auto_script", "LuaStack_ToFloat", GAME_MEMBER(LuaStack_ToFloat)},
 };
 extern "C" const x32::Fn k3a_006B7EA0 = GAME_MEMBER(LuaMachine_Remove); extern "C" void k3_006B7EA0(x32::Cpu& c) { k3a_006B7EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B7EC0 = GAME_MEMBER(LuaStack_Type); extern "C" void k3_006B7EC0(x32::Cpu& c) { k3a_006B7EC0(c); }   // K3 direct target

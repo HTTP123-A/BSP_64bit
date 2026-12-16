@@ -27,7 +27,7 @@ public:
     Lock(const Lock&) = delete;
     Lock& operator=(const Lock&) = delete;
 private:
-    enum Import : u32 { kEnter = 0xCE2218, kLeave = 0xCE2210 };           // places in the import table of the game
+    enum Import : u32 { kEnter = ::game::exe::var::imports::enterCriticalSection, kLeave = ::game::exe::var::imports::leaveCriticalSection };           // places in the import table of the game
     s32& depth() { return *reinterpret_cast<s32*>(section_ + 0x18); }     // behind the CRITICAL_SECTION
     u8* section_;
 };

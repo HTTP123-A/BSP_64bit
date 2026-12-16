@@ -63,7 +63,7 @@ void MissionScoring_SyncProfileCounters() {
     sessionMessage.field_7C = 0x6e756f43;
     sessionMessage.field_84 = 0x5f415552;
     sessionMessage.field_80 = 0x5f726574;
-    at<s32>(&sessionMessage, 136) = 0x554244;
+    at<s32>(&sessionMessage, 136) = game::exe::fn::other::fn_554244;
     exe::NativeString_Assign(&string, kText_Counter_RUA_DBU);
     sessionMessage.field_188 = exe::Profile_GetNamedCounter(&g_E188A8->field_650, &string);
     string.destroy();
@@ -71,7 +71,7 @@ void MissionScoring_SyncProfileCounters() {
 }
 
 x32::Rep rows[] = {
-    {0x90FA40, "auto_mission", "MissionScoring_SyncProfileCounters", GAME_STDCALL(MissionScoring_SyncProfileCounters)},
+    {EXE_ROW(fn::mission::syncProfileCounters), "auto_mission", "MissionScoring_SyncProfileCounters", GAME_STDCALL(MissionScoring_SyncProfileCounters)},
 };
 const bool installed = install(rows);
 }  // namespace

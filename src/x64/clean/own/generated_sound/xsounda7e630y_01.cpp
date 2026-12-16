@@ -9,7 +9,7 @@ namespace {
 void SoundSample_ReadEventParameters(SoundSample* self) {
     auto* child_48 = g_F8BBD8->field_48.get();
     s32 value_64 = self->field_64;
-    if (value_64 == 0) value_64 = 0xf8bbec;
+    if (value_64 == 0) value_64 = game::exe::var::data::data_F8BBEC;
     Object_16 local{};
     if (callInterface<s32>(child_48, 18, {value_64, 4, &local.field_4}) == 43) {
         exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
@@ -43,7 +43,7 @@ void SoundSample_ReadEventParameters(SoundSample* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA828B0, "auto_sound", "SoundSample_ReadEventParameters", GAME_MEMBER(SoundSample_ReadEventParameters)},
+    {EXE_ROW(fn::sound::SoundSample_ReadEventParameters), "auto_sound", "SoundSample_ReadEventParameters", GAME_MEMBER(SoundSample_ReadEventParameters)},
 };
 const bool installed = install(rows);
 }  // namespace

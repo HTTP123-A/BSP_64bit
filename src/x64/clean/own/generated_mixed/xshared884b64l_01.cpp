@@ -31,20 +31,20 @@ at884B81:
     if (zero) goto at884B8F;
     if (esi == eax) goto at884B94;
 at884B8F:
-    enter(c, esp, 0xBF6713u, 0x884B94u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_884B64 + 0x30);  // LIBCRT_unmatched_00bf6713
 at884B94:
     if (edi == ebx) goto at884BCC;
     if (esi != 0) goto at884BA1;
-    enter(c, esp, 0xBF6713u, 0x884BA1u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_884B64 + 0x3D);  // LIBCRT_unmatched_00bf6713
 at884BA1:
     if (edi != memory<u32>(esi + 4)) goto at884BAB;
-    enter(c, esp, 0xBF6713u, 0x884BABu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_884B64 + 0x47);  // LIBCRT_unmatched_00bf6713
 at884BAB:
     fpu.push(memory<float>(edi + 0x24));
     edx = memory<u32>(esp + 0x10);
     ecx = esp + 0x14;
     memory<float>(edx) = float(fpu.pop());
-    enter(c, esp, 0x6EDA20u, 0x884BBDu);  // MissionLuaVariant_AdvancePair
+    enter(c, esp, game::exe::fn::script::BSP_MissionLuaVariant_AdvancePair, game::exe::fn::shared::fn_884B64 + 0x59);  // MissionLuaVariant_AdvancePair
     memory<u32>(esp + 0x10) += 4;
     edi = memory<u32>(esp + 0x18);
     esi = memory<u32>(esp + 0x14);
@@ -60,7 +60,7 @@ at884BCC:
 }
 
 x32::Rep rows[] = {
-    {0x884B64, "auto_mixed", "sub_884B64", enter_884B64},
+    {s32(game::exe::fn::shared::fn_884B64), "auto_mixed", "sub_884B64", enter_884B64},
 };
 const bool installed = install(rows);
 }  // namespace

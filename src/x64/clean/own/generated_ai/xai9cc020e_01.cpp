@@ -53,7 +53,7 @@ BotTaskStrafe* BotTaskStrafe_Construct(BotTaskStrafe* self, BotTask* botTask, s3
     auto* botTaskStrafe = advance(self, 1016);
     exe::BotTaskStrafe_ConstructApproachBlock(botTaskStrafe, botTask, arg2);
     auto* unit_3FC = self->unit_3FC.get();
-    self->field_0 = 0xd210e0;
+    self->field_0 = game::exe::var::rdata::rdata_D210E0;
     botTaskStrafe->field_0 = kTable_BotTaskStrafe____;
     self->field_4CC.profileWord00 = kTable_BotTaskStrafe_____;
     const bool isSquadronFlightLeader = exe::Unit_IsSquadronFlightLeader(unit_3FC);
@@ -67,7 +67,7 @@ BotTaskStrafe* BotTaskStrafe_Construct(BotTaskStrafe* self, BotTask* botTask, s3
 
 // 9CC3D0
 s32 BotTaskStrafe_CommandClass() {
-    return 0xe08f40;
+    return s32(game::exe::var::script::setTurnsValue);
 }
 
 // 9CC5F0
@@ -104,7 +104,7 @@ s32 BotTaskStrafe_IsCommandStillValid(BotTaskStrafe* self) {
     auto* child_404 = self->field_404.get();
     if (!child_404) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_404, 69);
-    if (result && (exe::WeaponDirector_CurrentCommand(result) == 0xe08f40 || exe::WeaponDirector_CurrentCommand(result) == 0xe08f78)) {
+    if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::script::setTurnsValue || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
         const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         s32 value_44C = self->field_44C;
         if (value_44C == 0) {
@@ -148,7 +148,7 @@ BotTaskStrafe* BotTask_MakeStrafe(BotTask* self, s32 extra) {
 
 // 9CD420
 BotApproachTakeoff* BotApproachTakeoff_Construct(BotApproachTakeoff* self, EntityPose* entityPose) {
-    auto* constructSpeedReference = exe::BotApproach_ConstructSpeedReference(self, entityPose, 0x461c3c00);
+    auto* constructSpeedReference = exe::BotApproach_ConstructSpeedReference(self, entityPose, s32(floatBits(9999.0f)));
     self->field_0 = kTable_Vt00D21148;
     self->field_34 = 0.0f;
     if (entityPose && entityPose->field_BF4 != 0) {
@@ -344,7 +344,7 @@ void PlaneBot_TaxiStep(TakeoffTask* self, u32) {
     const double value5 = !(math4.field_0 > 80.0) ? math4.field_0 : 80.0;
     math4.field_0 = float(value5);
     math4.field_0 = float(math4.field_0 * 3.1415927410125732 / 180.0);
-    const double interpolateClamped2 = exe::Math_InterpolateClamped(0x3d567750, 1.0f, math4.field_0, 0x3dcccccd, local.field_0);
+    const double interpolateClamped2 = exe::Math_InterpolateClamped(s32(floatBits(0.05235988f)), 1.0f, math4.field_0, s32(floatBits(0.1f)), local.field_0);
     auto* child_44 = self->field_4.get();
     auto* plane_48 = child_44->plane_4.get();
     const double value6 = float(interpolateClamped2 * interpolateClamped);
@@ -358,7 +358,7 @@ void PlaneBot_TaxiStep(TakeoffTask* self, u32) {
         local2.field_0 = float(value_08 * 0.5);
         const s32 value_09 = bitsOf(local2.field_0);
         local2.field_0 = float(0.5 * -value_08);
-        math.field_4 = exe::Math_InterpolateClamped(local2.field_0, -0x40733333, value_09, 0x3f8ccccd, local.field_4);
+        math.field_4 = exe::Math_InterpolateClamped(local2.field_0, -0x40733333, value_09, s32(floatBits(1.1f)), local.field_4);
         const double value_43 = math.field_4;
         math4.field_0 = float(0.10000000149011612);
         if (value_43 >= 0.0) {
@@ -466,18 +466,18 @@ void TakeoffStatePrepare_Step(TakeoffTask* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x9CC020, "auto_ai", "BotTaskStrafe_ConstructApproachBlock", GAME_MEMBER(BotTaskStrafe_ConstructApproachBlock)},
-    {0x9CC230, "auto_ai", "BotTaskStrafe_Construct", GAME_MEMBER(BotTaskStrafe_Construct)},
-    {0x9CC3D0, "auto_ai", "BotTaskStrafe_CommandClass", GAME_STDCALL(BotTaskStrafe_CommandClass)},
-    {0x9CC5F0, "auto_ai", "BotTaskStrafe_EnterEngaged", GAME_MEMBER(BotTaskStrafe_EnterEngaged)},
-    {0x9CC850, "auto_ai", "BotTaskStrafe_IsCommandStillValid", GAME_MEMBER(BotTaskStrafe_IsCommandStillValid)},
-    {0x9CC8D0, "auto_ai", "BotTaskStrafe_FollowWaitValue", GAME_MEMBER(BotTaskStrafe_FollowWaitValue)},
-    {0x9CD1F0, "auto_ai", "BotTaskStrafe_DestructBody", GAME_MEMBER(BotTaskStrafe_DestructBody)},
-    {0x9CD250, "auto_ai", "BotTaskStrafe_Describe", GAME_MEMBER(BotTaskStrafe_Describe)},
-    {0x9CD300, "auto_ai", "BotTask_MakeStrafe", GAME_REGISTERS(BotTask_MakeStrafe)},
-    {0x9CD420, "auto_ai", "BotApproachTakeoff_Construct", GAME_MEMBER(BotApproachTakeoff_Construct)},
-    {0x9CD540, "auto_ai", "PlaneBot_TaxiStep", GAME_MEMBER(PlaneBot_TaxiStep)},
-    {0x9CDE50, "auto_ai", "TakeoffStatePrepare_Step", GAME_MEMBER(TakeoffStatePrepare_Step)},
+    {EXE_ROW(fn::ai::BSP_BotTaskStrafe_ConstructApproachBlock), "auto_ai", "BotTaskStrafe_ConstructApproachBlock", GAME_MEMBER(BotTaskStrafe_ConstructApproachBlock)},
+    {EXE_ROW(fn::ai::BSP_BotTaskStrafe_Construct), "auto_ai", "BotTaskStrafe_Construct", GAME_MEMBER(BotTaskStrafe_Construct)},
+    {EXE_ROW(fn::ai::BotTaskStrafe_CommandClass), "auto_ai", "BotTaskStrafe_CommandClass", GAME_STDCALL(BotTaskStrafe_CommandClass)},
+    {EXE_ROW(fn::ai::BotTaskStrafe_EnterEngaged), "auto_ai", "BotTaskStrafe_EnterEngaged", GAME_MEMBER(BotTaskStrafe_EnterEngaged)},
+    {EXE_ROW(fn::ai::BotTaskStrafe_IsCommandStillValid), "auto_ai", "BotTaskStrafe_IsCommandStillValid", GAME_MEMBER(BotTaskStrafe_IsCommandStillValid)},
+    {EXE_ROW(fn::ai::BotTaskStrafe_FollowWaitValue), "auto_ai", "BotTaskStrafe_FollowWaitValue", GAME_MEMBER(BotTaskStrafe_FollowWaitValue)},
+    {EXE_ROW(fn::ai::BSP_BotTaskStrafe_DestructBody), "auto_ai", "BotTaskStrafe_DestructBody", GAME_MEMBER(BotTaskStrafe_DestructBody)},
+    {EXE_ROW(fn::ai::BotTaskStrafe_Describe), "auto_ai", "BotTaskStrafe_Describe", GAME_MEMBER(BotTaskStrafe_Describe)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeStrafe), "auto_ai", "BotTask_MakeStrafe", GAME_REGISTERS(BotTask_MakeStrafe)},
+    {EXE_ROW(fn::planes::BSP_BotApproachTakeoff_Construct), "auto_ai", "BotApproachTakeoff_Construct", GAME_MEMBER(BotApproachTakeoff_Construct)},
+    {EXE_ROW(fn::ai::PlaneBot_TaxiStep), "auto_ai", "PlaneBot_TaxiStep", GAME_MEMBER(PlaneBot_TaxiStep)},
+    {EXE_ROW(fn::ai::TakeoffStatePrepare_Step), "auto_ai", "TakeoffStatePrepare_Step", GAME_MEMBER(TakeoffStatePrepare_Step)},
 };
 extern "C" const x32::Fn k3a_009CC020 = GAME_MEMBER(BotTaskStrafe_ConstructApproachBlock); extern "C" void k3_009CC020(x32::Cpu& c) { k3a_009CC020(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009CC230 = GAME_MEMBER(BotTaskStrafe_Construct); extern "C" void k3_009CC230(x32::Cpu& c) { k3a_009CC230(c); }   // K3 direct target

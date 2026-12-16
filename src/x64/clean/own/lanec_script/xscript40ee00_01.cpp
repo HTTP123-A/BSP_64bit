@@ -1,6 +1,7 @@
 // xscript40ee00_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript40ee00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript40ee00 {
@@ -21,13 +22,13 @@ s32 function_4391A0(Object_24* self, s32 index) {
 
 // 59ADC0
 s32 Color_StaticWhite() {
-    if (g_E19528 & 1) return 0xe19518;
-    global<u32>(0xE19528) |= 1;
+    if (g_E19528 & 1) return s32(game::exe::var::data::data_E19518);
+    global<u32>(game::exe::var::data::data_E19528) |= 1;
     g_E19518 = 1.0f;
     g_E1951C = 1.0f;
     g_E19520 = 1.0f;
     g_E19524 = 1.0f;
-    return 0xe19518;
+    return s32(game::exe::var::data::data_E19518);
 }
 
 // 63BCD0
@@ -384,7 +385,7 @@ void RenderDiagnostics_SetCommandLabel(RenderDiagnostics* self, String* string) 
 void RenderDiagnostics_ResetCommandLabel() {
     if (g_F8D39C != 0) {
         String string{};
-        exe::NativeString_Assign(&string, 0xce9a38);
+        exe::NativeString_Assign(&string, s32(game::exe::var::rdata::passName));
         auto* characters = string.characters.get();
         const s32 length2 = string.length;
         String* string2 = pointer<String>(g_F8D39C + 1668);
@@ -432,29 +433,31 @@ void enter_40EE00(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_Vector4_SetCapac
 void enter_A6EEA0(Cpu& c) { enterPrivate(c, 2, [&] { return findindex(incoming<Object_1*>(c.edi), incomingArgument<s32>(c, 0), incomingArgument<Object_2*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x40EE00, "lanec_script", "DYN_Vector4_SetCapacity", enter_40EE00},
-    {0x4391A0, "lanec_script", "function_4391A0", GAME_MEMBER(function_4391A0)},
-    {0x59ADC0, "lanec_script", "Color_StaticWhite", GAME_STDCALL(Color_StaticWhite)},
-    {0x63BCD0, "lanec_script", "function_63BCD0", GAME_MEMBER(function_63BCD0)},
-    {0x6EC240, "lanec_script", "MCatapult_PoseLaunchingPlane", GAME_MEMBER(MCatapult_PoseLaunchingPlane)},
-    {0x7B91C0, "lanec_script", "WeaponController_HasOrdnanceOfKind", GAME_MEMBER(WeaponController_HasOrdnanceOfKind)},
-    {0x862CD0, "lanec_script", "GunneryTargetRecord_Update", GAME_MEMBER(GunneryTargetRecord_Update)},
-    {0xA4D422, "lanec_script", "function_A4D422", GAME_STDCALL(function_A4D422)},
-    {0xA4D560, "lanec_script", "XUserGetSigninInfo", GAME_STDCALL(XUserGetSigninInfo)},
-    {0xA4D596, "lanec_script", "XUserWriteAchievements", GAME_STDCALL(XUserWriteAchievements)},
-    {0xA4D5A2, "lanec_script", "XLiveUpdateSystem", GAME_STDCALL(XLiveUpdateSystem)},
-    {0xA4D5A8, "lanec_script", "XInviteGetAcceptedInfo", GAME_STDCALL(XInviteGetAcceptedInfo)},
-    {0xA4D5AE, "lanec_script", "XNotifyGetNext", GAME_STDCALL(XNotifyGetNext)},
-    {0xA4D5B4, "lanec_script", "XNotifyCreateListener", GAME_STDCALL(XNotifyCreateListener)},
-    {0xA4D5BA, "lanec_script", "XShowSigninUI", GAME_STDCALL(XShowSigninUI)},
-    {0xA4D5C0, "lanec_script", "XShowMessageBoxUI", GAME_STDCALL(XShowMessageBoxUI)},
-    {0xA6EEA0, "lanec_script", "findindex", enter_A6EEA0},
-    {0xA6EF60, "lanec_script", "luaH_next", GAME_REGISTERS(luaH_next)},
-    {0xB13030, "lanec_script", "RenderDiagnostics_SetCommandLabel", GAME_MEMBER(RenderDiagnostics_SetCommandLabel)},
-    {0xB13510, "lanec_script", "RenderDiagnostics_ResetCommandLabel", GAME_STDCALL(RenderDiagnostics_ResetCommandLabel)},
-    {0xB51B20, "lanec_script", "RenderBatch_GetCount", GAME_MEMBER(RenderBatch_GetCount)},
-    {0xBE5A50, "lanec_script", "FileStore_FindNativeName", GAME_MEMBER(FileStore_FindNativeName)},
+    {s32(game::exe::fn::other::DYN_Vector4_SetCapacity_0040EE00), "lanec_script", "DYN_Vector4_SetCapacity", enter_40EE00},
+    {EXE_ROW(fn::menu::fn_4391A0), "lanec_script", "function_4391A0", GAME_MEMBER(function_4391A0)},
+    {EXE_ROW(fn::other::BSP_Color_StaticWhite_0059adc0), "lanec_script", "Color_StaticWhite", GAME_STDCALL(Color_StaticWhite)},
+    {EXE_ROW(fn::AI::fn_63BCD0), "lanec_script", "function_63BCD0", GAME_MEMBER(function_63BCD0)},
+    {EXE_ROW(fn::script::MCatapult_PoseLaunchingPlane), "lanec_script", "MCatapult_PoseLaunchingPlane", GAME_MEMBER(MCatapult_PoseLaunchingPlane)},
+    {EXE_ROW(fn::armedPlane::hasOrdnance), "lanec_script", "WeaponController_HasOrdnanceOfKind", GAME_MEMBER(WeaponController_HasOrdnanceOfKind)},
+    {EXE_ROW(fn::weapons::BSP_GunneryTargetRecord_Update), "lanec_script", "GunneryTargetRecord_Update", GAME_MEMBER(GunneryTargetRecord_Update)},
+    {EXE_ROW(fn::network::fn_A4D422), "lanec_script", "function_A4D422", GAME_STDCALL(function_A4D422)},
+    {EXE_ROW(fn::other::XUserGetSigninInfo), "lanec_script", "XUserGetSigninInfo", GAME_STDCALL(XUserGetSigninInfo)},
+    {EXE_ROW(fn::other::XUserWriteAchievements), "lanec_script", "XUserWriteAchievements", GAME_STDCALL(XUserWriteAchievements)},
+    {EXE_ROW(fn::network::XLiveUpdateSystem), "lanec_script", "XLiveUpdateSystem", GAME_STDCALL(XLiveUpdateSystem)},
+    {EXE_ROW(fn::other::XInviteGetAcceptedInfo), "lanec_script", "XInviteGetAcceptedInfo", GAME_STDCALL(XInviteGetAcceptedInfo)},
+    {EXE_ROW(fn::other::XNotifyGetNext), "lanec_script", "XNotifyGetNext", GAME_STDCALL(XNotifyGetNext)},
+    {EXE_ROW(fn::other::XNotifyCreateListener), "lanec_script", "XNotifyCreateListener", GAME_STDCALL(XNotifyCreateListener)},
+    {EXE_ROW(fn::other::XShowSigninUI), "lanec_script", "XShowSigninUI", GAME_STDCALL(XShowSigninUI)},
+    {EXE_ROW(fn::other::XShowMessageBoxUI), "lanec_script", "XShowMessageBoxUI", GAME_STDCALL(XShowMessageBoxUI)},
+    {s32(game::exe::fn::other::findindex), "lanec_script", "findindex", enter_A6EEA0},
+    {EXE_ROW(fn::script::luaH_next), "lanec_script", "luaH_next", GAME_REGISTERS(luaH_next)},
+    {EXE_ROW(fn::renderDiagnostics::setCommandLabel), "lanec_script", "RenderDiagnostics_SetCommandLabel", GAME_MEMBER(RenderDiagnostics_SetCommandLabel)},
+    {EXE_ROW(fn::renderDiagnostics::resetCommandLabel), "lanec_script", "RenderDiagnostics_ResetCommandLabel", GAME_STDCALL(RenderDiagnostics_ResetCommandLabel)},
+    {EXE_ROW(fn::render::BSP_RenderBatch_GetCount), "lanec_script", "RenderBatch_GetCount", GAME_MEMBER(RenderBatch_GetCount)},
+    {EXE_ROW(fn::files::BSP_FileStore_FindNativeName), "lanec_script", "FileStore_FindNativeName", GAME_MEMBER(FileStore_FindNativeName)},
 };
+extern "C" const x32::Fn k3a_0063BCD0 = GAME_MEMBER(function_63BCD0); extern "C" void k3_0063BCD0(x32::Cpu& c) { k3a_0063BCD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE5A50 = GAME_MEMBER(FileStore_FindNativeName); extern "C" void k3_00BE5A50(x32::Cpu& c) { k3a_00BE5A50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

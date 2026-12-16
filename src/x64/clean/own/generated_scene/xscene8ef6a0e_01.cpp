@@ -97,7 +97,7 @@ s32 function_8F01E0(Object_6* self, s32 extra, s32 arg1, s32 arg2, s32 arg3) {
 // 8F02B0
 bool ScenePropertyDecl_IsEnumLetter(ScenePropertyDecl* self) {
     const s32 value_118 = self->field_118;
-    if (value_118 != 0) return exe::stricmp(value_118, 0xd162d4) == 0;
+    if (value_118 != 0) return exe::stricmp(value_118, s32(game::exe::var::rdata::rdata_D162D4)) == 0;
     return false;
 }
 
@@ -224,17 +224,17 @@ Object_10* SceneProperty_ReleaseValue(SceneProperty* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8EF6A0, "auto_scene", "HexDigit_Value", GAME_MEMBER(HexDigit_Value)},
-    {0x8EF730, "auto_scene", "ByteBuffer_Assign", GAME_MEMBER(ByteBuffer_Assign)},
-    {0x8EF780, "auto_scene", "ScenePropertyRecord_Type6ConstructRawStorage", GAME_MEMBER(ScenePropertyRecord_Type6ConstructRawStorage)},
-    {0x8EF7F0, "auto_scene", "SceneProperty_ArrayElementCount", GAME_MEMBER(SceneProperty_ArrayElementCount)},
-    {0x8F01E0, "auto_scene", "function_8F01E0", GAME_REGISTERS(function_8F01E0)},
-    {0x8F02B0, "auto_scene", "ScenePropertyDecl_IsEnumLetter", GAME_MEMBER(ScenePropertyDecl_IsEnumLetter)},
-    {0x8F03B0, "auto_scene", "SceneProperty_CopyArrayBlock", GAME_MEMBER(SceneProperty_CopyArrayBlock)},
-    {0x8F03F0, "auto_scene", "SceneProperty_ReleaseArrayBlock", GAME_MEMBER(SceneProperty_ReleaseArrayBlock)},
-    {0x8F0420, "auto_scene", "SceneProperty_SetReference", GAME_MEMBER(SceneProperty_SetReference)},
-    {0x8F0580, "auto_scene", "SceneProperty_AssignTwelveByteArray", GAME_MEMBER(SceneProperty_AssignTwelveByteArray)},
-    {0x8F0640, "auto_scene", "SceneProperty_ReleaseValue", GAME_MEMBER(SceneProperty_ReleaseValue)},
+    {EXE_ROW(fn::other::BSP_HexDigit_Value), "auto_scene", "HexDigit_Value", GAME_MEMBER(HexDigit_Value)},
+    {EXE_ROW(fn::scene::ByteBuffer_Assign), "auto_scene", "ByteBuffer_Assign", GAME_MEMBER(ByteBuffer_Assign)},
+    {EXE_ROW(fn::other::BSP_ScenePropertyRecord_Type6ConstructRawStorage), "auto_scene", "ScenePropertyRecord_Type6ConstructRawStorage", GAME_MEMBER(ScenePropertyRecord_Type6ConstructRawStorage)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ArrayElementCount), "auto_scene", "SceneProperty_ArrayElementCount", GAME_MEMBER(SceneProperty_ArrayElementCount)},
+    {EXE_ROW(fn::scene::fn_8F01E0), "auto_scene", "function_8F01E0", GAME_REGISTERS(function_8F01E0)},
+    {EXE_ROW(fn::scene::ScenePropertyDecl_IsEnumLetter), "auto_scene", "ScenePropertyDecl_IsEnumLetter", GAME_MEMBER(ScenePropertyDecl_IsEnumLetter)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_CopyArrayBlock), "auto_scene", "SceneProperty_CopyArrayBlock", GAME_MEMBER(SceneProperty_CopyArrayBlock)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ReleaseArrayBlock), "auto_scene", "SceneProperty_ReleaseArrayBlock", GAME_MEMBER(SceneProperty_ReleaseArrayBlock)},
+    {EXE_ROW(fn::scene::SceneProperty_SetReference), "auto_scene", "SceneProperty_SetReference", GAME_MEMBER(SceneProperty_SetReference)},
+    {EXE_ROW(fn::scene::SceneProperty_AssignTwelveByteArray), "auto_scene", "SceneProperty_AssignTwelveByteArray", GAME_MEMBER(SceneProperty_AssignTwelveByteArray)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_ReleaseValue), "auto_scene", "SceneProperty_ReleaseValue", GAME_MEMBER(SceneProperty_ReleaseValue)},
 };
 extern "C" const x32::Fn k3a_008F01E0 = GAME_REGISTERS(function_8F01E0); extern "C" void k3_008F01E0(x32::Cpu& c) { k3a_008F01E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F03B0 = GAME_MEMBER(SceneProperty_CopyArrayBlock); extern "C" void k3_008F03B0(x32::Cpu& c) { k3a_008F03B0(c); }   // K3 direct target

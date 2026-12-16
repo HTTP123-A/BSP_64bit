@@ -38,7 +38,7 @@ s32 DYN_ConvexMeshShape_SupportPointF32(ConvexMeshShape_Dyn* self, Vec3* to, Vec
 }
 
 x32::Rep rows[] = {
-    {0xC386E0, "auto_physics", "DYN_ConvexMeshShape_SupportPointF32", GAME_MEMBER(DYN_ConvexMeshShape_SupportPointF32)},
+    {EXE_ROW(fn::physics::DYN_ConvexMeshShape_SupportPointF32), "auto_physics", "DYN_ConvexMeshShape_SupportPointF32", GAME_MEMBER(DYN_ConvexMeshShape_SupportPointF32)},
 };
 const bool installed = install(rows);
 }  // namespace

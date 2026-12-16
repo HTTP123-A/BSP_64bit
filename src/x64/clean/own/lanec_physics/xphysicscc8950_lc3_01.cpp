@@ -17,8 +17,8 @@ s32 DynConvexShapePool_StaticInitialize() {
 }
 
 x32::Rep rows[] = {
-    {0xCC8950, "lanec_physics", "DynGeneralConvexIntersect_StaticInitialize", GAME_STDCALL(DynGeneralConvexIntersect_StaticInitialize)},
-    {0xCC89C0, "lanec_physics", "DynConvexShapePool_StaticInitialize", GAME_STDCALL(DynConvexShapePool_StaticInitialize)},
+    {EXE_ROW(fn::physics::DynGeneralConvexIntersect_StaticInitialize), "lanec_physics", "DynGeneralConvexIntersect_StaticInitialize", GAME_STDCALL(DynGeneralConvexIntersect_StaticInitialize)},
+    {EXE_ROW(fn::physics::DynConvexShapePool_StaticInitialize), "lanec_physics", "DynConvexShapePool_StaticInitialize", GAME_STDCALL(DynConvexShapePool_StaticInitialize)},
 };
 const bool installed = install(rows);
 }  // namespace

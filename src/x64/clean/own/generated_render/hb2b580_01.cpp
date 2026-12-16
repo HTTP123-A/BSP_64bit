@@ -177,7 +177,7 @@ void Renderer_DrawDebugSpriteRecords(Renderer* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB2B580, "auto_render", "Renderer_DrawDebugSpriteRecords", GAME_MEMBER(Renderer_DrawDebugSpriteRecords)},
+    {EXE_ROW(fn::render::drawSprites), "auto_render", "Renderer_DrawDebugSpriteRecords", GAME_MEMBER(Renderer_DrawDebugSpriteRecords)},
 };
 const bool installed = install(rows);
 }  // namespace

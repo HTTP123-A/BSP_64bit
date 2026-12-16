@@ -74,9 +74,9 @@ void MissionLua_CollectStackResults(MissionLua* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x886B50, "auto_script", "variant_set_map", GAME_MEMBER(variant_set_map)},
-    {0x886DA0, "auto_script", "variant_copy_construct", GAME_MEMBER(variant_copy_construct)},
-    {0x887220, "auto_script", "MissionLua_CollectStackResults", GAME_MEMBER(MissionLua_CollectStackResults)},
+    {EXE_ROW(fn::other::variant_set_map_00886b50), "auto_script", "variant_set_map", GAME_MEMBER(variant_set_map)},
+    {EXE_ROW(fn::other::variant_copy_construct_00886da0), "auto_script", "variant_copy_construct", GAME_MEMBER(variant_copy_construct)},
+    {EXE_ROW(fn::script::BSP_MissionLua_CollectStackResults), "auto_script", "MissionLua_CollectStackResults", GAME_MEMBER(MissionLua_CollectStackResults)},
 };
 extern "C" const x32::Fn k3a_00886B50 = GAME_MEMBER(variant_set_map); extern "C" void k3_00886B50(x32::Cpu& c) { k3a_00886B50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00886DA0 = GAME_MEMBER(variant_copy_construct); extern "C" void k3_00886DA0(x32::Cpu& c) { k3a_00886DA0(c); }   // K3 direct target

@@ -39,7 +39,7 @@ at783223:
 }
 
 x32::Rep rows[] = {
-    {0x7831E0, "auto_network", "SessionTargetHistory_AppendSigned", enter_7831E0},
+    {s32(game::exe::fn::ai::BSP_SessionTargetHistory_AppendSigned), "auto_network", "SessionTargetHistory_AppendSigned", enter_7831E0},
 };
 const bool installed = install(rows);
 }  // namespace

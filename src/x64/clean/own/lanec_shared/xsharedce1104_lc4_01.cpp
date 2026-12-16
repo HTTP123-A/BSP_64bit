@@ -21,7 +21,7 @@ at98DAF0:
     if (edi == 0) goto at98DB39;
     wordC = 0;
     ecx = entry - 4;
-    enter(c, entry - 0xC, 0xBF5993u, 0x98DB03u);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_BF5993, game::exe::fn::render::fn_98DAF0 + 0x13);
     eax = memory<u32>(edi + 4);
     { const u32 result = u32(eax); carry = false; zero = result == 0; }
     if (carry || zero) goto at98DB15;
@@ -36,13 +36,13 @@ at98DB15:
     esi = ~esi;
     ecx = entry - 4;
     esi &= edi;
-    enter(c, entry - 0xC, 0xBF59B4u, 0x98DB2Au);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_BF59B4, game::exe::fn::render::fn_98DAF0 + 0x3A);
     if (esi == 0) goto at98DB38;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax);
     word10 = 1;
     ecx = esi;
-    enter(c, entry - 0x10, edx, 0x98DB38u);
+    enter(c, entry - 0x10, edx, game::exe::fn::render::fn_98DAF0 + 0x48);
 at98DB38:
     esi = wordC;
 at98DB39:
@@ -50,12 +50,12 @@ at98DB39:
     ecx = word4;
     c.esp = entry + 4; return;
 atCE1104:
-    ecx = 0x109DCCCu;
+    ecx = game::exe::var::data::data_109DCCC;
     goto at98DAF0;
 }
 
 x32::Rep rows[] = {
-    {0xCE1104, "lanec_shared", "sub_CE1104", enter_CE1104},
+    {s32(game::exe::fn::shared::fn_CE1104), "lanec_shared", "sub_CE1104", enter_CE1104},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -13,7 +13,7 @@ DYN* DYN_ConvexHull_Construct(DYN* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xC5DF30, "lanec_ships", "DYN_ConvexHull_Construct", GAME_MEMBER(DYN_ConvexHull_Construct)},
+    {EXE_ROW(fn::ships::DYN_ConvexHull_Construct_00C5DF30), "lanec_ships", "DYN_ConvexHull_Construct", GAME_MEMBER(DYN_ConvexHull_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

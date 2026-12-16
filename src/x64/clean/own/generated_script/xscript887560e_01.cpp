@@ -15,7 +15,7 @@ MissionLuaDeferredCall* MissionLuaDeferredCall_CopyArguments(MissionLuaDeferredC
 }
 
 x32::Rep rows[] = {
-    {0x887560, "auto_script", "MissionLuaDeferredCall_CopyArguments", GAME_MEMBER(MissionLuaDeferredCall_CopyArguments)},
+    {EXE_ROW(fn::script::BSP_MissionLuaDeferredCall_CopyArguments), "auto_script", "MissionLuaDeferredCall_CopyArguments", GAME_MEMBER(MissionLuaDeferredCall_CopyArguments)},
 };
 extern "C" const x32::Fn k3a_00887560 = GAME_MEMBER(MissionLuaDeferredCall_CopyArguments); extern "C" void k3_00887560(x32::Cpu& c) { k3a_00887560(c); }   // K3 direct target
 const bool installed = install(rows);

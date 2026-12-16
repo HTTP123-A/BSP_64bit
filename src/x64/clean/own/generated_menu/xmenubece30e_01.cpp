@@ -228,7 +228,7 @@ void TextScanner_SkipWhitespace(TextScanner* self) {
                 if (p3 == 10) ++self->line;
             }
         }
-        const s32 strchr = exe::strchr(0xd15f34, s8(*p));
+        const s32 strchr = exe::strchr(s32(game::exe::var::rdata::rdata_D15F34), s8(*p));
         if (strchr != 0) break;
         self->field_802 = *p;
         self->field_804 = u8(strchr);
@@ -292,32 +292,32 @@ void ErrorContextList_DestroyForUnwind(ErrorContextList* self) {
 
 // CD71F0
 s32 GuiTextPool_InitializeGlobal() {
-    exe::GuiTextPool_Construct(0xF8BDF0u);
+    exe::GuiTextPool_Construct(game::exe::var::menu::textPool);
     return exe::function_BF6FF5(kFunction_GuiTextPool_DestroyGlobal);
 }
 
 // CD9410
 s32 LocaleNodePool_DestroyAtExit() {
-    return exe::LocaleNodePool_Destroy(0xE1768Cu);
+    return exe::LocaleNodePool_Destroy(game::exe::var::data::data_E1768C);
 }
 
 // CE0A40
 s32 GuiButtonRegistry_DestroyGlobal() {
-    return exe::STL_ButtonList_Destroy(0xF8BD38u);
+    return exe::STL_ButtonList_Destroy(game::exe::var::menu::constructButtonValue);
 }
 
 x32::Rep rows[] = {
-    {0xBECE30, "auto_menu", "Win32Platform_ScalarDelete", GAME_MEMBER(Win32Platform_ScalarDelete)},
-    {0xBECE90, "auto_menu", "Platform_PopTextEvent", GAME_MEMBER(Platform_PopTextEvent)},
-    {0xBED370, "auto_menu", "TextQueue_Append", GAME_MEMBER(TextQueue_Append)},
-    {0xBEE140, "auto_menu", "Vector4_ScaleByScalarRef", GAME_REGISTERS(Vector4_ScaleByScalarRef)},
-    {0xBEE8E0, "auto_menu", "TextScanner_PeekToken", GAME_MEMBER(TextScanner_PeekToken)},
-    {0xBEEDB0, "auto_menu", "TextScanner_SkipWhitespace", GAME_MEMBER(TextScanner_SkipWhitespace)},
-    {0xBEF020, "auto_menu", "TextScanner_ReadString", GAME_MEMBER(TextScanner_ReadString)},
-    {0xBF20B0, "auto_menu", "ErrorContextList_DestroyForUnwind", GAME_MEMBER(ErrorContextList_DestroyForUnwind)},
-    {0xCD71F0, "auto_menu", "GuiTextPool_InitializeGlobal", GAME_STDCALL(GuiTextPool_InitializeGlobal)},
-    {0xCD9410, "auto_menu", "LocaleNodePool_DestroyAtExit", GAME_STDCALL(LocaleNodePool_DestroyAtExit)},
-    {0xCE0A40, "auto_menu", "GuiButtonRegistry_DestroyGlobal", GAME_STDCALL(GuiButtonRegistry_DestroyGlobal)},
+    {EXE_ROW(fn::menu::Win32Platform_ScalarDelete), "auto_menu", "Win32Platform_ScalarDelete", GAME_MEMBER(Win32Platform_ScalarDelete)},
+    {EXE_ROW(fn::menu::Platform_PopTextEvent), "auto_menu", "Platform_PopTextEvent", GAME_MEMBER(Platform_PopTextEvent)},
+    {EXE_ROW(fn::hud::BSP_TextQueue_Append), "auto_menu", "TextQueue_Append", GAME_MEMBER(TextQueue_Append)},
+    {EXE_ROW(fn::menu::Vector4_ScaleByScalarRef), "auto_menu", "Vector4_ScaleByScalarRef", GAME_REGISTERS(Vector4_ScaleByScalarRef)},
+    {EXE_ROW(fn::mission::peekWord), "auto_menu", "TextScanner_PeekToken", GAME_MEMBER(TextScanner_PeekToken)},
+    {EXE_ROW(fn::hud::BSP_TextScanner_SkipWhitespace), "auto_menu", "TextScanner_SkipWhitespace", GAME_MEMBER(TextScanner_SkipWhitespace)},
+    {EXE_ROW(fn::mission::scanText), "auto_menu", "TextScanner_ReadString", GAME_MEMBER(TextScanner_ReadString)},
+    {EXE_ROW(fn::menu::ErrorContextList_DestroyForUnwind), "auto_menu", "ErrorContextList_DestroyForUnwind", GAME_MEMBER(ErrorContextList_DestroyForUnwind)},
+    {EXE_ROW(fn::menu::GuiTextPool_InitializeGlobal), "auto_menu", "GuiTextPool_InitializeGlobal", GAME_STDCALL(GuiTextPool_InitializeGlobal)},
+    {EXE_ROW(fn::menu::LocaleNodePool_DestroyAtExit), "auto_menu", "LocaleNodePool_DestroyAtExit", GAME_STDCALL(LocaleNodePool_DestroyAtExit)},
+    {EXE_ROW(fn::guiButtonRegistry::destroyGlobal), "auto_menu", "GuiButtonRegistry_DestroyGlobal", GAME_STDCALL(GuiButtonRegistry_DestroyGlobal)},
 };
 extern "C" const x32::Fn k3a_00BED370 = GAME_MEMBER(TextQueue_Append); extern "C" void k3_00BED370(x32::Cpu& c) { k3a_00BED370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEE8E0 = GAME_MEMBER(TextScanner_PeekToken); extern "C" void k3_00BEE8E0(x32::Cpu& c) { k3a_00BEE8E0(c); }   // K3 direct target

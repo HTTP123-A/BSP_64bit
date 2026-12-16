@@ -19,7 +19,7 @@ void BotTaskSplitS_RollStep(BotTaskSplitS* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9B94E0, "auto_ai", "BotTaskSplitS_RollStep", GAME_MEMBER(BotTaskSplitS_RollStep)},
+    {EXE_ROW(fn::ai::BSP_BotTaskSplitS_RollStep), "auto_ai", "BotTaskSplitS_RollStep", GAME_MEMBER(BotTaskSplitS_RollStep)},
 };
 extern "C" const x32::Fn k3a_009B94E0 = GAME_MEMBER(BotTaskSplitS_RollStep); extern "C" void k3_009B94E0(x32::Cpu& c) { k3a_009B94E0(c); }   // K3 direct target
 const bool installed = install(rows);

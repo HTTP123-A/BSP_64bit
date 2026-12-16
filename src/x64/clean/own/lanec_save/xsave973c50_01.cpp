@@ -19,10 +19,10 @@ void enter_973C80(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x96F270u, 0x973C88u);  // EntityWarning_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_EntityWarning_Destruct, game::exe::fn::shared::fn_973C80 + 0x8);  // EntityWarning_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at973C98;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x973C95u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_973C80 + 0x15);  // _free
 at973C98:
     eax = esi;
     esi = word4;
@@ -43,10 +43,10 @@ void enter_973D10(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x96F270u, 0x973D18u);  // EntityWarning_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_EntityWarning_Destruct, game::exe::fn::shared::fn_973D10 + 0x8);  // EntityWarning_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at973D28;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x973D25u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_973D10 + 0x15);  // _free
 at973D28:
     eax = esi;
     esi = word4;
@@ -72,10 +72,10 @@ void enter_973DF0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x96F270u, 0x973DF8u);  // EntityWarning_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_EntityWarning_Destruct, game::exe::fn::shared::fn_973DF0 + 0x8);  // EntityWarning_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at973E08;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x973E05u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_973DF0 + 0x15);  // _free
 at973E08:
     eax = esi;
     esi = word4;
@@ -96,10 +96,10 @@ void enter_973E70(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x96F270u, 0x973E78u);  // EntityWarning_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_EntityWarning_Destruct, game::exe::fn::shared::fn_973E70 + 0x8);  // EntityWarning_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at973E88;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x973E85u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_973E70 + 0x15);  // _free
 at973E88:
     eax = esi;
     esi = word4;
@@ -125,10 +125,10 @@ void enter_973F00(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x96F270u, 0x973F08u);  // EntityWarning_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_EntityWarning_Destruct, game::exe::fn::shared::fn_973F00 + 0x8);  // EntityWarning_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at973F18;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x973F15u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_973F00 + 0x15);  // _free
 at973F18:
     eax = esi;
     esi = word4;
@@ -192,14 +192,14 @@ void enter_97A3F0(Cpu& c) {
     push(c, eax);
     ecx = esi;
     memory<u8>(esp + 0x34) = u8(u8(ebx));
-    enter(c, esp, 0x971840u, 0x97A3FFu);
+    enter(c, esp, game::exe::fn::other::fn_971840, game::exe::fn::shared::fn_97A3F0 + 0xF);
     eax = memory<u32>(esi + 4);
     push(c, eax);
-    enter(c, esp, 0xBF65ACu, 0x97A408u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_97A3F0 + 0x18);  // _free
     esp += 4;
     memory<u32>(esi + 4) = ebx;
     memory<u32>(esi + 8) = ebx;
-    memory<u32>(edi) = 0xD1AF88u;
+    memory<u32>(edi) = game::exe::var::rdata::subscriptionVtable;
     eax = memory<u32>(edi + 8);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x20) = 0xFFFFFFFFu;
@@ -209,9 +209,9 @@ void enter_97A3F0(Cpu& c) {
     edi += 1;
     push(c, edi);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x97A435u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::shared::fn_97A3F0 + 0x45);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x97A43Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::shared::fn_97A3F0 + 0x4C);  // SizedStoragePool_ReturnBlock
 at97A43C:
     ecx = memory<u32>(esp + 0x18);
     edi = pop(c);
@@ -292,31 +292,31 @@ bool StdCodecvt_AlwaysNoConv() {
 }
 
 x32::Rep rows[] = {
-    {0x973C50, "lanec_save", "function_973C50", GAME_STDCALL(function_973C50)},
-    {0x973C80, "lanec_save", "sub_973C80", enter_973C80},
-    {0x973CD0, "lanec_save", "function_973CD0", GAME_STDCALL(function_973CD0)},
-    {0x973D10, "lanec_save", "sub_973D10", enter_973D10},
-    {0x973D50, "lanec_save", "function_973D50", GAME_STDCALL(function_973D50)},
-    {0x973DC0, "lanec_save", "function_973DC0", GAME_STDCALL(function_973DC0)},
-    {0x973DF0, "lanec_save", "sub_973DF0", enter_973DF0},
-    {0x973E40, "lanec_save", "function_973E40", GAME_STDCALL(function_973E40)},
-    {0x973E70, "lanec_save", "sub_973E70", enter_973E70},
-    {0x973EC0, "lanec_save", "function_973EC0", GAME_STDCALL(function_973EC0)},
-    {0x973ED0, "lanec_save", "ConfirmWarning_IsDuplicateOf", GAME_STDCALL(ConfirmWarning_IsDuplicateOf)},
-    {0x973F00, "lanec_save", "sub_973F00", enter_973F00},
-    {0x975710, "lanec_save", "function_975710", GAME_STDCALL(function_975710)},
-    {0x975770, "lanec_save", "function_975770", GAME_STDCALL(function_975770)},
-    {0x9758A0, "lanec_save", "function_9758A0", GAME_STDCALL(function_9758A0)},
-    {0x975A80, "lanec_save", "function_975A80", GAME_STDCALL(function_975A80)},
-    {0x976280, "lanec_save", "function_976280", GAME_STDCALL(function_976280)},
-    {0x976290, "lanec_save", "StringListWarning_IsDuplicateOf", GAME_STDCALL(StringListWarning_IsDuplicateOf)},
-    {0x978D00, "lanec_save", "function_978D00", GAME_MEMBER(function_978D00)},
-    {0x97A3F0, "lanec_save", "sub_97A3F0", enter_97A3F0},
-    {0x97AFA0, "lanec_save", "AmmoTypeSubscription_Destruct", GAME_MEMBER(AmmoTypeSubscription_Destruct)},
-    {0x97FE70, "lanec_save", "WarningType9_Activate", GAME_MEMBER(WarningType9_Activate)},
-    {0x98BF70, "lanec_save", "function_98BF70", GAME_CDECL(function_98BF70)},
-    {0x98D610, "lanec_save", "function_98D610", GAME_MEMBER(function_98D610)},
-    {0x98DBE0, "lanec_save", "StdCodecvt_AlwaysNoConv", GAME_STDCALL(StdCodecvt_AlwaysNoConv)},
+    {EXE_ROW(fn::save::function_973C50), "lanec_save", "function_973C50", GAME_STDCALL(function_973C50)},
+    {s32(game::exe::fn::shared::fn_973C80), "lanec_save", "sub_973C80", enter_973C80},
+    {EXE_ROW(fn::save::function_973CD0), "lanec_save", "function_973CD0", GAME_STDCALL(function_973CD0)},
+    {s32(game::exe::fn::shared::fn_973D10), "lanec_save", "sub_973D10", enter_973D10},
+    {EXE_ROW(fn::save::function_973D50), "lanec_save", "function_973D50", GAME_STDCALL(function_973D50)},
+    {EXE_ROW(fn::save::function_973DC0), "lanec_save", "function_973DC0", GAME_STDCALL(function_973DC0)},
+    {s32(game::exe::fn::shared::fn_973DF0), "lanec_save", "sub_973DF0", enter_973DF0},
+    {EXE_ROW(fn::save::function_973E40), "lanec_save", "function_973E40", GAME_STDCALL(function_973E40)},
+    {s32(game::exe::fn::shared::fn_973E70), "lanec_save", "sub_973E70", enter_973E70},
+    {EXE_ROW(fn::save::function_973EC0), "lanec_save", "function_973EC0", GAME_STDCALL(function_973EC0)},
+    {EXE_ROW(fn::save::ConfirmWarning_IsDuplicateOf), "lanec_save", "ConfirmWarning_IsDuplicateOf", GAME_STDCALL(ConfirmWarning_IsDuplicateOf)},
+    {s32(game::exe::fn::shared::fn_973F00), "lanec_save", "sub_973F00", enter_973F00},
+    {EXE_ROW(fn::save::function_975710), "lanec_save", "function_975710", GAME_STDCALL(function_975710)},
+    {EXE_ROW(fn::save::function_975770), "lanec_save", "function_975770", GAME_STDCALL(function_975770)},
+    {EXE_ROW(fn::save::function_9758A0), "lanec_save", "function_9758A0", GAME_STDCALL(function_9758A0)},
+    {EXE_ROW(fn::save::function_975A80), "lanec_save", "function_975A80", GAME_STDCALL(function_975A80)},
+    {EXE_ROW(fn::save::function_976280), "lanec_save", "function_976280", GAME_STDCALL(function_976280)},
+    {EXE_ROW(fn::save::StringListWarning_IsDuplicateOf), "lanec_save", "StringListWarning_IsDuplicateOf", GAME_STDCALL(StringListWarning_IsDuplicateOf)},
+    {EXE_ROW(fn::shared::fn_978D00), "lanec_save", "function_978D00", GAME_MEMBER(function_978D00)},
+    {s32(game::exe::fn::shared::fn_97A3F0), "lanec_save", "sub_97A3F0", enter_97A3F0},
+    {EXE_ROW(fn::save::AmmoTypeSubscription_Destruct), "lanec_save", "AmmoTypeSubscription_Destruct", GAME_MEMBER(AmmoTypeSubscription_Destruct)},
+    {EXE_ROW(fn::save::WarningType9_Activate), "lanec_save", "WarningType9_Activate", GAME_MEMBER(WarningType9_Activate)},
+    {EXE_ROW(fn::save::function_98BF70), "lanec_save", "function_98BF70", GAME_CDECL(function_98BF70)},
+    {EXE_ROW(fn::save::function_98D610), "lanec_save", "function_98D610", GAME_MEMBER(function_98D610)},
+    {EXE_ROW(fn::save::StdCodecvt_AlwaysNoConv), "lanec_save", "StdCodecvt_AlwaysNoConv", GAME_STDCALL(StdCodecvt_AlwaysNoConv)},
 };
 const bool installed = install(rows);
 }  // namespace

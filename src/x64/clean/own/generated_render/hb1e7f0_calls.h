@@ -5,6 +5,6 @@
 namespace game::hb1e7f0 {
 
 namespace exe {
-inline void RenderQueueRows_Reserve(Word self, Word a1) { callVia<u32>(k3_00B1DB30, 0xB1DB30, self, {a1}); }
+inline void RenderQueueRows_Reserve(Word self, Word a1) { callVia<u32>(k3_00B1DB30, game::exe::fn::render::BSP_RenderQueueRows_Reserve, self, {a1}); }
 }
 }

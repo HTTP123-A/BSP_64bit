@@ -5,11 +5,11 @@
 namespace game::h9ae9d0 {
 
 namespace exe {
-inline s32 BotTask_UpdateCruiseProfileBase(Word self) { return call<s32>(0x99B660, self); }
-inline s32 BotTask_AbandonIfStale(Word self) { return callVia<s32>(k3_0099B740, 0x99B740, self); }
-inline s32 BotApproachDropKamikaze_Update(Word self, Word a1) { return call<s32>(0x9ADE00, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline Object_4* GameTuning_GetSingleton(Word self) { return call<Object_4*>(0x42E740, self); }
-inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, 0x7B8AD0, self); }
+inline s32 BotTask_UpdateCruiseProfileBase(Word self) { return callVia<s32>(k3_0099B660, game::exe::fn::ai::BSP_BotTask_UpdateCruiseProfileBase, self); }
+inline s32 BotTask_AbandonIfStale(Word self) { return callVia<s32>(k3_0099B740, game::exe::fn::ai::BSP_BotTask_AbandonIfStale, self); }
+inline s32 BotApproachDropKamikaze_Update(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotApproachDropKamikaze_Update, self, {a1}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline Object_4* GameTuning_GetSingleton(Word self) { return call<Object_4*>(game::exe::fn::settings::tuning, self); }
+inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
 }
 }

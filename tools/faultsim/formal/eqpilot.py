@@ -21,16 +21,20 @@ class PE:
         for a, sz, ro, rs in s.sec:
             if a <= va < a + sz: off = va - a; return s.b[ro + off: ro + min(off + n, rs)]
         return b''
+SEGS = []; GREF = {}
 class ELF:
     def __init__(s, p):
         b = open(p, 'rb').read(); s.b = b; ph, phn = struct.unpack_from('<Q', b, 0x20)[0], struct.unpack_from('<H', b, 0x38)[0]; s.seg = []
         for i in range(phn):
             t, fl, off, va, pa, fs, ms = struct.unpack_from('<IIQQQQQ', b, ph + 56 * i)
             if t == 1: s.seg.append((va, fs, off))
+            if t == 1: SEGS.append((va, ms, fs, off, bool(fl & 2), b))   # every loaded segment of the judge, for C++ reads of host statics (load())
         s.sym = {}; s.addr = {}
         for l in subprocess.run(['nm', '-C', p], capture_output=True, text=True, errors='replace').stdout.splitlines():
             m = re.match(r'([0-9a-f]+) [tTwW] (.*)', l)
             if m: a = int(m[1], 16); s.sym.setdefault(m[2], a); s.addr.setdefault(a, m[2])
+            d_ = re.match(r'([0-9a-f]+) [bBdDuV] .*\bg_([0-9A-F]{6,8})$', l)
+            if d_: GREF[int(d_[1], 16)] = int(d_[2], 16)          # `inline T& g_ADDR = global<T>(ADDR)`: the reference holds the guest address (identity mapped)
         s.sorted = sorted(s.addr)
     def read(s, va, n):
         for a, sz, off in s.seg:
@@ -75,7 +79,19 @@ def is_host(a):
     s = str(a); return 'HOSTSP' in s or 'CPU' in s
 def load(st, a, n):
     a = z3.simplify(z3.ZeroExt(64 - a.size(), a) if a.size() < 64 else a); h = is_host(a); m = st.host if h else st.mem
-    if not h and st.mode == 64: st.rd.append(a)
+    if not h and st.mode == 64:
+        st.rd.append(a)
+        # 16.12: the judge is linked at 0x70000000 (< 4 GB): a C++ read inside one of its segments is a HOST static, not guest memory. Read-only segment:
+        # its bytes (constants); writable (.data/.bss, e.g. `inline T& g = global<T>(addr)` set at start): the value is unknown here -> UNKNOWN, never DIFF.
+        c_ = z3.simplify(a)
+        if z3.is_bv_value(c_):
+            for va_, ms_, fs_, off_, w_, b_ in SEGS:
+                if va_ <= c_.as_long() < va_ + ms_:
+                    if w_ and n == 64 and c_.as_long() in GREF: return BV(GREF[c_.as_long()], 64)
+                    if w_: raise Unsupported('C++ reads a host static at %X' % c_.as_long())
+                    o_ = c_.as_long() - va_; raw = b_[off_ + o_: off_ + o_ + n // 8] if o_ + n // 8 <= fs_ else b''
+                    if len(raw) == n // 8: return BV(int.from_bytes(raw, 'little'), n)
+                    raise Unsupported('C++ reads past the file part of a segment')
     b = [m[a + i] for i in reversed(range(n // 8))]
     return z3.simplify(z3.Concat(*b) if len(b) > 1 else b[0])
 def store(st, a, v):
@@ -302,6 +318,7 @@ def prove(pe, elf, va, sym, timeout):
     if not goals: return ('PROVEN-BOUNDED' if cutE or cutC else 'PROVEN'), 'no effect on either side (void, nothing written)', time.time() - t0
     # inputs: the guest stack lies below 4 GB and above 64 KB, and is aligned (as the game's)
     s.add(z3.UGT(R['esp'], 0x20000), z3.ULT(R['esp'], 0xFFF00000), R['esp'] & 3 == 0)
+    s.add(z3.Or(z3.ULE(R['esp'] + 0x40, 0x400000), z3.UGE(R['esp'], 0x1270000 + 0x10000)))   # 16.12: the stack frame is not inside the exe image (00B8E620 gave a false DIFF with ESP0 = the global it reads)
     # and the objects the function writes do not overlap its own arguments and frame (ESP0-64K .. ESP0+64): no buffer lies on its own call
     top = z3.ZeroExt(32, R['esp']) + 0x40
     for st in C:                  # our C++ reads and writes guest memory only through objects (arguments come from the Cpu record): no object lies on the call's own frame or arguments
@@ -309,8 +326,15 @@ def prove(pe, elf, va, sym, timeout):
             d = z3.simplify(a - z3.ZeroExt(32, R['esp']))
             if a in st.rd and z3.is_bv_value(d) and 4 <= d.as_long() < 0x40 and d.as_long() % 4 == 0 and not any(z3.eq(a, w) for w in st.wr): continue   # the adapter reads an argument slot
             s.add(z3.Implies(z3.And(*st.cond) if st.cond else z3.BoolVal(True), z3.Or(z3.ULT(a, lo), z3.UGE(a, top))))
-    if cutE or cutC:              # bounded: only inputs for which both sides end within TURNS turns of every loop
-        for S_ in (E, C): s.add(z3.Or(*[z3.And(*st.cond) if st.cond else z3.BoolVal(True) for st in S_]))
+    if cutE or cutC:              # bounded: only inputs for which THE EXE ends within TURNS turns of every loop
+        # 16.12: it was "both sides end" - that dropped every input where only our C++ runs longer, so a fill of bytes was "PROVEN-BOUNDED" equal to a copy of
+        # 20-byte elements (0041C630 ~ 006BBF80 in the mutation self test: only first == last was left). Now: where the exe ends, our C++ must end too.
+        done_ = lambda S_: z3.Or(*[z3.And(*st.cond) if st.cond else z3.BoolVal(True) for st in S_])
+        s.add(done_(E))
+        if cutC:
+            s.push(); s.add(z3.Not(done_(C))); r0 = s.check(); s.pop()
+            if r0 != z3.unsat: return 'UNKNOWN', 'bounded: inputs the exe ends within %d turns, our C++ not' % TURNS, time.time() - t0
+        s.add(done_(C))
     if s.check() != z3.sat: return 'UNKNOWN', 'the assumptions leave no input (vacuous)', time.time() - t0      # checked after ALL assumptions (bounds too)
     s.add(z3.Or(*goals))
     r = s.check()
@@ -326,7 +350,7 @@ def prove(pe, elf, va, sym, timeout):
     return 'UNKNOWN', 'solver: ' + str(s.reason_unknown()), time.time() - t0
 
 def main(a):
-    judge, exe, rows = a[:3]; N = int(a[3]) if len(a) > 3 and a[3].isdigit() else 20; only_list = '--list' in a
+    judge, exe, rows = a[:3]; N = int(a[3]) if len(a) > 3 and a[3].isdigit() else (10 ** 9 if len(a) > 3 and a[3] == 'all' else 20); only_list = '--list' in a
     pe = PE(exe); elf = ELF(judge); adapt = {}
     for nm in elf.sym:
         m = re.search(r'::adapt<\(x32::Conv\)\d, &game::(\w+)::\(anonymous namespace\)::(\w+)>', nm)
@@ -343,6 +367,7 @@ def main(a):
     if only_list: [print('%08X %s' % (v, n)) for v, n, _ in cand]; return
     import random; random.Random(int(os.environ.get('SEED', '1'))).shuffle(cand)
     T = time.time(); res = {}; pick = cand[:N]
+    if os.environ.get('EQ_SHARD'): i_, n_ = map(int, os.environ['EQ_SHARD'].split('/')); pick = pick[i_::n_]          # EQ_SHARD=i/n: every n-th row from i (all leaf rows over several processes / hosts)
     if os.environ.get('EQ_MUTATE'):            # self test: the exe of one row against the C++ of the next one; a sound prover says DIFF (or UNKNOWN), never PROVEN
         pick = [(pick[i][0], pick[i][1] + '~' + pick[(i + 1) % len(pick)][1], pick[(i + 1) % len(pick)][2]) for i in range(len(pick))]
     for va, name, sym in pick:

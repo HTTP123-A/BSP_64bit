@@ -28,7 +28,7 @@ void Session_SetPlayerSurrender(Session* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x770750, "auto_network", "Session_SetPlayerSurrender", GAME_MEMBER(Session_SetPlayerSurrender)},
+    {EXE_ROW(fn::render::BSP_Session_SetPlayerSurrender), "auto_network", "Session_SetPlayerSurrender", GAME_MEMBER(Session_SetPlayerSurrender)},
 };
 extern "C" const x32::Fn k3a_00770750 = GAME_MEMBER(Session_SetPlayerSurrender); extern "C" void k3_00770750(x32::Cpu& c) { k3a_00770750(c); }   // K3 direct target
 const bool installed = install(rows);

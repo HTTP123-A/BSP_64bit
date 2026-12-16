@@ -618,18 +618,18 @@ void RenderServiceTextureHelper_ReleaseAuxiliaries(RenderServiceTextureHelper* s
 }
 
 x32::Rep rows[] = {
-    {0xB4E140, "auto_render", "RenderTextureSurfaceOwner_Destroy_D61EB8", GAME_MEMBER(RenderTextureSurfaceOwner_Destroy_D61EB8)},
-    {0xB4ECC0, "auto_render", "function_B4ECC0", GAME_MEMBER(function_B4ECC0)},
-    {0xB4F0C0, "auto_render", "DistortionOwner_Construct_D61F1C", GAME_MEMBER(DistortionOwner_Construct_D61F1C)},
-    {0xB4F150, "auto_render", "DistortionOwner_Destroy_D61F1C", GAME_MEMBER(DistortionOwner_Destroy_D61F1C)},
-    {0xB4F560, "auto_render", "DistortionOwner_Initialize_D61F1C", GAME_MEMBER(DistortionOwner_Initialize_D61F1C)},
-    {0xB50010, "auto_render", "function_B50010", GAME_MEMBER(function_B50010)},
-    {0xB50D40, "auto_render", "LuminanceOwner_Construct_D61FE0", GAME_MEMBER(LuminanceOwner_Construct_D61FE0)},
-    {0xB50DD0, "auto_render", "LuminanceOwner_Destroy_D61FE0", GAME_MEMBER(LuminanceOwner_Destroy_D61FE0)},
-    {0xB51FC0, "auto_render", "TextureVector24_Reserve", GAME_MEMBER(TextureVector24_Reserve)},
-    {0xB52170, "auto_render", "TextureVector24_Resize", GAME_MEMBER(TextureVector24_Resize)},
-    {0xB521E0, "auto_render", "TextureVector12_Resize", GAME_MEMBER(TextureVector12_Resize)},
-    {0xB52270, "auto_render", "RenderServiceTextureHelper_ReleaseAuxiliaries", GAME_MEMBER(RenderServiceTextureHelper_ReleaseAuxiliaries)},
+    {EXE_ROW(fn::render::RenderTextureSurfaceOwner_Destroy_D61EB8), "auto_render", "RenderTextureSurfaceOwner_Destroy_D61EB8", GAME_MEMBER(RenderTextureSurfaceOwner_Destroy_D61EB8)},
+    {EXE_ROW(fn::render::fn_B4ECC0), "auto_render", "function_B4ECC0", GAME_MEMBER(function_B4ECC0)},
+    {EXE_ROW(fn::other::BSP_DistortionOwner_Construct_D61F1C), "auto_render", "DistortionOwner_Construct_D61F1C", GAME_MEMBER(DistortionOwner_Construct_D61F1C)},
+    {EXE_ROW(fn::render::DistortionOwner_Destroy_D61F1C), "auto_render", "DistortionOwner_Destroy_D61F1C", GAME_MEMBER(DistortionOwner_Destroy_D61F1C)},
+    {EXE_ROW(fn::app::BSP_DistortionOwner_Initialize_D61F1C), "auto_render", "DistortionOwner_Initialize_D61F1C", GAME_MEMBER(DistortionOwner_Initialize_D61F1C)},
+    {EXE_ROW(fn::render::fn_B50010), "auto_render", "function_B50010", GAME_MEMBER(function_B50010)},
+    {EXE_ROW(fn::other::BSP_LuminanceOwner_Construct_D61FE0), "auto_render", "LuminanceOwner_Construct_D61FE0", GAME_MEMBER(LuminanceOwner_Construct_D61FE0)},
+    {EXE_ROW(fn::render::LuminanceOwner_Destroy_D61FE0), "auto_render", "LuminanceOwner_Destroy_D61FE0", GAME_MEMBER(LuminanceOwner_Destroy_D61FE0)},
+    {EXE_ROW(fn::render::BSP_TextureVector24_Reserve), "auto_render", "TextureVector24_Reserve", GAME_MEMBER(TextureVector24_Reserve)},
+    {EXE_ROW(fn::render::BSP_TextureVector24_Resize), "auto_render", "TextureVector24_Resize", GAME_MEMBER(TextureVector24_Resize)},
+    {EXE_ROW(fn::render::BSP_TextureVector12_Resize), "auto_render", "TextureVector12_Resize", GAME_MEMBER(TextureVector12_Resize)},
+    {EXE_ROW(fn::render::BSP_RenderServiceTextureHelper_ReleaseAuxiliarie), "auto_render", "RenderServiceTextureHelper_ReleaseAuxiliaries", GAME_MEMBER(RenderServiceTextureHelper_ReleaseAuxiliaries)},
 };
 extern "C" const x32::Fn k3a_00B52170 = GAME_MEMBER(TextureVector24_Resize); extern "C" void k3_00B52170(x32::Cpu& c) { k3a_00B52170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B521E0 = GAME_MEMBER(TextureVector12_Resize); extern "C" void k3_00B521E0(x32::Cpu& c) { k3a_00B521E0(c); }   // K3 direct target

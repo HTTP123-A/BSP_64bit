@@ -4,20 +4,20 @@
 #include "physics_entry.h"
 
 namespace game::physics {
-Engine& engine() { return *global<Ref<Engine>>(calls::kEngine).get(); }
+Engine& engine() { return *global<Ref<Engine>>(::game::exe::var::physics::engine).get(); }
 
 static Engine* startEngine(Engine* e, const s32*) {                       // the number of threads is not needed
     std::memset(static_cast<void*>(e), 0, sizeof(Engine));
     return e;
 }
 static Engine* needEngine() {                                             // the caller keeps the answer and makes the world with it
-    Ref<Engine>& current = global<Ref<Engine>>(calls::kEngine);
+    Ref<Engine>& current = global<Ref<Engine>>(::game::exe::var::physics::engine);
     if (!current) setRef(current, startEngine(static_cast<Engine*>(allocate(sizeof(Engine))), nullptr));
     return current.get();
 }
 static void endEngine(Engine* e) {
     while (e->worlds.count > 0) removeWorld(*e, e->worlds[0].get());
-    Ref<Engine>& current = global<Ref<Engine>>(calls::kEngine);
+    Ref<Engine>& current = global<Ref<Engine>>(::game::exe::var::physics::engine);
     if (!current) return;
     release(current->worlds.items.get());
     release(current.get());

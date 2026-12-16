@@ -41,7 +41,7 @@ void Session_ClientApplySelectPlayer(s32 extra, s32 arg1, s32 arg2) {
         const s32 state = game5->state;
         auto* characters = string.characters.get();
         if (state == 13 || state == 10 || state == 16) {
-            auto* p = characters ? characters : pointer<char>(0xF1B03C);
+            auto* p = characters ? characters : pointer<char>(game::exe::var::data::data_F1B03C);
             const s32 value = at<s32>(game5, arg2 * 4 + 6348) + 88 - s32(addressOf(p));
             s32 p2{};
             do {
@@ -61,7 +61,7 @@ void Session_ClientApplySelectPlayer(s32 extra, s32 arg1, s32 arg2) {
 void enter_7705A0(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ClientApplySelectPlayer(incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x7705A0, "auto_network", "Session_ClientApplySelectPlayer", enter_7705A0},
+    {s32(game::exe::fn::network::BSP_Session_ClientApplySelectPlayer), "auto_network", "Session_ClientApplySelectPlayer", enter_7705A0},
 };
 const bool installed = install(rows);
 }  // namespace

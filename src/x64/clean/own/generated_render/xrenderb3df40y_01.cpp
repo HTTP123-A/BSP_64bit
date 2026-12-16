@@ -76,8 +76,8 @@ void VolumeTexture_ReloadFromFile(VolumeTexture* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB3DF40, "auto_render", "CubeTexture_ReloadFromFile", GAME_MEMBER(CubeTexture_ReloadFromFile)},
-    {0xB3E080, "auto_render", "VolumeTexture_ReloadFromFile", GAME_MEMBER(VolumeTexture_ReloadFromFile)},
+    {EXE_ROW(fn::render::CubeTexture_ReloadFromFile), "auto_render", "CubeTexture_ReloadFromFile", GAME_MEMBER(CubeTexture_ReloadFromFile)},
+    {EXE_ROW(fn::render::VolumeTexture_ReloadFromFile), "auto_render", "VolumeTexture_ReloadFromFile", GAME_MEMBER(VolumeTexture_ReloadFromFile)},
 };
 const bool installed = install(rows);
 }  // namespace

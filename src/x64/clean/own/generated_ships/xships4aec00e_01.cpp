@@ -16,7 +16,7 @@ Object_3* ShipPartClass_LoadFromGlobals(ShipPartClass* self) {
         exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, advance(&luaObject, 40));
         exe::LuaObject_GetByName(advance(&luaObject, 40), advance(&luaObject, 20), kText_ShipPartClass);
         s32 value_4 = self->field_4;
-        if (value_4 == 0) value_4 = 0xe187ec;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_E187EC;
         exe::LuaObject_GetByName(advance(&luaObject, 20), &luaObject, value_4);
         auto* allocate2 = as<ShipPartClass>(allocate(92u));
         if (!allocate2) {
@@ -121,12 +121,12 @@ s32 function_4C8CD0(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x4AEC00, "auto_ships", "ShipPartClass_LoadFromGlobals", GAME_MEMBER(ShipPartClass_LoadFromGlobals)},
-    {0x4B11A0, "auto_ships", "SoldierRegistry_Construct", GAME_MEMBER(SoldierRegistry_Construct)},
-    {0x4B1210, "auto_ships", "SoldierRegistry_Destroy", GAME_MEMBER(SoldierRegistry_Destroy)},
-    {0x4B12A0, "auto_ships", "SoldierClass_Construct", GAME_MEMBER(SoldierClass_Construct)},
-    {0x4C14C0, "auto_ships", "DiagnosticSink_GetOrCreate", GAME_STDCALL(DiagnosticSink_GetOrCreate)},
-    {0x4C8CD0, "auto_ships", "function_4C8CD0", GAME_CDECL(function_4C8CD0)},
+    {EXE_ROW(fn::ships::BSP_ShipPartClass_LoadFromGlobals), "auto_ships", "ShipPartClass_LoadFromGlobals", GAME_MEMBER(ShipPartClass_LoadFromGlobals)},
+    {EXE_ROW(fn::ships::SoldierRegistry_Construct), "auto_ships", "SoldierRegistry_Construct", GAME_MEMBER(SoldierRegistry_Construct)},
+    {EXE_ROW(fn::ships::SoldierRegistry_Destroy), "auto_ships", "SoldierRegistry_Destroy", GAME_MEMBER(SoldierRegistry_Destroy)},
+    {EXE_ROW(fn::units::soldierClass), "auto_ships", "SoldierClass_Construct", GAME_MEMBER(SoldierClass_Construct)},
+    {EXE_ROW(fn::ships::BSP_DiagnosticSink_GetOrCreate), "auto_ships", "DiagnosticSink_GetOrCreate", GAME_STDCALL(DiagnosticSink_GetOrCreate)},
+    {EXE_ROW(fn::ships::fn_4C8CD0), "auto_ships", "function_4C8CD0", GAME_CDECL(function_4C8CD0)},
 };
 extern "C" const x32::Fn k3a_004AEC00 = GAME_MEMBER(ShipPartClass_LoadFromGlobals); extern "C" void k3_004AEC00(x32::Cpu& c) { k3a_004AEC00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C14C0 = GAME_STDCALL(DiagnosticSink_GetOrCreate); extern "C" void k3_004C14C0(x32::Cpu& c) { k3a_004C14C0(c); }   // K3 direct target

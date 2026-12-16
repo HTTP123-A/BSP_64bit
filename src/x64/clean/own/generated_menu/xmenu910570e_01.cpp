@@ -251,8 +251,8 @@ void scene_text_writer_write_indent(Object_27* self) {
         const s32 value_8 = self->field_8;
         if (value_8 > 0) {
             const s32 value = self->field_C * value_8;
-            std::memset(pointer<void>(0xF89F80u), s8(self->field_10), u32(value));
-            callVirtual(self, 0, {0xF89F80u, value});
+            std::memset(pointer<void>(game::exe::var::data::numberBuffer), s8(self->field_10), u32(value));
+            callVirtual(self, 0, {game::exe::var::data::numberBuffer, value});
         }
     }
     self->field_4 = 1;
@@ -276,17 +276,17 @@ Object_27* scene_text_writer_write_string(Object_27* self, Object_28* text2) {
 }
 
 x32::Rep rows[] = {
-    {0x910570, "auto_menu", "ScoreTable_SuicidePoints", GAME_MEMBER(ScoreTable_SuicidePoints)},
-    {0x9119E0, "auto_menu", "function_9119E0", GAME_MEMBER(function_9119E0)},
-    {0x911C00, "auto_menu", "ScoreTable_KillPoints", GAME_MEMBER(ScoreTable_KillPoints)},
-    {0x911CE0, "auto_menu", "ScoreTable_DamagePoints", GAME_MEMBER(ScoreTable_DamagePoints)},
-    {0x913AB0, "auto_menu", "MissionScoring_SpawnAwards", GAME_MEMBER(MissionScoring_SpawnAwards)},
-    {0x927CC0, "auto_menu", "UnitRoleMaskFor", GAME_MEMBER(UnitRoleMaskFor)},
-    {0x939FB0, "auto_menu", "function_939FB0", GAME_MEMBER(function_939FB0)},
-    {0x939FC0, "auto_menu", "function_939FC0", GAME_MEMBER(function_939FC0)},
-    {0x94C900, "auto_menu", "spawn_manager_send_single", GAME_MEMBER(spawn_manager_send_single)},
-    {0x94FDC0, "auto_menu", "scene_text_writer_write_indent", GAME_MEMBER(scene_text_writer_write_indent)},
-    {0x94FF10, "auto_menu", "scene_text_writer_write_string", GAME_MEMBER(scene_text_writer_write_string)},
+    {EXE_ROW(fn::mission::suicidePoints), "auto_menu", "ScoreTable_SuicidePoints", GAME_MEMBER(ScoreTable_SuicidePoints)},
+    {EXE_ROW(fn::menu::fn_9119E0), "auto_menu", "function_9119E0", GAME_MEMBER(function_9119E0)},
+    {EXE_ROW(fn::mission::killPoints), "auto_menu", "ScoreTable_KillPoints", GAME_MEMBER(ScoreTable_KillPoints)},
+    {EXE_ROW(fn::mission::damagePoints), "auto_menu", "ScoreTable_DamagePoints", GAME_MEMBER(ScoreTable_DamagePoints)},
+    {EXE_ROW(fn::script::BSP_MissionScoring_SpawnAwards), "auto_menu", "MissionScoring_SpawnAwards", GAME_MEMBER(MissionScoring_SpawnAwards)},
+    {EXE_ROW(fn::other::BSP_UnitRoleMaskFor), "auto_menu", "UnitRoleMaskFor", GAME_MEMBER(UnitRoleMaskFor)},
+    {EXE_ROW(fn::menu::fn_939FB0), "auto_menu", "function_939FB0", GAME_MEMBER(function_939FB0)},
+    {EXE_ROW(fn::menu::fn_939FC0), "auto_menu", "function_939FC0", GAME_MEMBER(function_939FC0)},
+    {EXE_ROW(fn::other::spawn_manager_send_single_0094c900), "auto_menu", "spawn_manager_send_single", GAME_MEMBER(spawn_manager_send_single)},
+    {EXE_ROW(fn::hud::scene_text_writer_write_indent_0094fdc0), "auto_menu", "scene_text_writer_write_indent", GAME_MEMBER(scene_text_writer_write_indent)},
+    {EXE_ROW(fn::menu::scene_text_writer_write_string), "auto_menu", "scene_text_writer_write_string", GAME_MEMBER(scene_text_writer_write_string)},
 };
 extern "C" const x32::Fn k3a_00910570 = GAME_MEMBER(ScoreTable_SuicidePoints); extern "C" void k3_00910570(x32::Cpu& c) { k3a_00910570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009119E0 = GAME_MEMBER(function_9119E0); extern "C" void k3_009119E0(x32::Cpu& c) { k3a_009119E0(c); }   // K3 direct target

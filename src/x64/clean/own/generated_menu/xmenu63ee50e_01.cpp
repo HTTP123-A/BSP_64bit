@@ -16,7 +16,7 @@ void function_63EE50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -31,7 +31,7 @@ void function_63EEC0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -181,7 +181,7 @@ void InGameHudMarkers_AddCommandUnitMarker(InGameHudMarkers* self, EntityPose* e
             exe::NativeString_Assign(&string, &object->field_58);
             exe::NativeString_Assign(&string2, kText_x);
             exe::NativeString_Assign(&string3, object2);
-            auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Assign(&string8, 0xcf5980), &string7, &string3), &string6, &string2);
+            auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Assign(&string8, s32(game::exe::var::rdata::rdata_CF5980)), &string7, &string3), &string6, &string2);
             self = pointer<InGameHudMarkers>((addressOf(self) & 0xFFFFFF00u) | 6);
             auto* concat2 = exe::NativeString_Concat(concat, &string5, &string);
             string4.assign(*concat2);
@@ -211,16 +211,16 @@ void InGameHudMarkers_AddCommandUnitMarker(InGameHudMarkers* self, EntityPose* e
         }
         else {
             if (!(g_E197B8 & 1)) {
-                global<u32>(0xE197B8) |= 1;
+                global<u32>(game::exe::var::data::data_E197B8) |= 1;
                 g_E197A8 = 1.0f;
                 g_E197AC = 1.0f;
                 g_E197B0 = 1.0f;
                 g_E197B4 = 1.0f;
             }
-            local4.field_0 = global<s32>(0xE197A8);
-            value_C = global<s32>(0xE197B4);
-            local4.field_4 = global<s32>(0xE197AC);
-            local4.field_8 = global<s32>(0xE197B0);
+            local4.field_0 = global<s32>(game::exe::var::data::data_E197A8);
+            value_C = global<s32>(game::exe::var::data::data_E197B4);
+            local4.field_4 = global<s32>(game::exe::var::data::data_E197AC);
+            local4.field_8 = global<s32>(game::exe::var::data::data_E197B0);
         }
         local3.field_0 = place.y;
         local4.field_C = value_C;
@@ -357,16 +357,16 @@ Object_39* InGameHudRootScreen_FindUnitSelection(InGameHudRootScreen* self, Obje
 void enter_643E80(Cpu& c) { enterPrivate(c, 0, [&] { return HudSpectatorScreen_Register(incoming<HudSpectatorScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x63EE50, "auto_menu", "function_63EE50", GAME_STDCALL(function_63EE50)},
-    {0x63EEC0, "auto_menu", "function_63EEC0", GAME_STDCALL(function_63EEC0)},
-    {0x6404A0, "auto_menu", "HudMarkersScreen_Destruct", GAME_MEMBER(HudMarkersScreen_Destruct)},
-    {0x640C80, "auto_menu", "HudMarkersScreen_Construct", GAME_MEMBER(HudMarkersScreen_Construct)},
-    {0x642C20, "auto_menu", "InGameHudMarkers_AddCommandUnitMarker", GAME_MEMBER(InGameHudMarkers_AddCommandUnitMarker)},
-    {0x643E80, "auto_menu", "HudSpectatorScreen_Register", enter_643E80},
-    {0x644220, "auto_menu", "InGameInterface_StoreField1C", GAME_MEMBER(InGameInterface_StoreField1C)},
-    {0x644A60, "auto_menu", "InGameHudRootScreen_GetSelectedListUnit", GAME_MEMBER(InGameHudRootScreen_GetSelectedListUnit)},
-    {0x644C20, "auto_menu", "InGameHudRootScreen_FindPrimaryUnitSelection", GAME_MEMBER(InGameHudRootScreen_FindPrimaryUnitSelection)},
-    {0x644CC0, "auto_menu", "InGameHudRootScreen_FindUnitSelection", GAME_MEMBER(InGameHudRootScreen_FindUnitSelection)},
+    {EXE_ROW(fn::menu::function_63EE50), "auto_menu", "function_63EE50", GAME_STDCALL(function_63EE50)},
+    {EXE_ROW(fn::menu::function_63EEC0), "auto_menu", "function_63EEC0", GAME_STDCALL(function_63EEC0)},
+    {EXE_ROW(fn::hud::BSP_HudMarkersScreen_Destruct), "auto_menu", "HudMarkersScreen_Destruct", GAME_MEMBER(HudMarkersScreen_Destruct)},
+    {EXE_ROW(fn::hud::BSP_HudMarkersScreen_Construct), "auto_menu", "HudMarkersScreen_Construct", GAME_MEMBER(HudMarkersScreen_Construct)},
+    {EXE_ROW(fn::menu::InGameHudMarkers_AddCommandUnitMarker), "auto_menu", "InGameHudMarkers_AddCommandUnitMarker", GAME_MEMBER(InGameHudMarkers_AddCommandUnitMarker)},
+    {s32(game::exe::fn::hud::BSP_HudSpectatorScreen_Register), "auto_menu", "HudSpectatorScreen_Register", enter_643E80},
+    {EXE_ROW(fn::other::BSP_InGameInterface_StoreField1C), "auto_menu", "InGameInterface_StoreField1C", GAME_MEMBER(InGameInterface_StoreField1C)},
+    {EXE_ROW(fn::hud::BSP_InGameHudRootScreen_GetSelectedListUnit), "auto_menu", "InGameHudRootScreen_GetSelectedListUnit", GAME_MEMBER(InGameHudRootScreen_GetSelectedListUnit)},
+    {EXE_ROW(fn::hud::BSP_InGameHudRootScreen_FindPrimaryUnitSelection), "auto_menu", "InGameHudRootScreen_FindPrimaryUnitSelection", GAME_MEMBER(InGameHudRootScreen_FindPrimaryUnitSelection)},
+    {EXE_ROW(fn::menu::InGameHudRootScreen_FindUnitSelection), "auto_menu", "InGameHudRootScreen_FindUnitSelection", GAME_MEMBER(InGameHudRootScreen_FindUnitSelection)},
 };
 extern "C" const x32::Fn k3a_00640C80 = GAME_MEMBER(HudMarkersScreen_Construct); extern "C" void k3_00640C80(x32::Cpu& c) { k3a_00640C80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00644A60 = GAME_MEMBER(InGameHudRootScreen_GetSelectedListUnit); extern "C" void k3_00644A60(x32::Cpu& c) { k3a_00644A60(c); }   // K3 direct target

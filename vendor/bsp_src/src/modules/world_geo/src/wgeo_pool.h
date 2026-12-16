@@ -9,24 +9,24 @@
 
 namespace wgeo {
 
-constexpr u32 kOpNew = 0xBF55BE;       // operator new (cdecl)
-constexpr u32 kOpNew2 = 0xBF681B;      // operator new (cdecl, slab allocations)
-constexpr u32 kFree = 0xBF65AC;        // _free (cdecl)
-constexpr u32 kFree2 = 0xBF6989;       // _free_00bf6989 (cdecl)
-constexpr u32 kStrncpy = 0xBF9280;     // _strncpy (cdecl)
-constexpr u32 kMemcpy = 0xBF7680;      // _memcpy (cdecl)
-constexpr u32 kEhVecCtor = 0xBF7CD1;   // `eh vector constructor iterator' (stdcall, 5 args)
-constexpr u32 kEhVecDtor = 0xBF7C6E;   // `eh vector destructor iterator' (stdcall, 4 args)
-constexpr u32 kIatLeaveCS = 0xCE2210;  // [IAT] LeaveCriticalSection
-constexpr u32 kIatDeleteCS = 0xCE2214; // [IAT] DeleteCriticalSection
-constexpr u32 kIatEnterCS = 0xCE2218;  // [IAT] EnterCriticalSection
-constexpr u32 kIatInitCS = 0xCE220C;   // [IAT] InitializeCriticalSection
-constexpr u32 kIatIDec = 0xCE2220;     // [IAT] InterlockedDecrement
-constexpr u32 kPoolSingleton = 0x419CC0;   // BSP_SizedStoragePool_GetSingleton (no args)
-constexpr u32 kPoolReturn = 0xBD1510;      // BSP_SizedStoragePool_ReturnBlock thiscall(ptr, size, 1) ret 0xC
-constexpr u32 kPoolAlloc = 0xBD1120;       // BSP_SizedStoragePool_AllocateBlock thiscall(size, 1) ret 8
-constexpr u32 kNodeUnlink = 0xB6DFA0;      // BSP_Node_UnlinkAndRelease thiscall()
-constexpr u32 kPoolListHead = 0xE188B4;    // global intrusive list of pools
+constexpr u32 kOpNew = ::game::exe::fn::memory::takeBytes;       // operator new (cdecl)
+constexpr u32 kOpNew2 = ::game::exe::fn::crt::newMemory;      // operator new (cdecl, slab allocations)
+constexpr u32 kFree = ::game::exe::fn::ship::deleteSlot;        // _free (cdecl)
+constexpr u32 kFree2 = ::game::exe::fn::crt::free;       // _free_00bf6989 (cdecl)
+constexpr u32 kStrncpy = ::game::exe::fn::other::strncpy;     // _strncpy (cdecl)
+constexpr u32 kMemcpy = ::game::exe::fn::other::memcpy;      // _memcpy (cdecl)
+constexpr u32 kEhVecCtor = ::game::exe::fn::other::fn_BF7CD1;   // `eh vector constructor iterator' (stdcall, 5 args)
+constexpr u32 kEhVecDtor = ::game::exe::fn::other::fn_BF7C6E;   // `eh vector destructor iterator' (stdcall, 4 args)
+constexpr u32 kIatLeaveCS = ::game::exe::var::imports::leaveCriticalSection;  // [IAT] LeaveCriticalSection
+constexpr u32 kIatDeleteCS = ::game::exe::var::imports::deleteCriticalSection; // [IAT] DeleteCriticalSection
+constexpr u32 kIatEnterCS = ::game::exe::var::imports::enterCriticalSection;  // [IAT] EnterCriticalSection
+constexpr u32 kIatInitCS = ::game::exe::var::scene::startLock;   // [IAT] InitializeCriticalSection
+constexpr u32 kIatIDec = ::game::exe::var::imports::interlockedDecrement;     // [IAT] InterlockedDecrement
+constexpr u32 kPoolSingleton = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton;   // BSP_SizedStoragePool_GetSingleton (no args)
+constexpr u32 kPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock;      // BSP_SizedStoragePool_ReturnBlock thiscall(ptr, size, 1) ret 0xC
+constexpr u32 kPoolAlloc = ::game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock;       // BSP_SizedStoragePool_AllocateBlock thiscall(size, 1) ret 8
+constexpr u32 kNodeUnlink = ::game::exe::fn::effects::endNode;      // BSP_Node_UnlinkAndRelease thiscall()
+constexpr u32 kPoolListHead = ::game::exe::var::scene::newestPool;    // global intrusive list of pools
 
 template <class E> inline u32 iat_call1(E& e, u32 iat, u32 a) { return call_i(e, e.r32(iat), 0, {a}); }
 
@@ -73,9 +73,9 @@ void ptrvec_resize_cleared(E& e, u32 self, u32 nb, Res reserve) {
 template <class E> void ptrvec_resize_b1c7c0(E& e, u32 self, u32 n) {
     ptrvec_resize_cleared(e, self, n, [&](i32 k) { ptrvec_reserve_b1c660(e, self, (u32)k); });
 }
-constexpr u32 kPhysPtrReserve = 0xB496A0;   // BSP_NativePhysicalBufferPointerArray_Reserve thiscall(n) ret 4
-constexpr u32 kBacklinkReserve = 0xB7B390;  // BSP_AmbientBacklinks_Reserve thiscall(n) ret 4
-constexpr u32 kDistReserve8 = 0xB4ED70;     // BSP_DistortionRecords_Reserve8 thiscall(n) ret 4
+constexpr u32 kPhysPtrReserve = ::game::exe::fn::other::BSP_NativePhysicalBufferPointerArray_Reserve;   // BSP_NativePhysicalBufferPointerArray_Reserve thiscall(n) ret 4
+constexpr u32 kBacklinkReserve = ::game::exe::fn::other::BSP_AmbientBacklinks_Reserve;  // BSP_AmbientBacklinks_Reserve thiscall(n) ret 4
+constexpr u32 kDistReserve8 = ::game::exe::fn::mission::DistortionRecords_Reserve8;     // BSP_DistortionRecords_Reserve8 thiscall(n) ret 4
 template <class E> void ptrvec_resize_b49700(E& e, u32 self, u32 n) {
     ptrvec_resize_cleared(e, self, n, [&](i32 k) { call_v(e, kPhysPtrReserve, self, {(u32)k}); });
 }
@@ -181,7 +181,7 @@ void tracepool_return_af1d30(E& e, u32 self, u32 slot) {
     iat_call1(e, kIatLeaveCS, cs);
 }
 // 00AF1EA0 BSP_NativeTraceline_ReturnRawSlot: thiscall(slot) ret 0 -> pool 0xF8C288.
-constexpr u32 kTracePool = 0xF8C288;
+constexpr u32 kTracePool = ::game::exe::var::data::data_F8C288;
 template <class E> void trace_return_slot_af1ea0(E& e, u32 slot) { tracepool_return_af1d30(e, kTracePool, slot); }
 
 // 00AF32F0 BSP_NativeTracelinePool_AllocateRawSlot / 00B4B0A0 BSP_LogicalIndexPool_AllocateSlot: thiscall ret 0,
@@ -191,8 +191,8 @@ template <class E> void trace_return_slot_af1ea0(E& e, u32 slot) { tracepool_ret
 struct SlabKind {
     u32 size, init, cnt, flist, elem;
 };
-constexpr SlabKind kTraceSlab{0x37C4, 0xAF19D0, 0x37C0, 0x3780, 0x1BC};
-constexpr SlabKind kLogIdxSlab{0x544, 0xB48F70, 0x540, 0x500, 40};
+constexpr SlabKind kTraceSlab{0x37C4, ::game::exe::fn::app::BSP_NativeTracelineSlab_Initialize, 0x37C0, 0x3780, 0x1BC};
+constexpr SlabKind kLogIdxSlab{0x544, ::game::exe::fn::app::BSP_LogicalIndexPool_InitializeSlab, 0x540, 0x500, 40};
 template <class E>
 u32 pool_allocate_slot(E& e, u32 self, const SlabKind& k) {
     const u32 cs = self + 0xC;
@@ -245,13 +245,13 @@ template <class E> u32 logidxpool_alloc_b4b0a0(E& e, u32 s) { return pool_alloca
 // global list 0xE188B4, vtbl 0xD61D68, InitializeCriticalSection(+0C), empty slab array then reserve 32.
 template <class E>
 u32 logidxpool_construct_b4afc0(E& e, u32 self) {
-    e.w32(self, 0xD7A0C0);
+    e.w32(self, ::game::exe::var::scene::poolBase);
     e.w32(self + 4, 0);
     e.w32(self + 8, e.r32(kPoolListHead));
     const u32 h = e.r32(kPoolListHead);
     if (h) e.w32(h + 4, self);
     e.w32(kPoolListHead, self);
-    e.w32(self, 0xD61D68);
+    e.w32(self, ::game::exe::var::rdata::rdata_D61D68);
     iat_call1(e, kIatInitCS, self + 0xC);
     e.w32(self + 0x24, 0);
     e.w32(self + 0x28, 0);
@@ -289,15 +289,15 @@ void pool_destroy(E& e, u32 self, u32 vt) {
         } while ((i32)e.r32(cs + 0x18) > 0);
     }
     iat_call1(e, kIatDeleteCS, cs);
-    e.w32(self, 0xD7A0C0);
+    e.w32(self, ::game::exe::var::scene::poolBase);
     const u32 prev = e.r32(self + 4);
     if (prev) e.w32(prev + 8, e.r32(self + 8));
     else e.w32(kPoolListHead, e.r32(self + 8));
     const u32 next = e.r32(self + 8);
     if (next) e.w32(next + 4, e.r32(self + 4));
 }
-template <class E> void physpool_destroy_b4a190(E& e, u32 s) { pool_destroy(e, s, 0xD61D60); }
-template <class E> void provpool_destroy_bf33a0(E& e, u32 s) { pool_destroy(e, s, 0xD68E68); }
+template <class E> void physpool_destroy_b4a190(E& e, u32 s) { pool_destroy(e, s, ::game::exe::var::rdata::rdata_D61D60); }
+template <class E> void provpool_destroy_bf33a0(E& e, u32 s) { pool_destroy(e, s, ::game::exe::vtable::NativePhysicalProviderPool); }
 
 // 00B4B490 BSP_NativePhysicalIndexBuffer_DestroyBase: thiscall ret 0. Pointer array +8 resized to 0, freed,
 // then 0xBD30F0 RefCounted_DestroyBase.
@@ -305,7 +305,7 @@ template <class E>
 void physib_destroy_base_b4b490(E& e, u32 self) {
     ptrvec_resize_b49700(e, self + 8, 0);
     call_v(e, kFree2, 0, {e.r32(self + 8)});
-    call_v(e, 0xBD30F0, self, {});
+    call_v(e, ::game::exe::fn::counted::end, self, {});
 }
 
 // 00B20F60 / 00B210A0 / 00B60070 BSP_ComObject_GetRefCount: thiscall ret 0, eax. null -> 0; else AddRef (vtbl+4,
@@ -328,7 +328,7 @@ template <class E> u32 entryptrs_construct_b1c4f0(E& e, u32 self) {
 }
 // 00B1D1D0 BSP_InstanceEntryPointers_Destroy: thiscall ret 0. ResizeCleared(0) (0xB1C770, exe) then free(data).
 template <class E> void entryptrs_destroy_b1d1d0(E& e, u32 self) {
-    call_v(e, 0xB1C770, self, {0});
+    call_v(e, ::game::exe::fn::other::BSP_InstanceEntryPointers_ResizeCleared, self, {0});
     call_v(e, kFree2, 0, {e.r32(self)});
 }
 // 00B1D6F0 BSP_InstanceGroup_Construct: thiscall ret 0, eax = self. +0/+4/+8 = 0, 2 x 12-byte entry-pointer
@@ -337,7 +337,7 @@ template <class E> u32 instgroup_construct_b1d6f0(E& e, u32 self) {
     e.w32(self, 0);
     e.w32(self + 4, 0);
     e.w32(self + 8, 0);
-    call_v(e, kEhVecCtor, 0, {self + 0x24, 0xC, 2, 0xB1C4F0, 0xB1D1D0});
+    call_v(e, kEhVecCtor, 0, {self + 0x24, 0xC, 2, ::game::exe::fn::other::BSP_InstanceEntryPointers_Construct, ::game::exe::fn::other::BSP_InstanceEntryPointers_Destroy});
     e.w32(self + 0x20, 0);
     e.w32(self + 0x1C, 0);
     e.w32(self + 0x10, 0);
@@ -360,7 +360,7 @@ template <class E> void instgroup_destroy_b1d760(E& e, u32 self) {
             e.w32(self + off, 0);
         }
     }
-    call_v(e, kEhVecDtor, 0, {self + 0x24, 0xC, 2, 0xB1D1D0});
+    call_v(e, kEhVecDtor, 0, {self + 0x24, 0xC, 2, ::game::exe::fn::other::BSP_InstanceEntryPointers_Destroy});
     const u32 a = e.r32(self + 8);
     if (a) pool_return_block(e, a, e.r32(self + 4) + 1);
 }
@@ -370,11 +370,11 @@ template <class E> void instgroup_destroy_b1d760(E& e, u32 self) {
 // 0), nb = b->vt10(0,0), record {na, nb} appended to the 8-byte vector +254 (grows 2x, min 1).
 template <class E> void distowner_add_b4ef90(E& e, u32 self, u32 a, u32 b) {
     if (!b) {
-        call_v(e, 0xB6D890, a, {e.r32(self + 0x3C)});
+        call_v(e, ::game::exe::fn::ship::initModel, a, {e.r32(self + 0x3C)});
         return;
     }
     const u32 na = call_i(e, vfn(e, a, 0x10), a, {0, 0});
-    call_v(e, 0xB6DA70, na, {0, 0});
+    call_v(e, ::game::exe::fn::node::setVisibility, na, {0, 0});
     const u32 nb = call_i(e, vfn(e, b, 0x10), b, {0, 0});
     const u32 v = self + 0x254;
     if (e.r32(v + 4) == e.r32(v + 8)) {
@@ -468,7 +468,7 @@ template <class E> u32 atlas_assign_prefix_aee340(E& e, u32 self, u32 s) {
     }
     if (n == 0) return 0;
     const u32 old = e.r32(self);
-    if (old) call_v(e, 0xAEE1E0, self, {old});
+    if (old) call_v(e, ::game::exe::fn::menu::NativePooledText_ReleaseBytes, self, {old});
     const u32 pool = call_i(e, kPoolSingleton, 0, {});
     const u32 blk = call_i(e, kPoolAlloc, pool, {(u32)n + 1, 1});
     e.w32(self, blk);
@@ -497,9 +497,9 @@ template <class E> u32 atlas_get_token_aee3c0(E& e, u32 self, u32 out, u32 k) {
                 if (!pr(c)) break;
                 if (cnt == (i32)k) {
                     atlas_assign_prefix_aee340(e, L, s + (u32)i);
-                    call_v(e, 0xAEE2E0, out, {L});
+                    call_v(e, ::game::exe::fn::hud::BSP_NativePooledText_CopyConstruct, out, {L});
                     e.w32(L + 4, 1);
-                    call_v(e, 0xAEE2A0, L, {});
+                    call_v(e, ::game::exe::fn::scene::endText, L, {});
                     e.local_release(m);
                     return out;
                 }
@@ -515,7 +515,7 @@ template <class E> u32 atlas_get_token_aee3c0(E& e, u32 self, u32 out, u32 k) {
             }
         }
     }
-    call_v(e, 0xAEE2E0, out, {L});
+    call_v(e, ::game::exe::fn::hud::BSP_NativePooledText_CopyConstruct, out, {L});
     e.local_release(m);
     return out;
 }
@@ -530,7 +530,7 @@ template <class E> void patchidx_push_880a60(E& e, u32 self, u32 v) {
         const i32 c = h ? (i32)e.r32(h + 8) : 0;
         i32 n = c / 4 + c;   // cdq / and 3 / sar 2 = truncating division
         if (n <= 0x20) n = 0x20;
-        call_v(e, 0x4E7690, self, {(u32)n});
+        call_v(e, ::game::exe::fn::scene::PatchIndexList_Reserve, self, {(u32)n});
     }
     h = e.r32(self);
     const u32 data = e.r32(h);
@@ -543,21 +543,21 @@ template <class E> void patchidx_push_880a60(E& e, u32 self, u32 v) {
 
 // 00473DF0 BSP_BuoyClass_Construct: NamedClassBase ctor (0x489E60), vtbl 0xCE5E14, eax = self.
 template <class E> u32 buoyclass_construct_473df0(E& e, u32 self) {
-    call_v(e, 0x489E60, self, {});
-    e.w32(self, 0xCE5E14);
+    call_v(e, ::game::exe::fn::other::NamedClassBase_Construct_00489E60, self, {});
+    e.w32(self, ::game::exe::var::text::n0AG);
     return self;
 }
 // 004B4F10 BSP_SamplerOwner_ClearPublicationBase: [0xF8D420] = 0, vtbl 0xCE3818.
 template <class E> void sampler_clear_pub_4b4f10(E& e, u32 self) {
-    e.w32(0xF8D420, 0);
-    e.w32(self, 0xCE3818);
+    e.w32(::game::exe::var::data::data_F8D420, 0);
+    e.w32(self, ::game::exe::vtable::NoTable);
 }
 // 00AF1980 BSP_NativeTraceline_Destroy: vtbl 0xD0C8C8, free(+188), tail jmp 0xB750C0 Model_Destroy.
 template <class E> u32 trace_destroy_af1980(E& e, u32 self) {
     const u32 a = e.r32(self + 0x188);
-    e.w32(self, 0xD0C8C8);
+    e.w32(self, ::game::exe::var::rdata::rdata_D0C8C8);
     if (a) call_v(e, kFree2, 0, {a});
-    return call_i(e, 0xB750C0, self, {});
+    return call_i(e, ::game::exe::fn::effects::endModel, self, {});
 }
 // 00858380 BSP_NativeTraceline_ScalarDelete: thiscall(flags) ret 4, eax = self.
 template <class E> u32 trace_scalar_delete_858380(E& e, u32 self, u32 flags) {
@@ -589,7 +589,7 @@ template <class E> void logidx_push_free_b48fe0(E& e, u32 self, u32 slot) {
 }
 // 00B4BB20 BSP_NativePrivateIndexBuffer_ScalarDelete: (flags) ret 4: 0xB4B900 destruct, free(self) if flags & 1.
 template <class E> u32 privib_scalar_delete_b4bb20(E& e, u32 self, u32 flags) {
-    call_v(e, 0xB4B900, self, {});
+    call_v(e, ::game::exe::fn::render::BSP_D3D9IndexBuffer_Destruct, self, {});
     if (flags & 1) call_v(e, kFree, 0, {self});
     return self;
 }
@@ -605,7 +605,7 @@ template <class E> void dwpair_copy_b87110(E& e, u32 dst, u32 src) {
     e.w32(dst + 4, e.r32(src + 4));
 }
 // 00B8F450 BSP_GroupPool_AllocateStaticRawSlot: tail jmp 0xB8F310 AllocateRawSlot(pool 0x10902F4).
-template <class E> u32 grouppool_static_alloc_b8f450(E& e) { return call_i(e, 0xB8F310, 0x10902F4, {}); }
+template <class E> u32 grouppool_static_alloc_b8f450(E& e) { return call_i(e, ::game::exe::fn::groupPool::allocateRawSlot, ::game::exe::var::scene::backValue, {}); }
 
 // 00B44FD0 BSP_ConstructNativeGenericInstanceGenerator: thiscall(a, b) ret 8, eax = self. Local NativeString
 // {0, 0} resized to 0x11 and filled from 0xD61C08 (17 chars + NUL), ConstructDeclarations(a, b, &str), the string
@@ -615,12 +615,12 @@ template <class E> u32 generic_instgen_construct_b44fd0(E& e, u32 self, u32 a, u
     const u32 S = e.local(8);
     e.w32(S, 0);
     e.w32(S + 4, 0);
-    call_v(e, 0x41DD40, S, {0x11, 1});
-    if (e.r32(S + 4)) call_v(e, kMemcpy, 0, {e.r32(S + 4), 0xD61C08, e.r32(S) + 1});
-    call_v(e, 0xB55B20, self, {a, b, S});
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, S, {0x11, 1});
+    if (e.r32(S + 4)) call_v(e, kMemcpy, 0, {e.r32(S + 4), ::game::exe::var::text::uf44uf44uf44_mvfm, e.r32(S) + 1});
+    call_v(e, ::game::exe::fn::other::BSP_InstanceGenerator_ConstructDeclarations, self, {a, b, S});
     const u32 p = e.r32(S + 4);
     if (p) pool_return_block(e, p, e.r32(S) + 1);
-    e.w32(self, 0xD61BFC);
+    e.w32(self, ::game::exe::var::rdata::rdata_D61BFC);
     e.local_release(m);
     return self;
 }
@@ -655,7 +655,7 @@ template <class E> void logib_save_reset_b49f80(E& e, u32 self) {
     call_v(e, kMemcpy, 0, {e.r32(self + 0x1C), data, sz3});
     ib = e.r32(self + 8);
     call_v(e, vfn(e, ib, 0xC), ib, {});
-    call_v(e, 0xB23180, e.r32(self + 8), {});
+    call_v(e, ::game::exe::fn::other::BSP_PhysicalIndexBuffer_ReleaseForReset, e.r32(self + 8), {});
     e.local_release(m);
 }
 
@@ -669,7 +669,7 @@ template <class E> u32 sysconst_record_b5bbc0(E& e, u32 self, u32 name, u32 a1, 
     e.w32(self, 0xFFFF);
     e.w32(self + 4, rows * cols);
     if (s != name) {
-        call_v(e, 0x41DD40, s, {e.r32(name), 1});
+        call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, s, {e.r32(name), 1});
         if (e.r32(name) != 0) call_v(e, kMemcpy, 0, {e.r32(s + 4), e.r32(name + 4), e.r32(s)});
     }
     e.w32(self + 0xC, cols);
@@ -704,7 +704,7 @@ template <class E> void bytegrid_falloff_880080(E& e, u32 rows, u32 Wb, u32 Hb, 
             for (i32 y = ys; y < ye; ++y) {
                 int8_t bl = 0;
                 for (i32 k = 0; k < 8; k += step) {
-                    const u32 r = e.call(0x412070, rows, std::initializer_list<u32>{Hb, (u32)x, (u32)y, (u32)k, 0}.begin(),
+                    const u32 r = e.call(::game::exe::fn::save::ByteGrid_SampleNeighbor, rows, std::initializer_list<u32>{Hb, (u32)x, (u32)y, (u32)k, 0}.begin(),
                                          5, RET_EAX, Wb).eax;
                     const int8_t al = (int8_t)(r & 0xFF);
                     if (!(bl > al)) bl = al;
@@ -743,7 +743,7 @@ template <class E> void instgroups_upload_b1e990(E& e, u32 self) {
             const u32 m0 = e.r32(g + 4 * j + 0x1C);
             const u32 slot = e.r32(m0) + 0x50;
             // push 0 before 0xB72110 (ret 0, no args) is the 2nd argument of vt+50
-            const u32 lo = call_i(e, 0xB72110, e.r32(self + 4), {});
+            const u32 lo = call_i(e, ::game::exe::fn::render::BSP_Scene_GetLightingOwner, e.r32(self + 4), {});
             call_v(e, e.r32(slot), e.r32(g + 4 * j + 0x1C), {lo, 0});
             const u32 kv = g + 4 * (3 * j + 9);
             if (j) {
@@ -751,32 +751,32 @@ template <class E> void instgroups_upload_b1e990(E& e, u32 self) {
                 const u32 end = b + 4 * e.r32(kv + 4);
                 // 0xB1DCE0 is (ecx=first, EDX=last, [esp+4]=count, [esp+8]=cmp): exe sets edx = end at 0xB1E9FB.
                 // Fix 11/12 (user crash 13:21:55 at B1C8CE): EDX was not passed, so the sort ran on a garbage range.
-                { const u32 A2[] = {(u32)((i32)(end - b) >> 2), 0xB51AB0u};
-                  e.call(0xB1DCE0, b, A2, 2, RET_VOID, end); }
+                { const u32 A2[] = {(u32)((i32)(end - b) >> 2), ::game::exe::fn::render::byDistance};
+                  e.call(::game::exe::fn::render::sort, b, A2, 2, RET_VOID, end); }
             }
-            u32 geo = call_i(e, 0xB74640, e.r32(g + 4 * j + 0x1C), {0});
-            u32 vs = call_i(e, 0xB73260, geo, {1});
+            u32 geo = call_i(e, ::game::exe::fn::effects::geometry, e.r32(g + 4 * j + 0x1C), {0});
+            u32 vs = call_i(e, ::game::exe::fn::effects::vertexStream, geo, {1});
             u32 off = call_i(e, vfn(e, vs, 0x10), vs, {e.r32(g + 4 * j + 0xC), 0, 0});
             for (u32 p = e.r32(kv); p != e.r32(kv) + 4 * e.r32(kv + 4); p += 4) {
                 const u32 gen = e.r32(e.r32(g) + 0xC);
                 call_v(e, vfn(e, gen, 8), gen, {e.r32(p), off});
-                const u32 decl = call_i(e, 0xB556B0, e.r32(e.r32(g) + 0xC), {});
+                const u32 decl = call_i(e, ::game::exe::fn::other::BSP_InstanceGenerator_GetInstanceDeclaration, e.r32(e.r32(g) + 0xC), {});
                 off += e.r32(decl + 0xCC);
             }
-            geo = call_i(e, 0xB74640, e.r32(g + 4 * j + 0x1C), {0});
-            vs = call_i(e, 0xB73260, geo, {1});
+            geo = call_i(e, ::game::exe::fn::effects::geometry, e.r32(g + 4 * j + 0x1C), {0});
+            vs = call_i(e, ::game::exe::fn::effects::vertexStream, geo, {1});
             call_v(e, vfn(e, vs, 0x14), vs, {});
-            const u32 geo0 = call_i(e, 0xB74640, e.r32(g + 4 * j + 0x1C), {0});
-            const u32 sec = call_i(e, 0xB732C0, geo0, {0});
-            call_v(e, 0xB85590, sec, {e.r32(g + 4 * j + 0xC)});
+            const u32 geo0 = call_i(e, ::game::exe::fn::effects::geometry, e.r32(g + 4 * j + 0x1C), {0});
+            const u32 sec = call_i(e, ::game::exe::fn::effects::part, geo0, {0});
+            call_v(e, ::game::exe::fn::render::BSP_DrawSection_SetInstanceCount, sec, {e.r32(g + 4 * j + 0xC)});
             const u32 scale = j ? 0x3F000000u : 0x3F800000u;   // movss [0xCE3800] = 0.5f / [0xD7A24C] = 1.0f (.rdata)
             const u32 c28 = e.r32(e.r32(self + 0x28) + 8);
-            call_v(e, 0xB51A20, e.r32(g + 4 * j + 0x14), {0, sec, geo0, e.r32(g + 4 * j + 0x1C), c28, scale, 0, 0x555});
+            call_v(e, ::game::exe::fn::render::BSP_RenderEntry_Initialize, e.r32(g + 4 * j + 0x14), {0, sec, geo0, e.r32(g + 4 * j + 0x1C), c28, scale, 0, 0x555});
             if (j) {
-                call_v(e, 0xB51CB0, e.r32(self + 0x10), {e.r32(g + 4 * j + 0x14)});
+                call_v(e, ::game::exe::fn::render::BSP_RenderBatch_AppendEntry, e.r32(self + 0x10), {e.r32(g + 4 * j + 0x14)});
             } else {
-                const u32 bi = call_i(e, 0xB17300, e.r32(e.r32(sec + 0x20) + 0x7C), {});
-                call_v(e, 0xB51CB0, e.r32(self + 4 * bi + 0xC), {e.r32(g + 0x14)});
+                const u32 bi = call_i(e, ::game::exe::fn::effects::Effect_GetBatchIndex, e.r32(e.r32(sec + 0x20) + 0x7C), {});
+                call_v(e, ::game::exe::fn::render::BSP_RenderBatch_AppendEntry, e.r32(self + 4 * bi + 0xC), {e.r32(g + 0x14)});
             }
         }
         it += 4;

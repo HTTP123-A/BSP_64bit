@@ -58,7 +58,7 @@ bool AvoidZone_DeriveCornerGeometryAndWinding(AvoidZone* self, bool turnRound) {
 }
 
 x32::Rep rows[] = {
-    {0x41A200, "auto_ai", "AvoidZone_DeriveCornerGeometryAndWinding", GAME_MEMBER(AvoidZone_DeriveCornerGeometryAndWinding)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_DeriveCornerGeometryAndWinding), "auto_ai", "AvoidZone_DeriveCornerGeometryAndWinding", GAME_MEMBER(AvoidZone_DeriveCornerGeometryAndWinding)},
 };
 extern "C" const x32::Fn k3a_0041A200 = GAME_MEMBER(AvoidZone_DeriveCornerGeometryAndWinding); extern "C" void k3_0041A200(x32::Cpu& c) { k3a_0041A200(c); }   // K3 direct target
 const bool installed = install(rows);

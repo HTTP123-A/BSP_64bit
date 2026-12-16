@@ -13,7 +13,7 @@ void VoiceManager_BeginSoundFade(VoiceManager* self, float x1, float x2, String*
     auto* string2 = &self->field_E0;
     self->field_DC = 1.0f / x2;
     string2->assign(*string);
-    exe::VoiceManager_UpdateSoundFade(self, self, 0x38d1b717);
+    exe::VoiceManager_UpdateSoundFade(self, self, s32(floatBits(0.0001f)));
 }
 
 // 5B9AF0
@@ -47,14 +47,14 @@ void function_5B9C60() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x5B9760, "auto_sound", "VoiceManager_BeginSoundFade", GAME_MEMBER(VoiceManager_BeginSoundFade)},
-    {0x5B9AF0, "auto_sound", "EffectSoundSamples_AppendRetained", GAME_MEMBER(EffectSoundSamples_AppendRetained)},
-    {0x5B9C60, "auto_sound", "function_5B9C60", GAME_STDCALL(function_5B9C60)},
+    {EXE_ROW(fn::sound::BSP_VoiceManager_BeginSoundFade), "auto_sound", "VoiceManager_BeginSoundFade", GAME_MEMBER(VoiceManager_BeginSoundFade)},
+    {EXE_ROW(fn::sound::BSP_EffectSoundSamples_AppendRetained), "auto_sound", "EffectSoundSamples_AppendRetained", GAME_MEMBER(EffectSoundSamples_AppendRetained)},
+    {EXE_ROW(fn::sound::fn_5B9C60), "auto_sound", "function_5B9C60", GAME_STDCALL(function_5B9C60)},
 };
 extern "C" const x32::Fn k3a_005B9760 = GAME_MEMBER(VoiceManager_BeginSoundFade); extern "C" void k3_005B9760(x32::Cpu& c) { k3a_005B9760(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005B9AF0 = GAME_MEMBER(EffectSoundSamples_AppendRetained); extern "C" void k3_005B9AF0(x32::Cpu& c) { k3a_005B9AF0(c); }   // K3 direct target

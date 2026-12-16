@@ -261,7 +261,7 @@ void function_993850() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -286,18 +286,18 @@ s32 function_993AE0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x992F60, "auto_network", "XLiveStatRecord_Assign", GAME_MEMBER(XLiveStatRecord_Assign)},
-    {0x992FC0, "auto_network", "function_992FC0", GAME_CDECL(function_992FC0)},
-    {0x9930A0, "auto_network", "function_9930A0", GAME_CDECL(function_9930A0)},
-    {0x993140, "auto_network", "XLiveStatsField_Construct", GAME_MEMBER(XLiveStatsField_Construct)},
-    {0x993220, "auto_network", "XLiveStatsBlock_FillFromGame", GAME_MEMBER(XLiveStatsBlock_FillFromGame)},
-    {0x9934D0, "auto_network", "XLiveStatRecord_CopyConstruct", GAME_MEMBER(XLiveStatRecord_CopyConstruct)},
-    {0x993540, "auto_network", "function_993540", GAME_CDECL(function_993540)},
-    {0x9935A0, "auto_network", "function_9935A0", GAME_CDECL(function_9935A0)},
-    {0x9936D0, "auto_network", "function_9936D0", GAME_CDECL(function_9936D0)},
-    {0x993850, "auto_network", "function_993850", GAME_STDCALL(function_993850)},
-    {0x993A00, "auto_network", "function_993A00", GAME_MEMBER(function_993A00)},
-    {0x993AE0, "auto_network", "function_993AE0", GAME_MEMBER(function_993AE0)},
+    {EXE_ROW(fn::network::BSP_XLiveStatRecord_Assign), "auto_network", "XLiveStatRecord_Assign", GAME_MEMBER(XLiveStatRecord_Assign)},
+    {EXE_ROW(fn::network::fn_992FC0), "auto_network", "function_992FC0", GAME_CDECL(function_992FC0)},
+    {EXE_ROW(fn::network::fn_9930A0), "auto_network", "function_9930A0", GAME_CDECL(function_9930A0)},
+    {EXE_ROW(fn::network::BSP_XLiveStatsField_Construct), "auto_network", "XLiveStatsField_Construct", GAME_MEMBER(XLiveStatsField_Construct)},
+    {EXE_ROW(fn::network::BSP_XLiveStatsBlock_FillFromGame), "auto_network", "XLiveStatsBlock_FillFromGame", GAME_MEMBER(XLiveStatsBlock_FillFromGame)},
+    {EXE_ROW(fn::network::BSP_XLiveStatRecord_CopyConstruct), "auto_network", "XLiveStatRecord_CopyConstruct", GAME_MEMBER(XLiveStatRecord_CopyConstruct)},
+    {EXE_ROW(fn::network::fn_993540), "auto_network", "function_993540", GAME_CDECL(function_993540)},
+    {EXE_ROW(fn::network::fn_9935A0), "auto_network", "function_9935A0", GAME_CDECL(function_9935A0)},
+    {EXE_ROW(fn::network::fn_9936D0), "auto_network", "function_9936D0", GAME_CDECL(function_9936D0)},
+    {EXE_ROW(fn::network::fn_993850), "auto_network", "function_993850", GAME_STDCALL(function_993850)},
+    {EXE_ROW(fn::network::fn_993A00), "auto_network", "function_993A00", GAME_MEMBER(function_993A00)},
+    {EXE_ROW(fn::network::fn_993AE0), "auto_network", "function_993AE0", GAME_MEMBER(function_993AE0)},
 };
 extern "C" const x32::Fn k3a_00992FC0 = GAME_CDECL(function_992FC0); extern "C" void k3_00992FC0(x32::Cpu& c) { k3a_00992FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009930A0 = GAME_CDECL(function_9930A0); extern "C" void k3_009930A0(x32::Cpu& c) { k3a_009930A0(c); }   // K3 direct target

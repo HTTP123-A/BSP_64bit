@@ -5,20 +5,20 @@
 #include "xsharedcdff60e_types.h"
 
 namespace game::xsharedcdff60e {
-constexpr u32 kFunction_976360 = 0x976360;
-inline Ref<s32>& g_F8A738 = global<Ref<s32>>(0xF8A738);
-inline s32& g_F8A73C = global<s32>(0xF8A73C);
-inline Ref<s32>& g_F8A744 = global<Ref<s32>>(0xF8A744);
-inline s32& g_F8A748 = global<s32>(0xF8A748);
-inline Ref<Object_1>& g_F8AA70 = global<Ref<Object_1>>(0xF8AA70);
-inline s32& g_F8AA74 = global<s32>(0xF8AA74);
-inline Ref<Object_2>& g_F8AA7C = global<Ref<Object_2>>(0xF8AA7C);
-inline s32& g_F8AA80 = global<s32>(0xF8AA80);
+constexpr u32 kFunction_976360 = game::exe::fn::other::fn_976360;
+inline Ref<s32>& g_F8A738 = global<Ref<s32>>(game::exe::var::data::data_F8A738);
+inline s32& g_F8A73C = global<s32>(game::exe::var::data::data_F8A73C);
+inline Ref<s32>& g_F8A744 = global<Ref<s32>>(game::exe::var::data::data_F8A744);
+inline s32& g_F8A748 = global<s32>(game::exe::var::data::data_F8A748);
+inline Ref<Object_1>& g_F8AA70 = global<Ref<Object_1>>(game::exe::var::data::data_F8AA70);
+inline s32& g_F8AA74 = global<s32>(game::exe::var::data::data_F8AA74);
+inline Ref<Object_2>& g_F8AA7C = global<Ref<Object_2>>(game::exe::var::data::data_F8AA7C);
+inline s32& g_F8AA80 = global<s32>(game::exe::var::data::data_F8AA80);
 namespace exe {
-inline s32 BotTaskFactory_Unregister(Word self) { return callVia<s32>(k3_0099EBE0, 0x99EBE0, self); }
-inline s32 function_A04FD0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xA04FD0, self, {a1, a2, a3, a4, a5}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF7C6E, 0, {a1, a2, a3, a4}); }
-inline s32 function_971B70(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x971B70, self, {a1, a2, a3, a4, a5}); }
+inline s32 BotTaskFactory_Unregister(Word self) { return callVia<s32>(k3_0099EBE0, game::exe::fn::ai::BSP_BotTaskFactory_Unregister, self); }
+inline s32 function_A04FD0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_A04FD0, self, {a1, a2, a3, a4, a5}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
+inline s32 function_971B70(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_971B70, self, {a1, a2, a3, a4, a5}); }
 }
 }

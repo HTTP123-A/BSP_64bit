@@ -26,7 +26,7 @@ void ReadNativeCameraItem(NativeCameraItem* self, StructuredNode* node) {
 }
 
 x32::Rep rows[] = {
-    {0xB8B0B0, "auto_camera_and_input", "ReadNativeCameraItem", GAME_MEMBER(ReadNativeCameraItem)},
+    {EXE_ROW(fn::camera::BSP_ReadNativeCameraItem_00b8b0b0), "auto_camera_and_input", "ReadNativeCameraItem", GAME_MEMBER(ReadNativeCameraItem)},
 };
 extern "C" const x32::Fn k3a_00B8B0B0 = GAME_MEMBER(ReadNativeCameraItem); extern "C" void k3_00B8B0B0(x32::Cpu& c) { k3a_00B8B0B0(c); }   // K3 direct target
 const bool installed = install(rows);

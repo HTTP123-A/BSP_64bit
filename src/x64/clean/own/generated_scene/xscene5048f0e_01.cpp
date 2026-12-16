@@ -191,18 +191,18 @@ bool TMPL_Vector_ConstructN(Object_18* self, u32 arg1) {
 void enter_5092E0(Cpu& c) { enterPrivate(c, 0, [&] { return LoadingQueue_StopAndWait(incoming<LoadingQueue*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x5048F0, "auto_scene", "LoadingWorkVector_Append", GAME_MEMBER(LoadingWorkVector_Append)},
-    {0x504D20, "auto_scene", "LoadingQueue_SubmitWork", GAME_MEMBER(LoadingQueue_SubmitWork)},
-    {0x5051A0, "auto_scene", "LoadingJob_DestroyStorage", GAME_MEMBER(LoadingJob_DestroyStorage)},
-    {0x505530, "auto_scene", "ConstructNativeLoadingJob", GAME_MEMBER(ConstructNativeLoadingJob)},
-    {0x5055C0, "auto_scene", "EnqueueNativeLoadingJob", GAME_MEMBER(EnqueueNativeLoadingJob)},
-    {0x505750, "auto_scene", "TMPL_DwordVector_ConstructN", GAME_MEMBER(TMPL_DwordVector_ConstructN)},
-    {0x506BF0, "auto_scene", "LoadingQueue_RetireFront", GAME_MEMBER(LoadingQueue_RetireFront)},
-    {0x5092E0, "auto_scene", "LoadingQueue_StopAndWait", enter_5092E0},
-    {0x5097D0, "auto_scene", "Profile_GetNamedCounter", GAME_MEMBER(Profile_GetNamedCounter)},
-    {0x5457C0, "auto_scene", "Entity_IsHostileToParty", GAME_MEMBER(Entity_IsHostileToParty)},
-    {0x54AA70, "auto_scene", "NativeString_AppendByte", GAME_MEMBER(NativeString_AppendByte)},
-    {0x557250, "auto_scene", "TMPL_Vector_ConstructN", GAME_MEMBER(TMPL_Vector_ConstructN)},
+    {EXE_ROW(fn::other::BSP_LoadingWorkVector_Append), "auto_scene", "LoadingWorkVector_Append", GAME_MEMBER(LoadingWorkVector_Append)},
+    {EXE_ROW(fn::other::BSP_LoadingQueue_SubmitWork), "auto_scene", "LoadingQueue_SubmitWork", GAME_MEMBER(LoadingQueue_SubmitWork)},
+    {EXE_ROW(fn::other::BSP_LoadingJob_DestroyStorage), "auto_scene", "LoadingJob_DestroyStorage", GAME_MEMBER(LoadingJob_DestroyStorage)},
+    {EXE_ROW(fn::other::BSP_ConstructNativeLoadingJob), "auto_scene", "ConstructNativeLoadingJob", GAME_MEMBER(ConstructNativeLoadingJob)},
+    {EXE_ROW(fn::other::BSP_EnqueueNativeLoadingJob), "auto_scene", "EnqueueNativeLoadingJob", GAME_MEMBER(EnqueueNativeLoadingJob)},
+    {EXE_ROW(fn::other::TMPL_DwordVector_ConstructN_00505750), "auto_scene", "TMPL_DwordVector_ConstructN", GAME_MEMBER(TMPL_DwordVector_ConstructN)},
+    {EXE_ROW(fn::scene::LoadingQueue_RetireFront), "auto_scene", "LoadingQueue_RetireFront", GAME_MEMBER(LoadingQueue_RetireFront)},
+    {s32(game::exe::fn::other::BSP_LoadingQueue_StopAndWait), "auto_scene", "LoadingQueue_StopAndWait", enter_5092E0},
+    {EXE_ROW(fn::files::BSP_Profile_GetNamedCounter), "auto_scene", "Profile_GetNamedCounter", GAME_MEMBER(Profile_GetNamedCounter)},
+    {EXE_ROW(fn::entity::isHostileTo), "auto_scene", "Entity_IsHostileToParty", GAME_MEMBER(Entity_IsHostileToParty)},
+    {EXE_ROW(fn::other::BSP_NativeString_AppendByte), "auto_scene", "NativeString_AppendByte", GAME_MEMBER(NativeString_AppendByte)},
+    {EXE_ROW(fn::other::TMPL_Vector_ConstructN_00557250), "auto_scene", "TMPL_Vector_ConstructN", GAME_MEMBER(TMPL_Vector_ConstructN)},
 };
 extern "C" const x32::Fn k3a_005048F0 = GAME_MEMBER(LoadingWorkVector_Append); extern "C" void k3_005048F0(x32::Cpu& c) { k3a_005048F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00504D20 = GAME_MEMBER(LoadingQueue_SubmitWork); extern "C" void k3_00504D20(x32::Cpu& c) { k3a_00504D20(c); }   // K3 direct target

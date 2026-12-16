@@ -24,8 +24,8 @@ Object_3* STL_PairRange_UninitializedCopy(Object_2* self, Object_2* object, Obje
 }
 
 x32::Rep rows[] = {
-    {0xB871E0, "lanec_scene", "GroupFactory_ScalarDelete", GAME_MEMBER(GroupFactory_ScalarDelete)},
-    {0xB876C0, "lanec_scene", "STL_PairRange_UninitializedCopy", GAME_REGISTERS(STL_PairRange_UninitializedCopy)},
+    {EXE_ROW(fn::scene::GroupFactory_ScalarDelete), "lanec_scene", "GroupFactory_ScalarDelete", GAME_MEMBER(GroupFactory_ScalarDelete)},
+    {EXE_ROW(fn::scene::STL_PairRange_UninitializedCopy), "lanec_scene", "STL_PairRange_UninitializedCopy", GAME_REGISTERS(STL_PairRange_UninitializedCopy)},
 };
 const bool installed = install(rows);
 }  // namespace

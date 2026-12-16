@@ -134,8 +134,8 @@ void enter_BCF140(Cpu& c) { enterPrivate(c, 0, [&] { return gen_codes__prov(inco
 void enter_BCF1C0(Cpu& c) { enterPrivate(c, 1, [&] { return function_BCF1C0(incoming<Object_3*>(c.esi), incomingArgument<Object_4*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xBCF140, "lanec_script", "gen_codes__prov", enter_BCF140},
-    {0xBCF1C0, "lanec_script", "function_BCF1C0", enter_BCF1C0},
+    {s32(game::exe::fn::other::gen_codes_prov), "lanec_script", "gen_codes__prov", enter_BCF140},
+    {s32(game::exe::fn::script::fn_BCF1C0), "lanec_script", "function_BCF1C0", enter_BCF1C0},
 };
 const bool installed = install(rows);
 }  // namespace

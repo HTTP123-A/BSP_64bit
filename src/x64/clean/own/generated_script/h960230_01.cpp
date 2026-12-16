@@ -63,24 +63,24 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
         exe::LuaObject_Destruct(&frame.luaObject2);
     }
     LuaObject luaObject18{};
-    exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject18, kText_CockpitMesh), 0, &frame.cockpitMesh, 0xce3a0c);
+    exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject18, kText_CockpitMesh), 0, &frame.cockpitMesh, s32(game::exe::var::strings::empty));
     exe::LuaObject_Destruct(&luaObject18);
     if (frame.cockpitMesh.length != 0) {
         String* string3 = as<String>(frame.cockpitMesh.characters.get());
-        if (!string3) string3 = pointer<String>(0xF8A0BE);
+        if (!string3) string3 = pointer<String>(game::exe::var::data::data_F8A0BE);
         exe::NativeString_Assign(&frame.string, string3);
         self->field_80 = exe::Resource_LoadWithGameFactory(&frame.string);
         frame.string.destroy();
     }
     float cameraPlace[3]{};
-    auto* vector3OrDefault = exe::LuaObject_GetVector3OrDefault(exe::LuaObject_GetByName(luaObject, &frame.luaObject2, kText_CockpitCameraPos), cameraPlace, 0xF87574u);
+    auto* vector3OrDefault = exe::LuaObject_GetVector3OrDefault(exe::LuaObject_GetByName(luaObject, &frame.luaObject2, kText_CockpitCameraPos), cameraPlace, game::exe::var::nowhere);
     self->field_84 = vector3OrDefault->x;
     self->field_88 = vector3OrDefault->y;
     self->field_8C = vector3OrDefault->z;
     exe::LuaObject_Destruct(&frame.luaObject2);
     self->field_90 = 0;
     LuaObject luaObject17{};
-    exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject17, kText_SpecRole), 0, &frame.specRole, 0xce3a0c);
+    exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject17, kText_SpecRole), 0, &frame.specRole, s32(game::exe::var::strings::empty));
     exe::LuaObject_Destruct(&luaObject17);
     const s32 value = s32(frame.specRole.characters.address);
     if (value != 0 && exe::stricmp(value, kText_FlyingControll) == 0) {
@@ -330,7 +330,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                 string4 = exe::LuaObject_GetString(&frame.entryObject);
             }
             else {
-                string4 = pointer<String>(0xCE3A0C);
+                string4 = pointer<String>(game::exe::var::strings::empty);
             }
             construct->field_8C = exe::NativeString_Duplicate(string4);
             exe::LuaObject_Destruct(&frame.entryObject);
@@ -744,7 +744,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
             frame.camera.pureCut = exe::LuaReference_GetBooleanOrDefault(exe::LuaObject_GetByName(&frame.luaObject6, &frame.luaObject5, kText_PureSnitt), 0);
             exe::LuaObject_Destruct(&frame.luaObject5);
             if (frame.camera.pureCut == 0) {
-                auto* result3 = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&frame.luaObject6, &frame.luaObject5, kText_Name), 0, &frame.string, 0xce3a0c);
+                auto* result3 = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&frame.luaObject6, &frame.luaObject5, kText_Name), 0, &frame.string, s32(game::exe::var::strings::empty));
                 frame.camera.name.assign(*result3);
                 frame.string.destroy();
                 exe::LuaObject_Destruct(&frame.luaObject5);
@@ -955,12 +955,12 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                 exe::LuaObject_Destruct(&frame.luaObject5);
                 object16->field_4 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&frame.luaObject4, &frame.luaObject5, kText_SizeVertical), 1.5f);
                 exe::LuaObject_Destruct(&frame.luaObject5);
-                auto* result4 = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&frame.luaObject4, &frame.luaObject5, kText_ForcedTexture), 0, &textureName, 0xce3a0c);
+                auto* result4 = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&frame.luaObject4, &frame.luaObject5, kText_ForcedTexture), 0, &textureName, s32(game::exe::var::strings::empty));
                 auto* string7 = &object16->field_8;
                 string7->assign(*result4);
                 textureName.destroy();
                 exe::LuaObject_Destruct(&frame.luaObject5);
-                exe::NativeString_Assign(&frame.string, 0xce3a0c);
+                exe::NativeString_Assign(&frame.string, s32(game::exe::var::strings::empty));
                 auto* characters2 = frame.string.characters.get();
                 s32 stricmp{};
                 if (string7->length == 0) {
@@ -993,7 +993,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x960230, "auto_script", "VehicleClass_ReadLuaFields", GAME_MEMBER(VehicleClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::BSP_VehicleClass_ReadLuaFields), "auto_script", "VehicleClass_ReadLuaFields", GAME_MEMBER(VehicleClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

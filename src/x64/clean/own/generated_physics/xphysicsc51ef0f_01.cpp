@@ -34,7 +34,7 @@ void enter_C51EF0(Cpu& c) {
     eax += 0xCu;
     memory<float>(esp + 0x30) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x28));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x10) = float(fpu.pop());
@@ -178,7 +178,7 @@ void enter_C51EF0(Cpu& c) {
     fpu[0] = fpu.mul(fpu[0], memory<double>(edi + 0x10));
     memory<double>(edi + 0x10) = fpu.pop();
     memory<u32>(esi + 0x1BC) = 0;
-    fpu.push(memory<double>(0xD7A340u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A340));
     memory<double>(esp + 0x10) = fpu.pop();
 atC520D6:
     ecx = memory<u32>(esi);
@@ -188,7 +188,7 @@ atC520D6:
     push(c, edi);
     edx = esp + 0x48;
     push(c, edx);
-    enter(c, esp, eax, 0xC520E6u);
+    enter(c, esp, eax, game::exe::fn::other::DYN_GeneralConvex_SearchWitnesses_00C51EF0 + 0x1F6);
     fpu.push(memory<double>(edi));
     ecx = memory<u32>(esi + 4);
     fpu[0] = -fpu[0];
@@ -206,7 +206,7 @@ atC520D6:
     memory<double>(esp + 0x44) = fpu.pop();
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0xC);
-    enter(c, esp, edx, 0xC52115u);
+    enter(c, esp, edx, game::exe::fn::other::DYN_GeneralConvex_SearchWitnesses_00C51EF0 + 0x225);
     fpu.push(memory<double>(esp + 0x40));
     fpu[0] = fpu.sub(fpu[0], memory<double>(esp + 0x58));
     fpu.push(memory<double>(esp + 0x48));
@@ -227,13 +227,13 @@ atC520D6:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (!carry && !zero) goto atC52504;
     fpu.push(memory<double>(esp + 0x10));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A290u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A290));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (!carry && !zero) goto atC529F6;
     ecx = 0;
      fpu.drop();
     if (s32(memory<u32>(esi + 0x1B8)) <= s32(ecx)) goto atC521B6;
-    fpu.push(memory<double>(0xD7A2D0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2D0));
     edx = esi + 0xA8;
 atC5217A:
     fpu.push(memory<double>(edx - 0x10));
@@ -287,7 +287,7 @@ atC521B6:
     memory<double>(ecx) = fpu.pop();
     memory<double>(ecx + 8) = fpu.pop();
     memory<double>(ecx + 0x10) = fpu.pop();
-    enter(c, esp, 0xC3CC30u, 0xC52230u);  // DYN_GeneralConvex_ReduceSimplex_00C3CC30
+    enter(c, esp, game::exe::fn::other::DYN_GeneralConvex_ReduceSimplex_00C3CC30, game::exe::fn::other::DYN_GeneralConvex_SearchWitnesses_00C51EF0 + 0x340);  // DYN_GeneralConvex_ReduceSimplex_00C3CC30
     if (memory<u32>(esi + 0x1B8) == 4) goto atC52A0A;
     fpu.push(memory<double>(edi + 8));
     fpu.push(memory<double>(edi));
@@ -300,7 +300,7 @@ atC521B6:
     fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
-    fpu.push(memory<double>(0xD7A2B8u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2B8));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (!carry && !zero) goto atC52516;
@@ -408,12 +408,12 @@ atC522C8:
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
     memory<double>(esp + 0x28) = fpu[0];
-    fpu.push(memory<double>(0xD7A2C0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2C0));
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
     if (carry || zero) goto atC52DF5;
-    fpu.push(memory<double>(0xD7A2B8u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2B8));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto atC52DF7;
@@ -507,7 +507,7 @@ atC52504:
     esp += 0x64u;
     c.esp = esp + 4; return;
 atC52516:
-    fpu.push(memory<double>(0xD7A2C0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2C0));
     fpu.push(memory<double>(esp + 0x28));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -576,12 +576,12 @@ atC52516:
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
     memory<double>(esp + 0x28) = fpu[0];
-    fpu.push(memory<double>(0xD7A2C0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2C0));
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
     if (carry || zero) goto atC52752;
-    fpu.push(memory<double>(0xD7A2B8u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2B8));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto atC52754;
@@ -862,7 +862,7 @@ atC529F6:
     fpu[1] = fpu[0]; fpu.drop();
      fpu.drop();
 atC529FC:
-    fpu.push(memory<double>(0xD7A338u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A338));
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -940,12 +940,12 @@ atC52A17:
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
     memory<double>(esp + 0x28) = fpu[0];
-    fpu.push(memory<double>(0xD7A2C0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2C0));
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
     if (carry || zero) goto atC52C3F;
-    fpu.push(memory<double>(0xD7A2B8u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2B8));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto atC52C41;
@@ -1303,7 +1303,7 @@ atC53001:
 }
 
 x32::Rep rows[] = {
-    {0xC51EF0, "auto_physics", "DYN_GeneralConvex_SearchWitnesses", enter_C51EF0},
+    {s32(game::exe::fn::other::DYN_GeneralConvex_SearchWitnesses_00C51EF0), "auto_physics", "DYN_GeneralConvex_SearchWitnesses", enter_C51EF0},
 };
 const bool installed = install(rows);
 }  // namespace

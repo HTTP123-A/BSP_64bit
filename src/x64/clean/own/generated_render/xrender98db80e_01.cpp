@@ -103,7 +103,7 @@ Object_6* std_Locinfo_ctor(Object_6* self, Vtable_D1D46C* vtable_D1D46C) {
         characterString.field_4 = 0;
         exe::CharacterString_AssignCounted(&characterString, kText_bad_locale_name, 15);
         exe::std_runtime_error_ctor(&characterString.field_1C, &characterString);
-        exe::throwException(&characterString.field_1C, 0xde16a4);
+        exe::throwException(&characterString.field_1C, s32(game::exe::var::rdata::rdata_DE16A4));
         vtable_D1D46C = &characterString.field_1C;
     }
     exe::function_BF5D5C(self, vtable_D1D46C);
@@ -127,7 +127,7 @@ StdCtypeChar* std_ctype_char_ctor(StdCtypeChar* self, s32 arg1, s32 arg2, s32 ar
     self->field_4 = arg3;
     self->table = kTable_StdCtypeChar;
     Object_6 local2{};
-    exe::std_Locinfo_ctor(&local2, 0xd08204);
+    exe::std_Locinfo_ctor(&local2, s32(game::exe::var::rdata::rdata_D08204));
     u32 local[4]{};
     auto* getctype = exe::Getctype(local);
     self->field_8 = getctype->field_0;
@@ -160,7 +160,7 @@ void enter_990DB0(Cpu& c) {
     ecx += 8;
     word4 = ecx;
     word8 = eax;
-    enter(c, entry - 8, 0xBF5F87u, 0x990DBFu);
+    enter(c, entry - 8, game::exe::fn::other::fn_BF5F87, game::exe::fn::other::std_ctype_char_do_toupper_00990db0 + 0xF);
     c.esp = entry + 8; return;
 }
 
@@ -187,18 +187,18 @@ u8 function_990E80(s32 ch, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x98DB80, "auto_render", "function_98DB80", GAME_MEMBER(function_98DB80)},
-    {0x98DD80, "auto_render", "function_98DD80", GAME_MEMBER(function_98DD80)},
-    {0x98F3B0, "auto_render", "function_98F3B0", GAME_MEMBER(function_98F3B0)},
-    {0x98FB50, "auto_render", "function_98FB50", GAME_MEMBER(function_98FB50)},
-    {0x990B60, "auto_render", "std_Locinfo_ctor", GAME_MEMBER(std_Locinfo_ctor)},
-    {0x990C20, "auto_render", "std_runtime_error_copy_ctor", GAME_MEMBER(std_runtime_error_copy_ctor)},
-    {0x990C90, "auto_render", "std_ctype_char_ctor", GAME_MEMBER(std_ctype_char_ctor)},
-    {0x990DB0, "auto_render", "std_ctype_char_do_toupper", enter_990DB0},
-    {0x990E00, "auto_render", "function_990E00", GAME_STDCALL(function_990E00)},
-    {0x990E10, "auto_render", "StdCtypeChar_RangeDispatch", GAME_MEMBER(StdCtypeChar_RangeDispatch)},
-    {0x990E40, "auto_render", "function_990E40", GAME_STDCALL(function_990E40)},
-    {0x990E80, "auto_render", "function_990E80", GAME_STDCALL(function_990E80)},
+    {EXE_ROW(fn::render::function_98DB80), "auto_render", "function_98DB80", GAME_MEMBER(function_98DB80)},
+    {EXE_ROW(fn::render::fn_98DD80), "auto_render", "function_98DD80", GAME_MEMBER(function_98DD80)},
+    {EXE_ROW(fn::render::fn_98F3B0), "auto_render", "function_98F3B0", GAME_MEMBER(function_98F3B0)},
+    {EXE_ROW(fn::render::fn_98FB50), "auto_render", "function_98FB50", GAME_MEMBER(function_98FB50)},
+    {EXE_ROW(fn::other::std_Locinfo_ctor_00990b60), "auto_render", "std_Locinfo_ctor", GAME_MEMBER(std_Locinfo_ctor)},
+    {EXE_ROW(fn::other::std_runtime_error_copy_ctor_00990c20), "auto_render", "std_runtime_error_copy_ctor", GAME_MEMBER(std_runtime_error_copy_ctor)},
+    {EXE_ROW(fn::other::std_ctype_char_ctor_00990c90), "auto_render", "std_ctype_char_ctor", GAME_MEMBER(std_ctype_char_ctor)},
+    {s32(game::exe::fn::other::std_ctype_char_do_toupper_00990db0), "auto_render", "std_ctype_char_do_toupper", enter_990DB0},
+    {EXE_ROW(fn::render::function_990E00), "auto_render", "function_990E00", GAME_STDCALL(function_990E00)},
+    {EXE_ROW(fn::render::StdCtypeChar_RangeDispatch), "auto_render", "StdCtypeChar_RangeDispatch", GAME_MEMBER(StdCtypeChar_RangeDispatch)},
+    {EXE_ROW(fn::render::function_990E40), "auto_render", "function_990E40", GAME_STDCALL(function_990E40)},
+    {EXE_ROW(fn::render::function_990E80), "auto_render", "function_990E80", GAME_STDCALL(function_990E80)},
 };
 extern "C" const x32::Fn k3a_0098DD80 = GAME_MEMBER(function_98DD80); extern "C" void k3_0098DD80(x32::Cpu& c) { k3a_0098DD80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098F3B0 = GAME_MEMBER(function_98F3B0); extern "C" void k3_0098F3B0(x32::Cpu& c) { k3a_0098F3B0(c); }   // K3 direct target

@@ -320,7 +320,7 @@ void PanelOwner_KillDialog(PanelOwner* self, s32 arg1, char* to) {
         exe::PanelSequenceMap_EraseIterator(panelSequenceMap, local2, find2->field_0, find2->field_4);
         auto* string2 = as<String>(advance(&self->sequences, 12));
         if (exe::NativeString_EqualsInsensitive(&string, string2)) {
-            exe::NativeString_AssignCString(string2, 0xce3a0c);
+            exe::NativeString_AssignCString(string2, s32(game::exe::var::strings::empty));
             exe::PanelOwner_StopVoice(g_E198C4->panelOwner_A4);
             at<s32>(&self->sequences, 24) = 0;
         }
@@ -380,18 +380,18 @@ void PanelSequenceMap_BreakDialog(PanelSequenceMap* self, s32 name, char* host) 
 }
 
 x32::Rep rows[] = {
-    {0x44EF30, "auto_menu", "function_44EF30", GAME_MEMBER(function_44EF30)},
-    {0x44F020, "auto_menu", "function_44F020", GAME_MEMBER(function_44F020)},
-    {0x44F380, "auto_menu", "Record40_CE4B40_CopyConstruct", GAME_MEMBER(Record40_CE4B40_CopyConstruct)},
-    {0x44FA30, "auto_menu", "Panel_LoadDialogConfiguration", GAME_MEMBER(Panel_LoadDialogConfiguration)},
-    {0x450110, "auto_menu", "PanelSequencePair_Destroy", GAME_MEMBER(PanelSequencePair_Destroy)},
-    {0x4503D0, "auto_menu", "function_4503D0", GAME_MEMBER(function_4503D0)},
-    {0x450450, "auto_menu", "PanelSequencePair_CopyConstruct", GAME_MEMBER(PanelSequencePair_CopyConstruct)},
-    {0x4507D0, "auto_menu", "PanelSequence_ReadProperties", GAME_MEMBER(PanelSequence_ReadProperties)},
-    {0x4512E0, "auto_menu", "PanelSequenceMap_DestroySubtree", GAME_MEMBER(PanelSequenceMap_DestroySubtree)},
-    {0x4514A0, "auto_menu", "PanelOwner_KillDialog", GAME_MEMBER(PanelOwner_KillDialog)},
-    {0x451920, "auto_menu", "PanelSequenceMap_LookupOrInsert", GAME_MEMBER(PanelSequenceMap_LookupOrInsert)},
-    {0x451B90, "auto_menu", "PanelSequenceMap_BreakDialog", GAME_MEMBER(PanelSequenceMap_BreakDialog)},
+    {EXE_ROW(fn::menu::fn_44EF30), "auto_menu", "function_44EF30", GAME_MEMBER(function_44EF30)},
+    {EXE_ROW(fn::menu::fn_44F020), "auto_menu", "function_44F020", GAME_MEMBER(function_44F020)},
+    {EXE_ROW(fn::other::BSP_Record40_CE4B40_CopyConstruct), "auto_menu", "Record40_CE4B40_CopyConstruct", GAME_MEMBER(Record40_CE4B40_CopyConstruct)},
+    {EXE_ROW(fn::menu::Panel_LoadDialogConfiguration), "auto_menu", "Panel_LoadDialogConfiguration", GAME_MEMBER(Panel_LoadDialogConfiguration)},
+    {EXE_ROW(fn::other::BSP_PanelSequencePair_Destroy), "auto_menu", "PanelSequencePair_Destroy", GAME_MEMBER(PanelSequencePair_Destroy)},
+    {EXE_ROW(fn::menu::fn_4503D0), "auto_menu", "function_4503D0", GAME_MEMBER(function_4503D0)},
+    {EXE_ROW(fn::menu::PanelSequencePair_CopyConstruct), "auto_menu", "PanelSequencePair_CopyConstruct", GAME_MEMBER(PanelSequencePair_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_PanelSequence_ReadProperties), "auto_menu", "PanelSequence_ReadProperties", GAME_MEMBER(PanelSequence_ReadProperties)},
+    {EXE_ROW(fn::other::BSP_PanelSequenceMap_DestroySubtree), "auto_menu", "PanelSequenceMap_DestroySubtree", GAME_MEMBER(PanelSequenceMap_DestroySubtree)},
+    {EXE_ROW(fn::panelOwner::killDialog), "auto_menu", "PanelOwner_KillDialog", GAME_MEMBER(PanelOwner_KillDialog)},
+    {EXE_ROW(fn::other::BSP_PanelSequenceMap_LookupOrInsert), "auto_menu", "PanelSequenceMap_LookupOrInsert", GAME_MEMBER(PanelSequenceMap_LookupOrInsert)},
+    {EXE_ROW(fn::panelSequenceMap::breakDialog), "auto_menu", "PanelSequenceMap_BreakDialog", GAME_MEMBER(PanelSequenceMap_BreakDialog)},
 };
 extern "C" const x32::Fn k3a_0044EF30 = GAME_MEMBER(function_44EF30); extern "C" void k3_0044EF30(x32::Cpu& c) { k3a_0044EF30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044F020 = GAME_MEMBER(function_44F020); extern "C" void k3_0044F020(x32::Cpu& c) { k3a_0044F020(c); }   // K3 direct target

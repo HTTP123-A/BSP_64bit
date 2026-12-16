@@ -5,12 +5,12 @@
 #include "xsharedcd8eb0_lc4_types.h"
 
 namespace game::xsharedcd8eb0_lc4 {
-constexpr u32 kText_PERF_RENDERPIPE_FLUSH = 0xD687E4;   // "PERF_RENDERPIPE_FLUSH"
-constexpr u32 kText_PERF_SHADERACTIVATE = 0xD687FC;   // "PERF_SHADERACTIVATE"
-inline s32& g_E15118 = global<s32>(0xE15118);
-inline s32& g_109DB40 = global<s32>(0x109DB40);
-inline s32& g_109DB44 = global<s32>(0x109DB44);
+constexpr u32 kText_PERF_RENDERPIPE_FLUSH = game::exe::var::text::PERF_RENDERPIPE_FLUSH;   // "PERF_RENDERPIPE_FLUSH"
+constexpr u32 kText_PERF_SHADERACTIVATE = game::exe::var::text::PERF_SHADERACTIVATE;   // "PERF_SHADERACTIVATE"
+inline s32& g_E15118 = global<s32>(game::exe::var::data::data_E15118);
+inline s32& g_109DB40 = global<s32>(game::exe::var::data::data_109DB40);
+inline s32& g_109DB44 = global<s32>(game::exe::var::data::data_109DB44);
 namespace exe {
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 }
 }

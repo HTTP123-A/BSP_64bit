@@ -341,7 +341,7 @@ void HudMapScreen_Destruct(HudMapScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5A8600, "auto_menu", "HudMapScreen_Destruct", GAME_MEMBER(HudMapScreen_Destruct)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_Destruct), "auto_menu", "HudMapScreen_Destruct", GAME_MEMBER(HudMapScreen_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

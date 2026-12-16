@@ -14,7 +14,7 @@ void enter_876C98(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x876C98, "auto_mixed", "sub_876C98", enter_876C98},
+    {s32(game::exe::fn::shared::fn_876C98), "auto_mixed", "sub_876C98", enter_876C98},
 };
 const bool installed = install(rows);
 }  // namespace

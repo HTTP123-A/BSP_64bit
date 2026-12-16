@@ -1,6 +1,7 @@
 // xnetwork468cd0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork468cd0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork468cd0 {
@@ -43,7 +44,7 @@ Object_16* STL_Tree_EraseIterator(Out_of_range_std* self, Object_16* object, s32
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_17* child_8{};
     Object_17* child_43{};
@@ -241,7 +242,7 @@ s32 STL_Vector_InsertN_Record54(Object_12* self, u32, s32 arg2, u32 arg3, s32 ar
         const s32 value5 = (self->field_8 - value_4) / 84;
         value4 = value5;
     }
-    if (u32(0x30c30c3 - value4) < arg3) exe::function_490400();
+    if (u32(s32(maxItems(84)) - value4) < arg3) exe::function_490400();
     s32 value6{};
     if (value_4 == 0) {
         value6 = 0;
@@ -270,7 +271,7 @@ s32 STL_Vector_InsertN_Record54(Object_12* self, u32, s32 arg2, u32 arg3, s32 ar
         return exe::function_486950(arg2, self->field_8 - value11, &record54);
     }
     const s32 value13 = value >> 1;
-    auto* bad_alloc_std = u32(0x30c30c3 - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(84)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
     s32 value14{};
     if (value_4 == 0) {
         value14 = 0;
@@ -385,12 +386,12 @@ s32 STL_inst_751150(s32 i, s32 arg2, s32 arg3) {
 // 752020
 bool Metrics_StartLibrary() {
     if (!(g_F1AF20 & 1)) {
-        global<u32>(0xF1AF20) |= 1;
-        exe::function_A54010(0xE1AEE0u, 0xE1AF20u, 0x100000);
+        global<u32>(game::exe::var::data::data_F1AF20) |= 1;
+        exe::function_A54010(game::exe::var::data::data_E1AEE0, game::exe::var::data::data_E1AF20, 0x100000);
         g_E1AEE0 = kTable_MetricsStaticPool;
         exe::function_BF6FF5(kFunction_CDD6E0);
     }
-    exe::function_A51EE0(0xE1AEE0u);
+    exe::function_A51EE0(game::exe::var::data::data_E1AEE0);
     exe::function_A51D40();
     return true;
 }
@@ -551,31 +552,40 @@ void enter_A6CF60(Cpu& c) { enterPrivate(c, 0, [&] { return luaC_fullgc(incoming
 void enter_BE3FD0(Cpu& c) { enterPrivate(c, 0, [&] { return AllocationStats_LogStartupReport(incoming<s32>(c.eax), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x468CD0, "lanec_network", "STL_MapNativeStringPtr_Find", GAME_MEMBER(STL_MapNativeStringPtr_Find)},
-    {0x491F40, "lanec_network", "STL_Tree_EraseIterator", GAME_MEMBER(STL_Tree_EraseIterator)},
-    {0x493770, "lanec_network", "STL_Vector_InsertN_Record54", GAME_MEMBER(STL_Vector_InsertN_Record54)},
-    {0x4BCF00, "lanec_network", "function_4BCF00", GAME_MEMBER(function_4BCF00)},
-    {0x5B7790, "lanec_network", "VoiceLineQueue_Append", GAME_MEMBER(VoiceLineQueue_Append)},
-    {0x5B7840, "lanec_network", "OwnedObjectList_Clear", GAME_MEMBER(OwnedObjectList_Clear)},
-    {0x69BAE0, "lanec_network", "function_69BAE0", GAME_MEMBER(function_69BAE0)},
-    {0x69CB10, "lanec_network", "function_69CB10", GAME_MEMBER(function_69CB10)},
-    {0x751150, "lanec_network", "STL_inst_751150", GAME_CDECL(STL_inst_751150)},
-    {0x752020, "lanec_network", "Metrics_StartLibrary", GAME_STDCALL(Metrics_StartLibrary)},
-    {0x7521C0, "lanec_network", "STL_inst_7521C0", GAME_CDECL(STL_inst_7521C0)},
-    {0x8444E0, "lanec_network", "STL_UninitializedFillNShipyardHangars", GAME_REGISTERS(STL_UninitializedFillNShipyardHangars)},
-    {0x849330, "lanec_network", "STL_UninitializedFillNShipyardStock", GAME_REGISTERS(STL_UninitializedFillNShipyardStock)},
-    {0x9B75E0, "lanec_network", "BotApproachLevelBomb_Construct", GAME_MEMBER(BotApproachLevelBomb_Construct)},
-    {0xA4D494, "lanec_network", "function_A4D494", GAME_STDCALL(function_A4D494)},
-    {0xA4D5C6, "lanec_network", "XNetSetSystemLinkPort", GAME_STDCALL(XNetSetSystemLinkPort)},
-    {0xA4D5CC, "lanec_network", "XWSACleanup", GAME_STDCALL(XWSACleanup)},
-    {0xA4D5D2, "lanec_network", "XWSAStartup", GAME_STDCALL(XWSAStartup)},
-    {0xA4D5D8, "lanec_network", "XOnlineStartup", GAME_STDCALL(XOnlineStartup)},
-    {0xA4D5DE, "lanec_network", "XLiveInitializeEx", GAME_STDCALL(XLiveInitializeEx)},
-    {0xA6CF60, "lanec_network", "luaC_fullgc", enter_A6CF60},
-    {0xAA0F30, "lanec_network", "function_AA0F30", GAME_STDCALL(function_AA0F30)},
-    {0xBC7A60, "lanec_network", "NativeTaggedBCBD_ReadDword08", GAME_MEMBER(NativeTaggedBCBD_ReadDword08)},
-    {0xBE3FD0, "lanec_network", "AllocationStats_LogStartupReport", enter_BE3FD0},
+    {EXE_ROW(fn::other::STL_MapNativeStringPtr_Find), "lanec_network", "STL_MapNativeStringPtr_Find", GAME_MEMBER(STL_MapNativeStringPtr_Find)},
+    {EXE_ROW(fn::other::STL_Tree_EraseIterator_00491f40), "lanec_network", "STL_Tree_EraseIterator", GAME_MEMBER(STL_Tree_EraseIterator)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_Record54_00493770), "lanec_network", "STL_Vector_InsertN_Record54", GAME_MEMBER(STL_Vector_InsertN_Record54)},
+    {EXE_ROW(fn::network::function_4BCF00), "lanec_network", "function_4BCF00", GAME_MEMBER(function_4BCF00)},
+    {EXE_ROW(fn::network::VoiceLineQueue_Append), "lanec_network", "VoiceLineQueue_Append", GAME_MEMBER(VoiceLineQueue_Append)},
+    {EXE_ROW(fn::other::BSP_OwnedObjectList_Clear_005b7840), "lanec_network", "OwnedObjectList_Clear", GAME_MEMBER(OwnedObjectList_Clear)},
+    {EXE_ROW(fn::menu::fn_69BAE0), "lanec_network", "function_69BAE0", GAME_MEMBER(function_69BAE0)},
+    {EXE_ROW(fn::menu::fn_69CB10), "lanec_network", "function_69CB10", GAME_MEMBER(function_69CB10)},
+    {EXE_ROW(fn::other::STL_inst_00751150), "lanec_network", "STL_inst_751150", GAME_CDECL(STL_inst_751150)},
+    {EXE_ROW(fn::network::Metrics_StartLibrary), "lanec_network", "Metrics_StartLibrary", GAME_STDCALL(Metrics_StartLibrary)},
+    {EXE_ROW(fn::other::STL_inst_007521c0), "lanec_network", "STL_inst_7521C0", GAME_CDECL(STL_inst_7521C0)},
+    {EXE_ROW(fn::ships::STL_UninitializedFillNShipyardHangars_008444E0), "lanec_network", "STL_UninitializedFillNShipyardHangars", GAME_REGISTERS(STL_UninitializedFillNShipyardHangars)},
+    {EXE_ROW(fn::ships::STL_UninitializedFillNShipyardStock_00849330), "lanec_network", "STL_UninitializedFillNShipyardStock", GAME_REGISTERS(STL_UninitializedFillNShipyardStock)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachLevelBomb_Construct), "lanec_network", "BotApproachLevelBomb_Construct", GAME_MEMBER(BotApproachLevelBomb_Construct)},
+    {EXE_ROW(fn::network::fn_A4D494), "lanec_network", "function_A4D494", GAME_STDCALL(function_A4D494)},
+    {EXE_ROW(fn::network::XNetSetSystemLinkPort), "lanec_network", "XNetSetSystemLinkPort", GAME_STDCALL(XNetSetSystemLinkPort)},
+    {EXE_ROW(fn::network::XWSACleanup), "lanec_network", "XWSACleanup", GAME_STDCALL(XWSACleanup)},
+    {EXE_ROW(fn::network::XWSAStartup), "lanec_network", "XWSAStartup", GAME_STDCALL(XWSAStartup)},
+    {EXE_ROW(fn::network::XOnlineStartup), "lanec_network", "XOnlineStartup", GAME_STDCALL(XOnlineStartup)},
+    {EXE_ROW(fn::network::XLiveInitializeEx), "lanec_network", "XLiveInitializeEx", GAME_STDCALL(XLiveInitializeEx)},
+    {s32(game::exe::fn::script::luaC_fullgc), "lanec_network", "luaC_fullgc", enter_A6CF60},
+    {EXE_ROW(fn::network::fn_AA0F30), "lanec_network", "function_AA0F30", GAME_STDCALL(function_AA0F30)},
+    {EXE_ROW(fn::network::NativeTaggedBCBD_ReadDword08), "lanec_network", "NativeTaggedBCBD_ReadDword08", GAME_MEMBER(NativeTaggedBCBD_ReadDword08)},
+    {s32(game::exe::fn::other::BSP_AllocationStats_LogStartupReport), "lanec_network", "AllocationStats_LogStartupReport", enter_BE3FD0},
 };
+extern "C" const x32::Fn k3a_00468CD0 = GAME_MEMBER(STL_MapNativeStringPtr_Find); extern "C" void k3_00468CD0(x32::Cpu& c) { k3a_00468CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00491F40 = GAME_MEMBER(STL_Tree_EraseIterator); extern "C" void k3_00491F40(x32::Cpu& c) { k3a_00491F40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00493770 = GAME_MEMBER(STL_Vector_InsertN_Record54); extern "C" void k3_00493770(x32::Cpu& c) { k3a_00493770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005B7840 = GAME_MEMBER(OwnedObjectList_Clear); extern "C" void k3_005B7840(x32::Cpu& c) { k3a_005B7840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00751150 = GAME_CDECL(STL_inst_751150); extern "C" void k3_00751150(x32::Cpu& c) { k3a_00751150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007521C0 = GAME_CDECL(STL_inst_7521C0); extern "C" void k3_007521C0(x32::Cpu& c) { k3a_007521C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008444E0 = GAME_REGISTERS(STL_UninitializedFillNShipyardHangars); extern "C" void k3_008444E0(x32::Cpu& c) { k3a_008444E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00849330 = GAME_REGISTERS(STL_UninitializedFillNShipyardStock); extern "C" void k3_00849330(x32::Cpu& c) { k3a_00849330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA0F30 = GAME_STDCALL(function_AA0F30); extern "C" void k3_00AA0F30(x32::Cpu& c) { k3a_00AA0F30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

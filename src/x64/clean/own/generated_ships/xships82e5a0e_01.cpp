@@ -40,8 +40,8 @@ void function_82E990(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 }
 
 x32::Rep rows[] = {
-    {0x82E5A0, "auto_ships", "ShipIdleRecord_CopyConstruct", GAME_MEMBER(ShipIdleRecord_CopyConstruct)},
-    {0x82E990, "auto_ships", "function_82E990", GAME_MEMBER(function_82E990)},
+    {EXE_ROW(fn::ships::BSP_ShipIdleRecord_CopyConstruct), "auto_ships", "ShipIdleRecord_CopyConstruct", GAME_MEMBER(ShipIdleRecord_CopyConstruct)},
+    {EXE_ROW(fn::ships::fn_82E990), "auto_ships", "function_82E990", GAME_MEMBER(function_82E990)},
 };
 extern "C" const x32::Fn k3a_0082E5A0 = GAME_MEMBER(ShipIdleRecord_CopyConstruct); extern "C" void k3_0082E5A0(x32::Cpu& c) { k3a_0082E5A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082E990 = GAME_MEMBER(function_82E990); extern "C" void k3_0082E990(x32::Cpu& c) { k3a_0082E990(c); }   // K3 direct target

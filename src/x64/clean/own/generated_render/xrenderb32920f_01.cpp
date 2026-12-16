@@ -551,7 +551,7 @@ void D3D9Renderer_Destroy(D3D9Renderer* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB32920, "auto_render", "D3D9Renderer_Destroy", GAME_MEMBER(D3D9Renderer_Destroy)},
+    {EXE_ROW(fn::render::D3D9Renderer_Destroy), "auto_render", "D3D9Renderer_Destroy", GAME_MEMBER(D3D9Renderer_Destroy)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xscene4180a0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4180a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene4180a0 {
@@ -91,11 +92,11 @@ void enter_4255C0(Cpu& c) {
     u32 &eax = c.eax;
     u32& esp = c.esp;
     push(c, 0);
-    enter(c, esp, memory<u32>(0xCE222Cu), 0x4255C8u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_SetUnhandledExceptionFilter), game::exe::fn::shared::fn_4255C0 + 0x8);
     push(c, 1);
-    enter(c, esp, memory<u32>(0xCE2228u), 0x4255D0u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_GetCurrentProcess), game::exe::fn::shared::fn_4255C0 + 0x10);
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2224u), 0x4255D7u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_TerminateProcess), game::exe::fn::shared::fn_4255C0 + 0x17);
     eax = 1;
     c.esp = esp + 8; return;
 }
@@ -212,7 +213,7 @@ s32 STL_Pod10Vector_InsertN(Object_25* self, u32, s32 arg2, u32 arg3, Object_26*
         const s32 value6 = (self->field_8 - value_42) / 10;
         value5 = value6;
     }
-    if (u32(0x19999999 - value5) < arg3) exe::function_42A000();
+    if (u32(s32(maxItems(10)) - value5) < arg3) exe::function_42A000();
     s32 value7{};
     if (value_42 == 0) {
         value7 = 0;
@@ -241,7 +242,7 @@ s32 STL_Pod10Vector_InsertN(Object_25* self, u32, s32 arg2, u32 arg3, Object_26*
         return exe::STL_Pod10Range_Fill(arg2, self->field_8 - value12, &local);
     }
     const s32 value14 = value2 >> 1;
-    auto* bad_alloc_std = u32(0x19999999 - value14) >= value2 ? pointer<Bad_alloc_std>(s32(value2) + value14) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(10)) - value14) >= value2 ? pointer<Bad_alloc_std>(s32(value2) + value14) : nullptr;
     s32 value15{};
     if (value_42 == 0) {
         value15 = 0;
@@ -326,32 +327,40 @@ void function_42ABE0(u32) {
 }
 
 x32::Rep rows[] = {
-    {0x4180A0, "lanec_scene", "TerrainGridLayer_CellToWorld", GAME_MEMBER(TerrainGridLayer_CellToWorld)},
-    {0x419710, "lanec_scene", "STL_Vector12_CopyBackward", GAME_CDECL(STL_Vector12_CopyBackward)},
-    {0x4197F0, "lanec_scene", "STL_Pod12Range_CopyBackward", GAME_CDECL(STL_Pod12Range_CopyBackward)},
-    {0x41EF90, "lanec_scene", "TerrainGridLayer_Serialize", GAME_MEMBER(TerrainGridLayer_Serialize)},
-    {0x41F130, "lanec_scene", "TerrainGrid_SaveLayers", GAME_MEMBER(TerrainGrid_SaveLayers)},
-    {0x4255C0, "lanec_scene", "sub_4255C0", enter_4255C0},
-    {0x428260, "lanec_scene", "function_428260", GAME_MEMBER(function_428260)},
-    {0x429010, "lanec_scene", "BitCursor_WriteSignedByteBits", GAME_MEMBER(BitCursor_WriteSignedByteBits)},
-    {0x429030, "lanec_scene", "BitCursor_WriteSignedWordBits", GAME_MEMBER(BitCursor_WriteSignedWordBits)},
-    {0x4298F0, "lanec_scene", "STL_Pod10Range_Copy", GAME_CDECL(STL_Pod10Range_Copy)},
-    {0x429970, "lanec_scene", "STL_Pod10Range_CopyBackward", GAME_CDECL(STL_Pod10Range_CopyBackward)},
-    {0x4299D0, "lanec_scene", "STL_Pod10Range_UninitializedCopy", GAME_REGISTERS(STL_Pod10Range_UninitializedCopy)},
-    {0x429C80, "lanec_scene", "STL_Pod10Range_Fill", GAME_CDECL(STL_Pod10Range_Fill)},
-    {0x429CD0, "lanec_scene", "STL_Pod10Range_UninitializedFillN", GAME_REGISTERS(STL_Pod10Range_UninitializedFillN)},
-    {0x42A0E0, "lanec_scene", "STL_Pod10Vector_InsertN", GAME_MEMBER(STL_Pod10Vector_InsertN)},
-    {0x42A8A0, "lanec_scene", "CameraMover_GetTickElement", GAME_MEMBER(CameraMover_GetTickElement)},
-    {0x42A8B0, "lanec_scene", "CameraMover_FocusEntityNoop", GAME_STDCALL(CameraMover_FocusEntityNoop)},
-    {0x42A8C0, "lanec_scene", "CameraMover_FocusPointNoop", GAME_STDCALL(CameraMover_FocusPointNoop)},
-    {0x42A8D0, "lanec_scene", "CameraMover_AdoptFromNoop", GAME_STDCALL(CameraMover_AdoptFromNoop)},
-    {0x42A8E0, "lanec_scene", "CameraMover_GetViewKind", GAME_STDCALL(CameraMover_GetViewKind)},
-    {0x42A8F0, "lanec_scene", "CameraMover_GetModeName", GAME_STDCALL(CameraMover_GetModeName)},
-    {0x42A900, "lanec_scene", "CameraMover_GetTarget", GAME_STDCALL(CameraMover_GetTarget)},
-    {0x42A9F0, "lanec_scene", "function_42A9F0", GAME_STDCALL(function_42A9F0)},
-    {0x42AAC0, "lanec_scene", "function_42AAC0", GAME_STDCALL(function_42AAC0)},
-    {0x42ABE0, "lanec_scene", "function_42ABE0", GAME_STDCALL(function_42ABE0)},
+    {EXE_ROW(fn::scene::TerrainGridLayer_CellToWorld), "lanec_scene", "TerrainGridLayer_CellToWorld", GAME_MEMBER(TerrainGridLayer_CellToWorld)},
+    {EXE_ROW(fn::scene::STL_Vector12_CopyBackward), "lanec_scene", "STL_Vector12_CopyBackward", GAME_CDECL(STL_Vector12_CopyBackward)},
+    {EXE_ROW(fn::scene::STL_Pod12Range_CopyBackward), "lanec_scene", "STL_Pod12Range_CopyBackward", GAME_CDECL(STL_Pod12Range_CopyBackward)},
+    {EXE_ROW(fn::ocean::BSP_TerrainGridLayer_Serialize), "lanec_scene", "TerrainGridLayer_Serialize", GAME_MEMBER(TerrainGridLayer_Serialize)},
+    {EXE_ROW(fn::scene::TerrainGrid_SaveLayers), "lanec_scene", "TerrainGrid_SaveLayers", GAME_MEMBER(TerrainGrid_SaveLayers)},
+    {s32(game::exe::fn::shared::fn_4255C0), "lanec_scene", "sub_4255C0", enter_4255C0},
+    {EXE_ROW(fn::ships::fn_428260), "lanec_scene", "function_428260", GAME_MEMBER(function_428260)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteSignedByteBits), "lanec_scene", "BitCursor_WriteSignedByteBits", GAME_MEMBER(BitCursor_WriteSignedByteBits)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteSignedWordBits), "lanec_scene", "BitCursor_WriteSignedWordBits", GAME_MEMBER(BitCursor_WriteSignedWordBits)},
+    {EXE_ROW(fn::other::STL_Pod10Range_Copy_004298F0), "lanec_scene", "STL_Pod10Range_Copy", GAME_CDECL(STL_Pod10Range_Copy)},
+    {EXE_ROW(fn::scene::STL_Pod10Range_CopyBackward), "lanec_scene", "STL_Pod10Range_CopyBackward", GAME_CDECL(STL_Pod10Range_CopyBackward)},
+    {EXE_ROW(fn::app::STL_Pod10Range_UninitializedCopy_004299D0), "lanec_scene", "STL_Pod10Range_UninitializedCopy", GAME_REGISTERS(STL_Pod10Range_UninitializedCopy)},
+    {EXE_ROW(fn::other::STL_Pod10Range_Fill_00429C80), "lanec_scene", "STL_Pod10Range_Fill", GAME_CDECL(STL_Pod10Range_Fill)},
+    {EXE_ROW(fn::app::STL_Pod10Range_UninitializedFillN_00429CD0), "lanec_scene", "STL_Pod10Range_UninitializedFillN", GAME_REGISTERS(STL_Pod10Range_UninitializedFillN)},
+    {EXE_ROW(fn::other::STL_Pod10Vector_InsertN_0042A0E0), "lanec_scene", "STL_Pod10Vector_InsertN", GAME_MEMBER(STL_Pod10Vector_InsertN)},
+    {EXE_ROW(fn::scene::CameraMover_GetTickElement), "lanec_scene", "CameraMover_GetTickElement", GAME_MEMBER(CameraMover_GetTickElement)},
+    {EXE_ROW(fn::scene::CameraMover_FocusEntityNoop), "lanec_scene", "CameraMover_FocusEntityNoop", GAME_STDCALL(CameraMover_FocusEntityNoop)},
+    {EXE_ROW(fn::scene::CameraMover_FocusPointNoop), "lanec_scene", "CameraMover_FocusPointNoop", GAME_STDCALL(CameraMover_FocusPointNoop)},
+    {EXE_ROW(fn::scene::CameraMover_AdoptFromNoop), "lanec_scene", "CameraMover_AdoptFromNoop", GAME_STDCALL(CameraMover_AdoptFromNoop)},
+    {EXE_ROW(fn::scene::CameraMover_GetViewKind), "lanec_scene", "CameraMover_GetViewKind", GAME_STDCALL(CameraMover_GetViewKind)},
+    {EXE_ROW(fn::scene::CameraMover_GetModeName), "lanec_scene", "CameraMover_GetModeName", GAME_STDCALL(CameraMover_GetModeName)},
+    {EXE_ROW(fn::scene::CameraMover_GetTarget), "lanec_scene", "CameraMover_GetTarget", GAME_STDCALL(CameraMover_GetTarget)},
+    {EXE_ROW(fn::scene::function_42A9F0), "lanec_scene", "function_42A9F0", GAME_STDCALL(function_42A9F0)},
+    {EXE_ROW(fn::scene::function_42AAC0), "lanec_scene", "function_42AAC0", GAME_STDCALL(function_42AAC0)},
+    {EXE_ROW(fn::scene::function_42ABE0), "lanec_scene", "function_42ABE0", GAME_STDCALL(function_42ABE0)},
 };
+extern "C" const x32::Fn k3a_00428260 = GAME_MEMBER(function_428260); extern "C" void k3_00428260(x32::Cpu& c) { k3a_00428260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429010 = GAME_MEMBER(BitCursor_WriteSignedByteBits); extern "C" void k3_00429010(x32::Cpu& c) { k3a_00429010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429030 = GAME_MEMBER(BitCursor_WriteSignedWordBits); extern "C" void k3_00429030(x32::Cpu& c) { k3a_00429030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004298F0 = GAME_CDECL(STL_Pod10Range_Copy); extern "C" void k3_004298F0(x32::Cpu& c) { k3a_004298F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004299D0 = GAME_REGISTERS(STL_Pod10Range_UninitializedCopy); extern "C" void k3_004299D0(x32::Cpu& c) { k3a_004299D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429C80 = GAME_CDECL(STL_Pod10Range_Fill); extern "C" void k3_00429C80(x32::Cpu& c) { k3a_00429C80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429CD0 = GAME_REGISTERS(STL_Pod10Range_UninitializedFillN); extern "C" void k3_00429CD0(x32::Cpu& c) { k3a_00429CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042A0E0 = GAME_MEMBER(STL_Pod10Vector_InsertN); extern "C" void k3_0042A0E0(x32::Cpu& c) { k3a_0042A0E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

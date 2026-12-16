@@ -40,7 +40,7 @@ void Dyn_LCPSolver_StoreContactImpulses(Object_1* object) {
 }
 
 x32::Rep rows[] = {
-    {0xC35020, "auto_physics", "Dyn_LCPSolver_StoreContactImpulses", GAME_STDCALL(Dyn_LCPSolver_StoreContactImpulses)},
+    {EXE_ROW(fn::physics::Dyn_LCPSolver_StoreContactImpulses), "auto_physics", "Dyn_LCPSolver_StoreContactImpulses", GAME_STDCALL(Dyn_LCPSolver_StoreContactImpulses)},
 };
 const bool installed = install(rows);
 }  // namespace

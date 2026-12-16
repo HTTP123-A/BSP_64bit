@@ -213,8 +213,8 @@ ReconSubscription* ReconSubscription_Construct(ReconSubscription* self) {
 }
 
 x32::Rep rows[] = {
-    {0x977DA0, "auto_ships", "WarningManager_ReportCaptureShip", GAME_MEMBER(WarningManager_ReportCaptureShip)},
-    {0x97A220, "auto_ships", "ReconSubscription_Construct", GAME_MEMBER(ReconSubscription_Construct)},
+    {EXE_ROW(fn::warningManager::reportCaptureShip), "auto_ships", "WarningManager_ReportCaptureShip", GAME_MEMBER(WarningManager_ReportCaptureShip)},
+    {EXE_ROW(fn::ships::ReconSubscription_Construct), "auto_ships", "ReconSubscription_Construct", GAME_MEMBER(ReconSubscription_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

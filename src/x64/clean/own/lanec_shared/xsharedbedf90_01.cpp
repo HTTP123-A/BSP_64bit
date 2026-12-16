@@ -15,8 +15,8 @@ void* FrameClock_GetCurrent(FrameClock* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBEDF90, "lanec_shared", "function_BEDF90", GAME_STDCALL(function_BEDF90)},
-    {0xBEE050, "lanec_shared", "FrameClock_GetCurrent", GAME_MEMBER(FrameClock_GetCurrent)},
+    {EXE_ROW(fn::shared::function_BEDF90), "lanec_shared", "function_BEDF90", GAME_STDCALL(function_BEDF90)},
+    {EXE_ROW(fn::shared::FrameClock_GetCurrent), "lanec_shared", "FrameClock_GetCurrent", GAME_MEMBER(FrameClock_GetCurrent)},
 };
 const bool installed = install(rows);
 }  // namespace

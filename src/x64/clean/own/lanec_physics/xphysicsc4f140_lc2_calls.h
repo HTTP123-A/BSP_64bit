@@ -6,7 +6,7 @@
 namespace game::xphysicsc4f140_lc2 {
 
 namespace exe {
-inline float Math_AbsFloat(Word a1) { return callFloat(0x401170, 0, {a1}); }
-inline float Math_SqrtFloat(Word a1) { return callFloat(0x4011D0, 0, {a1}); }
+inline float Math_AbsFloat(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_AbsFloat, 0, {a1}); }
+inline float Math_SqrtFloat(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_SqrtFloat, 0, {a1}); }
 }
 }

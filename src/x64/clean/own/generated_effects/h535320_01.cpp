@@ -19,7 +19,7 @@ s32 Material_CreateForEffectName(Material* self) {
 }
 
 x32::Rep rows[] = {
-    {0x535320, "auto_effects", "Material_CreateForEffectName", GAME_MEMBER(Material_CreateForEffectName)},
+    {EXE_ROW(fn::menu::createMaterial), "auto_effects", "Material_CreateForEffectName", GAME_MEMBER(Material_CreateForEffectName)},
 };
 const bool installed = install(rows);
 }  // namespace

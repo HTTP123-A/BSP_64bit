@@ -17,10 +17,11 @@ if a[0]=='--remake':
 D=dict(l.split() for l in open(T)); on=None
 if '--on' in a: on={p[0].upper() for p in (l.rstrip('\n').split('\t') for l in open(a[a.index('--on')+1],encoding='utf8')) if len(p)>3 and p[3].strip()!='0'}
 L=set(); n=0
+sys.path.insert(0,a[0]+'/clean'); import exe_rows; _A=exe_rows.names(a[0]+'/clean')   # row keys EXE_ROW(fn::name) -> numbers
 for d,_,F in os.walk(a[0]+'/clean/own'):
     for f in F:
         if not f.endswith(('.cpp','.inc')): continue
-        s=open(d+'/'+f,encoding='utf8',errors='replace').read(); vo=set(re.findall(r'^\s*(?:static |template <[^>]*> )?void (\w+)\(',s,re.M)); nv=set(re.findall(r'^\s*(?!void|static\s+void|template\s*<[^>]*>\s*void|return|else)[\w:<>*& ]+[ *&](\w+)\([^;]*\{',s,re.M))
+        s=exe_rows.numbers(open(d+'/'+f,encoding='utf8',errors='replace').read(),_A); vo=set(re.findall(r'^\s*(?:static |template <[^>]*> )?void (\w+)\(',s,re.M)); nv=set(re.findall(r'^\s*(?!void|static\s+void|template\s*<[^>]*>\s*void|return|else)[\w:<>*& ]+[ *&](\w+)\([^;]*\{',s,re.M))
         for v,m in re.findall(r'\{\s*0x([0-9A-Fa-f]+), "\w+", "[^"]+", \w+\(([\w:]+)[<)]',s)+re.findall(r'(?:THISCALL|STDCALL|CDECL|FASTCALL|MEMBER)\w*\(0x([0-9A-Fa-f]+), "[^"]+", ([\w:]+)',s):
             n+=1; k=m.split('::')[-1]; v='%08X'%int(v,16)
             if k in vo and k not in nv and v in D and (on is None or v in on): L.add((v,k,f,D[v]))

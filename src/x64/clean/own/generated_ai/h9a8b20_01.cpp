@@ -148,7 +148,7 @@ void BotStateDogfightManeuver_Tick(BotStateDogfightManeuver* self, float seconds
 }
 
 x32::Rep rows[] = {
-    {0x9A8B20, "auto_ai", "BotStateDogfightManeuver_Tick", GAME_MEMBER(BotStateDogfightManeuver_Tick)},
+    {EXE_ROW(fn::ai::BotStateDogfightManeuver_Tick), "auto_ai", "BotStateDogfightManeuver_Tick", GAME_MEMBER(BotStateDogfightManeuver_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

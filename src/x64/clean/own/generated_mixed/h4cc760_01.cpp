@@ -20,7 +20,7 @@ void ReferencePointerRange_Release(ReferencePointerRange* self, ReferencePointer
 }
 
 x32::Rep rows[] = {
-    {0x4CC760, "auto_mixed", "ReferencePointerRange_Release", GAME_REGISTERS(ReferencePointerRange_Release)},
+    {EXE_ROW(fn::other::BSP_ReferencePointerRange_Release), "auto_mixed", "ReferencePointerRange_Release", GAME_REGISTERS(ReferencePointerRange_Release)},
 };
 extern "C" const x32::Fn k3a_004CC760 = GAME_REGISTERS(ReferencePointerRange_Release); extern "C" void k3_004CC760(x32::Cpu& c) { k3a_004CC760(c); }   // K3 direct target
 const bool installed = install(rows);

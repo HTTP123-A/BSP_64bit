@@ -5,7 +5,7 @@
 namespace game::h6f1440 {
 namespace {
 // 6F1440
-constexpr u32 kPool = 0xE199B0;
+constexpr u32 kPool = game::exe::var::data::data_E199B0;
 enum DeviceFunction { kGetDeclaration = 14, kGetEffect = 18, kMakeVertexBuffer = 23, kMakeIndexBuffer = 24, kGetTexture = 25 };
 enum VertexBufferFunction { kLockVertices = 4, kUnlockVertices = 5 };
 enum IndexBufferFunction { kLockIndices = 3, kUnlockIndices = 4 };
@@ -92,7 +92,7 @@ FogCloudModel* FogCloudModel_Create(float height, s32 color) {
 }
 
 x32::Rep rows[] = {
-    {0x6F1440, "auto_effects", "FogCloudModel_Create", GAME_STDCALL(FogCloudModel_Create)},
+    {EXE_ROW(fn::render::BSP_FogCloudModel_Create), "auto_effects", "FogCloudModel_Create", GAME_STDCALL(FogCloudModel_Create)},
 };
 extern "C" const x32::Fn k3a_006F1440 = GAME_STDCALL(FogCloudModel_Create); extern "C" void k3_006F1440(x32::Cpu& c) { k3a_006F1440(c); }   // K3 direct target
 const bool installed = install(rows);

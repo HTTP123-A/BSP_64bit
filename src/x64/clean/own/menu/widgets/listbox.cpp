@@ -37,14 +37,14 @@ void chooseIndex(ListBox* w, s32 index) {                                 // not
 void chooseSilently(ListBox* w, s32 index) {                              // without telling the listener
     const Ref<void> listener = w->rowListener;
     w->rowListener.address = 0;
-    call(calls::kSelectRow, w, {index});
+    call(exe::fn::listbox::selectRow, w, {index});
     w->rowListener = listener;
 }
 void enableRow(ListBox* w, s32 index, bool on) {
     Rows::Node* node = nodeAt(w, index);
     if (node != w->rows.head.get()) node->value->isDisabled = !on;
 }
-void addRow(ListBox* w, Widget* row, u32 data, u32 a, u32 b) { row->userData = data; callVia<u32>(k3_00A9D750, 0xA9D750, w, {row, a, b}); }
+void addRow(ListBox* w, Widget* row, u32 data, u32 a, u32 b) { row->userData = data; callVia<u32>(k3_00A9D750, ::game::exe::fn::guiListbox::insertRow, w, {row, a, b}); }
 void moveUp(ListBox* w, s32 count) {                                      // the last rows go down by half their height each
     Rows::Node* node = w->rows.head.get();
     for (; count > 0; --count) {
@@ -71,31 +71,31 @@ void useOnly(ListBox* w, ListBox* a, ListBox* b) {                        // one
 }
 void setShare(ListBox* w, float share, bool layRows) {
     w->unknown124 = share;
-    if (layRows) for (const Ref<Widget>& row : w->rows) callVia<u32>(k3_00A9BB70, 0xA9BB70, w, {row, 1});
+    if (layRows) for (const Ref<Widget>& row : w->rows) callVia<u32>(k3_00A9BB70, ::game::exe::fn::guiListbox::layoutItem, w, {row, 1});
 }
 // in a list that is not in use all rows are drawn as out of use, but for the chosen one
 void setListActive(ListBox* w, u32 on) {
-    call(0xAA6A30, w, {on});
+    call(::game::exe::fn::guiWidget::setActive, w, {on});
     if (static_cast<u8>(on) || w->staysActive == static_cast<u8>(on)) return;
     for (Rows::Node* node = w->rows.head->next.get(); node != w->rows.head.get(); node = node->next.get())
         lookOfRow(w, node, node == w->chosen.get() ? RowLook::kChosen : RowLook::kOutOfUse);
 }
 void showList(ListBox* w, u32 on) {
-    call(0xAA8530, w, {on});
+    call(::game::exe::fn::guiWidget::setVisible, w, {on});
     if (w->highlightNumber != -1) callVirtual(highlightOf(w), 13, {on});
 }
 void applyState(void*, Widget* part, s32 state) {                         // how one part of a row looks
     if (kindOf(part) == kText) {
-        if (field<s32>(part, 0xEC) == 1 && callVia<bool>(k3_00425850, 0x425850, &field<String>(part, 0xF4), {Text("globals.live")})) setColour(part, {1, 1, 1, 1});
+        if (field<s32>(part, 0xEC) == 1 && callVia<bool>(k3_00425850, ::game::exe::fn::nativeString::equalsCStringInsensitive, &field<String>(part, 0xF4), {Text("globals.live")})) setColour(part, {1, 1, 1, 1});
         else callVirtual(part, 32, {state});
     } else if (kindOf(part) == kIcon) setFrame(part, state);
 }
 void destroyList(ListBox* w) {
-    w->table = 0xD5BBF8;
+    w->table = ::game::exe::vtable::MenuList;
     w->names.destroy();
-    call(0xA9B740, &w->unknown14C);
-    call(0xA9B740, &w->rows);
-    call(kDestroyWidget, w);
+    call(::game::exe::fn::guiWidgetChildList::destroyStorage, &w->unknown14C);
+    call(::game::exe::fn::guiWidgetChildList::destroyStorage, &w->rows);
+    call(exe::fn::menu::destroyWidget, w);
 }
 Rows* rowsOf(ListBox* w) { return &w->rows; }
 s32 rowIsUsable(const u8* s, s32 row) { return s[0xC + row] && !s[0x10C + row]; }

@@ -688,7 +688,7 @@ void ShipAiDebug_DrawPlan(ShipAiDebug* self) {
     const float x_54 = self->field_54;
     debugDraw.field_4 = 0.0f;
     debugDraw.field_8 = x_54;
-    exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A6F0u, 1e+01f, 0xF8A6F0u, 1);
+    exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A6F0, 1e+01f, game::exe::var::data::data_F8A6F0, 1);
     const u32 global_F8A6D8 = g_F8A6D8;
     if (!(global_F8A6D8 & 1)) {
         const u32 value2 = global_F8A6D8 | 1;
@@ -710,25 +710,25 @@ void ShipAiDebug_DrawPlan(ShipAiDebug* self) {
     const float x_5C = self->field_5C;
     debugDraw.field_0 = x_58;
     debugDraw.field_8 = x_5C;
-    exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A6C8u, 1e+01f, 0xF8A6C8u, 1);
+    exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A6C8, 1e+01f, game::exe::var::data::data_F8A6C8, 1);
 }
 
 // ---- functions whose arguments come in registers
 void enter_9DC060(Cpu& c) { enterPrivate(c, 0, [&] { return ShipAi_RefreshContactTrack_Provisional(incoming<ShipAi*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x9DB380, "auto_ai", "ShipAiObserverMember_DestructA", GAME_MEMBER(ShipAiObserverMember_DestructA)},
-    {0x9DB3D0, "auto_ai", "ShipAiObserverMember_DestructB", GAME_MEMBER(ShipAiObserverMember_DestructB)},
-    {0x9DB420, "auto_ai", "ShipAiObserverMember_DestructC", GAME_MEMBER(ShipAiObserverMember_DestructC)},
-    {0x9DB470, "auto_ai", "ShipAiBrain_DestructMembers", GAME_MEMBER(ShipAiBrain_DestructMembers)},
-    {0x9DBBC0, "auto_ai", "LinkedList_ElementAt", GAME_MEMBER(LinkedList_ElementAt)},
-    {0x9DBDB0, "auto_ai", "ShipAiPathPlan_DestructBody", GAME_MEMBER(ShipAiPathPlan_DestructBody)},
-    {0x9DBDF0, "auto_ai", "function_9DBDF0", GAME_MEMBER(function_9DBDF0)},
-    {0x9DBEF0, "auto_ai", "function_9DBEF0", GAME_MEMBER(function_9DBEF0)},
-    {0x9DC060, "auto_ai", "ShipAi_RefreshContactTrack_Provisional", enter_9DC060},
-    {0x9DC2E0, "auto_ai", "ShipAiAvoidZoneSearcher_FreeBearing", GAME_MEMBER(ShipAiAvoidZoneSearcher_FreeBearing)},
-    {0x9DD540, "auto_ai", "ShipAi_ObstacleNodeClipRay", GAME_MEMBER(ShipAi_ObstacleNodeClipRay)},
-    {0x9DD9C0, "auto_ai", "ShipAiDebug_DrawPlan", GAME_MEMBER(ShipAiDebug_DrawPlan)},
+    {EXE_ROW(fn::ai::ShipAiObserverMember_DestructA), "auto_ai", "ShipAiObserverMember_DestructA", GAME_MEMBER(ShipAiObserverMember_DestructA)},
+    {EXE_ROW(fn::ai::ShipAiObserverMember_DestructB), "auto_ai", "ShipAiObserverMember_DestructB", GAME_MEMBER(ShipAiObserverMember_DestructB)},
+    {EXE_ROW(fn::ai::ShipAiObserverMember_DestructC), "auto_ai", "ShipAiObserverMember_DestructC", GAME_MEMBER(ShipAiObserverMember_DestructC)},
+    {EXE_ROW(fn::ships::BSP_ShipAiBrain_DestructMembers), "auto_ai", "ShipAiBrain_DestructMembers", GAME_MEMBER(ShipAiBrain_DestructMembers)},
+    {EXE_ROW(fn::other::BSP_LinkedList_ElementAt), "auto_ai", "LinkedList_ElementAt", GAME_MEMBER(LinkedList_ElementAt)},
+    {EXE_ROW(fn::ships::BSP_ShipAiPathPlan_DestructBody), "auto_ai", "ShipAiPathPlan_DestructBody", GAME_MEMBER(ShipAiPathPlan_DestructBody)},
+    {EXE_ROW(fn::AI::fn_9DBDF0), "auto_ai", "function_9DBDF0", GAME_MEMBER(function_9DBDF0)},
+    {EXE_ROW(fn::ai::function_9DBEF0), "auto_ai", "function_9DBEF0", GAME_MEMBER(function_9DBEF0)},
+    {s32(game::exe::fn::ships::BSP_ShipAi_RefreshContactTrack_Provisional), "auto_ai", "ShipAi_RefreshContactTrack_Provisional", enter_9DC060},
+    {EXE_ROW(fn::ships::BSP_ShipAiAvoidZoneSearcher_FreeBearing), "auto_ai", "ShipAiAvoidZoneSearcher_FreeBearing", GAME_MEMBER(ShipAiAvoidZoneSearcher_FreeBearing)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeClipRay), "auto_ai", "ShipAi_ObstacleNodeClipRay", GAME_MEMBER(ShipAi_ObstacleNodeClipRay)},
+    {EXE_ROW(fn::render::BSP_ShipAiDebug_DrawPlan), "auto_ai", "ShipAiDebug_DrawPlan", GAME_MEMBER(ShipAiDebug_DrawPlan)},
 };
 extern "C" const x32::Fn k3a_009DB470 = GAME_MEMBER(ShipAiBrain_DestructMembers); extern "C" void k3_009DB470(x32::Cpu& c) { k3a_009DB470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DBDF0 = GAME_MEMBER(function_9DBDF0); extern "C" void k3_009DBDF0(x32::Cpu& c) { k3a_009DBDF0(c); }   // K3 direct target

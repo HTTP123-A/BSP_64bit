@@ -7,6 +7,6 @@
 namespace game::xscript8690f0e {
 
 namespace exe {
-inline s32 FadingForceEvent_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00873560, 0x873560, self, {a1, a2}); }
+inline s32 FadingForceEvent_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00873560, game::exe::fn::other::BSP_FadingForceEvent_Construct, self, {a1, a2}); }
 }
 }

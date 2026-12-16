@@ -7,18 +7,18 @@
 namespace game::xscene7b3920e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 function_BF9010(Word a1, Word a2, Word a3) { return call<s32>(0xBF9010, 0, {a1, a2, a3}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 STL_CheckedDwordVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x505D50, self, {a1, a2, a3, a4}); }
-inline s32 Model_FindNoteNode(Word self, Word a1) { return call<s32>(0x71AD50, self, {a1}); }
-inline s32 Node_CollectChildrenByNamePrefix(Word self, Word a1, Word a2) { return callVia<s32>(k3_0071BA20, 0x71BA20, self, {a1, a2}); }
-inline s32 ScenePath_LoadSourceHolder(Word self, Word a1) { return callVia<s32>(k3_007B34F0, 0x7B34F0, self, {a1}); }
-inline s32 STL_String_AppendPtrCount(Word self, Word a1, Word a2) { return call<s32>(0x7B7CC0, self, {a1, a2}); }
-inline s32 function_7F78C0(Word self) { return call<s32>(0x7F78C0, self); }
-inline bool Profile_IsUnlockSatisfied(Word self, Word a1) { return callVia<bool>(k3_007FC4C0, 0x7FC4C0, self, {a1}); }
-inline s32 Entity_InheritRaceAndActivate(Word self) { return callVia<s32>(k3_00923840, 0x923840, self); }
-inline s32 MissionEntity_Kill(Word self, Word a1) { return callVia<s32>(k3_00926D90, 0x926D90, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 function_BF9010(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_BF9010, 0, {a1, a2, a3}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 STL_CheckedDwordVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, self, {a1, a2, a3, a4}); }
+inline s32 Model_FindNoteNode(Word self, Word a1) { return call<s32>(game::exe::fn::node::find, self, {a1}); }
+inline s32 Node_CollectChildrenByNamePrefix(Word self, Word a1, Word a2) { return callVia<s32>(k3_0071BA20, game::exe::fn::other::BSP_Node_CollectChildrenByNamePrefix, self, {a1, a2}); }
+inline s32 ScenePath_LoadSourceHolder(Word self, Word a1) { return callVia<s32>(k3_007B34F0, game::exe::fn::other::BSP_ScenePath_LoadSourceHolder, self, {a1}); }
+inline s32 STL_String_AppendPtrCount(Word self, Word a1, Word a2) { return callVia<s32>(k3_007B7CC0, game::exe::fn::other::STL_String_AppendPtrCount_007b7cc0, self, {a1, a2}); }
+inline s32 function_7F78C0(Word self) { return callVia<s32>(k3_007F78C0, game::exe::fn::other::fn_7F78C0, self); }
+inline bool Profile_IsUnlockSatisfied(Word self, Word a1) { return callVia<bool>(k3_007FC4C0, game::exe::fn::profile::isUnlockSatisfied, self, {a1}); }
+inline s32 Entity_InheritRaceAndActivate(Word self) { return callVia<s32>(k3_00923840, game::exe::fn::physics::wakeThing, self); }
+inline s32 MissionEntity_Kill(Word self, Word a1) { return callVia<s32>(k3_00926D90, game::exe::fn::entity::remove, self, {a1}); }
 }
 }

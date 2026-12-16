@@ -7,7 +7,7 @@
 namespace game::xsounda7a6b0e {
 
 namespace exe {
-inline s32 SoundSample_GetPcmLength(Word self) { return callVia<s32>(k3_00A81870, 0xA81870, self); }
-inline s32 function_C2DE18(Word a1, Word a2, Word a3) { return call<s32>(0xC2DE18, 0, {a1, a2, a3}); }
+inline s32 SoundSample_GetPcmLength(Word self) { return callVia<s32>(k3_00A81870, game::exe::fn::sound::BSP_SoundSample_GetPcmLength, self); }
+inline s32 function_C2DE18(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_C2DE18, 0, {a1, a2, a3}); }
 }
 }

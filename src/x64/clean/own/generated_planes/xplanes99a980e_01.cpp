@@ -30,7 +30,7 @@ float PilotCommand_HeadingDiffFromLivePlane(PilotCommand* self) {
 // 9B33F0
 void LandTask_EndRetainedSquadronLanding(BotTaskLand* self) {
     auto* planeSquadron_404 = self->planeSquadron_404.get();
-    if (!planeSquadron_404 || callVirtual<s32>(planeSquadron_404, 93) == 0 || callVirtual<s32>(self->planeSquadron_404.get(), 93) != 0xe08fa0) {
+    if (!planeSquadron_404 || callVirtual<s32>(planeSquadron_404, 93) == 0 || callVirtual<s32>(self->planeSquadron_404.get(), 93) != game::exe::var::ship::moveCommand) {
         auto* planeSquadron_4042 = self->planeSquadron_404.get();
         if (planeSquadron_4042) exe::PlaneSquadron_EndLandingAndRequestLeader(planeSquadron_4042);
     }
@@ -173,7 +173,7 @@ void function_9F8690(Object_19* self, u32, s32 arg2, u32 arg3, Object_20* object
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 2) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
-    if (u32(0x3fffffff - value2) < arg3) exe::function_4CF620();
+    if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_4CF620();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -194,7 +194,7 @@ void function_9F8690(Object_19* self, u32, s32 arg2, u32 arg3, Object_20* object
         return;
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x3fffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(4)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
@@ -215,18 +215,18 @@ void function_9F8690(Object_19* self, u32, s32 arg2, u32 arg3, Object_20* object
 }
 
 x32::Rep rows[] = {
-    {0x99A980, "auto_planes", "PilotParkPredicate_WritePlaneID", GAME_MEMBER(PilotParkPredicate_WritePlaneID)},
-    {0x99BB00, "auto_planes", "Plane_LatchYawRateMultiplier", GAME_MEMBER(Plane_LatchYawRateMultiplier)},
-    {0x9A19B0, "auto_planes", "PilotCommand_HeadingDiffFromLivePlane", GAME_MEMBER(PilotCommand_HeadingDiffFromLivePlane)},
-    {0x9B33F0, "auto_planes", "LandTask_EndRetainedSquadronLanding", GAME_MEMBER(LandTask_EndRetainedSquadronLanding)},
-    {0x9B3EB0, "auto_planes", "SquadronLandTask_Tick", GAME_MEMBER(SquadronLandTask_Tick)},
-    {0x9BE050, "auto_planes", "PlaneUnit_CopyLeaderVelocity_Provisional", GAME_MEMBER(PlaneUnit_CopyLeaderVelocity_Provisional)},
-    {0x9CD390, "auto_planes", "Vt00D21148_Destruct", GAME_MEMBER(Vt00D21148_Destruct)},
-    {0x9CD3A0, "auto_planes", "function_9CD3A0", GAME_MEMBER(function_9CD3A0)},
-    {0x9CF710, "auto_planes", "TakeoffTask_ConstructStates", GAME_MEMBER(TakeoffTask_ConstructStates)},
-    {0x9CF8E0, "auto_planes", "TakeoffTask_Construct", GAME_MEMBER(TakeoffTask_Construct)},
-    {0x9CFA00, "auto_planes", "Takeoff_GetTypeName", GAME_STDCALL(Takeoff_GetTypeName)},
-    {0x9F8690, "auto_planes", "function_9F8690", GAME_MEMBER(function_9F8690)},
+    {EXE_ROW(fn::planes::PilotParkPredicate_WritePlaneID), "auto_planes", "PilotParkPredicate_WritePlaneID", GAME_MEMBER(PilotParkPredicate_WritePlaneID)},
+    {EXE_ROW(fn::planes::BSP_Plane_LatchYawRateMultiplier), "auto_planes", "Plane_LatchYawRateMultiplier", GAME_MEMBER(Plane_LatchYawRateMultiplier)},
+    {EXE_ROW(fn::planes::BSP_PilotCommand_HeadingDiffFromLivePlane), "auto_planes", "PilotCommand_HeadingDiffFromLivePlane", GAME_MEMBER(PilotCommand_HeadingDiffFromLivePlane)},
+    {EXE_ROW(fn::planes::LandTask_EndRetainedSquadronLanding), "auto_planes", "LandTask_EndRetainedSquadronLanding", GAME_MEMBER(LandTask_EndRetainedSquadronLanding)},
+    {EXE_ROW(fn::planes::SquadronLandTask_Tick), "auto_planes", "SquadronLandTask_Tick", GAME_MEMBER(SquadronLandTask_Tick)},
+    {EXE_ROW(fn::planes::BSP_PlaneUnit_CopyLeaderVelocity_Provisional), "auto_planes", "PlaneUnit_CopyLeaderVelocity_Provisional", GAME_MEMBER(PlaneUnit_CopyLeaderVelocity_Provisional)},
+    {EXE_ROW(fn::planes::Vt00D21148_Destruct), "auto_planes", "Vt00D21148_Destruct", GAME_MEMBER(Vt00D21148_Destruct)},
+    {EXE_ROW(fn::planes::function_9CD3A0), "auto_planes", "function_9CD3A0", GAME_MEMBER(function_9CD3A0)},
+    {EXE_ROW(fn::planes::BSP_TakeoffTask_ConstructStates), "auto_planes", "TakeoffTask_ConstructStates", GAME_MEMBER(TakeoffTask_ConstructStates)},
+    {EXE_ROW(fn::planes::TakeoffTask_Construct), "auto_planes", "TakeoffTask_Construct", GAME_MEMBER(TakeoffTask_Construct)},
+    {EXE_ROW(fn::planes::Takeoff_GetTypeName), "auto_planes", "Takeoff_GetTypeName", GAME_STDCALL(Takeoff_GetTypeName)},
+    {EXE_ROW(fn::planes::function_9F8690), "auto_planes", "function_9F8690", GAME_MEMBER(function_9F8690)},
 };
 extern "C" const x32::Fn k3a_009A19B0 = GAME_MEMBER(PilotCommand_HeadingDiffFromLivePlane); extern "C" void k3_009A19B0(x32::Cpu& c) { k3a_009A19B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009CF710 = GAME_MEMBER(TakeoffTask_ConstructStates); extern "C" void k3_009CF710(x32::Cpu& c) { k3a_009CF710(c); }   // K3 direct target

@@ -6,6 +6,6 @@
 namespace game::xphysicsc4c5d0_lc2 {
 
 namespace exe {
-inline s32 DynPairReferences_Erase(Word esi_, Word a1) { return callWith<s32>(0xC40E50, {{&Cpu::esi, esi_}}, {a1}); }
+inline s32 DynPairReferences_Erase(Word esi_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_DynPairReferences_Erase_00C40E50, {{&Cpu::esi, esi_}}, {a1}); }
 }
 }

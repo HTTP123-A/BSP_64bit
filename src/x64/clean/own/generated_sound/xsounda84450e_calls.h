@@ -7,10 +7,10 @@
 namespace game::xsounda84450e {
 
 namespace exe {
-inline s32 SoundResourceCacheRecord_DestroyStorage_Provisional(Word self) { return callVia<s32>(k3_00A842E0, 0xA842E0, self); }
-inline s32 SoundResourceCacheRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00A843A0, 0xA843A0, self, {a1}); }
-inline s32 SoundResourceCacheRecords_Reserve(Word self, Word a1) { return callVia<s32>(k3_00A84450, 0xA84450, self, {a1}); }
-inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline s32 SoundResourceCacheRecord_DestroyStorage_Provisional(Word self) { return callVia<s32>(k3_00A842E0, game::exe::fn::files::BSP_SoundResourceCacheRecord_DestroyStorage_Prov, self); }
+inline s32 SoundResourceCacheRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00A843A0, game::exe::fn::files::BSP_SoundResourceCacheRecord_CopyConstruct, self, {a1}); }
+inline s32 SoundResourceCacheRecords_Reserve(Word self, Word a1) { return callVia<s32>(k3_00A84450, game::exe::fn::files::BSP_SoundResourceCacheRecords_Reserve, self, {a1}); }
+inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }
 }

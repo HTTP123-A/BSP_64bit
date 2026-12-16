@@ -14,7 +14,7 @@ void enter_87FC58(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x87FC58, "auto_mixed", "sub_87FC58", enter_87FC58},
+    {s32(game::exe::fn::shared::fn_87FC58), "auto_mixed", "sub_87FC58", enter_87FC58},
 };
 const bool installed = install(rows);
 }  // namespace

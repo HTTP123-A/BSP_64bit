@@ -5,55 +5,55 @@
 #include "xsave7f9540y_types.h"
 
 namespace game::xsave7f9540y {
-constexpr u32 kText_Achievements = 0xCF8560;   // "Achievements"
-constexpr u32 kText_AllSeenHints = 0xD08C50;   // "AllSeenHints"
-constexpr u32 kText_AlliedNoseArt = 0xD08CA8;   // "AlliedNoseArt"
-constexpr u32 kText_Bonus = 0xD08C74;   // "Bonus"
-constexpr u32 kText_Difficulty = 0xD08CDC;   // "Difficulty"
-constexpr u32 kText_DropRateDC = 0xD08C90;   // "DropRateDC"
-constexpr u32 kText_DropRateTC = 0xD08C9C;   // "DropRateTC"
-constexpr u32 kText_JapanNoseArt = 0xD08CB8;   // "JapanNoseArt"
-constexpr u32 kText_Name = 0xCE8ED0;   // "Name"
-constexpr u32 kText_PlayerProfile = 0xD08CF0;   // "PlayerProfile"
-constexpr u32 kText_RANK = 0xCEF15C;   // "RANK"
-constexpr u32 kText_SavedLobbyFilters = 0xD08C3C;   // "SavedLobbyFilters"
-constexpr u32 kText_Score = 0xCF854C;   // "Score"
-constexpr u32 kText_SeenUnlocks = 0xD08C60;   // "SeenUnlocks"
-constexpr u32 kText_SelectedDifficulty = 0xD08CC8;   // "SelectedDifficulty"
-constexpr u32 kText_SelectedMissionID = 0xD08C7C;   // "SelectedMissionID"
-constexpr u32 kText_Unlocks = 0xD08C6C;   // "Unlocks"
-constexpr u32 kText_Version = 0xD013BC;   // "Version"
-constexpr u32 kText_Voice = 0xD08CE8;   // "Voice"
-constexpr u32 kText_arraySize = 0xD08BFC;   // "arraySize"
-constexpr u32 kText_filterFreeSlots = 0xD08C18;   // "filterFreeSlots"
-constexpr u32 kText_filterLatency = 0xD08C08;   // "filterLatency"
-constexpr u32 kText_filterPlayerCount = 0xD08C28;   // "filterPlayerCount"
-constexpr u32 kText_finished = 0xD09FD8;   // "finished"
-inline Object_18& g_E08F80 = global<Object_18>(0xE08F80);
-inline Ref<MissionEvents>& g_F8A0C4 = global<Ref<MissionEvents>>(0xF8A0C4);
+constexpr u32 kText_Achievements = game::exe::var::text::Achievements;   // "Achievements"
+constexpr u32 kText_AllSeenHints = game::exe::var::text::AllSeenHints;   // "AllSeenHints"
+constexpr u32 kText_AlliedNoseArt = game::exe::var::text::AlliedNoseArt;   // "AlliedNoseArt"
+constexpr u32 kText_Bonus = game::exe::var::text::Bonus;   // "Bonus"
+constexpr u32 kText_Difficulty = game::exe::var::text::Difficulty;   // "Difficulty"
+constexpr u32 kText_DropRateDC = game::exe::var::text::DropRateDC;   // "DropRateDC"
+constexpr u32 kText_DropRateTC = game::exe::var::text::DropRateTC;   // "DropRateTC"
+constexpr u32 kText_JapanNoseArt = game::exe::var::text::JapanNoseArt;   // "JapanNoseArt"
+constexpr u32 kText_Name = game::exe::var::text::Name;   // "Name"
+constexpr u32 kText_PlayerProfile = game::exe::var::text::PlayerProfile;   // "PlayerProfile"
+constexpr u32 kText_RANK = game::exe::var::text::RANK;   // "RANK"
+constexpr u32 kText_SavedLobbyFilters = game::exe::var::text::SavedLobbyFilters;   // "SavedLobbyFilters"
+constexpr u32 kText_Score = game::exe::var::text::Score;   // "Score"
+constexpr u32 kText_SeenUnlocks = game::exe::var::text::SeenUnlocks;   // "SeenUnlocks"
+constexpr u32 kText_SelectedDifficulty = game::exe::var::text::SelectedDifficulty;   // "SelectedDifficulty"
+constexpr u32 kText_SelectedMissionID = game::exe::var::text::SelectedMissionID;   // "SelectedMissionID"
+constexpr u32 kText_Unlocks = game::exe::var::text::Unlocks;   // "Unlocks"
+constexpr u32 kText_Version = game::exe::var::text::Version;   // "Version"
+constexpr u32 kText_Voice = game::exe::var::text::Voice;   // "Voice"
+constexpr u32 kText_arraySize = game::exe::var::text::arraySize;   // "arraySize"
+constexpr u32 kText_filterFreeSlots = game::exe::var::text::filterFreeSlots;   // "filterFreeSlots"
+constexpr u32 kText_filterLatency = game::exe::var::text::filterLatency;   // "filterLatency"
+constexpr u32 kText_filterPlayerCount = game::exe::var::text::filterPlayerCount;   // "filterPlayerCount"
+constexpr u32 kText_finished = game::exe::var::text::finished;   // "finished"
+inline Object_18& g_E08F80 = global<Object_18>(game::exe::var::ai::followPath);
+inline Ref<MissionEvents>& g_F8A0C4 = global<Ref<MissionEvents>>(game::exe::var::missionEvents);
 namespace exe {
-inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415510, self, edx_); }
-inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vec3*>(0x427EB0, self); }
-inline bool UnitInstance_IsAliveAndVisible(Word self) { return callVia<bool>(k3_0043F080, 0x43F080, self); }
-inline s32 CommandTarget_FromEntity(Word self, Word a1, Word a2) { return callVia<s32>(k3_00465080, 0x465080, self, {a1, a2}); }
-inline s32 RawStringTree_Increment(Word self) { return call<s32>(0x4BE730, self); }
-inline s32 CommandTarget_InitializeRawStorage(Word self) { return callVia<s32>(k3_004F1830, 0x4F1830, self); }
-inline s32 STL_NativeStringIntTree_IncrementIterator(Word self) { return call<s32>(0x4FBD20, self); }
-inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, 0x521EA0, self); }
-inline bool Entity_IsHostileToParty(Word self, Word a1) { return callVia<bool>(k3_005457C0, 0x5457C0, self, {a1}); }
-inline s32 WeaponDirector_FilledSlotCount(Word self) { return callVia<s32>(k3_0071BE60, 0x71BE60, self); }
-inline EntityCommand* WeaponDirector_CommandPathCursor(Word self, Word a1) { return call<EntityCommand*>(0x71BFF0, self, {a1}); }
-inline s32 WeaponDirector_RaiseCommandStage(Word self, Word a1) { return callVia<s32>(k3_0071D810, 0x71D810, self, {a1}); }
-inline s32 WeaponDirector_RaiseOverrideStage(Word self, Word a1) { return callVia<s32>(k3_0071D9E0, 0x71D9E0, self, {a1}); }
-inline s32 WeaponDirector_IssueCommand(Word self, Word a1, Word a2) { return callVia<s32>(k3_0071ECF0, 0x71ECF0, self, {a1, a2}); }
-template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(0x7788B0, self, {Word(a)...}); }
-template <class... A> s32 Unit_FormationLeader(Word self, A... a) { return call<s32>(0x7788D0, self, {Word(a)...}); }
-inline bool EntityCommand_PathCursorFollowStep(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<bool>(0x7ADD70, self, {a1, a2, a3, a4, a5, a6}); }
-inline float ShipClass_GetTurnRadius(Word self) { return callFloatVia(k3_0082E850, 0x82E850, self); }
-inline s32 WeaponDirector_ReleaseInvalidFireTarget(Word self) { return call<s32>(0x835F60, self); }
-inline s32 MissionProgress_WriteArchive(Word self, Word a1) { return call<s32>(0x90CB40, self, {a1}); }
-inline s32 MissionEvents_ReportCommand(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00984300, 0x984300, self, {a1, a2, a3, a4}); }
+inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vec3*>(game::exe::fn::entity::worldPosition, self); }
+inline bool UnitInstance_IsAliveAndVisible(Word self) { return callVia<bool>(k3_0043F080, game::exe::fn::entity::isAliveAndVisible, self); }
+inline s32 CommandTarget_FromEntity(Word self, Word a1, Word a2) { return callVia<s32>(k3_00465080, game::exe::fn::planes::targetOfUnit, self, {a1, a2}); }
+inline s32 RawStringTree_Increment(Word self) { return callVia<s32>(k3_004BE730, game::exe::fn::other::BSP_RawStringTree_Increment_004be730, self); }
+inline s32 CommandTarget_InitializeRawStorage(Word self) { return callVia<s32>(k3_004F1830, game::exe::fn::ai::BSP_CommandTarget_InitializeRawStorage, self); }
+inline s32 STL_NativeStringIntTree_IncrementIterator(Word self) { return callVia<s32>(k3_004FBD20, game::exe::fn::other::STL_NativeStringIntTree_IncrementIterator, self); }
+inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
+inline bool Entity_IsHostileToParty(Word self, Word a1) { return callVia<bool>(k3_005457C0, game::exe::fn::entity::isHostileTo, self, {a1}); }
+inline s32 WeaponDirector_FilledSlotCount(Word self) { return callVia<s32>(k3_0071BE60, game::exe::fn::planes::countOrders, self); }
+inline EntityCommand* WeaponDirector_CommandPathCursor(Word self, Word a1) { return call<EntityCommand*>(game::exe::fn::planes::pathOfOrder, self, {a1}); }
+inline s32 WeaponDirector_RaiseCommandStage(Word self, Word a1) { return callVia<s32>(k3_0071D810, game::exe::fn::weapons::BSP_WeaponDirector_RaiseCommandStage, self, {a1}); }
+inline s32 WeaponDirector_RaiseOverrideStage(Word self, Word a1) { return callVia<s32>(k3_0071D9E0, game::exe::fn::planes::raiseStage, self, {a1}); }
+inline s32 WeaponDirector_IssueCommand(Word self, Word a1, Word a2) { return callVia<s32>(k3_0071ECF0, game::exe::fn::planes::issueOrder, self, {a1, a2}); }
+template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(game::exe::fn::unit::isFormationFollower, self, {Word(a)...}); }
+template <class... A> s32 Unit_FormationLeader(Word self, A... a) { return call<s32>(game::exe::fn::entity::leaderOf, self, {Word(a)...}); }
+inline bool EntityCommand_PathCursorFollowStep(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<bool>(game::exe::fn::path::follow, self, {a1, a2, a3, a4, a5, a6}); }
+inline float ShipClass_GetTurnRadius(Word self) { return callFloatVia(k3_0082E850, game::exe::fn::ship::turnRadius, self); }
+inline s32 WeaponDirector_ReleaseInvalidFireTarget(Word self) { return call<s32>(game::exe::fn::weapons::BSP_WeaponDirector_ReleaseInvalidFireTarget, self); }
+inline s32 MissionProgress_WriteArchive(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionProgress_WriteArchive, self, {a1}); }
+inline s32 MissionEvents_ReportCommand(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00984300, game::exe::fn::missionScript::reportOrder, self, {a1, a2, a3, a4}); }
 }
 }

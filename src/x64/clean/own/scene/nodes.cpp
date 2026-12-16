@@ -1,5 +1,6 @@
 // nodes.cpp - the tree of the scene: nodes with place and size, their groups and animation, looking them up by name, copying them, and the roots of a scene.
 #include "nodes.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/mesh_streams.h"
 #include "game_calls.h"
 #include <cmath>
@@ -40,21 +41,21 @@ Box* boxOf(SceneNode* self, Box* to) { *to = self->box; return to; }
 void setSizeLimit(SceneNode* self, float limit) { self->sizeLimit = limit; }
 float sizeLimit(SceneNode* self) { return self->sizeLimit; }
 void refreshWorld(SceneNode* self) {
-    if (!(self->state & kPlaceKnown)) call(kFindWorldPlace, self);
+    if (!(self->state & kPlaceKnown)) call(::game::exe::fn::node::refreshWorld, self);
     callVirtual(self, kWorldSphere);
     forChildren(self->firstChild.get(), refreshWorld);
 }
 
 // ---- groups: a node may stand in one; its children follow
 void setGroup(SceneNode* self, void* group) {
-    if (self->group) call(kLeaveGroup, self->group, {self});
+    if (self->group) call(::game::exe::fn::scene::leaveGroup, self->group, {self});
     setRef(self->group, group);
     if (!group) return;
-    call(kEnterGroup, group, {self});
+    call(::game::exe::fn::scene::enterGroup, group, {self});
     forChildren(self->firstChild.get(), [group](SceneNode* child) { callVirtual(child, kGroupChanged, {group}); });
 }
 void leaveGroups(SceneNode* self) {
-    if (self->group) call(kLeaveGroup, self->group, {self});
+    if (self->group) call(::game::exe::fn::scene::leaveGroup, self->group, {self});
     self->group.address = 0;
     forChildren(self->firstChild.get(), leaveGroups);
 }
@@ -76,7 +77,7 @@ void unlinkChild(SceneNode* self, SceneNode* child) {                     // the
 void addChild(SceneNode* self, SceneNode* child) {
     if (child->parent.get() == self) return;
     setRef(child->parent, self);
-    call(kSetRoot, child, {self->root});
+    call(::game::exe::fn::ship::initModel, child, {self->root});
     if (!child->lighting) callVirtual(child, kSetLighting, {self->lighting, 1});
     child->next = self->firstChild;
     child->previous.address = 0;
@@ -86,7 +87,7 @@ void addChild(SceneNode* self, SceneNode* child) {
     if (child->state & kPlaceKnown) {                                     // it now stands elsewhere in the world
         child->sizeState &= ~kWorldSizeKnown;
         child->state &= ~(kPlaceKnown | kInverseKnown);
-        if (child->firstChild) call(kForgetWorldPlace, child);
+        if (child->firstChild) call(::game::exe::fn::scene::forgetWorldPlace, child);
     }
     callVirtual(child, kParentChanged);
 }
@@ -96,25 +97,25 @@ void setAnimator(SceneNode* self, CountedObject* animator) { if (self->animator.
 void animateByName(SceneNode* self, const String* movement, float time) {
     if (!self->animator) return;                                          // the game would stop here
     const u32 registry = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(self->animator.get()) + 0x2C);
-    const s32 number = call<s32>(kMovementNumber, registry, {movement});
+    const s32 number = call<s32>(::game::exe::fn::scene::movementNumber, registry, {movement});
     if (number != -1) callVirtual(self, kAnimate, {number, time, 1});
 }
-void animateAll(SceneNode* self, s32 movement, float time, u32 children) { call(kApplyAnimation, self, {movement, time, children}); }
+void animateAll(SceneNode* self, s32 movement, float time, u32 children) { call(::game::exe::fn::scene::applyAnimation, self, {movement, time, children}); }
 
 // ---- copies
 constexpr u32 kWithoutChildren = 0x20;
 void copyState(SceneNode* self, SceneNode* to, u32 how, SceneNode* parent) {
     for (Ref<void>& light : self->lights) {
         to->lights.append(light);
-        call(kNodeOfLight, light, {to});
+        call(::game::exe::fn::scene::nodeOfLight, light, {to});
     }
     to->visibility = self->visibility;
     to->scaleOfSize = self->scaleOfSize;
     callVirtual(to, kSetLighting, {self->lighting, 1});
     setAnimator(to, self->animator.get());
     if (!(how & kWithoutChildren)) forChildren(self->firstChild.get(), [&](SceneNode* child) { callVirtual(child, kCopy, {how, to}); });
-    call(kSetParent, to, {parent});
-    call(kSetRoot, to, {self->root});
+    call(::game::exe::fn::node::putBelow, to, {parent});
+    call(::game::exe::fn::ship::initModel, to, {self->root});
     callVirtual(to, kSetPlace, {&self->place});
     setAnimator(to, self->animator.get());                                // setting the place may have changed it
     to->group.address = parent ? parent->group.address : 0;
@@ -123,14 +124,14 @@ void copyState(SceneNode* self, SceneNode* to, u32 how, SceneNode* parent) {
     to->shownTo = self->shownTo;
 }
 SceneNode* copyNode(SceneNode* self, u32 how, SceneNode* parent) {
-    auto* node = call<SceneNode*>(kNodeConstruct, call(kTakeNode, kNodePool), {&self->name});
+    auto* node = call<SceneNode*>(::game::exe::fn::node::construct, call(::game::exe::fn::scene::takeNode, ::game::exe::var::scene::nodePool), {&self->name});
     copyState(self, node, how, parent);
     return node;
 }
 
 // ---- scene: the list of nodes without parent
 void buildQuadTrees(Scene* self) {
-    forChildren(self->first.get(), [](SceneNode* node) { if (callVirtual<bool>(node, kIsKind, {call(kTypeQuadTree, 0)})) call(kBuildQuadTree, node); });
+    forChildren(self->first.get(), [](SceneNode* node) { if (callVirtual<bool>(node, kIsKind, {call(::game::exe::fn::scene::typeQuadTree, 0)})) call(::game::exe::fn::scene::buildQuadTree, node); });
 }
 void unlinkRoot(Scene* self, SceneNode* node) {
     if (node->next) node->next->previous = node->previous;
@@ -148,11 +149,11 @@ SceneNode* findInSceneExcept(Scene* self, const String* name, const String* notB
 }
 void setSceneLighting(Scene* self, CountedObject* lighting) { if (self->lighting.get() != lighting) self->lighting.set(lighting); }
 void destroyScene(Scene* self) {
-    self->table = 0xD62D48;
+    self->table = ::game::exe::vtable::DestroySceneTable;
     setSceneLighting(self, nullptr);
-    while (self->first) call(kEndNode, self->first);
+    while (self->first) call(::game::exe::fn::effects::endNode, self->first);
     self->name.destroy();
-    call(kEndWeakOwner, self);
+    call(::game::exe::fn::render::endLinked, self);
 }
 
 // ---- groups and models: nodes with their own size or content
@@ -177,14 +178,14 @@ void includeSphere(Sphere* self, const Sphere* other) {                   // the
 }
 
 ModelNode* constructModel(ModelNode* self, const String* name) {
-    call(kNodeConstruct, self, {name});
-    self->table = 0xD62D78;
+    call(::game::exe::fn::node::construct, self, {name});
+    self->table = ::game::exe::vtable::TableModel;
     return self;
 }
 u32 geometryOf(ModelNode* self, u32) { return self->geometry.address; }
 void setBone(BoneModel* self, s32 number, SceneNode* node) { if (number >= 0 && number < self->bones.count) setRef(self->bones[number], node); }
-void setBoneRoom(BoneModel* self, s32 count) { call(kSetBoneRoom, &self->bones, {count}); }
-void setBindingRoom(SkinModel* self, s32 count) { call(kSetBindingRoom, &self->bindings, {count}); }
+void setBoneRoom(BoneModel* self, s32 count) { call(::game::exe::fn::scene::setBoneRoom, &self->bones, {count}); }
+void setBindingRoom(SkinModel* self, s32 count) { call(::game::exe::fn::scene::setBindingRoom, &self->bindings, {count}); }
 
 // ---- size of a mesh, found from its vertices when it is first asked for
 struct VertexStream { u32 table; };
@@ -199,8 +200,8 @@ void findMeshSize(MeshParts* self) {
         auto* stream = reinterpret_cast<VertexStream*>(mesh_streams::at(self, i));
         if (!stream) continue;
         const u32 layout = callVirtual(stream, 9);
-        if (call(kVertexPartType, layout, {kPosition, 0}) != kThreeFloats) continue;
-        const s32 bytes = *x32::gp<s32>(layout + 0xCC), offset = call<s32>(kStreamPartOffset, layout, {kPosition, 0});
+        if (call(::game::exe::fn::render::typeOf, layout, {kPosition, 0}) != kThreeFloats) continue;
+        const s32 bytes = *x32::gp<s32>(layout + 0xCC), offset = call<s32>(::game::exe::fn::render::offsetOf, layout, {kPosition, 0});
         const u8* vertex = callVirtual<const u8*>(stream, 4, {0, 0, 0});
         if (!vertex) continue;
         vertex += offset;
@@ -216,7 +217,7 @@ u8* treePartAt(u8* self, s32 number) { return self + 16 * (number + 1); }
 struct RatioItem : ResourceItem { float value; };                         // a group's parameter in the model file
 void readRatio(RatioItem* self, NodeFile* file) { self->value = file->readFloat(); file->skip(); }
 void applyRatio(RatioItem* self, u32, u32, SceneNode* node, u32) {
-    if (callVirtual<bool>(node, kIsKind, {global<u32>(0x109032C)})) *reinterpret_cast<float*>(reinterpret_cast<u8*>(node) + 0x184) = self->value;
+    if (callVirtual<bool>(node, kIsKind, {global<u32>(::game::exe::var::scene::applyRatioValue)})) *reinterpret_cast<float*>(reinterpret_cast<u8*>(node) + 0x184) = self->value;
 }
 template <u32 TABLE> ResourceItem* constructItem(ResourceItem* self) { *self = {TABLE, 1}; return self; }
 s32 itemCount(ResourceInstance* self) { return self->bindings.size(); }
@@ -239,7 +240,7 @@ void endCounted(u8* self) { reinterpret_cast<Counted<CountedObject>*>(self + 8)-
 struct MeshSection { u8 a[0x20]; Ref<u32> material; };
 void attachGenerator(MeshSection* self, u32 generator) {
     const u32 effect = self->material ? self->material.get()[0x7C / 4] : 0;
-    if (effect) call(kAttachGenerator, effect, {self, generator});
+    if (effect) call(::game::exe::fn::scene::attachGenerator, effect, {self, generator});
 }
 
 #define ROW(VA, F) {VA, "scene_nodes", #F, GAME_MEMBER(F)},
@@ -259,6 +260,9 @@ x32::Rep rows[] = {
     ROW(0xB77480, lengthOfMovement) {0xB7C920, "scene_nodes", "largerFirst", GAME_CDECL(largerFirst)},
     ROW(0xB74410, setFourZeros) ROW(0xB74ED0, setCounted<0x174>) ROW(0xB74F20, endCounted) ROW(0xB85610, attachGenerator)
 };
+extern "C" const x32::Fn k3a_00B72030 = (GAME_MEMBER(buildQuadTrees)); extern "C" void k3_00B72030(x32::Cpu& c) { k3a_00B72030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B723F0 = (GAME_MEMBER(setSceneLighting)); extern "C" void k3_00B723F0(x32::Cpu& c) { k3a_00B723F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B77480 = (GAME_MEMBER(lengthOfMovement)); extern "C" void k3_00B77480(x32::Cpu& c) { k3a_00B77480(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

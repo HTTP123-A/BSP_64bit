@@ -5,14 +5,14 @@
 #include "xsound872f40y_types.h"
 
 namespace game::xsound872f40y {
-constexpr u32 kText_Numbering = 0xD0E130;   // "Numbering"
+constexpr u32 kText_Numbering = game::exe::var::text::Numbering;   // "Numbering"
 namespace exe {
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(0xB6DB70, self); }
-inline s32 ModelInstance_SetNumbering(Word self, Word a1) { return callVia<s32>(k3_00711BE0, 0x711BE0, self, {a1}); }
-inline ModelInstance* UnitPartInstance_Construct(Word self, Word a1, Word a2) { return call<ModelInstance*>(0x7135C0, self, {a1, a2}); }
-inline s32 UnitOwnerEntity_ActivateAndRegister(Word self) { return callVia<s32>(k3_0077F0E0, 0x77F0E0, self); }
-inline s32 UnitInstance_SetModelGroupState(Word self, Word a1) { return call<s32>(0x876EC0, self, {a1}); }
-inline s32 STL_UnitPartPointerVector_Resize(Word self, Word a1, Word a2) { return call<s32>(0x87B460, self, {a1, a2}); }
-inline Object_14* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_14*>(k3_008F2260, 0x8F2260, self, {a1}); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 ModelInstance_SetNumbering(Word self, Word a1) { return callVia<s32>(k3_00711BE0, game::exe::fn::modelInstance::setNumbering, self, {a1}); }
+inline ModelInstance* UnitPartInstance_Construct(Word self, Word a1, Word a2) { return call<ModelInstance*>(game::exe::fn::ship::makeModel, self, {a1, a2}); }
+inline s32 UnitOwnerEntity_ActivateAndRegister(Word self) { return callVia<s32>(k3_0077F0E0, game::exe::fn::unitOwnerEntity::activateAndRegister, self); }
+inline s32 UnitInstance_SetModelGroupState(Word self, Word a1) { return call<s32>(game::exe::fn::unit::setLook, self, {a1}); }
+inline s32 STL_UnitPartPointerVector_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0087B460, game::exe::fn::ship::initHealth, self, {a1, a2}); }
+inline Object_14* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_14*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 }
 }

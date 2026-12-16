@@ -26,13 +26,13 @@ FingerprintPayload* FingerprintPayload_Construct(FingerprintPayload* self) {
     auto* p = &self->field_4;
     callVirtual(result, 9, {p, 512, 0});
     letGo(result);
-    exe::FingerprintPayload_DecodeDefinedPrefix(p, 0xE15120u);
+    exe::FingerprintPayload_DecodeDefinedPrefix(p, game::exe::var::data::data_E15120);
     return self;
 }
 
 x32::Rep rows[] = {
-    {0xBE9710, "auto_weapons", "FingerprintPayload_ResetBase", GAME_MEMBER(FingerprintPayload_ResetBase)},
-    {0xBE9760, "auto_weapons", "FingerprintPayload_Construct", GAME_MEMBER(FingerprintPayload_Construct)},
+    {EXE_ROW(fn::weapons::FingerprintPayload_ResetBase), "auto_weapons", "FingerprintPayload_ResetBase", GAME_MEMBER(FingerprintPayload_ResetBase)},
+    {EXE_ROW(fn::weapons::FingerprintPayload_Construct), "auto_weapons", "FingerprintPayload_Construct", GAME_MEMBER(FingerprintPayload_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

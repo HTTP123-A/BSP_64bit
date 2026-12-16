@@ -121,7 +121,7 @@ const Vanilla kVanilla[] = {
 static_assert(sizeof(kVanilla) / sizeof(kVanilla[0]) == kN, "run tools/gen_last3_vanilla.py");
 bool BodyVanilla(const Vanilla& v) {
     u32 h = 0x811C9DC5;
-    for (u32 a = v.va; a < v.va + v.len; ++a) h = (h ^ (v.va == 0x7DB680 && a - 0x7DBE34 < 6 ? 0u : *reinterpret_cast<const u8*>(static_cast<uintptr_t>(a)))) * 0x01000193u;
+    for (u32 a = v.va; a < v.va + v.len; ++a) h = (h ^ (v.va == ::game::exe::fn::planes::coreLaw && a - 0x7DBE34 < 6 ? 0u : *reinterpret_cast<const u8*>(static_cast<uintptr_t>(a)))) * 0x01000193u;
     return h == v.hash;
 }
 // 7DBE34: vanilla, or CEILJET (jmp 1251900 + nop, and its code there unchanged: the body then follows it); anything else -> left alone
@@ -170,8 +170,8 @@ void Install() {
             continue;
         }
         if (kVanilla[i].va != r.va || !BodyVanilla(kVanilla[i])) { Log("%s: %08X is patched inside its body, left alone", nm, r.va); g_mode[i] = 0; continue; }
-        if (r.va == 0x7DB680 && !CeilSite()) { Log("%s: %08X holds another patch at 007DBE34, left alone", nm, r.va); g_mode[i] = 0; continue; }
-        if (r.va == 0x7DB680 && l3_ceiljet) Log("%s: exe patch CEILJET at 007DBE34 is in, the body follows it", nm);
+        if (r.va == ::game::exe::fn::planes::coreLaw && !CeilSite()) { Log("%s: %08X holds another patch at 007DBE34, left alone", nm, r.va); g_mode[i] = 0; continue; }
+        if (r.va == ::game::exe::fn::planes::coreLaw && l3_ceiljet) Log("%s: exe patch CEILJET at 007DBE34 is in, the body follows it", nm);
         if (!l3_orig[i] && !(l3_orig[i] = MakeTramp(r))) { Log("%s: no trampoline memory", nm); g_mode[i] = 0; continue; }
         const void* target = m == 2 ? static_cast<const void*>(MakeShim(i)) : r.body;
         if (!target) { Log("%s: no entry memory", nm); g_mode[i] = 0; continue; }

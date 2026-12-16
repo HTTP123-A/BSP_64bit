@@ -135,7 +135,7 @@ MissionRecord* MissionRecord_Assign_Provisional(MissionRecord* self, String* str
 }
 
 x32::Rep rows[] = {
-    {0x5C7B80, "auto_mission", "MissionRecord_Assign_Provisional", GAME_MEMBER(MissionRecord_Assign_Provisional)},
+    {EXE_ROW(fn::script::BSP_MissionRecord_Assign_Provisional), "auto_mission", "MissionRecord_Assign_Provisional", GAME_MEMBER(MissionRecord_Assign_Provisional)},
 };
 const bool installed = install(rows);
 }  // namespace

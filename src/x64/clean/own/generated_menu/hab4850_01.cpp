@@ -32,7 +32,7 @@ void GuiNamedValueArray_Resize(GuiNamedValueArray* self, s32 size) {
 }
 
 x32::Rep rows[] = {
-    {0xAB4850, "auto_menu", "GuiNamedValueArray_Resize", GAME_MEMBER(GuiNamedValueArray_Resize)},
+    {EXE_ROW(fn::menu::GuiNamedValueArray_Resize), "auto_menu", "GuiNamedValueArray_Resize", GAME_MEMBER(GuiNamedValueArray_Resize)},
 };
 const bool installed = install(rows);
 }  // namespace

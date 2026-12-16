@@ -20,7 +20,7 @@ s32 DYN_ConvexHull_PointAboveTriangle(DYN* self, s32 extra, Vec3* to, float x1) 
 void enter_C51740(Cpu& c) { enterPrivate(c, 1, [&] { return DYN_ConvexHull_PointAboveTriangle(incoming<DYN*>(c.ecx), incoming<s32>(c.edx), incoming<Vec3*>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xC51740, "lanec_ships", "DYN_ConvexHull_PointAboveTriangle", enter_C51740},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_PointAboveTriangle_00C51740), "lanec_ships", "DYN_ConvexHull_PointAboveTriangle", enter_C51740},
 };
 const bool installed = install(rows);
 }  // namespace

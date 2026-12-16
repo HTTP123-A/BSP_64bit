@@ -16,7 +16,7 @@ void enter_876020(Cpu& c) {
     u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
     u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC964E8u;
+    word8 = game::exe::fn::eh::move;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -24,14 +24,14 @@ void enter_876020(Cpu& c) {
     word1C = esi;
     word20 = edi;
     edi = ecx;
-    enter(c, entry - 0x20, 0x875280u, 0x876042u);  // PendingRegistry_Get
+    enter(c, entry - 0x20, game::exe::fn::shared::lockOfTree, game::exe::fn::step::move + 0x22);  // PendingRegistry_Get
     ebx = memory<u32>(eax + 4);
     { const u32 result = u32(ebx); zero = result == 0; }
-    word14 = 0xCE37FCu;
+    word14 = game::exe::var::rdata::rdata_CE37FC;
     word10 = ebx;
     if (zero) goto at876060;
     word24 = ebx;
-    enter(c, entry - 0x24, memory<u32>(0xCE2218u), 0x87605Cu);
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::step::move + 0x3C);
     memory<u32>(ebx + 0x18) += 1;
 at876060:
     esi = arg1;
@@ -41,7 +41,7 @@ at876060:
     if (zero) goto at87607D;
     if (ecx == edi) goto at8760F0;
     word24 = esi;
-    enter(c, entry - 0x24, 0x875960u, 0x87607Du);  // TickSubList_UnlinkFromReceiver
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_TickSubList_UnlinkFromReceiver, game::exe::fn::step::move + 0x5D);  // TickSubList_UnlinkFromReceiver
 at87607D:
     memory<u32>(esi + 4) = edi;
     eax = memory<u32>(edi + 0x1C);
@@ -91,7 +91,7 @@ at8760F0:
     if (ebx == 0) goto at8760FF;
     memory<u32>(ebx + 0x18) += 0xFFFFFFFFu;
     word24 = ebx;
-    enter(c, entry - 0x24, memory<u32>(0xCE2210u), 0x8760FFu);
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::step::move + 0xDF);
 at8760FF:
     ecx = wordC;
     edi = word20;
@@ -102,7 +102,7 @@ at8760FF:
 }
 
 x32::Rep rows[] = {
-    {0x876020, "auto_mixed", "TickSubnode_Reparent", enter_876020},
+    {s32(game::exe::fn::step::move), "auto_mixed", "TickSubnode_Reparent", enter_876020},
 };
 const bool installed = install(rows);
 }  // namespace

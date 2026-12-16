@@ -74,7 +74,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_0 == child_4) break;
             sessionMessage.name = 2;
             s32 value_0 = child_0->field_10.field_0;
-            if (value_0 == 0) value_0 = 0xf899a0;
+            if (value_0 == 0) value_0 = game::exe::var::data::data_F899A0;
             auto* object2 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_02 = pointer<Object_11>(value_0)->field_0;
@@ -98,7 +98,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_02 == child_42) break;
             sessionMessage.name = 3;
             s32 value_03 = child_02->field_10.field_0;
-            if (value_03 == 0) value_03 = 0xf899a0;
+            if (value_03 == 0) value_03 = game::exe::var::data::data_F899A0;
             auto* object4 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_04 = pointer<Object_11>(value_03)->field_0;
@@ -122,7 +122,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_03 == child_43) break;
             sessionMessage.name = 4;
             s32 value_05 = child_03->field_10.field_0;
-            if (value_05 == 0) value_05 = 0xf899a0;
+            if (value_05 == 0) value_05 = game::exe::var::data::data_F899A0;
             auto* object6 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_06 = pointer<Object_11>(value_05)->field_0;
@@ -146,7 +146,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_04 == child_44) break;
             sessionMessage.name = 5;
             s32 value_07 = child_04->field_10.field_0;
-            if (value_07 == 0) value_07 = 0xf899a0;
+            if (value_07 == 0) value_07 = game::exe::var::data::data_F899A0;
             auto* object8 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_08 = pointer<Object_11>(value_07)->field_0;
@@ -170,7 +170,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_05 == child_45) break;
             sessionMessage.name = 6;
             s32 value_09 = child_05->field_10.field_0;
-            if (value_09 == 0) value_09 = 0xf899a0;
+            if (value_09 == 0) value_09 = game::exe::var::data::data_F899A0;
             auto* object10 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_010 = pointer<Object_11>(value_09)->field_0;
@@ -194,7 +194,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_06 == child_46) break;
             sessionMessage.name = 7;
             s32 value_011 = child_06->field_10.field_0;
-            if (value_011 == 0) value_011 = 0xf899a0;
+            if (value_011 == 0) value_011 = game::exe::var::data::data_F899A0;
             auto* object12 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_012 = pointer<Object_11>(value_011)->field_0;
@@ -218,7 +218,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_07 == child_47) break;
             sessionMessage.name = 8;
             s32 value_013 = child_07->field_10.field_0;
-            if (value_013 == 0) value_013 = 0xf899a0;
+            if (value_013 == 0) value_013 = game::exe::var::data::data_F899A0;
             auto* object14 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_014 = pointer<Object_11>(value_013)->field_0;
@@ -242,7 +242,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_08 == child_48) break;
             sessionMessage.name = 19;
             s32 value_015 = child_08->field_10.field_0;
-            if (value_015 == 0) value_015 = 0xf899a0;
+            if (value_015 == 0) value_015 = game::exe::var::data::data_F899A0;
             auto* object16 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_016 = pointer<Object_11>(value_015)->field_0;
@@ -266,7 +266,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_09 == child_49) break;
             sessionMessage.name = 9;
             s32 value_017 = child_09->field_10.field_0;
-            if (value_017 == 0) value_017 = 0xf899a0;
+            if (value_017 == 0) value_017 = game::exe::var::data::data_F899A0;
             auto* object18 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_018 = pointer<Object_11>(value_017)->field_0;
@@ -290,7 +290,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
             if (child_010 == child_410) break;
             sessionMessage.name = 10;
             s32 value_019 = child_010->field_10.field_0;
-            if (value_019 == 0) value_019 = 0xf899a0;
+            if (value_019 == 0) value_019 = game::exe::var::data::data_F899A0;
             auto* object20 = as<Object_8>(sessionMessage.items_7C);
             do {
                 value_020 = pointer<Object_11>(value_019)->field_0;
@@ -570,7 +570,7 @@ void MissionScoreRecord_SendSync(MissionScoreRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0x90ABB0, "auto_mission", "MissionScoreRecord_SendSync", GAME_MEMBER(MissionScoreRecord_SendSync)},
+    {EXE_ROW(fn::script::BSP_MissionScoreRecord_SendSync), "auto_mission", "MissionScoreRecord_SendSync", GAME_MEMBER(MissionScoreRecord_SendSync)},
 };
 const bool installed = install(rows);
 }  // namespace

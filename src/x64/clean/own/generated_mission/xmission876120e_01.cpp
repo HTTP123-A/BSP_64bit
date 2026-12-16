@@ -198,23 +198,23 @@ void NativeString_InsertAt(String* self, Object_23* insert, s32 pos) {
     auto* characters = self->characters.get();
     exe::memmove(advance(characters, value_0 + value), characters + value, length2 - value);
     s32 value_4 = insert->field_4;
-    if (value_4 == 0) value_4 = 0xf88c34;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_F88C34;
     std::memcpy(self->characters.get() + value, pointer<void>(value_4), u32(value_0));
 }
 
 x32::Rep rows[] = {
-    {0x876120, "auto_mission", "TickSubnode_Requeue", GAME_MEMBER(TickSubnode_Requeue)},
-    {0x884A30, "auto_mission", "variant_construct_bool", GAME_MEMBER(variant_construct_bool)},
-    {0x884AC0, "auto_mission", "variant_construct_entity_record", GAME_MEMBER(variant_construct_entity_record)},
-    {0x8DBBA0, "auto_mission", "function_8DBBA0", GAME_MEMBER(function_8DBBA0)},
-    {0x8DF8A0, "auto_mission", "function_8DF8A0", GAME_MEMBER(function_8DF8A0)},
-    {0x8E3570, "auto_mission", "PowerupModifier_MatchesMessage68", GAME_MEMBER(PowerupModifier_MatchesMessage68)},
-    {0x8E3EB0, "auto_mission", "function_8E3EB0", GAME_MEMBER(function_8E3EB0)},
-    {0x8E4E10, "auto_mission", "TMPL_Array12_Reserve", GAME_MEMBER(TMPL_Array12_Reserve)},
-    {0x8E5170, "auto_mission", "TMPL_Array12_Resize", GAME_MEMBER(TMPL_Array12_Resize)},
-    {0x8E5670, "auto_mission", "TMPL_Array12_PushBack", GAME_MEMBER(TMPL_Array12_PushBack)},
-    {0x8E6400, "auto_mission", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
-    {0x8E64A0, "auto_mission", "NativeString_InsertAt", GAME_MEMBER(NativeString_InsertAt)},
+    {EXE_ROW(fn::mission::TickSubnode_Requeue), "auto_mission", "TickSubnode_Requeue", GAME_MEMBER(TickSubnode_Requeue)},
+    {EXE_ROW(fn::other::variant_construct_bool_00884a30), "auto_mission", "variant_construct_bool", GAME_MEMBER(variant_construct_bool)},
+    {EXE_ROW(fn::mission::variant_construct_entity_record), "auto_mission", "variant_construct_entity_record", GAME_MEMBER(variant_construct_entity_record)},
+    {EXE_ROW(fn::mission::function_8DBBA0), "auto_mission", "function_8DBBA0", GAME_MEMBER(function_8DBBA0)},
+    {EXE_ROW(fn::mission::function_8DF8A0), "auto_mission", "function_8DF8A0", GAME_MEMBER(function_8DF8A0)},
+    {EXE_ROW(fn::other::BSP_PowerupModifier_MatchesMessage68), "auto_mission", "PowerupModifier_MatchesMessage68", GAME_MEMBER(PowerupModifier_MatchesMessage68)},
+    {EXE_ROW(fn::mission::fn_8E3EB0), "auto_mission", "function_8E3EB0", GAME_MEMBER(function_8E3EB0)},
+    {EXE_ROW(fn::other::TMPL_Array12_Reserve_008E4E10), "auto_mission", "TMPL_Array12_Reserve", GAME_MEMBER(TMPL_Array12_Reserve)},
+    {EXE_ROW(fn::tmpl::array12Resize), "auto_mission", "TMPL_Array12_Resize", GAME_MEMBER(TMPL_Array12_Resize)},
+    {EXE_ROW(fn::other::TMPL_Array12_PushBack_008E5670), "auto_mission", "TMPL_Array12_PushBack", GAME_MEMBER(TMPL_Array12_PushBack)},
+    {EXE_ROW(fn::mission::NativeString_ReleaseStorage), "auto_mission", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
+    {EXE_ROW(fn::mission::NativeString_InsertAt), "auto_mission", "NativeString_InsertAt", GAME_MEMBER(NativeString_InsertAt)},
 };
 extern "C" const x32::Fn k3a_008E4E10 = GAME_MEMBER(TMPL_Array12_Reserve); extern "C" void k3_008E4E10(x32::Cpu& c) { k3a_008E4E10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E5170 = GAME_MEMBER(TMPL_Array12_Resize); extern "C" void k3_008E5170(x32::Cpu& c) { k3a_008E5170(c); }   // K3 direct target

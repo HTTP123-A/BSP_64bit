@@ -122,7 +122,7 @@ void HudPlaneScreen_LoadLayout(HudPlaneScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x606C60, "auto_planes", "HudPlaneScreen_LoadLayout", GAME_MEMBER(HudPlaneScreen_LoadLayout)},
+    {EXE_ROW(fn::planes::HudPlaneScreen_LoadLayout), "auto_planes", "HudPlaneScreen_LoadLayout", GAME_MEMBER(HudPlaneScreen_LoadLayout)},
 };
 const bool installed = install(rows);
 }  // namespace

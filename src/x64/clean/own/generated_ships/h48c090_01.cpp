@@ -22,7 +22,7 @@ void LandingTroop_KillAllMemberEntities(LandingTroop* self) {
 }
 
 x32::Rep rows[] = {
-    {0x48C090, "auto_ships", "LandingTroop_KillAllMemberEntities", GAME_MEMBER(LandingTroop_KillAllMemberEntities)},
+    {EXE_ROW(fn::planes::BSP_LandingTroop_KillAllMemberEntities), "auto_ships", "LandingTroop_KillAllMemberEntities", GAME_MEMBER(LandingTroop_KillAllMemberEntities)},
 };
 extern "C" const x32::Fn k3a_0048C090 = GAME_MEMBER(LandingTroop_KillAllMemberEntities); extern "C" void k3_0048C090(x32::Cpu& c) { k3a_0048C090(c); }   // K3 direct target
 const bool installed = install(rows);

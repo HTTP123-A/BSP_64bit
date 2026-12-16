@@ -105,12 +105,12 @@ bool function_9E4910() {
 
 // 9E49F0
 s32 ShipAiState218F0_Command() {
-    return 0xe08f78;
+    return s32(game::exe::var::attackMoveOrder);
 }
 
 // 9E4CA0
 s32 ShipAiState21920_Command() {
-    return 0xe08f78;
+    return s32(game::exe::var::attackMoveOrder);
 }
 
 // 9E50C0
@@ -120,12 +120,12 @@ void function_9E50C0() {
 
 // 9E50D0
 s32 ShipAiState2195C_Command() {
-    return 0xe08f78;
+    return s32(game::exe::var::attackMoveOrder);
 }
 
 // 9E6060
 s32 ShipAiState21994_Command() {
-    return 0xe08f78;
+    return s32(game::exe::var::attackMoveOrder);
 }
 
 // 9E7F60
@@ -141,7 +141,7 @@ Object_11* STL_List_BuyNode(s32 arg1, s32 arg2, s32* to) {
 
 // 9E8540
 s32 ShipAi_AttackMoveCommandObject() {
-    return 0xe08f78;
+    return s32(game::exe::var::attackMoveOrder);
 }
 
 // 9F3F00
@@ -153,10 +153,10 @@ void enter_9F3F00(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x9F3E80u, 0x9F3F08u);  // ShipAiGunBot_DestructBody
+    enter(c, entry - 4, game::exe::fn::weapons::BSP_ShipAiGunBot_DestructBody, game::exe::fn::shared::fn_9F3F00 + 0x8);  // ShipAiGunBot_DestructBody
     if ((part<u8>(arg1, 0) & 1) == 0) goto at9F3F18;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x9F3F15u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_9F3F00 + 0x15);  // _free
 at9F3F18:
     eax = esi;
     esi = word4;
@@ -173,7 +173,7 @@ void WeaponDirector_AutoTargetTick(WeaponDirectorAutoTarget* self, float x1) {
     self->field_38 = x_38 + self->state - x1;
     if (exe::Unit_IsFormationFollower(self->unit_8)) {
         const s32 order = self->weaponDirector_C->order;
-        if (order != 0 && order != 0xe08f60) exe::UnitGroup_ReleaseMember(self->unit_8, 0);
+        if (order != 0 && order != game::exe::var::data::data_E08F60) exe::UnitGroup_ReleaseMember(self->unit_8, 0);
         return;
     }
     if (self->unit_8->cannotLaunch != 0) return;
@@ -187,7 +187,7 @@ void WeaponDirector_AutoTargetTick(WeaponDirectorAutoTarget* self, float x1) {
     struct { CommandTarget part; u8 rest[20]; } commandTarget_{};
     CommandTarget& commandTarget = commandTarget_.part;
     s32 value_28{};
-    if (result != 0 && self->weaponDirector_C->field_23C != 0 && exe::WeaponDirector_CommandAcceptsTarget(0xE08F78u, exe::CommandTarget_FromEntity(&commandTarget, result, 0))) {
+    if (result != 0 && self->weaponDirector_C->field_23C != 0 && exe::WeaponDirector_CommandAcceptsTarget(game::exe::var::attackMoveOrder, exe::CommandTarget_FromEntity(&commandTarget, result, 0))) {
         value_28 = result;
     }
     else {
@@ -202,7 +202,7 @@ void WeaponDirector_AutoTargetTick(WeaponDirectorAutoTarget* self, float x1) {
     if (value_28 != exe::CommandTarget_ResolveObject(&self->weaponDirector_C->guard) && exe::WeaponDirector_AcceptsNewTarget(self->weaponDirector_C)) {
         if (self->field_30 != 0) {
             const s32 fromEntity = exe::CommandTarget_FromEntity(&commandTarget, value_28, 0);
-            exe::WeaponDirector_SendOverrideCommand(self->weaponDirector_C, 0xE08F78u, fromEntity);
+            exe::WeaponDirector_SendOverrideCommand(self->weaponDirector_C, game::exe::var::attackMoveOrder, fromEntity);
         }
         if ((result == value_28 || callVirtual<s32>(self->weaponDirector_C.get(), 11 /* GetFireTarget */) != 0) && self->weaponDirector_C->field_23C != 0) {
             return;
@@ -232,31 +232,31 @@ bool AutoTargetFilterHold_Slot4False() {
 }
 
 x32::Rep rows[] = {
-    {0x9DF760, "lanec_ai", "function_9DF760", GAME_MEMBER(function_9DF760)},
-    {0x9DF780, "lanec_ai", "function_9DF780", GAME_MEMBER(function_9DF780)},
-    {0x9DF7A0, "lanec_ai", "function_9DF7A0", GAME_MEMBER(function_9DF7A0)},
-    {0x9DF7C0, "lanec_ai", "function_9DF7C0", GAME_MEMBER(function_9DF7C0)},
-    {0x9DF7E0, "lanec_ai", "function_9DF7E0", GAME_MEMBER(function_9DF7E0)},
-    {0x9DFC30, "lanec_ai", "function_9DFC30", GAME_STDCALL(function_9DFC30)},
-    {0x9DFC40, "lanec_ai", "function_9DFC40", GAME_MEMBER(function_9DFC40)},
-    {0x9DFC70, "lanec_ai", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x9DFF40, "lanec_ai", "ShipAi_SetHeadingAndDropPath", GAME_MEMBER(ShipAi_SetHeadingAndDropPath)},
-    {0x9E2D10, "lanec_ai", "ObserverRef_OnObservedReleased_9E2D10", GAME_MEMBER(ObserverRef_OnObservedReleased_9E2D10)},
-    {0x9E2DC0, "lanec_ai", "ObserverRef_OnObservedReleased_9E2DC0", GAME_MEMBER(ObserverRef_OnObservedReleased_9E2DC0)},
-    {0x9E4910, "lanec_ai", "function_9E4910", GAME_STDCALL(function_9E4910)},
-    {0x9E49F0, "lanec_ai", "ShipAiState218F0_Command", GAME_STDCALL(ShipAiState218F0_Command)},
-    {0x9E4CA0, "lanec_ai", "ShipAiState21920_Command", GAME_STDCALL(ShipAiState21920_Command)},
-    {0x9E50C0, "lanec_ai", "function_9E50C0", GAME_STDCALL(function_9E50C0)},
-    {0x9E50D0, "lanec_ai", "ShipAiState2195C_Command", GAME_STDCALL(ShipAiState2195C_Command)},
-    {0x9E6060, "lanec_ai", "ShipAiState21994_Command", GAME_STDCALL(ShipAiState21994_Command)},
-    {0x9E7F60, "lanec_ai", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
-    {0x9E8540, "lanec_ai", "ShipAi_AttackMoveCommandObject", GAME_STDCALL(ShipAi_AttackMoveCommandObject)},
-    {0x9F3F00, "lanec_ai", "sub_9F3F00", enter_9F3F00},
-    {0x9F5DA0, "lanec_ai", "WeaponDirector_AutoTargetTick", GAME_MEMBER(WeaponDirector_AutoTargetTick)},
-    {0x9F6C10, "lanec_ai", "SquadronFilter_Enabled", GAME_STDCALL(SquadronFilter_Enabled)},
-    {0x9F7070, "lanec_ai", "SquadronFilter_Disabled", GAME_STDCALL(SquadronFilter_Disabled)},
-    {0x9F7080, "lanec_ai", "function_9F7080", GAME_STDCALL(function_9F7080)},
-    {0x9F7090, "lanec_ai", "AutoTargetFilterHold_Slot4False", GAME_STDCALL(AutoTargetFilterHold_Slot4False)},
+    {EXE_ROW(fn::ai::function_9DF760), "lanec_ai", "function_9DF760", GAME_MEMBER(function_9DF760)},
+    {EXE_ROW(fn::ai::function_9DF780), "lanec_ai", "function_9DF780", GAME_MEMBER(function_9DF780)},
+    {EXE_ROW(fn::ai::function_9DF7A0), "lanec_ai", "function_9DF7A0", GAME_MEMBER(function_9DF7A0)},
+    {EXE_ROW(fn::ai::function_9DF7C0), "lanec_ai", "function_9DF7C0", GAME_MEMBER(function_9DF7C0)},
+    {EXE_ROW(fn::ai::function_9DF7E0), "lanec_ai", "function_9DF7E0", GAME_MEMBER(function_9DF7E0)},
+    {EXE_ROW(fn::ai::function_9DFC30), "lanec_ai", "function_9DFC30", GAME_STDCALL(function_9DFC30)},
+    {EXE_ROW(fn::ai::function_9DFC40), "lanec_ai", "function_9DFC40", GAME_MEMBER(function_9DFC40)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_9DFC70), "lanec_ai", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::shipAi::setHeadingAndDropPath), "lanec_ai", "ShipAi_SetHeadingAndDropPath", GAME_MEMBER(ShipAi_SetHeadingAndDropPath)},
+    {EXE_ROW(fn::ai::ObserverRef_OnObservedReleased_9E2D10), "lanec_ai", "ObserverRef_OnObservedReleased_9E2D10", GAME_MEMBER(ObserverRef_OnObservedReleased_9E2D10)},
+    {EXE_ROW(fn::ai::ObserverRef_OnObservedReleased_9E2DC0), "lanec_ai", "ObserverRef_OnObservedReleased_9E2DC0", GAME_MEMBER(ObserverRef_OnObservedReleased_9E2DC0)},
+    {EXE_ROW(fn::ai::function_9E4910), "lanec_ai", "function_9E4910", GAME_STDCALL(function_9E4910)},
+    {EXE_ROW(fn::ai::ShipAiState218F0_Command), "lanec_ai", "ShipAiState218F0_Command", GAME_STDCALL(ShipAiState218F0_Command)},
+    {EXE_ROW(fn::ai::ShipAiState21920_Command), "lanec_ai", "ShipAiState21920_Command", GAME_STDCALL(ShipAiState21920_Command)},
+    {EXE_ROW(fn::ai::function_9E50C0), "lanec_ai", "function_9E50C0", GAME_STDCALL(function_9E50C0)},
+    {EXE_ROW(fn::ai::ShipAiState2195C_Command), "lanec_ai", "ShipAiState2195C_Command", GAME_STDCALL(ShipAiState2195C_Command)},
+    {EXE_ROW(fn::ai::ShipAiState21994_Command), "lanec_ai", "ShipAiState21994_Command", GAME_STDCALL(ShipAiState21994_Command)},
+    {EXE_ROW(fn::ai::STL_List_BuyNode), "lanec_ai", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
+    {EXE_ROW(fn::ai::ShipAi_AttackMoveCommandObject), "lanec_ai", "ShipAi_AttackMoveCommandObject", GAME_STDCALL(ShipAi_AttackMoveCommandObject)},
+    {s32(game::exe::fn::shared::fn_9F3F00), "lanec_ai", "sub_9F3F00", enter_9F3F00},
+    {EXE_ROW(fn::ai::WeaponDirector_AutoTargetTick), "lanec_ai", "WeaponDirector_AutoTargetTick", GAME_MEMBER(WeaponDirector_AutoTargetTick)},
+    {EXE_ROW(fn::ai::SquadronFilter_Enabled), "lanec_ai", "SquadronFilter_Enabled", GAME_STDCALL(SquadronFilter_Enabled)},
+    {EXE_ROW(fn::ai::SquadronFilter_Disabled), "lanec_ai", "SquadronFilter_Disabled", GAME_STDCALL(SquadronFilter_Disabled)},
+    {EXE_ROW(fn::ai::function_9F7080), "lanec_ai", "function_9F7080", GAME_STDCALL(function_9F7080)},
+    {EXE_ROW(fn::ai::AutoTargetFilterHold_Slot4False), "lanec_ai", "AutoTargetFilterHold_Slot4False", GAME_STDCALL(AutoTargetFilterHold_Slot4False)},
 };
 const bool installed = install(rows);
 }  // namespace

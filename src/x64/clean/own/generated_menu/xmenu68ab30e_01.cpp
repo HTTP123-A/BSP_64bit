@@ -217,7 +217,7 @@ u8 InGameInterface_ApplyPendingInterface(InGameInterface* self, s32 arg1, Plane*
     }
     auto* child_02 = self->field_104.field_0.get();
     auto* soundReference2 = &self->field_104;
-    const s32 value3 = child_02 ? 0xe19311 : 0;
+    const s32 value3 = child_02 ? s32(game::exe::var::data::data_E19311) : 0;
     if (value3 != 0 && self->field_100.field_0.get() == plane_0->field_538->field_10C.get()) return 1;
     if (value3 != 0) {
         callVirtual(child_02, 2, {0});
@@ -1182,18 +1182,18 @@ void AwardTracker_ClearNewHintHistory(AwardTracker* self) {
 }
 
 x32::Rep rows[] = {
-    {0x68AB30, "auto_menu", "InGameInterface_LeaveUnitRequestLevel", GAME_MEMBER(InGameInterface_LeaveUnitRequestLevel)},
-    {0x68ACA0, "auto_menu", "InGameInterface_ApplyPendingInterface", GAME_MEMBER(InGameInterface_ApplyPendingInterface)},
-    {0x68B630, "auto_menu", "InGameInterface_Destruct", GAME_MEMBER(InGameInterface_Destruct)},
-    {0x68BC80, "auto_menu", "InGameInterface_BuildTacticalOverlayList", GAME_STDCALL(InGameInterface_BuildTacticalOverlayList)},
-    {0x68CC70, "auto_menu", "InGameInterface_Init", GAME_MEMBER(InGameInterface_Init)},
-    {0x68D8D0, "auto_menu", "TitleScreen_Activate", GAME_MEMBER(TitleScreen_Activate)},
-    {0x68E730, "auto_menu", "function_68E730", GAME_MEMBER(function_68E730)},
-    {0x68EA00, "auto_menu", "AwardTracker_ClearHintQueue", GAME_MEMBER(AwardTracker_ClearHintQueue)},
-    {0x68EA70, "auto_menu", "AwardTracker_TouchRecentHint", GAME_MEMBER(AwardTracker_TouchRecentHint)},
-    {0x690B00, "auto_menu", "AwardTracker_IsActiveHintBlocking", GAME_MEMBER(AwardTracker_IsActiveHintBlocking)},
-    {0x690C30, "auto_menu", "AwardTracker_RemoveStoredHint", GAME_MEMBER(AwardTracker_RemoveStoredHint)},
-    {0x690CA0, "auto_menu", "AwardTracker_ClearNewHintHistory", GAME_MEMBER(AwardTracker_ClearNewHintHistory)},
+    {EXE_ROW(fn::hud::stopBeforeLeaving), "auto_menu", "InGameInterface_LeaveUnitRequestLevel", GAME_MEMBER(InGameInterface_LeaveUnitRequestLevel)},
+    {EXE_ROW(fn::menu::InGameInterface_ApplyPendingInterface), "auto_menu", "InGameInterface_ApplyPendingInterface", GAME_MEMBER(InGameInterface_ApplyPendingInterface)},
+    {EXE_ROW(fn::menu::InGameInterface_Destruct), "auto_menu", "InGameInterface_Destruct", GAME_MEMBER(InGameInterface_Destruct)},
+    {EXE_ROW(fn::other::BSP_InGameInterface_BuildTacticalOverlayList), "auto_menu", "InGameInterface_BuildTacticalOverlayList", GAME_STDCALL(InGameInterface_BuildTacticalOverlayList)},
+    {EXE_ROW(fn::menu::InGameInterface_Init), "auto_menu", "InGameInterface_Init", GAME_MEMBER(InGameInterface_Init)},
+    {EXE_ROW(fn::menu::TitleScreen_Activate), "auto_menu", "TitleScreen_Activate", GAME_MEMBER(TitleScreen_Activate)},
+    {EXE_ROW(fn::menu::function_68E730), "auto_menu", "function_68E730", GAME_MEMBER(function_68E730)},
+    {EXE_ROW(fn::hints::clear), "auto_menu", "AwardTracker_ClearHintQueue", GAME_MEMBER(AwardTracker_ClearHintQueue)},
+    {EXE_ROW(fn::other::BSP_AwardTracker_TouchRecentHint), "auto_menu", "AwardTracker_TouchRecentHint", GAME_MEMBER(AwardTracker_TouchRecentHint)},
+    {EXE_ROW(fn::awardTracker::isActiveHintBlocking), "auto_menu", "AwardTracker_IsActiveHintBlocking", GAME_MEMBER(AwardTracker_IsActiveHintBlocking)},
+    {EXE_ROW(fn::awardTracker::removeStoredHint), "auto_menu", "AwardTracker_RemoveStoredHint", GAME_MEMBER(AwardTracker_RemoveStoredHint)},
+    {EXE_ROW(fn::other::BSP_AwardTracker_ClearNewHintHistory), "auto_menu", "AwardTracker_ClearNewHintHistory", GAME_MEMBER(AwardTracker_ClearNewHintHistory)},
 };
 extern "C" const x32::Fn k3a_0068AB30 = GAME_MEMBER(InGameInterface_LeaveUnitRequestLevel); extern "C" void k3_0068AB30(x32::Cpu& c) { k3a_0068AB30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0068EA70 = GAME_MEMBER(AwardTracker_TouchRecentHint); extern "C" void k3_0068EA70(x32::Cpu& c) { k3a_0068EA70(c); }   // K3 direct target

@@ -56,7 +56,7 @@ struct Group {
     s32 number;                                                              // 1 .. 999
     u8 unknown565C[4];
     Members::Node* firstNode() const { return members.head->next.get(); }
-    Unit* leader() const { return firstNode() == members.head.get() ? nullptr : firstNode()->value.get(); }
+    Unit* leader() const { return members.isEmpty() || firstNode() == members.head.get() ? nullptr : firstNode()->value.get(); }   // as the exe: count 0 = nobody, the ring is not read
 };
 AT(Group, observer, 0x10); AT(Group, scores, 0x24); AT(Group, party, 0x5634); AT(Group, members, 0x563C); AT(Group, mayMerge, 0x5648); AT(Group, command, 0x564C);
 AT(Group, planner, 0x5654); AT(Group, number, 0x5658);

@@ -32,7 +32,7 @@ void function_43D1F0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -47,7 +47,7 @@ void function_43D260() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -158,18 +158,18 @@ s32 function_4407D0() {
 }
 
 x32::Rep rows[] = {
-    {0x43B2C0, "auto_mixed", "scoped_byte_override_scalar_delete", GAME_MEMBER(scoped_byte_override_scalar_delete)},
-    {0x43BF10, "auto_mixed", "function_43BF10", GAME_MEMBER(function_43BF10)},
-    {0x43D1F0, "auto_mixed", "function_43D1F0", GAME_STDCALL(function_43D1F0)},
-    {0x43D260, "auto_mixed", "function_43D260", GAME_STDCALL(function_43D260)},
-    {0x43DAB0, "auto_mixed", "function_43DAB0", GAME_MEMBER(function_43DAB0)},
-    {0x43DBF0, "auto_mixed", "function_43DBF0", GAME_MEMBER(function_43DBF0)},
-    {0x43E800, "auto_mixed", "DownloadManager_SetEnabledAt", GAME_MEMBER(DownloadManager_SetEnabledAt)},
-    {0x43E8F0, "auto_mixed", "DownloadManager_EnableOnly", GAME_MEMBER(DownloadManager_EnableOnly)},
-    {0x43E940, "auto_mixed", "DownloadManager_DisableOnly", GAME_MEMBER(DownloadManager_DisableOnly)},
-    {0x440490, "auto_mixed", "function_440490", GAME_MEMBER(function_440490)},
-    {0x440580, "auto_mixed", "function_440580", GAME_MEMBER(function_440580)},
-    {0x4407D0, "auto_mixed", "function_4407D0", GAME_STDCALL(function_4407D0)},
+    {EXE_ROW(fn::mixed::scoped_byte_override_scalar_delete), "auto_mixed", "scoped_byte_override_scalar_delete", GAME_MEMBER(scoped_byte_override_scalar_delete)},
+    {EXE_ROW(fn::shared::fn_43BF10), "auto_mixed", "function_43BF10", GAME_MEMBER(function_43BF10)},
+    {EXE_ROW(fn::mixed::function_43D1F0), "auto_mixed", "function_43D1F0", GAME_STDCALL(function_43D1F0)},
+    {EXE_ROW(fn::mixed::function_43D260), "auto_mixed", "function_43D260", GAME_STDCALL(function_43D260)},
+    {EXE_ROW(fn::mixed::function_43DAB0), "auto_mixed", "function_43DAB0", GAME_MEMBER(function_43DAB0)},
+    {EXE_ROW(fn::mixed::function_43DBF0), "auto_mixed", "function_43DBF0", GAME_MEMBER(function_43DBF0)},
+    {EXE_ROW(fn::mixed::DownloadManager_SetEnabledAt), "auto_mixed", "DownloadManager_SetEnabledAt", GAME_MEMBER(DownloadManager_SetEnabledAt)},
+    {EXE_ROW(fn::mixed::DownloadManager_EnableOnly), "auto_mixed", "DownloadManager_EnableOnly", GAME_MEMBER(DownloadManager_EnableOnly)},
+    {EXE_ROW(fn::mixed::DownloadManager_DisableOnly), "auto_mixed", "DownloadManager_DisableOnly", GAME_MEMBER(DownloadManager_DisableOnly)},
+    {EXE_ROW(fn::shared::fn_440490), "auto_mixed", "function_440490", GAME_MEMBER(function_440490)},
+    {EXE_ROW(fn::shared::fn_440580), "auto_mixed", "function_440580", GAME_MEMBER(function_440580)},
+    {EXE_ROW(fn::mixed::function_4407D0), "auto_mixed", "function_4407D0", GAME_STDCALL(function_4407D0)},
 };
 extern "C" const x32::Fn k3a_0043BF10 = GAME_MEMBER(function_43BF10); extern "C" void k3_0043BF10(x32::Cpu& c) { k3a_0043BF10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00440490 = GAME_MEMBER(function_440490); extern "C" void k3_00440490(x32::Cpu& c) { k3a_00440490(c); }   // K3 direct target

@@ -35,9 +35,9 @@ LuaObject* LuaObject_ReadVector3(LuaObject* self, LuaObject* object) {
     float number2{};
     float number3{};
     while (u8(isUnbound) == 0) {
-        if (!exe::LuaObject_EqualsCString(&luaObject, 0xceb488)) {
-            if (!exe::LuaObject_EqualsCString(&luaObject, 0xd045f8)) {
-                if (exe::LuaObject_EqualsCString(&luaObject, 0xcfd718)) number = exe::LuaObject_GetNumber(&luaObject2);
+        if (!exe::LuaObject_EqualsCString(&luaObject, s32(game::exe::var::rdata::rdata_CEB488))) {
+            if (!exe::LuaObject_EqualsCString(&luaObject, s32(game::exe::var::rdata::rdata_D045F8))) {
+                if (exe::LuaObject_EqualsCString(&luaObject, s32(game::exe::var::rdata::rdata_CFD718))) number = exe::LuaObject_GetNumber(&luaObject2);
             }
             else {
                 number2 = exe::LuaObject_GetNumber(&luaObject2);
@@ -57,8 +57,8 @@ LuaObject* LuaObject_ReadVector3(LuaObject* self, LuaObject* object) {
 }
 
 x32::Rep rows[] = {
-    {0x888300, "auto_script", "MissionLuaHost_Destruct", GAME_MEMBER(MissionLuaHost_Destruct)},
-    {0x888760, "auto_script", "LuaObject_ReadVector3", GAME_REGISTERS(LuaObject_ReadVector3)},
+    {EXE_ROW(fn::script::MissionLuaHost_Destruct), "auto_script", "MissionLuaHost_Destruct", GAME_MEMBER(MissionLuaHost_Destruct)},
+    {EXE_ROW(fn::script::BSP_LuaObject_ReadVector3), "auto_script", "LuaObject_ReadVector3", GAME_REGISTERS(LuaObject_ReadVector3)},
 };
 extern "C" const x32::Fn k3a_00888760 = GAME_REGISTERS(LuaObject_ReadVector3); extern "C" void k3_00888760(x32::Cpu& c) { k3a_00888760(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -98,9 +98,9 @@ String* NativeStringPair_CopyConstruct(String* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0x827B90, "auto_script", "ShipUnit_TriggerFailureByName", GAME_MEMBER(ShipUnit_TriggerFailureByName)},
-    {0x82B170, "auto_script", "NativeStringPair_Construct", GAME_MEMBER(NativeStringPair_Construct)},
-    {0x82B270, "auto_script", "NativeStringPair_CopyConstruct", GAME_MEMBER(NativeStringPair_CopyConstruct)},
+    {EXE_ROW(fn::ship::startFailureAtOnce), "auto_script", "ShipUnit_TriggerFailureByName", GAME_MEMBER(ShipUnit_TriggerFailureByName)},
+    {EXE_ROW(fn::other::BSP_NativeStringPair_Construct), "auto_script", "NativeStringPair_Construct", GAME_MEMBER(NativeStringPair_Construct)},
+    {EXE_ROW(fn::other::BSP_NativeStringPair_CopyConstruct), "auto_script", "NativeStringPair_CopyConstruct", GAME_MEMBER(NativeStringPair_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_0082B170 = GAME_MEMBER(NativeStringPair_Construct); extern "C" void k3_0082B170(x32::Cpu& c) { k3a_0082B170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082B270 = GAME_MEMBER(NativeStringPair_CopyConstruct); extern "C" void k3_0082B270(x32::Cpu& c) { k3a_0082B270(c); }   // K3 direct target

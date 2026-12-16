@@ -4,7 +4,7 @@
 #include "xscript8875a0e_types.h"
 
 namespace game::xscript8875a0e {
-constexpr u32 kTable_MissionLuaResultSink = 0xD0E798;   // table of functions
+constexpr u32 kTable_MissionLuaResultSink = game::exe::var::rdata::rdata_D0E798;   // table of functions
 namespace exe {
 
 }

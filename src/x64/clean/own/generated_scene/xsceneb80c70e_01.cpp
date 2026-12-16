@@ -143,7 +143,7 @@ void function_B82DD0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -373,18 +373,18 @@ Object_16* SceneRegistry_InsertUnique(SceneRegistry* self, Object_16* object, u3
 }
 
 x32::Rep rows[] = {
-    {0xB80C70, "auto_scene", "StringTableRows_Reserve", GAME_MEMBER(StringTableRows_Reserve)},
-    {0xB80E10, "auto_scene", "StringTableRows_Resize", GAME_MEMBER(StringTableRows_Resize)},
-    {0xB82650, "auto_scene", "SceneRegistry_EqualRange", GAME_MEMBER(SceneRegistry_EqualRange)},
-    {0xB827C0, "auto_scene", "SceneRegistry_EraseListEntry", GAME_MEMBER(SceneRegistry_EraseListEntry)},
-    {0xB82DD0, "auto_scene", "function_B82DD0", GAME_STDCALL(function_B82DD0)},
-    {0xB82E90, "auto_scene", "SceneRegistry_DestroyStorage", GAME_MEMBER(SceneRegistry_DestroyStorage)},
-    {0xB82ED0, "auto_scene", "SceneResource_Destroy", GAME_MEMBER(SceneResource_Destroy)},
-    {0xB83220, "auto_scene", "SceneRegistry_ConstructIteratorVector", GAME_MEMBER(SceneRegistry_ConstructIteratorVector)},
-    {0xB83490, "auto_scene", "SceneRegistry_ResizeBucketBoundaries", GAME_MEMBER(SceneRegistry_ResizeBucketBoundaries)},
-    {0xB83560, "auto_scene", "SceneRegistry_AssignBucketBoundaries", GAME_MEMBER(SceneRegistry_AssignBucketBoundaries)},
-    {0xB83600, "auto_scene", "SceneRegistry_Construct", GAME_MEMBER(SceneRegistry_Construct)},
-    {0xB83700, "auto_scene", "SceneRegistry_InsertUnique", GAME_MEMBER(SceneRegistry_InsertUnique)},
+    {EXE_ROW(fn::other::BSP_StringTableRows_Reserve), "auto_scene", "StringTableRows_Reserve", GAME_MEMBER(StringTableRows_Reserve)},
+    {EXE_ROW(fn::stringTableRows::resize), "auto_scene", "StringTableRows_Resize", GAME_MEMBER(StringTableRows_Resize)},
+    {EXE_ROW(fn::other::BSP_SceneRegistry_EqualRange), "auto_scene", "SceneRegistry_EqualRange", GAME_MEMBER(SceneRegistry_EqualRange)},
+    {EXE_ROW(fn::other::BSP_SceneRegistry_EraseListEntry), "auto_scene", "SceneRegistry_EraseListEntry", GAME_MEMBER(SceneRegistry_EraseListEntry)},
+    {EXE_ROW(fn::scene::fn_B82DD0), "auto_scene", "function_B82DD0", GAME_STDCALL(function_B82DD0)},
+    {EXE_ROW(fn::scene::SceneRegistry_DestroyStorage), "auto_scene", "SceneRegistry_DestroyStorage", GAME_MEMBER(SceneRegistry_DestroyStorage)},
+    {EXE_ROW(fn::scene::SceneResource_Destroy), "auto_scene", "SceneResource_Destroy", GAME_MEMBER(SceneResource_Destroy)},
+    {EXE_ROW(fn::other::BSP_SceneRegistry_ConstructIteratorVector), "auto_scene", "SceneRegistry_ConstructIteratorVector", GAME_MEMBER(SceneRegistry_ConstructIteratorVector)},
+    {EXE_ROW(fn::other::BSP_SceneRegistry_ResizeBucketBoundaries), "auto_scene", "SceneRegistry_ResizeBucketBoundaries", GAME_MEMBER(SceneRegistry_ResizeBucketBoundaries)},
+    {EXE_ROW(fn::other::BSP_SceneRegistry_AssignBucketBoundaries), "auto_scene", "SceneRegistry_AssignBucketBoundaries", GAME_MEMBER(SceneRegistry_AssignBucketBoundaries)},
+    {EXE_ROW(fn::other::BSP_SceneRegistry_Construct), "auto_scene", "SceneRegistry_Construct", GAME_MEMBER(SceneRegistry_Construct)},
+    {EXE_ROW(fn::sceneRegistry::insertUnique), "auto_scene", "SceneRegistry_InsertUnique", GAME_MEMBER(SceneRegistry_InsertUnique)},
 };
 extern "C" const x32::Fn k3a_00B80C70 = GAME_MEMBER(StringTableRows_Reserve); extern "C" void k3_00B80C70(x32::Cpu& c) { k3a_00B80C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B82650 = GAME_MEMBER(SceneRegistry_EqualRange); extern "C" void k3_00B82650(x32::Cpu& c) { k3a_00B82650(c); }   // K3 direct target

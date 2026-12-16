@@ -58,9 +58,9 @@ void SoundSystem_StopRetainedPointers(SoundSystem* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA7B750, "auto_sound", "SoundFile_FmodClose", GAME_STDCALL(SoundFile_FmodClose)},
-    {0xA7B7C0, "auto_sound", "SoundGroupEffectPointers_Assign", GAME_MEMBER(SoundGroupEffectPointers_Assign)},
-    {0xA7B9C0, "auto_sound", "SoundSystem_StopRetainedPointers", GAME_MEMBER(SoundSystem_StopRetainedPointers)},
+    {EXE_ROW(fn::files::BSP_SoundFile_FmodClose), "auto_sound", "SoundFile_FmodClose", GAME_STDCALL(SoundFile_FmodClose)},
+    {EXE_ROW(fn::sound::BSP_SoundGroupEffectPointers_Assign), "auto_sound", "SoundGroupEffectPointers_Assign", GAME_MEMBER(SoundGroupEffectPointers_Assign)},
+    {EXE_ROW(fn::sound::SoundSystem_StopRetainedPointers), "auto_sound", "SoundSystem_StopRetainedPointers", GAME_MEMBER(SoundSystem_StopRetainedPointers)},
 };
 const bool installed = install(rows);
 }  // namespace

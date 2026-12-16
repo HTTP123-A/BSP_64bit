@@ -1,6 +1,7 @@
 // xrenderb7aa90_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb7aa90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb7aa90 {
 namespace {
@@ -58,13 +59,14 @@ void ResourceItem_NoOp_PopSixteen(u32, u32, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xB7AA90, "lanec_render", "Light_GetRuntimeTypeId", GAME_STDCALL(Light_GetRuntimeTypeId)},
-    {0xB7AB00, "lanec_render", "DirectionalLight_GetRuntimeTypeId", GAME_STDCALL(DirectionalLight_GetRuntimeTypeId)},
-    {0xB7B620, "lanec_render", "AmbientBacklinks_EraseFirstSwapLast", GAME_MEMBER(AmbientBacklinks_EraseFirstSwapLast)},
-    {0xB7D290, "lanec_render", "DefaultResourceFactory_ScalarDelete", GAME_MEMBER(DefaultResourceFactory_ScalarDelete)},
-    {0xB85600, "lanec_render", "DrawSection_SetIndexed", GAME_MEMBER(DrawSection_SetIndexed)},
-    {0xB86880, "lanec_render", "ResourceItem_NoOp_PopSixteen", GAME_STDCALL(ResourceItem_NoOp_PopSixteen)},
+    {EXE_ROW(fn::render::Light_GetRuntimeTypeId), "lanec_render", "Light_GetRuntimeTypeId", GAME_STDCALL(Light_GetRuntimeTypeId)},
+    {EXE_ROW(fn::render::DirectionalLight_GetRuntimeTypeId), "lanec_render", "DirectionalLight_GetRuntimeTypeId", GAME_STDCALL(DirectionalLight_GetRuntimeTypeId)},
+    {EXE_ROW(fn::render::AmbientBacklinks_EraseFirstSwapLast), "lanec_render", "AmbientBacklinks_EraseFirstSwapLast", GAME_MEMBER(AmbientBacklinks_EraseFirstSwapLast)},
+    {EXE_ROW(fn::render::DefaultResourceFactory_ScalarDelete), "lanec_render", "DefaultResourceFactory_ScalarDelete", GAME_MEMBER(DefaultResourceFactory_ScalarDelete)},
+    {EXE_ROW(fn::render::BSP_DrawSection_SetIndexed), "lanec_render", "DrawSection_SetIndexed", GAME_MEMBER(DrawSection_SetIndexed)},
+    {EXE_ROW(fn::render::ResourceItem_NoOp_PopSixteen), "lanec_render", "ResourceItem_NoOp_PopSixteen", GAME_STDCALL(ResourceItem_NoOp_PopSixteen)},
 };
+extern "C" const x32::Fn k3a_00B85600 = GAME_MEMBER(DrawSection_SetIndexed); extern "C" void k3_00B85600(x32::Cpu& c) { k3a_00B85600(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

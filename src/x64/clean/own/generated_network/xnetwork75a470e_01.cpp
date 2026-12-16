@@ -146,18 +146,18 @@ SessionMessage* SessionMessage_PATH_SET_ConstructForRead(SessionMessage* self) {
 }
 
 x32::Rep rows[] = {
-    {0x75A470, "auto_network", "SessionMessage86_Construct", GAME_MEMBER(SessionMessage86_Construct)},
-    {0x75A4A0, "auto_network", "SessionMessage86_MatchesType", GAME_STDCALL(SessionMessage86_MatchesType)},
-    {0x75A4D0, "auto_network", "SessionMessage_KILL_BULLET_ConstructForRead", GAME_MEMBER(SessionMessage_KILL_BULLET_ConstructForRead)},
-    {0x75A510, "auto_network", "SessionMessage_KILL_BULLET_IsType", GAME_STDCALL(SessionMessage_KILL_BULLET_IsType)},
-    {0x75A550, "auto_network", "SessionMessage_GUN_SET_FIRE_MODE_ConstructForRead", GAME_MEMBER(SessionMessage_GUN_SET_FIRE_MODE_ConstructForRead)},
-    {0x75A580, "auto_network", "SessionMessage_R_T_GUN_SET_CONTFIRING_ConstructForRead", GAME_MEMBER(SessionMessage_R_T_GUN_SET_CONTFIRING_ConstructForRead)},
-    {0x75A5C0, "auto_network", "SessionMessage_S_T_GUN_FIRE_ConstructForRead", GAME_MEMBER(SessionMessage_S_T_GUN_FIRE_ConstructForRead)},
-    {0x75A630, "auto_network", "SessionMessage_SHIP_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_SYNC_ConstructForRead)},
-    {0x75A660, "auto_network", "UnitStateMessage_IsCategory", GAME_STDCALL(UnitStateMessage_IsCategory)},
-    {0x75A690, "auto_network", "SessionMessage_SHIP_HELMSMAN_CONTROL_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_HELMSMAN_CONTROL_ConstructForRead)},
-    {0x75A7D0, "auto_network", "SessionMessage_SHIP_HELMSMAN_CONTROL_IsType", GAME_STDCALL(SessionMessage_SHIP_HELMSMAN_CONTROL_IsType)},
-    {0x75A840, "auto_network", "SessionMessage_PATH_SET_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_SET_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage86_Construct), "auto_network", "SessionMessage86_Construct", GAME_MEMBER(SessionMessage86_Construct)},
+    {EXE_ROW(fn::network::SessionMessage86_MatchesType), "auto_network", "SessionMessage86_MatchesType", GAME_STDCALL(SessionMessage86_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage_KILL_BULLET_ConstructForRead), "auto_network", "SessionMessage_KILL_BULLET_ConstructForRead", GAME_MEMBER(SessionMessage_KILL_BULLET_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_KILL_BULLET_IsType), "auto_network", "SessionMessage_KILL_BULLET_IsType", GAME_STDCALL(SessionMessage_KILL_BULLET_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_GUN_SET_FIRE_MODE_ConstructForRea), "auto_network", "SessionMessage_GUN_SET_FIRE_MODE_ConstructForRead", GAME_MEMBER(SessionMessage_GUN_SET_FIRE_MODE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_R_T_GUN_SET_CONTFIRING_ConstructF), "auto_network", "SessionMessage_R_T_GUN_SET_CONTFIRING_ConstructForRead", GAME_MEMBER(SessionMessage_R_T_GUN_SET_CONTFIRING_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_S_T_GUN_FIRE_ConstructForRead), "auto_network", "SessionMessage_S_T_GUN_FIRE_ConstructForRead", GAME_MEMBER(SessionMessage_S_T_GUN_FIRE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SYNC_ConstructForRead), "auto_network", "SessionMessage_SHIP_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_SYNC_ConstructForRead)},
+    {EXE_ROW(fn::network::UnitStateMessage_IsCategory), "auto_network", "UnitStateMessage_IsCategory", GAME_STDCALL(UnitStateMessage_IsCategory)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_HELMSMAN_CONTROL_ConstructFo), "auto_network", "SessionMessage_SHIP_HELMSMAN_CONTROL_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_HELMSMAN_CONTROL_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_HELMSMAN_CONTROL_IsType), "auto_network", "SessionMessage_SHIP_HELMSMAN_CONTROL_IsType", GAME_STDCALL(SessionMessage_SHIP_HELMSMAN_CONTROL_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_SET_ConstructForRead), "auto_network", "SessionMessage_PATH_SET_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_SET_ConstructForRead)},
 };
 const bool installed = install(rows);
 }  // namespace

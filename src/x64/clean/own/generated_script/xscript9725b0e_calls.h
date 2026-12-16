@@ -5,19 +5,19 @@
 #include "xscript9725b0e_types.h"
 
 namespace game::xscript9725b0e {
-constexpr u32 kText_attackType = 0xD1B16C;   // "attackType"
-constexpr u32 kText_attacker = 0xD1B178;   // "attacker"
-constexpr u32 kText_attackerPlayerIndex = 0xD1B158;   // "attackerPlayerIndex"
-constexpr u32 kText_callback = 0xCE49C0;   // "callback"
-constexpr u32 kText_damageCaused = 0xD1B148;   // "damageCaused"
-constexpr u32 kText_fireCaused = 0xD1B13C;   // "fireCaused"
-constexpr u32 kText_leakCaused = 0xD1B130;   // "leakCaused"
-constexpr u32 kText_target = 0xCFD964;   // "target"
-constexpr u32 kText_targetDevice = 0xD1B184;   // "targetDevice"
+constexpr u32 kText_attackType = game::exe::var::text::attackType;   // "attackType"
+constexpr u32 kText_attacker = game::exe::var::text::attacker;   // "attacker"
+constexpr u32 kText_attackerPlayerIndex = game::exe::var::text::attackerPlayerIndex;   // "attackerPlayerIndex"
+constexpr u32 kText_callback = game::exe::var::text::callback;   // "callback"
+constexpr u32 kText_damageCaused = game::exe::var::text::damageCaused;   // "damageCaused"
+constexpr u32 kText_fireCaused = game::exe::var::text::fireCaused;   // "fireCaused"
+constexpr u32 kText_leakCaused = game::exe::var::text::leakCaused;   // "leakCaused"
+constexpr u32 kText_target = game::exe::var::text::target;   // "target"
+constexpr u32 kText_targetDevice = game::exe::var::text::targetDevice;   // "targetDevice"
 namespace exe {
-inline s32 Subscription_LoadMinMax(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0096AAD0, 0x96AAD0, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x970FF0, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x9721C0, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadIntSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x9722D0, self, edx_, {a1, a2}); }
+inline s32 Subscription_LoadMinMax(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0096AAD0, game::exe::fn::script::BSP_Subscription_LoadMinMax, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadIntSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::saved::loadNumbers, self, edx_, {a1, a2}); }
 }
 }

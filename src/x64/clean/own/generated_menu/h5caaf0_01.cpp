@@ -103,7 +103,7 @@ void MissionTreeScreen_LoadTables(MissionTreeScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5CAAF0, "auto_menu", "MissionTreeScreen_LoadTables", GAME_MEMBER(MissionTreeScreen_LoadTables)},
+    {EXE_ROW(fn::menu::MissionTreeScreen_LoadTables), "auto_menu", "MissionTreeScreen_LoadTables", GAME_MEMBER(MissionTreeScreen_LoadTables)},
 };
 const bool installed = install(rows);
 }  // namespace

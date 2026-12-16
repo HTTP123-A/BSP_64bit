@@ -31,7 +31,7 @@ void CommandBuilding_Repair(CommandBuilding* self, UnitInstance* unit, float tim
 }
 
 x32::Rep rows[] = {
-    {0x6F47F0, "auto_ships", "CommandBuilding_Repair", GAME_MEMBER(CommandBuilding_Repair)},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_Repair), "auto_ships", "CommandBuilding_Repair", GAME_MEMBER(CommandBuilding_Repair)},
 };
 const bool installed = install(rows);
 }  // namespace

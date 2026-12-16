@@ -131,7 +131,7 @@ s32 function_530800(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 80)));
@@ -307,7 +307,7 @@ void MenuPromptScreen_Enter(MenuPromptScreen* self) {
     String string4{};
     auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_ConstructByte(&string4, -94), &string3, constructByte2), &string2, constructByte);
     auto* characters = concat->characters.get();
-    if (!characters) characters = pointer<char>(0xE18E70);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_E18E70);
     WideString wideString{};
     exe::WideString_ConstructFromCString(&wideString, characters);
     string2.destroy();
@@ -433,18 +433,18 @@ Object_25* function_531F10(Object_24* self, Object_25* object, s32 arg2, Object_
 }
 
 x32::Rep rows[] = {
-    {0x52FD80, "auto_menu", "CreditsScreen_Destruct", GAME_MEMBER(CreditsScreen_Destruct)},
-    {0x52FFC0, "auto_menu", "CreditsScreen_Register", GAME_MEMBER(CreditsScreen_Register)},
-    {0x530630, "auto_menu", "function_530630", GAME_MEMBER(function_530630)},
-    {0x530800, "auto_menu", "function_530800", GAME_MEMBER(function_530800)},
-    {0x530970, "auto_menu", "MenuPromptScreen_Exit", GAME_MEMBER(MenuPromptScreen_Exit)},
-    {0x5309F0, "auto_menu", "MenuPromptWidgetListener_SetToggle", GAME_STDCALL(MenuPromptWidgetListener_SetToggle)},
-    {0x531030, "auto_menu", "NativeString_ConstructByte", GAME_MEMBER(NativeString_ConstructByte)},
-    {0x531130, "auto_menu", "TextContext_SetGlyphReference", GAME_MEMBER(TextContext_SetGlyphReference)},
-    {0x5311C0, "auto_menu", "MenuPromptScreen_Register", GAME_MEMBER(MenuPromptScreen_Register)},
-    {0x531380, "auto_menu", "MenuPromptScreen_Enter", GAME_MEMBER(MenuPromptScreen_Enter)},
-    {0x531B00, "auto_menu", "MenuPromptScreen_Raise", GAME_MEMBER(MenuPromptScreen_Raise)},
-    {0x531F10, "auto_menu", "function_531F10", GAME_MEMBER(function_531F10)},
+    {EXE_ROW(fn::menu::CreditsScreen_Destruct), "auto_menu", "CreditsScreen_Destruct", GAME_MEMBER(CreditsScreen_Destruct)},
+    {EXE_ROW(fn::menu::CreditsScreen_Register), "auto_menu", "CreditsScreen_Register", GAME_MEMBER(CreditsScreen_Register)},
+    {EXE_ROW(fn::menu::fn_530630), "auto_menu", "function_530630", GAME_MEMBER(function_530630)},
+    {EXE_ROW(fn::menu::function_530800), "auto_menu", "function_530800", GAME_MEMBER(function_530800)},
+    {EXE_ROW(fn::menu::MenuPromptScreen_Exit), "auto_menu", "MenuPromptScreen_Exit", GAME_MEMBER(MenuPromptScreen_Exit)},
+    {EXE_ROW(fn::hud::BSP_MenuPromptWidgetListener_SetToggle), "auto_menu", "MenuPromptWidgetListener_SetToggle", GAME_STDCALL(MenuPromptWidgetListener_SetToggle)},
+    {EXE_ROW(fn::other::BSP_NativeString_ConstructByte), "auto_menu", "NativeString_ConstructByte", GAME_MEMBER(NativeString_ConstructByte)},
+    {EXE_ROW(fn::hud::BSP_TextContext_SetGlyphReference), "auto_menu", "TextContext_SetGlyphReference", GAME_MEMBER(TextContext_SetGlyphReference)},
+    {EXE_ROW(fn::menu::MenuPromptScreen_Register), "auto_menu", "MenuPromptScreen_Register", GAME_MEMBER(MenuPromptScreen_Register)},
+    {EXE_ROW(fn::menu::MenuPromptScreen_Enter), "auto_menu", "MenuPromptScreen_Enter", GAME_MEMBER(MenuPromptScreen_Enter)},
+    {EXE_ROW(fn::menuPromptScreen::raise), "auto_menu", "MenuPromptScreen_Raise", GAME_MEMBER(MenuPromptScreen_Raise)},
+    {EXE_ROW(fn::menu::fn_531F10), "auto_menu", "function_531F10", GAME_MEMBER(function_531F10)},
 };
 extern "C" const x32::Fn k3a_00531030 = GAME_MEMBER(NativeString_ConstructByte); extern "C" void k3_00531030(x32::Cpu& c) { k3a_00531030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00531130 = GAME_MEMBER(TextContext_SetGlyphReference); extern "C" void k3_00531130(x32::Cpu& c) { k3a_00531130(c); }   // K3 direct target

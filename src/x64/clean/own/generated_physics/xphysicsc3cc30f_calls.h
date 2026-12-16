@@ -6,7 +6,7 @@
 namespace game::xphysicsc3cc30f {
 
 namespace exe {
-inline s32 Vec3d_CrossReversed(Word self, Word edx_, Word eax_) { return callWith<s32>(0x401C20, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
-inline s32 Vec3d_ScaleInPlace(Word eax_, Word a1, Word a2) { return callWith<s32>(0x401CD0, {{&Cpu::eax, eax_}}, {a1, a2}); }
+inline s32 Vec3d_CrossReversed(Word self, Word edx_, Word eax_) { return callWith<s32>(game::exe::fn::other::BSP_Vec3d_CrossReversed, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
+inline s32 Vec3d_ScaleInPlace(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::BSP_Vec3d_ScaleInPlace, {{&Cpu::eax, eax_}}, {a1, a2}); }
 }
 }

@@ -516,18 +516,18 @@ void enter_67B7E0(Cpu& c) { enterPrivate(c, 1, [&] { return HudScreenSlot24_Upda
 void enter_67CA80(Cpu& c) { enterPrivate(c, 0, [&] { return PressStartScreen_LoadLayout(incoming<PressStartScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x66CC80, "auto_menu", "function_66CC80", GAME_MEMBER(function_66CC80)},
-    {0x66DC90, "auto_menu", "function_66DC90", GAME_MEMBER(function_66DC90)},
-    {0x6723F0, "auto_menu", "HudSupportManagerScreen_StepCloseFade", GAME_MEMBER(HudSupportManagerScreen_StepCloseFade)},
-    {0x6735D0, "auto_menu", "HudSupportManagerScreen_Construct", GAME_MEMBER(HudSupportManagerScreen_Construct)},
-    {0x67B110, "auto_menu", "HudTacticalSheetScreen_Register", enter_67B110},
-    {0x67B1D0, "auto_menu", "HudTacticalSheetScreen_Enter", GAME_MEMBER(HudTacticalSheetScreen_Enter)},
-    {0x67B450, "auto_menu", "HudScreenSlot24_Exit", GAME_MEMBER(HudScreenSlot24_Exit)},
-    {0x67B7E0, "auto_menu", "HudScreenSlot24_Update", enter_67B7E0},
-    {0x67BAA0, "auto_menu", "HudScreenSlot24_Enter", GAME_MEMBER(HudScreenSlot24_Enter)},
-    {0x67C430, "auto_menu", "HudBinocularsOverlayScreen_Register", GAME_MEMBER(HudBinocularsOverlayScreen_Register)},
-    {0x67C4F0, "auto_menu", "HudUnitOrder_UpdateDirectTurnControls", GAME_MEMBER(HudUnitOrder_UpdateDirectTurnControls)},
-    {0x67CA80, "auto_menu", "PressStartScreen_LoadLayout", enter_67CA80},
+    {EXE_ROW(fn::menu::fn_66CC80), "auto_menu", "function_66CC80", GAME_MEMBER(function_66CC80)},
+    {EXE_ROW(fn::menu::fn_66DC90), "auto_menu", "function_66DC90", GAME_MEMBER(function_66DC90)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_StepCloseFade), "auto_menu", "HudSupportManagerScreen_StepCloseFade", GAME_MEMBER(HudSupportManagerScreen_StepCloseFade)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_Construct), "auto_menu", "HudSupportManagerScreen_Construct", GAME_MEMBER(HudSupportManagerScreen_Construct)},
+    {s32(game::exe::fn::hud::BSP_HudTacticalSheetScreen_Register), "auto_menu", "HudTacticalSheetScreen_Register", enter_67B110},
+    {EXE_ROW(fn::menu::HudTacticalSheetScreen_Enter), "auto_menu", "HudTacticalSheetScreen_Enter", GAME_MEMBER(HudTacticalSheetScreen_Enter)},
+    {EXE_ROW(fn::menu::HudScreenSlot24_Exit), "auto_menu", "HudScreenSlot24_Exit", GAME_MEMBER(HudScreenSlot24_Exit)},
+    {s32(game::exe::fn::hud::BSP_HudScreenSlot24_Update), "auto_menu", "HudScreenSlot24_Update", enter_67B7E0},
+    {EXE_ROW(fn::menu::HudScreenSlot24_Enter), "auto_menu", "HudScreenSlot24_Enter", GAME_MEMBER(HudScreenSlot24_Enter)},
+    {EXE_ROW(fn::menu::HudBinocularsOverlayScreen_Register), "auto_menu", "HudBinocularsOverlayScreen_Register", GAME_MEMBER(HudBinocularsOverlayScreen_Register)},
+    {EXE_ROW(fn::menu::HudUnitOrder_UpdateDirectTurnControls), "auto_menu", "HudUnitOrder_UpdateDirectTurnControls", GAME_MEMBER(HudUnitOrder_UpdateDirectTurnControls)},
+    {s32(game::exe::fn::other::BSP_PressStartScreen_LoadLayout), "auto_menu", "PressStartScreen_LoadLayout", enter_67CA80},
 };
 extern "C" const x32::Fn k3a_0066CC80 = GAME_MEMBER(function_66CC80); extern "C" void k3_0066CC80(x32::Cpu& c) { k3a_0066CC80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0066DC90 = GAME_MEMBER(function_66DC90); extern "C" void k3_0066DC90(x32::Cpu& c) { k3a_0066DC90(c); }   // K3 direct target

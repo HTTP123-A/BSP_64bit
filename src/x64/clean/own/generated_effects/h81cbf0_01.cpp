@@ -15,12 +15,12 @@ void function_81CBF0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x81CBF0, "auto_effects", "function_81CBF0", GAME_STDCALL(function_81CBF0)},
+    {EXE_ROW(fn::effects::fn_81CBF0), "auto_effects", "function_81CBF0", GAME_STDCALL(function_81CBF0)},
 };
 extern "C" const x32::Fn k3a_0081CBF0 = GAME_STDCALL(function_81CBF0); extern "C" void k3_0081CBF0(x32::Cpu& c) { k3a_0081CBF0(c); }   // K3 direct target
 const bool installed = install(rows);

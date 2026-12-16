@@ -28,7 +28,7 @@ s32 TextScanner_ReadInteger(TextScanner* self, u8* to) {
 }
 
 x32::Rep rows[] = {
-    {0xBEF100, "auto_menu", "TextScanner_ReadInteger", GAME_MEMBER(TextScanner_ReadInteger)},
+    {EXE_ROW(fn::menu::TextScanner_ReadInteger), "auto_menu", "TextScanner_ReadInteger", GAME_MEMBER(TextScanner_ReadInteger)},
 };
 const bool installed = install(rows);
 }  // namespace

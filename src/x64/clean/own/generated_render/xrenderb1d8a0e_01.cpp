@@ -377,7 +377,7 @@ void RenderCommand_InitializeContextAndBatches(RenderCommand* self, ShaderConsta
         allocateBlock[1] = 0;
     }
     auto* characters = self->context.characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE9A38u), u32(self->context.length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::rdata::passName), u32(self->context.length));
 }
 
 // B1F170
@@ -457,18 +457,18 @@ RenderCommandQueue* RenderCommandQueue_Construct(RenderCommandQueue* self) {
 void enter_B1E930(Cpu& c) { enterPrivate(c, 1, [&] { return RenderBatchPool_DeletingDestructor(incoming<RenderBatchPool*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xB1D8A0, "auto_render", "RenderBatchPool_DestroySlots", GAME_MEMBER(RenderBatchPool_DestroySlots)},
-    {0xB1D950, "auto_render", "RenderCommand_ExecuteBatches", GAME_MEMBER(RenderCommand_ExecuteBatches)},
-    {0xB1DB30, "auto_render", "RenderQueueRows_Reserve", GAME_MEMBER(RenderQueueRows_Reserve)},
-    {0xB1DDD0, "auto_render", "RenderCommand_Destroy", GAME_MEMBER(RenderCommand_Destroy)},
-    {0xB1E870, "auto_render", "RenderBatchPool_GetSingleton", GAME_STDCALL(RenderBatchPool_GetSingleton)},
-    {0xB1E930, "auto_render", "RenderBatchPool_DeletingDestructor", enter_B1E930},
-    {0xB1EB80, "auto_render", "ShadowQueue_AppendCommand", GAME_MEMBER(ShadowQueue_AppendCommand)},
-    {0xB1EBE0, "auto_render", "RenderCommandQueue_Execute", GAME_MEMBER(RenderCommandQueue_Execute)},
-    {0xB1EDC0, "auto_render", "RenderCommand_InitializeContextAndBatches", GAME_MEMBER(RenderCommand_InitializeContextAndBatches)},
-    {0xB1F170, "auto_render", "RenderCommand_Construct", GAME_MEMBER(RenderCommand_Construct)},
-    {0xB1F1F0, "auto_render", "RenderCommand_ConstructWithSeparateOwner", GAME_MEMBER(RenderCommand_ConstructWithSeparateOwner)},
-    {0xB1F280, "auto_render", "RenderCommandQueue_Construct", GAME_MEMBER(RenderCommandQueue_Construct)},
+    {EXE_ROW(fn::render::BSP_RenderBatchPool_DestroySlots), "auto_render", "RenderBatchPool_DestroySlots", GAME_MEMBER(RenderBatchPool_DestroySlots)},
+    {EXE_ROW(fn::render::RenderCommand_ExecuteBatches), "auto_render", "RenderCommand_ExecuteBatches", GAME_MEMBER(RenderCommand_ExecuteBatches)},
+    {EXE_ROW(fn::render::BSP_RenderQueueRows_Reserve), "auto_render", "RenderQueueRows_Reserve", GAME_MEMBER(RenderQueueRows_Reserve)},
+    {EXE_ROW(fn::render::endCommand), "auto_render", "RenderCommand_Destroy", GAME_MEMBER(RenderCommand_Destroy)},
+    {EXE_ROW(fn::render::BSP_RenderBatchPool_GetSingleton), "auto_render", "RenderBatchPool_GetSingleton", GAME_STDCALL(RenderBatchPool_GetSingleton)},
+    {s32(game::exe::fn::render::BSP_RenderBatchPool_DeletingDestructor), "auto_render", "RenderBatchPool_DeletingDestructor", enter_B1E930},
+    {EXE_ROW(fn::render::BSP_ShadowQueue_AppendCommand), "auto_render", "ShadowQueue_AppendCommand", GAME_MEMBER(ShadowQueue_AppendCommand)},
+    {EXE_ROW(fn::render::drawQueue), "auto_render", "RenderCommandQueue_Execute", GAME_MEMBER(RenderCommandQueue_Execute)},
+    {EXE_ROW(fn::render::BSP_RenderCommand_InitializeContextAndBatches), "auto_render", "RenderCommand_InitializeContextAndBatches", GAME_MEMBER(RenderCommand_InitializeContextAndBatches)},
+    {EXE_ROW(fn::render::BSP_RenderCommand_Construct), "auto_render", "RenderCommand_Construct", GAME_MEMBER(RenderCommand_Construct)},
+    {EXE_ROW(fn::render::BSP_RenderCommand_ConstructWithSeparateOwner), "auto_render", "RenderCommand_ConstructWithSeparateOwner", GAME_MEMBER(RenderCommand_ConstructWithSeparateOwner)},
+    {EXE_ROW(fn::render::RenderCommandQueue_Construct), "auto_render", "RenderCommandQueue_Construct", GAME_MEMBER(RenderCommandQueue_Construct)},
 };
 extern "C" const x32::Fn k3a_00B1DB30 = GAME_MEMBER(RenderQueueRows_Reserve); extern "C" void k3_00B1DB30(x32::Cpu& c) { k3a_00B1DB30(c); }   // K3 direct target
 const bool installed = install(rows);

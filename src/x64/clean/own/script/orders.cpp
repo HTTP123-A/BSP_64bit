@@ -52,7 +52,7 @@ struct PathMessage : Message {
     uint8_t unknown1C = 0, unknown1D[3];
     uint16_t path, unknown22;                                                // number of the path
     int32_t use, start;
-    PathMessage(const Unit* path_, int32_t use_, int32_t start_) : Message(91, 0xD02E84), path(static_cast<uint16_t>(path_->number)), use(use_), start(start_) {}
+    PathMessage(const Unit* path_, int32_t use_, int32_t start_) : Message(91, ::game::exe::vtable::MsgMoveOnPath), path(static_cast<uint16_t>(path_->number)), use(use_), start(start_) {}
 };
 Unit* pathArgument(Call& call, int32_t k) {
     const CommandTarget target = call.target(k);
@@ -121,7 +121,7 @@ void pilotGunFire(Call& call) {
 struct AttackRunMessage : Message {
     uint8_t unknown1C = 0, unknown1D[3];
     uint8_t starts = 1, unknown21[3];
-    AttackRunMessage() : Message(188, 0xCF3BB8) {}
+    AttackRunMessage() : Message(188, ::game::exe::vtable::HudOrder) {}
 };
 void pilotStartAttackRun(Call& call) {
     if (const Unit* const unit = call.object(0)) send(unit, AttackRunMessage(), kUsual);

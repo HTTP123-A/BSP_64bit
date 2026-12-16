@@ -5,7 +5,7 @@
 namespace game::render {
 u32 cardUsage(u32 flags, u32 kind, u32* memory) {       // flags of the game: 4 bits of memory, 1 bit of target, then three numbers of 4 bits
     enum Kind : u32 { kPicture = 3, kCube = 5, kVertices = 6, kIndexes = 7 };
-    constexpr u32 kTarget = 0x10, kRare = 0x1000, kWriteOnly = 0x10000, kMakesSteps = 0x01000000;
+    constexpr u32 kTarget = 0x10, kRare = 0x1000, kWriteOnly = 0x10000;
     const bool isBuffer = kind == kVertices || kind == kIndexes;
     if (const u32 place = flags & 15; place < 4) *memory = place;
     if ((flags & 15) == 0 && isBuffer) flags |= kWriteOnly;
@@ -14,7 +14,7 @@ u32 cardUsage(u32 flags, u32 kind, u32* memory) {       // flags of the game: 4 
     if (const u32 special = flags >> 8 & 15; special < std::size(kSpecial)) all |= kSpecial[special];
     if ((flags & 0xF000) == kRare) all |= 0x200;
     if (isBuffer && (flags & 0xF0000) == kWriteOnly) all |= 8;
-    if ((kind == kPicture || kind == kCube) && (flags & 0xFF000000) == kMakesSteps) all |= 0x400;
+    if ((kind == kPicture || kind == kCube) && (flags & 0xFF000000) == ::game::exe::var::render::makesSteps) all |= 0x400;
     return all;
 }
 namespace {
@@ -26,7 +26,7 @@ constexpr int kMakeLayoutFor = 14, kLayoutOf = 16, kIsForPicture = 22, kFindChan
 // ---- lists of all that was made, to lose it and make it again
 template <auto LIST> void forget(Device* self, CountedObject* object) {
     auto& all = self->*LIST;
-    for (s32 i = 0; i < all.count; ++i) if (all[i].get() == object) return all.removeUnordered(i);
+    for (const auto& one : all) if (one.get() == object) return all.removeUnordered(static_cast<s32>(&one - all.begin()));    // B25370: a loop over the addresses
 }
 template <auto LIST> void remember(Device* self, CountedObject* object) {
     forget<LIST>(self, object);
@@ -38,32 +38,30 @@ template <class LIST> CountedObject* keep(LIST& list, CountedObject* object) {
 }
 bool isForPicture(Device* self) { return (callVirtual(self, slots::kIsForPicture) & 0xFF) == 1; }
 CountedObject* makeVertexStream(Device* self, u32 count, u32 usage, VertexLayout* format) {
-    constexpr u32 kTake = 0xB4B370, kConstruct = 0xB4BC00;
-    void* memory = callRegisters<void*>(kTake, 0x74, 0);
-    CountedObject* stream = memory ? call<CountedObject*>(kConstruct, memory, {count, format, usage}) : nullptr;
+    void* memory = callRegisters<void*>(::game::exe::fn::render::take, 0x74, 0);
+    CountedObject* stream = memory ? call<CountedObject*>(::game::exe::fn::render::construct, memory, {count, format, usage}) : nullptr;
     keep(self->vertexStreams, stream);
     return isForPicture(self) ? keep(self->newStreams, stream) : stream;
 }
 CountedObject* makeIndexStream(Device* self, u32 count, u32 usage, u32 format) {
-    constexpr u32 kTake = 0xB4B380, kConstruct = 0xB4BF30;
-    void* memory = callRegisters<void*>(kTake, 0x24, 0);
-    CountedObject* stream = memory ? call<CountedObject*>(kConstruct, memory, {count, format, usage}) : nullptr;
+    void* memory = callRegisters<void*>(::game::exe::fn::render::take2, 0x24, 0);
+    CountedObject* stream = memory ? call<CountedObject*>(::game::exe::fn::render::construct2, memory, {count, format, usage}) : nullptr;
     keep(self->indexStreams, stream);
     return isForPicture(self) ? keep(self->newIndexes, stream) : stream;
 }
 CountedObject* makeQuery(Device* self) {
-    constexpr u32 kConstructQuery = 0xB5FE90, kSize = 0x14;
+    constexpr u32 kSize = 0x14;
     const OptionalGuard guard(self);
-    return keep(self->queries, call<CountedObject*>(kConstructQuery, allocate(kSize)));
+    void* room = allocate(kSize);
+    return keep(self->queries, room ? call<CountedObject*>(::game::exe::fn::render::constructQuery, room) : nullptr);
 }
 void forgetQuery(Device* self, CountedObject* query) {
     const OptionalGuard guard(self);
     forget<&Device::queries>(self, query);
 }
 CountedObject* constructSurface(CardObject made, u32 usage, u32 isTarget) {
-    constexpr u32 kTake = 0xB3F2A0, kConstruct = 0xB3F630;
-    void* memory = callRegisters<void*>(kTake, 0x34, 0);
-    return memory ? call<CountedObject*>(kConstruct, memory, {made, usage, isTarget}) : nullptr;
+    void* memory = callRegisters<void*>(::game::exe::fn::render::take3, 0x34, 0);
+    return memory ? call<CountedObject*>(::game::exe::fn::render::construct3, memory, {made, usage, isTarget}) : nullptr;
 }
 CountedObject* makeMemorySurface(Device* self, u32 width, u32 height, u32 format, u32 usage) {
     constexpr int kCreateOffscreenPlainSurface = 36;
@@ -174,19 +172,17 @@ void setGammaRamp(Device* self, float gamma) {                            // -10
 // ---- files that changed while the game runs
 bool isOlder(const FileDate& a, const FileDate& b) { return std::lexicographical_compare(std::begin(a.parts), std::end(a.parts), std::begin(b.parts), std::end(b.parts)); }
 void readChanged(Registry* self) {
-    constexpr u32 kDateOf = 0xBDD340, kFiles = 0x109CEEC;
     constexpr int kReadAgain = 2;
     for (MadeThing& thing : self->made) {
         FileDate now{};
-        call(kDateOf, global<Ref<void>>(kFiles), {&now, &thing.name});
+        call(::game::exe::fn::effects::fileDate, global<Ref<void>>(::game::exe::var::mission::fileSystem), {&now, &thing.name});
         if (!isOlder(thing.date, now)) continue;
         thing.date = now;
         callVirtual(thing.object.get(), kReadAgain);
     }
 }
 void readAllChanged(Device* self) {
-    constexpr u32 kMayRead = 0x108D4BB;
-    if (global<u8>(kMayRead) == 0) return;
+    if (global<u8>(::game::exe::var::render::mayRead) == 0) return;
     readChanged(&self->effects);
     callVirtual(self, slots::kFindChanged);
     readChanged(&self->textures);
@@ -194,8 +190,8 @@ void readAllChanged(Device* self) {
 template <u32 FUNCTION> void tellEffects(Device* self) { for (const MadeThing& effect : self->effects.made) call(FUNCTION, effect.object); }
 void refreshEffects(Device* self) { for (const MadeThing& effect : self->effects.made) callVirtual(effect.object.get(), 6); }
 void releaseSourcePictures(Device* self) {
-    constexpr u32 kClock = 0x4DE4B0, kForgetSources = 0xB19A60, kIsRead = 0xB4;
-    call(kForgetSources, call<void*>(kClock, 0));
+    constexpr u32 kIsRead = 0xB4;
+    call(::game::exe::fn::render::forgetSources, call<void*>(::game::exe::fn::render::clock, 0));
     for (const MadeThing& effect : self->effects.made) global<u8>(effect.object.address + kIsRead) = 0;
 }
 
@@ -229,10 +225,9 @@ void constructStages(KnownStage* self) {
     }
 }
 KnownCard* constructKnown(KnownCard* self) {
-    constexpr u32 kStartPlanes = 0xB659D0;
     self->states.address = self->thirds.address = self->samplerStates.address = 0;
     constructStages(self->stages);
-    call(kStartPlanes, self->b);
+    call(::game::exe::fn::render::startPlanes, self->b);
     self->gamma = 0;
     for (KnownStream& stream : self->streams) stream = {};
     self->indexes.address = self->layout.address = self->targets.address = 0;
@@ -269,15 +264,15 @@ void unbindAll(Device* self) {
     bindDepth(self, nullptr);
 }
 void bindTargets(Device* self, CountedObject* targets) {
-    constexpr u32 kHasGamma = 0xB1F710, kColourOf = 0xB1F6D0, kDepthOf = 0xB1F6E0, kUsesGamma = 0xF8D398, kGammaWrite = 0xC2;
+    constexpr u32 kGammaWrite = 0xC2;
     const OptionalGuard guard(self);
     if (targets == self->known.targets.get()) return;
     self->known.targets.set(targets);
     if (!targets) return;
-    if (global<u8>(kUsesGamma) != 0) setCardState(self, kGammaWrite, call(kHasGamma, targets) & 0xFF);
+    if (global<u8>(::game::exe::var::ocean::hasHalfFloats) != 0) setCardState(self, kGammaWrite, call(::game::exe::fn::render::hasGamma, targets) & 0xFF);
     for (u32 i = 1; i < kCardTargets; ++i) bindColour(self, i, nullptr);   // all away first: two targets of different sizes are never bound together
-    for (u32 i = 0; i < kCardTargets; ++i) bindColour(self, i, call<CardSurface*>(kColourOf, targets, {i}));
-    bindDepth(self, call<CardSurface*>(kDepthOf, targets));
+    for (u32 i = 0; i < kCardTargets; ++i) bindColour(self, i, call<CardSurface*>(::game::exe::fn::render::colourOf, targets, {i}));
+    bindDepth(self, call<CardSurface*>(::game::exe::fn::render::depthOf, targets));
 }
 struct StateValue { u32 state, value; };
 void setFirstStates(Device* self) {
@@ -345,17 +340,17 @@ void showBackBuffer(Device* self, CountedObject* on) {
 }
 CountedObject* makeDepth(Device* self, u32 width, u32 height, u32 format, u32 samples, float quality, u32 canDiscard) {
     constexpr int kCreateDepthStencilSurface = 29;
-    constexpr u32 kRecreate = 0xB29670, kLost = 0x8876017C, kNoMemory = 0x8007000E, kDepthUsage = 0x100, kMemoryUsed = 0x108D4C0;
+    constexpr u32 kLost = 0x8876017C, kNoMemory = 0x8007000E, kDepthUsage = 0x100;
     const OptionalGuard guard(self);
     CardObject made{};
     const auto make = [&] { return tell(self->card, kCreateDepthStencilSurface, width, height, format, samples, static_cast<u32>(static_cast<s32>(quality)), canDiscard & 0xFF, &made, 0u); };
     const u32 result = make();
     if (!made && result != 0 && result != kLost && result != kNoMemory) {
-        call(kRecreate, self);
+        call(::game::exe::fn::render::recreate, self);
         make();
     }
     CountedObject* surface = constructSurface(made, kDepthUsage, 1);
-    global<u32>(kMemoryUsed) += width * height * (bitsOf(format) / 8);
+    global<u32>(::game::exe::var::render::memoryUsed) += width * height * (bitsOf(format) / 8);
     self->madeSurfaces.append({addressOf(surface)});
     letGoOfCard(made);
     return surface;
@@ -364,52 +359,50 @@ CountedObject* makeDepth(Device* self, u32 width, u32 height, u32 format, u32 sa
 // ---- one picture
 u32 beginPicture(Device* self) {
     constexpr int kBeginScene = 41;
-    constexpr u32 kCheckCard = 0xB2ABD0, kForgetRecords = 0xB15090;
     if (self->isInPicture) return 1;
     self->isInPicture = 1;
     if (self->pause != 0) --self->pause;
-    call(kCheckCard, self);
+    call(::game::exe::fn::render::checkCard, self);
     if (self->canDraw()) tell(self->card, kBeginScene);
-    if (void* service = global<Ref<void>>(calls::kRenderService).get()) call(kForgetRecords, service);
+    if (void* service = global<Ref<void>>(::game::exe::var::ship::updateSubmarine).get()) call(::game::exe::fn::render::forgetRecords, service);
     return 1;
 }
 void endPicture(Device* self, CountedObject* unknown) {
     constexpr int kEndScene = 42, kPresent = 17, kDrawFlatLines = 49, kUnknown = 68, kClear = 2, kShowQuery = 4, kIsWaiting = 11;
-    constexpr u32 kIsEnding = 0x108D4CC, kDrawQueue = 0xB1EBE0, kRewind = 0xB232B0, kDrawBalls = 0xB2BB90, kDrawSprites = 0xB2B580, kLiveDraw = 0xC2F1CC;
-    constexpr u32 kPublishCounters = 0xB0CCB0, kMustClear = 0xE1306C, kWasHung = 0x108D4B9, kEntries = 0x108FE88, kLost = 0x88760868;
+    constexpr u32 kLost = 0x88760868;
     if (!self->isInPicture) return;
-    global<u8>(kIsEnding) = 1;
+    global<u8>(::game::exe::var::render::isEnding) = 1;
     {
         const OptionalGuard guard(self);
-        call(kDrawQueue, call<void*>(calls::kCommandQueue, 0));
+        call(::game::exe::fn::render::drawQueue, call<void*>(::game::exe::fn::render::commandQueue, 0));
         unbindStreams(self, Streams::kAll);
         {
             const Guard streams(reinterpret_cast<Lock*>(self->streamLock));
-            call(kRewind, self->vertexBuffer);
+            call(::game::exe::fn::render::rewind, self->vertexBuffer);
         }
-        call(kRewind, self->indexBuffer);
+        call(::game::exe::fn::render::rewind, self->indexBuffer);
         if (unknown) callVirtual(self, kUnknown, {unknown});
-        call(kDrawBalls, self);
+        call(::game::exe::fn::render::drawBalls, self);
         callVirtual(self, kDrawFlatLines);
-        call(kDrawSprites, self);
+        call(::game::exe::fn::render::drawSprites, self);
         constexpr StateValue states[] = {{26, 0}, {26, 0}, {28, 0}, {7, 0}, {14, 0}, {23, 2}, {52, 0}, {15, 0}, {27, 0}, {22, 3}, {29, 0}, {8, 3}, {168, 15}, {52, 0}, {174, 0}, {194, 0}};
         for (const StateValue& s : states) setCardState(self, s.state, s.value);
-        call(kLiveDraw, 0);
+        call(::game::exe::fn::render::liveDraw, 0);
         if (self->canDraw()) tell(self->card, kEndScene);
         forgetKnown(&self->known);
-        call(kPublishCounters, self->counters);
+        call(::game::exe::fn::render::publishCounters, self->counters);
         self->isInPicture = 0;
         for (const auto& query : self->queries) if (*reinterpret_cast<const u32*>(query.get() + 1) == 0) callVirtual(query.get(), kShowQuery);
-        if (global<u8>(kMustClear) != 0) {
+        if (global<u8>(::game::exe::var::render::mustClear) != 0) {
             constexpr u32 kColours = 1;
             const u32 black = 0;
             callVirtual(self, kClear, {0, 0, kColours, &black, 1.0f, 0});
-            global<u8>(kMustClear) = 0;
+            global<u8>(::game::exe::var::render::mustClear) = 0;
         }
-        if (self->canDraw() && (callVirtual(self, kIsWaiting) & 0xFF) == 0 && tell(self->card, kPresent, 0u, 0u, 0u, 0u) == kLost) global<u8>(kWasHung) = 1;
-        *reinterpret_cast<u32*>(global<Ref<u8>>(kEntries).get() + 8) = 0;
+        if (self->canDraw() && (callVirtual(self, kIsWaiting) & 0xFF) == 0 && tell(self->card, kPresent, 0u, 0u, 0u, 0u) == kLost) global<u8>(::game::exe::var::render::wasHung) = 1;
+        *reinterpret_cast<u32*>(global<Ref<u8>>(::game::exe::var::render::entries).get() + 8) = 0;
         ++self->pictures;
-        global<u8>(kIsEnding) = 0;
+        global<u8>(::game::exe::var::render::isEnding) = 0;
     }
 }
 

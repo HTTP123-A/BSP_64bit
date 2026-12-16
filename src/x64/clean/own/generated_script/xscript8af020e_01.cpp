@@ -11,7 +11,7 @@ EntityPose* LuaBinding_IsInBorderZone(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_IsInBorderZone_failed));
     string.destroy();
     if (!(g_F8826C & 1)) {
-        global<u32>(0xF8826C) |= 1;
+        global<u32>(game::exe::var::data::data_F8826C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88268 = 0;
@@ -87,7 +87,7 @@ void enter_8AF700(Cpu& c) {
     u32 &word578 = memory<u32>(entry - 0x578), &word57C = memory<u32>(entry - 0x57C), &word580 = memory<u32>(entry - 0x580), &word584 = memory<u32>(entry - 0x584);
     u32 &word588 = memory<u32>(entry - 0x588), &word58C = memory<u32>(entry - 0x58C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC9D66Cu;
+    word8 = game::exe::fn::eh::BSP_LuaBinding_GetBorderCross;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -102,82 +102,82 @@ void enter_8AF700(Cpu& c) {
     ecx = entry - 0x560;
     word560 = ebp;
     word55C = ebp;
-    enter(c, entry - 0x57C, 0x41DD40u, 0x8AF738u);  // NativeString_Resize
+    enter(c, entry - 0x57C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x38);  // NativeString_Resize
     edi = word55C;
     if (edi == ebp) goto at8AF766;
     esi = word560;
     esi += 1;
     word578 = esi;
-    word57C = 0xD139B0u;  // "luaMW_GetBorderCross failed:"
+    word57C = game::exe::var::text::luaMW_GetBorderCross_failed;  // "luaMW_GetBorderCross failed:"
     word580 = edi;
-    enter(c, entry - 0x580, 0xBF7680u, 0x8AF753u);  // _memcpy
+    enter(c, entry - 0x580, game::exe::fn::other::memcpy, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x53);  // _memcpy
     word578 = 1;
     word57C = esi;
     word580 = edi;
-    enter(c, entry - 0x580, 0x419CC0u, 0x8AF75Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x580, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x5F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x580, 0xBD1510u, 0x8AF766u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x580, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x66);  // SizedStoragePool_ReturnBlock
 at8AF766:
-    if ((memory<u8>(0xF8827Cu) & 1) != 0) goto at8AF7BB;
-    memory<u32>(0xF8827Cu) |= 1;
-    word578 = 0xD11294u;  // "luakod"
+    if ((memory<u8>(game::exe::var::data::data_F8827C) & 1) != 0) goto at8AF7BB;
+    memory<u32>(game::exe::var::data::data_F8827C) |= 1;
+    word578 = game::exe::var::text::luakod;  // "luakod"
     ecx = entry - 0x560;
     word4 = ebp;
-    enter(c, entry - 0x578, 0x41E870u, 0x8AF78Bu);  // NativeString_Assign
+    enter(c, entry - 0x578, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x8B);  // NativeString_Assign
     ecx = word55C;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
-    memory<u32>(0xF88278u) = ebp;
+    memory<u32>(game::exe::var::data::data_F88278) = ebp;
     if (zero) goto at8AF7B0;
     eax = word560;
     word578 = 1;
     eax += 1;
     word57C = eax;
     word580 = ecx;
-    enter(c, entry - 0x580, 0x419CC0u, 0x8AF7A9u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x580, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0xA9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x580, 0xBD1510u, 0x8AF7B0u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x580, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0xB0);  // SizedStoragePool_ReturnBlock
 at8AF7B0:
     word4 = 0xFFFFFFFFu;
 at8AF7BB:
     word578 = ebx;
     ecx = entry - 0x4D4;
-    enter(c, entry - 0x578, 0xB66C00u, 0x8AF7C8u);  // LuaStateOwner_ConstructBorrowed
+    enter(c, entry - 0x578, game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0xC8);  // LuaStateOwner_ConstructBorrowed
     eax = entry - 0x514;
     word578 = eax;
     ecx = entry - 0x4D4;
     word4 = 1;
-    enter(c, entry - 0x578, 0xB679B0u, 0x8AF7E4u);  // LuaObject_OpenCallFrame
+    enter(c, entry - 0x578, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0xE4);  // LuaObject_OpenCallFrame
     word578 = ebp;
     ecx = entry - 0x534;
     word57C = ecx;
     ecx = entry - 0x514;
     part<u8>(word4, 0) = u8(2);
     esi = 0;
-    enter(c, entry - 0x57C, 0xB677E0u, 0x8AF7FDu);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x57C, game::exe::fn::scriptArgs::argument, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0xFD);  // LuaObject_ArgumentAt
     ecx = eax;
     part<u8>(word4, 0) = u8(3);
-    enter(c, entry - 0x574, 0x8889C0u, 0x8AF80Cu);  // LuaValue_IsEntityHandle
+    enter(c, entry - 0x574, game::exe::fn::script::BSP_LuaValue_IsEntityHandle, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x10C);  // LuaValue_IsEntityHandle
     ecx = entry - 0x534;
     setLow(ebx, u8(eax));
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x574, 0xB67700u, 0x8AF81Fu);  // LuaObject_Destruct
+    enter(c, entry - 0x574, game::exe::fn::lua::end, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x11F);  // LuaObject_Destruct
     { const u8 result = u8(u8(ebx)); zero = result == 0; }
     word578 = ebp;
     ecx = entry - 0x514;
     if (zero) goto at8AF890;
     edx = entry - 0x534;
     word57C = edx;
-    enter(c, entry - 0x57C, 0xB677E0u, 0x8AF832u);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x57C, game::exe::fn::scriptArgs::argument, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x132);  // LuaObject_ArgumentAt
     ecx = eax;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x574, 0x888AA0u, 0x8AF841u);  // ObjectHandle_FromLuaTable
+    enter(c, entry - 0x574, game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x141);  // ObjectHandle_FromLuaTable
     ecx = entry - 0x534;
     esi = eax;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x574, 0xB67700u, 0x8AF854u);  // LuaObject_Destruct
+    enter(c, entry - 0x574, game::exe::fn::lua::end, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x154);  // LuaObject_Destruct
     if (memory<u8>(esi + 0xC8) != 0) goto at8AF864;
     ecx = esi;
-    enter(c, entry - 0x574, 0x414DB0u, 0x8AF864u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x574, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x164);  // EntityPose_RefreshWorld
 at8AF864:
     { const u32 bits = memory<u32>(esi + 0xFC); x0 = {}; x0.u[0] = bits; }
     word54C = x0.u[0];
@@ -189,11 +189,11 @@ at8AF864:
 at8AF890:
     eax = entry - 0x4E8;
     word57C = eax;
-    enter(c, entry - 0x57C, 0xB677E0u, 0x8AF89Du);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x57C, game::exe::fn::scriptArgs::argument, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x19D);  // LuaObject_ArgumentAt
     edx = eax;
     ecx = entry - 0x534;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x574, 0x888760u, 0x8AF8B0u);  // LuaObject_ReadVector3
+    enter(c, entry - 0x574, game::exe::fn::script::BSP_LuaObject_ReadVector3, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x1B0);  // LuaObject_ReadVector3
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     word54C = x0.u[0];
     { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
@@ -202,33 +202,33 @@ at8AF890:
     ecx = entry - 0x4E8;
     word544 = x0.u[0];
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x574, 0xB67700u, 0x8AF8E4u);  // LuaObject_Destruct
+    enter(c, entry - 0x574, game::exe::fn::lua::end, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x1E4);  // LuaObject_Destruct
 at8AF8E4:
     word578 = 1;
     ecx = entry - 0x4E8;
     word57C = ecx;
     ecx = entry - 0x514;
-    enter(c, entry - 0x57C, 0xB677E0u, 0x8AF8F7u);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x57C, game::exe::fn::scriptArgs::argument, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x1F7);  // LuaObject_ArgumentAt
     ecx = eax;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x574, 0xB66270u, 0x8AF906u);  // LuaObject_GetNumber
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3D28u));
+    enter(c, entry - 0x574, game::exe::fn::scriptArgs::toNumber, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x206);  // LuaObject_GetNumber
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D28));
     ecx = entry - 0x4E8;
     part<u8>(word4, 0) = u8(2);
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCE3D20u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D20));
     part<float>(word558, 0) = float(fpu.pop());
-    enter(c, entry - 0x574, 0xB67700u, 0x8AF92Au);  // LuaObject_Destruct
+    enter(c, entry - 0x574, game::exe::fn::lua::end, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x22A);  // LuaObject_Destruct
     if (esi == ebp) goto at8AF987;
     if (memory<u8>(esi + 0xC8) != 0) goto at8AF93E;
     ecx = esi;
-    enter(c, entry - 0x574, 0x414DB0u, 0x8AF93Eu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x574, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x23E);  // EntityPose_RefreshWorld
 at8AF93E:
     { const u8 left = memory<u8>(esi + 0xC8), right = 0, result = u8(left - right); zero = result == 0; }
     edi = esi + 0xCC;
     ebx = edi;
     if (!zero) goto at8AF956;
     ecx = esi;
-    enter(c, entry - 0x574, 0x414DB0u, 0x8AF956u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x574, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x256);  // EntityPose_RefreshWorld
 at8AF956:
     fpu.push(memory<float>(edi + 0x28));
     part<float>(word560, 0) = float(fpu.pop());
@@ -239,7 +239,7 @@ at8AF956:
     fpu[1] = std::atan2(fpu[1], fpu[0]); fpu.drop();  // atan2
     part<float>(word560, 0) = float(fpu.pop());
     fpu.push(part<float>(word560, 0));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xCE3830u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3830));
     fpu[0] = fpu.add(fpu[0], part<float>(word558, 0));
     part<float>(word558, 0) = float(fpu.pop());
 at8AF987:
@@ -249,15 +249,15 @@ at8AF987:
     fpu.push(part<float>(word558, 0));
     x32::x87_cos(&fpu[0]);
     part<float>(word560, 0) = float(fpu.pop());
-    esi = memory<u32>(0xE188A8u);
+    esi = memory<u32>(game::exe::var::theGame);
     edx = entry - 0x54C;
     word578 = edx;
     ecx = esi;
-    enter(c, entry - 0x578, 0x71C4F0u, 0x8AF9ADu);  // Game_PointOutsideMapBounds
+    enter(c, entry - 0x578, game::exe::fn::planes::isOutsideMap, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x2AD);  // Game_PointOutsideMapBounds
     if (u8(eax) != 0) goto at8AFA0D;
     fpu.push(part<float>(word554, 0));
     fpu[0] = -fpu[0];
-    fpu.push(memory<double>(0xD139A8u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D139A8));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     part<float>(word534, 0) = float(fpu.pop());
@@ -267,7 +267,7 @@ at8AF987:
     fpu[0] = fpu.add(fpu[0], part<float>(word54C, 0));
     part<float>(word560, 0) = float(fpu.pop());
     fpu.push(part<float>(word548, 0));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A258u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A258));
     part<float>(word554, 0) = float(fpu.pop());
     fpu.push(part<float>(word52C, 0));
     fpu[0] = fpu.add(fpu[0], part<float>(word544, 0));
@@ -299,21 +299,21 @@ at8AFA28:
     edx = entry - 0x54C;
     word58C = edx;
     ecx = esi;
-    enter(c, entry - 0x58C, 0x4BC120u, 0x8AFA50u);  // World_FirstBoxEdgeCrossing
+    enter(c, entry - 0x58C, game::exe::fn::world::firstBoxEdgeCrossing, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x350);  // World_FirstBoxEdgeCrossing
     { const u8 left = part<u8>(word564, 3), right = 0, result = u8(left - right); zero = result == 0; }
     ecx = entry - 0x514;
     if (!zero) goto at8AFA65;
-    enter(c, entry - 0x574, 0xB66430u, 0x8AFA60u);  // LuaObject_PushNil
+    enter(c, entry - 0x574, game::exe::fn::lua::pushNil, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x360);  // LuaObject_PushNil
     goto at8AFB7F;
 at8AFA65:
     eax = entry - 0x534;
     word578 = eax;
-    enter(c, entry - 0x578, 0xB67930u, 0x8AFA6Fu);  // LuaObject_NewTable
+    enter(c, entry - 0x578, game::exe::fn::luaObject::newTable, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x36F);  // LuaObject_NewTable
     setLow(ebx, 7);
-    word578 = 0xCEB488u;
+    word578 = game::exe::var::rdata::rdata_CEB488;
     ecx = entry - 0x560;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x578, 0x41E870u, 0x8AFA86u);  // NativeString_Assign
+    enter(c, entry - 0x578, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x386);  // NativeString_Assign
     fpu.push(part<float>(word520, 0));
     word578 = ecx;
     ecx = entry - 0x560;
@@ -321,7 +321,7 @@ at8AFA65:
     word57C = ecx;
     ecx = entry - 0x534;
     part<u8>(word4, 0) = u8(8);
-    enter(c, entry - 0x57C, 0xB67400u, 0x8AFAA4u);  // LuaObject_SetNumberField
+    enter(c, entry - 0x57C, game::exe::fn::mission::setNumberAtName, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x3A4);  // LuaObject_SetNumberField
     ecx = word55C;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(u8(ebx));
@@ -331,13 +331,13 @@ at8AFA65:
     eax += 1;
     word57C = eax;
     word580 = ecx;
-    enter(c, entry - 0x580, 0x419CC0u, 0x8AFAC3u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x580, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x3C3);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x580, 0xBD1510u, 0x8AFACAu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x580, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x3CA);  // SizedStoragePool_ReturnBlock
 at8AFACA:
-    word578 = 0xD045F8u;
+    word578 = game::exe::var::rdata::rdata_D045F8;
     ecx = entry - 0x560;
-    enter(c, entry - 0x578, 0x41E870u, 0x8AFAD8u);  // NativeString_Assign
+    enter(c, entry - 0x578, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x3D8);  // NativeString_Assign
     fpu.push(part<float>(word51C, 0));
     word578 = ecx;
     edx = entry - 0x560;
@@ -345,7 +345,7 @@ at8AFACA:
     word57C = edx;
     ecx = entry - 0x534;
     part<u8>(word4, 0) = u8(9);
-    enter(c, entry - 0x57C, 0xB67400u, 0x8AFAF6u);  // LuaObject_SetNumberField
+    enter(c, entry - 0x57C, game::exe::fn::mission::setNumberAtName, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x3F6);  // LuaObject_SetNumberField
     ecx = word55C;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(u8(ebx));
@@ -355,13 +355,13 @@ at8AFACA:
     eax += 1;
     word57C = eax;
     word580 = ecx;
-    enter(c, entry - 0x580, 0x419CC0u, 0x8AFB15u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x580, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x415);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x580, 0xBD1510u, 0x8AFB1Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x580, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x41C);  // SizedStoragePool_ReturnBlock
 at8AFB1C:
-    word578 = 0xCFD718u;
+    word578 = game::exe::var::rdata::rdata_CFD718;
     ecx = entry - 0x554;
-    enter(c, entry - 0x578, 0x41E870u, 0x8AFB2Au);  // NativeString_Assign
+    enter(c, entry - 0x578, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x42A);  // NativeString_Assign
     fpu.push(part<float>(word518, 0));
     word578 = ecx;
     eax = entry - 0x554;
@@ -369,7 +369,7 @@ at8AFB1C:
     word57C = eax;
     ecx = entry - 0x534;
     part<u8>(word4, 0) = u8(0xAu);
-    enter(c, entry - 0x57C, 0xB67400u, 0x8AFB48u);  // LuaObject_SetNumberField
+    enter(c, entry - 0x57C, game::exe::fn::mission::setNumberAtName, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x448);  // LuaObject_SetNumberField
     ecx = word550;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(u8(ebx));
@@ -379,23 +379,23 @@ at8AFB1C:
     eax += 1;
     word57C = eax;
     word580 = ecx;
-    enter(c, entry - 0x580, 0x419CC0u, 0x8AFB67u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x580, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x467);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x580, 0xBD1510u, 0x8AFB6Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x580, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x46E);  // SizedStoragePool_ReturnBlock
 at8AFB6E:
     ecx = entry - 0x534;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x574, 0xB67700u, 0x8AFB7Fu);  // LuaObject_Destruct
+    enter(c, entry - 0x574, game::exe::fn::lua::end, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x47F);  // LuaObject_Destruct
 at8AFB7F:
     ecx = entry - 0x514;
-    enter(c, entry - 0x574, 0xB66400u, 0x8AFB88u);  // LuaObject_ResultCount
+    enter(c, entry - 0x574, game::exe::fn::script::BSP_LuaObject_ResultCount, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x488);  // LuaObject_ResultCount
     ecx = entry - 0x514;
     esi = eax;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x574, 0xB67700u, 0x8AFB9Bu);  // LuaObject_Destruct
+    enter(c, entry - 0x574, game::exe::fn::lua::end, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x49B);  // LuaObject_Destruct
     ecx = entry - 0x4D4;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x574, 0xB669A0u, 0x8AFBB2u);  // LuaStateOwner_Close_00b669a0
+    enter(c, entry - 0x574, game::exe::fn::mission::endScripts, game::exe::fn::camera::BSP_LuaBinding_GetBorderCross + 0x4B2);  // LuaStateOwner_Close_00b669a0
     ecx = wordC;
     edi = word574;
     eax = esi;
@@ -412,7 +412,7 @@ s32 LuaBinding_EndSCore() {
     string.construct(pointer<char>(kText_luaMW_EndSCore_failed));
     string.destroy();
     if (!(g_F8829C & 1)) {
-        global<u32>(0xF8829C) |= 1;
+        global<u32>(game::exe::var::data::data_F8829C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88298 = 0;
@@ -461,7 +461,7 @@ s32 LuaGame_EndScene() {
     string2.destroy();
     String string6{};
     if (!(g_F882A4 & 1)) {
-        global<u32>(0xF882A4) |= 1;
+        global<u32>(game::exe::var::data::data_F882A4) |= 1;
         exe::NativeString_Assign(&string6, kText_luakod);
         auto* characters = string6.characters.get();
         g_F882A0 = 0;
@@ -479,10 +479,10 @@ s32 LuaGame_EndScene() {
     }
     String string{};
     if (!exe::function_7F8D60(&game2->profile, &game2->field_2198)) {
-        exe::NativeString_Assign(&string6, 0xce3a0c);
+        exe::NativeString_Assign(&string6, s32(game::exe::var::strings::empty));
         String string5{};
         exe::NativeString_Assign(&string5, kText_globals_restartmission_FE_xbox_ingame_qu);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton2, 4, &string5, 1, kFunction_end_scene_choice, 0, &string6, 0, 0, string.length, string.characters, 1);
         string5.destroy();
@@ -491,10 +491,10 @@ s32 LuaGame_EndScene() {
         return 0;
     }
     String string4{};
-    exe::NativeString_Assign(&string4, 0xce3a0c);
+    exe::NativeString_Assign(&string4, s32(game::exe::var::strings::empty));
     String string3{};
     exe::NativeString_Assign(&string3, kText_globals_restartfromcheckpoint);
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
     exe::MenuPromptScreen_Raise(singleton3, 5, &string3, 4, kFunction_end_scene_choice, 0, &string4, 0, 0, string.length, string.characters, 1);
     string3.destroy();
@@ -509,7 +509,7 @@ s32 LuaBinding_TraingingGroundEndScene() {
     string.construct(pointer<char>(kText_luaMW_TraingingGroundEndScene_failed));
     string.destroy();
     if (!(g_F882AC & 1)) {
-        global<u32>(0xF882AC) |= 1;
+        global<u32>(game::exe::var::data::data_F882AC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F882A8 = 0;
@@ -529,7 +529,7 @@ s32 LuaBinding_MissionNarrativeUrgent(LuaBinding* self) {
     string2.construct(pointer<char>(kText_luaMW_MissionNarrativeUrgent_failed));
     string2.destroy();
     if (!(g_F882DC & 1)) {
-        global<u32>(0xF882DC) |= 1;
+        global<u32>(game::exe::var::data::data_F882DC) |= 1;
         exe::NativeString_Assign(&string2, kText_luakod);
         auto* characters = string2.characters.get();
         g_F882D8 = 0;
@@ -591,12 +591,12 @@ s32 LuaBinding_MissionNarrativeUrgent(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8AF020, "auto_script", "LuaBinding_IsInBorderZone", GAME_MEMBER(LuaBinding_IsInBorderZone)},
-    {0x8AF700, "auto_script", "LuaBinding_GetBorderCross", enter_8AF700},
-    {0x8AFFC0, "auto_script", "LuaBinding_EndSCore", GAME_STDCALL(LuaBinding_EndSCore)},
-    {0x8B01B0, "auto_script", "LuaGame_EndScene", GAME_STDCALL(LuaGame_EndScene)},
-    {0x8B0470, "auto_script", "LuaBinding_TraingingGroundEndScene", GAME_STDCALL(LuaBinding_TraingingGroundEndScene)},
-    {0x8B0E10, "auto_script", "LuaBinding_MissionNarrativeUrgent", GAME_MEMBER(LuaBinding_MissionNarrativeUrgent)},
+    {EXE_ROW(fn::script::LuaBinding_IsInBorderZone), "auto_script", "LuaBinding_IsInBorderZone", GAME_MEMBER(LuaBinding_IsInBorderZone)},
+    {s32(game::exe::fn::camera::BSP_LuaBinding_GetBorderCross), "auto_script", "LuaBinding_GetBorderCross", enter_8AF700},
+    {EXE_ROW(fn::script::LuaBinding_EndSCore), "auto_script", "LuaBinding_EndSCore", GAME_STDCALL(LuaBinding_EndSCore)},
+    {EXE_ROW(fn::script::LuaGame_EndScene), "auto_script", "LuaGame_EndScene", GAME_STDCALL(LuaGame_EndScene)},
+    {EXE_ROW(fn::script::LuaBinding_TraingingGroundEndScene), "auto_script", "LuaBinding_TraingingGroundEndScene", GAME_STDCALL(LuaBinding_TraingingGroundEndScene)},
+    {EXE_ROW(fn::script::LuaBinding_MissionNarrativeUrgent), "auto_script", "LuaBinding_MissionNarrativeUrgent", GAME_MEMBER(LuaBinding_MissionNarrativeUrgent)},
 };
 const bool installed = install(rows);
 }  // namespace

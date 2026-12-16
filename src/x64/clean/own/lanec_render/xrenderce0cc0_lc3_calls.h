@@ -6,6 +6,6 @@
 namespace game::xrenderce0cc0_lc3 {
 
 namespace exe {
-inline s32 D3D9SurfacePool_Destroy(Word self) { return call<s32>(0xB3E2B0, self); }
+inline s32 D3D9SurfacePool_Destroy(Word self) { return call<s32>(game::exe::fn::render::D3D9SurfacePool_Destroy, self); }
 }
 }

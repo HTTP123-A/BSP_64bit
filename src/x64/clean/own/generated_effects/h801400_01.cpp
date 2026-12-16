@@ -48,7 +48,7 @@ void RainEmitter_SpawnStep(RainEmitter* self, float seconds, const Vec3* eye, s3
 }
 
 x32::Rep rows[] = {
-    {0x801400, "auto_effects", "RainEmitter_SpawnStep", GAME_MEMBER(RainEmitter_SpawnStep)},
+    {EXE_ROW(fn::effects::RainEmitter_SpawnStep), "auto_effects", "RainEmitter_SpawnStep", GAME_MEMBER(RainEmitter_SpawnStep)},
 };
 const bool installed = install(rows);
 }  // namespace

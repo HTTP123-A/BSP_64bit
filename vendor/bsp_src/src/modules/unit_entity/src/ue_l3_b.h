@@ -6,26 +6,26 @@
 
 namespace ue {
 
-constexpr u32 kL3bCollectChildrenByPrefix = 0x71BA20;   // thiscall(node)(vec*, prefix) ret 8
-constexpr u32 kL3bNodeCopyLocalPosition = 0xB6E0A0;     // thiscall(node)(out) ret 4 -> eax
-constexpr u32 kL3bNodeAssignName = 0xB6F960;            // thiscall(node)(str*) ret 4
-constexpr u32 kL3bPoolGet = 0x419CC0;                   // -> eax (stack args ignored)
-constexpr u32 kL3bPoolReturn = 0xBD1510;                // thiscall(pool)(p, n, 1) ret 0Ch
-constexpr u32 kL3bGunApplyWreckVisibility = 0x7297B0;   // thiscall(gun)
-constexpr u32 kL3bGroupGetCurrentType = 0xB8E600;       // -> eax (reads a global, ECX ignored)
-constexpr u32 kL3bGroupEnableAutoSphere = 0xB8F0F0;     // thiscall(grp)
-constexpr u32 kL3bTickableConstruct = 0x929E50;         // thiscall(p) -> eax
-constexpr u32 kL3bSetWorldPoseMatrix = 0x741E90;        // thiscall(ent)(m4x4*) ret 4
-constexpr u32 kL3bInstallCollision = 0x92AAE0;          // thiscall(ent)(rec*) ret 4
-constexpr u32 kL3bNodeFindChildByName = 0xB6E750;       // thiscall(node)(str*, 1) ret 8 -> eax
-constexpr u32 kL3bAttachFires = 0x92A240;               // thiscall(ent)(node) ret 4
-constexpr u32 kL3bNodeGetInverseWorld = 0xB6E0D0;       // thiscall(node) -> eax (m4x4*)
-constexpr u32 kL3bNodeSetParent = 0xB6E680;             // thiscall(node)(parent) ret 4
-constexpr u32 kL3bMissionEntityKill = 0x926D90;         // thiscall(ent)(1) ret 4
-constexpr u32 kL3bBodyFirst = 0xC31DC0;                 // thiscall(phys) -> eax ([ecx+70h])
-constexpr u32 kL3bBodySet30 = 0xC48020, kL3bBodySet2C = 0xC48050;   // thiscall(body)(v) ret 4
-constexpr u32 kL3bPointEffectFromPos = 0x8685E0;        // ECX = out holder, EDX = mgr, (ref, pos*, 0, 0) ret 10h -> eax
-constexpr u32 kL3bNameStern = 0xD19670, kL3bNameBow = 0xD19668;   // 8- and 7-character part names
+constexpr u32 kL3bCollectChildrenByPrefix = ::game::exe::fn::other::BSP_Node_CollectChildrenByNamePrefix;   // thiscall(node)(vec*, prefix) ret 8
+constexpr u32 kL3bNodeCopyLocalPosition = ::game::exe::fn::planes::placeOfPart;     // thiscall(node)(out) ret 4 -> eax
+constexpr u32 kL3bNodeAssignName = ::game::exe::fn::node::assignName;            // thiscall(node)(str*) ret 4
+constexpr u32 kL3bPoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton;                   // -> eax (stack args ignored)
+constexpr u32 kL3bPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock;                // thiscall(pool)(p, n, 1) ret 0Ch
+constexpr u32 kL3bGunApplyWreckVisibility = ::game::exe::fn::gun::showState;   // thiscall(gun)
+constexpr u32 kL3bGroupGetCurrentType = ::game::exe::fn::scene::typeGroup;       // -> eax (reads a global, ECX ignored)
+constexpr u32 kL3bGroupEnableAutoSphere = ::game::exe::fn::other::BSP_Group_EnableAutomaticWorldSphere;     // thiscall(grp)
+constexpr u32 kL3bTickableConstruct = ::game::exe::fn::other::BSP_TickableGameEntity_Construct;         // thiscall(p) -> eax
+constexpr u32 kL3bSetWorldPoseMatrix = ::game::exe::fn::entity::setWorldPoseMatrix;        // thiscall(ent)(m4x4*) ret 4
+constexpr u32 kL3bInstallCollision = ::game::exe::fn::planes::BSP_TickableGameEntity_InstallCollision;          // thiscall(ent)(rec*) ret 4
+constexpr u32 kL3bNodeFindChildByName = ::game::exe::fn::scene::findChild;       // thiscall(node)(str*, 1) ret 8 -> eax
+constexpr u32 kL3bAttachFires = ::game::exe::fn::other::BSP_TickableEntityAttachFires;               // thiscall(ent)(node) ret 4
+constexpr u32 kL3bNodeGetInverseWorld = ::game::exe::fn::physics::matrixToPart;       // thiscall(node) -> eax (m4x4*)
+constexpr u32 kL3bNodeSetParent = ::game::exe::fn::node::putBelow;             // thiscall(node)(parent) ret 4
+constexpr u32 kL3bMissionEntityKill = ::game::exe::fn::entity::remove;         // thiscall(ent)(1) ret 4
+constexpr u32 kL3bBodyFirst = ::game::exe::fn::hullBody::firstShape;                 // thiscall(phys) -> eax ([ecx+70h])
+constexpr u32 kL3bBodySet30 = ::game::exe::fn::ship::clearShape, kL3bBodySet2C = ::game::exe::fn::shape::setFlag;   // thiscall(body)(v) ret 4
+constexpr u32 kL3bPointEffectFromPos = ::game::exe::fn::effect::startAtPlace;        // ECX = out holder, EDX = mgr, (ref, pos*, 0, 0) ret 10h -> eax
+constexpr u32 kL3bNameStern = ::game::exe::var::text::HATULLYA, kL3bNameBow = ::game::exe::var::text::ELELLYE;   // 8- and 7-character part names
 
 // NativeString {len, buf} built from a constant / C string (936A4E .. 936A7F pattern).
 template <class E> inline void l3b_str_make(E& e, u32 s, u32 src, u32 n) {
@@ -75,7 +75,7 @@ template <class R, class E> void ctrl_break_in_two_935d30(E& e, u32 s) {
     {
         const u32 r = e.r32(e.r32(s + 0x1C) + 0x360);                    // 935D54
         const u32 root = r ? e.r32(r + 0x160) : 0;
-        call_v(e, kL3bCollectChildrenByPrefix, root, {vec, 0xCEB8F4});   // 935D80
+        call_v(e, kL3bCollectChildrenByPrefix, root, {vec, ::game::exe::var::text::hajobelso});   // 935D80
     }
     for (u32 i = 0;; ++i) {                                              // 935D90
         u32 b = e.r32(vec + 4);
@@ -123,7 +123,7 @@ template <class R, class E> void ctrl_break_in_two_935d30(E& e, u32 s) {
         call_v(e, kSceneNodeSetVisibilityFactor, wreck, {0x3F800000u, 0});   // 9361DF
         l3b_group_sphere(e, wreck);                                      // 9361E4
     }
-    const u32 kLo = 0xBF800000u, kHi = 0x3F800000u;                      // [D7A260] -1, fld1
+    const u32 kLo = ::game::exe::floatBits(-1.0f), kHi = 0x3F800000u;                      // [D7A260] -1, fld1
     // ---- bow half (node +370h, 4x4 A at f+F8h): pos = ((T + r6*A.row2) + m2*A.row0) + m1*A.row1
     const u32 h1 = l3b_new_half(e, f);                                   // 936208
     call_v(e, kL3bSetWorldPoseMatrix, h1, {f + 0xF8});                   // 93630A
@@ -155,7 +155,7 @@ template <class R, class E> void ctrl_break_in_two_935d30(E& e, u32 s) {
         e.wf(f + 0x38, l3b_mul<R>(m2, e.rf(A)));                        // 936478
         e.wf(f + 0x40, l3b_mul<R>(e.rf(A + 4), m2));                    // 93648A
         e.wf(f + 0x44, l3b_mul<R>(m2, e.rf(A + 8)));                    // 936490
-        const float r6 = (float)call_d(e, kRandomUniform, 1, {0x41200000u, 0x41A00000u});   // 9364AE (10, 20)
+        const float r6 = (float)call_d(e, kRandomUniform, 1, {::game::exe::floatBits(1e+01f), ::game::exe::floatBits(2e+01f)});   // 9364AE (10, 20)
         e.wf(f + 0x20, r6);
         e.w32(f + 0x60, e.r32(f + 0x14));                                // 9364D3 movss (side)
         e.wf(f + 0x20, l3b_mul<R>(e.rf(A + 0x20), r6));                 // 9364D1
@@ -201,7 +201,7 @@ template <class R, class E> void ctrl_break_in_two_935d30(E& e, u32 s) {
         e.wf(f + 0x3C, l3b_mul<R>(n2, e.rf(B)));                        // 9367B2
         e.wf(f + 0x44, l3b_mul<R>(e.rf(B + 4), n2));
         e.wf(f + 0x40, l3b_mul<R>(n2, e.rf(B + 8)));
-        const float n3 = (float)call_d(e, kRandomUniform, 1, {0x41200000u, 0x41A00000u});   // 9367E8 (10, 20)
+        const float n3 = (float)call_d(e, kRandomUniform, 1, {::game::exe::floatBits(1e+01f), ::game::exe::floatBits(2e+01f)});   // 9367E8 (10, 20)
         e.wf(f + 0x14, l3b_mul<R>(e.rf(B + 0x20), n3));                 // 936805
         e.wf(f + 0x24, l3b_mul<R>(e.rf(B + 0x24), n3));
         e.wf(f + 0x2C, l3b_mul<R>(n3, e.rf(B + 0x28)));
@@ -300,11 +300,11 @@ template <class R, class E> void ctrl_break_in_two_935d30(E& e, u32 s) {
 // ---------------------------------------------------------------- 009377E0 BSP_UnitController_OnCollisionContact (ctrl)(contact)
 // contact: +0 / +4 shape A / B, +8 point, +38h normal. Leaf getters run inline (2-insn exe leaves, no hook):
 // C32450 [x+2Ch], C32490 [x+4], C31EA0 [x+6Ch], C35300 x+2Ch, C31F20 / C31F40 copy [[b+4]+0Ch..] / [[b+4]+0..].
-constexpr u32 kL3bClearShapeCollisionBits = 0x9373C0;   // thiscall(ctrl)
-constexpr u32 kL3bContactAgeSeconds = 0x779AD0;         // thiscall(unit) -> st0
-constexpr u32 kL3bContactIsRecent = 0x92CE70;           // thiscall(unit) -> al
-constexpr u32 kL3bVec3Length = 0x42B2F0;                // thiscall(v3) -> st0
-constexpr u32 kL3bKamikazeDetonate = 0x8145B0;          // thiscall(unit)(pt*, f, other, 0) ret 10h
+constexpr u32 kL3bClearShapeCollisionBits = ::game::exe::fn::hullBody::breakPeriscope;   // thiscall(ctrl)
+constexpr u32 kL3bContactAgeSeconds = ::game::exe::fn::unit::contactAgeSeconds;         // thiscall(unit) -> st0
+constexpr u32 kL3bContactIsRecent = ::game::exe::fn::other::BSP_UnitContactIsRecent;           // thiscall(unit) -> al
+constexpr u32 kL3bVec3Length = ::game::exe::fn::math::length;                // thiscall(v3) -> st0
+constexpr u32 kL3bKamikazeDetonate = ::game::exe::fn::ships::BSP_ShipUnit_OnCollisionKamikazeDetonate;          // thiscall(unit)(pt*, f, other, 0) ret 10h
 template <class E> inline void l3b_copy3(E& e, u32 dst, u32 src) {
     for (u32 j = 0; j < 3; ++j) e.w32(dst + 4 * j, e.r32(src + 4 * j));
 }
@@ -380,8 +380,8 @@ template <class R, class E> void ctrl_on_collision_contact_9377e0(E& e, u32 s, u
 // (vec)(n, elem by value: 5 dwords) ret 18h. vector<20-byte entry> {+4 begin, +8 end}. Grow -> 930A30 insert(n - size,
 // &elem) at end; shrink -> 92FE70 erase(out, {vec, begin + n}, {vec, end}). The elem copy lives in a local (exe: its
 // stack argument; the exe also reuses that slot for the erase result).
-constexpr u32 kL3bDebrisVecInsertN = 0x930A30;   // thiscall(vec)(vec, where, n, const T*) ret 10h
-constexpr u32 kL3bDebrisVecErase = 0x92FE70;     // thiscall(vec)(out, vec, first, vec, last) ret 14h
+constexpr u32 kL3bDebrisVecInsertN = ::game::exe::fn::effects::function_930A30;   // thiscall(vec)(vec, where, n, const T*) ret 10h
+constexpr u32 kL3bDebrisVecErase = ::game::exe::fn::scene::function_92FE70;     // thiscall(vec)(out, vec, first, vec, last) ret 14h
 template <class E> inline u32 l3b_cnt20(E& e, u32 b, u32 end) { return b ? (u32)((i32)(end - b) / 20) : 0u; }
 template <class E> void debris_vec_resize_931530(E& e, u32 s, u32 n, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     const u32 b = e.r32(s + 4);                                          // 931535
@@ -414,16 +414,16 @@ template <class E> void debris_vec_resize_931530(E& e, u32 s, u32 n, u32 a0, u32
 
 // ---------------------------------------------------------------- 00939E50 BSP_UnitController_ConstructVariantB (ctrl)(unit) -> eax
 // SEH frame not rebuilt. C31DC0 ([x+70h]) / C32450 ([x+2Ch]) leaves inline.
-constexpr u32 kL3bUnitControllerConstruct = 0x939CB0;   // thiscall(ctrl)(unit) ret 4
-constexpr u32 kL3bModelFindNoteNode = 0x71AD50;         // thiscall(model)(name) ret 4 -> eax
+constexpr u32 kL3bUnitControllerConstruct = ::game::exe::fn::unitLife::shipBody;   // thiscall(ctrl)(unit) ret 4
+constexpr u32 kL3bModelFindNoteNode = ::game::exe::fn::node::find;         // thiscall(model)(name) ret 4 -> eax
 template <class E> u32 ctrl_construct_variant_b_939e50(E& e, u32 s, u32 a) {
     call_v(e, kL3bUnitControllerConstruct, s, {a});                      // 939E72
-    e.w32(s, 0xD196EC);
+    e.w32(s, ::game::exe::var::rdata::slotDive);
     e.w32(s + 0x398, 0);
     e.w32(s + 0x394, 0);
     const u32 r = e.r32(e.r32(s + 0x1C) + 0x360);                        // 939E95
     const u32 m = r ? e.r32(r + 0x160) : 0;
-    if (!call_i(e, kL3bModelFindNoteNode, m, {0xD0C1F0})) return s;      // 939EB8
+    if (!call_i(e, kL3bModelFindNoteNode, m, {::game::exe::var::text::periszkop})) return s;      // 939EB8
     for (u32 b = e.r32(e.r32(s + 0x2C) + 0x70); b; b = e.r32(b + 0x208)) {   // 939EC5 C31DC0
         if (e.r32(b + 0x2C) & 2) {                                       // 939ED2 C32450
             e.w32(s + 0x394, b);
@@ -437,8 +437,8 @@ template <class E> u32 ctrl_construct_variant_b_939e50(E& e, u32 s, u32 a) {
 // h = horizontal body axis (ax, 0, az)/|..|, dot = v.h, q = v - dot*h; tgt = (1 - |ay|)*target; rate from the unit
 // (825EC0) or the class (+504h, x2 near standstill); new = dot -> tgt by rate*dt; v' = new*h + q (C37E50).
 // C31F40 / C32000 leaves inline; LIBCRT_sqrt (BF7030: fst qword + sqrt) = sqrt in double, FSTP float.
-constexpr u32 kL3bGetForwardAccel = 0x825EC0;   // thiscall(unit) -> st0
-constexpr u32 kL3bBodySetLinearVelocity = 0xC37E50;   // thiscall(body)(v3*) ret 4
+constexpr u32 kL3bGetForwardAccel = ::game::exe::fn::other::BSP_UnitInstance_GetForwardAcceleration;   // thiscall(unit) -> st0
+constexpr u32 kL3bBodySetLinearVelocity = ::game::exe::fn::physics::setSpeed;   // thiscall(body)(v3*) ret 4
 template <class R, class E> void ctrl_approach_axial_speed_92d300(E& e, u32 s, u32 target, u32 dt) {
     const u32 mark = e.local_mark();
     const u32 f = e.local(0x50);
@@ -503,9 +503,9 @@ template <class R, class E> void ctrl_set_axial_speed_92d770(E& e, u32 s, u32 sp
 // ---------------------------------------------------------------- 0092D1F0 BSP_UnitParts_ApplyPartDamage (parts)(idx, unused, dmg) ret 0Ch
 // hp vector<float> at +30Ch {+4 begin, +8 end}; part alive while hp > -10000. Destroyed (hp <= 0): hp = -10000,
 // PartDestroyed message (92CED0, local) routed through the unit (77C2A0, kind 7). SEH frame not rebuilt.
-constexpr u32 kL3bFloatVecAt = 0x43F880;          // thiscall(vec)(i) ret 4 -> eax (&v[i])
-constexpr u32 kL3bPartDestroyedMsg = 0x92CED0;    // thiscall(msg)(i) ret 4 -> eax
-constexpr u32 kL3bSessionRouteMessage = 0x77C2A0; // thiscall(unit)(msg, 7, 0) ret 0Ch
+constexpr u32 kL3bFloatVecAt = ::game::exe::fn::script::function_43F880;          // thiscall(vec)(i) ret 4 -> eax (&v[i])
+constexpr u32 kL3bPartDestroyedMsg = ::game::exe::fn::ships::UnitMessage_PartDestroyed_Construct;    // thiscall(msg)(i) ret 4 -> eax
+constexpr u32 kL3bSessionRouteMessage = ::game::exe::fn::message::sendToHost; // thiscall(unit)(msg, 7, 0) ret 0Ch
 template <class E> inline void l3b_chk4(E& e, u32 v, u32 i) {
     const u32 b = e.r32(v + 4);
     if (!b || i >= (u32)((i32)(e.r32(v + 8) - b) >> 2)) invalid_param(e);
@@ -521,7 +521,7 @@ template <class R, class E> void parts_apply_damage_92d1f0(E& e, u32 s, u32 idx,
     l3b_chk4(e, v, idx);
     if (e.rf(e.r32(v + 4) + 4 * idx) > 0.0f) return;                     // 92D29B ja
     const u32 q = call_i(e, kL3bFloatVecAt, v, {idx});                   // 92D2A7
-    e.w32(q, 0xC61C4000u);                                               // -10000.0f
+    e.w32(q, ::game::exe::floatBits(-1e+04f));                                               // -10000.0f
     const u32 mark = e.local_mark();
     const u32 msg = e.local(0x24);
     const u32 m = call_i(e, kL3bPartDestroyedMsg, msg, {idx});           // 92D2BD
@@ -535,9 +535,9 @@ template <class R, class E> void parts_apply_damage_92d1f0(E& e, u32 s, u32 idx,
 // points on a (beam +1E8h) x (length +1F0h) grid: under water (y - draft/2 < 0) -> buoyancy 4*frac*mass*10/N and a
 // drag -(|frac|^cfg14 * mass) * (cfgC * v_n + cfg8 * v_t) at the point (C37F60 = apply force at point).
 // x87 pow (fyl2x/frndint/f2xm1/fscale) is emulated step by step (one rounding per op).
-constexpr u32 kL3bBodyGetMass = 0xC31FC0;             // thiscall(body) -> st0
-constexpr u32 kL3bNormalizeWithFloor = 0x42B260;      // thiscall(v3)
-constexpr u32 kL3bBodyApplyForceAt = 0xC37F60;        // thiscall(body)(force*, point*) ret 8
+constexpr u32 kL3bBodyGetMass = ::game::exe::fn::other::Dyn_Body_GetMass;             // thiscall(body) -> st0
+constexpr u32 kL3bNormalizeWithFloor = ::game::exe::fn::math::normalize;      // thiscall(v3)
+constexpr u32 kL3bBodyApplyForceAt = ::game::exe::fn::scene::function_C37F60;        // thiscall(body)(force*, point*) ret 8
 template <class R> inline float l3b_x87_pow(float x, float y) {
     // fld y; fld x; fyl2x; fld st0; frndint; fsub st1, st0; fxch; f2xm1; fld1; faddp; fscale; fstp st1.
     // Precision control rounds only fsub / faddp; fyl2x, frndint, f2xm1, fscale keep extended precision (double here).
@@ -649,7 +649,7 @@ template <class R, class E> void tickable_tick_advance_92b350(E& e, u32 s, u32 d
 // 1, 2)) fires at node world pos +120h + (0, cls.A8*0.6, rand(-r, r)): positions appended to the 12-byte vector
 // +324h/+328h/+32Ch, effects (8687C0, local 4x4 = I + T(0, b, z)) appended to the ref vector +330h/+334h/+338h.
 // SEH frame not rebuilt. qword constants 0.2 / 0.6: product taken in double then rounded to R (x87 fmul qword).
-constexpr u32 kL3bPointEffectCreateWithParent = 0x8687C0;   // ECX = out holder, EDX = node, (ref, m4x4*, 1, 0, 0) ret 14h
+constexpr u32 kL3bPointEffectCreateWithParent = ::game::exe::fn::effect::startOnNode;   // ECX = out holder, EDX = node, (ref, m4x4*, 1, 0, 0) ret 14h
 template <class R> inline float l3b_mulq(float a, double k) { return st<R>((R)((double)a * k)); }
 template <class R, class E> void tickable_attach_fires_92a240(E& e, u32 s, u32 node) {
     const u32 cls = e.r32(s + 0x348);
@@ -760,17 +760,17 @@ template <class R, class E> void tickable_attach_fires_92a240(E& e, u32 s, u32 n
 // ---------------------------------------------------------------- 0092A040 BSP_TickableGameEntityDestruct (ent)
 // SEH frame not rebuilt. Stops + releases the fire effects (+330h/+334h), unlinks from the global wreck list
 // [F89AD8h] (+340h next / +344h prev), frees +330h, +324h, +2C0h, then UnitTickElement (+170h) and Entity bases.
-constexpr u32 kL3bPointEffectStopChildren = 0x867B10;   // thiscall(fx)
-constexpr u32 kL3bUnitTickElementDestruct = 0x875490;   // thiscall(el)
-constexpr u32 kL3bEntityDestructBase = 0x925780;        // thiscall(ent)
-constexpr u32 kL3bWreckListHead = 0xF89AD8;
+constexpr u32 kL3bPointEffectStopChildren = ::game::exe::fn::pointEffect::stopAllParts;   // thiscall(fx)
+constexpr u32 kL3bUnitTickElementDestruct = ::game::exe::fn::other::BSP_UnitTickElement_Destruct;   // thiscall(el)
+constexpr u32 kL3bEntityDestructBase = ::game::exe::fn::ship::destructProp;        // thiscall(ent)
+constexpr u32 kL3bWreckListHead = ::game::exe::var::data::data_F89AD8;
 template <class E> void tickable_destruct_92a040(E& e, u32 s) {
-    e.w32(s, 0xD19500);
-    e.w32(s + 0x10, 0xD194E4);
-    e.w32(s + 0x24, 0xD194DC);
-    e.w32(s + 0x170, 0xD194C4);
-    e.w32(s + 0x1A4, 0xD194B8);
-    e.w32(s + 0x1C4, 0xD194A8);
+    e.w32(s, ::game::exe::var::rdata::rdata_D19500);
+    e.w32(s + 0x10, ::game::exe::var::rdata::rdata_D194E4);
+    e.w32(s + 0x24, ::game::exe::var::rdata::rdata_D194DC);
+    e.w32(s + 0x170, ::game::exe::var::rdata::rdata_D194C4);
+    e.w32(s + 0x1A4, ::game::exe::var::rdata::rdata_D194B8);
+    e.w32(s + 0x1C4, ::game::exe::var::text::eN_D194A8);
     for (u32 i = 0; i < e.r32(s + 0x334); ++i) {                         // 92A0B0
         const u32 p = e.r32(e.r32(s + 0x330) + 4 * i);
         if (!p) continue;                                                // 92A0B9 neg/sbb/test
@@ -796,7 +796,7 @@ template <class E> void tickable_destruct_92a040(E& e, u32 s) {
         call_v(e, kFree2, 0, {e.r32(s + 0x330)});                        // 92A1AF
     }
     if (e.r32(s + 0x324)) call_v(e, kFree2, 0, {e.r32(s + 0x324)});      // 92A1C2
-    e.w32(s + 0x1C4, 0xCE89E8);
+    e.w32(s + 0x1C4, ::game::exe::vtable::Node);
     if (e.r32(s + 0x2C0)) call_v(e, kFree2, 0, {e.r32(s + 0x2C0)});      // 92A1E4
     call_v(e, kL3bUnitTickElementDestruct, s + 0x170, {});               // 92A1F7
     call_v(e, kL3bEntityDestructBase, s, {});                            // 92A206
@@ -805,16 +805,16 @@ template <class E> void tickable_destruct_92a040(E& e, u32 s) {
 // ---------------------------------------------------------------- 00925780 BSP_Entity_DestructBase (ent)
 // SEH frame not rebuilt. Releases the life ref, deletes children (+48h list, count +50h; each child's deleting dtor
 // unlinks it), unlinks from the update / sibling chains, frees the two pooled name strings, then the base parts.
-constexpr u32 kL3bEntityLifeRefRelease = 0x740270; // thiscall(owner)(ref) ret 4
-constexpr u32 kL3bWorldUnlinkUpdate = 0x903F30;     // thiscall(chain)(ent) ret 4
-constexpr u32 kL3bUnlinkSibling = 0x924710;         // thiscall(list)(ent) ret 4
-constexpr u32 kL3bUnitListRemove = 0x4845A0;        // thiscall(list)(ent) ret 4
-constexpr u32 kL3bWeakOwnerDestroy = 0x925540, kL3bCallbackOwnerDestroy = 0x695870, kL3bObserverEndpointDestruct = 0x695760;
+constexpr u32 kL3bEntityLifeRefRelease = ::game::exe::fn::other::BSP_EntityLifeRef_Release; // thiscall(owner)(ref) ret 4
+constexpr u32 kL3bWorldUnlinkUpdate = ::game::exe::fn::other::BSP_World_UnlinkFromUpdateChain;     // thiscall(chain)(ent) ret 4
+constexpr u32 kL3bUnlinkSibling = ::game::exe::fn::scene::Entity_UnlinkFromSiblingChain;         // thiscall(list)(ent) ret 4
+constexpr u32 kL3bUnitListRemove = ::game::exe::fn::other::BSP_UnitList_Remove;        // thiscall(list)(ent) ret 4
+constexpr u32 kL3bWeakOwnerDestroy = ::game::exe::fn::render::endLinked, kL3bCallbackOwnerDestroy = ::game::exe::fn::observer::end, kL3bObserverEndpointDestruct = ::game::exe::fn::observerEndpoint::destruct;
 template <class E> void entity_destruct_base_925780(E& e, u32 s) {
-    e.w32(s, 0xD19120);
-    e.w32(s + 0x10, 0xD19104);
-    e.w32(s + 0x24, 0xD190FC);
-    call_v(e, kL3bEntityLifeRefRelease, e.r32(0xE1AEA0), {e.r32(s + 0x168)});   // 9257CF
+    e.w32(s, ::game::exe::var::rdata::rdata_D19120);
+    e.w32(s + 0x10, ::game::exe::var::rdata::rdata_D19104);
+    e.w32(s + 0x24, ::game::exe::var::rdata::rdata_D190FC);
+    call_v(e, kL3bEntityLifeRefRelease, e.r32(::game::exe::var::ship::initModel), {e.r32(s + 0x168)});   // 9257CF
     while (e.r32(s + 0x50)) {                                            // 9257D4
         const u32 c = e.r32(s + 0x48);
         if (c) call_v(e, vfn(e, c, 0), c, {1});
@@ -838,20 +838,20 @@ template <class E> void entity_destruct_base_925780(E& e, u32 s) {
 // ---------------------------------------------------------------- 00928100 SEntity_MirrorIdentityToThisTable (ent)
 // Lua: <global CE7494h>[name or F89AC8h] = {id = (float)[+58h], side = (float)[+54h], name = vt10() if +154h,
 // kind = [E0CD80h + 4*[+0C4h]]}; pop 2. cvtsi2ss = (float)(i32).
-constexpr u32 kL3bLuaGetGlobal = 0x6B8460, kL3bLuaPushString = 0x6B8120, kL3bLuaGetTable = 0x6B8470;   // ret 4
-constexpr u32 kL3bLuaSetStringNumber = 0x6B8260, kL3bLuaSetStringString = 0x6B8360;                    // ret 8
-constexpr u32 kL3bLuaPop = 0x6B85F0;                                                                    // ret 4
+constexpr u32 kL3bLuaGetGlobal = ::game::exe::fn::script::BSP_LuaMachine_GetGlobal, kL3bLuaPushString = ::game::exe::fn::script::BSP_LuaMachine_PushString, kL3bLuaGetTable = ::game::exe::fn::script::BSP_LuaMachine_GetTable;   // ret 4
+constexpr u32 kL3bLuaSetStringNumber = ::game::exe::fn::script::LuaTable_SetStringNumber, kL3bLuaSetStringString = ::game::exe::fn::script::LuaTable_SetStringString;                    // ret 8
+constexpr u32 kL3bLuaPop = ::game::exe::fn::script::BSP_LuaMachine_Pop;                                                                    // ret 4
 template <class E> void sentity_mirror_identity_928100(E& e, u32 s) {
     if (!e.r32(s + 0x178)) return;                                       // 928103
     const u32 L = e.r32(e.r32(e.r32(kGame) + 0x1A08) + 4);               // 92811C
-    call_v(e, kL3bLuaGetGlobal, L, {0xCE7494});
+    call_v(e, kL3bLuaGetGlobal, L, {::game::exe::var::text::thisTable});
     const u32 nm = e.r32(s + 0x17C);
-    call_v(e, kL3bLuaPushString, L, {nm ? nm : 0xF89AC8});               // 92813D
-    call_v(e, kL3bLuaGetTable, L, {0xFFFFFFFEu});
-    call_v(e, kL3bLuaSetStringNumber, L, {0xCE8EE0, bitsf((float)(i32)e.r32(s + 0x58))});   // 92815D
-    call_v(e, kL3bLuaSetStringNumber, L, {0xCE5804, bitsf((float)(i32)e.r32(s + 0x54))});   // 928174
-    if (e.r32(s + 0x154)) call_v(e, kL3bLuaSetStringString, L, {0xCE8ED0, call_i(e, vfn(e, s, 0x10), s, {})});   // 928193
-    call_v(e, kL3bLuaSetStringString, L, {0xCE4780, e.r32(0xE0CD80 + 4 * e.r32(s + 0xC4))});   // 9281AD
+    call_v(e, kL3bLuaPushString, L, {nm ? nm : ::game::exe::var::data::data_F89AC8});               // 92813D
+    call_v(e, kL3bLuaGetTable, L, {uint32_t(-2)});
+    call_v(e, kL3bLuaSetStringNumber, L, {::game::exe::var::planes::nameRace, bitsf((float)(i32)e.r32(s + 0x58))});   // 92815D
+    call_v(e, kL3bLuaSetStringNumber, L, {::game::exe::var::planes::nameParty, bitsf((float)(i32)e.r32(s + 0x54))});   // 928174
+    if (e.r32(s + 0x154)) call_v(e, kL3bLuaSetStringString, L, {::game::exe::var::text::Name, call_i(e, vfn(e, s, 0x10), s, {})});   // 928193
+    call_v(e, kL3bLuaSetStringString, L, {::game::exe::var::planes::nameType, e.r32(::game::exe::var::data::data_E0CD80 + 4 * e.r32(s + 0xC4))});   // 9281AD
     call_v(e, kL3bLuaPop, L, {2});                                       // 9281B6
 }
 
@@ -859,7 +859,7 @@ template <class E> void sentity_mirror_identity_928100(E& e, u32 s) {
 // hit: +0 target part, +4 attacker, +8..+10h point. Attacker 29h / 2Ah -> owner (+174h / +314h) gets vt24(slot +0CCh,
 // &point, a2) when the part is kind 44h; then vtECh(hit) up the parent chain (+3Ch) until handled; the handler climbs
 // to the top non-0Fh / non-44h-parent entity and records the attribution (77CE60) if kind 2.
-constexpr u32 kL3bUnitRecordDamageAttribution = 0x77CE60;   // thiscall(unit)(hit) ret 4
+constexpr u32 kL3bUnitRecordDamageAttribution = ::game::exe::fn::other::BSP_Unit_RecordDamageAttribution;   // thiscall(unit)(hit) ret 4
 template <class E> void entity_dispatch_queued_hit_9239a0(E& e, u32 s, u32 hit, u32 a2) {
     if (e.r8(s + 0x5E) || e.r8(s + 0x5F)) return;                        // 9239A6
     u32 a = e.r32(hit + 4);                                              // 9239C0
@@ -900,7 +900,7 @@ template <class E> void entity_dispatch_queued_hit_9239a0(E& e, u32 s, u32 hit, 
 // ---------------------------------------------------------------- 00952150 entity_decay_impulse (ent)(amount) ret 4
 // timer +4DCh -= amount; > 0: +4B4h = +4CCh*t (or the rest vector [F87574h] when +4CCh equals it), +4A8h = +4C0h*t;
 // else reset everything to the rest vector, timer 0.
-constexpr u32 kL3bRestVec = 0xF87574;
+constexpr u32 kL3bRestVec = ::game::exe::var::nowhere;
 template <class R, class E> void entity_decay_impulse_952150(E& e, u32 s, u32 amt) {
     const float t = st<R>(ld<R>(e, s + 0x4DC) - (R)fbits(amt));         // 952153
     e.wf(s + 0x4DC, t);                                                  // 952165 fst
@@ -930,8 +930,8 @@ template <class R, class E> void entity_decay_impulse_952150(E& e, u32 s, u32 am
 // ---------------------------------------------------------------- 009583C0 BSP_UnitInstance_SetWorldPosition (unit)(pos*) ret 4
 // Host (game+1FE4h == 1, not +218Ch) relocates non-6 / non-0Fh units over the session (ENTITY_RELOCATE message, local),
 // then vt114, pos -> +0A4h and +6A4h (fld/fstp), pose dirty, subtree invalidated, [+310h].vtC, vtD8. SEH not rebuilt.
-constexpr u32 kL3bMsgRelocateConstruct = 0x7EDF00;   // thiscall(msg)(pos*, 0) ret 8 -> eax
-constexpr u32 kL3bSessionBroadcast = 0x77C7B0;       // thiscall(unit)(msg, 0) ret 8
+constexpr u32 kL3bMsgRelocateConstruct = ::game::exe::fn::message::constructPlace;   // thiscall(msg)(pos*, 0) ret 8 -> eax
+constexpr u32 kL3bSessionBroadcast = ::game::exe::fn::unit::sendToOthers;       // thiscall(unit)(msg, 0) ret 8
 template <class E> void unit_set_world_position_9583c0(E& e, u32 s, u32 pos) {
     if (!(call_i(e, vfn(e, s, 0x5C), s, {6}) & 0xFF) && !(call_i(e, vfn(e, s, 0x5C), s, {0xF}) & 0xFF)) {   // 9583E3 / 9583F6
         const u32 g = e.r32(kGame);
@@ -957,8 +957,8 @@ template <class E> void unit_set_world_position_9583c0(E& e, u32 s, u32 pos) {
 // Saves the pose (+74h -> +4E0h), flag +4D8h. Offset +4A8h / rotation +4B4h (Euler deltas) against the rest vector
 // [F87574h]: both at rest -> flag 0; rotation at rest -> 957170(world pos + offset); else world angles (42D2E0)
 // + deltas (438AA0 wrap), rebuilt 4x4 (467050) at world pos + offset -> 741E90.
-constexpr u32 kL3bEntitySetWorldPosition = 0x957170;   // thiscall(ent)(v3*) ret 4
-constexpr u32 kL3bAddWrappedAngle = 0x438AA0;          // stdcall(a, b) ret 8 -> st0
+constexpr u32 kL3bEntitySetWorldPosition = ::game::exe::fn::other::entity_set_world_position_00957170;   // thiscall(ent)(v3*) ret 4
+constexpr u32 kL3bAddWrappedAngle = ::game::exe::fn::math::addWrappedAngle;          // stdcall(a, b) ret 8 -> st0
 template <class R, class E> void entity_apply_impulse_pose_9580e0(E& e, u32 s) {
     e.w8(s + 0x4D8, 1);
     call_v(e, kMatrixCopy4x4X87, s + 0x4E0, {s + 0x74});                 // 9580F7
@@ -1005,8 +1005,8 @@ template <class R, class E> void entity_apply_impulse_pose_9580e0(E& e, u32 s) {
 // + damage state + sink timer +728h from the model class (+190h, +18Ch for kinds 46h / 45h); already dead with the
 // timer run out -> same state refresh; dead and healed (h >= max +36Ch) -> vt19C(revive) and timer reset.
 // SEH frame not rebuilt (strings are pooled NativeStrings, released inline like the exe).
-constexpr u32 kL3bNativeStringAssign = 0x41E870;      // thiscall(str)(cstr) ret 4
-constexpr u32 kL3bLastDamageStateIndex = 0x72AB10;    // thiscall(unit) -> eax
+constexpr u32 kL3bNativeStringAssign = ::game::exe::fn::other::BSP_NativeString_Assign;      // thiscall(str)(cstr) ret 4
+constexpr u32 kL3bLastDamageStateIndex = ::game::exe::fn::ship::lastDamageLook;    // thiscall(unit) -> eax
 template <class E> void l3b_damage_state_timer(E& e, u32 s) {   // 958ACA..958B86 / 958C01..958CB7
     const u32 idx = call_i(e, kL3bLastDamageStateIndex, s, {});
     call_v(e, vfn(e, s, 0x1B4), s, {idx});
@@ -1027,7 +1027,7 @@ template <class E> void unit_react_to_health_change_958a30(E& e, u32 s) {
     const u32 mark = e.local_mark();
     const u32 str = e.local(8);
     if (!pos && !e.r8(s + 0x720)) {                                      // 958A63 / 958A6D: dies now
-        call_v(e, kL3bNativeStringAssign, str, {0xCF0B74});              // 958A83
+        call_v(e, kL3bNativeStringAssign, str, {::game::exe::var::text::InferiorFailure});              // 958A83
         call_v(e, vfn(e, s, 0x194), s, {str, 0});                        // 958AA1
         l3b_str_free(e, str);
         l3b_damage_state_timer(e, s);
@@ -1055,7 +1055,7 @@ template <class E> void unit_react_to_health_change_958a30(E& e, u32 s) {
     const float hp = fbits(x87copy(e.r32(s + 0x370)));                   // 958CF6 fld/fstp
     const float mx = fbits(x87copy(e.r32(s + 0x36C)));
     if (!(hp >= mx)) { e.local_release(mark); return; }                  // 958D12 fcompi; jb
-    call_v(e, kL3bNativeStringAssign, str, {0xCF0B74});                  // 958D25
+    call_v(e, kL3bNativeStringAssign, str, {::game::exe::var::text::InferiorFailure});                  // 958D25
     call_v(e, vfn(e, s, 0x19C), s, {str, 0});                            // 958D43
     l3b_str_free(e, str);
     if (e.rf(s + 0x728) > 0.0f) {                                        // 958D77 comiss; jbe
@@ -1069,18 +1069,18 @@ template <class E> void unit_react_to_health_change_958a30(E& e, u32 s) {
 // key {+0 int, +4 -> class path}: no key / key 0 -> "<CF36F8h>" (12 chars); key 1 -> device class name; else
 // ("<CE3A70h>" + key) + "<D1A64Ch>" + name (all string work stays in the exe; temporaries in a mirrored frame:
 // A +1Ch, B +14h, C +3Ch, D +34h, E +2Ch, F +24h, released F..A). eax = out. SEH frame not rebuilt.
-constexpr u32 kL3bDeviceClassResolve = 0x443490;      // ECX = path, EDX (dl = 0) -> eax
-constexpr u32 kL3bNativeStringAssignCStr = 0x41E350;  // thiscall(str)(cstr) ret 4
-constexpr u32 kL3bNativeStringConcatInt = 0x4263B0;   // thiscall(a)(out, int) ret 8 -> eax
-constexpr u32 kL3bNativeStringConcat = 0x4261A0;      // thiscall(a)(out, b*) ret 8 -> eax
-constexpr u32 kL3bNativeStringAssignHeader = 0x425F40;   // thiscall(str)(src*) ret 4
+constexpr u32 kL3bDeviceClassResolve = ::game::exe::fn::gun::loadedClass;      // ECX = path, EDX (dl = 0) -> eax
+constexpr u32 kL3bNativeStringAssignCStr = ::game::exe::fn::other::BSP_NativeString_AssignCString;  // thiscall(str)(cstr) ret 4
+constexpr u32 kL3bNativeStringConcatInt = ::game::exe::fn::other::BSP_NativeString_ConcatInt;   // thiscall(a)(out, int) ret 8 -> eax
+constexpr u32 kL3bNativeStringConcat = ::game::exe::fn::other::BSP_NativeString_Concat;      // thiscall(a)(out, b*) ret 8 -> eax
+constexpr u32 kL3bNativeStringAssignHeader = ::game::exe::fn::other::BSP_NativeString_AssignHeader;   // thiscall(str)(src*) ret 4
 template <class E> u32 unit_build_display_name_key_959230(E& e, u32 out, u32 key) {
     e.w32(out, 0);
     e.w32(out + 4, 0);
     if (!key || !e.r32(key)) {                                           // 95925E / 959272
         call_v(e, kNativeStringResize, out, {0xC, 0});                   // 95941E
         const u32 buf = e.r32(out + 4);
-        if (buf) call_v(e, kMemcpy, 0, {buf, 0xCF36F8, e.r32(out)});     // 959433 (n = len, no +1)
+        if (buf) call_v(e, kMemcpy, 0, {buf, ::game::exe::var::text::globals_none, e.r32(out)});     // 959433 (n = len, no +1)
         return out;
     }
     const u32 path = e.r32(e.r32(e.r32(key + 4) + 8) + 4);               // 95927A
@@ -1093,8 +1093,8 @@ template <class E> u32 unit_build_display_name_key_959230(E& e, u32 out, u32 key
     const u32 mark = e.local_mark();
     const u32 f = e.local(0x48);
     call_i(e, kL3bNativeStringAssign, f + 0x1C, {name});                 // 9592B2 A
-    call_i(e, kL3bNativeStringAssign, f + 0x14, {0xD1A64C});             // 9592C8 B
-    const u32 c = call_i(e, kL3bNativeStringAssign, f + 0x3C, {0xCE3A70});   // 9592DB C
+    call_i(e, kL3bNativeStringAssign, f + 0x14, {::game::exe::var::rdata::rdata_D1A64C});             // 9592C8 B
+    const u32 c = call_i(e, kL3bNativeStringAssign, f + 0x3C, {::game::exe::var::strings::dot});   // 9592DB C
     const u32 d = call_i(e, kL3bNativeStringConcatInt, c, {f + 0x34, e.r32(key)});   // 9592EF D = C + key
     const u32 g = call_i(e, kL3bNativeStringConcat, d, {f + 0x2C, f + 0x14});        // 959305 E = D + B
     const u32 h = call_i(e, kL3bNativeStringConcat, g, {f + 0x24, f + 0x1C});        // 95931C F = E + A

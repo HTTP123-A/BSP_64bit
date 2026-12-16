@@ -119,7 +119,7 @@ void HudSupportManagerScreen_LoadLayout(HudSupportManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x65DAA0, "auto_menu", "HudSupportManagerScreen_LoadLayout", GAME_MEMBER(HudSupportManagerScreen_LoadLayout)},
+    {EXE_ROW(fn::menu::HudSupportManagerScreen_LoadLayout), "auto_menu", "HudSupportManagerScreen_LoadLayout", GAME_MEMBER(HudSupportManagerScreen_LoadLayout)},
 };
 const bool installed = install(rows);
 }  // namespace

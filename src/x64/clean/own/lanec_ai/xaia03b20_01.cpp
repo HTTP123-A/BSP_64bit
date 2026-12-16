@@ -1,6 +1,7 @@
 // xaia03b20_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xaia03b20_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xaia03b20 {
@@ -293,11 +294,11 @@ void enter_A05798(Cpu& c) {
     bool carry = false;
     edx = memory<u32>(ebp + 0x14);
     push(c, edx);
-    enter(c, esp, 0xBF65ACu, 0xA057A1u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_A05798 + 0x9);  // _free
     esp += 4;
     push(c, 0);
     push(c, 0);
-    enter(c, esp, 0xBF6885u, 0xA057ADu);
+    enter(c, esp, game::exe::fn::other::fn_BF6885, game::exe::fn::shared::fn_A057A4 + 0x9);
     eax = memory<u32>(esi + 8);
     ebx = memory<u32>(ebp + 0xC);
     ecx = eax;
@@ -314,7 +315,7 @@ void enter_A05798(Cpu& c) {
     push(c, eax);
     push(c, ebx);
     ecx = esi;
-    enter(c, esp, 0xA04450u, 0xA057D5u);
+    enter(c, esp, game::exe::fn::other::fn_A04450, game::exe::fn::shared::fn_A057A4 + 0x31);
     eax = memory<u32>(esi + 8);
     ecx = eax;
     ecx -= ebx;
@@ -326,7 +327,7 @@ void enter_A05798(Cpu& c) {
     push(c, eax);
     ecx = esi;
     memory<u32>(ebp - 4) = 2;
-    enter(c, esp, 0xA03CF0u, 0xA057F5u);
+    enter(c, esp, game::exe::fn::AI::fn_A03CF0, game::exe::fn::shared::fn_A057A4 + 0x51);
     eax = memory<u32>(ebp + 0x14);
     memory<u32>(esi + 8) += eax;
     esi = memory<u32>(esi + 8);
@@ -335,7 +336,7 @@ void enter_A05798(Cpu& c) {
     esi -= eax;
     push(c, esi);
     push(c, ebx);
-    enter(c, esp, 0xA00810u, 0xA0580Bu);
+    enter(c, esp, game::exe::fn::AI::fn_A00810, game::exe::fn::shared::fn_A057A4 + 0x67);
     esp += 0xCu;
     ecx = memory<u32>(ebp - 0xC);
     memory<u32>(x32::g_fs) = ecx;
@@ -355,20 +356,20 @@ atA05821:
     memory<u32>(ebp + 0x14) = ecx;
     push(c, edi);
     ecx = esi;
-    enter(c, esp, 0xA04450u, 0xA05837u);
+    enter(c, esp, game::exe::fn::other::fn_A04450, game::exe::fn::shared::fn_A057A4 + 0x93);
     memory<u32>(esi + 8) = eax;
     eax = memory<u32>(ebp + 0x10);
     push(c, eax);
     push(c, edi);
     push(c, ebx);
-    enter(c, esp, 0xA03EA0u, 0xA05845u);
+    enter(c, esp, game::exe::fn::AI::fn_A03EA0, game::exe::fn::shared::fn_A057A4 + 0xA1);
     edx = memory<u32>(ebp + 0x14);
     ecx = ebp - 0x30;
     push(c, ecx);
     edx += ebx;
     push(c, edx);
     push(c, ebx);
-    enter(c, esp, 0xA00810u, 0xA05855u);
+    enter(c, esp, game::exe::fn::AI::fn_A00810, game::exe::fn::shared::fn_A057A4 + 0xB1);
     esp += 0x18u;
     ecx = memory<u32>(ebp - 0xC);
     edi = pop(c);
@@ -389,7 +390,7 @@ void enter_A057A4(Cpu& c) {
     bool carry = false;
     push(c, 0);
     push(c, 0);
-    enter(c, esp, 0xBF6885u, 0xA057ADu);
+    enter(c, esp, game::exe::fn::other::fn_BF6885, game::exe::fn::shared::fn_A057A4 + 0x9);
     eax = memory<u32>(esi + 8);
     ebx = memory<u32>(ebp + 0xC);
     ecx = eax;
@@ -406,7 +407,7 @@ void enter_A057A4(Cpu& c) {
     push(c, eax);
     push(c, ebx);
     ecx = esi;
-    enter(c, esp, 0xA04450u, 0xA057D5u);
+    enter(c, esp, game::exe::fn::other::fn_A04450, game::exe::fn::shared::fn_A057A4 + 0x31);
     eax = memory<u32>(esi + 8);
     ecx = eax;
     ecx -= ebx;
@@ -418,7 +419,7 @@ void enter_A057A4(Cpu& c) {
     push(c, eax);
     ecx = esi;
     memory<u32>(ebp - 4) = 2;
-    enter(c, esp, 0xA03CF0u, 0xA057F5u);
+    enter(c, esp, game::exe::fn::AI::fn_A03CF0, game::exe::fn::shared::fn_A057A4 + 0x51);
     eax = memory<u32>(ebp + 0x14);
     memory<u32>(esi + 8) += eax;
     esi = memory<u32>(esi + 8);
@@ -427,7 +428,7 @@ void enter_A057A4(Cpu& c) {
     esi -= eax;
     push(c, esi);
     push(c, ebx);
-    enter(c, esp, 0xA00810u, 0xA0580Bu);
+    enter(c, esp, game::exe::fn::AI::fn_A00810, game::exe::fn::shared::fn_A057A4 + 0x67);
     esp += 0xCu;
     ecx = memory<u32>(ebp - 0xC);
     memory<u32>(x32::g_fs) = ecx;
@@ -447,20 +448,20 @@ atA05821:
     memory<u32>(ebp + 0x14) = ecx;
     push(c, edi);
     ecx = esi;
-    enter(c, esp, 0xA04450u, 0xA05837u);
+    enter(c, esp, game::exe::fn::other::fn_A04450, game::exe::fn::shared::fn_A057A4 + 0x93);
     memory<u32>(esi + 8) = eax;
     eax = memory<u32>(ebp + 0x10);
     push(c, eax);
     push(c, edi);
     push(c, ebx);
-    enter(c, esp, 0xA03EA0u, 0xA05845u);
+    enter(c, esp, game::exe::fn::AI::fn_A03EA0, game::exe::fn::shared::fn_A057A4 + 0xA1);
     edx = memory<u32>(ebp + 0x14);
     ecx = ebp - 0x30;
     push(c, ecx);
     edx += ebx;
     push(c, edx);
     push(c, ebx);
-    enter(c, esp, 0xA00810u, 0xA05855u);
+    enter(c, esp, game::exe::fn::AI::fn_A00810, game::exe::fn::shared::fn_A057A4 + 0xB1);
     esp += 0x18u;
     ecx = memory<u32>(ebp - 0xC);
     edi = pop(c);
@@ -493,7 +494,7 @@ void function_A05C40(Object_5* self, u32, s32 arg2, u32 arg3, void* to) {
         const s32 value5 = value4 / 120;
         value_42 = value5;
     }
-    if (u32(0x2222222 - value_42) < arg3) exe::function_A05300();
+    if (u32(s32(maxItems(120)) - value_42) < arg3) exe::function_A05300();
     s32 value_43 = self->field_4;
     if (value_43 != 0) {
         const s32 value6 = self->field_8 - value_43;
@@ -522,7 +523,7 @@ void function_A05C40(Object_5* self, u32, s32 arg2, u32 arg3, void* to) {
         return;
     }
     const s32 value15 = value >> 1;
-    auto* bad_alloc_std = u32(0x2222222 - value15) >= value ? pointer<Bad_alloc_std>(s32(value) + value15) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(120)) - value15) >= value ? pointer<Bad_alloc_std>(s32(value) + value15) : nullptr;
     s32 value_44 = self->field_4;
     if (value_44 != 0) {
         const s32 value16 = self->field_8 - value_44;
@@ -571,7 +572,7 @@ void function_A05F10(Object_6* self, u32, s32 arg2, u32 arg3, void* to) {
         const s32 value5 = value4 / 120;
         value_42 = value5;
     }
-    if (u32(0x2222222 - value_42) < arg3) exe::function_A05370();
+    if (u32(s32(maxItems(120)) - value_42) < arg3) exe::function_A05370();
     s32 value_43 = self->field_4;
     if (value_43 != 0) {
         const s32 value6 = self->field_8 - value_43;
@@ -600,7 +601,7 @@ void function_A05F10(Object_6* self, u32, s32 arg2, u32 arg3, void* to) {
         return;
     }
     const s32 value15 = value >> 1;
-    auto* bad_alloc_std = u32(0x2222222 - value15) >= value ? pointer<Bad_alloc_std>(s32(value) + value15) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(120)) - value15) >= value ? pointer<Bad_alloc_std>(s32(value) + value15) : nullptr;
     s32 value_44 = self->field_4;
     if (value_44 != 0) {
         const s32 value16 = self->field_8 - value_44;
@@ -635,15 +636,15 @@ Object_20* function_A06680(Object_5* self, Object_20* object, Object_5* object2,
     const s32 first = self->field_4;
     s32 index = 0;
     if (first != 0 && (self->field_8 - first) / 120 != 0) {
-        if (u32(first) > u32(self->field_8)) call(0xBF6713u, 0);
-        if (object2 == nullptr || addressOf(object2) != addressOf(self)) call(0xBF6713u, 0);
+        if (u32(first) > u32(self->field_8)) call(game::exe::fn::crt::invalidParameter, 0);
+        if (object2 == nullptr || addressOf(object2) != addressOf(self)) call(game::exe::fn::crt::invalidParameter, 0);
         index = (arg3 - first) / 120;
     }
     exe::function_A05C40(self, object2, arg3, 1, to);
     const s32 first2 = self->field_4;
-    if (u32(first2) > u32(self->field_8)) call(0xBF6713u, 0);
+    if (u32(first2) > u32(self->field_8)) call(game::exe::fn::crt::invalidParameter, 0);
     const s32 at = first2 + index * 120;
-    if (u32(at) > u32(self->field_8) || u32(at) < u32(self->field_4)) call(0xBF6713u, 0);
+    if (u32(at) > u32(self->field_8) || u32(at) < u32(self->field_4)) call(game::exe::fn::crt::invalidParameter, 0);
     object->field_4 = at;
     object->field_0.address = addressOf(self);
     return object;
@@ -656,15 +657,15 @@ Object_21* function_A06740(Object_6* self, Object_21* object, Object_6* object2,
     const s32 first = self->field_4;
     s32 index = 0;
     if (first != 0 && (self->field_8 - first) / 120 != 0) {
-        if (u32(first) > u32(self->field_8)) call(0xBF6713u, 0);
-        if (object2 == nullptr || addressOf(object2) != addressOf(self)) call(0xBF6713u, 0);
+        if (u32(first) > u32(self->field_8)) call(game::exe::fn::crt::invalidParameter, 0);
+        if (object2 == nullptr || addressOf(object2) != addressOf(self)) call(game::exe::fn::crt::invalidParameter, 0);
         index = (arg3 - first) / 120;
     }
     exe::function_A05F10(self, object2, arg3, 1, to);
     const s32 first2 = self->field_4;
-    if (u32(first2) > u32(self->field_8)) call(0xBF6713u, 0);
+    if (u32(first2) > u32(self->field_8)) call(game::exe::fn::crt::invalidParameter, 0);
     const s32 at = first2 + index * 120;
-    if (u32(at) > u32(self->field_8) || u32(at) < u32(self->field_4)) call(0xBF6713u, 0);
+    if (u32(at) > u32(self->field_8) || u32(at) < u32(self->field_4)) call(game::exe::fn::crt::invalidParameter, 0);
     object->field_4 = at;
     object->field_0.address = addressOf(self);
     return object;
@@ -731,7 +732,7 @@ void AiDebug_ParseClassEquipmentList(AiDebug* self, Object_22* object, void* to,
             if (characters4) {
                 length5 = pointer<Ai>(string2.length);
                 if (length5) {
-                    strcspn2 = exe::strcspn(characters4, 0xce4bfc);
+                    strcspn2 = exe::strcspn(characters4, s32(game::exe::var::rdata::rdata_CE4BFC));
                     if (strcspn2 != length5) {
                         if (strcspn2 == pointer<Ai>(0xFFFFFFFF)) {
                             substring4 = &string2;
@@ -760,7 +761,7 @@ void AiDebug_ParseClassEquipmentList(AiDebug* self, Object_22* object, void* to,
         }
         do {
             if (s32(addressOf(strcspn2)) <= 0) {
-                local.field_30.construct(pointer<char>(0xCE3A0Cu));
+                local.field_30.construct(pointer<char>(game::exe::var::strings::empty));
                 value = u8(value | 4);
                 substring2 = &local.field_30;
             }
@@ -823,15 +824,15 @@ void AiDebug_ParseClassEquipmentList(AiDebug* self, Object_22* object, void* to,
             characters7 = string3.characters.get();
             length4 = pointer<Ai>(string3.length);
             if (!characters7) {
-                p3 = pointer<char>(0xF8A728);
+                p3 = pointer<char>(game::exe::var::data::data_F8A728);
             }
             else {
                 if (length4) {
-                    strcspn = exe::strcspn(characters7, 0xceed40);
+                    strcspn = exe::strcspn(characters7, s32(game::exe::var::rdata::rdata_CEED40));
                     if (strcspn != length4 && strcspn != pointer<Ai>(0xFFFFFFFF)) {
                         substring3 = exe::NativeString_Substring(&string3, &local.field_9C, 0, strcspn);
                         characters6 = substring3->characters.get();
-                        if (!characters6) characters6 = pointer<char>(0xF8A728);
+                        if (!characters6) characters6 = pointer<char>(game::exe::var::data::data_F8A728);
                         result2 = exe::function_BF8417(characters6);
                         sizedStoragePool_A0 = local.sizedStoragePool_A0.get();
                         local.vehicleClass_0.address = addressOf(result2);
@@ -842,7 +843,7 @@ void AiDebug_ParseClassEquipmentList(AiDebug* self, Object_22* object, void* to,
                         }
                         substring = exe::NativeString_Substring(&string3, &local.field_6C, advance(strcspn, 1), 0x7fffffff);
                         characters3 = substring->characters.get();
-                        if (!characters3) characters3 = pointer<char>(0xF8A728);
+                        if (!characters3) characters3 = pointer<char>(game::exe::var::data::data_F8A728);
                         result = exe::function_BF8417(characters3);
                         sizedStoragePool_70 = local.sizedStoragePool_70.get();
                         local.field_4.address = addressOf(result);
@@ -864,7 +865,7 @@ void AiDebug_ParseClassEquipmentList(AiDebug* self, Object_22* object, void* to,
                 local.field_40.characters.address = addressOf(orCreateFromLuaIndex);
                 exe::NativeString_Resize(&local.field_40, 1, 1);
                 characters2 = local.field_40.characters.get();
-                if (characters2 != orCreateFromLuaIndex) std::memcpy(characters2, pointer<void>(0xCE4390u), u32(local.field_40.length + 1));
+                if (characters2 != orCreateFromLuaIndex) std::memcpy(characters2, pointer<void>(game::exe::var::rdata::rdata_CE4390), u32(local.field_40.length + 1));
                 local.field_20.length = addressOf(orCreateFromLuaIndex);
                 local.field_20.characters.address = addressOf(orCreateFromLuaIndex);
                 exe::NativeString_Resize(&local.field_20, 29, 1);
@@ -965,7 +966,7 @@ void AiDebug_ParseClassList(AiDebug* self, Object_25* object, Object_26* object2
         do {
             characters = local.field_8.characters.get();
             if (characters && length2) {
-                strcspn = exe::strcspn(characters, 0xce4bfc);
+                strcspn = exe::strcspn(characters, s32(game::exe::var::rdata::rdata_CE4BFC));
                 if (strcspn != length2) {
                     if (strcspn == pointer<Ai>(0xFFFFFFFF)) {
                         substring = &local.field_8;
@@ -993,7 +994,7 @@ void AiDebug_ParseClassList(AiDebug* self, Object_25* object, Object_26* object2
         }
         do {
             if (s32(addressOf(strcspn)) <= 0) {
-                local.field_18.construct(pointer<char>(0xCE3A0Cu));
+                local.field_18.construct(pointer<char>(game::exe::var::strings::empty));
                 characters2 = local.field_18.characters.get();
                 value = u8(value | 4);
                 substring2 = &local.field_18;
@@ -1054,12 +1055,12 @@ void AiDebug_ParseClassList(AiDebug* self, Object_25* object, Object_26* object2
             }
         }
         auto* characters4 = local.field_10.characters.get();
-        if (!characters4) characters4 = pointer<char>(0xF8A728);
+        if (!characters4) characters4 = pointer<char>(game::exe::var::data::data_F8A728);
         auto* result = exe::function_BF8417(characters4);
         local.vehicleClass_0.address = addressOf(result);
         auto* orCreateFromLuaIndex = exe::VehicleClass_GetOrCreateFromLuaIndex(result);
         if (!orCreateFromLuaIndex) {
-            local.field_28.construct(pointer<char>(0xCE4390u));
+            local.field_28.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
             local.field_20.construct(pointer<char>(kText_invalid_vehicle_class_index));
             auto* characters5 = local.field_20.characters.get();
             auto* concat = exe::NativeString_Concat(exe::NativeString_ConcatInt(&local.field_20, &local.field_48, result), &local.field_40, &local.field_28);
@@ -1193,7 +1194,7 @@ void AiDebug_WriteVsTable(AiDebug* self) {
     struct { String part; u8 rest[4]; } string2_{};
     String& string2 = string2_.part;
     at<s32>(&string2, 8) = addressOf(fopen);
-    if (!sizedStoragePool_4) sizedStoragePool_4 = pointer<char>(0xF8A728);
+    if (!sizedStoragePool_4) sizedStoragePool_4 = pointer<char>(game::exe::var::data::data_F8A728);
     exe::function_BFB08B(sizedStoragePool_4, value_0, 1, fopen);
     exe::function_BFB08B(kText_x____, 2, 1, fopen);
     struct { Object_22 part; u8 rest[304]; } local_{};
@@ -1209,9 +1210,9 @@ void AiDebug_WriteVsTable(AiDebug* self) {
     string6.characters.address = 0;
     exe::AiDebug_ParseClassEquipmentList(self, &local, &local.field_10, &string6);
     auto* characters = string6.characters.get();
-    if (!characters) characters = pointer<char>(0xF8A728);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_F8A728);
     exe::function_BFB08B(characters, string6.length, 1, fopen);
-    exe::function_BFB08B(0xce4390, 1, 1, fopen);
+    exe::function_BFB08B(s32(game::exe::var::rdata::rdata_CE4390), 1, 1, fopen);
     string2.length = 0;
     string2.characters.address = 0;
     struct { String part; u8 rest[4]; } string_{};
@@ -1264,7 +1265,7 @@ void AiDebug_WriteVsTable(AiDebug* self) {
             auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
             exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters3, advance(length3, 1), 1);
         }
-        string3.construct(pointer<char>(0xCE4390u));
+        string3.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
         string.construct(pointer<char>(kText_x______));
         auto* describeClass = exe::AiDebug_DescribeClass(&local.field_20, exe::VehicleClass_GetOrCreate(child_42, 1, child_142), child_142, child_142);
         string4.length = 0;
@@ -1284,7 +1285,7 @@ void AiDebug_WriteVsTable(AiDebug* self) {
         string.destroy();
         string3.destroy();
         auto* sizedStoragePool_42 = aiDebug.sizedStoragePool_4.get();
-        if (!sizedStoragePool_42) sizedStoragePool_42 = pointer<char>(0xF8A728);
+        if (!sizedStoragePool_42) sizedStoragePool_42 = pointer<char>(game::exe::var::data::data_F8A728);
         exe::function_BFB08B(sizedStoragePool_42, aiDebug.field_0, 1, at<s32>(&string2, 8));
         as<String>(&aiDebug)->destroy();
         ++at<s32>(&string, 8);
@@ -1296,7 +1297,7 @@ void AiDebug_WriteVsTable(AiDebug* self) {
     exe::NativeString_Resize(&aiDebug, 1, 1);
     auto* sizedStoragePool_43 = aiDebug.sizedStoragePool_4.get();
     const s32 value_02 = aiDebug.field_0;
-    if (sizedStoragePool_43) std::memcpy(sizedStoragePool_43, pointer<void>(0xCE4390u), u32(value_02 + 1));
+    if (sizedStoragePool_43) std::memcpy(sizedStoragePool_43, pointer<void>(game::exe::var::rdata::rdata_CE4390), u32(value_02 + 1));
     if (value_02 != 0) {
         Ai* length6 = pointer<Ai>(string2.length);
         exe::NativeString_Resize(&string2, advance(length6, value_02), 1);
@@ -1308,7 +1309,7 @@ void AiDebug_WriteVsTable(AiDebug* self) {
         exe::SizedStoragePool_ReturnBlock(singleton4, singleton4, sizedStoragePool_43, value_02 + 1, 1);
     }
     auto* characters5 = string2.characters.get();
-    if (!characters5) characters5 = pointer<char>(0xF8A728);
+    if (!characters5) characters5 = pointer<char>(game::exe::var::data::data_F8A728);
     exe::function_BFB08B(characters5, string2.length, 1, fopen);
     string4.length = 0;
     Ai* length7 = nullptr;
@@ -1388,7 +1389,7 @@ void AiDebug_WriteVsTable(AiDebug* self) {
         exe::NativeString_Resize(&aiDebug2, 1, 1);
         auto* sizedStoragePool_46 = aiDebug2.sizedStoragePool_4.get();
         const s32 value_05 = aiDebug2.field_0;
-        if (sizedStoragePool_46) std::memcpy(sizedStoragePool_46, pointer<void>(0xCE4390u), u32(value_05 + 1));
+        if (sizedStoragePool_46) std::memcpy(sizedStoragePool_46, pointer<void>(game::exe::var::rdata::rdata_CE4390), u32(value_05 + 1));
         char* characters6{};
         if (value_05 == 0) {
             characters6 = string.characters.get();
@@ -1403,7 +1404,7 @@ void AiDebug_WriteVsTable(AiDebug* self) {
             auto* singleton7 = exe::SizedStoragePool_GetSingleton(0);
             exe::SizedStoragePool_ReturnBlock(singleton7, singleton7, sizedStoragePool_46, value_05 + 1, 1);
         }
-        auto* p = characters6 ? characters6 : pointer<char>(0xF8A728);
+        auto* p = characters6 ? characters6 : pointer<char>(game::exe::var::data::data_F8A728);
         Ai* length12 = pointer<Ai>(string.length);
         exe::function_BFB08B(p, length12, 1, at<s32>(&string2, 8));
         if (characters6) {
@@ -1442,32 +1443,44 @@ s32 AiCommand_NonControl_GetType() {
 }
 
 x32::Rep rows[] = {
-    {0xA03B20, "lanec_ai", "function_A03B20", GAME_MEMBER(function_A03B20)},
-    {0xA03D60, "lanec_ai", "function_A03D60", GAME_MEMBER(function_A03D60)},
-    {0xA03DA0, "lanec_ai", "function_A03DA0", GAME_MEMBER(function_A03DA0)},
-    {0xA03FB0, "lanec_ai", "function_A03FB0", GAME_REGISTERS(function_A03FB0)},
-    {0xA04000, "lanec_ai", "function_A04000", GAME_REGISTERS(function_A04000)},
-    {0xA04050, "lanec_ai", "AiDebug_DescribeClass", GAME_REGISTERS(AiDebug_DescribeClass)},
-    {0xA04A10, "lanec_ai", "function_A04A10", GAME_REGISTERS(function_A04A10)},
-    {0xA04B40, "lanec_ai", "function_A04B40", GAME_REGISTERS(function_A04B40)},
-    {0xA05560, "lanec_ai", "STL_Vector120_AllocateStorage_A05560", GAME_MEMBER(STL_Vector120_AllocateStorage_A05560)},
-    {0xA055B0, "lanec_ai", "STL_Vector120_AllocateStorage_A055B0", GAME_MEMBER(STL_Vector120_AllocateStorage_A055B0)},
-    {0xA05798, "lanec_ai", "sub_A05798", enter_A05798},
-    {0xA057A4, "lanec_ai", "sub_A057A4", enter_A057A4},
-    {0xA05C40, "lanec_ai", "function_A05C40", GAME_MEMBER(function_A05C40)},
-    {0xA05F10, "lanec_ai", "function_A05F10", GAME_MEMBER(function_A05F10)},
-    {0xA06680, "lanec_ai", "function_A06680", GAME_MEMBER(function_A06680)},
-    {0xA06740, "lanec_ai", "function_A06740", GAME_MEMBER(function_A06740)},
-    {0xA06840, "lanec_ai", "AiDebug_ParseClassEquipmentList", GAME_REGISTERS(AiDebug_ParseClassEquipmentList)},
-    {0xA072D0, "lanec_ai", "AiDebug_ParseClassList", GAME_REGISTERS(AiDebug_ParseClassList)},
-    {0xA07AB0, "lanec_ai", "function_A07AB0", GAME_MEMBER(function_A07AB0)},
-    {0xA07B60, "lanec_ai", "function_A07B60", GAME_MEMBER(function_A07B60)},
-    {0xA07FB0, "lanec_ai", "AiGroup_MinSpeed", GAME_MEMBER(AiGroup_MinSpeed)},
-    {0xA09810, "lanec_ai", "AiDebug_WriteVsTable", GAME_MEMBER(AiDebug_WriteVsTable)},
-    {0xA0FC80, "lanec_ai", "function_A0FC80", GAME_STDCALL(function_A0FC80)},
-    {0xA0FC90, "lanec_ai", "AiCommand_NotifyEntityCommand_NoOp", GAME_STDCALL(AiCommand_NotifyEntityCommand_NoOp)},
-    {0xA0FCE0, "lanec_ai", "AiCommand_NonControl_GetType", GAME_STDCALL(AiCommand_NonControl_GetType)},
+    {EXE_ROW(fn::ai::function_A03B20), "lanec_ai", "function_A03B20", GAME_MEMBER(function_A03B20)},
+    {EXE_ROW(fn::AI::fn_A03D60), "lanec_ai", "function_A03D60", GAME_MEMBER(function_A03D60)},
+    {EXE_ROW(fn::AI::fn_A03DA0), "lanec_ai", "function_A03DA0", GAME_MEMBER(function_A03DA0)},
+    {EXE_ROW(fn::AI::fn_A03FB0), "lanec_ai", "function_A03FB0", GAME_REGISTERS(function_A03FB0)},
+    {EXE_ROW(fn::AI::fn_A04000), "lanec_ai", "function_A04000", GAME_REGISTERS(function_A04000)},
+    {EXE_ROW(fn::other::BSP_AiDebug_DescribeClass), "lanec_ai", "AiDebug_DescribeClass", GAME_REGISTERS(AiDebug_DescribeClass)},
+    {EXE_ROW(fn::AI::fn_A04A10), "lanec_ai", "function_A04A10", GAME_REGISTERS(function_A04A10)},
+    {EXE_ROW(fn::AI::fn_A04B40), "lanec_ai", "function_A04B40", GAME_REGISTERS(function_A04B40)},
+    {EXE_ROW(fn::ai::STL_Vector120_AllocateStorage_A05560), "lanec_ai", "STL_Vector120_AllocateStorage_A05560", GAME_MEMBER(STL_Vector120_AllocateStorage_A05560)},
+    {EXE_ROW(fn::ai::STL_Vector120_AllocateStorage_A055B0), "lanec_ai", "STL_Vector120_AllocateStorage_A055B0", GAME_MEMBER(STL_Vector120_AllocateStorage_A055B0)},
+    {s32(game::exe::fn::shared::fn_A05798), "lanec_ai", "sub_A05798", enter_A05798},
+    {s32(game::exe::fn::shared::fn_A057A4), "lanec_ai", "sub_A057A4", enter_A057A4},
+    {EXE_ROW(fn::AI::fn_A05C40), "lanec_ai", "function_A05C40", GAME_MEMBER(function_A05C40)},
+    {EXE_ROW(fn::AI::fn_A05F10), "lanec_ai", "function_A05F10", GAME_MEMBER(function_A05F10)},
+    {EXE_ROW(fn::AI::fn_A06680), "lanec_ai", "function_A06680", GAME_MEMBER(function_A06680)},
+    {EXE_ROW(fn::AI::fn_A06740), "lanec_ai", "function_A06740", GAME_MEMBER(function_A06740)},
+    {EXE_ROW(fn::other::BSP_AiDebug_ParseClassEquipmentList), "lanec_ai", "AiDebug_ParseClassEquipmentList", GAME_REGISTERS(AiDebug_ParseClassEquipmentList)},
+    {EXE_ROW(fn::other::BSP_AiDebug_ParseClassList), "lanec_ai", "AiDebug_ParseClassList", GAME_REGISTERS(AiDebug_ParseClassList)},
+    {EXE_ROW(fn::AI::fn_A07AB0), "lanec_ai", "function_A07AB0", GAME_MEMBER(function_A07AB0)},
+    {EXE_ROW(fn::AI::fn_A07B60), "lanec_ai", "function_A07B60", GAME_MEMBER(function_A07B60)},
+    {EXE_ROW(fn::ai::AiGroup_MinSpeed), "lanec_ai", "AiGroup_MinSpeed", GAME_MEMBER(AiGroup_MinSpeed)},
+    {EXE_ROW(fn::ai::AiDebug_WriteVsTable), "lanec_ai", "AiDebug_WriteVsTable", GAME_MEMBER(AiDebug_WriteVsTable)},
+    {EXE_ROW(fn::ai::function_A0FC80), "lanec_ai", "function_A0FC80", GAME_STDCALL(function_A0FC80)},
+    {EXE_ROW(fn::ai::AiCommand_NotifyEntityCommand_NoOp), "lanec_ai", "AiCommand_NotifyEntityCommand_NoOp", GAME_STDCALL(AiCommand_NotifyEntityCommand_NoOp)},
+    {EXE_ROW(fn::ai::AiCommand_NonControl_GetType), "lanec_ai", "AiCommand_NonControl_GetType", GAME_STDCALL(AiCommand_NonControl_GetType)},
 };
+extern "C" const x32::Fn k3a_00A03D60 = GAME_MEMBER(function_A03D60); extern "C" void k3_00A03D60(x32::Cpu& c) { k3a_00A03D60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A03DA0 = GAME_MEMBER(function_A03DA0); extern "C" void k3_00A03DA0(x32::Cpu& c) { k3a_00A03DA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A03FB0 = GAME_REGISTERS(function_A03FB0); extern "C" void k3_00A03FB0(x32::Cpu& c) { k3a_00A03FB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A04000 = GAME_REGISTERS(function_A04000); extern "C" void k3_00A04000(x32::Cpu& c) { k3a_00A04000(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A04A10 = GAME_REGISTERS(function_A04A10); extern "C" void k3_00A04A10(x32::Cpu& c) { k3a_00A04A10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A04B40 = GAME_REGISTERS(function_A04B40); extern "C" void k3_00A04B40(x32::Cpu& c) { k3a_00A04B40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A05C40 = GAME_MEMBER(function_A05C40); extern "C" void k3_00A05C40(x32::Cpu& c) { k3a_00A05C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A05F10 = GAME_MEMBER(function_A05F10); extern "C" void k3_00A05F10(x32::Cpu& c) { k3a_00A05F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A06680 = GAME_MEMBER(function_A06680); extern "C" void k3_00A06680(x32::Cpu& c) { k3a_00A06680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A06740 = GAME_MEMBER(function_A06740); extern "C" void k3_00A06740(x32::Cpu& c) { k3a_00A06740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A07AB0 = GAME_MEMBER(function_A07AB0); extern "C" void k3_00A07AB0(x32::Cpu& c) { k3a_00A07AB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A07B60 = GAME_MEMBER(function_A07B60); extern "C" void k3_00A07B60(x32::Cpu& c) { k3a_00A07B60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

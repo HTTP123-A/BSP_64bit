@@ -82,7 +82,7 @@ Observer* UnitGroup_SelectSuccessor(UnitGroup* self, Observer* observer) {
             auto* object = as<Object_7>(&self->field_18.field_10.field_10);
             const s32 value = -56 - s32(addressOf(self));
             s32 value2 = -1;
-            void* p = pointer<void>(0xFFFFFFCC);
+            void* p = pointer<void>(u32(-52));
             s32 value3 = 0;
             bool leave = false;
             Observer* observer2{};
@@ -323,18 +323,18 @@ void UnitGroup_RemoveEntity(UnitGroup* self, Object_8* entity) {
 }
 
 x32::Rep rows[] = {
-    {0x70D100, "auto_ai", "UnitGroup_PublishMemberSpeed", GAME_MEMBER(UnitGroup_PublishMemberSpeed)},
-    {0x70D140, "auto_ai", "UnitGroup_ReduceMemberSpeeds", GAME_MEMBER(UnitGroup_ReduceMemberSpeeds)},
-    {0x70D260, "auto_ai", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x70D7B0, "auto_ai", "UnitGroup_InitWithLeader", GAME_MEMBER(UnitGroup_InitWithLeader)},
-    {0x70D8D0, "auto_ai", "UnitGroup_SelectSuccessor", GAME_MEMBER(UnitGroup_SelectSuccessor)},
-    {0x70D980, "auto_ai", "UnitGroup_CopyRawMemberVector", GAME_MEMBER(UnitGroup_CopyRawMemberVector)},
-    {0x70DA00, "auto_ai", "UnitGroup_RefreshSpeedCeiling", GAME_MEMBER(UnitGroup_RefreshSpeedCeiling)},
-    {0x70DAB0, "auto_ai", "UnitGroup_Construct", GAME_MEMBER(UnitGroup_Construct)},
-    {0x70DB20, "auto_ai", "UnitGroup_CreateForLeader", GAME_MEMBER(UnitGroup_CreateForLeader)},
-    {0x70E3C0, "auto_ai", "UnitGroup_GetMaxFollowerTurnRadius", GAME_MEMBER(UnitGroup_GetMaxFollowerTurnRadius)},
-    {0x70E4C0, "auto_ai", "UnitGroup_DetachMember", GAME_MEMBER(UnitGroup_DetachMember)},
-    {0x70ECA0, "auto_ai", "UnitGroup_RemoveEntity", GAME_MEMBER(UnitGroup_RemoveEntity)},
+    {EXE_ROW(fn::unitGroup::publishMemberSpeed), "auto_ai", "UnitGroup_PublishMemberSpeed", GAME_MEMBER(UnitGroup_PublishMemberSpeed)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_ReduceMemberSpeeds), "auto_ai", "UnitGroup_ReduceMemberSpeeds", GAME_MEMBER(UnitGroup_ReduceMemberSpeeds)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor), "auto_ai", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::app::BSP_UnitGroup_InitWithLeader), "auto_ai", "UnitGroup_InitWithLeader", GAME_MEMBER(UnitGroup_InitWithLeader)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_SelectSuccessor), "auto_ai", "UnitGroup_SelectSuccessor", GAME_MEMBER(UnitGroup_SelectSuccessor)},
+    {EXE_ROW(fn::ai::UnitGroup_CopyRawMemberVector), "auto_ai", "UnitGroup_CopyRawMemberVector", GAME_MEMBER(UnitGroup_CopyRawMemberVector)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_RefreshSpeedCeiling), "auto_ai", "UnitGroup_RefreshSpeedCeiling", GAME_MEMBER(UnitGroup_RefreshSpeedCeiling)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_Construct), "auto_ai", "UnitGroup_Construct", GAME_MEMBER(UnitGroup_Construct)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_CreateForLeader), "auto_ai", "UnitGroup_CreateForLeader", GAME_MEMBER(UnitGroup_CreateForLeader)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_GetMaxFollowerTurnRadius), "auto_ai", "UnitGroup_GetMaxFollowerTurnRadius", GAME_MEMBER(UnitGroup_GetMaxFollowerTurnRadius)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_DetachMember), "auto_ai", "UnitGroup_DetachMember", GAME_MEMBER(UnitGroup_DetachMember)},
+    {EXE_ROW(fn::ai::UnitGroup_RemoveEntity), "auto_ai", "UnitGroup_RemoveEntity", GAME_MEMBER(UnitGroup_RemoveEntity)},
 };
 extern "C" const x32::Fn k3a_0070D7B0 = GAME_MEMBER(UnitGroup_InitWithLeader); extern "C" void k3_0070D7B0(x32::Cpu& c) { k3a_0070D7B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0070DA00 = GAME_MEMBER(UnitGroup_RefreshSpeedCeiling); extern "C" void k3_0070DA00(x32::Cpu& c) { k3a_0070DA00(c); }   // K3 direct target

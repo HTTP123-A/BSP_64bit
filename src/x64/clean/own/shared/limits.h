@@ -71,6 +71,11 @@ inline constexpr int32_t kMostWeaponGroups = weapon_groups::kMaxWeaponGroups;
 inline constexpr int32_t kShotKindsOfGame = 20;
 inline constexpr int32_t kShotKindCount = 21;
 
+// ---- Missile shots in flight (weapons/missiles/missile_flight.cpp: each one's guidance state; M3 lists them for the air defence and the map)
+// kMissilesInFlight: free choice. Full = the newest launch is not guided (it flies straight on its motor) and "MSL shots full" is logged once.
+//   Lua's missiles of today were planes, of which a battle has a few dozen at most; 128 leaves room for big salvos. 128 x ~300 bytes.
+inline constexpr int32_t kMissilesInFlight = 128;
+
 // ---- the hit test of one fixed step of a shot (weapons/game_calls.h FlightLines, weapons/hit_test.h)
 // kFlightLinesPerTest: a step is tested as up to this many straight pieces (also shots/impact.cpp Segments) (FlightLines: 8 x 24 bytes + count = 0xC4). Fixed by that layout:
 //   the game's hit::widen 0x428420, hit::meetsObject 0x98B370 and the sea tests 0x84B380 / 0x84B4B0 read it (static_assert there).

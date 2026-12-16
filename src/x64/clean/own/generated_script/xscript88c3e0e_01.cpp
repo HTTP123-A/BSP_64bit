@@ -12,7 +12,7 @@ s32 LuaBinding_Assert(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_Assert_failed));
     string.destroy();
     if (!(g_F87934 & 1)) {
-        global<u32>(0xF87934) |= 1;
+        global<u32>(game::exe::var::data::data_F87934) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87930 = 0;
@@ -93,7 +93,7 @@ s32 LuaBinding_SETLOG(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SETLOG_failed));
     string.destroy();
     if (!(g_F8793C & 1)) {
-        global<u32>(0xF8793C) |= 1;
+        global<u32>(game::exe::var::data::data_F8793C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87938 = 0;
@@ -121,7 +121,7 @@ s32 LuaBinding_SupportManagerEnable(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SupportManagerEnable_failed));
     string.destroy();
     if (!(g_F8795C & 1)) {
-        global<u32>(0xF8795C) |= 1;
+        global<u32>(game::exe::var::data::data_F8795C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87958 = 0;
@@ -163,7 +163,7 @@ s32 LuaBinding_AddWatch(LuaBinding* self) {
     string2.construct(pointer<char>(kText_luaMW_AddWatch_failed));
     string2.destroy();
     if (!(g_F8797C & 1)) {
-        global<u32>(0xF8797C) |= 1;
+        global<u32>(game::exe::var::data::data_F8797C) |= 1;
         exe::NativeString_Assign(&string2, kText_luakod);
         auto* characters = string2.characters.get();
         g_F87978 = 0;
@@ -199,7 +199,7 @@ s32 LuaBinding_LogToConsole(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_LogToConsole_failed));
     string.destroy();
     if (!(g_F8798C & 1)) {
-        global<u32>(0xF8798C) |= 1;
+        global<u32>(game::exe::var::data::data_F8798C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87988 = 0;
@@ -228,7 +228,7 @@ s32 LuaBinding_RemoveWatch(LuaBinding* self) {
     string2.construct(pointer<char>(kText_luaMW_RemoveWatch_failed));
     string2.destroy();
     if (!(g_F87994 & 1)) {
-        global<u32>(0xF87994) |= 1;
+        global<u32>(game::exe::var::data::data_F87994) |= 1;
         exe::NativeString_Assign(&string2, kText_luakod);
         auto* characters = string2.characters.get();
         g_F87990 = 0;
@@ -256,12 +256,12 @@ s32 LuaBinding_RemoveWatch(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x88C3E0, "auto_script", "LuaBinding_Assert", GAME_MEMBER(LuaBinding_Assert)},
-    {0x88C620, "auto_script", "LuaBinding_SETLOG", GAME_MEMBER(LuaBinding_SETLOG)},
-    {0x88CBB0, "auto_script", "LuaBinding_SupportManagerEnable", GAME_MEMBER(LuaBinding_SupportManagerEnable)},
-    {0x88D130, "auto_script", "LuaBinding_AddWatch", GAME_MEMBER(LuaBinding_AddWatch)},
-    {0x88D420, "auto_script", "LuaBinding_LogToConsole", GAME_MEMBER(LuaBinding_LogToConsole)},
-    {0x88D560, "auto_script", "LuaBinding_RemoveWatch", GAME_MEMBER(LuaBinding_RemoveWatch)},
+    {EXE_ROW(fn::script::LuaBinding_Assert), "auto_script", "LuaBinding_Assert", GAME_MEMBER(LuaBinding_Assert)},
+    {EXE_ROW(fn::script::LuaBinding_SETLOG), "auto_script", "LuaBinding_SETLOG", GAME_MEMBER(LuaBinding_SETLOG)},
+    {EXE_ROW(fn::script::LuaBinding_SupportManagerEnable), "auto_script", "LuaBinding_SupportManagerEnable", GAME_MEMBER(LuaBinding_SupportManagerEnable)},
+    {EXE_ROW(fn::script::LuaBinding_AddWatch), "auto_script", "LuaBinding_AddWatch", GAME_MEMBER(LuaBinding_AddWatch)},
+    {EXE_ROW(fn::script::LuaBinding_LogToConsole), "auto_script", "LuaBinding_LogToConsole", GAME_MEMBER(LuaBinding_LogToConsole)},
+    {EXE_ROW(fn::script::LuaBinding_RemoveWatch), "auto_script", "LuaBinding_RemoveWatch", GAME_MEMBER(LuaBinding_RemoveWatch)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -94,17 +94,17 @@ s32 function_96EBB0(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 x32::Rep rows[] = {
-    {0x959C00, "auto_mixed", "function_959C00", GAME_MEMBER(function_959C00)},
-    {0x959C10, "auto_mixed", "function_959C10", GAME_MEMBER(function_959C10)},
-    {0x95B920, "auto_mixed", "function_95B920", GAME_MEMBER(function_95B920)},
-    {0x960020, "auto_mixed", "function_960020", GAME_STDCALL(function_960020)},
-    {0x9600E0, "auto_mixed", "vehicle_class_destruct_9600E0", GAME_MEMBER(vehicle_class_destruct_9600E0)},
-    {0x9601C0, "auto_mixed", "vehicle_class_destruct_9601C0", GAME_MEMBER(vehicle_class_destruct_9601C0)},
-    {0x963D70, "auto_mixed", "function_963D70", GAME_STDCALL(function_963D70)},
-    {0x963F00, "auto_mixed", "function_963F00", GAME_STDCALL(function_963F00)},
-    {0x968440, "auto_mixed", "EventRangeFilter_Matches", GAME_MEMBER(EventRangeFilter_Matches)},
-    {0x96CD90, "auto_mixed", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
-    {0x96EBB0, "auto_mixed", "function_96EBB0", GAME_STDCALL(function_96EBB0)},
+    {EXE_ROW(fn::mixed::function_959C00), "auto_mixed", "function_959C00", GAME_MEMBER(function_959C00)},
+    {EXE_ROW(fn::mixed::function_959C10), "auto_mixed", "function_959C10", GAME_MEMBER(function_959C10)},
+    {EXE_ROW(fn::shared::fn_95B920), "auto_mixed", "function_95B920", GAME_MEMBER(function_95B920)},
+    {EXE_ROW(fn::mixed::function_960020), "auto_mixed", "function_960020", GAME_STDCALL(function_960020)},
+    {EXE_ROW(fn::mixed::vehicle_class_destruct_9600E0), "auto_mixed", "vehicle_class_destruct_9600E0", GAME_MEMBER(vehicle_class_destruct_9600E0)},
+    {EXE_ROW(fn::mixed::vehicle_class_destruct_9601C0), "auto_mixed", "vehicle_class_destruct_9601C0", GAME_MEMBER(vehicle_class_destruct_9601C0)},
+    {EXE_ROW(fn::mixed::function_963D70), "auto_mixed", "function_963D70", GAME_STDCALL(function_963D70)},
+    {EXE_ROW(fn::mixed::function_963F00), "auto_mixed", "function_963F00", GAME_STDCALL(function_963F00)},
+    {EXE_ROW(fn::mixed::EventRangeFilter_Matches), "auto_mixed", "EventRangeFilter_Matches", GAME_MEMBER(EventRangeFilter_Matches)},
+    {EXE_ROW(fn::mixed::NativeString_ReleaseStorage), "auto_mixed", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
+    {EXE_ROW(fn::mixed::function_96EBB0), "auto_mixed", "function_96EBB0", GAME_STDCALL(function_96EBB0)},
 };
 const bool installed = install(rows);
 }  // namespace

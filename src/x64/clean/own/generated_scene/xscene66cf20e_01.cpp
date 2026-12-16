@@ -348,7 +348,7 @@ void function_695940() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -415,18 +415,18 @@ void ObserverEndpoint_NotifySlot04(ObserverEndpoint* self) {
 }
 
 x32::Rep rows[] = {
-    {0x66CF20, "auto_scene", "function_66CF20", GAME_MEMBER(function_66CF20)},
-    {0x66D650, "auto_scene", "function_66D650", GAME_MEMBER(function_66D650)},
-    {0x66D820, "auto_scene", "function_66D820", GAME_MEMBER(function_66D820)},
-    {0x66E770, "auto_scene", "function_66E770", GAME_MEMBER(function_66E770)},
-    {0x684340, "auto_scene", "function_684340", GAME_CDECL(function_684340)},
-    {0x693CA0, "auto_scene", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x694200, "auto_scene", "ObserverLockOwner_Construct", GAME_MEMBER(ObserverLockOwner_Construct)},
-    {0x694760, "auto_scene", "function_694760", GAME_REGISTERS(function_694760)},
-    {0x694F60, "auto_scene", "ObserverEdgeArray_Erase", GAME_REGISTERS(ObserverEdgeArray_Erase)},
-    {0x695940, "auto_scene", "function_695940", GAME_STDCALL(function_695940)},
-    {0x696120, "auto_scene", "ObserverDispatch_Slot0C", GAME_MEMBER(ObserverDispatch_Slot0C)},
-    {0x696330, "auto_scene", "ObserverEndpoint_NotifySlot04", GAME_MEMBER(ObserverEndpoint_NotifySlot04)},
+    {EXE_ROW(fn::scene::fn_66CF20), "auto_scene", "function_66CF20", GAME_MEMBER(function_66CF20)},
+    {EXE_ROW(fn::scene::function_66D650), "auto_scene", "function_66D650", GAME_MEMBER(function_66D650)},
+    {EXE_ROW(fn::scene::fn_66D820), "auto_scene", "function_66D820", GAME_MEMBER(function_66D820)},
+    {EXE_ROW(fn::scene::fn_66E770), "auto_scene", "function_66E770", GAME_MEMBER(function_66E770)},
+    {EXE_ROW(fn::scene::fn_684340), "auto_scene", "function_684340", GAME_CDECL(function_684340)},
+    {EXE_ROW(fn::scene::CG_scalar_deleting_dtor), "auto_scene", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::scene::ObserverLockOwner_Construct), "auto_scene", "ObserverLockOwner_Construct", GAME_MEMBER(ObserverLockOwner_Construct)},
+    {EXE_ROW(fn::scene::function_694760), "auto_scene", "function_694760", GAME_REGISTERS(function_694760)},
+    {EXE_ROW(fn::other::BSP_ObserverEdgeArray_Erase), "auto_scene", "ObserverEdgeArray_Erase", GAME_REGISTERS(ObserverEdgeArray_Erase)},
+    {EXE_ROW(fn::scene::fn_695940), "auto_scene", "function_695940", GAME_STDCALL(function_695940)},
+    {EXE_ROW(fn::other::BSP_ObserverDispatch_Slot0C), "auto_scene", "ObserverDispatch_Slot0C", GAME_MEMBER(ObserverDispatch_Slot0C)},
+    {EXE_ROW(fn::observerEndpoint::notifySlot04), "auto_scene", "ObserverEndpoint_NotifySlot04", GAME_MEMBER(ObserverEndpoint_NotifySlot04)},
 };
 extern "C" const x32::Fn k3a_0066CF20 = GAME_MEMBER(function_66CF20); extern "C" void k3_0066CF20(x32::Cpu& c) { k3a_0066CF20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0066D820 = GAME_MEMBER(function_66D820); extern "C" void k3_0066D820(x32::Cpu& c) { k3a_0066D820(c); }   // K3 direct target

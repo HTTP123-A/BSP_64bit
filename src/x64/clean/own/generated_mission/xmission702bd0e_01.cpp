@@ -82,7 +82,7 @@ void function_703710() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -221,7 +221,7 @@ CommandTargetDescriptor* CommandTargetDescriptor_Build(CommandTargetDescriptor* 
     self->field_6 = u16(value_174);
     self->field_8 = commandTarget->isPlace;
     auto* p = &commandTarget->place;
-    if (commandTarget->isPlace == 0) p = pointer<Vec3>(0xF87574);
+    if (commandTarget->isPlace == 0) p = pointer<Vec3>(game::exe::var::nowhere);
     self->field_C = p->x;
     self->field_10 = p->y;
     self->field_14 = p->z;
@@ -242,18 +242,18 @@ void CommandTargetDescriptor_Write(CommandTargetDescriptor* self, BitCursor* out
 }
 
 x32::Rep rows[] = {
-    {0x702BD0, "auto_mission", "MessageRecord_AppendUnloadedTag", GAME_MEMBER(MessageRecord_AppendUnloadedTag)},
-    {0x703170, "auto_mission", "MessageTimedKey_CopyConstruct", GAME_MEMBER(MessageTimedKey_CopyConstruct)},
-    {0x703230, "auto_mission", "MessageTimedKey_Assign", GAME_MEMBER(MessageTimedKey_Assign)},
-    {0x703710, "auto_mission", "function_703710", GAME_STDCALL(function_703710)},
-    {0x7037B0, "auto_mission", "function_7037B0", GAME_CDECL(function_7037B0)},
-    {0x704190, "auto_mission", "MessageTimedKeys_Resize", GAME_MEMBER(MessageTimedKeys_Resize)},
-    {0x71C900, "auto_mission", "GameUnitSetCommandMessage_IsKind", GAME_STDCALL(GameUnitSetCommandMessage_IsKind)},
-    {0x71D480, "auto_mission", "CommandControllerBase_Destruct", GAME_MEMBER(CommandControllerBase_Destruct)},
-    {0x71F290, "auto_mission", "CommandControllerBase_Update", GAME_MEMBER(CommandControllerBase_Update)},
-    {0x721070, "auto_mission", "CommandTargetDescriptor_Init", GAME_MEMBER(CommandTargetDescriptor_Init)},
-    {0x721090, "auto_mission", "CommandTargetDescriptor_Build", GAME_MEMBER(CommandTargetDescriptor_Build)},
-    {0x721100, "auto_mission", "CommandTargetDescriptor_Write", GAME_MEMBER(CommandTargetDescriptor_Write)},
+    {EXE_ROW(fn::mission::MessageRecord_AppendUnloadedTag), "auto_mission", "MessageRecord_AppendUnloadedTag", GAME_MEMBER(MessageRecord_AppendUnloadedTag)},
+    {EXE_ROW(fn::other::BSP_MessageTimedKey_CopyConstruct), "auto_mission", "MessageTimedKey_CopyConstruct", GAME_MEMBER(MessageTimedKey_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_MessageTimedKey_Assign), "auto_mission", "MessageTimedKey_Assign", GAME_MEMBER(MessageTimedKey_Assign)},
+    {EXE_ROW(fn::mission::fn_703710), "auto_mission", "function_703710", GAME_STDCALL(function_703710)},
+    {EXE_ROW(fn::mission::fn_7037B0), "auto_mission", "function_7037B0", GAME_CDECL(function_7037B0)},
+    {EXE_ROW(fn::mission::MessageTimedKeys_Resize), "auto_mission", "MessageTimedKeys_Resize", GAME_MEMBER(MessageTimedKeys_Resize)},
+    {EXE_ROW(fn::mission::GameUnitSetCommandMessage_IsKind), "auto_mission", "GameUnitSetCommandMessage_IsKind", GAME_STDCALL(GameUnitSetCommandMessage_IsKind)},
+    {EXE_ROW(fn::director::destructBase), "auto_mission", "CommandControllerBase_Destruct", GAME_MEMBER(CommandControllerBase_Destruct)},
+    {EXE_ROW(fn::mission::CommandControllerBase_Update), "auto_mission", "CommandControllerBase_Update", GAME_MEMBER(CommandControllerBase_Update)},
+    {EXE_ROW(fn::ai::BSP_CommandTargetDescriptor_Init), "auto_mission", "CommandTargetDescriptor_Init", GAME_MEMBER(CommandTargetDescriptor_Init)},
+    {EXE_ROW(fn::ai::BSP_CommandTargetDescriptor_Build), "auto_mission", "CommandTargetDescriptor_Build", GAME_MEMBER(CommandTargetDescriptor_Build)},
+    {EXE_ROW(fn::ai::BSP_CommandTargetDescriptor_Write), "auto_mission", "CommandTargetDescriptor_Write", GAME_MEMBER(CommandTargetDescriptor_Write)},
 };
 extern "C" const x32::Fn k3a_00703170 = GAME_MEMBER(MessageTimedKey_CopyConstruct); extern "C" void k3_00703170(x32::Cpu& c) { k3a_00703170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00703230 = GAME_MEMBER(MessageTimedKey_Assign); extern "C" void k3_00703230(x32::Cpu& c) { k3a_00703230(c); }   // K3 direct target

@@ -19,10 +19,10 @@ void enter_758610(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x758150u, 0x758618u);  // MotherShip_Destruct
+    enter(c, entry - 4, game::exe::fn::ships::BSP_MotherShip_Destruct, game::exe::fn::shared::fn_758610 + 0x8);  // MotherShip_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at758628;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x758625u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_758610 + 0x15);  // _free_00bf6989
 at758628:
     eax = esi;
     esi = word4;
@@ -194,31 +194,31 @@ SessionMessage* function_75AE80(SessionMessage* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7581F0, "lanec_ships", "MotherShipClass_ReconCategory0", GAME_STDCALL(MotherShipClass_ReconCategory0)},
-    {0x758610, "lanec_ships", "sub_758610", enter_758610},
-    {0x758CD0, "lanec_ships", "CG_scalar_deleting_dtor_758CD0", GAME_MEMBER(CG_scalar_deleting_dtor_758CD0)},
-    {0x758FE0, "lanec_ships", "MotherShip_DetachFromWorldLists", GAME_MEMBER(MotherShip_DetachFromWorldLists)},
-    {0x759CD0, "lanec_ships", "SessionMessageBase_ScalarDelete", GAME_MEMBER(SessionMessageBase_ScalarDelete)},
-    {0x759E20, "lanec_ships", "function_759E20", GAME_MEMBER(function_759E20)},
-    {0x759EA0, "lanec_ships", "SessionMessage75_ScalarDelete", GAME_MEMBER(SessionMessage75_ScalarDelete)},
-    {0x759F20, "lanec_ships", "SessionMessage76_ScalarDelete", GAME_MEMBER(SessionMessage76_ScalarDelete)},
-    {0x75A010, "lanec_ships", "SessionMessage77_ScalarDelete", GAME_MEMBER(SessionMessage77_ScalarDelete)},
-    {0x75A090, "lanec_ships", "SessionMessage79_ScalarDelete", GAME_MEMBER(SessionMessage79_ScalarDelete)},
-    {0x75A100, "lanec_ships", "SessionMessage80_Destroy", GAME_MEMBER(SessionMessage80_Destroy)},
-    {0x75A1D0, "lanec_ships", "SessionMessage101_ScalarDelete", GAME_MEMBER(SessionMessage101_ScalarDelete)},
-    {0x75A270, "lanec_ships", "SessionMessage103_ScalarDelete", GAME_MEMBER(SessionMessage103_ScalarDelete)},
-    {0x75A500, "lanec_ships", "SessionMessageRoot_StoreVtable_75A500", GAME_MEMBER(SessionMessageRoot_StoreVtable_75A500)},
-    {0x75A530, "lanec_ships", "function_75A530", GAME_MEMBER(function_75A530)},
-    {0x75A5B0, "lanec_ships", "SessionMessageRoot_StoreVtable_75A5B0", GAME_MEMBER(SessionMessageRoot_StoreVtable_75A5B0)},
-    {0x75AA00, "lanec_ships", "function_75AA00", GAME_MEMBER(function_75AA00)},
-    {0x75AA20, "lanec_ships", "function_75AA20", GAME_MEMBER(function_75AA20)},
-    {0x75AA40, "lanec_ships", "function_75AA40", GAME_MEMBER(function_75AA40)},
-    {0x75AA60, "lanec_ships", "function_75AA60", GAME_MEMBER(function_75AA60)},
-    {0x75ACC0, "lanec_ships", "function_75ACC0", GAME_MEMBER(function_75ACC0)},
-    {0x75ACE0, "lanec_ships", "function_75ACE0", GAME_MEMBER(function_75ACE0)},
-    {0x75AD00, "lanec_ships", "function_75AD00", GAME_MEMBER(function_75AD00)},
-    {0x75ADC0, "lanec_ships", "CG_scalar_deleting_dtor_75ADC0", GAME_MEMBER(CG_scalar_deleting_dtor_75ADC0)},
-    {0x75AE80, "lanec_ships", "function_75AE80", GAME_MEMBER(function_75AE80)},
+    {EXE_ROW(fn::ships::MotherShipClass_ReconCategory0), "lanec_ships", "MotherShipClass_ReconCategory0", GAME_STDCALL(MotherShipClass_ReconCategory0)},
+    {s32(game::exe::fn::shared::fn_758610), "lanec_ships", "sub_758610", enter_758610},
+    {EXE_ROW(fn::ships::CG_scalar_deleting_dtor_758CD0), "lanec_ships", "CG_scalar_deleting_dtor_758CD0", GAME_MEMBER(CG_scalar_deleting_dtor_758CD0)},
+    {EXE_ROW(fn::ships::MotherShip_DetachFromWorldLists), "lanec_ships", "MotherShip_DetachFromWorldLists", GAME_MEMBER(MotherShip_DetachFromWorldLists)},
+    {EXE_ROW(fn::ships::SessionMessageBase_ScalarDelete), "lanec_ships", "SessionMessageBase_ScalarDelete", GAME_MEMBER(SessionMessageBase_ScalarDelete)},
+    {EXE_ROW(fn::ships::function_759E20), "lanec_ships", "function_759E20", GAME_MEMBER(function_759E20)},
+    {EXE_ROW(fn::ships::SessionMessage75_ScalarDelete), "lanec_ships", "SessionMessage75_ScalarDelete", GAME_MEMBER(SessionMessage75_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessage76_ScalarDelete), "lanec_ships", "SessionMessage76_ScalarDelete", GAME_MEMBER(SessionMessage76_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessage77_ScalarDelete), "lanec_ships", "SessionMessage77_ScalarDelete", GAME_MEMBER(SessionMessage77_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessage79_ScalarDelete), "lanec_ships", "SessionMessage79_ScalarDelete", GAME_MEMBER(SessionMessage79_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessage80_Destroy), "lanec_ships", "SessionMessage80_Destroy", GAME_MEMBER(SessionMessage80_Destroy)},
+    {EXE_ROW(fn::ships::SessionMessage101_ScalarDelete), "lanec_ships", "SessionMessage101_ScalarDelete", GAME_MEMBER(SessionMessage101_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessage103_ScalarDelete), "lanec_ships", "SessionMessage103_ScalarDelete", GAME_MEMBER(SessionMessage103_ScalarDelete)},
+    {EXE_ROW(fn::ships::SessionMessageRoot_StoreVtable_75A500), "lanec_ships", "SessionMessageRoot_StoreVtable_75A500", GAME_MEMBER(SessionMessageRoot_StoreVtable_75A500)},
+    {EXE_ROW(fn::ships::function_75A530), "lanec_ships", "function_75A530", GAME_MEMBER(function_75A530)},
+    {EXE_ROW(fn::network::BSP_SessionMessageRoot_StoreVtable_0075a5b0), "lanec_ships", "SessionMessageRoot_StoreVtable_75A5B0", GAME_MEMBER(SessionMessageRoot_StoreVtable_75A5B0)},
+    {EXE_ROW(fn::ships::function_75AA00), "lanec_ships", "function_75AA00", GAME_MEMBER(function_75AA00)},
+    {EXE_ROW(fn::ships::function_75AA20), "lanec_ships", "function_75AA20", GAME_MEMBER(function_75AA20)},
+    {EXE_ROW(fn::ships::function_75AA40), "lanec_ships", "function_75AA40", GAME_MEMBER(function_75AA40)},
+    {EXE_ROW(fn::ships::function_75AA60), "lanec_ships", "function_75AA60", GAME_MEMBER(function_75AA60)},
+    {EXE_ROW(fn::ships::function_75ACC0), "lanec_ships", "function_75ACC0", GAME_MEMBER(function_75ACC0)},
+    {EXE_ROW(fn::ships::function_75ACE0), "lanec_ships", "function_75ACE0", GAME_MEMBER(function_75ACE0)},
+    {EXE_ROW(fn::ships::function_75AD00), "lanec_ships", "function_75AD00", GAME_MEMBER(function_75AD00)},
+    {EXE_ROW(fn::ships::CG_scalar_deleting_dtor_75ADC0), "lanec_ships", "CG_scalar_deleting_dtor_75ADC0", GAME_MEMBER(CG_scalar_deleting_dtor_75ADC0)},
+    {EXE_ROW(fn::ships::function_75AE80), "lanec_ships", "function_75AE80", GAME_MEMBER(function_75AE80)},
 };
 const bool installed = install(rows);
 }  // namespace

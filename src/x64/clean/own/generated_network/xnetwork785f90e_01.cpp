@@ -238,7 +238,7 @@ void GamePeerRow_UpdateQuality(GamePeerRow* self) {
     auto* sessionTransport_20782 = object_102->sessionTransport_2078.get();
     if (!sessionTransport_20782) sessionTransport_20782 = object_102->sessionTransport_207C.get();
     const float interpolateClamped = exe::Math_InterpolateClamped(8.0f, 0, 16.0f, 1.0f, float(callVirtual<s32>(sessionTransport_20782, 4, {self->field_0})));
-    exe::SmoothedRemainderTriplet_Update(&self->field_4, exe::Math_InterpolateClamped(0x3e19999a, 0, 0x3f19999a, 1.0f, result), interpolateClamped);
+    exe::SmoothedRemainderTriplet_Update(&self->field_4, exe::Math_InterpolateClamped(s32(floatBits(0.15f)), 0, s32(floatBits(0.6f)), 1.0f, result), interpolateClamped);
 }
 
 // 7866B0
@@ -454,18 +454,18 @@ GamePeerRows* GamePeerRows_Construct(GamePeerRows* self) {
 }
 
 x32::Rep rows[] = {
-    {0x785F90, "auto_network", "GamePeerRows_EnableProbes", GAME_MEMBER(GamePeerRows_EnableProbes)},
-    {0x785FC0, "auto_network", "GamePeerRows_DisableProbes", GAME_MEMBER(GamePeerRows_DisableProbes)},
-    {0x786010, "auto_network", "GamePeerRows_GetRowQuality", GAME_MEMBER(GamePeerRows_GetRowQuality)},
-    {0x786030, "auto_network", "Session_AveragePeerQuality", GAME_MEMBER(Session_AveragePeerQuality)},
-    {0x786150, "auto_network", "GamePeerRow_SendConnTestProbes", GAME_MEMBER(GamePeerRow_SendConnTestProbes)},
-    {0x7862C0, "auto_network", "SmoothedRemainderTriplet_Update", GAME_MEMBER(SmoothedRemainderTriplet_Update)},
-    {0x786390, "auto_network", "SessionMessage_CONNSTATE_ConstructFromRows", GAME_MEMBER(SessionMessage_CONNSTATE_ConstructFromRows)},
-    {0x7864E0, "auto_network", "GamePeerRows_AddPeer", GAME_MEMBER(GamePeerRows_AddPeer)},
-    {0x7865D0, "auto_network", "GamePeerRow_UpdateQuality", GAME_MEMBER(GamePeerRow_UpdateQuality)},
-    {0x7866B0, "auto_network", "GamePeerRows_Update", GAME_MEMBER(GamePeerRows_Update)},
-    {0x7868C0, "auto_network", "GamePeerRows_Reset", GAME_MEMBER(GamePeerRows_Reset)},
-    {0x786A80, "auto_network", "GamePeerRows_Construct", GAME_MEMBER(GamePeerRows_Construct)},
+    {EXE_ROW(fn::network::BSP_GamePeerRows_EnableProbes), "auto_network", "GamePeerRows_EnableProbes", GAME_MEMBER(GamePeerRows_EnableProbes)},
+    {EXE_ROW(fn::network::BSP_GamePeerRows_DisableProbes), "auto_network", "GamePeerRows_DisableProbes", GAME_MEMBER(GamePeerRows_DisableProbes)},
+    {EXE_ROW(fn::network::BSP_GamePeerRows_GetRowQuality), "auto_network", "GamePeerRows_GetRowQuality", GAME_MEMBER(GamePeerRows_GetRowQuality)},
+    {EXE_ROW(fn::network::BSP_Session_AveragePeerQuality), "auto_network", "Session_AveragePeerQuality", GAME_MEMBER(Session_AveragePeerQuality)},
+    {EXE_ROW(fn::network::BSP_GamePeerRow_SendConnTestProbes), "auto_network", "GamePeerRow_SendConnTestProbes", GAME_MEMBER(GamePeerRow_SendConnTestProbes)},
+    {EXE_ROW(fn::other::BSP_SmoothedRemainderTriplet_Update), "auto_network", "SmoothedRemainderTriplet_Update", GAME_MEMBER(SmoothedRemainderTriplet_Update)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_CONNSTATE_ConstructFromRows), "auto_network", "SessionMessage_CONNSTATE_ConstructFromRows", GAME_MEMBER(SessionMessage_CONNSTATE_ConstructFromRows)},
+    {EXE_ROW(fn::network::BSP_GamePeerRows_AddPeer), "auto_network", "GamePeerRows_AddPeer", GAME_MEMBER(GamePeerRows_AddPeer)},
+    {EXE_ROW(fn::network::BSP_GamePeerRow_UpdateQuality), "auto_network", "GamePeerRow_UpdateQuality", GAME_MEMBER(GamePeerRow_UpdateQuality)},
+    {EXE_ROW(fn::network::BSP_GamePeerRows_Update), "auto_network", "GamePeerRows_Update", GAME_MEMBER(GamePeerRows_Update)},
+    {EXE_ROW(fn::network::BSP_GamePeerRows_Reset_007868C0), "auto_network", "GamePeerRows_Reset", GAME_MEMBER(GamePeerRows_Reset)},
+    {EXE_ROW(fn::network::BSP_GamePeerRows_Construct_00786A80), "auto_network", "GamePeerRows_Construct", GAME_MEMBER(GamePeerRows_Construct)},
 };
 extern "C" const x32::Fn k3a_00786150 = GAME_MEMBER(GamePeerRow_SendConnTestProbes); extern "C" void k3_00786150(x32::Cpu& c) { k3a_00786150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00786390 = GAME_MEMBER(SessionMessage_CONNSTATE_ConstructFromRows); extern "C" void k3_00786390(x32::Cpu& c) { k3a_00786390(c); }   // K3 direct target

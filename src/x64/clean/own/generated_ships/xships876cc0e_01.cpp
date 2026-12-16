@@ -43,8 +43,8 @@ DamageableSection* DamageableSection_Assign(DamageableSection* self, Object_3* s
 }
 
 x32::Rep rows[] = {
-    {0x876CC0, "auto_ships", "LIBINST_copy_words_backward", GAME_CDECL(LIBINST_copy_words_backward)},
-    {0x878790, "auto_ships", "DamageableSection_Assign", GAME_MEMBER(DamageableSection_Assign)},
+    {EXE_ROW(fn::ships::LIBINST_copy_words_backward), "auto_ships", "LIBINST_copy_words_backward", GAME_CDECL(LIBINST_copy_words_backward)},
+    {EXE_ROW(fn::other::BSP_DamageableSection_Assign), "auto_ships", "DamageableSection_Assign", GAME_MEMBER(DamageableSection_Assign)},
 };
 extern "C" const x32::Fn k3a_00878790 = GAME_MEMBER(DamageableSection_Assign); extern "C" void k3_00878790(x32::Cpu& c) { k3a_00878790(c); }   // K3 direct target
 const bool installed = install(rows);

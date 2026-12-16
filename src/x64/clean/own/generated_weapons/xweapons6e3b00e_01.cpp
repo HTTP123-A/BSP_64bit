@@ -13,7 +13,7 @@ void bomb_platform_reload_message_read(GunFireMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6E3B00, "auto_weapons", "bomb_platform_reload_message_read", GAME_MEMBER(bomb_platform_reload_message_read)},
+    {EXE_ROW(fn::weapons::bomb_platform_reload_message_read), "auto_weapons", "bomb_platform_reload_message_read", GAME_MEMBER(bomb_platform_reload_message_read)},
 };
 const bool installed = install(rows);
 }  // namespace

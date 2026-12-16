@@ -26,7 +26,7 @@ void enter_B45360(Cpu& c) {
     if (ecx == 0) goto atB4538F;
     push(c, 0);
     push(c, ebx);
-    enter(c, esp, 0xB44750u, 0xB45389u);  // MaterialPass_BindGeometryAndDraw
+    enter(c, esp, game::exe::fn::materialPass::bindGeometryAndDraw, game::exe::fn::render::BSP_MaterialEffect_DispatchEntry + 0x29);  // MaterialPass_BindGeometryAndDraw
     ebp = pop(c);
     ebx = pop(c);
     ecx = pop(c);
@@ -34,7 +34,7 @@ void enter_B45360(Cpu& c) {
 atB4538F:
     ecx = memory<u32>(ebp + 0xC4);
     if (memory<u8>(ecx + 0x16) == 0) goto atB453B2;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     if (!(x0.f[0] > memory<float>(ebx + 0x18))) goto atB453B2;
     if (eax == 6) goto atB454C1;
 atB453B2:
@@ -47,18 +47,18 @@ atB453B2:
     if (zero) goto atB453F0;
     if (eax != 0) goto atB453F0;
     eax = memory<u32>(ebx + 0x1C);
-    edi = memory<u32>(0xF8D394u);
+    edi = memory<u32>(game::exe::var::mission::renderer);
     esi = memory<u32>(edi);
     push(c, eax);
     push(c, edx);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x48);
     esi += 0xC8u;
-    enter(c, esp, eax, 0xB453E5u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_MaterialEffect_DispatchEntry + 0x85);
     edx = memory<u32>(esi);
     push(c, eax);
     ecx = edi;
-    enter(c, esp, edx, 0xB453ECu);
+    enter(c, esp, edx, game::exe::fn::render::BSP_MaterialEffect_DispatchEntry + 0x8C);
     edi = memory<u32>(esp + 0x18);
 atB453F0:
     if (edi == 0) goto atB45489;
@@ -72,19 +72,19 @@ atB45412:
     eax = memory<u32>(edi + 0x1C);
     esi = memory<u32>(eax);
     if (esi != eax) goto atB45420;
-    enter(c, esp, 0xBF6713u, 0xB45420u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::render::BSP_MaterialEffect_DispatchEntry + 0xC0);  // LIBCRT_unmatched_00bf6713
 atB45420:
     edi = memory<u32>(esi + 8);
     esi = memory<u32>(edi);
     esi += 0xCu;
-    enter(c, esp, 0xB7AAE0u, 0xB4542Du);  // Render_GetOverrideContextWord
+    enter(c, esp, game::exe::fn::render::BSP_Render_GetOverrideContextWord, game::exe::fn::render::BSP_MaterialEffect_DispatchEntry + 0xCD);  // Render_GetOverrideContextWord
     edx = memory<u32>(esi);
     push(c, eax);
     ecx = edi;
-    enter(c, esp, edx, 0xB45434u);
+    enter(c, esp, edx, game::exe::fn::render::BSP_MaterialEffect_DispatchEntry + 0xD4);
     if (u8(eax) == 0) goto atB4546D;
     eax = memory<u32>(ebx + 0x10);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     { const double left = x0.f[0], right = memory<float>(ebx + 0x18); carry = !(left >= right); zero = sameOrUnordered(left, right); }
     eax = memory<u32>(eax + 0x198);
     if (carry || zero) goto atB4545B;
@@ -97,7 +97,7 @@ atB45462:
     if (ecx == 0) goto atB4546D;
     push(c, edi);
     push(c, ebx);
-    enter(c, esp, 0xB44750u, 0xB4546Du);  // MaterialPass_BindGeometryAndDraw
+    enter(c, esp, game::exe::fn::materialPass::bindGeometryAndDraw, game::exe::fn::render::BSP_MaterialEffect_DispatchEntry + 0x10D);  // MaterialPass_BindGeometryAndDraw
 atB4546D:
     eax = memory<u32>(esp + 0x10);
     ecx = memory<u32>(esp + 0x18);
@@ -113,7 +113,7 @@ atB4546D:
     c.esp = esp + 8; return;
 atB45489:
     edx = memory<u32>(ebx + 0x10);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     { const double left = x0.f[0], right = memory<float>(ebx + 0x18); carry = !(left >= right); zero = sameOrUnordered(left, right); }
     eax = memory<u32>(edx + 0x198);
     if (carry || zero) goto atB454AC;
@@ -126,7 +126,7 @@ atB454B3:
     if (ecx == 0) goto atB454BF;
     push(c, 0);
     push(c, ebx);
-    enter(c, esp, 0xB44750u, 0xB454BFu);  // MaterialPass_BindGeometryAndDraw
+    enter(c, esp, game::exe::fn::materialPass::bindGeometryAndDraw, game::exe::fn::render::BSP_MaterialEffect_DispatchEntry + 0x15F);  // MaterialPass_BindGeometryAndDraw
 atB454BF:
     edi = pop(c);
     esi = pop(c);
@@ -138,7 +138,7 @@ atB454C1:
 }
 
 x32::Rep rows[] = {
-    {0xB45360, "auto_effects", "MaterialEffect_DispatchEntry", enter_B45360},
+    {s32(game::exe::fn::render::BSP_MaterialEffect_DispatchEntry), "auto_effects", "MaterialEffect_DispatchEntry", enter_B45360},
 };
 const bool installed = install(rows);
 }  // namespace

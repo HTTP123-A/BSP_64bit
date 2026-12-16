@@ -13,7 +13,7 @@ void enter_B61280(Cpu& c) {
     u32& esp = c.esp;
     bool zero = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCC1428u);
+    push(c, game::exe::fn::eh::BSP_PixelShader_CompileAndCollectInputUsage);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -22,10 +22,10 @@ void enter_B61280(Cpu& c) {
     push(c, ebp);
     push(c, esi);
     ebp = ecx;
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     push(c, edi);
     esi = edx;
-    enter(c, esp, 0xB1FEF0u, 0xB612ABu);  // D3D9Renderer_GetDevice
+    enter(c, esp, game::exe::fn::render::BSP_D3D9Renderer_GetDevice, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x2B);  // D3D9Renderer_GetDevice
     edi = 0;
     ebx = eax;
     eax = memory<u32>(ebp + 4);
@@ -33,9 +33,9 @@ void enter_B61280(Cpu& c) {
     memory<u32>(esp + 0x10) = edi;
     memory<u32>(esp + 0x1C) = edi;
     if (zero) goto atB612FA;
-    push(c, 0xD62B44u);  // "shore"
+    push(c, game::exe::var::text::shore);  // "shore"
     push(c, eax);
-    enter(c, esp, 0xBF9440u, 0xB612C9u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x49);  // _strstr
     esp += 8;
     if (eax == edi) goto atB612FA;
     eax -= memory<u32>(ebp + 4);
@@ -70,13 +70,13 @@ atB61303:
     push(c, 0x1400u);
 atB6131D:
     push(c, esi);
-    push(c, 0xD582A0u);  // "main"
+    push(c, game::exe::var::text::main);  // "main"
     push(c, 0);
     push(c, 0);
     eax -= edi;
     push(c, eax);
     push(c, edx);
-    enter(c, esp, 0xC2E00Au, 0xB61330u);
+    enter(c, esp, game::exe::fn::other::fn_C2E00A, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0xB0);
     ecx = memory<u32>(esp + 0x10);
     if (ecx == 0) goto atB61AF2;
     edx = memory<u32>(esp + 0x80);
@@ -86,11 +86,11 @@ atB6131D:
     push(c, ecx);
     ecx = memory<u32>(eax + 0xC);
     esi += 0x1A8u;
-    enter(c, esp, ecx, 0xB61354u);
+    enter(c, esp, ecx, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0xD4);
     edx = memory<u32>(esi);
     push(c, eax);
     push(c, ebx);
-    enter(c, esp, edx, 0xB6135Au);
+    enter(c, esp, edx, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0xDA);
     { const u32 left = memory<u32>(esp + 0x84), right = 0, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x20) = eax;
     if (zero) goto atB61AC6;
@@ -104,41 +104,41 @@ atB6131D:
     edx = memory<u32>(ecx + 0xC);
     push(c, 0);
     push(c, eax);
-    enter(c, esp, edx, 0xB6139Du);
+    enter(c, esp, edx, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x11D);
     push(c, eax);
-    enter(c, esp, 0xC2E004u, 0xB613A3u);
-    esi = memory<u32>(0x109CEECu);
+    enter(c, esp, game::exe::fn::other::fn_C2E004, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x123);
+    esi = memory<u32>(game::exe::var::mission::fileSystem);
     memory<u32>(esp + 0x20) = eax;
     eax = memory<u32>(esp + 0x84);
     if (memory<u32>(eax) == 0x1F4u) goto atB614A6;
-    push(c, 0xD62B3Cu);  // ".psa1"
+    push(c, game::exe::var::text::psa1);  // ".psa1"
     ecx = esp + 0x38;
-    enter(c, esp, 0x41E870u, 0xB613CEu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x14E);  // NativeString_Assign
     edi = eax;
-    push(c, 0xD62B00u);  // "shaderfx/debug/"
+    push(c, game::exe::var::text::shaderfx_debug);  // "shaderfx/debug/"
     ecx = esp + 0x18;
     memory<u32>(esp + 0x78) = 1;
-    enter(c, esp, 0x41E870u, 0xB613E6u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x166);  // NativeString_Assign
     push(c, ebp);
     ecx = esp + 0x28;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x7C) = u8(2);
-    enter(c, esp, 0x4261A0u, 0xB613F8u);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x178);  // NativeString_Concat
     push(c, edi);
     edx = esp + 0x30;
     setLow(ebx, 3);
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x7C) = u8(u8(ebx));
-    enter(c, esp, 0x4261A0u, 0xB6140Bu);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x18B);  // NativeString_Concat
     edx = memory<u32>(esi);
     push(c, 0x35u);
     push(c, eax);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u8>(esp + 0x7C) = u8(4);
-    enter(c, esp, eax, 0xB6141Cu);
+    enter(c, esp, eax, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x19C);
     esi = eax;
     eax = memory<u32>(esp + 0x30);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -149,9 +149,9 @@ atB6131D:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xB6143Au);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x1BA);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB61441u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x1C1);  // SizedStoragePool_ReturnBlock
 atB61441:
     ecx = memory<u32>(esp + 0x28);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -162,9 +162,9 @@ atB61441:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB6145Eu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x1DE);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB61465u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x1E5);  // SizedStoragePool_ReturnBlock
 atB61465:
     ecx = memory<u32>(esp + 0x18);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -175,9 +175,9 @@ atB61465:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB61482u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x202);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB61489u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x209);  // SizedStoragePool_ReturnBlock
 atB61489:
     ecx = memory<u32>(esp + 0x38);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -186,34 +186,34 @@ atB61489:
     eax = memory<u32>(esp + 0x34);
     goto atB61583;
 atB614A6:
-    push(c, 0xD62B34u);  // ".psa2"
+    push(c, game::exe::var::text::psa2);  // ".psa2"
     ecx = esp + 0x58;
-    enter(c, esp, 0x41E870u, 0xB614B4u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x234);  // NativeString_Assign
     edi = eax;
-    push(c, 0xD62B00u);  // "shaderfx/debug/"
+    push(c, game::exe::var::text::shaderfx_debug);  // "shaderfx/debug/"
     ecx = esp + 0x50;
     memory<u32>(esp + 0x78) = 5;
-    enter(c, esp, 0x41E870u, 0xB614CCu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x24C);  // NativeString_Assign
     push(c, ebp);
     ecx = esp + 0x48;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x7C) = u8(6);
-    enter(c, esp, 0x4261A0u, 0xB614DEu);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x25E);  // NativeString_Concat
     push(c, edi);
     edx = esp + 0x40;
     setLow(ebx, 7);
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x7C) = u8(u8(ebx));
-    enter(c, esp, 0x4261A0u, 0xB614F1u);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x271);  // NativeString_Concat
     edx = memory<u32>(esi);
     push(c, 0x35u);
     push(c, eax);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u8>(esp + 0x7C) = u8(8);
-    enter(c, esp, eax, 0xB61502u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x282);
     esi = eax;
     eax = memory<u32>(esp + 0x40);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -224,9 +224,9 @@ atB614A6:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xB61520u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x2A0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB61527u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x2A7);  // SizedStoragePool_ReturnBlock
 atB61527:
     ecx = memory<u32>(esp + 0x48);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -237,9 +237,9 @@ atB61527:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB61544u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x2C4);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB6154Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x2CB);  // SizedStoragePool_ReturnBlock
 atB6154B:
     ecx = memory<u32>(esp + 0x50);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -250,9 +250,9 @@ atB6154B:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB61568u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x2E8);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB6156Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x2EF);  // SizedStoragePool_ReturnBlock
 atB6156F:
     ecx = memory<u32>(esp + 0x58);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -264,25 +264,25 @@ atB61583:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB6158Fu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x30F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB61596u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x316);  // SizedStoragePool_ReturnBlock
 atB61596:
     eax = memory<u32>(esp + 0x80);
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx + 0xC);
     push(c, eax);
-    enter(c, esp, edx, 0xB615A5u);
+    enter(c, esp, edx, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x325);
     push(c, eax);
     ecx = esp + 0x60;
-    enter(c, esp, 0x41E870u, 0xB615AFu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x32F);  // NativeString_Assign
     edx = memory<u32>(esi);
     push(c, 0);
     push(c, eax);
     eax = memory<u32>(edx + 0x5C);
     ecx = esi;
     memory<u32>(esp + 0x7C) = 9;
-    enter(c, esp, eax, 0xB615C3u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x343);
     eax = memory<u32>(esp + 0x60);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u32>(esp + 0x74) = 0xFFFFFFFFu;
@@ -292,18 +292,18 @@ atB61596:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xB615E3u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x363);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB615EAu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x36A);  // SizedStoragePool_ReturnBlock
 atB615EA:
     ecx = esi + 4;
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0xB615F4u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x374);
     if (eax != 0) goto atB61600;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, eax, 0xB61600u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x380);
 atB61600:
     ecx = memory<u32>(esp + 0x84);
     if (memory<u32>(ecx) == 0x1F4u) goto atB61AA8;
@@ -311,10 +311,10 @@ atB61600:
     edx = memory<u32>(eax);
     push(c, eax);
     eax = memory<u32>(edx + 0xC);
-    enter(c, esp, eax, 0xB61622u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x3A2);
     push(c, eax);
     ecx = esp + 0x28;
-    enter(c, esp, 0x41E870u, 0xB6162Cu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x3AC);  // NativeString_Assign
     eax = 0;
     ebx = 0;
     memory<u32>(esp + 0x74) = 0xAu;
@@ -333,9 +333,9 @@ atB6165E:
     if (eax > memory<u32>(esp + 0x24)) goto atB61850;
 atB61668:
     eax += esi;
-    push(c, 0xD62B24u);  // "dcl_texcoord"
+    push(c, game::exe::var::text::dcl_texcoord);  // "dcl_texcoord"
     push(c, eax);
-    enter(c, esp, 0xBF9440u, 0xB61675u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x3F5);  // _strstr
     esp += 8;
     if (eax == 0) goto atB61850;
     eax -= esi;
@@ -347,13 +347,13 @@ atB61668:
     edx = esp + 0x64;
     push(c, edx);
     ecx = esp + 0x30;
-    enter(c, esp, 0x469840u, 0xB616A1u);  // NativeString_Substring
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x421);  // NativeString_Substring
     eax = memory<u32>(eax + 4);
     if (eax != 0) goto atB616AD;
-    eax = 0x108FED4u;
+    eax = game::exe::var::data::data_108FED4;
 atB616AD:
     push(c, eax);
-    enter(c, esp, 0xBF8417u, 0xB616B3u);
+    enter(c, esp, game::exe::fn::other::fn_BF8417, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x433);
     ecx = memory<u32>(esp + 0x64);
     esp += 4;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -364,9 +364,9 @@ atB616AD:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB616D0u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x450);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB616D7u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x457);  // SizedStoragePool_ReturnBlock
 atB616D7:
     edi = esi + 0xE;
     eax = edi;
@@ -375,9 +375,9 @@ atB616D7:
 atB616E2:
     ecx = memory<u32>(esp + 0x28);
     eax += ecx;
-    push(c, 0xCE4390u);
+    push(c, game::exe::var::rdata::rdata_CE4390);
     push(c, eax);
-    enter(c, esp, 0xBF9440u, 0xB616F3u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x473);  // _strstr
     esp += 8;
     if (eax != 0) goto atB61714;
     memory<u32>(esp + 0x14) = 0xFFFFFFFFu;
@@ -398,7 +398,7 @@ atB6171C:
     eax = esp + 0x5C;
     push(c, eax);
     ecx = esp + 0x30;
-    enter(c, esp, 0x469840u, 0xB61735u);  // NativeString_Substring
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x4B5);  // NativeString_Substring
     esi = eax;
     ecx = esp + 0x2C;
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -407,7 +407,7 @@ atB6171C:
     eax = memory<u32>(esi);
     push(c, 1);
     push(c, eax);
-    enter(c, esp, 0x41DD40u, 0xB6174Eu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x4CE);  // NativeString_Resize
     { const u32 left = memory<u32>(esi), right = 0, result = u32(left - right); zero = result == 0; }
     ebx = memory<u32>(esp + 0x30);
     if (zero) goto atB61769;
@@ -416,7 +416,7 @@ atB6171C:
     push(c, edx);
     push(c, eax);
     push(c, ebx);
-    enter(c, esp, 0xBF7680u, 0xB61766u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x4E6);  // _memcpy
     esp += 0xCu;
 atB61769:
     ecx = memory<u32>(esp + 0x58);
@@ -428,14 +428,14 @@ atB61769:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB61786u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x506);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB6178Du);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x50D);  // SizedStoragePool_ReturnBlock
 atB6178D:
     if (ebx == 0) goto atB6183C;
-    push(c, 0xCEB488u);
+    push(c, game::exe::var::rdata::rdata_CEB488);
     push(c, ebx);
-    enter(c, esp, 0xBF9440u, 0xB617A0u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x520);  // _strstr
     esi = memory<u32>(esp + 0x8C);
     esp += 8;
     if (eax == 0) goto atB617BE;
@@ -444,9 +444,9 @@ atB6178D:
     memory<u32>(esi + ebp * 4) |= 1;
     memory<u8>(esp + 0x7C) = u8(1);
 atB617BE:
-    push(c, 0xD045F8u);
+    push(c, game::exe::var::rdata::rdata_D045F8);
     push(c, ebx);
-    enter(c, esp, 0xBF9440u, 0xB617C9u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x549);  // _strstr
     esp += 8;
     if (eax == 0) goto atB617E0;
     eax -= ebx;
@@ -454,9 +454,9 @@ atB617BE:
     memory<u32>(esi + ebp * 4) |= 2;
     memory<u8>(esp + 0x7C) = u8(1);
 atB617E0:
-    push(c, 0xCFD718u);
+    push(c, game::exe::var::rdata::rdata_CFD718);
     push(c, ebx);
-    enter(c, esp, 0xBF9440u, 0xB617EBu);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x56B);  // _strstr
     esp += 8;
     if (eax == 0) goto atB61802;
     eax -= ebx;
@@ -464,9 +464,9 @@ atB617E0:
     memory<u32>(esi + ebp * 4) |= 4;
     memory<u8>(esp + 0x7C) = u8(1);
 atB61802:
-    push(c, 0xCE3A2Cu);
+    push(c, game::exe::var::rdata::rdata_CE3A2C);
     push(c, ebx);
-    enter(c, esp, 0xBF9440u, 0xB6180Du);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x58D);  // _strstr
     esp += 8;
     if (eax == 0) goto atB61828;
     eax -= ebx;
@@ -500,9 +500,9 @@ atB61872:
     if (eax > memory<u32>(esp + 0x24)) goto atB61A61;
 atB6187C:
     eax += edi;
-    push(c, 0xD62B18u);  // "dcl_color"
+    push(c, game::exe::var::text::dcl_color);  // "dcl_color"
     push(c, eax);
-    enter(c, esp, 0xBF9440u, 0xB61889u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x609);  // _strstr
     esp += 8;
     if (eax == 0) goto atB61A61;
     eax -= edi;
@@ -514,13 +514,13 @@ atB6187C:
     edx = esp + 0x64;
     push(c, edx);
     ecx = esp + 0x30;
-    enter(c, esp, 0x469840u, 0xB618B5u);  // NativeString_Substring
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x635);  // NativeString_Substring
     eax = memory<u32>(eax + 4);
     if (eax != 0) goto atB618C1;
-    eax = 0x108FED4u;
+    eax = game::exe::var::data::data_108FED4;
 atB618C1:
     push(c, eax);
-    enter(c, esp, 0xBF8417u, 0xB618C7u);
+    enter(c, esp, game::exe::fn::other::fn_BF8417, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x647);
     ecx = memory<u32>(esp + 0x64);
     esp += 4;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -531,9 +531,9 @@ atB618C1:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB618E4u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x664);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB618EBu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x66B);  // SizedStoragePool_ReturnBlock
 atB618EB:
     edi = esi + 0xB;
     eax = edi;
@@ -542,9 +542,9 @@ atB618EB:
 atB618F6:
     ecx = memory<u32>(esp + 0x28);
     eax += ecx;
-    push(c, 0xCE4390u);
+    push(c, game::exe::var::rdata::rdata_CE4390);
     push(c, eax);
-    enter(c, esp, 0xBF9440u, 0xB61907u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x687);  // _strstr
     esp += 8;
     if (eax != 0) goto atB6192E;
     memory<u32>(esp + 0x84) = 0xFFFFFFFFu;
@@ -565,7 +565,7 @@ atB61939:
     eax = esp + 0x6C;
     push(c, eax);
     ecx = esp + 0x30;
-    enter(c, esp, 0x469840u, 0xB61955u);  // NativeString_Substring
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x6D5);  // NativeString_Substring
     esi = eax;
     ecx = esp + 0x2C;
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -574,7 +574,7 @@ atB61939:
     eax = memory<u32>(esi);
     push(c, 1);
     push(c, eax);
-    enter(c, esp, 0x41DD40u, 0xB6196Eu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x6EE);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto atB6198B;
     edx = memory<u32>(esp + 0x2C);
     eax = memory<u32>(esi + 4);
@@ -582,7 +582,7 @@ atB61939:
     push(c, edx);
     push(c, eax);
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0xB61986u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x706);  // _memcpy
     esp += 0xCu;
     goto atB6198F;
 atB6198B:
@@ -597,14 +597,14 @@ atB6198F:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB619ACu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x72C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB619B3u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x733);  // SizedStoragePool_ReturnBlock
 atB619B3:
     if (esi == 0) goto atB61A51;
-    push(c, 0xCEB488u);
+    push(c, game::exe::var::rdata::rdata_CEB488);
     push(c, esi);
-    enter(c, esp, 0xBF9440u, 0xB619C6u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x746);  // _strstr
     esp += 8;
     if (eax == 0) goto atB619DD;
     eax -= esi;
@@ -612,9 +612,9 @@ atB619B3:
     memory<u32>(ebx + ebp * 4) |= 1;
     memory<u8>(esp + 0x7C) = u8(1);
 atB619DD:
-    push(c, 0xD045F8u);
+    push(c, game::exe::var::rdata::rdata_D045F8);
     push(c, esi);
-    enter(c, esp, 0xBF9440u, 0xB619E8u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x768);  // _strstr
     esp += 8;
     if (eax == 0) goto atB619FF;
     eax -= esi;
@@ -622,9 +622,9 @@ atB619DD:
     memory<u32>(ebx + ebp * 4) |= 2;
     memory<u8>(esp + 0x7C) = u8(1);
 atB619FF:
-    push(c, 0xCFD718u);
+    push(c, game::exe::var::rdata::rdata_CFD718);
     push(c, esi);
-    enter(c, esp, 0xBF9440u, 0xB61A0Au);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x78A);  // _strstr
     esp += 8;
     if (eax == 0) goto atB61A21;
     eax -= esi;
@@ -632,9 +632,9 @@ atB619FF:
     memory<u32>(ebx + ebp * 4) |= 4;
     memory<u8>(esp + 0x7C) = u8(1);
 atB61A21:
-    push(c, 0xCE3A2Cu);
+    push(c, game::exe::var::rdata::rdata_CE3A2C);
     push(c, esi);
-    enter(c, esp, 0xBF9440u, 0xB61A2Cu);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x7AC);  // _strstr
     esp += 8;
     if (eax == 0) goto atB61A4A;
     eax -= esi;
@@ -659,9 +659,9 @@ atB61A61:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB61A7Eu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x7FE);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB61A85u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x805);  // SizedStoragePool_ReturnBlock
 atB61A85:
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u32>(esp + 0x74) = 0xFFFFFFFFu;
@@ -671,16 +671,16 @@ atB61A85:
     ecx += 1;
     push(c, ecx);
     push(c, edi);
-    enter(c, esp, 0x419CC0u, 0xB61AA1u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x821);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB61AA8u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x828);  // SizedStoragePool_ReturnBlock
 atB61AA8:
     eax = memory<u32>(esp + 0x80);
     if (eax == 0) goto atB61AC6;
     edx = memory<u32>(eax);
     push(c, eax);
     eax = memory<u32>(edx + 8);
-    enter(c, esp, eax, 0xB61ABBu);
+    enter(c, esp, eax, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x83B);
     memory<u32>(esp + 0x80) = 0;
 atB61AC6:
     eax = memory<u32>(esp + 0x10);
@@ -688,7 +688,7 @@ atB61AC6:
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx + 8);
     push(c, eax);
-    enter(c, esp, edx, 0xB61AD6u);
+    enter(c, esp, edx, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x856);
     memory<u32>(esp + 0x10) = 0;
 atB61ADE:
     eax = memory<u32>(esp + 0x1C);
@@ -696,7 +696,7 @@ atB61ADE:
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx + 8);
     push(c, eax);
-    enter(c, esp, edx, 0xB61AEEu);
+    enter(c, esp, edx, game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage + 0x86E);
 atB61AEE:
     eax = memory<u32>(esp + 0x20);
 atB61AF2:
@@ -804,7 +804,7 @@ void enter_B63B30(Cpu& c) {
     part<float>(word4, 0) = float(fpu.pop());
     fpu.push(part<float>(word10, 0));
     fpu.push(part<float>(wordC, 0));
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     { const double copy = fpu[0]; fpu.push(copy); }
     x1 = x0;
     fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
@@ -887,8 +887,8 @@ void enter_B63B30(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xB61280, "auto_camera_and_input", "PixelShader_CompileAndCollectInputUsage", enter_B61280},
-    {0xB63B30, "auto_camera_and_input", "Matrix_InvertOrthogonalScaledAffine", enter_B63B30},
+    {s32(game::exe::fn::render::BSP_PixelShader_CompileAndCollectInputUsage), "auto_camera_and_input", "PixelShader_CompileAndCollectInputUsage", enter_B61280},
+    {s32(game::exe::fn::cameraInput::inverseOfPose), "auto_camera_and_input", "Matrix_InvertOrthogonalScaledAffine", enter_B63B30},
 };
 const bool installed = install(rows);
 }  // namespace

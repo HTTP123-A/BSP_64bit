@@ -559,27 +559,27 @@ VertexDeclaration* VertexDeclaration_DecodeFormatName(String* string, u32) {
         exe::NativeString_AssignCString(&string3, value2);
     } while (false);
     if (!(g_108D6D8 & 1)) {
-        global<u32>(0x108D6D8) |= 1;
-        exe::NativeString_Assign(&g_108D678, 0xd5e888);
+        global<u32>(game::exe::var::data::data_108D6D8) |= 1;
+        exe::NativeString_Assign(&g_108D678, s32(game::exe::var::rdata::rdata_D5E888));
         g_108D680 = 0;
-        exe::NativeString_Assign(&g_108D684, 0xce3a2c);
+        exe::NativeString_Assign(&g_108D684, s32(game::exe::var::rdata::rdata_CE3A2C));
         g_108D68C = 1;
-        exe::NativeString_Assign(&g_108D690, 0xd5e884);
+        exe::NativeString_Assign(&g_108D690, s32(game::exe::var::rdata::rdata_D5E884));
         g_108D698 = 2;
-        exe::NativeString_Assign(&g_108D69C, 0xd580cc);
+        exe::NativeString_Assign(&g_108D69C, s32(game::exe::var::rdata::rdata_D580CC));
         g_108D6A4 = 3;
-        exe::NativeString_Assign(&g_108D6A8, 0xd5e880);
+        exe::NativeString_Assign(&g_108D6A8, s32(game::exe::var::rdata::rdata_D5E880));
         g_108D6B0 = 5;
-        exe::NativeString_Assign(&g_108D6B4, 0xd15fc4);
+        exe::NativeString_Assign(&g_108D6B4, s32(game::exe::var::rdata::rdata_D15FC4));
         g_108D6BC = 6;
-        exe::NativeString_Assign(&g_108D6C0, 0xd5e87c);
+        exe::NativeString_Assign(&g_108D6C0, s32(game::exe::var::rdata::rdata_D5E87C));
         g_108D6C8 = 7;
-        exe::NativeString_Assign(&g_108D6CC, 0xd5e878);
+        exe::NativeString_Assign(&g_108D6CC, s32(game::exe::var::rdata::rdata_D5E878));
         g_108D6D4 = 10;
         exe::function_BF6FF5(kFunction_NativeVertexFormat_DestroyUsageTokens);
     }
     if (!(g_108D6D8 & 2)) {
-        global<u32>(0x108D6D8) |= 2;
+        global<u32>(game::exe::var::data::data_108D6D8) |= 2;
         exe::NativeString_Assign(&g_108D5A8, kText_f41);
         g_108D5B0 = 0;
         exe::NativeString_Assign(&g_108D5B4, kText_f42);
@@ -588,7 +588,7 @@ VertexDeclaration* VertexDeclaration_DecodeFormatName(String* string, u32) {
         g_108D5C8 = 2;
         exe::NativeString_Assign(&g_108D5CC, kText_f44);
         g_108D5D4 = 3;
-        exe::NativeString_Assign(&g_108D5D8, 0xd5e878);
+        exe::NativeString_Assign(&g_108D5D8, s32(game::exe::var::rdata::rdata_D5E878));
         g_108D5E0 = 4;
         exe::NativeString_Assign(&g_108D5E4, kText_ub4);
         g_108D5EC = 5;
@@ -658,7 +658,7 @@ VertexDeclaration* VertexDeclaration_DecodeFormatName(String* string, u32) {
                 break;
             }
             if (g_E13074 <= 0) break;
-            auto* object2 = pointer<Object_24>(0x108D678);
+            auto* object2 = pointer<Object_24>(game::exe::var::data::data_108D678);
             s32 value6 = 0;
             bool leave5 = false;
             for (;;) {
@@ -691,11 +691,11 @@ VertexDeclaration* VertexDeclaration_DecodeFormatName(String* string, u32) {
             }
             if (leave5) break;
             const s32 value7 = value6 * 6;
-            const s32 value8 = at<s32>(0x108D680, value7 * 2);
+            const s32 value8 = at<s32>(game::exe::var::data::data_108D680, value7 * 2);
             const u32 value9 = s32(value5) + at<s32>(&g_108D678, value7 * 2);
             string2.length = value8;
             if (g_E13070 <= 0) break;
-            auto* object = pointer<Object_23>(0x108D5A8);
+            auto* object = pointer<Object_23>(game::exe::var::data::data_108D5A8);
             s32 value10 = 0;
             bool leave6 = false;
             for (;;) {
@@ -729,7 +729,7 @@ VertexDeclaration* VertexDeclaration_DecodeFormatName(String* string, u32) {
             if (leave6) break;
             const s32 value11 = value10 * 6;
             value5 = s32(value9) + at<s32>(&g_108D5A8, value11 * 2);
-            exe::VertexDeclaration_AppendElement(construct, at<s32>(0x108D5B0, value11 * 2), string2.length, -1);
+            exe::VertexDeclaration_AppendElement(construct, at<s32>(game::exe::var::data::data_108D5B0, value11 * 2), string2.length, -1);
             if (value5 >= u32(string3.length)) {
                 leave4 = true;
                 break;
@@ -813,9 +813,9 @@ Object_27* HardwareVertexLayoutTree_RemoveFirstValue(D3D9VertexLayout* d3D9Verte
     auto* child_4 = g_108D530.field_4.get();
     auto* child_0 = child_4->field_0.get();
     HardwareVertexLayoutTree hardwareVertexLayoutTree{};
-    hardwareVertexLayoutTree.field_0 = 0x108d530;
+    hardwareVertexLayoutTree.field_0 = game::exe::var::data::data_108D530;
     hardwareVertexLayoutTree.field_4.address = addressOf(child_0);
-    s32 value_0 = 0x108d530;
+    s32 value_0 = game::exe::var::data::data_108D530;
     auto* advanceIterator = child_0;
     for (;;) {
         if (child_0 == child_4) return advanceIterator;
@@ -880,18 +880,18 @@ D3D9VertexLayout* Renderer_GetOrCreateHardwareLayout(D3D9VertexLayout* d3D9Verte
 void enter_B2F700(Cpu& c) { enterPrivate(c, 0, [&] { return RendererCapabilities_DestroyThunk(incoming<RendererCapabilities*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xB29D40, "auto_render", "RendererCapabilityHeaders_Reserve", GAME_MEMBER(RendererCapabilityHeaders_Reserve)},
-    {0xB29E60, "auto_render", "D3D9Renderer_ChangePresentationMode", GAME_MEMBER(D3D9Renderer_ChangePresentationMode)},
-    {0xB2AE20, "auto_render", "RendererCapabilityHeaders_Resize", GAME_MEMBER(RendererCapabilityHeaders_Resize)},
-    {0xB2AEB0, "auto_render", "D3D9Renderer_InitializeDeviceAndResources", GAME_MEMBER(D3D9Renderer_InitializeDeviceAndResources)},
-    {0xB2B270, "auto_render", "Renderer_DrawDebugLineRecords", GAME_MEMBER(Renderer_DrawDebugLineRecords)},
-    {0xB2DBD0, "auto_render", "VertexDeclaration_DecodeFormatName", GAME_STDCALL(VertexDeclaration_DecodeFormatName)},
-    {0xB2F4A0, "auto_render", "D3D9Renderer_EndFrameDefault", GAME_MEMBER(D3D9Renderer_EndFrameDefault)},
-    {0xB2F4B0, "auto_render", "D3D9Renderer_EndFrameAndPresentThunk", GAME_MEMBER(D3D9Renderer_EndFrameAndPresentThunk)},
-    {0xB2F4C0, "auto_render", "HardwareVertexLayoutTree_RemoveFirstValue", GAME_STDCALL(HardwareVertexLayoutTree_RemoveFirstValue)},
-    {0xB2F690, "auto_render", "RendererCapabilities_Destroy", GAME_MEMBER(RendererCapabilities_Destroy)},
-    {0xB2F700, "auto_render", "RendererCapabilities_DestroyThunk", enter_B2F700},
-    {0xB2F710, "auto_render", "Renderer_GetOrCreateHardwareLayout", GAME_STDCALL(Renderer_GetOrCreateHardwareLayout)},
+    {EXE_ROW(fn::render::BSP_RendererCapabilityHeaders_Reserve), "auto_render", "RendererCapabilityHeaders_Reserve", GAME_MEMBER(RendererCapabilityHeaders_Reserve)},
+    {EXE_ROW(fn::render::BSP_D3D9Renderer_ChangePresentationMode), "auto_render", "D3D9Renderer_ChangePresentationMode", GAME_MEMBER(D3D9Renderer_ChangePresentationMode)},
+    {EXE_ROW(fn::render::BSP_RendererCapabilityHeaders_Resize), "auto_render", "RendererCapabilityHeaders_Resize", GAME_MEMBER(RendererCapabilityHeaders_Resize)},
+    {EXE_ROW(fn::render::D3D9Renderer_InitializeDeviceAndResources), "auto_render", "D3D9Renderer_InitializeDeviceAndResources", GAME_MEMBER(D3D9Renderer_InitializeDeviceAndResources)},
+    {EXE_ROW(fn::render::Renderer_DrawDebugLineRecords), "auto_render", "Renderer_DrawDebugLineRecords", GAME_MEMBER(Renderer_DrawDebugLineRecords)},
+    {EXE_ROW(fn::render::VertexDeclaration_DecodeFormatName), "auto_render", "VertexDeclaration_DecodeFormatName", GAME_STDCALL(VertexDeclaration_DecodeFormatName)},
+    {EXE_ROW(fn::render::D3D9Renderer_EndFrameDefault), "auto_render", "D3D9Renderer_EndFrameDefault", GAME_MEMBER(D3D9Renderer_EndFrameDefault)},
+    {EXE_ROW(fn::render::D3D9Renderer_EndFrameAndPresentThunk), "auto_render", "D3D9Renderer_EndFrameAndPresentThunk", GAME_MEMBER(D3D9Renderer_EndFrameAndPresentThunk)},
+    {EXE_ROW(fn::render::HardwareVertexLayoutTree_RemoveFirstValue), "auto_render", "HardwareVertexLayoutTree_RemoveFirstValue", GAME_STDCALL(HardwareVertexLayoutTree_RemoveFirstValue)},
+    {EXE_ROW(fn::render::BSP_RendererCapabilities_Destroy), "auto_render", "RendererCapabilities_Destroy", GAME_MEMBER(RendererCapabilities_Destroy)},
+    {s32(game::exe::fn::render::BSP_RendererCapabilities_DestroyThunk), "auto_render", "RendererCapabilities_DestroyThunk", enter_B2F700},
+    {EXE_ROW(fn::render::Renderer_GetOrCreateHardwareLayout), "auto_render", "Renderer_GetOrCreateHardwareLayout", GAME_STDCALL(Renderer_GetOrCreateHardwareLayout)},
 };
 extern "C" const x32::Fn k3a_00B29D40 = GAME_MEMBER(RendererCapabilityHeaders_Reserve); extern "C" void k3_00B29D40(x32::Cpu& c) { k3a_00B29D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B2AE20 = GAME_MEMBER(RendererCapabilityHeaders_Resize); extern "C" void k3_00B2AE20(x32::Cpu& c) { k3a_00B2AE20(c); }   // K3 direct target

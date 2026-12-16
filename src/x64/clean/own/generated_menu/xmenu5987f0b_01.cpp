@@ -19,20 +19,20 @@ void enter_5987F0(Cpu& c) {
     u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
     u32 &word44 = memory<u32>(entry - 0x44);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC712D8u;
+    word8 = game::exe::fn::eh::BSP_MainMenuScreen_Enter;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word30 = esi;
     word34 = edi;
     esi = ecx;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edi = 0;
     word38 = edi;
     ecx += 0x1EF0u;
-    memory<u32>(0xE198B0u) = edi;
-    enter(c, entry - 0x38, 0x76FAD0u, 0x598826u);  // Session_SetMode
-    eax = memory<u32>(0xE188A8u);
+    memory<u32>(game::exe::var::data::data_E198B0) = edi;
+    enter(c, entry - 0x38, game::exe::fn::menu::setSession, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x36);  // Session_SetMode
+    eax = memory<u32>(game::exe::var::theGame);
     word38 = 1;
     memory<u8>(eax + 0x218C) = u8(0);
     word3C = edi;
@@ -41,15 +41,15 @@ void enter_5987F0(Cpu& c) {
     memory<u8>(esi + 0x5C) = u8(0);
     word2C = edi;
     word28 = edi;
-    enter(c, entry - 0x3C, 0x41DD40u, 0x598851u);  // NativeString_Resize
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x61);  // NativeString_Resize
     eax = word28;
     if (eax == edi) goto at59886F;
     ecx = word2C;
     ecx += 1;
     word38 = ecx;
-    word3C = 0xCE3A0Cu;
+    word3C = game::exe::var::strings::empty;
     word40 = eax;
-    enter(c, entry - 0x40, 0xBF7680u, 0x59886Cu);  // _memcpy
+    enter(c, entry - 0x40, game::exe::fn::other::memcpy, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x7C);  // _memcpy
 at59886F:
     edx = entry - 0x2C;
     word38 = edx;
@@ -57,7 +57,7 @@ at59886F:
     edx = 0;
     ecx = 0;
     word4 = edi;
-    enter(c, entry - 0x3C, 0x518D60u, 0x598882u);  // FrontEndFrame_Select
+    enter(c, entry - 0x3C, game::exe::fn::app::BSP_FrontEndFrame_Select, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x92);  // FrontEndFrame_Select
     ecx = word28;
     { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -67,18 +67,18 @@ at59886F:
     eax += 1;
     word3C = eax;
     word40 = ecx;
-    enter(c, entry - 0x40, 0x419CC0u, 0x5988A2u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x40, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0xB2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x40, 0xBD1510u, 0x5988A9u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0xB9);  // SizedStoragePool_ReturnBlock
 at5988A9:
     word38 = ebp;
     word3C = edi;
     ecx = esi;
-    enter(c, entry - 0x3C, 0x58D9E0u, 0x5988B2u);  // MainMenuScreen_BuildMissionMapIcons
+    enter(c, entry - 0x3C, game::exe::fn::mainMenuScreen::buildMissionMapIcons, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0xC2);  // MainMenuScreen_BuildMissionMapIcons
     word3C = edi;
-    enter(c, entry - 0x3C, 0xBF9886u, 0x5988B8u);  // __time64
+    enter(c, entry - 0x3C, game::exe::fn::other::time64, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0xC8);  // __time64
     word40 = eax;
-    enter(c, entry - 0x40, 0xBF98C2u, 0x5988BEu);  // LIBCRT_unmatched_00bf98c2
+    enter(c, entry - 0x40, game::exe::fn::other::LIBCRT_unmatched_00bf98c2, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0xCE);  // LIBCRT_unmatched_00bf98c2
     memory<u32>(esi + 0x58) = edi;
     memory<u32>(esi + 0x44) = 1;
     memory<u32>(esi + 0x48) = 2;
@@ -87,12 +87,12 @@ at5988A9:
     memory<u32>(esi + 0x54) = 5;
     ebp = 0x14u;
 at5988F0:
-    enter(c, entry - 0x38, 0xBF98CFu, 0x5988F5u);  // _rand
+    enter(c, entry - 0x38, game::exe::fn::other::rand, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x105);  // _rand
     edx = u32(s32(eax) >> 31);
     ecx = 5;
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(ecx); eax = u32(number / by); edx = u32(number % by); }
     edi = edx;
-    enter(c, entry - 0x38, 0xBF98CFu, 0x598904u);  // _rand
+    enter(c, entry - 0x38, game::exe::fn::other::rand, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x114);  // _rand
     edx = u32(s32(eax) >> 31);
     ecx = 5;
     { const int64_t number = int64_t(wide(eax, edx)), by = s32(ecx); eax = u32(number / by); edx = u32(number % by); }
@@ -103,46 +103,46 @@ at5988F0:
     memory<u32>(esi + edx * 4 + 0x44) = eax;
     if (!zero) goto at5988F0;
     ecx = memory<u32>(esi + 0x340);
-    enter(c, entry - 0x38, 0xAAC870u, 0x59892Cu);  // GuiMovie_Stop
+    enter(c, entry - 0x38, game::exe::fn::menu::stopMovie, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x13C);  // GuiMovie_Stop
     word3C = 1;
     word40 = 4;
     ecx = entry - 0x2C;
     word2C = ebp;
     word28 = ebp;
-    enter(c, entry - 0x40, 0x41DD40u, 0x598941u);  // NativeString_Resize
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x151);  // NativeString_Resize
     edi = word28;
     { const u32 left = edi, right = ebp, result = u32(left - right); zero = result == 0; }
     ebp = word2C;
     if (zero) goto at59895F;
     edx = ebp + 1;
     word3C = edx;
-    word40 = 0xCEC130u;  // ".bik"
+    word40 = game::exe::var::text::bik;  // ".bik"
     word44 = edi;
-    enter(c, entry - 0x44, 0xBF7680u, 0x59895Cu);  // _memcpy
+    enter(c, entry - 0x44, game::exe::fn::other::memcpy, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x16C);  // _memcpy
 at59895F:
     eax = memory<u32>(esi + 0x58);
     ecx = memory<u32>(esi + eax * 4 + 0x44);
     word3C = ecx;
     ecx = entry - 0x14;
     word4 = 1;
-    enter(c, entry - 0x3C, 0x4260B0u, 0x598978u);  // NativeString_FromInt
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_FromInt, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x188);  // NativeString_FromInt
     word3C = eax;
-    edx = 0xCEF7C0u;
+    edx = game::exe::var::text::movies_FE_bg_0;
     ecx = entry - 0x1C;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x3C, 0x43C130u, 0x59898Cu);  // NativeString_ConstructPrefixedHeader
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x19C);  // NativeString_ConstructPrefixedHeader
     edx = entry - 0x2C;
     word3C = edx;
     ecx = entry - 0x24;
     word40 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(3);
-    enter(c, entry - 0x40, 0x4261A0u, 0x5989A2u);  // NativeString_Concat
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x1B2);  // NativeString_Concat
     ecx = memory<u32>(esi + 0x340);
     word3C = 0;
     word40 = eax;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x40, 0xAAE320u, 0x5989B5u);  // GuiMovie_SetSource
+    enter(c, entry - 0x40, game::exe::fn::hud::BSP_GuiMovie_SetSource, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x1C5);  // GuiMovie_SetSource
     eax = word20;
     { const u32 result = u32(eax); zero = result == 0; }
     part<u8>(word4, 0) = u8(3);
@@ -152,9 +152,9 @@ at59895F:
     ecx += 1;
     word40 = ecx;
     word44 = eax;
-    enter(c, entry - 0x44, 0x419CC0u, 0x5989D2u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x1E2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x5989D9u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x1E9);  // SizedStoragePool_ReturnBlock
 at5989D9:
     ecx = word18;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -165,9 +165,9 @@ at5989D9:
     eax += 1;
     word40 = eax;
     word44 = ecx;
-    enter(c, entry - 0x44, 0x419CC0u, 0x5989F6u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x206);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x5989FDu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x20D);  // SizedStoragePool_ReturnBlock
 at5989FD:
     ecx = word10;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -178,9 +178,9 @@ at5989FD:
     eax += 1;
     word40 = eax;
     word44 = ecx;
-    enter(c, entry - 0x44, 0x419CC0u, 0x598A1Au);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x22A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x598A21u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x231);  // SizedStoragePool_ReturnBlock
 at598A21:
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -189,92 +189,92 @@ at598A21:
     ebp += 1;
     word40 = ebp;
     word44 = edi;
-    enter(c, entry - 0x44, 0x419CC0u, 0x598A39u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x249);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44, 0xBD1510u, 0x598A40u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x250);  // SizedStoragePool_ReturnBlock
 at598A40:
     ecx = memory<u32>(esi + 0x340);
-    enter(c, entry - 0x38, 0xAB0EB0u, 0x598A4Bu);  // GuiMovie_Start
-    eax = memory<u32>(0xE08874u);
+    enter(c, entry - 0x38, game::exe::fn::guiMovie::start, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x25B);  // GuiMovie_Start
+    eax = memory<u32>(game::exe::var::menu::menuState);
     { const u32 left = eax, right = 1, result = u32(left - right); zero = result == 0; }
     ebp = word38;
     if (!zero) goto at598A64;
     word38 = 0;
     ecx = esi;
-    enter(c, entry - 0x38, 0x584AE0u, 0x598A5Fu);  // MainMenu_BuildTopLevelPage
+    enter(c, entry - 0x38, game::exe::fn::hud::BSP_MainMenu_BuildTopLevelPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x26F);  // MainMenu_BuildTopLevelPage
     goto at598AF6;
 at598A64:
     if (eax != 2) goto at598A75;
     ecx = esi;
-    enter(c, entry - 0x34, 0x584F50u, 0x598A70u);  // MainMenu_BuildSinglePlayerPage
+    enter(c, entry - 0x34, game::exe::fn::hud::BSP_MainMenu_BuildSinglePlayerPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x280);  // MainMenu_BuildSinglePlayerPage
     goto at598AF6;
 at598A75:
     if (eax != 3) goto at598A83;
     ecx = esi;
-    enter(c, entry - 0x34, 0x5853C0u, 0x598A81u);  // MainMenu_BuildMultiplayerPage
+    enter(c, entry - 0x34, game::exe::fn::hud::BSP_MainMenu_BuildMultiplayerPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x291);  // MainMenu_BuildMultiplayerPage
     goto at598AF6;
 at598A83:
     if (eax != 4) goto at598A92;
     word38 = eax;
     ecx = esi;
-    enter(c, entry - 0x38, 0x597870u, 0x598A90u);  // MainMenuScreen_BuildMissionListPage
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_MainMenuScreen_BuildMissionListPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x2A0);  // MainMenuScreen_BuildMissionListPage
     goto at598AF6;
 at598A92:
     if (eax != 5) goto at598AA1;
     word38 = eax;
     ecx = esi;
-    enter(c, entry - 0x38, 0x597870u, 0x598A9Fu);  // MainMenuScreen_BuildMissionListPage
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_MainMenuScreen_BuildMissionListPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x2AF);  // MainMenuScreen_BuildMissionListPage
     goto at598AF6;
 at598AA1:
     if (eax != 6) goto at598AB0;
     word38 = eax;
     ecx = esi;
-    enter(c, entry - 0x38, 0x597870u, 0x598AAEu);  // MainMenuScreen_BuildMissionListPage
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_MainMenuScreen_BuildMissionListPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x2BE);  // MainMenuScreen_BuildMissionListPage
     goto at598AF6;
 at598AB0:
     if (eax != 7) goto at598ABF;
     word38 = eax;
     ecx = esi;
-    enter(c, entry - 0x38, 0x597870u, 0x598ABDu);  // MainMenuScreen_BuildMissionListPage
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_MainMenuScreen_BuildMissionListPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x2CD);  // MainMenuScreen_BuildMissionListPage
     goto at598AF6;
 at598ABF:
     if (eax != 8) goto at598ACE;
     word38 = eax;
     ecx = esi;
-    enter(c, entry - 0x38, 0x597870u, 0x598ACCu);  // MainMenuScreen_BuildMissionListPage
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_MainMenuScreen_BuildMissionListPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x2DC);  // MainMenuScreen_BuildMissionListPage
     goto at598AF6;
 at598ACE:
     if (eax != 9) goto at598ADC;
     ecx = esi;
-    enter(c, entry - 0x34, 0x58C010u, 0x598ADAu);  // MainMenu_BuildMissionDetailPage
+    enter(c, entry - 0x34, game::exe::fn::mainMenu::buildMissionDetailPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x2EA);  // MainMenu_BuildMissionDetailPage
     goto at598AF6;
 at598ADC:
     if (eax != 0xBu) goto at598AEA;
     ecx = esi;
-    enter(c, entry - 0x34, 0x5886F0u, 0x598AE8u);  // MainMenu_BuildTacticalLibraryPage
+    enter(c, entry - 0x34, game::exe::fn::hud::BSP_MainMenu_BuildTacticalLibraryPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x2F8);  // MainMenu_BuildTacticalLibraryPage
     goto at598AF6;
 at598AEA:
     if (eax != 0xCu) goto at598AF6;
     ecx = esi;
-    enter(c, entry - 0x34, 0x594BF0u, 0x598AF6u);  // MainMenu_BuildObjectiveRows
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_MainMenu_BuildObjectiveRows, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x306);  // MainMenu_BuildObjectiveRows
 at598AF6:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x130) = x0.u[0];
     x0 = {};
     memory<u32>(esi + 0x184) = x0.u[0];
     memory<u32>(esi + 0x188) = x0.u[0];
     memory<u32>(esi + 0x18C) = x0.u[0];
-    ecx = memory<u32>(0xE1930Cu);
+    ecx = memory<u32>(game::exe::var::helpBar);
     word38 = 0;
-    enter(c, entry - 0x38, 0x549620u, 0x598B2Eu);  // MainMenuCommandOwner_SetHelpVariant
-    eax = memory<u32>(0xE198B8u);
+    enter(c, entry - 0x38, game::exe::fn::hud::BSP_MainMenuCommandOwner_SetHelpVariant, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x33E);  // MainMenuCommandOwner_SetHelpVariant
+    eax = memory<u32>(game::exe::var::menus::options);
     { const u32 result = u32(eax); zero = result == 0; }
     edi = word34;
     esi = word30;
     if (zero) goto at598B47;
     if (memory<u32>(eax + 0x40) == 0) goto at598B47;
     ecx = memory<u32>(eax + 0x40);
-    enter(c, entry - 0x2C, 0x5F6EF0u, 0x598B47u);  // OptionsScreen_SyncProfileValues
+    enter(c, entry - 0x2C, game::exe::fn::optionsScreen::syncProfileValues, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x357);  // OptionsScreen_SyncProfileValues
 at598B47:
     ecx = wordC;
     memory<u32>(x32::g_fs) = ecx;
@@ -282,7 +282,7 @@ at598B47:
 }
 
 x32::Rep rows[] = {
-    {0x5987F0, "auto_menu", "MainMenuScreen_Enter", enter_5987F0},
+    {s32(game::exe::fn::hud::BSP_MainMenuScreen_Enter), "auto_menu", "MainMenuScreen_Enter", enter_5987F0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -532,8 +532,8 @@ Object_20* XLiveSystem_Update(XLiveSystem* self, s32 arg1) {
                             ++value4;
                             object3 = advance(object3, 4);
                         } while (value4 < 14);
-                        sessionRecord.field_3C = 0x7d0000;
-                        sessionRecord.field_38 = 0x7d0000;
+                        sessionRecord.field_3C = game::exe::fn::other::fn_7D0000;
+                        sessionRecord.field_38 = game::exe::fn::other::fn_7D0000;
                         exe::function_575150(&self->field_174, &sessionRecord);
                     }
                     if (sessionRecord.field_20 >= 8u) exe::free(at<s32>(&sessionRecord, 12));
@@ -729,17 +729,17 @@ s32 XLiveVoice_SetMuteAllAndReapply(XLiveVoice* self, s32 slot, s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0xA47B80, "auto_network", "XLiveSystem_WriteSessionStats", GAME_MEMBER(XLiveSystem_WriteSessionStats)},
-    {0xA47EE0, "auto_network", "XLiveSystem_Construct", GAME_MEMBER(XLiveSystem_Construct)},
-    {0xA48330, "auto_network", "XLiveSystem_JoinSessionRecord", GAME_MEMBER(XLiveSystem_JoinSessionRecord)},
-    {0xA48450, "auto_network", "XLiveSystem_RefreshSessionRecords", GAME_MEMBER(XLiveSystem_RefreshSessionRecords)},
-    {0xA488D0, "auto_network", "XLiveSystem_Update", GAME_MEMBER(XLiveSystem_Update)},
-    {0xA48E90, "auto_network", "XLiveSystem_ClearByte4AndContinue_Slot1B4", GAME_MEMBER(XLiveSystem_ClearByte4AndContinue_Slot1B4)},
-    {0xA48F10, "auto_network", "XLiveVoice_Construct", GAME_MEMBER(XLiveVoice_Construct)},
-    {0xA49000, "auto_network", "XLiveVoice_GetLocalChatData", GAME_MEMBER(XLiveVoice_GetLocalChatData)},
-    {0xA49040, "auto_network", "XLiveVoice_SubmitIncomingChatData", GAME_MEMBER(XLiveVoice_SubmitIncomingChatData)},
-    {0xA49110, "auto_network", "XLiveVoice_ApplyTalkerPriority", GAME_MEMBER(XLiveVoice_ApplyTalkerPriority)},
-    {0xA49180, "auto_network", "XLiveVoice_SetMuteAllAndReapply", GAME_MEMBER(XLiveVoice_SetMuteAllAndReapply)},
+    {EXE_ROW(fn::network::XLiveSystem_WriteSessionStats), "auto_network", "XLiveSystem_WriteSessionStats", GAME_MEMBER(XLiveSystem_WriteSessionStats)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_Construct), "auto_network", "XLiveSystem_Construct", GAME_MEMBER(XLiveSystem_Construct)},
+    {EXE_ROW(fn::network::XLiveSystem_JoinSessionRecord), "auto_network", "XLiveSystem_JoinSessionRecord", GAME_MEMBER(XLiveSystem_JoinSessionRecord)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_RefreshSessionRecords), "auto_network", "XLiveSystem_RefreshSessionRecords", GAME_MEMBER(XLiveSystem_RefreshSessionRecords)},
+    {EXE_ROW(fn::network::XLiveSystem_Update), "auto_network", "XLiveSystem_Update", GAME_MEMBER(XLiveSystem_Update)},
+    {EXE_ROW(fn::network::XLiveSystem_ClearByte4AndContinue_Slot1B4), "auto_network", "XLiveSystem_ClearByte4AndContinue_Slot1B4", GAME_MEMBER(XLiveSystem_ClearByte4AndContinue_Slot1B4)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_Construct), "auto_network", "XLiveVoice_Construct", GAME_MEMBER(XLiveVoice_Construct)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_GetLocalChatData), "auto_network", "XLiveVoice_GetLocalChatData", GAME_MEMBER(XLiveVoice_GetLocalChatData)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_SubmitIncomingChatData), "auto_network", "XLiveVoice_SubmitIncomingChatData", GAME_MEMBER(XLiveVoice_SubmitIncomingChatData)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_ApplyTalkerPriority), "auto_network", "XLiveVoice_ApplyTalkerPriority", GAME_MEMBER(XLiveVoice_ApplyTalkerPriority)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_SetMuteAllAndReapply), "auto_network", "XLiveVoice_SetMuteAllAndReapply", GAME_MEMBER(XLiveVoice_SetMuteAllAndReapply)},
 };
 extern "C" const x32::Fn k3a_00A48450 = GAME_MEMBER(XLiveSystem_RefreshSessionRecords); extern "C" void k3_00A48450(x32::Cpu& c) { k3a_00A48450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49040 = GAME_MEMBER(XLiveVoice_SubmitIncomingChatData); extern "C" void k3_00A49040(x32::Cpu& c) { k3a_00A49040(c); }   // K3 direct target

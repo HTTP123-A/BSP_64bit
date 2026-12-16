@@ -51,7 +51,7 @@ s32 function_930780(UnitController* self, u32, s32 arg2, u32 arg3, Object_3* obj
         const s32 value5 = (self->blk - forceStaging) / 20;
         value4 = value5;
     }
-    if (u32(0xccccccc - value4) < arg3) exe::function_9302A0();
+    if (u32(s32(maxItems(20)) - value4) < arg3) exe::function_9302A0();
     s32 value6{};
     if (forceStaging == 0) {
         value6 = 0;
@@ -80,7 +80,7 @@ s32 function_930780(UnitController* self, u32, s32 arg2, u32 arg3, Object_3* obj
         return exe::function_92CA60(arg2, self->blk - value11, &local);
     }
     const s32 value13 = value >> 1;
-    auto* bad_alloc_std = u32(0xccccccc - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(20)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
     s32 value14{};
     if (forceStaging == 0) {
         value14 = 0;
@@ -239,12 +239,12 @@ void function_931AF0(UnitController* unitController, UnitController* unitControl
 }
 
 x32::Rep rows[] = {
-    {0x930520, "auto_ships", "vector20_buy", GAME_MEMBER(vector20_buy)},
-    {0x930780, "auto_ships", "function_930780", GAME_MEMBER(function_930780)},
-    {0x930CE0, "auto_ships", "function_930CE0", GAME_MEMBER(function_930CE0)},
-    {0x930F20, "auto_ships", "vector20_assign", GAME_MEMBER(vector20_assign)},
-    {0x931450, "auto_ships", "UnitController_PartNodeEntryVector_Resize", GAME_MEMBER(UnitController_PartNodeEntryVector_Resize)},
-    {0x931AF0, "auto_ships", "function_931AF0", GAME_CDECL(function_931AF0)},
+    {EXE_ROW(fn::other::vector20_buy_00930520), "auto_ships", "vector20_buy", GAME_MEMBER(vector20_buy)},
+    {EXE_ROW(fn::ships::fn_930780), "auto_ships", "function_930780", GAME_MEMBER(function_930780)},
+    {EXE_ROW(fn::ships::fn_930CE0), "auto_ships", "function_930CE0", GAME_MEMBER(function_930CE0)},
+    {EXE_ROW(fn::other::vector20_assign_00930f20), "auto_ships", "vector20_assign", GAME_MEMBER(vector20_assign)},
+    {EXE_ROW(fn::other::BSP_UnitController_PartNodeEntryVector_Resize), "auto_ships", "UnitController_PartNodeEntryVector_Resize", GAME_MEMBER(UnitController_PartNodeEntryVector_Resize)},
+    {EXE_ROW(fn::ships::fn_931AF0), "auto_ships", "function_931AF0", GAME_CDECL(function_931AF0)},
 };
 extern "C" const x32::Fn k3a_00930520 = GAME_MEMBER(vector20_buy); extern "C" void k3_00930520(x32::Cpu& c) { k3a_00930520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00930780 = GAME_MEMBER(function_930780); extern "C" void k3_00930780(x32::Cpu& c) { k3a_00930780(c); }   // K3 direct target

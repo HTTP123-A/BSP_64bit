@@ -4,11 +4,11 @@
 #include "xrenderce0c90_lc4_types.h"
 
 namespace game::xrenderce0c90_lc4 {
-inline s32& g_108FF44 = global<s32>(0x108FF44);
-inline s32& g_108FF48 = global<s32>(0x108FF48);
-inline s32& g_108FF4C = global<s32>(0x108FF4C);
+inline s32& g_108FF44 = global<s32>(game::exe::var::data::data_108FF44);
+inline s32& g_108FF48 = global<s32>(game::exe::var::data::data_108FF48);
+inline s32& g_108FF4C = global<s32>(game::exe::var::data::data_108FF4C);
 namespace exe {
-inline s32 D3D9SurfacePool_Destroy(Word self) { return call<s32>(0xB3E2B0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 D3D9SurfacePool_Destroy(Word self) { return call<s32>(game::exe::fn::render::D3D9SurfacePool_Destroy, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

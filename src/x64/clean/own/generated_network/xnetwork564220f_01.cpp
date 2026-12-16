@@ -120,7 +120,7 @@ void LeaderboardsScreen_Register(LeaderboardsScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x564220, "auto_network", "LeaderboardsScreen_Register", GAME_MEMBER(LeaderboardsScreen_Register)},
+    {EXE_ROW(fn::network::LeaderboardsScreen_Register), "auto_network", "LeaderboardsScreen_Register", GAME_MEMBER(LeaderboardsScreen_Register)},
 };
 const bool installed = install(rows);
 }  // namespace

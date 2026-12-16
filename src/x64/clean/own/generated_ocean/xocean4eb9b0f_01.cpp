@@ -18,27 +18,27 @@ void SceneRecord_ReadWaterProperties(SceneRecord* self, Object_2* record) {
         const s32 value_C = find4->field_C;
         auto* result = exe::ScenePropertyBag_FindByCString_B(value_C, kText__1LocalReflectionTint);
         const s32 value_C2 = result->field_C;
-        auto* find5 = exe::ScenePropertyBag_Find(value_C2, 0xce60ec);
+        auto* find5 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x = find5->type != 0 ? floatOf(find5->field_C) : float(find5->field_C);
         auto* color = &record->field_AE4;
         color->field_0 = x;
-        auto* find6 = exe::ScenePropertyBag_Find(value_C2, 0xce60e8);
+        auto* find6 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x2 = find6->type != 0 ? floatOf(find6->field_C) : float(find6->field_C);
         record->field_AE8 = x2;
-        auto* find7 = exe::ScenePropertyBag_Find(value_C2, 0xce60e4);
+        auto* find7 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x3 = find7->type != 0 ? floatOf(find7->field_C) : float(find7->field_C);
         record->field_AEC = x3;
         if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color);
         auto* result2 = exe::ScenePropertyBag_FindByCString_B(value_C, kText__1SprayTintColor);
         const s32 value_C3 = result2->field_C;
-        auto* find8 = exe::ScenePropertyBag_Find(value_C3, 0xce60ec);
+        auto* find8 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x4 = find8->type != 0 ? floatOf(find8->field_C) : float(find8->field_C);
         auto* color2 = &record->field_B30;
         color2->field_0 = x4;
-        auto* find9 = exe::ScenePropertyBag_Find(value_C3, 0xce60e8);
+        auto* find9 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x5 = find9->type != 0 ? floatOf(find9->field_C) : float(find9->field_C);
         record->field_B34 = x5;
-        auto* find10 = exe::ScenePropertyBag_Find(value_C3, 0xce60e4);
+        auto* find10 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x6 = find10->type != 0 ? floatOf(find10->field_C) : float(find10->field_C);
         record->field_B38 = x6;
         exe::Color_LinearizeRgbGamma22(color2);
@@ -71,40 +71,40 @@ void SceneRecord_ReadWaterProperties(SceneRecord* self, Object_2* record) {
         }
         auto* result3 = exe::ScenePropertyBag_FindByCString_B(value_C, kText__1ReflectionTint);
         const s32 value_C4 = result3->field_C;
-        auto* find18 = exe::ScenePropertyBag_Find(value_C4, 0xce60ec);
+        auto* find18 = exe::ScenePropertyBag_Find(value_C4, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x14 = find18->type != 0 ? floatOf(find18->field_C) : float(find18->field_C);
         auto* color3 = &record->field_AF4;
         color3->field_0 = x14;
-        auto* find19 = exe::ScenePropertyBag_Find(value_C4, 0xce60e8);
+        auto* find19 = exe::ScenePropertyBag_Find(value_C4, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x15 = find19->type != 0 ? floatOf(find19->field_C) : float(find19->field_C);
         record->field_AF8 = x15;
-        auto* find20 = exe::ScenePropertyBag_Find(value_C4, 0xce60e4);
+        auto* find20 = exe::ScenePropertyBag_Find(value_C4, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x16 = find20->type != 0 ? floatOf(find20->field_C) : float(find20->field_C);
         record->field_AFC = x16;
         if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color3);
         auto* result4 = exe::ScenePropertyBag_FindByCString_B(value_C, kText__1RefractionTint);
         const s32 value_C5 = result4->field_C;
-        auto* find21 = exe::ScenePropertyBag_Find(value_C5, 0xce60ec);
+        auto* find21 = exe::ScenePropertyBag_Find(value_C5, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x17 = find21->type != 0 ? floatOf(find21->field_C) : float(find21->field_C);
         auto* color4 = &record->field_B04;
         color4->field_0 = x17;
-        auto* find22 = exe::ScenePropertyBag_Find(value_C5, 0xce60e8);
+        auto* find22 = exe::ScenePropertyBag_Find(value_C5, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x18 = find22->type != 0 ? floatOf(find22->field_C) : float(find22->field_C);
         record->field_B08 = x18;
-        auto* find23 = exe::ScenePropertyBag_Find(value_C5, 0xce60e4);
+        auto* find23 = exe::ScenePropertyBag_Find(value_C5, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x19 = find23->type != 0 ? floatOf(find23->field_C) : float(find23->field_C);
         record->field_B0C = x19;
         if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color4);
         auto* result5 = exe::ScenePropertyBag_FindByCString_B(value_C, kText__1UWRefractionTint);
         const s32 value_C6 = result5->field_C;
-        auto* find24 = exe::ScenePropertyBag_Find(value_C6, 0xce60ec);
+        auto* find24 = exe::ScenePropertyBag_Find(value_C6, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x20 = find24->type != 0 ? floatOf(find24->field_C) : float(find24->field_C);
         auto* color5 = &record->field_B14;
         color5->field_0 = x20;
-        auto* find25 = exe::ScenePropertyBag_Find(value_C6, 0xce60e8);
+        auto* find25 = exe::ScenePropertyBag_Find(value_C6, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x21 = find25->type != 0 ? floatOf(find25->field_C) : float(find25->field_C);
         record->field_B18 = x21;
-        auto* find26 = exe::ScenePropertyBag_Find(value_C6, 0xce60e4);
+        auto* find26 = exe::ScenePropertyBag_Find(value_C6, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x22 = find26->type != 0 ? floatOf(find26->field_C) : float(find26->field_C);
         record->field_B1C = x22;
         if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color5);
@@ -131,14 +131,14 @@ void SceneRecord_ReadWaterProperties(SceneRecord* self, Object_2* record) {
         record->field_B58 = x29;
         auto* result6 = exe::ScenePropertyBag_FindByCString_B(value_C, kText_RefrSpecularColor);
         const s32 value_C7 = result6->field_C;
-        auto* find34 = exe::ScenePropertyBag_Find(value_C7, 0xce60ec);
+        auto* find34 = exe::ScenePropertyBag_Find(value_C7, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x30 = find34->type != 0 ? floatOf(find34->field_C) : float(find34->field_C);
         auto* color6 = &record->field_B74;
         color6->field_0 = x30;
-        auto* find35 = exe::ScenePropertyBag_Find(value_C7, 0xce60e8);
+        auto* find35 = exe::ScenePropertyBag_Find(value_C7, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x31 = find35->type != 0 ? floatOf(find35->field_C) : float(find35->field_C);
         record->field_B78 = x31;
-        auto* find36 = exe::ScenePropertyBag_Find(value_C7, 0xce60e4);
+        auto* find36 = exe::ScenePropertyBag_Find(value_C7, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x33 = find36->type != 0 ? floatOf(find36->field_C) : float(find36->field_C);
         record->field_B7C = x33;
         if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color6);
@@ -312,14 +312,14 @@ void SceneRecord_ReadWaterProperties(SceneRecord* self, Object_2* record) {
         if (exe::ScenePropertyBag_FindByCString_A(value_C11, kText_CausticsColor) != 0) {
             auto* result7 = exe::ScenePropertyBag_FindByCString_B(value_C11, kText_CausticsColor);
             const s32 value_C12 = result7->field_C;
-            auto* find77 = exe::ScenePropertyBag_Find(value_C12, 0xce60ec);
+            auto* find77 = exe::ScenePropertyBag_Find(value_C12, s32(game::exe::var::rdata::rdata_CE60EC));
             const float x66 = find77->type != 0 ? floatOf(find77->field_C) : float(find77->field_C);
             auto* color7 = &record->field_ABC;
             color7->field_0 = x66;
-            auto* find78 = exe::ScenePropertyBag_Find(value_C12, 0xce60e8);
+            auto* find78 = exe::ScenePropertyBag_Find(value_C12, s32(game::exe::var::rdata::rdata_CE60E8));
             const float x67 = find78->type != 0 ? floatOf(find78->field_C) : float(find78->field_C);
             record->field_AC0 = x67;
-            auto* find79 = exe::ScenePropertyBag_Find(value_C12, 0xce60e4);
+            auto* find79 = exe::ScenePropertyBag_Find(value_C12, s32(game::exe::var::rdata::rdata_CE60E4));
             const float x68 = find79->type != 0 ? floatOf(find79->field_C) : float(find79->field_C);
             record->field_AC4 = x68;
             if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color7);
@@ -366,17 +366,17 @@ void SceneRecord_ReadWaterProperties(SceneRecord* self, Object_2* record) {
                 auto* result8 = exe::ScenePropertyBag_FindByCString_B(value_C13, kText_UWFogColor);
                 const s32 value_C14 = result8->field_C;
                 if (value_C14 != 0) {
-                    auto* find87 = exe::ScenePropertyBag_Find(value_C14, 0xce60ec);
+                    auto* find87 = exe::ScenePropertyBag_Find(value_C14, s32(game::exe::var::rdata::rdata_CE60EC));
                     const float x75 = find87->type != 0 ? floatOf(find87->field_C) : float(find87->field_C);
                     auto* color8 = &record->field_AA8;
                     color8->field_0 = x75;
-                    auto* find88 = exe::ScenePropertyBag_Find(value_C14, 0xce60e8);
+                    auto* find88 = exe::ScenePropertyBag_Find(value_C14, s32(game::exe::var::rdata::rdata_CE60E8));
                     const float x76 = find88->type != 0 ? floatOf(find88->field_C) : float(find88->field_C);
                     record->field_AAC = x76;
-                    auto* find89 = exe::ScenePropertyBag_Find(value_C14, 0xce60e4);
+                    auto* find89 = exe::ScenePropertyBag_Find(value_C14, s32(game::exe::var::rdata::rdata_CE60E4));
                     const float x77 = find89->type != 0 ? floatOf(find89->field_C) : float(find89->field_C);
                     record->field_AB0 = x77;
-                    auto* find90 = exe::ScenePropertyBag_Find(value_C14, 0xce9304);
+                    auto* find90 = exe::ScenePropertyBag_Find(value_C14, s32(game::exe::var::rdata::rdata_CE9304));
                     const float x78 = find90->type != 0 ? floatOf(find90->field_C) : float(find90->field_C);
                     exe::Color_ScaleRgbaByScalar(color8, x78);
                     auto* find91 = exe::ScenePropertyBag_Find(value_C14, kText_MaxDarken);
@@ -394,7 +394,7 @@ void SceneRecord_ReadWaterProperties(SceneRecord* self, Object_2* record) {
 }
 
 x32::Rep rows[] = {
-    {0x4EB9B0, "auto_ocean", "SceneRecord_ReadWaterProperties", GAME_REGISTERS(SceneRecord_ReadWaterProperties)},
+    {EXE_ROW(fn::ocean::BSP_SceneRecord_ReadWaterProperties), "auto_ocean", "SceneRecord_ReadWaterProperties", GAME_REGISTERS(SceneRecord_ReadWaterProperties)},
 };
 const bool installed = install(rows);
 }  // namespace

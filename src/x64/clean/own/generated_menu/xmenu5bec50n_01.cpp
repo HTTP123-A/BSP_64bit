@@ -68,9 +68,9 @@ void HudMinimapScreen_Register(HudMinimapScreen* self) {
         if (string2->length != 0) std::memcpy(string.characters.get(), string2->characters.get(), u32(length2));
     }
     do {
-        s32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, 0xce7898, 0x7fffffff);
+        s32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CE7898), 0x7fffffff);
         if (reverseFindAnyByte == -1) {
-            reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, 0xce7894, 0x7fffffff);
+            reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CE7894), 0x7fffffff);
             if (reverseFindAnyByte == -1) break;
         }
         auto* substring = exe::NativeString_Substring(&string, advance(&string, 16), reverseFindAnyByte + 1, length2 - reverseFindAnyByte - 5);
@@ -209,7 +209,7 @@ void HudMinimapScreen_Register(HudMinimapScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5BEC50, "auto_menu", "HudMinimapScreen_Register", GAME_MEMBER(HudMinimapScreen_Register)},
+    {EXE_ROW(fn::menu::HudMinimapScreen_Register), "auto_menu", "HudMinimapScreen_Register", GAME_MEMBER(HudMinimapScreen_Register)},
 };
 const bool installed = install(rows);
 }  // namespace

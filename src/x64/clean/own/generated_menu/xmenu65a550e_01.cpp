@@ -29,7 +29,7 @@ void enter_65A550(Cpu& c) {
     if (less || zero) goto at65A596;
 at65A577:
     if (esi != memory<u32>(ebx + 4)) goto at65A581;
-    enter(c, entry - 0x2C, 0xBF6713u, 0x65A581u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x2C, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x31);  // LIBCRT_unmatched_00bf6713
 at65A581:
     eax = word20;
     esi = memory<u32>(esi);
@@ -43,7 +43,7 @@ at65A596:
     word1C = ecx;
     word34 = ebx;
     ecx = edi;
-    enter(c, entry - 0x34, 0x65A4D0u, 0x65A5A9u);  // HudSupportManager_UnitSlotKind
+    enter(c, entry - 0x34, game::exe::fn::hud::BSP_HudSupportManager_UnitSlotKind, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x59);  // HudSupportManager_UnitSlotKind
     ecx = word1C;
     memory<u32>(entry + ecx * 4 - 0x10) = eax;
     eax = ecx - 1;
@@ -62,22 +62,22 @@ at65A5D0:
     if (zero) goto at65A5E1;
     if (ebx == ebx) goto at65A5E6;
 at65A5E1:
-    enter(c, entry - 0x2C, 0xBF6713u, 0x65A5E6u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x2C, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x96);  // LIBCRT_unmatched_00bf6713
 at65A5E6:
     if (esi != word14) goto at65A5EF;
     esi = memory<u32>(ebx + 4);
 at65A5EF:
     if (ebx != 0) goto at65A5F8;
-    enter(c, entry - 0x2C, 0xBF6713u, 0x65A5F8u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x2C, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0xA8);  // LIBCRT_unmatched_00bf6713
 at65A5F8:
     esi = memory<u32>(esi + 4);
     if (esi != memory<u32>(ebx + 4)) goto at65A605;
-    enter(c, entry - 0x2C, 0xBF6713u, 0x65A605u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x2C, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0xB5);  // LIBCRT_unmatched_00bf6713
 at65A605:
     word30 = esi;
     word34 = ebx;
     ecx = edi;
-    enter(c, entry - 0x34, 0x65A4D0u, 0x65A60Eu);  // HudSupportManager_UnitSlotKind
+    enter(c, entry - 0x34, game::exe::fn::hud::BSP_HudSupportManager_UnitSlotKind, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0xBE);  // HudSupportManager_UnitSlotKind
     ecx = word1C;
     memory<u32>(entry + ecx * 4 - 0x10) = eax;
     { const u32 left = ecx, right = 1, result = u32(left - right); ecx = result; negative = s32(result) < 0; }
@@ -92,10 +92,10 @@ at65A61F:
 at65A630:
     eax = ebx;
     if (eax != 0) goto at65A63B;
-    enter(c, entry - 0x30, 0xBF6713u, 0x65A63Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x30, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0xEB);  // LIBCRT_unmatched_00bf6713
 at65A63B:
     if (esi != memory<u32>(ebx + 4)) goto at65A645;
-    enter(c, entry - 0x30, 0xBF6713u, 0x65A645u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x30, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0xF5);  // LIBCRT_unmatched_00bf6713
 at65A645:
     esi = memory<u32>(esi);
     ebp += 1;
@@ -107,11 +107,11 @@ at65A652:
 at65A660:
     eax = ebx;
     if (eax != 0) goto at65A66B;
-    enter(c, entry - 0x30, 0xBF6713u, 0x65A66Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x30, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x11B);  // LIBCRT_unmatched_00bf6713
 at65A66B:
     eax = ebx;
     if (esi != memory<u32>(eax + 4)) goto at65A677;
-    enter(c, entry - 0x30, 0xBF6713u, 0x65A677u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x30, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x127);  // LIBCRT_unmatched_00bf6713
 at65A677:
     edx = memory<u32>(ebx + 4);
     esi = memory<u32>(esi);
@@ -119,7 +119,7 @@ at65A677:
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     word14 = edx;
     if (zero) goto at65A68B;
-    enter(c, entry - 0x30, 0xBF6713u, 0x65A68Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x30, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x13B);  // LIBCRT_unmatched_00bf6713
 at65A68B:
     if (esi != word14) goto at65A69F;
     if (memory<u32>(edi + 0x1F4) <= 4) goto at65A6BB;
@@ -130,7 +130,7 @@ at65A69F:
     eax = ebx;
     word38 = eax;
     ecx = edi;
-    enter(c, entry - 0x38, 0x65A4D0u, 0x65A6AAu);  // HudSupportManager_UnitSlotKind
+    enter(c, entry - 0x38, game::exe::fn::hud::BSP_HudSupportManager_UnitSlotKind, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x15A);  // HudSupportManager_UnitSlotKind
     word20 += 1;
     memory<u32>(entry + ebp * 4 - 0x10) = eax;
     ebp += 1;
@@ -145,7 +145,7 @@ at65A6D0:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x34);
     word30 = 0;
-    enter(c, entry - 0x30, eax, 0x65A6DBu);
+    enter(c, entry - 0x30, eax, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x18B);
     edi += 4;
     ebx -= 1;
     if (ebx != 0) goto at65A6D0;
@@ -158,7 +158,7 @@ at65A6F0:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x34);
     word30 = 1;
-    enter(c, entry - 0x30, eax, 0x65A6FBu);
+    enter(c, entry - 0x30, eax, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x1AB);
     fpu.push(1.0);
     ecx = memory<u32>(esi);
     eax = memory<u16>(entry + edi * 4 - 0x10);
@@ -168,14 +168,14 @@ at65A6F0:
     part<float>(word30, 0) = float(fpu.pop());
     word34 = 0;
     word38 = eax;
-    enter(c, entry - 0x38, edx, 0x65A715u);
+    enter(c, entry - 0x38, edx, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x1C5);
     { const u32 left = memory<u32>(entry + edi * 4 - 0x10), right = 3, result = u32(left - right); zero = result == 0; }
     ecx = memory<u32>(esi + 0x10);
     eax = memory<u32>(ecx);
     eax = memory<u32>(eax + 0x34);
     setLow(edx, (!zero) ? 1 : 0);
     word30 = edx;
-    enter(c, entry - 0x30, eax, 0x65A728u);
+    enter(c, entry - 0x30, eax, game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip + 0x1D8);
     edi += 1;
     esi += 4;
     if (s32(edi) < s32(ebx)) goto at65A6F0;
@@ -329,9 +329,9 @@ void HudSupportManager_LayoutNameLabel(HudSupportManager* self, s32 extra) {
     string.length = bitsOf(guiText_170->width / 9.6e+02f);
     if (floatOf(string.length) == 0.0f) {
         s32 value_F0 = guiText_170->field_F0;
-        if (value_F0 == 0) value_F0 = 0xe19834;
+        if (value_F0 == 0) value_F0 = game::exe::var::data::data_E19834;
         exe::NativeString_ConstructFromWideLowBytes(&string, value_F0);
-        exe::GuiText_SetLocalisedCString(self->guiText_170, extra, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(self->guiText_170, extra, s32(game::exe::var::strings::empty), 1);
         exe::GuiText_SetLocalisedSource(self->guiText_170, extra, &string, 1);
         string.destroy();
     }
@@ -410,17 +410,17 @@ void enter_65BBC0(Cpu& c) { enterPrivate(c, 0, [&] { return HudSupportManager_La
 void enter_65BD90(Cpu& c) { enterPrivate(c, 1, [&] { return HudSupportManagerScreen_UpdateNameLabelFade(incoming<HudSupportManagerScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x65A550, "auto_menu", "HudSupportManagerScreen_UpdateSlotStrip", enter_65A550},
-    {0x65AB40, "auto_menu", "HudSupportManager_GetCatalogEntryAtIndex", GAME_MEMBER(HudSupportManager_GetCatalogEntryAtIndex)},
-    {0x65ABB0, "auto_menu", "HudSupportManager_ClearLoadoutIcons", GAME_MEMBER(HudSupportManager_ClearLoadoutIcons)},
-    {0x65AC30, "auto_menu", "HudSupportManager_GetSelectedStockCount", GAME_MEMBER(HudSupportManager_GetSelectedStockCount)},
-    {0x65AE90, "auto_menu", "HudSupportManager_GetCatalogEntry2E4AtIndex", GAME_MEMBER(HudSupportManager_GetCatalogEntry2E4AtIndex)},
-    {0x65B1F0, "auto_menu", "function_65B1F0", GAME_MEMBER(function_65B1F0)},
-    {0x65BB00, "auto_menu", "UnitSlotEntry_Destroy", GAME_MEMBER(UnitSlotEntry_Destroy)},
-    {0x65BBA0, "auto_menu", "HudSupportManagerScreen_ListRemove", GAME_MEMBER(HudSupportManagerScreen_ListRemove)},
-    {0x65BBC0, "auto_menu", "HudSupportManager_LayoutNameLabel", enter_65BBC0},
-    {0x65BD90, "auto_menu", "HudSupportManagerScreen_UpdateNameLabelFade", enter_65BD90},
-    {0x65C9A0, "auto_menu", "HudSupportManagerScreen_SelectValue", GAME_MEMBER(HudSupportManagerScreen_SelectValue)},
+    {s32(game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateSlotStrip), "auto_menu", "HudSupportManagerScreen_UpdateSlotStrip", enter_65A550},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_GetCatalogEntryAtIndex), "auto_menu", "HudSupportManager_GetCatalogEntryAtIndex", GAME_MEMBER(HudSupportManager_GetCatalogEntryAtIndex)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_ClearLoadoutIcons), "auto_menu", "HudSupportManager_ClearLoadoutIcons", GAME_MEMBER(HudSupportManager_ClearLoadoutIcons)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_GetSelectedStockCount), "auto_menu", "HudSupportManager_GetSelectedStockCount", GAME_MEMBER(HudSupportManager_GetSelectedStockCount)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_GetCatalogEntry2E4AtIndex), "auto_menu", "HudSupportManager_GetCatalogEntry2E4AtIndex", GAME_MEMBER(HudSupportManager_GetCatalogEntry2E4AtIndex)},
+    {EXE_ROW(fn::menu::fn_65B1F0), "auto_menu", "function_65B1F0", GAME_MEMBER(function_65B1F0)},
+    {EXE_ROW(fn::other::BSP_UnitSlotEntry_Destroy), "auto_menu", "UnitSlotEntry_Destroy", GAME_MEMBER(UnitSlotEntry_Destroy)},
+    {EXE_ROW(fn::hudSupportManagerScreen::listRemove), "auto_menu", "HudSupportManagerScreen_ListRemove", GAME_MEMBER(HudSupportManagerScreen_ListRemove)},
+    {s32(game::exe::fn::hud::BSP_HudSupportManager_LayoutNameLabel), "auto_menu", "HudSupportManager_LayoutNameLabel", enter_65BBC0},
+    {s32(game::exe::fn::hud::BSP_HudSupportManagerScreen_UpdateNameLabelFade), "auto_menu", "HudSupportManagerScreen_UpdateNameLabelFade", enter_65BD90},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_SelectValue), "auto_menu", "HudSupportManagerScreen_SelectValue", GAME_MEMBER(HudSupportManagerScreen_SelectValue)},
 };
 extern "C" const x32::Fn k3a_0065ABB0 = GAME_MEMBER(HudSupportManager_ClearLoadoutIcons); extern "C" void k3_0065ABB0(x32::Cpu& c) { k3a_0065ABB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0065B1F0 = GAME_MEMBER(function_65B1F0); extern "C" void k3_0065B1F0(x32::Cpu& c) { k3a_0065B1F0(c); }   // K3 direct target

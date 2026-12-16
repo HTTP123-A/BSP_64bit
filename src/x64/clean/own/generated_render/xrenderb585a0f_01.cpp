@@ -708,7 +708,7 @@ void ShaderStateDefinitions_Initialize(ShaderStateDefinitions* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB585A0, "auto_render", "ShaderStateDefinitions_Initialize", GAME_MEMBER(ShaderStateDefinitions_Initialize)},
+    {EXE_ROW(fn::render::BSP_ShaderStateDefinitions_Initialize), "auto_render", "ShaderStateDefinitions_Initialize", GAME_MEMBER(ShaderStateDefinitions_Initialize)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -27,7 +27,7 @@ void enter_B95750(Cpu& c) {
     word9F0 = 0x1105u;
     ecx = entry - 0x9C8;
     word9C8 = 0;
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCF9058u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF9058));
     part<u8>(word4, 0) = u8(1);
     part<u8>(word4, 1) = u8(0);
     part<float>(word9DC, 0) = float(fpu.pop());
@@ -35,15 +35,15 @@ void enter_B95750(Cpu& c) {
     memory<float>(esi + 0x78) = float(fpu[0]);
     fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x8C));
     memory<float>(esi + 0x7C) = float(fpu.pop());
-    enter(c, entry - 0x9F0, 0xBF0CF0u, 0xB957A0u);  // RandomState_Seed
-    word9D8 = 0xFFFFFFE0u;
+    enter(c, entry - 0x9F0, game::exe::fn::other::BSP_RandomState_Seed, game::exe::fn::ocean::buildSpectrum + 0x50);  // RandomState_Seed
+    word9D8 = u32(-32);
     edi = 0;
     ebx = ebx;
 atB957B0:
     fpu.push(part<s32>(word9D8, 0));
-    ebp = 0xFFFFFFE0u;
+    ebp = u32(-32);
     word9DC = ebp;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD638E8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D638E8));
     part<float>(word9D4, 0) = float(fpu.pop());
 atB957C7:
     fpu.push(1.0);
@@ -51,31 +51,31 @@ atB957C7:
     ecx = entry - 0x9C8;
     fpu.push(0.0);
     part<float>(word9F4, 0) = float(fpu.pop());
-    enter(c, entry - 0x9F4, 0xBF0DF0u, 0xB957DEu);  // RandomState_NormalFloat_00bf0df0
+    enter(c, entry - 0x9F4, game::exe::fn::other::BSP_RandomState_NormalFloat_00bf0df0, game::exe::fn::ocean::buildSpectrum + 0x8E);  // RandomState_NormalFloat_00bf0df0
     part<float>(word9E0, 0) = float(fpu.pop());
     fpu.push(1.0);
     part<float>(word9F0, 0) = float(fpu.pop());
     ecx = entry - 0x9C8;
     fpu.push(0.0);
     part<float>(word9F4, 0) = float(fpu.pop());
-    enter(c, entry - 0x9F4, 0xBF0DF0u, 0xB957F9u);  // RandomState_NormalFloat_00bf0df0
+    enter(c, entry - 0x9F4, game::exe::fn::other::BSP_RandomState_NormalFloat_00bf0df0, game::exe::fn::ocean::buildSpectrum + 0xA9);  // RandomState_NormalFloat_00bf0df0
     part<float>(word9D0, 0) = float(fpu.pop());
     fpu.push(part<float>(word9D4, 0));
     part<float>(word9F0, 0) = float(fpu.pop());
     ecx = esi;
     fpu.push(part<s32>(word9DC, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD638E8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D638E8));
     part<float>(word9DC, 0) = float(fpu.pop());
     fpu.push(part<float>(word9DC, 0));
     part<float>(word9F4, 0) = float(fpu.pop());
-    enter(c, entry - 0x9F4, 0xB94CA0u, 0xB95824u);  // OceanSpectrum_PhillipsTerm
+    enter(c, entry - 0x9F4, game::exe::fn::ocean::BSP_OceanSpectrum_PhillipsTerm, game::exe::fn::ocean::buildSpectrum + 0xD4);  // OceanSpectrum_PhillipsTerm
     fpu[0] = fpu.root(fpu[0]);  // sqrt
     part<float>(word9DC, 0) = float(fpu.pop());
     fpu.push(part<float>(word9DC, 0));
     ecx = memory<u32>(esi + 0x10);
     { const u32 result = u32(ecx); zero = result == 0; }
     part<float>(word9DC, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0x109048Cu));
+    fpu.push(memory<float>(game::exe::var::data::data_109048C));
     fpu[0] = fpu.mul(fpu[0], part<float>(word9DC, 0));
     part<float>(word9DC, 0) = float(fpu.pop());
     fpu.push(part<float>(word9D0, 0));
@@ -92,7 +92,7 @@ atB957C7:
     eax = u32(s32(eax) >> 3);
     if (edi < eax) goto atB95875;
 atB95870:
-    enter(c, entry - 0x9EC, 0xBF6713u, 0xB95875u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x9EC, game::exe::fn::crt::invalidParameter, game::exe::fn::ocean::buildSpectrum + 0x125);  // LIBCRT_unmatched_00bf6713
 atB95875:
     eax = memory<u32>(esi + 0x10);
     { const u32 bits = word9D0; x0 = {}; x0.u[0] = bits; }
@@ -107,21 +107,21 @@ atB95875:
     if (less || zero) goto atB957C7;
     word9D8 += 1;
     if (s32(edi) <= 4160) goto atB957B0;
-    word9DC = 0xFFFFFFE0u;
+    word9DC = u32(-32);
     edi = 0;
     edi = edi;
 atB958C0:
     fpu.push(part<s32>(word9DC, 0));
-    ebp = 0xFFFFFFE0u;
+    ebp = u32(-32);
     word9D8 = ebp;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD638E8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D638E8));
     part<float>(word9E0, 0) = float(fpu.pop());
     fpu.push(part<float>(word9E0, 0));
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     part<float>(word9D4, 0) = float(fpu.pop());
 atB958E1:
     fpu.push(part<s32>(word9D8, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD638E8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D638E8));
     part<float>(word9E0, 0) = float(fpu.pop());
     fpu.push(part<float>(word9E0, 0));
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
@@ -135,11 +135,11 @@ atB958E1:
     fpu.push(part<float>(word9E0, 0));
     part<float>(word9D8, 0) = float(fpu.pop());
     fpu.push(part<float>(word9D8, 0));
-    fpu.push(memory<float>(0xCF7FE8u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CF7FE8));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto atB95938;
-    { const u32 bits = memory<u32>(0xCF7FE8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CF7FE8); x0 = {}; x0.u[0] = bits; }
     word9D8 = x0.u[0];
 atB95938:
     ecx = memory<u32>(esi + 0x60);
@@ -149,7 +149,7 @@ atB95938:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto atB95950;
 atB9594B:
-    enter(c, entry - 0x9EC, 0xBF6713u, 0xB95950u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x9EC, game::exe::fn::crt::invalidParameter, game::exe::fn::ocean::buildSpectrum + 0x200);  // LIBCRT_unmatched_00bf6713
 atB95950:
     fpu.push(part<float>(word9D8, 0));
     ecx = memory<u32>(esi + 0x60);
@@ -165,7 +165,7 @@ atB95950:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto atB9597E;
 atB95979:
-    enter(c, entry - 0x9EC, 0xBF6713u, 0xB9597Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x9EC, game::exe::fn::crt::invalidParameter, game::exe::fn::ocean::buildSpectrum + 0x22E);  // LIBCRT_unmatched_00bf6713
 atB9597E:
     ebp += 1;
     edi += 1;
@@ -174,20 +174,20 @@ atB9597E:
     if (less) goto atB958E1;
     word9DC += 1;
     if (s32(edi) < 4096) goto atB958C0;
-    word9DC = 0xFFFFFFE0u;
+    word9DC = u32(-32);
     edi = 0;
 atB959B0:
     fpu.push(part<s32>(word9DC, 0));
-    ebp = 0xFFFFFFE0u;
+    ebp = u32(-32);
     word9D8 = ebp;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD638E8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D638E8));
     part<float>(word9E0, 0) = float(fpu.pop());
     fpu.push(part<float>(word9E0, 0));
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     part<float>(word9D4, 0) = float(fpu.pop());
 atB959D1:
     fpu.push(part<s32>(word9D8, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD638E8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D638E8));
     part<float>(word9E0, 0) = float(fpu.pop());
     fpu.push(part<float>(word9E0, 0));
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
@@ -199,7 +199,7 @@ atB959D1:
     fpu[0] = fpu.root(fpu[0]);  // sqrt
     part<float>(word9E0, 0) = float(fpu.pop());
     fpu.push(part<float>(word9E0, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF9058u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF9058));
     part<float>(word9E0, 0) = float(fpu.pop());
     fpu.push(part<float>(word9E0, 0));
     fpu[0] = fpu.root(fpu[0]);  // sqrt
@@ -214,7 +214,7 @@ atB959D1:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto atB95A3D;
 atB95A38:
-    enter(c, entry - 0x9EC, 0xBF6713u, 0xB95A3Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x9EC, game::exe::fn::crt::invalidParameter, game::exe::fn::ocean::buildSpectrum + 0x2ED);  // LIBCRT_unmatched_00bf6713
 atB95A3D:
     edx = memory<u32>(esi + 0x50);
     { const u32 bits = word9E0; x0 = {}; x0.u[0] = bits; }
@@ -226,7 +226,7 @@ atB95A3D:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto atB95A63;
 atB95A5E:
-    enter(c, entry - 0x9EC, 0xBF6713u, 0xB95A63u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x9EC, game::exe::fn::crt::invalidParameter, game::exe::fn::ocean::buildSpectrum + 0x313);  // LIBCRT_unmatched_00bf6713
 atB95A63:
     ebp += 1;
     edi += 1;
@@ -238,7 +238,7 @@ atB95A63:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x10);
     ecx = esi;
-    enter(c, entry - 0x9EC, edx, 0xB95A90u);
+    enter(c, entry - 0x9EC, edx, game::exe::fn::ocean::buildSpectrum + 0x340);
     edi = word9EC;
     esi = word9E8;
     ebp = word9E4;
@@ -388,15 +388,15 @@ atBCD41D:
     if (zero) goto atBCD46C;
     eax -= 1;
     if (eax == 0) goto atBCD446;
-    word5C = 0xD65740u;
-    word60 = 0xD65780u;
+    word5C = game::exe::var::rdata::rdata_D65740;
+    word60 = game::exe::var::rdata::rdata_D65780;
     word64 = esi;
     goto atBCD47C;
 atBCD446:
-    eax = 0xD656C0u;
+    eax = game::exe::var::rdata::rdata_D656C0;
     eax -= 0x202u;
     word5C = eax;
-    eax = 0xD65700u;
+    eax = game::exe::var::rdata::rdata_D65700;
     eax -= 0x202u;
     word60 = eax;
     word64 = 0x100u;
@@ -616,8 +616,8 @@ atBCD708:
 }
 
 x32::Rep rows[] = {
-    {0xB95750, "lanec_ocean", "OceanSpectrum_BuildInitial", enter_B95750},
-    {0xBCD290, "lanec_ocean", "sub_BCD290", enter_BCD290},
+    {s32(game::exe::fn::ocean::buildSpectrum), "lanec_ocean", "OceanSpectrum_BuildInitial", enter_B95750},
+    {s32(game::exe::fn::scene::fn_BCD290), "lanec_ocean", "sub_BCD290", enter_BCD290},
 };
 const bool installed = install(rows);
 }  // namespace

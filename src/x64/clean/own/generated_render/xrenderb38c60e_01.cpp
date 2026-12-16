@@ -36,7 +36,7 @@ void ShaderBuilder_AppendSystemConstant(ShaderBuilder* self, ShaderConstant* sha
             std::memcpy(characters + length2, pointer<void>(constructSignedDecimal->field_4), u32(value_0));
         }
         string2.destroy();
-        auto* assign2 = exe::NativeString_Assign(&string2, 0xce584c);
+        auto* assign2 = exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE584C));
         const s32 length3 = assign2->length;
         if (length3 != 0) {
             const s32 length4 = string.length;
@@ -49,49 +49,49 @@ void ShaderBuilder_AppendSystemConstant(ShaderBuilder* self, ShaderConstant* sha
     if (exe::ShaderConstant_GetSecondDimension(shaderConstant) <= pointer<char>(0x1)) {
         if (exe::ShaderConstant_GetArrayCount(shaderConstant) <= pointer<char>(0x1)) {
             if (exe::ShaderConstant_GetFirstDimension(shaderConstant) <= pointer<char>(0x1)) {
-                auto* p = characters ? characters : pointer<char>(0x108D6F2);
+                auto* p = characters ? characters : pointer<char>(game::exe::var::data::data_108D6F2);
                 auto* nameHeader = exe::ShaderConstant_GetNameHeader(shaderConstant);
                 auto* sizedStoragePool_4 = nameHeader->sizedStoragePool_4.get();
-                if (!sizedStoragePool_4) sizedStoragePool_4 = pointer<char>(0x108D6F2);
+                if (!sizedStoragePool_4) sizedStoragePool_4 = pointer<char>(game::exe::var::data::data_108D6F2);
                 exe::ShaderSource_AppendFormattedLine(&self->field_4C, kText_float_s_s, sizedStoragePool_4, p);
             }
             else {
-                auto* p2 = characters ? characters : pointer<char>(0x108D6F2);
+                auto* p2 = characters ? characters : pointer<char>(game::exe::var::data::data_108D6F2);
                 auto* nameHeader2 = exe::ShaderConstant_GetNameHeader(shaderConstant);
                 auto* sizedStoragePool_42 = nameHeader2->sizedStoragePool_4.get();
-                if (!sizedStoragePool_42) sizedStoragePool_42 = pointer<char>(0x108D6F2);
+                if (!sizedStoragePool_42) sizedStoragePool_42 = pointer<char>(game::exe::var::data::data_108D6F2);
                 exe::ShaderSource_AppendFormattedLine(&self->field_4C, kText_float_i_s_s, exe::ShaderConstant_GetFirstDimension(shaderConstant), sizedStoragePool_42, p2);
             }
         }
         else if (exe::ShaderConstant_GetFirstDimension(shaderConstant) <= pointer<char>(0x1)) {
-            auto* p3 = characters ? characters : pointer<char>(0x108D6F2);
+            auto* p3 = characters ? characters : pointer<char>(game::exe::var::data::data_108D6F2);
             auto* nameHeader3 = exe::ShaderConstant_GetNameHeader(shaderConstant);
             auto* sizedStoragePool_43 = nameHeader3->sizedStoragePool_4.get();
-            if (!sizedStoragePool_43) sizedStoragePool_43 = pointer<char>(0x108D6F2);
+            if (!sizedStoragePool_43) sizedStoragePool_43 = pointer<char>(game::exe::var::data::data_108D6F2);
             exe::ShaderSource_AppendFormattedLine(&self->field_4C, kText_float_s_i_s, sizedStoragePool_43, exe::ShaderConstant_GetArrayCount(shaderConstant), p3);
         }
         else {
-            auto* p4 = characters ? characters : pointer<char>(0x108D6F2);
+            auto* p4 = characters ? characters : pointer<char>(game::exe::var::data::data_108D6F2);
             auto* nameHeader4 = exe::ShaderConstant_GetNameHeader(shaderConstant);
             auto* sizedStoragePool_44 = nameHeader4->sizedStoragePool_4.get();
-            if (!sizedStoragePool_44) sizedStoragePool_44 = pointer<char>(0x108D6F2);
+            if (!sizedStoragePool_44) sizedStoragePool_44 = pointer<char>(game::exe::var::data::data_108D6F2);
             auto* arrayCount = exe::ShaderConstant_GetArrayCount(shaderConstant);
             exe::ShaderSource_AppendFormattedLine(&self->field_4C, kText_float_i_s_i_s, exe::ShaderConstant_GetFirstDimension(shaderConstant), sizedStoragePool_44, arrayCount, p4);
         }
     }
     else if (exe::ShaderConstant_GetArrayCount(shaderConstant) <= pointer<char>(0x1)) {
-        auto* p5 = characters ? characters : pointer<char>(0x108D6F2);
+        auto* p5 = characters ? characters : pointer<char>(game::exe::var::data::data_108D6F2);
         auto* nameHeader5 = exe::ShaderConstant_GetNameHeader(shaderConstant);
         auto* sizedStoragePool_45 = nameHeader5->sizedStoragePool_4.get();
-        if (!sizedStoragePool_45) sizedStoragePool_45 = pointer<char>(0x108D6F2);
+        if (!sizedStoragePool_45) sizedStoragePool_45 = pointer<char>(game::exe::var::data::data_108D6F2);
         auto* secondDimension = exe::ShaderConstant_GetSecondDimension(shaderConstant);
         exe::ShaderSource_AppendFormattedLine(&self->field_4C, kText_float_ix_i_s_s, exe::ShaderConstant_GetFirstDimension(shaderConstant), secondDimension, sizedStoragePool_45, p5);
     }
     else {
-        auto* p6 = characters ? characters : pointer<char>(0x108D6F2);
+        auto* p6 = characters ? characters : pointer<char>(game::exe::var::data::data_108D6F2);
         auto* nameHeader6 = exe::ShaderConstant_GetNameHeader(shaderConstant);
         auto* sizedStoragePool_46 = nameHeader6->sizedStoragePool_4.get();
-        if (!sizedStoragePool_46) sizedStoragePool_46 = pointer<char>(0x108D6F2);
+        if (!sizedStoragePool_46) sizedStoragePool_46 = pointer<char>(game::exe::var::data::data_108D6F2);
         auto* arrayCount2 = exe::ShaderConstant_GetArrayCount(shaderConstant);
         auto* secondDimension2 = exe::ShaderConstant_GetSecondDimension(shaderConstant);
         exe::ShaderSource_AppendFormattedLine(&self->field_4C, kText_float_ix_i_s_i_s, exe::ShaderConstant_GetFirstDimension(shaderConstant), secondDimension2, sizedStoragePool_46, arrayCount2, p6);
@@ -161,9 +161,9 @@ void ShaderBuilder_GenerateVertexSource(ShaderBuilder* self) {
     } while (false);
     exe::ShaderBuilder_AppendSystemConstantHeader(self, 1);
     auto* sizedStoragePool_EC = self->field_74->sizedStoragePool_EC.get();
-    if (!sizedStoragePool_EC) sizedStoragePool_EC = pointer<char>(0x108D6F2);
+    if (!sizedStoragePool_EC) sizedStoragePool_EC = pointer<char>(game::exe::var::data::data_108D6F2);
     auto* sizedStoragePool_EC2 = self->field_70->sizedStoragePool_EC.get();
-    if (!sizedStoragePool_EC2) sizedStoragePool_EC2 = pointer<char>(0x108D6F2);
+    if (!sizedStoragePool_EC2) sizedStoragePool_EC2 = pointer<char>(game::exe::var::data::data_108D6F2);
     exe::ShaderSource_AppendFormattedLine(shaderSource, kText_s_s, sizedStoragePool_EC2, sizedStoragePool_EC);
     String string{};
     string.construct(pointer<char>(kText_sVertexIn));
@@ -192,8 +192,8 @@ void ShaderBuilder_GenerateVertexSource(ShaderBuilder* self) {
     }
     exe::ShaderBuilder_AppendInterpolatorStruct(self, 1, 1, 0);
     exe::ShaderBuilder_AppendVertexSamplers(self);
-    if (self->field_74->field_15 != 0) exe::ShaderSource_AppendCStringLine(shaderSource, 0, 0xd5f770);
-    exe::ShaderSource_AppendCStringLine(shaderSource, 0, 0xd5f870);
+    if (self->field_74->field_15 != 0) exe::ShaderSource_AppendCStringLine(shaderSource, 0, s32(game::exe::var::rdata::rdata_D5F770));
+    exe::ShaderSource_AppendCStringLine(shaderSource, 0, s32(game::exe::var::rdata::rdata_D5F870));
     string.construct(pointer<char>(kText_void_ShaderCode_sVertexIn_IN_inout_sSysV));
     auto* characters4 = string.characters.get();
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
@@ -202,7 +202,7 @@ void ShaderBuilder_GenerateVertexSource(ShaderBuilder* self) {
         auto* singleton5 = exe::SizedStoragePool_GetSingleton(0);
         exe::SizedStoragePool_ReturnBlock(singleton5, singleton5, characters4, p4, 1);
     }
-    string.construct(pointer<char>(0xCE4D38u));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE4D38));
     auto* characters5 = string.characters.get();
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
     if (characters5) {
@@ -211,7 +211,7 @@ void ShaderBuilder_GenerateVertexSource(ShaderBuilder* self) {
         exe::SizedStoragePool_ReturnBlock(singleton6, singleton6, characters5, p5, 1);
     }
     exe::ShaderSource_AppendStringLine(shaderSource, &self->field_70->field_F0);
-    string.construct(pointer<char>(0xCE4CD4u));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE4CD4));
     auto* characters6 = string.characters.get();
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
     if (characters6) {
@@ -227,7 +227,7 @@ void ShaderBuilder_GenerateVertexSource(ShaderBuilder* self) {
         auto* singleton8 = exe::SizedStoragePool_GetSingleton(0);
         exe::SizedStoragePool_ReturnBlock(singleton8, singleton8, characters7, p7, 1);
     }
-    string.construct(pointer<char>(0xCE4D38u));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE4D38));
     auto* characters8 = string.characters.get();
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
     if (characters8) {
@@ -236,7 +236,7 @@ void ShaderBuilder_GenerateVertexSource(ShaderBuilder* self) {
         exe::SizedStoragePool_ReturnBlock(singleton9, singleton9, characters8, p8, 1);
     }
     exe::ShaderSource_AppendStringLine(shaderSource, &self->field_74->field_F0);
-    string.construct(pointer<char>(0xCE4CD4u));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE4CD4));
     auto* characters9 = string.characters.get();
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
     if (characters9) {
@@ -253,7 +253,7 @@ void ShaderBuilder_GenerateVertexSource(ShaderBuilder* self) {
         auto* singleton11 = exe::SizedStoragePool_GetSingleton(0);
         exe::SizedStoragePool_ReturnBlock(singleton11, singleton11, characters10, p10, 1);
     }
-    string.construct(pointer<char>(0xCE4D38u));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE4D38));
     auto* characters11 = string.characters.get();
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
     if (characters11) {
@@ -286,7 +286,7 @@ void ShaderBuilder_GenerateVertexSource(ShaderBuilder* self) {
     exe::NativeString_Resize(&string, 1, 1);
     auto* characters14 = string.characters.get();
     const s32 length2 = string.length;
-    if (characters14) std::memcpy(characters14, pointer<void>(0xCE4CD4u), u32(length2 + 1));
+    if (characters14) std::memcpy(characters14, pointer<void>(game::exe::var::rdata::rdata_CE4CD4), u32(length2 + 1));
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
     if (characters14) {
         auto* singleton15 = exe::SizedStoragePool_GetSingleton(0);
@@ -685,17 +685,17 @@ s32 ShaderBuilder_CreateMaterialProgram(ShaderBuilder* self, s32 extra, s32 arg1
 void enter_B3A750(Cpu& c) { enterPrivate(c, 6, [&] { return ShaderMetadata_AppendMaterialConstant(incoming<ShaderMetadata*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3), incomingArgument<s32>(c, 4), incomingArgument<s32>(c, 5)); }); }
 
 x32::Rep rows[] = {
-    {0xB38C60, "auto_render", "ShaderBuilder_AppendSystemConstant", GAME_MEMBER(ShaderBuilder_AppendSystemConstant)},
-    {0xB38FF0, "auto_render", "ShaderBuilder_AppendSystemConstantHeader", GAME_MEMBER(ShaderBuilder_AppendSystemConstantHeader)},
-    {0xB39110, "auto_render", "ShaderBuilder_GenerateVertexSource", GAME_MEMBER(ShaderBuilder_GenerateVertexSource)},
-    {0xB3A600, "auto_render", "ShaderBinaryCache_CreatePublished", GAME_STDCALL(ShaderBinaryCache_CreatePublished)},
-    {0xB3A660, "auto_render", "NativeShaderConstantArray_Append8_Provisional", GAME_MEMBER(NativeShaderConstantArray_Append8_Provisional)},
-    {0xB3A750, "auto_render", "ShaderMetadata_AppendMaterialConstant", enter_B3A750},
-    {0xB3A7E0, "auto_render", "ShaderBuilder_DestroyNativeStorage", GAME_MEMBER(ShaderBuilder_DestroyNativeStorage)},
-    {0xB3B140, "auto_render", "ShaderBinaryCache_ReleasePublished", GAME_STDCALL(ShaderBinaryCache_ReleasePublished)},
-    {0xB3B1E0, "auto_render", "NativeShaderReflectionOwner_Destroy_Provisional", GAME_MEMBER(NativeShaderReflectionOwner_Destroy_Provisional)},
-    {0xB3B280, "auto_render", "ShaderBuilder_AddDescriptorSamplers", GAME_MEMBER(ShaderBuilder_AddDescriptorSamplers)},
-    {0xB3C3A0, "auto_render", "ShaderBuilder_CreateMaterialProgram", GAME_REGISTERS(ShaderBuilder_CreateMaterialProgram)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendSystemConstant), "auto_render", "ShaderBuilder_AppendSystemConstant", GAME_MEMBER(ShaderBuilder_AppendSystemConstant)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendSystemConstantHeader), "auto_render", "ShaderBuilder_AppendSystemConstantHeader", GAME_MEMBER(ShaderBuilder_AppendSystemConstantHeader)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_GenerateVertexSource), "auto_render", "ShaderBuilder_GenerateVertexSource", GAME_MEMBER(ShaderBuilder_GenerateVertexSource)},
+    {EXE_ROW(fn::render::BSP_ShaderBinaryCache_CreatePublished), "auto_render", "ShaderBinaryCache_CreatePublished", GAME_STDCALL(ShaderBinaryCache_CreatePublished)},
+    {EXE_ROW(fn::render::BSP_NativeShaderConstantArray_Append8_Provisiona), "auto_render", "NativeShaderConstantArray_Append8_Provisional", GAME_MEMBER(NativeShaderConstantArray_Append8_Provisional)},
+    {s32(game::exe::fn::render::BSP_ShaderMetadata_AppendMaterialConstant), "auto_render", "ShaderMetadata_AppendMaterialConstant", enter_B3A750},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_DestroyNativeStorage), "auto_render", "ShaderBuilder_DestroyNativeStorage", GAME_MEMBER(ShaderBuilder_DestroyNativeStorage)},
+    {EXE_ROW(fn::render::BSP_ShaderBinaryCache_ReleasePublished), "auto_render", "ShaderBinaryCache_ReleasePublished", GAME_STDCALL(ShaderBinaryCache_ReleasePublished)},
+    {EXE_ROW(fn::render::NativeShaderReflectionOwner_Destroy_Provisional), "auto_render", "NativeShaderReflectionOwner_Destroy_Provisional", GAME_MEMBER(NativeShaderReflectionOwner_Destroy_Provisional)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_AddDescriptorSamplers), "auto_render", "ShaderBuilder_AddDescriptorSamplers", GAME_MEMBER(ShaderBuilder_AddDescriptorSamplers)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_CreateMaterialProgram), "auto_render", "ShaderBuilder_CreateMaterialProgram", GAME_REGISTERS(ShaderBuilder_CreateMaterialProgram)},
 };
 extern "C" const x32::Fn k3a_00B38C60 = GAME_MEMBER(ShaderBuilder_AppendSystemConstant); extern "C" void k3_00B38C60(x32::Cpu& c) { k3a_00B38C60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B39110 = GAME_MEMBER(ShaderBuilder_GenerateVertexSource); extern "C" void k3_00B39110(x32::Cpu& c) { k3a_00B39110(c); }   // K3 direct target

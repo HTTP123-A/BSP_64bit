@@ -35,7 +35,7 @@ bool Hardware_QueryProcessorInfo(Hardware* self) {
 }
 
 x32::Rep rows[] = {
-    {0x992180, "auto_menu", "Hardware_QueryProcessorInfo", GAME_MEMBER(Hardware_QueryProcessorInfo)},
+    {EXE_ROW(fn::other::BSP_Hardware_QueryProcessorInfo), "auto_menu", "Hardware_QueryProcessorInfo", GAME_MEMBER(Hardware_QueryProcessorInfo)},
 };
 extern "C" const x32::Fn k3a_00992180 = GAME_MEMBER(Hardware_QueryProcessorInfo); extern "C" void k3_00992180(x32::Cpu& c) { k3a_00992180(c); }   // K3 direct target
 const bool installed = install(rows);

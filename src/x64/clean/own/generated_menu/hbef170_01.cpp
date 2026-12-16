@@ -20,7 +20,7 @@ float TextScanner_ReadFloat(TextScanner* self, u8* ok) {
 }
 
 x32::Rep rows[] = {
-    {0xBEF170, "auto_menu", "TextScanner_ReadFloat", GAME_MEMBER(TextScanner_ReadFloat)},
+    {EXE_ROW(fn::menu::TextScanner_ReadFloat), "auto_menu", "TextScanner_ReadFloat", GAME_MEMBER(TextScanner_ReadFloat)},
 };
 const bool installed = install(rows);
 }  // namespace

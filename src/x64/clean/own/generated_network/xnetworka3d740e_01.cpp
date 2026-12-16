@@ -164,18 +164,18 @@ s32 XenonSystemManager_FindSlotForInviter(XenonSystemManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA3D740, "auto_network", "cNetworkServer_SetKey", GAME_MEMBER(cNetworkServer_SetKey)},
-    {0xA3DB10, "auto_network", "cNetworkServer_ResolvePacketSource", GAME_MEMBER(cNetworkServer_ResolvePacketSource)},
-    {0xA3DC80, "auto_network", "cNetworkServer_Construct", GAME_MEMBER(cNetworkServer_Construct)},
-    {0xA3DCF0, "auto_network", "cNetworkServer_Destruct", GAME_MEMBER(cNetworkServer_Destruct)},
-    {0xA3DFC0, "auto_network", "function_A3DFC0", GAME_MEMBER(function_A3DFC0)},
-    {0xA3E3A0, "auto_network", "cNetworkServer_HandlePacket_Thunk", GAME_MEMBER(cNetworkServer_HandlePacket_Thunk)},
-    {0xA3E3B0, "auto_network", "XenonSystemManager_IsProfileChangePending", GAME_MEMBER(XenonSystemManager_IsProfileChangePending)},
-    {0xA3E420, "auto_network", "XenonSystemManager_TakeStorageRemoved", GAME_MEMBER(XenonSystemManager_TakeStorageRemoved)},
-    {0xA3E440, "auto_network", "XenonSystemManager_TakeInviteAccepted", GAME_MEMBER(XenonSystemManager_TakeInviteAccepted)},
-    {0xA3E460, "auto_network", "XenonSystemManager_GetAcceptedInviteInfo", GAME_MEMBER(XenonSystemManager_GetAcceptedInviteInfo)},
-    {0xA3E470, "auto_network", "XenonSystemManager_FindSlotForInvitee", GAME_MEMBER(XenonSystemManager_FindSlotForInvitee)},
-    {0xA3E4B0, "auto_network", "XenonSystemManager_FindSlotForInviter", GAME_MEMBER(XenonSystemManager_FindSlotForInviter)},
+    {EXE_ROW(fn::network::cNetworkServer_SetKey), "auto_network", "cNetworkServer_SetKey", GAME_MEMBER(cNetworkServer_SetKey)},
+    {EXE_ROW(fn::network::cNetworkServer_ResolvePacketSource), "auto_network", "cNetworkServer_ResolvePacketSource", GAME_MEMBER(cNetworkServer_ResolvePacketSource)},
+    {EXE_ROW(fn::network::BSP_cNetworkServer_Construct), "auto_network", "cNetworkServer_Construct", GAME_MEMBER(cNetworkServer_Construct)},
+    {EXE_ROW(fn::network::BSP_cNetworkServer_Destruct), "auto_network", "cNetworkServer_Destruct", GAME_MEMBER(cNetworkServer_Destruct)},
+    {EXE_ROW(fn::network::fn_A3DFC0), "auto_network", "function_A3DFC0", GAME_MEMBER(function_A3DFC0)},
+    {EXE_ROW(fn::network::cNetworkServer_HandlePacket_Thunk), "auto_network", "cNetworkServer_HandlePacket_Thunk", GAME_MEMBER(cNetworkServer_HandlePacket_Thunk)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_IsProfileChangePending), "auto_network", "XenonSystemManager_IsProfileChangePending", GAME_MEMBER(XenonSystemManager_IsProfileChangePending)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_TakeStorageRemoved), "auto_network", "XenonSystemManager_TakeStorageRemoved", GAME_MEMBER(XenonSystemManager_TakeStorageRemoved)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_TakeInviteAccepted), "auto_network", "XenonSystemManager_TakeInviteAccepted", GAME_MEMBER(XenonSystemManager_TakeInviteAccepted)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_GetAcceptedInviteInfo), "auto_network", "XenonSystemManager_GetAcceptedInviteInfo", GAME_MEMBER(XenonSystemManager_GetAcceptedInviteInfo)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_FindSlotForInvitee), "auto_network", "XenonSystemManager_FindSlotForInvitee", GAME_MEMBER(XenonSystemManager_FindSlotForInvitee)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_FindSlotForInviter), "auto_network", "XenonSystemManager_FindSlotForInviter", GAME_MEMBER(XenonSystemManager_FindSlotForInviter)},
 };
 extern "C" const x32::Fn k3a_00A3DC80 = GAME_MEMBER(cNetworkServer_Construct); extern "C" void k3_00A3DC80(x32::Cpu& c) { k3a_00A3DC80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3DCF0 = GAME_MEMBER(cNetworkServer_Destruct); extern "C" void k3_00A3DCF0(x32::Cpu& c) { k3a_00A3DCF0(c); }   // K3 direct target

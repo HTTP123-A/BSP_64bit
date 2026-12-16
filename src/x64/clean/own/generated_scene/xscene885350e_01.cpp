@@ -10,7 +10,7 @@ void VfsFileBlockScope_Destruct(VfsFileBlockScope* self) {
     self->vptr = kTable_MissionLuaHost;
     if (g_109CEEC->field_14 > self->savedDepth) {
         String string{};
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         exe::VFS_LeaveFileBlock(g_109CEEC, &string);
         string.destroy();
     }
@@ -182,17 +182,17 @@ u8 SceneTokenizer_NextTokenIsInt(SceneTokenizer* self) {
 }
 
 x32::Rep rows[] = {
-    {0x885350, "auto_scene", "VfsFileBlockScope_Destruct", GAME_MEMBER(VfsFileBlockScope_Destruct)},
-    {0x886280, "auto_scene", "Vfs_EnumerateResourceList", GAME_MEMBER(Vfs_EnumerateResourceList)},
-    {0x88B5A0, "auto_scene", "named_pair_copy", GAME_MEMBER(named_pair_copy)},
-    {0x8D43C0, "auto_scene", "MemoryBacking_Construct", GAME_MEMBER(MemoryBacking_Construct)},
-    {0x8D56C0, "auto_scene", "GameSettings_SelectLanguageByName", GAME_MEMBER(GameSettings_SelectLanguageByName)},
-    {0x8D76C0, "auto_scene", "GameSettings_CollectLanguageNames", GAME_STDCALL(GameSettings_CollectLanguageNames)},
-    {0x8D8900, "auto_scene", "SceneTokenizer_PeekByte", GAME_MEMBER(SceneTokenizer_PeekByte)},
-    {0x8D8960, "auto_scene", "SceneTokenizer_ConsumeToken", GAME_MEMBER(SceneTokenizer_ConsumeToken)},
-    {0x8D8A50, "auto_scene", "SceneTokenizer_AdvanceByte", GAME_MEMBER(SceneTokenizer_AdvanceByte)},
-    {0x8D8E50, "auto_scene", "SceneTokenizer_PeekBool", GAME_MEMBER(SceneTokenizer_PeekBool)},
-    {0x8D8F10, "auto_scene", "SceneTokenizer_NextTokenIsInt", GAME_MEMBER(SceneTokenizer_NextTokenIsInt)},
+    {EXE_ROW(fn::files::BSP_VfsFileBlockScope_Destruct), "auto_scene", "VfsFileBlockScope_Destruct", GAME_MEMBER(VfsFileBlockScope_Destruct)},
+    {EXE_ROW(fn::mission::listFiles), "auto_scene", "Vfs_EnumerateResourceList", GAME_MEMBER(Vfs_EnumerateResourceList)},
+    {EXE_ROW(fn::other::named_pair_copy_0088b5a0), "auto_scene", "named_pair_copy", GAME_MEMBER(named_pair_copy)},
+    {EXE_ROW(fn::other::BSP_MemoryBacking_Construct), "auto_scene", "MemoryBacking_Construct", GAME_MEMBER(MemoryBacking_Construct)},
+    {EXE_ROW(fn::other::BSP_GameSettings_SelectLanguageByName), "auto_scene", "GameSettings_SelectLanguageByName", GAME_MEMBER(GameSettings_SelectLanguageByName)},
+    {EXE_ROW(fn::other::BSP_GameSettings_CollectLanguageNames), "auto_scene", "GameSettings_CollectLanguageNames", GAME_STDCALL(GameSettings_CollectLanguageNames)},
+    {EXE_ROW(fn::other::BSP_SceneTokenizer_PeekByte), "auto_scene", "SceneTokenizer_PeekByte", GAME_MEMBER(SceneTokenizer_PeekByte)},
+    {EXE_ROW(fn::other::BSP_SceneTokenizer_ConsumeToken), "auto_scene", "SceneTokenizer_ConsumeToken", GAME_MEMBER(SceneTokenizer_ConsumeToken)},
+    {EXE_ROW(fn::other::BSP_SceneTokenizer_AdvanceByte), "auto_scene", "SceneTokenizer_AdvanceByte", GAME_MEMBER(SceneTokenizer_AdvanceByte)},
+    {EXE_ROW(fn::other::BSP_SceneTokenizer_PeekBool), "auto_scene", "SceneTokenizer_PeekBool", GAME_MEMBER(SceneTokenizer_PeekBool)},
+    {EXE_ROW(fn::scene::SceneTokenizer_NextTokenIsInt), "auto_scene", "SceneTokenizer_NextTokenIsInt", GAME_MEMBER(SceneTokenizer_NextTokenIsInt)},
 };
 extern "C" const x32::Fn k3a_00886280 = GAME_MEMBER(Vfs_EnumerateResourceList); extern "C" void k3_00886280(x32::Cpu& c) { k3a_00886280(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0088B5A0 = GAME_MEMBER(named_pair_copy); extern "C" void k3_0088B5A0(x32::Cpu& c) { k3a_0088B5A0(c); }   // K3 direct target

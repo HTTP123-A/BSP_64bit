@@ -5,38 +5,38 @@
 #include "xshared5d5690e_types.h"
 
 namespace game::xshared5d5690e {
-constexpr u32 kFunction_RefCountedPointerSlot_Destroy = 0x524180;
-constexpr u32 kFunction_RefCountedPointerSlot_Destroy_ = 0x4C3810;
-constexpr u32 kTable_LogoSequence = 0xCF76E4;   // table of functions
-constexpr u32 kTable_ShipyardStockRecord = 0xCF69A8;   // table of functions
-constexpr u32 kText__8e = 0xCF6494;   // " 8e"
-constexpr u32 kText_h = 0xCF7184;   // "@!h"
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
-inline Ref<Game>& g_E195CC = global<Ref<Game>>(0xE195CC);
-inline s32& g_E195D0 = global<s32>(0xE195D0);
-inline s32& g_E198A4 = global<s32>(0xE198A4);
-inline Ref<Object_7>& g_E198C4 = global<Ref<Object_7>>(0xE198C4);
+constexpr u32 kFunction_RefCountedPointerSlot_Destroy = game::exe::fn::other::BSP_RefCountedPointerSlot_Destroy_00524180;
+constexpr u32 kFunction_RefCountedPointerSlot_Destroy_ = game::exe::fn::other::BSP_RefCountedPointerSlot_Destroy_004c3810;
+constexpr u32 kTable_LogoSequence = game::exe::var::rdata::rdata_CF76E4;   // table of functions
+constexpr u32 kTable_ShipyardStockRecord = game::exe::var::rdata::rdata_CF69A8;   // table of functions
+constexpr u32 kText__8e = game::exe::var::rdata::rdata_CF6494;   // " 8e"
+constexpr u32 kText_h = game::exe::var::rdata::rdata_CF7184;   // "@!h"
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E195CC = global<Ref<Game>>(game::exe::var::data::data_E195CC);
+inline s32& g_E195D0 = global<s32>(game::exe::var::data::data_E195D0);
+inline s32& g_E198A4 = global<s32>(game::exe::var::menu::logoMovieDoneValue);
+inline Ref<Object_7>& g_E198C4 = global<Ref<Object_7>>(game::exe::var::view);
 namespace exe {
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(0xAA31F0, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF7C6E, 0, {a1, a2, a3, a4}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 ProfileManager_GetSingleton(Word self) { return call<s32>(0x425C20, self); }
-inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x432050, self, edx_, {a1, a2}); }
-inline s32 ProfileManager_ClearCheckpointAndRewrite() { return callVia<s32>(k3_00437C70, 0x437C70, 0); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CE520, self, edx_, {a1, a2}); }
-inline s32 Game_RequestState(Word self, Word a1) { return callVia<s32>(k3_004D7920, 0x4D7920, self, {a1}); }
-inline s32 Game_EndScene(Word self, Word a1) { return call<s32>(0x4D7970, self, {a1}); }
-inline s32 FrontEndScreen_Destruct(Word self) { return call<s32>(0x4F71A0, self); }
-inline s32 OptionRow_Destruct(Word self) { return call<s32>(0x5EFDC0, self); }
-inline s32 HudPauseScreen_Resume(Word self) { return call<s32>(0x5FD440, self); }
-inline Object_12* function_625420(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_12*>(0x625420, self, {a1, a2, a3, a4}); }
-inline u8 Unit_IsSelectableForControl(Word self, Word edx_, Word a1) { return callRegisters<u8>(0x645060, self, edx_, {a1}); }
-inline s32 ObserverMember_Cleanup(Word self) { return callVia<s32>(k3_00653390, 0x653390, self); }
-inline s32 FrontEndManager_DestroyBase(Word self) { return call<s32>(0x684FA0, self); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline Game* Session_KickPlayerPeer(Word self, Word a1) { return callVia<Game*>(k3_0076C790, 0x76C790, self, {a1}); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 ProfileManager_GetSingleton(Word self) { return callVia<s32>(k3_00425C20, game::exe::fn::mission::checkpoints, self); }
+inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00432050, game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, self, edx_, {a1, a2}); }
+inline s32 ProfileManager_ClearCheckpointAndRewrite() { return callVia<s32>(k3_00437C70, game::exe::fn::mission::clearCheckpoint, 0); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
+inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE520, game::exe::fn::other::STL_StringRange_Destroy_1C, self, edx_, {a1, a2}); }
+inline s32 Game_RequestState(Word self, Word a1) { return callVia<s32>(k3_004D7920, game::exe::fn::menu::requestState, self, {a1}); }
+inline s32 Game_EndScene(Word self, Word a1) { return call<s32>(game::exe::fn::units::endScene, self, {a1}); }
+inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
+inline s32 OptionRow_Destruct(Word self) { return callVia<s32>(k3_005EFDC0, game::exe::fn::other::BSP_OptionRow_Destruct, self); }
+inline s32 HudPauseScreen_Resume(Word self) { return callVia<s32>(k3_005FD440, game::exe::fn::mission::closePauseMenu, self); }
+inline Object_12* function_625420(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_12*>(game::exe::fn::other::fn_625420, self, {a1, a2, a3, a4}); }
+inline u8 Unit_IsSelectableForControl(Word self, Word edx_, Word a1) { return callRegisters<u8>(game::exe::fn::entity::isSelectable, self, edx_, {a1}); }
+inline s32 ObserverMember_Cleanup(Word self) { return callVia<s32>(k3_00653390, game::exe::fn::other::BSP_ObserverMember_Cleanup, self); }
+inline s32 FrontEndManager_DestroyBase(Word self) { return call<s32>(game::exe::fn::menu::endManager, self); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline Game* Session_KickPlayerPeer(Word self, Word a1) { return callVia<Game*>(k3_0076C790, game::exe::fn::network::BSP_Session_KickPlayerPeer, self, {a1}); }
 }
 }

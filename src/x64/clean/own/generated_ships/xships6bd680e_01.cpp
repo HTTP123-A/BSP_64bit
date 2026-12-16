@@ -40,8 +40,8 @@ void LandingSlotMessage_Read(LandingSlotMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6BD680, "auto_ships", "LandingSlotMessage_Write", GAME_MEMBER(LandingSlotMessage_Write)},
-    {0x6BD710, "auto_ships", "LandingSlotMessage_Read", GAME_MEMBER(LandingSlotMessage_Read)},
+    {EXE_ROW(fn::ships::LandingSlotMessage_Write), "auto_ships", "LandingSlotMessage_Write", GAME_MEMBER(LandingSlotMessage_Write)},
+    {EXE_ROW(fn::ships::LandingSlotMessage_Read), "auto_ships", "LandingSlotMessage_Read", GAME_MEMBER(LandingSlotMessage_Read)},
 };
 const bool installed = install(rows);
 }  // namespace

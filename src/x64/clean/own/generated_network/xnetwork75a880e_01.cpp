@@ -144,18 +144,18 @@ SessionMessage* SessionMessage_PLANE_HIT_ConstructForRead(SessionMessage* self) 
 }
 
 x32::Rep rows[] = {
-    {0x75A880, "auto_network", "SessionMessage_PATH_SET_IsType", GAME_STDCALL(SessionMessage_PATH_SET_IsType)},
-    {0x75A8B0, "auto_network", "SessionMessage_PATH_ADD_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_ADD_ConstructForRead)},
-    {0x75A8F0, "auto_network", "SessionMessage_PATH_ADD_IsType", GAME_STDCALL(SessionMessage_PATH_ADD_IsType)},
-    {0x75A920, "auto_network", "SessionMessage_PATH_INSERT_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_INSERT_ConstructForRead)},
-    {0x75A960, "auto_network", "SessionMessage_PATH_INSERT_IsType", GAME_STDCALL(SessionMessage_PATH_INSERT_IsType)},
-    {0x75A990, "auto_network", "SessionMessage_PATH_DELETE_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_DELETE_ConstructForRead)},
-    {0x75A9D0, "auto_network", "SessionMessage_PATH_DELETE_IsType", GAME_STDCALL(SessionMessage_PATH_DELETE_IsType)},
-    {0x75AAB0, "auto_network", "SessionMessage_PLANE_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_PLANE_SYNC_ConstructForRead)},
-    {0x75AB10, "auto_network", "SessionMessage_PLANE_SYNC_IsType", GAME_STDCALL(SessionMessage_PLANE_SYNC_IsType)},
-    {0x75AB40, "auto_network", "SessionMessage_PLANE_CONTROLFACTOR_ConstructForRead", GAME_MEMBER(SessionMessage_PLANE_CONTROLFACTOR_ConstructForRead)},
-    {0x75ABB0, "auto_network", "SessionMessage_PLANE_CONTROLFACTOR_IsType", GAME_STDCALL(SessionMessage_PLANE_CONTROLFACTOR_IsType)},
-    {0x75ABE0, "auto_network", "SessionMessage_PLANE_HIT_ConstructForRead", GAME_MEMBER(SessionMessage_PLANE_HIT_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_SET_IsType), "auto_network", "SessionMessage_PATH_SET_IsType", GAME_STDCALL(SessionMessage_PATH_SET_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_ADD_ConstructForRead), "auto_network", "SessionMessage_PATH_ADD_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_ADD_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_ADD_IsType), "auto_network", "SessionMessage_PATH_ADD_IsType", GAME_STDCALL(SessionMessage_PATH_ADD_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_INSERT_ConstructForRead), "auto_network", "SessionMessage_PATH_INSERT_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_INSERT_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_INSERT_IsType), "auto_network", "SessionMessage_PATH_INSERT_IsType", GAME_STDCALL(SessionMessage_PATH_INSERT_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_DELETE_ConstructForRead), "auto_network", "SessionMessage_PATH_DELETE_ConstructForRead", GAME_MEMBER(SessionMessage_PATH_DELETE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_DELETE_IsType), "auto_network", "SessionMessage_PATH_DELETE_IsType", GAME_STDCALL(SessionMessage_PATH_DELETE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_ConstructForRead), "auto_network", "SessionMessage_PLANE_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_PLANE_SYNC_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_IsType), "auto_network", "SessionMessage_PLANE_SYNC_IsType", GAME_STDCALL(SessionMessage_PLANE_SYNC_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CONTROLFACTOR_ConstructForR), "auto_network", "SessionMessage_PLANE_CONTROLFACTOR_ConstructForRead", GAME_MEMBER(SessionMessage_PLANE_CONTROLFACTOR_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CONTROLFACTOR_IsType), "auto_network", "SessionMessage_PLANE_CONTROLFACTOR_IsType", GAME_STDCALL(SessionMessage_PLANE_CONTROLFACTOR_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_HIT_ConstructForRead), "auto_network", "SessionMessage_PLANE_HIT_ConstructForRead", GAME_MEMBER(SessionMessage_PLANE_HIT_ConstructForRead)},
 };
 const bool installed = install(rows);
 }  // namespace

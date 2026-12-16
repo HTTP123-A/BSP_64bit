@@ -428,18 +428,18 @@ void AwardTracker_RecordAtLeast(AwardTracker* self, s32 arg1, s32 arg2) {
 void enter_7A44D0(Cpu& c) { enterPrivate(c, 1, [&] { return HudMovieCamera_AddPositionChecked(incoming<HudMovieCamera*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<LuaObject*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7A0770, "auto_menu", "MovieCameraTrack_Append", GAME_MEMBER(MovieCameraTrack_Append)},
-    {0x7A0860, "auto_menu", "HudMovieCamera_SeedFromMatrix", GAME_MEMBER(HudMovieCamera_SeedFromMatrix)},
-    {0x7A2370, "auto_menu", "MovieKeyframe_ReadBits", GAME_MEMBER(MovieKeyframe_ReadBits)},
-    {0x7A2CD0, "auto_menu", "HudMovieCamera_InsertKeyframe", GAME_MEMBER(HudMovieCamera_InsertKeyframe)},
-    {0x7A2D30, "auto_menu", "MovieCameraKeyframe_ShiftStartTime", GAME_MEMBER(MovieCameraKeyframe_ShiftStartTime)},
-    {0x7A42C0, "auto_menu", "HudMovieCamera_AddPosition", GAME_MEMBER(HudMovieCamera_AddPosition)},
-    {0x7A44D0, "auto_menu", "HudMovieCamera_AddPositionChecked", enter_7A44D0},
-    {0x7AADB0, "auto_menu", "MovieCamLookat_Activate", GAME_MEMBER(MovieCamLookat_Activate)},
-    {0x7F7BF0, "auto_menu", "Difficulty_IndexOfName", GAME_MEMBER(Difficulty_IndexOfName)},
-    {0x7FAE20, "auto_menu", "AwardTracker_StoredHintList_PushBack", GAME_MEMBER(AwardTracker_StoredHintList_PushBack)},
-    {0x7FAE60, "auto_menu", "function_7FAE60", GAME_MEMBER(function_7FAE60)},
-    {0x7FBE20, "auto_menu", "AwardTracker_RecordAtLeast", GAME_MEMBER(AwardTracker_RecordAtLeast)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_Append), "auto_menu", "MovieCameraTrack_Append", GAME_MEMBER(MovieCameraTrack_Append)},
+    {EXE_ROW(fn::camera::HudMovieCamera_SeedFromMatrix), "auto_menu", "HudMovieCamera_SeedFromMatrix", GAME_MEMBER(HudMovieCamera_SeedFromMatrix)},
+    {EXE_ROW(fn::app::BSP_MovieKeyframe_ReadBits), "auto_menu", "MovieKeyframe_ReadBits", GAME_MEMBER(MovieKeyframe_ReadBits)},
+    {EXE_ROW(fn::camera::HudMovieCamera_InsertKeyframe), "auto_menu", "HudMovieCamera_InsertKeyframe", GAME_MEMBER(HudMovieCamera_InsertKeyframe)},
+    {EXE_ROW(fn::camera::MovieCameraKeyframe_ShiftStartTime), "auto_menu", "MovieCameraKeyframe_ShiftStartTime", GAME_MEMBER(MovieCameraKeyframe_ShiftStartTime)},
+    {EXE_ROW(fn::camera::HudMovieCamera_AddPosition), "auto_menu", "HudMovieCamera_AddPosition", GAME_MEMBER(HudMovieCamera_AddPosition)},
+    {s32(game::exe::fn::hudMovieCamera::addPositionChecked), "auto_menu", "HudMovieCamera_AddPositionChecked", enter_7A44D0},
+    {EXE_ROW(fn::menu::MovieCamLookat_Activate), "auto_menu", "MovieCamLookat_Activate", GAME_MEMBER(MovieCamLookat_Activate)},
+    {EXE_ROW(fn::menu::Difficulty_IndexOfName), "auto_menu", "Difficulty_IndexOfName", GAME_MEMBER(Difficulty_IndexOfName)},
+    {EXE_ROW(fn::other::BSP_AwardTracker_StoredHintList_PushBack), "auto_menu", "AwardTracker_StoredHintList_PushBack", GAME_MEMBER(AwardTracker_StoredHintList_PushBack)},
+    {EXE_ROW(fn::menu::fn_7FAE60), "auto_menu", "function_7FAE60", GAME_MEMBER(function_7FAE60)},
+    {EXE_ROW(fn::other::BSP_AwardTracker_RecordAtLeast), "auto_menu", "AwardTracker_RecordAtLeast", GAME_MEMBER(AwardTracker_RecordAtLeast)},
 };
 extern "C" const x32::Fn k3a_007A0770 = GAME_MEMBER(MovieCameraTrack_Append); extern "C" void k3_007A0770(x32::Cpu& c) { k3a_007A0770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007A2CD0 = GAME_MEMBER(HudMovieCamera_InsertKeyframe); extern "C" void k3_007A2CD0(x32::Cpu& c) { k3a_007A2CD0(c); }   // K3 direct target

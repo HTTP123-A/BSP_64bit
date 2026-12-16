@@ -6,8 +6,8 @@
 namespace game::xshareda61970_lc3 {
 
 namespace exe {
-inline s32 function_A679D0(Word self, Word a1, Word a2) { return call<s32>(0xA679D0, self, {a1, a2}); }
-inline float luaL_checknumber(Word self, Word edx_) { return callFloatRegisters(0xA6A5A0, self, edx_); }
-inline s32 CRT_PowDispatchCurrentControls() { return call<s32>(0xBFEB10, 0); }
+inline s32 function_A679D0(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_A679D0, self, {a1, a2}); }
+inline float luaL_checknumber(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::luaL_checknumber, self, edx_); }
+inline s32 CRT_PowDispatchCurrentControls() { return call<s32>(game::exe::fn::other::BSP_CRT_PowDispatchCurrentControls, 0); }
 }
 }

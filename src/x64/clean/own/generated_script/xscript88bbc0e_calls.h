@@ -5,20 +5,20 @@
 #include "xscript88bbc0e_types.h"
 
 namespace game::xscript88bbc0e {
-constexpr u32 kText_luaMW_LogToFile_failed = 0xD1129C;   // "luaMW_LogToFile failed:"
-constexpr u32 kText_luakod = 0xD11294;   // "luakod"
-inline s32& g_F87910 = global<s32>(0xF87910);
-inline u8& g_F87914 = global<u8>(0xF87914);
+constexpr u32 kText_luaMW_LogToFile_failed = game::exe::var::text::luaMW_LogToFile_failed;   // "luaMW_LogToFile failed:"
+constexpr u32 kText_luakod = game::exe::var::text::luakod;   // "luakod"
+inline s32& g_F87910 = global<s32>(game::exe::var::data::data_F87910);
+inline u8& g_F87914 = global<u8>(game::exe::var::data::data_F87914);
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 LuaStateHolder_Construct(Word self, Word a1) { return callVia<s32>(k3_006B7E30, 0x6B7E30, self, {a1}); }
-inline s32 LuaStateHolder_Destruct(Word self) { return callVia<s32>(k3_006B7E50, 0x6B7E50, self); }
-inline s32 result_sink_collect(Word self, Word a1, Word a2) { return callVia<s32>(k3_00887120, 0x887120, self, {a1, a2}); }
-inline s32 LuaScriptOverrideList_Construct(Word self, Word a1) { return callVia<s32>(k3_008875F0, 0x8875F0, self, {a1}); }
-inline s32 LuaVariantVector_Tidy(Word self) { return callVia<s32>(k3_00887670, 0x887670, self); }
-inline s32 variant_map_walk(Word self) { return callVia<s32>(k3_0088B120, 0x88B120, self); }
-inline s32 variant_array_walk(Word self) { return callVia<s32>(k3_0088BBC0, 0x88BBC0, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 LuaStateHolder_Construct(Word self, Word a1) { return callVia<s32>(k3_006B7E30, game::exe::fn::luaStateHolder::construct, self, {a1}); }
+inline s32 LuaStateHolder_Destruct(Word self) { return callVia<s32>(k3_006B7E50, game::exe::fn::luaStateHolder::destruct, self); }
+inline s32 result_sink_collect(Word self, Word a1, Word a2) { return callVia<s32>(k3_00887120, game::exe::fn::ships::result_sink_collect_00887120, self, {a1, a2}); }
+inline s32 LuaScriptOverrideList_Construct(Word self, Word a1) { return callVia<s32>(k3_008875F0, game::exe::fn::luaScriptOverrideList::construct, self, {a1}); }
+inline s32 LuaVariantVector_Tidy(Word self) { return callVia<s32>(k3_00887670, game::exe::fn::luaVariantVector::tidy, self); }
+inline s32 variant_map_walk(Word self) { return callVia<s32>(k3_0088B120, game::exe::fn::other::variant_map_walk_0088b120, self); }
+inline s32 variant_array_walk(Word self) { return callVia<s32>(k3_0088BBC0, game::exe::fn::other::variant_array_walk_0088bbc0, self); }
 }
 }

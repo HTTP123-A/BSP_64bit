@@ -1,6 +1,7 @@
 // xweapons435390_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons435390_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweapons435390 {
 namespace {
@@ -174,7 +175,7 @@ s32 function_446080(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 32)));
@@ -229,7 +230,7 @@ void function_447140() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -241,7 +242,7 @@ void STL_Pod32Vector_InsertN(Object_18* self, u32, s32 arg2, u32 arg3, s32 arg4)
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 5) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
-    if (u32(0x7ffffff - value2) < arg3) exe::function_447140();
+    if (u32(s32(maxItems(32)) - value2) < arg3) exe::function_447140();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -262,7 +263,7 @@ void STL_Pod32Vector_InsertN(Object_18* self, u32, s32 arg2, u32 arg3, s32 arg4)
         return;
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x7ffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(32)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
@@ -337,32 +338,41 @@ void MovieAction_ForceArtilleryAngle_Run(u32) {
 void enter_43E840(Cpu& c) { enterPrivate(c, 2, [&] { return DownloadManager_SetEnabledByName(incoming<ContentPackageList*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_9*>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x435390, "lanec_weapons", "BombViewCamera_GetTarget", GAME_MEMBER(BombViewCamera_GetTarget)},
-    {0x435640, "lanec_weapons", "ArchiveWriter_ScalarDeletingDestructor", GAME_MEMBER(ArchiveWriter_ScalarDeletingDestructor)},
-    {0x4357F0, "lanec_weapons", "TMPL_FreeAndClear", GAME_MEMBER(TMPL_FreeAndClear)},
-    {0x4360E0, "lanec_weapons", "LocaleNodePool_TrimFullyFreeBlocks", GAME_MEMBER(LocaleNodePool_TrimFullyFreeBlocks)},
-    {0x43B920, "lanec_weapons", "STL_Pod8Range_Copy", GAME_CDECL(STL_Pod8Range_Copy)},
-    {0x43E840, "lanec_weapons", "DownloadManager_SetEnabledByName", enter_43E840},
-    {0x43EC50, "lanec_weapons", "function_43EC50", GAME_MEMBER(function_43EC50)},
-    {0x43F0B0, "lanec_weapons", "function_43F0B0", GAME_STDCALL(function_43F0B0)},
-    {0x43F620, "lanec_weapons", "function_43F620", GAME_MEMBER(function_43F620)},
-    {0x43F7D0, "lanec_weapons", "Unit_DieIfHealthDepleted", GAME_MEMBER(Unit_DieIfHealthDepleted)},
-    {0x4412F0, "lanec_weapons", "function_4412F0", GAME_MEMBER(function_4412F0)},
-    {0x446080, "lanec_weapons", "function_446080", GAME_MEMBER(function_446080)},
-    {0x446860, "lanec_weapons", "STL_Pod32Range_UninitializedCopy", GAME_REGISTERS(STL_Pod32Range_UninitializedCopy)},
-    {0x446A90, "lanec_weapons", "STL_Pod32Range_Fill", GAME_CDECL(STL_Pod32Range_Fill)},
-    {0x446D10, "lanec_weapons", "STL_Pod32Range_CopyBackward", GAME_CDECL(STL_Pod32Range_CopyBackward)},
-    {0x446E40, "lanec_weapons", "function_446E40", GAME_MEMBER(function_446E40)},
-    {0x447140, "lanec_weapons", "function_447140", GAME_STDCALL(function_447140)},
-    {0x4471B0, "lanec_weapons", "STL_Pod32Vector_InsertN", GAME_MEMBER(STL_Pod32Vector_InsertN)},
-    {0x4499C0, "lanec_weapons", "SessionMessage_AlwaysTrue", GAME_STDCALL(SessionMessage_AlwaysTrue)},
-    {0x449A30, "lanec_weapons", "DialogCommandHidePanel_ScalarDelete", GAME_MEMBER(DialogCommandHidePanel_ScalarDelete)},
-    {0x449A50, "lanec_weapons", "DialogCommandPause_ScalarDelete", GAME_MEMBER(DialogCommandPause_ScalarDelete)},
-    {0x44CF00, "lanec_weapons", "STL_PanelSequenceSlotRange_Copy", GAME_CDECL(STL_PanelSequenceSlotRange_Copy)},
-    {0x44D070, "lanec_weapons", "STL_PanelSequenceSlotRange_CopyBackward", GAME_CDECL(STL_PanelSequenceSlotRange_CopyBackward)},
-    {0x45BD80, "lanec_weapons", "function_45BD80", GAME_STDCALL(function_45BD80)},
-    {0x464390, "lanec_weapons", "MovieAction_ForceArtilleryAngle_Run", GAME_STDCALL(MovieAction_ForceArtilleryAngle_Run)},
+    {EXE_ROW(fn::weapons::BombViewCamera_GetTarget), "lanec_weapons", "BombViewCamera_GetTarget", GAME_MEMBER(BombViewCamera_GetTarget)},
+    {EXE_ROW(fn::weapons::ArchiveWriter_ScalarDeletingDestructor), "lanec_weapons", "ArchiveWriter_ScalarDeletingDestructor", GAME_MEMBER(ArchiveWriter_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::other::TMPL_FreeAndClear_004357f0), "lanec_weapons", "TMPL_FreeAndClear", GAME_MEMBER(TMPL_FreeAndClear)},
+    {EXE_ROW(fn::weapons::LocaleNodePool_TrimFullyFreeBlocks), "lanec_weapons", "LocaleNodePool_TrimFullyFreeBlocks", GAME_MEMBER(LocaleNodePool_TrimFullyFreeBlocks)},
+    {EXE_ROW(fn::other::STL_Pod8Range_Copy_0043B920), "lanec_weapons", "STL_Pod8Range_Copy", GAME_CDECL(STL_Pod8Range_Copy)},
+    {s32(game::exe::fn::other::BSP_DownloadManager_SetEnabledByName), "lanec_weapons", "DownloadManager_SetEnabledByName", enter_43E840},
+    {EXE_ROW(fn::weapons::function_43EC50), "lanec_weapons", "function_43EC50", GAME_MEMBER(function_43EC50)},
+    {EXE_ROW(fn::weapons::function_43F0B0), "lanec_weapons", "function_43F0B0", GAME_STDCALL(function_43F0B0)},
+    {EXE_ROW(fn::weapons::function_43F620), "lanec_weapons", "function_43F620", GAME_MEMBER(function_43F620)},
+    {EXE_ROW(fn::weapons::Unit_DieIfHealthDepleted), "lanec_weapons", "Unit_DieIfHealthDepleted", GAME_MEMBER(Unit_DieIfHealthDepleted)},
+    {EXE_ROW(fn::weapons::function_4412F0), "lanec_weapons", "function_4412F0", GAME_MEMBER(function_4412F0)},
+    {EXE_ROW(fn::physics::fn_446080), "lanec_weapons", "function_446080", GAME_MEMBER(function_446080)},
+    {EXE_ROW(fn::app::STL_Pod32Range_UninitializedCopy_00446860), "lanec_weapons", "STL_Pod32Range_UninitializedCopy", GAME_REGISTERS(STL_Pod32Range_UninitializedCopy)},
+    {EXE_ROW(fn::other::STL_Pod32Range_Fill_00446A90), "lanec_weapons", "STL_Pod32Range_Fill", GAME_CDECL(STL_Pod32Range_Fill)},
+    {EXE_ROW(fn::other::STL_Pod32Range_CopyBackward_00446D10), "lanec_weapons", "STL_Pod32Range_CopyBackward", GAME_CDECL(STL_Pod32Range_CopyBackward)},
+    {EXE_ROW(fn::physics::fn_446E40), "lanec_weapons", "function_446E40", GAME_MEMBER(function_446E40)},
+    {EXE_ROW(fn::physics::fn_447140), "lanec_weapons", "function_447140", GAME_STDCALL(function_447140)},
+    {EXE_ROW(fn::weapons::STL_Pod32Vector_InsertN), "lanec_weapons", "STL_Pod32Vector_InsertN", GAME_MEMBER(STL_Pod32Vector_InsertN)},
+    {EXE_ROW(fn::weapons::SessionMessage_AlwaysTrue), "lanec_weapons", "SessionMessage_AlwaysTrue", GAME_STDCALL(SessionMessage_AlwaysTrue)},
+    {EXE_ROW(fn::weapons::DialogCommandHidePanel_ScalarDelete), "lanec_weapons", "DialogCommandHidePanel_ScalarDelete", GAME_MEMBER(DialogCommandHidePanel_ScalarDelete)},
+    {EXE_ROW(fn::weapons::DialogCommandPause_ScalarDelete), "lanec_weapons", "DialogCommandPause_ScalarDelete", GAME_MEMBER(DialogCommandPause_ScalarDelete)},
+    {EXE_ROW(fn::other::STL_PanelSequenceSlotRange_Copy), "lanec_weapons", "STL_PanelSequenceSlotRange_Copy", GAME_CDECL(STL_PanelSequenceSlotRange_Copy)},
+    {EXE_ROW(fn::weapons::STL_PanelSequenceSlotRange_CopyBackward), "lanec_weapons", "STL_PanelSequenceSlotRange_CopyBackward", GAME_CDECL(STL_PanelSequenceSlotRange_CopyBackward)},
+    {EXE_ROW(fn::weapons::function_45BD80), "lanec_weapons", "function_45BD80", GAME_STDCALL(function_45BD80)},
+    {EXE_ROW(fn::weapons::MovieAction_ForceArtilleryAngle_Run), "lanec_weapons", "MovieAction_ForceArtilleryAngle_Run", GAME_STDCALL(MovieAction_ForceArtilleryAngle_Run)},
 };
+extern "C" const x32::Fn k3a_004357F0 = GAME_MEMBER(TMPL_FreeAndClear); extern "C" void k3_004357F0(x32::Cpu& c) { k3a_004357F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043B920 = GAME_CDECL(STL_Pod8Range_Copy); extern "C" void k3_0043B920(x32::Cpu& c) { k3a_0043B920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00446080 = GAME_MEMBER(function_446080); extern "C" void k3_00446080(x32::Cpu& c) { k3a_00446080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00446860 = GAME_REGISTERS(STL_Pod32Range_UninitializedCopy); extern "C" void k3_00446860(x32::Cpu& c) { k3a_00446860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00446A90 = GAME_CDECL(STL_Pod32Range_Fill); extern "C" void k3_00446A90(x32::Cpu& c) { k3a_00446A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00446D10 = GAME_CDECL(STL_Pod32Range_CopyBackward); extern "C" void k3_00446D10(x32::Cpu& c) { k3a_00446D10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00446E40 = GAME_MEMBER(function_446E40); extern "C" void k3_00446E40(x32::Cpu& c) { k3a_00446E40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00447140 = GAME_STDCALL(function_447140); extern "C" void k3_00447140(x32::Cpu& c) { k3a_00447140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044CF00 = GAME_CDECL(STL_PanelSequenceSlotRange_Copy); extern "C" void k3_0044CF00(x32::Cpu& c) { k3a_0044CF00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

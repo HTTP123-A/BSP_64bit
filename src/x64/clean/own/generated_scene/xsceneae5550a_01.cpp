@@ -15,7 +15,7 @@ void enter_AE5550(Cpu& c) {
     const Fpu fpu{c};
     bool zero = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCBA097u);
+    push(c, game::exe::fn::eh::BSP_FoliageQuadNode_Read);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -45,13 +45,13 @@ void enter_AE5550(Cpu& c) {
     memory<float>(esi + 0xC) = float(fpu.pop());
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x38);
-    enter(c, esp, edx, 0xAE55A9u);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x59);
     ebp = eax;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x38);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, edx, 0xAE55B5u);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x65);
     { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esi + 0x48) = eax;
     memory<u32>(esi + 0x54) = ebx;
@@ -61,19 +61,19 @@ void enter_AE5550(Cpu& c) {
     push(c, ebx);
     ecx = edi;
     if (zero) goto atAE55EB;
-    enter(c, esp, edx, 0xAE55CCu);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x7C);
     memory<u32>(esi + 0x4C) = eax;
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x44);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, edx, 0xAE55D9u);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x89);
     memory<float>(esi + 0x40) = float(fpu.pop());
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x44);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, edx, 0xAE55E6u);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x96);
     goto atAE584F;
 atAE55EB:
     fpu.push(memory<float>(esi + 0xC));
@@ -88,7 +88,7 @@ atAE55EB:
     memory<u32>(esp + 0x4C) = x0.u[0];
     fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x4C));
     memory<u32>(esp + 0x14) = x0.u[0];
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     fpu.push(memory<float>(esp + 0x14));
     fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
@@ -99,13 +99,13 @@ atAE55EB:
     fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x24));
     memory<float>(esp + 0x18) = float(fpu.pop());
-    enter(c, esp, edx, 0xAE564Au);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0xFA);
     { const u32 result = u32(eax); zero = result == 0; }
     ebp = 1;
     if (zero) goto atAE56BB;
     memory<u32>(esi + 0x24) += ebp;
     push(c, 0x58u);
-    enter(c, esp, 0xBF681Bu, 0xAE565Du);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x10D);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0x4C) = eax;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -123,7 +123,7 @@ atAE55EB:
     ecx = eax;
     memory<u32>(esp + 0x30) = x1.u[0];
     memory<u32>(esp + 0x3C) = x0.u[0];
-    enter(c, esp, 0xAE5550u, 0xAE56A7u);  // FoliageQuadNode_Read
+    enter(c, esp, game::exe::fn::ocean::BSP_FoliageQuadNode_Read, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x157);  // FoliageQuadNode_Read
     memory<u8>(esp + 0x40) = u8(u8(ebx));
     memory<u32>(esi + 0x2C) = eax;
     goto atAE56BE;
@@ -139,11 +139,11 @@ atAE56BE:
     eax = memory<u32>(edx + 0x38);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, eax, 0xAE56C8u);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x178);
     if (eax == 0) goto atAE5735;
     memory<u32>(esi + 0x24) += ebp;
     push(c, 0x58u);
-    enter(c, esp, 0xBF681Bu, 0xAE56D6u);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x186);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0x4C) = eax;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -161,7 +161,7 @@ atAE56BE:
     memory<u32>(esp + 0x30) = x2.u[0];
     memory<u32>(esp + 0x34) = x1.u[0];
     memory<u32>(esp + 0x3C) = x0.u[0];
-    enter(c, esp, 0xAE5550u, 0xAE5721u);  // FoliageQuadNode_Read
+    enter(c, esp, game::exe::fn::ocean::BSP_FoliageQuadNode_Read, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x1D1);  // FoliageQuadNode_Read
     memory<u8>(esp + 0x40) = u8(u8(ebx));
     memory<u32>(esi + 0x30) = eax;
     goto atAE5738;
@@ -177,11 +177,11 @@ atAE5738:
     eax = memory<u32>(edx + 0x38);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, eax, 0xAE5742u);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x1F2);
     if (eax == 0) goto atAE57AF;
     memory<u32>(esi + 0x24) += ebp;
     push(c, 0x58u);
-    enter(c, esp, 0xBF681Bu, 0xAE5750u);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x200);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0x4C) = eax;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -199,7 +199,7 @@ atAE5738:
     memory<u32>(esp + 0x34) = x2.u[0];
     memory<u32>(esp + 0x38) = x1.u[0];
     memory<u32>(esp + 0x3C) = x0.u[0];
-    enter(c, esp, 0xAE5550u, 0xAE579Bu);  // FoliageQuadNode_Read
+    enter(c, esp, game::exe::fn::ocean::BSP_FoliageQuadNode_Read, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x24B);  // FoliageQuadNode_Read
     memory<u8>(esp + 0x40) = u8(u8(ebx));
     memory<u32>(esi + 0x34) = eax;
     goto atAE57B2;
@@ -215,11 +215,11 @@ atAE57B2:
     eax = memory<u32>(edx + 0x38);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, eax, 0xAE57BCu);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x26C);
     if (eax == 0) goto atAE5828;
     memory<u32>(esi + 0x24) += ebp;
     push(c, 0x58u);
-    enter(c, esp, 0xBF681Bu, 0xAE57CAu);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x27A);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0x4C) = eax;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -237,7 +237,7 @@ atAE57B2:
     ecx = eax;
     memory<u32>(esp + 0x38) = x1.u[0];
     memory<u32>(esp + 0x3C) = x0.u[0];
-    enter(c, esp, 0xAE5550u, 0xAE5814u);  // FoliageQuadNode_Read
+    enter(c, esp, game::exe::fn::ocean::BSP_FoliageQuadNode_Read, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x2C4);  // FoliageQuadNode_Read
     memory<u8>(esp + 0x40) = u8(u8(ebx));
     memory<u32>(esi + 0x38) = eax;
     goto atAE582B;
@@ -253,19 +253,19 @@ atAE582B:
     eax = memory<u32>(edx + 0x38);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, eax, 0xAE5835u);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x2E5);
     memory<u32>(esi + 0x4C) = eax;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x44);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, eax, 0xAE5842u);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x2F2);
     memory<float>(esi + 0x40) = float(fpu.pop());
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x44);
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, eax, 0xAE584Fu);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_FoliageQuadNode_Read + 0x2FF);
 atAE584F:
     ecx = memory<u32>(esp + 0x38);
     memory<float>(esi + 0x44) = float(fpu.pop());
@@ -280,7 +280,7 @@ atAE584F:
 }
 
 x32::Rep rows[] = {
-    {0xAE5550, "auto_scene", "FoliageQuadNode_Read", enter_AE5550},
+    {s32(game::exe::fn::ocean::BSP_FoliageQuadNode_Read), "auto_scene", "FoliageQuadNode_Read", enter_AE5550},
 };
 const bool installed = install(rows);
 }  // namespace

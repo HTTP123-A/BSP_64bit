@@ -31,7 +31,7 @@ s32 EffectSplash_ReadLua(EffectSplash* self, LuaObject* luaObject) {
     LuaObject& luaObject2 = luaObject2_.part;
     self->field_20 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_Radius), 1.0f);
     exe::LuaObject_Destruct(&luaObject2, 0);
-    self->field_24 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_Amplitude), 0x3dcccccd);
+    self->field_24 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_Amplitude), s32(floatBits(0.1f)));
     exe::LuaObject_Destruct(&luaObject2, 0);
     struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
@@ -40,8 +40,8 @@ s32 EffectSplash_ReadLua(EffectSplash* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x869160, "auto_script", "EffectSquareRumble_ReadLua", GAME_MEMBER(EffectSquareRumble_ReadLua)},
-    {0x8694C0, "auto_script", "EffectSplash_ReadLua", GAME_MEMBER(EffectSplash_ReadLua)},
+    {EXE_ROW(fn::script::EffectSquareRumble_ReadLua), "auto_script", "EffectSquareRumble_ReadLua", GAME_MEMBER(EffectSquareRumble_ReadLua)},
+    {EXE_ROW(fn::script::EffectSplash_ReadLua), "auto_script", "EffectSplash_ReadLua", GAME_MEMBER(EffectSplash_ReadLua)},
 };
 const bool installed = install(rows);
 }  // namespace

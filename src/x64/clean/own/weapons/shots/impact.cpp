@@ -187,7 +187,8 @@ s32 traceStep(bool damages, u32 ends, const Segments* way, Flight* flight, Entit
     call(exe::fn::hit::setShot, &impact.hit, {shot});
 
     const WaterCrossing water = crossingOf(way, flight->swims() && !cls->burst.staysInWater);
-    hitSoldiers(way, 0.0f);
+    hitSoldiers(way, callFloat(exe::fn::random::between, 1, {cls->damageMin, cls->damageMax}));   // the game draws this number even where nobody is hit:
+                                                                          // leaving the draw out shifts the random stream (other ships then steer differently)
     const bool hit = hitsUnit(way, shooter, plane, impact);
     const bool hostDecides = sessionMode() == kGuest && bombOf(shot);     // a guest waits for the message
     const bool ending = (ends & 0xFF) != 0;                               // a bool of the game: only its low byte counts

@@ -88,9 +88,9 @@ void PlayerSubscription_Destruct(PlayerSubscription* self) {
 }
 
 x32::Rep rows[] = {
-    {0x97CC40, "auto_script", "GenerateSubscription_Construct", GAME_MEMBER(GenerateSubscription_Construct)},
-    {0x97CDB0, "auto_script", "PlayerSubscription_Construct", GAME_MEMBER(PlayerSubscription_Construct)},
-    {0x97CE60, "auto_script", "PlayerSubscription_Destruct", GAME_MEMBER(PlayerSubscription_Destruct)},
+    {EXE_ROW(fn::script::GenerateSubscription_Construct), "auto_script", "GenerateSubscription_Construct", GAME_MEMBER(GenerateSubscription_Construct)},
+    {EXE_ROW(fn::script::PlayerSubscription_Construct), "auto_script", "PlayerSubscription_Construct", GAME_MEMBER(PlayerSubscription_Construct)},
+    {EXE_ROW(fn::script::PlayerSubscription_Destruct), "auto_script", "PlayerSubscription_Destruct", GAME_MEMBER(PlayerSubscription_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

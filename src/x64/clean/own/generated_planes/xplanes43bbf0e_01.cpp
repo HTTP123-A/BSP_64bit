@@ -414,18 +414,18 @@ void ObjectHandle_InstallResolvers(ObjectHandle* self, s32 extra, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x43BBF0, "auto_planes", "NativeString_ResizeAndFill", GAME_MEMBER(NativeString_ResizeAndFill)},
-    {0x444D20, "auto_planes", "WeatherConfig_LoadGlobals", GAME_MEMBER(WeatherConfig_LoadGlobals)},
-    {0x445940, "auto_planes", "WeatherConfig_Destroy", GAME_MEMBER(WeatherConfig_Destroy)},
-    {0x445A30, "auto_planes", "WeatherConfig_SetCurrentWeather", GAME_MEMBER(WeatherConfig_SetCurrentWeather)},
-    {0x9FE0F0, "auto_planes", "Entity_IsPlaneOrSquadron", GAME_MEMBER(Entity_IsPlaneOrSquadron)},
-    {0xB23E50, "auto_planes", "Renderer_SetClipPlane", GAME_MEMBER(Renderer_SetClipPlane)},
-    {0xB25040, "auto_planes", "Renderer_AppendClipPlane", GAME_MEMBER(Renderer_AppendClipPlane)},
-    {0xB25080, "auto_planes", "Renderer_RestorePendingClipPlanes", GAME_MEMBER(Renderer_RestorePendingClipPlanes)},
-    {0xB26C60, "auto_planes", "D3D9Renderer_DrawDebugPlaneNormals", GAME_MEMBER(D3D9Renderer_DrawDebugPlaneNormals)},
-    {0xB65710, "auto_planes", "PlaneSet_ClassifyAabb", GAME_MEMBER(PlaneSet_ClassifyAabb)},
-    {0xB70470, "auto_planes", "Camera_ClearExtraClipPlane", GAME_MEMBER(Camera_ClearExtraClipPlane)},
-    {0xBD4FC0, "auto_planes", "ObjectHandle_InstallResolvers", GAME_REGISTERS(ObjectHandle_InstallResolvers)},
+    {EXE_ROW(fn::planes::NativeString_ResizeAndFill), "auto_planes", "NativeString_ResizeAndFill", GAME_MEMBER(NativeString_ResizeAndFill)},
+    {EXE_ROW(fn::planes::WeatherConfig_LoadGlobals), "auto_planes", "WeatherConfig_LoadGlobals", GAME_MEMBER(WeatherConfig_LoadGlobals)},
+    {EXE_ROW(fn::planes::WeatherConfig_Destroy), "auto_planes", "WeatherConfig_Destroy", GAME_MEMBER(WeatherConfig_Destroy)},
+    {EXE_ROW(fn::weatherConfig::setCurrentWeather), "auto_planes", "WeatherConfig_SetCurrentWeather", GAME_MEMBER(WeatherConfig_SetCurrentWeather)},
+    {EXE_ROW(fn::planes::Entity_IsPlaneOrSquadron), "auto_planes", "Entity_IsPlaneOrSquadron", GAME_MEMBER(Entity_IsPlaneOrSquadron)},
+    {EXE_ROW(fn::render::BSP_Renderer_SetClipPlane), "auto_planes", "Renderer_SetClipPlane", GAME_MEMBER(Renderer_SetClipPlane)},
+    {EXE_ROW(fn::planes::Renderer_AppendClipPlane), "auto_planes", "Renderer_AppendClipPlane", GAME_MEMBER(Renderer_AppendClipPlane)},
+    {EXE_ROW(fn::planes::Renderer_RestorePendingClipPlanes), "auto_planes", "Renderer_RestorePendingClipPlanes", GAME_MEMBER(Renderer_RestorePendingClipPlanes)},
+    {EXE_ROW(fn::planes::D3D9Renderer_DrawDebugPlaneNormals), "auto_planes", "D3D9Renderer_DrawDebugPlaneNormals", GAME_MEMBER(D3D9Renderer_DrawDebugPlaneNormals)},
+    {EXE_ROW(fn::scene::boxInPlanes), "auto_planes", "PlaneSet_ClassifyAabb", GAME_MEMBER(PlaneSet_ClassifyAabb)},
+    {EXE_ROW(fn::planes::BSP_Camera_ClearExtraClipPlane), "auto_planes", "Camera_ClearExtraClipPlane", GAME_MEMBER(Camera_ClearExtraClipPlane)},
+    {EXE_ROW(fn::planes::BSP_ObjectHandle_InstallResolvers), "auto_planes", "ObjectHandle_InstallResolvers", GAME_REGISTERS(ObjectHandle_InstallResolvers)},
 };
 extern "C" const x32::Fn k3a_00BD4FC0 = GAME_REGISTERS(ObjectHandle_InstallResolvers); extern "C" void k3_00BD4FC0(x32::Cpu& c) { k3a_00BD4FC0(c); }   // K3 direct target
 const bool installed = install(rows);

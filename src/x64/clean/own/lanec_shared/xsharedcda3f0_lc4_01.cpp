@@ -11,16 +11,16 @@ void enter_CDA3F0(Cpu& c) {
     using namespace plain;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
-    word4 = 0x41DD20u;
+    word4 = game::exe::fn::other::BSP_NativeString_DestroyStorage;
     word8 = 0x12u;
     wordC = 8;
-    word10 = 0xE18DC0u;
-    enter(c, entry - 0x10, 0xBF7C6Eu, 0xCDA403u);
+    word10 = game::exe::var::data::repeatKey;
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7C6E, game::exe::fn::shared::fn_CDA3F0 + 0x13);
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCDA3F0, "lanec_shared", "sub_CDA3F0", enter_CDA3F0},
+    {s32(game::exe::fn::shared::fn_CDA3F0), "lanec_shared", "sub_CDA3F0", enter_CDA3F0},
 };
 const bool installed = install(rows);
 }  // namespace

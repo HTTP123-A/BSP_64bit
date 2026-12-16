@@ -7,22 +7,22 @@
 namespace game::xscriptb68d70e {
 
 namespace exe {
-inline s32 function_A675A0(Word self, Word edx_) { return callRegisters<s32>(0xA675A0, self, edx_); }
-inline s32 LuaStateOwner_ReleaseTrackedObject(Word self, Word esi_, Word a1, Word a2, Word a3) { return callWith<s32>(0xB66DE0, {{&Cpu::ecx, self}, {&Cpu::esi, esi_}}, {a1, a2, a3}); }
-inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(0xB66FA0, self, {a1}); }
-inline s32 LuaObject_Assign(Word self, Word a1) { return call<s32>(0xB67690, self, {a1}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67720, self, {a1, a2}); }
-inline s32 LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<s32>(0xB68100, self, {a1, a2}); }
-inline s32 function_B68130(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B68130, 0xB68130, self, edx_); }
-inline s32 function_B68220(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00B68220, 0xB68220, self, edx_, {a1, a2, a3}); }
-inline s32 function_B69380(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B69380, 0xB69380, self, edx_, {a1}); }
-inline s32 function_B69420(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00B69420, 0xB69420, self, edx_, {a1, a2, a3}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline LuaObject* function_BF8417(Word a1) { return call<LuaObject*>(0xBF8417, 0, {a1}); }
-inline s32 strcspn(Word a1, Word a2) { return call<s32>(0xBF9A50, 0, {a1, a2}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
+inline s32 function_A675A0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A675A0, self, edx_); }
+inline s32 LuaStateOwner_ReleaseTrackedObject(Word self, Word esi_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::script::BSP_LuaStateOwner_ReleaseTrackedObject, {{&Cpu::ecx, self}, {&Cpu::esi, esi_}}, {a1, a2, a3}); }
+inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::copyConstruct, self, {a1}); }
+inline s32 LuaObject_Assign(Word self, Word a1) { return callVia<s32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline s32 LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::units::valueAtString, self, {a1, a2}); }
+inline s32 function_B68130(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B68130, game::exe::fn::script::fn_B68130, self, edx_); }
+inline s32 function_B68220(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00B68220, game::exe::fn::script::fn_B68220, self, edx_, {a1, a2, a3}); }
+inline s32 function_B69380(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B69380, game::exe::fn::script::fn_B69380, self, edx_, {a1}); }
+inline s32 function_B69420(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00B69420, game::exe::fn::script::fn_B69420, self, edx_, {a1, a2, a3}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline LuaObject* function_BF8417(Word a1) { return call<LuaObject*>(game::exe::fn::other::fn_BF8417, 0, {a1}); }
+inline s32 strcspn(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strcspn, 0, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 }
 }

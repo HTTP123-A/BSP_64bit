@@ -70,12 +70,12 @@ void SceneMotherShip_RegisterStock(SceneMotherShip* self, s32 extra) {
 void enter_4E98F0(Cpu& c) { enterPrivate(c, 0, [&] { return SceneMotherShip_RegisterStock(incoming<SceneMotherShip*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4E5980, "auto_ships", "NavPoint_Construct", GAME_MEMBER(NavPoint_Construct)},
-    {0x4E9520, "auto_ships", "LandingPoint_ConstructBody", GAME_MEMBER(LandingPoint_ConstructBody)},
-    {0x4E95F0, "auto_ships", "SceneLandingPoint_GetClassName", GAME_STDCALL(SceneLandingPoint_GetClassName)},
-    {0x4E9600, "auto_ships", "function_4E9600", GAME_MEMBER(function_4E9600)},
-    {0x4E9610, "auto_ships", "function_4E9610", GAME_MEMBER(function_4E9610)},
-    {0x4E98F0, "auto_ships", "SceneMotherShip_RegisterStock", enter_4E98F0},
+    {EXE_ROW(fn::navPoint::construct), "auto_ships", "NavPoint_Construct", GAME_MEMBER(NavPoint_Construct)},
+    {EXE_ROW(fn::planes::BSP_LandingPoint_ConstructBody), "auto_ships", "LandingPoint_ConstructBody", GAME_MEMBER(LandingPoint_ConstructBody)},
+    {EXE_ROW(fn::ships::SceneLandingPoint_GetClassName), "auto_ships", "SceneLandingPoint_GetClassName", GAME_STDCALL(SceneLandingPoint_GetClassName)},
+    {EXE_ROW(fn::ships::function_4E9600), "auto_ships", "function_4E9600", GAME_MEMBER(function_4E9600)},
+    {EXE_ROW(fn::ships::function_4E9610), "auto_ships", "function_4E9610", GAME_MEMBER(function_4E9610)},
+    {s32(game::exe::fn::ships::BSP_SceneMotherShip_RegisterStock), "auto_ships", "SceneMotherShip_RegisterStock", enter_4E98F0},
 };
 extern "C" const x32::Fn k3a_004E9520 = GAME_MEMBER(LandingPoint_ConstructBody); extern "C" void k3_004E9520(x32::Cpu& c) { k3a_004E9520(c); }   // K3 direct target
 const bool installed = install(rows);

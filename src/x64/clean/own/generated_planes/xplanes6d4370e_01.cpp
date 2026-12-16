@@ -141,7 +141,7 @@ void landing_ship_create_read(SessionMessage* self, s32 arg1) {
 // 74E0F0
 ReconPlaneUnitInstance* ReconPlaneUnitInstance_Construct(ReconPlaneUnitInstance* self, s32 arg1) {
     exe::PlaneUnitInstance_Construct(self, arg1, 0);
-    self->field_0 = 0xd00070;
+    self->field_0 = game::exe::var::rdata::rdata_D00070;
     self->field_10 = kTable_ReconPlaneUnitInstance;
     self->field_24 = kTable_ReconPlaneUnitInstance_;
     self->field_170 = kTable_ReconPlaneUnitInstance__;
@@ -186,18 +186,18 @@ bool PlaneControlMode_IsFreeFlight(ReconPlaneUnitInstance* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6D4370, "auto_planes", "AirOpsStockSnapshot_Destruct", GAME_MEMBER(AirOpsStockSnapshot_Destruct)},
-    {0x6D44F0, "auto_planes", "AirOpsStockSnapshot_Write", GAME_MEMBER(AirOpsStockSnapshot_Write)},
-    {0x6E3520, "auto_planes", "function_6E3520", GAME_MEMBER(function_6E3520)},
-    {0x746A00, "auto_planes", "RefMemberSet_Release", GAME_MEMBER(RefMemberSet_Release)},
-    {0x749D20, "auto_planes", "landing_ship_create_read", GAME_MEMBER(landing_ship_create_read)},
-    {0x74E0F0, "auto_planes", "ReconPlaneUnitInstance_Construct", GAME_MEMBER(ReconPlaneUnitInstance_Construct)},
-    {0x74E160, "auto_planes", "PlaneUnit_VSlot1C0_Get808", GAME_MEMBER(PlaneUnit_VSlot1C0_Get808)},
-    {0x74E1A0, "auto_planes", "PlaneUnit_VSlot10C", GAME_MEMBER(PlaneUnit_VSlot10C)},
-    {0x74E1C0, "auto_planes", "function_74E1C0", GAME_MEMBER(function_74E1C0)},
-    {0x74E1E0, "auto_planes", "Plane_SetForwardSpeed_VtableThunk", GAME_MEMBER(Plane_SetForwardSpeed_VtableThunk)},
-    {0x74E200, "auto_planes", "function_74E200", GAME_MEMBER(function_74E200)},
-    {0x74E210, "auto_planes", "PlaneControlMode_IsFreeFlight", GAME_MEMBER(PlaneControlMode_IsFreeFlight)},
+    {EXE_ROW(fn::planes::AirOpsStockSnapshot_Destruct), "auto_planes", "AirOpsStockSnapshot_Destruct", GAME_MEMBER(AirOpsStockSnapshot_Destruct)},
+    {EXE_ROW(fn::other::BSP_AirOpsStockSnapshot_Write), "auto_planes", "AirOpsStockSnapshot_Write", GAME_MEMBER(AirOpsStockSnapshot_Write)},
+    {EXE_ROW(fn::planes::fn_6E3520), "auto_planes", "function_6E3520", GAME_MEMBER(function_6E3520)},
+    {EXE_ROW(fn::other::BSP_RefMemberSet_Release_00746a00), "auto_planes", "RefMemberSet_Release", GAME_MEMBER(RefMemberSet_Release)},
+    {EXE_ROW(fn::planes::landing_ship_create_read), "auto_planes", "landing_ship_create_read", GAME_MEMBER(landing_ship_create_read)},
+    {EXE_ROW(fn::planes::BSP_ReconPlaneUnitInstance_Construct), "auto_planes", "ReconPlaneUnitInstance_Construct", GAME_MEMBER(ReconPlaneUnitInstance_Construct)},
+    {EXE_ROW(fn::planes::PlaneUnit_VSlot1C0_Get808), "auto_planes", "PlaneUnit_VSlot1C0_Get808", GAME_MEMBER(PlaneUnit_VSlot1C0_Get808)},
+    {EXE_ROW(fn::planes::PlaneUnit_VSlot10C), "auto_planes", "PlaneUnit_VSlot10C", GAME_MEMBER(PlaneUnit_VSlot10C)},
+    {EXE_ROW(fn::planes::function_74E1C0), "auto_planes", "function_74E1C0", GAME_MEMBER(function_74E1C0)},
+    {EXE_ROW(fn::planes::Plane_SetForwardSpeed_VtableThunk), "auto_planes", "Plane_SetForwardSpeed_VtableThunk", GAME_MEMBER(Plane_SetForwardSpeed_VtableThunk)},
+    {EXE_ROW(fn::planes::function_74E200), "auto_planes", "function_74E200", GAME_MEMBER(function_74E200)},
+    {EXE_ROW(fn::planes::PlaneControlMode_IsFreeFlight), "auto_planes", "PlaneControlMode_IsFreeFlight", GAME_MEMBER(PlaneControlMode_IsFreeFlight)},
 };
 extern "C" const x32::Fn k3a_006D44F0 = GAME_MEMBER(AirOpsStockSnapshot_Write); extern "C" void k3_006D44F0(x32::Cpu& c) { k3a_006D44F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00746A00 = GAME_MEMBER(RefMemberSet_Release); extern "C" void k3_00746A00(x32::Cpu& c) { k3a_00746A00(c); }   // K3 direct target

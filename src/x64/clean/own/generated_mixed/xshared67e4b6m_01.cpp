@@ -62,8 +62,8 @@ void CallbackOwner_DetachAll(CallbackOwner* self) {
 }
 
 x32::Rep rows[] = {
-    {0x67E4B6, "auto_mixed", "sub_67E4B6", enter_67E4B6},
-    {0x695530, "auto_mixed", "CallbackOwner_DetachAll", GAME_MEMBER(CallbackOwner_DetachAll)},
+    {s32(game::exe::fn::shared::fn_67E4B6), "auto_mixed", "sub_67E4B6", enter_67E4B6},
+    {EXE_ROW(fn::other::BSP_CallbackOwner_DetachAll), "auto_mixed", "CallbackOwner_DetachAll", GAME_MEMBER(CallbackOwner_DetachAll)},
 };
 const bool installed = install(rows);
 }  // namespace

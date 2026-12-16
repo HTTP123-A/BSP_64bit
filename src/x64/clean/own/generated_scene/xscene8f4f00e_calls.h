@@ -5,9 +5,9 @@
 #include "xscene8f4f00e_types.h"
 
 namespace game::xscene8f4f00e {
-constexpr u32 kTable_CG = 0xCE7514;   // table of functions
-constexpr u32 kText_M = 0xCE78BC;   // " &M"
+constexpr u32 kTable_CG = game::exe::var::rdata::rdata_CE7514;   // table of functions
+constexpr u32 kText_M = game::exe::var::rdata::rdata_CE78BC;   // " &M"
 namespace exe {
-inline s32 EnumTable_ClearCEnums(Word self) { return callVia<s32>(k3_004D0760, 0x4D0760, self); }
+inline s32 EnumTable_ClearCEnums(Word self) { return callVia<s32>(k3_004D0760, game::exe::fn::other::BSP_EnumTable_ClearCEnums, self); }
 }
 }

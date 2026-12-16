@@ -6,12 +6,12 @@ namespace game::xsharedcd76d0_lc4 {
 namespace {
 // CD76D0
 s32 function_CD76D0() {
-    exe::GuiClipBoxPool_Construct(0xF8C13Cu);
+    exe::GuiClipBoxPool_Construct(game::exe::var::data::data_F8C13C);
     return exe::function_BF6FF5(kFunction_CE0B30);
 }
 
 x32::Rep rows[] = {
-    {0xCD76D0, "lanec_shared", "function_CD76D0", GAME_STDCALL(function_CD76D0)},
+    {EXE_ROW(fn::shared::function_CD76D0), "lanec_shared", "function_CD76D0", GAME_STDCALL(function_CD76D0)},
 };
 const bool installed = install(rows);
 }  // namespace

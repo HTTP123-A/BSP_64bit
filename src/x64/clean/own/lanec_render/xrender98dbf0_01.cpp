@@ -165,7 +165,7 @@ void enter_993610(Cpu& c) {
     word24 = edi;
     word28 = esi;
     word2C = ebx;
-    enter(c, entry - 0x2C, 0x9930A0u, 0x993643u);
+    enter(c, entry - 0x2C, game::exe::fn::network::fn_9930A0, game::exe::fn::shared::fn_993610 + 0x33);
     esi -= ebx;
     eax = 0x66666667u;
     { const int64_t product = int64_t(s32(eax)) * s32(esi); eax = u32(product); edx = u32(product >> 32); }
@@ -276,7 +276,7 @@ u8 DownloadManager_EnumerateContent(DownloadManager* self) {
                             if (local.field_4 != -1) break;
                         }
                         value = (value & 0xFFFFFFu) | 0x1000000u;
-                        exe::NativeStringVector_Append(0xF88A24u, &local.field_14);
+                        exe::NativeStringVector_Append(game::exe::var::data::data_F88A24, &local.field_14);
                     }
                 } while (false);
                 exe::ContentPackageRecord_Destruct(&local.field_14);
@@ -304,30 +304,30 @@ bool function_994EA0() {
 }
 
 x32::Rep rows[] = {
-    {0x98DBF0, "lanec_render", "StdCodecvt_Slot2ReturnOne", GAME_STDCALL(StdCodecvt_Slot2ReturnOne)},
-    {0x98DC00, "lanec_render", "StdCodecvt_Slot3ReturnOne", GAME_STDCALL(StdCodecvt_Slot3ReturnOne)},
-    {0x98DC10, "lanec_render", "function_98DC10", GAME_MEMBER(function_98DC10)},
-    {0x98DC60, "lanec_render", "function_98DC60", GAME_MEMBER(function_98DC60)},
-    {0x98E170, "lanec_render", "function_98E170", GAME_MEMBER(function_98E170)},
-    {0x98E490, "lanec_render", "function_98E490", GAME_REGISTERS(function_98E490)},
-    {0x98E570, "lanec_render", "StdBasicStreambuf_Pbackfail", GAME_STDCALL(StdBasicStreambuf_Pbackfail)},
-    {0x98E580, "lanec_render", "function_98E580", GAME_STDCALL(function_98E580)},
-    {0x98E590, "lanec_render", "function_98E590", GAME_STDCALL(function_98E590)},
-    {0x98E5C0, "lanec_render", "StdBasicStreambuf_Setbuf", GAME_MEMBER(StdBasicStreambuf_Setbuf)},
-    {0x98E5D0, "lanec_render", "StdBasicStreambuf_Sync", GAME_STDCALL(StdBasicStreambuf_Sync)},
-    {0x98E5E0, "lanec_render", "StdBasicStreambuf_Imbue", GAME_STDCALL(StdBasicStreambuf_Imbue)},
-    {0x98F2F0, "lanec_render", "function_98F2F0", GAME_REGISTERS(function_98F2F0)},
-    {0x98F890, "lanec_render", "function_98F890", GAME_CDECL(function_98F890)},
-    {0x98F940, "lanec_render", "function_98F940", GAME_MEMBER(function_98F940)},
-    {0x990A20, "lanec_render", "function_990A20", GAME_MEMBER(function_990A20)},
-    {0x991750, "lanec_render", "StdCodecvt_DoInNoConv", GAME_STDCALL(StdCodecvt_DoInNoConv)},
-    {0x9917C0, "lanec_render", "StdCodecvt_ScalarDeletingDtor", GAME_MEMBER(StdCodecvt_ScalarDeletingDtor)},
-    {0x993610, "lanec_render", "sub_993610", enter_993610},
-    {0x9940F0, "lanec_render", "XLiveSystemBase_Nop_Slot78", GAME_STDCALL(XLiveSystemBase_Nop_Slot78)},
-    {0x994500, "lanec_render", "function_994500", GAME_STDCALL(function_994500)},
-    {0x994B10, "lanec_render", "DownloadManager_EnumerateContent", GAME_MEMBER(DownloadManager_EnumerateContent)},
-    {0x994E90, "lanec_render", "function_994E90", GAME_STDCALL(function_994E90)},
-    {0x994EA0, "lanec_render", "function_994EA0", GAME_STDCALL(function_994EA0)},
+    {EXE_ROW(fn::render::StdCodecvt_Slot2ReturnOne), "lanec_render", "StdCodecvt_Slot2ReturnOne", GAME_STDCALL(StdCodecvt_Slot2ReturnOne)},
+    {EXE_ROW(fn::render::StdCodecvt_Slot3ReturnOne), "lanec_render", "StdCodecvt_Slot3ReturnOne", GAME_STDCALL(StdCodecvt_Slot3ReturnOne)},
+    {EXE_ROW(fn::render::function_98DC10), "lanec_render", "function_98DC10", GAME_MEMBER(function_98DC10)},
+    {EXE_ROW(fn::render::function_98DC60), "lanec_render", "function_98DC60", GAME_MEMBER(function_98DC60)},
+    {EXE_ROW(fn::render::function_98E170), "lanec_render", "function_98E170", GAME_MEMBER(function_98E170)},
+    {EXE_ROW(fn::render::function_98E490), "lanec_render", "function_98E490", GAME_REGISTERS(function_98E490)},
+    {EXE_ROW(fn::render::StdBasicStreambuf_Pbackfail), "lanec_render", "StdBasicStreambuf_Pbackfail", GAME_STDCALL(StdBasicStreambuf_Pbackfail)},
+    {EXE_ROW(fn::render::function_98E580), "lanec_render", "function_98E580", GAME_STDCALL(function_98E580)},
+    {EXE_ROW(fn::render::function_98E590), "lanec_render", "function_98E590", GAME_STDCALL(function_98E590)},
+    {EXE_ROW(fn::render::StdBasicStreambuf_Setbuf), "lanec_render", "StdBasicStreambuf_Setbuf", GAME_MEMBER(StdBasicStreambuf_Setbuf)},
+    {EXE_ROW(fn::render::StdBasicStreambuf_Sync), "lanec_render", "StdBasicStreambuf_Sync", GAME_STDCALL(StdBasicStreambuf_Sync)},
+    {EXE_ROW(fn::render::StdBasicStreambuf_Imbue), "lanec_render", "StdBasicStreambuf_Imbue", GAME_STDCALL(StdBasicStreambuf_Imbue)},
+    {EXE_ROW(fn::render::function_98F2F0), "lanec_render", "function_98F2F0", GAME_REGISTERS(function_98F2F0)},
+    {EXE_ROW(fn::render::function_98F890), "lanec_render", "function_98F890", GAME_CDECL(function_98F890)},
+    {EXE_ROW(fn::render::function_98F940), "lanec_render", "function_98F940", GAME_MEMBER(function_98F940)},
+    {EXE_ROW(fn::render::function_990A20), "lanec_render", "function_990A20", GAME_MEMBER(function_990A20)},
+    {EXE_ROW(fn::render::StdCodecvt_DoInNoConv), "lanec_render", "StdCodecvt_DoInNoConv", GAME_STDCALL(StdCodecvt_DoInNoConv)},
+    {EXE_ROW(fn::render::StdCodecvt_ScalarDeletingDtor), "lanec_render", "StdCodecvt_ScalarDeletingDtor", GAME_MEMBER(StdCodecvt_ScalarDeletingDtor)},
+    {s32(game::exe::fn::shared::fn_993610), "lanec_render", "sub_993610", enter_993610},
+    {EXE_ROW(fn::render::XLiveSystemBase_Nop_Slot78), "lanec_render", "XLiveSystemBase_Nop_Slot78", GAME_STDCALL(XLiveSystemBase_Nop_Slot78)},
+    {EXE_ROW(fn::render::function_994500), "lanec_render", "function_994500", GAME_STDCALL(function_994500)},
+    {EXE_ROW(fn::render::DownloadManager_EnumerateContent), "lanec_render", "DownloadManager_EnumerateContent", GAME_MEMBER(DownloadManager_EnumerateContent)},
+    {EXE_ROW(fn::render::function_994E90), "lanec_render", "function_994E90", GAME_STDCALL(function_994E90)},
+    {EXE_ROW(fn::render::function_994EA0), "lanec_render", "function_994EA0", GAME_STDCALL(function_994EA0)},
 };
 const bool installed = install(rows);
 }  // namespace

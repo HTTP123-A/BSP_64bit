@@ -5,21 +5,21 @@
 #include "xrenderadac90e_types.h"
 
 namespace game::xrenderadac90e {
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_TerrainRenderBlock = 0xD5D418;   // table of functions
-constexpr u32 kTable_bad_alloc_std = 0xD6923C;   // table of functions
-inline Ref<TerrainRenderObject>& g_F8C210 = global<Ref<TerrainRenderObject>>(0xF8C210);
-inline Ref<Object_12>& g_F8D394 = global<Ref<Object_12>>(0xF8D394);
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_TerrainRenderBlock = game::exe::var::rdata::rdata_D5D418;   // table of functions
+constexpr u32 kTable_bad_alloc_std = game::exe::var::rdata::rdata_D6923C;   // table of functions
+inline Ref<TerrainRenderObject>& g_F8C210 = global<Ref<TerrainRenderObject>>(game::exe::var::hotScene::detailOptions);
+inline Ref<Object_12>& g_F8D394 = global<Ref<Object_12>>(game::exe::var::mission::renderer);
 namespace exe {
-inline s32 TerrainRenderObject_SetField3C_Provisional(Word self, Word a1) { return call<s32>(0xAD56C0, self, {a1}); }
-inline s32 FoliageSystem_LoadLandscapeFoliage(Word self, Word ebx_, Word a1) { return callWith<s32>(0xAD92C0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 RenderFrameCounters_ClearBank(Word self) { return call<s32>(0xB0CC10, self); }
-inline s32 D3D9Surface_SetSampleCount(Word self, Word a1) { return call<s32>(0xB3CE20, self, {a1}); }
-inline s32 ShadowTextureHolder_GetTexture(Word self) { return call<s32>(0xB4CB10, self); }
-inline ShadowTextureHolder* NativeShadowMap_GetTextureHolder(Word self) { return call<ShadowTextureHolder*>(0xB4D170, self); }
-inline s32 PostEffectCapture_SetSurfaceIndex(Word self, Word a1) { return callVia<s32>(k3_00B4D270, 0xB4D270, self, {a1}); }
-inline s32 MeshObject_ClearDrawSectionOwners(Word self) { return call<s32>(0xB73C10, self); }
-inline s32 exception(Word self, Word a1) { return call<s32>(0xBF6340, self, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
+inline s32 TerrainRenderObject_SetField3C_Provisional(Word self, Word a1) { return callVia<s32>(k3_00AD56C0, game::exe::fn::render::BSP_TerrainRenderObject_SetField3C_Provisional, self, {a1}); }
+inline s32 FoliageSystem_LoadLandscapeFoliage(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::ocean::BSP_FoliageSystem_LoadLandscapeFoliage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 RenderFrameCounters_ClearBank(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderFrameCounters_ClearBank, self); }
+inline s32 D3D9Surface_SetSampleCount(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_D3D9Surface_SetSampleCount, self, {a1}); }
+inline s32 ShadowTextureHolder_GetTexture(Word self) { return call<s32>(game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, self); }
+inline ShadowTextureHolder* NativeShadowMap_GetTextureHolder(Word self) { return call<ShadowTextureHolder*>(game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, self); }
+inline s32 PostEffectCapture_SetSurfaceIndex(Word self, Word a1) { return callVia<s32>(k3_00B4D270, game::exe::fn::render::BSP_PostEffectCapture_SetSurfaceIndex, self, {a1}); }
+inline s32 MeshObject_ClearDrawSectionOwners(Word self) { return call<s32>(game::exe::fn::mesh::forgetSections, self); }
+inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 }
 }

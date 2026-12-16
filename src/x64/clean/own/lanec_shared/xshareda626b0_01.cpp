@@ -1,6 +1,7 @@
 // xshareda626b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshareda626b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshareda626b0 {
@@ -528,14 +529,14 @@ void enter_A630F0(Cpu& c) {
     word10 = edi;
     edx = 3;
     ecx = ebx;
-    enter(c, entry - 0x10, 0xA675A0u, 0xA63107u);
-    eax += 0xFFFFFFFDu;
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A675A0, game::exe::fn::other::add_value + 0x17);
+    eax += u32(-3);
     if (eax > 3) goto atA631E3;
     switch (eax) {
     case 0: case 1: goto atA6311A;
     case 2: goto atA63158;
     case 3: goto atA63132;
-    default: x32::trap(c, 0xA63113u); return;
+    default: x32::trap(c, game::exe::fn::other::add_value + 0x23); return;
     }
 atA6311A:
     eax = arg3;
@@ -544,7 +545,7 @@ atA6311A:
     word14 = eax;
     word18 = ecx;
     word1C = esi;
-    enter(c, entry - 0x1C, 0xA63010u, 0xA6312Bu);  // add_s
+    enter(c, entry - 0x1C, game::exe::fn::other::add_s, game::exe::fn::other::add_value + 0x3B);  // add_s
     edi = word10;
     esi = wordC;
     ebx = word8;
@@ -553,42 +554,42 @@ atA6311A:
 atA63132:
     edx = 3;
     ecx = ebx;
-    enter(c, entry - 0x10, 0xA67570u, 0xA6313Eu);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A67570, game::exe::fn::other::add_value + 0x4E);
     edi = arg3;
     edx = arg2;
     word14 = edi;
     word18 = edx;
-    enter(c, entry - 0x18, 0xA62C50u, 0xA6314Bu);  // push_captures
+    enter(c, entry - 0x18, game::exe::fn::other::push_captures, game::exe::fn::other::add_value + 0x5B);  // push_captures
     word14 = 1;
     edx = eax;
     ecx = ebx;
-    enter(c, entry - 0x14, 0xA68090u, 0xA63156u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_A68090, game::exe::fn::other::add_value + 0x66);
     goto atA63172;
 atA63158:
     eax = arg3;
     edx = arg2;
     edi = 0;
-    enter(c, entry - 0x10, 0xA62BE0u, 0xA63165u);  // push_onecapture
+    enter(c, entry - 0x10, game::exe::fn::other::push_onecapture, game::exe::fn::other::add_value + 0x75);  // push_onecapture
     edx = edi + 3;
     ecx = ebx;
-    enter(c, entry - 0x10, 0xA67C20u, 0xA6316Fu);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A67C20, game::exe::fn::other::add_value + 0x7F);
     edi = arg3;
 atA63172:
     edx |= 0xFFFFFFFFu;
     ecx = ebx;
-    enter(c, entry - 0x10, 0xA677E0u, 0xA6317Cu);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A677E0, game::exe::fn::other::add_value + 0x8C);
     { const u32 result = u32(eax); zero = result == 0; }
     ecx = ebx;
     if (!zero) goto atA631A6;
     edx = eax - 2;
-    enter(c, entry - 0x10, 0xA673E0u, 0xA6318Au);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A673E0, game::exe::fn::other::add_value + 0x9A);
     edx = arg2;
     edi -= edx;
     word14 = edi;
     ecx = ebx;
-    enter(c, entry - 0x14, 0xA67A10u, 0xA63197u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_A67A10, game::exe::fn::other::add_value + 0xA7);
     ecx = arg1;
-    enter(c, entry - 0x10, 0xA69D00u, 0xA6319Fu);  // luaL_addvalue
+    enter(c, entry - 0x10, game::exe::fn::script::luaL_addvalue, game::exe::fn::other::add_value + 0xAF);  // luaL_addvalue
     edi = word10;
     esi = wordC;
     ebx = word8;
@@ -596,31 +597,31 @@ atA63172:
     c.esp = entry + 0x10; return;
 atA631A6:
     edx |= 0xFFFFFFFFu;
-    enter(c, entry - 0x10, 0xA67630u, 0xA631AEu);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A67630, game::exe::fn::other::add_value + 0xBE);
     if (eax != 0) goto atA631D4;
     edx |= 0xFFFFFFFFu;
     ecx = ebx;
-    enter(c, entry - 0x10, 0xA675A0u, 0xA631BCu);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A675A0, game::exe::fn::other::add_value + 0xCC);
     edx = eax;
     ecx = ebx;
-    enter(c, entry - 0x10, 0xA675C0u, 0xA631C5u);  // lua_typename
+    enter(c, entry - 0x10, game::exe::fn::other::lua_typename, game::exe::fn::other::add_value + 0xD5);  // lua_typename
     word14 = eax;
-    word18 = 0xD57590u;  // "invalid replacement value (a %s)"
+    word18 = game::exe::var::text::invalid_replacement_value_a_s;  // "invalid replacement value (a %s)"
     word1C = ebx;
-    enter(c, entry - 0x1C, 0xA698B0u, 0xA631D1u);
+    enter(c, entry - 0x1C, game::exe::fn::other::fn_A698B0, game::exe::fn::other::add_value + 0xE1);
 atA631D4:
     ecx = arg1;
-    enter(c, entry - 0x10, 0xA69D00u, 0xA631DCu);  // luaL_addvalue
+    enter(c, entry - 0x10, game::exe::fn::script::luaL_addvalue, game::exe::fn::other::add_value + 0xEC);  // luaL_addvalue
     edi = word10;
     esi = wordC;
     ebx = word8;
     ebp = word4;
     c.esp = entry + 0x10; return;
 atA631E3:
-    word14 = 0xD57570u;  // "string/function/table expected"
+    word14 = game::exe::var::text::string_function_table_expected;  // "string/function/table expected"
     edx = 3;
     ecx = ebx;
-    enter(c, entry - 0x14, 0xA6A290u, 0xA631F4u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_A6A290, game::exe::fn::other::add_value + 0x104);
     edi = word10;
     esi = wordC;
     ebx = word8;
@@ -714,7 +715,7 @@ Object_20* function_A634C0(s32 extra, Object_20* object, Object_21* object2) {
 // A638A0
 void createmetatable(Object_23* object) {
     exe::function_A67D10(object, 0, 1);
-    exe::function_A67A10(object, 0xce3a0c, 0);
+    exe::function_A67A10(object, s32(game::exe::var::strings::empty), 0);
     exe::function_A67570(object, -2);
     exe::function_A673E0(object, -2, exe::function_A67F70(object, -2));
     exe::function_A67570(object, -2);
@@ -724,7 +725,7 @@ void createmetatable(Object_23* object) {
 
 // A63910
 s32 function_A63910(Object_23* self) {
-    exe::function_A6AA00(self, kText_string, 0xd57398);
+    exe::function_A6AA00(self, kText_string, s32(game::exe::var::rdata::rdata_D57398));
     exe::function_A67C40(self, -1, kText_gmatch);
     exe::function_A67E40(self, -2, kText_gfind);
     exe::createmetatable(self);
@@ -788,23 +789,23 @@ void enter_A63C30(Cpu& c) {
     word118 = ebx;
     word11C = esi;
     word120 = 0;
-    word124 = 0xD577F4u;
+    word124 = game::exe::var::rdata::rdata_D577F4;
     edx = 1;
     ebx = ecx;
-    enter(c, entry - 0x124, 0xA6A540u, 0xA63C4Eu);
+    enter(c, entry - 0x124, game::exe::fn::other::fn_A6A540, game::exe::fn::shared::fn_A63C30 + 0x1E);
     esi = eax;
     edx = 2;
     ecx = ebx;
     wordC = esi;
-    enter(c, entry - 0x11C, 0xA675A0u, 0xA63C5Fu);
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A675A0, game::exe::fn::shared::fn_A63C30 + 0x2F);
     if (s32(eax) > 0) goto atA63C6F;
     word120 = 0;
-    enter(c, entry - 0x120, 0xBF9886u, 0xA63C6Au);  // __time64
+    enter(c, entry - 0x120, game::exe::fn::other::time64, game::exe::fn::shared::fn_A63C30 + 0x3A);  // __time64
     goto atA63C80;
 atA63C6F:
     edx = 2;
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA6A5A0u, 0xA63C7Bu);  // luaL_checknumber
+    enter(c, entry - 0x11C, game::exe::fn::other::luaL_checknumber, game::exe::fn::shared::fn_A63C30 + 0x4B);  // luaL_checknumber
     { const u64 whole = u64(x32::ftol2(fpu.pop())); eax = u32(whole); edx = u32(whole >> 32); }  // to a whole number
 atA63C80:
     word10 = edx;
@@ -812,7 +813,7 @@ atA63C80:
     if (memory<u8>(esi) != 0x21u) goto atA63CA2;
     eax = entry - 0x14;
     word120 = eax;
-    enter(c, entry - 0x120, 0xBFF48Du, 0xA63C94u);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_BFF48D, game::exe::fn::shared::fn_A63C30 + 0x64);
     esi += 1;
     word8 = eax;
     wordC = esi;
@@ -820,12 +821,12 @@ atA63C80:
 atA63CA2:
     ecx = entry - 0x14;
     word120 = ecx;
-    enter(c, entry - 0x120, 0xBFF776u, 0xA63CABu);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_BFF776, game::exe::fn::shared::fn_A63C30 + 0x7B);
     word8 = eax;
 atA63CB1:
     if (eax != 0) goto atA63CC7;
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679C0u, 0xA63CBCu);
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679C0, game::exe::fn::shared::fn_A63C30 + 0x8C);
     esi = word11C;
     eax = 1;
     ebx = word118;
@@ -833,7 +834,7 @@ atA63CB1:
     c.esp = entry + 4; return;
 atA63CC7:
     word120 = edi;
-    edi = 0xD577F0u;
+    edi = game::exe::var::rdata::rdata_D577F0;
     ecx = 3;
     edx = 0;
     { u8 left = 0, right = 0; while (ecx) { --ecx; left = memory<u8>(esi); right = memory<u8>(edi); esi += 1; edi += 1; if (left != right) break; } zero = left == right; }
@@ -841,76 +842,76 @@ atA63CC7:
     if (!zero) goto atA63DF9;
     word120 = 9;
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67D10u, 0xA63CE6u);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67D10, game::exe::fn::shared::fn_A63C30 + 0xB6);
     esi = word8;
     edx = memory<u32>(esi);
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679F0u, 0xA63CF2u);
-    word120 = 0xD15F40u;  // "sec"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A63C30 + 0xC2);
+    word120 = game::exe::var::text::sec;  // "sec"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63D03u);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0xD3);
     edx = memory<u32>(esi + 4);
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679F0u, 0xA63D0Du);
-    word120 = 0xD15F48u;  // "min"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A63C30 + 0xDD);
+    word120 = game::exe::var::text::min_;  // "min"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63D1Eu);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0xEE);
     edx = memory<u32>(esi + 8);
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679F0u, 0xA63D28u);
-    word120 = 0xD577E8u;  // "hour"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A63C30 + 0xF8);
+    word120 = game::exe::var::text::hour;  // "hour"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63D39u);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0x109);
     edx = memory<u32>(esi + 0xC);
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679F0u, 0xA63D43u);
-    word120 = 0xD577E4u;  // "day"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A63C30 + 0x113);
+    word120 = game::exe::var::text::day;  // "day"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63D54u);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0x124);
     edx = memory<u32>(esi + 0x10);
     edx += 1;
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679F0u, 0xA63D61u);
-    word120 = 0xD577DCu;  // "month"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A63C30 + 0x131);
+    word120 = game::exe::var::text::month;  // "month"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63D72u);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0x142);
     edx = memory<u32>(esi + 0x14);
     edx += 0x76Cu;
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679F0u, 0xA63D82u);
-    word120 = 0xD577D4u;  // "year"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A63C30 + 0x152);
+    word120 = game::exe::var::text::year;  // "year"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63D93u);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0x163);
     edx = memory<u32>(esi + 0x18);
     edx += 1;
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679F0u, 0xA63DA0u);
-    word120 = 0xD577CCu;  // "wday"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A63C30 + 0x170);
+    word120 = game::exe::var::text::wday;  // "wday"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63DB1u);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0x181);
     edx = memory<u32>(esi + 0x1C);
     edx += 1;
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA679F0u, 0xA63DBEu);
-    word120 = 0xD577C4u;  // "yday"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A63C30 + 0x18E);
+    word120 = game::exe::var::text::yday;  // "yday"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63DCFu);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0x19F);
     edx = memory<u32>(esi + 0x20);
     if (s32(edx) < 0) goto atA63E23;
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA67BC0u, 0xA63DDDu);
-    word120 = 0xD577BCu;  // "isdst"
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A67BC0, game::exe::fn::shared::fn_A63C30 + 0x1AD);
+    word120 = game::exe::var::text::isdst;  // "isdst"
+    edx = u32(-2);
     ecx = ebx;
-    enter(c, entry - 0x120, 0xA67E40u, 0xA63DEEu);
+    enter(c, entry - 0x120, game::exe::fn::other::fn_A67E40, game::exe::fn::shared::fn_A63C30 + 0x1BE);
     esi = word11C;
     eax = 1;
     ebx = word118;
@@ -923,11 +924,11 @@ atA63DF9:
     ecx = entry - 0x114;
     word128 = 0x100u;
     word12C = ecx;
-    enter(c, entry - 0x12C, 0xC01784u, 0xA63E0Fu);
+    enter(c, entry - 0x12C, game::exe::fn::other::fn_C01784, game::exe::fn::shared::fn_A63C30 + 0x1DF);
     if (eax == 0) goto atA63E2E;
     edx = entry - 0x114;
     ecx = ebx;
-    enter(c, entry - 0x11C, 0xA67A50u, 0xA63E23u);
+    enter(c, entry - 0x11C, game::exe::fn::other::fn_A67A50, game::exe::fn::shared::fn_A63C30 + 0x1F3);
 atA63E23:
     esi = word11C;
     eax = 1;
@@ -935,9 +936,9 @@ atA63E23:
     ebp = word4;
     c.esp = entry + 4; return;
 atA63E2E:
-    word120 = 0xD577A4u;  // "'date' format too long"
+    word120 = game::exe::var::text::date_format_too_long;  // "'date' format too long"
     word124 = ebx;
-    enter(c, entry - 0x124, 0xA698B0u, 0xA63E39u);
+    enter(c, entry - 0x124, game::exe::fn::other::fn_A698B0, game::exe::fn::shared::fn_A63C30 + 0x209);
     esi = word11C;
     ebx = word118;
     ebp = word4;
@@ -961,177 +962,177 @@ void enter_A63E50(Cpu& c) {
     word34 = esi;
     edx = 1;
     esi = ecx;
-    enter(c, entry - 0x34, 0xA675A0u, 0xA63E63u);
+    enter(c, entry - 0x34, game::exe::fn::other::fn_A675A0, game::exe::fn::shared::fn_A63E50 + 0x13);
     if (s32(eax) > 0) goto atA63E76;
     word38 = 0;
-    enter(c, entry - 0x38, 0xBF9886u, 0xA63E6Eu);  // __time64
+    enter(c, entry - 0x38, game::exe::fn::other::time64, game::exe::fn::shared::fn_A63E50 + 0x1E);  // __time64
     goto atA64087;
 atA63E76:
     word38 = edi;
     word3C = 5;
     edx = 1;
     ecx = esi;
-    enter(c, entry - 0x3C, 0xA6A450u, 0xA63E85u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A6A450, game::exe::fn::shared::fn_A63E50 + 0x35);
     edx = 1;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA673E0u, 0xA63E91u);
-    word3C = 0xD15F40u;  // "sec"
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A673E0, game::exe::fn::shared::fn_A63E50 + 0x41);
+    word3C = game::exe::var::text::sec;  // "sec"
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x3C, 0xA67C40u, 0xA63EA0u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A67C40, game::exe::fn::shared::fn_A63E50 + 0x50);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA67600u, 0xA63EAAu);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A67600, game::exe::fn::shared::fn_A63E50 + 0x5A);
     if (eax == 0) goto atA63EBC;
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA677A0u, 0xA63EB8u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A677A0, game::exe::fn::shared::fn_A63E50 + 0x68);
     edi = eax;
     goto atA63EBE;
 atA63EBC:
     edi = 0;
 atA63EBE:
-    edx = 0xFFFFFFFEu;
+    edx = u32(-2);
     ecx = esi;
-    enter(c, entry - 0x38, 0xA673E0u, 0xA63ECAu);
-    word3C = 0xD15F48u;  // "min"
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A673E0, game::exe::fn::shared::fn_A63E50 + 0x7A);
+    word3C = game::exe::var::text::min_;  // "min"
     edx |= 0xFFFFFFFFu;
     ecx = esi;
     word30 = edi;
-    enter(c, entry - 0x3C, 0xA67C40u, 0xA63EDCu);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A67C40, game::exe::fn::shared::fn_A63E50 + 0x8C);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA67600u, 0xA63EE6u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A67600, game::exe::fn::shared::fn_A63E50 + 0x96);
     if (eax == 0) goto atA63EF8;
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA677A0u, 0xA63EF4u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A677A0, game::exe::fn::shared::fn_A63E50 + 0xA4);
     edi = eax;
     goto atA63EFA;
 atA63EF8:
     edi = 0;
 atA63EFA:
-    edx = 0xFFFFFFFEu;
+    edx = u32(-2);
     ecx = esi;
-    enter(c, entry - 0x38, 0xA673E0u, 0xA63F06u);
-    word3C = 0xD577E8u;  // "hour"
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A673E0, game::exe::fn::shared::fn_A63E50 + 0xB6);
+    word3C = game::exe::var::text::hour;  // "hour"
     edx |= 0xFFFFFFFFu;
     ecx = esi;
     word2C = edi;
-    enter(c, entry - 0x3C, 0xA67C40u, 0xA63F18u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A67C40, game::exe::fn::shared::fn_A63E50 + 0xC8);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA67600u, 0xA63F22u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A67600, game::exe::fn::shared::fn_A63E50 + 0xD2);
     if (eax == 0) goto atA63F34;
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA677A0u, 0xA63F30u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A677A0, game::exe::fn::shared::fn_A63E50 + 0xE0);
     edi = eax;
     goto atA63F39;
 atA63F34:
     edi = 0xCu;
 atA63F39:
-    edx = 0xFFFFFFFEu;
+    edx = u32(-2);
     ecx = esi;
-    enter(c, entry - 0x38, 0xA673E0u, 0xA63F45u);
-    word3C = 0xD577E4u;  // "day"
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A673E0, game::exe::fn::shared::fn_A63E50 + 0xF5);
+    word3C = game::exe::var::text::day;  // "day"
     edx |= 0xFFFFFFFFu;
     ecx = esi;
     word28 = edi;
-    enter(c, entry - 0x3C, 0xA67C40u, 0xA63F57u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A67C40, game::exe::fn::shared::fn_A63E50 + 0x107);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA67600u, 0xA63F61u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A67600, game::exe::fn::shared::fn_A63E50 + 0x111);
     if (eax == 0) goto atA63F81;
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA677A0u, 0xA63F6Fu);
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A677A0, game::exe::fn::shared::fn_A63E50 + 0x11F);
+    edx = u32(-2);
     ecx = esi;
     edi = eax;
-    enter(c, entry - 0x38, 0xA673E0u, 0xA63F7Du);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A673E0, game::exe::fn::shared::fn_A63E50 + 0x12D);
     eax = edi;
     goto atA63F94;
 atA63F81:
-    word3C = 0xD577E4u;  // "day"
-    word40 = 0xD57780u;  // "field '%s' missing in date table"
+    word3C = game::exe::var::text::day;  // "day"
+    word40 = game::exe::var::text::field_s_missing_in_date_table;  // "field '%s' missing in date table"
     word44 = esi;
-    enter(c, entry - 0x44, 0xA698B0u, 0xA63F91u);
+    enter(c, entry - 0x44, game::exe::fn::other::fn_A698B0, game::exe::fn::shared::fn_A63E50 + 0x141);
 atA63F94:
-    word3C = 0xD577DCu;  // "month"
+    word3C = game::exe::var::text::month;  // "month"
     edx |= 0xFFFFFFFFu;
     ecx = esi;
     word24 = eax;
-    enter(c, entry - 0x3C, 0xA67C40u, 0xA63FA6u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A67C40, game::exe::fn::shared::fn_A63E50 + 0x156);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA67600u, 0xA63FB0u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A67600, game::exe::fn::shared::fn_A63E50 + 0x160);
     if (eax == 0) goto atA63FD0;
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA677A0u, 0xA63FBEu);
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A677A0, game::exe::fn::shared::fn_A63E50 + 0x16E);
+    edx = u32(-2);
     ecx = esi;
     edi = eax;
-    enter(c, entry - 0x38, 0xA673E0u, 0xA63FCCu);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A673E0, game::exe::fn::shared::fn_A63E50 + 0x17C);
     eax = edi;
     goto atA63FE3;
 atA63FD0:
-    word3C = 0xD577DCu;  // "month"
-    word40 = 0xD57780u;  // "field '%s' missing in date table"
+    word3C = game::exe::var::text::month;  // "month"
+    word40 = game::exe::var::text::field_s_missing_in_date_table;  // "field '%s' missing in date table"
     word44 = esi;
-    enter(c, entry - 0x44, 0xA698B0u, 0xA63FE0u);
+    enter(c, entry - 0x44, game::exe::fn::other::fn_A698B0, game::exe::fn::shared::fn_A63E50 + 0x190);
 atA63FE3:
     eax += 0xFFFFFFFFu;
-    word3C = 0xD577D4u;  // "year"
+    word3C = game::exe::var::text::year;  // "year"
     edx |= 0xFFFFFFFFu;
     ecx = esi;
     word20 = eax;
-    enter(c, entry - 0x3C, 0xA67C40u, 0xA63FF8u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A67C40, game::exe::fn::shared::fn_A63E50 + 0x1A8);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA67600u, 0xA64002u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A67600, game::exe::fn::shared::fn_A63E50 + 0x1B2);
     if (eax == 0) goto atA64022;
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA677A0u, 0xA64010u);
-    edx = 0xFFFFFFFEu;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A677A0, game::exe::fn::shared::fn_A63E50 + 0x1C0);
+    edx = u32(-2);
     ecx = esi;
     edi = eax;
-    enter(c, entry - 0x38, 0xA673E0u, 0xA6401Eu);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A673E0, game::exe::fn::shared::fn_A63E50 + 0x1CE);
     eax = edi;
     goto atA64035;
 atA64022:
-    word3C = 0xD577D4u;  // "year"
-    word40 = 0xD57780u;  // "field '%s' missing in date table"
+    word3C = game::exe::var::text::year;  // "year"
+    word40 = game::exe::var::text::field_s_missing_in_date_table;  // "field '%s' missing in date table"
     word44 = esi;
-    enter(c, entry - 0x44, 0xA698B0u, 0xA64032u);
+    enter(c, entry - 0x44, game::exe::fn::other::fn_A698B0, game::exe::fn::shared::fn_A63E50 + 0x1E2);
 atA64035:
-    eax += 0xFFFFF894u;
-    word3C = 0xD577BCu;  // "isdst"
+    eax += u32(-1900);
+    word3C = game::exe::var::text::isdst;  // "isdst"
     edx |= 0xFFFFFFFFu;
     ecx = esi;
     word1C = eax;
-    enter(c, entry - 0x3C, 0xA67C40u, 0xA6404Cu);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A67C40, game::exe::fn::shared::fn_A63E50 + 0x1FC);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA675A0u, 0xA64056u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A675A0, game::exe::fn::shared::fn_A63E50 + 0x206);
     if (eax != 0) goto atA6405F;
     edi |= 0xFFFFFFFFu;
     goto atA6406B;
 atA6405F:
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x38, 0xA677E0u, 0xA64069u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A677E0, game::exe::fn::shared::fn_A63E50 + 0x219);
     edi = eax;
 atA6406B:
-    edx = 0xFFFFFFFEu;
+    edx = u32(-2);
     ecx = esi;
-    enter(c, entry - 0x38, 0xA673E0u, 0xA64077u);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_A673E0, game::exe::fn::shared::fn_A63E50 + 0x227);
     eax = entry - 0x30;
     word3C = eax;
     word10 = edi;
-    enter(c, entry - 0x3C, 0xBFFA4Du, 0xA64083u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_BFFA4D, game::exe::fn::shared::fn_A63E50 + 0x233);
     edi = word38;
 atA64087:
     wordC = eax;
@@ -1140,7 +1141,7 @@ atA64087:
     word8 = edx;
     ecx = esi;
     if (!zero) goto atA640A5;
-    enter(c, entry - 0x34, 0xA679C0u, 0xA6409Bu);
+    enter(c, entry - 0x34, game::exe::fn::other::fn_A679C0, game::exe::fn::shared::fn_A63E50 + 0x24B);
     eax = 1;
     esi = word34;
     ebp = word4;
@@ -1148,7 +1149,7 @@ atA64087:
 atA640A5:
     fpu.push(double(memory<int64_t>(entry - 0xC)));
     memory<double>(entry - 0x3C) = fpu.pop();
-    enter(c, entry - 0x3C, 0xA679D0u, 0xA640B3u);
+    enter(c, entry - 0x3C, game::exe::fn::other::fn_A679D0, game::exe::fn::shared::fn_A63E50 + 0x263);
     eax = 1;
     esi = word34;
     ebp = word4;
@@ -1166,14 +1167,14 @@ s32 function_A640C0(s32 value) {
 // A64120
 s32 function_A64120(s32 value) {
     const s32 result = exe::function_A6A540(value, 1, 0, 0);
-    const s32 result2 = exe::function_A6A950(value, 2, kText_all, 0xd576d0);
+    const s32 result2 = exe::function_A6A950(value, 2, kText_all, s32(game::exe::var::rdata::rdata_D576D0));
     exe::function_A67A50(value, exe::function_C027AC(table_D576B8[result2], result));
     return 1;
 }
 
 // A64190
 s32 function_A64190(s32 value) {
-    exe::function_A6AA00(value, kText_os, 0xd576f0);
+    exe::function_A6AA00(value, kText_os, s32(game::exe::var::rdata::rdata_D576F0));
     return 1;
 }
 
@@ -1198,30 +1199,32 @@ void enter_A639B0(Cpu& c) { enterPrivate(c, 2, [&] { return os_pushresult(incomi
 void enter_A64230(Cpu& c) { enterPrivate(c, 2, [&] { return fileerror(incoming<s32>(c.esi), incomingArgument<s32>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xA626B0, "lanec_shared", "end_capture", enter_A626B0},
-    {0xA62710, "lanec_shared", "match_capture", enter_A62710},
-    {0xA627F0, "lanec_shared", "match", GAME_REGISTERS(match)},
-    {0xA62AE0, "lanec_shared", "lmemfind", GAME_STDCALL(lmemfind)},
-    {0xA62BE0, "lanec_shared", "push_onecapture", enter_A62BE0},
-    {0xA62C50, "lanec_shared", "push_captures", enter_A62C50},
-    {0xA63010, "lanec_shared", "add_s", enter_A63010},
-    {0xA630F0, "lanec_shared", "add_value", enter_A630F0},
-    {0xA63380, "lanec_shared", "addquoted", enter_A63380},
-    {0xA634C0, "lanec_shared", "function_A634C0", enter_A634C0},
-    {0xA638A0, "lanec_shared", "createmetatable", enter_A638A0},
-    {0xA63910, "lanec_shared", "function_A63910", GAME_MEMBER(function_A63910)},
-    {0xA639B0, "lanec_shared", "os_pushresult", enter_A639B0},
-    {0xA63A40, "lanec_shared", "function_A63A40", GAME_MEMBER(function_A63A40)},
-    {0xA63A70, "lanec_shared", "function_A63A70", GAME_MEMBER(function_A63A70)},
-    {0xA63AB0, "lanec_shared", "function_A63AB0", GAME_MEMBER(function_A63AB0)},
-    {0xA63AF0, "lanec_shared", "function_A63AF0", GAME_MEMBER(function_A63AF0)},
-    {0xA63C30, "lanec_shared", "sub_A63C30", enter_A63C30},
-    {0xA63E50, "lanec_shared", "sub_A63E50", enter_A63E50},
-    {0xA640C0, "lanec_shared", "function_A640C0", GAME_MEMBER(function_A640C0)},
-    {0xA64120, "lanec_shared", "function_A64120", GAME_MEMBER(function_A64120)},
-    {0xA64190, "lanec_shared", "function_A64190", GAME_MEMBER(function_A64190)},
-    {0xA64230, "lanec_shared", "fileerror", enter_A64230},
+    {s32(game::exe::fn::other::end_capture), "lanec_shared", "end_capture", enter_A626B0},
+    {s32(game::exe::fn::other::match_capture), "lanec_shared", "match_capture", enter_A62710},
+    {EXE_ROW(fn::other::match), "lanec_shared", "match", GAME_REGISTERS(match)},
+    {EXE_ROW(fn::other::lmemfind), "lanec_shared", "lmemfind", GAME_STDCALL(lmemfind)},
+    {s32(game::exe::fn::other::push_onecapture), "lanec_shared", "push_onecapture", enter_A62BE0},
+    {s32(game::exe::fn::other::push_captures), "lanec_shared", "push_captures", enter_A62C50},
+    {s32(game::exe::fn::other::add_s), "lanec_shared", "add_s", enter_A63010},
+    {s32(game::exe::fn::other::add_value), "lanec_shared", "add_value", enter_A630F0},
+    {s32(game::exe::fn::other::addquoted), "lanec_shared", "addquoted", enter_A63380},
+    {s32(game::exe::fn::shared::fn_A634C0), "lanec_shared", "function_A634C0", enter_A634C0},
+    {s32(game::exe::fn::other::createmetatable), "lanec_shared", "createmetatable", enter_A638A0},
+    {EXE_ROW(fn::shared::function_A63910), "lanec_shared", "function_A63910", GAME_MEMBER(function_A63910)},
+    {s32(game::exe::fn::other::os_pushresult), "lanec_shared", "os_pushresult", enter_A639B0},
+    {EXE_ROW(fn::shared::function_A63A40), "lanec_shared", "function_A63A40", GAME_MEMBER(function_A63A40)},
+    {EXE_ROW(fn::shared::function_A63A70), "lanec_shared", "function_A63A70", GAME_MEMBER(function_A63A70)},
+    {EXE_ROW(fn::shared::function_A63AB0), "lanec_shared", "function_A63AB0", GAME_MEMBER(function_A63AB0)},
+    {EXE_ROW(fn::shared::function_A63AF0), "lanec_shared", "function_A63AF0", GAME_MEMBER(function_A63AF0)},
+    {s32(game::exe::fn::shared::fn_A63C30), "lanec_shared", "sub_A63C30", enter_A63C30},
+    {s32(game::exe::fn::shared::fn_A63E50), "lanec_shared", "sub_A63E50", enter_A63E50},
+    {EXE_ROW(fn::shared::function_A640C0), "lanec_shared", "function_A640C0", GAME_MEMBER(function_A640C0)},
+    {EXE_ROW(fn::shared::function_A64120), "lanec_shared", "function_A64120", GAME_MEMBER(function_A64120)},
+    {EXE_ROW(fn::shared::function_A64190), "lanec_shared", "function_A64190", GAME_MEMBER(function_A64190)},
+    {s32(game::exe::fn::other::fileerror), "lanec_shared", "fileerror", enter_A64230},
 };
+extern "C" const x32::Fn k3a_00A627F0 = GAME_REGISTERS(match); extern "C" void k3_00A627F0(x32::Cpu& c) { k3a_00A627F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A62AE0 = GAME_STDCALL(lmemfind); extern "C" void k3_00A62AE0(x32::Cpu& c) { k3a_00A62AE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

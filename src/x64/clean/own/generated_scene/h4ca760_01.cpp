@@ -19,7 +19,7 @@ void World_ReplaceBorderBounds(World* self, const Vec3* first, const Vec3* secon
 }
 
 x32::Rep rows[] = {
-    {0x4CA760, "auto_scene", "World_ReplaceBorderBounds", GAME_MEMBER(World_ReplaceBorderBounds)},
+    {EXE_ROW(fn::world::replaceBorderBounds), "auto_scene", "World_ReplaceBorderBounds", GAME_MEMBER(World_ReplaceBorderBounds)},
 };
 const bool installed = install(rows);
 }  // namespace

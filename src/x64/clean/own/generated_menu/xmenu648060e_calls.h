@@ -5,55 +5,55 @@
 #include "xmenu648060e_types.h"
 
 namespace game::xmenu648060e {
-constexpr u32 kFunction_RefCountedHandle_InitializeSlot = 0x415680;
-constexpr u32 kFunction_RefCountedHandle_Release = 0x41DE40;
-constexpr u32 kTable_HudPeriscopeScreen = 0xCF639C;   // table of functions
-constexpr u32 kTable_HudPeriscopeScreen_ = 0xCF6384;   // table of functions
-constexpr u32 kTable_LandStateObserverVector = 0xCF5C94;   // table of functions
-constexpr u32 kTable_Unknown = 0xCF5E30;   // table of functions
-constexpr u32 kText_Periscope_Model = 0xCF6480;   // "Periscope_Model"
-constexpr u32 kText_Tavcso_Model = 0xCEC9F8;   // "Tavcso_Model"
-constexpr u32 kText_fe = 0xCF5AC4;   // "fe/"
-constexpr u32 kText_gui = 0xCF5AC8;   // "gui/"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
-inline s32& g_E188D8 = global<s32>(0xE188D8);
-inline Ref<FrontEndManager>& g_E198C4 = global<Ref<FrontEndManager>>(0xE198C4);
-inline Ref<AwardTable>& g_E19900 = global<Ref<AwardTable>>(0xE19900);
+constexpr u32 kFunction_RefCountedHandle_InitializeSlot = game::exe::fn::app::BSP_RefCountedHandle_InitializeSlot;
+constexpr u32 kFunction_RefCountedHandle_Release = game::exe::fn::other::BSP_RefCountedHandle_Release;
+constexpr u32 kTable_HudPeriscopeScreen = game::exe::vtable::HudPeriscopeScreen;   // table of functions
+constexpr u32 kTable_HudPeriscopeScreen_ = game::exe::vtable::HudPeriscopeScreen2;   // table of functions
+constexpr u32 kTable_LandStateObserverVector = game::exe::var::rdata::rdata_CF5C94;   // table of functions
+constexpr u32 kTable_Unknown = game::exe::var::rdata::rdata_CF5E30;   // table of functions
+constexpr u32 kText_Periscope_Model = game::exe::var::text::Periscope_Model;   // "Periscope_Model"
+constexpr u32 kText_Tavcso_Model = game::exe::var::text::Tavcso_Model;   // "Tavcso_Model"
+constexpr u32 kText_fe = game::exe::var::text::fe;   // "fe/"
+constexpr u32 kText_gui = game::exe::var::text::gui;   // "gui/"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline s32& g_E188D8 = global<s32>(game::exe::var::playerObject);
+inline Ref<FrontEndManager>& g_E198C4 = global<Ref<FrontEndManager>>(game::exe::var::view);
+inline Ref<AwardTable>& g_E19900 = global<Ref<AwardTable>>(game::exe::var::mission::awards);
 namespace exe {
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(0xAA31F0, self, {a1}); }
-inline Object_25* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<Object_25*>(0xAA7E00, self, {a1, a2}); }
-inline InGameHudTicker* GuiTimedEntry_GetOrCreate(Word self, Word ebx_, Word a1) { return callWith<InGameHudTicker*>(0xAA8B00, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 GUI_SetStateTexture(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB44B0, 0xAB44B0, self, {a1, a2, a3}); }
-inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABAED0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 InGameHudTicker_SetRange(Word self, Word a1, Word a2) { return call<s32>(0xAC2F20, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xBF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 String_ReplaceSubstrings(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x4CAD40, self, {a1, a2, a3}); }
-inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, 0x4CC460, self, {a1, a2}); }
-inline s32 Game_SetViewFov(Word self, Word a1, Word a2) { return callVia<s32>(k3_004DC940, 0x4DC940, self, {a1, a2}); }
-inline s32 FrontEndScreen_Construct(Word self) { return call<s32>(0x4F7180, self); }
-inline s32 FrontEndScreen_Destruct(Word self) { return call<s32>(0x4F71A0, self); }
-inline s32 HudScreen2E_SetViewCentre(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x5454B0, self, {a1, a2, a3}); }
-inline s32 HudWeaponGroupScreen_Release(Word self) { return call<s32>(0x5470C0, self); }
-inline s32 InGameHudRootScreen_GetSelectedListUnit(Word self) { return callVia<s32>(k3_00644A60, 0x644A60, self); }
-inline s32 InGameHudRoot_SetControlledUnit(Word self, Word a1) { return call<s32>(0x645600, self, {a1}); }
-inline s32 InGameHudRootScreen_ClampSelection(Word self) { return call<s32>(0x645710, self); }
-inline s32 NativeStringPair_DestroyStorage(Word self) { return call<s32>(0x645FC0, self); }
-inline s32 InGameHudRoot_PushControlledUnitInterface() { return call<s32>(0x647040, 0); }
-inline s32 STL_Vector_Erase(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x647CA0, self, {a1, a2, a3}); }
-inline s32 InGameHudRootScreen_RebuildUnitLists(Word self) { return call<s32>(0x648290, self); }
-inline s32 function_648A20(Word self, Word a1) { return call<s32>(0x648A20, self, {a1}); }
-inline s32 HudPeriscopeScreen_AttachUnit(Word self) { return call<s32>(0x650210, self); }
-inline s32 HudPeriscopeScreen_DetachUnit(Word self) { return callVia<s32>(k3_006506E0, 0x6506E0, self); }
-inline s32 HudUnitView_EnsureSubmarineCamera(Word self) { return callVia<s32>(k3_00651370, 0x651370, self); }
-inline bool Observer_IsPairRegistered(Word self, Word edx_) { return callRegisters<bool>(0x694AF0, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline String* AwardTable_CopyRecordBuffer14(Word self, Word a1, Word a2) { return callVia<String*>(k3_006B9F70, 0x6B9F70, self, {a1, a2}); }
-inline String* AwardTable_CopyRecordBuffer00(Word self, Word a1, Word a2) { return call<String*>(0x6B9FD0, self, {a1, a2}); }
-inline s32 UnitInstance_SendRoleTransfer(Word self, Word a1, Word a2) { return callVia<s32>(k3_0077C470, 0x77C470, self, {a1, a2}); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline Object_25* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<Object_25*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline InGameHudTicker* GuiTimedEntry_GetOrCreate(Word self, Word ebx_, Word a1) { return callWith<InGameHudTicker*>(game::exe::fn::hud::BSP_GuiTimedEntry_GetOrCreate, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 GUI_SetStateTexture(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB44B0, game::exe::fn::render::BSP_GUI_SetStateTexture, self, {a1, a2, a3}); }
+inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 InGameHudTicker_SetRange(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AC2F20, game::exe::fn::hud::BSP_InGameHudTicker_SetRange, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
+inline s32 String_ReplaceSubstrings(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_String_ReplaceSubstrings, self, {a1, a2, a3}); }
+inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, game::exe::fn::screen::open, self, {a1, a2}); }
+inline s32 Game_SetViewFov(Word self, Word a1, Word a2) { return callVia<s32>(k3_004DC940, game::exe::fn::session::setUnitView, self, {a1, a2}); }
+inline s32 FrontEndScreen_Construct(Word self) { return callVia<s32>(k3_004F7180, game::exe::fn::other::BSP_FrontEndScreen_Construct, self); }
+inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
+inline s32 HudScreen2E_SetViewCentre(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::weaponGroups::centre, self, {a1, a2, a3}); }
+inline s32 HudWeaponGroupScreen_Release(Word self) { return call<s32>(game::exe::fn::weaponGroups::release, self); }
+inline s32 InGameHudRootScreen_GetSelectedListUnit(Word self) { return callVia<s32>(k3_00644A60, game::exe::fn::hud::BSP_InGameHudRootScreen_GetSelectedListUnit, self); }
+inline s32 InGameHudRoot_SetControlledUnit(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_InGameHudRoot_SetControlledUnit, self, {a1}); }
+inline s32 InGameHudRootScreen_ClampSelection(Word self) { return call<s32>(game::exe::fn::hud::BSP_InGameHudRootScreen_ClampSelection, self); }
+inline s32 NativeStringPair_DestroyStorage(Word self) { return callVia<s32>(k3_00645FC0, game::exe::fn::other::BSP_NativeStringPair_DestroyStorage_00645FC0, self); }
+inline s32 InGameHudRoot_PushControlledUnitInterface() { return callVia<s32>(k3_00647040, game::exe::fn::hud::BSP_InGameHudRoot_PushControlledUnitInterface, 0); }
+inline s32 STL_Vector_Erase(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00647CA0, game::exe::fn::other::STL_Vector_Erase_00647CA0, self, {a1, a2, a3}); }
+inline s32 InGameHudRootScreen_RebuildUnitLists(Word self) { return call<s32>(game::exe::fn::hud::BSP_InGameHudRootScreen_RebuildUnitLists, self); }
+inline s32 function_648A20(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_648A20, self, {a1}); }
+inline s32 HudPeriscopeScreen_AttachUnit(Word self) { return callVia<s32>(k3_00650210, game::exe::fn::ships::BSP_HudPeriscopeScreen_AttachUnit, self); }
+inline s32 HudPeriscopeScreen_DetachUnit(Word self) { return callVia<s32>(k3_006506E0, game::exe::fn::periscope::releaseUnit, self); }
+inline s32 HudUnitView_EnsureSubmarineCamera(Word self) { return callVia<s32>(k3_00651370, game::exe::fn::ships::BSP_HudUnitView_EnsureSubmarineCamera, self); }
+inline bool Observer_IsPairRegistered(Word self, Word edx_) { return callRegisters<bool>(game::exe::fn::entity::isWatching, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline String* AwardTable_CopyRecordBuffer14(Word self, Word a1, Word a2) { return callVia<String*>(k3_006B9F70, game::exe::fn::other::BSP_AwardTable_CopyRecordBuffer14, self, {a1, a2}); }
+inline String* AwardTable_CopyRecordBuffer00(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_AwardTable_CopyRecordBuffer00, self, {a1, a2}); }
+inline s32 UnitInstance_SendRoleTransfer(Word self, Word a1, Word a2) { return callVia<s32>(k3_0077C470, game::exe::fn::message::sendRole, self, {a1, a2}); }
 }
 }

@@ -65,13 +65,13 @@ at726FC6:
     eax += ebx;
     if (edi >= eax) goto at726FD7;
     ecx = esi;
-    enter(c, esp, 0x637640u, 0x726FD3u);
+    enter(c, esp, game::exe::fn::other::fn_637640, game::exe::fn::shared::fn_726F74 + 0x5F);
     edi = eax;
     edi += ebx;
 at726FD7:
     edx = 0;
     ecx = edi;
-    enter(c, esp, 0x7227E0u, 0x726FE0u);
+    enter(c, esp, game::exe::fn::scene::fn_7227E0, game::exe::fn::shared::fn_726F74 + 0x6C);
     ecx = memory<u32>(esi + 4);
     memory<u8>(ebp - 0x18) = u8(0);
     edx = memory<u32>(ebp - 0x18);
@@ -84,14 +84,14 @@ at726FD7:
     push(c, eax);
     memory<u32>(ebp + 0x14) = eax;
     memory<u8>(ebp - 4) = u8(1);
-    enter(c, esp, 0x726A80u, 0x727003u);  // STL_UninitCopy_GeomMeshElements_00726a80
+    enter(c, esp, game::exe::fn::models::STL_UninitCopy_GeomMeshElements_00726a80, game::exe::fn::shared::fn_726F74 + 0x8F);  // STL_UninitCopy_GeomMeshElements_00726a80
     ecx = ebp - 0x44;
     push(c, ecx);
     push(c, ebx);
     push(c, eax);
     ecx = esi;
     memory<u32>(ebp + 0x10) = eax;
-    enter(c, esp, 0x726C80u, 0x727013u);
+    enter(c, esp, game::exe::fn::scene::fn_726C80, game::exe::fn::shared::fn_726F74 + 0x9F);
     edx = memory<u32>(esi + 8);
     memory<u8>(ebp - 0x18) = u8(0);
     ecx = memory<u32>(ebp - 0x18);
@@ -102,7 +102,7 @@ at726FD7:
     ecx = memory<u32>(ebp + 0xC);
     push(c, esi);
     push(c, eax);
-    enter(c, esp, 0x726A80u, 0x72702Fu);  // STL_UninitCopy_GeomMeshElements_00726a80
+    enter(c, esp, game::exe::fn::models::STL_UninitCopy_GeomMeshElements_00726a80, game::exe::fn::shared::fn_726F74 + 0xBB);  // STL_UninitCopy_GeomMeshElements_00726a80
     ecx = memory<u32>(esi + 4);
     eax = 0;
     { const u32 left = ecx, right = eax, result = u32(left - right); zero = result == 0; }
@@ -123,10 +123,10 @@ at727051:
     push(c, edx);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, 0x725670u, 0x727063u);  // STL_DestroyRange_GeomMeshElement_00725670
+    enter(c, esp, game::exe::fn::models::STL_DestroyRange_GeomMeshElement_00725670, game::exe::fn::shared::fn_726F74 + 0xEF);  // STL_DestroyRange_GeomMeshElement_00725670
     eax = memory<u32>(esi + 4);
     push(c, eax);
-    enter(c, esp, 0xBF65ACu, 0x72706Cu);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_726F74 + 0xF8);  // _free
     esp += 4;
 at72706F:
     eax = memory<u32>(ebp + 0x14);
@@ -160,7 +160,7 @@ at7270AC:
     push(c, ecx);
     push(c, edi);
     ecx = esi;
-    enter(c, esp, 0x726D50u, 0x7270E6u);
+    enter(c, esp, game::exe::fn::other::fn_726D50, game::exe::fn::shared::fn_726F74 + 0x172);
     ecx = memory<u32>(esi + 8);
     edx = ebp - 0x44;
     push(c, edx);
@@ -177,7 +177,7 @@ at7270AC:
     push(c, ecx);
     ecx = esi;
     memory<u8>(ebp - 4) = u8(3);
-    enter(c, esp, 0x726C80u, 0x727111u);
+    enter(c, esp, game::exe::fn::scene::fn_726C80, game::exe::fn::shared::fn_726F74 + 0x19D);
     eax = memory<u32>(ebp + 0x14);
     memory<u32>(esi + 8) += eax;
     esi = memory<u32>(esi + 8);
@@ -187,7 +187,7 @@ at7270AC:
     push(c, esi);
     push(c, edi);
     memory<u32>(ebp - 4) = 0;
-    enter(c, esp, 0x726760u, 0x72712Eu);  // STL_Copy_GeomMeshElements_00726760
+    enter(c, esp, game::exe::fn::models::STL_Copy_GeomMeshElements_00726760, game::exe::fn::shared::fn_726F74 + 0x1BA);  // STL_Copy_GeomMeshElements_00726760
     esp += 0xCu;
     goto at72718B;
 at727156:
@@ -199,24 +199,24 @@ at727156:
     push(c, eax);
     ecx = esi;
     memory<u32>(ebp + 0x10) = eax;
-    enter(c, esp, 0x726D50u, 0x72716Au);
+    enter(c, esp, game::exe::fn::other::fn_726D50, game::exe::fn::shared::fn_726F74 + 0x1F6);
     ecx = memory<u32>(ebp + 0x10);
     memory<u32>(esi + 8) = eax;
     eax = memory<u32>(ebp + 0x14);
     push(c, eax);
     push(c, ecx);
     push(c, edi);
-    enter(c, esp, 0x726C20u, 0x72717Bu);
+    enter(c, esp, game::exe::fn::other::fn_726C20, game::exe::fn::shared::fn_726F74 + 0x207);
     edx = ebp - 0x44;
     push(c, edx);
     ebx += edi;
     push(c, ebx);
     push(c, edi);
-    enter(c, esp, 0x726760u, 0x727188u);  // STL_Copy_GeomMeshElements_00726760
+    enter(c, esp, game::exe::fn::models::STL_Copy_GeomMeshElements_00726760, game::exe::fn::shared::fn_726F74 + 0x214);  // STL_Copy_GeomMeshElements_00726760
     esp += 0x18u;
 at72718B:
     ecx = ebp - 0x44;
-    enter(c, esp, 0x725830u, 0x727193u);  // GeomMeshElement_Destruct
+    enter(c, esp, game::exe::fn::models::BSP_GeomMeshElement_Destruct, game::exe::fn::shared::fn_726F74 + 0x21F);  // GeomMeshElement_Destruct
     ecx = memory<u32>(ebp - 0xC);
     edi = pop(c);
     esi = pop(c);
@@ -228,8 +228,8 @@ at72718B:
 }
 
 x32::Rep rows[] = {
-    {0x726574, "auto_mixed", "sub_726574", enter_726574},
-    {0x726F74, "auto_mixed", "sub_726F74", enter_726F74},
+    {s32(game::exe::fn::shared::fn_726574), "auto_mixed", "sub_726574", enter_726574},
+    {s32(game::exe::fn::shared::fn_726F74), "auto_mixed", "sub_726F74", enter_726F74},
 };
 const bool installed = install(rows);
 }  // namespace

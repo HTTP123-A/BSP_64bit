@@ -3,11 +3,13 @@
 #   python -B tools/build/exe_names.py check    fails when a header is old, or when a source file of src/game or src/x64/clean/own has more raw addresses
 #                                               of the game than src/game/exe/raw_baseline.tsv allows (build.py runs this before it compiles; player.py should too)
 #   python -B tools/build/exe_names.py count    writes raw_baseline.tsv anew: do it after addresses went away, never to let new ones in
+#   python -B tools/build/exe_names.py generated  the raw addresses per machine-made folder of own (generated_*, lanec_*): src/game/exe/generated_baseline.tsv,
+#                                               a second ratchet that check and count keep too (tools/build/name_generated.py names them)
 # A raw address = a number 0x401000 .. 0x1260FFF in C++ text, outside comments, outside src/game/exe and outside the rows that say which function
 # of the game a C++ function replaces ({0x..., "module", "name", GAME_MEMBER(...)} and the like).
 import collections, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
-EXE = ROOT + '/src/game/exe'; TSV = EXE + '/exe.tsv'; BASELINE = EXE + '/raw_baseline.tsv'
+EXE = ROOT + '/src/game/exe'; TSV = EXE + '/exe.tsv'; BASELINE = EXE + '/raw_baseline.tsv'; GEN_BASELINE = EXE + '/generated_baseline.tsv'
 X64 = ROOT + '/src/x64/clean/own'; X64_NAMES = X64 + '/exe/addresses.h'
 SKIP = ('generated_', 'lanec_', 'auto', 'crt', 'lua64', 'exe')               # src/x64/clean/own: machine-made or vendored folders, and the names themselves
 SKIP_FILES = ('shared/k3_direct.cpp',)                                     # k3/k3gen.py's address list of the K3 targets (one row per replaced function, like the rows below)
@@ -15,6 +17,9 @@ LOW, HIGH = 0x401000, 0x1261000                                              # .
 CALL = {'thiscall': 'script::thiscall', 'fastcall': 'script::fastcall', 'stdcall': 'script::stdcall_', 'cdecl': 'script::cdecl_'}
 HEAD = '// %s - made by tools/build/exe_names.py from exe.tsv: do not edit, change exe.tsv.\n// %s\n#pragma once\n'
 
+CPP_WORDS = set('alignas alignof and asm auto bool break case catch char class const constexpr continue default delete do double else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not nullptr operator or private protected public register return short signed sizeof static struct switch template this throw true try typedef typeid typename union unsigned using virtual void volatile while xor'.split())
+WINDOWS_MACROS = set('interface near far NEAR FAR min max small hyper pascal cdecl ERROR OPTIONAL IN OUT CONST VOID TRUE FALSE DELETE PASCAL CALLBACK WINAPI APIENTRY TEXT RGB'.split())   # macros of windows.h: a namespace or name like these breaks files that include it
+CPP_WORDS |= WINDOWS_MACROS
 def rows():
     out = []
     for n, line in enumerate(open(TSV, encoding='utf-8'), 1):
@@ -22,6 +27,7 @@ def rows():
         f = line.rstrip('\n').split('\t') + [''] * 6
         kind, address, name, signature, state, note = f[:6]
         if kind not in ('fn', 'var', 'vtable', 'slot'): sys.exit('exe.tsv:%d: kind %r' % (n, kind))
+        if not all(re.fullmatch(r'[A-Za-z_]\w*', p) and p not in CPP_WORDS for p in name.split('::')): sys.exit('exe.tsv:%d: %r is no C++ name' % (n, name))
         out.append(dict(kind=kind, address=int(address, 16), text=address, name=name, signature=signature, state=state, note=note, line=n))
     seen = collections.Counter((r['kind'], r['name']) for r in out); twice = [k for k, c in seen.items() if c > 1]
     if twice: sys.exit('exe.tsv: twice: %s' % twice)
@@ -54,7 +60,7 @@ def headers():
     out['functions.h'] = HEAD % ('functions.h', 'The functions of the game that our C++ calls. A row whose state is "cpp" should not be here: call the C++ function.') + \
         '#include "call_conv.h"\n\n' + fwd + '\nnamespace exe {\n' + grouped(fn, function) + '}  // namespace exe\n'
     out['globals.h'] = HEAD % ('globals.h', 'The variables of the game that our C++ reads or writes: exe::helmDelay() = 4.') + \
-        '#include "call_conv.h"\n\nnamespace exe {\n' + grouped([r for r in R if r['kind'] == 'var'], variable) + '}  // namespace exe\n'
+        '#include "call_conv.h"\n\nnamespace exe {\n' + grouped([r for r in R if r['kind'] == 'var' and r['signature'] != '-'], variable) + '}  // namespace exe\n'
     out['vtables.h'] = HEAD % ('vtables.h', 'Class tables of the game (the first word of an object) and the places of functions in them (vcall<void, exe::slot::unit::afterPlacing>).') + \
         '#include "call_conv.h"\n\nnamespace exe::vtable {\n' + grouped([r for r in R if r['kind'] == 'vtable'], constant) + '}  // namespace exe::vtable\n' + \
         'namespace exe::slot {\n' + grouped([r for r in R if r['kind'] == 'slot'], constant) + '}  // namespace exe::slot\n'
@@ -62,11 +68,16 @@ def headers():
 def x64_names():                                                              # src/x64 calls by address with game::call: the names as constants
     R = rows(); kinds = (('fn', 'functions'), ('var', 'variables'), ('vtable', 'class tables'), ('slot', 'byte offsets in a class table'))
     s = HEAD % ('addresses.h', 'The names of exe.tsv for src/x64: call(exe::fn::ship::bindSectionPoints, ship). Typed calls like src/game/exe/functions.h come later.')
-    s += '#include <cstdint>\n\nnamespace game::exe {\n'
+    s += '#include <cstdint>\n\n// EXE_ROW(fn::menu::Name) = the first field (the key) of a row of ours that takes over a function of the game\n' \
+         '// (tools read it through src/x64/clean/exe_rows.py)\n#define EXE_ROW(name) ::game::exe::name\n\nnamespace game::exe {\n'
     for kind, what in kinds:
         s += 'namespace %s {                                                              // %s\n' % (kind, what)
         s += grouped([r for r in R if r['kind'] == kind], lambda r, short: 'inline constexpr uint32_t %s = %s;%s\n' % (short, r['text'], comment(r)))
         s += '}  // namespace %s\n' % kind
+    s += '// values written by name_generated.py in vendor code: floatBits(0.01f) = the bits of a float the game passes in a word; maxItems(12) = max_size of a\n' \
+         '// vector of the game whose items are 12 bytes long\n' \
+         'consteval uint32_t floatBits(float f) { return __builtin_bit_cast(uint32_t, f); }\n' \
+         'consteval uint32_t maxItems(uint32_t bytes) { return 0xFFFFFFFFu / bytes; }\n'
     return s + '}  // namespace game::exe\n'
 
 # ---- raw addresses in the sources
@@ -101,7 +112,7 @@ ANY_HEX = re.compile(r'\b0x([0-9A-Fa-f]+)[uUlL]*\b')
 LAYOUT = re.compile(r'\b(?:\w+_)?(?:AT|FIELD|FIELD_AT|AT_OFFSET|MORE)\s*\(|\b(?:offsetof|sizeof|static_assert|alignas)\s*\(|\b(?:unknown|pad|gap|before_)\w*\s*\[|\[\s*0x[0-9A-Fa-f]+\s*(?:[-+]\s*0x[0-9A-Fa-f]+\s*)?\]')
 BITS = re.compile(r'(?<![&|])[&|^](?![&|=])|~|<<|>>|[&|^]=|(?i:flag|mask|bits?\b|bit[A-Z0-9_])')
 ROW = re.compile(r'^\s*\{\s*0x[0-9A-Fa-f]{6,8}u?\s*,')                                   # rows that start with a function of the game
-DEFINES = re.compile(r'\b(?:constexpr|const)\b'); ALIAS = re.compile(r'(?<![=!<>])=\s*(?:::)?(?:game::)?exe::(?:fn|var|vtable|slot)::')       # each name = exe::... in a definition
+DEFINES = re.compile(r'\b(?:constexpr|const)\b'); ALIAS = re.compile(r'(?<![=!<>])=\s*(?:(?:::)?(?:game::)?exe::)?(?:fn|var|vtable|slot)::')       # each name = exe::... in a definition
 RAW_CONST = re.compile(r'\b(?:constexpr|const)\b[^;=(]*\b(?:u32|uint32_t|uintptr_t|unsigned|int|s32)\b[^;(]*=\s*0x([0-9A-Fa-f]{6,8})\b')
 def pattern(v): return v >= 0xFF and (v + 1) & v == 0 or v == 0x80000000                 # all ones, the sign bit: bit patterns
 def values(path, lines=None):                                                # (address definitions, hex values that are not flags, addresses or layout)
@@ -132,6 +143,27 @@ def by_folder(c):
         k = p.split('/')[4] if p.count('/') > 4 else '(top)'; x = g.setdefault(k, [0, 0]); x[0] += a; x[1] += h
     return g
 
+def generated():                                                             # machine-made folders of own: raw addresses per folder
+    out = {}
+    for d in sorted(os.listdir(X64)):
+        if not d.startswith(('generated_', 'lanec_')) or not os.path.isdir(X64 + '/' + d): continue
+        out[d] = sum(raw((dp + '/' + f).replace('\\', '/')) for dp, _, fs in os.walk(X64 + '/' + d) for f in fs if f.endswith(('.cpp', '.h', '.inc', '.hpp', '.c')))
+    return out
+def generated_check(write=False):
+    c = generated()
+    if write:
+        open(GEN_BASELINE, 'w', newline='\n').write('# generated_baseline.tsv - raw addresses of the game per machine-made folder of src/x64/clean/own (exe_names.py count). Only goes down.\n' +
+                                                   ''.join('%d\t%s\n' % (n, d) for d, n in sorted(c.items())))
+        print('%d raw addresses in %d machine-made folders' % (sum(c.values()), len(c))); return
+    allowed = {}
+    if os.path.exists(GEN_BASELINE):
+        for line in open(GEN_BASELINE):
+            if line.strip() and not line.startswith('#'): n, d = line.rstrip('\n').split('\t'); allowed[d] = int(n)
+    more = [(d, n, allowed.get(d, 0)) for d, n in sorted(c.items()) if n > allowed.get(d, 0)]
+    if [d for d, n in allowed.items() if c.get(d, 0) < n]: print('exe_names: fewer raw addresses in machine-made folders than the baseline: run "python -B tools/build/exe_names.py count" to keep it so')
+    if more: sys.exit('exe_names: new raw addresses in machine-made folders (tools/build/name_generated.py apply FOLDER names them):\n' + '\n'.join('   %s: %d, allowed %d' % m for m in more))
+    print('exe_names: %d raw addresses in %d machine-made folders, none new' % (sum(c.values()), len(c)))
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else 'write'
     if what == 'write':
@@ -153,7 +185,10 @@ def main():
     if what == 'count':
         c = value_census(); open(VALUES, 'w', newline='\n').write('# value_baseline.tsv - per file of src/x64/clean/own: address definitions outside exe.tsv, hex numbers that are no flag, address or\n'
             '# struct layout (exe_names.py count; own/CONVENTIONS.md). Only goes down.\n' + ''.join('%d\t%d\t%s\n' % (a, h, p) for p, (a, h) in sorted(c.items())))
-        print('values: %d address definitions, %d hex numbers in %d files' % (sum(a for a, h in c.values()), sum(h for a, h in c.values()), len(c))); return
+        print('values: %d address definitions, %d hex numbers in %d files' % (sum(a for a, h in c.values()), sum(h for a, h in c.values()), len(c))); generated_check(True); return
+    if what == 'generated':
+        for d, n in sorted(generated().items()): print('%7d  %s' % (n, d))
+        return
     if what == 'check':
         bad = [p for p, t in [(EXE + '/' + n, t) for n, t in headers().items()] + [(X64_NAMES, x64_names())] if not os.path.exists(p) or open(p, encoding='utf-8').read() != t]
         if bad: sys.exit('exe_names: %s older than exe.tsv: python -B tools/build/exe_names.py' % ', '.join(bad))
@@ -172,6 +207,6 @@ def main():
                 if line.strip() and not line.startswith('#'): a, h, p = line.rstrip('\n').split('\t'); allowed[p] = (int(a), int(h))
         v = value_census(); worse = [(p, n, allowed.get(p, (0, 0))) for p, n in sorted(v.items()) if n[0] > allowed.get(p, (0, 0))[0] or n[1] > allowed.get(p, (0, 0))[1]]
         if worse: sys.exit('exe_names: new address definitions or hex numbers in own (see own/CONVENTIONS.md; exe_names.py list PATH):\n' + '\n'.join('   %s: %s, allowed %s' % w for w in worse))
-        print('exe_names: own has %d address definitions and %d hex numbers outside exe.tsv, none new' % (sum(a for a, h in v.values()), sum(h for a, h in v.values()))); return
+        print('exe_names: own has %d address definitions and %d hex numbers outside exe.tsv, none new' % (sum(a for a, h in v.values()), sum(h for a, h in v.values()))); generated_check(); return
     sys.exit(__doc__ if False else 'use: exe_names.py [check|count]')
 if __name__ == '__main__': main()

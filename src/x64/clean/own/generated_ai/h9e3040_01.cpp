@@ -54,7 +54,7 @@ bool ShipAiPathSearch_ProbeEdge(ShipAiPathSearch* self, s32 edge, Ref<ShipAiPath
 }
 
 x32::Rep rows[] = {
-    {0x9E3040, "auto_ai", "ShipAiPathSearch_ProbeEdge", GAME_MEMBER(ShipAiPathSearch_ProbeEdge)},
+    {EXE_ROW(fn::ships::BSP_ShipAiPathSearch_ProbeEdge), "auto_ai", "ShipAiPathSearch_ProbeEdge", GAME_MEMBER(ShipAiPathSearch_ProbeEdge)},
 };
 extern "C" const x32::Fn k3a_009E3040 = GAME_MEMBER(ShipAiPathSearch_ProbeEdge); extern "C" void k3_009E3040(x32::Cpu& c) { k3a_009E3040(c); }   // K3 direct target
 const bool installed = install(rows);

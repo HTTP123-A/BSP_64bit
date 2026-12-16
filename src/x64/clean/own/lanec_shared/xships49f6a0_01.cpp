@@ -1,6 +1,7 @@
 // xships49f6a0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships49f6a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships49f6a0 {
 namespace {
@@ -173,31 +174,32 @@ void enter_4AF820(Cpu& c) { enterPrivate(c, 1, [&] { return function_4AF820(inco
 void enter_4AF830(Cpu& c) { enterPrivate(c, 1, [&] { return function_4AF830(incoming<Soldier*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x4A7110, "lanec_shared", "function_4A7110", GAME_STDCALL(function_4A7110)},
-    {0x4AB010, "lanec_shared", "function_4AB010", GAME_STDCALL(function_4AB010)},
-    {0x4ACFA0, "lanec_shared", "ShipPart_Destruct", enter_4ACFA0},
-    {0x4AF520, "lanec_shared", "SoldierClass_ReturnTrue", GAME_STDCALL(SoldierClass_ReturnTrue)},
-    {0x4AF820, "lanec_shared", "function_4AF820", enter_4AF820},
-    {0x4AF830, "lanec_shared", "function_4AF830", enter_4AF830},
-    {0x4B15F0, "lanec_shared", "function_4B15F0", GAME_STDCALL(function_4B15F0)},
-    {0x4B4630, "lanec_shared", "InputStartup_DevicesChangedNoop", GAME_STDCALL(InputStartup_DevicesChangedNoop)},
-    {0x4B5070, "lanec_shared", "world_view_job_empty_callback", GAME_STDCALL(world_view_job_empty_callback)},
-    {0x4B5FF0, "lanec_shared", "SessionMessage12_Write", GAME_MEMBER(SessionMessage12_Write)},
-    {0x4B6010, "lanec_shared", "SessionMessage12_Read", GAME_MEMBER(SessionMessage12_Read)},
-    {0x4B6030, "lanec_shared", "SessionMessage12_ScalarDelete", GAME_MEMBER(SessionMessage12_ScalarDelete)},
-    {0x4B60F0, "lanec_shared", "SessionMessage19_ScalarDelete", GAME_MEMBER(SessionMessage19_ScalarDelete)},
-    {0x4B8450, "lanec_shared", "FormatString4092", GAME_CDECL(FormatString4092)},
-    {0x4BA0D0, "lanec_shared", "PointerSlot_ConstructNull", GAME_MEMBER(PointerSlot_ConstructNull)},
-    {0x4BD550, "lanec_shared", "SessionMessage83_ScalarDelete", GAME_MEMBER(SessionMessage83_ScalarDelete)},
-    {0x4BFAA0, "lanec_shared", "FrameJobPool_OptionalCallback", GAME_STDCALL(FrameJobPool_OptionalCallback)},
-    {0x4C23A0, "lanec_shared", "function_4C23A0", GAME_STDCALL(function_4C23A0)},
-    {0x4C2D30, "lanec_shared", "ParentList_DestroyRawHeaderCallback", GAME_MEMBER(ParentList_DestroyRawHeaderCallback)},
-    {0x4C2D90, "lanec_shared", "ObserverSlot_ReleaseIfSubject", GAME_MEMBER(ObserverSlot_ReleaseIfSubject)},
-    {0x4C4600, "lanec_shared", "thunk_BSP_GameList_DestroyStorage", GAME_MEMBER(thunk_BSP_GameList_DestroyStorage)},
-    {0x4C53C0, "lanec_shared", "STL_StringAt4_InitEmpty", GAME_MEMBER(STL_StringAt4_InitEmpty)},
-    {0x4C8140, "lanec_shared", "STL_GameList0c_ConstructEmpty", GAME_MEMBER(STL_GameList0c_ConstructEmpty)},
-    {0x4C8BF0, "lanec_shared", "thunk_BSP_GameParticipantPairs_DestroyStorage", GAME_MEMBER(thunk_BSP_GameParticipantPairs_DestroyStorage)},
+    {EXE_ROW(fn::shared::function_4A7110), "lanec_shared", "function_4A7110", GAME_STDCALL(function_4A7110)},
+    {EXE_ROW(fn::shared::function_4AB010), "lanec_shared", "function_4AB010", GAME_STDCALL(function_4AB010)},
+    {s32(game::exe::fn::ships::BSP_ShipPart_Destruct), "lanec_shared", "ShipPart_Destruct", enter_4ACFA0},
+    {EXE_ROW(fn::shared::SoldierClass_ReturnTrue), "lanec_shared", "SoldierClass_ReturnTrue", GAME_STDCALL(SoldierClass_ReturnTrue)},
+    {s32(game::exe::fn::shared::fn_4AF820), "lanec_shared", "function_4AF820", enter_4AF820},
+    {s32(game::exe::fn::shared::fn_4AF830), "lanec_shared", "function_4AF830", enter_4AF830},
+    {EXE_ROW(fn::shared::function_4B15F0), "lanec_shared", "function_4B15F0", GAME_STDCALL(function_4B15F0)},
+    {EXE_ROW(fn::camera::BSP_InputStartup_DevicesChangedNoop), "lanec_shared", "InputStartup_DevicesChangedNoop", GAME_STDCALL(InputStartup_DevicesChangedNoop)},
+    {EXE_ROW(fn::shared::world_view_job_empty_callback), "lanec_shared", "world_view_job_empty_callback", GAME_STDCALL(world_view_job_empty_callback)},
+    {EXE_ROW(fn::shared::SessionMessage12_Write), "lanec_shared", "SessionMessage12_Write", GAME_MEMBER(SessionMessage12_Write)},
+    {EXE_ROW(fn::shared::SessionMessage12_Read), "lanec_shared", "SessionMessage12_Read", GAME_MEMBER(SessionMessage12_Read)},
+    {EXE_ROW(fn::shared::SessionMessage12_ScalarDelete), "lanec_shared", "SessionMessage12_ScalarDelete", GAME_MEMBER(SessionMessage12_ScalarDelete)},
+    {EXE_ROW(fn::shared::SessionMessage19_ScalarDelete), "lanec_shared", "SessionMessage19_ScalarDelete", GAME_MEMBER(SessionMessage19_ScalarDelete)},
+    {EXE_ROW(fn::shared::FormatString4092), "lanec_shared", "FormatString4092", GAME_CDECL(FormatString4092)},
+    {EXE_ROW(fn::other::BSP_PointerSlot_ConstructNull_004ba0d0), "lanec_shared", "PointerSlot_ConstructNull", GAME_MEMBER(PointerSlot_ConstructNull)},
+    {EXE_ROW(fn::shared::SessionMessage83_ScalarDelete), "lanec_shared", "SessionMessage83_ScalarDelete", GAME_MEMBER(SessionMessage83_ScalarDelete)},
+    {EXE_ROW(fn::shared::FrameJobPool_OptionalCallback), "lanec_shared", "FrameJobPool_OptionalCallback", GAME_STDCALL(FrameJobPool_OptionalCallback)},
+    {EXE_ROW(fn::menu::fn_4C23A0), "lanec_shared", "function_4C23A0", GAME_STDCALL(function_4C23A0)},
+    {EXE_ROW(fn::other::BSP_ParentList_DestroyRawHeaderCallback), "lanec_shared", "ParentList_DestroyRawHeaderCallback", GAME_MEMBER(ParentList_DestroyRawHeaderCallback)},
+    {EXE_ROW(fn::shared::ObserverSlot_ReleaseIfSubject), "lanec_shared", "ObserverSlot_ReleaseIfSubject", GAME_MEMBER(ObserverSlot_ReleaseIfSubject)},
+    {EXE_ROW(fn::shared::thunk_BSP_GameList_DestroyStorage), "lanec_shared", "thunk_BSP_GameList_DestroyStorage", GAME_MEMBER(thunk_BSP_GameList_DestroyStorage)},
+    {EXE_ROW(fn::app::STL_StringAt4_InitEmpty), "lanec_shared", "STL_StringAt4_InitEmpty", GAME_MEMBER(STL_StringAt4_InitEmpty)},
+    {EXE_ROW(fn::shared::STL_GameList0c_ConstructEmpty), "lanec_shared", "STL_GameList0c_ConstructEmpty", GAME_MEMBER(STL_GameList0c_ConstructEmpty)},
+    {EXE_ROW(fn::other::thunk_BSP_GameParticipantPairs_DestroyStorage), "lanec_shared", "thunk_BSP_GameParticipantPairs_DestroyStorage", GAME_MEMBER(thunk_BSP_GameParticipantPairs_DestroyStorage)},
 };
+extern "C" const x32::Fn k3a_004C23A0 = GAME_STDCALL(function_4C23A0); extern "C" void k3_004C23A0(x32::Cpu& c) { k3a_004C23A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

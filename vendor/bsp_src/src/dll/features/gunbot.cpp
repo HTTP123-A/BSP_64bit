@@ -338,9 +338,9 @@ void Install() {
     n += Retarget(0x9F5BC1, 0x811F50, reinterpret_cast<const void*>(&Zone2Hook));
     n += Retarget(0x9F5CDE, 0x9F59F0, reinterpret_cast<const void*>(&WeaponHook));
     n += Retarget(0x9F5CF9, 0x9F5860, reinterpret_cast<const void*>(&FlagHook));
-    n += Retarget(0x9F5D8E, 0x9F5B70, reinterpret_cast<const void*>(&ScoreHook));
-    n += Retarget(0x9F5EA7, 0x9F52F0, reinterpret_cast<const void*>(&BetterHook));
-    n += Retarget(0x8FFF12, 0x8FEF40, reinterpret_cast<const void*>(&TriggerHook));
+    n += Retarget(0x9F5D8E, int(::game::exe::fn::autoTarget::scoreCandidate), reinterpret_cast<const void*>(&ScoreHook));
+    n += Retarget(0x9F5EA7, int(::game::exe::fn::ai::BSP_AutoTarget_SwitchAllowed), reinterpret_cast<const void*>(&BetterHook));
+    n += Retarget(0x8FFF12, int(::game::exe::fn::crew::holdTrigger), reinterpret_cast<const void*>(&TriggerHook));
     g_sumAt = GetTickCount();
     ultra::AddFlush(&Summary);
     ultra::CompRegister("gunbot", g_replace ? "replace" : "shadow", &Comp);

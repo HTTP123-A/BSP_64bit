@@ -4,11 +4,11 @@
 #include "xeffectscd88d0_lc3_types.h"
 
 namespace game::xeffectscd88d0_lc3 {
-constexpr u32 kFunction_Static_DestroyPhysicalProviderPool = 0xCE10F0;
-constexpr u32 kFunction_Static_DestroyTracerPool = 0xCE0F90;
+constexpr u32 kFunction_Static_DestroyPhysicalProviderPool = game::exe::fn::other::BSP_Static_DestroyPhysicalProviderPool;
+constexpr u32 kFunction_Static_DestroyTracerPool = game::exe::fn::effects::BSP_Static_DestroyTracerPool;
 namespace exe {
-inline s32 NativeTracerPool_Construct(Word self) { return call<s32>(0xBAC3C0, self); }
-inline s32 NativePhysicalProviderPool_Construct(Word self) { return call<s32>(0xBF3250, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 NativeTracerPool_Construct(Word self) { return call<s32>(game::exe::fn::effects::BSP_NativeTracerPool_Construct, self); }
+inline s32 NativePhysicalProviderPool_Construct(Word self) { return call<s32>(game::exe::fn::other::BSP_NativePhysicalProviderPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

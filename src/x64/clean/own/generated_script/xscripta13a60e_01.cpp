@@ -79,7 +79,7 @@ void AiGroup_CreateFromScript(AiGroup* self, Object_10* members) {
                 exe::AiPlanner_ClaimGroup(entry_F8A89C->aiPlanner_C, construct);
                 auto* substring = exe::NativeString_Substring(length2, &string2, 9, 0x7fffffff);
                 auto* characters = substring->characters.get();
-                if (!characters) characters = pointer<char>(0xF8A9BC);
+                if (!characters) characters = pointer<char>(game::exe::var::data::data_F8A9BC);
                 const s32 resolve = exe::EntityHandleTable_Resolve(exe::function_BF8417(characters));
                 exe::AiPlanner_OrderCaptureGroup(entry_F8A89C->aiPlanner_C, construct, resolve);
                 string2.destroy();
@@ -217,7 +217,7 @@ s32 AiGroup_FromLuaEntityArgument(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 // A37310
 Object_6* LuaBinding_AICreate(LuaBinding* self) {
     if (!(g_F8AB70 & 1)) {
-        global<u32>(0xF8AB70) |= 1;
+        global<u32>(game::exe::var::data::data_F8AB70) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
@@ -244,7 +244,7 @@ Object_6* LuaBinding_AICreate(LuaBinding* self) {
 // A37400
 Object_6* LuaBinding_AIEnable(LuaBinding* self) {
     if (!(g_F8AB78 & 1)) {
-        global<u32>(0xF8AB78) |= 1;
+        global<u32>(game::exe::var::data::data_F8AB78) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
@@ -264,7 +264,7 @@ Object_6* LuaBinding_AIEnable(LuaBinding* self) {
     struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     auto* integer = exe::LuaObject_GetInteger(exe::LuaObject_ArgumentAt(&luaObject2, &luaObject, 0));
-    Object_20* object2 = pointer<Object_20>(s32(addressOf(integer)) * 28 + 0xf8a8c8);
+    Object_20* object2 = pointer<Object_20>(s32(addressOf(integer)) * 28 + game::exe::var::ai::slots);
     exe::LuaObject_Destruct(&luaObject, integer);
     const bool boolean = exe::LuaObject_GetBoolean(exe::LuaObject_ArgumentAt(&luaObject2, &luaObject, 1));
     object2->field_0 = boolean;
@@ -284,12 +284,12 @@ Object_6* LuaBinding_AIEnable(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA13A60, "auto_script", "AiCommandAttack_DescribeLua", GAME_MEMBER(AiCommandAttack_DescribeLua)},
-    {0xA16EF0, "auto_script", "AiGroup_CreateFromScript", GAME_REGISTERS(AiGroup_CreateFromScript)},
-    {0xA2EEE0, "auto_script", "AiGroup_FillLuaInfo", GAME_MEMBER(AiGroup_FillLuaInfo)},
-    {0xA37250, "auto_script", "AiGroup_FromLuaEntityArgument", GAME_STDCALL(AiGroup_FromLuaEntityArgument)},
-    {0xA37310, "auto_script", "LuaBinding_AICreate", GAME_MEMBER(LuaBinding_AICreate)},
-    {0xA37400, "auto_script", "LuaBinding_AIEnable", GAME_MEMBER(LuaBinding_AIEnable)},
+    {EXE_ROW(fn::script::AiCommandAttack_DescribeLua), "auto_script", "AiCommandAttack_DescribeLua", GAME_MEMBER(AiCommandAttack_DescribeLua)},
+    {EXE_ROW(fn::script::BSP_AiGroup_CreateFromScript), "auto_script", "AiGroup_CreateFromScript", GAME_REGISTERS(AiGroup_CreateFromScript)},
+    {EXE_ROW(fn::script::BSP_AiGroup_FillLuaInfo), "auto_script", "AiGroup_FillLuaInfo", GAME_MEMBER(AiGroup_FillLuaInfo)},
+    {EXE_ROW(fn::script::BSP_AiGroup_FromLuaEntityArgument), "auto_script", "AiGroup_FromLuaEntityArgument", GAME_STDCALL(AiGroup_FromLuaEntityArgument)},
+    {EXE_ROW(fn::script::LuaBinding_AICreate), "auto_script", "LuaBinding_AICreate", GAME_MEMBER(LuaBinding_AICreate)},
+    {EXE_ROW(fn::script::LuaBinding_AIEnable), "auto_script", "LuaBinding_AIEnable", GAME_MEMBER(LuaBinding_AIEnable)},
 };
 const bool installed = install(rows);
 }  // namespace

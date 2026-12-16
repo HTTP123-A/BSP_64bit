@@ -20,7 +20,7 @@ float roomAhead(RingSlot* slot, float seconds, float heading, bool passesRight, 
         const Point from = nearestWater(zones, mapPoint(positionOf(ship)), kClearance);
         const Point to = from + mapPoint(slot->direction) * (ramp(std::fabs(turn), 0.34906587f, 0.0f, 2.09439516f, 1.0f) * reach);
         Point hit;
-        if (callVia<bool>(k3_0041B4E0, 0x41B4E0, zones, {&from, &to, &hit})) {
+        if (callVia<bool>(k3_0041B4E0, ::game::exe::fn::avoidZoneGroup::segmentHitThunk, zones, {&from, &to, &hit})) {
             slot->isBlocked = 1;
             slot->room = lengthOf(from - hit);
         }
@@ -142,7 +142,7 @@ void enterGunFight(GunFightState* state) {
     resetRing(&state->ring);
     state->untilLanding = 1.0f;
 }
-void leaveGunFight(GunFightState* state) { callVia<u32>(k3_00863780, 0x863780, fighting(state->task.brain->ship.get())->gunnery, {1}); }      // the gunners forget their targets
+void leaveGunFight(GunFightState* state) { callVia<u32>(k3_00863780, ::game::exe::fn::unitGunneryAi::setFlag7DClearGunTargets, fighting(state->task.brain->ship.get())->gunnery, {1}); }      // the gunners forget their targets
 void steer(GunFightState* state) {
     ShipBrain* brain = state->task.brain.get();
     Navigation& navigation = brain->navigation;
@@ -158,17 +158,17 @@ void steer(GunFightState* state) {
 }
 void landTroops(Ship* ship, const Headquarters* base) {                      // a slow ship near the beach sends its boats
     constexpr float kSlow = 0.4f;                                            // of its speed
-    if (!carriesTroops(ship) || speedAhead(ship) >= kSlow * callFloatVia(k3_0080FC30, 0x80FC30, ship)) return;
+    if (!carriesTroops(ship) || speedAhead(ship) >= kSlow * callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship)) return;
     const float reach = static_cast<float>(base->gunRange);
     if (squareOf(mapPoint(positionOf(ship)), mapPoint(positionOf(base))) >= reach * reach || !callVirtual<bool>(ship, 141, {base})) return;
     UnitMessage message;
-    sendMessage(ship, callVia<UnitMessage*>(k3_0064A820, 0x64A820, &message), kHost);
+    sendMessage(ship, callVia<UnitMessage*>(k3_0064A820, ::game::exe::fn::sessionMessage148::construct, &message), kHost);
 }
 void landFormation(Ship* ship, const Headquarters* base) {
     const Formation* formation = ship->formation.get();
     if (!isLedByPlayer(ship)) return landTroops(ship, base);
     for (s32 i = 0; formation && i < formation->count; ++i) {
-        Unit* member = call<Unit*>(0x70D060, formation, {i});
+        Unit* member = call<Unit*>(::game::exe::fn::unitGroup::memberAt, formation, {i});
         if (member && isKind(member, kShip)) landTroops(static_cast<Ship*>(member), base);
     }
 }
@@ -196,14 +196,14 @@ float wayHeading(Navigation* navigation, const Point* place, u8* passesRight, u8
         *passesRight = passesOnPositiveSide(plan);
         *passesLeft = passesOnNegativeSide(plan);
         PathLeg leg{*place, {}};
-        call(0x9E3C00, plan, {&leg});
+        call(::game::exe::fn::shipAiPathPlan::nextPathPoint, plan, {&leg});
         const Point way = leg.to - *place;
         return dot(way, way) >= kThere ? headingOf(way) : 0.0f;
     }
     const Ship* ship = navigation->ship.get();
     Director* director = ship ? directorOf(ship) : nullptr;
     if (!director) return 0.0f;
-    const Target* target = callVia<const Target*>(k3_0071EB60, 0x71EB60, director);
+    const Target* target = callVia<const Target*>(k3_0071EB60, ::game::exe::fn::planes::orderedTarget, director);
     const Point way = mapPoint(target->isPlace ? target->place : nowhere()) - mapPoint(positionOf(ship));
     return dot(way, way) > kThere ? headingOf(way) : 0.0f;
 }

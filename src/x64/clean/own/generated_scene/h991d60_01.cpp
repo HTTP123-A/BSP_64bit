@@ -28,7 +28,7 @@ Facet* std_use_facet(const Locale* locale) {
         if (exe::std_facet_Getcat(&saved) == -1) {
             Bad_cast_std error{};
             exe::function_BF6477(&error, kText_bad_cast);
-            exe::throwException(&error, 0xde182c);
+            exe::throwException(&error, s32(game::exe::var::rdata::rdata_DE182C));
         }
         facet = saved.get();
         g_F8A2F0 = saved;
@@ -40,7 +40,7 @@ Facet* std_use_facet(const Locale* locale) {
 }
 
 x32::Rep rows[] = {
-    {0x991D60, "auto_scene", "std_use_facet", GAME_CDECL(std_use_facet)},
+    {EXE_ROW(fn::other::std_use_facet_00991d60), "auto_scene", "std_use_facet", GAME_CDECL(std_use_facet)},
 };
 extern "C" const x32::Fn k3a_00991D60 = GAME_CDECL(std_use_facet); extern "C" void k3_00991D60(x32::Cpu& c) { k3a_00991D60(c); }   // K3 direct target
 const bool installed = install(rows);

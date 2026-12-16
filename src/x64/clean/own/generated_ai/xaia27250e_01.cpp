@@ -154,7 +154,7 @@ void function_A27BC0(Object_11* self, u32, s32 arg2, u32 arg3, Object_12* object
             const s32 value4 = (self->field_8 - value_4) / 52;
             value3 = value4;
         }
-        if (u32(0x4ec4ec4 - value3) < arg3) exe::function_A20200();
+        if (u32(s32(maxItems(52)) - value3) < arg3) exe::function_A20200();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -185,7 +185,7 @@ void function_A27BC0(Object_11* self, u32, s32 arg2, u32 arg3, Object_12* object
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0x4ec4ec4 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(52)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -281,7 +281,7 @@ AiController* AiController_Construct(AiController* self) {
     exe::SceneNode_Construct(self);
     auto* tickRegistration = &self->field_170;
     exe::TickRegistration_Construct(tickRegistration, self, 0);
-    self->vtable = 0xd231a0;
+    self->vtable = game::exe::var::rdata::rdata_D231A0;
     self->field_10 = kTable_AiController;
     self->field_24 = kTable_AiController_;
     tickRegistration->field_0 = kTable_AiController__;
@@ -295,7 +295,7 @@ AiController* AiController_Construct(AiController* self) {
 // A32460
 void AiController_DestructBody(AiController* self) {
     auto* tickRegistration = &self->field_170;
-    self->vtable = 0xd231a0;
+    self->vtable = game::exe::var::rdata::rdata_D231A0;
     self->field_10 = kTable_AiController;
     self->field_24 = kTable_AiController_;
     tickRegistration->field_0 = kTable_AiController__;
@@ -348,7 +348,7 @@ void Ai_ForcedTargetWeightInsert(Ai* self, s32 extra, s32 effectiveGameModeIndex
             }
         }
         const s32 entry_F8AB10 = table_F8AB10[value];
-        u32* p = pointer<u32>(value * 4 + 0xf8ab0c);
+        u32* p = pointer<u32>(value * 4 + game::exe::var::data::data_F8AB0C);
         if (table_F8AB0C[value] == entry_F8AB10) {
             const s32 value2 = entry_F8AB10 * 2 + 2;
             table_F8AB10[value] = value2;
@@ -442,17 +442,17 @@ void AiCoordinator_FixedStepAdvance(u32) {
 }
 
 x32::Rep rows[] = {
-    {0xA27250, "auto_ai", "function_A27250", GAME_STDCALL(function_A27250)},
-    {0xA27350, "auto_ai", "function_A27350", GAME_REGISTERS(function_A27350)},
-    {0xA27A00, "auto_ai", "function_A27A00", GAME_MEMBER(function_A27A00)},
-    {0xA27AE0, "auto_ai", "function_A27AE0", GAME_MEMBER(function_A27AE0)},
-    {0xA27BC0, "auto_ai", "function_A27BC0", GAME_MEMBER(function_A27BC0)},
-    {0xA28290, "auto_ai", "function_A28290", GAME_MEMBER(function_A28290)},
-    {0xA28430, "auto_ai", "function_A28430", GAME_MEMBER(function_A28430)},
-    {0xA31730, "auto_ai", "AiController_Construct", GAME_MEMBER(AiController_Construct)},
-    {0xA32460, "auto_ai", "AiController_DestructBody", GAME_MEMBER(AiController_DestructBody)},
-    {0xA32500, "auto_ai", "Ai_ForcedTargetWeightInsert", GAME_REGISTERS(Ai_ForcedTargetWeightInsert)},
-    {0xA32D50, "auto_ai", "AiCoordinator_FixedStepAdvance", GAME_STDCALL(AiCoordinator_FixedStepAdvance)},
+    {EXE_ROW(fn::ai::function_A27250), "auto_ai", "function_A27250", GAME_STDCALL(function_A27250)},
+    {EXE_ROW(fn::AI::fn_A27350), "auto_ai", "function_A27350", GAME_REGISTERS(function_A27350)},
+    {EXE_ROW(fn::ai::function_A27A00), "auto_ai", "function_A27A00", GAME_MEMBER(function_A27A00)},
+    {EXE_ROW(fn::ai::function_A27AE0), "auto_ai", "function_A27AE0", GAME_MEMBER(function_A27AE0)},
+    {EXE_ROW(fn::AI::fn_A27BC0), "auto_ai", "function_A27BC0", GAME_MEMBER(function_A27BC0)},
+    {EXE_ROW(fn::AI::fn_A28290), "auto_ai", "function_A28290", GAME_MEMBER(function_A28290)},
+    {EXE_ROW(fn::ai::function_A28430), "auto_ai", "function_A28430", GAME_MEMBER(function_A28430)},
+    {EXE_ROW(fn::ai::AiController_Construct), "auto_ai", "AiController_Construct", GAME_MEMBER(AiController_Construct)},
+    {EXE_ROW(fn::hud::BSP_AiController_DestructBody), "auto_ai", "AiController_DestructBody", GAME_MEMBER(AiController_DestructBody)},
+    {EXE_ROW(fn::ai::BSP_Ai_ForcedTargetWeightInsert), "auto_ai", "Ai_ForcedTargetWeightInsert", GAME_REGISTERS(Ai_ForcedTargetWeightInsert)},
+    {EXE_ROW(fn::ai::AiCoordinator_FixedStepAdvance), "auto_ai", "AiCoordinator_FixedStepAdvance", GAME_STDCALL(AiCoordinator_FixedStepAdvance)},
 };
 extern "C" const x32::Fn k3a_00A27350 = GAME_REGISTERS(function_A27350); extern "C" void k3_00A27350(x32::Cpu& c) { k3a_00A27350(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A27BC0 = GAME_MEMBER(function_A27BC0); extern "C" void k3_00A27BC0(x32::Cpu& c) { k3a_00A27BC0(c); }   // K3 direct target

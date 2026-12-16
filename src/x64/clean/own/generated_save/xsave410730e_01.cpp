@@ -79,13 +79,13 @@ ProfileCheckpointRecord* ProfileCheckpointRecord_Construct(ProfileCheckpointReco
     self->field_8 = -1;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     return self;
 }
 
 // 436710
 ProfileManager* ProfileManager_ConstructEmptySaveName(ProfileManager* self) {
-    exe::NativeString_Assign(self, 0xce3a0c);
+    exe::NativeString_Assign(self, s32(game::exe::var::strings::empty));
     return self;
 }
 
@@ -127,18 +127,18 @@ VehicleClassRegistry* VehicleClassRegistry_Construct(VehicleClassRegistry* self)
 }
 
 x32::Rep rows[] = {
-    {0x410730, "auto_save", "ArchiveReaderRef_ForwardSlot14", GAME_MEMBER(ArchiveReaderRef_ForwardSlot14)},
-    {0x410750, "auto_save", "ArchiveReaderRef_ForwardSlot18", enter_410750},
-    {0x410790, "auto_save", "function_410790", GAME_MEMBER(function_410790)},
-    {0x4107B0, "auto_save", "ArchiveWriterRef_Destroy", GAME_MEMBER(ArchiveWriterRef_Destroy)},
-    {0x410850, "auto_save", "ArchiveWriterRef_ForwardSlot0C", GAME_MEMBER(ArchiveWriterRef_ForwardSlot0C)},
-    {0x435750, "auto_save", "ProfileManagerOwner_DestructSingletonBase", GAME_MEMBER(ProfileManagerOwner_DestructSingletonBase)},
-    {0x4358C0, "auto_save", "ProfileManager_Destruct", GAME_MEMBER(ProfileManager_Destruct)},
-    {0x435CC0, "auto_save", "ProfileManager_Construct", GAME_MEMBER(ProfileManager_Construct)},
-    {0x436690, "auto_save", "ProfileCheckpointRecord_Construct", GAME_MEMBER(ProfileCheckpointRecord_Construct)},
-    {0x436710, "auto_save", "ProfileManager_ConstructEmptySaveName", GAME_MEMBER(ProfileManager_ConstructEmptySaveName)},
-    {0x437490, "auto_save", "ProfileCheckpointRecord_CopyConstruct", GAME_MEMBER(ProfileCheckpointRecord_CopyConstruct)},
-    {0x437E10, "auto_save", "VehicleClassRegistry_Construct", GAME_MEMBER(VehicleClassRegistry_Construct)},
+    {EXE_ROW(fn::save::ArchiveReaderRef_ForwardSlot14), "auto_save", "ArchiveReaderRef_ForwardSlot14", GAME_MEMBER(ArchiveReaderRef_ForwardSlot14)},
+    {s32(game::exe::fn::files::BSP_ArchiveReaderRef_ForwardSlot18), "auto_save", "ArchiveReaderRef_ForwardSlot18", enter_410750},
+    {EXE_ROW(fn::save::function_410790), "auto_save", "function_410790", GAME_MEMBER(function_410790)},
+    {EXE_ROW(fn::files::BSP_ArchiveWriterRef_Destroy), "auto_save", "ArchiveWriterRef_Destroy", GAME_MEMBER(ArchiveWriterRef_Destroy)},
+    {EXE_ROW(fn::save::ArchiveWriterRef_ForwardSlot0C), "auto_save", "ArchiveWriterRef_ForwardSlot0C", GAME_MEMBER(ArchiveWriterRef_ForwardSlot0C)},
+    {EXE_ROW(fn::save::ProfileManagerOwner_DestructSingletonBase), "auto_save", "ProfileManagerOwner_DestructSingletonBase", GAME_MEMBER(ProfileManagerOwner_DestructSingletonBase)},
+    {EXE_ROW(fn::save::ProfileManager_Destruct), "auto_save", "ProfileManager_Destruct", GAME_MEMBER(ProfileManager_Destruct)},
+    {EXE_ROW(fn::save::ProfileManager_Construct), "auto_save", "ProfileManager_Construct", GAME_MEMBER(ProfileManager_Construct)},
+    {EXE_ROW(fn::save::ProfileCheckpointRecord_Construct), "auto_save", "ProfileCheckpointRecord_Construct", GAME_MEMBER(ProfileCheckpointRecord_Construct)},
+    {EXE_ROW(fn::other::BSP_ProfileManager_ConstructEmptySaveName), "auto_save", "ProfileManager_ConstructEmptySaveName", GAME_MEMBER(ProfileManager_ConstructEmptySaveName)},
+    {EXE_ROW(fn::other::BSP_ProfileCheckpointRecord_CopyConstruct), "auto_save", "ProfileCheckpointRecord_CopyConstruct", GAME_MEMBER(ProfileCheckpointRecord_CopyConstruct)},
+    {EXE_ROW(fn::save::VehicleClassRegistry_Construct), "auto_save", "VehicleClassRegistry_Construct", GAME_MEMBER(VehicleClassRegistry_Construct)},
 };
 extern "C" const x32::Fn k3a_004107B0 = GAME_MEMBER(ArchiveWriterRef_Destroy); extern "C" void k3_004107B0(x32::Cpu& c) { k3a_004107B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00437490 = GAME_MEMBER(ProfileCheckpointRecord_CopyConstruct); extern "C" void k3_00437490(x32::Cpu& c) { k3a_00437490(c); }   // K3 direct target

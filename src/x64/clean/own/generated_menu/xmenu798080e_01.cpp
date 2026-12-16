@@ -50,7 +50,7 @@ void HudMovieCamera_FirstStepReseed(HudMovieCamera* self, float dt) {
     else {
         ++self->items_254[17];
         self->items_254[18] = bitsOf(floatOf(self->items_254[18]) + dt);
-        const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0, 0x477fff00);
+        const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0, s32(floatBits(65535.0f)));
         self->items_254[self->items_254[16]] = s32(uniformFloatRange);
         ++self->items_254[16];
         if (self->items_254[16] > 15) self->items_254[16] = 0;
@@ -306,17 +306,17 @@ HudMovieCamera* HudMovieCamera_Construct(HudMovieCamera* self) {
 }
 
 x32::Rep rows[] = {
-    {0x798080, "auto_menu", "MovieCameraTrack_PairKeyframe", GAME_MEMBER(MovieCameraTrack_PairKeyframe)},
-    {0x798C40, "auto_menu", "function_798C40", GAME_MEMBER(function_798C40)},
-    {0x798C50, "auto_menu", "HudMovieCamera_ForwardToTrackModifiers", GAME_MEMBER(HudMovieCamera_ForwardToTrackModifiers)},
-    {0x798C80, "auto_menu", "HudMovieCamera_FirstStepReseed", GAME_MEMBER(HudMovieCamera_FirstStepReseed)},
-    {0x798E70, "auto_menu", "HudMovieCamera_GetTimeSpan", GAME_MEMBER(HudMovieCamera_GetTimeSpan)},
-    {0x799B00, "auto_menu", "MovieCameraKeyframe_Construct", GAME_MEMBER(MovieCameraKeyframe_Construct)},
-    {0x799CA0, "auto_menu", "MovieCameraKeyframe_Destruct", GAME_MEMBER(MovieCameraKeyframe_Destruct)},
-    {0x799D70, "auto_menu", "MovieCameraKeyframe_SetEntity", GAME_MEMBER(MovieCameraKeyframe_SetEntity)},
-    {0x799DE0, "auto_menu", "MovieKeyframe_SetModifier", GAME_MEMBER(MovieKeyframe_SetModifier)},
-    {0x79A190, "auto_menu", "MovieCameraTrack_Destruct", GAME_MEMBER(MovieCameraTrack_Destruct)},
-    {0x79D020, "auto_menu", "HudMovieCamera_Construct", GAME_MEMBER(HudMovieCamera_Construct)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_PairKeyframe), "auto_menu", "MovieCameraTrack_PairKeyframe", GAME_MEMBER(MovieCameraTrack_PairKeyframe)},
+    {EXE_ROW(fn::menu::fn_798C40), "auto_menu", "function_798C40", GAME_MEMBER(function_798C40)},
+    {EXE_ROW(fn::menu::HudMovieCamera_ForwardToTrackModifiers), "auto_menu", "HudMovieCamera_ForwardToTrackModifiers", GAME_MEMBER(HudMovieCamera_ForwardToTrackModifiers)},
+    {EXE_ROW(fn::menu::HudMovieCamera_FirstStepReseed), "auto_menu", "HudMovieCamera_FirstStepReseed", GAME_MEMBER(HudMovieCamera_FirstStepReseed)},
+    {EXE_ROW(fn::menu::HudMovieCamera_GetTimeSpan), "auto_menu", "HudMovieCamera_GetTimeSpan", GAME_MEMBER(HudMovieCamera_GetTimeSpan)},
+    {EXE_ROW(fn::camera::MovieCameraKeyframe_Construct), "auto_menu", "MovieCameraKeyframe_Construct", GAME_MEMBER(MovieCameraKeyframe_Construct)},
+    {EXE_ROW(fn::menu::MovieCameraKeyframe_Destruct), "auto_menu", "MovieCameraKeyframe_Destruct", GAME_MEMBER(MovieCameraKeyframe_Destruct)},
+    {EXE_ROW(fn::camera::MovieCameraKeyframe_SetEntity), "auto_menu", "MovieCameraKeyframe_SetEntity", GAME_MEMBER(MovieCameraKeyframe_SetEntity)},
+    {EXE_ROW(fn::app::BSP_MovieKeyframe_SetModifier), "auto_menu", "MovieKeyframe_SetModifier", GAME_MEMBER(MovieKeyframe_SetModifier)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_Destruct), "auto_menu", "MovieCameraTrack_Destruct", GAME_MEMBER(MovieCameraTrack_Destruct)},
+    {EXE_ROW(fn::camera::BSP_HudMovieCamera_Construct), "auto_menu", "HudMovieCamera_Construct", GAME_MEMBER(HudMovieCamera_Construct)},
 };
 extern "C" const x32::Fn k3a_00798080 = GAME_MEMBER(MovieCameraTrack_PairKeyframe); extern "C" void k3_00798080(x32::Cpu& c) { k3a_00798080(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00798C40 = GAME_MEMBER(function_798C40); extern "C" void k3_00798C40(x32::Cpu& c) { k3a_00798C40(c); }   // K3 direct target

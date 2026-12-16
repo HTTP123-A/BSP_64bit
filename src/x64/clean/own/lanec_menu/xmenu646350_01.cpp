@@ -1,6 +1,7 @@
 // xmenu646350_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu646350_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu646350 {
@@ -71,10 +72,10 @@ void enter_648040(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x647DB0u, 0x648048u);  // InGameHudRootScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_InGameHudRootScreen_Destruct, game::exe::fn::shared::fn_648040 + 0x8);  // InGameHudRootScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at648058;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x648055u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_648040 + 0x15);  // _free
 at648058:
     eax = esi;
     esi = word4;
@@ -91,7 +92,7 @@ void STL_Vector_InsertN(Object_5* self, u32, s32 arg2, u32 arg3, s32 arg4) {
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::function_6473E0();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_6473E0();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -114,7 +115,7 @@ void STL_Vector_InsertN(Object_5* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -222,10 +223,10 @@ void enter_64B760(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x519240u, 0x64B768u);  // ShipCamera_Destruct
+    enter(c, entry - 4, game::exe::fn::ships::BSP_ShipCamera_Destruct, game::exe::fn::shared::fn_64B760 + 0x8);  // ShipCamera_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at64B778;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x64B775u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_64B760 + 0x15);  // _free_00bf6989
 at64B778:
     eax = esi;
     esi = word4;
@@ -253,7 +254,7 @@ void HudShipViewScreen46_Update(HudShipViewScreen46* self, float x1) {
                     struct { CommandTarget part; u8 rest[20]; } commandTarget_{};
                     CommandTarget& commandTarget = commandTarget_.part;
                     const s32 fromEntity = exe::CommandTarget_FromEntity(&commandTarget, result, 0);
-                    exe::Entity_IssueCommand(self->unit_1C, 0xE08F78u, fromEntity, 1);
+                    exe::Entity_IssueCommand(self->unit_1C, game::exe::var::attackMoveOrder, fromEntity, 1);
                 }
             }
         }
@@ -330,10 +331,10 @@ void enter_650AE0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x650970u, 0x650AE8u);  // HudPeriscopeScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::ships::BSP_HudPeriscopeScreen_Destruct, game::exe::fn::shared::fn_650AE0 + 0x8);  // HudPeriscopeScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at650AF8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x650AF5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_650AE0 + 0x15);  // _free
 at650AF8:
     eax = esi;
     esi = word4;
@@ -341,32 +342,36 @@ at650AF8:
 }
 
 x32::Rep rows[] = {
-    {0x646350, "lanec_menu", "STL_CopyBackward_NativeStringPair", GAME_CDECL(STL_CopyBackward_NativeStringPair)},
-    {0x646F20, "lanec_menu", "STL_Fill_NativeStringPair", GAME_CDECL(STL_Fill_NativeStringPair)},
-    {0x6474C0, "lanec_menu", "function_6474C0", GAME_CDECL(function_6474C0)},
-    {0x647CA0, "lanec_menu", "STL_Vector_Erase", GAME_MEMBER(STL_Vector_Erase)},
-    {0x648040, "lanec_menu", "sub_648040", enter_648040},
-    {0x648650, "lanec_menu", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x64A360, "lanec_menu", "HudScreenSlot46_Register", GAME_MEMBER(HudScreenSlot46_Register)},
-    {0x64A400, "lanec_menu", "HudShipView_UpdateViewInput", GAME_MEMBER(HudShipView_UpdateViewInput)},
-    {0x64A450, "lanec_menu", "HudScreenSlot46_Enter", GAME_MEMBER(HudScreenSlot46_Enter)},
-    {0x64A490, "lanec_menu", "HudScreenSlot46_Exit", GAME_MEMBER(HudScreenSlot46_Exit)},
-    {0x64A4C0, "lanec_menu", "HudShipViewScreen_OnObservedDestroyed", GAME_MEMBER(HudShipViewScreen_OnObservedDestroyed)},
-    {0x64ADE0, "lanec_menu", "SessionMessage160_ScalarDelete", GAME_MEMBER(SessionMessage160_ScalarDelete)},
-    {0x64AE00, "lanec_menu", "SessionMessage148_ScalarDelete", GAME_MEMBER(SessionMessage148_ScalarDelete)},
-    {0x64B5C0, "lanec_menu", "ShipAi_ObstacleOwnerCallback", GAME_MEMBER(ShipAi_ObstacleOwnerCallback)},
-    {0x64B6D0, "lanec_menu", "ShipCaptainCamera_Slot130_GetUnit", GAME_MEMBER(ShipCaptainCamera_Slot130_GetUnit)},
-    {0x64B760, "lanec_menu", "sub_64B760", enter_64B760},
-    {0x64D610, "lanec_menu", "HudShipViewScreen46_Update", GAME_MEMBER(HudShipViewScreen46_Update)},
-    {0x650190, "lanec_menu", "HudSubmarineScreen_Enter", GAME_STDCALL(HudSubmarineScreen_Enter)},
-    {0x650430, "lanec_menu", "SessionMessage161_ScalarDelete", GAME_MEMBER(SessionMessage161_ScalarDelete)},
-    {0x650750, "lanec_menu", "HudPeriscopeScreen_Enter", GAME_MEMBER(HudPeriscopeScreen_Enter)},
-    {0x650870, "lanec_menu", "SubmarineCamera_GetViewKind", GAME_STDCALL(SubmarineCamera_GetViewKind)},
-    {0x650880, "lanec_menu", "CG_scalar_deleting_dtor_006508f0_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_006508f0_Adjustor10)},
-    {0x650890, "lanec_menu", "CG_scalar_deleting_dtor_006508f0_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_006508f0_Adjustor170)},
-    {0x6508A0, "lanec_menu", "CG_scalar_deleting_dtor_006508f0_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_006508f0_Adjustor24)},
-    {0x650AE0, "lanec_menu", "sub_650AE0", enter_650AE0},
+    {EXE_ROW(fn::other::STL_CopyBackward_NativeStringPair_00646350), "lanec_menu", "STL_CopyBackward_NativeStringPair", GAME_CDECL(STL_CopyBackward_NativeStringPair)},
+    {EXE_ROW(fn::other::STL_Fill_NativeStringPair_00646F20), "lanec_menu", "STL_Fill_NativeStringPair", GAME_CDECL(STL_Fill_NativeStringPair)},
+    {EXE_ROW(fn::menu::fn_6474C0), "lanec_menu", "function_6474C0", GAME_CDECL(function_6474C0)},
+    {EXE_ROW(fn::other::STL_Vector_Erase_00647CA0), "lanec_menu", "STL_Vector_Erase", GAME_MEMBER(STL_Vector_Erase)},
+    {s32(game::exe::fn::shared::fn_648040), "lanec_menu", "sub_648040", enter_648040},
+    {EXE_ROW(fn::menu::STL_Vector_InsertN), "lanec_menu", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::menu::HudScreenSlot46_Register), "lanec_menu", "HudScreenSlot46_Register", GAME_MEMBER(HudScreenSlot46_Register)},
+    {EXE_ROW(fn::ships::BSP_HudShipView_UpdateViewInput), "lanec_menu", "HudShipView_UpdateViewInput", GAME_MEMBER(HudShipView_UpdateViewInput)},
+    {EXE_ROW(fn::menu::HudScreenSlot46_Enter), "lanec_menu", "HudScreenSlot46_Enter", GAME_MEMBER(HudScreenSlot46_Enter)},
+    {EXE_ROW(fn::menu::HudScreenSlot46_Exit), "lanec_menu", "HudScreenSlot46_Exit", GAME_MEMBER(HudScreenSlot46_Exit)},
+    {EXE_ROW(fn::menu::HudShipViewScreen_OnObservedDestroyed), "lanec_menu", "HudShipViewScreen_OnObservedDestroyed", GAME_MEMBER(HudShipViewScreen_OnObservedDestroyed)},
+    {EXE_ROW(fn::menu::SessionMessage160_ScalarDelete), "lanec_menu", "SessionMessage160_ScalarDelete", GAME_MEMBER(SessionMessage160_ScalarDelete)},
+    {EXE_ROW(fn::menu::SessionMessage148_ScalarDelete), "lanec_menu", "SessionMessage148_ScalarDelete", GAME_MEMBER(SessionMessage148_ScalarDelete)},
+    {EXE_ROW(fn::menu::ShipAi_ObstacleOwnerCallback), "lanec_menu", "ShipAi_ObstacleOwnerCallback", GAME_MEMBER(ShipAi_ObstacleOwnerCallback)},
+    {EXE_ROW(fn::menu::ShipCaptainCamera_Slot130_GetUnit), "lanec_menu", "ShipCaptainCamera_Slot130_GetUnit", GAME_MEMBER(ShipCaptainCamera_Slot130_GetUnit)},
+    {s32(game::exe::fn::shared::fn_64B760), "lanec_menu", "sub_64B760", enter_64B760},
+    {EXE_ROW(fn::menu::HudShipViewScreen46_Update), "lanec_menu", "HudShipViewScreen46_Update", GAME_MEMBER(HudShipViewScreen46_Update)},
+    {EXE_ROW(fn::menu::HudSubmarineScreen_Enter), "lanec_menu", "HudSubmarineScreen_Enter", GAME_STDCALL(HudSubmarineScreen_Enter)},
+    {EXE_ROW(fn::menu::SessionMessage161_ScalarDelete), "lanec_menu", "SessionMessage161_ScalarDelete", GAME_MEMBER(SessionMessage161_ScalarDelete)},
+    {EXE_ROW(fn::menu::HudPeriscopeScreen_Enter), "lanec_menu", "HudPeriscopeScreen_Enter", GAME_MEMBER(HudPeriscopeScreen_Enter)},
+    {EXE_ROW(fn::menu::SubmarineCamera_GetViewKind), "lanec_menu", "SubmarineCamera_GetViewKind", GAME_STDCALL(SubmarineCamera_GetViewKind)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_006508f0_Adjustor10), "lanec_menu", "CG_scalar_deleting_dtor_006508f0_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_006508f0_Adjustor10)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_006508f0_Adjustor170), "lanec_menu", "CG_scalar_deleting_dtor_006508f0_Adjustor170", GAME_MEMBER(CG_scalar_deleting_dtor_006508f0_Adjustor170)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_006508f0_Adjustor24), "lanec_menu", "CG_scalar_deleting_dtor_006508f0_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_006508f0_Adjustor24)},
+    {s32(game::exe::fn::shared::fn_650AE0), "lanec_menu", "sub_650AE0", enter_650AE0},
 };
+extern "C" const x32::Fn k3a_00646350 = GAME_CDECL(STL_CopyBackward_NativeStringPair); extern "C" void k3_00646350(x32::Cpu& c) { k3a_00646350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00646F20 = GAME_CDECL(STL_Fill_NativeStringPair); extern "C" void k3_00646F20(x32::Cpu& c) { k3a_00646F20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006474C0 = GAME_CDECL(function_6474C0); extern "C" void k3_006474C0(x32::Cpu& c) { k3a_006474C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00647CA0 = GAME_MEMBER(STL_Vector_Erase); extern "C" void k3_00647CA0(x32::Cpu& c) { k3a_00647CA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

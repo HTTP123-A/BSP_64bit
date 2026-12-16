@@ -6,17 +6,17 @@ namespace game::xrenderce0bf0_lc3 {
 namespace {
 // CE0BF0
 s32 NativeMaterialPool_DestroyStatic() {
-    return exe::NativeMaterialPool_Destroy(0xF8D3ACu);
+    return exe::NativeMaterialPool_Destroy(game::exe::var::render::materials);
 }
 
 // CE0C00
 s32 NativeMaterialParameterPool_DestroyStatic() {
-    return exe::NativeMaterialParameterPool_Destroy(0xF8D3E4u);
+    return exe::NativeMaterialParameterPool_Destroy(game::exe::var::render::parameters);
 }
 
 x32::Rep rows[] = {
-    {0xCE0BF0, "lanec_render", "NativeMaterialPool_DestroyStatic", GAME_STDCALL(NativeMaterialPool_DestroyStatic)},
-    {0xCE0C00, "lanec_render", "NativeMaterialParameterPool_DestroyStatic", GAME_STDCALL(NativeMaterialParameterPool_DestroyStatic)},
+    {EXE_ROW(fn::render::BSP_NativeMaterialPool_DestroyStatic), "lanec_render", "NativeMaterialPool_DestroyStatic", GAME_STDCALL(NativeMaterialPool_DestroyStatic)},
+    {EXE_ROW(fn::render::BSP_NativeMaterialParameterPool_DestroyStatic), "lanec_render", "NativeMaterialParameterPool_DestroyStatic", GAME_STDCALL(NativeMaterialParameterPool_DestroyStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -4,10 +4,10 @@
 #include "xscript781f20e_types.h"
 
 namespace game::xscript781f20e {
-constexpr u32 kText_MovieCameraDeck = 0xD04404;   // "MovieCameraDeck"
-constexpr u32 kText_MovieCameraOuter = 0xD043F0;   // "MovieCameraOuter"
+constexpr u32 kText_MovieCameraDeck = game::exe::var::text::MovieCameraDeck;   // "MovieCameraDeck"
+constexpr u32 kText_MovieCameraOuter = game::exe::var::text::MovieCameraOuter;   // "MovieCameraOuter"
 namespace exe {
-inline s32 function_6EE960(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x6EE960, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_781890(Word self, Word a1) { return call<s32>(0x781890, self, {a1}); }
+inline s32 function_6EE960(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_6EE960, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_781890(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_781890, self, {a1}); }
 }
 }

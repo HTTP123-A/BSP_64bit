@@ -93,7 +93,7 @@ void DistortionOwner_Render(DistortionOwner* self, Camera* camera) {
 }
 
 x32::Rep rows[] = {
-    {0xB4F1C0, "auto_render", "DistortionOwner_Render", GAME_MEMBER(DistortionOwner_Render)},
+    {EXE_ROW(fn::render::bend), "auto_render", "DistortionOwner_Render", GAME_MEMBER(DistortionOwner_Render)},
 };
 const bool installed = install(rows);
 }  // namespace

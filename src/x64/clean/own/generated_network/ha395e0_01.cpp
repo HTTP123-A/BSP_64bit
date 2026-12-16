@@ -31,7 +31,7 @@ s32 cNetworkClient_ArbitrationRegister(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA395E0, "auto_network", "cNetworkClient_ArbitrationRegister", GAME_MEMBER(cNetworkClient_ArbitrationRegister)},
+    {EXE_ROW(fn::network::BSP_cNetworkClient_ArbitrationRegister), "auto_network", "cNetworkClient_ArbitrationRegister", GAME_MEMBER(cNetworkClient_ArbitrationRegister)},
 };
 const bool installed = install(rows);
 }  // namespace

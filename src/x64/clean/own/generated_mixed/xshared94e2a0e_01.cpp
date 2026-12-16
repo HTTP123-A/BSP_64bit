@@ -321,18 +321,18 @@ ZIterator___TOrderedMap_PBDVZString_iostdnet* function_94E720(ZIterator___TOrder
 }
 
 x32::Rep rows[] = {
-    {0x94E2A0, "auto_mixed", "function_94E2A0", GAME_MEMBER(function_94E2A0)},
-    {0x94E370, "auto_mixed", "function_94E370", GAME_MEMBER(function_94E370)},
-    {0x94E440, "auto_mixed", "function_94E440", GAME_MEMBER(function_94E440)},
-    {0x94E510, "auto_mixed", "function_94E510", GAME_MEMBER(function_94E510)},
-    {0x94E6B0, "auto_mixed", "sub_94E6B0", enter_94E6B0},
-    {0x94E6C0, "auto_mixed", "sub_94E6C0", enter_94E6C0},
-    {0x94E6D0, "auto_mixed", "sub_94E6D0", enter_94E6D0},
-    {0x94E6E0, "auto_mixed", "sub_94E6E0", enter_94E6E0},
-    {0x94E6F0, "auto_mixed", "sub_94E6F0", enter_94E6F0},
-    {0x94E700, "auto_mixed", "function_94E700", GAME_MEMBER(function_94E700)},
-    {0x94E710, "auto_mixed", "function_94E710", GAME_MEMBER(function_94E710)},
-    {0x94E720, "auto_mixed", "function_94E720", GAME_MEMBER(function_94E720)},
+    {EXE_ROW(fn::mixed::function_94E2A0), "auto_mixed", "function_94E2A0", GAME_MEMBER(function_94E2A0)},
+    {EXE_ROW(fn::shared::fn_94E370), "auto_mixed", "function_94E370", GAME_MEMBER(function_94E370)},
+    {EXE_ROW(fn::mixed::function_94E440), "auto_mixed", "function_94E440", GAME_MEMBER(function_94E440)},
+    {EXE_ROW(fn::shared::fn_94E510), "auto_mixed", "function_94E510", GAME_MEMBER(function_94E510)},
+    {s32(game::exe::fn::shared::fn_94E6B0), "auto_mixed", "sub_94E6B0", enter_94E6B0},
+    {s32(game::exe::fn::shared::fn_94E6C0), "auto_mixed", "sub_94E6C0", enter_94E6C0},
+    {s32(game::exe::fn::shared::fn_94E6D0), "auto_mixed", "sub_94E6D0", enter_94E6D0},
+    {s32(game::exe::fn::shared::fn_94E6E0), "auto_mixed", "sub_94E6E0", enter_94E6E0},
+    {s32(game::exe::fn::shared::fn_94E6F0), "auto_mixed", "sub_94E6F0", enter_94E6F0},
+    {EXE_ROW(fn::mixed::function_94E700), "auto_mixed", "function_94E700", GAME_MEMBER(function_94E700)},
+    {EXE_ROW(fn::mixed::function_94E710), "auto_mixed", "function_94E710", GAME_MEMBER(function_94E710)},
+    {EXE_ROW(fn::mixed::function_94E720), "auto_mixed", "function_94E720", GAME_MEMBER(function_94E720)},
 };
 extern "C" const x32::Fn k3a_0094E370 = GAME_MEMBER(function_94E370); extern "C" void k3_0094E370(x32::Cpu& c) { k3a_0094E370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0094E510 = GAME_MEMBER(function_94E510); extern "C" void k3_0094E510(x32::Cpu& c) { k3a_0094E510(c); }   // K3 direct target

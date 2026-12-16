@@ -12,19 +12,19 @@ void enter_CD9BE0(Cpu& c) {
     u32 &eax = c.eax;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    eax = memory<u32>(0xE18780u);
+    eax = memory<u32>(game::exe::var::data::data_E18780);
     if (eax == 0) goto atCD9BF2;
     word4 = eax;
-    enter(c, entry - 4, 0xBF65ACu, 0xCD9BEFu);  // _free
+    enter(c, entry - 4, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_CD9BE0 + 0xF);  // _free
 atCD9BF2:
-    memory<u32>(0xE18780u) = 0;
-    memory<u32>(0xE18784u) = 0;
-    memory<u32>(0xE18788u) = 0;
+    memory<u32>(game::exe::var::data::data_E18780) = 0;
+    memory<u32>(game::exe::var::data::data_E18784) = 0;
+    memory<u32>(game::exe::var::data::data_E18788) = 0;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCD9BE0, "lanec_shared", "sub_CD9BE0", enter_CD9BE0},
+    {s32(game::exe::fn::shared::fn_CD9BE0), "lanec_shared", "sub_CD9BE0", enter_CD9BE0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -5,14 +5,14 @@
 #include "xrenderb3df40y_types.h"
 
 namespace game::xrenderb3df40y {
-inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(0xF8D394);
-inline Ref<Object_10>& g_109CEEC = global<Ref<Object_10>>(0x109CEEC);
+inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(game::exe::var::mission::renderer);
+inline Ref<Object_10>& g_109CEEC = global<Ref<Object_10>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 D3D9Renderer_GetDevice(Word self) { return call<s32>(0xB1FEF0, self); }
-inline s32 LogicalTextureBase_GetNameAddress(Word self) { return call<s32>(0xB33E40, self); }
-inline s32 MemoryStream_GetData(Word self) { return callVia<s32>(k3_00BEF610, 0xBEF610, self); }
-inline MemoryStream* Stream_ConvertToMemory(Word self) { return callVia<MemoryStream*>(k3_00BEF750, 0xBEF750, self); }
-inline s32 function_C2DFDA(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xC2DFDA, 0, {a1, a2, a3, a4}); }
-inline s32 function_C2DFE0(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xC2DFE0, 0, {a1, a2, a3, a4}); }
+inline s32 D3D9Renderer_GetDevice(Word self) { return call<s32>(game::exe::fn::render::BSP_D3D9Renderer_GetDevice, self); }
+inline s32 LogicalTextureBase_GetNameAddress(Word self) { return callVia<s32>(k3_00B33E40, game::exe::fn::render::BSP_LogicalTextureBase_GetNameAddress, self); }
+inline s32 MemoryStream_GetData(Word self) { return callVia<s32>(k3_00BEF610, game::exe::fn::scene::content, self); }
+inline MemoryStream* Stream_ConvertToMemory(Word self) { return callVia<MemoryStream*>(k3_00BEF750, game::exe::fn::scene::toMemory, self); }
+inline s32 function_C2DFDA(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::scene::makeVolume, 0, {a1, a2, a3, a4}); }
+inline s32 function_C2DFE0(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::scene::makeCube, 0, {a1, a2, a3, a4}); }
 }
 }

@@ -7,6 +7,6 @@
 namespace game::xsound778780e {
 
 namespace exe {
-inline s32 VoiceMuteTable_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_007785D0, 0x7785D0, self, {a1, a2}); }
+inline s32 VoiceMuteTable_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_007785D0, game::exe::fn::sound::BSP_VoiceMuteTable_Find, self, {a1, a2}); }
 }
 }

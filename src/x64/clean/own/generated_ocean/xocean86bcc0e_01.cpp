@@ -109,7 +109,7 @@ void EffectWaterTracer_DestroyCurves(EffectWaterTracer* self) {
 
 // 874FE0
 s32 StepJobWave3_Run(Object_14* object) {
-    const s32 result = callVirtual<s32>(object, 2, {0x3d4ccccd});
+    const s32 result = callVirtual<s32>(object, 2, {s32(floatBits(0.05f))});
     return exe::EntityPose_RefreshWorld(object->entityPose_28, result);
 }
 
@@ -125,7 +125,7 @@ Object_16* function_875070(StepJobWave1* self, u32 arg1) {
 
 // 875B90
 void StepJobWave2_Run(TickElement* tickElement) {
-    exe::TickElement_RunSubNodes(tickElement, 0x3d4ccccd);
+    exe::TickElement_RunSubNodes(tickElement, s32(floatBits(0.05f)));
 }
 
 // 882420
@@ -160,7 +160,7 @@ void Landscape_ApplyOceanWaveDamp(Landscape* self) {
                     characters = string.characters.get();
                     if (name->length != 0) std::memcpy(characters, name->characters.get(), u32(string.length));
                 }
-                reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, 0xce7898, 0x7fffffff);
+                reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CE7898), 0x7fffffff);
                 if (reverseFindAnyByte != -1) {
                     substring = exe::NativeString_Substring(&string, &string2, reverseFindAnyByte + 1, string.length);
                     if (&string != substring) {
@@ -234,18 +234,18 @@ s32 function_B0D1C0(Object_30* self) {
 }
 
 x32::Rep rows[] = {
-    {0x86BCC0, "auto_ocean", "EffectWaterTracer_Construct", GAME_MEMBER(EffectWaterTracer_Construct)},
-    {0x86BF10, "auto_ocean", "EffectWaterTracer_Destruct", GAME_MEMBER(EffectWaterTracer_Destruct)},
-    {0x86C120, "auto_ocean", "EffectWaterTracer_DestroyCurves", GAME_MEMBER(EffectWaterTracer_DestroyCurves)},
-    {0x874FE0, "auto_ocean", "StepJobWave3_Run", GAME_STDCALL(StepJobWave3_Run)},
-    {0x875070, "auto_ocean", "function_875070", GAME_MEMBER(function_875070)},
-    {0x875B90, "auto_ocean", "StepJobWave2_Run", GAME_STDCALL(StepJobWave2_Run)},
-    {0x882420, "auto_ocean", "Landscape_ApplyOceanWaveDamp", GAME_MEMBER(Landscape_ApplyOceanWaveDamp)},
-    {0x922A90, "auto_ocean", "ClassIdIsLandFamily", GAME_MEMBER(ClassIdIsLandFamily)},
-    {0x925540, "auto_ocean", "WeakOwner_Destroy", GAME_MEMBER(WeakOwner_Destroy)},
-    {0xAF3E10, "auto_ocean", "ParticleResource_SetUnderWater", GAME_MEMBER(ParticleResource_SetUnderWater)},
-    {0xB0D0F0, "auto_ocean", "function_B0D0F0", GAME_MEMBER(function_B0D0F0)},
-    {0xB0D1C0, "auto_ocean", "function_B0D1C0", GAME_MEMBER(function_B0D1C0)},
+    {EXE_ROW(fn::effectWaterTracer::construct), "auto_ocean", "EffectWaterTracer_Construct", GAME_MEMBER(EffectWaterTracer_Construct)},
+    {EXE_ROW(fn::ocean::EffectWaterTracer_Destruct), "auto_ocean", "EffectWaterTracer_Destruct", GAME_MEMBER(EffectWaterTracer_Destruct)},
+    {EXE_ROW(fn::ocean::BSP_EffectWaterTracer_DestroyCurves), "auto_ocean", "EffectWaterTracer_DestroyCurves", GAME_MEMBER(EffectWaterTracer_DestroyCurves)},
+    {EXE_ROW(fn::ocean::StepJobWave3_Run), "auto_ocean", "StepJobWave3_Run", GAME_STDCALL(StepJobWave3_Run)},
+    {EXE_ROW(fn::ocean::function_875070), "auto_ocean", "function_875070", GAME_MEMBER(function_875070)},
+    {EXE_ROW(fn::ocean::StepJobWave2_Run), "auto_ocean", "StepJobWave2_Run", GAME_STDCALL(StepJobWave2_Run)},
+    {EXE_ROW(fn::ocean::BSP_Landscape_ApplyOceanWaveDamp), "auto_ocean", "Landscape_ApplyOceanWaveDamp", GAME_MEMBER(Landscape_ApplyOceanWaveDamp)},
+    {EXE_ROW(fn::ocean::ClassIdIsLandFamily), "auto_ocean", "ClassIdIsLandFamily", GAME_MEMBER(ClassIdIsLandFamily)},
+    {EXE_ROW(fn::render::endLinked), "auto_ocean", "WeakOwner_Destroy", GAME_MEMBER(WeakOwner_Destroy)},
+    {EXE_ROW(fn::files::ParticleResource_SetUnderWater_00AF3E10), "auto_ocean", "ParticleResource_SetUnderWater", GAME_MEMBER(ParticleResource_SetUnderWater)},
+    {EXE_ROW(fn::ocean::fn_B0D0F0), "auto_ocean", "function_B0D0F0", GAME_MEMBER(function_B0D0F0)},
+    {EXE_ROW(fn::ocean::fn_B0D1C0), "auto_ocean", "function_B0D1C0", GAME_MEMBER(function_B0D1C0)},
 };
 extern "C" const x32::Fn k3a_00882420 = GAME_MEMBER(Landscape_ApplyOceanWaveDamp); extern "C" void k3_00882420(x32::Cpu& c) { k3a_00882420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00925540 = GAME_MEMBER(WeakOwner_Destroy); extern "C" void k3_00925540(x32::Cpu& c) { k3a_00925540(c); }   // K3 direct target

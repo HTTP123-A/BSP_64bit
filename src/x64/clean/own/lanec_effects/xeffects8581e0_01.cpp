@@ -33,7 +33,7 @@ void SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas(SessionMessage* self, BitCu
     if (!(subtractWrappedAngle > 0.0f)) subtractWrappedAngle = -0.0f - subtractWrappedAngle;
     if (0.01f > subtractWrappedAngle) {
         exe::BitCursor_WriteBoolean(bitCursor, 0);
-        const float addWrappedAngle = exe::Math_AddWrappedAngle(self->field_40->field_8, 0x3a83126f);
+        const float addWrappedAngle = exe::Math_AddWrappedAngle(self->field_40->field_8, s32(floatBits(0.001f)));
         self->field_40->field_8 = addWrappedAngle;
     }
     else {
@@ -45,7 +45,7 @@ void SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas(SessionMessage* self, BitCu
     if (!(subtractWrappedAngle2 > 0.0f)) subtractWrappedAngle2 = -0.0f - subtractWrappedAngle2;
     if (0.01f > subtractWrappedAngle2) {
         exe::BitCursor_WriteBoolean(bitCursor, 0);
-        const float addWrappedAngle2 = exe::Math_AddWrappedAngle(self->field_40->field_C, 0x3a83126f);
+        const float addWrappedAngle2 = exe::Math_AddWrappedAngle(self->field_40->field_C, s32(floatBits(0.001f)));
         self->field_40->field_C = addWrappedAngle2;
     }
     else {
@@ -57,7 +57,7 @@ void SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas(SessionMessage* self, BitCu
     if (!(subtractWrappedAngle3 > 0.0f)) subtractWrappedAngle3 = -0.0f - subtractWrappedAngle3;
     if (0.01f > subtractWrappedAngle3) {
         exe::BitCursor_WriteBoolean(bitCursor, 0);
-        const float addWrappedAngle3 = exe::Math_AddWrappedAngle(self->field_40->field_0, 0x3a83126f);
+        const float addWrappedAngle3 = exe::Math_AddWrappedAngle(self->field_40->field_0, s32(floatBits(0.001f)));
         self->field_40->field_0 = addWrappedAngle3;
     }
     else {
@@ -75,7 +75,7 @@ void SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas(SessionMessage* self, BitCu
         return;
     }
     exe::BitCursor_WriteBoolean(bitCursor, 0);
-    const float addWrappedAngle4 = exe::Math_AddWrappedAngle(self->field_40->field_4, 0x3a83126f);
+    const float addWrappedAngle4 = exe::Math_AddWrappedAngle(self->field_40->field_4, s32(floatBits(0.001f)));
     self->field_40->field_4 = addWrappedAngle4;
     exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_30, 2);
 }
@@ -128,13 +128,13 @@ bool Gun_CanBearAtRange(Gun* self, s32 extra, s32 arg1, s32 arg2, s32 arg3) {
                 place.x = x_8 * headingToDirectionXZ->x;
                 place.y = local2.field_4;
                 place.z = local2.field_8;
-                if (!exe::Gun_SolveGravityArc(0, &place, 0xF87574u, pointer<Object_8>(value_0)->field_50, &local, &local2)) return false;
+                if (!exe::Gun_SolveGravityArc(0, &place, game::exe::var::nowhere, pointer<Object_8>(value_0)->field_50, &local, &local2)) return false;
                 local2.field_0 = -0.0f - local2.field_0;
             }
             const s32 local3 = bitsOf(local);
-            if (!exe::TurningGun_CanReachAngles(self, extra, exe::Math_AddWrappedAngle(local2.field_0, 0x3d567750), local3)) return false;
+            if (!exe::TurningGun_CanReachAngles(self, extra, exe::Math_AddWrappedAngle(local2.field_0, s32(floatBits(0.05235988f))), local3)) return false;
             const s32 local4 = bitsOf(local);
-            if (!exe::TurningGun_CanReachAngles(self, extra, exe::Math_SubtractWrappedAngle(local2.field_0, 0x3d567750), local4)) {
+            if (!exe::TurningGun_CanReachAngles(self, extra, exe::Math_SubtractWrappedAngle(local2.field_0, s32(floatBits(0.05235988f))), local4)) {
                 return false;
             }
         }
@@ -161,17 +161,17 @@ void enter_85EB60(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    memory<u32>(esi) = 0xD0D130u;
-    memory<u32>(esi + 0x10) = 0xD0D114u;
-    memory<u32>(esi + 0x24) = 0xD0D10Cu;
-    memory<u32>(esi + 0x170) = 0xD0D108u;
-    memory<u32>(esi + 0x1E4) = 0xD0D100u;
-    memory<u32>(esi + 0x310) = 0xD0D0C0u;
-    memory<u32>(esi + 0x3E4) = 0xD0D0A8u;
-    enter(c, entry - 4, 0x6E2A20u, 0x85EBA4u);  // BombProjectile_Destruct
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D0D130;
+    memory<u32>(esi + 0x10) = game::exe::var::rdata::rdata_D0D114;
+    memory<u32>(esi + 0x24) = game::exe::var::rdata::rdata_D0D10C;
+    memory<u32>(esi + 0x170) = game::exe::var::rdata::rdata_D0D108;
+    memory<u32>(esi + 0x1E4) = game::exe::var::rdata::rdata_D0D100;
+    memory<u32>(esi + 0x310) = game::exe::var::rdata::rdata_D0D0C0;
+    memory<u32>(esi + 0x3E4) = game::exe::var::rdata::rdata_D0D0A8;
+    enter(c, entry - 4, game::exe::fn::weapons::BSP_BombProjectile_Destruct, game::exe::fn::shared::fn_85EB60 + 0x44);  // BombProjectile_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at85EBB4;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x85EBB1u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_85EB60 + 0x51);  // _free_00bf6989
 at85EBB4:
     eax = esi;
     esi = word4;
@@ -251,7 +251,7 @@ void DebugDraw_TextAtWorldPoint(DebugDraw* self, Object_12* object) {
     Object_13 local{};
     if (exe::Camera_ProjectWorldToScreenXY(self, &local, 2, 1) != 0) {
         s32 value_4 = object->field_4;
-        if (value_4 == 0) value_4 = 0xf875bc;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_F875BC;
         exe::DiagnosticPrintf(g_E188A8, local.field_0, local.field_4, value_4);
     }
 }
@@ -338,31 +338,31 @@ void enter_864530(Cpu& c) { enterPrivate(c, 3, [&] { return gunnery_empty_three(
 void enter_864540(Cpu& c) { enterPrivate(c, 0, [&] { return gunnery_empty_zero(incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x8581E0, "lanec_effects", "ReturnFalseByte", GAME_STDCALL(ReturnFalseByte)},
-    {0x8581F0, "lanec_effects", "unit_empty_two_b", GAME_STDCALL(unit_empty_two_b)},
-    {0x858200, "lanec_effects", "NoOp", GAME_STDCALL(NoOp)},
-    {0x858210, "lanec_effects", "unit_empty_zero", GAME_STDCALL(unit_empty_zero)},
-    {0x859CC0, "lanec_effects", "SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas)},
-    {0x859FE0, "lanec_effects", "SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas)},
-    {0x85B7D0, "lanec_effects", "Gun_CanBearAtRange", enter_85B7D0},
-    {0x85EA40, "lanec_effects", "SensorCategory_Underwater", GAME_STDCALL(SensorCategory_Underwater)},
-    {0x85EAC0, "lanec_effects", "WaterMine_ForwardSlot198To194", GAME_MEMBER(WaterMine_ForwardSlot198To194)},
-    {0x85EB60, "lanec_effects", "sub_85EB60", enter_85EB60},
-    {0x8605C0, "lanec_effects", "DebugDraw_AabbWireframe", GAME_REGISTERS(DebugDraw_AabbWireframe)},
-    {0x861260, "lanec_effects", "DebugDraw_TextAtWorldPoint", GAME_REGISTERS(DebugDraw_TextAtWorldPoint)},
-    {0x861B40, "lanec_effects", "GunneryTargetRecord_OnObserveeDestroyed", GAME_MEMBER(GunneryTargetRecord_OnObserveeDestroyed)},
-    {0x861B90, "lanec_effects", "aa_pick_no_target", GAME_STDCALL(aa_pick_no_target)},
-    {0x861BE0, "lanec_effects", "aa_pick_accept_category", GAME_STDCALL(aa_pick_accept_category)},
-    {0x862750, "lanec_effects", "Vt00D0D314_ScalarDeletingDestruct", GAME_MEMBER(Vt00D0D314_ScalarDeletingDestruct)},
-    {0x8627F0, "lanec_effects", "Vt00D0D31C_ScalarDeletingDestruct", GAME_MEMBER(Vt00D0D31C_ScalarDeletingDestruct)},
-    {0x864510, "lanec_effects", "UnitGunneryAi_VSlot60_NoOp", GAME_STDCALL(UnitGunneryAi_VSlot60_NoOp)},
-    {0x864520, "lanec_effects", "gunnery_empty_one", GAME_STDCALL(gunnery_empty_one)},
-    {0x864530, "lanec_effects", "gunnery_empty_three", enter_864530},
-    {0x864540, "lanec_effects", "gunnery_empty_zero", enter_864540},
-    {0x8665F0, "lanec_effects", "EffectDeletionList_CreateNode", GAME_STDCALL(EffectDeletionList_CreateNode)},
-    {0x86B7B0, "lanec_effects", "EffectComponent_RestartFalse", GAME_STDCALL(EffectComponent_RestartFalse)},
-    {0x86B7C0, "lanec_effects", "EffectComponent_Slot0CFalse", GAME_STDCALL(EffectComponent_Slot0CFalse)},
-    {0x86B7D0, "lanec_effects", "EffectComponent_AdmitAlways", GAME_STDCALL(EffectComponent_AdmitAlways)},
+    {EXE_ROW(fn::effects::ReturnFalseByte), "lanec_effects", "ReturnFalseByte", GAME_STDCALL(ReturnFalseByte)},
+    {EXE_ROW(fn::effects::unit_empty_two_b), "lanec_effects", "unit_empty_two_b", GAME_STDCALL(unit_empty_two_b)},
+    {EXE_ROW(fn::effects::NoOp), "lanec_effects", "NoOp", GAME_STDCALL(NoOp)},
+    {EXE_ROW(fn::effects::unit_empty_zero), "lanec_effects", "unit_empty_zero", GAME_STDCALL(unit_empty_zero)},
+    {EXE_ROW(fn::effects::SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas), "lanec_effects", "SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas)},
+    {EXE_ROW(fn::effects::SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas), "lanec_effects", "SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas)},
+    {s32(game::exe::fn::weapons::BSP_Gun_CanBearAtRange), "lanec_effects", "Gun_CanBearAtRange", enter_85B7D0},
+    {EXE_ROW(fn::effects::SensorCategory_Underwater), "lanec_effects", "SensorCategory_Underwater", GAME_STDCALL(SensorCategory_Underwater)},
+    {EXE_ROW(fn::effects::WaterMine_ForwardSlot198To194), "lanec_effects", "WaterMine_ForwardSlot198To194", GAME_MEMBER(WaterMine_ForwardSlot198To194)},
+    {s32(game::exe::fn::shared::fn_85EB60), "lanec_effects", "sub_85EB60", enter_85EB60},
+    {EXE_ROW(fn::render::BSP_DebugDraw_AabbWireframe), "lanec_effects", "DebugDraw_AabbWireframe", GAME_REGISTERS(DebugDraw_AabbWireframe)},
+    {EXE_ROW(fn::render::BSP_DebugDraw_TextAtWorldPoint), "lanec_effects", "DebugDraw_TextAtWorldPoint", GAME_REGISTERS(DebugDraw_TextAtWorldPoint)},
+    {EXE_ROW(fn::effects::GunneryTargetRecord_OnObserveeDestroyed), "lanec_effects", "GunneryTargetRecord_OnObserveeDestroyed", GAME_MEMBER(GunneryTargetRecord_OnObserveeDestroyed)},
+    {EXE_ROW(fn::effects::aa_pick_no_target), "lanec_effects", "aa_pick_no_target", GAME_STDCALL(aa_pick_no_target)},
+    {EXE_ROW(fn::effects::aa_pick_accept_category), "lanec_effects", "aa_pick_accept_category", GAME_STDCALL(aa_pick_accept_category)},
+    {EXE_ROW(fn::effects::Vt00D0D314_ScalarDeletingDestruct), "lanec_effects", "Vt00D0D314_ScalarDeletingDestruct", GAME_MEMBER(Vt00D0D314_ScalarDeletingDestruct)},
+    {EXE_ROW(fn::effects::Vt00D0D31C_ScalarDeletingDestruct), "lanec_effects", "Vt00D0D31C_ScalarDeletingDestruct", GAME_MEMBER(Vt00D0D31C_ScalarDeletingDestruct)},
+    {EXE_ROW(fn::effects::UnitGunneryAi_VSlot60_NoOp), "lanec_effects", "UnitGunneryAi_VSlot60_NoOp", GAME_STDCALL(UnitGunneryAi_VSlot60_NoOp)},
+    {EXE_ROW(fn::effects::gunnery_empty_one), "lanec_effects", "gunnery_empty_one", GAME_STDCALL(gunnery_empty_one)},
+    {s32(game::exe::fn::weapons::BSP_gunnery_empty_three_00864530), "lanec_effects", "gunnery_empty_three", enter_864530},
+    {s32(game::exe::fn::weapons::BSP_gunnery_empty_zero_00864540), "lanec_effects", "gunnery_empty_zero", enter_864540},
+    {EXE_ROW(fn::effects::EffectDeletionList_CreateNode), "lanec_effects", "EffectDeletionList_CreateNode", GAME_STDCALL(EffectDeletionList_CreateNode)},
+    {EXE_ROW(fn::effects::EffectComponent_RestartFalse), "lanec_effects", "EffectComponent_RestartFalse", GAME_STDCALL(EffectComponent_RestartFalse)},
+    {EXE_ROW(fn::effects::EffectComponent_Slot0CFalse), "lanec_effects", "EffectComponent_Slot0CFalse", GAME_STDCALL(EffectComponent_Slot0CFalse)},
+    {EXE_ROW(fn::effects::EffectComponent_AdmitAlways), "lanec_effects", "EffectComponent_AdmitAlways", GAME_STDCALL(EffectComponent_AdmitAlways)},
 };
 const bool installed = install(rows);
 }  // namespace

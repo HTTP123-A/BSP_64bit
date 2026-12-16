@@ -12,7 +12,7 @@ bool MRTGun_HandleNetworkMessage(RapidTurningGun* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x803480, "auto_weapons", "MRTGun_HandleNetworkMessage", GAME_MEMBER(MRTGun_HandleNetworkMessage)},
+    {EXE_ROW(fn::weapons::MRTGun_HandleNetworkMessage), "auto_weapons", "MRTGun_HandleNetworkMessage", GAME_MEMBER(MRTGun_HandleNetworkMessage)},
 };
 const bool installed = install(rows);
 }  // namespace

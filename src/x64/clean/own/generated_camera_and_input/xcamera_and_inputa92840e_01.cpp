@@ -308,18 +308,18 @@ void InputAction_RemoveMatchingBinding(InputAction* self, Object_21* object) {
 }
 
 x32::Rep rows[] = {
-    {0xA92840, "auto_camera_and_input", "InputActions_RetargetMouseBindings_Provisional", GAME_MEMBER(InputActions_RetargetMouseBindings_Provisional)},
-    {0xA92910, "auto_camera_and_input", "InputManager_ActionsShareBinding", GAME_MEMBER(InputManager_ActionsShareBinding)},
-    {0xA92AA0, "auto_camera_and_input", "InputAction_ForcePressed", GAME_MEMBER(InputAction_ForcePressed)},
-    {0xA92B70, "auto_camera_and_input", "InputAction_ReplaceListener", GAME_MEMBER(InputAction_ReplaceListener)},
-    {0xA92EE0, "auto_camera_and_input", "NativeInputModifierVector_Assign", GAME_MEMBER(NativeInputModifierVector_Assign)},
-    {0xA93070, "auto_camera_and_input", "InputBinding_Destruct", GAME_MEMBER(InputBinding_Destruct)},
-    {0xA93100, "auto_camera_and_input", "InputBinding_CopyConstruct", GAME_MEMBER(InputBinding_CopyConstruct)},
-    {0xA93220, "auto_camera_and_input", "InputBindingVector_Reserve", GAME_MEMBER(InputBindingVector_Reserve)},
-    {0xA93350, "auto_camera_and_input", "InputBinding_ConstructFromDescriptor", GAME_MEMBER(InputBinding_ConstructFromDescriptor)},
-    {0xA93500, "auto_camera_and_input", "InputBindingVector_Resize", GAME_MEMBER(InputBindingVector_Resize)},
-    {0xA93620, "auto_camera_and_input", "InputAction_AppendDescriptorBinding", GAME_MEMBER(InputAction_AppendDescriptorBinding)},
-    {0xA93690, "auto_camera_and_input", "InputAction_RemoveMatchingBinding", GAME_MEMBER(InputAction_RemoveMatchingBinding)},
+    {EXE_ROW(fn::ai::BSP_InputActions_RetargetMouseBindings_Provision), "auto_camera_and_input", "InputActions_RetargetMouseBindings_Provisional", GAME_MEMBER(InputActions_RetargetMouseBindings_Provisional)},
+    {EXE_ROW(fn::camera::BSP_InputManager_ActionsShareBinding), "auto_camera_and_input", "InputManager_ActionsShareBinding", GAME_MEMBER(InputManager_ActionsShareBinding)},
+    {EXE_ROW(fn::camera_and_input::InputAction_ForcePressed), "auto_camera_and_input", "InputAction_ForcePressed", GAME_MEMBER(InputAction_ForcePressed)},
+    {EXE_ROW(fn::camera::BSP_InputAction_ReplaceListener), "auto_camera_and_input", "InputAction_ReplaceListener", GAME_MEMBER(InputAction_ReplaceListener)},
+    {EXE_ROW(fn::camera::BSP_NativeInputModifierVector_Assign), "auto_camera_and_input", "NativeInputModifierVector_Assign", GAME_MEMBER(NativeInputModifierVector_Assign)},
+    {EXE_ROW(fn::binding::end), "auto_camera_and_input", "InputBinding_Destruct", GAME_MEMBER(InputBinding_Destruct)},
+    {EXE_ROW(fn::binding::copy), "auto_camera_and_input", "InputBinding_CopyConstruct", GAME_MEMBER(InputBinding_CopyConstruct)},
+    {EXE_ROW(fn::binding::reserve), "auto_camera_and_input", "InputBindingVector_Reserve", GAME_MEMBER(InputBindingVector_Reserve)},
+    {EXE_ROW(fn::camera::BSP_InputBinding_ConstructFromDescriptor), "auto_camera_and_input", "InputBinding_ConstructFromDescriptor", GAME_MEMBER(InputBinding_ConstructFromDescriptor)},
+    {EXE_ROW(fn::camera::BSP_InputBindingVector_Resize), "auto_camera_and_input", "InputBindingVector_Resize", GAME_MEMBER(InputBindingVector_Resize)},
+    {EXE_ROW(fn::camera::BSP_InputAction_AppendDescriptorBinding), "auto_camera_and_input", "InputAction_AppendDescriptorBinding", GAME_MEMBER(InputAction_AppendDescriptorBinding)},
+    {EXE_ROW(fn::camera_and_input::InputAction_RemoveMatchingBinding), "auto_camera_and_input", "InputAction_RemoveMatchingBinding", GAME_MEMBER(InputAction_RemoveMatchingBinding)},
 };
 extern "C" const x32::Fn k3a_00A92B70 = GAME_MEMBER(InputAction_ReplaceListener); extern "C" void k3_00A92B70(x32::Cpu& c) { k3a_00A92B70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A92EE0 = GAME_MEMBER(NativeInputModifierVector_Assign); extern "C" void k3_00A92EE0(x32::Cpu& c) { k3a_00A92EE0(c); }   // K3 direct target

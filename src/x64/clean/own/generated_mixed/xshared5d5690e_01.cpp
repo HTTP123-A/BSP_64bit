@@ -213,18 +213,18 @@ void LogoSequence_Destruct(LogoSequence* self) {
 void enter_5D5690(Cpu& c) { enterPrivate(c, 0, [&] { return PromptResult_KickPlayer(incoming<PromptResult*>(c.ecx), incoming<Game*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x5D5690, "auto_mixed", "PromptResult_KickPlayer", enter_5D5690},
-    {0x5F6210, "auto_mixed", "thunk_STL_Vector_TidyDestroy", GAME_MEMBER(thunk_STL_Vector_TidyDestroy)},
-    {0x5FD420, "auto_mixed", "function_5FD420", GAME_MEMBER(function_5FD420)},
-    {0x5FD5B0, "auto_mixed", "PromptResult_RestartFromStart", GAME_MEMBER(PromptResult_RestartFromStart)},
-    {0x625900, "auto_mixed", "function_625900", GAME_MEMBER(function_625900)},
-    {0x645160, "auto_mixed", "Unit_IsSelectableForCurrentPlayer", GAME_REGISTERS(Unit_IsSelectableForCurrentPlayer)},
-    {0x6529E0, "auto_mixed", "function_6529E0", GAME_MEMBER(function_6529E0)},
-    {0x653390, "auto_mixed", "ObserverMember_Cleanup", GAME_MEMBER(ObserverMember_Cleanup)},
-    {0x6569A0, "auto_mixed", "ObserverRef_Destruct", GAME_MEMBER(ObserverRef_Destruct)},
-    {0x668420, "auto_mixed", "function_668420", GAME_MEMBER(function_668420)},
-    {0x682030, "auto_mixed", "Unknown_VtCF7184_Destruct", GAME_MEMBER(Unknown_VtCF7184_Destruct)},
-    {0x685240, "auto_mixed", "LogoSequence_Destruct", GAME_MEMBER(LogoSequence_Destruct)},
+    {s32(game::exe::fn::other::BSP_PromptResult_KickPlayer), "auto_mixed", "PromptResult_KickPlayer", enter_5D5690},
+    {EXE_ROW(fn::mixed::thunk_STL_Vector_TidyDestroy), "auto_mixed", "thunk_STL_Vector_TidyDestroy", GAME_MEMBER(thunk_STL_Vector_TidyDestroy)},
+    {EXE_ROW(fn::shared::fn_5FD420), "auto_mixed", "function_5FD420", GAME_MEMBER(function_5FD420)},
+    {EXE_ROW(fn::other::BSP_PromptResult_RestartFromStart), "auto_mixed", "PromptResult_RestartFromStart", GAME_MEMBER(PromptResult_RestartFromStart)},
+    {EXE_ROW(fn::ai::counterOfCall), "auto_mixed", "function_625900", GAME_MEMBER(function_625900)},
+    {EXE_ROW(fn::unit::isSelectableForCurrentPlayer), "auto_mixed", "Unit_IsSelectableForCurrentPlayer", GAME_REGISTERS(Unit_IsSelectableForCurrentPlayer)},
+    {EXE_ROW(fn::shared::fn_6529E0), "auto_mixed", "function_6529E0", GAME_MEMBER(function_6529E0)},
+    {EXE_ROW(fn::other::BSP_ObserverMember_Cleanup), "auto_mixed", "ObserverMember_Cleanup", GAME_MEMBER(ObserverMember_Cleanup)},
+    {EXE_ROW(fn::mixed::ObserverRef_Destruct), "auto_mixed", "ObserverRef_Destruct", GAME_MEMBER(ObserverRef_Destruct)},
+    {EXE_ROW(fn::mixed::function_668420), "auto_mixed", "function_668420", GAME_MEMBER(function_668420)},
+    {EXE_ROW(fn::mixed::Unknown_VtCF7184_Destruct), "auto_mixed", "Unknown_VtCF7184_Destruct", GAME_MEMBER(Unknown_VtCF7184_Destruct)},
+    {EXE_ROW(fn::mixed::LogoSequence_Destruct), "auto_mixed", "LogoSequence_Destruct", GAME_MEMBER(LogoSequence_Destruct)},
 };
 extern "C" const x32::Fn k3a_00625900 = GAME_MEMBER(function_625900); extern "C" void k3_00625900(x32::Cpu& c) { k3a_00625900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00645160 = GAME_REGISTERS(Unit_IsSelectableForCurrentPlayer); extern "C" void k3_00645160(x32::Cpu& c) { k3a_00645160(c); }   // K3 direct target

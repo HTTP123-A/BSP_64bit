@@ -1,10 +1,10 @@
 // tick_order.cpp - the tree of things that are called every frame: children stand in the order of their number, equal ones in the order of their coming.
 #include "memory.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "../exe/addresses.h"
 
 namespace game {
 namespace {
-constexpr u32 kLockOfTree = 0x875280;                                     // LockOwner* ()
 struct LockOwner { Ref<u32> table; Ref<Lock> lock; };
 struct Node {
     Ref<u32> table;
@@ -16,7 +16,7 @@ struct Node {
 };
 static_assert(offsetof(Node, order) == 0x18 && offsetof(Node, count) == 0x24);
 
-Lock* lockOfTree() { return call<LockOwner*>(kLockOfTree, 0)->lock.get(); }
+Lock* lockOfTree() { return call<LockOwner*>(::game::exe::fn::shared::lockOfTree, 0)->lock.get(); }
 void takeOut(Node& parent, Node* child) {
     (child->previous ? child->previous->next : parent.first) = child->next;
     (child->next ? child->next->previous : parent.last) = child->previous;

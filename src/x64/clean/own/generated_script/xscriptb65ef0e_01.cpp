@@ -17,7 +17,7 @@ s32 LuaStateOwner_DoBufferProtected(LuaStateOwner* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xB65EF0, "auto_script", "LuaStateOwner_DoBufferProtected", GAME_MEMBER(LuaStateOwner_DoBufferProtected)},
+    {EXE_ROW(fn::mission::runText), "auto_script", "LuaStateOwner_DoBufferProtected", GAME_MEMBER(LuaStateOwner_DoBufferProtected)},
 };
 const bool installed = install(rows);
 }  // namespace

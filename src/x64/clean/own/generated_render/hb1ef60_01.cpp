@@ -15,14 +15,14 @@ void RenderCommandQueue_DrawWorldLabels(RenderCommandQueue* self, Camera* camera
         if (!visible) continue;
         const float x = float(seen.x / seen.w) * 0.5f + 0.5f;
         const float y = 0.5f - float(seen.y / seen.w) * 0.5f;
-        const u32 text = label.text.characters ? label.text.characters.address : 0xF8D448u;
-        exe::DiagnosticSink_Print(exe::DiagnosticSink_GetOrCreate(), float(u32(x * 1024.0f)), float(u32(y * 768.0f)), 0xCE3A30 /* "%s" */, text);
+        const u32 text = label.text.characters ? label.text.characters.address : game::exe::var::data::data_F8D448;
+        exe::DiagnosticSink_Print(exe::DiagnosticSink_GetOrCreate(), float(u32(x * 1024.0f)), float(u32(y * 768.0f)), s32(game::exe::var::rdata::rdata_CE3A30) /* "%s" */, text);
     }
     exe::RenderQueueRows_Resize(&self->labels, 0);
 }
 
 x32::Rep rows[] = {
-    {0xB1EF60, "auto_render", "RenderCommandQueue_DrawWorldLabels", GAME_MEMBER(RenderCommandQueue_DrawWorldLabels)},
+    {EXE_ROW(fn::render::BSP_RenderCommandQueue_DrawWorldLabels), "auto_render", "RenderCommandQueue_DrawWorldLabels", GAME_MEMBER(RenderCommandQueue_DrawWorldLabels)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -72,7 +72,7 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
         if (!leave) {
             exe::HintDefinition_AssignFull(&pooledStringList.field_24, exe::function_5FFB20(exe::AwardTracker_GetSingleton(0) + 48, value2 + 8));
         }
-        string6.construct(pointer<char>(0xCE3A0Cu));
+        string6.construct(pointer<char>(game::exe::var::strings::empty));
         string4.construct(pointer<char>(kText_Nincs_description_a_hintben));
         bool leave2{};
         do {
@@ -96,7 +96,7 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
                     string3.characters.address = 0;
                     exe::Localization_ResolveKeyList(g_F8BC4C, &string3, &string2);
                     auto* characters4 = as<SizedStoragePool>(string3.characters.get());
-                    if (!characters4) characters4 = pointer<SizedStoragePool>(0xE19688);
+                    if (!characters4) characters4 = pointer<SizedStoragePool>(game::exe::var::data::emptyWideRowText);
                     const s32 value4 = exe::NativeString_NotEqualCaseInsensitive(exe::NativeString_ConstructFromWideLowBytes(&string7, characters4), &string2);
                     string7.destroy();
                     if (u8(value4) != 0) {
@@ -135,7 +135,7 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
                         string3.characters.address = 0;
                         exe::Localization_ResolveKeyList(g_F8BC4C, &string3, &string2);
                         auto* characters5 = as<SizedStoragePool>(string3.characters.get());
-                        if (!characters5) characters5 = pointer<SizedStoragePool>(0xE19688);
+                        if (!characters5) characters5 = pointer<SizedStoragePool>(game::exe::var::data::emptyWideRowText);
                         const s32 value5 = exe::NativeString_NotEqualCaseInsensitive(exe::NativeString_ConstructFromWideLowBytes(&string5, characters5), &string2);
                         string5.destroy();
                         if (u8(value5) == 0) break;
@@ -165,7 +165,7 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
                         string3.characters.address = 0;
                         exe::Localization_ResolveKeyList(g_F8BC4C, &string3, &string2);
                         auto* characters6 = as<SizedStoragePool>(string3.characters.get());
-                        if (!characters6) characters6 = pointer<SizedStoragePool>(0xE19688);
+                        if (!characters6) characters6 = pointer<SizedStoragePool>(game::exe::var::data::emptyWideRowText);
                         const s32 value6 = exe::NativeString_NotEqualCaseInsensitive(exe::NativeString_ConstructFromWideLowBytes(&string5, characters6), &string2);
                         string5.destroy();
                         if (u8(value6) != 0) {
@@ -198,7 +198,7 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
             if (length4 != 0) std::memcpy(string.characters.get(), string6.characters.get(), u32(string.length));
         }
         exe::HudPauseScreen_RunLuaCommand(string.length, string.characters);
-        exe::GuiText_SetLocalisedCString(self->guiText_38, length4, 0xce3a0c, 1);
+        exe::GuiText_SetLocalisedCString(self->guiText_38, length4, s32(game::exe::var::strings::empty), 1);
         exe::GuiText_SetLocalisedSource(self->guiText_38, length4, &string4, 1);
         callVirtual(self->guiText_38.get(), 13 /* SetVisible */, {1});
         const double value_108 = self->field_108;
@@ -350,7 +350,7 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x6003A0, "auto_menu", "HudPauseListboxListener_Current08", GAME_MEMBER(HudPauseListboxListener_Current08)},
+    {EXE_ROW(fn::menu::HudPauseListboxListener_Current08), "auto_menu", "HudPauseListboxListener_Current08", GAME_MEMBER(HudPauseListboxListener_Current08)},
 };
 const bool installed = install(rows);
 }  // namespace

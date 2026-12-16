@@ -101,12 +101,12 @@ void List_Clear(List* self) {
 }
 
 x32::Rep rows[] = {
-    {0x759330, "auto_ships", "MotherShip_SendCreateMessage", GAME_MEMBER(MotherShip_SendCreateMessage)},
-    {0x7593B0, "auto_ships", "read_mothership_create", GAME_MEMBER(read_mothership_create)},
-    {0x762220, "auto_ships", "UnitMessage_AddHullTorque_ConstructFromStream", GAME_MEMBER(UnitMessage_AddHullTorque_ConstructFromStream)},
-    {0x779BB0, "auto_ships", "Unit_GetPropertyReconLevel", GAME_MEMBER(Unit_GetPropertyReconLevel)},
-    {0x77CC80, "auto_ships", "AttributionRef_Assign", GAME_MEMBER(AttributionRef_Assign)},
-    {0x77D930, "auto_ships", "List_Clear", GAME_MEMBER(List_Clear)},
+    {EXE_ROW(fn::ships::MotherShip_SendCreateMessage), "auto_ships", "MotherShip_SendCreateMessage", GAME_MEMBER(MotherShip_SendCreateMessage)},
+    {EXE_ROW(fn::ships::read_mothership_create), "auto_ships", "read_mothership_create", GAME_MEMBER(read_mothership_create)},
+    {EXE_ROW(fn::ships::UnitMessage_AddHullTorque_ConstructFromStream), "auto_ships", "UnitMessage_AddHullTorque_ConstructFromStream", GAME_MEMBER(UnitMessage_AddHullTorque_ConstructFromStream)},
+    {EXE_ROW(fn::entity::property), "auto_ships", "Unit_GetPropertyReconLevel", GAME_MEMBER(Unit_GetPropertyReconLevel)},
+    {EXE_ROW(fn::ships::AttributionRef_Assign), "auto_ships", "AttributionRef_Assign", GAME_MEMBER(AttributionRef_Assign)},
+    {EXE_ROW(fn::other::BSP_List_Clear_0077d930), "auto_ships", "List_Clear", GAME_MEMBER(List_Clear)},
 };
 extern "C" const x32::Fn k3a_00779BB0 = GAME_MEMBER(Unit_GetPropertyReconLevel); extern "C" void k3_00779BB0(x32::Cpu& c) { k3a_00779BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077D930 = GAME_MEMBER(List_Clear); extern "C" void k3_0077D930(x32::Cpu& c) { k3a_0077D930(c); }   // K3 direct target

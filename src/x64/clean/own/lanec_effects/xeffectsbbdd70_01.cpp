@@ -15,8 +15,8 @@ s32 CloudInstance_GetRuntimeTypeToken() {
 }
 
 x32::Rep rows[] = {
-    {0xBBDD70, "lanec_effects", "Atmosphere_GetWindSpeed", GAME_MEMBER(Atmosphere_GetWindSpeed)},
-    {0xBBE2B0, "lanec_effects", "CloudInstance_GetRuntimeTypeToken", GAME_STDCALL(CloudInstance_GetRuntimeTypeToken)},
+    {EXE_ROW(fn::effects::Atmosphere_GetWindSpeed), "lanec_effects", "Atmosphere_GetWindSpeed", GAME_MEMBER(Atmosphere_GetWindSpeed)},
+    {EXE_ROW(fn::effects::CloudInstance_GetRuntimeTypeToken), "lanec_effects", "CloudInstance_GetRuntimeTypeToken", GAME_STDCALL(CloudInstance_GetRuntimeTypeToken)},
 };
 const bool installed = install(rows);
 }  // namespace

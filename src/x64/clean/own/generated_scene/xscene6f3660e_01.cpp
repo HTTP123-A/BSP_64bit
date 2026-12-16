@@ -338,7 +338,7 @@ void CommandBuilding_HandleMessageD3(CommandBuilding* self, GameSingleton* gameS
         auto* object_13 = g_E188A8.get();
         const s32 value_18EC = object_13->field_18EC;
         if (value_18EC >= 0 && value_18EC <= 7 && addressOf(self->recon_54.get()) == u32(at<s32>(pointer<u8>(at<s32>(object_13, value_18EC * 4 + 6348)), 40))) {
-            exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 24), kText_globals_cblost_you);
             exe::NarrativeList_Append(g_E188A8->narrativeList_21E8, advance(&string, 24), advance(&string, 16), 0);
             advance(&string, 24)->destroy();
@@ -348,12 +348,12 @@ void CommandBuilding_HandleMessageD3(CommandBuilding* self, GameSingleton* gameS
         if (recon_54 != pointer<Recon>(0x2)) {
             exe::Recon_EnsureSlot(recon_54);
             g_F874B8 = 0.0f;
-            exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 24), kText_globals_cblost_we);
             exe::WarningManager_PostLossChatLine(self->recon_54, advance(&string, 24), advance(&string, 16));
             advance(&string, 24)->destroy();
             advance(&string, 16)->destroy();
-            exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 24), kText_globals_cbneutralized_we);
             exe::WarningManager_PostLossChatLine(!self->recon_54, advance(&string, 24), advance(&string, 16));
             advance(&string, 24)->destroy();
@@ -449,14 +449,14 @@ void CommandBuilding_HandleMessageD3(CommandBuilding* self, GameSingleton* gameS
         auto* object_132 = g_E188A8.get();
         const s32 value_18EC2 = object_132->field_18EC;
         if (value_18EC2 >= 0 && value_18EC2 <= 7 && addressOf(self->recon_54.get()) == u32(at<s32>(pointer<u8>(at<s32>(object_132, value_18EC2 * 4 + 6348)), 40))) {
-            string.construct(pointer<char>(0xCE3A0Cu));
+            string.construct(pointer<char>(game::exe::var::strings::empty));
             advance(&string, 8)->construct(pointer<char>(kText_globals_cbcaptured_you));
             exe::NarrativeList_Append(g_E188A8->narrativeList_21E8, advance(&string, 8), &string, 0);
             advance(&string, 8)->destroy();
             string.destroy();
         }
         if (self->recon_54.get() != pointer<Recon>(0x2)) {
-            string.construct(pointer<char>(0xCE3A0Cu));
+            string.construct(pointer<char>(game::exe::var::strings::empty));
             advance(&string, 8)->construct(pointer<char>(kText_globals_cbcaptured_we));
             exe::WarningManager_PostLossChatLine(self->recon_54, advance(&string, 8), &string);
             advance(&string, 8)->destroy();
@@ -594,18 +594,18 @@ void enter_6F3660(Cpu& c) { enterPrivate(c, 0, [&] { return CommandBuilding_Resp
 void enter_6F3AF0(Cpu& c) { enterPrivate(c, 3, [&] { return CommandBuilding_NearestPadStandoffPoint(incoming<CommandBuilding*>(c.ecx), incoming<AvoidZoneManager*>(c.eax), incomingArgument<Vec3*>(c, 0), incomingArgument<AvoidZoneManager*>(c, 1), incomingArgument<s32>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0x6F3660, "auto_scene", "CommandBuilding_RespawnGarrison", enter_6F3660},
-    {0x6F38E0, "auto_scene", "CommandBuilding_RescaleGarrisonArmour", GAME_MEMBER(CommandBuilding_RescaleGarrisonArmour)},
-    {0x6F39B0, "auto_scene", "CommandBuilding_AddGarrisonParatrooper", GAME_MEMBER(CommandBuilding_AddGarrisonParatrooper)},
-    {0x6F3A20, "auto_scene", "CommandBuilding_AnyPadOccupied", GAME_MEMBER(CommandBuilding_AnyPadOccupied)},
-    {0x6F3AF0, "auto_scene", "CommandBuilding_NearestPadStandoffPoint", enter_6F3AF0},
-    {0x6F4A00, "auto_scene", "CommandBuilding_AnyGarrisonOfKindInferiorFailure", GAME_MEMBER(CommandBuilding_AnyGarrisonOfKindInferiorFailure)},
-    {0x6F4B30, "auto_scene", "GarrisonVector_PushBack", GAME_MEMBER(GarrisonVector_PushBack)},
-    {0x6F4BA0, "auto_scene", "GarrisonVector_Resize", GAME_MEMBER(GarrisonVector_Resize)},
-    {0x6F4CC0, "auto_scene", "CommandBuilding_Update", GAME_MEMBER(CommandBuilding_Update)},
-    {0x6F4D10, "auto_scene", "CommandBuilding_HandleMessageD3", GAME_MEMBER(CommandBuilding_HandleMessageD3)},
-    {0x6F5460, "auto_scene", "CommandBuilding_HandleMessage", GAME_MEMBER(CommandBuilding_HandleMessage)},
-    {0x6F5610, "auto_scene", "CommandBuilding_Construct", GAME_MEMBER(CommandBuilding_Construct)},
+    {s32(game::exe::fn::other::BSP_CommandBuilding_RespawnGarrison), "auto_scene", "CommandBuilding_RespawnGarrison", enter_6F3660},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_RescaleGarrisonArmour), "auto_scene", "CommandBuilding_RescaleGarrisonArmour", GAME_MEMBER(CommandBuilding_RescaleGarrisonArmour)},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_AddGarrisonParatrooper), "auto_scene", "CommandBuilding_AddGarrisonParatrooper", GAME_MEMBER(CommandBuilding_AddGarrisonParatrooper)},
+    {EXE_ROW(fn::scene::CommandBuilding_AnyPadOccupied), "auto_scene", "CommandBuilding_AnyPadOccupied", GAME_MEMBER(CommandBuilding_AnyPadOccupied)},
+    {s32(game::exe::fn::other::BSP_CommandBuilding_NearestPadStandoffPoint), "auto_scene", "CommandBuilding_NearestPadStandoffPoint", enter_6F3AF0},
+    {EXE_ROW(fn::units::hasFailedPart), "auto_scene", "CommandBuilding_AnyGarrisonOfKindInferiorFailure", GAME_MEMBER(CommandBuilding_AnyGarrisonOfKindInferiorFailure)},
+    {EXE_ROW(fn::other::BSP_GarrisonVector_PushBack), "auto_scene", "GarrisonVector_PushBack", GAME_MEMBER(GarrisonVector_PushBack)},
+    {EXE_ROW(fn::garrisonVector::resize), "auto_scene", "GarrisonVector_Resize", GAME_MEMBER(GarrisonVector_Resize)},
+    {EXE_ROW(fn::scene::CommandBuilding_Update), "auto_scene", "CommandBuilding_Update", GAME_MEMBER(CommandBuilding_Update)},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_HandleMessageD3), "auto_scene", "CommandBuilding_HandleMessageD3", GAME_MEMBER(CommandBuilding_HandleMessageD3)},
+    {EXE_ROW(fn::scene::CommandBuilding_HandleMessage), "auto_scene", "CommandBuilding_HandleMessage", GAME_MEMBER(CommandBuilding_HandleMessage)},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_Construct), "auto_scene", "CommandBuilding_Construct", GAME_MEMBER(CommandBuilding_Construct)},
 };
 extern "C" const x32::Fn k3a_006F38E0 = GAME_MEMBER(CommandBuilding_RescaleGarrisonArmour); extern "C" void k3_006F38E0(x32::Cpu& c) { k3a_006F38E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F39B0 = GAME_MEMBER(CommandBuilding_AddGarrisonParatrooper); extern "C" void k3_006F39B0(x32::Cpu& c) { k3a_006F39B0(c); }   // K3 direct target

@@ -5,23 +5,23 @@
 #include "xsounda7a570y_types.h"
 
 namespace game::xsounda7a570y {
-constexpr u32 kText_Out_of_sounjd_memory = 0xD5AB94;   // "Out of sounjd memory:"
+constexpr u32 kText_Out_of_sounjd_memory = game::exe::var::text::Out_of_sounjd_memory;   // "Out of sounjd memory:"
 namespace exe {
-inline s32 SoundInstance_AdvanceFade(Word self, Word a1) { return call<s32>(0xA7A2E0, self, {a1}); }
-inline s32 SoundSystem_SampleFmodMemoryStats(Word a1) { return callVia<s32>(k3_00A7A460, 0xA7A460, 0, {a1}); }
-inline s32 SoundChannel_CreatePaused(Word self) { return call<s32>(0xA7A4C0, self); }
-inline float SoundInstance_GetMixedVolume(Word self) { return callFloat(0xA7AAA0, self); }
-inline Object_2* SoundSample_GetOptions(Word self) { return call<Object_2*>(0xA81860, self); }
-inline s32 SoundSample_GetPcmLength(Word self) { return callVia<s32>(k3_00A81870, 0xA81870, self); }
-inline s32 function_C2DDEE(Word a1, Word a2) { return call<s32>(0xC2DDEE, 0, {a1, a2}); }
-inline s32 function_C2DDF4(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9) { return call<s32>(0xC2DDF4, 0, {a1, a2, a3, a4, a5, a6, a7, a8, a9}); }
-inline s32 function_C2DDFA(Word a1, Word a2) { return call<s32>(0xC2DDFA, 0, {a1, a2}); }
-inline s32 function_C2DE06(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xC2DE06, 0, {a1, a2, a3, a4, a5}); }
-inline s32 function_C2DE0C(Word a1) { return call<s32>(0xC2DE0C, 0, {a1}); }
-inline s32 function_C2DE1E(Word a1, Word a2) { return call<s32>(0xC2DE1E, 0, {a1, a2}); }
-inline s32 function_C2DE36(Word a1, Word a2) { return call<s32>(0xC2DE36, 0, {a1, a2}); }
-inline s32 function_C2DE3C(Word a1, Word a2) { return call<s32>(0xC2DE3C, 0, {a1, a2}); }
-inline s32 function_C2DE42(Word a1, Word a2) { return call<s32>(0xC2DE42, 0, {a1, a2}); }
-inline s32 function_C2DE48(Word a1, Word a2) { return call<s32>(0xC2DE48, 0, {a1, a2}); }
+inline s32 SoundInstance_AdvanceFade(Word self, Word a1) { return call<s32>(game::exe::fn::sound::BSP_SoundInstance_AdvanceFade, self, {a1}); }
+inline s32 SoundSystem_SampleFmodMemoryStats(Word a1) { return callVia<s32>(k3_00A7A460, game::exe::fn::sound::BSP_SoundSystem_SampleFmodMemoryStats, 0, {a1}); }
+inline s32 SoundChannel_CreatePaused(Word self) { return call<s32>(game::exe::fn::sound::BSP_SoundChannel_CreatePaused, self); }
+inline float SoundInstance_GetMixedVolume(Word self) { return callFloat(game::exe::fn::sound::BSP_SoundInstance_GetMixedVolume, self); }
+inline Object_2* SoundSample_GetOptions(Word self) { return call<Object_2*>(game::exe::fn::sound::BSP_SoundSample_GetOptions, self); }
+inline s32 SoundSample_GetPcmLength(Word self) { return callVia<s32>(k3_00A81870, game::exe::fn::sound::BSP_SoundSample_GetPcmLength, self); }
+inline s32 function_C2DDEE(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DDEE, 0, {a1, a2}); }
+inline s32 function_C2DDF4(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9) { return call<s32>(game::exe::fn::other::fn_C2DDF4, 0, {a1, a2, a3, a4, a5, a6, a7, a8, a9}); }
+inline s32 function_C2DDFA(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DDFA, 0, {a1, a2}); }
+inline s32 function_C2DE06(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_C2DE06, 0, {a1, a2, a3, a4, a5}); }
+inline s32 function_C2DE0C(Word a1) { return call<s32>(game::exe::fn::other::fn_C2DE0C, 0, {a1}); }
+inline s32 function_C2DE1E(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DE1E, 0, {a1, a2}); }
+inline s32 function_C2DE36(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DE36, 0, {a1, a2}); }
+inline s32 function_C2DE3C(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DE3C, 0, {a1, a2}); }
+inline s32 function_C2DE42(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DE42, 0, {a1, a2}); }
+inline s32 function_C2DE48(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DE48, 0, {a1, a2}); }
 }
 }

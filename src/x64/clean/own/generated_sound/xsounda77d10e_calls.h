@@ -5,10 +5,10 @@
 #include "xsounda77d10e_types.h"
 
 namespace game::xsounda77d10e {
-constexpr u32 kTable_StreamedDialogLogical = 0xD58E5C;   // table of functions
-inline s32& g_CE2220 = global<s32>(0xCE2220);
+constexpr u32 kTable_StreamedDialogLogical = game::exe::var::rdata::rdata_D58E5C;   // table of functions
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 namespace exe {
-inline s32 StreamedDialogConfiguration_Destroy(Word self) { return callVia<s32>(k3_00A77DD0, 0xA77DD0, self); }
-inline s32 StreamedDialogRecord_Destroy(Word self) { return callVia<s32>(k3_004C87F0, 0x4C87F0, self); }
+inline s32 StreamedDialogConfiguration_Destroy(Word self) { return callVia<s32>(k3_00A77DD0, game::exe::fn::files::BSP_StreamedDialogConfiguration_Destroy, self); }
+inline s32 StreamedDialogRecord_Destroy(Word self) { return callVia<s32>(k3_004C87F0, game::exe::fn::files::BSP_StreamedDialogRecord_Destroy, self); }
 }
 }

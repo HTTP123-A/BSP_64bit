@@ -99,8 +99,8 @@ void BotStateDepthChargeAim_Tick(BotApproachDepthCharge* self, float x1) {
     const float x_60 = planeClass_0->field_60;
     const s32 value_4C = planeClass_0->field_4C;
     const float result = callVirtualFloat(planeClass_0->dropBalance2c.planeClass_0.get(), 20);
-    const float interpolateClamped = exe::Math_InterpolateClamped(8e+01f, 0x3f4ccccd, 3e+02f, 2.0f, x_60);
-    const float interpolateClamped2 = exe::Math_InterpolateClamped(5e+01f, 0x3eb2b8c3, 3.5e+02f, 0x3fa78d37, x_60);
+    const float interpolateClamped = exe::Math_InterpolateClamped(8e+01f, s32(floatBits(0.8f)), 3e+02f, 2.0f, x_60);
+    const float interpolateClamped2 = exe::Math_InterpolateClamped(5e+01f, 0x3eb2b8c3, 3.5e+02f, s32(floatBits(1.308997f)), x_60);
     const float x = interpolateClamped * 1e+02f;
     auto* planeClass_02 = pilotBot->planeClass_0.get();
     Vec3 place{};
@@ -148,7 +148,7 @@ void BotStateDepthChargeAim_Tick(BotApproachDepthCharge* self, float x1) {
     auto* pilotCommand_18 = pilotBot->planeClass_0->pilotCommand_18.get();
     pilotCommand_18->field_2C0 = addWrappedAngle;
     pilotCommand_18->field_2CC = 2;
-    const float interpolateClamped3 = exe::Math_InterpolateClamped(2.5e+02f, 0x3e4ccccd, 5e+02f, 0x3f99999a, x_60);
+    const float interpolateClamped3 = exe::Math_InterpolateClamped(2.5e+02f, s32(floatBits(0.2f)), 5e+02f, s32(floatBits(1.2f)), x_60);
     pilotBot->planeClass_0->pilotCommand_18->field_2C8 = interpolateClamped3;
     auto* planeClass_03 = pilotBot->planeClass_0.get();
     auto* entityPose_4 = planeClass_03->entityPose_4.get();
@@ -157,13 +157,13 @@ void BotStateDepthChargeAim_Tick(BotApproachDepthCharge* self, float x1) {
     auto* planeClass_04 = pilotBot->planeClass_0.get();
     if (1.0f > x9) x9 = 1.0f;
     const float x10 = (entityPose_4->field_100 - (planeClass_04->field_3C + planeClass_04->field_34 - 3e+01f)) / x9;
-    const float interpolateClamped4 = exe::Math_InterpolateClamped(0x3c23d70a, 0x3f4ccccd, 0x3eb33333, 0x3fe66666, x10);
+    const float interpolateClamped4 = exe::Math_InterpolateClamped(s32(floatBits(0.01f)), s32(floatBits(0.8f)), s32(floatBits(0.35f)), s32(floatBits(1.8f)), x10);
     exe::PilotBot_CommandCruiseAltitude(pilotBot, planeClass_04->field_3C + planeClass_04->field_34, planeClass_04->field_40, planeClass_04->field_48, interpolateClamped4);
     auto* planeClass_05 = pilotBot->planeClass_0.get();
     auto* planeClass_8 = planeClass_05->planeClass_8.get();
     const float interpolateClamped5 = exe::Math_InterpolateClamped(1e+02f, planeClass_05->field_30, 4.5e+02f, planeClass_8->travelSpeed, x_60);
-    const float interpolateClamped6 = exe::Math_InterpolateClamped(0x3e19999a, 0, 0x3f333333, 2.0f, x10);
-    const float interpolateClamped7 = exe::Math_InterpolateClamped(4.5e+02f, 0x3f99999a, 1e+03f, 0, x_60);
+    const float interpolateClamped6 = exe::Math_InterpolateClamped(s32(floatBits(0.15f)), 0, s32(floatBits(0.7f)), 2.0f, x10);
+    const float interpolateClamped7 = exe::Math_InterpolateClamped(4.5e+02f, s32(floatBits(1.2f)), 1e+03f, 0, x_60);
     auto* entityPose_42 = planeClass_05->entityPose_4.get();
     const float x11 = interpolateClamped7 * interpolateClamped6;
     if (entityPose_42->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_42, planeClass_8);
@@ -193,7 +193,7 @@ void BotStateDepthChargeAim_Tick(BotApproachDepthCharge* self, float x1) {
             exe::Unit_RequestOrdnanceRelease(pilotBot->planeClass_0->entityPose_4);
             auto* planeClass_09 = pilotBot->planeClass_0.get();
             --planeClass_09->field_2C;
-            self->attackRange44 = exe::Random_UniformFloatRange(1, 0x3f666666, 0x3f8ccccd) * 0.4f;
+            self->attackRange44 = exe::Random_UniformFloatRange(1, s32(floatBits(0.9f)), s32(floatBits(1.1f))) * 0.4f;
         }
     }
 }
@@ -368,18 +368,18 @@ void enter_9A4680(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskDepthCharge_D
 void enter_9A4CE0(Cpu& c) { enterPrivate(c, 1, [&] { return function_9A4CE0(incoming<BotApproachDepthCharge*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9A3C60, "auto_ai", "BotStateDepthChargeGoAway_Enter", GAME_MEMBER(BotStateDepthChargeGoAway_Enter)},
-    {0x9A3CF0, "auto_ai", "BotStateDepthChargeGoAway_Heading", GAME_MEMBER(BotStateDepthChargeGoAway_Heading)},
-    {0x9A3E70, "auto_ai", "BotStateDepthChargeGoAway_Tick", GAME_MEMBER(BotStateDepthChargeGoAway_Tick)},
-    {0x9A3FA0, "auto_ai", "BotApproachDepthCharge_InReleaseWindow", GAME_MEMBER(BotApproachDepthCharge_InReleaseWindow)},
-    {0x9A3FE0, "auto_ai", "BotStateDepthChargeAim_Enter", GAME_MEMBER(BotStateDepthChargeAim_Enter)},
-    {0x9A4010, "auto_ai", "BotStateDepthChargeAim_Tick", GAME_MEMBER(BotStateDepthChargeAim_Tick)},
-    {0x9A4680, "auto_ai", "BotTaskDepthCharge_DestructApproachBlock", enter_9A4680},
-    {0x9A4890, "auto_ai", "BotStateDepthChargeDone_Enter", GAME_MEMBER(BotStateDepthChargeDone_Enter)},
-    {0x9A48D0, "auto_ai", "BotStateDepthChargeDone_Exit", GAME_MEMBER(BotStateDepthChargeDone_Exit)},
-    {0x9A4CE0, "auto_ai", "function_9A4CE0", enter_9A4CE0},
-    {0x9A4DC0, "auto_ai", "BotApproachDepthCharge_ConstructWithStates", GAME_MEMBER(BotApproachDepthCharge_ConstructWithStates)},
-    {0x9A5000, "auto_ai", "BotTaskDepthCharge_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskDepthCharge_ConstructApproachBlockFromStream)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeGoAway_Enter), "auto_ai", "BotStateDepthChargeGoAway_Enter", GAME_MEMBER(BotStateDepthChargeGoAway_Enter)},
+    {EXE_ROW(fn::other::BSP_BotStateDepthChargeGoAway_Heading), "auto_ai", "BotStateDepthChargeGoAway_Heading", GAME_MEMBER(BotStateDepthChargeGoAway_Heading)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeGoAway_Tick), "auto_ai", "BotStateDepthChargeGoAway_Tick", GAME_MEMBER(BotStateDepthChargeGoAway_Tick)},
+    {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_InReleaseWindow), "auto_ai", "BotApproachDepthCharge_InReleaseWindow", GAME_MEMBER(BotApproachDepthCharge_InReleaseWindow)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeAim_Enter), "auto_ai", "BotStateDepthChargeAim_Enter", GAME_MEMBER(BotStateDepthChargeAim_Enter)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeAim_Tick), "auto_ai", "BotStateDepthChargeAim_Tick", GAME_MEMBER(BotStateDepthChargeAim_Tick)},
+    {s32(game::exe::fn::ai::BSP_BotTaskDepthCharge_DestructApproachBlock), "auto_ai", "BotTaskDepthCharge_DestructApproachBlock", enter_9A4680},
+    {EXE_ROW(fn::ai::BotStateDepthChargeDone_Enter), "auto_ai", "BotStateDepthChargeDone_Enter", GAME_MEMBER(BotStateDepthChargeDone_Enter)},
+    {EXE_ROW(fn::ai::BotStateDepthChargeDone_Exit), "auto_ai", "BotStateDepthChargeDone_Exit", GAME_MEMBER(BotStateDepthChargeDone_Exit)},
+    {s32(game::exe::fn::AI::fn_9A4CE0), "auto_ai", "function_9A4CE0", enter_9A4CE0},
+    {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_ConstructWithStates), "auto_ai", "BotApproachDepthCharge_ConstructWithStates", GAME_MEMBER(BotApproachDepthCharge_ConstructWithStates)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDepthCharge_ConstructApproachBlockFro), "auto_ai", "BotTaskDepthCharge_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskDepthCharge_ConstructApproachBlockFromStream)},
 };
 extern "C" const x32::Fn k3a_009A4DC0 = GAME_MEMBER(BotApproachDepthCharge_ConstructWithStates); extern "C" void k3_009A4DC0(x32::Cpu& c) { k3a_009A4DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A3FA0 = GAME_MEMBER(BotApproachDepthCharge_InReleaseWindow); extern "C" void k3_009A3FA0(x32::Cpu& c) { k3a_009A3FA0(c); }   // K3 direct target

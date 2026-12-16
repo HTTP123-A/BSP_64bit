@@ -12,7 +12,7 @@ s32 FadingForceEventDefinition_Create(EffectSlopeRumble* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x8690F0, "auto_script", "FadingForceEventDefinition_Create", GAME_MEMBER(FadingForceEventDefinition_Create)},
+    {EXE_ROW(fn::script::FadingForceEventDefinition_Create), "auto_script", "FadingForceEventDefinition_Create", GAME_MEMBER(FadingForceEventDefinition_Create)},
 };
 const bool installed = install(rows);
 }  // namespace

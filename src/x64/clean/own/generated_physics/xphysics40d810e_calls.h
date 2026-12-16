@@ -5,23 +5,23 @@
 #include "xphysics40d810e_types.h"
 
 namespace game::xphysics40d810e {
-constexpr u32 kFunction_ConvexHullArrays2_Construct = 0x6F9C80;
-constexpr u32 kFunction_ConvexHullArrays2_Destruct = 0x6F9CA0;
-constexpr u32 kFunction_ConvexHullArrays_Construct = 0x6F9C20;
-constexpr u32 kFunction_ConvexHullArrays_Destruct = 0x6F9C40;
-constexpr u32 kTable_ConvexObject = 0xCFB6A4;   // table of functions
-constexpr u32 kTable_bad_alloc_std = 0xD6923C;   // table of functions
+constexpr u32 kFunction_ConvexHullArrays2_Construct = game::exe::fn::ships::BSP_ConvexHullArrays2_Construct;
+constexpr u32 kFunction_ConvexHullArrays2_Destruct = game::exe::fn::ships::BSP_ConvexHullArrays2_Destruct;
+constexpr u32 kFunction_ConvexHullArrays_Construct = game::exe::fn::ships::BSP_ConvexHullArrays_Construct;
+constexpr u32 kFunction_ConvexHullArrays_Destruct = game::exe::fn::ships::BSP_ConvexHullArrays_Destruct;
+constexpr u32 kTable_ConvexObject = game::exe::vtable::Solid;   // table of functions
+constexpr u32 kTable_bad_alloc_std = game::exe::var::rdata::rdata_D6923C;   // table of functions
 namespace exe {
-inline s32 ResourceItem_DestroyReferenceBase(Word self) { return call<s32>(0xB86890, self); }
-inline s32 ResourceItem_ConstructReferenceBase(Word self) { return call<s32>(0xB868B0, self); }
-inline StructuredNodeHandle* StructuredNodeHandle_ReadFloat(Word self, Word a1) { return callVia<StructuredNodeHandle*>(k3_00BE9A60, 0xBE9A60, self, {a1}); }
-inline s32 StructuredNode_ReadU32ToOutParam(Word self, Word a1) { return call<s32>(0xBE9A80, self, {a1}); }
-inline s32* operator_new(Word a1) { return call<s32*>(0xBF55BE, 0, {a1}); }
-inline s32 exception(Word self, Word a1) { return call<s32>(0xBF63A6, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xBF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline s32 function_C32D50(Word self) { return call<s32>(0xC32D50, self); }
-inline s32 DYN_ConvexHull_Destroy(Word self) { return callVia<s32>(k3_00C37450, 0xC37450, self); }
-inline s32 ConvexObject_ReadU16Array(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x6F9AC0, self, edx_, {a1}); }
+inline s32 ResourceItem_DestroyReferenceBase(Word self) { return callVia<s32>(k3_00B86890, game::exe::fn::physics::endResource, self); }
+inline s32 ResourceItem_ConstructReferenceBase(Word self) { return call<s32>(game::exe::fn::physics::startResource, self); }
+inline StructuredNodeHandle* StructuredNodeHandle_ReadFloat(Word self, Word a1) { return callVia<StructuredNodeHandle*>(k3_00BE9A60, game::exe::fn::physics::readFloat, self, {a1}); }
+inline s32 StructuredNode_ReadU32ToOutParam(Word self, Word a1) { return call<s32>(game::exe::fn::physics::readNumber, self, {a1}); }
+inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception_00bf63a6, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
+inline s32 function_C32D50(Word self) { return call<s32>(game::exe::fn::other::fn_C32D50, self); }
+inline s32 DYN_ConvexHull_Destroy(Word self) { return callVia<s32>(k3_00C37450, game::exe::fn::physics::endHull, self); }
+inline s32 ConvexObject_ReadU16Array(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::BSP_ConvexObject_ReadU16Array, self, edx_, {a1}); }
 }
 }

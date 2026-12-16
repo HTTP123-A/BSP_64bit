@@ -4,9 +4,9 @@
 #include "xrendercd7cc0_lc3_types.h"
 
 namespace game::xrendercd7cc0_lc3 {
-constexpr u32 kFunction_ShaderStateListPool_StaticShutdown = 0xCE0D50;
+constexpr u32 kFunction_ShaderStateListPool_StaticShutdown = game::exe::fn::render::BSP_ShaderStateListPool_StaticShutdown;
 namespace exe {
-inline s32 ShaderStateListPool_Construct(Word self) { return call<s32>(0xB623D0, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 ShaderStateListPool_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderStateListPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

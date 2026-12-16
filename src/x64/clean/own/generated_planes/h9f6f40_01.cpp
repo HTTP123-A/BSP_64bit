@@ -11,7 +11,7 @@ void FormatString4(u32 to, u32 format) {
 }
 
 x32::Rep rows[] = {
-    {0x9F6F40, "auto_planes", "FormatString4", GAME_CDECL(FormatString4)},
+    {EXE_ROW(fn::other::BSP_FormatString4), "auto_planes", "FormatString4", GAME_CDECL(FormatString4)},
 };
 extern "C" const x32::Fn k3a_009F6F40 = GAME_CDECL(FormatString4); extern "C" void k3_009F6F40(x32::Cpu& c) { k3a_009F6F40(c); }   // K3 direct target
 const bool installed = install(rows);

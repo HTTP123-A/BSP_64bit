@@ -302,7 +302,7 @@ void MaterialEffect_BuildSecondaryPass(MaterialEffect* self) {
     u32 value = 0u;
     for (;;) {
         if (value == 0u && at<s32>(&self->field_C8, 0) != 0) {
-            auto* allocateSlot = exe::MaterialPassPool_AllocateSlot(0x108FBF8u);
+            auto* allocateSlot = exe::MaterialPassPool_AllocateSlot(game::exe::var::render::passes);
             MaterialPass* construct{};
             if (!allocateSlot) {
                 construct = nullptr;
@@ -341,7 +341,7 @@ void MaterialEffect_Reload(MaterialEffect* self) {
     if (g_108D6F1 != 0) {
         auto* name = exe::Effect_GetName(self);
         auto* characters = name->characters.get();
-        if (!characters) characters = pointer<char>(0x108FD34);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_108FD34);
         exe::function_4254B0(characters, kText_reloading_shader_s, characters);
         exe::MaterialEffect_ReleaseOwnedMembers(self);
         exe::MaterialEffectBase_ReleaseOwners(self);
@@ -357,16 +357,16 @@ void MaterialEffect_Reload(MaterialEffect* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB2FFE0, "auto_effects", "MaterialEffectRecords_Reserve", GAME_MEMBER(MaterialEffectRecords_Reserve)},
-    {0xB407A0, "auto_effects", "MaterialEffect_Construct", GAME_MEMBER(MaterialEffect_Construct)},
-    {0xB41B10, "auto_effects", "MaterialEffect_ReleaseOwnedMembers", GAME_MEMBER(MaterialEffect_ReleaseOwnedMembers)},
-    {0xB41F80, "auto_effects", "MaterialEffect_Destroy", GAME_MEMBER(MaterialEffect_Destroy)},
-    {0xB44D60, "auto_effects", "MaterialEffect_BindParameterRegisters", GAME_MEMBER(MaterialEffect_BindParameterRegisters)},
-    {0xB451D0, "auto_effects", "MaterialEffect_AttachInstanceGenerator", GAME_MEMBER(MaterialEffect_AttachInstanceGenerator)},
-    {0xB45330, "auto_effects", "MaterialEffect_ApplyInstanceGeneratorModesToSections", GAME_MEMBER(MaterialEffect_ApplyInstanceGeneratorModesToSections)},
-    {0xB45E00, "auto_effects", "MaterialEffect_BuildSecondaryPass", GAME_MEMBER(MaterialEffect_BuildSecondaryPass)},
-    {0xB46950, "auto_effects", "MaterialEffect_LoadShaderVariants", GAME_MEMBER(MaterialEffect_LoadShaderVariants)},
-    {0xB469A0, "auto_effects", "MaterialEffect_Reload", GAME_MEMBER(MaterialEffect_Reload)},
+    {EXE_ROW(fn::effects::MaterialEffectRecords_Reserve), "auto_effects", "MaterialEffectRecords_Reserve", GAME_MEMBER(MaterialEffectRecords_Reserve)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_Construct), "auto_effects", "MaterialEffect_Construct", GAME_MEMBER(MaterialEffect_Construct)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_ReleaseOwnedMembers), "auto_effects", "MaterialEffect_ReleaseOwnedMembers", GAME_MEMBER(MaterialEffect_ReleaseOwnedMembers)},
+    {EXE_ROW(fn::effects::MaterialEffect_Destroy), "auto_effects", "MaterialEffect_Destroy", GAME_MEMBER(MaterialEffect_Destroy)},
+    {EXE_ROW(fn::effects::MaterialEffect_BindParameterRegisters), "auto_effects", "MaterialEffect_BindParameterRegisters", GAME_MEMBER(MaterialEffect_BindParameterRegisters)},
+    {EXE_ROW(fn::scene::attachGenerator), "auto_effects", "MaterialEffect_AttachInstanceGenerator", GAME_MEMBER(MaterialEffect_AttachInstanceGenerator)},
+    {EXE_ROW(fn::effects::MaterialEffect_ApplyInstanceGeneratorModesToSect), "auto_effects", "MaterialEffect_ApplyInstanceGeneratorModesToSections", GAME_MEMBER(MaterialEffect_ApplyInstanceGeneratorModesToSections)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_BuildSecondaryPass), "auto_effects", "MaterialEffect_BuildSecondaryPass", GAME_MEMBER(MaterialEffect_BuildSecondaryPass)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_LoadShaderVariants), "auto_effects", "MaterialEffect_LoadShaderVariants", GAME_MEMBER(MaterialEffect_LoadShaderVariants)},
+    {EXE_ROW(fn::effects::MaterialEffect_Reload), "auto_effects", "MaterialEffect_Reload", GAME_MEMBER(MaterialEffect_Reload)},
 };
 extern "C" const x32::Fn k3a_00B407A0 = GAME_MEMBER(MaterialEffect_Construct); extern "C" void k3_00B407A0(x32::Cpu& c) { k3a_00B407A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B41B10 = GAME_MEMBER(MaterialEffect_ReleaseOwnedMembers); extern "C" void k3_00B41B10(x32::Cpu& c) { k3a_00B41B10(c); }   // K3 direct target

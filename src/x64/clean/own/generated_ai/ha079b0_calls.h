@@ -5,7 +5,7 @@
 namespace game::ha079b0 {
 
 namespace exe {
-inline Object_4* function_A00370(Word self, Word a1) { return callVia<Object_4*>(k3_00A00370, 0xA00370, self, {a1}); }
-inline Object_5* function_A063A0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_5*>(k3_00A063A0, 0xA063A0, self, {a1, a2, a3, a4}); }
+inline Object_4* function_A00370(Word self, Word a1) { return callVia<Object_4*>(k3_00A00370, game::exe::fn::AI::fn_A00370, self, {a1}); }
+inline Object_5* function_A063A0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_5*>(k3_00A063A0, game::exe::fn::AI::fn_A063A0, self, {a1, a2, a3, a4}); }
 }
 }

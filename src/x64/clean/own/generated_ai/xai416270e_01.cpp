@@ -520,18 +520,18 @@ Math* AvoidZoneGroup_OffsetPointSequential(AvoidZoneGroup* self, Math* math, Obj
 }
 
 x32::Rep rows[] = {
-    {0x416270, "auto_ai", "AvoidZoneOutline_WalkToCircle", GAME_STDCALL(AvoidZoneOutline_WalkToCircle)},
-    {0x4167C0, "auto_ai", "AvoidZone_ClearOwnedCornerRecords", GAME_MEMBER(AvoidZone_ClearOwnedCornerRecords)},
-    {0x416CD0, "auto_ai", "AvoidZone_SegmentKeepsOut", GAME_MEMBER(AvoidZone_SegmentKeepsOut)},
-    {0x416DD0, "auto_ai", "AvoidZone_SegmentHit", GAME_MEMBER(AvoidZone_SegmentHit)},
-    {0x417580, "auto_ai", "AvoidZone_PushPointOutside", GAME_MEMBER(AvoidZone_PushPointOutside)},
-    {0x417610, "auto_ai", "AvoidZone_CornerRecordAtSignedIndex", GAME_MEMBER(AvoidZone_CornerRecordAtSignedIndex)},
-    {0x417630, "auto_ai", "AvoidZone_SelectSegmentRunsInBox", GAME_MEMBER(AvoidZone_SelectSegmentRunsInBox)},
-    {0x4178F0, "auto_ai", "AvoidZoneGroup_ZoneContainingPoint", GAME_MEMBER(AvoidZoneGroup_ZoneContainingPoint)},
-    {0x417940, "auto_ai", "AvoidZoneGroup_SegmentKeepsOut", GAME_MEMBER(AvoidZoneGroup_SegmentKeepsOut)},
-    {0x4179D0, "auto_ai", "AvoidZoneGroup_SegmentHit", GAME_MEMBER(AvoidZoneGroup_SegmentHit)},
-    {0x417A40, "auto_ai", "AvoidZoneGroup_SelectSegmentRunsInBox", GAME_MEMBER(AvoidZoneGroup_SelectSegmentRunsInBox)},
-    {0x417B10, "auto_ai", "AvoidZoneGroup_OffsetPointSequential", GAME_MEMBER(AvoidZoneGroup_OffsetPointSequential)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneOutline_WalkToCircle), "auto_ai", "AvoidZoneOutline_WalkToCircle", GAME_STDCALL(AvoidZoneOutline_WalkToCircle)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_ClearOwnedCornerRecords), "auto_ai", "AvoidZone_ClearOwnedCornerRecords", GAME_MEMBER(AvoidZone_ClearOwnedCornerRecords)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_SegmentKeepsOut), "auto_ai", "AvoidZone_SegmentKeepsOut", GAME_MEMBER(AvoidZone_SegmentKeepsOut)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_SegmentHit), "auto_ai", "AvoidZone_SegmentHit", GAME_MEMBER(AvoidZone_SegmentHit)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_PushPointOutside), "auto_ai", "AvoidZone_PushPointOutside", GAME_MEMBER(AvoidZone_PushPointOutside)},
+    {EXE_ROW(fn::avoidZone::cornerRecordAtSignedIndex), "auto_ai", "AvoidZone_CornerRecordAtSignedIndex", GAME_MEMBER(AvoidZone_CornerRecordAtSignedIndex)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_SelectSegmentRunsInBox), "auto_ai", "AvoidZone_SelectSegmentRunsInBox", GAME_MEMBER(AvoidZone_SelectSegmentRunsInBox)},
+    {EXE_ROW(fn::avoidZoneGroup::zoneContainingPoint), "auto_ai", "AvoidZoneGroup_ZoneContainingPoint", GAME_MEMBER(AvoidZoneGroup_ZoneContainingPoint)},
+    {EXE_ROW(fn::zones::lineIsFree), "auto_ai", "AvoidZoneGroup_SegmentKeepsOut", GAME_MEMBER(AvoidZoneGroup_SegmentKeepsOut)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneGroup_SegmentHit), "auto_ai", "AvoidZoneGroup_SegmentHit", GAME_MEMBER(AvoidZoneGroup_SegmentHit)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneGroup_SelectSegmentRunsInBox), "auto_ai", "AvoidZoneGroup_SelectSegmentRunsInBox", GAME_MEMBER(AvoidZoneGroup_SelectSegmentRunsInBox)},
+    {EXE_ROW(fn::avoidZoneGroup::offsetPointSequential), "auto_ai", "AvoidZoneGroup_OffsetPointSequential", GAME_MEMBER(AvoidZoneGroup_OffsetPointSequential)},
 };
 extern "C" const x32::Fn k3a_00416270 = GAME_STDCALL(AvoidZoneOutline_WalkToCircle); extern "C" void k3_00416270(x32::Cpu& c) { k3a_00416270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004167C0 = GAME_MEMBER(AvoidZone_ClearOwnedCornerRecords); extern "C" void k3_004167C0(x32::Cpu& c) { k3a_004167C0(c); }   // K3 direct target

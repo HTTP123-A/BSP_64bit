@@ -1,6 +1,7 @@
 // xai479bc0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai479bc0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai479bc0 {
 namespace {
@@ -71,7 +72,7 @@ void STL_CheckedWordVector_InsertFill(Object_12* self, u32, s32 arg2, u32 arg3, 
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 1) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 1 : 0;
-    if (u32(0x7fffffff - value2) < arg3) exe::function_589620();
+    if (u32(s32(maxItems(2)) - value2) < arg3) exe::function_589620();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 1 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -91,7 +92,7 @@ void STL_CheckedWordVector_InsertFill(Object_12* self, u32, s32 arg2, u32 arg3, 
         return;
     }
     const s32 value6 = value >> 1;
-    auto* bad_alloc_std = u32(0x7fffffff - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(2)) - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
     const s32 value7 = value_4 != 0 ? self->field_8 - value_4 >> 1 : 0;
     if (addressOf(bad_alloc_std) < u32(value7 + s32(arg3))) {
         const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 1 : 0;
@@ -400,7 +401,7 @@ void STL_Vector_InsertN(Object_21* self, u32, s32 arg2, u32 arg3, Object_22* obj
         const s32 value4 = (self->field_8 - value_4) / 36;
         value3 = value4;
     }
-    if (u32(0x71c71c7 - value3) < arg3) exe::function_82B7B0();
+    if (u32(s32(maxItems(36)) - value3) < arg3) exe::function_82B7B0();
     s32 value5{};
     if (value_4 == 0) {
         value5 = 0;
@@ -430,7 +431,7 @@ void STL_Vector_InsertN(Object_21* self, u32, s32 arg2, u32 arg3, Object_22* obj
         return;
     }
     const s32 value12 = value >> 1;
-    auto* bad_alloc_std = u32(0x71c71c7 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(36)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
     s32 value13{};
     if (value_4 == 0) {
         value13 = 0;
@@ -625,31 +626,43 @@ void TracerParameterCurve_ResizeRecords(TracerParameterCurve* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x479BC0, "lanec_ai", "function_479BC0", GAME_MEMBER(function_479BC0)},
-    {0x6BEFF0, "lanec_ai", "AirOpsHolder_TakeoffLocalPoint", GAME_MEMBER(AirOpsHolder_TakeoffLocalPoint)},
-    {0x6E7DE0, "lanec_ai", "Bullet_Destruct", GAME_MEMBER(Bullet_Destruct)},
-    {0x724840, "lanec_ai", "STL_FillWords", GAME_CDECL(STL_FillWords)},
-    {0x724860, "lanec_ai", "STL_MoveWordsBackward", GAME_CDECL(STL_MoveWordsBackward)},
-    {0x725230, "lanec_ai", "STL_MoveWords", GAME_STDCALL(STL_MoveWords)},
-    {0x7259B0, "lanec_ai", "STL_FillNWords", GAME_STDCALL(STL_FillNWords)},
-    {0x725D30, "lanec_ai", "STL_CheckedWordVector_InsertFill", GAME_MEMBER(STL_CheckedWordVector_InsertFill)},
-    {0x7290D0, "lanec_ai", "SessionMessage_S_T_GUN_FIRE_Construct", GAME_MEMBER(SessionMessage_S_T_GUN_FIRE_Construct)},
-    {0x81DE10, "lanec_ai", "ship_in_shipyard_hangar", GAME_MEMBER(ship_in_shipyard_hangar)},
-    {0x829880, "lanec_ai", "STL_Fill24", GAME_CDECL(STL_Fill24)},
-    {0x829C30, "lanec_ai", "STL_UninitializedCopy24", GAME_REGISTERS(STL_UninitializedCopy24)},
-    {0x82BD00, "lanec_ai", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x87B750, "lanec_ai", "STL_DamageableCrewTree_Subscript", GAME_MEMBER(STL_DamageableCrewTree_Subscript)},
-    {0x8E9960, "lanec_ai", "STL_PowerupRandomNameMapValue_CopyConstruct", GAME_MEMBER(STL_PowerupRandomNameMapValue_CopyConstruct)},
-    {0x9316F0, "lanec_ai", "function_9316F0", GAME_REGISTERS(function_9316F0)},
-    {0x9CC5B0, "lanec_ai", "BotTaskStrafe_SetState", GAME_MEMBER(BotTaskStrafe_SetState)},
-    {0x9F5830, "lanec_ai", "function_9F5830", GAME_REGISTERS(function_9F5830)},
-    {0x9F5940, "lanec_ai", "function_9F5940", GAME_REGISTERS(function_9F5940)},
-    {0x9F5B00, "lanec_ai", "function_9F5B00", GAME_CDECL(function_9F5B00)},
-    {0x9F7A60, "lanec_ai", "function_9F7A60", GAME_REGISTERS(function_9F7A60)},
-    {0xB41DD0, "lanec_ai", "MaterialSamplerRows_Copy", GAME_MEMBER(MaterialSamplerRows_Copy)},
-    {0xB9A4B0, "lanec_ai", "TaggedLeaf_ReadDword0014", GAME_MEMBER(TaggedLeaf_ReadDword0014)},
-    {0xBAC5E0, "lanec_ai", "TracerParameterCurve_ResizeRecords", GAME_MEMBER(TracerParameterCurve_ResizeRecords)},
+    {EXE_ROW(fn::scene::fn_479BC0), "lanec_ai", "function_479BC0", GAME_MEMBER(function_479BC0)},
+    {EXE_ROW(fn::airOpsHolder::takeoffLocalPoint), "lanec_ai", "AirOpsHolder_TakeoffLocalPoint", GAME_MEMBER(AirOpsHolder_TakeoffLocalPoint)},
+    {EXE_ROW(fn::weapons::BSP_Bullet_Destruct), "lanec_ai", "Bullet_Destruct", GAME_MEMBER(Bullet_Destruct)},
+    {EXE_ROW(fn::other::STL_FillWords_00724840), "lanec_ai", "STL_FillWords", GAME_CDECL(STL_FillWords)},
+    {EXE_ROW(fn::other::STL_MoveWordsBackward_00724860), "lanec_ai", "STL_MoveWordsBackward", GAME_CDECL(STL_MoveWordsBackward)},
+    {EXE_ROW(fn::other::STL_MoveWords_00725230), "lanec_ai", "STL_MoveWords", GAME_STDCALL(STL_MoveWords)},
+    {EXE_ROW(fn::other::STL_FillNWords_007259b0), "lanec_ai", "STL_FillNWords", GAME_STDCALL(STL_FillNWords)},
+    {EXE_ROW(fn::ai::STL_CheckedWordVector_InsertFill), "lanec_ai", "STL_CheckedWordVector_InsertFill", GAME_MEMBER(STL_CheckedWordVector_InsertFill)},
+    {EXE_ROW(fn::message::shotMessage), "lanec_ai", "SessionMessage_S_T_GUN_FIRE_Construct", GAME_MEMBER(SessionMessage_S_T_GUN_FIRE_Construct)},
+    {EXE_ROW(fn::ai::ship_in_shipyard_hangar), "lanec_ai", "ship_in_shipyard_hangar", GAME_MEMBER(ship_in_shipyard_hangar)},
+    {EXE_ROW(fn::other::STL_Fill24_00829880), "lanec_ai", "STL_Fill24", GAME_CDECL(STL_Fill24)},
+    {EXE_ROW(fn::app::STL_UninitializedCopy24_00829C30), "lanec_ai", "STL_UninitializedCopy24", GAME_REGISTERS(STL_UninitializedCopy24)},
+    {EXE_ROW(fn::ai::STL_Vector_InsertN), "lanec_ai", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::script::STL_DamageableCrewTree_Subscript_0087B750), "lanec_ai", "STL_DamageableCrewTree_Subscript", GAME_MEMBER(STL_DamageableCrewTree_Subscript)},
+    {EXE_ROW(fn::ai::STL_PowerupRandomNameMapValue_CopyConstruct), "lanec_ai", "STL_PowerupRandomNameMapValue_CopyConstruct", GAME_MEMBER(STL_PowerupRandomNameMapValue_CopyConstruct)},
+    {EXE_ROW(fn::ships::fn_9316F0), "lanec_ai", "function_9316F0", GAME_REGISTERS(function_9316F0)},
+    {EXE_ROW(fn::ai::BotTaskStrafe_SetState), "lanec_ai", "BotTaskStrafe_SetState", GAME_MEMBER(BotTaskStrafe_SetState)},
+    {EXE_ROW(fn::ai::function_9F5830), "lanec_ai", "function_9F5830", GAME_REGISTERS(function_9F5830)},
+    {EXE_ROW(fn::ai::function_9F5940), "lanec_ai", "function_9F5940", GAME_REGISTERS(function_9F5940)},
+    {EXE_ROW(fn::ai::function_9F5B00), "lanec_ai", "function_9F5B00", GAME_CDECL(function_9F5B00)},
+    {EXE_ROW(fn::ai::function_9F7A60), "lanec_ai", "function_9F7A60", GAME_REGISTERS(function_9F7A60)},
+    {EXE_ROW(fn::render::BSP_MaterialSamplerRows_Copy), "lanec_ai", "MaterialSamplerRows_Copy", GAME_MEMBER(MaterialSamplerRows_Copy)},
+    {EXE_ROW(fn::other::BSP_TaggedLeaf_ReadDword0014_00b9a4b0), "lanec_ai", "TaggedLeaf_ReadDword0014", GAME_MEMBER(TaggedLeaf_ReadDword0014)},
+    {EXE_ROW(fn::effects::BSP_TracerParameterCurve_ResizeRecords), "lanec_ai", "TracerParameterCurve_ResizeRecords", GAME_MEMBER(TracerParameterCurve_ResizeRecords)},
 };
+extern "C" const x32::Fn k3a_00479BC0 = GAME_MEMBER(function_479BC0); extern "C" void k3_00479BC0(x32::Cpu& c) { k3a_00479BC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00724840 = GAME_CDECL(STL_FillWords); extern "C" void k3_00724840(x32::Cpu& c) { k3a_00724840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00724860 = GAME_CDECL(STL_MoveWordsBackward); extern "C" void k3_00724860(x32::Cpu& c) { k3a_00724860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00725230 = GAME_STDCALL(STL_MoveWords); extern "C" void k3_00725230(x32::Cpu& c) { k3a_00725230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007259B0 = GAME_STDCALL(STL_FillNWords); extern "C" void k3_007259B0(x32::Cpu& c) { k3a_007259B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00829880 = GAME_CDECL(STL_Fill24); extern "C" void k3_00829880(x32::Cpu& c) { k3a_00829880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00829C30 = GAME_REGISTERS(STL_UninitializedCopy24); extern "C" void k3_00829C30(x32::Cpu& c) { k3a_00829C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087B750 = GAME_MEMBER(STL_DamageableCrewTree_Subscript); extern "C" void k3_0087B750(x32::Cpu& c) { k3a_0087B750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009316F0 = GAME_REGISTERS(function_9316F0); extern "C" void k3_009316F0(x32::Cpu& c) { k3a_009316F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B41DD0 = GAME_MEMBER(MaterialSamplerRows_Copy); extern "C" void k3_00B41DD0(x32::Cpu& c) { k3a_00B41DD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B9A4B0 = GAME_MEMBER(TaggedLeaf_ReadDword0014); extern "C" void k3_00B9A4B0(x32::Cpu& c) { k3a_00B9A4B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BAC5E0 = GAME_MEMBER(TracerParameterCurve_ResizeRecords); extern "C" void k3_00BAC5E0(x32::Cpu& c) { k3a_00BAC5E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -315,17 +315,17 @@ Vec3* MotionProxyAngularVelocity(BSP* self, Vec3* to) {
 }
 
 x32::Rep rows[] = {
-    {0x8E6E00, "auto_network", "SessionMessage67_ConstructFromClass", GAME_MEMBER(SessionMessage67_ConstructFromClass)},
-    {0x8E6ED0, "auto_network", "SessionMessage67_ConstructFromName", GAME_MEMBER(SessionMessage67_ConstructFromName)},
-    {0x8E6FB0, "auto_network", "SessionMessage68_ConstructFromModifier", GAME_MEMBER(SessionMessage68_ConstructFromModifier)},
-    {0x8EB7E0, "auto_network", "SessionMessage69_Read", GAME_MEMBER(SessionMessage69_Read)},
-    {0x9064F0, "auto_network", "SessionMessage21_Write", GAME_MEMBER(SessionMessage21_Write)},
-    {0x906AF0, "auto_network", "SessionMessage22_Write", GAME_MEMBER(SessionMessage22_Write)},
-    {0x906C20, "auto_network", "SessionMessage22_Read", GAME_MEMBER(SessionMessage22_Read)},
-    {0x90BF50, "auto_network", "MissionProgress_SumMultiScores", GAME_MEMBER(MissionProgress_SumMultiScores)},
-    {0x927850, "auto_network", "UnitHasRoleSlotValue", GAME_MEMBER(UnitHasRoleSlotValue)},
-    {0x9278A0, "auto_network", "UnitSetRole", GAME_MEMBER(UnitSetRole)},
-    {0x92D700, "auto_network", "MotionProxyAngularVelocity", GAME_MEMBER(MotionProxyAngularVelocity)},
+    {EXE_ROW(fn::mission::messagePowerup), "auto_network", "SessionMessage67_ConstructFromClass", GAME_MEMBER(SessionMessage67_ConstructFromClass)},
+    {EXE_ROW(fn::network::BSP_SessionMessage67_ConstructFromName), "auto_network", "SessionMessage67_ConstructFromName", GAME_MEMBER(SessionMessage67_ConstructFromName)},
+    {EXE_ROW(fn::mission::messageModifier), "auto_network", "SessionMessage68_ConstructFromModifier", GAME_MEMBER(SessionMessage68_ConstructFromModifier)},
+    {EXE_ROW(fn::network::SessionMessage69_Read), "auto_network", "SessionMessage69_Read", GAME_MEMBER(SessionMessage69_Read)},
+    {EXE_ROW(fn::network::SessionMessage21_Write), "auto_network", "SessionMessage21_Write", GAME_MEMBER(SessionMessage21_Write)},
+    {EXE_ROW(fn::network::SessionMessage22_Write), "auto_network", "SessionMessage22_Write", GAME_MEMBER(SessionMessage22_Write)},
+    {EXE_ROW(fn::network::SessionMessage22_Read), "auto_network", "SessionMessage22_Read", GAME_MEMBER(SessionMessage22_Read)},
+    {EXE_ROW(fn::script::BSP_MissionProgress_SumMultiScores), "auto_network", "MissionProgress_SumMultiScores", GAME_MEMBER(MissionProgress_SumMultiScores)},
+    {EXE_ROW(fn::other::BSP_UnitHasRoleSlotValue), "auto_network", "UnitHasRoleSlotValue", GAME_MEMBER(UnitHasRoleSlotValue)},
+    {EXE_ROW(fn::other::BSP_UnitSetRole), "auto_network", "UnitSetRole", GAME_MEMBER(UnitSetRole)},
+    {EXE_ROW(fn::other::BSP_MotionProxyAngularVelocity), "auto_network", "MotionProxyAngularVelocity", GAME_MEMBER(MotionProxyAngularVelocity)},
 };
 extern "C" const x32::Fn k3a_008E6ED0 = GAME_MEMBER(SessionMessage67_ConstructFromName); extern "C" void k3_008E6ED0(x32::Cpu& c) { k3a_008E6ED0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0090BF50 = GAME_MEMBER(MissionProgress_SumMultiScores); extern "C" void k3_0090BF50(x32::Cpu& c) { k3a_0090BF50(c); }   // K3 direct target

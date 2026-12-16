@@ -15,7 +15,7 @@ BitIterator* function_496720(BitIterator* result) {
 }
 
 x32::Rep rows[] = {
-    {0x496720, "auto_scene", "function_496720", GAME_CDECL(function_496720)},
+    {EXE_ROW(fn::scene::fn_496720), "auto_scene", "function_496720", GAME_CDECL(function_496720)},
 };
 extern "C" const x32::Fn k3a_00496720 = GAME_CDECL(function_496720); extern "C" void k3_00496720(x32::Cpu& c) { k3a_00496720(c); }   // K3 direct target
 const bool installed = install(rows);

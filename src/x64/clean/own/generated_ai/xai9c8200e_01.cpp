@@ -210,7 +210,7 @@ void BotApproachZone_RefreshTarget(BotApproachZone* self, World* world) {
 
 // 9C91B0
 BotApproachZone* BotApproachZone_Construct(BotApproachZone* self, s32 arg1) {
-    exe::BotApproach_ConstructSpeedReference(self, arg1, 0x461c3c00);
+    exe::BotApproach_ConstructSpeedReference(self, arg1, s32(floatBits(9999.0f)));
     self->field_0 = kTable_Vt00D20E84;
     auto* singleton = exe::GameTuning_GetSingleton(0);
     const float uniformFloatRange = exe::Random_UniformFloatRange(1, -5e+01f, 1e+02f);
@@ -259,7 +259,7 @@ void BotStateRetreatMoveTo_Tick(BotApproachRetreat* self, float x1) {
     const float x_8 = vector2f2.field_8;
     vector2f2.field_1C = exe::Math_InterpolateClamped(x_8, 1.0f, x_8 + soundWindPitchMaxSpdRatio, 0, vector2f2.field_0);
     if (!(g_F8A5DC & 1)) {
-        global<u32>(0xF8A5DC) |= 1;
+        global<u32>(game::exe::var::data::data_F8A5DC) |= 1;
         g_F8A5BC = 0.0f;
         g_F8A5C0 = -1.0f;
         g_F8A5C4 = 0.0f;
@@ -350,18 +350,18 @@ void enter_9C8D40(Cpu& c) { enterPrivate(c, 0, [&] { return BotApproachZone_Refr
 void enter_9C8F40(Cpu& c) { enterPrivate(c, 0, [&] { return BotApproachZone_RefreshTarget(incoming<BotApproachZone*>(c.ecx), incoming<World*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x9C8200, "auto_ai", "BotTask_AccumulateManualReleaseRequest", GAME_MEMBER(BotTask_AccumulateManualReleaseRequest)},
-    {0x9C8260, "auto_ai", "BotTaskDiveBomb_MemberPlacementValue", GAME_MEMBER(BotTaskDiveBomb_MemberPlacementValue)},
-    {0x9C8310, "auto_ai", "BotTaskDiveBomb_ChooseEntryState", GAME_MEMBER(BotTaskDiveBomb_ChooseEntryState)},
-    {0x9C8B60, "auto_ai", "BotTaskDiveBomb_DestructBody", GAME_MEMBER(BotTaskDiveBomb_DestructBody)},
-    {0x9C8BC0, "auto_ai", "BotTaskDiveBomb_Describe", GAME_MEMBER(BotTaskDiveBomb_Describe)},
-    {0x9C8CE0, "auto_ai", "Vt00D20E84_Destruct", GAME_MEMBER(Vt00D20E84_Destruct)},
-    {0x9C8D00, "auto_ai", "function_9C8D00", GAME_MEMBER(function_9C8D00)},
-    {0x9C8D40, "auto_ai", "BotApproachZone_RefreshZone", enter_9C8D40},
-    {0x9C8F40, "auto_ai", "BotApproachZone_RefreshTarget", enter_9C8F40},
-    {0x9C91B0, "auto_ai", "BotApproachZone_Construct", GAME_MEMBER(BotApproachZone_Construct)},
-    {0x9C92F0, "auto_ai", "BotStateRetreatMoveTo_Enter", GAME_MEMBER(BotStateRetreatMoveTo_Enter)},
-    {0x9C9310, "auto_ai", "BotStateRetreatMoveTo_Tick", GAME_MEMBER(BotStateRetreatMoveTo_Tick)},
+    {EXE_ROW(fn::ai::BotTask_AccumulateManualReleaseRequest), "auto_ai", "BotTask_AccumulateManualReleaseRequest", GAME_MEMBER(BotTask_AccumulateManualReleaseRequest)},
+    {EXE_ROW(fn::ai::BotTaskDiveBomb_MemberPlacementValue), "auto_ai", "BotTaskDiveBomb_MemberPlacementValue", GAME_MEMBER(BotTaskDiveBomb_MemberPlacementValue)},
+    {EXE_ROW(fn::ai::BotTaskDiveBomb_ChooseEntryState), "auto_ai", "BotTaskDiveBomb_ChooseEntryState", GAME_MEMBER(BotTaskDiveBomb_ChooseEntryState)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskDiveBomb_DestructBody), "auto_ai", "BotTaskDiveBomb_DestructBody", GAME_MEMBER(BotTaskDiveBomb_DestructBody)},
+    {EXE_ROW(fn::ai::BotTaskDiveBomb_Describe), "auto_ai", "BotTaskDiveBomb_Describe", GAME_MEMBER(BotTaskDiveBomb_Describe)},
+    {EXE_ROW(fn::ai::Vt00D20E84_Destruct), "auto_ai", "Vt00D20E84_Destruct", GAME_MEMBER(Vt00D20E84_Destruct)},
+    {EXE_ROW(fn::ai::function_9C8D00), "auto_ai", "function_9C8D00", GAME_MEMBER(function_9C8D00)},
+    {s32(game::exe::fn::other::BSP_BotApproachZone_RefreshZone), "auto_ai", "BotApproachZone_RefreshZone", enter_9C8D40},
+    {s32(game::exe::fn::ai::BSP_BotApproachZone_RefreshTarget), "auto_ai", "BotApproachZone_RefreshTarget", enter_9C8F40},
+    {EXE_ROW(fn::other::BSP_BotApproachZone_Construct), "auto_ai", "BotApproachZone_Construct", GAME_MEMBER(BotApproachZone_Construct)},
+    {EXE_ROW(fn::ai::BotStateRetreatMoveTo_Enter), "auto_ai", "BotStateRetreatMoveTo_Enter", GAME_MEMBER(BotStateRetreatMoveTo_Enter)},
+    {EXE_ROW(fn::ai::BotStateRetreatMoveTo_Tick), "auto_ai", "BotStateRetreatMoveTo_Tick", GAME_MEMBER(BotStateRetreatMoveTo_Tick)},
 };
 extern "C" const x32::Fn k3a_009C8B60 = GAME_MEMBER(BotTaskDiveBomb_DestructBody); extern "C" void k3_009C8B60(x32::Cpu& c) { k3a_009C8B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009C91B0 = GAME_MEMBER(BotApproachZone_Construct); extern "C" void k3_009C91B0(x32::Cpu& c) { k3a_009C91B0(c); }   // K3 direct target

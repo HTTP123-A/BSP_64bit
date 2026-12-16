@@ -5,33 +5,33 @@
 #include "xnetwork6d4420e_types.h"
 
 namespace game::xnetwork6d4420e {
-constexpr u32 kTable_SessionMessage = 0xCF8EBC;   // table of functions
-constexpr u32 kTable_SessionMessage_ = 0xCF8EB8;   // table of functions
-constexpr u32 kTable_SessionMessage__ = 0xCF9324;   // table of functions
-inline Ref<Object_10>& g_E19978 = global<Ref<Object_10>>(0xE19978);
-inline s32& g_E1997C = global<s32>(0xE1997C);
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_CF8EBC;   // table of functions
+constexpr u32 kTable_SessionMessage_ = game::exe::var::rdata::rdata_CF8EB8;   // table of functions
+constexpr u32 kTable_SessionMessage__ = game::exe::var::rdata::rdata_CF9324;   // table of functions
+inline Ref<Object_10>& g_E19978 = global<Ref<Object_10>>(game::exe::var::data::data_E19978);
+inline s32& g_E1997C = global<s32>(game::exe::var::data::data_E1997C);
 namespace exe {
-inline Object_3* operator_new(Word a1) { return call<Object_3*>(0xBF55BE, 0, {a1}); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, 0x428D10, self, {a1, a2}); }
-inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, 0x428D70, self, {a1}); }
-inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return call<s32>(0x428E30, self, {a1, a2}); }
-inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return call<s32>(0x429070, self, {a1, a2}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(0x4290B0, self, {a1}); }
-inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return call<s32>(0x429120, self, {a1, a2}); }
-inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4293F0, self, {a1, a2, a3, a4, a5}); }
-inline s32 BitCursor_ReadNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_004294F0, 0x4294F0, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 BitCursor_WriteNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4295C0, self, {a1, a2, a3, a4, a5}); }
-inline s32 BitCursor_WriteNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00429790, 0x429790, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 AirOpsStockSnapshot_Capture(Word self, Word a1) { return callVia<s32>(k3_006CC800, 0x6CC800, self, {a1}); }
-inline s32 AirOpsStockSnapshot_Write(Word self, Word a1) { return callVia<s32>(k3_006D44F0, 0x6D44F0, self, {a1}); }
-inline s32 AirOpsStockSnapshot_Read(Word self, Word a1) { return call<s32>(0x6D4EB0, self, {a1}); }
-inline s32 function_6D7C10(Word self) { return call<s32>(0x6D7C10, self); }
-inline s32 MarkerClassRegistry_FullRootKeyDestruction(Word self, Word a1) { return call<s32>(0x6DA6B0, self, {a1}); }
-inline s32 NetEntityCreateMessage_Write(Word self, Word a1) { return call<s32>(0x765000, self, {a1}); }
-inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, 0x7668E0, self); }
-inline s32 NetEntityCreateMessage_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x766FC0, self, {a1, a2, a3, a4}); }
-inline s32 NetEntityCreateMessage_Read(Word self, Word a1) { return call<s32>(0x767E30, self, {a1}); }
+inline Object_3* operator_new(Word a1) { return call<Object_3*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, self, {a1, a2}); }
+inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, game::exe::fn::other::BSP_BitCursor_ReadBoolean, self, {a1}); }
+inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428E30, game::exe::fn::reader::bits, self, {a1, a2}); }
+inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429070, game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429120, game::exe::fn::other::BSP_BitCursor_WriteWordBits, self, {a1, a2}); }
+inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004293F0, game::exe::fn::reader::float32, self, {a1, a2, a3, a4, a5}); }
+inline s32 BitCursor_ReadNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_004294F0, game::exe::fn::other::BSP_BitCursor_ReadNumericFloatArray, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 BitCursor_WriteNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004295C0, game::exe::fn::other::BSP_BitCursor_WriteNumericFloat, self, {a1, a2, a3, a4, a5}); }
+inline s32 BitCursor_WriteNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00429790, game::exe::fn::other::BSP_BitCursor_WriteNumericFloatArray, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 AirOpsStockSnapshot_Capture(Word self, Word a1) { return callVia<s32>(k3_006CC800, game::exe::fn::other::BSP_AirOpsStockSnapshot_Capture, self, {a1}); }
+inline s32 AirOpsStockSnapshot_Write(Word self, Word a1) { return callVia<s32>(k3_006D44F0, game::exe::fn::other::BSP_AirOpsStockSnapshot_Write, self, {a1}); }
+inline s32 AirOpsStockSnapshot_Read(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_AirOpsStockSnapshot_Read, self, {a1}); }
+inline s32 function_6D7C10(Word self) { return callVia<s32>(k3_006D7C10, game::exe::fn::other::fn_6D7C10, self); }
+inline s32 MarkerClassRegistry_FullRootKeyDestruction(Word self, Word a1) { return callVia<s32>(k3_006DA6B0, game::exe::fn::other::MarkerClassRegistry_FullRootKeyDestruction, self, {a1}); }
+inline s32 NetEntityCreateMessage_Write(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NetEntityCreateMessage_Write, self, {a1}); }
+inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, game::exe::fn::other::BSP_NetEntityCreateMessage_Destruct, self); }
+inline s32 NetEntityCreateMessage_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::BSP_NetEntityCreateMessage_Construct, self, {a1, a2, a3, a4}); }
+inline s32 NetEntityCreateMessage_Read(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NetEntityCreateMessage_Read, self, {a1}); }
 }
 }

@@ -5,30 +5,30 @@
 #include "xmenu8c8c20e_types.h"
 
 namespace game::xmenu8c8c20e {
-constexpr u32 kImport_CreateDirectoryA = 0xCE227C;   // import
-constexpr u32 kImport_SHGetSpecialFolderPathA = 0xCE22F0;   // import
-constexpr u32 kText_Battlestations_Pacific = 0xD15AF0;   // "\Battlestations-Pacific"
-constexpr u32 kText_FE_opt_game_imperial = 0xD15AC0;   // "FE.opt_game_imperial"
-constexpr u32 kText_FE_opt_game_metric = 0xD15AAC;   // "FE.opt_game_metric"
-constexpr u32 kText_options_txt = 0xD15AE0;   // "\options.txt"
-inline Ref<Object_10>& g_F88974 = global<Ref<Object_10>>(0xF88974);
-inline s32& g_F88978 = global<s32>(0xF88978);
-inline Ref<TRIV>& g_F8ABE8 = global<Ref<TRIV>>(0xF8ABE8);
+constexpr u32 kImport_CreateDirectoryA = game::exe::var::imports::createDirectory;   // import
+constexpr u32 kImport_SHGetSpecialFolderPathA = game::exe::var::imports::specialFolder;   // import
+constexpr u32 kText_Battlestations_Pacific = game::exe::var::text::Battlestations_Pacific;   // "\Battlestations-Pacific"
+constexpr u32 kText_FE_opt_game_imperial = game::exe::var::text::FE_opt_game_imperial;   // "FE.opt_game_imperial"
+constexpr u32 kText_FE_opt_game_metric = game::exe::var::text::FE_opt_game_metric;   // "FE.opt_game_metric"
+constexpr u32 kText_options_txt = game::exe::var::text::options_txt_D15AE0;   // "\options.txt"
+inline Ref<Object_10>& g_F88974 = global<Ref<Object_10>>(game::exe::var::mission::languages);
+inline s32& g_F88978 = global<s32>(game::exe::var::data::data_F88978);
+inline Ref<TRIV>& g_F8ABE8 = global<Ref<TRIV>>(game::exe::var::users);
 namespace exe {
-inline s32 TRIV_body(Word self) { return call<s32>(0xA3E500, self); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, 0xA3E510, self); }
-inline GuiWidget* GuiManager_FindPageByName(Word self, Word a1) { return call<GuiWidget*>(0xAA3140, self, {a1}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(0xAA7E00, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 TextScanner_AcceptToken(Word self) { return callVia<s32>(k3_00BEE800, 0xBEE800, self); }
-inline CString* TextScanner_PeekToken(Word self) { return callVia<CString*>(k3_00BEE8E0, 0xBEE8E0, self); }
-inline s32 strcspn(Word a1, Word a2) { return call<s32>(0xBF9A50, 0, {a1, a2}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(0x4261A0, self, {a1, a2}); }
-inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, 0x438E10, self, edx_); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 Settings_RestoreSelectedUserControls(Word self) { return callVia<s32>(k3_008D45D0, 0x8D45D0, self); }
+inline s32 TRIV_body(Word self) { return callVia<s32>(k3_00A3E500, game::exe::fn::other::TRIV_body_00a3e500, self); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline GuiWidget* GuiManager_FindPageByName(Word self, Word a1) { return call<GuiWidget*>(game::exe::fn::hud::BSP_GuiManager_FindPageByName, self, {a1}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 TextScanner_AcceptToken(Word self) { return callVia<s32>(k3_00BEE800, game::exe::fn::mission::takeWord, self); }
+inline CString* TextScanner_PeekToken(Word self) { return callVia<CString*>(k3_00BEE8E0, game::exe::fn::mission::peekWord, self); }
+inline s32 strcspn(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strcspn, 0, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
+inline s32 Settings_RestoreSelectedUserControls(Word self) { return callVia<s32>(k3_008D45D0, game::exe::fn::other::BSP_Settings_RestoreSelectedUserControls, self); }
 }
 }

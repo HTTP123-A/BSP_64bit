@@ -50,17 +50,17 @@ void stateChanged(Plane* p, u32 atOnce) {
         if (!isOutside(state) && state != kLaunching) {                      // it stands: no speed, engines quiet
             p->input.power = 0.0f;
             p->flight.localVelocity = p->flight.localSpin = kNoVector;
-            call(calls::kToWorldVelocity, &p->flight);
-            call(calls::kStopLoops, &p->engines);
-            call(calls::kStepEffects, &p->engines, {0.0f});
+            call(::game::exe::fn::planes::toWorldVelocity, &p->flight);
+            call(::game::exe::fn::planes::stopLoops, &p->engines);
+            call(::game::exe::fn::planes::stepEffects, &p->engines, {0.0f});
         }
     } else {
         parts.put(parts.gear, gear);
         parts.put(parts.wings, wings);
-        call(calls::kEffectsOfState, &p->engines, {p->isFlying()});
+        call(::game::exe::fn::planes::effectsOfState, &p->engines, {p->isFlying()});
     }
     if (p->state == kFlying || p->state == kUnderPlayer || p->state == kLaunching) p->engineIsOn = 1;
-    if (p->state == kStowed || p->state == kInside || !p->inWorld) call(calls::kSyncElevator, p);
+    if (p->state == kStowed || p->state == kInside || !p->inWorld) call(::game::exe::fn::planes::syncElevator, p);
 }
 bool setState(Plane* p, s32 state) {
     if (state == kShown) p->input.power = 0.0f;
@@ -77,11 +77,11 @@ bool setState(Plane* p, s32 state) {
         if (state == kUnderPlayer) p->unknown90C = 0.0f;
         else p->stateSeconds = before == kTakingOffOrLanding || before == kLaunching ? 0.0f : kLongAgo;
     }
-    call(calls::kStateChanged, p, {0});
+    call(::game::exe::fn::planes::stateChanged, p, {0});
     return true;
 }
 void tellState(const Plane* p, s32 state) {
-    Message m(0xC3, calls::kStateMessage);
+    Message m(0xC3, ::game::exe::var::planes::stateMessage);
     m.bytes[0] = static_cast<u8>(p->state);
     m.bytes[1] = static_cast<u8>(state);
     route(p, m, kEverybody);
@@ -91,7 +91,7 @@ void requestState(Plane* p, s32 state, u32 always) {                         // 
     if (asGuest && p->state == kShown && state == kTakingOffOrLanding) return;
     if ((always & 0xFF) == 0 && p->state == state) return;
     if (!asGuest) tellState(p, state);
-    else if (state == kLaunching || (isOutside(p->state) && isOutside(state))) call(calls::kSetState, p, {state});
+    else if (state == kLaunching || (isOutside(p->state) && isOutside(state))) call(::game::exe::fn::planes::setState, p, {state});
 }
 void goOnLanding(Plane* p) { if (p->isLanding) requestState(p, kTakingOffOrLanding, 1); }
 void requestShown(Plane* p) { if (p->state != kShown && theGame()->sessionMode != 2) tellState(p, kShown); }
@@ -100,31 +100,31 @@ void changeGroundState(Plane* p, s32 state) {
     p->state = state;
     p->unknownC04 = -1.0f;
     beginGroundRun(p);
-    call(calls::kStateChanged, p, {0});
+    call(::game::exe::fn::planes::stateChanged, p, {0});
 }
 void stopBraking(Plane* p) { if (p->state == kBraking) changeGroundState(p, kTakingOffOrLanding); }
 void startBraking(Plane* p) {                                                // its wheels have touched the deck
     if (p->state != kTakingOffOrLanding) return;
     changeGroundState(p, kBraking);
     constexpr s32 kLandedKamikaze = 1;
-    if (p->isActive() && isKind(p, kKamikaze) && p->site && p->site->base->owner->side == p->side) call(calls::kAchievement, ownedByGame(calls::kScoring), {p, kLandedKamikaze});
+    if (p->isActive() && isKind(p, kKamikaze) && p->site && p->site->base->owner->side == p->side) call(::game::exe::fn::planes::achievement, ownedByGame(calls::kScoring), {p, kLandedKamikaze});
 }
 void endLandingMode(Plane* p) { p->isLanding = 0; }
 void setLaunchDelay(Plane* p, u32 on) { p->launchDelay = (on & 0xFF) != 0 ? 5.0f : -1.0f; }
 void enterHangar(Plane* p) {
     p->isInHangar = 1;
-    call(calls::kElevator, p, {0});
+    call(::game::exe::fn::plane::setElevatorAttachment, p, {0});
 }
 void showOnDeck(Plane* p) {                                                  // and hide it below
     if (!p->sceneNode) return;
     if (p->state == kStowed || p->state == kInside) {
-        call(calls::kDisableNode, p, {0});
-        call(calls::kElevator, p, {0});
+        call(::game::exe::fn::planes::disableNode, p, {0});
+        call(::game::exe::fn::plane::setElevatorAttachment, p, {0});
         return;
     }
-    if (!p->inWorld) call(calls::kEnableNode, p, {0});
-    call(calls::kElevator, p, {1});
-    call(calls::kUpdateHud, p, {1.0f});
+    if (!p->inWorld) call(::game::exe::fn::planes::enableNode, p, {0});
+    call(::game::exe::fn::plane::setElevatorAttachment, p, {1});
+    call(::game::exe::fn::planes::updateHud, p, {1.0f});
 }
 void setSite(Plane* p, Site* site) {                                         // the place where it stands; hears of the end of its owner
     const void* watcher = &at<u32>(p, 0x10);
@@ -143,28 +143,28 @@ void impact(Plane* p, const Message* m) {
     std::memcpy(&hit, m->words, sizeof hit);
     constexpr s32 kGlances = 2, kWater = 3;                                  // ?
     if (hit.kind == kGlances) {
-        call(calls::kTearDown, &p->flight, {0});
+        call(::game::exe::fn::planes::tearDown, &p->flight, {0});
         if (p->dead) return;
         callVirtual(p, 28, {1});
         p->unknownC10 = 99.0f;
         return;
     }
-    callRegisters(calls::kPointEffect, p->modeClass.get() + (hit.kind == kWater ? 0x38 : 0x28), &hit.normal, {&hit.place});
+    callRegisters(::game::exe::fn::shot::endEffect, p->modeClass.get() + (hit.kind == kWater ? 0x38 : 0x28), &hit.normal, {&hit.place});
     kill(p, 1);
 }
 struct HitRecord { union { FIELD(0x04, Ref<Unit>, by); FIELD(0x34, s32, part); FIELD(0x38, Ref<u32>, zone); }; };
 bool applyHit(Plane* p, HitRecord* hit) {
     p->unknown520 = 0;
     if (hit->by && isKind(hit->by.get(), kVehicle)) p->rammed = 1;
-    if (global<u32>(calls::kWatchedSquadron) == p->squadron.address)
-        if (const Unit* from = call<const Unit*>(calls::kHitBy, hit)) {
-            u8* hud = at<Ref<u8>>(global<Ref<u8>>(calls::kHudHolder).get(), 0x68).get();
-            call(calls::kShowHitDirection, hud + 0x16C, {&worldPose(from).place.v});
+    if (global<u32>(::game::exe::var::playerObject) == p->squadron.address)
+        if (const Unit* from = call<const Unit*>(::game::exe::fn::ship::hitHull, hit)) {
+            u8* hud = at<Ref<u8>>(global<Ref<u8>>(::game::exe::var::view).get(), 0x68).get();
+            call(::game::exe::fn::hitMarks::add, hud + 0x16C, {&worldPose(from).place.v});
         }
     if (!p->hidesHits && !p->dead && p->squadron) callVirtual(p->squadron.get(), 59, {hit});
-    if (p->pilot) call(calls::kHitPilot, p->pilot.get(), {hit});
+    if (p->pilot) call(::game::exe::fn::planes::hitPilot, p->pilot.get(), {hit});
     if (hit->part != -1) p->lastHitPart = hit->zone[1];
-    call(calls::kApplyHit, p, {hit});
+    call(::game::exe::fn::unitInstance::applyHitRecord, p, {hit});
     return true;
 }
 void endOwned(Ref<void>& object) {
@@ -172,10 +172,10 @@ void endOwned(Ref<void>& object) {
     object.address = 0;
 }
 void lost(Plane* p) {
-    p->wreckSeconds = callFloat(calls::kRandom, 0, {global<float>(calls::kLongestWreck), global<float>(calls::kShortestWreck)});
+    p->wreckSeconds = callFloat(::game::exe::fn::random::between, 0, {global<float>(::game::exe::var::planes::longestWreck), global<float>(::game::exe::var::planes::shortestWreck)});
     if (pilotRoleOwner(p) != kNobody) p->lastOwner = pilotRoleOwner(p);
-    call(calls::kUnitLost, p);
-    if (p->squadron) call(calls::kRemovePlane, p->squadron.get(), {p, 0});
+    call(::game::exe::fn::planes::unitLost, p);
+    if (p->squadron) call(::game::exe::fn::planes::removePlane, p->squadron.get(), {p, 0});
     endOwned(reinterpret_cast<Ref<void>&>(p->pilot));
     endOwned(p->unknown6DC);
 }
@@ -184,27 +184,27 @@ void reEquip(Plane* p, u32 loadout) {
     p->wasReEquipped = 1;
     for (s32 i = 0; i < p->rackCount; ++i) kill(p->racks[i].get(), 1);
     p->loadout = loadout;
-    call(calls::kAddDevices, p, {call(calls::kLoadoutOf, p->cls.get(), {loadout}), 0, 0});
+    call(::game::exe::fn::planes::addDevices, p, {call(::game::exe::fn::rack::loadoutOf, p->cls.get(), {loadout}), 0, 0});
     p->rackCount = 0;
     for (Unit* part = firstPartOf(p); part; part = nextPartOf(part))
         if (isKind(part, kRackKind) && part->unknown05F == 0 && p->rackCount < kMostRacks) setRef(p->racks[p->rackCount++], part);
 }
-void setRoundsToDrop(Plane* p, s32 rounds) { p->roundsToDrop = rounds > 0 && p->inWorld && call<bool>(calls::kCanDrop, p, {0}) ? rounds : 0; }
+void setRoundsToDrop(Plane* p, s32 rounds) { p->roundsToDrop = rounds > 0 && p->inWorld && call<bool>(::game::exe::fn::planes::canDrop, p, {0}) ? rounds : 0; }
 s32 droppableRounds(const Plane* p) {
     s32 rounds = 0;
     for (Unit* part = firstPartOf(p); part; part = nextPartOf(part))
-        if (isKind(part, kRackKind) && callVirtual<bool>(part, 132, {kBombKind, 0})) rounds += call<s32>(calls::kRoundsIn, part);
+        if (isKind(part, kRackKind) && callVirtual<bool>(part, 132, {kBombKind, 0})) rounds += call<s32>(::game::exe::fn::planes::roundsIn, part);
     return rounds;
 }
 void restoreHealth(Plane* p) {
-    call(calls::kRestoreHealth, p);
+    call(::game::exe::fn::planes::restoreHealth, p);
     p->shares = {1.0f, 1.0f, 1.0f, {1.0f, 1.0f, 1.0f, 1.0f}};
     p->unknownBE8 = kNoVector;
-    call(calls::kResetEngines, &p->engines);
+    call(::game::exe::fn::planes::resetEngines, &p->engines);
 }
 void ram(const Ref<void>* bodies) {                                          // two planes have met: the first one takes the damage. Both have to fly
-    Plane* plane = at<Ref<Plane>>(call<void*>(calls::kBodyOf, bodies[0].get()), 0x6C).get();
-    const Plane* other = at<Ref<Plane>>(call<void*>(calls::kBodyOf, bodies[1].get()), 0x6C).get();
+    Plane* plane = at<Ref<Plane>>(call<void*>(::game::exe::fn::planes::bodyOf, bodies[0].get()), 0x6C).get();
+    const Plane* other = at<Ref<Plane>>(call<void*>(::game::exe::fn::planes::bodyOf, bodies[1].get()), 0x6C).get();
     if (!plane->isFlying() || !other->isFlying() || plane->rammed) return;
     plane->rammed = 1;
     callVirtual(plane, 107, {1.0e7f});
@@ -212,26 +212,26 @@ void ram(const Ref<void>* bodies) {                                          // 
 
 // ---- the cockpit the player looks out of
 void hideNode(void* node) {
-    call(calls::kShowNode, node, {0.0f, 0});
+    call(::game::exe::fn::node::setVisibility, node, {0.0f, 0});
     Vec3 farAway{1.0e5f, 1.0e5f, 1.0e5f};
     callVirtual(node, 11, {&farAway});
 }
 void showAtOwner(void* node) { Vec3 here = kNoVector; callVirtual(node, 11, {&here}); }
-u8* cockpitHolder() { return global<Ref<u8>>(calls::kCockpitHolder).get(); }
-void attachCockpit(u32 node) { call(calls::kAttachCockpit, at<Ref<void>>(cockpitHolder(), 0x0C).get(), {node}); }
+u8* cockpitHolder() { return global<Ref<u8>>(::game::exe::var::ship::updateSubmarine).get(); }
+void attachCockpit(u32 node) { call(::game::exe::fn::planes::attachCockpit, at<Ref<void>>(cockpitHolder(), 0x0C).get(), {node}); }
 bool hasCockpit(const Plane* p) { return p->cockpitNode && p->cockpitParts && at<u32>(cockpitHolder(), 0x0C) != 0; }
 void enterCockpit(Plane* p) {
     if (!hasCockpit(p)) return;
     showAtOwner(p->cockpitNode.get());
-    call(calls::kHideModel, p->cockpitParts.get());
+    call(::game::exe::fn::planes::hideModel, p->cockpitParts.get());
     p->isCockpitShown = 1;
     attachCockpit(p->cockpitNode.address);
 }
 const Matrix kNoTurn = Matrix::of({{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {0, 0, 0}});
 void leaveCockpit(Plane* p) {
     if (hasCockpit(p)) {
-        call(calls::kHideModel, p->cockpitNode.get());
-        call(calls::kShowNode, p->cockpitParts.get(), {1.0f, 0});
+        call(::game::exe::fn::planes::hideModel, p->cockpitNode.get());
+        call(::game::exe::fn::node::setVisibility, p->cockpitParts.get(), {1.0f, 0});
         showAtOwner(p->cockpitParts.get());
         p->isCockpitShown = 0;
         attachCockpit(0);
@@ -240,12 +240,12 @@ void leaveCockpit(Plane* p) {
 }
 void turnCockpit(Plane* p) {                                                 // with the head of the pilot
     constexpr float kTooLittle = 0.001f;
-    if (p->isCockpitShown && call<bool>(calls::kIsViewed, p)) {
+    if (p->isCockpitShown && call<bool>(::game::exe::fn::planes::isViewed, p)) {
         const float turn = std::fabs(p->headTurn) > kTooLittle ? -p->headTurn : 0.0f, tilt = std::fabs(p->headTilt) > kTooLittle ? p->headTilt : 0.0f;
         p->cockpitPose = Matrix::of({turnFromAngles(tilt, turn, 0.0f), kNoVector});
         p->cockpitInverse = inverseOf(p->cockpitPose);
     }
-    call(calls::kRefreshNode, p);
+    call(::game::exe::fn::planes::refreshNode, p);
 }
 void select(Plane* p, u32 on) { p->isSelected = (on & 0xFF) != 0 ? at<u8>(p, 0x9C3 + 8 * currentStep()) : 0; }
 

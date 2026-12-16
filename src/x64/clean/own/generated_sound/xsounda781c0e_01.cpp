@@ -53,8 +53,8 @@ LogicalDialogRecord* LogicalDialogRecord_Assign(LogicalDialogRecord* self, Strin
 }
 
 x32::Rep rows[] = {
-    {0xA781C0, "auto_sound", "StreamedDialogLogicalProfileB_Construct", GAME_MEMBER(StreamedDialogLogicalProfileB_Construct)},
-    {0xA78230, "auto_sound", "LogicalDialogRecord_Assign", GAME_MEMBER(LogicalDialogRecord_Assign)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogLogicalProfileB_Construct), "auto_sound", "StreamedDialogLogicalProfileB_Construct", GAME_MEMBER(StreamedDialogLogicalProfileB_Construct)},
+    {EXE_ROW(fn::other::BSP_LogicalDialogRecord_Assign), "auto_sound", "LogicalDialogRecord_Assign", GAME_MEMBER(LogicalDialogRecord_Assign)},
 };
 extern "C" const x32::Fn k3a_00A78230 = GAME_MEMBER(LogicalDialogRecord_Assign); extern "C" void k3_00A78230(x32::Cpu& c) { k3a_00A78230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A781C0 = GAME_MEMBER(StreamedDialogLogicalProfileB_Construct); extern "C" void k3_00A781C0(x32::Cpu& c) { k3a_00A781C0(c); }   // K3 direct target

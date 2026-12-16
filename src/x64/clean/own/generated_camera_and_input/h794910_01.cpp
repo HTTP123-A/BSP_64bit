@@ -47,7 +47,7 @@ Camera* CameraPosition_AimDeltaToTarget(CameraPosition* self, Camera* camera, En
 }
 
 x32::Rep rows[] = {
-    {0x794910, "auto_camera_and_input", "CameraPosition_AimDeltaToTarget", GAME_MEMBER(CameraPosition_AimDeltaToTarget)},
+    {EXE_ROW(fn::ai::BSP_CameraPosition_AimDeltaToTarget), "auto_camera_and_input", "CameraPosition_AimDeltaToTarget", GAME_MEMBER(CameraPosition_AimDeltaToTarget)},
 };
 extern "C" const x32::Fn k3a_00794910 = GAME_MEMBER(CameraPosition_AimDeltaToTarget); extern "C" void k3_00794910(x32::Cpu& c) { k3a_00794910(c); }   // K3 direct target
 const bool installed = install(rows);

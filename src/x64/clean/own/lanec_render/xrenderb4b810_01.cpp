@@ -54,7 +54,7 @@ s32 D3D9VertexBuffer_Lock(D3D9VertexBuffer* self, s32 arg1, s32 arg2, s32 arg3, 
     s32 value_02{};
     if (!child_28) {
         self->field_1C = 0;
-        value_02 = 0xf8d4b8;
+        value_02 = game::exe::var::render::nowhere;
     }
     else {
         callInterface(child_28, 11, {self->field_1C + value_0, arg1, &local, value});
@@ -104,18 +104,18 @@ void NativeTaggedB5_NoOp() {
 }
 
 x32::Rep rows[] = {
-    {0xB4B810, "lanec_render", "PrivateIndexBuffer_RecreateNoOp", GAME_STDCALL(PrivateIndexBuffer_RecreateNoOp)},
-    {0xB4B840, "lanec_render", "D3D9PhysicalIndexBuffer_GetNativeBuffer", GAME_MEMBER(D3D9PhysicalIndexBuffer_GetNativeBuffer)},
-    {0xB4B9B0, "lanec_render", "PhysicalVertexBuffer_GetCapacity", GAME_MEMBER(PhysicalVertexBuffer_GetCapacity)},
-    {0xB4B9C0, "lanec_render", "PrivateVertexBuffer_RecreateNoOp", GAME_STDCALL(PrivateVertexBuffer_RecreateNoOp)},
-    {0xB4B9D0, "lanec_render", "D3D9VertexBuffer_Unlock", GAME_MEMBER(D3D9VertexBuffer_Unlock)},
-    {0xB4B9F0, "lanec_render", "D3D9PhysicalVertexBuffer_GetNativeBuffer", GAME_MEMBER(D3D9PhysicalVertexBuffer_GetNativeBuffer)},
-    {0xB4BA00, "lanec_render", "D3D9VertexBuffer_Lock", GAME_MEMBER(D3D9VertexBuffer_Lock)},
-    {0xB4EC40, "lanec_render", "PostEffectOwner_NoOpSlot0C", GAME_STDCALL(PostEffectOwner_NoOpSlot0C)},
-    {0xB4FFD0, "lanec_render", "function_B4FFD0", GAME_STDCALL(function_B4FFD0)},
-    {0xB50020, "lanec_render", "vector4_add", GAME_MEMBER(vector4_add)},
-    {0xB51000, "lanec_render", "LuminanceOwner_LockReadbackSurface", GAME_MEMBER(LuminanceOwner_LockReadbackSurface)},
-    {0xB540A0, "lanec_render", "NativeTaggedB5_NoOp", GAME_STDCALL(NativeTaggedB5_NoOp)},
+    {EXE_ROW(fn::render::PrivateIndexBuffer_RecreateNoOp), "lanec_render", "PrivateIndexBuffer_RecreateNoOp", GAME_STDCALL(PrivateIndexBuffer_RecreateNoOp)},
+    {EXE_ROW(fn::render::D3D9PhysicalIndexBuffer_GetNativeBuffer), "lanec_render", "D3D9PhysicalIndexBuffer_GetNativeBuffer", GAME_MEMBER(D3D9PhysicalIndexBuffer_GetNativeBuffer)},
+    {EXE_ROW(fn::render::PhysicalVertexBuffer_GetCapacity), "lanec_render", "PhysicalVertexBuffer_GetCapacity", GAME_MEMBER(PhysicalVertexBuffer_GetCapacity)},
+    {EXE_ROW(fn::render::PrivateVertexBuffer_RecreateNoOp), "lanec_render", "PrivateVertexBuffer_RecreateNoOp", GAME_STDCALL(PrivateVertexBuffer_RecreateNoOp)},
+    {EXE_ROW(fn::render::D3D9VertexBuffer_Unlock), "lanec_render", "D3D9VertexBuffer_Unlock", GAME_MEMBER(D3D9VertexBuffer_Unlock)},
+    {EXE_ROW(fn::render::D3D9PhysicalVertexBuffer_GetNativeBuffer), "lanec_render", "D3D9PhysicalVertexBuffer_GetNativeBuffer", GAME_MEMBER(D3D9PhysicalVertexBuffer_GetNativeBuffer)},
+    {EXE_ROW(fn::render::D3D9VertexBuffer_Lock), "lanec_render", "D3D9VertexBuffer_Lock", GAME_MEMBER(D3D9VertexBuffer_Lock)},
+    {EXE_ROW(fn::render::PostEffectOwner_NoOpSlot0C), "lanec_render", "PostEffectOwner_NoOpSlot0C", GAME_STDCALL(PostEffectOwner_NoOpSlot0C)},
+    {EXE_ROW(fn::render::function_B4FFD0), "lanec_render", "function_B4FFD0", GAME_STDCALL(function_B4FFD0)},
+    {EXE_ROW(fn::render::vector4_add), "lanec_render", "vector4_add", GAME_MEMBER(vector4_add)},
+    {EXE_ROW(fn::render::LuminanceOwner_LockReadbackSurface), "lanec_render", "LuminanceOwner_LockReadbackSurface", GAME_MEMBER(LuminanceOwner_LockReadbackSurface)},
+    {EXE_ROW(fn::render::NativeTaggedB5_NoOp), "lanec_render", "NativeTaggedB5_NoOp", GAME_STDCALL(NativeTaggedB5_NoOp)},
 };
 const bool installed = install(rows);
 }  // namespace

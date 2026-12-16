@@ -75,7 +75,7 @@ void PlaneSquadron_BeginOrderSpeed(PlaneSquadron* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7F1FE0, "auto_planes", "PlaneSquadron_BeginOrderSpeed", GAME_MEMBER(PlaneSquadron_BeginOrderSpeed)},
+    {EXE_ROW(fn::planes::PlaneSquadron_BeginOrderSpeed), "auto_planes", "PlaneSquadron_BeginOrderSpeed", GAME_MEMBER(PlaneSquadron_BeginOrderSpeed)},
 };
 const bool installed = install(rows);
 }  // namespace

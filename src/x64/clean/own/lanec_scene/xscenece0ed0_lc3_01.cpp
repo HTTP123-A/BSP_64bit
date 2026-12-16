@@ -6,11 +6,11 @@ namespace game::xscenece0ed0_lc3 {
 namespace {
 // CE0ED0
 s32 DestroyStaticNativeHierarchyPool() {
-    return exe::NativeMaterialParameterPool_Destroy(0x109022Cu);
+    return exe::NativeMaterialParameterPool_Destroy(game::exe::var::allocateStaticNativeHierarchySlot::object);
 }
 
 x32::Rep rows[] = {
-    {0xCE0ED0, "lanec_scene", "DestroyStaticNativeHierarchyPool", GAME_STDCALL(DestroyStaticNativeHierarchyPool)},
+    {EXE_ROW(fn::models::BSP_DestroyStaticNativeHierarchyPool), "lanec_scene", "DestroyStaticNativeHierarchyPool", GAME_STDCALL(DestroyStaticNativeHierarchyPool)},
 };
 const bool installed = install(rows);
 }  // namespace

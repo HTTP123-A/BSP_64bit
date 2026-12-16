@@ -60,12 +60,12 @@ World::World(Random& random) {
         player->peer = random.chance(50) ? 70 + i : 0;
         setRef(game->players[i], player);
     }
-    game::global<Ref<Game>>(calls::kGame).address = addressOf(game);
+    game::global<Ref<Game>>(::game::exe::var::theGame).address = addressOf(game);
     hud = fresh<Hud>();
     setRef(hud->objectives, fresh<HudPanel>());
     setRef(hud->scores, fresh<HudPanel>());
     hud->objectives->objectivesFresh = hud->scores->isFresh = 1;
-    game::global<Ref<Hud>>(calls::kHud).address = addressOf(hud);
+    game::global<Ref<Hud>>(::game::exe::var::view).address = addressOf(hud);
     for (Ref<Unit>& unit : units) {
         setRef(unit, static_cast<Unit*>(std::memset(allocate(sizeof(Unit)), 0, sizeof(Unit))));
         unit->dead = random.chance(8);
@@ -74,3 +74,6 @@ World::World(Random& random) {
     }
 }
 }  // namespace test
+
+// the log of the game side (own/mission/storage.cpp): not kept in the test
+namespace ultra { void Log(const char*, ...) {} }

@@ -51,7 +51,7 @@ at9041F4:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
     wordC = 1;
-    enter(c, entry - 0xC, eax, 0x9041FCu);
+    enter(c, entry - 0xC, eax, game::exe::fn::other::BSP_EntityChain_DestroyAll + 0x5C);
     if (memory<u32>(esi + 8) != edi) goto at9041B0;
 at904201:
     edi = word8;
@@ -244,17 +244,17 @@ void SceneNode_Disable(SceneNode* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9041A0, "auto_scene", "EntityChain_DestroyAll", enter_9041A0},
-    {0x904390, "auto_scene", "World_DestroyAllEntities", GAME_MEMBER(World_DestroyAllEntities)},
-    {0x9064D0, "auto_scene", "ScoreTable_MapUsagePoints", GAME_MEMBER(ScoreTable_MapUsagePoints)},
-    {0x920A20, "auto_scene", "debrief_bringup", GAME_MEMBER(debrief_bringup)},
-    {0x9229F0, "auto_scene", "Entity_KindOrFakedKind", GAME_REGISTERS(Entity_KindOrFakedKind)},
-    {0x922DC0, "auto_scene", "Entity_IsSurfaceTargetThunk", GAME_MEMBER(Entity_IsSurfaceTargetThunk)},
-    {0x922DD0, "auto_scene", "Entity_IsSurfaceTarget_922DD0", GAME_MEMBER(Entity_IsSurfaceTarget_922DD0)},
-    {0x922E20, "auto_scene", "ScenePropertyBagRef_Construct", GAME_MEMBER(ScenePropertyBagRef_Construct)},
-    {0x922E90, "auto_scene", "Entity_FindAncestorOfKind", GAME_MEMBER(Entity_FindAncestorOfKind)},
-    {0x922F30, "auto_scene", "SceneNode_Enable", GAME_MEMBER(SceneNode_Enable)},
-    {0x922F80, "auto_scene", "SceneNode_Disable", GAME_MEMBER(SceneNode_Disable)},
+    {s32(game::exe::fn::other::BSP_EntityChain_DestroyAll), "auto_scene", "EntityChain_DestroyAll", enter_9041A0},
+    {EXE_ROW(fn::scene::World_DestroyAllEntities), "auto_scene", "World_DestroyAllEntities", GAME_MEMBER(World_DestroyAllEntities)},
+    {EXE_ROW(fn::other::BSP_ScoreTable_MapUsagePoints), "auto_scene", "ScoreTable_MapUsagePoints", GAME_MEMBER(ScoreTable_MapUsagePoints)},
+    {EXE_ROW(fn::other::debrief_bringup_00920a20), "auto_scene", "debrief_bringup", GAME_MEMBER(debrief_bringup)},
+    {EXE_ROW(fn::entity::kindOrFakedKind), "auto_scene", "Entity_KindOrFakedKind", GAME_REGISTERS(Entity_KindOrFakedKind)},
+    {EXE_ROW(fn::entity::isSurfaceTargetThunk), "auto_scene", "Entity_IsSurfaceTargetThunk", GAME_MEMBER(Entity_IsSurfaceTargetThunk)},
+    {EXE_ROW(fn::planes::isSurfaceTarget), "auto_scene", "Entity_IsSurfaceTarget_922DD0", GAME_MEMBER(Entity_IsSurfaceTarget_922DD0)},
+    {EXE_ROW(fn::bag::keep), "auto_scene", "ScenePropertyBagRef_Construct", GAME_MEMBER(ScenePropertyBagRef_Construct)},
+    {EXE_ROW(fn::other::BSP_Entity_FindAncestorOfKind), "auto_scene", "Entity_FindAncestorOfKind", GAME_MEMBER(Entity_FindAncestorOfKind)},
+    {EXE_ROW(fn::planes::enableNode), "auto_scene", "SceneNode_Enable", GAME_MEMBER(SceneNode_Enable)},
+    {EXE_ROW(fn::planes::disableNode), "auto_scene", "SceneNode_Disable", GAME_MEMBER(SceneNode_Disable)},
 };
 extern "C" const x32::Fn k3a_009229F0 = GAME_REGISTERS(Entity_KindOrFakedKind); extern "C" void k3_009229F0(x32::Cpu& c) { k3a_009229F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00922DC0 = GAME_MEMBER(Entity_IsSurfaceTargetThunk); extern "C" void k3_00922DC0(x32::Cpu& c) { k3a_00922DC0(c); }   // K3 direct target

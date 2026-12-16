@@ -16,7 +16,7 @@ s32 PropertyKey_ComputeBucket(const String* name) {
 }
 
 x32::Rep rows[] = {
-    {0x43B760, "auto_scene", "PropertyKey_ComputeBucket", GAME_STDCALL(PropertyKey_ComputeBucket)},
+    {EXE_ROW(fn::other::BSP_PropertyKey_ComputeBucket), "auto_scene", "PropertyKey_ComputeBucket", GAME_STDCALL(PropertyKey_ComputeBucket)},
 };
 extern "C" const x32::Fn k3a_0043B760 = GAME_STDCALL(PropertyKey_ComputeBucket); extern "C" void k3_0043B760(x32::Cpu& c) { k3a_0043B760(c); }   // K3 direct target
 const bool installed = install(rows);

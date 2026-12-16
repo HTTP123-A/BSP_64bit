@@ -9,7 +9,7 @@ void function_CD75A0() {
     if (g_F8C04C != 0) return;
     g_F8C04C = 1;
     g_F8C094 = kText_cGuiGrid;
-    exe::GuiElement_TypeIdInit(0xF8BC88u);
+    exe::GuiElement_TypeIdInit(game::exe::var::menu::nameBaseClassValue);
     auto* typeId = g_F8BC8C.get();
     g_F8C08C = g_F8BC88;
     g_F8C090.address = addressOf(typeId);
@@ -20,7 +20,7 @@ void function_CD75A0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD75A0, "lanec_shared", "function_CD75A0", GAME_STDCALL(function_CD75A0)},
+    {EXE_ROW(fn::shared::function_CD75A0), "lanec_shared", "function_CD75A0", GAME_STDCALL(function_CD75A0)},
 };
 const bool installed = install(rows);
 }  // namespace

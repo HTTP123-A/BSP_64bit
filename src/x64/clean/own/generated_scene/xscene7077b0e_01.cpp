@@ -55,7 +55,7 @@ void FishSchoolModel_RespawnFish(FishSchoolModel* self) {
 // 708A60
 FishSchoolModel* FishSchoolModel_ScalarDelete(FishSchoolModel* self, u32 arg1) {
     exe::FishSchoolModel_Destruct(self);
-    if (arg1 & 1) exe::FishSchoolPool_Free(0xE19ACCu, self);
+    if (arg1 & 1) exe::FishSchoolPool_Free(game::exe::var::fishSchoolPool::pool, self);
     return self;
 }
 
@@ -87,7 +87,7 @@ FishSchoolParams* FishSchoolParams_InitDefaults(FishSchoolParams* self) {
     self->field_3C = 7.0f;
     self->field_44 = 1.0f;
     self->field_50 = 0.75f;
-    exe::NativeString_Assign(&self->field_54, 0xce3a0c);
+    exe::NativeString_Assign(&self->field_54, s32(game::exe::var::strings::empty));
     return self;
 }
 
@@ -333,7 +333,7 @@ void FishSchoolModel_Init(FishSchoolModel* self, FishSchoolParams* fishSchoolPar
         } while (value < fishSchoolParams2->count00);
     }
     self->field_64->field_24 = 0.5f * (self->field_4.field_3C + self->field_4.field_38);
-    auto* allocate2 = exe::FishSchoolPool_Allocate(0xE19ACCu);
+    auto* allocate2 = exe::FishSchoolPool_Allocate(game::exe::var::fishSchoolPool::pool);
     if (!allocate2) {
         allocate2 = nullptr;
     }
@@ -459,7 +459,7 @@ FlagParams* FlagParams_InitDefaults(FlagParams* self) {
 // 70BC30
 FlagModel* FlagModel_ScalarDelete(FlagModel* self, u32 flags) {
     exe::FlagModel_Destruct(self);
-    if (flags & 1) exe::FlagPool_Free(0xE19B14u, self);
+    if (flags & 1) exe::FlagPool_Free(game::exe::var::flagPool::pool, self);
     return self;
 }
 
@@ -486,18 +486,18 @@ void FlagModel_BuildGeometry(FlagModel* self) {
 void enter_709620(Cpu& c) { enterPrivate(c, 0, [&] { return FishSchool_CreateFromDesc(incoming<FishSchool*>(c.ecx), incoming<Vec3*>(c.edx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x7077B0, "auto_scene", "FishSchoolModel_RespawnFish", GAME_MEMBER(FishSchoolModel_RespawnFish)},
-    {0x708A60, "auto_scene", "FishSchoolModel_ScalarDelete", GAME_MEMBER(FishSchoolModel_ScalarDelete)},
-    {0x708A90, "auto_scene", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
-    {0x708B00, "auto_scene", "FishSchoolParams_InitDefaults", GAME_MEMBER(FishSchoolParams_InitDefaults)},
-    {0x708C00, "auto_scene", "function_708C00", GAME_MEMBER(function_708C00)},
-    {0x708D20, "auto_scene", "FishSchoolModel_BuildGeometry", GAME_MEMBER(FishSchoolModel_BuildGeometry)},
-    {0x709310, "auto_scene", "FishSchoolModel_Init", GAME_MEMBER(FishSchoolModel_Init)},
-    {0x709620, "auto_scene", "FishSchool_CreateFromDesc", enter_709620},
-    {0x7099C0, "auto_scene", "NativeNode_SetHierarchyMask", GAME_MEMBER(NativeNode_SetHierarchyMask)},
-    {0x70BBA0, "auto_scene", "FlagParams_InitDefaults", GAME_MEMBER(FlagParams_InitDefaults)},
-    {0x70BC30, "auto_scene", "FlagModel_ScalarDelete", GAME_MEMBER(FlagModel_ScalarDelete)},
-    {0x70BCB0, "auto_scene", "FlagModel_BuildGeometry", GAME_MEMBER(FlagModel_BuildGeometry)},
+    {EXE_ROW(fn::models::BSP_FishSchoolModel_RespawnFish), "auto_scene", "FishSchoolModel_RespawnFish", GAME_MEMBER(FishSchoolModel_RespawnFish)},
+    {EXE_ROW(fn::scene::FishSchoolModel_ScalarDelete), "auto_scene", "FishSchoolModel_ScalarDelete", GAME_MEMBER(FishSchoolModel_ScalarDelete)},
+    {EXE_ROW(fn::scene::NativeString_ReleaseStorage_708A90), "auto_scene", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
+    {EXE_ROW(fn::app::BSP_FishSchoolParams_InitDefaults), "auto_scene", "FishSchoolParams_InitDefaults", GAME_MEMBER(FishSchoolParams_InitDefaults)},
+    {EXE_ROW(fn::scene::function_708C00), "auto_scene", "function_708C00", GAME_MEMBER(function_708C00)},
+    {EXE_ROW(fn::models::BSP_FishSchoolModel_BuildGeometry), "auto_scene", "FishSchoolModel_BuildGeometry", GAME_MEMBER(FishSchoolModel_BuildGeometry)},
+    {EXE_ROW(fn::models::BSP_FishSchoolModel_Init), "auto_scene", "FishSchoolModel_Init", GAME_MEMBER(FishSchoolModel_Init)},
+    {s32(game::exe::fn::fishSchool::createFromDesc), "auto_scene", "FishSchool_CreateFromDesc", enter_709620},
+    {EXE_ROW(fn::models::BSP_NativeNode_SetHierarchyMask), "auto_scene", "NativeNode_SetHierarchyMask", GAME_MEMBER(NativeNode_SetHierarchyMask)},
+    {EXE_ROW(fn::scene::FlagParams_InitDefaults), "auto_scene", "FlagParams_InitDefaults", GAME_MEMBER(FlagParams_InitDefaults)},
+    {EXE_ROW(fn::scene::FlagModel_ScalarDelete), "auto_scene", "FlagModel_ScalarDelete", GAME_MEMBER(FlagModel_ScalarDelete)},
+    {EXE_ROW(fn::models::BSP_FlagModel_BuildGeometry), "auto_scene", "FlagModel_BuildGeometry", GAME_MEMBER(FlagModel_BuildGeometry)},
 };
 extern "C" const x32::Fn k3a_00709310 = GAME_MEMBER(FishSchoolModel_Init); extern "C" void k3_00709310(x32::Cpu& c) { k3a_00709310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007099C0 = GAME_MEMBER(NativeNode_SetHierarchyMask); extern "C" void k3_007099C0(x32::Cpu& c) { k3a_007099C0(c); }   // K3 direct target

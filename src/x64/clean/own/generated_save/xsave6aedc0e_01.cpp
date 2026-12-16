@@ -17,7 +17,7 @@ void MissionSave_EncodeEntityRefByIntKey(MissionSave* self, s32 arg1, s32 arg2, 
     s32 length2{};
     s32 characters2{};
     if (!toUserdata) {
-        exe::NativeString_Assign(&string, 0xceb488);
+        exe::NativeString_Assign(&string, s32(game::exe::var::rdata::rdata_CEB488));
         exe::LuaObject_SetLStringAtIndex(&luaObject2, self, exe::NativeString_Concat(exe::NativeString_Assign(&string3, kText_p), &string2, &string));
         characters = string2.characters.address;
         if (characters != 0) {
@@ -68,7 +68,7 @@ void MissionSave_EncodeEntityRefByNumberKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
     s32 characters{};
     s32 characters2{};
     if (!toUserdata) {
-        exe::NativeString_Assign(&string, 0xceb488);
+        exe::NativeString_Assign(&string, s32(game::exe::var::rdata::rdata_CEB488));
         exe::LuaObject_SetLStringAtIndex(&luaObject2, missionSave, exe::NativeString_Concat(exe::NativeString_Assign(&string3, kText_p), &string2, &string));
         characters2 = string2.characters.address;
         if (characters2 != 0) {
@@ -117,9 +117,9 @@ void MissionSave_NameTablesByIntKey(MissionSave* self, MissionSave* missionSave,
     OnGameStack<LuaObject, 28> luaObject_;
     LuaObject& luaObject = *luaObject_.get();
     if (isNil) {
-        const s32 value = part<u8>(luaObject2.owned.length, 0) != 0 ? 0xce3a0c : 0xcf828c;
+        const s32 value = part<u8>(luaObject2.owned.length, 0) != 0 ? s32(game::exe::var::strings::empty) : s32(game::exe::var::rdata::rdata_CF828C);
         exe::NativeString_Assign(advance(&string, 8), value);
-        exe::NativeString_Assign(&string, 0xcf100c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::rdata::rdata_CF100C));
         exe::NativeString_ConcatInt(exe::NativeString_Concat(exe::NativeString_Concat(self, advance(&string, 120), &string), advance(&string, 112), advance(&string, 8)), advance(&string, 16), missionSave);
         advance(&string, 112)->destroy();
         advance(&string, 120)->destroy();
@@ -459,9 +459,9 @@ void MissionSave_EncodeTableByNumberKey(MissionSave* self, s32 extra, s32 arg1, 
         destruct = exe::LuaObject_Destruct(advance(&string, 236), returnBlock);
     }
     else {
-        const s32 value4 = at<u8>(&string, 16) != 0 ? 0xce3a0c : 0xcf828c;
+        const s32 value4 = at<u8>(&string, 16) != 0 ? s32(game::exe::var::strings::empty) : s32(game::exe::var::rdata::rdata_CF828C);
         exe::NativeString_Assign(&string, value4);
-        exe::NativeString_Assign(advance(&string, 8), 0xcf100c);
+        exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::rdata::rdata_CF100C));
         auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(self, advance(&string, 124), advance(&string, 8)), advance(&string, 132), &string);
         at<float>(&luaObject, 28) = floatOf(luaObject2.owned.length);
         exe::NativeString_ConcatFloat(concat, advance(&string, 68), at<s32>(&luaObject, 28));
@@ -827,25 +827,25 @@ s32 MessageRef_WriteArchive(VoiceLine* self, Object_14* object) {
     Object_15 local{};
     local.field_0 = 0;
     s32 value_4 = keyByValue->field_4;
-    if (value_4 == 0) value_4 = 0xe19ac3;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_E19AC3;
     local.field_4 = value_4;
     callVirtual(object, 3, {0, kText_msg, local.field_0, local.field_4});
     return callVirtual<s32>(object, 3, {0, kText_whoSaysThat, 1, self->field_8});
 }
 
 x32::Rep rows[] = {
-    {0x6AEDC0, "auto_save", "MissionSave_EncodeEntityRefByIntKey", GAME_MEMBER(MissionSave_EncodeEntityRefByIntKey)},
-    {0x6AEF70, "auto_save", "MissionSave_EncodeEntityRefByNumberKey", GAME_STDCALL(MissionSave_EncodeEntityRefByNumberKey)},
-    {0x6B0650, "auto_save", "MissionSave_NameTablesByIntKey", GAME_REGISTERS(MissionSave_NameTablesByIntKey)},
-    {0x6B1190, "auto_save", "MissionSave_StripTableNames", GAME_STDCALL(MissionSave_StripTableNames)},
-    {0x6B2D30, "auto_save", "MissionSave_EncodeFunctionRefByStringKey", GAME_STDCALL(MissionSave_EncodeFunctionRefByStringKey)},
-    {0x6B2E90, "auto_save", "MissionSave_EncodeFunctionRefByIntKey", GAME_MEMBER(MissionSave_EncodeFunctionRefByIntKey)},
-    {0x6B2FC0, "auto_save", "MissionSave_EncodeFunctionRefByNumberKey", GAME_STDCALL(MissionSave_EncodeFunctionRefByNumberKey)},
-    {0x6B4CB0, "auto_save", "MissionSave_EncodeTableByNumberKey", GAME_REGISTERS(MissionSave_EncodeTableByNumberKey)},
-    {0x6E4A60, "auto_save", "MBombPlatform_Serialize", GAME_MEMBER(MBombPlatform_Serialize)},
-    {0x6E63A0, "auto_save", "SkillLevel_Write", GAME_MEMBER(SkillLevel_Write)},
-    {0x700870, "auto_save", "DummyTargetVehicle_Serialize", GAME_MEMBER(DummyTargetVehicle_Serialize)},
-    {0x703380, "auto_save", "MessageRef_WriteArchive", GAME_MEMBER(MessageRef_WriteArchive)},
+    {EXE_ROW(fn::script::BSP_MissionSave_EncodeEntityRefByIntKey), "auto_save", "MissionSave_EncodeEntityRefByIntKey", GAME_MEMBER(MissionSave_EncodeEntityRefByIntKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_EncodeEntityRefByNumberKey), "auto_save", "MissionSave_EncodeEntityRefByNumberKey", GAME_STDCALL(MissionSave_EncodeEntityRefByNumberKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_NameTablesByIntKey), "auto_save", "MissionSave_NameTablesByIntKey", GAME_REGISTERS(MissionSave_NameTablesByIntKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_StripTableNames), "auto_save", "MissionSave_StripTableNames", GAME_STDCALL(MissionSave_StripTableNames)},
+    {EXE_ROW(fn::script::BSP_MissionSave_EncodeFunctionRefByStringKey), "auto_save", "MissionSave_EncodeFunctionRefByStringKey", GAME_STDCALL(MissionSave_EncodeFunctionRefByStringKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_EncodeFunctionRefByIntKey), "auto_save", "MissionSave_EncodeFunctionRefByIntKey", GAME_MEMBER(MissionSave_EncodeFunctionRefByIntKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_EncodeFunctionRefByNumberKey), "auto_save", "MissionSave_EncodeFunctionRefByNumberKey", GAME_STDCALL(MissionSave_EncodeFunctionRefByNumberKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_EncodeTableByNumberKey), "auto_save", "MissionSave_EncodeTableByNumberKey", GAME_REGISTERS(MissionSave_EncodeTableByNumberKey)},
+    {EXE_ROW(fn::save::MBombPlatform_Serialize), "auto_save", "MBombPlatform_Serialize", GAME_MEMBER(MBombPlatform_Serialize)},
+    {EXE_ROW(fn::save::SkillLevel_Write), "auto_save", "SkillLevel_Write", GAME_MEMBER(SkillLevel_Write)},
+    {EXE_ROW(fn::save::DummyTargetVehicle_Serialize), "auto_save", "DummyTargetVehicle_Serialize", GAME_MEMBER(DummyTargetVehicle_Serialize)},
+    {EXE_ROW(fn::save::MessageRef_WriteArchive), "auto_save", "MessageRef_WriteArchive", GAME_MEMBER(MessageRef_WriteArchive)},
 };
 const bool installed = install(rows);
 }  // namespace

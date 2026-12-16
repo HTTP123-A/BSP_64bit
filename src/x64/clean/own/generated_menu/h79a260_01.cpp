@@ -21,7 +21,7 @@ void HudMovieCamera_Destruct(HudMovieCamera* self) {
 }
 
 x32::Rep rows[] = {
-    {0x79A260, "auto_menu", "HudMovieCamera_Destruct", GAME_MEMBER(HudMovieCamera_Destruct)},
+    {EXE_ROW(fn::camera::BSP_HudMovieCamera_Destruct), "auto_menu", "HudMovieCamera_Destruct", GAME_MEMBER(HudMovieCamera_Destruct)},
 };
 extern "C" const x32::Fn k3a_0079A260 = GAME_MEMBER(HudMovieCamera_Destruct); extern "C" void k3_0079A260(x32::Cpu& c) { k3a_0079A260(c); }   // K3 direct target
 const bool installed = install(rows);

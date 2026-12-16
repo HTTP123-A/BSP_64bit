@@ -6,7 +6,7 @@ namespace game::xsharedcd8df0_lc4 {
 namespace {
 // CD8DF0
 s32 function_CD8DF0() {
-    exe::CharacterString_AssignCounted(g_E15118 * 28 + 0x109d018, kText_PERF_GAME_ENDRENDER, 19);
+    exe::CharacterString_AssignCounted(g_E15118 * 28 + s32(game::exe::var::data::data_109D018), kText_PERF_GAME_ENDRENDER, 19);
     const s32 global_E15118 = g_E15118;
     g_109DB34 = global_E15118;
     const s32 value = global_E15118 + 1;
@@ -15,7 +15,7 @@ s32 function_CD8DF0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8DF0, "lanec_shared", "function_CD8DF0", GAME_STDCALL(function_CD8DF0)},
+    {EXE_ROW(fn::shared::function_CD8DF0), "lanec_shared", "function_CD8DF0", GAME_STDCALL(function_CD8DF0)},
 };
 const bool installed = install(rows);
 }  // namespace

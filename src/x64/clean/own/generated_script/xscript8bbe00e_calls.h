@@ -5,61 +5,61 @@
 #include "xscript8bbe00e_types.h"
 
 namespace game::xscript8bbe00e {
-constexpr u32 kTable_LuaBinding = 0xD035B8;   // table of functions
-constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
-constexpr u32 kText_luaMW_GetCameraRelPosL_failed = 0xD14968;   // "luaMW_GetCameraRelPosL failed:"
-constexpr u32 kText_luaMW_GetInputOn_failed = 0xD149D4;   // "luaMW_GetInputOn failed:"
-constexpr u32 kText_luaMW_InsertFishSchool_failed = 0xD14CF8;   // "luaMW_InsertFishSchool failed:"
-constexpr u32 kText_luaMW_Multi_GetPlayers_failed = 0xD14704;   // "luaMW_Multi_GetPlayers failed:"
-constexpr u32 kText_luaMW_Scoring_GetPlayerShotDown_failed = 0xD146DC;   // "luaMW_Scoring_GetPlayerShotDown failed:"
-constexpr u32 kText_luaMW_Scoring_SetConditionMessage_failed = 0xD14640;   // "luaMW_Scoring_SetConditionMessage failed:"
-constexpr u32 kText_luakod = 0xD11294;   // "luakod"
-inline Ref<MissionScoring>& g_E188A8 = global<Ref<MissionScoring>>(0xE188A8);
-inline s32& g_F88528 = global<s32>(0xF88528);
-inline u8& g_F8852C = global<u8>(0xF8852C);
-inline s32& g_F88548 = global<s32>(0xF88548);
-inline u8& g_F8854C = global<u8>(0xF8854C);
-inline s32& g_F88550 = global<s32>(0xF88550);
-inline u8& g_F88554 = global<u8>(0xF88554);
-inline s32& g_F885D0 = global<s32>(0xF885D0);
-inline u8& g_F885D4 = global<u8>(0xF885D4);
-inline s32& g_F885E8 = global<s32>(0xF885E8);
-inline u8& g_F885EC = global<u8>(0xF885EC);
+constexpr u32 kTable_LuaBinding = game::exe::vtable::LuaBinding2;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table of functions
+constexpr u32 kText_luaMW_GetCameraRelPosL_failed = game::exe::var::text::luaMW_GetCameraRelPosL_failed;   // "luaMW_GetCameraRelPosL failed:"
+constexpr u32 kText_luaMW_GetInputOn_failed = game::exe::var::text::luaMW_GetInputOn_failed;   // "luaMW_GetInputOn failed:"
+constexpr u32 kText_luaMW_InsertFishSchool_failed = game::exe::var::text::luaMW_InsertFishSchool_failed;   // "luaMW_InsertFishSchool failed:"
+constexpr u32 kText_luaMW_Multi_GetPlayers_failed = game::exe::var::text::luaMW_Multi_GetPlayers_failed;   // "luaMW_Multi_GetPlayers failed:"
+constexpr u32 kText_luaMW_Scoring_GetPlayerShotDown_failed = game::exe::var::text::luaMW_Scoring_GetPlayerShotDown_failed;   // "luaMW_Scoring_GetPlayerShotDown failed:"
+constexpr u32 kText_luaMW_Scoring_SetConditionMessage_failed = game::exe::var::text::luaMW_Scoring_SetConditionMessage_failed;   // "luaMW_Scoring_SetConditionMessage failed:"
+constexpr u32 kText_luakod = game::exe::var::text::luakod;   // "luakod"
+inline Ref<MissionScoring>& g_E188A8 = global<Ref<MissionScoring>>(game::exe::var::theGame);
+inline s32& g_F88528 = global<s32>(game::exe::var::data::data_F88528);
+inline u8& g_F8852C = global<u8>(game::exe::var::data::data_F8852C);
+inline s32& g_F88548 = global<s32>(game::exe::var::data::data_F88548);
+inline u8& g_F8854C = global<u8>(game::exe::var::data::data_F8854C);
+inline s32& g_F88550 = global<s32>(game::exe::var::data::data_F88550);
+inline u8& g_F88554 = global<u8>(game::exe::var::data::data_F88554);
+inline s32& g_F885D0 = global<s32>(game::exe::var::data::data_F885D0);
+inline u8& g_F885D4 = global<u8>(game::exe::var::data::data_F885D4);
+inline s32& g_F885E8 = global<s32>(game::exe::var::data::data_F885E8);
+inline u8& g_F885EC = global<u8>(game::exe::var::data::data_F885EC);
 namespace exe {
-inline s32 Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { return callRegisters<s32>(0xB63D50, self, edx_); }
-inline EntityPose* LuaObject_GetInteger(Word self) { return call<EntityPose*>(0xB66290, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline EntityPose* LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia<EntityPose*>(k3_00B66380, 0xB66380, self, {a1}); }
-inline EntityPose* NativeTaggedB6_ReadDword0C(Word self) { return call<EntityPose*>(0xB663F0, self); }
-inline EntityPose* LuaObject_ResultCount(Word self) { return call<EntityPose*>(0xB66400, self); }
-inline EntityPose* LuaObject_PushBoolean(Word self, Word a1) { return call<EntityPose*>(0xB66450, self, {a1}); }
-inline s32 LuaObject_PushInteger(Word self, Word a1) { return call<s32>(0xB664B0, self, {a1}); }
-inline s32 LuaObject_SetIntegerAtIndex(Word self, Word a1, Word a2) { return call<s32>(0xB665D0, self, {a1, a2}); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline u8 LuaObject_IsInteger(Word self) { return call<u8>(0xB66A60, self); }
-inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(0xB66C00, self, {a1}); }
-inline EntityPose* LuaObject_Destruct(Word self, Word eax_) { return callWith<EntityPose*>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB677E0, self, {a1, a2}); }
-inline s32 LuaObject_NewTable(Word self, Word a1) { return call<s32>(0xB67930, self, {a1}); }
-inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
-inline MissionScoring* Transform_RefreshWorldMatrix(Word self) { return call<MissionScoring*>(0xB6DB70, self); }
-inline EntityPose* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<EntityPose*>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(0x4142E0, self, {a1, a2}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline EntityPose* NativeString_Assign(Word self, Word a1) { return callVia<EntityPose*>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 NativeString_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00426060, 0x426060, self, {a1}); }
-inline MissionScoreRecord* MissionScoring_GetCommitRecord(Word self) { return callVia<MissionScoreRecord*>(k3_004B4750, 0x4B4750, self); }
-inline Object_21* InputManager_GetSingleton(Word self) { return call<Object_21*>(0x4BEC00, self); }
-inline s32 function_57F3C0(Word self) { return call<s32>(0x57F3C0, self); }
-inline s32 function_57F4A0(Word self) { return call<s32>(0x57F4A0, self); }
-inline s32 function_57F920(Word self) { return call<s32>(0x57F920, self); }
-inline s32 FishSchool_CreateFromDesc(Word self, Word edx_) { return callRegisters<s32>(0x709620, self, edx_); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, 0x770B50, self, {a1, a2}); }
-inline EntityPose* LuaObject_ReadVector3(Word self, Word edx_) { return callRegistersVia<EntityPose*>(k3_00888760, 0x888760, self, edx_); }
-inline EntityPose* ObjectHandle_FromLuaTable(Word self) { return callVia<EntityPose*>(k3_00888AA0, 0x888AA0, self); }
-inline EntityPose* LuaObject_SetVector3Fields(Word self, Word edx_) { return callRegisters<EntityPose*>(0x88BA30, self, edx_); }
-inline s32 MissionScoreRecord_SetConditionMessage(Word self, Word a1, Word a2) { return callVia<s32>(k3_0090BDA0, 0x90BDA0, self, {a1, a2}); }
+inline s32 Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::math::invertAffine, self, edx_); }
+inline EntityPose* LuaObject_GetInteger(Word self) { return callVia<EntityPose*>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline EntityPose* LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia<EntityPose*>(k3_00B66380, game::exe::fn::luaReference::getIntegerOrDefault, self, {a1}); }
+inline EntityPose* NativeTaggedB6_ReadDword0C(Word self) { return callVia<EntityPose*>(k3_00B663F0, game::exe::fn::other::BSP_NativeTaggedB6_ReadDword0C_00b663f0, self); }
+inline EntityPose* LuaObject_ResultCount(Word self) { return callVia<EntityPose*>(k3_00B66400, game::exe::fn::script::BSP_LuaObject_ResultCount, self); }
+inline EntityPose* LuaObject_PushBoolean(Word self, Word a1) { return callVia<EntityPose*>(k3_00B66450, game::exe::fn::planes::pushYesNo, self, {a1}); }
+inline s32 LuaObject_PushInteger(Word self, Word a1) { return callVia<s32>(k3_00B664B0, game::exe::fn::planes::pushNumber, self, {a1}); }
+inline s32 LuaObject_SetIntegerAtIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B665D0, game::exe::fn::luaObject::setIntegerAtIndex, self, {a1, a2}); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline u8 LuaObject_IsInteger(Word self) { return callVia<u8>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
+inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, self, {a1}); }
+inline EntityPose* LuaObject_Destruct(Word self, Word eax_) { return callWith<EntityPose*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B677E0, game::exe::fn::scriptArgs::argument, self, {a1, a2}); }
+inline s32 LuaObject_NewTable(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::newTable, self, {a1}); }
+inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return callVia<s32>(k3_00B679B0, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, self, {a1}); }
+inline MissionScoring* Transform_RefreshWorldMatrix(Word self) { return call<MissionScoring*>(game::exe::fn::node::refreshWorld, self); }
+inline EntityPose* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<EntityPose*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ship::showImpact, self, {a1, a2}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline EntityPose* NativeString_Assign(Word self, Word a1) { return callVia<EntityPose*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 NativeString_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00426060, game::exe::fn::other::BSP_NativeString_CopyConstruct, self, {a1}); }
+inline MissionScoreRecord* MissionScoring_GetCommitRecord(Word self) { return callVia<MissionScoreRecord*>(k3_004B4750, game::exe::fn::missionScoring::getCommitRecord, self); }
+inline Object_21* InputManager_GetSingleton(Word self) { return call<Object_21*>(game::exe::fn::input::get, self); }
+inline s32 function_57F3C0(Word self) { return callVia<s32>(k3_0057F3C0, game::exe::fn::other::fn_57F3C0, self); }
+inline s32 function_57F4A0(Word self) { return callVia<s32>(k3_0057F4A0, game::exe::fn::other::fn_57F4A0, self); }
+inline s32 function_57F920(Word self) { return callVia<s32>(k3_0057F920, game::exe::fn::other::fn_57F920, self); }
+inline s32 FishSchool_CreateFromDesc(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::fishSchool::createFromDesc, self, edx_); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, game::exe::fn::mission::sendToPeer, self, {a1, a2}); }
+inline EntityPose* LuaObject_ReadVector3(Word self, Word edx_) { return callRegistersVia<EntityPose*>(k3_00888760, game::exe::fn::script::BSP_LuaObject_ReadVector3, self, edx_); }
+inline EntityPose* ObjectHandle_FromLuaTable(Word self) { return callVia<EntityPose*>(k3_00888AA0, game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, self); }
+inline EntityPose* LuaObject_SetVector3Fields(Word self, Word edx_) { return callRegisters<EntityPose*>(game::exe::fn::script::BSP_LuaObject_SetVector3Fields, self, edx_); }
+inline s32 MissionScoreRecord_SetConditionMessage(Word self, Word a1, Word a2) { return callVia<s32>(k3_0090BDA0, game::exe::fn::missionScoreRecord::setConditionMessage, self, {a1, a2}); }
 }
 }

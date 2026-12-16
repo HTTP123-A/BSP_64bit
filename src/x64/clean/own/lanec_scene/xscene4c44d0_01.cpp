@@ -1,6 +1,7 @@
 // xscene4c44d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4c44d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene4c44d0 {
@@ -126,7 +127,7 @@ Object_41* STL_InputDeviceTree_EraseIterator(Out_of_range_std* self, Object_41* 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_42* child_8{};
     Object_42* child_43{};
@@ -334,9 +335,9 @@ void enter_6A78E8(Cpu& c) {
     ecx = ebp - 0x28;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, 0x55A3A0u, 0x6A7908u);  // STL_StringVectorRange_Destroy_0055A3A0
+    enter(c, esp, game::exe::fn::other::STL_StringVectorRange_Destroy_0055A3A0, game::exe::fn::other::STL_CheckedStringVectorGroups_InsertCount_Normal + 0x20);  // STL_StringVectorRange_Destroy_0055A3A0
     push(c, esi);
-    enter(c, esp, 0xBF65ACu, 0x6A790Eu);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::other::STL_CheckedStringVectorGroups_InsertCount_Normal + 0x26);  // _free
     esp += 4;
 at6A7911:
     ecx = memory<u32>(ebp - 0xC);
@@ -421,7 +422,7 @@ void funcinfo(Object_15* self, Object_16* object) {
         object->field_10 = kText_C;
         object->field_1C = -1;
         object->field_20 = -1;
-        object->field_C = 0xd08204;
+        object->field_C = game::exe::var::rdata::rdata_D08204;
         exe::luaO_chunkid(&object->field_24, object->field_10, 60);
         return;
     }
@@ -487,8 +488,8 @@ s32 getfuncname(Object_23* self, Object_24* object, s32* to) {
 // A6B700
 s32 auxgetinfo(Object_23* object, Object_16* object2, Object_24* object3, Object_31* object4, Object_15* object5) {
     if (!object5) {
-        object2->field_8 = 0xce3a0c;
-        object2->field_4 = 0xce3a0c;
+        object2->field_8 = game::exe::var::strings::empty;
+        object2->field_4 = game::exe::var::strings::empty;
         object2->field_C = kText_tail;
         object2->field_14 = -1;
         object2->field_1C = -1;
@@ -529,7 +530,7 @@ s32 auxgetinfo(Object_23* object, Object_16* object2, Object_24* object3, Object
             }
             object2->field_8 = getfuncname;
             if (getfuncname == 0) {
-                object2->field_8 = 0xce3a0c;
+                object2->field_8 = game::exe::var::strings::empty;
                 object2->field_4 = 0;
             }
             break;
@@ -583,7 +584,7 @@ void LuaGlobalVectors_ClearOwnedPayloads() {
         const u32 global_108FF38 = g_108FF38;
         if (s32(global_108FF38 - global_108FF34) >> 3 != 0) {
             if (global_108FF34 > global_108FF38) global_108FF34 = g_108FF34;
-            exe::STL_CheckedNativeStringVector_EraseRange(0x108FF30u, local, 0x108FF30u, global_108FF34, 0x108FF30u, global_108FF38);
+            exe::STL_CheckedNativeStringVector_EraseRange(game::exe::var::data::data_108FF30, local, game::exe::var::data::data_108FF30, global_108FF34, game::exe::var::data::data_108FF30, global_108FF38);
             u32 value = 0u;
             s32 value2 = 0;
             Object_38* object_38{};
@@ -626,7 +627,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -642,31 +643,41 @@ void enter_A6B4F0(Cpu& c) { enterPrivate(c, 1, [&] { return getfuncname(incoming
 void enter_A6B700(Cpu& c) { enterPrivate(c, 3, [&] { return auxgetinfo(incoming<Object_23*>(c.ebx), incoming<Object_16*>(c.esi), incomingArgument<Object_24*>(c, 0), incomingArgument<Object_31*>(c, 1), incomingArgument<Object_15*>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0x4C44D0, "lanec_scene", "function_4C44D0", GAME_MEMBER(function_4C44D0)},
-    {0x4CE580, "lanec_scene", "TMPL_RefPtrRange_Release", GAME_REGISTERS(TMPL_RefPtrRange_Release)},
-    {0x552C50, "lanec_scene", "STL_InputDeviceTree_Max", GAME_MEMBER(STL_InputDeviceTree_Max)},
-    {0x6A6900, "lanec_scene", "STL_Tree_MapIndex_StringControllerNames_N24", GAME_MEMBER(STL_Tree_MapIndex_StringControllerNames_N24)},
-    {0x6A6C60, "lanec_scene", "STL_inst", GAME_CDECL(STL_inst)},
-    {0x6A6CA0, "lanec_scene", "STL_FillObjects", GAME_CDECL(STL_FillObjects)},
-    {0x6A6E20, "lanec_scene", "STL_SwapBackward_Vector16", GAME_CDECL(STL_SwapBackward_Vector16)},
-    {0x6A7110, "lanec_scene", "STL_MoveBackward_Vector16", GAME_CDECL(STL_MoveBackward_Vector16)},
-    {0x6A71B0, "lanec_scene", "STL_InputDeviceTree_EraseIterator", GAME_MEMBER(STL_InputDeviceTree_EraseIterator)},
-    {0x6A7500, "lanec_scene", "STL_TagDispatch", GAME_MEMBER(STL_TagDispatch)},
-    {0x6A7630, "lanec_scene", "STL_CheckedStringVectorGroups_EraseRange", GAME_MEMBER(STL_CheckedStringVectorGroups_EraseRange)},
-    {0x6A78E8, "lanec_scene", "STL_CheckedStringVectorGroups_InsertCount_NormalCleanup", enter_6A78E8},
-    {0x6A79A0, "lanec_scene", "STL_CheckedStringVectorGroups_Resize", GAME_MEMBER(STL_CheckedStringVectorGroups_Resize)},
-    {0x828F20, "lanec_scene", "ShipClass_DeriveTurnFields", GAME_MEMBER(ShipClass_DeriveTurnFields)},
-    {0x8E65E0, "lanec_scene", "function_8E65E0", GAME_MEMBER(function_8E65E0)},
-    {0xA6ACC0, "lanec_scene", "funcinfo", enter_A6ACC0},
-    {0xA6AD70, "lanec_scene", "collectvalidlines", enter_A6AD70},
-    {0xA6B4F0, "lanec_scene", "getfuncname", enter_A6B4F0},
-    {0xA6B700, "lanec_scene", "auxgetinfo", enter_A6B700},
-    {0xB6C360, "lanec_scene", "STL_Record12_CopyForward", GAME_CDECL(STL_Record12_CopyForward)},
-    {0xB6C600, "lanec_scene", "function_B6C600", GAME_REGISTERS(function_B6C600)},
-    {0xB6CF90, "lanec_scene", "LuaGlobalVectors_ClearOwnedPayloads", GAME_STDCALL(LuaGlobalVectors_ClearOwnedPayloads)},
-    {0xBD0590, "lanec_scene", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0xBE9620, "lanec_scene", "FingerprintPayload_GetData", GAME_MEMBER(FingerprintPayload_GetData)},
+    {EXE_ROW(fn::menu::fn_4C44D0), "lanec_scene", "function_4C44D0", GAME_MEMBER(function_4C44D0)},
+    {EXE_ROW(fn::other::TMPL_RefPtrRange_Release_004ce580), "lanec_scene", "TMPL_RefPtrRange_Release", GAME_REGISTERS(TMPL_RefPtrRange_Release)},
+    {EXE_ROW(fn::camera::STL_InputDeviceTree_Max_00552c50), "lanec_scene", "STL_InputDeviceTree_Max", GAME_MEMBER(STL_InputDeviceTree_Max)},
+    {EXE_ROW(fn::scene::STL_Tree_MapIndex_StringControllerNames_N24), "lanec_scene", "STL_Tree_MapIndex_StringControllerNames_N24", GAME_MEMBER(STL_Tree_MapIndex_StringControllerNames_N24)},
+    {EXE_ROW(fn::other::STL_inst_006a6c60), "lanec_scene", "STL_inst", GAME_CDECL(STL_inst)},
+    {EXE_ROW(fn::scene::STL_FillObjects), "lanec_scene", "STL_FillObjects", GAME_CDECL(STL_FillObjects)},
+    {EXE_ROW(fn::other::STL_SwapBackward_Vector16_006a6e20), "lanec_scene", "STL_SwapBackward_Vector16", GAME_CDECL(STL_SwapBackward_Vector16)},
+    {EXE_ROW(fn::scene::STL_MoveBackward_Vector16), "lanec_scene", "STL_MoveBackward_Vector16", GAME_CDECL(STL_MoveBackward_Vector16)},
+    {EXE_ROW(fn::scene::STL_InputDeviceTree_EraseIterator), "lanec_scene", "STL_InputDeviceTree_EraseIterator", GAME_MEMBER(STL_InputDeviceTree_EraseIterator)},
+    {EXE_ROW(fn::scene::STL_TagDispatch), "lanec_scene", "STL_TagDispatch", GAME_MEMBER(STL_TagDispatch)},
+    {EXE_ROW(fn::other::STL_CheckedStringVectorGroups_EraseRange_006A763), "lanec_scene", "STL_CheckedStringVectorGroups_EraseRange", GAME_MEMBER(STL_CheckedStringVectorGroups_EraseRange)},
+    {s32(game::exe::fn::other::STL_CheckedStringVectorGroups_InsertCount_Normal), "lanec_scene", "STL_CheckedStringVectorGroups_InsertCount_NormalCleanup", enter_6A78E8},
+    {EXE_ROW(fn::scene::STL_CheckedStringVectorGroups_Resize), "lanec_scene", "STL_CheckedStringVectorGroups_Resize", GAME_MEMBER(STL_CheckedStringVectorGroups_Resize)},
+    {EXE_ROW(fn::ships::BSP_ShipClass_DeriveTurnFields), "lanec_scene", "ShipClass_DeriveTurnFields", GAME_MEMBER(ShipClass_DeriveTurnFields)},
+    {EXE_ROW(fn::scene::function_8E65E0), "lanec_scene", "function_8E65E0", GAME_MEMBER(function_8E65E0)},
+    {s32(game::exe::fn::other::funcinfo), "lanec_scene", "funcinfo", enter_A6ACC0},
+    {s32(game::exe::fn::other::collectvalidlines), "lanec_scene", "collectvalidlines", enter_A6AD70},
+    {s32(game::exe::fn::other::getfuncname), "lanec_scene", "getfuncname", enter_A6B4F0},
+    {s32(game::exe::fn::other::auxgetinfo), "lanec_scene", "auxgetinfo", enter_A6B700},
+    {EXE_ROW(fn::other::STL_Record12_CopyForward_00B6C360), "lanec_scene", "STL_Record12_CopyForward", GAME_CDECL(STL_Record12_CopyForward)},
+    {EXE_ROW(fn::script::fn_B6C600), "lanec_scene", "function_B6C600", GAME_REGISTERS(function_B6C600)},
+    {EXE_ROW(fn::weapons::BSP_LuaGlobalVectors_ClearOwnedPayloads), "lanec_scene", "LuaGlobalVectors_ClearOwnedPayloads", GAME_STDCALL(LuaGlobalVectors_ClearOwnedPayloads)},
+    {EXE_ROW(fn::other::STL_xlen_throw_00bd0590), "lanec_scene", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::weapons::BSP_FingerprintPayload_GetData), "lanec_scene", "FingerprintPayload_GetData", GAME_MEMBER(FingerprintPayload_GetData)},
 };
+extern "C" const x32::Fn k3a_004C44D0 = GAME_MEMBER(function_4C44D0); extern "C" void k3_004C44D0(x32::Cpu& c) { k3a_004C44D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CE580 = GAME_REGISTERS(TMPL_RefPtrRange_Release); extern "C" void k3_004CE580(x32::Cpu& c) { k3a_004CE580(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00552C50 = GAME_MEMBER(STL_InputDeviceTree_Max); extern "C" void k3_00552C50(x32::Cpu& c) { k3a_00552C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A6C60 = GAME_CDECL(STL_inst); extern "C" void k3_006A6C60(x32::Cpu& c) { k3a_006A6C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A6E20 = GAME_CDECL(STL_SwapBackward_Vector16); extern "C" void k3_006A6E20(x32::Cpu& c) { k3a_006A6E20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A7630 = GAME_MEMBER(STL_CheckedStringVectorGroups_EraseRange); extern "C" void k3_006A7630(x32::Cpu& c) { k3a_006A7630(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6C360 = GAME_CDECL(STL_Record12_CopyForward); extern "C" void k3_00B6C360(x32::Cpu& c) { k3a_00B6C360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6C600 = GAME_REGISTERS(function_B6C600); extern "C" void k3_00B6C600(x32::Cpu& c) { k3a_00B6C600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD0590 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_00BD0590(x32::Cpu& c) { k3a_00BD0590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE9620 = GAME_MEMBER(FingerprintPayload_GetData); extern "C" void k3_00BE9620(x32::Cpu& c) { k3a_00BE9620(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

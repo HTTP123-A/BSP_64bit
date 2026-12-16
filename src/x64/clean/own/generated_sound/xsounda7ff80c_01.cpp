@@ -18,7 +18,7 @@ void enter_A7FF80(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCB5AAFu);
+    push(c, game::exe::fn::eh::BSP_SoundSystem_InitializeLuaConfiguration);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -35,55 +35,55 @@ void enter_A7FF80(Cpu& c) {
     memory<u32>(esp + 0x4C) = ebp;
     memory<u32>(esp + 0xC4) = ebx;
     memory<u32>(esp + 0xC8) = ebx;
-    enter(c, esp, 0x41DD40u, 0xA7FFCBu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x4B);  // NativeString_Resize
     esi = memory<u32>(esp + 0xC0);
     if (esi == ebx) goto atA7FFFF;
     edi = memory<u32>(esp + 0xBC);
     edi += 1;
     push(c, edi);
-    push(c, 0xD5AFE4u);  // "Failed to init sound system"
+    push(c, game::exe::var::text::Failed_to_init_sound_system);  // "Failed to init sound system"
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0xA7FFECu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x6C);  // _memcpy
     esp += 0xCu;
     push(c, 1);
     push(c, edi);
     push(c, esi);
-    enter(c, esp, 0x419CC0u, 0xA7FFF8u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x78);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA7FFFFu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x7F);  // SizedStoragePool_ReturnBlock
 atA7FFFF:
     ecx = memory<u32>(ebp + 0x44);
     eax = ebp + 0x140;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0xC2DE84u, 0xA8000Fu);
+    enter(c, esp, game::exe::fn::other::fn_C2DE84, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x8F);
     if (eax != 0x2Bu) goto atA80026;
     edx = esp + 0x30;
     push(c, edx);
     eax = esp + 0xF4;
     push(c, eax);
-    enter(c, esp, 0xC2DDEEu, 0xA80026u);
+    enter(c, esp, game::exe::fn::other::fn_C2DDEE, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xA6);
 atA80026:
     ecx = esp + 0x428;
-    enter(c, esp, 0xB66BD0u, 0xA80032u);  // LuaStateOwner_Construct
+    enter(c, esp, game::exe::fn::mission::constructScripts, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xB2);  // LuaStateOwner_Construct
     push(c, 1);
     ecx = esp + 0x42C;
     memory<u32>(esp + 0x900) = ebx;
-    enter(c, esp, 0xB6A020u, 0xA80047u);  // LuaStateOwner_Open
+    enter(c, esp, game::exe::fn::mission::openScripts, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC7);  // LuaStateOwner_Open
     push(c, 1);
     push(c, 0x14u);
     ecx = esp + 0x8C;
     memory<u32>(esp + 0x8C) = ebx;
     memory<u32>(esp + 0x90) = ebx;
-    enter(c, esp, 0x41DD40u, 0xA80065u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE5);  // NativeString_Resize
     eax = memory<u32>(esp + 0x88);
     if (eax == ebx) goto atA80089;
     ecx = memory<u32>(esp + 0x84);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xD5AFCCu);  // "sound/soundsetup.lua"
+    push(c, game::exe::var::text::sound_soundsetup_lua);  // "sound/soundsetup.lua"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xA80086u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x106);  // _memcpy
     esp += 0xCu;
 atA80089:
     push(c, ebx);
@@ -91,7 +91,7 @@ atA80089:
     push(c, edx);
     ecx = esp + 0x430;
     memory<u8>(esp + 0x904) = u8(1);
-    enter(c, esp, 0xB66CA0u, 0xA800A6u);  // LuaStateOwner_LoadAndCallChunk
+    enter(c, esp, game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x126);  // LuaStateOwner_LoadAndCallChunk
     ecx = memory<u32>(esp + 0x88);
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x8FC) = u8(0);
@@ -101,386 +101,386 @@ atA80089:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA800CCu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x14C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA800D3u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x153);  // SizedStoragePool_ReturnBlock
 atA800D3:
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB65F50u, 0xA800DCu);  // LuaObject_Construct
+    enter(c, esp, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x15C);  // LuaObject_Construct
     eax = esp + 0x400;
     setLow(ebx, 2);
     push(c, eax);
     ecx = esp + 0x42C;
     memory<u8>(esp + 0x900) = u8(u8(ebx));
-    enter(c, esp, 0xB67980u, 0xA800F9u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AFB8u);  // "PlayerSoundBoost"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x179);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::PlayerSoundBoost);  // "PlayerSoundBoost"
     ecx = esp + 0x300;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(3);
-    enter(c, esp, 0xB67800u, 0xA80115u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x195);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(4);
-    enter(c, esp, 0xB67690u, 0xA80127u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1A7);  // LuaObject_Assign
     ecx = esp + 0x2FC;
     memory<u8>(esp + 0x8FC) = u8(3);
-    enter(c, esp, 0xB67700u, 0xA8013Bu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1BB);  // LuaObject_Destruct
     ecx = esp + 0x400;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA8014Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1CE);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA80157u);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1D7);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA80167;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA80164u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1E4);  // LuaObject_GetNumber
     memory<float>(ebp + 4) = float(fpu.pop());
 atA80167:
     edx = esp + 0x194;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA8017Bu);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AFA8u);  // "HRTFMinAngle"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1FB);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::HRTFMinAngle);  // "HRTFMinAngle"
     ecx = esp + 0x2D8;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(5);
-    enter(c, esp, 0xB67800u, 0xA80197u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x217);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(6);
-    enter(c, esp, 0xB67690u, 0xA801A9u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x229);  // LuaObject_Assign
     ecx = esp + 0x2D4;
     memory<u8>(esp + 0x8FC) = u8(5);
-    enter(c, esp, 0xB67700u, 0xA801BDu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x23D);  // LuaObject_Destruct
     ecx = esp + 0x194;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA801D0u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x250);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA801D9u);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x259);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA801E9;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA801E6u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x266);  // LuaObject_GetNumber
     memory<float>(ebp + 8) = float(fpu.pop());
 atA801E9:
     edx = esp + 0x1BC;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA801FDu);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF98u);  // "HRTFMaxAngle"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x27D);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::HRTFMaxAngle);  // "HRTFMaxAngle"
     ecx = esp + 0x418;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(7);
-    enter(c, esp, 0xB67800u, 0xA80219u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x299);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(8);
-    enter(c, esp, 0xB67690u, 0xA8022Bu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x2AB);  // LuaObject_Assign
     ecx = esp + 0x414;
     memory<u8>(esp + 0x8FC) = u8(7);
-    enter(c, esp, 0xB67700u, 0xA8023Fu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x2BF);  // LuaObject_Destruct
     ecx = esp + 0x1BC;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA80252u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x2D2);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA8025Bu);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x2DB);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA8026B;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA80268u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x2E8);  // LuaObject_GetNumber
     memory<float>(ebp + 0xC) = float(fpu.pop());
 atA8026B:
     edx = esp + 0x1E4;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA8027Fu);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF8Cu);  // "HRTFFreq"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x2FF);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::HRTFFreq);  // "HRTFFreq"
     ecx = esp + 0x15C;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(9);
-    enter(c, esp, 0xB67800u, 0xA8029Bu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x31B);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0xAu);
-    enter(c, esp, 0xB67690u, 0xA802ADu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x32D);  // LuaObject_Assign
     ecx = esp + 0x158;
     memory<u8>(esp + 0x8FC) = u8(9);
-    enter(c, esp, 0xB67700u, 0xA802C1u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x341);  // LuaObject_Destruct
     ecx = esp + 0x1E4;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA802D4u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x354);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA802DDu);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x35D);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA802ED;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA802EAu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x36A);  // LuaObject_GetNumber
     memory<float>(ebp + 0x10) = float(fpu.pop());
 atA802ED:
     edx = esp + 0x20C;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80301u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF7Cu);  // "DopplerConstant"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x381);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::DopplerConstant);  // "DopplerConstant"
     ecx = esp + 0x3A0;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0xBu);
-    enter(c, esp, 0xB67800u, 0xA8031Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x39D);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0xCu);
-    enter(c, esp, 0xB67690u, 0xA8032Fu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x3AF);  // LuaObject_Assign
     ecx = esp + 0x39C;
     memory<u8>(esp + 0x8FC) = u8(0xBu);
-    enter(c, esp, 0xB67700u, 0xA80343u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x3C3);  // LuaObject_Destruct
     ecx = esp + 0x20C;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA80356u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x3D6);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA8035Fu);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x3DF);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA8036F;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA8036Cu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x3EC);  // LuaObject_GetNumber
     memory<float>(ebp + 0x14) = float(fpu.pop());
 atA8036F:
     edx = esp + 0x234;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80383u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF70u);  // "DopplerMin"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x403);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::DopplerMin);  // "DopplerMin"
     ecx = esp + 0x328;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0xDu);
-    enter(c, esp, 0xB67800u, 0xA8039Fu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x41F);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0xEu);
-    enter(c, esp, 0xB67690u, 0xA803B1u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x431);  // LuaObject_Assign
     ecx = esp + 0x324;
     memory<u8>(esp + 0x8FC) = u8(0xDu);
-    enter(c, esp, 0xB67700u, 0xA803C5u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x445);  // LuaObject_Destruct
     ecx = esp + 0x234;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA803D8u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x458);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA803E1u);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x461);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA803F1;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA803EEu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x46E);  // LuaObject_GetNumber
     memory<float>(ebp + 0x18) = float(fpu.pop());
 atA803F1:
     edx = esp + 0x25C;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80405u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF64u);  // "DopplerMax"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x485);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::DopplerMax);  // "DopplerMax"
     ecx = esp + 0x3F0;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0xFu);
-    enter(c, esp, 0xB67800u, 0xA80421u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x4A1);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0x10u);
-    enter(c, esp, 0xB67690u, 0xA80433u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x4B3);  // LuaObject_Assign
     ecx = esp + 0x3EC;
     memory<u8>(esp + 0x8FC) = u8(0xFu);
-    enter(c, esp, 0xB67700u, 0xA80447u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x4C7);  // LuaObject_Destruct
     ecx = esp + 0x25C;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA8045Au);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x4DA);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA80463u);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x4E3);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA80473;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA80470u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x4F0);  // LuaObject_GetNumber
     memory<float>(ebp + 0x1C) = float(fpu.pop());
 atA80473:
     edx = esp + 0x284;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80487u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF54u);  // "SoundDistance1"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x507);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::SoundDistance1);  // "SoundDistance1"
     ecx = esp + 0x350;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0x11u);
-    enter(c, esp, 0xB67800u, 0xA804A3u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x523);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0x12u);
-    enter(c, esp, 0xB67690u, 0xA804B5u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x535);  // LuaObject_Assign
     ecx = esp + 0x34C;
     memory<u8>(esp + 0x8FC) = u8(0x11u);
-    enter(c, esp, 0xB67700u, 0xA804C9u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x549);  // LuaObject_Destruct
     ecx = esp + 0x284;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA804DCu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x55C);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA804E5u);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x565);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA804F5;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA804F2u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x572);  // LuaObject_GetNumber
     memory<float>(ebp + 0x20) = float(fpu.pop());
 atA804F5:
     edx = esp + 0x2AC;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80509u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF44u);  // "SoundDistance2"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x589);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::SoundDistance2);  // "SoundDistance2"
     ecx = esp + 0x3C8;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0x13u);
-    enter(c, esp, 0xB67800u, 0xA80525u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x5A5);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0x14u);
-    enter(c, esp, 0xB67690u, 0xA80537u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x5B7);  // LuaObject_Assign
     ecx = esp + 0x3C4;
     memory<u8>(esp + 0x8FC) = u8(0x13u);
-    enter(c, esp, 0xB67700u, 0xA8054Bu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x5CB);  // LuaObject_Destruct
     ecx = esp + 0x2AC;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA8055Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x5DE);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA80567u);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x5E7);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA80577;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA80574u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x5F4);  // LuaObject_GetNumber
     memory<float>(ebp + 0x24) = float(fpu.pop());
 atA80577:
     edx = esp + 0x16C;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA8058Bu);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF34u);  // "SoundDistance3"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x60B);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::SoundDistance3);  // "SoundDistance3"
     ecx = esp + 0x378;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0x15u);
-    enter(c, esp, 0xB67800u, 0xA805A7u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x627);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0x16u);
-    enter(c, esp, 0xB67690u, 0xA805B9u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x639);  // LuaObject_Assign
     ecx = esp + 0x374;
     memory<u8>(esp + 0x8FC) = u8(0x15u);
-    enter(c, esp, 0xB67700u, 0xA805CDu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x64D);  // LuaObject_Destruct
     ecx = esp + 0x16C;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA805E0u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x660);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA805E9u);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x669);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA805F9;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA805F6u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x676);  // LuaObject_GetNumber
     memory<float>(ebp + 0x28) = float(fpu.pop());
 atA805F9:
     edx = esp + 0x1A8;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA8060Du);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF24u);  // "SoundDistance4"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x68D);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::SoundDistance4);  // "SoundDistance4"
     ecx = esp + 0x184;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0x17u);
-    enter(c, esp, 0xB67800u, 0xA80629u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x6A9);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0x18u);
-    enter(c, esp, 0xB67690u, 0xA8063Bu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x6BB);  // LuaObject_Assign
     ecx = esp + 0x180;
     memory<u8>(esp + 0x8FC) = u8(0x17u);
-    enter(c, esp, 0xB67700u, 0xA8064Fu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x6CF);  // LuaObject_Destruct
     ecx = esp + 0x1A8;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA80662u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x6E2);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA8066Bu);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x6EB);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA8067B;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA80678u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x6F8);  // LuaObject_GetNumber
     memory<float>(ebp + 0x2C) = float(fpu.pop());
 atA8067B:
     edx = esp + 0x1F8;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA8068Fu);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF14u);  // "PassDistance"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x70F);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::PassDistance);  // "PassDistance"
     ecx = esp + 0x1D4;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0x19u);
-    enter(c, esp, 0xB67800u, 0xA806ABu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x72B);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0x1Au);
-    enter(c, esp, 0xB67690u, 0xA806BDu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x73D);  // LuaObject_Assign
     ecx = esp + 0x1D0;
     memory<u8>(esp + 0x8FC) = u8(0x19u);
-    enter(c, esp, 0xB67700u, 0xA806D1u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x751);  // LuaObject_Destruct
     ecx = esp + 0x1F8;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA806E4u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x764);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA806EDu);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x76D);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA806FD;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA806FAu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x77A);  // LuaObject_GetNumber
     memory<float>(ebp + 0x30) = float(fpu.pop());
 atA806FD:
     edx = esp + 0x248;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80711u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AF08u);  // "PassTime"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x791);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::PassTime);  // "PassTime"
     ecx = esp + 0x224;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0x1Bu);
-    enter(c, esp, 0xB67800u, 0xA8072Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x7AD);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x20;
     memory<u8>(esp + 0x900) = u8(0x1Cu);
-    enter(c, esp, 0xB67690u, 0xA8073Fu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x7BF);  // LuaObject_Assign
     ecx = esp + 0x220;
     memory<u8>(esp + 0x8FC) = u8(0x1Bu);
-    enter(c, esp, 0xB67700u, 0xA80753u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x7D3);  // LuaObject_Destruct
     ecx = esp + 0x248;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA80766u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x7E6);  // LuaObject_Destruct
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66050u, 0xA8076Fu);  // LuaObject_IsNumber
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x7EF);  // LuaObject_IsNumber
     if (u8(eax) == 0) goto atA8077F;
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB66270u, 0xA8077Cu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x7FC);  // LuaObject_GetNumber
     memory<float>(ebp + 0x34) = float(fpu.pop());
 atA8077F:
     ecx = esp + 0x1C;
     memory<u8>(esp + 0x8FC) = u8(0);
-    enter(c, esp, 0xB67700u, 0xA80790u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x810);  // LuaObject_Destruct
     push(c, 0x44u);
     edx = esp + 0x114;
     push(c, 0);
     push(c, edx);
-    enter(c, esp, 0xBF79F0u, 0xA807A1u);  // _memset
+    enter(c, esp, game::exe::fn::other::memset, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x821);  // _memset
     ecx = memory<u32>(ebp + 0x44);
     esp += 0xCu;
     eax = esp + 0x110;
     push(c, eax);
     push(c, ecx);
     memory<u32>(esp + 0x118) = 0x44u;
-    enter(c, esp, 0xC2DE7Eu, 0xA807C0u);
+    enter(c, esp, game::exe::fn::other::fn_C2DE7E, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x840);
     if (eax != 0x2Bu) goto atA807DA;
     edx = esp + 0xEC;
     push(c, edx);
     eax = esp + 0xEC;
     push(c, eax);
-    enter(c, esp, 0xC2DDEEu, 0xA807DAu);
+    enter(c, esp, game::exe::fn::other::fn_C2DDEE, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x85A);
 atA807DA:
     { const u32 bits = memory<u32>(ebp + 8); x0 = {}; x0.u[0] = bits; }
     edx = memory<u32>(ebp + 0x44);
@@ -492,50 +492,50 @@ atA807DA:
     { const u32 bits = memory<u32>(ebp + 0x10); x0 = {}; x0.u[0] = bits; }
     push(c, edx);
     memory<u32>(esp + 0x144) = x0.u[0];
-    enter(c, esp, 0xC2DE78u, 0xA80815u);
+    enter(c, esp, game::exe::fn::other::fn_C2DE78, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x895);
     if (eax != 0x2Bu) goto atA8082F;
     eax = esp + 0xF4;
     push(c, eax);
     ecx = esp + 0xCC;
     push(c, ecx);
-    enter(c, esp, 0xC2DDEEu, 0xA8082Fu);
+    enter(c, esp, game::exe::fn::other::fn_C2DDEE, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x8AF);
 atA8082F:
     edx = esp + 0x270;
     push(c, edx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80843u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AEF8u);  // "Channelgroups"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x8C3);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::Channelgroups);  // "Channelgroups"
     ecx = esp + 0x74;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(0x1Du);
-    enter(c, esp, 0xB67800u, 0xA8085Cu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x8DC);  // LuaObject_GetByName
     ecx = esp + 0x270;
     memory<u8>(esp + 0x8FC) = u8(0x1Fu);
-    enter(c, esp, 0xB67700u, 0xA80870u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x8F0);  // LuaObject_Destruct
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB65F50u, 0xA80879u);  // LuaObject_Construct
+    enter(c, esp, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x8F9);  // LuaObject_Construct
     ecx = esp + 0x90;
     memory<u8>(esp + 0x8FC) = u8(0x20u);
-    enter(c, esp, 0xB65F50u, 0xA8088Du);  // LuaObject_Construct
+    enter(c, esp, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x90D);  // LuaObject_Construct
     edx = esp + 0x90;
     push(c, edx);
     eax = esp + 0x60;
     push(c, eax);
     ecx = esp + 0x78;
     memory<u8>(esp + 0x904) = u8(0x21u);
-    enter(c, esp, 0xB67080u, 0xA808ABu);  // LuaObject_IterateFirst
+    enter(c, esp, game::exe::fn::mission::firstPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x92B);  // LuaObject_IterateFirst
     ecx = esp + 0x5C;
     push(c, ecx);
     ecx = esp + 0x74;
-    enter(c, esp, 0xB66420u, 0xA808B9u);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x939);  // LuaObject_IsUnbound
     if (u8(eax) != 0) goto atA80A72;
 atA808C1:
     edx = esp + 0xCC;
     push(c, edx);
     ecx = esp + 0x60;
     memory<u8>(esp + 0x92) = u8(0);
-    enter(c, esp, 0xB68630u, 0xA808DAu);  // LuaObject_ToDisplayString
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_ToDisplayString, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x95A);  // LuaObject_ToDisplayString
     ecx = memory<u32>(esp + 0xD0);
     edi = 0;
     if (ecx == edi) goto atA80901;
@@ -544,16 +544,16 @@ atA808C1:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA808FAu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x97A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA80901u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x981);  // SizedStoragePool_ReturnBlock
 atA80901:
-    push(c, 0xD5AEF0u);  // "System"
+    push(c, game::exe::var::text::System);  // "System"
     ecx = esp + 0x60;
-    enter(c, esp, 0xB660F0u, 0xA8090Fu);  // LuaObject_EqualsCString
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_EqualsCString, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x98F);  // LuaObject_EqualsCString
     if (u8(eax) != 0) goto atA80A09;
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB662B0u, 0xA80920u);  // LuaObject_GetString
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x9A0);  // LuaObject_GetString
     esi = eax;
     memory<u32>(esp + 0xB4) = edi;
     memory<u32>(esp + 0xB8) = edi;
@@ -566,7 +566,7 @@ atA80933:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0xBC;
-    enter(c, esp, 0x41DD40u, 0xA8094Du);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x9CD);  // NativeString_Resize
     edi = memory<u32>(esp + 0xB8);
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = memory<u32>(esp + 0xB4);
@@ -575,7 +575,7 @@ atA80933:
     push(c, eax);
     push(c, esi);
     push(c, edi);
-    enter(c, esp, 0xBF7680u, 0xA8096Au);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x9EA);  // _memcpy
     esp += 0xCu;
 atA8096D:
     eax = memory<u32>(ebp + 0x130);
@@ -589,7 +589,7 @@ atA8096D:
 atA80996:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xA7F160u, 0xA8099Eu);  // SoundConfiguredGroups_Reserve
+    enter(c, esp, game::exe::fn::sound::BSP_SoundConfiguredGroups_Reserve, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xA1E);  // SoundConfiguredGroups_Reserve
 atA8099E:
     eax = memory<u32>(esi + 4);
     edx = memory<u32>(esi);
@@ -615,7 +615,7 @@ atA809C0:
     edx = ecx + eax * 8 - 0x18;
     push(c, edx);
     ecx = ebp;
-    enter(c, esp, 0xA7DE10u, 0xA809E8u);  // SoundSystem_ConfigureChannelGroup
+    enter(c, esp, game::exe::fn::sound::BSP_SoundSystem_ConfigureChannelGroup, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xA68);  // SoundSystem_ConfigureChannelGroup
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u8>(esp + 0x8FC) = u8(0x21u);
     if (zero) goto atA80A46;
@@ -623,79 +623,79 @@ atA809C0:
     eax = ebx + 1;
     push(c, eax);
     push(c, edi);
-    enter(c, esp, 0x419CC0u, 0xA80A00u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xA80);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA80A07u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xA87);  // SizedStoragePool_ReturnBlock
     goto atA80A46;
 atA80A09:
-    push(c, 0xD5AE2Cu);  // "DSP"
+    push(c, game::exe::var::text::DSP);  // "DSP"
     eax = esp + 0x29C;
     push(c, eax);
     ecx = esp + 0x98;
-    enter(c, esp, 0xB67800u, 0xA80A22u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xAA2);  // LuaObject_GetByName
     push(c, eax);
     ecx = ebp;
     memory<u8>(esp + 0x900) = u8(0x23u);
-    enter(c, esp, 0xA7E0D0u, 0xA80A32u);  // SoundSystem_ConfigureSystemDsps
+    enter(c, esp, game::exe::fn::sound::BSP_SoundSystem_ConfigureSystemDsps, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xAB2);  // SoundSystem_ConfigureSystemDsps
     ecx = esp + 0x298;
     memory<u8>(esp + 0x8FC) = u8(0x21u);
-    enter(c, esp, 0xB67700u, 0xA80A46u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xAC6);  // LuaObject_Destruct
 atA80A46:
     ecx = esp + 0x90;
     push(c, ecx);
     edx = esp + 0x60;
     push(c, edx);
     ecx = esp + 0x78;
-    enter(c, esp, 0xB67190u, 0xA80A5Cu);  // LuaObject_IterateNext
+    enter(c, esp, game::exe::fn::mission::nextPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xADC);  // LuaObject_IterateNext
     eax = esp + 0x5C;
     push(c, eax);
     ecx = esp + 0x74;
-    enter(c, esp, 0xB66420u, 0xA80A6Au);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xAEA);  // LuaObject_IsUnbound
     if (u8(eax) == 0) goto atA808C1;
 atA80A72:
     ecx = esp + 0x2E8;
     push(c, ecx);
     ecx = esp + 0x42C;
     memory<u8>(esp + 0x93) = u8(0);
-    enter(c, esp, 0xB67980u, 0xA80A8Eu);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AEE4u);  // "Listeners"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xB0E);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::Listeners);  // "Listeners"
     edx = esp + 0x2C4;
     setLow(ebx, 0x24u);
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(u8(ebx));
-    enter(c, esp, 0xB67800u, 0xA80AABu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xB2B);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x74;
     memory<u8>(esp + 0x900) = u8(0x25u);
-    enter(c, esp, 0xB67690u, 0xA80ABDu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xB3D);  // LuaObject_Assign
     ecx = esp + 0x2C0;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA80AD0u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xB50);  // LuaObject_Destruct
     ecx = esp + 0x2E8;
     memory<u8>(esp + 0x8FC) = u8(0x21u);
-    enter(c, esp, 0xB67700u, 0xA80AE4u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xB64);  // LuaObject_Destruct
     eax = esp + 0x90;
     push(c, eax);
     ecx = esp + 0x60;
     push(c, ecx);
     ecx = esp + 0x78;
-    enter(c, esp, 0xB67080u, 0xA80AFAu);  // LuaObject_IterateFirst
+    enter(c, esp, game::exe::fn::mission::firstPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xB7A);  // LuaObject_IterateFirst
     edx = esp + 0x5C;
     push(c, edx);
     ecx = esp + 0x74;
-    enter(c, esp, 0xB66420u, 0xA80B08u);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xB88);  // LuaObject_IsUnbound
     if (u8(eax) != 0) goto atA80C9B;
 atA80B10:
     esi = 0;
-    memory<u32>(esp + 0x34) = 0xCEB130u;
+    memory<u32>(esp + 0x34) = game::exe::vtable::EffectsCounted;
     memory<u32>(esp + 0x38) = 1;
-    memory<u32>(esp + 0x34) = 0xD5ABB0u;
+    memory<u32>(esp + 0x34) = game::exe::var::rdata::rdata_D5ABB0;
     memory<u32>(esp + 0x3C) = esi;
     memory<u32>(esp + 0x40) = esi;
     ecx = esp + 0x90;
     memory<u8>(esp + 0x8FC) = u8(0x26u);
-    enter(c, esp, 0xB662B0u, 0xA80B46u);  // LuaObject_GetString
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xBC6);  // LuaObject_GetString
     ebx = eax;
     if (ebx == esi) goto atA80B5F;
     edx = eax + 1;
@@ -719,20 +719,20 @@ atA80B61:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA80B83u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC03);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA80B8Au);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC0A);  // SizedStoragePool_ReturnBlock
 atA80B8A:
     memory<u32>(esp + 0x40) = edi;
     memory<u32>(esp + 0x3C) = edi;
     goto atA80BEA;
 atA80B94:
     edi = esi + 1;
-    enter(c, esp, 0x419CC0u, 0xA80B9Cu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC1C);  // SizedStoragePool_GetSingleton
     push(c, 1);
     push(c, edi);
     ecx = eax;
-    enter(c, esp, 0xBD1120u, 0xA80BA6u);  // SizedStoragePool_AllocateBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC26);  // SizedStoragePool_AllocateBlock
     edi = eax;
     eax = memory<u32>(esp + 0x40);
     if (eax == 0) goto atA80BC7;
@@ -741,9 +741,9 @@ atA80B94:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xA80BC0u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC40);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA80BC7u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC47);  // SizedStoragePool_ReturnBlock
 atA80BC7:
     memory<u32>(esp + 0x3C) = esi;
     memory<u32>(esp + 0x40) = edi;
@@ -755,30 +755,30 @@ atA80BD7:
     push(c, eax);
     push(c, ebx);
     push(c, ecx);
-    enter(c, esp, 0xBF7680u, 0xA80BE7u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC67);  // _memcpy
     esp += 0xCu;
 atA80BEA:
     eax = esp + 0x34;
     edi = ebp + 0xA4;
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0xA7F9F0u, 0xA80BFCu);  // SoundListenerTable_AppendCopy
+    enter(c, esp, game::exe::fn::sound::BSP_SoundListenerTable_AppendCopy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC7C);  // SoundListenerTable_AppendCopy
     esi = memory<u32>(esp + 0x40);
     if (esi != 0) goto atA80C09;
-    esi = 0xF8BBE0u;
+    esi = game::exe::var::data::data_F8BBE0;
 atA80C09:
     push(c, esi);
     ecx = edi;
-    enter(c, esp, 0xA7AE00u, 0xA80C11u);  // SoundListenerTable_FindIndexOrZero
+    enter(c, esp, game::exe::fn::sound::BSP_SoundListenerTable_FindIndexOrZero, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xC91);  // SoundListenerTable_FindIndexOrZero
     ecx = memory<u32>(ebp + 0x10C);
     if (ecx == eax) goto atA80C2F;
     memory<u32>(ebp + 0x110) = ecx;
     push(c, esi);
     ecx = edi;
     memory<u32>(ebp + 0x10C) = eax;
-    enter(c, esp, 0xA7AE80u, 0xA80C2Fu);  // SoundListenerTable_SelectByName
+    enter(c, esp, game::exe::fn::sound::BSP_SoundListenerTable_SelectByName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xCAF);  // SoundListenerTable_SelectByName
 atA80C2F:
-    memory<u32>(esp + 0x34) = 0xD5ABB0u;
+    memory<u32>(esp + 0x34) = game::exe::var::rdata::rdata_D5ABB0;
     ecx = memory<u32>(esp + 0x40);
     { const u32 result = u32(ecx); zero = result == 0; }
     memory<u8>(esp + 0x8FC) = u8(0x27u);
@@ -788,83 +788,83 @@ atA80C2F:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA80C57u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xCD7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA80C5Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xCDE);  // SizedStoragePool_ReturnBlock
 atA80C5E:
     ecx = esp + 0x34;
     memory<u8>(esp + 0x8FC) = u8(0x21u);
-    enter(c, esp, 0xBD30F0u, 0xA80C6Fu);  // RefCounted_DestroyBase_00bd30f0
+    enter(c, esp, game::exe::fn::counted::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xCEF);  // RefCounted_DestroyBase_00bd30f0
     ecx = esp + 0x90;
     push(c, ecx);
     edx = esp + 0x60;
     push(c, edx);
     ecx = esp + 0x78;
-    enter(c, esp, 0xB67190u, 0xA80C85u);  // LuaObject_IterateNext
+    enter(c, esp, game::exe::fn::mission::nextPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xD05);  // LuaObject_IterateNext
     eax = esp + 0x5C;
     push(c, eax);
     ecx = esp + 0x74;
-    enter(c, esp, 0xB66420u, 0xA80C93u);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xD13);  // LuaObject_IsUnbound
     if (u8(eax) == 0) goto atA80B10;
 atA80C9B:
     ecx = esp + 0x338;
     push(c, ecx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80CAFu);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AED8u);  // "Categories"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xD2F);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::Categories);  // "Categories"
     edx = esp + 0x314;
     setLow(ebx, 0x28u);
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(u8(ebx));
-    enter(c, esp, 0xB67800u, 0xA80CCCu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xD4C);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x74;
     memory<u8>(esp + 0x900) = u8(0x29u);
-    enter(c, esp, 0xB67690u, 0xA80CDEu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xD5E);  // LuaObject_Assign
     ecx = esp + 0x310;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA80CF1u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xD71);  // LuaObject_Destruct
     ecx = esp + 0x338;
     memory<u8>(esp + 0x8FC) = u8(0x21u);
-    enter(c, esp, 0xB67700u, 0xA80D05u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xD85);  // LuaObject_Destruct
     eax = esp + 0x90;
     push(c, eax);
     ecx = esp + 0x60;
     push(c, ecx);
     ecx = esp + 0x78;
-    enter(c, esp, 0xB67080u, 0xA80D1Bu);  // LuaObject_IterateFirst
+    enter(c, esp, game::exe::fn::mission::firstPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xD9B);  // LuaObject_IterateFirst
     edx = esp + 0x5C;
     push(c, edx);
     ecx = esp + 0x74;
-    enter(c, esp, 0xB66420u, 0xA80D29u);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xDA9);  // LuaObject_IsUnbound
     if (u8(eax) != 0) goto atA80F53;
     ebx = ebp + 0x98;
 atA80D37:
     push(c, 0x20u);
-    enter(c, esp, 0xBF681Bu, 0xA80D3Eu);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xDBE);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0xC8) = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u8>(esp + 0x8FC) = u8(0x2Au);
     if (zero) goto atA80D5F;
     ecx = eax;
-    enter(c, esp, 0xA7C350u, 0xA80D5Bu);  // SoundClass_Construct
+    enter(c, esp, game::exe::fn::sound::BSP_SoundClass_Construct, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xDDB);  // SoundClass_Construct
     esi = eax;
     goto atA80D61;
 atA80D5F:
     esi = 0;
 atA80D61:
     memory<u32>(esp + 0xF8) = esi;
-    push(c, 0xCE8ED0u);  // "Name"
+    push(c, game::exe::var::text::Name);  // "Name"
     eax = esp + 0x364;
     push(c, eax);
     ecx = esp + 0x98;
     memory<u8>(esp + 0x904) = u8(0x2Bu);
-    enter(c, esp, 0xB67800u, 0xA80D89u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE09);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x8FC) = u8(0x2Cu);
-    enter(c, esp, 0xB662B0u, 0xA80D98u);  // LuaObject_GetString
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE18);  // LuaObject_GetString
     ebp = eax;
     { const u32 result = u32(ebp); zero = result == 0; }
     memory<u32>(esp + 0x30) = ebp;
@@ -889,9 +889,9 @@ atA80DB6:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xA80DD4u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE54);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA80DDBu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE5B);  // SizedStoragePool_ReturnBlock
 atA80DDB:
     eax = 0;
     memory<u32>(esi + 0x1C) = eax;
@@ -899,11 +899,11 @@ atA80DDB:
     goto atA80E24;
 atA80DE5:
     ebp = edi + 1;
-    enter(c, esp, 0x419CC0u, 0xA80DEDu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE6D);  // SizedStoragePool_GetSingleton
     push(c, 1);
     push(c, ebp);
     ecx = eax;
-    enter(c, esp, 0xBD1120u, 0xA80DF7u);  // SizedStoragePool_AllocateBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE77);  // SizedStoragePool_AllocateBlock
     ecx = memory<u32>(esi + 0x18);
     ebp = eax;
     eax = memory<u32>(esi + 0x1C);
@@ -912,9 +912,9 @@ atA80DE5:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xA80E0Fu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE8F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA80E16u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xE96);  // SizedStoragePool_ReturnBlock
 atA80E16:
     memory<u32>(esi + 0x1C) = ebp;
     memory<u32>(esi + 0x18) = edi;
@@ -927,34 +927,34 @@ atA80E24:
     push(c, ecx);
     push(c, ebp);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xA80E36u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xEB6);  // _memcpy
     esp += 0xCu;
 atA80E39:
     ecx = esp + 0x360;
     memory<u8>(esp + 0x8FC) = u8(0x2Bu);
-    enter(c, esp, 0xB67700u, 0xA80E4Du);  // LuaObject_Destruct
-    push(c, 0xD5AE30u);  // "Volume"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xECD);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Volume);  // "Volume"
     ecx = esp + 0x38C;
     push(c, ecx);
     ecx = esp + 0x98;
-    enter(c, esp, 0xB67800u, 0xA80E66u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xEE6);  // LuaObject_GetByName
     fpu.push(1.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = eax;
     memory<u8>(esp + 0x900) = u8(0x2Du);
-    enter(c, esp, 0xB66330u, 0xA80E7Bu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xEFB);  // LuaReference_GetFloatOrDefault
     memory<float>(esp + 0x30) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x30));
     ecx = esp + 0x388;
     memory<float>(esi + 0x10) = float(fpu.pop());
     memory<u8>(esp + 0x8FC) = u8(0x2Bu);
-    enter(c, esp, 0xB67700u, 0xA80E9Au);  // LuaObject_Destruct
-    ebp = memory<u32>(0xCE221Cu);
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xF1A);  // LuaObject_Destruct
+    ebp = memory<u32>(game::exe::var::imports::interlockedIncrement);
     edi = esi + 4;
     push(c, edi);
     memory<u32>(esp + 0xC8) = esi;
-    enter(c, esp, ebp, 0xA80EADu);
+    enter(c, esp, ebp, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xF2D);
     edx = memory<u32>(esp + 0x44);
     eax = memory<u32>(edx + 0x9C);
     memory<u32>(esi + 8) = eax;
@@ -968,7 +968,7 @@ atA80E39:
 atA80ED6:
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, 0xA7BBE0u, 0xA80EDEu);  // SoundClassTable_Reserve
+    enter(c, esp, game::exe::fn::sound::BSP_SoundClassTable_Reserve, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xF5E);  // SoundClassTable_Reserve
 atA80EDE:
     eax = memory<u32>(ebx + 4);
     ecx = memory<u32>(ebx);
@@ -976,71 +976,71 @@ atA80EDE:
     if (eax == 0) goto atA80EEF;
     push(c, edi);
     memory<u32>(eax) = esi;
-    enter(c, esp, ebp, 0xA80EEFu);
+    enter(c, esp, ebp, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xF6F);
 atA80EEF:
-    ebp = memory<u32>(0xCE2220u);
+    ebp = memory<u32>(game::exe::var::imports::interlockedDecrement);
     memory<u32>(ebx + 4) += 1;
     push(c, edi);
     memory<u8>(esp + 0x900) = u8(0x2Bu);
-    enter(c, esp, ebp, 0xA80F04u);
+    enter(c, esp, ebp, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xF84);
     if (eax != 0) goto atA80F10;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, eax, 0xA80F10u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xF90);
 atA80F10:
     push(c, edi);
     memory<u8>(esp + 0x900) = u8(0x21u);
-    enter(c, esp, ebp, 0xA80F1Bu);
+    enter(c, esp, ebp, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xF9B);
     if (eax != 0) goto atA80F27;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, eax, 0xA80F27u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xFA7);
 atA80F27:
     ecx = esp + 0x90;
     push(c, ecx);
     edx = esp + 0x60;
     push(c, edx);
     ecx = esp + 0x78;
-    enter(c, esp, 0xB67190u, 0xA80F3Du);  // LuaObject_IterateNext
+    enter(c, esp, game::exe::fn::mission::nextPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xFBD);  // LuaObject_IterateNext
     eax = esp + 0x5C;
     push(c, eax);
     ecx = esp + 0x74;
-    enter(c, esp, 0xB66420u, 0xA80F4Bu);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xFCB);  // LuaObject_IsUnbound
     if (u8(eax) == 0) goto atA80D37;
 atA80F53:
     ecx = esp + 0x3D8;
     push(c, ecx);
     ecx = esp + 0x42C;
-    enter(c, esp, 0xB67980u, 0xA80F67u);  // LuaStateOwner_GetGlobals
-    push(c, 0xD5AECCu);  // "SoundTypes"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0xFE7);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::SoundTypes);  // "SoundTypes"
     edx = esp + 0x3B4;
     setLow(ebx, 0x30u);
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x904) = u8(u8(ebx));
-    enter(c, esp, 0xB67800u, 0xA80F84u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1004);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x74;
     memory<u8>(esp + 0x900) = u8(0x31u);
-    enter(c, esp, 0xB67690u, 0xA80F96u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1016);  // LuaObject_Assign
     ecx = esp + 0x3B0;
     memory<u8>(esp + 0x8FC) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA80FA9u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1029);  // LuaObject_Destruct
     ecx = esp + 0x3D8;
     memory<u8>(esp + 0x8FC) = u8(0x21u);
-    enter(c, esp, 0xB67700u, 0xA80FBDu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x103D);  // LuaObject_Destruct
     eax = esp + 0x90;
     push(c, eax);
     ecx = esp + 0x60;
     push(c, ecx);
     ecx = esp + 0x78;
-    enter(c, esp, 0xB67080u, 0xA80FD3u);  // LuaObject_IterateFirst
+    enter(c, esp, game::exe::fn::mission::firstPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1053);  // LuaObject_IterateFirst
     edx = esp + 0x5C;
     push(c, edx);
     ecx = esp + 0x74;
-    enter(c, esp, 0xB66420u, 0xA80FE1u);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1061);  // LuaObject_IsUnbound
     if (u8(eax) != 0) goto atA813F9;
     eax = memory<u32>(esp + 0x44);
     eax += 0x38u;
@@ -1055,7 +1055,7 @@ atA80FF4:
     memory<u32>(esp + 0x58) = ebx;
     ecx = esp + 0x5C;
     memory<u8>(esp + 0x8FC) = u8(0x32u);
-    enter(c, esp, 0xB662B0u, 0xA8101Du);  // LuaObject_GetString
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x109D);  // LuaObject_GetString
     ebp = eax;
     if (ebp == ebx) goto atA81066;
     esi = ebp;
@@ -1067,11 +1067,11 @@ atA81028:
     esi -= ecx;
     if (esi == ebx) goto atA81066;
     edi = esi + 1;
-    enter(c, esp, 0x419CC0u, 0xA8103Fu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x10BF);  // SizedStoragePool_GetSingleton
     push(c, 1);
     push(c, edi);
     ecx = eax;
-    enter(c, esp, 0xBD1120u, 0xA81049u);  // SizedStoragePool_AllocateBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x10C9);  // SizedStoragePool_AllocateBlock
     { const u32 result = u32(eax); zero = result == 0; }
     edi = eax;
     memory<u32>(esp + 0x4C) = edi;
@@ -1081,30 +1081,30 @@ atA81028:
     push(c, esi);
     push(c, ebp);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xA81063u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x10E3);  // _memcpy
     esp += 0xCu;
 atA81066:
     ecx = esp + 0xD4;
-    enter(c, esp, 0xB65F50u, 0xA81072u);  // LuaObject_Construct
+    enter(c, esp, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x10F2);  // LuaObject_Construct
     ecx = esp + 0xFC;
     memory<u8>(esp + 0x8FC) = u8(0x33u);
-    enter(c, esp, 0xB65F50u, 0xA81086u);  // LuaObject_Construct
+    enter(c, esp, game::exe::fn::luaObject::construct, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1106);  // LuaObject_Construct
     ecx = esp + 0xFC;
     push(c, ecx);
     edx = esp + 0xD8;
     push(c, edx);
     ecx = esp + 0x98;
     memory<u8>(esp + 0x904) = u8(0x34u);
-    enter(c, esp, 0xB67080u, 0xA810AAu);  // LuaObject_IterateFirst
+    enter(c, esp, game::exe::fn::mission::firstPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x112A);  // LuaObject_IterateFirst
     eax = esp + 0xD4;
     push(c, eax);
     ecx = esp + 0x94;
-    enter(c, esp, 0xB66420u, 0xA810BEu);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x113E);  // LuaObject_IsUnbound
     if (u8(eax) != 0) goto atA812AA;
     goto atA810D0;
 atA810D0:
     ecx = esp + 0xD4;
-    enter(c, esp, 0xB662B0u, 0xA810DCu);  // LuaObject_GetString
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x115C);  // LuaObject_GetString
     ebp = 0;
     esi = eax;
     memory<u32>(esp + 0xAC) = ebp;
@@ -1118,7 +1118,7 @@ atA810F1:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0xB4;
-    enter(c, esp, 0x41DD40u, 0xA8110Bu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x118B);  // NativeString_Resize
     edi = memory<u32>(esp + 0xB0);
     if (edi == ebp) goto atA8112B;
     ecx = memory<u32>(esp + 0xAC);
@@ -1126,12 +1126,12 @@ atA810F1:
     push(c, ecx);
     push(c, esi);
     push(c, edi);
-    enter(c, esp, 0xBF7680u, 0xA81128u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x11A8);  // _memcpy
     esp += 0xCu;
 atA8112B:
     ecx = esp + 0xFC;
     memory<u8>(esp + 0x8FC) = u8(0x35u);
-    enter(c, esp, 0xB662B0u, 0xA8113Fu);  // LuaObject_GetString
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x11BF);  // LuaObject_GetString
     esi = eax;
     memory<u32>(esp + 0xA4) = ebp;
     memory<u32>(esp + 0xA8) = ebp;
@@ -1144,7 +1144,7 @@ atA81152:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0xAC;
-    enter(c, esp, 0x41DD40u, 0xA8116Cu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x11EC);  // NativeString_Resize
     ebp = memory<u32>(esp + 0xA8);
     if (ebp == 0) goto atA8118C;
     edx = memory<u32>(esp + 0xA4);
@@ -1152,26 +1152,26 @@ atA81152:
     push(c, edx);
     push(c, esi);
     push(c, ebp);
-    enter(c, esp, 0xBF7680u, 0xA81189u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1209);  // _memcpy
     esp += 0xCu;
 atA8118C:
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u8>(esp + 0x8FC) = u8(0x36u);
     eax = edi;
     if (!zero) goto atA8119F;
-    eax = 0xF8BBE0u;
+    eax = game::exe::var::data::data_F8BBE0;
 atA8119F:
     ecx = memory<u32>(esp + 0x44);
     push(c, eax);
     ecx += 0xA4u;
-    enter(c, esp, 0xA7AE00u, 0xA811AFu);  // SoundListenerTable_FindIndexOrZero
+    enter(c, esp, game::exe::fn::sound::BSP_SoundListenerTable_FindIndexOrZero, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x122F);  // SoundListenerTable_FindIndexOrZero
     edi = eax;
     if (s32(edi) < s32(ebx)) goto atA81203;
     esi = edi + 1;
     if (s32(esi) <= s32(memory<u32>(esp + 0x58))) goto atA811CC;
     push(c, esi);
     ecx = esp + 0x54;
-    enter(c, esp, 0xA7A9E0u, 0xA811C8u);  // SoundSamplePointers_Reserve
+    enter(c, esp, game::exe::fn::sound::BSP_SoundSamplePointers_Reserve, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1248);  // SoundSamplePointers_Reserve
     ebx = memory<u32>(esp + 0x54);
 atA811CC:
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
@@ -1201,7 +1201,7 @@ atA81203:
     ecx = esp + 0xA4;
     push(c, ecx);
     ecx = memory<u32>(esp + 0x48);
-    enter(c, esp, 0xA7B120u, 0xA81214u);  // SoundSystem_FindChannelGroup
+    enter(c, esp, game::exe::fn::sound::BSP_SoundSystem_FindChannelGroup, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1294);  // SoundSystem_FindChannelGroup
     { const u32 result = u32(ebp); zero = result == 0; }
     edx = memory<u32>(esp + 0x50);
     memory<u32>(edx + edi * 4) = eax;
@@ -1212,9 +1212,9 @@ atA81203:
     eax += 1;
     push(c, eax);
     push(c, ebp);
-    enter(c, esp, 0x419CC0u, 0xA8123Au);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x12BA);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA81241u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x12C1);  // SizedStoragePool_ReturnBlock
 atA81241:
     ecx = memory<u32>(esp + 0xB0);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -1225,20 +1225,20 @@ atA81241:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA81267u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x12E7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA8126Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x12EE);  // SizedStoragePool_ReturnBlock
 atA8126E:
     eax = esp + 0xFC;
     push(c, eax);
     ecx = esp + 0xD8;
     push(c, ecx);
     ecx = esp + 0x98;
-    enter(c, esp, 0xB67190u, 0xA8128Au);  // LuaObject_IterateNext
+    enter(c, esp, game::exe::fn::mission::nextPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x130A);  // LuaObject_IterateNext
     edx = esp + 0xD4;
     push(c, edx);
     ecx = esp + 0x94;
-    enter(c, esp, 0xB66420u, 0xA8129Eu);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x131E);  // LuaObject_IsUnbound
     if (u8(eax) == 0) goto atA810D0;
     edi = memory<u32>(esp + 0x4C);
 atA812AA:
@@ -1251,7 +1251,7 @@ atA812AA:
 atA812C2:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xA7FBD0u, 0xA812CAu);  // SoundConfiguredTypes_Reserve
+    enter(c, esp, game::exe::fn::sound::BSP_SoundConfiguredTypes_Reserve, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x134A);  // SoundConfiguredTypes_Reserve
 atA812CA:
     eax = memory<u32>(esi + 4);
     ecx = memory<u32>(esi);
@@ -1263,22 +1263,22 @@ atA812CA:
     if (zero) goto atA812F2;
     edx = esp + 0x48;
     push(c, edx);
-    enter(c, esp, 0xA7FB50u, 0xA812F2u);  // SoundConfiguredType_CopyConstruct
+    enter(c, esp, game::exe::fn::sound::BSP_SoundConfiguredType_CopyConstruct, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1372);  // SoundConfiguredType_CopyConstruct
 atA812F2:
     memory<u32>(esi + 4) += 1;
     ecx = esp + 0xFC;
     memory<u8>(esp + 0x8FC) = u8(0x33u);
-    enter(c, esp, 0xB67700u, 0xA8130Au);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x138A);  // LuaObject_Destruct
     ecx = esp + 0xD4;
     memory<u8>(esp + 0x8FC) = u8(0x32u);
-    enter(c, esp, 0xB67700u, 0xA8131Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x139E);  // LuaObject_Destruct
     eax = memory<u32>(esp + 0x58);
     { const u32 result = u32(eax); less = s32(result) < 0; }
     memory<u8>(esp + 0x8FC) = u8(0x38u);
     if (!less) goto atA8136D;
     if (s32(eax) >= 1) goto atA8136D;
     push(c, 4);
-    enter(c, esp, 0xBF55BEu, 0xA8133Au);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x13BA);  // operator_new
     esp += 4;
     { const u32 result = u32(ebx); zero = result == 0; less = s32(result) < 0; }
     esi = eax;
@@ -1297,7 +1297,7 @@ atA81354:
 atA8135C:
     eax = memory<u32>(esp + 0x50);
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0xA81366u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x13E6);  // _free_00bf6989
     esp += 4;
     memory<u32>(esp + 0x50) = esi;
 atA8136D:
@@ -1324,7 +1324,7 @@ atA81396:
 atA8139D:
     edx = memory<u32>(esp + 0x50);
     push(c, edx);
-    enter(c, esp, 0xBF6989u, 0xA813A7u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1427);  // _free_00bf6989
     esp += 4;
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u8>(esp + 0x8FC) = u8(0x21u);
@@ -1334,34 +1334,34 @@ atA8139D:
     eax += 1;
     push(c, eax);
     push(c, edi);
-    enter(c, esp, 0x419CC0u, 0xA813C6u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1446);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA813CDu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x144D);  // SizedStoragePool_ReturnBlock
 atA813CD:
     eax = esp + 0x90;
     push(c, eax);
     ecx = esp + 0x60;
     push(c, ecx);
     ecx = esp + 0x78;
-    enter(c, esp, 0xB67190u, 0xA813E3u);  // LuaObject_IterateNext
+    enter(c, esp, game::exe::fn::mission::nextPair, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1463);  // LuaObject_IterateNext
     edx = esp + 0x5C;
     push(c, edx);
     ecx = esp + 0x74;
-    enter(c, esp, 0xB66420u, 0xA813F1u);  // LuaObject_IsUnbound
+    enter(c, esp, game::exe::fn::mission::pairsOver, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x1471);  // LuaObject_IsUnbound
     if (u8(eax) == 0) goto atA80FF4;
 atA813F9:
     ecx = esp + 0x90;
     memory<u8>(esp + 0x8FC) = u8(0x20u);
-    enter(c, esp, 0xB67700u, 0xA8140Du);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x148D);  // LuaObject_Destruct
     ecx = esp + 0x5C;
     memory<u8>(esp + 0x8FC) = u8(0x1Fu);
-    enter(c, esp, 0xB67700u, 0xA8141Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x149E);  // LuaObject_Destruct
     ecx = esp + 0x70;
     memory<u8>(esp + 0x8FC) = u8(0);
-    enter(c, esp, 0xB67700u, 0xA8142Fu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x14AF);  // LuaObject_Destruct
     ecx = esp + 0x428;
     memory<u32>(esp + 0x8FC) = 0xFFFFFFFFu;
-    enter(c, esp, 0xB669A0u, 0xA81446u);  // LuaStateOwner_Close_00b669a0
+    enter(c, esp, game::exe::fn::mission::endScripts, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration + 0x14C6);  // LuaStateOwner_Close_00b669a0
     ecx = memory<u32>(esp + 0x8F4);
     edi = pop(c);
     memory<u32>(x32::g_fs) = ecx;
@@ -1374,7 +1374,7 @@ atA813F9:
 }
 
 x32::Rep rows[] = {
-    {0xA7FF80, "auto_sound", "SoundSystem_InitializeLuaConfiguration", enter_A7FF80},
+    {s32(game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration), "auto_sound", "SoundSystem_InitializeLuaConfiguration", enter_A7FF80},
 };
 const bool installed = install(rows);
 }  // namespace

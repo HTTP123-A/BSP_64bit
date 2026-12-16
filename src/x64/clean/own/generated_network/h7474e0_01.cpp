@@ -26,7 +26,7 @@ UnitInstance* SessionMessage_LANDFORT_CREATE_CreateEntity(SessionMessage* self) 
 // ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
-    {0x7474E0, "auto_network", "SessionMessage_LANDFORT_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_CreateEntity)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_CREATE_CreateEntity), "auto_network", "SessionMessage_LANDFORT_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_CreateEntity)},
 };
 const bool installed = install(rows);
 }  // namespace

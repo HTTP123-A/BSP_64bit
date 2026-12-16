@@ -197,7 +197,7 @@ void enter_9039D0(Cpu& c) {
     const Fpu fpu{c};
     bool carry = false, zero = false;
     push(c, ecx);
-    { const u32 bits = memory<u32>(0xD7A240u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A240); x0 = {}; x0.u[0] = bits; }
     push(c, ebp);
     push(c, esi);
     esi = memory<u32>(ecx + 0x34C);
@@ -218,7 +218,7 @@ at9039F3:
     memory<float>(esp + 4) = float(fpu.pop());
     fpu.push(memory<float>(ebx));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, edx, 0x903A12u);
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_World_LandscapeAt + 0x42);
     memory<float>(esp + 0x18) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     fpu.push(memory<float>(esp + 0x18));
@@ -262,17 +262,17 @@ bool World_SegmentBlockedByGround(World* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x8F9C20, "auto_scene", "function_8F9C20", GAME_REGISTERS(function_8F9C20)},
-    {0x8F9C90, "auto_scene", "function_8F9C90", GAME_REGISTERS(function_8F9C90)},
-    {0x8F9DA0, "auto_scene", "function_8F9DA0", GAME_REGISTERS(function_8F9DA0)},
-    {0x8FA640, "auto_scene", "function_8FA640", GAME_MEMBER(function_8FA640)},
-    {0x8FAD80, "auto_scene", "function_8FAD80", GAME_MEMBER(function_8FAD80)},
-    {0x8FAE80, "auto_scene", "function_8FAE80", GAME_MEMBER(function_8FAE80)},
-    {0x8FB890, "auto_scene", "Entity_IsLiveOtherParty", GAME_REGISTERS(Entity_IsLiveOtherParty)},
-    {0x9035E0, "auto_scene", "SceneNode_DestroySubtree", GAME_MEMBER(SceneNode_DestroySubtree)},
-    {0x9037F0, "auto_scene", "World_AllocateEntityChains", GAME_MEMBER(World_AllocateEntityChains)},
-    {0x9039D0, "auto_scene", "World_LandscapeAt", enter_9039D0},
-    {0x903BC0, "auto_scene", "World_SegmentBlockedByGround", GAME_MEMBER(World_SegmentBlockedByGround)},
+    {EXE_ROW(fn::scene::fn_8F9C20), "auto_scene", "function_8F9C20", GAME_REGISTERS(function_8F9C20)},
+    {EXE_ROW(fn::scene::fn_8F9C90), "auto_scene", "function_8F9C90", GAME_REGISTERS(function_8F9C90)},
+    {EXE_ROW(fn::scene::function_8F9DA0), "auto_scene", "function_8F9DA0", GAME_REGISTERS(function_8F9DA0)},
+    {EXE_ROW(fn::scene::function_8FA640), "auto_scene", "function_8FA640", GAME_MEMBER(function_8FA640)},
+    {EXE_ROW(fn::scene::function_8FAD80), "auto_scene", "function_8FAD80", GAME_MEMBER(function_8FAD80)},
+    {EXE_ROW(fn::scene::function_8FAE80), "auto_scene", "function_8FAE80", GAME_MEMBER(function_8FAE80)},
+    {EXE_ROW(fn::other::BSP_Entity_IsLiveOtherParty), "auto_scene", "Entity_IsLiveOtherParty", GAME_REGISTERS(Entity_IsLiveOtherParty)},
+    {EXE_ROW(fn::other::BSP_SceneNode_DestroySubtree), "auto_scene", "SceneNode_DestroySubtree", GAME_MEMBER(SceneNode_DestroySubtree)},
+    {EXE_ROW(fn::scene::World_AllocateEntityChains), "auto_scene", "World_AllocateEntityChains", GAME_MEMBER(World_AllocateEntityChains)},
+    {s32(game::exe::fn::ocean::BSP_World_LandscapeAt), "auto_scene", "World_LandscapeAt", enter_9039D0},
+    {EXE_ROW(fn::planes::groundBetween), "auto_scene", "World_SegmentBlockedByGround", GAME_MEMBER(World_SegmentBlockedByGround)},
 };
 extern "C" const x32::Fn k3a_008F9C20 = GAME_REGISTERS(function_8F9C20); extern "C" void k3_008F9C20(x32::Cpu& c) { k3a_008F9C20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F9C90 = GAME_REGISTERS(function_8F9C90); extern "C" void k3_008F9C90(x32::Cpu& c) { k3a_008F9C90(c); }   // K3 direct target

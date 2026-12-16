@@ -38,7 +38,7 @@ void AirField_Serialize(AirField* self, Archive* archive) {
 }
 
 x32::Rep rows[] = {
-    {0x6D37E0, "auto_save", "AirField_Serialize", GAME_MEMBER(AirField_Serialize)},
+    {EXE_ROW(fn::save::AirField_Serialize), "auto_save", "AirField_Serialize", GAME_MEMBER(AirField_Serialize)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -3,7 +3,9 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/geometry.h"
 #include <cstdio>
+#include "../exe/addresses.h"
 
+namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 namespace {
 constexpr float kDegree = 0.017453289f;
@@ -44,7 +46,7 @@ Picture pictureOf(const Picture::Corner& from, const Picture::Corner& to) {
 }  // namespace
 
 // ---- pictures
-void* findPicture(const char* name) { return call<void*>(calls::kFindPicture, global<Ref<void>>(calls::kAtlas), {name}); }
+void* findPicture(const char* name) { return call<void*>(exe::fn::effects::findPicture, global<Ref<void>>(exe::var::effects::atlas), {name}); }
 PictureSeries::PictureSeries(const char* texture) : prefix(Words(texture)[0]), extension(prefix), isSeries(false) {
     // names with spaces are not cut
     std::snprintf(prefix.text, sizeof(prefix.text), "%s", texture ? texture : "");
@@ -73,7 +75,7 @@ int PictureSeries::count() const {
 
 // ---- what all kinds have in common
 void ParticleKind::construct(const String& newName, SystemKind* owner, EmitterKind* from) {
-    table = calls::kParticleTable;
+    table = exe::vtable::EffectsParticle;
     users = 1;
     name.construct(newName.view());
     setRef(system, owner);
@@ -91,12 +93,12 @@ void ParticleKind::construct(const String& newName, SystemKind* owner, EmitterKi
     addPicture({0.0f, 0.0f}, {0.98f, 0.98f});
 }
 void ParticleKind::destroy() {
-    table = calls::kParticleTable;
+    table = exe::vtable::EffectsParticle;
     endCurves(this, kCurves);
     release(pictures.items.get());
     pictures = {};
     name.destroy();
-    call(calls::kEndCounted, this);
+    call(exe::fn::counted::end, this);
 }
 void ParticleKind::addPicture(const Picture::Corner& from, const Picture::Corner& to) { pictures.append(pictureOf(from, to)); }
 void ParticleKind::limitPictures() {
@@ -109,7 +111,7 @@ bool ParticleKind::loadPictures(const char* texture) {
     if (const void* picture = findPicture(texture)) addPicture(cornersOf(picture)[0], cornersOf(picture)[1]);
     else {                                                                // a texture of its own; loaded now so that it is there later
         const OwnedString file(texture);
-        auto* loaded = callVirtual<CountedObject*>(global<Ref<void>>(calls::kRenderer).get(), 25, {&file, 0});
+        auto* loaded = callVirtual<CountedObject*>(global<Ref<void>>(exe::var::mission::renderer).get(), 25, {&file, 0});
         addPicture({0.0f, 0.0f}, {1.0f, 1.0f});
         if (loaded && _InterlockedDecrement(reinterpret_cast<long*>(&loaded->users)) == 0) callVirtual(loaded, 0);
     }
@@ -136,7 +138,7 @@ bool ParticleKind::readSwitch(const char* text) {
     const Words words(text);
     const Word switchName = words[0], value = words[1];
     if (switchName.is("Texture")) loadPictures(value.text);
-    else if (switchName.is("Layer")) layer = system->findLayer(value.text);
+    else if (switchName.is("Layer")) layer = system->findLayer(value.text, static_cast<s32>(std::strlen(value.text)));
     else if (switchName.is("Shader")) callVirtual(this, 4, {value.text}); // setShader; models and tracers have none
     else {
         for (const SwitchName& s : kSwitches)
@@ -157,13 +159,11 @@ bool ParticleKind::readCurve(const char* param, CurveKeys& keys, float spread) {
 
 // ---- the kinds one by one
 void SpriteKind::setSize(Curve* curve) {
-    if (size.get() != curve) endCurve(size);
-    setRef(size, curve);
+    setRef(size, curve);                                                  // as B08870 / AF80F0: the reader sets it once on a new kind, an old curve is not ended here
     largestSize = curve ? curve->highest() : 0.0f;
 }
 void ObjectKind::setSize(Curve* curve) {
-    if (size.get() != curve) endCurve(size);
-    setRef(size, curve);
+    setRef(size, curve);                                                  // as B08870 / AF80F0: the reader sets it once on a new kind, an old curve is not ended here
     sizeAtStart = curve ? curve->at(0.0f) : 0.0f;
 }
 void AxialKind::findAxis() { axis = turnFromAngles(1.5707964f - elevation * kDegree, heading * kDegree, 0.0f).up; }
@@ -176,18 +176,18 @@ void AxialKind::setAlignment(const char* name) {
 // NAME.mdl, or NAME01.mdl: then all numbers from there on
 void ObjectKind::loadModels(const char* file) {
     models.resize(0);
-    void* files = global<Ref<void>>(calls::kFileSystem).get();
+    void* files = global<Ref<void>>(exe::var::mission::fileSystem).get();
     OwnedString resolved(file ? file : "");
-    call(calls::kResolveName, files, {&resolved});
+    call(exe::fn::effects::resolveName, files, {&resolved});
     const std::string path(resolved.view());
     const size_t dot = path.rfind('.');
     const std::string stem = path.substr(0, dot), extension = dot == std::string::npos ? std::string() : path.substr(dot);
     const auto load = [&](const std::string& name) {
         OwnedString wanted(name);
-        if (!call<bool>(calls::kResolveName, files, {&wanted})) return false;
-        const u32 manager = call(calls::kResources, 0), kind = global<u32>(calls::kResourceKind);
+        if (!call<bool>(exe::fn::effects::resolveName, files, {&wanted})) return false;
+        const u32 manager = call(exe::fn::effects::resources, 0), kind = global<u32>(exe::var::effects::resourceKind);
         Counted<CountedObject> model;                                     // ours already: the manager counted it
-        model.address = kind ? call(calls::kLoadResource, manager, {&wanted, kind}) : call(calls::kLoadDefaultResource, manager, {&wanted});
+        model.address = kind ? call(exe::fn::effects::loadResource, manager, {&wanted, kind}) : call(exe::fn::effects::loadDefaultResource, manager, {&wanted});
         models.reserve(models.count + 1);
         models.items[models.count++] = model;
         return true;
@@ -300,30 +300,30 @@ template <class KIND, u32 TABLE, ParticleKind::Shape SHAPE> KIND* constructKind(
     return kind;
 }
 void destroySprite(SpriteKind* kind) {
-    kind->table = calls::kSpriteBaseTable;
+    kind->table = exe::vtable::SpriteBase;
     endCurves(kind, kSpriteCurves);
     endCurve(kind->size);
     kind->destroy();
 }
 void destroyFloating(FloatingKind* kind) {
-    kind->table = calls::kFloatingBaseTable;
+    kind->table = exe::vtable::FloatingBase;
     endCurves(kind, kFloatingCurves);
     kind->destroy();
 }
 void destroyAxial(AxialKind* kind) {
-    kind->table = calls::kAxialBaseTable;
+    kind->table = exe::vtable::AxialBase;
     endCurves(kind, kAxialCurves);
     kind->destroy();
 }
 void destroyObject(ObjectKind* kind) {
-    kind->table = calls::kObjectTable;
+    kind->table = exe::vtable::EffectsObject;
     endCurves(kind, kObjectCurves);
     endCurve(kind->size);
     kind->models.destroy();
     kind->destroy();
 }
 void destroyTracer(TracerKind* kind) {
-    kind->table = calls::kTracerTable;
+    kind->table = exe::vtable::EffectsTracer;
     endCurves(kind, kTracerCurves);
     for (const ColourName& c : kTracerColours) endCurve((kind->*c.colour)[c.part]);
     release(kind->pictureList.get());
@@ -335,12 +335,13 @@ template <class KIND, u32 TABLE, ParticleKind::Shape SHAPE> ParticleKind* makeKi
 }  // namespace
 
 ParticleKind* createParticle(const String& name, const String& type, EmitterKind* emitter, TextFile& file) {
-    ParticleKind* kind = sameName(type, "SpriteParticle") ? makeKind<SpriteKind, calls::kSpriteTable, ParticleKind::kSprite>(name, emitter)
-        : sameName(type, "AxialParticle") ? makeKind<AxialKind, calls::kAxialTable, ParticleKind::kSprite>(name, emitter)
-        : sameName(type, "FloatingParticle") ? makeKind<FloatingKind, calls::kFloatingTable, ParticleKind::kFloating>(name, emitter)
-        : sameName(type, "ObjectParticle") ? makeKind<ObjectKind, calls::kObjectTable, ParticleKind::kObject>(name, emitter)
-        : sameName(type, "TracerParticle") ? makeKind<TracerKind, calls::kTracerTable, ParticleKind::kTracer>(name, emitter) : nullptr;
-    if (!kind) { file.skipBlock(); return nullptr; }                      // the game crashed
+    ParticleKind* kind = sameName(type, "SpriteParticle") ? makeKind<SpriteKind, exe::vtable::EffectsSprite, ParticleKind::kSprite>(name, emitter)
+        : sameName(type, "AxialParticle") ? makeKind<AxialKind, exe::vtable::EffectsAxial, ParticleKind::kSprite>(name, emitter)
+        : sameName(type, "FloatingParticle") ? makeKind<FloatingKind, exe::vtable::EffectsFloating, ParticleKind::kFloating>(name, emitter)
+        : sameName(type, "ObjectParticle") ? makeKind<ObjectKind, exe::vtable::EffectsObject, ParticleKind::kObject>(name, emitter)
+        : sameName(type, "TracerParticle") ? makeKind<TracerKind, exe::vtable::EffectsTracer, ParticleKind::kTracer>(name, emitter)
+        : reinterpret_cast<ParticleKind*>(emitter);                       // a type nobody knows: as B00CE0, the emitter's function 2 gets the block and the emitter is the answer
+    if (!kind) { file.skipBlock(); return nullptr; }                      // no emitter either: the game crashed
     callVirtual(kind, 2, {&file});
     return kind;
 }
@@ -378,11 +379,11 @@ x32::Rep rows[] = {
     {0xAF3B50, "particle_looks", "nameOfPicture", GAME_REGISTERS(nameOfPicture)},
     {0xAF80F0, "particle_looks", "setObjectSize", GAME_MEMBER(setObjectSize)},
     {0xAF8940, "particle_looks", "forgetModels", GAME_MEMBER(forgetModels)},
-    {0xAF89E0, "particle_looks", "constructObject", GAME_MEMBER((constructKind<ObjectKind, calls::kObjectTable, ParticleKind::kObject>))},
+    {0xAF89E0, "particle_looks", "constructObject", GAME_MEMBER((constructKind<ObjectKind, exe::vtable::EffectsObject, ParticleKind::kObject>))},
     {0xAF8A40, "particle_looks", "destroyObject", GAME_MEMBER(destroyObject)},
     {0xAF8BD0, "particle_looks", "readObject", GAME_MEMBER(readKind<ObjectKind>)},
     {0xAF9660, "particle_looks", "loadModels", GAME_MEMBER(loadModels)},
-    {0xB00770, "particle_looks", "constructFloating", GAME_MEMBER((constructKind<FloatingKind, calls::kFloatingTable, ParticleKind::kFloating>))},
+    {0xB00770, "particle_looks", "constructFloating", GAME_MEMBER((constructKind<FloatingKind, exe::vtable::EffectsFloating, ParticleKind::kFloating>))},
     {0xB00880, "particle_looks", "constructPicture", GAME_MEMBER(constructPicture)},
     {0xB00920, "particle_looks", "limitPictures", GAME_MEMBER(limitPictures)},
     {0xB00980, "particle_looks", "readParticleCurve", GAME_MEMBER(readParticleCurve)},
@@ -394,7 +395,7 @@ x32::Rep rows[] = {
     {0xB01150, "particle_looks", "constructParticle", GAME_MEMBER(constructParticle)},
     {0xB01350, "particle_looks", "loadPictures", GAME_MEMBER(loadPictures)},
     {0xB015C0, "particle_looks", "readParticleSwitch", GAME_MEMBER(readParticleSwitch)},
-    {0xB058E0, "particle_looks", "constructAxial", GAME_MEMBER((constructKind<AxialKind, calls::kAxialBaseTable, ParticleKind::kSprite>))},
+    {0xB058E0, "particle_looks", "constructAxial", GAME_MEMBER((constructKind<AxialKind, exe::vtable::AxialBase, ParticleKind::kSprite>))},
     {0xB05940, "particle_looks", "destroyAxial", GAME_MEMBER(destroyAxial)},
     {0xB05D00, "particle_looks", "findAxis", GAME_MEMBER(findAxis)},
     {0xB06210, "particle_looks", "setAxialShader", GAME_MEMBER(setShader)},
@@ -402,18 +403,18 @@ x32::Rep rows[] = {
     {0xB064A0, "particle_looks", "readAxial", GAME_MEMBER(readKind<AxialKind>)},
     {0xB06A90, "particle_looks", "pictureNumber", GAME_MEMBER(pictureNumber)},
     {0xB07660, "particle_looks", "nameAxialMaterial", GAME_MEMBER(nameAxialMaterial)},
-    {0xB076F0, "particle_looks", "constructFloatingBase", GAME_MEMBER((constructKind<FloatingKind, calls::kFloatingBaseTable, ParticleKind::kFloating>))},
+    {0xB076F0, "particle_looks", "constructFloatingBase", GAME_MEMBER((constructKind<FloatingKind, exe::vtable::FloatingBase, ParticleKind::kFloating>))},
     {0xB07730, "particle_looks", "destroyFloating", GAME_MEMBER(destroyFloating)},
     {0xB07C80, "particle_looks", "setFloatingShader", GAME_MEMBER(setShader)},
     {0xB07D60, "particle_looks", "readFloating", GAME_MEMBER(readKind<FloatingKind>)},
     {0xB087B0, "particle_looks", "nameFloatingMaterial", GAME_MEMBER(nameFloatingMaterial)},
-    {0xB08830, "particle_looks", "constructSprite", GAME_MEMBER((constructKind<SpriteKind, calls::kSpriteBaseTable, ParticleKind::kSprite>))},
+    {0xB08830, "particle_looks", "constructSprite", GAME_MEMBER((constructKind<SpriteKind, exe::vtable::SpriteBase, ParticleKind::kSprite>))},
     {0xB08870, "particle_looks", "setSpriteSize", GAME_MEMBER(setSpriteSize)},
     {0xB088B0, "particle_looks", "destroySprite", GAME_MEMBER(destroySprite)},
     {0xB089E0, "particle_looks", "setSpriteShader", GAME_MEMBER(setShader)},
     {0xB08AC0, "particle_looks", "readSprite", GAME_MEMBER(readKind<SpriteKind>)},
     {0xB0A000, "particle_looks", "nameSpriteMaterial", GAME_MEMBER(nameSpriteMaterial)},
-    {0xB0A0B0, "particle_looks", "constructTracer", GAME_MEMBER((constructKind<TracerKind, calls::kTracerTable, ParticleKind::kTracer>))},
+    {0xB0A0B0, "particle_looks", "constructTracer", GAME_MEMBER((constructKind<TracerKind, exe::vtable::EffectsTracer, ParticleKind::kTracer>))},
     {0xB0A4E0, "particle_looks", "destroyTracer", GAME_MEMBER(destroyTracer)},
     {0xB0A920, "particle_looks", "loadTracerPictures", GAME_MEMBER(loadTracerPictures)},
     {0xB0AD50, "particle_looks", "readTracer", GAME_MEMBER(readKind<TracerKind>)},

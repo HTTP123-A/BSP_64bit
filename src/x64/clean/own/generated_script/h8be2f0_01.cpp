@@ -42,7 +42,7 @@ s32 LuaBinding_GetPlayerActWeapon(void* state) {
 }
 
 x32::Rep rows[] = {
-    {0x8BE2F0, "auto_script", "LuaBinding_GetPlayerActWeapon", GAME_MEMBER(LuaBinding_GetPlayerActWeapon)},
+    {EXE_ROW(fn::script::LuaBinding_GetPlayerActWeapon), "auto_script", "LuaBinding_GetPlayerActWeapon", GAME_MEMBER(LuaBinding_GetPlayerActWeapon)},
 };
 const bool installed = install(rows);
 }  // namespace

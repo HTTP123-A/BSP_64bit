@@ -6,37 +6,36 @@
 namespace game {
 namespace {
 using namespace scene;
-constexpr u32 kTable = 0xD79B54, kBaseTable = 0xD5E554;
 
 // ---- values of a Lua script, in the game's own wrapper
 class LuaValue {
 public:
-    LuaValue() { callVia<u32>(k3_00B65F50, 0xB65F50, this); }
-    LuaValue(const LuaValue& table, const char* name) { const OwnedString low{name}; call(0xB67800, &table, {this, low.text()}); }
-    LuaValue(const LuaValue& table, const String& name) { call(0xB68100, &table, {this, &name}); }
+    LuaValue() { callVia<u32>(k3_00B65F50, ::game::exe::fn::luaObject::construct, this); }
+    LuaValue(const LuaValue& table, const char* name) { const OwnedString low{name}; call(::game::exe::fn::lua::byName, &table, {this, low.text()}); }
+    LuaValue(const LuaValue& table, const String& name) { call(::game::exe::fn::units::valueAtString, &table, {this, &name}); }
     struct Globals { const void* script; };
-    explicit LuaValue(Globals of) { call(0xB67980, of.script, {this}); }
-    ~LuaValue() { call(0xB67700, this); }
+    explicit LuaValue(Globals of) { call(::game::exe::fn::lua::globals, of.script, {this}); }
+    ~LuaValue() { call(::game::exe::fn::lua::end, this); }
     LuaValue(const LuaValue&) = delete;
     LuaValue& operator=(const LuaValue&) = delete;
-    float number() const { return callFloat(0xB66270, this); }
-    bool isInteger() const { return call<bool>(0xB66A60, this); }
-    const char* text() const { return call<const char*>(0xB662B0, this); }
-    bool isOver(const LuaValue& key) const { return callVia<bool>(k3_00B66420, 0xB66420, this, {&key}); }      // after first() and next(): no more pair
-    void first(LuaValue& key, LuaValue& value) const { callVia<u32>(k3_00B67080, 0xB67080, this, {&key, &value}); }
-    void next(LuaValue& key, LuaValue& value) const { call(0xB67190, this, {&key, &value}); }
+    float number() const { return callFloat(::game::exe::fn::scriptArgs::toNumber, this); }
+    bool isInteger() const { return call<bool>(::game::exe::fn::mission::isWhole, this); }
+    const char* text() const { return call<const char*>(::game::exe::fn::lua::text, this); }
+    bool isOver(const LuaValue& key) const { return callVia<bool>(k3_00B66420, ::game::exe::fn::mission::pairsOver, this, {&key}); }      // after first() and next(): no more pair
+    void first(LuaValue& key, LuaValue& value) const { callVia<u32>(k3_00B67080, ::game::exe::fn::mission::firstPair, this, {&key, &value}); }
+    void next(LuaValue& key, LuaValue& value) const { call(::game::exe::fn::mission::nextPair, this, {&key, &value}); }
 private:
     u32 fields_[5];
 };
 class LuaScript {
 public:
     explicit LuaScript(const char* file) {
-        call(0xB66BD0, this);
-        call(0xB6A020, this, {1});
+        call(::game::exe::fn::mission::constructScripts, this);
+        call(::game::exe::fn::mission::openScripts, this, {1});
         const OwnedString path{file};
-        call(0xB69D40, this, {&path, 0});
+        call(::game::exe::fn::mission::runFile, this, {&path, 0});
     }
-    ~LuaScript() { call(0xB669A0, this); }
+    ~LuaScript() { call(::game::exe::fn::mission::endScripts, this); }
     LuaScript(const LuaScript&) = delete;
     LuaScript& operator=(const LuaScript&) = delete;
 private:
@@ -45,7 +44,7 @@ private:
 
 AnimatedTexture* construct(AnimatedTexture* self) {
     *self = {};
-    self->table = kTable;
+    self->table = ::game::exe::vtable::TextureAnimation;
     self->users = 1;
     return self;
 }
@@ -58,8 +57,8 @@ void clear(AnimatedTexture* self) {
 void end(AnimatedTexture* self) {
     letPicturesGo(self);
     self->pictures.destroy();
-    self->table = kBaseTable;
-    call(kEndCounted, self);
+    self->table = ::game::exe::vtable::TextureAnimationBase;
+    call(::game::exe::fn::counted::end, self);
 }
 void setTime(AnimatedTexture* self, float seconds) {                      // thousandths of a second, in truth
     if (self->pictures.isEmpty()) return;
@@ -92,6 +91,7 @@ x32::Rep rows[] = {
     ROW(0xC302F0, "shown", shown)
     ROW(0xC30570, "load", load)
 };
+extern "C" const x32::Fn k3a_00C30470 = (GAME_MEMBER(construct)); extern "C" void k3_00C30470(x32::Cpu& c) { k3a_00C30470(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

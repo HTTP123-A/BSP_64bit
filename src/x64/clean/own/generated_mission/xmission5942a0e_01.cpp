@@ -383,17 +383,17 @@ Object_34* function_5C5CD0(s32 arg1, s32 arg2, s32 arg3, Object_33* object, s32 
 }
 
 x32::Rep rows[] = {
-    {0x5942A0, "auto_mission", "MissionScorePair_Destroy", GAME_MEMBER(MissionScorePair_Destroy)},
-    {0x594340, "auto_mission", "MissionScorePair_CopyConstruct", GAME_MEMBER(MissionScorePair_CopyConstruct)},
-    {0x5943D0, "auto_mission", "MissionScorePair_Construct", GAME_MEMBER(MissionScorePair_Construct)},
-    {0x5BCAB0, "auto_mission", "function_5BCAB0", GAME_MEMBER(function_5BCAB0)},
-    {0x5C27E0, "auto_mission", "MissionRecord_SideIndex", GAME_MEMBER(MissionRecord_SideIndex)},
-    {0x5C2F70, "auto_mission", "MissionRecord_IsCompleted", GAME_MEMBER(MissionRecord_IsCompleted)},
-    {0x5C4BE0, "auto_mission", "MissionSideBlock_Construct", GAME_MEMBER(MissionSideBlock_Construct)},
-    {0x5C4D40, "auto_mission", "MissionSideBlock_Destruct", GAME_MEMBER(MissionSideBlock_Destruct)},
-    {0x5C51F0, "auto_mission", "MissionSideBlock_CopyConstruct", GAME_MEMBER(MissionSideBlock_CopyConstruct)},
-    {0x5C5470, "auto_mission", "MissionRecordHeader_Assign", GAME_MEMBER(MissionRecordHeader_Assign)},
-    {0x5C5CD0, "auto_mission", "function_5C5CD0", GAME_STDCALL(function_5C5CD0)},
+    {EXE_ROW(fn::script::BSP_MissionScorePair_Destroy), "auto_mission", "MissionScorePair_Destroy", GAME_MEMBER(MissionScorePair_Destroy)},
+    {EXE_ROW(fn::mission::MissionScorePair_CopyConstruct), "auto_mission", "MissionScorePair_CopyConstruct", GAME_MEMBER(MissionScorePair_CopyConstruct)},
+    {EXE_ROW(fn::mission::MissionScorePair_Construct), "auto_mission", "MissionScorePair_Construct", GAME_MEMBER(MissionScorePair_Construct)},
+    {EXE_ROW(fn::menu::hideCountdown), "auto_mission", "function_5BCAB0", GAME_MEMBER(function_5BCAB0)},
+    {EXE_ROW(fn::script::BSP_MissionRecord_SideIndex), "auto_mission", "MissionRecord_SideIndex", GAME_MEMBER(MissionRecord_SideIndex)},
+    {EXE_ROW(fn::script::BSP_MissionRecord_IsCompleted), "auto_mission", "MissionRecord_IsCompleted", GAME_MEMBER(MissionRecord_IsCompleted)},
+    {EXE_ROW(fn::script::BSP_MissionSideBlock_Construct), "auto_mission", "MissionSideBlock_Construct", GAME_MEMBER(MissionSideBlock_Construct)},
+    {EXE_ROW(fn::script::BSP_MissionSideBlock_Destruct), "auto_mission", "MissionSideBlock_Destruct", GAME_MEMBER(MissionSideBlock_Destruct)},
+    {EXE_ROW(fn::script::BSP_MissionSideBlock_CopyConstruct), "auto_mission", "MissionSideBlock_CopyConstruct", GAME_MEMBER(MissionSideBlock_CopyConstruct)},
+    {EXE_ROW(fn::script::BSP_MissionRecordHeader_Assign), "auto_mission", "MissionRecordHeader_Assign", GAME_MEMBER(MissionRecordHeader_Assign)},
+    {EXE_ROW(fn::mission::function_5C5CD0), "auto_mission", "function_5C5CD0", GAME_STDCALL(function_5C5CD0)},
 };
 extern "C" const x32::Fn k3a_005942A0 = GAME_MEMBER(MissionScorePair_Destroy); extern "C" void k3_005942A0(x32::Cpu& c) { k3a_005942A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C5470 = GAME_MEMBER(MissionRecordHeader_Assign); extern "C" void k3_005C5470(x32::Cpu& c) { k3a_005C5470(c); }   // K3 direct target

@@ -5,10 +5,10 @@
 #include "xsoundacd9e0e_types.h"
 
 namespace game::xsoundacd9e0e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kTable_GuiSound = 0xD5CFD0;   // table of functions
-inline s32& g_CE221C = global<s32>(0xCE221C);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kTable_GuiSound = game::exe::var::rdata::rdata_D5CFD0;   // table of functions
+inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement);
 namespace exe {
-inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, 0xAA9390, self, {a1}); }
+inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, game::exe::fn::menu::constructWidget, self, {a1}); }
 }
 }

@@ -71,7 +71,7 @@ void function_5E0AD0(Object_3* self, u32, LobbyMapEntry* lobbyMapEntry, u32 arg3
             const s32 value4 = s32(self->lobbyMapEntry_8.address - addressOf(lobbyMapEntry_4)) / 36;
             value3 = value4;
         }
-        if (u32(0x71c71c7 - value3) < arg3) exe::function_5DA4C0();
+        if (u32(s32(maxItems(36)) - value3) < arg3) exe::function_5DA4C0();
         s32 value5{};
         if (!lobbyMapEntry_4) {
             value5 = 0;
@@ -102,7 +102,7 @@ void function_5E0AD0(Object_3* self, u32, LobbyMapEntry* lobbyMapEntry, u32 arg3
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x71c71c7 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(36)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!lobbyMapEntry_4) {
                 value12 = 0;
@@ -158,14 +158,14 @@ void enter_5E10C0(Cpu& c) {
     word4 = esi;
     esi = ecx;
     ecx = esi - 0xC;
-    enter(c, entry - 4, 0x5D6E30u, 0x5E10CBu);  // MultiGameLobbyScreen_BuildMapPreview
+    enter(c, entry - 4, game::exe::fn::network::BSP_MultiGameLobbyScreen_BuildMapPreview, game::exe::fn::network::BSP_MultiGameLobbyScreen_OnLayoutChanged + 0xB);  // MultiGameLobbyScreen_BuildMapPreview
     ecx = esi + 0x14C;
-    enter(c, entry - 4, 0x6833F0u, 0x5E10D6u);  // GuiScroller_RecaptureBasePositions
+    enter(c, entry - 4, game::exe::fn::screen::recaptureScroller, game::exe::fn::network::BSP_MultiGameLobbyScreen_OnLayoutChanged + 0x16);  // GuiScroller_RecaptureBasePositions
     ecx = esi + 0xC0;
-    enter(c, entry - 4, 0x6833F0u, 0x5E10E1u);  // GuiScroller_RecaptureBasePositions
+    enter(c, entry - 4, game::exe::fn::screen::recaptureScroller, game::exe::fn::network::BSP_MultiGameLobbyScreen_OnLayoutChanged + 0x21);  // GuiScroller_RecaptureBasePositions
     ecx = esi + 0x24;
     esi = word4;
-    { leaveTo(c, entry, 0x6833F0u); return; }  // GuiScroller_RecaptureBasePositions
+    { leaveTo(c, entry, game::exe::fn::screen::recaptureScroller); return; }  // GuiScroller_RecaptureBasePositions
 }
 
 // 5E12A0
@@ -402,17 +402,17 @@ GuiListbox* MultiGameLobbyScreen_ShowSelectionHint(MultiGameLobbyScreen* self, u
 }
 
 x32::Rep rows[] = {
-    {0x5DF400, "auto_network", "function_5DF400", GAME_REGISTERS(function_5DF400)},
-    {0x5E09A0, "auto_network", "function_5E09A0", GAME_MEMBER(function_5E09A0)},
-    {0x5E09E0, "auto_network", "function_5E09E0", GAME_STDCALL(function_5E09E0)},
-    {0x5E0AC0, "auto_network", "thunk_STL_Vector_TidyDestroy", GAME_MEMBER(thunk_STL_Vector_TidyDestroy)},
-    {0x5E0AD0, "auto_network", "function_5E0AD0", GAME_MEMBER(function_5E0AD0)},
-    {0x5E10A0, "auto_network", "MultiGameLobbyScreen_GetScreenId", GAME_STDCALL(MultiGameLobbyScreen_GetScreenId)},
-    {0x5E10C0, "auto_network", "MultiGameLobbyScreen_OnLayoutChanged", enter_5E10C0},
-    {0x5E12A0, "auto_network", "MultiGameLobby_LoadWeatherTable", GAME_MEMBER(MultiGameLobby_LoadWeatherTable)},
-    {0x5E1820, "auto_network", "MultiGameLobbyScreen_Register", GAME_MEMBER(MultiGameLobbyScreen_Register)},
-    {0x5E1990, "auto_network", "LobbySettings_GetOptionTable", GAME_STDCALL(LobbySettings_GetOptionTable)},
-    {0x5E19E0, "auto_network", "MultiGameLobbyScreen_ShowSelectionHint", GAME_MEMBER(MultiGameLobbyScreen_ShowSelectionHint)},
+    {EXE_ROW(fn::network::fn_5DF400), "auto_network", "function_5DF400", GAME_REGISTERS(function_5DF400)},
+    {EXE_ROW(fn::network::fn_5E09A0), "auto_network", "function_5E09A0", GAME_MEMBER(function_5E09A0)},
+    {EXE_ROW(fn::network::fn_5E09E0), "auto_network", "function_5E09E0", GAME_STDCALL(function_5E09E0)},
+    {EXE_ROW(fn::network::thunk_STL_Vector_TidyDestroy), "auto_network", "thunk_STL_Vector_TidyDestroy", GAME_MEMBER(thunk_STL_Vector_TidyDestroy)},
+    {EXE_ROW(fn::network::function_5E0AD0), "auto_network", "function_5E0AD0", GAME_MEMBER(function_5E0AD0)},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_GetScreenId), "auto_network", "MultiGameLobbyScreen_GetScreenId", GAME_STDCALL(MultiGameLobbyScreen_GetScreenId)},
+    {s32(game::exe::fn::network::BSP_MultiGameLobbyScreen_OnLayoutChanged), "auto_network", "MultiGameLobbyScreen_OnLayoutChanged", enter_5E10C0},
+    {EXE_ROW(fn::ocean::BSP_MultiGameLobby_LoadWeatherTable), "auto_network", "MultiGameLobby_LoadWeatherTable", GAME_MEMBER(MultiGameLobby_LoadWeatherTable)},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_Register), "auto_network", "MultiGameLobbyScreen_Register", GAME_MEMBER(MultiGameLobbyScreen_Register)},
+    {EXE_ROW(fn::network::BSP_LobbySettings_GetOptionTable), "auto_network", "LobbySettings_GetOptionTable", GAME_STDCALL(LobbySettings_GetOptionTable)},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_ShowSelectionHint), "auto_network", "MultiGameLobbyScreen_ShowSelectionHint", GAME_MEMBER(MultiGameLobbyScreen_ShowSelectionHint)},
 };
 extern "C" const x32::Fn k3a_005DF400 = GAME_REGISTERS(function_5DF400); extern "C" void k3_005DF400(x32::Cpu& c) { k3a_005DF400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005E09A0 = GAME_MEMBER(function_5E09A0); extern "C" void k3_005E09A0(x32::Cpu& c) { k3a_005E09A0(c); }   // K3 direct target

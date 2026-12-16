@@ -107,7 +107,7 @@ void MovCam_ExtrapolateFrame(void* mover, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x79C200, "auto_camera_and_input", "MovCam_ExtrapolateFrame", GAME_MEMBER(MovCam_ExtrapolateFrame)},
+    {EXE_ROW(fn::camera_and_input::MovCam_ExtrapolateFrame), "auto_camera_and_input", "MovCam_ExtrapolateFrame", GAME_MEMBER(MovCam_ExtrapolateFrame)},
 };
 const bool installed = install(rows);
 }  // namespace

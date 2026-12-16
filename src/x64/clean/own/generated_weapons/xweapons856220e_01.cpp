@@ -29,9 +29,9 @@ TorpedoProjectile* function_856240(TorpedoProjectile* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x856220, "auto_weapons", "function_856220", GAME_MEMBER(function_856220)},
-    {0x856230, "auto_weapons", "function_856230", GAME_MEMBER(function_856230)},
-    {0x856240, "auto_weapons", "function_856240", GAME_MEMBER(function_856240)},
+    {EXE_ROW(fn::weapons::function_856220), "auto_weapons", "function_856220", GAME_MEMBER(function_856220)},
+    {EXE_ROW(fn::weapons::function_856230), "auto_weapons", "function_856230", GAME_MEMBER(function_856230)},
+    {EXE_ROW(fn::weapons::function_856240), "auto_weapons", "function_856240", GAME_MEMBER(function_856240)},
 };
 const bool installed = install(rows);
 }  // namespace

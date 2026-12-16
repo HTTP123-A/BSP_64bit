@@ -630,7 +630,7 @@ void SceneRenderer_RenderScene(SceneRenderer* self, s32 extra, RenderCommand* re
 void enter_B156C0(Cpu& c) { enterPrivate(c, 1, [&] { return SceneRenderer_RenderScene(incoming<SceneRenderer*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<RenderCommand*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xB156C0, "auto_render", "SceneRenderer_RenderScene", enter_B156C0},
+    {s32(game::exe::fn::render::BSP_SceneRenderer_RenderScene), "auto_render", "SceneRenderer_RenderScene", enter_B156C0},
 };
 const bool installed = install(rows);
 }  // namespace

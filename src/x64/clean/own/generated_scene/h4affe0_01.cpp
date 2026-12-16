@@ -16,7 +16,7 @@ void Soldier_SEntityInit(Soldier* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4AFFE0, "auto_scene", "Soldier_SEntityInit", GAME_MEMBER(Soldier_SEntityInit)},
+    {EXE_ROW(fn::scene::Soldier_SEntityInit), "auto_scene", "Soldier_SEntityInit", GAME_MEMBER(Soldier_SEntityInit)},
 };
 const bool installed = install(rows);
 }  // namespace

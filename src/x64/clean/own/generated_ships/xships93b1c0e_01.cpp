@@ -31,8 +31,8 @@ void named_row_uninit_fill_n(Object_1* self, s32 extra, Object_2* object, u32, u
 }
 
 x32::Rep rows[] = {
-    {0x93B1C0, "auto_ships", "function_93B1C0", GAME_CDECL(function_93B1C0)},
-    {0x93B210, "auto_ships", "named_row_uninit_fill_n", GAME_REGISTERS(named_row_uninit_fill_n)},
+    {EXE_ROW(fn::ships::fn_93B1C0), "auto_ships", "function_93B1C0", GAME_CDECL(function_93B1C0)},
+    {EXE_ROW(fn::app::named_row_uninit_fill_n_0093b210), "auto_ships", "named_row_uninit_fill_n", GAME_REGISTERS(named_row_uninit_fill_n)},
 };
 extern "C" const x32::Fn k3a_0093B1C0 = GAME_CDECL(function_93B1C0); extern "C" void k3_0093B1C0(x32::Cpu& c) { k3a_0093B1C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093B210 = GAME_REGISTERS(named_row_uninit_fill_n); extern "C" void k3_0093B210(x32::Cpu& c) { k3a_0093B210(c); }   // K3 direct target

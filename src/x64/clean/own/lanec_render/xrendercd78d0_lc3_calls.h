@@ -4,11 +4,11 @@
 #include "xrendercd78d0_lc3_types.h"
 
 namespace game::xrendercd78d0_lc3 {
-constexpr u32 kFunction_NativeMaterialParameterPool_DestroyStatic = 0xCE0C00;
-constexpr u32 kFunction_NativeMaterialPool_DestroyStatic = 0xCE0BF0;
+constexpr u32 kFunction_NativeMaterialParameterPool_DestroyStatic = game::exe::fn::render::BSP_NativeMaterialParameterPool_DestroyStatic;
+constexpr u32 kFunction_NativeMaterialPool_DestroyStatic = game::exe::fn::render::BSP_NativeMaterialPool_DestroyStatic;
 namespace exe {
-inline s32 NativeMaterialPool_Construct(Word self) { return call<s32>(0xB17FA0, self); }
-inline s32 NativeMaterialParameterPool_Construct(Word self) { return call<s32>(0xB18340, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 NativeMaterialPool_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_NativeMaterialPool_Construct, self); }
+inline s32 NativeMaterialParameterPool_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_NativeMaterialParameterPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

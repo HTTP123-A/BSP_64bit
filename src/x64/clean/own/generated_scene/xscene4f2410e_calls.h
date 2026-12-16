@@ -5,92 +5,92 @@
 #include "xscene4f2410e_types.h"
 
 namespace game::xscene4f2410e {
-constexpr u32 kFunction_4E5B00 = 0x4E5B00;
-constexpr u32 kFunction_4E5BA0 = 0x4E5BA0;
-constexpr u32 kFunction_CameraPath_CreateFromScene = 0x4EA760;
-constexpr u32 kFunction_Entity5B_CreateFromScene = 0x4F0DB0;
-constexpr u32 kFunction_Entity5C_CreateFromScene = 0x4F0EB0;
-constexpr u32 kFunction_FreeCamera_SetMatrixReturnZero = 0x4E5BB0;
-constexpr u32 kFunction_LandConvoy_CreateFromScene = 0x4F2700;
-constexpr u32 kFunction_LandConvoy_PreloadTypeClasses = 0x4EE300;
-constexpr u32 kFunction_LandingPoint_CreateFromScene = 0x4E9D40;
-constexpr u32 kFunction_MovieCamLookat_CreateNamed = 0x4E9C10;
-constexpr u32 kFunction_MovieCamPos_CreateNamed = 0x4E9AE0;
-constexpr u32 kFunction_NavPoint_CreateNamed = 0x4E99B0;
-constexpr u32 kFunction_SceneAirField_RegisterStock = 0x4E9900;
-constexpr u32 kFunction_SceneClass_ReadStockLists = 0x4EA080;
-constexpr u32 kFunction_SceneCloud_Instantiate = 0x4E9E40;
-constexpr u32 kFunction_SceneCloud_RegisterClass = 0x4E9920;
-constexpr u32 kFunction_SceneDatabase_CreateLandscape = 0x4F1460;
-constexpr u32 kFunction_SceneDatabase_CreatePath = 0x4EA650;
-constexpr u32 kFunction_SceneMotherShip_RegisterStock = 0x4E98F0;
-constexpr u32 kFunction_SceneShipyard_RegisterStock = 0x4E9910;
-constexpr u32 kFunction_SceneSquadron_RegisterStock = 0x4E6BC0;
-constexpr u32 kFunction_SceneUnit_CreateAirField = 0x4F0930;
-constexpr u32 kFunction_SceneUnit_CreateCommandBuilding = 0x4F10B0;
-constexpr u32 kFunction_SceneUnit_CreateDestroyerGen = 0x4F0520;
-constexpr u32 kFunction_SceneUnit_CreateLandFort = 0x4F0FB0;
-constexpr u32 kFunction_SceneUnit_CreateLandingShipGen = 0x4F0790;
-constexpr u32 kFunction_SceneUnit_CreateMotherShipGen = 0x4F0860;
-constexpr u32 kFunction_SceneUnit_CreatePlaneSquadronGen = 0x4F0AD0;
-constexpr u32 kFunction_SceneUnit_CreateShipyard = 0x4F0A00;
-constexpr u32 kFunction_SceneUnit_CreateSubmarineGen = 0x4F05F0;
-constexpr u32 kFunction_SceneUnit_CreateTBoatGen = 0x4F06C0;
-constexpr u32 kFunction_SceneUnit_RegisterStockThunk = 0x4E98E0;
-constexpr u32 kFunction_SceneWaterMine_Instantiate = 0x4E9F80;
-constexpr u32 kFunction_SpawnPoint_CreateFromScene = 0x4F1A60;
-constexpr u32 kFunction_Stationary_CreateFromScene = 0x4F0BE0;
-constexpr u32 kFunction_Wreck_CreateFromScene = 0x4F0CC0;
-constexpr u32 kTable_LandConvoy = 0xCEA570;   // table of functions
-constexpr u32 kTable_LandConvoy_ = 0xCEA54C;   // table of functions
-constexpr u32 kTable_LandConvoy__ = 0xCEA548;   // table of functions
-constexpr u32 kTable_LandConvoy___ = 0xCEA540;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_AirField = 0xCE5738;   // "AirField"
-constexpr u32 kText_CameraPath = 0xCE851C;   // "CameraPath"
-constexpr u32 kText_Cloud = 0xCE7524;   // "Cloud"
-constexpr u32 kText_CommandBuilding = 0xCE5870;   // "CommandBuilding"
-constexpr u32 kText_DestroyerGen = 0xCEA7A0;   // "DestroyerGen"
-constexpr u32 kText_FreeCamPos = 0xCEA72C;   // "FreeCamPos"
-constexpr u32 kText_LandConvoy = 0xCEA700;   // "LandConvoy"
-constexpr u32 kText_LandFort = 0xCE5864;   // "LandFort"
-constexpr u32 kText_LandingPoint = 0xCE9238;   // "LandingPoint"
-constexpr u32 kText_LandingShipGen = 0xCEA774;   // "LandingShipGen"
-constexpr u32 kText_Landscape = 0xCEA740;   // "Landscape"
-constexpr u32 kText_MotherShipGen = 0xCE5728;   // "MotherShipGen"
-constexpr u32 kText_MovieCamLookat = 0xCE89B8;   // "MovieCamLookat"
-constexpr u32 kText_MovieCamPos = 0xCE8830;   // "MovieCamPos"
-constexpr u32 kText_NavPoint = 0xCE86A8;   // "NavPoint"
-constexpr u32 kText_P_O = 0xCEA528;   // "P%O"
-constexpr u32 kText_Path = 0xCEA738;   // "Path"
-constexpr u32 kText_PeriodicEffect = 0xCEA70C;   // "PeriodicEffect"
-constexpr u32 kText_PlaneSquadronGen = 0xCEA760;   // "PlaneSquadronGen"
-constexpr u32 kText_Shipyard = 0xCE56E8;   // "Shipyard"
-constexpr u32 kText_SimpleEffect = 0xCEA71C;   // "SimpleEffect"
-constexpr u32 kText_SpawnPoint = 0xCE56B8;   // "SpawnPoint"
-constexpr u32 kText_Stationary = 0xCEA044;   // "Stationary"
-constexpr u32 kText_SubmarineGen = 0xCEA790;   // "SubmarineGen"
-constexpr u32 kText_TBoatGen = 0xCEA784;   // "TBoatGen"
-constexpr u32 kText_WaterMine = 0xCEA74C;   // "WaterMine"
-constexpr u32 kText_Wreck = 0xCEA758;   // "Wreck"
-constexpr u32 kText__0_O = 0xCEA554;   // "0%O"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
-inline Ref<SceneClassMap>& g_E18680 = global<Ref<SceneClassMap>>(0xE18680);
+constexpr u32 kFunction_4E5B00 = game::exe::fn::shared::fn_4E5B00;
+constexpr u32 kFunction_4E5BA0 = game::exe::fn::shared::fn_4E5BA0;
+constexpr u32 kFunction_CameraPath_CreateFromScene = game::exe::fn::camera::BSP_CameraPath_CreateFromScene;
+constexpr u32 kFunction_Entity5B_CreateFromScene = game::exe::fn::other::BSP_Entity5B_CreateFromScene;
+constexpr u32 kFunction_Entity5C_CreateFromScene = game::exe::fn::other::BSP_Entity5C_CreateFromScene;
+constexpr u32 kFunction_FreeCamera_SetMatrixReturnZero = game::exe::fn::camera::BSP_FreeCamera_SetMatrixReturnZero;
+constexpr u32 kFunction_LandConvoy_CreateFromScene = game::exe::fn::other::BSP_LandConvoy_CreateFromScene;
+constexpr u32 kFunction_LandConvoy_PreloadTypeClasses = game::exe::fn::other::BSP_LandConvoy_PreloadTypeClasses;
+constexpr u32 kFunction_LandingPoint_CreateFromScene = game::exe::fn::planes::BSP_LandingPoint_CreateFromScene;
+constexpr u32 kFunction_MovieCamLookat_CreateNamed = game::exe::fn::other::BSP_MovieCamLookat_CreateNamed;
+constexpr u32 kFunction_MovieCamPos_CreateNamed = game::exe::fn::other::BSP_MovieCamPos_CreateNamed;
+constexpr u32 kFunction_NavPoint_CreateNamed = game::exe::fn::other::BSP_NavPoint_CreateNamed;
+constexpr u32 kFunction_SceneAirField_RegisterStock = game::exe::fn::planes::BSP_SceneAirField_RegisterStock;
+constexpr u32 kFunction_SceneClass_ReadStockLists = game::exe::fn::other::BSP_SceneClass_ReadStockLists;
+constexpr u32 kFunction_SceneCloud_Instantiate = game::exe::fn::ocean::BSP_SceneCloud_Instantiate;
+constexpr u32 kFunction_SceneCloud_RegisterClass = game::exe::fn::ocean::BSP_SceneCloud_RegisterClass;
+constexpr u32 kFunction_SceneDatabase_CreateLandscape = game::exe::fn::ocean::BSP_SceneDatabase_CreateLandscape;
+constexpr u32 kFunction_SceneDatabase_CreatePath = game::exe::fn::other::BSP_SceneDatabase_CreatePath;
+constexpr u32 kFunction_SceneMotherShip_RegisterStock = game::exe::fn::ships::BSP_SceneMotherShip_RegisterStock;
+constexpr u32 kFunction_SceneShipyard_RegisterStock = game::exe::fn::ships::BSP_SceneShipyard_RegisterStock;
+constexpr u32 kFunction_SceneSquadron_RegisterStock = game::exe::fn::ai::BSP_SceneSquadron_RegisterStock;
+constexpr u32 kFunction_SceneUnit_CreateAirField = game::exe::fn::planes::BSP_SceneUnit_CreateAirField;
+constexpr u32 kFunction_SceneUnit_CreateCommandBuilding = game::exe::fn::other::BSP_SceneUnit_CreateCommandBuilding;
+constexpr u32 kFunction_SceneUnit_CreateDestroyerGen = game::exe::fn::other::BSP_SceneUnit_CreateDestroyerGen;
+constexpr u32 kFunction_SceneUnit_CreateLandFort = game::exe::fn::other::BSP_SceneUnit_CreateLandFort;
+constexpr u32 kFunction_SceneUnit_CreateLandingShipGen = game::exe::fn::planes::BSP_SceneUnit_CreateLandingShipGen;
+constexpr u32 kFunction_SceneUnit_CreateMotherShipGen = game::exe::fn::ships::BSP_SceneUnit_CreateMotherShipGen;
+constexpr u32 kFunction_SceneUnit_CreatePlaneSquadronGen = game::exe::fn::squadron::create;
+constexpr u32 kFunction_SceneUnit_CreateShipyard = game::exe::fn::ships::BSP_SceneUnit_CreateShipyard;
+constexpr u32 kFunction_SceneUnit_CreateSubmarineGen = game::exe::fn::ships::BSP_SceneUnit_CreateSubmarineGen;
+constexpr u32 kFunction_SceneUnit_CreateTBoatGen = game::exe::fn::other::BSP_SceneUnit_CreateTBoatGen;
+constexpr u32 kFunction_SceneUnit_RegisterStockThunk = game::exe::fn::other::BSP_SceneUnit_RegisterStockThunk;
+constexpr u32 kFunction_SceneWaterMine_Instantiate = game::exe::fn::ocean::BSP_SceneWaterMine_Instantiate;
+constexpr u32 kFunction_SpawnPoint_CreateFromScene = game::exe::fn::other::BSP_SpawnPoint_CreateFromScene;
+constexpr u32 kFunction_Stationary_CreateFromScene = game::exe::fn::other::BSP_Stationary_CreateFromScene;
+constexpr u32 kFunction_Wreck_CreateFromScene = game::exe::fn::other::BSP_Wreck_CreateFromScene;
+constexpr u32 kTable_LandConvoy = game::exe::var::rdata::rdata_CEA570;   // table of functions
+constexpr u32 kTable_LandConvoy_ = game::exe::var::rdata::rdata_CEA54C;   // table of functions
+constexpr u32 kTable_LandConvoy__ = game::exe::var::rdata::rdata_CEA548;   // table of functions
+constexpr u32 kTable_LandConvoy___ = game::exe::var::rdata::rdata_CEA540;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_AirField = game::exe::var::text::AirField;   // "AirField"
+constexpr u32 kText_CameraPath = game::exe::var::text::CameraPath;   // "CameraPath"
+constexpr u32 kText_Cloud = game::exe::var::text::Cloud;   // "Cloud"
+constexpr u32 kText_CommandBuilding = game::exe::var::text::CommandBuilding;   // "CommandBuilding"
+constexpr u32 kText_DestroyerGen = game::exe::var::text::DestroyerGen;   // "DestroyerGen"
+constexpr u32 kText_FreeCamPos = game::exe::var::text::FreeCamPos;   // "FreeCamPos"
+constexpr u32 kText_LandConvoy = game::exe::var::scene::textLandConvoy;   // "LandConvoy"
+constexpr u32 kText_LandFort = game::exe::var::text::LandFort;   // "LandFort"
+constexpr u32 kText_LandingPoint = game::exe::var::text::LandingPoint;   // "LandingPoint"
+constexpr u32 kText_LandingShipGen = game::exe::var::text::LandingShipGen;   // "LandingShipGen"
+constexpr u32 kText_Landscape = game::exe::var::text::Landscape;   // "Landscape"
+constexpr u32 kText_MotherShipGen = game::exe::var::text::MotherShipGen;   // "MotherShipGen"
+constexpr u32 kText_MovieCamLookat = game::exe::var::text::MovieCamLookat;   // "MovieCamLookat"
+constexpr u32 kText_MovieCamPos = game::exe::var::text::MovieCamPos;   // "MovieCamPos"
+constexpr u32 kText_NavPoint = game::exe::var::text::NavPoint;   // "NavPoint"
+constexpr u32 kText_P_O = game::exe::var::text::P_O;   // "P%O"
+constexpr u32 kText_Path = game::exe::var::text::Path;   // "Path"
+constexpr u32 kText_PeriodicEffect = game::exe::var::text::PeriodicEffect;   // "PeriodicEffect"
+constexpr u32 kText_PlaneSquadronGen = game::exe::var::text::PlaneSquadronGen;   // "PlaneSquadronGen"
+constexpr u32 kText_Shipyard = game::exe::var::text::Shipyard;   // "Shipyard"
+constexpr u32 kText_SimpleEffect = game::exe::var::text::SimpleEffect;   // "SimpleEffect"
+constexpr u32 kText_SpawnPoint = game::exe::var::scene::textSpawnPoint;   // "SpawnPoint"
+constexpr u32 kText_Stationary = game::exe::var::text::Stationary;   // "Stationary"
+constexpr u32 kText_SubmarineGen = game::exe::var::text::SubmarineGen;   // "SubmarineGen"
+constexpr u32 kText_TBoatGen = game::exe::var::text::TBoatGen;   // "TBoatGen"
+constexpr u32 kText_WaterMine = game::exe::var::text::WaterMine;   // "WaterMine"
+constexpr u32 kText_Wreck = game::exe::var::text::Wreck;   // "Wreck"
+constexpr u32 kText__0_O = game::exe::var::rdata::rdata_CEA554;   // "0%O"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
+inline Ref<SceneClassMap>& g_E18680 = global<Ref<SceneClassMap>>(game::exe::var::mission::unitStock);
 namespace exe {
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline float Geometry_AsinClamped(Word a1) { return callFloat(0x42CF10, 0, {a1}); }
-inline s32 function_442190(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
-inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(0x492210, self, {a1, a2}); }
-inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, 0x49F9B0, self); }
-inline s32 SceneClassMap_RegisterClass(Word self, Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(0x4EE250, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
-inline s32 Geometry_NormalizeVector2DWithCutoff(Word self) { return callVia<s32>(k3_004F2F40, 0x4F2F40, self); }
-inline float Geometry_NormalizedSignedAngle2D(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callFloatVia(k3_004F4C60, 0x4F4C60, 0, {a1, a2, a3, a4, a5, a6}); }
-inline s32 PolygonPartition_ActiveChainOutsideTriangle(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4F4CD0, self, {a1, a2, a3, a4, a5}); }
-inline bool PolygonPartition_SelectAdmissibleSeed(Word self) { return call<bool>(0x4F4EC0, self); }
-inline s32 function_4F60E0(Word self, Word a1) { return callVia<s32>(k3_004F60E0, 0x4F60E0, self, {a1}); }
-inline s32 UnitOwnerEntity_Construct(Word self, Word a1) { return call<s32>(0x77EED0, self, {a1}); }
-inline s32 TickRegistration_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00875890, 0x875890, self, {a1, a2}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline float Geometry_AsinClamped(Word a1) { return callFloat(game::exe::fn::other::BSP_Geometry_AsinClamped, 0, {a1}); }
+inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
+inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::STL_CheckedDwordVector_Resize_00492210, self, {a1, a2}); }
+inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, game::exe::fn::other::BSP_TrafficRecord_Construct, self); }
+inline s32 SceneClassMap_RegisterClass(Word self, Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::other::BSP_SceneClassMap_RegisterClass, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
+inline s32 Geometry_NormalizeVector2DWithCutoff(Word self) { return callVia<s32>(k3_004F2F40, game::exe::fn::other::BSP_Geometry_NormalizeVector2DWithCutoff, self); }
+inline float Geometry_NormalizedSignedAngle2D(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callFloatVia(k3_004F4C60, game::exe::fn::other::BSP_Geometry_NormalizedSignedAngle2D, 0, {a1, a2, a3, a4, a5, a6}); }
+inline s32 PolygonPartition_ActiveChainOutsideTriangle(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::BSP_PolygonPartition_ActiveChainOutsideTriangle, self, {a1, a2, a3, a4, a5}); }
+inline bool PolygonPartition_SelectAdmissibleSeed(Word self) { return call<bool>(game::exe::fn::other::BSP_PolygonPartition_SelectAdmissibleSeed, self); }
+inline s32 function_4F60E0(Word self, Word a1) { return callVia<s32>(k3_004F60E0, game::exe::fn::shared::fn_4F60E0, self, {a1}); }
+inline s32 UnitOwnerEntity_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::ordnance::construct, self, {a1}); }
+inline s32 TickRegistration_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00875890, game::exe::fn::step::construct, self, {a1, a2}); }
 }
 }

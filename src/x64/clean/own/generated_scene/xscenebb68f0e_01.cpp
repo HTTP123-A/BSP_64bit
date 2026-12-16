@@ -94,7 +94,7 @@ void function_BB7240(Object_6* self, u32, String* string, u32 arg3, s32 arg4) {
             const s32 value4 = s32(self->field_8.address - addressOf(child_4)) / 36;
             value3 = value4;
         }
-        if (u32(0x71c71c7 - value3) < arg3) exe::function_BB5D20();
+        if (u32(s32(maxItems(36)) - value3) < arg3) exe::function_BB5D20();
         s32 value5{};
         if (!child_4) {
             value5 = 0;
@@ -125,7 +125,7 @@ void function_BB7240(Object_6* self, u32, String* string, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x71c71c7 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(36)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!child_4) {
                 value12 = 0;
@@ -201,7 +201,7 @@ void function_BB7640(Object_8* self, u32, MpakDirectoryRecord* mpakDirectoryReco
             const s32 value4 = s32(self->mpakDirectoryRecord_8.address - addressOf(mpakDirectoryRecord_4)) / 20;
             value3 = value4;
         }
-        if (u32(0xccccccc - value3) < addressOf(string)) exe::function_BB5D90();
+        if (u32(s32(maxItems(20)) - value3) < addressOf(string)) exe::function_BB5D90();
         s32 value5{};
         if (!mpakDirectoryRecord_4) {
             value5 = 0;
@@ -234,7 +234,7 @@ void function_BB7640(Object_8* self, u32, MpakDirectoryRecord* mpakDirectoryReco
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0xccccccc - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(20)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!mpakDirectoryRecord_4) {
                 value12 = 0;
@@ -320,7 +320,7 @@ MpakProvider* MpakProvider_Construct(MpakProvider* self, MpakProvider* actualSys
     self->field_3C.address = 0;
     self->field_40 = 0;
     s32 value_4 = actualSystemName->field_4;
-    if (value_4 == 0) value_4 = 0x10904f0;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_10904F0;
     exe::function_4254B0_2(value_4, kText_PAK_begin_s, value_4);
     self->field_14.address = addressOf(callVirtual<Object_12*>(g_109CEEC.get(), 1, {&self->field_8, 2}));
     exe::MpakProvider_LoadDirectory(self);
@@ -333,7 +333,7 @@ void MpakProvider_ReplaceCached(MpakProvider* self) {
     call(imported(kImport_EnterCriticalSection), 0, {object_15});
     ++object_15->field_18;
     const s32 value_4 = self->field_4;
-    if (value_4 != 0 && exe::stricmp(value_4, 0xce3a0c) != 0) {
+    if (value_4 != 0 && exe::stricmp(value_4, s32(game::exe::var::strings::empty)) != 0) {
         auto* allocate2 = as<MpakProvider>(allocate(68u));
         MpakProvider* construct{};
         if (!allocate2) {
@@ -384,7 +384,7 @@ MpakProvider* MpakProviderFactory_Create(String* string, u32) {
         --object_152->field_18;
         call(imported(kImport_LeaveCriticalSection), 0, {object_152});
         if (mpakProvider) {
-            exe::NativeString_Assign(&string2, 0xce3a0c);
+            exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
             exe::MpakProvider_ReplaceCached(&string2);
             string2.destroy();
             return mpakProvider;
@@ -399,18 +399,18 @@ MpakProvider* MpakProviderFactory_Create(String* string, u32) {
 void enter_BB7160(Cpu& c) { enterPrivate(c, 2, [&] { return function_BB7160(incoming<String*>(c.ebx), incomingArgument<MpakDirectoryRecord*>(c, 0), incomingArgument<MpakDirectoryRecord*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xBB68F0, "auto_scene", "MpakProvider_SelectMemberDirectory", GAME_MEMBER(MpakProvider_SelectMemberDirectory)},
-    {0xBB6A50, "auto_scene", "function_BB6A50", GAME_CDECL(function_BB6A50)},
-    {0xBB7020, "auto_scene", "function_BB7020", GAME_MEMBER(function_BB7020)},
-    {0xBB7120, "auto_scene", "function_BB7120", GAME_MEMBER(function_BB7120)},
-    {0xBB7160, "auto_scene", "function_BB7160", enter_BB7160},
-    {0xBB7240, "auto_scene", "function_BB7240", GAME_MEMBER(function_BB7240)},
-    {0xBB7640, "auto_scene", "function_BB7640", GAME_MEMBER(function_BB7640)},
-    {0xBB7920, "auto_scene", "MpakProvider_Destroy", GAME_MEMBER(MpakProvider_Destroy)},
-    {0xBB7A00, "auto_scene", "MpakProvider_ClearResultDefault", GAME_STDCALL(MpakProvider_ClearResultDefault)},
-    {0xBB8240, "auto_scene", "MpakProvider_Construct", GAME_MEMBER(MpakProvider_Construct)},
-    {0xBB82F0, "auto_scene", "MpakProvider_ReplaceCached", GAME_MEMBER(MpakProvider_ReplaceCached)},
-    {0xBB83A0, "auto_scene", "MpakProviderFactory_Create", GAME_STDCALL(MpakProviderFactory_Create)},
+    {EXE_ROW(fn::scene::MpakProvider_SelectMemberDirectory), "auto_scene", "MpakProvider_SelectMemberDirectory", GAME_MEMBER(MpakProvider_SelectMemberDirectory)},
+    {EXE_ROW(fn::scene::fn_BB6A50), "auto_scene", "function_BB6A50", GAME_CDECL(function_BB6A50)},
+    {EXE_ROW(fn::scene::fn_BB7020), "auto_scene", "function_BB7020", GAME_MEMBER(function_BB7020)},
+    {EXE_ROW(fn::scene::fn_BB7120), "auto_scene", "function_BB7120", GAME_MEMBER(function_BB7120)},
+    {s32(game::exe::fn::scene::fn_BB7160), "auto_scene", "function_BB7160", enter_BB7160},
+    {EXE_ROW(fn::scene::function_BB7240), "auto_scene", "function_BB7240", GAME_MEMBER(function_BB7240)},
+    {EXE_ROW(fn::scene::function_BB7640), "auto_scene", "function_BB7640", GAME_MEMBER(function_BB7640)},
+    {EXE_ROW(fn::scene::MpakProvider_Destroy), "auto_scene", "MpakProvider_Destroy", GAME_MEMBER(MpakProvider_Destroy)},
+    {EXE_ROW(fn::scene::MpakProvider_ClearResultDefault), "auto_scene", "MpakProvider_ClearResultDefault", GAME_STDCALL(MpakProvider_ClearResultDefault)},
+    {EXE_ROW(fn::files::BSP_MpakProvider_Construct), "auto_scene", "MpakProvider_Construct", GAME_MEMBER(MpakProvider_Construct)},
+    {EXE_ROW(fn::files::BSP_MpakProvider_ReplaceCached), "auto_scene", "MpakProvider_ReplaceCached", GAME_MEMBER(MpakProvider_ReplaceCached)},
+    {EXE_ROW(fn::scene::MpakProviderFactory_Create), "auto_scene", "MpakProviderFactory_Create", GAME_STDCALL(MpakProviderFactory_Create)},
 };
 extern "C" const x32::Fn k3a_00BB6A50 = GAME_CDECL(function_BB6A50); extern "C" void k3_00BB6A50(x32::Cpu& c) { k3a_00BB6A50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB7020 = GAME_MEMBER(function_BB7020); extern "C" void k3_00BB7020(x32::Cpu& c) { k3a_00BB7020(c); }   // K3 direct target

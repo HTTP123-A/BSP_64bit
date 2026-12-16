@@ -5,17 +5,17 @@
 #include "xsharedcd8f40_lc4_types.h"
 
 namespace game::xsharedcd8f40_lc4 {
-constexpr u32 kText_cFile = 0xD6888C;   // "cFile"
-constexpr u32 kText_cRoot = 0xD68BBC;   // "cRoot"
-inline u8& g_109DB54 = global<u8>(0x109DB54);
-inline s32& g_109DB58 = global<s32>(0x109DB58);
-inline s32& g_109DB5C = global<s32>(0x109DB5C);
-inline s32& g_109DB60 = global<s32>(0x109DB60);
-inline u8& g_109DB80 = global<u8>(0x109DB80);
-inline s32& g_109DB84 = global<s32>(0x109DB84);
-inline s32& g_109DB88 = global<s32>(0x109DB88);
+constexpr u32 kText_cFile = game::exe::var::text::cFile;   // "cFile"
+constexpr u32 kText_cRoot = game::exe::var::text::cRoot;   // "cRoot"
+inline u8& g_109DB54 = global<u8>(game::exe::var::data::data_109DB54);
+inline s32& g_109DB58 = global<s32>(game::exe::var::data::data_109DB58);
+inline s32& g_109DB5C = global<s32>(game::exe::var::data::data_109DB5C);
+inline s32& g_109DB60 = global<s32>(game::exe::var::data::data_109DB60);
+inline u8& g_109DB80 = global<u8>(game::exe::var::data::data_109DB80);
+inline s32& g_109DB84 = global<s32>(game::exe::var::scene::rootTypeId);
+inline s32& g_109DB88 = global<s32>(game::exe::var::data::data_109DB88);
 namespace exe {
-inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, 0xBEA780, self); }
-inline Object_1* TypeId_GetCounterSingleton(Word self) { return callVia<Object_1*>(k3_006FAC20, 0x6FAC20, self); }
+inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, game::exe::fn::scene::rootType, self); }
+inline Object_1* TypeId_GetCounterSingleton(Word self) { return callVia<Object_1*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }
 }

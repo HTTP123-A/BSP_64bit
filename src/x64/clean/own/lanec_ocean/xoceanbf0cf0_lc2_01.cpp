@@ -1,6 +1,7 @@
 // xoceanbf0cf0_lc2_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xoceanbf0cf0_lc2_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xoceanbf0cf0_lc2 {
 namespace {
@@ -18,8 +19,9 @@ void RandomState_Seed(RandomState* self, u32 seed) {
 }
 
 x32::Rep rows[] = {
-    {0xBF0CF0, "lanec_ocean", "RandomState_Seed", GAME_MEMBER(RandomState_Seed)},
+    {EXE_ROW(fn::other::BSP_RandomState_Seed), "lanec_ocean", "RandomState_Seed", GAME_MEMBER(RandomState_Seed)},
 };
+extern "C" const x32::Fn k3a_00BF0CF0 = GAME_MEMBER(RandomState_Seed); extern "C" void k3_00BF0CF0(x32::Cpu& c) { k3a_00BF0CF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

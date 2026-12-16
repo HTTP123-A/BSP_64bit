@@ -211,7 +211,7 @@ void enter_55D180(Cpu& c) {
     u32 &word3C = memory<u32>(entry - 0x3C);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC6DED8u;
+    word8 = game::exe::fn::eh::BSP_ControlBindingScreen_OnListboxSelectionChang;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word28 = ebp;
@@ -223,24 +223,24 @@ void enter_55D180(Cpu& c) {
     word30 = edi;
     edi = arg2;
     ecx = edi;
-    enter(c, entry - 0x30, 0xA9C920u, 0x55D1B4u);  // GuiListbox_GetSelectedIndex
+    enter(c, entry - 0x30, game::exe::fn::listbox::selectedRow, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x34);  // GuiListbox_GetSelectedIndex
     ecx = memory<u32>(esi + 0x160);
     memory<u32>(esi + ecx * 4 + 0x164) = eax;
     if (memory<u32>(esi + 0x160) != 0) goto at55D26D;
-    word34 = 0xCEE6BCu;  // "_help"
+    word34 = game::exe::var::text::help;  // "_help"
     ecx = entry - 0x24;
-    enter(c, entry - 0x34, 0x41E870u, 0x55D1DCu);  // NativeString_Assign
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x5C);  // NativeString_Assign
     edx = entry - 0x24;
     word34 = edx;
     eax = entry - 0x14;
     word38 = eax;
     ecx = ebp + 0xF4;
     word4 = 0;
-    enter(c, entry - 0x38, 0x4261A0u, 0x55D1F9u);  // NativeString_Concat
-    ecx = memory<u32>(0xE1930Cu);
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x79);  // NativeString_Concat
+    ecx = memory<u32>(game::exe::var::helpBar);
     word34 = eax;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x34, 0x54A0C0u, 0x55D20Au);  // MainMenuCommandBar_SetHelpLine
+    enter(c, entry - 0x34, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x8A);  // MainMenuCommandBar_SetHelpLine
     eax = word10;
     { const u32 result = u32(eax); zero = result == 0; }
     part<u8>(word4, 0) = u8(0);
@@ -250,9 +250,9 @@ void enter_55D180(Cpu& c) {
     ecx += 1;
     word38 = ecx;
     word3C = eax;
-    enter(c, entry - 0x3C, 0x419CC0u, 0x55D227u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x3C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0xA7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x3C, 0xBD1510u, 0x55D22Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0xAE);  // SizedStoragePool_ReturnBlock
 at55D22E:
     eax = word20;
     { const u32 result = u32(eax); zero = result == 0; }
@@ -263,9 +263,9 @@ at55D22E:
     ecx += 1;
     word38 = ecx;
     word3C = eax;
-    enter(c, entry - 0x3C, 0x419CC0u, 0x55D252u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x3C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0xD2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x3C, 0xBD1510u, 0x55D259u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0xD9);  // SizedStoragePool_ReturnBlock
     edi = word30;
     esi = word2C;
     ebp = word28;
@@ -275,14 +275,14 @@ at55D22E:
 at55D26D:
     eax = memory<u32>(esi + 0x160);
     if (eax != 1) goto at55D2D9;
-    word34 = 0xCEE698u;  // "FE_pc.cs_loadcontrollerpreset_help"
+    word34 = game::exe::var::text::FE_pc_cs_loadcontrollerpreset_help;  // "FE_pc.cs_loadcontrollerpreset_help"
     ecx = entry - 0x1C;
-    enter(c, entry - 0x34, 0x41E870u, 0x55D286u);  // NativeString_Assign
-    ecx = memory<u32>(0xE1930Cu);
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x106);  // NativeString_Assign
+    ecx = memory<u32>(game::exe::var::helpBar);
     edx = entry - 0x1C;
     word34 = edx;
     word4 = 2;
-    enter(c, entry - 0x34, 0x54A0C0u, 0x55D29Eu);  // MainMenuCommandBar_SetHelpLine
+    enter(c, entry - 0x34, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x11E);  // MainMenuCommandBar_SetHelpLine
     ecx = word18;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -292,9 +292,9 @@ at55D26D:
     eax += 1;
     word38 = eax;
     word3C = ecx;
-    enter(c, entry - 0x3C, 0x419CC0u, 0x55D2BEu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x3C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x13E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x3C, 0xBD1510u, 0x55D2C5u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x145);  // SizedStoragePool_ReturnBlock
     edi = word30;
     esi = word2C;
     ebp = word28;
@@ -304,19 +304,19 @@ at55D26D:
 at55D2D9:
     if (eax != 2) goto at55D30D;
     if (edi != memory<u32>(esi + 0x18)) goto at55D30D;
-    esi += 0xFFFFFFF8u;
+    esi += u32(-8);
     ecx = esi;
-    enter(c, entry - 0x30, 0x55C3B0u, 0x55D2EDu);  // ControlBindingScreen_RefreshSelectedBinding
+    enter(c, entry - 0x30, game::exe::fn::camera::BSP_ControlBindingScreen_RefreshSelectedBinding, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x16D);  // ControlBindingScreen_RefreshSelectedBinding
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x60);
     word34 = 1;
     ecx = edi;
-    enter(c, entry - 0x34, edx, 0x55D2F8u);
+    enter(c, entry - 0x34, edx, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x178);
     goto at55D300;
 at55D300:
     word34 = 0;
     ecx = esi;
-    enter(c, entry - 0x34, 0x55CEC0u, 0x55D309u);  // ControlBindingScreen_ScrollToSelection
+    enter(c, entry - 0x34, game::exe::fn::camera::BSP_ControlBindingScreen_ScrollToSelection, game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang + 0x189);  // ControlBindingScreen_ScrollToSelection
     if (u8(eax) != 0) goto at55D300;
 at55D30D:
     edi = word30;
@@ -426,11 +426,11 @@ void ControlBindingScreen_ConfirmOrNextDevice(ControlBindingScreen* self) {
     string2.destroy();
     exe::MenuPromptScreen_GetSingleton(0)->field_284 = 0;
     String string4{};
-    exe::NativeString_Assign(&string4, 0xce3a0c);
+    exe::NativeString_Assign(&string4, s32(game::exe::var::strings::empty));
     String string3{};
     exe::NativeString_Assign(&string3, kText_FE_opt_acceptchanges);
     String string{};
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
     exe::MenuPromptScreen_Raise(singleton, 0, &string3, 4, kFunction_ControlBindingScreen_OnRevertPromptResult, 0, &string4, 0, 0, string.length, string.characters, 1);
     string3.destroy();
@@ -475,10 +475,10 @@ void ControlBindingScreen_HandleGuiEvent(ControlBindingScreen* self, s32 extra, 
     }
     if (callVirtual<s32>(object, 23) != 3) {
         if (object == self->field_1F8.get()) {
-            exe::GuiScroller_SetAutoScroll(&self->field_194, 2, 0x3b83126f, 1);
+            exe::GuiScroller_SetAutoScroll(&self->field_194, 2, s32(floatBits(0.004f)), 1);
         }
         else if (object == self->field_1F4.get()) {
-            exe::GuiScroller_SetAutoScroll(&self->field_194, 1, 0x3b83126f, 1);
+            exe::GuiScroller_SetAutoScroll(&self->field_194, 1, s32(floatBits(0.004f)), 1);
         }
         else if (object == self->field_200.get()) exe::GuiScroller_BeginThumbDrag(&self->field_194);
         if (callVirtual<s32>(object, 23) == 6) {
@@ -490,10 +490,10 @@ void ControlBindingScreen_HandleGuiEvent(ControlBindingScreen* self, s32 extra, 
     }
     callVirtual(object, 19, {1.0f});
     auto* child_F0 = object->field_F0.get();
-    if (!child_F0) child_F0 = pointer<u8>(0xE1942C);
+    if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E1942C);
     if (*child_F0 == 167) return;
     auto* child_F02 = object->field_F0.get();
-    if (!child_F02) child_F02 = pointer<u8>(0xE1942C);
+    if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E1942C);
     if (*child_F02 == 162) {
         const s32 value_15C = self->field_15C;
         if (value_15C == 0 || value_15C == 1) {
@@ -503,7 +503,7 @@ void ControlBindingScreen_HandleGuiEvent(ControlBindingScreen* self, s32 extra, 
         return;
     }
     auto* child_F03 = object->field_F0.get();
-    if (!child_F03) child_F03 = pointer<u8>(0xE1942C);
+    if (!child_F03) child_F03 = pointer<u8>(game::exe::var::data::data_E1942C);
     if (*child_F03 != 163) {
         const u32 value_D83 = object->field_D8;
         if (value_D83 == 0u) return;
@@ -574,13 +574,13 @@ void HudLimboScreen_Enter(HudLimboScreen* self) {
 
 // 568220
 s32 GuiColour_StaticRed() {
-    if (g_E194A8 & 1) return 0xe19498;
-    global<u32>(0xE194A8) |= 1;
+    if (g_E194A8 & 1) return s32(game::exe::var::data::data_E19498);
+    global<u32>(game::exe::var::data::data_E194A8) |= 1;
     g_E19498 = 1.0f;
     g_E1949C = 0.0f;
     g_E194A0 = 0.0f;
     g_E194A4 = 1.0f;
-    return 0xe19498;
+    return s32(game::exe::var::data::data_E19498);
 }
 
 // 57BEC0
@@ -602,18 +602,18 @@ void enter_565D80(Cpu& c) { enterPrivate(c, 0, [&] { return HudLimboScreen_PollR
 void enter_565EE0(Cpu& c) { enterPrivate(c, 0, [&] { return HudLimboScreen_Register(incoming<HudLimboScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x55C5A0, "auto_menu", "ControlBindingScreen_UpdateBindingRowText", GAME_MEMBER(ControlBindingScreen_UpdateBindingRowText)},
-    {0x55CCC0, "auto_menu", "ControlBindingScreen_AdjustSetting", GAME_MEMBER(ControlBindingScreen_AdjustSetting)},
-    {0x55D180, "auto_menu", "ControlBindingScreen_OnListboxSelectionChanged", enter_55D180},
-    {0x55F710, "auto_menu", "ControlBindingScreen_LoadSelectedPreset", GAME_MEMBER(ControlBindingScreen_LoadSelectedPreset)},
-    {0x55FA80, "auto_menu", "ControlBindingScreen_Enter", GAME_MEMBER(ControlBindingScreen_Enter)},
-    {0x560210, "auto_menu", "ControlBindingScreen_ConfirmOrNextDevice", GAME_MEMBER(ControlBindingScreen_ConfirmOrNextDevice)},
-    {0x560BF0, "auto_menu", "ControlBindingScreen_HandleGuiEvent", enter_560BF0},
-    {0x565D80, "auto_menu", "HudLimboScreen_PollRespawnInput", enter_565D80},
-    {0x565EE0, "auto_menu", "HudLimboScreen_Register", enter_565EE0},
-    {0x566080, "auto_menu", "HudLimboScreen_Enter", GAME_MEMBER(HudLimboScreen_Enter)},
-    {0x568220, "auto_menu", "GuiColour_StaticRed", GAME_STDCALL(GuiColour_StaticRed)},
-    {0x57BEC0, "auto_menu", "LoadingScreen_ReportProgress", GAME_STDCALL(LoadingScreen_ReportProgress)},
+    {EXE_ROW(fn::menu::ControlBindingScreen_UpdateBindingRowText), "auto_menu", "ControlBindingScreen_UpdateBindingRowText", GAME_MEMBER(ControlBindingScreen_UpdateBindingRowText)},
+    {EXE_ROW(fn::controlBindingScreen::adjustSetting), "auto_menu", "ControlBindingScreen_AdjustSetting", GAME_MEMBER(ControlBindingScreen_AdjustSetting)},
+    {s32(game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang), "auto_menu", "ControlBindingScreen_OnListboxSelectionChanged", enter_55D180},
+    {EXE_ROW(fn::controlBindingScreen::loadSelectedPreset), "auto_menu", "ControlBindingScreen_LoadSelectedPreset", GAME_MEMBER(ControlBindingScreen_LoadSelectedPreset)},
+    {EXE_ROW(fn::menu::ControlBindingScreen_Enter), "auto_menu", "ControlBindingScreen_Enter", GAME_MEMBER(ControlBindingScreen_Enter)},
+    {EXE_ROW(fn::camera::BSP_ControlBindingScreen_ConfirmOrNextDevice), "auto_menu", "ControlBindingScreen_ConfirmOrNextDevice", GAME_MEMBER(ControlBindingScreen_ConfirmOrNextDevice)},
+    {s32(game::exe::fn::camera::BSP_ControlBindingScreen_HandleGuiEvent), "auto_menu", "ControlBindingScreen_HandleGuiEvent", enter_560BF0},
+    {s32(game::exe::fn::limbo::askReturnKey), "auto_menu", "HudLimboScreen_PollRespawnInput", enter_565D80},
+    {s32(game::exe::fn::hud::BSP_HudLimboScreen_Register), "auto_menu", "HudLimboScreen_Register", enter_565EE0},
+    {EXE_ROW(fn::menu::HudLimboScreen_Enter), "auto_menu", "HudLimboScreen_Enter", GAME_MEMBER(HudLimboScreen_Enter)},
+    {EXE_ROW(fn::hud::BSP_GuiColour_StaticRed), "auto_menu", "GuiColour_StaticRed", GAME_STDCALL(GuiColour_StaticRed)},
+    {EXE_ROW(fn::other::BSP_LoadingScreen_ReportProgress), "auto_menu", "LoadingScreen_ReportProgress", GAME_STDCALL(LoadingScreen_ReportProgress)},
 };
 extern "C" const x32::Fn k3a_0055CCC0 = GAME_MEMBER(ControlBindingScreen_AdjustSetting); extern "C" void k3_0055CCC0(x32::Cpu& c) { k3a_0055CCC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055F710 = GAME_MEMBER(ControlBindingScreen_LoadSelectedPreset); extern "C" void k3_0055F710(x32::Cpu& c) { k3a_0055F710(c); }   // K3 direct target

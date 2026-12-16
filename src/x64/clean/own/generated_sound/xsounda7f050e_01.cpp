@@ -49,9 +49,9 @@ void SoundConfiguredGroups_Reserve(SoundConfiguredGroups* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xA7F050, "auto_sound", "SoundListenerTable_AppendRetained", GAME_MEMBER(SoundListenerTable_AppendRetained)},
-    {0xA7F0F0, "auto_sound", "SoundClassArray_GetGrowingSlot", GAME_MEMBER(SoundClassArray_GetGrowingSlot)},
-    {0xA7F160, "auto_sound", "SoundConfiguredGroups_Reserve", GAME_MEMBER(SoundConfiguredGroups_Reserve)},
+    {EXE_ROW(fn::sound::BSP_SoundListenerTable_AppendRetained), "auto_sound", "SoundListenerTable_AppendRetained", GAME_MEMBER(SoundListenerTable_AppendRetained)},
+    {EXE_ROW(fn::sound::SoundClassArray_GetGrowingSlot), "auto_sound", "SoundClassArray_GetGrowingSlot", GAME_MEMBER(SoundClassArray_GetGrowingSlot)},
+    {EXE_ROW(fn::sound::BSP_SoundConfiguredGroups_Reserve), "auto_sound", "SoundConfiguredGroups_Reserve", GAME_MEMBER(SoundConfiguredGroups_Reserve)},
 };
 extern "C" const x32::Fn k3a_00A7F050 = GAME_MEMBER(SoundListenerTable_AppendRetained); extern "C" void k3_00A7F050(x32::Cpu& c) { k3a_00A7F050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A7F160 = GAME_MEMBER(SoundConfiguredGroups_Reserve); extern "C" void k3_00A7F160(x32::Cpu& c) { k3a_00A7F160(c); }   // K3 direct target

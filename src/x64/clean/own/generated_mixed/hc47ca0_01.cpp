@@ -22,7 +22,7 @@ Vec3* function_C47CA0(CylinderShape_Dyn* self, Vec3* out, const Vec3* direction,
 }
 
 x32::Rep rows[] = {
-    {0xC47CA0, "auto_mixed", "function_C47CA0", GAME_MEMBER(function_C47CA0)},
+    {EXE_ROW(fn::mixed::function_C47CA0), "auto_mixed", "function_C47CA0", GAME_MEMBER(function_C47CA0)},
 };
 const bool installed = install(rows);
 }  // namespace

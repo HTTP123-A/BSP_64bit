@@ -69,9 +69,9 @@ void MshdVersion_Destruct(MshdVersion* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB56C90, "lanec_render", "MshdRenderMode_Destruct", GAME_MEMBER(MshdRenderMode_Destruct)},
-    {0xB572C0, "lanec_render", "MshdShader_Destruct", GAME_MEMBER(MshdShader_Destruct)},
-    {0xB584C0, "lanec_render", "MshdVersion_Destruct", GAME_MEMBER(MshdVersion_Destruct)},
+    {EXE_ROW(fn::render::MshdRenderMode_Destruct), "lanec_render", "MshdRenderMode_Destruct", GAME_MEMBER(MshdRenderMode_Destruct)},
+    {EXE_ROW(fn::render::MshdShader_Destruct), "lanec_render", "MshdShader_Destruct", GAME_MEMBER(MshdShader_Destruct)},
+    {EXE_ROW(fn::render::MshdVersion_Destruct), "lanec_render", "MshdVersion_Destruct", GAME_MEMBER(MshdVersion_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

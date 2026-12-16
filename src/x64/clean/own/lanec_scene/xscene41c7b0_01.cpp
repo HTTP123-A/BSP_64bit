@@ -1,6 +1,7 @@
 // xscene41c7b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene41c7b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene41c7b0 {
 namespace {
@@ -389,32 +390,36 @@ u8 PlaneSet_GetFlags(PlaneSet* self, s32 arg1) {
 void enter_852820(Cpu& c) { enterPrivate(c, 0, [&] { return Entity_IsAboveDepthChargeDepth(incoming<Entity*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x41C7B0, "lanec_scene", "STL_Vector12_UninitializedFillLoop", GAME_REGISTERS(STL_Vector12_UninitializedFillLoop)},
-    {0x427E30, "lanec_scene", "Vector3f_LengthSquared", GAME_MEMBER(Vector3f_LengthSquared)},
-    {0x484620, "lanec_scene", "EffectReference_AdoptWithoutRetain", GAME_MEMBER(EffectReference_AdoptWithoutRetain)},
-    {0x4B52F0, "lanec_scene", "function_4B52F0", GAME_MEMBER(function_4B52F0)},
-    {0x4F3730, "lanec_scene", "Math_SegmentCrossing2D", GAME_REGISTERS(Math_SegmentCrossing2D)},
-    {0x4FB850, "lanec_scene", "Color_ConvertFloatRgbaToArgb", GAME_MEMBER(Color_ConvertFloatRgbaToArgb)},
-    {0x521370, "lanec_scene", "Direction_ToPitchYaw", GAME_REGISTERS(Direction_ToPitchYaw)},
-    {0x6BC0C0, "lanec_scene", "Geometry_HeadingToDirection", GAME_MEMBER(Geometry_HeadingToDirection)},
-    {0x6F2C30, "lanec_scene", "CommandBuilding_FindNearestLandingSite", GAME_REGISTERS(CommandBuilding_FindNearestLandingSite)},
-    {0x722B20, "lanec_scene", "Vector3f_MinMax", GAME_REGISTERS(Vector3f_MinMax)},
-    {0x744020, "lanec_scene", "function_744020", GAME_MEMBER(function_744020)},
-    {0x852820, "lanec_scene", "Entity_IsAboveDepthChargeDepth", enter_852820},
-    {0xA4D42E, "lanec_scene", "function_A4D42E", GAME_STDCALL(function_A4D42E)},
-    {0xAB1230, "lanec_scene", "function_AB1230", GAME_MEMBER(function_AB1230)},
-    {0xB1F730, "lanec_scene", "Viewport_GetOrigin", GAME_MEMBER(Viewport_GetOrigin)},
-    {0xB1F740, "lanec_scene", "Viewport_GetSize", GAME_MEMBER(Viewport_GetSize)},
-    {0xB1F7B0, "lanec_scene", "Viewport_GetScissorRect", GAME_MEMBER(Viewport_GetScissorRect)},
-    {0xB250B0, "lanec_scene", "PlaneSet_CopyInlineRecords", GAME_MEMBER(PlaneSet_CopyInlineRecords)},
-    {0xB25300, "lanec_scene", "RendererVertexPointerArray_RemoveSwapLast", GAME_MEMBER(RendererVertexPointerArray_RemoveSwapLast)},
-    {0xB4B2E0, "lanec_scene", "PointerArray_RemoveSwapLast", GAME_MEMBER(PointerArray_RemoveSwapLast)},
-    {0xB4B3F0, "lanec_scene", "PhysicalVertexBuffer_UnregisterLogicalStream", GAME_MEMBER(PhysicalVertexBuffer_UnregisterLogicalStream)},
-    {0xB556B0, "lanec_scene", "InstanceGenerator_GetInstanceDeclaration", GAME_MEMBER(InstanceGenerator_GetInstanceDeclaration)},
-    {0xB556C0, "lanec_scene", "InstanceGenerator_GetCombinedLayout", GAME_MEMBER(InstanceGenerator_GetCombinedLayout)},
-    {0xB5B870, "lanec_scene", "ShaderConstant_GetRegisterIndex", GAME_MEMBER(ShaderConstant_GetRegisterIndex)},
-    {0xB65700, "lanec_scene", "PlaneSet_GetFlags", GAME_MEMBER(PlaneSet_GetFlags)},
+    {EXE_ROW(fn::app::STL_Vector12_UninitializedFillLoop_0041C7B0), "lanec_scene", "STL_Vector12_UninitializedFillLoop", GAME_REGISTERS(STL_Vector12_UninitializedFillLoop)},
+    {EXE_ROW(fn::other::BSP_Vector3f_LengthSquared_00427e30), "lanec_scene", "Vector3f_LengthSquared", GAME_MEMBER(Vector3f_LengthSquared)},
+    {EXE_ROW(fn::other::BSP_EffectReference_AdoptWithoutRetain), "lanec_scene", "EffectReference_AdoptWithoutRetain", GAME_MEMBER(EffectReference_AdoptWithoutRetain)},
+    {EXE_ROW(fn::scene::function_4B52F0), "lanec_scene", "function_4B52F0", GAME_MEMBER(function_4B52F0)},
+    {EXE_ROW(fn::other::BSP_Math_SegmentCrossing2D), "lanec_scene", "Math_SegmentCrossing2D", GAME_REGISTERS(Math_SegmentCrossing2D)},
+    {EXE_ROW(fn::ocean::packColour), "lanec_scene", "Color_ConvertFloatRgbaToArgb", GAME_MEMBER(Color_ConvertFloatRgbaToArgb)},
+    {EXE_ROW(fn::other::BSP_Direction_ToPitchYaw), "lanec_scene", "Direction_ToPitchYaw", GAME_REGISTERS(Direction_ToPitchYaw)},
+    {EXE_ROW(fn::math::directionOf), "lanec_scene", "Geometry_HeadingToDirection", GAME_MEMBER(Geometry_HeadingToDirection)},
+    {EXE_ROW(fn::base::nearestLandingPlace), "lanec_scene", "CommandBuilding_FindNearestLandingSite", GAME_REGISTERS(CommandBuilding_FindNearestLandingSite)},
+    {EXE_ROW(fn::other::BSP_Vector3f_MinMax), "lanec_scene", "Vector3f_MinMax", GAME_REGISTERS(Vector3f_MinMax)},
+    {EXE_ROW(fn::scene::function_744020), "lanec_scene", "function_744020", GAME_MEMBER(function_744020)},
+    {s32(game::exe::fn::entity::isAtTorpedoDepth), "lanec_scene", "Entity_IsAboveDepthChargeDepth", enter_852820},
+    {EXE_ROW(fn::network::fn_A4D42E), "lanec_scene", "function_A4D42E", GAME_STDCALL(function_A4D42E)},
+    {EXE_ROW(fn::scene::function_AB1230), "lanec_scene", "function_AB1230", GAME_MEMBER(function_AB1230)},
+    {EXE_ROW(fn::render::BSP_Viewport_GetOrigin), "lanec_scene", "Viewport_GetOrigin", GAME_MEMBER(Viewport_GetOrigin)},
+    {EXE_ROW(fn::render::BSP_Viewport_GetSize), "lanec_scene", "Viewport_GetSize", GAME_MEMBER(Viewport_GetSize)},
+    {EXE_ROW(fn::render::cutOf), "lanec_scene", "Viewport_GetScissorRect", GAME_MEMBER(Viewport_GetScissorRect)},
+    {EXE_ROW(fn::planes::BSP_PlaneSet_CopyInlineRecords), "lanec_scene", "PlaneSet_CopyInlineRecords", GAME_MEMBER(PlaneSet_CopyInlineRecords)},
+    {EXE_ROW(fn::scene::RendererVertexPointerArray_RemoveSwapLast), "lanec_scene", "RendererVertexPointerArray_RemoveSwapLast", GAME_MEMBER(RendererVertexPointerArray_RemoveSwapLast)},
+    {EXE_ROW(fn::other::BSP_PointerArray_RemoveSwapLast), "lanec_scene", "PointerArray_RemoveSwapLast", GAME_MEMBER(PointerArray_RemoveSwapLast)},
+    {EXE_ROW(fn::render::removeUser), "lanec_scene", "PhysicalVertexBuffer_UnregisterLogicalStream", GAME_MEMBER(PhysicalVertexBuffer_UnregisterLogicalStream)},
+    {EXE_ROW(fn::other::BSP_InstanceGenerator_GetInstanceDeclaration), "lanec_scene", "InstanceGenerator_GetInstanceDeclaration", GAME_MEMBER(InstanceGenerator_GetInstanceDeclaration)},
+    {EXE_ROW(fn::other::BSP_InstanceGenerator_GetCombinedLayout), "lanec_scene", "InstanceGenerator_GetCombinedLayout", GAME_MEMBER(InstanceGenerator_GetCombinedLayout)},
+    {EXE_ROW(fn::render::BSP_ShaderConstant_GetRegisterIndex), "lanec_scene", "ShaderConstant_GetRegisterIndex", GAME_MEMBER(ShaderConstant_GetRegisterIndex)},
+    {EXE_ROW(fn::planes::BSP_PlaneSet_GetFlags), "lanec_scene", "PlaneSet_GetFlags", GAME_MEMBER(PlaneSet_GetFlags)},
 };
+extern "C" const x32::Fn k3a_0041C7B0 = GAME_REGISTERS(STL_Vector12_UninitializedFillLoop); extern "C" void k3_0041C7B0(x32::Cpu& c) { k3a_0041C7B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00484620 = GAME_MEMBER(EffectReference_AdoptWithoutRetain); extern "C" void k3_00484620(x32::Cpu& c) { k3a_00484620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4B2E0 = GAME_MEMBER(PointerArray_RemoveSwapLast); extern "C" void k3_00B4B2E0(x32::Cpu& c) { k3a_00B4B2E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B556C0 = GAME_MEMBER(InstanceGenerator_GetCombinedLayout); extern "C" void k3_00B556C0(x32::Cpu& c) { k3a_00B556C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

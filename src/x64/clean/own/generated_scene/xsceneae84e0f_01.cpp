@@ -363,16 +363,16 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
                 if (allocateBlock8) std::memcpy(allocateBlock8, pointer<void>(kText_topheight), u32(value9));
                 exe::NativeString_AppendInt(advance(&string6, 112), value11);
                 p2 = pointer<char>(at<s32>(&string6, 48));
-                if (!p2) p2 = pointer<char>(0xF8C268);
+                if (!p2) p2 = pointer<char>(game::exe::var::data::data_F8C268);
                 isNil2 = exe::LuaObject_IsNil(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p2));
                 exe::LuaObject_Destruct(advance(&string6, 60), isNil2);
                 if (isNil2) break;
                 p18 = pointer<char>(at<s32>(&string6, 56));
-                p11 = p18 ? p18 : pointer<char>(0xF8C268);
+                p11 = p18 ? p18 : pointer<char>(game::exe::var::data::data_F8C268);
                 isNil4 = exe::LuaObject_IsNil(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p11));
                 exe::LuaObject_Destruct(advance(&string6, 60), isNil4);
                 if (!isNil4) {
-                    if (!p18) p18 = pointer<char>(0xF8C268);
+                    if (!p18) p18 = pointer<char>(game::exe::var::data::data_F8C268);
                     string9 = exe::LuaObject_GetString(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p18));
                     if (!string9) {
                         luaObject11 = nullptr;
@@ -417,7 +417,7 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
                     } while (false);
                     exe::LuaObject_Destruct(advance(&string6, 60), returnBlock);
                     p4 = pointer<char>(at<s32>(&string6, 108));
-                    if (!p4) p4 = pointer<char>(0xF8C268);
+                    if (!p4) p4 = pointer<char>(game::exe::var::data::data_F8C268);
                     integer = exe::LuaObject_GetInteger(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p4));
                     at<s32>(&string6, 172) = addressOf(integer);
                     exe::LuaObject_Destruct(advance(&string6, 60), integer);
@@ -425,11 +425,11 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
                 }
                 else {
                     characters6 = string5.characters.get();
-                    p9 = characters6 ? characters6 : pointer<char>(0xF8C268);
+                    p9 = characters6 ? characters6 : pointer<char>(game::exe::var::data::data_F8C268);
                     isNil3 = exe::LuaObject_IsNil(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p9));
                     exe::LuaObject_Destruct(advance(&string6, 60), isNil3);
                     if (!isNil3) {
-                        p12 = characters6 ? characters6 : pointer<char>(0xF8C268);
+                        p12 = characters6 ? characters6 : pointer<char>(game::exe::var::data::data_F8C268);
                         string8 = exe::LuaObject_GetString(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p12));
                         at<s32>(&string6, 40) = addressOf(string8);
                         if (!string8) {
@@ -478,7 +478,7 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
                         } while (false);
                         exe::LuaObject_Destruct(advance(&string6, 60), string8);
                         characters = string4.characters.get();
-                        p = characters ? characters : pointer<char>(0xF8C268);
+                        p = characters ? characters : pointer<char>(game::exe::var::data::data_F8C268);
                         string7 = exe::LuaObject_GetString(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p));
                         at<s32>(&string6, 40) = addressOf(string7);
                         if (!string7) {
@@ -528,15 +528,15 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
                         } while (false);
                         exe::LuaObject_Destruct(advance(&string6, 60), returnBlock3);
                         p16 = pointer<char>(at<s32>(&string6, 92));
-                        if (!p16) p16 = pointer<char>(0xF8C268);
+                        if (!p16) p16 = pointer<char>(game::exe::var::data::data_F8C268);
                         at<float>(&string6, 164) = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p16));
                         exe::LuaObject_Destruct(advance(&string6, 60), 0);
                         p21 = pointer<char>(at<s32>(&string6, 100));
-                        if (!p21) p21 = pointer<char>(0xF8C268);
+                        if (!p21) p21 = pointer<char>(game::exe::var::data::data_F8C268);
                         at<float>(&string6, 168) = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p21));
                         exe::LuaObject_Destruct(advance(&string6, 60), 0);
                         p23 = pointer<char>(at<s32>(&string6, 116));
-                        if (!p23) p23 = pointer<char>(0xF8C268);
+                        if (!p23) p23 = pointer<char>(game::exe::var::data::data_F8C268);
                         at<float>(&string6, 40) = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p23));
                         exe::LuaObject_Destruct(advance(&string6, 60), 0);
                         value &= 0xFFFFFFu;
@@ -578,7 +578,7 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
                     }
                 }
                 p17 = pointer<char>(at<s32>(&string6, 48));
-                if (!p17) p17 = pointer<char>(0xF8C268);
+                if (!p17) p17 = pointer<char>(game::exe::var::data::data_F8C268);
                 integer2 = exe::LuaObject_GetInteger(exe::LuaObject_GetByName(advance(&string6, 132), advance(&string6, 60), p17));
                 exe::LuaObject_Destruct(advance(&string6, 60), integer2);
                 if (value >> 24 == 0u) {
@@ -600,7 +600,7 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
                         if (length11) std::memcpy(string2.characters.get(), string5.characters.get(), u32(string2.length));
                     }
                     at<s32>(&string, 8) = 0;
-                    string.construct(pointer<char>(0xCE3A0Cu));
+                    string.construct(pointer<char>(game::exe::var::strings::empty));
                     length3 = pointer<LuaObject>(string2.length);
                     characters4 = string2.characters.get();
                     length5 = pointer<LuaObject>(string3.length);
@@ -619,8 +619,8 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
                     string3.characters.address = 0;
                     exe::NativeString_Resize(&string3, 0, 1);
                     characters8 = string3.characters.get();
-                    if (characters8) std::memcpy(characters8, pointer<void>(0xCE3A0Cu), u32(string3.length + 1));
-                    string2.construct(pointer<char>(0xCE3A0Cu));
+                    if (characters8) std::memcpy(characters8, pointer<void>(game::exe::var::strings::empty), u32(string3.length + 1));
+                    string2.construct(pointer<char>(game::exe::var::strings::empty));
                     at<s32>(&string, 8) = at<s32>(&string6, 172);
                     string.length = 0;
                     string.characters.address = 0;
@@ -661,7 +661,7 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
             exe::NativeString_Resize(advance(&string6, 124), 18, 1);
             char* p28 = pointer<char>(at<s32>(&string6, 128));
             const s32 value12 = at<s32>(&string6, 124);
-            if (p28) std::memcpy(p28, pointer<void>(0xD5D58Cu), u32(value12 + 1));
+            if (p28) std::memcpy(p28, pointer<void>(game::exe::var::rdata::rdata_D5D58C), u32(value12 + 1));
             if (value12 != 0) {
                 exe::NativeString_Resize(&string6, advance(length12, value12), 1);
                 characters12 = string6.characters.get();
@@ -718,7 +718,7 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAE84E0, "auto_scene", "FoliageSystem_ParseTypeTable", GAME_MEMBER(FoliageSystem_ParseTypeTable)},
+    {EXE_ROW(fn::ocean::BSP_FoliageSystem_ParseTypeTable), "auto_scene", "FoliageSystem_ParseTypeTable", GAME_MEMBER(FoliageSystem_ParseTypeTable)},
 };
 const bool installed = install(rows);
 }  // namespace

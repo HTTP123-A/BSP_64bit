@@ -4,8 +4,6 @@
 namespace menu {
 namespace {
 constexpr char kModule[] = "menu_markers";
-namespace fn {
-}  // namespace fn
 // ---- making the widgets
 Widget* cloneOf(Widget* page, const char* name) {
     const OwnedString text(name);
@@ -96,7 +94,7 @@ bool isUnknownName(u32 name) { return compareNames("globals.unknown", &global<ch
 // ---- where
 bool project(const Vec3& place, Vec3* onScreen) { return callRegisters<bool>(exe::fn::hud::project, &place, onScreen); }                      // true = in view
 void liftToSurface(const Unit* unit, Vec3* place) {                       // a submarine under water, seen from above: its mark floats
-    if (is(unit, kSubmarine) && call<bool>(exe::fn::submarine::isLow, unit) && placeOfUnit(ofGame<Ref<Unit>>(0x1ED4).get()).y > 0) place->y = 0;
+    if (is(unit, kSubmarine) && call<bool>(exe::fn::entity::isBelowAltitudeThird, unit) && placeOfUnit(ofGame<Ref<Unit>>(0x1ED4).get()).y > 0) place->y = 0;
 }
 struct Arrow { float x, y, angle; };
 Arrow arrowTo(const Vec3& place) { Arrow a; callRegisters(exe::fn::hud::projectArrow, &place, &a.x, {&a.y, &a.angle}); return a; }
@@ -174,7 +172,7 @@ void markSimple(Markers* all, const Unit* unit, bool isNamed, bool b, bool c) {
         const Corners corners = cornersOf(all, m, placeOfUnit(unit), unit, seen);
         if (!b || !c) m->isPlain = !c && !isNamed;
         const s32 colour = colourOf(all, unit);
-        emitBox(all, m, corners, colour, isNamed || c ? nameOf(addressOf(unit)) : calls::kEmptyText, unit, unit, 0);
+        emitBox(all, m, corners, colour, isNamed || c ? nameOf(addressOf(unit)) : exe::var::strings::empty, unit, unit, 0);
         return;
     }
     place = placeOfUnit(unit);
@@ -182,7 +180,7 @@ void markSimple(Markers* all, const Unit* unit, bool isNamed, bool b, bool c) {
     project(place, &seen);
     const Arrow arrow = arrowTo(place);
     const s32 colour = colourOf(all, unit);
-    emitPointer(all, m, arrow, colour, isNamed ? nameOf(addressOf(unit)) : calls::kEmptyText, unit, unit, isNamed);
+    emitPointer(all, m, arrow, colour, isNamed ? nameOf(addressOf(unit)) : exe::var::strings::empty, unit, unit, isNamed);
 }
 
 enum class Show : s32 { kBox = 0, kBoxInSight = 2 };                      // others: only a pointer
@@ -198,7 +196,7 @@ void markUnit(Markers* all, Unit* unit, bool isNamed, bool b, bool c, u32 last, 
     const bool isInView = project(place, &seen), isAircraft = is(unit, kPlane);
     const auto isLeader = [&] { return call<bool>(exe::fn::plane::isLeader, unit); };
     const auto name = [&](bool ofSquadron) {                              // a plane is called by its squadron
-        const u32 text = !isAircraft ? nameOf(addressOf(partyOf(unit))) : ofSquadron ? nameOf(unit->squadron) : calls::kEmptyText;
+        const u32 text = !isAircraft ? nameOf(addressOf(partyOf(unit))) : ofSquadron ? nameOf(unit->squadron) : exe::var::strings::empty;
         if (isUnknownName(text)) colour = kUnknownUnit;
         return text;
     };

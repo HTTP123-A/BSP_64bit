@@ -12,14 +12,14 @@ void enter_CCC500(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCDB390u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCC50Au);
+    word4 = game::exe::fn::shared::fn_CDB390;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCC500 + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCCC500, "lanec_shared", "sub_CCC500", enter_CCC500},
+    {s32(game::exe::fn::shared::fn_CCC500), "lanec_shared", "sub_CCC500", enter_CCC500},
 };
 const bool installed = install(rows);
 }  // namespace

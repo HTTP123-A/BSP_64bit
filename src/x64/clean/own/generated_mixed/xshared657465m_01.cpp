@@ -37,8 +37,8 @@ void HudSupportManagerScreen_SetTrackedUnitTarget(HudSupportManagerScreen* self,
 }
 
 x32::Rep rows[] = {
-    {0x657465, "auto_mixed", "sub_657465", enter_657465},
-    {0x65BE80, "auto_mixed", "HudSupportManagerScreen_SetTrackedUnitTarget", GAME_MEMBER(HudSupportManagerScreen_SetTrackedUnitTarget)},
+    {s32(game::exe::fn::shared::fn_657465), "auto_mixed", "sub_657465", enter_657465},
+    {EXE_ROW(fn::ai::BSP_HudSupportManagerScreen_SetTrackedUnitTarget), "auto_mixed", "HudSupportManagerScreen_SetTrackedUnitTarget", GAME_MEMBER(HudSupportManagerScreen_SetTrackedUnitTarget)},
 };
 extern "C" const x32::Fn k3a_0065BE80 = GAME_MEMBER(HudSupportManagerScreen_SetTrackedUnitTarget); extern "C" void k3_0065BE80(x32::Cpu& c) { k3a_0065BE80(c); }   // K3 direct target
 const bool installed = install(rows);

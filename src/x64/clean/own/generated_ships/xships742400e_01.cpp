@@ -174,7 +174,7 @@ s32 function_7443D0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 72)));
@@ -215,12 +215,12 @@ LandFort* function_745A70(s32 value, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x742400, "auto_ships", "LandConvoy_PlaceMembers", GAME_MEMBER(LandConvoy_PlaceMembers)},
-    {0x7443D0, "auto_ships", "function_7443D0", GAME_MEMBER(function_7443D0)},
-    {0x745100, "auto_ships", "function_745100", GAME_REGISTERS(function_745100)},
-    {0x7453C0, "auto_ships", "SaveReader_ReadObserverRef", GAME_MEMBER(SaveReader_ReadObserverRef)},
-    {0x745A60, "auto_ships", "function_745A60", GAME_MEMBER(function_745A60)},
-    {0x745A70, "auto_ships", "function_745A70", GAME_MEMBER(function_745A70)},
+    {EXE_ROW(fn::units::placeConvoy), "auto_ships", "LandConvoy_PlaceMembers", GAME_MEMBER(LandConvoy_PlaceMembers)},
+    {EXE_ROW(fn::ships::fn_7443D0), "auto_ships", "function_7443D0", GAME_MEMBER(function_7443D0)},
+    {EXE_ROW(fn::ships::fn_745100), "auto_ships", "function_745100", GAME_REGISTERS(function_745100)},
+    {EXE_ROW(fn::other::BSP_SaveReader_ReadObserverRef_007453c0), "auto_ships", "SaveReader_ReadObserverRef", GAME_MEMBER(SaveReader_ReadObserverRef)},
+    {EXE_ROW(fn::ships::function_745A60), "auto_ships", "function_745A60", GAME_MEMBER(function_745A60)},
+    {EXE_ROW(fn::ships::function_745A70), "auto_ships", "function_745A70", GAME_MEMBER(function_745A70)},
 };
 extern "C" const x32::Fn k3a_007443D0 = GAME_MEMBER(function_7443D0); extern "C" void k3_007443D0(x32::Cpu& c) { k3a_007443D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007453C0 = GAME_MEMBER(SaveReader_ReadObserverRef); extern "C" void k3_007453C0(x32::Cpu& c) { k3a_007453C0(c); }   // K3 direct target

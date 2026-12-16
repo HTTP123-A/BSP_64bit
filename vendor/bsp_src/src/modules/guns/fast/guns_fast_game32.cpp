@@ -204,15 +204,15 @@ struct Guns32FastSite {
     const char* name;
 };
 extern "C" const Guns32FastSite guns32_fast_sites[] = {
-    {1, 0x605070, 6, 'A', (void*)guns32f_wrap_angle_605070, "WrapAngle"},
-    {2, 0x438B10, 8, 'A', (void*)guns32f_sub_wrapped_438b10, "SubWrappedAngle"},
-    {3, 0x419010, 6, 'A', (void*)guns32f_interp_clamped_419010, "InterpClamped"},
-    {34, 0x438AA0, 8, 'A', (void*)guns32f_add_wrapped_438aa0, "AddWrappedAngle"},
-    {30, 0x8FB8D0, 5, 'A', (void*)guns32f_intercept_time_8fb8d0, "SolveInterceptTime"},
-    {31, 0x8FBB00, 7, 'A', (void*)guns32f_intercept_point_8fbb00, "SolveInterceptPoint"},
-    {32, 0x901C20, 8, 'A', (void*)guns32f_intercept_solution_901c20, "InterceptSolution"},
-    {10, 0x85AD80, 0, 'B', (void*)guns32f_step_aim_85ad80, "TurningGun_StepAim"},
-    {33, 0x902920, 0, 'B', (void*)guns32f_lead_aim_tick_902920, "GunBot_LeadAimTick"},
+    {1, ::game::exe::fn::other::BSP_Math_WrapAngleInPlace_Provisional, 6, 'A', (void*)guns32f_wrap_angle_605070, "WrapAngle"},
+    {2, ::game::exe::fn::math::turnBetween, 8, 'A', (void*)guns32f_sub_wrapped_438b10, "SubWrappedAngle"},
+    {3, ::game::exe::fn::math::rampThroughTwo, 6, 'A', (void*)guns32f_interp_clamped_419010, "InterpClamped"},
+    {34, ::game::exe::fn::math::addWrappedAngle, 8, 'A', (void*)guns32f_add_wrapped_438aa0, "AddWrappedAngle"},
+    {30, ::game::exe::fn::network::Math_SolveInterceptTime, 5, 'A', (void*)guns32f_intercept_time_8fb8d0, "SolveInterceptTime"},
+    {31, ::game::exe::fn::other::BSP_Math_SolveInterceptPoint, 7, 'A', (void*)guns32f_intercept_point_8fbb00, "SolveInterceptPoint"},
+    {32, ::game::exe::fn::crew::leadTarget, 8, 'A', (void*)guns32f_intercept_solution_901c20, "InterceptSolution"},
+    {10, ::game::exe::fn::weapons::BSP_TurningGun_StepAim, 0, 'B', (void*)guns32f_step_aim_85ad80, "TurningGun_StepAim"},
+    {33, ::game::exe::fn::ai::GunBot_LeadAimTick, 0, 'B', (void*)guns32f_lead_aim_tick_902920, "GunBot_LeadAimTick"},
 };
 extern "C" const int guns32_fast_nsites = (int)(sizeof(guns32_fast_sites) / sizeof(guns32_fast_sites[0]));
 #endif

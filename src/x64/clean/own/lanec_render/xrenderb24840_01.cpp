@@ -120,9 +120,9 @@ bool QueryPointerArray_RemoveFirst(QueryPointerArray* self, s32* to) {
 }
 
 x32::Rep rows[] = {
-    {0xB24840, "lanec_render", "D3D9Renderer_BindVertexStream", GAME_MEMBER(D3D9Renderer_BindVertexStream)},
-    {0xB24B00, "lanec_render", "D3D9Renderer_BindIndexStream", GAME_MEMBER(D3D9Renderer_BindIndexStream)},
-    {0xB25290, "lanec_render", "QueryPointerArray_RemoveFirst", GAME_MEMBER(QueryPointerArray_RemoveFirst)},
+    {EXE_ROW(fn::render::D3D9Renderer_BindVertexStream), "lanec_render", "D3D9Renderer_BindVertexStream", GAME_MEMBER(D3D9Renderer_BindVertexStream)},
+    {EXE_ROW(fn::render::D3D9Renderer_BindIndexStream), "lanec_render", "D3D9Renderer_BindIndexStream", GAME_MEMBER(D3D9Renderer_BindIndexStream)},
+    {EXE_ROW(fn::render::QueryPointerArray_RemoveFirst), "lanec_render", "QueryPointerArray_RemoveFirst", GAME_MEMBER(QueryPointerArray_RemoveFirst)},
 };
 const bool installed = install(rows);
 }  // namespace

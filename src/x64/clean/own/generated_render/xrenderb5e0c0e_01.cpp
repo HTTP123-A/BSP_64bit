@@ -44,7 +44,7 @@ s32 RendererSurfaceSave_RunWorker(RendererSurfaceSave* self) {
             if ((s32(addressOf(child_402)) - value_3C + 5) % 5 > 0) {
                 do {
                     value = at<s32>(&self->items_14, value_3C * 8 + 4);
-                    if (value == 0) value = 0x108fe98;
+                    if (value == 0) value = game::exe::var::data::data_108FE98;
                     exe::function_C2DFF8(value, 0, self->items_0[value_3C], 0, 0);
                     child_486 = self->field_48.get();
                     call(u32(global_CE2218), 0, {child_486});
@@ -344,18 +344,18 @@ s32 VertexShader_CompileWithDiagnostics(VertexShader* self, s32 extra, Object_16
 void enter_B60F60(Cpu& c) { enterPrivate(c, 2, [&] { return VertexShader_CompileWithDiagnostics(incoming<VertexShader*>(c.ecx), incoming<s32>(c.edx), incoming<Object_16*>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xB5E0C0, "auto_render", "RendererSurfaceSave_RunWorker", GAME_MEMBER(RendererSurfaceSave_RunWorker)},
-    {0xB5E230, "auto_render", "RendererSurfaceSave_ThreadEntry", GAME_STDCALL(RendererSurfaceSave_ThreadEntry)},
-    {0xB5E270, "auto_render", "RendererWorkerRecord_Construct", GAME_MEMBER(RendererWorkerRecord_Construct)},
-    {0xB5E2F0, "auto_render", "RendererWorkerRecord_Destroy", GAME_MEMBER(RendererWorkerRecord_Destroy)},
-    {0xB5E380, "auto_render", "RendererSurfaceSave_AcquireProducerSurface", GAME_MEMBER(RendererSurfaceSave_AcquireProducerSurface)},
-    {0xB5E490, "auto_render", "RendererSurfaceSave_PublishFilename", GAME_MEMBER(RendererSurfaceSave_PublishFilename)},
-    {0xB5E720, "auto_render", "RefCounted_DestroyBase", GAME_MEMBER(RefCounted_DestroyBase)},
-    {0xB5F9B0, "auto_render", "construct_native_pixel_shader", GAME_MEMBER(construct_native_pixel_shader)},
-    {0xB5FAF0, "auto_render", "construct_native_vertex_shader", GAME_MEMBER(construct_native_vertex_shader)},
-    {0xB5FD40, "auto_render", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
-    {0xB5FD70, "auto_render", "function_B5FD70", GAME_MEMBER(function_B5FD70)},
-    {0xB60F60, "auto_render", "VertexShader_CompileWithDiagnostics", enter_B60F60},
+    {EXE_ROW(fn::render::BSP_RendererSurfaceSave_RunWorker), "auto_render", "RendererSurfaceSave_RunWorker", GAME_MEMBER(RendererSurfaceSave_RunWorker)},
+    {EXE_ROW(fn::render::BSP_RendererSurfaceSave_ThreadEntry), "auto_render", "RendererSurfaceSave_ThreadEntry", GAME_STDCALL(RendererSurfaceSave_ThreadEntry)},
+    {EXE_ROW(fn::render::BSP_RendererWorkerRecord_Construct), "auto_render", "RendererWorkerRecord_Construct", GAME_MEMBER(RendererWorkerRecord_Construct)},
+    {EXE_ROW(fn::render::BSP_RendererWorkerRecord_Destroy), "auto_render", "RendererWorkerRecord_Destroy", GAME_MEMBER(RendererWorkerRecord_Destroy)},
+    {EXE_ROW(fn::render::BSP_RendererSurfaceSave_AcquireProducerSurface), "auto_render", "RendererSurfaceSave_AcquireProducerSurface", GAME_MEMBER(RendererSurfaceSave_AcquireProducerSurface)},
+    {EXE_ROW(fn::render::BSP_RendererSurfaceSave_PublishFilename), "auto_render", "RendererSurfaceSave_PublishFilename", GAME_MEMBER(RendererSurfaceSave_PublishFilename)},
+    {EXE_ROW(fn::render::RefCounted_DestroyBase), "auto_render", "RefCounted_DestroyBase", GAME_MEMBER(RefCounted_DestroyBase)},
+    {EXE_ROW(fn::render::construct_native_pixel_shader_00b5f9b0), "auto_render", "construct_native_pixel_shader", GAME_MEMBER(construct_native_pixel_shader)},
+    {EXE_ROW(fn::render::construct_native_vertex_shader_00b5faf0), "auto_render", "construct_native_vertex_shader", GAME_MEMBER(construct_native_vertex_shader)},
+    {EXE_ROW(fn::render::CG_adjustor_thunk), "auto_render", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
+    {EXE_ROW(fn::render::function_B5FD70), "auto_render", "function_B5FD70", GAME_MEMBER(function_B5FD70)},
+    {s32(game::exe::fn::render::BSP_VertexShader_CompileWithDiagnostics), "auto_render", "VertexShader_CompileWithDiagnostics", enter_B60F60},
 };
 extern "C" const x32::Fn k3a_00B5E0C0 = GAME_MEMBER(RendererSurfaceSave_RunWorker); extern "C" void k3_00B5E0C0(x32::Cpu& c) { k3a_00B5E0C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B5E270 = GAME_MEMBER(RendererWorkerRecord_Construct); extern "C" void k3_00B5E270(x32::Cpu& c) { k3a_00B5E270(c); }   // K3 direct target

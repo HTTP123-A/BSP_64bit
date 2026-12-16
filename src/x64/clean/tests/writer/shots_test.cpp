@@ -93,13 +93,13 @@ void makeTables() {
     tables->node[13] = addressFor(noteNodeMatrix);
     tables->step[1] = addressFor(note<&s_step>);
     const std::pair<u32, x32::Fn> replaced[] = {
-        {guns::calls::kRefreshWorld, noteRefresh}, {guns::calls::kIsLocalPlayer, note<&s_isLocal>}, {guns::calls::kSettings, noteSettings},
-        {calls::kForgetWorld, note<&s_forget>}, {calls::kShowNode, note<&s_show>}, {calls::kCreateEffect, noteCreate}, {calls::kPlaceEffect, notePlace}, {calls::kTurnEffect, noteTurn},
-        {calls::kStopEffect, note<&s_stopEffect>}, {calls::kStopEffectParts, note<&s_stopParts>}, {calls::kRunSteps, note<&s_runSteps>}, {calls::kLaunchMatrix, noteLaunchMatrix},
-        {calls::kCarriesTorpedo, note<&s_carriesTorpedo>}, {calls::kCarriesDepthCharge, note<&s_carriesDepthCharge>}, {calls::kCarriesRocket, note<&s_carriesRocket>},
-        {calls::kCarriesMen, note<&s_carriesMen>}, {calls::kCarriesPilotBomb, note<&s_carriesPilotBomb>}, {calls::kGroundHeight, noteGround}, {calls::kFiringPlanes, noteFiring},
-        {calls::kRetarget, note<&s_retarget>}, {calls::kInput, noteInput}, {calls::kTuning, noteTuning}, {calls::kAccuracyOf, note<&s_accuracy>},
-        {calls::kStopWatching, note<&s_stopWatching>}, {calls::kWatch, noteWatch}};
+        {::game::exe::fn::entity::refreshWorld, noteRefresh}, {::game::exe::fn::unit::isLocalPlayersRole, note<&s_isLocal>}, {::game::exe::fn::settings::get, noteSettings},
+        {::game::exe::fn::entity::forgetWorld, note<&s_forget>}, {::game::exe::fn::node::setVisibility, note<&s_show>}, {::game::exe::fn::effect::startAtPlace, noteCreate}, {::game::exe::fn::shot::touchWater, notePlace}, {::game::exe::fn::shot::splash, noteTurn},
+        {::game::exe::fn::effect::stop, note<&s_stopEffect>}, {::game::exe::fn::pointEffect::stopAllParts, note<&s_stopParts>}, {::game::exe::fn::shot::runSteps, note<&s_runSteps>}, {::game::exe::fn::shot::launchMatrix, noteLaunchMatrix},
+        {::game::exe::fn::armedPlane::carriesTorpedo, note<&s_carriesTorpedo>}, {::game::exe::fn::armedPlane::carriesDepthCharge, note<&s_carriesDepthCharge>}, {::game::exe::fn::armedPlane::carriesRocket, note<&s_carriesRocket>},
+        {::game::exe::fn::armedPlane::carriesMen, note<&s_carriesMen>}, {::game::exe::fn::armedPlane::carriesPilotedBomb, note<&s_carriesPilotBomb>}, {::game::exe::fn::plane::groundHeight, noteGround}, {::game::exe::fn::plane::firingPlanes, noteFiring},
+        {::game::exe::fn::randomWander::retarget, note<&s_retarget>}, {::game::exe::fn::input::get, noteInput}, {::game::exe::fn::settings::tuning, noteTuning}, {::game::exe::fn::settings::accuracyOf, note<&s_accuracy>},
+        {::game::exe::fn::entity::watchEnds, note<&s_stopWatching>}, {::game::exe::fn::entity::watch, noteWatch}};
     for (const auto& [address, f] : replaced) x32::set_fn(address, f, "note");
 }
 
@@ -192,15 +192,15 @@ void makeWorld(Random& r) {
     w.squadron.planeCount = w.squadron.planes[1] ? r.below(3) : r.below(2);
     if (r.chance(10)) { w.squadron.planes[0].address = 0; w.squadron.planeCount = 0; }
     w.controls[0x60] = r.chance(80); at<float>(w.controls, 0x64) = r.chance(30) ? 1.0f : 0.5f;
-    global<game::u16>(calls::kPictureParity) = static_cast<game::u16>(r.below(2));
-    global<float>(calls::kSeconds) = 10.0f + r.number(0, 1);
-    global<float>(calls::kStepSeconds) = 0.02f;
-    global<float>(calls::kReleaseSpeed) = 3.0f;
-    global<s32>(calls::kStep) = 100;
-    global<u8>(calls::kAnyHoming) = r.chance(40);
-    global<u32>(calls::kGame) = addressOf(w.game);
+    global<game::u16>(::game::exe::var::pictureParity) = static_cast<game::u16>(r.below(2));
+    global<float>(::game::exe::var::gameTime) = 10.0f + r.number(0, 1);
+    global<float>(::game::exe::var::stepSeconds) = 0.02f;
+    global<float>(::game::exe::var::releaseSpeed) = 3.0f;
+    global<s32>(::game::exe::var::stepNumber) = 100;
+    global<u8>(::game::exe::var::anyHoming) = r.chance(40);
+    global<u32>(::game::exe::var::theGame) = addressOf(w.game);
     w.game[0x19EC / 4] = 0x777;
-    global<Vec3>(calls::kNowhere) = {-1, -2, -3};
+    global<Vec3>(::game::exe::var::nowhere) = {-1, -2, -3};
 
     makeEntity(*reinterpret_cast<Entity*>(w.bombInRack), r, addressOf(tables->plane));
     setRef(at<Flight>(w.bombInRack, 0x310).cls, &w.classes[r.below(4)]);
@@ -234,9 +234,9 @@ void makeWorld(Random& r) {
     at<float>(w.camera, 0x454) = r.number(-1, 1);
     w.inputHolder[1] = addressOf(w.input);
     w.input[0x1CB0 + 0x28] = r.chance(70); at<float>(w.input, 0x1CB0 + 0x24) = r.chance(70) ? 0.5f : 0.0f;
-    global<u32>(calls::kView) = addressOf(w.view); at<u32>(w.view, 0xCC) = addressOf(w.viewCamera); at<u32>(w.viewCamera, 0x4C) = r.chance(50);
+    global<u32>(::game::exe::var::view) = addressOf(w.view); at<u32>(w.view, 0xCC) = addressOf(w.viewCamera); at<u32>(w.viewCamera, 0x4C) = r.chance(50);
     for (int i = 0; i < 40; ++i) w.skills[i] = r.number(0, 1);
-    global<u32>(calls::kTorpedoSkills) = addressOf(w.skills);
+    global<u32>(::game::exe::var::skills::torpedo) = addressOf(w.skills);
     w.tubeClass.ammunitionCount = r.below(2); setRef(w.tubeClass.ammunition, &w.ammunition[0]);
     setRef(w.racks[0][0].cls, &w.tubeClass);
     w.bot[0x34 / 4] = static_cast<u32>(r.below(4)); w.bot[0x58 / 4] = addressOf(&w.racks[0][0]);
@@ -279,7 +279,7 @@ void testPlanes() {
         const u32 found = run(0x7C1EB0, &p, {r.below(2), r.below(2)}); return shown(run, kEax, found); });
     test1("bombImpact", 0x7C21D0, [](Run& run, Random&, World& w, Plane& p) { const u32 n = run(0x7C21D0, &p, {&w.out}); return shown(run, kEax, n) + sayVec(w.out) + say("%.2f %.2f ", p.impactSeconds, p.impactHeight); });
     test1("startFiring, endFiring", 0x7C74A0, [](Run& run, Random& r, World& w, Plane&) {
-        auto& list = global<Array<Ref<Plane>>>(calls::kFiringPlaneList);
+        auto& list = global<Array<Ref<Plane>>>(::game::exe::var::firingPlaneList);
         list = {};
         for (int i = 0; i < 6; ++i) { Plane& p = w.planes[r.below(2)]; run(p.isListedAsFiring ? 0x7C75A0 : 0x7C74A0, &p); }
         std::string text = say("%d %d: ", w.planes[0].isListedAsFiring, w.planes[1].isListedAsFiring);

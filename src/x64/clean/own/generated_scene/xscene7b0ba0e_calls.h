@@ -5,15 +5,15 @@
 #include "xscene7b0ba0e_types.h"
 
 namespace game::xscene7b0ba0e {
-constexpr u32 kText_entity = 0xCE5818;   // "entity"
-constexpr u32 kText_pathBaseEntity = 0xD05308;   // "_pathBaseEntity"
-constexpr u32 kText_pathID = 0xD05378;   // "pathID"
-constexpr u32 kText_type = 0xCE4AD0;   // "type"
+constexpr u32 kText_entity = game::exe::var::text::entity;   // "entity"
+constexpr u32 kText_pathBaseEntity = game::exe::var::text::pathBaseEntity;   // "_pathBaseEntity"
+constexpr u32 kText_pathID = game::exe::var::text::pathID;   // "pathID"
+constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
 namespace exe {
-inline float Vector2f_ReciprocalLength(Word self) { return callFloat(0x419260, self); }
-inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return callVia<s32>(k3_0077C160, 0x77C160, self, {a1}); }
-inline s32 Point3PtrArray_SaveToArchive(Word self, Word a1) { return call<s32>(0x7AF090, self, {a1}); }
-inline s32 ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return call<s32>(0x7AF800, self, {a1, a2}); }
-inline s32 ScenePath_NearestPointIndexWorld(Word self, Word a1, Word a2) { return call<s32>(0x7B0900, self, {a1, a2}); }
+inline float Vector2f_ReciprocalLength(Word self) { return callFloat(game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
+inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return callVia<s32>(k3_0077C160, game::exe::fn::other::BSP_NetEntity_WriteReplicationState, self, {a1}); }
+inline s32 Point3PtrArray_SaveToArchive(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_Point3PtrArray_SaveToArchive, self, {a1}); }
+inline s32 ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::planes::pointOfPath, self, {a1, a2}); }
+inline s32 ScenePath_NearestPointIndexWorld(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_ScenePath_NearestPointIndexWorld, self, {a1, a2}); }
 }
 }

@@ -13,16 +13,14 @@ void Part::construct(u32 itsTable, const PartKind* from, Effect* owner, Type its
     type = itsType;
 }
 void Part::destroy() {
-    table = calls::kPartTable;
-    eventTable = calls::kPartEventTable;
-    call(calls::kEndCounted, this);
+    table = ::game::exe::vtable::EffectsPart;
+    eventTable = ::game::exe::vtable::PartEvent;
+    call(::game::exe::fn::counted::end, this);
 }
 namespace {
-constexpr u32 kDropsTable = 0xD0DBB8, kLightTable = 0xD0DBF0, kSplashTable = 0xD0DC28, kFlareTable = 0xD0DC60, kConstantTable = 0xD0DCD0, kFadingTable = 0xD0DD08, kAlternatingTable = 0xD0DD40;
-constexpr u32 kModelTable = 0xD0DE18, kWaterTracerTable = 0xD0DE50;
 void useTable(Part* part, u32 table) { part->table = table; part->eventTable = table - 4; }                                  // while it is taken apart, as the compiler does it
 void endNode(Ref<SceneNode>& node) {
-    if (node) call(calls::kEndNode, node);
+    if (node) call(::game::exe::fn::effects::endNode, node);
     node.address = 0;
 }
 void destroyPart(Part* part) { part->destroy(); }
@@ -34,11 +32,11 @@ Part* deletePart(Part* part, u32 flags) {
 
 // ---- particle model
 struct ModelPart : Part { Ref<ParticleModel> model; };
-u32 stopModel(ModelPart* part) { return call(calls::kStopModel, part->model); }
-u32 isModelDone(ModelPart* part) { return call(calls::kModelIsDone, part->model); }
-void leaveJobs(Part* part) { callVia<u32>(k3_00866B00, 0x866B00, call<void*>(calls::kAllEffects, 0), {part}); }
+u32 stopModel(ModelPart* part) { return call(::game::exe::fn::effects::stopModel, part->model); }
+u32 isModelDone(ModelPart* part) { return call(::game::exe::fn::effects::modelIsDone, part->model); }
+void leaveJobs(Part* part) { callVia<u32>(k3_00866B00, ::game::exe::fn::effectManager::unregisterEvent, call<void*>(::game::exe::fn::effects::allEffects, 0), {part}); }
 void destroyModelPart(ModelPart* part) {
-    useTable(part, kModelTable);
+    useTable(part, exe::vtable::EffectRunningPartsModel);
     leaveJobs(part);
     part->destroy();
 }
@@ -46,19 +44,19 @@ void destroyModelPart(ModelPart* part) {
 // ---- the trail of a torpedo or a fast boat on the water
 struct WaterTracerPart : Part { u32 isOn; u32 unknown20; float unknown24, unknown28, unknown2C, unknown30; Ref<SceneNode> trail; Ref<CountedObject> material; };
 WaterTracerPart* constructWaterTracer(WaterTracerPart* part, const PartKind* kind, Effect* effect) {
-    part->construct(kWaterTracerTable, kind, effect, Part::kWaterTracer);
+    part->construct(exe::vtable::WaterTracer, kind, effect, Part::kWaterTracer);
     part->isOn = 1;
     part->unknown24 = part->unknown28 = part->unknown2C = part->unknown30 = 0.0f;
     part->trail.address = part->material.address = 0;
-    callVia<u32>(k3_00866A10, 0x866A10, call<void*>(calls::kAllEffects, 0), {part});
+    callVia<u32>(k3_00866A10, ::game::exe::fn::effectManager::registerEvent, call<void*>(::game::exe::fn::effects::allEffects, 0), {part});
     return part;
 }
 void stopWaterTracer(WaterTracerPart* part) {
     part->isOn = 0;
-    if (part->trail) call(calls::kStopWaterTracer, part->trail);
+    if (part->trail) call(::game::exe::fn::effects::stopWaterTracer, part->trail);
 }
 void destroyWaterTracer(WaterTracerPart* part) {
-    useTable(part, kWaterTracerTable);
+    useTable(part, exe::vtable::WaterTracer);
     endNode(part->trail);
     static_cast<Counted<CountedObject>&>(part->material).set(nullptr);
     leaveJobs(part);
@@ -68,24 +66,24 @@ void destroyWaterTracer(WaterTracerPart* part) {
 // ---- lens flare
 struct FlarePart : Part { Ref<SceneNode> flare; };
 FlarePart* constructFlare(FlarePart* part, const PartKind* kind, Effect* effect) {
-    part->construct(kFlareTable, kind, effect, Part::kFlare);
+    part->construct(exe::vtable::EffectsFlare, kind, effect, Part::kFlare);
     part->flare.address = 0;
     return part;
 }
-void updateFlare(FlarePart* part, float seconds, u32) { if (part->flare) call(calls::kUpdateFlare, part->flare, {world()->camera, seconds}); }
+void updateFlare(FlarePart* part, float seconds, u32) { if (part->flare) call(::game::exe::fn::effects::updateFlare, part->flare, {world()->camera, seconds}); }
 void stopFlare(FlarePart* part) { endNode(part->flare); }
-bool isFlareDone(FlarePart* part) { return !part->flare || call<bool>(calls::kFlareIsDone, part->flare); }
+bool isFlareDone(FlarePart* part) { return !part->flare || call<bool>(::game::exe::fn::effects::flareIsDone, part->flare); }
 
 // ---- drops on the lens
 struct DropsPart : Part { Ref<SceneNode> drops; u8 isWaiting; };
 bool areDropsDone(DropsPart* part) {
-    if (!global<u8>(calls::kDropsAreOn)) return true;
+    if (!global<u8>(::game::exe::var::effects::dropsAreOn)) return true;
     if (part->isWaiting) return false;
-    return !part->drops || call<bool>(calls::kDropsAreDone, part->drops);
+    return !part->drops || call<bool>(::game::exe::fn::effects::dropsAreDone, part->drops);
 }
 void stopDrops(DropsPart* part) { endNode(part->drops); }
 void destroyDrops(DropsPart* part) {
-    useTable(part, kDropsTable);
+    useTable(part, exe::vtable::EffectsDrops);
     endNode(part->drops);
     part->destroy();
 }
@@ -93,9 +91,9 @@ void destroyDrops(DropsPart* part) {
 // ---- splash: a ring of waves
 struct SplashPart : Part { Ref<void> ring; };
 void destroySplash(SplashPart* part) {
-    useTable(part, kSplashTable);
+    useTable(part, exe::vtable::EffectsSplash);
     const World* w = world();
-    if (w->ocean && part->ring) call(calls::kRemoveRing, w->ocean->waves, {part->ring});
+    if (w->ocean && part->ring) call(::game::exe::fn::effects::removeRing, w->ocean->waves, {part->ring});
     part->destroy();
 }
 
@@ -106,15 +104,15 @@ FIELD_AT(PointLight, behaviour, 0x1C4); FIELD_AT(PointLight, radius, 0x1F8);
 struct LightPart : Part { Ref<PointLight> light; float secondsLeft; };
 constexpr float kSmallestRadius = 0.01f;
 LightPart* constructLight(LightPart* part, const LightKind* kind, Effect* effect) {
-    part->construct(kLightTable, kind, effect, Part::kPlain);
+    part->construct(exe::vtable::EffectsLight, kind, effect, Part::kPlain);
     part->light.address = 0;
     part->secondsLeft = kind->seconds;
-    void* memory = call<void*>(calls::kNewLight, 0);
+    void* memory = call<void*>(::game::exe::fn::effects::newLight, 0);
     if (!memory) return part;
     const OwnedString name(std::string("dynamic_light_").append(effect->kind->name.view()));
-    setRef(part->light, call<PointLight*>(calls::kLightConstruct, memory, {&name}));
+    setRef(part->light, call<PointLight*>(::game::exe::fn::effects::lightConstruct, memory, {&name}));
     PointLight& light = *part->light.get();
-    call(calls::kLightColour, &light, {kind->colour});
+    call(::game::exe::fn::effects::lightColour, &light, {kind->colour});
     std::copy(std::begin(kind->behaviour), std::end(kind->behaviour), light.behaviour);
     light.radius = std::max(kind->radius, kSmallestRadius);
     return part;
@@ -126,19 +124,19 @@ void updateLight(LightPart* part, float seconds, u32) {                   // fol
     const auto& kind = *static_cast<const LightKind*>(part->kind.get());
     const Vec3 place = part->effect->place();
     callVirtual(&light, kSetPlace, {&place});
-    call(calls::kAddLight, &light, {world()->root});
+    call(::game::exe::fn::effects::addLight, &light, {world()->root});
     light.radius = std::max(kSmallestRadius, part->secondsLeft / kind.seconds * kind.radius);
     part->secondsLeft = std::max(part->secondsLeft - seconds, 0.0f);
 }
 bool isLightDone(const LightPart* part) { return part->secondsLeft <= 0.0f; }
 void stopLight(LightPart* part) {
     if (!part->light) return;
-    call(calls::kSwitchOffLight, part->light);
-    call(calls::kEndNode, part->light);
+    call(::game::exe::fn::effects::switchOffLight, part->light);
+    call(::game::exe::fn::effects::endNode, part->light);
     part->light.address = 0;
 }
 void destroyLight(LightPart* part) {
-    useTable(part, kLightTable);
+    useTable(part, exe::vtable::EffectsLight);
     stopLight(part);
     part->destroy();
 }
@@ -165,10 +163,10 @@ template <class FORCE> FORCE* newForce(u32 table, Force::Shape shape, const Forc
     force->seconds = kind.seconds;
     return force;
 }
-void start(ForcePart* part, Force* force) { part->number = callRegisters(calls::kStartForce, 0, force); }
+void start(ForcePart* part, Force* force) { part->number = callRegisters(::game::exe::fn::effects::startForce, 0, force); }
 ForcePart* constructConstantForce(ForcePart* part, const ForceKind* kind, Effect* effect) {
-    part->construct(kConstantTable, kind, effect, Part::kForce);
-    auto* force = newForce<ConstantForce>(0xD0DB78, Force::kConstant, *kind);
+    part->construct(exe::vtable::EffectsConstant, kind, effect, Part::kForce);
+    auto* force = newForce<ConstantForce>(::game::exe::var::effects::constructConstantForceValue, Force::kConstant, *kind);
     force->strength = kind->strength;
     start(part, force);
     return part;
@@ -177,20 +175,20 @@ float nearness(const Effect& effect, float reach) {                       // 1 a
     Target* player = world()->player.get();
     if (!player) return 0.0f;
     const Vec3 place = effect.place();
-    if (!player->poseIsFresh) call(calls::kRefreshPose, player);
+    if (!player->poseIsFresh) call(::game::exe::fn::entity::refreshWorld, player);
     return std::max(1.0f - length(player->place - place) / reach, 0.0f);
 }
 ForcePart* constructFadingForce(ForcePart* part, const ForceKind* kind, Effect* effect) {
-    part->construct(kFadingTable, kind, effect, Part::kForce);
-    auto* force = newForce<FadingForce>(0xD0DB8C, Force::kFading, *kind);
+    part->construct(exe::vtable::EffectsFading, kind, effect, Part::kForce);
+    auto* force = newForce<FadingForce>(::game::exe::var::effects::constructFadingForceValue, Force::kFading, *kind);
     force->strength = kind->strength * nearness(*effect, kind->reach);
     force->age = 0.0f;
     start(part, force);
     return part;
 }
 ForcePart* constructAlternatingForce(ForcePart* part, const ForceKind* kind, Effect* effect) {
-    part->construct(kAlternatingTable, kind, effect, Part::kForce);
-    auto* force = newForce<AlternatingForce>(0xD0DBA0, Force::kAlternating, *kind);
+    part->construct(exe::vtable::EffectsAlternating, kind, effect, Part::kForce);
+    auto* force = newForce<AlternatingForce>(::game::exe::var::effects::constructAlternatingForceValue, Force::kAlternating, *kind);
     force->startsStrong = kind->startsStrong;
     force->low = kind->low;
     force->high = kind->high;
@@ -210,11 +208,11 @@ void setTraceLineOpacity(TraceLinePart* part, float opacity) { if (part->line) p
 void stopTraceLine(TraceLinePart* part) { if (part->line) part->line->runsAlone = 1; }                                        // it fades out by itself
 void showTraceLine(TraceLinePart* part) {
     const u32 root = world()->root.address;
-    if (part->line && part->line->root.address == root) call(calls::kSetRoot, part->line, {root});
+    if (part->line && part->line->root.address == root) call(::game::exe::fn::ship::initModel, part->line, {root});
 }
 TraceNode* deleteTraceNode(TraceNode* node, u32 flags) {
-    call(calls::kEndTrace, node);
-    if (flags & 1) call(calls::kGiveNode, node);
+    call(::game::exe::fn::effects::endTrace, node);
+    if (flags & 1) call(::game::exe::fn::effects::giveNode, node);
     return node;
 }
 

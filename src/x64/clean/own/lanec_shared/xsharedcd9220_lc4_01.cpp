@@ -10,7 +10,7 @@ s32 function_CD9220() {
 }
 
 x32::Rep rows[] = {
-    {0xCD9220, "lanec_shared", "function_CD9220", GAME_STDCALL(function_CD9220)},
+    {EXE_ROW(fn::shared::fn_CD9220), "lanec_shared", "function_CD9220", GAME_STDCALL(function_CD9220)},
 };
 const bool installed = install(rows);
 }  // namespace

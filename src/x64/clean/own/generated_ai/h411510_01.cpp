@@ -14,7 +14,7 @@ void std_logic_error_dtor(Logic_error_std* self) {
 }
 
 x32::Rep rows[] = {
-    {0x411510, "auto_ai", "std_logic_error_dtor", GAME_MEMBER(std_logic_error_dtor)},
+    {EXE_ROW(fn::other::std_logic_error_dtor_00411510), "auto_ai", "std_logic_error_dtor", GAME_MEMBER(std_logic_error_dtor)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -76,8 +76,8 @@ struct Storage {
     void erasePlayer(const String& name);
 
     void update();                                                        // one step of the request
+    enum { kCanWriteSlot = 2, kHasFileSlot = 7, kIsPlayerSlot = 8, kMakeFolderSlot = 9, kWriteFileSlot = 11, kErasePlayerSlot = 13, kClearValidSlot = 14, kSetValidSlot = 15 };   // slots of the table of a storage
 private:
-    enum { kHasFileSlot = 7 };
     void fail(const char* text);
     void updateWriting();
     void updateErasing();

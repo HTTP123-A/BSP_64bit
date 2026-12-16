@@ -85,9 +85,9 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
     }
     else if (view2 != 7) {
         exe::NativeString_Assign(advance(&string, 48), kText_globals_back);
-        exe::NativeString_Assign(advance(&string, 40), 0xce3a0c);
-        exe::NativeString_Assign(advance(&string, 56), 0xce3a0c);
-        exe::NativeString_Assign(advance(&string, 64), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 40), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(advance(&string, 56), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(advance(&string, 64), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(&string, kText_globals_select);
         auto* mainMenuCommandBar = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, -94, &string, 0, 0, advance(&string, 64), 1, 0, advance(&string, 56), 1, 0, advance(&string, 40), 1, -93, advance(&string, 48), 2);
@@ -139,11 +139,11 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
         exe::MainMenuCommandBar_SetHelpLine(g_E1930C, advance(&string, 144));
         advance(&string, 144)->destroy();
         exe::TacticalLibraryScreen_BuildAchievementsList(self);
-        exe::NativeString_Assign(advance(&string, 352), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 352), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 176), kText_globals_back);
         exe::NativeString_Assign(advance(&string, 288), kText_globals_navigate);
         exe::NativeString_Assign(advance(&string, 160), kText_globals_scroll_menu);
-        exe::NativeString_Assign(advance(&string, 396), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 396), s32(game::exe::var::strings::empty));
         auto* mainMenuCommandBar2 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar2, 0, advance(&string, 396), 1, -78, advance(&string, 160), 0, -77, advance(&string, 288), 1, -93, advance(&string, 176), 2, 0, advance(&string, 352), 1);
         advance(&string, 396)->destroy();
@@ -169,11 +169,11 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
         exe::MainMenuCommandBar_SetHelpLine(g_E1930C, advance(&string, 388));
         advance(&string, 388)->destroy();
         exe::TacticalLibraryScreen_BuildPowerUpList(self);
-        exe::NativeString_Assign(advance(&string, 88), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 88), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 372), kText_globals_back);
         exe::NativeString_Assign(advance(&string, 240), kText_globals_navigate);
         exe::NativeString_Assign(advance(&string, 320), kText_globals_scroll_menu);
-        exe::NativeString_Assign(advance(&string, 224), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 224), s32(game::exe::var::strings::empty));
         auto* mainMenuCommandBar3 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar3, 0, advance(&string, 224), 1, -78, advance(&string, 320), 0, -77, advance(&string, 240), 1, -93, advance(&string, 372), 2, 0, advance(&string, 88), 1);
         advance(&string, 224)->destroy();
@@ -204,7 +204,7 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
         exe::NativeString_Assign(advance(&string, 184), kText_globals_scroll_menu);
         exe::NativeString_Assign(advance(&string, 168), kText_globals_navigate);
         exe::NativeString_Assign(advance(&string, 152), kText_globals_3dview);
-        exe::NativeString_Assign(advance(&string, 136), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 136), s32(game::exe::var::strings::empty));
         auto* mainMenuCommandBar4 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar4, 0, advance(&string, 136), 0, -89, advance(&string, 152), 1, -77, advance(&string, 168), 1, -78, advance(&string, 184), 1, -93, advance(&string, 200), 2);
         advance(&string, 136)->destroy();
@@ -234,7 +234,7 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
         exe::NativeString_Assign(advance(&string, 128), kText_globals_back);
         exe::NativeString_Assign(advance(&string, 336), kText_globals_scroll_menu);
         exe::NativeString_Assign(advance(&string, 112), kText_globals_navigate);
-        exe::NativeString_Assign(advance(&string, 256), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 256), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 96), kText_globals_playmovie);
         auto* mainMenuCommandBar5 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar5, -94, advance(&string, 96), 0, 0, advance(&string, 256), 1, -77, advance(&string, 112), 1, -78, advance(&string, 336), 1, -93, advance(&string, 128), 2);
@@ -304,11 +304,11 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
             self->field_3C0 = at<s32>(&string, 8);
         }
         exe::TacticalLibraryScreen_BuildAcademyList(self);
-        string.construct(pointer<char>(0xCE3A0Cu));
+        string.construct(pointer<char>(game::exe::var::strings::empty));
         advance(&string, 64)->construct(pointer<char>(kText_globals_back));
         advance(&string, 56)->construct(pointer<char>(kText_globals_navigate));
         advance(&string, 40)->construct(pointer<char>(kText_globals_scroll_menu));
-        advance(&string, 48)->construct(pointer<char>(0xCE3A0Cu));
+        advance(&string, 48)->construct(pointer<char>(game::exe::var::strings::empty));
         auto* mainMenuCommandBar6 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar6, 0, advance(&string, 48), 1, -78, advance(&string, 40), 0, -77, advance(&string, 56), 1, -93, advance(&string, 64), 2, 0, &string, 1);
         advance(&string, 48)->destroy();
@@ -371,9 +371,9 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
         callVirtual(exe::GuiWidget_FindChildByName(self->pages, advance(&string, 296), 1), 13 /* SetVisible */, {0});
         advance(&string, 296)->destroy();
         exe::NativeString_Assign(advance(&string, 24), kText_globals_cancel);
-        exe::NativeString_Assign(advance(&string, 360), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 360), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 344), kText_globals_navigate);
-        exe::NativeString_Assign(advance(&string, 328), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 328), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 312), kText_globals_select);
         auto* mainMenuCommandBar7 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar7, -94, advance(&string, 312), 0, 0, advance(&string, 328), 1, -77, advance(&string, 344), 1, 0, advance(&string, 360), 1, -93, advance(&string, 24), 2);
@@ -779,7 +779,7 @@ void TacticalLibraryScreen_Enter(TacticalLibraryScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x511F40, "auto_menu", "TacticalLibraryScreen_Enter", GAME_MEMBER(TacticalLibraryScreen_Enter)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_Enter), "auto_menu", "TacticalLibraryScreen_Enter", GAME_MEMBER(TacticalLibraryScreen_Enter)},
 };
 const bool installed = install(rows);
 }  // namespace

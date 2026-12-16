@@ -17,7 +17,7 @@ void enter_5DF1A0(Cpu& c) {
     u32 &word164 = memory<u32>(entry - 0x164), &word168 = memory<u32>(entry - 0x168), &word16C = memory<u32>(entry - 0x16C), &word170 = memory<u32>(entry - 0x170);
     u32 &word174 = memory<u32>(entry - 0x174), &word178 = memory<u32>(entry - 0x178), &word17C = memory<u32>(entry - 0x17C), &word180 = memory<u32>(entry - 0x180);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC74A11u;
+    word8 = game::exe::fn::eh::STL_List_Sort_005df1a0;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -30,18 +30,18 @@ void enter_5DF1A0(Cpu& c) {
     word168 = esi;
     word16C = edi;
     ecx = entry - 0x158;
-    enter(c, entry - 0x16C, 0x4C3020u, 0x5DF1D8u);  // PooledStringList_AllocateSentinel
+    enter(c, entry - 0x16C, game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x38);  // PooledStringList_AllocateSentinel
     ebx = 0;
     word154 = eax;
     word150 = ebx;
-    word170 = 0x4D2640u;
-    word174 = 0x4C8B30u;
+    word170 = game::exe::fn::other::BSP_NativeStringList_DestroyStorage;
+    word174 = game::exe::fn::shared::fn_4C8B30;
     word178 = 0x1Au;
     word17C = 0xCu;
     eax = entry - 0x144;
     word180 = eax;
     word4 = ebx;
-    enter(c, entry - 0x180, 0xBF7CD1u, 0x5DF201u);
+    enter(c, entry - 0x180, game::exe::fn::other::fn_BF7CD1, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x61);
     { const u32 left = memory<u32>(ebp + 8), right = ebx, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(1);
     if (zero) goto at5DF2FD;
@@ -49,7 +49,7 @@ at5DF212:
     eax = memory<u32>(ebp + 4);
     esi = memory<u32>(eax);
     if (esi != eax) goto at5DF220;
-    enter(c, entry - 0x16C, 0xBF6713u, 0x5DF220u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x16C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x80);  // LIBCRT_unmatched_00bf6713
 at5DF220:
     ebp = memory<u32>(ebp + 4);
     ecx = word154;
@@ -60,7 +60,7 @@ at5DF220:
     if (edx == word15C) goto at5DF249;
     word170 = 1;
     ecx = edx;
-    enter(c, entry - 0x170, 0x4CE780u, 0x5DF241u);  // NativeAliasList_GrowCount
+    enter(c, entry - 0x170, game::exe::fn::other::BSP_NativeAliasList_GrowCount, game::exe::fn::other::STL_List_Sort_005df1a0 + 0xA1);  // NativeAliasList_GrowCount
     eax = word15C;
     memory<u32>(eax + 8) += 0xFFFFFFFFu;
 at5DF249:
@@ -85,7 +85,7 @@ at5DF274:
     eax = entry - 0x158;
     word170 = eax;
     ecx = esi - 8;
-    enter(c, entry - 0x170, 0x5DEE40u, 0x5DF286u);
+    enter(c, entry - 0x170, game::exe::fn::network::fn_5DEE40, game::exe::fn::other::STL_List_Sort_005df1a0 + 0xE6);
     eax = memory<u32>(esi - 4);
     ecx = word154;
     edx = word150;
@@ -103,7 +103,7 @@ at5DF2AA:
     eax = entry - 0x158;
     word170 = eax;
     ecx = entry - 0x24;
-    enter(c, entry - 0x170, 0x5DEE40u, 0x5DF2C0u);
+    enter(c, entry - 0x170, game::exe::fn::network::fn_5DEE40, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x120);
     goto at5DF2ED;
 at5DF2C2:
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -132,7 +132,7 @@ at5DF310:
     ecx = esi - 0xC;
     word170 = ecx;
     ecx = esi;
-    enter(c, entry - 0x170, 0x5DEE40u, 0x5DF31Bu);
+    enter(c, entry - 0x170, game::exe::fn::network::fn_5DEE40, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x17B);
     esi += 0xCu;
     edi -= 1;
     if (edi != 0) goto at5DF310;
@@ -152,7 +152,7 @@ at5DF323:
     edi = memory<u32>(esi);
     word170 = eax;
     ecx = ebp;
-    enter(c, entry - 0x170, 0x4CE780u, 0x5DF34Fu);  // NativeAliasList_GrowCount
+    enter(c, entry - 0x170, game::exe::fn::other::BSP_NativeAliasList_GrowCount, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x1AF);  // NativeAliasList_GrowCount
     eax = word15C;
     memory<u32>(ebx + 8) -= eax;
     eax = memory<u32>(edi + 4);
@@ -169,19 +169,19 @@ at5DF323:
     memory<u32>(esi + 4) = eax;
     memory<u32>(edi + 4) = ecx;
 at5DF37B:
-    word170 = 0x4D2640u;
+    word170 = game::exe::fn::other::BSP_NativeStringList_DestroyStorage;
     word174 = 0x1Au;
     word178 = 0xCu;
     ecx = entry - 0x144;
     word17C = ecx;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x17C, 0xBF7C6Eu, 0x5DF396u);
+    enter(c, entry - 0x17C, game::exe::fn::other::fn_BF7C6E, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x1F6);
     ecx = entry - 0x158;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x16C, 0x4D05E0u, 0x5DF3AAu);  // PooledStringList_ClearStorage
+    enter(c, entry - 0x16C, game::exe::fn::other::BSP_PooledStringList_ClearStorage, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x20A);  // PooledStringList_ClearStorage
     edx = word154;
     word170 = edx;
-    enter(c, entry - 0x170, 0xBF65ACu, 0x5DF3B4u);  // _free
+    enter(c, entry - 0x170, game::exe::fn::ship::deleteSlot, game::exe::fn::other::STL_List_Sort_005df1a0 + 0x214);  // _free
     edi = word16C;
     esi = word168;
     ebx = word164;
@@ -193,7 +193,7 @@ at5DF3BA:
 }
 
 x32::Rep rows[] = {
-    {0x5DF1A0, "lanec_network", "STL_List_Sort", enter_5DF1A0},
+    {s32(game::exe::fn::other::STL_List_Sort_005df1a0), "lanec_network", "STL_List_Sort", enter_5DF1A0},
 };
 const bool installed = install(rows);
 }  // namespace

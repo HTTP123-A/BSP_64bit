@@ -17,7 +17,7 @@ PanelSequenceSlot* PanelSequenceSlot_Assign(PanelSequenceSlot* self, Object_3* o
 }
 
 x32::Rep rows[] = {
-    {0x44C7C0, "auto_menu", "PanelSequenceSlot_Assign", GAME_MEMBER(PanelSequenceSlot_Assign)},
+    {EXE_ROW(fn::other::BSP_PanelSequenceSlot_Assign), "auto_menu", "PanelSequenceSlot_Assign", GAME_MEMBER(PanelSequenceSlot_Assign)},
 };
 extern "C" const x32::Fn k3a_0044C7C0 = GAME_MEMBER(PanelSequenceSlot_Assign); extern "C" void k3_0044C7C0(x32::Cpu& c) { k3a_0044C7C0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -52,7 +52,7 @@ void World_Destruct(World* self) {
 }
 
 x32::Rep rows[] = {
-    {0x904C40, "auto_scene", "World_Destruct", GAME_MEMBER(World_Destruct)},
+    {EXE_ROW(fn::scene::World_Destruct), "auto_scene", "World_Destruct", GAME_MEMBER(World_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

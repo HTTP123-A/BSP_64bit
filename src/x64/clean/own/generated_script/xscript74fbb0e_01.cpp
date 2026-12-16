@@ -90,11 +90,11 @@ ProximityTrigger* function_74FFD0(ProximityTrigger* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x74FC40, "auto_script", "LuaTrigger_Destruct", GAME_MEMBER(LuaTrigger_Destruct)},
-    {0x74FCD0, "auto_script", "Stub_ArgIsOne", GAME_STDCALL(Stub_ArgIsOne)},
-    {0x74FDD0, "auto_script", "LuaTrigger_FireCallback", GAME_MEMBER(LuaTrigger_FireCallback)},
-    {0x74FEE0, "auto_script", "ProximityTrigger_Construct", GAME_MEMBER(ProximityTrigger_Construct)},
-    {0x74FFD0, "auto_script", "function_74FFD0", GAME_MEMBER(function_74FFD0)},
+    {EXE_ROW(fn::script::BSP_LuaTrigger_Destruct), "auto_script", "LuaTrigger_Destruct", GAME_MEMBER(LuaTrigger_Destruct)},
+    {EXE_ROW(fn::script::Stub_ArgIsOne), "auto_script", "Stub_ArgIsOne", GAME_STDCALL(Stub_ArgIsOne)},
+    {EXE_ROW(fn::script::BSP_LuaTrigger_FireCallback), "auto_script", "LuaTrigger_FireCallback", GAME_MEMBER(LuaTrigger_FireCallback)},
+    {EXE_ROW(fn::other::BSP_ProximityTrigger_Construct), "auto_script", "ProximityTrigger_Construct", GAME_MEMBER(ProximityTrigger_Construct)},
+    {EXE_ROW(fn::script::function_74FFD0), "auto_script", "function_74FFD0", GAME_MEMBER(function_74FFD0)},
 };
 extern "C" const x32::Fn k3a_0074FC40 = GAME_MEMBER(LuaTrigger_Destruct); extern "C" void k3_0074FC40(x32::Cpu& c) { k3a_0074FC40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0074FDD0 = GAME_MEMBER(LuaTrigger_FireCallback); extern "C" void k3_0074FDD0(x32::Cpu& c) { k3a_0074FDD0(c); }   // K3 direct target

@@ -263,8 +263,8 @@ void WarningManager_DispatchGenerateChannel(WarningManager* self, Object_12* ent
 }
 
 x32::Rep rows[] = {
-    {0x984800, "auto_mission", "MissionEvents_ReportTarget", GAME_MEMBER(MissionEvents_ReportTarget)},
-    {0x985590, "auto_mission", "WarningManager_DispatchGenerateChannel", GAME_MEMBER(WarningManager_DispatchGenerateChannel)},
+    {EXE_ROW(fn::missionScript::reportTarget), "auto_mission", "MissionEvents_ReportTarget", GAME_MEMBER(MissionEvents_ReportTarget)},
+    {EXE_ROW(fn::mission::WarningManager_DispatchGenerateChannel), "auto_mission", "WarningManager_DispatchGenerateChannel", GAME_MEMBER(WarningManager_DispatchGenerateChannel)},
 };
 extern "C" const x32::Fn k3a_00984800 = GAME_MEMBER(MissionEvents_ReportTarget); extern "C" void k3_00984800(x32::Cpu& c) { k3a_00984800(c); }   // K3 direct target
 const bool installed = install(rows);

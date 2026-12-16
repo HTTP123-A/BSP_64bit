@@ -536,18 +536,18 @@ RendererRecord* RendererRecords_CopyForward(Object_64* object, Object_64* object
 }
 
 x32::Rep rows[] = {
-    {0xB0F1C0, "auto_render", "RenderBatchPreparationJob_SecondaryDeletingThunk", GAME_MEMBER(RenderBatchPreparationJob_SecondaryDeletingThunk)},
-    {0xB0F210, "auto_render", "RenderBatchPreparationJob_ScalarDeletingDestructor", GAME_MEMBER(RenderBatchPreparationJob_ScalarDeletingDestructor)},
-    {0xB0F6E0, "auto_render", "RenderResources_ReleaseMembers_B0F6E0", GAME_MEMBER(RenderResources_ReleaseMembers_B0F6E0)},
-    {0xB0FC00, "auto_render", "RenderResources_ReleaseMembers_B0FC00", GAME_MEMBER(RenderResources_ReleaseMembers_B0FC00)},
-    {0xB0FC10, "auto_render", "RenderResources_ResizeDepthTarget", GAME_MEMBER(RenderResources_ResizeDepthTarget)},
-    {0xB0FEB0, "auto_render", "RenderResources_ResetRemapTextures", GAME_MEMBER(RenderResources_ResetRemapTextures)},
-    {0xB101C0, "auto_render", "SceneRenderer_SubmitSceneRender", GAME_MEMBER(SceneRenderer_SubmitSceneRender)},
-    {0xB10500, "auto_render", "SceneRenderer_DrawExcludedMotionBlurNode", GAME_MEMBER(SceneRenderer_DrawExcludedMotionBlurNode)},
-    {0xB105B0, "auto_render", "SceneRenderer_FindStatsFilterName", GAME_MEMBER(SceneRenderer_FindStatsFilterName)},
-    {0xB13070, "auto_render", "MaterialRecord_CopyConstruct", GAME_MEMBER(MaterialRecord_CopyConstruct)},
-    {0xB13180, "auto_render", "RendererRecord_Assign", GAME_MEMBER(RendererRecord_Assign)},
-    {0xB13280, "auto_render", "RendererRecords_CopyForward", GAME_CDECL(RendererRecords_CopyForward)},
+    {EXE_ROW(fn::render::RenderBatchPreparationJob_SecondaryDeletingThunk), "auto_render", "RenderBatchPreparationJob_SecondaryDeletingThunk", GAME_MEMBER(RenderBatchPreparationJob_SecondaryDeletingThunk)},
+    {EXE_ROW(fn::render::BSP_RenderBatchPreparationJob_ScalarDeletingDest), "auto_render", "RenderBatchPreparationJob_ScalarDeletingDestructor", GAME_MEMBER(RenderBatchPreparationJob_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::render::BSP_RenderResources_ReleaseMembers), "auto_render", "RenderResources_ReleaseMembers_B0F6E0", GAME_MEMBER(RenderResources_ReleaseMembers_B0F6E0)},
+    {EXE_ROW(fn::render::BSP_RenderResources_ReleaseMembers_00b0fc00), "auto_render", "RenderResources_ReleaseMembers_B0FC00", GAME_MEMBER(RenderResources_ReleaseMembers_B0FC00)},
+    {EXE_ROW(fn::render::BSP_RenderResources_ResizeDepthTarget), "auto_render", "RenderResources_ResizeDepthTarget", GAME_MEMBER(RenderResources_ResizeDepthTarget)},
+    {EXE_ROW(fn::render::BSP_RenderResources_ResetRemapTextures), "auto_render", "RenderResources_ResetRemapTextures", GAME_MEMBER(RenderResources_ResetRemapTextures)},
+    {EXE_ROW(fn::render::BSP_SceneRenderer_SubmitSceneRender), "auto_render", "SceneRenderer_SubmitSceneRender", GAME_MEMBER(SceneRenderer_SubmitSceneRender)},
+    {EXE_ROW(fn::sceneRenderer::drawExcludedMotionBlurNode), "auto_render", "SceneRenderer_DrawExcludedMotionBlurNode", GAME_MEMBER(SceneRenderer_DrawExcludedMotionBlurNode)},
+    {EXE_ROW(fn::render::BSP_SceneRenderer_FindStatsFilterName), "auto_render", "SceneRenderer_FindStatsFilterName", GAME_MEMBER(SceneRenderer_FindStatsFilterName)},
+    {EXE_ROW(fn::render::BSP_MaterialRecord_CopyConstruct), "auto_render", "MaterialRecord_CopyConstruct", GAME_MEMBER(MaterialRecord_CopyConstruct)},
+    {EXE_ROW(fn::render::BSP_RendererRecord_Assign), "auto_render", "RendererRecord_Assign", GAME_MEMBER(RendererRecord_Assign)},
+    {EXE_ROW(fn::render::BSP_RendererRecords_CopyForward), "auto_render", "RendererRecords_CopyForward", GAME_CDECL(RendererRecords_CopyForward)},
 };
 extern "C" const x32::Fn k3a_00B0F210 = GAME_MEMBER(RenderBatchPreparationJob_ScalarDeletingDestructor); extern "C" void k3_00B0F210(x32::Cpu& c) { k3a_00B0F210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0F6E0 = GAME_MEMBER(RenderResources_ReleaseMembers_B0F6E0); extern "C" void k3_00B0F6E0(x32::Cpu& c) { k3a_00B0F6E0(c); }   // K3 direct target

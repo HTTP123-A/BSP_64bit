@@ -14,7 +14,7 @@ void SceneEntityLayers_ResetAll(SceneEntityLayers* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4814C0, "auto_scene", "SceneEntityLayers_ResetAll", GAME_MEMBER(SceneEntityLayers_ResetAll)},
+    {EXE_ROW(fn::other::BSP_SceneEntityLayers_ResetAll), "auto_scene", "SceneEntityLayers_ResetAll", GAME_MEMBER(SceneEntityLayers_ResetAll)},
 };
 extern "C" const x32::Fn k3a_004814C0 = GAME_MEMBER(SceneEntityLayers_ResetAll); extern "C" void k3_004814C0(x32::Cpu& c) { k3a_004814C0(c); }   // K3 direct target
 const bool installed = install(rows);

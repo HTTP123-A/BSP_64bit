@@ -20,7 +20,7 @@ void enter_BC7AD0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xBC7AD0, "auto_ocean", "CloudPuff_SetShade", enter_BC7AD0},
+    {s32(game::exe::fn::ocean::BSP_CloudPuff_SetShade), "auto_ocean", "CloudPuff_SetShade", enter_BC7AD0},
 };
 const bool installed = install(rows);
 }  // namespace

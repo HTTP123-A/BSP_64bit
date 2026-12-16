@@ -14,7 +14,7 @@ void enter_74696E(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x74696E, "auto_mixed", "sub_74696E", enter_74696E},
+    {s32(game::exe::fn::shared::fn_74696E), "auto_mixed", "sub_74696E", enter_74696E},
 };
 const bool installed = install(rows);
 }  // namespace

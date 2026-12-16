@@ -175,7 +175,7 @@ D3D9Renderer* D3D9Renderer_Construct(D3D9Renderer* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB32410, "auto_render", "D3D9Renderer_Construct", GAME_MEMBER(D3D9Renderer_Construct)},
+    {EXE_ROW(fn::render::BSP_D3D9Renderer_Construct), "auto_render", "D3D9Renderer_Construct", GAME_MEMBER(D3D9Renderer_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

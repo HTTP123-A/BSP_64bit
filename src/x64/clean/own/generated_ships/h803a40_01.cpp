@@ -27,7 +27,7 @@ void ReconTables_Install() {
 }
 
 x32::Rep rows[] = {
-    {0x803A40, "auto_ships", "ReconTables_Install", GAME_STDCALL(ReconTables_Install)},
+    {EXE_ROW(fn::ships::ReconTables_Install), "auto_ships", "ReconTables_Install", GAME_STDCALL(ReconTables_Install)},
 };
 const bool installed = install(rows);
 }  // namespace

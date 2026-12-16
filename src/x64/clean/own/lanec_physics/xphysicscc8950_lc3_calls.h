@@ -5,11 +5,11 @@
 #include "xphysicscc8950_lc3_types.h"
 
 namespace game::xphysicscc8950_lc3 {
-constexpr u32 kFunction_DynConvexShapePool_StaticDestroy = 0xCD9240;
-constexpr u32 kFunction_DynGeneralConvexIntersect_StaticTeardown = 0xCD91D0;
+constexpr u32 kFunction_DynConvexShapePool_StaticDestroy = game::exe::fn::other::BSP_DynConvexShapePool_StaticDestroy;
+constexpr u32 kFunction_DynGeneralConvexIntersect_StaticTeardown = game::exe::fn::other::BSP_DynGeneralConvexIntersect_StaticTeardown;
 namespace exe {
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline s32 DynGeneralConvexIntersect_ConstructGlobal() { return call<s32>(0xC48FD0, 0); }
-inline s32 Mit_PoolAllocator_532_128_Construct() { return callVia<s32>(k3_00407C70, 0x407C70, 0); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
+inline s32 DynGeneralConvexIntersect_ConstructGlobal() { return call<s32>(game::exe::fn::other::BSP_DynGeneralConvexIntersect_ConstructGlobal, 0); }
+inline s32 Mit_PoolAllocator_532_128_Construct() { return callVia<s32>(k3_00407C70, game::exe::fn::other::Mit_PoolAllocator_532_128_Construct_00407C70, 0); }
 }
 }

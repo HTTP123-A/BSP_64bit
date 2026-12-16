@@ -15,7 +15,7 @@ MissionLuaHost* MissionLuaHost_Construct(MissionLuaHost* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8882D0, "auto_script", "MissionLuaHost_Construct", GAME_MEMBER(MissionLuaHost_Construct)},
+    {EXE_ROW(fn::script::MissionLuaHost_Construct), "auto_script", "MissionLuaHost_Construct", GAME_MEMBER(MissionLuaHost_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

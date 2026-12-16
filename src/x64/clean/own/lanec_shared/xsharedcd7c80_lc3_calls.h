@@ -4,11 +4,11 @@
 #include "xsharedcd7c80_lc3_types.h"
 
 namespace game::xsharedcd7c80_lc3 {
-constexpr u32 kFunction_LogicalIndexBufferPool_StaticShutdown = 0xCE0D30;
-constexpr u32 kFunction_Static_DestroyHardwareLayoutPool = 0xCE0D40;
+constexpr u32 kFunction_LogicalIndexBufferPool_StaticShutdown = game::exe::fn::app::BSP_LogicalIndexBufferPool_StaticShutdown;
+constexpr u32 kFunction_Static_DestroyHardwareLayoutPool = game::exe::fn::other::BSP_Static_DestroyHardwareLayoutPool;
 namespace exe {
-inline s32 LogicalIndexBufferPool_Construct(Word self) { return call<s32>(0xB4AFC0, self); }
-inline s32 HardwareVertexLayoutPool_Initialize(Word self) { return call<s32>(0xB604D0, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 LogicalIndexBufferPool_Construct(Word self) { return call<s32>(game::exe::fn::other::BSP_LogicalIndexBufferPool_Construct, self); }
+inline s32 HardwareVertexLayoutPool_Initialize(Word self) { return call<s32>(game::exe::fn::render::BSP_HardwareVertexLayoutPool_Initialize, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

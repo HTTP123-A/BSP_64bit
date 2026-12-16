@@ -46,3 +46,5 @@
 #define X64_ASM_OPEN(w) (x32::gstop(x32::cur(), "asm without translation: " w))
 // __declspec(naked) does not exist in x64: an ordinary function that stops when reached; port.py still sees the word and gives it no adapter row
 #define naked noinline, deprecated("naked")
+// the names of the game's addresses (src/game/exe/exe.tsv): vendor/bsp_src and own write ::game::exe::fn / var / vtable names (tools/build/name_generated.py)
+#include "own/exe/addresses.h"

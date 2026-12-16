@@ -156,18 +156,18 @@ void read_path_delete(SessionMessage* self, s32 arg1) {
 void enter_7AD330(Cpu& c) { enterPrivate(c, 1, [&] { return PathPoints_AddPointLocal(incoming<PathPoints*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7AC9D0, "auto_scene", "Entity_PathInterfaceForKind", GAME_MEMBER(Entity_PathInterfaceForKind)},
-    {0x7AD330, "auto_scene", "PathPoints_AddPointLocal", enter_7AD330},
-    {0x7AD5C0, "auto_scene", "PathReplicator_SendPathSet", GAME_MEMBER(PathReplicator_SendPathSet)},
-    {0x7AD660, "auto_scene", "PathReplicator_SendPathAdd", GAME_MEMBER(PathReplicator_SendPathAdd)},
-    {0x7AD700, "auto_scene", "PathReplicator_SendPathInsert", GAME_MEMBER(PathReplicator_SendPathInsert)},
-    {0x7AD7A0, "auto_scene", "PathReplicator_SendPathDelete", GAME_MEMBER(PathReplicator_SendPathDelete)},
-    {0x7AD820, "auto_scene", "write_path_set", GAME_MEMBER(write_path_set)},
-    {0x7AD870, "auto_scene", "read_path_set", GAME_MEMBER(read_path_set)},
-    {0x7AD8C0, "auto_scene", "write_path_add", GAME_MEMBER(write_path_add)},
-    {0x7AD900, "auto_scene", "read_path_add", GAME_MEMBER(read_path_add)},
-    {0x7AD9E0, "auto_scene", "write_path_delete", GAME_MEMBER(write_path_delete)},
-    {0x7ADA10, "auto_scene", "read_path_delete", GAME_MEMBER(read_path_delete)},
+    {EXE_ROW(fn::entity::pathOf), "auto_scene", "Entity_PathInterfaceForKind", GAME_MEMBER(Entity_PathInterfaceForKind)},
+    {s32(game::exe::fn::other::BSP_PathPoints_AddPointLocal), "auto_scene", "PathPoints_AddPointLocal", enter_7AD330},
+    {EXE_ROW(fn::scene::PathReplicator_SendPathSet), "auto_scene", "PathReplicator_SendPathSet", GAME_MEMBER(PathReplicator_SendPathSet)},
+    {EXE_ROW(fn::scene::PathReplicator_SendPathAdd), "auto_scene", "PathReplicator_SendPathAdd", GAME_MEMBER(PathReplicator_SendPathAdd)},
+    {EXE_ROW(fn::scene::PathReplicator_SendPathInsert), "auto_scene", "PathReplicator_SendPathInsert", GAME_MEMBER(PathReplicator_SendPathInsert)},
+    {EXE_ROW(fn::scene::PathReplicator_SendPathDelete), "auto_scene", "PathReplicator_SendPathDelete", GAME_MEMBER(PathReplicator_SendPathDelete)},
+    {EXE_ROW(fn::scene::write_path_set), "auto_scene", "write_path_set", GAME_MEMBER(write_path_set)},
+    {EXE_ROW(fn::scene::read_path_set), "auto_scene", "read_path_set", GAME_MEMBER(read_path_set)},
+    {EXE_ROW(fn::scene::write_path_add), "auto_scene", "write_path_add", GAME_MEMBER(write_path_add)},
+    {EXE_ROW(fn::scene::read_path_add), "auto_scene", "read_path_add", GAME_MEMBER(read_path_add)},
+    {EXE_ROW(fn::scene::write_path_delete), "auto_scene", "write_path_delete", GAME_MEMBER(write_path_delete)},
+    {EXE_ROW(fn::scene::read_path_delete), "auto_scene", "read_path_delete", GAME_MEMBER(read_path_delete)},
 };
 extern "C" const x32::Fn k3a_007AC9D0 = GAME_MEMBER(Entity_PathInterfaceForKind); extern "C" void k3_007AC9D0(x32::Cpu& c) { k3a_007AC9D0(c); }   // K3 direct target
 const bool installed = install(rows);

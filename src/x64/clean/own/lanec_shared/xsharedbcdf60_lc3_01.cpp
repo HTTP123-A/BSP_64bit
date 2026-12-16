@@ -189,8 +189,8 @@ void enter_BCDF60(Cpu& c) { enterPrivate(c, 0, [&] { return gen_bitlen__prov(inc
 void enter_BCE180(Cpu& c) { enterPrivate(c, 1, [&] { return scan_tree(incoming<s32>(c.ecx), incoming<Object_8*>(c.eax), incomingArgument<Object_10*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xBCDF60, "lanec_shared", "gen_bitlen__prov", enter_BCDF60},
-    {0xBCE180, "lanec_shared", "scan_tree", enter_BCE180},
+    {s32(game::exe::fn::other::gen_bitlen_prov), "lanec_shared", "gen_bitlen__prov", enter_BCDF60},
+    {s32(game::exe::fn::other::scan_tree), "lanec_shared", "scan_tree", enter_BCE180},
 };
 const bool installed = install(rows);
 }  // namespace

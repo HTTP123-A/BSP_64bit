@@ -37,12 +37,12 @@ at6C8770:
     goto at6C8770;
 at6C8782:
     if (edi == eax) goto at6C878B;
-    enter(c, entry - 0x14, 0xBF6713u, 0x6C878Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::other::STL_ListIter_Remove_006c8750 + 0x3B);  // LIBCRT_unmatched_00bf6713
 at6C878B:
     if (edi == 0) goto at6C8795;
     if (edi == arg3) goto at6C879A;
 at6C8795:
-    enter(c, entry - 0x14, 0xBF6713u, 0x6C879Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::other::STL_ListIter_Remove_006c8750 + 0x4A);  // LIBCRT_unmatched_00bf6713
 at6C879A:
     if (esi != arg4) goto at6C87AF;
     memory<u32>(ebx) = edi;
@@ -58,10 +58,10 @@ at6C87AF:
     { const u32 result = u32(edi); zero = result == 0; }
     arg2 = esi;
     if (!zero) goto at6C87BC;
-    enter(c, entry - 0x14, 0xBF6713u, 0x6C87BCu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::other::STL_ListIter_Remove_006c8750 + 0x6C);  // LIBCRT_unmatched_00bf6713
 at6C87BC:
     if (esi != memory<u32>(edi + 4)) goto at6C87CA;
-    enter(c, entry - 0x14, 0xBF6713u, 0x6C87C6u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::other::STL_ListIter_Remove_006c8750 + 0x76);  // LIBCRT_unmatched_00bf6713
     ebp = word4;
 at6C87CA:
     ecx = arg4;
@@ -78,7 +78,7 @@ at6C87CA:
     word30 = edi;
     edx = ebp;
     ecx = ebx;
-    enter(c, entry - 0x30, 0x6C6F90u, 0x6C87EDu);  // STL_ListIter_RemoveCopy_006c6f90
+    enter(c, entry - 0x30, game::exe::fn::other::STL_ListIter_RemoveCopy_006c6f90, game::exe::fn::other::STL_ListIter_Remove_006c8750 + 0x9D);  // STL_ListIter_RemoveCopy_006c6f90
     edi = word14;
     esi = word10;
     ebp = wordC;
@@ -116,36 +116,36 @@ at6D0076:
 at6D0078:
     word10 = eax;
     ecx = edi;
-    enter(c, entry - 0x10, 0x7C5F60u, 0x6D0080u);  // Plane_PlaceOnLaunchSpotLocked
+    enter(c, entry - 0x10, game::exe::fn::planes::placeOnDeck, game::exe::fn::ships::BSP_MotherShipSite_HandleElevatorMessage + 0x30);  // Plane_PlaceOnLaunchSpotLocked
     esi += 0x44u;
     word10 = edi;
     ecx = esi;
-    enter(c, entry - 0x10, 0x6FC810u, 0x6D008Bu);  // ElevatorPlatform_GoUpWithPlane
+    enter(c, entry - 0x10, game::exe::fn::planes::BSP_ElevatorPlatform_GoUpWithPlane, game::exe::fn::ships::BSP_MotherShipSite_HandleElevatorMessage + 0x3B);  // ElevatorPlatform_GoUpWithPlane
     goto at6D00AF;
 at6D008D:
     esi += 0x44u;
     word10 = edi;
     ecx = esi;
-    enter(c, entry - 0x10, 0x6FC720u, 0x6D0098u);  // ElevatorPlatform_TakePlaneDown
+    enter(c, entry - 0x10, game::exe::fn::planes::BSP_ElevatorPlatform_TakePlaneDown, game::exe::fn::ships::BSP_MotherShipSite_HandleElevatorMessage + 0x48);  // ElevatorPlatform_TakePlaneDown
     goto at6D00AF;
 at6D009A:
     esi += 0x44u;
     { const u8 result = u8(u8(ebx)); zero = result == 0; }
     ecx = esi;
     if (zero) goto at6D00AA;
-    enter(c, entry - 0xC, 0x6FC6B0u, 0x6D00A8u);  // ElevatorPlatform_SendEmptyUp
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_ElevatorPlatform_SendEmptyUp, game::exe::fn::ships::BSP_MotherShipSite_HandleElevatorMessage + 0x58);  // ElevatorPlatform_SendEmptyUp
     goto at6D00AF;
 at6D00AA:
-    enter(c, entry - 0xC, 0x6FC640u, 0x6D00AFu);  // ElevatorPlatform_SendEmptyDown
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_ElevatorPlatform_SendEmptyDown, game::exe::fn::ships::BSP_MotherShipSite_HandleElevatorMessage + 0x5F);  // ElevatorPlatform_SendEmptyDown
 at6D00AF:
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(eax + 0x1FE4) != 2) goto at6D00CD;
     fpu.push(part<float>(arg3, 0));
     word10 = ecx;
     part<float>(word10, 0) = float(fpu.pop());
     word14 = ebx;
     ecx = esi;
-    enter(c, entry - 0x14, 0x6FBCE0u, 0x6D00CDu);  // ElevatorPlatform_StartTravel
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_ElevatorPlatform_StartTravel, game::exe::fn::ships::BSP_MotherShipSite_HandleElevatorMessage + 0x7D);  // ElevatorPlatform_StartTravel
 at6D00CD:
     edi = wordC;
     esi = word8;
@@ -154,8 +154,8 @@ at6D00CD:
 }
 
 x32::Rep rows[] = {
-    {0x6C8750, "lanec_planes", "STL_ListIter_Remove", enter_6C8750},
-    {0x6D0050, "lanec_planes", "MotherShipSite_HandleElevatorMessage", enter_6D0050},
+    {s32(game::exe::fn::other::STL_ListIter_Remove_006c8750), "lanec_planes", "STL_ListIter_Remove", enter_6C8750},
+    {s32(game::exe::fn::ships::BSP_MotherShipSite_HandleElevatorMessage), "lanec_planes", "MotherShipSite_HandleElevatorMessage", enter_6D0050},
 };
 const bool installed = install(rows);
 }  // namespace

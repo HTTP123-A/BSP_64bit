@@ -127,18 +127,18 @@ Logic_error_std* NativeLegacyLogicError_Copy(Logic_error_std* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x410E00, "auto_ai", "TimeFreqPair_Write", GAME_MEMBER(TimeFreqPair_Write)},
-    {0x410FE0, "auto_ai", "BotStatePairs_Fill", GAME_REGISTERS(BotStatePairs_Fill)},
-    {0x4112E0, "auto_ai", "BotStatePairs_ShiftBackward", GAME_CDECL(BotStatePairs_ShiftBackward)},
-    {0x411350, "auto_ai", "BotStateRegistry_IndexOf", GAME_MEMBER(BotStateRegistry_IndexOf)},
-    {0x4113C0, "auto_ai", "BotStateRegistry_FindName", GAME_MEMBER(BotStateRegistry_FindName)},
-    {0x411430, "auto_ai", "BotStateRegistry_NameOrUndefined", GAME_MEMBER(BotStateRegistry_NameOrUndefined)},
-    {0x411450, "auto_ai", "BotStateRegistry_WriteCurrent", GAME_MEMBER(BotStateRegistry_WriteCurrent)},
-    {0x411550, "auto_ai", "std_logic_error_what", GAME_MEMBER(std_logic_error_what)},
-    {0x411560, "auto_ai", "function_411560", GAME_MEMBER(function_411560)},
-    {0x4116D0, "auto_ai", "BotStateRegistry_Destroy", GAME_MEMBER(BotStateRegistry_Destroy)},
-    {0x411810, "auto_ai", "BotStateRegistry_ScalarDelete", GAME_MEMBER(BotStateRegistry_ScalarDelete)},
-    {0x4118D0, "auto_ai", "NativeLegacyLogicError_Copy", GAME_MEMBER(NativeLegacyLogicError_Copy)},
+    {EXE_ROW(fn::other::BSP_TimeFreqPair_Write), "auto_ai", "TimeFreqPair_Write", GAME_MEMBER(TimeFreqPair_Write)},
+    {EXE_ROW(fn::ai::BotStatePairs_Fill), "auto_ai", "BotStatePairs_Fill", GAME_REGISTERS(BotStatePairs_Fill)},
+    {EXE_ROW(fn::ai::BotStatePairs_ShiftBackward), "auto_ai", "BotStatePairs_ShiftBackward", GAME_CDECL(BotStatePairs_ShiftBackward)},
+    {EXE_ROW(fn::other::BSP_BotStateRegistry_IndexOf), "auto_ai", "BotStateRegistry_IndexOf", GAME_MEMBER(BotStateRegistry_IndexOf)},
+    {EXE_ROW(fn::other::BSP_BotStateRegistry_FindName), "auto_ai", "BotStateRegistry_FindName", GAME_MEMBER(BotStateRegistry_FindName)},
+    {EXE_ROW(fn::other::BSP_BotStateRegistry_NameOrUndefined), "auto_ai", "BotStateRegistry_NameOrUndefined", GAME_MEMBER(BotStateRegistry_NameOrUndefined)},
+    {EXE_ROW(fn::other::BSP_BotStateRegistry_WriteCurrent), "auto_ai", "BotStateRegistry_WriteCurrent", GAME_MEMBER(BotStateRegistry_WriteCurrent)},
+    {EXE_ROW(fn::ai::std_logic_error_what), "auto_ai", "std_logic_error_what", GAME_MEMBER(std_logic_error_what)},
+    {EXE_ROW(fn::ai::function_411560), "auto_ai", "function_411560", GAME_MEMBER(function_411560)},
+    {EXE_ROW(fn::other::BSP_BotStateRegistry_Destroy), "auto_ai", "BotStateRegistry_Destroy", GAME_MEMBER(BotStateRegistry_Destroy)},
+    {EXE_ROW(fn::ai::BotStateRegistry_ScalarDelete), "auto_ai", "BotStateRegistry_ScalarDelete", GAME_MEMBER(BotStateRegistry_ScalarDelete)},
+    {EXE_ROW(fn::other::BSP_NativeLegacyLogicError_Copy), "auto_ai", "NativeLegacyLogicError_Copy", GAME_MEMBER(NativeLegacyLogicError_Copy)},
 };
 extern "C" const x32::Fn k3a_00410E00 = GAME_MEMBER(TimeFreqPair_Write); extern "C" void k3_00410E00(x32::Cpu& c) { k3a_00410E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00411350 = GAME_MEMBER(BotStateRegistry_IndexOf); extern "C" void k3_00411350(x32::Cpu& c) { k3a_00411350(c); }   // K3 direct target

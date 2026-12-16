@@ -91,7 +91,7 @@ void ShipAi_NeighbourPassSideWindow(ShipAi* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9EF350, "auto_ai", "ShipAi_NeighbourPassSideWindow", GAME_MEMBER(ShipAi_NeighbourPassSideWindow)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_NeighbourPassSideWindow), "auto_ai", "ShipAi_NeighbourPassSideWindow", GAME_MEMBER(ShipAi_NeighbourPassSideWindow)},
 };
 const bool installed = install(rows);
 }  // namespace

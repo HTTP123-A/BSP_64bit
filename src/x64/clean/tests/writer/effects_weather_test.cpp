@@ -64,7 +64,7 @@ void flashes() {
     check("writeFlash", 0xBC66B0, 40, [](Run& run, Random& r) { auto *flash = fresh<float>(12), *to = fresh<float>(24); for (int i = 0; i < 12; ++i) flash[i] = r.number(-1, 1); run(0xBC66B0, 0, {to, flash}); return floats(to, 24); });
     for (u32 f : {0xBC6FA0u, 0xBC7170u})
         check(f == 0xBC6FA0 ? "drawLightning" : "stepAndDraw", f, 40, [f](Run& run, Random& r) {
-            static const bool isSet = x32::set_fn(calls::kGeometry, [](Cpu& c) { leaveStub(c, 1, 0x77); }, "geometry") && x32::set_fn(calls::kPart, [](Cpu& c) { leaveStub(c, 1, addressOf(meshParts + argument(c, 1) * 16)); }, "part");
+            static const bool isSet = x32::set_fn(::game::exe::fn::effects::geometry, [](Cpu& c) { leaveStub(c, 1, 0x77); }, "geometry") && x32::set_fn(::game::exe::fn::effects::part, [](Cpu& c) { leaveStub(c, 1, addressOf(meshParts + argument(c, 1) * 16)); }, "part");
             (void)isSet;
             FlashWorld w(run, r);
             for (int list : {0x188 / 4, 0x1A0 / 4}) if (r.chance(30)) w.model[list + 1] = w.model[list + 4] = 0;
@@ -77,14 +77,14 @@ void flashes() {
             return floats(corners, 24 * 8) + say("%d %d %d %d ", meshParts[4], meshParts[6], meshParts[20], meshParts[22]) + notesOfCase;
         });
     check("destroyLightning", 0xBC8380, 5, [](Run& run, Random& r) {
-        static const bool isSet = x32::set_fn(calls::kEndModel, [](Cpu& c) { notesOfCase += say("end %X %X", c.ecx, word(c.ecx)); leaveStub(c, 0, 0); }, "end");
+        static const bool isSet = x32::set_fn(::game::exe::fn::effects::endModel, [](Cpu& c) { notesOfCase += say("end %X %X", c.ecx, word(c.ecx)); leaveStub(c, 0, 0); }, "end");
         (void)isSet;
         FlashWorld w(run, r);
         run(0xBC8380, w.model);
         return notesOfCase;
     });
     check("constructLightning", 0xBC93E0, 2, [](Run& run, Random& r) {
-        static const bool isSet = x32::set_fn(calls::kGeneratedModel, [](Cpu& c) { notesOfCase += show(*nameArgument(c, 1)); leaveStub(c, 1, c.ecx); }, "model");
+        static const bool isSet = x32::set_fn(::game::exe::fn::effects::generatedModel, [](Cpu& c) { notesOfCase += show(*nameArgument(c, 1)); leaveStub(c, 1, c.ecx); }, "model");
         (void)isSet;
         ModelWorld w(run, r);
         auto* model = static_cast<u32*>(std::memset(fresh<u32>(0x70), 0x55, 0x1C0));
@@ -121,8 +121,8 @@ u32* newStorm(Random& r, ModelWorld& w) {
 void storms() {
     closeness = 2e-5f;
     check("stepStorm", 0xBC0510, 200, [](Run& run, Random& r) {
-        static const bool isSet = x32::set_fn(calls::kShowNode, noteShow, "show") && x32::set_fn(calls::kAddLightTo, [](Cpu& c) { notesOfCase += say("light %X; ", argument(c, 1)); leaveStub(c, 1, 0); }, "light")
-            && x32::set_fn(calls::kLightColour, [](Cpu& c) { notesOfCase += "colour " + floats(x32::gp<void>(argument(c, 1)), 4); leaveStub(c, 1, 0); }, "colour") && x32::set_fn(calls::kLightScale, [](Cpu& c) { notesOfCase += "scale " + about(floatArgument(c, 1)); leaveStub(c, 1, 0); }, "scale");
+        static const bool isSet = x32::set_fn(::game::exe::fn::node::setVisibility, noteShow, "show") && x32::set_fn(::game::exe::fn::effects::addLight, [](Cpu& c) { notesOfCase += say("light %X; ", argument(c, 1)); leaveStub(c, 1, 0); }, "light")
+            && x32::set_fn(::game::exe::fn::effects::lightColour, [](Cpu& c) { notesOfCase += "colour " + floats(x32::gp<void>(argument(c, 1)), 4); leaveStub(c, 1, 0); }, "colour") && x32::set_fn(::game::exe::fn::effects::lightScale, [](Cpu& c) { notesOfCase += "scale " + about(floatArgument(c, 1)); leaveStub(c, 1, 0); }, "scale");
         (void)isSet;
         ModelWorld w(run, r);
         u32* storm = newStorm(r, w);

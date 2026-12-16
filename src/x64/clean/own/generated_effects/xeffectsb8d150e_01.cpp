@@ -108,17 +108,17 @@ void RegisteredType4Tracer_SetLocalSpace(RegisteredType4Tracer* self, s32 arg1) 
 }
 
 x32::Rep rows[] = {
-    {0xB8DAC0, "auto_effects", "Flare_InitializeOcclusionResources", GAME_MEMBER(Flare_InitializeOcclusionResources)},
-    {0xBA9820, "auto_effects", "RegisteredType4Tracer_Deactivate", GAME_MEMBER(RegisteredType4Tracer_Deactivate)},
-    {0xBA9900, "auto_effects", "RegisteredType4Tracer_SetReciprocal", GAME_MEMBER(RegisteredType4Tracer_SetReciprocal)},
-    {0xBA9920, "auto_effects", "RegisteredType4Tracer_SetTextureRate", GAME_MEMBER(RegisteredType4Tracer_SetTextureRate)},
-    {0xBA9940, "auto_effects", "RegisteredType4Tracer_SetAlphaScale", GAME_MEMBER(RegisteredType4Tracer_SetAlphaScale)},
-    {0xBA99C0, "auto_effects", "RegisteredType4Tracer_SetWidthScale", GAME_MEMBER(RegisteredType4Tracer_SetWidthScale)},
-    {0xBA99E0, "auto_effects", "RegisteredType4Tracer_SetWidthScaler", GAME_MEMBER(RegisteredType4Tracer_SetWidthScaler)},
-    {0xBA9A00, "auto_effects", "RegisteredType4Tracer_SetWidthOffset", GAME_MEMBER(RegisteredType4Tracer_SetWidthOffset)},
-    {0xBA9A20, "auto_effects", "RegisteredType4Tracer_SetBoneLength", GAME_MEMBER(RegisteredType4Tracer_SetBoneLength)},
-    {0xBA9A40, "auto_effects", "RegisteredType4Tracer_SetHeightScale", GAME_MEMBER(RegisteredType4Tracer_SetHeightScale)},
-    {0xBA9A60, "auto_effects", "RegisteredType4Tracer_SetLocalSpace", GAME_MEMBER(RegisteredType4Tracer_SetLocalSpace)},
+    {EXE_ROW(fn::effects::Flare_InitializeOcclusionResources), "auto_effects", "Flare_InitializeOcclusionResources", GAME_MEMBER(Flare_InitializeOcclusionResources)},
+    {EXE_ROW(fn::effects::stopWaterTracer), "auto_effects", "RegisteredType4Tracer_Deactivate", GAME_MEMBER(RegisteredType4Tracer_Deactivate)},
+    {EXE_ROW(fn::effects::BSP_RegisteredType4Tracer_SetReciprocal), "auto_effects", "RegisteredType4Tracer_SetReciprocal", GAME_MEMBER(RegisteredType4Tracer_SetReciprocal)},
+    {EXE_ROW(fn::render::BSP_RegisteredType4Tracer_SetTextureRate), "auto_effects", "RegisteredType4Tracer_SetTextureRate", GAME_MEMBER(RegisteredType4Tracer_SetTextureRate)},
+    {EXE_ROW(fn::effects::BSP_RegisteredType4Tracer_SetAlphaScale), "auto_effects", "RegisteredType4Tracer_SetAlphaScale", GAME_MEMBER(RegisteredType4Tracer_SetAlphaScale)},
+    {EXE_ROW(fn::effects::BSP_RegisteredType4Tracer_SetWidthScale), "auto_effects", "RegisteredType4Tracer_SetWidthScale", GAME_MEMBER(RegisteredType4Tracer_SetWidthScale)},
+    {EXE_ROW(fn::effects::BSP_RegisteredType4Tracer_SetWidthScaler), "auto_effects", "RegisteredType4Tracer_SetWidthScaler", GAME_MEMBER(RegisteredType4Tracer_SetWidthScaler)},
+    {EXE_ROW(fn::effects::BSP_RegisteredType4Tracer_SetWidthOffset), "auto_effects", "RegisteredType4Tracer_SetWidthOffset", GAME_MEMBER(RegisteredType4Tracer_SetWidthOffset)},
+    {EXE_ROW(fn::models::BSP_RegisteredType4Tracer_SetBoneLength), "auto_effects", "RegisteredType4Tracer_SetBoneLength", GAME_MEMBER(RegisteredType4Tracer_SetBoneLength)},
+    {EXE_ROW(fn::effects::BSP_RegisteredType4Tracer_SetHeightScale), "auto_effects", "RegisteredType4Tracer_SetHeightScale", GAME_MEMBER(RegisteredType4Tracer_SetHeightScale)},
+    {EXE_ROW(fn::effects::BSP_RegisteredType4Tracer_SetLocalSpace), "auto_effects", "RegisteredType4Tracer_SetLocalSpace", GAME_MEMBER(RegisteredType4Tracer_SetLocalSpace)},
 };
 extern "C" const x32::Fn k3a_00BA9900 = GAME_MEMBER(RegisteredType4Tracer_SetReciprocal); extern "C" void k3_00BA9900(x32::Cpu& c) { k3a_00BA9900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BA9920 = GAME_MEMBER(RegisteredType4Tracer_SetTextureRate); extern "C" void k3_00BA9920(x32::Cpu& c) { k3a_00BA9920(c); }   // K3 direct target

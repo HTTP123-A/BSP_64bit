@@ -217,7 +217,7 @@ void enter_C375F0(Cpu& c) {
     esp -= 0xCu;
     push(c, ebx);
     push(c, ebp);
-    ebp = memory<u32>(0xCE2218u);
+    ebp = memory<u32>(game::exe::var::imports::enterCriticalSection);
     push(c, edi);
     esp = esp;
 atC37600:
@@ -230,21 +230,21 @@ atC37600:
     push(c, 2);
     memory<u32>(esp + 0x20) = eax;
     memory<u32>(esp + 0x24) = ecx;
-    enter(c, esp, memory<u32>(0xCE21FCu), 0xC37625u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_WaitForMultipleObjects), game::exe::fn::ai::DYN_TaskManager_WorkerLoop_00C375F0 + 0x35);
     if (eax == 0) goto atC37670;
     ebx = esi + 0x18;
     push(c, ebx);
-    enter(c, esp, ebp, 0xC3762Fu);
+    enter(c, esp, ebp, game::exe::fn::ai::DYN_TaskManager_WorkerLoop_00C375F0 + 0x3F);
     eax = memory<u32>(esi + 0x10);
     ecx = memory<u32>(esi + 0xC);
     edi = memory<u32>(ecx + eax * 4 - 4);
     memory<u32>(esi + 0x10) += 0xFFFFFFFFu;
     push(c, ebx);
-    enter(c, esp, memory<u32>(0xCE2210u), 0xC37644u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::ai::DYN_TaskManager_WorkerLoop_00C375F0 + 0x54);
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, esp, eax, 0xC3764Cu);
+    enter(c, esp, eax, game::exe::fn::ai::DYN_TaskManager_WorkerLoop_00C375F0 + 0x5C);
     ecx = memory<u32>(edi + 4);
     edx = esi + ecx * 4 + 0x30;
     eax |= 0xFFFFFFFFu;
@@ -254,7 +254,7 @@ atC37600:
     ecx = memory<u32>(edi + 4);
     edx = memory<u32>(esi + ecx * 4 + 0x1C0);
     push(c, edx);
-    enter(c, esp, memory<u32>(0xCE22B4u), 0xC3766Eu);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_SetEvent), game::exe::fn::ai::DYN_TaskManager_WorkerLoop_00C375F0 + 0x7E);
     goto atC37600;
 atC37670:
     edi = pop(c);
@@ -340,15 +340,15 @@ void enter_C37690(Cpu& c) { enterPrivate(c, 1, [&] { return DYN_TaskManager_SetW
 void enter_C37860(Cpu& c) { enterPrivate(c, 8, [&] { return DynMath_Barycentric(incoming<DynMath*>(c.ecx), incoming<float*>(c.edx), incoming<float*>(c.eax), incomingArgument<float>(c, 0), incomingArgument<float>(c, 1), incomingArgument<float>(c, 2), incomingArgument<float>(c, 3), incomingArgument<float>(c, 4), incomingArgument<float>(c, 5), incomingArgument<float>(c, 6), incomingArgument<float>(c, 7)); }); }
 
 x32::Rep rows[] = {
-    {0xC35400, "auto_physics", "DYN_ProfileNode_DeleteTree", GAME_MEMBER(DYN_ProfileNode_DeleteTree)},
-    {0xC36C30, "auto_physics", "DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints", GAME_MEMBER(DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints)},
-    {0xC36E20, "auto_physics", "DYN_SAPBroadPhaseManager2_InsertAxisEndpoints", enter_C36E20},
-    {0xC37290, "auto_physics", "DYN_SAPProxy_AppendPair", enter_C37290},
-    {0xC37300, "auto_physics", "DYN_SAPProxy_FindPair", enter_C37300},
-    {0xC375F0, "auto_physics", "DYN_TaskManager_WorkerLoop", enter_C375F0},
-    {0xC37690, "auto_physics", "DYN_TaskManager_SetWorkerCount", enter_C37690},
-    {0xC37740, "auto_physics", "DYN_TaskManager_Construct", GAME_STDCALL(DYN_TaskManager_Construct)},
-    {0xC37860, "auto_physics", "DynMath_Barycentric", enter_C37860},
+    {EXE_ROW(fn::other::DYN_ProfileNode_DeleteTree_00C35400), "auto_physics", "DYN_ProfileNode_DeleteTree", GAME_MEMBER(DYN_ProfileNode_DeleteTree)},
+    {EXE_ROW(fn::other::DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints), "auto_physics", "DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints", GAME_MEMBER(DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints)},
+    {s32(game::exe::fn::other::DYN_SAPBroadPhaseManager2_InsertAxisEndpoints_00), "auto_physics", "DYN_SAPBroadPhaseManager2_InsertAxisEndpoints", enter_C36E20},
+    {s32(game::exe::fn::other::DYN_SAPProxy_AppendPair_00C37290), "auto_physics", "DYN_SAPProxy_AppendPair", enter_C37290},
+    {s32(game::exe::fn::other::DYN_SAPProxy_FindPair_00C37300), "auto_physics", "DYN_SAPProxy_FindPair", enter_C37300},
+    {s32(game::exe::fn::ai::DYN_TaskManager_WorkerLoop_00C375F0), "auto_physics", "DYN_TaskManager_WorkerLoop", enter_C375F0},
+    {s32(game::exe::fn::ai::DYN_TaskManager_SetWorkerCount_00C37690), "auto_physics", "DYN_TaskManager_SetWorkerCount", enter_C37690},
+    {EXE_ROW(fn::physics::DYN_TaskManager_Construct), "auto_physics", "DYN_TaskManager_Construct", GAME_STDCALL(DYN_TaskManager_Construct)},
+    {s32(game::exe::fn::other::BSP_DynMath_Barycentric_00C37860), "auto_physics", "DynMath_Barycentric", enter_C37860},
 };
 extern "C" const x32::Fn k3a_00C35400 = GAME_MEMBER(DYN_ProfileNode_DeleteTree); extern "C" void k3_00C35400(x32::Cpu& c) { k3a_00C35400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C36C30 = GAME_MEMBER(DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints); extern "C" void k3_00C36C30(x32::Cpu& c) { k3a_00C36C30(c); }   // K3 direct target

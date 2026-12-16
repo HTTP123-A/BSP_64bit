@@ -24,8 +24,8 @@ Object_1* NativeParticleEmitterRow_VectorDeletingDtor(Object_1* self, s32 arg1) 
 }
 
 x32::Rep rows[] = {
-    {0xB04910, "lanec_effects", "NativeParticleEmitterRow_Destroy", GAME_STDCALL(NativeParticleEmitterRow_Destroy)},
-    {0xB04AB0, "lanec_effects", "NativeParticleEmitterRow_VectorDeletingDtor", GAME_MEMBER(NativeParticleEmitterRow_VectorDeletingDtor)},
+    {EXE_ROW(fn::effects::BSP_NativeParticleEmitterRow_Destroy), "lanec_effects", "NativeParticleEmitterRow_Destroy", GAME_STDCALL(NativeParticleEmitterRow_Destroy)},
+    {EXE_ROW(fn::effects::NativeParticleEmitterRow_VectorDeletingDtor), "lanec_effects", "NativeParticleEmitterRow_VectorDeletingDtor", GAME_MEMBER(NativeParticleEmitterRow_VectorDeletingDtor)},
 };
 const bool installed = install(rows);
 }  // namespace

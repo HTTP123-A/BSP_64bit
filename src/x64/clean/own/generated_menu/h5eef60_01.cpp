@@ -132,16 +132,16 @@ void HudObjectivesScreen_Update(HudObjectivesScreen* self, u32) {
         }
         else {
             if (!(g_E1962C & 1)) {
-                global<u32>(0xE1962C) |= 1;
+                global<u32>(game::exe::var::data::data_E1962C) |= 1;
                 g_E1961C = 1.0f;
                 g_E19620 = 1.0f;
                 g_E19624 = 1.0f;
                 g_E19628 = 1.0f;
             }
-            local.field_2C = floatOf(global<s32>(0xE1961C));
-            local.field_30 = global<s32>(0xE19620);
-            local.field_34 = global<s32>(0xE19624);
-            local.field_38 = global<s32>(0xE19628);
+            local.field_2C = floatOf(global<s32>(game::exe::var::data::data_E1961C));
+            local.field_30 = global<s32>(game::exe::var::data::data_E19620);
+            local.field_34 = global<s32>(game::exe::var::data::data_E19624);
+            local.field_38 = global<s32>(game::exe::var::data::data_E19628);
         }
         callVirtual(self->field_44.get()[s32(value5)].get(), 20 /* SetColor */, {&local.field_2C});
         ++value5;
@@ -149,7 +149,7 @@ void HudObjectivesScreen_Update(HudObjectivesScreen* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x5EEF60, "auto_menu", "HudObjectivesScreen_Update", GAME_MEMBER(HudObjectivesScreen_Update)},
+    {EXE_ROW(fn::menu::HudObjectivesScreen_Update), "auto_menu", "HudObjectivesScreen_Update", GAME_MEMBER(HudObjectivesScreen_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

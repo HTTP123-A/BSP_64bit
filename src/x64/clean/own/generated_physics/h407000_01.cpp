@@ -19,7 +19,7 @@ void enter_407000(Cpu& c) {
     push(c, 0x64u);
     edi = edx;
     esi = eax;
-    enter(c, esp, memory<u32>(0xCE2230u), 0x407013u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_Sleep), game::exe::fn::app::DYN_ProfileTimer_CalibrateFrequency_00407000 + 0x13);
     { const u64 time = x32::rdtsc(); eax = u32(time); edx = u32(time >> 32); }
     push(c, 0);
     { const u32 left = eax, right = esi, result = u32(left - right); eax = result; carry = left < right; }
@@ -27,20 +27,20 @@ void enter_407000(Cpu& c) {
     edx = edx - edi - u32(carry);
     push(c, edx);
     push(c, eax);
-    enter(c, esp, 0xBF7DF0u, 0x407024u);
+    enter(c, esp, game::exe::fn::other::fn_BF7DF0, game::exe::fn::app::DYN_ProfileTimer_CalibrateFrequency_00407000 + 0x24);
     memory<u32>(esp + 8) = eax;
     memory<u32>(esp + 0xC) = edx;
     fpu.push(double(memory<int64_t>(esp + 8)));
     edi = pop(c);
-    eax = 0x109EA44u;
+    eax = game::exe::var::data::data_109EA44;
     esi = pop(c);
-    memory<double>(0x109E9E8u) = fpu.pop();
+    memory<double>(game::exe::var::data::data_109E9E8) = fpu.pop();
     esp += 8;
     c.esp = esp + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0x407000, "auto_physics", "DYN_ProfileTimer_CalibrateFrequency", enter_407000},
+    {s32(game::exe::fn::app::DYN_ProfileTimer_CalibrateFrequency_00407000), "auto_physics", "DYN_ProfileTimer_CalibrateFrequency", enter_407000},
 };
 const bool installed = install(rows);
 }  // namespace

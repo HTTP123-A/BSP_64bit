@@ -14,13 +14,13 @@ s32 function_CD8A80() {
 
 // CD8AC0
 s32 function_CD8AC0() {
-    exe::function_BF7CD1(0x109D018u, 28, 100, kFunction_STL_StringAt4_InitEmpty, kFunction_LegacySboString_Destroy);
+    exe::function_BF7CD1(game::exe::var::data::data_109D018, 28, 100, kFunction_STL_StringAt4_InitEmpty, kFunction_LegacySboString_Destroy);
     return exe::function_BF6FF5(kFunction_CE1080);
 }
 
 x32::Rep rows[] = {
-    {0xCD8A80, "lanec_shared", "function_CD8A80", GAME_STDCALL(function_CD8A80)},
-    {0xCD8AC0, "lanec_shared", "function_CD8AC0", GAME_STDCALL(function_CD8AC0)},
+    {EXE_ROW(fn::shared::function_CD8A80), "lanec_shared", "function_CD8A80", GAME_STDCALL(function_CD8A80)},
+    {EXE_ROW(fn::shared::function_CD8AC0), "lanec_shared", "function_CD8AC0", GAME_STDCALL(function_CD8AC0)},
 };
 const bool installed = install(rows);
 }  // namespace

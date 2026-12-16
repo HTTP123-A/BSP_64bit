@@ -16,7 +16,7 @@ void LeaderboardsScreen_FillRows(LeaderboardsScreen* self) {
         GuiWidget* const row = exe::GuiWidget_CloneSubtree(self->guiWidget_120, 0);
         String text{};
         const u32 name = self->first.get()[i].name.address;
-        setColumn(row, "name_Text", exe::NativeString_ConstructFromWideLowBytes(&text, name ? name : 0xE19474), 0);
+        setColumn(row, "name_Text", exe::NativeString_ConstructFromWideLowBytes(&text, name ? name : s32(game::exe::var::data::data_E19474)), 0);
         text.destroy();
         setColumn(row, "rank_Text", exe::NativeString_FromInt(&text, self->first.get()[i].rank), 1);
         text.destroy();
@@ -70,7 +70,7 @@ void LeaderboardsScreen_FillRows(LeaderboardsScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x561EB0, "auto_network", "LeaderboardsScreen_FillRows", GAME_MEMBER(LeaderboardsScreen_FillRows)},
+    {EXE_ROW(fn::other::BSP_LeaderboardsScreen_FillRows), "auto_network", "LeaderboardsScreen_FillRows", GAME_MEMBER(LeaderboardsScreen_FillRows)},
 };
 extern "C" const x32::Fn k3a_00561EB0 = GAME_MEMBER(LeaderboardsScreen_FillRows); extern "C" void k3_00561EB0(x32::Cpu& c) { k3a_00561EB0(c); }   // K3 direct target
 const bool installed = install(rows);

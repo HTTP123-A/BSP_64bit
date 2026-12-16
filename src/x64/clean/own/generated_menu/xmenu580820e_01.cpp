@@ -26,10 +26,10 @@ u8 MainMenuWidgetListener_Current0C(MainMenuScreen* self, s32 arg1) {
     u8* child_F0{};
     if (callVirtual<s32>(pointer<void>(arg1), 23) == 3) {
         auto* child_F02 = pointer<Object_12>(arg1)->field_F0.get();
-        if (!child_F02) child_F02 = pointer<u8>(0xE19508);
+        if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E19508);
         if (*child_F02 != 180) {
             child_F0 = pointer<Object_12>(arg1)->field_F0.get();
-            if (!child_F0) child_F0 = pointer<u8>(0xE19508);
+            if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E19508);
             if (*child_F0 != 182) return u8(addressOf(child_F0));
         }
         if (g_E08874.get() - 4 <= pointer<u8>(0x4)) at<float>(&self->mapPoints[2], 8) = 0.0f;
@@ -84,22 +84,22 @@ u8 MainMenuWidgetListener_Current18(MainMenuScreen* self, s32 arg1, s32 arg2) {
     u8* child_F0{};
     if (callVirtual<s32>(pointer<void>(arg1), 23) == 3) {
         auto* child_F02 = pointer<Object_12>(arg1)->field_F0.get();
-        if (!child_F02) child_F02 = pointer<u8>(0xE19508);
+        if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E19508);
         bool yes = *child_F02 == 167;
         auto* child_F03 = pointer<Object_12>(arg1)->field_F0.get();
-        if (!child_F03) child_F03 = pointer<u8>(0xE19508);
+        if (!child_F03) child_F03 = pointer<u8>(game::exe::var::data::data_E19508);
         if (*child_F03 == 165) yes = true;
         auto* child_F04 = pointer<Object_12>(arg1)->field_F0.get();
-        if (!child_F04) child_F04 = pointer<u8>(0xE19508);
+        if (!child_F04) child_F04 = pointer<u8>(game::exe::var::data::data_E19508);
         if (*child_F04 == 163) yes = true;
         auto* child_F05 = pointer<Object_12>(arg1)->field_F0.get();
-        if (!child_F05) child_F05 = pointer<u8>(0xE19508);
+        if (!child_F05) child_F05 = pointer<u8>(game::exe::var::data::data_E19508);
         if (*child_F05 == 162) yes = true;
         auto* child_F06 = pointer<Object_12>(arg1)->field_F0.get();
-        if (!child_F06) child_F06 = pointer<u8>(0xE19508);
+        if (!child_F06) child_F06 = pointer<u8>(game::exe::var::data::data_E19508);
         if (*child_F06 == 180) yes = true;
         child_F0 = pointer<Object_12>(arg1)->field_F0.get();
-        if (!child_F0) child_F0 = pointer<u8>(0xE19508);
+        if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E19508);
         if (*child_F0 != 182 && !yes) return u8(addressOf(child_F0));
         const float x = u8(arg2) == 0 ? 1.0f : 0.5f;
         return u8(callVirtual<s32>(pointer<void>(arg1), 19, {x}));
@@ -357,9 +357,9 @@ void MainMenu_BuildMultiplayerPage(MainMenu* self) {
     at<float>(&string2, 48) = floatOf(string.length);
     exe::GuiWidget_SetResolvedPosition(guiWidget_1B8, advance(&string2, 40));
     exe::GuiWidget_SetListenerFields(self->guiWidget_1B8, &self->field_40, 0);
-    advance(&string2, 32)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string2, 32)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string2, 24)->construct(pointer<char>(kText_globals_back));
-    advance(&string2, 16)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string2, 16)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string2, 8)->construct(pointer<char>(kText_globals_navigate));
     string2.construct(pointer<char>(kText_globals_select));
     auto* mainMenuCommandBar = g_E1930C.get();
@@ -384,11 +384,11 @@ void MainMenu_BuildMultiplayerPage(MainMenu* self) {
 bool MainMenu_CheckConnectionGate() {
     if (callVirtual<bool>(g_F8A2FC.get(), 5)) return true;
     String string3{};
-    exe::NativeString_Assign(&string3, 0xce3a0c);
+    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
     String string2{};
     exe::NativeString_Assign(&string2, kText_FE_multi_cablelost_live);
     String string{};
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
     exe::MenuPromptScreen_Raise(singleton, 2, &string2, 2, 0, 0, &string3, 0, 0, string.length, string.characters, 1);
     string2.destroy();
@@ -413,7 +413,7 @@ void MainMenuScreen_PlayTestSpeech(MainMenuScreen* self, Object_30* object) {
     if (local3 && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(local3, 4)}) == 0) callVirtual(local3, 0);
     String string{};
     if (!(g_E19510 & 1)) {
-        global<u32>(0xE19510) |= 1;
+        global<u32>(game::exe::var::data::data_E19510) |= 1;
         exe::NativeString_Assign(&string, kText_GUITestSpeech);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -485,18 +485,18 @@ void MainMenuWidgetListener_Current1C(MainMenuScreen* self) {
 void enter_5845D0(Cpu& c) { enterPrivate(c, 0, [&] { return MainMenuScreen_AdvanceBackgroundMovie(incoming<MainMenuScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x580820, "auto_menu", "MainMenu_PositionHighlight", GAME_MEMBER(MainMenu_PositionHighlight)},
-    {0x581970, "auto_menu", "MainMenuWidgetListener_Current0C", GAME_MEMBER(MainMenuWidgetListener_Current0C)},
-    {0x581B20, "auto_menu", "MainMenuWidgetListener_Current18", GAME_MEMBER(MainMenuWidgetListener_Current18)},
-    {0x581CE0, "auto_menu", "MainMenuScreen_LayoutMissionRow", GAME_MEMBER(MainMenuScreen_LayoutMissionRow)},
-    {0x5830A0, "auto_menu", "MainMenuScreen_ReleaseMissionPreview", GAME_MEMBER(MainMenuScreen_ReleaseMissionPreview)},
-    {0x583E50, "auto_menu", "MainMenu_ClearObjectiveRows", GAME_MEMBER(MainMenu_ClearObjectiveRows)},
-    {0x5845D0, "auto_menu", "MainMenuScreen_AdvanceBackgroundMovie", enter_5845D0},
-    {0x584A30, "auto_menu", "FrontEnd_IsIntroMovieActive", GAME_STDCALL(FrontEnd_IsIntroMovieActive)},
-    {0x5853C0, "auto_menu", "MainMenu_BuildMultiplayerPage", GAME_MEMBER(MainMenu_BuildMultiplayerPage)},
-    {0x585B40, "auto_menu", "MainMenu_CheckConnectionGate", GAME_STDCALL(MainMenu_CheckConnectionGate)},
-    {0x585C50, "auto_menu", "MainMenuScreen_PlayTestSpeech", GAME_MEMBER(MainMenuScreen_PlayTestSpeech)},
-    {0x588280, "auto_menu", "MainMenuWidgetListener_Current1C", GAME_MEMBER(MainMenuWidgetListener_Current1C)},
+    {EXE_ROW(fn::render::BSP_MainMenu_PositionHighlight), "auto_menu", "MainMenu_PositionHighlight", GAME_MEMBER(MainMenu_PositionHighlight)},
+    {EXE_ROW(fn::menu::MainMenuWidgetListener_Current0C), "auto_menu", "MainMenuWidgetListener_Current0C", GAME_MEMBER(MainMenuWidgetListener_Current0C)},
+    {EXE_ROW(fn::menu::MainMenuWidgetListener_Current18), "auto_menu", "MainMenuWidgetListener_Current18", GAME_MEMBER(MainMenuWidgetListener_Current18)},
+    {EXE_ROW(fn::menu::MainMenuScreen_LayoutMissionRow), "auto_menu", "MainMenuScreen_LayoutMissionRow", GAME_MEMBER(MainMenuScreen_LayoutMissionRow)},
+    {EXE_ROW(fn::script::BSP_MainMenuScreen_ReleaseMissionPreview), "auto_menu", "MainMenuScreen_ReleaseMissionPreview", GAME_MEMBER(MainMenuScreen_ReleaseMissionPreview)},
+    {EXE_ROW(fn::mainMenu::clearObjectiveRows), "auto_menu", "MainMenu_ClearObjectiveRows", GAME_MEMBER(MainMenu_ClearObjectiveRows)},
+    {s32(game::exe::fn::mainMenuScreen::advanceBackgroundMovie), "auto_menu", "MainMenuScreen_AdvanceBackgroundMovie", enter_5845D0},
+    {EXE_ROW(fn::other::BSP_FrontEnd_IsIntroMovieActive), "auto_menu", "FrontEnd_IsIntroMovieActive", GAME_STDCALL(FrontEnd_IsIntroMovieActive)},
+    {EXE_ROW(fn::hud::BSP_MainMenu_BuildMultiplayerPage), "auto_menu", "MainMenu_BuildMultiplayerPage", GAME_MEMBER(MainMenu_BuildMultiplayerPage)},
+    {EXE_ROW(fn::hud::BSP_MainMenu_CheckConnectionGate), "auto_menu", "MainMenu_CheckConnectionGate", GAME_STDCALL(MainMenu_CheckConnectionGate)},
+    {EXE_ROW(fn::mainMenuScreen::playTestSpeech), "auto_menu", "MainMenuScreen_PlayTestSpeech", GAME_MEMBER(MainMenuScreen_PlayTestSpeech)},
+    {EXE_ROW(fn::menu::MainMenuWidgetListener_Current1C), "auto_menu", "MainMenuWidgetListener_Current1C", GAME_MEMBER(MainMenuWidgetListener_Current1C)},
 };
 extern "C" const x32::Fn k3a_005830A0 = GAME_MEMBER(MainMenuScreen_ReleaseMissionPreview); extern "C" void k3_005830A0(x32::Cpu& c) { k3a_005830A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00584A30 = GAME_STDCALL(FrontEnd_IsIntroMovieActive); extern "C" void k3_00584A30(x32::Cpu& c) { k3a_00584A30(c); }   // K3 direct target

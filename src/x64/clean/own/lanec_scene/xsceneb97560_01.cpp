@@ -1,6 +1,7 @@
 // xsceneb97560_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneb97560_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneb97560 {
 namespace {
@@ -192,19 +193,21 @@ void Coastline_Destruct(Coastline* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB97560, "lanec_scene", "Vector14_Resize", GAME_MEMBER(Vector14_Resize)},
-    {0xB98B10, "lanec_scene", "GridIndexBuilder_Destruct", GAME_MEMBER(GridIndexBuilder_Destruct)},
-    {0xB99C80, "lanec_scene", "ProjectedGrid_IntersectClipRayWithWaterPlane", GAME_STDCALL(ProjectedGrid_IntersectClipRayWithWaterPlane)},
-    {0xB9A2F0, "lanec_scene", "OceanWaveFieldBase_NoOp", GAME_STDCALL(OceanWaveFieldBase_NoOp)},
-    {0xB9FFF0, "lanec_scene", "OceanCoverageRegionVector_PushBack", GAME_MEMBER(OceanCoverageRegionVector_PushBack)},
-    {0xBA2460, "lanec_scene", "OceanWaveFieldBase_SetQualityNoOp", GAME_STDCALL(OceanWaveFieldBase_SetQualityNoOp)},
-    {0xBA2480, "lanec_scene", "OceanWaveFieldBase_NoOp4", GAME_STDCALL(OceanWaveFieldBase_NoOp4)},
-    {0xBA2490, "lanec_scene", "OceanWaveFieldBase_NoOp8", GAME_STDCALL(OceanWaveFieldBase_NoOp8)},
-    {0xBA7170, "lanec_scene", "TaggedLeaf_ReadDword0008", GAME_MEMBER(TaggedLeaf_ReadDword0008)},
-    {0xBA9C80, "lanec_scene", "NativeTracerPool_FreePointerTable", GAME_MEMBER(NativeTracerPool_FreePointerTable)},
-    {0xBAE210, "lanec_scene", "WaterSprayObject_Destruct", GAME_MEMBER(WaterSprayObject_Destruct)},
-    {0xBB03D0, "lanec_scene", "Coastline_Destruct", GAME_MEMBER(Coastline_Destruct)},
+    {EXE_ROW(fn::other::BSP_Vector14_Resize), "lanec_scene", "Vector14_Resize", GAME_MEMBER(Vector14_Resize)},
+    {EXE_ROW(fn::scene::GridIndexBuilder_Destruct), "lanec_scene", "GridIndexBuilder_Destruct", GAME_MEMBER(GridIndexBuilder_Destruct)},
+    {EXE_ROW(fn::ocean::rayToSea), "lanec_scene", "ProjectedGrid_IntersectClipRayWithWaterPlane", GAME_STDCALL(ProjectedGrid_IntersectClipRayWithWaterPlane)},
+    {EXE_ROW(fn::scene::OceanWaveFieldBase_NoOp), "lanec_scene", "OceanWaveFieldBase_NoOp", GAME_STDCALL(OceanWaveFieldBase_NoOp)},
+    {EXE_ROW(fn::scene::OceanCoverageRegionVector_PushBack), "lanec_scene", "OceanCoverageRegionVector_PushBack", GAME_MEMBER(OceanCoverageRegionVector_PushBack)},
+    {EXE_ROW(fn::scene::OceanWaveFieldBase_SetQualityNoOp), "lanec_scene", "OceanWaveFieldBase_SetQualityNoOp", GAME_STDCALL(OceanWaveFieldBase_SetQualityNoOp)},
+    {EXE_ROW(fn::scene::OceanWaveFieldBase_NoOp4), "lanec_scene", "OceanWaveFieldBase_NoOp4", GAME_STDCALL(OceanWaveFieldBase_NoOp4)},
+    {EXE_ROW(fn::scene::OceanWaveFieldBase_NoOp8), "lanec_scene", "OceanWaveFieldBase_NoOp8", GAME_STDCALL(OceanWaveFieldBase_NoOp8)},
+    {EXE_ROW(fn::other::BSP_TaggedLeaf_ReadDword0008_00ba7170), "lanec_scene", "TaggedLeaf_ReadDword0008", GAME_MEMBER(TaggedLeaf_ReadDword0008)},
+    {EXE_ROW(fn::scene::NativeTracerPool_FreePointerTable), "lanec_scene", "NativeTracerPool_FreePointerTable", GAME_MEMBER(NativeTracerPool_FreePointerTable)},
+    {EXE_ROW(fn::scene::WaterSprayObject_Destruct), "lanec_scene", "WaterSprayObject_Destruct", GAME_MEMBER(WaterSprayObject_Destruct)},
+    {EXE_ROW(fn::scene::Coastline_Destruct), "lanec_scene", "Coastline_Destruct", GAME_MEMBER(Coastline_Destruct)},
 };
+extern "C" const x32::Fn k3a_00B97560 = GAME_MEMBER(Vector14_Resize); extern "C" void k3_00B97560(x32::Cpu& c) { k3a_00B97560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA7170 = GAME_MEMBER(TaggedLeaf_ReadDword0008); extern "C" void k3_00BA7170(x32::Cpu& c) { k3a_00BA7170(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

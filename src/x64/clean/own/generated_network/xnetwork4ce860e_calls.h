@@ -5,45 +5,45 @@
 #include "xnetwork4ce860e_types.h"
 
 namespace game::xnetwork4ce860e {
-constexpr u32 kFunction_PromptResult_LeaveSession = 0x4D7B10;
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_FE_multi_cablelost_live = 0xCE7990;   // "FE.multi_cablelost_live"
-constexpr u32 kText_FE_multi_conlost = 0xCE7968;   // "FE.multi_conlost"
-constexpr u32 kText_ingame_multi_kicked = 0xCE797C;   // "ingame.multi_kicked"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
-inline Ref<Object_26>& g_E19698 = global<Ref<Object_26>>(0xE19698);
-inline Ref<MultiMenu>& g_E198B4 = global<Ref<MultiMenu>>(0xE198B4);
-inline s32& g_E198C4 = global<s32>(0xE198C4);
-inline s32& g_F1B038 = global<s32>(0xF1B038);
-inline Ref<Object_28>& g_F8A2FC = global<Ref<Object_28>>(0xF8A2FC);
+constexpr u32 kFunction_PromptResult_LeaveSession = game::exe::fn::network::BSP_PromptResult_LeaveSession_004d7b10;
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_FE_multi_cablelost_live = game::exe::var::text::FE_multi_cablelost_live;   // "FE.multi_cablelost_live"
+constexpr u32 kText_FE_multi_conlost = game::exe::var::text::FE_multi_conlost;   // "FE.multi_conlost"
+constexpr u32 kText_ingame_multi_kicked = game::exe::var::text::ingame_multi_kicked;   // "ingame.multi_kicked"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Object_26>& g_E19698 = global<Ref<Object_26>>(game::exe::var::menu::pleaseWait);
+inline Ref<MultiMenu>& g_E198B4 = global<Ref<MultiMenu>>(game::exe::var::menus::network);
+inline s32& g_E198C4 = global<s32>(game::exe::var::view);
+inline s32& g_F1B038 = global<s32>(game::exe::var::data::data_F1B038);
+inline Ref<Object_28>& g_F8A2FC = global<Ref<Object_28>>(game::exe::var::networkSession);
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(0x425D10, self); }
-inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, 0x428C70, self, {a1, a2}); }
-inline s32 BitCursor_ReadSignedDword(Word self, Word a1, Word a2) { return call<s32>(0x428D30, self, {a1, a2}); }
-inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, 0x428D70, self, {a1}); }
-inline s32 BitCursor_ReadQword(Word self, Word a1) { return callVia<s32>(k3_00428E90, 0x428E90, self, {a1}); }
-inline s32 function_4B8B00(Word self) { return callVia<s32>(k3_004B8B00, 0x4B8B00, self); }
-inline s32 TMPL_RefPtrRange_Copy(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004C3430, 0x4C3430, 0, {a1, a2, a3}); }
-inline s32 WideString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C53E0, 0x4C53E0, self, {a1, a2}); }
-inline Object_22* function_4C6090(Word a1, Word a2, Word a3) { return callVia<Object_22*>(k3_004C6090, 0x4C6090, 0, {a1, a2, a3}); }
-inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CC760, 0x4CC760, self, edx_, {a1, a2}); }
-inline s32 Game_SetCinematicMode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CD0F0, 0x4CD0F0, self, {a1, a2, a3}); }
-inline s32 function_4CF790() { return callVia<s32>(k3_004CF790, 0x4CF790, 0); }
-inline s32 function_4CF800(Word self, Word a1) { return call<s32>(0x4CF800, self, {a1}); }
-inline s32 function_4D0B80(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004D0B80, 0x4D0B80, self, edx_, {a1, a2}); }
-inline s32 function_4D0BC0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_004D0BC0, 0x4D0BC0, self, edx_, {a1, a2, a3, a4}); }
-inline s32 Game_EndScene(Word self, Word a1) { return call<s32>(0x4D7970, self, {a1}); }
-inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, 0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
-inline s32 MultiMenu_PopRequestInterface(Word self) { return call<s32>(0x6881F0, self); }
-inline s32 MultiMenu_LeaveToMainInterface(Word self) { return callVia<s32>(k3_00688C70, 0x688C70, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(game::exe::fn::mission::promptScreen, self); }
+inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, self, {a1, a2}); }
+inline s32 BitCursor_ReadSignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D30, game::exe::fn::reader::word, self, {a1, a2}); }
+inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, game::exe::fn::other::BSP_BitCursor_ReadBoolean, self, {a1}); }
+inline s32 BitCursor_ReadQword(Word self, Word a1) { return callVia<s32>(k3_00428E90, game::exe::fn::other::BSP_BitCursor_ReadQword, self, {a1}); }
+inline s32 function_4B8B00(Word self) { return callVia<s32>(k3_004B8B00, game::exe::fn::network::fn_4B8B00, self); }
+inline s32 TMPL_RefPtrRange_Copy(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004C3430, game::exe::fn::other::TMPL_RefPtrRange_Copy, 0, {a1, a2, a3}); }
+inline s32 WideString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C53E0, game::exe::fn::menu::resizeWide, self, {a1, a2}); }
+inline Object_22* function_4C6090(Word a1, Word a2, Word a3) { return callVia<Object_22*>(k3_004C6090, game::exe::fn::network::fn_4C6090, 0, {a1, a2, a3}); }
+inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CC760, game::exe::fn::other::BSP_ReferencePointerRange_Release, self, edx_, {a1, a2}); }
+inline s32 Game_SetCinematicMode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CD0F0, game::exe::fn::session::setCinematic, self, {a1, a2, a3}); }
+inline s32 function_4CF790() { return callVia<s32>(k3_004CF790, game::exe::fn::network::fn_4CF790, 0); }
+inline s32 function_4CF800(Word self, Word a1) { return callVia<s32>(k3_004CF800, game::exe::fn::other::fn_4CF800, self, {a1}); }
+inline s32 function_4D0B80(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004D0B80, game::exe::fn::network::fn_4D0B80, self, edx_, {a1, a2}); }
+inline s32 function_4D0BC0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_004D0BC0, game::exe::fn::network::fn_4D0BC0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 Game_EndScene(Word self, Word a1) { return call<s32>(game::exe::fn::units::endScene, self, {a1}); }
+inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, game::exe::fn::menuPromptScreen::raise, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
+inline s32 MultiMenu_PopRequestInterface(Word self) { return call<s32>(game::exe::fn::menu::popNetworkScreen, self); }
+inline s32 MultiMenu_LeaveToMainInterface(Word self) { return callVia<s32>(k3_00688C70, game::exe::fn::hud::BSP_MultiMenu_LeaveToMainInterface, self); }
 }
 }

@@ -20,7 +20,7 @@ ShipyardStockRecord* ShipyardStockRecord_Construct(ShipyardStockRecord* self, s3
     characterString.field_14 = 0;
     characterString.field_4 = 0;
     exe::CharacterString_AssignCounted(&characterString, arg3, s32(std::strlen(as<char>(pointer<void>(arg3)))));
-    exe::String_SplitQuoted(string, &characterString, 0xce4bfc);
+    exe::String_SplitQuoted(string, &characterString, s32(game::exe::var::rdata::rdata_CE4BFC));
     if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));
     self->field_1C = 0;
     return self;
@@ -37,8 +37,8 @@ void ShipyardStockRecord_ConstructAt(ShipyardStockRecord* self, Object_4* object
 }
 
 x32::Rep rows[] = {
-    {0x8485F0, "auto_ships", "ShipyardStockRecord_Construct", GAME_MEMBER(ShipyardStockRecord_Construct)},
-    {0x848D00, "auto_ships", "ShipyardStockRecord_ConstructAt", GAME_REGISTERS(ShipyardStockRecord_ConstructAt)},
+    {EXE_ROW(fn::ships::BSP_ShipyardStockRecord_Construct), "auto_ships", "ShipyardStockRecord_Construct", GAME_MEMBER(ShipyardStockRecord_Construct)},
+    {EXE_ROW(fn::ships::ShipyardStockRecord_ConstructAt), "auto_ships", "ShipyardStockRecord_ConstructAt", GAME_REGISTERS(ShipyardStockRecord_ConstructAt)},
 };
 extern "C" const x32::Fn k3a_008485F0 = GAME_MEMBER(ShipyardStockRecord_Construct); extern "C" void k3_008485F0(x32::Cpu& c) { k3a_008485F0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -76,7 +76,7 @@ void BotStateLandFinal_Tick(BotApproachLand* self, float elapsed) {
 }
 
 x32::Rep rows[] = {
-    {0x9B1ED0, "auto_ai", "BotStateLandFinal_Tick", GAME_MEMBER(BotStateLandFinal_Tick)},
+    {EXE_ROW(fn::ai::BotStateLandFinal_Tick), "auto_ai", "BotStateLandFinal_Tick", GAME_MEMBER(BotStateLandFinal_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

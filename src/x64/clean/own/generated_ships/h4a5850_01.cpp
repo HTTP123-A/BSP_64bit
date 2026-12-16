@@ -34,7 +34,7 @@ BuoyField* BuoyField_Construct(BuoyField* self, s32 arg1, const Box* box, const 
 }
 
 x32::Rep rows[] = {
-    {0x4A5850, "auto_ships", "BuoyField_Construct", GAME_MEMBER(BuoyField_Construct)},
+    {EXE_ROW(fn::ships::BuoyField_Construct), "auto_ships", "BuoyField_Construct", GAME_MEMBER(BuoyField_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

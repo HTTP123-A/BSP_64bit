@@ -101,7 +101,7 @@ s32 function_420B60(Object_10* self, u32, u32 arg2, u32 arg3, Object_11* object)
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 3) : 0u;
     if (arg3 == 0u) return value_4;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
-    if (u32(0x1fffffff - value2) < arg3) exe::function_41FD60();
+    if (u32(s32(maxItems(8)) - value2) < arg3) exe::function_41FD60();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -121,7 +121,7 @@ s32 function_420B60(Object_10* self, u32, u32 arg2, u32 arg3, Object_11* object)
         return exe::STL_Pod8Range_Fill(arg2, self->field_8 - value6, &local);
     }
     const s32 value7 = value >> 1;
-    u32 value8 = u32(0x1fffffff - value7) >= value ? u32(s32(value) + value7) : 0u;
+    u32 value8 = u32(s32(maxItems(8)) - value7) >= value ? u32(s32(value) + value7) : 0u;
     const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
     if (value8 < u32(value9 + s32(arg3))) {
         const s32 value10 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
@@ -151,18 +151,18 @@ Object_13* function_4214E0(Object_13* self) {
 }
 
 x32::Rep rows[] = {
-    {0x415450, "auto_mixed", "function_415450", GAME_MEMBER(function_415450)},
-    {0x415510, "auto_mixed", "Math_MinFloatByRef", GAME_REGISTERS(Math_MinFloatByRef)},
-    {0x415550, "auto_mixed", "Math_MaxFloatByRef", GAME_REGISTERS(Math_MaxFloatByRef)},
-    {0x415680, "auto_mixed", "RefCountedHandle_InitializeSlot", GAME_MEMBER(RefCountedHandle_InitializeSlot)},
-    {0x415690, "auto_mixed", "Math_ClampInPlace", GAME_REGISTERS(Math_ClampInPlace)},
-    {0x415870, "auto_mixed", "function_415870", GAME_MEMBER(function_415870)},
-    {0x418280, "auto_mixed", "GameSettings_DestructSingletonBase", GAME_MEMBER(GameSettings_DestructSingletonBase)},
-    {0x41CC80, "auto_mixed", "CriticalSection_DestroyOwned", GAME_MEMBER(CriticalSection_DestroyOwned)},
-    {0x41E780, "auto_mixed", "NativeStringAt4_DestroyStorage", GAME_MEMBER(NativeStringAt4_DestroyStorage)},
-    {0x420660, "auto_mixed", "CountedPtrArrayAt30_Destroy", GAME_MEMBER(CountedPtrArrayAt30_Destroy)},
-    {0x420B60, "auto_mixed", "function_420B60", GAME_MEMBER(function_420B60)},
-    {0x4214E0, "auto_mixed", "function_4214E0", GAME_MEMBER(function_4214E0)},
+    {EXE_ROW(fn::shared::fn_415450), "auto_mixed", "function_415450", GAME_MEMBER(function_415450)},
+    {EXE_ROW(fn::other::BSP_Math_MinFloatByRef), "auto_mixed", "Math_MinFloatByRef", GAME_REGISTERS(Math_MinFloatByRef)},
+    {EXE_ROW(fn::other::BSP_Math_MaxFloatByRef), "auto_mixed", "Math_MaxFloatByRef", GAME_REGISTERS(Math_MaxFloatByRef)},
+    {EXE_ROW(fn::app::BSP_RefCountedHandle_InitializeSlot), "auto_mixed", "RefCountedHandle_InitializeSlot", GAME_MEMBER(RefCountedHandle_InitializeSlot)},
+    {EXE_ROW(fn::other::BSP_Math_ClampInPlace), "auto_mixed", "Math_ClampInPlace", GAME_REGISTERS(Math_ClampInPlace)},
+    {EXE_ROW(fn::script::pathPointCountCall), "auto_mixed", "function_415870", GAME_MEMBER(function_415870)},
+    {EXE_ROW(fn::mixed::GameSettings_DestructSingletonBase), "auto_mixed", "GameSettings_DestructSingletonBase", GAME_MEMBER(GameSettings_DestructSingletonBase)},
+    {EXE_ROW(fn::effects::endLock), "auto_mixed", "CriticalSection_DestroyOwned", GAME_MEMBER(CriticalSection_DestroyOwned)},
+    {EXE_ROW(fn::mixed::NativeStringAt4_DestroyStorage), "auto_mixed", "NativeStringAt4_DestroyStorage", GAME_MEMBER(NativeStringAt4_DestroyStorage)},
+    {EXE_ROW(fn::mixed::CountedPtrArrayAt30_Destroy), "auto_mixed", "CountedPtrArrayAt30_Destroy", GAME_MEMBER(CountedPtrArrayAt30_Destroy)},
+    {EXE_ROW(fn::shared::fn_420B60), "auto_mixed", "function_420B60", GAME_MEMBER(function_420B60)},
+    {EXE_ROW(fn::shared::fn_4214E0), "auto_mixed", "function_4214E0", GAME_MEMBER(function_4214E0)},
 };
 extern "C" const x32::Fn k3a_0041CC80 = GAME_MEMBER(CriticalSection_DestroyOwned); extern "C" void k3_0041CC80(x32::Cpu& c) { k3a_0041CC80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00420B60 = GAME_MEMBER(function_420B60); extern "C" void k3_00420B60(x32::Cpu& c) { k3a_00420B60(c); }   // K3 direct target

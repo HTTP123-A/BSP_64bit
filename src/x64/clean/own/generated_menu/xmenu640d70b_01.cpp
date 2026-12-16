@@ -18,7 +18,7 @@ void enter_640D70(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC7A37Bu);
+    push(c, game::exe::fn::eh::BSP_InGameHudMarkers_UpdateTargetSectionCallout);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -36,22 +36,22 @@ void enter_640D70(Cpu& c) {
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x5C);
     push(c, 6);
-    enter(c, esp, edx, 0x640DB2u);
+    enter(c, esp, edx, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x42);
     if (u8(eax) == 0) goto at6418EE;
     ecx = memory<u32>(esi + 0x20);
-    enter(c, esp, 0x80E490u, 0x640DC2u);  // UnitInstance_GetPartsObject
+    enter(c, esp, game::exe::fn::unitInstance::getPartsObject, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x52);  // UnitInstance_GetPartsObject
     if (memory<u8>(eax + 0x14) == 1) goto at6418EE;
     ebx = memory<u32>(esi + 0x20);
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     esi = memory<u32>(eax + 0x19FC);
     { const u8 result = u8(memory<u8>(esi + 0x5C) & 2); zero = result == 0; }
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x28) = ebx;
     memory<u32>(esp + 0x30) = x0.u[0];
     memory<u32>(esp + 0x14) = edi;
     if (!zero) goto at640DFD;
     ecx = esi;
-    enter(c, esp, 0xB6DB70u, 0x640DFDu);  // Transform_RefreshWorldMatrix
+    enter(c, esp, game::exe::fn::node::refreshWorld, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x8D);  // Transform_RefreshWorldMatrix
 at640DFD:
     { const u32 bits = memory<u32>(esi + 0x120); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x78) = x0.u[0];
@@ -63,51 +63,51 @@ at640DFD:
     memory<u32>(esp + 0x58) = edi;
     memory<u32>(esp + 0x5C) = edi;
     memory<u32>(esp + 0x19C) = edi;
-    enter(c, esp, 0x4B4B00u, 0x640E42u);  // Game_GetControlledVehicle
+    enter(c, esp, game::exe::fn::hud::playerUnit, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xD2);  // Game_GetControlledVehicle
     if (eax == 0) goto at6418E5;
     if (ebx == edi) goto at6418E5;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = memory<u32>(ecx + 0x18EC);
     eax = memory<u32>(ebx + 0x54);
     ecx = memory<u32>(ecx + edx * 4 + 0x18CC);
     if (eax == memory<u32>(ecx + 0x28)) goto at6418E5;
     push(c, 5);
     ecx = ebx;
-    enter(c, esp, 0x427EB0u, 0x640E7Au);  // EntityPose_GetWorldPositionRefreshed
+    enter(c, esp, game::exe::fn::entity::worldPosition, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x10A);  // EntityPose_GetWorldPositionRefreshed
     esi = eax;
-    enter(c, esp, 0x4B4B00u, 0x640E81u);  // Game_GetControlledVehicle
+    enter(c, esp, game::exe::fn::hud::playerUnit, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x111);  // Game_GetControlledVehicle
     edx = esi;
     ecx = eax;
-    enter(c, esp, 0x804620u, 0x640E8Au);  // Unit_SensorsDetectPoint
+    enter(c, esp, game::exe::fn::other::BSP_Unit_SensorsDetectPoint, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x11A);  // Unit_SensorsDetectPoint
     if (u8(eax) == 0) goto at6418E5;
     ecx = ebx;
-    enter(c, esp, 0x476B90u, 0x640E99u);  // Entity_GetVisualClassField160
+    enter(c, esp, game::exe::fn::entity::getVisualClassField160, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x129);  // Entity_GetVisualClassField160
     ecx = esp + 0x140;
     eax += 0x3Cu;
     push(c, ecx);
     ecx = eax;
-    enter(c, esp, 0x63AC70u, 0x640EABu);
+    enter(c, esp, game::exe::fn::menu::fn_63AC70, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x13B);
     ebp = memory<u32>(eax);
     edx = memory<u32>(eax + 4);
     memory<u32>(esp + 0x60) = ebp;
     memory<u32>(esp + 0x64) = edx;
 at640EB8:
     ecx = ebx;
-    enter(c, esp, 0x476B90u, 0x640EBFu);  // Entity_GetVisualClassField160
+    enter(c, esp, game::exe::fn::entity::getVisualClassField160, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x14F);  // Entity_GetVisualClassField160
     esi = eax;
     edi = memory<u32>(esi + 0x44);
     esi += 0x3Cu;
     if (memory<u32>(esi + 4) <= edi) goto at640ED1;
-    enter(c, esp, 0xBF6713u, 0x640ED1u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x161);  // LIBCRT_unmatched_00bf6713
 at640ED1:
     if (ebp == 0) goto at640ED9;
     if (ebp == esi) goto at640EDE;
 at640ED9:
-    enter(c, esp, 0xBF6713u, 0x640EDEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x16E);  // LIBCRT_unmatched_00bf6713
 at640EDE:
     if (memory<u32>(esp + 0x64) == edi) goto at641357;
     ecx = esp + 0x60;
-    enter(c, esp, 0x63ACE0u, 0x640EF1u);
+    enter(c, esp, game::exe::fn::menu::fn_63ACE0, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x181);
     eax = memory<u32>(eax);
     if (eax == 0) goto at641336;
     esi = eax + 8;
@@ -129,7 +129,7 @@ at640F07:
     if (edi >= eax) goto at641336;
     push(c, edi);
     ecx = esi;
-    enter(c, esp, 0x637660u, 0x640F3Cu);
+    enter(c, esp, game::exe::fn::menu::fn_637660, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x1CC);
     edi = eax;
     eax = memory<u32>(edi + 4);
     { const u32 left = eax, right = 8, result = u32(left - right); zero = result == 0; }
@@ -141,7 +141,7 @@ at640F58:
     eax = esp + 0x4C;
     push(c, eax);
     ecx = esp + 0x54;
-    enter(c, esp, 0x6403F0u, 0x640F66u);
+    enter(c, esp, game::exe::fn::other::fn_6403F0, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x1F6);
     eax = memory<u32>(edi + 0x20);
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(eax + 4); x1 = {}; x1.u[0] = bits; }
@@ -155,10 +155,10 @@ at640F58:
     memory<u32>(esp + 0x9C) = x0.u[0];
     memory<u32>(esp + 0xA8) = x0.u[0];
     memory<u32>(esp + 0xB4) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x18) = x0.u[0];
     memory<u32>(esp + 0x1C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A244u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A244); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x44) = x1.u[0];
     memory<u32>(esp + 0x48) = x2.u[0];
     memory<u32>(esp + 0x34) = x3.u[0];
@@ -193,16 +193,16 @@ at640F58:
 at6410C0:
     ecx = memory<u32>(esp + 0x28);
     if (memory<u8>(ecx + 0xC8) != 0) goto at6410D2;
-    enter(c, esp, 0x414DB0u, 0x6410D2u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x362);  // EntityPose_RefreshWorld
 at6410D2:
     push(c, ebx);
     ecx = esp + 0x188;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, 0x4142E0u, 0x6410E2u);  // Vector3f_TransformAffinePoint
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x372);  // Vector3f_TransformAffinePoint
     edx = esp + 0x68;
     ecx = eax;
-    enter(c, esp, 0x638E50u, 0x6410EDu);  // HudMarker_ProjectAndClip
+    enter(c, esp, game::exe::fn::hud::project, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x37D);  // HudMarker_ProjectAndClip
     fpu.push(memory<float>(esp + 0x68));
     fpu.push(memory<float>(esp + 0x24));
     { const u32 bits = memory<u32>(esp + 0x68); x1 = {}; x1.u[0] = bits; }
@@ -234,7 +234,7 @@ at641141:
     esi += 0xCu;
     ebp -= 1;
     if (ebp != 0) goto at6410C0;
-    { const u32 bits = memory<u32>(0xCE3800u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(esp + 0x20); x1 = {}; x1.u[0] = bits; }
     if (!(x1.f[0] > x0.f[0])) goto at64131B;
     { const u32 bits = memory<u32>(esp + 0x24); x1 = {}; x1.u[0] = bits; }
@@ -258,7 +258,7 @@ at641141:
     fpu.push(memory<float>(esp + 0x4C));
     memory<float>(esp + 0x130) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x128));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x110) = float(fpu.pop());
@@ -278,7 +278,7 @@ at641141:
     memory<float>(esp + 0x154) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x30));
     memory<double>(esp + 0x140) = fpu.pop();
-    enter(c, esp, 0x419440u, 0x641260u);  // Vector3f_Length
+    enter(c, esp, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x4F0);  // Vector3f_Length
     fpu.push(memory<double>(esp + 0x140));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -291,7 +291,7 @@ at641141:
     fpu.push(memory<float>(esp + 0x4C));
     memory<float>(esp + 0x124) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x11C));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x134) = float(fpu.pop());
@@ -309,7 +309,7 @@ at641141:
     fpu.push(memory<float>(esp + 0x80));
     fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x13C));
     memory<float>(esp + 0x10C) = float(fpu.pop());
-    enter(c, esp, 0x419440u, 0x641313u);  // Vector3f_Length
+    enter(c, esp, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x5A3);  // Vector3f_Length
     memory<float>(esp + 0x30) = float(fpu.pop());
     memory<u32>(esp + 0x14) = edi;
 at64131B:
@@ -322,18 +322,18 @@ at641326:
     goto at640F07;
 at641336:
     if (ebp != 0) goto at64133F;
-    enter(c, esp, 0xBF6713u, 0x64133Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x5CF);  // LIBCRT_unmatched_00bf6713
 at64133F:
     edx = memory<u32>(esp + 0x64);
     if (edx < memory<u32>(ebp + 8)) goto at64134D;
-    enter(c, esp, 0xBF6713u, 0x64134Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x5DD);  // LIBCRT_unmatched_00bf6713
 at64134D:
     memory<u32>(esp + 0x64) += 8;
     goto at640EB8;
 at641357:
     ecx = memory<u32>(esp + 0x14);
     { const u32 result = u32(ecx); zero = result == 0; }
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x30) = x0.u[0];
     if (!zero) goto at6415F6;
     edi = 0;
@@ -346,7 +346,7 @@ at641373:
     if (edi >= eax) goto at6415E7;
     push(c, edi);
     ecx = esp + 0x54;
-    enter(c, esp, 0x637850u, 0x64139Au);
+    enter(c, esp, game::exe::fn::menu::fn_637850, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x62A);
     ecx = memory<u32>(eax);
     eax = memory<u32>(ecx + 0x20);
     { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
@@ -360,7 +360,7 @@ at641373:
     fpu.push(memory<float>(esp + 0x34));
     memory<u32>(esp + 0x40) = x0.u[0];
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x40));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     memory<u32>(esp + 0x38) = x4.u[0];
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     memory<u32>(esp + 0x44) = x1.u[0];
@@ -407,20 +407,20 @@ at641373:
 at641510:
     ecx = memory<u32>(esp + 0x28);
     if (memory<u8>(ecx + 0xC8) != 0) goto at641522;
-    enter(c, esp, 0x414DB0u, 0x641522u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x7B2);  // EntityPose_RefreshWorld
 at641522:
     push(c, ebx);
     eax = esp + 0x188;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x4142E0u, 0x641532u);  // Vector3f_TransformAffinePoint
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x7C2);  // Vector3f_TransformAffinePoint
     edx = esp + 0x158;
     ecx = eax;
-    enter(c, esp, 0x638E50u, 0x641540u);  // HudMarker_ProjectAndClip
+    enter(c, esp, game::exe::fn::hud::project, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x7D0);  // HudMarker_ProjectAndClip
     if (u8(eax) == 0) goto at6415CF;
     fpu.push(memory<float>(esp + 0x158));
     x0 = {};
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     ecx = esp + 0x104;
     { const double copy = fpu[0]; fpu.push(copy); }
     memory<u32>(esp + 0x160) = x0.u[0];
@@ -432,10 +432,10 @@ at641522:
     fpu.push(0.0);
     fpu[0] = fpu.sub(fpu[0], fpu[0]);
     memory<float>(esp + 0x10C) = float(fpu.pop());
-    enter(c, esp, 0x419440u, 0x641593u);  // Vector3f_Length
+    enter(c, esp, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x823);  // Vector3f_Length
     memory<float>(esp + 0x2C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x2C));
-    fpu.push(memory<float>(0xCE3910u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3910));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (carry || zero) goto at6415CD;
     fpu.push(memory<float>(esp + 0x30));
@@ -446,7 +446,7 @@ at641522:
     push(c, edi);
     ecx = esp + 0x54;
     memory<u32>(esp + 0x34) = x0.u[0];
-    enter(c, esp, 0x637850u, 0x6415C5u);
+    enter(c, esp, game::exe::fn::menu::fn_637850, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x855);
     ecx = memory<u32>(eax);
     memory<u32>(esp + 0x14) = ecx;
     goto at6415CF;
@@ -465,21 +465,21 @@ at6415E7:
 at6415F6:
     eax = memory<u32>(ecx + 4);
     if (eax != 8) goto at641608;
-    memory<u32>(esp + 0x14) = 0xCECE48u;  // "ingame.sections_magazine"
+    memory<u32>(esp + 0x14) = game::exe::var::text::ingame_sections_magazine;  // "ingame.sections_magazine"
     goto at641628;
 at641608:
     if (eax != 5) goto at641617;
-    memory<u32>(esp + 0x14) = 0xCECE24u;  // "ingame.sections_engine"
+    memory<u32>(esp + 0x14) = game::exe::var::text::ingame_sections_engine;  // "ingame.sections_engine"
     goto at641628;
 at641617:
     if (eax != 6) goto at6418E5;
-    memory<u32>(esp + 0x14) = 0xCECE0Cu;  // "ingame.sections_fuel"
+    memory<u32>(esp + 0x14) = game::exe::var::text::ingame_sections_fuel;  // "ingame.sections_fuel"
 at641628:
     edx = esp + 0x34;
     push(c, edx);
     eax = esp + 0x44;
     push(c, eax);
-    enter(c, esp, 0x638B20u, 0x641637u);  // HudMarker_GetEndpoints_00638B20
+    enter(c, esp, game::exe::fn::hud::BSP_HudMarker_GetEndpoints_00638B20, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0x8C7);  // HudMarker_GetEndpoints_00638B20
     { const u32 bits = memory<u32>(esp + 0x40); x0 = {}; x0.u[0] = bits; }
     { const u32 bits = memory<u32>(esp + 0x44); x1 = {}; x1.u[0] = bits; }
     { const u32 bits = memory<u32>(esp + 0x48); x2 = {}; x2.u[0] = bits; }
@@ -494,10 +494,10 @@ at641628:
     memory<u32>(esp + 0xCC) = x0.u[0];
     memory<u32>(esp + 0xD8) = x0.u[0];
     memory<u32>(esp + 0xE4) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x18) = x0.u[0];
     memory<u32>(esp + 0x1C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A244u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A244); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x94) = x1.u[0];
     memory<u32>(esp + 0x98) = x2.u[0];
     memory<u32>(esp + 0xA0) = x1.u[0];
@@ -523,16 +523,16 @@ at641628:
 at641770:
     if (memory<u8>(ebx + 0xC8) != 0) goto at641780;
     ecx = ebx;
-    enter(c, esp, 0x414DB0u, 0x641780u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xA10);  // EntityPose_RefreshWorld
 at641780:
     push(c, ebp);
     ecx = esp + 0x188;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, 0x4142E0u, 0x641790u);  // Vector3f_TransformAffinePoint
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xA20);  // Vector3f_TransformAffinePoint
     edx = esp + 0x68;
     ecx = eax;
-    enter(c, esp, 0x638E50u, 0x64179Bu);  // HudMarker_ProjectAndClip
+    enter(c, esp, game::exe::fn::hud::project, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xA2B);  // HudMarker_ProjectAndClip
     fpu.push(memory<float>(esp + 0x68));
     fpu.push(memory<float>(esp + 0x20));
     { const u32 bits = memory<u32>(esp + 0x68); x1 = {}; x1.u[0] = bits; }
@@ -578,7 +578,7 @@ at6417EF:
     memory<u32>(esp + 0x17C) = x1.u[0];
     memory<u32>(esp + 0x180) = x2.u[0];
     memory<u32>(esp + 0x184) = x0.u[0];
-    enter(c, esp, 0x6407A0u, 0x641865u);  // InGameHudMarkers_AcquireMarkerWidgets
+    enter(c, esp, game::exe::fn::hud::BSP_InGameHudMarkers_AcquireMarkerWidgets, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xAF5);  // InGameHudMarkers_AcquireMarkerWidgets
     fpu.push(0.0);
     edx = memory<u32>(esp + 0x50);
     ecx = memory<u32>(esp + 0x54);
@@ -596,8 +596,8 @@ at6417EF:
     memory<float>(esp + 8) = float(fpu.pop());
     ecx = esp;
     memory<u32>(esp + 0x94) = esp;
-    push(c, 0xCE3A0Cu);
-    enter(c, esp, 0x41E870u, 0x6418A4u);  // NativeString_Assign
+    push(c, game::exe::var::strings::empty);
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xB34);  // NativeString_Assign
     edx = memory<u32>(esp + 0x34);
     push(c, edi);
     push(c, edx);
@@ -607,12 +607,12 @@ at6417EF:
     eax = esp + 0x198;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x63C620u, 0x6418BEu);  // HudMarker_EmitBoxMarker
+    enter(c, esp, game::exe::fn::hud::emitBox, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xB4E);  // HudMarker_EmitBoxMarker
     ecx = memory<u32>(esp + 0x54);
 at6418C2:
     if (ecx == 0) goto at6418EE;
     push(c, ecx);
-    enter(c, esp, 0xBF65ACu, 0x6418CCu);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xB5C);  // _free
     esp += 4;
     ecx = memory<u32>(esp + 0x194);
     memory<u32>(x32::g_fs) = ecx;
@@ -625,7 +625,7 @@ at6418C2:
     c.esp = esp + 4; return;
 at6418E5:
     ecx = esp + 0x50;
-    enter(c, esp, 0x63BED0u, 0x6418EEu);
+    enter(c, esp, game::exe::fn::other::fn_63BED0, game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout + 0xB7E);
 at6418EE:
     ecx = memory<u32>(esp + 0x194);
     edi = pop(c);
@@ -639,7 +639,7 @@ at6418EE:
 }
 
 x32::Rep rows[] = {
-    {0x640D70, "auto_menu", "InGameHudMarkers_UpdateTargetSectionCallout", enter_640D70},
+    {s32(game::exe::fn::ai::BSP_InGameHudMarkers_UpdateTargetSectionCallout), "auto_menu", "InGameHudMarkers_UpdateTargetSectionCallout", enter_640D70},
 };
 const bool installed = install(rows);
 }  // namespace

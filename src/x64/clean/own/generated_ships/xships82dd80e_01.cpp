@@ -50,9 +50,9 @@ ShipIdleRecord* ShipIdleRecord_Construct(ShipIdleRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0x82DD80, "auto_ships", "function_82DD80", GAME_MEMBER(function_82DD80)},
-    {0x82DDE0, "auto_ships", "function_82DDE0", GAME_MEMBER(function_82DDE0)},
-    {0x82E1F0, "auto_ships", "ShipIdleRecord_Construct", GAME_MEMBER(ShipIdleRecord_Construct)},
+    {EXE_ROW(fn::ships::fn_82DD80), "auto_ships", "function_82DD80", GAME_MEMBER(function_82DD80)},
+    {EXE_ROW(fn::ships::fn_82DDE0), "auto_ships", "function_82DDE0", GAME_MEMBER(function_82DDE0)},
+    {EXE_ROW(fn::ships::BSP_ShipIdleRecord_Construct), "auto_ships", "ShipIdleRecord_Construct", GAME_MEMBER(ShipIdleRecord_Construct)},
 };
 extern "C" const x32::Fn k3a_0082DD80 = GAME_MEMBER(function_82DD80); extern "C" void k3_0082DD80(x32::Cpu& c) { k3a_0082DD80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082DDE0 = GAME_MEMBER(function_82DDE0); extern "C" void k3_0082DDE0(x32::Cpu& c) { k3a_0082DDE0(c); }   // K3 direct target

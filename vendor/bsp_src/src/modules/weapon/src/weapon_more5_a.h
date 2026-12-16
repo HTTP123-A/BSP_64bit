@@ -9,26 +9,26 @@
 namespace weapon { namespace w5a {
 
 enum : u32 {
-    A_G_GAME = 0xE188A8,
-    A_G_PLAYER = 0xE188D8,
-    A_G_HUD = 0xE198C4,
-    A_G_TIME = 0xF876A4,
-    A_G_DEBUG_DRAW = 0xE19B4D,
-    A_G_F8A0C4 = 0xF8A0C4,
-    A_INVALID_PARAM = 0xBF6713,          // _invalid_parameter_noinfo
-    A_OP_NEW_BF55BE = 0xBF55BE,          // cdecl(size) -> eax
-    A_OP_NEW_BF681B = 0xBF681B,          // cdecl(size) -> eax
-    A_POSE_REFRESH = 0x414DB0,           // thiscall(ent)
-    A_POSE_WORLD_MATRIX = 0x42D7E0,      // thiscall(ent) -> eax
-    A_POSE_WORLD_POS = 0x427EB0,         // thiscall(ent) -> eax (V3*)
-    A_SCENE_INVALIDATE = 0x42ED50,       // thiscall(node)
-    A_POOL_SINGLETON = 0x419CC0,         // () -> eax
-    A_POOL_RETURN = 0xBD1510,            // thiscall(pool, p, n, 1), ret 0Ch
-    A_NSTR_RESIZE = 0x41DD40,            // thiscall(str, n, flag), ret 8
-    A_NSTR_ASSIGN_CSTR = 0x41E350,       // thiscall(str, const char*), ret 4
-    A_NSTR_ASSIGN = 0x41E870,            // thiscall(str, src), ret 4
-    A_NSTR_DESTROY = 0x41DD20,           // thiscall(str)
-    A_GAME_TUNING = 0x42E740,            // () -> eax
+    A_G_GAME = ::game::exe::var::theGame,
+    A_G_PLAYER = ::game::exe::var::playerObject,
+    A_G_HUD = ::game::exe::var::view,
+    A_G_TIME = ::game::exe::var::gameTime,
+    A_G_DEBUG_DRAW = ::game::exe::var::data::data_E19B4D,
+    A_G_F8A0C4 = ::game::exe::var::missionEvents,
+    A_INVALID_PARAM = ::game::exe::fn::crt::invalidParameter,          // _invalid_parameter_noinfo
+    A_OP_NEW_BF55BE = ::game::exe::fn::memory::takeBytes,          // cdecl(size) -> eax
+    A_OP_NEW_BF681B = ::game::exe::fn::crt::newMemory,          // cdecl(size) -> eax
+    A_POSE_REFRESH = ::game::exe::fn::entity::refreshWorld,           // thiscall(ent)
+    A_POSE_WORLD_MATRIX = ::game::exe::fn::other::BSP_EntityPose_GetWorldMatrix,      // thiscall(ent) -> eax
+    A_POSE_WORLD_POS = ::game::exe::fn::entity::worldPosition,         // thiscall(ent) -> eax (V3*)
+    A_SCENE_INVALIDATE = ::game::exe::fn::entity::forgetWorld,       // thiscall(node)
+    A_POOL_SINGLETON = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton,         // () -> eax
+    A_POOL_RETURN = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock,            // thiscall(pool, p, n, 1), ret 0Ch
+    A_NSTR_RESIZE = ::game::exe::fn::other::BSP_NativeString_Resize,            // thiscall(str, n, flag), ret 8
+    A_NSTR_ASSIGN_CSTR = ::game::exe::fn::other::BSP_NativeString_AssignCString,       // thiscall(str, const char*), ret 4
+    A_NSTR_ASSIGN = ::game::exe::fn::other::BSP_NativeString_Assign,            // thiscall(str, src), ret 4
+    A_NSTR_DESTROY = ::game::exe::fn::other::BSP_NativeString_DestroyStorage,           // thiscall(str)
+    A_GAME_TUNING = ::game::exe::fn::settings::tuning,            // () -> eax
 };
 
 // x87 fld/fstp dword: SNaN -> QNaN (x87_fcopy cua more3)
@@ -52,13 +52,13 @@ template <class E> inline void nstr_copy(E& e, u32 str, const char* lit, u32 lit
 // Doi muc tieu ([E188A8]+1ED4h != cam hoac [1Ch] != [20h]) -> SetTarget([1Ch]), [3E8h] == 0 -> dat 384h..398h,
 // Game_SetCameraMover(cam), [20h] = [1Ch]. Cuoi: Binoculars BindUnit(cam) + Reset.
 enum : u32 {
-    A_SHIPCAM_CTOR_BASE = 0x519290,
-    A_ENTITY_PLACE_COMMIT = 0x923870,     // thiscall(ent, 0, world, M44*), ret 0Ch
-    A_OBSERVER_REGISTER_PAIR = 0x694A60,  // fastcall(ecx, edx)
-    A_CAMMOVER_SET_TARGET = 0x42F650,     // thiscall(cam, tgt), ret 4
-    A_GAME_SET_CAMERA_MOVER = 0x4BC410,   // thiscall(game, cam), ret 4
-    A_BINOC_BIND_UNIT = 0x51E730,         // thiscall(binoc, cam), ret 4
-    A_BINOC_RESET = 0x51E8E0,             // thiscall(binoc)
+    A_SHIPCAM_CTOR_BASE = ::game::exe::fn::ships::BSP_ShipCamera_ConstructBase,
+    A_ENTITY_PLACE_COMMIT = ::game::exe::fn::entity::enterScene,     // thiscall(ent, 0, world, M44*), ret 0Ch
+    A_OBSERVER_REGISTER_PAIR = ::game::exe::fn::entity::watch,  // fastcall(ecx, edx)
+    A_CAMMOVER_SET_TARGET = ::game::exe::fn::ai::BSP_CameraMover_SetTarget,     // thiscall(cam, tgt), ret 4
+    A_GAME_SET_CAMERA_MOVER = ::game::exe::fn::camera::BSP_Game_SetCameraMover,   // thiscall(game, cam), ret 4
+    A_BINOC_BIND_UNIT = ::game::exe::fn::weaponGroups::aimBinoculars,         // thiscall(binoc, cam), ret 4
+    A_BINOC_RESET = ::game::exe::fn::binoculars::reset,             // thiscall(binoc)
 };
 template <class E> inline void bomber_view_ensure_camera_5198f0(E& e, u32 v) {
     const u32 c0 = e.r32(v + 0x28);
@@ -69,10 +69,10 @@ template <class E> inline void bomber_view_ensure_camera_5198f0(E& e, u32 v) {
         u32 cam = 0;
         if (p != 0) {
             call_v(e, A_SHIPCAM_CTOR_BASE, p, {});
-            e.w32(p, 0xCEC5F0);
-            e.w32(p + 0x10, 0xCEC5D8);
-            e.w32(p + 0x24, 0xCEC5D0);
-            e.w32(p + 0x170, 0xCEC5B8);
+            e.w32(p, ::game::exe::var::rdata::rdata_CEC5F0);
+            e.w32(p + 0x10, ::game::exe::var::rdata::rdata_CEC5D8);
+            e.w32(p + 0x24, ::game::exe::var::rdata::rdata_CEC5D0);
+            e.w32(p + 0x170, ::game::exe::var::rdata::rdata_CEC5B8);
             cam = p;
         }
         e.w32(v + 0x28, cam);
@@ -83,8 +83,8 @@ template <class E> inline void bomber_view_ensure_camera_5198f0(E& e, u32 v) {
         call_v(e, A_ENTITY_PLACE_COMMIT, cam, {0u, e.r32(g + 0x19CC), I});
         e.local_release(mk);
         const u32 c = e.r32(v + 0x28);
-        e.w32(c + 0x3EC, 0xBFC6D3F2u);   // -1.55334306 [CEC574h]
-        e.w32(c + 0x3F0, 0x3FC6D3F2u);   //  1.55334306 [CEC400h]
+        e.w32(c + 0x3EC, ::game::exe::floatBits(-1.553343f));   // -1.55334306 [CEC574h]
+        e.w32(c + 0x3F0, ::game::exe::floatBits(1.553343f));   //  1.55334306 [CEC400h]
         call_fc(e, A_OBSERVER_REGISTER_PAIR, e.r32(v + 0x28), v + 8, {}, RET_VOID);
     }
     const u32 cam = e.r32(v + 0x28);
@@ -111,7 +111,7 @@ template <class E> inline void bomber_view_ensure_camera_5198f0(E& e, u32 v) {
 // 0x65CD40 tree find(&it, &key) chi de kiem end; roi duyet tuyen tinh map [414h] (nut: word +0Ch khoa, +10h so, nil +15h)
 // tu dau. So n: <3 -> [330h] = 0, [32Ch] = n; nguoc lai [330h] = n-3, [32Ch] = 3. [2A0h] = gia tri nut thu n cua list [2E8h].
 // Khong thay khoa trong map -> thoat; find == end -> [2A0h] = gia tri nut dau list.
-enum : u32 { A_TREE_FIND_65CD40 = 0x65CD40 };   // thiscall(tree, it* out, key*), ret 8 -> eax = it*
+enum : u32 { A_TREE_FIND_65CD40 = ::game::exe::fn::other::STL_Tree_Find_0065CD40 };   // thiscall(tree, it* out, key*), ret 8 -> eax = it*
 template <class E> inline void hud_support_sync_weapon_cursor_65efa0(E& e, u32 s) {
     auto inv = [&]() { call_v(e, A_INVALID_PARAM, 0, {}); };
     if (e.r32(s + 0x300) == 0) inv();
@@ -179,39 +179,39 @@ template <class E> inline void hud_support_sync_weapon_cursor_65efa0(E& e, u32 s
 // dung GunAimMessage79 (0x954A10) gui toi tung don vi co vai tro (0x77C2A0), nhom 5: camera quy dao/binoculars,
 // cuoi: hien icon trang thai (vt34) va [D0h] = chi so.
 enum : u32 {
-    A_UNIT_IS_LOCAL_ROLE = 0x927F30,      // thiscall(unit, role), ret 4 -> al
-    A_HUD_6502C0 = 0x6502C0,              // thiscall(x, 1), ret 4
-    A_BINOC_UPDATE_ZOOM = 0x51E7E0,       // thiscall(binoc)
-    A_HUD_ANY_UNIT_HAS_GROUP = 0x545B30,  // (fn 85) thiscall(scr, grp), ret 4 -> al
-    A_HUD_STEP_GROUP = 0x548410,          // thiscall(scr, a, b), ret 8
-    A_HUD_HIDE_SLOT_WIDGETS = 0x5452F0,   // (fn 83)
-    A_HUD_UPDATE_GROUP_SIGHT = 0x548300,  // (fn 82)
-    A_INPUT_WAS_PRESSED = 0x4C43C0,       // thiscall(game, act), ret 4 -> al
-    A_INPUT_IS_HELD = 0x4C5090,           // thiscall(game, act), ret 4 -> al
-    A_INPUT_HOLD_TIME = 0x4C5070,         // thiscall(game, act), ret 4 -> st0
-    A_INPUT_REPEAT_FIRED = 0x4D9480,      // thiscall(game, act), ret 4 -> al
-    A_INPUT_547250 = 0x547250,            // thiscall(game, act), ret 4 -> al
-    A_GUI_SET_LOCAL_Y = 0xAA78F0,         // thiscall(w, float), ret 4
-    A_GUI_SET_LOCAL_X = 0xAA78D0,         // thiscall(w, float), ret 4
-    A_HUD_SELECT_GROUP = 0x5484B0,        // thiscall(scr, n), ret 4
-    A_HUD_HOLDS_KIND_ROLE = 0x545E50,     // thiscall(scr) -> al
-    A_HUD_ANY_ENTRY_HAS_ROLE = 0x545B80,  // thiscall(scr, role), ret 4 -> al
-    A_RECON_RELATION = 0x803CE0,          // fastcall(ecx = phe, edx = muc tieu) -> eax
-    A_COLOR_STATIC_RED = 0x545750,        // () -> eax
-    A_DEBUG_WIRE_SPHERE = 0x860BE0,       // fastcall(ecx = pos, edx = mau, float r, mau2, 1), ret 0Ch
-    A_AIM_MSG79_CTOR = 0x954A10,          // (fn 21) thiscall(msg, 10 dword), ret 28h
-    A_HUD_UNIT_HAS_KIND_ROLE = 0x545370,  // thiscall(scr, unit), ret 4 -> al
-    A_SESSION_ROUTE_MESSAGE = 0x77C2A0,   // thiscall(unit, msg*, 3, 0), ret 0Ch
-    A_HUD_STATE_IS_ENGAGED = 0x518F30,    // (fn 66) thiscall(st) -> al
-    A_MATRIX_ANIM_ANGLES = 0xB630F0,      // thiscall(M, out*), ret 4 -> eax
-    A_HUD_ORBIT_CAMERA = 0x5452B0,        // thiscall(cam, float), ret 4
-    A_HUD_RESET_ORBIT_CAMERA = 0x545270,  // thiscall(cam)
-    A_HUD_ENTRYC_CTOR = 0x546310,         // thiscall(entry, x), ret 4
-    A_REC18_INDEX_OF_TARGET = 0x545C20,   // thiscall(arr, entry*), ret 4 -> eax
-    A_HUD_ENTRYB_DTOR = 0x545600,         // thiscall(entry)
-    A_HUD_QUEUE_SELECTION = 0x67B3D0,     // thiscall(q, float, float), ret 8
-    A_FRONTEND_PUSH_REQUEST = 0x4CC460,   // thiscall(hud, a, b), ret 8
-    A_GAME_SETTINGS = 0x424C40,           // () -> eax
+    A_UNIT_IS_LOCAL_ROLE = ::game::exe::fn::unit::isLocalPlayersRole,      // thiscall(unit, role), ret 4 -> al
+    A_HUD_6502C0 = ::game::exe::fn::weapons::fn_6502C0,              // thiscall(x, 1), ret 4
+    A_BINOC_UPDATE_ZOOM = ::game::exe::fn::hud::BSP_HudBinoculars_UpdateZoom,       // thiscall(binoc)
+    A_HUD_ANY_UNIT_HAS_GROUP = ::game::exe::fn::weaponGroups::anyUnitHasGroup,  // (fn 85) thiscall(scr, grp), ret 4 -> al
+    A_HUD_STEP_GROUP = ::game::exe::fn::weaponGroups::stepGroup,          // thiscall(scr, a, b), ret 8
+    A_HUD_HIDE_SLOT_WIDGETS = ::game::exe::fn::weaponGroups::hideSlots,   // (fn 83)
+    A_HUD_UPDATE_GROUP_SIGHT = ::game::exe::fn::weaponGroups::updateSight,  // (fn 82)
+    A_INPUT_WAS_PRESSED = ::game::exe::fn::input::actionPressed,       // thiscall(game, act), ret 4 -> al
+    A_INPUT_IS_HELD = ::game::exe::fn::camera::BSP_InputManager_IsActionHeld,           // thiscall(game, act), ret 4 -> al
+    A_INPUT_HOLD_TIME = ::game::exe::fn::camera::BSP_InputManager_GetActionHoldTime,         // thiscall(game, act), ret 4 -> st0
+    A_INPUT_REPEAT_FIRED = ::game::exe::fn::camera::BSP_InputRepeat_ActionFired,      // thiscall(game, act), ret 4 -> al
+    A_INPUT_547250 = ::game::exe::fn::weapons::fn_547250,            // thiscall(game, act), ret 4 -> al
+    A_GUI_SET_LOCAL_Y = ::game::exe::fn::hud::BSP_GuiWidget_SetLocalY,         // thiscall(w, float), ret 4
+    A_GUI_SET_LOCAL_X = ::game::exe::fn::hud::BSP_GuiWidget_SetLocalX,         // thiscall(w, float), ret 4
+    A_HUD_SELECT_GROUP = ::game::exe::fn::weaponGroups::selectGroup,        // thiscall(scr, n), ret 4
+    A_HUD_HOLDS_KIND_ROLE = ::game::exe::fn::weaponGroups::holdsGroup,     // thiscall(scr) -> al
+    A_HUD_ANY_ENTRY_HAS_ROLE = ::game::exe::fn::weaponGroups::servesAnyUnit,  // thiscall(scr, role), ret 4 -> al
+    A_RECON_RELATION = ::game::exe::fn::side::relation,          // fastcall(ecx = phe, edx = muc tieu) -> eax
+    A_COLOR_STATIC_RED = ::game::exe::fn::other::BSP_Color_StaticRedA,        // () -> eax
+    A_DEBUG_WIRE_SPHERE = ::game::exe::fn::render::BSP_DebugDraw_WireSphereMarker,       // fastcall(ecx = pos, edx = mau, float r, mau2, 1), ret 0Ch
+    A_AIM_MSG79_CTOR = ::game::exe::fn::weapons::BSP_GunAimMessage79_Construct,          // (fn 21) thiscall(msg, 10 dword), ret 28h
+    A_HUD_UNIT_HAS_KIND_ROLE = ::game::exe::fn::weaponGroups::servesUnit,  // thiscall(scr, unit), ret 4 -> al
+    A_SESSION_ROUTE_MESSAGE = ::game::exe::fn::message::sendToHost,   // thiscall(unit, msg*, 3, 0), ret 0Ch
+    A_HUD_STATE_IS_ENGAGED = ::game::exe::fn::weapons::BSP_HudWeaponGroupState_IsEngaged,    // (fn 66) thiscall(st) -> al
+    A_MATRIX_ANIM_ANGLES = ::game::exe::fn::models::BSP_Matrix_ExtractNodeAnimatorAngles,      // thiscall(M, out*), ret 4 -> eax
+    A_HUD_ORBIT_CAMERA = ::game::exe::fn::weapons::BSP_HudWeaponGroupScreen_OrbitCamera,        // thiscall(cam, float), ret 4
+    A_HUD_RESET_ORBIT_CAMERA = ::game::exe::fn::weapons::BSP_HudWeaponGroupScreen_ResetOrbitCamera,  // thiscall(cam)
+    A_HUD_ENTRYC_CTOR = ::game::exe::fn::weapons::BSP_HudWeaponGroupEntryC_Construct,         // thiscall(entry, x), ret 4
+    A_REC18_INDEX_OF_TARGET = ::game::exe::fn::ai::TMPL_Rec18Array_IndexOfTarget_00545c20,   // thiscall(arr, entry*), ret 4 -> eax
+    A_HUD_ENTRYB_DTOR = ::game::exe::fn::weapons::BSP_HudWeaponGroupEntryB_Destruct,         // thiscall(entry)
+    A_HUD_QUEUE_SELECTION = ::game::exe::fn::hud::BSP_HudScreen_QueueSelection_0067b3d0,     // thiscall(q, float, float), ret 8
+    A_FRONTEND_PUSH_REQUEST = ::game::exe::fn::screen::open,   // thiscall(hud, a, b), ret 8
+    A_GAME_SETTINGS = ::game::exe::fn::settings::get,           // () -> eax
 };
 template <class R, class E> inline void hud_wg_update_t(E& e, u32 s) {
     if (e.r32(s + 0x40) == 0 || e.r32(s + 0x24) == 0) return;
@@ -561,11 +561,11 @@ template <class E> inline void hud_wg_update_5484f0(E& e, u32 s) {
 // dat vi tri = nua kich thuoc, nhom 2/1 sua y. Cuoi: CrosshairDisable [C0h], GunState [FCh] (an), circle [D8h] tu [DCh].
 // Chuoi tam NativeString {len, data}: Resize 0x41DD40 + memcpy, tra khoi ve pool 0x419CC0/0xBD1510.
 enum : u32 {
-    A_GUI_FIND_CHILD = 0xAA7E00,          // thiscall(w, str*, 1), ret 8 -> eax
-    A_GUI_GET_SIZE = 0xAA6740,            // thiscall(w) -> eax (float[2]*)
-    A_GUI_SET_POS_BOUNDS = 0xAA7DC0,      // thiscall(w, V3*), ret 4
-    A_GUI_GET_RESOLVED_POS = 0xAA6750,    // thiscall(w, V3* out), ret 4
-    A_GUI_SET_RESOLVED_POS = 0xAA8240,    // thiscall(w, V3*), ret 4
+    A_GUI_FIND_CHILD = ::game::exe::fn::widget::findChild,          // thiscall(w, str*, 1), ret 8 -> eax
+    A_GUI_GET_SIZE = ::game::exe::fn::hud::BSP_GuiWidget_GetSize,            // thiscall(w) -> eax (float[2]*)
+    A_GUI_SET_POS_BOUNDS = ::game::exe::fn::widget::setLocalPlace,      // thiscall(w, V3*), ret 4
+    A_GUI_GET_RESOLVED_POS = ::game::exe::fn::widget::place,    // thiscall(w, V3* out), ret 4
+    A_GUI_SET_RESOLVED_POS = ::game::exe::fn::widget::setPlace,    // thiscall(w, V3*), ret 4
 };
 template <class E> inline void hud_wg_layout_546a20(E& e, u32 s) {
     e.w32(s + 0xD0, 0);
@@ -579,7 +579,7 @@ template <class E> inline void hud_wg_layout_546a20(E& e, u32 s) {
         if (e.r32(st + 4) != 0) nstr_copy(e, st, lit, litn, e.r32(st) + add);
     };
     if (e.r32(s + 0x58) != 0) {
-        static const u32 kNames[5] = {0xCEDF0C, 0xCEDEFC, 0xCEDED4, 0xCEDEC4, 0xCEDEE8};
+        static constexpr u32 kNames[5] = {::game::exe::var::text::ship_AA_Group, ::game::exe::var::text::ship_art_Group, ::game::exe::var::text::ship_torpedo_Group, ::game::exe::var::text::ship_DC_Group, ::game::exe::var::text::ship_rocket_Group};
         for (u32 g = 0; g < 5; ++g) {
             str0(gs);
             call_v(e, A_NSTR_ASSIGN_CSTR, gs, {kNames[g]});
@@ -612,11 +612,11 @@ template <class E> inline void hud_wg_layout_546a20(E& e, u32 s) {
                 case 2: rsz(t, 0xC, 0, "cross_H_Icon", 13, 0); break;
                 case 3:
                     if (g == 3 || g == 2) skip = true;
-                    else call_v(e, A_NSTR_ASSIGN_CSTR, t, {0xCEDE50u});
+                    else call_v(e, A_NSTR_ASSIGN_CSTR, t, {::game::exe::var::text::cross_HF_Icon});
                     break;
                 default:
                     if (g == 1 || g == 3 || g == 2) skip = true;
-                    else call_v(e, A_NSTR_ASSIGN_CSTR, t, {0xCEDE40u});
+                    else call_v(e, A_NSTR_ASSIGN_CSTR, t, {::game::exe::var::text::cross_L_Icon});
                     break;
                 }
                 if (skip) continue;
@@ -695,11 +695,11 @@ template <class E> inline u32 hud_payload_icon_frame_653200(E& e, u32 o) {
 // Chon ten hint vu khi: tau/ten lua (vt5C 6/1Bh) -> theo nhom HUD [[E198C4]+50h]+44h (AAFLAK.., 1..5);
 // may bay (18h/0Fh) -> 0x7BCA50 OrdnanceIconKind; roi TriggerHint(&str, 0) + huy chuoi.
 enum : u32 {
-    A_GAME_EFFECTIVE_MODE = 0x4BCA50,   // thiscall(game) -> eax
-    A_AWARDHINT_IS_ACTIVE = 0x5B5D50,   // thiscall(h) -> al
-    A_AWARD_COPY_HINT_NAME = 0x68E5B0,  // thiscall(t, str* out), ret 4 -> eax
-    A_PLANE_ORDNANCE_ICON = 0x7BCA50,   // thiscall(plane) -> eax
-    A_AWARD_TRIGGER_HINT = 0x690FD0,    // thiscall(t, str*, 0), ret 8
+    A_GAME_EFFECTIVE_MODE = ::game::exe::fn::session::gameMode,   // thiscall(game) -> eax
+    A_AWARDHINT_IS_ACTIVE = ::game::exe::fn::other::BSP_AwardHint_IsActive,   // thiscall(h) -> al
+    A_AWARD_COPY_HINT_NAME = ::game::exe::fn::awardTracker::copyActiveHintName,  // thiscall(t, str* out), ret 4 -> eax
+    A_PLANE_ORDNANCE_ICON = ::game::exe::fn::planes::BSP_Plane_OrdnanceIconKind,   // thiscall(plane) -> eax
+    A_AWARD_TRIGGER_HINT = ::game::exe::fn::awardTracker::triggerHint,    // thiscall(t, str*, 0), ret 8
 };
 template <class E> inline void award_update_weapon_hints_6926f0(E& e, u32 t) {
     {
@@ -722,25 +722,25 @@ template <class E> inline void award_update_weapon_hints_6926f0(E& e, u32 t) {
     if (p() == 0) return leave();
     if (q(0x18) && e.r8(e.r32(e.r32(A_G_HUD) + 0x68) + 8) == 0) return leave();
     if (q(6) && e.r8(e.r32(e.r32(A_G_HUD) + 0x78) + 8) == 0) return leave();
-    call_v(e, A_NSTR_ASSIGN, st, {0xCE3A0Cu});
+    call_v(e, A_NSTR_ASSIGN, st, {::game::exe::var::strings::empty});
     u32 name = 0;
     if (q(6) || q(0x1B)) {
         switch (e.r32(e.r32(e.r32(A_G_HUD) + 0x50) + 0x44)) {
-        case 1: case 2: name = 0xCF7D2C; break;   // AAFLAK
-        case 3: name = 0xCF7D20; break;           // ARTILLERY
-        case 4: name = 0xCF7D10; break;           // TORPEDO_SHIP
-        case 5: name = 0xCF7D08; break;           // DC_SHIP
+        case 1: case 2: name = ::game::exe::var::text::AAFLAK; break;   // AAFLAK
+        case 3: name = ::game::exe::var::text::ARTILLERY; break;           // ARTILLERY
+        case 4: name = ::game::exe::var::text::TORPEDO_SHIP; break;           // TORPEDO_SHIP
+        case 5: name = ::game::exe::var::text::DC_SHIP; break;           // DC_SHIP
         default: break;
         }
     } else if (q(0x18) || q(0xF)) {
         const u32 pl = q(0x18) ? e.r32(e.r32(A_G_PLAYER) + 0x3D0) : e.r32(A_G_PLAYER);
         const u32 k = call_i(e, A_PLANE_ORDNANCE_ICON, pl, {});
-        if (k == 9) name = 0xCF7D70;              // BOMB
-        else if (k == 0xA) name = 0xCF7D60;       // TORPEDO_PLANE
-        else if (k == 0x12) name = 0xCF7D58;      // ROCKET
-        else if (k == 0xB) name = 0xCF7D4C;       // DC_PLANE
-        else if (k == 0xC || k == 0xF) name = 0xCF7D40;   // PARATROOPER
-        else if (e.r8(pl + 0xC24) != 0) name = 0xCF7D34; // MACHINEGUN
+        if (k == 9) name = ::game::exe::var::text::BOMB;              // BOMB
+        else if (k == 0xA) name = ::game::exe::var::text::TORPEDO_PLANE;       // TORPEDO_PLANE
+        else if (k == 0x12) name = ::game::exe::var::text::ROCKET;      // ROCKET
+        else if (k == 0xB) name = ::game::exe::var::text::DC_PLANE;       // DC_PLANE
+        else if (k == 0xC || k == 0xF) name = ::game::exe::var::text::PARATROOPER;   // PARATROOPER
+        else if (e.r8(pl + 0xC24) != 0) name = ::game::exe::var::text::MACHINEGUN; // MACHINEGUN
     }
     if (name != 0) call_v(e, A_NSTR_ASSIGN_CSTR, st, {name});
     call_v(e, A_AWARD_TRIGGER_HINT, t, {st, 0u});
@@ -754,12 +754,12 @@ template <class E> inline void award_update_weapon_hints_6926f0(E& e, u32 t) {
 // (camera.x, 3, camera.z) toi dich, cham -> nang y; noi suy vi tri [3A8h..] (y theo [E0807Ch]), dich [3B4h..], huong
 // up [3C0h..] ve (0,1,0); dat ma tran [74h] (hang 1/2/3 = up/forward/pos), truc chuan 0x85DC80. Cuoi: lam moi pose.
 enum : u32 {
-    A_HITREC_RESET = 0x470470,
-    A_HITREC_DESTROY = 0x4704B0,
-    A_SPATIAL_INDEX = 0x42E630,          // () -> eax
-    A_SPATIAL_QUERY_SEGMENT = 0x98ADD0,  // thiscall(idx, a*, b*, 0, hr*, 0), ret 14h -> al
-    A_G_TVC_STEP = 0xE08074, A_G_TVC_RATE = 0xE08078, A_G_TVC_YRATE = 0xE0807C, A_G_TVC_BACK = 0xE08080,
-    A_G_TVC_UP = 0xE08084,
+    A_HITREC_RESET = ::game::exe::fn::hit::reset,
+    A_HITREC_DESTROY = ::game::exe::fn::hit::letGo,
+    A_SPATIAL_INDEX = ::game::exe::fn::hit::space,          // () -> eax
+    A_SPATIAL_QUERY_SEGMENT = ::game::exe::fn::hit::lineThroughTree,  // thiscall(idx, a*, b*, 0, hr*, 0), ret 14h -> al
+    A_G_TVC_STEP = ::game::exe::var::data::data_E08074, A_G_TVC_RATE = ::game::exe::var::data::data_E08078, A_G_TVC_YRATE = ::game::exe::var::data::data_E0807C, A_G_TVC_BACK = ::game::exe::var::data::data_E08080,
+    A_G_TVC_UP = ::game::exe::var::data::data_E08084,
 };
 template <class E> inline void cam_tail_refresh(E& e, u32 c) {
     e.w8(c + 0xC8, 0);
@@ -908,7 +908,7 @@ template <class E> inline void torpedo_view_cam_step_430020(E& e, u32 c, float d
 // bom co dang roi [+314h]+F4h > 0); [3C0h..] += dt * van toc [3CCh..] (kep y van toc >= -3 khi dang roi duoi 0);
 // forward [39Ch..] noi suy ve huong toi dich theo k, up [3A8h..] theo k/3 ve (0,1,0); ma tran [74h], truc chuan,
 // xoay quanh dich (0,1,0) goc [3F0h] va quanh truc ngang goc [3F4h] (0x42D610); lam moi pose.
-enum : u32 { A_MATRIX_ORBIT = 0x42D610 };   // thiscall(M, pivot*, axis*, float), ret 0Ch
+enum : u32 { A_MATRIX_ORBIT = ::game::exe::fn::other::BSP_Matrix_OrbitAboutAxisThroughPoint };   // thiscall(M, pivot*, axis*, float), ret 0Ch
 template <class R, class E> inline void bomb_view_cam_step_t(E& e, u32 c, float dt) {
     using V = R;
     const u32 T = call_i(e, A_GAME_TUNING, 0, {});
@@ -998,7 +998,7 @@ template <class E> inline void bomb_view_cam_step_430da0(E& e, u32 c, float dt) 
 // [228h] (2Bh/33h/2Ah), h) hoac tuning+138h; dich = vi tri [244h] + 1.6 * van toc muc tieu; van toc mong muon =
 // huong * (l - k) / 1.6 (khong muc tieu: * 0.8, y >= nua toc ngang); [25Ch..] = (1-a)*moi + a*cu (a = [268h]);
 // [268h] > tuning+F4h -> giam tuning+F0h.
-enum : u32 { A_WORLD_GROUND_HEIGHT = 0x903860 };   // thiscall(world, pos*, float* out), ret 8
+enum : u32 { A_WORLD_GROUND_HEIGHT = ::game::exe::fn::planes::groundHeight };   // thiscall(world, pos*, float* out), ret 8
 template <class R, class E> inline void bomb_view_cam_update_velocity_t(E& e, u32 c) {
     using V = R;
     const u32 mk = e.local_mark();
@@ -1084,34 +1084,34 @@ template <class E> inline void bomb_view_cam_update_velocity_430970(E& e, u32 c,
 // thiscall(game), ret 0. Ghi thong ke bo nho, xoa man [E198C8h], man tai (neu can), OnInit, tao Options/Main/Multi menu,
 // Lua collectgarbage, mo main menu, nhac, [5D4h] = 5, loi moi, thanh tich GA_HM, tat loading, Session_SetMode(0).
 enum : u32 {
-    A_G_F8D394 = 0xF8D394, A_G_F8BBD8 = 0xF8BBD8, A_G_E198C8 = 0xE198C8, A_G_E198B8 = 0xE198B8,
-    A_G_E198AC = 0xE198AC, A_G_E198B4 = 0xE198B4, A_G_E19900 = 0xE19900, A_G_F8ABE8 = 0xF8ABE8,
-    A_FMOD_MEM_STATS = 0xA7A460,          // thiscall(snd, const char*), ret 4
-    A_GFX_MGR_SINGLETON = 0x4C1650,       // () -> eax
-    A_GFX_MGR_86B0B0 = 0x86B0B0,          // thiscall(m, const char*), ret 4
-    A_FILEBLOCK_CTOR = 0xBE0A30,          // thiscall(fb, str*, 1), ret 8
-    A_LOADCFG_BUILD = 0x57D0D0,           // thiscall(cfg) -> eax
-    A_LOADCFG_PUBLISH = 0x57CFF0,         // thiscall(cfg)
-    A_LOADCFG_4D2A80 = 0x4D2A80,          // thiscall(cfg)
-    A_LOADING_BEGIN = 0x57CB60,           // thiscall(0)
-    A_FILEBLOCK_DTOR = 0xBDCB30,          // thiscall(fb)
-    A_LOADING_PROGRESS = 0x57BEC0,        // (float), ret 4
-    A_GAME_ON_INIT = 0x4E3AA0,            // thiscall(game)
-    A_GAME_POLL_SESSION = 0x4DB290,       // thiscall(game)
-    A_LOADING_END = 0x57C250,             // ()
-    A_OPTIONS_MENU_CTOR = 0x689800, A_MAIN_MENU_CTOR = 0x686170, A_MULTI_MENU_CTOR = 0x6887E0,   // thiscall(m) -> eax
-    A_LUA_RUN_STRING = 0x6B8AD0,          // thiscall(lm, const char*, 0, 0, 2), ret 10h
-    A_MAINMENU_START_MUSIC = 0x5884A0,    // thiscall(x)
-    A_GAME_ACCEPT_INVITE = 0x67D6E0,      // () -> al
-    A_GAME_RAISE_MP_MENU = 0x4BFC70,      // thiscall(game)
-    A_TREE_FIND_4C8B80 = 0x4C8B80,        // thiscall(tree, it* out, key*), ret 8 -> eax = it*
-    A_SAVE_MIDWAY_PREEXISTED = 0x90C5D0,  // thiscall(save) -> al
-    A_AWARD_ACHIEVEMENT_ID = 0x6B8DA0,    // thiscall(reg, str*), ret 4 -> eax
-    A_XENON_LIVE_ENABLED = 0xA3E520,      // thiscall(x) -> al
-    A_XENON_SIGNED_IN = 0x4B44F0,         // thiscall(x) -> al
-    A_ONLINE_GRANT_AWARD = 0xA410A0,      // thiscall(x, id), ret 4
-    A_AWARD_RECORD_AT_LEAST = 0x7FBE20,   // thiscall(t, str*, 1), ret 8
-    A_SESSION_SET_MODE = 0x76FAD0,        // thiscall(sess, 0), ret 4
+    A_G_F8D394 = ::game::exe::var::mission::renderer, A_G_F8BBD8 = ::game::exe::var::mission::sounds, A_G_E198C8 = ::game::exe::var::menu::title, A_G_E198B8 = ::game::exe::var::menus::options,
+    A_G_E198AC = ::game::exe::var::menus::main, A_G_E198B4 = ::game::exe::var::menus::network, A_G_E19900 = ::game::exe::var::mission::awards, A_G_F8ABE8 = ::game::exe::var::users,
+    A_FMOD_MEM_STATS = ::game::exe::fn::sound::BSP_SoundSystem_SampleFmodMemoryStats,          // thiscall(snd, const char*), ret 4
+    A_GFX_MGR_SINGLETON = ::game::exe::fn::effects::effectKinds,       // () -> eax
+    A_GFX_MGR_86B0B0 = ::game::exe::fn::other::STL_inst_0086b0b0,          // thiscall(m, const char*), ret 4
+    A_FILEBLOCK_CTOR = ::game::exe::fn::other::BSP_FileBlock_Construct,          // thiscall(fb, str*, 1), ret 8
+    A_LOADCFG_BUILD = ::game::exe::fn::other::BSP_LoadingScreen_BuildDefaultConfig,           // thiscall(cfg) -> eax
+    A_LOADCFG_PUBLISH = ::game::exe::fn::loadingScreen::publishConfig,         // thiscall(cfg)
+    A_LOADCFG_4D2A80 = ::game::exe::fn::script::BSP_Game_ClearPendingMissionName,          // thiscall(cfg)
+    A_LOADING_BEGIN = ::game::exe::fn::other::BSP_LoadingScreen_Begin,           // thiscall(0)
+    A_FILEBLOCK_DTOR = ::game::exe::fn::other::BSP_FileBlock_Destroy,          // thiscall(fb)
+    A_LOADING_PROGRESS = ::game::exe::fn::other::BSP_LoadingScreen_ReportProgress,        // (float), ret 4
+    A_GAME_ON_INIT = ::game::exe::fn::app::BSP_Game_OnInit,            // thiscall(game)
+    A_GAME_POLL_SESSION = ::game::exe::fn::network::BSP_Game_PollPlatformSessionEvents,       // thiscall(game)
+    A_LOADING_END = ::game::exe::fn::other::BSP_LoadingScreen_End,             // ()
+    A_OPTIONS_MENU_CTOR = ::game::exe::fn::hud::BSP_OptionsMenu_Construct, A_MAIN_MENU_CTOR = ::game::exe::fn::hud::BSP_MainMenu_Construct, A_MULTI_MENU_CTOR = ::game::exe::fn::hud::BSP_MultiMenu_Construct,   // thiscall(m) -> eax
+    A_LUA_RUN_STRING = ::game::exe::fn::script::BSP_LuaMachine_RunString,          // thiscall(lm, const char*, 0, 0, 2), ret 10h
+    A_MAINMENU_START_MUSIC = ::game::exe::fn::mainMenu::startTitleMusic,    // thiscall(x)
+    A_GAME_ACCEPT_INVITE = ::game::exe::fn::other::BSP_Game_AcceptPendingInvite,      // () -> al
+    A_GAME_RAISE_MP_MENU = ::game::exe::fn::hud::BSP_Game_RaiseMultiplayerMenu,      // thiscall(game)
+    A_TREE_FIND_4C8B80 = ::game::exe::fn::shared::fn_4C8B80,        // thiscall(tree, it* out, key*), ret 8 -> eax = it*
+    A_SAVE_MIDWAY_PREEXISTED = ::game::exe::fn::other::BSP_LegacySave_MidwayFolderPreexisted,  // thiscall(save) -> al
+    A_AWARD_ACHIEVEMENT_ID = ::game::exe::fn::other::BSP_AwardRegistry_GetAchievementId,    // thiscall(reg, str*), ret 4 -> eax
+    A_XENON_LIVE_ENABLED = ::game::exe::fn::other::BSP_XenonSystemManager_IsLiveEnabledAccount,      // thiscall(x) -> al
+    A_XENON_SIGNED_IN = ::game::exe::fn::other::BSP_XenonSystemManager_IsSignedIntoLive,         // thiscall(x) -> al
+    A_ONLINE_GRANT_AWARD = ::game::exe::fn::network::BSP_OnlineAwards_GrantIfSessionActive,      // thiscall(x, id), ret 4
+    A_AWARD_RECORD_AT_LEAST = ::game::exe::fn::other::BSP_AwardTracker_RecordAtLeast,   // thiscall(t, str*, 1), ret 8
+    A_SESSION_SET_MODE = ::game::exe::fn::menu::setSession,        // thiscall(sess, 0), ret 4
 };
 template <class E> inline void game_enter_frontend_shell_4e4000(E& e, u32 g) {
     const u32 mk = e.local_mark();
@@ -1120,12 +1120,12 @@ template <class E> inline void game_enter_frontend_shell_4e4000(E& e, u32 g) {
     e.w32(e.r32(A_G_F8D394) + 0x18, 0x20000000);
     {
         const u32 x = e.r32(A_G_F8D394);
-        call_v(e, vfn(e, x, 0x70), x, {0xCE82C8u});
+        call_v(e, vfn(e, x, 0x70), x, {::game::exe::var::text::Textures_before_mainmenu});
     }
-    call_v(e, A_FMOD_MEM_STATS, e.r32(A_G_F8BBD8), {0xCE82B0u});
+    call_v(e, A_FMOD_MEM_STATS, e.r32(A_G_F8BBD8), {::game::exe::var::text::Sounds_before_mainmenu});
     {
         const u32 m = call_i(e, A_GFX_MGR_SINGLETON, 0, {});
-        call_v(e, A_GFX_MGR_86B0B0, m, {0xCE8298u});
+        call_v(e, A_GFX_MGR_86B0B0, m, {::game::exe::var::text::Effects_before_mainmenu});
     }
     {
         const u32 x = e.r32(A_G_E198C8);
@@ -1136,7 +1136,7 @@ template <class E> inline void game_enter_frontend_shell_4e4000(E& e, u32 g) {
     }
     const u8 ret = e.r8(g + 0x719C);
     if (!(ret != 0 && e.r32(A_G_E198B8) != 0 && e.r32(A_G_E198AC) != 0)) {
-        call_v(e, A_NSTR_ASSIGN, s60, {ret != 0 ? 0xCE8274u : 0xCE8254u});
+        call_v(e, A_NSTR_ASSIGN, s60, {ret != 0 ? ::game::exe::var::text::GILoading_SLM_LOAD_FRONTEND_RETURN : ::game::exe::var::text::GILoading_SLM_LOAD_FRONTEND});
         call_v(e, A_FILEBLOCK_CTOR, fb, {s60, 1u});
         nstr_free(e, s60);
         const u32 r = call_i(e, A_LOADCFG_BUILD, cfg, {});
@@ -1165,7 +1165,7 @@ template <class E> inline void game_enter_frontend_shell_4e4000(E& e, u32 g) {
     make(A_G_E198B4, 0x68, A_MULTI_MENU_CTOR);
     {
         const u32 lm = e.r32(e.r32(g + 0x1A08) + 4);
-        if (lm != 0) call_v(e, A_LUA_RUN_STRING, lm, {0xCE4DE0u, 0u, 0u, 2u});
+        if (lm != 0) call_v(e, A_LUA_RUN_STRING, lm, {::game::exe::var::text::collectgarbage_collect, 0u, 0u, 2u});
     }
     {
         const u32 mm = e.r32(A_G_E198AC);
@@ -1178,7 +1178,7 @@ template <class E> inline void game_enter_frontend_shell_4e4000(E& e, u32 g) {
     call_v(e, A_MAINMENU_START_MUSIC, e.r32(e.r32(A_G_E198AC) + 0x58), {});
     e.w32(g + 0x5D4, 5);
     if ((call_i(e, A_GAME_ACCEPT_INVITE, 0, {}) & 0xFF) != 0) call_v(e, A_GAME_RAISE_MP_MENU, g, {});
-    call_v(e, A_NSTR_ASSIGN, s54, {0xCE824Cu});
+    call_v(e, A_NSTR_ASSIGN, s54, {::game::exe::var::text::GA_HM});
     bool bl;
     {
         const u32 G = e.r32(A_G_GAME);
@@ -1192,13 +1192,13 @@ template <class E> inline void game_enter_frontend_shell_4e4000(E& e, u32 g) {
     }
     nstr_free(e, s54);
     if (bl) {
-        call_v(e, A_NSTR_ASSIGN, s54, {0xCE824Cu});
+        call_v(e, A_NSTR_ASSIGN, s54, {::game::exe::var::text::GA_HM});
         const u32 id = call_i(e, A_AWARD_ACHIEVEMENT_ID, e.r32(A_G_E19900), {s54});
         nstr_free(e, s54);
         if (id - 1u <= 0x62u && (call_i(e, A_XENON_LIVE_ENABLED, e.r32(A_G_F8ABE8), {}) & 0xFF) != 0 &&
             (call_i(e, A_XENON_SIGNED_IN, e.r32(A_G_F8ABE8), {}) & 0xFF) != 0) {
             call_v(e, A_ONLINE_GRANT_AWARD, e.r32(A_G_F8ABE8), {id});
-            call_v(e, A_NSTR_ASSIGN, s4c, {0xCE824Cu});
+            call_v(e, A_NSTR_ASSIGN, s4c, {::game::exe::var::text::GA_HM});
             call_v(e, A_AWARD_RECORD_AT_LEAST, e.r32(A_G_GAME) + 0x650, {s4c, 1u});
             call_v(e, A_NSTR_DESTROY, s4c, {});
         }
@@ -1214,18 +1214,18 @@ template <class E> inline void game_enter_frontend_shell_4e4000(E& e, u32 g) {
 // () (ecx khong dung), ret 0. Duyet bang Lua toan cuc "DeviceClass": muc co "Got" khong phai bool -> push_back khoa
 // (GetInteger) vao vector tam; roi chay "DeviceClass[%d]=nil" cho tung khoa; free vector.
 enum : u32 {
-    A_LUA_GET_GLOBALS = 0xB67980,    // thiscall(owner, LuaObject* out), ret 4 -> eax
-    A_LUA_GET_BY_NAME = 0xB67800,    // thiscall(obj, out*, name), ret 8 -> eax
-    A_LUA_DESTRUCT = 0xB67700,       // thiscall(obj)
-    A_LUA_CONSTRUCT = 0xB65F50,      // thiscall(obj)
-    A_LUA_ITER_FIRST = 0xB67080,     // thiscall(tbl, key*, val*), ret 8
-    A_LUA_ITER_NEXT = 0xB67190,      // thiscall(tbl, key*, val*), ret 8
-    A_LUA_IS_UNBOUND = 0xB66420,     // thiscall(tbl, key*), ret 4 -> al
-    A_LUA_IS_BOOLEAN = 0xB66000,     // thiscall(obj) -> al
-    A_LUA_GET_INTEGER = 0xB66290,    // thiscall(obj) -> eax
-    A_VEC_U32_PUSH_BACK = 0x442190,  // thiscall(vec, u32*), ret 4
-    A_STR_FORMAT = 0x43EE60,         // cdecl(buf, fmt, ...)
-    A_CRT_FREE = 0xBF65AC,           // cdecl(p)
+    A_LUA_GET_GLOBALS = ::game::exe::fn::lua::globals,    // thiscall(owner, LuaObject* out), ret 4 -> eax
+    A_LUA_GET_BY_NAME = ::game::exe::fn::lua::byName,    // thiscall(obj, out*, name), ret 8 -> eax
+    A_LUA_DESTRUCT = ::game::exe::fn::lua::end,       // thiscall(obj)
+    A_LUA_CONSTRUCT = ::game::exe::fn::luaObject::construct,      // thiscall(obj)
+    A_LUA_ITER_FIRST = ::game::exe::fn::mission::firstPair,     // thiscall(tbl, key*, val*), ret 8
+    A_LUA_ITER_NEXT = ::game::exe::fn::mission::nextPair,      // thiscall(tbl, key*, val*), ret 8
+    A_LUA_IS_UNBOUND = ::game::exe::fn::mission::pairsOver,     // thiscall(tbl, key*), ret 4 -> al
+    A_LUA_IS_BOOLEAN = ::game::exe::fn::luaObject::isBoolean,     // thiscall(obj) -> al
+    A_LUA_GET_INTEGER = ::game::exe::fn::scriptArgs::toInteger,    // thiscall(obj) -> eax
+    A_VEC_U32_PUSH_BACK = ::game::exe::fn::other::fn_442190,  // thiscall(vec, u32*), ret 4
+    A_STR_FORMAT = ::game::exe::fn::other::BSP_String_FormatBuffer2A,         // cdecl(buf, fmt, ...)
+    A_CRT_FREE = ::game::exe::fn::ship::deleteSlot,           // cdecl(p)
 };
 template <class E> inline void devclass_clear_lua_tables_4423a0(E& e) {
     const u32 mk = e.local_mark();
@@ -1235,14 +1235,14 @@ template <class E> inline void devclass_clear_lua_tables_4423a0(E& e) {
     e.w32(vec + 8, 0);
     e.w32(vec + 0xC, 0);
     const u32 gl = call_i(e, A_LUA_GET_GLOBALS, e.r32(A_G_GAME) + 0x1A0C, {l60});
-    call_i(e, A_LUA_GET_BY_NAME, gl, {l88, 0xCE44BCu});
+    call_i(e, A_LUA_GET_BY_NAME, gl, {l88, ::game::exe::var::text::DeviceClass});
     call_v(e, A_LUA_DESTRUCT, l60, {});
     call_v(e, A_LUA_CONSTRUCT, l9c, {});
     call_v(e, A_LUA_CONSTRUCT, l74, {});
     call_v(e, A_LUA_ITER_FIRST, l88, {l9c, l74});
     if ((call_i(e, A_LUA_IS_UNBOUND, l88, {l9c}) & 0xFF) == 0) {
         do {
-            const u32 r = call_i(e, A_LUA_GET_BY_NAME, l74, {l4c, 0xCE452Cu});
+            const u32 r = call_i(e, A_LUA_GET_BY_NAME, l74, {l4c, ::game::exe::var::text::Got});
             const bool nb = (call_i(e, A_LUA_IS_BOOLEAN, r, {}) & 0xFF) == 0;
             call_v(e, A_LUA_DESTRUCT, l4c, {});
             if (nb) {
@@ -1260,7 +1260,7 @@ template <class E> inline void devclass_clear_lua_tables_4423a0(E& e) {
         const u32 f = e.r32(vec + 4);
         if (f == 0 || !(i < (u32)((i32)(e.r32(vec + 8) - f) >> 2))) call_v(e, A_INVALID_PARAM, 0, {});
         const u32 id = e.r32(e.r32(vec + 4) + 4 * i);
-        call_v(e, A_STR_FORMAT, 0, {buf, 0xCE4518u, id});
+        call_v(e, A_STR_FORMAT, 0, {buf, ::game::exe::var::text::DeviceClass_d_nil, id});
         const u32 lm = e.r32(e.r32(e.r32(A_G_GAME) + 0x1A08) + 4);
         call_v(e, A_LUA_RUN_STRING, lm, {buf, 0u, 0u, 2u});
     }

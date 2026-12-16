@@ -55,12 +55,12 @@ void air_field_target_order(AirField* self, CommandRegistry* commandRegistry) {
     commandTarget.isUnit = u16(value_24);
     commandTarget.unit.address = addressOf(observer_28);
     commandTarget.radius = x_38;
-    if (exe::EntityOrderMessage_CommandFromOrdinal(commandRegistry) == 0xe08ef8) {
+    if (exe::EntityOrderMessage_CommandFromOrdinal(commandRegistry) == game::exe::var::orders) {
         auto* resolveObject = exe::CommandTarget_ResolveObject(&commandTarget);
         exe::WeaponDirector_SetFireTarget(self->weaponDirector_8C8, resolveObject, 1);
         return;
     }
-    if (exe::EntityOrderMessage_CommandFromOrdinal(commandRegistry) == 0xe08f00 || exe::EntityOrderMessage_CommandFromOrdinal(commandRegistry) == 0xe08f08) {
+    if (exe::EntityOrderMessage_CommandFromOrdinal(commandRegistry) == game::exe::var::planes::orderCancel || exe::EntityOrderMessage_CommandFromOrdinal(commandRegistry) == game::exe::var::ai::stopOrder) {
         exe::WeaponDirector_SetFireTarget(self->weaponDirector_8C8, 0, 1);
     }
 }
@@ -233,7 +233,7 @@ u8 GunBot_MuzzleSolutionAimTick(GunBot* self, float x1) {
             local4.field_10 = float(0.6000000238418579);
             local4.field_14 = float(0.6000000238418579);
             auto* result = callVirtual<Object_24*>(self, 17 /* GetFireTargetEntity */);
-            auto* result2 = callVirtual<Vec3*>(result, 64, {&local4.field_18, &local4.field_C, 0xF87574u, local3.field_C, local, local2, local3.field_0});
+            auto* result2 = callVirtual<Vec3*>(result, 64, {&local4.field_18, &local4.field_C, game::exe::var::nowhere, local3.field_C, local, local2, local3.field_0});
             self->field_A8 = result2->x;
             self->field_AC = result2->y;
             self->field_B0 = result2->z;
@@ -314,7 +314,7 @@ u8 GunBot_MuzzleSolutionAimTick(GunBot* self, float x1) {
                 const s32 value_585 = self->field_58;
                 local2 = float(addWrappedAngle);
                 if (u8(value5) & exe::TurningGun_SetTargetAngles(value_585, local, local2) && self->field_7C == 0 && exe::GunBot_AngleWithinTolerance(at<s32>(pointer<u8>(self->field_58), 1152), local, 0x3ae4c389) && exe::GunBot_AngleWithinTolerance(at<s32>(pointer<u8>(self->field_58), 1156), local2, 0x3ae4c389)) {
-                    local3.field_C = exe::Random_UniformFloatRange(1, 0, 0x3dcccccd);
+                    local3.field_C = exe::Random_UniformFloatRange(1, 0, s32(floatBits(0.1f)));
                     const double value_C4 = local3.field_C;
                     self->field_7C = 1;
                     self->field_80 = float(value_C4);
@@ -351,17 +351,17 @@ u8 GunBot_MuzzleSolutionAimTick(GunBot* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x6CAB40, "auto_ai", "function_6CAB40", GAME_MEMBER(function_6CAB40)},
-    {0x6D1EC0, "auto_ai", "Unit_GetBot390", GAME_MEMBER(Unit_GetBot390)},
-    {0x6D2850, "auto_ai", "air_field_target_order", GAME_MEMBER(air_field_target_order)},
-    {0x6DEE00, "auto_ai", "ArtilleryGunnerBot_GetBulletThrowMul", GAME_MEMBER(ArtilleryGunnerBot_GetBulletThrowMul)},
-    {0x6DEF30, "auto_ai", "ArtilleryGunnerBot_AcceptsTarget", GAME_MEMBER(ArtilleryGunnerBot_AcceptsTarget)},
-    {0x6DF170, "auto_ai", "GunBot_SetFireTarget", GAME_MEMBER(GunBot_SetFireTarget)},
-    {0x6DF1F0, "auto_ai", "GunBot_AttachMuzzleClass", GAME_MEMBER(GunBot_AttachMuzzleClass)},
-    {0x6DF260, "auto_ai", "GunBot_ReadProperties", GAME_MEMBER(GunBot_ReadProperties)},
-    {0x6DF390, "auto_ai", "GunBot_WriteProperties", GAME_MEMBER(GunBot_WriteProperties)},
-    {0x6DF4C0, "auto_ai", "GunBot_SetFireTargetArtilleryGunnerClass", GAME_MEMBER(GunBot_SetFireTargetArtilleryGunnerClass)},
-    {0x6DF520, "auto_ai", "GunBot_MuzzleSolutionAimTick", GAME_MEMBER(GunBot_MuzzleSolutionAimTick)},
+    {EXE_ROW(fn::ai::function_6CAB40), "auto_ai", "function_6CAB40", GAME_MEMBER(function_6CAB40)},
+    {EXE_ROW(fn::ai::Unit_GetBot390), "auto_ai", "Unit_GetBot390", GAME_MEMBER(Unit_GetBot390)},
+    {EXE_ROW(fn::ai::air_field_target_order), "auto_ai", "air_field_target_order", GAME_MEMBER(air_field_target_order)},
+    {EXE_ROW(fn::ai::ArtilleryGunnerBot_GetBulletThrowMul), "auto_ai", "ArtilleryGunnerBot_GetBulletThrowMul", GAME_MEMBER(ArtilleryGunnerBot_GetBulletThrowMul)},
+    {EXE_ROW(fn::ai::ArtilleryGunnerBot_AcceptsTarget), "auto_ai", "ArtilleryGunnerBot_AcceptsTarget", GAME_MEMBER(ArtilleryGunnerBot_AcceptsTarget)},
+    {EXE_ROW(fn::weapons::BSP_GunBot_SetFireTarget), "auto_ai", "GunBot_SetFireTarget", GAME_MEMBER(GunBot_SetFireTarget)},
+    {EXE_ROW(fn::ai::GunBot_AttachMuzzleClass), "auto_ai", "GunBot_AttachMuzzleClass", GAME_MEMBER(GunBot_AttachMuzzleClass)},
+    {EXE_ROW(fn::ai::GunBot_ReadProperties), "auto_ai", "GunBot_ReadProperties", GAME_MEMBER(GunBot_ReadProperties)},
+    {EXE_ROW(fn::ai::GunBot_WriteProperties), "auto_ai", "GunBot_WriteProperties", GAME_MEMBER(GunBot_WriteProperties)},
+    {EXE_ROW(fn::ai::GunBot_SetFireTargetArtilleryGunnerClass), "auto_ai", "GunBot_SetFireTargetArtilleryGunnerClass", GAME_MEMBER(GunBot_SetFireTargetArtilleryGunnerClass)},
+    {EXE_ROW(fn::ai::GunBot_MuzzleSolutionAimTick), "auto_ai", "GunBot_MuzzleSolutionAimTick", GAME_MEMBER(GunBot_MuzzleSolutionAimTick)},
 };
 extern "C" const x32::Fn k3a_006DF170 = GAME_MEMBER(GunBot_SetFireTarget); extern "C" void k3_006DF170(x32::Cpu& c) { k3a_006DF170(c); }   // K3 direct target
 const bool installed = install(rows);

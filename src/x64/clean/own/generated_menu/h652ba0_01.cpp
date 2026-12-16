@@ -24,7 +24,7 @@ s32 Hud_UnitIconFrame(Object_1* object) {
 }
 
 x32::Rep rows[] = {
-    {0x652BA0, "auto_menu", "Hud_UnitIconFrame", GAME_STDCALL(Hud_UnitIconFrame)},
+    {EXE_ROW(fn::hud::BSP_Hud_UnitIconFrame_00652BA0), "auto_menu", "Hud_UnitIconFrame", GAME_STDCALL(Hud_UnitIconFrame)},
 };
 extern "C" const x32::Fn k3a_00652BA0 = GAME_STDCALL(Hud_UnitIconFrame); extern "C" void k3_00652BA0(x32::Cpu& c) { k3a_00652BA0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -13,20 +13,20 @@ void enter_CDB4D0(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
     word4 = ecx;
-    ecx = memory<u32>(0xE196D0u);
+    ecx = memory<u32>(game::exe::var::data::data_E196D0);
     if (ecx == 0) goto atCDB4FE;
     eax = word4;
-    edx = memory<u32>(0xE196D4u);
+    edx = memory<u32>(game::exe::var::data::data_E196D4);
     word8 = eax;
-    wordC = 0xE196CCu;
-    enter(c, entry - 0xC, 0x432050u, 0xCDB4EFu);  // STL_NativeStringRange_Destroy_00432050
-    ecx = memory<u32>(0xE196D0u);
+    wordC = game::exe::var::mission::objectiveLists;
+    enter(c, entry - 0xC, game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, game::exe::fn::shared::fn_CDB4D0 + 0x1F);  // STL_NativeStringRange_Destroy_00432050
+    ecx = memory<u32>(game::exe::var::data::data_E196D0);
     word8 = ecx;
-    enter(c, entry - 8, 0xBF65ACu, 0xCDB4FBu);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_CDB4D0 + 0x2B);  // _free
 atCDB4FE:
-    memory<u32>(0xE196D0u) = 0;
-    memory<u32>(0xE196D4u) = 0;
-    memory<u32>(0xE196D8u) = 0;
+    memory<u32>(game::exe::var::data::data_E196D0) = 0;
+    memory<u32>(game::exe::var::data::data_E196D4) = 0;
+    memory<u32>(game::exe::var::data::data_E196D8) = 0;
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -39,27 +39,27 @@ void enter_CDB520(Cpu& c) {
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
     word4 = ecx;
-    ecx = memory<u32>(0xE196E0u);
+    ecx = memory<u32>(game::exe::var::data::data_E196E0);
     if (ecx == 0) goto atCDB54E;
     eax = word4;
-    edx = memory<u32>(0xE196E4u);
+    edx = memory<u32>(game::exe::var::data::data_E196E4);
     word8 = eax;
-    wordC = 0xE196DCu;
-    enter(c, entry - 0xC, 0x432050u, 0xCDB53Fu);  // STL_NativeStringRange_Destroy_00432050
-    ecx = memory<u32>(0xE196E0u);
+    wordC = game::exe::var::data::data_E196DC;
+    enter(c, entry - 0xC, game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, game::exe::fn::shared::fn_CDB520 + 0x1F);  // STL_NativeStringRange_Destroy_00432050
+    ecx = memory<u32>(game::exe::var::data::data_E196E0);
     word8 = ecx;
-    enter(c, entry - 8, 0xBF65ACu, 0xCDB54Bu);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_CDB520 + 0x2B);  // _free
 atCDB54E:
-    memory<u32>(0xE196E0u) = 0;
-    memory<u32>(0xE196E4u) = 0;
-    memory<u32>(0xE196E8u) = 0;
+    memory<u32>(game::exe::var::data::data_E196E0) = 0;
+    memory<u32>(game::exe::var::data::data_E196E4) = 0;
+    memory<u32>(game::exe::var::data::data_E196E8) = 0;
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCDB4D0, "lanec_shared", "sub_CDB4D0", enter_CDB4D0},
-    {0xCDB520, "lanec_shared", "sub_CDB520", enter_CDB520},
+    {s32(game::exe::fn::shared::fn_CDB4D0), "lanec_shared", "sub_CDB4D0", enter_CDB4D0},
+    {s32(game::exe::fn::shared::fn_CDB520), "lanec_shared", "sub_CDB520", enter_CDB520},
 };
 const bool installed = install(rows);
 }  // namespace

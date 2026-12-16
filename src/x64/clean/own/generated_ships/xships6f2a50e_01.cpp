@@ -14,7 +14,7 @@ EntityPose* CommandBuilding_TakeLandingPad(CommandBuilding* self, EntityPose* en
     ++child_764->field_18;
     Vec3* p{};
     if (!entityPose) {
-        p = pointer<Vec3>(0xF87574);
+        p = pointer<Vec3>(game::exe::var::nowhere);
     }
     else {
         if (entityPose->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose, result);
@@ -98,9 +98,9 @@ s32 CommandClass_CloseToShip_Name() {
 }
 
 x32::Rep rows[] = {
-    {0x6F2A50, "auto_ships", "CommandBuilding_TakeLandingPad", GAME_MEMBER(CommandBuilding_TakeLandingPad)},
-    {0x6F35E0, "auto_ships", "GarrisonEntry_CopyConstruct", GAME_MEMBER(GarrisonEntry_CopyConstruct)},
-    {0x6F8E50, "auto_ships", "CommandClass_CloseToShip_Name", GAME_STDCALL(CommandClass_CloseToShip_Name)},
+    {EXE_ROW(fn::base::takeLandingPlace), "auto_ships", "CommandBuilding_TakeLandingPad", GAME_MEMBER(CommandBuilding_TakeLandingPad)},
+    {EXE_ROW(fn::other::BSP_GarrisonEntry_CopyConstruct), "auto_ships", "GarrisonEntry_CopyConstruct", GAME_MEMBER(GarrisonEntry_CopyConstruct)},
+    {EXE_ROW(fn::ships::CommandClass_CloseToShip_Name), "auto_ships", "CommandClass_CloseToShip_Name", GAME_STDCALL(CommandClass_CloseToShip_Name)},
 };
 extern "C" const x32::Fn k3a_006F2A50 = GAME_MEMBER(CommandBuilding_TakeLandingPad); extern "C" void k3_006F2A50(x32::Cpu& c) { k3a_006F2A50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F35E0 = GAME_MEMBER(GarrisonEntry_CopyConstruct); extern "C" void k3_006F35E0(x32::Cpu& c) { k3a_006F35E0(c); }   // K3 direct target

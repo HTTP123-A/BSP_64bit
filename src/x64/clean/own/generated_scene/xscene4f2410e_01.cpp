@@ -158,7 +158,7 @@ void function_4F5D10() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -173,7 +173,7 @@ void function_4F5D80() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -247,18 +247,18 @@ s32 function_4F6A70(s32 arg1, s32 arg2, s32 arg3) {
 void enter_4F2800(Cpu& c) { enterPrivate(c, 0, [&] { return SceneDatabase_RegisterEntityClasses(incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4F2410, "auto_scene", "LandConvoy_Construct", GAME_MEMBER(LandConvoy_Construct)},
-    {0x4F24D0, "auto_scene", "function_4F24D0", GAME_MEMBER(function_4F24D0)},
-    {0x4F2800, "auto_scene", "SceneDatabase_RegisterEntityClasses", enter_4F2800},
-    {0x4F3EF0, "auto_scene", "Geometry_BarycentricCoordinates2D", GAME_REGISTERS(Geometry_BarycentricCoordinates2D)},
-    {0x4F4C60, "auto_scene", "Geometry_NormalizedSignedAngle2D", GAME_STDCALL(Geometry_NormalizedSignedAngle2D)},
-    {0x4F5500, "auto_scene", "PolygonPartition_CanExtendPrevious", GAME_MEMBER(PolygonPartition_CanExtendPrevious)},
-    {0x4F5D10, "auto_scene", "function_4F5D10", GAME_STDCALL(function_4F5D10)},
-    {0x4F5D80, "auto_scene", "function_4F5D80", GAME_STDCALL(function_4F5D80)},
-    {0x4F6560, "auto_scene", "PolygonPartition_StartPiece", GAME_MEMBER(PolygonPartition_StartPiece)},
-    {0x4F65F0, "auto_scene", "PolygonPartition_InitializeLinks", GAME_MEMBER(PolygonPartition_InitializeLinks)},
-    {0x4F6900, "auto_scene", "function_4F6900", GAME_CDECL(function_4F6900)},
-    {0x4F6A70, "auto_scene", "function_4F6A70", GAME_CDECL(function_4F6A70)},
+    {EXE_ROW(fn::other::BSP_LandConvoy_Construct), "auto_scene", "LandConvoy_Construct", GAME_MEMBER(LandConvoy_Construct)},
+    {EXE_ROW(fn::scene::function_4F24D0), "auto_scene", "function_4F24D0", GAME_MEMBER(function_4F24D0)},
+    {s32(game::exe::fn::other::BSP_SceneDatabase_RegisterEntityClasses), "auto_scene", "SceneDatabase_RegisterEntityClasses", enter_4F2800},
+    {EXE_ROW(fn::scene::Geometry_BarycentricCoordinates2D), "auto_scene", "Geometry_BarycentricCoordinates2D", GAME_REGISTERS(Geometry_BarycentricCoordinates2D)},
+    {EXE_ROW(fn::other::BSP_Geometry_NormalizedSignedAngle2D), "auto_scene", "Geometry_NormalizedSignedAngle2D", GAME_STDCALL(Geometry_NormalizedSignedAngle2D)},
+    {EXE_ROW(fn::scene::PolygonPartition_CanExtendPrevious), "auto_scene", "PolygonPartition_CanExtendPrevious", GAME_MEMBER(PolygonPartition_CanExtendPrevious)},
+    {EXE_ROW(fn::scene::fn_4F5D10), "auto_scene", "function_4F5D10", GAME_STDCALL(function_4F5D10)},
+    {EXE_ROW(fn::scene::function_4F5D80), "auto_scene", "function_4F5D80", GAME_STDCALL(function_4F5D80)},
+    {EXE_ROW(fn::scene::PolygonPartition_StartPiece), "auto_scene", "PolygonPartition_StartPiece", GAME_MEMBER(PolygonPartition_StartPiece)},
+    {EXE_ROW(fn::scene::PolygonPartition_InitializeLinks), "auto_scene", "PolygonPartition_InitializeLinks", GAME_MEMBER(PolygonPartition_InitializeLinks)},
+    {EXE_ROW(fn::scene::fn_4F6900), "auto_scene", "function_4F6900", GAME_CDECL(function_4F6900)},
+    {EXE_ROW(fn::scene::fn_4F6A70), "auto_scene", "function_4F6A70", GAME_CDECL(function_4F6A70)},
 };
 extern "C" const x32::Fn k3a_004F2410 = GAME_MEMBER(LandConvoy_Construct); extern "C" void k3_004F2410(x32::Cpu& c) { k3a_004F2410(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F4C60 = GAME_STDCALL(Geometry_NormalizedSignedAngle2D); extern "C" void k3_004F4C60(x32::Cpu& c) { k3a_004F4C60(c); }   // K3 direct target

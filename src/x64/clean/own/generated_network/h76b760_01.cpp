@@ -62,7 +62,7 @@ SessionMessage04* SessionMessage04_BuildAddPlayer(SessionMessage04* self, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0x76B760, "auto_network", "SessionMessage04_BuildAddPlayer", GAME_MEMBER(SessionMessage04_BuildAddPlayer)},
+    {EXE_ROW(fn::network::BSP_SessionMessage04_BuildAddPlayer), "auto_network", "SessionMessage04_BuildAddPlayer", GAME_MEMBER(SessionMessage04_BuildAddPlayer)},
 };
 extern "C" const x32::Fn k3a_0076B760 = GAME_MEMBER(SessionMessage04_BuildAddPlayer); extern "C" void k3_0076B760(x32::Cpu& c) { k3a_0076B760(c); }   // K3 direct target
 const bool installed = install(rows);

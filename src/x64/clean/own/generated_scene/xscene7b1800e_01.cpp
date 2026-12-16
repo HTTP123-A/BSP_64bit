@@ -260,23 +260,23 @@ void function_7B2350() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x7B1800, "auto_scene", "path_cursor_save", GAME_MEMBER(path_cursor_save)},
-    {0x7B1A80, "auto_scene", "Point3PtrArray_Destruct", GAME_MEMBER(Point3PtrArray_Destruct)},
-    {0x7B1B10, "auto_scene", "Point3PtrArray_AllocPoint", GAME_STDCALL(Point3PtrArray_AllocPoint)},
-    {0x7B1B40, "auto_scene", "Point3PtrArray_EraseAt", GAME_MEMBER(Point3PtrArray_EraseAt)},
-    {0x7B1BF0, "auto_scene", "PathSourceRef_CopyFrom", GAME_MEMBER(PathSourceRef_CopyFrom)},
-    {0x7B1C50, "auto_scene", "EntityCommand_PathCursorStart", GAME_MEMBER(EntityCommand_PathCursorStart)},
-    {0x7B1D30, "auto_scene", "EntityCommand_PathCursorStartThunk", GAME_MEMBER(EntityCommand_PathCursorStartThunk)},
-    {0x7B1EC0, "auto_scene", "Point3Vector_ClipToWorldBounds", GAME_MEMBER(Point3Vector_ClipToWorldBounds)},
-    {0x7B1FB0, "auto_scene", "Point3Vector_PruneFromIndex", GAME_MEMBER(Point3Vector_PruneFromIndex)},
-    {0x7B21A0, "auto_scene", "Point3PtrArray_Clear", GAME_MEMBER(Point3PtrArray_Clear)},
-    {0x7B2250, "auto_scene", "EntityPathSource_CreateForSlot", GAME_REGISTERS(EntityPathSource_CreateForSlot)},
-    {0x7B2350, "auto_scene", "function_7B2350", GAME_STDCALL(function_7B2350)},
+    {EXE_ROW(fn::scene::path_cursor_save), "auto_scene", "path_cursor_save", GAME_MEMBER(path_cursor_save)},
+    {EXE_ROW(fn::point3PtrArray::destruct), "auto_scene", "Point3PtrArray_Destruct", GAME_MEMBER(Point3PtrArray_Destruct)},
+    {EXE_ROW(fn::scene::Point3PtrArray_AllocPoint), "auto_scene", "Point3PtrArray_AllocPoint", GAME_STDCALL(Point3PtrArray_AllocPoint)},
+    {EXE_ROW(fn::other::BSP_Point3PtrArray_EraseAt), "auto_scene", "Point3PtrArray_EraseAt", GAME_MEMBER(Point3PtrArray_EraseAt)},
+    {EXE_ROW(fn::other::BSP_PathSourceRef_CopyFrom), "auto_scene", "PathSourceRef_CopyFrom", GAME_MEMBER(PathSourceRef_CopyFrom)},
+    {EXE_ROW(fn::other::BSP_EntityCommand_PathCursorStart), "auto_scene", "EntityCommand_PathCursorStart", GAME_MEMBER(EntityCommand_PathCursorStart)},
+    {EXE_ROW(fn::path::start), "auto_scene", "EntityCommand_PathCursorStartThunk", GAME_MEMBER(EntityCommand_PathCursorStartThunk)},
+    {EXE_ROW(fn::other::BSP_Point3Vector_ClipToWorldBounds), "auto_scene", "Point3Vector_ClipToWorldBounds", GAME_MEMBER(Point3Vector_ClipToWorldBounds)},
+    {EXE_ROW(fn::other::BSP_Point3Vector_PruneFromIndex), "auto_scene", "Point3Vector_PruneFromIndex", GAME_MEMBER(Point3Vector_PruneFromIndex)},
+    {EXE_ROW(fn::scene::Point3PtrArray_Clear), "auto_scene", "Point3PtrArray_Clear", GAME_MEMBER(Point3PtrArray_Clear)},
+    {EXE_ROW(fn::path::sourceFromPoints), "auto_scene", "EntityPathSource_CreateForSlot", GAME_REGISTERS(EntityPathSource_CreateForSlot)},
+    {EXE_ROW(fn::scene::function_7B2350), "auto_scene", "function_7B2350", GAME_STDCALL(function_7B2350)},
 };
 extern "C" const x32::Fn k3a_007B1A80 = GAME_MEMBER(Point3PtrArray_Destruct); extern "C" void k3_007B1A80(x32::Cpu& c) { k3a_007B1A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B1B40 = GAME_MEMBER(Point3PtrArray_EraseAt); extern "C" void k3_007B1B40(x32::Cpu& c) { k3a_007B1B40(c); }   // K3 direct target

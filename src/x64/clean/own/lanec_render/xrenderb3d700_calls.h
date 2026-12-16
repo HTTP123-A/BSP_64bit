@@ -6,6 +6,6 @@
 namespace game::xrenderb3d700 {
 
 namespace exe {
-inline s32 MaterialRenderRows_Copy(Word self, Word a1) { return call<s32>(0xB41C10, self, {a1}); }
+inline s32 MaterialRenderRows_Copy(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_MaterialRenderRows_Copy, self, {a1}); }
 }
 }

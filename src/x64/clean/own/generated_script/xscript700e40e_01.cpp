@@ -84,9 +84,9 @@ void DummyTargetBulletClass_ReadLuaFields(DummyTargetClass* self, LuaObject* lua
 }
 
 x32::Rep rows[] = {
-    {0x700E40, "auto_script", "DummyTargetVehicleClass_ReadLuaFields", GAME_MEMBER(DummyTargetVehicleClass_ReadLuaFields)},
-    {0x700F70, "auto_script", "DummyTargetVehicle_CommitPose", GAME_MEMBER(DummyTargetVehicle_CommitPose)},
-    {0x701060, "auto_script", "DummyTargetBulletClass_ReadLuaFields", GAME_MEMBER(DummyTargetBulletClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::DummyTargetVehicleClass_ReadLuaFields), "auto_script", "DummyTargetVehicleClass_ReadLuaFields", GAME_MEMBER(DummyTargetVehicleClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::DummyTargetVehicle_CommitPose), "auto_script", "DummyTargetVehicle_CommitPose", GAME_MEMBER(DummyTargetVehicle_CommitPose)},
+    {EXE_ROW(fn::script::DummyTargetBulletClass_ReadLuaFields), "auto_script", "DummyTargetBulletClass_ReadLuaFields", GAME_MEMBER(DummyTargetBulletClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

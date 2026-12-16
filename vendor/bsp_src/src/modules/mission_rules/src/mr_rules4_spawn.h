@@ -28,10 +28,10 @@ void spawn_member_sort_9480b0(E& e, u32 first, u32 last, u32 ideal, u32 pred) {
         if (id <= 0) {
             if ((i32)((last - first) & 0xFFFFFFF0u) > 16) {
                 const u32 a[3] = {pred, 0, 0};
-                e.call(0x946570, first, a, 3, RET_VOID, last);
+                e.call(::game::exe::fn::mission::spawn_member_make_heap, first, a, 3, RET_VOID, last);
             }
             const u32 a[1] = {pred};
-            e.call(0x947750, first, a, 1, RET_VOID, last);
+            e.call(::game::exe::fn::mission::spawn_member_sort_heap, first, a, 1, RET_VOID, last);
             return;
         }
         u32 lo, hi;
@@ -39,7 +39,7 @@ void spawn_member_sort_9480b0(E& e, u32 first, u32 last, u32 ideal, u32 pred) {
             const u32 mk = e.local_mark();
             const u32 out = e.local(8);
             const u32 a[2] = {last, pred};
-            e.call(0x9473B0, out, a, 2, RET_VOID, first);
+            e.call(::game::exe::fn::other::spawn_member_unguarded_partition_009473b0, out, a, 2, RET_VOID, first);
             lo = e.r32(out);
             hi = e.r32(out + 4);
             e.local_release(mk);
@@ -57,7 +57,7 @@ void spawn_member_sort_9480b0(E& e, u32 first, u32 last, u32 ideal, u32 pred) {
     }
     if (cnt > 1) {
         const u32 a[1] = {pred};
-        e.call(0x947680, first, a, 1, RET_VOID, last);
+        e.call(::game::exe::fn::mission::spawn_member_insertion_sort, first, a, 1, RET_VOID, last);
     }
 }
 
@@ -85,8 +85,8 @@ inline float spawn_half_sum(E& e, u32 p, u32 q, u32 off) {
 
 template <class R, class E>
 u32 spawn_request_ctor_948cc0_t(E& e, u32 s, const u32* a) {
-    call_v(e, 0x9487D0, s, {a[0]});
-    call_v(e, 0x8F8610, s + 0x10, {a[2]});
+    call_v(e, ::game::exe::fn::mission::function_9487D0, s, {a[0]});
+    call_v(e, ::game::exe::fn::app::BSP_SpawnRefFrame_CopyConstruct, s + 0x10, {a[2]});
     e.w32(s + 0x68, a[3]);
     e.w32(s + 0x6C, a[4]);
     e.w32(s + 0x70, a[5]);
@@ -112,7 +112,7 @@ u32 spawn_request_ctor_948cc0_t(E& e, u32 s, const u32* a) {
     {
         const u32 f = e.r32(s + 4), l = e.r32(s + 8);
         const u32 sa[2] = {(u32)((i32)(l - f) >> 4), pred};
-        e.call(0x9480B0, f, sa, 2, RET_VOID, l);
+        e.call(::game::exe::fn::other::spawn_member_sort_009480b0, f, sa, 2, RET_VOID, l);
     }
     auto trap_idx = [&](u32 k) {   // checked operator[]: first == 0 || k >= size (unsigned)
         const u32 f = e.r32(s + 4);
@@ -124,7 +124,7 @@ u32 spawn_request_ctor_948cc0_t(E& e, u32 s, const u32* a) {
     float z = 0.0f;
     u32 grp = 0, j = 1;
     for (;;) {
-        const u32 cnt = call_i(e, 0x941350, s, {});
+        const u32 cnt = call_i(e, ::game::exe::fn::other::fn_941350, s, {});
         if (grp >= (u32)(((uint64_t)(u32)(cnt + 2u) * 0xAAAAAAABull) >> 33)) break;
         float fa = 0.0f, fb = 0.0f;
         const float ac = e.rf(s + 0xAC);
@@ -135,11 +135,11 @@ u32 spawn_request_ctor_948cc0_t(E& e, u32 s, const u32* a) {
         trap_idx(j - 1);
         const u32 cur = elem(j - 1);
         u32 nb1 = 0, nb2 = 0;
-        if (call_i(e, 0x941350, s, {}) > j) {
+        if (call_i(e, ::game::exe::fn::other::fn_941350, s, {}) > j) {
             trap_idx(j);
             nb1 = elem(j);
         }
-        if (call_i(e, 0x941350, s, {}) > j + 1) {
+        if (call_i(e, ::game::exe::fn::other::fn_941350, s, {}) > j + 1) {
             trap_idx(j + 1);
             nb2 = elem(j + 1);
         }
@@ -165,7 +165,7 @@ u32 spawn_request_ctor_948cc0_t(E& e, u32 s, const u32* a) {
             e.wf(vec, x);
             e.w32(vec + 4, 0);
             e.wf(vec + 8, z);
-            call_v(e, 0x4215D0, s + 0x8C, {vec});   // vector<vec3>::push_back
+            call_v(e, ::game::exe::fn::effect::appendMuzzle, s + 0x8C, {vec});   // vector<vec3>::push_back
         };
         if (nb1 && !nb2) {
             push(-fa * 0.5f);   // fchs + fmul 0.5 (exact scaling, one rounding at FSTP)

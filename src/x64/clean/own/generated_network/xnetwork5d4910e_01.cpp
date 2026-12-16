@@ -15,11 +15,11 @@ bool LobbySlotSwap_HasPair(LobbySlotSwap* self) {
 // to polish: 2 places without a name
 void LobbySettings_CopyStoredOptions(LobbySettings* self) {
     auto* object = as<Object_3>(advance(self, -0xE1955C));
-    auto* object2 = pointer<Object_4>(0xE1955C);
+    auto* object2 = pointer<Object_4>(game::exe::var::data::data_E1955C);
     for (;;) {
         object2->field_0 = at<s32>(object, s32(addressOf(object2)));
         object2 = advance(object2, 4);
-        if (s32(addressOf(object2)) >= 0xe19594) return;
+        if (s32(addressOf(object2)) >= s32(game::exe::var::data::data_E19594)) return;
     }
 }
 
@@ -260,18 +260,18 @@ void MultiGameLobbyScreen_RefreshLocalReady(MultiGameLobbyScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5D4910, "auto_network", "LobbySlotSwap_HasPair", GAME_MEMBER(LobbySlotSwap_HasPair)},
-    {0x5D49E0, "auto_network", "LobbySettings_CopyStoredOptions", GAME_MEMBER(LobbySettings_CopyStoredOptions)},
-    {0x5D50E0, "auto_network", "SessionRecord_GetFlag274", GAME_MEMBER(SessionRecord_GetFlag274)},
-    {0x5D5160, "auto_network", "function_5D5160", GAME_MEMBER(function_5D5160)},
-    {0x5D51F0, "auto_network", "MultiLobby_IsLocalSlotValid", GAME_STDCALL(MultiLobby_IsLocalSlotValid)},
-    {0x5D5220, "auto_network", "MultiLobby_IsLocalPlayerReady", GAME_STDCALL(MultiLobby_IsLocalPlayerReady)},
-    {0x5D5260, "auto_network", "Lobby_CountUnreadyPlayers", GAME_STDCALL(Lobby_CountUnreadyPlayers)},
-    {0x5D5340, "auto_network", "MultiGameLobby_ResetSlotsOnEnter", GAME_STDCALL(MultiGameLobby_ResetSlotsOnEnter)},
-    {0x5D5490, "auto_network", "MultiGameLobby_IsSettingsOpen", GAME_MEMBER(MultiGameLobby_IsSettingsOpen)},
-    {0x5D5500, "auto_network", "LobbySettings_MenuRowForSlot", GAME_MEMBER(LobbySettings_MenuRowForSlot)},
-    {0x5D5630, "auto_network", "LobbySettings_SlotForMenuRow", GAME_MEMBER(LobbySettings_SlotForMenuRow)},
-    {0x5D5790, "auto_network", "MultiGameLobbyScreen_RefreshLocalReady", GAME_MEMBER(MultiGameLobbyScreen_RefreshLocalReady)},
+    {EXE_ROW(fn::network::BSP_LobbySlotSwap_HasPair), "auto_network", "LobbySlotSwap_HasPair", GAME_MEMBER(LobbySlotSwap_HasPair)},
+    {EXE_ROW(fn::network::BSP_LobbySettings_CopyStoredOptions), "auto_network", "LobbySettings_CopyStoredOptions", GAME_MEMBER(LobbySettings_CopyStoredOptions)},
+    {EXE_ROW(fn::network::SessionRecord_GetFlag274), "auto_network", "SessionRecord_GetFlag274", GAME_MEMBER(SessionRecord_GetFlag274)},
+    {EXE_ROW(fn::network::fn_5D5160), "auto_network", "function_5D5160", GAME_MEMBER(function_5D5160)},
+    {EXE_ROW(fn::network::BSP_MultiLobby_IsLocalSlotValid), "auto_network", "MultiLobby_IsLocalSlotValid", GAME_STDCALL(MultiLobby_IsLocalSlotValid)},
+    {EXE_ROW(fn::network::BSP_MultiLobby_IsLocalPlayerReady), "auto_network", "MultiLobby_IsLocalPlayerReady", GAME_STDCALL(MultiLobby_IsLocalPlayerReady)},
+    {EXE_ROW(fn::network::BSP_Lobby_CountUnreadyPlayers), "auto_network", "Lobby_CountUnreadyPlayers", GAME_STDCALL(Lobby_CountUnreadyPlayers)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_ResetSlotsOnEnter), "auto_network", "MultiGameLobby_ResetSlotsOnEnter", GAME_STDCALL(MultiGameLobby_ResetSlotsOnEnter)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_IsSettingsOpen), "auto_network", "MultiGameLobby_IsSettingsOpen", GAME_MEMBER(MultiGameLobby_IsSettingsOpen)},
+    {EXE_ROW(fn::hud::BSP_LobbySettings_MenuRowForSlot), "auto_network", "LobbySettings_MenuRowForSlot", GAME_MEMBER(LobbySettings_MenuRowForSlot)},
+    {EXE_ROW(fn::hud::BSP_LobbySettings_SlotForMenuRow), "auto_network", "LobbySettings_SlotForMenuRow", GAME_MEMBER(LobbySettings_SlotForMenuRow)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobbyScreen_RefreshLocalReady), "auto_network", "MultiGameLobbyScreen_RefreshLocalReady", GAME_MEMBER(MultiGameLobbyScreen_RefreshLocalReady)},
 };
 extern "C" const x32::Fn k3a_005D5160 = GAME_MEMBER(function_5D5160); extern "C" void k3_005D5160(x32::Cpu& c) { k3a_005D5160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D5340 = GAME_STDCALL(MultiGameLobby_ResetSlotsOnEnter); extern "C" void k3_005D5340(x32::Cpu& c) { k3a_005D5340(c); }   // K3 direct target

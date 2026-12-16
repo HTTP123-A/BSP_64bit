@@ -123,7 +123,7 @@ void MarkerClasses_Clear() {
     auto* child_0 = g_E19978->field_0.get();
     Object_9 local{};
     local.field_4.address = addressOf(child_0);
-    local.field_0 = 0xe19974;
+    local.field_0 = game::exe::var::data::data_E19974;
     for (;;) {
         auto* object_10 = g_E19978.get();
         if (child_0 == object_10) break;
@@ -135,7 +135,7 @@ void MarkerClasses_Clear() {
         exe::function_6D7C10(&local);
         child_0 = local.field_4.get();
     }
-    exe::MarkerClassRegistry_FullRootKeyDestruction(0xE19974u, g_E19978->field_4);
+    exe::MarkerClassRegistry_FullRootKeyDestruction(game::exe::var::data::data_E19974, g_E19978->field_4);
     auto* object_102 = g_E19978.get();
     object_102->field_4.address = addressOf(object_102);
     auto* object_103 = g_E19978.get();
@@ -186,18 +186,18 @@ SessionMessage* SessionMessage_BOMB_CREATE_Construct(SessionMessage* self, s32 a
 }
 
 x32::Rep rows[] = {
-    {0x6D4420, "auto_network", "SessionMessage_AIRFIELD_CREATE_Destruct", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Destruct)},
-    {0x6D44B0, "auto_network", "SessionMessage_AIRFIELD_CREATE_StockSnapshot", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_StockSnapshot)},
-    {0x6D44D0, "auto_network", "SessionMessage_CREATE_IsType", GAME_STDCALL(SessionMessage_CREATE_IsType)},
-    {0x6D4770, "auto_network", "SessionMessage_AIRFIELD_CREATE_IsType", GAME_STDCALL(SessionMessage_AIRFIELD_CREATE_IsType)},
-    {0x6D47A0, "auto_network", "SessionMessage_AIRFIELD_CREATE_Write", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Write)},
-    {0x6D4C70, "auto_network", "SessionMessage_AIRFIELD_CREATE_Construct", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Construct)},
-    {0x6D5130, "auto_network", "SessionMessage_AIRFIELD_CREATE_Read", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Read)},
-    {0x6DB2F0, "auto_network", "MarkerClasses_Clear", GAME_STDCALL(MarkerClasses_Clear)},
-    {0x6E0660, "auto_network", "SessionMessage_BOMB_CREATE_IsType", GAME_STDCALL(SessionMessage_BOMB_CREATE_IsType)},
-    {0x6E0690, "auto_network", "SessionMessage_BOMB_CREATE_Write", GAME_MEMBER(SessionMessage_BOMB_CREATE_Write)},
-    {0x6E06F0, "auto_network", "SessionMessage_BOMB_CREATE_Read", GAME_MEMBER(SessionMessage_BOMB_CREATE_Read)},
-    {0x6E0D20, "auto_network", "SessionMessage_BOMB_CREATE_Construct", GAME_MEMBER(SessionMessage_BOMB_CREATE_Construct)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_AIRFIELD_CREATE_Destruct), "auto_network", "SessionMessage_AIRFIELD_CREATE_Destruct", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRFIELD_CREATE_StockSnapshot), "auto_network", "SessionMessage_AIRFIELD_CREATE_StockSnapshot", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_StockSnapshot)},
+    {EXE_ROW(fn::network::SessionMessage_CREATE_IsType), "auto_network", "SessionMessage_CREATE_IsType", GAME_STDCALL(SessionMessage_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_AIRFIELD_CREATE_IsType), "auto_network", "SessionMessage_AIRFIELD_CREATE_IsType", GAME_STDCALL(SessionMessage_AIRFIELD_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_AIRFIELD_CREATE_Write), "auto_network", "SessionMessage_AIRFIELD_CREATE_Write", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Write)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_AIRFIELD_CREATE_Construct), "auto_network", "SessionMessage_AIRFIELD_CREATE_Construct", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRFIELD_CREATE_Read), "auto_network", "SessionMessage_AIRFIELD_CREATE_Read", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Read)},
+    {EXE_ROW(fn::other::BSP_MarkerClasses_Clear), "auto_network", "MarkerClasses_Clear", GAME_STDCALL(MarkerClasses_Clear)},
+    {EXE_ROW(fn::network::SessionMessage_BOMB_CREATE_IsType), "auto_network", "SessionMessage_BOMB_CREATE_IsType", GAME_STDCALL(SessionMessage_BOMB_CREATE_IsType)},
+    {EXE_ROW(fn::weapons::BSP_SessionMessage_BOMB_CREATE_Write), "auto_network", "SessionMessage_BOMB_CREATE_Write", GAME_MEMBER(SessionMessage_BOMB_CREATE_Write)},
+    {EXE_ROW(fn::message::readBombCreate), "auto_network", "SessionMessage_BOMB_CREATE_Read", GAME_MEMBER(SessionMessage_BOMB_CREATE_Read)},
+    {EXE_ROW(fn::weapons::BSP_SessionMessage_BOMB_CREATE_Construct), "auto_network", "SessionMessage_BOMB_CREATE_Construct", GAME_MEMBER(SessionMessage_BOMB_CREATE_Construct)},
 };
 extern "C" const x32::Fn k3a_006D4420 = GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Destruct); extern "C" void k3_006D4420(x32::Cpu& c) { k3a_006D4420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006D4C70 = GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Construct); extern "C" void k3_006D4C70(x32::Cpu& c) { k3a_006D4C70(c); }   // K3 direct target

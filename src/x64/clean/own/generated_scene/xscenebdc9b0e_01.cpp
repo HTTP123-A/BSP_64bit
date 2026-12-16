@@ -19,11 +19,11 @@ void VFS_LeaveFileBlock(VFS* self, Object_5* object) {
     auto* string = &self->field_C;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     --self->field_14;
     if (self->field_79 != 0) {
         s32 value_4 = object->field_4;
-        if (value_4 == 0) value_4 = 0x109cef0;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_109CEF0;
         exe::function_4254B0(value_4, kText_FileBlock_s, value_4);
     }
     auto* child_4 = self->field_7C.field_4.get();
@@ -256,18 +256,18 @@ void VFS_EnumerateResources(VFS* self, String* string, s32 arg2, s32 arg3, s32 a
 }
 
 x32::Rep rows[] = {
-    {0xBDC9B0, "auto_scene", "VFS_LeaveFileBlock", GAME_MEMBER(VFS_LeaveFileBlock)},
-    {0xBDCBB0, "auto_scene", "VfsExtensionPrefixPair_Construct", GAME_MEMBER(VfsExtensionPrefixPair_Construct)},
-    {0xBDCC60, "auto_scene", "NativeVfsStringPair_CopyConstruct", GAME_MEMBER(NativeVfsStringPair_CopyConstruct)},
-    {0xBDCD10, "auto_scene", "NativeVfsPairVector_Reserve", GAME_MEMBER(NativeVfsPairVector_Reserve)},
-    {0xBDCE40, "auto_scene", "NativeVfsMountRecord_CopyConstruct", GAME_MEMBER(NativeVfsMountRecord_CopyConstruct)},
-    {0xBDCEA0, "auto_scene", "VfsExtensionPrefixPair_CopyConstruct", GAME_MEMBER(VfsExtensionPrefixPair_CopyConstruct)},
-    {0xBDD020, "auto_scene", "VFS_RemoveContentPackageName", GAME_MEMBER(VFS_RemoveContentPackageName)},
-    {0xBDD340, "auto_scene", "VFS_GetFileDate", GAME_MEMBER(VFS_GetFileDate)},
-    {0xBDD520, "auto_scene", "VFS_ExistsInFlaggedMounts", GAME_MEMBER(VFS_ExistsInFlaggedMounts)},
-    {0xBDD600, "auto_scene", "VFS_ProbeAndReplaceFileName", GAME_MEMBER(VFS_ProbeAndReplaceFileName)},
-    {0xBDD850, "auto_scene", "VFS_SelectDeviceInMounts", GAME_MEMBER(VFS_SelectDeviceInMounts)},
-    {0xBDD990, "auto_scene", "VFS_EnumerateResources", GAME_MEMBER(VFS_EnumerateResources)},
+    {EXE_ROW(fn::files::BSP_VFS_LeaveFileBlock), "auto_scene", "VFS_LeaveFileBlock", GAME_MEMBER(VFS_LeaveFileBlock)},
+    {EXE_ROW(fn::files::BSP_VfsExtensionPrefixPair_Construct), "auto_scene", "VfsExtensionPrefixPair_Construct", GAME_MEMBER(VfsExtensionPrefixPair_Construct)},
+    {EXE_ROW(fn::files::BSP_NativeVfsStringPair_CopyConstruct), "auto_scene", "NativeVfsStringPair_CopyConstruct", GAME_MEMBER(NativeVfsStringPair_CopyConstruct)},
+    {EXE_ROW(fn::files::BSP_NativeVfsPairVector_Reserve), "auto_scene", "NativeVfsPairVector_Reserve", GAME_MEMBER(NativeVfsPairVector_Reserve)},
+    {EXE_ROW(fn::files::BSP_NativeVfsMountRecord_CopyConstruct), "auto_scene", "NativeVfsMountRecord_CopyConstruct", GAME_MEMBER(NativeVfsMountRecord_CopyConstruct)},
+    {EXE_ROW(fn::files::BSP_VfsExtensionPrefixPair_CopyConstruct), "auto_scene", "VfsExtensionPrefixPair_CopyConstruct", GAME_MEMBER(VfsExtensionPrefixPair_CopyConstruct)},
+    {EXE_ROW(fn::files::BSP_VFS_RemoveContentPackageName), "auto_scene", "VFS_RemoveContentPackageName", GAME_MEMBER(VFS_RemoveContentPackageName)},
+    {EXE_ROW(fn::effects::fileDate), "auto_scene", "VFS_GetFileDate", GAME_MEMBER(VFS_GetFileDate)},
+    {EXE_ROW(fn::scene::VFS_ExistsInFlaggedMounts), "auto_scene", "VFS_ExistsInFlaggedMounts", GAME_MEMBER(VFS_ExistsInFlaggedMounts)},
+    {EXE_ROW(fn::files::BSP_VFS_ProbeAndReplaceFileName), "auto_scene", "VFS_ProbeAndReplaceFileName", GAME_MEMBER(VFS_ProbeAndReplaceFileName)},
+    {EXE_ROW(fn::files::BSP_VFS_SelectDeviceInMounts), "auto_scene", "VFS_SelectDeviceInMounts", GAME_MEMBER(VFS_SelectDeviceInMounts)},
+    {EXE_ROW(fn::files::BSP_VFS_EnumerateResources), "auto_scene", "VFS_EnumerateResources", GAME_MEMBER(VFS_EnumerateResources)},
 };
 extern "C" const x32::Fn k3a_00BDC9B0 = GAME_MEMBER(VFS_LeaveFileBlock); extern "C" void k3_00BDC9B0(x32::Cpu& c) { k3a_00BDC9B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BDCBB0 = GAME_MEMBER(VfsExtensionPrefixPair_Construct); extern "C" void k3_00BDCBB0(x32::Cpu& c) { k3a_00BDCBB0(c); }   // K3 direct target

@@ -8,23 +8,22 @@ namespace effects {
 using mission::ScriptGlobals;
 using mission::ScriptValue;
 namespace {
-constexpr u32 kEffectKindTable = 0xD0DA58, kEffectKindsTable = 0xD0DA64, kSoundKindTable = 0xD0DA18, kLoadedFilesTable = 0xD0DAF0;
 
 // ---- reading one kind
 struct SoundKind : PartKind { u32 unknown20, unknown24, unknown28; u8 unknown2C[0x10]; };
 static_assert(sizeof(SoundKind) == 0x3C);
 PartKind* constructSound(void* memory) {
     auto* kind = static_cast<SoundKind*>(memory);
-    kind->construct(kSoundKindTable);
+    kind->construct(exe::vtable::SoundKind);
     kind->unknown20 = kind->unknown24 = kind->unknown28 = 0;
     return kind;
 }
 PartKind* newPartKind(const char* type) {                                 // null: there is no such type
     struct Made { const char* type; u32 bytes, constructor, partAt; };    // partAt: where the PartKind stands in the object
     static constexpr Made all[] = {
-        {"Particle", 0x34, 0x86BC80, 0}, {"Tracer", 0xA0, 0x86B8B0, 0x80}, {"WaterTracer", 0xC4, 0x86BCC0, 0}, {"Shake", 0x2C, 0x86BD30, 0}, {"Flare", 0x34, 0x86BD70, 0},
-        {"ThunderStorm", 0x58, 0x86FEC0, 0}, {"Waterdrops", 0x4C, 0x86BDC0, 0}, {"ConstRumble", 0x30, 0x86CF90, 0}, {"SlopeRumble", 0x30, 0x86CFE0, 0},
-        {"SquareRumble", 0x40, 0x86D030, 0}, {"Light", 0x48, 0x86BE00, 0}, {"Splash", 0x2C, 0x86BE40, 0}};
+        {"Particle", 0x34, ::game::exe::fn::effectParticle::construct, 0}, {"Tracer", 0xA0, ::game::exe::fn::effectTracer::construct, 0x80}, {"WaterTracer", 0xC4, ::game::exe::fn::effectWaterTracer::construct, 0}, {"Shake", 0x2C, ::game::exe::fn::effectShake::construct, 0}, {"Flare", 0x34, ::game::exe::fn::effectFlare::construct, 0},
+        {"ThunderStorm", 0x58, ::game::exe::fn::effectThunderStorm::construct, 0}, {"Waterdrops", 0x4C, ::game::exe::fn::effectWaterdrops::construct, 0}, {"ConstRumble", 0x30, ::game::exe::fn::effectConstRumble::construct, 0}, {"SlopeRumble", 0x30, ::game::exe::fn::effectSlopeRumble::construct, 0},
+        {"SquareRumble", 0x40, ::game::exe::fn::effectSquareRumble::construct, 0}, {"Light", 0x48, ::game::exe::fn::effectLight::construct, 0}, {"Splash", 0x2C, ::game::exe::fn::effectSplash::construct, 0}};
     if (compareNames(type, "Sound") == 0) return constructSound(allocate(sizeof(SoundKind)));
     for (const Made& made : all)
         if (compareNames(type, made.type) == 0) return reinterpret_cast<PartKind*>(call<u8*>(made.constructor, allocate(made.bytes)) + made.partAt);
@@ -69,10 +68,10 @@ EffectKind* newEffectKind(const ScriptValue& table, s32 number) {
     const OwnedString nameText(name.text());
     auto* kind = static_cast<EffectKind*>(allocate(sizeof(EffectKind)));
     std::memset(static_cast<void*>(kind), 0, sizeof(*kind));
-    kind->table = kEffectKindTable;
+    kind->table = exe::vtable::EffectKind;
     kind->users = 1;
     callVirtual(kind, kRead, {&table});
-    callVia<u32>(k3_0086B870, 0x86B870, kind, {number, &nameText});
+    callVia<u32>(k3_0086B870, ::game::exe::fn::gameplayEffectDefinition::setIdentity, kind, {number, &nameText});
     return kind;
 }
 void tellMissing(s32 number) {                                            // in the log of the game, at most a few lines
@@ -107,25 +106,24 @@ void tellUnused(s32 number) {                                             // IJN
 }
 void destroyEffectKind(EffectKind* kind) {
     tellUnused(kind->number);
-    kind->table = kEffectKindTable;
-    auto& all = call<EffectKinds*>(calls::kEffectKinds, 0)->kinds;
+    kind->table = exe::vtable::EffectKind;
+    auto& all = call<EffectKinds*>(exe::fn::effects::effectKinds, 0)->kinds;
     if (auto* found = all.find(kind->number, ByNumber()); found != all.endNode()) all.erase(found);
     kind->name.destroy();
     kind->parts.resize(0);
     release(kind->parts.items.get());
-    call(calls::kEndCounted, kind);
+    call(exe::fn::counted::end, kind);
 }
 EffectKinds* constructKinds(EffectKinds* all) {
-    all->table = kEffectKindsTable;
+    all->table = exe::vtable::EffectKinds;
     all->kinds.construct();
     return all;
 }
 void destroyKinds(EffectKinds* all) {
-    constexpr u32 kTheKinds = 0xF87664;
     all->kinds.destroy();
     all->kinds.count = 0;
-    global<u32>(kTheKinds) = 0;
-    all->table = calls::kSingletonTable;
+    global<u32>(exe::var::effects::theKinds) = 0;
+    all->table = exe::vtable::NoTable;
 }
 
 // ---- numbers by name
@@ -136,10 +134,9 @@ struct ByName {
     bool operator()(const String& a, const NamedNumber& b) const { return compareNames(a, b.name) < 0; }
 };
 Tree<NamedNumber>& namedNumbers() {                                       // filled once, at the first question
-    constexpr u32 kTree = 0xF87670, kIsMade = 0xF8767C;
-    auto& tree = global<Tree<NamedNumber>>(kTree);
-    if (!(global<u32>(kIsMade) & 1)) {
-        global<u32>(kIsMade) |= 1;
+    auto& tree = global<Tree<NamedNumber>>(exe::var::effects::tree);
+    if (!(global<u32>(exe::var::effects::isMade) & 1)) {
+        global<u32>(exe::var::effects::isMade) |= 1;
         tree.construct();
     }
     if (!tree.isEmpty()) return tree;
@@ -201,7 +198,7 @@ using LoadedFileArray = Array<LoadedFile>;
 void appendFile(LoadedFileArray* files, const LoadedFile* file) {
     constexpr s32 kFewest = 64;
     if (files->count == files->capacity) files->reserve(std::max(2 * files->capacity, kFewest));
-    file->copyTo((*files)[files->count]);
+    if (LoadedFile* to = files->place(files->count)) file->copyTo(*to);
     ++files->count;
 }
 void resizeFiles(LoadedFileArray* files, s32 wanted) {
@@ -213,7 +210,7 @@ void resizeFiles(LoadedFileArray* files, s32 wanted) {
 LoadedFile* copyFile(LoadedFile* to, const LoadedFile* from) { from->copyTo(*to); return to; }
 
 struct SimplePath : OwnedString {                                         // the same file has the same path
-    explicit SimplePath(const String& name) : OwnedString(name.view()) { call(calls::kNormalizePath, this); }
+    explicit SimplePath(const String& name) : OwnedString(name.view()) { call(exe::fn::effects::normalizePath, this); }
 };
 struct FileLibrary {                                                      // what the files become is the business of the virtual functions
     enum { kFullPath = 1, kLoad, kUse, kForget };                         // (out path, name, how) (path, how) -> object; (object) -> object; (object)
@@ -234,7 +231,7 @@ struct FileLibrary {                                                      // wha
         file.construct(path.view());
         file.names.append(path);
         FileDate date;
-        file.date = *call<FileDate*>(calls::kFileDate, global<Ref<void>>(calls::kFileSystem).get(), {&date, &path});
+        file.date = *call<FileDate*>(exe::fn::effects::fileDate, global<Ref<void>>(exe::var::mission::fileSystem).get(), {&date, &path});
         if (!sameName(path, name)) file.names.append(name);
         file.object.address = object;
         appendFile(&files, &file);
@@ -249,7 +246,7 @@ struct FileLibrary {                                                      // wha
     }
 };
 u32 acquireFile(FileLibrary* library, const String* wanted, u32 how, bool isUsed, bool mayLoad) {
-    call(calls::kPumpMessages, global<Ref<void>>(calls::kSystem));                                        // loading may take long: Windows must not think the program hangs
+    call(exe::fn::effects::pumpMessages, global<Ref<void>>(exe::var::application));                                        // loading may take long: Windows must not think the program hangs
     const SimplePath name(*wanted);
     if (const u32 object = library->find(name)) return library->use(object);
     String fullPath;
@@ -277,7 +274,7 @@ void forgetFile(FileLibrary* library, const String* wanted) {
 }
 void clearFiles(FileLibrary* library) { library->clear(); }
 void destroyFiles(FileLibrary* library) {
-    library->table = kLoadedFilesTable;                                   // the owner has cleared it: from here on nobody can end the objects
+    library->table = exe::vtable::LoadedFiles;                                   // the owner has cleared it: from here on nobody can end the objects
     resizeFiles(&library->files, 0);
     release(library->files.items.get());
 }

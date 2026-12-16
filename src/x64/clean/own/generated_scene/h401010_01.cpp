@@ -12,7 +12,7 @@ void freea(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x401010, "auto_scene", "freea", GAME_CDECL(freea)},
+    {EXE_ROW(fn::scene::freea), "auto_scene", "freea", GAME_CDECL(freea)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -73,7 +73,7 @@ s32 function_4394F0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -92,9 +92,9 @@ void enter_439AC0(Cpu& c) {
     word4 = eax;
     word8 = ecx;
     wordC = 0x400u;
-    word10 = 0xE177E8u;
-    enter(c, entry - 0x10, 0xBF7289u, 0x439AD9u);
-    eax = 0xE177E8u;
+    word10 = game::exe::var::data::data_E177E8;
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7289, game::exe::fn::other::BSP_String_FormatStatic + 0x19);
+    eax = game::exe::var::data::data_E177E8;
     c.esp = entry + 4; return;
 }
 
@@ -117,7 +117,7 @@ Text* Text_FormatPlayTime(Text* self, float x1) {
     const s32 value = s32(x1);
     if (value >= 3600) {
         const s32 value2 = value / 3600;
-        exe::FixedStringBuilder_AppendCString(exe::FixedStringBuilder_AppendInteger(exe::FixedStringBuilder_AppendCString(&fixedStringBuilder, 0xce3a70), value2), kText_x_____);
+        exe::FixedStringBuilder_AppendCString(exe::FixedStringBuilder_AppendInteger(exe::FixedStringBuilder_AppendCString(&fixedStringBuilder, s32(game::exe::var::strings::dot)), value2), kText_x_____);
     }
     const s32 value3 = value / 60;
     const s32 value4 = value3;
@@ -128,7 +128,7 @@ Text* Text_FormatPlayTime(Text* self, float x1) {
     String string3{};
     String string4{};
     if (value >= 3600 && value5 < 10) {
-        auto* concatInt = exe::NativeString_ConcatInt(exe::NativeString_Assign(&string4, 0xce43bc), &string3, value5);
+        auto* concatInt = exe::NativeString_ConcatInt(exe::NativeString_Assign(&string4, s32(game::exe::var::rdata::rdata_CE43BC)), &string3, value5);
         string2.assign(*concatInt);
         string3.destroy();
     }
@@ -139,7 +139,7 @@ Text* Text_FormatPlayTime(Text* self, float x1) {
     string4.destroy();
     String string{};
     do {
-        exe::FixedStringBuilder_AppendCString(exe::FixedStringBuilder_AppendNativeString(exe::FixedStringBuilder_AppendCString(&fixedStringBuilder, 0xce3a70), &string2), kText_x_____);
+        exe::FixedStringBuilder_AppendCString(exe::FixedStringBuilder_AppendNativeString(exe::FixedStringBuilder_AppendCString(&fixedStringBuilder, s32(game::exe::var::strings::dot)), &string2), kText_x_____);
         const s32 value6 = value - value4 * 60;
         string.length = 0;
         string.characters.address = 0;
@@ -153,7 +153,7 @@ Text* Text_FormatPlayTime(Text* self, float x1) {
             length2 = string4.length;
         }
         else {
-            auto* concatInt2 = exe::NativeString_ConcatInt(exe::NativeString_Assign(&string3, 0xce43bc), &string4, value6);
+            auto* concatInt2 = exe::NativeString_ConcatInt(exe::NativeString_Assign(&string3, s32(game::exe::var::rdata::rdata_CE43BC)), &string4, value6);
             string.assign(*concatInt2);
             string4.destroy();
             characters = string3.characters.get();
@@ -163,7 +163,7 @@ Text* Text_FormatPlayTime(Text* self, float x1) {
         auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
         exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
     } while (false);
-    exe::FixedStringBuilder_AppendNativeString(exe::FixedStringBuilder_AppendCString(&fixedStringBuilder, 0xce3a70), &string);
+    exe::FixedStringBuilder_AppendNativeString(exe::FixedStringBuilder_AppendCString(&fixedStringBuilder, s32(game::exe::var::strings::dot)), &string);
     exe::NativeString_Assign(self, fixedStringBuilder.field_4);
     string.destroy();
     string2.destroy();
@@ -182,7 +182,7 @@ void function_441440() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -191,16 +191,16 @@ void enter_427040(Cpu& c) { enterPrivate(c, 0, [&] { return AutoLog_Memory(incom
 void enter_42A930(Cpu& c) { enterPrivate(c, 0, [&] { return function_42A930(incoming<Object_4*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x426250, "auto_menu", "ProfileHintsOwner_Construct", GAME_MEMBER(ProfileHintsOwner_Construct)},
-    {0x427040, "auto_menu", "AutoLog_Memory", enter_427040},
-    {0x42A930, "auto_menu", "function_42A930", enter_42A930},
-    {0x4356F0, "auto_menu", "VehicleClassRegistry_ResetIndexTables", GAME_MEMBER(VehicleClassRegistry_ResetIndexTables)},
-    {0x436490, "auto_menu", "NativeStringAt0C_DestroyStorage", GAME_MEMBER(NativeStringAt0C_DestroyStorage)},
-    {0x4394F0, "auto_menu", "function_4394F0", GAME_MEMBER(function_4394F0)},
-    {0x439AC0, "auto_menu", "String_FormatStatic", enter_439AC0},
-    {0x43A870, "auto_menu", "Camera_ProjectWorldToScreenXY", GAME_REGISTERS(Camera_ProjectWorldToScreenXY)},
-    {0x43CC20, "auto_menu", "Text_FormatPlayTime", GAME_MEMBER(Text_FormatPlayTime)},
-    {0x441440, "auto_menu", "function_441440", GAME_STDCALL(function_441440)},
+    {EXE_ROW(fn::menu::ProfileHintsOwner_Construct), "auto_menu", "ProfileHintsOwner_Construct", GAME_MEMBER(ProfileHintsOwner_Construct)},
+    {s32(game::exe::fn::other::BSP_AutoLog_Memory), "auto_menu", "AutoLog_Memory", enter_427040},
+    {s32(game::exe::fn::menu::fn_42A930), "auto_menu", "function_42A930", enter_42A930},
+    {EXE_ROW(fn::other::BSP_VehicleClassRegistry_ResetIndexTables), "auto_menu", "VehicleClassRegistry_ResetIndexTables", GAME_MEMBER(VehicleClassRegistry_ResetIndexTables)},
+    {EXE_ROW(fn::other::BSP_NativeStringAt0C_DestroyStorage_00436490), "auto_menu", "NativeStringAt0C_DestroyStorage", GAME_MEMBER(NativeStringAt0C_DestroyStorage)},
+    {EXE_ROW(fn::menu::function_4394F0), "auto_menu", "function_4394F0", GAME_MEMBER(function_4394F0)},
+    {s32(game::exe::fn::other::BSP_String_FormatStatic), "auto_menu", "String_FormatStatic", enter_439AC0},
+    {EXE_ROW(fn::camera::BSP_Camera_ProjectWorldToScreenXY), "auto_menu", "Camera_ProjectWorldToScreenXY", GAME_REGISTERS(Camera_ProjectWorldToScreenXY)},
+    {EXE_ROW(fn::hud::BSP_Text_FormatPlayTime), "auto_menu", "Text_FormatPlayTime", GAME_MEMBER(Text_FormatPlayTime)},
+    {EXE_ROW(fn::menu::fn_441440), "auto_menu", "function_441440", GAME_STDCALL(function_441440)},
 };
 extern "C" const x32::Fn k3a_00436490 = GAME_MEMBER(NativeStringAt0C_DestroyStorage); extern "C" void k3_00436490(x32::Cpu& c) { k3a_00436490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043A870 = GAME_REGISTERS(Camera_ProjectWorldToScreenXY); extern "C" void k3_0043A870(x32::Cpu& c) { k3a_0043A870(c); }   // K3 direct target

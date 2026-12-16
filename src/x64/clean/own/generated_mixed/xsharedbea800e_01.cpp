@@ -264,18 +264,18 @@ s32 FrameClock_EnableFixedMilliseconds(FrameClock* self, s32 milliseconds) {
 }
 
 x32::Rep rows[] = {
-    {0xBEA800, "auto_mixed", "Platform_RunLoopDispatch", GAME_STDCALL(Platform_RunLoopDispatch)},
-    {0xBEA970, "auto_mixed", "ApplicationLoop_Construct", GAME_MEMBER(ApplicationLoop_Construct)},
-    {0xBEA990, "auto_mixed", "function_BEA990", GAME_MEMBER(function_BEA990)},
-    {0xBEA9A0, "auto_mixed", "Platform_DeletingDestructorSlot1", GAME_MEMBER(Platform_DeletingDestructorSlot1)},
-    {0xBEBF70, "auto_mixed", "Win32Platform_DisableFramesAndPostQuit", GAME_MEMBER(Win32Platform_DisableFramesAndPostQuit)},
-    {0xBEBFA0, "auto_mixed", "Win32Platform_ApplyWindowMode", GAME_MEMBER(Win32Platform_ApplyWindowMode)},
-    {0xBECA30, "auto_mixed", "Win32Platform_GetWindowStyle_Provisional", GAME_STDCALL(Win32Platform_GetWindowStyle_Provisional)},
-    {0xBED3B0, "auto_mixed", "Win32Platform_HandleMessage", GAME_STDCALL(Win32Platform_HandleMessage)},
-    {0xBED910, "auto_mixed", "PhysicalDirectoryFactory_DeleteSecondary", GAME_MEMBER(PhysicalDirectoryFactory_DeleteSecondary)},
-    {0xBED950, "auto_mixed", "PhysicalDirectoryFactory_Delete", GAME_MEMBER(PhysicalDirectoryFactory_Delete)},
-    {0xBEDAE0, "auto_mixed", "FrameClock_Pause", GAME_MEMBER(FrameClock_Pause)},
-    {0xBEDB20, "auto_mixed", "FrameClock_EnableFixedMilliseconds", GAME_MEMBER(FrameClock_EnableFixedMilliseconds)},
+    {EXE_ROW(fn::other::BSP_Platform_RunLoopDispatch), "auto_mixed", "Platform_RunLoopDispatch", GAME_STDCALL(Platform_RunLoopDispatch)},
+    {EXE_ROW(fn::app::BSP_ApplicationLoop_Construct), "auto_mixed", "ApplicationLoop_Construct", GAME_MEMBER(ApplicationLoop_Construct)},
+    {EXE_ROW(fn::shared::fn_BEA990), "auto_mixed", "function_BEA990", GAME_MEMBER(function_BEA990)},
+    {EXE_ROW(fn::mixed::Platform_DeletingDestructorSlot1), "auto_mixed", "Platform_DeletingDestructorSlot1", GAME_MEMBER(Platform_DeletingDestructorSlot1)},
+    {EXE_ROW(fn::mixed::Win32Platform_DisableFramesAndPostQuit), "auto_mixed", "Win32Platform_DisableFramesAndPostQuit", GAME_MEMBER(Win32Platform_DisableFramesAndPostQuit)},
+    {EXE_ROW(fn::mixed::Win32Platform_ApplyWindowMode), "auto_mixed", "Win32Platform_ApplyWindowMode", GAME_MEMBER(Win32Platform_ApplyWindowMode)},
+    {EXE_ROW(fn::mixed::Win32Platform_GetWindowStyle_Provisional), "auto_mixed", "Win32Platform_GetWindowStyle_Provisional", GAME_STDCALL(Win32Platform_GetWindowStyle_Provisional)},
+    {EXE_ROW(fn::mixed::Win32Platform_HandleMessage), "auto_mixed", "Win32Platform_HandleMessage", GAME_STDCALL(Win32Platform_HandleMessage)},
+    {EXE_ROW(fn::mixed::PhysicalDirectoryFactory_DeleteSecondary), "auto_mixed", "PhysicalDirectoryFactory_DeleteSecondary", GAME_MEMBER(PhysicalDirectoryFactory_DeleteSecondary)},
+    {EXE_ROW(fn::other::BSP_PhysicalDirectoryFactory_Delete), "auto_mixed", "PhysicalDirectoryFactory_Delete", GAME_MEMBER(PhysicalDirectoryFactory_Delete)},
+    {EXE_ROW(fn::mixed::FrameClock_Pause), "auto_mixed", "FrameClock_Pause", GAME_MEMBER(FrameClock_Pause)},
+    {EXE_ROW(fn::mixed::FrameClock_EnableFixedMilliseconds), "auto_mixed", "FrameClock_EnableFixedMilliseconds", GAME_MEMBER(FrameClock_EnableFixedMilliseconds)},
 };
 extern "C" const x32::Fn k3a_00BEA970 = GAME_MEMBER(ApplicationLoop_Construct); extern "C" void k3_00BEA970(x32::Cpu& c) { k3a_00BEA970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEA990 = GAME_MEMBER(function_BEA990); extern "C" void k3_00BEA990(x32::Cpu& c) { k3a_00BEA990(c); }   // K3 direct target

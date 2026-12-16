@@ -11,7 +11,7 @@ void enter_923080(Cpu& c) {
     using namespace plain;
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
-    eax = memory<u32>(ecx * 4 + 0xE0CF24);
+    eax = memory<u32>(ecx * 4 + game::exe::var::data::data_E0CF24);
     c.esp = entry + 4; return;
 }
 
@@ -23,15 +23,15 @@ void enter_927F10(Cpu& c) {
     const u32 entry = c.esp;
     u32 &arg1 = memory<u32>(entry + 4);
     eax = arg1;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = memory<u32>(ecx + eax * 4 + 0x18CC);
     setLow(eax, memory<u8>(edx + 9));
     c.esp = entry + 8; return;
 }
 
 x32::Rep rows[] = {
-    {0x923080, "auto_menu", "sub_923080", enter_923080},
-    {0x927F10, "auto_menu", "PartySlot_IsAiHeld", enter_927F10},
+    {s32(game::exe::fn::menu::fn_923080), "auto_menu", "sub_923080", enter_923080},
+    {s32(game::exe::fn::entity::isComputerPlayer), "auto_menu", "PartySlot_IsAiHeld", enter_927F10},
 };
 const bool installed = install(rows);
 }  // namespace

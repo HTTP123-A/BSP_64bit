@@ -43,7 +43,7 @@ Object_1* DYN_ConvexHull_SelectExtrudable(float x1) {
 }
 
 x32::Rep rows[] = {
-    {0xC32860, "lanec_ships", "DYN_ConvexHull_SelectExtrudable", GAME_STDCALL(DYN_ConvexHull_SelectExtrudable)},
+    {EXE_ROW(fn::ships::DYN_ConvexHull_SelectExtrudable_00C32860), "lanec_ships", "DYN_ConvexHull_SelectExtrudable", GAME_STDCALL(DYN_ConvexHull_SelectExtrudable)},
 };
 const bool installed = install(rows);
 }  // namespace

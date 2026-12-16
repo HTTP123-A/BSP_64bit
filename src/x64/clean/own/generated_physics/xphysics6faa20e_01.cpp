@@ -24,7 +24,7 @@ void enter_6FAA20(Cpu& c) {
     word14 = edi;
     ebp = edx;
     word4 = ecx;
-    enter(c, entry - 0x14, 0xBE9A80u, 0x6FAA34u);  // StructuredNode_ReadU32ToOutParam
+    enter(c, entry - 0x14, game::exe::fn::physics::readNumber, game::exe::fn::other::BSP_ConvexObject_ReadVec3Array + 0x14);  // StructuredNode_ReadU32ToOutParam
     eax = memory<u32>(edi);
     ecx = 0;
     edx = 0xCu;
@@ -33,7 +33,7 @@ void enter_6FAA20(Cpu& c) {
     ecx = 0 - ecx;
     ecx |= eax;
     word14 = ecx;
-    enter(c, entry - 0x14, 0xBF55BEu, 0x6FAA4Cu);  // operator_new
+    enter(c, entry - 0x14, game::exe::fn::memory::takeBytes, game::exe::fn::other::BSP_ConvexObject_ReadVec3Array + 0x2C);  // operator_new
     esi = 0;
     memory<u32>(ebp) = eax;
     if (s32(memory<u32>(edi)) <= s32(esi)) goto at6FAA90;
@@ -49,11 +49,11 @@ at6FAA60:
     edx = eax + 4;
     word1C = edx;
     word20 = eax;
-    enter(c, entry - 0x20, 0xBE9A60u, 0x6FAA77u);  // StructuredNodeHandle_ReadFloat
+    enter(c, entry - 0x20, game::exe::fn::physics::readFloat, game::exe::fn::other::BSP_ConvexObject_ReadVec3Array + 0x57);  // StructuredNodeHandle_ReadFloat
     ecx = eax;
-    enter(c, entry - 0x1C, 0xBE9A60u, 0x6FAA7Eu);  // StructuredNodeHandle_ReadFloat
+    enter(c, entry - 0x1C, game::exe::fn::physics::readFloat, game::exe::fn::other::BSP_ConvexObject_ReadVec3Array + 0x5E);  // StructuredNodeHandle_ReadFloat
     ecx = eax;
-    enter(c, entry - 0x18, 0xBE9A60u, 0x6FAA85u);  // StructuredNodeHandle_ReadFloat
+    enter(c, entry - 0x18, game::exe::fn::physics::readFloat, game::exe::fn::other::BSP_ConvexObject_ReadVec3Array + 0x65);  // StructuredNodeHandle_ReadFloat
     esi += 1;
     ebx += 0xCu;
     if (s32(esi) < s32(memory<u32>(edi))) goto at6FAA60;
@@ -230,17 +230,17 @@ s32 function_C32430(s32 value) {
 void enter_C31C30(Cpu& c) { enterPrivate(c, 0, [&] { return Dyn_LCPSolver_SizeConstraintRowBlock(incoming<Object_15*>(c.esi), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0x6FAA20, "auto_physics", "ConvexObject_ReadVec3Array", enter_6FAA20},
-    {0x6FAAA0, "auto_physics", "function_6FAAA0", GAME_MEMBER(function_6FAAA0)},
-    {0x6FAB30, "auto_physics", "function_6FAB30", GAME_MEMBER(function_6FAB30)},
-    {0x6FACE0, "auto_physics", "ConvexObject_ReadRecord14Array", GAME_REGISTERS(ConvexObject_ReadRecord14Array)},
-    {0x716220, "auto_physics", "ConvexObjectResourceParser_SecondaryScalarDelete", GAME_MEMBER(ConvexObjectResourceParser_SecondaryScalarDelete)},
-    {0x7163C0, "auto_physics", "ConvexObjectResourceParser_ScalarDelete", GAME_MEMBER(ConvexObjectResourceParser_ScalarDelete)},
-    {0xA91020, "auto_physics", "InputDeviceTable_AnyDynamicDeviceButtonDown", GAME_MEMBER(InputDeviceTable_AnyDynamicDeviceButtonDown)},
-    {0xB1FD90, "auto_physics", "D3D9Renderer_RestoreDynamicBuffers", GAME_MEMBER(D3D9Renderer_RestoreDynamicBuffers)},
-    {0xB237D0, "auto_physics", "D3D9Renderer_ReleaseDynamicBuffersForReset", GAME_MEMBER(D3D9Renderer_ReleaseDynamicBuffersForReset)},
-    {0xC31C30, "auto_physics", "Dyn_LCPSolver_SizeConstraintRowBlock", enter_C31C30},
-    {0xC32430, "auto_physics", "function_C32430", GAME_MEMBER(function_C32430)},
+    {s32(game::exe::fn::other::BSP_ConvexObject_ReadVec3Array), "auto_physics", "ConvexObject_ReadVec3Array", enter_6FAA20},
+    {EXE_ROW(fn::physics::function_6FAAA0), "auto_physics", "function_6FAAA0", GAME_MEMBER(function_6FAAA0)},
+    {EXE_ROW(fn::physics::function_6FAB30), "auto_physics", "function_6FAB30", GAME_MEMBER(function_6FAB30)},
+    {EXE_ROW(fn::other::BSP_ConvexObject_ReadRecord14Array), "auto_physics", "ConvexObject_ReadRecord14Array", GAME_REGISTERS(ConvexObject_ReadRecord14Array)},
+    {EXE_ROW(fn::physics::ConvexObjectResourceParser_SecondaryScalarDelete), "auto_physics", "ConvexObjectResourceParser_SecondaryScalarDelete", GAME_MEMBER(ConvexObjectResourceParser_SecondaryScalarDelete)},
+    {EXE_ROW(fn::files::BSP_ConvexObjectResourceParser_ScalarDelete), "auto_physics", "ConvexObjectResourceParser_ScalarDelete", GAME_MEMBER(ConvexObjectResourceParser_ScalarDelete)},
+    {EXE_ROW(fn::inputDeviceTable::anyDynamicDeviceButtonDown), "auto_physics", "InputDeviceTable_AnyDynamicDeviceButtonDown", GAME_MEMBER(InputDeviceTable_AnyDynamicDeviceButtonDown)},
+    {EXE_ROW(fn::render::BSP_D3D9Renderer_RestoreDynamicBuffers), "auto_physics", "D3D9Renderer_RestoreDynamicBuffers", GAME_MEMBER(D3D9Renderer_RestoreDynamicBuffers)},
+    {EXE_ROW(fn::render::BSP_D3D9Renderer_ReleaseDynamicBuffersForReset), "auto_physics", "D3D9Renderer_ReleaseDynamicBuffersForReset", GAME_MEMBER(D3D9Renderer_ReleaseDynamicBuffersForReset)},
+    {s32(game::exe::fn::other::Dyn_LCPSolver_SizeConstraintRowBlock), "auto_physics", "Dyn_LCPSolver_SizeConstraintRowBlock", enter_C31C30},
+    {EXE_ROW(fn::joint::frameA), "auto_physics", "function_C32430", GAME_MEMBER(function_C32430)},
 };
 extern "C" const x32::Fn k3a_00A91020 = GAME_MEMBER(InputDeviceTable_AnyDynamicDeviceButtonDown); extern "C" void k3_00A91020(x32::Cpu& c) { k3a_00A91020(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B237D0 = GAME_MEMBER(D3D9Renderer_ReleaseDynamicBuffersForReset); extern "C" void k3_00B237D0(x32::Cpu& c) { k3a_00B237D0(c); }   // K3 direct target

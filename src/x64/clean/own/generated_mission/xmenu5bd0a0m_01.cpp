@@ -16,7 +16,7 @@ void MultiGameLobby_OnPlayerRowActivate(MultiGameLobby* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5D8700, "auto_mission", "MultiGameLobby_OnPlayerRowActivate", GAME_MEMBER(MultiGameLobby_OnPlayerRowActivate)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_OnPlayerRowActivate), "auto_mission", "MultiGameLobby_OnPlayerRowActivate", GAME_MEMBER(MultiGameLobby_OnPlayerRowActivate)},
 };
 const bool installed = install(rows);
 }  // namespace

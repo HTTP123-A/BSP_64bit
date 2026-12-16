@@ -4,7 +4,7 @@
 #include "xscript880220e_types.h"
 
 namespace game::xscript880220e {
-inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(0xE188A8);
+inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(game::exe::var::theGame);
 namespace exe {
 
 }

@@ -1,6 +1,7 @@
 // xshareda322b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshareda322b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshareda322b0 {
@@ -60,10 +61,10 @@ void enter_A329D0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0xA32460u, 0xA329D8u);  // AiController_DestructBody
+    enter(c, entry - 4, game::exe::fn::hud::BSP_AiController_DestructBody, game::exe::fn::shared::fn_A329D0 + 0x8);  // AiController_DestructBody
     if ((part<u8>(arg1, 0) & 1) == 0) goto atA329E8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0xA329E5u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared::fn_A329D0 + 0x15);  // _free_00bf6989
 atA329E8:
     eax = esi;
     esi = word4;
@@ -129,7 +130,7 @@ void enter_A3F750(Cpu& c) {
     word10 = edx;
     word14 = ecx;
     word18 = edi;
-    enter(c, entry - 0x18, 0xBF67A7u, 0xA3F77Au);  // _memmove_s
+    enter(c, entry - 0x18, game::exe::fn::other::memmove_s, game::exe::fn::shared::fn_A3F750 + 0x2A);  // _memmove_s
 atA3F77D:
     edi = word8;
     eax = esi;
@@ -157,7 +158,7 @@ void enter_A3F910(Cpu& c) {
     if (zero) goto atA3F923;
     if (ebp == arg4) goto atA3F928;
 atA3F923:
-    enter(c, entry - 0xC, 0xBF6713u, 0xA3F928u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0xC, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_A3F910 + 0x18);  // LIBCRT_unmatched_00bf6713
 atA3F928:
     esi = arg3;
     edx = arg5;
@@ -174,7 +175,7 @@ atA3F928:
     word18 = edx;
     word1C = ecx;
     word20 = esi;
-    enter(c, entry - 0x20, 0xBF67A7u, 0xA3F954u);  // _memmove_s
+    enter(c, entry - 0x20, game::exe::fn::other::memmove_s, game::exe::fn::shared::fn_A3F910 + 0x44);  // _memmove_s
 atA3F957:
     memory<u32>(edi + 8) = ebx;
     ebx = word10;
@@ -204,11 +205,11 @@ void enter_A3FD20(Cpu& c) {
     { const u32 left = memory<u32>(esi + 4), right = ebx, result = u32(left - right); carry = left < right; zero = result == 0; }
     word14 = edi;
     if (carry || zero) goto atA3FD35;
-    enter(c, entry - 0x14, 0xBF6713u, 0xA3FD35u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_A3FD20 + 0x15);  // LIBCRT_unmatched_00bf6713
 atA3FD35:
     edi = memory<u32>(esi + 4);
     if (edi <= memory<u32>(esi + 8)) goto atA3FD42;
-    enter(c, entry - 0x14, 0xBF6713u, 0xA3FD42u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_A3FD20 + 0x22);  // LIBCRT_unmatched_00bf6713
 atA3FD42:
     word18 = ebx;
     word1C = esi;
@@ -217,7 +218,7 @@ atA3FD42:
     eax = entry - 8;
     word28 = eax;
     ecx = esi;
-    enter(c, entry - 0x28, 0xA3F910u, 0xA3FD52u);
+    enter(c, entry - 0x28, game::exe::fn::shared::fn_A3F910, game::exe::fn::shared::fn_A3FD20 + 0x32);
     edi = word14;
     esi = word10;
     ebx = wordC;
@@ -248,11 +249,11 @@ void enter_A40B40(Cpu& c) {
     c.esp = entry + 8; return;
 atA40B5E:
     if (edi <= 0x3FFFFFFFu) goto atA40B6B;
-    enter(c, entry - 8, 0xA40AD0u, 0xA40B6Bu);
+    enter(c, entry - 8, game::exe::fn::scene::fn_A40AD0, game::exe::fn::shared::fn_A40B40 + 0x2B);
 atA40B6B:
     edx = 0;
     ecx = edi;
-    enter(c, entry - 8, 0xA3E910u, 0xA40B74u);
+    enter(c, entry - 8, game::exe::fn::other::fn_A3E910, game::exe::fn::shared::fn_A40B40 + 0x34);
     memory<u32>(esi + 4) = eax;
     memory<u32>(esi + 8) = eax;
     eax = eax + edi * 4;
@@ -366,32 +367,34 @@ bool XLiveSystem_ReturnFalse_Slot130(u32, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xA322B0, "lanec_shared", "sub_A322B0", enter_A322B0},
-    {0xA329D0, "lanec_shared", "sub_A329D0", enter_A329D0},
-    {0xA33470, "lanec_shared", "function_A33470", GAME_MEMBER(function_A33470)},
-    {0xA3A340, "lanec_shared", "NetworkConsoleSlot_Destroy", GAME_STDCALL(NetworkConsoleSlot_Destroy)},
-    {0xA3A3E0, "lanec_shared", "NetworkConsoleQueue82c_Destroy", GAME_STDCALL(NetworkConsoleQueue82c_Destroy)},
-    {0xA3A520, "lanec_shared", "NetworkConsoleQueue820_Destroy", GAME_STDCALL(NetworkConsoleQueue820_Destroy)},
-    {0xA3DA20, "lanec_shared", "function_A3DA20", GAME_STDCALL(function_A3DA20)},
-    {0xA3F750, "lanec_shared", "sub_A3F750", enter_A3F750},
-    {0xA3F910, "lanec_shared", "sub_A3F910", enter_A3F910},
-    {0xA3FD20, "lanec_shared", "sub_A3FD20", enter_A3FD20},
-    {0xA40B40, "lanec_shared", "sub_A40B40", enter_A40B40},
-    {0xA41130, "lanec_shared", "SessionTransport_ClientStepReturn", GAME_STDCALL(SessionTransport_ClientStepReturn)},
-    {0xA41300, "lanec_shared", "MNetworkServer_StartHostingAndSetState2", GAME_MEMBER(MNetworkServer_StartHostingAndSetState2)},
-    {0xA41320, "lanec_shared", "MNetworkXLive_ReturnTrue", GAME_STDCALL(MNetworkXLive_ReturnTrue)},
-    {0xA41BA0, "lanec_shared", "MNetworkClientXLive_GetPeerLatency", GAME_STDCALL(MNetworkClientXLive_GetPeerLatency)},
-    {0xA41BD0, "lanec_shared", "MNetworkClientXLive_GetPeerProfileValue", GAME_STDCALL(MNetworkClientXLive_GetPeerProfileValue)},
-    {0xA41C00, "lanec_shared", "MNetworkClientXLive_GetPeerPendingCount", GAME_STDCALL(MNetworkClientXLive_GetPeerPendingCount)},
-    {0xA421E0, "lanec_shared", "STL_ListInt_RemoveValue", GAME_MEMBER(STL_ListInt_RemoveValue)},
-    {0xA42280, "lanec_shared", "STL_inst", GAME_MEMBER(STL_inst)},
-    {0xA42520, "lanec_shared", "XLiveTaskStub_ReturnZero", GAME_STDCALL(XLiveTaskStub_ReturnZero)},
-    {0xA426E0, "lanec_shared", "XLiveSystem_Nop_SlotA0", GAME_STDCALL(XLiveSystem_Nop_SlotA0)},
-    {0xA426F0, "lanec_shared", "XLiveSystem_Nop_Slot60", GAME_STDCALL(XLiveSystem_Nop_Slot60)},
-    {0xA42700, "lanec_shared", "XLiveSystem_ReturnFalse_Slot70", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot70)},
-    {0xA42860, "lanec_shared", "XLiveSystem_ReturnFalse_SlotC0", GAME_STDCALL(XLiveSystem_ReturnFalse_SlotC0)},
-    {0xA42930, "lanec_shared", "XLiveSystem_ReturnFalse_Slot130", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot130)},
+    {s32(game::exe::fn::shared::fn_A322B0), "lanec_shared", "sub_A322B0", enter_A322B0},
+    {s32(game::exe::fn::shared::fn_A329D0), "lanec_shared", "sub_A329D0", enter_A329D0},
+    {EXE_ROW(fn::AI::fn_A33470), "lanec_shared", "function_A33470", GAME_MEMBER(function_A33470)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSlot_Destroy), "lanec_shared", "NetworkConsoleSlot_Destroy", GAME_STDCALL(NetworkConsoleSlot_Destroy)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleQueue82c_Destroy), "lanec_shared", "NetworkConsoleQueue82c_Destroy", GAME_STDCALL(NetworkConsoleQueue82c_Destroy)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleQueue820_Destroy), "lanec_shared", "NetworkConsoleQueue820_Destroy", GAME_STDCALL(NetworkConsoleQueue820_Destroy)},
+    {EXE_ROW(fn::network::fn_A3DA20), "lanec_shared", "function_A3DA20", GAME_STDCALL(function_A3DA20)},
+    {s32(game::exe::fn::shared::fn_A3F750), "lanec_shared", "sub_A3F750", enter_A3F750},
+    {s32(game::exe::fn::shared::fn_A3F910), "lanec_shared", "sub_A3F910", enter_A3F910},
+    {s32(game::exe::fn::shared::fn_A3FD20), "lanec_shared", "sub_A3FD20", enter_A3FD20},
+    {s32(game::exe::fn::shared::fn_A40B40), "lanec_shared", "sub_A40B40", enter_A40B40},
+    {EXE_ROW(fn::shared::SessionTransport_ClientStepReturn), "lanec_shared", "SessionTransport_ClientStepReturn", GAME_STDCALL(SessionTransport_ClientStepReturn)},
+    {EXE_ROW(fn::shared::MNetworkServer_StartHostingAndSetState2), "lanec_shared", "MNetworkServer_StartHostingAndSetState2", GAME_MEMBER(MNetworkServer_StartHostingAndSetState2)},
+    {EXE_ROW(fn::shared::MNetworkXLive_ReturnTrue), "lanec_shared", "MNetworkXLive_ReturnTrue", GAME_STDCALL(MNetworkXLive_ReturnTrue)},
+    {EXE_ROW(fn::shared::MNetworkClientXLive_GetPeerLatency), "lanec_shared", "MNetworkClientXLive_GetPeerLatency", GAME_STDCALL(MNetworkClientXLive_GetPeerLatency)},
+    {EXE_ROW(fn::shared::MNetworkClientXLive_GetPeerProfileValue), "lanec_shared", "MNetworkClientXLive_GetPeerProfileValue", GAME_STDCALL(MNetworkClientXLive_GetPeerProfileValue)},
+    {EXE_ROW(fn::shared::MNetworkClientXLive_GetPeerPendingCount), "lanec_shared", "MNetworkClientXLive_GetPeerPendingCount", GAME_STDCALL(MNetworkClientXLive_GetPeerPendingCount)},
+    {EXE_ROW(fn::other::STL_ListInt_RemoveValue), "lanec_shared", "STL_ListInt_RemoveValue", GAME_MEMBER(STL_ListInt_RemoveValue)},
+    {EXE_ROW(fn::shared::STL_inst), "lanec_shared", "STL_inst", GAME_MEMBER(STL_inst)},
+    {EXE_ROW(fn::shared::XLiveTaskStub_ReturnZero), "lanec_shared", "XLiveTaskStub_ReturnZero", GAME_STDCALL(XLiveTaskStub_ReturnZero)},
+    {EXE_ROW(fn::shared::XLiveSystem_Nop_SlotA0), "lanec_shared", "XLiveSystem_Nop_SlotA0", GAME_STDCALL(XLiveSystem_Nop_SlotA0)},
+    {EXE_ROW(fn::shared::XLiveSystem_Nop_Slot60), "lanec_shared", "XLiveSystem_Nop_Slot60", GAME_STDCALL(XLiveSystem_Nop_Slot60)},
+    {EXE_ROW(fn::shared::XLiveSystem_ReturnFalse_Slot70), "lanec_shared", "XLiveSystem_ReturnFalse_Slot70", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot70)},
+    {EXE_ROW(fn::shared::XLiveSystem_ReturnFalse_SlotC0), "lanec_shared", "XLiveSystem_ReturnFalse_SlotC0", GAME_STDCALL(XLiveSystem_ReturnFalse_SlotC0)},
+    {EXE_ROW(fn::shared::XLiveSystem_ReturnFalse_Slot130), "lanec_shared", "XLiveSystem_ReturnFalse_Slot130", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot130)},
 };
+extern "C" const x32::Fn k3a_00A3DA20 = GAME_STDCALL(function_A3DA20); extern "C" void k3_00A3DA20(x32::Cpu& c) { k3a_00A3DA20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A421E0 = GAME_MEMBER(STL_ListInt_RemoveValue); extern "C" void k3_00A421E0(x32::Cpu& c) { k3a_00A421E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -18,7 +18,7 @@ void enter_A335D0(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCB38FAu);
+    push(c, game::exe::fn::eh::BSP_Ai_LoadHighLevelGlobals);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -29,26 +29,26 @@ void enter_A335D0(Cpu& c) {
     memory<u32>(esp + 0xF0) = ecx;
     push(c, edi);
     ecx = esp + 0x1C0;
-    enter(c, esp, 0xB66BD0u, 0xA33608u);  // LuaStateOwner_Construct
+    enter(c, esp, game::exe::fn::mission::constructScripts, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x38);  // LuaStateOwner_Construct
     esi = 0;
     push(c, 0x41u);
     ecx = esp + 0x1C4;
     memory<u32>(esp + 0x698) = esi;
-    enter(c, esp, 0xB6A020u, 0xA3361Fu);  // LuaStateOwner_Open
+    enter(c, esp, game::exe::fn::mission::openScripts, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x4F);  // LuaStateOwner_Open
     push(c, 1);
     push(c, 0x1Du);
     ecx = esp + 0x54;
     memory<u32>(esp + 0x54) = esi;
     memory<u32>(esp + 0x58) = esi;
-    enter(c, esp, 0x41DD40u, 0xA33634u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x64);  // NativeString_Resize
     eax = memory<u32>(esp + 0x50);
     if (eax == esi) goto atA33652;
     ecx = memory<u32>(esp + 0x4C);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xCE7CBCu);
+    push(c, game::exe::var::text::Scripts_global_luaMW_init_lua);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xA3364Fu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x7F);  // _memcpy
     esp += 0xCu;
 atA33652:
     push(c, esi);
@@ -56,7 +56,7 @@ atA33652:
     push(c, edx);
     ecx = esp + 0x1C8;
     memory<u8>(esp + 0x69C) = u8(1);
-    enter(c, esp, 0xB69D40u, 0xA3366Cu);  // LuaStateOwner_RunScriptWithOverrides
+    enter(c, esp, game::exe::fn::mission::runFile, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x9C);  // LuaStateOwner_RunScriptWithOverrides
     ecx = memory<u32>(esp + 0x50);
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x694) = u8(0);
@@ -66,24 +66,24 @@ atA33652:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA3368Cu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xBC);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA33693u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC3);  // SizedStoragePool_ReturnBlock
 atA33693:
     push(c, 1);
     push(c, 0x27u);
     ecx = esp + 0x54;
     memory<u32>(esp + 0x54) = esi;
     memory<u32>(esp + 0x58) = esi;
-    enter(c, esp, 0x41DD40u, 0xA336A8u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD8);  // NativeString_Resize
     eax = memory<u32>(esp + 0x50);
     if (eax == esi) goto atA336C6;
     ecx = memory<u32>(esp + 0x4C);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xD23B44u);
+    push(c, game::exe::var::text::Scripts_datatables_HighLvlAIGlobals_lua);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xA336C3u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF3);  // _memcpy
     esp += 0xCu;
 atA336C6:
     push(c, esi);
@@ -91,7 +91,7 @@ atA336C6:
     push(c, edx);
     ecx = esp + 0x1C8;
     memory<u8>(esp + 0x69C) = u8(2);
-    enter(c, esp, 0xB69D40u, 0xA336E0u);  // LuaStateOwner_RunScriptWithOverrides
+    enter(c, esp, game::exe::fn::mission::runFile, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x110);  // LuaStateOwner_RunScriptWithOverrides
     ecx = memory<u32>(esp + 0x50);
     { const u32 left = ecx, right = esi, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x694) = u8(0);
@@ -101,23 +101,23 @@ atA336C6:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA33700u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x130);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA33707u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x137);  // SizedStoragePool_ReturnBlock
 atA33707:
     eax = esp + 0x170;
     push(c, eax);
     ecx = esp + 0x1C4;
-    enter(c, esp, 0xB67980u, 0xA3371Bu);  // LuaStateOwner_GetGlobals
-    push(c, 0xD23B30u);  // "HighLvlAIGlobals"
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x14B);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::HighLvlAIGlobals);  // "HighLvlAIGlobals"
     ecx = esp + 0x11C;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(3);
-    enter(c, esp, 0xB67800u, 0xA33737u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x167);  // LuaObject_GetByName
     ecx = esp + 0x170;
     memory<u8>(esp + 0x694) = u8(5);
-    enter(c, esp, 0xB67700u, 0xA3374Bu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x17B);  // LuaObject_Destruct
     edi = 0;
     memory<u32>(esp + 0xB0) = edi;
     setLow(ebx, 0x23u);
@@ -126,2623 +126,2623 @@ atA33760:
     esi = 0;
 atA33762:
     ecx = esp + 0xE0;
-    enter(c, esp, 0xB65F50u, 0xA3376Eu);  // LuaObject_Construct
+    enter(c, esp, game::exe::fn::luaObject::construct, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x19E);  // LuaObject_Construct
     { const u32 left = edi, right = esi, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x694) = u8(6);
     if (!zero) goto atA3379D;
-    push(c, 0xD23B14u);  // "IslandCaptureParams_Rookie"
+    push(c, game::exe::var::text::IslandCaptureParams_Rookie);  // "IslandCaptureParams_Rookie"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x120;
-    enter(c, esp, 0xB67800u, 0xA33790u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C0);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(7);
     goto atA3387F;
 atA3379D:
     if (edi != 1) goto atA337C5;
-    push(c, 0xD23AF8u);  // "IslandCaptureParams_Regular"
+    push(c, game::exe::var::text::IslandCaptureParams_Regular);  // "IslandCaptureParams_Regular"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x120;
-    enter(c, esp, 0xB67800u, 0xA337B8u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E8);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(8);
     goto atA3387F;
 atA337C5:
     if (edi != 2) goto atA337ED;
-    push(c, 0xD23ADCu);  // "IslandCaptureParams_Veteran"
+    push(c, game::exe::var::text::IslandCaptureParams_Veteran);  // "IslandCaptureParams_Veteran"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x120;
-    enter(c, esp, 0xB67800u, 0xA337E0u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x210);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(9);
     goto atA3387F;
 atA337ED:
     if (edi != 3) goto atA33812;
-    push(c, 0xD23AD0u);  // "DuelParams"
+    push(c, game::exe::var::text::DuelParams);  // "DuelParams"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x120;
-    enter(c, esp, 0xB67800u, 0xA33808u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x238);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(0xAu);
     goto atA3387F;
 atA33812:
     if (edi != 4) goto atA33837;
-    push(c, 0xD23AC0u);  // "EscortParams"
+    push(c, game::exe::var::text::EscortParams);  // "EscortParams"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x120;
-    enter(c, esp, 0xB67800u, 0xA3382Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x25D);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(0xBu);
     goto atA3387F;
 atA33837:
     if (edi != 5) goto atA3385C;
-    push(c, 0xD23AB4u);  // "SiegeParams"
+    push(c, game::exe::var::text::SiegeParams);  // "SiegeParams"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x120;
-    enter(c, esp, 0xB67800u, 0xA33852u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x282);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(0xCu);
     goto atA3387F;
 atA3385C:
     if (edi != 6) goto atA3389D;
-    push(c, 0xD23AA0u);  // "CompetitiveParams"
+    push(c, game::exe::var::text::CompetitiveParams);  // "CompetitiveParams"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x120;
-    enter(c, esp, 0xB67800u, 0xA33877u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2A7);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(0xDu);
 atA3387F:
     push(c, eax);
     ecx = esp + 0xE4;
-    enter(c, esp, 0xB67690u, 0xA3388Cu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2BC);  // LuaObject_Assign
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(6);
-    enter(c, esp, 0xB67700u, 0xA3389Du);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2CD);  // LuaObject_Destruct
 atA3389D:
-    push(c, 0xD23A94u);  // "UnitWeights"
+    push(c, game::exe::var::text::UnitWeights);  // "UnitWeights"
     eax = esp + 0xA0;
     push(c, eax);
     ecx = esp + 0xE8;
-    enter(c, esp, 0xB67800u, 0xA338B6u);  // LuaObject_GetByName
-    push(c, 0xCEB7FCu);  // "MotherShip"
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2E6);  // LuaObject_GetByName
+    push(c, game::exe::var::text::MotherShip);  // "MotherShip"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xA4;
     memory<u8>(esp + 0x69C) = u8(0xEu);
-    enter(c, esp, 0xB67800u, 0xA338D4u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x304);  // LuaObject_GetByName
     ecx = memory<u32>(esp + 0xF4);
     edx = edi;
     edx = edx * 0x23Cu;
     esi = edx + ecx;
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xFu);
-    enter(c, esp, 0xB66270u, 0xA338F5u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x325);  // LuaObject_GetNumber
     ecx = esp + 0x14;
     memory<float>(esi + 4) = float(fpu.pop());
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33909u);  // LuaObject_Destruct
-    push(c, 0xCEB7F0u);  // "BattleShip"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x339);  // LuaObject_Destruct
+    push(c, game::exe::var::text::BattleShip);  // "BattleShip"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA3391Fu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x34F);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x10u);
-    enter(c, esp, 0xB66270u, 0xA3392Eu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x35E);  // LuaObject_GetNumber
     memory<float>(esi + 8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33942u);  // LuaObject_Destruct
-    push(c, 0xCE5870u);  // "CommandBuilding"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x372);  // LuaObject_Destruct
+    push(c, game::exe::var::text::CommandBuilding);  // "CommandBuilding"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33958u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x388);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x11u);
-    enter(c, esp, 0xB66270u, 0xA33967u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x397);  // LuaObject_GetNumber
     memory<float>(esi + 0xC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA3397Bu);  // LuaObject_Destruct
-    push(c, 0xD23A88u);  // "Landfort"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3AB);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Landfort);  // "Landfort"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33991u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3C1);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x12u);
-    enter(c, esp, 0xB66270u, 0xA339A0u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3D0);  // LuaObject_GetNumber
     memory<float>(esi + 0x10) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA339B4u);  // LuaObject_Destruct
-    push(c, 0xCEB7E8u);  // "Cruiser"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3E4);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Cruiser);  // "Cruiser"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA339CAu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3FA);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x13u);
-    enter(c, esp, 0xB66270u, 0xA339D9u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x409);  // LuaObject_GetNumber
     memory<float>(esi + 0x14) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA339EDu);  // LuaObject_Destruct
-    push(c, 0xCEB7D4u);  // "Destroyer"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x41D);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Destroyer);  // "Destroyer"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33A03u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x433);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x14u);
-    enter(c, esp, 0xB66270u, 0xA33A12u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x442);  // LuaObject_GetNumber
     memory<float>(esi + 0x18) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33A26u);  // LuaObject_Destruct
-    push(c, 0xCEB7B0u);  // "Submarine"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x456);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Submarine);  // "Submarine"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33A3Cu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x46C);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x15u);
-    enter(c, esp, 0xB66270u, 0xA33A4Bu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x47B);  // LuaObject_GetNumber
     memory<float>(esi + 0x1C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33A5Fu);  // LuaObject_Destruct
-    push(c, 0xCEB7BCu);  // "LandingShip"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x48F);  // LuaObject_Destruct
+    push(c, game::exe::var::text::LandingShip);  // "LandingShip"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33A75u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x4A5);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x16u);
-    enter(c, esp, 0xB66270u, 0xA33A84u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x4B4);  // LuaObject_GetNumber
     memory<float>(esi + 0x20) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33A98u);  // LuaObject_Destruct
-    push(c, 0xCEB7E0u);  // "Cargo"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x4C8);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Cargo);  // "Cargo"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33AAEu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x4DE);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x17u);
-    enter(c, esp, 0xB66270u, 0xA33ABDu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x4ED);  // LuaObject_GetNumber
     memory<float>(esi + 0x24) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33AD1u);  // LuaObject_Destruct
-    push(c, 0xD0A780u);  // "TBoat"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x501);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TBoat);  // "TBoat"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33AE7u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x517);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x18u);
-    enter(c, esp, 0xB66270u, 0xA33AF6u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x526);  // LuaObject_GetNumber
     memory<float>(esi + 0x28) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33B0Au);  // LuaObject_Destruct
-    push(c, 0xD0D068u);  // "LevelBomber"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x53A);  // LuaObject_Destruct
+    push(c, game::exe::var::text::LevelBomber);  // "LevelBomber"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33B20u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x550);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x19u);
-    enter(c, esp, 0xB66270u, 0xA33B2Fu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x55F);  // LuaObject_GetNumber
     memory<float>(esi + 0x2C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33B43u);  // LuaObject_Destruct
-    push(c, 0xD23A78u);  // "KamikazePlane"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x573);  // LuaObject_Destruct
+    push(c, game::exe::var::text::KamikazePlane);  // "KamikazePlane"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33B59u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x589);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(0x1Au);
     ecx = eax;
-    enter(c, esp, 0xB66270u, 0xA33B68u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x598);  // LuaObject_GetNumber
     memory<float>(esi + 0x30) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33B7Cu);  // LuaObject_Destruct
-    push(c, 0xCFF610u);  // "TorpedoBomber"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x5AC);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TorpedoBomber);  // "TorpedoBomber"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33B92u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x5C2);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x1Bu);
-    enter(c, esp, 0xB66270u, 0xA33BA1u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x5D1);  // LuaObject_GetNumber
     memory<float>(esi + 0x34) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33BB5u);  // LuaObject_Destruct
-    push(c, 0xCFF620u);  // "DiveBomber"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x5E5);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DiveBomber);  // "DiveBomber"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33BCBu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x5FB);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x1Cu);
-    enter(c, esp, 0xB66270u, 0xA33BDAu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x60A);  // LuaObject_GetNumber
     memory<float>(esi + 0x38) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33BEEu);  // LuaObject_Destruct
-    push(c, 0xCEBBE8u);  // "Fighter"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x61E);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Fighter);  // "Fighter"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33C04u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x634);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x1Du);
-    enter(c, esp, 0xB66270u, 0xA33C13u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x643);  // LuaObject_GetNumber
     memory<float>(esi + 0x3C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33C27u);  // LuaObject_Destruct
-    push(c, 0xD23A68u);  // "ReconPlaneSmall"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x657);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ReconPlaneSmall);  // "ReconPlaneSmall"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33C3Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x66D);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x1Eu);
-    enter(c, esp, 0xB66270u, 0xA33C4Cu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x67C);  // LuaObject_GetNumber
     memory<float>(esi + 0x40) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33C60u);  // LuaObject_Destruct
-    push(c, 0xD23A58u);  // "ReconPlaneLarge"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x690);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ReconPlaneLarge);  // "ReconPlaneLarge"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33C76u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x6A6);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x1Fu);
-    enter(c, esp, 0xB66270u, 0xA33C85u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x6B5);  // LuaObject_GetNumber
     memory<float>(esi + 0x44) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33C99u);  // LuaObject_Destruct
-    push(c, 0xD23A4Cu);  // "OtherShip"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x6C9);  // LuaObject_Destruct
+    push(c, game::exe::var::text::OtherShip);  // "OtherShip"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33CAFu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x6DF);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x20u);
-    enter(c, esp, 0xB66270u, 0xA33CBEu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x6EE);  // LuaObject_GetNumber
     memory<float>(esi + 0x48) = float(fpu.pop());
     memory<u8>(esp + 0x694) = u8(0xEu);
     ecx = esp + 0x14;
-    enter(c, esp, 0xB67700u, 0xA33CD2u);  // LuaObject_Destruct
-    push(c, 0xD23A40u);  // "OtherPlane"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x702);  // LuaObject_Destruct
+    push(c, game::exe::var::text::OtherPlane);  // "OtherPlane"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33CE8u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x718);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x21u);
-    enter(c, esp, 0xB66270u, 0xA33CF7u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x727);  // LuaObject_GetNumber
     memory<float>(esi + 0x4C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33D0Bu);  // LuaObject_Destruct
-    push(c, 0xCFA164u);  // "Other"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x73B);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Other);  // "Other"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xA4;
-    enter(c, esp, 0xB67800u, 0xA33D21u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x751);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x22u);
-    enter(c, esp, 0xB66270u, 0xA33D30u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x760);  // LuaObject_GetNumber
     memory<float>(esi + 0x50) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA33D44u);  // LuaObject_Destruct
-    push(c, 0xD23A2Cu);  // "AttackerVSTarget"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x774);  // LuaObject_Destruct
+    push(c, game::exe::var::text::AttackerVSTarget);  // "AttackerVSTarget"
     eax = esp + 0x6C;
     push(c, eax);
     ecx = esp + 0xE8;
-    enter(c, esp, 0xB67800u, 0xA33D5Au);  // LuaObject_GetByName
-    push(c, 0xD23A1Cu);  // "ValueRandomMul"
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x78A);  // LuaObject_GetByName
+    push(c, game::exe::var::text::ValueRandomMul);  // "ValueRandomMul"
     ecx = esp + 0x30;
     push(c, ecx);
     ecx = esp + 0x70;
     memory<u8>(esp + 0x69C) = u8(u8(ebx));
-    enter(c, esp, 0xB67800u, 0xA33D74u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x7A4);  // LuaObject_GetByName
     push(c, 1);
     edx = esp + 0x18;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x24u);
-    enter(c, esp, 0xB67720u, 0xA33D8Au);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x7BA);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x25u);
-    enter(c, esp, 0xB66270u, 0xA33D99u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x7C9);  // LuaObject_GetNumber
     memory<float>(esi + 0x54) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x24u);
-    enter(c, esp, 0xB67700u, 0xA33DADu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x7DD);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33DBDu);  // LuaObject_Destruct
-    push(c, 0xD23A1Cu);  // "ValueRandomMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x7ED);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ValueRandomMul);  // "ValueRandomMul"
     eax = esp + 0x30;
     push(c, eax);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33DD0u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x800);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x26u);
-    enter(c, esp, 0xB67720u, 0xA33DE6u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x816);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x27u);
-    enter(c, esp, 0xB66270u, 0xA33DF5u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x825);  // LuaObject_GetNumber
     memory<float>(esi + 0x58) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x26u);
-    enter(c, esp, 0xB67700u, 0xA33E09u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x839);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33E19u);  // LuaObject_Destruct
-    push(c, 0xD23A00u);  // "DogfightEquipmentPenalty"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x849);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DogfightEquipmentPenalty);  // "DogfightEquipmentPenalty"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33E2Cu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x85C);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x28u);
-    enter(c, esp, 0xB66270u, 0xA33E3Bu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x86B);  // LuaObject_GetNumber
     memory<float>(esi + 0x5C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33E4Eu);  // LuaObject_Destruct
-    push(c, 0xD239ECu);  // "MaxTargetKillRatio"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x87E);  // LuaObject_Destruct
+    push(c, game::exe::var::text::MaxTargetKillRatio);  // "MaxTargetKillRatio"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33E61u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x891);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x29u);
-    enter(c, esp, 0xB66270u, 0xA33E70u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x8A0);  // LuaObject_GetNumber
     memory<float>(esi + 0x60) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33E83u);  // LuaObject_Destruct
-    push(c, 0xD239DCu);  // "DamageCalcTime"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x8B3);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DamageCalcTime);  // "DamageCalcTime"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33E96u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x8C6);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x2Au);
-    enter(c, esp, 0xB66270u, 0xA33EA5u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x8D5);  // LuaObject_GetNumber
     memory<float>(esi + 0x64) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33EB8u);  // LuaObject_Destruct
-    push(c, 0xD239C4u);  // "AttackerReferenceSpeed"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x8E8);  // LuaObject_Destruct
+    push(c, game::exe::var::text::AttackerReferenceSpeed);  // "AttackerReferenceSpeed"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33ECBu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3804u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x8FB);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3804));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x2Bu);
-    enter(c, esp, 0xB66330u, 0xA33EE4u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x914);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x68) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33EF7u);  // LuaObject_Destruct
-    push(c, 0xD239A0u);  // "Capture_SmallLandingShipSurviveMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x927);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_SmallLandingShipSurviveMul);  // "Capture_SmallLandingShipSurviveMul"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33F0Au);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCEE07Cu));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x93A);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEE07C));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x2Cu);
-    enter(c, esp, 0xB66330u, 0xA33F23u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x953);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x6C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33F36u);  // LuaObject_Destruct
-    push(c, 0xD23984u);  // "Capture_InRangeCaptureMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x966);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_InRangeCaptureMul);  // "Capture_InRangeCaptureMul"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33F49u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3800u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x979);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3800));
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x2Du);
     ecx = eax;
-    enter(c, esp, 0xB66330u, 0xA33F62u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x992);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x70) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33F75u);  // LuaObject_Destruct
-    push(c, 0xD23968u);  // "Capture_LandedCaptureMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x9A5);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_LandedCaptureMul);  // "Capture_LandedCaptureMul"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33F88u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE74F8u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x9B8);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE74F8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x2Eu);
-    enter(c, esp, 0xB66330u, 0xA33FA1u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x9D1);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x74) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33FB4u);  // LuaObject_Destruct
-    push(c, 0xD23950u);  // "Capture_LandedDamageMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x9E4);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_LandedDamageMul);  // "Capture_LandedDamageMul"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA33FC7u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE74F8u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x9F7);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE74F8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x2Fu);
-    enter(c, esp, 0xB66330u, 0xA33FE0u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xA10);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x78) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA33FF3u);  // LuaObject_Destruct
-    push(c, 0xD23934u);  // "ShipDistWeight_AriveDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xA23);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ShipDistWeight_AriveDist);  // "ShipDistWeight_AriveDist"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34006u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD1AF84u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xA36);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D1AF84));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x30u);
-    enter(c, esp, 0xB66330u, 0xA3401Fu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xA4F);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xDC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34035u);  // LuaObject_Destruct
-    push(c, 0xD23918u);  // "ShipDistWeight_TravelTime"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xA65);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ShipDistWeight_TravelTime);  // "ShipDistWeight_TravelTime"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34048u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xA78);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x31u);
-    enter(c, esp, 0xB67720u, 0xA3405Eu);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCEB4B0u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xA8E);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEB4B0));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x32u);
-    enter(c, esp, 0xB66330u, 0xA34077u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xAA7);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xE0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x31u);
-    enter(c, esp, 0xB67700u, 0xA3408Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xABE);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3409Eu);  // LuaObject_Destruct
-    push(c, 0xD23918u);  // "ShipDistWeight_TravelTime"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xACE);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ShipDistWeight_TravelTime);  // "ShipDistWeight_TravelTime"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA340B1u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xAE1);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x33u);
-    enter(c, esp, 0xB67720u, 0xA340C7u);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCE3AE8u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xAF7);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3AE8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x34u);
-    enter(c, esp, 0xB66330u, 0xA340E0u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xB10);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xE4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x33u);
-    enter(c, esp, 0xB67700u, 0xA340F7u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xB27);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34107u);  // LuaObject_Destruct
-    push(c, 0xD238FCu);  // "ShipDistWeight_WeightMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xB37);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ShipDistWeight_WeightMul);  // "ShipDistWeight_WeightMul"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA3411Au);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xB4A);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x35u);
-    enter(c, esp, 0xB67720u, 0xA34130u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xB60);  // LuaObject_GetByIndex
     fpu.push(1.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = eax;
     memory<u8>(esp + 0x698) = u8(0x36u);
-    enter(c, esp, 0xB66330u, 0xA34145u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xB75);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xEC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x35u);
-    enter(c, esp, 0xB67700u, 0xA3415Cu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xB8C);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3416Cu);  // LuaObject_Destruct
-    push(c, 0xD238FCu);  // "ShipDistWeight_WeightMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xB9C);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ShipDistWeight_WeightMul);  // "ShipDistWeight_WeightMul"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA3417Fu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xBAF);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x37u);
-    enter(c, esp, 0xB67720u, 0xA34195u);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCE54A0u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xBC5);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE54A0));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x38u);
-    enter(c, esp, 0xB66330u, 0xA341AEu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xBDE);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xE8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x37u);
-    enter(c, esp, 0xB67700u, 0xA341C5u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xBF5);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA341D5u);  // LuaObject_Destruct
-    push(c, 0xD238E0u);  // "PlaneDistWeight_AriveDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC05);  // LuaObject_Destruct
+    push(c, game::exe::var::text::PlaneDistWeight_AriveDist);  // "PlaneDistWeight_AriveDist"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA341E8u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD0946Cu));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC18);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D0946C));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x39u);
-    enter(c, esp, 0xB66330u, 0xA34201u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC31);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xF0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34217u);  // LuaObject_Destruct
-    push(c, 0xD238C4u);  // "PlaneDistWeight_TravelTime"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC47);  // LuaObject_Destruct
+    push(c, game::exe::var::text::PlaneDistWeight_TravelTime);  // "PlaneDistWeight_TravelTime"
     eax = esp + 0x30;
     push(c, eax);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA3422Au);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC5A);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x3Au);
-    enter(c, esp, 0xB67720u, 0xA34240u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC70);  // LuaObject_GetByIndex
     fpu.push(0.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = eax;
     memory<u8>(esp + 0x698) = u8(0x3Bu);
-    enter(c, esp, 0xB66330u, 0xA34255u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC85);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xF4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x3Au);
-    enter(c, esp, 0xB67700u, 0xA3426Cu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xC9C);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3427Cu);  // LuaObject_Destruct
-    push(c, 0xD238C4u);  // "PlaneDistWeight_TravelTime"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xCAC);  // LuaObject_Destruct
+    push(c, game::exe::var::text::PlaneDistWeight_TravelTime);  // "PlaneDistWeight_TravelTime"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA3428Fu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xCBF);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x3Cu);
-    enter(c, esp, 0xB67720u, 0xA342A5u);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xD1A918u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xCD5);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D1A918));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x3Du);
-    enter(c, esp, 0xB66330u, 0xA342BEu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xCEE);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xF8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x3Cu);
-    enter(c, esp, 0xB67700u, 0xA342D5u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD05);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA342E5u);  // LuaObject_Destruct
-    push(c, 0xD238A8u);  // "PlaneDistWeight_WeightMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD15);  // LuaObject_Destruct
+    push(c, game::exe::var::text::PlaneDistWeight_WeightMul);  // "PlaneDistWeight_WeightMul"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA342F8u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD28);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x3Eu);
-    enter(c, esp, 0xB67720u, 0xA3430Eu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD3E);  // LuaObject_GetByIndex
     fpu.push(1.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x3Fu);
     ecx = eax;
-    enter(c, esp, 0xB66330u, 0xA34323u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD53);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x100) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x3Eu);
-    enter(c, esp, 0xB67700u, 0xA3433Au);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD6A);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3434Au);  // LuaObject_Destruct
-    push(c, 0xD238A8u);  // "PlaneDistWeight_WeightMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD7A);  // LuaObject_Destruct
+    push(c, game::exe::var::text::PlaneDistWeight_WeightMul);  // "PlaneDistWeight_WeightMul"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA3435Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xD8D);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x40u);
-    enter(c, esp, 0xB67720u, 0xA34373u);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCE54A0u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xDA3);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE54A0));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0x41u);
-    enter(c, esp, 0xB66330u, 0xA3438Cu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xDBC);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0xFC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x40u);
-    enter(c, esp, 0xB67700u, 0xA343A3u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xDD3);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA343B3u);  // LuaObject_Destruct
-    push(c, 0xD2389Cu);  // "DCParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xDE3);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DCParams);  // "DCParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA343C6u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xDF6);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x42u);
-    enter(c, esp, 0xB67720u, 0xA343DCu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xE0C);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x43u);
-    enter(c, esp, 0xB66270u, 0xA343EBu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xE1B);  // LuaObject_GetNumber
     memory<float>(esi + 0xC4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x42u);
-    enter(c, esp, 0xB67700u, 0xA34402u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xE32);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34412u);  // LuaObject_Destruct
-    push(c, 0xD2389Cu);  // "DCParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xE42);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DCParams);  // "DCParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34425u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xE55);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x44u);
-    enter(c, esp, 0xB67720u, 0xA3443Bu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xE6B);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x45u);
-    enter(c, esp, 0xB66270u, 0xA3444Au);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xE7A);  // LuaObject_GetNumber
     memory<float>(esi + 0xC8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x44u);
-    enter(c, esp, 0xB67700u, 0xA34461u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xE91);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34471u);  // LuaObject_Destruct
-    push(c, 0xD2388Cu);  // "LevelbombParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xEA1);  // LuaObject_Destruct
+    push(c, game::exe::var::text::LevelbombParams);  // "LevelbombParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34484u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xEB4);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x46u);
-    enter(c, esp, 0xB67720u, 0xA3449Au);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xECA);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x47u);
-    enter(c, esp, 0xB66270u, 0xA344A9u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xED9);  // LuaObject_GetNumber
     memory<float>(esi + 0xAC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x46u);
-    enter(c, esp, 0xB67700u, 0xA344C0u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xEF0);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA344D0u);  // LuaObject_Destruct
-    push(c, 0xD2388Cu);  // "LevelbombParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF00);  // LuaObject_Destruct
+    push(c, game::exe::var::text::LevelbombParams);  // "LevelbombParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA344E3u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF13);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x48u);
-    enter(c, esp, 0xB67720u, 0xA344F9u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF29);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x49u);
-    enter(c, esp, 0xB66270u, 0xA34508u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF38);  // LuaObject_GetNumber
     memory<float>(esi + 0xB0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x48u);
-    enter(c, esp, 0xB67700u, 0xA3451Fu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF4F);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3452Fu);  // LuaObject_Destruct
-    push(c, 0xD2387Cu);  // "DivebombParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF5F);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DivebombParams);  // "DivebombParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34542u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF72);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x4Au);
-    enter(c, esp, 0xB67720u, 0xA34558u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF88);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x4Bu);
-    enter(c, esp, 0xB66270u, 0xA34567u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xF97);  // LuaObject_GetNumber
     memory<float>(esi + 0xA0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x4Au);
-    enter(c, esp, 0xB67700u, 0xA3457Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xFAE);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3458Eu);  // LuaObject_Destruct
-    push(c, 0xD2387Cu);  // "DivebombParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xFBE);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DivebombParams);  // "DivebombParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA345A1u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xFD1);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x4Cu);
-    enter(c, esp, 0xB67720u, 0xA345B7u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xFE7);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x4Du);
-    enter(c, esp, 0xB66270u, 0xA345C6u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0xFF6);  // LuaObject_GetNumber
     memory<float>(esi + 0xA4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x4Cu);
-    enter(c, esp, 0xB67700u, 0xA345DDu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x100D);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA345EDu);  // LuaObject_Destruct
-    push(c, 0xD2386Cu);  // "TorpedoParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x101D);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TorpedoParams);  // "TorpedoParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34600u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1030);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x4Eu);
-    enter(c, esp, 0xB67720u, 0xA34616u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1046);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x4Fu);
-    enter(c, esp, 0xB66270u, 0xA34625u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1055);  // LuaObject_GetNumber
     memory<float>(esi + 0xB8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x4Eu);
-    enter(c, esp, 0xB67700u, 0xA3463Cu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x106C);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3464Cu);  // LuaObject_Destruct
-    push(c, 0xD2386Cu);  // "TorpedoParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x107C);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TorpedoParams);  // "TorpedoParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA3465Fu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x108F);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x50u);
-    enter(c, esp, 0xB67720u, 0xA34675u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x10A5);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x51u);
-    enter(c, esp, 0xB66270u, 0xA34684u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x10B4);  // LuaObject_GetNumber
     memory<float>(esi + 0xBC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x50u);
-    enter(c, esp, 0xB67700u, 0xA3469Bu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x10CB);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA346ABu);  // LuaObject_Destruct
-    push(c, 0xD2385Cu);  // "BigRocketParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x10DB);  // LuaObject_Destruct
+    push(c, game::exe::var::text::BigRocketParams);  // "BigRocketParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA346BEu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x10EE);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x52u);
-    enter(c, esp, 0xB67720u, 0xA346D4u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1104);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x53u);
-    enter(c, esp, 0xB66270u, 0xA346E3u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1113);  // LuaObject_GetNumber
     memory<float>(esi + 0xD0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x52u);
-    enter(c, esp, 0xB67700u, 0xA346FAu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x112A);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3470Au);  // LuaObject_Destruct
-    push(c, 0xD2385Cu);  // "BigRocketParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x113A);  // LuaObject_Destruct
+    push(c, game::exe::var::text::BigRocketParams);  // "BigRocketParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA3471Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x114D);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x54u);
-    enter(c, esp, 0xB67720u, 0xA34733u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1163);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x55u);
-    enter(c, esp, 0xB66270u, 0xA34742u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1172);  // LuaObject_GetNumber
     memory<float>(esi + 0xD4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x54u);
-    enter(c, esp, 0xB67700u, 0xA34759u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1189);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34769u);  // LuaObject_Destruct
-    push(c, 0xD2384Cu);  // "DogfightParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1199);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DogfightParams);  // "DogfightParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA3477Cu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x11AC);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x56u);
-    enter(c, esp, 0xB67720u, 0xA34792u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x11C2);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x57u);
-    enter(c, esp, 0xB66270u, 0xA347A1u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x11D1);  // LuaObject_GetNumber
     memory<float>(esi + 0x7C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x56u);
-    enter(c, esp, 0xB67700u, 0xA347B5u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x11E5);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA347C5u);  // LuaObject_Destruct
-    push(c, 0xD2384Cu);  // "DogfightParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x11F5);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DogfightParams);  // "DogfightParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA347D8u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1208);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x58u);
-    enter(c, esp, 0xB67720u, 0xA347EEu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x121E);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x59u);
-    enter(c, esp, 0xB66270u, 0xA347FDu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x122D);  // LuaObject_GetNumber
     memory<float>(esi + 0x80) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x58u);
-    enter(c, esp, 0xB67700u, 0xA34814u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1244);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34824u);  // LuaObject_Destruct
-    push(c, 0xD2384Cu);  // "DogfightParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1254);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DogfightParams);  // "DogfightParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34837u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1267);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x5Au);
-    enter(c, esp, 0xB67720u, 0xA3484Du);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x127D);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x5Bu);
-    enter(c, esp, 0xB66270u, 0xA3485Cu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x128C);  // LuaObject_GetNumber
     memory<float>(esi + 0x84) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x5Au);
-    enter(c, esp, 0xB67700u, 0xA34873u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x12A3);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34883u);  // LuaObject_Destruct
-    push(c, 0xD2383Cu);  // "StrafeParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x12B3);  // LuaObject_Destruct
+    push(c, game::exe::var::text::StrafeParams);  // "StrafeParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34896u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x12C6);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x5Cu);
-    enter(c, esp, 0xB67720u, 0xA348ACu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x12DC);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x5Du);
-    enter(c, esp, 0xB66270u, 0xA348BBu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x12EB);  // LuaObject_GetNumber
     memory<float>(esi + 0x88) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x5Cu);
-    enter(c, esp, 0xB67700u, 0xA348D2u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1302);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA348E2u);  // LuaObject_Destruct
-    push(c, 0xD2383Cu);  // "StrafeParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1312);  // LuaObject_Destruct
+    push(c, game::exe::var::text::StrafeParams);  // "StrafeParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA348F5u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1325);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x5Eu);
-    enter(c, esp, 0xB67720u, 0xA3490Bu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x133B);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x5Fu);
-    enter(c, esp, 0xB66270u, 0xA3491Au);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x134A);  // LuaObject_GetNumber
     memory<float>(esi + 0x8C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x5Eu);
-    enter(c, esp, 0xB67700u, 0xA34931u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1361);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34941u);  // LuaObject_Destruct
-    push(c, 0xD2383Cu);  // "StrafeParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1371);  // LuaObject_Destruct
+    push(c, game::exe::var::text::StrafeParams);  // "StrafeParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34954u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1384);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x60u);
-    enter(c, esp, 0xB67720u, 0xA3496Au);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x139A);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x61u);
-    enter(c, esp, 0xB66270u, 0xA34979u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x13A9);  // LuaObject_GetNumber
     memory<float>(esi + 0x90) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x60u);
-    enter(c, esp, 0xB67700u, 0xA34990u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x13C0);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA349A0u);  // LuaObject_Destruct
-    push(c, 0xD2382Cu);  // "TailGunParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x13D0);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TailGunParams);  // "TailGunParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA349B3u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x13E3);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x62u);
-    enter(c, esp, 0xB67720u, 0xA349C9u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x13F9);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x63u);
-    enter(c, esp, 0xB66270u, 0xA349D8u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1408);  // LuaObject_GetNumber
     memory<float>(esi + 0x94) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x62u);
-    enter(c, esp, 0xB67700u, 0xA349EFu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x141F);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA349FFu);  // LuaObject_Destruct
-    push(c, 0xD2382Cu);  // "TailGunParams"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x142F);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TailGunParams);  // "TailGunParams"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x70;
-    enter(c, esp, 0xB67800u, 0xA34A12u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1442);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x64u);
-    enter(c, esp, 0xB67720u, 0xA34A28u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1458);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x65u);
-    enter(c, esp, 0xB66270u, 0xA34A37u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1467);  // LuaObject_GetNumber
     memory<float>(esi + 0x98) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x64u);
-    enter(c, esp, 0xB67700u, 0xA34A4Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x147E);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA34A5Eu);  // LuaObject_Destruct
-    push(c, 0xD23818u);  // "SpawnAgainstTargets"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x148E);  // LuaObject_Destruct
+    push(c, game::exe::var::text::SpawnAgainstTargets);  // "SpawnAgainstTargets"
     edx = esp + 0x14C;
     push(c, edx);
     ecx = esp + 0xE8;
-    enter(c, esp, 0xB67800u, 0xA34A77u);  // LuaObject_GetByName
-    push(c, 0xD23808u);  // "TravelTimeValue"
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x14A7);  // LuaObject_GetByName
+    push(c, game::exe::var::text::TravelTimeValue);  // "TravelTimeValue"
     eax = esp + 0x30;
     push(c, eax);
     ecx = esp + 0x150;
     memory<u8>(esp + 0x69C) = u8(0x66u);
-    enter(c, esp, 0xB67800u, 0xA34A95u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x14C5);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x67u);
-    enter(c, esp, 0xB67720u, 0xA34AABu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x14DB);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x68u);
-    enter(c, esp, 0xB66270u, 0xA34ABAu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x14EA);  // LuaObject_GetNumber
     memory<float>(esi + 0x104) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x67u);
-    enter(c, esp, 0xB67700u, 0xA34AD1u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1501);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x66u);
-    enter(c, esp, 0xB67700u, 0xA34AE2u);  // LuaObject_Destruct
-    push(c, 0xD23808u);  // "TravelTimeValue"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1512);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TravelTimeValue);  // "TravelTimeValue"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x150;
-    enter(c, esp, 0xB67800u, 0xA34AF8u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1528);  // LuaObject_GetByName
     memory<u8>(esp + 0x694) = u8(0x69u);
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
-    enter(c, esp, 0xB67720u, 0xA34B0Eu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x153E);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x6Au);
-    enter(c, esp, 0xB66270u, 0xA34B1Du);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x154D);  // LuaObject_GetNumber
     memory<float>(esi + 0x108) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x69u);
-    enter(c, esp, 0xB67700u, 0xA34B34u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1564);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x66u);
-    enter(c, esp, 0xB67700u, 0xA34B45u);  // LuaObject_Destruct
-    push(c, 0xD237F8u);  // "TravelTimeMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1575);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TravelTimeMul);  // "TravelTimeMul"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x150;
-    enter(c, esp, 0xB67800u, 0xA34B5Bu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x158B);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x6Bu);
-    enter(c, esp, 0xB67720u, 0xA34B71u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x15A1);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x6Cu);
-    enter(c, esp, 0xB66270u, 0xA34B80u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x15B0);  // LuaObject_GetNumber
     memory<float>(esi + 0x10C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x6Bu);
-    enter(c, esp, 0xB67700u, 0xA34B97u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x15C7);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x66u);
-    enter(c, esp, 0xB67700u, 0xA34BA8u);  // LuaObject_Destruct
-    push(c, 0xD237F8u);  // "TravelTimeMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x15D8);  // LuaObject_Destruct
+    push(c, game::exe::var::text::TravelTimeMul);  // "TravelTimeMul"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x150;
-    enter(c, esp, 0xB67800u, 0xA34BBEu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x15EE);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x6Du);
-    enter(c, esp, 0xB67720u, 0xA34BD4u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1604);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x6Eu);
-    enter(c, esp, 0xB66270u, 0xA34BE3u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1613);  // LuaObject_GetNumber
     memory<float>(esi + 0x110) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x6Du);
-    enter(c, esp, 0xB67700u, 0xA34BFAu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x162A);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x66u);
-    enter(c, esp, 0xB67700u, 0xA34C0Bu);  // LuaObject_Destruct
-    push(c, 0xD237E4u);  // "BulletTypeAccuracy"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x163B);  // LuaObject_Destruct
+    push(c, game::exe::var::text::BulletTypeAccuracy);  // "BulletTypeAccuracy"
     edx = esp + 0x80;
     push(c, edx);
     ecx = esp + 0xE8;
-    enter(c, esp, 0xB67800u, 0xA34C24u);  // LuaObject_GetByName
-    push(c, 0xD237D8u);  // "MachineGun"
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1654);  // LuaObject_GetByName
+    push(c, game::exe::var::text::MachineGun);  // "MachineGun"
     eax = esp + 0x30;
     push(c, eax);
     ecx = esp + 0x84;
     memory<u8>(esp + 0x69C) = u8(0x6Fu);
-    enter(c, esp, 0xB67800u, 0xA34C42u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1672);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x70u);
-    enter(c, esp, 0xB67720u, 0xA34C58u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1688);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x71u);
-    enter(c, esp, 0xB66270u, 0xA34C67u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1697);  // LuaObject_GetNumber
     memory<float>(esi + 0x114) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x70u);
-    enter(c, esp, 0xB67700u, 0xA34C7Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x16AE);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34C8Fu);  // LuaObject_Destruct
-    push(c, 0xD237D8u);  // "MachineGun"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x16BF);  // LuaObject_Destruct
+    push(c, game::exe::var::text::MachineGun);  // "MachineGun"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34CA5u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x16D5);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x72u);
-    enter(c, esp, 0xB67720u, 0xA34CBBu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x16EB);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x73u);
-    enter(c, esp, 0xB66270u, 0xA34CCAu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x16FA);  // LuaObject_GetNumber
     memory<float>(esi + 0x118) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x72u);
-    enter(c, esp, 0xB67700u, 0xA34CE1u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1711);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34CF2u);  // LuaObject_Destruct
-    push(c, 0xD237D8u);  // "MachineGun"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1722);  // LuaObject_Destruct
+    push(c, game::exe::var::text::MachineGun);  // "MachineGun"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34D08u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1738);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x74u);
-    enter(c, esp, 0xB67720u, 0xA34D1Eu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x174E);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x75u);
-    enter(c, esp, 0xB66270u, 0xA34D2Du);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x175D);  // LuaObject_GetNumber
     memory<float>(esi + 0x11C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x74u);
-    enter(c, esp, 0xB67700u, 0xA34D44u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1774);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34D55u);  // LuaObject_Destruct
-    push(c, 0xD237D8u);  // "MachineGun"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1785);  // LuaObject_Destruct
+    push(c, game::exe::var::text::MachineGun);  // "MachineGun"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34D6Bu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x179B);  // LuaObject_GetByName
     push(c, 4);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x76u);
-    enter(c, esp, 0xB67720u, 0xA34D81u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x17B1);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x77u);
-    enter(c, esp, 0xB66270u, 0xA34D90u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x17C0);  // LuaObject_GetNumber
     memory<float>(esi + 0x120) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x76u);
-    enter(c, esp, 0xB67700u, 0xA34DA7u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x17D7);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34DB8u);  // LuaObject_Destruct
-    push(c, 0xCE5454u);  // "Artillery"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x17E8);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Artillery);  // "Artillery"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34DCEu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x17FE);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x78u);
-    enter(c, esp, 0xB67720u, 0xA34DE4u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1814);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x79u);
-    enter(c, esp, 0xB66270u, 0xA34DF3u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1823);  // LuaObject_GetNumber
     memory<float>(esi + 0x124) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x78u);
-    enter(c, esp, 0xB67700u, 0xA34E0Au);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x183A);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34E1Bu);  // LuaObject_Destruct
-    push(c, 0xCE5454u);  // "Artillery"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x184B);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Artillery);  // "Artillery"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34E31u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1861);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x7Au);
-    enter(c, esp, 0xB67720u, 0xA34E47u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1877);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x7Bu);
-    enter(c, esp, 0xB66270u, 0xA34E56u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1886);  // LuaObject_GetNumber
     memory<float>(esi + 0x128) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x7Au);
-    enter(c, esp, 0xB67700u, 0xA34E6Du);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x189D);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34E7Eu);  // LuaObject_Destruct
-    push(c, 0xCE5454u);  // "Artillery"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x18AE);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Artillery);  // "Artillery"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34E94u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x18C4);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x7Cu);
-    enter(c, esp, 0xB67720u, 0xA34EAAu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x18DA);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x7Du);
-    enter(c, esp, 0xB66270u, 0xA34EB9u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x18E9);  // LuaObject_GetNumber
     memory<float>(esi + 0x12C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x7Cu);
-    enter(c, esp, 0xB67700u, 0xA34ED0u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1900);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34EE1u);  // LuaObject_Destruct
-    push(c, 0xCE5454u);  // "Artillery"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1911);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Artillery);  // "Artillery"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34EF7u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1927);  // LuaObject_GetByName
     push(c, 4);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x7Eu);
-    enter(c, esp, 0xB67720u, 0xA34F0Du);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x193D);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x7Fu);
-    enter(c, esp, 0xB66270u, 0xA34F1Cu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x194C);  // LuaObject_GetNumber
     memory<float>(esi + 0x130) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x7Eu);
-    enter(c, esp, 0xB67700u, 0xA34F33u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1963);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34F44u);  // LuaObject_Destruct
-    push(c, 0xCFA70Cu);  // "Bomb"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1974);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Bomb);  // "Bomb"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34F5Au);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x198A);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x80u);
-    enter(c, esp, 0xB67720u, 0xA34F70u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x19A0);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x81u);
-    enter(c, esp, 0xB66270u, 0xA34F7Fu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x19AF);  // LuaObject_GetNumber
     memory<float>(esi + 0x134) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x80u);
-    enter(c, esp, 0xB67700u, 0xA34F96u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x19C6);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA34FA7u);  // LuaObject_Destruct
-    push(c, 0xCFA70Cu);  // "Bomb"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x19D7);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Bomb);  // "Bomb"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA34FBDu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x19ED);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x82u);
-    enter(c, esp, 0xB67720u, 0xA34FD3u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A03);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x83u);
-    enter(c, esp, 0xB66270u, 0xA34FE2u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A12);  // LuaObject_GetNumber
     memory<float>(esi + 0x138) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x82u);
-    enter(c, esp, 0xB67700u, 0xA34FF9u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A29);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA3500Au);  // LuaObject_Destruct
-    push(c, 0xCFA70Cu);  // "Bomb"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A3A);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Bomb);  // "Bomb"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35020u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A50);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x84u);
-    enter(c, esp, 0xB67720u, 0xA35036u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A66);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x85u);
-    enter(c, esp, 0xB66270u, 0xA35045u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A75);  // LuaObject_GetNumber
     memory<float>(esi + 0x13C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x84u);
-    enter(c, esp, 0xB67700u, 0xA3505Cu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A8C);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA3506Du);  // LuaObject_Destruct
-    push(c, 0xCFA70Cu);  // "Bomb"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1A9D);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Bomb);  // "Bomb"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35083u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1AB3);  // LuaObject_GetByName
     push(c, 4);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x86u);
-    enter(c, esp, 0xB67720u, 0xA35099u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1AC9);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x87u);
-    enter(c, esp, 0xB66270u, 0xA350A8u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1AD8);  // LuaObject_GetNumber
     memory<float>(esi + 0x140) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x86u);
-    enter(c, esp, 0xB67700u, 0xA350BFu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1AEF);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA350D0u);  // LuaObject_Destruct
-    push(c, 0xCE544Cu);  // "Torpedo"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B00);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Torpedo);  // "Torpedo"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA350E6u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B16);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x88u);
-    enter(c, esp, 0xB67720u, 0xA350FCu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B2C);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x89u);
-    enter(c, esp, 0xB66270u, 0xA3510Bu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B3B);  // LuaObject_GetNumber
     memory<float>(esi + 0x144) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x88u);
-    enter(c, esp, 0xB67700u, 0xA35122u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B52);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35133u);  // LuaObject_Destruct
-    push(c, 0xCE544Cu);  // "Torpedo"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B63);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Torpedo);  // "Torpedo"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35149u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B79);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x8Au);
-    enter(c, esp, 0xB67720u, 0xA3515Fu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B8F);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x8Bu);
-    enter(c, esp, 0xB66270u, 0xA3516Eu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1B9E);  // LuaObject_GetNumber
     memory<float>(esi + 0x148) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x8Au);
-    enter(c, esp, 0xB67700u, 0xA35185u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1BB5);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35196u);  // LuaObject_Destruct
-    push(c, 0xCFA700u);  // "DepthCharge"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1BC6);  // LuaObject_Destruct
+    push(c, game::exe::var::text::DepthCharge);  // "DepthCharge"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA351ACu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1BDC);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x8Cu);
-    enter(c, esp, 0xB66270u, 0xA351BBu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1BEB);  // LuaObject_GetNumber
     memory<float>(esi + 0x14C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA351D2u);  // LuaObject_Destruct
-    push(c, 0xD237C8u);  // "Paratroopers"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C02);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Paratroopers);  // "Paratroopers"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA351E8u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C18);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x8Du);
-    enter(c, esp, 0xB66270u, 0xA351F7u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C27);  // LuaObject_GetNumber
     memory<float>(esi + 0x150) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA3520Eu);  // LuaObject_Destruct
-    push(c, 0xCFA714u);  // "Kamikaze"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C3E);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Kamikaze);  // "Kamikaze"
     ecx = esp + 0x30;
     push(c, ecx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35224u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C54);  // LuaObject_GetByName
     push(c, 1);
     edx = esp + 0x18;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x8Eu);
-    enter(c, esp, 0xB67720u, 0xA3523Au);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C6A);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x8Fu);
-    enter(c, esp, 0xB66270u, 0xA35249u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C79);  // LuaObject_GetNumber
     memory<float>(esi + 0x154) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x8Eu);
-    enter(c, esp, 0xB67700u, 0xA35260u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1C90);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35271u);  // LuaObject_Destruct
-    push(c, 0xCFA714u);  // "Kamikaze"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1CA1);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Kamikaze);  // "Kamikaze"
     eax = esp + 0x30;
     push(c, eax);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35287u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1CB7);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x90u);
-    enter(c, esp, 0xB67720u, 0xA3529Du);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1CCD);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x91u);
-    enter(c, esp, 0xB66270u, 0xA352ACu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1CDC);  // LuaObject_GetNumber
     memory<float>(esi + 0x158) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x90u);
-    enter(c, esp, 0xB67700u, 0xA352C3u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1CF3);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA352D4u);  // LuaObject_Destruct
-    push(c, 0xCFA714u);  // "Kamikaze"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1D04);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Kamikaze);  // "Kamikaze"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA352EAu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1D1A);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x92u);
-    enter(c, esp, 0xB67720u, 0xA35300u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1D30);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x93u);
-    enter(c, esp, 0xB66270u, 0xA3530Fu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1D3F);  // LuaObject_GetNumber
     memory<float>(esi + 0x15C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x92u);
-    enter(c, esp, 0xB67700u, 0xA35326u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1D56);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35337u);  // LuaObject_Destruct
-    push(c, 0xCFA714u);  // "Kamikaze"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1D67);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Kamikaze);  // "Kamikaze"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA3534Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1D7D);  // LuaObject_GetByName
     push(c, 4);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x94u);
-    enter(c, esp, 0xB67720u, 0xA35363u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1D93);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x95u);
-    enter(c, esp, 0xB66270u, 0xA35372u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1DA2);  // LuaObject_GetNumber
     memory<float>(esi + 0x160) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x94u);
-    enter(c, esp, 0xB67700u, 0xA35389u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1DB9);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA3539Au);  // LuaObject_Destruct
-    push(c, 0xD237BCu);  // "BigRocket"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1DCA);  // LuaObject_Destruct
+    push(c, game::exe::var::text::BigRocket);  // "BigRocket"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA353B0u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1DE0);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x96u);
-    enter(c, esp, 0xB67720u, 0xA353C6u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1DF6);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x97u);
-    enter(c, esp, 0xB66270u, 0xA353D5u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E05);  // LuaObject_GetNumber
     memory<float>(esi + 0x174) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x96u);
-    enter(c, esp, 0xB67700u, 0xA353ECu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E1C);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA353FDu);  // LuaObject_Destruct
-    push(c, 0xD237BCu);  // "BigRocket"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E2D);  // LuaObject_Destruct
+    push(c, game::exe::var::text::BigRocket);  // "BigRocket"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35413u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E43);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x98u);
-    enter(c, esp, 0xB67720u, 0xA35429u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E59);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x99u);
-    enter(c, esp, 0xB66270u, 0xA35438u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E68);  // LuaObject_GetNumber
     memory<float>(esi + 0x178) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x98u);
-    enter(c, esp, 0xB67700u, 0xA3544Fu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E7F);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35460u);  // LuaObject_Destruct
-    push(c, 0xD237BCu);  // "BigRocket"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1E90);  // LuaObject_Destruct
+    push(c, game::exe::var::text::BigRocket);  // "BigRocket"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35476u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1EA6);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x9Au);
-    enter(c, esp, 0xB67720u, 0xA3548Cu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1EBC);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x9Bu);
-    enter(c, esp, 0xB66270u, 0xA3549Bu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1ECB);  // LuaObject_GetNumber
     memory<float>(esi + 0x17C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x9Au);
-    enter(c, esp, 0xB67700u, 0xA354B2u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1EE2);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA354C3u);  // LuaObject_Destruct
-    push(c, 0xD237BCu);  // "BigRocket"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1EF3);  // LuaObject_Destruct
+    push(c, game::exe::var::text::BigRocket);  // "BigRocket"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA354D9u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1F09);  // LuaObject_GetByName
     push(c, 4);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x9Cu);
-    enter(c, esp, 0xB67720u, 0xA354EFu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1F1F);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x9Du);
-    enter(c, esp, 0xB66270u, 0xA354FEu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1F2E);  // LuaObject_GetNumber
     memory<float>(esi + 0x180) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x9Cu);
-    enter(c, esp, 0xB67700u, 0xA35515u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1F45);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35526u);  // LuaObject_Destruct
-    push(c, 0xD237B0u);  // "SmallRocket"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1F56);  // LuaObject_Destruct
+    push(c, game::exe::var::text::SmallRocket);  // "SmallRocket"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA3553Cu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1F6C);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0x9Eu);
-    enter(c, esp, 0xB67720u, 0xA35552u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1F82);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0x9Fu);
-    enter(c, esp, 0xB66270u, 0xA35561u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1F91);  // LuaObject_GetNumber
     memory<float>(esi + 0x164) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0x9Eu);
-    enter(c, esp, 0xB67700u, 0xA35578u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1FA8);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35589u);  // LuaObject_Destruct
-    push(c, 0xD237B0u);  // "SmallRocket"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1FB9);  // LuaObject_Destruct
+    push(c, game::exe::var::text::SmallRocket);  // "SmallRocket"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA3559Fu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1FCF);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xA0u);
-    enter(c, esp, 0xB67720u, 0xA355B5u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1FE5);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xA1u);
-    enter(c, esp, 0xB66270u, 0xA355C4u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x1FF4);  // LuaObject_GetNumber
     memory<float>(esi + 0x168) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xA0u);
-    enter(c, esp, 0xB67700u, 0xA355DBu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x200B);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA355ECu);  // LuaObject_Destruct
-    push(c, 0xD237B0u);  // "SmallRocket"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x201C);  // LuaObject_Destruct
+    push(c, game::exe::var::text::SmallRocket);  // "SmallRocket"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35602u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2032);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xA2u);
-    enter(c, esp, 0xB67720u, 0xA35618u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2048);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xA3u);
-    enter(c, esp, 0xB66270u, 0xA35627u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2057);  // LuaObject_GetNumber
     memory<float>(esi + 0x16C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xA2u);
-    enter(c, esp, 0xB67700u, 0xA3563Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x206E);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA3564Fu);  // LuaObject_Destruct
-    push(c, 0xD237B0u);  // "SmallRocket"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x207F);  // LuaObject_Destruct
+    push(c, game::exe::var::text::SmallRocket);  // "SmallRocket"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA35665u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2095);  // LuaObject_GetByName
     push(c, 4);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xA4u);
-    enter(c, esp, 0xB67720u, 0xA3567Bu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x20AB);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xA5u);
-    enter(c, esp, 0xB66270u, 0xA3568Au);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x20BA);  // LuaObject_GetNumber
     memory<float>(esi + 0x170) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xA4u);
-    enter(c, esp, 0xB67700u, 0xA356A1u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x20D1);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA356B2u);  // LuaObject_Destruct
-    push(c, 0xCFA6BCu);  // "Flak"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x20E2);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Flak);  // "Flak"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA356C8u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x20F8);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xA6u);
-    enter(c, esp, 0xB67720u, 0xA356DEu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x210E);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xA7u);
-    enter(c, esp, 0xB66270u, 0xA356EDu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x211D);  // LuaObject_GetNumber
     memory<float>(esi + 0x184) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xA6u);
-    enter(c, esp, 0xB67700u, 0xA35704u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2134);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35715u);  // LuaObject_Destruct
-    push(c, 0xCFA6BCu);  // "Flak"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2145);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Flak);  // "Flak"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA3572Bu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x215B);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xA8u);
-    enter(c, esp, 0xB67720u, 0xA35741u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2171);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xA9u);
-    enter(c, esp, 0xB66270u, 0xA35750u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2180);  // LuaObject_GetNumber
     memory<float>(esi + 0x188) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xA8u);
-    enter(c, esp, 0xB67700u, 0xA35767u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2197);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA35778u);  // LuaObject_Destruct
-    push(c, 0xCFA6BCu);  // "Flak"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x21A8);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Flak);  // "Flak"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA3578Eu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x21BE);  // LuaObject_GetByName
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xAAu);
-    enter(c, esp, 0xB67720u, 0xA357A4u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x21D4);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xABu);
-    enter(c, esp, 0xB66270u, 0xA357B3u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x21E3);  // LuaObject_GetNumber
     memory<float>(esi + 0x18C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAAu);
-    enter(c, esp, 0xB67700u, 0xA357CAu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x21FA);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA357DBu);  // LuaObject_Destruct
-    push(c, 0xCFA6BCu);  // "Flak"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x220B);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Flak);  // "Flak"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x84;
-    enter(c, esp, 0xB67800u, 0xA357F1u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2221);  // LuaObject_GetByName
     push(c, 4);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xACu);
-    enter(c, esp, 0xB67720u, 0xA35807u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2237);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xADu);
-    enter(c, esp, 0xB66270u, 0xA35816u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2246);  // LuaObject_GetNumber
     memory<float>(esi + 0x190) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xACu);
-    enter(c, esp, 0xB67700u, 0xA3582Du);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x225D);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA3583Eu);  // LuaObject_Destruct
-    push(c, 0xD237A4u);  // "Constants"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x226E);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Constants);  // "Constants"
     edx = esp + 0x58;
     push(c, edx);
     ecx = esp + 0xE8;
-    enter(c, esp, 0xB67800u, 0xA35854u);  // LuaObject_GetByName
-    push(c, 0xD23790u);  // "AutoMerge_MergeDist"
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2284);  // LuaObject_GetByName
+    push(c, game::exe::var::text::AutoMerge_MergeDist);  // "AutoMerge_MergeDist"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
     memory<u8>(esp + 0x69C) = u8(0xAEu);
-    enter(c, esp, 0xB67800u, 0xA3586Fu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD20180u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x229F);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D20180));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xAFu);
-    enter(c, esp, 0xB66330u, 0xA35888u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x22B8);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x20C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA3589Fu);  // LuaObject_Destruct
-    push(c, 0xD2377Cu);  // "AutoMerge_LeaveDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x22CF);  // LuaObject_Destruct
+    push(c, game::exe::var::text::AutoMerge_LeaveDist);  // "AutoMerge_LeaveDist"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA358B2u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCFD714u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x22E2);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CFD714));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xB0u);
-    enter(c, esp, 0xB66330u, 0xA358CBu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x22FB);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x210) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA358E2u);  // LuaObject_Destruct
-    push(c, 0xD23760u);  // "PartyPresence_DistanceMin"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2312);  // LuaObject_Destruct
+    push(c, game::exe::var::text::PartyPresence_DistanceMin);  // "PartyPresence_DistanceMin"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA358F5u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD0946Cu));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2325);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D0946C));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xB1u);
-    enter(c, esp, 0xB66330u, 0xA3590Eu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x233E);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x194) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35925u);  // LuaObject_Destruct
-    push(c, 0xD23744u);  // "PartyPresence_DistanceMax"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2355);  // LuaObject_Destruct
+    push(c, game::exe::var::text::PartyPresence_DistanceMax);  // "PartyPresence_DistanceMax"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35938u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3D64u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2368);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3D64));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xB2u);
-    enter(c, esp, 0xB66330u, 0xA35951u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2381);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x198) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35968u);  // LuaObject_Destruct
-    push(c, 0xD23728u);  // "Capture_ArriveToRangeTime"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2398);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_ArriveToRangeTime);  // "Capture_ArriveToRangeTime"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA3597Bu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE38C8u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x23AB);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38C8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xB3u);
-    enter(c, esp, 0xB66330u, 0xA35994u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x23C4);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x19C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA359ABu);  // LuaObject_Destruct
-    push(c, 0xD23704u);  // "Capture_CapturePointResourceValue"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x23DB);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_CapturePointResourceValue);  // "Capture_CapturePointResourceValue"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA359BEu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE4D90u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x23EE);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE4D90));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xB4u);
-    enter(c, esp, 0xB66330u, 0xA359D7u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2407);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1A0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA359EEu);  // LuaObject_Destruct
-    push(c, 0xD236ECu);  // "Capture_MinimalResource"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x241E);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_MinimalResource);  // "Capture_MinimalResource"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35A01u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3808u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2431);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3808));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xB5u);
-    enter(c, esp, 0xB66330u, 0xA35A1Au);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x244A);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1A4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35A31u);  // LuaObject_Destruct
-    push(c, 0xD236CCu);  // "Capture_CollectDefendersDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2461);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_CollectDefendersDist);  // "Capture_CollectDefendersDist"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35A44u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD1AF84u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2474);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D1AF84));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xB6u);
-    enter(c, esp, 0xB66330u, 0xA35A5Du);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x248D);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1A8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35A74u);  // LuaObject_Destruct
-    push(c, 0xD236A8u);  // "Capture_ActAttackTargetWeightMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x24A4);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_ActAttackTargetWeightMul);  // "Capture_ActAttackTargetWeightMul"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35A87u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x24B7);  // LuaObject_GetByName
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xB7u);
-    enter(c, esp, 0xB661B0u, 0xA35A96u);  // LuaObject_IsTable
+    enter(c, esp, game::exe::fn::luaObject::isTable, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x24C6);  // LuaObject_IsTable
     ecx = esp + 0x14;
     memory<u8>(esp + 0x2B) = u8(u8(eax));
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35AABu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x24DB);  // LuaObject_Destruct
     { const u8 left = memory<u8>(esp + 0x2B), right = 0, result = u8(left - right); zero = result == 0; }
-    push(c, 0xD236A8u);  // "Capture_ActAttackTargetWeightMul"
+    push(c, game::exe::var::text::Capture_ActAttackTargetWeightMul);  // "Capture_ActAttackTargetWeightMul"
     ecx = esp + 0x58;
     if (zero) goto atA35C60;
     eax = esp + 0x30;
     push(c, eax);
-    enter(c, esp, 0xB67800u, 0xA35AC9u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x24F9);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xB8u);
-    enter(c, esp, 0xB67720u, 0xA35ADFu);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCE3D08u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x250F);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3D08));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xB9u);
-    enter(c, esp, 0xB66330u, 0xA35AF8u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2528);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1B0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xB8u);
-    enter(c, esp, 0xB67700u, 0xA35B0Fu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x253F);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35B20u);  // LuaObject_Destruct
-    push(c, 0xD236A8u);  // "Capture_ActAttackTargetWeightMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2550);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_ActAttackTargetWeightMul);  // "Capture_ActAttackTargetWeightMul"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35B33u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2563);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xBAu);
-    enter(c, esp, 0xB67720u, 0xA35B49u);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCE380Cu));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2579);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE380C));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xBBu);
-    enter(c, esp, 0xB66330u, 0xA35B62u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2592);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1AC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xBAu);
-    enter(c, esp, 0xB67700u, 0xA35B79u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x25A9);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35B8Au);  // LuaObject_Destruct
-    push(c, 0xD23680u);  // "Capture_ActAttackTargetWeightMulDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x25BA);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_ActAttackTargetWeightMulDist);  // "Capture_ActAttackTargetWeightMulDist"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35B9Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x25CD);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xBCu);
-    enter(c, esp, 0xB67720u, 0xA35BB3u);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCFA424u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x25E3);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CFA424));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xBDu);
-    enter(c, esp, 0xB66330u, 0xA35BCCu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x25FC);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1B4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xBCu);
-    enter(c, esp, 0xB67700u, 0xA35BE3u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2613);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35BF4u);  // LuaObject_Destruct
-    push(c, 0xD23680u);  // "Capture_ActAttackTargetWeightMulDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2624);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_ActAttackTargetWeightMulDist);  // "Capture_ActAttackTargetWeightMulDist"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35C07u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2637);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xBEu);
-    enter(c, esp, 0xB67720u, 0xA35C1Du);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCEFFE0u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x264D);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEFFE0));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xBFu);
-    enter(c, esp, 0xB66330u, 0xA35C36u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2666);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1B8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xBEu);
-    enter(c, esp, 0xB67700u, 0xA35C4Du);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x267D);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35C5Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x268E);  // LuaObject_Destruct
     goto atA35CC6;
 atA35C60:
     edx = esp + 0x18;
     push(c, edx);
-    enter(c, esp, 0xB67800u, 0xA35C6Au);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3958u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x269A);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xC0u);
-    enter(c, esp, 0xB66330u, 0xA35C83u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x26B3);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1AC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35C9Au);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x26CA);  // LuaObject_Destruct
     fpu.push(memory<float>(esi + 0x1AC));
-    { const u32 bits = memory<u32>(0xCE3804u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3804); x0 = {}; x0.u[0] = bits; }
     memory<float>(esi + 0x1B0) = float(fpu.pop());
     memory<u32>(esi + 0x1B4) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCFFD60u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFFD60); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x1B8) = x0.u[0];
 atA35CC6:
     if (s32(edi) >= 3) goto atA35DE8;
-    push(c, 0xD2366Cu);  // "Capture_SpawnDelay"
+    push(c, game::exe::var::text::Capture_SpawnDelay);  // "Capture_SpawnDelay"
     eax = esp + 0x30;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35CE2u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2712);  // LuaObject_GetByName
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xC1u);
-    enter(c, esp, 0xB67720u, 0xA35CF8u);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCE38C8u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2728);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38C8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xC2u);
-    enter(c, esp, 0xB66330u, 0xA35D11u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2741);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1C4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xC1u);
-    enter(c, esp, 0xB67700u, 0xA35D28u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2758);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35D39u);  // LuaObject_Destruct
-    push(c, 0xD2366Cu);  // "Capture_SpawnDelay"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2769);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_SpawnDelay);  // "Capture_SpawnDelay"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35D4Cu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x277C);  // LuaObject_GetByName
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xC3u);
-    enter(c, esp, 0xB67720u, 0xA35D62u);  // LuaObject_GetByIndex
-    fpu.push(memory<float>(0xCE3850u));
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2792);  // LuaObject_GetByIndex
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3850));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xC4u);
-    enter(c, esp, 0xB66330u, 0xA35D7Bu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x27AB);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1C8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xC3u);
-    enter(c, esp, 0xB67700u, 0xA35D92u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x27C2);  // LuaObject_Destruct
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35DA3u);  // LuaObject_Destruct
-    push(c, 0xD23654u);  // "Capture_SpawnDelayTime"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x27D3);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_SpawnDelayTime);  // "Capture_SpawnDelayTime"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35DB6u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD05804u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x27E6);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D05804));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xC5u);
-    enter(c, esp, 0xB66330u, 0xA35DCFu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x27FF);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1CC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35DE6u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2816);  // LuaObject_Destruct
     goto atA35E18;
 atA35DE8:
-    { const u32 bits = memory<u32>(0xCEB4D4u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEB4D4); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x1C4) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE38B8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x1C8) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD05804u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D05804); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x1CC) = x0.u[0];
 atA35E18:
-    push(c, 0xD23634u);  // "Capture_MinimalCBTargetWeight"
+    push(c, game::exe::var::text::Capture_MinimalCBTargetWeight);  // "Capture_MinimalCBTargetWeight"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35E2Bu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3800u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x285B);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3800));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xC6u);
-    enter(c, esp, 0xB66330u, 0xA35E44u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2874);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1BC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35E5Bu);  // LuaObject_Destruct
-    push(c, 0xD23608u);  // "Capture_CommandBuildingStrategicWeightMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x288B);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Capture_CommandBuildingStrategicWeightMu);  // "Capture_CommandBuildingStrategicWeightMul"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35E6Eu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE74F8u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x289E);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE74F8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xC7u);
-    enter(c, esp, 0xB66330u, 0xA35E87u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x28B7);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1C0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35E9Eu);  // LuaObject_Destruct
-    push(c, 0xD235E8u);  // "FreeAttack_ObjectiveTargetMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x28CE);  // LuaObject_Destruct
+    push(c, game::exe::var::text::FreeAttack_ObjectiveTargetMul);  // "FreeAttack_ObjectiveTargetMul"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35EB1u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3958u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x28E1);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xC8u);
-    enter(c, esp, 0xB66330u, 0xA35ECAu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x28FA);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1D0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35EE1u);  // LuaObject_Destruct
-    push(c, 0xD235D4u);  // "FreeAttack_NearDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2911);  // LuaObject_Destruct
+    push(c, game::exe::var::text::FreeAttack_NearDist);  // "FreeAttack_NearDist"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35EF4u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD1AF84u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2924);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D1AF84));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xC9u);
-    enter(c, esp, 0xB66330u, 0xA35F0Du);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x293D);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1D4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35F24u);  // LuaObject_Destruct
-    push(c, 0xD235C0u);  // "FreeAttack_FarDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2954);  // LuaObject_Destruct
+    push(c, game::exe::var::text::FreeAttack_FarDist);  // "FreeAttack_FarDist"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35F37u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3968u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2967);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3968));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xCAu);
-    enter(c, esp, 0xB66330u, 0xA35F50u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2980);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1D8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35F67u);  // LuaObject_Destruct
-    push(c, 0xD235A0u);  // "FreeAttack_ExistingTargetMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2997);  // LuaObject_Destruct
+    push(c, game::exe::var::text::FreeAttack_ExistingTargetMul);  // "FreeAttack_ExistingTargetMul"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35F7Au);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE380Cu));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x29AA);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE380C));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xCBu);
-    enter(c, esp, 0xB66330u, 0xA35F93u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x29C3);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1DC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35FAAu);  // LuaObject_Destruct
-    push(c, 0xD23588u);  // "Defend_MergeTargetDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x29DA);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Defend_MergeTargetDist);  // "Defend_MergeTargetDist"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA35FBDu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCFFD60u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x29ED);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CFFD60));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xCCu);
-    enter(c, esp, 0xB66330u, 0xA35FD6u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2A06);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1E0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA35FEDu);  // LuaObject_Destruct
-    push(c, 0xD23570u);  // "Defend_MergeGroupsDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2A1D);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Defend_MergeGroupsDist);  // "Defend_MergeGroupsDist"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36000u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE397Cu));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2A30);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE397C));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xCDu);
-    enter(c, esp, 0xB66330u, 0xA36019u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2A49);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1E4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36030u);  // LuaObject_Destruct
-    push(c, 0xD23554u);  // "Defend_CollectEnemiesDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2A60);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Defend_CollectEnemiesDist);  // "Defend_CollectEnemiesDist"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36043u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD23550u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2A73);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D23550));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xCEu);
-    enter(c, esp, 0xB66330u, 0xA3605Cu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2A8C);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1E8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36073u);  // LuaObject_Destruct
-    push(c, 0xD23530u);  // "Defend_AgainstEnemyResourceMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2AA3);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Defend_AgainstEnemyResourceMul);  // "Defend_AgainstEnemyResourceMul"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36086u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2AB6);  // LuaObject_GetByName
     fpu.push(1.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = eax;
     memory<u8>(esp + 0x698) = u8(0xCFu);
-    enter(c, esp, 0xB66330u, 0xA3609Bu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2ACB);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1EC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA360B2u);  // LuaObject_Destruct
-    push(c, 0xD23518u);  // "Defend_MinimalResource"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2AE2);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Defend_MinimalResource);  // "Defend_MinimalResource"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA360C5u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE386Cu));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2AF5);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE386C));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD0u);
-    enter(c, esp, 0xB66330u, 0xA360DEu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2B0E);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1F0) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA360F5u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2B25);  // LuaObject_Destruct
     if (s32(edi) >= 3) goto atA3613E;
-    push(c, 0xD23500u);  // "Defend_ResourcePercent"
+    push(c, game::exe::var::text::Defend_ResourcePercent);  // "Defend_ResourcePercent"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA3610Du);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCF6560u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2B3D);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CF6560));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD1u);
-    enter(c, esp, 0xB66330u, 0xA36126u);  // LuaReference_GetFloatOrDefault
-    memory<float>(edi * 4 + 0xF8A8BC) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2B56);  // LuaReference_GetFloatOrDefault
+    memory<float>(edi * 4 + game::exe::var::data::data_F8A8BC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA3613Eu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2B6E);  // LuaObject_Destruct
 atA3613E:
-    push(c, 0xD234ECu);  // "CautionMove_Dist"
+    push(c, game::exe::var::text::CautionMove_Dist);  // "CautionMove_Dist"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36151u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD02F60u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2B81);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D02F60));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD2u);
-    enter(c, esp, 0xB66330u, 0xA3616Au);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2B9A);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1F4) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36181u);  // LuaObject_Destruct
-    push(c, 0xD234D4u);  // "CloseAttack_CollectDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2BB1);  // LuaObject_Destruct
+    push(c, game::exe::var::text::CloseAttack_CollectDist);  // "CloseAttack_CollectDist"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36194u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD1AF84u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2BC4);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D1AF84));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD3u);
-    enter(c, esp, 0xB66330u, 0xA361ADu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2BDD);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1F8) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA361C4u);  // LuaObject_Destruct
-    push(c, 0xD234BCu);  // "CloseAttack_NearDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2BF4);  // LuaObject_Destruct
+    push(c, game::exe::var::text::CloseAttack_NearDist);  // "CloseAttack_NearDist"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA361D7u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCFA424u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2C07);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CFA424));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD4u);
-    enter(c, esp, 0xB66330u, 0xA361F0u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2C20);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x1FC) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36207u);  // LuaObject_Destruct
-    push(c, 0xD234A8u);  // "CloseAttack_FarDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2C37);  // LuaObject_Destruct
+    push(c, game::exe::var::text::CloseAttack_FarDist);  // "CloseAttack_FarDist"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA3621Au);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xD02F60u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2C4A);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D02F60));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD5u);
-    enter(c, esp, 0xB66330u, 0xA36233u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2C63);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x200) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA3624Au);  // LuaObject_Destruct
-    push(c, 0xD23488u);  // "CloseAttack_ExistingTargetMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2C7A);  // LuaObject_Destruct
+    push(c, game::exe::var::text::CloseAttack_ExistingTargetMul);  // "CloseAttack_ExistingTargetMul"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA3625Du);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE380Cu));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2C8D);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE380C));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD6u);
-    enter(c, esp, 0xB66330u, 0xA36276u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2CA6);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x204) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA3628Du);  // LuaObject_Destruct
-    push(c, 0xD23464u);  // "CloseAttack_TargetGroupMemberMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2CBD);  // LuaObject_Destruct
+    push(c, game::exe::var::text::CloseAttack_TargetGroupMemberMul);  // "CloseAttack_TargetGroupMemberMul"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA362A0u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3958u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2CD0);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD7u);
-    enter(c, esp, 0xB66330u, 0xA362B9u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2CE9);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x208) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA362D0u);  // LuaObject_Destruct
-    push(c, 0xD23450u);  // "Formation_UnitDist"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2D00);  // LuaObject_Destruct
+    push(c, game::exe::var::text::Formation_UnitDist);  // "Formation_UnitDist"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA362E3u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3AE8u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2D13);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3AE8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD8u);
-    enter(c, esp, 0xB66330u, 0xA362FCu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2D2C);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x214) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36313u);  // LuaObject_Destruct
-    push(c, 0xD23430u);  // "ComposeGroup_ReferenceWeight"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2D43);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_ReferenceWeight);  // "ComposeGroup_ReferenceWeight"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36326u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE38B8u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2D56);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xD9u);
-    enter(c, esp, 0xB66330u, 0xA3633Fu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2D6F);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x218) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36356u);  // LuaObject_Destruct
-    push(c, 0xD23414u);  // "ComposeGroup_AttackSumMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2D86);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_AttackSumMul);  // "ComposeGroup_AttackSumMul"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36369u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3868u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2D99);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3868));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xDAu);
-    enter(c, esp, 0xB66330u, 0xA36382u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2DB2);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x21C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36399u);  // LuaObject_Destruct
-    push(c, 0xD233ECu);  // "ComposeGroup_AttackerDontAttackPenalty"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2DC9);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_AttackerDontAttackPenalty);  // "ComposeGroup_AttackerDontAttackPenalty"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA363ACu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3958u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2DDC);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xDBu);
-    enter(c, esp, 0xB66330u, 0xA363C5u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2DF5);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x220) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA363DCu);  // LuaObject_Destruct
-    push(c, 0xD233C4u);  // "ComposeGroup_TargetDontAttackedPenalty"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2E0C);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_TargetDontAttackedPenalty);  // "ComposeGroup_TargetDontAttackedPenalty"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA363EFu);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3958u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2E1F);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xDCu);
-    enter(c, esp, 0xB66330u, 0xA36408u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2E38);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x224) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA3641Fu);  // LuaObject_Destruct
-    push(c, 0xD233A8u);  // "ComposeGroup_RepeatPenalty"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2E4F);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_RepeatPenalty);  // "ComposeGroup_RepeatPenalty"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36432u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2E62);  // LuaObject_GetByName
     fpu.push(1.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = eax;
     memory<u8>(esp + 0x698) = u8(0xDDu);
-    enter(c, esp, 0xB66330u, 0xA36447u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2E77);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x228) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA3645Eu);  // LuaObject_Destruct
-    push(c, 0xD23384u);  // "ComposeGroup_SpeedBonusWeightRatio"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2E8E);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_SpeedBonusWeightRatio);  // "ComposeGroup_SpeedBonusWeightRatio"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36471u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE3800u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2EA1);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3800));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xDEu);
-    enter(c, esp, 0xB66330u, 0xA3648Au);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2EBA);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x22C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA364A1u);  // LuaObject_Destruct
-    push(c, 0xD2336Cu);  // "ComposeGroup_SpeedBonus"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2ED1);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_SpeedBonus);  // "ComposeGroup_SpeedBonus"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA364B4u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2EE4);  // LuaObject_GetByName
     fpu.push(1.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = eax;
     memory<u8>(esp + 0x698) = u8(0xDFu);
-    enter(c, esp, 0xB66330u, 0xA364C9u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2EF9);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x230) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA364E0u);  // LuaObject_Destruct
-    push(c, 0xD2334Cu);  // "ComposeGroup_GroupCostModifier"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2F10);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_GroupCostModifier);  // "ComposeGroup_GroupCostModifier"
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA364F3u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE7804u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2F23);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE7804));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xE0u);
-    enter(c, esp, 0xB66330u, 0xA3650Cu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2F3C);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x234) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36523u);  // LuaObject_Destruct
-    push(c, 0xD23324u);  // "ComposeGroup_AttackerAgainstTargetMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2F53);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_AttackerAgainstTargetMul);  // "ComposeGroup_AttackerAgainstTargetMul"
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36536u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE74F8u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2F66);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE74F8));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xE1u);
-    enter(c, esp, 0xB66330u, 0xA3654Fu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2F7F);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x238) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36566u);  // LuaObject_Destruct
-    push(c, 0xD232FCu);  // "ComposeGroup_TargetAgainstAttackerMul"
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2F96);  // LuaObject_Destruct
+    push(c, game::exe::var::text::ComposeGroup_TargetAgainstAttackerMul);  // "ComposeGroup_TargetAgainstAttackerMul"
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0x5C;
-    enter(c, esp, 0xB67800u, 0xA36579u);  // LuaObject_GetByName
-    fpu.push(memory<float>(0xCE7804u));
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2FA9);  // LuaObject_GetByName
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE7804));
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     memory<u8>(esp + 0x698) = u8(0xE2u);
-    enter(c, esp, 0xB66330u, 0xA36592u);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2FC2);  // LuaReference_GetFloatOrDefault
     memory<float>(esi + 0x23C) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA365A9u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2FD9);  // LuaObject_Destruct
     if (s32(edi) > 2) goto atA36A55;
-    push(c, 0xD232ECu);  // "SupportValues"
+    push(c, game::exe::var::text::SupportValues);  // "SupportValues"
     edx = esp + 0x30;
     push(c, edx);
     ecx = esp + 0xE8;
-    enter(c, esp, 0xB67800u, 0xA365C8u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x2FF8);  // LuaObject_GetByName
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0xE3u);
-    enter(c, esp, 0xB661B0u, 0xA365D9u);  // LuaObject_IsTable
+    enter(c, esp, game::exe::fn::luaObject::isTable, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3009);  // LuaObject_IsTable
     if (u8(eax) == 0) goto atA36A44;
     ecx = esp + 0x104;
-    enter(c, esp, 0xB65F50u, 0xA365EDu);  // LuaObject_Construct
+    enter(c, esp, game::exe::fn::luaObject::construct, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x301D);  // LuaObject_Construct
     push(c, 1);
     eax = esp + 0x188;
-    push(c, 0xD232E4u);  // "SV%02d"
+    push(c, game::exe::var::text::SV_02d);  // "SV%02d"
     push(c, eax);
     memory<u8>(esp + 0x6A0) = u8(0xE4u);
-    enter(c, esp, 0xBF7A6Au, 0xA36609u);  // _sprintf
+    enter(c, esp, game::exe::fn::other::sprintf, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3039);  // _sprintf
     esp += 0xCu;
     ecx = esp + 0x184;
     push(c, ecx);
@@ -2750,16 +2750,16 @@ atA3613E:
     push(c, edx);
     ecx = esp + 0x34;
     memory<u32>(esp + 0x98) = 2;
-    enter(c, esp, 0xB67800u, 0xA3662Du);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x305D);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x108;
     memory<u8>(esp + 0x698) = u8(0xE5u);
-    enter(c, esp, 0xB67690u, 0xA36642u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3072);  // LuaObject_Assign
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xE4u);
-    enter(c, esp, 0xB67700u, 0xA36653u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3083);  // LuaObject_Destruct
     ecx = esp + 0x104;
-    enter(c, esp, 0xB661B0u, 0xA3665Fu);  // LuaObject_IsTable
+    enter(c, esp, game::exe::fn::luaObject::isTable, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x308F);  // LuaObject_IsTable
     if (u8(eax) == 0) goto atA36A30;
     goto atA36670;
 atA36670:
@@ -2773,13 +2773,13 @@ atA36670:
     push(c, eax);
     ecx = esp + 0x10C;
     memory<u8>(esp + 0x69C) = u8(0xE7u);
-    enter(c, esp, 0xB67720u, 0xA366A3u);  // LuaObject_GetByIndex
-    push(c, 0xCF8594u);  // "invalid"
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x30D3);  // LuaObject_GetByIndex
+    push(c, game::exe::var::text::invalid);  // "invalid"
     ecx = esp + 0x130;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xE8u);
-    enter(c, esp, 0xB685C0u, 0xA366BFu);  // LuaObject_ConstructStringOrDefault
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_ConstructStringOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x30EF);  // LuaObject_ConstructStringOrDefault
     esi = eax;
     edx = esp + 0x4C;
     { const u32 left = edx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -2789,7 +2789,7 @@ atA36670:
     push(c, 1);
     push(c, eax);
     ecx = edx;
-    enter(c, esp, 0x41DD40u, 0xA366DDu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x310D);  // NativeString_Resize
     if (memory<u32>(esi) == ebp) goto atA366F7;
     eax = memory<u32>(esp + 0x4C);
     ecx = memory<u32>(esi + 4);
@@ -2797,7 +2797,7 @@ atA36670:
     push(c, eax);
     push(c, ecx);
     push(c, edx);
-    enter(c, esp, 0xBF7680u, 0xA366F4u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3124);  // _memcpy
     esp += 0xCu;
 atA366F7:
     ecx = memory<u32>(esp + 0x130);
@@ -2809,24 +2809,24 @@ atA366F7:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA3671Du);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x314D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA36724u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3154);  // SizedStoragePool_ReturnBlock
 atA36724:
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xE7u);
-    enter(c, esp, 0xB67700u, 0xA36735u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3165);  // LuaObject_Destruct
     push(c, 2);
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x10C;
-    enter(c, esp, 0xB67720u, 0xA36748u);  // LuaObject_GetByIndex
-    push(c, 0xCF8594u);  // "invalid"
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3178);  // LuaObject_GetByIndex
+    push(c, game::exe::var::text::invalid);  // "invalid"
     ecx = esp + 0x138;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x69C) = u8(0xEAu);
-    enter(c, esp, 0xB685C0u, 0xA36764u);  // LuaObject_ConstructStringOrDefault
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_ConstructStringOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3194);  // LuaObject_ConstructStringOrDefault
     esi = eax;
     edx = esp + 0x94;
     { const u32 left = edx, right = esi, result = u32(left - right); zero = result == 0; }
@@ -2836,7 +2836,7 @@ atA36724:
     push(c, 1);
     push(c, eax);
     ecx = edx;
-    enter(c, esp, 0x41DD40u, 0xA36785u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x31B5);  // NativeString_Resize
     if (memory<u32>(esi) == ebp) goto atA367A5;
     eax = memory<u32>(esp + 0x94);
     ecx = memory<u32>(esi + 4);
@@ -2844,7 +2844,7 @@ atA36724:
     push(c, eax);
     push(c, ecx);
     push(c, edx);
-    enter(c, esp, 0xBF7680u, 0xA367A2u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x31D2);  // _memcpy
     esp += 0xCu;
 atA367A5:
     ecx = memory<u32>(esp + 0x138);
@@ -2856,41 +2856,41 @@ atA367A5:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA367CBu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x31FB);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA367D2u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3202);  // SizedStoragePool_ReturnBlock
 atA367D2:
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xE7u);
-    enter(c, esp, 0xB67700u, 0xA367E3u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3213);  // LuaObject_Destruct
     push(c, 3);
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x10C;
-    enter(c, esp, 0xB67720u, 0xA367F6u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3226);  // LuaObject_GetByIndex
     fpu.push(0.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = eax;
     memory<u8>(esp + 0x698) = u8(0xECu);
-    enter(c, esp, 0xB66330u, 0xA3680Bu);  // LuaReference_GetFloatOrDefault
+    enter(c, esp, game::exe::fn::luaReference::getFloatOrDefault, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x323B);  // LuaReference_GetFloatOrDefault
     memory<float>(esp + 0x100) = float(fpu.pop());
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xE7u);
-    enter(c, esp, 0xB67700u, 0xA36823u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3253);  // LuaObject_Destruct
     eax |= 0xFFFFFFFFu;
     ecx = esp + 0x4C;
     memory<u32>(esp + 0xB4) = eax;
     memory<u32>(esp + 0xB8) = eax;
     ebp = 0;
-    enter(c, esp, 0x419CA0u, 0xA3683Fu);  // NativeString_DataOrEmpty
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_DataOrEmpty, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x326F);  // NativeString_DataOrEmpty
     ecx = esp + 0x94;
     memory<u32>(esp + 0xFC) = eax;
-    enter(c, esp, 0x419CA0u, 0xA36852u);  // NativeString_DataOrEmpty
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_DataOrEmpty, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3282);  // NativeString_DataOrEmpty
     memory<u32>(esp + 0xF8) = eax;
     esp = esp;
 atA36860:
-    eax = memory<u32>(ebp * 4 + 0xE0CD80);
+    eax = memory<u32>(ebp * 4 + game::exe::var::data::data_E0CD80);
     ecx = memory<u32>(esp + 0xFC);
     esi = eax;
 atA36870:
@@ -2963,7 +2963,7 @@ atA36906:
     push(c, eax);
     ecx = ecx + edx + 0xFA8;
     memory<u32>(esp + 0x148) = x0.u[0];
-    enter(c, esp, 0xA33530u, 0xA3695Cu);
+    enter(c, esp, game::exe::fn::other::fn_A33530, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x338C);
 atA3695C:
     { const u32 left = memory<u32>(esp + 0x98), right = 0, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x694) = u8(0xE6u);
@@ -2974,9 +2974,9 @@ atA3695C:
     push(c, eax);
     eax = memory<u32>(esp + 0xA0);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xA36988u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x33B8);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA3698Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x33BF);  // SizedStoragePool_ReturnBlock
 atA3698F:
     { const u32 left = memory<u32>(esp + 0x50), right = 0, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x694) = u8(0xE4u);
@@ -2987,16 +2987,16 @@ atA3698F:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA369B2u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x33E2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA369B9u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x33E9);  // SizedStoragePool_ReturnBlock
 atA369B9:
     esi = memory<u32>(esp + 0x90);
     push(c, esi);
     edx = esp + 0x188;
-    push(c, 0xD232E4u);  // "SV%02d"
+    push(c, game::exe::var::text::SV_02d);  // "SV%02d"
     push(c, edx);
-    enter(c, esp, 0xBF7A6Au, 0xA369D3u);  // _sprintf
+    enter(c, esp, game::exe::fn::other::sprintf, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3403);  // _sprintf
     esp += 0xCu;
     eax = esp + 0x184;
     push(c, eax);
@@ -3005,67 +3005,67 @@ atA369B9:
     esi += 1;
     ecx = esp + 0x34;
     memory<u32>(esp + 0x98) = esi;
-    enter(c, esp, 0xB67800u, 0xA369F6u);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3426);  // LuaObject_GetByName
     push(c, eax);
     ecx = esp + 0x108;
     memory<u8>(esp + 0x698) = u8(0xE5u);
-    enter(c, esp, 0xB67690u, 0xA36A0Bu);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x343B);  // LuaObject_Assign
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xE4u);
-    enter(c, esp, 0xB67700u, 0xA36A1Cu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x344C);  // LuaObject_Destruct
     ecx = esp + 0x104;
-    enter(c, esp, 0xB661B0u, 0xA36A28u);  // LuaObject_IsTable
+    enter(c, esp, game::exe::fn::luaObject::isTable, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3458);  // LuaObject_IsTable
     if (u8(eax) != 0) goto atA36670;
 atA36A30:
     ecx = esp + 0x104;
     memory<u8>(esp + 0x694) = u8(0xE3u);
-    enter(c, esp, 0xB67700u, 0xA36A44u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3474);  // LuaObject_Destruct
 atA36A44:
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA36A55u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3485);  // LuaObject_Destruct
 atA36A55:
-    push(c, 0xD232C8u);  // "ForcedTargetWeightValues"
+    push(c, game::exe::var::text::ForcedTargetWeightValues);  // "ForcedTargetWeightValues"
     edx = esp + 0x160;
     push(c, edx);
     ecx = esp + 0xE8;
-    enter(c, esp, 0xB67800u, 0xA36A6Eu);  // LuaObject_GetByName
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x349E);  // LuaObject_GetByName
     ecx = esp + 0x15C;
     memory<u8>(esp + 0x694) = u8(0xEDu);
-    enter(c, esp, 0xB661B0u, 0xA36A82u);  // LuaObject_IsTable
+    enter(c, esp, game::exe::fn::luaObject::isTable, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x34B2);  // LuaObject_IsTable
     if (u8(eax) == 0) goto atA37052;
     ecx = esp + 0xBC;
-    enter(c, esp, 0xB65F50u, 0xA36A96u);  // LuaObject_Construct
+    enter(c, esp, game::exe::fn::luaObject::construct, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x34C6);  // LuaObject_Construct
     push(c, 1);
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x164;
     memory<u8>(esp + 0x69C) = u8(0xEEu);
-    enter(c, esp, 0xB67720u, 0xA36AB1u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x34E1);  // LuaObject_GetByIndex
     push(c, eax);
     ecx = esp + 0xC0;
     memory<u8>(esp + 0x698) = u8(0xEFu);
-    enter(c, esp, 0xB67690u, 0xA36AC6u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x34F6);  // LuaObject_Assign
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36AD7u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3507);  // LuaObject_Destruct
     ecx = esp + 0xBC;
     memory<u32>(esp + 0x90) = 2;
-    enter(c, esp, 0xB661B0u, 0xA36AEEu);  // LuaObject_IsTable
+    enter(c, esp, game::exe::fn::luaObject::isTable, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x351E);  // LuaObject_IsTable
     if (u8(eax) == 0) goto atA37037;
 atA36AF6:
     push(c, 1);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36B09u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3539);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xF0u);
-    enter(c, esp, 0xB660A0u, 0xA36B18u);  // LuaObject_IsString
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsString, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3548);  // LuaObject_IsString
     ecx = esp + 0x14;
     memory<u8>(esp + 0x2B) = u8(u8(eax));
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36B2Du);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x355D);  // LuaObject_Destruct
     if (memory<u8>(esp + 0x2B) == 0) goto atA36C5D;
     esi = 0;
     memory<u32>(esp + 0xD8) = esi;
@@ -3075,10 +3075,10 @@ atA36AF6:
     push(c, edx);
     ecx = esp + 0xC4;
     memory<u8>(esp + 0x69C) = u8(0xF1u);
-    enter(c, esp, 0xB67720u, 0xA36B63u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3593);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xF2u);
-    enter(c, esp, 0xB662B0u, 0xA36B72u);  // LuaObject_GetString
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x35A2);  // LuaObject_GetString
     ebp = eax;
     if (ebp == esi) goto atA36BC2;
     esi = ebp;
@@ -3091,11 +3091,11 @@ atA36B80:
     esi -= ecx;
     if (esi == 0) goto atA36BC2;
     edi = esi + 1;
-    enter(c, esp, 0x419CC0u, 0xA36B97u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x35C7);  // SizedStoragePool_GetSingleton
     push(c, 1);
     push(c, edi);
     ecx = eax;
-    enter(c, esp, 0xBD1120u, 0xA36BA1u);  // SizedStoragePool_AllocateBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x35D1);  // SizedStoragePool_AllocateBlock
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u32>(esp + 0xDC) = eax;
     memory<u32>(esp + 0xD8) = esi;
@@ -3104,18 +3104,18 @@ atA36B80:
     push(c, esi);
     push(c, ebp);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xA36BBFu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x35EF);  // _memcpy
     esp += 0xCu;
 atA36BC2:
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xF1u);
-    enter(c, esp, 0xB67700u, 0xA36BD3u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3603);  // LuaObject_Destruct
     ecx = esp + 0xD8;
     edi |= 0xFFFFFFFFu;
     ebp = 0;
-    enter(c, esp, 0x419CA0u, 0xA36BE4u);  // NativeString_DataOrEmpty
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_DataOrEmpty, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3614);  // NativeString_DataOrEmpty
 atA36BE4:
-    esi = memory<u32>(ebp * 4 + 0xE0CD80);
+    esi = memory<u32>(ebp * 4 + game::exe::var::data::data_E0CD80);
     ecx = eax;
     ecx = ecx;
 atA36BF0:
@@ -3154,37 +3154,37 @@ atA36C25:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA36C54u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3684);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA36C5Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x368B);  // SizedStoragePool_ReturnBlock
     goto atA36C99;
 atA36C5D:
     push(c, 1);
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36C70u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x36A0);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xF3u);
-    enter(c, esp, 0xB66290u, 0xA36C7Fu);  // LuaObject_GetInteger
+    enter(c, esp, game::exe::fn::scriptArgs::toInteger, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x36AF);  // LuaObject_GetInteger
     ecx = esp + 0x14;
     memory<u32>(esp + 0x2C) = eax;
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36C94u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x36C4);  // LuaObject_Destruct
     memory<u8>(esp + 0x49) = u8(1);
 atA36C99:
     push(c, 2);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36CACu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x36DC);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xF4u);
-    enter(c, esp, 0xB660A0u, 0xA36CBBu);  // LuaObject_IsString
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_IsString, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x36EB);  // LuaObject_IsString
     ecx = esp + 0x14;
     memory<u8>(esp + 0x2B) = u8(u8(eax));
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36CD0u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3700);  // LuaObject_Destruct
     if (memory<u8>(esp + 0x2B) == 0) goto atA36DFD;
     esi = 0;
     memory<u32>(esp + 0xD0) = esi;
@@ -3194,10 +3194,10 @@ atA36C99:
     push(c, edx);
     ecx = esp + 0xC4;
     memory<u8>(esp + 0x69C) = u8(0xF5u);
-    enter(c, esp, 0xB67720u, 0xA36D06u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3736);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xF6u);
-    enter(c, esp, 0xB662B0u, 0xA36D15u);  // LuaObject_GetString
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3745);  // LuaObject_GetString
     ebp = eax;
     if (ebp == esi) goto atA36D62;
     esi = ebp;
@@ -3209,11 +3209,11 @@ atA36D20:
     esi -= ecx;
     if (esi == 0) goto atA36D62;
     edi = esi + 1;
-    enter(c, esp, 0x419CC0u, 0xA36D37u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3767);  // SizedStoragePool_GetSingleton
     push(c, 1);
     push(c, edi);
     ecx = eax;
-    enter(c, esp, 0xBD1120u, 0xA36D41u);  // SizedStoragePool_AllocateBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3771);  // SizedStoragePool_AllocateBlock
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u32>(esp + 0xD4) = eax;
     memory<u32>(esp + 0xD0) = esi;
@@ -3222,18 +3222,18 @@ atA36D20:
     push(c, esi);
     push(c, ebp);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0xA36D5Fu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x378F);  // _memcpy
     esp += 0xCu;
 atA36D62:
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xF5u);
-    enter(c, esp, 0xB67700u, 0xA36D73u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x37A3);  // LuaObject_Destruct
     ecx = esp + 0xD0;
     edi |= 0xFFFFFFFFu;
     ebp = 0;
-    enter(c, esp, 0x419CA0u, 0xA36D84u);  // NativeString_DataOrEmpty
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_DataOrEmpty, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x37B4);  // NativeString_DataOrEmpty
 atA36D84:
-    esi = memory<u32>(ebp * 4 + 0xE0CD80);
+    esi = memory<u32>(ebp * 4 + game::exe::var::data::data_E0CD80);
     ecx = eax;
     ecx = ecx;
 atA36D90:
@@ -3272,50 +3272,50 @@ atA36DC5:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xA36DF4u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3824);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xA36DFBu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x382B);  // SizedStoragePool_ReturnBlock
     goto atA36E39;
 atA36DFD:
     push(c, 2);
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36E10u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3840);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xF7u);
-    enter(c, esp, 0xB66290u, 0xA36E1Fu);  // LuaObject_GetInteger
+    enter(c, esp, game::exe::fn::scriptArgs::toInteger, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x384F);  // LuaObject_GetInteger
     ecx = esp + 0x14;
     memory<u32>(esp + 0x30) = eax;
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36E34u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3864);  // LuaObject_Destruct
     memory<u8>(esp + 0x4A) = u8(1);
 atA36E39:
     push(c, 3);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36E4Cu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x387C);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xF8u);
-    enter(c, esp, 0xB66250u, 0xA36E5Bu);  // LuaObject_GetBoolean
+    enter(c, esp, game::exe::fn::mission::yesNo, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x388B);  // LuaObject_GetBoolean
     ecx = esp + 0x14;
     memory<u8>(esp + 0x34) = u8(u8(eax));
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36E70u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x38A0);  // LuaObject_Destruct
     push(c, 5);
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36E83u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x38B3);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xF9u);
-    enter(c, esp, 0xB65FB0u, 0xA36E92u);  // LuaObject_IsNil
+    enter(c, esp, game::exe::fn::planes::luaIsNil, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x38C2);  // LuaObject_IsNil
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     ecx = esp + 0x14;
     memory<u8>(esp + 0x2B) = u8((zero) ? 1 : 0);
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36EAAu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x38DA);  // LuaObject_Destruct
     { const u8 left = memory<u8>(esp + 0x2B), right = 0, result = u8(left - right); zero = result == 0; }
     push(c, 4);
     if (zero) goto atA36F87;
@@ -3323,46 +3323,46 @@ atA36E39:
     push(c, eax);
     ecx = esp + 0xC4;
     memory<u8>(esp + 0x44) = u8(1);
-    enter(c, esp, 0xB67720u, 0xA36ECDu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x38FD);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xFAu);
-    enter(c, esp, 0xB66290u, 0xA36EDCu);  // LuaObject_GetInteger
+    enter(c, esp, game::exe::fn::scriptArgs::toInteger, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x390C);  // LuaObject_GetInteger
     ecx = esp + 0x14;
     memory<u32>(esp + 0x40) = eax;
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36EF1u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3921);  // LuaObject_Destruct
     push(c, 5);
     ecx = esp + 0x18;
     push(c, ecx);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36F04u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3934);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xFBu);
-    enter(c, esp, 0xB66290u, 0xA36F13u);  // LuaObject_GetInteger
+    enter(c, esp, game::exe::fn::scriptArgs::toInteger, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3943);  // LuaObject_GetInteger
     ecx = esp + 0x14;
     memory<u32>(esp + 0x44) = eax;
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36F28u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3958);  // LuaObject_Destruct
     push(c, 6);
     edx = esp + 0x18;
     push(c, edx);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36F3Bu);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x396B);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xFCu);
-    enter(c, esp, 0xB66250u, 0xA36F4Au);  // LuaObject_GetBoolean
+    enter(c, esp, game::exe::fn::mission::yesNo, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x397A);  // LuaObject_GetBoolean
     ecx = esp + 0x14;
     memory<u8>(esp + 0x48) = u8(u8(eax));
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36F5Fu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x398F);  // LuaObject_Destruct
     push(c, 7);
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0xC4;
-    enter(c, esp, 0xB67720u, 0xA36F72u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x39A2);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xFDu);
-    enter(c, esp, 0xB66270u, 0xA36F81u);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x39B1);  // LuaObject_GetNumber
     ecx = esp + 0x14;
     goto atA36FB6;
 atA36F87:
@@ -3370,75 +3370,75 @@ atA36F87:
     push(c, ecx);
     ecx = esp + 0xC4;
     memory<u8>(esp + 0x44) = u8(0);
-    enter(c, esp, 0xB67720u, 0xA36FA0u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x39D0);  // LuaObject_GetByIndex
     ecx = eax;
     memory<u8>(esp + 0x694) = u8(0xFEu);
-    enter(c, esp, 0xB66270u, 0xA36FAFu);  // LuaObject_GetNumber
+    enter(c, esp, game::exe::fn::scriptArgs::toNumber, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x39DF);  // LuaObject_GetNumber
     ecx = esp + 0x1AC;
 atA36FB6:
     memory<float>(esp + 0x38) = float(fpu.pop());
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA36FC7u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x39F7);  // LuaObject_Destruct
     edx = memory<u32>(esp + 0xB0);
     push(c, edx);
     setLow(edx, 0);
     ecx = esp + 0x30;
-    enter(c, esp, 0xA32500u, 0xA36FDAu);  // Ai_ForcedTargetWeightInsert
+    enter(c, esp, game::exe::fn::ai::BSP_Ai_ForcedTargetWeightInsert, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3A0A);  // Ai_ForcedTargetWeightInsert
     esi = memory<u32>(esp + 0x90);
     push(c, esi);
     eax = esp + 0x18;
     push(c, eax);
     ecx = esp + 0x164;
-    enter(c, esp, 0xB67720u, 0xA36FF3u);  // LuaObject_GetByIndex
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3A23);  // LuaObject_GetByIndex
     push(c, eax);
     ecx = esp + 0xC0;
     memory<u8>(esp + 0x698) = u8(0xEFu);
-    enter(c, esp, 0xB67690u, 0xA37008u);  // LuaObject_Assign
+    enter(c, esp, game::exe::fn::mission::valueAssign, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3A38);  // LuaObject_Assign
     ecx = esp + 0x14;
     memory<u8>(esp + 0x694) = u8(0xEEu);
-    enter(c, esp, 0xB67700u, 0xA37019u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3A49);  // LuaObject_Destruct
     esi += 1;
     ecx = esp + 0xBC;
     memory<u32>(esp + 0x90) = esi;
-    enter(c, esp, 0xB661B0u, 0xA3702Fu);  // LuaObject_IsTable
+    enter(c, esp, game::exe::fn::luaObject::isTable, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3A5F);  // LuaObject_IsTable
     if (u8(eax) != 0) goto atA36AF6;
 atA37037:
     ecx = esp + 0xBC;
     memory<u8>(esp + 0x694) = u8(0xEDu);
-    enter(c, esp, 0xB67700u, 0xA3704Bu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3A7B);  // LuaObject_Destruct
     edi = memory<u32>(esp + 0xB0);
 atA37052:
     ecx = esp + 0x15C;
     memory<u8>(esp + 0x694) = u8(0xAEu);
-    enter(c, esp, 0xB67700u, 0xA37066u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3A96);  // LuaObject_Destruct
     ecx = esp + 0x54;
     memory<u8>(esp + 0x694) = u8(0x6Fu);
-    enter(c, esp, 0xB67700u, 0xA37077u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3AA7);  // LuaObject_Destruct
     ecx = esp + 0x7C;
     memory<u8>(esp + 0x694) = u8(0x66u);
-    enter(c, esp, 0xB67700u, 0xA37088u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3AB8);  // LuaObject_Destruct
     ecx = esp + 0x148;
     memory<u8>(esp + 0x694) = u8(u8(ebx));
-    enter(c, esp, 0xB67700u, 0xA3709Bu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3ACB);  // LuaObject_Destruct
     ecx = esp + 0x68;
     memory<u8>(esp + 0x694) = u8(0xEu);
-    enter(c, esp, 0xB67700u, 0xA370ACu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3ADC);  // LuaObject_Destruct
     ecx = esp + 0x9C;
     memory<u8>(esp + 0x694) = u8(6);
-    enter(c, esp, 0xB67700u, 0xA370C0u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3AF0);  // LuaObject_Destruct
     ecx = esp + 0xE0;
     memory<u8>(esp + 0x694) = u8(5);
-    enter(c, esp, 0xB67700u, 0xA370D4u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3B04);  // LuaObject_Destruct
     edi += 1;
     { const u32 left = edi, right = 7, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
     memory<u32>(esp + 0xB0) = edi;
     if (less) goto atA33760;
     ecx = esp + 0x118;
     memory<u8>(esp + 0x694) = u8(0);
-    enter(c, esp, 0xB67700u, 0xA370FBu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3B2B);  // LuaObject_Destruct
     ecx = esp + 0x1C0;
     memory<u32>(esp + 0x694) = 0xFFFFFFFFu;
-    enter(c, esp, 0xB669A0u, 0xA37112u);  // LuaStateOwner_Close_00b669a0
+    enter(c, esp, game::exe::fn::mission::endScripts, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals + 0x3B42);  // LuaStateOwner_Close_00b669a0
     ecx = memory<u32>(esp + 0x68C);
     edi = pop(c);
     memory<u32>(x32::g_fs) = ecx;
@@ -3451,7 +3451,7 @@ atA37052:
 }
 
 x32::Rep rows[] = {
-    {0xA335D0, "auto_ai", "Ai_LoadHighLevelGlobals", enter_A335D0},
+    {s32(game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals), "auto_ai", "Ai_LoadHighLevelGlobals", enter_A335D0},
 };
 const bool installed = install(rows);
 }  // namespace

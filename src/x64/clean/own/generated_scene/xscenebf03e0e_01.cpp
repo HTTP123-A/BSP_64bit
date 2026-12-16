@@ -130,7 +130,7 @@ s32 NativeStringVector_GrowToIndex(Object_10* self, s32 arg1) {
         exe::NativeString_Resize(&string, 0, 1);
         auto* characters = string.characters.get();
         const s32 length2 = string.length;
-        if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(length2 + 1));
+        if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(length2 + 1));
         exe::NativeStringVector_Append(self, &string);
         if (characters) {
             auto* singleton = exe::SizedStoragePool_GetSingleton(0);
@@ -195,18 +195,18 @@ u64 Substream_GetRelativePosition(Substream* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBF03E0, "auto_scene", "StreamReader_SkipRelative", GAME_MEMBER(StreamReader_SkipRelative)},
-    {0xBF0430, "auto_scene", "StreamReader_AssignStream", GAME_MEMBER(StreamReader_AssignStream)},
-    {0xBF05D0, "auto_scene", "ResourceReaderBuffer_Reserve", GAME_MEMBER(ResourceReaderBuffer_Reserve)},
-    {0xBF0780, "auto_scene", "StreamWriter_EndChunk", GAME_MEMBER(StreamWriter_EndChunk)},
-    {0xBF0810, "auto_scene", "StreamWriterChunkStack_PushBack", GAME_MEMBER(StreamWriterChunkStack_PushBack)},
-    {0xBF08A0, "auto_scene", "StreamWriter_BeginChunk", GAME_MEMBER(StreamWriter_BeginChunk)},
-    {0xBF09A0, "auto_scene", "StreamReader_Construct", GAME_MEMBER(StreamReader_Construct)},
-    {0xBF0AC0, "auto_scene", "NativeStringVector_GrowToIndex", GAME_MEMBER(NativeStringVector_GrowToIndex)},
-    {0xBF0BD0, "auto_scene", "NativeStringVectorArray_PushBack", GAME_MEMBER(NativeStringVectorArray_PushBack)},
-    {0xBF0C60, "auto_scene", "NativeStringVectorArray_GrowToIndex", GAME_MEMBER(NativeStringVectorArray_GrowToIndex)},
-    {0xBF1040, "auto_scene", "Substream_WriteUnchecked", GAME_MEMBER(Substream_WriteUnchecked)},
-    {0xBF1080, "auto_scene", "Substream_GetRelativePosition", GAME_MEMBER(Substream_GetRelativePosition)},
+    {EXE_ROW(fn::files::BSP_StreamReader_SkipRelative), "auto_scene", "StreamReader_SkipRelative", GAME_MEMBER(StreamReader_SkipRelative)},
+    {EXE_ROW(fn::files::BSP_StreamReader_AssignStream), "auto_scene", "StreamReader_AssignStream", GAME_MEMBER(StreamReader_AssignStream)},
+    {EXE_ROW(fn::files::BSP_ResourceReaderBuffer_Reserve), "auto_scene", "ResourceReaderBuffer_Reserve", GAME_MEMBER(ResourceReaderBuffer_Reserve)},
+    {EXE_ROW(fn::models::BSP_StreamWriter_EndChunk), "auto_scene", "StreamWriter_EndChunk", GAME_MEMBER(StreamWriter_EndChunk)},
+    {EXE_ROW(fn::models::BSP_StreamWriterChunkStack_PushBack), "auto_scene", "StreamWriterChunkStack_PushBack", GAME_MEMBER(StreamWriterChunkStack_PushBack)},
+    {EXE_ROW(fn::models::BSP_StreamWriter_BeginChunk), "auto_scene", "StreamWriter_BeginChunk", GAME_MEMBER(StreamWriter_BeginChunk)},
+    {EXE_ROW(fn::files::BSP_StreamReader_Construct), "auto_scene", "StreamReader_Construct", GAME_MEMBER(StreamReader_Construct)},
+    {EXE_ROW(fn::scene::NativeStringVector_GrowToIndex), "auto_scene", "NativeStringVector_GrowToIndex", GAME_MEMBER(NativeStringVector_GrowToIndex)},
+    {EXE_ROW(fn::other::BSP_NativeStringVectorArray_PushBack), "auto_scene", "NativeStringVectorArray_PushBack", GAME_MEMBER(NativeStringVectorArray_PushBack)},
+    {EXE_ROW(fn::scene::NativeStringVectorArray_GrowToIndex), "auto_scene", "NativeStringVectorArray_GrowToIndex", GAME_MEMBER(NativeStringVectorArray_GrowToIndex)},
+    {EXE_ROW(fn::scene::Substream_WriteUnchecked), "auto_scene", "Substream_WriteUnchecked", GAME_MEMBER(Substream_WriteUnchecked)},
+    {EXE_ROW(fn::scene::Substream_GetRelativePosition), "auto_scene", "Substream_GetRelativePosition", GAME_MEMBER(Substream_GetRelativePosition)},
 };
 extern "C" const x32::Fn k3a_00BF03E0 = GAME_MEMBER(StreamReader_SkipRelative); extern "C" void k3_00BF03E0(x32::Cpu& c) { k3a_00BF03E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF0430 = GAME_MEMBER(StreamReader_AssignStream); extern "C" void k3_00BF0430(x32::Cpu& c) { k3a_00BF0430(c); }   // K3 direct target

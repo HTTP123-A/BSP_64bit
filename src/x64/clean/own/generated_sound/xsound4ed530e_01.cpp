@@ -39,7 +39,7 @@ void SceneEnvironmentSound_Read(SceneEnvironmentSound* self, s32 extra, s32 arg1
 }
 
 x32::Rep rows[] = {
-    {0x4ED530, "auto_sound", "SceneEnvironmentSound_Read", GAME_REGISTERS(SceneEnvironmentSound_Read)},
+    {EXE_ROW(fn::sound::BSP_SceneEnvironmentSound_Read), "auto_sound", "SceneEnvironmentSound_Read", GAME_REGISTERS(SceneEnvironmentSound_Read)},
 };
 const bool installed = install(rows);
 }  // namespace

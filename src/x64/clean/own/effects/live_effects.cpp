@@ -30,13 +30,16 @@ struct LiveEffects {
     }
 };
 FIELD_AT(LiveEffects, effects, 0x10); FIELD_AT(LiveEffects, jobs, 0x1C);
-Lock* jobLock() { return call<GameLock*>(calls::kJobLock, 0)->lock.get(); }
+Lock* jobLock() { return call<GameLock*>(exe::fn::effects::jobLock, 0)->lock.get(); }
 }  // namespace
 
 // ---- an effect
-s32 EffectKind::findPart(const String& wanted) const {
-    for (s32 i = 0; i < parts.count; ++i)
-        if (sameName(parts[i]->name, wanted)) return i;
+s32 EffectKind::findPart(const String& wanted) const {                    // as 86B100: the same length, then the texts without case (_stricmp; a null text is never equal)
+    for (const Counted<PartKind>& part : parts) {
+        const String& name = part->name;
+        const char *a = name.characters.get(), *b = wanted.characters.get();
+        if (name.length == wanted.length && (name.length == 0 || (a && b && compareNames(a, b) == 0))) return static_cast<s32>(&part - parts.begin());
+    }
     return -1;
 }
 void Effect::end() {
@@ -85,12 +88,12 @@ Effect* createEffect(EffectKind* kind, const Placement& at) {             // nul
     const Guard guard(effectLock());
     if (!kind) return nullptr;
     const Vec3 place = at.isLocal && at.parent ? at.parent->world().pose().toWorld(at.place) : at.place;
-    if (!call<bool>(calls::kIsNearEnough, kind, {&place, world()->camera})) return nullptr;
+    if (!call<bool>(exe::fn::effects::isNearEnough, kind, {&place, world()->camera})) return nullptr;
     void* memory = allocate(sizeof(Effect));
     if (!memory) return nullptr;
     const Matrix start = Matrix::of({{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, at.place});
     keep(kind);                                                           // the constructor takes this user away again
-    return call<Effect*>(calls::kEffectConstruct, memory, {kind, at.parent, at.other, &start, at.isLocal, at.isStopped, at.unknown24});
+    return call<Effect*>(exe::fn::effects::effectConstruct, memory, {kind, at.parent, at.other, &start, at.isLocal, at.isStopped, at.unknown24});
 }
 Ref<Effect>* createAt(Ref<Effect>* out, SceneNode* other, EffectKind* kind, const Vec3* place, u32 isStopped, u32 unknown24) {
     setRef(*out, createEffect(kind, {nullptr, other, *place, false, isStopped, unknown24}));
@@ -134,14 +137,14 @@ void endEffects(LiveEffects* all, const Effect* which) {                  // nul
 }
 void clearEffects(LiveEffects* all) { all->clear(); }
 void destroyEffects(LiveEffects* all) {
-    all->table = calls::kAllEffectsTable;
+    all->table = exe::vtable::AllEffects;
     all->clear();
     release(all->jobs.items.get());
     release(all->effects.items.get());
     release(all->toDelete.head.get());
     all->jobs.items.address = all->effects.items.address = all->toDelete.head.address = 0;
-    global<u32>(0xF8765C) = 0;
-    all->table = calls::kSingletonTable;
+    global<u32>(::game::exe::var::effects::liveEffectsSlot) = 0;
+    all->table = exe::vtable::NoTable;
 }
 void addJob(LiveEffects* all, Part* part) {
     const Guard guard(jobLock());
@@ -157,39 +160,38 @@ void removeJob(LiveEffects* all, const Part* part) {
 }
 
 // ---- the objects that hold the two locks, and the one that updates parts in other threads
-constexpr u32 kEffectLockObject = 0xF87650, kJobLockObject = 0xF87654, kJobObject = 0xF87658;
 template <u32 TABLE> GameLock* constructLock(GameLock* object) {
     object->table = TABLE;
-    setRef(object->lock, call<Lock*>(calls::kNewLock, 0));
+    setRef(object->lock, call<Lock*>(exe::fn::effects::newLock, 0));
     return object;
 }
 template <u32 OBJECT> void forgetObject(u32* table) {
     global<u32>(OBJECT) = 0;
-    *table = calls::kSingletonTable;
+    *table = exe::vtable::NoTable;
 }
 template <u32 TABLE, u32 OBJECT> GameLock* deleteLock(GameLock* object, u32 flags) {
     object->table = TABLE;
-    call(calls::kEndLock, &object->lock);
+    call(exe::fn::effects::endLock, &object->lock);
     forgetObject<OBJECT>(&object->table);
     if (flags & 1) release(object);
     return object;
 }
 u32* deleteJobs(u32* object, u32 flags) {
-    forgetObject<kJobObject>(object + 1);
+    forgetObject<exe::var::effects::jobObject>(object + 1);
     if (flags & 1) release(object);
     return object;
 }
 u32* deleteJobsBySecondBase(u32* secondBase, u32 flags) { return deleteJobs(secondBase - 1, flags); }
 
 x32::Rep rows[] = {
-    {0x865FB0, "effect_list", "forgetEffectLock", GAME_MEMBER(forgetObject<kEffectLockObject>)},
-    {0x866040, "effect_list", "forgetJobLock", GAME_MEMBER(forgetObject<kJobLockObject>)},
-    {0x866230, "effect_list", "constructEffectLock", GAME_MEMBER(constructLock<calls::kEffectLockTable>)},
-    {0x8662B0, "effect_list", "constructJobLock", GAME_MEMBER(constructLock<calls::kJobLockTable>)},
+    {0x865FB0, "effect_list", "forgetEffectLock", GAME_MEMBER(forgetObject<exe::var::effects::effectLockObject>)},
+    {0x866040, "effect_list", "forgetJobLock", GAME_MEMBER(forgetObject<exe::var::effects::jobLockObject>)},
+    {0x866230, "effect_list", "constructEffectLock", GAME_MEMBER(constructLock<exe::vtable::EffectLock>)},
+    {0x8662B0, "effect_list", "constructJobLock", GAME_MEMBER(constructLock<exe::vtable::JobLock>)},
     {0x8663D0, "effect_list", "deleteJobsBySecondBase", GAME_MEMBER(deleteJobsBySecondBase)},
     {0x866400, "effect_list", "deleteJobs", GAME_MEMBER(deleteJobs)},
-    {0x866790, "effect_list", "deleteJobLock", GAME_MEMBER((deleteLock<calls::kJobLockTable, kJobLockObject>))},
-    {0x8669D0, "effect_list", "deleteEffectLock", GAME_MEMBER((deleteLock<calls::kEffectLockTable, kEffectLockObject>))},
+    {0x866790, "effect_list", "deleteJobLock", GAME_MEMBER((deleteLock<exe::vtable::JobLock, exe::var::effects::jobLockObject>))},
+    {0x8669D0, "effect_list", "deleteEffectLock", GAME_MEMBER((deleteLock<exe::vtable::EffectLock, exe::var::effects::effectLockObject>))},
     {0x866A10, "effect_list", "addJob", GAME_MEMBER(addJob)},
     {0x866B00, "effect_list", "removeJob", GAME_MEMBER(removeJob)},
     {0x866CD0, "effect_list", "partNamed", GAME_MEMBER(partNamed)},

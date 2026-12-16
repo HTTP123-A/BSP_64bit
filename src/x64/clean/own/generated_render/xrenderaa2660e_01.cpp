@@ -8,7 +8,7 @@ namespace {
 // AA2660
 Object_5* GUI_ResolveTextureAndAtlasUV(String* string, Object_2* object, Object_3* object2, float x4) {
     auto* characters = string->characters.get();
-    if (!characters) characters = pointer<char>(0xF8BC60);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_F8BC60);
     auto* item = exe::TextureAtlas_FindItem(g_F8C26C, characters);
     if (!item) return callVirtual<Object_5*>(g_F8D394.get(), 25, {string, 0});
     const bool yes = 0.0f > object->field_8 - object->field_0;
@@ -204,18 +204,18 @@ String* Terrain_GetShaderName(String* string) {
 void enter_AA4040(Cpu& c) { enterPrivate(c, 4, [&] { return RenderMode_PrepareAndStartWorker(incoming<RenderMode*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_7*>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<RenderCommandQueue*>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0xAA2660, "auto_render", "GUI_ResolveTextureAndAtlasUV", GAME_STDCALL(GUI_ResolveTextureAndAtlasUV)},
-    {0xAA2B30, "auto_render", "GUI_PreloadTexture", GAME_STDCALL(GUI_PreloadTexture)},
-    {0xAA4040, "auto_render", "RenderMode_PrepareAndStartWorker", enter_AA4040},
-    {0xAB2690, "auto_render", "GUI_SetStateTextureAndUV", GAME_MEMBER(GUI_SetStateTextureAndUV)},
-    {0xAB44B0, "auto_render", "GUI_SetStateTexture", GAME_MEMBER(GUI_SetStateTexture)},
-    {0xAD57E0, "auto_render", "FoliageSystem_GetBushNormalTexture", GAME_MEMBER(FoliageSystem_GetBushNormalTexture)},
-    {0xAD7440, "auto_render", "ShadowOwner_DispatchEntryPass", GAME_MEMBER(ShadowOwner_DispatchEntryPass)},
-    {0xAD9C40, "auto_render", "TerrainRenderObject_CreateBlock_Provisional", GAME_STDCALL(TerrainRenderObject_CreateBlock_Provisional)},
-    {0xAD9E90, "auto_render", "TerrainRenderObject_DestroyBase", GAME_MEMBER(TerrainRenderObject_DestroyBase)},
-    {0xAD9EC0, "auto_render", "TerrainRenderObject_Destroy", GAME_MEMBER(TerrainRenderObject_Destroy)},
-    {0xAD9F90, "auto_render", "TerrainRenderObject_ConstructSingleton_Provisional", GAME_MEMBER(TerrainRenderObject_ConstructSingleton_Provisional)},
-    {0xAD9FD0, "auto_render", "Terrain_GetShaderName", GAME_STDCALL(Terrain_GetShaderName)},
+    {EXE_ROW(fn::gui::textureOf), "auto_render", "GUI_ResolveTextureAndAtlasUV", GAME_STDCALL(GUI_ResolveTextureAndAtlasUV)},
+    {EXE_ROW(fn::render::BSP_GUI_PreloadTexture), "auto_render", "GUI_PreloadTexture", GAME_STDCALL(GUI_PreloadTexture)},
+    {s32(game::exe::fn::gui::addWorker), "auto_render", "RenderMode_PrepareAndStartWorker", enter_AA4040},
+    {EXE_ROW(fn::render::BSP_GUI_SetStateTextureAndUV), "auto_render", "GUI_SetStateTextureAndUV", GAME_MEMBER(GUI_SetStateTextureAndUV)},
+    {EXE_ROW(fn::render::BSP_GUI_SetStateTexture), "auto_render", "GUI_SetStateTexture", GAME_MEMBER(GUI_SetStateTexture)},
+    {EXE_ROW(fn::render::BSP_FoliageSystem_GetBushNormalTexture), "auto_render", "FoliageSystem_GetBushNormalTexture", GAME_MEMBER(FoliageSystem_GetBushNormalTexture)},
+    {EXE_ROW(fn::render::ShadowOwner_DispatchEntryPass), "auto_render", "ShadowOwner_DispatchEntryPass", GAME_MEMBER(ShadowOwner_DispatchEntryPass)},
+    {EXE_ROW(fn::render::TerrainRenderObject_CreateBlock_Provisional), "auto_render", "TerrainRenderObject_CreateBlock_Provisional", GAME_STDCALL(TerrainRenderObject_CreateBlock_Provisional)},
+    {EXE_ROW(fn::render::TerrainRenderObject_DestroyBase), "auto_render", "TerrainRenderObject_DestroyBase", GAME_MEMBER(TerrainRenderObject_DestroyBase)},
+    {EXE_ROW(fn::render::TerrainRenderObject_Destroy), "auto_render", "TerrainRenderObject_Destroy", GAME_MEMBER(TerrainRenderObject_Destroy)},
+    {EXE_ROW(fn::render::BSP_TerrainRenderObject_ConstructSingleton_Provi), "auto_render", "TerrainRenderObject_ConstructSingleton_Provisional", GAME_MEMBER(TerrainRenderObject_ConstructSingleton_Provisional)},
+    {EXE_ROW(fn::render::Terrain_GetShaderName), "auto_render", "Terrain_GetShaderName", GAME_STDCALL(Terrain_GetShaderName)},
 };
 extern "C" const x32::Fn k3a_00AB2690 = GAME_MEMBER(GUI_SetStateTextureAndUV); extern "C" void k3_00AB2690(x32::Cpu& c) { k3a_00AB2690(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB44B0 = GAME_MEMBER(GUI_SetStateTexture); extern "C" void k3_00AB44B0(x32::Cpu& c) { k3a_00AB44B0(c); }   // K3 direct target

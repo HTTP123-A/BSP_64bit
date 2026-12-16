@@ -16,10 +16,23 @@
 #include "../own/ships/hydro.h"
 #include "assets.h"
 #include "hull_lines.h"
+#include "snapshot.h"
+#include "../own/weapons/parts/target_pick.h"
 #include <array>
 #include <cmath>
+#include <limits>
+#include <map>
 #include <cstddef>
 #include <sys/mman.h>
+#include <sys/time.h>
+#include <signal.h>
+#include <ucontext.h>
+#include <unistd.h>
+#include <atomic>
+#include <chrono>
+// the Lua bridge's list of missiles in flight (own/weapons/missiles/missile_flight.cpp, Ultra.GetMissilesInFlight) is not part of this host:
+// gun_fire.h tells it of each launch; here nobody asks, so a weak no-op (the real one wins when a build links it)
+namespace weapons::missile { __attribute__((weak)) void launched(uint32_t, int32_t, int32_t) {} }
 
 namespace ultra {                                                         // shim: bsp_ultra.ini -> the defaults the code gives
 int IniInt(const char*, const char*, int value) { return value; }
@@ -35,7 +48,7 @@ namespace x32 { bool k3_counting = false; void k3_count(u32) {} }
 namespace {
 using namespace test;
 using test::u32; using test::u8; using test::u64;
-constexpr u32 kTopSpeed = 0x80FC30;
+constexpr u32 kTopSpeed = 0x80FC30, kShipStep = 0x825F20;
 constexpr u32 kGame = 0xE188A8, kSettings = 0xF8753C, kModifiers = 0xF88C30, kModifiersOn = 0xE0C978, kStep = 0xF876B0;
 constexpr u32 kWeather = 0x109FF00, kClock = 0x7FFE0008;                 // weather: wave height, choppiness, rain; clock: KUSER_SHARED_DATA (Windows)
 constexpr u32 kWaterHeight = 0x78CF20, kYawRate = 0x811890, kModifierProduct = 0x8E6430, kIsComputerPlayer = 0x927F10;
@@ -81,7 +94,10 @@ void waterHeight(Cpu& c) {                                                 // se
 }
 // a call from a stand-in into the translated exe, on the same guest stack (as Run::operator() does it)
 }  // namespace
-namespace ori { x32::Fn* slot_of(x32::u32 va); }
+namespace ori { const std::string& stub_name(x32::u32 t); void put_fn(x32::u32 va, x32::Fn f); x32::Fn* slot_of(x32::u32 va); int enter(x32::Fn function, x32::Cpu& cpu, int budget); extern x32::u32 g_fault; extern std::string g_note; }
+namespace x32 { extern int g_hook; }
+namespace x32 { extern u32 g_at; extern Rep* g_rep; }                                           // the oracle's last guest block (rt.cpp): where a run stopped
+namespace x32 { void rep_came_from(u32, const char*) {} }                                           // replace.cpp (switches of replace.ini): the host has none; weapon_groups.cpp names its old module
 namespace {
 double callExe(Cpu& c, u32 function, u32 self, std::initializer_list<u32> arguments) {
     const Cpu before = c;
@@ -235,6 +251,27 @@ u32 familyTable(s32 kind) {                                                  // 
     }
     return 0xCFC3D0;
 }
+bool realStep = false;                                                   // group step: the game's ship step 0x825F20 drives instead of the parts below
+// the eight function tables of a ship of each family (ships/families.cpp setTables: +0, +10h, +24h, +170h, +1E4h, +310h, +38Ch, +72Ch) and
+// the table of its hull controller (its slot 0 = the water forces of that kind)
+struct FamilyTables { s32 kind; u32 at[8]; u32 controller; };
+constexpr FamilyTables kFamilies[] = {
+    {7, {0xCFC3D0, 0xCFC3B8, 0xCFC3B0, 0xCFC3AC, 0xCFC3A4, 0xCFC38C, 0xCFC388, 0xCFC384}, 0xD19630},     // destroyer
+    {8, {0xD0BF80, 0xD0BF68, 0xD0BF60, 0xD0BF5C, 0xD0BF54, 0xD0BF3C, 0xD0BF38, 0xD0BF34}, 0xD196EC},     // submarine
+    {9, {0xD01630, 0xD01614, 0xD0160C, 0xD01608, 0xD01600, 0xD015E8, 0xD015E4, 0xD015E0}, 0xD19630},     // carrier
+    {0xA, {0xCFB738, 0xCFB71C, 0xCFB714, 0xCFB710, 0xCFB708, 0xCFB6F0, 0xCFB6EC, 0xCFB6E8}, 0xD19630},   // cruiser
+    {0xB, {0xCFA778, 0xCFA75C, 0xCFA754, 0xCFA750, 0xCFA748, 0xCFA730, 0xCFA72C, 0xCFA728}, 0xD19630},   // cargo
+    {0xC, {0xCFFA30, 0xCFFA18, 0xCFFA10, 0xCFFA0C, 0xCFFA04, 0xCFF9EC, 0xCFF9E8, 0xCFF9E4}, 0xD196F4},   // landing ship
+    {0xD, {0xCF90B0, 0xCF9094, 0xCF908C, 0xCF9088, 0xCF9080, 0xCF9068, 0xCF9064, 0xCF9060}, 0xD19630},   // battleship
+    {0xE, {0xD0C648, 0xD0C630, 0xD0C628, 0xD0C624, 0xD0C61C, 0xD0C604, 0xD0C600, 0xD0C5FC}, 0xD196F0},   // torpedo boat
+};
+const FamilyTables& familyOf(s32 kind) { for (const FamilyTables& f : kFamilies) if (f.kind == kind) return f; return kFamilies[0]; }
+void setFamilyTables(u8* unit, u8* controller, s32 kind) {
+    constexpr u32 kAt[8] = {0, 0x10, 0x24, 0x170, 0x1E4, 0x310, 0x38C, 0x72C};
+    const FamilyTables& f = familyOf(kind);
+    for (int i = 0; i < 8; ++i) U(unit, kAt[i]) = f.at[i];
+    U(controller, 0) = f.controller;
+}
 int lastHullPoints;
 void makeShip(const linuxhost::ShipClassData& d, Run* run = nullptr) {
     ShipWorld& q = *world;
@@ -340,6 +377,7 @@ std::string runCaptain(Run& run, const linuxhost::ShipClassData& d, int ticks, f
     setUp();
     if ((&d - classes.data()) % 2) speedPowerUp(1.15f);                  // every other class sails with a speed power-up
     makeShip(d, &run);
+    if (realStep) setFamilyTables(world->unit, world->ctrl, kindOfType(d.type));
     const int skip = std::atoi(env("CAPT_SKIP", "0"));                    // debugging: 1 class finish, 2 helm made, 4 captain, 8 helm step
     if (!(skip & 1)) run.prepare(kDeriveTurn, A(world->cls));         // the exe's on both sides (lane C's row is not linked here)                                       // ShipClass_DeriveTurnFields: turn angle and more, as the game finishes a class
     if (!(skip & 2)) run(kConstructHelm, A(world->unit + kHelm));
@@ -375,6 +413,18 @@ std::string runCaptain(Run& run, const linuxhost::ShipClassData& d, int ticks, f
         if (want < 0.0f) want += 6.2831853f;
         Fl(nav, 0x324) = want; Fl(nav, 0x184) = px; Fl(nav, 0x188) = pz;
         if (!(skip & 4)) run(kCaptainDrive, A(nav), {dt});
+        if (realStep) {                                                    // stepShip 0x825F20 (own ships/motion.cpp): helm, forces, drive, steering, heading, wake ...
+            run(kShipStep, A(world->unit) + 0x310, {dt});
+            seaStep(run, t, dt);
+            run(kSimulate, physicsWorld, {dt});
+            unitFollowsBody();
+            const u8* motion = x32::gp<u8>(*reinterpret_cast<const u32*>(body + 4));
+            Sample s;
+            std::memcpy(&s[0], body + 0x2C, 12); std::memcpy(&s[3], body + 8 + 24, 12); std::memcpy(&s[6], motion, 24); s[12] = Fl(world->unit, kHelmRudder);
+            out.push_back(s);
+            if (t % 100 == 99 || t == ticks - 1) { text += say("t%d leg %d throttle ", t + 1, static_cast<int>(leg)) + about(Fl(world->unit, kHelmThrottle)); for (float x : s) text += about(x); }
+            continue;
+        }
         if (!(skip & 8)) run(kStepHelm, A(world->unit + kHelm), {dt});
         run(forces, A(world->ctrl), {dt});
         run(kTopSpeed, A(world->unit));                                    // topSpeedOf 0x80FC30 (own helm.cpp): class top speed x power-ups (factorFor 0x8E6430)
@@ -394,6 +444,8 @@ std::string runCaptain(Run& run, const linuxhost::ShipClassData& d, int ticks, f
 }
 
 // per channel group: the largest difference over the run, as a share of the largest size of that quantity in the exe's run
+double rudderFloor = 1e-4;                                                 // snap: 1e-3 (a rudder of 1e-6 is no rudder; it is noise of an
+                                                                          // almost-straight course: the player's ship of IJN12 differs by 9e-7)
 struct Grade { double worst; int at; const char* what; int firstOff = 0; };   // firstOff: first tick where a group is more than 1e-3 apart
 Grade gradeOf(int ticks) {
     static const char* const kGroups[] = {"place", "heading", "speed", "spin", "rudder"};
@@ -401,7 +453,7 @@ Grade gradeOf(int ticks) {
     Grade g{0.0, -1, "-"};
     if (trace[0].size() != static_cast<size_t>(ticks) || trace[1].size() != static_cast<size_t>(ticks)) return {1e9, 0, "length"};
     for (int k = 0; k < 5; ++k) {
-        static const double kFloor[] = {0.01, 1e-4, 1e-3, 1e-4, 1e-4};       // metres, direction, m/s, rad/s, rudder: below these a difference is no difference
+        const double kFloor[] = {0.01, 1e-4, 1e-3, 1e-4, rudderFloor};       // metres, direction, m/s, rad/s, rudder: below these a difference is no difference
         double scale = kFloor[k];
         for (const Sample& s : trace[0]) for (int c = kFirst[k]; c < kFirst[k + 1]; ++c) scale = std::max(scale, static_cast<double>(std::fabs(s[c])));
         for (int t = 0; t < ticks; ++t)
@@ -450,7 +502,7 @@ void fleet(bool captain) {
         std::printf("%-22s %-11s L %.0f W %.0f H %.1f mass %.0f MaxSpeed %.2f MaxAccel %.2f MaxRot %.4f segments %.0f WLR %.2f\n", d.comment.c_str(), d.type.c_str(),
                     d.number("Length"), d.number("Width"), d.number("Height"), d.number("Mass"), d.number("MaxSpeed"), d.number("MaxAccel"), d.number("MaxRotAngle"),
                     d.number("Segments"), d.number("WaterLineRatio"));
-        const std::string name = (captain ? "captain " : "ship ") + d.comment;
+        const std::string name = (realStep ? "step " : captain ? "captain " : "ship ") + d.comment;
         for (int precision = 0; precision < 2; ++precision) {
             int round = 0;
             compare((name + (precision ? " pc53" : " pc24")).c_str(), forcesOf(kindOfType(d.type)), 1 + precision, [&](Run& run, Random&) {
@@ -692,5 +744,743 @@ void lead() {
 }
 void ships() { fleet(false); }
 void captain() { fleet(true); }
-const Group g1("ships", ships), g2("probe", probe), g3("captain", captain), g4("gunnery", gunnery), g5("integrate", integrate), g6("lead", lead);
+void stepGroup() { realStep = true; fleet(true); realStep = false; }
+// ---- snap: the real ship step 0x825F20 and the physics step 0xC5C540 on the state of a real mission (world snapshot, linux/snapshot.cpp; §6 of
+// LINUX_TEST_HOST.md). SNAP=<file> (.snp/.bin, .gz, .zst). Every ship of the snapshot (a unit with its family's tables at +0 and +310h) takes the
+// game's step each tick, then the world takes the engine's step ([[0xE188A8]+18h], as the frame does at 0x875DFA); the ships' bodies are sampled
+// and graded as the other groups (place, heading, speed, spin, rudder). Each case, exe and ours, starts from the loaded pages (ori::cool()).
+// Stand-ins kept: the engine's task scheduler 0xC33140 runs tasks at once (as in physics_world.h); yawRateNow 0x811890 = yawFromExeParts (the
+// translated RUDDER cave of the oracle returns early, see faultsim rudder_fix); the clock page. env TICKS (100), DT (the game's 0xD0DE84), SNAP_SHIPS (8),
+// SNAP_WORLD=0 (no engine step), SNAP_MODE=frame (the game's fixed step 0x875BB0 in place of both), SNAP_X=1 (key X first), SNAP_TOL (1e-3: worse is FAIL).
+// key X in the host (SNAP_X=1): the player's unit attacks the nearest unit of another side, by the X path of the game (target_pick.h
+// pickUnderCrosshair: directorAllows 0x71C060, the order's kind, the player's +364 test, orderGiven), the exe's functions on both sides, with the
+// target written where the game's pick leaves the unit under the crosshair (view +CCh -> +4Ch). The order lands in the unit's WeaponDirector:
+// fireTarget +224h (watcher, unit at +238h) and fireTargetIsPrimary +23Ch, which the crew, the captain and the missile groups read.
+struct HostMemory {                                                         // the environment of target_pick.h / weapon_groups.h in the host
+    struct Result { u32 eax; };
+    static u8 r8(u32 a) { return x32::m8(a); }
+    static u32 r32(u32 a) { return x32::m32(a); }
+    static float rf(u32 a) { return x32::mf(a); }
+    static void w32(u32 a, u32 v) { x32::m32(a) = v; }
+    static void w8(u32 a, u8 v) { x32::m8(a) = v; }
+    static Result call(u32 function, u32 self, const u32* words, int count, int, u32 second = 0) {
+        Cpu& c = cpu();
+        const Cpu before = c;
+        c.esp -= 4 + 4 * static_cast<u32>(count);
+        x32::m32(c.esp) = 0x0FFF0000;
+        for (int i = 0; i < count; ++i) x32::m32(c.esp + 4 + 4 * static_cast<u32>(i)) = words[i];
+        c.ecx = self; c.edx = second;
+        (*ori::slot_of(function))(c);
+        const u32 eax = c.eax;
+        c = before;
+        return {eax};
+    }
+};
+constexpr u32 kPlayer = 0xE188D8, kView = 0xE198C4, kSide = 0x54;
+u32 directorOf(u32 unit) { HostMemory e; return e.call(e.r32(e.r32(unit) + 0x114), unit, nullptr, 0, 1).eax; }
+struct XPick { u32 me = 0, target = 0, given = 0, director = 0, fireTarget = 0, weapons = 0, weaponsTarget = 0; u8 primary = 0; bool tookShip = false, bySetter = false; };
+XPick pressX(const std::vector<std::pair<u32, s32>>& ships) {
+    HostMemory e;
+    XPick x;
+    x.me = e.r32(kPlayer);
+    const u32 view = e.r32(kView), pick = view ? e.r32(view + target_pick::at::viewUnitPick) : 0;
+    if (!x.me || !pick) return x;
+    // the player may steer a gun or a squadron at that moment: then he takes the helm of the first ship that has an enemy ship (as the ship
+    // key would), so that the order lands in a ship's Director
+    const auto isShip = [&](u32 unit) { for (const auto& sh : ships) if (sh.first == unit) return true; return false; };
+    if (!isShip(x.me))
+        for (const auto& [unit, kind] : ships) {
+            bool hasEnemy = false;
+            for (const auto& other : ships) hasEnemy |= e.r32(other.first + kSide) != e.r32(unit + kSide);
+            if (hasEnemy) { x.me = unit; e.w32(kPlayer, unit); x.tookShip = true; break; }
+        }
+    const auto placeOf = [](u32 unit) { return std::array<float, 3>{x32::mf(unit + 0xCC + 0x30), x32::mf(unit + 0xCC + 0x34), x32::mf(unit + 0xCC + 0x38)}; };
+    float best = 1e30f;
+    for (const auto& [unit, kind] : ships)
+        if (unit != x.me && e.r32(unit + kSide) != e.r32(x.me + kSide)) {
+            const auto a = placeOf(unit), b = placeOf(x.me);
+            const float d = std::hypot(a[0] - b[0], a[2] - b[2]);
+            if (d < best) { best = d; x.target = unit; }
+        }
+    if (!x.target) return x;
+    e.w32(pick + target_pick::at::pickUnderCrosshair, x.target);
+    u32* record = fresh<u32>(8);
+    x.given = target_pick::pickUnderCrosshair(e, A(record));
+    x.director = e.r32(x.me + 0x738);                                      // Ship +738h: the Director (weapons/director), fireTarget watcher +224h
+    if (!x.given && x.director) {                                          // the game refused the order of the player's path for this ship: the
+        const u32 words[2] = {x.target, 1};                                // same field by the director's own setFireTarget 0x835860 (target, primary)
+        e.call(0x835860, x.director, words, 2, 1);
+        x.bySetter = true;
+    }
+    x.weapons = directorOf(x.me);                                          // WeaponDirector (unit vcall +114h): its fireTarget vcall +2Ch, as UnitGetAttackTarget
+    if (x.weapons && linuxhost::inSnapshot(x.weapons)) x.weaponsTarget = e.call(e.r32(e.r32(x.weapons) + 0x2C), x.weapons, nullptr, 0, 1).eax;
+    if (x.director && linuxhost::inSnapshot(x.director)) { x.fireTarget = e.r32(x.director + 0x224 + 0x14); x.primary = e.r8(x.director + 0x23C); }
+    return x;
+}
+// the frame's job pool (appc_jobs.h): Dispatch 0xBE3150 (thiscall, byte wake, ret 4) wakes the workers (ResumeThread / events) and drains
+// with DrainAndWait 0xBE2FA0. The host has no workers: the calling thread drains the queue in the exe's order (pending-1 down to 0: entry
+// +24h target, +28h argument, target vcall 0) and returns; the same stand-in on both sides.
+void dispatchAtOnce(Cpu& c) {
+    const u32 pool = c.ecx, esp = c.esp;
+    for (u32 n = x32::m32(pool + 0x20); n > 0; n = x32::m32(pool + 0x20)) {
+        x32::m32(pool + 0x20) = n - 1;
+        const u32 slot = pool + (n - 1) * 8, target = x32::m32(slot + 0x24), argument = x32::m32(slot + 0x28);
+        callExe(c, x32::m32(x32::m32(target)), target, {argument});
+        x32::m32(slot + 0x24) = 0; x32::m32(slot + 0x28) = 0;
+    }
+    c.esp = esp + 8;
+}
+// the engine's stop watch [0x109E9F8] is made per thread by the game; a snapshot may hold none: the tests' one (physics_world.h makeWorld)
+// and so is the engine's +0Ch holder of the timing tree ([0x109E9FC] = the engine): in the snapshot of IJN12 both are 0 (taken between frames)
+// The world of the 64-bit game has no tasks for the engine's threads (collisions +C0h, solver +45Ch: count 0; our C++ steps it on one
+// thread), and the exe's step divides the work by that count (0xC57790 idiv): both sides get the two tasks of the tests' world
+// (makeTasks, tables 0xD7A110 / 0xD7A088), which the scheduler stand-in runs at once.
+void tasksIfNone(u32 worldAt) {
+    if (!worldAt) return;
+    auto* w = x32::gp<game::physics::World>(worldAt);
+    game::physics::CollisionSystem* c = w->collisions.get();
+    if (c && c->tasks.count == 0) { makeTasks(c->tasks, c->taskList, 0xD7A110, 2); for (game::physics::CollideTask& t : c->tasks) setRef(t.system, c); }
+    if (w->tasks.count == 0) { makeTasks(w->tasks, w->taskList, 0xD7A088, 2); for (game::physics::SolveTask& t : w->tasks) setRef(t.world, w); }
+}
+// The collision system's 6x6 table of shape-pair testers: since 1547db327 our startCollisions fills it as the exe does (C38070), and snapshots
+// from B10.30 on carry it. An older snapshot has an empty table, and the exe's collide_pairs 0xC44090 then finds no contacts (a ship sinks
+// in the exe and rests on its contact in ours): such a snapshot is reported, not patched (the test-side fill is gone: one path).
+bool collisionTestersEmpty(u32 worldAt) {
+    const u32 c = worldAt ? x32::m32(worldAt + 0x444) : 0;
+    if (!c) return false;
+    for (u32 i = 0; i < 36; ++i) if (x32::m32(c + 4 * i)) return false;
+    return true;
+}
+void stopWatchIfNone() {
+    const u32 engine = x32::m32(0x109E9FC);
+    if (x32::m32(0x109E9F8) && (!engine || x32::m32(engine + 0xC))) return;
+    auto* nodes = fresh<u32>(0x200);
+    nodes[0] = nodes[1] = addressOf(nodes);
+    if (!x32::m32(0x109E9F8)) {
+        auto* watch = fresh<u32>(0x40);
+        for (int i = 1; i < 0x40; ++i) watch[i] = addressOf(nodes);
+        x32::m32(0x109E9F8) = addressOf(watch);
+    }
+    if (engine && !x32::m32(engine + 0xC)) { auto* holder = fresh<u32>(4); holder[0] = addressOf(nodes); x32::m32(engine + 0xC) = addressOf(holder); }
+}
+// debugging (SNAP_TRACE=729BC0,...: up to 4 functions): the last calls of each (ecx, first stack words), printed after the exe's run, so a fault
+// deep in a big translated function can be tied to the object it was given
+int lastTick = 0; u32 lastHeap = 0;
+struct TraceRow { u32 va = 0; x32::Fn old = nullptr; u32 calls = 0; u32 last[8][4] = {}; };
+TraceRow traceRows[4];
+template <int N> void traced(Cpu& c) {
+    TraceRow& r = traceRows[N];
+    u32* e = r.last[r.calls++ % 8];
+    e[0] = c.ecx; e[1] = x32::m32(c.esp + 4); e[2] = x32::m32(c.esp + 8); e[3] = x32::m32(c.esp);
+    r.old(c);
+}
+void installTraces() {
+    static const x32::Fn kTraced[4] = {traced<0>, traced<1>, traced<2>, traced<3>};
+    int n = 0;
+    for (const char* k = std::getenv("SNAP_TRACE"); k && *k && n < 4;) {
+        char* end; const u32 va = static_cast<u32>(std::strtoul(k, &end, 16)); if (end == k) break;
+        traceRows[n].va = va; traceRows[n].old = x32::core_fn(va); x32::set_fn(va, kTraced[n], "linux_sim trace"); keepStandIn(va); ++n;
+        k = *end ? end + 1 : end;
+    }
+}
+void printTraces() {
+    for (TraceRow& r : traceRows) {
+        if (!r.va) continue;
+        std::printf("  trace %08X: %u calls; last:", r.va, r.calls);
+        for (u32 i = r.calls > 8 ? r.calls - 8 : 0; i < r.calls; ++i) std::printf(" [ecx %08X a1 %08X a2 %08X ret %08X]", r.last[i % 8][0], r.last[i % 8][1], r.last[i % 8][2], r.last[i % 8][3]);
+        std::printf("\n");
+        r.calls = 0;
+    }
+}
+int tornLists(u32 physics, std::string& what);                            // below: torn snapshot check
+constexpr u32 kPhysicsWorldOfGame = 0x18, kFrameStep = 0xD0DE84, kFixedStep = 0x875BB0;   // fixed step: stdcall (float frame seconds), ret 4
+// the fixed step has no C++ of ours: on our side the exe's own step runs with all our functions below it (the harness needs a row to call)
+void fixedStepAsOurs(Cpu& c) { x32::core_fn(kFixedStep)(c); }
+const x32::Rep fixedStepRow(kFixedStep, "linux_sim", "fixedStep (exe, ours below)", fixedStepAsOurs);
+void snapGroup() {
+    const char* path = std::getenv("SNAP");
+    if (!path) { std::printf("INFRA snap: no SNAP=<file>\n"); return; }
+    linuxhost::SnapshotInfo info;
+    std::string error;
+    if (!linuxhost::loadSnapshot(path, info, error)) { std::printf("INFRA snap: %s\n", error.c_str()); return; }
+    std::printf("snapshot %s: mission clock %.1f s, %u regions, image data %llu KB, pages %llu MB in %u granules, lost %llu KB", path, info.missionClock, info.regions,
+                info.imageData >> 10, info.heap >> 20, info.granules, info.lost >> 10);
+    for (const auto& [area, bytes] : info.lostIn) std::printf(" [%s %llu KB]", area.c_str(), bytes >> 10);
+    std::printf("\n");
+    x32::set_fn(0xC33140, &runAtOnce, "tasks of the tests"); keepStandIn(0xC33140);
+    x32::set_fn(0xBE3150, dispatchAtOnce, "linux_sim"); keepStandIn(0xBE3150);
+    installTraces();
+    // bisecting by module (SNAP_KEEP_MODULE=ship_hydro,ai_ships,...; SNAP_KEEP_MODULE=list prints the modules and their rows)
+    if (const char* k = std::getenv("SNAP_KEEP_MODULE")) {
+        std::map<std::string, int> rows;
+        const std::string wanted = std::string(",") + k + ",";
+        for (x32::Rep* r = x32::g_rep; r; r = r->next) {
+            ++rows[r->module];
+            if (wanted.find(std::string(",") + r->module + ",") != std::string::npos) keepStandIn(r->va);
+        }
+        if (std::string(k) == "list") for (const auto& [m, n] : rows) std::printf("  module %s: %d rows\n", m.c_str(), n);
+        else std::printf("  exe on both sides: modules %s\n", k);
+    }
+    // the heel law, as in the fleet groups: our game's default [heel] model=1 (HEEL2) is another law on purpose; against the exe: its law
+    // (HEEL2=1: ours, then the spin of floating ships differs by design)
+    const bool heel2 = std::getenv("HEEL2") != nullptr;
+    ships::hydro::setHeelLawForTest({heel2, heel2});
+    // bisecting (SNAP_KEEP_EXE=9329C0,78C890,...): these functions stay the exe's on our side too, so a difference that goes away names its row
+    for (const char* k = std::getenv("SNAP_KEEP_EXE"); k && *k;) { char* end; const u32 va = static_cast<u32>(std::strtoul(k, &end, 16)); if (end == k) break; keepStandIn(va); std::printf("  exe on both sides: %08X\n", va); k = *end ? end + 1 : end; }
+    if (!std::getenv("YAW_CAVE")) { x32::set_fn(kYawRate, yawFromExeParts, "linux_sim"); keepStandIn(kYawRate); }
+    mmap(reinterpret_cast<void*>(static_cast<uintptr_t>(kClock & ~0xFFFu)), 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    std::vector<std::pair<u32, s32>> ships;                                  // unit, kind
+    for (const FamilyTables& f : kFamilies)
+        for (u32 unit : linuxhost::findObjects(f.at[0], 0x310, f.at[5])) {
+            const u32 controller = x32::m32(unit + 0x1018);
+            const bool alive = controller && linuxhost::inSnapshot(controller) && linuxhost::inSnapshot(x32::m32(controller + 0x2C));
+            std::printf("  ship %08X kind %X side %u class %08X controller %08X body %08X%s\n", unit, f.kind, x32::m32(unit + kSide), x32::m32(unit + 0x538), controller,
+                        controller && linuxhost::inSnapshot(controller) ? x32::m32(controller + 0x2C) : 0, alive ? "" : " (no body in the snapshot: left out)");
+            if (alive) ships.push_back({unit, f.kind});
+        }
+    const std::vector<std::pair<u32, s32>> allShips = ships;                // targets for key X: every ship
+    ships.resize(std::min<size_t>(ships.size(), std::atoi(env("SNAP_SHIPS", "8"))));
+    const u32 game = x32::m32(kGame), physics = game ? x32::m32(game + kPhysicsWorldOfGame) : 0;
+    std::printf("Game %08X physics world %08X, %zu ships\n", game, physics, ships.size());
+    if (ships.empty() || !linuxhost::inSnapshot(physics)) { std::printf("INFRA snap: no ship or no physics world in the snapshot\n"); return; }
+    if (std::string torn; tornLists(physics, torn)) std::printf("snap: torn snapshot (INFRA for long runs), physics lists broken at load:%s\n", torn.c_str());
+    const int ticks = std::atoi(env("TICKS", "100"));
+    const float gameDt = x32::mf(kFrameStep), dt = std::getenv("DT") ? static_cast<float>(std::atof(env("DT", "0.05"))) : (gameDt > 0 && gameDt < 1 ? gameDt : 0.05f);
+    const bool forcesInstead = std::getenv("SNAP_FORCES") != nullptr;      // debugging: the motion's force and torque (+38h) in place of speed and spin
+    const bool pressKeyX = std::getenv("SNAP_X") != nullptr;                // SNAP_X=1: the player presses X on the nearest enemy before the ticks
+    const bool wholeFrame = std::string(env("SNAP_MODE", "ships")) == "frame";
+    const bool worldStep = std::string(env("SNAP_WORLD", "1")) != "0";                // SNAP_WORLD=0: the ship steps only (no engine step)
+    // the same code on the same state for a few seconds of game: numbers (ULP .. 1e-3), not behaviour; SNAP_TOL=0.15 for long runs that may part
+    const double tolerance = std::atof(env("SNAP_TOL", "1e-3"));
+    rudderFloor = 1e-3;
+    // frame mode: what the fixed step updates, from its own lists (5 waves at 0xF876C8 + 68h each: entry +8 next, +28h object; wave 1 = ships,
+    // 2 = planes, 0 = shots, 3 = guns, 4 = other), ships and planes (SNAP_SHOTS=1: shots too). Sampled from the unit's world matrix (+CCh:
+    // rows right, up, front, place): place, front, velocity by difference, up; graded as place / heading / speed / spin(= up) groups
+    struct Actor { u32 at; const char* what; };
+    std::vector<Actor> actors;
+    if (wholeFrame) {
+        const bool shots = std::getenv("SNAP_SHOTS") != nullptr;
+        static const char* const kWave[] = {"shot", "ship", "plane", "gun", "other"};
+        for (int w = 0; w < 5; ++w) {
+            if (w == 3 || w == 4 || (w == 0 && !shots)) continue;
+            const u32 head = 0xF876F4 + 0x68 * static_cast<u32>(w);
+            int n = 0;
+            for (u32 e = x32::m32(head - 0x2C); e != head && n < 5000 && linuxhost::inSnapshot(e); e = x32::m32(e + 8), ++n)
+                if (const u32 o = x32::m32(e + 0x28); linuxhost::inSnapshot(o)) actors.push_back({o, kWave[w]});
+        }
+        std::printf("frame mode: %zu actors from the update lists\n", actors.size());
+    } else
+        for (const auto& [unit, kind] : ships) actors.push_back({unit, "ship"});
+    std::vector<std::vector<Sample>> sampled[2];
+    closeness = static_cast<float>(tolerance);
+    for (int precision = 0; precision < 2; ++precision) {
+        int round = 0;
+        compare((std::string(wholeFrame ? "snap frame" : "snap ships") + (precision ? " pc53" : " pc24")).c_str(), wholeFrame ? kFixedStep : kShipStep, 1 + precision, [&](Run& run, Random&) {
+            if (precision && round++ < 2) return std::string("skip");
+            if (run.own && std::getenv("SNAP_EXE_ONLY")) { std::printf("  exe run: last guest block %08X, tick %d, oracle heap used %u KB of 32768 then\n", x32::g_at, lastTick, (lastHeap - 0x0D000000) >> 10); printTraces(); return std::string("skip"); }   // debugging: the exe's run alone (x32::g_at stays its own)
+            linuxhost::backToSnapshot();
+            stopWatchIfNone();
+            tasksIfNone(physics);
+            if (std::getenv("SNAP_SHOW_TESTERS") && !run.own && round <= 1) {      // the 6x6 table as the snapshot has it (before any fill)
+                const u32 cs = physics ? x32::m32(physics + 0x444) : 0;
+                std::printf("  testers of collision system %08X:", cs);
+                for (u32 i = 0; cs && i < 36; ++i) if (x32::m32(cs + 4 * i)) std::printf(" [%u]=%08X", i, x32::m32(cs + 4 * i));
+                std::printf("\n");
+            }
+            if (collisionTestersEmpty(physics) && round <= 1 && !run.own) std::printf("  snapshot without collision testers (older than B10.30): ships may rest or sink differently (INFRA for long runs)\n");
+            *x32::gp<u64>(kClock) = std::strtoull(env("SNAP_CLOCK", "36000000000"), nullptr, 0);   // the clock page is not part of the snapshot: same start on both sides
+            std::string text;
+            if (pressKeyX) {
+                const XPick x = pressX(allShips);
+                text += say("X: player %08X target %08X given %08X director %08X fireTarget %08X primary %u weapons target %08X ", x.me, x.target, x.given, x.director, x.fireTarget, x.primary, x.weaponsTarget);
+                if (!run.own) std::printf("  key X: player %08X%s (side %u) -> target %08X: order %s, director %08X fireTarget +224h -> %08X, +23Ch %u; WeaponDirector %08X fireTarget %08X\n", x.me, x.tookShip ? " (took the helm of this ship)" : "", x.me ? x32::m32(x.me + kSide) : 0,
+                                          x.target, x.given ? "given (X path)" : x.bySetter ? "refused, set by 0x835860" : "NOT given", x.director, x.fireTarget, x.primary, x.weapons, x.weaponsTarget);
+            }
+            std::vector<std::vector<Sample>>& out = sampled[run.own ? 1 : 0];
+            out.assign(actors.size(), {});
+            for (int t = 0; t < ticks; ++t) {
+                x32::m32(kStep) += 1;
+                *x32::gp<u64>(kClock) += static_cast<u64>(dt * 1e7f);
+                lastTick = t; lastHeap = x32::m32(0x0D000000);                 // where a run that stops stopped, and the oracle's heap then
+                if (wholeFrame) run(kFixedStep, 0, {dt});                    // SNAP_MODE=frame: the game's whole fixed step (units, AI, weapons, engine, ...)
+                else {
+                    for (const auto& [unit, kind] : ships) run(kShipStep, unit + 0x310, {dt});
+                    if (worldStep) run(kSimulate, physics, {dt});
+                }
+                for (size_t i = 0; i < actors.size() && wholeFrame; ++i) {
+                    if (std::strcmp(actors[i].what, "ship") == 0) continue;      // ships: from their bodies below (speed and spin of the engine)
+                    const u32 m = actors[i].at + 0xCC;
+                    Sample s;
+                    for (int k = 0; k < 3; ++k) { s[k] = x32::mf(m + 0x30 + 4 * k); s[3 + k] = x32::mf(m + 0x20 + 4 * k); s[9 + k] = x32::mf(m + 0x10 + 4 * k); }
+                    for (int k = 0; k < 3; ++k) s[6 + k] = out[i].empty() ? 0.0f : (s[k] - out[i].back()[k]) / dt;
+                    s[12] = 0.0f;
+                    out[i].push_back(s);
+                    if (t == ticks - 1) { text += say("%s %08X ", actors[i].what, actors[i].at); for (float x : s) text += about(x); }
+                }
+                for (size_t i = 0; i < actors.size(); ++i) {
+                    if (wholeFrame && std::strcmp(actors[i].what, "ship") != 0) continue;
+                    const u32 controller = x32::m32(actors[i].at + 0x1018), bodyAt = controller ? x32::m32(controller + 0x2C) : 0;
+                    Sample s;
+                    s.fill(std::numeric_limits<float>::quiet_NaN());                 // no body any more (sunk, removed): a gap the grade sees
+                    if (!bodyAt || !x32::m32(bodyAt + 4)) { out[i].push_back(s); continue; }
+                    const u8* body = x32::gp<u8>(bodyAt);
+                    const u8* motion = x32::gp<u8>(*reinterpret_cast<const u32*>(body + 4));
+                    std::memcpy(&s[0], body + 0x2C, 12); std::memcpy(&s[3], body + 8 + 24, 12); std::memcpy(&s[6], motion + (forcesInstead ? 0x38 : 0), 24); s[12] = x32::mf(actors[i].at + kHelmRudder);   // SNAP_FORCES=1: force, torque
+                    out[i].push_back(s);
+                    if (t == ticks - 1) { text += say("ship %08X ", actors[i].at); for (float x : s) text += about(x); }
+                }
+            }
+            if (const char* d = std::getenv("SNAP_DIFF")) {                    // debugging: SNAP_DIFF=address,bytes: which words of it differ at the end
+                static std::vector<u32> seen[2];
+                char* end; const u32 at = static_cast<u32>(std::strtoul(d, &end, 16)), n = *end ? static_cast<u32>(std::strtoul(end + 1, nullptr, 16)) : 0x100;
+                seen[run.own].assign(x32::gp<u32>(at), x32::gp<u32>(at) + n / 4);
+                if (run.own) for (u32 k = 0; k < n / 4; ++k) if (seen[0][k] != seen[1][k])
+                    std::printf("  diff %08X+%03X: exe %08X (%g) ours %08X (%g)\n", at, 4 * k, seen[0][k], std::bit_cast<float>(seen[0][k]), seen[1][k], std::bit_cast<float>(seen[1][k]));
+            }
+            if (run.own) {
+                std::map<std::string, std::array<int, 2>> tally;                   // per kind: passed, failed
+                int exeStopped = 0;
+                for (size_t i = 0; i < actors.size(); ++i) {
+                    if (sampled[0][i].size() != static_cast<size_t>(ticks) || sampled[1][i].size() != static_cast<size_t>(ticks)) {   // a side stopped early
+                        if (sampled[0][i].size() != static_cast<size_t>(ticks)) { ++exeStopped; continue; }       // the exe itself stopped: no case (NOCASE below)
+                        std::printf("  %s %s %08X: FAIL ours ended after %zu ticks\n", precision ? "pc53" : "pc24", actors[i].what, actors[i].at, sampled[1][i].size());
+                        ++tally[actors[i].what][1];
+                        continue;
+                    }
+                    trace[0] = sampled[0][i]; trace[1] = sampled[1][i];
+                    const Grade g = gradeOf(ticks);
+                    const bool bad = !(g.worst <= tolerance);
+                    ++tally[actors[i].what][bad];
+                    if (!bad && actors.size() > 16 && !std::getenv("SNAP_ALL")) continue;     // many actors: only those that fail are named
+                    const Sample &e = trace[0].back(), &o = trace[1].back(), &s0 = trace[0].front();
+                    std::printf("  %s %s %08X: %s worst %s %.2e at tick %d (first above 1e-3: %d) | start %.1f %.1f %.1f | end exe %.1f %.2f %.1f speed %.2f | ours %.1f %.2f %.1f speed %.2f\n",
+                                precision ? "pc53" : "pc24", actors[i].what, actors[i].at, bad ? "FAIL" : verdict(g.worst), g.what, g.worst, g.at, g.firstOff, s0[0], s0[1], s0[2],
+                                e[0], e[1], e[2], std::hypot(e[6], e[8]), o[0], o[1], o[2], std::hypot(o[6], o[8]));
+                }
+                if (exeStopped) std::printf("  %s: the exe's run stopped early for %d actors (state of the case below)\n", precision ? "pc53" : "pc24", exeStopped);
+                if (exeStopped) std::printf("  %s: last guest block of the run %08X\n", precision ? "pc53" : "pc24", x32::g_at);
+                if (exeStopped && lastHeap > 0x0D000000 + 0x2000000 - 0x10000)    // the oracle's heap (32 MB, never reused) is full: INFRA, not the game
+                    std::printf("  INFRA %s: the oracle's heap is full at tick %d (about 22 KB a frame of IJN12): keep a snapshot case under ~500 ticks\n", precision ? "pc53" : "pc24", lastTick);
+                for (const auto& [what, n] : tally) std::printf("  %s %ss: %d within %g, %d above it\n", precision ? "pc53" : "pc24", what.c_str(), n[0], tolerance, n[1]);
+            }
+            return text;
+        });
+    }
+}
+// ---- serve: the headless "game server" of the Ubuntu port. Loads a snapshot (SNAP=), runs SERVE_FRAMES whole fixed steps 0x875BB0 with every C++ row
+// of this build in place (native) and the exe's translation for the rest, and writes one state digest per frame (SERVE_OUT, default serve_digest.txt):
+// FNV-1a over the pose and speed of every ship body and the world matrix of every plane (and shot: SERVE_SHOTS=1). No exe side, no grading.
+// SERVE_PROFILE=1 (default on): where the time goes (SIGPROF samples at 1 kHz, by host instruction pointer: x32::f_<va> = the exe's translation,
+// the rest = our C++ or the runtime) and how often (every call that goes through x32::hooked, counted by target: translated or ours by what stands
+// in its slot). Prints the share of each and the top translated functions by time: the port's next targets.
+// Limits of the oracle runtime under it: 1.5 s CPU per stay in the guest (SERVE_CHUNK frames per stay, default 10) and its 32 MB bump heap that
+// never reuses memory (~22 KB per IJN12 frame: about 500 frames from the gate snapshot), reported as INFRA when hit.
+struct ServeSym { uint64_t at; u32 va; const char* name; };              // va != 0: the exe's translated function at va
+std::vector<ServeSym> serveSyms;
+std::vector<std::string> serveNames;
+std::array<std::atomic<uint32_t>, 1 << 20>* serveSamples = nullptr;   // per index of serveSyms (capped)
+std::atomic<uint64_t> serveTicks{0}, serveMisses{0};
+std::map<u32, std::array<uint64_t, 2>> serveCalls;                      // target -> calls translated, calls ours
+bool serveCounting = false;
+void loadServeSymbols() {
+    char self[4096] = {}; if (readlink("/proc/self/exe", self, sizeof self - 1) <= 0) return;
+    FILE* f = popen((std::string("nm -n --defined-only -C '") + self + "' 2>/dev/null").c_str(), "r");
+    if (!f) return;
+    char line[4096];
+    serveNames.reserve(80000);
+    std::vector<std::pair<uint64_t, std::string>> rows;
+    while (std::fgets(line, sizeof line, f)) {
+        char* end; const uint64_t at = std::strtoull(line, &end, 16);
+        if (end[0] != ' ' || !std::strchr("TtWw", end[1])) continue;
+        std::string name(end + 3); while (!name.empty() && (name.back() == '\n' || name.back() == '\r')) name.pop_back();
+        rows.push_back({at, name});
+    }
+    pclose(f);
+    serveNames.resize(rows.size());
+    for (size_t i = 0; i < rows.size(); ++i) {
+        serveNames[i] = rows[i].second;
+        u32 va = 0;
+        if (serveNames[i].rfind("x32::f_00", 0) == 0) va = static_cast<u32>(std::strtoul(serveNames[i].c_str() + 7, nullptr, 16));
+        serveSyms.push_back({rows[i].first, va, serveNames[i].c_str()});
+    }
+}
+void onServeSample(int, siginfo_t*, void* context) {
+    const uint64_t ip = static_cast<uint64_t>(static_cast<ucontext_t*>(context)->uc_mcontext.gregs[REG_RIP]);
+    serveTicks.fetch_add(1, std::memory_order_relaxed);
+    size_t lo = 0, hi = serveSyms.size();
+    if (!hi || ip < serveSyms[0].at) { serveMisses.fetch_add(1, std::memory_order_relaxed); return; }
+    while (hi - lo > 1) { const size_t m = (lo + hi) / 2; (serveSyms[m].at <= ip ? lo : hi) = m; }
+    if (lo < serveSamples->size()) (*serveSamples)[lo].fetch_add(1, std::memory_order_relaxed);
+}
+}  // namespace
+extern "C" void __real__ZN3x326hookedERNS_3CpuEjPFvS1_E(x32::Cpu& c, u32 target, x32::Fn fn);
+extern "C" void __wrap__ZN3x326hookedERNS_3CpuEjPFvS1_E(x32::Cpu& c, u32 target, x32::Fn fn) {   // linux_sim.mk: -Wl,--wrap=x32::hooked
+    if (serveCounting) {
+        const x32::Fn* slot = ori::slot_of(target);
+        const x32::Fn now = fn ? fn : slot ? *slot : nullptr;
+        ++serveCalls[target][now && now != x32::core_fn(target) ? 1 : 0];
+    }
+    __real__ZN3x326hookedERNS_3CpuEjPFvS1_E(c, target, fn);
+}
+namespace {
+// ---- the server's heap: HeapAlloc / HeapFree / HeapReAlloc / HeapSize of the game in an arena of its own that reuses freed blocks (size classes of
+// 16 bytes up to 4 KB, then free blocks by size). The oracle's own heap only grows (32 MB, ~500 frames). The game's import table entries of the
+// four functions are pointed at host functions (addresses kept in the dispatcher's far table); a block of the old heap goes to the old function.
+namespace serveheap {
+constexpr u32 kHeader = 16, kSmallest = 16, kSmallLimit = 4096;
+u32 base = 0, size = 0, top = 0, inUse = 0, highWater = 0;
+std::vector<u32> small[kSmallLimit / kSmallest + 1];
+std::multimap<u32, u32> big;                                              // capacity -> block
+u32 oldAlloc = 0, oldFree = 0, oldReAlloc = 0, oldSize = 0, oldQuery = 0;
+u64 allocs = 0, frees = 0;
+bool mine(u32 p) { return p >= base + kHeader && p < base + size; }
+u32& requested(u32 p) { return x32::m32(p - 16); }                       // the same header word as the oracle's heap (its HeapSize reads it)
+u32& capacity(u32 p) { return x32::m32(p - 12); }
+void reset() { top = base; inUse = 0; for (auto& v : small) v.clear(); big.clear(); }
+bool open() {
+    if (base) return true;
+    for (u32 bytes : {0x20000000u, 0x10000000u, 0x8000000u}) {           // wherever the kernel finds room below 2 GB (MAP_32BIT): guest pointers are 32 bits
+        void* at = mmap(nullptr, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_32BIT | MAP_NORESERVE, -1, 0);
+        if (at != MAP_FAILED) { base = static_cast<u32>(reinterpret_cast<uintptr_t>(at)); size = bytes; break; }
+    }
+    reset();
+    return base != 0;
+}
+u32 take(u32 n, bool zero) {
+    const u32 want = std::max(kSmallest, (n + 15) & ~15u);
+    u32 p = 0;
+    if (want <= kSmallLimit) {
+        auto& list = small[want / kSmallest];
+        if (!list.empty()) { p = list.back(); list.pop_back(); }
+    } else if (auto it = big.lower_bound(want); it != big.end() && it->first <= want + want / 4) { p = it->second; big.erase(it); }   // up to a quarter too big
+    if (!p) {
+        if (top + kHeader + want > base + size) return 0;
+        p = top + kHeader; top += kHeader + want; capacity(p) = want;
+    }
+    requested(p) = n; inUse += capacity(p); highWater = std::max(highWater, top - base); ++allocs;
+    if (zero) std::memset(x32::gp(p), 0, n);
+    return p;
+}
+void give(u32 p) {
+    const u32 c = capacity(p); inUse -= c; ++frees;
+    if (c <= kSmallLimit) small[c / kSmallest].push_back(p); else big.insert({c, p});
+}
+u32 arg(const Cpu& c, int i) { return x32::m32(c.esp + 4 + 4 * i); }
+void back(Cpu& c, u32 result, int words) { c.eax = result; c.esp += 4 + 4 * words; }
+void heapAlloc(Cpu& c) { back(c, take(arg(c, 2), arg(c, 1) & 8), 3); }   // (heap, flags, bytes): HEAP_ZERO_MEMORY = 8
+void heapFree(Cpu& c) { const u32 p = arg(c, 2); if (!p) return back(c, 1, 3); if (!mine(p)) return x32::call(c, oldFree); give(p); back(c, 1, 3); }
+void heapSize(Cpu& c) { const u32 p = arg(c, 2); if (!mine(p)) return x32::call(c, oldSize); back(c, requested(p), 3); }
+void heapReAlloc(Cpu& c) {                                               // (heap, flags, block, bytes)
+    const u32 p = arg(c, 2), n = arg(c, 3);
+    const bool zero = arg(c, 1) & 8;
+    if (p && mine(p) && n <= capacity(p)) { const u32 was = requested(p); if (zero && n > was) std::memset(x32::gp(p + was), 0, n - was); requested(p) = n; return back(c, p, 4); }
+    const u32 q = take(n, zero);
+    if (q && p) {
+        const u32 was = x32::m32(p - 16);                                // ours and the oracle's heap keep the size in the same header word
+        std::memmove(x32::gp(q), x32::gp(p), std::min(was, n));
+        if (mine(p)) give(p);
+    }
+    back(c, q, 4);
+}
+// VirtualQuery(address, info, bytes): the oracle has none (the hybrid's patch code at 0x1252B34 asks whether a page is there); the answer is
+// one committed read-write page where the guest has memory, MEM_FREE where it has none
+void virtualQuery(Cpu& c) {
+    const u32 address = arg(c, 0), info = arg(c, 1), bytes = arg(c, 2);
+    if (bytes < 28 || !info) return back(c, 0, 3);
+    const u32 page = address & ~0xFFFu;
+    unsigned char resident = 0;
+    const bool mapped = mincore(x32::gp(page), 0x1000, &resident) == 0;
+    const u32 answer[7] = {page, mapped ? page : 0, mapped ? 4u : 0u, 0x1000, mapped ? 0x1000u : 0x10000u, mapped ? 4u : 1u, mapped ? 0x20000u : 0u};
+    std::memcpy(x32::gp(info), answer, sizeof answer);                    // base, allocation base, protection, size, MEM_COMMIT/MEM_FREE, PAGE_READWRITE/NOACCESS, MEM_PRIVATE
+    back(c, 28, 3);
+}
+// points the game's import table entries at the functions above (again after every return to the snapshot: the table page may be restored)
+int install() {
+    if (!open()) return 0;
+    struct Row { const char* name; x32::Fn fn; u32* old; u32 fake; };
+    static Row rows[] = {{"HeapAlloc", heapAlloc, &oldAlloc, 0x0FFE0000}, {"HeapFree", heapFree, &oldFree, 0x0FFE0010},
+                         {"HeapReAlloc", heapReAlloc, &oldReAlloc, 0x0FFE0020}, {"HeapSize", heapSize, &oldSize, 0x0FFE0030},
+                         {"VirtualQuery", virtualQuery, &oldQuery, 0x0FFE0040}};
+    int patched = 0;
+    mprotect(reinterpret_cast<void*>(static_cast<uintptr_t>(0xCE2000)), 0x1000, PROT_READ | PROT_WRITE);   // the import table page of the image is read-only
+    for (u32 at = 0xCE2000; at < 0xCE3000; at += 4)
+        for (Row& r : rows) {
+            const u32 v = x32::m32(at);
+            if (v == r.fake) { ++patched; continue; }
+            if (ori::stub_name(v) != r.name) continue;
+            *r.old = v; ori::put_fn(r.fake, r.fn); x32::m32(at) = r.fake; ++patched;
+        }
+    return patched;
+}
+}  // namespace serveheap
+// ---- torn snapshots: a snapshot taken from another thread while the game runs (B10.25 gate.snp) can hold a list half relinked. The
+// physics lists (bounds of the three axes, pairs, movable and fixed boxes) are walked by next from head to tail at load: every element's
+// previous must be the one before it, the count must match, the bounds must be sorted. A broken list makes the broad phase loop for ever
+// later (frame 669 of gate.snp), so the server reports such a snapshot as INFRA instead of running it (SNAP_TORN_OK=1 runs it anyway).
+template <class T> int brokenLinks(const game::physics::Pool<T>& pool, const char* name, std::string& what, bool sorted) {
+    int bad = 0, n = 0;
+    const T* before = &pool.head;
+    for (const T* at = pool.head.next.get(); at != &pool.tail; before = at, at = at->next.get(), ++n) {
+        if (!at || !linuxhost::inSnapshot(addressOf(at)) || n > pool.count + 16) { what += say(" %s: next leaves the list after %d", name, n); return bad + 1; }
+        if (at->previous.get() != before) ++bad;
+        if constexpr (std::is_same_v<T, game::physics::Bound>) if (sorted && before != &pool.head && at->value < before->value) ++bad;
+    }
+    if (pool.tail.previous.get() != before) ++bad;
+    if (n != pool.count) { what += say(" %s: %d by next, count %d", name, n, pool.count); ++bad; }
+    if (bad) what += say(" %s: %d broken", name, bad);
+    return bad;
+}
+int tornLists(u32 physics, std::string& what) {
+    using namespace game::physics;
+    const World& world = *x32::gp<World>(physics);
+    if (!world.collisions || !linuxhost::inSnapshot(world.collisions.address)) return 0;
+    const u32 broadAt = world.collisions->broadPhase.address;
+    if (!broadAt || !linuxhost::inSnapshot(broadAt)) return 0;
+    const BroadPhase& broad = *x32::gp<BroadPhase>(broadAt);
+    int bad = 0;
+    for (int axis = 0; axis < 3; ++axis) bad += brokenLinks(broad.bounds[axis], say("bounds[%d]", axis).c_str(), what, true);
+    bad += brokenLinks(broad.pairs, "pairs", what, false);
+    bad += brokenLinks(broad.movable, "movable", what, false);
+    bad += brokenLinks(broad.fixed, "fixed", what, false);
+    return bad;
+}
+
+// ---- live A/B of one row on the game's real objects (SERVE_AB=VA:bytes, e.g. 9E0270:1000): every call runs the exe's translation first on a
+// copy of the state, then ours on the same state, and compares the bytes of `this` (ecx .. +bytes), the registers the caller sees, the stack
+// words and a float left on the x87 stack. SERVE_AB_PTRS=k:n,... also compares n bytes behind argument word k (out pointers such as hit, side).
+// A row the oracle cannot feed (its callees need a real ship) is checked this way over the calls of a real frame.
+namespace liveab {
+u32 va = 0, bytes = 0, calls = 0, differ = 0, shown = 0;
+x32::Fn ours = nullptr;
+std::vector<std::pair<int, u32>> outs;                                    // argument word, bytes behind it
+void row(Cpu& c) {
+    ++calls;
+    const u32 self = c.ecx;
+    std::vector<u8> before(bytes), exeAfter(bytes);
+    std::memcpy(before.data(), x32::gp(self), bytes);
+    std::vector<std::vector<u8>> outBefore, outExe;
+    std::vector<u32> outAt;
+    for (const auto& [k, n] : outs) {
+        outAt.push_back(x32::m32(c.esp + 4 + 4 * k));
+        outBefore.emplace_back(static_cast<const u8*>(x32::gp(outAt.back())), static_cast<const u8*>(x32::gp(outAt.back())) + n);
+    }
+    constexpr u32 kBelow = 0x400, kAbove = 0x80;                           // the stack around the call: locals below, argument words above (a callee may write them)
+    std::vector<u8> stackBefore(kBelow + kAbove), stackExe(kBelow + kAbove);
+    std::memcpy(stackBefore.data(), x32::gp(c.esp - kBelow), kBelow + kAbove);
+    const Cpu start = c;
+    x32::core_fn(va)(c);
+    const Cpu exeCpu = c;
+    std::memcpy(exeAfter.data(), x32::gp(self), bytes);
+    std::memcpy(stackExe.data(), x32::gp(start.esp - kBelow), kBelow + kAbove);
+    for (size_t i = 0; i < outs.size(); ++i) {
+        const u8* now = static_cast<const u8*>(x32::gp(outAt[i]));
+        outExe.emplace_back(now, now + outs[i].second);
+    }
+    std::memcpy(x32::gp(self), before.data(), bytes);
+    std::memcpy(x32::gp(start.esp - kBelow), stackBefore.data(), kBelow + kAbove);
+    for (size_t i = 0; i < outs.size(); ++i) std::memcpy(x32::gp(outAt[i]), outBefore[i].data(), outs[i].second);
+    c = start;
+    ours(c);
+    bool outsSame = true;
+    for (size_t i = 0; i < outs.size(); ++i)
+        if (std::memcmp(x32::gp(outAt[i]), outExe[i].data(), outs[i].second)) {
+            outsSame = false;
+            if (shown < 6) std::printf("  A/B %08X call %u: out argument %d (%08X) differs\n", va, calls, outs[i].first, outAt[i]);
+        }
+    const bool floatLeft = exeCpu.top != start.top && c.top == exeCpu.top;
+    const bool floatSame = !floatLeft || std::memcmp(&c.st[c.top & 7], &exeCpu.st[exeCpu.top & 7], sizeof(double)) == 0;
+    if (!floatSame && shown < 6) std::printf("  A/B %08X call %u: x87 result exe %.9g ours %.9g\n", va, calls, exeCpu.st[exeCpu.top & 7], c.st[c.top & 7]);
+    if (std::memcmp(x32::gp(start.esp), stackExe.data() + kBelow, kAbove) != 0 && shown < 6)   // the argument words as the exe leaves them
+        for (u32 i = 0; i < kAbove; i += 4)
+            if (std::memcmp(x32::gp(start.esp + i), stackExe.data() + kBelow + i, 4)) std::printf("  A/B %08X call %u: stack word +%X exe %08X ours %08X\n", va, calls + 0, i, *reinterpret_cast<u32*>(stackExe.data() + kBelow + i), x32::m32(start.esp + i));
+    if (c.top != exeCpu.top && shown < 6) std::printf("  A/B %08X call %u: x87 depth exe %u ours %u\n", va, calls, exeCpu.top, c.top);
+    const u8* now = static_cast<const u8*>(x32::gp(self));
+    const bool same = std::memcmp(now, exeAfter.data(), bytes) == 0 && c.esp == exeCpu.esp && c.eax == exeCpu.eax && c.top == exeCpu.top && outsSame && floatSame;
+    if (!same) {
+        ++differ;
+        if (shown++ < 6) {
+            std::printf("  A/B %08X call %u this %08X:", va, calls, self);
+            if (c.esp != exeCpu.esp) std::printf(" esp exe %08X ours %08X", exeCpu.esp, c.esp);
+            if (c.eax != exeCpu.eax) std::printf(" eax exe %08X ours %08X", exeCpu.eax, c.eax);
+            int n = 0;
+            for (u32 i = 0; i + 4 <= bytes && n < 6; i += 4)
+                if (std::memcmp(now + i, exeAfter.data() + i, 4)) { u32 e, o; std::memcpy(&e, exeAfter.data() + i, 4); std::memcpy(&o, now + i, 4); std::printf(" +%X exe %08X ours %08X", i, e, o); ++n; }
+            std::printf("\n");
+        }
+    }
+}
+void install() {
+    const char* e = std::getenv("SERVE_AB");
+    if (!e || va) return;
+    va = static_cast<u32>(std::strtoul(e, nullptr, 16));
+    const char* colon = std::strchr(e, ':');
+    bytes = colon ? static_cast<u32>(std::strtoul(colon + 1, nullptr, 16)) : 0x400;
+    for (const char* o = std::getenv("SERVE_AB_PTRS"); o && *o;) {
+        char* end; const int k = static_cast<int>(std::strtol(o, &end, 10));
+        if (*end != ':') break;
+        const u32 n = static_cast<u32>(std::strtoul(end + 1, &end, 16));
+        outs.push_back({k, n});
+        o = *end == ',' ? end + 1 : end;
+    }
+    x32::Fn* slot = ori::slot_of(va);
+    if (!slot || *slot == x32::core_fn(va)) { std::printf("SERVE_AB: %08X has no C++ row in this build\n", va); va = 0; return; }
+    ours = *slot;
+    ori::put_fn(va, row);
+}
+}  // namespace liveab
+struct ServeRun { int frames, chunk, done = 0; float dt; FILE* out; std::vector<std::pair<u32, const char*>> actors; bool stoppedHeap = false, prepared = false; u32 physics = 0; std::vector<uint64_t> digests; int repeat = 0, mismatches = 0; bool ownHeap = true; int heapEntries = 0; };
+ServeRun* serving = nullptr;
+uint64_t digestOf(const std::vector<std::pair<u32, const char*>>& actors) {
+    uint64_t h = 1469598103934665603ull;
+    const auto add = [&](const void* p, size_t n) { const u8* b = static_cast<const u8*>(p); for (size_t i = 0; i < n; ++i) { h ^= b[i]; h *= 1099511628211ull; } };
+    for (const auto& [at, what] : actors) {
+        if (std::strcmp(what, "ship") == 0) {
+            const u32 controller = x32::m32(at + 0x1018), body = controller ? x32::m32(controller + 0x2C) : 0;
+            if (!body || !linuxhost::inSnapshot(body) || !x32::m32(body + 4)) { add(&at, 4); continue; }
+            add(x32::gp<u8>(body + 8), 0x30);                                // pose: rotation rows + place
+            add(x32::gp<u8>(x32::m32(body + 4)), 0x18);                      // speed, spin
+        } else add(x32::gp<u8>(at + 0xCC), 0x40);                           // world matrix
+    }
+    return h;
+}
+void serveFrames(Cpu&) {
+    ServeRun& s = *serving;
+    if (!s.prepared) {                                                        // inside the guest: these call the game's own functions
+        s.prepared = true;
+        linuxhost::backToSnapshot();
+        if (s.ownHeap) { serveheap::reset(); s.heapEntries = serveheap::install(); }
+        liveab::install();
+        stopWatchIfNone(); tasksIfNone(s.physics);
+        if (collisionTestersEmpty(s.physics)) std::printf("serve: snapshot without collision testers (older than B10.30): INFRA for long runs\n");
+        *x32::gp<u64>(kClock) = std::strtoull(env("SNAP_CLOCK", "36000000000"), nullptr, 0);
+        if (std::getenv("SNAP_X")) {
+            std::vector<std::pair<u32, s32>> ships;
+            for (const FamilyTables& f : kFamilies) for (u32 unit : linuxhost::findObjects(f.at[0], 0x310, f.at[5])) ships.push_back({unit, f.kind});
+            const XPick x = pressX(ships);
+            std::fprintf(s.out, "key X: player %08X target %08X director %08X fireTarget %08X\n", x.me, x.target, x.director, x.fireTarget);
+        }
+    }
+    for (int k = 0; k < s.chunk && s.done < s.frames; ++k, ++s.done) {
+        if (x32::m32(0x0D000000) > 0x0D000000 + 0x2000000 - 0x40000) { s.stoppedHeap = true; return; }
+        x32::m32(kStep) += 1;
+        *x32::gp<u64>(kClock) += static_cast<u64>(s.dt * 1e7f);
+        Cpu& c = *x32::cur();                                                 // the fixed step, stdcall (float seconds), ret 4: through its slot (ours stand there)
+        const u32 sp = c.esp, ebx = c.ebx, esi = c.esi, edi = c.edi, ebp = c.ebp;
+        c.esp -= 8; x32::m32(c.esp) = 0x0FFF0000; *x32::gp<float>(c.esp + 4) = s.dt;
+        (*ori::slot_of(kFixedStep))(c);
+        c.esp = sp; c.ebx = ebx; c.esi = esi; c.edi = edi; c.ebp = ebp;
+        const uint64_t d = digestOf(s.actors);
+        if (s.repeat == 0) { s.digests.push_back(d); std::fprintf(s.out, "frame %d digest %016llx heap %u KB, own heap %u KB in use, %u KB reached\n", s.done + 1, static_cast<unsigned long long>(d), (x32::m32(0x0D000000) - 0x0D000000) >> 10, serveheap::inUse >> 10, serveheap::highWater >> 10); }
+        else if (static_cast<size_t>(s.done) >= s.digests.size() || s.digests[s.done] != d) ++s.mismatches;   // the same frames again: the same states
+    }
+}
+void serveGroup() {
+    const char* path = std::getenv("SNAP");
+    if (!path) { std::printf("INFRA serve: no SNAP=<file>\n"); return; }
+    linuxhost::SnapshotInfo info; std::string error;
+    if (!linuxhost::loadSnapshot(path, info, error)) { std::printf("INFRA serve: %s\n", error.c_str()); return; }
+    std::printf("serve: snapshot %s, mission clock %.1f s, lost %llu KB\n", path, info.missionClock, info.lost >> 10);
+    x32::set_fn(0xC33140, &runAtOnce, "tasks of the tests"); keepStandIn(0xC33140);
+    x32::set_fn(0xBE3150, dispatchAtOnce, "linux_sim"); keepStandIn(0xBE3150);
+    const bool heel2 = std::string(env("HEEL2", "1")) != "0";               // the game's default [heel] model=1: our law
+    ships::hydro::setHeelLawForTest({heel2, heel2});
+    if (!std::getenv("YAW_CAVE")) { x32::set_fn(kYawRate, yawFromExeParts, "linux_sim"); keepStandIn(kYawRate); }
+    mmap(reinterpret_cast<void*>(static_cast<uintptr_t>(kClock & ~0xFFFu)), 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    const u32 game = x32::m32(kGame), physics = game ? x32::m32(game + kPhysicsWorldOfGame) : 0;
+    if (!linuxhost::inSnapshot(physics)) { std::printf("INFRA serve: no physics world in the snapshot\n"); return; }
+    if (std::string torn; tornLists(physics, torn)) {
+        std::printf("INFRA serve: torn snapshot %s, physics lists broken at load:%s\n", path, torn.c_str());
+        if (std::string(env("SNAP_TORN_OK", "0")) == "0") return;
+    } else std::printf("serve: snapshot lists consistent (bounds x3, pairs, movable, fixed)\n");
+    ServeRun s; s.physics = physics; s.ownHeap = std::string(env("SERVE_HEAP", "1")) != "0";   // SERVE_HEAP=0: the oracle's heap (only grows)
+    // ours in place once for the whole run, as in the game (the tests swap them per call: a third of the time); our stand-ins above stay
+    const std::string keep = std::string(",") + env("SERVE_KEEP", "") + ",";   // SERVE_KEEP=module,module,9E0270,...: these stay the exe's
+    if (std::string(env("SERVE_EXE_ONLY", "0")) == "0")
+        for (x32::Rep* r = x32::g_rep; r; r = r->next) {
+            if (std::strcmp(r->module, "shared_library") == 0 || r->va == 0xC33140 || r->va == 0xBE3150 || r->va == kYawRate) continue;
+            if (keep.find("," + std::string(r->module) + ",") != std::string::npos || keep.find(say(",%X,", r->va)) != std::string::npos) continue;   // SERVE_KEEP bisects
+            if (x32::core_fn(r->va)) x32::set_fn(r->va, r->fn, r->name);
+        }
+    s.frames = std::atoi(env("SERVE_FRAMES", "100")); s.chunk = std::max(1, std::atoi(env("SERVE_CHUNK", "10")));
+    const float gameDt = x32::mf(kFrameStep); s.dt = gameDt > 0 && gameDt < 1 ? gameDt : 0.05f;
+    static const char* const kWave[] = {"shot", "ship", "plane"};
+    for (int w = std::getenv("SERVE_SHOTS") ? 0 : 1; w < 3; ++w) {
+        const u32 head = 0xF876F4 + 0x68 * static_cast<u32>(w); int n = 0;
+        for (u32 e = x32::m32(head - 0x2C); e != head && n < 5000 && linuxhost::inSnapshot(e); e = x32::m32(e + 8), ++n)
+            if (const u32 o = x32::m32(e + 0x28); linuxhost::inSnapshot(o)) s.actors.push_back({o, kWave[w]});
+    }
+    s.out = std::fopen(env("SERVE_OUT", "serve_digest.txt"), "w");
+    if (!s.out) { std::printf("INFRA serve: cannot write %s\n", env("SERVE_OUT", "serve_digest.txt")); return; }
+    int rows = 0; for (x32::Rep* r = x32::g_rep; r; r = r->next) ++rows;
+    std::printf("serve: %d frames of %.4f s, %zu actors, %d C++ rows in this build, chunks of %d frames\n", s.frames, s.dt, s.actors.size(), rows, s.chunk);
+    const bool profile = std::string(env("SERVE_PROFILE", "1")) != "0";
+    static std::array<std::atomic<uint32_t>, 1 << 20> samples;
+    // time and calls in separate rounds (the counting itself costs a third of the time): rounds of the first half are sampled, the rest counted
+    const auto timing = [&](bool on) { const itimerval t{{0, on ? 1000 : 0}, {0, on ? 1000 : 0}}; setitimer(ITIMER_PROF, &t, nullptr); };
+    const auto counting = [&](bool on) { x32::g_hook = on; serveCounting = on; };
+    if (profile) {
+        loadServeSymbols(); serveSamples = &samples;
+        struct sigaction a{}; a.sa_sigaction = onServeSample; a.sa_flags = SA_SIGINFO | SA_RESTART | SA_ONSTACK; sigaction(SIGPROF, &a, nullptr);
+    }
+    serving = &s;
+    const auto t0 = std::chrono::steady_clock::now();
+    int stays = 0, failed = 0;
+    const int repeats = std::max(1, std::atoi(env("SERVE_REPEAT", "1")));   // SERVE_REPEAT=n: the same frames n times from the snapshot (more samples; digests must repeat)
+    int frames = 0;
+    for (s.repeat = 0; s.repeat < repeats; ++s.repeat) {
+        s.done = 0; s.prepared = false;
+        if (profile) { const bool timed = repeats == 1 || s.repeat < repeats / 2; timing(timed); counting(repeats == 1 || !timed); }
+        while (s.done < s.frames && !s.stoppedHeap) {
+            Cpu c; std::memset(static_cast<void*>(&c), 0, sizeof c); c.df = 1; c.cw = 0x7F; c.esp = 0x080EF000;
+            const int before = s.done;
+            const int state = ori::enter(serveFrames, c, 1 << 28); ++stays;
+            if (state != 0) {
+                if (s.repeat == 0) std::printf("serve: the stay of frames %d.. ended with state %d fault %08X at block %08X %s (after frame %d)\n", before + 1, state, ori::g_fault, x32::g_at, ori::g_note.c_str(), s.done);
+                ++failed; break;
+            }
+        }
+        frames += s.done;
+        if (s.repeat == 0) s.frames = s.done;                                  // later rounds: only the frames the first one reached
+    }
+    const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    if (profile) { timing(false); counting(false); }
+    std::fclose(s.out);
+    if (liveab::va) std::printf("serve A/B %08X (this + %X bytes): %u calls, %u differ\n", liveab::va, liveab::bytes, liveab::calls, liveab::differ);
+    if (s.ownHeap) std::printf("serve heap: %d import entries to the server's heap at %08X, %llu blocks taken, %llu given back, %u KB in use, %u KB reached; oracle heap %u KB\n",
+                               s.heapEntries, serveheap::base, static_cast<unsigned long long>(serveheap::allocs), static_cast<unsigned long long>(serveheap::frees), serveheap::inUse >> 10, serveheap::highWater >> 10, (x32::m32(0x0D000000) - 0x0D000000) >> 10);
+    if (s.stoppedHeap) std::printf("INFRA serve: the oracle's 32 MB heap is full after frame %d (it never reuses memory)\n", s.done);
+    std::printf("serve: %d frames reached, %d run in %d rounds, %.2f s (%.2f ms a frame), %d stays%s, digests in %s; repeated rounds: %d frame digests differ\n", s.frames, frames, repeats, seconds,
+                frames ? 1000 * seconds / frames : 0.0, stays, failed ? ", STOPPED (see above)" : "", env("SERVE_OUT", "serve_digest.txt"), s.mismatches);
+    if (!profile) return;
+    uint64_t byKind[3] = {};                                                // translated, ours, runtime/library
+    std::vector<std::pair<uint64_t, size_t>> translated;
+    for (size_t i = 0; i < serveSyms.size() && i < samples.size(); ++i) {
+        const uint64_t n = samples[i].load(); if (!n) continue;
+        const std::string& name = serveNames[i];
+        const int kind = serveSyms[i].va ? 0 : name.rfind("x32::", 0) == 0 || name.rfind("ori::", 0) == 0 || name.rfind("std::", 0) == 0 || name.find("::") == std::string::npos ? 2 : 1;
+        byKind[kind] += n;
+        if (kind == 0) translated.push_back({n, i});
+    }
+    const uint64_t all = std::max<uint64_t>(1, byKind[0] + byKind[1] + byKind[2]);
+    uint64_t calls[2] = {}; for (const auto& [va, n] : serveCalls) { calls[0] += n[0]; calls[1] += n[1]; }
+    if (repeats > 1) std::printf("serve profile: rounds 1..%d timed, %d..%d counted\n", repeats / 2, repeats / 2 + 1, repeats);
+    std::printf("serve profile: %llu samples (1 ms CPU): exe translation %.1f%%, our C++ %.1f%%, runtime/oracle/libc %.1f%% (%llu outside the program)\n",
+                static_cast<unsigned long long>(all), 100.0 * byKind[0] / all, 100.0 * byKind[1] / all, 100.0 * byKind[2] / all, static_cast<unsigned long long>(serveMisses.load()));
+    std::printf("serve calls through the call table: %llu translated, %llu ours (%.1f%% ours), %zu functions reached\n", static_cast<unsigned long long>(calls[0]), static_cast<unsigned long long>(calls[1]),
+                100.0 * calls[1] / std::max<uint64_t>(1, calls[0] + calls[1]), serveCalls.size());
+    std::sort(translated.rbegin(), translated.rend());
+    std::vector<std::pair<uint64_t, size_t>> others;
+    for (size_t i = 0; i < serveSyms.size() && i < samples.size(); ++i) if (!serveSyms[i].va && samples[i].load()) others.push_back({samples[i].load(), i});
+    std::sort(others.rbegin(), others.rend());
+    std::printf("serve top other functions by time (ours, runtime, library):\n");
+    for (size_t k = 0; k < others.size() && k < 12; ++k) std::printf("      %5.1f%% %s\n", 100.0 * others[k].first / all, serveNames[others[k].second].substr(0, 140).c_str());
+    std::printf("serve top translated functions by time (self samples):\n");
+    for (size_t k = 0; k < translated.size() && k < static_cast<size_t>(std::atoi(env("SERVE_TOP", "20"))); ++k) {
+        const u32 va = serveSyms[translated[k].second].va; const auto c = serveCalls.find(va);
+        std::printf("  %2zu. %08X %5.1f%% %6llu samples, %8llu calls%s\n", k + 1, va, 100.0 * translated[k].first / all, static_cast<unsigned long long>(translated[k].first),
+                    static_cast<unsigned long long>(c == serveCalls.end() ? 0 : c->second[0]), c == serveCalls.end() ? " (inside its caller: not through the table)" : "");
+    }
+}
+const Group g1("ships", ships), g2("probe", probe), g3("captain", captain), g4("gunnery", gunnery), g5("integrate", integrate), g6("lead", lead), g7("step", stepGroup),
+    g8("snap", snapGroup), g9("serve", serveGroup);
 }  // namespace

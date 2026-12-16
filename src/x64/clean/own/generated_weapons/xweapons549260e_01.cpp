@@ -18,7 +18,7 @@ void enter_549260(Cpu& c) {
     u32 &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xC6CEC8u;
+    word8 = game::exe::fn::eh::bind;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word28 = ebx;
@@ -32,14 +32,14 @@ void enter_549260(Cpu& c) {
     if (ecx == edi) goto at5492A7;
     if (ecx == 0) goto at549297;
     edx = esi;
-    enter(c, entry - 0x34, 0x6952A0u, 0x549297u);  // Observer_UnregisterPair
+    enter(c, entry - 0x34, game::exe::fn::entity::watchEnds, game::exe::fn::weaponGroups::bind + 0x37);  // Observer_UnregisterPair
 at549297:
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u32>(esi + 0x14) = edi;
     if (zero) goto at5492A7;
     edx = esi;
     ecx = edi;
-    enter(c, entry - 0x34, 0x694A60u, 0x5492A7u);  // Observer_RegisterPair
+    enter(c, entry - 0x34, game::exe::fn::entity::watch, game::exe::fn::weaponGroups::bind + 0x47);  // Observer_RegisterPair
 at5492A7:
     esi = arg1;
     ebx = 0;
@@ -48,7 +48,7 @@ at5492A7:
     if (!zero) goto at5492D2;
     word38 = ebx;
     ecx = ebp + 0x20;
-    enter(c, entry - 0x38, 0x5467B0u, 0x5492BDu);  // HudWeaponGroupArray_Resize
+    enter(c, entry - 0x38, game::exe::fn::weapons::BSP_HudWeaponGroupArray_Resize, game::exe::fn::weaponGroups::bind + 0x5D);  // HudWeaponGroupArray_Resize
     edi = word34;
     esi = word30;
     ebp = word2C;
@@ -69,24 +69,24 @@ at5492EA:
     edi = ebp + 0x20;
     word38 = ebx;
     ecx = edi;
-    enter(c, entry - 0x38, 0x5467B0u, 0x5492F5u);  // HudWeaponGroupArray_Resize
+    enter(c, entry - 0x38, game::exe::fn::weapons::BSP_HudWeaponGroupArray_Resize, game::exe::fn::weaponGroups::bind + 0x95);  // HudWeaponGroupArray_Resize
     word38 = esi;
     ecx = entry - 0x24;
-    enter(c, entry - 0x38, 0x5460A0u, 0x5492FFu);  // HudWeaponGroupEntry_Construct
-    word24 = 0xCEDDA0u;
+    enter(c, entry - 0x38, game::exe::fn::weapons::BSP_HudWeaponGroupEntry_Construct, game::exe::fn::weaponGroups::bind + 0x9F);  // HudWeaponGroupEntry_Construct
+    word24 = game::exe::vtable::WeaponGroupUnitWatcher;
     ecx = entry - 0x24;
     word38 = ecx;
     ecx = edi;
     word4 = ebx;
-    enter(c, entry - 0x38, 0x546730u, 0x549317u);  // HudWeaponGroupArray_Append
+    enter(c, entry - 0x38, game::exe::fn::weapons::BSP_HudWeaponGroupArray_Append, game::exe::fn::weaponGroups::bind + 0xB7);  // HudWeaponGroupArray_Append
     ecx = entry - 0x24;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x34, 0x545600u, 0x549328u);  // HudWeaponGroupEntryB_Destruct
+    enter(c, entry - 0x34, game::exe::fn::weapons::BSP_HudWeaponGroupEntryB_Destruct, game::exe::fn::weaponGroups::bind + 0xC8);  // HudWeaponGroupEntryB_Destruct
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x5C);
     word38 = 0x1Cu;
     ecx = esi;
-    enter(c, entry - 0x38, eax, 0x549333u);
+    enter(c, entry - 0x38, eax, game::exe::fn::weaponGroups::bind + 0xD3);
     if (u8(eax) == 0) goto at549368;
     if (s32(memory<u32>(esi + 0x77C)) <= s32(ebx)) goto at549368;
     edi = 0;
@@ -97,7 +97,7 @@ at549341:
     if (zero) goto at54935A;
     word38 = eax;
     ecx = ebp + 0x20;
-    enter(c, entry - 0x38, 0x546730u, 0x54935Au);  // HudWeaponGroupArray_Append
+    enter(c, entry - 0x38, game::exe::fn::weapons::BSP_HudWeaponGroupArray_Append, game::exe::fn::weaponGroups::bind + 0xFA);  // HudWeaponGroupArray_Append
 at54935A:
     ebx += 1;
     edi += 0x64u;
@@ -108,54 +108,54 @@ at549368:
     word3C = 1;
     ecx = ebp;
     memory<u32>(ebp + 0x44) = 0;
-    enter(c, entry - 0x3C, 0x548410u, 0x549381u);  // HudWeaponGroupScreen_StepGroup
+    enter(c, entry - 0x3C, game::exe::fn::weaponGroups::stepGroup, game::exe::fn::weaponGroups::bind + 0x121);  // HudWeaponGroupScreen_StepGroup
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x5C);
     word38 = 6;
     ecx = esi;
-    enter(c, entry - 0x38, eax, 0x54938Cu);
+    enter(c, entry - 0x38, eax, game::exe::fn::weaponGroups::bind + 0x12C);
     if (u8(eax) == 0) goto at5493DC;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x5C);
     word38 = 8;
     ecx = esi;
-    enter(c, entry - 0x38, eax, 0x54939Bu);
+    enter(c, entry - 0x38, eax, game::exe::fn::weaponGroups::bind + 0x13B);
     if (u8(eax) != 0) goto at5493DC;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x5C);
     word38 = 0xEu;
     ecx = esi;
-    enter(c, entry - 0x38, eax, 0x5493AAu);
+    enter(c, entry - 0x38, eax, game::exe::fn::weaponGroups::bind + 0x14A);
     if (u8(eax) != 0) goto at5493DC;
     word38 = 3;
     ecx = ebp;
-    enter(c, entry - 0x38, 0x5484B0u, 0x5493B7u);  // HudWeaponGroupScreen_SelectGroup
+    enter(c, entry - 0x38, game::exe::fn::weaponGroups::selectGroup, game::exe::fn::weaponGroups::bind + 0x157);  // HudWeaponGroupScreen_SelectGroup
     goto at5493DC;
 at5493B9:
     ecx = memory<u32>(ebp + 0x44);
     word38 = ecx;
     ecx = ebp;
-    enter(c, entry - 0x38, 0x545B30u, 0x5493C4u);  // HudWeaponGroupScreen_AnyUnitHasGroup
+    enter(c, entry - 0x38, game::exe::fn::weaponGroups::anyUnitHasGroup, game::exe::fn::weaponGroups::bind + 0x164);  // HudWeaponGroupScreen_AnyUnitHasGroup
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     ecx = ebp;
     if (!zero) goto at5493D5;
     word38 = 0;
     word3C = 1;
-    enter(c, entry - 0x3C, 0x548410u, 0x5493D3u);  // HudWeaponGroupScreen_StepGroup
+    enter(c, entry - 0x3C, game::exe::fn::weaponGroups::stepGroup, game::exe::fn::weaponGroups::bind + 0x173);  // HudWeaponGroupScreen_StepGroup
     goto at5493DC;
 at5493D5:
     word38 = 1;
-    enter(c, entry - 0x38, 0x545BD0u, 0x5493DCu);  // HudWeaponGroupScreen_SetAllGroupRoles
+    enter(c, entry - 0x38, game::exe::fn::weaponGroups::setAllGroupRoles, game::exe::fn::weaponGroups::bind + 0x17C);  // HudWeaponGroupScreen_SetAllGroupRoles
 at5493DC:
     ecx = ebp;
-    enter(c, entry - 0x34, 0x548360u, 0x5493E3u);  // HudWeaponGroupScreen_TriggerAAHint
+    enter(c, entry - 0x34, game::exe::fn::weaponGroups::showAaHint, game::exe::fn::weaponGroups::bind + 0x183);  // HudWeaponGroupScreen_TriggerAAHint
     memory<u8>(ebp + 0xD6) = u8(0);
-    ecx = memory<u32>(0xE188D8u);
+    ecx = memory<u32>(game::exe::var::playerObject);
     if (ecx == 0) goto at549414;
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x10);
-    enter(c, entry - 0x34, eax, 0x5493FBu);
-    edi = 0xCEDF90u;  // "LST - Rocket"
+    enter(c, entry - 0x34, eax, game::exe::fn::weaponGroups::bind + 0x19B);
+    edi = game::exe::var::text::LST_Rocket;  // "LST - Rocket"
     esi = eax;
     ecx = 0xDu;
     edx = 0;
@@ -589,12 +589,12 @@ void HudTorpedoBoatView_BindUnitCamera(HudTorpedoBoatView* self, UnitInstance* u
 }
 
 x32::Rep rows[] = {
-    {0x549260, "auto_weapons", "HudWeaponGroupScreen_BindUnit", enter_549260},
-    {0x6082D0, "auto_weapons", "PlaneHudScreen_UpdateBombFire", GAME_MEMBER(PlaneHudScreen_UpdateBombFire)},
-    {0x6502C0, "auto_weapons", "function_6502C0", GAME_MEMBER(function_6502C0)},
-    {0x669170, "auto_weapons", "HudSupportManagerScreen_SelectWeaponValue", GAME_MEMBER(HudSupportManagerScreen_SelectWeaponValue)},
-    {0x67B4D0, "auto_weapons", "HudBombView_EnsureCamera", GAME_MEMBER(HudBombView_EnsureCamera)},
-    {0x67C1A0, "auto_weapons", "HudTorpedoBoatView_BindUnitCamera", GAME_MEMBER(HudTorpedoBoatView_BindUnitCamera)},
+    {s32(game::exe::fn::weaponGroups::bind), "auto_weapons", "HudWeaponGroupScreen_BindUnit", enter_549260},
+    {EXE_ROW(fn::weapons::BSP_PlaneHudScreen_UpdateBombFire), "auto_weapons", "PlaneHudScreen_UpdateBombFire", GAME_MEMBER(PlaneHudScreen_UpdateBombFire)},
+    {EXE_ROW(fn::weapons::fn_6502C0), "auto_weapons", "function_6502C0", GAME_MEMBER(function_6502C0)},
+    {EXE_ROW(fn::weapons::BSP_HudSupportManagerScreen_SelectWeaponValue), "auto_weapons", "HudSupportManagerScreen_SelectWeaponValue", GAME_MEMBER(HudSupportManagerScreen_SelectWeaponValue)},
+    {EXE_ROW(fn::weapons::BSP_HudBombView_EnsureCamera), "auto_weapons", "HudBombView_EnsureCamera", GAME_MEMBER(HudBombView_EnsureCamera)},
+    {EXE_ROW(fn::weapons::BSP_HudTorpedoBoatView_BindUnitCamera), "auto_weapons", "HudTorpedoBoatView_BindUnitCamera", GAME_MEMBER(HudTorpedoBoatView_BindUnitCamera)},
 };
 extern "C" const x32::Fn k3a_00669170 = GAME_MEMBER(HudSupportManagerScreen_SelectWeaponValue); extern "C" void k3_00669170(x32::Cpu& c) { k3a_00669170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067B4D0 = GAME_MEMBER(HudBombView_EnsureCamera); extern "C" void k3_0067B4D0(x32::Cpu& c) { k3a_0067B4D0(c); }   // K3 direct target

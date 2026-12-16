@@ -1,6 +1,7 @@
 // xoceanbb0c90_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xoceanbb0c90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xoceanbb0c90 {
@@ -100,7 +101,7 @@ CoastMesh* CoastMesh_Construct(CoastMesh* self, Ref<Object_8>* to, Ref<Object_7>
     self->field_84 = 0x3f000000;
     self->field_88 = 0x3f000000;
     self->field_90 = 0x3f000000;
-    self->field_8C = 0x3f400000;
+    self->field_8C = floatBits(0.75f);
     self->field_94 = 0x3f000000;
     self->field_98 = 0x3f000000;
     self->field_44 = 0;
@@ -109,7 +110,7 @@ CoastMesh* CoastMesh_Construct(CoastMesh* self, Ref<Object_8>* to, Ref<Object_7>
     self->field_4C = 4;
     self->field_50 = 50;
     self->field_54 = 0;
-    self->field_9C = 0x3f400000;
+    self->field_9C = floatBits(0.75f);
     exe::NativeString_Resize(string, 12, 0);
     auto* characters = string->characters.get();
     if (characters) std::memcpy(characters, pointer<void>(kText_foamwave_dds), u32(string->length));
@@ -173,7 +174,7 @@ void enter_BB4D60(Cpu& c) {
     wordC = ecx;
     word10 = eax;
     word14 = edx;
-    enter(c, entry - 0x14, 0xBF67A7u, 0xBB4D87u);  // _memmove_s
+    enter(c, entry - 0x14, game::exe::fn::other::memmove_s, game::exe::fn::shared::fn_BB4D60 + 0x27);  // _memmove_s
 atBB4D8A:
     eax = esi;
     esi = word4;
@@ -214,7 +215,7 @@ atBB5EC4:
     word14 = 1;
     word18 = eax;
     ecx = edi;
-    enter(c, entry - 0x18, 0x41DD40u, 0xBB5EE5u);  // NativeString_Resize
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_BB5EA0 + 0x45);  // NativeString_Resize
     if (memory<u32>(ebp) == 0) goto atBB5EFE;
     ecx = memory<u32>(edi);
     edx = memory<u32>(esi - 8);
@@ -222,15 +223,15 @@ atBB5EC4:
     word14 = ecx;
     word18 = edx;
     word1C = eax;
-    enter(c, entry - 0x1C, 0xBF7680u, 0xBB5EFBu);  // _memcpy
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_BB5EA0 + 0x5B);  // _memcpy
 atBB5EFE:
     word14 = 0;
     ecx = ebx;
-    enter(c, entry - 0x14, 0x427110u, 0xBB5F07u);  // NativeStringVector_Resize
+    enter(c, entry - 0x14, game::exe::fn::stringArray::resize, game::exe::fn::shared::fn_BB5EA0 + 0x67);  // NativeStringVector_Resize
     ecx = memory<u32>(esi);
     word14 = ecx;
     ecx = ebx;
-    enter(c, entry - 0x14, 0x426520u, 0xBB5F11u);  // NativeStringVector_Reserve
+    enter(c, entry - 0x14, game::exe::fn::stringArray::reserve, game::exe::fn::shared::fn_BB5EA0 + 0x71);  // NativeStringVector_Reserve
     edi = 0;
     if (s32(memory<u32>(esi)) <= s32(edi)) goto atBB5F2C;
 atBB5F17:
@@ -238,7 +239,7 @@ atBB5F17:
     eax = edx + edi * 8;
     word14 = eax;
     ecx = ebx;
-    enter(c, entry - 0x14, 0x4CDC20u, 0xBB5F25u);  // NativeStringVector_Append
+    enter(c, entry - 0x14, game::exe::fn::stringArray::append, game::exe::fn::shared::fn_BB5EA0 + 0x85);  // NativeStringVector_Append
     edi += 1;
     if (s32(edi) < s32(memory<u32>(esi))) goto atBB5F17;
 atBB5F2C:
@@ -253,13 +254,14 @@ atBB5F35:
 }
 
 x32::Rep rows[] = {
-    {0xBB0C90, "lanec_ocean", "CoastMesh_Destruct", GAME_MEMBER(CoastMesh_Destruct)},
-    {0xBB0E30, "lanec_ocean", "CoastMesh_Construct", GAME_MEMBER(CoastMesh_Construct)},
-    {0xBB40C0, "lanec_ocean", "MpakProvider_RejectProbeDefault", GAME_STDCALL(MpakProvider_RejectProbeDefault)},
-    {0xBB4140, "lanec_ocean", "STL_MpakFileVector_At", GAME_MEMBER(STL_MpakFileVector_At)},
-    {0xBB4D60, "lanec_ocean", "sub_BB4D60", enter_BB4D60},
-    {0xBB5EA0, "lanec_ocean", "sub_BB5EA0", enter_BB5EA0},
+    {EXE_ROW(fn::ocean::CoastMesh_Destruct), "lanec_ocean", "CoastMesh_Destruct", GAME_MEMBER(CoastMesh_Destruct)},
+    {EXE_ROW(fn::ocean::CoastMesh_Construct), "lanec_ocean", "CoastMesh_Construct", GAME_MEMBER(CoastMesh_Construct)},
+    {EXE_ROW(fn::ocean::MpakProvider_RejectProbeDefault), "lanec_ocean", "MpakProvider_RejectProbeDefault", GAME_STDCALL(MpakProvider_RejectProbeDefault)},
+    {EXE_ROW(fn::files::STL_MpakFileVector_At_00bb4140), "lanec_ocean", "STL_MpakFileVector_At", GAME_MEMBER(STL_MpakFileVector_At)},
+    {s32(game::exe::fn::shared::fn_BB4D60), "lanec_ocean", "sub_BB4D60", enter_BB4D60},
+    {s32(game::exe::fn::shared::fn_BB5EA0), "lanec_ocean", "sub_BB5EA0", enter_BB5EA0},
 };
+extern "C" const x32::Fn k3a_00BB4140 = GAME_MEMBER(STL_MpakFileVector_At); extern "C" void k3_00BB4140(x32::Cpu& c) { k3a_00BB4140(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -3,11 +3,11 @@
 #include "habdd80_types.h"
 
 namespace game::habdd80 {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
 namespace exe {
-inline Object_3* GUI_ResolveTextureAndAtlasUV(Word a1, Word a2, Word a3, Word a4) { return call<Object_3*>(0xAA2660, 0, {a1, a2, a3, a4}); }
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
-inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, 0x435C40, self, {a1}); }
-inline s32 GuiManager_GetOrCreate(Word self) { return call<s32>(0x4C12B0, self); }
+inline Object_3* GUI_ResolveTextureAndAtlasUV(Word a1, Word a2, Word a3, Word a4) { return call<Object_3*>(game::exe::fn::gui::textureOf, 0, {a1, a2, a3, a4}); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, game::exe::fn::menu::equalNames, self, {a1}); }
+inline s32 GuiManager_GetOrCreate(Word self) { return callVia<s32>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 }
 }

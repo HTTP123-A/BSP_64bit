@@ -10,7 +10,7 @@ s32 LuaBinding_Music_Control_SetLevel(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_Music_Control_SetLevel_failed));
     string.destroy();
     if (!(g_F88714 & 1)) {
-        global<u32>(0xF88714) |= 1;
+        global<u32>(game::exe::var::data::data_F88714) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88710 = 0;
@@ -44,7 +44,7 @@ s32 LuaBinding_Music_Control_SetLevel(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8C4D10, "auto_sound", "LuaBinding_Music_Control_SetLevel", GAME_MEMBER(LuaBinding_Music_Control_SetLevel)},
+    {EXE_ROW(fn::sound::LuaBinding_Music_Control_SetLevel), "auto_sound", "LuaBinding_Music_Control_SetLevel", GAME_MEMBER(LuaBinding_Music_Control_SetLevel)},
 };
 const bool installed = install(rows);
 }  // namespace

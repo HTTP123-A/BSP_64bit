@@ -90,12 +90,12 @@ void* function_5B8170(u32 value, VoiceLine* voiceLine, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x5B6F00, "auto_sound", "function_5B6F00", GAME_CDECL(function_5B6F00)},
-    {0x5B7050, "auto_sound", "function_5B7050", GAME_REGISTERS(function_5B7050)},
-    {0x5B71D0, "auto_sound", "VoiceManager_CanPlay", GAME_MEMBER(VoiceManager_CanPlay)},
-    {0x5B7290, "auto_sound", "AttachedVoice_Update", GAME_MEMBER(AttachedVoice_Update)},
-    {0x5B7920, "auto_sound", "function_5B7920", GAME_CDECL(function_5B7920)},
-    {0x5B8170, "auto_sound", "function_5B8170", GAME_MEMBER(function_5B8170)},
+    {EXE_ROW(fn::sound::fn_5B6F00), "auto_sound", "function_5B6F00", GAME_CDECL(function_5B6F00)},
+    {EXE_ROW(fn::sound::fn_5B7050), "auto_sound", "function_5B7050", GAME_REGISTERS(function_5B7050)},
+    {EXE_ROW(fn::sound::VoiceManager_CanPlay), "auto_sound", "VoiceManager_CanPlay", GAME_MEMBER(VoiceManager_CanPlay)},
+    {EXE_ROW(fn::sound::AttachedVoice_Update), "auto_sound", "AttachedVoice_Update", GAME_MEMBER(AttachedVoice_Update)},
+    {EXE_ROW(fn::sound::fn_5B7920), "auto_sound", "function_5B7920", GAME_CDECL(function_5B7920)},
+    {EXE_ROW(fn::sound::fn_5B8170), "auto_sound", "function_5B8170", GAME_MEMBER(function_5B8170)},
 };
 extern "C" const x32::Fn k3a_005B7920 = GAME_CDECL(function_5B7920); extern "C" void k3_005B7920(x32::Cpu& c) { k3a_005B7920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005B8170 = GAME_MEMBER(function_5B8170); extern "C" void k3_005B8170(x32::Cpu& c) { k3a_005B8170(c); }   // K3 direct target

@@ -10,7 +10,7 @@ void function_43D410(NamedItem* first, NamedItem* last, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x43D410, "auto_scene", "function_43D410", GAME_REGISTERS(function_43D410)},
+    {EXE_ROW(fn::scene::fn_43D410), "auto_scene", "function_43D410", GAME_REGISTERS(function_43D410)},
 };
 const bool installed = install(rows);
 }  // namespace

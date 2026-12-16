@@ -7,11 +7,11 @@ namespace game::xsoundacdb70e {
 namespace {
 // ACDB70
 bool GuiSound_IsKindOf(s32 arg1) {
-    auto* object = pointer<Object_1>(0xF8C124);
+    auto* object = pointer<Object_1>(game::exe::var::data::data_F8C124);
     for (;;) {
         if (object->field_0 == arg1) return true;
         object = advance(object, 4);
-        if (object == pointer<Object_1>(0xF8C130)) return false;
+        if (object == pointer<Object_1>(game::exe::var::data::data_F8C130)) return false;
     }
 }
 
@@ -97,7 +97,7 @@ s32 GuiSound_ReadProperties(GuiSound* self, Object_8* host) {
 // ACDEF0
 GuiSound* GuiSound_ScalarDeletingDestructor(GuiSound* self, u32 arg1) {
     exe::GuiSound_Destroy(self);
-    if (arg1 & 1) exe::GuiSoundPool_Free(0xF8C0ECu, self);
+    if (arg1 & 1) exe::GuiSoundPool_Free(game::exe::var::data::data_F8C0EC, self);
     return self;
 }
 
@@ -123,12 +123,12 @@ void SingletonLifetime_Destroy(SingletonLifetime* self) {
 }
 
 x32::Rep rows[] = {
-    {0xACDB70, "auto_sound", "GuiSound_IsKindOf", GAME_STDCALL(GuiSound_IsKindOf)},
-    {0xACDBA0, "auto_sound", "GuiSound_CopyConstruct", GAME_MEMBER(GuiSound_CopyConstruct)},
-    {0xACDC40, "auto_sound", "GuiSound_Destroy", GAME_MEMBER(GuiSound_Destroy)},
-    {0xACDDB0, "auto_sound", "GuiSound_ReadProperties", GAME_MEMBER(GuiSound_ReadProperties)},
-    {0xACDEF0, "auto_sound", "GuiSound_ScalarDeletingDestructor", GAME_MEMBER(GuiSound_ScalarDeletingDestructor)},
-    {0xBD0400, "auto_sound", "SingletonLifetime_Destroy", GAME_MEMBER(SingletonLifetime_Destroy)},
+    {EXE_ROW(fn::sound::GuiSound_IsKindOf), "auto_sound", "GuiSound_IsKindOf", GAME_STDCALL(GuiSound_IsKindOf)},
+    {EXE_ROW(fn::hud::BSP_GuiSound_CopyConstruct), "auto_sound", "GuiSound_CopyConstruct", GAME_MEMBER(GuiSound_CopyConstruct)},
+    {EXE_ROW(fn::hud::BSP_GuiSound_Destroy), "auto_sound", "GuiSound_Destroy", GAME_MEMBER(GuiSound_Destroy)},
+    {EXE_ROW(fn::sound::GuiSound_ReadProperties), "auto_sound", "GuiSound_ReadProperties", GAME_MEMBER(GuiSound_ReadProperties)},
+    {EXE_ROW(fn::sound::GuiSound_ScalarDeletingDestructor), "auto_sound", "GuiSound_ScalarDeletingDestructor", GAME_MEMBER(GuiSound_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::app::BSP_SingletonLifetime_Destroy), "auto_sound", "SingletonLifetime_Destroy", GAME_MEMBER(SingletonLifetime_Destroy)},
 };
 extern "C" const x32::Fn k3a_00ACDBA0 = GAME_MEMBER(GuiSound_CopyConstruct); extern "C" void k3_00ACDBA0(x32::Cpu& c) { k3a_00ACDBA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ACDC40 = GAME_MEMBER(GuiSound_Destroy); extern "C" void k3_00ACDC40(x32::Cpu& c) { k3a_00ACDC40(c); }   // K3 direct target

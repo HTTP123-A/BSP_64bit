@@ -55,9 +55,9 @@ s32 function_839C40(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x839800, "auto_script", "SettingsRecord30_CopyConstruct", GAME_MEMBER(SettingsRecord30_CopyConstruct)},
-    {0x839A50, "auto_script", "function_839A50", GAME_CDECL(function_839A50)},
-    {0x839C40, "auto_script", "function_839C40", GAME_CDECL(function_839C40)},
+    {EXE_ROW(fn::other::BSP_SettingsRecord30_CopyConstruct), "auto_script", "SettingsRecord30_CopyConstruct", GAME_MEMBER(SettingsRecord30_CopyConstruct)},
+    {EXE_ROW(fn::script::function_839A50), "auto_script", "function_839A50", GAME_CDECL(function_839A50)},
+    {EXE_ROW(fn::script::fn_839C40), "auto_script", "function_839C40", GAME_CDECL(function_839C40)},
 };
 extern "C" const x32::Fn k3a_00839800 = GAME_MEMBER(SettingsRecord30_CopyConstruct); extern "C" void k3_00839800(x32::Cpu& c) { k3a_00839800(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00839C40 = GAME_CDECL(function_839C40); extern "C" void k3_00839C40(x32::Cpu& c) { k3a_00839C40(c); }   // K3 direct target

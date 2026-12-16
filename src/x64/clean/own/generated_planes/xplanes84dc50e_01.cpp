@@ -9,7 +9,7 @@ namespace {
 bool PlaneSquadronCommandBlock_MakeRoomForCommand(PlaneSquadronCommandBlock* self, Object_3* object, CommandTarget* commandTarget) {
     if (exe::WeaponDirector_MakeRoomForCommand(self, object, commandTarget)) return true;
     const s32 result = callVirtual<s32>(object, 3);
-    if (result == 1 || result == 2 || (object == pointer<Object_3>(0xE08F68) && exe::CommandTarget_ResolveObject(commandTarget))) {
+    if (result == 1 || result == 2 || (object == pointer<Object_3>(game::exe::var::ai::moveOrder) && exe::CommandTarget_ResolveObject(commandTarget))) {
         const s32 filledSlotCount = exe::WeaponDirector_FilledSlotCount(self);
         if (filledSlotCount > 0) {
             const s32 value = filledSlotCount - 1;
@@ -22,7 +22,7 @@ bool PlaneSquadronCommandBlock_MakeRoomForCommand(PlaneSquadronCommandBlock* sel
                     return true;
                 }
             }
-            if (object2 == pointer<Object_3>(0xE08F68) && exe::CommandTarget_ResolveObject(advance(self, value * 28 + 88))) {
+            if (object2 == pointer<Object_3>(game::exe::var::ai::moveOrder) && exe::CommandTarget_ResolveObject(advance(self, value * 28 + 88))) {
                 exe::WeaponDirector_SendClearCommandSlot(self, value);
                 return true;
             }
@@ -36,8 +36,8 @@ bool PlaneSquadronCommandBlock_FilterSelfTargetCommand(PlaneSquadronCommandBlock
     if (commandTarget->isUnit != 0) {
         auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
         if (resolveObject == self->field_34.get()) {
-            if (object == pointer<Object_3>(0xE08F68)) return true;
-            if (object == pointer<Object_3>(0xE08F88)) {
+            if (object == pointer<Object_3>(game::exe::var::ai::moveOrder)) return true;
+            if (object == pointer<Object_3>(game::exe::var::ai::patrol)) {
                 commandTarget->place = g_F87574;
                 commandTarget->field_C = g_F87578;
                 commandTarget->field_10 = g_F8757C;
@@ -62,7 +62,7 @@ u8 PlaneSquadronCommandBlock_BeginCommand(PlaneSquadronCommandBlock* self, s32 a
     struct { Object_5 part; u8 rest[4]; } local_{};
     Object_5& local = local_.part;
     do {
-        if (object == pointer<Object_3>(0xE08F68)) {
+        if (object == pointer<Object_3>(game::exe::var::ai::moveOrder)) {
             auto* commandTarget = &self->field_58;
             auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
             if (resolveObject) {
@@ -78,7 +78,7 @@ u8 PlaneSquadronCommandBlock_BeginCommand(PlaneSquadronCommandBlock* self, s32 a
                             local.field_0 = callVirtualFloat(entityPose_3D0, 14);
                             const double levelFlightSpeed = exe::PlaneClass_LevelFlightSpeed(planeClass_35C);
                             if (levelFlightSpeed * 0.5 > local.field_0) {
-                                self->field_54.address = addressOf(pointer<Object_3>(0xE08F88));
+                                self->field_54.address = addressOf(pointer<Object_3>(game::exe::var::ai::patrol));
                                 commandTarget->place = g_F87574;
                                 commandTarget->field_C = g_F87578;
                                 commandTarget->field_10 = g_F8757C;
@@ -103,7 +103,7 @@ u8 PlaneSquadronCommandBlock_BeginCommand(PlaneSquadronCommandBlock* self, s32 a
             }
         }
     } while (false);
-    if (g_E188A8->field_1FE4 == 2 || (object != pointer<Object_3>(0xE08FA0) && object != pointer<Object_3>(0xE08F90))) return 1;
+    if (g_E188A8->field_1FE4 == 2 || (object != pointer<Object_3>(game::exe::var::ship::moveCommand) && object != pointer<Object_3>(game::exe::var::ai::returnToMap))) return 1;
     if (self->field_228 != 0) {
         auto* entityPose_3D02 = self->field_224->entityPose_3D0.get();
         if (entityPose_3D02 && entityPose_3D02->field_184 != 0) {
@@ -346,7 +346,7 @@ void Matrix_RotateByAngularVelocity(Matrix* self, Matrix* matrix, s32 arg1, s32 
     Matrix& matrix4 = matrix4_.part;
     struct { Matrix part; u8 rest[4]; } matrix5_{};
     Matrix& matrix5 = matrix5_.part;
-    exe::Matrix_Copy4x4X87(&matrix4, exe::Matrix_BuildLookAt(&matrix5, 0xF87574u, &local4, x4, x2, x3));
+    exe::Matrix_Copy4x4X87(&matrix4, exe::Matrix_BuildLookAt(&matrix5, game::exe::var::nowhere, &local4, x4, x2, x3));
     struct { Matrix part; u8 rest[4]; } matrix2_{};
     Matrix& matrix2 = matrix2_.part;
     exe::Matrix_Copy4x4X87(&matrix2, &matrix4);
@@ -483,18 +483,18 @@ void MissionScoring_AddSlotPlaneScore(MissionScoring* self, s32 arg1, s32 arg2, 
 }
 
 x32::Rep rows[] = {
-    {0x84DC50, "auto_planes", "PlaneSquadronCommandBlock_MakeRoomForCommand", GAME_MEMBER(PlaneSquadronCommandBlock_MakeRoomForCommand)},
-    {0x84DD20, "auto_planes", "PlaneSquadronCommandBlock_FilterSelfTargetCommand", GAME_MEMBER(PlaneSquadronCommandBlock_FilterSelfTargetCommand)},
-    {0x84DDA0, "auto_planes", "PlaneSquadronCommandBlock_BeginCommand", GAME_MEMBER(PlaneSquadronCommandBlock_BeginCommand)},
-    {0x85D770, "auto_planes", "Matrix_OrthonormalizeFromRowZ", GAME_MEMBER(Matrix_OrthonormalizeFromRowZ)},
-    {0x85D920, "auto_planes", "Matrix_OrthonormalizeFromRowYThenX", GAME_MEMBER(Matrix_OrthonormalizeFromRowYThenX)},
-    {0x85DEA0, "auto_planes", "Frame_TransposeAndInverseTranslation", GAME_REGISTERS(Frame_TransposeAndInverseTranslation)},
-    {0x85E4D0, "auto_planes", "Matrix_RotateByAngularVelocity", GAME_REGISTERS(Matrix_RotateByAngularVelocity)},
-    {0x8EABB0, "auto_planes", "PowerUpManager_OnAirSupportFlightSpawned", GAME_REGISTERS(PowerUpManager_OnAirSupportFlightSpawned)},
-    {0x8EAC80, "auto_planes", "PowerUpManager_BindPendingFlights", GAME_MEMBER(PowerUpManager_BindPendingFlights)},
-    {0x90C8E0, "auto_planes", "MissionScoring_GetSlotPlaneScore", GAME_MEMBER(MissionScoring_GetSlotPlaneScore)},
-    {0x90F1D0, "auto_planes", "MissionScoring_SetSlotPlaneScore", GAME_MEMBER(MissionScoring_SetSlotPlaneScore)},
-    {0x90F200, "auto_planes", "MissionScoring_AddSlotPlaneScore", GAME_MEMBER(MissionScoring_AddSlotPlaneScore)},
+    {EXE_ROW(fn::planes::PlaneSquadronCommandBlock_MakeRoomForCommand), "auto_planes", "PlaneSquadronCommandBlock_MakeRoomForCommand", GAME_MEMBER(PlaneSquadronCommandBlock_MakeRoomForCommand)},
+    {EXE_ROW(fn::planes::PlaneSquadronCommandBlock_FilterSelfTargetComman), "auto_planes", "PlaneSquadronCommandBlock_FilterSelfTargetCommand", GAME_MEMBER(PlaneSquadronCommandBlock_FilterSelfTargetCommand)},
+    {EXE_ROW(fn::planes::PlaneSquadronCommandBlock_BeginCommand), "auto_planes", "PlaneSquadronCommandBlock_BeginCommand", GAME_MEMBER(PlaneSquadronCommandBlock_BeginCommand)},
+    {EXE_ROW(fn::other::BSP_Matrix_OrthonormalizeFromRowZ), "auto_planes", "Matrix_OrthonormalizeFromRowZ", GAME_MEMBER(Matrix_OrthonormalizeFromRowZ)},
+    {EXE_ROW(fn::planes::Matrix_OrthonormalizeFromRowYThenX), "auto_planes", "Matrix_OrthonormalizeFromRowYThenX", GAME_MEMBER(Matrix_OrthonormalizeFromRowYThenX)},
+    {EXE_ROW(fn::planes::Frame_TransposeAndInverseTranslation), "auto_planes", "Frame_TransposeAndInverseTranslation", GAME_REGISTERS(Frame_TransposeAndInverseTranslation)},
+    {EXE_ROW(fn::other::BSP_Matrix_RotateByAngularVelocity), "auto_planes", "Matrix_RotateByAngularVelocity", GAME_REGISTERS(Matrix_RotateByAngularVelocity)},
+    {EXE_ROW(fn::planes::PowerUpManager_OnAirSupportFlightSpawned), "auto_planes", "PowerUpManager_OnAirSupportFlightSpawned", GAME_REGISTERS(PowerUpManager_OnAirSupportFlightSpawned)},
+    {EXE_ROW(fn::planes::PowerUpManager_BindPendingFlights), "auto_planes", "PowerUpManager_BindPendingFlights", GAME_MEMBER(PowerUpManager_BindPendingFlights)},
+    {EXE_ROW(fn::missionScoring::getSlotPlaneScore), "auto_planes", "MissionScoring_GetSlotPlaneScore", GAME_MEMBER(MissionScoring_GetSlotPlaneScore)},
+    {EXE_ROW(fn::missionScoring::setSlotPlaneScore), "auto_planes", "MissionScoring_SetSlotPlaneScore", GAME_MEMBER(MissionScoring_SetSlotPlaneScore)},
+    {EXE_ROW(fn::missionScoring::addSlotPlaneScore), "auto_planes", "MissionScoring_AddSlotPlaneScore", GAME_MEMBER(MissionScoring_AddSlotPlaneScore)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -201,7 +201,7 @@ void TorpedoProjectileShot_EnterWater(TorpedoProjectile* self, s32 arg1) {
 // 85E9C0
 WaterMine* WaterMine_Construct(WaterMine* self, s32 arg1) {
     exe::BombProjectile_Construct(self, arg1);
-    self->field_0 = 0xd0d130;
+    self->field_0 = game::exe::var::rdata::rdata_D0D130;
     self->field_10 = kTable_CG;
     self->field_24 = kTable_CG_;
     self->field_170 = kTable_CG__;
@@ -231,7 +231,7 @@ s32 WaterMine_GetModelPointer(WaterMine* self) {
 // 85EAE0
 BombProjectile* function_85EAE0(CG* self, u32 arg1) {
     auto* bombProjectile = as<BombProjectile>(advance(self, -16));
-    bombProjectile->field_0 = 0xd0d130;
+    bombProjectile->field_0 = game::exe::var::rdata::rdata_D0D130;
     bombProjectile->field_10 = kTable_CG;
     bombProjectile->field_24 = kTable_CG_;
     bombProjectile->field_170 = kTable_CG__;
@@ -246,7 +246,7 @@ BombProjectile* function_85EAE0(CG* self, u32 arg1) {
 // 85EAF0
 BombProjectile* CG_scalar_delete_adjustor_85EAF0(CG* self, u32 arg1) {
     auto* bombProjectile = as<BombProjectile>(advance(self, -996));
-    bombProjectile->field_0 = 0xd0d130;
+    bombProjectile->field_0 = game::exe::var::rdata::rdata_D0D130;
     bombProjectile->field_10 = kTable_CG;
     bombProjectile->field_24 = kTable_CG_;
     bombProjectile->field_170 = kTable_CG__;
@@ -261,7 +261,7 @@ BombProjectile* CG_scalar_delete_adjustor_85EAF0(CG* self, u32 arg1) {
 // 85EB00
 BombProjectile* function_85EB00(CG* self, u32 arg1) {
     auto* bombProjectile = as<BombProjectile>(advance(self, -36));
-    bombProjectile->field_0 = 0xd0d130;
+    bombProjectile->field_0 = game::exe::var::rdata::rdata_D0D130;
     bombProjectile->field_10 = kTable_CG;
     bombProjectile->field_24 = kTable_CG_;
     bombProjectile->field_170 = kTable_CG__;
@@ -276,7 +276,7 @@ BombProjectile* function_85EB00(CG* self, u32 arg1) {
 // 85EB10
 BombProjectile* CG_scalar_delete_adjustor_85EB10(CG* self, u32 arg1) {
     auto* bombProjectile = as<BombProjectile>(advance(self, -784));
-    bombProjectile->field_0 = 0xd0d130;
+    bombProjectile->field_0 = game::exe::var::rdata::rdata_D0D130;
     bombProjectile->field_10 = kTable_CG;
     bombProjectile->field_24 = kTable_CG_;
     bombProjectile->field_170 = kTable_CG__;
@@ -292,18 +292,18 @@ BombProjectile* CG_scalar_delete_adjustor_85EB10(CG* self, u32 arg1) {
 void enter_855F00(Cpu& c) { enterPrivate(c, 0, [&] { return TorpedoProjectileShot_IsInWater(incoming<TorpedoProjectile*>(c.ecx), incoming<Vec3*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x834CC0, "auto_ocean", "UnitInstance_UpdateSternWave", GAME_MEMBER(UnitInstance_UpdateSternWave)},
-    {0x84B4B0, "auto_ocean", "Projectile_TraceWaterSurfaceExit", GAME_REGISTERS(Projectile_TraceWaterSurfaceExit)},
-    {0x855F00, "auto_ocean", "TorpedoProjectileShot_IsInWater", enter_855F00},
-    {0x8568E0, "auto_ocean", "TorpedoProjectileShot_EnterWater", GAME_MEMBER(TorpedoProjectileShot_EnterWater)},
-    {0x85E9C0, "auto_ocean", "WaterMine_Construct", GAME_MEMBER(WaterMine_Construct)},
-    {0x85EA20, "auto_ocean", "unit_byte_46c", GAME_MEMBER(unit_byte_46c)},
-    {0x85EA30, "auto_ocean", "WaterMine_GetTypeName", GAME_STDCALL(WaterMine_GetTypeName)},
-    {0x85EA50, "auto_ocean", "WaterMine_GetModelPointer", GAME_MEMBER(WaterMine_GetModelPointer)},
-    {0x85EAE0, "auto_ocean", "function_85EAE0", GAME_MEMBER(function_85EAE0)},
-    {0x85EAF0, "auto_ocean", "CG_scalar_delete_adjustor_85EAF0", GAME_MEMBER(CG_scalar_delete_adjustor_85EAF0)},
-    {0x85EB00, "auto_ocean", "function_85EB00", GAME_MEMBER(function_85EB00)},
-    {0x85EB10, "auto_ocean", "CG_scalar_delete_adjustor_85EB10", GAME_MEMBER(CG_scalar_delete_adjustor_85EB10)},
+    {EXE_ROW(fn::ocean::UnitInstance_UpdateSternWave), "auto_ocean", "UnitInstance_UpdateSternWave", GAME_MEMBER(UnitInstance_UpdateSternWave)},
+    {EXE_ROW(fn::hit::meetSeaFloor), "auto_ocean", "Projectile_TraceWaterSurfaceExit", GAME_REGISTERS(Projectile_TraceWaterSurfaceExit)},
+    {s32(game::exe::fn::weapons::BSP_TorpedoProjectileShot_IsInWater), "auto_ocean", "TorpedoProjectileShot_IsInWater", enter_855F00},
+    {EXE_ROW(fn::ocean::TorpedoProjectileShot_EnterWater), "auto_ocean", "TorpedoProjectileShot_EnterWater", GAME_MEMBER(TorpedoProjectileShot_EnterWater)},
+    {EXE_ROW(fn::ocean::BSP_WaterMine_Construct), "auto_ocean", "WaterMine_Construct", GAME_MEMBER(WaterMine_Construct)},
+    {EXE_ROW(fn::ocean::unit_byte_46c), "auto_ocean", "unit_byte_46c", GAME_MEMBER(unit_byte_46c)},
+    {EXE_ROW(fn::ocean::WaterMine_GetTypeName), "auto_ocean", "WaterMine_GetTypeName", GAME_STDCALL(WaterMine_GetTypeName)},
+    {EXE_ROW(fn::ocean::WaterMine_GetModelPointer), "auto_ocean", "WaterMine_GetModelPointer", GAME_MEMBER(WaterMine_GetModelPointer)},
+    {EXE_ROW(fn::ocean::function_85EAE0), "auto_ocean", "function_85EAE0", GAME_MEMBER(function_85EAE0)},
+    {EXE_ROW(fn::ocean::CG_scalar_delete_adjustor_85EAF0), "auto_ocean", "CG_scalar_delete_adjustor_85EAF0", GAME_MEMBER(CG_scalar_delete_adjustor_85EAF0)},
+    {EXE_ROW(fn::ocean::function_85EB00), "auto_ocean", "function_85EB00", GAME_MEMBER(function_85EB00)},
+    {EXE_ROW(fn::ocean::CG_scalar_delete_adjustor_85EB10), "auto_ocean", "CG_scalar_delete_adjustor_85EB10", GAME_MEMBER(CG_scalar_delete_adjustor_85EB10)},
 };
 extern "C" const x32::Fn k3a_0084B4B0 = GAME_REGISTERS(Projectile_TraceWaterSurfaceExit); extern "C" void k3_0084B4B0(x32::Cpu& c) { k3a_0084B4B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0085E9C0 = GAME_MEMBER(WaterMine_Construct); extern "C" void k3_0085E9C0(x32::Cpu& c) { k3a_0085E9C0(c); }   // K3 direct target

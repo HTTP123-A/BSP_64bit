@@ -13,7 +13,7 @@ void Unwind_ParticlePopulationLockAllocation(Object_1* object) {
 void enter_C85608(Cpu& c) { enterPrivate(c, 0, [&] { return Unwind_ParticlePopulationLockAllocation(incoming<Object_1*>(c.ebp)); }); }
 
 x32::Rep rows[] = {
-    {0xC85608, "lanec_effects", "Unwind_ParticlePopulationLockAllocation", enter_C85608},
+    {s32(game::exe::fn::effects::BSP_Unwind_ParticlePopulationLockAllocation), "lanec_effects", "Unwind_ParticlePopulationLockAllocation", enter_C85608},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -150,18 +150,18 @@ void Renderer_LeaveOptionalGuard(Renderer* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xB2F910, "auto_render", "NativeDeclarationRecord_Destroy", GAME_MEMBER(NativeDeclarationRecord_Destroy)},
-    {0xB2F990, "auto_render", "RenderResourceRecord_DestroyStorage", GAME_MEMBER(RenderResourceRecord_DestroyStorage)},
-    {0xB2FBB0, "auto_render", "NativeDeclarationRecord_CopyConstruct", GAME_MEMBER(NativeDeclarationRecord_CopyConstruct)},
-    {0xB2FC60, "auto_render", "NativeRenderResourceRecord_CopyConstruct", GAME_MEMBER(NativeRenderResourceRecord_CopyConstruct)},
-    {0xB2FE20, "auto_render", "NativeDeclarationRecordArray_Reserve", GAME_MEMBER(NativeDeclarationRecordArray_Reserve)},
-    {0xB2FF00, "auto_render", "NativeRenderResourceRecordArray_Reserve", GAME_MEMBER(NativeRenderResourceRecordArray_Reserve)},
-    {0xB32900, "auto_render", "D3D9Renderer_SecondaryScalarDelete", GAME_MEMBER(D3D9Renderer_SecondaryScalarDelete)},
-    {0xB33A70, "auto_render", "RendererPrimaryBase_Construct", GAME_MEMBER(RendererPrimaryBase_Construct)},
-    {0xB33AA0, "auto_render", "Renderer_SetOptionalSynchronization", GAME_STDCALL(Renderer_SetOptionalSynchronization)},
-    {0xB33AC0, "auto_render", "Renderer_SetObservedSynchronizationMode", GAME_STDCALL(Renderer_SetObservedSynchronizationMode)},
-    {0xB33AD0, "auto_render", "Renderer_EnterOptionalGuard", GAME_MEMBER(Renderer_EnterOptionalGuard)},
-    {0xB33B00, "auto_render", "Renderer_LeaveOptionalGuard", GAME_MEMBER(Renderer_LeaveOptionalGuard)},
+    {EXE_ROW(fn::other::BSP_NativeDeclarationRecord_Destroy), "auto_render", "NativeDeclarationRecord_Destroy", GAME_MEMBER(NativeDeclarationRecord_Destroy)},
+    {EXE_ROW(fn::render::BSP_RenderResourceRecord_DestroyStorage), "auto_render", "RenderResourceRecord_DestroyStorage", GAME_MEMBER(RenderResourceRecord_DestroyStorage)},
+    {EXE_ROW(fn::other::BSP_NativeDeclarationRecord_CopyConstruct), "auto_render", "NativeDeclarationRecord_CopyConstruct", GAME_MEMBER(NativeDeclarationRecord_CopyConstruct)},
+    {EXE_ROW(fn::render::BSP_NativeRenderResourceRecord_CopyConstruct), "auto_render", "NativeRenderResourceRecord_CopyConstruct", GAME_MEMBER(NativeRenderResourceRecord_CopyConstruct)},
+    {EXE_ROW(fn::render::NativeDeclarationRecordArray_Reserve), "auto_render", "NativeDeclarationRecordArray_Reserve", GAME_MEMBER(NativeDeclarationRecordArray_Reserve)},
+    {EXE_ROW(fn::render::NativeRenderResourceRecordArray_Reserve), "auto_render", "NativeRenderResourceRecordArray_Reserve", GAME_MEMBER(NativeRenderResourceRecordArray_Reserve)},
+    {EXE_ROW(fn::render::D3D9Renderer_SecondaryScalarDelete), "auto_render", "D3D9Renderer_SecondaryScalarDelete", GAME_MEMBER(D3D9Renderer_SecondaryScalarDelete)},
+    {EXE_ROW(fn::render::BSP_RendererPrimaryBase_Construct), "auto_render", "RendererPrimaryBase_Construct", GAME_MEMBER(RendererPrimaryBase_Construct)},
+    {EXE_ROW(fn::render::BSP_Renderer_SetOptionalSynchronization), "auto_render", "Renderer_SetOptionalSynchronization", GAME_STDCALL(Renderer_SetOptionalSynchronization)},
+    {EXE_ROW(fn::render::BSP_Renderer_SetObservedSynchronizationMode), "auto_render", "Renderer_SetObservedSynchronizationMode", GAME_STDCALL(Renderer_SetObservedSynchronizationMode)},
+    {EXE_ROW(fn::renderer::enterOptionalGuard), "auto_render", "Renderer_EnterOptionalGuard", GAME_MEMBER(Renderer_EnterOptionalGuard)},
+    {EXE_ROW(fn::renderer::leaveOptionalGuard), "auto_render", "Renderer_LeaveOptionalGuard", GAME_MEMBER(Renderer_LeaveOptionalGuard)},
 };
 extern "C" const x32::Fn k3a_00B2F910 = GAME_MEMBER(NativeDeclarationRecord_Destroy); extern "C" void k3_00B2F910(x32::Cpu& c) { k3a_00B2F910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B2F990 = GAME_MEMBER(RenderResourceRecord_DestroyStorage); extern "C" void k3_00B2F990(x32::Cpu& c) { k3a_00B2F990(c); }   // K3 direct target

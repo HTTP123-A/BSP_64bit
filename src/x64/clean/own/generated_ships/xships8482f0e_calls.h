@@ -7,11 +7,11 @@
 namespace game::xships8482f0e {
 
 namespace exe {
-inline Shipyard* operator_new(Word a1) { return call<Shipyard*>(0xBF55BE, 0, {a1}); }
-inline bool STL_Vector_Buy(Word self, Word a1) { return call<bool>(0x664120, self, {a1}); }
-inline s32 function_847340(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00847340, 0x847340, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_847FE0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00847FE0, 0x847FE0, 0, {a1, a2, a3}); }
-inline Unit* Shipyard_Construct(Word self, Word a1) { return call<Unit*>(0x848080, self, {a1}); }
-inline s32 Unit_SetVehicleClass(Word self, Word a1) { return callVia<s32>(k3_009553D0, 0x9553D0, self, {a1}); }
+inline Shipyard* operator_new(Word a1) { return call<Shipyard*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline bool STL_Vector_Buy(Word self, Word a1) { return callVia<bool>(k3_00664120, game::exe::fn::other::STL_Vector_Buy_00664120, self, {a1}); }
+inline s32 function_847340(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00847340, game::exe::fn::ships::fn_847340, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_847FE0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00847FE0, game::exe::fn::ships::fn_847FE0, 0, {a1, a2, a3}); }
+inline Unit* Shipyard_Construct(Word self, Word a1) { return call<Unit*>(game::exe::fn::ships::BSP_Shipyard_Construct, self, {a1}); }
+inline s32 Unit_SetVehicleClass(Word self, Word a1) { return callVia<s32>(k3_009553D0, game::exe::fn::unit::setVehicleClass, self, {a1}); }
 }
 }

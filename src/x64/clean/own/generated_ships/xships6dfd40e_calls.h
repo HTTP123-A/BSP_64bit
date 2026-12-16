@@ -4,8 +4,8 @@
 #include "xships6dfd40e_types.h"
 
 namespace game::xships6dfd40e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
 namespace exe {
-inline u32 PointEffect_StopChildren(Word self) { return call<u32>(0x867B10, self); }
+inline u32 PointEffect_StopChildren(Word self) { return call<u32>(game::exe::fn::pointEffect::stopAllParts, self); }
 }
 }

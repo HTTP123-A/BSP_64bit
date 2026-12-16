@@ -10,16 +10,16 @@
 namespace vfsa {
 namespace w7 {
 
-constexpr u32 kStricmp = 0xBF7FBF;          // __stricmp cdecl(a, b) -> EAX
-constexpr u32 kLifeMgr = 0x415350;          // BSP_SingletonLifetime_GetManager () -> EAX
-constexpr u32 kLifeRegister = 0xBD0C30;     // BSP_SingletonLifetime_Register thiscall(mgr, obj) ret 4
-constexpr u32 kNodeHasRemaining = 0x715BF0; // BSP_StructuredNode_HasRemaining thiscall(node) -> AL
-constexpr u32 kNodeCreateChild = 0xBEA680;  // BSP_StructuredNode_CreateChild thiscall(node, &handle) ret 4
-constexpr u32 kNodeSkip = 0xBE9C40;         // BSP_StructuredNode_SkipAndDetach thiscall(&handle)
-constexpr u32 kNodeRelease = 0xBE9ED0;      // BSP_StructuredNodeHandle_Release thiscall(&handle)
-constexpr u32 kNodeReadFloat = 0xBE9A60;    // BSP_StructuredNodeHandle_ReadFloat thiscall(&handle, float*) ret 4 -> EAX
-constexpr u32 kNodeReadU32 = 0xBE9A80;      // BSP_StructuredNode_ReadU32ToOutParam thiscall(&handle, u32*) ret 4
-constexpr u32 kNodeReadString = 0x718F50;   // BSP_StructuredNode_ReadCharacterString(ECX &handle, EDX std::string*) -> EAX
+constexpr u32 kStricmp = ::game::exe::fn::other::stricmp;          // __stricmp cdecl(a, b) -> EAX
+constexpr u32 kLifeMgr = ::game::exe::fn::shared::getSingletons;          // BSP_SingletonLifetime_GetManager () -> EAX
+constexpr u32 kLifeRegister = ::game::exe::fn::scene::endSingleton;     // BSP_SingletonLifetime_Register thiscall(mgr, obj) ret 4
+constexpr u32 kNodeHasRemaining = ::game::exe::fn::scene::fileHasMore; // BSP_StructuredNode_HasRemaining thiscall(node) -> AL
+constexpr u32 kNodeCreateChild = ::game::exe::fn::scene::fileOpenPart;  // BSP_StructuredNode_CreateChild thiscall(node, &handle) ret 4
+constexpr u32 kNodeSkip = ::game::exe::fn::scene::fileSkip;         // BSP_StructuredNode_SkipAndDetach thiscall(&handle)
+constexpr u32 kNodeRelease = ::game::exe::fn::scene::fileClosePart;      // BSP_StructuredNodeHandle_Release thiscall(&handle)
+constexpr u32 kNodeReadFloat = ::game::exe::fn::physics::readFloat;    // BSP_StructuredNodeHandle_ReadFloat thiscall(&handle, float*) ret 4 -> EAX
+constexpr u32 kNodeReadU32 = ::game::exe::fn::physics::readNumber;      // BSP_StructuredNode_ReadU32ToOutParam thiscall(&handle, u32*) ret 4
+constexpr u32 kNodeReadString = ::game::exe::fn::other::BSP_StructuredNode_ReadCharacterString;   // BSP_StructuredNode_ReadCharacterString(ECX &handle, EDX std::string*) -> EAX
 
 inline bool al(u32 v) { return (v & 0xFFu) != 0; }
 
@@ -70,19 +70,19 @@ u32 singleton_get(E& e, u32 g, u32 vt4a, u32 vt0, u32 vt4b) {
 // free(begin) if != 0, 3 dwords = 0; RefCounted_DestroyBase(ECX this) (EAX of it).
 template <class E>
 u32 resinstance_destroy_b89db0(E& e, u32 s) {
-    e.w32(s, 0xD63244);
+    e.w32(s, ::game::exe::vtable::ConstructInstanceTable);
     const u32 o = e.r32(s + 8);
     if (o) {
         if (iat_call(e, kIatInterlockedDec, {o + 4}) == 0) call_v(e, vfn(e, o, 0), o, {});
         e.w32(s + 8, 0);
     }
     const u32 n = e.r32(s + 0xC);
-    if (n) call_v(e, 0xB6DFA0, n, {});
+    if (n) call_v(e, ::game::exe::fn::effects::endNode, n, {});
     const u32 t = s + 0x30;
     const u32 head = e.r32(s + 0x34);
     const u32 m = e.local_mark();
     const u32 tmp = e.local(8);
-    call_v(e, 0xB89980, t, {tmp, t, e.r32(head), t, head});
+    call_v(e, ::game::exe::fn::files::STL_ResourceInstanceTypeTree_EraseRange, t, {tmp, t, e.r32(head), t, head});
     e.local_release(m);
     call_v(e, kFree, 0, {e.r32(t + 4)});
     e.w32(t + 4, 0);
@@ -116,7 +116,7 @@ u32 nametree_erase_range_b805d0(E& e, u32 s, u32 out, u32 c1, u32 n1, u32 c2, u3
         const u32 head = e.r32(s + 4);
         if (!(c2 && c2 == s)) invalid_param(e);
         if (n2 == head) {
-            call_v(e, 0xB7FF20, s, {e.r32(e.r32(s + 4) + 4)});
+            call_v(e, ::game::exe::fn::scene::loadedFree, s, {e.r32(e.r32(s + 4) + 4)});
             u32 h = e.r32(s + 4);
             e.w32(h + 4, h);
             h = e.r32(s + 4);
@@ -135,8 +135,8 @@ u32 nametree_erase_range_b805d0(E& e, u32 s, u32 out, u32 c1, u32 n1, u32 c2, u3
     for (;;) {
         if (!(edi && edi == c2)) invalid_param(e);
         if (ebx == n2) break;
-        call_v(e, 0xB7CE80, it, {});
-        call_v(e, 0xB7FA60, s, {tmp, edi, ebx});
+        call_v(e, ::game::exe::fn::files::BSP_ResourceCacheIterator_Increment, it, {});
+        call_v(e, ::game::exe::fn::scene::loadedErase, s, {tmp, edi, ebx});
         ebx = e.r32(it + 4);
         edi = e.r32(it);
     }
@@ -168,7 +168,7 @@ u32 find_last_named_718000(E& e, u32 s, u32 name, u32 id) {
         const u32 ilen = e.r32(it + 0x1C);
         const u32 n = ilen < nlen ? ilen : nlen;
         const u32 id_ = e.r32(it + 0x20) >= 0x10 ? e.r32(it + 0xC) : it + 0xC;
-        const u32 c = call_i(e, 0x4B3FC0, 0, {id_, nd, n});
+        const u32 c = call_i(e, ::game::exe::fn::other::STL_UnsignedByteSequence_Compare_004b3fc0, 0, {id_, nd, n});
         if (c == 0 && ilen >= nlen && ilen == nlen && e.r32(it + 0x24) == id) found = it;
         if (p >= e.r32(v + 8)) invalid_param(e);
         p += 4;
@@ -202,7 +202,7 @@ u32 registry_insert_unique_b1af90(E& e, u32 s, u32 out, u32 key) {
     e.w32(it + 4, where);
     e.w32(it, s);
     auto link = [&](u32 addleft) {
-        const u32 r = call_i(e, 0xB1ADA0, s, {it, addleft, where, key});
+        const u32 r = call_i(e, ::game::exe::fn::files::BSP_ResourceRegistry_LinkNodeAndRebalance, s, {it, addleft, where, key});
         const u32 a = e.r32(r), b = e.r32(r + 4);
         e.w32(out + 4, b);
         e.w8(out + 8, 1);
@@ -212,10 +212,10 @@ u32 registry_insert_unique_b1af90(E& e, u32 s, u32 out, u32 key) {
     };
     if (lt) {
         if (where == e.r32(e.r32(s + 4))) return link(1);
-        call_v(e, 0xB1AB40, it, {});
+        call_v(e, ::game::exe::fn::files::BSP_ResourceRegistry_IteratorDecrement, it, {});
     }
     const u32 node = e.r32(it + 4);
-    if (al(call_i(e, 0x443D00, s, {node + 0xC, key}))) return link(lt ? 1 : 0);
+    if (al(call_i(e, ::game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, s, {node + 0xC, key}))) return link(lt ? 1 : 0);
     e.w32(out + 4, node);
     e.w8(out + 8, 0);
     e.w32(out, e.r32(it));
@@ -237,7 +237,7 @@ void resman_dispatch_items_b7e970(E& e, u32 s, u32 node) {
     do {
         call_v(e, kNodeCreateChild, node, {h});
         const u32 key = e.r32(h) + 0x10;
-        const u32 lb = call_i(e, 0xB7DF40, map, {key});
+        const u32 lb = call_i(e, ::game::exe::fn::files::BSP_ResourceParserMap_LowerBound, map, {key});
         if (map == 0) invalid_param(e);
         bool found = false;
         if (lb != e.r32(map + 4)) {
@@ -254,7 +254,7 @@ void resman_dispatch_items_b7e970(E& e, u32 s, u32 node) {
         u32 item;
         if (nd == head) {
             const u32 p = call_i(e, kNew, 0, {8});
-            item = p ? call_i(e, 0xB86930, p, {}) : 0;
+            item = p ? call_i(e, ::game::exe::fn::files::BSP_UnknownResourceItem_Construct, p, {}) : 0;
             call_v(e, kNodeSkip, h, {});
         } else {
             if (!cont) invalid_param(e);
@@ -278,18 +278,18 @@ template <class E>
 void resman_dispatch_root_b7f430(E& e, u32 s, u32 node) {
     u32 r = e.r32(kRenderer);
     call_v(e, vfn(e, r, 0x50), r, {});
-    call_v(e, 0xBE9A40, node, {});
+    call_v(e, ::game::exe::fn::other::BSP_StructuredNode_ReadControlWord, node, {});
     const u32 m = e.local_mark();
     const u32 h = e.local(4), box = e.local(0x18);
     if (al(call_i(e, kNodeHasRemaining, node, {}))) {
         do {
             call_v(e, kNodeCreateChild, node, {h});
-            if (tag_is(e, h, 0xD63108)) {
-                call_v(e, 0xB7E970, s, {h});
-            } else if (tag_is(e, h, 0xD6311C)) {
-                call_v(e, 0xB7F100, s, {h});
-            } else if (tag_is(e, h, 0xD630E4)) {
-                e.call(0xB93310, h, nullptr, 0, RET_VOID, box);
+            if (tag_is(e, h, ::game::exe::var::text::Resource)) {
+                call_v(e, ::game::exe::fn::files::BSP_ResourceManager_DispatchItems, s, {h});
+            } else if (tag_is(e, h, ::game::exe::var::text::Hierarchy)) {
+                call_v(e, ::game::exe::fn::models::BSP_StructuredResource_ParseHierarchy, s, {h});
+            } else if (tag_is(e, h, ::game::exe::var::text::BoundingBox)) {
+                e.call(::game::exe::fn::scene::fileReadBox, h, nullptr, 0, RET_VOID, box);
                 const u32 d = e.r32(s + 0x24);
                 for (u32 i = 0; i < 0x18; i += 4) e.w32(d + 0x28 + i, e.r32(box + i));
             } else {
@@ -315,19 +315,19 @@ void gameres_read_points_71b3e0(E& e, u32 s, u32 node) {
     const u32 h = e.local(4), v = e.local(12);
     do {
         call_v(e, kNodeCreateChild, node, {h});
-        if (tag_is(e, h, 0xCFD930)) {
+        if (tag_is(e, h, ::game::exe::var::text::Identifier)) {
             const u32 r = e.call(kNodeReadString, h, nullptr, 0, RET_EAX, s + 8).eax;
             call_v(e, kNodeReadU32, r, {s + 0x24});
-        } else if (tag_is(e, h, 0xCFD924)) {
+        } else if (tag_is(e, h, ::game::exe::var::text::Category)) {
             e.call(kNodeReadString, h, nullptr, 0, RET_EAX, s + 0x28);
-        } else if (tag_is(e, h, 0xCFD91C)) {
+        } else if (tag_is(e, h, ::game::exe::var::text::Points)) {
             for (;;) {
                 const u32 x = e.r32(h);
                 if (!x || !e.r32(x + 0x20)) break;
                 const u32 r1 = call_i(e, kNodeReadFloat, h, {v});
                 const u32 r2 = call_i(e, kNodeReadFloat, r1, {v + 4});
                 call_i(e, kNodeReadFloat, r2, {v + 8});
-                call_v(e, 0x4215D0, s + 0x44, {v});
+                call_v(e, ::game::exe::fn::effect::appendMuzzle, s + 0x44, {v});
             }
         } else {
             call_v(e, kNodeSkip, h, {});
@@ -350,29 +350,29 @@ void zonedesc_read_item_719080(E& e, u32 s, u32 node) {
     const u32 h = e.local(4);
     do {
         call_v(e, kNodeCreateChild, node, {h});
-        if (tag_is(e, h, 0xCE8ED0)) {
+        if (tag_is(e, h, ::game::exe::var::text::Name)) {
             const u32 str = s + 0x18;
             e.call(kNodeReadString, h, nullptr, 0, RET_EAX, str);
             const u32 txt = e.r32(str + 0x18) >= 0x10 ? e.r32(str + 4) : str + 4;
             u32 i = 0;
-            if (e.r32(0xE08138) == 0) {
+            if (e.r32(::game::exe::var::data::meshCategoryWords) == 0) {
                 i = 0xFFFFFFFFu;
             } else {
                 for (;;) {
-                    if (e.call(0x438E10, txt, nullptr, 0, RET_EAX, e.r32(0xE08138 + 4 * i)).eax == 0) break;
+                    if (e.call(::game::exe::fn::cString::compareInsensitive, txt, nullptr, 0, RET_EAX, e.r32(::game::exe::var::data::meshCategoryWords + 4 * i)).eax == 0) break;
                     ++i;
-                    if (e.r32(0xE08138 + 4 * i) == 0) {
+                    if (e.r32(::game::exe::var::data::meshCategoryWords + 4 * i) == 0) {
                         i = 0xFFFFFFFFu;
                         break;
                     }
                 }
             }
             e.w32(s + 0x34, i);
-        } else if (tag_is(e, h, 0xCE55B4)) {
+        } else if (tag_is(e, h, ::game::exe::var::text::Index)) {
             call_v(e, kNodeReadU32, h, {s + 0x38});
-        } else if (tag_is(e, h, 0xCFD8F4)) {
+        } else if (tag_is(e, h, ::game::exe::var::text::Armor)) {
             call_v(e, kNodeReadU32, h, {s + 0x3C});
-        } else if (tag_is(e, h, 0xCFD8EC)) {
+        } else if (tag_is(e, h, ::game::exe::var::text::Sphere)) {
             const u32 r1 = call_i(e, kNodeReadFloat, h, {s + 8});
             const u32 r2 = call_i(e, kNodeReadFloat, r1, {s + 0xC});
             call_i(e, kNodeReadFloat, r2, {s + 0x10});
@@ -392,15 +392,15 @@ void zonedesc_read_item_719080(E& e, u32 s, u32 node) {
 // &pair) (ret 4). Token getters are called before the vt call, in this order.
 template <class E>
 void gameres_publish_item_71b710(E& e, u32 s, u32 item, u32 aux) {
-    call_v(e, 0xB89E90, s, {item, aux});
+    call_v(e, ::game::exe::fn::files::BSP_ResourceInstance_PublishTypedPair, s, {item, aux});
     if (!item) return;
     const u32 m = e.local_mark();
     const u32 pr = e.local(8);
     struct Slot {
         u32 tok_fn, tok_glob, list, ins;
     };
-    static const Slot slots[] = {{0x721C90, 0, 0x3C, 0x71AF30}, {0x6F9A80, 0, 0x4C, 0x71AFC0}, {0, 0xE19B74, 0x5C, 0x71B050},
-                                 {0, 0xE19B64, 0x6C, 0x71B0E0}, {0, 0xE19B54, 0x7C, 0x71B170}};
+    static constexpr Slot slots[] = {{::game::exe::fn::files::BSP_GameResource_Type44Token, 0, 0x3C, 0x71AF30}, {::game::exe::fn::files::BSP_GameResource_Type54Token, 0, 0x4C, 0x71AFC0}, {0, ::game::exe::var::data::data_E19B74, 0x5C, 0x71B050},
+                                 {0, ::game::exe::var::data::data_E19B64, 0x6C, 0x71B0E0}, {0, ::game::exe::var::data::data_E19B54, 0x7C, 0x71B170}};
     for (const Slot& t : slots) {
         const u32 tok = t.tok_fn ? call_i(e, t.tok_fn, 0, {}) : e.r32(t.tok_glob);
         if (al(call_i(e, vfn(e, item, 0xC), item, {tok}))) {
@@ -432,16 +432,16 @@ void type54_insert_copies_71a760(E& e, u32 s, u32 where, u32 count, u32 pval) {
         return;
     }
     auto size0 = [&]() { return first ? (u32)((i32)(e.r32(s + 8) - first) >> 2) : 0u; };
-    if (0x3FFFFFFFu - size0() < count) call_v(e, 0x719EC0, first, {});
+    if (0x3FFFFFFFu - size0() < count) call_v(e, ::game::exe::fn::scene::function_719EC0, first, {});
     if (cap < size0() + count) {
         const u32 half = cap >> 1;
         if (0x3FFFFFFFu - half < cap) cap = 0;
         else cap += half;
         if (cap < size0() + count) cap = size0() + count;
-        const u32 nb = e.call(0x714180, cap, nullptr, 0, RET_EAX, 0).eax;
-        u32 r = call_i(e, 0x718380, s, {e.r32(s + 4), where, nb});
-        r = call_i(e, 0x7188F0, s, {r, count, val});
-        call_i(e, 0x718380, s, {where, e.r32(s + 8), r});
+        const u32 nb = e.call(::game::exe::fn::files::BSP_GameResource_Type54Pointers_Allocate, cap, nullptr, 0, RET_EAX, 0).eax;
+        u32 r = call_i(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_CopyRange, s, {e.r32(s + 4), where, nb});
+        r = call_i(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_FillCopies, s, {r, count, val});
+        call_i(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_CopyRange, s, {where, e.r32(s + 8), r});
         const u32 f2 = e.r32(s + 4);
         const u32 sz2 = f2 ? (u32)((i32)(e.r32(s + 8) - f2) >> 2) : 0u;
         const u32 n2 = count + sz2;
@@ -454,18 +454,18 @@ void type54_insert_copies_71a760(E& e, u32 s, u32 where, u32 count, u32 pval) {
         const u32 k = (u32)((i32)(last - where) >> 2);
         const u32 c4 = count * 4;
         if (k < count) {
-            call_i(e, 0x718380, s, {where, last, where + c4});
+            call_i(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_CopyRange, s, {where, last, where + c4});
             const u32 l2 = e.r32(s + 8);
             const u32 k2 = (u32)((i32)(l2 - where) >> 2);
-            call_i(e, 0x7188F0, s, {l2, count - k2, val});
+            call_i(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_FillCopies, s, {l2, count - k2, val});
             e.w32(s + 8, e.r32(s + 8) + c4);
-            call_v(e, 0x716AA0, 0, {where, e.r32(s + 8) - c4, val});
+            call_v(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_FillRange, 0, {where, e.r32(s + 8) - c4, val});
         } else {
             const u32 b = last - c4;
-            const u32 r = call_i(e, 0x718380, s, {b, last, last});
+            const u32 r = call_i(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_CopyRange, s, {b, last, last});
             e.w32(s + 8, r);
-            call_v(e, 0x716AC0, 0, {where, b, last});
-            call_v(e, 0x716AA0, 0, {where, where + c4, val});
+            call_v(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_CopyBackward, 0, {where, b, last});
+            call_v(e, ::game::exe::fn::files::BSP_GameResource_Type54Pointers_FillRange, 0, {where, where + c4, val});
         }
     }
     e.local_release(m);
@@ -486,10 +486,10 @@ u32 registry_erase_b19f90(E& e, u32 s, u32 out, u32 cont, u32 node) {
         e.w32(str + 0x18, 0xF);
         e.w32(str + 0x14, 0);
         e.w8(str + 4, 0);
-        call_v(e, 0x408720, str, {0xCE44E0, 0x1B});
-        call_v(e, 0x411700, ex, {str});
-        e.w32(ex, 0xD6926C);
-        call_v(e, kCxxThrow, 0, {ex, 0xD863A8});   // _CxxThrowException: does not return in the game
+        call_v(e, ::game::exe::fn::other::BSP_CharacterString_AssignCounted, str, {::game::exe::var::text::invalid_map_set_T_iterator, 0x1B});
+        call_v(e, ::game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, ex, {str});
+        e.w32(ex, ::game::exe::var::rdata::logicErrorVtable);
+        call_v(e, kCxxThrow, 0, {ex, ::game::exe::var::rdata::logicErrorThrowInfo});   // _CxxThrowException: does not return in the game
         e.local_release(m);
         return 0;
     }
@@ -499,7 +499,7 @@ u32 registry_erase_b19f90(E& e, u32 s, u32 out, u32 cont, u32 node) {
     const u32 z = node;   // erased node (EBP)
     auto nil = [&](u32 n) { return e.r8(n + 0x19) != 0; };
     auto red = [&](u32 n) { return e.r8(n + 0x18); };
-    call_v(e, 0xB19890, it, {});
+    call_v(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_IncrementIterator, it, {});
     const u32 zl = e.r32(z);
     u32 x, xp;   // EDI (fix node), ESI (its parent)
     bool simple = true;
@@ -521,9 +521,9 @@ u32 registry_erase_b19f90(E& e, u32 s, u32 out, u32 cont, u32 node) {
         else if (e.r32(xp) == z) e.w32(xp, x);
         else e.w32(xp + 8, x);
         h = e.r32(s + 4);
-        if (e.r32(h) == z) e.w32(h, nil(x) ? xp : call_i(e, 0xB196F0, x, {}));
+        if (e.r32(h) == z) e.w32(h, nil(x) ? xp : call_i(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_Minimum, x, {}));
         h = e.r32(s + 4);
-        if (e.r32(h + 8) == z) e.w32(h + 8, nil(x) ? xp : call_i(e, 0xB196D0, x, {}));
+        if (e.r32(h + 8) == z) e.w32(h + 8, nil(x) ? xp : call_i(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_Maximum, x, {}));
     } else {
         e.w32(zl + 4, y);
         e.w32(y, e.r32(z));
@@ -560,7 +560,7 @@ u32 registry_erase_b19f90(E& e, u32 s, u32 out, u32 cont, u32 node) {
                     if (red(w) == 0) {
                         e.w8(w + 0x18, 1);
                         e.w8(xp + 0x18, 0);
-                        call_v(e, 0xB19830, s, {xp});
+                        call_v(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_RotateLeft, s, {xp});
                         w = e.r32(xp + 8);
                     }
                     if (nil(w)) {
@@ -572,20 +572,20 @@ u32 registry_erase_b19f90(E& e, u32 s, u32 out, u32 cont, u32 node) {
                         if (red(e.r32(w + 8)) == 1) {
                             e.w8(e.r32(w) + 0x18, 1);
                             e.w8(w + 0x18, 0);
-                            call_v(e, 0xB19640, s, {w});
+                            call_v(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_RotateRight, s, {w});
                             w = e.r32(xp + 8);
                         }
                         e.w8(w + 0x18, red(xp));
                         e.w8(xp + 0x18, 1);
                         e.w8(e.r32(w + 8) + 0x18, 1);
-                        call_v(e, 0xB19830, s, {xp});
+                        call_v(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_RotateLeft, s, {xp});
                         break;
                     }
                 } else {
                     if (red(w) == 0) {
                         e.w8(w + 0x18, 1);
                         e.w8(xp + 0x18, 0);
-                        call_v(e, 0xB19640, s, {xp});
+                        call_v(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_RotateRight, s, {xp});
                         w = e.r32(xp);
                     }
                     if (nil(w)) {
@@ -597,13 +597,13 @@ u32 registry_erase_b19f90(E& e, u32 s, u32 out, u32 cont, u32 node) {
                         if (red(e.r32(w)) == 1) {
                             e.w8(e.r32(w + 8) + 0x18, 1);
                             e.w8(w + 0x18, 0);
-                            call_v(e, 0xB19830, s, {w});
+                            call_v(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_RotateLeft, s, {w});
                             w = e.r32(xp);
                         }
                         e.w8(w + 0x18, red(xp));
                         e.w8(xp + 0x18, 1);
                         e.w8(e.r32(w) + 0x18, 1);
-                        call_v(e, 0xB19640, s, {xp});
+                        call_v(e, ::game::exe::fn::files::BSP_ResourceRegistryTree_RotateRight, s, {xp});
                         break;
                     }
                 }
@@ -643,7 +643,7 @@ u32 resman_load_and_cache_b80720(E& e, u32 s, u32 name, u32 factory) {
     const u32 m = e.local_mark();
     const u32 it = e.local(8);
     e.w32(s + 0x20, factory);
-    call_v(e, 0xB7E7B0, s + 0x14, {it, name});
+    call_v(e, ::game::exe::fn::scene::loadedFind, s + 0x14, {it, name});
     const u32 head = e.r32(s + 0x14 + 4);
     const u32 cont = e.r32(it);
     if (!(cont && cont == s + 0x14)) invalid_param(e);
@@ -659,30 +659,30 @@ u32 resman_load_and_cache_b80720(E& e, u32 s, u32 name, u32 factory) {
     }
     const u32 A = e.local(8), h = e.local(4), reader = e.local(0x70), C = e.local(8), P = e.local(0xC),
               D = e.local(0xC), out = e.local(0x10);
-    u32 clk = e.r32(0x109CEFC);
+    u32 clk = e.r32(::game::exe::var::data::data_109CEFC);
     const u32 t0 = call_i(e, vfn(e, clk, 4), clk, {});
     const u32 f = e.r32(s + 0x20);
     e.w32(s + 0x24, call_i(e, vfn(e, f, 4), f, {name}));
     e.w32(A, 0);
     e.w32(A + 4, 0);
     str_copy(e, A, name);
-    call_v(e, 0xBDF4C0, e.r32(0x109CEEC), {A});
-    const u32 vfs = e.r32(0x109CEEC);
+    call_v(e, ::game::exe::fn::effects::resolveName, e.r32(::game::exe::var::mission::fileSystem), {A});
+    const u32 vfs = e.r32(::game::exe::var::mission::fileSystem);
     const u32 stream = call_i(e, vfn(e, vfs, 4), vfs, {A, 2});
-    call_v(e, 0xBEA150, reader, {});
-    call_v(e, 0xBF0430, reader, {stream});
+    call_v(e, ::game::exe::fn::other::BSP_StructuredReader_Construct, reader, {});
+    call_v(e, ::game::exe::fn::files::BSP_StreamReader_AssignStream, reader, {stream});
     const u32 B = reader + 0x68;
     call_v(e, kStrResize, B, {e.r32(A), 1});
     if (e.r32(A) != 0) crt_memcpy(e, e.r32(B + 4), e.r32(A + 4), e.r32(B));
     if (iat_call(e, kIatInterlockedDec, {stream + 4}) == 0) call_v(e, vfn(e, stream, 0), stream, {});
-    call_v(e, 0xBEA700, reader, {h});
-    call_v(e, 0xB7F430, s, {h});
+    call_v(e, ::game::exe::fn::other::BSP_StructuredReader_CreateRoot, reader, {h});
+    call_v(e, ::game::exe::fn::files::BSP_ResourceManager_DispatchRoot, s, {h});
     const u32 res = e.r32(s + 0x24);
     e.w32(C, 0);
     e.w32(C + 4, 0);
     str_copy(e, C, name);
     const u32 cargs[2] = {e.r32(C), e.r32(C + 4)};
-    const u32 pr = e.call(0xB7F290, P, cargs, 2, RET_EAX, res).eax;
+    const u32 pr = e.call(::game::exe::fn::scene::ResourceCachePair_ConstructFromOwnedName, P, cargs, 2, RET_EAX, res).eax;
     e.w32(D, 0);
     e.w32(D + 4, 0);
     u32 dptr = 0;
@@ -692,7 +692,7 @@ u32 resman_load_and_cache_b80720(E& e, u32 s, u32 name, u32 factory) {
         if (e.r32(pr) != 0) crt_memcpy(e, dptr, e.r32(pr + 4), e.r32(D));
     }
     e.w32(D + 8, e.r32(pr + 8));
-    call_v(e, 0xB803B0, s + 0x14, {out, D});
+    call_v(e, ::game::exe::fn::files::BSP_ResourceNameTree_InsertUnique, s + 0x14, {out, D});
     if (dptr) {
         const u32 n = e.r32(D);
         const u32 pool = call_i(e, kPoolGet, 0, {});
@@ -700,12 +700,12 @@ u32 resman_load_and_cache_b80720(E& e, u32 s, u32 name, u32 factory) {
     }
     str_free(e, P);
     e.w32(s + 0x20, 0);
-    clk = e.r32(0x109CEFC);
+    clk = e.r32(::game::exe::var::data::data_109CEFC);
     const u32 t1 = call_i(e, vfn(e, clk, 4), clk, {});
     e.w32(e.r32(s + 0x24) + 0x40, t0 - t1);
     const u32 ret = e.r32(s + 0x24);
     call_v(e, kNodeRelease, h, {});
-    call_v(e, 0xBE9F10, reader, {});
+    call_v(e, ::game::exe::fn::other::BSP_StructuredReader_Destroy, reader, {});
     str_free(e, A);
     e.local_release(m);
     return ret;
@@ -730,8 +730,8 @@ void cache_preload_8fafc0(E& e, u32 s) {
     if (vb != 0 && (u32)((i32)(e.r32(s + 0xC) - vb) >> 2) != 0) return;
     const u32 m = e.local_mark();
     const u32 S = e.local(8), FB = e.local(0x20), T = e.local(8), out = e.local(4);
-    call_v(e, kStrAssign, S, {0xD17D18});
-    call_v(e, 0xBE0A30, FB, {S, 1});
+    call_v(e, kStrAssign, S, {::game::exe::var::text::IngamePrecache});
+    call_v(e, ::game::exe::fn::other::BSP_FileBlock_Construct, FB, {S, 1});
     str_free(e, S);
     auto release = [&](u32 p) {
         if (iat_call(e, kIatInterlockedDec, {p + 4}) == 0) call_v(e, vfn(e, p, 0), p, {});
@@ -750,12 +750,12 @@ void cache_preload_8fafc0(E& e, u32 s) {
     };
     auto report = [&](u32 i) {
         const float f = st<R>((R)(i32)i / (R)153.0);
-        call_v(e, 0x57C1A0, 1, {bitsf(f)});
+        call_v(e, ::game::exe::fn::other::BSP_LoadingProgress_ReportPhase, 1, {bitsf(f)});
     };
     const u32 A = s + 4, B = s + 0x14, C = s + 0x24;
-    call_v(e, 0x8FA640, A, {0x54, 0});
+    call_v(e, ::game::exe::fn::scene::function_8FA640, A, {0x54, 0});
     for (u32 i = 0; i < 0x54; ++i) {
-        copy_cstr(e.r32(0xE0C988 + 4 * i));
+        copy_cstr(e.r32(::game::exe::var::data::data_E0C988 + 4 * i));
         const u32 rd = e.r32(kRenderer);
         check(A, i);
         const u32 slot = e.r32(A + 4) + 4 * i;
@@ -769,10 +769,10 @@ void cache_preload_8fafc0(E& e, u32 s) {
         str_free(e, T);
         report(i);
     }
-    call_v(e, 0x8FAD80, B, {9, 0});
+    call_v(e, ::game::exe::fn::scene::function_8FAD80, B, {9, 0});
     for (u32 i = 0; i < 9; ++i) {
-        copy_cstr(e.r32(0xE0CAD8 + 4 * i));
-        const u32 ref = call_i(e, 0xA83FD0, e.r32(0xF8BBE8), {out, T});
+        copy_cstr(e.r32(::game::exe::var::data::data_E0CAD8 + 4 * i));
+        const u32 ref = call_i(e, ::game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, e.r32(::game::exe::var::data::soundSamples), {out, T});
         check(B, i);
         const u32 slot = e.r32(B + 4) + 4 * i;
         const u32 nv = e.r32(ref);
@@ -790,12 +790,12 @@ void cache_preload_8fafc0(E& e, u32 s) {
         str_free(e, T);
         report(i + 0x54);
     }
-    call_v(e, 0x8FAE80, C, {0x3C, 0});
+    call_v(e, ::game::exe::fn::scene::function_8FAE80, C, {0x3C, 0});
     for (u32 i = 0; i < 0x3C; ++i) {
-        copy_cstr(e.r32(0xE0CB00 + 4 * i));
+        copy_cstr(e.r32(::game::exe::var::data::data_E0CB00 + 4 * i));
         check(C, i);
         const u32 slot = e.r32(C + 4) + 4 * i;
-        const u32 r = call_i(e, 0x7188A0, T, {});
+        const u32 r = call_i(e, ::game::exe::fn::effect::load, T, {});
         const u32 old = e.r32(slot);
         if (old) {
             release(old);
@@ -805,7 +805,7 @@ void cache_preload_8fafc0(E& e, u32 s) {
         str_free(e, T);
         report(i + 0x5D);
     }
-    call_v(e, 0xBDCB30, FB, {});
+    call_v(e, ::game::exe::fn::other::BSP_FileBlock_Destroy, FB, {});
     e.local_release(m);
 }
 
@@ -829,11 +829,11 @@ u32 build_node_instance_graph_b891a0(E& e, u32 s, u32 a0) {
     const u32 F = e.local(0xC), N = e.local(8), U = e.local(8), V = e.local(8), W = e.local(8), Y = e.local(8),
               Z = e.local(8);
     const u32 inst = call_i(e, vfn(e, s, 0x10), s, {});
-    call_v(e, 0xB88B60, inst + 0x10, {e.r32(s + 0x20), 0});
+    call_v(e, ::game::exe::fn::files::STL_ResourceNodeVector_Resize_00b88b60, inst + 0x10, {e.r32(s + 0x20), 0});
     const u32 F1 = F, F2 = F + 4, F3 = F + 8;
-    e.w32(F3, 0xD63210);
-    e.w32(F1, 0xD63218);
-    e.w32(F2, 0xD63220);
+    e.w32(F3, ::game::exe::var::rdata::rdata_D63210);
+    e.w32(F1, ::game::exe::var::rdata::rdata_D63218);
+    e.w32(F2, ::game::exe::var::rdata::rdata_D63220);
     u32 root = 0;
     auto check = [&](u32 vec, u32 i) {
         const u32 b = e.r32(vec + 4);
@@ -855,14 +855,14 @@ u32 build_node_instance_graph_b891a0(E& e, u32 s, u32 a0) {
             e.w32(U, 0);
             e.w32(U + 4, 0);
             call_v(e, kStrResize, U, {1, 1});
-            if (e.r32(U + 4)) crt_memcpy(e, e.r32(U + 4), 0xCFD358, e.r32(U) + 1);
-            const u32 v = call_i(e, 0x4260B0, V, {i});
+            if (e.r32(U + 4)) crt_memcpy(e, e.r32(U + 4), ::game::exe::var::rdata::rdata_CFD358, e.r32(U) + 1);
+            const u32 v = call_i(e, ::game::exe::fn::other::BSP_NativeString_FromInt, V, {i});
             e.w32(W, 0);
             e.w32(W + 4, 0);
             call_v(e, kStrResize, W, {6, 1});
-            if (e.r32(W + 4)) crt_memcpy(e, e.r32(W + 4), 0xD6323C, e.r32(W) + 1);
-            const u32 y = call_i(e, 0x4261A0, W, {Y, v});
-            name = call_i(e, 0x4261A0, y, {Z, U});
+            if (e.r32(W + 4)) crt_memcpy(e, e.r32(W + 4), ::game::exe::var::text::node, e.r32(W) + 1);
+            const u32 y = call_i(e, ::game::exe::fn::other::BSP_NativeString_Concat, W, {Y, v});
+            name = call_i(e, ::game::exe::fn::other::BSP_NativeString_Concat, y, {Z, U});
         }
         e.w32(N, 0);
         e.w32(N + 4, 0);
@@ -892,22 +892,22 @@ u32 build_node_instance_graph_b891a0(E& e, u32 s, u32 a0) {
             } else {
                 parent = root;
             }
-            call_v(e, 0xB6E680, node, {parent});
+            call_v(e, ::game::exe::fn::node::putBelow, node, {parent});
         }
         const u32 isa = e.r32(node) + 0xC;   // vtable slot address read before the type getter, slot after
-        const u32 t1 = call_i(e, 0xB74310, 0, {});
+        const u32 t1 = call_i(e, ::game::exe::fn::render::modelType, 0, {});
         if (al(call_i(e, e.r32(isa), node, {t1}))) {
-            call_v(e, 0xB74390, node, {nd + 0x5C});
+            call_v(e, ::game::exe::fn::render::modelBounds, node, {nd + 0x5C});
             for (u32 k = 0; k < 0x18; k += 4) e.w32(node + 0x18 + k, x87copy(e.r32(nd + 0x6C + k)));
         } else {
             const u32 isa2 = e.r32(node) + 0xC;
-            const u32 t2 = call_i(e, 0xB8E600, 0, {});
+            const u32 t2 = call_i(e, ::game::exe::fn::scene::typeGroup, 0, {});
             if (al(call_i(e, e.r32(isa2), node, {t2}))) {
                 if (e.r8(nd + 0x58) & 2) {
-                    call_v(e, 0xB8F0F0, node, {});
+                    call_v(e, ::game::exe::fn::other::BSP_Group_EnableAutomaticWorldSphere, node, {});
                 } else {
-                    call_v(e, 0xB8E6F0, node, {nd + 0x6C});
-                    call_v(e, 0xB8E6C0, node, {nd + 0x5C});
+                    call_v(e, ::game::exe::fn::other::BSP_Group_SetExplicitLocalBox, node, {nd + 0x6C});
+                    call_v(e, ::game::exe::fn::other::BSP_Group_SetExplicitLocalSphere, node, {nd + 0x5C});
                 }
             }
         }
@@ -924,8 +924,8 @@ u32 build_node_instance_graph_b891a0(E& e, u32 s, u32 a0) {
             call_v(e, vfn(e, o, 0x18), o, {inst, nd, node, a0});
         }
     }
-    call_v(e, 0xB79BC0, inst, {});
-    call_v(e, 0xB87E80, inst, {});
+    call_v(e, ::game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge, inst, {});
+    call_v(e, ::game::exe::fn::models::BSP_ResourceInstance_BindMeshBonesAndBounds, inst, {});
     e.local_release(m);
     return inst;
 }
@@ -956,10 +956,10 @@ void resman_dump_csv_b811c0(E& e, u32 s, u32 plen, u32 pptr) {
     e.w32(T + 4, 0);
     e.w32(T + 8, 0);
     auto cell = [&](u32 r, u32 c) {
-        const u32 row = call_i(e, 0xBF0C60, T, {r});
-        return call_i(e, 0xBF0AC0, row, {c});
+        const u32 row = call_i(e, ::game::exe::fn::scene::NativeStringVectorArray_GrowToIndex, T, {r});
+        return call_i(e, ::game::exe::fn::scene::NativeStringVector_GrowToIndex, row, {c});
     };
-    static const u32 hdr[4][2] = {{0xCE8ED0, 4}, {0xCFF278, 4}, {0xD6315C, 10}, {0xD63148, 0x11}};
+    static constexpr u32 hdr[4][2] = {{::game::exe::var::text::Name, 4}, {::game::exe::var::text::Size, 4}, {::game::exe::var::text::RefCounter, 10}, {::game::exe::var::text::Size_RefCounter, 0x11}};
     for (u32 c = 0; c < 4; ++c) {
         const u32 x = cell(0, c);
         call_v(e, kStrResize, x, {hdr[c][1], 0});
@@ -986,12 +986,12 @@ void resman_dump_csv_b811c0(E& e, u32 s, u32 plen, u32 pptr) {
             if (nd == e.r32(cont + 4)) invalid_param(e);
             const u32 size = e.r32(e.r32(nd + 0x14) + 0x40);
             u32 name = e.r32(e.r32(nd + 0x14) + 8 + 4);
-            if (!name) name = 0x10901C8;
+            if (!name) name = ::game::exe::var::data::data_10901C8;
             u32 cnt = e.r32(Ev + 4);
             if (cnt == e.r32(Ev + 8)) {
                 u32 n = cnt * 2;
                 if ((i32)n <= 1) n = 1;
-                call_v(e, 0xB7D6A0, Ev, {n});
+                call_v(e, ::game::exe::fn::files::BSP_ResourceDumpEntries_Reserve, Ev, {n});
                 cnt = e.r32(Ev + 4);
             }
             const u32 slot = e.r32(Ev) + cnt * 12;
@@ -1002,17 +1002,17 @@ void resman_dump_csv_b811c0(E& e, u32 s, u32 plen, u32 pptr) {
             }
             ++cnt;
             e.w32(Ev + 4, cnt);
-            call_v(e, 0xB7CE80, it, {});
+            call_v(e, ::game::exe::fn::files::BSP_ResourceCacheIterator_Increment, it, {});
             node = e.r32(it + 4);
             cont = e.r32(it);
             count = e.r32(Ev + 4);
         }
-        call_v(e, 0xBFC350, 0, {e.r32(Ev), count, 0xC, 0xB7C920});
+        call_v(e, ::game::exe::fn::other::qsort, 0, {e.r32(Ev), count, 0xC, ::game::exe::fn::files::BSP_ResourceDumpEntry_CompareSizeDescending});
         if ((i32)count > 0) {
             u32 rec = e.r32(Ev) + 4;
             u32 r = 1;
             for (u32 k = count; k != 0; --k, ++r, rec += 0xC) {
-                call_v(e, 0xBF7A6A, 0, {buf, 0xD6313C, e.r32(rec), e.r32(rec - 4)});
+                call_v(e, ::game::exe::fn::other::sprintf, 0, {buf, ::game::exe::var::text::n8d_Name_s, e.r32(rec), e.r32(rec - 4)});
                 const u32 nm = e.r32(rec - 4);
                 const u32 c0 = cell(r, 0);
                 u32 n = 0;
@@ -1025,7 +1025,7 @@ void resman_dump_csv_b811c0(E& e, u32 s, u32 plen, u32 pptr) {
                         e.w32(c0, 0);
                     } else {
                         const u32 pool = call_i(e, kPoolGet, 0, {});
-                        const u32 nb = call_i(e, 0xBD1120, pool, {n + 1, 1});
+                        const u32 nb = call_i(e, ::game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, pool, {n + 1, 1});
                         str_free(e, c0);
                         e.w32(c0 + 4, nb);
                         e.w32(c0, n);
@@ -1034,7 +1034,7 @@ void resman_dump_csv_b811c0(E& e, u32 s, u32 plen, u32 pptr) {
                 }
                 if (e.r32(c0 + 4)) crt_memcpy(e, e.r32(c0 + 4), nm, e.r32(c0));
                 auto put = [&](u32 V, u32 c, u32 val) {
-                    const u32 src = call_i(e, 0x4260B0, V, {val});
+                    const u32 src = call_i(e, ::game::exe::fn::other::BSP_NativeString_FromInt, V, {val});
                     const u32 dst = cell(r, c);
                     if (dst != src) {
                         call_v(e, kStrResize, dst, {e.r32(src), 1});
@@ -1049,7 +1049,7 @@ void resman_dump_csv_b811c0(E& e, u32 s, u32 plen, u32 pptr) {
             count = e.r32(Ev + 4);
         }
         if ((i32)e.r32(Ev + 8) < 0) {
-            call_v(e, 0xB7D6A0, Ev, {0});
+            call_v(e, ::game::exe::fn::files::BSP_ResourceDumpEntries_Reserve, Ev, {0});
             count = e.r32(Ev + 4);
         }
         if ((i32)count < 0) {
@@ -1068,17 +1068,17 @@ void resman_dump_csv_b811c0(E& e, u32 s, u32 plen, u32 pptr) {
     e.w32(H + 4, 0);
     call_v(e, kStrResize, H, {4, 1});
     const u32 hp = e.r32(H + 4), hl = e.r32(H);
-    if (hp) crt_memcpy(e, hp, 0xD04344, hl + 1);
-    const u32 pr = e.call(0x43C130, P, &pre, 1, RET_EAX, 0xD6312C).eax;
-    const u32 q = call_i(e, 0x4261A0, pr, {Q, H});
-    call_v(e, 0xBF0A30, T, {q});
+    if (hp) crt_memcpy(e, hp, ::game::exe::var::text::csv, hl + 1);
+    const u32 pr = e.call(::game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, P, &pre, 1, RET_EAX, ::game::exe::var::text::ResourceDump).eax;
+    const u32 q = call_i(e, ::game::exe::fn::other::BSP_NativeString_Concat, pr, {Q, H});
+    call_v(e, ::game::exe::fn::scene::CsvTable_SaveStub, T, {q});
     str_free(e, Q);
     str_free(e, P);
     if (hp) {
         const u32 pool = call_i(e, kPoolGet, 0, {});
         call_v(e, kPoolReturn, pool, {hp, hl + 1, 1});
     }
-    call_v(e, 0xB80E10, T, {0});
+    call_v(e, ::game::exe::fn::stringTableRows::resize, T, {0});
     call_v(e, kFreeB, 0, {e.r32(T)});
     str_free(e, pre);
     e.local_release(m);

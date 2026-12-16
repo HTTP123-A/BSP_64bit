@@ -236,7 +236,7 @@ void GuiWidget_VisitChildPaths(GuiButton* self, String* prefix) {
         auto* child_4 = object->field_4.get();
         if (child_0 == child_4) return;
         auto* child_8 = child_0->field_8.get();
-        string.construct(pointer<char>(0xCE3A70u));
+        string.construct(pointer<char>(game::exe::var::strings::dot));
         const s32 characters = string.characters.address;
         auto* concat = exe::NativeString_Concat(prefix, &string3, &string);
         callVirtual(child_8, 27, {exe::NativeString_Concat(concat, &string2, callVirtual<String*>(child_8, 10))});
@@ -326,33 +326,33 @@ void GuiWidget_ReadPropertiesAndChildren(GuiWidget* self, Object_28* object) {
     callVirtual(object, 3, {0, kText_Scale, 6, &self->scale, 6, &string});
     callVirtual(object, 3, {0, kText_Rotate, 2, &self->field_48, 2, 0});
     if (!(g_F8BCF0 & 1)) {
-        global<u32>(0xF8BCF0) |= 1;
+        global<u32>(game::exe::var::data::data_F8BCF0) |= 1;
         g_F8BCE0 = 1.0f;
         g_F8BCE4 = 1.0f;
         g_F8BCE8 = 1.0f;
         g_F8BCEC = 1.0f;
     }
-    callVirtual(object, 3, {0, kText_Color, 8, &self->colour, 8, 0xF8BCE0u});
+    callVirtual(object, 3, {0, kText_Color, 8, &self->colour, 8, game::exe::var::data::data_F8BCE0});
     if (!(g_F8BCDC & 1)) {
-        global<u32>(0xF8BCDC) |= 1;
+        global<u32>(game::exe::var::data::data_F8BCDC) |= 1;
         g_F8BCCC = 0.0f;
         g_F8BCD0 = 0.0f;
         g_F8BCD4 = 0.0f;
         g_F8BCD8 = 1.0f;
     }
-    callVirtual(object, 3, {0, kText_LowColor, 8, &self->field_A4, 8, 0xF8BCCCu});
+    callVirtual(object, 3, {0, kText_LowColor, 8, &self->field_A4, 8, game::exe::var::data::data_F8BCCC});
     if (!(g_F8BCF0 & 1)) {
-        global<u32>(0xF8BCF0) |= 1;
+        global<u32>(game::exe::var::data::data_F8BCF0) |= 1;
         g_F8BCE0 = 1.0f;
         g_F8BCE4 = 1.0f;
         g_F8BCE8 = 1.0f;
         g_F8BCEC = 1.0f;
     }
-    callVirtual(object, 3, {0, kText_HighColor, 8, &self->field_B4, 8, 0xF8BCE0u});
+    callVirtual(object, 3, {0, kText_HighColor, 8, &self->field_B4, 8, game::exe::var::data::data_F8BCE0});
     callVirtual(object, 3, {0, kText_BlendFactor, 2, &self->field_C4, 2, 0});
     string.length = 0;
     string.characters.address = 0;
-    callVirtual(object, 3, {0, kText_WideScreenAlign, 0, &string, 0, 0xce3a0c});
+    callVirtual(object, 3, {0, kText_WideScreenAlign, 0, &string, 0, s32(game::exe::var::strings::empty)});
     const s32 characters = string.characters.address;
     if (characters != 0 && exe::stricmp(characters, kText_Left) == 0) {
         self->wideScreenAnchor = 1;
@@ -503,33 +503,33 @@ void GuiWidget_DescribeProperties(GuiWidget* self, Object_34* sink) {
     taggedValue.value = bitsOf(x_48);
     if (!exe::TaggedValue_Equals(&taggedValue, &local4)) callVirtual(sink, 3, {0, kText_Rotate, taggedValue.tag, taggedValue.value});
     if (!(g_F8BCF0 & 1)) {
-        global<u32>(0xF8BCF0) |= 1;
+        global<u32>(game::exe::var::data::data_F8BCF0) |= 1;
         g_F8BCE0 = 1.0f;
         g_F8BCE4 = 1.0f;
         g_F8BCE8 = 1.0f;
         g_F8BCEC = 1.0f;
     }
     local4.field_0 = 8;
-    local4.field_4 = 0xf8bce0;
+    local4.field_4 = game::exe::var::data::data_F8BCE0;
     taggedValue.tag = 8;
     taggedValue.value = addressOf(&self->colour);
     if (!exe::TaggedValue_Equals(&taggedValue, &local4)) callVirtual(sink, 3, {0, kText_Color, taggedValue.tag, taggedValue.value});
     if (!(g_F8BCDC & 1)) {
-        global<u32>(0xF8BCDC) |= 1;
+        global<u32>(game::exe::var::data::data_F8BCDC) |= 1;
         g_F8BCCC = 0.0f;
         g_F8BCD0 = 0.0f;
         g_F8BCD4 = 0.0f;
         g_F8BCD8 = 1.0f;
     }
     local4.field_0 = 8;
-    local4.field_4 = 0xf8bccc;
+    local4.field_4 = game::exe::var::data::data_F8BCCC;
     taggedValue.tag = 8;
     taggedValue.value = addressOf(&self->field_A4);
     if (!exe::TaggedValue_Equals(&taggedValue, &local4)) {
         callVirtual(sink, 3, {0, kText_LowColor, taggedValue.tag, taggedValue.value});
     }
     if (!(g_F8BCF0 & 1)) {
-        global<u32>(0xF8BCF0) |= 1;
+        global<u32>(game::exe::var::data::data_F8BCF0) |= 1;
         g_F8BCE0 = 1.0f;
         g_F8BCE4 = 1.0f;
         g_F8BCE8 = 1.0f;
@@ -537,7 +537,7 @@ void GuiWidget_DescribeProperties(GuiWidget* self, Object_34* sink) {
     }
     local4.field_0 = 8;
     taggedValue.tag = 8;
-    local4.field_4 = 0xf8bce0;
+    local4.field_4 = game::exe::var::data::data_F8BCE0;
     taggedValue.value = addressOf(&self->field_B4);
     if (!exe::TaggedValue_Equals(&taggedValue, &local4)) {
         callVirtual(sink, 3, {0, kText_HighColor, taggedValue.tag, taggedValue.value});
@@ -621,7 +621,7 @@ void GuiWidget_DescribeProperties(GuiWidget* self, Object_34* sink) {
         auto* object2 = (*pointer<Ref<Object_38>>(i)).get();
         auto* result = callVirtual<Object_39*>(object2, 10);
         s32 value_4 = result->field_4;
-        if (value_4 == 0) value_4 = 0xf8bcf4;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_F8BCF4;
         callVirtual(sink, 1, {0, value_4});
         callVirtual(object2, 7, {sink});
         callVirtual(sink, 2);
@@ -634,7 +634,7 @@ void GuiWidget_DescribeProperties(GuiWidget* self, Object_34* sink) {
 // AAD560
 s32 GuiMovie_ReadProperties(GuiMovie* self, Object_28* object) {
     exe::GuiWidget_ReadPropertiesAndChildren(self, object);
-    callVirtual(object, 3, {0, kText_MovieName, 0, &self->button, 0, 0xce3a0c});
+    callVirtual(object, 3, {0, kText_MovieName, 0, &self->button, 0, s32(game::exe::var::strings::empty)});
     if (self->size == 1.0f && self->field_24 == 1.0f) {
         self->firstPair = 1;
         return 1;
@@ -644,18 +644,18 @@ s32 GuiMovie_ReadProperties(GuiMovie* self, Object_28* object) {
 }
 
 x32::Rep rows[] = {
-    {0xAA5B40, "auto_menu", "GuiListbox_CopyConstruct", GAME_MEMBER(GuiListbox_CopyConstruct)},
-    {0xAA5D70, "auto_menu", "GuiManager_Construct", GAME_MEMBER(GuiManager_Construct)},
-    {0xAA6340, "auto_menu", "GuiManager_Destroy_Provisional", GAME_MEMBER(GuiManager_Destroy_Provisional)},
-    {0xAA6720, "auto_menu", "GuiWidget_SetSceneNode", GAME_MEMBER(GuiWidget_SetSceneNode)},
-    {0xAA6A40, "auto_menu", "GuiWidget_ContainsPointer", GAME_MEMBER(GuiWidget_ContainsPointer)},
-    {0xAA6BC0, "auto_menu", "GuiWidget_SetListenerFields", GAME_MEMBER(GuiWidget_SetListenerFields)},
-    {0xAA9390, "auto_menu", "UIContext_Construct", GAME_MEMBER(UIContext_Construct)},
-    {0xAAA0F0, "auto_menu", "GuiWidget_VisitChildPaths", GAME_MEMBER(GuiWidget_VisitChildPaths)},
-    {0xAAA2B0, "auto_menu", "GuiWidget_FindChildByNameSuffix", GAME_MEMBER(GuiWidget_FindChildByNameSuffix)},
-    {0xAAA710, "auto_menu", "GuiWidget_ReadPropertiesAndChildren", GAME_MEMBER(GuiWidget_ReadPropertiesAndChildren)},
-    {0xAAAED0, "auto_menu", "GuiWidget_DescribeProperties", GAME_MEMBER(GuiWidget_DescribeProperties)},
-    {0xAAD560, "auto_menu", "GuiMovie_ReadProperties", GAME_MEMBER(GuiMovie_ReadProperties)},
+    {EXE_ROW(fn::menu::GuiListbox_CopyConstruct), "auto_menu", "GuiListbox_CopyConstruct", GAME_MEMBER(GuiListbox_CopyConstruct)},
+    {EXE_ROW(fn::menu::GuiManager_Construct), "auto_menu", "GuiManager_Construct", GAME_MEMBER(GuiManager_Construct)},
+    {EXE_ROW(fn::menu::GuiManager_Destroy_Provisional), "auto_menu", "GuiManager_Destroy_Provisional", GAME_MEMBER(GuiManager_Destroy_Provisional)},
+    {EXE_ROW(fn::menu::setNode), "auto_menu", "GuiWidget_SetSceneNode", GAME_MEMBER(GuiWidget_SetSceneNode)},
+    {EXE_ROW(fn::menu::pointerIsOver), "auto_menu", "GuiWidget_ContainsPointer", GAME_MEMBER(GuiWidget_ContainsPointer)},
+    {EXE_ROW(fn::menu::setListener), "auto_menu", "GuiWidget_SetListenerFields", GAME_MEMBER(GuiWidget_SetListenerFields)},
+    {EXE_ROW(fn::menu::constructWidget), "auto_menu", "UIContext_Construct", GAME_MEMBER(UIContext_Construct)},
+    {EXE_ROW(fn::hud::BSP_GuiWidget_VisitChildPaths), "auto_menu", "GuiWidget_VisitChildPaths", GAME_MEMBER(GuiWidget_VisitChildPaths)},
+    {EXE_ROW(fn::hud::BSP_GuiWidget_FindChildByNameSuffix), "auto_menu", "GuiWidget_FindChildByNameSuffix", GAME_MEMBER(GuiWidget_FindChildByNameSuffix)},
+    {EXE_ROW(fn::menu::readWidget), "auto_menu", "GuiWidget_ReadPropertiesAndChildren", GAME_MEMBER(GuiWidget_ReadPropertiesAndChildren)},
+    {EXE_ROW(fn::menu::writeWidget), "auto_menu", "GuiWidget_DescribeProperties", GAME_MEMBER(GuiWidget_DescribeProperties)},
+    {EXE_ROW(fn::menu::GuiMovie_ReadProperties), "auto_menu", "GuiMovie_ReadProperties", GAME_MEMBER(GuiMovie_ReadProperties)},
 };
 extern "C" const x32::Fn k3a_00AA9390 = GAME_MEMBER(UIContext_Construct); extern "C" void k3_00AA9390(x32::Cpu& c) { k3a_00AA9390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AAA0F0 = GAME_MEMBER(GuiWidget_VisitChildPaths); extern "C" void k3_00AAA0F0(x32::Cpu& c) { k3a_00AAA0F0(c); }   // K3 direct target

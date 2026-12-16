@@ -47,12 +47,12 @@ void MshdLodPhase_Destruct(MshdLodPhase* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB542B0, "lanec_shared", "NativeTaggedB5_NoOp_B542B0", GAME_STDCALL(NativeTaggedB5_NoOp_B542B0)},
-    {0xB544E0, "lanec_shared", "NativeTaggedB5_NoOp_B544E0", GAME_STDCALL(NativeTaggedB5_NoOp_B544E0)},
-    {0xB546E0, "lanec_shared", "NativeTaggedB5_NoOp_B546E0", GAME_STDCALL(NativeTaggedB5_NoOp_B546E0)},
-    {0xB548B0, "lanec_shared", "NativeTaggedB5_NoOp_B548B0", GAME_STDCALL(NativeTaggedB5_NoOp_B548B0)},
-    {0xB54CC0, "lanec_shared", "BloomOwner_NoOpSlot0C", GAME_STDCALL(BloomOwner_NoOpSlot0C)},
-    {0xB56A30, "lanec_shared", "MshdLodPhase_Destruct", GAME_MEMBER(MshdLodPhase_Destruct)},
+    {EXE_ROW(fn::shared::NativeTaggedB5_NoOp_B542B0), "lanec_shared", "NativeTaggedB5_NoOp_B542B0", GAME_STDCALL(NativeTaggedB5_NoOp_B542B0)},
+    {EXE_ROW(fn::shared::NativeTaggedB5_NoOp_B544E0), "lanec_shared", "NativeTaggedB5_NoOp_B544E0", GAME_STDCALL(NativeTaggedB5_NoOp_B544E0)},
+    {EXE_ROW(fn::shared::NativeTaggedB5_NoOp_B546E0), "lanec_shared", "NativeTaggedB5_NoOp_B546E0", GAME_STDCALL(NativeTaggedB5_NoOp_B546E0)},
+    {EXE_ROW(fn::shared::NativeTaggedB5_NoOp_B548B0), "lanec_shared", "NativeTaggedB5_NoOp_B548B0", GAME_STDCALL(NativeTaggedB5_NoOp_B548B0)},
+    {EXE_ROW(fn::shared::BloomOwner_NoOpSlot0C), "lanec_shared", "BloomOwner_NoOpSlot0C", GAME_STDCALL(BloomOwner_NoOpSlot0C)},
+    {EXE_ROW(fn::shared::MshdLodPhase_Destruct), "lanec_shared", "MshdLodPhase_Destruct", GAME_MEMBER(MshdLodPhase_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

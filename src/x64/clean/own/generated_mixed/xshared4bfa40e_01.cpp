@@ -117,18 +117,18 @@ Object_14* function_4C8B30(Object_14* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4BFA40, "auto_mixed", "FrameJobOwner_Construct", GAME_MEMBER(FrameJobOwner_Construct)},
-    {0x4BFAB0, "auto_mixed", "FrameJobPool_IsDispatching", GAME_MEMBER(FrameJobPool_IsDispatching)},
-    {0x4BFAC0, "auto_mixed", "FrameJobOwner_SecondaryScalarAdjustor", GAME_MEMBER(FrameJobOwner_SecondaryScalarAdjustor)},
-    {0x4BFAD0, "auto_mixed", "FrameJobOwner_Destroy", GAME_MEMBER(FrameJobOwner_Destroy)},
-    {0x4C2D40, "auto_mixed", "ObserverSlot_Construct", GAME_MEMBER(ObserverSlot_Construct)},
-    {0x4C4890, "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x4C5EF0, "auto_mixed", "ProfilerScope_End", GAME_MEMBER(ProfilerScope_End)},
-    {0x4C6260, "auto_mixed", "function_4C6260", GAME_MEMBER(function_4C6260)},
-    {0x4C6880, "auto_mixed", "function_4C6880", GAME_MEMBER(function_4C6880)},
-    {0x4C7F10, "auto_mixed", "NativeStringSet_Find", GAME_MEMBER(NativeStringSet_Find)},
-    {0x4C7F80, "auto_mixed", "Record14_Clear", GAME_MEMBER(Record14_Clear)},
-    {0x4C8B30, "auto_mixed", "function_4C8B30", GAME_MEMBER(function_4C8B30)},
+    {EXE_ROW(fn::mixed::FrameJobOwner_Construct), "auto_mixed", "FrameJobOwner_Construct", GAME_MEMBER(FrameJobOwner_Construct)},
+    {EXE_ROW(fn::mixed::FrameJobPool_IsDispatching), "auto_mixed", "FrameJobPool_IsDispatching", GAME_MEMBER(FrameJobPool_IsDispatching)},
+    {EXE_ROW(fn::mixed::FrameJobOwner_SecondaryScalarAdjustor), "auto_mixed", "FrameJobOwner_SecondaryScalarAdjustor", GAME_MEMBER(FrameJobOwner_SecondaryScalarAdjustor)},
+    {EXE_ROW(fn::mixed::FrameJobOwner_Destroy), "auto_mixed", "FrameJobOwner_Destroy", GAME_MEMBER(FrameJobOwner_Destroy)},
+    {EXE_ROW(fn::other::BSP_ObserverSlot_Construct_004c2d40), "auto_mixed", "ObserverSlot_Construct", GAME_MEMBER(ObserverSlot_Construct)},
+    {EXE_ROW(fn::other::CG_scalar_deleting_dtor_004c4890), "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::mixed::ProfilerScope_End), "auto_mixed", "ProfilerScope_End", GAME_MEMBER(ProfilerScope_End)},
+    {EXE_ROW(fn::mixed::function_4C6260), "auto_mixed", "function_4C6260", GAME_MEMBER(function_4C6260)},
+    {EXE_ROW(fn::shared::fn_4C6880), "auto_mixed", "function_4C6880", GAME_MEMBER(function_4C6880)},
+    {EXE_ROW(fn::other::BSP_NativeStringSet_Find), "auto_mixed", "NativeStringSet_Find", GAME_MEMBER(NativeStringSet_Find)},
+    {EXE_ROW(fn::other::BSP_Record14_Clear_004c7f80), "auto_mixed", "Record14_Clear", GAME_MEMBER(Record14_Clear)},
+    {EXE_ROW(fn::shared::fn_4C8B30), "auto_mixed", "function_4C8B30", GAME_MEMBER(function_4C8B30)},
 };
 extern "C" const x32::Fn k3a_004C7F10 = GAME_MEMBER(NativeStringSet_Find); extern "C" void k3_004C7F10(x32::Cpu& c) { k3a_004C7F10(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -5,6 +5,6 @@
 namespace game::h958f10 {
 
 namespace exe {
-inline s32 function_955030(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00955030, 0x955030, 0, {a1, a2, a3}); }
+inline s32 function_955030(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00955030, game::exe::fn::effects::fn_955030, 0, {a1, a2, a3}); }
 }
 }

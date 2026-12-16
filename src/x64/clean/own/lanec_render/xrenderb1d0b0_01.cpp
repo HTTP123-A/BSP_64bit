@@ -68,17 +68,17 @@ void function_B215C0(u32) {
 }
 
 x32::Rep rows[] = {
-    {0xB1D0B0, "lanec_render", "RenderBatchSingleton_Destruct", GAME_MEMBER(RenderBatchSingleton_Destruct)},
-    {0xB1D0E0, "lanec_render", "function_B1D0E0", GAME_MEMBER(function_B1D0E0)},
-    {0xB1FE10, "lanec_render", "function_B1FE10", GAME_STDCALL(function_B1FE10)},
-    {0xB1FE30, "lanec_render", "function_B1FE30", GAME_STDCALL(function_B1FE30)},
-    {0xB1FE40, "lanec_render", "D3D9Renderer_BeginStructuredRoot", GAME_STDCALL(D3D9Renderer_BeginStructuredRoot)},
-    {0xB1FE50, "lanec_render", "Renderer_GetSecondaryStreamRegistrationByte", GAME_MEMBER(Renderer_GetSecondaryStreamRegistrationByte)},
-    {0xB1FF10, "lanec_render", "function_B1FF10", GAME_STDCALL(function_B1FF10)},
-    {0xB1FF40, "lanec_render", "function_B1FF40", GAME_STDCALL(function_B1FF40)},
-    {0xB20210, "lanec_render", "D3D9Renderer_CommandHookNoOp", GAME_STDCALL(D3D9Renderer_CommandHookNoOp)},
-    {0xB215B0, "lanec_render", "function_B215B0", GAME_STDCALL(function_B215B0)},
-    {0xB215C0, "lanec_render", "function_B215C0", GAME_STDCALL(function_B215C0)},
+    {EXE_ROW(fn::render::RenderBatchSingleton_Destruct), "lanec_render", "RenderBatchSingleton_Destruct", GAME_MEMBER(RenderBatchSingleton_Destruct)},
+    {EXE_ROW(fn::render::function_B1D0E0), "lanec_render", "function_B1D0E0", GAME_MEMBER(function_B1D0E0)},
+    {EXE_ROW(fn::render::function_B1FE10), "lanec_render", "function_B1FE10", GAME_STDCALL(function_B1FE10)},
+    {EXE_ROW(fn::render::function_B1FE30), "lanec_render", "function_B1FE30", GAME_STDCALL(function_B1FE30)},
+    {EXE_ROW(fn::render::D3D9Renderer_BeginStructuredRoot), "lanec_render", "D3D9Renderer_BeginStructuredRoot", GAME_STDCALL(D3D9Renderer_BeginStructuredRoot)},
+    {EXE_ROW(fn::render::Renderer_GetSecondaryStreamRegistrationByte), "lanec_render", "Renderer_GetSecondaryStreamRegistrationByte", GAME_MEMBER(Renderer_GetSecondaryStreamRegistrationByte)},
+    {EXE_ROW(fn::render::function_B1FF10), "lanec_render", "function_B1FF10", GAME_STDCALL(function_B1FF10)},
+    {EXE_ROW(fn::render::function_B1FF40), "lanec_render", "function_B1FF40", GAME_STDCALL(function_B1FF40)},
+    {EXE_ROW(fn::render::D3D9Renderer_CommandHookNoOp), "lanec_render", "D3D9Renderer_CommandHookNoOp", GAME_STDCALL(D3D9Renderer_CommandHookNoOp)},
+    {EXE_ROW(fn::render::function_B215B0), "lanec_render", "function_B215B0", GAME_STDCALL(function_B215B0)},
+    {EXE_ROW(fn::render::function_B215C0), "lanec_render", "function_B215C0", GAME_STDCALL(function_B215C0)},
 };
 const bool installed = install(rows);
 }  // namespace

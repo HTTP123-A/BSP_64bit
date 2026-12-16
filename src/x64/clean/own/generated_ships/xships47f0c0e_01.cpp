@@ -27,7 +27,7 @@ Record18* Record18_Copy(Record18* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x47F0C0, "auto_ships", "Record18_Copy", GAME_MEMBER(Record18_Copy)},
+    {EXE_ROW(fn::other::BSP_Record18_Copy_0047f0c0), "auto_ships", "Record18_Copy", GAME_MEMBER(Record18_Copy)},
 };
 extern "C" const x32::Fn k3a_0047F0C0 = GAME_MEMBER(Record18_Copy); extern "C" void k3_0047F0C0(x32::Cpu& c) { k3a_0047F0C0(c); }   // K3 direct target
 const bool installed = install(rows);

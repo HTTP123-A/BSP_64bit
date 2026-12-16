@@ -12,7 +12,7 @@ void LocalizedMessage_Format(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x735450, "auto_menu", "LocalizedMessage_Format", LocalizedMessage_Format},
+    {s32(game::exe::fn::other::BSP_LocalizedMessage_Format), "auto_menu", "LocalizedMessage_Format", LocalizedMessage_Format},
 };
 const bool installed = install(rows);
 }  // namespace

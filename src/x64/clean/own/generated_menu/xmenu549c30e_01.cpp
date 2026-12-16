@@ -387,7 +387,7 @@ void function_54ADD0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -400,7 +400,7 @@ void TMPL_DwordVector_InsertN(Object_27* self, u32, s32 arg2, u32 arg3, Object_2
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 2) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
-    if (u32(0x3fffffff - value2) < arg3) exe::function_54ADD0();
+    if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_54ADD0();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -421,7 +421,7 @@ void TMPL_DwordVector_InsertN(Object_27* self, u32, s32 arg2, u32 arg3, Object_2
         return;
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x3fffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(4)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
@@ -442,17 +442,17 @@ void TMPL_DwordVector_InsertN(Object_27* self, u32, s32 arg2, u32 arg3, Object_2
 }
 
 x32::Rep rows[] = {
-    {0x549C30, "auto_menu", "MainMenuCommandBarListener_Entry0C", GAME_MEMBER(MainMenuCommandBarListener_Entry0C)},
-    {0x549DD0, "auto_menu", "MainMenuCommandOwner_OnWidgetHover", GAME_MEMBER(MainMenuCommandOwner_OnWidgetHover)},
-    {0x54A570, "auto_menu", "function_54A570", GAME_CDECL(function_54A570)},
-    {0x54A590, "auto_menu", "function_54A590", GAME_CDECL(function_54A590)},
-    {0x54A8D0, "auto_menu", "MainMenuCommandOwner_Construct", GAME_MEMBER(MainMenuCommandOwner_Construct)},
-    {0x54A990, "auto_menu", "MainMenuCommandOwner_Destruct", GAME_MEMBER(MainMenuCommandOwner_Destruct)},
-    {0x54AB90, "auto_menu", "function_54AB90", GAME_STDCALL(function_54AB90)},
-    {0x54AC10, "auto_menu", "NativeString_ConcatChar", GAME_MEMBER(NativeString_ConcatChar)},
-    {0x54ACA0, "auto_menu", "function_54ACA0", GAME_STDCALL(function_54ACA0)},
-    {0x54ADD0, "auto_menu", "function_54ADD0", GAME_STDCALL(function_54ADD0)},
-    {0x54B080, "auto_menu", "TMPL_DwordVector_InsertN", GAME_MEMBER(TMPL_DwordVector_InsertN)},
+    {EXE_ROW(fn::menu::MainMenuCommandBarListener_Entry0C), "auto_menu", "MainMenuCommandBarListener_Entry0C", GAME_MEMBER(MainMenuCommandBarListener_Entry0C)},
+    {EXE_ROW(fn::menu::MainMenuCommandOwner_OnWidgetHover), "auto_menu", "MainMenuCommandOwner_OnWidgetHover", GAME_MEMBER(MainMenuCommandOwner_OnWidgetHover)},
+    {EXE_ROW(fn::menu::fn_54A570), "auto_menu", "function_54A570", GAME_CDECL(function_54A570)},
+    {EXE_ROW(fn::menu::fn_54A590), "auto_menu", "function_54A590", GAME_CDECL(function_54A590)},
+    {EXE_ROW(fn::hud::BSP_MainMenuCommandOwner_Construct), "auto_menu", "MainMenuCommandOwner_Construct", GAME_MEMBER(MainMenuCommandOwner_Construct)},
+    {EXE_ROW(fn::hud::BSP_MainMenuCommandOwner_Destruct_0054a990), "auto_menu", "MainMenuCommandOwner_Destruct", GAME_MEMBER(MainMenuCommandOwner_Destruct)},
+    {EXE_ROW(fn::menu::fn_54AB90), "auto_menu", "function_54AB90", GAME_STDCALL(function_54AB90)},
+    {EXE_ROW(fn::other::BSP_NativeString_ConcatChar_0054ac10), "auto_menu", "NativeString_ConcatChar", GAME_MEMBER(NativeString_ConcatChar)},
+    {EXE_ROW(fn::menu::fn_54ACA0), "auto_menu", "function_54ACA0", GAME_STDCALL(function_54ACA0)},
+    {EXE_ROW(fn::menu::fn_54ADD0), "auto_menu", "function_54ADD0", GAME_STDCALL(function_54ADD0)},
+    {EXE_ROW(fn::menu::TMPL_DwordVector_InsertN), "auto_menu", "TMPL_DwordVector_InsertN", GAME_MEMBER(TMPL_DwordVector_InsertN)},
 };
 extern "C" const x32::Fn k3a_0054A590 = GAME_CDECL(function_54A590); extern "C" void k3_0054A590(x32::Cpu& c) { k3a_0054A590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054A8D0 = GAME_MEMBER(MainMenuCommandOwner_Construct); extern "C" void k3_0054A8D0(x32::Cpu& c) { k3a_0054A8D0(c); }   // K3 direct target

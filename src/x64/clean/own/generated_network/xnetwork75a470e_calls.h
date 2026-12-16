@@ -4,14 +4,14 @@
 #include "xnetwork75a470e_types.h"
 
 namespace game::xnetwork75a470e {
-constexpr u32 kTable_Gun = 0xCFDE3C;   // table of functions
-constexpr u32 kTable_Gun_ = 0xCFDE50;   // table of functions
-constexpr u32 kTable_SessionMessage = 0xD02D80;   // table of functions
-constexpr u32 kTable_SessionMessage86 = 0xD02D6C;   // table of functions
-constexpr u32 kTable_SessionMessage_ = 0xCFDE8C;   // table of functions
-constexpr u32 kTable_SessionMessage__ = 0xD02D94;   // table of functions
-constexpr u32 kTable_SessionMessage___ = 0xD02DBC;   // table of functions
-constexpr u32 kText_v = 0xD02DA8;   // "@%v"
+constexpr u32 kTable_Gun = game::exe::vtable::GunModeMessage;   // table of functions
+constexpr u32 kTable_Gun_ = game::exe::vtable::TriggerMessage;   // table of functions
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_D02D80;   // table of functions
+constexpr u32 kTable_SessionMessage86 = game::exe::var::rdata::rdata_D02D6C;   // table of functions
+constexpr u32 kTable_SessionMessage_ = game::exe::var::rdata::rdata_CFDE8C;   // table of functions
+constexpr u32 kTable_SessionMessage__ = game::exe::var::rdata::rdata_D02D94;   // table of functions
+constexpr u32 kTable_SessionMessage___ = game::exe::var::rdata::rdata_D02DBC;   // table of functions
+constexpr u32 kText_v = game::exe::vtable::HelmMessage;   // "@%v"
 namespace exe {
 
 }

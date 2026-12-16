@@ -6,7 +6,7 @@
 namespace game::xphysicsc40d50_lc2 {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 DynRadix_RemoveSlot(Word eax_, Word esi_) { return callWith<s32>(0xC40CC0, {{&Cpu::eax, eax_}, {&Cpu::esi, esi_}}, {}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 DynRadix_RemoveSlot(Word eax_, Word esi_) { return callWith<s32>(game::exe::fn::other::BSP_DynRadix_RemoveSlot_00C40CC0, {{&Cpu::eax, eax_}, {&Cpu::esi, esi_}}, {}); }
 }
 }

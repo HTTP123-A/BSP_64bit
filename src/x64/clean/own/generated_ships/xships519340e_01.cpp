@@ -204,12 +204,12 @@ s32 HudShipScreen45_Activate(Unknown* self) {
 }
 
 x32::Rep rows[] = {
-    {0x519340, "auto_ships", "ShipCamera_GetTarget", GAME_MEMBER(ShipCamera_GetTarget)},
-    {0x5468B0, "auto_ships", "HudShipCrosshairScreen_Register", GAME_MEMBER(HudShipCrosshairScreen_Register)},
-    {0x6440C0, "auto_ships", "Hud_UnitClassIconIndex", GAME_MEMBER(Hud_UnitClassIconIndex)},
-    {0x64A2F0, "auto_ships", "HudShipScreen_CloseOrderMenu", GAME_MEMBER(HudShipScreen_CloseOrderMenu)},
-    {0x64A9F0, "auto_ships", "HudShipScreen45_UpdateThrottleIndicator", GAME_MEMBER(HudShipScreen45_UpdateThrottleIndicator)},
-    {0x64B370, "auto_ships", "HudShipScreen45_Activate", GAME_MEMBER(HudShipScreen45_Activate)},
+    {EXE_ROW(fn::ships::ShipCamera_GetTarget), "auto_ships", "ShipCamera_GetTarget", GAME_MEMBER(ShipCamera_GetTarget)},
+    {EXE_ROW(fn::ships::HudShipCrosshairScreen_Register), "auto_ships", "HudShipCrosshairScreen_Register", GAME_MEMBER(HudShipCrosshairScreen_Register)},
+    {EXE_ROW(fn::ships::Hud_UnitClassIconIndex), "auto_ships", "Hud_UnitClassIconIndex", GAME_MEMBER(Hud_UnitClassIconIndex)},
+    {EXE_ROW(fn::ships::BSP_HudShipScreen_CloseOrderMenu), "auto_ships", "HudShipScreen_CloseOrderMenu", GAME_MEMBER(HudShipScreen_CloseOrderMenu)},
+    {EXE_ROW(fn::planes::BSP_HudShipScreen45_UpdateThrottleIndicator), "auto_ships", "HudShipScreen45_UpdateThrottleIndicator", GAME_MEMBER(HudShipScreen45_UpdateThrottleIndicator)},
+    {EXE_ROW(fn::ships::HudShipScreen45_Activate), "auto_ships", "HudShipScreen45_Activate", GAME_MEMBER(HudShipScreen45_Activate)},
 };
 extern "C" const x32::Fn k3a_0064A2F0 = GAME_MEMBER(HudShipScreen_CloseOrderMenu); extern "C" void k3_0064A2F0(x32::Cpu& c) { k3a_0064A2F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0064A9F0 = GAME_MEMBER(HudShipScreen45_UpdateThrottleIndicator); extern "C" void k3_0064A9F0(x32::Cpu& c) { k3a_0064A9F0(c); }   // K3 direct target

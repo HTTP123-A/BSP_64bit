@@ -16,6 +16,15 @@ inline u32& registerOf(Cpu& c, In r) {
     default: return c.edi;
     }
 }
+// calls a function of the engine that takes its object in a register (put back afterwards)
+inline void callEngine(u32 function, In place, const void* object, std::initializer_list<Word> arguments = {}) {
+    Cpu& c = cpu();
+    u32& r = registerOf(c, place);
+    const u32 before = r;
+    r = addressOf(object);
+    call(function, 0, arguments);
+    r = before;
+}
 template <class T> T argumentOf(u32 word) {
     if constexpr (std::is_reference_v<T>) return *reinterpret_cast<std::remove_reference_t<T>*>(static_cast<uintptr_t>(word));
     else if constexpr (std::is_pointer_v<T>) return reinterpret_cast<T>(static_cast<uintptr_t>(word));

@@ -21,7 +21,7 @@ void DamageableClass_LoadModelResource(DamageableClass* self, s32 arg1) {
         if (u8(arg1) != 0) {
             auto* characters = string4->characters.get();
             if (characters) {
-                const s32 strstr = exe::strstr(characters, 0xce3a70);
+                const s32 strstr = exe::strstr(characters, s32(game::exe::var::strings::dot));
                 if (strstr != 0) {
                     const s32 value = strstr - s32(string4->characters.address);
                     if (value > -1) {
@@ -41,7 +41,7 @@ void DamageableClass_LoadModelResource(DamageableClass* self, s32 arg1) {
             }
         }
         auto* characters2 = string4->characters.get();
-        if (!characters2) characters2 = pointer<char>(0xF878E0);
+        if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_F878E0);
         exe::NativeString_Assign(&string3, characters2);
         self->field_50 = exe::Resource_LoadWithGameFactory(&string3);
         string3.destroy();
@@ -273,18 +273,18 @@ void enter_879AA0(Cpu& c) { enterPrivate(c, 1, [&] { return DamageableClass_Acti
 void enter_87F9A0(Cpu& c) { enterPrivate(c, 3, [&] { return Landscape_OnHit(incoming<Landscape*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0x878990, "auto_scene", "UnitTickableEntity_OnKilled", GAME_MEMBER(UnitTickableEntity_OnKilled)},
-    {0x879590, "auto_scene", "DamageableClass_LoadModelResource", GAME_MEMBER(DamageableClass_LoadModelResource)},
-    {0x879A70, "auto_scene", "PointGroup_CopyCategoryString", GAME_MEMBER(PointGroup_CopyCategoryString)},
-    {0x879AA0, "auto_scene", "DamageableClass_ActivateModelResource", enter_879AA0},
-    {0x87A410, "auto_scene", "UnitTickableEntity_Destruct", GAME_MEMBER(UnitTickableEntity_Destruct)},
-    {0x87B670, "auto_scene", "UnitTickableEntity_Construct", GAME_MEMBER(UnitTickableEntity_Construct)},
-    {0x87BF80, "auto_scene", "UnitTickableEntity_SEntityInitSlotA4", GAME_MEMBER(UnitTickableEntity_SEntityInitSlotA4)},
-    {0x87C260, "auto_scene", "DamageableClass_DestroyOwnerVector", GAME_MEMBER(DamageableClass_DestroyOwnerVector)},
-    {0x87F9A0, "auto_scene", "Landscape_OnHit", enter_87F9A0},
-    {0x87FA20, "auto_scene", "Landscape_ForwardLocalHeight", GAME_MEMBER(Landscape_ForwardLocalHeight)},
-    {0x87FA50, "auto_scene", "Landscape_ForwardHeightAt", GAME_MEMBER(Landscape_ForwardHeightAt)},
-    {0x87FA90, "auto_scene", "Landscape_DilateMaskToBlocks", GAME_STDCALL(Landscape_DilateMaskToBlocks)},
+    {EXE_ROW(fn::units::tickableDestroyed), "auto_scene", "UnitTickableEntity_OnKilled", GAME_MEMBER(UnitTickableEntity_OnKilled)},
+    {EXE_ROW(fn::gunClass::loadModel), "auto_scene", "DamageableClass_LoadModelResource", GAME_MEMBER(DamageableClass_LoadModelResource)},
+    {EXE_ROW(fn::other::BSP_PointGroup_CopyCategoryString), "auto_scene", "PointGroup_CopyCategoryString", GAME_MEMBER(PointGroup_CopyCategoryString)},
+    {s32(game::exe::fn::models::BSP_DamageableClass_ActivateModelResource), "auto_scene", "DamageableClass_ActivateModelResource", enter_879AA0},
+    {EXE_ROW(fn::other::BSP_UnitTickableEntity_Destruct), "auto_scene", "UnitTickableEntity_Destruct", GAME_MEMBER(UnitTickableEntity_Destruct)},
+    {EXE_ROW(fn::weaponPart::construct), "auto_scene", "UnitTickableEntity_Construct", GAME_MEMBER(UnitTickableEntity_Construct)},
+    {EXE_ROW(fn::app::BSP_UnitTickableEntity_SEntityInitSlotA4), "auto_scene", "UnitTickableEntity_SEntityInitSlotA4", GAME_MEMBER(UnitTickableEntity_SEntityInitSlotA4)},
+    {EXE_ROW(fn::scene::DamageableClass_DestroyOwnerVector), "auto_scene", "DamageableClass_DestroyOwnerVector", GAME_MEMBER(DamageableClass_DestroyOwnerVector)},
+    {s32(game::exe::fn::ocean::BSP_Landscape_OnHit), "auto_scene", "Landscape_OnHit", enter_87F9A0},
+    {EXE_ROW(fn::ocean::BSP_Landscape_ForwardLocalHeight), "auto_scene", "Landscape_ForwardLocalHeight", GAME_MEMBER(Landscape_ForwardLocalHeight)},
+    {EXE_ROW(fn::entity::groundHeight), "auto_scene", "Landscape_ForwardHeightAt", GAME_MEMBER(Landscape_ForwardHeightAt)},
+    {EXE_ROW(fn::scene::Landscape_DilateMaskToBlocks), "auto_scene", "Landscape_DilateMaskToBlocks", GAME_STDCALL(Landscape_DilateMaskToBlocks)},
 };
 extern "C" const x32::Fn k3a_00878990 = GAME_MEMBER(UnitTickableEntity_OnKilled); extern "C" void k3_00878990(x32::Cpu& c) { k3a_00878990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00879A70 = GAME_MEMBER(PointGroup_CopyCategoryString); extern "C" void k3_00879A70(x32::Cpu& c) { k3a_00879A70(c); }   // K3 direct target

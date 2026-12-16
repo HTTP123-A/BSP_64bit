@@ -10,7 +10,7 @@ s32 LuaBinding_GetRawText(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_GetRawText_failed));
     string.destroy();
     if (!(g_F88830 & 1)) {
-        global<u32>(0xF88830) |= 1;
+        global<u32>(game::exe::var::data::data_F88830) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F8882C = 0;
@@ -38,7 +38,7 @@ s32 LuaBinding_GetRawText(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8CA450, "auto_script", "LuaBinding_GetRawText", GAME_MEMBER(LuaBinding_GetRawText)},
+    {EXE_ROW(fn::script::LuaBinding_GetRawText), "auto_script", "LuaBinding_GetRawText", GAME_MEMBER(LuaBinding_GetRawText)},
 };
 const bool installed = install(rows);
 }  // namespace

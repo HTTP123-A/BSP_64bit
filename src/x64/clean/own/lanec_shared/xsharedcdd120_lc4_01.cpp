@@ -11,8 +11,8 @@ void enter_CDD120(Cpu& c) {
     using namespace plain;
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
-    ecx = 0xE19ACCu;
-    { leaveTo(c, entry, 0x7087F0u); return; }  // FishSchoolPool_Destruct
+    ecx = game::exe::var::fishSchoolPool::pool;
+    { leaveTo(c, entry, game::exe::fn::other::BSP_FishSchoolPool_Destruct); return; }  // FishSchoolPool_Destruct
 }
 
 // CDD170
@@ -21,13 +21,13 @@ void enter_CDD170(Cpu& c) {
     using namespace plain;
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
-    ecx = 0xE19B14u;
-    { leaveTo(c, entry, 0x70AF40u); return; }  // FlagPool_Destruct
+    ecx = game::exe::var::flagPool::pool;
+    { leaveTo(c, entry, game::exe::fn::other::BSP_FlagPool_Destruct); return; }  // FlagPool_Destruct
 }
 
 x32::Rep rows[] = {
-    {0xCDD120, "lanec_shared", "sub_CDD120", enter_CDD120},
-    {0xCDD170, "lanec_shared", "sub_CDD170", enter_CDD170},
+    {s32(game::exe::fn::shared::fn_CDD120), "lanec_shared", "sub_CDD120", enter_CDD120},
+    {s32(game::exe::fn::shared::fn_CDD170), "lanec_shared", "sub_CDD170", enter_CDD170},
 };
 const bool installed = install(rows);
 }  // namespace

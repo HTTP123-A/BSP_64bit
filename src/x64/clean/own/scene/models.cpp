@@ -1,21 +1,20 @@
 // models.cpp - nodes with content: groups, models whose parts or vertices follow bones, quad trees, and how the loader makes them.
 #include "nodes.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 
 namespace game {
 namespace {
 using namespace scene;
 // tables of the classes
-constexpr u32 kTableGroup = 0xD634F8, kTableModel = 0xD62D78, kTableBoneModel = 0xD63590, kTableSkinModel = 0xD635F0, kTableQuadTree = 0xD63650;
 // a pool with the functions that take from it and give back
 struct NodePool {
     u32 pool, take, give;
     void* place() const { return call<void*>(take, pool); }
     void back(void* node) const { call(give, pool, {node}); }
 };
-constexpr NodePool kGroups{0x10902F4, 0xB8F310, 0xB8ED40}, kBoneModels{0x1090390, 0xB90AC0, 0xB90150}, kSkinModels{0x1090358, 0xB90800, 0xB90020}, kQuadTrees{0x10903F0, 0xB90800, 0xB90020};
-constexpr NodePool kModels{0x109008C, 0, 0xB6E490};
-constexpr u32 kEndModel = 0xB750C0, kSetGeometry = 0xB75170, kSetMaterial = 0xB74ED0, kCopyState = 0xB6F150, kEndNodeContent = 0xB6F440, kModelWithContent = 0xB75030, kSetAnimatorPlace = 0xB75D80;
+constexpr NodePool kGroups{::game::exe::var::scene::backValue, ::game::exe::fn::groupPool::allocateRawSlot, ::game::exe::fn::groupPool::returnRawSlot}, kBoneModels{::game::exe::var::scene::backValue2, ::game::exe::fn::mit::poolAllocator40032Allocate, ::game::exe::fn::mit::poolAllocator40032Free}, kSkinModels{::game::exe::var::scene::backValue3, ::game::exe::fn::mit::poolAllocator40432Allocate, ::game::exe::fn::mit::poolAllocator40432Free}, kQuadTrees{::game::exe::var::scene::backValue4, ::game::exe::fn::mit::poolAllocator40432Allocate, ::game::exe::fn::mit::poolAllocator40432Free};
+constexpr NodePool kModels{::game::exe::var::scene::nodePool2, 0, ::game::exe::fn::nativeNodePool::returnRawSlot};
 
 template <class NODE, u32 END, const NodePool& POOL> NODE* deleteNode(NODE* self, u32 how) {
     call(END, self);
@@ -25,8 +24,8 @@ template <class NODE, u32 END, const NodePool& POOL> NODE* deleteNode(NODE* self
 
 // ---- groups
 GroupNode* constructGroup(GroupNode* self, const String* name) {
-    call(kNodeConstruct, self, {name});
-    self->table = kTableGroup;
+    call(::game::exe::fn::node::construct, self, {name});
+    self->table = ::game::exe::var::scene::tableGroup;
     self->members = {};
     self->ratio = 1;
     self->findsOwnSize = 1;
@@ -35,9 +34,9 @@ GroupNode* constructGroup(GroupNode* self, const String* name) {
     return self;
 }
 void endGroup(GroupNode* self) {
-    self->table = kTableGroup;
+    self->table = ::game::exe::var::scene::tableGroup;
     self->members.destroy();
-    call(kEndNodeContent, self);
+    call(::game::exe::fn::render::endNode, self);
 }
 // Only nodes that come in through this function stand in the list. Nodes that get their group from the node above (setGroup) have it written down first and
 // are then taken for members already; the exe is the same, and the game does not rely on the list
@@ -62,17 +61,16 @@ void moveToGroup(GroupNode* self, GroupNode* group) {
 void forgetMembers(GroupNode* self) {
     while (self->members.count > 0) self->members[--self->members.count]->group.address = 0;
 }
-void detachGroup(GroupNode* self) { constexpr u32 kDetachAll = 0xB6D820; call(kDetachAll, self); forgetMembers(self); }
-void letGroupGo(GroupNode* self) { constexpr u32 kLetNodeGo = 0xB6F310; forgetMembers(self); call(kLetNodeGo, self); }
-void findOwnSize(GroupNode* self) { constexpr u32 kAddUp = 0xB8EBE0; self->findsOwnSize = 1; call(kAddUp, self); }
+void detachGroup(GroupNode* self) { call(::game::exe::fn::scene::detachAll, self); forgetMembers(self); }
+void letGroupGo(GroupNode* self) { forgetMembers(self); call(::game::exe::fn::scene::letNodeGo, self); }
+void findOwnSize(GroupNode* self) { self->findsOwnSize = 1; call(::game::exe::fn::scene::sizeOfMembers, self); }
 
 // Groups below this one go to the end of the list of children, because a copy of a group needs the copies of the other children
 void groupsLast(SceneNode* self) {
-    constexpr u32 kGroupType = 0x10903C8;
     SceneNode *groups = nullptr, *last = nullptr;
     for (SceneNode *node = self->firstChild.get(), *next; node; node = next) {
         next = node->next.get();
-        if (!callVirtual<bool>(node, kIsKind, {global<u32>(kGroupType)})) { last = node; continue; }
+        if (!callVirtual<bool>(node, kIsKind, {global<u32>(::game::exe::var::render::ambientNameOfRoom)})) { last = node; continue; }
         if (last) last->next = node->next;
         else self->firstChild = node->next;
         if (next) next->previous = node->previous;
@@ -89,52 +87,51 @@ void groupsLast(SceneNode* self) {
 GroupNode* copyGroup(GroupNode* self, u32 how, SceneNode* parent) {
     groupsLast(self);
     auto* node = constructGroup(static_cast<GroupNode*>(kGroups.place()), &self->name);
-    call(kCopyState, self, {node, how, parent});
+    call(::game::exe::fn::scene::copyState, self, {node, how, parent});
     node->isPicture = self->isPicture;
     node->findsOwnSize = self->findsOwnSize;
     return node;
 }
 ResourceItem* readRatioItem(void*, NodeFile* file) {                      // the group's own part of a model file
-    constexpr u32 kTable = 0xD634B0, kBytes = 12;
+    constexpr u32 kBytes = 12;
     constexpr int kRead = 8;
     auto* item = static_cast<ResourceItem*>(allocate(kBytes));
-    call(kBeginItem, item);
-    item->table = kTable;
+    call(::game::exe::fn::physics::startResource, item);
+    item->table = ::game::exe::vtable::Models;
     callVirtual(item, kRead, {file});
     return item;
 }
 
 // ---- models whose parts follow bones
 template <class MODEL, u32 TABLE> MODEL* constructModel(MODEL* self, const String* name) {
-    call(kModelWithContent, self, {name});
+    call(::game::exe::fn::effects::generatedModel, self, {name});
     self->table = TABLE;
     std::memset(reinterpret_cast<u8*>(self) + sizeof(ModelNode), 0, sizeof(MODEL) - sizeof(ModelNode));
     return self;
 }
-void endBoneModel(BoneModel* self) { self->bones.destroy(); call(kEndModel, self); }
+void endBoneModel(BoneModel* self) { self->bones.destroy(); call(::game::exe::fn::effects::endModel, self); }
 BoneModel* copyBoneModel(BoneModel* self, u32 how, SceneNode* parent) {
     constexpr int kCopyGeometry = 4;
-    constexpr u32 kFindChild = 0xB6E750;
-    auto* model = constructModel<BoneModel, kTableBoneModel>(static_cast<BoneModel*>(kBoneModels.place()), &self->name);
-    call(kCopyState, self, {model, how, parent});
+    auto* model = constructModel<BoneModel, ::game::exe::var::scene::tableBoneModel>(static_cast<BoneModel*>(kBoneModels.place()), &self->name);
+    call(::game::exe::fn::scene::copyState, self, {model, how, parent});
     model->bones.resize(self->bones.count);
     for (s32 i = 0; i < self->bones.count; ++i)                           // the copy follows the nodes of the same name below its own parent. Safe: no bone, no parent
-        if (self->bones[i] && parent) model->bones[i].address = call(kFindChild, parent, {&self->bones[i]->name, 1});
+        if (self->bones[i] && parent) model->bones[i].address = call(::game::exe::fn::scene::findChild, parent, {&self->bones[i]->name, 1});
     if (self->geometry) {
         auto* geometry = callVirtual<ResourceItem*>(self->geometry.get(), kCopyGeometry, {how, 0});
-        call(kSetGeometry, model, {0, geometry, self->geometryNumbers[0], self->geometryNumbers[1]});
+        call(::game::exe::fn::menu::setMesh, model, {0, geometry, self->geometryNumbers[0], self->geometryNumbers[1]});
         letGo(geometry);
     }
-    call(kSetMaterial, model, {self->material});
+    call(::game::exe::fn::scene::setMaterial, model, {self->material});
     model->sphere = self->sphere;
     return model;
 }
 
 // ---- models whose vertices follow bones
 void endSkinModel(SkinModel* self) {
-    self->table = kTableSkinModel;
+    self->table = ::game::exe::var::scene::tableSkinModel;
     self->bindings.destroy();
-    call(kEndModel, self);
+    call(::game::exe::fn::effects::endModel, self);
 }
 void bind(SkinModel* self, s32 number, CountedObject* node, const Vec3* position, const Vec3* angles, float length) {
     if (number < 0 || number >= self->bindings.count) return;             // the exe wrote behind the list
@@ -145,11 +142,10 @@ void bind(SkinModel* self, s32 number, CountedObject* node, const Vec3* position
     b.length = length;
 }
 void findMatrix(SkinBinding& b, const Matrix& above) {
-    constexpr u32 kBackFromPose = 0xB64DB0, kMultiply = 0x413920;
     const Vec3 size{1, 1, 1};
     Matrix back, all;
-    callRegisters(kBackFromPose, &back, &b.position, {&b.angles, &size});
-    call(kMultiply, &above, {&all, &back});
+    callRegisters(::game::exe::fn::scene::backFromPose, &back, &b.position, {&b.angles, &size});
+    call(::game::exe::fn::ship::multiplied, &above, {&all, &back});
     b.toBone = all;
 }
 void findMatricesBelow(SkinModel* self, const SceneNode* node, s32 number) {
@@ -164,12 +160,11 @@ void findMatricesBelow(SkinModel* self, const SceneNode* node, s32 number) {
     });
 }
 void finishBindings(SkinModel* self) {                                    // puts the bones where they were when the skin was made, and finds the matrices
-    constexpr u32 kSetAngles = 0xB76570;
     for (SkinBinding& b : self->bindings) {
         auto* node = reinterpret_cast<SceneNode*>(b.node.get());
         if (!node || !node->animator) continue;                           // the exe ended at a bone without animator
-        call(kSetAnimatorPlace, node->animator, {&b.position});
-        call(kSetAngles, node->animator, {&b.angles});
+        call(::game::exe::fn::scene::setAnimatorPlace, node->animator, {&b.position});
+        call(::game::exe::fn::scene::setAngles, node->animator, {&b.angles});
     }
     for (s32 i = 0; i < self->bindings.count; ++i) {
         const auto* node = reinterpret_cast<const SceneNode*>(self->bindings[i].node.get());
@@ -183,22 +178,22 @@ void reserveBindings(Array<SkinBinding>* self, s32 count) { self->reserve(count)
 void resizeBindings(Array<SkinBinding>* self, s32 count) { self->resize(count); }
 
 // ---- quad trees
-QuadTreeNode* deleteQuadTree(QuadTreeNode* self, u32 how) { self->table = kTableQuadTree; return deleteNode<QuadTreeNode, kEndNodeContent, kQuadTrees>(self, how); }
+QuadTreeNode* deleteQuadTree(QuadTreeNode* self, u32 how) { self->table = ::game::exe::var::scene::tableQuadTree; return deleteNode<QuadTreeNode, ::game::exe::fn::render::endNode, kQuadTrees>(self, how); }
 QuadTreeNode* copyQuadTree(QuadTreeNode* self, u32 how, SceneNode* parent) {
-    auto* node = call<QuadTreeNode*>(kNodeConstruct, kQuadTrees.place(), {&self->name});
-    node->table = kTableQuadTree;
+    auto* node = call<QuadTreeNode*>(::game::exe::fn::node::construct, kQuadTrees.place(), {&self->name});
+    node->table = ::game::exe::var::scene::tableQuadTree;
     node->root = 0;
-    call(kCopyState, self, {node, how, parent});
+    call(::game::exe::fn::scene::copyState, self, {node, how, parent});
     return node;
 }
 void includeBoxes(void*, SceneNode* node, Box* size) {                    // of all visible models from this node on
-    constexpr u32 kBoxInWorld = 0x92E250, kInTree = 1u << 30;
+    constexpr u32 kInTree = 1u << 30;
     constexpr int kBox = 19;
     constexpr float kDeepest = -100;
-    if (callVirtual<bool>(node, kIsKind, {call(kModelType, 0)}) && node->visibility != 0) {
-        if (!(node->state & kPlaceKnown)) call(kFindWorldPlace, node);
+    if (callVirtual<bool>(node, kIsKind, {call(::game::exe::fn::render::modelType, 0)}) && node->visibility != 0) {
+        if (!(node->state & kPlaceKnown)) call(::game::exe::fn::node::refreshWorld, node);
         Box own, world;
-        call(kBoxInWorld, callVirtual(node, kBox, {&own}), {&world, &node->worldPlace});
+        call(::game::exe::fn::scene::boxInWorld, callVirtual(node, kBox, {&own}), {&world, &node->worldPlace});
         world.low.y = std::max(world.low.y, kDeepest);                    // what stands on the sea floor does not count to the floor
         include(*size, world.low);
         include(*size, world.high);
@@ -211,25 +206,23 @@ struct MeshHandle { Ref<ResourceItem> mesh; u32 phases; };
 struct MeshItem : ResourceItem { MeshHandle content; };
 static_assert(sizeof(MeshItem) == 16);
 template <u32 TABLE> MeshItem* readMeshItem(void*, NodeFile* file) {
-    constexpr u32 kReadMesh = 0xB94710;
     MeshHandle content{};
-    call(kReadMesh, &content, {file});                                    // gives a mesh with one use, the item takes it over
+    call(::game::exe::fn::scene::readMesh, &content, {file});                                    // gives a mesh with one use, the item takes it over
     auto* item = static_cast<MeshItem*>(allocate(sizeof(MeshItem)));
-    call(kBeginItem, item);
+    call(::game::exe::fn::physics::startResource, item);
     item->table = TABLE;
     item->content = content;
     return item;
 }
 void endMeshItem(MeshItem* self) {
-    constexpr u32 kTable = 0xD63738;
-    self->table = kTable;
+    self->table = ::game::exe::vtable::ModelsModels;
     letGo(self->content.mesh.get());
-    call(kEndItem, self);
+    call(::game::exe::fn::physics::endResource, self);
 }
 // the three kinds of item differ in the model they ask for
-ModelNode* newModel(void*, const String* name) { return call<ModelNode*>(kModelWithContent, call(0xB74EB0, sizeof(ModelNode)), {name}); }
-SkinModel* newSkinModel(void*, const String* name) { return constructModel<SkinModel, kTableSkinModel>(static_cast<SkinModel*>(kSkinModels.place()), name); }
-BoneModel* newBoneModel(void*, const String* name) { return constructModel<BoneModel, kTableBoneModel>(static_cast<BoneModel*>(kBoneModels.place()), name); }
+ModelNode* newModel(void*, const String* name) { return call<ModelNode*>(::game::exe::fn::effects::generatedModel, call(::game::exe::fn::menu::allocateNode, sizeof(ModelNode)), {name}); }
+SkinModel* newSkinModel(void*, const String* name) { return constructModel<SkinModel, ::game::exe::var::scene::tableSkinModel>(static_cast<SkinModel*>(kSkinModels.place()), name); }
+BoneModel* newBoneModel(void*, const String* name) { return constructModel<BoneModel, ::game::exe::var::scene::tableBoneModel>(static_cast<BoneModel*>(kBoneModels.place()), name); }
 
 // ---- numbers of a model file
 template <int COUNT> float* readFloats(NodeFile* file, float* to) { for (int i = 0; i < COUNT; ++i) to[i] = file->readFloat(); return to; }
@@ -272,19 +265,17 @@ void readPacked(PackedItem* self, NodeFile* file) {
     }
 }
 PackedItem* readPackedItem(void*, NodeFile* file) {
-    constexpr u32 kTable = 0xD63700;
     auto* item = static_cast<PackedItem*>(allocate(sizeof(PackedItem)));
-    call(kBeginItem, item);
-    item->table = kTable;
+    call(::game::exe::fn::physics::startResource, item);
+    item->table = ::game::exe::vtable::ModelsModels2;
     item->movements = {};
     readPacked(item, file);
     return item;
 }
-void endPacked(PackedItem* self) { self->movements.destroy(); call(kEndItem, self); }
-void registerMovements(PackedItem* self, void* registry) { for (PackedMovement& m : self->movements) call(kRegisterName, registry, {&m.name}); }
+void endPacked(PackedItem* self) { self->movements.destroy(); call(::game::exe::fn::physics::endResource, self); }
+void registerMovements(PackedItem* self, void* registry) { for (PackedMovement& m : self->movements) call(::game::exe::fn::scene::registerName, registry, {&m.name}); }
 void tellLengths(PackedItem* self, void* registry) {
-    constexpr u32 kIncludeLength = 0xB778C0;
-    for (s32 i = 0; i < self->movements.count; ++i) call(kIncludeLength, registry, {i, self->movements[i].length});
+    for (s32 i = 0; i < self->movements.count; ++i) call(::game::exe::fn::scene::includeLength, registry, {i, self->movements[i].length});
 }
 
 #define ROW(VA, NAME, ...) {VA, "scene_models", NAME, GAME_MEMBER((__VA_ARGS__))},
@@ -302,11 +293,11 @@ x32::Rep rows[] = {
     ROW(0xB8F6F0, "copyGroup", copyGroup)
     ROW(0xB8EB50, "readRatioItem", readRatioItem)
     ROW(0xB74B60, "deleteModel", deleteNode<SceneNode, 0xB6F440, kModels>)
-    ROW(0xB91220, "constructBoneModel", constructModel<BoneModel, kTableBoneModel>)
+    ROW(0xB91220, "constructBoneModel", constructModel<BoneModel, ::game::exe::var::scene::tableBoneModel>)
     ROW(0xB91280, "endBoneModel", endBoneModel)
     ROW(0xB915A0, "deleteBoneModel", deleteNode<BoneModel, 0xB91280, kBoneModels>)
     ROW(0xB912E0, "copyBoneModel", copyBoneModel)
-    ROW(0xB915E0, "constructSkinModel", constructModel<SkinModel, kTableSkinModel>)
+    ROW(0xB915E0, "constructSkinModel", constructModel<SkinModel, ::game::exe::var::scene::tableSkinModel>)
     ROW(0xB91650, "endSkinModel", endSkinModel)
     ROW(0xB916C0, "deleteSkinModel", deleteNode<SkinModel, 0xB91650, kSkinModels>)
     ROW(0xB90C30, "bind", bind)
@@ -335,6 +326,10 @@ x32::Rep rows[] = {
     ROW(0xB925D0, "registerMovements", registerMovements)
     ROW(0xB92610, "tellLengths", tellLengths)
 };
+extern "C" const x32::Fn k3a_00B8F5E0 = (GAME_MEMBER((constructGroup))); extern "C" void k3_00B8F5E0(x32::Cpu& c) { k3a_00B8F5E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B90C30 = (GAME_MEMBER((bind))); extern "C" void k3_00B90C30(x32::Cpu& c) { k3a_00B90C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B91650 = (GAME_MEMBER((endSkinModel))); extern "C" void k3_00B91650(x32::Cpu& c) { k3a_00B91650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B925D0 = (GAME_MEMBER((registerMovements))); extern "C" void k3_00B925D0(x32::Cpu& c) { k3a_00B925D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

@@ -11,7 +11,7 @@ void BotConditionSimpleTimed_Load(BotCondition* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x996390, "auto_ai", "BotConditionSimpleTimed_Load", GAME_MEMBER(BotConditionSimpleTimed_Load)},
+    {EXE_ROW(fn::ai::BotConditionSimpleTimed_Load), "auto_ai", "BotConditionSimpleTimed_Load", GAME_MEMBER(BotConditionSimpleTimed_Load)},
 };
 const bool installed = install(rows);
 }  // namespace

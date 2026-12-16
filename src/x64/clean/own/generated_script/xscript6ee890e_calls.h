@@ -5,37 +5,37 @@
 #include "xscript6ee890e_types.h"
 
 namespace game::xscript6ee890e {
-constexpr u32 kText_AirFieldRepairTime = 0xCFAF10;   // "AirFieldRepairTime"
-constexpr u32 kText_CB0 = 0xCFAEB0;   // "CB0"
-constexpr u32 kText_CB2 = 0xCFAE98;   // "CB2"
-constexpr u32 kText_CB3 = 0xCFAE9C;   // "CB3"
-constexpr u32 kText_CameraDistance = 0xCFAED8;   // "CameraDistance"
-constexpr u32 kText_CapturePostDamage = 0xCFAEE8;   // "CapturePostDamage"
-constexpr u32 kText_InferiorRepairTime = 0xCFAF40;   // "InferiorRepairTime"
-constexpr u32 kText_InferiorRepairTimeSingle = 0xCFAF24;   // "InferiorRepairTimeSingle"
-constexpr u32 kText_MaxCameraAngle = 0xCFAEB8;   // "MaxCameraAngle"
-constexpr u32 kText_MinCameraAngle = 0xCFAEC8;   // "MinCameraAngle"
-constexpr u32 kText_RadarStation = 0xCFAEA0;   // "RadarStation"
-constexpr u32 kText_RepairTime = 0xCFAF54;   // "RepairTime"
-constexpr u32 kText_ShipYardRepairTime = 0xCFAEFC;   // "ShipYardRepairTime"
-constexpr u32 kText_SubType = 0xCFA9D0;   // "SubType"
-inline Ref<GameSingleton>& g_E188A8 = global<Ref<GameSingleton>>(0xE188A8);
+constexpr u32 kText_AirFieldRepairTime = game::exe::var::text::AirFieldRepairTime;   // "AirFieldRepairTime"
+constexpr u32 kText_CB0 = game::exe::var::text::CB0;   // "CB0"
+constexpr u32 kText_CB2 = game::exe::var::text::CB2;   // "CB2"
+constexpr u32 kText_CB3 = game::exe::var::text::CB3;   // "CB3"
+constexpr u32 kText_CameraDistance = game::exe::var::text::CameraDistance;   // "CameraDistance"
+constexpr u32 kText_CapturePostDamage = game::exe::var::text::CapturePostDamage;   // "CapturePostDamage"
+constexpr u32 kText_InferiorRepairTime = game::exe::var::text::InferiorRepairTime;   // "InferiorRepairTime"
+constexpr u32 kText_InferiorRepairTimeSingle = game::exe::var::text::InferiorRepairTimeSingle;   // "InferiorRepairTimeSingle"
+constexpr u32 kText_MaxCameraAngle = game::exe::var::text::MaxCameraAngle;   // "MaxCameraAngle"
+constexpr u32 kText_MinCameraAngle = game::exe::var::text::MinCameraAngle;   // "MinCameraAngle"
+constexpr u32 kText_RadarStation = game::exe::var::text::RadarStation;   // "RadarStation"
+constexpr u32 kText_RepairTime = game::exe::var::text::RepairTime;   // "RepairTime"
+constexpr u32 kText_ShipYardRepairTime = game::exe::var::text::ShipYardRepairTime;   // "ShipYardRepairTime"
+constexpr u32 kText_SubType = game::exe::var::text::SubType;   // "SubType"
+inline Ref<GameSingleton>& g_E188A8 = global<Ref<GameSingleton>>(game::exe::var::theGame);
 namespace exe {
-inline bool LuaObject_IsNumber(Word self) { return call<bool>(0xB66050, self); }
-inline u8 LuaObject_IsString(Word self) { return call<u8>(0xB660A0, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
-inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia<s32>(k3_00B66380, 0xB66380, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaReference* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaReference*>(0xB67800, self, {a1, a2}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline u8 NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<u8>(k3_00425850, 0x425850, self, {a1}); }
-inline Object_12* GameSingleton_00e19a64_GetOrCreate(Word self) { return call<Object_12*>(0x4C1D10, self); }
-inline Object_7* MissionLuaVariant_AllocateLinkRecord() { return call<Object_7*>(0x6EDEA0, 0); }
-inline s32 MissionLuaVariantMap_DestroySubtree(Word self, Word a1) { return callVia<s32>(k3_006EE890, 0x6EE890, self, {a1}); }
-inline s32 StructureClass_ReadLuaFields(Word self, Word a1) { return call<s32>(0x749210, self, {a1}); }
-inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, 0x884AF0, self); }
+inline bool LuaObject_IsNumber(Word self) { return callVia<bool>(k3_00B66050, game::exe::fn::script::BSP_LuaObject_IsNumber, self); }
+inline u8 LuaObject_IsString(Word self) { return callVia<u8>(k3_00B660A0, game::exe::fn::script::BSP_LuaObject_IsString, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
+inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia<s32>(k3_00B66380, game::exe::fn::luaReference::getIntegerOrDefault, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaReference* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaReference*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline u8 NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<u8>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
+inline Object_12* GameSingleton_00e19a64_GetOrCreate(Word self) { return callVia<Object_12*>(k3_004C1D10, game::exe::fn::app::BSP_GameSingleton_00e19a64_GetOrCreate, self); }
+inline Object_7* MissionLuaVariant_AllocateLinkRecord() { return callVia<Object_7*>(k3_006EDEA0, game::exe::fn::script::BSP_MissionLuaVariant_AllocateLinkRecord, 0); }
+inline s32 MissionLuaVariantMap_DestroySubtree(Word self, Word a1) { return callVia<s32>(k3_006EE890, game::exe::fn::script::BSP_MissionLuaVariantMap_DestroySubtree, self, {a1}); }
+inline s32 StructureClass_ReadLuaFields(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_StructureClass_ReadLuaFields, self, {a1}); }
+inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, game::exe::fn::other::variant_destruct_00884af0, self); }
 }
 }

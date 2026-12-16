@@ -4,9 +4,9 @@
 #include "xmenubf1f50_lc2_types.h"
 
 namespace game::xmenubf1f50_lc2 {
-constexpr u32 kImport_MessageBoxA = 0xCE2348;   // import
-constexpr u32 kText_Failure = 0xD68E3C;   // "Failure"
+constexpr u32 kImport_MessageBoxA = game::exe::var::import::user32_MessageBoxA;   // import
+constexpr u32 kText_Failure = game::exe::var::text::Failure;   // "Failure"
 namespace exe {
-inline s32 ErrorReporter_ComposeMessage(Word self, Word a1, Word a2) { return call<s32>(0xBF1B50, self, {a1, a2}); }
+inline s32 ErrorReporter_ComposeMessage(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_ErrorReporter_ComposeMessage, self, {a1, a2}); }
 }
 }

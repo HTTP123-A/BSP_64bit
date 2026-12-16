@@ -755,7 +755,7 @@ void Dyn_LCPSolver_BuildConstraintRows(Object_1* object, float x1) {
 void enter_C4DE40(Cpu& c) { enterPrivate(c, 1, [&] { return Dyn_LCPSolver_BuildConstraintRows(incoming<Object_1*>(c.esi), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xC4DE40, "auto_physics", "Dyn_LCPSolver_BuildConstraintRows", enter_C4DE40},
+    {s32(game::exe::fn::other::Dyn_LCPSolver_BuildConstraintRows), "auto_physics", "Dyn_LCPSolver_BuildConstraintRows", enter_C4DE40},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -161,7 +161,7 @@ s32 function_561250(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 64)));
@@ -180,18 +180,18 @@ s32 function_561510(Object_12* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x5294F0, "auto_network", "SessionMessage35_Write", GAME_MEMBER(SessionMessage35_Write)},
-    {0x529980, "auto_network", "WordArray_Resize", GAME_MEMBER(WordArray_Resize)},
-    {0x52ABE0, "auto_network", "SessionMessage35_Read", GAME_MEMBER(SessionMessage35_Read)},
-    {0x52AEF0, "auto_network", "SessionMessage35_Construct", GAME_MEMBER(SessionMessage35_Construct)},
-    {0x52AF40, "auto_network", "SessionMessage35_IsType", GAME_STDCALL(SessionMessage35_IsType)},
-    {0x52AF50, "auto_network", "SessionMessage35_Destroy", GAME_MEMBER(SessionMessage35_Destroy)},
-    {0x5347C0, "auto_network", "SessionMessageFormation_Destruct", GAME_MEMBER(SessionMessageFormation_Destruct)},
-    {0x5347F0, "auto_network", "SessionMessageFormation_MatchesType", GAME_STDCALL(SessionMessageFormation_MatchesType)},
-    {0x560FE0, "auto_network", "LeaderboardsScreen_Exit", GAME_STDCALL(LeaderboardsScreen_Exit)},
-    {0x561250, "auto_network", "function_561250", GAME_MEMBER(function_561250)},
-    {0x561300, "auto_network", "LeaderboardsScreen_GetSelectedRow", GAME_MEMBER(LeaderboardsScreen_GetSelectedRow)},
-    {0x561510, "auto_network", "function_561510", GAME_MEMBER(function_561510)},
+    {EXE_ROW(fn::network::SessionMessage35_Write), "auto_network", "SessionMessage35_Write", GAME_MEMBER(SessionMessage35_Write)},
+    {EXE_ROW(fn::other::BSP_WordArray_Resize), "auto_network", "WordArray_Resize", GAME_MEMBER(WordArray_Resize)},
+    {EXE_ROW(fn::network::SessionMessage35_Read), "auto_network", "SessionMessage35_Read", GAME_MEMBER(SessionMessage35_Read)},
+    {EXE_ROW(fn::network::SessionMessage35_Construct), "auto_network", "SessionMessage35_Construct", GAME_MEMBER(SessionMessage35_Construct)},
+    {EXE_ROW(fn::network::SessionMessage35_IsType), "auto_network", "SessionMessage35_IsType", GAME_STDCALL(SessionMessage35_IsType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage35_Destroy), "auto_network", "SessionMessage35_Destroy", GAME_MEMBER(SessionMessage35_Destroy)},
+    {EXE_ROW(fn::ai::BSP_SessionMessageFormation_Destruct), "auto_network", "SessionMessageFormation_Destruct", GAME_MEMBER(SessionMessageFormation_Destruct)},
+    {EXE_ROW(fn::network::SessionMessageFormation_MatchesType), "auto_network", "SessionMessageFormation_MatchesType", GAME_STDCALL(SessionMessageFormation_MatchesType)},
+    {EXE_ROW(fn::network::LeaderboardsScreen_Exit), "auto_network", "LeaderboardsScreen_Exit", GAME_STDCALL(LeaderboardsScreen_Exit)},
+    {EXE_ROW(fn::network::fn_561250), "auto_network", "function_561250", GAME_MEMBER(function_561250)},
+    {EXE_ROW(fn::other::BSP_LeaderboardsScreen_GetSelectedRow), "auto_network", "LeaderboardsScreen_GetSelectedRow", GAME_MEMBER(LeaderboardsScreen_GetSelectedRow)},
+    {EXE_ROW(fn::network::fn_561510), "auto_network", "function_561510", GAME_MEMBER(function_561510)},
 };
 extern "C" const x32::Fn k3a_00529980 = GAME_MEMBER(WordArray_Resize); extern "C" void k3_00529980(x32::Cpu& c) { k3a_00529980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005347C0 = GAME_MEMBER(SessionMessageFormation_Destruct); extern "C" void k3_005347C0(x32::Cpu& c) { k3a_005347C0(c); }   // K3 direct target

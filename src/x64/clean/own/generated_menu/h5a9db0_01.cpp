@@ -13,9 +13,9 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
     Unit* unit_0{};
     do {
         local.field_0 = bitsOf(self->field_1C);
-        local.field_8 = bitsOf(exe::Math_PiecewiseLerp4(0x3ca3d70a, 0x3c23d70a, 0x3ba3d70a, 0x3b23d70a, local.field_0));
+        local.field_8 = bitsOf(exe::Math_PiecewiseLerp4(s32(floatBits(0.02f)), s32(floatBits(0.01f)), s32(floatBits(0.005f)), s32(floatBits(0.0025f)), local.field_0));
         const double value_8 = floatOf(local.field_8);
-        const double piecewiseLerp4 = exe::Math_PiecewiseLerp4(0x3ca3d70a, 0x3ca3d70a, 0x3ca3d70a, 0x3ca3d70a, local.field_0);
+        const double piecewiseLerp4 = exe::Math_PiecewiseLerp4(s32(floatBits(0.02f)), s32(floatBits(0.02f)), s32(floatBits(0.02f)), s32(floatBits(0.02f)), local.field_0);
         unit_0 = local3.unit_0.get();
         local2.field_C = bitsOf(float(piecewiseLerp4));
         local.field_10 = local.field_8;
@@ -112,7 +112,7 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
                         local.field_0 = bitsOf(float(value8));
                         local2.field_68 = local2.field_28;
                         const double value_03 = floatOf(local.field_0);
-                        exe::HudMap_BuildCaptureRadiusModel(self, float(value_03 / 500.0), &local2.field_64, 0x4485c000, value_03, float(double(unit_0->field_7A0)), float(value_8 * 5000.0));
+                        exe::HudMap_BuildCaptureRadiusModel(self, float(value_03 / 500.0), &local2.field_64, s32(floatBits(1.07e+03f)), value_03, float(double(unit_0->field_7A0)), float(value_8 * 5000.0));
                     }
                 }
                 if (local3.field_4 == 0) {
@@ -356,7 +356,7 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
 }
 
 x32::Rep rows[] = {
-    {0x5A9DB0, "auto_menu", "HudMapScreen_BuildUnitOrderOverlays", GAME_MEMBER(HudMapScreen_BuildUnitOrderOverlays)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_BuildUnitOrderOverlays), "auto_menu", "HudMapScreen_BuildUnitOrderOverlays", GAME_MEMBER(HudMapScreen_BuildUnitOrderOverlays)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -30,7 +30,7 @@ bool HudUnitPickScreen_IssueCommandAtCursor(HudUnitPickScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x525250, "auto_menu", "HudUnitPickScreen_IssueCommandAtCursor", GAME_MEMBER(HudUnitPickScreen_IssueCommandAtCursor)},
+    {EXE_ROW(fn::hud::BSP_HudUnitPickScreen_IssueCommandAtCursor), "auto_menu", "HudUnitPickScreen_IssueCommandAtCursor", GAME_MEMBER(HudUnitPickScreen_IssueCommandAtCursor)},
 };
 const bool installed = install(rows);
 }  // namespace

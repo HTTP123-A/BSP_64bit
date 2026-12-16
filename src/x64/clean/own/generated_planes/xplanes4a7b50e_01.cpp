@@ -73,7 +73,7 @@ void function_4A8670() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -112,7 +112,7 @@ NamedClassBase* PlanePartClass_LoadFromGlobals(PlanePartClass* self) {
         exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, advance(&luaObject, 40));
         exe::LuaObject_GetByName(advance(&luaObject, 40), advance(&luaObject, 20), kText_PlanePartClass);
         s32 value_4 = self->field_4;
-        if (value_4 == 0) value_4 = 0xe187c0;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_E187C0;
         exe::LuaObject_GetByName(advance(&luaObject, 20), &luaObject, value_4);
         result2 = as<NamedClassBase>(allocate(100u));
         if (!result2) {
@@ -158,7 +158,7 @@ void function_4CF620() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -175,18 +175,18 @@ void SceneSquadron_RegisterStock(SceneSquadron* self) {
 void enter_4A82C0(Cpu& c) { enterPrivate(c, 0, [&] { return PlanePart_Destruct(incoming<PlanePart*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4A7B50, "auto_planes", "PlanePart_Construct", GAME_MEMBER(PlanePart_Construct)},
-    {0x4A7C10, "auto_planes", "PlanePartClass_Destruct", GAME_MEMBER(PlanePartClass_Destruct)},
-    {0x4A7CB0, "auto_planes", "PlanePartClass_CreateInstance", GAME_MEMBER(PlanePartClass_CreateInstance)},
-    {0x4A82C0, "auto_planes", "PlanePart_Destruct", enter_4A82C0},
-    {0x4A8670, "auto_planes", "function_4A8670", GAME_STDCALL(function_4A8670)},
-    {0x4A8710, "auto_planes", "function_4A8710", GAME_STDCALL(function_4A8710)},
-    {0x4A9790, "auto_planes", "GameClassRegistry_Construct", GAME_MEMBER(GameClassRegistry_Construct)},
-    {0x4A9960, "auto_planes", "PlanePartClass_LoadFromGlobals", GAME_MEMBER(PlanePartClass_LoadFromGlobals)},
-    {0x4B4940, "auto_planes", "Game_SetCameraNearPlane", GAME_MEMBER(Game_SetCameraNearPlane)},
-    {0x4BEAD0, "auto_planes", "Unit_CastIfClassFlag0F", GAME_MEMBER(Unit_CastIfClassFlag0F)},
-    {0x4CF620, "auto_planes", "function_4CF620", GAME_STDCALL(function_4CF620)},
-    {0x4E6BC0, "auto_planes", "SceneSquadron_RegisterStock", GAME_MEMBER(SceneSquadron_RegisterStock)},
+    {EXE_ROW(fn::planes::BSP_PlanePart_Construct), "auto_planes", "PlanePart_Construct", GAME_MEMBER(PlanePart_Construct)},
+    {EXE_ROW(fn::planes::PlanePartClass_Destruct), "auto_planes", "PlanePartClass_Destruct", GAME_MEMBER(PlanePartClass_Destruct)},
+    {EXE_ROW(fn::planes::PlanePartClass_CreateInstance), "auto_planes", "PlanePartClass_CreateInstance", GAME_MEMBER(PlanePartClass_CreateInstance)},
+    {s32(game::exe::fn::planes::BSP_PlanePart_Destruct), "auto_planes", "PlanePart_Destruct", enter_4A82C0},
+    {EXE_ROW(fn::planes::function_4A8670), "auto_planes", "function_4A8670", GAME_STDCALL(function_4A8670)},
+    {EXE_ROW(fn::planes::function_4A8710), "auto_planes", "function_4A8710", GAME_STDCALL(function_4A8710)},
+    {EXE_ROW(fn::planes::GameClassRegistry_Construct), "auto_planes", "GameClassRegistry_Construct", GAME_MEMBER(GameClassRegistry_Construct)},
+    {EXE_ROW(fn::planes::BSP_PlanePartClass_LoadFromGlobals), "auto_planes", "PlanePartClass_LoadFromGlobals", GAME_MEMBER(PlanePartClass_LoadFromGlobals)},
+    {EXE_ROW(fn::planes::BSP_Game_SetCameraNearPlane), "auto_planes", "Game_SetCameraNearPlane", GAME_MEMBER(Game_SetCameraNearPlane)},
+    {EXE_ROW(fn::other::BSP_Unit_CastIfClassFlag0F), "auto_planes", "Unit_CastIfClassFlag0F", GAME_MEMBER(Unit_CastIfClassFlag0F)},
+    {EXE_ROW(fn::planes::fn_4CF620), "auto_planes", "function_4CF620", GAME_STDCALL(function_4CF620)},
+    {EXE_ROW(fn::ai::BSP_SceneSquadron_RegisterStock), "auto_planes", "SceneSquadron_RegisterStock", GAME_MEMBER(SceneSquadron_RegisterStock)},
 };
 extern "C" const x32::Fn k3a_004A7B50 = GAME_MEMBER(PlanePart_Construct); extern "C" void k3_004A7B50(x32::Cpu& c) { k3a_004A7B50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B4940 = GAME_MEMBER(Game_SetCameraNearPlane); extern "C" void k3_004B4940(x32::Cpu& c) { k3a_004B4940(c); }   // K3 direct target

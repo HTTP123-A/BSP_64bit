@@ -5,71 +5,71 @@
 #include "xmenuaa5b40e_types.h"
 
 namespace game::xmenuaa5b40e {
-constexpr u32 kTable_GuiListbox = 0xD5BBF8;   // table of functions
-constexpr u32 kTable_GuiManager = 0xD5BFCC;   // table of functions
-constexpr u32 kTable_GuiWidget = 0xD5C130;   // table of functions
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-constexpr u32 kText_BlendFactor = 0xD5C1FC;   // "BlendFactor"
-constexpr u32 kText_Color = 0xCE93F8;   // "Color"
-constexpr u32 kText_HighColor = 0xD5C208;   // "HighColor"
-constexpr u32 kText_Left = 0xCE92E4;   // "Left"
-constexpr u32 kText_LowColor = 0xD5C214;   // "LowColor"
-constexpr u32 kText_MouseBlock = 0xD5C1D8;   // "MouseBlock"
-constexpr u32 kText_MouseHit = 0xD5C1CC;   // "MouseHit"
-constexpr u32 kText_MovieName = 0xCF1698;   // "MovieName"
-constexpr u32 kText_Pivot = 0xD5C228;   // "Pivot"
-constexpr u32 kText_Pos = 0xCF168C;   // "Pos"
-constexpr u32 kText_Right = 0xCE92DC;   // "Right"
-constexpr u32 kText_Rotate = 0xD5C220;   // "Rotate"
-constexpr u32 kText_Scale = 0xCE60AC;   // "Scale"
-constexpr u32 kText_Size = 0xCFF278;   // "Size"
-constexpr u32 kText_Visible = 0xD5C1E4;   // "Visible"
-constexpr u32 kText_WideScreenAlign = 0xD5C1EC;   // "WideScreenAlign"
-inline s32& g_F8BC5C = global<s32>(0xF8BC5C);
-inline float& g_F8BC74 = global<float>(0xF8BC74);
-inline float& g_F8BC78 = global<float>(0xF8BC78);
-inline float& g_F8BCCC = global<float>(0xF8BCCC);
-inline float& g_F8BCD0 = global<float>(0xF8BCD0);
-inline float& g_F8BCD4 = global<float>(0xF8BCD4);
-inline float& g_F8BCD8 = global<float>(0xF8BCD8);
-inline u8& g_F8BCDC = global<u8>(0xF8BCDC);
-inline float& g_F8BCE0 = global<float>(0xF8BCE0);
-inline float& g_F8BCE4 = global<float>(0xF8BCE4);
-inline float& g_F8BCE8 = global<float>(0xF8BCE8);
-inline float& g_F8BCEC = global<float>(0xF8BCEC);
-inline u8& g_F8BCF0 = global<u8>(0xF8BCF0);
-inline Ref<Object_30>& g_109CF04 = global<Ref<Object_30>>(0x109CF04);
+constexpr u32 kTable_GuiListbox = game::exe::vtable::MenuList;   // table of functions
+constexpr u32 kTable_GuiManager = game::exe::var::rdata::rdata_D5BFCC;   // table of functions
+constexpr u32 kTable_GuiWidget = game::exe::var::rdata::guiWidgetCopyVtable;   // table of functions
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+constexpr u32 kText_BlendFactor = game::exe::var::text::BlendFactor;   // "BlendFactor"
+constexpr u32 kText_Color = game::exe::var::text::Color;   // "Color"
+constexpr u32 kText_HighColor = game::exe::var::text::HighColor;   // "HighColor"
+constexpr u32 kText_Left = game::exe::var::text::Left;   // "Left"
+constexpr u32 kText_LowColor = game::exe::var::text::LowColor;   // "LowColor"
+constexpr u32 kText_MouseBlock = game::exe::var::text::MouseBlock;   // "MouseBlock"
+constexpr u32 kText_MouseHit = game::exe::var::text::MouseHit;   // "MouseHit"
+constexpr u32 kText_MovieName = game::exe::var::text::MovieName;   // "MovieName"
+constexpr u32 kText_Pivot = game::exe::var::text::Pivot;   // "Pivot"
+constexpr u32 kText_Pos = game::exe::var::text::Pos;   // "Pos"
+constexpr u32 kText_Right = game::exe::var::text::Right;   // "Right"
+constexpr u32 kText_Rotate = game::exe::var::text::Rotate;   // "Rotate"
+constexpr u32 kText_Scale = game::exe::var::text::Scale;   // "Scale"
+constexpr u32 kText_Size = game::exe::var::text::Size;   // "Size"
+constexpr u32 kText_Visible = game::exe::var::text::Visible;   // "Visible"
+constexpr u32 kText_WideScreenAlign = game::exe::var::text::WideScreenAlign;   // "WideScreenAlign"
+inline s32& g_F8BC5C = global<s32>(game::exe::var::data::data_F8BC5C);
+inline float& g_F8BC74 = global<float>(game::exe::var::data::data_F8BC74);
+inline float& g_F8BC78 = global<float>(game::exe::var::data::data_F8BC78);
+inline float& g_F8BCCC = global<float>(game::exe::var::data::data_F8BCCC);
+inline float& g_F8BCD0 = global<float>(game::exe::var::data::data_F8BCD0);
+inline float& g_F8BCD4 = global<float>(game::exe::var::data::data_F8BCD4);
+inline float& g_F8BCD8 = global<float>(game::exe::var::data::data_F8BCD8);
+inline u8& g_F8BCDC = global<u8>(game::exe::var::data::data_F8BCDC);
+inline float& g_F8BCE0 = global<float>(game::exe::var::data::data_F8BCE0);
+inline float& g_F8BCE4 = global<float>(game::exe::var::data::data_F8BCE4);
+inline float& g_F8BCE8 = global<float>(game::exe::var::data::data_F8BCE8);
+inline float& g_F8BCEC = global<float>(game::exe::var::data::data_F8BCEC);
+inline u8& g_F8BCF0 = global<u8>(game::exe::var::data::data_F8BCF0);
+inline Ref<Object_30>& g_109CF04 = global<Ref<Object_30>>(game::exe::var::application);
 namespace exe {
-inline s32 GuiList_AllocateSentinel() { return call<s32>(0xA9B720, 0); }
-inline GeneratedModel* GuiWidget_ListAllocateNode(Word a1, Word a2, Word a3) { return call<GeneratedModel*>(0xA9B790, 0, {a1, a2, a3}); }
-inline s32 STL_xlen_throw(Word self, Word a1) { return call<s32>(0xA9D480, self, {a1}); }
-inline GuiLayout* GuiLayout_WidgetTypeForKey(Word self, Word eax_) { return callWith<GuiLayout*>(0xAA2490, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 STL_GuiManagerList_AllocateSentinel() { return call<s32>(0xAA2820, 0); }
-inline Object_7* STL_GuiManagerTree_AllocateNode() { return call<Object_7*>(0xAA2920, 0); }
-inline s32 STL_GuiTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xAA49E0, self, {a1, a2, a3, a4, a5}); }
-inline s32 GuiStringList_Clear_Provisional(Word self) { return call<s32>(0xAA51D0, self); }
-inline s32 STL_WidgetList_CopyConstruct(Word self, Word a1) { return call<s32>(0xAA57C0, self, {a1}); }
-inline s32 GuiWidget_CollectSortedChildren(Word self, Word edx_) { return callRegistersVia<s32>(k3_00AA5A00, 0xAA5A00, self, edx_); }
-inline GeneratedModel* GuiLayout_CreateWidgetOfType(Word self, Word edx_) { return callRegisters<GeneratedModel*>(0xAA6560, self, edx_); }
-inline Object_17* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Object_17*>(0xAA6750, self, {a1}); }
-inline s32 GuiWidget_RecomposeLocalTransform(Word self) { return call<s32>(0xAA7220, self); }
-inline s32 GuiWidget_DetachChild(Word self, Word a1) { return call<s32>(0xAA83A0, self, {a1}); }
-inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return call<s32>(0xAA9520, self, {a1}); }
-inline s32 STL_sort_loop(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xAAA480, self, edx_, {a1, a2}); }
-inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(0xAAA710, self, {a1}); }
-inline Object_27* Node_GetNameHeader(Word self) { return call<Object_27*>(0xB6D800, self); }
-inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(0xB6E680, self, {a1}); }
-inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(0xB74EB0, 0); }
-inline Node* GeneratedModel_Construct(Word self, Word a1) { return call<Node*>(0xB75030, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return call<s32>(0x557BC0, self, {a1}); }
+inline s32 GuiList_AllocateSentinel() { return callVia<s32>(k3_00A9B720, game::exe::fn::hud::BSP_GuiList_AllocateSentinel, 0); }
+inline GeneratedModel* GuiWidget_ListAllocateNode(Word a1, Word a2, Word a3) { return callVia<GeneratedModel*>(k3_00A9B790, game::exe::fn::planes::BSP_GuiWidget_ListAllocateNode, 0, {a1, a2, a3}); }
+inline s32 STL_xlen_throw(Word self, Word a1) { return callVia<s32>(k3_00A9D480, game::exe::fn::other::STL_xlen_throw_00a9d480, self, {a1}); }
+inline GuiLayout* GuiLayout_WidgetTypeForKey(Word self, Word eax_) { return callWith<GuiLayout*>(game::exe::fn::hud::BSP_GuiLayout_WidgetTypeForKey, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 STL_GuiManagerList_AllocateSentinel() { return callVia<s32>(k3_00AA2820, game::exe::fn::hud::STL_GuiManagerList_AllocateSentinel, 0); }
+inline Object_7* STL_GuiManagerTree_AllocateNode() { return callVia<Object_7*>(k3_00AA2920, game::exe::fn::hud::STL_GuiManagerTree_AllocateNode, 0); }
+inline s32 STL_GuiTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::hud::STL_GuiTree_EraseRange_00aa49e0, self, {a1, a2, a3, a4, a5}); }
+inline s32 GuiStringList_Clear_Provisional(Word self) { return callVia<s32>(k3_00AA51D0, game::exe::fn::hud::BSP_GuiStringList_Clear_Provisional, self); }
+inline s32 STL_WidgetList_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AA57C0, game::exe::fn::hud::STL_WidgetList_CopyConstruct_00aa57c0, self, {a1}); }
+inline s32 GuiWidget_CollectSortedChildren(Word self, Word edx_) { return callRegistersVia<s32>(k3_00AA5A00, game::exe::fn::hud::BSP_GuiWidget_CollectSortedChildren, self, edx_); }
+inline GeneratedModel* GuiLayout_CreateWidgetOfType(Word self, Word edx_) { return callRegistersVia<GeneratedModel*>(k3_00AA6560, game::exe::fn::guiLayout::createWidgetOfType, self, edx_); }
+inline Object_17* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Object_17*>(game::exe::fn::widget::place, self, {a1}); }
+inline s32 GuiWidget_RecomposeLocalTransform(Word self) { return call<s32>(game::exe::fn::widget::recompose, self); }
+inline s32 GuiWidget_DetachChild(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_DetachChild, self, {a1}); }
+inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::menu::copyWidget, self, {a1}); }
+inline s32 STL_sort_loop(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00AAA480, game::exe::fn::other::STL_sort_loop_00aaa480, self, edx_, {a1, a2}); }
+inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(game::exe::fn::menu::readWidget, self, {a1}); }
+inline Object_27* Node_GetNameHeader(Word self) { return call<Object_27*>(game::exe::fn::node::nameOf, self); }
+inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(game::exe::fn::node::putBelow, self, {a1}); }
+inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(game::exe::fn::menu::allocateNode, 0); }
+inline Node* GeneratedModel_Construct(Word self, Word a1) { return call<Node*>(game::exe::fn::effects::generatedModel, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00557BC0, game::exe::fn::other::STL_CheckedNativeStringVector_CopyConstruct_0055, self, {a1}); }
 }
 }

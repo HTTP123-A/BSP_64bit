@@ -42,7 +42,7 @@ inline World* makeWorld(s32 tasks = 2) {
     holder[0] = addressOf(nodes);
     x32::m32(addressOf(e) + 0xC) = addressOf(holder);
     setRef(e->scheduler, fresh<Scheduler>());
-    global<u32>(calls::kEngine) = addressOf(e);
+    global<u32>(::game::exe::var::physics::engine) = addressOf(e);
     World* w = fresh<World>();
     w->step = 0.05f;
     w->gravity = {0.0f, -10.0f, 0.0f};
@@ -59,9 +59,9 @@ inline World* makeWorld(s32 tasks = 2) {
     CollisionSystem* c = fresh<CollisionSystem>();
     setRef(w->collisions, c);
     setRef(c->world, w);
-    c->unused[0].address = 0xE17440;
-    c->unused[1].address = c->unused[6].address = 0xE17444;
-    c->unused[7].address = 0xE17434;
+    c->tests[0].address = ::game::exe::var::physics::ballBallTest;
+    c->tests[1].address = c->tests[6].address = ::game::exe::var::physics::brickBallTest;
+    c->tests[7].address = ::game::exe::var::physics::brickBrickTest;
     BroadPhase* b = fresh<BroadPhase>();
     b->table.address = 0xD7A160;
     for (Pool<Bound>& bounds : b->bounds) startPool(bounds);

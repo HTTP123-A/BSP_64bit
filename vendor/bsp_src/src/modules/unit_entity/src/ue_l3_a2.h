@@ -5,16 +5,16 @@
 
 namespace ue {
 
-constexpr u32 l3a2_kTimedFlagCtor = 0x4658D0;    // thiscall(rec)(float) ret 4
-constexpr u32 l3a2_kRecAssign = 0x458050;        // thiscall(dst)(src) ret 4 (MovieRecord38_Assign)
-constexpr u32 l3a2_kRecCopy = 0x457FF0;          // thiscall(dst)(src) ret 4 (copy construct)
-constexpr u32 l3a2_kDestroyStorage = 0x456D10;   // thiscall(rec)
-constexpr u32 l3a2_kPoolGet = 0x419CC0, l3a2_kPoolReturn = 0xBD1510;   // -> pool; thiscall(pool)(p, n, 1) ret 0Ch
-constexpr u32 l3a2_kLastSampleTime = 0x458160;   // thiscall(track) -> st0
-constexpr u32 l3a2_kFindSampleBefore = 0x455BC0; // thiscall(track)(it*, t) ret 8
-constexpr u32 l3a2_kItDec = 0x454340;            // thiscall(it)(old*, 0) ret 8 (postfix --)
-constexpr u32 l3a2_kItDeref = 0x4552C0;          // thiscall(it) -> &node->rec
-constexpr u32 l3a2_kItInc = 0x4552F0;            // thiscall(it)(old*, 0) ret 8 (postfix ++)
+constexpr u32 l3a2_kTimedFlagCtor = ::game::exe::fn::other::BSP_MovieTimedFlag_Construct;    // thiscall(rec)(float) ret 4
+constexpr u32 l3a2_kRecAssign = ::game::exe::fn::menu::MovieRecord38_Assign;        // thiscall(dst)(src) ret 4 (MovieRecord38_Assign)
+constexpr u32 l3a2_kRecCopy = ::game::exe::fn::scene::fn_457FF0;          // thiscall(dst)(src) ret 4 (copy construct)
+constexpr u32 l3a2_kDestroyStorage = ::game::exe::fn::scene::NativeStringAt4_DestroyStorage;   // thiscall(rec)
+constexpr u32 l3a2_kPoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, l3a2_kPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock;   // -> pool; thiscall(pool)(p, n, 1) ret 0Ch
+constexpr u32 l3a2_kLastSampleTime = ::game::exe::fn::other::BSP_EntityTrack_LastSampleTime;   // thiscall(track) -> st0
+constexpr u32 l3a2_kFindSampleBefore = ::game::exe::fn::scene::EntityTrack_FindSampleBefore; // thiscall(track)(it*, t) ret 8
+constexpr u32 l3a2_kItDec = ::game::exe::fn::scene::function_454340;            // thiscall(it)(old*, 0) ret 8 (postfix --)
+constexpr u32 l3a2_kItDeref = ::game::exe::fn::scene::function_4552C0;          // thiscall(it) -> &node->rec
+constexpr u32 l3a2_kItInc = ::game::exe::fn::scene::function_4552F0;            // thiscall(it)(old*, 0) ret 8 (postfix ++)
 
 // inline release of the record string (rec+4 length, rec+8 block): pool->ReturnBlock(p, len + 1, 1)
 template <class E> inline void l3a2_rel(E& e, u32 rec) {

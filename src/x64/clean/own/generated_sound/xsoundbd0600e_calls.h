@@ -7,12 +7,12 @@
 namespace game::xsoundbd0600e {
 
 namespace exe {
-inline s32 PointerVector_AllocateSlots(Word self) { return call<s32>(0xBCFEB0, self); }
-inline s32 STL_xlen_throw() { return call<s32>(0xBD0590, 0); }
-inline s32 PointerVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00BD0600, 0xBD0600, self, {a1}); }
-inline s32 PointerVector_InsertOneChecked(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBD08D0, self, {a1, a2, a3, a4}); }
-inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, 0xBD1860, 0); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
+inline s32 PointerVector_AllocateSlots(Word self) { return callVia<s32>(k3_00BCFEB0, game::exe::fn::other::BSP_PointerVector_AllocateSlots, self); }
+inline s32 STL_xlen_throw() { return callVia<s32>(k3_00BD0590, game::exe::fn::other::STL_xlen_throw_00bd0590, 0); }
+inline s32 PointerVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00BD0600, game::exe::fn::other::BSP_PointerVector_Reserve, self, {a1}); }
+inline s32 PointerVector_InsertOneChecked(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::BSP_PointerVector_InsertOneChecked, self, {a1, a2, a3, a4}); }
+inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 }
 }

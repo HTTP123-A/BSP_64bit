@@ -28,7 +28,7 @@ s32 BotStateRetreatLeave_Tick(BotApproachRetreat* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x9C9990, "auto_ai", "BotStateRetreatLeave_Tick", GAME_MEMBER(BotStateRetreatLeave_Tick)},
+    {EXE_ROW(fn::ai::BotStateRetreatLeave_Tick), "auto_ai", "BotStateRetreatLeave_Tick", GAME_MEMBER(BotStateRetreatLeave_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

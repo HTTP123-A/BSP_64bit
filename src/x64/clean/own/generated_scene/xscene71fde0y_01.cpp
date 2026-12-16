@@ -121,7 +121,7 @@ void DirectorPathObject_AddPoint(DirectorPathObject* self, Object_3* object, s32
         part<u8>(local3.field_0, 0) = 0;
         part<u16>(local3.field_0, 2) = 0;
         local3.field_14 = 0.0f;
-        callVirtual(followMode083, 24, {0xE08F80u, &local3});
+        callVirtual(followMode083, 24, {game::exe::var::ai::followPath, &local3});
     }
     if (g_E188A8->sessionMode == 2) return;
     exe::UnitInstance_SendRoleTransfer(callVirtual<UnitInstance*>(self->followMode08->entityPose_34.get(), 79), 2, 0);
@@ -170,8 +170,8 @@ bool LineOfFirePredicate_Blocked(GunShotDecision* self, s32 extra, Vec3* to, Obj
 void enter_72CDD0(Cpu& c) { enterPrivate(c, 4, [&] { return LineOfFirePredicate_Blocked(incoming<GunShotDecision*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0), incomingArgument<Object_13*>(c, 1), incomingArgument<EntityPose*>(c, 2), incomingArgument<u32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x71FDE0, "auto_scene", "DirectorPathObject_AddPoint", GAME_MEMBER(DirectorPathObject_AddPoint)},
-    {0x72CDD0, "auto_scene", "LineOfFirePredicate_Blocked", enter_72CDD0},
+    {EXE_ROW(fn::path::addPoint), "auto_scene", "DirectorPathObject_AddPoint", GAME_MEMBER(DirectorPathObject_AddPoint)},
+    {s32(game::exe::fn::other::BSP_LineOfFirePredicate_Blocked), "auto_scene", "LineOfFirePredicate_Blocked", enter_72CDD0},
 };
 const bool installed = install(rows);
 }  // namespace

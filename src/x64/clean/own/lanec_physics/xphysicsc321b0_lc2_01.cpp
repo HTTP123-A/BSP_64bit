@@ -20,7 +20,7 @@ void Dyn_Profiler_ResetCounterTree(Dyn* self) {
 }
 
 x32::Rep rows[] = {
-    {0xC321B0, "lanec_physics", "Dyn_Profiler_ResetCounterTree", GAME_MEMBER(Dyn_Profiler_ResetCounterTree)},
+    {EXE_ROW(fn::other::Dyn_Profiler_ResetCounterTree), "lanec_physics", "Dyn_Profiler_ResetCounterTree", GAME_MEMBER(Dyn_Profiler_ResetCounterTree)},
 };
 const bool installed = install(rows);
 }  // namespace

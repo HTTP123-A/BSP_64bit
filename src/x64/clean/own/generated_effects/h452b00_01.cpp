@@ -12,7 +12,7 @@ void LensFlare_PowResponse(LensFlare* self, float value) {
 }
 
 x32::Rep rows[] = {
-    {0x452B00, "auto_effects", "LensFlare_PowResponse", GAME_MEMBER(LensFlare_PowResponse)},
+    {EXE_ROW(fn::other::BSP_LensFlare_PowResponse), "auto_effects", "LensFlare_PowResponse", GAME_MEMBER(LensFlare_PowResponse)},
 };
 extern "C" const x32::Fn k3a_00452B00 = GAME_MEMBER(LensFlare_PowResponse); extern "C" void k3_00452B00(x32::Cpu& c) { k3a_00452B00(c); }   // K3 direct target
 const bool installed = install(rows);

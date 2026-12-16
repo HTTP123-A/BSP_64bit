@@ -28,7 +28,7 @@ s32 LuaBinding_DebugTrap(LuaBinding* self) {
         exe::LuaObject_Destruct(&luaObject, string2);
     }
     auto* child_4 = local.field_4.get();
-    auto* p = child_4 ? child_4 : pointer<char>(0xF8790C);
+    auto* p = child_4 ? child_4 : pointer<char>(game::exe::var::data::data_F8790C);
     exe::function_4254B0(p, p);
     if (child_4) {
         const s32 value = local.field_0 + 1;
@@ -183,9 +183,9 @@ void LuaObject_GetOptionalString(LuaObject* self, String* string) {
 void enter_8C9350(Cpu& c) { enterPrivate(c, 0, [&] { return LuaObject_GetOptionalString(incoming<LuaObject*>(c.ecx), incoming<String*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x8C8390, "auto_script", "LuaBinding_DebugTrap", GAME_MEMBER(LuaBinding_DebugTrap)},
-    {0x8C8560, "auto_script", "LuaBinding_class_enumeration", GAME_MEMBER(LuaBinding_class_enumeration)},
-    {0x8C9350, "auto_script", "LuaObject_GetOptionalString", enter_8C9350},
+    {EXE_ROW(fn::script::LuaBinding_DebugTrap), "auto_script", "LuaBinding_DebugTrap", GAME_MEMBER(LuaBinding_DebugTrap)},
+    {EXE_ROW(fn::script::LuaBinding_class_enumeration), "auto_script", "LuaBinding_class_enumeration", GAME_MEMBER(LuaBinding_class_enumeration)},
+    {s32(game::exe::fn::script::BSP_LuaObject_GetOptionalString), "auto_script", "LuaObject_GetOptionalString", enter_8C9350},
 };
 const bool installed = install(rows);
 }  // namespace

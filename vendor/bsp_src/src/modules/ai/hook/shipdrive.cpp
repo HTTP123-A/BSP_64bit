@@ -30,9 +30,9 @@
 namespace ultra::shipdrive {
 namespace {
 static_assert(sizeof(void*) == 4, "32-bit DLL only");
-constexpr uintptr_t kDrive = 0x9F3F80;
+constexpr uintptr_t kDrive = ::game::exe::fn::ships::BSP_ShipAi_DriveOrderRing;
 const uint8_t kOrig[7] = {0x83, 0xEC, 0x24, 0x0F, 0x57, 0xC9, 0x56};   // sub esp,24h ; xorps xmm1,xmm1 ; push esi
-constexpr uintptr_t kShipGlobalsFn = 0x424C40, kHullHeading = 0x6DFD60;
+constexpr uintptr_t kShipGlobalsFn = ::game::exe::fn::settings::get, kHullHeading = ::game::exe::fn::shared::UnitInstance_GetHullHeading;
 constexpr uint32_t kBlkSpan = 0xA90, kUnitLo = 0x800, kUnitHi = 0x1040;
 
 using DriveFn = void(__thiscall*)(uint8_t*, float);

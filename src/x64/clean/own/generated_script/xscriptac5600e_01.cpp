@@ -46,8 +46,8 @@ void function_AC5F60(Object_4* self, s32 extra, s32* to, u32, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0xAC5600, "auto_script", "GuiScreen_ComposeScriptPath", GAME_MEMBER(GuiScreen_ComposeScriptPath)},
-    {0xAC5F60, "auto_script", "function_AC5F60", GAME_REGISTERS(function_AC5F60)},
+    {EXE_ROW(fn::script::BSP_GuiScreen_ComposeScriptPath), "auto_script", "GuiScreen_ComposeScriptPath", GAME_MEMBER(GuiScreen_ComposeScriptPath)},
+    {EXE_ROW(fn::script::function_AC5F60), "auto_script", "function_AC5F60", GAME_REGISTERS(function_AC5F60)},
 };
 extern "C" const x32::Fn k3a_00AC5600 = GAME_MEMBER(GuiScreen_ComposeScriptPath); extern "C" void k3_00AC5600(x32::Cpu& c) { k3a_00AC5600(c); }   // K3 direct target
 const bool installed = install(rows);

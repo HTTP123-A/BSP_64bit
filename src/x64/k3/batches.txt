@@ -1,0 +1,5 @@
+# K3 batches in the order tools/build/gen.py applies them (step 2). Add a new batch as one line 'batchN.tsv' (made by k3scan.py on your tree); gen.py applies it and writes 'applied <sha1>'.
+batch1.tsv	applied	693e2abcb3be06ad0df079ca4297affaca38ef90
+batch2.tsv	applied	6933ff669593a5676762e36f8293d591fef065b5
+batch3.tsv	applied	b309fe60e72ea99d8433b9031f01627a32067388
+batch4.tsv	applied	a23826410cafe7dc14bf9e99ed3d6bc463ee6653

@@ -55,9 +55,9 @@ u8 HudPauseMultiScreen_OnConfirm(HudPauseMultiScreen* self, Object_2* object, Hu
     String string2{};
     String string4{};
     if (exe::NativeString_EqualsCStringInsensitive(string6, g_E088B0)) {
-        exe::NativeString_Assign(&string4, 0xce3a0c);
+        exe::NativeString_Assign(&string4, s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(&string2, kText_ingame_pause_surrender_yesno);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton, 4, &string2, 1, kFunction_PromptResult_Surrender, 0, &string4, 0, 0, string.length, string.characters, 1);
         exe::NativeString_DestroyStorage(&string2);
@@ -87,8 +87,8 @@ u8 HudPauseMultiScreen_OnConfirm(HudPauseMultiScreen* self, Object_2* object, Hu
         exe::NativeString_Assign(&string4, kText_globals_areyousureexit);
         exe::NativeString_Append(&string3, &string4);
         exe::NativeString_DestroyStorage(&string4);
-        exe::NativeString_Assign(&string5, 0xce3a0c);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string5, s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton2, 6, &string3, 1, kFunction_PromptResult_SetQuitFlag, 0, &string5, 0, 0, string.length, string.characters, 1);
         exe::NativeString_DestroyStorage(&string5);
@@ -105,8 +105,8 @@ u8 HudPauseMultiScreen_OnConfirm(HudPauseMultiScreen* self, Object_2* object, Hu
         exe::NativeString_Assign(&string4, kText_globals_areyousurequit);
         exe::NativeString_Append(&string2, &string4);
         exe::NativeString_DestroyStorage(&string4);
-        exe::NativeString_Assign(&string4, 0xce3a0c);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string4, s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton3, 4, &string2, 1, kFunction_PromptResult_LeaveMultiMenu, 0, &string4, 0, 0, string.length, string.characters, 1);
         exe::NativeString_DestroyStorage(&string4);
@@ -118,7 +118,7 @@ u8 HudPauseMultiScreen_OnConfirm(HudPauseMultiScreen* self, Object_2* object, Hu
 }
 
 x32::Rep rows[] = {
-    {0x5D43C0, "auto_menu", "HudPauseMultiScreen_OnConfirm", GAME_MEMBER(HudPauseMultiScreen_OnConfirm)},
+    {EXE_ROW(fn::menu::HudPauseMultiScreen_OnConfirm), "auto_menu", "HudPauseMultiScreen_OnConfirm", GAME_MEMBER(HudPauseMultiScreen_OnConfirm)},
 };
 const bool installed = install(rows);
 }  // namespace

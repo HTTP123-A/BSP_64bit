@@ -47,7 +47,7 @@ s32 GuiListbox_ReadProperties(GuiListbox* self, Object_3* object) {
 }
 
 x32::Rep rows[] = {
-    {0xA9E400, "auto_menu", "GuiListbox_ReadProperties", GAME_MEMBER(GuiListbox_ReadProperties)},
+    {EXE_ROW(fn::menu::GuiListbox_ReadProperties), "auto_menu", "GuiListbox_ReadProperties", GAME_MEMBER(GuiListbox_ReadProperties)},
 };
 const bool installed = install(rows);
 }  // namespace

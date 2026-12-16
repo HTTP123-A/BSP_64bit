@@ -16,7 +16,7 @@ void function_6D48A0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -214,17 +214,17 @@ void DamageableClass_BindModelPoints(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6D48A0, "auto_scene", "function_6D48A0", GAME_STDCALL(function_6D48A0)},
-    {0x6D6010, "auto_scene", "MarkerGroupVector_Clear", GAME_MEMBER(MarkerGroupVector_Clear)},
-    {0x6D8D10, "auto_scene", "function_6D8D10", GAME_MEMBER(function_6D8D10)},
-    {0x6DECA0, "auto_scene", "MarkerManager_Construct", GAME_MEMBER(MarkerManager_Construct)},
-    {0x6DFE40, "auto_scene", "GameEntity_PlaceInWorld", GAME_MEMBER(GameEntity_PlaceInWorld)},
-    {0x6E0010, "auto_scene", "Battleship_RegisterInWorldLists", GAME_MEMBER(Battleship_RegisterInWorldLists)},
-    {0x6E00A0, "auto_scene", "Entity_SetLocalMatrixAndNotify", GAME_MEMBER(Entity_SetLocalMatrixAndNotify)},
-    {0x6E0EA0, "auto_scene", "Transform_SetIdentity", GAME_MEMBER(Transform_SetIdentity)},
-    {0x6E8040, "auto_scene", "Entity_SetWorldPositionDirect", GAME_MEMBER(Entity_SetWorldPositionDirect)},
-    {0x6E8400, "auto_scene", "BulletClass_IsKindOf", GAME_STDCALL(BulletClass_IsKindOf)},
-    {0x6EB7C0, "auto_scene", "DamageableClass_BindModelPoints", GAME_MEMBER(DamageableClass_BindModelPoints)},
+    {EXE_ROW(fn::scene::function_6D48A0), "auto_scene", "function_6D48A0", GAME_STDCALL(function_6D48A0)},
+    {EXE_ROW(fn::other::BSP_MarkerGroupVector_Clear), "auto_scene", "MarkerGroupVector_Clear", GAME_MEMBER(MarkerGroupVector_Clear)},
+    {EXE_ROW(fn::scene::function_6D8D10), "auto_scene", "function_6D8D10", GAME_MEMBER(function_6D8D10)},
+    {EXE_ROW(fn::scene::MarkerManager_Construct), "auto_scene", "MarkerManager_Construct", GAME_MEMBER(MarkerManager_Construct)},
+    {EXE_ROW(fn::scene::GameEntity_PlaceInWorld), "auto_scene", "GameEntity_PlaceInWorld", GAME_MEMBER(GameEntity_PlaceInWorld)},
+    {EXE_ROW(fn::scene::Battleship_RegisterInWorldLists), "auto_scene", "Battleship_RegisterInWorldLists", GAME_MEMBER(Battleship_RegisterInWorldLists)},
+    {EXE_ROW(fn::scene::Entity_SetLocalMatrixAndNotify), "auto_scene", "Entity_SetLocalMatrixAndNotify", GAME_MEMBER(Entity_SetLocalMatrixAndNotify)},
+    {EXE_ROW(fn::shot::launchMatrix), "auto_scene", "Transform_SetIdentity", GAME_MEMBER(Transform_SetIdentity)},
+    {EXE_ROW(fn::other::BSP_Entity_SetWorldPositionDirect), "auto_scene", "Entity_SetWorldPositionDirect", GAME_MEMBER(Entity_SetWorldPositionDirect)},
+    {EXE_ROW(fn::scene::BulletClass_IsKindOf), "auto_scene", "BulletClass_IsKindOf", GAME_STDCALL(BulletClass_IsKindOf)},
+    {EXE_ROW(fn::scene::DamageableClass_BindModelPoints), "auto_scene", "DamageableClass_BindModelPoints", GAME_MEMBER(DamageableClass_BindModelPoints)},
 };
 extern "C" const x32::Fn k3a_006D6010 = GAME_MEMBER(MarkerGroupVector_Clear); extern "C" void k3_006D6010(x32::Cpu& c) { k3a_006D6010(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E8040 = GAME_MEMBER(Entity_SetWorldPositionDirect); extern "C" void k3_006E8040(x32::Cpu& c) { k3a_006E8040(c); }   // K3 direct target

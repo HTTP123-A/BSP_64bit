@@ -588,7 +588,7 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7D3E60, "auto_planes", "PlaneClass_BindModelData_Provisional", GAME_MEMBER(PlaneClass_BindModelData_Provisional)},
+    {EXE_ROW(fn::planes::PlaneClass_BindModelData_Provisional), "auto_planes", "PlaneClass_BindModelData_Provisional", GAME_MEMBER(PlaneClass_BindModelData_Provisional)},
 };
 const bool installed = install(rows);
 }  // namespace

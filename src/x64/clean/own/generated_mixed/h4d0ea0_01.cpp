@@ -10,7 +10,7 @@ void CG_adjustor_thunk(CG* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4D0EA0, "auto_mixed", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
+    {EXE_ROW(fn::mixed::CG_adjustor_thunk), "auto_mixed", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
 };
 const bool installed = install(rows);
 }  // namespace

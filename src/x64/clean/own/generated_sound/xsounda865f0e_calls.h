@@ -6,6 +6,6 @@
 namespace game::xsounda865f0e {
 
 namespace exe {
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
 }
 }

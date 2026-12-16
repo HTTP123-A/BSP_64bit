@@ -82,8 +82,8 @@ void MissionLuaVariant_InitTag6(MissionLuaVariant* self) {
 }
 
 x32::Rep rows[] = {
-    {0x74D4A0, "auto_script", "WreckableClass_ReadLuaFields", GAME_MEMBER(WreckableClass_ReadLuaFields)},
-    {0x74FB30, "auto_script", "MissionLuaVariant_InitTag6", GAME_MEMBER(MissionLuaVariant_InitTag6)},
+    {EXE_ROW(fn::script::WreckableClass_ReadLuaFields), "auto_script", "WreckableClass_ReadLuaFields", GAME_MEMBER(WreckableClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::BSP_MissionLuaVariant_InitTag6), "auto_script", "MissionLuaVariant_InitTag6", GAME_MEMBER(MissionLuaVariant_InitTag6)},
 };
 extern "C" const x32::Fn k3a_0074FB30 = GAME_MEMBER(MissionLuaVariant_InitTag6); extern "C" void k3_0074FB30(x32::Cpu& c) { k3a_0074FB30(c); }   // K3 direct target
 const bool installed = install(rows);

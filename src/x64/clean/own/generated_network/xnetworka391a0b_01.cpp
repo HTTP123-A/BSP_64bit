@@ -30,9 +30,9 @@ atA391D0:
     push(c, eax);
     ecx = esp + 0x1C;
     push(c, ecx);
-    ecx = memory<u32>(0xF8ABDCu);
+    ecx = memory<u32>(game::exe::var::data::data_F8ABDC);
     push(c, edx);
-    enter(c, esp, 0xA3C3C0u, 0xA391F4u);  // NetworkConsoleSend_ReceivePacket
+    enter(c, esp, game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket, game::exe::fn::network::BSP_cNetworkConsole_PumpReceive + 0x54);  // NetworkConsoleSend_ReceivePacket
     ebp = eax;
     if (s32(ebp) < 0) goto atA39270;
     eax = memory<u32>(esi);
@@ -41,7 +41,7 @@ atA391D0:
     push(c, ecx);
     ecx = esi;
     memory<u8>(esi + 0x819) = u8(0);
-    enter(c, esp, edx, 0xA3920Fu);
+    enter(c, esp, edx, game::exe::fn::network::BSP_cNetworkConsole_PumpReceive + 0x6F);
     { const u32 result = u32(eax); zero = result == 0; }
     push(c, ebp);
     push(c, edi);
@@ -52,7 +52,7 @@ atA391D0:
     push(c, ecx);
     push(c, eax);
     ecx = esi;
-    enter(c, esp, edx, 0xA39223u);
+    enter(c, esp, edx, game::exe::fn::network::BSP_cNetworkConsole_PumpReceive + 0x83);
     goto atA391D0;
 atA39225:
     eax = memory<u32>(esp + 0x18);
@@ -69,12 +69,12 @@ atA39225:
     push(c, eax);
     push(c, 0);
     ecx = esi;
-    enter(c, esp, edx, 0xA3925Cu);
+    enter(c, esp, edx, game::exe::fn::network::BSP_cNetworkConsole_PumpReceive + 0xBC);
     goto atA391D0;
 atA39261:
     edx = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, edx, 0xA39267u);
+    enter(c, esp, edx, game::exe::fn::network::BSP_cNetworkConsole_PumpReceive + 0xC7);
     goto atA39270;
 atA39270:
     edx = memory<u32>(esi + 0x858);
@@ -85,9 +85,9 @@ atA39270:
     push(c, eax);
     ecx = esp + 0x1C;
     push(c, ecx);
-    ecx = memory<u32>(0xF8ABDCu);
+    ecx = memory<u32>(game::exe::var::data::data_F8ABDC);
     push(c, edx);
-    enter(c, esp, 0xA3C3C0u, 0xA39294u);  // NetworkConsoleSend_ReceivePacket
+    enter(c, esp, game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket, game::exe::fn::network::BSP_cNetworkConsole_PumpReceive + 0xF4);  // NetworkConsoleSend_ReceivePacket
     ebp = eax;
     if (s32(ebp) < 0) goto atA392EE;
     eax = memory<u32>(esi);
@@ -95,7 +95,7 @@ atA39270:
     ecx = esp + 0x10;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0xA392A8u);
+    enter(c, esp, edx, game::exe::fn::network::BSP_cNetworkConsole_PumpReceive + 0x108);
     { const u32 result = u32(eax); zero = result == 0; }
     push(c, ebp);
     push(c, edi);
@@ -129,7 +129,7 @@ atA392F0:
 }
 
 x32::Rep rows[] = {
-    {0xA391A0, "auto_network", "cNetworkConsole_PumpReceive", enter_A391A0},
+    {s32(game::exe::fn::network::BSP_cNetworkConsole_PumpReceive), "auto_network", "cNetworkConsole_PumpReceive", enter_A391A0},
 };
 const bool installed = install(rows);
 }  // namespace

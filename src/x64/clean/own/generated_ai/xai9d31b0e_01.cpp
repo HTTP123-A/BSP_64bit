@@ -35,7 +35,7 @@ bool BotTaskTorpedo_HitNotice(BotTaskTorpedo* self, u32) {
 
 // 9D3280
 s32 BotTaskTorpedo_CommandClass() {
-    return 0xe08f18;
+    return s32(game::exe::var::ai::withValue);
 }
 
 // 9D33A0
@@ -51,7 +51,7 @@ s32 BotTaskTorpedo_IsCommandStillValid(BotTaskTorpedo* self) {
     auto* child_404 = self->field_404.get();
     if (!child_404) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_404, 69);
-    if (result && (exe::WeaponDirector_CurrentCommand(result) == 0xe08f18 || exe::WeaponDirector_CurrentCommand(result) == 0xe08f78)) {
+    if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::withValue || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
         auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         EntityPose* entityPose = pointer<EntityPose>(part<s32>(self->items_428, 156));
         if (!entityPose || resolveObject == entityPose) return 1;
@@ -64,14 +64,14 @@ s32 BotTaskTorpedo_IsCommandStillValid(BotTaskTorpedo* self) {
 void BotTaskTorpedo_DebugDraw(BotTaskTorpedo* self) {
     exe::function_99B6E0();
     if (!(g_F8A654 & 1)) {
-        global<u32>(0xF8A654) |= 1;
+        global<u32>(game::exe::var::data::data_F8A654) |= 1;
         g_F8A644 = 1.0f;
         g_F8A648 = 1.0f;
         g_F8A64C = 1.0f;
         g_F8A650 = 1.0f;
     }
     if (!(g_F8A67C & 1)) {
-        global<u32>(0xF8A67C) |= 1;
+        global<u32>(game::exe::var::data::data_F8A67C) |= 1;
         g_F8A66C = 0.0f;
         g_F8A670 = 1.0f;
         g_F8A674 = 0.0f;
@@ -79,7 +79,7 @@ void BotTaskTorpedo_DebugDraw(BotTaskTorpedo* self) {
     }
     struct { DebugDraw part; u8 rest[8]; } debugDraw_{};
     DebugDraw& debugDraw = debugDraw_.part;
-    const s32 wireSphereMarker = exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(*self->field_3F8.field_0.get()), &self->field_3F8, {&debugDraw.field_30}), 0xF8A66Cu, 1e+01f, 0xF8A644u, 0);
+    const s32 wireSphereMarker = exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(*self->field_3F8.field_0.get()), &self->field_3F8, {&debugDraw.field_30}), game::exe::var::data::data_F8A66C, 1e+01f, game::exe::var::data::data_F8A644, 0);
     EntityPose* entityPose = pointer<EntityPose>(part<s32>(self->items_428, 156));
     if (!entityPose) return;
     if (entityPose->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose, wireSphereMarker);
@@ -108,49 +108,49 @@ void BotTaskTorpedo_DebugDraw(BotTaskTorpedo* self) {
             s32 global_F8A664{};
             if (self->items_428[0] == u8(value)) {
                 if (!(g_F8A668 & 1)) {
-                    global<u32>(0xF8A668) |= 1;
+                    global<u32>(game::exe::var::data::data_F8A668) |= 1;
                     g_F8A658 = 1.0f;
                     g_F8A65C = 0.0f;
-                    global<float>(0xF8A660) = 0.0f;
-                    global<float>(0xF8A664) = 1.0f;
+                    global<float>(game::exe::var::data::data_F8A660) = 0.0f;
+                    global<float>(game::exe::var::data::data_F8A664) = 1.0f;
                 }
                 if (!(g_F8A654 & 1)) {
-                    global<u32>(0xF8A654) |= 1;
+                    global<u32>(game::exe::var::data::data_F8A654) |= 1;
                     g_F8A644 = 1.0f;
                     g_F8A648 = 1.0f;
                     g_F8A64C = 1.0f;
                     g_F8A650 = 1.0f;
                 }
-                local.field_0 = global<s32>(0xF8A658);
+                local.field_0 = global<s32>(game::exe::var::data::data_F8A658);
                 global_F8A660 = g_F8A660;
-                local.field_4 = global<s32>(0xF8A65C);
+                local.field_4 = global<s32>(game::exe::var::data::data_F8A65C);
                 global_F8A664 = g_F8A664;
             }
             else {
                 if (!(g_F8A67C & 1)) {
-                    global<u32>(0xF8A67C) |= 1;
+                    global<u32>(game::exe::var::data::data_F8A67C) |= 1;
                     g_F8A66C = 0.0f;
                     g_F8A670 = 1.0f;
                     g_F8A674 = 0.0f;
                     g_F8A678 = 1.0f;
                 }
                 if (!(g_F8A654 & 1)) {
-                    global<u32>(0xF8A654) |= 1;
+                    global<u32>(game::exe::var::data::data_F8A654) |= 1;
                     g_F8A644 = 1.0f;
                     g_F8A648 = 1.0f;
                     g_F8A64C = 1.0f;
                     g_F8A650 = 1.0f;
                 }
-                local.field_0 = global<s32>(0xF8A66C);
-                global_F8A660 = global<s32>(0xF8A674);
-                local.field_4 = global<s32>(0xF8A670);
-                global_F8A664 = global<s32>(0xF8A678);
+                local.field_0 = global<s32>(game::exe::var::data::data_F8A66C);
+                global_F8A660 = global<s32>(game::exe::var::data::data_F8A674);
+                local.field_4 = global<s32>(game::exe::var::data::data_F8A670);
+                global_F8A664 = global<s32>(game::exe::var::data::data_F8A678);
             }
             local.field_8 = global_F8A660;
             local.field_C = global_F8A664;
             const s32 value_8 = local.field_8;
             const s32 value_C = local.field_C;
-            lineRgbaFloats = exe::DebugDraw_LineRgbaFloats(&debugDraw, &debugDraw.field_C, global<s32>(0xF8A644), global<s32>(0xF8A648), global<s32>(0xF8A64C), global<s32>(0xF8A650), local.field_0, local.field_4, value_8, value_C);
+            lineRgbaFloats = exe::DebugDraw_LineRgbaFloats(&debugDraw, &debugDraw.field_C, global<s32>(game::exe::var::data::data_F8A644), global<s32>(game::exe::var::data::data_F8A648), global<s32>(game::exe::var::data::data_F8A64C), global<s32>(game::exe::var::data::data_F8A650), local.field_0, local.field_4, value_8, value_C);
         }
         else {
             s32 global_F8A6642{};
@@ -158,48 +158,48 @@ void BotTaskTorpedo_DebugDraw(BotTaskTorpedo* self) {
             s32 value3{};
             s32 global_F8A6602{};
             if (self->items_428[value] == 0) {
-                const u32 value4 = global<u32>(0xF8A668);
+                const u32 value4 = global<u32>(game::exe::var::data::data_F8A668);
                 if (!(value4 & 1)) {
                     const u32 value5 = value4 | 1;
-                    global<u32>(0xF8A668) = value5;
+                    global<u32>(game::exe::var::data::data_F8A668) = value5;
                     g_F8A658 = 1.0f;
                     g_F8A65C = 0.0f;
-                    global<float>(0xF8A660) = 0.0f;
-                    global<float>(0xF8A664) = 1.0f;
+                    global<float>(game::exe::var::data::data_F8A660) = 0.0f;
+                    global<float>(game::exe::var::data::data_F8A664) = 1.0f;
                     if (!(value5 & 1)) {
-                        global<u32>(0xF8A668) = value5 | 1;
+                        global<u32>(game::exe::var::data::data_F8A668) = value5 | 1;
                         g_F8A658 = 1.0f;
                         g_F8A65C = 0.0f;
-                        global<float>(0xF8A660) = 0.0f;
-                        global<float>(0xF8A664) = 1.0f;
+                        global<float>(game::exe::var::data::data_F8A660) = 0.0f;
+                        global<float>(game::exe::var::data::data_F8A664) = 1.0f;
                     }
                 }
-                value2 = global<s32>(0xF8A658);
-                value3 = global<s32>(0xF8A65C);
+                value2 = global<s32>(game::exe::var::data::data_F8A658);
+                value3 = global<s32>(game::exe::var::data::data_F8A65C);
                 global_F8A6602 = g_F8A660;
                 global_F8A6642 = g_F8A664;
             }
             else {
-                const u32 value6 = global<u32>(0xF8A67C);
+                const u32 value6 = global<u32>(game::exe::var::data::data_F8A67C);
                 if (!(value6 & 1)) {
                     const u32 value7 = value6 | 1;
-                    global<u32>(0xF8A67C) = value7;
+                    global<u32>(game::exe::var::data::data_F8A67C) = value7;
                     g_F8A66C = 0.0f;
                     g_F8A670 = 1.0f;
                     g_F8A674 = 0.0f;
                     g_F8A678 = 1.0f;
                     if (!(value7 & 1)) {
-                        global<u32>(0xF8A67C) = value7 | 1;
+                        global<u32>(game::exe::var::data::data_F8A67C) = value7 | 1;
                         g_F8A66C = 0.0f;
                         g_F8A670 = 1.0f;
                         g_F8A674 = 0.0f;
                         g_F8A678 = 1.0f;
                     }
                 }
-                value2 = global<s32>(0xF8A66C);
-                value3 = global<s32>(0xF8A670);
-                global_F8A6602 = global<s32>(0xF8A674);
-                global_F8A6642 = global<s32>(0xF8A678);
+                value2 = global<s32>(game::exe::var::data::data_F8A66C);
+                value3 = global<s32>(game::exe::var::data::data_F8A670);
+                global_F8A6602 = global<s32>(game::exe::var::data::data_F8A674);
+                global_F8A6642 = global<s32>(game::exe::var::data::data_F8A678);
             }
             lineRgbaFloats = exe::DebugDraw_LineRgbaFloats(&debugDraw, &debugDraw.field_C, value2, value3, global_F8A6602, global_F8A6642, value2, value3, global_F8A6602, global_F8A6642);
         }
@@ -213,7 +213,7 @@ void BotTaskTorpedo_DebugDraw(BotTaskTorpedo* self) {
     debugDraw.field_8 = unit_3FC->field_104;
     if (0.0f > x4) x4 += 6.2831855f;
     debugDraw.field_30 = float(std::cos(double(x4)));
-    const u32 value8 = global<u32>(0xF8A668);
+    const u32 value8 = global<u32>(game::exe::var::data::data_F8A668);
     debugDraw.field_18 = debugDraw.field_30 * 5e+01f;
     debugDraw.field_1C = 0.0f * 5e+01f;
     debugDraw.field_20 = 5e+01f * float(std::sin(double(x4)));
@@ -225,21 +225,21 @@ void BotTaskTorpedo_DebugDraw(BotTaskTorpedo* self) {
     debugDraw.field_14 = debugDraw.field_2C;
     if (!(value8 & 1)) {
         const u32 value9 = value8 | 1;
-        global<u32>(0xF8A668) = value9;
+        global<u32>(game::exe::var::data::data_F8A668) = value9;
         g_F8A658 = 1.0f;
         g_F8A65C = 0.0f;
-        global<float>(0xF8A660) = 0.0f;
-        global<float>(0xF8A664) = 1.0f;
+        global<float>(game::exe::var::data::data_F8A660) = 0.0f;
+        global<float>(game::exe::var::data::data_F8A664) = 1.0f;
         if (!(value9 & 1)) {
-            global<u32>(0xF8A668) = value9 | 1;
+            global<u32>(game::exe::var::data::data_F8A668) = value9 | 1;
             g_F8A658 = 1.0f;
             g_F8A65C = 0.0f;
-            global<float>(0xF8A660) = 0.0f;
-            global<float>(0xF8A664) = 1.0f;
+            global<float>(game::exe::var::data::data_F8A660) = 0.0f;
+            global<float>(game::exe::var::data::data_F8A664) = 1.0f;
         }
     }
-    const s32 value10 = global<s32>(0xF8A658);
-    const s32 value11 = global<s32>(0xF8A65C);
+    const s32 value10 = global<s32>(game::exe::var::data::data_F8A658);
+    const s32 value11 = global<s32>(game::exe::var::data::data_F8A65C);
     const s32 global_F8A6603 = g_F8A660;
     const s32 global_F8A6643 = g_F8A664;
     exe::DebugDraw_LineRgbaFloats(&debugDraw, &debugDraw.field_C, value10, value11, global_F8A6603, global_F8A6643, value10, value11, global_F8A6603, global_F8A6643);
@@ -301,18 +301,18 @@ void BotTaskTorpedo_DestructBody(BotTaskTorpedo* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9D31B0, "auto_ai", "BotStateTorpedoAim_HoldFlag", GAME_MEMBER(BotStateTorpedoAim_HoldFlag)},
-    {0x9D31D0, "auto_ai", "BotTaskTorpedo_IsAttackState", GAME_MEMBER(BotTaskTorpedo_IsAttackState)},
-    {0x9D3210, "auto_ai", "BotTaskTorpedo_IsEngaged", GAME_MEMBER(BotTaskTorpedo_IsEngaged)},
-    {0x9D3270, "auto_ai", "BotTaskTorpedo_HitNotice", GAME_MEMBER(BotTaskTorpedo_HitNotice)},
-    {0x9D3280, "auto_ai", "BotTaskTorpedo_CommandClass", GAME_STDCALL(BotTaskTorpedo_CommandClass)},
-    {0x9D33A0, "auto_ai", "function_9D33A0", GAME_MEMBER(function_9D33A0)},
-    {0x9D3EF0, "auto_ai", "BotTaskTorpedo_IsCommandStillValid", GAME_MEMBER(BotTaskTorpedo_IsCommandStillValid)},
-    {0x9D4230, "auto_ai", "BotTaskTorpedo_DebugDraw", GAME_MEMBER(BotTaskTorpedo_DebugDraw)},
-    {0x9D4970, "auto_ai", "BotTaskTorpedo_MemberPlacementValue", GAME_MEMBER(BotTaskTorpedo_MemberPlacementValue)},
-    {0x9D49A0, "auto_ai", "BotTaskTorpedo_ArmOrdnanceRelease", GAME_MEMBER(BotTaskTorpedo_ArmOrdnanceRelease)},
-    {0x9D4C90, "auto_ai", "BotTaskTorpedo_Describe", GAME_MEMBER(BotTaskTorpedo_Describe)},
-    {0x9D4DB0, "auto_ai", "BotTaskTorpedo_DestructBody", GAME_MEMBER(BotTaskTorpedo_DestructBody)},
+    {EXE_ROW(fn::ai::BotStateTorpedoAim_HoldFlag), "auto_ai", "BotStateTorpedoAim_HoldFlag", GAME_MEMBER(BotStateTorpedoAim_HoldFlag)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_IsAttackState), "auto_ai", "BotTaskTorpedo_IsAttackState", GAME_MEMBER(BotTaskTorpedo_IsAttackState)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskTorpedo_IsEngaged), "auto_ai", "BotTaskTorpedo_IsEngaged", GAME_MEMBER(BotTaskTorpedo_IsEngaged)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_HitNotice), "auto_ai", "BotTaskTorpedo_HitNotice", GAME_MEMBER(BotTaskTorpedo_HitNotice)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_CommandClass), "auto_ai", "BotTaskTorpedo_CommandClass", GAME_STDCALL(BotTaskTorpedo_CommandClass)},
+    {EXE_ROW(fn::ai::function_9D33A0), "auto_ai", "function_9D33A0", GAME_MEMBER(function_9D33A0)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_IsCommandStillValid), "auto_ai", "BotTaskTorpedo_IsCommandStillValid", GAME_MEMBER(BotTaskTorpedo_IsCommandStillValid)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_DebugDraw), "auto_ai", "BotTaskTorpedo_DebugDraw", GAME_MEMBER(BotTaskTorpedo_DebugDraw)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_MemberPlacementValue), "auto_ai", "BotTaskTorpedo_MemberPlacementValue", GAME_MEMBER(BotTaskTorpedo_MemberPlacementValue)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_ArmOrdnanceRelease), "auto_ai", "BotTaskTorpedo_ArmOrdnanceRelease", GAME_MEMBER(BotTaskTorpedo_ArmOrdnanceRelease)},
+    {EXE_ROW(fn::ai::BotTaskTorpedo_Describe), "auto_ai", "BotTaskTorpedo_Describe", GAME_MEMBER(BotTaskTorpedo_Describe)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskTorpedo_DestructBody), "auto_ai", "BotTaskTorpedo_DestructBody", GAME_MEMBER(BotTaskTorpedo_DestructBody)},
 };
 extern "C" const x32::Fn k3a_009D3210 = GAME_MEMBER(BotTaskTorpedo_IsEngaged); extern "C" void k3_009D3210(x32::Cpu& c) { k3a_009D3210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D4DB0 = GAME_MEMBER(BotTaskTorpedo_DestructBody); extern "C" void k3_009D4DB0(x32::Cpu& c) { k3a_009D4DB0(c); }   // K3 direct target

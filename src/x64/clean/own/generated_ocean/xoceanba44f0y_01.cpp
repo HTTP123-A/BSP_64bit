@@ -143,7 +143,7 @@ void OceanWaterParticles_Initialize(OceanWaterParticles* self) {
         }
         u32 global_E13A88 = g_E13A88;
         if (global_E13A88 >= 624u) {
-            exe::RandomState_Refill(0xE13A88u);
+            exe::RandomState_Refill(game::exe::var::ocean::dustRandomState);
             global_E13A88 = g_E13A88;
         }
         const u32 entry_E13A8C = table_E13A8C[s32(global_E13A88)];
@@ -161,7 +161,7 @@ void OceanWaterParticles_Initialize(OceanWaterParticles* self) {
             g_0 = 3;
         }
         if (global_E13A882 >= 624u) {
-            exe::RandomState_Refill(0xE13A88u);
+            exe::RandomState_Refill(game::exe::var::ocean::dustRandomState);
             global_E13A882 = g_E13A88;
         }
         const u32 entry_E13A8C2 = table_E13A8C[s32(global_E13A882)];
@@ -179,7 +179,7 @@ void OceanWaterParticles_Initialize(OceanWaterParticles* self) {
             g_0 = 3;
         }
         if (global_E13A883 >= 624u) {
-            exe::RandomState_Refill(0xE13A88u);
+            exe::RandomState_Refill(game::exe::var::ocean::dustRandomState);
             global_E13A883 = g_E13A88;
         }
         const u32 entry_E13A8C3 = table_E13A8C[s32(global_E13A883)];
@@ -330,8 +330,8 @@ void OceanWaveField_BuildProjectedGridMesh(OceanWaveField* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBA44F0, "auto_ocean", "OceanWaterParticles_Initialize", GAME_MEMBER(OceanWaterParticles_Initialize)},
-    {0xBA5240, "auto_ocean", "OceanWaveField_BuildProjectedGridMesh", GAME_MEMBER(OceanWaveField_BuildProjectedGridMesh)},
+    {EXE_ROW(fn::ocean::initialize), "auto_ocean", "OceanWaterParticles_Initialize", GAME_MEMBER(OceanWaterParticles_Initialize)},
+    {EXE_ROW(fn::models::BSP_OceanWaveField_BuildProjectedGridMesh), "auto_ocean", "OceanWaveField_BuildProjectedGridMesh", GAME_MEMBER(OceanWaveField_BuildProjectedGridMesh)},
 };
 const bool installed = install(rows);
 }  // namespace

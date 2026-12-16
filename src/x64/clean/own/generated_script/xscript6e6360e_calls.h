@@ -4,7 +4,7 @@
 #include "xscript6e6360e_types.h"
 
 namespace game::xscript6e6360e {
-constexpr u32 kText_skilllevel = 0xCF9CD8;   // "skilllevel"
+constexpr u32 kText_skilllevel = game::exe::var::text::skilllevel;   // "skilllevel"
 namespace exe {
 
 }

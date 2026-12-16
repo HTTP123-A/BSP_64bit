@@ -40,7 +40,7 @@ void VFS_RegisterExtensionPrefix(VFS* self, s32 arg1, s32 arg2) {
         } while (value < s32(addressOf(object)));
         object = pointer<Object_12>(at<s32>(&string, 8));
     }
-    if (!object2) object2 = pointer<Object_13>(0x109CEF0);
+    if (!object2) object2 = pointer<Object_13>(game::exe::var::data::data_109CEF0);
     if (at<u8>(object2, s32(addressOf(object)) + -1) != 47) exe::NativeString_AppendByte(advance(&string, 8), 47);
     exe::VfsExtensionPrefixPair_CopyConstruct(advance(&string, 16), &string);
     u32 local2[3]{};
@@ -55,7 +55,7 @@ void VFS_RegisterPrioritizedMount(VFS* self, Object_12* object, Object_14* objec
     struct { Path part; u8 rest[4]; } path_{};
     Path& path = path_.part;
     exe::Path_CanonicalizeMountName(&path, object2);
-    exe::NativeString_TrimRightSet(&path, 0xce7898);
+    exe::NativeString_TrimRightSet(&path, s32(game::exe::var::rdata::rdata_CE7898));
     struct { String part; u8 rest[8]; } string_{};
     String& string = string_.part;
     string.length = 0;
@@ -83,9 +83,9 @@ Object_12* VFS_MountSystemPath(VFS* self, Object_17* path, Object_14* root, s32 
     }
     result->field_10 = minusOne;
     s32 value_4 = root->field_4;
-    if (value_4 == 0) value_4 = 0x109cef0;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_109CEF0;
     s32 value_42 = path->field_4;
-    if (value_42 == 0) value_42 = 0x109cef0;
+    if (value_42 == 0) value_42 = game::exe::var::data::data_109CEF0;
     exe::function_4254B0(value_4, kText_cFileSystem_Mount_deviceid_d_filearchive, minusOne, result, value_42, value_4);
     exe::VFS_RegisterPrioritizedMount(self, result, root, priority, zero);
     return result;
@@ -149,7 +149,7 @@ void VFS_UnregisterSearchGroupValue(VFS* self, String* string, String* string2, 
         for (s32 i = 0; i < length2; ++i) {
             if (characters[i] == 92) characters[i] = 47;
         }
-        if (!characters) characters = pointer<char>(0x109CEF0);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_109CEF0);
         if (characters[length2 - 1] != 47) {
             exe::NativeString_AppendByte(&string3, 47);
             length2 = string3.length;
@@ -323,7 +323,7 @@ void VFS_RegisterSearchGroupValue(VFS* self, String* string, String* string2, s3
         for (s32 i = 0; i < length2; ++i) {
             if (characters[i] == 92) characters[i] = 47;
         }
-        if (!characters) characters = pointer<char>(0x109CEF0);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_109CEF0);
         if (characters[length2 - 1] != 47) {
             exe::NativeString_AppendByte(&string3, 47);
             length2 = string3.length;
@@ -445,7 +445,7 @@ void VFS_RegisterSearchDirectory(VFS* self, String* string, String* string2) {
     for (s32 i = 0; i < length2; ++i) {
         if (characters[i] == 92) characters[i] = 47;
     }
-    auto* p = characters ? characters : pointer<char>(0x109CEF0);
+    auto* p = characters ? characters : pointer<char>(game::exe::var::data::data_109CEF0);
     if (p[length2 - 1] != 47) {
         exe::NativeString_AppendByte(&string3, 47);
         characters = string3.characters.get();
@@ -459,18 +459,18 @@ void VFS_RegisterSearchDirectory(VFS* self, String* string, String* string2) {
 }
 
 x32::Rep rows[] = {
-    {0xBE13E0, "auto_scene", "VfsSearchGroupPayload_CopyConstruct", GAME_MEMBER(VfsSearchGroupPayload_CopyConstruct)},
-    {0xBE1480, "auto_scene", "VFS_RegisterExtensionPrefix", GAME_MEMBER(VFS_RegisterExtensionPrefix)},
-    {0xBE1740, "auto_scene", "VFS_RegisterPrioritizedMount", GAME_MEMBER(VFS_RegisterPrioritizedMount)},
-    {0xBE1890, "auto_scene", "VFS_MountSystemPath", GAME_MEMBER(VFS_MountSystemPath)},
-    {0xBE19E0, "auto_scene", "VFSRequestList_ClearStorage", GAME_MEMBER(VFSRequestList_ClearStorage)},
-    {0xBE1AC0, "auto_scene", "VfsSearchGroupList_EraseNode", GAME_MEMBER(VfsSearchGroupList_EraseNode)},
-    {0xBE1B90, "auto_scene", "VFS_UnregisterSearchGroupValue", GAME_MEMBER(VFS_UnregisterSearchGroupValue)},
-    {0xBE1D60, "auto_scene", "VFSRequestList_DestroyStorage", GAME_MEMBER(VFSRequestList_DestroyStorage)},
-    {0xBE1DC0, "auto_scene", "NativeVfsManager_ConstructStorage", GAME_MEMBER(NativeVfsManager_ConstructStorage)},
-    {0xBE2310, "auto_scene", "VFS_RegisterSearchGroupValue", GAME_MEMBER(VFS_RegisterSearchGroupValue)},
-    {0xBE25E0, "auto_scene", "VFS_RegisterSearchExtension", GAME_MEMBER(VFS_RegisterSearchExtension)},
-    {0xBE2600, "auto_scene", "VFS_RegisterSearchDirectory", GAME_MEMBER(VFS_RegisterSearchDirectory)},
+    {EXE_ROW(fn::scene::VfsSearchGroupPayload_CopyConstruct), "auto_scene", "VfsSearchGroupPayload_CopyConstruct", GAME_MEMBER(VfsSearchGroupPayload_CopyConstruct)},
+    {EXE_ROW(fn::scene::VFS_RegisterExtensionPrefix), "auto_scene", "VFS_RegisterExtensionPrefix", GAME_MEMBER(VFS_RegisterExtensionPrefix)},
+    {EXE_ROW(fn::files::BSP_VFS_RegisterPrioritizedMount), "auto_scene", "VFS_RegisterPrioritizedMount", GAME_MEMBER(VFS_RegisterPrioritizedMount)},
+    {EXE_ROW(fn::files::BSP_VFS_MountSystemPath), "auto_scene", "VFS_MountSystemPath", GAME_MEMBER(VFS_MountSystemPath)},
+    {EXE_ROW(fn::files::BSP_VFSRequestList_ClearStorage), "auto_scene", "VFSRequestList_ClearStorage", GAME_MEMBER(VFSRequestList_ClearStorage)},
+    {EXE_ROW(fn::files::BSP_VfsSearchGroupList_EraseNode), "auto_scene", "VfsSearchGroupList_EraseNode", GAME_MEMBER(VfsSearchGroupList_EraseNode)},
+    {EXE_ROW(fn::scene::VFS_UnregisterSearchGroupValue), "auto_scene", "VFS_UnregisterSearchGroupValue", GAME_MEMBER(VFS_UnregisterSearchGroupValue)},
+    {EXE_ROW(fn::scene::VFSRequestList_DestroyStorage), "auto_scene", "VFSRequestList_DestroyStorage", GAME_MEMBER(VFSRequestList_DestroyStorage)},
+    {EXE_ROW(fn::files::BSP_NativeVfsManager_ConstructStorage), "auto_scene", "NativeVfsManager_ConstructStorage", GAME_MEMBER(NativeVfsManager_ConstructStorage)},
+    {EXE_ROW(fn::files::BSP_VFS_RegisterSearchGroupValue), "auto_scene", "VFS_RegisterSearchGroupValue", GAME_MEMBER(VFS_RegisterSearchGroupValue)},
+    {EXE_ROW(fn::scene::VFS_RegisterSearchExtension), "auto_scene", "VFS_RegisterSearchExtension", GAME_MEMBER(VFS_RegisterSearchExtension)},
+    {EXE_ROW(fn::scene::VFS_RegisterSearchDirectory), "auto_scene", "VFS_RegisterSearchDirectory", GAME_MEMBER(VFS_RegisterSearchDirectory)},
 };
 extern "C" const x32::Fn k3a_00BE1740 = GAME_MEMBER(VFS_RegisterPrioritizedMount); extern "C" void k3_00BE1740(x32::Cpu& c) { k3a_00BE1740(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE1890 = GAME_MEMBER(VFS_MountSystemPath); extern "C" void k3_00BE1890(x32::Cpu& c) { k3a_00BE1890(c); }   // K3 direct target

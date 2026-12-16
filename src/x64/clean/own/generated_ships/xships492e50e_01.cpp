@@ -127,12 +127,12 @@ void LandingLane_Tick(LandingLane* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x492E50, "auto_ships", "function_492E50", GAME_MEMBER(function_492E50)},
-    {0x4942E0, "auto_ships", "function_4942E0", GAME_MEMBER(function_4942E0)},
-    {0x499CA0, "auto_ships", "function_499CA0", GAME_CDECL(function_499CA0)},
-    {0x499CE0, "auto_ships", "function_499CE0", GAME_CDECL(function_499CE0)},
-    {0x49A1E0, "auto_ships", "function_49A1E0", GAME_CDECL(function_49A1E0)},
-    {0x49A410, "auto_ships", "LandingLane_Tick", GAME_MEMBER(LandingLane_Tick)},
+    {EXE_ROW(fn::ships::fn_492E50), "auto_ships", "function_492E50", GAME_MEMBER(function_492E50)},
+    {EXE_ROW(fn::ships::fn_4942E0), "auto_ships", "function_4942E0", GAME_MEMBER(function_4942E0)},
+    {EXE_ROW(fn::ships::fn_499CA0), "auto_ships", "function_499CA0", GAME_CDECL(function_499CA0)},
+    {EXE_ROW(fn::ships::fn_499CE0), "auto_ships", "function_499CE0", GAME_CDECL(function_499CE0)},
+    {EXE_ROW(fn::ships::fn_49A1E0), "auto_ships", "function_49A1E0", GAME_CDECL(function_49A1E0)},
+    {EXE_ROW(fn::ships::LandingLane_Tick), "auto_ships", "LandingLane_Tick", GAME_MEMBER(LandingLane_Tick)},
 };
 extern "C" const x32::Fn k3a_00492E50 = GAME_MEMBER(function_492E50); extern "C" void k3_00492E50(x32::Cpu& c) { k3a_00492E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004942E0 = GAME_MEMBER(function_4942E0); extern "C" void k3_004942E0(x32::Cpu& c) { k3a_004942E0(c); }   // K3 direct target

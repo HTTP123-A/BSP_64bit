@@ -20,9 +20,9 @@ void Win32Platform_Slot1C_NoOp(u32) {
 }
 
 x32::Rep rows[] = {
-    {0xBEC150, "lanec_shared", "Win32Platform_Slot14_ReturnTrue", GAME_STDCALL(Win32Platform_Slot14_ReturnTrue)},
-    {0xBEC180, "lanec_shared", "Win32Platform_Slot18_ReturnFalse", GAME_STDCALL(Win32Platform_Slot18_ReturnFalse)},
-    {0xBEC190, "lanec_shared", "Win32Platform_Slot1C_NoOp", GAME_STDCALL(Win32Platform_Slot1C_NoOp)},
+    {EXE_ROW(fn::shared::Win32Platform_Slot14_ReturnTrue), "lanec_shared", "Win32Platform_Slot14_ReturnTrue", GAME_STDCALL(Win32Platform_Slot14_ReturnTrue)},
+    {EXE_ROW(fn::shared::Win32Platform_Slot18_ReturnFalse), "lanec_shared", "Win32Platform_Slot18_ReturnFalse", GAME_STDCALL(Win32Platform_Slot18_ReturnFalse)},
+    {EXE_ROW(fn::shared::Win32Platform_Slot1C_NoOp), "lanec_shared", "Win32Platform_Slot1C_NoOp", GAME_STDCALL(Win32Platform_Slot1C_NoOp)},
 };
 const bool installed = install(rows);
 }  // namespace

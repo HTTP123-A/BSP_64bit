@@ -6,7 +6,7 @@ namespace game::xsharedcd5130e {
 namespace {
 // CD5130
 s32 function_CD5130() {
-    exe::BotTaskFactory_Register(0xF8A584u, kText_moveto);
+    exe::BotTaskFactory_Register(game::exe::var::data::data_F8A584, kText_moveto);
     g_F8A584 = kTable_BotTaskMoveToFactory;
     return exe::function_BF6FF5(kFunction_CE0020);
 }
@@ -43,7 +43,7 @@ s32 function_CD56A0() {
 
 // CD56E0
 s32 function_CD56E0() {
-    exe::function_BF7CD1(0xF8A750u, 12, 8, kFunction_978D00, kFunction_976360);
+    exe::function_BF7CD1(game::exe::var::ai::hintsOfPartyValue, 12, 8, kFunction_978D00, kFunction_976360);
     return exe::function_BF6FF5(kFunction_CE0330);
 }
 
@@ -86,13 +86,13 @@ bool function_CD5810() {
 
 // CD59F0
 s32 function_CD59F0() {
-    exe::function_BF7CD1(0xF8A9E8u, 12, 8, kFunction_A1E990, 0xa16e00);
+    exe::function_BF7CD1(game::exe::var::ai::groupsOfPartyValue, 12, 8, kFunction_A1E990, s32(game::exe::fn::shared::fn_A16E00));
     return exe::function_BF6FF5(kFunction_CE0490);
 }
 
 // CD5A20
 s32 function_CD5A20() {
-    exe::function_BF7CD1(0xF8AA48u, 12, 3, kFunction_A1E990, 0xa16e00);
+    exe::function_BF7CD1(game::exe::var::ai::groupsOfSideValue, 12, 3, kFunction_A1E990, s32(game::exe::fn::shared::fn_A16E00));
     return exe::function_BF6FF5(kFunction_CE04B0);
 }
 
@@ -112,7 +112,7 @@ s32 function_CD5A80() {
 
 // CD5B30
 s32 function_CD5B30() {
-    exe::function_BF7CD1(0xF8AB08u, 12, 7, kFunction_A31910, kFunction_A31920);
+    exe::function_BF7CD1(game::exe::var::data::data_F8AB08, 12, 7, kFunction_A31910, kFunction_A31920);
     return exe::function_BF6FF5(kFunction_CE04F0);
 }
 
@@ -128,19 +128,19 @@ s32 function_CD6290() {
     if (characters) std::memcpy(characters, pointer<void>(kText_CDESI), u32(g_F8ACF8.length + 1));
     g_F8AD00 = 0;
     g_F8AD04 = 0;
-    as<String>(&g_F8AD08)->construct(pointer<char>(0xD08204u));
+    as<String>(&g_F8AD08)->construct(pointer<char>(game::exe::var::rdata::rdata_D08204));
     g_F8AD10 = 3;
     g_F8AD14 = 0;
-    as<String>(&g_F8AD18)->construct(pointer<char>(0xD16604u));
+    as<String>(&g_F8AD18)->construct(pointer<char>(game::exe::var::rdata::rdata_D16604));
     g_F8AD20 = 1;
     g_F8AD24 = 0;
-    as<String>(&g_F8AD28)->construct(pointer<char>(0xD162D4u));
+    as<String>(&g_F8AD28)->construct(pointer<char>(game::exe::var::rdata::rdata_D162D4));
     g_F8AD30 = 2;
     g_F8AD34 = 0;
-    as<String>(&g_F8AD38)->construct(pointer<char>(0xD16524u));
+    as<String>(&g_F8AD38)->construct(pointer<char>(game::exe::var::rdata::rdata_D16524));
     g_F8AD40 = 4;
     g_F8AD44 = 0;
-    as<String>(&g_F8AD48)->construct(pointer<char>(0xD16528u));
+    as<String>(&g_F8AD48)->construct(pointer<char>(game::exe::var::rdata::rdata_D16528));
     g_F8AD50 = 5;
     g_F8AD54 = 0;
     as<String>(&g_F8AD58)->construct(pointer<char>(kText_DE));
@@ -225,18 +225,18 @@ s32 function_CD6290() {
 }
 
 x32::Rep rows[] = {
-    {0xCD5130, "auto_mixed", "function_CD5130", GAME_STDCALL(function_CD5130)},
-    {0xCD5660, "auto_mixed", "function_CD5660", GAME_STDCALL(function_CD5660)},
-    {0xCD56A0, "auto_mixed", "function_CD56A0", GAME_STDCALL(function_CD56A0)},
-    {0xCD56E0, "auto_mixed", "function_CD56E0", GAME_STDCALL(function_CD56E0)},
-    {0xCD5810, "auto_mixed", "function_CD5810", GAME_STDCALL(function_CD5810)},
-    {0xCD59F0, "auto_mixed", "function_CD59F0", GAME_STDCALL(function_CD59F0)},
-    {0xCD5A20, "auto_mixed", "function_CD5A20", GAME_STDCALL(function_CD5A20)},
-    {0xCD5A50, "auto_mixed", "function_CD5A50", GAME_STDCALL(function_CD5A50)},
-    {0xCD5A80, "auto_mixed", "function_CD5A80", GAME_STDCALL(function_CD5A80)},
-    {0xCD5B30, "auto_mixed", "function_CD5B30", GAME_STDCALL(function_CD5B30)},
-    {0xCD5B60, "auto_mixed", "function_CD5B60", GAME_STDCALL(function_CD5B60)},
-    {0xCD6290, "auto_mixed", "function_CD6290", GAME_STDCALL(function_CD6290)},
+    {EXE_ROW(fn::mixed::function_CD5130), "auto_mixed", "function_CD5130", GAME_STDCALL(function_CD5130)},
+    {EXE_ROW(fn::mixed::function_CD5660), "auto_mixed", "function_CD5660", GAME_STDCALL(function_CD5660)},
+    {EXE_ROW(fn::mixed::function_CD56A0), "auto_mixed", "function_CD56A0", GAME_STDCALL(function_CD56A0)},
+    {EXE_ROW(fn::mixed::function_CD56E0), "auto_mixed", "function_CD56E0", GAME_STDCALL(function_CD56E0)},
+    {EXE_ROW(fn::mixed::function_CD5810), "auto_mixed", "function_CD5810", GAME_STDCALL(function_CD5810)},
+    {EXE_ROW(fn::mixed::function_CD59F0), "auto_mixed", "function_CD59F0", GAME_STDCALL(function_CD59F0)},
+    {EXE_ROW(fn::mixed::function_CD5A20), "auto_mixed", "function_CD5A20", GAME_STDCALL(function_CD5A20)},
+    {EXE_ROW(fn::mixed::function_CD5A50), "auto_mixed", "function_CD5A50", GAME_STDCALL(function_CD5A50)},
+    {EXE_ROW(fn::mixed::function_CD5A80), "auto_mixed", "function_CD5A80", GAME_STDCALL(function_CD5A80)},
+    {EXE_ROW(fn::mixed::function_CD5B30), "auto_mixed", "function_CD5B30", GAME_STDCALL(function_CD5B30)},
+    {EXE_ROW(fn::mixed::function_CD5B60), "auto_mixed", "function_CD5B60", GAME_STDCALL(function_CD5B60)},
+    {EXE_ROW(fn::mixed::function_CD6290), "auto_mixed", "function_CD6290", GAME_STDCALL(function_CD6290)},
 };
 const bool installed = install(rows);
 }  // namespace

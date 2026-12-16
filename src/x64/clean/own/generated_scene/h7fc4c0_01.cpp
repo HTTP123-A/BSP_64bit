@@ -31,7 +31,7 @@ bool Profile_IsUnlockSatisfied(Profile* self, const String* words) {
 }
 
 x32::Rep rows[] = {
-    {0x7FC4C0, "auto_scene", "Profile_IsUnlockSatisfied", GAME_MEMBER(Profile_IsUnlockSatisfied)},
+    {EXE_ROW(fn::profile::isUnlockSatisfied), "auto_scene", "Profile_IsUnlockSatisfied", GAME_MEMBER(Profile_IsUnlockSatisfied)},
 };
 extern "C" const x32::Fn k3a_007FC4C0 = GAME_MEMBER(Profile_IsUnlockSatisfied); extern "C" void k3_007FC4C0(x32::Cpu& c) { k3a_007FC4C0(c); }   // K3 direct target
 const bool installed = install(rows);

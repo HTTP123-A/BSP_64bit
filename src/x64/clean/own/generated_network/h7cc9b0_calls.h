@@ -5,8 +5,8 @@
 namespace game::h7cc9b0 {
 
 namespace exe {
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 Transform_SetIdentity(Word self, Word a1) { return callVia<s32>(k3_0075B500, 0x75B500, self, {a1}); }
-inline Object_2* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_2*>(0x964790, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 Transform_SetIdentity(Word self, Word a1) { return callVia<s32>(k3_0075B500, game::exe::fn::other::BSP_Transform_SetIdentity_0075b500, self, {a1}); }
+inline Object_2* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_2*>(game::exe::fn::unitClass::byNumber, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

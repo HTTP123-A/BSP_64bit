@@ -36,8 +36,8 @@ void SoundResourceCacheRecord_Append_Provisional(SoundResourceCacheRecord* self,
 }
 
 x32::Rep rows[] = {
-    {0xA84450, "auto_sound", "SoundResourceCacheRecords_Reserve", GAME_MEMBER(SoundResourceCacheRecords_Reserve)},
-    {0xA84530, "auto_sound", "SoundResourceCacheRecord_Append_Provisional", GAME_MEMBER(SoundResourceCacheRecord_Append_Provisional)},
+    {EXE_ROW(fn::files::BSP_SoundResourceCacheRecords_Reserve), "auto_sound", "SoundResourceCacheRecords_Reserve", GAME_MEMBER(SoundResourceCacheRecords_Reserve)},
+    {EXE_ROW(fn::files::BSP_SoundResourceCacheRecord_Append_Provisional), "auto_sound", "SoundResourceCacheRecord_Append_Provisional", GAME_MEMBER(SoundResourceCacheRecord_Append_Provisional)},
 };
 extern "C" const x32::Fn k3a_00A84450 = GAME_MEMBER(SoundResourceCacheRecords_Reserve); extern "C" void k3_00A84450(x32::Cpu& c) { k3a_00A84450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A84530 = GAME_MEMBER(SoundResourceCacheRecord_Append_Provisional); extern "C" void k3_00A84530(x32::Cpu& c) { k3a_00A84530(c); }   // K3 direct target

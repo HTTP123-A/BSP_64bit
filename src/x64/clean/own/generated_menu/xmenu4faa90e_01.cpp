@@ -36,7 +36,7 @@ void TacticalLibraryScreen_BuildEntryIndex(TacticalLibraryScreen* self) {
         if (value >= value3) break;
         auto* child_3C82 = self->field_3C8.get();
         const s32 value4 = at<s32>(self->field_3C8, value2 + 52);
-        if (value4 != 0 && exe::stricmp(value4, 0xce3a0c) != 0) {
+        if (value4 != 0 && exe::stricmp(value4, s32(game::exe::var::strings::empty)) != 0) {
             auto* child_3C83 = self->field_3C8.get();
             if (!exe::Profile_IsUnlockSatisfied(g_E188A8 + 1616, advance(self->field_3C8.get(), value2 + 48))) {
                 auto* child_3C84 = self->field_3C8.get();
@@ -148,7 +148,7 @@ void TacticalLibraryCarousel_StepBack(TacticalLibraryCarousel* self) {
         if (exe::function_A9CA00(g_E198AC->tacticalLibraryScreen_70->listbox) != 0) {
             auto* result = callVirtual<Object_19*>(pointer<void>(exe::function_A9CA00(g_E198AC->tacticalLibraryScreen_70->listbox)), 10);
             s32 value_4 = result->field_4;
-            if (value_4 == 0) value_4 = 0xe18d78;
+            if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
             const s32 result2 = exe::function_BF8417(value_4);
             auto* tacticalLibraryScreen_70 = g_E198AC->tacticalLibraryScreen_70.get();
             at<s32>(tacticalLibraryScreen_70, result2 * 4 + 312) = tacticalLibraryScreen_70->field_434;
@@ -170,7 +170,7 @@ void TacticalLibraryCarousel_StepForward(TacticalLibraryCarousel* self) {
         if (exe::function_A9CA00(g_E198AC->tacticalLibraryScreen_70->listbox) != 0) {
             auto* result = callVirtual<Object_21*>(pointer<void>(exe::function_A9CA00(g_E198AC->tacticalLibraryScreen_70->listbox)), 10);
             s32 value_4 = result->field_4;
-            if (value_4 == 0) value_4 = 0xe18d78;
+            if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
             const s32 result2 = exe::function_BF8417(value_4);
             auto* tacticalLibraryScreen_70 = g_E198AC->tacticalLibraryScreen_70.get();
             at<s32>(tacticalLibraryScreen_70, result2 * 4 + 312) = tacticalLibraryScreen_70->field_434;
@@ -187,7 +187,7 @@ bool TacticalLibrary_OrderOfBattleContains(s32 arg1, s32 arg2, s32 arg3) {
         auto* child_4 = object->field_4.get();
         if (!child_4 || value >= u32(object->field_8 - s32(addressOf(child_4)) >> 3)) return false;
         s32 value2 = at<s32>(object->field_4, s32(value) * 8 + 4);
-        if (value2 == 0) value2 = 0xe18d78;
+        if (value2 == 0) value2 = game::exe::var::data::emptyText;
         if (arg3 == exe::function_BF8417(value2)) return true;
         ++value;
     }
@@ -197,18 +197,18 @@ bool TacticalLibrary_OrderOfBattleContains(s32 arg1, s32 arg2, s32 arg3) {
 void enter_4FB1F0(Cpu& c) { enterPrivate(c, 0, [&] { return NativeString_ToUpperAscii(incoming<String*>(c.ecx), incoming<u32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x4FAA90, "auto_menu", "OwnedObject_Delete", GAME_MEMBER(OwnedObject_Delete)},
-    {0x4FAAC0, "auto_menu", "TacticalLibraryEntries_FindIndexById", GAME_STDCALL(TacticalLibraryEntries_FindIndexById)},
-    {0x4FAC50, "auto_menu", "TacticalLibraryScreen_BuildEntryIndex", GAME_MEMBER(TacticalLibraryScreen_BuildEntryIndex)},
-    {0x4FAE70, "auto_menu", "TacticalLibraryScreen_CountAcademyEntries", GAME_MEMBER(TacticalLibraryScreen_CountAcademyEntries)},
-    {0x4FB090, "auto_menu", "TacticalLibrary_FindEntryById", GAME_MEMBER(TacticalLibrary_FindEntryById)},
-    {0x4FB150, "auto_menu", "IconAtlas_ApplyById", GAME_MEMBER(IconAtlas_ApplyById)},
-    {0x4FB1F0, "auto_menu", "NativeString_ToUpperAscii", enter_4FB1F0},
-    {0x4FBE90, "auto_menu", "TacticalLibraryScreen_SetMapsAvailable", GAME_MEMBER(TacticalLibraryScreen_SetMapsAvailable)},
-    {0x4FC070, "auto_menu", "IconAtlas_ApplyByName", GAME_MEMBER(IconAtlas_ApplyByName)},
-    {0x4FC720, "auto_menu", "TacticalLibraryCarousel_StepBack", GAME_MEMBER(TacticalLibraryCarousel_StepBack)},
-    {0x4FC7A0, "auto_menu", "TacticalLibraryCarousel_StepForward", GAME_MEMBER(TacticalLibraryCarousel_StepForward)},
-    {0x4FC840, "auto_menu", "TacticalLibrary_OrderOfBattleContains", GAME_STDCALL(TacticalLibrary_OrderOfBattleContains)},
+    {EXE_ROW(fn::menu::OwnedObject_Delete), "auto_menu", "OwnedObject_Delete", GAME_MEMBER(OwnedObject_Delete)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryEntries_FindIndexById), "auto_menu", "TacticalLibraryEntries_FindIndexById", GAME_STDCALL(TacticalLibraryEntries_FindIndexById)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_BuildEntryIndex), "auto_menu", "TacticalLibraryScreen_BuildEntryIndex", GAME_MEMBER(TacticalLibraryScreen_BuildEntryIndex)},
+    {EXE_ROW(fn::menu::TacticalLibraryScreen_CountAcademyEntries), "auto_menu", "TacticalLibraryScreen_CountAcademyEntries", GAME_MEMBER(TacticalLibraryScreen_CountAcademyEntries)},
+    {EXE_ROW(fn::other::BSP_TacticalLibrary_FindEntryById), "auto_menu", "TacticalLibrary_FindEntryById", GAME_MEMBER(TacticalLibrary_FindEntryById)},
+    {EXE_ROW(fn::hud::BSP_IconAtlas_ApplyById), "auto_menu", "IconAtlas_ApplyById", GAME_MEMBER(IconAtlas_ApplyById)},
+    {s32(game::exe::fn::other::BSP_NativeString_ToUpperAscii), "auto_menu", "NativeString_ToUpperAscii", enter_4FB1F0},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_SetMapsAvailable), "auto_menu", "TacticalLibraryScreen_SetMapsAvailable", GAME_MEMBER(TacticalLibraryScreen_SetMapsAvailable)},
+    {EXE_ROW(fn::hud::BSP_IconAtlas_ApplyByName), "auto_menu", "IconAtlas_ApplyByName", GAME_MEMBER(IconAtlas_ApplyByName)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryCarousel_StepBack), "auto_menu", "TacticalLibraryCarousel_StepBack", GAME_MEMBER(TacticalLibraryCarousel_StepBack)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryCarousel_StepForward), "auto_menu", "TacticalLibraryCarousel_StepForward", GAME_MEMBER(TacticalLibraryCarousel_StepForward)},
+    {EXE_ROW(fn::other::BSP_TacticalLibrary_OrderOfBattleContains), "auto_menu", "TacticalLibrary_OrderOfBattleContains", GAME_STDCALL(TacticalLibrary_OrderOfBattleContains)},
 };
 extern "C" const x32::Fn k3a_004FAAC0 = GAME_STDCALL(TacticalLibraryEntries_FindIndexById); extern "C" void k3_004FAAC0(x32::Cpu& c) { k3a_004FAAC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FAC50 = GAME_MEMBER(TacticalLibraryScreen_BuildEntryIndex); extern "C" void k3_004FAC50(x32::Cpu& c) { k3a_004FAC50(c); }   // K3 direct target

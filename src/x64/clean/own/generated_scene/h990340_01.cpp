@@ -50,7 +50,7 @@ s32 StdFilebuf_Overflow(StdBasicStreambuf* self, s32 letter) {
 }
 
 x32::Rep rows[] = {
-    {0x990340, "auto_scene", "StdFilebuf_Overflow", GAME_MEMBER(StdFilebuf_Overflow)},
+    {EXE_ROW(fn::scene::StdFilebuf_Overflow), "auto_scene", "StdFilebuf_Overflow", GAME_MEMBER(StdFilebuf_Overflow)},
 };
 const bool installed = install(rows);
 }  // namespace

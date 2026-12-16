@@ -16,7 +16,7 @@ void enter_74C280(Cpu& c) {
     u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word4C = memory<u32>(entry - 0x4C);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xC87728u;
+    word8 = game::exe::fn::eh::BSP_LandingShip_LoadSavedState;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word28 = ebx;
@@ -24,7 +24,7 @@ void enter_74C280(Cpu& c) {
     word30 = esi;
     word34 = edi;
     esi = ecx;
-    enter(c, entry - 0x34, 0x81F980u, 0x74C2A3u);  // ShipUnit_BindSectionPoints_Provisional
+    enter(c, entry - 0x34, game::exe::fn::ship::bindSectionPoints, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x23);  // ShipUnit_BindSectionPoints_Provisional
     eax = memory<u32>(esi + 0xC0);
     if (eax == 0) goto at74C541;
     if (memory<u32>(eax + 4) != 3) goto at74C541;
@@ -32,16 +32,16 @@ void enter_74C280(Cpu& c) {
     word24 = (entry - 0x48);
     word4C = eax;
     ecx = esi;
-    enter(c, entry - 0x4C, 0x9238A0u, 0x74C2CCu);  // SEntity_GetSavedEntityLuaData
+    enter(c, entry - 0x4C, game::exe::fn::saved::data, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x4C);  // SEntity_GetSavedEntityLuaData
     ecx = entry - 0x20;
-    enter(c, entry - 0x48, 0x4425C0u, 0x74C2D5u);  // LuaReader_Construct
+    enter(c, entry - 0x48, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x55);  // LuaReader_Construct
     eax = (entry - 0x3C);
     ecx = entry - 0x20;
     word4 = 0;
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF9A8u;  // "_landingship"
-    enter(c, entry - 0x3C, 0xBD8E20u, 0x74C2FCu);  // LuaReader_EnterKey
+    memory<u32>(eax + 4) = game::exe::var::text::landingship;  // "_landingship"
+    enter(c, entry - 0x3C, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x7C);  // LuaReader_EnterKey
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 3;
@@ -51,8 +51,8 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF9A0u;  // "nyitva"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C333u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::nyitva;  // "nyitva"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0xB3);  // LuaReader_ReadField
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 3;
@@ -62,8 +62,8 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF998u;  // "horgony"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C36Au);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::horgony;  // "horgony"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0xEA);  // LuaReader_ReadField
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 3;
@@ -73,8 +73,8 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF988u;  // "partraszallas"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C3A1u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::partraszallas;  // "partraszallas"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x121);  // LuaReader_ReadField
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 3;
@@ -84,8 +84,8 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF974u;  // "gyorsPartraszallas"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C3D8u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::gyorsPartraszallas;  // "gyorsPartraszallas"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x158);  // LuaReader_ReadField
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 3;
@@ -94,9 +94,9 @@ void enter_74C280(Cpu& c) {
     eax = (entry - 0x44);
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF964u;  // "partraszalltunk"
+    memory<u32>(eax + 4) = game::exe::var::text::partraszalltunk;  // "partraszalltunk"
     ecx = entry - 0x20;
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C40Fu);  // LuaReader_ReadField
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x18F);  // LuaReader_ReadField
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 2;
@@ -106,8 +106,8 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF954u;  // "rampaElfordulas"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C446u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::rampaElfordulas;  // "rampaElfordulas"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x1C6);  // LuaReader_ReadField
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 2;
@@ -117,8 +117,8 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF948u;  // "lastTalaj"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C47Du);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::lastTalaj;  // "lastTalaj"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x1FD);  // LuaReader_ReadField
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 2;
@@ -128,8 +128,8 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF938u;  // "nyitzarTimer"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C4B4u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::nyitzarTimer;  // "nyitzarTimer"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x234);  // LuaReader_ReadField
     if (memory<u8>(edi) == 0) goto at74C527;
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
@@ -140,8 +140,8 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF92Cu;  // "horgonyPont"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C4F0u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::horgonyPont;  // "horgonyPont"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x270);  // LuaReader_ReadField
     eax = (entry - 0x3C);
     word24 = (entry - 0x3C);
     memory<u32>(eax) = 7;
@@ -151,14 +151,14 @@ void enter_74C280(Cpu& c) {
     ecx = entry - 0x20;
     word24 = (entry - 0x44);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFF91Cu;  // "horgonyMatrix"
-    enter(c, entry - 0x44, 0xBD6830u, 0x74C527u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::horgonyMatrix;  // "horgonyMatrix"
+    enter(c, entry - 0x44, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x2A7);  // LuaReader_ReadField
 at74C527:
     ecx = entry - 0x20;
-    enter(c, entry - 0x34, 0xBD7A20u, 0x74C530u);  // LuaReader_LeaveKeyThunk
+    enter(c, entry - 0x34, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x2B0);  // LuaReader_LeaveKeyThunk
     ecx = entry - 0x20;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x34, 0x441A20u, 0x74C541u);  // LuaReader_DestroyStackInstance
+    enter(c, entry - 0x34, game::exe::fn::saved::endReader, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x2C1);  // LuaReader_DestroyStackInstance
 at74C541:
     eax = memory<u32>(esi + 0xC0);
     if (memory<u32>(eax + 4) != 2) goto at74C57C;
@@ -167,28 +167,28 @@ at74C541:
     if (u16(edi) == 0) goto at74C61D;
     ecx = memory<u16>(eax + 0x12E);
     if (u16(ecx) == 0) goto at74C61D;
-    enter(c, entry - 0x34, 0x521E30u, 0x74C575u);  // EntityHandleTable_Resolve
+    enter(c, entry - 0x34, game::exe::fn::entity::ofHandle, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x2F5);  // EntityHandleTable_Resolve
     ecx = edi;
     goto at74C60F;
 at74C57C:
     ecx = memory<u32>(eax + 8);
-    word38 = 0xCE9238u;  // "LandingPoint"
-    enter(c, entry - 0x38, 0x8F2260u, 0x74C589u);  // ScenePropertyBag_Find
+    word38 = game::exe::var::text::LandingPoint;  // "LandingPoint"
+    enter(c, entry - 0x38, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x309);  // ScenePropertyBag_Find
     edx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(edx + 8);
-    word38 = 0xCE5870u;  // "CommandBuilding"
+    word38 = game::exe::var::text::CommandBuilding;  // "CommandBuilding"
     ebx = eax;
-    enter(c, entry - 0x38, 0x8F2260u, 0x74C59Eu);  // ScenePropertyBag_Find
+    enter(c, entry - 0x38, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x31E);  // ScenePropertyBag_Find
     ebp = eax;
     eax = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(eax + 8);
-    word38 = 0xCFFCACu;  // "SpawnPhase"
-    enter(c, entry - 0x38, 0x8F2260u, 0x74C5B3u);  // ScenePropertyBag_Find
+    word38 = game::exe::var::text::SpawnPhase;  // "SpawnPhase"
+    enter(c, entry - 0x38, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x333);  // ScenePropertyBag_Find
     ecx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(ecx + 8);
-    word38 = 0xCFFC94u;  // "LandingCommanderPlayer"
+    word38 = game::exe::var::text::LandingCommanderPlayer;  // "LandingCommanderPlayer"
     edi = eax;
-    enter(c, entry - 0x38, 0x8F2260u, 0x74C5C8u);  // ScenePropertyBag_Find
+    enter(c, entry - 0x38, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x348);  // ScenePropertyBag_Find
     if (eax == 0) goto at74C5DD;
     if (memory<u32>(eax + 4) != 0) goto at74C5DD;
     edx = memory<u32>(eax + 0xC);
@@ -205,14 +205,14 @@ at74C5FA:
     if (ebx == 0) goto at74C61D;
     if (ebp == 0) goto at74C61D;
     setWord(ecx, memory<u16>(ebp + 0xC));
-    enter(c, entry - 0x34, 0x521E30u, 0x74C60Bu);  // EntityHandleTable_Resolve
+    enter(c, entry - 0x34, game::exe::fn::entity::ofHandle, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x38B);  // EntityHandleTable_Resolve
     setWord(ecx, memory<u16>(ebx + 0xC));
 at74C60F:
     word38 = eax;
-    enter(c, entry - 0x38, 0x521E30u, 0x74C615u);  // EntityHandleTable_Resolve
+    enter(c, entry - 0x38, game::exe::fn::entity::ofHandle, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x395);  // EntityHandleTable_Resolve
     word3C = eax;
     ecx = esi;
-    enter(c, entry - 0x3C, 0x74A990u, 0x74C61Du);  // LandingShip_BeginLandingAtPad
+    enter(c, entry - 0x3C, game::exe::fn::planes::BSP_LandingShip_BeginLandingAtPad, game::exe::fn::planes::BSP_LandingShip_LoadSavedState + 0x39D);  // LandingShip_BeginLandingAtPad
 at74C61D:
     ecx = wordC;
     edi = word34;
@@ -245,7 +245,7 @@ at74FBC0:
     edx = memory<u32>(eax + 8);
     word10 = 1;
     ecx = esi;
-    enter(c, entry - 0x10, edx, 0x74FBCBu);
+    enter(c, entry - 0x10, edx, game::exe::fn::luaTriggerList::invokeByName + 0x1B);
     if (u8(eax) == 0) goto at74FBF5;
     setLow(eax, memory<u8>(esi + 0x24));
     { const u8 old = u8(eax), result = u8(0 - old); setLow(eax, result); carry = old != 0; }
@@ -253,12 +253,12 @@ at74FBC0:
     if ((eax & 0xE1AED0u) == 0) goto at74FBF5;
     word10 = edi;
     ecx = esi + 0x1C;
-    enter(c, entry - 0x10, 0x435C40u, 0x74FBE6u);  // NativeString_EqualsInsensitive
+    enter(c, entry - 0x10, game::exe::fn::menu::equalNames, game::exe::fn::luaTriggerList::invokeByName + 0x36);  // NativeString_EqualsInsensitive
     if (u8(eax) == 0) goto at74FBF5;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
-    enter(c, entry - 0xC, eax, 0x74FBF3u);
+    enter(c, entry - 0xC, eax, game::exe::fn::luaTriggerList::invokeByName + 0x43);
     setLow(ebx, 1);
 at74FBF5:
     esi = memory<u32>(esi + 0xC);
@@ -272,8 +272,8 @@ at74FBFC:
 }
 
 x32::Rep rows[] = {
-    {0x74C280, "auto_ships", "LandingShip_LoadSavedState", enter_74C280},
-    {0x74FBB0, "auto_ships", "LuaTriggerList_InvokeByName", enter_74FBB0},
+    {s32(game::exe::fn::planes::BSP_LandingShip_LoadSavedState), "auto_ships", "LandingShip_LoadSavedState", enter_74C280},
+    {s32(game::exe::fn::luaTriggerList::invokeByName), "auto_ships", "LuaTriggerList_InvokeByName", enter_74FBB0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -34,7 +34,7 @@ void function_81CB80() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -49,14 +49,14 @@ void function_81CC60() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x81C9C0, "auto_ships", "function_81C9C0", GAME_REGISTERS(function_81C9C0)},
-    {0x81CB80, "auto_ships", "function_81CB80", GAME_STDCALL(function_81CB80)},
-    {0x81CC60, "auto_ships", "function_81CC60", GAME_STDCALL(function_81CC60)},
+    {EXE_ROW(fn::ships::function_81C9C0), "auto_ships", "function_81C9C0", GAME_REGISTERS(function_81C9C0)},
+    {EXE_ROW(fn::ships::fn_81CB80), "auto_ships", "function_81CB80", GAME_STDCALL(function_81CB80)},
+    {EXE_ROW(fn::ships::function_81CC60), "auto_ships", "function_81CC60", GAME_STDCALL(function_81CC60)},
 };
 extern "C" const x32::Fn k3a_0081CB80 = GAME_STDCALL(function_81CB80); extern "C" void k3_0081CB80(x32::Cpu& c) { k3a_0081CB80(c); }   // K3 direct target
 const bool installed = install(rows);

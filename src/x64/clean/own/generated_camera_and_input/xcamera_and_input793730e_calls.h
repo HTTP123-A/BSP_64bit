@@ -5,24 +5,24 @@
 #include "xcamera_and_input793730e_types.h"
 
 namespace game::xcamera_and_input793730e {
-constexpr u32 kTable_CameraRef = 0xD04660;   // table of functions
-inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(0xE188A8);
-inline float& g_F8758C = global<float>(0xF8758C);
-inline float& g_F87590 = global<float>(0xF87590);
-inline float& g_F87594 = global<float>(0xF87594);
+constexpr u32 kTable_CameraRef = game::exe::var::rdata::movCamVtable;   // table of functions
+inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
+inline float& g_F8758C = global<float>(game::exe::var::data::data_F8758C);
+inline float& g_F87590 = global<float>(game::exe::var::data::data_F87590);
+inline float& g_F87594 = global<float>(game::exe::var::data::data_F87594);
 namespace exe {
-inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(0x4142E0, self, {a1, a2}); }
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Vector2f_ReciprocalLength(Word self) { return callFloat(0x419260, self); }
-inline float Vector3f_Length(Word self) { return callFloat(0x419440, self); }
-inline Vec3* Vector3f_Normalize(Word self, Word edx_) { return callRegisters<Vec3*>(0x419510, self, edx_); }
-inline float Geometry_AsinClamped(Word a1) { return callFloat(0x42CF10, 0, {a1}); }
-inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x42D2E0, self, edx_, {a1, a2}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline Vector3f* Vector3f_ScaleToLength(Word self, Word edx_, Word a1) { return callRegistersVia<Vector3f*>(k3_00793730, 0x793730, self, edx_, {a1}); }
-inline Vector2f* Vector2f_ScaleToLength(Word self, Word edx_, Word a1) { return callRegistersVia<Vector2f*>(k3_00793800, 0x793800, self, edx_, {a1}); }
-inline s32 CameraPosition_AimAtTargetOffset(Word self, Word a1, Word a2) { return callVia<s32>(k3_00794130, 0x794130, self, {a1, a2}); }
-inline s32 CameraPosition_AimDeltaToTarget(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00794910, 0x794910, self, {a1, a2, a3}); }
-inline s32 Matrix_OrthonormalizeFromRowYThenZ(Word self) { return call<s32>(0x85DAD0, self); }
+inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ship::showImpact, self, {a1, a2}); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline float Vector2f_ReciprocalLength(Word self) { return callFloat(game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
+inline float Vector3f_Length(Word self) { return callFloat(game::exe::fn::other::BSP_Vector3f_Length, self); }
+inline Vec3* Vector3f_Normalize(Word self, Word edx_) { return callRegisters<Vec3*>(game::exe::fn::other::BSP_Vector3f_Normalize, self, edx_); }
+inline float Geometry_AsinClamped(Word a1) { return callFloat(game::exe::fn::other::BSP_Geometry_AsinClamped, 0, {a1}); }
+inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::matrix::extractNormalizedBasisAngles, self, edx_, {a1, a2}); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline Vector3f* Vector3f_ScaleToLength(Word self, Word edx_, Word a1) { return callRegistersVia<Vector3f*>(k3_00793730, game::exe::fn::other::BSP_Vector3f_ScaleToLength, self, edx_, {a1}); }
+inline Vector2f* Vector2f_ScaleToLength(Word self, Word edx_, Word a1) { return callRegistersVia<Vector2f*>(k3_00793800, game::exe::fn::other::BSP_Vector2f_ScaleToLength, self, edx_, {a1}); }
+inline s32 CameraPosition_AimAtTargetOffset(Word self, Word a1, Word a2) { return callVia<s32>(k3_00794130, game::exe::fn::ai::BSP_CameraPosition_AimAtTargetOffset, self, {a1, a2}); }
+inline s32 CameraPosition_AimDeltaToTarget(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00794910, game::exe::fn::ai::BSP_CameraPosition_AimDeltaToTarget, self, {a1, a2, a3}); }
+inline s32 Matrix_OrthonormalizeFromRowYThenZ(Word self) { return call<s32>(game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, self); }
 }
 }

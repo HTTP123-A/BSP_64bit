@@ -32,7 +32,7 @@ void Game_ResetParticipantTable(Game* self) {
         self->field_18E8.address = addressOf(&self->field_17B0);
         Object_11* object = pointer<Object_11>(part<s32>(self->items_0, 1532));
         if (!object) {
-            s32 value = 0xce3a0c - s32(addressOf(self)) - 4192;
+            s32 value = s32(game::exe::var::strings::empty) - s32(addressOf(self)) - 4192;
             auto* object2 = &self->field_1015;
             s32 value2 = 0;
             s32 value3{};
@@ -58,7 +58,7 @@ void Game_ResetParticipantTable(Game* self) {
                     object3 = advance(object3, 1);
                 } while (u8(value3) != 0);
                 void* p = as<void>(advance(object2, -0xCE39A1));
-                auto* object4 = pointer<Object_12>(0xCE3A0C);
+                auto* object4 = pointer<Object_12>(game::exe::var::strings::empty);
                 do {
                     value_0 = object4->items_0[0];
                     at<u8>(object4, s32(addressOf(p))) = u8(value_0);
@@ -75,7 +75,7 @@ void Game_ResetParticipantTable(Game* self) {
                 value4 = 0;
             }
             else {
-                s32 value5 = 0xce3a0c - s32(addressOf(self)) - 4192;
+                s32 value5 = s32(game::exe::var::strings::empty) - s32(addressOf(self)) - 4192;
                 auto* object5 = &self->field_1015;
                 value4 = 0;
                 s32 value6 = 0;
@@ -102,7 +102,7 @@ void Game_ResetParticipantTable(Game* self) {
                         object6 = advance(object6, 1);
                     } while (u8(value7) != 0);
                     void* p2 = as<void>(advance(object5, -0xCE39A1));
-                    auto* object7 = pointer<Object_13>(0xCE3A0C);
+                    auto* object7 = pointer<Object_13>(game::exe::var::strings::empty);
                     do {
                         value_02 = object7->items_0[0];
                         at<u8>(object7, s32(addressOf(p2))) = u8(value_02);
@@ -314,17 +314,17 @@ void Game_CreateFriendsEnumerator(Game* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4B54F0, "auto_mission", "ParticipantSlot_IsOccupiedHuman", GAME_MEMBER(ParticipantSlot_IsOccupiedHuman)},
-    {0x4B6BC0, "auto_mission", "Game_HasLocalPlayerSlot", GAME_MEMBER(Game_HasLocalPlayerSlot)},
-    {0x4BB160, "auto_mission", "Game_ResetParticipantTable", GAME_MEMBER(Game_ResetParticipantTable)},
-    {0x4BB440, "auto_mission", "Game_ClaimParticipantRecord", GAME_MEMBER(Game_ClaimParticipantRecord)},
-    {0x4BB660, "auto_mission", "Game_RestoreMissionParticipantRecord", GAME_MEMBER(Game_RestoreMissionParticipantRecord)},
-    {0x4BB690, "auto_mission", "Game_FindParticipantByName", GAME_MEMBER(Game_FindParticipantByName)},
-    {0x4BB770, "auto_mission", "Game_CountActiveParticipantsBySide", GAME_MEMBER(Game_CountActiveParticipantsBySide)},
-    {0x4BB850, "auto_mission", "Game_ParticipantSideHasRoom", GAME_MEMBER(Game_ParticipantSideHasRoom)},
-    {0x4BBC50, "auto_mission", "Game_OnQuitConfirmation", GAME_MEMBER(Game_OnQuitConfirmation)},
-    {0x4BC4E0, "auto_mission", "Game_SetPresenceContext", GAME_MEMBER(Game_SetPresenceContext)},
-    {0x4BC520, "auto_mission", "Game_CreateFriendsEnumerator", GAME_MEMBER(Game_CreateFriendsEnumerator)},
+    {EXE_ROW(fn::mission::ParticipantSlot_IsOccupiedHuman), "auto_mission", "ParticipantSlot_IsOccupiedHuman", GAME_MEMBER(ParticipantSlot_IsOccupiedHuman)},
+    {EXE_ROW(fn::other::BSP_Game_HasLocalPlayerSlot), "auto_mission", "Game_HasLocalPlayerSlot", GAME_MEMBER(Game_HasLocalPlayerSlot)},
+    {EXE_ROW(fn::other::BSP_Game_ResetParticipantTable), "auto_mission", "Game_ResetParticipantTable", GAME_MEMBER(Game_ResetParticipantTable)},
+    {EXE_ROW(fn::other::BSP_Game_ClaimParticipantRecord), "auto_mission", "Game_ClaimParticipantRecord", GAME_MEMBER(Game_ClaimParticipantRecord)},
+    {EXE_ROW(fn::script::BSP_Game_RestoreMissionParticipantRecord), "auto_mission", "Game_RestoreMissionParticipantRecord", GAME_MEMBER(Game_RestoreMissionParticipantRecord)},
+    {EXE_ROW(fn::other::BSP_Game_FindParticipantByName), "auto_mission", "Game_FindParticipantByName", GAME_MEMBER(Game_FindParticipantByName)},
+    {EXE_ROW(fn::other::BSP_Game_CountActiveParticipantsBySide), "auto_mission", "Game_CountActiveParticipantsBySide", GAME_MEMBER(Game_CountActiveParticipantsBySide)},
+    {EXE_ROW(fn::other::BSP_Game_ParticipantSideHasRoom), "auto_mission", "Game_ParticipantSideHasRoom", GAME_MEMBER(Game_ParticipantSideHasRoom)},
+    {EXE_ROW(fn::mission::Game_OnQuitConfirmation), "auto_mission", "Game_OnQuitConfirmation", GAME_MEMBER(Game_OnQuitConfirmation)},
+    {EXE_ROW(fn::mission::Game_SetPresenceContext), "auto_mission", "Game_SetPresenceContext", GAME_MEMBER(Game_SetPresenceContext)},
+    {EXE_ROW(fn::other::BSP_Game_CreateFriendsEnumerator), "auto_mission", "Game_CreateFriendsEnumerator", GAME_MEMBER(Game_CreateFriendsEnumerator)},
 };
 extern "C" const x32::Fn k3a_004BB440 = GAME_MEMBER(Game_ClaimParticipantRecord); extern "C" void k3_004BB440(x32::Cpu& c) { k3a_004BB440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BB850 = GAME_MEMBER(Game_ParticipantSideHasRoom); extern "C" void k3_004BB850(x32::Cpu& c) { k3a_004BB850(c); }   // K3 direct target

@@ -40,7 +40,7 @@ void SubmarineUnit_ActivateLoadState(SubmarineUnit* self) {
                 if (s32(addressOf(entityHandleTable_C)) >= 0) {
                     local.field_C = bitsOf(0.0f);
                     const s32 resolve = exe::EntityHandleTable_Resolve(entityHandleTable_C);
-                    exe::Entity_IssueCommand(self, 0xE08F78u, exe::CommandTarget_FromEntity(&local2.field_4, resolve, local.field_C), 1);
+                    exe::Entity_IssueCommand(self, game::exe::var::attackMoveOrder, exe::CommandTarget_FromEntity(&local2.field_4, resolve, local.field_C), 1);
                 }
             }
         }
@@ -78,7 +78,7 @@ void SubmarineUnit_ActivateLoadState(SubmarineUnit* self) {
         local2.field_1C.field_2 = 0;
         local2.field_2C = local2.field_C;
         local2.field_30 = 0.0f;
-        exe::Entity_IssueCommand(self, 0xE08F68u, &local2.field_1C, 1);
+        exe::Entity_IssueCommand(self, game::exe::var::ai::moveOrder, &local2.field_1C, 1);
     }
     auto* child_48 = self->field_48.get();
     self->field_1279 = 0;
@@ -92,7 +92,7 @@ void SubmarineUnit_ActivateLoadState(SubmarineUnit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x853E10, "auto_ships", "SubmarineUnit_ActivateLoadState", GAME_MEMBER(SubmarineUnit_ActivateLoadState)},
+    {EXE_ROW(fn::ships::SubmarineUnit_ActivateLoadState), "auto_ships", "SubmarineUnit_ActivateLoadState", GAME_MEMBER(SubmarineUnit_ActivateLoadState)},
 };
 const bool installed = install(rows);
 }  // namespace

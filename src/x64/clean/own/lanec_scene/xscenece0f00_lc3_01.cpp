@@ -6,17 +6,17 @@ namespace game::xscenece0f00_lc3 {
 namespace {
 // CE0F00
 s32 GroupPool_DestroyStatic() {
-    return exe::GroupPool_Destroy(0x10902F4u);
+    return exe::GroupPool_Destroy(game::exe::var::scene::backValue);
 }
 
 // CE0F20
 void MatrixIndexedModelPool_DestroyStatic() {
-    exe::Mit_PoolAllocator_400_32_Destruct(0x1090390u);
+    exe::Mit_PoolAllocator_400_32_Destruct(game::exe::var::scene::backValue2);
 }
 
 x32::Rep rows[] = {
-    {0xCE0F00, "lanec_scene", "GroupPool_DestroyStatic", GAME_STDCALL(GroupPool_DestroyStatic)},
-    {0xCE0F20, "lanec_scene", "MatrixIndexedModelPool_DestroyStatic", GAME_STDCALL(MatrixIndexedModelPool_DestroyStatic)},
+    {EXE_ROW(fn::other::BSP_GroupPool_DestroyStatic), "lanec_scene", "GroupPool_DestroyStatic", GAME_STDCALL(GroupPool_DestroyStatic)},
+    {EXE_ROW(fn::models::BSP_MatrixIndexedModelPool_DestroyStatic), "lanec_scene", "MatrixIndexedModelPool_DestroyStatic", GAME_STDCALL(MatrixIndexedModelPool_DestroyStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

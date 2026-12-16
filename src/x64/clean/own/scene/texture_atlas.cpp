@@ -8,6 +8,7 @@
 //     }
 //   }
 #include "textures.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include <algorithm>
 #include <cstdlib>
@@ -16,7 +17,6 @@ namespace game {
 namespace {
 using namespace scene;
 using Text = std::string_view;
-constexpr u32 kEndItem = 0xAEE220, kAddFile = 0xAEF280;
 constexpr s32 kFileTypeLength = 4;                                        // ".ats"
 
 char small(char c) { return c >= 'A' && c <= 'Z' ? static_cast<char>(c + 32) : c; }
@@ -46,8 +46,8 @@ bool isPartOf(const String* asked, const String* file) { return belongsTo(asked-
 class Lines {                                                             // of a file, without blanks at the start
 public:
     explicit Lines(void* file) : file_(file) {}
-    ~Lines() { constexpr u32 kEndText = 0xAEE2A0; call(kEndText, &line_); }
-    bool next() { constexpr u32 kNextLine = 0xAF5740; return call<bool>(kNextLine, file_, {&line_}); }
+    ~Lines() { call(::game::exe::fn::scene::endText, &line_); }
+    bool next() { return call<bool>(::game::exe::fn::scene::nextLine, file_, {&line_}); }
     Text line() const { return line_ ? Text(line_.get()) : Text(); }
     bool nextPiece() { return next() && line() != "}"; }                  // inside { }
     void enter() { while (next() && line() != "{") {} }
@@ -101,14 +101,13 @@ bool readItem(AtlasItem* self, void* file) {
     return true;
 }
 bool readAtlas(Atlases* self, void* file) {
-    constexpr u32 kToStart = 0xAF55F0, kCleanPath = 0xBEE390;
     const String& path = *reinterpret_cast<const String*>(static_cast<const u8*>(file) + 0xC);
-    call(kToStart, file);
+    call(::game::exe::fn::scene::toStart, file);
     Lines lines(file);
     if (!lines.next() || !same(lines.word(0), "TextureAtlas")) return false;
     const std::string sheet(lines.word(1));
     OwnedString clean{path.view()}, unused;
-    callRegisters(kCleanPath, &unused, &clean);                           // writes the result into both
+    callRegisters(::game::exe::fn::scene::cleanPath, &unused, &clean);                           // writes the result into both
     const Text folder = folderOf(clean.view());
     const OwnedString sheetPath{std::string(folder.empty() ? Text("/") : folder) + sheet};
     Texture* texture = loadTexture(sheetPath);
@@ -126,28 +125,27 @@ bool readAtlas(Atlases* self, void* file) {
     return true;
 }
 void addFile(void*, const String* name) {                                 // always into the one list of atlases
-    constexpr u32 kAtlases = 0xF8C26C, kBeginFile = 0xAF5600, kReadFile = 0xAF5850, kEndFile = 0xAF5620, kFileSize = 0x1C, kReadAtlas = 0xAEEAF0;
+    constexpr u32 kFileSize = 0x1C;
     OwnedString found{name->view()};
     if (!findFile(found)) {
         log("Atlas file not found: %s", name->text());
         return;
     }
-    void* file = call<void*>(kBeginFile, allocate(kFileSize));
-    call(kReadFile, file, {name->text()});
-    call(kReadAtlas, global<Ref<Atlases>>(kAtlases), {file});
-    call(kEndFile, file);
+    void* file = call<void*>(::game::exe::fn::scene::beginFile, allocate(kFileSize));
+    call(::game::exe::fn::scene::readFile, file, {name->text()});
+    call(::game::exe::fn::scene::readAtlas, global<Ref<Atlases>>(::game::exe::var::effects::atlas), {file});
+    call(::game::exe::fn::scene::endFile, file);
     release(file);
 }
 List<String> atlasFilesIn(const String& folder, bool withFoldersBelow) {  // the caller destroys the list
-    constexpr u32 kFiles = 0x109CEEC, kFilesOfType = 0x886280;
     List<String> files;
     const OwnedString type{"ats"};
-    call(kFilesOfType, global<Ref<void>>(kFiles), {&files, &folder, &type, withFoldersBelow});
+    call(::game::exe::fn::mission::listFiles, global<Ref<void>>(::game::exe::var::mission::fileSystem), {&files, &folder, &type, withFoldersBelow});
     return files;
 }
 void loadFolder(Atlases* self, const String* folder) {
     List<String> files = atlasFilesIn(*folder, true);
-    for (const String& file : files) call(kAddFile, self, {&file});
+    for (const String& file : files) call(::game::exe::fn::scene::addFile, self, {&file});
     files.destroy();
 }
 void load(Atlases* self, const String* name) {                            // the atlas and all its parts
@@ -162,14 +160,14 @@ void load(Atlases* self, const String* name) {                            // the
         if (!isPartOf(name, &file)) continue;
         bool isThere = false;
         for (const Ref<Texture>& t : self->textures) isThere |= t && sameName(t->name, *name);
-        if (!isThere) call(kAddFile, self, {&file});
+        if (!isThere) call(::game::exe::fn::scene::addFile, self, {&file});
     }
     files.destroy();
 }
 
 // ---- forgetting
 void endItem(AtlasItem* self) { self->name.destroy(); self->atlas.destroy(); }
-void deleteItem(AtlasItem* item) { if (item) { call(kEndItem, item); release(item); } }
+void deleteItem(AtlasItem* item) { if (item) { call(::game::exe::fn::scene::endItem, item); release(item); } }
 void unload(Atlases* self, const String* name) {
     for (s32 i = 0; i < self->items.count;) {
         AtlasItem* item = self->items[i].get();
@@ -185,13 +183,12 @@ void unload(Atlases* self, const String* name) {
     }
 }
 void endAtlases(Atlases* self) {
-    constexpr u32 kTable = 0xCFEAE8, kEndBase = 0x7375E0;
-    self->table = kTable;
+    self->table = ::game::exe::vtable::Application;
     for (const Ref<AtlasItem>& item : self->items) deleteItem(item.get());
     for (const Ref<Texture>& texture : self->textures) letGo(texture.get());
     self->textures.destroy();
     self->items.destroy();
-    call(kEndBase, self);
+    call(::game::exe::fn::scene::endBase, self);
 }
 
 // ---- looking for a picture. The name in the list may have folders in front that the caller does not write
@@ -236,6 +233,7 @@ x32::Rep rows[] = {
     ROW(0xAEFF40, "loadFolder", GAME_MEMBER(loadFolder))
     ROW(0xAF0060, "load", GAME_MEMBER(load))
 };
+extern "C" const x32::Fn k3a_00AEFA30 = (GAME_MEMBER(unload)); extern "C" void k3_00AEFA30(x32::Cpu& c) { k3a_00AEFA30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

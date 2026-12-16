@@ -34,7 +34,7 @@ Every call writes a log to `BSP_Source\logs\bspx\<time>_<command>_<pid>.log`. Th
 
 ## Game guard
 
-Commands that write into `out\game` or `assets\` first ask `python -B tools\build\playing.py`. They go ahead only on exit 1 (game closed).
+Commands that write into `out\game` or `assets\` first ask `python -B tools\build\playing.py`. They go ahead only on exit 1 (game closed); exit 0 = running, exit 2 = playing.py failed (never read as closed).
 If the game is running, or its state is unknown, they stop with exit 3 and change nothing. Guarded commands:
 
 - `install`
@@ -84,32 +84,31 @@ Exit codes:
 - 3: refused (guard or bad arguments);
 - 2: stub, or `gate main`.
 
-## install (Python, replaces `install_pkg.sh`)
+## install (Python; `install_pkg.sh` is a wrapper that calls it)
 
-Same guarantees as the 15/12 script:
+    bspx install FOLDER NAME "NOTE"       FOLDER = a BSP64 package folder (old or g6 layout), NAME = build name, e.g. B10.33
 
-1. Refuses while the game runs: `Battlestations Pacific x64.exe`, `boot.exe`, `bsp_guest.exe`, or anything started from `out\`
-   (or from the target folder). It also asks `playing.py` through the game guard.
-2. Lock check before anything is copied: every game file the package overwrites must open read+write with no sharing.
-   Otherwise nothing is installed, and the holders are named (Restart Manager).
-3. Full backup of `bin\`, the launcher, `boot.ini`, `user\` and the help file into `MOD\_backup_game64\<old build>_<time>`.
-   The backup is compared byte by byte with the game. The saves also go to `D:\BSP_backup\saves_x64\<time>`.
-4. It copies the launcher and `bin\`, then compares every package file byte by byte with the game.
-5. Any error in step 4 brings `bin\` and the launcher back from the backup, compares them again and exits 1. The broken `bin\` is
-   moved to `<backup>\bin_failed`, not deleted.
-6. `user\` and `boot.ini` are never written. Both are checked unchanged at the end (exit 4 if not).
-7. It writes one line to `MOD\install_log.txt`, `out\game\_ultra_tools\docs\install_log.txt` and `MOD\docs\handoff\COORDINATOR.md`,
-   in the old format.
+Same behaviour as the 16/12 `install_pkg.py` (lane B, G6). Full text: the docstring of `bspx\install.py`. In short:
 
-Differences from the old script:
+1. Guard: `playing.py` must answer exactly 1 (game closed). 0 = running, 2 = playing.py itself failed: both refuse (exit 3).
+   Also refuses when `Battlestations Pacific x64.exe`, `boot.exe`, `bsp_guest.exe` or anything started from `out\` runs.
+2. Plan: add / replace / skip. A file with the same bytes is not touched, so hard links (e.g. `bin\renderer\analysis`) stay links.
+   Going old layout -> g6 moves `bin\boot.exe`, `bin\bsp_guest.exe`, `bin\renderer\bsp_r4.dll` away; going back works too.
+3. Lock check of every file that is replaced or moved before anything changes (holders named, exit 1, nothing changed).
+4. Nothing is deleted. Replaced files are renamed into `MOD\_backup_game64\<old build>_<date_time>\files`. When that folder is on another
+   drive (it is a junction to E:) they go to `out\_install_backup\<name>\files` instead and `MOVED_TO.txt` in the backup says where.
+   `user\` and `boot.ini` are copied into the backup; the saves also to `D:\BSP_backup\saves_x64\<time>`.
+5. A replaced file is a new file (never written through a hard link into another folder), copied then compared byte by byte.
+   Any error rolls every step back ("ROLLED BACK, nothing changed", exit 1); files this install added go to `<backup>\failed`.
+6. `user\` and `boot.ini` are never written. `SAVES_UNCHANGED` is printed after the check (exit 4 if not).
+7. `bin\build.txt` = NAME. One line each in `MOD\install_log.txt`, `out\game\_ultra_tools\docs\install_log.txt`, `MOD\docs\handoff\COORDINATOR.md`.
 
-- A stale `HUONG_DAN.txt` goes into the backup instead of being deleted.
-- A second install in the same minute gets its own backup folder (`_2`).
-- A crash of `playing.py` no longer counts as "game closed".
+Before the real install bspx also takes a save_guard copy of the saves (`--snapshot` adds a full snapshot). `--sh` runs the old script.
 
-Tests: `--game DIR` installs into a scratch copy. All side files then go to `DIR_bspx_side\`, so the real backup folder, the logs
-and `D:\` are not touched. `BSPX_INSTALL_FAULT=copy|compare` simulates a failure; it works only with `--game`.
-`BSPX_INSTALL_SCRATCH_WHILE_PLAYING=1` (scratch only) skips the real-game check.
+Tests: `--game DIR` installs into a scratch copy; side files go to `DIR_bspx_side\`, the real backup folder, logs and `D:\` are not touched.
+`BSPX_INSTALL_FAULT=copy|compare|at:<file>` simulates a failure, `BSPX_INSTALL_BACKUP_ROOT=<folder>` moves the backup folder (both only with `--game`).
+`BSPX_INSTALL_SCRATCH_WHILE_PLAYING=1` (scratch only) skips the real-game check. `tests\make_scratch.py` builds a full-size scratch game
+(hard links, 24 GB apparent, ~50 MB real) and a test package; `tests\test_install.py` runs 7 cases twice (backup on the same drive / on another drive).
 
 ## farm on Linux
 

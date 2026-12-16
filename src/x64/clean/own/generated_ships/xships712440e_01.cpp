@@ -24,7 +24,7 @@ void enter_712440(Cpu& c) {
     u32 &word74 = memory<u32>(entry - 0x74), &word78 = memory<u32>(entry - 0x78), &word7C = memory<u32>(entry - 0x7C), &word80 = memory<u32>(entry - 0x80);
     u32 &word84 = memory<u32>(entry - 0x84), &word88 = memory<u32>(entry - 0x88), &word8C = memory<u32>(entry - 0x8C), &word90 = memory<u32>(entry - 0x90);
     u32 &word94 = memory<u32>(entry - 0x94), &word98 = memory<u32>(entry - 0x98);
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     word80 = ebx;
     word84 = ebp;
     word88 = esi;
@@ -34,7 +34,7 @@ void enter_712440(Cpu& c) {
     word4C = x0.u[0];
     word48 = x0.u[0];
     word44 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A244u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A244); x0 = {}; x0.u[0] = bits; }
     edi += 0x3Cu;
     word58 = x0.u[0];
     word54 = x0.u[0];
@@ -43,7 +43,7 @@ void enter_712440(Cpu& c) {
     { const u32 left = ebx, right = memory<u32>(edi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
     part<u8>(word7C, 3) = u8(0);
     if (carry || zero) goto at712498;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712498u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x58);  // LIBCRT_unmatched_00bf6713
 at712498:
     word60 = edi;
     word5C = ebx;
@@ -52,30 +52,30 @@ at7124A0:
     ebp = memory<u32>(edi + 0x44);
     edi += 0x3Cu;
     if (memory<u32>(edi + 4) <= ebp) goto at7124B6;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7124B6u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x76);  // LIBCRT_unmatched_00bf6713
 at7124B6:
     eax = word60;
     if (eax == 0) goto at7124C2;
     if (eax == edi) goto at7124C7;
 at7124C2:
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7124C7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x87);  // LIBCRT_unmatched_00bf6713
 at7124C7:
     if (ebx == ebp) goto at712887;
     { const u32 left = word60, right = 0, result = u32(left - right); zero = result == 0; }
     part<u8>(word7C, 3) = u8(1);
     if (!zero) goto at7124E0;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7124E0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0xA0);  // LIBCRT_unmatched_00bf6713
 at7124E0:
     eax = word60;
     if (ebx < memory<u32>(eax + 8)) goto at7124EE;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7124EEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0xAE);  // LIBCRT_unmatched_00bf6713
 at7124EE:
     edx = word60;
     { const u32 left = ebx, right = memory<u32>(edx + 8), result = u32(left - right); carry = left < right; }
     ecx = memory<u32>(ebx + 4);
     word70 = ecx;
     if (carry) goto at712503;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712503u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0xC3);  // LIBCRT_unmatched_00bf6713
 at712503:
     eax = memory<u32>(ebx);
     word6C = eax;
@@ -104,7 +104,7 @@ at712540:
     eax = u32(s32(eax) >> 4);
     if (ebp < eax) goto at712579;
 at712574:
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712579u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x139);  // LIBCRT_unmatched_00bf6713
 at712579:
     eax = memory<u32>(esi + 0x16C);
     ecx = memory<u32>(eax + edi + 8);
@@ -113,7 +113,7 @@ at712579:
     word68 = eax;
     word64 = ecx;
     if (carry || zero) goto at712597;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712597u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x157);  // LIBCRT_unmatched_00bf6713
 at712597:
     ecx = memory<u32>(esi + 0x16C);
     if (ecx == 0) goto at7125B0;
@@ -122,13 +122,13 @@ at712597:
     eax = u32(s32(eax) >> 4);
     if (ebp < eax) goto at7125B5;
 at7125B0:
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7125B5u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x175);  // LIBCRT_unmatched_00bf6713
 at7125B5:
     eax = memory<u32>(esi + 0x16C);
     ebx = memory<u32>(eax + edi + 8);
     eax += edi;
     if (memory<u32>(eax + 4) <= ebx) goto at7125CB;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7125CBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x18B);  // LIBCRT_unmatched_00bf6713
 at7125CB:
     ecx = memory<u32>(esi + 0x16C);
     if (ecx == 0) goto at7125E4;
@@ -137,13 +137,13 @@ at7125CB:
     eax = u32(s32(eax) >> 4);
     if (ebp < eax) goto at7125E9;
 at7125E4:
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7125E9u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x1A9);  // LIBCRT_unmatched_00bf6713
 at7125E9:
     ebp = memory<u32>(esi + 0x16C);
     ebp += edi;
     edi = memory<u32>(ebp + 4);
     if (edi <= memory<u32>(ebp + 8)) goto at7125FE;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7125FEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x1BE);  // LIBCRT_unmatched_00bf6713
 at7125FE:
     if (edi == ebx) goto at712611;
 at712602:
@@ -153,7 +153,7 @@ at712602:
     if (edi != ebx) goto at712602;
 at712611:
     if (ebp == word68) goto at71261C;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x71261Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x1DC);  // LIBCRT_unmatched_00bf6713
 at71261C:
     { const u32 left = edi, right = word64, result = u32(left - right); zero = result == 0; }
     ebx = word5C;
@@ -168,20 +168,20 @@ at71263D:
 at712642:
     eax = word60;
     if (ebx < memory<u32>(eax + 8)) goto at712650;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712650u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x210);  // LIBCRT_unmatched_00bf6713
 at712650:
     ecx = entry - 0x34;
     word90 = ecx;
     ecx = memory<u32>(ebx);
     edx = entry - 0x40;
     word94 = edx;
-    enter(c, entry - 0x94, 0x723170u, 0x712661u);  // PartShape_CopyLocalBounds
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_PartShape_CopyLocalBounds, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x221);  // PartShape_CopyLocalBounds
     { const u8 left = part<u8>(word7C, 2), right = 0, result = u8(left - right); zero = result == 0; }
-    { const u32 bits = memory<u32>(0xF87574u); x0 = {}; x0.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xF87578u); x1 = {}; x1.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xF8757Cu); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x2 = {}; x2.u[0] = bits; }
     wordC = esi;
-    word28 = 0xCFD768u;
+    word28 = game::exe::var::rdata::rdata_CFD768;
     word18 = x0.u[0];
     word24 = x0.u[0];
     word14 = x1.u[0];
@@ -201,35 +201,35 @@ at712650:
     word4 = ecx;
     word98 = ebx;
     ecx = edi;
-    enter(c, entry - 0x98, 0x711460u, 0x7126EAu);  // CollisionShapeList_BuyNode
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_CollisionShapeList_BuyNode, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x2AA);  // CollisionShapeList_BuyNode
     word90 = 1;
     ecx = edi;
     ebp = eax;
-    enter(c, entry - 0x90, 0x711ED0u, 0x7126F5u);  // STL_xlen_throw_00711ed0
+    enter(c, entry - 0x90, game::exe::fn::other::STL_xlen_throw_00711ed0, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x2B5);  // STL_xlen_throw_00711ed0
     memory<u32>(ebx + 4) = ebp;
     ecx = memory<u32>(ebp + 4);
     memory<u32>(ecx) = ebp;
     eax = memory<u32>(edi + 4);
     ebx = memory<u32>(eax + 4);
     if (ebx != eax) goto at71270C;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x71270Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x2CC);  // LIBCRT_unmatched_00bf6713
 at71270C:
     if (ebx != memory<u32>(edi + 4)) goto at712716;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712716u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x2D6);  // LIBCRT_unmatched_00bf6713
 at712716:
     edx = entry - 0x34;
     word90 = edx;
     eax = entry - 0x40;
     word94 = eax;
     ecx = ebx + 8;
-    enter(c, entry - 0x94, 0x98AAB0u, 0x712728u);  // CollisionShape_SetBounds
+    enter(c, entry - 0x94, game::exe::fn::planes::setBounds, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x2E8);  // CollisionShape_SetBounds
     eax = memory<u32>(edi + 4);
     ebx = memory<u32>(eax + 4);
     if (ebx != eax) goto at712737;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712737u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x2F7);  // LIBCRT_unmatched_00bf6713
 at712737:
     if (ebx != memory<u32>(edi + 4)) goto at712741;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712741u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x301);  // LIBCRT_unmatched_00bf6713
 at712741:
     ecx = memory<u32>(esi + 0xF8);
     ebx += 8;
@@ -249,28 +249,28 @@ at71275A:
     word98 = ebp;
     ecx = edi;
     word4 = eax;
-    enter(c, entry - 0x98, 0x711460u, 0x71278Du);  // CollisionShapeList_BuyNode
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_CollisionShapeList_BuyNode, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x34D);  // CollisionShapeList_BuyNode
     word90 = 1;
     ecx = edi;
     ebx = eax;
-    enter(c, entry - 0x90, 0x711ED0u, 0x712798u);  // STL_xlen_throw_00711ed0
+    enter(c, entry - 0x90, game::exe::fn::other::STL_xlen_throw_00711ed0, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x358);  // STL_xlen_throw_00711ed0
     memory<u32>(ebp + 4) = ebx;
     eax = memory<u32>(ebx + 4);
     memory<u32>(eax) = ebx;
     eax = memory<u32>(edi + 4);
     ebx = memory<u32>(eax + 4);
     if (ebx != eax) goto at7127AF;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7127AFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x36F);  // LIBCRT_unmatched_00bf6713
 at7127AF:
     if (ebx != memory<u32>(edi + 4)) goto at7127B9;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x7127B9u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x379);  // LIBCRT_unmatched_00bf6713
 at7127B9:
     ecx = entry - 0x34;
     word90 = ecx;
     edx = entry - 0x40;
     word94 = edx;
     ecx = ebx + 8;
-    enter(c, entry - 0x94, 0x98AAB0u, 0x7127CBu);  // CollisionShape_SetBounds
+    enter(c, entry - 0x94, game::exe::fn::planes::setBounds, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x38B);  // CollisionShape_SetBounds
 at7127CB:
     fpu.push(part<float>(word40, 0));
     fpu.push(part<float>(word4C, 0));
@@ -323,7 +323,7 @@ at712867:
     eax = word60;
     ecx = word5C;
     if (ecx < memory<u32>(eax + 8)) goto at712879;
-    enter(c, entry - 0x8C, 0xBF6713u, 0x712879u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x8C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x439);  // LIBCRT_unmatched_00bf6713
 at712879:
     word5C += 8;
     ebx = word5C;
@@ -342,7 +342,7 @@ at712898:
     eax = entry - 0x4C;
     word94 = eax;
     ecx = esi;
-    enter(c, entry - 0x94, 0x98A920u, 0x7128A9u);  // SpatialNode_SetLocalBounds
+    enter(c, entry - 0x94, game::exe::fn::physics::setLocalBox, game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes + 0x469);  // SpatialNode_SetLocalBounds
     edi = word8C;
     esi = word88;
     ebp = word84;
@@ -498,9 +498,9 @@ void UnitPartInstance_BuildDamageGroups(UnitPartInstance* self) {
 }
 
 x32::Rep rows[] = {
-    {0x712440, "auto_ships", "UnitPartCollisionNode_BuildShapes", enter_712440},
-    {0x712C80, "auto_ships", "UnitPartInstance_Destroy", GAME_MEMBER(UnitPartInstance_Destroy)},
-    {0x713380, "auto_ships", "UnitPartInstance_BuildDamageGroups", GAME_MEMBER(UnitPartInstance_BuildDamageGroups)},
+    {s32(game::exe::fn::other::BSP_UnitPartCollisionNode_BuildShapes), "auto_ships", "UnitPartCollisionNode_BuildShapes", enter_712440},
+    {EXE_ROW(fn::ships::UnitPartInstance_Destroy), "auto_ships", "UnitPartInstance_Destroy", GAME_MEMBER(UnitPartInstance_Destroy)},
+    {EXE_ROW(fn::ships::UnitPartInstance_BuildDamageGroups), "auto_ships", "UnitPartInstance_BuildDamageGroups", GAME_MEMBER(UnitPartInstance_BuildDamageGroups)},
 };
 const bool installed = install(rows);
 }  // namespace

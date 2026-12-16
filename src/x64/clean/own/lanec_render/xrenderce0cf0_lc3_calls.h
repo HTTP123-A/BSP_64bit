@@ -6,7 +6,7 @@
 namespace game::xrenderce0cf0_lc3 {
 
 namespace exe {
-inline s32 HardwareVertexLayoutPool_Destroy(Word self) { return call<s32>(0xB47F70, self); }
-inline s32 PhysicalBufferPool_Destroy(Word self) { return call<s32>(0xB4A190, self); }
+inline s32 HardwareVertexLayoutPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_HardwareVertexLayoutPool_Destroy, self); }
+inline s32 PhysicalBufferPool_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_PhysicalBufferPool_Destroy, self); }
 }
 }

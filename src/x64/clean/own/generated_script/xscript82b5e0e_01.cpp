@@ -34,13 +34,13 @@ void function_82B9E0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x82B5E0, "auto_script", "function_82B5E0", GAME_REGISTERS(function_82B5E0)},
-    {0x82B9E0, "auto_script", "function_82B9E0", GAME_STDCALL(function_82B9E0)},
+    {EXE_ROW(fn::script::function_82B5E0), "auto_script", "function_82B5E0", GAME_REGISTERS(function_82B5E0)},
+    {EXE_ROW(fn::script::fn_82B9E0), "auto_script", "function_82B9E0", GAME_STDCALL(function_82B9E0)},
 };
 extern "C" const x32::Fn k3a_0082B9E0 = GAME_STDCALL(function_82B9E0); extern "C" void k3_0082B9E0(x32::Cpu& c) { k3a_0082B9E0(c); }   // K3 direct target
 const bool installed = install(rows);

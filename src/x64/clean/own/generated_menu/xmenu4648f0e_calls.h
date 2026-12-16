@@ -5,35 +5,35 @@
 #include "xmenu4648f0e_types.h"
 
 namespace game::xmenu4648f0e {
-constexpr u32 kText_Auto = 0xCE53E4;   // "Auto"
-constexpr u32 kText_Binocular = 0xCE5424;   // "Binocular"
-constexpr u32 kText_CameraAndLookAt = 0xCE53F8;   // "CameraAndLookAt"
-constexpr u32 kText_CameraPos = 0xCE5408;   // "CameraPos"
-constexpr u32 kText_Down = 0xCE53DC;   // "Down"
-constexpr u32 kText_Enable = 0xCE5434;   // "Enable"
-constexpr u32 kText_Hide = 0xCE543C;   // "Hide"
-constexpr u32 kText_LookAtPos = 0xCE53EC;   // "LookAtPos"
-constexpr u32 kText_OFF = 0xCE5414;   // "OFF"
-constexpr u32 kText_Out = 0xCE53CC;   // "Out"
-constexpr u32 kText_Periscope = 0xCE5418;   // "Periscope"
-constexpr u32 kText_Stay = 0xCE53D0;   // "Stay"
-constexpr u32 kText_Up = 0xCE53D8;   // "Up"
-inline Ref<MovieCameraTrack>& g_E188A8 = global<Ref<MovieCameraTrack>>(0xE188A8);
-inline Ref<Object_9>& g_E198C4 = global<Ref<Object_9>>(0xE198C4);
-inline float& g_F87574 = global<float>(0xF87574);
-inline float& g_F87578 = global<float>(0xF87578);
-inline float& g_F8757C = global<float>(0xF8757C);
-inline u16& g_F876B8 = global<u16>(0xF876B8);
+constexpr u32 kText_Auto = game::exe::var::text::Auto;   // "Auto"
+constexpr u32 kText_Binocular = game::exe::var::text::Binocular;   // "Binocular"
+constexpr u32 kText_CameraAndLookAt = game::exe::var::text::CameraAndLookAt;   // "CameraAndLookAt"
+constexpr u32 kText_CameraPos = game::exe::var::text::CameraPos;   // "CameraPos"
+constexpr u32 kText_Down = game::exe::var::text::Down;   // "Down"
+constexpr u32 kText_Enable = game::exe::var::text::Enable;   // "Enable"
+constexpr u32 kText_Hide = game::exe::var::text::Hide;   // "Hide"
+constexpr u32 kText_LookAtPos = game::exe::var::text::LookAtPos;   // "LookAtPos"
+constexpr u32 kText_OFF = game::exe::var::text::OFF;   // "OFF"
+constexpr u32 kText_Out = game::exe::var::text::Out;   // "Out"
+constexpr u32 kText_Periscope = game::exe::var::text::Periscope;   // "Periscope"
+constexpr u32 kText_Stay = game::exe::var::text::Stay;   // "Stay"
+constexpr u32 kText_Up = game::exe::var::text::Up;   // "Up"
+inline Ref<MovieCameraTrack>& g_E188A8 = global<Ref<MovieCameraTrack>>(game::exe::var::theGame);
+inline Ref<Object_9>& g_E198C4 = global<Ref<Object_9>>(game::exe::var::view);
+inline float& g_F87574 = global<float>(game::exe::var::nowhere);
+inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
+inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
+inline u16& g_F876B8 = global<u16>(game::exe::var::pictureParity);
 namespace exe {
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
-inline MovieCameraTrack* MovieCameraTrack_AddShake(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<MovieCameraTrack*>(0x45AF70, self, {a1, a2, a3, a4, a5, a6}); }
-inline MovieCameraTrack* EngineMovie_FindCameraTrack(Word self) { return callVia<MovieCameraTrack*>(k3_0045DCA0, 0x45DCA0, self); }
-inline s32 HudEngineMovieScreen_ShowBlackBars(Word self) { return call<s32>(0x5CB0F0, self); }
-inline s32 HudEngineMovieScreen_HideBlackBars(Word self) { return call<s32>(0x5CB130, self); }
-inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, 0x77D600, self, {a1, a2, a3}); }
-inline s32 Plane_SetGearMode(Word self, Word a1, Word a2) { return callVia<s32>(k3_007B8CE0, 0x7B8CE0, self, {a1, a2}); }
-inline s32 Unit_RequestOrdnanceRelease(Word self) { return callVia<s32>(k3_007BBBA0, 0x7BBBA0, self); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
+inline MovieCameraTrack* MovieCameraTrack_AddShake(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<MovieCameraTrack*>(game::exe::fn::camera::BSP_MovieCameraTrack_AddShake, self, {a1, a2, a3, a4, a5, a6}); }
+inline MovieCameraTrack* EngineMovie_FindCameraTrack(Word self) { return callVia<MovieCameraTrack*>(k3_0045DCA0, game::exe::fn::planes::BSP_EngineMovie_FindCameraTrack, self); }
+inline s32 HudEngineMovieScreen_ShowBlackBars(Word self) { return callVia<s32>(k3_005CB0F0, game::exe::fn::hudEngineMovieScreen::showBlackBars, self); }
+inline s32 HudEngineMovieScreen_HideBlackBars(Word self) { return callVia<s32>(k3_005CB130, game::exe::fn::hudEngineMovieScreen::hideBlackBars, self); }
+inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, game::exe::fn::unit::orderGiven, self, {a1, a2, a3}); }
+inline s32 Plane_SetGearMode(Word self, Word a1, Word a2) { return callVia<s32>(k3_007B8CE0, game::exe::fn::plane::setGearMode, self, {a1, a2}); }
+inline s32 Unit_RequestOrdnanceRelease(Word self) { return callVia<s32>(k3_007BBBA0, game::exe::fn::planes::releaseOrdnance, self); }
 }
 }

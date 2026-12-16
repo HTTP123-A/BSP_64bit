@@ -26,7 +26,7 @@ s32 WaterMine_Activate(WaterMine* self) {
     const s32 value_34 = self->field_310->field_34;
     self->field_46C = 0;
     self->field_468.address = 0;
-    return call<s32>(u32(value_34), &self->field_310, {0xF87574u, 0xF87574u});
+    return call<s32>(u32(value_34), &self->field_310, {game::exe::var::nowhere, game::exe::var::nowhere});
 }
 
 // 85ECD0
@@ -260,13 +260,13 @@ void enter_85F7A0(Cpu& c) {
     ecx = 1;
     fpu.push(memory<float>(eax + 0xB4));
     part<float>(word58, 0) = float(fpu.pop());
-    enter(c, entry - 0x58, 0xBD2F10u, 0x85F7DAu);  // Random_UniformFloatRange
+    enter(c, entry - 0x58, game::exe::fn::random::between, game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0x3A);  // Random_UniformFloatRange
     { const u8 left = memory<u8>(ebx + 0xC8), right = 0, result = u8(left - right); zero = result == 0; }
     part<float>(word44, 0) = float(fpu.pop());
     esi = memory<u32>(ebx + 0x3D8);
     if (!zero) goto at85F7F4;
     ecx = ebx;
-    enter(c, entry - 0x50, 0x414DB0u, 0x85F7F4u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x50, game::exe::fn::entity::refreshWorld, game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0x54);  // EntityPose_RefreshWorld
 at85F7F4:
     edx = memory<u32>(ebx + 0x314);
     word54 = ebx;
@@ -276,23 +276,23 @@ at85F7F4:
     word60 = eax;
     edx += 0x70u;
     ecx = ebx + 0xFC;
-    enter(c, entry - 0x60, 0x84BAD0u, 0x85F811u);  // Explosion_ApplyRadialDamage
+    enter(c, entry - 0x60, game::exe::fn::shot::burstDamage, game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0x71);  // Explosion_ApplyRadialDamage
     if (memory<u8>(ebx + 0xC8) != 0) goto at85F821;
     ecx = ebx;
-    enter(c, entry - 0x50, 0x414DB0u, 0x85F821u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x50, game::exe::fn::entity::refreshWorld, game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0x81);  // EntityPose_RefreshWorld
 at85F821:
     esi = ebx + 0xCC;
     ecx = 0x10u;
     edi = entry - 0x40;
     for (; ecx; --ecx) { memory<u32>(edi) = memory<u32>(esi); edi += 4; esi += 4; }
     fpu.push(part<float>(word8, 0));
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(ecx + 0x19F0);
     part<float>(word54, 0) = float(fpu.pop());
     fpu.push(part<float>(word10, 0));
     part<float>(word58, 0) = float(fpu.pop());
-    enter(c, entry - 0x58, 0x78CF20u, 0x85F855u);  // GameWorld_SampleWaterHeight
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x58, game::exe::fn::sea::waveHeight, game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0xB5);  // GameWorld_SampleWaterHeight
+    eax = memory<u32>(game::exe::var::theGame);
     part<float>(wordC, 0) = float(fpu.pop());
     esi = memory<u32>(eax + 0x19EC);
     eax = memory<u32>(ebx + 0x314);
@@ -309,23 +309,23 @@ at85F821:
     memory<u32>(ecx) = eax;
     eax += 4;
     word64 = eax;
-    enter(c, entry - 0x64, memory<u32>(0xCE221Cu), 0x85F893u);
+    enter(c, entry - 0x64, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0xF3);
 at85F893:
     edx = esi;
     ecx = entry - 0x44;
-    enter(c, entry - 0x60, 0x868420u, 0x85F89Eu);  // PointEffect_CreateFromMatrix
+    enter(c, entry - 0x60, game::exe::fn::effect::startAtMatrix, game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0xFE);  // PointEffect_CreateFromMatrix
     esi = memory<u32>(eax);
     eax = word44;
     if (eax == 0) goto at85F8C0;
     edi = eax;
     eax += 4;
     word54 = eax;
-    enter(c, entry - 0x54, memory<u32>(0xCE2220u), 0x85F8B4u);
+    enter(c, entry - 0x54, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0x114);
     if (eax != 0) goto at85F8C0;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx);
     ecx = edi;
-    enter(c, entry - 0x50, eax, 0x85F8C0u);
+    enter(c, entry - 0x50, eax, game::exe::fn::ocean::BSP_WaterMine_OnWrecked + 0x120);
 at85F8C0:
     memory<u8>(esi + 9) = u8(1);
 at85F8C4:
@@ -333,22 +333,22 @@ at85F8C4:
     edi = word50;
     esi = word4C;
     ebx = word48;
-    { leaveTo(c, entry, 0x77D270u); return; }  // UnitInstance_OnKilledLua
+    { leaveTo(c, entry, game::exe::fn::planes::onKilledInScript); return; }  // UnitInstance_OnKilledLua
 }
 
 x32::Rep rows[] = {
-    {0x85EB20, "auto_ocean", "MWaterMine_IsKindOf", GAME_MEMBER(MWaterMine_IsKindOf)},
-    {0x85EBC0, "auto_ocean", "WaterMine_Activate", GAME_MEMBER(WaterMine_Activate)},
-    {0x85ECD0, "auto_ocean", "WaterMine_StepMotion", GAME_MEMBER(WaterMine_StepMotion)},
-    {0x85F120, "auto_ocean", "WaterMine_ReleaseSubObjects", GAME_MEMBER(WaterMine_ReleaseSubObjects)},
-    {0x85F160, "auto_ocean", "WaterMine_ApplyHitRecord", GAME_MEMBER(WaterMine_ApplyHitRecord)},
-    {0x85F1A0, "auto_ocean", "WaterMineShot_PlaceStepPose", GAME_MEMBER(WaterMineShot_PlaceStepPose)},
-    {0x85F1E0, "auto_ocean", "WaterMine_Arm", GAME_MEMBER(WaterMine_Arm)},
-    {0x85F270, "auto_ocean", "WaterMine_RegisterInWorldLists", GAME_MEMBER(WaterMine_RegisterInWorldLists)},
-    {0x85F2B0, "auto_ocean", "WaterMine_DetachFromWorldLists", GAME_MEMBER(WaterMine_DetachFromWorldLists)},
-    {0x85F2F0, "auto_ocean", "WaterMine_HandleMessage", GAME_MEMBER(WaterMine_HandleMessage)},
-    {0x85F6D0, "auto_ocean", "WaterMineShot_EnterWater", GAME_MEMBER(WaterMineShot_EnterWater)},
-    {0x85F7A0, "auto_ocean", "WaterMine_OnWrecked", enter_85F7A0},
+    {EXE_ROW(fn::ocean::MWaterMine_IsKindOf), "auto_ocean", "MWaterMine_IsKindOf", GAME_MEMBER(MWaterMine_IsKindOf)},
+    {EXE_ROW(fn::ocean::WaterMine_Activate), "auto_ocean", "WaterMine_Activate", GAME_MEMBER(WaterMine_Activate)},
+    {EXE_ROW(fn::ocean::WaterMine_StepMotion), "auto_ocean", "WaterMine_StepMotion", GAME_MEMBER(WaterMine_StepMotion)},
+    {EXE_ROW(fn::ocean::WaterMine_ReleaseSubObjects), "auto_ocean", "WaterMine_ReleaseSubObjects", GAME_MEMBER(WaterMine_ReleaseSubObjects)},
+    {EXE_ROW(fn::ocean::WaterMine_ApplyHitRecord), "auto_ocean", "WaterMine_ApplyHitRecord", GAME_MEMBER(WaterMine_ApplyHitRecord)},
+    {EXE_ROW(fn::ocean::WaterMineShot_PlaceStepPose), "auto_ocean", "WaterMineShot_PlaceStepPose", GAME_MEMBER(WaterMineShot_PlaceStepPose)},
+    {EXE_ROW(fn::ocean::BSP_WaterMine_Arm), "auto_ocean", "WaterMine_Arm", GAME_MEMBER(WaterMine_Arm)},
+    {EXE_ROW(fn::ocean::WaterMine_RegisterInWorldLists), "auto_ocean", "WaterMine_RegisterInWorldLists", GAME_MEMBER(WaterMine_RegisterInWorldLists)},
+    {EXE_ROW(fn::ocean::WaterMine_DetachFromWorldLists), "auto_ocean", "WaterMine_DetachFromWorldLists", GAME_MEMBER(WaterMine_DetachFromWorldLists)},
+    {EXE_ROW(fn::ocean::WaterMine_HandleMessage), "auto_ocean", "WaterMine_HandleMessage", GAME_MEMBER(WaterMine_HandleMessage)},
+    {EXE_ROW(fn::ocean::WaterMineShot_EnterWater), "auto_ocean", "WaterMineShot_EnterWater", GAME_MEMBER(WaterMineShot_EnterWater)},
+    {s32(game::exe::fn::ocean::BSP_WaterMine_OnWrecked), "auto_ocean", "WaterMine_OnWrecked", enter_85F7A0},
 };
 extern "C" const x32::Fn k3a_0085F1E0 = GAME_MEMBER(WaterMine_Arm); extern "C" void k3_0085F1E0(x32::Cpu& c) { k3a_0085F1E0(c); }   // K3 direct target
 const bool installed = install(rows);

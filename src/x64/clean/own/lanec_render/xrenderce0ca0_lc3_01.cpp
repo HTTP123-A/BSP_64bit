@@ -6,17 +6,17 @@ namespace game::xrenderce0ca0_lc3 {
 namespace {
 // CE0CA0
 s32 D3D9Texture2DPool_StaticDestroy() {
-    return exe::D3D9Texture2DPool_Destroy(0x108DB38u);
+    return exe::D3D9Texture2DPool_Destroy(game::exe::var::render::textures);
 }
 
 // CE0CB0
 s32 Static_DestroyCubeTexturePool() {
-    return exe::CubeTexturePool_Destroy(0x108DB70u);
+    return exe::CubeTexturePool_Destroy(game::exe::var::render::cubes);
 }
 
 x32::Rep rows[] = {
-    {0xCE0CA0, "lanec_render", "D3D9Texture2DPool_StaticDestroy", GAME_STDCALL(D3D9Texture2DPool_StaticDestroy)},
-    {0xCE0CB0, "lanec_render", "Static_DestroyCubeTexturePool", GAME_STDCALL(Static_DestroyCubeTexturePool)},
+    {EXE_ROW(fn::render::BSP_D3D9Texture2DPool_StaticDestroy), "lanec_render", "D3D9Texture2DPool_StaticDestroy", GAME_STDCALL(D3D9Texture2DPool_StaticDestroy)},
+    {EXE_ROW(fn::render::BSP_Static_DestroyCubeTexturePool), "lanec_render", "Static_DestroyCubeTexturePool", GAME_STDCALL(Static_DestroyCubeTexturePool)},
 };
 const bool installed = install(rows);
 }  // namespace

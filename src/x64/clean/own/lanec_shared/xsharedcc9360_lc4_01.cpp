@@ -12,16 +12,16 @@ void enter_CC9360(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = 0xE18514u;
-    enter(c, entry, 0x411050u, 0xCC936Au);  // EnumNodePool_Construct14h
-    word4 = 0xCD9740u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCC9374u);
+    ecx = game::exe::var::data::data_E18514;
+    enter(c, entry, game::exe::fn::scene::startNamePool, game::exe::fn::shared::fn_CC9360 + 0xA);  // EnumNodePool_Construct14h
+    word4 = game::exe::fn::shared::fn_CD9740;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CC9360 + 0x14);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCC9360, "lanec_shared", "sub_CC9360", enter_CC9360},
+    {s32(game::exe::fn::shared::fn_CC9360), "lanec_shared", "sub_CC9360", enter_CC9360},
 };
 const bool installed = install(rows);
 }  // namespace

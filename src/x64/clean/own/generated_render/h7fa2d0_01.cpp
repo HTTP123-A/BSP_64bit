@@ -19,7 +19,7 @@ void NoseArt_LoadTextures(NoseArt* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7FA2D0, "auto_render", "NoseArt_LoadTextures", GAME_MEMBER(NoseArt_LoadTextures)},
+    {EXE_ROW(fn::render::BSP_NoseArt_LoadTextures), "auto_render", "NoseArt_LoadTextures", GAME_MEMBER(NoseArt_LoadTextures)},
 };
 extern "C" const x32::Fn k3a_007FA2D0 = GAME_MEMBER(NoseArt_LoadTextures); extern "C" void k3_007FA2D0(x32::Cpu& c) { k3a_007FA2D0(c); }   // K3 direct target
 const bool installed = install(rows);

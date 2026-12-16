@@ -16,7 +16,7 @@ void function_537E10() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -125,7 +125,7 @@ void HudFormationScreen_Enter(HudFormationScreen* self) {
                     callVirtual(childByName, 13, {1});
                     exe::GuiListbox_InsertRow(self->guiListbox_AC, cloneSubtree, 0, 0);
                     if (addressOf(memberAt) == addressOf(entityPose_14)) exe::GuiListbox_SelectRow(self->guiListbox_AC, childByName);
-                    exe::NativeString_Assign(&local.field_14, 0xce3a0c);
+                    exe::NativeString_Assign(&local.field_14, s32(game::exe::var::strings::empty));
                     auto* withSceneNode = exe::GuiWidget_CreateWithSceneNode(13, &local.field_14, 0);
                     const s32 characters = local.field_14.characters.address;
                     local.guiWidget_0.address = addressOf(withSceneNode);
@@ -437,16 +437,16 @@ Vec3* ShipAi_LandPadApproachPoint(ShipAi* self, Vec3* to, Vec3* to2, s32 arg3, f
 }
 
 x32::Rep rows[] = {
-    {0x537E10, "auto_ai", "function_537E10", GAME_STDCALL(function_537E10)},
-    {0x538910, "auto_ai", "function_538910", GAME_MEMBER(function_538910)},
-    {0x538CD0, "auto_ai", "HudFormationScreen_GetScreenId", GAME_STDCALL(HudFormationScreen_GetScreenId)},
-    {0x538D60, "auto_ai", "HudFormationScreen_AddMemberMarker", GAME_MEMBER(HudFormationScreen_AddMemberMarker)},
-    {0x53A4D0, "auto_ai", "HudFormationScreen_Enter", GAME_MEMBER(HudFormationScreen_Enter)},
+    {EXE_ROW(fn::ai::function_537E10), "auto_ai", "function_537E10", GAME_STDCALL(function_537E10)},
+    {EXE_ROW(fn::AI::fn_538910), "auto_ai", "function_538910", GAME_MEMBER(function_538910)},
+    {EXE_ROW(fn::ai::HudFormationScreen_GetScreenId), "auto_ai", "HudFormationScreen_GetScreenId", GAME_STDCALL(HudFormationScreen_GetScreenId)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_AddMemberMarker), "auto_ai", "HudFormationScreen_AddMemberMarker", GAME_MEMBER(HudFormationScreen_AddMemberMarker)},
+    {EXE_ROW(fn::ai::HudFormationScreen_Enter), "auto_ai", "HudFormationScreen_Enter", GAME_MEMBER(HudFormationScreen_Enter)},
     // 545410 moved to weapons/parts/weapon_groups.cpp (setUnitRoles, the group table; it keeps the auto_ai switch through rep_came_from)
-    {0x5A3830, "auto_ai", "HudMapArrowWidget_SetAiArrow", GAME_MEMBER(HudMapArrowWidget_SetAiArrow)},
-    {0x64A610, "auto_ai", "ObservedOwnerBase_Destroy", GAME_MEMBER(ObservedOwnerBase_Destroy)},
-    {0x66E590, "auto_ai", "SupportSites_CollectNonEmpty", GAME_REGISTERS(SupportSites_CollectNonEmpty)},
-    {0x6AC5D0, "auto_ai", "ShipAi_LandPadApproachPoint", GAME_MEMBER(ShipAi_LandPadApproachPoint)},
+    {EXE_ROW(fn::hud::BSP_HudMapArrowWidget_SetAiArrow), "auto_ai", "HudMapArrowWidget_SetAiArrow", GAME_MEMBER(HudMapArrowWidget_SetAiArrow)},
+    {EXE_ROW(fn::other::BSP_ObservedOwnerBase_Destroy), "auto_ai", "ObservedOwnerBase_Destroy", GAME_MEMBER(ObservedOwnerBase_Destroy)},
+    {EXE_ROW(fn::supportSites::collectNonEmpty), "auto_ai", "SupportSites_CollectNonEmpty", GAME_REGISTERS(SupportSites_CollectNonEmpty)},
+    {EXE_ROW(fn::shipAi::landPadApproachPoint), "auto_ai", "ShipAi_LandPadApproachPoint", GAME_MEMBER(ShipAi_LandPadApproachPoint)},
 };
 extern "C" const x32::Fn k3a_00538910 = GAME_MEMBER(function_538910); extern "C" void k3_00538910(x32::Cpu& c) { k3a_00538910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00538D60 = GAME_MEMBER(HudFormationScreen_AddMemberMarker); extern "C" void k3_00538D60(x32::Cpu& c) { k3a_00538D60(c); }   // K3 direct target

@@ -19,6 +19,8 @@
 
 #if defined(_MSC_VER)
 #define CRT_TLS __declspec(thread)
+#elif defined(__cplusplus)
+#define CRT_TLS thread_local   /* included by C++ (own/crt.cpp) */
 #else
 #define CRT_TLS _Thread_local
 #endif

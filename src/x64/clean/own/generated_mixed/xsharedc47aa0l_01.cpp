@@ -22,9 +22,9 @@ void enter_C47AA0(Cpu& c) {
     edx = arg3;
     fpu.push(memory<float>(eax + 4));
     part<float>(arg3, 0) = float(fpu.pop());
-    { const u32 bits = memory<u32>(0xD7A260u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A260); x0 = {}; x0.u[0] = bits; }
     fpu.push(memory<float>(eax));
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     part<float>(arg2, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 8));
     part<float>(word34, 0) = float(fpu.pop());
@@ -177,7 +177,7 @@ atC47BE9:
 }
 
 x32::Rep rows[] = {
-    {0xC47AA0, "auto_mixed", "sub_C47AA0", enter_C47AA0},
+    {s32(game::exe::fn::shared::fn_C47AA0), "auto_mixed", "sub_C47AA0", enter_C47AA0},
 };
 const bool installed = install(rows);
 }  // namespace

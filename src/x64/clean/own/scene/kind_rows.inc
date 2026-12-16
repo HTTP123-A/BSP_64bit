@@ -1,3 +1,4 @@
+#include "../exe/addresses.h"
 // kind_rows.inc - classes of game objects: what kind they are, what they are called, in which lists of the world they stand (bodies: kinds.cpp)
 OBJECT_KIND(0x470BE0, 0x37)  // ClassId37_IsKindOf
 OBJECT_KIND(0x472870, 0x39, 0x37)  // ClassId39_IsKindOf
@@ -48,88 +49,88 @@ CAST_KIND(0x523560, 0x18)  // Entity_CastIfKind18
 CAST_KIND(0x6D3440, 0x1B)  // Entity_AsKind1B
 CAST_KIND(0x72B9B0, 0x6)  // Entity_AsKind06
 CAST_KIND(0x8FE120, 0x5)  // Entity_AsClass05OrNull
-ENTER_LISTS(0x700980, 0x928560, 0x30, 0x48, 0x54, 0x294)  // DummyTargetVehicle_RegisterInWorldLists
-ENTER_LISTS(0x700B10, 0x928560, 0x30, 0x210, 0x234, 0x240)  // DummyTarget_RegisterInWorldLists
-ENTER_LISTS(0x74DE10, 0x928560, 0x30, 0x48, 0x54, 0x144)  // LandVehicle_RegisterInWorldLists
-ENTER_LISTS(0x4F1910, 0x928560, 0x30, 0x3B4)  // SpawnPoint_RegisterInWorldLists
-ENTER_LISTS(0x4F25D0, 0x928560, 0x30, 0x150)  // LandConvoy_RegisterInWorldLists
-ENTER_LISTS(0x6D35F0, 0x928560, 0x30, 0x48)  // Unit_RegisterInWorldLists
-ENTER_LISTS(0x7811D0, 0x928560, 0x30, 0x498)  // EntityD040B8_RegisterInWorldLists
-ENTER_LISTS(0x6D3670, 0x928560, 0x30, 0x48, 0x54)  // Unit_RegisterInWorldLists
-ENTER_LISTS(0x6FEA80, 0x928560, 0x30, 0x210, 0x234)  // Dummy2D_RegisterInWorldLists
-ENTER_LISTS(0x7ABAB0, 0x928560, 0x30, 0x210, 0x264)  // MParatrooper_RegisterInWorldLists
-ENTER_LISTS(0x487210, 0x928560, 0x36C)  // SceneNode_AttachToKind41Lists
-ENTER_LISTS(0x4E78D0, 0x928560, 0x324)  // NavPoint_RegisterInWorldLists
-ENTER_LISTS(0x4F1400, 0x928560, 0x348)  // Landscape_RegisterInWorldLists
-LEAVE_LISTS(0x4F2600, 0x928570, 0x30, 0x150)  // LandConvoy_UnregisterFromWorldLists
-LEAVE_LISTS(0x7009C0, 0x6D3620, 0x54, 0x294)  // DummyTargetVehicle_DetachFromWorldLists
-LEAVE_LISTS(0x74DE50, 0x6D3620, 0x54, 0x144)  // LandVehicle_DetachFromWorldLists
-LEAVE_LISTS(0x781200, 0x928570, 0x30, 0x498)  // EntityD040B8_DetachFromWorldLists
-LEAVE_LISTS(0x487230, 0x928570, 0x36C)  // Path_UnregisterFromWorldLists
-LEAVE_LISTS(0x4E78F0, 0x928570, 0x324)  // NavPoint_UnregisterFromWorldLists
-LEAVE_LISTS(0x4F1420, 0x928570, 0x348)  // Landscape_UnregisterFromWorldLists
-LEAVE_LISTS(0x6F5AA0, 0x6F59F0, 0x168)  // CommandBuilding_DetachFromWorldLists
-LEAVE_LISTS(0x6FEAC0, 0x6E29C0, 0x234)  // Dummy2D_DetachFromWorldLists
-LEAVE_LISTS(0x7ABAF0, 0x6E29C0, 0x264)  // MParatrooper_UnregisterFromWorldLists
-TYPE_NAME(0x7186E0, 0xCFD8B4)  // NoteResourceParser_GetName
-TYPE_NAME(0x7187E0, 0xCFD8C0)  // ZoneDescResourceParser_GetName
-TYPE_NAME(0x7258F0, 0xCFDBCC)  // GeomMeshResourceParser_GetName
-TYPE_NAME(0xB7EB60, 0xCE5FD0)  // MeshParser_GetTypeName
-TYPE_NAME(0xB8B050, 0xD633AC)  // AnimationChannelsParser_GetTypeName
-TYPE_NAME(0xB8B080, 0xD633C0)  // BoneParser_GetTypeName
-TYPE_NAME(0xB8F8E0, 0xD63550)  // GroupParamsParser_GetTypeName
-TYPE_NAME(0xB94170, 0xD637F8)  // SkinedMeshParser_GetTypeName
-TYPE_NAME(0xB941A0, 0xD63804)  // MatrixIndexedMeshParser_GetTypeName
-TYPE_NAME(0xB92A20, 0xD636EC)  // SkinedMeshAnimationParser_GetTypeName
-TYPE_NAME(0xB94170, 0xD637F8)  // SkinedMeshParser_GetTypeName
-TYPE_NAME(0xB941A0, 0xD63804)  // MatrixIndexedMeshParser_GetTypeName
-CONSTANT(0x4F16E0, 0xCE56B8)  // SceneSpawnPoint_GetClassName
+ENTER_LISTS(0x700980, ::game::exe::fn::entity::enterWorld, 0x30, 0x48, 0x54, 0x294)  // DummyTargetVehicle_RegisterInWorldLists
+ENTER_LISTS(0x700B10, ::game::exe::fn::entity::enterWorld, 0x30, 0x210, 0x234, 0x240)  // DummyTarget_RegisterInWorldLists
+ENTER_LISTS(0x74DE10, ::game::exe::fn::entity::enterWorld, 0x30, 0x48, 0x54, 0x144)  // LandVehicle_RegisterInWorldLists
+ENTER_LISTS(0x4F1910, ::game::exe::fn::entity::enterWorld, 0x30, 0x3B4)  // SpawnPoint_RegisterInWorldLists
+ENTER_LISTS(0x4F25D0, ::game::exe::fn::entity::enterWorld, 0x30, 0x150)  // LandConvoy_RegisterInWorldLists
+ENTER_LISTS(0x6D35F0, ::game::exe::fn::entity::enterWorld, 0x30, 0x48)  // Unit_RegisterInWorldLists
+ENTER_LISTS(0x7811D0, ::game::exe::fn::entity::enterWorld, 0x30, 0x498)  // EntityD040B8_RegisterInWorldLists
+ENTER_LISTS(0x6D3670, ::game::exe::fn::entity::enterWorld, 0x30, 0x48, 0x54)  // Unit_RegisterInWorldLists
+ENTER_LISTS(0x6FEA80, ::game::exe::fn::entity::enterWorld, 0x30, 0x210, 0x234)  // Dummy2D_RegisterInWorldLists
+ENTER_LISTS(0x7ABAB0, ::game::exe::fn::entity::enterWorld, 0x30, 0x210, 0x264)  // MParatrooper_RegisterInWorldLists
+ENTER_LISTS(0x487210, ::game::exe::fn::entity::enterWorld, 0x36C)  // SceneNode_AttachToKind41Lists
+ENTER_LISTS(0x4E78D0, ::game::exe::fn::entity::enterWorld, 0x324)  // NavPoint_RegisterInWorldLists
+ENTER_LISTS(0x4F1400, ::game::exe::fn::entity::enterWorld, 0x348)  // Landscape_RegisterInWorldLists
+LEAVE_LISTS(0x4F2600, ::game::exe::fn::entity::leaveWorld, 0x30, 0x150)  // LandConvoy_UnregisterFromWorldLists
+LEAVE_LISTS(0x7009C0, ::game::exe::fn::worldList::leaveListsOfBuilding, 0x54, 0x294)  // DummyTargetVehicle_DetachFromWorldLists
+LEAVE_LISTS(0x74DE50, ::game::exe::fn::worldList::leaveListsOfBuilding, 0x54, 0x144)  // LandVehicle_DetachFromWorldLists
+LEAVE_LISTS(0x781200, ::game::exe::fn::entity::leaveWorld, 0x30, 0x498)  // EntityD040B8_DetachFromWorldLists
+LEAVE_LISTS(0x487230, ::game::exe::fn::entity::leaveWorld, 0x36C)  // Path_UnregisterFromWorldLists
+LEAVE_LISTS(0x4E78F0, ::game::exe::fn::entity::leaveWorld, 0x324)  // NavPoint_UnregisterFromWorldLists
+LEAVE_LISTS(0x4F1420, ::game::exe::fn::entity::leaveWorld, 0x348)  // Landscape_UnregisterFromWorldLists
+LEAVE_LISTS(0x6F5AA0, ::game::exe::fn::landFort::detachFromWorldLists, 0x168)  // CommandBuilding_DetachFromWorldLists
+LEAVE_LISTS(0x6FEAC0, ::game::exe::fn::ordnance::leaves, 0x234)  // Dummy2D_DetachFromWorldLists
+LEAVE_LISTS(0x7ABAF0, ::game::exe::fn::ordnance::leaves, 0x264)  // MParatrooper_UnregisterFromWorldLists
+TYPE_NAME(0x7186E0, ::game::exe::var::noteResourceParser::text)  // NoteResourceParser_GetName
+TYPE_NAME(0x7187E0, ::game::exe::var::zoneDescResourceParser::text)  // ZoneDescResourceParser_GetName
+TYPE_NAME(0x7258F0, ::game::exe::var::geomMeshResourceParser::text)  // GeomMeshResourceParser_GetName
+TYPE_NAME(0xB7EB60, ::game::exe::var::scene::textMesh)  // MeshParser_GetTypeName
+TYPE_NAME(0xB8B050, ::game::exe::var::animationChannelsParser::text)  // AnimationChannelsParser_GetTypeName
+TYPE_NAME(0xB8B080, ::game::exe::var::boneParser::text)  // BoneParser_GetTypeName
+TYPE_NAME(0xB8F8E0, ::game::exe::var::groupParamsParser::text)  // GroupParamsParser_GetTypeName
+TYPE_NAME(0xB94170, ::game::exe::var::skinedMeshParser::text)  // SkinedMeshParser_GetTypeName
+TYPE_NAME(0xB941A0, ::game::exe::var::matrixIndexedMeshParser::text)  // MatrixIndexedMeshParser_GetTypeName
+TYPE_NAME(0xB92A20, ::game::exe::var::skinedMeshAnimationParser::text)  // SkinedMeshAnimationParser_GetTypeName
+TYPE_NAME(0xB94170, ::game::exe::var::skinedMeshParser::text)  // SkinedMeshParser_GetTypeName
+TYPE_NAME(0xB941A0, ::game::exe::var::matrixIndexedMeshParser::text)  // MatrixIndexedMeshParser_GetTypeName
+CONSTANT(0x4F16E0, ::game::exe::var::scene::textSpawnPoint)  // SceneSpawnPoint_GetClassName
 CONSTANT(0x4F24E0, 0xE)
-CONSTANT(0x4F2500, 0xCEA700)  // SceneLandConvoy_GetClassName
-CONSTANT(0x6F8EF0, 0xCFB654)  // CommandClass_MoveOnPath_Name
-CONSTANT(0x7B1B00, 0xD053CC)
-CONSTANT(0x80D770, 0xD09404)  // EntityPath_GetClassName
-CONSTANT(0x951E70, 0xD1A564)  // MCommandBuilding_GetTypeName
-CONSTANT(0xB8A270, 0xE13084)  // ResourceInterface_GetTypeDescriptor
-CONSTANT(0xB930A0, 0xE130A8)
-CONSTANT(0xB931A0, 0xE130AC)
-CONSTANT(0xB932A0, 0xE130B0)
-END_SINGLETON(0x47A080, 0xE186DC)  // VehicleVisualClassRegistry_ClearSingletonPointer
-END_SINGLETON(0x4B7ED0, 0xF878FC)  // MissionEntityLock_BaseUnwind
-END_SINGLETON(0x693C50, 0xE198E0)  // ObserverLockOwner_DestroyBase
-END_SINGLETON(0x693C70, 0xE198DC)  // ObserverDispatchOwnerBase_Clear
-END_SINGLETON(0x923640, 0xF899E4)  // EntityRegistry_PendingInitLockBaseUnwind
-END_SINGLETON(0x923660, 0xF899E8)  // PendingEntityLock_BaseUnwind
-END_SINGLETON(0x927A60, 0xF899FC)  // EntityRegistry_SceneLockBaseUnwind
-END_SINGLETON(0xBF14F0, 0x109DBDC)  // ErrorReporter_ResetBase
-END_AS_BASE(0x7AC950, 0xD052DC, 0xBD30F0)  // PathSource_Destruct
-END_AS_BASE(0x7B1BD0, 0xD053D8, 0x7B1A80)  // PathComponent_Destruct
-END_AS_BASE(0x8F4160, 0xD162C4, 0x8F3F30)  // ScenePropertyRecordMap_Destruct
-END_AS_BASE(0x8F4D50, 0xD162C0, 0x8F4B60)  // EnumSymbolMap_Destruct
-END_AS_BASE(0x8F4D60, 0xD162C8, 0x8F4C50)  // PropertyLibraryMap_Destruct
-END_AS_BASE(0x93CC80, 0xD19724, 0x93CC20)  // Simple3dScene_Destruct
-END_AS_BASE(0x94CAD0, 0xD25170, 0x94CA40)  // IostdnetOrderedMap_Destruct
-END_ARRAY(0x504E10, 0x5019D0)  // DestroyNativeLoadingWorkVector
-END_ARRAY(0x6F55F0, 0x6F4BA0)  // GarrisonVector_Destruct
-END_ARRAY(0x8E5F60, 0x8E5170)
-END_ARRAY(0xB5BF50, 0xB5BE10)  // NativeSystemConstants_DestroyArray_Provisional
-END_ARRAY(0xB78F60, 0xB78D70)  // PostprocessNodeTracks_Destroy
-END_ARRAY(0xB7E600, 0xB7D820)  // ResourceDumpEntries_DestroyForUnwind
-END_ARRAY(0xB811A0, 0xB80E10)  // StringTableRows_DestroyForUnwind
-END_ARRAY(0xB87B20, 0xB873C0)  // ResourceItemArray_DestroyRawPointers
-END_ARRAY(0xB98AF0, 0xB989F0)  // Vector0C_Destroy
-END_ARRAY(0xBE0350, 0xBDEC70)  // NativeVfsPairVector_Destroy
-END_ARRAY(0xBF0980, 0xBF0700)  // ResourceReaderBuffer_Destroy
-END_ARRAY(0xBF4B80, 0xBF3ED0)  // PhysicalPendingQueue_Destroy
-END_TREE(0x445900, 0x444B10)  // WeatherFloatMap_Destroy
-END_TREE(0x4D74A0, 0x4D1A50)  // RawStringTree_Destroy
-END_TREE(0x590020, 0x58D860)
-END_TREE(0x87B7F0, 0x87AE70)
-END_TREE(0xB79A10, 0xB798C0)  // AnimationMap_DestroyForUnwind
-END_TREE(0xB80C00, 0xB805D0)  // ResourceNameTree_Destroy
-END_TREE(0xB80E90, 0xB80500)  // ResourceParserTree_Destroy
-END_TREE(0xBE16C0, 0xBE0D00)  // VfsMountTree_Destroy
-END_TREE(0xBE1700, 0xBE0C30)  // NativePhysicalIndex_Destroy_00BE1700
-END_TREE(0xBE7A70, 0xBE7580)  // FileStorePendingTree_DestroyUnwindEntry
-END_TREE(0xBE7BB0, 0xBE7690)  // FileStoreResidentTree_DestroyForUnwind
-END_TREE(0xBF2B50, 0xBF2A00)  // ErrorContextMap_DestroyForUnwind
+CONSTANT(0x4F2500, ::game::exe::var::scene::textLandConvoy)  // SceneLandConvoy_GetClassName
+CONSTANT(0x6F8EF0, ::game::exe::var::scene::textMoveonpath)  // CommandClass_MoveOnPath_Name
+CONSTANT(0x7B1B00, ::game::exe::var::constant::value)
+CONSTANT(0x80D770, ::game::exe::var::entityPath::value)  // EntityPath_GetClassName
+CONSTANT(0x951E70, ::game::exe::var::mCommandBuilding::value)  // MCommandBuilding_GetTypeName
+CONSTANT(0xB8A270, ::game::exe::var::resourceInterface::value)  // ResourceInterface_GetTypeDescriptor
+CONSTANT(0xB930A0, ::game::exe::var::constant::value2)
+CONSTANT(0xB931A0, ::game::exe::var::constant::value3)
+CONSTANT(0xB932A0, ::game::exe::var::constant::value4)
+END_SINGLETON(0x47A080, ::game::exe::var::vehicleVisualClassRegistry::at)  // VehicleVisualClassRegistry_ClearSingletonPointer
+END_SINGLETON(0x4B7ED0, ::game::exe::var::missionEntityLock::at)  // MissionEntityLock_BaseUnwind
+END_SINGLETON(0x693C50, ::game::exe::var::observerLockOwner::at)  // ObserverLockOwner_DestroyBase
+END_SINGLETON(0x693C70, ::game::exe::var::observerDispatchOwnerBase::at)  // ObserverDispatchOwnerBase_Clear
+END_SINGLETON(0x923640, ::game::exe::var::entityRegistry::at)  // EntityRegistry_PendingInitLockBaseUnwind
+END_SINGLETON(0x923660, ::game::exe::var::pendingEntityLock::at)  // PendingEntityLock_BaseUnwind
+END_SINGLETON(0x927A60, ::game::exe::var::entityRegistry::at2)  // EntityRegistry_SceneLockBaseUnwind
+END_SINGLETON(0xBF14F0, ::game::exe::var::errorReporter::at)  // ErrorReporter_ResetBase
+END_AS_BASE(0x7AC950, ::game::exe::vtable::OwnedPointsPathSource, ::game::exe::fn::counted::end)  // PathSource_Destruct
+END_AS_BASE(0x7B1BD0, ::game::exe::var::scene::textX, ::game::exe::fn::point3PtrArray::destruct)  // PathComponent_Destruct
+END_AS_BASE(0x8F4160, ::game::exe::vtable::ScenePropertyBag, ::game::exe::fn::scenePropertyRecordMap::clearOwnedValues)  // ScenePropertyRecordMap_Destruct
+END_AS_BASE(0x8F4D50, ::game::exe::vtable::CEnum, ::game::exe::fn::enumSymbolMap::clear)  // EnumSymbolMap_Destruct
+END_AS_BASE(0x8F4D60, ::game::exe::vtable::PropertyTreeLibrary, ::game::exe::fn::propertyLibraryMap::clearOwnedBags)  // PropertyLibraryMap_Destruct
+END_AS_BASE(0x93CC80, ::game::exe::vtable::Simple3dScene, ::game::exe::fn::simple3dScene::release)  // Simple3dScene_Destruct
+END_AS_BASE(0x94CAD0, ::game::exe::vtable::TOrderedMapPBDVZStringIostdnet, ::game::exe::fn::ordered::mapDestruct)  // IostdnetOrderedMap_Destruct
+END_ARRAY(0x504E10, ::game::exe::fn::loadingWorkItems::resize)  // DestroyNativeLoadingWorkVector
+END_ARRAY(0x6F55F0, ::game::exe::fn::garrisonVector::resize)  // GarrisonVector_Destruct
+END_ARRAY(0x8E5F60, ::game::exe::fn::tmpl::array12Resize)
+END_ARRAY(0xB5BF50, ::game::exe::fn::nativeSystemConstants::resizeRecordsProvisional)  // NativeSystemConstants_DestroyArray_Provisional
+END_ARRAY(0xB78F60, ::game::exe::fn::postprocessNodeTracks::resize)  // PostprocessNodeTracks_Destroy
+END_ARRAY(0xB7E600, ::game::exe::fn::resourceDumpEntries::resize)  // ResourceDumpEntries_DestroyForUnwind
+END_ARRAY(0xB811A0, ::game::exe::fn::stringTableRows::resize)  // StringTableRows_DestroyForUnwind
+END_ARRAY(0xB87B20, ::game::exe::fn::resourceItemArray::resizeRawPointers)  // ResourceItemArray_DestroyRawPointers
+END_ARRAY(0xB98AF0, ::game::exe::fn::vector0C::resize)  // Vector0C_Destroy
+END_ARRAY(0xBE0350, ::game::exe::fn::nativeVfsPairVector::resize)  // NativeVfsPairVector_Destroy
+END_ARRAY(0xBF0980, ::game::exe::fn::resourceReaderBuffer::resize)  // ResourceReaderBuffer_Destroy
+END_ARRAY(0xBF4B80, ::game::exe::fn::physicalPendingQueue::resize)  // PhysicalPendingQueue_Destroy
+END_TREE(0x445900, ::game::exe::fn::stl::stringScalarTreeEraseRangeN1C)  // WeatherFloatMap_Destroy
+END_TREE(0x4D74A0, ::game::exe::fn::rawStringTree::eraseRange)  // RawStringTree_Destroy
+END_TREE(0x590020, ::game::exe::fn::stl::nativeStringIntTreeEraseRange)
+END_TREE(0x87B7F0, ::game::exe::fn::scene::listErase87ae70)
+END_TREE(0xB79A10, ::game::exe::fn::animationMap::f)  // AnimationMap_DestroyForUnwind
+END_TREE(0xB80C00, ::game::exe::fn::scene::loadedEraseAll)  // ResourceNameTree_Destroy
+END_TREE(0xB80E90, ::game::exe::fn::scene::parserEraseAll)  // ResourceParserTree_Destroy
+END_TREE(0xBE16C0, ::game::exe::fn::vfsMountTree::eraseRange)  // VfsMountTree_Destroy
+END_TREE(0xBE1700, ::game::exe::fn::nativePhysicalIndex::eraseRange)  // NativePhysicalIndex_Destroy_00BE1700
+END_TREE(0xBE7A70, ::game::exe::fn::fileStorePendingTree::eraseRange)  // FileStorePendingTree_DestroyUnwindEntry
+END_TREE(0xBE7BB0, ::game::exe::fn::fileStoreResidentTree::eraseRange)  // FileStoreResidentTree_DestroyForUnwind
+END_TREE(0xBF2B50, ::game::exe::fn::errorContextMap::eraseRange)  // ErrorContextMap_DestroyForUnwind

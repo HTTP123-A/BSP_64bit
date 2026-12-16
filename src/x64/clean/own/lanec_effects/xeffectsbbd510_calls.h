@@ -7,6 +7,6 @@
 namespace game::xeffectsbbd510 {
 
 namespace exe {
-inline s32 CloudInstance_EnsureLighting(Word self) { return callVia<s32>(k3_00BBE640, 0xBBE640, self); }
+inline s32 CloudInstance_EnsureLighting(Word self) { return callVia<s32>(k3_00BBE640, game::exe::fn::render::BSP_CloudInstance_EnsureLighting, self); }
 }
 }

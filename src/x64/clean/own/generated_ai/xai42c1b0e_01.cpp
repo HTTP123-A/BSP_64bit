@@ -77,7 +77,7 @@ void function_431FE0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -141,18 +141,18 @@ bool function_4F2B00(Math* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x42C1B0, "auto_ai", "RandomWander_Retarget", GAME_MEMBER(RandomWander_Retarget)},
-    {0x42C3D0, "auto_ai", "Target_AccumulateClampedShake", GAME_MEMBER(Target_AccumulateClampedShake)},
-    {0x42EDD0, "auto_ai", "function_42EDD0", GAME_MEMBER(function_42EDD0)},
-    {0x42EE00, "auto_ai", "function_42EE00", GAME_MEMBER(function_42EE00)},
-    {0x431FE0, "auto_ai", "function_431FE0", GAME_STDCALL(function_431FE0)},
-    {0x438F80, "auto_ai", "construct_borrowed_cstring_key", GAME_MEMBER(construct_borrowed_cstring_key)},
-    {0x439000, "auto_ai", "destroy_cstring_key", GAME_MEMBER(destroy_cstring_key)},
-    {0x43A610, "auto_ai", "compare_cstring_key_casefold", GAME_REGISTERS(compare_cstring_key_casefold)},
-    {0x4643A0, "auto_ai", "FireTargetHolder_Apply", GAME_MEMBER(FireTargetHolder_Apply)},
-    {0x4684F0, "auto_ai", "UnitReference_Construct", GAME_MEMBER(UnitReference_Construct)},
-    {0x4B5510, "auto_ai", "ParticipantSlot_IsActiveAi", GAME_MEMBER(ParticipantSlot_IsActiveAi)},
-    {0x4F2B00, "auto_ai", "function_4F2B00", GAME_MEMBER(function_4F2B00)},
+    {EXE_ROW(fn::randomWander::retarget), "auto_ai", "RandomWander_Retarget", GAME_MEMBER(RandomWander_Retarget)},
+    {EXE_ROW(fn::effect::shakeCamera), "auto_ai", "Target_AccumulateClampedShake", GAME_MEMBER(Target_AccumulateClampedShake)},
+    {EXE_ROW(fn::AI::fn_42EDD0), "auto_ai", "function_42EDD0", GAME_MEMBER(function_42EDD0)},
+    {EXE_ROW(fn::AI::fn_42EE00), "auto_ai", "function_42EE00", GAME_MEMBER(function_42EE00)},
+    {EXE_ROW(fn::AI::fn_431FE0), "auto_ai", "function_431FE0", GAME_STDCALL(function_431FE0)},
+    {EXE_ROW(fn::other::construct_borrowed_cstring_key_00438f80), "auto_ai", "construct_borrowed_cstring_key", GAME_MEMBER(construct_borrowed_cstring_key)},
+    {EXE_ROW(fn::other::destroy_cstring_key_00439000), "auto_ai", "destroy_cstring_key", GAME_MEMBER(destroy_cstring_key)},
+    {EXE_ROW(fn::other::compare_cstring_key_casefold_0043a610), "auto_ai", "compare_cstring_key_casefold", GAME_REGISTERS(compare_cstring_key_casefold)},
+    {EXE_ROW(fn::ai::FireTargetHolder_Apply), "auto_ai", "FireTargetHolder_Apply", GAME_MEMBER(FireTargetHolder_Apply)},
+    {EXE_ROW(fn::ai::UnitReference_Construct), "auto_ai", "UnitReference_Construct", GAME_MEMBER(UnitReference_Construct)},
+    {EXE_ROW(fn::other::BSP_ParticipantSlot_IsActiveAi), "auto_ai", "ParticipantSlot_IsActiveAi", GAME_MEMBER(ParticipantSlot_IsActiveAi)},
+    {EXE_ROW(fn::AI::fn_4F2B00), "auto_ai", "function_4F2B00", GAME_MEMBER(function_4F2B00)},
 };
 extern "C" const x32::Fn k3a_0042C1B0 = GAME_MEMBER(RandomWander_Retarget); extern "C" void k3_0042C1B0(x32::Cpu& c) { k3a_0042C1B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042EDD0 = GAME_MEMBER(function_42EDD0); extern "C" void k3_0042EDD0(x32::Cpu& c) { k3a_0042EDD0(c); }   // K3 direct target

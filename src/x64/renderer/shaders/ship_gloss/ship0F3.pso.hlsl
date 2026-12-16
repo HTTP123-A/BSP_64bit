@@ -146,6 +146,7 @@ PSOUT main(DX9V IN) {
     float nh_ = saturate(dot((r4.xyzw).xyz, (r6.xyzw).xyz)); float3 vd_ = -dx9_nrm((v2.yzww).xyz); float nv_ = saturate(dot((r4.xyzw).xyz, vd_));
     float nl_ = saturate(dot((r4.xyzw).xyz, (C[52].xyzw).xyz));
     float3 gspec_ = C[45].xyz * r0.x * pow(nh_, pw_) * ((pw_ + 8.0) / 50.0) * saturate(nl_ * 4.0);
+    gspec_ *= lerp(0.3, 1.0, gl_);   // a broad lobe (low G) carries less light at every point
     float fr_ = 0.04 + 0.96 * pow(1.0 - nv_, 5.0);
     float3 genv_ = C[37].xyz * fr_ * r0.x * gl_ * 0.6;
     r0.x = (r0.xxxx * r2.wwww).x;
@@ -155,8 +156,9 @@ PSOUT main(DX9V IN) {
     float gsh_ = r1.x;
     // ship gloss: stock spec (tinted by albedo) removed here
     r0.xyz = (r1.yzww).xyz;
+    float galb_ = 1.0 - 0.6 * saturate(dot((r3.xyzw).xyz, float3(0.299, 0.587, 0.114)));   // bright paint: less added light (no wash-out)
     r0.xyz = (r3.xyzw * r0.xyzw).xyz;
-    r0.xyz += gspec_ * gsh_ + genv_ * (0.35 + 0.65 * glm_);
+    r0.xyz += (gspec_ * gsh_ + genv_ * (0.35 + 0.65 * glm_)) * galb_;
     r0.w = (((v1.yyyy) >= 0 ? def0.zzzz : def0.wwww)).w;
     if ((r0.wwww).x != ((-r0.wwww)).x) {
         r0.w = (saturate(def3.zzzz * v1.yyyy)).w;

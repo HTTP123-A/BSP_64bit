@@ -279,7 +279,7 @@ u8 SceneEntity_ShouldGenerate(SceneEntity* self, EntityPose* entityPose, char* t
         auto* scenePropertyBag_C = find->scenePropertyBag_C.get();
         EntityPose* result{};
         if (!entityPose_0) {
-            result = pointer<EntityPose>(0xCE3A0C);
+            result = pointer<EntityPose>(game::exe::var::strings::empty);
         }
         else {
             result = callVirtual<EntityPose*>(entityPose_0, 4);
@@ -425,7 +425,7 @@ u8 SceneEntity_ShouldGenerate(SceneEntity* self, EntityPose* entityPose, char* t
             exe::ScenePropertyBag_Find(scenePropertyBag_8, kText_Party);
             EntityPose* result2{};
             if (!entityPose_02) {
-                result2 = pointer<EntityPose>(0xCE3A0C);
+                result2 = pointer<EntityPose>(game::exe::var::strings::empty);
             }
             else {
                 result2 = callVirtual<EntityPose*>(entityPose_02, 4);
@@ -444,7 +444,7 @@ u8 SceneEntity_ShouldGenerate(SceneEntity* self, EntityPose* entityPose, char* t
             auto* scenePropertyBag_C2 = find13->scenePropertyBag_C.get();
             EntityPose* result3{};
             if (!entityPose_02) {
-                result3 = pointer<EntityPose>(0xCE3A0C);
+                result3 = pointer<EntityPose>(game::exe::var::strings::empty);
             }
             else {
                 result3 = callVirtual<EntityPose*>(entityPose_02, 4);
@@ -500,7 +500,7 @@ Object_29* SceneDatabase_CreateEntityByName(SceneDatabase* self, EntityPose* ent
         }
         else {
             s32 value_58 = object2->field_58;
-            if (value_58 == 0) value_58 = 0xe18560;
+            if (value_58 == 0) value_58 = game::exe::var::data::data_E18560;
             string2.length = addressOf(exe::EntityRegistry_FindEntityByName(g_E188A8->world, value_58));
         }
         EntityPose* length2 = pointer<EntityPose>(string2.length);
@@ -603,7 +603,7 @@ Object_32* SceneDatabase_CreateHiddenEntityAt(SceneDatabase* self, EntityPose* e
         }
         else {
             s32 value_58 = object2->field_58;
-            if (value_58 == 0) value_58 = 0xe18560;
+            if (value_58 == 0) value_58 = game::exe::var::data::data_E18560;
             string.length = addressOf(exe::EntityRegistry_FindEntityByName(g_E188A8->world, value_58));
         }
         const float x = to2->x;
@@ -785,18 +785,18 @@ s32 function_4707D0(Object_37* self) {
 void enter_46BF20(Cpu& c) { enterPrivate(c, 2, [&] { return SceneEntity_RegisterStockFromTypeProperty(incoming<SceneEntity*>(c.ecx), incoming<SceneEntity*>(c.ebx), incomingArgument<ScenePropertyBag*>(c, 0), incomingArgument<EntityPose*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x46BD10, "auto_scene", "SceneDatabase_ReleaseRecordsAndPending", GAME_MEMBER(SceneDatabase_ReleaseRecordsAndPending)},
-    {0x46BE90, "auto_scene", "SceneEntity_RegisterHiddenStockUnit", GAME_MEMBER(SceneEntity_RegisterHiddenStockUnit)},
-    {0x46BF20, "auto_scene", "SceneEntity_RegisterStockFromTypeProperty", enter_46BF20},
-    {0x46BF70, "auto_scene", "SceneEntity_RegisterMultiplayerStock", GAME_MEMBER(SceneEntity_RegisterMultiplayerStock)},
-    {0x46C550, "auto_scene", "SceneEntity_ShouldGenerate", GAME_MEMBER(SceneEntity_ShouldGenerate)},
-    {0x46D930, "auto_scene", "SceneDatabase_CreateEntityByName", GAME_MEMBER(SceneDatabase_CreateEntityByName)},
-    {0x46DC10, "auto_scene", "SceneDatabase_CreateHiddenEntityAt", GAME_MEMBER(SceneDatabase_CreateHiddenEntityAt)},
-    {0x46F160, "auto_scene", "SceneDatabase_Construct", GAME_MEMBER(SceneDatabase_Construct)},
-    {0x46F350, "auto_scene", "SceneDatabase_CreateSingleton", GAME_STDCALL(SceneDatabase_CreateSingleton)},
-    {0x46F3E0, "auto_scene", "SceneDatabase_DestroySingleton", GAME_STDCALL(SceneDatabase_DestroySingleton)},
-    {0x470370, "auto_scene", "HitRecord_SetEntity", GAME_MEMBER(HitRecord_SetEntity)},
-    {0x4707D0, "auto_scene", "function_4707D0", GAME_MEMBER(function_4707D0)},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_ReleaseRecordsAndPending), "auto_scene", "SceneDatabase_ReleaseRecordsAndPending", GAME_MEMBER(SceneDatabase_ReleaseRecordsAndPending)},
+    {EXE_ROW(fn::mission::addToStock), "auto_scene", "SceneEntity_RegisterHiddenStockUnit", GAME_MEMBER(SceneEntity_RegisterHiddenStockUnit)},
+    {s32(game::exe::fn::other::BSP_SceneEntity_RegisterStockFromTypeProperty), "auto_scene", "SceneEntity_RegisterStockFromTypeProperty", enter_46BF20},
+    {EXE_ROW(fn::scene::SceneEntity_RegisterMultiplayerStock), "auto_scene", "SceneEntity_RegisterMultiplayerStock", GAME_MEMBER(SceneEntity_RegisterMultiplayerStock)},
+    {EXE_ROW(fn::other::BSP_SceneEntity_ShouldGenerate), "auto_scene", "SceneEntity_ShouldGenerate", GAME_MEMBER(SceneEntity_ShouldGenerate)},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_CreateEntityByName), "auto_scene", "SceneDatabase_CreateEntityByName", GAME_MEMBER(SceneDatabase_CreateEntityByName)},
+    {EXE_ROW(fn::mission::createUnit), "auto_scene", "SceneDatabase_CreateHiddenEntityAt", GAME_MEMBER(SceneDatabase_CreateHiddenEntityAt)},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_Construct), "auto_scene", "SceneDatabase_Construct", GAME_MEMBER(SceneDatabase_Construct)},
+    {EXE_ROW(fn::app::BSP_SceneDatabase_CreateSingleton), "auto_scene", "SceneDatabase_CreateSingleton", GAME_STDCALL(SceneDatabase_CreateSingleton)},
+    {EXE_ROW(fn::app::BSP_SceneDatabase_DestroySingleton), "auto_scene", "SceneDatabase_DestroySingleton", GAME_STDCALL(SceneDatabase_DestroySingleton)},
+    {EXE_ROW(fn::other::BSP_HitRecord_SetEntity), "auto_scene", "HitRecord_SetEntity", GAME_MEMBER(HitRecord_SetEntity)},
+    {EXE_ROW(fn::scene::function_4707D0), "auto_scene", "function_4707D0", GAME_MEMBER(function_4707D0)},
 };
 extern "C" const x32::Fn k3a_0046BD10 = GAME_MEMBER(SceneDatabase_ReleaseRecordsAndPending); extern "C" void k3_0046BD10(x32::Cpu& c) { k3a_0046BD10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0046BE90 = GAME_MEMBER(SceneEntity_RegisterHiddenStockUnit); extern "C" void k3_0046BE90(x32::Cpu& c) { k3a_0046BE90(c); }   // K3 direct target

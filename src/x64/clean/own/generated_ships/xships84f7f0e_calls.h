@@ -4,7 +4,7 @@
 #include "xships84f7f0e_types.h"
 
 namespace game::xships84f7f0e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
 namespace exe {
 
 }

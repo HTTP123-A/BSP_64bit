@@ -19,7 +19,7 @@ void SceneEnum_ReadSymbols(SceneEnum* self, SceneTokenizer* tokens) {
 }
 
 x32::Rep rows[] = {
-    {0x8F31A0, "auto_scene", "SceneEnum_ReadSymbols", GAME_MEMBER(SceneEnum_ReadSymbols)},
+    {EXE_ROW(fn::other::BSP_SceneEnum_ReadSymbols), "auto_scene", "SceneEnum_ReadSymbols", GAME_MEMBER(SceneEnum_ReadSymbols)},
 };
 extern "C" const x32::Fn k3a_008F31A0 = GAME_MEMBER(SceneEnum_ReadSymbols); extern "C" void k3_008F31A0(x32::Cpu& c) { k3a_008F31A0(c); }   // K3 direct target
 const bool installed = install(rows);

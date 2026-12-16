@@ -88,18 +88,18 @@ Object_5* XLiveSystem_MakeEmptyPlayerList(Object_5* object) {
 }
 
 x32::Rep rows[] = {
-    {0xA478A0, "auto_network", "XLiveSystem_GetFlag124", GAME_MEMBER(XLiveSystem_GetFlag124)},
-    {0xA478B0, "auto_network", "XLiveSystem_HasLastError", GAME_MEMBER(XLiveSystem_HasLastError)},
-    {0xA478C0, "auto_network", "XLiveSystem_GetFlag1BDC", GAME_MEMBER(XLiveSystem_GetFlag1BDC)},
-    {0xA478D0, "auto_network", "XLiveSystem_GetBlock128", GAME_MEMBER(XLiveSystem_GetBlock128)},
-    {0xA478E0, "auto_network", "XLiveSystem_IsSearchActive", GAME_MEMBER(XLiveSystem_IsSearchActive)},
-    {0xA47900, "auto_network", "XLiveSystem_IsSessionActive", GAME_MEMBER(XLiveSystem_IsSessionActive)},
-    {0xA47920, "auto_network", "XLiveSystem_IsVoiceActive", GAME_MEMBER(XLiveSystem_IsVoiceActive)},
-    {0xA479F0, "auto_network", "XLiveSystem_GetFloat1D40", GAME_MEMBER(XLiveSystem_GetFloat1D40)},
-    {0xA47A40, "auto_network", "XLiveSystem_GetBlock8C", GAME_MEMBER(XLiveSystem_GetBlock8C)},
-    {0xA47A60, "auto_network", "XLiveSystem_HasPlayers", GAME_MEMBER(XLiveSystem_HasPlayers)},
-    {0xA47AA0, "auto_network", "XLiveSystem_ResetSessionKeepLocalPlayer", GAME_MEMBER(XLiveSystem_ResetSessionKeepLocalPlayer)},
-    {0xA47B50, "auto_network", "XLiveSystem_MakeEmptyPlayerList", GAME_STDCALL(XLiveSystem_MakeEmptyPlayerList)},
+    {EXE_ROW(fn::network::XLiveSystem_GetFlag124), "auto_network", "XLiveSystem_GetFlag124", GAME_MEMBER(XLiveSystem_GetFlag124)},
+    {EXE_ROW(fn::network::XLiveSystem_HasLastError), "auto_network", "XLiveSystem_HasLastError", GAME_MEMBER(XLiveSystem_HasLastError)},
+    {EXE_ROW(fn::network::XLiveSystem_GetFlag1BDC), "auto_network", "XLiveSystem_GetFlag1BDC", GAME_MEMBER(XLiveSystem_GetFlag1BDC)},
+    {EXE_ROW(fn::network::XLiveSystem_GetBlock128), "auto_network", "XLiveSystem_GetBlock128", GAME_MEMBER(XLiveSystem_GetBlock128)},
+    {EXE_ROW(fn::network::XLiveSystem_IsSearchActive), "auto_network", "XLiveSystem_IsSearchActive", GAME_MEMBER(XLiveSystem_IsSearchActive)},
+    {EXE_ROW(fn::network::XLiveSystem_IsSessionActive), "auto_network", "XLiveSystem_IsSessionActive", GAME_MEMBER(XLiveSystem_IsSessionActive)},
+    {EXE_ROW(fn::network::XLiveSystem_IsVoiceActive), "auto_network", "XLiveSystem_IsVoiceActive", GAME_MEMBER(XLiveSystem_IsVoiceActive)},
+    {EXE_ROW(fn::network::XLiveSystem_GetFloat1D40), "auto_network", "XLiveSystem_GetFloat1D40", GAME_MEMBER(XLiveSystem_GetFloat1D40)},
+    {EXE_ROW(fn::network::XLiveSystem_GetBlock8C), "auto_network", "XLiveSystem_GetBlock8C", GAME_MEMBER(XLiveSystem_GetBlock8C)},
+    {EXE_ROW(fn::network::XLiveSystem_HasPlayers), "auto_network", "XLiveSystem_HasPlayers", GAME_MEMBER(XLiveSystem_HasPlayers)},
+    {EXE_ROW(fn::network::XLiveSystem_ResetSessionKeepLocalPlayer), "auto_network", "XLiveSystem_ResetSessionKeepLocalPlayer", GAME_MEMBER(XLiveSystem_ResetSessionKeepLocalPlayer)},
+    {EXE_ROW(fn::network::XLiveSystem_MakeEmptyPlayerList), "auto_network", "XLiveSystem_MakeEmptyPlayerList", GAME_STDCALL(XLiveSystem_MakeEmptyPlayerList)},
 };
 const bool installed = install(rows);
 }  // namespace

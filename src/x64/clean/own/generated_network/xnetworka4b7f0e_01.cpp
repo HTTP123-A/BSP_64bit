@@ -12,8 +12,8 @@ s32 XLiveMatchmaking_BeginSearch(XLiveMatchmaking* self, u32 arg1, s32 arg2, s32
     Object_3& local = argumentObject<Object_3>(1);
     const u32 value_0 = local.field_0;
     const s32 selectQueryId = exe::XLiveMatchmaking_SelectQueryId(value_0, local.field_4);
-    s32 value = at<s32>(0xF8ACFC, selectQueryId * 16);
-    if (value == 0) value = 0xf8ac02;
+    s32 value = at<s32>(game::exe::var::data::data_F8ACFC, selectQueryId * 16);
+    if (value == 0) value = game::exe::var::data::data_F8AC02;
     exe::function_4254B0(value, kText_MatchMaking_Query_ID_s, value);
     if (self->field_193C != 0) {
         exe::XLiveMatchmaking_CancelSearch(self);
@@ -99,7 +99,7 @@ s32 XLiveMatchmaking_BeginSearch(XLiveMatchmaking* self, u32 arg1, s32 arg2, s32
                 g_F8AC44 = 0;
                 g_F8AC3C = yes;
                 const s32 value_1960 = self->field_1960;
-                if (exe::XSessionSearchEx(selectQueryId, exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 25, 1, value4, 2, 0xF8AC50u, 0xF8AC38u, &local, value_1960, object) == 997) {
+                if (exe::XSessionSearchEx(selectQueryId, exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 25, 1, value4, 2, game::exe::var::data::data_F8AC50, game::exe::var::data::data_F8AC38, &local, value_1960, object) == 997) {
                     self->field_193C = 1;
                     return 0;
                 }
@@ -124,7 +124,7 @@ void XLiveSessionInfo_FillFromGameSetup(XLiveSessionInfo* self, Object_11* objec
         }
     }
     auto* text2 = wideString.text.get();
-    auto* sizedStoragePool = text2 ? text2 : pointer<SizedStoragePool>(0xF8AC04);
+    auto* sizedStoragePool = text2 ? text2 : pointer<SizedStoragePool>(game::exe::var::data::data_F8AC04);
     auto* xLiveSessionInfo = self;
     s32 config{};
     do {
@@ -346,7 +346,7 @@ Object_25* function_AA83F0(Object_23* self) {
 
 // CE099A
 void XLivePipeGlobals_CleanupAcquisition() {
-    exe::XLivePipeProtocol_DestructValueLock(0xF8B774u);
+    exe::XLivePipeProtocol_DestructValueLock(game::exe::var::data::data_F8B774);
 }
 
 // CE09A4
@@ -356,17 +356,17 @@ void XLivePipeGlobals_CleanupWideA() {
 }
 
 x32::Rep rows[] = {
-    {0xA4B7F0, "auto_network", "XLiveMatchmaking_BeginSearch", GAME_MEMBER(XLiveMatchmaking_BeginSearch)},
-    {0xA4BB00, "auto_network", "XLiveSessionInfo_FillFromGameSetup", GAME_MEMBER(XLiveSessionInfo_FillFromGameSetup)},
-    {0xA4BC80, "auto_network", "XLiveIpc_LastError", GAME_STDCALL(XLiveIpc_LastError)},
-    {0xA4BD40, "auto_network", "XLiveIpc_EncodeProbe", GAME_STDCALL(XLiveIpc_EncodeProbe)},
-    {0xA4BD80, "auto_network", "XLiveIpc_DecodeProbe", GAME_STDCALL(XLiveIpc_DecodeProbe)},
-    {0xA4BDE0, "auto_network", "XLiveIpc_Destroy", GAME_MEMBER(XLiveIpc_Destroy)},
-    {0xA4BE50, "auto_network", "XLiveIpc_RunLoop", GAME_MEMBER(XLiveIpc_RunLoop)},
-    {0xA4C280, "auto_network", "XLiveIpc_CloseHandle", GAME_MEMBER(XLiveIpc_CloseHandle)},
-    {0xAA83F0, "auto_network", "function_AA83F0", GAME_MEMBER(function_AA83F0)},
-    {0xCE099A, "auto_network", "XLivePipeGlobals_CleanupAcquisition", GAME_STDCALL(XLivePipeGlobals_CleanupAcquisition)},
-    {0xCE09A4, "auto_network", "XLivePipeGlobals_CleanupWideA", GAME_STDCALL(XLivePipeGlobals_CleanupWideA)},
+    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_BeginSearch), "auto_network", "XLiveMatchmaking_BeginSearch", GAME_MEMBER(XLiveMatchmaking_BeginSearch)},
+    {EXE_ROW(fn::network::BSP_XLiveSessionInfo_FillFromGameSetup), "auto_network", "XLiveSessionInfo_FillFromGameSetup", GAME_MEMBER(XLiveSessionInfo_FillFromGameSetup)},
+    {EXE_ROW(fn::network::BSP_XLiveIpc_LastError), "auto_network", "XLiveIpc_LastError", GAME_STDCALL(XLiveIpc_LastError)},
+    {EXE_ROW(fn::network::BSP_XLiveIpc_EncodeProbe), "auto_network", "XLiveIpc_EncodeProbe", GAME_STDCALL(XLiveIpc_EncodeProbe)},
+    {EXE_ROW(fn::network::BSP_XLiveIpc_DecodeProbe), "auto_network", "XLiveIpc_DecodeProbe", GAME_STDCALL(XLiveIpc_DecodeProbe)},
+    {EXE_ROW(fn::network::BSP_XLiveIpc_Destroy), "auto_network", "XLiveIpc_Destroy", GAME_MEMBER(XLiveIpc_Destroy)},
+    {EXE_ROW(fn::network::BSP_XLiveIpc_RunLoop), "auto_network", "XLiveIpc_RunLoop", GAME_MEMBER(XLiveIpc_RunLoop)},
+    {EXE_ROW(fn::network::XLiveIpc_CloseHandle), "auto_network", "XLiveIpc_CloseHandle", GAME_MEMBER(XLiveIpc_CloseHandle)},
+    {EXE_ROW(fn::network::fn_AA83F0), "auto_network", "function_AA83F0", GAME_MEMBER(function_AA83F0)},
+    {EXE_ROW(fn::network::XLivePipeGlobals_CleanupAcquisition), "auto_network", "XLivePipeGlobals_CleanupAcquisition", GAME_STDCALL(XLivePipeGlobals_CleanupAcquisition)},
+    {EXE_ROW(fn::network::XLivePipeGlobals_CleanupWideA), "auto_network", "XLivePipeGlobals_CleanupWideA", GAME_STDCALL(XLivePipeGlobals_CleanupWideA)},
 };
 extern "C" const x32::Fn k3a_00A4B7F0 = GAME_MEMBER(XLiveMatchmaking_BeginSearch); extern "C" void k3_00A4B7F0(x32::Cpu& c) { k3a_00A4B7F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4BDE0 = GAME_MEMBER(XLiveIpc_Destroy); extern "C" void k3_00A4BDE0(x32::Cpu& c) { k3a_00A4BDE0(c); }   // K3 direct target

@@ -54,9 +54,9 @@ void LuaStateHolder_Destruct(LuaStateHolder* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6AFF20, "auto_script", "MissionLuaFunctionNames_Construct", GAME_MEMBER(MissionLuaFunctionNames_Construct)},
-    {0x6B7E30, "auto_script", "LuaStateHolder_Construct", GAME_MEMBER(LuaStateHolder_Construct)},
-    {0x6B7E50, "auto_script", "LuaStateHolder_Destruct", GAME_MEMBER(LuaStateHolder_Destruct)},
+    {EXE_ROW(fn::script::MissionLuaFunctionNames_Construct), "auto_script", "MissionLuaFunctionNames_Construct", GAME_MEMBER(MissionLuaFunctionNames_Construct)},
+    {EXE_ROW(fn::luaStateHolder::construct), "auto_script", "LuaStateHolder_Construct", GAME_MEMBER(LuaStateHolder_Construct)},
+    {EXE_ROW(fn::luaStateHolder::destruct), "auto_script", "LuaStateHolder_Destruct", GAME_MEMBER(LuaStateHolder_Destruct)},
 };
 extern "C" const x32::Fn k3a_006B7E50 = GAME_MEMBER(LuaStateHolder_Destruct); extern "C" void k3_006B7E50(x32::Cpu& c) { k3a_006B7E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B7E30 = GAME_MEMBER(LuaStateHolder_Construct); extern "C" void k3_006B7E30(x32::Cpu& c) { k3a_006B7E30(c); }   // K3 direct target

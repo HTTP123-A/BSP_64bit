@@ -1366,17 +1366,17 @@ void enter_614600(Cpu& c) { enterPrivate(c, 0, [&] { return HudPowerupManagerScr
 void enter_61A6C0(Cpu& c) { enterPrivate(c, 0, [&] { return HudPowerupManagerScreen_UpdateSelection(incoming<HudPowerupManagerScreen*>(c.ecx), incoming<HudPowerupCarousel*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x614600, "auto_menu", "HudPowerupManagerScreen_LoadLayout", enter_614600},
-    {0x616C70, "auto_menu", "HudPowerupManagerScreen_FillSecondRows", GAME_MEMBER(HudPowerupManagerScreen_FillSecondRows)},
-    {0x618980, "auto_menu", "HudPowerupCarousel_RefreshSelectedLabel", GAME_MEMBER(HudPowerupCarousel_RefreshSelectedLabel)},
-    {0x619C50, "auto_menu", "HudPowerupCarousel_Update", GAME_MEMBER(HudPowerupCarousel_Update)},
-    {0x61A400, "auto_menu", "HudPowerupManagerScreen_AssignLists", GAME_MEMBER(HudPowerupManagerScreen_AssignLists)},
-    {0x61A6C0, "auto_menu", "HudPowerupManagerScreen_UpdateSelection", enter_61A6C0},
-    {0x61B0F0, "auto_menu", "HudPowerupManagerScreen_RebuildLists", GAME_MEMBER(HudPowerupManagerScreen_RebuildLists)},
-    {0x61B850, "auto_menu", "HudPowerupManagerScreen_Enter", GAME_MEMBER(HudPowerupManagerScreen_Enter)},
-    {0x61BEA0, "auto_menu", "HudPowerupManagerScreen_Update", GAME_MEMBER(HudPowerupManagerScreen_Update)},
-    {0x61C960, "auto_menu", "function_61C960", GAME_MEMBER(function_61C960)},
-    {0x61D710, "auto_menu", "function_61D710", GAME_MEMBER(function_61D710)},
+    {s32(game::exe::fn::hud::BSP_HudPowerupManagerScreen_LoadLayout), "auto_menu", "HudPowerupManagerScreen_LoadLayout", enter_614600},
+    {EXE_ROW(fn::menu::HudPowerupManagerScreen_FillSecondRows), "auto_menu", "HudPowerupManagerScreen_FillSecondRows", GAME_MEMBER(HudPowerupManagerScreen_FillSecondRows)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupCarousel_RefreshSelectedLabel), "auto_menu", "HudPowerupCarousel_RefreshSelectedLabel", GAME_MEMBER(HudPowerupCarousel_RefreshSelectedLabel)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupCarousel_Update), "auto_menu", "HudPowerupCarousel_Update", GAME_MEMBER(HudPowerupCarousel_Update)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupManagerScreen_AssignLists), "auto_menu", "HudPowerupManagerScreen_AssignLists", GAME_MEMBER(HudPowerupManagerScreen_AssignLists)},
+    {s32(game::exe::fn::hud::BSP_HudPowerupManagerScreen_UpdateSelection), "auto_menu", "HudPowerupManagerScreen_UpdateSelection", enter_61A6C0},
+    {EXE_ROW(fn::powerups::refresh), "auto_menu", "HudPowerupManagerScreen_RebuildLists", GAME_MEMBER(HudPowerupManagerScreen_RebuildLists)},
+    {EXE_ROW(fn::menu::HudPowerupManagerScreen_Enter), "auto_menu", "HudPowerupManagerScreen_Enter", GAME_MEMBER(HudPowerupManagerScreen_Enter)},
+    {EXE_ROW(fn::menu::HudPowerupManagerScreen_Update), "auto_menu", "HudPowerupManagerScreen_Update", GAME_MEMBER(HudPowerupManagerScreen_Update)},
+    {EXE_ROW(fn::menu::fn_61C960), "auto_menu", "function_61C960", GAME_MEMBER(function_61C960)},
+    {EXE_ROW(fn::menu::selectedXuid), "auto_menu", "function_61D710", GAME_MEMBER(function_61D710)},
 };
 extern "C" const x32::Fn k3a_00618980 = GAME_MEMBER(HudPowerupCarousel_RefreshSelectedLabel); extern "C" void k3_00618980(x32::Cpu& c) { k3a_00618980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0061A400 = GAME_MEMBER(HudPowerupManagerScreen_AssignLists); extern "C" void k3_0061A400(x32::Cpu& c) { k3a_0061A400(c); }   // K3 direct target

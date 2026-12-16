@@ -11,7 +11,7 @@ char* LuaBinding_RemoveStoredHint(LuaBinding* self) {
     string2.destroy();
     String string{};
     if (!(g_F88920 & 1)) {
-        global<u32>(0xF88920) |= 1;
+        global<u32>(game::exe::var::data::data_F88920) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F8891C = 0;
@@ -50,7 +50,7 @@ char* LuaBinding_IsHintStored(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_IsHintStored_failed));
     string.destroy();
     if (!(g_F88940 & 1)) {
-        global<u32>(0xF88940) |= 1;
+        global<u32>(game::exe::var::data::data_F88940) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F8893C = 0;
@@ -85,8 +85,8 @@ char* LuaBinding_IsHintStored(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8D2340, "auto_script", "LuaBinding_RemoveStoredHint", GAME_MEMBER(LuaBinding_RemoveStoredHint)},
-    {0x8D2BB0, "auto_script", "LuaBinding_IsHintStored", GAME_MEMBER(LuaBinding_IsHintStored)},
+    {EXE_ROW(fn::script::LuaBinding_RemoveStoredHint), "auto_script", "LuaBinding_RemoveStoredHint", GAME_MEMBER(LuaBinding_RemoveStoredHint)},
+    {EXE_ROW(fn::script::LuaBinding_IsHintStored), "auto_script", "LuaBinding_IsHintStored", GAME_MEMBER(LuaBinding_IsHintStored)},
 };
 const bool installed = install(rows);
 }  // namespace

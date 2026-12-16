@@ -26,9 +26,9 @@ inline Precision ThreadPrecision() {
 }
 
 enum : u32 {
-    kEntityPlaceRefresh = 0x414DB0, kNodeRefresh = 0xB6DB70, kGameSettings = 0x424C40, kGrowArray = 0x5471B0,
-    kAffineInverse = 0xB63D50, kEntityInverse = 0x414E10, kEntityMatrix = 0x42D7E0, kTransformInto = 0x414D10, kHandleTarget = 0x521EA0, kRoleIsComputer = 0x521E70, kSidesHostile = 0x803510,
-    kRoleSlotIsComputer = 0x927F10, kBotRestTimer = 0x8FBCE0, kRandom = 0xBD2F10, kRandomBell = 0xBD2F90, kSetTarget = 0x85ABA0, kAimLevels = 0xE19998, kZeroVector = 0xF87574,
+    kEntityPlaceRefresh = ::game::exe::fn::entity::refreshWorld, kNodeRefresh = ::game::exe::fn::node::refreshWorld, kGameSettings = ::game::exe::fn::settings::get, kGrowArray = ::game::exe::fn::mountArray::resize,
+    kAffineInverse = ::game::exe::fn::math::invertAffine, kEntityInverse = ::game::exe::fn::entity::inverseOf, kEntityMatrix = ::game::exe::fn::other::BSP_EntityPose_GetWorldMatrix, kTransformInto = ::game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch, kHandleTarget = ::game::exe::fn::crew::orderedTarget, kRoleIsComputer = ::game::exe::fn::entity::computerHolds, kSidesHostile = ::game::exe::fn::entity::areHostile,
+    kRoleSlotIsComputer = ::game::exe::fn::entity::isComputerPlayer, kBotRestTimer = ::game::exe::fn::crew::rest, kRandom = ::game::exe::fn::random::between, kRandomBell = ::game::exe::fn::random::bell, kSetTarget = ::game::exe::fn::turningGun::orderAngles, kAimLevels = ::game::exe::var::skills::bullet, kZeroVector = ::game::exe::var::nowhere,
 };
 
 inline Vec3 ReadVec(u32 a) { return {F(a), F(a + 4), F(a + 8)}; }

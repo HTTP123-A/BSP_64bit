@@ -93,9 +93,9 @@ void VehicleClassCFF790_Destruct(VehicleClassCFF790* self) {
 void enter_748B30(Cpu& c) { enterPrivate(c, 1, [&] { return function_748B30(incoming<StationaryProp*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x748B30, "auto_ships", "function_748B30", enter_748B30},
-    {0x748CC0, "auto_ships", "LandFort_LoadSavedState", GAME_MEMBER(LandFort_LoadSavedState)},
-    {0x748EC0, "auto_ships", "VehicleClassCFF790_Destruct", GAME_MEMBER(VehicleClassCFF790_Destruct)},
+    {s32(game::exe::fn::ships::fn_748B30), "auto_ships", "function_748B30", enter_748B30},
+    {EXE_ROW(fn::other::BSP_LandFort_LoadSavedState), "auto_ships", "LandFort_LoadSavedState", GAME_MEMBER(LandFort_LoadSavedState)},
+    {EXE_ROW(fn::ships::VehicleClassCFF790_Destruct), "auto_ships", "VehicleClassCFF790_Destruct", GAME_MEMBER(VehicleClassCFF790_Destruct)},
 };
 extern "C" const x32::Fn k3a_00748CC0 = GAME_MEMBER(LandFort_LoadSavedState); extern "C" void k3_00748CC0(x32::Cpu& c) { k3a_00748CC0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -163,7 +163,7 @@ Object_12* function_5CDFF0(Out_of_range_std* self, Object_12* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_13* child_43{};
     Object_13* child_8{};
@@ -456,18 +456,18 @@ void MultiErrorScreen_Dismiss() {
 }
 
 x32::Rep rows[] = {
-    {0x5CD1A0, "auto_menu", "HudMovieScreen_EngageMovieInterface", GAME_MEMBER(HudMovieScreen_EngageMovieInterface)},
-    {0x5CD9C0, "auto_menu", "HudMovieScreen_Enter", GAME_MEMBER(HudMovieScreen_Enter)},
-    {0x5CDB00, "auto_menu", "HudMovieScreen_Exit", GAME_STDCALL(HudMovieScreen_Exit)},
-    {0x5CDC50, "auto_menu", "HudScreen38_ClearCameraMover", GAME_STDCALL(HudScreen38_ClearCameraMover)},
-    {0x5CDD70, "auto_menu", "HudEngineMovieScreen_Exit", GAME_STDCALL(HudEngineMovieScreen_Exit)},
-    {0x5CDFF0, "auto_menu", "function_5CDFF0", GAME_MEMBER(function_5CDFF0)},
-    {0x5CE2C0, "auto_menu", "function_5CE2C0", GAME_MEMBER(function_5CE2C0)},
-    {0x5CE4D0, "auto_menu", "HudMovieCameraDebugScreen_Destruct", GAME_MEMBER(HudMovieCameraDebugScreen_Destruct)},
-    {0x5CE610, "auto_menu", "HudMovieCameraDebugScreen_Construct", GAME_MEMBER(HudMovieCameraDebugScreen_Construct)},
-    {0x5CF090, "auto_menu", "WideString_Append", GAME_MEMBER(WideString_Append)},
-    {0x5CF570, "auto_menu", "WideString_Concat", GAME_MEMBER(WideString_Concat)},
-    {0x5D2010, "auto_menu", "MultiErrorScreen_Dismiss", GAME_STDCALL(MultiErrorScreen_Dismiss)},
+    {EXE_ROW(fn::movieCamera::follow), "auto_menu", "HudMovieScreen_EngageMovieInterface", GAME_MEMBER(HudMovieScreen_EngageMovieInterface)},
+    {EXE_ROW(fn::menu::HudMovieScreen_Enter), "auto_menu", "HudMovieScreen_Enter", GAME_MEMBER(HudMovieScreen_Enter)},
+    {EXE_ROW(fn::menu::HudMovieScreen_Exit), "auto_menu", "HudMovieScreen_Exit", GAME_STDCALL(HudMovieScreen_Exit)},
+    {EXE_ROW(fn::menu::HudScreen38_ClearCameraMover), "auto_menu", "HudScreen38_ClearCameraMover", GAME_STDCALL(HudScreen38_ClearCameraMover)},
+    {EXE_ROW(fn::menu::HudEngineMovieScreen_Exit), "auto_menu", "HudEngineMovieScreen_Exit", GAME_STDCALL(HudEngineMovieScreen_Exit)},
+    {EXE_ROW(fn::menu::function_5CDFF0), "auto_menu", "function_5CDFF0", GAME_MEMBER(function_5CDFF0)},
+    {EXE_ROW(fn::menu::fn_5CE2C0), "auto_menu", "function_5CE2C0", GAME_MEMBER(function_5CE2C0)},
+    {EXE_ROW(fn::camera::BSP_HudMovieCameraDebugScreen_Destruct), "auto_menu", "HudMovieCameraDebugScreen_Destruct", GAME_MEMBER(HudMovieCameraDebugScreen_Destruct)},
+    {EXE_ROW(fn::camera::BSP_HudMovieCameraDebugScreen_Construct), "auto_menu", "HudMovieCameraDebugScreen_Construct", GAME_MEMBER(HudMovieCameraDebugScreen_Construct)},
+    {EXE_ROW(fn::other::BSP_WideString_Append), "auto_menu", "WideString_Append", GAME_MEMBER(WideString_Append)},
+    {EXE_ROW(fn::other::BSP_WideString_Concat), "auto_menu", "WideString_Concat", GAME_MEMBER(WideString_Concat)},
+    {EXE_ROW(fn::other::BSP_MultiErrorScreen_Dismiss), "auto_menu", "MultiErrorScreen_Dismiss", GAME_STDCALL(MultiErrorScreen_Dismiss)},
 };
 extern "C" const x32::Fn k3a_005CD1A0 = GAME_MEMBER(HudMovieScreen_EngageMovieInterface); extern "C" void k3_005CD1A0(x32::Cpu& c) { k3a_005CD1A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CE2C0 = GAME_MEMBER(function_5CE2C0); extern "C" void k3_005CE2C0(x32::Cpu& c) { k3a_005CE2C0(c); }   // K3 direct target

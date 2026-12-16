@@ -4,8 +4,8 @@
 #include "xsharedce0ee0_lc4_types.h"
 
 namespace game::xsharedce0ee0_lc4 {
-constexpr u32 kTable_ResourceInterface = 0xD63208;   // table of functions
-inline s32& g_E13084 = global<s32>(0xE13084);
+constexpr u32 kTable_ResourceInterface = game::exe::var::rdata::rdata_D63208;   // table of functions
+inline s32& g_E13084 = global<s32>(game::exe::var::resourceInterface::value);
 namespace exe {
 
 }

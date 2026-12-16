@@ -66,19 +66,19 @@ void SceneFile_ReadBrowserGroupEntry(SceneTokenizer* sceneTokenizer) {
     local.address = addressOf(sceneTokenizer);
     auto* local2 = local.get();
     exe::SceneTokenizer_ExpectToken(local2, kText_BrowserGroup);
-    exe::SceneTokenizer_ExpectToken(local2, 0xce4d38);
+    exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE4D38));
     exe::SceneTokenizer_ExpectToken(local2, kText_GroupName);
-    exe::SceneTokenizer_ExpectToken(local2, 0xce55bc);
+    exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE55BC));
     String string2{};
     exe::NativeString_Assign(&string2, exe::SceneTokenizer_ReadToken(local2));
     exe::SceneTokenizer_ExpectToken(local2, kText_GroupID);
-    exe::SceneTokenizer_ExpectToken(local2, 0xce55bc);
+    exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE55BC));
     exe::SceneTokenizer_ReadInt(local2, &local);
     exe::SceneTokenizer_ExpectToken(local2, kText_Parent);
-    exe::SceneTokenizer_ExpectToken(local2, 0xce55bc);
+    exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE55BC));
     String string{};
     exe::NativeString_Assign(&string, exe::SceneTokenizer_ReadToken(local2));
-    exe::SceneTokenizer_ExpectToken(local2, 0xce4cd4);
+    exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE4CD4));
     string.destroy();
     string2.destroy();
 }
@@ -100,7 +100,7 @@ s32 SceneDatabase_ClassNameToId(SceneDatabase* self, s32 arg1) {
         Object_8* object{};
         for (;;) {
             auto* child_42 = child_4->field_4.get();
-            if (!child_42) child_42 = pointer<Object_8>(0xE18560);
+            if (!child_42) child_42 = pointer<Object_8>(game::exe::var::data::data_E18560);
             if (!characters) {
                 if (!child_42) break;
                 auto* object2 = advance(child_42, 1);
@@ -174,11 +174,11 @@ s32 SceneDatabase_LookupNameTableValue(SceneDatabase* self, s32 arg1) {
 // 469E40
 void SceneFile_ReadBrowserGroupsBlock(s32 extra, SceneTokenizer* sceneTokenizer) {
     exe::SceneTokenizer_ExpectToken(sceneTokenizer, kText_SceneBrowserGroups);
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer, 0xce4d38);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer, s32(game::exe::var::rdata::rdata_CE4D38));
     while (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(sceneTokenizer), kText_BrowserGroup) == 0) {
         exe::SceneFile_ReadBrowserGroupEntry(extra, sceneTokenizer);
     }
-    exe::SceneTokenizer_ExpectToken(sceneTokenizer, 0xce4cd4);
+    exe::SceneTokenizer_ExpectToken(sceneTokenizer, s32(game::exe::var::rdata::rdata_CE4CD4));
 }
 
 // 46A9F0
@@ -218,7 +218,7 @@ void SceneDatabase_ResolveDeferredReferences(SceneDatabase* self) {
             auto* child_8 = child_150->field_8.get();
             auto* entityPose_0 = child_8->entityPose_0.get();
             auto* cString_8 = child_8->cString_8.get();
-            if (!cString_8) cString_8 = pointer<CString>(0xE18560);
+            if (!cString_8) cString_8 = pointer<CString>(game::exe::var::data::data_E18560);
             auto* object_23 = g_E19A70.get();
             if (!object_23) {
                 child_150 = child_150->field_4.get();
@@ -266,7 +266,7 @@ void SceneDatabase_ResolveDeferredReferences(SceneDatabase* self) {
                         }
                         else {
                             s32 value_10 = child_83->field_10;
-                            if (value_10 == 0) value_10 = 0xe18560;
+                            if (value_10 == 0) value_10 = game::exe::var::data::data_E18560;
                             auto* entityByName = exe::EntityRegistry_FindEntityByName(g_E188A8->entityRegistry_19CC, value_10);
                             if (!entityByName) {
                                 child_150 = child_150->field_4.get();
@@ -324,17 +324,17 @@ void SceneDatabase_ClearHiddenRecords(SceneDatabase* self) {
 void enter_469E40(Cpu& c) { enterPrivate(c, 1, [&] { return SceneFile_ReadBrowserGroupsBlock(incoming<s32>(c.ebx), incomingArgument<SceneTokenizer*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x469300, "auto_scene", "SceneHiddenEntityRecord_Destruct", GAME_MEMBER(SceneHiddenEntityRecord_Destruct)},
-    {0x4693C0, "auto_scene", "SceneHiddenEntityRecord_Construct", GAME_MEMBER(SceneHiddenEntityRecord_Construct)},
-    {0x469480, "auto_scene", "SceneDatabase_HasHiddenEntityRecord", GAME_MEMBER(SceneDatabase_HasHiddenEntityRecord)},
-    {0x4694F0, "auto_scene", "SceneFile_ReadBrowserGroupEntry", GAME_STDCALL(SceneFile_ReadBrowserGroupEntry)},
-    {0x469690, "auto_scene", "SceneDatabase_ClassNameToId", GAME_MEMBER(SceneDatabase_ClassNameToId)},
-    {0x4697B0, "auto_scene", "SceneDatabase_DestroyPendingObjects", GAME_MEMBER(SceneDatabase_DestroyPendingObjects)},
-    {0x469B60, "auto_scene", "SceneDatabase_LookupNameTableValue", GAME_MEMBER(SceneDatabase_LookupNameTableValue)},
-    {0x469E40, "auto_scene", "SceneFile_ReadBrowserGroupsBlock", enter_469E40},
-    {0x46A9F0, "auto_scene", "SceneDatabase_ClearPendingReferences", GAME_MEMBER(SceneDatabase_ClearPendingReferences)},
-    {0x46AAB0, "auto_scene", "SceneDatabase_ResolveDeferredReferences", GAME_MEMBER(SceneDatabase_ResolveDeferredReferences)},
-    {0x46B680, "auto_scene", "SceneDatabase_ClearHiddenRecords", GAME_MEMBER(SceneDatabase_ClearHiddenRecords)},
+    {EXE_ROW(fn::scene::SceneHiddenEntityRecord_Destruct), "auto_scene", "SceneHiddenEntityRecord_Destruct", GAME_MEMBER(SceneHiddenEntityRecord_Destruct)},
+    {EXE_ROW(fn::other::BSP_SceneHiddenEntityRecord_Construct), "auto_scene", "SceneHiddenEntityRecord_Construct", GAME_MEMBER(SceneHiddenEntityRecord_Construct)},
+    {EXE_ROW(fn::sceneDatabase::hasHiddenEntityRecord), "auto_scene", "SceneDatabase_HasHiddenEntityRecord", GAME_MEMBER(SceneDatabase_HasHiddenEntityRecord)},
+    {EXE_ROW(fn::files::BSP_SceneFile_ReadBrowserGroupEntry), "auto_scene", "SceneFile_ReadBrowserGroupEntry", GAME_STDCALL(SceneFile_ReadBrowserGroupEntry)},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_ClassNameToId), "auto_scene", "SceneDatabase_ClassNameToId", GAME_MEMBER(SceneDatabase_ClassNameToId)},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_DestroyPendingObjects), "auto_scene", "SceneDatabase_DestroyPendingObjects", GAME_MEMBER(SceneDatabase_DestroyPendingObjects)},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_LookupNameTableValue), "auto_scene", "SceneDatabase_LookupNameTableValue", GAME_MEMBER(SceneDatabase_LookupNameTableValue)},
+    {s32(game::exe::fn::files::BSP_SceneFile_ReadBrowserGroupsBlock), "auto_scene", "SceneFile_ReadBrowserGroupsBlock", enter_469E40},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_ClearPendingReferences), "auto_scene", "SceneDatabase_ClearPendingReferences", GAME_MEMBER(SceneDatabase_ClearPendingReferences)},
+    {EXE_ROW(fn::sceneDatabase::resolveDeferredReferences), "auto_scene", "SceneDatabase_ResolveDeferredReferences", GAME_MEMBER(SceneDatabase_ResolveDeferredReferences)},
+    {EXE_ROW(fn::scene::SceneDatabase_ClearHiddenRecords), "auto_scene", "SceneDatabase_ClearHiddenRecords", GAME_MEMBER(SceneDatabase_ClearHiddenRecords)},
 };
 extern "C" const x32::Fn k3a_004693C0 = GAME_MEMBER(SceneHiddenEntityRecord_Construct); extern "C" void k3_004693C0(x32::Cpu& c) { k3a_004693C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0046A9F0 = GAME_MEMBER(SceneDatabase_ClearPendingReferences); extern "C" void k3_0046A9F0(x32::Cpu& c) { k3a_0046A9F0(c); }   // K3 direct target

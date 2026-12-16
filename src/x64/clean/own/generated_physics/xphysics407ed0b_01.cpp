@@ -19,12 +19,12 @@ void enter_4290B0(Cpu& c) {
     setLow(eax, (!zero) ? 1 : 0);
     word8 = edx;
     part<u8>(arg1, 0) = u8(u8(eax));
-    enter(c, entry - 8, 0x428F50u, 0x4290C8u);  // BitCursor_WriteBits
+    enter(c, entry - 8, game::exe::fn::other::BSP_BitCursor_WriteBits, game::exe::fn::other::BSP_BitCursor_WriteBoolean + 0x18);  // BitCursor_WriteBits
     c.esp = entry + 8; return;
 }
 
 x32::Rep rows[] = {
-    {0x4290B0, "auto_physics", "BitCursor_WriteBoolean", enter_4290B0},
+    {s32(game::exe::fn::other::BSP_BitCursor_WriteBoolean), "auto_physics", "BitCursor_WriteBoolean", enter_4290B0},
 };
 const bool installed = install(rows);
 }  // namespace

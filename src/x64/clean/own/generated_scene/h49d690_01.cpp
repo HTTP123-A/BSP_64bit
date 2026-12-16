@@ -56,7 +56,7 @@ void TrafficConfig_LoadPartyPairs(TrafficConfig* self) {
 }
 
 x32::Rep rows[] = {
-    {0x49D690, "auto_scene", "TrafficConfig_LoadPartyPairs", GAME_MEMBER(TrafficConfig_LoadPartyPairs)},
+    {EXE_ROW(fn::scene::TrafficConfig_LoadPartyPairs), "auto_scene", "TrafficConfig_LoadPartyPairs", GAME_MEMBER(TrafficConfig_LoadPartyPairs)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -98,18 +98,18 @@ void NetEntityCreateMessage_WriteThunk(SessionMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x749780, "auto_network", "thunk_BSP_SessionMessage_SHIP_CREATE_Destruct", GAME_MEMBER(thunk_BSP_SessionMessage_SHIP_CREATE_Destruct)},
-    {0x749AA0, "auto_network", "SessionMessage_LANDINGSHIP_OPEN_Construct", GAME_MEMBER(SessionMessage_LANDINGSHIP_OPEN_Construct)},
-    {0x749AD0, "auto_network", "SessionMessage_LANDINGSHIP_OPEN_IsType", GAME_STDCALL(SessionMessage_LANDINGSHIP_OPEN_IsType)},
-    {0x749BF0, "auto_network", "SessionMessage_LANDINGSHIP_CREATE_Construct", GAME_MEMBER(SessionMessage_LANDINGSHIP_CREATE_Construct)},
-    {0x749C60, "auto_network", "function_749C60", GAME_MEMBER(function_749C60)},
-    {0x749C70, "auto_network", "SessionMessage_SHIP_CREATE_IsType", GAME_STDCALL(SessionMessage_SHIP_CREATE_IsType)},
-    {0x749CA0, "auto_network", "SessionMessage_LANDINGSHIP_CREATE_IsType", GAME_STDCALL(SessionMessage_LANDINGSHIP_CREATE_IsType)},
-    {0x749CD0, "auto_network", "SessionMessage_LANDINGSHIP_CREATE_Write", GAME_MEMBER(SessionMessage_LANDINGSHIP_CREATE_Write)},
-    {0x749D90, "auto_network", "SessionMessage_LandAtPad_Construct", GAME_MEMBER(SessionMessage_LandAtPad_Construct)},
-    {0x749DF0, "auto_network", "SessionMessage_LANDINGSHIP_STARTLANDING_IsType", GAME_STDCALL(SessionMessage_LANDINGSHIP_STARTLANDING_IsType)},
-    {0x74CC90, "auto_network", "SessionMessage_LANDVEHICLE_CREATE_Destruct", GAME_MEMBER(SessionMessage_LANDVEHICLE_CREATE_Destruct)},
-    {0x74CCA0, "auto_network", "NetEntityCreateMessage_WriteThunk", GAME_MEMBER(NetEntityCreateMessage_WriteThunk)},
+    {EXE_ROW(fn::network::thunk_BSP_SessionMessage_SHIP_CREATE_Destruct), "auto_network", "thunk_BSP_SessionMessage_SHIP_CREATE_Destruct", GAME_MEMBER(thunk_BSP_SessionMessage_SHIP_CREATE_Destruct)},
+    {EXE_ROW(fn::sessionMessage::landingshipopenConstruct), "auto_network", "SessionMessage_LANDINGSHIP_OPEN_Construct", GAME_MEMBER(SessionMessage_LANDINGSHIP_OPEN_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_LANDINGSHIP_OPEN_IsType), "auto_network", "SessionMessage_LANDINGSHIP_OPEN_IsType", GAME_STDCALL(SessionMessage_LANDINGSHIP_OPEN_IsType)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_LANDINGSHIP_CREATE_Construct), "auto_network", "SessionMessage_LANDINGSHIP_CREATE_Construct", GAME_MEMBER(SessionMessage_LANDINGSHIP_CREATE_Construct)},
+    {EXE_ROW(fn::network::function_749C60), "auto_network", "function_749C60", GAME_MEMBER(function_749C60)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_CREATE_IsType), "auto_network", "SessionMessage_SHIP_CREATE_IsType", GAME_STDCALL(SessionMessage_SHIP_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_LANDINGSHIP_CREATE_IsType), "auto_network", "SessionMessage_LANDINGSHIP_CREATE_IsType", GAME_STDCALL(SessionMessage_LANDINGSHIP_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_LANDINGSHIP_CREATE_Write), "auto_network", "SessionMessage_LANDINGSHIP_CREATE_Write", GAME_MEMBER(SessionMessage_LANDINGSHIP_CREATE_Write)},
+    {EXE_ROW(fn::sessionMessage::landAtPadConstruct), "auto_network", "SessionMessage_LandAtPad_Construct", GAME_MEMBER(SessionMessage_LandAtPad_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_LANDINGSHIP_STARTLANDING_IsType), "auto_network", "SessionMessage_LANDINGSHIP_STARTLANDING_IsType", GAME_STDCALL(SessionMessage_LANDINGSHIP_STARTLANDING_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_LANDVEHICLE_CREATE_Destruct), "auto_network", "SessionMessage_LANDVEHICLE_CREATE_Destruct", GAME_MEMBER(SessionMessage_LANDVEHICLE_CREATE_Destruct)},
+    {EXE_ROW(fn::network::NetEntityCreateMessage_WriteThunk), "auto_network", "NetEntityCreateMessage_WriteThunk", GAME_MEMBER(NetEntityCreateMessage_WriteThunk)},
 };
 extern "C" const x32::Fn k3a_00749BF0 = GAME_MEMBER(SessionMessage_LANDINGSHIP_CREATE_Construct); extern "C" void k3_00749BF0(x32::Cpu& c) { k3a_00749BF0(c); }   // K3 direct target
 const bool installed = install(rows);

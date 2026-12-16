@@ -74,7 +74,7 @@ u8 MultiGameLobbyScreen_Update(MultiGameLobbyScreen* self, s32 extra, float x1) 
         if (exe::MultiGameLobby_IsSettingsOpen(self)) {
             auto* object = &g_E188A8->field_2020;
             auto* object2 = &self->field_284;
-            auto* object3 = pointer<Object_14>(0xE1955C);
+            auto* object3 = pointer<Object_14>(game::exe::var::data::data_E1955C);
             do {
                 const s32 value_0 = object2->field_0;
                 object3->field_0 = value_0;
@@ -82,7 +82,7 @@ u8 MultiGameLobbyScreen_Update(MultiGameLobbyScreen* self, s32 extra, float x1) 
                 object3 = advance(object3, 4);
                 object2 = advance(object2, 4);
                 object = advance(object, 4);
-            } while (s32(addressOf(object3)) < 0xe19594);
+            } while (s32(addressOf(object3)) < s32(game::exe::var::data::data_E19594));
             const u32 global_E19564 = g_E19564;
             exe::Game_SetGameMode(g_E188A8, global_E19564 <= 3u ? g_E19568 : global_E19564, 0);
             self->animation = 1;
@@ -96,7 +96,7 @@ u8 MultiGameLobbyScreen_Update(MultiGameLobbyScreen* self, s32 extra, float x1) 
             if (value_2F8 != -1 && value_2FC != -1) {
                 auto* result = exe::function_427AE0(exe::function_5D5160(self) + 4, value_2FC);
                 s32 value_43 = result->field_4;
-                if (value_43 == 0) value_43 = 0xe19605;
+                if (value_43 == 0) value_43 = game::exe::var::data::emptyDigits;
                 exe::Game_SetCommandLineText(g_E188A8, value_43);
             }
         }
@@ -308,7 +308,7 @@ u8 MultiGameLobbyScreen_Update(MultiGameLobbyScreen* self, s32 extra, float x1) 
             const bool countUnreadyPlayers = exe::Lobby_CountUnreadyPlayers();
             if (!countUnreadyPlayers) {
                 value6 = (value6 & 0xFFFFFF00u) | countUnreadyPlayers;
-                exe::NativeString_AssignCString(advance(&string, 36), 0xce3a0c);
+                exe::NativeString_AssignCString(advance(&string, 36), s32(game::exe::var::strings::empty));
                 value8 = 0;
                 break;
             }
@@ -466,7 +466,7 @@ u8 MultiGameLobbyScreen_Update(MultiGameLobbyScreen* self, s32 extra, float x1) 
                     if (value_1C7 == self->field_150) {
                         const s32 value_1B2 = self->field_1B2;
                         value9 = u8(u8(value_1B2) != 0 ? 178 : 0);
-                        const s32 value12 = u8(value_1B2) != 0 ? kText_globals_scroll_menu : 0xce3a0c;
+                        const s32 value12 = u8(value_1B2) != 0 ? kText_globals_scroll_menu : s32(game::exe::var::strings::empty);
                         exe::NativeString_AssignCString(advance(&string, 28), value12);
                         value10 = 0;
                         break;
@@ -482,7 +482,7 @@ u8 MultiGameLobbyScreen_Update(MultiGameLobbyScreen* self, s32 extra, float x1) 
                     value10 = 0;
                 }
                 value9 = u8(u8(value_8A) != 0 ? 178 : 0);
-                const s32 value13 = u8(value_8A) != 0 ? kText_globals_scroll_menu : 0xce3a0c;
+                const s32 value13 = u8(value_8A) != 0 ? kText_globals_scroll_menu : s32(game::exe::var::strings::empty);
                 exe::NativeString_AssignCString(advance(&string, 28), value13);
             } while (false);
             if (!leave2) {
@@ -501,7 +501,7 @@ u8 MultiGameLobbyScreen_Update(MultiGameLobbyScreen* self, s32 extra, float x1) 
         exe::NativeString_AssignHeader(&string, advance(&string, 16));
         const s32 value_1B22 = self->field_1B2;
         value9 = u8(u8(value_1B22) != 0 ? 178 : 0);
-        const s32 value14 = u8(value_1B22) != 0 ? kText_globals_scroll_menu : 0xce3a0c;
+        const s32 value14 = u8(value_1B22) != 0 ? kText_globals_scroll_menu : s32(game::exe::var::strings::empty);
         exe::NativeString_AssignCString(advance(&string, 28), value14);
         value10 = 0;
         value11 = 179;
@@ -536,7 +536,7 @@ u8 MultiGameLobbyScreen_Update(MultiGameLobbyScreen* self, s32 extra, float x1) 
 void enter_5E5B30(Cpu& c) { enterPrivate(c, 1, [&] { return MultiGameLobbyScreen_Update(incoming<MultiGameLobbyScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x5E5B30, "auto_network", "MultiGameLobbyScreen_Update", enter_5E5B30},
+    {s32(game::exe::fn::network::BSP_MultiGameLobbyScreen_Update), "auto_network", "MultiGameLobbyScreen_Update", enter_5E5B30},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -157,7 +157,7 @@ void EffectWaterTracer_ReadLua(EffectWaterTracer* self, LuaObject* from) {
 }
 
 x32::Rep rows[] = {
-    {0x86D180, "auto_script", "EffectWaterTracer_ReadLua", GAME_MEMBER(EffectWaterTracer_ReadLua)},
+    {EXE_ROW(fn::script::EffectWaterTracer_ReadLua), "auto_script", "EffectWaterTracer_ReadLua", GAME_MEMBER(EffectWaterTracer_ReadLua)},
 };
 const bool installed = install(rows);
 }  // namespace

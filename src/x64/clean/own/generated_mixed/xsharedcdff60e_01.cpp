@@ -6,34 +6,34 @@ namespace game::xsharedcdff60e {
 namespace {
 // CDFF60
 void function_CDFF60() {
-    exe::BotTaskFactory_Unregister(0xF8A4D8u);
+    exe::BotTaskFactory_Unregister(game::exe::var::data::data_F8A4D8);
 }
 
 // CDFF70
 void function_CDFF70() {
-    exe::BotTaskFactory_Unregister(0xF8A4E8u);
+    exe::BotTaskFactory_Unregister(game::exe::var::data::data_F8A4E8);
 }
 
 // CDFF80
 void function_CDFF80() {
-    exe::BotTaskFactory_Unregister(0xF8A4F8u);
+    exe::BotTaskFactory_Unregister(game::exe::var::data::data_F8A4F8);
 }
 
 // CDFFD0
 void function_CDFFD0() {
-    exe::BotTaskFactory_Unregister(0xF8A534u);
+    exe::BotTaskFactory_Unregister(game::exe::var::data::data_F8A534);
 }
 
 // CE0020
 void function_CE0020() {
-    exe::BotTaskFactory_Unregister(0xF8A584u);
+    exe::BotTaskFactory_Unregister(game::exe::var::data::data_F8A584);
 }
 
 // CE02F0
 s32 function_CE02F0() {
     auto* global_F8A738 = g_F8A738.get();
     u32 local[2]{};
-    exe::function_A04FD0(0xF8A734u, local, 0xF8A734u, *global_F8A738, 0xF8A734u, global_F8A738);
+    exe::function_A04FD0(game::exe::var::data::data_F8A734, local, game::exe::var::data::data_F8A734, *global_F8A738, game::exe::var::data::data_F8A734, global_F8A738);
     exe::free(g_F8A738);
     g_F8A738.address = 0;
     g_F8A73C = 0;
@@ -42,14 +42,14 @@ s32 function_CE02F0() {
 
 // CE0330
 void function_CE0330() {
-    exe::destroyArray(0xF8A750u, 12, 8, kFunction_976360);
+    exe::destroyArray(game::exe::var::ai::hintsOfPartyValue, 12, 8, kFunction_976360);
 }
 
 // CE0350
 s32 function_CE0350() {
     auto* global_F8A744 = g_F8A744.get();
     u32 local[2]{};
-    exe::function_971B70(0xF8A740u, local, 0xF8A740u, *global_F8A744, 0xF8A740u, global_F8A744);
+    exe::function_971B70(game::exe::var::ai::hintsForAllValue, local, game::exe::var::ai::hintsForAllValue, *global_F8A744, game::exe::var::ai::hintsForAllValue, global_F8A744);
     exe::free(g_F8A744);
     g_F8A744.address = 0;
     g_F8A748 = 0;
@@ -58,12 +58,12 @@ s32 function_CE0350() {
 
 // CE0490
 void function_CE0490() {
-    exe::destroyArray(0xF8A9E8u, 12, 8, 0xa16e00);
+    exe::destroyArray(game::exe::var::ai::groupsOfPartyValue, 12, 8, s32(game::exe::fn::shared::fn_A16E00));
 }
 
 // CE04B0
 void function_CE04B0() {
-    exe::destroyArray(0xF8AA48u, 12, 3, 0xa16e00);
+    exe::destroyArray(game::exe::var::ai::groupsOfSideValue, 12, 3, s32(game::exe::fn::shared::fn_A16E00));
 }
 
 // CE04D0
@@ -107,18 +107,18 @@ void function_CE04E0() {
 }
 
 x32::Rep rows[] = {
-    {0xCDFF60, "auto_mixed", "function_CDFF60", GAME_STDCALL(function_CDFF60)},
-    {0xCDFF70, "auto_mixed", "function_CDFF70", GAME_STDCALL(function_CDFF70)},
-    {0xCDFF80, "auto_mixed", "function_CDFF80", GAME_STDCALL(function_CDFF80)},
-    {0xCDFFD0, "auto_mixed", "function_CDFFD0", GAME_STDCALL(function_CDFFD0)},
-    {0xCE0020, "auto_mixed", "function_CE0020", GAME_STDCALL(function_CE0020)},
-    {0xCE02F0, "auto_mixed", "function_CE02F0", GAME_STDCALL(function_CE02F0)},
-    {0xCE0330, "auto_mixed", "function_CE0330", GAME_STDCALL(function_CE0330)},
-    {0xCE0350, "auto_mixed", "function_CE0350", GAME_STDCALL(function_CE0350)},
-    {0xCE0490, "auto_mixed", "function_CE0490", GAME_STDCALL(function_CE0490)},
-    {0xCE04B0, "auto_mixed", "function_CE04B0", GAME_STDCALL(function_CE04B0)},
-    {0xCE04D0, "auto_mixed", "function_CE04D0", GAME_STDCALL(function_CE04D0)},
-    {0xCE04E0, "auto_mixed", "function_CE04E0", GAME_STDCALL(function_CE04E0)},
+    {EXE_ROW(fn::shared::fn_CDFF60), "auto_mixed", "function_CDFF60", GAME_STDCALL(function_CDFF60)},
+    {EXE_ROW(fn::shared::fn_CDFF70), "auto_mixed", "function_CDFF70", GAME_STDCALL(function_CDFF70)},
+    {EXE_ROW(fn::shared::fn_CDFF80), "auto_mixed", "function_CDFF80", GAME_STDCALL(function_CDFF80)},
+    {EXE_ROW(fn::shared::fn_CDFFD0), "auto_mixed", "function_CDFFD0", GAME_STDCALL(function_CDFFD0)},
+    {EXE_ROW(fn::shared::fn_CE0020), "auto_mixed", "function_CE0020", GAME_STDCALL(function_CE0020)},
+    {EXE_ROW(fn::shared::fn_CE02F0), "auto_mixed", "function_CE02F0", GAME_STDCALL(function_CE02F0)},
+    {EXE_ROW(fn::shared::fn_CE0330), "auto_mixed", "function_CE0330", GAME_STDCALL(function_CE0330)},
+    {EXE_ROW(fn::shared::fn_CE0350), "auto_mixed", "function_CE0350", GAME_STDCALL(function_CE0350)},
+    {EXE_ROW(fn::shared::fn_CE0490), "auto_mixed", "function_CE0490", GAME_STDCALL(function_CE0490)},
+    {EXE_ROW(fn::shared::fn_CE04B0), "auto_mixed", "function_CE04B0", GAME_STDCALL(function_CE04B0)},
+    {EXE_ROW(fn::shared::fn_CE04D0), "auto_mixed", "function_CE04D0", GAME_STDCALL(function_CE04D0)},
+    {EXE_ROW(fn::shared::fn_CE04E0), "auto_mixed", "function_CE04E0", GAME_STDCALL(function_CE04E0)},
 };
 const bool installed = install(rows);
 }  // namespace

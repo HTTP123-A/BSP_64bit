@@ -112,18 +112,18 @@ s32 SessionMessage_AIRBASE_SETORDERS_IsType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6BD920, "auto_network", "airbase_set_slot_read", GAME_MEMBER(airbase_set_slot_read)},
-    {0x6BD9A0, "auto_network", "airbase_stock_item_write", GAME_MEMBER(airbase_stock_item_write)},
-    {0x6BD9E0, "auto_network", "SessionMessage_AIRBASE_STOCKITEM_Construct", GAME_MEMBER(SessionMessage_AIRBASE_STOCKITEM_Construct)},
-    {0x6BDA50, "auto_network", "SessionMessage_AIRBASE_STOCKITEM_IsType", GAME_STDCALL(SessionMessage_AIRBASE_STOCKITEM_IsType)},
-    {0x6BDA80, "auto_network", "airbase_stock_item_read", GAME_MEMBER(airbase_stock_item_read)},
-    {0x6BDAC0, "auto_network", "SessionMessage_AIRBASE_APPEARREADYPLANE_Construct", GAME_MEMBER(SessionMessage_AIRBASE_APPEARREADYPLANE_Construct)},
-    {0x6BDB00, "auto_network", "airbase_type86_is_type", GAME_STDCALL(airbase_type86_is_type)},
-    {0x6BDB30, "auto_network", "airbase_type86_write", GAME_MEMBER(airbase_type86_write)},
-    {0x6BDB60, "auto_network", "airbase_type86_read", GAME_MEMBER(airbase_type86_read)},
-    {0x6BDB90, "auto_network", "airbase_type86_has_entity_bits", GAME_MEMBER(airbase_type86_has_entity_bits)},
-    {0x6BDBF0, "auto_network", "UnitHandle_Resolve20", GAME_MEMBER(UnitHandle_Resolve20)},
-    {0x6BDCB0, "auto_network", "SessionMessage_AIRBASE_SETORDERS_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SETORDERS_IsType)},
+    {EXE_ROW(fn::network::airbase_set_slot_read), "auto_network", "airbase_set_slot_read", GAME_MEMBER(airbase_set_slot_read)},
+    {EXE_ROW(fn::network::airbase_stock_item_write), "auto_network", "airbase_stock_item_write", GAME_MEMBER(airbase_stock_item_write)},
+    {EXE_ROW(fn::planes::stockMessage), "auto_network", "SessionMessage_AIRBASE_STOCKITEM_Construct", GAME_MEMBER(SessionMessage_AIRBASE_STOCKITEM_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_STOCKITEM_IsType), "auto_network", "SessionMessage_AIRBASE_STOCKITEM_IsType", GAME_STDCALL(SessionMessage_AIRBASE_STOCKITEM_IsType)},
+    {EXE_ROW(fn::network::airbase_stock_item_read), "auto_network", "airbase_stock_item_read", GAME_MEMBER(airbase_stock_item_read)},
+    {EXE_ROW(fn::planes::readyMessage), "auto_network", "SessionMessage_AIRBASE_APPEARREADYPLANE_Construct", GAME_MEMBER(SessionMessage_AIRBASE_APPEARREADYPLANE_Construct)},
+    {EXE_ROW(fn::network::airbase_type86_is_type), "auto_network", "airbase_type86_is_type", GAME_STDCALL(airbase_type86_is_type)},
+    {EXE_ROW(fn::network::airbase_type86_write), "auto_network", "airbase_type86_write", GAME_MEMBER(airbase_type86_write)},
+    {EXE_ROW(fn::network::airbase_type86_read), "auto_network", "airbase_type86_read", GAME_MEMBER(airbase_type86_read)},
+    {EXE_ROW(fn::network::airbase_type86_has_entity_bits), "auto_network", "airbase_type86_has_entity_bits", GAME_MEMBER(airbase_type86_has_entity_bits)},
+    {EXE_ROW(fn::other::BSP_UnitHandle_Resolve20_006bdbf0), "auto_network", "UnitHandle_Resolve20", GAME_MEMBER(UnitHandle_Resolve20)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SETORDERS_IsType), "auto_network", "SessionMessage_AIRBASE_SETORDERS_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SETORDERS_IsType)},
 };
 extern "C" const x32::Fn k3a_006BDBF0 = GAME_MEMBER(UnitHandle_Resolve20); extern "C" void k3_006BDBF0(x32::Cpu& c) { k3a_006BDBF0(c); }   // K3 direct target
 const bool installed = install(rows);

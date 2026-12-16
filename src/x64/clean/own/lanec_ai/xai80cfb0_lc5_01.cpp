@@ -29,7 +29,7 @@ void enter_80CFB0(Cpu& c) {
     u32 &wordC4 = memory<u32>(entry - 0xC4), &wordC8 = memory<u32>(entry - 0xC8);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xC909EBu;
+    word8 = game::exe::fn::eh::BSP_TurnPathPlanner_Plan;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     wordB4 = ebx;
@@ -40,7 +40,7 @@ void enter_80CFB0(Cpu& c) {
     ebx = 0;
     if (s32(memory<u32>(edi + 8)) >= s32(ebx)) goto at80CFDE;
     wordC4 = ebx;
-    enter(c, entry - 0xC4, 0x80BC20u, 0x80CFDEu);  // TMPL_Array44_Reserve_0080BC20
+    enter(c, entry - 0xC4, game::exe::fn::other::TMPL_Array44_Reserve_0080BC20, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x2E);  // TMPL_Array44_Reserve_0080BC20
 at80CFDE:
     if (s32(memory<u32>(edi + 4)) <= s32(ebx)) goto at80CFEC;
 at80CFE3:
@@ -55,31 +55,31 @@ at80CFEC:
     edx = arg11;
     memory<u32>(edi + 4) = ebx;
     memory<u8>(edi + 0x10) = u8(u8(ebx));
-    memory<u32>(0xF87500u) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87500) = x0.u[0];
     { const u32 bits = arg2; x0 = {}; x0.u[0] = bits; }
-    memory<u32>(0xF87504u) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87504) = x0.u[0];
     { const u32 bits = arg3; x0 = {}; x0.u[0] = bits; }
-    memory<u32>(0xF87508u) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87508) = x0.u[0];
     { const u32 bits = arg5; x0 = {}; x0.u[0] = bits; }
-    memory<u32>(0xF87510u) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87510) = x0.u[0];
     { const u32 bits = arg6; x0 = {}; x0.u[0] = bits; }
-    memory<u32>(0xF87514u) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87514) = x0.u[0];
     { const u32 bits = arg7; x0 = {}; x0.u[0] = bits; }
-    memory<u32>(0xF87518u) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F87518) = x0.u[0];
     { const u32 bits = arg8; x0 = {}; x0.u[0] = bits; }
-    memory<u8>(0xF8750Cu) = u8(u8(eax));
+    memory<u8>(game::exe::var::data::data_F8750C) = u8(u8(eax));
     eax = arg12;
-    memory<u8>(0xF87520u) = u8(u8(ecx));
+    memory<u8>(game::exe::var::data::data_F87520) = u8(u8(ecx));
     ecx = arg13;
-    memory<u32>(0xF8751Cu) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F8751C) = x0.u[0];
     { const u32 bits = arg10; x0 = {}; x0.u[0] = bits; }
-    memory<u32>(0xF87524u) = x0.u[0];
-    memory<u32>(0xE0B510u) = edx;
-    memory<u32>(0xE0B514u) = eax;
-    memory<u32>(0xE0B518u) = ecx;
+    memory<u32>(game::exe::var::data::data_F87524) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_E0B510) = edx;
+    memory<u32>(game::exe::var::data::data_E0B514) = eax;
+    memory<u32>(game::exe::var::data::data_E0B518) = ecx;
     wordA4 = ebx;
     fpu.push(part<float>(arg5, 0));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xCE3830u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3830));
     word4 = ebx;
     part<float>(wordAC, 0) = float(fpu.pop());
     fpu.push(part<float>(wordAC, 0));
@@ -96,7 +96,7 @@ at80CFEC:
     { const u32 bits = arg11; x0 = {}; x0.u[0] = bits; }
     fpu[0] = fpu.mul(fpu[0], part<float>(wordA8, 0));
     word84 = x0.u[0];
-    { const u32 bits = memory<u32>(0xE0B510u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B510); x0 = {}; x0.u[0] = bits; }
     word74 = x0.u[0];
     fpu[0] = fpu.add(fpu[0], part<float>(arg3, 0));
     part<float>(word5C, 0) = float(fpu.pop());
@@ -104,10 +104,10 @@ at80CFEC:
     part<float>(word8C, 0) = float(fpu.pop());
     fpu.push(part<float>(word5C, 0));
     part<float>(word88, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xE0B510u));
+    fpu.push(memory<float>(game::exe::var::data::data_E0B510));
     part<float>(wordB0, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xF87510u));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3830u));
+    fpu.push(memory<float>(game::exe::var::data::data_F87510));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3830));
     part<float>(wordA8, 0) = float(fpu.pop());
     fpu.push(part<float>(wordA8, 0));
     x32::x87_cos(&fpu[0]);
@@ -132,21 +132,21 @@ at80CFEC:
     part<float>(word9C, 0) = float(fpu.pop());
     fpu.push(part<float>(word78, 0));
     part<float>(word98, 0) = float(fpu.pop());
-    enter(c, entry - 0xC0, 0x80C8C0u, 0x80D1CAu);  // TurnPathPlanner_AddCircleToPointCandidate
+    enter(c, entry - 0xC0, game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToPointCandidate, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x21A);  // TurnPathPlanner_AddCircleToPointCandidate
     edx = entry - 0xA4;
     ecx = entry - 0x9C;
-    enter(c, entry - 0xC0, 0x80C8C0u, 0x80D1D7u);  // TurnPathPlanner_AddCircleToPointCandidate
-    if (memory<u8>(0xF87520u) == u8(ebx)) goto at80D435;
-    fpu.push(memory<float>(0xF87514u));
-    { const u32 bits = memory<u32>(0xF8751Cu); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0xC0, game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToPointCandidate, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x227);  // TurnPathPlanner_AddCircleToPointCandidate
+    if (memory<u8>(game::exe::var::data::data_F87520) == u8(ebx)) goto at80D435;
+    fpu.push(memory<float>(game::exe::var::data::data_F87514));
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8751C); x0 = {}; x0.u[0] = bits; }
     part<float>(word6C, 0) = float(fpu.pop());
     word68 = x0.u[0];
-    fpu.push(memory<float>(0xE0B510u));
-    { const u32 bits = memory<u32>(0xE0B510u); x0 = {}; x0.u[0] = bits; }
+    fpu.push(memory<float>(game::exe::var::data::data_E0B510));
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B510); x0 = {}; x0.u[0] = bits; }
     part<float>(wordA8, 0) = float(fpu.pop());
     word94 = x0.u[0];
-    fpu.push(memory<float>(0xF87524u));
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xCE3830u));
+    fpu.push(memory<float>(game::exe::var::data::data_F87524));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3830));
     part<float>(wordAC, 0) = float(fpu.pop());
     fpu.push(part<float>(wordAC, 0));
     x32::x87_cos(&fpu[0]);
@@ -159,15 +159,15 @@ at80CFEC:
     x32::x87_sin(&fpu[0]);
     part<float>(wordB0, 0) = float(fpu.pop());
     fpu.push(part<float>(wordB0, 0));
-    { const u32 bits = memory<u32>(0xE0B510u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B510); x0 = {}; x0.u[0] = bits; }
     fpu[0] = fpu.mul(fpu[0], part<float>(wordA8, 0));
     word84 = x0.u[0];
     fpu[0] = fpu.add(fpu[0], part<float>(word68, 0));
     part<float>(word98, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xE0B510u));
+    fpu.push(memory<float>(game::exe::var::data::data_E0B510));
     part<float>(wordA8, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xF87524u));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCE3830u));
+    fpu.push(memory<float>(game::exe::var::data::data_F87524));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3830));
     part<float>(wordAC, 0) = float(fpu.pop());
     fpu.push(part<float>(wordAC, 0));
     x32::x87_cos(&fpu[0]);
@@ -201,7 +201,7 @@ at80CFEC:
     { const u32 bits = word74; x0 = {}; x0.u[0] = bits; }
     memory<u32>(eax + 8) = x0.u[0];
     memory<u8>(eax + 0xC) = u8(1);
-    enter(c, entry - 0xE0, 0x80CA60u, 0x80D308u);  // TurnPathPlanner_AddCircleToCircleCandidate
+    enter(c, entry - 0xE0, game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x358);  // TurnPathPlanner_AddCircleToCircleCandidate
     fpu.push(part<float>(word88, 0));
     { const u32 bits = word8C; x0 = {}; x0.u[0] = bits; }
     eax = (entry - 0xD0);
@@ -221,7 +221,7 @@ at80CFEC:
     wordB0 = (entry - 0xE0);
     memory<u32>(eax + 8) = x0.u[0];
     memory<u8>(eax + 0xC) = u8(u8(ebx));
-    enter(c, entry - 0xE0, 0x80CA60u, 0x80D36Cu);  // TurnPathPlanner_AddCircleToCircleCandidate
+    enter(c, entry - 0xE0, game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x3BC);  // TurnPathPlanner_AddCircleToCircleCandidate
     { const u32 bits = word9C; x0 = {}; x0.u[0] = bits; }
     eax = (entry - 0xD0);
     memory<u32>(eax) = x0.u[0];
@@ -241,7 +241,7 @@ at80CFEC:
     wordB0 = (entry - 0xE0);
     memory<u32>(eax + 8) = x0.u[0];
     memory<u8>(eax + 0xC) = u8(1);
-    enter(c, entry - 0xE0, 0x80CA60u, 0x80D3CEu);  // TurnPathPlanner_AddCircleToCircleCandidate
+    enter(c, entry - 0xE0, game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x41E);  // TurnPathPlanner_AddCircleToCircleCandidate
     { const u32 bits = word9C; x0 = {}; x0.u[0] = bits; }
     eax = (entry - 0xD0);
     memory<u32>(eax) = x0.u[0];
@@ -261,7 +261,7 @@ at80CFEC:
     wordB0 = (entry - 0xE0);
     memory<u32>(eax + 8) = x0.u[0];
     memory<u8>(eax + 0xC) = u8(u8(ebx));
-    enter(c, entry - 0xE0, 0x80CA60u, 0x80D435u);  // TurnPathPlanner_AddCircleToCircleCandidate
+    enter(c, entry - 0xE0, game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x485);  // TurnPathPlanner_AddCircleToCircleCandidate
 at80D435:
     ebp = wordA4;
     edx = 0;
@@ -298,16 +298,16 @@ at80D490:
     if (ecx != ebp) goto at80D460;
     if (edx == ebx) goto at80D54C;
     if (part<u8>(wordA0, 3) == u8(ebx)) goto at80D544;
-    { const u32 bits = memory<u32>(0xF87500u); x0 = {}; x0.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xF87504u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87500); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87504); x1 = {}; x1.u[0] = bits; }
     eax = memory<u32>(edi + 8);
     { const u32 left = memory<u32>(edi + 4), right = eax, result = u32(left - right); zero = result == 0; }
     esi = 1;
     word48 = x0.u[0];
     word44 = x1.u[0];
-    { const u32 bits = memory<u32>(0xF87508u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87508); x1 = {}; x1.u[0] = bits; }
     word3C = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87518u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87518); x0 = {}; x0.u[0] = bits; }
     word50 = ebx;
     word4C = esi;
     word40 = x1.u[0];
@@ -320,7 +320,7 @@ at80D490:
 at80D516:
     wordC4 = eax;
     ecx = edi;
-    enter(c, entry - 0xC4, 0x80BC20u, 0x80D51Eu);  // TMPL_Array44_Reserve_0080BC20
+    enter(c, entry - 0xC4, game::exe::fn::other::TMPL_Array44_Reserve_0080BC20, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x56E);  // TMPL_Array44_Reserve_0080BC20
 at80D51E:
     eax = memory<u32>(edi + 4);
     edx = memory<u32>(edi);
@@ -331,7 +331,7 @@ at80D51E:
     if (ecx == ebx) goto at80D53B;
     eax = entry - 0x50;
     wordC4 = eax;
-    enter(c, entry - 0xC4, 0x80B890u, 0x80D53Bu);  // TurnPathSegment_Copy
+    enter(c, entry - 0xC4, game::exe::fn::other::BSP_TurnPathSegment_Copy, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x58B);  // TurnPathSegment_Copy
 at80D53B:
     memory<u32>(edi + 4) += esi;
     memory<u8>(edi + 0x10) = u8(1);
@@ -339,7 +339,7 @@ at80D53B:
 at80D544:
     wordC4 = edx;
     ecx = edi;
-    enter(c, entry - 0xC4, 0x80C830u, 0x80D54Cu);  // TurnPathAssign
+    enter(c, entry - 0xC4, game::exe::fn::other::BSP_TurnPathAssign, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x59C);  // TurnPathAssign
 at80D54C:
     ecx = wordA4;
     ebp = memory<u32>(ecx);
@@ -356,7 +356,7 @@ at80D564:
     if (s32(memory<u32>(esi + 8)) >= s32(ebx)) goto at80D578;
     wordC4 = ebx;
     ecx = esi;
-    enter(c, entry - 0xC4, 0x80BC20u, 0x80D578u);  // TMPL_Array44_Reserve_0080BC20
+    enter(c, entry - 0xC4, game::exe::fn::other::TMPL_Array44_Reserve_0080BC20, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x5C8);  // TMPL_Array44_Reserve_0080BC20
 at80D578:
     if (s32(memory<u32>(esi + 4)) <= s32(ebx)) goto at80D589;
     ecx = ecx;
@@ -367,9 +367,9 @@ at80D589:
     edx = memory<u32>(esi);
     wordC4 = edx;
     memory<u32>(esi + 4) = ebx;
-    enter(c, entry - 0xC4, 0xBF6989u, 0x80D594u);  // _free_00bf6989
+    enter(c, entry - 0xC4, game::exe::fn::crt::free, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x5E4);  // _free_00bf6989
     wordC8 = esi;
-    enter(c, entry - 0xC8, 0xBF65ACu, 0x80D59Au);  // _free
+    enter(c, entry - 0xC8, game::exe::fn::ship::deleteSlot, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x5EA);  // _free
     eax = wordB0;
     memory<u32>(ebp) = ebx;
 at80D5A4:
@@ -381,7 +381,7 @@ at80D5AF:
     ecx = memory<u32>(edi);
     eax = entry - 0x6C;
     wordC4 = eax;
-    enter(c, entry - 0xC4, 0x80B1F0u, 0x80D5BBu);  // TurnPathSegmentEndPoint
+    enter(c, entry - 0xC4, game::exe::fn::other::BSP_TurnPathSegmentEndPoint, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x60B);  // TurnPathSegmentEndPoint
     esi = 1;
     if (s32(memory<u32>(edi + 4)) <= s32(esi)) goto at80D5ED;
     ebp = 0x44u;
@@ -391,34 +391,34 @@ at80D5D0:
     wordC4 = ecx;
     ecx = memory<u32>(edi);
     ecx += ebp;
-    enter(c, entry - 0xC4, 0x80B1F0u, 0x80D5DEu);  // TurnPathSegmentEndPoint
+    enter(c, entry - 0xC4, game::exe::fn::other::BSP_TurnPathSegmentEndPoint, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x62E);  // TurnPathSegmentEndPoint
     esi += 1;
     ebp += 0x44u;
     if (s32(esi) < s32(memory<u32>(edi + 4))) goto at80D5D0;
     ebp = wordA4;
 at80D5ED:
-    { const u32 bits = memory<u32>(0xF87500u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87500); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x14) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87504u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87504); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x18) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87508u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87508); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x1C) = x0.u[0];
-    setLow(edx, memory<u8>(0xF8750Cu));
+    setLow(edx, memory<u8>(game::exe::var::data::data_F8750C));
     memory<u8>(edi + 0x20) = u8(u8(edx));
-    { const u32 bits = memory<u32>(0xF87510u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87510); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x24) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87514u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87514); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x28) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87518u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87518); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x2C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF8751Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8751C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(edi + 0x30) = x0.u[0];
-    setLow(eax, memory<u8>(0xF87520u));
+    setLow(eax, memory<u8>(game::exe::var::data::data_F87520));
     memory<u8>(edi + 0x34) = u8(u8(eax));
-    { const u32 bits = memory<u32>(0xF87524u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87524); x0 = {}; x0.u[0] = bits; }
     wordC4 = ebp;
     memory<u32>(edi + 0x38) = x0.u[0];
-    enter(c, entry - 0xC4, 0xBF6989u, 0x80D66Cu);  // _free_00bf6989
+    enter(c, entry - 0xC4, game::exe::fn::crt::free, game::exe::fn::ai::BSP_TurnPathPlanner_Plan + 0x6BC);  // _free_00bf6989
     ecx = wordC;
     edi = wordC0;
     esi = wordBC;
@@ -429,7 +429,7 @@ at80D5ED:
 }
 
 x32::Rep rows[] = {
-    {0x80CFB0, "lanec_ai", "TurnPathPlanner_Plan", enter_80CFB0},
+    {s32(game::exe::fn::ai::BSP_TurnPathPlanner_Plan), "lanec_ai", "TurnPathPlanner_Plan", enter_80CFB0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -12,18 +12,18 @@ void enter_CD0490(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = 0xF87194u;
-    enter(c, entry, 0x4C1630u, 0xCD049Au);
-    word4 = 0xCDD8E0u;
-    memory<u32>(0xF87198u) = eax;
-    memory<u32>(0xF8719Cu) = 0;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCD04B3u);
+    ecx = game::exe::var::data::data_F87194;
+    enter(c, entry, game::exe::fn::other::fn_4C1630, game::exe::fn::shared::fn_CD0490 + 0xA);
+    word4 = game::exe::fn::shared::fn_CDD8E0;
+    memory<u32>(game::exe::var::data::data_F87198) = eax;
+    memory<u32>(game::exe::var::data::data_F8719C) = 0;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CD0490 + 0x23);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCD0490, "lanec_shared", "sub_CD0490", enter_CD0490},
+    {s32(game::exe::fn::shared::fn_CD0490), "lanec_shared", "sub_CD0490", enter_CD0490},
 };
 const bool installed = install(rows);
 }  // namespace

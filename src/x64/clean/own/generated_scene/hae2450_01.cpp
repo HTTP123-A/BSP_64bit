@@ -51,7 +51,7 @@ void BushGroup_Initialise(BushGroup* self, Object_3* object, s32 arg2, s32 arg3,
     self->field_50 = callVirtual<s32>(g_F8D394.get(), 16, {advance(&string, 48)});
     if (result && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(result, 4)}) == 0) callVirtual(result, 0);
     if (!self->generatedModel_20) {
-        auto* allocate2 = exe::BushGroupModelPool_Allocate(0xF8C228u);
+        auto* allocate2 = exe::BushGroupModelPool_Allocate(game::exe::var::bushGroupModelPool::pool);
         u32 value3{};
         if (!allocate2) {
             value3 = 0u;
@@ -84,16 +84,16 @@ void BushGroup_Initialise(BushGroup* self, Object_3* object, s32 arg2, s32 arg3,
             exe::SizedStoragePool_ReturnBlock(exe::SizedStoragePool_GetSingleton(characters3), characters3, value4, 1);
         }
         s32 characters4 = self->field_C.characters.address;
-        if (characters4 == 0) characters4 = 0xf8c224;
+        if (characters4 == 0) characters4 = game::exe::var::data::data_F8C224;
         exe::TextureAtlas_FindItem(g_F8C26C, characters4);
         s32 characters5 = self->field_4.characters.address;
-        if (characters5 == 0) characters5 = 0xf8c224;
+        if (characters5 == 0) characters5 = game::exe::var::data::data_F8C224;
         exe::TextureAtlas_FindItem(g_F8C26C, characters5);
         s32 value5 = at<s32>(&string, 16);
-        if (value5 == 0) value5 = 0xf8c224;
+        if (value5 == 0) value5 = game::exe::var::data::data_F8C224;
         exe::TextureAtlas_FindItem(g_F8C26C, value5);
         s32 value6 = at<s32>(&string, 24);
-        if (value6 == 0) value6 = 0xf8c224;
+        if (value6 == 0) value6 = game::exe::var::data::data_F8C224;
         exe::TextureAtlas_FindItem(g_F8C26C, value6);
         const s32 bushTexture = exe::FoliageSystem_GetBushTexture(g_F8C210);
         exe::Material_SetTextureSlot(self->material_3C, 0, bushTexture);
@@ -138,7 +138,7 @@ void BushGroup_Initialise(BushGroup* self, Object_3* object, s32 arg2, s32 arg3,
 }
 
 x32::Rep rows[] = {
-    {0xAE2450, "auto_scene", "BushGroup_Initialise", GAME_MEMBER(BushGroup_Initialise)},
+    {EXE_ROW(fn::app::BSP_BushGroup_Initialise), "auto_scene", "BushGroup_Initialise", GAME_MEMBER(BushGroup_Initialise)},
 };
 extern "C" const x32::Fn k3a_00AE2450 = GAME_MEMBER(BushGroup_Initialise); extern "C" void k3_00AE2450(x32::Cpu& c) { k3a_00AE2450(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -12,12 +12,12 @@ using namespace l3ui;
 // step 1: reset the page, remember the mode (E08874)
 __forceinline void ResetPage(u32 self, u32 mode) {
     M<u8>(self + 0x56C) = 0;
-    M<u32>(0xE08874) = mode;
+    M<u32>(::game::exe::var::menu::menuState) = mode;
     M<u32>(self + 0x110) = 0;
     M<float>(self + 0x19C) = 0.0f;
-    ExeThis<void>(0x683790, self + 0x1D4, 0u);                // scroller: detach content
+    ExeThis<void>(::game::exe::fn::hud::BSP_GuiScroller_AttachContent, self + 0x1D4, 0u);                // scroller: detach content
     M<u8>(self + 0x1A0) = 0;
-    if (ExeThis<u8>(0xAAC8E0, M<u32>(self + 0x33C))) ExeThis<void>(0xAAC870, M<u32>(self + 0x33C));
+    if (ExeThis<u8>(::game::exe::fn::menu::moviePlays, M<u32>(self + 0x33C))) ExeThis<void>(::game::exe::fn::menu::stopMovie, M<u32>(self + 0x33C));
 }
 
 // step 2: title and campaign of the mode (4 IJN, 5 USN, 8 training, 6 IJN DLC, 7 USN DLC); returns the page list selector
@@ -25,47 +25,47 @@ __forceinline void ResetPage(u32 self, u32 mode) {
 __forceinline void SetTitle(u32 text) {
     NStr title;
     FromC(title, text);
-    l3::ExeFast<void>(0x518D60, 10u, 0u, 0u, A(&title));     // 518D60(10, 0, 0, &title): header text
+    l3::ExeFast<void>(::game::exe::fn::app::BSP_FrontEndFrame_Select, 10u, 0u, 0u, A(&title));     // 518D60(10, 0, 0, &title): header text
 }
 __forceinline u32 SelectCampaign(u32 self) {
-    switch (M<u32>(0xE08874)) {
+    switch (M<u32>(::game::exe::var::menu::menuState)) {
     case 4:
-        SetTitle(0xCEFE5C);                                   // "FE.ijn_campaign"
-        ExeThis<void>(0x518B90, 1u);
-        M<u32>(0xE194D8) = 1;
+        SetTitle(::game::exe::var::text::FE_ijn_campaign);                                   // "FE.ijn_campaign"
+        ExeThis<void>(::game::exe::fn::app::BSP_FrontEndFrame_SetFlag, 1u);
+        M<u32>(::game::exe::var::data::selectedCampaign) = 1;
         M<u32>(self + 0x110) = M<u32>(self + 0x314);
         M<u8>(self + 0x564) = 0;
         M<u8>(self + 0x565) = 0;
         return 0;
     case 5:
-        SetTitle(0xCEFE4C);                                   // "FE.usn_campaign"
-        ExeThis<void>(0x518B90, 0u);
-        M<u32>(0xE194D8) = 2;
+        SetTitle(::game::exe::var::text::FE_usn_campaign);                                   // "FE.usn_campaign"
+        ExeThis<void>(::game::exe::fn::app::BSP_FrontEndFrame_SetFlag, 0u);
+        M<u32>(::game::exe::var::data::selectedCampaign) = 2;
         M<u8>(self + 0x565) = 0;
         M<u8>(self + 0x564) = 1;
         M<u32>(self + 0x110) = M<u32>(self + 0x310);
         return 1;
     case 8:
-        SetTitle(0xCEFE38);                                   // "FE.training_grounds"
-        M<u32>(0xE194D8) = 0;
+        SetTitle(::game::exe::var::text::FE_training_grounds);                                   // "FE.training_grounds"
+        M<u32>(::game::exe::var::data::selectedCampaign) = 0;
         M<u32>(self + 0x110) = M<u32>(self + 0x320);
         return 2;
     case 6:
-        SetTitle(0xCEFE20);                                   // "FE.main_ijn_dlc_title"
-        ExeThis<void>(0x518B90, 1u);
-        M<u32>(0xE194D8) = 3;
+        SetTitle(::game::exe::var::text::FE_main_ijn_dlc_title);                                   // "FE.main_ijn_dlc_title"
+        ExeThis<void>(::game::exe::fn::app::BSP_FrontEndFrame_SetFlag, 1u);
+        M<u32>(::game::exe::var::data::selectedCampaign) = 3;
         M<u32>(self + 0x110) = M<u32>(self + 0x31C);
         M<u8>(self + 0x564) = 0;
         M<u8>(self + 0x565) = 1;
         return 3;
     case 7: {
         NStr title;
-        FromC(title, 0xCEFE08);                               // "FE.main_usn_dlc_title"
-        l3::ExeFast<void>(0x518D60, 10u, 0u, 0u, A(&title));
-        ExeThis<void>(0x41DD20, A(&title));                   // the exe frees it through 41DD20 here (same allocator calls)
+        FromC(title, ::game::exe::var::text::FE_main_usn_dlc_title);                               // "FE.main_usn_dlc_title"
+        l3::ExeFast<void>(::game::exe::fn::app::BSP_FrontEndFrame_Select, 10u, 0u, 0u, A(&title));
+        ExeThis<void>(::game::exe::fn::other::BSP_NativeString_DestroyStorage, A(&title));                   // the exe frees it through 41DD20 here (same allocator calls)
         title.p = 0;                                          // (already freed: the destructor must not free again)
-        ExeThis<void>(0x518B90, 0u);
-        M<u32>(0xE194D8) = 4;
+        ExeThis<void>(::game::exe::fn::app::BSP_FrontEndFrame_SetFlag, 0u);
+        M<u32>(::game::exe::var::data::selectedCampaign) = 4;
         M<u8>(self + 0x565) = 1;
         M<u8>(self + 0x564) = 1;
         M<u32>(self + 0x110) = M<u32>(self + 0x318);
@@ -90,67 +90,67 @@ __forceinline void ShowParts(u32 self) {
     VCall<void>(M<u32>(self + 0x344), 0x34, 0u);
     {
         NStr empty;
-        Lit(empty, 0xCE3A0C, 0);                              // ""
-        ExeThis<void>(0x54A0C0, M<u32>(0xE1930C), A(&empty));
+        Lit(empty, ::game::exe::var::strings::empty, 0);                              // ""
+        ExeThis<void>(::game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, M<u32>(::game::exe::var::helpBar), A(&empty));
     }
     VCall<void>(M<u32>(self + 0x3DC), 0x34, 0u);
     VCall<void>(M<u32>(self + 0x1B8), 0x34, 0u);
     VCall<void>(M<u32>(self + 0x41C), 0x34, 0u);
-    ExeThis<void>(0x583E50, self);
-    ExeThis<void>(0xA9AC40, M<u32>(self + 0x1B8), 0u);
-    ExeThis<void>(0xA9BEC0, M<u32>(self + 0x1B8));
-    const int keep = M<int>(0xE08878);                        // a mission chosen before (-1 = none)
-    M<int>(0xE194E0) = keep != -1 ? keep : 0;
-    M<int>(0xE194DC) = keep != -1 ? keep : 0;
+    ExeThis<void>(::game::exe::fn::mainMenu::clearObjectiveRows, self);
+    ExeThis<void>(::game::exe::fn::hud::BSP_GuiListbox_SetListener, M<u32>(self + 0x1B8), 0u);
+    ExeThis<void>(::game::exe::fn::hud::BSP_GuiListbox_ClearRows, M<u32>(self + 0x1B8));
+    const int keep = M<int>(::game::exe::var::data::shownSession);                        // a mission chosen before (-1 = none)
+    M<int>(::game::exe::var::data::data_E194E0) = keep != -1 ? keep : 0;
+    M<int>(::game::exe::var::data::selectedMission) = keep != -1 ? keep : 0;
 }
 
 // step 4: one list entry per mission of the campaign: entry text (mission name, or the locked text [E08870]), map flag icon, map point
 __forceinline void AddMissionEntry(u32 self, u32 list, bool noPoints, u32 mission, u32 n) {
-    const u8 unlocked = ExeThis<u8>(0x7FC820, M<u32>(0xE188A8) + 0x650, mission + 0x78);
-    const u32 done = ExeThis<u32>(0x5C2F70, mission);      // low byte used (the exe pushes the whole word once, see the icon below)
-    const u32 entry = ExeThis<u32>(0xAAB4C0, M<u32>(self + 0x238), 0u);
+    const u8 unlocked = ExeThis<u8>(::game::exe::fn::scene::Profile_TestUnlockRequirements, M<u32>(::game::exe::var::theGame) + 0x650, mission + 0x78);
+    const u32 done = ExeThis<u32>(::game::exe::fn::script::BSP_MissionRecord_IsCompleted, mission);      // low byte used (the exe pushes the whole word once, see the icon below)
+    const u32 entry = ExeThis<u32>(::game::exe::fn::widget::clone, M<u32>(self + 0x238), 0u);
     if (unlocked) {
-        ExeThis<void>(0xABAED0, entry, mission + 8, 1u);
+        ExeThis<void>(::game::exe::fn::widget::setTextSource, entry, mission + 8, 1u);
     } else {
-        const u32 text = M<u32>(0xE08870);
+        const u32 text = M<u32>(::game::exe::var::data::data_E08870);
         NStr locked;
         Lit(locked, text, static_cast<u32>(strlen(reinterpret_cast<const char*>(static_cast<uintptr_t>(text)))));
-        ExeThis<void>(0xABAED0, entry, A(&locked), 1u);
+        ExeThis<void>(::game::exe::fn::widget::setTextSource, entry, A(&locked), 1u);
     }
     M<u8>(entry + 0x77) = unlocked == 0;
     M<u32>(entry + 0xD8) = n - 1;
-    ExeThis<void>(0xA9D750, M<u32>(self + 0x1B8), entry, 0u, 0u);
-    const u32 flagIcon = FindNumberedIcon(self, 0xCEFB90, 0x10, n, 1);   // "mission_mapflag_<n>_Icon"
+    ExeThis<void>(::game::exe::fn::guiListbox::insertRow, M<u32>(self + 0x1B8), entry, 0u, 0u);
+    const u32 flagIcon = FindNumberedIcon(self, ::game::exe::var::text::mission_mapflag, 0x10, n, 1);   // "mission_mapflag_<n>_Icon"
     if (flagIcon) VCall<void>(flagIcon, 0x34, static_cast<u32>(static_cast<u8>(done)));
-    const u32 pointIcon = FindNumberedIcon(self, 0xCEFBA4, 0x11, n, 1);  // "mission_mappoint_<n>_Icon"
+    const u32 pointIcon = FindNumberedIcon(self, ::game::exe::var::text::mission_mappoint, 0x11, n, 1);  // "mission_mappoint_<n>_Icon"
     if (!pointIcon) return;
     VCall<void>(pointIcon, 0x34, 1u);
     if (noPoints) AddMapPoint(self, list, pointIcon);
-    if (static_cast<u8>(done) && M<int>(0xE08878) == -1) {
-        M<u32>(0xE194E0) = n;
-        M<u32>(0xE194DC) = n;
+    if (static_cast<u8>(done) && M<int>(::game::exe::var::data::shownSession) == -1) {
+        M<u32>(::game::exe::var::data::data_E194E0) = n;
+        M<u32>(::game::exe::var::data::selectedMission) = n;
     }
 }
 
 // step 5: clamp the selected mission E194DC into the campaign's missions (only when no mission was chosen before)
 __forceinline void ClampSelection(u32 list) {
-    if (M<int>(0xE08878) != -1) return;
+    if (M<int>(::game::exe::var::data::shownSession) != -1) return;
     const u32 first = M<u32>(list + 4);
-    if (!first || M<u32>(0xE194DC) >= static_cast<u32>(static_cast<int>(M<u32>(list + 8) - first) / 12)) {
-        M<u32>(0xE194DC) -= 1;
-        M<u32>(0xE194E0) -= 1;
+    if (!first || M<u32>(::game::exe::var::data::selectedMission) >= static_cast<u32>(static_cast<int>(M<u32>(list + 8) - first) / 12)) {
+        M<u32>(::game::exe::var::data::selectedMission) -= 1;
+        M<u32>(::game::exe::var::data::data_E194E0) -= 1;
     }
-    const u32 camp = M<u32>(M<u32>(0xE198AC) + 0x5C);
-    const u32 idx = M<u32>(0xE194D8);
+    const u32 camp = M<u32>(M<u32>(::game::exe::var::menus::main) + 0x5C);
+    const u32 idx = M<u32>(::game::exe::var::data::selectedCampaign);
     const u32 recs = M<u32>(camp + 0x18);
     if (!recs || idx >= static_cast<u32>(static_cast<int>(M<u32>(camp + 0x1C) - recs) / 0x34)) InvalidParameter();
     const u32 vec = M<u32>(camp + 0x18) + idx * 0x34 + 0x24;
     const u32 begin = M<u32>(vec + 4);
-    const int sel = M<int>(0xE194DC);
+    const int sel = M<int>(::game::exe::var::data::selectedMission);
     int last = (begin ? static_cast<int>(M<u32>(vec + 8) - begin) / 0x434 : 0) - 1;
     if (sel < 0) last = 0;
     else if (sel <= last) last = sel;
-    M<int>(0xE194DC) = last;
+    M<int>(::game::exe::var::data::selectedMission) = last;
 }
 
 // step 6: the map flags' brightness (1.0 for the selected mission, 0.4 for the others)
@@ -159,8 +159,8 @@ __forceinline void ShadeMapFlags(u32 self) {
     u32 it = M<u32>(vec + 4);
     if (it > M<u32>(vec + 8)) InvalidParameter();
     for (u32 n = 1; MissionLoopGoesOn(vec, it); ++n) {
-        const u32 flagIcon = FindNumberedIcon(self, 0xCEFB90, 0x10, n, 1);   // no null check in the exe
-        const float alpha = M<u32>(0xE194DC) == n ? M<float>(0xD7A24C) : M<float>(0xCE7804);   // 1.0 / 0.4
+        const u32 flagIcon = FindNumberedIcon(self, ::game::exe::var::text::mission_mapflag, 0x10, n, 1);   // no null check in the exe
+        const float alpha = M<u32>(::game::exe::var::data::selectedMission) == n ? M<float>(::game::exe::var::rdata::rdata_D7A24C) : M<float>(::game::exe::var::rdata::rdata_CE7804);   // 1.0 / 0.4
         VCall<void>(flagIcon, 0x4C, alpha);
         it = NextMission(vec, it);
     }
@@ -169,36 +169,36 @@ __forceinline void ShadeMapFlags(u32 self) {
 // step 7: checkpoint buttons (+2FCh, +300h), their layout, the list box's selection / position
 __forceinline void SetCheckpointButton(u32 self, u32 button) {
     const u32 vt = M<u32>(M<u32>(self + button));               // the exe reads the table before the two calls
-    const u32 mgr = M<u32>(0xE188A8) + 0x650;
-    const u32 info = ExeThis<u32>(0x5806A0, self);
-    const u32 text = ExeThis<u32>(0x7F8D60, mgr, info);
+    const u32 mgr = M<u32>(::game::exe::var::theGame) + 0x650;
+    const u32 info = ExeThis<u32>(::game::exe::fn::script::BSP_MainMenu_GetSelectedMission, self);
+    const u32 text = ExeThis<u32>(::game::exe::fn::script::hasCheckpointCall, mgr, info);
     reinterpret_cast<void(__fastcall*)(u32, u32, u32)>(static_cast<uintptr_t>(M<u32>(vt + 0x34)))(M<u32>(self + button), 0, text);
 }
 __forceinline void LayoutButtons(u32 self) {
     {
-        const u32 mgr = M<u32>(0xE188A8) + 0x650;
-        const u32 info = ExeThis<u32>(0x5806A0, self);
-        const bool dlc = ExeThis<u8>(0x7FC370, mgr, info) != 0;
-        ExeThis<void>(0xABBE50, M<u32>(self + 0x300), dlc ? 0xCEFDBCu : 0xCEFDA4u, 1u);   // "FE.main_checkpoint" / "..._dlc"
+        const u32 mgr = M<u32>(::game::exe::var::theGame) + 0x650;
+        const u32 info = ExeThis<u32>(::game::exe::fn::script::BSP_MainMenu_GetSelectedMission, self);
+        const bool dlc = ExeThis<u8>(::game::exe::fn::files::BSP_PlayerProfile_CheckpointVehicleClassValid, mgr, info) != 0;
+        ExeThis<void>(::game::exe::fn::widget::setText, M<u32>(self + 0x300), dlc ? ::game::exe::var::text::FE_main_checkpoint : ::game::exe::var::text::FE_main_checkpoint_dlc, 1u);   // "FE.main_checkpoint" / "..._dlc"
     }
-    const u32 size = ExeThis<u32>(0xAA6740, M<u32>(self + 0x2FC));
+    const u32 size = ExeThis<u32>(::game::exe::fn::hud::BSP_GuiWidget_GetSize, M<u32>(self + 0x2FC));
     const float h = M<float>(size + 4);
     const float width = M<float>(M<u32>(self + 0x300) + 0x114);
     const u32 b = M<u32>(self + 0x2FC);
     float pos[3];
     pos[1] = h;
     if (X87Single()) {                                         // fdiv / fadd / fadd each rounded to float
-        pos[2] = width / static_cast<float>(M<double>(0xCEC380));   // / 960 (exact as a float)
+        pos[2] = width / static_cast<float>(M<double>(::game::exe::var::rdata::rdata_CEC380));   // / 960 (exact as a float)
         pos[0] = (pos[2] + M<float>(b + 0x10C)) + M<float>(b + 0x110);
     } else {
-        pos[2] = static_cast<float>(static_cast<double>(width) / M<double>(0xCEC380));
+        pos[2] = static_cast<float>(static_cast<double>(width) / M<double>(::game::exe::var::rdata::rdata_CEC380));
         pos[0] = static_cast<float>(static_cast<double>(pos[2]) + M<float>(b + 0x10C) + M<float>(b + 0x110));
     }
     VCall<void>(b, 0x58, A(&pos[0]));
 }
 __forceinline void PlaceListBox(u32 self) {
-    ExeThis<void>(0xA9C7C0, M<u32>(self + 0x1B8), M<u32>(0xE194DC));
-    ExeThis<void>(0xA9AC40, M<u32>(self + 0x1B8), self + 8);
+    ExeThis<void>(::game::exe::fn::listbox::selectRow, M<u32>(self + 0x1B8), M<u32>(::game::exe::var::data::selectedMission));
+    ExeThis<void>(::game::exe::fn::hud::BSP_GuiListbox_SetListener, M<u32>(self + 0x1B8), self + 8);
     VCall<void>(M<u32>(self + 0x1B8), 0x80, 1u);
     VCall<void>(M<u32>(self + 0x1B8), 0x60, 1u);
     VCall<void>(M<u32>(self + 0x1B8), 0x34, 1u);
@@ -207,10 +207,10 @@ __forceinline void PlaceListBox(u32 self) {
     float at[3];
     at[0] = static_cast<float>(static_cast<double>(M<float>(self + 0x558)) + 0.0);   // fld, fldz, fadd: -0 becomes +0
     at[1] = static_cast<float>(0.0 + static_cast<double>(M<float>(self + 0x55C)));
-    at[2] = X87Single() ? M<float>(self + 0x560) + static_cast<float>(M<double>(0xCE47A0))           // + 1000 (exact as a float)
-                        : static_cast<float>(static_cast<double>(M<float>(self + 0x560)) + M<double>(0xCE47A0));
-    ExeThis<void>(0xAA8240, M<u32>(self + 0x1B8), A(&at[0]));
-    ExeThis<void>(0xAA6BC0, M<u32>(self + 0x1B8), 0u, 0u);
+    at[2] = X87Single() ? M<float>(self + 0x560) + static_cast<float>(M<double>(::game::exe::var::rdata::rdata_CE47A0))           // + 1000 (exact as a float)
+                        : static_cast<float>(static_cast<double>(M<float>(self + 0x560)) + M<double>(::game::exe::var::rdata::rdata_CE47A0));
+    ExeThis<void>(::game::exe::fn::widget::setPlace, M<u32>(self + 0x1B8), A(&at[0]));
+    ExeThis<void>(::game::exe::fn::menu::setListener, M<u32>(self + 0x1B8), 0u, 0u);
 }
 }  // namespace l3list
 
@@ -234,30 +234,30 @@ __declspec(safebuffers) inline void __fastcall l3_597870(l3::u32 self, l3::u32, 
     }
     ClampSelection(list);
     if (M<u8>(self + 0x1B0)) {
-        ExeThis<void>(0x581CE0, self, sel);
+        ExeThis<void>(::game::exe::fn::menu::MainMenuScreen_LayoutMissionRow, self, sel);
         M<u8>(self + 0x1B0) = 0;
     }
     ShadeMapFlags(self);
 
-    ExeThis<void>(0x594B60, self);
+    ExeThis<void>(::game::exe::fn::script::BSP_MainMenu_UpdateMissionMedal, self);
     {
-        const u32 info = ExeThis<u32>(0x5806A0, self);
-        ExeThis<void>(0x5C35D0, M<u32>(M<u32>(0xE198AC) + 0x5C), info);
+        const u32 info = ExeThis<u32>(::game::exe::fn::script::BSP_MainMenu_GetSelectedMission, self);
+        ExeThis<void>(::game::exe::fn::script::BSP_MissionTree_SelectById, M<u32>(M<u32>(::game::exe::var::menus::main) + 0x5C), info);
     }
     SetCheckpointButton(self, 0x2FC);
     SetCheckpointButton(self, 0x300);
     LayoutButtons(self);
     PlaceListBox(self);
-    ExeThis<void>(0x5830A0, self);
+    ExeThis<void>(::game::exe::fn::script::BSP_MainMenuScreen_ReleaseMissionPreview, self);
 }
 
 // mode 2: the page is built by the exe code (UI side effects: the body cannot also run); checked: the campaign index the mode selects
 inline void l3_check_597870(l3::Frame& f) {
     using l3::M; using l3::u32;
     const u32 mode = f.a[0];
-    const u32 before = M<u32>(0xE194D8);
+    const u32 before = M<u32>(::game::exe::var::data::selectedCampaign);
     l3::OldThis<void>(l3::L3_597870, f.ecx, f.edx, mode);
     u32 want = before;
     switch (mode) { case 4: want = 1; break; case 5: want = 2; break; case 8: want = 0; break; case 6: want = 3; break; case 7: want = 4; break; default: break; }
-    f.ok = M<u32>(0xE194D8) == want && M<u32>(0xE08874) == mode;
+    f.ok = M<u32>(::game::exe::var::data::selectedCampaign) == want && M<u32>(::game::exe::var::menu::menuState) == mode;
 }

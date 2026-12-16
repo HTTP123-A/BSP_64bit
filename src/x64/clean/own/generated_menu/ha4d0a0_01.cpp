@@ -10,7 +10,7 @@ s32 MovieTextureBase_ScalarDelete_VtordispThunk(MovieTextureBase* self, s32 arg1
 }
 
 x32::Rep rows[] = {
-    {0xA4D0A0, "auto_menu", "MovieTextureBase_ScalarDelete_VtordispThunk", GAME_MEMBER(MovieTextureBase_ScalarDelete_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieTextureBase_ScalarDelete_VtordispThunk), "auto_menu", "MovieTextureBase_ScalarDelete_VtordispThunk", GAME_MEMBER(MovieTextureBase_ScalarDelete_VtordispThunk)},
 };
 const bool installed = install(rows);
 }  // namespace

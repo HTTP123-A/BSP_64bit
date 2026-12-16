@@ -27,7 +27,7 @@ void SceneClassMap_Destruct(SceneClassMap* self) {
                     at<s32>(child_0, 8) = 0;
                 }
                 child_0->destroy();
-                call(imported(kImport_EnterCriticalSection), 0, {0xE18520u});
+                call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_E18520});
                 ++g_E18538;
                 value3 = at<s32>(child_0, 16);
                 object2 = g_E1853C.get()[s32(value3)].get();
@@ -36,7 +36,7 @@ void SceneClassMap_Destruct(SceneClassMap* self) {
                 object2->field_580 = u16(object2->field_580 + 1);
                 if (value3 < g_E18548) g_E18548 = value3;
                 --g_E18538;
-                call(imported(kImport_LeaveCriticalSection), 0, {0xE18520u});
+                call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_E18520});
                 if (!string) break;
                 child_0 = string;
             }
@@ -61,28 +61,28 @@ void enter_490D52(Cpu& c) {
     u32 &returnAddress = memory<u32>(entry), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &word30 = memory<u32>(entry - 0x30);
     u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word48 = memory<u32>(entry - 0x48), &word50 = memory<u32>(entry - 0x50);
     u32 &word54 = memory<u32>(entry - 0x54);
-    word4 = 0xC62FA8u;
+    word4 = game::exe::fn::eh::fn_490D52;
     eax = memory<u32>(x32::g_fs);
     word8 = eax;
     memory<u32>(x32::g_fs) = (entry - 8);
     word50 = 0x12u;
-    word54 = 0xCE37E0u;  // "vector<T> too long"
+    word54 = game::exe::var::text::vector_T_too_long;  // "vector<T> too long"
     ecx = entry - 0x4C;
     word34 = 0xFu;
     word38 = 0;
     part<u8>(word48, 0) = u8(0);
-    enter(c, entry - 0x54, 0x408720u, 0x490D8Du);  // CharacterString_AssignCounted
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::shared::fn_490D52 + 0x3B);  // CharacterString_AssignCounted
     eax = entry - 0x4C;
     word50 = eax;
     ecx = entry - 0x30;
     returnAddress = 0;
-    enter(c, entry - 0x50, 0x411700u, 0x490DA2u);  // NativeLegacyLogicError_Construct
-    word50 = 0xD83F98u;
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, game::exe::fn::shared::fn_490D52 + 0x50);  // NativeLegacyLogicError_Construct
+    word50 = game::exe::var::rdata::rdata_D83F98;
     ecx = entry - 0x30;
     word54 = ecx;
-    word30 = 0xD69260u;
-    enter(c, entry - 0x54, 0xBF6885u, 0x490DB9u);
-    x32::trap(c, 0x490DB9u); return;
+    word30 = game::exe::var::rdata::rdata_D69260;
+    enter(c, entry - 0x54, game::exe::fn::other::fn_BF6885, game::exe::fn::shared::fn_490D52 + 0x67);
+    x32::trap(c, game::exe::fn::shared::fn_490D52 + 0x67); return;
 }
 
 // 494850
@@ -118,9 +118,9 @@ void function_494850(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6,
 }
 
 x32::Rep rows[] = {
-    {0x46B240, "auto_scene", "SceneClassMap_Destruct", GAME_MEMBER(SceneClassMap_Destruct)},
-    {0x490D52, "auto_scene", "sub_490D52", enter_490D52},
-    {0x494850, "auto_scene", "function_494850", GAME_CDECL(function_494850)},
+    {EXE_ROW(fn::scene::SceneClassMap_Destruct), "auto_scene", "SceneClassMap_Destruct", GAME_MEMBER(SceneClassMap_Destruct)},
+    {s32(game::exe::fn::shared::fn_490D52), "auto_scene", "sub_490D52", enter_490D52},
+    {EXE_ROW(fn::shared::fn_494850), "auto_scene", "function_494850", GAME_CDECL(function_494850)},
 };
 extern "C" const x32::Fn k3a_00494850 = GAME_CDECL(function_494850); extern "C" void k3_00494850(x32::Cpu& c) { k3a_00494850(c); }   // K3 direct target
 const bool installed = install(rows);

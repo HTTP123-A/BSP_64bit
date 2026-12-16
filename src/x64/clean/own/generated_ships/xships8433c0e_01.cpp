@@ -40,8 +40,8 @@ bool function_843460(MParatrooper* self, CString* cString, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x8433C0, "auto_ships", "Shipyard_RegisterStockFromProperties", GAME_MEMBER(Shipyard_RegisterStockFromProperties)},
-    {0x843460, "auto_ships", "function_843460", GAME_MEMBER(function_843460)},
+    {EXE_ROW(fn::ships::BSP_Shipyard_RegisterStockFromProperties), "auto_ships", "Shipyard_RegisterStockFromProperties", GAME_MEMBER(Shipyard_RegisterStockFromProperties)},
+    {EXE_ROW(fn::ships::function_843460), "auto_ships", "function_843460", GAME_MEMBER(function_843460)},
 };
 extern "C" const x32::Fn k3a_008433C0 = GAME_MEMBER(Shipyard_RegisterStockFromProperties); extern "C" void k3_008433C0(x32::Cpu& c) { k3a_008433C0(c); }   // K3 direct target
 const bool installed = install(rows);

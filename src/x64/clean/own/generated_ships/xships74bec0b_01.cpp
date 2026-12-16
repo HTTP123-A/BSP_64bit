@@ -18,7 +18,7 @@ void enter_74BEC0(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC8770Bu);
+    push(c, game::exe::fn::eh::BSP_LandingShip_InitAll);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -28,8 +28,8 @@ void enter_74BEC0(Cpu& c) {
     push(c, esi);
     push(c, edi);
     ebp = ecx;
-    enter(c, esp, 0x822C20u, 0x74BEECu);  // UnitInstance_SEntityInit
-    { const u32 bits = memory<u32>(0xCE3958u); x0 = {}; x0.u[0] = bits; }
+    enter(c, esp, game::exe::fn::ship::init, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x2C);  // UnitInstance_SEntityInit
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3958); x0 = {}; x0.u[0] = bits; }
     memory<u8>(ebp + 0x118A) = u8(0);
     memory<u8>(ebp + 0x1189) = u8(0);
     memory<u8>(ebp + 0x1188) = u8(0);
@@ -44,33 +44,33 @@ at74BF27:
     ecx = esp + 0x1C;
     memory<u32>(esp + 0x1C) = edi;
     memory<u32>(esp + 0x20) = edi;
-    enter(c, esp, 0x41DD40u, 0x74BF3Eu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x7E);  // NativeString_Resize
     eax = memory<u32>(esp + 0x18);
     if (eax == edi) goto at74BF5C;
     ecx = memory<u32>(esp + 0x14);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xCFFC8Cu);  // "rampa"
+    push(c, game::exe::var::text::rampa);  // "rampa"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x74BF59u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x99);  // _memcpy
     esp += 0xCu;
 at74BF5C:
     edx = memory<u32>(esp + 0x1C);
     push(c, edx);
     ecx = esp + 0x18;
     memory<u32>(esp + 0xA8) = edi;
-    enter(c, esp, 0x4CACA0u, 0x74BF71u);  // NativeString_AppendInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_AppendInt, game::exe::fn::planes::BSP_LandingShip_InitAll + 0xB1);  // NativeString_AppendInt
     esi = memory<u32>(esp + 0x18);
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
     eax = esi;
     if (!zero) goto at74BF80;
-    eax = 0xE1AEC2u;
+    eax = game::exe::var::data::data_E1AEC2;
 at74BF80:
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, 0x476B90u, 0x74BF88u);  // Entity_GetVisualClassField160
+    enter(c, esp, game::exe::fn::entity::getVisualClassField160, game::exe::fn::planes::BSP_LandingShip_InitAll + 0xC8);  // Entity_GetVisualClassField160
     ecx = eax;
-    enter(c, esp, 0x71AD50u, 0x74BF8Fu);  // Model_FindNoteNode
+    enter(c, esp, game::exe::fn::node::find, game::exe::fn::planes::BSP_LandingShip_InitAll + 0xCF);  // Model_FindNoteNode
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x48) = eax;
     if (zero) goto at74C0A7;
@@ -83,10 +83,10 @@ at74BF80:
     for (; ecx; --ecx) { memory<u32>(edi) = memory<u32>(esi); edi += 4; esi += 4; }
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, 0x74BA20u, 0x74BFC0u);
+    enter(c, esp, game::exe::fn::ships::fn_74BA20, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x100);
     esi = memory<u32>(ebx + 8);
     if (memory<u32>(ebx + 4) <= esi) goto at74BFCD;
-    enter(c, esp, 0xBF6713u, 0x74BFCDu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x10D);  // LIBCRT_unmatched_00bf6713
 at74BFCD:
     eax = esi - 0x4C;
     { const u32 left = eax, right = memory<u32>(ebx + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -94,15 +94,15 @@ at74BFCD:
     if (!carry && !zero) goto at74BFDE;
     if (eax >= memory<u32>(ebx + 4)) goto at74BFE3;
 at74BFDE:
-    enter(c, esp, 0xBF6713u, 0x74BFE3u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x123);  // LIBCRT_unmatched_00bf6713
 at74BFE3:
-    esi += 0xFFFFFFB4u;
+    esi += u32(-76);
     if (esi < memory<u32>(ebx + 8)) goto at74BFF0;
-    enter(c, esp, 0xBF6713u, 0x74BFF0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x130);  // LIBCRT_unmatched_00bf6713
 at74BFF0:
     ecx = memory<u32>(esp + 0x48);
     memory<u32>(esi) = ecx;
-    enter(c, esp, 0xB6DB60u, 0x74BFFBu);  // Node_GetLocalMatrix
+    enter(c, esp, game::exe::fn::ship::movePeriscope, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x13B);  // Node_GetLocalMatrix
     fpu.push(memory<float>(eax));
     memory<float>(esi + 4) = float(fpu.pop());
     x0 = {};
@@ -141,7 +141,7 @@ at74BFF0:
     { const u32 result = u32(eax); zero = result == 0; }
     memory<float>(esi + 0x40) = float(fpu.pop());
     memory<u32>(esi + 0x44) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE3CCCu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3CCC); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x48) = x0.u[0];
     if (zero) goto at74BF27;
     ecx = memory<u32>(esp + 0x14);
@@ -149,9 +149,9 @@ at74BFF0:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x74C09Bu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x1DB);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x74C0A2u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x1E2);  // SizedStoragePool_ReturnBlock
     goto at74BF27;
 at74C0A7:
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
@@ -162,25 +162,25 @@ at74C0A7:
     eax += 1;
     push(c, eax);
     push(c, esi);
-    enter(c, esp, 0x419CC0u, 0x74C0C6u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x206);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x74C0CDu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x20D);  // SizedStoragePool_ReturnBlock
 at74C0CD:
     x0 = {};
-    { const u32 bits = memory<u32>(0xCE4ADCu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE4ADC); x1 = {}; x1.u[0] = bits; }
     push(c, 0xAu);
     memory<u32>(ebp + 0x11A4) = x0.u[0];
     memory<u32>(ebp + 0x11AC) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE3958u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3958); x0 = {}; x0.u[0] = bits; }
     ebx = 0xFu;
-    push(c, 0xCFFC80u);  // "soldierbox"
+    push(c, game::exe::var::text::soldierbox);  // "soldierbox"
     ecx = esp + 0x34;
     memory<u32>(ebp + 0x11A8) = x1.u[0];
     memory<u32>(ebp + 0x11B0) = x0.u[0];
     memory<u32>(esp + 0x4C) = ebx;
     memory<u32>(esp + 0x48) = edi;
     memory<u8>(esp + 0x38) = u8(0);
-    enter(c, esp, 0x408720u, 0x74C122u);  // CharacterString_AssignCounted
+    enter(c, esp, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x262);  // CharacterString_AssignCounted
     eax = memory<u32>(ebp + 0x538);
     eax = memory<u32>(eax + 0x50);
     push(c, 1);
@@ -188,14 +188,14 @@ at74C0CD:
     push(c, edx);
     ecx = eax;
     memory<u32>(esp + 0xAC) = 1;
-    enter(c, esp, 0x718870u, 0x74C144u);  // GameResource_LookupNamedPointGroup
+    enter(c, esp, game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x284);  // GameResource_LookupNamedPointGroup
     { const u32 left = memory<u32>(esp + 0x44), right = 0x10u, result = u32(left - right); carry = left < right; }
     esi = eax;
     memory<u32>(esp + 0xA4) = 0xFFFFFFFFu;
     if (carry) goto at74C165;
     eax = memory<u32>(esp + 0x30);
     push(c, eax);
-    enter(c, esp, 0xBF65ACu, 0x74C162u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x2A2);  // _free
     esp += 4;
 at74C165:
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
@@ -207,7 +207,7 @@ at74C165:
     ecx = esp + 0x24;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, 0x484270u, 0x74C183u);  // STL_inst_00484270
+    enter(c, esp, game::exe::fn::other::STL_inst_00484270, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x2C3);  // STL_inst_00484270
     goto at74C19E;
 at74C185:
     x0 = {};
@@ -219,7 +219,7 @@ at74C19E:
     fpu.push(memory<float>(eax));
     push(c, 0xAu);
     memory<float>(ebp + 0x1214) = float(fpu.pop());
-    push(c, 0xCFFC80u);  // "soldierbox"
+    push(c, game::exe::var::text::soldierbox);  // "soldierbox"
     fpu.push(memory<float>(eax + 4));
     ecx = esp + 0x34;
     memory<float>(ebp + 0x1218) = float(fpu.pop());
@@ -228,20 +228,20 @@ at74C19E:
     memory<u32>(esp + 0x48) = edi;
     memory<float>(ebp + 0x121C) = float(fpu.pop());
     memory<u8>(esp + 0x38) = u8(0);
-    enter(c, esp, 0x408720u, 0x74C1D5u);  // CharacterString_AssignCounted
+    enter(c, esp, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x315);  // CharacterString_AssignCounted
     edx = memory<u32>(ebp + 0x538);
     ecx = memory<u32>(edx + 0x50);
     push(c, 2);
     eax = esp + 0x30;
     push(c, eax);
     memory<u32>(esp + 0xAC) = 2;
-    enter(c, esp, 0x718870u, 0x74C1F5u);  // GameResource_LookupNamedPointGroup
+    enter(c, esp, game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x335);  // GameResource_LookupNamedPointGroup
     { const u32 left = memory<u32>(esp + 0x44), right = 0x10u, result = u32(left - right); carry = left < right; }
     esi = eax;
     if (carry) goto at74C20B;
     ecx = memory<u32>(esp + 0x30);
     push(c, ecx);
-    enter(c, esp, 0xBF65ACu, 0x74C208u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x348);  // _free
     esp += 4;
 at74C20B:
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
@@ -253,7 +253,7 @@ at74C20B:
     edx = esp + 0x24;
     push(c, edx);
     ecx = esi;
-    enter(c, esp, 0x484270u, 0x74C229u);  // STL_inst_00484270
+    enter(c, esp, game::exe::fn::other::STL_inst_00484270, game::exe::fn::planes::BSP_LandingShip_InitAll + 0x369);  // STL_inst_00484270
     goto at74C244;
 at74C22B:
     x0 = {};
@@ -280,7 +280,7 @@ at74C244:
 }
 
 x32::Rep rows[] = {
-    {0x74BEC0, "auto_ships", "LandingShip_InitAll", enter_74BEC0},
+    {s32(game::exe::fn::planes::BSP_LandingShip_InitAll), "auto_ships", "LandingShip_InitAll", enter_74BEC0},
 };
 const bool installed = install(rows);
 }  // namespace

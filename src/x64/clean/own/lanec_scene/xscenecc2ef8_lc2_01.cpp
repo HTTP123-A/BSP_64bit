@@ -13,7 +13,7 @@ void MeshResource_Support(Object_1* object) {
 void enter_CC2EF8(Cpu& c) { enterPrivate(c, 0, [&] { return MeshResource_Support(incoming<Object_1*>(c.ebp)); }); }
 
 x32::Rep rows[] = {
-    {0xCC2EF8, "lanec_scene", "MeshResource_Support", enter_CC2EF8},
+    {s32(game::exe::fn::models::BSP_MeshResource_Support_00cc2ef8), "lanec_scene", "MeshResource_Support", enter_CC2EF8},
 };
 const bool installed = install(rows);
 }  // namespace

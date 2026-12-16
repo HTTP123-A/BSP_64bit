@@ -125,12 +125,12 @@ void HudBomberScreen_Exit(HudBomberScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4739F0, "auto_weapons", "BulletVisualClassRegistry_Construct", GAME_MEMBER(BulletVisualClassRegistry_Construct)},
-    {0x473A60, "auto_weapons", "BulletVisualClassRegistry_DestructBody", GAME_MEMBER(BulletVisualClassRegistry_DestructBody)},
-    {0x473BC0, "auto_weapons", "BulletVisualClass_GetOrCreate", GAME_MEMBER(BulletVisualClass_GetOrCreate)},
-    {0x500860, "auto_weapons", "TacticalLibraryScreen_BuildUnitsWeaponsList", GAME_MEMBER(TacticalLibraryScreen_BuildUnitsWeaponsList)},
-    {0x519120, "auto_weapons", "HudBomberScreen_Enter", GAME_MEMBER(HudBomberScreen_Enter)},
-    {0x519160, "auto_weapons", "HudBomberScreen_Exit", GAME_MEMBER(HudBomberScreen_Exit)},
+    {EXE_ROW(fn::weapons::BulletVisualClassRegistry_Construct), "auto_weapons", "BulletVisualClassRegistry_Construct", GAME_MEMBER(BulletVisualClassRegistry_Construct)},
+    {EXE_ROW(fn::weapons::BulletVisualClassRegistry_DestructBody), "auto_weapons", "BulletVisualClassRegistry_DestructBody", GAME_MEMBER(BulletVisualClassRegistry_DestructBody)},
+    {EXE_ROW(fn::weapons::BSP_BulletVisualClass_GetOrCreate), "auto_weapons", "BulletVisualClass_GetOrCreate", GAME_MEMBER(BulletVisualClass_GetOrCreate)},
+    {EXE_ROW(fn::weapons::BSP_TacticalLibraryScreen_BuildUnitsWeaponsList), "auto_weapons", "TacticalLibraryScreen_BuildUnitsWeaponsList", GAME_MEMBER(TacticalLibraryScreen_BuildUnitsWeaponsList)},
+    {EXE_ROW(fn::weapons::HudBomberScreen_Enter), "auto_weapons", "HudBomberScreen_Enter", GAME_MEMBER(HudBomberScreen_Enter)},
+    {EXE_ROW(fn::weapons::HudBomberScreen_Exit), "auto_weapons", "HudBomberScreen_Exit", GAME_MEMBER(HudBomberScreen_Exit)},
 };
 extern "C" const x32::Fn k3a_00473BC0 = GAME_MEMBER(BulletVisualClass_GetOrCreate); extern "C" void k3_00473BC0(x32::Cpu& c) { k3a_00473BC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00500860 = GAME_MEMBER(TacticalLibraryScreen_BuildUnitsWeaponsList); extern "C" void k3_00500860(x32::Cpu& c) { k3a_00500860(c); }   // K3 direct target

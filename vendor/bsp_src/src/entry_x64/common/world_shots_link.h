@@ -188,7 +188,7 @@ inline void MapName(char* out, size_t n, uint32_t pid) {
 // Copy check: 4 independent lanes, (lane ^ word) * odd is a bijection, so one wrong word always changes the result. Word i of a column goes
 // to lane i & 3. BSP.exe feeds it from its OWN structs, column by column.
 struct Hash {
-    uint32_t l[4] = {2166136261u, 0x9E3779B9u, 0x85EBCA6Bu, 0xC2B2AE35u};
+    uint32_t l[4] = {2166136261u, 0x9E3779B9u, 0x85EBCA6Bu, ::game::exe::floatBits(-89.34025f)};
     void Add(uint32_t i, uint32_t v) { l[i & 3] = (l[i & 3] ^ v) * 16777619u; }
     void Col(const uint32_t* p, uint32_t n) {
         uint32_t a = l[0], b = l[1], c = l[2], d = l[3], i = 0;

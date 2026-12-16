@@ -303,18 +303,18 @@ void RenderEntries_SortHeap(RenderEntries* self, s32 extra, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xB1C8C0, "auto_render", "RenderEntries_OrderThreeSamples", GAME_REGISTERS(RenderEntries_OrderThreeSamples)},
-    {0xB1C910, "auto_render", "RenderEntries_AdjustHeap", GAME_REGISTERS(RenderEntries_AdjustHeap)},
-    {0xB1C9D0, "auto_render", "RenderBatchLock_Construct", GAME_MEMBER(RenderBatchLock_Construct)},
-    {0xB1CA90, "auto_render", "RenderLabelLock_Construct", GAME_MEMBER(RenderLabelLock_Construct)},
-    {0xB1CF80, "auto_render", "RenderEntries_ChooseMedianPivot", GAME_REGISTERS(RenderEntries_ChooseMedianPivot)},
-    {0xB1D020, "auto_render", "RenderEntries_MakeHeap", GAME_REGISTERS(RenderEntries_MakeHeap)},
-    {0xB1D120, "auto_render", "RenderCommandContext_Destroy", GAME_MEMBER(RenderCommandContext_Destroy)},
-    {0xB1D280, "auto_render", "RenderEntries_PartitionEqualPivot", GAME_REGISTERS(RenderEntries_PartitionEqualPivot)},
-    {0xB1D420, "auto_render", "RenderEntries_InsertionSort", GAME_REGISTERS(RenderEntries_InsertionSort)},
-    {0xB1D530, "auto_render", "RenderBatchLock_DeletingDestructor", GAME_MEMBER(RenderBatchLock_DeletingDestructor)},
-    {0xB1D5B0, "auto_render", "RenderBatchPool_Acquire", GAME_MEMBER(RenderBatchPool_Acquire)},
-    {0xB1D6A0, "auto_render", "RenderEntries_SortHeap", GAME_REGISTERS(RenderEntries_SortHeap)},
+    {EXE_ROW(fn::render::BSP_RenderEntries_OrderThreeSamples), "auto_render", "RenderEntries_OrderThreeSamples", GAME_REGISTERS(RenderEntries_OrderThreeSamples)},
+    {EXE_ROW(fn::render::BSP_RenderEntries_AdjustHeap), "auto_render", "RenderEntries_AdjustHeap", GAME_REGISTERS(RenderEntries_AdjustHeap)},
+    {EXE_ROW(fn::render::RenderBatchLock_Construct), "auto_render", "RenderBatchLock_Construct", GAME_MEMBER(RenderBatchLock_Construct)},
+    {EXE_ROW(fn::render::RenderLabelLock_Construct), "auto_render", "RenderLabelLock_Construct", GAME_MEMBER(RenderLabelLock_Construct)},
+    {EXE_ROW(fn::render::BSP_RenderEntries_ChooseMedianPivot), "auto_render", "RenderEntries_ChooseMedianPivot", GAME_REGISTERS(RenderEntries_ChooseMedianPivot)},
+    {EXE_ROW(fn::render::RenderEntries_MakeHeap), "auto_render", "RenderEntries_MakeHeap", GAME_REGISTERS(RenderEntries_MakeHeap)},
+    {EXE_ROW(fn::render::RenderCommandContext_Destroy), "auto_render", "RenderCommandContext_Destroy", GAME_MEMBER(RenderCommandContext_Destroy)},
+    {EXE_ROW(fn::render::RenderEntries_PartitionEqualPivot), "auto_render", "RenderEntries_PartitionEqualPivot", GAME_REGISTERS(RenderEntries_PartitionEqualPivot)},
+    {EXE_ROW(fn::render::RenderEntries_InsertionSort), "auto_render", "RenderEntries_InsertionSort", GAME_REGISTERS(RenderEntries_InsertionSort)},
+    {EXE_ROW(fn::render::RenderBatchLock_DeletingDestructor), "auto_render", "RenderBatchLock_DeletingDestructor", GAME_MEMBER(RenderBatchLock_DeletingDestructor)},
+    {EXE_ROW(fn::render::BSP_RenderBatchPool_Acquire), "auto_render", "RenderBatchPool_Acquire", GAME_MEMBER(RenderBatchPool_Acquire)},
+    {EXE_ROW(fn::render::RenderEntries_SortHeap), "auto_render", "RenderEntries_SortHeap", GAME_REGISTERS(RenderEntries_SortHeap)},
 };
 extern "C" const x32::Fn k3a_00B1C910 = GAME_REGISTERS(RenderEntries_AdjustHeap); extern "C" void k3_00B1C910(x32::Cpu& c) { k3a_00B1C910(c); }   // K3 direct target
 const bool installed = install(rows);

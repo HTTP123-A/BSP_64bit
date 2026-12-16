@@ -128,7 +128,7 @@ s32 function_429390(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 10)));
@@ -172,22 +172,22 @@ void BitCursor_WriteOwnedString(BitCursor* self, Object_7* s) {
     part<u8>(local.field_0, 0) = u8(value);
     exe::BitCursor_WriteBits(self, &local, 8);
     auto* child_4 = child_0->field_4.get();
-    if (!child_4) child_4 = pointer<Object_7>(0xE17669);
+    if (!child_4) child_4 = pointer<Object_7>(game::exe::var::data::data_E17669);
     exe::BitCursor_WriteBits(self, child_4, u8(value) * 8);
 }
 
 x32::Rep rows[] = {
-    {0x428DF0, "auto_network", "BitCursor_ReadByteLengthString", GAME_MEMBER(BitCursor_ReadByteLengthString)},
-    {0x428E50, "auto_network", "BitCursor_ReadWordArray", GAME_MEMBER(BitCursor_ReadWordArray)},
-    {0x428E90, "auto_network", "BitCursor_ReadQword", GAME_MEMBER(BitCursor_ReadQword)},
-    {0x428EC0, "auto_network", "BitCursor_CopyAbsoluteMsbSlice", GAME_MEMBER(BitCursor_CopyAbsoluteMsbSlice)},
-    {0x428FF0, "auto_network", "BitCursor_WriteByteBits", GAME_MEMBER(BitCursor_WriteByteBits)},
-    {0x4290D0, "auto_network", "BitCursor_WriteByteLengthString", GAME_MEMBER(BitCursor_WriteByteLengthString)},
-    {0x429140, "auto_network", "BitCursor_WriteWordArray", GAME_MEMBER(BitCursor_WriteWordArray)},
-    {0x429180, "auto_network", "BitCursor_WriteQword", GAME_MEMBER(BitCursor_WriteQword)},
-    {0x429390, "auto_network", "function_429390", GAME_MEMBER(function_429390)},
-    {0x429540, "auto_network", "BitCursor_AppendMsbPackedBits", GAME_MEMBER(BitCursor_AppendMsbPackedBits)},
-    {0x429AC0, "auto_network", "BitCursor_WriteOwnedString", GAME_MEMBER(BitCursor_WriteOwnedString)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadByteLengthString), "auto_network", "BitCursor_ReadByteLengthString", GAME_MEMBER(BitCursor_ReadByteLengthString)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadWordArray), "auto_network", "BitCursor_ReadWordArray", GAME_MEMBER(BitCursor_ReadWordArray)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadQword), "auto_network", "BitCursor_ReadQword", GAME_MEMBER(BitCursor_ReadQword)},
+    {EXE_ROW(fn::other::BSP_BitCursor_CopyAbsoluteMsbSlice), "auto_network", "BitCursor_CopyAbsoluteMsbSlice", GAME_MEMBER(BitCursor_CopyAbsoluteMsbSlice)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteByteBits), "auto_network", "BitCursor_WriteByteBits", GAME_MEMBER(BitCursor_WriteByteBits)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteByteLengthString), "auto_network", "BitCursor_WriteByteLengthString", GAME_MEMBER(BitCursor_WriteByteLengthString)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteWordArray), "auto_network", "BitCursor_WriteWordArray", GAME_MEMBER(BitCursor_WriteWordArray)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteQword), "auto_network", "BitCursor_WriteQword", GAME_MEMBER(BitCursor_WriteQword)},
+    {EXE_ROW(fn::network::fn_429390), "auto_network", "function_429390", GAME_MEMBER(function_429390)},
+    {EXE_ROW(fn::other::BSP_BitCursor_AppendMsbPackedBits), "auto_network", "BitCursor_AppendMsbPackedBits", GAME_MEMBER(BitCursor_AppendMsbPackedBits)},
+    {EXE_ROW(fn::other::BSP_BitCursor_WriteOwnedString), "auto_network", "BitCursor_WriteOwnedString", GAME_MEMBER(BitCursor_WriteOwnedString)},
 };
 extern "C" const x32::Fn k3a_00428DF0 = GAME_MEMBER(BitCursor_ReadByteLengthString); extern "C" void k3_00428DF0(x32::Cpu& c) { k3a_00428DF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00428E50 = GAME_MEMBER(BitCursor_ReadWordArray); extern "C" void k3_00428E50(x32::Cpu& c) { k3a_00428E50(c); }   // K3 direct target

@@ -338,17 +338,17 @@ void HudMapScreen_SetSpeakingUnit(HudMapScreen* self, u32 arg1, u32 arg2, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0x59D940, "auto_menu", "HudMapScreen_IsUnitShownAtZoom", GAME_MEMBER(HudMapScreen_IsUnitShownAtZoom)},
-    {0x59DA90, "auto_menu", "HudMapLayer_Destruct", GAME_MEMBER(HudMapLayer_Destruct)},
-    {0x59E0C0, "auto_menu", "function_59E0C0", GAME_STDCALL(function_59E0C0)},
-    {0x59FAD0, "auto_menu", "TMPL_PointerArray_PushBack", GAME_MEMBER(TMPL_PointerArray_PushBack)},
-    {0x5A1310, "auto_menu", "HudMapScreen_PickNearestUnit", GAME_MEMBER(HudMapScreen_PickNearestUnit)},
-    {0x5A1800, "auto_menu", "function_5A1800", GAME_MEMBER(function_5A1800)},
-    {0x5A1B40, "auto_menu", "HudMap_CreateAlphaBlendModel", GAME_REGISTERS(HudMap_CreateAlphaBlendModel)},
-    {0x5A21E0, "auto_menu", "HudMapIcon_StartBlink", GAME_MEMBER(HudMapIcon_StartBlink)},
-    {0x5A22D0, "auto_menu", "HudMapScreen_FindUnitIcon", GAME_MEMBER(HudMapScreen_FindUnitIcon)},
-    {0x5A2340, "auto_menu", "HudMap_CreateBuildingQuadModel", GAME_STDCALL(HudMap_CreateBuildingQuadModel)},
-    {0x5A2650, "auto_menu", "HudMapScreen_SetSpeakingUnit", GAME_MEMBER(HudMapScreen_SetSpeakingUnit)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_IsUnitShownAtZoom), "auto_menu", "HudMapScreen_IsUnitShownAtZoom", GAME_MEMBER(HudMapScreen_IsUnitShownAtZoom)},
+    {EXE_ROW(fn::menu::HudMapLayer_Destruct), "auto_menu", "HudMapLayer_Destruct", GAME_MEMBER(HudMapLayer_Destruct)},
+    {EXE_ROW(fn::menu::fn_59E0C0), "auto_menu", "function_59E0C0", GAME_STDCALL(function_59E0C0)},
+    {EXE_ROW(fn::menu::TMPL_PointerArray_PushBack), "auto_menu", "TMPL_PointerArray_PushBack", GAME_MEMBER(TMPL_PointerArray_PushBack)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_PickNearestUnit), "auto_menu", "HudMapScreen_PickNearestUnit", GAME_MEMBER(HudMapScreen_PickNearestUnit)},
+    {EXE_ROW(fn::menu::fn_5A1800), "auto_menu", "function_5A1800", GAME_MEMBER(function_5A1800)},
+    {EXE_ROW(fn::models::BSP_HudMap_CreateAlphaBlendModel), "auto_menu", "HudMap_CreateAlphaBlendModel", GAME_REGISTERS(HudMap_CreateAlphaBlendModel)},
+    {EXE_ROW(fn::hud::BSP_HudMapIcon_StartBlink), "auto_menu", "HudMapIcon_StartBlink", GAME_MEMBER(HudMapIcon_StartBlink)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_FindUnitIcon), "auto_menu", "HudMapScreen_FindUnitIcon", GAME_MEMBER(HudMapScreen_FindUnitIcon)},
+    {EXE_ROW(fn::models::BSP_HudMap_CreateBuildingQuadModel), "auto_menu", "HudMap_CreateBuildingQuadModel", GAME_STDCALL(HudMap_CreateBuildingQuadModel)},
+    {EXE_ROW(fn::weapons::BSP_HudMapScreen_SetSpeakingUnit), "auto_menu", "HudMapScreen_SetSpeakingUnit", GAME_MEMBER(HudMapScreen_SetSpeakingUnit)},
 };
 extern "C" const x32::Fn k3a_0059D940 = GAME_MEMBER(HudMapScreen_IsUnitShownAtZoom); extern "C" void k3_0059D940(x32::Cpu& c) { k3a_0059D940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005A1310 = GAME_MEMBER(HudMapScreen_PickNearestUnit); extern "C" void k3_005A1310(x32::Cpu& c) { k3a_005A1310(c); }   // K3 direct target

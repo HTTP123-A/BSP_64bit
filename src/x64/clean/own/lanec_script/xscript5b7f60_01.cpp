@@ -1,6 +1,7 @@
 // xscript5b7f60_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript5b7f60_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript5b7f60 {
 namespace {
@@ -39,7 +40,7 @@ s32 STL_allocator_allocate(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -56,7 +57,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -135,7 +136,7 @@ void STL_Vector_InsertN_WordVector16(Object_26* self, u32, s32 arg2, u32 arg3, s
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::STL_xlen_throw();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::STL_xlen_throw();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -158,7 +159,7 @@ void STL_Vector_InsertN_WordVector16(Object_26* self, u32, s32 arg2, u32 arg3, s
         }
         else {
             const s32 value7 = value >> 1;
-            u32 value8 = u32(0xfffffff - value7) >= value ? u32(s32(value) + value7) : 0u;
+            u32 value8 = u32(s32(maxItems(16)) - value7) >= value ? u32(s32(value) + value7) : 0u;
             const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (value8 < u32(value9 + s32(arg3))) {
                 const s32 value10 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -263,7 +264,7 @@ void STL_Vector_InsertN(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::function_82B9E0();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_82B9E0();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -286,7 +287,7 @@ void STL_Vector_InsertN(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -349,7 +350,7 @@ s32 function_A4D46A(s32 arg1) {
 
 // A6FE70
 Object_29* luaS_newudata(Object_28* self, s32 extra, s32 arg1) {
-    if (u32(extra) > 0xFFFFFFE5u) exe::luaM_toobig(self);
+    if (u32(extra) > u32(-27)) exe::luaM_toobig(self);
     auto* result = exe::luaM_realloc(self, 0, extra + 24);
     const u32 value_14 = self->field_10->field_14;
     result->field_10 = extra;
@@ -389,31 +390,46 @@ bool PcStorage_StateIsZeroOrOne(PcStorage* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5B7F60, "lanec_script", "ObserverSlot_Set", GAME_MEMBER(ObserverSlot_Set)},
-    {0x5CF0F0, "lanec_script", "STL_ChatOverlayList_DestroyNodeValue", GAME_MEMBER(STL_ChatOverlayList_DestroyNodeValue)},
-    {0x696890, "lanec_script", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
-    {0x6978D0, "lanec_script", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x698010, "lanec_script", "STL_FillObjects", GAME_CDECL(STL_FillObjects)},
-    {0x6980E0, "lanec_script", "STL_UninitCopy_WordVector16", GAME_REGISTERS(STL_UninitCopy_WordVector16)},
-    {0x6981C0, "lanec_script", "STL_SwapBackward_WordVector16", GAME_CDECL(STL_SwapBackward_WordVector16)},
-    {0x698310, "lanec_script", "STL_TagDispatch_698310", GAME_MEMBER(STL_TagDispatch_698310)},
-    {0x698380, "lanec_script", "STL_TagDispatch_698380", GAME_CDECL(STL_TagDispatch_698380)},
-    {0x698400, "lanec_script", "STL_Vector_InsertN_WordVector16", GAME_MEMBER(STL_Vector_InsertN_WordVector16)},
-    {0x6A1460, "lanec_script", "STL_Tree_MapIndex_IntKey_N18B", GAME_MEMBER(STL_Tree_MapIndex_IntKey_N18B)},
-    {0x6A6EE0, "lanec_script", "STL_StringVectorGroupRange_Destroy", GAME_REGISTERS(STL_StringVectorGroupRange_Destroy)},
-    {0x6DE3D0, "lanec_script", "MarkerManager_BindUnitMarkerStub", GAME_STDCALL(MarkerManager_BindUnitMarkerStub)},
-    {0x7FA880, "lanec_script", "STL_ProfileTransientTree_EraseSubtree", GAME_MEMBER(STL_ProfileTransientTree_EraseSubtree)},
-    {0x82BAC0, "lanec_script", "function_82BAC0", GAME_CDECL(function_82BAC0)},
-    {0x82D910, "lanec_script", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x82E700, "lanec_script", "STL_CopyTrafficRecords", GAME_CDECL(STL_CopyTrafficRecords)},
-    {0x82EAB0, "lanec_script", "STL_UncheckedCopyTrafficRecords", GAME_CDECL(STL_UncheckedCopyTrafficRecords)},
-    {0x96B510, "lanec_script", "function_96B510", GAME_STDCALL(function_96B510)},
-    {0xA4D46A, "lanec_script", "function_A4D46A", GAME_STDCALL(function_A4D46A)},
-    {0xA6FE70, "lanec_script", "luaS_newudata", GAME_REGISTERS(luaS_newudata)},
-    {0xA8FDC0, "lanec_script", "ShadowTarget_GetField1C", GAME_MEMBER(ShadowTarget_GetField1C)},
-    {0xBDEE60, "lanec_script", "VfsMountRecord_CopyForNode", GAME_MEMBER(VfsMountRecord_CopyForNode)},
-    {0xBEA9E0, "lanec_script", "PcStorage_StateIsZeroOrOne", GAME_MEMBER(PcStorage_StateIsZeroOrOne)},
+    {EXE_ROW(fn::script::ObserverSlot_Set), "lanec_script", "ObserverSlot_Set", GAME_MEMBER(ObserverSlot_Set)},
+    {EXE_ROW(fn::other::STL_ChatOverlayList_DestroyNodeValue), "lanec_script", "STL_ChatOverlayList_DestroyNodeValue", GAME_MEMBER(STL_ChatOverlayList_DestroyNodeValue)},
+    {EXE_ROW(fn::other::STL_allocator_allocate_00696890), "lanec_script", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
+    {EXE_ROW(fn::other::STL_xlen_throw_006978d0), "lanec_script", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::other::STL_FillObjects_00698010), "lanec_script", "STL_FillObjects", GAME_CDECL(STL_FillObjects)},
+    {EXE_ROW(fn::app::STL_UninitCopy_WordVector16_006980e0), "lanec_script", "STL_UninitCopy_WordVector16", GAME_REGISTERS(STL_UninitCopy_WordVector16)},
+    {EXE_ROW(fn::other::STL_SwapBackward_WordVector16_006981c0), "lanec_script", "STL_SwapBackward_WordVector16", GAME_CDECL(STL_SwapBackward_WordVector16)},
+    {EXE_ROW(fn::other::STL_TagDispatch_00698310), "lanec_script", "STL_TagDispatch_698310", GAME_MEMBER(STL_TagDispatch_698310)},
+    {EXE_ROW(fn::other::STL_TagDispatch_00698380), "lanec_script", "STL_TagDispatch_698380", GAME_CDECL(STL_TagDispatch_698380)},
+    {EXE_ROW(fn::script::STL_Vector_InsertN_WordVector16), "lanec_script", "STL_Vector_InsertN_WordVector16", GAME_MEMBER(STL_Vector_InsertN_WordVector16)},
+    {EXE_ROW(fn::script::STL_Tree_MapIndex_IntKey_N18B), "lanec_script", "STL_Tree_MapIndex_IntKey_N18B", GAME_MEMBER(STL_Tree_MapIndex_IntKey_N18B)},
+    {EXE_ROW(fn::other::STL_StringVectorGroupRange_Destroy_006A6EE0), "lanec_script", "STL_StringVectorGroupRange_Destroy", GAME_REGISTERS(STL_StringVectorGroupRange_Destroy)},
+    {EXE_ROW(fn::mission::markerBindUnit), "lanec_script", "MarkerManager_BindUnitMarkerStub", GAME_STDCALL(MarkerManager_BindUnitMarkerStub)},
+    {EXE_ROW(fn::other::STL_ProfileTransientTree_EraseSubtree), "lanec_script", "STL_ProfileTransientTree_EraseSubtree", GAME_MEMBER(STL_ProfileTransientTree_EraseSubtree)},
+    {EXE_ROW(fn::script::fn_82BAC0), "lanec_script", "function_82BAC0", GAME_CDECL(function_82BAC0)},
+    {EXE_ROW(fn::script::STL_Vector_InsertN), "lanec_script", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::other::STL_CopyTrafficRecords_0082E700), "lanec_script", "STL_CopyTrafficRecords", GAME_CDECL(STL_CopyTrafficRecords)},
+    {EXE_ROW(fn::other::STL_UncheckedCopyTrafficRecords_0082EAB0), "lanec_script", "STL_UncheckedCopyTrafficRecords", GAME_CDECL(STL_UncheckedCopyTrafficRecords)},
+    {EXE_ROW(fn::mission::fn_96B510), "lanec_script", "function_96B510", GAME_STDCALL(function_96B510)},
+    {EXE_ROW(fn::menu::revertVideoCall), "lanec_script", "function_A4D46A", GAME_STDCALL(function_A4D46A)},
+    {EXE_ROW(fn::script::luaS_newudata), "lanec_script", "luaS_newudata", GAME_REGISTERS(luaS_newudata)},
+    {EXE_ROW(fn::render::BSP_ShadowTarget_GetField1C), "lanec_script", "ShadowTarget_GetField1C", GAME_MEMBER(ShadowTarget_GetField1C)},
+    {EXE_ROW(fn::script::VfsMountRecord_CopyForNode), "lanec_script", "VfsMountRecord_CopyForNode", GAME_MEMBER(VfsMountRecord_CopyForNode)},
+    {EXE_ROW(fn::script::PcStorage_StateIsZeroOrOne), "lanec_script", "PcStorage_StateIsZeroOrOne", GAME_MEMBER(PcStorage_StateIsZeroOrOne)},
 };
+extern "C" const x32::Fn k3a_005CF0F0 = GAME_MEMBER(STL_ChatOverlayList_DestroyNodeValue); extern "C" void k3_005CF0F0(x32::Cpu& c) { k3a_005CF0F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00696890 = GAME_MEMBER(STL_allocator_allocate); extern "C" void k3_00696890(x32::Cpu& c) { k3a_00696890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006978D0 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_006978D0(x32::Cpu& c) { k3a_006978D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00698010 = GAME_CDECL(STL_FillObjects); extern "C" void k3_00698010(x32::Cpu& c) { k3a_00698010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006980E0 = GAME_REGISTERS(STL_UninitCopy_WordVector16); extern "C" void k3_006980E0(x32::Cpu& c) { k3a_006980E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006981C0 = GAME_CDECL(STL_SwapBackward_WordVector16); extern "C" void k3_006981C0(x32::Cpu& c) { k3a_006981C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00698310 = GAME_MEMBER(STL_TagDispatch_698310); extern "C" void k3_00698310(x32::Cpu& c) { k3a_00698310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00698380 = GAME_CDECL(STL_TagDispatch_698380); extern "C" void k3_00698380(x32::Cpu& c) { k3a_00698380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A6EE0 = GAME_REGISTERS(STL_StringVectorGroupRange_Destroy); extern "C" void k3_006A6EE0(x32::Cpu& c) { k3a_006A6EE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007FA880 = GAME_MEMBER(STL_ProfileTransientTree_EraseSubtree); extern "C" void k3_007FA880(x32::Cpu& c) { k3a_007FA880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082BAC0 = GAME_CDECL(function_82BAC0); extern "C" void k3_0082BAC0(x32::Cpu& c) { k3a_0082BAC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082E700 = GAME_CDECL(STL_CopyTrafficRecords); extern "C" void k3_0082E700(x32::Cpu& c) { k3a_0082E700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082EAB0 = GAME_CDECL(STL_UncheckedCopyTrafficRecords); extern "C" void k3_0082EAB0(x32::Cpu& c) { k3a_0082EAB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0096B510 = GAME_STDCALL(function_96B510); extern "C" void k3_0096B510(x32::Cpu& c) { k3a_0096B510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8FDC0 = GAME_MEMBER(ShadowTarget_GetField1C); extern "C" void k3_00A8FDC0(x32::Cpu& c) { k3a_00A8FDC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

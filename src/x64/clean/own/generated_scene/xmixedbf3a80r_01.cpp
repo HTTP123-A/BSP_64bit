@@ -24,7 +24,7 @@ Object_2* PhysicalDirectory_GetFileDate(PhysicalDirectory* self, Object_2* objec
     string2.assign(*string);
     callVirtual(self, 6 /* ReplacePathIfExists */, {&string2});
     auto* characters = string2.characters.get();
-    if (!characters) characters = pointer<char>(0x109DBEC);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_109DBEC);
     u32 local[2]{};
     s32 value{};
     s32 value2{};
@@ -33,7 +33,7 @@ Object_2* PhysicalDirectory_GetFileDate(PhysicalDirectory* self, Object_2* objec
     s32 value5{};
     if (call<s32>(imported(kImport_GetFileAttributesExA), 0, {characters, 0, advance(&string2, 28)}) == 0) {
         auto* characters2 = string->characters.get();
-        if (!characters2) characters2 = pointer<char>(0x109DBEC);
+        if (!characters2) characters2 = pointer<char>(game::exe::var::data::data_109DBEC);
         const s32 result = call<s32>(imported(kImport_GetLastError), 0);
         exe::function_4254B0(result, kText_cPhysicalDirectoryX86_GetFileDate_GetFil, characters2, result);
         value3 = at<s32>(&string2, 20);
@@ -65,7 +65,7 @@ Object_2* PhysicalDirectory_GetFileDate(PhysicalDirectory* self, Object_2* objec
 }
 
 x32::Rep rows[] = {
-    {0xBF3A80, "auto_scene", "PhysicalDirectory_GetFileDate", GAME_MEMBER(PhysicalDirectory_GetFileDate)},
+    {EXE_ROW(fn::scene::PhysicalDirectory_GetFileDate), "auto_scene", "PhysicalDirectory_GetFileDate", GAME_MEMBER(PhysicalDirectory_GetFileDate)},
 };
 const bool installed = install(rows);
 }  // namespace

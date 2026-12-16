@@ -17,7 +17,7 @@ s32 function_4C8520(Object_1* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4C8520, "auto_mission", "function_4C8520", GAME_MEMBER(function_4C8520)},
+    {EXE_ROW(fn::mission::function_4C8520), "auto_mission", "function_4C8520", GAME_MEMBER(function_4C8520)},
 };
 const bool installed = install(rows);
 }  // namespace

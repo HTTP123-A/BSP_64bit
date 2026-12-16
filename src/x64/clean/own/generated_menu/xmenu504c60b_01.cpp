@@ -30,24 +30,24 @@ void enter_504C60(Cpu& c) {
     eax += edx;
     if (edi < eax) goto at504C96;
 at504C91:
-    enter(c, entry - 8, 0xBF6713u, 0x504C96u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntry + 0x36);  // LIBCRT_unmatched_00bf6713
 at504C96:
     eax = memory<u32>(esi + 0x448);
     edi = edi * 0x6Cu;
     ecx = memory<u32>(edi + eax + 0x48);
     memory<u32>(esi + 0x4B0) = ecx;
     ecx = memory<u32>(esi + 0xB8);
-    enter(c, entry - 8, 0xA9CA00u, 0x504CB4u);
+    enter(c, entry - 8, game::exe::fn::other::fn_A9CA00, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntry + 0x54);
     edx = memory<u32>(eax);
     ecx = eax;
     eax = memory<u32>(edx + 0x28);
-    enter(c, entry - 8, eax, 0x504CBDu);
+    enter(c, entry - 8, eax, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntry + 0x5D);
     eax = memory<u32>(eax + 4);
     if (eax != 0) goto at504CC9;
-    eax = 0xE18D78u;
+    eax = game::exe::var::data::emptyText;
 at504CC9:
     wordC = eax;
-    enter(c, entry - 0xC, 0xBF8417u, 0x504CCFu);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_BF8417, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntry + 0x6F);
     edi = eax;
     eax = memory<u32>(esi + 0x470);
     if (eax == 0) goto at504CFB;
@@ -61,12 +61,12 @@ at504CC9:
     eax += edx;
     if (edi < eax) goto at504D00;
 at504CFB:
-    enter(c, entry - 8, 0xBF6713u, 0x504D00u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntry + 0xA0);  // LIBCRT_unmatched_00bf6713
 at504D00:
     ecx = memory<u32>(esi + 0x4B0);
     wordC = ecx;
     ecx = esi;
-    enter(c, entry - 0xC, 0x503250u, 0x504D0Eu);  // TacticalLibraryScreen_RefreshUnlockRows
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshUnlockRows, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntry + 0xAE);  // TacticalLibraryScreen_RefreshUnlockRows
     edx = memory<u32>(esi + 0x4B0);
     edi = word8;
     memory<u32>(esi + 0x134) = edx;
@@ -75,7 +75,7 @@ at504D00:
 }
 
 x32::Rep rows[] = {
-    {0x504C60, "auto_menu", "TacticalLibraryScreen_ShowCurrentEntry", enter_504C60},
+    {s32(game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntry), "auto_menu", "TacticalLibraryScreen_ShowCurrentEntry", enter_504C60},
 };
 const bool installed = install(rows);
 }  // namespace

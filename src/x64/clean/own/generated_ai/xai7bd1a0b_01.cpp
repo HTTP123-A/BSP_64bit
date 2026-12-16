@@ -20,7 +20,7 @@ at7BD1A8:
     edx = memory<u32>(eax + 0x5C);
     word8 = 0x20u;
     ecx = esi;
-    enter(c, entry - 8, edx, 0x7BD1B3u);
+    enter(c, entry - 8, edx, game::exe::fn::weapons::BSP_Plane_CreateChildGunAiBots + 0x13);
     if (u8(eax) == 0) goto at7BD1D9;
     eax = memory<u32>(esi + 0x3F4);
     eax = memory<u32>(eax + 0x80);
@@ -29,7 +29,7 @@ at7BD1A8:
     if (eax != 6) goto at7BD1D9;
 at7BD1D2:
     ecx = esi;
-    enter(c, entry - 4, 0x72C6A0u, 0x7BD1D9u);  // Gun_CreateAiBots
+    enter(c, entry - 4, game::exe::fn::gun::createBots, game::exe::fn::weapons::BSP_Plane_CreateChildGunAiBots + 0x39);  // Gun_CreateAiBots
 at7BD1D9:
     esi = memory<u32>(esi + 0x44);
     if (esi != 0) goto at7BD1A8;
@@ -39,7 +39,7 @@ at7BD1E0:
 }
 
 x32::Rep rows[] = {
-    {0x7BD1A0, "auto_ai", "Plane_CreateChildGunAiBots", enter_7BD1A0},
+    {s32(game::exe::fn::weapons::BSP_Plane_CreateChildGunAiBots), "auto_ai", "Plane_CreateChildGunAiBots", enter_7BD1A0},
 };
 const bool installed = install(rows);
 }  // namespace

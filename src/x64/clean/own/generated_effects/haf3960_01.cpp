@@ -23,7 +23,7 @@ String* ParticleTexture_ConstructPrefix(const char* name, String* result) {
 void enter_AF3960(Cpu& c) { enterPrivate(c, 0, [&] { return ParticleTexture_ConstructPrefix(incoming<const char*>(c.eax), incoming<String*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xAF3960, "auto_effects", "ParticleTexture_ConstructPrefix", enter_AF3960},
+    {s32(game::exe::fn::render::BSP_ParticleTexture_ConstructPrefix), "auto_effects", "ParticleTexture_ConstructPrefix", enter_AF3960},
 };
 const bool installed = install(rows);
 }  // namespace

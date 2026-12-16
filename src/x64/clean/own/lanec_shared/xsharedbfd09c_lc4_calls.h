@@ -6,6 +6,6 @@
 namespace game::xsharedbfd09c_lc4 {
 
 namespace exe {
-inline s32 CRT_EncodePointerCurrentState(Word a1) { return call<s32>(0xC04F67, 0, {a1}); }
+inline s32 CRT_EncodePointerCurrentState(Word a1) { return call<s32>(game::exe::fn::other::BSP_CRT_EncodePointerCurrentState, 0, {a1}); }
 }
 }

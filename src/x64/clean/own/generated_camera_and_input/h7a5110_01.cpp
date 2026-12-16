@@ -190,7 +190,7 @@ void MovCam_EnterMode(MovCam* self, u8 moves) {
 }
 
 x32::Rep rows[] = {
-    {0x7A5110, "auto_camera_and_input", "MovCam_EnterMode", GAME_MEMBER(MovCam_EnterMode)},
+    {EXE_ROW(fn::other::BSP_MovCam_EnterMode), "auto_camera_and_input", "MovCam_EnterMode", GAME_MEMBER(MovCam_EnterMode)},
 };
 const bool installed = install(rows);
 }  // namespace

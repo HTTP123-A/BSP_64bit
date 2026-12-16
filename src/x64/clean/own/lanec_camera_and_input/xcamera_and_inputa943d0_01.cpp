@@ -1,6 +1,7 @@
 // xcamera_and_inputa943d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputa943d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_inputa943d0 {
 namespace {
@@ -49,7 +50,7 @@ s32 function_A974D0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -593,32 +594,41 @@ GuiNamedWidgetEntry* GuiNamedWidgetEntry_CopyConstruct(GuiNamedWidgetEntry* self
 }
 
 x32::Rep rows[] = {
-    {0xA943D0, "lanec_camera_and_input", "InputDevice_Construct", GAME_MEMBER(InputDevice_Construct)},
-    {0xA95BD0, "lanec_camera_and_input", "GamepadInputDevice_GetClass", GAME_STDCALL(GamepadInputDevice_GetClass)},
-    {0xA96350, "lanec_camera_and_input", "KeyboardDevice_Class", GAME_STDCALL(KeyboardDevice_Class)},
-    {0xA96370, "lanec_camera_and_input", "function_A96370", GAME_MEMBER(function_A96370)},
-    {0xA97220, "lanec_camera_and_input", "TextListenerBase_Slot00NoOp", GAME_STDCALL(TextListenerBase_Slot00NoOp)},
-    {0xA974D0, "lanec_camera_and_input", "function_A974D0", GAME_MEMBER(function_A974D0)},
-    {0xA99150, "lanec_camera_and_input", "JoystickObject_InitializeName_Provisional", GAME_MEMBER(JoystickObject_InitializeName_Provisional)},
-    {0xA99160, "lanec_camera_and_input", "JoystickObject_DestroyName_Provisional", GAME_MEMBER(JoystickObject_DestroyName_Provisional)},
-    {0xA9A0F0, "lanec_camera_and_input", "MouseDevice_Class", GAME_STDCALL(MouseDevice_Class)},
-    {0xA9A110, "lanec_camera_and_input", "function_A9A110", GAME_MEMBER(function_A9A110)},
-    {0xA9A390, "lanec_camera_and_input", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0xA9A5F0, "lanec_camera_and_input", "XInputDevice_IdentifierZero", GAME_STDCALL(XInputDevice_IdentifierZero)},
-    {0xA9AC00, "lanec_camera_and_input", "GuiWidget_BasePostConstructReturn", GAME_STDCALL(GuiWidget_BasePostConstructReturn)},
-    {0xA9AC30, "lanec_camera_and_input", "GuiListbox_ConstructedNoOp", GAME_STDCALL(GuiListbox_ConstructedNoOp)},
-    {0xA9E100, "lanec_camera_and_input", "GuiWidget_BaseVisibilityChangedNoOp", GAME_STDCALL(GuiWidget_BaseVisibilityChangedNoOp)},
-    {0xA9E120, "lanec_camera_and_input", "GuiWidget_BaseBounds64", GAME_STDCALL(GuiWidget_BaseBounds64)},
-    {0xAA1D00, "lanec_camera_and_input", "STL_GuiIconStateVector_Size", GAME_MEMBER(STL_GuiIconStateVector_Size)},
-    {0xAA1E60, "lanec_camera_and_input", "STL_rotate_ptr", GAME_REGISTERS(STL_rotate_ptr)},
-    {0xAA2A30, "lanec_camera_and_input", "STL_Med3_WidgetByName", GAME_REGISTERS(STL_Med3_WidgetByName)},
-    {0xAA2C80, "lanec_camera_and_input", "STL_insertion_sort", GAME_REGISTERS(STL_insertion_sort)},
-    {0xAA2D90, "lanec_camera_and_input", "STL_Median_WidgetByName", GAME_REGISTERS(STL_Median_WidgetByName)},
-    {0xAA2E30, "lanec_camera_and_input", "STL_AdjustHeap_WidgetByName", GAME_REGISTERS(STL_AdjustHeap_WidgetByName)},
-    {0xAA34A0, "lanec_camera_and_input", "STL_UnguardedPartition_WidgetByName", GAME_REGISTERS(STL_UnguardedPartition_WidgetByName)},
-    {0xAA37D0, "lanec_camera_and_input", "STL_MakeHeap_WidgetByName", GAME_REGISTERS(STL_MakeHeap_WidgetByName)},
-    {0xAA3D30, "lanec_camera_and_input", "GuiNamedWidgetEntry_CopyConstruct", GAME_MEMBER(GuiNamedWidgetEntry_CopyConstruct)},
+    {EXE_ROW(fn::camera_and_input::InputDevice_Construct), "lanec_camera_and_input", "InputDevice_Construct", GAME_MEMBER(InputDevice_Construct)},
+    {EXE_ROW(fn::camera_and_input::GamepadInputDevice_GetClass), "lanec_camera_and_input", "GamepadInputDevice_GetClass", GAME_STDCALL(GamepadInputDevice_GetClass)},
+    {EXE_ROW(fn::camera_and_input::KeyboardDevice_Class), "lanec_camera_and_input", "KeyboardDevice_Class", GAME_STDCALL(KeyboardDevice_Class)},
+    {EXE_ROW(fn::camera_and_input::function_A96370), "lanec_camera_and_input", "function_A96370", GAME_MEMBER(function_A96370)},
+    {EXE_ROW(fn::camera_and_input::TextListenerBase_Slot00NoOp), "lanec_camera_and_input", "TextListenerBase_Slot00NoOp", GAME_STDCALL(TextListenerBase_Slot00NoOp)},
+    {EXE_ROW(fn::menu::fn_A974D0), "lanec_camera_and_input", "function_A974D0", GAME_MEMBER(function_A974D0)},
+    {EXE_ROW(fn::camera::BSP_JoystickObject_InitializeName_Provisional), "lanec_camera_and_input", "JoystickObject_InitializeName_Provisional", GAME_MEMBER(JoystickObject_InitializeName_Provisional)},
+    {EXE_ROW(fn::camera::BSP_JoystickObject_DestroyName_Provisional), "lanec_camera_and_input", "JoystickObject_DestroyName_Provisional", GAME_MEMBER(JoystickObject_DestroyName_Provisional)},
+    {EXE_ROW(fn::camera_and_input::MouseDevice_Class), "lanec_camera_and_input", "MouseDevice_Class", GAME_STDCALL(MouseDevice_Class)},
+    {EXE_ROW(fn::camera_and_input::function_A9A110), "lanec_camera_and_input", "function_A9A110", GAME_MEMBER(function_A9A110)},
+    {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor), "lanec_camera_and_input", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::camera_and_input::XInputDevice_IdentifierZero), "lanec_camera_and_input", "XInputDevice_IdentifierZero", GAME_STDCALL(XInputDevice_IdentifierZero)},
+    {EXE_ROW(fn::camera_and_input::GuiWidget_BasePostConstructReturn), "lanec_camera_and_input", "GuiWidget_BasePostConstructReturn", GAME_STDCALL(GuiWidget_BasePostConstructReturn)},
+    {EXE_ROW(fn::camera_and_input::GuiListbox_ConstructedNoOp), "lanec_camera_and_input", "GuiListbox_ConstructedNoOp", GAME_STDCALL(GuiListbox_ConstructedNoOp)},
+    {EXE_ROW(fn::camera_and_input::GuiWidget_BaseVisibilityChangedNoOp), "lanec_camera_and_input", "GuiWidget_BaseVisibilityChangedNoOp", GAME_STDCALL(GuiWidget_BaseVisibilityChangedNoOp)},
+    {EXE_ROW(fn::camera_and_input::GuiWidget_BaseBounds64), "lanec_camera_and_input", "GuiWidget_BaseBounds64", GAME_STDCALL(GuiWidget_BaseBounds64)},
+    {EXE_ROW(fn::hud::STL_GuiIconStateVector_Size), "lanec_camera_and_input", "STL_GuiIconStateVector_Size", GAME_MEMBER(STL_GuiIconStateVector_Size)},
+    {EXE_ROW(fn::other::STL_rotate_ptr_00aa1e60), "lanec_camera_and_input", "STL_rotate_ptr", GAME_REGISTERS(STL_rotate_ptr)},
+    {EXE_ROW(fn::hud::STL_Med3_WidgetByName_00aa2a30), "lanec_camera_and_input", "STL_Med3_WidgetByName", GAME_REGISTERS(STL_Med3_WidgetByName)},
+    {EXE_ROW(fn::other::STL_insertion_sort_00aa2c80), "lanec_camera_and_input", "STL_insertion_sort", GAME_REGISTERS(STL_insertion_sort)},
+    {EXE_ROW(fn::hud::STL_Median_WidgetByName_00aa2d90), "lanec_camera_and_input", "STL_Median_WidgetByName", GAME_REGISTERS(STL_Median_WidgetByName)},
+    {EXE_ROW(fn::hud::STL_AdjustHeap_WidgetByName_00aa2e30), "lanec_camera_and_input", "STL_AdjustHeap_WidgetByName", GAME_REGISTERS(STL_AdjustHeap_WidgetByName)},
+    {EXE_ROW(fn::hud::STL_UnguardedPartition_WidgetByName_00aa34a0), "lanec_camera_and_input", "STL_UnguardedPartition_WidgetByName", GAME_REGISTERS(STL_UnguardedPartition_WidgetByName)},
+    {EXE_ROW(fn::hud::STL_MakeHeap_WidgetByName_00aa37d0), "lanec_camera_and_input", "STL_MakeHeap_WidgetByName", GAME_REGISTERS(STL_MakeHeap_WidgetByName)},
+    {EXE_ROW(fn::camera_and_input::GuiNamedWidgetEntry_CopyConstruct), "lanec_camera_and_input", "GuiNamedWidgetEntry_CopyConstruct", GAME_MEMBER(GuiNamedWidgetEntry_CopyConstruct)},
 };
+extern "C" const x32::Fn k3a_00A974D0 = GAME_MEMBER(function_A974D0); extern "C" void k3_00A974D0(x32::Cpu& c) { k3a_00A974D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA1D00 = GAME_MEMBER(STL_GuiIconStateVector_Size); extern "C" void k3_00AA1D00(x32::Cpu& c) { k3a_00AA1D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA1E60 = GAME_REGISTERS(STL_rotate_ptr); extern "C" void k3_00AA1E60(x32::Cpu& c) { k3a_00AA1E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA2A30 = GAME_REGISTERS(STL_Med3_WidgetByName); extern "C" void k3_00AA2A30(x32::Cpu& c) { k3a_00AA2A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA2C80 = GAME_REGISTERS(STL_insertion_sort); extern "C" void k3_00AA2C80(x32::Cpu& c) { k3a_00AA2C80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA2D90 = GAME_REGISTERS(STL_Median_WidgetByName); extern "C" void k3_00AA2D90(x32::Cpu& c) { k3a_00AA2D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA2E30 = GAME_REGISTERS(STL_AdjustHeap_WidgetByName); extern "C" void k3_00AA2E30(x32::Cpu& c) { k3a_00AA2E30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA34A0 = GAME_REGISTERS(STL_UnguardedPartition_WidgetByName); extern "C" void k3_00AA34A0(x32::Cpu& c) { k3a_00AA34A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA37D0 = GAME_REGISTERS(STL_MakeHeap_WidgetByName); extern "C" void k3_00AA37D0(x32::Cpu& c) { k3a_00AA37D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -7,7 +7,7 @@ namespace {
 // A37B30
 s32 LuaBinding_AISetHintWeight(LuaBinding* self) {
     if (!(g_F8ABA0 & 1)) {
-        global<u32>(0xF8ABA0) |= 1;
+        global<u32>(game::exe::var::data::data_F8ABA0) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
@@ -66,7 +66,7 @@ s32 LuaBinding_AISetHintWeight(LuaBinding* self) {
 s32 LuaBinding_AISetDefendResourcePercent(LuaBinding* self) {
     String string{};
     if (!(g_F8ABA8 & 1)) {
-        global<u32>(0xF8ABA8) |= 1;
+        global<u32>(game::exe::var::data::data_F8ABA8) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F8ABA4 = 0;
@@ -103,8 +103,8 @@ s32 LuaBinding_AISetDefendResourcePercent(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA37B30, "auto_script", "LuaBinding_AISetHintWeight", GAME_MEMBER(LuaBinding_AISetHintWeight)},
-    {0xA37D50, "auto_script", "LuaBinding_AISetDefendResourcePercent", GAME_MEMBER(LuaBinding_AISetDefendResourcePercent)},
+    {EXE_ROW(fn::script::LuaBinding_AISetHintWeight), "auto_script", "LuaBinding_AISetHintWeight", GAME_MEMBER(LuaBinding_AISetHintWeight)},
+    {EXE_ROW(fn::script::LuaBinding_AISetDefendResourcePercent), "auto_script", "LuaBinding_AISetDefendResourcePercent", GAME_MEMBER(LuaBinding_AISetDefendResourcePercent)},
 };
 const bool installed = install(rows);
 }  // namespace

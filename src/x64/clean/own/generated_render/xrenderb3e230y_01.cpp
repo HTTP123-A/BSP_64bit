@@ -130,8 +130,8 @@ void D3D9Texture_ReloadFromCurrentVfs(D3D9Texture* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB3E230, "auto_render", "VolumeTexture_RecreateFromRetainedMemory", GAME_MEMBER(VolumeTexture_RecreateFromRetainedMemory)},
-    {0xB3FA90, "auto_render", "D3D9Texture_ReloadFromCurrentVfs", GAME_MEMBER(D3D9Texture_ReloadFromCurrentVfs)},
+    {EXE_ROW(fn::render::VolumeTexture_RecreateFromRetainedMemory), "auto_render", "VolumeTexture_RecreateFromRetainedMemory", GAME_MEMBER(VolumeTexture_RecreateFromRetainedMemory)},
+    {EXE_ROW(fn::render::D3D9Texture_ReloadFromCurrentVfs), "auto_render", "D3D9Texture_ReloadFromCurrentVfs", GAME_MEMBER(D3D9Texture_ReloadFromCurrentVfs)},
 };
 const bool installed = install(rows);
 }  // namespace

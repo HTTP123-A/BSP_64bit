@@ -61,7 +61,7 @@ void function_718D20() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -76,7 +76,7 @@ void function_718D90() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -91,7 +91,7 @@ void function_718E00() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -106,7 +106,7 @@ void function_718E70() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -121,7 +121,7 @@ void function_718EE0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -136,7 +136,7 @@ void enter_718F50(Cpu& c) {
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC84D48u;
+    word8 = game::exe::fn::eh::BSP_StructuredNode_ReadCharacterString;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -146,13 +146,13 @@ void enter_718F50(Cpu& c) {
     word20 = eax;
     edi = edx;
     ebx = ecx;
-    enter(c, entry - 0x20, 0xBEA010u, 0x718F78u);  // StructuredNodeHandle_ReadString
+    enter(c, entry - 0x20, game::exe::fn::scene::fileReadText, game::exe::fn::other::BSP_StructuredNode_ReadCharacterString + 0x28);  // StructuredNodeHandle_ReadString
     eax = memory<u32>(eax + 4);
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0;
     edx = eax;
     if (!zero) goto at718F8E;
-    edx = 0xE19B94u;
+    edx = game::exe::var::data::data_E19B94;
 at718F8E:
     eax = edx;
     word20 = esi;
@@ -165,7 +165,7 @@ at718F94:
     word24 = eax;
     word28 = edx;
     ecx = edi;
-    enter(c, entry - 0x28, 0x408720u, 0x718FA8u);  // CharacterString_AssignCounted
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::other::BSP_StructuredNode_ReadCharacterString + 0x58);  // CharacterString_AssignCounted
     eax = word10;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -176,9 +176,9 @@ at718F94:
     ecx += 1;
     word24 = ecx;
     word28 = eax;
-    enter(c, entry - 0x28, 0x419CC0u, 0x718FC9u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_StructuredNode_ReadCharacterString + 0x79);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28, 0xBD1510u, 0x718FD0u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_StructuredNode_ReadCharacterString + 0x80);  // SizedStoragePool_ReturnBlock
 at718FD0:
     ecx = wordC;
     edi = word1C;
@@ -216,7 +216,7 @@ void function_719E50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -231,7 +231,7 @@ void function_719EC0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -246,23 +246,23 @@ void function_719F30() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x718B30, "auto_scene", "GameResourceInstance_Destroy", GAME_MEMBER(GameResourceInstance_Destroy)},
-    {0x718C70, "auto_scene", "ModelNoteNameEquals_Predicate", GAME_MEMBER(ModelNoteNameEquals_Predicate)},
-    {0x718D20, "auto_scene", "function_718D20", GAME_STDCALL(function_718D20)},
-    {0x718D90, "auto_scene", "function_718D90", GAME_STDCALL(function_718D90)},
-    {0x718E00, "auto_scene", "function_718E00", GAME_STDCALL(function_718E00)},
-    {0x718E70, "auto_scene", "function_718E70", GAME_STDCALL(function_718E70)},
-    {0x718EE0, "auto_scene", "function_718EE0", GAME_STDCALL(function_718EE0)},
-    {0x718F50, "auto_scene", "StructuredNode_ReadCharacterString", enter_718F50},
-    {0x719240, "auto_scene", "ZoneDescResourceParser_CreateItem", GAME_STDCALL(ZoneDescResourceParser_CreateItem)},
-    {0x719E50, "auto_scene", "function_719E50", GAME_STDCALL(function_719E50)},
-    {0x719EC0, "auto_scene", "function_719EC0", GAME_STDCALL(function_719EC0)},
-    {0x719F30, "auto_scene", "function_719F30", GAME_STDCALL(function_719F30)},
+    {EXE_ROW(fn::scene::GameResourceInstance_Destroy), "auto_scene", "GameResourceInstance_Destroy", GAME_MEMBER(GameResourceInstance_Destroy)},
+    {EXE_ROW(fn::models::BSP_ModelNoteNameEquals_Predicate), "auto_scene", "ModelNoteNameEquals_Predicate", GAME_MEMBER(ModelNoteNameEquals_Predicate)},
+    {EXE_ROW(fn::scene::function_718D20), "auto_scene", "function_718D20", GAME_STDCALL(function_718D20)},
+    {EXE_ROW(fn::scene::function_718D90), "auto_scene", "function_718D90", GAME_STDCALL(function_718D90)},
+    {EXE_ROW(fn::scene::function_718E00), "auto_scene", "function_718E00", GAME_STDCALL(function_718E00)},
+    {EXE_ROW(fn::scene::function_718E70), "auto_scene", "function_718E70", GAME_STDCALL(function_718E70)},
+    {EXE_ROW(fn::scene::function_718EE0), "auto_scene", "function_718EE0", GAME_STDCALL(function_718EE0)},
+    {s32(game::exe::fn::other::BSP_StructuredNode_ReadCharacterString), "auto_scene", "StructuredNode_ReadCharacterString", enter_718F50},
+    {EXE_ROW(fn::scene::ZoneDescResourceParser_CreateItem), "auto_scene", "ZoneDescResourceParser_CreateItem", GAME_STDCALL(ZoneDescResourceParser_CreateItem)},
+    {EXE_ROW(fn::scene::function_719E50), "auto_scene", "function_719E50", GAME_STDCALL(function_719E50)},
+    {EXE_ROW(fn::scene::function_719EC0), "auto_scene", "function_719EC0", GAME_STDCALL(function_719EC0)},
+    {EXE_ROW(fn::scene::function_719F30), "auto_scene", "function_719F30", GAME_STDCALL(function_719F30)},
 };
 extern "C" const x32::Fn k3a_00718C70 = GAME_MEMBER(ModelNoteNameEquals_Predicate); extern "C" void k3_00718C70(x32::Cpu& c) { k3a_00718C70(c); }   // K3 direct target
 const bool installed = install(rows);

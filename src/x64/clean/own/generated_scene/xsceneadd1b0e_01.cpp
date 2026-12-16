@@ -63,7 +63,7 @@ TerrainHeightField* TerrainHeightField_Construct(TerrainHeightField* self, s32 a
     self->field_51 = 0;
     exe::NativeString_Resize(string3, 0, 0);
     auto* characters = string3->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string3->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string3->length));
     string.destroy();
     return self;
 }
@@ -139,7 +139,7 @@ u8 TerrainHeightField_LoadTdt(TerrainHeightField* self, s32 arg1, u32, String* s
             }
             else {
                 s32 value2 = at<s32>(pointer<u8>(structuredNode.streams), 20);
-                if (value2 == 0) value2 = 0xf8c21c;
+                if (value2 == 0) value2 = game::exe::var::data::data_F8C21C;
                 exe::function_4254B0(value2, kText_Skip_chunk_s, value2);
                 exe::StructuredNode_SkipAndDetach(&structuredNode);
                 exe::StructuredNodeHandle_Release(&structuredNode);
@@ -581,7 +581,7 @@ void FoliageEntryNode_DrawBox(FoliageEntryNode* self, s32 arg1, float x2) {
 BushGroupModel* BushGroupModel_ScalarDeletingDtor(BushGroupModel* self, u32 arg1) {
     self->field_0 = kTable_BushGroupModel;
     exe::Model_Destroy(self);
-    if (arg1 & 1) exe::BushGroupModelPool_Free(0xF8C228u, self);
+    if (arg1 & 1) exe::BushGroupModelPool_Free(game::exe::var::bushGroupModelPool::pool, self);
     return self;
 }
 
@@ -589,18 +589,18 @@ BushGroupModel* BushGroupModel_ScalarDeletingDtor(BushGroupModel* self, u32 arg1
 void enter_ADF8B0(Cpu& c) { enterPrivate(c, 1, [&] { return TerrainTile_SetBlock(incoming<float>(c.ecx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xADD1B0, "auto_scene", "TerrainHeightField_Destroy", GAME_MEMBER(TerrainHeightField_Destroy)},
-    {0xADD290, "auto_scene", "TerrainHeightField_Construct", GAME_MEMBER(TerrainHeightField_Construct)},
-    {0xADDA60, "auto_scene", "TerrainHeightField_LoadTdt", GAME_MEMBER(TerrainHeightField_LoadTdt)},
-    {0xADE500, "auto_scene", "TerrainHeightField_LoadForModel", GAME_MEMBER(TerrainHeightField_LoadForModel)},
-    {0xADE670, "auto_scene", "TerrainBlockU16_WriteChunk", GAME_MEMBER(TerrainBlockU16_WriteChunk)},
-    {0xADE820, "auto_scene", "TerrainHeightField_AttachModel", GAME_MEMBER(TerrainHeightField_AttachModel)},
-    {0xADF7E0, "auto_scene", "TerrainBlockU8_Destroy", GAME_MEMBER(TerrainBlockU8_Destroy)},
-    {0xADF8B0, "auto_scene", "TerrainTile_SetBlock", enter_ADF8B0},
-    {0xADFEB0, "auto_scene", "TerrainTile_ReadChunks", GAME_MEMBER(TerrainTile_ReadChunks)},
-    {0xAE0250, "auto_scene", "TerrainHeightField_WriteNodeChunk", GAME_MEMBER(TerrainHeightField_WriteNodeChunk)},
-    {0xAE0A50, "auto_scene", "FoliageEntryNode_DrawBox", GAME_MEMBER(FoliageEntryNode_DrawBox)},
-    {0xAE1680, "auto_scene", "BushGroupModel_ScalarDeletingDtor", GAME_MEMBER(BushGroupModel_ScalarDeletingDtor)},
+    {EXE_ROW(fn::scene::TerrainHeightField_Destroy), "auto_scene", "TerrainHeightField_Destroy", GAME_MEMBER(TerrainHeightField_Destroy)},
+    {EXE_ROW(fn::ocean::BSP_TerrainHeightField_Construct), "auto_scene", "TerrainHeightField_Construct", GAME_MEMBER(TerrainHeightField_Construct)},
+    {EXE_ROW(fn::ocean::BSP_TerrainHeightField_LoadTdt), "auto_scene", "TerrainHeightField_LoadTdt", GAME_MEMBER(TerrainHeightField_LoadTdt)},
+    {EXE_ROW(fn::models::BSP_TerrainHeightField_LoadForModel), "auto_scene", "TerrainHeightField_LoadForModel", GAME_MEMBER(TerrainHeightField_LoadForModel)},
+    {EXE_ROW(fn::scene::TerrainBlockU16_WriteChunk), "auto_scene", "TerrainBlockU16_WriteChunk", GAME_MEMBER(TerrainBlockU16_WriteChunk)},
+    {EXE_ROW(fn::models::BSP_TerrainHeightField_AttachModel), "auto_scene", "TerrainHeightField_AttachModel", GAME_MEMBER(TerrainHeightField_AttachModel)},
+    {EXE_ROW(fn::scene::TerrainBlockU8_Destroy), "auto_scene", "TerrainBlockU8_Destroy", GAME_MEMBER(TerrainBlockU8_Destroy)},
+    {s32(game::exe::fn::ocean::BSP_TerrainTile_SetBlock), "auto_scene", "TerrainTile_SetBlock", enter_ADF8B0},
+    {EXE_ROW(fn::models::BSP_TerrainTile_ReadChunks), "auto_scene", "TerrainTile_ReadChunks", GAME_MEMBER(TerrainTile_ReadChunks)},
+    {EXE_ROW(fn::scene::TerrainHeightField_WriteNodeChunk), "auto_scene", "TerrainHeightField_WriteNodeChunk", GAME_MEMBER(TerrainHeightField_WriteNodeChunk)},
+    {EXE_ROW(fn::scene::showBushCell), "auto_scene", "FoliageEntryNode_DrawBox", GAME_MEMBER(FoliageEntryNode_DrawBox)},
+    {EXE_ROW(fn::scene::BushGroupModel_ScalarDeletingDtor), "auto_scene", "BushGroupModel_ScalarDeletingDtor", GAME_MEMBER(BushGroupModel_ScalarDeletingDtor)},
 };
 extern "C" const x32::Fn k3a_00ADD290 = GAME_MEMBER(TerrainHeightField_Construct); extern "C" void k3_00ADD290(x32::Cpu& c) { k3a_00ADD290(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE0A50 = GAME_MEMBER(FoliageEntryNode_DrawBox); extern "C" void k3_00AE0A50(x32::Cpu& c) { k3a_00AE0A50(c); }   // K3 direct target

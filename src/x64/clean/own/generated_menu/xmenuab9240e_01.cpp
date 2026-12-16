@@ -17,7 +17,7 @@ void GuiText_PositionCursor(GuiText* self, u32 index) {
     auto* child_F0 = self->field_F0.get();
     float firstGlyphX = self->firstGlyphX;
     const float x = float(s16(font->lineHeight));
-    if (!child_F0) child_F0 = pointer<Object_3>(0xF8BE50);
+    if (!child_F0) child_F0 = pointer<Object_3>(game::exe::var::data::emptyWideText);
     auto* selectGlyph = exe::Font_SelectGlyph(font, child_F0->field_0);
     u32 value = 0u;
     while (value < self->field_180) {
@@ -167,10 +167,10 @@ GuiText* GuiText_Construct(GuiText* self) {
     self->field_1C8 = 0;
     self->field_1CC = 0;
     self->field_1EC = 0;
-    self->field_11C = 0x3f333333;
+    self->field_11C = floatBits(0.7f);
     self->field_1F0 = 1;
-    self->field_120 = 0x3f333333;
-    self->field_124 = 0x3f333333;
+    self->field_120 = floatBits(0.7f);
+    self->field_124 = floatBits(0.7f);
     self->field_1D0 = -1;
     self->glyphScale = 1.0f;
     self->field_128 = 0x3f800000;
@@ -208,11 +208,11 @@ void GuiText_ReadProperties(GuiText* self, Object_12* object) {
     callVirtual(local2, 3, {0, kText_DistanceBetweenLines, 2, &self->field_10C, 2, 0});
     at<s32>(&string, 16) = 0;
     at<s32>(&string, 20) = 0;
-    callVirtual(local2, 3, {0, kText_DefaultText, 0, advance(&string, 16), 0, 0xce3a0c});
-    callVirtual(local2, 3, {0, kText_ShaderName, 0, &self->field_1C0, 0, 0xce3a0c});
+    callVirtual(local2, 3, {0, kText_DefaultText, 0, advance(&string, 16), 0, s32(game::exe::var::strings::empty)});
+    callVirtual(local2, 3, {0, kText_ShaderName, 0, &self->field_1C0, 0, s32(game::exe::var::strings::empty)});
     string.length = 0;
     string.characters.address = 0;
-    callVirtual(local2, 3, {0, kText_Align, 0, &string, 0, 0xce3a0c});
+    callVirtual(local2, 3, {0, kText_Align, 0, &string, 0, s32(game::exe::var::strings::empty)});
     const s32 characters = string.characters.address;
     if (characters != 0 && exe::stricmp(characters, kText_Left) == 0) {
         self->alignment = 0;
@@ -230,7 +230,7 @@ void GuiText_ReadProperties(GuiText* self, Object_12* object) {
     }
     at<s32>(&string, 8) = 0;
     at<s32>(&string, 12) = 0;
-    callVirtual(local2, 3, {0, kText_VerticalAlign, 0, advance(&string, 8), 0, 0xce3a0c});
+    callVirtual(local2, 3, {0, kText_VerticalAlign, 0, advance(&string, 8), 0, s32(game::exe::var::strings::empty)});
     const s32 value = at<s32>(&string, 12);
     if (value != 0 && exe::stricmp(value, kText_Top) == 0) {
         self->field_104 = 0;
@@ -244,37 +244,37 @@ void GuiText_ReadProperties(GuiText* self, Object_12* object) {
     if (callVirtual<bool>(local2, 5, {0, kText_MISColors})) {
         callVirtual(local2, 1, {0, kText_MISColors});
         if (!(g_F8BE48 & 1)) {
-            global<u32>(0xF8BE48) |= 1;
+            global<u32>(game::exe::var::data::data_F8BE48) |= 1;
             g_F8BE38 = 1.0f;
             g_F8BE3C = 1.0f;
             g_F8BE40 = 1.0f;
             g_F8BE44 = 1.0f;
         }
-        callVirtual(local2, 3, {0, kText_Normal, 8, &self->field_11C, 8, 0xF8BE38u});
+        callVirtual(local2, 3, {0, kText_Normal, 8, &self->field_11C, 8, game::exe::var::data::data_F8BE38});
         if (!(g_F8BE48 & 1)) {
-            global<u32>(0xF8BE48) |= 1;
+            global<u32>(game::exe::var::data::data_F8BE48) |= 1;
             g_F8BE38 = 1.0f;
             g_F8BE3C = 1.0f;
             g_F8BE40 = 1.0f;
             g_F8BE44 = 1.0f;
         }
-        callVirtual(local2, 3, {0, kText_Focus, 8, &self->field_12C, 8, 0xF8BE38u});
+        callVirtual(local2, 3, {0, kText_Focus, 8, &self->field_12C, 8, game::exe::var::data::data_F8BE38});
         if (!(g_F8BE48 & 1)) {
-            global<u32>(0xF8BE48) |= 1;
+            global<u32>(game::exe::var::data::data_F8BE48) |= 1;
             g_F8BE38 = 1.0f;
             g_F8BE3C = 1.0f;
             g_F8BE40 = 1.0f;
             g_F8BE44 = 1.0f;
         }
-        callVirtual(local2, 3, {0, kText_Selected, 8, &self->field_13C, 8, 0xF8BE38u});
+        callVirtual(local2, 3, {0, kText_Selected, 8, &self->field_13C, 8, game::exe::var::data::data_F8BE38});
         if (!(g_F8BE48 & 1)) {
-            global<u32>(0xF8BE48) |= 1;
+            global<u32>(game::exe::var::data::data_F8BE48) |= 1;
             g_F8BE38 = 1.0f;
             g_F8BE3C = 1.0f;
             g_F8BE40 = 1.0f;
             g_F8BE44 = 1.0f;
         }
-        callVirtual(local2, 3, {0, kText_Disabled, 8, &self->field_14C, 8, 0xF8BE38u});
+        callVirtual(local2, 3, {0, kText_Disabled, 8, &self->field_14C, 8, game::exe::var::data::data_F8BE38});
         self->field_118 = 1;
         callVirtual(local2, 2);
     }
@@ -285,12 +285,12 @@ void GuiText_ReadProperties(GuiText* self, Object_12* object) {
         auto* p = &self->field_15C;
         callVirtual(local2, 3, {0, kText_Shadowed, 3, p, 3, 0});
         if (*p != 0) {
-            callVirtual(local2, 3, {0, kText_ShadowColor, 8, &self->field_168, 8, 0xE12FD8u});
+            callVirtual(local2, 3, {0, kText_ShadowColor, 8, &self->field_168, 8, game::exe::var::menu::textShadowPresetValue});
             at<s32>(&string, 24) = 0;
             at<s32>(&string, 28) = 0;
-            callVirtual(local2, 3, {0, kText_ShadowPos, 0, advance(&string, 24), 0, 0xce3a0c});
+            callVirtual(local2, 3, {0, kText_ShadowPos, 0, advance(&string, 24), 0, s32(game::exe::var::strings::empty)});
             self->field_160 = exe::NativeString_EqualsCStringInsensitive(advance(&string, 24), kText_Front);
-            callVirtual(local2, 3, {0, kText_ShadowOffset, 2, &self->field_164, 2, 0x3d4ccccd});
+            callVirtual(local2, 3, {0, kText_ShadowOffset, 2, &self->field_164, 2, s32(floatBits(0.05f))});
             advance(&string, 24)->destroy();
         }
     }
@@ -331,7 +331,7 @@ s32 GuiCurve_DescribeProperties(GuiCurve* self, Object_18* object) {
     Object_19 local{};
     local.field_0 = 0;
     s32 value_108 = self->field_108;
-    if (value_108 == 0) value_108 = 0xf8bea4;
+    if (value_108 == 0) value_108 = game::exe::var::data::data_F8BEA4;
     local.field_4 = value_108;
     return callVirtual<s32>(object, 3, {0, kText_Texture, local.field_0, local.field_4});
 }
@@ -451,7 +451,7 @@ void enter_ABCED0(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCB82FBu);
+    push(c, game::exe::fn::eh::BSP_GuiCurve_Tessellate);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -473,9 +473,9 @@ void enter_ABCED0(Cpu& c) {
 atABCF2C:
     ecx = memory<u32>(ebx + 0x4C);
     push(c, 0);
-    enter(c, esp, 0xB74640u, 0xABCF36u);  // GeneratedModel_GetGeometry
+    enter(c, esp, game::exe::fn::effects::geometry, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x66);  // GeneratedModel_GetGeometry
     esi = memory<u32>(ebx + 0xF0);
-    esi += 0xFFFFFFFDu;
+    esi += u32(-3);
     esi *= memory<u32>(esp + 0x30);
     esi += 1;
     edi = esi;
@@ -486,18 +486,18 @@ atABCF2C:
     memory<u32>(esp + 0x34) = edi;
     if (zero) goto atABD17D;
     ecx = ebp;
-    enter(c, esp, 0xB73C10u, 0xABCF6Bu);  // MeshObject_ClearDrawSectionOwners
-    push(c, 0xCF0078u);  // "SimpleColor.mvfm"
+    enter(c, esp, game::exe::fn::mesh::forgetSections, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x9B);  // MeshObject_ClearDrawSectionOwners
+    push(c, game::exe::var::text::SimpleColor_mvfm);  // "SimpleColor.mvfm"
     ecx = esp + 0x48;
     memory<u32>(ebx + 0x118) = edi;
-    enter(c, esp, 0x41E870u, 0xABCF7Fu);  // NativeString_Assign
-    ecx = memory<u32>(0xF8D394u);
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0xAF);  // NativeString_Assign
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     eax = memory<u32>(ecx);
     eax = memory<u32>(eax + 0x38);
     edx = esp + 0x44;
     push(c, edx);
     memory<u32>(esp + 0x258) = 0;
-    enter(c, esp, eax, 0xABCF9Cu);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0xCC);
     memory<u32>(esp + 0x1C) = eax;
     eax = memory<u32>(esp + 0x48);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -508,45 +508,45 @@ atABCF2C:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xABCFC3u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0xF3);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xABCFCAu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0xFA);  // SizedStoragePool_ReturnBlock
 atABCFCA:
     eax = memory<u32>(esp + 0x1C);
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x5C);
     push(c, eax);
     push(c, 1);
     push(c, edi);
-    enter(c, esp, edx, 0xABCFDFu);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x10F);
     push(c, eax);
     push(c, 0);
     ecx = ebp;
     memory<u32>(esp + 0x20) = eax;
-    enter(c, esp, 0xB73BB0u, 0xABCFEDu);  // Geometry_SetVertexStream
+    enter(c, esp, game::exe::fn::menu::setCorners, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x11D);  // Geometry_SetVertexStream
     eax = memory<u32>(esp + 0x18);
     eax += 4;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2220u), 0xABCFFBu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x12B);
     if (eax != 0) goto atABD009;
     ecx = memory<u32>(esp + 0x18);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
-    enter(c, esp, eax, 0xABD009u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x139);
 atABD009:
     ecx = memory<u32>(esp + 0x1C);
     ecx += 4;
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0xABD017u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x147);
     if (eax != 0) goto atABD025;
     ecx = memory<u32>(esp + 0x1C);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
-    enter(c, esp, eax, 0xABD025u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x155);
 atABD025:
     eax = memory<u32>(esp + 0x28);
-    ecx = memory<u32>(0xF8D394u);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x60);
     eax += 0xFFFFFFFFu;
@@ -557,20 +557,20 @@ atABD025:
     push(c, 1);
     eax += eax;
     push(c, eax);
-    enter(c, esp, edx, 0xABD049u);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x179);
     push(c, eax);
     ecx = ebp;
     memory<u32>(esp + 0x1C) = eax;
-    enter(c, esp, 0xB73B70u, 0xABD055u);  // Geometry_SetIndexStream
+    enter(c, esp, game::exe::fn::menu::setNumbers, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x185);  // Geometry_SetIndexStream
     eax = memory<u32>(esp + 0x18);
     eax += 4;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2220u), 0xABD063u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x193);
     if (eax != 0) goto atABD071;
     ecx = memory<u32>(esp + 0x18);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
-    enter(c, esp, eax, 0xABD071u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x1A1);
 atABD071:
     ecx = memory<u32>(ebp + 0x60);
     edx = memory<u32>(ecx);
@@ -579,7 +579,7 @@ atABD071:
     push(c, 0);
     push(c, 0);
     memory<u32>(esp + 0x38) = ecx;
-    enter(c, esp, eax, 0xABD085u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x1B5);
     { const u32 result = u32(esi); carry = false; zero = result == 0; }
     memory<u32>(esp + 0x24) = 0;
     if (carry || zero) goto atABD11E;
@@ -632,8 +632,8 @@ atABD11E:
     ecx = memory<u32>(esp + 0x2C);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x10);
-    enter(c, esp, edx, 0xABD129u);
-    enter(c, esp, 0x533FA0u, 0xABD12Eu);  // DrawSection_Create
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x259);
+    enter(c, esp, game::exe::fn::menu::createSection, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x25E);  // DrawSection_Create
     esi = eax;
     eax = 0;
     memory<u32>(esi + 0xC) = eax;
@@ -645,25 +645,25 @@ atABD11E:
     ecx = memory<u32>(ebx + 0x12C);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, 0xB864C0u, 0xABD157u);  // DrawSection_SetMaterial
+    enter(c, esp, game::exe::fn::section::setMaterial, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x287);  // DrawSection_SetMaterial
     push(c, ebp);
     ecx = esi;
-    enter(c, esp, 0xB865A0u, 0xABD15Fu);  // DrawSection_RebuildVertexLayout
+    enter(c, esp, game::exe::fn::menu::rebuildLayout, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x28F);  // DrawSection_RebuildVertexLayout
     push(c, esi);
     ecx = ebp;
-    enter(c, esp, 0xB73C60u, 0xABD167u);  // Geometry_AppendDrawSection
+    enter(c, esp, game::exe::fn::menu::appendSection, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x297);  // Geometry_AppendDrawSection
     edx = esi + 4;
     push(c, edx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0xABD171u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x2A1);
     if (eax != 0) goto atABD17D;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax);
     ecx = esi;
-    enter(c, esp, edx, 0xABD17Du);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x2AD);
 atABD17D:
     push(c, 0);
     ecx = ebp;
-    enter(c, esp, 0xB73260u, 0xABD186u);  // Geometry_GetVertexStream
+    enter(c, esp, game::exe::fn::effects::vertexStream, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x2B6);  // Geometry_GetVertexStream
     esi = eax;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x10);
@@ -671,7 +671,7 @@ atABD17D:
     push(c, 0);
     push(c, 0);
     ecx = esi;
-    enter(c, esp, edx, 0xABD197u);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0x2C7);
     fpu.push(memory<s32>(esp + 0x30));
     eax = memory<u32>(esp + 0x30);
     x0 = {};
@@ -679,7 +679,7 @@ atABD17D:
     { const u32 result = u32(eax); less = s32(result) < 0; }
     memory<u32>(esp + 0x1C) = x0.u[0];
     if (!less) goto atABD1B4;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 atABD1B4:
     fpu.push(1.0);
     ecx = memory<u32>(ebx + 0xF0);
@@ -727,21 +727,21 @@ atABD1F7:
     memory<float>(esp + 0x3C) = float(fpu.pop());
     memory<u32>(esp + 0x2C) = 0;
     if (carry || zero) goto atABDCA4;
-    fpu.push(memory<double>(0xD7A280u));
-    fpu.push(memory<double>(0xD7A308u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
     goto atABD272;
 atABD270:
     std::swap(fpu[0], fpu[1]);
 atABD272:
     if (memory<u32>(esp + 0x30) != 4) goto atABD308;
-    { const u32 bits = memory<u32>(0xD21A94u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D21A94); x0 = {}; x0.u[0] = bits; }
     eax = memory<u32>(esp + 0x2C);
     memory<u32>(esp + 0x204) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD5C7F0u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D5C7F0); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x208) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A2F0u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A2F0); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x20C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE38B8u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x210) = x0.u[0];
     x0 = {};
     memory<u32>(esp + 0x214) = x0.u[0];
@@ -749,7 +749,7 @@ atABD272:
     fpu.push(1.0);
     fpu[1] = fpu.sub(fpu[1], fpu[0]);
     fpu.push(memory<float>(esp + 0x3C));
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xD5C7E8u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_D5C7E8));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
@@ -764,7 +764,7 @@ atABD272:
 atABD308:
     eax = memory<u32>(ebx + 0xEC);
     fpu.push(memory<float>(eax + edi * 8 + 8));
-    fpu.push(memory<double>(0xD7A2B0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2B0));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0x7C) = float(fpu.pop());
@@ -823,7 +823,7 @@ atABD308:
     fpu[0] = fpu.mul(fpu[0], fpu[1]);
     memory<float>(esp + 0x1F8) = float(fpu.pop());
     fpu.push(memory<float>(eax + edi * 8 + 8));
-    fpu.push(memory<double>(0xD7A328u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A328));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0xBC) = float(fpu.pop());
@@ -831,7 +831,7 @@ atABD308:
     fpu[0] = fpu.mul(fpu[0], fpu[1]);
     memory<float>(esp + 0xC0) = float(fpu.pop());
     fpu.push(memory<float>(eax + edi * 8));
-    fpu.push(memory<double>(0xD7A370u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A370));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     memory<float>(esp + 0xAC) = float(fpu.pop());
@@ -1108,7 +1108,7 @@ atABD308:
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     memory<float>(esp + 0x48) = float(fpu.pop());
-    enter(c, esp, 0x419260u, 0xABD9FCu);  // Vector2f_ReciprocalLength
+    enter(c, esp, game::exe::fn::other::BSP_Vector2f_ReciprocalLength, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0xB2C);  // Vector2f_ReciprocalLength
     memory<float>(esp + 0x14) = float(fpu.pop());
     ecx = memory<u32>(ebx + 0xF8);
     fpu.push(memory<float>(esp + 0x44));
@@ -1150,17 +1150,17 @@ atABD308:
     memory<u32>(esp + 0x14) = eax;
     fpu.push(memory<s32>(esp + 0x14));
     if (!less) goto atABDA9F;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 atABDA9F:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     memory<float>(esp + 0x14) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x1A8));
-    { const u32 bits = memory<u32>(0xCE3800u); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x2 = {}; x2.u[0] = bits; }
     fpu.push(memory<float>(esp + 0x1A4));
     { const u32 bits = memory<u32>(esp + 0x1C); x1 = {}; x1.u[0] = bits; }
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     memory<u8>(esp + 0x3A) = u8(0xFFu);
-    fpu.push(memory<double>(0xD7A308u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
     memory<u8>(esp + 0x39) = u8(0xFFu);
     memory<u8>(esp + 0x38) = u8(0xFFu);
     memory<u8>(esp + 0x3B) = u8(0xFFu);
@@ -1170,7 +1170,7 @@ atABDAE7:
     memory<u32>(esp + 0x20) = edx;
     fpu.push(memory<s32>(esp + 0x20));
     if (!less) goto atABDAFB;
-    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
 atABDAFB:
     fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x14));
     eax = memory<u32>(esi + 0xC);
@@ -1197,7 +1197,7 @@ atABDAFB:
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x54));
     memory<float>(esp + 0x1C8) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x1C8));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCEC9D8u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC9D8));
     memory<float>(esp + 0x22C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x1C4));
     memory<float>(eax) = float(fpu.pop());
@@ -1241,8 +1241,8 @@ atABDBEA:
     fpu[1] = fpu[0]; fpu.drop();
     goto atABDC0C;
 atABDC00:
-    fpu.push(memory<double>(0xD7A308u));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
 atABDC0C:
     eax = memory<u32>(esp + 0x24);
     fpu.push(memory<double>(esp + 0x220));
@@ -1273,8 +1273,8 @@ atABDC0C:
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x18));
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x1C));
     memory<float>(esp + 0x1C) = float(fpu.pop());
-    fpu.push(memory<double>(0xD7A308u));
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A308));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
 atABDC8B:
     eax = memory<u32>(esp + 0x2C);
     eax += 1;
@@ -1297,7 +1297,7 @@ atABDCC2:
     ecx = esp + 0x40;
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, 0x7100A0u, 0xABDCCFu);  // LogicalVertexStream_ReadUV
+    enter(c, esp, game::exe::fn::render::BSP_LogicalVertexStream_ReadUV, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0xDFF);  // LogicalVertexStream_ReadUV
     fpu.push(memory<float>(ebx + 0x11C));
     memory<float>(esp + 0x4C) = float(fpu.pop());
     eax = memory<u32>(esi + 0xC);
@@ -1336,13 +1336,13 @@ atABDD47:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x14);
     ecx = esi;
-    enter(c, esp, eax, 0xABDD50u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0xE80);
     edx = memory<u32>(ebx);
     edx = memory<u32>(edx + 0x50);
     eax = ebx + 0x50;
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, edx, 0xABDD5Du);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_GuiCurve_Tessellate + 0xE8D);
 atABDD5D:
     ecx = memory<u32>(esp + 0x24C);
     edi = pop(c);
@@ -1553,7 +1553,7 @@ void GuiSection_DescribeProperties(GuiSection* self, Object_18* object) {
     local.field_0 = 0;
     local.field_4 = 1.8938936e-38f;
     taggedValue.tag = 0;
-    if (characters == 0) characters = 0xf8bef4;
+    if (characters == 0) characters = game::exe::var::data::data_F8BEF4;
     taggedValue.value = characters;
     if (!exe::TaggedValue_Equals(&taggedValue, &local)) {
         callVirtual(object, 3, {0, kText_Texture, taggedValue.tag, taggedValue.value});
@@ -1633,18 +1633,18 @@ GuiSection* GuiSection_CopyConstruct(GuiSection* self, Object_42* object) {
 }
 
 x32::Rep rows[] = {
-    {0xAB9240, "auto_menu", "GuiText_PositionCursor", GAME_MEMBER(GuiText_PositionCursor)},
-    {0xAB9650, "auto_menu", "GuiText_Construct", GAME_MEMBER(GuiText_Construct)},
-    {0xABB630, "auto_menu", "GuiText_ReadProperties", GAME_MEMBER(GuiText_ReadProperties)},
-    {0xABC7A0, "auto_menu", "GuiCurve_DescribeProperties", GAME_MEMBER(GuiCurve_DescribeProperties)},
-    {0xABCA10, "auto_menu", "GuiCurve_RebuildControlPoints", GAME_MEMBER(GuiCurve_RebuildControlPoints)},
-    {0xABCC70, "auto_menu", "GuiCurve_CreateGeometry", GAME_MEMBER(GuiCurve_CreateGeometry)},
-    {0xABCED0, "auto_menu", "GuiCurve_Tessellate", enter_ABCED0},
-    {0xABE1D0, "auto_menu", "GuiCurve_ReadProperties", GAME_MEMBER(GuiCurve_ReadProperties)},
-    {0xABE7B0, "auto_menu", "GuiSectionTimedEntry_Update", GAME_MEMBER(GuiSectionTimedEntry_Update)},
-    {0xABEDA0, "auto_menu", "GuiSection_Constructed", GAME_MEMBER(GuiSection_Constructed)},
-    {0xABF090, "auto_menu", "GuiSection_DescribeProperties", GAME_MEMBER(GuiSection_DescribeProperties)},
-    {0xABF5B0, "auto_menu", "GuiSection_CopyConstruct", GAME_MEMBER(GuiSection_CopyConstruct)},
+    {EXE_ROW(fn::guiText::positionCursor), "auto_menu", "GuiText_PositionCursor", GAME_MEMBER(GuiText_PositionCursor)},
+    {EXE_ROW(fn::menu::constructText), "auto_menu", "GuiText_Construct", GAME_MEMBER(GuiText_Construct)},
+    {EXE_ROW(fn::menu::GuiText_ReadProperties), "auto_menu", "GuiText_ReadProperties", GAME_MEMBER(GuiText_ReadProperties)},
+    {EXE_ROW(fn::menu::GuiCurve_DescribeProperties), "auto_menu", "GuiCurve_DescribeProperties", GAME_MEMBER(GuiCurve_DescribeProperties)},
+    {EXE_ROW(fn::hud::BSP_GuiCurve_RebuildControlPoints), "auto_menu", "GuiCurve_RebuildControlPoints", GAME_MEMBER(GuiCurve_RebuildControlPoints)},
+    {EXE_ROW(fn::menu::GuiCurve_CreateGeometry), "auto_menu", "GuiCurve_CreateGeometry", GAME_MEMBER(GuiCurve_CreateGeometry)},
+    {s32(game::exe::fn::hud::BSP_GuiCurve_Tessellate), "auto_menu", "GuiCurve_Tessellate", enter_ABCED0},
+    {EXE_ROW(fn::menu::GuiCurve_ReadProperties), "auto_menu", "GuiCurve_ReadProperties", GAME_MEMBER(GuiCurve_ReadProperties)},
+    {EXE_ROW(fn::menu::GuiSectionTimedEntry_Update), "auto_menu", "GuiSectionTimedEntry_Update", GAME_MEMBER(GuiSectionTimedEntry_Update)},
+    {EXE_ROW(fn::menu::GuiSection_Constructed), "auto_menu", "GuiSection_Constructed", GAME_MEMBER(GuiSection_Constructed)},
+    {EXE_ROW(fn::menu::GuiSection_DescribeProperties), "auto_menu", "GuiSection_DescribeProperties", GAME_MEMBER(GuiSection_DescribeProperties)},
+    {EXE_ROW(fn::menu::GuiSection_CopyConstruct), "auto_menu", "GuiSection_CopyConstruct", GAME_MEMBER(GuiSection_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00AB9240 = GAME_MEMBER(GuiText_PositionCursor); extern "C" void k3_00AB9240(x32::Cpu& c) { k3a_00AB9240(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ABCA10 = GAME_MEMBER(GuiCurve_RebuildControlPoints); extern "C" void k3_00ABCA10(x32::Cpu& c) { k3a_00ABCA10(c); }   // K3 direct target

@@ -5,50 +5,50 @@
 #include "xsound93ff10f_types.h"
 
 namespace game::xsound93ff10f {
-constexpr u32 kFunction_SoundOverlay_CompareByVfunc1C = 0x93F4B0;
-constexpr u32 kText_Lin = 0xD1986C;   // "Lin"
-constexpr u32 kText_Log = 0xD11110;   // "Log"
-constexpr u32 kText_s_d_s_d_d_dm_d = 0xD19850;   // "%s(%d%%%%) %s:%d/%d/%dm:%d"
-inline Ref<FrontEnd>& g_E188A8 = global<Ref<FrontEnd>>(0xE188A8);
-inline u8& g_F89B28 = global<u8>(0xF89B28);
-inline u8& g_F89B29 = global<u8>(0xF89B29);
-inline u8& g_F89B2A = global<u8>(0xF89B2A);
-inline u8& g_F89B2B = global<u8>(0xF89B2B);
-inline u8& g_F89B2C = global<u8>(0xF89B2C);
-inline Ref<StreamedDialogManager>& g_F8BBCC = global<Ref<StreamedDialogManager>>(0xF8BBCC);
-inline Ref<DiagnosticSink>& g_F8BBD8 = global<Ref<DiagnosticSink>>(0xF8BBD8);
-inline Ref<Object_20>& g_F8BBF4 = global<Ref<Object_20>>(0xF8BBF4);
+constexpr u32 kFunction_SoundOverlay_CompareByVfunc1C = game::exe::fn::sound::BSP_SoundOverlay_CompareByVfunc1C;
+constexpr u32 kText_Lin = game::exe::var::text::Lin;   // "Lin"
+constexpr u32 kText_Log = game::exe::var::text::Log;   // "Log"
+constexpr u32 kText_s_d_s_d_d_dm_d = game::exe::var::text::s_d_s_d_d_dm_d;   // "%s(%d%%%%) %s:%d/%d/%dm:%d"
+inline Ref<FrontEnd>& g_E188A8 = global<Ref<FrontEnd>>(game::exe::var::theGame);
+inline u8& g_F89B28 = global<u8>(game::exe::var::data::data_F89B28);
+inline u8& g_F89B29 = global<u8>(game::exe::var::data::data_F89B29);
+inline u8& g_F89B2A = global<u8>(game::exe::var::data::data_F89B2A);
+inline u8& g_F89B2B = global<u8>(game::exe::var::data::data_F89B2B);
+inline u8& g_F89B2C = global<u8>(game::exe::var::data::data_F89B2C);
+inline Ref<StreamedDialogManager>& g_F8BBCC = global<Ref<StreamedDialogManager>>(game::exe::var::mission::dialogs);
+inline Ref<DiagnosticSink>& g_F8BBD8 = global<Ref<DiagnosticSink>>(game::exe::var::mission::sounds);
+inline Ref<Object_20>& g_F8BBF4 = global<Ref<Object_20>>(game::exe::var::inputDevices);
 namespace exe {
-inline s32 SoundOverlay_ApplySampleSettings_placed(Word self, const void* arguments) { return callPlaced<s32>(0x93FE90, {{&Cpu::ecx, self}}, {}, arguments); }
-inline s32 function_A4C290(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xA4C290, 0, {a1, a2, a3, a4, a5}); }
-inline s32 function_A4C296(Word a1, Word a2) { return call<s32>(0xA4C296, 0, {a1, a2}); }
-inline s32 StreamedDialogManager_DrawDebug(Word self) { return call<s32>(0xA777A0, self); }
-inline s32 SoundManager_DirtyClassEntries(Word self, Word a1) { return callVia<s32>(k3_00A7A3F0, 0xA7A3F0, self, {a1}); }
-inline SoundSampleOptions* SoundSample_GetOptions(Word self) { return call<SoundSampleOptions*>(0xA81860, self); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(0xB6DB70, self); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline Object_10* operator_new(Word a1) { return call<Object_10*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-template <class... A> s32 sprintf(A... a) { return call<s32>(0xBF7A6A, 0, {Word(a)...}); }
-inline s32 qsort_s(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xBFBF10, 0, {a1, a2, a3, a4, a5}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 Camera_ProjectWorldToScreenXY(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0043A870, 0x43A870, self, edx_, {a1, a2}); }
-inline s32 NativeString_ReverseFindHeader(Word self, Word a1, Word a2) { return callVia<s32>(k3_00467CF0, 0x467CF0, self, {a1, a2}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
-inline Object_17* InputManager_GetSingleton(Word self) { return call<Object_17*>(0x4BEC00, self); }
-inline s32 DiagnosticSink_GetOrCreate(Word self) { return callVia<s32>(k3_004C14C0, 0x4C14C0, self); }
-template <class... A> s32 DiagnosticPrintf(A... a) { return call<s32>(0x4C7070, 0, {Word(a)...}); }
-template <class... A> s32 Diagnostic_FormatLargeBuffer(A... a) { return call<s32>(0x4C70C0, 0, {Word(a)...}); }
-inline u8 FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return call<u8>(0x4D92B0, self, {a1}); }
-inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(0x860BE0, self, edx_, {a1, a2, a3}); }
-inline bool Matrix44_NotEqual(Word self, Word a1) { return call<bool>(0x93EFC0, self, {a1}); }
-inline float SoundOverlay_AxisStep(Word self, Word a1) { return callFloat(0x93F280, self, {a1}); }
-inline s32 array4_reserve(Word self, Word a1) { return call<s32>(0x93F610, self, {a1}); }
-inline Object_16* array12_find_pair(Word self, Word a1, Word a2) { return call<Object_16*>(0x93F790, self, {a1, a2}); }
-inline s32 array12_resize(Word self, Word a1) { return callVia<s32>(k3_0093F840, 0x93F840, self, {a1}); }
-inline s32 SoundSampleParameters_Resize(Word self, Word a1) { return call<s32>(0x93F950, self, {a1}); }
-inline Object_13* sound_overlay_place_label(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_13*>(0x93FA70, self, {a1, a2, a3, a4}); }
-inline s32 SoundSampleOptions_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0093FDF0, 0x93FDF0, self, {a1}); }
+inline s32 SoundOverlay_ApplySampleSettings_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::sound::BSP_SoundOverlay_ApplySampleSettings, {{&Cpu::ecx, self}}, {}, arguments); }
+inline s32 function_A4C290(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::sound::fn_A4C290, 0, {a1, a2, a3, a4, a5}); }
+inline s32 function_A4C296(Word a1, Word a2) { return call<s32>(game::exe::fn::sound::fn_A4C296, 0, {a1, a2}); }
+inline s32 StreamedDialogManager_DrawDebug(Word self) { return callVia<s32>(k3_00A777A0, game::exe::fn::render::BSP_StreamedDialogManager_DrawDebug, self); }
+inline s32 SoundManager_DirtyClassEntries(Word self, Word a1) { return callVia<s32>(k3_00A7A3F0, game::exe::fn::sound::BSP_SoundManager_DirtyClassEntries, self, {a1}); }
+inline SoundSampleOptions* SoundSample_GetOptions(Word self) { return call<SoundSampleOptions*>(game::exe::fn::sound::BSP_SoundSample_GetOptions, self); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline Object_10* operator_new(Word a1) { return call<Object_10*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+template <class... A> s32 sprintf(A... a) { return call<s32>(game::exe::fn::other::sprintf, 0, {Word(a)...}); }
+inline s32 qsort_s(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::qsort_s, 0, {a1, a2, a3, a4, a5}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 Camera_ProjectWorldToScreenXY(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0043A870, game::exe::fn::camera::BSP_Camera_ProjectWorldToScreenXY, self, edx_, {a1, a2}); }
+inline s32 NativeString_ReverseFindHeader(Word self, Word a1, Word a2) { return callVia<s32>(k3_00467CF0, game::exe::fn::other::BSP_NativeString_ReverseFindHeader, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline Object_17* InputManager_GetSingleton(Word self) { return call<Object_17*>(game::exe::fn::input::get, self); }
+inline s32 DiagnosticSink_GetOrCreate(Word self) { return callVia<s32>(k3_004C14C0, game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, self); }
+template <class... A> s32 DiagnosticPrintf(A... a) { return call<s32>(game::exe::fn::other::BSP_DiagnosticPrintf, 0, {Word(a)...}); }
+template <class... A> s32 Diagnostic_FormatLargeBuffer(A... a) { return call<s32>(game::exe::fn::other::BSP_Diagnostic_FormatLargeBuffer, 0, {Word(a)...}); }
+inline u8 FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return call<u8>(game::exe::fn::input::actionRepeats, self, {a1}); }
+inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
+inline bool Matrix44_NotEqual(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_Matrix44_NotEqual, self, {a1}); }
+inline float SoundOverlay_AxisStep(Word self, Word a1) { return callFloatVia(k3_0093F280, game::exe::fn::sound::BSP_SoundOverlay_AxisStep, self, {a1}); }
+inline s32 array4_reserve(Word self, Word a1) { return callVia<s32>(k3_0093F610, game::exe::fn::other::array4_reserve_0093f610, self, {a1}); }
+inline Object_16* array12_find_pair(Word self, Word a1, Word a2) { return callVia<Object_16*>(k3_0093F790, game::exe::fn::other::array12_find_pair_0093f790, self, {a1, a2}); }
+inline s32 array12_resize(Word self, Word a1) { return callVia<s32>(k3_0093F840, game::exe::fn::other::array12_resize_0093f840, self, {a1}); }
+inline s32 SoundSampleParameters_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::sound::BSP_SoundSampleParameters_Resize, self, {a1}); }
+inline Object_13* sound_overlay_place_label(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_13*>(k3_0093FA70, game::exe::fn::sound::sound_overlay_place_label_0093fa70, self, {a1, a2, a3, a4}); }
+inline s32 SoundSampleOptions_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0093FDF0, game::exe::fn::sound::BSP_SoundSampleOptions_CopyConstruct, self, {a1}); }
 }
 }

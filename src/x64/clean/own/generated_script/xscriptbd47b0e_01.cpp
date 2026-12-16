@@ -42,8 +42,8 @@ s32 function_BD7A40(LuaObjectHolder* self, s32 arg1, s32 arg2, s32 arg3, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0xBD47B0, "auto_script", "LuaStateOwner_ConstructBase", GAME_MEMBER(LuaStateOwner_ConstructBase)},
-    {0xBD7A40, "auto_script", "function_BD7A40", GAME_MEMBER(function_BD7A40)},
+    {EXE_ROW(fn::mission::storageBase), "auto_script", "LuaStateOwner_ConstructBase", GAME_MEMBER(LuaStateOwner_ConstructBase)},
+    {EXE_ROW(fn::script::function_BD7A40), "auto_script", "function_BD7A40", GAME_MEMBER(function_BD7A40)},
 };
 const bool installed = install(rows);
 }  // namespace

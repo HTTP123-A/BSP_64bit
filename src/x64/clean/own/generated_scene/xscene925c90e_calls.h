@@ -5,55 +5,55 @@
 #include "xscene925c90e_types.h"
 
 namespace game::xscene925c90e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_EntityRegistry = 0xD19284;   // table of functions
-constexpr u32 kTable_GameEntity = 0xD192E0;   // table of functions
-constexpr u32 kTable_GameEntity_ = 0xD192C8;   // table of functions
-constexpr u32 kTable_GameEntity__ = 0xD192C0;   // table of functions
-constexpr u32 kTable_GameEntity___ = 0xD192BC;   // table of functions
-constexpr u32 kTable_VehicleClass = 0xCFF378;   // table of functions
-constexpr u32 kTable_WarningManager = 0xCE37FC;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-constexpr u32 kText_gameEntity = 0xD192B0;   // "_gameEntity"
-constexpr u32 kText_roleAvailable = 0xD19288;   // "roleAvailable"
-constexpr u32 kText_thinkFunction = 0xD192A0;   // "thinkFunction"
-constexpr u32 kText_timing = 0xD19298;   // "timing"
-inline u8& g_E18684 = global<u8>(0xE18684);
-inline float& g_F876A4 = global<float>(0xF876A4);
-inline Ref<Object_21>& g_F899B8 = global<Ref<Object_21>>(0xF899B8);
-inline Ref<Object_9>& g_F899C4 = global<Ref<Object_9>>(0xF899C4);
-inline s32& g_F899C8 = global<s32>(0xF899C8);
-inline Ref<Object_16>& g_F899D0 = global<Ref<Object_16>>(0xF899D0);
-inline s32& g_F899FC = global<s32>(0xF899FC);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_EntityRegistry = game::exe::var::rdata::rdata_D19284;   // table of functions
+constexpr u32 kTable_GameEntity = game::exe::var::rdata::rdata_D192E0;   // table of functions
+constexpr u32 kTable_GameEntity_ = game::exe::var::rdata::rdata_D192C8;   // table of functions
+constexpr u32 kTable_GameEntity__ = game::exe::var::rdata::rdata_D192C0;   // table of functions
+constexpr u32 kTable_GameEntity___ = game::exe::var::rdata::rdata_D192BC;   // table of functions
+constexpr u32 kTable_VehicleClass = game::exe::var::rdata::rdata_CFF378;   // table of functions
+constexpr u32 kTable_WarningManager = game::exe::var::rdata::rdata_CE37FC;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+constexpr u32 kText_gameEntity = game::exe::var::text::gameEntity;   // "_gameEntity"
+constexpr u32 kText_roleAvailable = game::exe::var::text::roleAvailable;   // "roleAvailable"
+constexpr u32 kText_thinkFunction = game::exe::var::text::thinkFunction;   // "thinkFunction"
+constexpr u32 kText_timing = game::exe::var::text::timing;   // "timing"
+inline u8& g_E18684 = global<u8>(game::exe::var::data::data_E18684);
+inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
+inline Ref<Object_21>& g_F899B8 = global<Ref<Object_21>>(game::exe::var::data::data_F899B8);
+inline Ref<Object_9>& g_F899C4 = global<Ref<Object_9>>(game::exe::var::data::queueHead);
+inline s32& g_F899C8 = global<s32>(game::exe::var::data::data_F899C8);
+inline Ref<Object_16>& g_F899D0 = global<Ref<Object_16>>(game::exe::var::data::data_F899D0);
+inline s32& g_F899FC = global<s32>(game::exe::var::entityRegistry::at2);
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, 0xBD1860, 0); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, 0x41CC80, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 HitRecord_Reset(Word self) { return call<s32>(0x470470, self); }
-inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, 0x4704B0, self); }
-inline Object_2* ObserverLockOwner_Get(Word self) { return call<Object_2*>(0x694280, self); }
-inline s32 ObserverEndpoint_NotifySlot08(Word self) { return callVia<s32>(k3_00696340, 0x696340, self); }
-inline s32 Entity_InheritRaceAndActivate(Word self) { return callVia<s32>(k3_00923840, 0x923840, self); }
-inline s32 Entity_DispatchQueuedHit(Word self, Word a1, Word a2) { return call<s32>(0x9239A0, self, {a1, a2}); }
-inline Object_14* EntityRegistry_GetPendingInitLock(Word self) { return call<Object_14*>(0x924810, self); }
-inline Object_19* PendingEntityLock_Get(Word self) { return call<Object_19*>(0x9248D0, self); }
-inline Object_24* DeferredEntityEventLock_Get(Word self) { return call<Object_24*>(0x924990, self); }
-inline Object_17* STL_list_BuyNodeEntityPtr(Word a1, Word a2, Word a3) { return call<Object_17*>(0x924B10, 0, {a1, a2, a3}); }
-inline s32 EntityWriteArchive(Word self, Word a1) { return call<s32>(0x924D90, self, {a1}); }
-inline s32 HitRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00925050, 0x925050, self, {a1}); }
-inline s32 SceneNode_Construct(Word self) { return call<s32>(0x925CE0, self); }
-inline Object_9* STL_list_BuyNodeHitRecord(Word a1, Word a2, Word a3) { return call<Object_9*>(0x926670, 0, {a1, a2, a3}); }
-inline s32 STL_xlen_throw(Word self, Word a1) { return call<s32>(0x9267F0, self, {a1}); }
-inline s32 function_926890(Word self, Word a1) { return call<s32>(0x926890, self, {a1}); }
-inline s32 SEntity_PushPending(Word self) { return callVia<s32>(k3_00926BE0, 0x926BE0, self); }
-inline s32 MissionEntity_Kill(Word self, Word a1) { return callVia<s32>(k3_00926D90, 0x926D90, self, {a1}); }
-inline s32 MissionScoring_NotifyEntity(Word self) { return call<s32>(0x927F60, self); }
-inline Object_33* EntityRegistry_GetSceneLock(Word self) { return call<Object_33*>(0x928240, self); }
-inline s32 EntityIdTable_Allocate(Word self, Word a1, Word a2) { return call<s32>(0x9517C0, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 HitRecord_Reset(Word self) { return call<s32>(game::exe::fn::hit::reset, self); }
+inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, game::exe::fn::hit::letGo, self); }
+inline Object_2* ObserverLockOwner_Get(Word self) { return call<Object_2*>(game::exe::fn::shared::lockOfLinks, self); }
+inline s32 ObserverEndpoint_NotifySlot08(Word self) { return callVia<s32>(k3_00696340, game::exe::fn::other::BSP_ObserverEndpoint_NotifySlot08, self); }
+inline s32 Entity_InheritRaceAndActivate(Word self) { return callVia<s32>(k3_00923840, game::exe::fn::physics::wakeThing, self); }
+inline s32 Entity_DispatchQueuedHit(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_Entity_DispatchQueuedHit, self, {a1, a2}); }
+inline Object_14* EntityRegistry_GetPendingInitLock(Word self) { return call<Object_14*>(game::exe::fn::app::BSP_EntityRegistry_GetPendingInitLock, self); }
+inline Object_19* PendingEntityLock_Get(Word self) { return call<Object_19*>(game::exe::fn::other::BSP_PendingEntityLock_Get, self); }
+inline Object_24* DeferredEntityEventLock_Get(Word self) { return call<Object_24*>(game::exe::fn::other::BSP_DeferredEntityEventLock_Get, self); }
+inline Object_17* STL_list_BuyNodeEntityPtr(Word a1, Word a2, Word a3) { return callVia<Object_17*>(k3_00924B10, game::exe::fn::other::STL_list_BuyNodeEntityPtr_00924b10, 0, {a1, a2, a3}); }
+inline s32 EntityWriteArchive(Word self, Word a1) { return callVia<s32>(k3_00924D90, game::exe::fn::saved::writeEntity, self, {a1}); }
+inline s32 HitRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00925050, game::exe::fn::other::BSP_HitRecord_Assign, self, {a1}); }
+inline s32 SceneNode_Construct(Word self) { return call<s32>(game::exe::fn::other::BSP_SceneNode_Construct, self); }
+inline Object_9* STL_list_BuyNodeHitRecord(Word a1, Word a2, Word a3) { return callVia<Object_9*>(k3_00926670, game::exe::fn::other::STL_list_BuyNodeHitRecord_00926670, 0, {a1, a2, a3}); }
+inline s32 STL_xlen_throw(Word self, Word a1) { return callVia<s32>(k3_009267F0, game::exe::fn::other::STL_xlen_throw_009267f0, self, {a1}); }
+inline s32 function_926890(Word self, Word a1) { return callVia<s32>(k3_00926890, game::exe::fn::other::fn_926890, self, {a1}); }
+inline s32 SEntity_PushPending(Word self) { return callVia<s32>(k3_00926BE0, game::exe::fn::other::BSP_SEntity_PushPending, self); }
+inline s32 MissionEntity_Kill(Word self, Word a1) { return callVia<s32>(k3_00926D90, game::exe::fn::entity::remove, self, {a1}); }
+inline s32 MissionScoring_NotifyEntity(Word self) { return call<s32>(game::exe::fn::mission::notifyUnit, self); }
+inline Object_33* EntityRegistry_GetSceneLock(Word self) { return call<Object_33*>(game::exe::fn::other::BSP_EntityRegistry_GetSceneLock, self); }
+inline s32 EntityIdTable_Allocate(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_EntityIdTable_Allocate, self, {a1, a2}); }
 }
 }

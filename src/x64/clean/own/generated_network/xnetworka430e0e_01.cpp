@@ -15,21 +15,21 @@ void enter_A430E0(Cpu& c) {
     u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
     word4 = ecx;
-    ecx = memory<u32>(0xF8ABE8u);
-    enter(c, entry - 4, 0xA3EAC0u, 0xA430ECu);  // XenonSystemManager_GetActiveUserSlot
-    ecx = memory<u32>(0xF8ABE8u);
-    enter(c, entry - 4, 0xA3EAC0u, 0xA430F7u);  // XenonSystemManager_GetActiveUserSlot
+    ecx = memory<u32>(game::exe::var::users);
+    enter(c, entry - 4, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, game::exe::fn::network::fn_A430E0 + 0xC);  // XenonSystemManager_GetActiveUserSlot
+    ecx = memory<u32>(game::exe::var::users);
+    enter(c, entry - 4, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, game::exe::fn::network::fn_A430E0 + 0x17);  // XenonSystemManager_GetActiveUserSlot
     if (eax > 1) goto atA43126;
     ecx = arg2;
     edx = arg1;
     eax = entry - 4;
     word8 = eax;
     wordC = ecx;
-    ecx = memory<u32>(0xF8ABE8u);
+    ecx = memory<u32>(game::exe::var::users);
     word10 = edx;
-    enter(c, entry - 0x10, 0xA3EAC0u, 0xA43115u);  // XenonSystemManager_GetActiveUserSlot
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, game::exe::fn::network::fn_A430E0 + 0x35);  // XenonSystemManager_GetActiveUserSlot
     word14 = eax;
-    enter(c, entry - 0x14, 0xA4D5E4u, 0xA4311Bu);  // XUserMuteListQuery
+    enter(c, entry - 0x14, game::exe::fn::other::XUserMuteListQuery, game::exe::fn::network::fn_A430E0 + 0x3B);  // XUserMuteListQuery
     setLow(eax, (word4 != 0) ? 1 : 0);
     ecx = word4;
     c.esp = entry + 0xC; return;
@@ -186,18 +186,18 @@ s32 XLiveSystem_RestartVoiceEngine(XLiveSystem* self) {
 void enter_A43330(Cpu& c) { enterPrivate(c, 1, [&] { return XLiveSystem_HostCreateSession(incoming<XLiveSystem*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_11*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xA430E0, "auto_network", "sub_A430E0", enter_A430E0},
-    {0xA43130, "auto_network", "XLiveSystem_RefreshMuteForPlayer", GAME_STDCALL(XLiveSystem_RefreshMuteForPlayer)},
-    {0xA43180, "auto_network", "function_A43180", GAME_MEMBER(function_A43180)},
-    {0xA43220, "auto_network", "XLiveSystem_ArbitrationRegister", GAME_MEMBER(XLiveSystem_ArbitrationRegister)},
-    {0xA43280, "auto_network", "XLiveSystem_CancelSessionSearch", GAME_MEMBER(XLiveSystem_CancelSessionSearch)},
-    {0xA43310, "auto_network", "XLiveSystem_ClearLastError", GAME_MEMBER(XLiveSystem_ClearLastError)},
-    {0xA43330, "auto_network", "XLiveSystem_HostCreateSession", enter_A43330},
-    {0xA433F0, "auto_network", "XLiveSystem_HostRefreshSessionInfo", GAME_MEMBER(XLiveSystem_HostRefreshSessionInfo)},
-    {0xA434D0, "auto_network", "XLiveSystem_HostFlagSession", GAME_MEMBER(XLiveSystem_HostFlagSession)},
-    {0xA43520, "auto_network", "XLiveSystem_RestartVoiceEngine_Unreferenced", GAME_MEMBER(XLiveSystem_RestartVoiceEngine_Unreferenced)},
-    {0xA43560, "auto_network", "XLiveSystem_GetCurrentSessionInfo", GAME_MEMBER(XLiveSystem_GetCurrentSessionInfo)},
-    {0xA435B0, "auto_network", "XLiveSystem_RestartVoiceEngine", GAME_MEMBER(XLiveSystem_RestartVoiceEngine)},
+    {s32(game::exe::fn::network::fn_A430E0), "auto_network", "sub_A430E0", enter_A430E0},
+    {EXE_ROW(fn::network::XLiveSystem_RefreshMuteForPlayer), "auto_network", "XLiveSystem_RefreshMuteForPlayer", GAME_STDCALL(XLiveSystem_RefreshMuteForPlayer)},
+    {EXE_ROW(fn::network::function_A43180), "auto_network", "function_A43180", GAME_MEMBER(function_A43180)},
+    {EXE_ROW(fn::network::XLiveSystem_ArbitrationRegister), "auto_network", "XLiveSystem_ArbitrationRegister", GAME_MEMBER(XLiveSystem_ArbitrationRegister)},
+    {EXE_ROW(fn::network::XLiveSystem_CancelSessionSearch), "auto_network", "XLiveSystem_CancelSessionSearch", GAME_MEMBER(XLiveSystem_CancelSessionSearch)},
+    {EXE_ROW(fn::network::XLiveSystem_ClearLastError), "auto_network", "XLiveSystem_ClearLastError", GAME_MEMBER(XLiveSystem_ClearLastError)},
+    {s32(game::exe::fn::network::BSP_XLiveSystem_HostCreateSession), "auto_network", "XLiveSystem_HostCreateSession", enter_A43330},
+    {EXE_ROW(fn::network::XLiveSystem_HostRefreshSessionInfo), "auto_network", "XLiveSystem_HostRefreshSessionInfo", GAME_MEMBER(XLiveSystem_HostRefreshSessionInfo)},
+    {EXE_ROW(fn::network::XLiveSystem_HostFlagSession), "auto_network", "XLiveSystem_HostFlagSession", GAME_MEMBER(XLiveSystem_HostFlagSession)},
+    {EXE_ROW(fn::network::XLiveSystem_RestartVoiceEngine_Unreferenced), "auto_network", "XLiveSystem_RestartVoiceEngine_Unreferenced", GAME_MEMBER(XLiveSystem_RestartVoiceEngine_Unreferenced)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_GetCurrentSessionInfo), "auto_network", "XLiveSystem_GetCurrentSessionInfo", GAME_MEMBER(XLiveSystem_GetCurrentSessionInfo)},
+    {EXE_ROW(fn::network::XLiveSystem_RestartVoiceEngine), "auto_network", "XLiveSystem_RestartVoiceEngine", GAME_MEMBER(XLiveSystem_RestartVoiceEngine)},
 };
 extern "C" const x32::Fn k3a_00A43560 = GAME_MEMBER(XLiveSystem_GetCurrentSessionInfo); extern "C" void k3_00A43560(x32::Cpu& c) { k3a_00A43560(c); }   // K3 direct target
 const bool installed = install(rows);

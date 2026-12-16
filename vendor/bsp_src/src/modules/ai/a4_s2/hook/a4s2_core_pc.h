@@ -31,21 +31,21 @@ enum Conv { THISCALL = 0, CDECL_ = 1 };
 
 // ---- exe addresses -------------------------------------------------------------------------------------------------------
 enum : uint32_t {
-    G_WORLD = 0xE188A8,          // world pointer
-    G_PARTY = 0xE0E344,          // ambient party published by the member pass
-    G_DEFAULT_VEC = 0xF87574,    // position used for an empty group
-    G_PARTY_LISTS = 0xF8A9E8,    // std::list<AiGroup*> per party, stride 0Ch: +4 sentinel, +8 size
-    G_PARTY_LISTS_END = 0xF8AA48,
-    G_TEAM2_HEAD = 0xF8AA64,     // g_aiGroupsByTeam[2] sentinel pointer (the proximity merge list)
-    G_REG_HEAD = 0xF8AA70,       // every group: sentinel pointer
-    G_EMPTY_HEAD = 0xF8AA7C,     // emptied groups pending delete: sentinel pointer
-    G_EMPTY_SIZE = 0xF8AA80,
+    G_WORLD = ::game::exe::var::theGame,          // world pointer
+    G_PARTY = ::game::exe::var::ai::whoseValue,          // ambient party published by the member pass
+    G_DEFAULT_VEC = ::game::exe::var::nowhere,    // position used for an empty group
+    G_PARTY_LISTS = ::game::exe::var::ai::groupsOfPartyValue,    // std::list<AiGroup*> per party, stride 0Ch: +4 sentinel, +8 size
+    G_PARTY_LISTS_END = ::game::exe::var::ai::groupsOfSideValue,
+    G_TEAM2_HEAD = ::game::exe::var::data::data_F8AA64,     // g_aiGroupsByTeam[2] sentinel pointer (the proximity merge list)
+    G_REG_HEAD = ::game::exe::var::data::data_F8AA70,       // every group: sentinel pointer
+    G_EMPTY_HEAD = ::game::exe::var::data::data_F8AA7C,     // emptied groups pending delete: sentinel pointer
+    G_EMPTY_SIZE = ::game::exe::var::data::data_F8AA80,
 
-    FN_INVALID_PARAM = 0xBF6713, FN_FREE = 0xBF65AC, FN_NEW = 0xBF681B,
-    FN_GAME_MODE = 0x4BCA50, FN_RELEASE_REF = 0xA2B8F0, FN_EVICT = 0xA2DDE0, FN_SPLIT = 0xA2E260,
-    FN_GROUP_CTOR = 0xA2DFA0, FN_CAN_MERGE = 0xA2C8D0, FN_MERGE = 0xA2DB80, FN_CLASS_WEIGHT = 0x9FFD70,
-    FN_NODE_UPDATE = 0x414DB0, FN_MAT_MUL = 0x413920, FN_TUNING = 0xA371A0, FN_MEMBER_PASS = 0xA2C790,
-    FN_BRAIN_PLAN = 0xA179E0, FN_HAS_COMBATANT = 0xA2C5A0, FN_IN_WORLD_SET = 0xA2C450, FN_CLAIM = 0xA22750,
+    FN_INVALID_PARAM = ::game::exe::fn::crt::invalidParameter, FN_FREE = ::game::exe::fn::ship::deleteSlot, FN_NEW = ::game::exe::fn::crt::newMemory,
+    FN_GAME_MODE = ::game::exe::fn::session::gameMode, FN_RELEASE_REF = ::game::exe::fn::other::BSP_AiGroup_ScoreList_Remove, FN_EVICT = ::game::exe::fn::other::BSP_AiGroup_EvictInvalidMembers, FN_SPLIT = ::game::exe::fn::other::BSP_AiGroup_SplitDetachedMembers,
+    FN_GROUP_CTOR = ::game::exe::fn::aiGroup::construct, FN_CAN_MERGE = ::game::exe::fn::other::BSP_AiGroup_CanAutoMerge, FN_MERGE = ::game::exe::fn::other::BSP_AiGroup_Merge, FN_CLASS_WEIGHT = ::game::exe::fn::other::BSP_Entity_AiClassWeight,
+    FN_NODE_UPDATE = ::game::exe::fn::entity::refreshWorld, FN_MAT_MUL = ::game::exe::fn::ship::multiplied, FN_TUNING = ::game::exe::fn::ai::activeModeTuning, FN_MEMBER_PASS = ::game::exe::fn::other::BSP_AiGroup_MemberPass,
+    FN_BRAIN_PLAN = ::game::exe::fn::other::BSP_AiPartyBrain_EngagementPass, FN_HAS_COMBATANT = ::game::exe::fn::other::BSP_AiGroup_HasGroupableCombatant, FN_IN_WORLD_SET = ::game::exe::fn::other::BSP_AiGroup_HasMemberInWorldSet, FN_CLAIM = ::game::exe::fn::ai::BSP_AiPlanner_ClaimGroup,
 
     GRP_MEMBERS_HEAD = 0x5640, GRP_SIZE = 0x5644, GRP_PLANNER = 0x5654, GRP_SIZEOF = 0x5660,
 };

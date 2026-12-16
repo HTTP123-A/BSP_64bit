@@ -1,6 +1,7 @@
 // xai80b310_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai80b310_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai80b310 {
 namespace {
@@ -806,8 +807,8 @@ Object_20* Unit_InitializeDirectorAndHullDimensions(SubmarineUnit* self) {
 void UnitStateMessage_Deserialize(SessionMessage* self, s32 arg1) {
     exe::SessionMessage_ReadExtendedHeader(self, arg1);
     BitCursor* bitCursor = pointer<BitCursor>(arg1 + 4);
-    exe::BitCursor_ReadNumericFloat(bitCursor, as<Object_22>(self->items_28), 0, 1, 0x46bb8000, 22);
-    exe::BitCursor_ReadNumericFloat(bitCursor, as<Object_22>(self->items_30), 0, 1, 0x46bb8000, 22);
+    exe::BitCursor_ReadNumericFloat(bitCursor, as<Object_22>(self->items_28), 0, 1, s32(floatBits(2.4e+04f)), 22);
+    exe::BitCursor_ReadNumericFloat(bitCursor, as<Object_22>(self->items_30), 0, 1, s32(floatBits(2.4e+04f)), 22);
     exe::BitCursor_ReadNumericFloat(bitCursor, as<Object_22>(self->entries), 0, 1, 0x40490fdb, 16);
     exe::BitCursor_ReadNumericFloat(bitCursor, as<Object_22>(self->items_24), 0, 1, 1.5f, 10);
     exe::BitCursor_ReadNumericFloat(bitCursor, as<Object_22>(self->items_34), 0, 1, 5e+01f, 12);
@@ -867,31 +868,44 @@ s32 UnitInstance_CountOwnTorpedoesThreatening(UnitInstance* self, Object_27* obj
 }
 
 x32::Rep rows[] = {
-    {0x80B310, "lanec_ai", "TurnPathPlanner_PathLength", GAME_MEMBER(TurnPathPlanner_PathLength)},
-    {0x80B530, "lanec_ai", "TurnPathCircleReachesGoal", GAME_REGISTERS(TurnPathCircleReachesGoal)},
-    {0x80B690, "lanec_ai", "TurnPathApplyClimb", GAME_MEMBER(TurnPathApplyClimb)},
-    {0x80B7D0, "lanec_ai", "AlignedBufferReserve", GAME_MEMBER(AlignedBufferReserve)},
-    {0x80B890, "lanec_ai", "TurnPathSegment_Copy", GAME_MEMBER(TurnPathSegment_Copy)},
-    {0x80BA00, "lanec_ai", "TurnPathTangentPoints", GAME_MEMBER(TurnPathTangentPoints)},
-    {0x80BC20, "lanec_ai", "TMPL_Array44_Reserve", GAME_MEMBER(TMPL_Array44_Reserve)},
-    {0x80BCB0, "lanec_ai", "AlignedBufferPush", GAME_MEMBER(AlignedBufferPush)},
-    {0x80BD40, "lanec_ai", "TMPL_DList_Clear", GAME_MEMBER(TMPL_DList_Clear)},
-    {0x80BEA0, "lanec_ai", "TurnPathCandidateListPush", GAME_MEMBER(TurnPathCandidateListPush)},
-    {0x80C060, "lanec_ai", "TurnPathCircleToCircleCandidates", GAME_MEMBER(TurnPathCircleToCircleCandidates)},
-    {0x80C750, "lanec_ai", "SegmentArrayAssign", GAME_MEMBER(SegmentArrayAssign)},
-    {0x80C830, "lanec_ai", "TurnPathAssign", GAME_MEMBER(TurnPathAssign)},
-    {0x80C8C0, "lanec_ai", "TurnPathPlanner_AddCircleToPointCandidate", GAME_REGISTERS(TurnPathPlanner_AddCircleToPointCandidate)},
-    {0x80CA60, "lanec_ai", "TurnPathPlanner_AddCircleToCircleCandidate", GAME_MEMBER(TurnPathPlanner_AddCircleToCircleCandidate)},
-    {0x80D780, "lanec_ai", "entity_path_type_code", GAME_STDCALL(entity_path_type_code)},
-    {0x80DF80, "lanec_ai", "UnitInstance_ReturnSix", GAME_STDCALL(UnitInstance_ReturnSix)},
-    {0x80DFC0, "lanec_ai", "Unit_ObserverNoop", GAME_STDCALL(Unit_ObserverNoop)},
-    {0x80E150, "lanec_ai", "UnitInstance_WeaponDirector", GAME_MEMBER(UnitInstance_WeaponDirector)},
-    {0x810900, "lanec_ai", "UnitHelmEstimator_RateLimitTowards", GAME_MEMBER(UnitHelmEstimator_RateLimitTowards)},
-    {0x810F60, "lanec_ai", "Unit_InitializeDirectorAndHullDimensions", GAME_MEMBER(Unit_InitializeDirectorAndHullDimensions)},
-    {0x813EF0, "lanec_ai", "UnitStateMessage_Deserialize", GAME_MEMBER(UnitStateMessage_Deserialize)},
-    {0x814000, "lanec_ai", "SessionMessage_SHIP_GUNS_SYNC_Write", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Write)},
-    {0x814390, "lanec_ai", "UnitInstance_CountOwnTorpedoesThreatening", GAME_MEMBER(UnitInstance_CountOwnTorpedoesThreatening)},
+    {EXE_ROW(fn::ai::BSP_TurnPathPlanner_PathLength), "lanec_ai", "TurnPathPlanner_PathLength", GAME_MEMBER(TurnPathPlanner_PathLength)},
+    {EXE_ROW(fn::other::BSP_TurnPathCircleReachesGoal), "lanec_ai", "TurnPathCircleReachesGoal", GAME_REGISTERS(TurnPathCircleReachesGoal)},
+    {EXE_ROW(fn::other::BSP_TurnPathApplyClimb), "lanec_ai", "TurnPathApplyClimb", GAME_MEMBER(TurnPathApplyClimb)},
+    {EXE_ROW(fn::other::BSP_AlignedBufferReserve), "lanec_ai", "AlignedBufferReserve", GAME_MEMBER(AlignedBufferReserve)},
+    {EXE_ROW(fn::other::BSP_TurnPathSegment_Copy), "lanec_ai", "TurnPathSegment_Copy", GAME_MEMBER(TurnPathSegment_Copy)},
+    {EXE_ROW(fn::other::BSP_TurnPathTangentPoints), "lanec_ai", "TurnPathTangentPoints", GAME_MEMBER(TurnPathTangentPoints)},
+    {EXE_ROW(fn::other::TMPL_Array44_Reserve_0080BC20), "lanec_ai", "TMPL_Array44_Reserve", GAME_MEMBER(TMPL_Array44_Reserve)},
+    {EXE_ROW(fn::other::BSP_AlignedBufferPush), "lanec_ai", "AlignedBufferPush", GAME_MEMBER(AlignedBufferPush)},
+    {EXE_ROW(fn::other::TMPL_DList_Clear_0080BD40), "lanec_ai", "TMPL_DList_Clear", GAME_MEMBER(TMPL_DList_Clear)},
+    {EXE_ROW(fn::other::BSP_TurnPathCandidateListPush), "lanec_ai", "TurnPathCandidateListPush", GAME_MEMBER(TurnPathCandidateListPush)},
+    {EXE_ROW(fn::other::BSP_TurnPathCircleToCircleCandidates), "lanec_ai", "TurnPathCircleToCircleCandidates", GAME_MEMBER(TurnPathCircleToCircleCandidates)},
+    {EXE_ROW(fn::other::BSP_SegmentArrayAssign), "lanec_ai", "SegmentArrayAssign", GAME_MEMBER(SegmentArrayAssign)},
+    {EXE_ROW(fn::other::BSP_TurnPathAssign), "lanec_ai", "TurnPathAssign", GAME_MEMBER(TurnPathAssign)},
+    {EXE_ROW(fn::ai::BSP_TurnPathPlanner_AddCircleToPointCandidate), "lanec_ai", "TurnPathPlanner_AddCircleToPointCandidate", GAME_REGISTERS(TurnPathPlanner_AddCircleToPointCandidate)},
+    {EXE_ROW(fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate), "lanec_ai", "TurnPathPlanner_AddCircleToCircleCandidate", GAME_MEMBER(TurnPathPlanner_AddCircleToCircleCandidate)},
+    {EXE_ROW(fn::ai::entity_path_type_code), "lanec_ai", "entity_path_type_code", GAME_STDCALL(entity_path_type_code)},
+    {EXE_ROW(fn::ai::UnitInstance_ReturnSix), "lanec_ai", "UnitInstance_ReturnSix", GAME_STDCALL(UnitInstance_ReturnSix)},
+    {EXE_ROW(fn::ai::Unit_ObserverNoop), "lanec_ai", "Unit_ObserverNoop", GAME_STDCALL(Unit_ObserverNoop)},
+    {EXE_ROW(fn::ai::UnitInstance_WeaponDirector), "lanec_ai", "UnitInstance_WeaponDirector", GAME_MEMBER(UnitInstance_WeaponDirector)},
+    {EXE_ROW(fn::math::approach), "lanec_ai", "UnitHelmEstimator_RateLimitTowards", GAME_MEMBER(UnitHelmEstimator_RateLimitTowards)},
+    {EXE_ROW(fn::ai::Unit_InitializeDirectorAndHullDimensions), "lanec_ai", "Unit_InitializeDirectorAndHullDimensions", GAME_MEMBER(Unit_InitializeDirectorAndHullDimensions)},
+    {EXE_ROW(fn::ai::UnitStateMessage_Deserialize), "lanec_ai", "UnitStateMessage_Deserialize", GAME_MEMBER(UnitStateMessage_Deserialize)},
+    {EXE_ROW(fn::ai::SessionMessage_SHIP_GUNS_SYNC_Write), "lanec_ai", "SessionMessage_SHIP_GUNS_SYNC_Write", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Write)},
+    {EXE_ROW(fn::weapons::BSP_UnitInstance_CountOwnTorpedoesThreatening), "lanec_ai", "UnitInstance_CountOwnTorpedoesThreatening", GAME_MEMBER(UnitInstance_CountOwnTorpedoesThreatening)},
 };
+extern "C" const x32::Fn k3a_0080B310 = GAME_MEMBER(TurnPathPlanner_PathLength); extern "C" void k3_0080B310(x32::Cpu& c) { k3a_0080B310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080B530 = GAME_REGISTERS(TurnPathCircleReachesGoal); extern "C" void k3_0080B530(x32::Cpu& c) { k3a_0080B530(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080B690 = GAME_MEMBER(TurnPathApplyClimb); extern "C" void k3_0080B690(x32::Cpu& c) { k3a_0080B690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080B7D0 = GAME_MEMBER(AlignedBufferReserve); extern "C" void k3_0080B7D0(x32::Cpu& c) { k3a_0080B7D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080B890 = GAME_MEMBER(TurnPathSegment_Copy); extern "C" void k3_0080B890(x32::Cpu& c) { k3a_0080B890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080BA00 = GAME_MEMBER(TurnPathTangentPoints); extern "C" void k3_0080BA00(x32::Cpu& c) { k3a_0080BA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080BC20 = GAME_MEMBER(TMPL_Array44_Reserve); extern "C" void k3_0080BC20(x32::Cpu& c) { k3a_0080BC20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080BCB0 = GAME_MEMBER(AlignedBufferPush); extern "C" void k3_0080BCB0(x32::Cpu& c) { k3a_0080BCB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080BD40 = GAME_MEMBER(TMPL_DList_Clear); extern "C" void k3_0080BD40(x32::Cpu& c) { k3a_0080BD40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080BEA0 = GAME_MEMBER(TurnPathCandidateListPush); extern "C" void k3_0080BEA0(x32::Cpu& c) { k3a_0080BEA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080C750 = GAME_MEMBER(SegmentArrayAssign); extern "C" void k3_0080C750(x32::Cpu& c) { k3a_0080C750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080C8C0 = GAME_REGISTERS(TurnPathPlanner_AddCircleToPointCandidate); extern "C" void k3_0080C8C0(x32::Cpu& c) { k3a_0080C8C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080CA60 = GAME_MEMBER(TurnPathPlanner_AddCircleToCircleCandidate); extern "C" void k3_0080CA60(x32::Cpu& c) { k3a_0080CA60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

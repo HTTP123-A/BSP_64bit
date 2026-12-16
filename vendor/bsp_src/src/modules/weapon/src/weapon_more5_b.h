@@ -8,41 +8,41 @@
 namespace weapon { namespace w5b {
 
 enum : u32 {
-    B5_GAME_TUNING_GET = 0x42E740,          // () -> eax
-    B5_AI_ACTIVE_TUNING = 0xA371A0,         // () -> eax (ecx khong dung)
-    B5_BOT_FLY_TO_POINT = 0x9FD570,         // thiscall(st, V3*, pl, f, p, f, f), ret 18h -> st0
-    B5_NEARFIELD_PROBE = 0x7F0280,          // thiscall(x, pl, V3* r, o1, o2, V3* v, 1), ret 18h
-    B5_PILOT_CMD_PITCH_FROM_ALT = 0x9FB800, // thiscall(st+4, alt, k), ret 8
-    B5_PILOT_CMD_CRUISE_ALT = 0x9FBA50,     // thiscall(st+4, alt, a, b, c), ret 10h
-    B5_PILOT_CMD_GET_PITCH = 0x99B630,      // thiscall(cmd) -> st0
-    B5_BOT_SET_DIR = 0x9FABE0,              // thiscall(x, heading, pitch), ret 8
-    B5_LEVEL_FLIGHT_SPEED = 0x7C47F0,       // thiscall(cls) -> st0
-    B5_MOVETO_BASE_TICK = 0x9C18C0,         // thiscall(st, dt), ret 4
-    B5_SQUAD_ANY_CAN_DROP = 0x7ED790,       // thiscall(u, 0), ret 4 -> al
-    B5_ACTIVE_TARGET_DESC = 0x71EB60,       // thiscall(cmd) -> eax
-    B5_TDESC_RESOLVE_POS = 0x6F7DD0,        // thiscall(desc, V3* out), ret 4
-    B5_OPERATOR_NEW = 0xBF55BE,             // cdecl(size) -> eax
-    B5_FREE = 0xBF6989,                     // cdecl(p)
-    B5_POSE_REFRESH = 0x414DB0,             // thiscall(ent)
-    B5_TREF_UPDATE = 0x9FADA0,              // thiscall(o+30h, dt), ret 4
-    B5_WC_HAS_GENERAL_BOMB = 0x7B9320,      // thiscall(pl, 0), ret 4 -> al
-    B5_WC_HAS_PARA = 0x7B9500,              // thiscall(pl, 0), ret 4 -> al
-    B5_DROP_FALL_TIME = 0x7BCC80,           // thiscall(pl, h), ret 4 -> st0
-    B5_RELEASE_POINT = 0x7BCCF0,            // thiscall(pl, V3* out), ret 4 -> eax
-    B5_SPEEDREF_CTOR = 0x9F9CE0,            // thiscall(o, a1, f), ret 8
-    B5_ARCHIVE_READER_OPEN = 0xBD4FE0,      // thiscall(ar, out12*, 0, name), ret 0Ch
-    B5_ARCHIVE_WRITER_OPEN = 0xBD5010,      // thiscall(w, out12*, 0, name), ret 0Ch
-    B5_TREF_CTOR_STREAM = 0x9FB3E0,         // thiscall(o+30h, ref 12 byte theo gia tri), ret 0Ch
-    B5_TREF_SAVE = 0x9FACC0,                // thiscall(o+30h, ref 12 byte theo gia tri), ret 0Ch
-    B5_AFFINE_INVERSE = 0xB63D50,           // fastcall(ecx = out M, edx = in M)
-    B5_RANDOM_UNIFORM = 0xBD2F10,           // ecx = 1, (lo, hi), ret 8 -> st0
-    B5_UNIT_IS_SQUAD_LEADER = 0x7B8AD0,     // thiscall(u) -> al
-    B5_AVOID_BANDS_INSERT = 0x99B790,       // thiscall(bands, lo, hi), ret 8
-    B5_G_GAME = 0xE188A8,
-    B5_G_E17BF2 = 0xE17BF2,                 // byte
-    B5_G_F874FD = 0xF874FD,                 // byte
-    B5_G_SHOTS = 0xF87278,                  // mang con tro (begin), [F8727Ch] = so phan tu
-    B5_G_SHOTS_N = 0xF8727C,
+    B5_GAME_TUNING_GET = ::game::exe::fn::settings::tuning,          // () -> eax
+    B5_AI_ACTIVE_TUNING = ::game::exe::fn::ai::activeModeTuning,         // () -> eax (ecx khong dung)
+    B5_BOT_FLY_TO_POINT = ::game::exe::fn::ai::BSP_Bot_FlyToPointHeading,         // thiscall(st, V3*, pl, f, p, f, f), ret 18h -> st0
+    B5_NEARFIELD_PROBE = ::game::exe::fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe,          // thiscall(x, pl, V3* r, o1, o2, V3* v, 1), ret 18h
+    B5_PILOT_CMD_PITCH_FROM_ALT = ::game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude, // thiscall(st+4, alt, k), ret 8
+    B5_PILOT_CMD_CRUISE_ALT = ::game::exe::fn::planes::BSP_PilotBot_CommandCruiseAltitude,     // thiscall(st+4, alt, a, b, c), ret 10h
+    B5_PILOT_CMD_GET_PITCH = ::game::exe::fn::planes::BSP_PilotCommand_GetPitchTargetOrLive,      // thiscall(cmd) -> st0
+    B5_BOT_SET_DIR = ::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch,              // thiscall(x, heading, pitch), ret 8
+    B5_LEVEL_FLIGHT_SPEED = ::game::exe::fn::planes::levelSpeed,       // thiscall(cls) -> st0
+    B5_MOVETO_BASE_TICK = ::game::exe::fn::other::BSP_BotStateMoveTo_Tick,         // thiscall(st, dt), ret 4
+    B5_SQUAD_ANY_CAN_DROP = ::game::exe::fn::planeSquadron::anyCanDropOrdnance,       // thiscall(u, 0), ret 4 -> al
+    B5_ACTIVE_TARGET_DESC = ::game::exe::fn::planes::orderedTarget,       // thiscall(cmd) -> eax
+    B5_TDESC_RESOLVE_POS = ::game::exe::fn::orderTarget::position,        // thiscall(desc, V3* out), ret 4
+    B5_OPERATOR_NEW = ::game::exe::fn::memory::takeBytes,             // cdecl(size) -> eax
+    B5_FREE = ::game::exe::fn::crt::free,                     // cdecl(p)
+    B5_POSE_REFRESH = ::game::exe::fn::entity::refreshWorld,             // thiscall(ent)
+    B5_TREF_UPDATE = ::game::exe::fn::ai::BSP_BotApproachTargetRef_Update,              // thiscall(o+30h, dt), ret 4
+    B5_WC_HAS_GENERAL_BOMB = ::game::exe::fn::armedPlane::carriesBombs,      // thiscall(pl, 0), ret 4 -> al
+    B5_WC_HAS_PARA = ::game::exe::fn::armedPlane::carriesMen,              // thiscall(pl, 0), ret 4 -> al
+    B5_DROP_FALL_TIME = ::game::exe::fn::weapon::dropFallTime,           // thiscall(pl, h), ret 4 -> st0
+    B5_RELEASE_POINT = ::game::exe::fn::planes::BSP_Plane_OrdnanceReleasePointWorld,            // thiscall(pl, V3* out), ret 4 -> eax
+    B5_SPEEDREF_CTOR = ::game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference,            // thiscall(o, a1, f), ret 8
+    B5_ARCHIVE_READER_OPEN = ::game::exe::fn::files::BSP_ArchiveReaderRef_Open,      // thiscall(ar, out12*, 0, name), ret 0Ch
+    B5_ARCHIVE_WRITER_OPEN = ::game::exe::fn::files::BSP_ArchiveWriterRef_Open,      // thiscall(w, out12*, 0, name), ret 0Ch
+    B5_TREF_CTOR_STREAM = ::game::exe::fn::ai::BSP_BotApproachTargetRef_ConstructFromStream,         // thiscall(o+30h, ref 12 byte theo gia tri), ret 0Ch
+    B5_TREF_SAVE = ::game::exe::fn::ai::BSP_BotApproachTargetRef_Save,                // thiscall(o+30h, ref 12 byte theo gia tri), ret 0Ch
+    B5_AFFINE_INVERSE = ::game::exe::fn::math::invertAffine,           // fastcall(ecx = out M, edx = in M)
+    B5_RANDOM_UNIFORM = ::game::exe::fn::random::between,           // ecx = 1, (lo, hi), ret 8 -> st0
+    B5_UNIT_IS_SQUAD_LEADER = ::game::exe::fn::plane::isLeader,     // thiscall(u) -> al
+    B5_AVOID_BANDS_INSERT = ::game::exe::fn::planes::BSP_PilotAvoidBands_Insert,       // thiscall(bands, lo, hi), ret 8
+    B5_G_GAME = ::game::exe::var::theGame,
+    B5_G_E17BF2 = ::game::exe::var::ai::squadronsStayValue,                 // byte
+    B5_G_F874FD = ::game::exe::var::anyHoming,                 // byte
+    B5_G_SHOTS = ::game::exe::var::firingPlaneList,                  // mang con tro (begin), [F8727Ch] = so phan tu
+    B5_G_SHOTS_N = ::game::exe::var::data::data_F8727C,
 };
 
 // "abs" kieu comiss: x > 0 ? x : -0 - x (NaN -> -0 - NaN)
@@ -604,18 +604,18 @@ template <class E> inline void lb_goaway_tick_9b5760(E& e, u32 st, float) {
 struct LbField {
     u32 type, off, name;
 };
-static const LbField kLbFields[10] = {
-    {2, 0xA8, 0xD200D8}, {2, 0xB4, 0xD1FB50}, {2, 0xC4, 0xD200C8}, {2, 0xB8, 0xD1FB44}, {2, 0xBC, 0xD1FB38},
-    {3, 0xCC, 0xD200B8}, {3, 0xCD, 0xD1FB24}, {2, 0xC0, 0xD1FB18}, {1, 0xC8, 0xD1FB04}, {5, 0xD0, 0xD200AC},
+static constexpr LbField kLbFields[10] = {
+    {2, 0xA8, ::game::exe::var::text::releaseTime}, {2, 0xB4, ::game::exe::var::text::startDist}, {2, 0xC4, ::game::exe::var::text::releaseError}, {2, 0xB8, ::game::exe::var::text::attackDist}, {2, 0xBC, ::game::exe::var::text::targetDist},
+    {3, 0xCC, ::game::exe::var::text::bayDoorState}, {3, 0xCD, ::game::exe::var::text::insideAttackRange}, {2, 0xC0, ::game::exe::var::text::targetHdg}, {1, 0xC8, ::game::exe::var::text::currentAvoidFlag}, {5, 0xD0, ::game::exe::var::text::calcHitPos},
 };
 template <class E> inline u32 lb_approach_ctor_stream_9b4690(E& e, u32 o, u32 a1, u32 ar) {
     const u32 tun = call_i(e, B5_GAME_TUNING_GET, 0, {});
     call_v(e, B5_SPEEDREF_CTOR, o, {a1, x87_fcopy(e.r32(tun + 0x458))});
-    e.w32(o, 0xD200A8);
+    e.w32(o, ::game::exe::var::rdata::rdata_D200A8);
     e.w32(o + 0x2C, 0);
     const u32 mk = e.local_mark();
     const u32 ref = e.local(16);
-    call_v(e, B5_ARCHIVE_READER_OPEN, ar, {ref, 0u, 0xD1FB5Cu});
+    call_v(e, B5_ARCHIVE_READER_OPEN, ar, {ref, 0u, ::game::exe::var::text::targetLock_D1FB5C});
     call_v(e, B5_TREF_CTOR_STREAM, o + 0x30, {e.r32(ref), e.r32(ref + 4), e.r32(ref + 8)});
     e.local_release(mk);
     const u32 c8 = e.r32(o + 8);
@@ -632,7 +632,7 @@ template <class E> inline u32 lb_approach_ctor_stream_9b4690(E& e, u32 o, u32 a1
 template <class E> inline void lb_approach_save_9b84e0(E& e, u32 o, u32 w) {
     const u32 mk = e.local_mark();
     const u32 ref = e.local(16);
-    call_v(e, B5_ARCHIVE_WRITER_OPEN, w, {ref, 0u, 0xD1FB5Cu});
+    call_v(e, B5_ARCHIVE_WRITER_OPEN, w, {ref, 0u, ::game::exe::var::text::targetLock_D1FB5C});
     call_v(e, B5_TREF_SAVE, o + 0x30, {e.r32(ref), e.r32(ref + 4), e.r32(ref + 8)});
     e.local_release(mk);
     for (const LbField& f : kLbFields) {

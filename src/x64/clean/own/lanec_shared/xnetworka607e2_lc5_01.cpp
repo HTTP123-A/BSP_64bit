@@ -27,19 +27,19 @@ void enter_A62D10(Cpu& c) {
     word138 = eax;
     edx = 1;
     ecx = esi;
-    enter(c, entry - 0x138, 0xA6A4E0u, 0xA62D2Eu);
+    enter(c, entry - 0x138, game::exe::fn::other::fn_A6A4E0, game::exe::fn::shared::str_find_aux + 0x1E);
     ecx = entry - 0x10;
     word138 = ecx;
     edx = 2;
     ecx = esi;
     ebx = eax;
-    enter(c, entry - 0x138, 0xA6A4E0u, 0xA62D40u);
+    enter(c, entry - 0x138, game::exe::fn::other::fn_A6A4E0, game::exe::fn::shared::str_find_aux + 0x30);
     edi = wordC;
     word138 = 1;
     edx = 3;
     ecx = esi;
     word8 = eax;
-    enter(c, entry - 0x138, 0xA6A6C0u, 0xA62D54u);  // luaL_optinteger
+    enter(c, entry - 0x138, game::exe::fn::other::luaL_optinteger, game::exe::fn::shared::str_find_aux + 0x44);  // luaL_optinteger
     if (s32(eax) >= 0) goto atA62D5C;
     eax = eax + edi + 1;
 atA62D5C:
@@ -56,12 +56,12 @@ atA62D70:
     if (arg1 == 0) goto atA62DE5;
     edx = 4;
     ecx = esi;
-    enter(c, entry - 0x134, 0xA677E0u, 0xA62D82u);
+    enter(c, entry - 0x134, game::exe::fn::other::fn_A677E0, game::exe::fn::shared::str_find_aux + 0x72);
     if (eax != 0) goto atA62D9B;
     edx = word8;
-    word138 = 0xD57534u;  // "^$*+?.([%-"
+    word138 = game::exe::var::rdata::rdata_D57534;  // "^$*+?.([%-"
     word13C = edx;
-    enter(c, entry - 0x13C, 0xBFF1D0u, 0xA62D94u);  // _strpbrk
+    enter(c, entry - 0x13C, game::exe::fn::other::strpbrk, game::exe::fn::shared::str_find_aux + 0x84);  // _strpbrk
     if (eax != 0) goto atA62DE2;
 atA62D9B:
     eax = word10;
@@ -73,17 +73,17 @@ atA62D9B:
     word140 = edx;
     edi += ebx;
     word144 = edi;
-    enter(c, entry - 0x144, 0xA62AE0u, 0xA62DB1u);  // lmemfind
+    enter(c, entry - 0x144, game::exe::fn::other::lmemfind, game::exe::fn::shared::str_find_aux + 0xA1);  // lmemfind
     if (eax == 0) goto atA62E4C;
     edi = eax;
     edi -= ebx;
     edx = edi + 1;
     ecx = esi;
-    enter(c, entry - 0x134, 0xA679F0u, 0xA62DC7u);
+    enter(c, entry - 0x134, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::str_find_aux + 0xB7);
     eax = word10;
     edx = edi + eax;
     ecx = esi;
-    enter(c, entry - 0x134, 0xA679F0u, 0xA62DD4u);
+    enter(c, entry - 0x134, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::str_find_aux + 0xC4);
     edi = word134;
     esi = word130;
     eax = 2;
@@ -113,7 +113,7 @@ atA62E17:
     edx = edi;
     ecx = entry - 0x128;
     word11C = 0;
-    enter(c, entry - 0x138, 0xA627F0u, 0xA62E32u);  // match
+    enter(c, entry - 0x138, game::exe::fn::other::match, game::exe::fn::shared::str_find_aux + 0x122);  // match
     { const u32 result = u32(eax); zero = result == 0; }
     word18 = eax;
     if (!zero) goto atA62E61;
@@ -123,7 +123,7 @@ atA62E17:
     if (word14 == 0) goto atA62E17;
 atA62E4C:
     ecx = esi;
-    enter(c, entry - 0x134, 0xA679C0u, 0xA62E53u);
+    enter(c, entry - 0x134, game::exe::fn::other::fn_A679C0, game::exe::fn::shared::str_find_aux + 0x143);
     edi = word134;
     esi = word130;
     eax = 1;
@@ -136,15 +136,15 @@ atA62E61:
     edx -= ebx;
     edx += 1;
     ecx = esi;
-    enter(c, entry - 0x134, 0xA679F0u, 0xA62E75u);
+    enter(c, entry - 0x134, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::str_find_aux + 0x165);
     edx = word18;
     edx -= ebx;
     ecx = esi;
-    enter(c, entry - 0x134, 0xA679F0u, 0xA62E81u);
+    enter(c, entry - 0x134, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::str_find_aux + 0x171);
     word138 = 0;
     word13C = 0;
     esi = entry - 0x128;
-    enter(c, entry - 0x13C, 0xA62C50u, 0xA62E90u);  // push_captures
+    enter(c, entry - 0x13C, game::exe::fn::other::push_captures, game::exe::fn::shared::str_find_aux + 0x180);  // push_captures
     edi = word134;
     esi = word130;
     eax += 2;
@@ -155,7 +155,7 @@ atA62E9C:
     word138 = eax;
     word13C = edi;
     esi = entry - 0x128;
-    enter(c, entry - 0x13C, 0xA62C50u, 0xA62EA9u);  // push_captures
+    enter(c, entry - 0x13C, game::exe::fn::other::push_captures, game::exe::fn::shared::str_find_aux + 0x199);  // push_captures
     edi = word134;
     esi = word130;
     ebx = word12C;
@@ -164,7 +164,7 @@ atA62E9C:
 }
 
 x32::Rep rows[] = {
-    {0xA62D10, "lanec_shared", "str_find_aux", enter_A62D10},
+    {s32(game::exe::fn::shared::str_find_aux), "lanec_shared", "str_find_aux", enter_A62D10},
 };
 const bool installed = install(rows);
 }  // namespace

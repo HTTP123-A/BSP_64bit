@@ -163,18 +163,18 @@ void PilotBot_RetireAllActiveTasks(PilotBot* self) {
 }
 
 x32::Rep rows[] = {
-    {0x996E10, "auto_ai", "BotConditionTurnTo_Save", GAME_MEMBER(BotConditionTurnTo_Save)},
-    {0x996EB0, "auto_ai", "BotConditionFarAway_Save", GAME_MEMBER(BotConditionFarAway_Save)},
-    {0x997090, "auto_ai", "BotConditionTurnAway_Load", GAME_MEMBER(BotConditionTurnAway_Load)},
-    {0x997110, "auto_ai", "BotConditionTurnToHeading_Load", GAME_MEMBER(BotConditionTurnToHeading_Load)},
-    {0x9971B0, "auto_ai", "BotConditionTurnTo_Load", GAME_MEMBER(BotConditionTurnTo_Load)},
-    {0x997250, "auto_ai", "BotConditionFarAway_Load", GAME_MEMBER(BotConditionFarAway_Load)},
-    {0x9995A0, "auto_ai", "PilotBot_Attach", GAME_MEMBER(PilotBot_Attach)},
-    {0x9998A0, "auto_ai", "PilotBot_Update", GAME_MEMBER(PilotBot_Update)},
-    {0x999AA0, "auto_ai", "PilotBot_OnHit", GAME_MEMBER(PilotBot_OnHit)},
-    {0x999AE0, "auto_ai", "PilotBot_FirstTaskWaitValue", GAME_MEMBER(PilotBot_FirstTaskWaitValue)},
-    {0x999B70, "auto_ai", "PilotBot_ThrowMul", GAME_MEMBER(PilotBot_ThrowMul)},
-    {0x999E40, "auto_ai", "PilotBot_RetireAllActiveTasks", GAME_MEMBER(PilotBot_RetireAllActiveTasks)},
+    {EXE_ROW(fn::ai::BotConditionTurnTo_Save), "auto_ai", "BotConditionTurnTo_Save", GAME_MEMBER(BotConditionTurnTo_Save)},
+    {EXE_ROW(fn::ai::BotConditionFarAway_Save), "auto_ai", "BotConditionFarAway_Save", GAME_MEMBER(BotConditionFarAway_Save)},
+    {EXE_ROW(fn::ai::BotConditionTurnAway_Load), "auto_ai", "BotConditionTurnAway_Load", GAME_MEMBER(BotConditionTurnAway_Load)},
+    {EXE_ROW(fn::ai::BotConditionTurnToHeading_Load), "auto_ai", "BotConditionTurnToHeading_Load", GAME_MEMBER(BotConditionTurnToHeading_Load)},
+    {EXE_ROW(fn::ai::BotConditionTurnTo_Load), "auto_ai", "BotConditionTurnTo_Load", GAME_MEMBER(BotConditionTurnTo_Load)},
+    {EXE_ROW(fn::ai::BotConditionFarAway_Load), "auto_ai", "BotConditionFarAway_Load", GAME_MEMBER(BotConditionFarAway_Load)},
+    {EXE_ROW(fn::ai::PilotBot_Attach), "auto_ai", "PilotBot_Attach", GAME_MEMBER(PilotBot_Attach)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_Update), "auto_ai", "PilotBot_Update", GAME_MEMBER(PilotBot_Update)},
+    {EXE_ROW(fn::planes::hitPilot), "auto_ai", "PilotBot_OnHit", GAME_MEMBER(PilotBot_OnHit)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_FirstTaskWaitValue), "auto_ai", "PilotBot_FirstTaskWaitValue", GAME_MEMBER(PilotBot_FirstTaskWaitValue)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_ThrowMul), "auto_ai", "PilotBot_ThrowMul", GAME_MEMBER(PilotBot_ThrowMul)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_RetireAllActiveTasks), "auto_ai", "PilotBot_RetireAllActiveTasks", GAME_MEMBER(PilotBot_RetireAllActiveTasks)},
 };
 extern "C" const x32::Fn k3a_009998A0 = GAME_MEMBER(PilotBot_Update); extern "C" void k3_009998A0(x32::Cpu& c) { k3a_009998A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00999AE0 = GAME_MEMBER(PilotBot_FirstTaskWaitValue); extern "C" void k3_00999AE0(x32::Cpu& c) { k3a_00999AE0(c); }   // K3 direct target

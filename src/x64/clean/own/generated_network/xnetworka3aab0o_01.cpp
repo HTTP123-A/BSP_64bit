@@ -59,7 +59,7 @@ atA3AAF0:
 }
 
 x32::Rep rows[] = {
-    {0xA3AAB0, "auto_network", "NetworkConsoleChannel_WriteAckHeader", enter_A3AAB0},
+    {s32(game::exe::fn::network::BSP_NetworkConsoleChannel_WriteAckHeader), "auto_network", "NetworkConsoleChannel_WriteAckHeader", enter_A3AAB0},
 };
 const bool installed = install(rows);
 }  // namespace

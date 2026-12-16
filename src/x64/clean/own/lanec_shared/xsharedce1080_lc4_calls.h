@@ -4,8 +4,8 @@
 #include "xsharedce1080_lc4_types.h"
 
 namespace game::xsharedce1080_lc4 {
-constexpr u32 kFunction_LegacySboString_Destroy = 0x4072D0;
+constexpr u32 kFunction_LegacySboString_Destroy = game::exe::fn::other::BSP_LegacySboString_Destroy;
 namespace exe {
-inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF7C6E, 0, {a1, a2, a3, a4}); }
+inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 }
 }

@@ -12,7 +12,7 @@ s32 function_4ADA50(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 x32::Rep rows[] = {
-    {0x4ADA50, "auto_ships", "function_4ADA50", GAME_STDCALL(function_4ADA50)},
+    {EXE_ROW(fn::ships::function_4ADA50), "auto_ships", "function_4ADA50", GAME_STDCALL(function_4ADA50)},
 };
 const bool installed = install(rows);
 }  // namespace

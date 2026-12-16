@@ -71,7 +71,7 @@ void LandFort_StartDeathFire(LandFort* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7465E0, "auto_ships", "LandFort_StartDeathFire", GAME_MEMBER(LandFort_StartDeathFire)},
+    {EXE_ROW(fn::other::BSP_LandFort_StartDeathFire), "auto_ships", "LandFort_StartDeathFire", GAME_MEMBER(LandFort_StartDeathFire)},
 };
 extern "C" const x32::Fn k3a_007465E0 = GAME_MEMBER(LandFort_StartDeathFire); extern "C" void k3_007465E0(x32::Cpu& c) { k3a_007465E0(c); }   // K3 direct target
 const bool installed = install(rows);

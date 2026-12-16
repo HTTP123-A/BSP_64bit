@@ -18,7 +18,7 @@ UnitVehicleBase* function_74BC20(LandingShip* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x74BC20, "auto_ships", "function_74BC20", GAME_MEMBER(function_74BC20)},
+    {EXE_ROW(fn::ships::function_74BC20), "auto_ships", "function_74BC20", GAME_MEMBER(function_74BC20)},
 };
 const bool installed = install(rows);
 }  // namespace

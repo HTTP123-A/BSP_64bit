@@ -1,6 +1,10 @@
 // gun_fire.h - one shot: the barrel, the scatter, the effects, and the thing that flies.
 #pragma once
 #include "gun.h"
+#include "muzzle_flame.h"
+#include "missiles/missile_flight.h"
+#include "missiles/cell_launch.h"
+#include "missiles/launch_style.h"
 
 namespace weapon_cpp::gun_fire {
 using gun::isArtillery;
@@ -78,6 +82,21 @@ inline void throwBack(Gun* gun) {                                            // 
 }
 inline bool isInMenu() { const InputState* const s = input()->state; return s->menuOpen != 0 && s->menuTime > 0.0f; }       // ?
 
+// ours (missiles/cell_launch.h): a Missile shot fired steeply upward starts at its cell on the deck, and the device's launch effect stands there
+inline bool isCellLaunch(const Gun* gun, const Vec3& direction) {
+    const ShotClass* const shot = gun->ammunition->shot;
+    return shot != nullptr && shot->kind == weapons::missile::kMissileShot && weapons::missile::cell::isCellLaunch(direction.y);
+}
+// ours (missiles/launch_style.h): the missile of a ship launcher leaves by its launcher kind (cell, canister, arm), not flat along the aim
+inline void shipMissileDirection(const Gun* gun, Vec3& direction) {
+    const ShotClass* const shot = gun->ammunition->shot;
+    if (shot == nullptr || shot->kind != weapons::missile::kMissileShot || asShip(gun->unit) == nullptr) return;
+    namespace launch = weapons::missile::launch;
+    positionOf(gun->unit);                                                   // its world matrix up to date
+    const Vec3 bow = gun->unit->world.forward;
+    const launch::Dir d = launch::shipLaunchDirection(gun::missileVehicleOf(shot), launch::Dir{direction.x, direction.y, direction.z}, launch::Dir{bow.x, bow.y, bow.z});
+    direction = Vec3{d.x, d.y, d.z};
+}
 inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) {
     if (isInMenu() || gun->dead != 0 || (gun->failure > 0 && !isGuest())) return;
     const Matrix muzzle = muzzleMatrix(gun);
@@ -90,9 +109,11 @@ inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) 
     if (gun->ammunition->shot->kind == kTorpedoShot) {
         direction = turnedAround(direction, muzzle.up, tubeAngle(scatter, static_cast<int32_t>(gun->cls->muzzles.size()), barrel));
     } else if (scatter > 0.0f) direction = scattered(gun, muzzle.axes(), scatter, isGiven, turn, out);
+    shipMissileDirection(gun, direction);
 
     const Vec3 inGun = hasMuzzles ? gun->cls->muzzles.first[barrel] : Vec3{0, 0, 0};
-    const Vec3 place = hasMuzzles ? placed(inGun, muzzle) : worldOf(gun->yawNode).place;
+    Vec3 place = hasMuzzles ? placed(inGun, muzzle) : worldOf(gun->yawNode).place;
+    if (isCellLaunch(gun, direction)) place.y = weapons::missile::cell::cellHeight(worldOf(gun->yawNode).place.y);   // ours: out of its deck cell
     const int32_t magazine = hasMuzzles ? barrel : 0;
     const bool isLast = takeRound(gun, magazine);
     weapon_cpp::spawnShot(gun, &place, &inGun, &direction, isLast);
@@ -121,6 +142,19 @@ inline void feelSteadyFire(Gun* gun, bool isOwn) {
     if (gun->ammunition->steadyFeel == 0 || (gun->steadyFeelOn != 0) == isOwn) return;
     if (isOwn) startFeel(gun->ammunition, gun); else stopFeel(gun->ammunition, gun);
     gun->steadyFeelOn = isOwn;
+}
+// the device's fire effect (FireEfx, loaded with the device class) at the cell of a cell launch
+inline void startCellFire(Gun* gun, const Vec3& cell) {                    // the fire effect at the cell, in the world (the burst and its smoke stay there)
+    EffectDescription* const description = gun->ammunition->fireEffect;
+    if (description == nullptr) return;
+    const Matrix place = matrixOf(kUpright, cell);
+    Effect* const effect = startEffect(description, &place);
+    if (effect != nullptr) {
+        effect->startedHere = 1;
+        setLoudness(effect, gun->unit->silentGuns != 0 ? 0.0f : 1.0f);
+    }
+    tellFireEffect(gun->unit, gun, effect);
+    letGo(effect);
 }
 inline void startMuzzleFire(Gun* gun, const Matrix& muzzle) {
     EffectDescription* const description = gun->ammunition->fireEffect;
@@ -187,12 +221,13 @@ inline void sendShot(const Gun* gun) {
 inline void __fastcall spawnShot(Gun* gun, Edx, const Vec3* place, const Vec3* inGun, const Vec3* wanted, bool isLast) {
     const int32_t player = gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun) ? gun->unit->gunPlayer : gun->controllingPlayer;
     const bool isOwn = player == game()->localPlayer;
-    const Matrix muzzle = matrixOf(kUpright, *inGun);
+    const Matrix muzzle = flameInMuzzle(*inGun);                             // turned: the flame lies along the barrel
     if (gun->triggerHeld != 0) {
         startSteadyFire(gun, muzzle);
         feelSteadyFire(gun, isOwn);
     }
-    startMuzzleFire(gun, muzzle);
+    if (isCellLaunch(gun, *wanted)) startCellFire(gun, *place);
+    else startMuzzleFire(gun, muzzle);
     holdOthersBack(gun);
     if (isOwn) startAtCamera(gun);
     shake(gun);
@@ -219,6 +254,16 @@ inline bool isNearPlayersShip(const Gun* gun) {
     if (gun->ammunitionIndex != 0 || player == nullptr || !isKind(player, kShip)) return false;
     return length2(gun->shotPlace - positionOf(player)) < 150.0f * 150.0f && gun->unit != player;
 }
+inline const Actor* missileTargetOf(const Gun* gun) {
+    if (gun->target.object != nullptr) return gun->target.object;
+    if (const Crew* const crew = gun::missileCrewFor(gun); crew != nullptr)
+        if (const Actor* const crewTarget = targetOf(crew); crewTarget != nullptr) return crewTarget;
+    if (const Ship* const ship = asShip(gun->unit); ship != nullptr && ship->director != nullptr) {
+        if (const Entity* const ordered = directorTarget(ship->director); ordered != nullptr && isKind(ordered, kUnit))
+            return static_cast<const Actor*>(ordered);
+    }
+    return nullptr;
+}
 inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* direction, bool tracer) {
     Unit* const unit = gun->unit;
     Shot* const shot = makeShot(gun->ammunition->shot, unit->side, place, direction, tracer, isNearPlayersShip(gun), gun->shotOrder);
@@ -236,6 +281,12 @@ inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* 
     shot->shooterPlayer = static_cast<uint32_t>(gun->controllingPlayer);
     if (gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun)) shot->shooterPlayer = static_cast<uint32_t>(shooterOf(unit, asPlane(unit))->gunPlayer);
     addShot(unit, shot);
+    if (shot->cls->kind == weapons::missile::kMissileShot) {                   // ours: its guidance knows who fired it at what (missiles/missile_flight.cpp)
+        const Actor* const target = missileTargetOf(gun);
+        const bool isOwn = gun->controllingPlayer != kNobody && gun->controllingPlayer == game()->localPlayer;   // the player's own trigger
+        const bool outOfRange = isOwn && target != nullptr && !gun::missileCanHit(gun, shot->cls, target);        // warned, still fired
+        weapons::missile::launched(addressOf(shot), unit->networkId, target ? target->networkId : 0, outOfRange);
+    }
 }
 
 // ---- a shot without a gun: from one point of a moving object to another one, so that it falls exactly there

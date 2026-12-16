@@ -92,7 +92,7 @@ void Load() {
     char line[256]; const int before = ::liftlab::g_n;
     while (fgets(line, sizeof line, f) && ::liftlab::g_n < 4096) {
         char* e = nullptr; const unsigned long v = strtoul(line, &e, 16);
-        if (e != line && v >= 0x401000 && v < 0xD00000) ::liftlab::g_va[::liftlab::g_n++] = static_cast<uint32_t>(v);
+        if (e != line && v >= 0x401000 && v < ::game::exe::var::rdata::rdata_D00000) ::liftlab::g_va[::liftlab::g_n++] = static_cast<uint32_t>(v);
     }
     fclose(f);
     Log("LIFT LAB: %d functions without an offline proof may be hooked (lift_lab.txt) - TEST COPY, not for play", ::liftlab::g_n - before);

@@ -44,7 +44,7 @@ private:
 };
 FIELD_AT(WaterDrops, drops, 0x184); FIELD_AT(WaterDrops, wanted, 0x190); FIELD_AT(WaterDrops, alive, 0x1A8); FIELD_AT(WaterDrops, moved, 0x1B8);
 FIELD_AT(WaterDrops, texture, 0x1C8); FIELD_AT(WaterDrops, coversEdges, 0x1D4);
-s32& dropsInAll() { return global<s32>(0x10909B8); }
+s32& dropsInAll() { return global<s32>(::game::exe::var::effects::all); }
 
 // ---- a new shower
 Point WaterDrops::startPlace(float roll) const {
@@ -82,8 +82,8 @@ void WaterDrops::start(const DropView& camera) {
     const Matrix& view = camera.world();
     lastCamera = view.place.v;
     callVirtual(this, kBuildGeometry);
-    call(calls::kShowDistortion, global<Ref<void>>(calls::kRenderService).get(), {this, 0});
-    call(calls::kShowNode, this, {0.0f, 0});
+    call(exe::fn::effects::showDistortion, global<Ref<void>>(exe::var::ship::updateSubmarine).get(), {this, 0});
+    call(exe::fn::node::setVisibility, this, {0.0f, 0});
     wanted = std::clamp(wanted, 0, std::max(kMostInAll - dropsInAll(), 0));
     dropsInAll() += wanted;
     if (wanted > drops.capacity) drops.reserve(wanted);
@@ -101,10 +101,10 @@ void WaterDrops::step(SceneNode* camera, Vec3 place, float seconds) {
     constexpr float kWobble = 0.628318548f, kLosesHold = 0.2f;
     moved = (place - lastCamera) * -1.0f;
     lastCamera = place;
-    const Matrix& view = *call<const Matrix*>(calls::kViewOfCamera, camera);
+    const Matrix& view = *call<const Matrix*>(exe::fn::cameraInput::viewOfCamera, camera);
     const Point push = onScreen(moved, view), down = onScreen({0.0f, -1.0f, 0.0f}, view);
     const float distance = length(moved);
-    call(calls::kShowNode, this, {alive == 0 ? 0.0f : 1.0f, 0});
+    call(exe::fn::node::setVisibility, this, {alive == 0 ? 0.0f : 1.0f, 0});
     alive = 0;
     for (Drop& drop : drops) {
         drop.left = std::max(drop.left - seconds, 0.0f);
@@ -141,10 +141,10 @@ DropCorner* writeDrop(DropCorner* corner, const Drop& drop, float pictureWidth) 
 }
 void WaterDrops::draw() {
     constexpr int kOpen = 4, kClose = 5;
-    void* geometry = call<void*>(calls::kGeometry, this, {0});
-    void* buffer = call<void*>(calls::kVertexStream, geometry, {0});
+    void* geometry = call<void*>(exe::fn::effects::geometry, this, {0});
+    void* buffer = call<void*>(exe::fn::effects::vertexStream, geometry, {0});
     auto* corner = callVirtual<DropCorner*>(buffer, kOpen, {alive * 4, 0, 0});
-    auto& part = *call<MeshPart*>(calls::kPart, geometry, {0});
+    auto& part = *call<MeshPart*>(exe::fn::effects::part, geometry, {0});
     part.corners = alive * 4;
     part.triangles = alive * 2;
     if (corner)
@@ -153,11 +153,10 @@ void WaterDrops::draw() {
 }
 
 // ---- the game's functions
-constexpr u32 kDropsTable = 0xD64760;
 WaterDrops* construct(WaterDrops* drops) {
     const OwnedString name("waterdrops");
-    call(calls::kGeneratedModel, drops, {&name});
-    drops->table = kDropsTable;
+    call(exe::fn::effects::generatedModel, drops, {&name});
+    drops->table = exe::vtable::WaterDropsDrops;
     drops->drops = {};
     drops->smallest = 0.01f; drops->largest = 0.025f;
     drops->shortestLife = 0.5f; drops->longestLife = 4.0f;
@@ -168,12 +167,12 @@ WaterDrops* construct(WaterDrops* drops) {
     return drops;
 }
 void destroy(WaterDrops* drops) {
-    drops->table = kDropsTable;
+    drops->table = exe::vtable::WaterDropsDrops;
     dropsInAll() = std::max(dropsInAll() - drops->wanted, 0);
     drops->texture.set(nullptr);
     drops->drops.count = 0;
     release(drops->drops.items.get());
-    call(calls::kEndModel, drops);
+    call(exe::fn::effects::endModel, drops);
 }
 void setTexture(WaterDrops* drops, CountedObject* texture) {
     constexpr int kWidth = 15, kHeight = 16;

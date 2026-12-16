@@ -144,7 +144,7 @@ void HudFormationScreen_IssueMoveToMarker(HudFormationScreen* self) {
     local.field_2 = 0;
     local.field_10 = g_F8757C;
     local.field_14 = 0.0f;
-    exe::Entity_IssueCommand(child_138->entity_14, 0xE08FB8u, &local, 1);
+    exe::Entity_IssueCommand(child_138->entity_14, game::exe::var::data::data_E08FB8, &local, 1);
     exe::InGameInterface_CollapseOverlays(g_E198C4, 1, 1);
 }
 
@@ -273,18 +273,18 @@ void HudFormationScreen_BuildQuadModel(HudFormationScreen* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x533830, "auto_ai", "HudFormationScreen_ShowFormationWidgets", GAME_MEMBER(HudFormationScreen_ShowFormationWidgets)},
-    {0x533920, "auto_ai", "HudFormationScreen_RefreshOrderWidgets", GAME_MEMBER(HudFormationScreen_RefreshOrderWidgets)},
-    {0x533A30, "auto_ai", "HudFormationScreen_HideAllWidgets", GAME_MEMBER(HudFormationScreen_HideAllWidgets)},
-    {0x533B20, "auto_ai", "HudFormationListener_CallOwnerSlot04", enter_533B20},
-    {0x533D30, "auto_ai", "Vec2f_Equal", GAME_MEMBER(Vec2f_Equal)},
-    {0x534BC0, "auto_ai", "HudFormationScreen_RefreshIfEnabled", GAME_MEMBER(HudFormationScreen_RefreshIfEnabled)},
-    {0x534C00, "auto_ai", "HudFormationScreen_RestoreUnitInputContexts", GAME_STDCALL(HudFormationScreen_RestoreUnitInputContexts)},
-    {0x5353A0, "auto_ai", "HudFormationScreen_ReadNavigationActions", GAME_REGISTERS(HudFormationScreen_ReadNavigationActions)},
-    {0x535B20, "auto_ai", "HudFormationScreen_IssueMoveToMarker", GAME_MEMBER(HudFormationScreen_IssueMoveToMarker)},
-    {0x535F30, "auto_ai", "HudFormationScreen_OnMoveToMarkerConfirm", GAME_MEMBER(HudFormationScreen_OnMoveToMarkerConfirm)},
-    {0x536100, "auto_ai", "HudFormationScreen_OnListboxSelectionChanged", GAME_MEMBER(HudFormationScreen_OnListboxSelectionChanged)},
-    {0x536310, "auto_ai", "HudFormationScreen_BuildQuadModel", GAME_MEMBER(HudFormationScreen_BuildQuadModel)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_ShowFormationWidgets), "auto_ai", "HudFormationScreen_ShowFormationWidgets", GAME_MEMBER(HudFormationScreen_ShowFormationWidgets)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_RefreshOrderWidgets), "auto_ai", "HudFormationScreen_RefreshOrderWidgets", GAME_MEMBER(HudFormationScreen_RefreshOrderWidgets)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_HideAllWidgets), "auto_ai", "HudFormationScreen_HideAllWidgets", GAME_MEMBER(HudFormationScreen_HideAllWidgets)},
+    {s32(game::exe::fn::ai::BSP_HudFormationListener_CallOwnerSlot04), "auto_ai", "HudFormationListener_CallOwnerSlot04", enter_533B20},
+    {EXE_ROW(fn::other::BSP_Vec2f_Equal), "auto_ai", "Vec2f_Equal", GAME_MEMBER(Vec2f_Equal)},
+    {EXE_ROW(fn::ai::HudFormationScreen_RefreshIfEnabled), "auto_ai", "HudFormationScreen_RefreshIfEnabled", GAME_MEMBER(HudFormationScreen_RefreshIfEnabled)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_RestoreUnitInputContexts), "auto_ai", "HudFormationScreen_RestoreUnitInputContexts", GAME_STDCALL(HudFormationScreen_RestoreUnitInputContexts)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_ReadNavigationActions), "auto_ai", "HudFormationScreen_ReadNavigationActions", GAME_REGISTERS(HudFormationScreen_ReadNavigationActions)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_IssueMoveToMarker), "auto_ai", "HudFormationScreen_IssueMoveToMarker", GAME_MEMBER(HudFormationScreen_IssueMoveToMarker)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_OnMoveToMarkerConfirm), "auto_ai", "HudFormationScreen_OnMoveToMarkerConfirm", GAME_MEMBER(HudFormationScreen_OnMoveToMarkerConfirm)},
+    {EXE_ROW(fn::ai::HudFormationScreen_OnListboxSelectionChanged), "auto_ai", "HudFormationScreen_OnListboxSelectionChanged", GAME_MEMBER(HudFormationScreen_OnListboxSelectionChanged)},
+    {EXE_ROW(fn::models::BSP_HudFormationScreen_BuildQuadModel), "auto_ai", "HudFormationScreen_BuildQuadModel", GAME_MEMBER(HudFormationScreen_BuildQuadModel)},
 };
 extern "C" const x32::Fn k3a_00533830 = GAME_MEMBER(HudFormationScreen_ShowFormationWidgets); extern "C" void k3_00533830(x32::Cpu& c) { k3a_00533830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00533920 = GAME_MEMBER(HudFormationScreen_RefreshOrderWidgets); extern "C" void k3_00533920(x32::Cpu& c) { k3a_00533920(c); }   // K3 direct target

@@ -4,6 +4,6 @@
 namespace game::hbb6440 {
 
 namespace exe {
-inline s32 function_AAE230(Word a1, Word a2, Word a3) { return call<s32>(0xBB5EA0, 0, {a1, a2, a3}); }
+inline s32 function_AAE230(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::shared::fn_BB5EA0, 0, {a1, a2, a3}); }
 }
 }

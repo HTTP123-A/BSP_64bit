@@ -1,5 +1,6 @@
 // game_flow.cpp - the states of the game around a mission: start, pause, end, and what follows from them for sound, picture and input.
 #include "mission_game.h"
+#include <cstring>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
@@ -116,7 +117,7 @@ void Flow::setPaused(bool paused, bool isSilent, bool stopsDialogs) {
 void pauseForWindow(u32 isAway) {                                         // the window of the game lost or got the focus
     const bool paused = (isAway & 0xFF) != 0;
     Flow& game = flow();
-    game::global<u8>(exe::var::mission::windowIsAway) = paused;
+    game::global<u8>(exe::var::mission::windowIsAway) = static_cast<u8>(isAway);   // the exe keeps the whole byte it was given
     u8& didPause = game::global<u8>(exe::var::mission::pausedForWindow);
     if (game.state != kInMission || (!game.isAlone() && !game.mayPauseOnline)) return;
     if (paused) {
@@ -199,8 +200,9 @@ s32 Flow::campaign() const {                                              // by 
     struct Folder { const char *name, *lowerCase; s32 campaign; };
     static constexpr Folder kFolders[] = {{"/IJN/", "/ijn/", kJapan}, {"/Multi/", "/multi/", kMultiplayer}, {"/USN/", "/usn/", kUsa}, {"/TrainingGrounds/", "/traininggrounds/", kTraining}};
     if (!lobby) return kNone;
-    const std::string_view file = lobby->missionFile.view();
-    for (const Folder& folder : kFolders) if (file.find(folder.name) != file.npos || file.find(folder.lowerCase) != file.npos) return folder.campaign;
+    const char* const file = lobby->missionFile.characters.get();          // as 4BFFA0: strstr on the text up to its 0, nothing without a text
+    if (!file) return kNone;
+    for (const Folder& folder : kFolders) if (std::strstr(file, folder.name) || std::strstr(file, folder.lowerCase)) return folder.campaign;
     return kNone;
 }
 void requestState(Flow* game, s32 state) { game->next.add(state); }

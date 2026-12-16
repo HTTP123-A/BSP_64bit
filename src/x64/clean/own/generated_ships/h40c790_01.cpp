@@ -48,7 +48,7 @@ s32 DYN_ConvexHull_StableSupportVertex(Vec3* direction, s32 points, s32 count, R
 void enter_40C790(Cpu& c) { enterPrivate(c, 3, [&] { return DYN_ConvexHull_StableSupportVertex(incoming<Vec3*>(c.esi), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<Ref<s32>*>(c, 2)); }); }
 
 x32::Rep rows[] = {
-    {0x40C790, "auto_ships", "DYN_ConvexHull_StableSupportVertex", enter_40C790},
+    {s32(game::exe::fn::render::DYN_ConvexHull_StableSupportVertex_0040C790), "auto_ships", "DYN_ConvexHull_StableSupportVertex", enter_40C790},
 };
 const bool installed = install(rows);
 }  // namespace

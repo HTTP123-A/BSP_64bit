@@ -40,8 +40,8 @@ void function_97EE80(s32 value, Object_3* object) {
 }
 
 x32::Rep rows[] = {
-    {0x97E2F0, "auto_mission", "function_97E2F0", GAME_MEMBER(function_97E2F0)},
-    {0x97EE80, "auto_mission", "function_97EE80", GAME_MEMBER(function_97EE80)},
+    {EXE_ROW(fn::mission::fn_97E2F0), "auto_mission", "function_97E2F0", GAME_MEMBER(function_97E2F0)},
+    {EXE_ROW(fn::mission::fn_97EE80), "auto_mission", "function_97EE80", GAME_MEMBER(function_97EE80)},
 };
 extern "C" const x32::Fn k3a_0097E2F0 = GAME_MEMBER(function_97E2F0); extern "C" void k3_0097E2F0(x32::Cpu& c) { k3a_0097E2F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0097EE80 = GAME_MEMBER(function_97EE80); extern "C" void k3_0097EE80(x32::Cpu& c) { k3a_0097EE80(c); }   // K3 direct target

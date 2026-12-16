@@ -63,9 +63,9 @@ Object_6* named_row_uninit_copy(Object_5* self, Object_5* object, Object_6* obje
 }
 
 x32::Rep rows[] = {
-    {0x93ADF0, "auto_ships", "named_row_copy", GAME_CDECL(named_row_copy)},
-    {0x93AEC0, "auto_ships", "named_row_copy_backward", GAME_CDECL(named_row_copy_backward)},
-    {0x93B070, "auto_ships", "named_row_uninit_copy", GAME_REGISTERS(named_row_uninit_copy)},
+    {EXE_ROW(fn::other::named_row_copy_0093adf0), "auto_ships", "named_row_copy", GAME_CDECL(named_row_copy)},
+    {EXE_ROW(fn::other::named_row_copy_backward_0093aec0), "auto_ships", "named_row_copy_backward", GAME_CDECL(named_row_copy_backward)},
+    {EXE_ROW(fn::app::named_row_uninit_copy_0093b070), "auto_ships", "named_row_uninit_copy", GAME_REGISTERS(named_row_uninit_copy)},
 };
 extern "C" const x32::Fn k3a_0093ADF0 = GAME_CDECL(named_row_copy); extern "C" void k3_0093ADF0(x32::Cpu& c) { k3a_0093ADF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093AEC0 = GAME_CDECL(named_row_copy_backward); extern "C" void k3_0093AEC0(x32::Cpu& c) { k3a_0093AEC0(c); }   // K3 direct target

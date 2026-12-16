@@ -23,7 +23,7 @@ s32 StationaryClass_CreateEntity(StationaryClass* self) {
 // 851CB0
 // to polish: 6 places without a name
 Object_4* StationaryClass_GetOrCreate(StationaryClass* self) {
-    auto* result = exe::function_851B40(0xF87550u, self);
+    auto* result = exe::function_851B40(game::exe::var::data::data_F87550, self);
     auto* result2 = (*result).get();
     struct { LuaObject part; u8 rest[56]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
@@ -50,7 +50,7 @@ Object_4* StationaryClass_GetOrCreate(StationaryClass* self) {
         auto* string = &result2->field_8;
         string->assign(*as<String>(self));
         callVirtual(result2, 2, {&luaObject});
-        (*exe::function_851B40(0xF87550u, self)).address = addressOf(result2);
+        (*exe::function_851B40(game::exe::var::data::data_F87550, self)).address = addressOf(result2);
         exe::LuaObject_Destruct(advance(&luaObject, 40), exe::LuaObject_Destruct(advance(&luaObject, 20), exe::LuaObject_Destruct(&luaObject, callVirtual<s32>(result2, 4))));
     }
     callVirtual(result2, 3);
@@ -101,12 +101,12 @@ SubmarineUnit* function_853020(SubmarineUnit* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x851500, "auto_ships", "StationaryClass_CreateEntity", GAME_MEMBER(StationaryClass_CreateEntity)},
-    {0x851CB0, "auto_ships", "StationaryClass_GetOrCreate", GAME_MEMBER(StationaryClass_GetOrCreate)},
-    {0x852210, "auto_ships", "UnitInstance_CreateMotionControllerVariantB", GAME_MEMBER(UnitInstance_CreateMotionControllerVariantB)},
-    {0x852FC0, "auto_ships", "function_852FC0", GAME_MEMBER(function_852FC0)},
-    {0x853010, "auto_ships", "function_853010", GAME_MEMBER(function_853010)},
-    {0x853020, "auto_ships", "function_853020", GAME_MEMBER(function_853020)},
+    {EXE_ROW(fn::ships::StationaryClass_CreateEntity), "auto_ships", "StationaryClass_CreateEntity", GAME_MEMBER(StationaryClass_CreateEntity)},
+    {EXE_ROW(fn::other::BSP_StationaryClass_GetOrCreate), "auto_ships", "StationaryClass_GetOrCreate", GAME_MEMBER(StationaryClass_GetOrCreate)},
+    {EXE_ROW(fn::ships::UnitInstance_CreateMotionControllerVariantB), "auto_ships", "UnitInstance_CreateMotionControllerVariantB", GAME_MEMBER(UnitInstance_CreateMotionControllerVariantB)},
+    {EXE_ROW(fn::ships::function_852FC0), "auto_ships", "function_852FC0", GAME_MEMBER(function_852FC0)},
+    {EXE_ROW(fn::ships::function_853010), "auto_ships", "function_853010", GAME_MEMBER(function_853010)},
+    {EXE_ROW(fn::ships::function_853020), "auto_ships", "function_853020", GAME_MEMBER(function_853020)},
 };
 extern "C" const x32::Fn k3a_00851CB0 = GAME_MEMBER(StationaryClass_GetOrCreate); extern "C" void k3_00851CB0(x32::Cpu& c) { k3a_00851CB0(c); }   // K3 direct target
 const bool installed = install(rows);

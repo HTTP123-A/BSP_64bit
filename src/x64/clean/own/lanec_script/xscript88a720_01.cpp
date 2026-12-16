@@ -1,6 +1,7 @@
 // xscript88a720_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript88a720_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript88a720 {
 namespace {
@@ -347,7 +348,7 @@ EntityPose* LuaBinding_GetShipSpeed(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_GetShipSpeed_failed));
     string.destroy();
     if (!(g_F87A8C & 1)) {
-        global<u32>(0xF87A8C) |= 1;
+        global<u32>(game::exe::var::data::data_F87A8C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87A88 = 0;
@@ -461,7 +462,7 @@ EntityPose* LuaBinding_SortByDistance(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SortByDistance_failed));
     string.destroy();
     if (!(g_F88890 & 1)) {
-        global<u32>(0xF88890) |= 1;
+        global<u32>(game::exe::var::data::data_F88890) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F8888C = 0;
@@ -627,7 +628,7 @@ s32 function_8DA7B0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 28)));
@@ -733,32 +734,40 @@ void SessionMessage60_Read(SessionMessage60* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x88A720, "lanec_script", "scored_insertion_sort", GAME_REGISTERS(scored_insertion_sort)},
-    {0x88ABD0, "lanec_script", "scored_copy_backward", GAME_CDECL(scored_copy_backward)},
-    {0x88AC20, "lanec_script", "scored_unguarded_partition", GAME_REGISTERS(scored_unguarded_partition)},
-    {0x88B650, "lanec_script", "scored_sort_heap", GAME_REGISTERS(scored_sort_heap)},
-    {0x88BF20, "lanec_script", "LuaBinding_Dump", GAME_STDCALL(LuaBinding_Dump)},
-    {0x890EF0, "lanec_script", "LuaBinding_GetShipSpeed", GAME_MEMBER(LuaBinding_GetShipSpeed)},
-    {0x8C8AD0, "lanec_script", "STL_Tree_ConstructNode_NativeStringInt", GAME_MEMBER(STL_Tree_ConstructNode_NativeStringInt)},
-    {0x8C9D60, "lanec_script", "STL_Tree_BuyNode_NativeStringInt", GAME_STDCALL(STL_Tree_BuyNode_NativeStringInt)},
-    {0x8C9E10, "lanec_script", "STL_Sort_IntroLoop8", GAME_REGISTERS(STL_Sort_IntroLoop8)},
-    {0x8C9EE0, "lanec_script", "STL_Tree_BuyNode_IntKey28", GAME_STDCALL(STL_Tree_BuyNode_IntKey28)},
-    {0x8CCEB0, "lanec_script", "LuaBinding_SortByDistance", GAME_MEMBER(LuaBinding_SortByDistance)},
-    {0x8DA100, "lanec_script", "NavPoint_SEntityInit", GAME_MEMBER(NavPoint_SEntityInit)},
-    {0x8DA1A0, "lanec_script", "function_8DA1A0", GAME_MEMBER(function_8DA1A0)},
-    {0x8DA7B0, "lanec_script", "function_8DA7B0", GAME_MEMBER(function_8DA7B0)},
-    {0x8DADC0, "lanec_script", "ObjectiveSessionMessage_AcceptsType", GAME_MEMBER(ObjectiveSessionMessage_AcceptsType)},
-    {0x8DADE0, "lanec_script", "root_message_write_type", GAME_MEMBER(root_message_write_type)},
-    {0x8DAE00, "lanec_script", "root_message_read_type", GAME_MEMBER(root_message_read_type)},
-    {0x8DAE40, "lanec_script", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x8DB650, "lanec_script", "STL_List_BuyNode4", GAME_STDCALL(STL_List_BuyNode4)},
-    {0x8DB990, "lanec_script", "ObjectiveEntry_SelectEntityOrPosKey_Provisional", GAME_MEMBER(ObjectiveEntry_SelectEntityOrPosKey_Provisional)},
-    {0x8DCA60, "lanec_script", "SessionMessage58_Write", GAME_MEMBER(SessionMessage58_Write)},
-    {0x8DCAA0, "lanec_script", "SessionMessage58_Read", GAME_MEMBER(SessionMessage58_Read)},
-    {0x8DCAE0, "lanec_script", "SessionMessage58_HandleAvailable", GAME_MEMBER(SessionMessage58_HandleAvailable)},
-    {0x8DCDA0, "lanec_script", "SessionMessage60_Write", GAME_MEMBER(SessionMessage60_Write)},
-    {0x8DCDF0, "lanec_script", "SessionMessage60_Read", GAME_MEMBER(SessionMessage60_Read)},
+    {EXE_ROW(fn::other::scored_insertion_sort_0088a720), "lanec_script", "scored_insertion_sort", GAME_REGISTERS(scored_insertion_sort)},
+    {EXE_ROW(fn::script::scored_copy_backward), "lanec_script", "scored_copy_backward", GAME_CDECL(scored_copy_backward)},
+    {EXE_ROW(fn::other::scored_unguarded_partition_0088ac20), "lanec_script", "scored_unguarded_partition", GAME_REGISTERS(scored_unguarded_partition)},
+    {EXE_ROW(fn::other::scored_sort_heap_0088b650), "lanec_script", "scored_sort_heap", GAME_REGISTERS(scored_sort_heap)},
+    {EXE_ROW(fn::script::LuaBinding_Dump), "lanec_script", "LuaBinding_Dump", GAME_STDCALL(LuaBinding_Dump)},
+    {EXE_ROW(fn::script::LuaBinding_GetShipSpeed), "lanec_script", "LuaBinding_GetShipSpeed", GAME_MEMBER(LuaBinding_GetShipSpeed)},
+    {EXE_ROW(fn::other::STL_Tree_ConstructNode_NativeStringInt_008C8AD0), "lanec_script", "STL_Tree_ConstructNode_NativeStringInt", GAME_MEMBER(STL_Tree_ConstructNode_NativeStringInt)},
+    {EXE_ROW(fn::script::STL_Tree_BuyNode_NativeStringInt), "lanec_script", "STL_Tree_BuyNode_NativeStringInt", GAME_STDCALL(STL_Tree_BuyNode_NativeStringInt)},
+    {EXE_ROW(fn::other::STL_Sort_IntroLoop8_008C9E10), "lanec_script", "STL_Sort_IntroLoop8", GAME_REGISTERS(STL_Sort_IntroLoop8)},
+    {EXE_ROW(fn::script::STL_Tree_BuyNode_IntKey28), "lanec_script", "STL_Tree_BuyNode_IntKey28", GAME_STDCALL(STL_Tree_BuyNode_IntKey28)},
+    {EXE_ROW(fn::script::LuaBinding_SortByDistance), "lanec_script", "LuaBinding_SortByDistance", GAME_MEMBER(LuaBinding_SortByDistance)},
+    {EXE_ROW(fn::script::NavPoint_SEntityInit), "lanec_script", "NavPoint_SEntityInit", GAME_MEMBER(NavPoint_SEntityInit)},
+    {EXE_ROW(fn::network::fn_8DA1A0), "lanec_script", "function_8DA1A0", GAME_MEMBER(function_8DA1A0)},
+    {EXE_ROW(fn::network::fn_8DA7B0), "lanec_script", "function_8DA7B0", GAME_MEMBER(function_8DA7B0)},
+    {EXE_ROW(fn::script::ObjectiveSessionMessage_AcceptsType), "lanec_script", "ObjectiveSessionMessage_AcceptsType", GAME_MEMBER(ObjectiveSessionMessage_AcceptsType)},
+    {EXE_ROW(fn::script::root_message_write_type), "lanec_script", "root_message_write_type", GAME_MEMBER(root_message_write_type)},
+    {EXE_ROW(fn::script::root_message_read_type), "lanec_script", "root_message_read_type", GAME_MEMBER(root_message_read_type)},
+    {EXE_ROW(fn::script::CG_scalar_deleting_dtor_8DAE40), "lanec_script", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::other::STL_List_BuyNode4_008DB650), "lanec_script", "STL_List_BuyNode4", GAME_STDCALL(STL_List_BuyNode4)},
+    {EXE_ROW(fn::script::BSP_ObjectiveEntry_SelectEntityOrPosKey_Provisio), "lanec_script", "ObjectiveEntry_SelectEntityOrPosKey_Provisional", GAME_MEMBER(ObjectiveEntry_SelectEntityOrPosKey_Provisional)},
+    {EXE_ROW(fn::script::SessionMessage58_Write), "lanec_script", "SessionMessage58_Write", GAME_MEMBER(SessionMessage58_Write)},
+    {EXE_ROW(fn::script::SessionMessage58_Read), "lanec_script", "SessionMessage58_Read", GAME_MEMBER(SessionMessage58_Read)},
+    {EXE_ROW(fn::script::SessionMessage58_HandleAvailable), "lanec_script", "SessionMessage58_HandleAvailable", GAME_MEMBER(SessionMessage58_HandleAvailable)},
+    {EXE_ROW(fn::script::SessionMessage60_Write), "lanec_script", "SessionMessage60_Write", GAME_MEMBER(SessionMessage60_Write)},
+    {EXE_ROW(fn::script::SessionMessage60_Read), "lanec_script", "SessionMessage60_Read", GAME_MEMBER(SessionMessage60_Read)},
 };
+extern "C" const x32::Fn k3a_0088A720 = GAME_REGISTERS(scored_insertion_sort); extern "C" void k3_0088A720(x32::Cpu& c) { k3a_0088A720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0088AC20 = GAME_REGISTERS(scored_unguarded_partition); extern "C" void k3_0088AC20(x32::Cpu& c) { k3a_0088AC20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0088B650 = GAME_REGISTERS(scored_sort_heap); extern "C" void k3_0088B650(x32::Cpu& c) { k3a_0088B650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008C9E10 = GAME_REGISTERS(STL_Sort_IntroLoop8); extern "C" void k3_008C9E10(x32::Cpu& c) { k3a_008C9E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DA1A0 = GAME_MEMBER(function_8DA1A0); extern "C" void k3_008DA1A0(x32::Cpu& c) { k3a_008DA1A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DA7B0 = GAME_MEMBER(function_8DA7B0); extern "C" void k3_008DA7B0(x32::Cpu& c) { k3a_008DA7B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DB650 = GAME_STDCALL(STL_List_BuyNode4); extern "C" void k3_008DB650(x32::Cpu& c) { k3a_008DB650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DB990 = GAME_MEMBER(ObjectiveEntry_SelectEntityOrPosKey_Provisional); extern "C" void k3_008DB990(x32::Cpu& c) { k3a_008DB990(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

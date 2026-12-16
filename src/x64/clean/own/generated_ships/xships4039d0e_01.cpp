@@ -81,7 +81,7 @@ Object_2* DYN_ConvexHull_CopyInternal(Object_1* object, Object_2* object2) {
 void enter_4039D0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_ConvexHull_CopyInternal(incoming<Object_1*>(c.eax), incoming<Object_2*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0x4039D0, "auto_ships", "DYN_ConvexHull_CopyInternal", enter_4039D0},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_CopyInternal_004039D0), "auto_ships", "DYN_ConvexHull_CopyInternal", enter_4039D0},
 };
 const bool installed = install(rows);
 }  // namespace

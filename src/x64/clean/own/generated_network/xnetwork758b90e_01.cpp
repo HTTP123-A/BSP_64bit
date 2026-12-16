@@ -139,18 +139,18 @@ SessionMessage75* SessionMessage75_Construct(SessionMessage75* self) {
 }
 
 x32::Rep rows[] = {
-    {0x758B90, "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_ConstructWithArgs", GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_ConstructWithArgs)},
-    {0x758BF0, "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_IsType", GAME_STDCALL(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_IsType)},
-    {0x758C20, "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Write", GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Write)},
-    {0x758C70, "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Read", GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Read)},
-    {0x758CF0, "auto_network", "SessionMessage_ResolveUnitHandle20", GAME_MEMBER(SessionMessage_ResolveUnitHandle20)},
-    {0x759020, "auto_network", "SessionMessage_MOTHERSHIP_CREATE_Destruct", GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Destruct)},
-    {0x7590B0, "auto_network", "SessionMessage_MOTHERSHIP_CREATE_IsType", GAME_STDCALL(SessionMessage_MOTHERSHIP_CREATE_IsType)},
-    {0x7590E0, "auto_network", "SessionMessage_MOTHERSHIP_CREATE_Write", GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Write)},
-    {0x7592A0, "auto_network", "SessionMessage_MOTHERSHIP_CREATE_Construct", GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Construct)},
-    {0x759920, "auto_network", "SessionMessage_LANDINGSHIP_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_LANDINGSHIP_CREATE_ConstructForRead)},
-    {0x759E00, "auto_network", "SessionMessage_CONTROL_IsType", GAME_STDCALL(SessionMessage_CONTROL_IsType)},
-    {0x759E40, "auto_network", "SessionMessage75_Construct", GAME_MEMBER(SessionMessage75_Construct)},
+    {EXE_ROW(fn::ships::BSP_SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Cons), "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_ConstructWithArgs", GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_ConstructWithArgs)},
+    {EXE_ROW(fn::network::SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_IsType), "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_IsType", GAME_STDCALL(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Write), "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Write", GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Read), "auto_network", "SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Read", GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_Read)},
+    {EXE_ROW(fn::deck::planeOfNote), "auto_network", "SessionMessage_ResolveUnitHandle20", GAME_MEMBER(SessionMessage_ResolveUnitHandle20)},
+    {EXE_ROW(fn::ships::BSP_SessionMessage_MOTHERSHIP_CREATE_Destruct), "auto_network", "SessionMessage_MOTHERSHIP_CREATE_Destruct", GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_MOTHERSHIP_CREATE_IsType), "auto_network", "SessionMessage_MOTHERSHIP_CREATE_IsType", GAME_STDCALL(SessionMessage_MOTHERSHIP_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MOTHERSHIP_CREATE_Write), "auto_network", "SessionMessage_MOTHERSHIP_CREATE_Write", GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Write)},
+    {EXE_ROW(fn::ships::BSP_SessionMessage_MOTHERSHIP_CREATE_Construct), "auto_network", "SessionMessage_MOTHERSHIP_CREATE_Construct", GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_LANDINGSHIP_CREATE_ConstructForRe), "auto_network", "SessionMessage_LANDINGSHIP_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_LANDINGSHIP_CREATE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_CONTROL_IsType), "auto_network", "SessionMessage_CONTROL_IsType", GAME_STDCALL(SessionMessage_CONTROL_IsType)},
+    {EXE_ROW(fn::network::SessionMessage75_Construct), "auto_network", "SessionMessage75_Construct", GAME_MEMBER(SessionMessage75_Construct)},
 };
 extern "C" const x32::Fn k3a_00758B90 = GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_ConstructWithArgs); extern "C" void k3_00758B90(x32::Cpu& c) { k3a_00758B90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00759020 = GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Destruct); extern "C" void k3_00759020(x32::Cpu& c) { k3a_00759020(c); }   // K3 direct target

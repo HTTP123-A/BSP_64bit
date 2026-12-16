@@ -13,7 +13,7 @@ void TacticalLibraryScreen_ApplyNoseArt(TacticalLibraryScreen* self, s32 extra) 
     const s32 value = at<s32>(self->field_448, value_434 * 108 + 72);
     auto* result = callVirtual<Object_6*>(exe::function_A9CA00(g_E198AC->field_70->field_B8), 10);
     s32 value_4 = result->field_4;
-    if (value_4 == 0) value_4 = 0xe18d78;
+    if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
     if (exe::function_BF8417(value_4) == 0) {
         g_E188A8->field_734 = value;
     }
@@ -67,7 +67,7 @@ void TacticalLibraryScreen_HandleGuiEvent(TacticalLibraryScreen* self, s32 extra
         }
         callVirtual(object, 19, {1.0f});
         auto* child_F0 = object->field_F0.get();
-        if (!child_F0) child_F0 = pointer<u8>(0xE18D7C);
+        if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E18D7C);
         TacticalLibraryScreen* tacticalLibraryScreen{};
         if (*child_F0 == 162) {
             const s32 value2 = self->field_2C - 3;
@@ -100,14 +100,14 @@ void TacticalLibraryScreen_HandleGuiEvent(TacticalLibraryScreen* self, s32 extra
         }
         else {
             auto* child_F02 = object->field_F0.get();
-            if (!child_F02) child_F02 = pointer<u8>(0xE18D7C);
+            if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E18D7C);
             if (*child_F02 == 167) {
                 const s32 value_2C = self->field_2C;
                 if (value_2C == 2 || (value_2C > 4 && value_2C <= 6)) exe::TacticalLibraryScreen_SwitchView(advance(self, -104), extra);
                 return;
             }
             auto* child_F03 = object->field_F0.get();
-            if (!child_F03) child_F03 = pointer<u8>(0xE18D7C);
+            if (!child_F03) child_F03 = pointer<u8>(game::exe::var::data::data_E18D7C);
             if (*child_F03 != 163) return;
             tacticalLibraryScreen = advance(self, -104);
             if (self->field_2C == 7) {
@@ -120,14 +120,14 @@ void TacticalLibraryScreen_HandleGuiEvent(TacticalLibraryScreen* self, s32 extra
     }
     do {
         if (object == self->field_554.get()) {
-            exe::GuiScroller_SetAutoScroll(&self->field_64, 2, 0x3b83126f, 1);
+            exe::GuiScroller_SetAutoScroll(&self->field_64, 2, s32(floatBits(0.004f)), 1);
             if (callVirtual<s32>(object, 23) == 6) {
                 callVirtual(object, 34, {2, 0, 1.0f});
                 return;
             }
         }
         else if (object == self->field_550.get()) {
-            exe::GuiScroller_SetAutoScroll(&self->field_64, 1, 0x3b83126f, 1);
+            exe::GuiScroller_SetAutoScroll(&self->field_64, 1, s32(floatBits(0.004f)), 1);
             if (callVirtual<s32>(object, 23) == 6) {
                 callVirtual(object, 34, {2, 0, 1.0f});
                 return;
@@ -489,7 +489,7 @@ void FrontEndFrame_SelectLayoutSet(FrontEndFrame* self, s32 arg1, s32 arg2) {
         }
         const s32 value10 = arg1 * 52;
         auto* object7 = as<Object_20>(advance(self, value10 + 12));
-        Object_21* object8 = pointer<Object_21>(value10 + 0xe08500);
+        Object_21* object8 = pointer<Object_21>(value10 + game::exe::var::data::data_E08500);
         u32 value11 = 0u;
         s32 value12 = 13;
         String string{};
@@ -523,7 +523,7 @@ void FrontEndFrame_SelectLayoutSet(FrontEndFrame* self, s32 arg1, s32 arg2) {
             value12 = value14;
         }
         auto* object9 = as<Object_22>(advance(self, arg1 * 8 + 272));
-        Object_23* object10 = pointer<Object_23>(arg1 * 8 + 0xe08604);
+        Object_23* object10 = pointer<Object_23>(arg1 * 8 + game::exe::var::data::data_E08604);
         s32 value15 = 2;
         String string2{};
         for (;;) {
@@ -556,7 +556,7 @@ void FrontEndFrame_SelectLayoutSet(FrontEndFrame* self, s32 arg1, s32 arg2) {
             value15 = value17;
         }
         auto* object11 = as<Object_24>(advance(self, arg1 * 8 + 312));
-        Object_25* object12 = pointer<Object_25>(arg1 * 8 + 0xe0862c);
+        Object_25* object12 = pointer<Object_25>(arg1 * 8 + game::exe::var::data::data_E0862C);
         s32 value18 = 2;
         String string3{};
         for (;;) {
@@ -661,7 +661,7 @@ void FrontEndFrame_SetFlag(FrontEndFrame* self) {
             auto* orCreate4 = exe::FrontEndFrame_GetOrCreate(0);
             GuiWidget* guiWidget2 = pointer<GuiWidget>(at<s32>(orCreate3, (g_E18D88 + orCreate4->field_160 * 2 + 68) * 4));
             auto* childByName = exe::GuiWidget_FindChildByName(guiWidget2, &string, 1);
-            callVirtual(childByName, 34, {global<u16>(0xE08654), 0, 1.0f});
+            callVirtual(childByName, 34, {global<u16>(game::exe::var::data::data_E08654), 0, 1.0f});
             string.destroy();
         }
     }
@@ -684,7 +684,7 @@ at518C90:
     eax = memory<u32>(esi + 0x160);
     ecx = edi + eax * 2 + 0x44;
     if (memory<u32>(esi + ecx * 4) == 0) goto at518CBA;
-    { const u32 left = edi, right = memory<u32>(0xE18D88u), result = u32(left - right); zero = result == 0; }
+    { const u32 left = edi, right = memory<u32>(game::exe::var::menu::frameSelectWithTitleValue), result = u32(left - right); zero = result == 0; }
     edx = eax;
     eax = edi + edx * 2 + 0x44;
     ecx = memory<u32>(esi + eax * 4);
@@ -692,7 +692,7 @@ at518C90:
     edx = memory<u32>(edx + 0x34);
     setLow(eax, (zero) ? 1 : 0);
     wordC = eax;
-    enter(c, entry - 0xC, edx, 0x518CBAu);
+    enter(c, entry - 0xC, edx, game::exe::fn::menu::applyFrame + 0x3A);
 at518CBA:
     edi += 1;
     if (s32(edi) < 2) goto at518C90;
@@ -702,7 +702,7 @@ at518CD0:
     eax = memory<u32>(esi + 0x160);
     ecx = edi + eax * 2 + 0x4E;
     if (memory<u32>(esi + ecx * 4) == 0) goto at518CFA;
-    { const u32 left = edi, right = memory<u32>(0xE18D8Cu), result = u32(left - right); zero = result == 0; }
+    { const u32 left = edi, right = memory<u32>(game::exe::var::menu::frameSelectWithTitleValue2), result = u32(left - right); zero = result == 0; }
     edx = eax;
     eax = edi + edx * 2 + 0x4E;
     ecx = memory<u32>(esi + eax * 4);
@@ -710,11 +710,11 @@ at518CD0:
     edx = memory<u32>(edx + 0x34);
     setLow(eax, (zero) ? 1 : 0);
     wordC = eax;
-    enter(c, entry - 0xC, edx, 0x518CFAu);
+    enter(c, entry - 0xC, edx, game::exe::fn::menu::applyFrame + 0x7A);
 at518CFA:
     edi += 1;
     if (s32(edi) < 2) goto at518CD0;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(eax + 0x5D4) == 0xDu) goto at518D59;
     edi = 0;
 at518D12:
@@ -725,20 +725,20 @@ at518D12:
     edx = memory<u32>(esi + 0x160);
     edx = edx * 0xDu;
     edx += edi;
-    { const u32 left = edi, right = memory<u32>(0xE18D84u), result = u32(left - right); zero = result == 0; }
+    { const u32 left = edi, right = memory<u32>(game::exe::var::menu::frameSelectValue), result = u32(left - right); zero = result == 0; }
     ecx = memory<u32>(esi + edx * 4 + 0xC);
     eax = memory<u32>(ecx);
     eax = memory<u32>(eax + 0x34);
     setLow(edx, (zero) ? 1 : 0);
     wordC = edx;
-    enter(c, entry - 0xC, eax, 0x518D44u);
+    enter(c, entry - 0xC, eax, game::exe::fn::menu::applyFrame + 0xC4);
 at518D44:
     edi += 1;
     if (s32(edi) < 13) goto at518D12;
-    ecx = memory<u32>(0xE08654u);
+    ecx = memory<u32>(game::exe::var::data::data_E08654);
     edi = word8;
     esi = word4;
-    { leaveTo(c, entry, 0x518B90u); return; }  // FrontEndFrame_SetFlag
+    { leaveTo(c, entry, game::exe::fn::app::BSP_FrontEndFrame_SetFlag); return; }  // FrontEndFrame_SetFlag
 at518D59:
     edi = word8;
     esi = word4;
@@ -825,18 +825,18 @@ void enter_517300(Cpu& c) { enterPrivate(c, 1, [&] { return TacticalLibraryScree
 void enter_519BB0(Cpu& c) { enterPrivate(c, 1, [&] { return HudPilotScreen_Update(incoming<HudPilotScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x5161C0, "auto_menu", "TacticalLibraryScreen_ApplyNoseArt", enter_5161C0},
-    {0x517280, "auto_menu", "TacticalLibraryScreen_OnListboxActivate", enter_517280},
-    {0x517300, "auto_menu", "TacticalLibraryScreen_HandleGuiEvent", enter_517300},
-    {0x517D90, "auto_menu", "FrontEndFrame_Destruct", GAME_MEMBER(FrontEndFrame_Destruct)},
-    {0x517ED0, "auto_menu", "FrontEndFrame_Register", GAME_MEMBER(FrontEndFrame_Register)},
-    {0x518250, "auto_menu", "FrontEndFrame_SelectLayoutSet", GAME_MEMBER(FrontEndFrame_SelectLayoutSet)},
-    {0x5189B0, "auto_menu", "FrontEndFrame_SetTitle", GAME_MEMBER(FrontEndFrame_SetTitle)},
-    {0x518B90, "auto_menu", "FrontEndFrame_SetFlag", GAME_MEMBER(FrontEndFrame_SetFlag)},
-    {0x518C80, "auto_menu", "FrontEndFrame_ApplySelection", enter_518C80},
-    {0x518E00, "auto_menu", "FrontEndFrame_CollectChildren", GAME_MEMBER(FrontEndFrame_CollectChildren)},
-    {0x519BB0, "auto_menu", "HudPilotScreen_Update", enter_519BB0},
-    {0x51A590, "auto_menu", "BriefingScreen_CountPages", GAME_MEMBER(BriefingScreen_CountPages)},
+    {s32(game::exe::fn::other::BSP_TacticalLibraryScreen_ApplyNoseArt), "auto_menu", "TacticalLibraryScreen_ApplyNoseArt", enter_5161C0},
+    {s32(game::exe::fn::other::BSP_TacticalLibraryScreen_OnListboxActivate), "auto_menu", "TacticalLibraryScreen_OnListboxActivate", enter_517280},
+    {s32(game::exe::fn::hud::BSP_TacticalLibraryScreen_HandleGuiEvent), "auto_menu", "TacticalLibraryScreen_HandleGuiEvent", enter_517300},
+    {EXE_ROW(fn::app::BSP_FrontEndFrame_Destruct), "auto_menu", "FrontEndFrame_Destruct", GAME_MEMBER(FrontEndFrame_Destruct)},
+    {EXE_ROW(fn::menu::FrontEndFrame_Register), "auto_menu", "FrontEndFrame_Register", GAME_MEMBER(FrontEndFrame_Register)},
+    {EXE_ROW(fn::app::BSP_FrontEndFrame_SelectLayoutSet), "auto_menu", "FrontEndFrame_SelectLayoutSet", GAME_MEMBER(FrontEndFrame_SelectLayoutSet)},
+    {EXE_ROW(fn::frontEndFrame::setTitle), "auto_menu", "FrontEndFrame_SetTitle", GAME_MEMBER(FrontEndFrame_SetTitle)},
+    {EXE_ROW(fn::app::BSP_FrontEndFrame_SetFlag), "auto_menu", "FrontEndFrame_SetFlag", GAME_MEMBER(FrontEndFrame_SetFlag)},
+    {s32(game::exe::fn::menu::applyFrame), "auto_menu", "FrontEndFrame_ApplySelection", enter_518C80},
+    {EXE_ROW(fn::menu::FrontEndFrame_CollectChildren), "auto_menu", "FrontEndFrame_CollectChildren", GAME_MEMBER(FrontEndFrame_CollectChildren)},
+    {s32(game::exe::fn::planes::BSP_HudPilotScreen_Update), "auto_menu", "HudPilotScreen_Update", enter_519BB0},
+    {EXE_ROW(fn::other::BSP_BriefingScreen_CountPages), "auto_menu", "BriefingScreen_CountPages", GAME_MEMBER(BriefingScreen_CountPages)},
 };
 extern "C" const x32::Fn k3a_00518B90 = GAME_MEMBER(FrontEndFrame_SetFlag); extern "C" void k3_00518B90(x32::Cpu& c) { k3a_00518B90(c); }   // K3 direct target
 const bool installed = install(rows);

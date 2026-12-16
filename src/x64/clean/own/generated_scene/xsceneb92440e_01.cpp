@@ -250,18 +250,18 @@ void Vector20_Resize(Vector20* self, s32 n) {
 }
 
 x32::Rep rows[] = {
-    {0xB92440, "auto_scene", "ReserveNativeAnimationValues", GAME_MEMBER(ReserveNativeAnimationValues)},
-    {0xB926E0, "auto_scene", "AssignNativeAnimationValues", GAME_MEMBER(AssignNativeAnimationValues)},
-    {0xB928B0, "auto_scene", "DestroyNativeAnimationRecord", GAME_MEMBER(DestroyNativeAnimationRecord)},
-    {0xB92970, "auto_scene", "ConstructNativeAnimationRecord", GAME_MEMBER(ConstructNativeAnimationRecord)},
-    {0xB92A50, "auto_scene", "CopyNativeAnimationRecord", GAME_MEMBER(CopyNativeAnimationRecord)},
-    {0xB92AE0, "auto_scene", "ReserveNativeAnimationRecords", GAME_MEMBER(ReserveNativeAnimationRecords)},
-    {0xB92BC0, "auto_scene", "ResizeNativeAnimationRecords", GAME_MEMBER(ResizeNativeAnimationRecords)},
-    {0xB92C40, "auto_scene", "AppendNativeAnimationRecord", GAME_MEMBER(AppendNativeAnimationRecord)},
-    {0xB976A0, "auto_scene", "Vector14_Assign", GAME_MEMBER(Vector14_Assign)},
-    {0xB97890, "auto_scene", "Vector14_DestroyAt14", GAME_MEMBER(Vector14_DestroyAt14)},
-    {0xB985D0, "auto_scene", "Vector20_Reserve", GAME_MEMBER(Vector20_Reserve)},
-    {0xB986F0, "auto_scene", "Vector20_Resize", GAME_MEMBER(Vector20_Resize)},
+    {EXE_ROW(fn::models::BSP_ReserveNativeAnimationValues_00b92440), "auto_scene", "ReserveNativeAnimationValues", GAME_MEMBER(ReserveNativeAnimationValues)},
+    {EXE_ROW(fn::models::BSP_AssignNativeAnimationValues_00b926e0), "auto_scene", "AssignNativeAnimationValues", GAME_MEMBER(AssignNativeAnimationValues)},
+    {EXE_ROW(fn::models::BSP_DestroyNativeAnimationRecord_00b928b0), "auto_scene", "DestroyNativeAnimationRecord", GAME_MEMBER(DestroyNativeAnimationRecord)},
+    {EXE_ROW(fn::scene::ConstructNativeAnimationRecord), "auto_scene", "ConstructNativeAnimationRecord", GAME_MEMBER(ConstructNativeAnimationRecord)},
+    {EXE_ROW(fn::models::BSP_CopyNativeAnimationRecord_00b92a50), "auto_scene", "CopyNativeAnimationRecord", GAME_MEMBER(CopyNativeAnimationRecord)},
+    {EXE_ROW(fn::models::BSP_ReserveNativeAnimationRecords_00b92ae0), "auto_scene", "ReserveNativeAnimationRecords", GAME_MEMBER(ReserveNativeAnimationRecords)},
+    {EXE_ROW(fn::scene::ResizeNativeAnimationRecords), "auto_scene", "ResizeNativeAnimationRecords", GAME_MEMBER(ResizeNativeAnimationRecords)},
+    {EXE_ROW(fn::scene::AppendNativeAnimationRecord), "auto_scene", "AppendNativeAnimationRecord", GAME_MEMBER(AppendNativeAnimationRecord)},
+    {EXE_ROW(fn::other::BSP_Vector14_Assign), "auto_scene", "Vector14_Assign", GAME_MEMBER(Vector14_Assign)},
+    {EXE_ROW(fn::scene::Vector14_DestroyAt14), "auto_scene", "Vector14_DestroyAt14", GAME_MEMBER(Vector14_DestroyAt14)},
+    {EXE_ROW(fn::other::BSP_Vector20_Reserve), "auto_scene", "Vector20_Reserve", GAME_MEMBER(Vector20_Reserve)},
+    {EXE_ROW(fn::other::BSP_Vector20_Resize), "auto_scene", "Vector20_Resize", GAME_MEMBER(Vector20_Resize)},
 };
 extern "C" const x32::Fn k3a_00B92440 = GAME_MEMBER(ReserveNativeAnimationValues); extern "C" void k3_00B92440(x32::Cpu& c) { k3a_00B92440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B926E0 = GAME_MEMBER(AssignNativeAnimationValues); extern "C" void k3_00B926E0(x32::Cpu& c) { k3a_00B926E0(c); }   // K3 direct target

@@ -10,7 +10,7 @@ AirOps* LuaBinding_IsAreaEmpty(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_IsAreaEmpty_failed));
     string.destroy();
     if (!(g_F87B7C & 1)) {
-        global<u32>(0xF87B7C) |= 1;
+        global<u32>(game::exe::var::data::data_F87B7C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87B78 = 0;
@@ -86,7 +86,7 @@ AirOps* LuaBinding_RemoveAllAirBasePlanes(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_RemoveAllAirBasePlanes_failed));
     string.destroy();
     if (!(g_F87C2C & 1)) {
-        global<u32>(0xF87C2C) |= 1;
+        global<u32>(game::exe::var::data::data_F87C2C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87C28 = 0;
@@ -114,8 +114,8 @@ AirOps* LuaBinding_RemoveAllAirBasePlanes(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x894C00, "auto_script", "LuaBinding_IsAreaEmpty", GAME_MEMBER(LuaBinding_IsAreaEmpty)},
-    {0x8975B0, "auto_script", "LuaBinding_RemoveAllAirBasePlanes", GAME_MEMBER(LuaBinding_RemoveAllAirBasePlanes)},
+    {EXE_ROW(fn::script::LuaBinding_IsAreaEmpty), "auto_script", "LuaBinding_IsAreaEmpty", GAME_MEMBER(LuaBinding_IsAreaEmpty)},
+    {EXE_ROW(fn::script::LuaBinding_RemoveAllAirBasePlanes), "auto_script", "LuaBinding_RemoveAllAirBasePlanes", GAME_MEMBER(LuaBinding_RemoveAllAirBasePlanes)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -47,7 +47,7 @@ const u8* planesOfClass(const u8* airBase) {
 bool turnsTooMuch(Carrier* ship) {                                           // ? for the planes that wait or fly
     constexpr float kRudder = 0.05f, kSpeed = 1.0f;
     if (std::fabs(ship->helm.rudder) <= kRudder || std::fabs(thiscall<float, ::game::exe::fn::body::axisSpeed>(ship->body.get())) <= kSpeed) return false;
-    return thiscall<bool, ::game::exe::fn::airBase::isBusy>(&ship->airBase) || ship->planesInAir != 0;
+    return thiscall<bool, ::game::exe::fn::airOpsBlock::hasQueueRecords>(&ship->airBase) || ship->planesInAir != 0;
 }
 void placeLift(Carrier* ship, float depth) {                                 // metres below the deck
     Matrix pose = ship->liftPose;

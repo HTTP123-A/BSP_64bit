@@ -5,46 +5,46 @@
 #include "xai9d4e30e_types.h"
 
 namespace game::xai9d4e30e {
-constexpr u32 kTable_SessionMessage = 0xD034DC;   // table of functions
-constexpr u32 kTable_ShipAiObserverMember = 0xD21510;   // table of functions
-constexpr u32 kTable_ShipAiPathNode = 0xD214F8;   // table of functions
-constexpr u32 kTable_ShipAiPathNode_ = 0xD214F4;   // table of functions
-constexpr u32 kText_SubAttackDistMultiplier = 0xD214DC;   // "SubAttackDistMultiplier"
-constexpr u32 kText_TorpedoObservation = 0xD214B8;   // "TorpedoObservation"
-constexpr u32 kText_TorpedoObservationSubAddon = 0xD2149C;   // "TorpedoObservationSubAddon"
-constexpr u32 kText_TorpedoPredict = 0xD214CC;   // "TorpedoPredict"
-constexpr u32 kText_TorpedoPredictReferenceLength = 0xD2146C;   // "TorpedoPredictReferenceLength"
-constexpr u32 kText_TorpedoSpdErr = 0xD2148C;   // "TorpedoSpdErr"
-inline float& g_F8A68C = global<float>(0xF8A68C);
-inline float& g_F8A690 = global<float>(0xF8A690);
-inline float& g_F8A694 = global<float>(0xF8A694);
-inline float& g_F8A698 = global<float>(0xF8A698);
-inline u8& g_F8A69C = global<u8>(0xF8A69C);
-inline float& g_F8A6A0 = global<float>(0xF8A6A0);
-inline float& g_F8A6A4 = global<float>(0xF8A6A4);
-inline float& g_F8A6A8 = global<float>(0xF8A6A8);
-inline float& g_F8A6AC = global<float>(0xF8A6AC);
-inline u32& g_F8A6B0 = global<u32>(0xF8A6B0);
-inline float& g_F8A6B4 = global<float>(0xF8A6B4);
-inline float& g_F8A6B8 = global<float>(0xF8A6B8);
-inline float& g_F8A6BC = global<float>(0xF8A6BC);
-inline float& g_F8A6C0 = global<float>(0xF8A6C0);
-inline u8& g_F8A6C4 = global<u8>(0xF8A6C4);
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_D034DC;   // table of functions
+constexpr u32 kTable_ShipAiObserverMember = game::exe::var::rdata::rdata_D21510;   // table of functions
+constexpr u32 kTable_ShipAiPathNode = game::exe::var::rdata::rdata_D214F8;   // table of functions
+constexpr u32 kTable_ShipAiPathNode_ = game::exe::vtable::ShipAiPathNode;   // table of functions
+constexpr u32 kText_SubAttackDistMultiplier = game::exe::var::text::SubAttackDistMultiplier;   // "SubAttackDistMultiplier"
+constexpr u32 kText_TorpedoObservation = game::exe::var::text::TorpedoObservation;   // "TorpedoObservation"
+constexpr u32 kText_TorpedoObservationSubAddon = game::exe::var::text::TorpedoObservationSubAddon;   // "TorpedoObservationSubAddon"
+constexpr u32 kText_TorpedoPredict = game::exe::var::text::TorpedoPredict;   // "TorpedoPredict"
+constexpr u32 kText_TorpedoPredictReferenceLength = game::exe::var::text::TorpedoPredictReferenceLength;   // "TorpedoPredictReferenceLength"
+constexpr u32 kText_TorpedoSpdErr = game::exe::var::text::TorpedoSpdErr;   // "TorpedoSpdErr"
+inline float& g_F8A68C = global<float>(game::exe::var::data::data_F8A68C);
+inline float& g_F8A690 = global<float>(game::exe::var::data::data_F8A690);
+inline float& g_F8A694 = global<float>(game::exe::var::data::data_F8A694);
+inline float& g_F8A698 = global<float>(game::exe::var::data::data_F8A698);
+inline u8& g_F8A69C = global<u8>(game::exe::var::data::data_F8A69C);
+inline float& g_F8A6A0 = global<float>(game::exe::var::data::data_F8A6A0);
+inline float& g_F8A6A4 = global<float>(game::exe::var::data::data_F8A6A4);
+inline float& g_F8A6A8 = global<float>(game::exe::var::data::data_F8A6A8);
+inline float& g_F8A6AC = global<float>(game::exe::var::data::data_F8A6AC);
+inline u32& g_F8A6B0 = global<u32>(game::exe::var::data::data_F8A6B0);
+inline float& g_F8A6B4 = global<float>(game::exe::var::data::data_F8A6B4);
+inline float& g_F8A6B8 = global<float>(game::exe::var::data::data_F8A6B8);
+inline float& g_F8A6BC = global<float>(game::exe::var::data::data_F8A6BC);
+inline float& g_F8A6C0 = global<float>(game::exe::var::data::data_F8A6C0);
+inline u8& g_F8A6C4 = global<u8>(game::exe::var::data::data_F8A6C4);
 namespace exe {
-inline s32 BotTaskTorpedo_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009D3050, 0x9D3050, self, {a1, a2}); }
-inline s32 ShipAiPathNode_ObserverDestructBody(Word self) { return callVia<s32>(k3_009D5EB0, 0x9D5EB0, self); }
-inline s32 ShipAiDebug_DrawPathTree(Word self) { return callVia<s32>(k3_009D98C0, 0x9D98C0, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67720, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline s32 DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegistersVia<s32>(k3_0085F990, 0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
-inline s32 DebugDraw_LineRgbaFloatsOneColour(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0085FB30, 0x85FB30, self, edx_, {a1, a2, a3, a4}); }
-inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(0x860BE0, self, edx_, {a1, a2, a3}); }
+inline s32 BotTaskTorpedo_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009D3050, game::exe::fn::weapons::BSP_BotTaskTorpedo_Construct, self, {a1, a2}); }
+inline s32 ShipAiPathNode_ObserverDestructBody(Word self) { return callVia<s32>(k3_009D5EB0, game::exe::fn::ships::BSP_ShipAiPathNode_ObserverDestructBody, self); }
+inline s32 ShipAiDebug_DrawPathTree(Word self) { return callVia<s32>(k3_009D98C0, game::exe::fn::render::BSP_ShipAiDebug_DrawPathTree, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline s32 DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegistersVia<s32>(k3_0085F990, game::exe::fn::render::BSP_DebugDraw_LineRgbaFloats, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline s32 DebugDraw_LineRgbaFloatsOneColour(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0085FB30, game::exe::fn::render::BSP_DebugDraw_LineRgbaFloatsOneColour, self, edx_, {a1, a2, a3, a4}); }
+inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
 }
 }

@@ -22,7 +22,7 @@ void OnlineSignin_BeginUser(OnlineSignin* self, s32 user) {
 }
 
 x32::Rep rows[] = {
-    {0xA3F100, "auto_menu", "OnlineSignin_BeginUser", GAME_MEMBER(OnlineSignin_BeginUser)},
+    {EXE_ROW(fn::other::BSP_OnlineSignin_BeginUser), "auto_menu", "OnlineSignin_BeginUser", GAME_MEMBER(OnlineSignin_BeginUser)},
 };
 extern "C" const x32::Fn k3a_00A3F100 = GAME_MEMBER(OnlineSignin_BeginUser); extern "C" void k3_00A3F100(x32::Cpu& c) { k3a_00A3F100(c); }   // K3 direct target
 const bool installed = install(rows);

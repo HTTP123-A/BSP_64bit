@@ -5,14 +5,14 @@
 #include "xsounda89c60e_types.h"
 
 namespace game::xsounda89c60e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_SoundEvent = 0xD5B480;   // table of functions
-constexpr u32 kTable_SpatialSoundEvent = 0xD5B4C8;   // table of functions
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_SoundEvent = game::exe::var::rdata::soundEventVtable;   // table of functions
+constexpr u32 kTable_SpatialSoundEvent = game::exe::var::rdata::rdata_D5B4C8;   // table of functions
 namespace exe {
-inline s32 SoundInstance_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xA7C480, self, {a1, a2, a3, a4}); }
-inline float SoundEvent_MaxGroupAudibility(Word self, Word a1) { return callFloatVia(k3_00A89250, 0xA89250, self, {a1}); }
-inline Object_3* SoundEventQueryLock_Get(Word self) { return call<Object_3*>(0xA89A40, self); }
-inline s32 function_C2DFC2(Word a1, Word a2) { return call<s32>(0xC2DFC2, 0, {a1, a2}); }
+inline s32 SoundInstance_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::sound::BSP_SoundInstance_Construct, self, {a1, a2, a3, a4}); }
+inline float SoundEvent_MaxGroupAudibility(Word self, Word a1) { return callFloatVia(k3_00A89250, game::exe::fn::sound::BSP_SoundEvent_MaxGroupAudibility, self, {a1}); }
+inline Object_3* SoundEventQueryLock_Get(Word self) { return callVia<Object_3*>(k3_00A89A40, game::exe::fn::sound::BSP_SoundEventQueryLock_Get, self); }
+inline s32 function_C2DFC2(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DFC2, 0, {a1, a2}); }
 }
 }

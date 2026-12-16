@@ -77,9 +77,9 @@ u8 HudPauseMultiScreen_Update(s32 value, float x1) {
         }
     }
     advance(&string, 32)->construct(pointer<char>(kText_globals_back));
-    advance(&string, 24)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 24)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string, 16)->construct(pointer<char>(kText_globals_navigate));
-    advance(&string, 8)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 8)->construct(pointer<char>(game::exe::var::strings::empty));
     string.construct(pointer<char>(kText_globals_select));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, -94, &string, 0, 0, advance(&string, 8), 1, -77, advance(&string, 16), 1, 0, advance(&string, 24), 1, -93, advance(&string, 32), 2);
@@ -88,14 +88,14 @@ u8 HudPauseMultiScreen_Update(s32 value, float x1) {
     advance(&string, 16)->destroy();
     advance(&string, 24)->destroy();
     advance(&string, 32)->destroy();
-    advance(&string, 44)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 44)->construct(pointer<char>(game::exe::var::strings::empty));
     exe::MainMenuCommandBar_SetHelpLine(g_E1930C, advance(&string, 44));
     advance(&string, 44)->destroy();
     return exe::AutoTest_Step(exe::ProfileHintsOwner_GetSingleton(0), 16);
 }
 
 x32::Rep rows[] = {
-    {0x5D3F20, "auto_menu", "HudPauseMultiScreen_Update", GAME_MEMBER(HudPauseMultiScreen_Update)},
+    {EXE_ROW(fn::menu::HudPauseMultiScreen_Update), "auto_menu", "HudPauseMultiScreen_Update", GAME_MEMBER(HudPauseMultiScreen_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

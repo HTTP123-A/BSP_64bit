@@ -41,7 +41,7 @@ bool receive(Airfield* a, const u8* m) {
     switch (m[0x10]) {
     case kOpenAgain: case kFreeAgain: callVirtual(a, 129, {m}); return true;
     case kClose: case kBlock: callVirtual(a, 130, {m}); return true;
-    default: return call<bool>(calls::kReceiveAsBase, &a->airSide, {m}) || call<bool>(calls::kReceiveAsUnit, a, {m});
+    default: return call<bool>(::game::exe::fn::airBase::handleMessage, &a->airSide, {m}) || call<bool>(::game::exe::fn::ship::handleMessage, a, {m});
     }
 }
 
@@ -50,12 +50,12 @@ bool isOneOf(const char* name, std::initializer_list<const char*> wanted) {
     return name && std::any_of(wanted.begin(), wanted.end(), [name](const char* one) { return compareNames(name, one) == 0; });
 }
 bool acceptsOrder(const Airfield* a, const char* name, const Unit* target) {
-    return call<bool>(calls::kAcceptsAsBase, &a->airSide, {name, target}) || call<bool>(calls::kAcceptsAsUnit, a, {name, target}) || isOneOf(name, {"settarget", "cleartarget", "clearorders"});
+    return call<bool>(::game::exe::fn::airBase::mayFollow, &a->airSide, {name, target}) || call<bool>(::game::exe::fn::planes::mayFollow, a, {name, target}) || isOneOf(name, {"settarget", "cleartarget", "clearorders"});
 }
 bool knowsOrder(const Airfield*, const char* name) { return isOneOf(name, {"settarget", "sendfighters", "cleartarget", "clearorders"}); }
 void pushProperty(const Airfield* a, const void* lua, const void* name) {
-    call(calls::kPropertyOfUnit, a, {lua, name});
-    call(calls::kPropertyOfBase, &a->airSide, {lua, name});
+    call(::game::exe::fn::entity::property, a, {lua, name});
+    call(::game::exe::fn::airBase::getProperty, &a->airSide, {lua, name});
 }
 const char* nameOf(const Airfield* a) {
     const String& own = at<String>(a, 0x15C);
@@ -65,38 +65,40 @@ const char* nameOf(const Airfield* a) {
 // ---- what happens to the field happens to the hangars
 void setParty(const Airfield* a, s32 party, s32 race, s32* player) {
     *player = 15;                                                            // ?
-    call(calls::kSetPartyOfUnit, a, {party, race, player});
+    call(::game::exe::fn::planes::setPartyOfUnit, a, {party, race, player});
     for (const Hangar& h : a->hangars) callVirtual(h.building.get(), 11, {party, race, player});
 }
 void setInvincible(const Airfield* a, float share) {
-    call(calls::kSetInvincible, a, {share});
+    call(::game::exe::fn::planes::setInvincible, a, {share});
     for (const Hangar& h : a->hangars) callVirtual(h.building.get(), 61, {share});
 }
 void restore(Airfield* a) {
-    call(calls::kRestoreUnit, a);
+    call(::game::exe::fn::planes::restoreHealth, a);
     for (const Hangar& h : a->hangars) callVirtual(h.building.get(), 110);
     a->isClosed = a->isBlocked = 0;
-    call(calls::kFindTargets, a);
+    call(::game::exe::fn::planes::findTargets, a);
 }
 void step(u8* part, float seconds) {                                         // part = the second base of the object
     auto* a = reinterpret_cast<Airfield*>(part - 0x310);
-    call(calls::kStepAsUnit, part, {seconds});
+    call(::game::exe::fn::ship::stepShip, part, {seconds});
     callVirtual(a, 106);                                                     // is anything left?
-    if (!a->dead) call(calls::kStepBase, &a->airSide, {seconds});
+    if (!a->dead) call(::game::exe::fn::airBase::move, &a->airSide, {seconds});
 }
 float healthOf(const Airfield* a) {
     if (a->dead || a->hangars.isEmpty()) return 0.0f;                        // the game divides by 0 without hangars
     float sum = 0.0f;
-    for (const Hangar& h : a->hangars) sum += callFloat(calls::kHealthOf, h.building.get());
+    for (const Hangar& h : a->hangars) sum += callFloat(::game::exe::fn::entity::health, h.building.get());
     return sum / static_cast<float>(a->hangars.count);
 }
 void checkLosses(Airfield* a) {
     if (!a->dead) {
-        if (std::any_of(a->hangars.begin(), a->hangars.end(), stands)) return;
+        const u32 end = a->hangars.items.address + static_cast<u32>(a->hangars.count) * static_cast<u32>(sizeof(Hangar));   // as 6D40F0: walks until the address equals the end (32 bits)
+        for (u32 place = a->hangars.items.address; place != end; place += sizeof(Hangar))
+            if (stands(*reinterpret_cast<const Hangar*>(static_cast<uintptr_t>(place)))) return;
         if (a->canBeCaptured) { const OwnedString reason("InferiorFailure"); callVirtual(a, 101, {&reason, 0}); }
         else callVirtual(a, 28, {0});
     }
-    call(calls::kFindTargets, a);
+    call(::game::exe::fn::planes::findTargets, a);
 }
 
 // ---- hangars
@@ -109,13 +111,13 @@ void findTargets(Airfield* a) {
 }
 Vec3* anyTarget(const Airfield* a, Vec3* out, u32, u32, u32, u32, u32, u32) {
     if (a->targetCount == 0) { *out = {0.0f, 0.0f, 0.0f}; return out; }
-    const float pick = a->targetCount > 1 ? callFloat(calls::kRandom, 1, {0.0f, static_cast<float>(a->targetCount - 1)}) : 0.0f;
+    const float pick = a->targetCount > 1 ? callFloat(::game::exe::fn::random::between, 1, {0.0f, static_cast<float>(a->targetCount - 1)}) : 0.0f;
     *out = a->targets[static_cast<s32>(pick)];
     return out;
 }
 bool isNearTarget(Airfield* a, float x, float, float z) {
-    const Guard guard(at<Ref<void>>(call<void*>(calls::kTargetLock, 0), 4).get());
-    call(calls::kFindTargets, a);
+    const Guard guard(at<Ref<void>>(call<void*>(::game::exe::fn::planes::targetLock, 0), 4).get());
+    call(::game::exe::fn::planes::findTargets, a);
     for (s32 i = 0; i < a->targetCount; ++i) {
         const float dx = a->targets[i].x - x, dz = a->targets[i].z - z;
         if (dx * dx + dz * dz < 15.0f * 15.0f) return true;
@@ -139,20 +141,20 @@ Unit* usableHangar(const Airfield* a) {
     return nullptr;
 }
 void listHangars(const Airfield* a, void* list) {
-    for (const Hangar& h : a->hangars) if (stands(h)) { const Ref<Unit> one = h.building; call(calls::kAppendUnit, list, {&one}); }
+    for (const Hangar& h : a->hangars) if (stands(h)) { const Ref<Unit> one = h.building; call(::game::exe::fn::planes::appendUnit, list, {&one}); }
 }
 
 // ---- lists of the world
 constexpr u32 kAllBases = 0x30, kFieldsA = 0x48, kFieldsB = 0x54, kFieldsC = 0x354;                        // ? places in the world
 void enterLists(const Airfield* a) {
-    call(calls::kEnterUnitLists, a);
-    for (u32 list : {kAllBases, kFieldsA, kFieldsB, kFieldsC}) call(calls::kAppendToUnits, &at<u8>(at<Ref<void>>(a, 0x30).get(), list), {a});
+    call(::game::exe::fn::entity::enterWorld, a);
+    for (u32 list : {kAllBases, kFieldsA, kFieldsB, kFieldsC}) call(::game::exe::fn::list::append, &at<u8>(at<Ref<void>>(a, 0x30).get(), list), {a});
 }
 void leaveLists(const Airfield* a) {
-    call(calls::kLeaveUnitLists, a);
+    call(::game::exe::fn::worldList::leaveListsOfBuilding, a);
     for (u32 list : {kFieldsB, kFieldsC}) {
         auto& chain = at<ai::UnitChain>(at<Ref<void>>(a, 0x30).get(), list);
-        for (ai::UnitNode* n = chain.last.get(); n; n = n->previous.get()) if (n->unit.get() == a) { call(calls::kRemoveFromUnits, &chain, {n}); break; }
+        for (ai::UnitNode* n = chain.last.get(); n; n = n->previous.get()) if (n->unit.get() == a) { call(::game::exe::fn::list::erase, &chain, {n}); break; }
     }
 }
 
@@ -166,11 +168,11 @@ struct RunwayBody {
     float halfWidth, halfLength;
 };
 RunwayBody* makeRunway(RunwayBody* b, Airfield* field, float width, float length, u32 node) {
-    const Vec3 zero = global<Vec3>(calls::kZeroVector);
-    *b = {calls::kRunwayTable, zero, zero, node, {addressOf(field)}, width * 0.5f, length * 0.5f};
+    const Vec3 zero = global<Vec3>(::game::exe::var::nowhere);
+    *b = {::game::exe::vtable::PlanesRunway, zero, zero, node, {addressOf(field)}, width * 0.5f, length * 0.5f};
     const Vec3 half{b->halfWidth, -0.5f, b->halfLength}, behind{0.0f, 0.0f, 1.0f};
     const Vec3 high = half + behind, low = Vec3{-half.x, -0.5f, -half.z} + behind;
-    call(calls::kSetBounds, b, {&low, &high});
+    call(::game::exe::fn::planes::setBounds, b, {&low, &high});
     return b;
 }
 

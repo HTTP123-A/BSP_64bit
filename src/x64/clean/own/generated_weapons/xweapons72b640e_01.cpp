@@ -14,7 +14,7 @@ void Gun_SendCreateMessage(TurningGunBase* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x72B640, "auto_weapons", "Gun_SendCreateMessage", GAME_MEMBER(Gun_SendCreateMessage)},
+    {EXE_ROW(fn::weapons::Gun_SendCreateMessage), "auto_weapons", "Gun_SendCreateMessage", GAME_MEMBER(Gun_SendCreateMessage)},
 };
 const bool installed = install(rows);
 }  // namespace

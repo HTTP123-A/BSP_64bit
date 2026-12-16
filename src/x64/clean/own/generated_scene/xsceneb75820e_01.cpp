@@ -26,7 +26,7 @@ void enter_B75820(Cpu& c) {
     case 3: goto atB758EF;
     case 4: goto atB759E7;
     case 5: goto atB7598E;
-    default: x32::trap(c, 0xB7582Fu); return;
+    default: x32::trap(c, game::exe::fn::models::BSP_AnimTrack_OutgoingTangent + 0xF); return;
     }
 atB75836:
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -160,7 +160,7 @@ atB7598E:
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[0] = std::fabs(fpu[0]);
     part<float>(word4, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xD7A310u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A310));
     fpu.push(part<float>(word4, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -174,7 +174,7 @@ atB759CF:
      fpu.drop();
     esi = word14;
     fpu.push(part<float>(word10, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF81F0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF81F0));
     part<float>(word10, 0) = float(fpu.pop());
     { const u32 bits = word10; x0 = {}; x0.u[0] = bits; }
     c.esp = entry + 4; return;
@@ -207,7 +207,7 @@ void enter_B75A20(Cpu& c) {
     case 3: goto atB75A36;
     case 4: goto atB75BDF;
     case 5: goto atB75B86;
-    default: x32::trap(c, 0xB75A2Fu); return;
+    default: x32::trap(c, game::exe::fn::models::BSP_AnimTrack_IncomingTangent + 0xF); return;
     }
 atB75A36:
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -337,7 +337,7 @@ atB75B86:
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[0] = std::fabs(fpu[0]);
     part<float>(word4, 0) = float(fpu.pop());
-    fpu.push(memory<float>(0xD7A310u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A310));
     fpu.push(part<float>(word4, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -351,7 +351,7 @@ atB75BC7:
      fpu.drop();
     esi = word14;
     fpu.push(part<float>(word10, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF81F0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF81F0));
     part<float>(word10, 0) = float(fpu.pop());
     { const u32 bits = word10; x0 = {}; x0.u[0] = bits; }
     c.esp = entry + 4; return;
@@ -372,7 +372,7 @@ void Optimized3dNodeAnimator_InitializeTypeInfo(Optimized3dNodeAnimator* self) {
     if (g_10900C5 == 0) {
         g_10900C5 = 1;
         g_10900E8 = kText_c3dNodeAnimator;
-        exe::TypeInfo_InitializeRoot(0x109DB84u);
+        exe::TypeInfo_InitializeRoot(game::exe::var::scene::rootTypeId);
         g_10900E4.address = g_109DB84.address;
         auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
         const s32 value_4 = counterSingleton->field_4;
@@ -647,18 +647,18 @@ ResourceNameTree* ResourceNameTree_AllocateNode(s32 arg1, s32 arg2, s32 arg3, s3
 }
 
 x32::Rep rows[] = {
-    {0xB75820, "auto_scene", "AnimTrack_OutgoingTangent", enter_B75820},
-    {0xB75A20, "auto_scene", "AnimTrack_IncomingTangent", enter_B75A20},
-    {0xB781F0, "auto_scene", "Optimized3dNodeAnimator_InitializeTypeInfo", GAME_MEMBER(Optimized3dNodeAnimator_InitializeTypeInfo)},
-    {0xB78A90, "auto_scene", "PostprocessNodeTracks_Reserve", GAME_MEMBER(PostprocessNodeTracks_Reserve)},
-    {0xB78D70, "auto_scene", "PostprocessNodeTracks_Resize", GAME_MEMBER(PostprocessNodeTracks_Resize)},
-    {0xB79740, "auto_scene", "AnimationRegistry_RegisterName", GAME_MEMBER(AnimationRegistry_RegisterName)},
-    {0xB79A80, "auto_scene", "AnimationRegistry_Construct", GAME_MEMBER(AnimationRegistry_Construct)},
-    {0xB79B00, "auto_scene", "AnimationRegistry_Destroy", GAME_MEMBER(AnimationRegistry_Destroy)},
-    {0xB7D820, "auto_scene", "ResourceDumpEntries_Resize", GAME_MEMBER(ResourceDumpEntries_Resize)},
-    {0xB7F290, "auto_scene", "ResourceCachePair_ConstructFromOwnedName", GAME_REGISTERS(ResourceCachePair_ConstructFromOwnedName)},
-    {0xB7F340, "auto_scene", "ResourceParserEntry_Construct", GAME_REGISTERS(ResourceParserEntry_Construct)},
-    {0xB7F6A0, "auto_scene", "ResourceNameTree_AllocateNode", GAME_STDCALL(ResourceNameTree_AllocateNode)},
+    {s32(game::exe::fn::models::BSP_AnimTrack_OutgoingTangent), "auto_scene", "AnimTrack_OutgoingTangent", enter_B75820},
+    {s32(game::exe::fn::models::BSP_AnimTrack_IncomingTangent), "auto_scene", "AnimTrack_IncomingTangent", enter_B75A20},
+    {EXE_ROW(fn::render::BSP_Optimized3dNodeAnimator_InitializeTypeInfo), "auto_scene", "Optimized3dNodeAnimator_InitializeTypeInfo", GAME_MEMBER(Optimized3dNodeAnimator_InitializeTypeInfo)},
+    {EXE_ROW(fn::other::BSP_PostprocessNodeTracks_Reserve), "auto_scene", "PostprocessNodeTracks_Reserve", GAME_MEMBER(PostprocessNodeTracks_Reserve)},
+    {EXE_ROW(fn::postprocessNodeTracks::resize), "auto_scene", "PostprocessNodeTracks_Resize", GAME_MEMBER(PostprocessNodeTracks_Resize)},
+    {EXE_ROW(fn::scene::registerName), "auto_scene", "AnimationRegistry_RegisterName", GAME_MEMBER(AnimationRegistry_RegisterName)},
+    {EXE_ROW(fn::models::BSP_AnimationRegistry_Construct), "auto_scene", "AnimationRegistry_Construct", GAME_MEMBER(AnimationRegistry_Construct)},
+    {EXE_ROW(fn::scene::AnimationRegistry_Destroy), "auto_scene", "AnimationRegistry_Destroy", GAME_MEMBER(AnimationRegistry_Destroy)},
+    {EXE_ROW(fn::resourceDumpEntries::resize), "auto_scene", "ResourceDumpEntries_Resize", GAME_MEMBER(ResourceDumpEntries_Resize)},
+    {EXE_ROW(fn::scene::ResourceCachePair_ConstructFromOwnedName), "auto_scene", "ResourceCachePair_ConstructFromOwnedName", GAME_REGISTERS(ResourceCachePair_ConstructFromOwnedName)},
+    {EXE_ROW(fn::scene::ResourceParserEntry_Construct), "auto_scene", "ResourceParserEntry_Construct", GAME_REGISTERS(ResourceParserEntry_Construct)},
+    {EXE_ROW(fn::scene::ResourceNameTree_AllocateNode), "auto_scene", "ResourceNameTree_AllocateNode", GAME_STDCALL(ResourceNameTree_AllocateNode)},
 };
 extern "C" const x32::Fn k3a_00B781F0 = GAME_MEMBER(Optimized3dNodeAnimator_InitializeTypeInfo); extern "C" void k3_00B781F0(x32::Cpu& c) { k3a_00B781F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B78A90 = GAME_MEMBER(PostprocessNodeTracks_Reserve); extern "C" void k3_00B78A90(x32::Cpu& c) { k3a_00B78A90(c); }   // K3 direct target

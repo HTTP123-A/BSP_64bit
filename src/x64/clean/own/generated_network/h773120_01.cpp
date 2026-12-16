@@ -100,7 +100,7 @@ void Session_ReceiveAddPlayer(Session* self, Object_3* object, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x773120, "auto_network", "Session_ReceiveAddPlayer", GAME_MEMBER(Session_ReceiveAddPlayer)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveAddPlayer), "auto_network", "Session_ReceiveAddPlayer", GAME_MEMBER(Session_ReceiveAddPlayer)},
 };
 const bool installed = install(rows);
 }  // namespace

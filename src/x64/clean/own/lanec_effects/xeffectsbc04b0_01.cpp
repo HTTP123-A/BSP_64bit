@@ -1,6 +1,7 @@
 // xeffectsbc04b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsbc04b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xeffectsbc04b0 {
@@ -532,12 +533,12 @@ atBCD1E2:
     ecx = word34;
     edx = word38;
     ebp = word40;
-    memory<u32>(ecx + 0x18) = 0xD653A0u;  // "invalid distance too far back"
+    memory<u32>(ecx + 0x18) = game::exe::var::text::invalid_distance_too_far_back;  // "invalid distance too far back"
     memory<u32>(edx) = 0x1Bu;
     goto atBCD230;
 atBCD1FD:
     eax = word34;
-    memory<u32>(eax + 0x18) = 0xD653C0u;  // "invalid distance code"
+    memory<u32>(eax + 0x18) = game::exe::var::text::invalid_distance_code;  // "invalid distance code"
     goto atBCD226;
 atBCD20A:
     if ((u8(edx) & 0x20u) == 0) goto atBCD21B;
@@ -546,7 +547,7 @@ atBCD20A:
     goto atBCD230;
 atBCD21B:
     eax = word34;
-    memory<u32>(eax + 0x18) = 0xD653D8u;  // "invalid literal/length code"
+    memory<u32>(eax + 0x18) = game::exe::var::text::invalid_literal_length_code;  // "invalid literal/length code"
 atBCD226:
     ecx = word38;
     memory<u32>(ecx) = 0x1Bu;
@@ -601,18 +602,23 @@ void owner_default_slot2() {
 void enter_BC97B0(Cpu& c) { enterPrivate(c, 0, [&] { return function_BC97B0(incoming<s32>(c.eax), incoming<Object_4*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xBC04B0, "lanec_effects", "NativeTaggedBCBD_ReturnZero", GAME_STDCALL(NativeTaggedBCBD_ReturnZero)},
-    {0xBC7AA0, "lanec_effects", "CloudPuff_GetSortKey", GAME_MEMBER(CloudPuff_GetSortKey)},
-    {0xBC94D0, "lanec_effects", "function_BC94D0", GAME_REGISTERS(function_BC94D0)},
-    {0xBC9650, "lanec_effects", "inflateReset", GAME_MEMBER(inflateReset)},
-    {0xBC96A0, "lanec_effects", "inflateInit2", GAME_REGISTERS(inflateInit2)},
-    {0xBC9770, "lanec_effects", "function_BC9770", GAME_REGISTERS(function_BC9770)},
-    {0xBC97B0, "lanec_effects", "function_BC97B0", enter_BC97B0},
-    {0xBCACB0, "lanec_effects", "function_BCACB0", GAME_MEMBER(function_BCACB0)},
-    {0xBCCDD0, "lanec_effects", "sub_BCCDD0", enter_BCCDD0},
-    {0xBD1800, "lanec_effects", "owner_default_slot1", GAME_STDCALL(owner_default_slot1)},
-    {0xBD1810, "lanec_effects", "owner_default_slot2", GAME_STDCALL(owner_default_slot2)},
+    {EXE_ROW(fn::effects::NativeTaggedBCBD_ReturnZero), "lanec_effects", "NativeTaggedBCBD_ReturnZero", GAME_STDCALL(NativeTaggedBCBD_ReturnZero)},
+    {EXE_ROW(fn::ocean::BSP_CloudPuff_GetSortKey), "lanec_effects", "CloudPuff_GetSortKey", GAME_MEMBER(CloudPuff_GetSortKey)},
+    {EXE_ROW(fn::mission::unpack), "lanec_effects", "function_BC94D0", GAME_REGISTERS(function_BC94D0)},
+    {EXE_ROW(fn::scene::inflateReset), "lanec_effects", "inflateReset", GAME_MEMBER(inflateReset)},
+    {EXE_ROW(fn::scene::inflateInit2), "lanec_effects", "inflateInit2", GAME_REGISTERS(inflateInit2)},
+    {EXE_ROW(fn::script::fn_BC9770), "lanec_effects", "function_BC9770", GAME_REGISTERS(function_BC9770)},
+    {s32(game::exe::fn::scene::fn_BC97B0), "lanec_effects", "function_BC97B0", enter_BC97B0},
+    {EXE_ROW(fn::scene::fn_BCACB0), "lanec_effects", "function_BCACB0", GAME_MEMBER(function_BCACB0)},
+    {s32(game::exe::fn::scene::fn_BCCDD0), "lanec_effects", "sub_BCCDD0", enter_BCCDD0},
+    {EXE_ROW(fn::effects::owner_default_slot1), "lanec_effects", "owner_default_slot1", GAME_STDCALL(owner_default_slot1)},
+    {EXE_ROW(fn::effects::owner_default_slot2), "lanec_effects", "owner_default_slot2", GAME_STDCALL(owner_default_slot2)},
 };
+extern "C" const x32::Fn k3a_00BC7AA0 = GAME_MEMBER(CloudPuff_GetSortKey); extern "C" void k3_00BC7AA0(x32::Cpu& c) { k3a_00BC7AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC9650 = GAME_MEMBER(inflateReset); extern "C" void k3_00BC9650(x32::Cpu& c) { k3a_00BC9650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC96A0 = GAME_REGISTERS(inflateInit2); extern "C" void k3_00BC96A0(x32::Cpu& c) { k3a_00BC96A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC9770 = GAME_REGISTERS(function_BC9770); extern "C" void k3_00BC9770(x32::Cpu& c) { k3a_00BC9770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BCACB0 = GAME_MEMBER(function_BCACB0); extern "C" void k3_00BCACB0(x32::Cpu& c) { k3a_00BCACB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

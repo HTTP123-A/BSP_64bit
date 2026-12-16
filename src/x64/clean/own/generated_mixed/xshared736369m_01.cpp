@@ -11,18 +11,18 @@ void enter_736369(Cpu& c) {
     using namespace plain;
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
     u32& esp = c.esp;
-    ecx = memory<u32>(0xF8BF44u);
+    ecx = memory<u32>(game::exe::var::data::registry);
     if (ecx == 0) goto at73637B;
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
     push(c, 1);
-    enter(c, esp, eax, 0x73637Bu);
+    enter(c, esp, eax, game::exe::fn::shared::fn_736369 + 0x12);
 at73637B:
-    memory<u32>(0xF8BF44u) = 0;
+    memory<u32>(game::exe::var::data::registry) = 0;
     if (esi == 0) goto at736394;
     memory<u32>(esi + 0x18) += 0xFFFFFFFFu;
     push(c, esi);
-    enter(c, esp, memory<u32>(0xCE2210u), 0x736394u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::shared::fn_736369 + 0x2B);
 at736394:
     esi = pop(c);
     ecx = memory<u32>(esp + 8);
@@ -32,7 +32,7 @@ at736394:
 }
 
 x32::Rep rows[] = {
-    {0x736369, "auto_mixed", "sub_736369", enter_736369},
+    {s32(game::exe::fn::shared::fn_736369), "auto_mixed", "sub_736369", enter_736369},
 };
 const bool installed = install(rows);
 }  // namespace

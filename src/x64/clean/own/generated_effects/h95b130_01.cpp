@@ -43,7 +43,7 @@ void ElementVector_InsertCopies(ElementVector* self, u32 /* vector of the iterat
 }
 
 x32::Rep rows[] = {
-    {0x95B130, "auto_effects", "ElementVector_InsertCopies", GAME_MEMBER(ElementVector_InsertCopies)},
+    {EXE_ROW(fn::effects::ElementVector_InsertCopies), "auto_effects", "ElementVector_InsertCopies", GAME_MEMBER(ElementVector_InsertCopies)},
 };
 extern "C" const x32::Fn k3a_0095B130 = GAME_MEMBER(ElementVector_InsertCopies); extern "C" void k3_0095B130(x32::Cpu& c) { k3a_0095B130(c); }   // K3 direct target
 const bool installed = install(rows);

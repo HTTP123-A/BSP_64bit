@@ -106,14 +106,14 @@ void CameraMover_Release(CameraMover* self) {
 s32 UnitInstance_NamePointerOrFallback(LargeReconPlaneUnitInstance* self) {
     const s32 value_158 = self->field_158;
     if (value_158 != 0) return value_158;
-    return 0xe1767d;
+    return s32(game::exe::var::data::data_E1767D);
 }
 
 // 42E960
 char* Entity_GetName(AnimEntity* self) {
     auto* p = self->field_15C.length == 0 ? self->field_158.get() : self->field_15C.characters.get();
     if (p) return p;
-    return pointer<char>(0xE1767D);
+    return pointer<char>(game::exe::var::data::data_E1767D);
 }
 
 // 42FEE0
@@ -249,31 +249,31 @@ s32 ClassId4E_IsKindOf_BombView(BombViewCamera* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x42C560, "lanec_camera_and_input", "CameraMover_GetChaseMatrix", GAME_MEMBER(CameraMover_GetChaseMatrix)},
-    {0x42CD40, "lanec_camera_and_input", "function_42CD40", GAME_STDCALL(function_42CD40)},
-    {0x42D680, "lanec_camera_and_input", "Entity_PredictPosition", GAME_MEMBER(Entity_PredictPosition)},
-    {0x42D700, "lanec_camera_and_input", "Matrix_ReturnIdentity4x4", GAME_STDCALL(Matrix_ReturnIdentity4x4)},
-    {0x42D770, "lanec_camera_and_input", "Entity_GetIdentityMatrix", GAME_STDCALL(Entity_GetIdentityMatrix)},
-    {0x42D800, "lanec_camera_and_input", "CameraMover_ClearByteC", GAME_STDCALL(CameraMover_ClearByteC)},
-    {0x42D810, "lanec_camera_and_input", "Entity_PickBodyFrameAimPoint_OriginStub", GAME_STDCALL(Entity_PickBodyFrameAimPoint_OriginStub)},
-    {0x42DBA0, "lanec_camera_and_input", "CameraMover_Release", GAME_MEMBER(CameraMover_Release)},
-    {0x42E950, "lanec_camera_and_input", "UnitInstance_NamePointerOrFallback", GAME_MEMBER(UnitInstance_NamePointerOrFallback)},
-    {0x42E960, "lanec_camera_and_input", "Entity_GetName", GAME_MEMBER(Entity_GetName)},
-    {0x42FEE0, "lanec_camera_and_input", "TorpedoViewCamera_SetTarget", GAME_MEMBER(TorpedoViewCamera_SetTarget)},
-    {0x4313D0, "lanec_camera_and_input", "Entity_SetName", GAME_MEMBER(Entity_SetName)},
-    {0x431410, "lanec_camera_and_input", "Entity_SetLocalMatrix", GAME_MEMBER(Entity_SetLocalMatrix)},
-    {0x4322C0, "lanec_camera_and_input", "function_4322C0", GAME_MEMBER(function_4322C0)},
-    {0x432480, "lanec_camera_and_input", "Entity_AppendSelfAsSubEntity", GAME_MEMBER(Entity_AppendSelfAsSubEntity)},
-    {0x435120, "lanec_camera_and_input", "TorpedoViewCamera_Construct", GAME_MEMBER(TorpedoViewCamera_Construct)},
-    {0x4351B0, "lanec_camera_and_input", "function_4351B0", GAME_MEMBER(function_4351B0)},
-    {0x4351C0, "lanec_camera_and_input", "function_4351C0", GAME_MEMBER(function_4351C0)},
-    {0x4351D0, "lanec_camera_and_input", "function_4351D0", GAME_MEMBER(function_4351D0)},
-    {0x4351E0, "lanec_camera_and_input", "ClassId4E_IsKindOf_TorpedoView", GAME_MEMBER(ClassId4E_IsKindOf_TorpedoView)},
-    {0x435320, "lanec_camera_and_input", "BombViewCamera_GetViewKind", GAME_STDCALL(BombViewCamera_GetViewKind)},
-    {0x435330, "lanec_camera_and_input", "function_435330", GAME_MEMBER(function_435330)},
-    {0x435340, "lanec_camera_and_input", "Compiler_BombViewSecondaryDeleteAdjustor", GAME_MEMBER(Compiler_BombViewSecondaryDeleteAdjustor)},
-    {0x435350, "lanec_camera_and_input", "function_435350", GAME_MEMBER(function_435350)},
-    {0x435360, "lanec_camera_and_input", "ClassId4E_IsKindOf_BombView", GAME_MEMBER(ClassId4E_IsKindOf_BombView)},
+    {EXE_ROW(fn::camera_and_input::CameraMover_GetChaseMatrix), "lanec_camera_and_input", "CameraMover_GetChaseMatrix", GAME_MEMBER(CameraMover_GetChaseMatrix)},
+    {EXE_ROW(fn::camera_and_input::function_42CD40), "lanec_camera_and_input", "function_42CD40", GAME_STDCALL(function_42CD40)},
+    {EXE_ROW(fn::camera_and_input::Entity_PredictPosition), "lanec_camera_and_input", "Entity_PredictPosition", GAME_MEMBER(Entity_PredictPosition)},
+    {EXE_ROW(fn::camera_and_input::Matrix_ReturnIdentity4x4), "lanec_camera_and_input", "Matrix_ReturnIdentity4x4", GAME_STDCALL(Matrix_ReturnIdentity4x4)},
+    {EXE_ROW(fn::camera_and_input::Entity_GetIdentityMatrix), "lanec_camera_and_input", "Entity_GetIdentityMatrix", GAME_STDCALL(Entity_GetIdentityMatrix)},
+    {EXE_ROW(fn::camera_and_input::CameraMover_ClearByteC), "lanec_camera_and_input", "CameraMover_ClearByteC", GAME_STDCALL(CameraMover_ClearByteC)},
+    {EXE_ROW(fn::camera_and_input::Entity_PickBodyFrameAimPoint_OriginStub), "lanec_camera_and_input", "Entity_PickBodyFrameAimPoint_OriginStub", GAME_STDCALL(Entity_PickBodyFrameAimPoint_OriginStub)},
+    {EXE_ROW(fn::camera_and_input::CameraMover_Release), "lanec_camera_and_input", "CameraMover_Release", GAME_MEMBER(CameraMover_Release)},
+    {EXE_ROW(fn::camera_and_input::UnitInstance_NamePointerOrFallback), "lanec_camera_and_input", "UnitInstance_NamePointerOrFallback", GAME_MEMBER(UnitInstance_NamePointerOrFallback)},
+    {EXE_ROW(fn::camera_and_input::Entity_GetName), "lanec_camera_and_input", "Entity_GetName", GAME_MEMBER(Entity_GetName)},
+    {EXE_ROW(fn::weapons::BSP_TorpedoViewCamera_SetTarget), "lanec_camera_and_input", "TorpedoViewCamera_SetTarget", GAME_MEMBER(TorpedoViewCamera_SetTarget)},
+    {EXE_ROW(fn::camera_and_input::Entity_SetName), "lanec_camera_and_input", "Entity_SetName", GAME_MEMBER(Entity_SetName)},
+    {EXE_ROW(fn::camera_and_input::Entity_SetLocalMatrix), "lanec_camera_and_input", "Entity_SetLocalMatrix", GAME_MEMBER(Entity_SetLocalMatrix)},
+    {EXE_ROW(fn::shared::fn_4322C0), "lanec_camera_and_input", "function_4322C0", GAME_MEMBER(function_4322C0)},
+    {EXE_ROW(fn::camera_and_input::Entity_AppendSelfAsSubEntity), "lanec_camera_and_input", "Entity_AppendSelfAsSubEntity", GAME_MEMBER(Entity_AppendSelfAsSubEntity)},
+    {EXE_ROW(fn::weapons::BSP_TorpedoViewCamera_Construct), "lanec_camera_and_input", "TorpedoViewCamera_Construct", GAME_MEMBER(TorpedoViewCamera_Construct)},
+    {EXE_ROW(fn::camera_and_input::function_4351B0), "lanec_camera_and_input", "function_4351B0", GAME_MEMBER(function_4351B0)},
+    {EXE_ROW(fn::camera_and_input::function_4351C0), "lanec_camera_and_input", "function_4351C0", GAME_MEMBER(function_4351C0)},
+    {EXE_ROW(fn::camera_and_input::function_4351D0), "lanec_camera_and_input", "function_4351D0", GAME_MEMBER(function_4351D0)},
+    {EXE_ROW(fn::camera_and_input::ClassId4E_IsKindOf_TorpedoView), "lanec_camera_and_input", "ClassId4E_IsKindOf_TorpedoView", GAME_MEMBER(ClassId4E_IsKindOf_TorpedoView)},
+    {EXE_ROW(fn::camera_and_input::BombViewCamera_GetViewKind), "lanec_camera_and_input", "BombViewCamera_GetViewKind", GAME_STDCALL(BombViewCamera_GetViewKind)},
+    {EXE_ROW(fn::camera_and_input::function_435330), "lanec_camera_and_input", "function_435330", GAME_MEMBER(function_435330)},
+    {EXE_ROW(fn::camera_and_input::Compiler_BombViewSecondaryDeleteAdjustor), "lanec_camera_and_input", "Compiler_BombViewSecondaryDeleteAdjustor", GAME_MEMBER(Compiler_BombViewSecondaryDeleteAdjustor)},
+    {EXE_ROW(fn::camera_and_input::function_435350), "lanec_camera_and_input", "function_435350", GAME_MEMBER(function_435350)},
+    {EXE_ROW(fn::camera_and_input::ClassId4E_IsKindOf_BombView), "lanec_camera_and_input", "ClassId4E_IsKindOf_BombView", GAME_MEMBER(ClassId4E_IsKindOf_BombView)},
 };
 const bool installed = install(rows);
 }  // namespace

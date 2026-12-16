@@ -50,7 +50,7 @@ void function_4902B0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -65,7 +65,7 @@ void function_490D50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -87,7 +87,7 @@ void function_491100() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -239,18 +239,18 @@ ListChildNode* ListChildNode_Construct(ListChildNode* self, ListChildNode* listC
 void enter_48F5D0(Cpu& c) { enterPrivate(c, 2, [&] { return ScenePropertyBag_GetFloatOrDefault(incoming<ScenePropertyBag*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<float>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x48EE90, "auto_scene", "TrafficPathSet_Destruct", GAME_MEMBER(TrafficPathSet_Destruct)},
-    {0x48F5D0, "auto_scene", "ScenePropertyBag_GetFloatOrDefault", enter_48F5D0},
-    {0x4902B0, "auto_scene", "function_4902B0", GAME_STDCALL(function_4902B0)},
-    {0x490D50, "auto_scene", "function_490D50", GAME_STDCALL(function_490D50)},
-    {0x491070, "auto_scene", "function_491070", GAME_STDCALL(function_491070)},
-    {0x491100, "auto_scene", "function_491100", GAME_STDCALL(function_491100)},
-    {0x4913B0, "auto_scene", "function_4913B0", GAME_CDECL(function_4913B0)},
-    {0x494EF0, "auto_scene", "function_494EF0", GAME_MEMBER(function_494EF0)},
-    {0x495BA0, "auto_scene", "function_495BA0", GAME_MEMBER(function_495BA0)},
-    {0x496580, "auto_scene", "function_496580", GAME_MEMBER(function_496580)},
-    {0x496670, "auto_scene", "function_496670", GAME_CDECL(function_496670)},
-    {0x496920, "auto_scene", "ListChildNode_Construct", GAME_MEMBER(ListChildNode_Construct)},
+    {EXE_ROW(fn::other::BSP_TrafficPathSet_Destruct), "auto_scene", "TrafficPathSet_Destruct", GAME_MEMBER(TrafficPathSet_Destruct)},
+    {s32(game::exe::fn::other::BSP_ScenePropertyBag_GetFloatOrDefault), "auto_scene", "ScenePropertyBag_GetFloatOrDefault", enter_48F5D0},
+    {EXE_ROW(fn::scene::fn_4902B0), "auto_scene", "function_4902B0", GAME_STDCALL(function_4902B0)},
+    {EXE_ROW(fn::scene::fn_490D50), "auto_scene", "function_490D50", GAME_STDCALL(function_490D50)},
+    {EXE_ROW(fn::scene::function_491070), "auto_scene", "function_491070", GAME_STDCALL(function_491070)},
+    {EXE_ROW(fn::scene::fn_491100), "auto_scene", "function_491100", GAME_STDCALL(function_491100)},
+    {EXE_ROW(fn::scene::fn_4913B0), "auto_scene", "function_4913B0", GAME_CDECL(function_4913B0)},
+    {EXE_ROW(fn::scene::fn_494EF0), "auto_scene", "function_494EF0", GAME_MEMBER(function_494EF0)},
+    {EXE_ROW(fn::scene::function_495BA0), "auto_scene", "function_495BA0", GAME_MEMBER(function_495BA0)},
+    {EXE_ROW(fn::scene::fn_496580), "auto_scene", "function_496580", GAME_MEMBER(function_496580)},
+    {EXE_ROW(fn::scene::fn_496670), "auto_scene", "function_496670", GAME_CDECL(function_496670)},
+    {EXE_ROW(fn::other::BSP_ListChildNode_Construct), "auto_scene", "ListChildNode_Construct", GAME_MEMBER(ListChildNode_Construct)},
 };
 extern "C" const x32::Fn k3a_004902B0 = GAME_STDCALL(function_4902B0); extern "C" void k3_004902B0(x32::Cpu& c) { k3a_004902B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00490D50 = GAME_STDCALL(function_490D50); extern "C" void k3_00490D50(x32::Cpu& c) { k3a_00490D50(c); }   // K3 direct target

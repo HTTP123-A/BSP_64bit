@@ -25,7 +25,7 @@ MusicOverSubscription* MusicOverSubscription_Construct(MusicOverSubscription* se
 }
 
 x32::Rep rows[] = {
-    {0x97CF20, "auto_sound", "MusicOverSubscription_Construct", GAME_MEMBER(MusicOverSubscription_Construct)},
+    {EXE_ROW(fn::sound::MusicOverSubscription_Construct), "auto_sound", "MusicOverSubscription_Construct", GAME_MEMBER(MusicOverSubscription_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

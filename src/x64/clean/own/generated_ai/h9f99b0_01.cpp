@@ -18,7 +18,7 @@ s32 PilotBot_OpportunisticRocketRangeSlot(PilotBot* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9F99B0, "auto_ai", "PilotBot_OpportunisticRocketRangeSlot", GAME_MEMBER(PilotBot_OpportunisticRocketRangeSlot)},
+    {EXE_ROW(fn::weapons::BSP_PilotBot_OpportunisticRocketRangeSlot), "auto_ai", "PilotBot_OpportunisticRocketRangeSlot", GAME_MEMBER(PilotBot_OpportunisticRocketRangeSlot)},
 };
 extern "C" const x32::Fn k3a_009F99B0 = GAME_MEMBER(PilotBot_OpportunisticRocketRangeSlot); extern "C" void k3_009F99B0(x32::Cpu& c) { k3a_009F99B0(c); }   // K3 direct target
 const bool installed = install(rows);

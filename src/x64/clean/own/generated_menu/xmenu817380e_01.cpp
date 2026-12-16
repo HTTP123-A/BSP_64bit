@@ -91,7 +91,7 @@ s32 text_buffer_append_format(BSP* self, s32 arg1, s32 arg2) {
 FixedStringBuilder* FixedStringBuilder_AppendNativeString(FixedStringBuilder* self, Object_7* object) {
     const s32 value_0 = object->field_0;
     s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = 0xf8756c;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_F8756C;
     auto* child_C = self->field_C.get();
     if (addressOf(child_C + value_0) <= self->field_8) {
         std::memcpy(child_C + self->field_4, pointer<void>(value_4), u32(value_0));
@@ -116,12 +116,12 @@ String* variant_to_short_text(Object_8* self, s32 extra, String* string) {
             exe::NativeString_Assign(string, kText_Map);
             return string;
         }
-        exe::NativeString_Assign(string, 0xce3a0c);
+        exe::NativeString_Assign(string, s32(game::exe::var::strings::empty));
         return string;
     }
-    exe::NativeString_Assign(&string2, 0xce436c);
+    exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE436C));
     String string3{};
-    exe::NativeString_Concat(exe::NativeString_ConstructPrefixedHeader(&string3, 0xce436c, extra, self->field_8), string, &string2);
+    exe::NativeString_Concat(exe::NativeString_ConstructPrefixedHeader(&string3, s32(game::exe::var::rdata::rdata_CE436C), extra, self->field_8), string, &string2);
     string3.destroy();
     string2.destroy();
     return string;
@@ -137,7 +137,7 @@ void variant_append_text(Object_10* self, String* string) {
     }
     String string2{};
     if (value_4 == 1) {
-        exe::NativeString_Assign(&string2, 0xce436c);
+        exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE436C));
         Object_11* length2 = pointer<Object_11>(string2.length);
         if (length2) {
             Object_11* length3 = pointer<Object_11>(string->length);
@@ -156,7 +156,7 @@ void variant_append_text(Object_10* self, String* string) {
             exe::NativeString_Resize(string, advance(length4, value), 1);
             std::memcpy(string->characters.get() + s32(addressOf(length4)), pointer<void>(part<s32>(child_8->items_1, 3)), u32(value));
         }
-        exe::NativeString_Assign(&string2, 0xce436c);
+        exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE436C));
         Object_11* length5 = pointer<Object_11>(string2.length);
         auto* characters2 = string2.characters.get();
         if (length5) {
@@ -172,7 +172,7 @@ void variant_append_text(Object_10* self, String* string) {
     else {
         String string5{};
         if (value_4 == 5) {
-            exe::NativeString_Assign(&string2, 0xce4d38);
+            exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE4D38));
             exe::NativeString_Append(string, &string2);
             string2.destroy();
             auto* child_82 = self->field_8.get();
@@ -193,7 +193,7 @@ void variant_append_text(Object_10* self, String* string) {
                     std::memcpy(string->characters.get() + s32(addressOf(length7)), pointer<void>(part<s32>(text2->items_1, 3)), u32(value2));
                 }
                 string3.destroy();
-                exe::NativeString_Assign(&string4, 0xce55bc);
+                exe::NativeString_Assign(&string4, s32(game::exe::var::rdata::rdata_CE55BC));
                 Object_11* length8 = pointer<Object_11>(string4.length);
                 auto* characters4 = string4.characters.get();
                 if (length8) {
@@ -207,7 +207,7 @@ void variant_append_text(Object_10* self, String* string) {
                 }
                 auto* characters5 = string2.characters.get();
                 exe::variant_append_text(characters5 + 28, text2, string);
-                exe::NativeString_Assign(&string5, 0xce5698);
+                exe::NativeString_Assign(&string5, s32(game::exe::var::rdata::rdata_CE5698));
                 Object_11* length9 = pointer<Object_11>(string5.length);
                 auto* characters6 = string5.characters.get();
                 if (length9) {
@@ -223,7 +223,7 @@ void variant_append_text(Object_10* self, String* string) {
                 child_82 = pointer<Object_11>(string2.length);
                 characters3 = string2.characters.get();
             }
-            exe::NativeString_Assign(&string5, 0xce4cd4);
+            exe::NativeString_Assign(&string5, s32(game::exe::var::rdata::rdata_CE4CD4));
             Object_11* length11 = pointer<Object_11>(string5.length);
             auto* characters7 = string5.characters.get();
             if (length11) {
@@ -270,18 +270,18 @@ void Game_PlayNamedMovie(Game* self, s32 goToDebrief) {
 void enter_885470(Cpu& c) { enterPrivate(c, 1, [&] { return variant_to_short_text(incoming<Object_8*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<String*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x817380, "auto_menu", "Unit_BroadcastControlledPartFlag", GAME_MEMBER(Unit_BroadcastControlledPartFlag)},
-    {0x846FD0, "auto_menu", "function_846FD0", GAME_MEMBER(function_846FD0)},
-    {0x851E90, "auto_menu", "FixedStringBuilder_Construct", GAME_MEMBER(FixedStringBuilder_Construct)},
-    {0x851EC0, "auto_menu", "FixedStringBuilder_Destruct", GAME_MEMBER(FixedStringBuilder_Destruct)},
-    {0x851F20, "auto_menu", "function_851F20", GAME_MEMBER(function_851F20)},
-    {0x851F50, "auto_menu", "FixedStringBuilder_AppendCString", GAME_MEMBER(FixedStringBuilder_AppendCString)},
-    {0x851FA0, "auto_menu", "FixedStringBuilder_AppendInteger", GAME_MEMBER(FixedStringBuilder_AppendInteger)},
-    {0x8520D0, "auto_menu", "text_buffer_append_format", GAME_MEMBER(text_buffer_append_format)},
-    {0x852140, "auto_menu", "FixedStringBuilder_AppendNativeString", GAME_MEMBER(FixedStringBuilder_AppendNativeString)},
-    {0x885470, "auto_menu", "variant_to_short_text", enter_885470},
-    {0x8855B0, "auto_menu", "variant_append_text", GAME_MEMBER(variant_append_text)},
-    {0x89A390, "auto_menu", "Game_PlayNamedMovie", GAME_REGISTERS(Game_PlayNamedMovie)},
+    {EXE_ROW(fn::menu::Unit_BroadcastControlledPartFlag), "auto_menu", "Unit_BroadcastControlledPartFlag", GAME_MEMBER(Unit_BroadcastControlledPartFlag)},
+    {EXE_ROW(fn::menu::fn_846FD0), "auto_menu", "function_846FD0", GAME_MEMBER(function_846FD0)},
+    {EXE_ROW(fn::other::BSP_FixedStringBuilder_Construct), "auto_menu", "FixedStringBuilder_Construct", GAME_MEMBER(FixedStringBuilder_Construct)},
+    {EXE_ROW(fn::other::BSP_FixedStringBuilder_Destruct), "auto_menu", "FixedStringBuilder_Destruct", GAME_MEMBER(FixedStringBuilder_Destruct)},
+    {EXE_ROW(fn::menu::function_851F20), "auto_menu", "function_851F20", GAME_MEMBER(function_851F20)},
+    {EXE_ROW(fn::other::BSP_FixedStringBuilder_AppendCString), "auto_menu", "FixedStringBuilder_AppendCString", GAME_MEMBER(FixedStringBuilder_AppendCString)},
+    {EXE_ROW(fn::other::BSP_FixedStringBuilder_AppendInteger), "auto_menu", "FixedStringBuilder_AppendInteger", GAME_MEMBER(FixedStringBuilder_AppendInteger)},
+    {EXE_ROW(fn::menu::text_buffer_append_format), "auto_menu", "text_buffer_append_format", GAME_MEMBER(text_buffer_append_format)},
+    {EXE_ROW(fn::other::BSP_FixedStringBuilder_AppendNativeString), "auto_menu", "FixedStringBuilder_AppendNativeString", GAME_MEMBER(FixedStringBuilder_AppendNativeString)},
+    {s32(game::exe::fn::hud::variant_to_short_text_00885470), "auto_menu", "variant_to_short_text", enter_885470},
+    {EXE_ROW(fn::hud::variant_append_text_008855b0), "auto_menu", "variant_append_text", GAME_MEMBER(variant_append_text)},
+    {EXE_ROW(fn::game::playNamedMovie), "auto_menu", "Game_PlayNamedMovie", GAME_REGISTERS(Game_PlayNamedMovie)},
 };
 extern "C" const x32::Fn k3a_00846FD0 = GAME_MEMBER(function_846FD0); extern "C" void k3_00846FD0(x32::Cpu& c) { k3a_00846FD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00851E90 = GAME_MEMBER(FixedStringBuilder_Construct); extern "C" void k3_00851E90(x32::Cpu& c) { k3a_00851E90(c); }   // K3 direct target

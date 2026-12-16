@@ -81,7 +81,7 @@ void DynRing_PrepareChain(Object_1* object) {
 void enter_C4D370(Cpu& c) { enterPrivate(c, 0, [&] { return DynRing_PrepareChain(incoming<Object_1*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xC4D370, "lanec_physics", "DynRing_PrepareChain", enter_C4D370},
+    {s32(game::exe::fn::other::BSP_DynRing_PrepareChain_00C4D370), "lanec_physics", "DynRing_PrepareChain", enter_C4D370},
 };
 const bool installed = install(rows);
 }  // namespace

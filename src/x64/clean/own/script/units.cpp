@@ -19,11 +19,11 @@ void setNumbering(Call& call) {
 }
 struct NationMessage : Message {
     int32_t nation;
-    explicit NationMessage(int32_t nation_) : Message(128, 0xD032FC), nation(nation_) {}
+    explicit NationMessage(int32_t nation_) : Message(128, ::game::exe::vtable::SessionMessage3), nation(nation_) {}
 };
 struct SideMessage : Message {
     int32_t side;
-    explicit SideMessage(int32_t side_) : Message(127, 0xD032E8), side(side_) {}
+    explicit SideMessage(int32_t side_) : Message(127, ::game::exe::vtable::LuaBinding8), side(side_) {}
 };
 void setRace(Call& call) {
     Unit* const unit = call.object(0);
@@ -238,7 +238,7 @@ struct RoleMessage : Message {
     uint8_t unknown20 = 0, unknown21[3];
     int32_t player, role, unknown2C = 1;
     uint8_t unknown30 = 1, unknown31[3];
-    RoleMessage(int32_t player_, int32_t role_) : Message(75, 0xD02C90), player(player_), role(role_) {}
+    RoleMessage(int32_t player_, int32_t role_) : Message(75, ::game::exe::vtable::RoleMessage), player(player_), role(role_) {}
 };
 void enterPlayerToRole(Call& call) {
     if (const Unit* const unit = call.pointed(0)) send(unit, RoleMessage(call.integer(1), call.integer(2)), kUsual);

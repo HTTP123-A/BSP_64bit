@@ -16,7 +16,7 @@ void MovCam_ShowDumpMessage(MovCam* self, s32 quarterTurns) {
 }
 
 x32::Rep rows[] = {
-    {0x5CBA50, "auto_camera_and_input", "MovCam_ShowDumpMessage", GAME_MEMBER(MovCam_ShowDumpMessage)},
+    {EXE_ROW(fn::other::BSP_MovCam_ShowDumpMessage), "auto_camera_and_input", "MovCam_ShowDumpMessage", GAME_MEMBER(MovCam_ShowDumpMessage)},
 };
 extern "C" const x32::Fn k3a_005CBA50 = GAME_MEMBER(MovCam_ShowDumpMessage); extern "C" void k3_005CBA50(x32::Cpu& c) { k3a_005CBA50(c); }   // K3 direct target
 const bool installed = install(rows);

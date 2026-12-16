@@ -15,7 +15,7 @@ void Color_LinearizeRgbGamma22(Colour* colour) {
 }
 
 x32::Rep rows[] = {
-    {0x4E5C00, "auto_render", "Color_LinearizeRgbGamma22", GAME_MEMBER(Color_LinearizeRgbGamma22)},
+    {EXE_ROW(fn::render::BSP_Color_LinearizeRgbGamma22), "auto_render", "Color_LinearizeRgbGamma22", GAME_MEMBER(Color_LinearizeRgbGamma22)},
 };
 extern "C" const x32::Fn k3a_004E5C00 = GAME_MEMBER(Color_LinearizeRgbGamma22); extern "C" void k3_004E5C00(x32::Cpu& c) { k3a_004E5C00(c); }   // K3 direct target
 const bool installed = install(rows);

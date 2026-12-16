@@ -142,7 +142,7 @@ void MissionClock_ResetState(float x1) {
 void Game_RunExtraFixedStep(Game* self) {
     Object_19* object = pointer<Object_19>(u8(addressOf(self)));
     exe::MissionLuaHost_DrainQueuedCalls(g_E188A8->items_18CC[79]);
-    if (u8(addressOf(object)) == 0) exe::EntityThinkList_RunDue(0x3d4ccccd);
+    if (u8(addressOf(object)) == 0) exe::EntityThinkList_RunDue(s32(floatBits(0.05f)));
     auto* object_20 = g_E188A8.get();
     if (object_20 && at<u8>(object_20->items_18CC[64], 1196) != 0) {
         const float x = u8(addressOf(object)) == 0 ? 0.05f : 0.0f;
@@ -197,9 +197,9 @@ void Game_RunFixedSimulationSteps(float scaledDelta) {
                     g_F876A4 = 0.05f + g_F876A4;
                     g_F876A1 = 1;
                     g_F876B8 = g_E0B6CC;
-                    g_E0B6CC = u16(1 - u16(global<s32>(0xE0B6CC)));
-                    exe::Recon_ServicePeriodicRefresh(0x3d4ccccd);
-                    auto* object = pointer<Object_24>(0xF876F4);
+                    g_E0B6CC = u16(1 - u16(global<s32>(game::exe::var::planes::nextStep)));
+                    exe::Recon_ServicePeriodicRefresh(s32(floatBits(0.05f)));
+                    auto* object = pointer<Object_24>(game::exe::var::data::data_F876F4);
                     s32 value7 = 5;
                     for (;;) {
                         child_8 = pointer<Object_24>(at<s32>(object, -44));
@@ -224,7 +224,7 @@ void Game_RunFixedSimulationSteps(float scaledDelta) {
                         if (value7 == 1) break;
                         value7 = value;
                     }
-                    auto* object2 = pointer<Object_25>(0xF876F4);
+                    auto* object2 = pointer<Object_25>(game::exe::var::data::data_F876F4);
                     s32 value8 = 5;
                     for (;;) {
                         child_82 = pointer<Object_25>(at<s32>(object2, -44));
@@ -249,7 +249,7 @@ void Game_RunFixedSimulationSteps(float scaledDelta) {
                         if (value8 == 1) break;
                         value8 = value2;
                     }
-                    auto* object3 = pointer<Object_19>(0xF876F4);
+                    auto* object3 = pointer<Object_19>(game::exe::var::data::data_F876F4);
                     s32 value9 = 5;
                     for (;;) {
                         child_83 = pointer<Object_19>(at<s32>(object3, -44));
@@ -274,20 +274,20 @@ void Game_RunFixedSimulationSteps(float scaledDelta) {
                         if (value9 == 1) break;
                         value9 = value3;
                     }
-                    exe::DYN_PhysicsWorld_Simulate(g_E188A8->dyn_18, 0x3d4ccccd);
-                    exe::GameDynamicsList_ApplyBuoyancyStep(g_E188A8->gameDynamicsList_30, 0x3d4ccccd);
-                    exe::SpatialIndex_RefreshMovedNodes(exe::SpatialIndex_GetSingleton(0), object3, 0x3d4ccccd);
+                    exe::DYN_PhysicsWorld_Simulate(g_E188A8->dyn_18, s32(floatBits(0.05f)));
+                    exe::GameDynamicsList_ApplyBuoyancyStep(g_E188A8->gameDynamicsList_30, s32(floatBits(0.05f)));
+                    exe::SpatialIndex_RefreshMovedNodes(exe::SpatialIndex_GetSingleton(0), object3, s32(floatBits(0.05f)));
                     exe::FixedStepCallbackList_Run();
                     exe::DeferredEntityEventQueue_Drain();
                     exe::MissionLuaHost_DrainQueuedCalls(g_E188A8->items_18CC[79]);
-                    exe::EntityThinkList_RunDue(0x3d4ccccd);
+                    exe::EntityThinkList_RunDue(s32(floatBits(0.05f)));
                     auto* object_202 = g_E188A8.get();
                     if (object_202 && at<u8>(object_202->items_18CC[64], 1196) != 0) {
-                        exe::Session_PumpStep(&object_202->field_1EF0, 0x3d4ccccd);
+                        exe::Session_PumpStep(&object_202->field_1EF0, s32(floatBits(0.05f)));
                         exe::Replication_ApplyPendingEntityCreates();
                         exe::TickRegistry_FlushPendingGroups();
                         exe::SEntity_InitAll(0, object3);
-                        exe::Session_FlushOutboundStep(&g_E188A8->field_1EF0, 0x3d4ccccd, 1);
+                        exe::Session_FlushOutboundStep(&g_E188A8->field_1EF0, s32(floatBits(0.05f)), 1);
                     }
                     exe::DeferredEntityEventQueue_Drain();
                     exe::EntityEventQueues_FlushPending();
@@ -302,7 +302,7 @@ void Game_RunFixedSimulationSteps(float scaledDelta) {
             if (scaledDelta > 0.0f && g_F876AC > 0.0f) {
                 auto* descriptor = exe::StepJobInterpolation_GetDescriptor(0);
                 descriptor->field_8 = g_F876AC;
-                auto* object4 = pointer<Object_33>(0xF876F4);
+                auto* object4 = pointer<Object_33>(game::exe::var::data::data_F876F4);
                 s32 value10 = 5;
                 Object_29* singleton7{};
                 for (;;) {
@@ -342,18 +342,18 @@ void Game_RunFixedSimulationSteps(float scaledDelta) {
 }
 
 x32::Rep rows[] = {
-    {0x7F8180, "auto_mission", "GameParticipant_ReleaseReferences", GAME_MEMBER(GameParticipant_ReleaseReferences)},
-    {0x7FF9D0, "auto_mission", "RaceRecord_Construct", GAME_MEMBER(RaceRecord_Construct)},
-    {0x7FF9F0, "auto_mission", "RaceRecord_Destroy", GAME_MEMBER(RaceRecord_Destroy)},
-    {0x7FFB10, "auto_mission", "RaceRecord_ScalarDelete", GAME_MEMBER(RaceRecord_ScalarDelete)},
-    {0x803510, "auto_mission", "Party_RelativeTo", GAME_REGISTERS(Party_RelativeTo)},
-    {0x805990, "auto_mission", "Party_FromName", GAME_STDCALL(Party_FromName)},
-    {0x811960, "auto_mission", "UnitHeadingCommand_SetLimitedTarget", GAME_MEMBER(UnitHeadingCommand_SetLimitedTarget)},
-    {0x815520, "auto_mission", "HelmCommand_WriteThrustAndTurn", GAME_MEMBER(HelmCommand_WriteThrustAndTurn)},
-    {0x84D050, "auto_mission", "SupportSite_CanSupplyClass", GAME_MEMBER(SupportSite_CanSupplyClass)},
-    {0x874640, "auto_mission", "MissionClock_ResetState", GAME_STDCALL(MissionClock_ResetState)},
-    {0x874D00, "auto_mission", "Game_RunExtraFixedStep", GAME_MEMBER(Game_RunExtraFixedStep)},
-    {0x875BB0, "auto_mission", "Game_RunFixedSimulationSteps", GAME_STDCALL(Game_RunFixedSimulationSteps)},
+    {EXE_ROW(fn::mission::GameParticipant_ReleaseReferences), "auto_mission", "GameParticipant_ReleaseReferences", GAME_MEMBER(GameParticipant_ReleaseReferences)},
+    {EXE_ROW(fn::mission::RaceRecord_Construct), "auto_mission", "RaceRecord_Construct", GAME_MEMBER(RaceRecord_Construct)},
+    {EXE_ROW(fn::mission::RaceRecord_Destroy), "auto_mission", "RaceRecord_Destroy", GAME_MEMBER(RaceRecord_Destroy)},
+    {EXE_ROW(fn::mission::RaceRecord_ScalarDelete), "auto_mission", "RaceRecord_ScalarDelete", GAME_MEMBER(RaceRecord_ScalarDelete)},
+    {EXE_ROW(fn::entity::areHostile), "auto_mission", "Party_RelativeTo", GAME_REGISTERS(Party_RelativeTo)},
+    {EXE_ROW(fn::mission::Party_FromName), "auto_mission", "Party_FromName", GAME_STDCALL(Party_FromName)},
+    {EXE_ROW(fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget), "auto_mission", "UnitHeadingCommand_SetLimitedTarget", GAME_MEMBER(UnitHeadingCommand_SetLimitedTarget)},
+    {EXE_ROW(fn::ships::BSP_HelmCommand_WriteThrustAndTurn), "auto_mission", "HelmCommand_WriteThrustAndTurn", GAME_MEMBER(HelmCommand_WriteThrustAndTurn)},
+    {EXE_ROW(fn::other::BSP_SupportSite_CanSupplyClass), "auto_mission", "SupportSite_CanSupplyClass", GAME_MEMBER(SupportSite_CanSupplyClass)},
+    {EXE_ROW(fn::script::BSP_MissionClock_ResetState), "auto_mission", "MissionClock_ResetState", GAME_STDCALL(MissionClock_ResetState)},
+    {EXE_ROW(fn::game::runExtraFixedStep), "auto_mission", "Game_RunExtraFixedStep", GAME_MEMBER(Game_RunExtraFixedStep)},
+    {EXE_ROW(fn::mission::Game_RunFixedSimulationSteps), "auto_mission", "Game_RunFixedSimulationSteps", GAME_STDCALL(Game_RunFixedSimulationSteps)},
 };
 extern "C" const x32::Fn k3a_00811960 = GAME_MEMBER(UnitHeadingCommand_SetLimitedTarget); extern "C" void k3_00811960(x32::Cpu& c) { k3a_00811960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00874D00 = GAME_MEMBER(Game_RunExtraFixedStep); extern "C" void k3_00874D00(x32::Cpu& c) { k3a_00874D00(c); }   // K3 direct target

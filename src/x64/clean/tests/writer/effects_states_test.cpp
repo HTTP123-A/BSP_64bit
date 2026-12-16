@@ -86,14 +86,14 @@ void drawingOf(Cpu& c) { const u32* wanted = x32::gp<u32>(argument(c, 1)); notes
 void tracers() {
     closeness = 2e-5f;
     check("moveTracer", 0xB0A110, 60, [](Run& run, Random& r) {
-        static const bool isSet = x32::set_fn(calls::kSetTracePoint, setPoint, "point");
+        static const bool isSet = x32::set_fn(::game::exe::fn::effects::setTracePoint, setPoint, "point");
         (void)isSet;
         ModelWorld w(run, r);
         Particle* p = w.particle(w.kind(4));
         p->trace.address = r.chance(10) ? 0 : addressOf(fresh<Trace>());
         auto* clock = fresh<u32>(1);
         clock[0] = noteTable({{7, clockNow}});
-        global<u32>(calls::kClock) = addressOf(clock);
+        global<u32>(::game::exe::var::timer) = addressOf(clock);
         auto* space = fresh<Matrix>();
         *space = w.matrix();
         const u32 answer = run(0xB0A110, p->kind.get(), {p, r.number(0, 100), 0, space, 1.0f});
@@ -114,7 +114,7 @@ void tracers() {
     check("constructResources", 0xB0AB90, 3, [](Run& run, Random&) {
         auto* renderer = fresh<u32>(1);
         renderer[0] = noteTable({{14, loadMaterial}, {16, drawingOf}});
-        global<u32>(calls::kRenderer) = addressOf(renderer);
+        global<u32>(::game::exe::var::mission::renderer) = addressOf(renderer);
         auto* t = fresh<u32>(6);
         run(0xB0AB90, t);
         return wordsOf(t, 0, 0x18);
@@ -123,9 +123,9 @@ void tracers() {
         check(f == 0xB0ACA0 ? "destroyResources" : "destroyResourcesBase", f, 3, [f](Run& run, Random& r) {
             auto* t = fresh<u32>(6);
             for (int i : {1, 2}) { auto* object = fresh<CountedObject>(); object->table = noteTable({{0, noteEnd}}); object->users = 1 + r.below(2); t[i] = addressOf(object); }
-            global<u32>(calls::kTracerResources) = 5;
+            global<u32>(::game::exe::var::effects::tracerResources) = 5;
             run(f, t);
-            return wordsOf(t, 0, 0x18) + say("%X", global<u32>(calls::kTracerResources));
+            return wordsOf(t, 0, 0x18) + say("%X", global<u32>(::game::exe::var::effects::tracerResources));
         });
 }
 

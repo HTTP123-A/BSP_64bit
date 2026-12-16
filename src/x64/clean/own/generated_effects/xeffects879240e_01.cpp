@@ -187,18 +187,18 @@ void PowerUpManager_OnPowerupEffectMessage(PowerUpManager* self, Object_17* obje
 }
 
 x32::Rep rows[] = {
-    {0x879240, "auto_effects", "DamageableClass_DestroyEffectVector", GAME_MEMBER(DamageableClass_DestroyEffectVector)},
-    {0x879330, "auto_effects", "copy_native_damageable_fake_effect_rows", GAME_CDECL(copy_native_damageable_fake_effect_rows)},
-    {0x879830, "auto_effects", "DamageableClass_DestroyEffectVectorThunk", GAME_MEMBER(DamageableClass_DestroyEffectVectorThunk)},
-    {0x879870, "auto_effects", "copy_backward_native_damageable_fake_effect_rows", GAME_CDECL(copy_backward_native_damageable_fake_effect_rows)},
-    {0x8799F0, "auto_effects", "uninitialized_copy_native_damageable_fake_effect_rows", GAME_REGISTERS(uninitialized_copy_native_damageable_fake_effect_rows)},
-    {0x87AB30, "auto_effects", "DamageableClass_ReleaseOwnerRows", GAME_REGISTERS(DamageableClass_ReleaseOwnerRows)},
-    {0x87AB80, "auto_effects", "uninitialized_fill_native_damageable_fake_effect_rows_87AB80", GAME_REGISTERS(uninitialized_fill_native_damageable_fake_effect_rows_87AB80)},
-    {0x87B5B0, "auto_effects", "destroy_native_damageable_fake_effect_rows", GAME_MEMBER(destroy_native_damageable_fake_effect_rows)},
-    {0x87B5D0, "auto_effects", "uninitialized_fill_native_damageable_fake_effect_rows_87B5D0", GAME_MEMBER(uninitialized_fill_native_damageable_fake_effect_rows_87B5D0)},
-    {0x8DBCD0, "auto_effects", "GlobalConfigEffectState_Construct", GAME_MEMBER(GlobalConfigEffectState_Construct)},
-    {0x8DBDB0, "auto_effects", "GlobalConfigEffectState_Destroy", GAME_MEMBER(GlobalConfigEffectState_Destroy)},
-    {0x8EA4E0, "auto_effects", "PowerUpManager_OnPowerupEffectMessage", GAME_MEMBER(PowerUpManager_OnPowerupEffectMessage)},
+    {EXE_ROW(fn::other::BSP_DamageableClass_DestroyEffectVector), "auto_effects", "DamageableClass_DestroyEffectVector", GAME_MEMBER(DamageableClass_DestroyEffectVector)},
+    {EXE_ROW(fn::other::copy_native_damageable_fake_effect_rows_00879330), "auto_effects", "copy_native_damageable_fake_effect_rows", GAME_CDECL(copy_native_damageable_fake_effect_rows)},
+    {EXE_ROW(fn::effects::DamageableClass_DestroyEffectVectorThunk), "auto_effects", "DamageableClass_DestroyEffectVectorThunk", GAME_MEMBER(DamageableClass_DestroyEffectVectorThunk)},
+    {EXE_ROW(fn::other::copy_backward_native_damageable_fake_effect_rows_879870), "auto_effects", "copy_backward_native_damageable_fake_effect_rows", GAME_CDECL(copy_backward_native_damageable_fake_effect_rows)},
+    {EXE_ROW(fn::app::uninitialized_copy_native_damageable_fake_effect), "auto_effects", "uninitialized_copy_native_damageable_fake_effect_rows", GAME_REGISTERS(uninitialized_copy_native_damageable_fake_effect_rows)},
+    {EXE_ROW(fn::other::BSP_DamageableClass_ReleaseOwnerRows), "auto_effects", "DamageableClass_ReleaseOwnerRows", GAME_REGISTERS(DamageableClass_ReleaseOwnerRows)},
+    {EXE_ROW(fn::app::uninitialized_fill_native_damageable_fake_effect), "auto_effects", "uninitialized_fill_native_damageable_fake_effect_rows_87AB80", GAME_REGISTERS(uninitialized_fill_native_damageable_fake_effect_rows_87AB80)},
+    {EXE_ROW(fn::effects::destroy_native_damageable_fake_effect_rows), "auto_effects", "destroy_native_damageable_fake_effect_rows", GAME_MEMBER(destroy_native_damageable_fake_effect_rows)},
+    {EXE_ROW(fn::app::uninitialized_fill_native_damageable_fake_effect_87B5D0), "auto_effects", "uninitialized_fill_native_damageable_fake_effect_rows_87B5D0", GAME_MEMBER(uninitialized_fill_native_damageable_fake_effect_rows_87B5D0)},
+    {EXE_ROW(fn::other::BSP_GlobalConfigEffectState_Construct), "auto_effects", "GlobalConfigEffectState_Construct", GAME_MEMBER(GlobalConfigEffectState_Construct)},
+    {EXE_ROW(fn::other::BSP_GlobalConfigEffectState_Destroy), "auto_effects", "GlobalConfigEffectState_Destroy", GAME_MEMBER(GlobalConfigEffectState_Destroy)},
+    {EXE_ROW(fn::other::BSP_PowerUpManager_OnPowerupEffectMessage), "auto_effects", "PowerUpManager_OnPowerupEffectMessage", GAME_MEMBER(PowerUpManager_OnPowerupEffectMessage)},
 };
 extern "C" const x32::Fn k3a_00879240 = GAME_MEMBER(DamageableClass_DestroyEffectVector); extern "C" void k3_00879240(x32::Cpu& c) { k3a_00879240(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00879870 = GAME_CDECL(copy_backward_native_damageable_fake_effect_rows); extern "C" void k3_00879870(x32::Cpu& c) { k3a_00879870(c); }   // K3 direct target

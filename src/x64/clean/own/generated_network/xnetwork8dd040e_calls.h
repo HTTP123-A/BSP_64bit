@@ -5,31 +5,31 @@
 #include "xnetwork8dd040e_types.h"
 
 namespace game::xnetwork8dd040e {
-constexpr u32 kTable_SessionMessage55Entry = 0xD16038;   // table of functions
-constexpr u32 kTable_SessionMessage56 = 0xD16050;   // table of functions
-constexpr u32 kTable_SessionMessage57 = 0xD16064;   // table of functions
-constexpr u32 kTable_SessionMessage58 = 0xD16078;   // table of functions
-constexpr u32 kTable_SessionMessage59 = 0xD1608C;   // table of functions
-constexpr u32 kTable_SessionMessage60 = 0xD160A0;   // table of functions
-constexpr u32 kTable_SessionMessage61 = 0xD160B4;   // table of functions
-constexpr u32 kTable_SessionMessage62 = 0xD160C8;   // table of functions
-constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_ID = 0xCE59B4;   // "ID"
-constexpr u32 kText_positions = 0xD1603C;   // "positions"
-constexpr u32 kText_quiet = 0xD16048;   // "quiet"
-constexpr u32 kText_state = 0xCE7324;   // "state"
-constexpr u32 kText_text = 0xCF1010;   // "text"
-constexpr u32 kText_type = 0xCE4AD0;   // "type"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
+constexpr u32 kTable_SessionMessage55Entry = game::exe::var::rdata::objectiveVtable;   // table of functions
+constexpr u32 kTable_SessionMessage56 = game::exe::var::rdata::rdata_D16050;   // table of functions
+constexpr u32 kTable_SessionMessage57 = game::exe::var::rdata::rdata_D16064;   // table of functions
+constexpr u32 kTable_SessionMessage58 = game::exe::var::rdata::rdata_D16078;   // table of functions
+constexpr u32 kTable_SessionMessage59 = game::exe::var::rdata::rdata_D1608C;   // table of functions
+constexpr u32 kTable_SessionMessage60 = game::exe::var::rdata::rdata_D160A0;   // table of functions
+constexpr u32 kTable_SessionMessage61 = game::exe::var::rdata::rdata_D160B4;   // table of functions
+constexpr u32 kTable_SessionMessage62 = game::exe::var::rdata::rdata_D160C8;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_ID = game::exe::var::text::ID;   // "ID"
+constexpr u32 kText_positions = game::exe::var::text::positions;   // "positions"
+constexpr u32 kText_quiet = game::exe::var::text::quiet;   // "quiet"
+constexpr u32 kText_state = game::exe::var::text::state;   // "state"
+constexpr u32 kText_text = game::exe::var::text::text;   // "text"
+constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 namespace exe {
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline Object_20* STL_PointerList_AllocateSentinel() { return call<Object_20*>(0x8DB4F0, 0); }
-inline ObjectiveEntry* STL_List_BuyNode4(Word a1, Word a2, Word a3) { return call<ObjectiveEntry*>(0x8DB650, 0, {a1, a2, a3}); }
-inline ObjectiveEntry* ObjectiveEntry_SelectEntityOrPosKey_Provisional(Word self, Word a1) { return call<ObjectiveEntry*>(0x8DB990, self, {a1}); }
-inline s32 function_8DE200(Word self, Word a1) { return call<s32>(0x8DE200, self, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline Object_20* STL_PointerList_AllocateSentinel() { return callVia<Object_20*>(k3_008DB4F0, game::exe::fn::other::STL_PointerList_AllocateSentinel_008db4f0, 0); }
+inline ObjectiveEntry* STL_List_BuyNode4(Word a1, Word a2, Word a3) { return callVia<ObjectiveEntry*>(k3_008DB650, game::exe::fn::other::STL_List_BuyNode4_008DB650, 0, {a1, a2, a3}); }
+inline ObjectiveEntry* ObjectiveEntry_SelectEntityOrPosKey_Provisional(Word self, Word a1) { return callVia<ObjectiveEntry*>(k3_008DB990, game::exe::fn::script::BSP_ObjectiveEntry_SelectEntityOrPosKey_Provisio, self, {a1}); }
+inline s32 function_8DE200(Word self, Word a1) { return callVia<s32>(k3_008DE200, game::exe::fn::other::fn_8DE200, self, {a1}); }
 }
 }

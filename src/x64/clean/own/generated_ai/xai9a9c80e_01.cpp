@@ -16,7 +16,7 @@ s32 BotTaskDogfight_IsCommandStillValid(BotTaskDogfight* self) {
     if (!child_C) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_C, 69);
     const s32 currentCommand = exe::WeaponDirector_CurrentCommand(result);
-    if (currentCommand == 0xe08f58 || currentCommand == 0xe08f78) {
+    if (currentCommand == game::exe::var::ai::land || currentCommand == game::exe::var::attackMoveOrder) {
         auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         if (resolveObject && (resolveObject == self->field_3F8.entityPose_CC.get() || resolveObject == self->field_3F8.entityPose_B4.get())) {
             return 1;
@@ -157,7 +157,7 @@ void BotTaskDogfight_SelectTarget(BotTaskDogfight* self) {
                     x4 = 3.0f * x2;
                     x5 = x2 * 1.2f;
                     value4 = 0x3f800000;
-                    value5 = 0x3e800000;
+                    value5 = floatBits(0.25f);
                 }
                 const float x6 = exe::Math_InterpolateClamped(x5, value4, x4, value5, lengthFloatThreshold) * x3;
                 const float z = place.z;
@@ -166,7 +166,7 @@ void BotTaskDogfight_SelectTarget(BotTaskDogfight* self) {
                 const float x8 = !(1.0f > z) ? place.z : 1.0f;
                 vector32.field_8 = 0.0f;
                 vector32.field_4 = place.y / x8;
-                float x9 = exe::Math_InterpolateClamped(0.25f, 1.0f, 1.5f, 0x3e4ccccd, exe::Vector3_LengthFloatThreshold(&vector32)) * x6;
+                float x9 = exe::Math_InterpolateClamped(0.25f, 1.0f, 1.5f, s32(floatBits(0.2f)), exe::Vector3_LengthFloatThreshold(&vector32)) * x6;
                 s32 value6 = 0;
                 s32 value3 = 976;
                 for (;;) {
@@ -191,7 +191,7 @@ void BotTaskDogfight_SelectTarget(BotTaskDogfight* self) {
                     pilotTargetIs = exe::Unit_PilotTargetIs(entityPose, entityPose2);
                     if (pilotTargetIs) x9 *= 0.7f;
                 }
-                if (self->entityPose_B4.get() != entityPose2) x9 = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 1.0f) * x9;
+                if (self->entityPose_B4.get() != entityPose2) x9 = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), 1.0f) * x9;
                 if (x9 > x) {
                     x = x9;
                     entityPose_3D0 = entityPose2;
@@ -219,12 +219,12 @@ bool BotTaskDogfight_EarlyAimEdge(BotTaskDogfight* self) {
             local = self->field_344;
             auto* child_14 = self->field_3F8.field_14.get();
             const s32 value_0 = bitsOf(local2.field_0);
-            auto* gunTarget = exe::Unit_FindGunTarget(unit_4, value_0, child_14->field_220, local, child_14->field_20C, math.field_0, entityPose_CC, 0x3d4ccccd);
+            auto* gunTarget = exe::Unit_FindGunTarget(unit_4, value_0, child_14->field_220, local, child_14->field_20C, math.field_0, entityPose_CC, s32(floatBits(0.05f)));
             if (gunTarget) {
                 auto* planeClass_8 = self->field_3F8.planeClass_8.get();
                 const double result = callVirtualFloat(self->field_3F8.unit_4.get(), 14);
                 const double levelFlightSpeed = exe::PlaneClass_LevelFlightSpeed(planeClass_8);
-                const double interpolateClamped = exe::Math_InterpolateClamped(exe::PlaneClass_StallRangeSpeed(planeClass_8), 0, levelFlightSpeed, 0x3fcccccd, result);
+                const double interpolateClamped = exe::Math_InterpolateClamped(exe::PlaneClass_StallRangeSpeed(planeClass_8), 0, levelFlightSpeed, s32(floatBits(1.6f)), result);
                 auto* unit_42 = self->field_3F8.unit_4.get();
                 local2.field_8 = float(interpolateClamped);
                 Object_10* refreshWorld{};
@@ -316,18 +316,18 @@ s32 BotTaskDogfight_CreateForSquadron(BotTaskDogfight* self, Object_25* object) 
 void enter_9AA3B0(Cpu& c) { enterPrivate(c, 1, [&] { return BotTaskDogfight_TargetRecord(incoming<BotTaskDogfight*>(c.ecx), incoming<Object_10*>(c.eax), incomingArgument<Object_11*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9A9C80, "auto_ai", "BotTaskDogfight_Slot48Value", GAME_MEMBER(BotTaskDogfight_Slot48Value)},
-    {0x9A9CC0, "auto_ai", "BotTaskDogfight_IsCommandStillValid", GAME_MEMBER(BotTaskDogfight_IsCommandStillValid)},
-    {0x9A9D30, "auto_ai", "BotTaskDogfight_InGoAwayState", GAME_MEMBER(BotTaskDogfight_InGoAwayState)},
-    {0x9A9D50, "auto_ai", "BotTaskDogfight_SwitchState", GAME_MEMBER(BotTaskDogfight_SwitchState)},
-    {0x9A9D90, "auto_ai", "BotTaskDogfight_EnterEngaged", GAME_MEMBER(BotTaskDogfight_EnterEngaged)},
-    {0x9AA3B0, "auto_ai", "BotTaskDogfight_TargetRecord", enter_9AA3B0},
-    {0x9AA5C0, "auto_ai", "BotTaskDogfight_Save", GAME_MEMBER(BotTaskDogfight_Save)},
-    {0x9AA630, "auto_ai", "BotTaskDogfight_SelectTarget", GAME_MEMBER(BotTaskDogfight_SelectTarget)},
-    {0x9AAA80, "auto_ai", "BotTaskDogfight_EarlyAimEdge", GAME_MEMBER(BotTaskDogfight_EarlyAimEdge)},
-    {0x9AB220, "auto_ai", "BotTaskDogfight_Describe", GAME_MEMBER(BotTaskDogfight_Describe)},
-    {0x9AB3D0, "auto_ai", "BotTaskDogfight_ConstructFromStream", GAME_MEMBER(BotTaskDogfight_ConstructFromStream)},
-    {0x9AB490, "auto_ai", "BotTaskDogfight_CreateForSquadron", GAME_REGISTERS(BotTaskDogfight_CreateForSquadron)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_Slot48Value), "auto_ai", "BotTaskDogfight_Slot48Value", GAME_MEMBER(BotTaskDogfight_Slot48Value)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_IsCommandStillValid), "auto_ai", "BotTaskDogfight_IsCommandStillValid", GAME_MEMBER(BotTaskDogfight_IsCommandStillValid)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_InGoAwayState), "auto_ai", "BotTaskDogfight_InGoAwayState", GAME_MEMBER(BotTaskDogfight_InGoAwayState)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_SwitchState), "auto_ai", "BotTaskDogfight_SwitchState", GAME_MEMBER(BotTaskDogfight_SwitchState)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_EnterEngaged), "auto_ai", "BotTaskDogfight_EnterEngaged", GAME_MEMBER(BotTaskDogfight_EnterEngaged)},
+    {s32(game::exe::fn::ai::BSP_BotTaskDogfight_TargetRecord), "auto_ai", "BotTaskDogfight_TargetRecord", enter_9AA3B0},
+    {EXE_ROW(fn::ai::BotTaskDogfight_Save), "auto_ai", "BotTaskDogfight_Save", GAME_MEMBER(BotTaskDogfight_Save)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_SelectTarget), "auto_ai", "BotTaskDogfight_SelectTarget", GAME_MEMBER(BotTaskDogfight_SelectTarget)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_EarlyAimEdge), "auto_ai", "BotTaskDogfight_EarlyAimEdge", GAME_MEMBER(BotTaskDogfight_EarlyAimEdge)},
+    {EXE_ROW(fn::ai::BotTaskDogfight_Describe), "auto_ai", "BotTaskDogfight_Describe", GAME_MEMBER(BotTaskDogfight_Describe)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_ConstructFromStream), "auto_ai", "BotTaskDogfight_ConstructFromStream", GAME_MEMBER(BotTaskDogfight_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDogfight_CreateForSquadron), "auto_ai", "BotTaskDogfight_CreateForSquadron", GAME_REGISTERS(BotTaskDogfight_CreateForSquadron)},
 };
 extern "C" const x32::Fn k3a_009A9D50 = GAME_MEMBER(BotTaskDogfight_SwitchState); extern "C" void k3_009A9D50(x32::Cpu& c) { k3a_009A9D50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AA630 = GAME_MEMBER(BotTaskDogfight_SelectTarget); extern "C" void k3_009AA630(x32::Cpu& c) { k3a_009AA630(c); }   // K3 direct target

@@ -255,7 +255,7 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                 local2.vehicleClass_0.address = addressOf(&vehicleClass.shipyard_4);
                 exe::LuaReader_ReadField(&luaReader, 0, &vehicleClass5, vehicleClass.field_C, vehicleClass.vehicleClass_10);
                 shipyard_47 = vehicleClass4.shipyard_4.get();
-                if (!shipyard_47) shipyard_47 = pointer<Shipyard>(0xF87541);
+                if (!shipyard_47) shipyard_47 = pointer<Shipyard>(game::exe::var::data::data_F87541);
                 CharacterString characterString{};
                 characterString.field_18 = 15u;
                 characterString.field_14 = 0;
@@ -392,7 +392,7 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
 }
 
 x32::Rep rows[] = {
-    {0x849F70, "auto_ships", "Shipyard_LoadFromProperties", GAME_MEMBER(Shipyard_LoadFromProperties)},
+    {EXE_ROW(fn::ships::Shipyard_LoadFromProperties), "auto_ships", "Shipyard_LoadFromProperties", GAME_MEMBER(Shipyard_LoadFromProperties)},
 };
 const bool installed = install(rows);
 }  // namespace

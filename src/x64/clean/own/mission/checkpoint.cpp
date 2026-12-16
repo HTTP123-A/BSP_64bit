@@ -152,7 +152,7 @@ void Checkpoints::load(const ScriptValue& to) {
     }
     scoring().playTime = ScriptValue(saved, kPlayTime).numberOr(0);
     ScriptValue table;
-    call(exe::vtable::New, &to, {&table});
+    call(exe::fn::luaObject::newTable, &to, {&table});
     copyPairs(table, saved);
 }
 // forgets the checkpoint of this mission, also in the file

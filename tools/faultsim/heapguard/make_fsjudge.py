@@ -19,6 +19,8 @@ def main():
     for f in os.listdir(W): os.path.isfile(W+'/'+f) and shutil.copy(W+'/'+f,O+'/'+f)
     d={f:open(W+'/'+f,encoding='latin1').read() for f in('cmp.cpp','rt.cpp','world.cpp','int.h')}; linux.mine(d); mkora_low.patch(d); judge_lc.lane_c(d)
     s=d['cmp.cpp'].replace('static bool same(u32 a,','static const u32 SEH_END = 0x080FDFE4u;          // end of the chain of exception frames in the judge\'s world\nstatic bool same(u32 a,',1).replace('static std::string compare_(u32 va,','static std::string claimed(u32 va, const std::string& r);\nstatic std::string compare_(u32 va,',1)
+    # 16.12 agent 4: 'our own memory' (host(), one_text) starts at 0x60000000: a trap judge is linked there (JTEXT, image +104 MB); 0x70000000 judges are inside too
+    assert 'PROG = 0x70000000' in d['int.h']; d['int.h'] = d['int.h'].replace('PROG = 0x70000000', 'PROG = 0x60000000')
     [open(O+'/'+f,'w',encoding='latin1',newline='\n').write(d[f]) for f in('world.cpp','int.h')]; open(O+'/cmp1.cpp','w',encoding='latin1',newline='\n').write(s)
     os.path.exists(O+'/cases_store.h') or shutil.copy(CS+'/cases_store.h',O)
     subprocess.run([sys.executable,'-B',CS+'/patch.py',O+'/cmp1.cpp',O+'/cmp.cpp'],check=True) if 'cases_store.h' not in s else shutil.copy(O+'/cmp1.cpp',O+'/cmp.cpp'); os.remove(O+'/cmp1.cpp')

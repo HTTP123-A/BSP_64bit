@@ -17,7 +17,7 @@ s32 function_47EB80(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 76)));
@@ -70,7 +70,7 @@ void function_490470() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -158,12 +158,12 @@ void GameClassRegistry_ClearGlobals(GameClassRegistry* self) {
     child_44->field_0.address = addressOf(child_44);
     auto* child_45 = object->field_4.get();
     child_45->field_8.address = addressOf(child_45);
-    exe::STL_CheckedClassWordVector_Resize(0xE1875Cu, 0, 0);
-    exe::STL_CheckedFloatVector_Resize(0xE1876Cu, 0, 0);
-    exe::STL_CheckedFloatVector_Resize(0xE1879Cu, 0, 0);
-    exe::STL_CheckedDwordVector_Resize(0xE1878Cu, 0, 0);
-    exe::STL_CheckedDwordVector_Resize(0xE187ACu, 0, 0);
-    exe::STL_CheckedFloatVector_Resize(0xE1877Cu, 0, 0);
+    exe::STL_CheckedClassWordVector_Resize(game::exe::var::data::data_E1875C, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(game::exe::var::data::data_E1876C, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(game::exe::var::data::data_E1879C, 0, 0);
+    exe::STL_CheckedDwordVector_Resize(game::exe::var::data::data_E1878C, 0, 0);
+    exe::STL_CheckedDwordVector_Resize(game::exe::var::data::data_E187AC, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(game::exe::var::data::data_E1877C, 0, 0);
 }
 
 // 4B4740
@@ -178,18 +178,18 @@ void* MissionScoring_GetCommitRecord(MissionScoring* self) {
 }
 
 x32::Rep rows[] = {
-    {0x47EB80, "auto_mission", "function_47EB80", GAME_MEMBER(function_47EB80)},
-    {0x484230, "auto_mission", "function_484230", GAME_REGISTERS(function_484230)},
-    {0x486980, "auto_mission", "function_486980", GAME_CDECL(function_486980)},
-    {0x486C60, "auto_mission", "function_486C60", GAME_REGISTERS(function_486C60)},
-    {0x48D370, "auto_mission", "function_48D370", GAME_MEMBER(function_48D370)},
-    {0x48E190, "auto_mission", "function_48E190", GAME_MEMBER(function_48E190)},
-    {0x490470, "auto_mission", "function_490470", GAME_STDCALL(function_490470)},
-    {0x495E20, "auto_mission", "function_495E20", GAME_MEMBER(function_495E20)},
-    {0x49F2D0, "auto_mission", "function_49F2D0", GAME_MEMBER(function_49F2D0)},
-    {0x4A9AC0, "auto_mission", "GameClassRegistry_ClearGlobals", GAME_MEMBER(GameClassRegistry_ClearGlobals)},
-    {0x4B4740, "auto_mission", "Game_SetLocalPlayerSlot", GAME_MEMBER(Game_SetLocalPlayerSlot)},
-    {0x4B4750, "auto_mission", "MissionScoring_GetCommitRecord", GAME_MEMBER(MissionScoring_GetCommitRecord)},
+    {EXE_ROW(fn::mission::fn_47EB80), "auto_mission", "function_47EB80", GAME_MEMBER(function_47EB80)},
+    {EXE_ROW(fn::mission::fn_484230), "auto_mission", "function_484230", GAME_REGISTERS(function_484230)},
+    {EXE_ROW(fn::mission::fn_486980), "auto_mission", "function_486980", GAME_CDECL(function_486980)},
+    {EXE_ROW(fn::mission::fn_486C60), "auto_mission", "function_486C60", GAME_REGISTERS(function_486C60)},
+    {EXE_ROW(fn::mission::fn_48D370), "auto_mission", "function_48D370", GAME_MEMBER(function_48D370)},
+    {EXE_ROW(fn::mission::fn_48E190), "auto_mission", "function_48E190", GAME_MEMBER(function_48E190)},
+    {EXE_ROW(fn::mission::fn_490470), "auto_mission", "function_490470", GAME_STDCALL(function_490470)},
+    {EXE_ROW(fn::mission::fn_495E20), "auto_mission", "function_495E20", GAME_MEMBER(function_495E20)},
+    {EXE_ROW(fn::mission::appendBit), "auto_mission", "function_49F2D0", GAME_MEMBER(function_49F2D0)},
+    {EXE_ROW(fn::other::BSP_GameClassRegistry_ClearGlobals), "auto_mission", "GameClassRegistry_ClearGlobals", GAME_MEMBER(GameClassRegistry_ClearGlobals)},
+    {EXE_ROW(fn::other::BSP_Game_SetLocalPlayerSlot), "auto_mission", "Game_SetLocalPlayerSlot", GAME_MEMBER(Game_SetLocalPlayerSlot)},
+    {EXE_ROW(fn::missionScoring::getCommitRecord), "auto_mission", "MissionScoring_GetCommitRecord", GAME_MEMBER(MissionScoring_GetCommitRecord)},
 };
 extern "C" const x32::Fn k3a_0047EB80 = GAME_MEMBER(function_47EB80); extern "C" void k3_0047EB80(x32::Cpu& c) { k3a_0047EB80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00484230 = GAME_REGISTERS(function_484230); extern "C" void k3_00484230(x32::Cpu& c) { k3a_00484230(c); }   // K3 direct target

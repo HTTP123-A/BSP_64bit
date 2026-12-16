@@ -80,7 +80,7 @@ void function_525030() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -144,7 +144,7 @@ void TMPL_ObserverHandleVector_InsertN(ObserverHandleDerived* self, u32, Observe
             const s32 value4 = s32(self->observerHandleDerived_8.address - addressOf(observerHandleDerived_4)) / 24;
             value3 = value4;
         }
-        if (u32(0xaaaaaaa - value3) < arg3) exe::function_525030();
+        if (u32(s32(maxItems(24)) - value3) < arg3) exe::function_525030();
         s32 value5{};
         if (!observerHandleDerived_4) {
             value5 = 0;
@@ -175,7 +175,7 @@ void TMPL_ObserverHandleVector_InsertN(ObserverHandleDerived* self, u32, Observe
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0xaaaaaaa - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(24)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!observerHandleDerived_4) {
                 value12 = 0;
@@ -242,7 +242,7 @@ void enter_526180(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC6B618u);
+    push(c, game::exe::fn::eh::BSP_HudUnitPickScreen_RefreshCycleList);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -259,48 +259,48 @@ void enter_526180(Cpu& c) {
     memory<u32>(esp + 0x1C) = eax;
     memory<u32>(esp + 0x18) = eax;
     if (carry || zero) goto at5261C3;
-    enter(c, esp, 0xBF6713u, 0x5261C3u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x43);  // LIBCRT_unmatched_00bf6713
 at5261C3:
     ebx = esi;
 at5261C5:
     ebp = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= ebp) goto at5261D2;
-    enter(c, esp, 0xBF6713u, 0x5261D2u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x52);  // LIBCRT_unmatched_00bf6713
 at5261D2:
     if (ebx == 0) goto at5261DA;
     if (ebx == esi) goto at5261DF;
 at5261DA:
-    enter(c, esp, 0xBF6713u, 0x5261DFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x5F);  // LIBCRT_unmatched_00bf6713
 at5261DF:
     if (edi == ebp) goto at526362;
     if (ebx != 0) goto at5261F0;
-    enter(c, esp, 0xBF6713u, 0x5261F0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x70);  // LIBCRT_unmatched_00bf6713
 at5261F0:
     if (edi < memory<u32>(ebx + 8)) goto at5261FA;
-    enter(c, esp, 0xBF6713u, 0x5261FAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x7A);  // LIBCRT_unmatched_00bf6713
 at5261FA:
     if (memory<u32>(edi + 0x14) == 0) goto at526232;
     if (edi < memory<u32>(ebx + 8)) goto at52620A;
-    enter(c, esp, 0xBF6713u, 0x52620Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x8A);  // LIBCRT_unmatched_00bf6713
 at52620A:
-    eax = memory<u32>(0xE188D8u);
+    eax = memory<u32>(game::exe::var::playerObject);
     edx = memory<u32>(edi + 0x14);
     ecx = memory<u32>(eax + 0x54);
-    enter(c, esp, 0x803D40u, 0x52621Au);  // Recon_FilterUndetectedUnit
+    enter(c, esp, game::exe::fn::other::BSP_Recon_FilterUndetectedUnit, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x9A);  // Recon_FilterUndetectedUnit
     if (eax == 0) goto at526232;
     if (edi < memory<u32>(ebx + 8)) goto at526228;
-    enter(c, esp, 0xBF6713u, 0x526228u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0xA8);  // LIBCRT_unmatched_00bf6713
 at526228:
     edi += 0x18u;
     memory<u32>(esp + 0x18) += 1;
     goto at5261C5;
 at526232:
     if (edi < memory<u32>(ebx + 8)) goto at52623C;
-    enter(c, esp, 0xBF6713u, 0x52623Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0xBC);  // LIBCRT_unmatched_00bf6713
 at52623C:
     if (memory<u32>(edi + 0x14) == 0) goto at526294;
     if (edi < memory<u32>(ebx + 8)) goto at52624C;
-    enter(c, esp, 0xBF6713u, 0x52624Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0xCC);  // LIBCRT_unmatched_00bf6713
 at52624C:
     eax = memory<u32>(esi + 4);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -323,10 +323,10 @@ at52626C:
     eax = memory<u32>(esp + 0x20);
     push(c, eax);
     eax = memory<u32>(edx + 0x10);
-    enter(c, esp, eax, 0x526284u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x104);
     push(c, eax);
-    push(c, 0xCECDB8u);  // "target cycle: removing %s from pos %d of %d ptr %d"
-    enter(c, esp, 0x4254B0u, 0x52628Fu);
+    push(c, game::exe::var::text::target_cycle_removing_s_from_pos_d_of_d);  // "target cycle: removing %s from pos %d of %d ptr %d"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x10F);
     esp += 0x14u;
     goto at5262CF;
 at526294:
@@ -347,8 +347,8 @@ at5262B1:
     push(c, eax);
     eax = memory<u32>(esp + 0x20);
     push(c, eax);
-    push(c, 0xCECD80u);  // "target cycle: removing DEAD from pos %d of %d ptr %d"
-    enter(c, esp, 0x4254B0u, 0x5262CCu);
+    push(c, game::exe::var::text::target_cycle_removing_DEAD_from_pos_d_of);  // "target cycle: removing DEAD from pos %d of %d ptr %d"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x14C);
     esp += 0x10u;
 at5262CF:
     memory<u8>(esp + 0x20) = u8(0);
@@ -365,7 +365,7 @@ at5262CF:
     push(c, ecx);
     edi += 0x18u;
     push(c, edi);
-    enter(c, esp, 0x524000u, 0x5262FAu);  // TMPL_ObserverHandle_CopyRange_00524000
+    enter(c, esp, game::exe::fn::other::TMPL_ObserverHandle_CopyRange_00524000, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x17A);  // TMPL_ObserverHandle_CopyRange_00524000
     ebp = memory<u32>(esi + 8);
     edi = ebp - 0x18;
     esp += 0x18u;
@@ -375,11 +375,11 @@ at526307:
     eax = memory<u32>(edx);
     push(c, 0);
     ecx = edi;
-    enter(c, esp, eax, 0x526311u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x191);
     edi += 0x18u;
     if (edi != ebp) goto at526307;
 at526318:
-    memory<u32>(esi + 8) += 0xFFFFFFE8u;
+    memory<u32>(esi + 8) += u32(-24);
     ecx = memory<u32>(esp + 0x14);
     eax = memory<u32>(ecx + 0xD4);
     edx = memory<u32>(esp + 0x18);
@@ -395,25 +395,25 @@ at52633D:
 at526349:
     ecx = memory<u32>(ecx + 0xD4);
     push(c, ecx);
-    push(c, 0xCECD68u);  // "             new ptr %d"
-    enter(c, esp, 0x4254B0u, 0x52635Au);
+    push(c, game::exe::var::text::new_ptr_d);  // "             new ptr %d"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x1DA);
     esp += 8;
     goto at5261C5;
 at526362:
-    ecx = memory<u32>(0xE188D8u);
+    ecx = memory<u32>(game::exe::var::playerObject);
     edx = memory<u32>(ecx);
-    ebx = memory<u32>(0xE188A8u);
+    ebx = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(edx + 0x5C);
     push(c, 5);
     ebx += 0x19B8u;
     edi = ecx;
-    enter(c, esp, eax, 0x52637Fu);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x1FF);
     if (u8(eax) != 0) goto at52638E;
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x5C);
     push(c, 0x18u);
     ecx = edi;
-    enter(c, esp, eax, 0x52638Eu);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x20E);
 at52638E:
     ebp = 0;
     memory<u32>(esp + 0x34) = ebp;
@@ -428,7 +428,7 @@ at5263B0:
     ebx = memory<u32>(edi + 8);
     ecx = memory<u32>(esp + 0x14);
     push(c, ebx);
-    enter(c, esp, 0x5226D0u, 0x5263BDu);  // HudUnitPick_IsCommandCandidate
+    enter(c, esp, game::exe::fn::hud::BSP_HudUnitPick_IsCommandCandidate, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x23D);  // HudUnitPick_IsCommandCandidate
     if (u8(eax) == 0) goto at526457;
     edi = 0;
     ebp = 0;
@@ -456,7 +456,7 @@ at5263C9:
     eax += edx;
     if (edi < eax) goto at526410;
 at52640B:
-    enter(c, esp, 0xBF6713u, 0x526410u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x290);  // LIBCRT_unmatched_00bf6713
 at526410:
     ecx = memory<u32>(esi + 4);
     setLow(eax, (memory<u32>(ecx + ebp + 0x14) == ebx) ? 1 : 0);
@@ -467,17 +467,17 @@ at526410:
 at526426:
     push(c, ebx);
     ecx = esp + 0x2C;
-    enter(c, esp, 0x522860u, 0x526430u);  // UnitDistanceRecord_Set
+    enter(c, esp, game::exe::fn::other::BSP_UnitDistanceRecord_Set, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x2B0);  // UnitDistanceRecord_Set
     push(c, eax);
     ecx = esp + 0x34;
-    enter(c, esp, 0x525D90u, 0x52643Au);
+    enter(c, esp, game::exe::fn::other::fn_525D90, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x2BA);
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx + 0x10);
     ecx = ebx;
-    enter(c, esp, eax, 0x526443u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x2C3);
     push(c, eax);
-    push(c, 0xCECD50u);  // "target cycle: adding %s"
-    enter(c, esp, 0x4254B0u, 0x52644Eu);
+    push(c, game::exe::var::text::target_cycle_adding_s);  // "target cycle: adding %s"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x2CE);
     esp += 8;
 at526451:
     edi = memory<u32>(esp + 0x18);
@@ -508,7 +508,7 @@ at526457:
     eax += edx;
     if (edi < eax) goto at5264B5;
 at5264B0:
-    enter(c, esp, 0xBF6713u, 0x5264B5u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x335);  // LIBCRT_unmatched_00bf6713
 at5264B5:
     ecx = memory<u32>(esi + 4);
     eax = edi + edi * 2;
@@ -521,7 +521,7 @@ at5264C0:
     memory<u32>(esp + 0x54) = ebp;
     memory<u8>(esp + 0x50) = u8(1);
     memory<u8>(esp + 0x64) = u8(0);
-    memory<u32>(esp + 0x40) = 0xCE75CCu;
+    memory<u32>(esp + 0x40) = game::exe::vtable::EntityWatcherB;
     eax = esp + 0x40;
     memory<u32>(esp + 0x1C) = 1;
 at5264EE:
@@ -530,32 +530,32 @@ at5264EE:
     memory<u32>(esp + 0x24) = edx;
     if (zero) goto at526505;
     ecx = esp + 0x40;
-    enter(c, esp, 0x4B7EF0u, 0x526505u);  // ObserverLink_DestroyBase
+    enter(c, esp, game::exe::fn::mission::endLink, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x385);  // ObserverLink_DestroyBase
 at526505:
     edi = memory<u32>(esi + 4);
     if (edi <= memory<u32>(esi + 8)) goto at526512;
-    enter(c, esp, 0xBF6713u, 0x526512u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x392);  // LIBCRT_unmatched_00bf6713
 at526512:
     ebx = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= ebx) goto at526520;
-    enter(c, esp, 0xBF6713u, 0x52651Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x39F);  // LIBCRT_unmatched_00bf6713
 at526520:
     if (esi == esi) goto at526529;
-    enter(c, esp, 0xBF6713u, 0x526529u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x3A9);  // LIBCRT_unmatched_00bf6713
 at526529:
     if (edi == ebx) goto at52655D;
     if (edi < memory<u32>(esi + 8)) goto at526537;
-    enter(c, esp, 0xBF6713u, 0x526537u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x3B7);  // LIBCRT_unmatched_00bf6713
 at526537:
     eax = memory<u32>(edi + 0x14);
     push(c, eax);
     ecx = esp + 0x2C;
-    enter(c, esp, 0x522860u, 0x526544u);  // UnitDistanceRecord_Set
+    enter(c, esp, game::exe::fn::other::BSP_UnitDistanceRecord_Set, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x3C4);  // UnitDistanceRecord_Set
     push(c, eax);
     ecx = esp + 0x34;
-    enter(c, esp, 0x525D90u, 0x52654Eu);
+    enter(c, esp, game::exe::fn::other::fn_525D90, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x3CE);
     if (edi < memory<u32>(esi + 8)) goto at526558;
-    enter(c, esp, 0xBF6713u, 0x526558u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x3D8);  // LIBCRT_unmatched_00bf6713
 at526558:
     edi += 0x18u;
     goto at526520;
@@ -565,11 +565,11 @@ at52655D:
     ebx = memory<u32>(edi + 0xCC);
     edi += 0xC4u;
     if (memory<u32>(edi + 4) <= ebx) goto at52657D;
-    enter(c, esp, 0xBF6713u, 0x52657Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x3FD);  // LIBCRT_unmatched_00bf6713
 at52657D:
     ebp = memory<u32>(edi + 4);
     if (ebp <= memory<u32>(edi + 8)) goto at52658A;
-    enter(c, esp, 0xBF6713u, 0x52658Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x40A);  // LIBCRT_unmatched_00bf6713
 at52658A:
     push(c, ebx);
     push(c, edi);
@@ -578,24 +578,24 @@ at52658A:
     eax = esp + 0x38;
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0x524DC0u, 0x52659Au);
+    enter(c, esp, game::exe::fn::menu::fn_524DC0, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x41A);
     eax = memory<u32>(esp + 0x14);
     memory<u32>(eax + 0xD4) = 0xFFFFFFFFu;
-    ecx = memory<u32>(0xE188D8u);
+    ecx = memory<u32>(game::exe::var::playerObject);
     memory<u32>(eax + 0xC0) = ecx;
     eax = memory<u32>(esp + 0x38);
     ecx = memory<u32>(esp + 0x34);
     { const u32 left = ecx, right = eax, result = u32(left - right); carry = left < right; zero = result == 0; }
     edi = eax;
     if (carry || zero) goto at5265CF;
-    enter(c, esp, 0xBF6713u, 0x5265C7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x447);  // LIBCRT_unmatched_00bf6713
     eax = memory<u32>(esp + 0x38);
     ecx = memory<u32>(esp + 0x34);
 at5265CF:
     { const u32 left = ecx, right = eax, result = u32(left - right); carry = left < right; zero = result == 0; }
     ebx = ecx;
     if (carry || zero) goto at5265DA;
-    enter(c, esp, 0xBF6713u, 0x5265DAu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x45A);  // LIBCRT_unmatched_00bf6713
 at5265DA:
     edx = edi;
     edx -= ebx;
@@ -603,12 +603,12 @@ at5265DA:
     push(c, edx);
     edx = edi;
     ecx = ebx;
-    enter(c, esp, 0x524E90u, 0x5265EBu);  // TMPL_PtrFloat_IntroSortLoop_00524e90
+    enter(c, esp, game::exe::fn::other::TMPL_PtrFloat_IntroSortLoop_00524e90, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x46B);  // TMPL_PtrFloat_IntroSortLoop_00524e90
     ecx = memory<u32>(esp + 0x38);
     eax = memory<u32>(esp + 0x34);
     ebp = 0;
     edi = 0;
-    ebx = 0xCE74FCu;
+    ebx = game::exe::vtable::EntityWatcher;
     esp = esp;
 at526600:
     if (eax == ebp) goto at526707;
@@ -627,25 +627,25 @@ at526600:
     if (zero) goto at526645;
     edx = esp + 0x40;
     ecx = eax;
-    enter(c, esp, 0x694A60u, 0x526645u);  // Observer_RegisterPair
+    enter(c, esp, game::exe::fn::entity::watch, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x4C5);  // Observer_RegisterPair
 at526645:
-    memory<u32>(esp + 0x40) = 0xCE75CCu;
+    memory<u32>(esp + 0x40) = game::exe::vtable::EntityWatcherB;
     eax = esp + 0x40;
     push(c, eax);
     ecx = esi;
     memory<u8>(esp + 0x68) = u8(3);
-    enter(c, esp, 0x525ED0u, 0x52665Eu);
+    enter(c, esp, game::exe::fn::other::fn_525ED0, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x4DE);
     memory<u32>(esp + 0x40) = ebx;
     ecx = memory<u32>(esp + 0x54);
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x64) = u8(4);
     if (zero) goto at526678;
     edx = esp + 0x40;
-    enter(c, esp, 0x6952A0u, 0x526678u);  // Observer_UnregisterPair
+    enter(c, esp, game::exe::fn::entity::watchEnds, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x4F8);  // Observer_UnregisterPair
 at526678:
     ecx = esp + 0x40;
     memory<u8>(esp + 0x64) = u8(0);
-    enter(c, esp, 0x695870u, 0x526686u);  // CallbackOwner_Destroy
+    enter(c, esp, game::exe::fn::observer::end, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x506);  // CallbackOwner_Destroy
     eax = memory<u32>(esp + 0x34);
     if (eax == ebp) goto at52669D;
     ecx = memory<u32>(esp + 0x38);
@@ -654,7 +654,7 @@ at526678:
     edx = u32(s32(edx) >> 3);
     if (edi < edx) goto at5266AA;
 at52669D:
-    enter(c, esp, 0xBF6713u, 0x5266A2u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x522);  // LIBCRT_unmatched_00bf6713
     ecx = memory<u32>(esp + 0x38);
     eax = memory<u32>(esp + 0x34);
 at5266AA:
@@ -668,18 +668,18 @@ at5266AA:
     ecx = u32(s32(ecx) >> 3);
     if (edi < ecx) goto at5266D3;
 at5266CA:
-    enter(c, esp, 0xBF6713u, 0x5266CFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x54F);  // LIBCRT_unmatched_00bf6713
     eax = memory<u32>(esp + 0x34);
 at5266D3:
     eax = memory<u32>(eax + edi * 8);
     edx = memory<u32>(eax);
     ecx = eax;
     eax = memory<u32>(edx + 0x10);
-    enter(c, esp, eax, 0x5266DFu);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x55F);
     push(c, eax);
     push(c, edi);
-    push(c, 0xCECD28u);  // "target cycle: new pointer is %d for %s"
-    enter(c, esp, 0x4254B0u, 0x5266EBu);
+    push(c, game::exe::var::text::target_cycle_new_pointer_is_d_for_s);  // "target cycle: new pointer is %d for %s"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x56B);
     ecx = memory<u32>(esp + 0x44);
     eax = memory<u32>(esp + 0x40);
     esp += 0xCu;
@@ -688,7 +688,7 @@ at5266F6:
     goto at526600;
 at5266FE:
     push(c, eax);
-    enter(c, esp, 0xBF65ACu, 0x526704u);  // _free
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList + 0x584);  // _free
     esp += 4;
 at526707:
     ecx = memory<u32>(esp + 0x5C);
@@ -969,17 +969,17 @@ s32 ControlLayoutWidgetListener_Current18(Object_27* object, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x524DC0, "auto_menu", "function_524DC0", GAME_MEMBER(function_524DC0)},
-    {0x524E90, "auto_menu", "TMPL_PtrFloat_IntroSortLoop", GAME_REGISTERS(TMPL_PtrFloat_IntroSortLoop)},
-    {0x524FF0, "auto_menu", "function_524FF0", GAME_MEMBER(function_524FF0)},
-    {0x525030, "auto_menu", "function_525030", GAME_STDCALL(function_525030)},
-    {0x525170, "auto_menu", "function_525170", GAME_MEMBER(function_525170)},
-    {0x5251C0, "auto_menu", "HudUnitPickScreen_ResetSelection", GAME_MEMBER(HudUnitPickScreen_ResetSelection)},
-    {0x525720, "auto_menu", "TMPL_ObserverHandleVector_InsertN", GAME_MEMBER(TMPL_ObserverHandleVector_InsertN)},
-    {0x525A10, "auto_menu", "UnitPickSelection_Construct", GAME_MEMBER(UnitPickSelection_Construct)},
-    {0x526180, "auto_menu", "HudUnitPickScreen_RefreshCycleList", enter_526180},
-    {0x526A40, "auto_menu", "HudUnitPickScreen_PickUnit", GAME_MEMBER(HudUnitPickScreen_PickUnit)},
-    {0x527C30, "auto_menu", "ControlLayoutWidgetListener_Current18", GAME_STDCALL(ControlLayoutWidgetListener_Current18)},
+    {EXE_ROW(fn::menu::fn_524DC0), "auto_menu", "function_524DC0", GAME_MEMBER(function_524DC0)},
+    {EXE_ROW(fn::other::TMPL_PtrFloat_IntroSortLoop_00524e90), "auto_menu", "TMPL_PtrFloat_IntroSortLoop", GAME_REGISTERS(TMPL_PtrFloat_IntroSortLoop)},
+    {EXE_ROW(fn::menu::fn_524FF0), "auto_menu", "function_524FF0", GAME_MEMBER(function_524FF0)},
+    {EXE_ROW(fn::menu::fn_525030), "auto_menu", "function_525030", GAME_STDCALL(function_525030)},
+    {EXE_ROW(fn::menu::fn_525170), "auto_menu", "function_525170", GAME_MEMBER(function_525170)},
+    {EXE_ROW(fn::unitPick::push), "auto_menu", "HudUnitPickScreen_ResetSelection", GAME_MEMBER(HudUnitPickScreen_ResetSelection)},
+    {EXE_ROW(fn::menu::TMPL_ObserverHandleVector_InsertN), "auto_menu", "TMPL_ObserverHandleVector_InsertN", GAME_MEMBER(TMPL_ObserverHandleVector_InsertN)},
+    {EXE_ROW(fn::menu::UnitPickSelection_Construct), "auto_menu", "UnitPickSelection_Construct", GAME_MEMBER(UnitPickSelection_Construct)},
+    {s32(game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList), "auto_menu", "HudUnitPickScreen_RefreshCycleList", enter_526180},
+    {EXE_ROW(fn::hud::BSP_HudUnitPickScreen_PickUnit), "auto_menu", "HudUnitPickScreen_PickUnit", GAME_MEMBER(HudUnitPickScreen_PickUnit)},
+    {EXE_ROW(fn::menu::ControlLayoutWidgetListener_Current18), "auto_menu", "ControlLayoutWidgetListener_Current18", GAME_STDCALL(ControlLayoutWidgetListener_Current18)},
 };
 extern "C" const x32::Fn k3a_00524DC0 = GAME_MEMBER(function_524DC0); extern "C" void k3_00524DC0(x32::Cpu& c) { k3a_00524DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00524E90 = GAME_REGISTERS(TMPL_PtrFloat_IntroSortLoop); extern "C" void k3_00524E90(x32::Cpu& c) { k3a_00524E90(c); }   // K3 direct target

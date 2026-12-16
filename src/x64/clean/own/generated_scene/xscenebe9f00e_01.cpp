@@ -80,7 +80,7 @@ VFS* VFS_ProviderManager_Construct(VFS* self) {
 u8 ProviderName_MatchesEnumerationFilter(ProviderName* self, ProviderName* providerName, s32 arg1, String* string) {
     if (exe::NativeString_MatchesAtOffset(string, self, 0) == 0) return 0;
     if (u8(arg1) == 0) {
-        const u32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(string, 0xce7898, 0x7fffffff);
+        const u32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(string, s32(game::exe::var::rdata::rdata_CE7898), 0x7fffffff);
         if (reverseFindAnyByte > self->field_0) return 0;
     }
     return exe::NativeString_MatchesAtOffset(string, providerName, string->length - s32(providerName->field_0));
@@ -100,7 +100,7 @@ Path* Path_CanonicalizeMountName(Path* self, String* in) {
         new_ = &local;
     }
     auto* characters = in->characters.get();
-    if (!characters) characters = pointer<char>(0x109DB91);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_109DB91);
     auto* object = new_;
     s32 characters2{};
     do {
@@ -216,7 +216,7 @@ Path* Path_JoinCanonicalName(Path* self, String* string, String* string2) {
         return self;
     }
     String string3{};
-    exe::NativeString_Assign(&string3, 0xce7898);
+    exe::NativeString_Assign(&string3, s32(game::exe::var::rdata::rdata_CE7898));
     struct { Path part; u8 rest[4]; } path_{};
     Path& path = path_.part;
     String string4{};
@@ -263,18 +263,18 @@ u64 MemoryStream_GetPosition(MemoryStream* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBE9F00, "auto_scene", "StructuredReader_DestroyNameStack", GAME_MEMBER(StructuredReader_DestroyNameStack)},
-    {0xBEA010, "auto_scene", "StructuredNodeHandle_ReadString", GAME_MEMBER(StructuredNodeHandle_ReadString)},
-    {0xBEA150, "auto_scene", "StructuredReader_Construct", GAME_MEMBER(StructuredReader_Construct)},
-    {0xBEA380, "auto_scene", "StructuredNode_ConstructRoot", GAME_MEMBER(StructuredNode_ConstructRoot)},
-    {0xBEA700, "auto_scene", "StructuredReader_CreateRoot", GAME_MEMBER(StructuredReader_CreateRoot)},
-    {0xBEDA60, "auto_scene", "VFS_ProviderManager_Construct", GAME_MEMBER(VFS_ProviderManager_Construct)},
-    {0xBEE340, "auto_scene", "ProviderName_MatchesEnumerationFilter", GAME_REGISTERS(ProviderName_MatchesEnumerationFilter)},
-    {0xBEE390, "auto_scene", "Path_CanonicalizeMountName", GAME_REGISTERS(Path_CanonicalizeMountName)},
-    {0xBEE520, "auto_scene", "Path_JoinCanonicalName", GAME_REGISTERS(Path_JoinCanonicalName)},
-    {0xBEE780, "auto_scene", "NativeResourcePath_CopyConstructNormalized", GAME_REGISTERS(NativeResourcePath_CopyConstructNormalized)},
-    {0xBEF540, "auto_scene", "MemoryStream_Seek", GAME_MEMBER(MemoryStream_Seek)},
-    {0xBEF580, "auto_scene", "MemoryStream_GetPosition", GAME_MEMBER(MemoryStream_GetPosition)},
+    {EXE_ROW(fn::scene::StructuredReader_DestroyNameStack), "auto_scene", "StructuredReader_DestroyNameStack", GAME_MEMBER(StructuredReader_DestroyNameStack)},
+    {EXE_ROW(fn::scene::fileReadText), "auto_scene", "StructuredNodeHandle_ReadString", GAME_MEMBER(StructuredNodeHandle_ReadString)},
+    {EXE_ROW(fn::other::BSP_StructuredReader_Construct), "auto_scene", "StructuredReader_Construct", GAME_MEMBER(StructuredReader_Construct)},
+    {EXE_ROW(fn::other::BSP_StructuredNode_ConstructRoot), "auto_scene", "StructuredNode_ConstructRoot", GAME_MEMBER(StructuredNode_ConstructRoot)},
+    {EXE_ROW(fn::other::BSP_StructuredReader_CreateRoot), "auto_scene", "StructuredReader_CreateRoot", GAME_MEMBER(StructuredReader_CreateRoot)},
+    {EXE_ROW(fn::files::BSP_VFS_ProviderManager_Construct), "auto_scene", "VFS_ProviderManager_Construct", GAME_MEMBER(VFS_ProviderManager_Construct)},
+    {EXE_ROW(fn::scene::ProviderName_MatchesEnumerationFilter), "auto_scene", "ProviderName_MatchesEnumerationFilter", GAME_REGISTERS(ProviderName_MatchesEnumerationFilter)},
+    {EXE_ROW(fn::scene::cleanPath), "auto_scene", "Path_CanonicalizeMountName", GAME_REGISTERS(Path_CanonicalizeMountName)},
+    {EXE_ROW(fn::other::BSP_Path_JoinCanonicalName), "auto_scene", "Path_JoinCanonicalName", GAME_REGISTERS(Path_JoinCanonicalName)},
+    {EXE_ROW(fn::files::BSP_NativeResourcePath_CopyConstructNormalized), "auto_scene", "NativeResourcePath_CopyConstructNormalized", GAME_REGISTERS(NativeResourcePath_CopyConstructNormalized)},
+    {EXE_ROW(fn::scene::MemoryStream_Seek), "auto_scene", "MemoryStream_Seek", GAME_MEMBER(MemoryStream_Seek)},
+    {EXE_ROW(fn::scene::MemoryStream_GetPosition), "auto_scene", "MemoryStream_GetPosition", GAME_MEMBER(MemoryStream_GetPosition)},
 };
 extern "C" const x32::Fn k3a_00BEA010 = GAME_MEMBER(StructuredNodeHandle_ReadString); extern "C" void k3_00BEA010(x32::Cpu& c) { k3a_00BEA010(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEA150 = GAME_MEMBER(StructuredReader_Construct); extern "C" void k3_00BEA150(x32::Cpu& c) { k3a_00BEA150(c); }   // K3 direct target

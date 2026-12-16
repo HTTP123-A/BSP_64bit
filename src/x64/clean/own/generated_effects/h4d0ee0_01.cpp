@@ -14,7 +14,7 @@ void SceneRecord_PreloadEffects(SceneRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4D0EE0, "auto_effects", "SceneRecord_PreloadEffects", GAME_MEMBER(SceneRecord_PreloadEffects)},
+    {EXE_ROW(fn::effects::SceneRecord_PreloadEffects), "auto_effects", "SceneRecord_PreloadEffects", GAME_MEMBER(SceneRecord_PreloadEffects)},
 };
 const bool installed = install(rows);
 }  // namespace

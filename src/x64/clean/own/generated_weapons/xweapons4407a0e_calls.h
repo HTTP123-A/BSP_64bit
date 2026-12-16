@@ -5,22 +5,22 @@
 #include "xweapons4407a0e_types.h"
 
 namespace game::xweapons4407a0e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_DeviceClass = 0xCE4480;   // table of functions
-constexpr u32 kTable_DeviceClassRegistry = 0xCE44DC;   // table of functions
-constexpr u32 kTable_out_of_range_std = 0xD6926C;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-constexpr u32 kText_D = 0xCE4530;   // " (D"
-inline Ref<Object_4>& g_E17BF4 = global<Ref<Object_4>>(0xE17BF4);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_DeviceClass = game::exe::var::rdata::rdata_CE4480;   // table of functions
+constexpr u32 kTable_DeviceClassRegistry = game::exe::var::rdata::rdata_CE44DC;   // table of functions
+constexpr u32 kTable_out_of_range_std = game::exe::var::rdata::logicErrorVtable;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+constexpr u32 kText_D = game::exe::var::rdata::rdata_CE4530;   // " (D"
+inline Ref<Object_4>& g_E17BF4 = global<Ref<Object_4>>(game::exe::var::data::data_E17BF4);
 namespace exe {
-inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, 0xBD0C30, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 NativeLegacyLogicError_Copy(Word self, Word a1) { return callVia<s32>(k3_004118D0, 0x4118D0, self, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(0x415350, 0); }
-inline s32 DeviceClassRegistry_ResizeSlots(Word self, Word a1) { return call<s32>(0x440180, self, {a1}); }
-inline Object_11* function_440380() { return call<Object_11*>(0x440380, 0); }
-inline Object_4* DeviceClassRegistry_GetSingleton(Word self) { return callVia<Object_4*>(k3_00441780, 0x441780, self); }
-inline s32 DamageableClass_Destruct(Word self) { return call<s32>(0x87C700, self); }
+inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 NativeLegacyLogicError_Copy(Word self, Word a1) { return callVia<s32>(k3_004118D0, game::exe::fn::other::BSP_NativeLegacyLogicError_Copy, self, {a1}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline s32 DeviceClassRegistry_ResizeSlots(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots, self, {a1}); }
+inline Object_11* function_440380() { return callVia<Object_11*>(k3_00440380, game::exe::fn::other::fn_440380, 0); }
+inline Object_4* DeviceClassRegistry_GetSingleton(Word self) { return callVia<Object_4*>(k3_00441780, game::exe::fn::weapons::BSP_DeviceClassRegistry_GetSingleton, self); }
+inline s32 DamageableClass_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_DamageableClass_Destruct, self); }
 }
 }

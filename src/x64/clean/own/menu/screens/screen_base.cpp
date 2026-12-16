@@ -1,4 +1,4 @@
-// screen_base.cpp - what all screens of the menus and the HUD have in common. A screen has a number; the table kScreens finds it by that number.
+// screen_base.cpp - what all screens of the menus and the HUD have in common. A screen has a number; the table exe::var::screens::table finds it by that number.
 // Functions of its table: 0 number, 1 "opens and closes itself", 3 delete, 4 register, 5 load the layout, 6 enter, 7 exit, 8 update, 9 its pages.
 #include "../menu.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -6,22 +6,22 @@
 namespace menu {
 void registerScreen(Screen* s) {
     const u32 number = callVirtual(s, 0);
-    global<u32>(calls::kScreens + 4 * number) = addressOf(s);
+    global<u32>(exe::var::screens::table + 4 * number) = addressOf(s);
 }
 void constructScreen(Screen* s, u32 table) {
     s->table = table;
     s->isWanted = s->isShown = 0;
 }
 void destroyScreen(Screen* s) {                                           // leaves the table of screens
-    s->table = calls::kScreenTable;
-    for (u32 at = calls::kScreens; at < calls::kScreensEnd; at += 4)
+    s->table = exe::vtable::Screen;
+    for (u32 at = exe::var::screens::table; at < exe::var::screens::tableEnd; at += 4)
         if (global<u32>(at) == addressOf(s)) global<u32>(at) = 0;
 }
 
 namespace {
 constexpr char kModule[] = "menu_screens";
 template <u32 NUMBER> u32 screenNumber(const Screen*) { return NUMBER; }
-Screen* constructBase(Screen* s) { constructScreen(s, calls::kScreenTable); return s; }
+Screen* constructBase(Screen* s) { constructScreen(s, exe::vtable::Screen); return s; }
 void update(Screen* s, float seconds) { updateScreen(s, seconds); }
 void markVisibleAndEnter(Screen* s) { showNow(s); }
 Screen* deleteBase(Screen* s, u32 how) {
@@ -68,10 +68,9 @@ template <u32 TABLE, u32 LIST_TABLE, u32 WIDGET_TABLE, u32... ZEROES> Screen* co
     ((field<u32>(s, ZEROES) = 0), ...);
     return s;
 }
-constexpr u32 kConstructScroller = 0x683610;
 template <u32 TABLE, u32 LIST_TABLE, u32 WIDGET_TABLE, u32 SCROLLER> Screen* constructScrolling(Screen* s) {
     constructListening<TABLE, LIST_TABLE, WIDGET_TABLE>(s);
-    call(kConstructScroller, &field<u32>(s, SCROLLER));
+    call(exe::fn::menu::constructScroller, &field<u32>(s, SCROLLER));
     return s;
 }
 template <u32 TABLE, u32 PAGE> void destroyWithPage(Screen* s) {          // the page is deleted, too
@@ -80,7 +79,7 @@ template <u32 TABLE, u32 PAGE> void destroyWithPage(Screen* s) {          // the
     destroyScreen(s);
 }
 void destroyWatching(WatchingScreen* s) {
-    call(calls::kEndObserver, s ? &s->observer : nullptr);
+    call(exe::fn::observer::end, s ? &s->observer : nullptr);
     destroyScreen(s);
 }
 template <u32 TABLE, u32 OBSERVER_TABLE> void destroyWatchingAs(WatchingScreen* s) {
@@ -89,19 +88,19 @@ template <u32 TABLE, u32 OBSERVER_TABLE> void destroyWatchingAs(WatchingScreen* 
     destroyWatching(s);
 }
 void destroyPauseOfNetworkGame(Screen* s) {
-    s->table = 0xCF1D70;
-    field<u32>(s, 8) = 0xCF1D5C;
-    field<u32>(s, 0xC) = 0xCF1D3C;
+    s->table = ::game::exe::vtable::DestroyPauseOfNetworkGameTable;
+    field<u32>(s, 8) = ::game::exe::var::menu::destroyPauseOfNetworkGameValue;
+    field<u32>(s, 0xC) = ::game::exe::var::menu::destroyPauseOfNetworkGameValue2;
     removePage(field<Ref<Widget>>(s, 0x10).get());
-    global<u32>(0xE19550) = 0;
-    field<u32>(s, 8) = calls::kListListenerTable;
+    global<u32>(::game::exe::var::pause::networkRow) = 0;
+    field<u32>(s, 8) = exe::vtable::ListListener;
     destroyScreen(s);
 }
 void destroyTacticalSheet(Screen* s) {
-    s->table = 0xCF6CEC;
-    field<u32>(s, 8) = 0xCF6CD8;
+    s->table = ::game::exe::vtable::DestroyTacticalSheetTable;
+    field<u32>(s, 8) = ::game::exe::var::menu::destroyTacticalSheetValue;
     removePage(field<Ref<Widget>>(s, 0xC).get());
-    field<u32>(s, 8) = calls::kListListenerTable;
+    field<u32>(s, 8) = exe::vtable::ListListener;
     destroyScreen(s);
 }
 // a call that arrives through the second table of a screen (its listener or observer part): back to the whole object
@@ -124,7 +123,7 @@ void registerNetworkMainMenu(Screen* s) {
     field<u32>(s, 0xE0) = field<u32>(s, 0xE4) = 0;
     field<float>(s, 0xEC) = placeOf(field<Ref<Widget>>(s, 0xDC).get()).y;
     field<s32>(s, 0xF4) = -1;
-    call(0x5EA030, s);                                                    // places the locks of the achievements
+    call(::game::exe::fn::multiMainMenuScreen::layoutAchievementLocks, s);                                                    // places the locks of the achievements
 }
 void registerScoring(Screen* s) {
     registerScreen(s);
@@ -154,71 +153,71 @@ void forgetOverlayUnit(Observer* part, u32 gone) {                        // the
 void forgetControlledUnit(Observer* part, u32 gone) {
     if (gone != global<u32>(exe::var::playerObject)) return;
     field<u32>(part, 0x14) = 0;
-    callVia<u32>(k3_004C0890, 0x4C0890, 0);                                                    // the player controls nothing
+    callVia<u32>(k3_004C0890, ::game::exe::fn::planes::setControlledUnit, 0);                                                    // the player controls nothing
     field<u8>(part, 0xBA) = 0;
     field<s16>(part, 0xBC) = -1;
 }
 void forgetAlways(Observer* part, u32) { field<u32>(part, 0x18) = 0; }
 
 // ---- part of several constructors: the only object of its class says good-bye
-template <u32 PLACE> void clearSingleton(u32* self) { global<u32>(PLACE) = 0; *self = calls::kNoTable; }
+template <u32 PLACE> void clearSingleton(u32* self) { global<u32>(PLACE) = 0; *self = exe::vtable::NoTable; }
 
 Observer* constructCommonOverlay(WatchingScreen* s) {
-    constructWatching<0xCF7A38, 0xCF7A20, 0x20, 0x24, 0x28, 0x30>(s);
+    constructWatching<::game::exe::var::menu::constructCommonOverlayValue, ::game::exe::var::menu::constructCommonOverlayValue2, 0x20, 0x24, 0x28, 0x30>(s);
     field<u8>(s, 0x2C) = 1;
-    field<u32>(s, 0x1C) = 0xCE75CC;
+    field<u32>(s, 0x1C) = ::game::exe::vtable::EntityWatcherB;
     return reinterpret_cast<Observer*>(s);
 }
 void destroyCommonOverlay(WatchingScreen* s) {
-    callVia<u32>(k3_004B7EF0, 0x4B7EF0, &field<u32>(s, 0x1C));                                 // its second observer
+    callVia<u32>(k3_004B7EF0, ::game::exe::fn::mission::endLink, &field<u32>(s, 0x1C));                                 // its second observer
     destroyWatching(s);
 }
-Screen* constructFrontEndFrame(Screen* s) { constructScreen(s, 0xCEC39C); field<u32>(s, 8) = 0xCEC398; return s; }
-Screen* constructFrameStats(Screen* s) { return construct<0xCEDA10, 0x08, 0x78, 0x68, 0x6C, 0x70, 0x74>(s); }
+Screen* constructFrontEndFrame(Screen* s) { constructScreen(s, ::game::exe::var::menu::text0Q); field<u32>(s, 8) = ::game::exe::var::menu::textPQ; return s; }
+Screen* constructFrameStats(Screen* s) { return construct<::game::exe::var::menu::constructFrameStatsValue, 0x08, 0x78, 0x68, 0x6C, 0x70, 0x74>(s); }
 Screen* constructCheats(Screen* s) {
-    construct<0xCECA28, 0x2C, 0x30, 0x34, 0x40, 0x10, 0x14>(s);
-    field<u32>(s, 0x20) = 0xCECA24;
+    construct<::game::exe::var::menu::constructCheatsValue, 0x2C, 0x30, 0x34, 0x40, 0x10, 0x14>(s);
+    field<u32>(s, 0x20) = ::game::exe::vtable::CheatMenuScreen;
     field<u8>(s, 0x1A) = field<u8>(s, 0x0E) = field<u8>(s, 0x0D) = field<u8>(s, 0x0C) = 0;
     field<u32>(s, 8) = 1;
     return s;
 }
 void destroyCheats(Screen* s) {
-    s->table = 0xCECA28;
-    call(0x51F910, &field<u32>(s, 0x20));
+    s->table = ::game::exe::vtable::DestroyCheatsTable;
+    call(::game::exe::fn::cheatMenuScreen::destroyMembers, &field<u32>(s, 0x20));
     destroyScreen(s);
 }
 WatchingScreen* constructBinoculars(WatchingScreen* s) {
-    constructWatching<0xCEC9B0, 0xCEC998, 0x44, 0x48>(s);
+    constructWatching<::game::exe::vtable::HudBinocularsScreen, ::game::exe::vtable::HudBinocularsScreen2, 0x44, 0x48>(s);
     field<u8>(s, 0x4C) = 0;
     return s;
 }
 WatchingScreen* constructGroupView(WatchingScreen* s) {                   // screen 2E
-    constructWatching<0xCEDF34, 0xCEDF1C, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38, 0x40, 0xE4, 0xE8, 0xEC, 0xF0, 0xF4, 0xF8>(s);
+    constructWatching<::game::exe::var::menu::textPsT, ::game::exe::vtable::HudScreen2E, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38, 0x40, 0xE4, 0xE8, 0xEC, 0xF0, 0xF4, 0xF8>(s);
     field<u8>(s, 0x3C) = 1;
-    field<u32>(s, 0x2C) = 0xCEDDB8;
+    field<u32>(s, 0x2C) = ::game::exe::var::menu::constructGroupViewValue;
     return s;
 }
 WatchingScreen* constructMovie(WatchingScreen* s) {
-    constructWatching<0xCF17A8, 0xCF1790, 0x1C, 0x24>(s);
+    constructWatching<::game::exe::vtable::HudMovieScreen, ::game::exe::vtable::MovieScreenCallback, 0x1C, 0x24>(s);
     field<u8>(s, 0x20) = field<u8>(s, 0x21) = field<u8>(s, 0x22) = 0;
     return s;
 }
 WatchingScreen* constructPeriscope(WatchingScreen* s) {
-    return constructWatching<0xCF639C, 0xCF6384, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x3C, 0x40, 0x44, 0x4C, 0x50, 0x54, 0x58, 0x70>(s);
+    return constructWatching<::game::exe::vtable::HudPeriscopeScreen, ::game::exe::vtable::HudPeriscopeScreen2, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x3C, 0x40, 0x44, 0x4C, 0x50, 0x54, 0x58, 0x70>(s);
 }
 Screen* constructEngineMovie(Screen* s) {
-    construct<0xCF17D0, 0x0C>(s);
+    construct<::game::exe::var::menu::constructEngineMovieValue, 0x0C>(s);
     field<u8>(s, 8) = field<u8>(s, 9) = 0;
     return s;
 }
 Screen* constructWithFlag14(Screen* s, u32 table) { constructScreen(s, table); field<u32>(s, 0x10) = 0; field<u8>(s, 0x14) = 0; return s; }
-Screen* constructSpectator(Screen* s) { constructWithFlag14(s, 0xCF5998); field<u32>(s, 0xC) = 0; return s; }
+Screen* constructSpectator(Screen* s) { constructWithFlag14(s, ::game::exe::var::menu::constructSpectatorValue); field<u32>(s, 0xC) = 0; return s; }
 Screen* constructMissionTree(Screen* s) {
-    construct<0xCF170C, 0x18, 0x1C, 0x20, 0x28, 0x2C, 0x30>(s);
-    field<u32>(s, 8) = 0xCF16F8;
+    construct<::game::exe::var::menu::constructMissionTreeValue, 0x18, 0x1C, 0x20, 0x28, 0x2C, 0x30>(s);
+    field<u32>(s, 8) = ::game::exe::var::menu::constructMissionTreeValue2;
     return s;
 }
-Screen* constructPressStart(Screen* s) { return constructWithFlag14(s, 0xCF6D90); }
+Screen* constructPressStart(Screen* s) { return constructWithFlag14(s, ::game::exe::var::menu::constructPressStartValue); }
 
 x32::Rep rows[] = {
     MENU_ROW(0x4F8B30, screenNumber<0x56>),  // movie player
@@ -378,6 +377,29 @@ x32::Rep rows[] = {
     MENU_ROW(0x6FB8F0, clearSingleton<0xE19AAC>),
     MENU_ROW(0xAC31F0, clearSingleton<0xF8BF44>),
 };
+extern "C" const x32::Fn k3a_004B6E30 = (game::entryOf<x32::CC_THISCALL, &markVisibleAndEnter>()); extern "C" void k3_004B6E30(x32::Cpu& c) { k3a_004B6E30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F7180 = (game::entryOf<x32::CC_THISCALL, &constructBase>()); extern "C" void k3_004F7180(x32::Cpu& c) { k3a_004F7180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F71A0 = (game::entryOf<x32::CC_THISCALL, &destroyScreen>()); extern "C" void k3_004F71A0(x32::Cpu& c) { k3a_004F71A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F71D0 = (game::entryOf<x32::CC_THISCALL, &registerOnly>()); extern "C" void k3_004F71D0(x32::Cpu& c) { k3a_004F71D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F83B0 = (game::entryOf<x32::CC_THISCALL, &commitPages>()); extern "C" void k3_004F83B0(x32::Cpu& c) { k3a_004F83B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00517D10 = (game::entryOf<x32::CC_THISCALL, &constructFrontEndFrame>()); extern "C" void k3_00517D10(x32::Cpu& c) { k3a_00517D10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0051E950 = (game::entryOf<x32::CC_THISCALL, &constructBinoculars>()); extern "C" void k3_0051E950(x32::Cpu& c) { k3a_0051E950(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0051F990 = (game::entryOf<x32::CC_THISCALL, &constructCheats>()); extern "C" void k3_0051F990(x32::Cpu& c) { k3a_0051F990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0052B030 = (game::entryOf<x32::CC_THISCALL, &construct<::game::exe::var::rdata::rdata_CED0AC, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28>>()); extern "C" void k3_0052B030(x32::Cpu& c) { k3a_0052B030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0053BA10 = (game::entryOf<x32::CC_THISCALL, &constructFrameStats>()); extern "C" void k3_0053BA10(x32::Cpu& c) { k3a_0053BA10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005472F0 = (game::entryOf<x32::CC_THISCALL, &constructGroupView>()); extern "C" void k3_005472F0(x32::Cpu& c) { k3a_005472F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CA880 = (game::entryOf<x32::CC_THISCALL, &constructMissionTree>()); extern "C" void k3_005CA880(x32::Cpu& c) { k3a_005CA880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CB0A0 = (game::entryOf<x32::CC_THISCALL, &constructEngineMovie>()); extern "C" void k3_005CB0A0(x32::Cpu& c) { k3a_005CB0A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CC120 = (game::entryOf<x32::CC_THISCALL, &constructMovie>()); extern "C" void k3_005CC120(x32::Cpu& c) { k3a_005CC120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D3540 = (game::entryOf<x32::CC_THISCALL, &constructListening<::game::exe::vtable::DestroyPauseOfNetworkGameTable, ::game::exe::var::menu::destroyPauseOfNetworkGameValue, ::game::exe::var::menu::destroyPauseOfNetworkGameValue2, 0x24>>()); extern "C" void k3_005D3540(x32::Cpu& c) { k3a_005D3540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005E6D90 = (game::entryOf<x32::CC_THISCALL, &constructScrolling<::game::exe::var::rdata::rdata_CF2708, ::game::exe::var::rdata::rdata_CF26F4, ::game::exe::var::rdata::rdata_CF26D4, 0x6C>>()); extern "C" void k3_005E6D90(x32::Cpu& c) { k3a_005E6D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005EA8C0 = (game::entryOf<x32::CC_THISCALL, &constructScrolling<::game::exe::var::rdata::rdata_CF2B44, ::game::exe::var::rdata::rdata_CF2B30, ::game::exe::var::rdata::rdata_CF2B10, 0x3C>>()); extern "C" void k3_005EA8C0(x32::Cpu& c) { k3a_005EA8C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0060FD90 = (game::entryOf<x32::CC_THISCALL, &constructListening<::game::exe::var::rdata::hudScoringScreenVtableCF4B98, ::game::exe::var::rdata::hudScoringScreenVtableCF4B84, ::game::exe::var::rdata::hudScoringScreenVtable, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38>>()); extern "C" void k3_0060FD90(x32::Cpu& c) { k3a_0060FD90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00636D90 = (game::entryOf<x32::CC_THISCALL, &constructWatching<::game::exe::var::rdata::rdata_CF569C, ::game::exe::var::rdata::rdata_CF5684>>()); extern "C" void k3_00636D90(x32::Cpu& c) { k3a_00636D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00643DA0 = (game::entryOf<x32::CC_THISCALL, &constructSpectator>()); extern "C" void k3_00643DA0(x32::Cpu& c) { k3a_00643DA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00650B00 = (game::entryOf<x32::CC_THISCALL, &constructPeriscope>()); extern "C" void k3_00650B00(x32::Cpu& c) { k3a_00650B00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0067C840 = (game::entryOf<x32::CC_THISCALL, &constructPressStart>()); extern "C" void k3_0067C840(x32::Cpu& c) { k3a_0067C840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0068A8A0 = (game::entryOf<x32::CC_THISCALL, &constructCommonOverlay>()); extern "C" void k3_0068A8A0(x32::Cpu& c) { k3a_0068A8A0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu

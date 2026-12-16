@@ -374,7 +374,7 @@ void function_B6CAD0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -404,7 +404,7 @@ void function_B6CB90(Object_6* self, u32, s32 arg2, u32 arg3, Object_7* object) 
         const s32 value4 = (self->field_8 - value_42) / 12;
         value3 = value4;
     }
-    if (u32(0x15555555 - value3) < arg3) exe::function_B6CAD0();
+    if (u32(s32(maxItems(12)) - value3) < arg3) exe::function_B6CAD0();
     s32 value5{};
     if (value_42 == 0) {
         value5 = 0;
@@ -434,7 +434,7 @@ void function_B6CB90(Object_6* self, u32, s32 arg2, u32 arg3, Object_7* object) 
         return;
     }
     const s32 value12 = value >> 1;
-    auto* bad_alloc_std = u32(0x15555555 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(12)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
     s32 value13{};
     if (value_42 == 0) {
         value13 = 0;
@@ -467,12 +467,12 @@ void function_B6CB90(Object_6* self, u32, s32 arg2, u32 arg3, Object_7* object) 
 }
 
 x32::Rep rows[] = {
-    {0xB697D0, "auto_script", "function_B697D0", GAME_REGISTERS(function_B697D0)},
-    {0xB69A10, "auto_script", "function_B69A10", GAME_REGISTERS(function_B69A10)},
-    {0xB69CC0, "auto_script", "function_B69CC0", GAME_REGISTERS(function_B69CC0)},
-    {0xB69F50, "auto_script", "function_B69F50", GAME_REGISTERS(function_B69F50)},
-    {0xB6CAD0, "auto_script", "function_B6CAD0", GAME_STDCALL(function_B6CAD0)},
-    {0xB6CB90, "auto_script", "function_B6CB90", GAME_MEMBER(function_B6CB90)},
+    {EXE_ROW(fn::script::fn_B697D0), "auto_script", "function_B697D0", GAME_REGISTERS(function_B697D0)},
+    {EXE_ROW(fn::script::fn_B69A10), "auto_script", "function_B69A10", GAME_REGISTERS(function_B69A10)},
+    {EXE_ROW(fn::script::fn_B69CC0), "auto_script", "function_B69CC0", GAME_REGISTERS(function_B69CC0)},
+    {EXE_ROW(fn::script::fn_B69F50), "auto_script", "function_B69F50", GAME_REGISTERS(function_B69F50)},
+    {EXE_ROW(fn::script::fn_B6CAD0), "auto_script", "function_B6CAD0", GAME_STDCALL(function_B6CAD0)},
+    {EXE_ROW(fn::script::function_B6CB90), "auto_script", "function_B6CB90", GAME_MEMBER(function_B6CB90)},
 };
 extern "C" const x32::Fn k3a_00B697D0 = GAME_REGISTERS(function_B697D0); extern "C" void k3_00B697D0(x32::Cpu& c) { k3a_00B697D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B69A10 = GAME_REGISTERS(function_B69A10); extern "C" void k3_00B69A10(x32::Cpu& c) { k3a_00B69A10(c); }   // K3 direct target

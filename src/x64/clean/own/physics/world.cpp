@@ -9,14 +9,6 @@ namespace {
 constexpr float kShortestStep = 5e-5f;                                    // seconds
 constexpr s32 kStepsBeforeSleep = 20;
 
-void callEngine(u32 function, In place, const void* object, std::initializer_list<Word> arguments) {
-    Cpu& c = cpu();
-    u32& r = registerOf(c, place);
-    const u32 before = r;
-    r = addressOf(object);
-    call(function, 0, arguments);
-    r = before;
-}
 float inverse(float v) { return v > 0.0f ? 1.0f / v : 0.0f; }
 
 void releaseStorage(Body* body) {                                         // what belongs to a body beside its shapes
@@ -56,7 +48,7 @@ void startBody(Body* body, const BodyDescription& d) {
     *body = fresh;
 }
 void removeBody(World* world, Body* body) {
-    if (body->proxy) removeProxy(*world->collisions->broadPhase.get(), body->proxy.get());
+    if (body->proxy) callVirtual(body->world->collisions->broadPhase.get(), static_cast<int>(ListSlot::remove), {body->proxy.get()});     // the body's own world, as C4D980
     body->flags &= ~static_cast<u32>(kHasProxy);
     body->proxy.address = 0;
     for (Shape* shape = body->firstShape.get(); shape;) {
@@ -72,22 +64,33 @@ void removeBody(World* world, Body* body) {
 
 void updateBox(Body* body) {
     body->box = emptyBox();
-    for (Shape* shape = body->firstShape.get(); shape; shape = shape->next.get()) body->box.add(shape->box);
+    Box& box = body->box;
+    for (Shape* shape = body->firstShape.get(); shape; shape = shape->next.get()) {   // as C55FC0: both corners of each shape widen both corners
+        for (const Vec3& corner : {shape->box.low, shape->box.high}) {
+            if (box.low.x > corner.x) box.low.x = corner.x;
+            if (box.low.y > corner.y) box.low.y = corner.y;
+            if (box.low.z > corner.z) box.low.z = corner.z;
+            if (corner.x > box.high.x) box.high.x = corner.x;
+            if (corner.y > box.high.y) box.high.y = corner.y;
+            if (corner.z > box.high.z) box.high.z = corner.z;
+        }
+    }
     if (!body->is(kHasProxy)) return;
     body->proxy->box = boxInWorld(body->box, body->pose);
-    moveProxy(*body->world->collisions->broadPhase.get(), body->proxy.get());
+    callVirtual(body->world->collisions->broadPhase.get(), static_cast<int>(ListSlot::move), {body->proxy.get()});
 }
 void enterBroadPhase(Body* body, CollisionSystem* system) {
     body->flags |= kHasProxy;
-    setRef(body->proxy, addProxy(*system->broadPhase.get(), body, boxInWorld(body->box, body->pose), body->is(kFixed)));
+    const Box box = boxInWorld(body->box, body->pose);
+    body->proxy.address = callVirtual(system->broadPhase.get(), static_cast<int>(ListSlot::add), {body, &box, body->flags & kFixed});
 }
 
 void oneStep(World* world, float step) {
-    callEngine(calls::kMoveSpeeds, In::esi, world, {step});
+    callEngine(::game::exe::fn::physics::moveSpeeds, In::esi, world, {step});
     collide(*world->collisions.get());
     makeGroups(world->groups);
     for (s32 i = 0; i < world->groups.count; ++i) solveGroup(*world, world->groups.items[i], step);
-    callEngine(calls::kMovePlaces, In::ebx, world, {step});
+    callEngine(::game::exe::fn::physics::movePlaces, In::ebx, world, {step});
     sleepGroups(world->groups);
 }
 

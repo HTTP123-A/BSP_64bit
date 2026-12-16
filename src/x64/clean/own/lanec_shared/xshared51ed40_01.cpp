@@ -1,6 +1,7 @@
 // xshared51ed40_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared51ed40_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared51ed40 {
@@ -14,10 +15,10 @@ void enter_51ED40(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x51EA20u, 0x51ED48u);  // HudBinocularsScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudBinocularsScreen_Destruct, game::exe::fn::shared::fn_51ED40 + 0x8);  // HudBinocularsScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at51ED58;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x51ED55u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_51ED40 + 0x15);  // _free
 at51ED58:
     eax = esi;
     esi = word4;
@@ -138,10 +139,10 @@ void enter_532A00(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5321F0u, 0x532A08u);  // MenuPromptScreen_Destruct_005321f0
+    enter(c, entry - 4, game::exe::fn::hud::BSP_MenuPromptScreen_Destruct_005321f0, game::exe::fn::shared::fn_532A00 + 0x8);  // MenuPromptScreen_Destruct_005321f0
     if ((part<u8>(arg1, 0) & 1) == 0) goto at532A18;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x532A15u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_532A00 + 0x15);  // _free
 at532A18:
     eax = esi;
     esi = word4;
@@ -172,10 +173,10 @@ void enter_538F60(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x538A80u, 0x538F68u);  // HudFormationScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::ai::BSP_HudFormationScreen_Destruct, game::exe::fn::shared::fn_538F60 + 0x8);  // HudFormationScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at538F78;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x538F75u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_538F60 + 0x15);  // _free
 at538F78:
     eax = esi;
     esi = word4;
@@ -183,32 +184,33 @@ at538F78:
 }
 
 x32::Rep rows[] = {
-    {0x51ED40, "lanec_shared", "sub_51ED40", enter_51ED40},
-    {0x51F040, "lanec_shared", "HudBinocularsScreen_CollectChildren", GAME_MEMBER(HudBinocularsScreen_CollectChildren)},
-    {0x51F370, "lanec_shared", "function_51F370", GAME_STDCALL(function_51F370)},
-    {0x51F380, "lanec_shared", "callback_noop_51F380", GAME_STDCALL(callback_noop_51F380)},
-    {0x51F390, "lanec_shared", "callback_noop_51F390", GAME_STDCALL(callback_noop_51F390)},
-    {0x51F9E0, "lanec_shared", "CheatMenuScreen_IsSelfManaged", GAME_STDCALL(CheatMenuScreen_IsSelfManaged)},
-    {0x521160, "lanec_shared", "callback_collect_member", GAME_MEMBER(callback_collect_member)},
-    {0x5211B0, "lanec_shared", "HudScreenSlot2F_Register", GAME_MEMBER(HudScreenSlot2F_Register)},
-    {0x521310, "lanec_shared", "HudScreenSlot2F_OnObservedDestroyed", GAME_MEMBER(HudScreenSlot2F_OnObservedDestroyed)},
-    {0x521690, "lanec_shared", "function_521690", GAME_STDCALL(function_521690)},
-    {0x521F80, "lanec_shared", "SessionMessage87_Write", GAME_MEMBER(SessionMessage87_Write)},
-    {0x521FA0, "lanec_shared", "SessionMessage87_Read", GAME_MEMBER(SessionMessage87_Read)},
-    {0x522E90, "lanec_shared", "ReturnNull", GAME_STDCALL(ReturnNull)},
-    {0x522EC0, "lanec_shared", "SessionMessage87_ScalarDelete", GAME_MEMBER(SessionMessage87_ScalarDelete)},
-    {0x527D30, "lanec_shared", "ControlLayoutScreen_ScreenId", GAME_STDCALL(ControlLayoutScreen_ScreenId)},
-    {0x528C60, "lanec_shared", "HudCountersScreen_BindLayout", GAME_STDCALL(HudCountersScreen_BindLayout)},
-    {0x52B070, "lanec_shared", "HudCountersScreen_IsSelfManaged", GAME_STDCALL(HudCountersScreen_IsSelfManaged)},
-    {0x530620, "lanec_shared", "Application_IgnoreMountFailure", GAME_STDCALL(Application_IgnoreMountFailure)},
-    {0x530640, "lanec_shared", "MenuPromptScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(MenuPromptScreen_OnListboxSelectionChangedNoOp)},
-    {0x532320, "lanec_shared", "MenuPromptScreen_IsSelfManaged", GAME_STDCALL(MenuPromptScreen_IsSelfManaged)},
-    {0x532A00, "lanec_shared", "sub_532A00", enter_532A00},
-    {0x533B30, "lanec_shared", "HudFormationScreen_OnListboxActivateNoOp", GAME_STDCALL(HudFormationScreen_OnListboxActivateNoOp)},
-    {0x533B80, "lanec_shared", "function_533B80", GAME_MEMBER(function_533B80)},
-    {0x538CE0, "lanec_shared", "HudFormationScreen_OccludesLowerLevels", GAME_STDCALL(HudFormationScreen_OccludesLowerLevels)},
-    {0x538F60, "lanec_shared", "sub_538F60", enter_538F60},
+    {s32(game::exe::fn::shared::fn_51ED40), "lanec_shared", "sub_51ED40", enter_51ED40},
+    {EXE_ROW(fn::shared::HudBinocularsScreen_CollectChildren), "lanec_shared", "HudBinocularsScreen_CollectChildren", GAME_MEMBER(HudBinocularsScreen_CollectChildren)},
+    {EXE_ROW(fn::shared::function_51F370), "lanec_shared", "function_51F370", GAME_STDCALL(function_51F370)},
+    {EXE_ROW(fn::shared::callback_noop_51F380), "lanec_shared", "callback_noop_51F380", GAME_STDCALL(callback_noop_51F380)},
+    {EXE_ROW(fn::shared::callback_noop_51F390), "lanec_shared", "callback_noop_51F390", GAME_STDCALL(callback_noop_51F390)},
+    {EXE_ROW(fn::shared::CheatMenuScreen_IsSelfManaged), "lanec_shared", "CheatMenuScreen_IsSelfManaged", GAME_STDCALL(CheatMenuScreen_IsSelfManaged)},
+    {EXE_ROW(fn::shared::callback_collect_member), "lanec_shared", "callback_collect_member", GAME_MEMBER(callback_collect_member)},
+    {EXE_ROW(fn::shared::HudScreenSlot2F_Register), "lanec_shared", "HudScreenSlot2F_Register", GAME_MEMBER(HudScreenSlot2F_Register)},
+    {EXE_ROW(fn::shared::HudScreenSlot2F_OnObservedDestroyed), "lanec_shared", "HudScreenSlot2F_OnObservedDestroyed", GAME_MEMBER(HudScreenSlot2F_OnObservedDestroyed)},
+    {EXE_ROW(fn::shared::function_521690), "lanec_shared", "function_521690", GAME_STDCALL(function_521690)},
+    {EXE_ROW(fn::shared::SessionMessage87_Write), "lanec_shared", "SessionMessage87_Write", GAME_MEMBER(SessionMessage87_Write)},
+    {EXE_ROW(fn::shared::SessionMessage87_Read), "lanec_shared", "SessionMessage87_Read", GAME_MEMBER(SessionMessage87_Read)},
+    {EXE_ROW(fn::shared::ReturnNull), "lanec_shared", "ReturnNull", GAME_STDCALL(ReturnNull)},
+    {EXE_ROW(fn::shared::SessionMessage87_ScalarDelete), "lanec_shared", "SessionMessage87_ScalarDelete", GAME_MEMBER(SessionMessage87_ScalarDelete)},
+    {EXE_ROW(fn::shared::ControlLayoutScreen_ScreenId), "lanec_shared", "ControlLayoutScreen_ScreenId", GAME_STDCALL(ControlLayoutScreen_ScreenId)},
+    {EXE_ROW(fn::shared::HudCountersScreen_BindLayout), "lanec_shared", "HudCountersScreen_BindLayout", GAME_STDCALL(HudCountersScreen_BindLayout)},
+    {EXE_ROW(fn::shared::HudCountersScreen_IsSelfManaged), "lanec_shared", "HudCountersScreen_IsSelfManaged", GAME_STDCALL(HudCountersScreen_IsSelfManaged)},
+    {EXE_ROW(fn::app::BSP_Application_IgnoreMountFailure), "lanec_shared", "Application_IgnoreMountFailure", GAME_STDCALL(Application_IgnoreMountFailure)},
+    {EXE_ROW(fn::shared::MenuPromptScreen_OnListboxSelectionChangedNoOp), "lanec_shared", "MenuPromptScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(MenuPromptScreen_OnListboxSelectionChangedNoOp)},
+    {EXE_ROW(fn::shared::MenuPromptScreen_IsSelfManaged), "lanec_shared", "MenuPromptScreen_IsSelfManaged", GAME_STDCALL(MenuPromptScreen_IsSelfManaged)},
+    {s32(game::exe::fn::shared::fn_532A00), "lanec_shared", "sub_532A00", enter_532A00},
+    {EXE_ROW(fn::shared::HudFormationScreen_OnListboxActivateNoOp), "lanec_shared", "HudFormationScreen_OnListboxActivateNoOp", GAME_STDCALL(HudFormationScreen_OnListboxActivateNoOp)},
+    {EXE_ROW(fn::AI::fn_533B80), "lanec_shared", "function_533B80", GAME_MEMBER(function_533B80)},
+    {EXE_ROW(fn::shared::HudFormationScreen_OccludesLowerLevels), "lanec_shared", "HudFormationScreen_OccludesLowerLevels", GAME_STDCALL(HudFormationScreen_OccludesLowerLevels)},
+    {s32(game::exe::fn::shared::fn_538F60), "lanec_shared", "sub_538F60", enter_538F60},
 };
+extern "C" const x32::Fn k3a_00533B80 = GAME_MEMBER(function_533B80); extern "C" void k3_00533B80(x32::Cpu& c) { k3a_00533B80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

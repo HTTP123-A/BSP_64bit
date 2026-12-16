@@ -407,7 +407,7 @@ Object_18* function_90E330(Out_of_range_std* self, Object_18* object, Length_err
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_13* child_43{};
     Object_13* child_8{};
@@ -662,32 +662,32 @@ void ObjectiveListsMessage_Apply(ObjectiveListsMessage* self) {
     switch (s32(value_18)) {
     case 0: {
         exe::NativeString_AssignCString(&local.field_4, &self->field_1C);
-        exe::STL_CheckedNativeStringVector_Append(0xE196CCu, &local.field_4);
+        exe::STL_CheckedNativeStringVector_Append(game::exe::var::mission::objectiveLists, &local.field_4);
         break;
     }
     case 1: {
         exe::NativeString_AssignCString(&local.field_4, &self->field_1C);
-        exe::STL_CheckedNativeStringVector_Append(0xE196DCu, &local.field_4);
+        exe::STL_CheckedNativeStringVector_Append(game::exe::var::data::data_E196DC, &local.field_4);
         break;
     }
     case 2: {
         exe::NativeString_AssignCString(&local.field_4, &self->field_1C);
-        exe::STL_CheckedNativeStringVector_Append(0xE196ECu, &local.field_4);
+        exe::STL_CheckedNativeStringVector_Append(game::exe::var::data::data_E196EC, &local.field_4);
         break;
     }
     case 3: {
         exe::NativeString_AssignCString(&local.field_4, &self->field_1C);
-        exe::STL_CheckedNativeStringVector_Append(0xE19768u, &local.field_4);
+        exe::STL_CheckedNativeStringVector_Append(game::exe::var::data::data_E19768, &local.field_4);
         break;
     }
     case 4: {
         exe::NativeString_AssignCString(&local.field_4, &self->field_1C);
-        exe::STL_CheckedNativeStringVector_Append(0xE19778u, &local.field_4);
+        exe::STL_CheckedNativeStringVector_Append(game::exe::var::data::data_E19778, &local.field_4);
         break;
     }
     case 5: {
         exe::NativeString_AssignCString(&local.field_4, &self->field_1C);
-        exe::STL_CheckedNativeStringVector_Append(0xE19788u, &local.field_4);
+        exe::STL_CheckedNativeStringVector_Append(game::exe::var::data::data_E19788, &local.field_4);
         break;
     }
     case 6: {
@@ -704,7 +704,7 @@ void ObjectiveListsMessage_Apply(ObjectiveListsMessage* self) {
                 const u32 value4 = (value_18 & 0xFFFFFF00u) | at<u8>(&self->field_1C, value2);
                 ++value2;
                 const s32 value5 = u8(value4) == 0 ? s32(value4 & 0xFFFFFF00u) : s32((value4 & 0xFFFFFF00u) | 1);
-                value_18 = exe::function_49F2D0(0xE196FCu, value5);
+                value_18 = exe::function_49F2D0(game::exe::var::data::data_E196FC, value5);
                 value3 = self->field_11C - 1;
                 self->field_11C = value3;
             } while (value3 >= 0);
@@ -725,7 +725,7 @@ void ObjectiveListsMessage_Apply(ObjectiveListsMessage* self) {
                 else {
                     value8 = (value_18 & 0xFFFFFF00u) | 1;
                 }
-                value_18 = exe::function_49F2D0(0xE19710u, value8);
+                value_18 = exe::function_49F2D0(game::exe::var::data::data_E19710, value8);
                 const s32 value9 = self->field_120 - 1;
                 self->field_120 = value9;
                 if (value9 < 0) break;
@@ -748,7 +748,7 @@ void ObjectiveListsMessage_Apply(ObjectiveListsMessage* self) {
                 else {
                     value12 = (value_18 & 0xFFFFFF00u) | 1;
                 }
-                value_18 = exe::function_49F2D0(0xE19724u, value12);
+                value_18 = exe::function_49F2D0(game::exe::var::data::data_E19724, value12);
                 const s32 value13 = self->field_124 - 1;
                 self->field_124 = value13;
                 if (value13 < 0) break;
@@ -762,7 +762,7 @@ void ObjectiveListsMessage_Apply(ObjectiveListsMessage* self) {
             do {
                 local.field_0 = s8(at<u8>(&self->field_1C, value11));
                 ++value11;
-                exe::function_6257D0(0xE19738u, &local);
+                exe::function_6257D0(game::exe::var::data::data_E19738, &local);
                 value15 = self->field_128 - 1;
                 self->field_128 = value15;
             } while (value15 >= 0);
@@ -774,7 +774,7 @@ void ObjectiveListsMessage_Apply(ObjectiveListsMessage* self) {
             do {
                 local.field_0 = s8(at<u8>(&self->field_1C, value11));
                 ++value11;
-                exe::function_6257D0(0xE19748u, &local);
+                exe::function_6257D0(game::exe::var::data::data_E19748, &local);
                 value17 = self->field_12C - 1;
                 self->field_12C = value17;
             } while (value17 >= 0);
@@ -787,7 +787,7 @@ void ObjectiveListsMessage_Apply(ObjectiveListsMessage* self) {
             do {
                 local.field_0 = s8(object->field_0);
                 object = advance(object, 1);
-                exe::function_6257D0(0xE19758u, &local);
+                exe::function_6257D0(game::exe::var::data::data_E19758, &local);
                 value19 = self->field_130 - 1;
                 self->field_130 = value19;
             } while (value19 >= 0);
@@ -797,15 +797,15 @@ void ObjectiveListsMessage_Apply(ObjectiveListsMessage* self) {
     case 7: {
         const s32 value_134 = self->field_134;
         if (u8(value_134) == 0) {
-            exe::STL_CheckedNativeStringVector_Clear(0xE196CCu);
-            exe::STL_CheckedNativeStringVector_Clear(0xE196DCu);
-            exe::STL_CheckedNativeStringVector_Clear(0xE196ECu);
-            exe::STL_BitVector_Clear(0xE196FCu);
-            exe::STL_BitVector_Clear(0xE19710u);
-            exe::STL_BitVector_Clear(0xE19724u);
-            exe::function_622F50(0xE19738u);
-            exe::function_622F50(0xE19748u);
-            exe::function_622F50(0xE19758u);
+            exe::STL_CheckedNativeStringVector_Clear(game::exe::var::mission::objectiveLists);
+            exe::STL_CheckedNativeStringVector_Clear(game::exe::var::data::data_E196DC);
+            exe::STL_CheckedNativeStringVector_Clear(game::exe::var::data::data_E196EC);
+            exe::STL_BitVector_Clear(game::exe::var::data::data_E196FC);
+            exe::STL_BitVector_Clear(game::exe::var::data::data_E19710);
+            exe::STL_BitVector_Clear(game::exe::var::data::data_E19724);
+            exe::function_622F50(game::exe::var::data::data_E19738);
+            exe::function_622F50(game::exe::var::data::data_E19748);
+            exe::function_622F50(game::exe::var::data::data_E19758);
         }
         else if (u8(value_134) == 1) exe::LuaOptionTables_ApplyDefaultStrings();
         break;
@@ -889,18 +889,18 @@ Object_21* function_910920(Length_error_std* self, Object_21* object, Length_err
 }
 
 x32::Rep rows[] = {
-    {0x9085D0, "auto_mission", "function_9085D0", GAME_REGISTERS(function_9085D0)},
-    {0x90C090, "auto_mission", "function_90C090", GAME_MEMBER(function_90C090)},
-    {0x90C100, "auto_mission", "function_90C100", GAME_MEMBER(function_90C100)},
-    {0x90C430, "auto_mission", "function_90C430", GAME_REGISTERS(function_90C430)},
-    {0x90D220, "auto_mission", "function_90D220", GAME_REGISTERS(function_90D220)},
-    {0x90D9D0, "auto_mission", "function_90D9D0", GAME_MEMBER(function_90D9D0)},
-    {0x90E290, "auto_mission", "function_90E290", GAME_MEMBER(function_90E290)},
-    {0x90E330, "auto_mission", "function_90E330", GAME_MEMBER(function_90E330)},
-    {0x90F4A0, "auto_mission", "function_90F4A0", GAME_STDCALL(function_90F4A0)},
-    {0x910210, "auto_mission", "function_910210", GAME_MEMBER(function_910210)},
-    {0x9105F0, "auto_mission", "ObjectiveListsMessage_Apply", GAME_MEMBER(ObjectiveListsMessage_Apply)},
-    {0x910920, "auto_mission", "function_910920", GAME_MEMBER(function_910920)},
+    {EXE_ROW(fn::mission::fn_9085D0), "auto_mission", "function_9085D0", GAME_REGISTERS(function_9085D0)},
+    {EXE_ROW(fn::mission::function_90C090), "auto_mission", "function_90C090", GAME_MEMBER(function_90C090)},
+    {EXE_ROW(fn::mission::function_90C100), "auto_mission", "function_90C100", GAME_MEMBER(function_90C100)},
+    {EXE_ROW(fn::mission::fn_90C430), "auto_mission", "function_90C430", GAME_REGISTERS(function_90C430)},
+    {EXE_ROW(fn::mission::fn_90D220), "auto_mission", "function_90D220", GAME_REGISTERS(function_90D220)},
+    {EXE_ROW(fn::mission::function_90D9D0), "auto_mission", "function_90D9D0", GAME_MEMBER(function_90D9D0)},
+    {EXE_ROW(fn::mission::fn_90E290), "auto_mission", "function_90E290", GAME_MEMBER(function_90E290)},
+    {EXE_ROW(fn::mission::function_90E330), "auto_mission", "function_90E330", GAME_MEMBER(function_90E330)},
+    {EXE_ROW(fn::mission::function_90F4A0), "auto_mission", "function_90F4A0", GAME_STDCALL(function_90F4A0)},
+    {EXE_ROW(fn::mission::fn_910210), "auto_mission", "function_910210", GAME_MEMBER(function_910210)},
+    {EXE_ROW(fn::script::BSP_ObjectiveListsMessage_Apply), "auto_mission", "ObjectiveListsMessage_Apply", GAME_MEMBER(ObjectiveListsMessage_Apply)},
+    {EXE_ROW(fn::mission::fn_910920), "auto_mission", "function_910920", GAME_MEMBER(function_910920)},
 };
 extern "C" const x32::Fn k3a_009085D0 = GAME_REGISTERS(function_9085D0); extern "C" void k3_009085D0(x32::Cpu& c) { k3a_009085D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0090C430 = GAME_REGISTERS(function_90C430); extern "C" void k3_0090C430(x32::Cpu& c) { k3a_0090C430(c); }   // K3 direct target

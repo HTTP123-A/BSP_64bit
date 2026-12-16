@@ -18,7 +18,7 @@ void BotStateLevelBombGoAway_Enter(BotApproachLevelBomb* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9B5680, "auto_ai", "BotStateLevelBombGoAway_Enter", GAME_MEMBER(BotStateLevelBombGoAway_Enter)},
+    {EXE_ROW(fn::ai::BotStateLevelBombGoAway_Enter), "auto_ai", "BotStateLevelBombGoAway_Enter", GAME_MEMBER(BotStateLevelBombGoAway_Enter)},
 };
 const bool installed = install(rows);
 }  // namespace

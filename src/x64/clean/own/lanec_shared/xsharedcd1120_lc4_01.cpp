@@ -13,11 +13,11 @@ void enter_CD1120(Cpu& c) {
     const Fpu fpu{c};
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    fpu.push(memory<float>(0xD08E3Cu));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D08E3C));
     word4 = ecx;
     part<float>(word4, 0) = float(fpu.pop());
-    enter(c, entry - 4, 0x412E20u, 0xCD112Fu);  // Math_TangentX87Float
-    memory<float>(0xF874B0u) = float(fpu.pop());
+    enter(c, entry - 4, game::exe::fn::other::BSP_Math_TangentX87Float, game::exe::fn::shared::fn_CD1120 + 0xF);  // Math_TangentX87Float
+    memory<float>(game::exe::var::data::data_F874B0) = float(fpu.pop());
     c.esp = entry + 4; return;
 }
 
@@ -28,15 +28,15 @@ void enter_CD1460(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCDE180u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCD146Au);
+    word4 = game::exe::fn::shared::fn_CDE180;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CD1460 + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCD1120, "lanec_shared", "sub_CD1120", enter_CD1120},
-    {0xCD1460, "lanec_shared", "sub_CD1460", enter_CD1460},
+    {s32(game::exe::fn::shared::fn_CD1120), "lanec_shared", "sub_CD1120", enter_CD1120},
+    {s32(game::exe::fn::shared::fn_CD1460), "lanec_shared", "sub_CD1460", enter_CD1460},
 };
 const bool installed = install(rows);
 }  // namespace

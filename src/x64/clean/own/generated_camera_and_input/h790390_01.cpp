@@ -23,7 +23,7 @@ void movie_camera_fixed_driver(BSP* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x790390, "auto_camera_and_input", "movie_camera_fixed_driver", GAME_MEMBER(movie_camera_fixed_driver)},
+    {EXE_ROW(fn::camera_and_input::movie_camera_fixed_driver), "auto_camera_and_input", "movie_camera_fixed_driver", GAME_MEMBER(movie_camera_fixed_driver)},
 };
 const bool installed = install(rows);
 }  // namespace

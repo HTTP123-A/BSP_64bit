@@ -3,5 +3,5 @@
 // and everything its code references never reach scd::pc_mode() nor unknown external code -> it needs no PcScope.
 // nopc_check.py check re-proves the table on the final object. Default (no bit) = today's PcScope.
 #pragma once
-constexpr unsigned scd_nopc_bits[8] = {0xFFFFFFFEu, 0x8DFAFEFFu, 0x00000074u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u};
+constexpr unsigned scd_nopc_bits[8] = {uint32_t(-2), 0x8DFAFEFFu, 0x00000074u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u};
 

@@ -23,7 +23,7 @@ void InGameInterface_BackOutOneOverlayLevel(InGameInterface* self) {
 }
 
 x32::Rep rows[] = {
-    {0x68B470, "auto_menu", "InGameInterface_BackOutOneOverlayLevel", GAME_MEMBER(InGameInterface_BackOutOneOverlayLevel)},
+    {EXE_ROW(fn::other::BSP_InGameInterface_BackOutOneOverlayLevel), "auto_menu", "InGameInterface_BackOutOneOverlayLevel", GAME_MEMBER(InGameInterface_BackOutOneOverlayLevel)},
 };
 const bool installed = install(rows);
 }  // namespace

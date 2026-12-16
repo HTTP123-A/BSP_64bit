@@ -12,10 +12,10 @@ void enter_CCF450(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    ecx = 0xE19B14u;
-    enter(c, entry, 0x70AE10u, 0xCCF45Au);  // FlagPool_Construct
-    word4 = 0xCDD170u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCCF464u);
+    ecx = game::exe::var::flagPool::pool;
+    enter(c, entry, game::exe::fn::other::BSP_FlagPool_Construct, game::exe::fn::shared::fn_CCF450 + 0xA);  // FlagPool_Construct
+    word4 = game::exe::fn::shared::fn_CDD170;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CCF450 + 0x14);
     ecx = word4;
     c.esp = entry + 4; return;
 }
@@ -26,27 +26,27 @@ void enter_CCF6F0(Cpu& c) {
     using namespace plain;
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
     const u32 entry = c.esp;
-    if (memory<u8>(0xE19B50u) != 0) goto atCCF73E;
-    ecx = 0x1090210u;
-    memory<u8>(0xE19B50u) = u8(1);
-    memory<u32>(0xE19B60u) = 0xCFD858u;  // "MNote"
-    enter(c, entry, 0xB869C0u, 0xCCF714u);  // InitializeSceneResource_00b869c0
-    eax = memory<u32>(0x1090210u);
-    ecx = memory<u32>(0x1090214u);
-    memory<u32>(0xE19B58u) = eax;
-    memory<u32>(0xE19B5Cu) = ecx;
-    enter(c, entry, 0x6FAC20u, 0xCCF72Fu);  // TypeId_GetCounterSingleton
+    if (memory<u8>(game::exe::var::data::data_E19B50) != 0) goto atCCF73E;
+    ecx = game::exe::var::data::sceneResourceType;
+    memory<u8>(game::exe::var::data::data_E19B50) = u8(1);
+    memory<u32>(game::exe::var::data::data_E19B60) = game::exe::var::text::MNote;  // "MNote"
+    enter(c, entry, game::exe::fn::files::BSP_InitializeSceneResource_00b869c0, game::exe::fn::shared::fn_CCF6F0 + 0x24);  // InitializeSceneResource_00b869c0
+    eax = memory<u32>(game::exe::var::data::sceneResourceType);
+    ecx = memory<u32>(game::exe::var::data::sceneResourceTypeHigh);
+    memory<u32>(game::exe::var::data::data_E19B58) = eax;
+    memory<u32>(game::exe::var::data::data_E19B5C) = ecx;
+    enter(c, entry, game::exe::fn::scene::typeCounter, game::exe::fn::shared::fn_CCF6F0 + 0x3F);  // TypeId_GetCounterSingleton
     ecx = memory<u32>(eax + 4);
     edx = ecx + 1;
     memory<u32>(eax + 4) = edx;
-    memory<u32>(0xE19B54u) = ecx;
+    memory<u32>(game::exe::var::data::data_E19B54) = ecx;
 atCCF73E:
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCCF450, "lanec_shared", "sub_CCF450", enter_CCF450},
-    {0xCCF6F0, "lanec_shared", "sub_CCF6F0", enter_CCF6F0},
+    {s32(game::exe::fn::shared::fn_CCF450), "lanec_shared", "sub_CCF450", enter_CCF450},
+    {s32(game::exe::fn::shared::fn_CCF6F0), "lanec_shared", "sub_CCF6F0", enter_CCF6F0},
 };
 const bool installed = install(rows);
 }  // namespace

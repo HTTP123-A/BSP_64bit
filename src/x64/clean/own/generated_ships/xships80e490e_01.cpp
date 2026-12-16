@@ -15,8 +15,8 @@ s32 ship_motion_word_4f8(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0x80E490, "auto_ships", "UnitInstance_GetPartsObject", GAME_MEMBER(UnitInstance_GetPartsObject)},
-    {0x810010, "auto_ships", "ship_motion_word_4f8", GAME_MEMBER(ship_motion_word_4f8)},
+    {EXE_ROW(fn::unitInstance::getPartsObject), "auto_ships", "UnitInstance_GetPartsObject", GAME_MEMBER(UnitInstance_GetPartsObject)},
+    {EXE_ROW(fn::ships::ship_motion_word_4f8), "auto_ships", "ship_motion_word_4f8", GAME_MEMBER(ship_motion_word_4f8)},
 };
 const bool installed = install(rows);
 }  // namespace

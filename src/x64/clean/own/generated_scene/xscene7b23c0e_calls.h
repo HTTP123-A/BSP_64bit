@@ -5,36 +5,36 @@
 #include "xscene7b23c0e_types.h"
 
 namespace game::xscene7b23c0e {
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_OwnedPointsPathSource = 0xD052DC;   // table of functions
-constexpr u32 kTable_OwnedPointsPathSource_ = 0xD05440;   // table of functions
-constexpr u32 kText_Group = 0xD05680;   // "Group"
-constexpr u32 kText_Party = 0xCE5804;   // "Party"
-constexpr u32 kText_PathPoints = 0xD05674;   // "PathPoints"
-constexpr u32 kText_Point_002i = 0xD05668;   // "Point%002i"
-constexpr u32 kText_Pos = 0xCF168C;   // "Pos"
-constexpr u32 kText_pathBaseEntity = 0xD05308;   // "_pathBaseEntity"
-constexpr u32 kText_simple = 0xD05344;   // "simple"
-constexpr u32 kText_type = 0xCE4AD0;   // "type"
-constexpr u32 kText_x = 0xD053D8;   // " "{"
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_OwnedPointsPathSource = game::exe::vtable::OwnedPointsPathSource;   // table of functions
+constexpr u32 kTable_OwnedPointsPathSource_ = game::exe::var::rdata::rdata_D05440;   // table of functions
+constexpr u32 kText_Group = game::exe::var::text::Group;   // "Group"
+constexpr u32 kText_Party = game::exe::var::planes::nameParty;   // "Party"
+constexpr u32 kText_PathPoints = game::exe::var::text::PathPoints;   // "PathPoints"
+constexpr u32 kText_Point_002i = game::exe::var::text::Point_002i;   // "Point%002i"
+constexpr u32 kText_Pos = game::exe::var::text::Pos;   // "Pos"
+constexpr u32 kText_pathBaseEntity = game::exe::var::text::pathBaseEntity;   // "_pathBaseEntity"
+constexpr u32 kText_simple = game::exe::var::text::simple;   // "simple"
+constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
+constexpr u32 kText_x = game::exe::var::scene::textX;   // " "{"
 namespace exe {
-inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(0x4425C0, {{&Cpu::ecx, self}}, {}, arguments); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 LuaReader_LeaveKeyThunk(Word self) { return call<s32>(0xBD7A20, self); }
-inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return call<s32>(0xBD8E20, self, {a1, a2}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 STL_Vector12_Allocate(Word self) { return call<s32>(0x415720, self); }
-inline s32 function_415870(Word self) { return callVia<s32>(k3_00415870, 0x415870, self); }
-inline s32 function_41F870() { return callVia<s32>(k3_0041F870, 0x41F870, 0); }
-inline s32 MSVC_Vector12_PushBack(Word self, Word a1) { return call<s32>(0x4215D0, self, {a1}); }
-inline s32 LuaReader_DestroyStackInstance(Word self) { return callVia<s32>(k3_00441A20, 0x441A20, self); }
-template <class... A> s32 FormatString128(A... a) { return call<s32>(0x4F9A80, 0, {Word(a)...}); }
-inline s32 CameraPath_DeriveKnots(Word self) { return callVia<s32>(k3_007AF150, 0x7AF150, self); }
-inline s32 function_7B1560(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_007B1560, 0x7B1560, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_7B26F0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x7B26F0, self, {a1, a2, a3, a4}); }
-inline s32 ScenePath_LoadSourceHolder(Word self, Word a1) { return callVia<s32>(k3_007B34F0, 0x7B34F0, self, {a1}); }
-inline Object_17* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_17*>(k3_008F2260, 0x8F2260, self, {a1}); }
-inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, 0x9238A0, self, {a1}); }
-inline s32 Entity_InheritRaceAndActivateThunk(Word self) { return callVia<s32>(k3_009277E0, 0x9277E0, self); }
+inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 LuaReader_LeaveKeyThunk(Word self) { return call<s32>(game::exe::fn::saved::leaveKey, self); }
+inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BD8E20, game::exe::fn::saved::enterKey, self, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 STL_Vector12_Allocate(Word self) { return callVia<s32>(k3_00415720, game::exe::fn::other::STL_Vector12_Allocate_00415720, self); }
+inline s32 function_415870(Word self) { return callVia<s32>(k3_00415870, game::exe::fn::script::pathPointCountCall, self); }
+inline s32 function_41F870() { return callVia<s32>(k3_0041F870, game::exe::fn::scene::fn_41F870, 0); }
+inline s32 MSVC_Vector12_PushBack(Word self, Word a1) { return call<s32>(game::exe::fn::effect::appendMuzzle, self, {a1}); }
+inline s32 LuaReader_DestroyStackInstance(Word self) { return callVia<s32>(k3_00441A20, game::exe::fn::saved::endReader, self); }
+template <class... A> s32 FormatString128(A... a) { return call<s32>(game::exe::fn::other::BSP_FormatString128, 0, {Word(a)...}); }
+inline s32 CameraPath_DeriveKnots(Word self) { return callVia<s32>(k3_007AF150, game::exe::fn::camera::BSP_CameraPath_DeriveKnots, self); }
+inline s32 function_7B1560(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_007B1560, game::exe::fn::scene::fn_7B1560, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_7B26F0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_7B26F0, self, {a1, a2, a3, a4}); }
+inline s32 ScenePath_LoadSourceHolder(Word self, Word a1) { return callVia<s32>(k3_007B34F0, game::exe::fn::other::BSP_ScenePath_LoadSourceHolder, self, {a1}); }
+inline Object_17* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_17*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
+inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, game::exe::fn::saved::data, self, {a1}); }
+inline s32 Entity_InheritRaceAndActivateThunk(Word self) { return callVia<s32>(k3_009277E0, game::exe::fn::units::activateEntity, self); }
 }
 }

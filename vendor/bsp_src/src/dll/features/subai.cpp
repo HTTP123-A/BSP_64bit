@@ -38,7 +38,7 @@
 
 namespace ultra::subai {
 namespace {
-constexpr uintptr_t kSiteAir = 0x85591C, kAir = 0x855250, kSiteCrush = 0x85592B, kCrush = 0x8551C0, kSettings = 0x424C40;
+constexpr uintptr_t kSiteAir = 0x85591C, kAir = ::game::exe::fn::submarineUnit::stepAirSupply, kSiteCrush = 0x85592B, kCrush = ::game::exe::fn::submarineUnit::stepCrushDepthDamage, kSettings = ::game::exe::fn::settings::get;
 using StepFn = void(__thiscall*)(uint8_t* unit, float dt);
 using SettingsFn = uint8_t* (*)();
 const auto AirOrig = reinterpret_cast<StepFn>(kAir);
@@ -211,7 +211,7 @@ void __fastcall CrushHook(uint8_t* u, void*, float dt) {
 }
 
 // ---- dive law 0x936DC0 ----
-constexpr uintptr_t kSlotDive = 0xD196EC, kDive = 0x936DC0, kSiteHydro = 0x936DF8, kHydro = 0x9329C0;
+constexpr uintptr_t kSlotDive = ::game::exe::var::rdata::slotDive, kDive = ::game::exe::fn::ships::BSP_SubmarineController_StepDepthPhysics, kSiteHydro = 0x936DF8, kHydro = ::game::exe::fn::other::BSP_UnitController_ApplyHydroForces;
 using GetVecFn = float*(__thiscall*)(void* body, float* out);
 using SetVecFn = void*(__thiscall*)(void* body, const float* v);
 using GetMatFn = float*(__thiscall*)(void* body);

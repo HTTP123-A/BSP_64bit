@@ -460,18 +460,18 @@ void* function_A27090(u32 value, Object_15* object, s32 arg2, Object_16* object2
 }
 
 x32::Rep rows[] = {
-    {0xA24C40, "auto_ai", "function_A24C40", GAME_REGISTERS(function_A24C40)},
-    {0xA24CC0, "auto_ai", "function_A24CC0", GAME_REGISTERS(function_A24CC0)},
-    {0xA24EC0, "auto_ai", "function_A24EC0", GAME_REGISTERS(function_A24EC0)},
-    {0xA24F90, "auto_ai", "function_A24F90", GAME_REGISTERS(function_A24F90)},
-    {0xA25350, "auto_ai", "function_A25350", GAME_STDCALL(function_A25350)},
-    {0xA253F0, "auto_ai", "function_A253F0", GAME_STDCALL(function_A253F0)},
-    {0xA25520, "auto_ai", "function_A25520", GAME_REGISTERS(function_A25520)},
-    {0xA25620, "auto_ai", "function_A25620", GAME_REGISTERS(function_A25620)},
-    {0xA256B0, "auto_ai", "function_A256B0", GAME_REGISTERS(function_A256B0)},
-    {0xA25750, "auto_ai", "function_A25750", GAME_REGISTERS(function_A25750)},
-    {0xA26CD0, "auto_ai", "function_A26CD0", GAME_REGISTERS(function_A26CD0)},
-    {0xA27090, "auto_ai", "function_A27090", GAME_MEMBER(function_A27090)},
+    {EXE_ROW(fn::AI::fn_A24C40), "auto_ai", "function_A24C40", GAME_REGISTERS(function_A24C40)},
+    {EXE_ROW(fn::AI::fn_A24CC0), "auto_ai", "function_A24CC0", GAME_REGISTERS(function_A24CC0)},
+    {EXE_ROW(fn::AI::fn_A24EC0), "auto_ai", "function_A24EC0", GAME_REGISTERS(function_A24EC0)},
+    {EXE_ROW(fn::AI::fn_A24F90), "auto_ai", "function_A24F90", GAME_REGISTERS(function_A24F90)},
+    {EXE_ROW(fn::ai::function_A25350), "auto_ai", "function_A25350", GAME_STDCALL(function_A25350)},
+    {EXE_ROW(fn::ai::function_A253F0), "auto_ai", "function_A253F0", GAME_STDCALL(function_A253F0)},
+    {EXE_ROW(fn::AI::fn_A25520), "auto_ai", "function_A25520", GAME_REGISTERS(function_A25520)},
+    {EXE_ROW(fn::AI::fn_A25620), "auto_ai", "function_A25620", GAME_REGISTERS(function_A25620)},
+    {EXE_ROW(fn::AI::fn_A256B0), "auto_ai", "function_A256B0", GAME_REGISTERS(function_A256B0)},
+    {EXE_ROW(fn::AI::fn_A25750), "auto_ai", "function_A25750", GAME_REGISTERS(function_A25750)},
+    {EXE_ROW(fn::AI::fn_A26CD0), "auto_ai", "function_A26CD0", GAME_REGISTERS(function_A26CD0)},
+    {EXE_ROW(fn::AI::fn_A27090), "auto_ai", "function_A27090", GAME_MEMBER(function_A27090)},
 };
 extern "C" const x32::Fn k3a_00A24C40 = GAME_REGISTERS(function_A24C40); extern "C" void k3_00A24C40(x32::Cpu& c) { k3a_00A24C40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A24CC0 = GAME_REGISTERS(function_A24CC0); extern "C" void k3_00A24CC0(x32::Cpu& c) { k3a_00A24CC0(c); }   // K3 direct target

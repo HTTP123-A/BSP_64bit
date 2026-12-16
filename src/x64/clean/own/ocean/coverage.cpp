@@ -2,6 +2,7 @@
 #include "ocean_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <vector>
+#include "../exe/addresses.h"
 
 namespace game::ocean {
 namespace {
@@ -45,7 +46,7 @@ bool readMask(Texture* texture, Coverage* coverage) {
 }
 
 bool dampsWaves(const Section& section) {
-    const String& path = *call<const String*>(calls::kEffectName, section.material->effect);
+    const String& path = *call<const String*>(::game::exe::fn::render::effectName, section.material->effect);
     const std::string_view name = path.view().substr(path.view().rfind('/') + 1);
     return name.find("oceanwavedamp") != name.npos;
 }
@@ -59,7 +60,7 @@ Coverage areaOf(Node* owner, const Section& section) {
     points->lock(0, 0, 1);
     for (u32 i = 0, count = points->count(); i < count; ++i) {
         Vec3 at;
-        call(calls::kReadPosition, points, {&at, i});
+        call(::game::exe::fn::render::readPosition, points, {&at, i});
         area.low = {std::min(area.low.x, at.x), std::min(area.low.y, at.z)};
         area.high = {std::max(area.high.x, at.x), std::max(area.high.y, at.z)};
     }
@@ -81,7 +82,7 @@ void addMesh(WaveField* self, Node* owner, Model* model) {
         damping.back().set(section);
     }
     if (damping.empty()) return;
-    call(calls::kForgetSections, geometry);
+    call(::game::exe::fn::mesh::forgetSections, geometry);
     setParent(model, nullptr);
     setScene(model, self->generator->wavesScene.get());
     self->floating.append({{addressOf(owner)}, {addressOf(model)}});
@@ -89,15 +90,15 @@ void addMesh(WaveField* self, Node* owner, Model* model) {
         Coverage area = areaOf(owner, *section.get());
         const Material& material = *section->material.get();
         if (readMask(material.textureCount > 0 ? material.firstTexture.get() : nullptr, &area)) self->coverage.append(area);
-        call(calls::kAddSection, geometry, {section});
+        call(::game::exe::fn::menu::appendSection, geometry, {section});
         section.set(nullptr);
         Element<Coverage>::end(area);
     }
 }
 void addNode(WaveField* self, Node* owner, Node* node) {
     constexpr int kIsKind = 3;
-    const bool isModel = callVirtual<bool>(node, kIsKind, {call(calls::kModelType, 0)});
-    const u32 meshes = isModel ? call(calls::kGeometryCount, node) : 0;
+    const bool isModel = callVirtual<bool>(node, kIsKind, {call(::game::exe::fn::render::modelType, 0)});
+    const u32 meshes = isModel ? call(::game::exe::fn::menu::hasGeometry, node) : 0;
     for (u32 i = 0; i < meshes; ++i) addMesh(self, owner, node);
     for (Node* child = node->firstChild.get(); child;) {
         Node* next = child->next.get();                                   // the child may leave its parent

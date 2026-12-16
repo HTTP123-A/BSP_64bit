@@ -211,13 +211,13 @@ struct DeviceTypeInfo {
     int32_t function;   // value the constructor writes at +80h, or INT32_MIN (not written: heap garbage)
 };
 inline const DeviceTypeInfo kDeviceTypes[7] = {   // 00443090 compare order
-    {"Rapid_Fixed_Slave_Gun", DeviceKind::RapidFixedSlaveGun, 0xDC, 0xCE45E0, INT32_MIN},
-    {"Rapid_Turning_Gun", DeviceKind::RapidTurningGun, 0xDC, 0xCE4614, INT32_MIN},
-    {"Single_Turning_Gun", DeviceKind::SingleTurningGun, 0xDC, 0xCE4648, INT32_MIN},
-    {"BombPlatform", DeviceKind::BombPlatform, 0xE8, 0xCE4560, 10},
-    {"MultiBombPlatform", DeviceKind::MultiBombPlatform, 0x18C, 0xCE459C, 10},
-    {"Depth_Charge_Launcher", DeviceKind::DepthChargeLauncher, 0xDC, 0xCE467C, INT32_MIN},
-    {"Catapult", DeviceKind::Catapult, 0xEC, 0xCE46C0, 11},
+    {"Rapid_Fixed_Slave_Gun", DeviceKind::RapidFixedSlaveGun, 0xDC, ::game::exe::var::rdata::rdata_CE45E0, INT32_MIN},
+    {"Rapid_Turning_Gun", DeviceKind::RapidTurningGun, 0xDC, ::game::exe::var::rdata::rdata_CE4614, INT32_MIN},
+    {"Single_Turning_Gun", DeviceKind::SingleTurningGun, 0xDC, ::game::exe::var::rdata::rdata_CE4648, INT32_MIN},
+    {"BombPlatform", DeviceKind::BombPlatform, 0xE8, ::game::exe::var::rdata::rdata_CE4560, 10},
+    {"MultiBombPlatform", DeviceKind::MultiBombPlatform, 0x18C, ::game::exe::var::rdata::rdata_CE459C, 10},
+    {"Depth_Charge_Launcher", DeviceKind::DepthChargeLauncher, 0xDC, ::game::exe::var::rdata::rdata_CE467C, INT32_MIN},
+    {"Catapult", DeviceKind::Catapult, 0xEC, ::game::exe::var::rdata::rdata_CE46C0, 11},
 };
 
 // 007327B0 "Function" -> +80h, compare order of the exe

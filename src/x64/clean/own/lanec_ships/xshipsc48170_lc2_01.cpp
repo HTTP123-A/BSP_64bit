@@ -36,7 +36,7 @@ Vec3* DYN_ConvexHull_TriangleNormal(DYN* self, Vec3* to, Vec3* to2, Vec3* to3) {
 void enter_C48170(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_ConvexHull_TriangleNormal(incoming<DYN*>(c.ecx), incoming<Vec3*>(c.edx), incoming<Vec3*>(c.eax), incoming<Vec3*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xC48170, "lanec_ships", "DYN_ConvexHull_TriangleNormal", enter_C48170},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170), "lanec_ships", "DYN_ConvexHull_TriangleNormal", enter_C48170},
 };
 const bool installed = install(rows);
 }  // namespace

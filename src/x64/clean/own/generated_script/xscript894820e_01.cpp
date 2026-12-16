@@ -10,7 +10,7 @@ s32 LuaBinding_IsLandscape(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_IsLandscape_failed));
     string.destroy();
     if (!(g_F87B6C & 1)) {
-        global<u32>(0xF87B6C) |= 1;
+        global<u32>(game::exe::var::data::data_F87B6C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87B68 = 0;
@@ -45,7 +45,7 @@ s32 LuaBinding_IsLandscape(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x894820, "auto_script", "LuaBinding_IsLandscape", GAME_MEMBER(LuaBinding_IsLandscape)},
+    {EXE_ROW(fn::script::LuaBinding_IsLandscape), "auto_script", "LuaBinding_IsLandscape", GAME_MEMBER(LuaBinding_IsLandscape)},
 };
 const bool installed = install(rows);
 }  // namespace

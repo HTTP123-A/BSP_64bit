@@ -17,7 +17,7 @@ void function_504F80() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -32,7 +32,7 @@ void function_504FF0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -47,7 +47,7 @@ void function_505060() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -62,7 +62,7 @@ void function_5050D0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -183,24 +183,24 @@ void enter_506550(Cpu& c) {
     eax += edx;
     if (edi < eax) goto at506586;
 at506581:
-    enter(c, entry - 8, 0xBF6713u, 0x506586u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail + 0x36);  // LIBCRT_unmatched_00bf6713
 at506586:
     eax = memory<u32>(esi + 0x448);
     edi = edi * 0x6Cu;
     ecx = memory<u32>(edi + eax + 0x48);
     memory<u32>(esi + 0x4B0) = ecx;
     ecx = memory<u32>(esi + 0xB8);
-    enter(c, entry - 8, 0xA9CA00u, 0x5065A4u);
+    enter(c, entry - 8, game::exe::fn::other::fn_A9CA00, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail + 0x54);
     edx = memory<u32>(eax);
     ecx = eax;
     eax = memory<u32>(edx + 0x28);
-    enter(c, entry - 8, eax, 0x5065ADu);
+    enter(c, entry - 8, eax, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail + 0x5D);
     eax = memory<u32>(eax + 4);
     if (eax != 0) goto at5065B9;
-    eax = 0xE18D78u;
+    eax = game::exe::var::data::emptyText;
 at5065B9:
     wordC = eax;
-    enter(c, entry - 0xC, 0xBF8417u, 0x5065BFu);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_BF8417, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail + 0x6F);
     edi = eax;
     eax = memory<u32>(esi + 0x460);
     if (eax == 0) goto at5065EB;
@@ -214,7 +214,7 @@ at5065B9:
     eax += edx;
     if (edi < eax) goto at5065F0;
 at5065EB:
-    enter(c, entry - 8, 0xBF6713u, 0x5065F0u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail + 0xA0);  // LIBCRT_unmatched_00bf6713
 at5065F0:
     eax = memory<u32>(esi + 0x4B0);
     edi = edi * 0x2Cu;
@@ -224,10 +224,10 @@ at5065F0:
     if (zero) goto at50665C;
     wordC = eax;
     ecx = esi;
-    enter(c, entry - 0xC, 0x503250u, 0x506612u);  // TacticalLibraryScreen_RefreshUnlockRows
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_TacticalLibraryScreen_RefreshUnlockRows, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail + 0xC2);  // TacticalLibraryScreen_RefreshUnlockRows
     edx = memory<u32>(esi + 0x4B0);
     memory<u32>(esi + 0x134) = edx;
-    enter(c, entry - 8, 0x437F50u, 0x506623u);  // VehicleClassRegistry_GetSingleton
+    enter(c, entry - 8, game::exe::fn::mission::unitClasses, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail + 0xD3);  // VehicleClassRegistry_GetSingleton
     ecx = 0;
     eax += 0x2010u;
     ebx = ebx;
@@ -237,7 +237,7 @@ at506630:
     ecx += 1;
     eax += 4;
     if (ecx < 0x800u) goto at506630;
-    enter(c, entry - 8, 0x437F50u, 0x50664Bu);  // VehicleClassRegistry_GetSingleton
+    enter(c, entry - 8, game::exe::fn::mission::unitClasses, game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail + 0xFB);  // VehicleClassRegistry_GetSingleton
     esi = memory<u32>(esi + 0x4B0);
     memory<u32>(eax + edi * 4 + 0x10) = esi;
     memory<u32>(eax + esi * 4 + 0x2010) = edi;
@@ -248,18 +248,18 @@ at50665C:
 }
 
 x32::Rep rows[] = {
-    {0x504F80, "auto_menu", "function_504F80", GAME_STDCALL(function_504F80)},
-    {0x504FF0, "auto_menu", "function_504FF0", GAME_STDCALL(function_504FF0)},
-    {0x505060, "auto_menu", "function_505060", GAME_STDCALL(function_505060)},
-    {0x5050D0, "auto_menu", "function_5050D0", GAME_STDCALL(function_5050D0)},
-    {0x505AA0, "auto_menu", "function_505AA0", GAME_STDCALL(function_505AA0)},
-    {0x505DE0, "auto_menu", "function_505DE0", GAME_MEMBER(function_505DE0)},
-    {0x505E60, "auto_menu", "function_505E60", GAME_MEMBER(function_505E60)},
-    {0x505EB0, "auto_menu", "function_505EB0", GAME_MEMBER(function_505EB0)},
-    {0x505F10, "auto_menu", "TMPL_Rec2C_CopyConstruct", GAME_MEMBER(TMPL_Rec2C_CopyConstruct)},
-    {0x506140, "auto_menu", "TMPL_Rec2C_Assign", GAME_MEMBER(TMPL_Rec2C_Assign)},
-    {0x506270, "auto_menu", "AwardRecord_Construct", GAME_MEMBER(AwardRecord_Construct)},
-    {0x506550, "auto_menu", "TacticalLibraryScreen_ShowCurrentEntryDetail", enter_506550},
+    {EXE_ROW(fn::menu::fn_504F80), "auto_menu", "function_504F80", GAME_STDCALL(function_504F80)},
+    {EXE_ROW(fn::menu::fn_504FF0), "auto_menu", "function_504FF0", GAME_STDCALL(function_504FF0)},
+    {EXE_ROW(fn::menu::function_505060), "auto_menu", "function_505060", GAME_STDCALL(function_505060)},
+    {EXE_ROW(fn::menu::function_5050D0), "auto_menu", "function_5050D0", GAME_STDCALL(function_5050D0)},
+    {EXE_ROW(fn::menu::fn_505AA0), "auto_menu", "function_505AA0", GAME_STDCALL(function_505AA0)},
+    {EXE_ROW(fn::menu::fn_505DE0), "auto_menu", "function_505DE0", GAME_MEMBER(function_505DE0)},
+    {EXE_ROW(fn::menu::function_505E60), "auto_menu", "function_505E60", GAME_MEMBER(function_505E60)},
+    {EXE_ROW(fn::menu::fn_505EB0), "auto_menu", "function_505EB0", GAME_MEMBER(function_505EB0)},
+    {EXE_ROW(fn::other::TMPL_Rec2C_CopyConstruct_00505f10), "auto_menu", "TMPL_Rec2C_CopyConstruct", GAME_MEMBER(TMPL_Rec2C_CopyConstruct)},
+    {EXE_ROW(fn::other::TMPL_Rec2C_Assign_00506140), "auto_menu", "TMPL_Rec2C_Assign", GAME_MEMBER(TMPL_Rec2C_Assign)},
+    {EXE_ROW(fn::other::BSP_AwardRecord_Construct), "auto_menu", "AwardRecord_Construct", GAME_MEMBER(AwardRecord_Construct)},
+    {s32(game::exe::fn::other::BSP_TacticalLibraryScreen_ShowCurrentEntryDetail), "auto_menu", "TacticalLibraryScreen_ShowCurrentEntryDetail", enter_506550},
 };
 extern "C" const x32::Fn k3a_00504F80 = GAME_STDCALL(function_504F80); extern "C" void k3_00504F80(x32::Cpu& c) { k3a_00504F80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00504FF0 = GAME_STDCALL(function_504FF0); extern "C" void k3_00504FF0(x32::Cpu& c) { k3a_00504FF0(c); }   // K3 direct target

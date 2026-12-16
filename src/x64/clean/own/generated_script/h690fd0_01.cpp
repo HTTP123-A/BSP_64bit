@@ -102,7 +102,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
         wideString.field_2C.characters.address = 0;
         wideString.field_18.length = 0;
         wideString.field_18.characters.address = 0;
-        exe::NativeString_Assign(&wideString.field_10, 0xce3a0c);
+        exe::NativeString_Assign(&wideString.field_10, s32(game::exe::var::strings::empty));
         char* characters3{};
         if (wideString.field_6C == 0) {
             bool leave2 = false;
@@ -123,7 +123,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
                             wideString.text.address = 0;
                             exe::Localization_ResolveKeyList(g_F8BC4C, &wideString, &wideString.field_8);
                             auto* text2 = wideString.text.get();
-                            if (!text2) text2 = pointer<char>(0xE198D8);
+                            if (!text2) text2 = pointer<char>(game::exe::var::data::data_E198D8);
                             const bool notEqualCaseInsensitive = exe::NativeString_NotEqualCaseInsensitive(exe::NativeString_ConstructFromWideLowBytes(&wideString.field_34, text2), &wideString.field_8);
                             exe::NativeString_DestroyStorage(&wideString.field_34);
                             if (notEqualCaseInsensitive) exe::NativeString_AssignHeader(&wideString.field_18, &wideString.field_8);
@@ -149,7 +149,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
                         wideString.text.address = 0;
                         exe::Localization_ResolveKeyList(g_F8BC4C, &wideString, &wideString.field_8);
                         auto* text3 = wideString.text.get();
-                        if (!text3) text3 = pointer<char>(0xE198D8);
+                        if (!text3) text3 = pointer<char>(game::exe::var::data::data_E198D8);
                         const bool notEqualCaseInsensitive2 = exe::NativeString_NotEqualCaseInsensitive(exe::NativeString_ConstructFromWideLowBytes(&wideString.field_34, text3), &wideString.field_8);
                         exe::NativeString_DestroyStorage(&wideString.field_34);
                         if (notEqualCaseInsensitive2) exe::NativeString_AssignHeader(&wideString.field_18, &wideString.field_8);
@@ -173,7 +173,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
                             wideString.text.address = 0;
                             exe::Localization_ResolveKeyList(g_F8BC4C, &wideString, &wideString.field_8);
                             auto* text4 = wideString.text.get();
-                            if (!text4) text4 = pointer<char>(0xE198D8);
+                            if (!text4) text4 = pointer<char>(game::exe::var::data::data_E198D8);
                             const bool notEqualCaseInsensitive3 = exe::NativeString_NotEqualCaseInsensitive(exe::NativeString_ConstructFromWideLowBytes(&wideString.field_34, text4), &wideString.field_8);
                             exe::NativeString_DestroyStorage(&wideString.field_34);
                             if (notEqualCaseInsensitive3) exe::NativeString_AssignHeader(&wideString.field_18, &wideString.field_8);
@@ -199,7 +199,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
                         wideString.text.address = 0;
                         exe::Localization_ResolveKeyList(g_F8BC4C, &wideString, &wideString.field_8);
                         auto* text5 = wideString.text.get();
-                        if (!text5) text5 = pointer<char>(0xE198D8);
+                        if (!text5) text5 = pointer<char>(game::exe::var::data::data_E198D8);
                         const bool notEqualCaseInsensitive4 = exe::NativeString_NotEqualCaseInsensitive(exe::NativeString_ConstructFromWideLowBytes(&wideString.field_34, text5), &wideString.field_8);
                         exe::NativeString_DestroyStorage(&wideString.field_34);
                         if (notEqualCaseInsensitive4) exe::NativeString_AssignHeader(&wideString.field_18, &wideString.field_8);
@@ -238,7 +238,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
                 wideString.text.address = 0;
                 exe::Localization_ResolveKeyList(g_F8BC4C, &wideString, &wideString.field_8);
                 auto* text6 = wideString.text.get();
-                if (!text6) text6 = pointer<char>(0xE198D8);
+                if (!text6) text6 = pointer<char>(game::exe::var::data::data_E198D8);
                 const s32 value2 = exe::NativeString_NotEqualCaseInsensitive(exe::NativeString_ConstructFromWideLowBytes(&wideString.field_20, text6), &wideString.field_8);
                 wideString.field_20.destroy();
                 if (u8(value2) != 0) exe::NativeString_AssignHeader(&wideString.field_18, &wideString.field_8);
@@ -288,14 +288,14 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
         }
         exe::HudHintsScreen_Dismiss(g_E198C4->hudHintsScreen_A8);
         if (wideString.field_10.length != 0) {
-            auto* p = characters3 ? characters3 : pointer<char>(0xE198D4);
+            auto* p = characters3 ? characters3 : pointer<char>(game::exe::var::data::data_E198D4);
             s32 value4{};
             if (exe::LuaMachine_RunString(g_E188A8->field_1A08->luaMachine_4, p, 0, 0, 2) == 0) {
-                if (!characters3) characters3 = pointer<char>(0xE198D4);
+                if (!characters3) characters3 = pointer<char>(game::exe::var::data::data_E198D4);
                 value4 = kText_s_lua_parancs_vegrehajtva_a_HintSystembe;
             }
             else {
-                if (!characters3) characters3 = pointer<char>(0xE198D4);
+                if (!characters3) characters3 = pointer<char>(game::exe::var::data::data_E198D4);
                 value4 = kText_Nem_sikerult_vegrehajtani_a_s_lua_paranc;
             }
             exe::function_4254B0(value4, characters3);
@@ -431,7 +431,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
                     auto* string8 = &awardTracker_285->field_1C;
                     exe::NativeString_Resize(string8, 0, 0);
                     auto* characters6 = string8->characters.get();
-                    if (characters6) std::memcpy(characters6, pointer<void>(0xCE3A0Cu), u32(string8->length));
+                    if (characters6) std::memcpy(characters6, pointer<void>(game::exe::var::strings::empty), u32(string8->length));
                     x = 0.0f;
                 }
                 awardTracker_285->field_24 = x;
@@ -440,7 +440,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
             }
         } while (false);
         if (!leave4) {
-            exe::NativeString_AssignCString(&awardTracker_285->field_1C, 0xce3a0c);
+            exe::NativeString_AssignCString(&awardTracker_285->field_1C, s32(game::exe::var::strings::empty));
             auto* string9 = &awardTracker_285->field_28;
             awardTracker_285->field_24 = 0.0f;
             string9->assign(*name);
@@ -467,7 +467,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
 }
 
 x32::Rep rows[] = {
-    {0x690FD0, "auto_script", "AwardTracker_TriggerHint", GAME_MEMBER(AwardTracker_TriggerHint)},
+    {EXE_ROW(fn::awardTracker::triggerHint), "auto_script", "AwardTracker_TriggerHint", GAME_MEMBER(AwardTracker_TriggerHint)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -52,12 +52,12 @@ void SoundManager_ApplyGlobalLevel(SoundManager* self, float level) {
 }
 
 x32::Rep rows[] = {
-    {0xA79930, "auto_sound", "SoundFile_FmodRead", GAME_STDCALL(SoundFile_FmodRead)},
-    {0xA79970, "auto_sound", "SoundFile_FmodSeek", GAME_STDCALL(SoundFile_FmodSeek)},
-    {0xA79990, "auto_sound", "SoundChannel_DidVirtualStateChange", GAME_MEMBER(SoundChannel_DidVirtualStateChange)},
-    {0xA799A0, "auto_sound", "SoundChannel_SetPaused", GAME_MEMBER(SoundChannel_SetPaused)},
-    {0xA7A3F0, "auto_sound", "SoundManager_DirtyClassEntries", GAME_MEMBER(SoundManager_DirtyClassEntries)},
-    {0xA7A440, "auto_sound", "SoundManager_ApplyGlobalLevel", GAME_MEMBER(SoundManager_ApplyGlobalLevel)},
+    {EXE_ROW(fn::files::BSP_SoundFile_FmodRead), "auto_sound", "SoundFile_FmodRead", GAME_STDCALL(SoundFile_FmodRead)},
+    {EXE_ROW(fn::files::BSP_SoundFile_FmodSeek), "auto_sound", "SoundFile_FmodSeek", GAME_STDCALL(SoundFile_FmodSeek)},
+    {EXE_ROW(fn::sound::SoundChannel_DidVirtualStateChange), "auto_sound", "SoundChannel_DidVirtualStateChange", GAME_MEMBER(SoundChannel_DidVirtualStateChange)},
+    {EXE_ROW(fn::sound::SoundChannel_SetPaused), "auto_sound", "SoundChannel_SetPaused", GAME_MEMBER(SoundChannel_SetPaused)},
+    {EXE_ROW(fn::sound::BSP_SoundManager_DirtyClassEntries), "auto_sound", "SoundManager_DirtyClassEntries", GAME_MEMBER(SoundManager_DirtyClassEntries)},
+    {EXE_ROW(fn::mission::setLoudness), "auto_sound", "SoundManager_ApplyGlobalLevel", GAME_MEMBER(SoundManager_ApplyGlobalLevel)},
 };
 extern "C" const x32::Fn k3a_00A7A440 = GAME_MEMBER(SoundManager_ApplyGlobalLevel); extern "C" void k3_00A7A440(x32::Cpu& c) { k3a_00A7A440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A7A3F0 = GAME_MEMBER(SoundManager_DirtyClassEntries); extern "C" void k3_00A7A3F0(x32::Cpu& c) { k3a_00A7A3F0(c); }   // K3 direct target

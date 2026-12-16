@@ -18,8 +18,8 @@ void LuaMachine_PushNil(LuaMachine* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6B80E0, "auto_script", "LuaMachine_PushNumber", GAME_MEMBER(LuaMachine_PushNumber)},
-    {0x6B8130, "auto_script", "LuaMachine_PushNil", GAME_MEMBER(LuaMachine_PushNil)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_PushNumber), "auto_script", "LuaMachine_PushNumber", GAME_MEMBER(LuaMachine_PushNumber)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_PushNil), "auto_script", "LuaMachine_PushNil", GAME_MEMBER(LuaMachine_PushNil)},
 };
 extern "C" const x32::Fn k3a_006B80E0 = GAME_MEMBER(LuaMachine_PushNumber); extern "C" void k3_006B80E0(x32::Cpu& c) { k3a_006B80E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B8130 = GAME_MEMBER(LuaMachine_PushNil); extern "C" void k3_006B8130(x32::Cpu& c) { k3a_006B8130(c); }   // K3 direct target

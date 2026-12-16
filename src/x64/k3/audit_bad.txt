@@ -1,0 +1,7 @@
+0071C060 set_fn/wrap_fn in clean/linux/bsp_linux_sim.cpp
+0080FC30 set_fn/wrap_fn in clean/linux/bsp_linux_sim.cpp
+00813020 set_fn/wrap_fn in clean/linux/bsp_linux_sim.cpp
+00825DE0 set_fn/wrap_fn in clean/linux/bsp_linux_sim.cpp
+0082D040 set_fn/wrap_fn in clean/linux/bsp_linux_sim.cpp
+00835860 set_fn/wrap_fn in clean/linux/bsp_linux_sim.cpp
+008E6430 set_fn/wrap_fn in clean/linux/bsp_linux_sim.cpp

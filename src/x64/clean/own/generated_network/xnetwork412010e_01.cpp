@@ -60,7 +60,7 @@ void function_41FCF0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -184,16 +184,16 @@ Object_28* SceneRecord_ReadWaterBeamParticles(SceneRecord* self, Object_27* obje
     if (characters) std::memcpy(characters, pointer<void>(stringValue), u32(string->length));
     auto* result = exe::ScenePropertyBag_FindByCString_B(self, kText_Color);
     auto* scenePropertyBag_C = result->scenePropertyBag_C.get();
-    auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60ec);
+    auto* find3 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60EC));
     const float x2 = find3->type != 0 ? floatOf(find3->field_C) : float(find3->field_C);
     object->field_C1C->field_10.field_0 = x2;
-    auto* find4 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60e8);
+    auto* find4 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60E8));
     const float x3 = find4->type != 0 ? floatOf(find4->field_C) : float(find4->field_C);
     object->field_C1C->field_14 = x3;
-    auto* find5 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce60e4);
+    auto* find5 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE60E4));
     const float x4 = find5->type != 0 ? floatOf(find5->field_C) : float(find5->field_C);
     object->field_C1C->field_18 = x4;
-    auto* find6 = exe::ScenePropertyBag_Find(scenePropertyBag_C, 0xce608c);
+    auto* find6 = exe::ScenePropertyBag_Find(scenePropertyBag_C, s32(game::exe::var::rdata::rdata_CE608C));
     const float x5 = find6->type != 0 ? floatOf(find6->field_C) : float(find6->field_C);
     object->field_C1C->field_1C = x5;
     if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(&object->field_C1C->field_10);
@@ -294,17 +294,17 @@ void enter_4E9F80(Cpu& c) { enterPrivate(c, 4, [&] { return SceneWaterMine_Insta
 void enter_682D60(Cpu& c) { enterPrivate(c, 0, [&] { return HudWarningScreen_ShowShallowWater(incoming<HudWarningScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x412010, "auto_network", "Grid_StepDirection8", GAME_REGISTERS(Grid_StepDirection8)},
-    {0x41FCF0, "auto_network", "function_41FCF0", GAME_STDCALL(function_41FCF0)},
-    {0x43B9C0, "auto_network", "SurfaceProbe_Kind6AboveWater", GAME_MEMBER(SurfaceProbe_Kind6AboveWater)},
-    {0x445B10, "auto_network", "WeatherConfig_Construct", GAME_MEMBER(WeatherConfig_Construct)},
-    {0x4E9F80, "auto_network", "SceneWaterMine_Instantiate", enter_4E9F80},
-    {0x4EB5A0, "auto_network", "SceneRecord_ReadWaterBeamParticles", GAME_REGISTERS(SceneRecord_ReadWaterBeamParticles)},
-    {0x682D60, "auto_network", "HudWarningScreen_ShowShallowWater", enter_682D60},
-    {0xCE09B5, "auto_network", "XLivePipeGlobals_CleanupWideB", GAME_STDCALL(XLivePipeGlobals_CleanupWideB)},
-    {0xCE09C6, "auto_network", "XLivePipeGlobals_CleanupSeed", GAME_STDCALL(XLivePipeGlobals_CleanupSeed)},
-    {0xCE09D7, "auto_network", "XLivePipeGlobals_CleanupFrameValue", GAME_STDCALL(XLivePipeGlobals_CleanupFrameValue)},
-    {0xCE09E8, "auto_network", "XLivePipeGlobals_CleanupKey", GAME_STDCALL(XLivePipeGlobals_CleanupKey)},
+    {EXE_ROW(fn::other::BSP_Grid_StepDirection8), "auto_network", "Grid_StepDirection8", GAME_REGISTERS(Grid_StepDirection8)},
+    {EXE_ROW(fn::ocean::fn_41FCF0), "auto_network", "function_41FCF0", GAME_STDCALL(function_41FCF0)},
+    {EXE_ROW(fn::render::BSP_SurfaceProbe_Kind6AboveWater), "auto_network", "SurfaceProbe_Kind6AboveWater", GAME_MEMBER(SurfaceProbe_Kind6AboveWater)},
+    {EXE_ROW(fn::network::WeatherConfig_Construct), "auto_network", "WeatherConfig_Construct", GAME_MEMBER(WeatherConfig_Construct)},
+    {s32(game::exe::fn::ocean::BSP_SceneWaterMine_Instantiate), "auto_network", "SceneWaterMine_Instantiate", enter_4E9F80},
+    {EXE_ROW(fn::ocean::BSP_SceneRecord_ReadWaterBeamParticles), "auto_network", "SceneRecord_ReadWaterBeamParticles", GAME_REGISTERS(SceneRecord_ReadWaterBeamParticles)},
+    {s32(game::exe::fn::ocean::BSP_HudWarningScreen_ShowShallowWater), "auto_network", "HudWarningScreen_ShowShallowWater", enter_682D60},
+    {EXE_ROW(fn::network::XLivePipeGlobals_CleanupWideB), "auto_network", "XLivePipeGlobals_CleanupWideB", GAME_STDCALL(XLivePipeGlobals_CleanupWideB)},
+    {EXE_ROW(fn::network::XLivePipeGlobals_CleanupSeed), "auto_network", "XLivePipeGlobals_CleanupSeed", GAME_STDCALL(XLivePipeGlobals_CleanupSeed)},
+    {EXE_ROW(fn::network::XLivePipeGlobals_CleanupFrameValue), "auto_network", "XLivePipeGlobals_CleanupFrameValue", GAME_STDCALL(XLivePipeGlobals_CleanupFrameValue)},
+    {EXE_ROW(fn::network::XLivePipeGlobals_CleanupKey), "auto_network", "XLivePipeGlobals_CleanupKey", GAME_STDCALL(XLivePipeGlobals_CleanupKey)},
 };
 extern "C" const x32::Fn k3a_0041FCF0 = GAME_STDCALL(function_41FCF0); extern "C" void k3_0041FCF0(x32::Cpu& c) { k3a_0041FCF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043B9C0 = GAME_MEMBER(SurfaceProbe_Kind6AboveWater); extern "C" void k3_0043B9C0(x32::Cpu& c) { k3a_0043B9C0(c); }   // K3 direct target

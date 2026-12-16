@@ -216,7 +216,7 @@ struct SystemKind : CountedObject {
     void readParam(const Param& param);
     void readBounds(TextFile& file);
     void prepare();
-    s32 findLayer(std::string_view wanted) const;                         // 0 if there is none
+    s32 findLayer(const char* wanted, s32 length) const;                  // 0 if there is none
 };
 FIELD_AT(SystemKind, emitterCount, 0x30); FIELD_AT(SystemKind, layers, 0x34); FIELD_AT(SystemKind, isLocal, 0x64); FIELD_AT(SystemKind, centre, 0x7C);
 static_assert(sizeof(SystemKind) == 0x90);

@@ -340,18 +340,18 @@ void Game_NilScriptAddedGlobals(Game* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4AF930, "auto_script", "SoldierClass_ClearLuaGlobal", GAME_STDCALL(SoldierClass_ClearLuaGlobal)},
-    {0x4B0DE0, "auto_script", "SoldierClass_ReadLua", GAME_MEMBER(SoldierClass_ReadLua)},
-    {0x4B1890, "auto_script", "WreckClass_ClearLuaGlobal", GAME_STDCALL(WreckClass_ClearLuaGlobal)},
-    {0x4B21E0, "auto_script", "WreckClass_ReadLuaFields", GAME_MEMBER(WreckClass_ReadLuaFields)},
-    {0x4B6B00, "auto_script", "Game_AdjustScriptLoadDepth", GAME_MEMBER(Game_AdjustScriptLoadDepth)},
-    {0x4B6B30, "auto_script", "Game_LeaveScriptLoadScope", GAME_STDCALL(Game_LeaveScriptLoadScope)},
-    {0x4C32E0, "auto_script", "TMPL_RefPtrRange_Fill", GAME_CDECL(TMPL_RefPtrRange_Fill)},
-    {0x4C35C0, "auto_script", "TMPL_RefPtrRange_CopyBackward", GAME_CDECL(TMPL_RefPtrRange_CopyBackward)},
-    {0x4CC5A0, "auto_script", "function_4CC5A0", GAME_CDECL(function_4CC5A0)},
-    {0x4CC6F0, "auto_script", "function_4CC6F0", GAME_REGISTERS(function_4CC6F0)},
-    {0x4D30F0, "auto_script", "Game_RefillScriptedNameList", GAME_MEMBER(Game_RefillScriptedNameList)},
-    {0x4D32A0, "auto_script", "Game_NilScriptAddedGlobals", GAME_MEMBER(Game_NilScriptAddedGlobals)},
+    {EXE_ROW(fn::script::BSP_SoldierClass_ClearLuaGlobal), "auto_script", "SoldierClass_ClearLuaGlobal", GAME_STDCALL(SoldierClass_ClearLuaGlobal)},
+    {EXE_ROW(fn::script::SoldierClass_ReadLua), "auto_script", "SoldierClass_ReadLua", GAME_MEMBER(SoldierClass_ReadLua)},
+    {EXE_ROW(fn::script::BSP_WreckClass_ClearLuaGlobal), "auto_script", "WreckClass_ClearLuaGlobal", GAME_STDCALL(WreckClass_ClearLuaGlobal)},
+    {EXE_ROW(fn::script::WreckClass_ReadLuaFields), "auto_script", "WreckClass_ReadLuaFields", GAME_MEMBER(WreckClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::Game_AdjustScriptLoadDepth), "auto_script", "Game_AdjustScriptLoadDepth", GAME_MEMBER(Game_AdjustScriptLoadDepth)},
+    {EXE_ROW(fn::script::Game_LeaveScriptLoadScope), "auto_script", "Game_LeaveScriptLoadScope", GAME_STDCALL(Game_LeaveScriptLoadScope)},
+    {EXE_ROW(fn::other::TMPL_RefPtrRange_Fill), "auto_script", "TMPL_RefPtrRange_Fill", GAME_CDECL(TMPL_RefPtrRange_Fill)},
+    {EXE_ROW(fn::other::TMPL_RefPtrRange_CopyBackward), "auto_script", "TMPL_RefPtrRange_CopyBackward", GAME_CDECL(TMPL_RefPtrRange_CopyBackward)},
+    {EXE_ROW(fn::script::fn_4CC5A0), "auto_script", "function_4CC5A0", GAME_CDECL(function_4CC5A0)},
+    {EXE_ROW(fn::script::function_4CC6F0), "auto_script", "function_4CC6F0", GAME_REGISTERS(function_4CC6F0)},
+    {EXE_ROW(fn::script::BSP_Game_RefillScriptedNameList), "auto_script", "Game_RefillScriptedNameList", GAME_MEMBER(Game_RefillScriptedNameList)},
+    {EXE_ROW(fn::script::BSP_Game_NilScriptAddedGlobals), "auto_script", "Game_NilScriptAddedGlobals", GAME_MEMBER(Game_NilScriptAddedGlobals)},
 };
 extern "C" const x32::Fn k3a_004AF930 = GAME_STDCALL(SoldierClass_ClearLuaGlobal); extern "C" void k3_004AF930(x32::Cpu& c) { k3a_004AF930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B1890 = GAME_STDCALL(WreckClass_ClearLuaGlobal); extern "C" void k3_004B1890(x32::Cpu& c) { k3a_004B1890(c); }   // K3 direct target

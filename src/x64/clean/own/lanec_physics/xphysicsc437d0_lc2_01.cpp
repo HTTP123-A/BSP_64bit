@@ -110,7 +110,7 @@ void Dyn_LCPSolver2_ApplyWarmStart(Dyn* self) {
 }
 
 x32::Rep rows[] = {
-    {0xC437D0, "lanec_physics", "Dyn_LCPSolver2_ApplyWarmStart", GAME_MEMBER(Dyn_LCPSolver2_ApplyWarmStart)},
+    {EXE_ROW(fn::other::Dyn_LCPSolver2_ApplyWarmStart), "lanec_physics", "Dyn_LCPSolver2_ApplyWarmStart", GAME_MEMBER(Dyn_LCPSolver2_ApplyWarmStart)},
 };
 const bool installed = install(rows);
 }  // namespace

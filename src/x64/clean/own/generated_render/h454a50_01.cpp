@@ -38,7 +38,7 @@ void ShakeChannel_ShiftAndRedrawKeys(ShakeChannel* self, s32 place, bool later, 
 }
 
 x32::Rep rows[] = {
-    {0x454A50, "auto_render", "ShakeChannel_ShiftAndRedrawKeys", GAME_MEMBER(ShakeChannel_ShiftAndRedrawKeys)},
+    {EXE_ROW(fn::render::BSP_ShakeChannel_ShiftAndRedrawKeys), "auto_render", "ShakeChannel_ShiftAndRedrawKeys", GAME_MEMBER(ShakeChannel_ShiftAndRedrawKeys)},
 };
 extern "C" const x32::Fn k3a_00454A50 = GAME_MEMBER(ShakeChannel_ShiftAndRedrawKeys); extern "C" void k3_00454A50(x32::Cpu& c) { k3a_00454A50(c); }   // K3 direct target
 const bool installed = install(rows);

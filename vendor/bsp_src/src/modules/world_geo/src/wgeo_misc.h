@@ -5,11 +5,11 @@
 
 namespace wgeo {
 
-constexpr u32 kGroupRefreshWorld = 0xB6DB70;   // BSP_Transform_RefreshWorldMatrix (thiscall, void)
-constexpr u32 kSphereTransform = 0x7C1180;     // BSP_Sphere_TransformAffine (thiscall(mat) (out, sphere) ret 8, eax = out)
-constexpr u32 kSphereMerge = 0xB8E9F0;         // BSP_Sphere_MergeEnclosing (thiscall(sphere) (other) ret 4)
-constexpr u32 kVsubGround = 0xAEBDE0;          // vsub_ground (thiscall (float2*) ret 4, ST0)
-constexpr u32 kVsubCross = 0xAEB940;           // vsub_cross (thiscall, void)
+constexpr u32 kGroupRefreshWorld = ::game::exe::fn::node::refreshWorld;   // BSP_Transform_RefreshWorldMatrix (thiscall, void)
+constexpr u32 kSphereTransform = ::game::exe::fn::planes::sphereInView;     // BSP_Sphere_TransformAffine (thiscall(mat) (out, sphere) ret 8, eax = out)
+constexpr u32 kSphereMerge = ::game::exe::fn::other::BSP_Sphere_MergeEnclosing;         // BSP_Sphere_MergeEnclosing (thiscall(sphere) (other) ret 4)
+constexpr u32 kVsubGround = ::game::exe::fn::other::vsub_ground_00aebde0;          // vsub_ground (thiscall (float2*) ret 4, ST0)
+constexpr u32 kVsubCross = ::game::exe::fn::other::vsub_cross_00aeb940;           // vsub_cross (thiscall, void)
 
 template <class E>
 inline void copy4_x87(E& e, u32 dst, u32 src) {

@@ -19,7 +19,7 @@ void enter_A92290(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xA92290, "auto_camera_and_input", "InputManager_GetContextLevel", enter_A92290},
+    {s32(game::exe::fn::camera::BSP_InputManager_GetContextLevel), "auto_camera_and_input", "InputManager_GetContextLevel", enter_A92290},
 };
 const bool installed = install(rows);
 }  // namespace

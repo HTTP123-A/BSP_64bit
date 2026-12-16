@@ -7,7 +7,7 @@ namespace game::xsound98d3d0e {
 namespace {
 // 98D3D0
 s32 HardwareInfo_SoundDeviceName() {
-    return 0xf8a0e8;
+    return s32(game::exe::var::data::data_F8A0E8);
 }
 
 // A77700
@@ -18,8 +18,8 @@ u8 StreamedDialogLogical_SetByte4E(StreamedDialogLogical* self, s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0x98D3D0, "auto_sound", "HardwareInfo_SoundDeviceName", GAME_STDCALL(HardwareInfo_SoundDeviceName)},
-    {0xA77700, "auto_sound", "StreamedDialogLogical_SetByte4E", GAME_MEMBER(StreamedDialogLogical_SetByte4E)},
+    {EXE_ROW(fn::sound::BSP_HardwareInfo_SoundDeviceName), "auto_sound", "HardwareInfo_SoundDeviceName", GAME_STDCALL(HardwareInfo_SoundDeviceName)},
+    {EXE_ROW(fn::sound::StreamedDialogLogical_SetByte4E), "auto_sound", "StreamedDialogLogical_SetByte4E", GAME_MEMBER(StreamedDialogLogical_SetByte4E)},
 };
 extern "C" const x32::Fn k3a_0098D3D0 = GAME_STDCALL(HardwareInfo_SoundDeviceName); extern "C" void k3_0098D3D0(x32::Cpu& c) { k3a_0098D3D0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -1,6 +1,7 @@
 // xshareda64270_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshareda64270_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshareda64270 {
@@ -32,32 +33,32 @@ void enter_A644B0(Cpu& c) {
     word4 = esi;
     edx = 1;
     esi = ecx;
-    enter(c, entry - 4, 0xA675A0u, 0xA644BDu);
+    enter(c, entry - 4, game::exe::fn::other::fn_A675A0, game::exe::fn::shared::fn_A644B0 + 0xD);
     if (eax != 0xFFFFFFFFu) goto atA644D0;
     word8 = 2;
-    edx = 0xFFFFD8EFu;
+    edx = u32(-10001);
     ecx = esi;
-    enter(c, entry - 8, 0xA67CD0u, 0xA644D0u);
+    enter(c, entry - 8, game::exe::fn::other::fn_A67CD0, game::exe::fn::shared::fn_A644B0 + 0x20);
 atA644D0:
-    word8 = 0xD5796Cu;  // "FILE*"
+    word8 = game::exe::var::text::FILE;  // "FILE*"
     edx = 1;
     ecx = esi;
-    enter(c, entry - 8, 0xA6A3C0u, 0xA644E1u);  // luaL_checkudata
+    enter(c, entry - 8, game::exe::fn::other::luaL_checkudata, game::exe::fn::shared::fn_A644B0 + 0x31);  // luaL_checkudata
     if (memory<u32>(eax) != 0) goto atA644F4;
-    word8 = 0xD57974u;  // "attempt to use a closed file"
+    word8 = game::exe::var::text::attempt_to_use_a_closed_file;  // "attempt to use a closed file"
     wordC = esi;
-    enter(c, entry - 0xC, 0xA698B0u, 0xA644F1u);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_A698B0, game::exe::fn::shared::fn_A644B0 + 0x41);
 atA644F4:
     edx = 1;
     ecx = esi;
-    enter(c, entry - 4, 0xA67DA0u, 0xA64500u);
-    word8 = 0xD57994u;  // "__close"
+    enter(c, entry - 4, game::exe::fn::other::fn_A67DA0, game::exe::fn::shared::fn_A644B0 + 0x50);
+    word8 = game::exe::var::text::close_D57994;  // "__close"
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 8, 0xA67C40u, 0xA6450Fu);
+    enter(c, entry - 8, game::exe::fn::other::fn_A67C40, game::exe::fn::shared::fn_A644B0 + 0x5F);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 4, 0xA678F0u, 0xA64519u);  // lua_tocfunction
+    enter(c, entry - 4, game::exe::fn::other::lua_tocfunction, game::exe::fn::shared::fn_A644B0 + 0x69);  // lua_tocfunction
     ecx = esi;
     esi = word4;
     { leaveTo(c, entry, eax); return; }
@@ -66,7 +67,7 @@ atA644F4:
 // A645C0
 s32 function_A645C0(s32 value) {
     const s32 result = exe::function_A6A4E0(value, 1, 0);
-    const s32 result2 = exe::function_A6A540(value, 2, 0xd579b8, 0);
+    const s32 result2 = exe::function_A6A540(value, 2, s32(game::exe::var::rdata::rdata_D579B8), 0);
     auto* result3 = exe::function_A68480(value, 4);
     *result3 = 0;
     exe::function_A67C40(value, -10000, kText_FILE);
@@ -132,12 +133,12 @@ s32 g_iofile(s32 extra, s32 arg1, s32 arg2) {
 
 // A64920
 s32 function_A64920(s32 value) {
-    return exe::g_iofile(value, 1, 0xd579b8);
+    return exe::g_iofile(value, 1, s32(game::exe::var::rdata::rdata_D579B8));
 }
 
 // A64930
 s32 function_A64930(s32 value) {
-    return exe::g_iofile(value, 2, 0xce3a2c);
+    return exe::g_iofile(value, 2, s32(game::exe::var::rdata::rdata_CE3A2C));
 }
 
 // A64940
@@ -277,23 +278,23 @@ void enter_A64CC0(Cpu& c) {
     word4 = esi;
     word8 = edi;
     wordC = 1;
-    edx = 0xFFFFD8EFu;
+    edx = u32(-10001);
     esi = ecx;
-    enter(c, entry - 0xC, 0xA67CD0u, 0xA64CD0u);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_A67CD0, game::exe::fn::shared::fn_A64CC0 + 0x10);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 8, 0xA67910u, 0xA64CDAu);
+    enter(c, entry - 8, game::exe::fn::script::luaToUserDataCall, game::exe::fn::shared::fn_A64CC0 + 0x1A);
     edi = memory<u32>(eax);
     if (edi != 0) goto atA64CF4;
-    eax = memory<u32>(0xD57868u);
+    eax = memory<u32>(game::exe::var::rdata::rdata_D57868);
     wordC = eax;
-    word10 = 0xD579BCu;  // "standard %s file is closed"
+    word10 = game::exe::var::text::standard_s_file_is_closed;  // "standard %s file is closed"
     word14 = esi;
-    enter(c, entry - 0x14, 0xA698B0u, 0xA64CF1u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_A698B0, game::exe::fn::shared::fn_A64CC0 + 0x31);
 atA64CF4:
     wordC = 1;
     eax = edi;
-    enter(c, entry - 0xC, 0xA64B10u, 0xA64CFDu);  // g_read
+    enter(c, entry - 0xC, game::exe::fn::other::g_read, game::exe::fn::shared::fn_A64CC0 + 0x3D);  // g_read
     edi = word8;
     esi = word4;
     c.esp = entry + 4; return;
@@ -368,23 +369,23 @@ void enter_A64ED0(Cpu& c) {
     word4 = esi;
     word8 = edi;
     wordC = 2;
-    edx = 0xFFFFD8EFu;
+    edx = u32(-10001);
     edi = ecx;
-    enter(c, entry - 0xC, 0xA67CD0u, 0xA64EE0u);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_A67CD0, game::exe::fn::shared::fn_A64ED0 + 0x10);
     edx |= 0xFFFFFFFFu;
     ecx = edi;
-    enter(c, entry - 8, 0xA67910u, 0xA64EEAu);
+    enter(c, entry - 8, game::exe::fn::script::luaToUserDataCall, game::exe::fn::shared::fn_A64ED0 + 0x1A);
     esi = memory<u32>(eax);
     if (esi != 0) goto atA64F04;
-    eax = memory<u32>(0xD5786Cu);
+    eax = memory<u32>(game::exe::var::rdata::rdata_D5786C);
     wordC = eax;
-    word10 = 0xD579BCu;  // "standard %s file is closed"
+    word10 = game::exe::var::text::standard_s_file_is_closed;  // "standard %s file is closed"
     word14 = edi;
-    enter(c, entry - 0x14, 0xA698B0u, 0xA64F01u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_A698B0, game::exe::fn::shared::fn_A64ED0 + 0x31);
 atA64F04:
     wordC = esi;
     eax = 1;
-    enter(c, entry - 0xC, 0xA64DE0u, 0xA64F0Fu);  // g_write
+    enter(c, entry - 0xC, game::exe::fn::other::g_write, game::exe::fn::shared::fn_A64ED0 + 0x3F);  // g_write
     edi = word8;
     esi = word4;
     c.esp = entry + 4; return;
@@ -403,49 +404,49 @@ void enter_A650D0(Cpu& c) {
     word8 = esi;
     wordC = edi;
     word10 = 2;
-    edx = 0xFFFFD8EFu;
+    edx = u32(-10001);
     edi = ecx;
-    enter(c, entry - 0x10, 0xA67CD0u, 0xA650E1u);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_A67CD0, game::exe::fn::shared::fn_A650D0 + 0x11);
     edx |= 0xFFFFFFFFu;
     ecx = edi;
-    enter(c, entry - 0xC, 0xA67910u, 0xA650EBu);
+    enter(c, entry - 0xC, game::exe::fn::script::luaToUserDataCall, game::exe::fn::shared::fn_A650D0 + 0x1B);
     esi = memory<u32>(eax);
     if (esi != 0) goto atA65105;
-    eax = memory<u32>(0xD5786Cu);
+    eax = memory<u32>(game::exe::var::rdata::rdata_D5786C);
     word10 = eax;
-    word14 = 0xD579BCu;  // "standard %s file is closed"
+    word14 = game::exe::var::text::standard_s_file_is_closed;  // "standard %s file is closed"
     word18 = edi;
-    enter(c, entry - 0x18, 0xA698B0u, 0xA65102u);
+    enter(c, entry - 0x18, game::exe::fn::other::fn_A698B0, game::exe::fn::shared::fn_A650D0 + 0x32);
 atA65105:
     word10 = esi;
-    enter(c, entry - 0x10, 0xBFCE0Bu, 0xA6510Bu);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BFCE0B, game::exe::fn::shared::fn_A650D0 + 0x3B);
     esi = eax;
     { const u32 old = esi, result = u32(0 - old); esi = result; carry = old != 0; }
     esi = carry ? 0xFFFFFFFFu : 0;
     esi += 1;
-    enter(c, entry - 0xC, 0xBFFB8Bu, 0xA6511Cu);  // LIBCRT_unmatched_00bffb8b
+    enter(c, entry - 0xC, game::exe::fn::other::LIBCRT_unmatched_00bffb8b, game::exe::fn::shared::fn_A650D0 + 0x4C);  // LIBCRT_unmatched_00bffb8b
     { const u32 result = u32(esi); zero = result == 0; }
     ebx = memory<u32>(eax);
     ecx = edi;
     if (zero) goto atA65137;
     edx = 1;
-    enter(c, entry - 0xC, 0xA67BC0u, 0xA6512Eu);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_A67BC0, game::exe::fn::shared::fn_A650D0 + 0x5E);
     edi = wordC;
     esi = word8;
     eax = 1;
     ebx = word4;
     c.esp = entry + 4; return;
 atA65137:
-    enter(c, entry - 0xC, 0xA679C0u, 0xA6513Cu);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_A679C0, game::exe::fn::shared::fn_A650D0 + 0x6C);
     word10 = ebx;
-    enter(c, entry - 0x10, 0xBFFA8Au, 0xA65142u);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BFFA8A, game::exe::fn::shared::fn_A650D0 + 0x72);
     word14 = eax;
-    word18 = 0xCEB484u;
+    word18 = game::exe::var::rdata::rdata_CEB484;
     word1C = edi;
-    enter(c, entry - 0x1C, 0xA67AF0u, 0xA6514Eu);
+    enter(c, entry - 0x1C, game::exe::fn::other::fn_A67AF0, game::exe::fn::shared::fn_A650D0 + 0x7E);
     edx = ebx;
     ecx = edi;
-    enter(c, entry - 0xC, 0xA679F0u, 0xA6515Au);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_A679F0, game::exe::fn::shared::fn_A650D0 + 0x8A);
     edi = wordC;
     esi = word8;
     eax = 3;
@@ -458,10 +459,10 @@ s32 function_A652B0(s32 value) {
     exe::function_A698F0(value, kText_FILE);
     exe::function_A67570(value, -1);
     exe::function_A67E40(value, -2, kText_index);
-    exe::function_A6AA00(value, 0, 0xd57908);
+    exe::function_A6AA00(value, 0, s32(game::exe::var::rdata::rdata_D57908));
     exe::function_A67D10(value, 2, 1);
     exe::function_A674C0(value, -10001);
-    exe::function_A6AA00(value, kText_io, 0xd578a8);
+    exe::function_A6AA00(value, kText_io, s32(game::exe::var::rdata::rdata_D578A8));
     const s32 result = exe::function_BFE3F8();
     auto* result2 = exe::function_A68480(value, 4);
     *result2 = 0;
@@ -523,7 +524,7 @@ s32 function_A65530(s32 value) {
     *result2 = 0;
     exe::function_A67C40(value, -10000, kText_FILE);
     exe::function_A67F70(value, -2);
-    const s32 fopen = exe::fopen(result, 0xd579b8);
+    const s32 fopen = exe::fopen(result, s32(game::exe::var::rdata::rdata_D579B8));
     *result2 = fopen;
     if (fopen == 0) exe::fileerror(value, 1, result);
     exe::function_A67570(value, exe::function_A673D0(value));
@@ -684,7 +685,7 @@ void auxsort(s32 value, s32 extra, s32 arg1) {
 
 // A66010
 s32 function_A66010(s32 value) {
-    exe::function_A6AA00(value, kText_table, 0xd57a80);
+    exe::function_A6AA00(value, kText_table, s32(game::exe::var::rdata::rdata_D57A80));
     return 1;
 }
 
@@ -698,10 +699,10 @@ s32 function_A66030(s32 value) {
         exe::function_A68090(value, 1, 1);
         const s32 result2 = exe::function_A67810(value, -1, 0);
         if (result2 == 0) return exe::function_A698B0(value, kText_tostring_must_return_a_string_to_print);
-        if (i > 1) exe::function_BFE2B6(0xd57d9c, exe::function_BFE3F8() + 32);
+        if (i > 1) exe::function_BFE2B6(s32(game::exe::var::rdata::rdata_D57D9C), exe::function_BFE3F8() + 32);
         exe::function_A673E0(value, -2, exe::function_BFE2B6(result2, exe::function_BFE3F8() + 32));
     }
-    exe::function_BFE2B6(0xce4390, exe::function_BFE3F8() + 32);
+    exe::function_BFE2B6(s32(game::exe::var::rdata::rdata_CE4390), exe::function_BFE3F8() + 32);
     return 0;
 }
 
@@ -718,49 +719,49 @@ void enter_A66350(Cpu& c) {
     ebp = (entry - 4);
     edx = 1;
     ecx = esi;
-    enter(c, entry - 0x68, 0xA675A0u, 0xA66362u);
+    enter(c, entry - 0x68, game::exe::fn::other::fn_A675A0, game::exe::fn::other::getfunc + 0x12);
     { const u32 left = eax, right = 6, result = u32(left - right); zero = result == 0; }
     edx = 1;
     ecx = esi;
     if (!zero) goto atA66377;
-    enter(c, entry - 0x68, 0xA67570u, 0xA66373u);
+    enter(c, entry - 0x68, game::exe::fn::other::fn_A67570, game::exe::fn::other::getfunc + 0x23);
     ebp = word4;
     c.esp = entry + 4; return;
 atA66377:
     word6C = edi;
     word70 = 1;
-    enter(c, entry - 0x70, 0xA6A6C0u, 0xA6637Fu);  // luaL_optinteger
+    enter(c, entry - 0x70, game::exe::fn::other::luaL_optinteger, game::exe::fn::other::getfunc + 0x2F);  // luaL_optinteger
     edi = eax;
     if (s32(edi) >= 0) goto atA66396;
-    word70 = 0xD57E34u;  // "level must be non-negative"
+    word70 = game::exe::var::text::level_must_be_non_negative;  // "level must be non-negative"
     edx = 1;
     ecx = esi;
-    enter(c, entry - 0x70, 0xA6A290u, 0xA66396u);
+    enter(c, entry - 0x70, game::exe::fn::other::fn_A6A290, game::exe::fn::other::getfunc + 0x46);
 atA66396:
     eax = entry - 0x68;
     word70 = eax;
     edx = edi;
     ecx = esi;
-    enter(c, entry - 0x70, 0xA6AB10u, 0xA663A3u);
+    enter(c, entry - 0x70, game::exe::fn::other::fn_A6AB10, game::exe::fn::other::getfunc + 0x53);
     if (eax != 0) goto atA663B6;
-    word70 = 0xD57E24u;  // "invalid level"
+    word70 = game::exe::var::text::invalid_level;  // "invalid level"
     edx = eax + 1;
     ecx = esi;
-    enter(c, entry - 0x70, 0xA6A290u, 0xA663B6u);
+    enter(c, entry - 0x70, game::exe::fn::other::fn_A6A290, game::exe::fn::other::getfunc + 0x66);
 atA663B6:
     ecx = entry - 0x68;
     word70 = ecx;
-    edx = 0xD57E20u;
+    edx = game::exe::var::rdata::rdata_D57E20;
     ecx = esi;
-    enter(c, entry - 0x70, 0xA6B840u, 0xA663C6u);
+    enter(c, entry - 0x70, game::exe::fn::other::fn_A6B840, game::exe::fn::other::getfunc + 0x76);
     edx |= 0xFFFFFFFFu;
     ecx = esi;
-    enter(c, entry - 0x6C, 0xA675A0u, 0xA663D0u);
+    enter(c, entry - 0x6C, game::exe::fn::other::fn_A675A0, game::exe::fn::other::getfunc + 0x80);
     if (eax != 0) goto atA663E3;
     word70 = edi;
-    word74 = 0xD57DECu;  // "no function environment for tail call at level %d"
+    word74 = game::exe::var::text::no_function_environment_for_tail_call_at;  // "no function environment for tail call at level %d"
     word78 = esi;
-    enter(c, entry - 0x78, 0xA698B0u, 0xA663E0u);
+    enter(c, entry - 0x78, game::exe::fn::other::fn_A698B0, game::exe::fn::other::getfunc + 0x90);
 atA663E3:
     edi = word6C;
     ebp = word4;
@@ -831,32 +832,34 @@ void enter_A66DA0(Cpu& c) { enterPrivate(c, 0, [&] { return function_A66DA0(inco
 void enter_A68670(Cpu& c) { enterPrivate(c, 0, [&] { return stack_init(incoming<Object_3*>(c.esi), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0xA64270, "lanec_shared", "function_A64270", GAME_MEMBER(function_A64270)},
-    {0xA644B0, "lanec_shared", "sub_A644B0", enter_A644B0},
-    {0xA645C0, "lanec_shared", "function_A645C0", GAME_MEMBER(function_A645C0)},
-    {0xA64780, "lanec_shared", "function_A64780", GAME_MEMBER(function_A64780)},
-    {0xA64840, "lanec_shared", "g_iofile", enter_A64840},
-    {0xA64920, "lanec_shared", "function_A64920", GAME_MEMBER(function_A64920)},
-    {0xA64930, "lanec_shared", "function_A64930", GAME_MEMBER(function_A64930)},
-    {0xA64940, "lanec_shared", "read_number", GAME_MEMBER(read_number)},
-    {0xA649C0, "lanec_shared", "read_line", enter_A649C0},
-    {0xA64A90, "lanec_shared", "read_chars", enter_A64A90},
-    {0xA64B10, "lanec_shared", "g_read", enter_A64B10},
-    {0xA64CC0, "lanec_shared", "sub_A64CC0", enter_A64CC0},
-    {0xA64DE0, "lanec_shared", "g_write", enter_A64DE0},
-    {0xA64ED0, "lanec_shared", "sub_A64ED0", enter_A64ED0},
-    {0xA650D0, "lanec_shared", "sub_A650D0", enter_A650D0},
-    {0xA652B0, "lanec_shared", "function_A652B0", GAME_MEMBER(function_A652B0)},
-    {0xA654E0, "lanec_shared", "function_A654E0", GAME_MEMBER(function_A654E0)},
-    {0xA65530, "lanec_shared", "function_A65530", GAME_MEMBER(function_A65530)},
-    {0xA65B00, "lanec_shared", "auxsort", GAME_REGISTERS(auxsort)},
-    {0xA66010, "lanec_shared", "function_A66010", GAME_MEMBER(function_A66010)},
-    {0xA66030, "lanec_shared", "function_A66030", GAME_MEMBER(function_A66030)},
-    {0xA66350, "lanec_shared", "getfunc", enter_A66350},
-    {0xA66850, "lanec_shared", "function_A66850", GAME_MEMBER(function_A66850)},
-    {0xA66DA0, "lanec_shared", "function_A66DA0", enter_A66DA0},
-    {0xA68670, "lanec_shared", "stack_init", enter_A68670},
+    {EXE_ROW(fn::shared::function_A64270), "lanec_shared", "function_A64270", GAME_MEMBER(function_A64270)},
+    {s32(game::exe::fn::shared::fn_A644B0), "lanec_shared", "sub_A644B0", enter_A644B0},
+    {EXE_ROW(fn::shared::function_A645C0), "lanec_shared", "function_A645C0", GAME_MEMBER(function_A645C0)},
+    {EXE_ROW(fn::shared::function_A64780), "lanec_shared", "function_A64780", GAME_MEMBER(function_A64780)},
+    {s32(game::exe::fn::other::g_iofile), "lanec_shared", "g_iofile", enter_A64840},
+    {EXE_ROW(fn::shared::function_A64920), "lanec_shared", "function_A64920", GAME_MEMBER(function_A64920)},
+    {EXE_ROW(fn::shared::function_A64930), "lanec_shared", "function_A64930", GAME_MEMBER(function_A64930)},
+    {EXE_ROW(fn::other::read_number), "lanec_shared", "read_number", GAME_MEMBER(read_number)},
+    {s32(game::exe::fn::other::read_line), "lanec_shared", "read_line", enter_A649C0},
+    {s32(game::exe::fn::other::read_chars), "lanec_shared", "read_chars", enter_A64A90},
+    {s32(game::exe::fn::other::g_read), "lanec_shared", "g_read", enter_A64B10},
+    {s32(game::exe::fn::shared::fn_A64CC0), "lanec_shared", "sub_A64CC0", enter_A64CC0},
+    {s32(game::exe::fn::other::g_write), "lanec_shared", "g_write", enter_A64DE0},
+    {s32(game::exe::fn::shared::fn_A64ED0), "lanec_shared", "sub_A64ED0", enter_A64ED0},
+    {s32(game::exe::fn::shared::fn_A650D0), "lanec_shared", "sub_A650D0", enter_A650D0},
+    {EXE_ROW(fn::shared::function_A652B0), "lanec_shared", "function_A652B0", GAME_MEMBER(function_A652B0)},
+    {EXE_ROW(fn::shared::function_A654E0), "lanec_shared", "function_A654E0", GAME_MEMBER(function_A654E0)},
+    {EXE_ROW(fn::shared::function_A65530), "lanec_shared", "function_A65530", GAME_MEMBER(function_A65530)},
+    {EXE_ROW(fn::other::auxsort), "lanec_shared", "auxsort", GAME_REGISTERS(auxsort)},
+    {EXE_ROW(fn::shared::function_A66010), "lanec_shared", "function_A66010", GAME_MEMBER(function_A66010)},
+    {EXE_ROW(fn::shared::function_A66030), "lanec_shared", "function_A66030", GAME_MEMBER(function_A66030)},
+    {s32(game::exe::fn::other::getfunc), "lanec_shared", "getfunc", enter_A66350},
+    {EXE_ROW(fn::shared::function_A66850), "lanec_shared", "function_A66850", GAME_MEMBER(function_A66850)},
+    {s32(game::exe::fn::script::fn_A66DA0), "lanec_shared", "function_A66DA0", enter_A66DA0},
+    {s32(game::exe::fn::app::stack_init), "lanec_shared", "stack_init", enter_A68670},
 };
+extern "C" const x32::Fn k3a_00A64940 = GAME_MEMBER(read_number); extern "C" void k3_00A64940(x32::Cpu& c) { k3a_00A64940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A65B00 = GAME_REGISTERS(auxsort); extern "C" void k3_00A65B00(x32::Cpu& c) { k3a_00A65B00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

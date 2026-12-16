@@ -235,7 +235,7 @@ void MovieCameraKeyframe_EvaluatePosition(MovieCameraKeyframe* self) {
 }
 
 x32::Rep rows[] = {
-    {0x795650, "auto_menu", "MovieCameraKeyframe_EvaluatePosition", GAME_MEMBER(MovieCameraKeyframe_EvaluatePosition)},
+    {EXE_ROW(fn::menu::moveKey), "auto_menu", "MovieCameraKeyframe_EvaluatePosition", GAME_MEMBER(MovieCameraKeyframe_EvaluatePosition)},
 };
 const bool installed = install(rows);
 }  // namespace

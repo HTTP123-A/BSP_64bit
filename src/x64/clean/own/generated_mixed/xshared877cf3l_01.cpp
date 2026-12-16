@@ -13,7 +13,7 @@ void enter_877CF3(Cpu& c) {
     const Fpu fpu{c};
     fpu.push(memory<float>(esp + 8));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x877B90u, 0x877CFFu);  // UnitInstance_SetHealth
+    enter(c, esp, game::exe::fn::fort::setMasterHealth, game::exe::fn::shared::fn_877CF3 + 0xC);  // UnitInstance_SetHealth
     c.esp = esp + 8; return;
 }
 
@@ -30,15 +30,15 @@ void enter_87FBD0(Cpu& c) {
     fpu.push(memory<float>(esp + 0x14));
     memory<float>(esp) = float(fpu.pop());
     push(c, esi);
-    enter(c, esp, edx, 0x87FBE5u);
+    enter(c, esp, edx, game::exe::fn::shared::fn_87FBD0 + 0x15);
     eax = esi;
     esi = pop(c);
     c.esp = esp + 0x10; return;
 }
 
 x32::Rep rows[] = {
-    {0x877CF3, "auto_mixed", "sub_877CF3", enter_877CF3},
-    {0x87FBD0, "auto_mixed", "sub_87FBD0", enter_87FBD0},
+    {s32(game::exe::fn::shared::fn_877CF3), "auto_mixed", "sub_877CF3", enter_877CF3},
+    {s32(game::exe::fn::shared::fn_87FBD0), "auto_mixed", "sub_87FBD0", enter_87FBD0},
 };
 const bool installed = install(rows);
 }  // namespace

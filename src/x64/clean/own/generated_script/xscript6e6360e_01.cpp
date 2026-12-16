@@ -13,7 +13,7 @@ void SkillLevel_Read(SkillLevel* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x6E6360, "auto_script", "SkillLevel_Read", GAME_MEMBER(SkillLevel_Read)},
+    {EXE_ROW(fn::other::BSP_SkillLevel_Read), "auto_script", "SkillLevel_Read", GAME_MEMBER(SkillLevel_Read)},
 };
 extern "C" const x32::Fn k3a_006E6360 = GAME_MEMBER(SkillLevel_Read); extern "C" void k3_006E6360(x32::Cpu& c) { k3a_006E6360(c); }   // K3 direct target
 const bool installed = install(rows);

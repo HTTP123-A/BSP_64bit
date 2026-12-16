@@ -67,12 +67,12 @@ void EntityOrder_ApplyFireTargetOrderAlt(LandFort* self, EntityOrderMessage* ent
     commandTarget.unit = position;
     commandTarget.radius = x_38;
     auto* commandFromOrdinal = exe::EntityOrderMessage_CommandFromOrdinal(entityOrderMessage);
-    if (commandFromOrdinal == pointer<Object_14>(0xE08EF8)) {
+    if (commandFromOrdinal == pointer<Object_14>(game::exe::var::orders)) {
         const s32 resolveObject = exe::CommandTarget_ResolveObject(&commandTarget);
         exe::WeaponDirector_SetFireTarget(self->weaponDirector_74C, resolveObject, 1);
         return;
     }
-    if (commandFromOrdinal == pointer<Object_14>(0xE08F00) || commandFromOrdinal == pointer<Object_14>(0xE08F08)) {
+    if (commandFromOrdinal == pointer<Object_14>(game::exe::var::planes::orderCancel) || commandFromOrdinal == pointer<Object_14>(game::exe::var::ai::stopOrder)) {
         exe::WeaponDirector_SetFireTarget(self->weaponDirector_74C, 0, 1);
     }
 }
@@ -194,17 +194,17 @@ Object_29* Entity_UpdateCommandTargetPosition(MParatrooper* self, Object_29* obj
 }
 
 x32::Rep rows[] = {
-    {0x7420B0, "auto_scene", "LandConvoy_ResolvePathReference", GAME_MEMBER(LandConvoy_ResolvePathReference)},
-    {0x742210, "auto_scene", "EntityGroup_KillMembersVector", GAME_MEMBER(EntityGroup_KillMembersVector)},
-    {0x744A90, "auto_scene", "EntityOrder_ApplyFireTargetOrderAlt", GAME_MEMBER(EntityOrder_ApplyFireTargetOrderAlt)},
-    {0x749010, "auto_scene", "VehicleClass_IsKindOf", GAME_STDCALL(VehicleClass_IsKindOf)},
-    {0x751850, "auto_scene", "TelemetryStream_Write", GAME_MEMBER(TelemetryStream_Write)},
-    {0x758F90, "auto_scene", "Mothership_RegisterInWorldLists", GAME_MEMBER(Mothership_RegisterInWorldLists)},
-    {0x75B500, "auto_scene", "Transform_SetIdentity", GAME_MEMBER(Transform_SetIdentity)},
-    {0x7798D0, "auto_scene", "EntityOrderMessage_Construct", GAME_MEMBER(EntityOrderMessage_Construct)},
-    {0x779FC0, "auto_scene", "Entity_SendMessageToPeer", GAME_MEMBER(Entity_SendMessageToPeer)},
-    {0x77A050, "auto_scene", "EntityOrderMessage_CommandFromOrdinal", GAME_MEMBER(EntityOrderMessage_CommandFromOrdinal)},
-    {0x77B050, "auto_scene", "Entity_UpdateCommandTargetPosition", GAME_MEMBER(Entity_UpdateCommandTargetPosition)},
+    {EXE_ROW(fn::scene::LandConvoy_ResolvePathReference), "auto_scene", "LandConvoy_ResolvePathReference", GAME_MEMBER(LandConvoy_ResolvePathReference)},
+    {EXE_ROW(fn::entityGroup::killMembersVector), "auto_scene", "EntityGroup_KillMembersVector", GAME_MEMBER(EntityGroup_KillMembersVector)},
+    {EXE_ROW(fn::ai::BSP_EntityOrder_ApplyFireTargetOrderAlt), "auto_scene", "EntityOrder_ApplyFireTargetOrderAlt", GAME_MEMBER(EntityOrder_ApplyFireTargetOrderAlt)},
+    {EXE_ROW(fn::scene::VehicleClass_IsKindOf), "auto_scene", "VehicleClass_IsKindOf", GAME_STDCALL(VehicleClass_IsKindOf)},
+    {EXE_ROW(fn::scene::TelemetryStream_Write), "auto_scene", "TelemetryStream_Write", GAME_MEMBER(TelemetryStream_Write)},
+    {EXE_ROW(fn::scene::Mothership_RegisterInWorldLists), "auto_scene", "Mothership_RegisterInWorldLists", GAME_MEMBER(Mothership_RegisterInWorldLists)},
+    {EXE_ROW(fn::other::BSP_Transform_SetIdentity_0075b500), "auto_scene", "Transform_SetIdentity", GAME_MEMBER(Transform_SetIdentity)},
+    {EXE_ROW(fn::other::BSP_EntityOrderMessage_Construct), "auto_scene", "EntityOrderMessage_Construct", GAME_MEMBER(EntityOrderMessage_Construct)},
+    {EXE_ROW(fn::network::BSP_Entity_SendMessageToPeer), "auto_scene", "Entity_SendMessageToPeer", GAME_MEMBER(Entity_SendMessageToPeer)},
+    {EXE_ROW(fn::planes::orderOfMessage), "auto_scene", "EntityOrderMessage_CommandFromOrdinal", GAME_MEMBER(EntityOrderMessage_CommandFromOrdinal)},
+    {EXE_ROW(fn::scene::Entity_UpdateCommandTargetPosition), "auto_scene", "Entity_UpdateCommandTargetPosition", GAME_MEMBER(Entity_UpdateCommandTargetPosition)},
 };
 extern "C" const x32::Fn k3a_00744A90 = GAME_MEMBER(EntityOrder_ApplyFireTargetOrderAlt); extern "C" void k3_00744A90(x32::Cpu& c) { k3a_00744A90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0075B500 = GAME_MEMBER(Transform_SetIdentity); extern "C" void k3_0075B500(x32::Cpu& c) { k3a_0075B500(c); }   // K3 direct target

@@ -114,8 +114,8 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
         auto* vfs3 = g_109CEEC.get();
         exe::VFS_RegisterProviderFactory(vfs3, exe::MpkgProviderFactory_GetSingleton(0));
         call(imported(kImport_GetCurrentDirectoryA), 0, {250, advance(&string3, 44)});
-        exe::function_BF97CB(advance(&string3, 44), 256, 0xce7894);
-        exe::NativeString_Assign(advance(&string3, 8), 0xce3a70);
+        exe::function_BF97CB(advance(&string3, 44), 256, s32(game::exe::var::rdata::rdata_CE7894));
+        exe::NativeString_Assign(advance(&string3, 8), s32(game::exe::var::strings::dot));
         exe::NativeString_Assign(&string3, advance(&string3, 44));
         exe::VFS_MountSystemPath(g_109CEEC, &string3, advance(&string3, 8), 0, 1, -1);
         string3.destroy();
@@ -125,7 +125,7 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
         exe::VFS_MountSystemPath(g_109CEEC, &string3, advance(&string3, 8), 99, 1, -1);
         string3.destroy();
         advance(&string3, 8)->destroy();
-        exe::NativeString_Assign(advance(&string3, 8), 0xce3a70);
+        exe::NativeString_Assign(advance(&string3, 8), s32(game::exe::var::strings::dot));
         exe::NativeString_Assign(&string3, kText_filestore);
         exe::VFS_MountSystemPath(g_109CEEC, &string3, advance(&string3, 8), 300, 0, -1);
         string3.destroy();
@@ -187,7 +187,7 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
     string3.length = addressOf(allocate10);
     if (allocate10) exe::D3D9Renderer_Construct(allocate10);
     exe::InputSettings_LoadDataTables(exe::InputSettings_GetSingleton(0));
-    exe::GameSettings_Load(0xF88980u);
+    exe::GameSettings_Load(game::exe::var::settingsObject);
     if (g_E1AE81 != 0) callVirtual(g_1090AB0.get(), 9, {50});
     g_F8D398 = g_F88A0C;
     auto* allocate11 = as<FileBlock>(allocate(376u));
@@ -303,7 +303,7 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
     auto* allocate28 = as<FileBlock>(allocate(16448u));
     string3.length = addressOf(allocate28);
     if (allocate28) exe::LocaleTableManager_Construct(allocate28);
-    exe::NativeString_Assign(&string3, exe::GameSettings_GetLanguageName(0xF88980u));
+    exe::NativeString_Assign(&string3, exe::GameSettings_GetLanguageName(game::exe::var::settingsObject));
     exe::Localization_SetLanguage(g_F8BC4C, &string3);
     string3.destroy();
     string3.construct(pointer<char>(kText_globals));
@@ -351,7 +351,7 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
     }
     exe::Game_BeginStartupSequence(application->game_14);
     application->loaded = 1;
-    exe::Settings_ApplyAll(0xF88980u, -1);
+    exe::Settings_ApplyAll(game::exe::var::settingsObject, -1);
     auto* allocate29 = as<FileBlock>(allocate(572u));
     string3.length = addressOf(allocate29);
     if (allocate29) exe::MetricsSystem_Construct(allocate29);
@@ -369,7 +369,7 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0x73D410, "auto_mixed", "Application_Initialize", GAME_MEMBER(Application_Initialize)},
+    {EXE_ROW(fn::app::BSP_Application_Initialize), "auto_mixed", "Application_Initialize", GAME_MEMBER(Application_Initialize)},
 };
 const bool installed = install(rows);
 }  // namespace

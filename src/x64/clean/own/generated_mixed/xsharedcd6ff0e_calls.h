@@ -5,45 +5,45 @@
 #include "xsharedcd6ff0e_types.h"
 
 namespace game::xsharedcd6ff0e {
-constexpr u32 kFunction_CE0A00 = 0xCE0A00;
-constexpr u32 kFunction_CE0A20 = 0xCE0A20;
-constexpr u32 kFunction_CE0A30 = 0xCE0A30;
-constexpr u32 kFunction_CE0A50 = 0xCE0A50;
-constexpr u32 kFunction_CE0A70 = 0xCE0A70;
-constexpr u32 kTable_CommandClass = 0xCFB378;   // table of functions
-constexpr u32 kTable_RainDescriptor = 0xD0D3AC;   // table of functions
-constexpr u32 kText_cGuiElement = 0xD5C124;   // "cGuiElement"
-constexpr u32 kText_cGuiMovie = 0xD5C250;   // "cGuiMovie"
-inline s32& g_E08EF8 = global<s32>(0xE08EF8);
-inline Ref<Object_3>& g_E19A70 = global<Ref<Object_3>>(0xE19A70);
-inline String& g_F87448 = global<String>(0xF87448);
-inline String& g_F8752C = global<String>(0xF8752C);
-inline s32& g_F875C0 = global<s32>(0xF875C0);
-inline s32& g_F875C4 = global<s32>(0xF875C4);
-inline Ref<SizedStoragePool>& g_F875C8 = global<Ref<SizedStoragePool>>(0xF875C8);
-inline u8& g_F8BC80 = global<u8>(0xF8BC80);
-inline s32& g_F8BC88 = global<s32>(0xF8BC88);
-inline Ref<TypeId>& g_F8BC8C = global<Ref<TypeId>>(0xF8BC8C);
-inline s32& g_F8BC90 = global<s32>(0xF8BC90);
-inline u8& g_F8BD48 = global<u8>(0xF8BD48);
-inline s32& g_F8BD84 = global<s32>(0xF8BD84);
-inline s32& g_F8BD88 = global<s32>(0xF8BD88);
-inline Ref<TypeId>& g_F8BD8C = global<Ref<TypeId>>(0xF8BD8C);
-inline s32& g_F8BD90 = global<s32>(0xF8BD90);
-inline Ref<TypeId>& g_109DB84 = global<Ref<TypeId>>(0x109DB84);
+constexpr u32 kFunction_CE0A00 = game::exe::fn::shared::fn_CE0A00;
+constexpr u32 kFunction_CE0A20 = game::exe::fn::shared::fn_CE0A20;
+constexpr u32 kFunction_CE0A30 = game::exe::fn::shared::fn_CE0A30;
+constexpr u32 kFunction_CE0A50 = game::exe::fn::shared::fn_CE0A50;
+constexpr u32 kFunction_CE0A70 = game::exe::fn::shared::fn_CE0A70;
+constexpr u32 kTable_CommandClass = game::exe::var::rdata::rdata_CFB378;   // table of functions
+constexpr u32 kTable_RainDescriptor = game::exe::var::rdata::rdata_D0D3AC;   // table of functions
+constexpr u32 kText_cGuiElement = game::exe::var::text::cGuiElement;   // "cGuiElement"
+constexpr u32 kText_cGuiMovie = game::exe::var::text::cGuiMovie;   // "cGuiMovie"
+inline s32& g_E08EF8 = global<s32>(game::exe::var::orders);
+inline Ref<Object_3>& g_E19A70 = global<Ref<Object_3>>(game::exe::var::data::data_E19A70);
+inline String& g_F87448 = global<String>(game::exe::var::data::data_F87448);
+inline String& g_F8752C = global<String>(game::exe::var::data::data_F8752C);
+inline s32& g_F875C0 = global<s32>(game::exe::var::data::data_F875C0);
+inline s32& g_F875C4 = global<s32>(game::exe::var::data::data_F875C4);
+inline Ref<SizedStoragePool>& g_F875C8 = global<Ref<SizedStoragePool>>(game::exe::var::data::data_F875C8);
+inline u8& g_F8BC80 = global<u8>(game::exe::var::data::typeInfoMade);
+inline s32& g_F8BC88 = global<s32>(game::exe::var::menu::nameBaseClassValue);
+inline Ref<TypeId>& g_F8BC8C = global<Ref<TypeId>>(game::exe::var::menu::nameClassValue);
+inline s32& g_F8BC90 = global<s32>(game::exe::var::data::data_F8BC90);
+inline u8& g_F8BD48 = global<u8>(game::exe::var::data::data_F8BD48);
+inline s32& g_F8BD84 = global<s32>(game::exe::var::data::data_F8BD84);
+inline s32& g_F8BD88 = global<s32>(game::exe::var::data::data_F8BD88);
+inline Ref<TypeId>& g_F8BD8C = global<Ref<TypeId>>(game::exe::var::data::data_F8BD8C);
+inline s32& g_F8BD90 = global<s32>(game::exe::var::data::data_F8BD90);
+inline Ref<TypeId>& g_109DB84 = global<Ref<TypeId>>(game::exe::var::scene::rootTypeId);
 namespace exe {
-inline s32 GuiWidgetD5BBF8Pool_Construct(Word self) { return call<s32>(0xA9B4A0, self); }
-inline s32 GuiWidgetPool_Construct(Word self) { return call<s32>(0xAA79A0, self); }
-inline s32 GuiElement_TypeIdInit(Word self) { return call<s32>(0xAA8200, self); }
-inline s32 GuiButtonPool_Construct(Word self) { return call<s32>(0xAABE00, self); }
-inline s32 GuiMoviePool_Construct(Word self) { return call<s32>(0xAAD5F0, self); }
-inline s32 GuiIconPool_Construct(Word self) { return call<s32>(0xAB2850, self); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, 0xBEA780, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline s32 EnumNodePool_Destroy14h(Word self) { return call<s32>(0x410A60, self); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline Object_3* TMPL_DList_EraseNode(Word self, Word a1) { return call<Object_3*>(0x522B70, self, {a1}); }
-inline Object_1* TypeId_GetCounterSingleton(Word self) { return callVia<Object_1*>(k3_006FAC20, 0x6FAC20, self); }
+inline s32 GuiWidgetD5BBF8Pool_Construct(Word self) { return callVia<s32>(k3_00A9B4A0, game::exe::fn::hud::BSP_GuiWidgetD5BBF8Pool_Construct, self); }
+inline s32 GuiWidgetPool_Construct(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiWidgetPool_Construct, self); }
+inline s32 GuiElement_TypeIdInit(Word self) { return call<s32>(game::exe::fn::guiElement::typeIdInit, self); }
+inline s32 GuiButtonPool_Construct(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiButtonPool_Construct, self); }
+inline s32 GuiMoviePool_Construct(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiMoviePool_Construct, self); }
+inline s32 GuiIconPool_Construct(Word self) { return callVia<s32>(k3_00AB2850, game::exe::fn::hud::BSP_GuiIconPool_Construct, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, game::exe::fn::scene::rootType, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
+inline s32 EnumNodePool_Destroy14h(Word self) { return call<s32>(game::exe::fn::enumNodePool::destroy14h, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline Object_3* TMPL_DList_EraseNode(Word self, Word a1) { return callVia<Object_3*>(k3_00522B70, game::exe::fn::other::TMPL_DList_EraseNode_00522b70, self, {a1}); }
+inline Object_1* TypeId_GetCounterSingleton(Word self) { return callVia<Object_1*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }
 }

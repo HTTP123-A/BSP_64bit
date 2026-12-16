@@ -166,12 +166,12 @@ s32 SoundSystem_FindChannelGroup(SoundSystem* self, Object_12* object) {
 }
 
 x32::Rep rows[] = {
-    {0xA7ABF0, "auto_sound", "SoundManager_SetClassLevels", GAME_MEMBER(SoundManager_SetClassLevels)},
-    {0xA7AC70, "auto_sound", "SoundManager_SetClassDuckLevels", GAME_MEMBER(SoundManager_SetClassDuckLevels)},
-    {0xA7ACF0, "auto_sound", "SoundManager_FindClassByName", GAME_MEMBER(SoundManager_FindClassByName)},
-    {0xA7AE80, "auto_sound", "SoundListenerTable_SelectByName", GAME_MEMBER(SoundListenerTable_SelectByName)},
-    {0xA7B0A0, "auto_sound", "SoundManager_FindTypeByName", GAME_MEMBER(SoundManager_FindTypeByName)},
-    {0xA7B120, "auto_sound", "SoundSystem_FindChannelGroup", GAME_MEMBER(SoundSystem_FindChannelGroup)},
+    {EXE_ROW(fn::sound::SoundManager_SetClassLevels), "auto_sound", "SoundManager_SetClassLevels", GAME_MEMBER(SoundManager_SetClassLevels)},
+    {EXE_ROW(fn::sound::SoundManager_SetClassDuckLevels), "auto_sound", "SoundManager_SetClassDuckLevels", GAME_MEMBER(SoundManager_SetClassDuckLevels)},
+    {EXE_ROW(fn::mission::findSoundClass), "auto_sound", "SoundManager_FindClassByName", GAME_MEMBER(SoundManager_FindClassByName)},
+    {EXE_ROW(fn::sound::BSP_SoundListenerTable_SelectByName), "auto_sound", "SoundListenerTable_SelectByName", GAME_MEMBER(SoundListenerTable_SelectByName)},
+    {EXE_ROW(fn::sound::BSP_SoundManager_FindTypeByName), "auto_sound", "SoundManager_FindTypeByName", GAME_MEMBER(SoundManager_FindTypeByName)},
+    {EXE_ROW(fn::sound::BSP_SoundSystem_FindChannelGroup), "auto_sound", "SoundSystem_FindChannelGroup", GAME_MEMBER(SoundSystem_FindChannelGroup)},
 };
 extern "C" const x32::Fn k3a_00A7ACF0 = GAME_MEMBER(SoundManager_FindClassByName); extern "C" void k3_00A7ACF0(x32::Cpu& c) { k3a_00A7ACF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A7B0A0 = GAME_MEMBER(SoundManager_FindTypeByName); extern "C" void k3_00A7B0A0(x32::Cpu& c) { k3a_00A7B0A0(c); }   // K3 direct target

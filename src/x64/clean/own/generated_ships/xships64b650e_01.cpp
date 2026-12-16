@@ -11,7 +11,7 @@ ShipCaptainCamera* ShipCaptainCamera_Construct(ShipCaptainCamera* self) {
     self->field_3EC = -0.5235988f;
     self->field_3F4 = 0;
     self->field_400 = 0;
-    self->hasTarget = 0xcf5ce8;
+    self->hasTarget = game::exe::var::rdata::rdata_CF5CE8;
     self->yaw384 = kTable_ShipCaptainCamera;
     self->field_24 = kTable_ShipCaptainCamera_;
     self->field_170 = kTable_ShipCaptainCamera__;
@@ -31,9 +31,9 @@ s32 HudShipStatusScreen_GetScreenId() {
 }
 
 x32::Rep rows[] = {
-    {0x64B650, "auto_ships", "ShipCaptainCamera_Construct", GAME_MEMBER(ShipCaptainCamera_Construct)},
-    {0x64B6B0, "auto_ships", "ShipCaptainCamera_GetModeName", GAME_MEMBER(ShipCaptainCamera_GetModeName)},
-    {0x64B860, "auto_ships", "HudShipStatusScreen_GetScreenId", GAME_STDCALL(HudShipStatusScreen_GetScreenId)},
+    {EXE_ROW(fn::ships::BSP_ShipCaptainCamera_Construct), "auto_ships", "ShipCaptainCamera_Construct", GAME_MEMBER(ShipCaptainCamera_Construct)},
+    {EXE_ROW(fn::ships::ShipCaptainCamera_GetModeName), "auto_ships", "ShipCaptainCamera_GetModeName", GAME_MEMBER(ShipCaptainCamera_GetModeName)},
+    {EXE_ROW(fn::ships::HudShipStatusScreen_GetScreenId), "auto_ships", "HudShipStatusScreen_GetScreenId", GAME_STDCALL(HudShipStatusScreen_GetScreenId)},
 };
 extern "C" const x32::Fn k3a_0064B650 = GAME_MEMBER(ShipCaptainCamera_Construct); extern "C" void k3_0064B650(x32::Cpu& c) { k3a_0064B650(c); }   // K3 direct target
 const bool installed = install(rows);

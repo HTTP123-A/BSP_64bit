@@ -15,7 +15,7 @@ s32 DummyTargetBulletClass_ResolveLinkedClass(DummyTargetClass* self, s32 extra)
 void enter_700150(Cpu& c) { enterPrivate(c, 0, [&] { return DummyTargetBulletClass_ResolveLinkedClass(incoming<DummyTargetClass*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x700150, "auto_weapons", "DummyTargetBulletClass_ResolveLinkedClass", enter_700150},
+    {s32(game::exe::fn::weapons::BSP_DummyTargetBulletClass_ResolveLinkedClass), "auto_weapons", "DummyTargetBulletClass_ResolveLinkedClass", enter_700150},
 };
 const bool installed = install(rows);
 }  // namespace

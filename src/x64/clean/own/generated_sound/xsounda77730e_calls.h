@@ -4,8 +4,8 @@
 #include "xsounda77730e_types.h"
 
 namespace game::xsounda77730e {
-inline s32& g_CE2220 = global<s32>(0xCE2220);
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 namespace exe {
-inline s32 SoundStream_SetPaused(Word self, Word a1) { return call<s32>(0xA85C40, self, {a1}); }
+inline s32 SoundStream_SetPaused(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_SoundStream_SetPaused, self, {a1}); }
 }
 }

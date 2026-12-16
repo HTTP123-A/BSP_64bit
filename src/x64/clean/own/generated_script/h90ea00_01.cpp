@@ -27,7 +27,7 @@ void MissionScoreRecord_PublishToLua(MissionScoreRecord* self) {
 }
 
 x32::Rep rows[] = {
-    {0x90EA00, "auto_script", "MissionScoreRecord_PublishToLua", GAME_MEMBER(MissionScoreRecord_PublishToLua)},
+    {EXE_ROW(fn::script::MissionScoreRecord_PublishToLua), "auto_script", "MissionScoreRecord_PublishToLua", GAME_MEMBER(MissionScoreRecord_PublishToLua)},
 };
 const bool installed = install(rows);
 }  // namespace

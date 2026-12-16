@@ -18,7 +18,7 @@ SpawnRefFrame* SpawnRefFrame_ConstructFromMatrix(SpawnRefFrame* self, s32 arg1) 
 }
 
 x32::Rep rows[] = {
-    {0x8F84D0, "auto_script", "SpawnRefFrame_ConstructFromMatrix", GAME_MEMBER(SpawnRefFrame_ConstructFromMatrix)},
+    {EXE_ROW(fn::spawnRefFrame::constructFromMatrix), "auto_script", "SpawnRefFrame_ConstructFromMatrix", GAME_MEMBER(SpawnRefFrame_ConstructFromMatrix)},
 };
 extern "C" const x32::Fn k3a_008F84D0 = GAME_MEMBER(SpawnRefFrame_ConstructFromMatrix); extern "C" void k3_008F84D0(x32::Cpu& c) { k3a_008F84D0(c); }   // K3 direct target
 const bool installed = install(rows);

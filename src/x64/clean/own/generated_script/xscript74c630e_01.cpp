@@ -154,7 +154,7 @@ s32 LandingShipClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x74C630, "auto_script", "LandingShipClass_ReadLuaFields", GAME_MEMBER(LandingShipClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::LandingShipClass_ReadLuaFields), "auto_script", "LandingShipClass_ReadLuaFields", GAME_MEMBER(LandingShipClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

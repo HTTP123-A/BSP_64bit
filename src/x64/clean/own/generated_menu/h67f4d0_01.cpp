@@ -139,7 +139,7 @@ void UnitLibraryScreen_Enter(UnitLibraryScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x67F4D0, "auto_menu", "UnitLibraryScreen_Enter", GAME_MEMBER(UnitLibraryScreen_Enter)},
+    {EXE_ROW(fn::menu::UnitLibraryScreen_Enter), "auto_menu", "UnitLibraryScreen_Enter", GAME_MEMBER(UnitLibraryScreen_Enter)},
 };
 const bool installed = install(rows);
 }  // namespace

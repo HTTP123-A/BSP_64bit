@@ -29,7 +29,7 @@ atBFD0DA:
 s32 function_C0680F() {
     u32 value = 0u;
     for (;;) {
-        s32* p = pointer<s32>(value + 0xE15BC8u);
+        s32* p = pointer<s32>(value + game::exe::var::data::data_E15BC8);
         const s32 result = exe::CRT_EncodePointerCurrentState(*p);
         value += 4;
         *p = result;
@@ -47,15 +47,15 @@ void enter_C16D02(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     word8 = edi;
-    eax = 0xD83E74u;
-    edi = 0xD83E74u;
+    eax = game::exe::var::rdata::rdata_D83E74;
+    edi = game::exe::var::rdata::rdata_D83E74;
     { const u32 left = eax, right = edi, result = u32(left - right); carry = left < right; }
     esi = eax;
     if (!carry) goto atC16D23;
 atC16D14:
     eax = memory<u32>(esi);
     if (eax == 0) goto atC16D1C;
-    enter(c, entry - 8, eax, 0xC16D1Cu);
+    enter(c, entry - 8, eax, game::exe::fn::shared::fn_C16D02 + 0x1A);
 atC16D1C:
     esi += 4;
     if (esi < edi) goto atC16D14;
@@ -76,12 +76,12 @@ void enter_C17C96(Cpu& c) {
     word4 = esi;
     word8 = edi;
     edi = 0;
-    if (memory<u32>(0x109FED4u) != edi) goto atC17CA7;
-    enter(c, entry - 8, 0xC0D0CFu, 0xC17CA7u);
+    if (memory<u32>(game::exe::var::data::data_109FED4) != edi) goto atC17CA7;
+    enter(c, entry - 8, game::exe::fn::other::fn_C0D0CF, game::exe::fn::shared::fn_C17C96 + 0x11);
 atC17CA7:
-    esi = memory<u32>(0x109FEC4u);
+    esi = memory<u32>(game::exe::var::data::data_109FEC4);
     if (esi != 0) goto atC17CB6;
-    esi = 0xCE3A0Cu;
+    esi = game::exe::var::strings::empty;
 atC17CB6:
     setLow(eax, memory<u8>(esi));
     if (u8(eax) > 0x20u) goto atC17CC4;
@@ -95,7 +95,7 @@ atC17CC4:
 atC17CD1:
     eax = u8(eax);
     wordC = eax;
-    enter(c, entry - 0xC, 0xC0F623u, 0xC17CDAu);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_C0F623, game::exe::fn::shared::fn_C17C96 + 0x44);
     { const u32 result = u32(eax); zero = result == 0; }
     ecx = wordC;
     if (zero) goto atC17CE0;
@@ -128,13 +128,13 @@ void enter_C17CF3(Cpu& c) {
     u32 &word24 = memory<u32>(entry - 0x24);
     word4 = ebx;
     ebx = 0;
-    { const u32 left = memory<u32>(0x109FED4u), right = ebx, result = u32(left - right); zero = result == 0; }
+    { const u32 left = memory<u32>(game::exe::var::data::data_109FED4), right = ebx, result = u32(left - right); zero = result == 0; }
     word8 = esi;
     wordC = edi;
     if (!zero) goto atC17D05;
-    enter(c, entry - 0xC, 0xC0D0CFu, 0xC17D05u);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_C0D0CF, game::exe::fn::shared::fn_C17CF3 + 0x12);
 atC17D05:
-    esi = memory<u32>(0x109DDC8u);
+    esi = memory<u32>(game::exe::var::data::data_109DDC8);
     edi = 0;
     if (esi != ebx) goto atC17D29;
 atC17D11:
@@ -145,7 +145,7 @@ atC17D19:
     ++edi;
 atC17D1E:
     word10 = esi;
-    enter(c, entry - 0x10, 0xC03DE0u, 0xC17D24u);
+    enter(c, entry - 0x10, game::exe::fn::other::fn_C03DE0, game::exe::fn::shared::fn_C17CF3 + 0x31);
     ecx = word10;
     esi = esi + eax + 1;
 atC17D29:
@@ -154,19 +154,19 @@ atC17D29:
     word10 = 4;
     ++edi;
     word14 = edi;
-    enter(c, entry - 0x14, 0xC0485Au, 0xC17D38u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_C0485A, game::exe::fn::shared::fn_C17CF3 + 0x45);
     edi = eax;
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
     ecx = word14;
     ecx = word10;
-    memory<u32>(0x109DDA4u) = edi;
+    memory<u32>(game::exe::var::data::data_109DDA4) = edi;
     if (zero) goto atC17D11;
-    esi = memory<u32>(0x109DDC8u);
+    esi = memory<u32>(game::exe::var::data::data_109DDC8);
     word10 = ebp;
     goto atC17D8F;
 atC17D4F:
     word14 = esi;
-    enter(c, entry - 0x14, 0xC03DE0u, 0xC17D55u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_C03DE0, game::exe::fn::shared::fn_C17CF3 + 0x62);
     ebp = eax;
     ++ebp;
     { const u8 left = memory<u8>(esi), right = 0x3Du, result = u8(left - right); zero = result == 0; }
@@ -174,7 +174,7 @@ atC17D4F:
     if (zero) goto atC17D8D;
     word14 = 1;
     word18 = ebp;
-    enter(c, entry - 0x18, 0xC0485Au, 0xC17D66u);
+    enter(c, entry - 0x18, game::exe::fn::other::fn_C0485A, game::exe::fn::shared::fn_C17CF3 + 0x73);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     ecx = word18;
     ecx = word14;
@@ -183,25 +183,25 @@ atC17D4F:
     word14 = esi;
     word18 = ebp;
     word1C = eax;
-    enter(c, entry - 0x1C, 0xBF93A4u, 0xC17D76u);
+    enter(c, entry - 0x1C, game::exe::fn::other::fn_BF93A4, game::exe::fn::shared::fn_C17CF3 + 0x83);
     if (eax == 0) goto atC17D8A;
     word14 = ebx;
     word18 = ebx;
     word1C = ebx;
     word20 = ebx;
     word24 = ebx;
-    enter(c, entry - 0x24, 0xBF65BBu, 0xC17D87u);  // __invoke_watson
+    enter(c, entry - 0x24, game::exe::fn::other::invoke_watson, game::exe::fn::shared::fn_C17CF3 + 0x94);  // __invoke_watson
 atC17D8A:
     edi += 4;
 atC17D8D:
     esi += ebp;
 atC17D8F:
     if (memory<u8>(esi) != u8(ebx)) goto atC17D4F;
-    word14 = memory<u32>(0x109DDC8u);
-    enter(c, entry - 0x14, 0xBF9DC8u, 0xC17D9Eu);  // _free_00bf9dc8
-    memory<u32>(0x109DDC8u) = ebx;
+    word14 = memory<u32>(game::exe::var::data::data_109DDC8);
+    enter(c, entry - 0x14, game::exe::fn::shared::free, game::exe::fn::shared::fn_C17CF3 + 0xAB);  // _free_00bf9dc8
+    memory<u32>(game::exe::var::data::data_109DDC8) = ebx;
     memory<u32>(edi) = ebx;
-    memory<u32>(0x109FEC8u) = 1;
+    memory<u32>(game::exe::var::data::data_109FEC8) = 1;
     eax = 0;
 atC17DB2:
     ecx = word14;
@@ -212,19 +212,19 @@ atC17DB4:
     ebx = word4;
     c.esp = entry + 4; return;
 atC17DB8:
-    word14 = memory<u32>(0x109DDA4u);
-    enter(c, entry - 0x14, 0xBF9DC8u, 0xC17DC3u);  // _free_00bf9dc8
-    memory<u32>(0x109DDA4u) = ebx;
+    word14 = memory<u32>(game::exe::var::data::data_109DDA4);
+    enter(c, entry - 0x14, game::exe::fn::shared::free, game::exe::fn::shared::fn_C17CF3 + 0xD0);  // _free_00bf9dc8
+    memory<u32>(game::exe::var::data::data_109DDA4) = ebx;
     eax |= 0xFFFFFFFFu;
     goto atC17DB2;
 }
 
 x32::Rep rows[] = {
-    {0xBFD09C, "lanec_shared", "sub_BFD09C", enter_BFD09C},
-    {0xC0680F, "lanec_shared", "function_C0680F", GAME_STDCALL(function_C0680F)},
-    {0xC16D02, "lanec_shared", "sub_C16D02", enter_C16D02},
-    {0xC17C96, "lanec_shared", "sub_C17C96", enter_C17C96},
-    {0xC17CF3, "lanec_shared", "sub_C17CF3", enter_C17CF3},
+    {s32(game::exe::fn::shared::fn_BFD09C), "lanec_shared", "sub_BFD09C", enter_BFD09C},
+    {EXE_ROW(fn::shared::function_C0680F), "lanec_shared", "function_C0680F", GAME_STDCALL(function_C0680F)},
+    {s32(game::exe::fn::shared::fn_C16D02), "lanec_shared", "sub_C16D02", enter_C16D02},
+    {s32(game::exe::fn::shared::fn_C17C96), "lanec_shared", "sub_C17C96", enter_C17C96},
+    {s32(game::exe::fn::shared::fn_C17CF3), "lanec_shared", "sub_C17CF3", enter_C17CF3},
 };
 const bool installed = install(rows);
 }  // namespace

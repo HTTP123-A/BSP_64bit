@@ -1,6 +1,7 @@
 // xshared737890_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared737890_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared737890 {
 namespace {
@@ -294,32 +295,36 @@ void land_vehicle_message_read(LandVehicle* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x737890, "lanec_shared", "FrameHook_Slot14NoOp", GAME_STDCALL(FrameHook_Slot14NoOp)},
-    {0x73FF50, "lanec_shared", "DecalBatch_EnsureVertexCapacity", GAME_STDCALL(DecalBatch_EnsureVertexCapacity)},
-    {0x740350, "lanec_shared", "RefCountedCFF21C_Construct", GAME_MEMBER(RefCountedCFF21C_Construct)},
-    {0x740660, "lanec_shared", "DecalList_CreateRecord", GAME_MEMBER(DecalList_CreateRecord)},
-    {0x740EE0, "lanec_shared", "function_740EE0", GAME_MEMBER(function_740EE0)},
-    {0x741110, "lanec_shared", "land_convoy_slot164_false", GAME_STDCALL(land_convoy_slot164_false)},
-    {0x743E50, "lanec_shared", "SessionMessage_LANDFORT_CREATE_Field110", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Field110)},
-    {0x744A00, "lanec_shared", "CG_LandFortEffect_ScalarDeletingDestructor", GAME_MEMBER(CG_LandFortEffect_ScalarDeletingDestructor)},
-    {0x745030, "lanec_shared", "STL_CopyBackward48", GAME_CDECL(STL_CopyBackward48)},
-    {0x745A40, "lanec_shared", "function_745A40", GAME_STDCALL(function_745A40)},
-    {0x745A50, "lanec_shared", "function_745A50", GAME_STDCALL(function_745A50)},
-    {0x748B10, "lanec_shared", "function_748B10", GAME_MEMBER(function_748B10)},
-    {0x748FF0, "lanec_shared", "function_748FF0", GAME_STDCALL(function_748FF0)},
-    {0x749140, "lanec_shared", "function_749140", GAME_STDCALL(function_749140)},
-    {0x749150, "lanec_shared", "VehicleClassDummyTarget_CreateInstanceNull", GAME_STDCALL(VehicleClassDummyTarget_CreateInstanceNull)},
-    {0x74A000, "lanec_shared", "STL_Copy4C", GAME_CDECL(STL_Copy4C)},
-    {0x74A0B0, "lanec_shared", "STL_CopyBackward4C", GAME_CDECL(STL_CopyBackward4C)},
-    {0x74A1B0, "lanec_shared", "function_74A1B0", GAME_MEMBER(function_74A1B0)},
-    {0x74A1D0, "lanec_shared", "function_74A1D0", GAME_MEMBER(function_74A1D0)},
-    {0x74A830, "lanec_shared", "STL_CopyBackward4C_Wrapper", GAME_CDECL(STL_CopyBackward4C_Wrapper)},
-    {0x74AB30, "lanec_shared", "STL_UninitCopy4C", GAME_CDECL(STL_UninitCopy4C)},
-    {0x74BBC0, "lanec_shared", "function_74BBC0", GAME_STDCALL(function_74BBC0)},
-    {0x74CF10, "lanec_shared", "function_74CF10", GAME_MEMBER(function_74CF10)},
-    {0x74D000, "lanec_shared", "land_vehicle_message_write", GAME_MEMBER(land_vehicle_message_write)},
-    {0x74D010, "lanec_shared", "land_vehicle_message_read", GAME_MEMBER(land_vehicle_message_read)},
+    {EXE_ROW(fn::shared::FrameHook_Slot14NoOp), "lanec_shared", "FrameHook_Slot14NoOp", GAME_STDCALL(FrameHook_Slot14NoOp)},
+    {EXE_ROW(fn::shared::DecalBatch_EnsureVertexCapacity), "lanec_shared", "DecalBatch_EnsureVertexCapacity", GAME_STDCALL(DecalBatch_EnsureVertexCapacity)},
+    {EXE_ROW(fn::other::BSP_RefCountedCFF21C_Construct), "lanec_shared", "RefCountedCFF21C_Construct", GAME_MEMBER(RefCountedCFF21C_Construct)},
+    {EXE_ROW(fn::shared::DecalList_CreateRecord), "lanec_shared", "DecalList_CreateRecord", GAME_MEMBER(DecalList_CreateRecord)},
+    {EXE_ROW(fn::shared::function_740EE0), "lanec_shared", "function_740EE0", GAME_MEMBER(function_740EE0)},
+    {EXE_ROW(fn::shared::land_convoy_slot164_false), "lanec_shared", "land_convoy_slot164_false", GAME_STDCALL(land_convoy_slot164_false)},
+    {EXE_ROW(fn::shared::SessionMessage_LANDFORT_CREATE_Field110), "lanec_shared", "SessionMessage_LANDFORT_CREATE_Field110", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_Field110)},
+    {EXE_ROW(fn::shared::CG_LandFortEffect_ScalarDeletingDestructor), "lanec_shared", "CG_LandFortEffect_ScalarDeletingDestructor", GAME_MEMBER(CG_LandFortEffect_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::shared::STL_CopyBackward48), "lanec_shared", "STL_CopyBackward48", GAME_CDECL(STL_CopyBackward48)},
+    {EXE_ROW(fn::shared::function_745A40), "lanec_shared", "function_745A40", GAME_STDCALL(function_745A40)},
+    {EXE_ROW(fn::shared::function_745A50), "lanec_shared", "function_745A50", GAME_STDCALL(function_745A50)},
+    {EXE_ROW(fn::shared::function_748B10), "lanec_shared", "function_748B10", GAME_MEMBER(function_748B10)},
+    {EXE_ROW(fn::shared::function_748FF0), "lanec_shared", "function_748FF0", GAME_STDCALL(function_748FF0)},
+    {EXE_ROW(fn::shared::function_749140), "lanec_shared", "function_749140", GAME_STDCALL(function_749140)},
+    {EXE_ROW(fn::shared::VehicleClassDummyTarget_CreateInstanceNull), "lanec_shared", "VehicleClassDummyTarget_CreateInstanceNull", GAME_STDCALL(VehicleClassDummyTarget_CreateInstanceNull)},
+    {EXE_ROW(fn::other::STL_Copy4C_0074a000), "lanec_shared", "STL_Copy4C", GAME_CDECL(STL_Copy4C)},
+    {EXE_ROW(fn::other::STL_CopyBackward4C_0074a0b0), "lanec_shared", "STL_CopyBackward4C", GAME_CDECL(STL_CopyBackward4C)},
+    {EXE_ROW(fn::shared::function_74A1B0), "lanec_shared", "function_74A1B0", GAME_MEMBER(function_74A1B0)},
+    {EXE_ROW(fn::shared::function_74A1D0), "lanec_shared", "function_74A1D0", GAME_MEMBER(function_74A1D0)},
+    {EXE_ROW(fn::shared::STL_CopyBackward4C_Wrapper), "lanec_shared", "STL_CopyBackward4C_Wrapper", GAME_CDECL(STL_CopyBackward4C_Wrapper)},
+    {EXE_ROW(fn::app::STL_UninitCopy4C_0074ab30), "lanec_shared", "STL_UninitCopy4C", GAME_CDECL(STL_UninitCopy4C)},
+    {EXE_ROW(fn::shared::function_74BBC0), "lanec_shared", "function_74BBC0", GAME_STDCALL(function_74BBC0)},
+    {EXE_ROW(fn::shared::function_74CF10), "lanec_shared", "function_74CF10", GAME_MEMBER(function_74CF10)},
+    {EXE_ROW(fn::shared::land_vehicle_message_write), "lanec_shared", "land_vehicle_message_write", GAME_MEMBER(land_vehicle_message_write)},
+    {EXE_ROW(fn::shared::land_vehicle_message_read), "lanec_shared", "land_vehicle_message_read", GAME_MEMBER(land_vehicle_message_read)},
 };
+extern "C" const x32::Fn k3a_00740350 = GAME_MEMBER(RefCountedCFF21C_Construct); extern "C" void k3_00740350(x32::Cpu& c) { k3a_00740350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074A000 = GAME_CDECL(STL_Copy4C); extern "C" void k3_0074A000(x32::Cpu& c) { k3a_0074A000(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074A0B0 = GAME_CDECL(STL_CopyBackward4C); extern "C" void k3_0074A0B0(x32::Cpu& c) { k3a_0074A0B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074AB30 = GAME_CDECL(STL_UninitCopy4C); extern "C" void k3_0074AB30(x32::Cpu& c) { k3a_0074AB30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

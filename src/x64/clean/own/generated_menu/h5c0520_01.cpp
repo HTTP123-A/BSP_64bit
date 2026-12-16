@@ -48,7 +48,7 @@ void HudMinimapScreen_Destruct(HudMinimapScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5C0520, "auto_menu", "HudMinimapScreen_Destruct", GAME_MEMBER(HudMinimapScreen_Destruct)},
+    {EXE_ROW(fn::hud::BSP_HudMinimapScreen_Destruct), "auto_menu", "HudMinimapScreen_Destruct", GAME_MEMBER(HudMinimapScreen_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

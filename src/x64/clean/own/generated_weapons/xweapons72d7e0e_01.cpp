@@ -29,7 +29,7 @@ void function_72DC20() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -44,7 +44,7 @@ void function_72DC90() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -149,12 +149,12 @@ Object_16* GunClass_CopyMuzzleOffsets(Object_16* object, u32, s32 i, u32, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0x72D7E0, "auto_weapons", "GunBase_InitDevice", GAME_MEMBER(GunBase_InitDevice)},
-    {0x72DC20, "auto_weapons", "function_72DC20", GAME_STDCALL(function_72DC20)},
-    {0x72DC90, "auto_weapons", "function_72DC90", GAME_STDCALL(function_72DC90)},
-    {0x72E430, "auto_weapons", "function_72E430", GAME_MEMBER(function_72E430)},
-    {0x7323E0, "auto_weapons", "GunClassEffectRecord_Destruct", GAME_MEMBER(GunClassEffectRecord_Destruct)},
-    {0x732560, "auto_weapons", "GunClass_CopyMuzzleOffsets", GAME_CDECL(GunClass_CopyMuzzleOffsets)},
+    {EXE_ROW(fn::gun::init), "auto_weapons", "GunBase_InitDevice", GAME_MEMBER(GunBase_InitDevice)},
+    {EXE_ROW(fn::weapons::function_72DC20), "auto_weapons", "function_72DC20", GAME_STDCALL(function_72DC20)},
+    {EXE_ROW(fn::weapons::fn_72DC90), "auto_weapons", "function_72DC90", GAME_STDCALL(function_72DC90)},
+    {EXE_ROW(fn::weapons::fn_72E430), "auto_weapons", "function_72E430", GAME_MEMBER(function_72E430)},
+    {EXE_ROW(fn::weapons::GunClassEffectRecord_Destruct), "auto_weapons", "GunClassEffectRecord_Destruct", GAME_MEMBER(GunClassEffectRecord_Destruct)},
+    {EXE_ROW(fn::weapons::BSP_GunClass_CopyMuzzleOffsets), "auto_weapons", "GunClass_CopyMuzzleOffsets", GAME_CDECL(GunClass_CopyMuzzleOffsets)},
 };
 extern "C" const x32::Fn k3a_0072DC90 = GAME_STDCALL(function_72DC90); extern "C" void k3_0072DC90(x32::Cpu& c) { k3a_0072DC90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072E430 = GAME_MEMBER(function_72E430); extern "C" void k3_0072E430(x32::Cpu& c) { k3a_0072E430(c); }   // K3 direct target

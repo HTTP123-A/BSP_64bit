@@ -20,7 +20,7 @@ void enter_986480(Cpu& c) {
     u32 &word6C = memory<u32>(entry - 0x6C), &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74), &word78 = memory<u32>(entry - 0x78);
     u32 &word7C = memory<u32>(entry - 0x7C), &word80 = memory<u32>(entry - 0x80), &word84 = memory<u32>(entry - 0x84);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCAC4D3u;
+    word8 = game::exe::fn::eh::reportDeath;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -34,27 +34,27 @@ void enter_986480(Cpu& c) {
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
     word60 = esi;
     word5C = edi;
-    word48 = 0xCE37FCu;
+    word48 = game::exe::var::rdata::rdata_CE37FC;
     word44 = edi;
     if (zero) goto at9864C6;
     word74 = edi;
-    enter(c, entry - 0x74, memory<u32>(0xCE2218u), 0x9864C2u);
+    enter(c, entry - 0x74, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::unitLife::reportDeath + 0x42);
     memory<u32>(edi + 0x18) += 1;
 at9864C6:
     ebp = arg1;
     word74 = 1;
     ecx = ebp;
     word4 = ebx;
-    enter(c, entry - 0x74, 0x923810u, 0x9864D7u);  // EntityAncestor
+    enter(c, entry - 0x74, game::exe::fn::entity::ancestor, game::exe::fn::unitLife::reportDeath + 0x57);  // EntityAncestor
     if (eax == 0) goto at986505;
     word74 = 1;
     ecx = ebp;
-    enter(c, entry - 0x74, 0x923810u, 0x9864E4u);  // EntityAncestor
+    enter(c, entry - 0x74, game::exe::fn::entity::ancestor, game::exe::fn::unitLife::reportDeath + 0x64);  // EntityAncestor
     edx = memory<u32>(eax);
     ecx = eax;
     eax = memory<u32>(edx + 0x5C);
     word74 = 0x44u;
-    enter(c, entry - 0x74, eax, 0x9864EFu);
+    enter(c, entry - 0x74, eax, game::exe::fn::unitLife::reportDeath + 0x6F);
     if (u8(eax) != 0) goto at986505;
     if (edi == ebx) goto at9867FE;
     memory<u32>(edi + 0x18) += 0xFFFFFFFFu;
@@ -62,21 +62,21 @@ at9864C6:
     goto at9867F8;
 at986505:
     eax = memory<u32>(ebp + 0x70);
-    eax = memory<u32>(eax * 4 + 0xE0CF04);
+    eax = memory<u32>(eax * 4 + game::exe::var::planes::namesOfReasons);
     word74 = eax;
     ecx = entry - 0x50;
-    enter(c, entry - 0x74, 0x41E870u, 0x986519u);  // NativeString_Assign
-    word74 = 0xD1B850u;  // "entityKilled"
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::unitLife::reportDeath + 0x99);  // NativeString_Assign
+    word74 = game::exe::var::text::entityKilled;  // "entityKilled"
     ecx = entry - 0x58;
     part<u8>(word4, 0) = u8(1);
     memory<u8>(esi + 0x104) = u8(u8(ebx));
     memory<u8>(esi + 0x105) = u8(u8(ebx));
-    enter(c, entry - 0x74, 0x41E870u, 0x986538u);  // NativeString_Assign
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::unitLife::reportDeath + 0xB8);  // NativeString_Assign
     ecx = entry - 0x58;
     word74 = ecx;
     ecx = esi + 0xF8;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x74, 0x980150u, 0x98654Du);  // WarningManager_ChannelIndex
+    enter(c, entry - 0x74, game::exe::fn::mission::listenersOf, game::exe::fn::unitLife::reportDeath + 0xCD);  // WarningManager_ChannelIndex
     edi = eax;
     eax = word54;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -87,9 +87,9 @@ at986505:
     ecx += 1;
     word78 = ecx;
     word7C = eax;
-    enter(c, entry - 0x7C, 0x419CC0u, 0x98656Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x7C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::unitLife::reportDeath + 0xEC);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x7C, 0xBD1510u, 0x986573u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x7C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::unitLife::reportDeath + 0xF3);  // SizedStoragePool_ReturnBlock
 at986573:
     eax = memory<u32>(edi + 8);
     if (eax == ebx) goto at9867C8;
@@ -98,9 +98,9 @@ at986573:
     word24 = ebx;
     word74 = 8;
     part<u8>(word4, 0) = u8(3);
-    enter(c, entry - 0x74, 0xBF681Bu, 0x986596u);  // operator_new_00bf681b
+    enter(c, entry - 0x74, game::exe::fn::crt::newMemory, game::exe::fn::unitLife::reportDeath + 0x116);  // operator_new_00bf681b
     if (eax == ebx) goto at9865B0;
-    memory<u32>(eax) = 0xD1AF24u;
+    memory<u32>(eax) = game::exe::var::rdata::rdata_D1AF24;
     setWord(edx, memory<u16>(ebp + 0x174));
     memory<u16>(eax + 4) = u16(u16(edx));
     goto at9865B2;
@@ -111,9 +111,9 @@ at9865B2:
     eax = entry + 4;
     word74 = eax;
     ecx = entry - 0x30;
-    enter(c, entry - 0x74, 0x975EA0u, 0x9865C4u);
+    enter(c, entry - 0x74, game::exe::fn::other::fn_975EA0, game::exe::fn::unitLife::reportDeath + 0x144);
     word74 = 0xCu;
-    enter(c, entry - 0x74, 0xBF681Bu, 0x9865CBu);  // operator_new_00bf681b
+    enter(c, entry - 0x74, game::exe::fn::crt::newMemory, game::exe::fn::unitLife::reportDeath + 0x14B);  // operator_new_00bf681b
     esi = eax;
     arg1 = esi;
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -123,9 +123,9 @@ at9865B2:
     ecx = (entry - 0x78);
     word58 = (entry - 0x78);
     word7C = edx;
-    enter(c, entry - 0x7C, 0x426060u, 0x9865F0u);  // NativeString_CopyConstruct
+    enter(c, entry - 0x7C, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::unitLife::reportDeath + 0x170);  // NativeString_CopyConstruct
     ecx = esi;
-    enter(c, entry - 0x78, 0x96DC00u, 0x9865F7u);  // WarningEventRecord_Construct
+    enter(c, entry - 0x78, game::exe::fn::other::BSP_WarningEventRecord_Construct, game::exe::fn::unitLife::reportDeath + 0x177);  // WarningEventRecord_Construct
     goto at9865FB;
 at9865F9:
     eax = 0;
@@ -135,7 +135,7 @@ at9865FB:
     word74 = eax;
     ecx = entry - 0x30;
     part<u8>(word4, 0) = u8(3);
-    enter(c, entry - 0x74, 0x975EA0u, 0x986612u);
+    enter(c, entry - 0x74, game::exe::fn::other::fn_975EA0, game::exe::fn::unitLife::reportDeath + 0x192);
     word3C = ebx;
     word38 = ebx;
     word34 = ebx;
@@ -146,7 +146,7 @@ at9865FB:
     word78 = edx;
     word7C = edi;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x7C, 0x97B8C0u, 0x986637u);  // WarningChannel_Evaluate
+    enter(c, entry - 0x7C, game::exe::fn::script::BSP_WarningChannel_Evaluate, game::exe::fn::unitLife::reportDeath + 0x1B7);  // WarningChannel_Evaluate
     edx = word2C;
     edi = 0;
     ecx = ecx;
@@ -163,7 +163,7 @@ at986640:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax);
     word74 = 1;
-    enter(c, entry - 0x74, edx, 0x986663u);
+    enter(c, entry - 0x74, edx, game::exe::fn::unitLife::reportDeath + 0x1E3);
     memory<u32>(esi) = ebx;
     edx = word2C;
 at986669:
@@ -177,7 +177,7 @@ at98666E:
     { const u32 old = u32(s32(eax)); const u32 result = u32(u32(s32(eax) >> 3)); eax = result; zero = result == 0; }
     if (zero) goto at986764;
     word74 = 0xCu;
-    enter(c, entry - 0x74, 0xBF681Bu, 0x986690u);  // operator_new_00bf681b
+    enter(c, entry - 0x74, game::exe::fn::crt::newMemory, game::exe::fn::unitLife::reportDeath + 0x210);  // operator_new_00bf681b
     if (eax == ebx) goto at9866A3;
     memory<u32>(eax) = ebx;
     memory<u32>(eax + 4) = ebx;
@@ -189,27 +189,27 @@ at9866A3:
 at9866A5:
     word74 = ebp;
     ecx = entry - 0x20;
-    enter(c, entry - 0x74, 0x884A90u, 0x9866AFu);  // variant_construct_entity_00884a90
+    enter(c, entry - 0x74, game::exe::fn::other::variant_construct_entity_00884a90, game::exe::fn::unitLife::reportDeath + 0x22F);  // variant_construct_entity_00884a90
     ecx = entry - 0x20;
     word74 = ecx;
     ecx = edi;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x74, 0x6EDF00u, 0x9866C0u);  // LuaVariantVector_PushBack
+    enter(c, entry - 0x74, game::exe::fn::luaVariantVector::pushBack, game::exe::fn::unitLife::reportDeath + 0x240);  // LuaVariantVector_PushBack
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x70, 0x884AF0u, 0x9866CEu);  // variant_destruct_00884af0
+    enter(c, entry - 0x70, game::exe::fn::other::variant_destruct_00884af0, game::exe::fn::unitLife::reportDeath + 0x24E);  // variant_destruct_00884af0
     edx = entry - 0x50;
     word74 = edx;
     ecx = entry - 0x20;
-    enter(c, entry - 0x74, 0x884FC0u, 0x9866DCu);  // variant_construct_string_00884fc0
+    enter(c, entry - 0x74, game::exe::fn::other::variant_construct_string_00884fc0, game::exe::fn::unitLife::reportDeath + 0x25C);  // variant_construct_string_00884fc0
     eax = entry - 0x20;
     word74 = eax;
     ecx = edi;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x74, 0x6EDF00u, 0x9866EDu);  // LuaVariantVector_PushBack
+    enter(c, entry - 0x74, game::exe::fn::luaVariantVector::pushBack, game::exe::fn::unitLife::reportDeath + 0x26D);  // LuaVariantVector_PushBack
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x70, 0x884AF0u, 0x9866FBu);  // variant_destruct_00884af0
+    enter(c, entry - 0x70, game::exe::fn::other::variant_destruct_00884af0, game::exe::fn::unitLife::reportDeath + 0x27B);  // variant_destruct_00884af0
     esi = 0;
     ecx = ecx;
 at986700:
@@ -219,7 +219,7 @@ at986700:
     eax -= ecx;
     eax = u32(s32(eax) >> 3);
     if (esi >= eax) goto at986734;
-    edx = memory<u32>(0xE188A8u);
+    edx = memory<u32>(game::exe::var::theGame);
     word74 = 0xFFFFFFFFu;
     word78 = ebx;
     word7C = edi;
@@ -227,19 +227,19 @@ at986700:
     word80 = ecx;
     ecx = memory<u32>(edx + 0x1A08);
     word84 = ebx;
-    enter(c, entry - 0x84, 0x887E50u, 0x98672Fu);  // MissionLuaHost_CallNamedThreadSafe
+    enter(c, entry - 0x84, game::exe::fn::menu::callLua, game::exe::fn::unitLife::reportDeath + 0x2AF);  // MissionLuaHost_CallNamedThreadSafe
     esi += 1;
     goto at986700;
 at986734:
     if (edi == ebx) goto at986755;
     word74 = ebx;
     ecx = edi;
-    enter(c, entry - 0x74, 0x6B88E0u, 0x986740u);  // LuaVariantVector_Resize
+    enter(c, entry - 0x74, game::exe::fn::script::BSP_LuaVariantVector_Resize, game::exe::fn::unitLife::reportDeath + 0x2C0);  // LuaVariantVector_Resize
     eax = memory<u32>(edi);
     word74 = eax;
-    enter(c, entry - 0x74, 0xBF6989u, 0x986748u);  // _free_00bf6989
+    enter(c, entry - 0x74, game::exe::fn::crt::free, game::exe::fn::unitLife::reportDeath + 0x2C8);  // _free_00bf6989
     word78 = edi;
-    enter(c, entry - 0x78, 0xBF65ACu, 0x98674Eu);  // _free
+    enter(c, entry - 0x78, game::exe::fn::ship::deleteSlot, game::exe::fn::unitLife::reportDeath + 0x2CE);  // _free
     ecx = word3C;
 at986755:
     eax = word60;
@@ -261,16 +261,16 @@ at986777:
     ecx += 1;
     word78 = ecx;
     word7C = eax;
-    enter(c, entry - 0x7C, 0x419CC0u, 0x98678Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x7C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::unitLife::reportDeath + 0x30C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x7C, 0xBD1510u, 0x986793u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x7C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::unitLife::reportDeath + 0x313);  // SizedStoragePool_ReturnBlock
 at986793:
     esi += 8;
     if (esi != edi) goto at986777;
     ecx = word3C;
 at98679E:
     word74 = ecx;
-    enter(c, entry - 0x74, 0xBF65ACu, 0x9867A4u);  // _free
+    enter(c, entry - 0x74, game::exe::fn::ship::deleteSlot, game::exe::fn::unitLife::reportDeath + 0x324);  // _free
     edx = word2C;
 at9867AB:
     { const u32 left = edx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -279,7 +279,7 @@ at9867AB:
     word34 = ebx;
     if (zero) goto at9867C4;
     word74 = edx;
-    enter(c, entry - 0x74, 0xBF65ACu, 0x9867C1u);  // _free
+    enter(c, entry - 0x74, game::exe::fn::ship::deleteSlot, game::exe::fn::unitLife::reportDeath + 0x341);  // _free
 at9867C4:
     esi = word60;
 at9867C8:
@@ -292,16 +292,16 @@ at9867C8:
     eax += 1;
     word78 = eax;
     word7C = ecx;
-    enter(c, entry - 0x7C, 0x419CC0u, 0x9867E4u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x7C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::unitLife::reportDeath + 0x364);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x7C, 0xBD1510u, 0x9867EBu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x7C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::unitLife::reportDeath + 0x36B);  // SizedStoragePool_ReturnBlock
 at9867EB:
     eax = word5C;
     if (eax == ebx) goto at9867FE;
     memory<u32>(eax + 0x18) += 0xFFFFFFFFu;
     word74 = eax;
 at9867F8:
-    enter(c, entry - 0x74, memory<u32>(0xCE2210u), 0x9867FEu);
+    enter(c, entry - 0x74, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::unitLife::reportDeath + 0x37E);
 at9867FE:
     ecx = wordC;
     edi = word70;
@@ -325,7 +325,7 @@ void enter_98FFE0(Cpu& c) {
     u32 &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
     u32 &word50 = memory<u32>(entry - 0x50);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCACB68u;
+    word8 = game::exe::fn::eh::fn_98FFE0;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -338,7 +338,7 @@ void enter_98FFE0(Cpu& c) {
     eax = memory<u32>(ebx);
     edx = memory<u32>(eax + 4);
     word38 = 0xFFFFFFFFu;
-    enter(c, entry - 0x38, edx, 0x99001Cu);
+    enter(c, entry - 0x38, edx, game::exe::fn::scene::fn_98FFE0 + 0x3C);
     if (eax != 0xFFFFFFFFu) goto at990033;
     setLow(eax, 0);
     ebx = word34;
@@ -386,12 +386,12 @@ at99009C:
     ecx += esi;
     if (ebp <= ecx) goto at9900B3;
 at9900A6:
-    enter(c, entry - 0x40, 0xBF6713u, 0x9900ABu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x40, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::fn_98FFE0 + 0xCB);  // LIBCRT_unmatched_00bf6713
     edx = word10;
     eax = word24;
 at9900B3:
     ecx = entry - 0x28;
-    if (ecx == 0xFFFFFFFEu) goto at9900DE;
+    if (ecx == u32(-2)) goto at9900DE;
     { const u32 left = edx, right = 0x10u, result = u32(left - right); carry = left < right; }
     ecx = eax;
     if (!carry) goto at9900C7;
@@ -400,7 +400,7 @@ at9900C7:
     esi = word14;
     ecx += esi;
     if (ebp < ecx) goto at9900DE;
-    enter(c, entry - 0x40, 0xBF6713u, 0x9900D6u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x40, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::fn_98FFE0 + 0xF6);  // LIBCRT_unmatched_00bf6713
     edx = word10;
     eax = word24;
 at9900DE:
@@ -428,19 +428,19 @@ at99010B:
     ebx = word30;
     if (carry || zero) goto at990126;
 at990119:
-    enter(c, entry - 0x40, 0xBF6713u, 0x99011Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x40, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::fn_98FFE0 + 0x13E);  // LIBCRT_unmatched_00bf6713
     edx = word10;
     eax = word24;
 at990126:
     ecx = entry - 0x28;
-    if (ecx == 0xFFFFFFFEu) goto at990147;
+    if (ecx == u32(-2)) goto at990147;
     if (edx >= 0x10u) goto at990138;
     eax = entry - 0x24;
 at990138:
     edx = word14;
     eax += edx;
     if (esi < eax) goto at990147;
-    enter(c, entry - 0x40, 0xBF6713u, 0x990147u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x40, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::fn_98FFE0 + 0x167);  // LIBCRT_unmatched_00bf6713
 at990147:
     ecx = memory<u32>(ebx + 0x3C);
     edx = memory<u32>(ecx);
@@ -452,7 +452,7 @@ at990147:
     word4C = esi;
     eax = ebx + 0x44;
     word50 = eax;
-    enter(c, entry - 0x50, edx, 0x99015Eu);
+    enter(c, entry - 0x50, edx, game::exe::fn::scene::fn_98FFE0 + 0x17E);
     eax -= 0;
     if (eax == 0) goto at9901A1;
     eax -= 1;
@@ -461,7 +461,7 @@ at990147:
     ecx = entry - 0x28;
     if (zero) goto at9902DB;
 at990175:
-    enter(c, entry - 0x40, 0x4072D0u, 0x99017Au);  // LegacySboString_Destroy
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_LegacySboString_Destroy, game::exe::fn::scene::fn_98FFE0 + 0x19A);  // LegacySboString_Destroy
     edi = word40;
     esi = word3C;
     ebp = word38;
@@ -502,12 +502,12 @@ at9901D6:
     ecx += edi;
     if (esi <= ecx) goto at9901ED;
 at9901E0:
-    enter(c, entry - 0x40, 0xBF6713u, 0x9901E5u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x40, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::fn_98FFE0 + 0x205);  // LIBCRT_unmatched_00bf6713
     edx = word10;
     eax = word24;
 at9901ED:
     ecx = entry - 0x28;
-    if (ecx == 0xFFFFFFFEu) goto at990218;
+    if (ecx == u32(-2)) goto at990218;
     { const u32 left = edx, right = 0x10u, result = u32(left - right); carry = left < right; }
     ecx = eax;
     if (!carry) goto at990201;
@@ -516,7 +516,7 @@ at990201:
     edi = word14;
     ecx += edi;
     if (esi < ecx) goto at990218;
-    enter(c, entry - 0x40, 0xBF6713u, 0x990210u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x40, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::fn_98FFE0 + 0x230);  // LIBCRT_unmatched_00bf6713
     edx = word10;
     eax = word24;
 at990218:
@@ -543,26 +543,26 @@ at990249:
     ecx += ebp;
     if (esi <= ecx) goto at990260;
 at990253:
-    enter(c, entry - 0x40, 0xBF6713u, 0x990258u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x40, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::fn_98FFE0 + 0x278);  // LIBCRT_unmatched_00bf6713
     edx = word10;
     eax = word24;
 at990260:
     ecx = entry - 0x28;
-    if (ecx == 0xFFFFFFFEu) goto at990281;
+    if (ecx == u32(-2)) goto at990281;
     if (edx >= 0x10u) goto at990272;
     eax = entry - 0x24;
 at990272:
     edx = word14;
     eax += edx;
     if (esi < eax) goto at990281;
-    enter(c, entry - 0x40, 0xBF6713u, 0x990281u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x40, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::fn_98FFE0 + 0x2A1);  // LIBCRT_unmatched_00bf6713
 at990281:
     eax = memory<u32>(ebx + 0x4C);
     word44 = eax;
     word48 = edi;
     word4C = 1;
     word50 = esi;
-    enter(c, entry - 0x50, 0xBFB08Bu, 0x99028Eu);
+    enter(c, entry - 0x50, game::exe::fn::mission::writeToFile, game::exe::fn::scene::fn_98FFE0 + 0x2AE);
     if (edi != eax) goto at9902CE;
     edx = word10;
     eax = word24;
@@ -572,7 +572,7 @@ at99029D:
     word44 = edi;
     word48 = 8;
     ecx = entry - 0x28;
-    enter(c, entry - 0x48, 0x98F9A0u, 0x9902B7u);
+    enter(c, entry - 0x48, game::exe::fn::menu::fn_98F9A0, game::exe::fn::scene::fn_98FFE0 + 0x2D7);
     goto at99006B;
 at9902BC:
     esi = entry - 0x24;
@@ -586,7 +586,7 @@ at9902CE:
 at9902D7:
     ecx = entry - 0x28;
 at9902DB:
-    enter(c, entry - 0x40, 0x4072D0u, 0x9902E0u);  // LegacySboString_Destroy
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_LegacySboString_Destroy, game::exe::fn::scene::fn_98FFE0 + 0x300);  // LegacySboString_Destroy
     edi = word40;
     esi = word3C;
     ebp = word38;
@@ -604,8 +604,8 @@ at9902F5:
 }
 
 x32::Rep rows[] = {
-    {0x986480, "auto_scene", "WarningManager_FireEntityKilled", enter_986480},
-    {0x98FFE0, "auto_scene", "sub_98FFE0", enter_98FFE0},
+    {s32(game::exe::fn::unitLife::reportDeath), "auto_scene", "WarningManager_FireEntityKilled", enter_986480},
+    {s32(game::exe::fn::scene::fn_98FFE0), "auto_scene", "sub_98FFE0", enter_98FFE0},
 };
 const bool installed = install(rows);
 }  // namespace

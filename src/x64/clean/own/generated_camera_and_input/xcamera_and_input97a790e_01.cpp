@@ -375,7 +375,7 @@ void function_A911A0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -475,18 +475,18 @@ void InputBackend_ActivateDeviceSlot_Provisional(InputBackend* self, s32 arg1, s
 }
 
 x32::Rep rows[] = {
-    {0x97A790, "auto_camera_and_input", "InputSubscription_Construct", GAME_MEMBER(InputSubscription_Construct)},
-    {0x97A810, "auto_camera_and_input", "InputSubscription_Destruct", GAME_MEMBER(InputSubscription_Destruct)},
-    {0xA8F3B0, "auto_camera_and_input", "ShadowMap_UpdateViewFromCamera", GAME_MEMBER(ShadowMap_UpdateViewFromCamera)},
-    {0xA900F0, "auto_camera_and_input", "InputDeviceTable_ResetSlots", GAME_MEMBER(InputDeviceTable_ResetSlots)},
-    {0xA904E0, "auto_camera_and_input", "InputDeviceTable_AttachDevice", GAME_MEMBER(InputDeviceTable_AttachDevice)},
-    {0xA90530, "auto_camera_and_input", "InputBackend_ReadEvent", GAME_MEMBER(InputBackend_ReadEvent)},
-    {0xA90DC0, "auto_camera_and_input", "NativeInputBackendClass_Destroy", GAME_MEMBER(NativeInputBackendClass_Destroy)},
-    {0xA90E00, "auto_camera_and_input", "NativeInputBackendGroups_Destroy", GAME_MEMBER(NativeInputBackendGroups_Destroy)},
-    {0xA911A0, "auto_camera_and_input", "function_A911A0", GAME_STDCALL(function_A911A0)},
-    {0xA914C0, "auto_camera_and_input", "NativeInputBackendClass_Construct", GAME_MEMBER(NativeInputBackendClass_Construct)},
-    {0xA91570, "auto_camera_and_input", "NativeInputBackendGroups_Construct", GAME_MEMBER(NativeInputBackendGroups_Construct)},
-    {0xA91620, "auto_camera_and_input", "InputBackend_ActivateDeviceSlot_Provisional", GAME_MEMBER(InputBackend_ActivateDeviceSlot_Provisional)},
+    {EXE_ROW(fn::camera_and_input::InputSubscription_Construct), "auto_camera_and_input", "InputSubscription_Construct", GAME_MEMBER(InputSubscription_Construct)},
+    {EXE_ROW(fn::camera_and_input::InputSubscription_Destruct), "auto_camera_and_input", "InputSubscription_Destruct", GAME_MEMBER(InputSubscription_Destruct)},
+    {EXE_ROW(fn::render::BSP_ShadowMap_UpdateViewFromCamera), "auto_camera_and_input", "ShadowMap_UpdateViewFromCamera", GAME_MEMBER(ShadowMap_UpdateViewFromCamera)},
+    {EXE_ROW(fn::camera::BSP_InputDeviceTable_ResetSlots), "auto_camera_and_input", "InputDeviceTable_ResetSlots", GAME_MEMBER(InputDeviceTable_ResetSlots)},
+    {EXE_ROW(fn::camera::BSP_InputDeviceTable_AttachDevice), "auto_camera_and_input", "InputDeviceTable_AttachDevice", GAME_MEMBER(InputDeviceTable_AttachDevice)},
+    {EXE_ROW(fn::camera_and_input::InputBackend_ReadEvent), "auto_camera_and_input", "InputBackend_ReadEvent", GAME_MEMBER(InputBackend_ReadEvent)},
+    {EXE_ROW(fn::camera::BSP_NativeInputBackendClass_Destroy), "auto_camera_and_input", "NativeInputBackendClass_Destroy", GAME_MEMBER(NativeInputBackendClass_Destroy)},
+    {EXE_ROW(fn::camera::BSP_NativeInputBackendGroups_Destroy), "auto_camera_and_input", "NativeInputBackendGroups_Destroy", GAME_MEMBER(NativeInputBackendGroups_Destroy)},
+    {EXE_ROW(fn::camera_and_input::function_A911A0), "auto_camera_and_input", "function_A911A0", GAME_STDCALL(function_A911A0)},
+    {EXE_ROW(fn::camera::BSP_NativeInputBackendClass_Construct), "auto_camera_and_input", "NativeInputBackendClass_Construct", GAME_MEMBER(NativeInputBackendClass_Construct)},
+    {EXE_ROW(fn::camera::BSP_NativeInputBackendGroups_Construct), "auto_camera_and_input", "NativeInputBackendGroups_Construct", GAME_MEMBER(NativeInputBackendGroups_Construct)},
+    {EXE_ROW(fn::inputDevices::takeInUse), "auto_camera_and_input", "InputBackend_ActivateDeviceSlot_Provisional", GAME_MEMBER(InputBackend_ActivateDeviceSlot_Provisional)},
 };
 extern "C" const x32::Fn k3a_00A900F0 = GAME_MEMBER(InputDeviceTable_ResetSlots); extern "C" void k3_00A900F0(x32::Cpu& c) { k3a_00A900F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A904E0 = GAME_MEMBER(InputDeviceTable_AttachDevice); extern "C" void k3_00A904E0(x32::Cpu& c) { k3a_00A904E0(c); }   // K3 direct target

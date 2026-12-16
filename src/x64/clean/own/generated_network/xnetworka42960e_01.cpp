@@ -83,17 +83,17 @@ void XLiveTaskStubPair_Destruct(XLiveTaskStubPair* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA42960, "auto_network", "XLiveSystem_SetSlotFlag1C12", GAME_MEMBER(XLiveSystem_SetSlotFlag1C12)},
-    {0xA429A0, "auto_network", "XLiveSystem_GetList168", GAME_MEMBER(XLiveSystem_GetList168)},
-    {0xA429D0, "auto_network", "XLiveSystem_PublishUserProperty", GAME_STDCALL(XLiveSystem_PublishUserProperty)},
-    {0xA429E0, "auto_network", "XLiveSystem_SetSessionUserProperties", GAME_MEMBER(XLiveSystem_SetSessionUserProperties)},
-    {0xA42A30, "auto_network", "XLiveSystem_ShutdownVoice", GAME_MEMBER(XLiveSystem_ShutdownVoice)},
-    {0xA42A50, "auto_network", "XLiveSystem_StepCountdown", GAME_MEMBER(XLiveSystem_StepCountdown)},
-    {0xA42F90, "auto_network", "XLiveStatsBlock_EnsureLoaded", GAME_MEMBER(XLiveStatsBlock_EnsureLoaded)},
-    {0xA42FB0, "auto_network", "VoiceChangeMessage_Construct", GAME_MEMBER(VoiceChangeMessage_Construct)},
-    {0xA43040, "auto_network", "function_A43040", GAME_MEMBER(function_A43040)},
-    {0xA43070, "auto_network", "XLiveTaskStubPair_Construct", GAME_MEMBER(XLiveTaskStubPair_Construct)},
-    {0xA43080, "auto_network", "XLiveTaskStubPair_Destruct", GAME_MEMBER(XLiveTaskStubPair_Destruct)},
+    {EXE_ROW(fn::network::XLiveSystem_SetSlotFlag1C12), "auto_network", "XLiveSystem_SetSlotFlag1C12", GAME_MEMBER(XLiveSystem_SetSlotFlag1C12)},
+    {EXE_ROW(fn::network::XLiveSystem_GetList168), "auto_network", "XLiveSystem_GetList168", GAME_MEMBER(XLiveSystem_GetList168)},
+    {EXE_ROW(fn::network::XLiveSystem_PublishUserProperty), "auto_network", "XLiveSystem_PublishUserProperty", GAME_STDCALL(XLiveSystem_PublishUserProperty)},
+    {EXE_ROW(fn::network::XLiveSystem_SetSessionUserProperties), "auto_network", "XLiveSystem_SetSessionUserProperties", GAME_MEMBER(XLiveSystem_SetSessionUserProperties)},
+    {EXE_ROW(fn::network::XLiveSystem_ShutdownVoice), "auto_network", "XLiveSystem_ShutdownVoice", GAME_MEMBER(XLiveSystem_ShutdownVoice)},
+    {EXE_ROW(fn::network::XLiveSystem_StepCountdown), "auto_network", "XLiveSystem_StepCountdown", GAME_MEMBER(XLiveSystem_StepCountdown)},
+    {EXE_ROW(fn::network::XLiveStatsBlock_EnsureLoaded), "auto_network", "XLiveStatsBlock_EnsureLoaded", GAME_MEMBER(XLiveStatsBlock_EnsureLoaded)},
+    {EXE_ROW(fn::sound::BSP_VoiceChangeMessage_Construct), "auto_network", "VoiceChangeMessage_Construct", GAME_MEMBER(VoiceChangeMessage_Construct)},
+    {EXE_ROW(fn::network::function_A43040), "auto_network", "function_A43040", GAME_MEMBER(function_A43040)},
+    {EXE_ROW(fn::ai::BSP_XLiveTaskStubPair_Construct), "auto_network", "XLiveTaskStubPair_Construct", GAME_MEMBER(XLiveTaskStubPair_Construct)},
+    {EXE_ROW(fn::ai::BSP_XLiveTaskStubPair_Destruct), "auto_network", "XLiveTaskStubPair_Destruct", GAME_MEMBER(XLiveTaskStubPair_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

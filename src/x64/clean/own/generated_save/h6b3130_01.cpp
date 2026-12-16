@@ -138,7 +138,7 @@ void MissionSave_EncodeTableByIntKey(const String* parentPath, s32 key, s32, s32
 }
 
 x32::Rep rows[] = {
-    {0x6B3130, "auto_save", "MissionSave_EncodeTableByIntKey", GAME_REGISTERS(MissionSave_EncodeTableByIntKey)},
+    {EXE_ROW(fn::script::BSP_MissionSave_EncodeTableByIntKey), "auto_save", "MissionSave_EncodeTableByIntKey", GAME_REGISTERS(MissionSave_EncodeTableByIntKey)},
 };
 const bool installed = install(rows);
 }  // namespace

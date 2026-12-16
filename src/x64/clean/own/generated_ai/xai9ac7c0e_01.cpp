@@ -10,21 +10,21 @@ void BotStateKamikazeGoTowards_DebugDraw(BotApproachKamikaze* self) {
     if (singleton->field_2C != 0) {
         auto* profile = self->profile.get();
         if (!(g_F8A408 & 1)) {
-            global<u32>(0xF8A408) |= 1;
+            global<u32>(game::exe::var::data::data_F8A408) |= 1;
             g_F8A3F8 = 1.0f;
             g_F8A3FC = 1.0f;
             g_F8A400 = 1.0f;
             g_F8A404 = 1.0f;
         }
         if (!(g_F8A41C & 1)) {
-            global<u32>(0xF8A41C) |= 1;
+            global<u32>(game::exe::var::data::data_F8A41C) |= 1;
             g_F8A40C = 1.0f;
             g_F8A410 = 1.0f;
             g_F8A414 = 0.0f;
             g_F8A418 = 1.0f;
         }
         u32 local[3]{};
-        exe::DebugDraw_WireSphereMarker(callVirtual<DebugDraw*>(profile, 0, {local}), 0xF8A40Cu, 5.0f, 0xF8A3F8u, 1);
+        exe::DebugDraw_WireSphereMarker(callVirtual<DebugDraw*>(profile, 0, {local}), game::exe::var::data::data_F8A40C, 5.0f, game::exe::var::data::data_F8A3F8, 1);
     }
 }
 
@@ -67,7 +67,7 @@ void BotStateKamikazeAim_Tick(BotApproachKamikaze* self, float x1) {
     self->attackRange48 = x;
     if (0.0f > x) {
         auto* child_14 = profile3->field_14.get();
-        const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 1.25f);
+        const float uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), 1.25f);
         self->attackRange48 = uniformFloatRange * child_14->field_A8;
         auto* child_142 = self->profile->field_14.get();
         const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, child_142->field_A0, child_142->field_A4);
@@ -328,18 +328,18 @@ void enter_9ACE50(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskKamikaze_Dest
 void enter_9AD390(Cpu& c) { enterPrivate(c, 0, [&] { return BotStateFollow_DestructBody2(incoming<BotStateFollow*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x9AC7C0, "auto_ai", "BotStateKamikazeGoTowards_DebugDraw", GAME_MEMBER(BotStateKamikazeGoTowards_DebugDraw)},
-    {0x9AC8D0, "auto_ai", "BotStateKamikazeAim_Enter", GAME_MEMBER(BotStateKamikazeAim_Enter)},
-    {0x9AC910, "auto_ai", "BotStateKamikazeAim_Tick", GAME_MEMBER(BotStateKamikazeAim_Tick)},
-    {0x9ACE50, "auto_ai", "BotTaskKamikaze_DestructApproachBlock", enter_9ACE50},
-    {0x9ACFB0, "auto_ai", "BotStateDropKamikazeAttackRun_Enter", GAME_MEMBER(BotStateDropKamikazeAttackRun_Enter)},
-    {0x9AD180, "auto_ai", "BotStateDropKamikazeFollow_Enter", GAME_MEMBER(BotStateDropKamikazeFollow_Enter)},
-    {0x9AD1E0, "auto_ai", "thunk_BSP_BotStateFollow_Exit", GAME_MEMBER(thunk_BSP_BotStateFollow_Exit)},
-    {0x9AD1F0, "auto_ai", "BotStateDropKamikazeFollow_Tick", GAME_MEMBER(BotStateDropKamikazeFollow_Tick)},
-    {0x9AD390, "auto_ai", "BotStateFollow_DestructBody2", enter_9AD390},
-    {0x9AD430, "auto_ai", "BotStateDropKamikazeGoAway_Enter", GAME_MEMBER(BotStateDropKamikazeGoAway_Enter)},
-    {0x9AD460, "auto_ai", "BotStateDropKamikazeGoAway_Exit", GAME_MEMBER(BotStateDropKamikazeGoAway_Exit)},
-    {0x9AD480, "auto_ai", "BotStateDropKamikazeGoAway_Tick", GAME_MEMBER(BotStateDropKamikazeGoAway_Tick)},
+    {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_DebugDraw), "auto_ai", "BotStateKamikazeGoTowards_DebugDraw", GAME_MEMBER(BotStateKamikazeGoTowards_DebugDraw)},
+    {EXE_ROW(fn::ai::BotStateKamikazeAim_Enter), "auto_ai", "BotStateKamikazeAim_Enter", GAME_MEMBER(BotStateKamikazeAim_Enter)},
+    {EXE_ROW(fn::ai::BotStateKamikazeAim_Tick), "auto_ai", "BotStateKamikazeAim_Tick", GAME_MEMBER(BotStateKamikazeAim_Tick)},
+    {s32(game::exe::fn::ai::BSP_BotTaskKamikaze_DestructApproachBlock), "auto_ai", "BotTaskKamikaze_DestructApproachBlock", enter_9ACE50},
+    {EXE_ROW(fn::ai::BotStateDropKamikazeAttackRun_Enter), "auto_ai", "BotStateDropKamikazeAttackRun_Enter", GAME_MEMBER(BotStateDropKamikazeAttackRun_Enter)},
+    {EXE_ROW(fn::ai::BotStateDropKamikazeFollow_Enter), "auto_ai", "BotStateDropKamikazeFollow_Enter", GAME_MEMBER(BotStateDropKamikazeFollow_Enter)},
+    {EXE_ROW(fn::ai::thunk_BSP_BotStateFollow_Exit), "auto_ai", "thunk_BSP_BotStateFollow_Exit", GAME_MEMBER(thunk_BSP_BotStateFollow_Exit)},
+    {EXE_ROW(fn::ai::BotStateDropKamikazeFollow_Tick), "auto_ai", "BotStateDropKamikazeFollow_Tick", GAME_MEMBER(BotStateDropKamikazeFollow_Tick)},
+    {s32(game::exe::fn::other::BSP_BotStateFollow_DestructBody2), "auto_ai", "BotStateFollow_DestructBody2", enter_9AD390},
+    {EXE_ROW(fn::ai::BotStateDropKamikazeGoAway_Enter), "auto_ai", "BotStateDropKamikazeGoAway_Enter", GAME_MEMBER(BotStateDropKamikazeGoAway_Enter)},
+    {EXE_ROW(fn::ai::BotStateDropKamikazeGoAway_Exit), "auto_ai", "BotStateDropKamikazeGoAway_Exit", GAME_MEMBER(BotStateDropKamikazeGoAway_Exit)},
+    {EXE_ROW(fn::ai::BotStateDropKamikazeGoAway_Tick), "auto_ai", "BotStateDropKamikazeGoAway_Tick", GAME_MEMBER(BotStateDropKamikazeGoAway_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

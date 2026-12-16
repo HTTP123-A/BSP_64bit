@@ -22,7 +22,7 @@ SoundResourceCacheRecord* SoundResourceCacheRecord_CopyConstruct(SoundResourceCa
 }
 
 x32::Rep rows[] = {
-    {0xA843A0, "auto_sound", "SoundResourceCacheRecord_CopyConstruct", GAME_MEMBER(SoundResourceCacheRecord_CopyConstruct)},
+    {EXE_ROW(fn::files::BSP_SoundResourceCacheRecord_CopyConstruct), "auto_sound", "SoundResourceCacheRecord_CopyConstruct", GAME_MEMBER(SoundResourceCacheRecord_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00A843A0 = GAME_MEMBER(SoundResourceCacheRecord_CopyConstruct); extern "C" void k3_00A843A0(x32::Cpu& c) { k3a_00A843A0(c); }   // K3 direct target
 const bool installed = install(rows);

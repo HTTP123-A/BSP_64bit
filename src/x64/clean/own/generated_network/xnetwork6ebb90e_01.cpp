@@ -115,18 +115,18 @@ void SessionMessage_COMMANDBUILDING_INFERIORLIST_Write(SessionMessage* self, Bit
 }
 
 x32::Rep rows[] = {
-    {0x6EBB90, "auto_network", "SessionMessage_CATAPULT_FIRE_Construct", GAME_MEMBER(SessionMessage_CATAPULT_FIRE_Construct)},
-    {0x6EBBE0, "auto_network", "SessionMessage_CATAPULT_FIRE_IsType", GAME_STDCALL(SessionMessage_CATAPULT_FIRE_IsType)},
-    {0x6F2500, "auto_network", "SessionMessage_COMMANDBUILDING_SETOWNER_IsType", GAME_STDCALL(SessionMessage_COMMANDBUILDING_SETOWNER_IsType)},
-    {0x6F2520, "auto_network", "command_building_set_owner_message_write", GAME_MEMBER(command_building_set_owner_message_write)},
-    {0x6F2550, "auto_network", "command_building_set_owner_message_read", GAME_MEMBER(command_building_set_owner_message_read)},
-    {0x6F25C0, "auto_network", "SessionMessage_COMMANDBUILDING_SETLEVEL_IsType", GAME_STDCALL(SessionMessage_COMMANDBUILDING_SETLEVEL_IsType)},
-    {0x6F25E0, "auto_network", "command_building_set_level_message_write", GAME_MEMBER(command_building_set_level_message_write)},
-    {0x6F2610, "auto_network", "command_building_set_level_message_read", GAME_MEMBER(command_building_set_level_message_read)},
-    {0x6F2690, "auto_network", "SessionMessage_COMMANDBUILDING_UPDATECAPTURE_IsType", GAME_STDCALL(SessionMessage_COMMANDBUILDING_UPDATECAPTURE_IsType)},
-    {0x6F4110, "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct)},
-    {0x6F4200, "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_IsType", GAME_STDCALL(SessionMessage_COMMANDBUILDING_INFERIORLIST_IsType)},
-    {0x6F4220, "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_Write", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_Write)},
+    {EXE_ROW(fn::network::SessionMessage_CATAPULT_FIRE_Construct), "auto_network", "SessionMessage_CATAPULT_FIRE_Construct", GAME_MEMBER(SessionMessage_CATAPULT_FIRE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_CATAPULT_FIRE_IsType), "auto_network", "SessionMessage_CATAPULT_FIRE_IsType", GAME_STDCALL(SessionMessage_CATAPULT_FIRE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_SETOWNER_IsType), "auto_network", "SessionMessage_COMMANDBUILDING_SETOWNER_IsType", GAME_STDCALL(SessionMessage_COMMANDBUILDING_SETOWNER_IsType)},
+    {EXE_ROW(fn::network::command_building_set_owner_message_write), "auto_network", "command_building_set_owner_message_write", GAME_MEMBER(command_building_set_owner_message_write)},
+    {EXE_ROW(fn::network::command_building_set_owner_message_read), "auto_network", "command_building_set_owner_message_read", GAME_MEMBER(command_building_set_owner_message_read)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_SETLEVEL_IsType), "auto_network", "SessionMessage_COMMANDBUILDING_SETLEVEL_IsType", GAME_STDCALL(SessionMessage_COMMANDBUILDING_SETLEVEL_IsType)},
+    {EXE_ROW(fn::network::command_building_set_level_message_write), "auto_network", "command_building_set_level_message_write", GAME_MEMBER(command_building_set_level_message_write)},
+    {EXE_ROW(fn::network::command_building_set_level_message_read), "auto_network", "command_building_set_level_message_read", GAME_MEMBER(command_building_set_level_message_read)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_UPDATECAPTURE_IsT), "auto_network", "SessionMessage_COMMANDBUILDING_UPDATECAPTURE_IsType", GAME_STDCALL(SessionMessage_COMMANDBUILDING_UPDATECAPTURE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_INFERIORLIST_Cons), "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_INFERIORLIST_IsTy), "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_IsType", GAME_STDCALL(SessionMessage_COMMANDBUILDING_INFERIORLIST_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_INFERIORLIST_Writ), "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_Write", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_Write)},
 };
 const bool installed = install(rows);
 }  // namespace

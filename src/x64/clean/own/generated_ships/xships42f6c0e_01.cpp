@@ -72,11 +72,11 @@ void BuoyClassRegistry_DestructBody(BuoyClassRegistry* self) {
 }
 
 x32::Rep rows[] = {
-    {0x42F6C0, "auto_ships", "SubmarineCamera_Setup", GAME_MEMBER(SubmarineCamera_Setup)},
-    {0x465060, "auto_ships", "Unit_CastToSubmarine", GAME_MEMBER(Unit_CastToSubmarine)},
-    {0x474220, "auto_ships", "BuoyClassRegistry_ClearSingletonPointer", GAME_MEMBER(BuoyClassRegistry_ClearSingletonPointer)},
-    {0x475540, "auto_ships", "BuoyClassRegistry_Construct", GAME_MEMBER(BuoyClassRegistry_Construct)},
-    {0x4755B0, "auto_ships", "BuoyClassRegistry_DestructBody", GAME_MEMBER(BuoyClassRegistry_DestructBody)},
+    {EXE_ROW(fn::ships::BSP_SubmarineCamera_Setup), "auto_ships", "SubmarineCamera_Setup", GAME_MEMBER(SubmarineCamera_Setup)},
+    {EXE_ROW(fn::entity::castSubmarine), "auto_ships", "Unit_CastToSubmarine", GAME_MEMBER(Unit_CastToSubmarine)},
+    {EXE_ROW(fn::ships::BuoyClassRegistry_ClearSingletonPointer), "auto_ships", "BuoyClassRegistry_ClearSingletonPointer", GAME_MEMBER(BuoyClassRegistry_ClearSingletonPointer)},
+    {EXE_ROW(fn::ships::BuoyClassRegistry_Construct), "auto_ships", "BuoyClassRegistry_Construct", GAME_MEMBER(BuoyClassRegistry_Construct)},
+    {EXE_ROW(fn::ships::BuoyClassRegistry_DestructBody), "auto_ships", "BuoyClassRegistry_DestructBody", GAME_MEMBER(BuoyClassRegistry_DestructBody)},
 };
 extern "C" const x32::Fn k3a_0042F6C0 = GAME_MEMBER(SubmarineCamera_Setup); extern "C" void k3_0042F6C0(x32::Cpu& c) { k3a_0042F6C0(c); }   // K3 direct target
 const bool installed = install(rows);

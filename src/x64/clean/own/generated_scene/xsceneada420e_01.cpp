@@ -231,17 +231,17 @@ void Singleton0109DBB4_Get() {
 }
 
 x32::Rep rows[] = {
-    {0xADA420, "auto_scene", "Node_AccumulateModelBox", GAME_MEMBER(Node_AccumulateModelBox)},
-    {0xADA600, "auto_scene", "Aabb_BoundingSphere", GAME_REGISTERS(Aabb_BoundingSphere)},
-    {0xADADC0, "auto_scene", "TerrainGrid_Resize", GAME_MEMBER(TerrainGrid_Resize)},
-    {0xADAF50, "auto_scene", "TerrainGridU16_Resize", GAME_MEMBER(TerrainGridU16_Resize)},
-    {0xADBDC0, "auto_scene", "TMPL_PointerArray_Clear", GAME_MEMBER(TMPL_PointerArray_Clear)},
-    {0xADBF80, "auto_scene", "TerrainLandscape_ReleaseTiles", GAME_MEMBER(TerrainLandscape_ReleaseTiles)},
-    {0xADC420, "auto_scene", "TerrainU16Block_Construct", GAME_MEMBER(TerrainU16Block_Construct)},
-    {0xADC520, "auto_scene", "TerrainBlock_MinHeight", GAME_STDCALL(TerrainBlock_MinHeight)},
-    {0xADC530, "auto_scene", "TerrainBlock_MaxHeight", GAME_STDCALL(TerrainBlock_MaxHeight)},
-    {0xADC760, "auto_scene", "function_ADC760", GAME_MEMBER(function_ADC760)},
-    {0xADC7B0, "auto_scene", "Singleton0109DBB4_Get", GAME_STDCALL(Singleton0109DBB4_Get)},
+    {EXE_ROW(fn::models::BSP_Node_AccumulateModelBox), "auto_scene", "Node_AccumulateModelBox", GAME_MEMBER(Node_AccumulateModelBox)},
+    {EXE_ROW(fn::other::BSP_Aabb_BoundingSphere), "auto_scene", "Aabb_BoundingSphere", GAME_REGISTERS(Aabb_BoundingSphere)},
+    {EXE_ROW(fn::ocean::BSP_TerrainGrid_Resize), "auto_scene", "TerrainGrid_Resize", GAME_MEMBER(TerrainGrid_Resize)},
+    {EXE_ROW(fn::ocean::BSP_TerrainGridU16_Resize), "auto_scene", "TerrainGridU16_Resize", GAME_MEMBER(TerrainGridU16_Resize)},
+    {EXE_ROW(fn::scene::TMPL_PointerArray_Clear), "auto_scene", "TMPL_PointerArray_Clear", GAME_MEMBER(TMPL_PointerArray_Clear)},
+    {EXE_ROW(fn::ocean::BSP_TerrainLandscape_ReleaseTiles), "auto_scene", "TerrainLandscape_ReleaseTiles", GAME_MEMBER(TerrainLandscape_ReleaseTiles)},
+    {EXE_ROW(fn::ocean::BSP_TerrainU16Block_Construct), "auto_scene", "TerrainU16Block_Construct", GAME_MEMBER(TerrainU16Block_Construct)},
+    {EXE_ROW(fn::scene::TerrainBlock_MinHeight), "auto_scene", "TerrainBlock_MinHeight", GAME_STDCALL(TerrainBlock_MinHeight)},
+    {EXE_ROW(fn::scene::TerrainBlock_MaxHeight), "auto_scene", "TerrainBlock_MaxHeight", GAME_STDCALL(TerrainBlock_MaxHeight)},
+    {EXE_ROW(fn::scene::function_ADC760), "auto_scene", "function_ADC760", GAME_MEMBER(function_ADC760)},
+    {EXE_ROW(fn::scene::Singleton0109DBB4_Get), "auto_scene", "Singleton0109DBB4_Get", GAME_STDCALL(Singleton0109DBB4_Get)},
 };
 extern "C" const x32::Fn k3a_00ADA420 = GAME_MEMBER(Node_AccumulateModelBox); extern "C" void k3_00ADA420(x32::Cpu& c) { k3a_00ADA420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ADA600 = GAME_REGISTERS(Aabb_BoundingSphere); extern "C" void k3_00ADA600(x32::Cpu& c) { k3a_00ADA600(c); }   // K3 direct target

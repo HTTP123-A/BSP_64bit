@@ -522,18 +522,18 @@ u8 AvoidZoneGroup_SegmentHitThunk(AvoidZoneGroup* self, Object_7* object, Object
 }
 
 x32::Rep rows[] = {
-    {0x417CA0, "auto_ai", "AvoidZoneManager_GroupForLayerOrCreate", GAME_MEMBER(AvoidZoneManager_GroupForLayerOrCreate)},
-    {0x417E40, "auto_ai", "AvoidZoneManager_ZoneContainingPoint", GAME_MEMBER(AvoidZoneManager_ZoneContainingPoint)},
-    {0x417E60, "auto_ai", "AvoidZoneManager_PushOutForLayer", GAME_MEMBER(AvoidZoneManager_PushOutForLayer)},
-    {0x417E90, "auto_ai", "AvoidZoneManager_SegmentHit", GAME_MEMBER(AvoidZoneManager_SegmentHit)},
-    {0x417EF0, "auto_ai", "AvoidZoneManager_SegmentHitPoint", GAME_MEMBER(AvoidZoneManager_SegmentHitPoint)},
-    {0x4192E0, "auto_ai", "Vector2f_Normalize", GAME_REGISTERS(Vector2f_Normalize)},
-    {0x4195D0, "auto_ai", "function_4195D0", GAME_CDECL(function_4195D0)},
-    {0x419AB0, "auto_ai", "Segment2f_PointDistance", GAME_REGISTERS(Segment2f_PointDistance)},
-    {0x419FA0, "auto_ai", "AvoidZoneSegmentList_SetLayerAndClear", GAME_MEMBER(AvoidZoneSegmentList_SetLayerAndClear)},
-    {0x41A540, "auto_ai", "AvoidZone_ClipWorldBoundsAndRebuildCorners", GAME_MEMBER(AvoidZone_ClipWorldBoundsAndRebuildCorners)},
-    {0x41B120, "auto_ai", "AvoidZone_DistanceWithinSlack", GAME_MEMBER(AvoidZone_DistanceWithinSlack)},
-    {0x41B4E0, "auto_ai", "AvoidZoneGroup_SegmentHitThunk", GAME_MEMBER(AvoidZoneGroup_SegmentHitThunk)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_GroupForLayerOrCreate), "auto_ai", "AvoidZoneManager_GroupForLayerOrCreate", GAME_MEMBER(AvoidZoneManager_GroupForLayerOrCreate)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_ZoneContainingPoint), "auto_ai", "AvoidZoneManager_ZoneContainingPoint", GAME_MEMBER(AvoidZoneManager_ZoneContainingPoint)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_PushOutForLayer), "auto_ai", "AvoidZoneManager_PushOutForLayer", GAME_MEMBER(AvoidZoneManager_PushOutForLayer)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_SegmentHit), "auto_ai", "AvoidZoneManager_SegmentHit", GAME_MEMBER(AvoidZoneManager_SegmentHit)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneManager_SegmentHitPoint), "auto_ai", "AvoidZoneManager_SegmentHitPoint", GAME_MEMBER(AvoidZoneManager_SegmentHitPoint)},
+    {EXE_ROW(fn::other::BSP_Vector2f_Normalize), "auto_ai", "Vector2f_Normalize", GAME_REGISTERS(Vector2f_Normalize)},
+    {EXE_ROW(fn::AI::fn_4195D0), "auto_ai", "function_4195D0", GAME_CDECL(function_4195D0)},
+    {EXE_ROW(fn::other::BSP_Segment2f_PointDistance), "auto_ai", "Segment2f_PointDistance", GAME_REGISTERS(Segment2f_PointDistance)},
+    {EXE_ROW(fn::avoidZoneSegmentList::setLayerAndClear), "auto_ai", "AvoidZoneSegmentList_SetLayerAndClear", GAME_MEMBER(AvoidZoneSegmentList_SetLayerAndClear)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_ClipWorldBoundsAndRebuildCorners), "auto_ai", "AvoidZone_ClipWorldBoundsAndRebuildCorners", GAME_MEMBER(AvoidZone_ClipWorldBoundsAndRebuildCorners)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_DistanceWithinSlack), "auto_ai", "AvoidZone_DistanceWithinSlack", GAME_MEMBER(AvoidZone_DistanceWithinSlack)},
+    {EXE_ROW(fn::avoidZoneGroup::segmentHitThunk), "auto_ai", "AvoidZoneGroup_SegmentHitThunk", GAME_MEMBER(AvoidZoneGroup_SegmentHitThunk)},
 };
 extern "C" const x32::Fn k3a_00417CA0 = GAME_MEMBER(AvoidZoneManager_GroupForLayerOrCreate); extern "C" void k3_00417CA0(x32::Cpu& c) { k3a_00417CA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00417E40 = GAME_MEMBER(AvoidZoneManager_ZoneContainingPoint); extern "C" void k3_00417E40(x32::Cpu& c) { k3a_00417E40(c); }   // K3 direct target

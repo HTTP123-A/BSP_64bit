@@ -63,8 +63,8 @@ void makeWorld(Random& r) {
     field<u32>(w.unit, 0) = addressOf(w.unitTable);
     field<s32>(w.unit, 0x54) = r.below(3);
     w.unit[0x720] = r.chance(50);
-    global<u32>(calls::kHud) = addressOf(w.hud);
-    global<u32>(calls::kControlledUnit) = r.chance(80) ? addressOf(w.unit) : 0;
+    global<u32>(::game::exe::var::view) = addressOf(w.hud);
+    global<u32>(::game::exe::var::playerObject) = r.chance(80) ? addressOf(w.unit) : 0;
     global<float>(0xF88A00) = r.number(0, 0.5f);
     for (Vec2& c : w.corners) c = {r.number(0, 1), r.number(0, 1)};
     std::strcpy(w.name, r.chance(70) ? "Enterprise" : "");

@@ -1,6 +1,7 @@
 // xeffectsb05400_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb05400_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsb05400 {
 namespace {
@@ -54,7 +55,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -69,17 +70,19 @@ void MaterialRecords_FillAssign(RendererRecord* rendererRecord, RendererRecord* 
 }
 
 x32::Rep rows[] = {
-    {0xB05400, "lanec_effects", "NativeParticleEmitterContainer_UnusedSlot00", GAME_STDCALL(NativeParticleEmitterContainer_UnusedSlot00)},
-    {0xB057C0, "lanec_effects", "Particle_RandomIntInclusive", GAME_REGISTERS(Particle_RandomIntInclusive)},
-    {0xB0A040, "lanec_effects", "NativeParticleTracer_SetShaderNoop", GAME_STDCALL(NativeParticleTracer_SetShaderNoop)},
-    {0xB0A0F0, "lanec_effects", "ParticleTracer_PrepareNoop", GAME_STDCALL(ParticleTracer_PrepareNoop)},
-    {0xB0A100, "lanec_effects", "ParticleTracer_ClampNoop", GAME_STDCALL(ParticleTracer_ClampNoop)},
-    {0xB0D540, "lanec_effects", "function_B0D540", GAME_STDCALL(function_B0D540)},
-    {0xB100B0, "lanec_effects", "function_B100B0", GAME_MEMBER(function_B100B0)},
-    {0xB135C0, "lanec_effects", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0xB13720, "lanec_effects", "MaterialRecords_AssignBackwardHead", GAME_CDECL(MaterialRecords_AssignBackwardHead)},
-    {0xB13AD0, "lanec_effects", "MaterialRecords_FillAssign", GAME_CDECL(MaterialRecords_FillAssign)},
+    {EXE_ROW(fn::effects::NativeParticleEmitterContainer_UnusedSlot00), "lanec_effects", "NativeParticleEmitterContainer_UnusedSlot00", GAME_STDCALL(NativeParticleEmitterContainer_UnusedSlot00)},
+    {EXE_ROW(fn::effects::Particle_RandomIntInclusive), "lanec_effects", "Particle_RandomIntInclusive", GAME_REGISTERS(Particle_RandomIntInclusive)},
+    {EXE_ROW(fn::effects::NativeParticleTracer_SetShaderNoop), "lanec_effects", "NativeParticleTracer_SetShaderNoop", GAME_STDCALL(NativeParticleTracer_SetShaderNoop)},
+    {EXE_ROW(fn::effects::ParticleTracer_PrepareNoop), "lanec_effects", "ParticleTracer_PrepareNoop", GAME_STDCALL(ParticleTracer_PrepareNoop)},
+    {EXE_ROW(fn::effects::ParticleTracer_ClampNoop), "lanec_effects", "ParticleTracer_ClampNoop", GAME_STDCALL(ParticleTracer_ClampNoop)},
+    {EXE_ROW(fn::effects::function_B0D540), "lanec_effects", "function_B0D540", GAME_STDCALL(function_B0D540)},
+    {EXE_ROW(fn::effects::function_B100B0), "lanec_effects", "function_B100B0", GAME_MEMBER(function_B100B0)},
+    {EXE_ROW(fn::other::STL_xlen_throw_00b135c0), "lanec_effects", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::effects::MaterialRecords_AssignBackwardHead), "lanec_effects", "MaterialRecords_AssignBackwardHead", GAME_CDECL(MaterialRecords_AssignBackwardHead)},
+    {EXE_ROW(fn::render::BSP_MaterialRecords_FillAssign), "lanec_effects", "MaterialRecords_FillAssign", GAME_CDECL(MaterialRecords_FillAssign)},
 };
+extern "C" const x32::Fn k3a_00B135C0 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_00B135C0(x32::Cpu& c) { k3a_00B135C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B13AD0 = GAME_CDECL(MaterialRecords_FillAssign); extern "C" void k3_00B13AD0(x32::Cpu& c) { k3a_00B13AD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

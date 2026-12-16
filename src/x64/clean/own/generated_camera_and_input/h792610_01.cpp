@@ -22,7 +22,7 @@ float GameCameraModifier_ResolveRhoKey(GameCameraModifier* self, s32 key) {
 }
 
 x32::Rep rows[] = {
-    {0x792610, "auto_camera_and_input", "GameCameraModifier_ResolveRhoKey", GAME_MEMBER(GameCameraModifier_ResolveRhoKey)},
+    {EXE_ROW(fn::camera::BSP_GameCameraModifier_ResolveRhoKey), "auto_camera_and_input", "GameCameraModifier_ResolveRhoKey", GAME_MEMBER(GameCameraModifier_ResolveRhoKey)},
 };
 extern "C" const x32::Fn k3a_00792610 = GAME_MEMBER(GameCameraModifier_ResolveRhoKey); extern "C" void k3_00792610(x32::Cpu& c) { k3a_00792610(c); }   // K3 direct target
 const bool installed = install(rows);

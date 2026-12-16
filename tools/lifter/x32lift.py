@@ -176,6 +176,8 @@ def lift(v,lifted,need_meta=True):
             for t in f.succ[a]: out|=LI[t]
             for t in tl.get(a,()): out|=FLIN.get(t,set())
             inn=set() if i.mnemonic=='call' else uses(i)|(out-kills(i))
+            if v in FLRET and i.mnemonic.startswith('ret'): inn=set(ALL)   # the ret hands the flags to the caller (c.fl), so it USES them; with kills(ret)=ALL the
+                                                                         # flag setters before it were dropped (0x125162A: last cmp / 'or eax,1' lost, ZF stayed 1: no plane dropped bombs or torpedoes)
             if i.mnemonic=='call' and out and (i.operands[0].type!=2 or i.operands[0].imm&0xffffffff not in FLRET): f.flagcall=a
             if out!=live[a] or inn!=LI[a]: live[a]=out; LI[a]=inn; ch=True
     def tail(site,t):

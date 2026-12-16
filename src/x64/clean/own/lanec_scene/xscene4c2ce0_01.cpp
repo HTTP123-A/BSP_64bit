@@ -1,6 +1,7 @@
 // xscene4c2ce0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4c2ce0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene4c2ce0 {
@@ -38,7 +39,7 @@ void STL_Vector_ThrowSubscript() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_out_of_range_std;
-    exe::throwException(&logic_error_std, 0xd863a8);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     return;
 }
 
@@ -109,7 +110,7 @@ Object_23* STL_inst_754B80(Out_of_range_std* self, Object_23* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_15* child_43{};
     Object_15* child_8{};
@@ -640,14 +641,14 @@ void enter_BCF0D0(Cpu& c) {
     memory<u32>(ecx + 0xB28) = eax;
     eax = 0;
     memory<u32>(ecx + 0xB1C) = edx;
-    memory<u32>(ecx + 0xB18) = 0xE1470Cu;
-    memory<u32>(ecx + 0xB24) = 0xE14720u;
-    memory<u32>(ecx + 0xB30) = 0xE14734u;
+    memory<u32>(ecx + 0xB18) = game::exe::var::data::data_E1470C;
+    memory<u32>(ecx + 0xB24) = game::exe::var::data::data_E14720;
+    memory<u32>(ecx + 0xB30) = game::exe::var::data::data_E14734;
     memory<u16>(ecx + 0x16B0) = u16(u16(eax));
     memory<u32>(ecx + 0x16B4) = eax;
     memory<u32>(ecx + 0x16AC) = 8;
     edx = ecx;
-    { leaveTo(c, entry, 0xBCDE20u); return; }  // init_block
+    { leaveTo(c, entry, game::exe::fn::app::init_block); return; }  // init_block
 }
 
 // BCF490
@@ -776,31 +777,41 @@ void enter_BCEFC0(Cpu& c) { enterPrivate(c, 0, [&] { return bi_windup(incoming<O
 void enter_BCF040(Cpu& c) { enterPrivate(c, 1, [&] { return copy_block(incoming<u32>(c.ecx), incoming<Object_12*>(c.edx), incoming<Object_11*>(c.eax), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x4C2CE0, "lanec_scene", "SceneLinkList_ClearActualStorage", GAME_MEMBER(SceneLinkList_ClearActualStorage)},
-    {0x504EA0, "lanec_scene", "STL_Vector_ThrowSubscript", GAME_STDCALL(STL_Vector_ThrowSubscript)},
-    {0x5056C0, "lanec_scene", "STL_LibraryEntryVector_At", enter_5056C0},
-    {0x6A62D0, "lanec_scene", "STL_ControllerNameTree_DestroySubtree", GAME_MEMBER(STL_ControllerNameTree_DestroySubtree)},
-    {0x725020, "lanec_scene", "function_725020", GAME_MEMBER(function_725020)},
-    {0x725050, "lanec_scene", "function_725050", GAME_MEMBER(function_725050)},
-    {0x754B80, "lanec_scene", "STL_inst_754B80", GAME_MEMBER(STL_inst_754B80)},
-    {0x754F00, "lanec_scene", "STL_inst_754F00", GAME_MEMBER(STL_inst_754F00)},
-    {0x78BA20, "lanec_scene", "function_78BA20", GAME_MEMBER(function_78BA20)},
-    {0x8D88F0, "lanec_scene", "GameCleanup_NoOp", GAME_STDCALL(GameCleanup_NoOp)},
-    {0xA4D45E, "lanec_scene", "function_A4D45E", GAME_STDCALL(function_A4D45E)},
-    {0xBCD720, "lanec_scene", "adler32", GAME_REGISTERS(adler32)},
-    {0xBCD860, "lanec_scene", "function_BCD860", enter_BCD860},
-    {0xBCDDF0, "lanec_scene", "function_BCDDF0", GAME_REGISTERS(function_BCDDF0)},
-    {0xBCDE20, "lanec_scene", "init_block", enter_BCDE20},
-    {0xBCEF40, "lanec_scene", "bi_flush", enter_BCEF40},
-    {0xBCEFC0, "lanec_scene", "bi_windup", enter_BCEFC0},
-    {0xBCF040, "lanec_scene", "copy_block", enter_BCF040},
-    {0xBCF0D0, "lanec_scene", "sub_BCF0D0", enter_BCF0D0},
-    {0xBCF490, "lanec_scene", "function_BCF490", GAME_REGISTERS(function_BCF490)},
-    {0xBE5F00, "lanec_scene", "FindNativeFileStorePendingName", GAME_MEMBER(FindNativeFileStorePendingName)},
-    {0xBE8DF0, "lanec_scene", "DebugFeatureRecordArray_Reserve_Provisional", GAME_MEMBER(DebugFeatureRecordArray_Reserve_Provisional)},
-    {0xBE8F30, "lanec_scene", "DebugFeatureRecordArray_Resize_Provisional", GAME_MEMBER(DebugFeatureRecordArray_Resize_Provisional)},
-    {0xBE9560, "lanec_scene", "DebugFeatureOwner_Destruct", GAME_MEMBER(DebugFeatureOwner_Destruct)},
+    {EXE_ROW(fn::scene::SceneLinkList_ClearActualStorage), "lanec_scene", "SceneLinkList_ClearActualStorage", GAME_MEMBER(SceneLinkList_ClearActualStorage)},
+    {EXE_ROW(fn::script::STL_Vector_ThrowSubscript_00504ea0), "lanec_scene", "STL_Vector_ThrowSubscript", GAME_STDCALL(STL_Vector_ThrowSubscript)},
+    {s32(game::exe::fn::other::STL_LibraryEntryVector_At_005056c0), "lanec_scene", "STL_LibraryEntryVector_At", enter_5056C0},
+    {EXE_ROW(fn::other::STL_ControllerNameTree_DestroySubtree_006A62D0), "lanec_scene", "STL_ControllerNameTree_DestroySubtree", GAME_MEMBER(STL_ControllerNameTree_DestroySubtree)},
+    {EXE_ROW(fn::scene::function_725020), "lanec_scene", "function_725020", GAME_MEMBER(function_725020)},
+    {EXE_ROW(fn::scene::function_725050), "lanec_scene", "function_725050", GAME_MEMBER(function_725050)},
+    {EXE_ROW(fn::scene::STL_inst_754B80), "lanec_scene", "STL_inst_754B80", GAME_MEMBER(STL_inst_754B80)},
+    {EXE_ROW(fn::other::STL_inst_00754f00), "lanec_scene", "STL_inst_754F00", GAME_MEMBER(STL_inst_754F00)},
+    {EXE_ROW(fn::network::fn_78BA20), "lanec_scene", "function_78BA20", GAME_MEMBER(function_78BA20)},
+    {EXE_ROW(fn::scene::GameCleanup_NoOp), "lanec_scene", "GameCleanup_NoOp", GAME_STDCALL(GameCleanup_NoOp)},
+    {EXE_ROW(fn::network::fn_A4D45E), "lanec_scene", "function_A4D45E", GAME_STDCALL(function_A4D45E)},
+    {EXE_ROW(fn::scene::adler32), "lanec_scene", "adler32", GAME_REGISTERS(adler32)},
+    {s32(game::exe::fn::scene::fn_BCD860), "lanec_scene", "function_BCD860", enter_BCD860},
+    {EXE_ROW(fn::scene::fn_BCDDF0), "lanec_scene", "function_BCDDF0", GAME_REGISTERS(function_BCDDF0)},
+    {s32(game::exe::fn::app::init_block), "lanec_scene", "init_block", enter_BCDE20},
+    {s32(game::exe::fn::other::bi_flush), "lanec_scene", "bi_flush", enter_BCEF40},
+    {s32(game::exe::fn::other::bi_windup), "lanec_scene", "bi_windup", enter_BCEFC0},
+    {s32(game::exe::fn::other::copy_block), "lanec_scene", "copy_block", enter_BCF040},
+    {s32(game::exe::fn::shared::fn_BCF0D0), "lanec_scene", "sub_BCF0D0", enter_BCF0D0},
+    {EXE_ROW(fn::script::fn_BCF490), "lanec_scene", "function_BCF490", GAME_REGISTERS(function_BCF490)},
+    {EXE_ROW(fn::files::BSP_FindNativeFileStorePendingName), "lanec_scene", "FindNativeFileStorePendingName", GAME_MEMBER(FindNativeFileStorePendingName)},
+    {EXE_ROW(fn::other::BSP_DebugFeatureRecordArray_Reserve_Provisional), "lanec_scene", "DebugFeatureRecordArray_Reserve_Provisional", GAME_MEMBER(DebugFeatureRecordArray_Reserve_Provisional)},
+    {EXE_ROW(fn::other::BSP_DebugFeatureRecordArray_Resize_Provisional), "lanec_scene", "DebugFeatureRecordArray_Resize_Provisional", GAME_MEMBER(DebugFeatureRecordArray_Resize_Provisional)},
+    {EXE_ROW(fn::scene::DebugFeatureOwner_Destruct), "lanec_scene", "DebugFeatureOwner_Destruct", GAME_MEMBER(DebugFeatureOwner_Destruct)},
 };
+extern "C" const x32::Fn k3a_00504EA0 = GAME_STDCALL(STL_Vector_ThrowSubscript); extern "C" void k3_00504EA0(x32::Cpu& c) { k3a_00504EA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A62D0 = GAME_MEMBER(STL_ControllerNameTree_DestroySubtree); extern "C" void k3_006A62D0(x32::Cpu& c) { k3a_006A62D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00754F00 = GAME_MEMBER(STL_inst_754F00); extern "C" void k3_00754F00(x32::Cpu& c) { k3a_00754F00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078BA20 = GAME_MEMBER(function_78BA20); extern "C" void k3_0078BA20(x32::Cpu& c) { k3a_0078BA20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BCD720 = GAME_REGISTERS(adler32); extern "C" void k3_00BCD720(x32::Cpu& c) { k3a_00BCD720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BCDDF0 = GAME_REGISTERS(function_BCDDF0); extern "C" void k3_00BCDDF0(x32::Cpu& c) { k3a_00BCDDF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BCF490 = GAME_REGISTERS(function_BCF490); extern "C" void k3_00BCF490(x32::Cpu& c) { k3a_00BCF490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE5F00 = GAME_MEMBER(FindNativeFileStorePendingName); extern "C" void k3_00BE5F00(x32::Cpu& c) { k3a_00BE5F00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE8DF0 = GAME_MEMBER(DebugFeatureRecordArray_Reserve_Provisional); extern "C" void k3_00BE8DF0(x32::Cpu& c) { k3a_00BE8DF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE8F30 = GAME_MEMBER(DebugFeatureRecordArray_Resize_Provisional); extern "C" void k3_00BE8F30(x32::Cpu& c) { k3a_00BE8F30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

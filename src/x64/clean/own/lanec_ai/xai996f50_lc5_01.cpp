@@ -27,7 +27,7 @@ void enter_996F50(Cpu& c) {
     push(c, edx);
     edx = memory<u32>(esp + 0x1C);
     push(c, edx);
-    enter(c, esp, eax, 0x996F78u);
+    enter(c, esp, eax, game::exe::fn::ai::BSP_BotTargetCondition_LoadTarget + 0x28);
     eax = memory<u32>(esp + 8);
     ecx = memory<u32>(esi + 0x14);
     { const u32 left = ecx, right = eax, result = u32(left - right); zero = result == 0; }
@@ -35,14 +35,14 @@ void enter_996F50(Cpu& c) {
     if (zero) goto at996FA0;
     if (ecx == 0) goto at996F90;
     edx = esi;
-    enter(c, esp, 0x6952A0u, 0x996F90u);  // Observer_UnregisterPair
+    enter(c, esp, game::exe::fn::entity::watchEnds, game::exe::fn::ai::BSP_BotTargetCondition_LoadTarget + 0x40);  // Observer_UnregisterPair
 at996F90:
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u32>(esi + 0x14) = edi;
     if (zero) goto at996FA0;
     edx = esi;
     ecx = edi;
-    enter(c, esp, 0x694A60u, 0x996FA0u);  // Observer_RegisterPair
+    enter(c, esp, game::exe::fn::entity::watch, game::exe::fn::ai::BSP_BotTargetCondition_LoadTarget + 0x50);  // Observer_RegisterPair
 at996FA0:
     edi = pop(c);
     esi = pop(c);
@@ -51,7 +51,7 @@ at996FA0:
 }
 
 x32::Rep rows[] = {
-    {0x996F50, "lanec_ai", "BotTargetCondition_LoadTarget", enter_996F50},
+    {s32(game::exe::fn::ai::BSP_BotTargetCondition_LoadTarget), "lanec_ai", "BotTargetCondition_LoadTarget", enter_996F50},
 };
 const bool installed = install(rows);
 }  // namespace

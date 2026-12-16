@@ -155,18 +155,18 @@ s32 MissionNarrative_Size(MissionNarrative* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6D1F50, "auto_menu", "Unit_GetDefaultExtentZero", GAME_STDCALL(Unit_GetDefaultExtentZero)},
-    {0x6D1F70, "auto_menu", "function_6D1F70", GAME_STDCALL(function_6D1F70)},
-    {0x6DAE20, "auto_menu", "MarkerManager_AddGuiHighlight", GAME_MEMBER(MarkerManager_AddGuiHighlight)},
-    {0x6DC5A0, "auto_menu", "MarkerManager_RemoveGuiHighlight", GAME_MEMBER(MarkerManager_RemoveGuiHighlight)},
-    {0x6FB750, "auto_menu", "UnitDebugInspector_PrintFlooded", GAME_MEMBER(UnitDebugInspector_PrintFlooded)},
-    {0x6FB7C0, "auto_menu", "UnitDebugInspector_PrintLine", GAME_MEMBER(UnitDebugInspector_PrintLine)},
-    {0x6FB880, "auto_menu", "function_6FB880", GAME_MEMBER(function_6FB880)},
-    {0x6FB920, "auto_menu", "UnitDebugInspector_Construct", GAME_MEMBER(UnitDebugInspector_Construct)},
-    {0x6FBAD0, "auto_menu", "UnitDebugInspector_PrintUnitPanel", GAME_MEMBER(UnitDebugInspector_PrintUnitPanel)},
-    {0x71C060, "auto_menu", "Unit_DirectorFlagsAllow", GAME_REGISTERS(Unit_DirectorFlagsAllow)},
-    {0x733030, "auto_menu", "MissionNarrative_Reset", GAME_MEMBER(MissionNarrative_Reset)},
-    {0x733260, "auto_menu", "MissionNarrative_Size", GAME_MEMBER(MissionNarrative_Size)},
+    {EXE_ROW(fn::menu::Unit_GetDefaultExtentZero), "auto_menu", "Unit_GetDefaultExtentZero", GAME_STDCALL(Unit_GetDefaultExtentZero)},
+    {EXE_ROW(fn::menu::function_6D1F70), "auto_menu", "function_6D1F70", GAME_STDCALL(function_6D1F70)},
+    {EXE_ROW(fn::markerManager::addGuiHighlight), "auto_menu", "MarkerManager_AddGuiHighlight", GAME_MEMBER(MarkerManager_AddGuiHighlight)},
+    {EXE_ROW(fn::markerManager::removeGuiHighlight), "auto_menu", "MarkerManager_RemoveGuiHighlight", GAME_MEMBER(MarkerManager_RemoveGuiHighlight)},
+    {EXE_ROW(fn::other::BSP_UnitDebugInspector_PrintFlooded), "auto_menu", "UnitDebugInspector_PrintFlooded", GAME_MEMBER(UnitDebugInspector_PrintFlooded)},
+    {EXE_ROW(fn::other::BSP_UnitDebugInspector_PrintLine), "auto_menu", "UnitDebugInspector_PrintLine", GAME_MEMBER(UnitDebugInspector_PrintLine)},
+    {EXE_ROW(fn::menu::function_6FB880), "auto_menu", "function_6FB880", GAME_MEMBER(function_6FB880)},
+    {EXE_ROW(fn::other::BSP_UnitDebugInspector_Construct), "auto_menu", "UnitDebugInspector_Construct", GAME_MEMBER(UnitDebugInspector_Construct)},
+    {EXE_ROW(fn::other::BSP_UnitDebugInspector_PrintUnitPanel), "auto_menu", "UnitDebugInspector_PrintUnitPanel", GAME_MEMBER(UnitDebugInspector_PrintUnitPanel)},
+    {EXE_ROW(fn::unit::directorAllows), "auto_menu", "Unit_DirectorFlagsAllow", GAME_REGISTERS(Unit_DirectorFlagsAllow)},
+    {EXE_ROW(fn::menu::MissionNarrative_Reset), "auto_menu", "MissionNarrative_Reset", GAME_MEMBER(MissionNarrative_Reset)},
+    {EXE_ROW(fn::missionNarrative::size), "auto_menu", "MissionNarrative_Size", GAME_MEMBER(MissionNarrative_Size)},
 };
 extern "C" const x32::Fn k3a_006FB750 = GAME_MEMBER(UnitDebugInspector_PrintFlooded); extern "C" void k3_006FB750(x32::Cpu& c) { k3a_006FB750(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FB7C0 = GAME_MEMBER(UnitDebugInspector_PrintLine); extern "C" void k3_006FB7C0(x32::Cpu& c) { k3a_006FB7C0(c); }   // K3 direct target

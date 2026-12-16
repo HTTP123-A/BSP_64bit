@@ -25,7 +25,7 @@ void DummySubmarine_InitAll(DummySubmarine* self) {
 // 6FF800
 DummySubmarine* DummySubmarine_Construct(DummySubmarine* self, s32 arg1) {
     exe::Dummy2D_Construct(self, arg1);
-    self->field_0 = 0xcfcb48;
+    self->field_0 = game::exe::var::rdata::rdata_CFCB48;
     self->field_10 = kTable_DummySubmarine;
     self->field_24 = kTable_DummySubmarine_;
     self->field_170 = kTable_DummySubmarine__;
@@ -49,9 +49,9 @@ void DummySubmarine_DestructBody(DummySubmarine* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6FF730, "auto_ships", "DummySubmarine_InitAll", GAME_MEMBER(DummySubmarine_InitAll)},
-    {0x6FF800, "auto_ships", "DummySubmarine_Construct", GAME_MEMBER(DummySubmarine_Construct)},
-    {0x6FF920, "auto_ships", "DummySubmarine_DestructBody", GAME_MEMBER(DummySubmarine_DestructBody)},
+    {EXE_ROW(fn::ships::DummySubmarine_InitAll), "auto_ships", "DummySubmarine_InitAll", GAME_MEMBER(DummySubmarine_InitAll)},
+    {EXE_ROW(fn::launch::makeDummySubmarine), "auto_ships", "DummySubmarine_Construct", GAME_MEMBER(DummySubmarine_Construct)},
+    {EXE_ROW(fn::ships::BSP_DummySubmarine_DestructBody), "auto_ships", "DummySubmarine_DestructBody", GAME_MEMBER(DummySubmarine_DestructBody)},
 };
 extern "C" const x32::Fn k3a_006FF800 = GAME_MEMBER(DummySubmarine_Construct); extern "C" void k3_006FF800(x32::Cpu& c) { k3a_006FF800(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -4,37 +4,37 @@
 #include "xeffectsbc7450e_types.h"
 
 namespace game::xeffectsbc7450e {
-constexpr u32 kTable_GeneratedModel = 0xD649E8;   // table of functions
-constexpr u32 kTable_LightningModel = 0xD64958;   // table of functions
-constexpr u32 kText_cloudplane = 0xD64A44;   // "cloudplane"
-constexpr u32 kText_lightning_mshd = 0xD649CC;   // "lightning.mshd"
-constexpr u32 kText_lightning_mvfm = 0xD5EAC4;   // "lightning.mvfm"
-constexpr u32 kText_thunder_mshd = 0xD649BC;   // "thunder.mshd"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<TextureAtlas>& g_F8C26C = global<Ref<TextureAtlas>>(0xF8C26C);
-inline Ref<Object_24>& g_F8D394 = global<Ref<Object_24>>(0xF8D394);
+constexpr u32 kTable_GeneratedModel = game::exe::var::rdata::rdata_D649E8;   // table of functions
+constexpr u32 kTable_LightningModel = game::exe::var::rdata::rdata_D64958;   // table of functions
+constexpr u32 kText_cloudplane = game::exe::var::text::cloudplane;   // "cloudplane"
+constexpr u32 kText_lightning_mshd = game::exe::var::text::lightning_mshd;   // "lightning.mshd"
+constexpr u32 kText_lightning_mvfm = game::exe::var::text::lightning_mvfm;   // "lightning.mvfm"
+constexpr u32 kText_thunder_mshd = game::exe::var::text::thunder_mshd;   // "thunder.mshd"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<TextureAtlas>& g_F8C26C = global<Ref<TextureAtlas>>(game::exe::var::effects::atlas);
+inline Ref<Object_24>& g_F8D394 = global<Ref<Object_24>>(game::exe::var::mission::renderer);
 namespace exe {
-inline s32 TextureAtlas_FindItem(Word self, Word a1) { return call<s32>(0xAEFB20, self, {a1}); }
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
-inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(0xB6E680, self, {a1}); }
-inline s32 NativeParticleGeometry_SetBounds(Word self, Word a1) { return call<s32>(0xB72650, self, {a1}); }
-inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(0xB73B60, 0); }
-inline s32 Geometry_SetIndexStream(Word self, Word a1) { return call<s32>(0xB73B70, self, {a1}); }
-inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(0xB73C60, self, {a1}); }
-inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(0xB73D70, self); }
-inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return call<s32>(0xB74390, self, {a1}); }
-inline s32 GeneratedModel_Construct(Word self, Word a1) { return call<s32>(0xB75030, self, {a1}); }
-inline s32 Model_Destroy(Word self) { return call<s32>(0xB750C0, self); }
-inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
-inline DrawSection* DrawSection_Construct(Word self) { return call<DrawSection*>(0xB857F0, self); }
-inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(0xB85B80, self, {a1}); }
-inline DrawSection* DrawSectionPool_AllocateStaticSlot() { return call<DrawSection*>(0xB85EE0, 0); }
-inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
-inline s32 DrawSection_SetVertexLayout(Word self, Word a1) { return call<s32>(0xB86650, self, {a1}); }
-inline s32 LightningModelPool_Allocate(Word self) { return call<s32>(0xBC7310, self); }
-inline s32 LightningModel_ConstructBase(Word self) { return call<s32>(0xBC93E0, self); }
-inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }
+inline s32 TextureAtlas_FindItem(Word self, Word a1) { return call<s32>(game::exe::fn::effects::findPicture, self, {a1}); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(game::exe::fn::node::putBelow, self, {a1}); }
+inline s32 NativeParticleGeometry_SetBounds(Word self, Word a1) { return call<s32>(game::exe::fn::effects::BSP_NativeParticleGeometry_SetBounds, self, {a1}); }
+inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(game::exe::fn::menu::allocateMesh, 0); }
+inline s32 Geometry_SetIndexStream(Word self, Word a1) { return call<s32>(game::exe::fn::menu::setNumbers, self, {a1}); }
+inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(game::exe::fn::menu::appendSection, self, {a1}); }
+inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(game::exe::fn::menu::constructMesh, self); }
+inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return call<s32>(game::exe::fn::render::modelBounds, self, {a1}); }
+inline s32 GeneratedModel_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::effects::generatedModel, self, {a1}); }
+inline s32 Model_Destroy(Word self) { return call<s32>(game::exe::fn::effects::endModel, self); }
+inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
+inline DrawSection* DrawSection_Construct(Word self) { return call<DrawSection*>(game::exe::fn::render::startSection, self); }
+inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(game::exe::fn::render::addStream, self, {a1}); }
+inline DrawSection* DrawSectionPool_AllocateStaticSlot() { return call<DrawSection*>(game::exe::fn::section::take, 0); }
+inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(game::exe::fn::section::setMaterial, self, {a1}); }
+inline s32 DrawSection_SetVertexLayout(Word self, Word a1) { return call<s32>(game::exe::fn::render::setLayout, self, {a1}); }
+inline s32 LightningModelPool_Allocate(Word self) { return call<s32>(game::exe::fn::render::BSP_LightningModelPool_Allocate, self); }
+inline s32 LightningModel_ConstructBase(Word self) { return call<s32>(game::exe::fn::render::BSP_LightningModel_ConstructBase, self); }
+inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(game::exe::fn::menu::createMaterial, self); }
 }
 }

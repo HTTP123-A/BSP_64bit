@@ -13,7 +13,7 @@ void TerrainTile_CreateFloatBlock(TerrainTile* self, s32 node) {
 }
 
 x32::Rep rows[] = {
-    {0xADF960, "auto_scene", "TerrainTile_CreateFloatBlock", GAME_MEMBER(TerrainTile_CreateFloatBlock)},
+    {EXE_ROW(fn::ocean::BSP_TerrainTile_CreateFloatBlock), "auto_scene", "TerrainTile_CreateFloatBlock", GAME_MEMBER(TerrainTile_CreateFloatBlock)},
 };
 const bool installed = install(rows);
 }  // namespace

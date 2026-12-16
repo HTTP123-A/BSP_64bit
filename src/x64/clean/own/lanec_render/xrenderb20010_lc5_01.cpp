@@ -24,7 +24,7 @@ void enter_B20010(Cpu& c) {
     push(c, 0x16u);
     push(c, 0);
     push(c, eax);
-    enter(c, esp, edx, 0xB2002Bu);
+    enter(c, esp, edx, game::exe::fn::render::BSP_D3D9Renderer_HasAdapterMode + 0x1B);
     ebx = eax;
     esi = 0;
     { const u32 result = u32(ebx); carry = false; zero = result == 0; }
@@ -41,7 +41,7 @@ atB20040:
     push(c, 0);
     push(c, eax);
     eax = memory<u32>(ecx + 0x1C);
-    enter(c, esp, eax, 0xB20058u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_D3D9Renderer_HasAdapterMode + 0x48);
     if (eax != 0) goto atB2006C;
     ecx = memory<u32>(esp + 0x24);
     if (ecx != memory<u32>(esp + 0x10)) goto atB2006C;
@@ -82,7 +82,7 @@ void enter_B24010(Cpu& c) {
     u32 &word40 = memory<u32>(entry - 0x40);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCBCF78u;
+    word8 = game::exe::fn::eh::BSP_D3D9Renderer_DrawIndexedPrimitive;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word18 = esi;
@@ -91,15 +91,15 @@ void enter_B24010(Cpu& c) {
     if (memory<u8>(esi + 0x1D8A) != 0) goto atB24149;
     ecx = memory<u32>(esi + 0x1904);
     word1C = ebp;
-    enter(c, entry - 0x1C, 0xB1F740u, 0xB24051u);  // Viewport_GetSize
-    setLow(eax, memory<u8>(0x108D6DCu));
+    enter(c, entry - 0x1C, game::exe::fn::render::BSP_Viewport_GetSize, game::exe::fn::render::BSP_D3D9Renderer_DrawIndexedPrimitive + 0x41);  // Viewport_GetSize
+    setLow(eax, memory<u8>(game::exe::var::render::guardFlag));
     if (u8(eax) == 0) goto atB24072;
     ebp = esi;
     ecx = esi;
     word10 = ebp;
-    enter(c, entry - 0x1C, 0xB33AD0u, 0xB24067u);  // Renderer_EnterOptionalGuard
+    enter(c, entry - 0x1C, game::exe::fn::renderer::enterOptionalGuard, game::exe::fn::render::BSP_D3D9Renderer_DrawIndexedPrimitive + 0x57);  // Renderer_EnterOptionalGuard
     part<u8>(word14, 0) = u8(u8(eax));
-    setLow(eax, memory<u8>(0x108D6DCu));
+    setLow(eax, memory<u8>(game::exe::var::render::guardFlag));
     goto atB24076;
 atB24072:
     ebp = word10;
@@ -115,7 +115,7 @@ atB24076:
     eax = word14;
     word24 = eax;
     ecx = ebp;
-    enter(c, entry - 0x24, 0xB33B00u, 0xB240A3u);  // Renderer_LeaveOptionalGuard
+    enter(c, entry - 0x24, game::exe::fn::renderer::leaveOptionalGuard, game::exe::fn::render::BSP_D3D9Renderer_DrawIndexedPrimitive + 0x93);  // Renderer_LeaveOptionalGuard
     edi = word20;
     ebp = word1C;
     esi = word18;
@@ -133,11 +133,11 @@ atB240C4:
     if (ecx == 0) goto atB24100;
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x20);
-    enter(c, entry - 0x24, eax, 0xB240D5u);
+    enter(c, entry - 0x24, eax, game::exe::fn::render::BSP_D3D9Renderer_DrawIndexedPrimitive + 0xC5);
     if (edi <= eax) goto atB24100;
     ecx = memory<u32>(esi + 0x1774);
     if (memory<u32>(ecx + 0x54) != 0x40000001u) goto atB24100;
-    { const u8 left = memory<u8>(0x108D6DCu), right = 0, result = u8(left - right); zero = result == 0; }
+    { const u8 left = memory<u8>(game::exe::var::render::guardFlag), right = 0, result = u8(left - right); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
     if (zero) goto atB24146;
     edx = word14;
@@ -158,8 +158,8 @@ atB24100:
     word3C = edx;
     word40 = eax;
     eax = memory<u32>(ecx + 0x148);
-    enter(c, entry - 0x40, eax, 0xB24129u);
-    { const u8 left = memory<u8>(0x108D6DCu), right = 0, result = u8(left - right); zero = result == 0; }
+    enter(c, entry - 0x40, eax, game::exe::fn::render::BSP_D3D9Renderer_DrawIndexedPrimitive + 0x119);
+    { const u8 left = memory<u8>(game::exe::var::render::guardFlag), right = 0, result = u8(left - right); zero = result == 0; }
 atB24130:
     word4 = 0xFFFFFFFFu;
     if (zero) goto atB24146;
@@ -167,7 +167,7 @@ atB24130:
     word28 = ecx;
 atB2413F:
     ecx = ebp;
-    enter(c, entry - 0x28, 0xB33B00u, 0xB24146u);  // Renderer_LeaveOptionalGuard
+    enter(c, entry - 0x28, game::exe::fn::renderer::leaveOptionalGuard, game::exe::fn::render::BSP_D3D9Renderer_DrawIndexedPrimitive + 0x136);  // Renderer_LeaveOptionalGuard
 atB24146:
     ebx = word24;
 atB24147:
@@ -181,8 +181,8 @@ atB24149:
 }
 
 x32::Rep rows[] = {
-    {0xB20010, "lanec_render", "D3D9Renderer_HasAdapterMode", enter_B20010},
-    {0xB24010, "lanec_render", "D3D9Renderer_DrawIndexedPrimitive", enter_B24010},
+    {s32(game::exe::fn::render::BSP_D3D9Renderer_HasAdapterMode), "lanec_render", "D3D9Renderer_HasAdapterMode", enter_B20010},
+    {s32(game::exe::fn::render::BSP_D3D9Renderer_DrawIndexedPrimitive), "lanec_render", "D3D9Renderer_DrawIndexedPrimitive", enter_B24010},
 };
 const bool installed = install(rows);
 }  // namespace

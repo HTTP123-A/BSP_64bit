@@ -121,12 +121,12 @@ void VoiceMuteTable_Add(VoiceMuteTable* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x7026F0, "auto_sound", "VoiceSlot_Stop", GAME_MEMBER(VoiceSlot_Stop)},
-    {0x72B540, "auto_sound", "Gun_SetControlledAudioMix", GAME_MEMBER(Gun_SetControlledAudioMix)},
-    {0x735B50, "auto_sound", "SoundFrame_ServiceInline", GAME_STDCALL(SoundFrame_ServiceInline)},
-    {0x76C420, "auto_sound", "stamp_local_voice_time", GAME_STDCALL(stamp_local_voice_time)},
-    {0x7785D0, "auto_sound", "VoiceMuteTable_Find", GAME_MEMBER(VoiceMuteTable_Find)},
-    {0x778620, "auto_sound", "VoiceMuteTable_Add", GAME_MEMBER(VoiceMuteTable_Add)},
+    {EXE_ROW(fn::voice::stop), "auto_sound", "VoiceSlot_Stop", GAME_MEMBER(VoiceSlot_Stop)},
+    {EXE_ROW(fn::weapons::BSP_Gun_SetControlledAudioMix), "auto_sound", "Gun_SetControlledAudioMix", GAME_MEMBER(Gun_SetControlledAudioMix)},
+    {EXE_ROW(fn::sound::BSP_SoundFrame_ServiceInline), "auto_sound", "SoundFrame_ServiceInline", GAME_STDCALL(SoundFrame_ServiceInline)},
+    {EXE_ROW(fn::sound::stamp_local_voice_time), "auto_sound", "stamp_local_voice_time", GAME_STDCALL(stamp_local_voice_time)},
+    {EXE_ROW(fn::sound::BSP_VoiceMuteTable_Find), "auto_sound", "VoiceMuteTable_Find", GAME_MEMBER(VoiceMuteTable_Find)},
+    {EXE_ROW(fn::sound::BSP_VoiceMuteTable_Add), "auto_sound", "VoiceMuteTable_Add", GAME_MEMBER(VoiceMuteTable_Add)},
 };
 extern "C" const x32::Fn k3a_007026F0 = GAME_MEMBER(VoiceSlot_Stop); extern "C" void k3_007026F0(x32::Cpu& c) { k3a_007026F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072B540 = GAME_MEMBER(Gun_SetControlledAudioMix); extern "C" void k3_0072B540(x32::Cpu& c) { k3a_0072B540(c); }   // K3 direct target

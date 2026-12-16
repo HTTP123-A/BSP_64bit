@@ -88,7 +88,7 @@ WideString* WideString_CopyConstruct(WideString* self, WideString* src) {
 // 4C9680
 void FrontEndFrame_SelectDefault() {
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::FrontEndFrame_Select(-1, -1, -1, &string);
     string.destroy();
 }
@@ -96,7 +96,7 @@ void FrontEndFrame_SelectDefault() {
 // 4C9A00
 Screenshot* Screenshot_NextFramePath(Screenshot* self) {
     s32 global_E1899C = g_E1899C;
-    if (global_E1899C == 0) global_E1899C = 0xe18b1c;
+    if (global_E1899C == 0) global_E1899C = game::exe::var::data::data_E18B1C;
     u32 local[128]{};
     exe::FormatString512(local, kText_s_04d_scr_04d_png, global_E1899C, g_E08210, g_E188B8);
     ++g_E188B8;
@@ -236,7 +236,7 @@ void Game_BeginEngineMovie(Game* self) {
     string2.length = 0;
     string2.characters.address = 0;
     string2.assign(*string4);
-    string.construct(pointer<char>(0xCE3A70u));
+    string.construct(pointer<char>(game::exe::var::strings::dot));
     auto* characters = string.characters.get();
     String string3{};
     auto* substring = exe::NativeString_Substring(&string2, &string3, 0, exe::NativeString_ReverseFindHeader(&string2, &string, 0x7fffffff));
@@ -310,18 +310,18 @@ void Game_SetEndOfMissionMovie(Game* self, String* string, s32 arg2) {
 void enter_4CAC30(Cpu& c) { enterPrivate(c, 0, [&] { return Game_PumpFrontEndFrame(incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4C53E0, "auto_menu", "WideString_Resize", GAME_MEMBER(WideString_Resize)},
-    {0x4C8950, "auto_menu", "Game_SetCommandLineText", GAME_MEMBER(Game_SetCommandLineText)},
-    {0x4C8DD0, "auto_menu", "WideString_CopyConstruct", GAME_MEMBER(WideString_CopyConstruct)},
-    {0x4C9680, "auto_menu", "FrontEndFrame_SelectDefault", GAME_STDCALL(FrontEndFrame_SelectDefault)},
-    {0x4C9A00, "auto_menu", "Screenshot_NextFramePath", GAME_MEMBER(Screenshot_NextFramePath)},
-    {0x4C9CA0, "auto_menu", "Game_ApplyInGameInterface", GAME_MEMBER(Game_ApplyInGameInterface)},
-    {0x4CAC30, "auto_menu", "Game_PumpFrontEndFrame", enter_4CAC30},
-    {0x4CC3F0, "auto_menu", "EndOfMissionMovie_Construct", GAME_MEMBER(EndOfMissionMovie_Construct)},
-    {0x4CC460, "auto_menu", "FrontEndManager_PushInterfaceRequest", GAME_MEMBER(FrontEndManager_PushInterfaceRequest)},
-    {0x4CC650, "auto_menu", "LocalisedEntryVector_Destruct", GAME_MEMBER(LocalisedEntryVector_Destruct)},
-    {0x4CCE50, "auto_menu", "Game_BeginEngineMovie", GAME_MEMBER(Game_BeginEngineMovie)},
-    {0x4CD390, "auto_menu", "Game_SetEndOfMissionMovie", GAME_MEMBER(Game_SetEndOfMissionMovie)},
+    {EXE_ROW(fn::menu::resizeWide), "auto_menu", "WideString_Resize", GAME_MEMBER(WideString_Resize)},
+    {EXE_ROW(fn::hud::BSP_Game_SetCommandLineText), "auto_menu", "Game_SetCommandLineText", GAME_MEMBER(Game_SetCommandLineText)},
+    {EXE_ROW(fn::menu::copyWide), "auto_menu", "WideString_CopyConstruct", GAME_MEMBER(WideString_CopyConstruct)},
+    {EXE_ROW(fn::pause::leave), "auto_menu", "FrontEndFrame_SelectDefault", GAME_STDCALL(FrontEndFrame_SelectDefault)},
+    {EXE_ROW(fn::app::BSP_Screenshot_NextFramePath), "auto_menu", "Screenshot_NextFramePath", GAME_MEMBER(Screenshot_NextFramePath)},
+    {EXE_ROW(fn::mission::showMissionHud), "auto_menu", "Game_ApplyInGameInterface", GAME_MEMBER(Game_ApplyInGameInterface)},
+    {s32(game::exe::fn::app::BSP_Game_PumpFrontEndFrame), "auto_menu", "Game_PumpFrontEndFrame", enter_4CAC30},
+    {EXE_ROW(fn::script::BSP_EndOfMissionMovie_Construct), "auto_menu", "EndOfMissionMovie_Construct", GAME_MEMBER(EndOfMissionMovie_Construct)},
+    {EXE_ROW(fn::screen::open), "auto_menu", "FrontEndManager_PushInterfaceRequest", GAME_MEMBER(FrontEndManager_PushInterfaceRequest)},
+    {EXE_ROW(fn::other::BSP_LocalisedEntryVector_Destruct), "auto_menu", "LocalisedEntryVector_Destruct", GAME_MEMBER(LocalisedEntryVector_Destruct)},
+    {EXE_ROW(fn::menu::Game_BeginEngineMovie), "auto_menu", "Game_BeginEngineMovie", GAME_MEMBER(Game_BeginEngineMovie)},
+    {EXE_ROW(fn::script::BSP_Game_SetEndOfMissionMovie), "auto_menu", "Game_SetEndOfMissionMovie", GAME_MEMBER(Game_SetEndOfMissionMovie)},
 };
 extern "C" const x32::Fn k3a_004C53E0 = GAME_MEMBER(WideString_Resize); extern "C" void k3_004C53E0(x32::Cpu& c) { k3a_004C53E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C8950 = GAME_MEMBER(Game_SetCommandLineText); extern "C" void k3_004C8950(x32::Cpu& c) { k3a_004C8950(c); }   // K3 direct target

@@ -48,7 +48,7 @@ bool ParticleType_LoadTexture(ParticleType* self, s32 extra, ParticleTexture* pa
                 for (;;) {
                     exe::ParticleTexture_ConstructFrameName(&particleTexture2, particleTexture, value);
                     auto* particleTexture_4 = particleTexture2.particleTexture_4.get();
-                    if (!particleTexture_4) particleTexture_4 = pointer<ParticleTexture>(0xF8D37C);
+                    if (!particleTexture_4) particleTexture_4 = pointer<ParticleTexture>(game::exe::var::data::data_F8D37C);
                     auto* item2 = exe::TextureAtlas_FindItem(g_F8C26C, particleTexture_4);
                     leave = false;
                     if (!item2) break;
@@ -284,8 +284,8 @@ Object_13* TextureManager_LoadFromFile(String* string, s32 arg2) {
 void enter_B01350(Cpu& c) { enterPrivate(c, 1, [&] { return ParticleType_LoadTexture(incoming<ParticleType*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<ParticleTexture*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xB01350, "auto_effects", "ParticleType_LoadTexture", enter_B01350},
-    {0xB2C2D0, "auto_effects", "TextureManager_LoadFromFile", GAME_STDCALL(TextureManager_LoadFromFile)},
+    {s32(game::exe::fn::render::BSP_ParticleType_LoadTexture), "auto_effects", "ParticleType_LoadTexture", enter_B01350},
+    {EXE_ROW(fn::effects::TextureManager_LoadFromFile), "auto_effects", "TextureManager_LoadFromFile", GAME_STDCALL(TextureManager_LoadFromFile)},
 };
 const bool installed = install(rows);
 }  // namespace

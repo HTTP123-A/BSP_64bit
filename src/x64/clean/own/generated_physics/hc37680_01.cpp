@@ -10,7 +10,7 @@ s32 DYN_TaskManager_WorkerEntry(void* manager) {
 }
 
 x32::Rep rows[] = {
-    {0xC37680, "auto_physics", "DYN_TaskManager_WorkerEntry", GAME_STDCALL(DYN_TaskManager_WorkerEntry)},
+    {EXE_ROW(fn::ai::DYN_TaskManager_WorkerEntry_00C37680), "auto_physics", "DYN_TaskManager_WorkerEntry", GAME_STDCALL(DYN_TaskManager_WorkerEntry)},
 };
 const bool installed = install(rows);
 }  // namespace

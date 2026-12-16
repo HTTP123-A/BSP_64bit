@@ -24,8 +24,8 @@ u8 SoundEvent_IsCompleted(SoundEvent* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA891F0, "auto_sound", "SoundEvent_SetPaused", GAME_MEMBER(SoundEvent_SetPaused)},
-    {0xA89210, "auto_sound", "SoundEvent_IsCompleted", GAME_MEMBER(SoundEvent_IsCompleted)},
+    {EXE_ROW(fn::sound::SoundEvent_SetPaused), "auto_sound", "SoundEvent_SetPaused", GAME_MEMBER(SoundEvent_SetPaused)},
+    {EXE_ROW(fn::sound::SoundEvent_IsCompleted), "auto_sound", "SoundEvent_IsCompleted", GAME_MEMBER(SoundEvent_IsCompleted)},
 };
 const bool installed = install(rows);
 }  // namespace

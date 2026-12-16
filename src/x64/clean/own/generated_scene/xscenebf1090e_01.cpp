@@ -260,17 +260,17 @@ PhysicalPendingRecord* PhysicalPendingRecord_Assign(PhysicalPendingRecord* self,
 }
 
 x32::Rep rows[] = {
-    {0xBF1090, "auto_scene", "Substream_IsSourceOpen", enter_BF1090},
-    {0xBF10A0, "auto_scene", "Substream_GetLength", GAME_MEMBER(Substream_GetLength)},
-    {0xBF10E0, "auto_scene", "Substream_SeekAbsoluteSource", GAME_MEMBER(Substream_SeekAbsoluteSource)},
-    {0xBF1130, "auto_scene", "Substream_ConstructAdoptingSource", GAME_MEMBER(Substream_ConstructAdoptingSource)},
-    {0xBF11C0, "auto_scene", "Substream_Destroy", GAME_MEMBER(Substream_Destroy)},
-    {0xBF2980, "auto_scene", "ErrorContextMap_EraseSubtree", GAME_MEMBER(ErrorContextMap_EraseSubtree)},
-    {0xBF3430, "auto_scene", "NativePhysicalProviderPool_TrimEmptyBlocks", GAME_MEMBER(NativePhysicalProviderPool_TrimEmptyBlocks)},
-    {0xBF34D0, "auto_scene", "PhysicalProviderPool_AcquireSlot", GAME_MEMBER(PhysicalProviderPool_AcquireSlot)},
-    {0xBF36D0, "auto_scene", "PhysicalDirectory_FindIndexedName", GAME_MEMBER(PhysicalDirectory_FindIndexedName)},
-    {0xBF3C10, "auto_scene", "PhysicalReadRequest_CopyConstruct", GAME_MEMBER(PhysicalReadRequest_CopyConstruct)},
-    {0xBF3D00, "auto_scene", "PhysicalPendingRecord_Assign", GAME_MEMBER(PhysicalPendingRecord_Assign)},
+    {s32(game::exe::fn::files::BSP_Substream_IsSourceOpen), "auto_scene", "Substream_IsSourceOpen", enter_BF1090},
+    {EXE_ROW(fn::scene::Substream_GetLength), "auto_scene", "Substream_GetLength", GAME_MEMBER(Substream_GetLength)},
+    {EXE_ROW(fn::scene::Substream_SeekAbsoluteSource), "auto_scene", "Substream_SeekAbsoluteSource", GAME_MEMBER(Substream_SeekAbsoluteSource)},
+    {EXE_ROW(fn::files::BSP_Substream_ConstructAdoptingSource), "auto_scene", "Substream_ConstructAdoptingSource", GAME_MEMBER(Substream_ConstructAdoptingSource)},
+    {EXE_ROW(fn::scene::Substream_Destroy), "auto_scene", "Substream_Destroy", GAME_MEMBER(Substream_Destroy)},
+    {EXE_ROW(fn::hud::BSP_ErrorContextMap_EraseSubtree), "auto_scene", "ErrorContextMap_EraseSubtree", GAME_MEMBER(ErrorContextMap_EraseSubtree)},
+    {EXE_ROW(fn::scene::NativePhysicalProviderPool_TrimEmptyBlocks), "auto_scene", "NativePhysicalProviderPool_TrimEmptyBlocks", GAME_MEMBER(NativePhysicalProviderPool_TrimEmptyBlocks)},
+    {EXE_ROW(fn::other::BSP_PhysicalProviderPool_AcquireSlot), "auto_scene", "PhysicalProviderPool_AcquireSlot", GAME_MEMBER(PhysicalProviderPool_AcquireSlot)},
+    {EXE_ROW(fn::scene::PhysicalDirectory_FindIndexedName), "auto_scene", "PhysicalDirectory_FindIndexedName", GAME_MEMBER(PhysicalDirectory_FindIndexedName)},
+    {EXE_ROW(fn::other::BSP_PhysicalReadRequest_CopyConstruct), "auto_scene", "PhysicalReadRequest_CopyConstruct", GAME_MEMBER(PhysicalReadRequest_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_PhysicalPendingRecord_Assign), "auto_scene", "PhysicalPendingRecord_Assign", GAME_MEMBER(PhysicalPendingRecord_Assign)},
 };
 extern "C" const x32::Fn k3a_00BF1130 = GAME_MEMBER(Substream_ConstructAdoptingSource); extern "C" void k3_00BF1130(x32::Cpu& c) { k3a_00BF1130(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF2980 = GAME_MEMBER(ErrorContextMap_EraseSubtree); extern "C" void k3_00BF2980(x32::Cpu& c) { k3a_00BF2980(c); }   // K3 direct target

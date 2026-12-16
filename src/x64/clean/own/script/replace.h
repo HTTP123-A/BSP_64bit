@@ -2,11 +2,12 @@
 #pragma once
 #include "types.h"
 #include "../shared/game.h"
+#include "../exe/addresses.h"
 
 namespace lua_cpp {
-inline void* luaToUserData(LuaState* L, int32_t index) { return fastcall<void*, 0xA67910>(L, word(index)); }
-inline const void* luaToPointer(LuaState* L, int32_t index) { return fastcall<const void*, 0xA67950>(L, word(index)); }
-inline void luaPushPointer(LuaState* L, const void* pointer) { fastcall<void, 0xA67BE0>(L, addressOf(pointer)); }
+inline void* luaToUserData(LuaState* L, int32_t index) { return fastcall<void*, ::game::exe::fn::script::luaToUserDataCall>(L, word(index)); }
+inline const void* luaToPointer(LuaState* L, int32_t index) { return fastcall<const void*, ::game::exe::fn::lua::topointer>(L, word(index)); }
+inline void luaPushPointer(LuaState* L, const void* pointer) { fastcall<void, ::game::exe::fn::script::pushUserdata>(L, addressOf(pointer)); }
 }  // namespace lua_cpp
 #define REPLACE_MODULE(module, rows) \
     static const bool done_##module = game::install(rows); \

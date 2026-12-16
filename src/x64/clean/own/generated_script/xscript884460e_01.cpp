@@ -119,12 +119,12 @@ s32* lua_key_construct_text(s32* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x884460, "auto_script", "lua_key_less", GAME_MEMBER(lua_key_less)},
-    {0x8844F0, "auto_script", "MissionLuaHost_ReleaseMachine", GAME_MEMBER(MissionLuaHost_ReleaseMachine)},
-    {0x884660, "auto_script", "variant_map_lower_bound", GAME_MEMBER(variant_map_lower_bound)},
-    {0x8849B0, "auto_script", "MissionLuaVariant_InitializeRaw20", GAME_MEMBER(MissionLuaVariant_InitializeRaw20)},
-    {0x884BE0, "auto_script", "MissionLuaHost_Initialize", GAME_MEMBER(MissionLuaHost_Initialize)},
-    {0x884D90, "auto_script", "lua_key_construct_text", GAME_MEMBER(lua_key_construct_text)},
+    {EXE_ROW(fn::script::lua_key_less_00884460), "auto_script", "lua_key_less", GAME_MEMBER(lua_key_less)},
+    {EXE_ROW(fn::script::BSP_MissionLuaHost_ReleaseMachine), "auto_script", "MissionLuaHost_ReleaseMachine", GAME_MEMBER(MissionLuaHost_ReleaseMachine)},
+    {EXE_ROW(fn::script::variant_map_lower_bound), "auto_script", "variant_map_lower_bound", GAME_MEMBER(variant_map_lower_bound)},
+    {EXE_ROW(fn::script::BSP_MissionLuaVariant_InitializeRaw20), "auto_script", "MissionLuaVariant_InitializeRaw20", GAME_MEMBER(MissionLuaVariant_InitializeRaw20)},
+    {EXE_ROW(fn::script::BSP_MissionLuaHost_Initialize), "auto_script", "MissionLuaHost_Initialize", GAME_MEMBER(MissionLuaHost_Initialize)},
+    {EXE_ROW(fn::script::lua_key_construct_text_00884d90), "auto_script", "lua_key_construct_text", GAME_MEMBER(lua_key_construct_text)},
 };
 extern "C" const x32::Fn k3a_00884460 = GAME_MEMBER(lua_key_less); extern "C" void k3_00884460(x32::Cpu& c) { k3a_00884460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008844F0 = GAME_MEMBER(MissionLuaHost_ReleaseMachine); extern "C" void k3_008844F0(x32::Cpu& c) { k3a_008844F0(c); }   // K3 direct target

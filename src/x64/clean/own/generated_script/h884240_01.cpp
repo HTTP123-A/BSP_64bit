@@ -11,7 +11,7 @@ void FormatSelfKey(u32 to, u32 format) {
 }
 
 x32::Rep rows[] = {
-    {0x884240, "auto_script", "FormatSelfKey", GAME_CDECL(FormatSelfKey)},
+    {EXE_ROW(fn::script::BSP_MissionLua_FormatSelfKey), "auto_script", "FormatSelfKey", GAME_CDECL(FormatSelfKey)},
 };
 extern "C" const x32::Fn k3a_00884240 = GAME_CDECL(FormatSelfKey); extern "C" void k3_00884240(x32::Cpu& c) { k3a_00884240(c); }   // K3 direct target
 const bool installed = install(rows);

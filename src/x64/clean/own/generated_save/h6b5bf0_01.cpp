@@ -140,7 +140,7 @@ void MissionSave_EncodeTableByCStringKey(const String* parentPath, u32 key, s32,
 }
 
 x32::Rep rows[] = {
-    {0x6B5BF0, "auto_save", "MissionSave_EncodeTableByCStringKey", GAME_REGISTERS(MissionSave_EncodeTableByCStringKey)},
+    {EXE_ROW(fn::save::MissionSave_EncodeTableByCStringKey), "auto_save", "MissionSave_EncodeTableByCStringKey", GAME_REGISTERS(MissionSave_EncodeTableByCStringKey)},
 };
 const bool installed = install(rows);
 }  // namespace

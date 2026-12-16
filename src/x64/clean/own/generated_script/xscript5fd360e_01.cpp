@@ -8,15 +8,15 @@ namespace {
 // 5FD360
 void HudPauseScreen_RunLuaCommand(s32 arg1, s32 arg2) {
     if (arg1 != 0) {
-        const s32 value = arg2 != 0 ? arg2 : 0xe19684;
+        const s32 value = arg2 != 0 ? arg2 : s32(game::exe::var::data::data_E19684);
         s32 value2{};
         s32 value3{};
         if (exe::LuaMachine_RunString(g_E188A8->field_1A08->luaMachine_4, value, 0, 0, 2) == 0) {
-            value3 = arg2 != 0 ? arg2 : 0xe19684;
+            value3 = arg2 != 0 ? arg2 : s32(game::exe::var::data::data_E19684);
             value2 = kText_s_lua_parancs_vegrehajtva_az_ingame_paus;
         }
         else {
-            value3 = arg2 != 0 ? arg2 : 0xe19684;
+            value3 = arg2 != 0 ? arg2 : s32(game::exe::var::data::data_E19684);
             value2 = kText_Nem_sikerult_vegrehajtani_a_s_lua_paranc;
         }
         exe::function_4254B0(value3, value2, value3);
@@ -39,8 +39,8 @@ float ResponseCurve_Evaluate(ResponseCurve* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x5FD360, "auto_script", "HudPauseScreen_RunLuaCommand", GAME_STDCALL(HudPauseScreen_RunLuaCommand)},
-    {0x6057E0, "auto_script", "ResponseCurve_Evaluate", GAME_MEMBER(ResponseCurve_Evaluate)},
+    {EXE_ROW(fn::script::BSP_HudPauseScreen_RunLuaCommand), "auto_script", "HudPauseScreen_RunLuaCommand", GAME_STDCALL(HudPauseScreen_RunLuaCommand)},
+    {EXE_ROW(fn::script::BSP_ResponseCurve_Evaluate), "auto_script", "ResponseCurve_Evaluate", GAME_MEMBER(ResponseCurve_Evaluate)},
 };
 extern "C" const x32::Fn k3a_005FD360 = GAME_STDCALL(HudPauseScreen_RunLuaCommand); extern "C" void k3_005FD360(x32::Cpu& c) { k3a_005FD360(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006057E0 = GAME_MEMBER(ResponseCurve_Evaluate); extern "C" void k3_006057E0(x32::Cpu& c) { k3a_006057E0(c); }   // K3 direct target

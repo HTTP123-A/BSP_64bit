@@ -26,9 +26,9 @@ UnknownResourceItem* UnknownResourceItem_ScalarDeletingDestructor(UnknownResourc
 }
 
 x32::Rep rows[] = {
-    {0xB868A0, "lanec_scene", "ResourceItem_NoOp_PopFour", GAME_STDCALL(ResourceItem_NoOp_PopFour)},
-    {0xB86900, "lanec_scene", "function_B86900", GAME_MEMBER(function_B86900)},
-    {0xB86990, "lanec_scene", "UnknownResourceItem_ScalarDeletingDestructor", GAME_MEMBER(UnknownResourceItem_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::scene::ResourceItem_NoOp_PopFour), "lanec_scene", "ResourceItem_NoOp_PopFour", GAME_STDCALL(ResourceItem_NoOp_PopFour)},
+    {EXE_ROW(fn::scene::function_B86900), "lanec_scene", "function_B86900", GAME_MEMBER(function_B86900)},
+    {EXE_ROW(fn::scene::UnknownResourceItem_ScalarDeletingDestructor), "lanec_scene", "UnknownResourceItem_ScalarDeletingDestructor", GAME_MEMBER(UnknownResourceItem_ScalarDeletingDestructor)},
 };
 const bool installed = install(rows);
 }  // namespace

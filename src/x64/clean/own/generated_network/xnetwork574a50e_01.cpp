@@ -435,7 +435,7 @@ void MultiSessionBrowserScreen_UpdateSelectedRow(s32 value) {
                         exe::NativeString_Assign(&string7, *result3);
                         exe::GuiText_SetEllipsizedSource(childByName, 2, &string7, -1.0f, 1);
                         string7.destroy();
-                        exe::NativeString_Assign(&string7, 0xce7898);
+                        exe::NativeString_Assign(&string7, s32(game::exe::var::rdata::rdata_CE7898));
                         auto* concat = exe::NativeString_Concat(exe::NativeString_FromInt(&string8, pointer<SessionRecord>(length5)->field_28), &string, &string7);
                         auto* concatInt = exe::NativeString_ConcatInt(concat, &string3, pointer<SessionRecord>(length5)->field_2C);
                         exe::GuiText_SetLocalisedSource(string2.length, 9, concatInt, 0);
@@ -466,23 +466,23 @@ void MultiSessionBrowserScreen_UpdateSelectedRow(s32 value) {
                             return;
                         }
                         if (!(g_E194A8 & 1)) {
-                            global<u32>(0xE194A8) |= 1;
+                            global<u32>(game::exe::var::data::data_E194A8) |= 1;
                             g_E19498 = 1.0f;
                             g_E1949C = 0.0f;
                             g_E194A0 = 0.0f;
                             g_E194A4 = 1.0f;
                         }
-                        callVirtual(pointer<void>(at<s32>(&string, 8)), 20, {0xE19498u});
+                        callVirtual(pointer<void>(at<s32>(&string, 8)), 20, {game::exe::var::data::data_E19498});
                         if (!(g_E194A8 & 1)) {
-                            global<u32>(0xE194A8) |= 1;
+                            global<u32>(game::exe::var::data::data_E194A8) |= 1;
                             g_E19498 = 1.0f;
                             g_E1949C = 0.0f;
                             g_E194A0 = 0.0f;
                             g_E194A4 = 1.0f;
                         }
-                        callVirtual(pointer<void>(childByName), 20, {0xE19498u});
+                        callVirtual(pointer<void>(childByName), 20, {game::exe::var::data::data_E19498});
                         if (!(g_E194A8 & 1)) {
-                            global<u32>(0xE194A8) |= 1;
+                            global<u32>(game::exe::var::data::data_E194A8) |= 1;
                             g_E19498 = 1.0f;
                             g_E1949C = 0.0f;
                             g_E194A0 = 0.0f;
@@ -490,7 +490,7 @@ void MultiSessionBrowserScreen_UpdateSelectedRow(s32 value) {
                         }
                         length2 = string2.length;
                         object = pointer<Object_34>(at<s32>(pointer<char>(length2), 0));
-                        value2 = 0xe19498;
+                        value2 = game::exe::var::data::data_E19498;
                         call(u32(object->field_50), length2, {value2});
                         return;
                     }
@@ -518,30 +518,30 @@ void MultiSessionBrowserScreen_UpdateSelectedRow(s32 value) {
     exe::GuiWidget_FindChildByName(at<s32>(pointer<char>(value), 620), &string2, 1);
     string2.destroy();
     if (!(g_E19494 & 1)) {
-        global<u32>(0xE19494) |= 1;
+        global<u32>(game::exe::var::data::data_E19494) |= 1;
         g_E19484 = 0.5f;
         g_E19488 = 0.5f;
         g_E1948C = 0.5f;
         g_E19490 = 1.0f;
     }
-    callVirtual(pointer<void>(string3.length), 20, {0xE19484u});
+    callVirtual(pointer<void>(string3.length), 20, {game::exe::var::data::data_E19484});
     if (!(g_E19494 & 1)) {
-        global<u32>(0xE19494) |= 1;
+        global<u32>(game::exe::var::data::data_E19494) |= 1;
         g_E19484 = 0.5f;
         g_E19488 = 0.5f;
         g_E1948C = 0.5f;
         g_E19490 = 1.0f;
     }
-    callVirtual(pointer<void>(childByName2), 20, {0xE19484u});
+    callVirtual(pointer<void>(childByName2), 20, {game::exe::var::data::data_E19484});
     if (!(g_E19494 & 1)) {
-        global<u32>(0xE19494) |= 1;
+        global<u32>(game::exe::var::data::data_E19494) |= 1;
         g_E19484 = 0.5f;
         g_E19488 = 0.5f;
         g_E1948C = 0.5f;
         g_E19490 = 1.0f;
     }
     object = pointer<Object_34>(at<s32>(pointer<char>(length2), 0));
-    value2 = 0xe19484;
+    value2 = game::exe::var::data::data_E19484;
     call(u32(object->field_50), length2, {value2});
 }
 
@@ -620,7 +620,7 @@ void MultiSessionBrowserScreen_RefreshRowDetails(char* self, SessionRecord* sess
                                 for (;;) {
                                     auto* copyConstruct = exe::NativeString_CopyConstruct(&string2, characters);
                                     s32 value_42 = copyConstruct->field_4;
-                                    if (value_42 == 0) value_42 = 0xe194ac;
+                                    if (value_42 == 0) value_42 = game::exe::var::data::data_E194AC;
                                     const s32 result8 = exe::function_BF8417(value_42);
                                     const s32 characters2 = string2.characters.address;
                                     value8 = (value8 & 0xFFFFFFu) | (result8 != result->field_24) * 0x1000000;
@@ -778,7 +778,7 @@ void MultiSessionBrowserScreen_RefreshRowDetails(char* self, SessionRecord* sess
                         value11 = 0;
                     }
                     else {
-                        exe::GuiText_SetLocalisedCString(at<s32>(self, 196), result, 0xceed40, 1);
+                        exe::GuiText_SetLocalisedCString(at<s32>(self, 196), result, s32(game::exe::var::rdata::rdata_CEED40), 1);
                         callVirtual(pointer<void>(at<s32>(self, 220)), 13, {0});
                         value11 = 1;
                     }
@@ -792,14 +792,14 @@ void MultiSessionBrowserScreen_RefreshRowDetails(char* self, SessionRecord* sess
                         value14 = 0;
                     }
                     else {
-                        exe::GuiText_SetLocalisedCString(at<s32>(self, 204), result, 0xceed40, 1);
+                        exe::GuiText_SetLocalisedCString(at<s32>(self, 204), result, s32(game::exe::var::rdata::rdata_CEED40), 1);
                         callVirtual(pointer<void>(at<s32>(self, 224)), 13, {0});
                         value14 = 1;
                     }
                     callVirtual(pointer<void>(at<s32>(self, 204)), 13, {value14});
                     auto* singleton2 = exe::MultiLobbyOptionRegistry_GetSingleton(0);
                     if (u32(result->field_90) <= singleton2->field_B8) {
-                        exe::GuiText_SetLocalisedCString(at<s32>(self, 216), result, 0xceed40, 1);
+                        exe::GuiText_SetLocalisedCString(at<s32>(self, 216), result, s32(game::exe::var::rdata::rdata_CEED40), 1);
                         callVirtual(pointer<void>(at<s32>(self, 228)), 13, {0});
                         s32* p2 = pointer<s32>(at<s32>(pointer<u8>(at<s32>(self, 216)), 0) + 52);
                         const s32 result18 = callVirtual<s32>(g_F8A2FC.get(), 102);
@@ -861,7 +861,7 @@ void MultiSessionBrowserScreen_RefreshRowDetails(char* self, SessionRecord* sess
             }
         }
     }
-    exe::GuiText_SetLocalisedCString(at<s32>(self, 208), sessionRecord, 0xceed40, 1);
+    exe::GuiText_SetLocalisedCString(at<s32>(self, 208), sessionRecord, s32(game::exe::var::rdata::rdata_CEED40), 1);
     callVirtual(pointer<void>(at<s32>(self, 160)), 34, {0, 0, 1.0f});
     GuiIcon* guiIcon5 = pointer<GuiIcon>(at<s32>(self, 160));
     at<float>(&string3, 28) = 0.0f;
@@ -875,13 +875,13 @@ void MultiSessionBrowserScreen_RefreshRowDetails(char* self, SessionRecord* sess
     guiIcon5->field_124 = value17;
     callVirtual(guiIcon5, 35 /* RebuildCurrentState */);
     callVirtual(pointer<void>(at<s32>(self, 156)), 13, {1});
-    exe::GuiText_SetLocalisedCString(at<s32>(self, 196), sessionRecord, 0xceed40, 1);
+    exe::GuiText_SetLocalisedCString(at<s32>(self, 196), sessionRecord, s32(game::exe::var::rdata::rdata_CEED40), 1);
     callVirtual(pointer<void>(at<s32>(self, 220)), 13, {0});
     callVirtual(pointer<void>(at<s32>(self, 196)), 13, {1});
-    exe::GuiText_SetLocalisedCString(at<s32>(self, 204), sessionRecord, 0xceed40, 1);
+    exe::GuiText_SetLocalisedCString(at<s32>(self, 204), sessionRecord, s32(game::exe::var::rdata::rdata_CEED40), 1);
     callVirtual(pointer<void>(at<s32>(self, 224)), 13, {0});
     callVirtual(pointer<void>(at<s32>(self, 204)), 13, {1});
-    exe::GuiText_SetLocalisedCString(at<s32>(self, 216), sessionRecord, 0xceed40, 1);
+    exe::GuiText_SetLocalisedCString(at<s32>(self, 216), sessionRecord, s32(game::exe::var::rdata::rdata_CEED40), 1);
     callVirtual(pointer<void>(at<s32>(self, 228)), 13, {0});
     s32* p5 = pointer<s32>(at<s32>(pointer<u8>(at<s32>(self, 216)), 0) + 52);
     const s32 result20 = callVirtual<s32>(g_F8A2FC.get(), 102);
@@ -895,7 +895,7 @@ void SessionBrowserRow_SetConnectionIcons(SessionBrowserRow* self, s32 value) {
     String& string = string_.part;
     string.length = value;
     at<s32>(&string, 8) = addressOf(self);
-    auto* object = pointer<Object_50>(0xE08738);
+    auto* object = pointer<Object_50>(game::exe::var::data::data_E08738);
     s32 value2 = 0;
     String string2{};
     String string3{};
@@ -937,16 +937,16 @@ void SessionBrowserRow_SetConnectionIcons(SessionBrowserRow* self, s32 value) {
             ++value2;
         }
         object = advance(object, 4);
-    } while (s32(addressOf(object)) < 0xe0874c);
+    } while (s32(addressOf(object)) < s32(game::exe::var::data::data_E0874C));
     const s32 value4 = value2 >= 2 ? value2 < 4 : 2;
-    auto* object6 = pointer<Object_52>(0xE08738);
+    auto* object6 = pointer<Object_52>(game::exe::var::data::data_E08738);
     for (;;) {
         const s32 value_0 = object6->field_0;
         string.construct(pointer<char>(value_0));
         callVirtual(pointer<void>(exe::GuiWidget_FindChildByName(at<s32>(&string, 8), &string, 1)), 34, {value4, 0, 1.0f});
         string.destroy();
         object6 = advance(object6, 4);
-        if (s32(addressOf(object6)) >= 0xe0874c) return;
+        if (s32(addressOf(object6)) >= s32(game::exe::var::data::data_E0874C)) return;
     }
 }
 
@@ -954,18 +954,18 @@ void SessionBrowserRow_SetConnectionIcons(SessionBrowserRow* self, s32 value) {
 void enter_577650(Cpu& c) { enterPrivate(c, 0, [&] { return MultiSessionBrowserScreen_RefreshRowDetails(incoming<char*>(c.ecx), incoming<SessionRecord*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x574A50, "auto_network", "TMPL_SessionRecord_IntroSortLoop", GAME_REGISTERS(TMPL_SessionRecord_IntroSortLoop)},
-    {0x574BA0, "auto_network", "function_574BA0", GAME_MEMBER(function_574BA0)},
-    {0x575940, "auto_network", "function_575940", GAME_MEMBER(function_575940)},
-    {0x5759B0, "auto_network", "function_5759B0", GAME_MEMBER(function_5759B0)},
-    {0x575A20, "auto_network", "function_575A20", GAME_MEMBER(function_575A20)},
-    {0x575E80, "auto_network", "function_575E80", GAME_MEMBER(function_575E80)},
-    {0x575FD0, "auto_network", "function_575FD0", GAME_MEMBER(function_575FD0)},
-    {0x5769E0, "auto_network", "MultiLobbyOptionRegistry_Construct", GAME_MEMBER(MultiLobbyOptionRegistry_Construct)},
-    {0x576BE0, "auto_network", "MultiSessionBrowserScreen_RecordPassesFilters", GAME_MEMBER(MultiSessionBrowserScreen_RecordPassesFilters)},
-    {0x576D20, "auto_network", "MultiSessionBrowserScreen_UpdateSelectedRow", GAME_MEMBER(MultiSessionBrowserScreen_UpdateSelectedRow)},
-    {0x577650, "auto_network", "MultiSessionBrowserScreen_RefreshRowDetails", enter_577650},
-    {0x578320, "auto_network", "SessionBrowserRow_SetConnectionIcons", GAME_REGISTERS(SessionBrowserRow_SetConnectionIcons)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_IntroSortLoop_00574a50), "auto_network", "TMPL_SessionRecord_IntroSortLoop", GAME_REGISTERS(TMPL_SessionRecord_IntroSortLoop)},
+    {EXE_ROW(fn::network::fn_574BA0), "auto_network", "function_574BA0", GAME_MEMBER(function_574BA0)},
+    {EXE_ROW(fn::network::fn_575940), "auto_network", "function_575940", GAME_MEMBER(function_575940)},
+    {EXE_ROW(fn::network::fn_5759B0), "auto_network", "function_5759B0", GAME_MEMBER(function_5759B0)},
+    {EXE_ROW(fn::network::function_575A20), "auto_network", "function_575A20", GAME_MEMBER(function_575A20)},
+    {EXE_ROW(fn::network::fn_575E80), "auto_network", "function_575E80", GAME_MEMBER(function_575E80)},
+    {EXE_ROW(fn::network::fn_575FD0), "auto_network", "function_575FD0", GAME_MEMBER(function_575FD0)},
+    {EXE_ROW(fn::network::MultiLobbyOptionRegistry_Construct), "auto_network", "MultiLobbyOptionRegistry_Construct", GAME_MEMBER(MultiLobbyOptionRegistry_Construct)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_RecordPassesFilter), "auto_network", "MultiSessionBrowserScreen_RecordPassesFilters", GAME_MEMBER(MultiSessionBrowserScreen_RecordPassesFilters)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_UpdateSelectedRow), "auto_network", "MultiSessionBrowserScreen_UpdateSelectedRow", GAME_MEMBER(MultiSessionBrowserScreen_UpdateSelectedRow)},
+    {s32(game::exe::fn::network::BSP_MultiSessionBrowserScreen_RefreshRowDetails), "auto_network", "MultiSessionBrowserScreen_RefreshRowDetails", enter_577650},
+    {EXE_ROW(fn::hud::BSP_SessionBrowserRow_SetConnectionIcons), "auto_network", "SessionBrowserRow_SetConnectionIcons", GAME_REGISTERS(SessionBrowserRow_SetConnectionIcons)},
 };
 extern "C" const x32::Fn k3a_00574BA0 = GAME_MEMBER(function_574BA0); extern "C" void k3_00574BA0(x32::Cpu& c) { k3a_00574BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00575940 = GAME_MEMBER(function_575940); extern "C" void k3_00575940(x32::Cpu& c) { k3a_00575940(c); }   // K3 direct target

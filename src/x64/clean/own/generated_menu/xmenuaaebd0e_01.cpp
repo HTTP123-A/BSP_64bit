@@ -16,7 +16,7 @@ void function_AAEBD0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -132,7 +132,7 @@ void function_AAF820(Object_4* self, u32, String* string, u32 arg3, s32 arg4) {
             const s32 value4 = s32(self->field_8.address - addressOf(child_4)) / 20;
             value3 = value4;
         }
-        if (u32(0xccccccc - value3) < arg3) exe::function_AAEB60();
+        if (u32(s32(maxItems(20)) - value3) < arg3) exe::function_AAEB60();
         s32 value5{};
         if (!child_4) {
             value5 = 0;
@@ -163,7 +163,7 @@ void function_AAF820(Object_4* self, u32, String* string, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value11 = value >> 1;
-            u32 value12 = u32(0xccccccc - value11) >= value ? u32(s32(value) + value11) : 0u;
+            u32 value12 = u32(s32(maxItems(20)) - value11) >= value ? u32(s32(value) + value11) : 0u;
             s32 value13{};
             if (!child_4) {
                 value13 = 0;
@@ -225,7 +225,7 @@ void function_AAFB20(Object_5* self, u32, s32 arg2, u32 arg3, s32 arg4) {
             const s32 value4 = (self->field_8 - value_4) / 36;
             value3 = value4;
         }
-        if (u32(0x71c71c7 - value3) < arg3) exe::function_AAEBD0();
+        if (u32(s32(maxItems(36)) - value3) < arg3) exe::function_AAEBD0();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -256,7 +256,7 @@ void function_AAFB20(Object_5* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value12 = value >> 1;
-            u32 value13 = u32(0x71c71c7 - value12) >= value ? u32(s32(value) + value12) : 0u;
+            u32 value13 = u32(s32(maxItems(36)) - value12) >= value ? u32(s32(value) + value12) : 0u;
             s32 value14{};
             if (value_4 == 0) {
                 value14 = 0;
@@ -317,18 +317,18 @@ GuiMovie* GuiMovie_Construct(GuiMovie* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAAEBD0, "auto_menu", "function_AAEBD0", GAME_STDCALL(function_AAEBD0)},
-    {0xAAEC40, "auto_menu", "function_AAEC40", GAME_CDECL(function_AAEC40)},
-    {0xAAECA0, "auto_menu", "function_AAECA0", GAME_CDECL(function_AAECA0)},
-    {0xAAEE60, "auto_menu", "function_AAEE60", GAME_REGISTERS(function_AAEE60)},
-    {0xAAF160, "auto_menu", "function_AAF160", GAME_REGISTERS(function_AAF160)},
-    {0xAAF4A0, "auto_menu", "function_AAF4A0", GAME_MEMBER(function_AAF4A0)},
-    {0xAAF4E0, "auto_menu", "function_AAF4E0", GAME_MEMBER(function_AAF4E0)},
-    {0xAAF580, "auto_menu", "function_AAF580", GAME_MEMBER(function_AAF580)},
-    {0xAAF620, "auto_menu", "function_AAF620", GAME_MEMBER(function_AAF620)},
-    {0xAAF820, "auto_menu", "function_AAF820", GAME_MEMBER(function_AAF820)},
-    {0xAAFB20, "auto_menu", "function_AAFB20", GAME_MEMBER(function_AAFB20)},
-    {0xAAFE20, "auto_menu", "GuiMovie_Construct", GAME_MEMBER(GuiMovie_Construct)},
+    {EXE_ROW(fn::menu::fn_AAEBD0), "auto_menu", "function_AAEBD0", GAME_STDCALL(function_AAEBD0)},
+    {EXE_ROW(fn::menu::fn_AAEC40), "auto_menu", "function_AAEC40", GAME_CDECL(function_AAEC40)},
+    {EXE_ROW(fn::menu::fn_AAECA0), "auto_menu", "function_AAECA0", GAME_CDECL(function_AAECA0)},
+    {EXE_ROW(fn::menu::fn_AAEE60), "auto_menu", "function_AAEE60", GAME_REGISTERS(function_AAEE60)},
+    {EXE_ROW(fn::menu::fn_AAF160), "auto_menu", "function_AAF160", GAME_REGISTERS(function_AAF160)},
+    {EXE_ROW(fn::menu::fn_AAF4A0), "auto_menu", "function_AAF4A0", GAME_MEMBER(function_AAF4A0)},
+    {EXE_ROW(fn::menu::fn_AAF4E0), "auto_menu", "function_AAF4E0", GAME_MEMBER(function_AAF4E0)},
+    {EXE_ROW(fn::menu::fn_AAF580), "auto_menu", "function_AAF580", GAME_MEMBER(function_AAF580)},
+    {EXE_ROW(fn::menu::fn_AAF620), "auto_menu", "function_AAF620", GAME_MEMBER(function_AAF620)},
+    {EXE_ROW(fn::menu::fn_AAF820), "auto_menu", "function_AAF820", GAME_MEMBER(function_AAF820)},
+    {EXE_ROW(fn::menu::fn_AAFB20), "auto_menu", "function_AAFB20", GAME_MEMBER(function_AAFB20)},
+    {EXE_ROW(fn::menu::GuiMovie_Construct), "auto_menu", "GuiMovie_Construct", GAME_MEMBER(GuiMovie_Construct)},
 };
 extern "C" const x32::Fn k3a_00AAEBD0 = GAME_STDCALL(function_AAEBD0); extern "C" void k3_00AAEBD0(x32::Cpu& c) { k3a_00AAEBD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AAEC40 = GAME_CDECL(function_AAEC40); extern "C" void k3_00AAEC40(x32::Cpu& c) { k3a_00AAEC40(c); }   // K3 direct target

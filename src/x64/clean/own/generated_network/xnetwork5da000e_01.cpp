@@ -97,9 +97,9 @@ void MultiGameLobby_ConfirmLeave(MultiGameLobby* self) {
             exe::MultiGameLobby_LeaveToMenu(self);
             return;
         }
-        exe::NativeString_Assign(&string3, 0xce3a0c);
+        exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(&string2, kText_FE_multi_lobby_serverleaveconfirm);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton, 1, &string2, 1, kFunction_PromptResult_CloseGame, 0, &string3, 0, 0, string.length, string.characters, 1);
         string2.destroy();
@@ -111,9 +111,9 @@ void MultiGameLobby_ConfirmLeave(MultiGameLobby* self) {
         length2 = string3.length;
     }
     else {
-        exe::NativeString_Assign(&string5, 0xce3a0c);
+        exe::NativeString_Assign(&string5, s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(&string4, kText_FE_multi_lobby_clientleaveconfirm);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton2, 1, &string4, 1, kFunction_PromptResult_LeaveLobby, 0, &string5, 0, 0, string.length, string.characters, 1);
         string4.destroy();
@@ -140,7 +140,7 @@ void function_5DA4C0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -333,17 +333,17 @@ Object_37* function_5DF0F0(Object_36* self, Object_36* object, Object_37* object
 // ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
-    {0x5DA000, "auto_network", "MultiGameLobbyScreen_OnListSelect", GAME_MEMBER(MultiGameLobbyScreen_OnListSelect)},
-    {0x5DA210, "auto_network", "MultiGameLobby_ConfirmLeave", GAME_MEMBER(MultiGameLobby_ConfirmLeave)},
-    {0x5DA4C0, "auto_network", "function_5DA4C0", GAME_STDCALL(function_5DA4C0)},
-    {0x5DA670, "auto_network", "function_5DA670", GAME_MEMBER(function_5DA670)},
-    {0x5DACA0, "auto_network", "LobbyMapEntry_Destruct", GAME_MEMBER(LobbyMapEntry_Destruct)},
-    {0x5DADB0, "auto_network", "function_5DADB0", GAME_MEMBER(function_5DADB0)},
-    {0x5DAF10, "auto_network", "LobbyMapEntry_CopyConstruct", GAME_MEMBER(LobbyMapEntry_CopyConstruct)},
-    {0x5DECA0, "auto_network", "MultiGameLobby_RefreshMapIfChanged", GAME_MEMBER(MultiGameLobby_RefreshMapIfChanged)},
-    {0x5DEE40, "auto_network", "function_5DEE40", GAME_MEMBER(function_5DEE40)},
-    {0x5DEF80, "auto_network", "function_5DEF80", GAME_CDECL(function_5DEF80)},
-    {0x5DF0F0, "auto_network", "function_5DF0F0", GAME_REGISTERS(function_5DF0F0)},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_OnListSelect), "auto_network", "MultiGameLobbyScreen_OnListSelect", GAME_MEMBER(MultiGameLobbyScreen_OnListSelect)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_ConfirmLeave), "auto_network", "MultiGameLobby_ConfirmLeave", GAME_MEMBER(MultiGameLobby_ConfirmLeave)},
+    {EXE_ROW(fn::network::fn_5DA4C0), "auto_network", "function_5DA4C0", GAME_STDCALL(function_5DA4C0)},
+    {EXE_ROW(fn::network::fn_5DA670), "auto_network", "function_5DA670", GAME_MEMBER(function_5DA670)},
+    {EXE_ROW(fn::network::BSP_LobbyMapEntry_Destruct), "auto_network", "LobbyMapEntry_Destruct", GAME_MEMBER(LobbyMapEntry_Destruct)},
+    {EXE_ROW(fn::network::fn_5DADB0), "auto_network", "function_5DADB0", GAME_MEMBER(function_5DADB0)},
+    {EXE_ROW(fn::network::BSP_LobbyMapEntry_CopyConstruct), "auto_network", "LobbyMapEntry_CopyConstruct", GAME_MEMBER(LobbyMapEntry_CopyConstruct)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_RefreshMapIfChanged), "auto_network", "MultiGameLobby_RefreshMapIfChanged", GAME_MEMBER(MultiGameLobby_RefreshMapIfChanged)},
+    {EXE_ROW(fn::network::fn_5DEE40), "auto_network", "function_5DEE40", GAME_MEMBER(function_5DEE40)},
+    {EXE_ROW(fn::network::fn_5DEF80), "auto_network", "function_5DEF80", GAME_CDECL(function_5DEF80)},
+    {EXE_ROW(fn::network::fn_5DF0F0), "auto_network", "function_5DF0F0", GAME_REGISTERS(function_5DF0F0)},
 };
 extern "C" const x32::Fn k3a_005DA4C0 = GAME_STDCALL(function_5DA4C0); extern "C" void k3_005DA4C0(x32::Cpu& c) { k3a_005DA4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005DA670 = GAME_MEMBER(function_5DA670); extern "C" void k3_005DA670(x32::Cpu& c) { k3a_005DA670(c); }   // K3 direct target

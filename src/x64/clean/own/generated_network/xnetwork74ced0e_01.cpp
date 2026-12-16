@@ -64,13 +64,13 @@ at74D04A:
     eax = memory<u32>(eax + 0x20);
 at74D04D:
     word48 = eax;
-    enter(c, entry - 0x48, 0x927850u, 0x74D053u);  // UnitHasRoleSlotValue
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_UnitHasRoleSlotValue, game::exe::fn::other::BSP_LandVehicle_ReplicateSync + 0x23);  // UnitHasRoleSlotValue
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
     part<u8>(word34, 0) = u8(u8(eax));
     eax = 0x64u;
     word48 = eax;
     word30 = x0.u[0];
-    { const u32 bits = memory<u32>(0xCFFD60u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFFD60); x0 = {}; x0.u[0] = bits; }
     ecx = eax - 0x50;
     edx = eax - 0x58;
     edi = eax - 0x5F;
@@ -81,17 +81,17 @@ at74D04D:
     word50 = ecx;
     word28 = x0.u[0];
     ecx = word28;
-    { const u32 bits = memory<u32>(0xCE3804u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3804); x0 = {}; x0.u[0] = bits; }
     word54 = ecx;
     word58 = edx;
     word20 = x0.u[0];
     edx = word20;
-    { const u32 bits = memory<u32>(0xCE397Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE397C); x0 = {}; x0.u[0] = bits; }
     word5C = edx;
     word60 = edi;
     word18 = x0.u[0];
     eax = word18;
-    { const u32 bits = memory<u32>(0xCE386Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE386C); x0 = {}; x0.u[0] = bits; }
     word64 = eax;
     eax = word34;
     word68 = ebx;
@@ -107,7 +107,7 @@ at74D04D:
     word78 = eax;
     word7C = ecx;
     word80 = esi;
-    enter(c, entry - 0x80, 0x77B280u, 0x74D0EEu);  // Replication_BuildSyncDelta
+    enter(c, entry - 0x80, game::exe::fn::other::BSP_Replication_BuildSyncDelta, game::exe::fn::other::BSP_LandVehicle_ReplicateSync + 0xBE);  // Replication_BuildSyncDelta
     edi = word44;
     esi = word40;
     ebp = word3C;
@@ -195,7 +195,7 @@ void MetricsSystem_SetSessionId(MetricsSystem* self, s32 id, char* host) {
         } while (false);
         string.destroy();
     }
-    auto* p = characters ? characters : pointer<char>(0xE1AED8);
+    auto* p = characters ? characters : pointer<char>(game::exe::var::data::data_E1AED8);
     auto* object = as<Object_9>(self->items_1CE);
     s32 p2{};
     do {
@@ -212,18 +212,18 @@ void MetricsSystem_SetSessionId(MetricsSystem* self, s32 id, char* host) {
 }
 
 x32::Rep rows[] = {
-    {0x74CED0, "auto_network", "SessionMessage_GRNDVEHICLE_CREATE_VSlot2C_IsSync", GAME_STDCALL(SessionMessage_GRNDVEHICLE_CREATE_VSlot2C_IsSync)},
-    {0x74CEF0, "auto_network", "land_vehicle_message_write", GAME_MEMBER(land_vehicle_message_write)},
-    {0x74CF00, "auto_network", "land_vehicle_message_read", GAME_MEMBER(land_vehicle_message_read)},
-    {0x74CF70, "auto_network", "SessionMessage_GRNDVEHICLE_CREATE_IsType", GAME_STDCALL(SessionMessage_GRNDVEHICLE_CREATE_IsType)},
-    {0x74CFD0, "auto_network", "SessionMessage_GRND_VEHICLE_SYNC_IsType", GAME_STDCALL(SessionMessage_GRND_VEHICLE_SYNC_IsType)},
-    {0x74D030, "auto_network", "LandVehicle_ReplicateSync", enter_74D030},
-    {0x74D100, "auto_network", "LandVehicle_SendSyncMessage", GAME_MEMBER(LandVehicle_SendSyncMessage)},
-    {0x74D230, "auto_network", "LandVehicle_ApplySyncMessage", GAME_MEMBER(LandVehicle_ApplySyncMessage)},
-    {0x74EB00, "auto_network", "SessionMessage_SHIP_SINK_IsType", GAME_STDCALL(SessionMessage_SHIP_SINK_IsType)},
-    {0x752B90, "auto_network", "SessionMessage_METRICSSESSION_Destroy", GAME_MEMBER(SessionMessage_METRICSSESSION_Destroy)},
-    {0x752BF0, "auto_network", "SessionMessage_METRICSSESSION_IsType", GAME_STDCALL(SessionMessage_METRICSSESSION_IsType)},
-    {0x753350, "auto_network", "MetricsSystem_SetSessionId", GAME_MEMBER(MetricsSystem_SetSessionId)},
+    {EXE_ROW(fn::network::SessionMessage_GRNDVEHICLE_CREATE_VSlot2C_IsSync), "auto_network", "SessionMessage_GRNDVEHICLE_CREATE_VSlot2C_IsSync", GAME_STDCALL(SessionMessage_GRNDVEHICLE_CREATE_VSlot2C_IsSync)},
+    {EXE_ROW(fn::network::land_vehicle_message_write), "auto_network", "land_vehicle_message_write", GAME_MEMBER(land_vehicle_message_write)},
+    {EXE_ROW(fn::network::land_vehicle_message_read), "auto_network", "land_vehicle_message_read", GAME_MEMBER(land_vehicle_message_read)},
+    {EXE_ROW(fn::network::SessionMessage_GRNDVEHICLE_CREATE_IsType), "auto_network", "SessionMessage_GRNDVEHICLE_CREATE_IsType", GAME_STDCALL(SessionMessage_GRNDVEHICLE_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_GRND_VEHICLE_SYNC_IsType), "auto_network", "SessionMessage_GRND_VEHICLE_SYNC_IsType", GAME_STDCALL(SessionMessage_GRND_VEHICLE_SYNC_IsType)},
+    {s32(game::exe::fn::other::BSP_LandVehicle_ReplicateSync), "auto_network", "LandVehicle_ReplicateSync", enter_74D030},
+    {EXE_ROW(fn::network::LandVehicle_SendSyncMessage), "auto_network", "LandVehicle_SendSyncMessage", GAME_MEMBER(LandVehicle_SendSyncMessage)},
+    {EXE_ROW(fn::network::LandVehicle_ApplySyncMessage), "auto_network", "LandVehicle_ApplySyncMessage", GAME_MEMBER(LandVehicle_ApplySyncMessage)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SINK_IsType), "auto_network", "SessionMessage_SHIP_SINK_IsType", GAME_STDCALL(SessionMessage_SHIP_SINK_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_METRICSSESSION_Destroy), "auto_network", "SessionMessage_METRICSSESSION_Destroy", GAME_MEMBER(SessionMessage_METRICSSESSION_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage_METRICSSESSION_IsType), "auto_network", "SessionMessage_METRICSSESSION_IsType", GAME_STDCALL(SessionMessage_METRICSSESSION_IsType)},
+    {EXE_ROW(fn::network::BSP_MetricsSystem_SetSessionId), "auto_network", "MetricsSystem_SetSessionId", GAME_MEMBER(MetricsSystem_SetSessionId)},
 };
 extern "C" const x32::Fn k3a_00753350 = GAME_MEMBER(MetricsSystem_SetSessionId); extern "C" void k3_00753350(x32::Cpu& c) { k3a_00753350(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -17,10 +17,10 @@ void enter_84DA30(Cpu& c) {
 at84DA40:
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x71D480u, 0x84DA48u);  // CommandControllerBase_Destruct_0071d480
+    enter(c, entry - 4, game::exe::fn::director::destructBase, game::exe::fn::shared::fn_84DA30 + 0x18);  // CommandControllerBase_Destruct_0071d480
     if ((part<u8>(arg1, 0) & 1) == 0) goto at84DA58;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x84DA55u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_84DA30 + 0x25);  // _free
 at84DA58:
     eax = esi;
     esi = word4;
@@ -28,7 +28,7 @@ at84DA58:
 }
 
 x32::Rep rows[] = {
-    {0x84DA30, "auto_mixed", "sub_84DA30", enter_84DA30},
+    {s32(game::exe::fn::shared::fn_84DA30), "auto_mixed", "sub_84DA30", enter_84DA30},
 };
 const bool installed = install(rows);
 }  // namespace

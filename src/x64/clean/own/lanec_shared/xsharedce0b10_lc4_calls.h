@@ -6,6 +6,6 @@
 namespace game::xsharedce0b10_lc4 {
 
 namespace exe {
-inline s32 GuiModelPool_Destroy(Word self) { return call<s32>(0xACBF70, self); }
+inline s32 GuiModelPool_Destroy(Word self) { return call<s32>(game::exe::fn::models::BSP_GuiModelPool_Destroy, self); }
 }
 }

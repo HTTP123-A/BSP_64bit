@@ -4,9 +4,9 @@
 #include "xrendercd8060_lc3_types.h"
 
 namespace game::xrendercd8060_lc3 {
-constexpr u32 kFunction_PointLightPool_DestroyStatic = 0xCE0EA0;
+constexpr u32 kFunction_PointLightPool_DestroyStatic = game::exe::fn::render::BSP_PointLightPool_DestroyStatic;
 namespace exe {
-inline s32 PointLightPool_Initialize(Word self) { return call<s32>(0xB7B690, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 PointLightPool_Initialize(Word self) { return call<s32>(game::exe::fn::render::BSP_PointLightPool_Initialize, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

@@ -205,7 +205,7 @@ void MultiMenu_Init(MultiMenu* self) {
     exe::NativeString_Resize(&string, 0, 1);
     auto* characters = string.characters.get();
     MultiMainMenuScreen* length2 = pointer<MultiMainMenuScreen>(string.length);
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), addressOf(advance(length2, 1)));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), addressOf(advance(length2, 1)));
     do {
         auto* object = &g_E188A8->onlineName;
         if (!characters) {
@@ -392,18 +392,18 @@ void airbase_set_slot_write(SessionMessage* self, BitCursor* bitCursor) {
 }
 
 x32::Rep rows[] = {
-    {0x688C70, "auto_network", "MultiMenu_LeaveToMainInterface", GAME_MEMBER(MultiMenu_LeaveToMainInterface)},
-    {0x689030, "auto_network", "MultiMenu_OpenPauseInterface", GAME_MEMBER(MultiMenu_OpenPauseInterface)},
-    {0x6890B0, "auto_network", "MultiMenu_UpdateOnlineInterface", GAME_MEMBER(MultiMenu_UpdateOnlineInterface)},
-    {0x689510, "auto_network", "MultiMenu_Activate", GAME_MEMBER(MultiMenu_Activate)},
-    {0x689540, "auto_network", "MultiMenu_Init", GAME_MEMBER(MultiMenu_Init)},
-    {0x695C50, "auto_network", "function_695C50", GAME_MEMBER(function_695C50)},
-    {0x695E40, "auto_network", "Observer_PurgeLocked", GAME_MEMBER(Observer_PurgeLocked)},
-    {0x6BC3E0, "auto_network", "SessionMessage_AIRBASE_DOLAUNCHSLOT_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_DOLAUNCHSLOT_ConstructForRead)},
-    {0x6BC410, "auto_network", "SessionMessage_AIRBASE_DOLAUNCHSLOT_IsType", GAME_STDCALL(SessionMessage_AIRBASE_DOLAUNCHSLOT_IsType)},
-    {0x6BD800, "auto_network", "SessionMessage_AIRBASE_SETSLOT_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SETSLOT_Construct)},
-    {0x6BD890, "auto_network", "SessionMessage_AIRBASE_SETSLOT_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SETSLOT_IsType)},
-    {0x6BD8C0, "auto_network", "airbase_set_slot_write", GAME_MEMBER(airbase_set_slot_write)},
+    {EXE_ROW(fn::hud::BSP_MultiMenu_LeaveToMainInterface), "auto_network", "MultiMenu_LeaveToMainInterface", GAME_MEMBER(MultiMenu_LeaveToMainInterface)},
+    {EXE_ROW(fn::hud::BSP_MultiMenu_OpenPauseInterface), "auto_network", "MultiMenu_OpenPauseInterface", GAME_MEMBER(MultiMenu_OpenPauseInterface)},
+    {EXE_ROW(fn::hud::BSP_MultiMenu_UpdateOnlineInterface), "auto_network", "MultiMenu_UpdateOnlineInterface", GAME_MEMBER(MultiMenu_UpdateOnlineInterface)},
+    {EXE_ROW(fn::network::MultiMenu_Activate), "auto_network", "MultiMenu_Activate", GAME_MEMBER(MultiMenu_Activate)},
+    {EXE_ROW(fn::network::MultiMenu_Init), "auto_network", "MultiMenu_Init", GAME_MEMBER(MultiMenu_Init)},
+    {EXE_ROW(fn::network::fn_695C50), "auto_network", "function_695C50", GAME_MEMBER(function_695C50)},
+    {EXE_ROW(fn::other::BSP_Observer_PurgeLocked_00695e40), "auto_network", "Observer_PurgeLocked", GAME_MEMBER(Observer_PurgeLocked)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_DOLAUNCHSLOT_ConstructFor), "auto_network", "SessionMessage_AIRBASE_DOLAUNCHSLOT_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_DOLAUNCHSLOT_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_DOLAUNCHSLOT_IsType), "auto_network", "SessionMessage_AIRBASE_DOLAUNCHSLOT_IsType", GAME_STDCALL(SessionMessage_AIRBASE_DOLAUNCHSLOT_IsType)},
+    {EXE_ROW(fn::planes::slotIsSetMessage), "auto_network", "SessionMessage_AIRBASE_SETSLOT_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SETSLOT_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_AIRBASE_SETSLOT_IsType), "auto_network", "SessionMessage_AIRBASE_SETSLOT_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SETSLOT_IsType)},
+    {EXE_ROW(fn::network::airbase_set_slot_write), "auto_network", "airbase_set_slot_write", GAME_MEMBER(airbase_set_slot_write)},
 };
 extern "C" const x32::Fn k3a_00688C70 = GAME_MEMBER(MultiMenu_LeaveToMainInterface); extern "C" void k3_00688C70(x32::Cpu& c) { k3a_00688C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00689030 = GAME_MEMBER(MultiMenu_OpenPauseInterface); extern "C" void k3_00689030(x32::Cpu& c) { k3a_00689030(c); }   // K3 direct target

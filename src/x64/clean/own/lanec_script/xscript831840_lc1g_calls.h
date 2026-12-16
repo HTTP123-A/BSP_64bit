@@ -5,124 +5,124 @@
 #include "xscript831840_lc1g_types.h"
 
 namespace game::xscript831840_lc1g {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_ShipClass = 0xD099B0;   // table of functions
-constexpr u32 kText_BowParticle = 0xD09BC8;   // "BowParticle"
-constexpr u32 kText_BowWave = 0xD09BC0;   // "BowWave"
-constexpr u32 kText_CameraDistanceFront = 0xD09C54;   // "CameraDistanceFront"
-constexpr u32 kText_CameraDistanceSide = 0xD09C40;   // "CameraDistanceSide"
-constexpr u32 kText_CameraDistanceVertical = 0xD09C28;   // "CameraDistanceVertical"
-constexpr u32 kText_CameraMinHeight = 0xD09C18;   // "CameraMinHeight"
-constexpr u32 kText_Camos = 0xD09B24;   // "Camos"
-constexpr u32 kText_CaptainCameraHeight = 0xD09C68;   // "CaptainCameraHeight"
-constexpr u32 kText_CapturePower = 0xD05220;   // "CapturePower"
-constexpr u32 kText_CollisionMaxSpeedDamage = 0xD09D04;   // "CollisionMaxSpeedDamage"
-constexpr u32 kText_DamageSmoke = 0xD09B98;   // "DamageSmoke"
-constexpr u32 kText_DamageThreshold = 0xD09C7C;   // "DamageThreshold"
-constexpr u32 kText_DamageToDeath = 0xD09C08;   // "DamageToDeath"
-constexpr u32 kText_DamagedGFXRemove = 0xD09A80;   // "DamagedGFXRemove"
-constexpr u32 kText_DeathEfx = 0xD09CA0;   // "DeathEfx"
-constexpr u32 kText_Effect = 0xD09B84;   // "Effect"
-constexpr u32 kText_ExplosionEfx = 0xCE44AC;   // "ExplosionEfx"
-constexpr u32 kText_ExplosionTypes = 0xD09B60;   // "ExplosionTypes"
-constexpr u32 kText_Fire = 0xCE7310;   // "Fire"
-constexpr u32 kText_FireDamagePerFireTick = 0xD09AA4;   // "FireDamagePerFireTick"
-constexpr u32 kText_Flag = 0xD09B78;   // "Flag"
-constexpr u32 kText_Flags = 0xD09A68;   // "Flags"
-constexpr u32 kText_Funnels = 0xD09A70;   // "Funnels"
-constexpr u32 kText_GunColor = 0xD09B08;   // "GunColor"
-constexpr u32 kText_HackShipHeightAdd = 0xD09A18;   // "HackShipHeightAdd"
-constexpr u32 kText_HackShipRotationAdd = 0xD09A2C;   // "HackShipRotationAdd"
-constexpr u32 kText_HoD = 0xD09B80;   // "HoD"
-constexpr u32 kText_Hull = 0xD09B58;   // "Hull"
-constexpr u32 kText_Idle = 0xD09B70;   // "Idle"
-constexpr u32 kText_InnerExplosionEfx = 0xD09A54;   // "InnerExplosionEfx"
-constexpr u32 kText_KamikazeBlastDamage = 0xD09CE0;   // "KamikazeBlastDamage"
-constexpr u32 kText_KamikazeBlastRange = 0xD09CCC;   // "KamikazeBlastRange"
-constexpr u32 kText_KamikazeDamage = 0xD09CF4;   // "KamikazeDamage"
-constexpr u32 kText_LSClassId = 0xD09AFC;   // "LSClassId"
-constexpr u32 kText_LSPoints = 0xD09AF0;   // "LSPoints"
-constexpr u32 kText_LSReload = 0xD09AE4;   // "LSReload"
-constexpr u32 kText_LandVehicleclasses = 0xCE6710;   // "LandVehicleclasses"
-constexpr u32 kText_LandingShip = 0xCEB7BC;   // "LandingShip"
-constexpr u32 kText_LandingShipAmount = 0xD09AD0;   // "LandingShipAmount"
-constexpr u32 kText_LandingShipCoolDown = 0xD09ABC;   // "LandingShipCoolDown"
-constexpr u32 kText_MaxAccel = 0xD09D28;   // "MaxAccel"
-constexpr u32 kText_MaxNumber = 0xD09B8C;   // "MaxNumber"
-constexpr u32 kText_MaxRotAngle = 0xD09D58;   // "MaxRotAngle"
-constexpr u32 kText_MaxRotAngleChangeRatio = 0xD09D40;   // "MaxRotAngleChangeRatio"
-constexpr u32 kText_MaxSpeed = 0xD09D34;   // "MaxSpeed"
-constexpr u32 kText_MaxTorpedoStock = 0xD09A94;   // "MaxTorpedoStock"
-constexpr u32 kText_PumpTimeToEmpty = 0xD09BEC;   // "PumpTimeToEmpty"
-constexpr u32 kText_Retardation = 0xD09D1C;   // "Retardation"
-constexpr u32 kText_RotorParticle = 0xD09BA4;   // "RotorParticle"
-constexpr u32 kText_RotorSpd = 0xD09CAC;   // "RotorSpd"
-constexpr u32 kText_RotorSpdTurnDiff = 0xD09CB8;   // "RotorSpdTurnDiff"
-constexpr u32 kText_Segments = 0xD09B3C;   // "Segments"
-constexpr u32 kText_Slots = 0xD09A78;   // "Slots"
-constexpr u32 kText_Smoke = 0xCE72E4;   // "Smoke"
-constexpr u32 kText_SoldierTypes = 0xCE6700;   // "SoldierTypes"
-constexpr u32 kText_StructuralDamageEfx = 0xD09A40;   // "StructuralDamageEfx"
-constexpr u32 kText_TextureRemaps = 0xD09B14;   // "TextureRemaps"
-constexpr u32 kText_TimeToDeath = 0xD09BFC;   // "TimeToDeath"
-constexpr u32 kText_Traffic = 0xD09B34;   // "Traffic"
-constexpr u32 kText_UnderwaterArmour = 0xD09C8C;   // "UnderwaterArmour"
-constexpr u32 kText_WaterForceMultiplier = 0xD09BD4;   // "WaterForceMultiplier"
-constexpr u32 kText_WaterLineRatio = 0xD09B48;   // "WaterLineRatio"
-constexpr u32 kText_WaveStern = 0xD09BB4;   // "WaveStern"
-constexpr u32 kText_anims = 0xCE66EC;   // "anims"
-constexpr u32 kText_pathID = 0xD05378;   // "pathID"
-constexpr u32 kText_posID = 0xD09B2C;   // "posID"
-constexpr u32 kText_templates = 0xCE66F4;   // "templates"
-inline Ref<EnumTable>& g_E1867C = global<Ref<EnumTable>>(0xE1867C);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_ShipClass = game::exe::var::rdata::rdata_D099B0;   // table of functions
+constexpr u32 kText_BowParticle = game::exe::var::text::BowParticle;   // "BowParticle"
+constexpr u32 kText_BowWave = game::exe::var::text::BowWave;   // "BowWave"
+constexpr u32 kText_CameraDistanceFront = game::exe::var::text::CameraDistanceFront;   // "CameraDistanceFront"
+constexpr u32 kText_CameraDistanceSide = game::exe::var::text::CameraDistanceSide;   // "CameraDistanceSide"
+constexpr u32 kText_CameraDistanceVertical = game::exe::var::text::CameraDistanceVertical;   // "CameraDistanceVertical"
+constexpr u32 kText_CameraMinHeight = game::exe::var::text::CameraMinHeight;   // "CameraMinHeight"
+constexpr u32 kText_Camos = game::exe::var::text::Camos;   // "Camos"
+constexpr u32 kText_CaptainCameraHeight = game::exe::var::text::CaptainCameraHeight;   // "CaptainCameraHeight"
+constexpr u32 kText_CapturePower = game::exe::var::text::CapturePower;   // "CapturePower"
+constexpr u32 kText_CollisionMaxSpeedDamage = game::exe::var::text::CollisionMaxSpeedDamage;   // "CollisionMaxSpeedDamage"
+constexpr u32 kText_DamageSmoke = game::exe::var::text::DamageSmoke;   // "DamageSmoke"
+constexpr u32 kText_DamageThreshold = game::exe::var::text::DamageThreshold;   // "DamageThreshold"
+constexpr u32 kText_DamageToDeath = game::exe::var::text::DamageToDeath;   // "DamageToDeath"
+constexpr u32 kText_DamagedGFXRemove = game::exe::var::text::DamagedGFXRemove;   // "DamagedGFXRemove"
+constexpr u32 kText_DeathEfx = game::exe::var::text::DeathEfx;   // "DeathEfx"
+constexpr u32 kText_Effect = game::exe::var::text::Effect_D09B84;   // "Effect"
+constexpr u32 kText_ExplosionEfx = game::exe::var::text::ExplosionEfx;   // "ExplosionEfx"
+constexpr u32 kText_ExplosionTypes = game::exe::var::text::ExplosionTypes;   // "ExplosionTypes"
+constexpr u32 kText_Fire = game::exe::var::text::Fire;   // "Fire"
+constexpr u32 kText_FireDamagePerFireTick = game::exe::var::text::FireDamagePerFireTick;   // "FireDamagePerFireTick"
+constexpr u32 kText_Flag = game::exe::var::text::Flag;   // "Flag"
+constexpr u32 kText_Flags = game::exe::var::text::Flags;   // "Flags"
+constexpr u32 kText_Funnels = game::exe::var::text::Funnels;   // "Funnels"
+constexpr u32 kText_GunColor = game::exe::var::text::GunColor;   // "GunColor"
+constexpr u32 kText_HackShipHeightAdd = game::exe::var::text::HackShipHeightAdd;   // "HackShipHeightAdd"
+constexpr u32 kText_HackShipRotationAdd = game::exe::var::text::HackShipRotationAdd;   // "HackShipRotationAdd"
+constexpr u32 kText_HoD = game::exe::var::text::HoD;   // "HoD"
+constexpr u32 kText_Hull = game::exe::var::text::Hull;   // "Hull"
+constexpr u32 kText_Idle = game::exe::var::text::Idle;   // "Idle"
+constexpr u32 kText_InnerExplosionEfx = game::exe::var::text::InnerExplosionEfx;   // "InnerExplosionEfx"
+constexpr u32 kText_KamikazeBlastDamage = game::exe::var::text::KamikazeBlastDamage;   // "KamikazeBlastDamage"
+constexpr u32 kText_KamikazeBlastRange = game::exe::var::text::KamikazeBlastRange;   // "KamikazeBlastRange"
+constexpr u32 kText_KamikazeDamage = game::exe::var::text::KamikazeDamage;   // "KamikazeDamage"
+constexpr u32 kText_LSClassId = game::exe::var::text::LSClassId;   // "LSClassId"
+constexpr u32 kText_LSPoints = game::exe::var::text::LSPoints;   // "LSPoints"
+constexpr u32 kText_LSReload = game::exe::var::text::LSReload;   // "LSReload"
+constexpr u32 kText_LandVehicleclasses = game::exe::var::text::LandVehicleclasses;   // "LandVehicleclasses"
+constexpr u32 kText_LandingShip = game::exe::var::text::LandingShip;   // "LandingShip"
+constexpr u32 kText_LandingShipAmount = game::exe::var::text::LandingShipAmount;   // "LandingShipAmount"
+constexpr u32 kText_LandingShipCoolDown = game::exe::var::text::LandingShipCoolDown;   // "LandingShipCoolDown"
+constexpr u32 kText_MaxAccel = game::exe::var::text::MaxAccel;   // "MaxAccel"
+constexpr u32 kText_MaxNumber = game::exe::var::text::MaxNumber;   // "MaxNumber"
+constexpr u32 kText_MaxRotAngle = game::exe::var::text::MaxRotAngle;   // "MaxRotAngle"
+constexpr u32 kText_MaxRotAngleChangeRatio = game::exe::var::text::MaxRotAngleChangeRatio;   // "MaxRotAngleChangeRatio"
+constexpr u32 kText_MaxSpeed = game::exe::var::text::MaxSpeed;   // "MaxSpeed"
+constexpr u32 kText_MaxTorpedoStock = game::exe::var::text::MaxTorpedoStock;   // "MaxTorpedoStock"
+constexpr u32 kText_PumpTimeToEmpty = game::exe::var::text::PumpTimeToEmpty;   // "PumpTimeToEmpty"
+constexpr u32 kText_Retardation = game::exe::var::text::Retardation;   // "Retardation"
+constexpr u32 kText_RotorParticle = game::exe::var::text::RotorParticle;   // "RotorParticle"
+constexpr u32 kText_RotorSpd = game::exe::var::text::RotorSpd;   // "RotorSpd"
+constexpr u32 kText_RotorSpdTurnDiff = game::exe::var::text::RotorSpdTurnDiff;   // "RotorSpdTurnDiff"
+constexpr u32 kText_Segments = game::exe::var::text::Segments;   // "Segments"
+constexpr u32 kText_Slots = game::exe::var::text::Slots;   // "Slots"
+constexpr u32 kText_Smoke = game::exe::var::text::Smoke;   // "Smoke"
+constexpr u32 kText_SoldierTypes = game::exe::var::text::SoldierTypes;   // "SoldierTypes"
+constexpr u32 kText_StructuralDamageEfx = game::exe::var::text::StructuralDamageEfx;   // "StructuralDamageEfx"
+constexpr u32 kText_TextureRemaps = game::exe::var::text::TextureRemaps;   // "TextureRemaps"
+constexpr u32 kText_TimeToDeath = game::exe::var::text::TimeToDeath;   // "TimeToDeath"
+constexpr u32 kText_Traffic = game::exe::var::text::Traffic;   // "Traffic"
+constexpr u32 kText_UnderwaterArmour = game::exe::var::text::UnderwaterArmour;   // "UnderwaterArmour"
+constexpr u32 kText_WaterForceMultiplier = game::exe::var::text::WaterForceMultiplier;   // "WaterForceMultiplier"
+constexpr u32 kText_WaterLineRatio = game::exe::var::text::WaterLineRatio;   // "WaterLineRatio"
+constexpr u32 kText_WaveStern = game::exe::var::text::WaveStern;   // "WaveStern"
+constexpr u32 kText_anims = game::exe::var::text::anims;   // "anims"
+constexpr u32 kText_pathID = game::exe::var::text::pathID;   // "pathID"
+constexpr u32 kText_posID = game::exe::var::text::posID;   // "posID"
+constexpr u32 kText_templates = game::exe::var::text::templates;   // "templates"
+inline Ref<EnumTable>& g_E1867C = global<Ref<EnumTable>>(game::exe::var::data::data_E1867C);
 namespace exe {
-inline s32 ShipClass_ResizeIdleRecords_placed(Word self, const void* arguments) { return callPlaced<s32>(0x82F8E0, {{&Cpu::ecx, self}}, {}, arguments); }
-inline s32 ShipClass_ResizeTrafficRecords_placed(Word self, Word a1, const void* arguments) { return callPlaced<s32>(0x82FD20, {{&Cpu::ecx, self}}, {a1}, arguments); }
-inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
-inline u8 LuaObject_IsNil(Word self) { return call<u8>(0xB65FB0, self); }
-inline bool LuaObject_IsNumber(Word self) { return call<bool>(0xB66050, self); }
-inline u8 LuaObject_IsTable(Word self) { return call<u8>(0xB661B0, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
-inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia<s32>(k3_00B66380, 0xB66380, self, {a1}); }
-inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, 0xB66420, 0, {a1}); }
-inline bool LuaObject_IsInteger(Word self) { return call<bool>(0xB66A60, self); }
-inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, 0xB67080, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(0xB67190, self, {a1, a2}); }
-inline s32 LuaObject_Assign(Word self, Word a1) { return call<s32>(0xB67690, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67720, self, {a1, a2}); }
-inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB677E0, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline s32 LuaObject_GetVector3(Word self, Word a1) { return call<s32>(0xB67A80, self, {a1}); }
-inline s32 LuaObject_GetFloat4(Word self, Word a1) { return call<s32>(0xB67C40, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline Object_29* GameSettings_GetSingleton(Word self) { return call<Object_29*>(0x424C40, self); }
-inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x441F30, self, {a1, a2, a3, a4}); }
-inline s32 function_442190(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
-inline float* WeatherFloatMap_LookupOrInsert(Word self, Word a1) { return callVia<float*>(k3_00444BE0, 0x444BE0, self, {a1}); }
-inline s32 PodPointerArray_Reserve(Word self, Word a1) { return call<s32>(0x4674F0, self, {a1}); }
-inline VehicleClass* EnumSymbol_ReadWord(Word self, Word ebx_, Word a1) { return callWith<VehicleClass*>(0x48E840, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline bool EnumSymbol_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(0x48E8D0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline EnumSymbol* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<EnumSymbol*>(0x48E960, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline float* function_499030(Word self, Word a1) { return callVia<float*>(k3_00499030, 0x499030, self, {a1}); }
-inline s32 TrafficRecord_ApplyFromLua(Word self, Word a1) { return callVia<s32>(k3_0049D4C0, 0x49D4C0, self, {a1}); }
-inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, 0x49F9B0, self); }
-inline s32 SoldierClass_GetOrLoad(Word self) { return callVia<s32>(k3_004B1400, 0x4B1400, self); }
-inline s32 function_4D17C0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004D17C0, 0x4D17C0, self, {a1, a2, a3, a4, a5}); }
-inline s32 RefCountedPointerVector_PushBack(Word self, Word a1) { return call<s32>(0x4D9C00, self, {a1}); }
-inline s32 NativeStringPair_Destruct(Word self) { return call<s32>(0x82AD20, self); }
-inline s32 NativeStringPair_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_0082B170, 0x82B170, self, {a1, a2}); }
-inline s32 function_82D7F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0082D7F0, 0x82D7F0, self, {a1, a2}); }
-inline s32 function_82E160(Word self, Word a1) { return call<s32>(0x82E160, self, {a1}); }
-inline s32 ShipIdleRecord_Construct(Word self) { return callVia<s32>(k3_0082E1F0, 0x82E1F0, self); }
-inline s32 EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00870CD0, 0x870CD0, self, edx_, {a1}); }
-inline s32 VehicleClass_ReadLuaFields(Word self, Word a1) { return call<s32>(0x960230, self, {a1}); }
-inline Object_25* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_25*>(0x964790, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 ShipClass_ResizeIdleRecords_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::ships::BSP_ShipClass_ResizeIdleRecords, {{&Cpu::ecx, self}}, {}, arguments); }
+inline s32 ShipClass_ResizeTrafficRecords_placed(Word self, Word a1, const void* arguments) { return callPlaced<s32>(game::exe::fn::ships::BSP_ShipClass_ResizeTrafficRecords, {{&Cpu::ecx, self}}, {a1}, arguments); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
+inline u8 LuaObject_IsNil(Word self) { return callVia<u8>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
+inline bool LuaObject_IsNumber(Word self) { return callVia<bool>(k3_00B66050, game::exe::fn::script::BSP_LuaObject_IsNumber, self); }
+inline u8 LuaObject_IsTable(Word self) { return callVia<u8>(k3_00B661B0, game::exe::fn::luaObject::isTable, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
+inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia<s32>(k3_00B66380, game::exe::fn::luaReference::getIntegerOrDefault, self, {a1}); }
+inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
+inline bool LuaObject_IsInteger(Word self) { return callVia<bool>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
+inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_Assign(Word self, Word a1) { return callVia<s32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B677E0, game::exe::fn::scriptArgs::argument, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_GetVector3(Word self, Word a1) { return callVia<s32>(k3_00B67A80, game::exe::fn::script::BSP_LuaObject_GetVector3, self, {a1}); }
+inline s32 LuaObject_GetFloat4(Word self, Word a1) { return callVia<s32>(k3_00B67C40, game::exe::fn::script::BSP_LuaObject_GetFloat4, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline Object_29* GameSettings_GetSingleton(Word self) { return call<Object_29*>(game::exe::fn::settings::get, self); }
+inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_441F30, self, {a1, a2, a3, a4}); }
+inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
+inline float* WeatherFloatMap_LookupOrInsert(Word self, Word a1) { return callVia<float*>(k3_00444BE0, game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, self, {a1}); }
+inline s32 PodPointerArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_004674F0, game::exe::fn::other::BSP_PodPointerArray_Reserve, self, {a1}); }
+inline VehicleClass* EnumSymbol_ReadWord(Word self, Word ebx_, Word a1) { return callWith<VehicleClass*>(game::exe::fn::other::BSP_EnumSymbol_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline bool EnumSymbol_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(game::exe::fn::other::BSP_EnumSymbol_Contains, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline EnumSymbol* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<EnumSymbol*>(game::exe::fn::other::BSP_EnumTable_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline float* function_499030(Word self, Word a1) { return callVia<float*>(k3_00499030, game::exe::fn::shared::fn_499030, self, {a1}); }
+inline s32 TrafficRecord_ApplyFromLua(Word self, Word a1) { return callVia<s32>(k3_0049D4C0, game::exe::fn::script::BSP_TrafficRecord_ApplyFromLua, self, {a1}); }
+inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, game::exe::fn::other::BSP_TrafficRecord_Construct, self); }
+inline s32 SoldierClass_GetOrLoad(Word self) { return callVia<s32>(k3_004B1400, game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, self); }
+inline s32 function_4D17C0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004D17C0, game::exe::fn::network::fn_4D17C0, self, {a1, a2, a3, a4, a5}); }
+inline s32 RefCountedPointerVector_PushBack(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_RefCountedPointerVector_PushBack, self, {a1}); }
+inline s32 NativeStringPair_Destruct(Word self) { return callVia<s32>(k3_0082AD20, game::exe::fn::other::BSP_NativeStringPair_Destruct, self); }
+inline s32 NativeStringPair_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_0082B170, game::exe::fn::other::BSP_NativeStringPair_Construct, self, {a1, a2}); }
+inline s32 function_82D7F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0082D7F0, game::exe::fn::script::fn_82D7F0, self, {a1, a2}); }
+inline s32 function_82E160(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_82E160, self, {a1}); }
+inline s32 ShipIdleRecord_Construct(Word self) { return callVia<s32>(k3_0082E1F0, game::exe::fn::ships::BSP_ShipIdleRecord_Construct, self); }
+inline s32 EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }
+inline s32 VehicleClass_ReadLuaFields(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_VehicleClass_ReadLuaFields, self, {a1}); }
+inline Object_25* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_25*>(game::exe::fn::unitClass::byNumber, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

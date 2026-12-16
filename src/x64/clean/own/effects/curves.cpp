@@ -2,12 +2,14 @@
 #include "curves.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../scene/pools.h"
+#include "../exe/addresses.h"
 
+namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 namespace {
 constexpr float kWhole = 100.0f;
 using CurvePool = Pool<PoolBlock<sizeof(Curve), 128>>;
-CurvePool& pool() { return global<CurvePool>(calls::kCurvePool); }
+CurvePool& pool() { return global<CurvePool>(exe::var::effects::curvePool); }
 
 // the game looked for the piece without an end
 template <class PIECE> const PIECE* pieceAt(const Curve& c, float share) {
@@ -77,7 +79,7 @@ float Curve::highest() const {
 float randomFactor(const Curve* curve) {
     constexpr float kOneStep = 4.656613e-10f;                             // 1 / 2^31; the random number has a sign, so this is -1 ... 1
     if (!curve || curve->spread == 0.0f) return 1.0f;
-    return static_cast<float>(call<s32>(calls::kRandomWhole, 0)) * curve->spread * kOneStep + 1.0f;
+    return static_cast<float>(call<s32>(exe::fn::random::bits, 0)) * curve->spread * kOneStep + 1.0f;
 }
 
 // ---- making

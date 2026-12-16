@@ -47,8 +47,8 @@ void MotherShipClass_BindModelData_Provisional(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x759090, "auto_ships", "instantiate_ship_message_thunk", GAME_MEMBER(instantiate_ship_message_thunk)},
-    {0x759120, "auto_ships", "MotherShipClass_BindModelData_Provisional", GAME_MEMBER(MotherShipClass_BindModelData_Provisional)},
+    {EXE_ROW(fn::ships::instantiate_ship_message_thunk), "auto_ships", "instantiate_ship_message_thunk", GAME_MEMBER(instantiate_ship_message_thunk)},
+    {EXE_ROW(fn::ships::MotherShipClass_BindModelData_Provisional), "auto_ships", "MotherShipClass_BindModelData_Provisional", GAME_MEMBER(MotherShipClass_BindModelData_Provisional)},
 };
 const bool installed = install(rows);
 }  // namespace

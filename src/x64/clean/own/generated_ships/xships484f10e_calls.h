@@ -7,7 +7,7 @@
 namespace game::xships484f10e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 Record18_Copy(Word self, Word a1) { return callVia<s32>(k3_0047F0C0, 0x47F0C0, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 Record18_Copy(Word self, Word a1) { return callVia<s32>(k3_0047F0C0, game::exe::fn::other::BSP_Record18_Copy_0047f0c0, self, {a1}); }
 }
 }

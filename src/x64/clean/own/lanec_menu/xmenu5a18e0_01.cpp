@@ -1,6 +1,7 @@
 // xmenu5a18e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5a18e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu5a18e0 {
@@ -56,10 +57,10 @@ void enter_5AB140(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5A8600u, 0x5AB148u);  // HudMapScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudMapScreen_Destruct, game::exe::fn::shared::fn_5AB140 + 0x8);  // HudMapScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5AB158;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5AB155u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5AB140 + 0x15);  // _free
 at5AB158:
     eax = esi;
     esi = word4;
@@ -147,10 +148,10 @@ void enter_5C0910(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5C0520u, 0x5C0918u);  // HudMinimapScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudMinimapScreen_Destruct, game::exe::fn::shared::fn_5C0910 + 0x8);  // HudMinimapScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5C0928;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5C0925u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5C0910 + 0x15);  // _free
 at5C0928:
     eax = esi;
     esi = word4;
@@ -185,7 +186,7 @@ void MissionTree_StartSelectedMission(MissionTree* self) {
     auto* object = as<Object_12>(advance(selectedMission, (at<u8>(selectedMission, 184) == 0) * 340 + 184));
     string->assign(*selectedMission);
     s32 value = at<s32>(selectedMission, 36);
-    if (value == 0) value = 0xe1952f;
+    if (value == 0) value = game::exe::var::data::data_E1952F;
     exe::Game_SetPendingScene(g_E188A8, value, 0);
     StringVector stringVector{};
     stringVector.field_4 = 0;
@@ -241,7 +242,7 @@ at5C81C3:
     edi -= 0x434u;
     word10 = esi;
     ecx = edi;
-    enter(c, entry - 0x10, 0x5C7B80u, 0x5C81D7u);  // MissionRecord_Assign_Provisional
+    enter(c, entry - 0x10, game::exe::fn::script::BSP_MissionRecord_Assign_Provisional, game::exe::fn::shared::fn_5C81B0 + 0x27);  // MissionRecord_Assign_Provisional
     if (esi != ebx) goto at5C81C3;
     eax = edi;
     edi = wordC;
@@ -269,10 +270,10 @@ void enter_5CAA20(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5CA900u, 0x5CAA28u);  // MissionTreeScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::script::BSP_MissionTreeScreen_Destruct, game::exe::fn::shared::fn_5CAA20 + 0x8);  // MissionTreeScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5CAA38;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5CAA35u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5CAA20 + 0x15);  // _free
 at5CAA38:
     eax = esi;
     esi = word4;
@@ -300,10 +301,10 @@ void enter_5CBAD0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5CAFF0u, 0x5CBAD8u);  // HudMovieScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudMovieScreen_Destruct, game::exe::fn::shared::fn_5CBAD0 + 0x8);  // HudMovieScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5CBAE8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5CBAE5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5CBAD0 + 0x15);  // _free
 at5CBAE8:
     eax = esi;
     esi = word4;
@@ -342,10 +343,10 @@ void enter_5CE6D0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5CE4D0u, 0x5CE6D8u);  // HudMovieCameraDebugScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::camera::BSP_HudMovieCameraDebugScreen_Destruct, game::exe::fn::shared::fn_5CE6D0 + 0x8);  // HudMovieCameraDebugScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5CE6E8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5CE6E5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5CE6D0 + 0x15);  // _free
 at5CE6E8:
     eax = esi;
     esi = word4;
@@ -358,32 +359,33 @@ void MultiChatScreen_EnterNoOp() {
 }
 
 x32::Rep rows[] = {
-    {0x5A18E0, "lanec_menu", "function_5A18E0", GAME_MEMBER(function_5A18E0)},
-    {0x5A8EF0, "lanec_menu", "HudMapScreen_OccludesLowerLevels", GAME_STDCALL(HudMapScreen_OccludesLowerLevels)},
-    {0x5AB140, "lanec_menu", "sub_5AB140", enter_5AB140},
-    {0x5B5C00, "lanec_menu", "function_5B5C00", GAME_STDCALL(function_5B5C00)},
-    {0x5B7090, "lanec_menu", "sub_5B7090", enter_5B7090},
-    {0x5B7DC0, "lanec_menu", "MessageResourceReference_CopyConstruct", GAME_MEMBER(MessageResourceReference_CopyConstruct)},
-    {0x5C0800, "lanec_menu", "HudMinimapScreen_CollectChildren", GAME_MEMBER(HudMinimapScreen_CollectChildren)},
-    {0x5C0910, "lanec_menu", "sub_5C0910", enter_5C0910},
-    {0x5C27F0, "lanec_menu", "MissionTreeScreen_Enter", GAME_STDCALL(MissionTreeScreen_Enter)},
-    {0x5C2800, "lanec_menu", "MissionTreeScreen_Exit", GAME_STDCALL(MissionTreeScreen_Exit)},
-    {0x5C2830, "lanec_menu", "MissionTreeScreen_OnListboxActivateNoOp", GAME_STDCALL(MissionTreeScreen_OnListboxActivateNoOp)},
-    {0x5C2840, "lanec_menu", "MissionTreeScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(MissionTreeScreen_OnListboxSelectionChangedNoOp)},
-    {0x5C5600, "lanec_menu", "MissionTree_StartSelectedMission", GAME_MEMBER(MissionTree_StartSelectedMission)},
-    {0x5C81B0, "lanec_menu", "sub_5C81B0", enter_5C81B0},
-    {0x5CA8E0, "lanec_menu", "MissionTreeScreen_GetScreenId", GAME_STDCALL(MissionTreeScreen_GetScreenId)},
-    {0x5CAA20, "lanec_menu", "sub_5CAA20", enter_5CAA20},
-    {0x5CAF60, "lanec_menu", "HudMovieCameraDebugScreen_UpdateNoOp", GAME_STDCALL(HudMovieCameraDebugScreen_UpdateNoOp)},
-    {0x5CB8C0, "lanec_menu", "SessionMessage52_ScalarDelete", GAME_MEMBER(SessionMessage52_ScalarDelete)},
-    {0x5CBAD0, "lanec_menu", "sub_5CBAD0", enter_5CBAD0},
-    {0x5CC700, "lanec_menu", "VehicleCameraArray_Construct", GAME_MEMBER(VehicleCameraArray_Construct)},
-    {0x5CDF30, "lanec_menu", "HudMovieScreen_CollectChildren", GAME_MEMBER(HudMovieScreen_CollectChildren)},
-    {0x5CDF40, "lanec_menu", "HudEngineMovieScreen_CollectChildren", GAME_MEMBER(HudEngineMovieScreen_CollectChildren)},
-    {0x5CE5D0, "lanec_menu", "HudMovieCameraDebugScreen_CollectChildren", GAME_MEMBER(HudMovieCameraDebugScreen_CollectChildren)},
-    {0x5CE6D0, "lanec_menu", "sub_5CE6D0", enter_5CE6D0},
-    {0x5CE740, "lanec_menu", "MultiChatScreen_EnterNoOp", GAME_STDCALL(MultiChatScreen_EnterNoOp)},
+    {EXE_ROW(fn::menu::fn_5A18E0), "lanec_menu", "function_5A18E0", GAME_MEMBER(function_5A18E0)},
+    {EXE_ROW(fn::menu::HudMapScreen_OccludesLowerLevels), "lanec_menu", "HudMapScreen_OccludesLowerLevels", GAME_STDCALL(HudMapScreen_OccludesLowerLevels)},
+    {s32(game::exe::fn::shared::fn_5AB140), "lanec_menu", "sub_5AB140", enter_5AB140},
+    {EXE_ROW(fn::menu::function_5B5C00), "lanec_menu", "function_5B5C00", GAME_STDCALL(function_5B5C00)},
+    {s32(game::exe::fn::shared::fn_5B7090), "lanec_menu", "sub_5B7090", enter_5B7090},
+    {EXE_ROW(fn::files::BSP_MessageResourceReference_CopyConstruct), "lanec_menu", "MessageResourceReference_CopyConstruct", GAME_MEMBER(MessageResourceReference_CopyConstruct)},
+    {EXE_ROW(fn::menu::HudMinimapScreen_CollectChildren), "lanec_menu", "HudMinimapScreen_CollectChildren", GAME_MEMBER(HudMinimapScreen_CollectChildren)},
+    {s32(game::exe::fn::shared::fn_5C0910), "lanec_menu", "sub_5C0910", enter_5C0910},
+    {EXE_ROW(fn::menu::MissionTreeScreen_Enter), "lanec_menu", "MissionTreeScreen_Enter", GAME_STDCALL(MissionTreeScreen_Enter)},
+    {EXE_ROW(fn::menu::MissionTreeScreen_Exit), "lanec_menu", "MissionTreeScreen_Exit", GAME_STDCALL(MissionTreeScreen_Exit)},
+    {EXE_ROW(fn::menu::MissionTreeScreen_OnListboxActivateNoOp), "lanec_menu", "MissionTreeScreen_OnListboxActivateNoOp", GAME_STDCALL(MissionTreeScreen_OnListboxActivateNoOp)},
+    {EXE_ROW(fn::menu::MissionTreeScreen_OnListboxSelectionChangedNoOp), "lanec_menu", "MissionTreeScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(MissionTreeScreen_OnListboxSelectionChangedNoOp)},
+    {EXE_ROW(fn::menu::MissionTree_StartSelectedMission), "lanec_menu", "MissionTree_StartSelectedMission", GAME_MEMBER(MissionTree_StartSelectedMission)},
+    {s32(game::exe::fn::shared::fn_5C81B0), "lanec_menu", "sub_5C81B0", enter_5C81B0},
+    {EXE_ROW(fn::menu::MissionTreeScreen_GetScreenId), "lanec_menu", "MissionTreeScreen_GetScreenId", GAME_STDCALL(MissionTreeScreen_GetScreenId)},
+    {s32(game::exe::fn::shared::fn_5CAA20), "lanec_menu", "sub_5CAA20", enter_5CAA20},
+    {EXE_ROW(fn::menu::HudMovieCameraDebugScreen_UpdateNoOp), "lanec_menu", "HudMovieCameraDebugScreen_UpdateNoOp", GAME_STDCALL(HudMovieCameraDebugScreen_UpdateNoOp)},
+    {EXE_ROW(fn::menu::SessionMessage52_ScalarDelete), "lanec_menu", "SessionMessage52_ScalarDelete", GAME_MEMBER(SessionMessage52_ScalarDelete)},
+    {s32(game::exe::fn::shared::fn_5CBAD0), "lanec_menu", "sub_5CBAD0", enter_5CBAD0},
+    {EXE_ROW(fn::menu::VehicleCameraArray_Construct), "lanec_menu", "VehicleCameraArray_Construct", GAME_MEMBER(VehicleCameraArray_Construct)},
+    {EXE_ROW(fn::menu::HudMovieScreen_CollectChildren), "lanec_menu", "HudMovieScreen_CollectChildren", GAME_MEMBER(HudMovieScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::HudEngineMovieScreen_CollectChildren), "lanec_menu", "HudEngineMovieScreen_CollectChildren", GAME_MEMBER(HudEngineMovieScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::HudMovieCameraDebugScreen_CollectChildren), "lanec_menu", "HudMovieCameraDebugScreen_CollectChildren", GAME_MEMBER(HudMovieCameraDebugScreen_CollectChildren)},
+    {s32(game::exe::fn::shared::fn_5CE6D0), "lanec_menu", "sub_5CE6D0", enter_5CE6D0},
+    {EXE_ROW(fn::menu::MultiChatScreen_EnterNoOp), "lanec_menu", "MultiChatScreen_EnterNoOp", GAME_STDCALL(MultiChatScreen_EnterNoOp)},
 };
+extern "C" const x32::Fn k3a_005A18E0 = GAME_MEMBER(function_5A18E0); extern "C" void k3_005A18E0(x32::Cpu& c) { k3a_005A18E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

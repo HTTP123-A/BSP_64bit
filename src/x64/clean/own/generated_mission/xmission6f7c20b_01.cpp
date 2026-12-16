@@ -29,7 +29,7 @@ at6F7C32:
 at6F7C40:
     edx = memory<u32>(ebp + 8);
     ecx = memory<u32>(ebx + 8);
-    enter(c, entry - 0x10, arg1, 0x6F7C4Au);
+    enter(c, entry - 0x10, arg1, game::exe::fn::other::BSP_CommandRegistry_CollectMatching + 0x2A);
     if (eax == 0xFFFFFFFFu) ebx = ebp;
     ebp = memory<u32>(ebp + 4);
     if (ebp != 0) goto at6F7C40;
@@ -111,7 +111,7 @@ at6F7D06:
 }
 
 x32::Rep rows[] = {
-    {0x6F7C20, "auto_mission", "CommandRegistry_CollectMatching", enter_6F7C20},
+    {s32(game::exe::fn::other::BSP_CommandRegistry_CollectMatching), "auto_mission", "CommandRegistry_CollectMatching", enter_6F7C20},
 };
 const bool installed = install(rows);
 }  // namespace

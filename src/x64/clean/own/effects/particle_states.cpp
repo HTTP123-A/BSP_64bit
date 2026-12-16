@@ -18,7 +18,7 @@ void beginWay(const ParticleKind& kind, Particle& p) {
 }
 float anyPicture(const ParticleKind& kind) {
     const u32 count = static_cast<u32>(std::max(kind.lastPicture - kind.firstPicture + 1, 1));
-    return static_cast<float>(static_cast<s32>(call(calls::kRandomWhole, 0) % count) + kind.firstPicture);
+    return static_cast<float>(static_cast<s32>(call(exe::fn::random::bits, 0) % count) + kind.firstPicture);
 }
 void beginPictures(const ParticleKind& kind, Particle& p) {
     p.pictureShare = randomFactor(kind.pictureSpeed.get());
@@ -101,10 +101,10 @@ u32 moveObject(ObjectKind* kind, Particle* p, float share, u32, const Matrix* sp
 }  // namespace
 SceneNode* newLight(const SystemKind& system) {
     const Guard guard(sceneLock());
-    void* memory = call<void*>(calls::kNewLight, 0);
+    void* memory = call<void*>(exe::fn::effects::newLight, 0);
     if (!memory) return nullptr;
     const OwnedString name(std::string("dynamic_light_").append(system.name.view()));
-    return call<SceneNode*>(calls::kLightConstruct, memory, {&name});
+    return call<SceneNode*>(exe::fn::effects::lightConstruct, memory, {&name});
 }
 namespace {
 void beginModel(const ObjectKind& kind, Particle& p, const FlyingEmitter& from) {
@@ -116,7 +116,7 @@ void beginModel(const ObjectKind& kind, Particle& p, const FlyingEmitter& from) 
     setRef(p.turnAtStart, anyTurn(static_cast<Matrix*>(allocate(sizeof(Matrix)))));
     if (!p.object) return;
     const Guard guard(sceneLock());
-    call(calls::kSetRoot, p.object->node, {from.model->root});
+    call(exe::fn::ship::initModel, p.object->node, {from.model->root});
 }
 void beginObject(ObjectKind* kind, Particle* p, FlyingEmitter* from) {
     constexpr int kMove = 10;
@@ -151,8 +151,8 @@ u32 moveTracer(TracerKind* kind, Particle* p, float share, u32, const Matrix* sp
     constexpr int kNow = 7;
     if (!p->trace) return 1;
     fly(*kind, *p, share, space->up.v);
-    const int64_t* now = callVirtual<const int64_t*>(global<Ref<void>>(calls::kClock).get(), kNow);                                  // ticks, ticks in a second
-    call(calls::kSetTracePoint, p->trace, {p, static_cast<float>(static_cast<double>(now[0]) / static_cast<double>(now[1]))});
+    const int64_t* now = callVirtual<const int64_t*>(global<Ref<void>>(exe::var::timer).get(), kNow);                                  // ticks, ticks in a second
+    call(exe::fn::effects::setTracePoint, p->trace, {p, static_cast<float>(static_cast<double>(now[0]) / static_cast<double>(now[1]))});
     return 1;
 }
 Sphere* tracerSphere(TracerKind*, Sphere* out, const Particle* p, float) {
@@ -168,25 +168,25 @@ bool endTracer(TracerKind*, Particle* p, bool atOnce) {                   // a t
     }
     if (p->bullet) callVirtual(p->bullet.get(), kDelete, {1});
     p->bullet.address = 0;
-    if (p->trace) call(calls::kEndNode, p->trace);
+    if (p->trace) call(exe::fn::effects::endNode, p->trace);
     p->trace.address = 0;
     return true;
 }
 TracerResources* constructResources(TracerResources* r) {
     constexpr int kLoadMaterial = 14, kDrawingOf = 16;
-    r->table = calls::kTracerResourcesTable;
+    r->table = exe::vtable::TracerResources;
     const OwnedString name("pf43uf43ccuf44uf41.mvfm");                    // the layout of a corner: place and normal, two pairs of numbers, colour ...
-    setRef(r->material, callVirtual<CountedObject*>(global<Ref<void>>(calls::kRenderer).get(), kLoadMaterial, {&name}));
+    setRef(r->material, callVirtual<CountedObject*>(global<Ref<void>>(exe::var::mission::renderer).get(), kLoadMaterial, {&name}));
     u32 wanted[5] = {r->material.address, 0, 0, 0, 1};
-    setRef(r->drawing, callVirtual<CountedObject*>(global<Ref<void>>(calls::kRenderer).get(), kDrawingOf, {wanted}));
+    setRef(r->drawing, callVirtual<CountedObject*>(global<Ref<void>>(exe::var::mission::renderer).get(), kDrawingOf, {wanted}));
     setRef(r->glow, findPicture("tr_glow_add.dds"));
     setRef(r->bullet, findPicture("tr_bullet.dds"));
     setRef(r->trail, findPicture("cloud_snake.dds"));
     return r;
 }
 void destroyResourcesBase(TracerResources* r) {
-    global<u32>(calls::kTracerResources) = 0;
-    r->table = calls::kSingletonTable;
+    global<u32>(exe::var::effects::tracerResources) = 0;
+    r->table = exe::vtable::NoTable;
 }
 void destroyResources(TracerResources* r) {
     static_cast<Counted<CountedObject>&>(r->drawing).set(nullptr);

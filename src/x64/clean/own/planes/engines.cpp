@@ -9,10 +9,10 @@ namespace {
 constexpr float kFullTurn = 6.2831855f;
 using Node = void;                                                           // part of a model
 
-void show(const Node* node, float share) { if (node) call(calls::kShowNode, node, {share, 0}); }           // 0 = hidden, 1 = whole
+void show(const Node* node, float share) { if (node) call(::game::exe::fn::node::setVisibility, node, {share, 0}); }           // 0 = hidden, 1 = whole
 void stopEffect(Counted<CountedObject>& effect) {
     if (!effect) return;
-    call(calls::kStopParticles, effect.get());
+    call(::game::exe::fn::pointEffect::stopAllParts, effect.get());
     at<u8>(effect.get(), 9) = 1;
     effect.set(nullptr);
 }
@@ -29,7 +29,7 @@ struct Propeller : Engine {                                                  // 
         for (int i = 0; i < 2; ++i) shown[i].address = (bent ? bentBlades : blades)[i].address;
     }
     void begin() {
-        place = placeAtStep = callFloat(calls::kRandom, 1, {0.0f, kFullTurn});
+        place = placeAtStep = callFloat(::game::exe::fn::random::between, 1, {0.0f, kFullTurn});
         isOff = 0;
         stopEffect(fire);
     }
@@ -62,7 +62,7 @@ void bindPropeller(Propeller* e, void* model, void* secondModel, s32 number, flo
         char name[32];
         if (number >= 0) std::snprintf(name, sizeof name, "%s%d", kind, number);
         else std::snprintf(name, sizeof name, "%s", kind);
-        return in ? call<Node*>(calls::kFindPart, in, {name}) : nullptr;
+        return in ? call<Node*>(::game::exe::fn::node::find, in, {name}) : nullptr;
     };
     e->side = number % 2 != 0 ? 1.0f : -1.0f;
     void* const models[] = {model, secondModel};
@@ -84,7 +84,7 @@ void stepPropeller(Propeller* e, float wanted, float seconds) {              // 
 void turnPart(Node* node, float angle) {
     if (!node) return;
     Vec3 room;
-    const Vec3 place = *call<const Vec3*>(calls::kPlaceOfPart, node, {&room});
+    const Vec3 place = *call<const Vec3*>(::game::exe::fn::planes::placeOfPart, node, {&room});
     const float s = std::sin(angle), c = std::cos(angle);
     const Matrix pose = Matrix::of({{{c, s, 0.0f}, {-s, c, 0.0f}, {0.0f, 0.0f, 1.0f}}, place});
     callVirtual(node, 14, {&pose});
@@ -148,14 +148,14 @@ void setOnFire(Engine* e, Plane* plane, s32 number) {
         CountedObject* kind = at<Ref<CountedObject>>(plane->cls.get(), 0x220).get();
         if (kind) std::atomic_ref(kind->users).fetch_add(1);                 // the call takes one reference
         Counted<CountedObject> made{};
-        callRegisters(calls::kEffectOnPart, &made, plane->sceneNode.get(), {kind, &place, 1, 0, 0});
+        callRegisters(::game::exe::fn::planes::effectOnPart, &made, plane->sceneNode.get(), {kind, &place, 1, 0, 0});
         e->fire.set(made.get());
         made.set(nullptr);
         if (e->fire) at<u8>(e->fire.get(), 9) = 1;
     }
     e->burns = 1;
 }
-void destroyOne(Engines* all, s32 number) { if (number >= 0 && number < all->count) call(calls::kSetEngineOnFire, all->items[number].get(), {all->plane.get(), number}); }
+void destroyOne(Engines* all, s32 number) { if (number >= 0 && number < all->count) call(::game::exe::fn::planes::setEngineOnFire, all->items[number].get(), {all->plane.get(), number}); }
 void startLoops(Engines* all) {                                              // effects the class always shows in flight: exhaust, trails
     if (all->loopCount != 0) return;
     const PlaneClass* c = all->plane->cls.get();
@@ -163,25 +163,27 @@ void startLoops(Engines* all) {                                              // 
         const LoopOfClass& loop = at<Ref<LoopOfClass>>(c, 0x250)[i];
         if (loop.kind) std::atomic_ref(loop.kind->users).fetch_add(1);
         Counted<CountedObject> made{};
-        callRegisters(calls::kEffectOnPartAt, &made, all->plane->sceneNode.get(), {loop.kind.get(), &loop.place, 1, 0, 0});
-        call(calls::kAppendEffect, &all->loops, {&made});
+        callRegisters(::game::exe::fn::effect::startOnNode, &made, all->plane->sceneNode.get(), {loop.kind.get(), &loop.place, 1, 0, 0});
+        call(::game::exe::fn::planes::appendEffect, &all->loops, {&made});
         made.set(nullptr);
     }
 }
 void onFlightState(Engines* all, u32 flies) {                                // the state has changed: engines run or stand at once
     constexpr s32 kCarrierPlane = 0x17;                                      // ?
     const Plane* p = all->plane.get();
-    const bool runs = (p->kept.brakes != 0 || !isKind(p, kCarrierPlane) || p->isCommitted != 0) && (flies & 0xFF) != 0;
+    const bool mayRun = p->kept.brakes != 0 || !isKind(p, kCarrierPlane) || p->isCommitted != 0;
+    const u8 runs = static_cast<u8>(flies) & (mayRun ? 1 : 0);              // as 7EB270: the byte is masked (2 & 1 = 0), not tested
+    const u32 told = (flies & 0xFFFFFF00u) | runs;                          // the engines get the argument word with that byte put back
     const float now = runs ? 1.0f : 0.0f;
     all->quietSeconds = 0.0f;
-    for (s32 i = 0; i < all->count; ++i) callVirtual(all->items[i].get(), 1, {runs});
+    for (s32 i = 0; i < all->count; ++i) callVirtual(all->items[i].get(), 1, {told});
     all->wantedPower = all->power = all->loudness = all->speed = all->speedWanted = now;
     all->flies = all->isLoud = runs;
     all->changeSeconds = 0.0f;
     if (!runs) return;
-    call(calls::kStartSound, &all->sound, {1});
+    call(::game::exe::fn::planes::startSound, &all->sound, {1});
     all->soundLoudness = all->soundPitch = 1.0f;
-    call(calls::kStartLoops, all);
+    call(::game::exe::fn::planes::startLoops, all);
 }
 
 // ---- rudders and flaps
@@ -197,7 +199,7 @@ ControlSurface* makeSurface(ControlSurface* s, s32 kind, Node* node, float mostA
     setRef(s->node, node);
     s->mostAngle = mostAngle;
     s->place = 0.0f;
-    s->rest = *call<const Matrix*>(calls::kPoseOfPart, node);
+    s->rest = *call<const Matrix*>(::game::exe::fn::ship::movePeriscope, node);
     return s;
 }
 void stepSurface(ControlSurface* s, float wanted) {
@@ -220,7 +222,7 @@ s32 surfaceOfName(const OldString* name) {
 }
 void stepActuators(ActuatorSet* set, float seconds) {                        // first the wings are spread, then the gear moves, then the doors open
     Actuator& doors = at<Actuator>(set, 0x60);
-    const auto step = [seconds](Actuator& part) { call(calls::kStepActuator, &part, {seconds}); };
+    const auto step = [seconds](Actuator& part) { call(::game::exe::fn::planes::stepActuator, &part, {seconds}); };
     step(set->wings);
     if (!set->wings.exists || set->wings.place == 1.0f) step(set->gear);
     if (!set->gear.exists || set->gear.place == 0.0f) step(doors);
@@ -230,14 +232,14 @@ void stepActuators(ActuatorSet* set, float seconds) {                        // 
 // ---- fighters stand in more lists of the world than other planes
 constexpr u32 kFighterLists[] = {0x30, 0x48, 0x54, 0xCC, 0xFC};
 void enterLists(Unit* u) {
-    call(calls::kEnterWorld, u);
-    for (u32 list : kFighterLists) call(calls::kChainAppend, at<Ref<u8>>(u, 0x30).get() + list, {u});
+    call(::game::exe::fn::entity::enterWorld, u);
+    for (u32 list : kFighterLists) call(::game::exe::fn::list::append, at<Ref<u8>>(u, 0x30).get() + list, {u});
 }
 void leaveLists(Unit* u) {
-    call(calls::kLeavePlaneLists, u);
+    call(::game::exe::fn::plane::leaves, u);
     const u8* list = at<Ref<u8>>(u, 0x30).get() + kFighterLists[4];
     for (auto* node = at<Ref<ai::UnitNode>>(list, 4).get(); node; node = node->previous.get())
-        if (node->unit.get() == u) { call(calls::kChainErase, list, {node}); return; }
+        if (node->unit.get() == u) { call(::game::exe::fn::list::erase, list, {node}); return; }
 }
 
 x32::Rep rows[] = {

@@ -388,14 +388,14 @@ void HudUnitView_UpdateLensEffect(HudUnitView* self, float x1) {
     auto* hudBinoculars_2C = self->hudBinoculars_2C.get();
     if (hudBinoculars_2C) {
         if (self->field_74 == 1) {
-            exe::LensFlare_UpdateFromCamera(0xE081A0u, x1, self->field_5C);
+            exe::LensFlare_UpdateFromCamera(game::exe::var::sky::sunFlareState, x1, self->field_5C);
         }
         else {
             auto* transform_1BC = hudBinoculars_2C->transform_1BC.get();
             if (!(transform_1BC->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_1BC);
             if (0.0f > transform_1BC->field_124) {
                 if (!(g_E19830 & 1)) {
-                    global<u32>(0xE19830) |= 1;
+                    global<u32>(game::exe::var::data::data_E19830) |= 1;
                     auto* singleton = exe::GameSettings_GetSingleton(0);
                     auto* singleton2 = exe::GameSettings_GetSingleton(0);
                     auto* singleton3 = exe::GameSettings_GetSingleton(0);
@@ -411,11 +411,11 @@ void HudUnitView_UpdateLensEffect(HudUnitView* self, float x1) {
                     g_E19814 = x_5A4;
                     g_E19810 = x_5A8;
                 }
-                exe::RenderService_SetLensEffect(g_F8D39C, 1, global<s32>(0xE19820), global<s32>(0xE1981C), global<s32>(0xE19818), global<s32>(0xE19810), global<s32>(0xE19814));
-                exe::LensFlare_PowResponse(0xE081A0u, 1e+02f);
+                exe::RenderService_SetLensEffect(g_F8D39C, 1, global<s32>(game::exe::var::data::data_E19820), global<s32>(game::exe::var::data::data_E1981C), global<s32>(game::exe::var::data::data_E19818), global<s32>(game::exe::var::data::data_E19810), global<s32>(game::exe::var::data::data_E19814));
+                exe::LensFlare_PowResponse(game::exe::var::sky::sunFlareState, 1e+02f);
             }
             else {
-                exe::LensFlare_SetEnabled(0xE081A0u, 0);
+                exe::LensFlare_SetEnabled(game::exe::var::sky::sunFlareState, 0);
             }
         }
     }
@@ -423,18 +423,18 @@ void HudUnitView_UpdateLensEffect(HudUnitView* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x53F250, "auto_effects", "function_53F250", GAME_MEMBER(function_53F250)},
-    {0x5401F0, "auto_effects", "HudFreeCameraScreen_ConstructEffectLists", GAME_MEMBER(HudFreeCameraScreen_ConstructEffectLists)},
-    {0x540260, "auto_effects", "HudFreeCameraScreen_ReleaseEffects", GAME_MEMBER(HudFreeCameraScreen_ReleaseEffects)},
-    {0x5A07B0, "auto_effects", "GeneratedModel_FindMaterialByEffectName", GAME_REGISTERS(GeneratedModel_FindMaterialByEffectName)},
-    {0x605CC0, "auto_effects", "HudPlaneEffectsScreen_Exit", GAME_MEMBER(HudPlaneEffectsScreen_Exit)},
-    {0x606040, "auto_effects", "HudPlaneEffectsScreen_Destruct", GAME_MEMBER(HudPlaneEffectsScreen_Destruct)},
-    {0x606220, "auto_effects", "HudPlaneEffectsScreen_GetScreenId", GAME_STDCALL(HudPlaneEffectsScreen_GetScreenId)},
-    {0x6062B0, "auto_effects", "AxisFilter_Step", GAME_MEMBER(AxisFilter_Step)},
-    {0x606470, "auto_effects", "HudPlaneEffectsScreen_Construct", GAME_MEMBER(HudPlaneEffectsScreen_Construct)},
-    {0x607BE0, "auto_effects", "HudPlaneEffectsScreen_Register", GAME_MEMBER(HudPlaneEffectsScreen_Register)},
-    {0x608C00, "auto_effects", "BitFlagSet_TestFlag", GAME_MEMBER(BitFlagSet_TestFlag)},
-    {0x6515B0, "auto_effects", "HudUnitView_UpdateLensEffect", GAME_MEMBER(HudUnitView_UpdateLensEffect)},
+    {EXE_ROW(fn::effects::fn_53F250), "auto_effects", "function_53F250", GAME_MEMBER(function_53F250)},
+    {EXE_ROW(fn::camera::BSP_HudFreeCameraScreen_ConstructEffectLists), "auto_effects", "HudFreeCameraScreen_ConstructEffectLists", GAME_MEMBER(HudFreeCameraScreen_ConstructEffectLists)},
+    {EXE_ROW(fn::camera::BSP_HudFreeCameraScreen_ReleaseEffects), "auto_effects", "HudFreeCameraScreen_ReleaseEffects", GAME_MEMBER(HudFreeCameraScreen_ReleaseEffects)},
+    {EXE_ROW(fn::render::BSP_GeneratedModel_FindMaterialByEffectName), "auto_effects", "GeneratedModel_FindMaterialByEffectName", GAME_REGISTERS(GeneratedModel_FindMaterialByEffectName)},
+    {EXE_ROW(fn::effects::HudPlaneEffectsScreen_Exit), "auto_effects", "HudPlaneEffectsScreen_Exit", GAME_MEMBER(HudPlaneEffectsScreen_Exit)},
+    {EXE_ROW(fn::planes::BSP_HudPlaneEffectsScreen_Destruct), "auto_effects", "HudPlaneEffectsScreen_Destruct", GAME_MEMBER(HudPlaneEffectsScreen_Destruct)},
+    {EXE_ROW(fn::effects::HudPlaneEffectsScreen_GetScreenId), "auto_effects", "HudPlaneEffectsScreen_GetScreenId", GAME_STDCALL(HudPlaneEffectsScreen_GetScreenId)},
+    {EXE_ROW(fn::other::BSP_AxisFilter_Step), "auto_effects", "AxisFilter_Step", GAME_MEMBER(AxisFilter_Step)},
+    {EXE_ROW(fn::planes::BSP_HudPlaneEffectsScreen_Construct), "auto_effects", "HudPlaneEffectsScreen_Construct", GAME_MEMBER(HudPlaneEffectsScreen_Construct)},
+    {EXE_ROW(fn::effects::HudPlaneEffectsScreen_Register), "auto_effects", "HudPlaneEffectsScreen_Register", GAME_MEMBER(HudPlaneEffectsScreen_Register)},
+    {EXE_ROW(fn::other::BSP_BitFlagSet_TestFlag), "auto_effects", "BitFlagSet_TestFlag", GAME_MEMBER(BitFlagSet_TestFlag)},
+    {EXE_ROW(fn::hud::BSP_HudUnitView_UpdateLensEffect), "auto_effects", "HudUnitView_UpdateLensEffect", GAME_MEMBER(HudUnitView_UpdateLensEffect)},
 };
 extern "C" const x32::Fn k3a_0053F250 = GAME_MEMBER(function_53F250); extern "C" void k3_0053F250(x32::Cpu& c) { k3a_0053F250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005401F0 = GAME_MEMBER(HudFreeCameraScreen_ConstructEffectLists); extern "C" void k3_005401F0(x32::Cpu& c) { k3a_005401F0(c); }   // K3 direct target

@@ -5,14 +5,14 @@
 #include "xweapons442840e_types.h"
 
 namespace game::xweapons442840e {
-constexpr u32 kText_D = 0xCE4530;   // " (D"
-inline s32& g_CE221C = global<s32>(0xCE221C);
+constexpr u32 kText_D = game::exe::var::rdata::rdata_CE4530;   // " (D"
+inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement);
 namespace exe {
-inline Object_4* operator_new(Word a1) { return call<Object_4*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 function_442310(Word self, Word a1) { return call<s32>(0x442310, self, {a1}); }
-inline s32 GunRecord_Construct(Word self) { return callVia<s32>(k3_004427A0, 0x4427A0, self); }
-inline GunRecord* GunRecord_CopyConstruct(Word self, Word a1) { return callVia<GunRecord*>(k3_00442840, 0x442840, self, {a1}); }
-inline s32 GunRecordArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00442940, 0x442940, self, {a1}); }
+inline Object_4* operator_new(Word a1) { return call<Object_4*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 function_442310(Word self, Word a1) { return callVia<s32>(k3_00442310, game::exe::fn::other::fn_442310, self, {a1}); }
+inline s32 GunRecord_Construct(Word self) { return callVia<s32>(k3_004427A0, game::exe::fn::weapons::BSP_GunRecord_Construct, self); }
+inline GunRecord* GunRecord_CopyConstruct(Word self, Word a1) { return callVia<GunRecord*>(k3_00442840, game::exe::fn::weapons::BSP_GunRecord_CopyConstruct, self, {a1}); }
+inline s32 GunRecordArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00442940, game::exe::fn::weapons::BSP_GunRecordArray_Reserve, self, {a1}); }
 }
 }

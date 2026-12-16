@@ -43,12 +43,12 @@ void function_B49470() {
 }
 
 x32::Rep rows[] = {
-    {0xB48D80, "lanec_render", "D3D9LogicalIndexStream_GetFlags", GAME_MEMBER(D3D9LogicalIndexStream_GetFlags)},
-    {0xB48D90, "lanec_render", "D3D9LogicalIndexStream_GetCount", GAME_MEMBER(D3D9LogicalIndexStream_GetCount)},
-    {0xB48DA0, "lanec_render", "D3D9LogicalIndexStream_GetFormat", GAME_MEMBER(D3D9LogicalIndexStream_GetFormat)},
-    {0xB48DB0, "lanec_render", "function_B48DB0", GAME_MEMBER(function_B48DB0)},
-    {0xB48DC0, "lanec_render", "D3D9LogicalIndexStream_GetBuffer", enter_B48DC0},
-    {0xB49470, "lanec_render", "function_B49470", GAME_STDCALL(function_B49470)},
+    {EXE_ROW(fn::render::D3D9LogicalIndexStream_GetFlags), "lanec_render", "D3D9LogicalIndexStream_GetFlags", GAME_MEMBER(D3D9LogicalIndexStream_GetFlags)},
+    {EXE_ROW(fn::render::D3D9LogicalIndexStream_GetCount), "lanec_render", "D3D9LogicalIndexStream_GetCount", GAME_MEMBER(D3D9LogicalIndexStream_GetCount)},
+    {EXE_ROW(fn::render::D3D9LogicalIndexStream_GetFormat), "lanec_render", "D3D9LogicalIndexStream_GetFormat", GAME_MEMBER(D3D9LogicalIndexStream_GetFormat)},
+    {EXE_ROW(fn::render::function_B48DB0), "lanec_render", "function_B48DB0", GAME_MEMBER(function_B48DB0)},
+    {s32(game::exe::fn::render::BSP_D3D9LogicalIndexStream_GetBuffer), "lanec_render", "D3D9LogicalIndexStream_GetBuffer", enter_B48DC0},
+    {EXE_ROW(fn::render::function_B49470), "lanec_render", "function_B49470", GAME_STDCALL(function_B49470)},
 };
 const bool installed = install(rows);
 }  // namespace

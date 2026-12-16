@@ -192,18 +192,18 @@ bool XLiveSystem_DeleteSession(XLiveSystem* self, u32) {
 void enter_A42010(Cpu& c) { enterPrivate(c, 1, [&] { return MNetworkClientXLive_ConnectToServer(incoming<MNetworkClientXLive*>(c.ecx), incoming<s32>(c.eax), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xA42010, "auto_network", "MNetworkClientXLive_ConnectToServer", enter_A42010},
-    {0xA42170, "auto_network", "MNetworkServerXLive_Create", GAME_REGISTERS(MNetworkServerXLive_Create)},
-    {0xA422C0, "auto_network", "MNetworkServerXLive_RemovePeer", GAME_MEMBER(MNetworkServerXLive_RemovePeer)},
-    {0xA422F0, "auto_network", "MNetworkServerXLive_DisconnectPeers", GAME_MEMBER(MNetworkServerXLive_DisconnectPeers)},
-    {0xA42480, "auto_network", "MNetworkClientXLive_PostPeerAddressMessage", GAME_MEMBER(MNetworkClientXLive_PostPeerAddressMessage)},
-    {0xA42510, "auto_network", "XLiveTaskStub_Construct", GAME_MEMBER(XLiveTaskStub_Construct)},
-    {0xA42690, "auto_network", "XLiveSystem_IsEthernetLinkUp", GAME_STDCALL(XLiveSystem_IsEthernetLinkUp)},
-    {0xA426A0, "auto_network", "XLiveSystem_GetPlayerList", GAME_MEMBER(XLiveSystem_GetPlayerList)},
-    {0xA426C0, "auto_network", "XLiveSystem_GetLanPlayerList", GAME_MEMBER(XLiveSystem_GetLanPlayerList)},
-    {0xA426D0, "auto_network", "XLiveSystem_GetBlock174", GAME_MEMBER(XLiveSystem_GetBlock174)},
-    {0xA42710, "auto_network", "XLiveSystem_SetQosListen", GAME_MEMBER(XLiveSystem_SetQosListen)},
-    {0xA427A0, "auto_network", "XLiveSystem_DeleteSession", GAME_MEMBER(XLiveSystem_DeleteSession)},
+    {s32(game::exe::fn::network::BSP_MNetworkClientXLive_ConnectToServer), "auto_network", "MNetworkClientXLive_ConnectToServer", enter_A42010},
+    {EXE_ROW(fn::network::BSP_MNetworkServerXLive_Create), "auto_network", "MNetworkServerXLive_Create", GAME_REGISTERS(MNetworkServerXLive_Create)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_RemovePeer), "auto_network", "MNetworkServerXLive_RemovePeer", GAME_MEMBER(MNetworkServerXLive_RemovePeer)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_DisconnectPeers), "auto_network", "MNetworkServerXLive_DisconnectPeers", GAME_MEMBER(MNetworkServerXLive_DisconnectPeers)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_PostPeerAddressMessage), "auto_network", "MNetworkClientXLive_PostPeerAddressMessage", GAME_MEMBER(MNetworkClientXLive_PostPeerAddressMessage)},
+    {EXE_ROW(fn::ai::BSP_XLiveTaskStub_Construct), "auto_network", "XLiveTaskStub_Construct", GAME_MEMBER(XLiveTaskStub_Construct)},
+    {EXE_ROW(fn::network::XLiveSystem_IsEthernetLinkUp), "auto_network", "XLiveSystem_IsEthernetLinkUp", GAME_STDCALL(XLiveSystem_IsEthernetLinkUp)},
+    {EXE_ROW(fn::network::XLiveSystem_GetPlayerList), "auto_network", "XLiveSystem_GetPlayerList", GAME_MEMBER(XLiveSystem_GetPlayerList)},
+    {EXE_ROW(fn::network::XLiveSystem_GetLanPlayerList), "auto_network", "XLiveSystem_GetLanPlayerList", GAME_MEMBER(XLiveSystem_GetLanPlayerList)},
+    {EXE_ROW(fn::network::XLiveSystem_GetBlock174), "auto_network", "XLiveSystem_GetBlock174", GAME_MEMBER(XLiveSystem_GetBlock174)},
+    {EXE_ROW(fn::network::XLiveSystem_SetQosListen), "auto_network", "XLiveSystem_SetQosListen", GAME_MEMBER(XLiveSystem_SetQosListen)},
+    {EXE_ROW(fn::network::XLiveSystem_DeleteSession), "auto_network", "XLiveSystem_DeleteSession", GAME_MEMBER(XLiveSystem_DeleteSession)},
 };
 extern "C" const x32::Fn k3a_00A42170 = GAME_REGISTERS(MNetworkServerXLive_Create); extern "C" void k3_00A42170(x32::Cpu& c) { k3a_00A42170(c); }   // K3 direct target
 const bool installed = install(rows);

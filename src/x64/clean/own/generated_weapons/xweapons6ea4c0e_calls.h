@@ -5,10 +5,10 @@
 #include "xweapons6ea4c0e_types.h"
 
 namespace game::xweapons6ea4c0e {
-constexpr u32 kTable_FlakBulletClass = 0xCFA53C;   // table of functions
+constexpr u32 kTable_FlakBulletClass = game::exe::vtable::FlakClass;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 BulletClass_Destruct(Word self) { return call<s32>(0x6E9E80, self); }
-inline s32 BombClass_DestructBody(Word self) { return callVia<s32>(k3_006EA2C0, 0x6EA2C0, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 BulletClass_Destruct(Word self) { return call<s32>(game::exe::fn::weapons::BSP_BulletClass_Destruct, self); }
+inline s32 BombClass_DestructBody(Word self) { return callVia<s32>(k3_006EA2C0, game::exe::fn::weapons::BSP_BombClass_DestructBody, self); }
 }
 }

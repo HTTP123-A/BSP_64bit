@@ -663,18 +663,18 @@ void Landscape_Destruct(Landscape* self, s32 extra) {
 void enter_8828E0(Cpu& c) { enterPrivate(c, 0, [&] { return Landscape_Destruct(incoming<Landscape*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x87FB90, "auto_scene", "Landscape_ForwardLocalNormal", GAME_MEMBER(Landscape_ForwardLocalNormal)},
-    {0x87FC30, "auto_scene", "Landscape_ForwardLocalGridToWorldXZ", GAME_MEMBER(Landscape_ForwardLocalGridToWorldXZ)},
-    {0x87FC60, "auto_scene", "Landscape_HeightAtWorldOrDefault", GAME_MEMBER(Landscape_HeightAtWorldOrDefault)},
-    {0x880CD0, "auto_scene", "Landscape_Teardown", GAME_MEMBER(Landscape_Teardown)},
-    {0x880D10, "auto_scene", "LandscapePatch_EmitInteriorIndices", GAME_MEMBER(LandscapePatch_EmitInteriorIndices)},
-    {0x880E50, "auto_scene", "LandscapePatch_EmitCol0EdgeIndices", GAME_MEMBER(LandscapePatch_EmitCol0EdgeIndices)},
-    {0x880FF0, "auto_scene", "LandscapePatch_EmitRow0EdgeIndices", GAME_MEMBER(LandscapePatch_EmitRow0EdgeIndices)},
-    {0x881180, "auto_scene", "LandscapePatch_EmitCol32EdgeIndices", GAME_MEMBER(LandscapePatch_EmitCol32EdgeIndices)},
-    {0x881350, "auto_scene", "LandscapePatch_EmitRow32EdgeIndices", GAME_MEMBER(LandscapePatch_EmitRow32EdgeIndices)},
-    {0x881A70, "auto_scene", "Landscape_ResetTerrainState", GAME_MEMBER(Landscape_ResetTerrainState)},
-    {0x8826F0, "auto_scene", "Landscape_ReleaseTerrain", GAME_MEMBER(Landscape_ReleaseTerrain)},
-    {0x8828E0, "auto_scene", "Landscape_Destruct", enter_8828E0},
+    {EXE_ROW(fn::ocean::BSP_Landscape_ForwardLocalNormal), "auto_scene", "Landscape_ForwardLocalNormal", GAME_MEMBER(Landscape_ForwardLocalNormal)},
+    {EXE_ROW(fn::scene::Landscape_ForwardLocalGridToWorldXZ), "auto_scene", "Landscape_ForwardLocalGridToWorldXZ", GAME_MEMBER(Landscape_ForwardLocalGridToWorldXZ)},
+    {EXE_ROW(fn::planes::heightOfLand), "auto_scene", "Landscape_HeightAtWorldOrDefault", GAME_MEMBER(Landscape_HeightAtWorldOrDefault)},
+    {EXE_ROW(fn::scene::Landscape_Teardown), "auto_scene", "Landscape_Teardown", GAME_MEMBER(Landscape_Teardown)},
+    {EXE_ROW(fn::ocean::BSP_LandscapePatch_EmitInteriorIndices), "auto_scene", "LandscapePatch_EmitInteriorIndices", GAME_MEMBER(LandscapePatch_EmitInteriorIndices)},
+    {EXE_ROW(fn::ocean::BSP_LandscapePatch_EmitCol0EdgeIndices), "auto_scene", "LandscapePatch_EmitCol0EdgeIndices", GAME_MEMBER(LandscapePatch_EmitCol0EdgeIndices)},
+    {EXE_ROW(fn::ocean::BSP_LandscapePatch_EmitRow0EdgeIndices), "auto_scene", "LandscapePatch_EmitRow0EdgeIndices", GAME_MEMBER(LandscapePatch_EmitRow0EdgeIndices)},
+    {EXE_ROW(fn::ocean::BSP_LandscapePatch_EmitCol32EdgeIndices), "auto_scene", "LandscapePatch_EmitCol32EdgeIndices", GAME_MEMBER(LandscapePatch_EmitCol32EdgeIndices)},
+    {EXE_ROW(fn::ocean::BSP_LandscapePatch_EmitRow32EdgeIndices), "auto_scene", "LandscapePatch_EmitRow32EdgeIndices", GAME_MEMBER(LandscapePatch_EmitRow32EdgeIndices)},
+    {EXE_ROW(fn::ocean::BSP_Landscape_ResetTerrainState), "auto_scene", "Landscape_ResetTerrainState", GAME_MEMBER(Landscape_ResetTerrainState)},
+    {EXE_ROW(fn::ocean::BSP_Landscape_ReleaseTerrain), "auto_scene", "Landscape_ReleaseTerrain", GAME_MEMBER(Landscape_ReleaseTerrain)},
+    {s32(game::exe::fn::ocean::BSP_Landscape_Destruct), "auto_scene", "Landscape_Destruct", enter_8828E0},
 };
 extern "C" const x32::Fn k3a_0087FB90 = GAME_MEMBER(Landscape_ForwardLocalNormal); extern "C" void k3_0087FB90(x32::Cpu& c) { k3a_0087FB90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00880D10 = GAME_MEMBER(LandscapePatch_EmitInteriorIndices); extern "C" void k3_00880D10(x32::Cpu& c) { k3a_00880D10(c); }   // K3 direct target

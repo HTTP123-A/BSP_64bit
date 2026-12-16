@@ -86,7 +86,7 @@ void CPropTreeLibrary_Load(CPropTreeLibrary* self, s32 arg1) {
                 object5 = advance(object5, 1);
             } while (u8(value_03) != 0);
             value = (value & 0xFFFFFF00u) | exe::EnumTable_ContainsName(g_E1867C, value, advance(&string2, 28));
-            exe::SceneTokenizer_ExpectToken(construct, 0xce4d38);
+            exe::SceneTokenizer_ExpectToken(construct, s32(game::exe::var::rdata::rdata_CE4D38));
             SceneEnum* constructStorage{};
             if (u8(value) == 0) {
                 auto* allocate3 = as<CEnum>(allocate(412u));
@@ -162,9 +162,9 @@ void CPropTreeLibrary_Load(CPropTreeLibrary* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x8F5670, "auto_scene", "PropertyTreeLibrary_ConstructAtStorage", GAME_MEMBER(PropertyTreeLibrary_ConstructAtStorage)},
-    {0x8F56A0, "auto_scene", "PropertyTreeLibrary_Destruct", GAME_MEMBER(PropertyTreeLibrary_Destruct)},
-    {0x8F67B0, "auto_scene", "CPropTreeLibrary_Load", GAME_MEMBER(CPropTreeLibrary_Load)},
+    {EXE_ROW(fn::other::BSP_PropertyTreeLibrary_ConstructAtStorage), "auto_scene", "PropertyTreeLibrary_ConstructAtStorage", GAME_MEMBER(PropertyTreeLibrary_ConstructAtStorage)},
+    {EXE_ROW(fn::scene::PropertyTreeLibrary_Destruct), "auto_scene", "PropertyTreeLibrary_Destruct", GAME_MEMBER(PropertyTreeLibrary_Destruct)},
+    {EXE_ROW(fn::scene::CPropTreeLibrary_Load), "auto_scene", "CPropTreeLibrary_Load", GAME_MEMBER(CPropTreeLibrary_Load)},
 };
 extern "C" const x32::Fn k3a_008F5670 = GAME_MEMBER(PropertyTreeLibrary_ConstructAtStorage); extern "C" void k3_008F5670(x32::Cpu& c) { k3a_008F5670(c); }   // K3 direct target
 const bool installed = install(rows);

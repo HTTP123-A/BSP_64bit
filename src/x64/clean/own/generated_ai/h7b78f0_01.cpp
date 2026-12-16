@@ -34,7 +34,7 @@ void BotApproachRocket_Update(BotApproachRocket* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x7B78F0, "auto_ai", "BotApproachRocket_Update", GAME_MEMBER(BotApproachRocket_Update)},
+    {EXE_ROW(fn::ai::BotApproachRocket_Update), "auto_ai", "BotApproachRocket_Update", GAME_MEMBER(BotApproachRocket_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

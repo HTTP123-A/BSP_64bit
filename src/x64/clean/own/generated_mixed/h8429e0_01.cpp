@@ -12,7 +12,7 @@ void function_8429E0(MParatrooper* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8429E0, "auto_mixed", "function_8429E0", GAME_MEMBER(function_8429E0)},
+    {EXE_ROW(fn::mixed::function_8429E0), "auto_mixed", "function_8429E0", GAME_MEMBER(function_8429E0)},
 };
 const bool installed = install(rows);
 }  // namespace

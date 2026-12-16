@@ -153,12 +153,12 @@ void SoundConfiguredTypes_Resize_Provisional(SoundConfiguredTypes* self, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0xA7F710, "auto_sound", "SoundManager_CreateSpatialSound", GAME_MEMBER(SoundManager_CreateSpatialSound)},
-    {0xA7F8E0, "auto_sound", "SoundManager_SetClassLevel", GAME_MEMBER(SoundManager_SetClassLevel)},
-    {0xA7F9F0, "auto_sound", "SoundListenerTable_AppendCopy", GAME_MEMBER(SoundListenerTable_AppendCopy)},
-    {0xA7FB50, "auto_sound", "SoundConfiguredType_CopyConstruct", GAME_MEMBER(SoundConfiguredType_CopyConstruct)},
-    {0xA7FBD0, "auto_sound", "SoundConfiguredTypes_Reserve", GAME_MEMBER(SoundConfiguredTypes_Reserve)},
-    {0xA7FCC0, "auto_sound", "SoundConfiguredTypes_Resize_Provisional", GAME_MEMBER(SoundConfiguredTypes_Resize_Provisional)},
+    {EXE_ROW(fn::sound::SoundManager_CreateSpatialSound), "auto_sound", "SoundManager_CreateSpatialSound", GAME_MEMBER(SoundManager_CreateSpatialSound)},
+    {EXE_ROW(fn::sound::SoundManager_SetClassLevel), "auto_sound", "SoundManager_SetClassLevel", GAME_MEMBER(SoundManager_SetClassLevel)},
+    {EXE_ROW(fn::sound::BSP_SoundListenerTable_AppendCopy), "auto_sound", "SoundListenerTable_AppendCopy", GAME_MEMBER(SoundListenerTable_AppendCopy)},
+    {EXE_ROW(fn::sound::BSP_SoundConfiguredType_CopyConstruct), "auto_sound", "SoundConfiguredType_CopyConstruct", GAME_MEMBER(SoundConfiguredType_CopyConstruct)},
+    {EXE_ROW(fn::sound::BSP_SoundConfiguredTypes_Reserve), "auto_sound", "SoundConfiguredTypes_Reserve", GAME_MEMBER(SoundConfiguredTypes_Reserve)},
+    {EXE_ROW(fn::sound::BSP_SoundConfiguredTypes_Resize_Provisional), "auto_sound", "SoundConfiguredTypes_Resize_Provisional", GAME_MEMBER(SoundConfiguredTypes_Resize_Provisional)},
 };
 extern "C" const x32::Fn k3a_00A7FB50 = GAME_MEMBER(SoundConfiguredType_CopyConstruct); extern "C" void k3_00A7FB50(x32::Cpu& c) { k3a_00A7FB50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A7FBD0 = GAME_MEMBER(SoundConfiguredTypes_Reserve); extern "C" void k3_00A7FBD0(x32::Cpu& c) { k3a_00A7FBD0(c); }   // K3 direct target

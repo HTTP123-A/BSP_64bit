@@ -19,7 +19,7 @@ void XLiveSystem_RefreshTalkerFlags(XLiveSystem* self, u8 muteAll) {
 }
 
 x32::Rep rows[] = {
-    {0xA44150, "auto_network", "XLiveSystem_RefreshTalkerFlags", GAME_MEMBER(XLiveSystem_RefreshTalkerFlags)},
+    {EXE_ROW(fn::network::XLiveSystem_RefreshTalkerFlags), "auto_network", "XLiveSystem_RefreshTalkerFlags", GAME_MEMBER(XLiveSystem_RefreshTalkerFlags)},
 };
 const bool installed = install(rows);
 }  // namespace

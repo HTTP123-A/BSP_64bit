@@ -82,7 +82,7 @@ float BotApproach_CircleSteer(BotApproach* self, Circle2D* circle2D, float x2, s
 }
 
 x32::Rep rows[] = {
-    {0x9FBB20, "auto_ai", "BotApproach_CircleSteer", GAME_MEMBER(BotApproach_CircleSteer)},
+    {EXE_ROW(fn::other::BSP_BotApproach_CircleSteer), "auto_ai", "BotApproach_CircleSteer", GAME_MEMBER(BotApproach_CircleSteer)},
 };
 extern "C" const x32::Fn k3a_009FBB20 = GAME_MEMBER(BotApproach_CircleSteer); extern "C" void k3_009FBB20(x32::Cpu& c) { k3a_009FBB20(c); }   // K3 direct target
 const bool installed = install(rows);

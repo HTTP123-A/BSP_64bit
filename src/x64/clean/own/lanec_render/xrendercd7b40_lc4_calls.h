@@ -4,10 +4,10 @@
 #include "xrendercd7b40_lc4_types.h"
 
 namespace game::xrendercd7b40_lc4 {
-constexpr u32 kFunction_CE0DD0 = 0xCE0DD0;
-constexpr u32 kFunction_D3D9SurfacePool_StaticDestroy = 0xCE0C90;
+constexpr u32 kFunction_CE0DD0 = game::exe::fn::shared::fn_CE0DD0;
+constexpr u32 kFunction_D3D9SurfacePool_StaticDestroy = game::exe::fn::render::D3D9SurfacePool_StaticDestroy;
 namespace exe {
-inline s32 D3D9SurfacePool_Construct(Word self) { return call<s32>(0xB3EC60, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 D3D9SurfacePool_Construct(Word self) { return call<s32>(game::exe::fn::render::D3D9SurfacePool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

@@ -34,7 +34,7 @@ void Unit_AssignRoleOwnerDeviceSet156(Unit* self, Object_2* object) {
 // 954170
 void Unit_AssignRoleOwnerCollectionB(Unit* self, Object_9* object) {
     Object_10 local{};
-    exe::device_list_first(self, 0xE0A528u, &local);
+    exe::device_list_first(self, game::exe::var::categories::depthCharges, &local);
     auto* child_4 = local.field_4.get();
     while (child_4) {
         if (object->field_2C == 1) {
@@ -47,7 +47,7 @@ void Unit_AssignRoleOwnerCollectionB(Unit* self, Object_9* object) {
             auto* object4 = !child_4 ? nullptr : child_4->field_8.get();
             callVirtual(object4, 122, {0});
         }
-        exe::device_list_next(self, 0xE0A528u, &local);
+        exe::device_list_next(self, game::exe::var::categories::depthCharges, &local);
         child_4 = local.field_4.get();
     }
 }
@@ -144,11 +144,11 @@ s32 function_95FF90() {
 }
 
 x32::Rep rows[] = {
-    {0x953F60, "auto_ships", "Unit_AssignRoleOwnerDeviceSet156", GAME_MEMBER(Unit_AssignRoleOwnerDeviceSet156)},
-    {0x954170, "auto_ships", "Unit_AssignRoleOwnerCollectionB", GAME_MEMBER(Unit_AssignRoleOwnerCollectionB)},
-    {0x95CC90, "auto_ships", "UnitGameObject_Construct", GAME_MEMBER(UnitGameObject_Construct)},
-    {0x95FF50, "auto_ships", "VehicleClass_ConstructShipyard", GAME_MEMBER(VehicleClass_ConstructShipyard)},
-    {0x95FF90, "auto_ships", "function_95FF90", GAME_STDCALL(function_95FF90)},
+    {EXE_ROW(fn::ships::Unit_AssignRoleOwnerDeviceSet156), "auto_ships", "Unit_AssignRoleOwnerDeviceSet156", GAME_MEMBER(Unit_AssignRoleOwnerDeviceSet156)},
+    {EXE_ROW(fn::ships::Unit_AssignRoleOwnerCollectionB), "auto_ships", "Unit_AssignRoleOwnerCollectionB", GAME_MEMBER(Unit_AssignRoleOwnerCollectionB)},
+    {EXE_ROW(fn::unitLife::constructBuilding), "auto_ships", "UnitGameObject_Construct", GAME_MEMBER(UnitGameObject_Construct)},
+    {EXE_ROW(fn::ships::BSP_VehicleClass_ConstructShipyard), "auto_ships", "VehicleClass_ConstructShipyard", GAME_MEMBER(VehicleClass_ConstructShipyard)},
+    {EXE_ROW(fn::ships::function_95FF90), "auto_ships", "function_95FF90", GAME_STDCALL(function_95FF90)},
 };
 extern "C" const x32::Fn k3a_0095CC90 = GAME_MEMBER(UnitGameObject_Construct); extern "C" void k3_0095CC90(x32::Cpu& c) { k3a_0095CC90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0095FF50 = GAME_MEMBER(VehicleClass_ConstructShipyard); extern "C" void k3_0095FF50(x32::Cpu& c) { k3a_0095FF50(c); }   // K3 direct target

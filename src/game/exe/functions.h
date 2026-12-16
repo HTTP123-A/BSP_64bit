@@ -36,7 +36,6 @@ namespace airBase {
 inline void move(const void* airBase, float seconds) { return script::thiscall<void, 0x6CDC70>(airBase, seconds); }   // lifted
 inline bool mayFollow(const void* airBase, const void* command, const void* target) { return script::thiscall<bool, 0x6BA6A0>(airBase, command, target); }   // lifted
 inline bool getProperty(const void* airBase, const void* name, void* answer) { return script::thiscall<bool, 0x6C6630>(airBase, name, answer); }   // port; BSP_AirOpsBlock_GetProperty
-inline bool isBusy(const void* airBase) { return script::thiscall<bool, 0x7584B0>(airBase); }   // lifted; ? planes wait or fly
 inline bool handleMessage(const void* airBase, const void* note) { return script::thiscall<bool, 0x6CD6C0>(airBase, note); }   // lifted
 }  // namespace airBase
 namespace runway {
@@ -110,4 +109,7 @@ inline bool isArtillery(const void* gun) { return script::thiscall<bool, 0x5459B
 namespace unitPick {
 inline void cycleTarget(const void* screen) { return script::thiscall<void, 0x526720>(screen); }   // port; HudUnitPickScreen_CycleTarget (right click): the attack order that weapons/parts/target_pick.h gives for X
 }  // namespace unitPick
+namespace airOpsBlock {
+inline bool hasQueueRecords(const void* airBase) { return script::thiscall<bool, 0x7584B0>(airBase); }   // lifted; BSP_AirOpsBlock_HasQueueRecords; was airBase::isBusy
+}  // namespace airOpsBlock
 }  // namespace exe

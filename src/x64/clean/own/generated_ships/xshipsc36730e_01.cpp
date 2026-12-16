@@ -17,7 +17,7 @@ void* DYN_ConvexHull_FindNeighborSlot(Object_1* t, s32 a, s32 b) {
         if ((value_0 == a && at<s32>(t, value2 * 4) == b) || (value_0 == b && at<s32>(t, value2 * 4) == a)) return &t->items_C[value3];
         ++value;
         object = advance(object, 4);
-        if (value - 2 >= 3) return pointer<void>(0xE1750C);
+        if (value - 2 >= 3) return pointer<void>(game::exe::var::data::data_E1750C);
     }
 }
 
@@ -62,34 +62,34 @@ DYN* DYN_ConvexHull_CopyHandle(DYN* self, Object_4* object) {
 // C47F60
 s32 function_C47F60(Object_5* self, s32 arg1) {
     self->field_30 &= ~arg1;
-    call(imported(kImport_EnterCriticalSection), 0, {0x109ECD8u});
+    call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_109ECD8});
     exe::DYN_Body_ClearManifolds(self->field_4);
-    return call<s32>(imported(kImport_LeaveCriticalSection), 0, {0x109ECD8u});
+    return call<s32>(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ECD8});
 }
 
 // C47F90
 s32 function_C47F90(Object_6* self, u32 arg1) {
     self->field_30 |= arg1;
-    call(imported(kImport_EnterCriticalSection), 0, {0x109ECD8u});
+    call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_109ECD8});
     exe::DYN_Body_ClearManifolds(self->field_4);
-    return call<s32>(imported(kImport_LeaveCriticalSection), 0, {0x109ECD8u});
+    return call<s32>(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ECD8});
 }
 
 // C47FC0
 s32 function_C47FC0(Object_7* self, s32 arg1) {
     self->field_2C &= ~arg1;
-    call(imported(kImport_EnterCriticalSection), 0, {0x109ECD8u});
+    call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_109ECD8});
     exe::DYN_Body_ClearManifolds(self->field_4);
-    return call<s32>(imported(kImport_LeaveCriticalSection), 0, {0x109ECD8u});
+    return call<s32>(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ECD8});
 }
 
 x32::Rep rows[] = {
-    {0xC36730, "auto_ships", "DYN_ConvexHull_FindNeighborSlot", GAME_STDCALL(DYN_ConvexHull_FindNeighborSlot)},
-    {0xC37450, "auto_ships", "DYN_ConvexHull_Destroy", GAME_MEMBER(DYN_ConvexHull_Destroy)},
-    {0xC40F50, "auto_ships", "DYN_ConvexHull_CopyHandle", GAME_MEMBER(DYN_ConvexHull_CopyHandle)},
-    {0xC47F60, "auto_ships", "function_C47F60", GAME_MEMBER(function_C47F60)},
-    {0xC47F90, "auto_ships", "function_C47F90", GAME_MEMBER(function_C47F90)},
-    {0xC47FC0, "auto_ships", "function_C47FC0", GAME_MEMBER(function_C47FC0)},
+    {EXE_ROW(fn::ships::DYN_ConvexHull_FindNeighborSlot_00C36730), "auto_ships", "DYN_ConvexHull_FindNeighborSlot", GAME_STDCALL(DYN_ConvexHull_FindNeighborSlot)},
+    {EXE_ROW(fn::physics::endHull), "auto_ships", "DYN_ConvexHull_Destroy", GAME_MEMBER(DYN_ConvexHull_Destroy)},
+    {EXE_ROW(fn::ships::DYN_ConvexHull_CopyHandle_00C40F50), "auto_ships", "DYN_ConvexHull_CopyHandle", GAME_MEMBER(DYN_ConvexHull_CopyHandle)},
+    {EXE_ROW(fn::hullBody::removeGroups), "auto_ships", "function_C47F60", GAME_MEMBER(function_C47F60)},
+    {EXE_ROW(fn::hullBody::addGroups), "auto_ships", "function_C47F90", GAME_MEMBER(function_C47F90)},
+    {EXE_ROW(fn::ship::breakPeriscopeOf), "auto_ships", "function_C47FC0", GAME_MEMBER(function_C47FC0)},
 };
 extern "C" const x32::Fn k3a_00C37450 = GAME_MEMBER(DYN_ConvexHull_Destroy); extern "C" void k3_00C37450(x32::Cpu& c) { k3a_00C37450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C40F50 = GAME_MEMBER(DYN_ConvexHull_CopyHandle); extern "C" void k3_00C40F50(x32::Cpu& c) { k3a_00C40F50(c); }   // K3 direct target

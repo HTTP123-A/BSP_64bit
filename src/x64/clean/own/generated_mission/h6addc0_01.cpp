@@ -62,7 +62,7 @@ void MissionLoad_ResolveTableRefByStringKey(s32, s32, s32, s32, s32, s32, char*)
 }
 
 x32::Rep rows[] = {
-    {0x6ADDC0, "auto_mission", "MissionLoad_ResolveTableRefByStringKey", GAME_STDCALL(MissionLoad_ResolveTableRefByStringKey)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_ResolveTableRefByStringKey), "auto_mission", "MissionLoad_ResolveTableRefByStringKey", GAME_STDCALL(MissionLoad_ResolveTableRefByStringKey)},
 };
 const bool installed = install(rows);
 }  // namespace

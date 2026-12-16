@@ -17,10 +17,10 @@ void enter_4E6640(Cpu& c) {
 at4E6950:
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x4E58E0u, 0x4E6958u);  // CameraPath_Destruct
+    enter(c, entry - 4, game::exe::fn::camera::BSP_CameraPath_Destruct, game::exe::fn::models::BSP_CameraPath_IsKindOf + 0x38);  // CameraPath_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at4E6968;
     word8 = esi;
-    enter(c, entry - 8, 0xBF6989u, 0x4E6965u);  // _free_00bf6989
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::models::BSP_CameraPath_IsKindOf + 0x45);  // _free_00bf6989
 at4E6968:
     eax = esi;
     esi = word4;
@@ -28,7 +28,7 @@ at4E6968:
 }
 
 x32::Rep rows[] = {
-    {0x4E6640, "auto_mixed", "sub_4E6640", enter_4E6640},
+    {s32(game::exe::fn::shared::fn_4E6640), "auto_mixed", "sub_4E6640", enter_4E6640},
 };
 const bool installed = install(rows);
 }  // namespace

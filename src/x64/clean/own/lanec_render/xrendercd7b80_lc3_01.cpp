@@ -6,12 +6,12 @@ namespace game::xrendercd7b80_lc3 {
 namespace {
 // CD7B80
 s32 Static_InitializeCubeTexturePool() {
-    exe::CubeTexturePool_Initialize(0x108DB70u);
+    exe::CubeTexturePool_Initialize(game::exe::var::render::cubes);
     return exe::function_BF6FF5(kFunction_Static_DestroyCubeTexturePool);
 }
 
 x32::Rep rows[] = {
-    {0xCD7B80, "lanec_render", "Static_InitializeCubeTexturePool", GAME_STDCALL(Static_InitializeCubeTexturePool)},
+    {EXE_ROW(fn::render::Static_InitializeCubeTexturePool), "lanec_render", "Static_InitializeCubeTexturePool", GAME_STDCALL(Static_InitializeCubeTexturePool)},
 };
 const bool installed = install(rows);
 }  // namespace

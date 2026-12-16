@@ -8,7 +8,7 @@ namespace {
 void SoundEvent_CreateAndStart(SoundEvent* self) {
     auto* eventGroups = g_F8BBD8->eventGroups.get();
     s32 value_64 = self->sample->field_64;
-    if (value_64 == 0) value_64 = 0xf8bbef;
+    if (value_64 == 0) value_64 = game::exe::var::data::data_F8BBEF;
     auto* p = &self->handle;
     if (callVirtual<s32>(eventGroups, 18, {eventGroups, value_64, 2, p}) == 43) {
         exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
@@ -120,8 +120,8 @@ void SpatialSoundChannel_Update(SpatialSoundChannel* self, s32 extra, float x1, 
 void enter_A8A480(Cpu& c) { enterPrivate(c, 2, [&] { return SpatialSoundChannel_Update(incoming<SpatialSoundChannel*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0), incomingArgument<Object_6*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xA894E0, "auto_sound", "SoundEvent_CreateAndStart", GAME_MEMBER(SoundEvent_CreateAndStart)},
-    {0xA8A480, "auto_sound", "SpatialSoundChannel_Update", enter_A8A480},
+    {EXE_ROW(fn::sound::BSP_SoundEvent_CreateAndStart), "auto_sound", "SoundEvent_CreateAndStart", GAME_MEMBER(SoundEvent_CreateAndStart)},
+    {s32(game::exe::fn::sound::BSP_SpatialSoundChannel_Update), "auto_sound", "SpatialSoundChannel_Update", enter_A8A480},
 };
 const bool installed = install(rows);
 }  // namespace

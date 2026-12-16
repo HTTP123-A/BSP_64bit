@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstring>
 
+namespace input { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace input {
 namespace {
 // a COM method of DirectInput: stdcall with the object as the first argument
@@ -37,7 +38,7 @@ void updateDevices(InputDevices* d, float seconds) {                       // 0x
             callVirtual(device, kTick, {seconds});
             if (classIsFull(d, c)) continue;
             if (!d->takesAnyPad && c == kPad && !callVirtual<bool>(device, kHasInput)) continue;
-            call(calls::kTakeInUse, d, {c, s});
+            call(exe::fn::inputDevices::takeInUse, d, {c, s});
         }
 }
 Device* activeDevice(InputDevices* d, s32 deviceClass, s32 number) {       // 0x4BA6D0
@@ -110,27 +111,27 @@ float mouseValue(Mouse* m, u32 control) {                                  // 0x
     if (control < limits::kMouseButtons) return (m->buttons[control] & 0x80) ? 1.0f : 0.0f;
     float v = 0.0f;
     if (control == kMouseX) v = static_cast<float>(m->moved[0]);
-    else if (control == kMouseY) { v = static_cast<float>(m->moved[1]); if (global<u8>(calls::kInvertsMouse)) v = -v; }
+    else if (control == kMouseY) { v = static_cast<float>(m->moved[1]); if (global<u8>(exe::var::input::mouseInverted)) v = -v; }
     else if (control == kMouseWheel) v = static_cast<float>(-m->moved[2]);
-    return static_cast<float>(static_cast<double>(global<float>(calls::kMouseSpeed)) / 100.0) * v;
+    return static_cast<float>(static_cast<double>(global<float>(exe::var::input::mouseSpeed)) / 100.0) * v;
 }
 bool tickMouse(Mouse* m, float) {                                          // 0xA9A180
     m->isRead = false;
     if (!m->directInput) return false;
     if (!m->cooperates) {
-        const u32 window = call(calls::kWindowOf, application());
+        const u32 window = call(exe::fn::application::window, application());
         directInput(m->directInput, kSetCooperativeLevel, window, kExclusiveForeground);
         m->cooperates = true;
     }
     if (Application* app = application(); app->mouseSettingsChanged) {
         app->mouseSettingsChanged = false;
-        m->swapsButtons = call(global<u32>(calls::kGetSystemMetrics), 0, {kSwapButtons}) != 0;
-        m->doubleClickSeconds = static_cast<float>(static_cast<double>(call(global<u32>(calls::kGetDoubleClickTime), 0)) / 1000.0);
+        m->swapsButtons = call(global<u32>(exe::var::imports::getSystemMetrics), 0, {kSwapButtons}) != 0;
+        m->doubleClickSeconds = static_cast<float>(static_cast<double>(call(global<u32>(exe::var::imports::getDoubleClickTime), 0)) / 1000.0);
     }
     if (static_cast<s32>(directInput(m->directInput, kPoll)) < 0) { directInput(m->directInput, kAcquire); return false; }
     if (static_cast<s32>(directInput(m->directInput, kGetDeviceState, 20u, addressOf(m->moved))) >= 0) m->isRead = true;   // DIMOUSESTATE2
     for (int i = 0; i < 3; ++i) m->movedInAll[i] += m->moved[i];
-    call(calls::kButtonHistory, m);
+    call(exe::fn::mouse::updateButtonHistory, m);
     return true;
 }
 
@@ -141,11 +142,11 @@ s16 stickAxis(s16 v) {
     return static_cast<s16>(static_cast<int>(static_cast<double>(n) * kStickGain));
 }
 bool tickPad(Pad* p, float) {                                              // 0xA9A7F0
-    const u32 result = call(calls::kXInputGetState, 0, {p->index, &p->state});
+    const u32 result = call(exe::fn::xinput::getState, 0, {p->index, &p->state});
     p->isConnected = result != kErrorDeviceNotConnected;
     if (result) return false;
-    if (!global<u8>(calls::kShakesPads)) p->vibration[0] = p->vibration[1] = 0;
-    call(calls::kXInputSetState, 0, {p->index, &p->vibration});
+    if (!global<u8>(exe::var::input::shakesPads)) p->vibration[0] = p->vibration[1] = 0;
+    call(exe::fn::xinput::setState, 0, {p->index, &p->vibration});
     for (s16& stick : p->state.sticks) stick = stickAxis(stick);
     return true;
 }
@@ -170,7 +171,7 @@ bool joystickBindingDown(Joystick* j, const JoystickBinding* b) {          // 0x
 namespace {
 s32 truncated(double x) { return x >= -2147483648.0 && x < 2147483648.0 ? static_cast<s32>(x) : static_cast<s32>(0x80000000u); }   // _ftol2
 float clockSeconds() {
-    const u32 ticks = callVirtual(global<Ref<void>>(calls::kTimer).get(), 5);   // {s64 ticks, s64 ticks per second}
+    const u32 ticks = callVirtual(global<Ref<void>>(exe::var::timer).get(), 5);   // {s64 ticks, s64 ticks per second}
     const auto word64 = [](u32 at) { return static_cast<int64_t>(static_cast<uint64_t>(x32::m32(at)) | static_cast<uint64_t>(x32::m32(at + 4)) << 32); };
     return static_cast<float>(static_cast<double>(word64(ticks)) / static_cast<double>(word64(ticks + 8)));
 }
@@ -212,7 +213,7 @@ bool tickJoystick(Joystick* j, float) {                                    // 0x
         if (std::fabs(callVirtualFloat(j, kValueOf, {q})) > kMovedEnough) { j->quietUntil = static_cast<float>(static_cast<double>(clockSeconds()) + kTimeOfLastInput); break; }
     if (j->readsTriggers) {
         PadState state{};
-        call(calls::kXInputGetState, 0, {0, &state});
+        call(exe::fn::xinput::getState, 0, {0, &state});
         j->triggers[0] = static_cast<float>(static_cast<double>(state.leftTrigger) / 255.0);
         j->triggers[1] = static_cast<float>(static_cast<double>(state.rightTrigger) / 255.0);
     }
@@ -223,20 +224,20 @@ bool tickJoystick(Joystick* j, float) {                                    // 0x
 void putGuid(Vector<Guid>* guids, const Guid* guid) {                      // 0xA97FA0: push_back of the game's checked std::vector
     const u32 first = guids->first.address, last = guids->last.address;
     if (first && (last - first) >> 4 < (guids->limit.address - first) >> 4) {
-        callRegisters(calls::kPutGuids, last, 1, {guid, guids, guid, 0});
+        callRegisters(exe::fn::guids::put, last, 1, {guid, guids, guid, 0});
         guids->last.address += sizeof(Guid);
         return;
     }
-    if (first > last) call(calls::kInvalidParameter, 0);
+    if (first > last) call(exe::fn::crt::invalidParameter, 0);
     Ref<Guid> where{};
-    call(calls::kInsertGuids, guids, {&where, guids, last, guid});
+    call(exe::fn::guids::insert, guids, {&where, guids, last, guid});
 }
 namespace {
 bool sameKey(const InputKey* a, const InputKey* b) { return a->id == b->id && (a->id == 0 || std::strcmp(a->name.get(), b->name.get()) == 0); }
-void checkedAccess(bool fails) { if (fails) call(calls::kInvalidParameter, 0); }   // where the game's checked iterators would complain
+void checkedAccess(bool fails) { if (fails) call(exe::fn::crt::invalidParameter, 0); }   // where the game's checked iterators would complain
 }  // namespace
 bool isInAxisPair(void* settings, u32 device, const InputKey* key) {       // 0x6A9F70: one of the two halves of an axis pair of the device
-    auto* entry = reinterpret_cast<DeviceSettings*>(static_cast<uintptr_t>(call(calls::kDeviceSettings, addressOf(settings) + 8, {device})));
+    auto* entry = reinterpret_cast<DeviceSettings*>(static_cast<uintptr_t>(call(exe::fn::inputSettings::ofDevice, addressOf(settings) + 8, {device})));
     Vector<AxisPair>& pairs = entry->axisPairs;
     AxisPair* at = pairs.first.get();
     checkedAccess(at > pairs.last.get());

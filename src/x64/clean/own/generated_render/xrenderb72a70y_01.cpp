@@ -112,8 +112,8 @@ void Mesh_ReadSubsetField(Geometry* geometry, StructuredNode* structuredNode) {
 }
 
 x32::Rep rows[] = {
-    {0xB72A70, "auto_render", "D3D9LogicalVertexStream_Clone", GAME_MEMBER(D3D9LogicalVertexStream_Clone)},
-    {0xB941D0, "auto_render", "Mesh_ReadSubsetField", GAME_STDCALL(Mesh_ReadSubsetField)},
+    {EXE_ROW(fn::render::D3D9LogicalVertexStream_Clone), "auto_render", "D3D9LogicalVertexStream_Clone", GAME_MEMBER(D3D9LogicalVertexStream_Clone)},
+    {EXE_ROW(fn::render::Mesh_ReadSubsetField), "auto_render", "Mesh_ReadSubsetField", GAME_STDCALL(Mesh_ReadSubsetField)},
 };
 const bool installed = install(rows);
 }  // namespace

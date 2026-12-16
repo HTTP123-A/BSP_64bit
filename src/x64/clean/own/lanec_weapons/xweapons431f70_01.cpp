@@ -1,6 +1,7 @@
 // xweapons431f70_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons431f70_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweapons431f70 {
 namespace {
@@ -15,7 +16,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -61,7 +62,7 @@ void STL_CheckedNativeStringVector_InsertCount(Object_18* self, u32, u32 arg2, u
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 3) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
-        if (u32(0x1fffffff - value2) < arg3) exe::STL_xlen_throw();
+        if (u32(s32(maxItems(8)) - value2) < arg3) exe::STL_xlen_throw();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -83,7 +84,7 @@ void STL_CheckedNativeStringVector_InsertCount(Object_18* self, u32, u32 arg2, u
         }
         else {
             const s32 value7 = value >> 1;
-            u32 value8 = u32(0x1fffffff - value7) >= value ? u32(s32(value) + value7) : 0u;
+            u32 value8 = u32(s32(maxItems(8)) - value7) >= value ? u32(s32(value) + value7) : 0u;
             const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
             if (value8 < u32(value9 + s32(arg3))) {
                 const s32 value10 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
@@ -531,7 +532,7 @@ s32 function_AB1520(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 64)));
@@ -826,32 +827,46 @@ void* Mesh_GetWeightNames(Mesh* self) {
 }
 
 x32::Rep rows[] = {
-    {0x431F70, "lanec_weapons", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x439180, "lanec_weapons", "function_439180", GAME_MEMBER(function_439180)},
-    {0x44BC50, "lanec_weapons", "STL_NativeStringRange_CopyBackward", GAME_CDECL(STL_NativeStringRange_CopyBackward)},
-    {0x44C770, "lanec_weapons", "STL_NativeStringRange_Fill", GAME_CDECL(STL_NativeStringRange_Fill)},
-    {0x44D850, "lanec_weapons", "STL_NativeStringRange_CopyBackwardDispatch", GAME_CDECL(STL_NativeStringRange_CopyBackwardDispatch)},
-    {0x44F410, "lanec_weapons", "STL_CheckedNativeStringVector_InsertCount", GAME_MEMBER(STL_CheckedNativeStringVector_InsertCount)},
-    {0x484540, "lanec_weapons", "UnitList_PushBack", GAME_MEMBER(UnitList_PushBack)},
-    {0x54D510, "lanec_weapons", "SoundReference_Adopt", GAME_MEMBER(SoundReference_Adopt)},
-    {0x5B5DA0, "lanec_weapons", "function_5B5DA0", GAME_MEMBER(function_5B5DA0)},
-    {0x71AD50, "lanec_weapons", "Model_FindNoteNode", GAME_MEMBER(Model_FindNoteNode)},
-    {0x7DE1E0, "lanec_weapons", "PlaneActuatorChannel_Step", GAME_MEMBER(PlaneActuatorChannel_Step)},
-    {0x804C30, "lanec_weapons", "ReconList_PushBack", GAME_MEMBER(ReconList_PushBack)},
-    {0x8633D0, "lanec_weapons", "UnitGunneryAi_CategoryAcceptsTarget", GAME_MEMBER(UnitGunneryAi_CategoryAcceptsTarget)},
-    {0x8FB520, "lanec_weapons", "function_8FB520", GAME_STDCALL(function_8FB520)},
-    {0x954210, "lanec_weapons", "Unit_GunAimMessageAcceptsDevice", GAME_STDCALL(Unit_GunAimMessageAcceptsDevice)},
-    {0x959C20, "lanec_weapons", "Unit_ApplyGunAimMessage", GAME_MEMBER(Unit_ApplyGunAimMessage)},
-    {0xAB1520, "lanec_weapons", "function_AB1520", GAME_MEMBER(function_AB1520)},
-    {0xACEC40, "lanec_weapons", "STL_Vector_FrameBoxState_At", GAME_MEMBER(STL_Vector_FrameBoxState_At)},
-    {0xAD72A0, "lanec_weapons", "FoliageSystem_DebugDraw_Provisional", GAME_MEMBER(FoliageSystem_DebugDraw_Provisional)},
-    {0xAE15E0, "lanec_weapons", "FoliageEntryNode_DebugDraw", GAME_MEMBER(FoliageEntryNode_DebugDraw)},
-    {0xAE1670, "lanec_weapons", "FoliageEntry_DebugDrawQuadtree_Provisional", GAME_MEMBER(FoliageEntry_DebugDrawQuadtree_Provisional)},
-    {0xAE37F0, "lanec_weapons", "FoliageQuadNode_DebugDraw", GAME_MEMBER(FoliageQuadNode_DebugDraw)},
-    {0xAE4040, "lanec_weapons", "FoliageGroup_DebugDrawQuadtree", GAME_MEMBER(FoliageGroup_DebugDrawQuadtree)},
-    {0xB40BE0, "lanec_weapons", "MaterialSamplerStates_Reserve", GAME_MEMBER(MaterialSamplerStates_Reserve)},
-    {0xB72730, "lanec_weapons", "Mesh_GetWeightNames", GAME_MEMBER(Mesh_GetWeightNames)},
+    {EXE_ROW(fn::other::STL_xlen_throw_00431f70), "lanec_weapons", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::weapons::function_439180), "lanec_weapons", "function_439180", GAME_MEMBER(function_439180)},
+    {EXE_ROW(fn::other::STL_NativeStringRange_CopyBackward_0044BC50), "lanec_weapons", "STL_NativeStringRange_CopyBackward", GAME_CDECL(STL_NativeStringRange_CopyBackward)},
+    {EXE_ROW(fn::other::STL_NativeStringRange_Fill_0044C770), "lanec_weapons", "STL_NativeStringRange_Fill", GAME_CDECL(STL_NativeStringRange_Fill)},
+    {EXE_ROW(fn::other::STL_NativeStringRange_CopyBackwardDispatch_0044D), "lanec_weapons", "STL_NativeStringRange_CopyBackwardDispatch", GAME_CDECL(STL_NativeStringRange_CopyBackwardDispatch)},
+    {EXE_ROW(fn::other::STL_CheckedNativeStringVector_InsertCount_0044f4), "lanec_weapons", "STL_CheckedNativeStringVector_InsertCount", GAME_MEMBER(STL_CheckedNativeStringVector_InsertCount)},
+    {EXE_ROW(fn::list::append), "lanec_weapons", "UnitList_PushBack", GAME_MEMBER(UnitList_PushBack)},
+    {EXE_ROW(fn::sound::BSP_SoundReference_Adopt), "lanec_weapons", "SoundReference_Adopt", GAME_MEMBER(SoundReference_Adopt)},
+    {EXE_ROW(fn::weapons::function_5B5DA0), "lanec_weapons", "function_5B5DA0", GAME_MEMBER(function_5B5DA0)},
+    {EXE_ROW(fn::node::find), "lanec_weapons", "Model_FindNoteNode", GAME_MEMBER(Model_FindNoteNode)},
+    {EXE_ROW(fn::planes::stepActuator), "lanec_weapons", "PlaneActuatorChannel_Step", GAME_MEMBER(PlaneActuatorChannel_Step)},
+    {EXE_ROW(fn::reconList::pushBack), "lanec_weapons", "ReconList_PushBack", GAME_MEMBER(ReconList_PushBack)},
+    {EXE_ROW(fn::weapons::BSP_UnitGunneryAi_CategoryAcceptsTarget), "lanec_weapons", "UnitGunneryAi_CategoryAcceptsTarget", GAME_MEMBER(UnitGunneryAi_CategoryAcceptsTarget)},
+    {EXE_ROW(fn::weapons::fn_8FB520), "lanec_weapons", "function_8FB520", GAME_STDCALL(function_8FB520)},
+    {EXE_ROW(fn::unit::gunAimAcceptsDevice), "lanec_weapons", "Unit_GunAimMessageAcceptsDevice", GAME_STDCALL(Unit_GunAimMessageAcceptsDevice)},
+    {EXE_ROW(fn::unit::applyGunAim), "lanec_weapons", "Unit_ApplyGunAimMessage", GAME_MEMBER(Unit_ApplyGunAimMessage)},
+    {EXE_ROW(fn::menu::fn_AB1520), "lanec_weapons", "function_AB1520", GAME_MEMBER(function_AB1520)},
+    {EXE_ROW(fn::app::STL_Vector_FrameBoxState_At_00acec40), "lanec_weapons", "STL_Vector_FrameBoxState_At", GAME_MEMBER(STL_Vector_FrameBoxState_At)},
+    {EXE_ROW(fn::scene::showAllCells), "lanec_weapons", "FoliageSystem_DebugDraw_Provisional", GAME_MEMBER(FoliageSystem_DebugDraw_Provisional)},
+    {EXE_ROW(fn::render::BSP_FoliageEntryNode_DebugDraw), "lanec_weapons", "FoliageEntryNode_DebugDraw", GAME_MEMBER(FoliageEntryNode_DebugDraw)},
+    {EXE_ROW(fn::render::BSP_FoliageEntry_DebugDrawQuadtree_Provisional), "lanec_weapons", "FoliageEntry_DebugDrawQuadtree_Provisional", GAME_MEMBER(FoliageEntry_DebugDrawQuadtree_Provisional)},
+    {EXE_ROW(fn::render::BSP_FoliageQuadNode_DebugDraw), "lanec_weapons", "FoliageQuadNode_DebugDraw", GAME_MEMBER(FoliageQuadNode_DebugDraw)},
+    {EXE_ROW(fn::render::BSP_FoliageGroup_DebugDrawQuadtree), "lanec_weapons", "FoliageGroup_DebugDrawQuadtree", GAME_MEMBER(FoliageGroup_DebugDrawQuadtree)},
+    {EXE_ROW(fn::render::BSP_MaterialSamplerStates_Reserve), "lanec_weapons", "MaterialSamplerStates_Reserve", GAME_MEMBER(MaterialSamplerStates_Reserve)},
+    {EXE_ROW(fn::scene::boneNames), "lanec_weapons", "Mesh_GetWeightNames", GAME_MEMBER(Mesh_GetWeightNames)},
 };
+extern "C" const x32::Fn k3a_00431F70 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_00431F70(x32::Cpu& c) { k3a_00431F70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044BC50 = GAME_CDECL(STL_NativeStringRange_CopyBackward); extern "C" void k3_0044BC50(x32::Cpu& c) { k3a_0044BC50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044D850 = GAME_CDECL(STL_NativeStringRange_CopyBackwardDispatch); extern "C" void k3_0044D850(x32::Cpu& c) { k3a_0044D850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044F410 = GAME_MEMBER(STL_CheckedNativeStringVector_InsertCount); extern "C" void k3_0044F410(x32::Cpu& c) { k3a_0044F410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00484540 = GAME_MEMBER(UnitList_PushBack); extern "C" void k3_00484540(x32::Cpu& c) { k3a_00484540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0054D510 = GAME_MEMBER(SoundReference_Adopt); extern "C" void k3_0054D510(x32::Cpu& c) { k3a_0054D510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FB520 = GAME_STDCALL(function_8FB520); extern "C" void k3_008FB520(x32::Cpu& c) { k3a_008FB520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB1520 = GAME_MEMBER(function_AB1520); extern "C" void k3_00AB1520(x32::Cpu& c) { k3a_00AB1520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ACEC40 = GAME_MEMBER(STL_Vector_FrameBoxState_At); extern "C" void k3_00ACEC40(x32::Cpu& c) { k3a_00ACEC40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE15E0 = GAME_MEMBER(FoliageEntryNode_DebugDraw); extern "C" void k3_00AE15E0(x32::Cpu& c) { k3a_00AE15E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE1670 = GAME_MEMBER(FoliageEntry_DebugDrawQuadtree_Provisional); extern "C" void k3_00AE1670(x32::Cpu& c) { k3a_00AE1670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE4040 = GAME_MEMBER(FoliageGroup_DebugDrawQuadtree); extern "C" void k3_00AE4040(x32::Cpu& c) { k3a_00AE4040(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B40BE0 = GAME_MEMBER(MaterialSamplerStates_Reserve); extern "C" void k3_00B40BE0(x32::Cpu& c) { k3a_00B40BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B72730 = GAME_MEMBER(Mesh_GetWeightNames); extern "C" void k3_00B72730(x32::Cpu& c) { k3a_00B72730(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -115,7 +115,7 @@ void BombProjectile_TickAdvance(DepthChargeProjectile* self, float x1) {
             const s32 value7 = at<s32>(self, -96);
             const s32 value8 = (addressOf(object2) & 0xFFFFFF00u) | local.field_2;
             Projectile* projectile = pointer<Projectile>((addressOf(p) & 0xFFFFFF00u) | local.items_3[0]);
-            exe::Projectile_SweepStepSegment(projectile, value8, value5, value6, value7, entityPose->field_FC, value_100, value_104, value3, value4, object2, 0xF87574u, p);
+            exe::Projectile_SweepStepSegment(projectile, value8, value5, value6, value7, entityPose->field_FC, value_100, value_104, value3, value4, object2, game::exe::var::nowhere, p);
             value_8 = bitsOf(local.field_8);
         }
     }
@@ -139,8 +139,8 @@ void BombProjectile_TickAdvance(DepthChargeProjectile* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x6E1060, "auto_weapons", "BombProjectile_PlaceStepPose", GAME_MEMBER(BombProjectile_PlaceStepPose)},
-    {0x6E1300, "auto_weapons", "BombProjectile_TickAdvance", GAME_MEMBER(BombProjectile_TickAdvance)},
+    {EXE_ROW(fn::weapons::BSP_BombProjectile_PlaceStepPose), "auto_weapons", "BombProjectile_PlaceStepPose", GAME_MEMBER(BombProjectile_PlaceStepPose)},
+    {EXE_ROW(fn::bomb::step), "auto_weapons", "BombProjectile_TickAdvance", GAME_MEMBER(BombProjectile_TickAdvance)},
 };
 extern "C" const x32::Fn k3a_006E1300 = GAME_MEMBER(BombProjectile_TickAdvance); extern "C" void k3_006E1300(x32::Cpu& c) { k3a_006E1300(c); }   // K3 direct target
 const bool installed = install(rows);

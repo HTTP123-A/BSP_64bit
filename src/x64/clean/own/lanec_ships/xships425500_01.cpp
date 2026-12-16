@@ -1,6 +1,7 @@
 // xships425500_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships425500_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships425500 {
 namespace {
@@ -636,31 +637,46 @@ s32 Platform_GetWindow_Provisional(Platform* self) {
 }
 
 x32::Rep rows[] = {
-    {0x425500, "lanec_ships", "AutoTest_FocusLobby", GAME_MEMBER(AutoTest_FocusLobby)},
-    {0x425B20, "lanec_ships", "RecordVector_CountFlagged", GAME_MEMBER(RecordVector_CountFlagged)},
-    {0x425E50, "lanec_ships", "STL_inst", GAME_MEMBER(STL_inst)},
-    {0x425EB0, "lanec_ships", "AutoTest_SelectListboxItem", GAME_STDCALL(AutoTest_SelectListboxItem)},
-    {0x426350, "lanec_ships", "AutoTest_EnsureScreen", GAME_STDCALL(AutoTest_EnsureScreen)},
-    {0x427190, "lanec_ships", "AutoTest_Step", GAME_MEMBER(AutoTest_Step)},
-    {0x432050, "lanec_ships", "STL_NativeStringRange_Destroy", GAME_REGISTERS(STL_NativeStringRange_Destroy)},
-    {0x44CE20, "lanec_ships", "STL_NativeString_UninitializedFill", GAME_REGISTERS(STL_NativeString_UninitializedFill)},
-    {0x4B47E0, "lanec_ships", "function_4B47E0", GAME_STDCALL(function_4B47E0)},
-    {0x4F8960, "lanec_ships", "function_4F8960", GAME_MEMBER(function_4F8960)},
-    {0x5D6350, "lanec_ships", "MultiGameLobby_SetSettingForRow1", GAME_MEMBER(MultiGameLobby_SetSettingForRow1)},
-    {0x77BAC0, "lanec_ships", "SessionDeferred_AllocateMessageNode", GAME_STDCALL(SessionDeferred_AllocateMessageNode)},
-    {0x8356D0, "lanec_ships", "function_8356D0", GAME_MEMBER(function_8356D0)},
-    {0x8356E0, "lanec_ships", "function_8356E0", GAME_MEMBER(function_8356E0)},
-    {0x835AC0, "lanec_ships", "WeaponDirector_LatchCruiseFields", GAME_MEMBER(WeaponDirector_LatchCruiseFields)},
-    {0x9DFFB0, "lanec_ships", "ShipAi_SetDesiredSteering", GAME_MEMBER(ShipAi_SetDesiredSteering)},
-    {0xA6FED0, "lanec_ships", "luaF_newCclosure", GAME_REGISTERS(luaF_newCclosure)},
-    {0xA9C860, "lanec_ships", "GuiListbox_SelectFirstItem", GAME_MEMBER(GuiListbox_SelectFirstItem)},
-    {0xB65990, "lanec_ships", "PlaneSet_Append", GAME_MEMBER(PlaneSet_Append)},
-    {0xB70410, "lanec_ships", "Camera_SetExtraClipPlane", GAME_MEMBER(Camera_SetExtraClipPlane)},
-    {0xB87640, "lanec_ships", "STL_PairRange_UninitializedCopy", GAME_REGISTERS(STL_PairRange_UninitializedCopy)},
-    {0xB887D0, "lanec_ships", "STL_PairVector_CopyConstruct", GAME_MEMBER(STL_PairVector_CopyConstruct)},
-    {0xB89C50, "lanec_ships", "STL_ResourceInstanceTypeTree_Subscript", GAME_MEMBER(STL_ResourceInstanceTypeTree_Subscript)},
-    {0xBEC230, "lanec_ships", "Platform_GetWindow_Provisional", GAME_MEMBER(Platform_GetWindow_Provisional)},
+    {EXE_ROW(fn::network::BSP_AutoTest_FocusLobby), "lanec_ships", "AutoTest_FocusLobby", GAME_MEMBER(AutoTest_FocusLobby)},
+    {EXE_ROW(fn::other::BSP_RecordVector_CountFlagged), "lanec_ships", "RecordVector_CountFlagged", GAME_MEMBER(RecordVector_CountFlagged)},
+    {EXE_ROW(fn::other::STL_inst_00425e50), "lanec_ships", "STL_inst", GAME_MEMBER(STL_inst)},
+    {EXE_ROW(fn::other::BSP_AutoTest_SelectListboxItem), "lanec_ships", "AutoTest_SelectListboxItem", GAME_STDCALL(AutoTest_SelectListboxItem)},
+    {EXE_ROW(fn::other::BSP_AutoTest_EnsureScreen), "lanec_ships", "AutoTest_EnsureScreen", GAME_STDCALL(AutoTest_EnsureScreen)},
+    {EXE_ROW(fn::autoTest::step), "lanec_ships", "AutoTest_Step", GAME_MEMBER(AutoTest_Step)},
+    {EXE_ROW(fn::other::STL_NativeStringRange_Destroy_00432050), "lanec_ships", "STL_NativeStringRange_Destroy", GAME_REGISTERS(STL_NativeStringRange_Destroy)},
+    {EXE_ROW(fn::ships::STL_NativeString_UninitializedFill), "lanec_ships", "STL_NativeString_UninitializedFill", GAME_REGISTERS(STL_NativeString_UninitializedFill)},
+    {EXE_ROW(fn::render::fn_4B47E0), "lanec_ships", "function_4B47E0", GAME_STDCALL(function_4B47E0)},
+    {EXE_ROW(fn::menu::fn_4F8960), "lanec_ships", "function_4F8960", GAME_MEMBER(function_4F8960)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_SetSettingForRow1), "lanec_ships", "MultiGameLobby_SetSettingForRow1", GAME_MEMBER(MultiGameLobby_SetSettingForRow1)},
+    {EXE_ROW(fn::network::BSP_SessionDeferred_AllocateMessageNode), "lanec_ships", "SessionDeferred_AllocateMessageNode", GAME_STDCALL(SessionDeferred_AllocateMessageNode)},
+    {EXE_ROW(fn::ai::theCall2), "lanec_ships", "function_8356D0", GAME_MEMBER(function_8356D0)},
+    {EXE_ROW(fn::ai::stepCruiseCall2), "lanec_ships", "function_8356E0", GAME_MEMBER(function_8356E0)},
+    {EXE_ROW(fn::director::latchCruise), "lanec_ships", "WeaponDirector_LatchCruiseFields", GAME_MEMBER(WeaponDirector_LatchCruiseFields)},
+    {EXE_ROW(fn::shipAi::setDesiredSteering), "lanec_ships", "ShipAi_SetDesiredSteering", GAME_MEMBER(ShipAi_SetDesiredSteering)},
+    {EXE_ROW(fn::ships::luaF_newCclosure), "lanec_ships", "luaF_newCclosure", GAME_REGISTERS(luaF_newCclosure)},
+    {EXE_ROW(fn::hud::BSP_GuiListbox_SelectFirstItem), "lanec_ships", "GuiListbox_SelectFirstItem", GAME_MEMBER(GuiListbox_SelectFirstItem)},
+    {EXE_ROW(fn::planes::BSP_PlaneSet_Append), "lanec_ships", "PlaneSet_Append", GAME_MEMBER(PlaneSet_Append)},
+    {EXE_ROW(fn::planes::BSP_Camera_SetExtraClipPlane), "lanec_ships", "Camera_SetExtraClipPlane", GAME_MEMBER(Camera_SetExtraClipPlane)},
+    {EXE_ROW(fn::app::STL_PairRange_UninitializedCopy), "lanec_ships", "STL_PairRange_UninitializedCopy", GAME_REGISTERS(STL_PairRange_UninitializedCopy)},
+    {EXE_ROW(fn::other::STL_PairVector_CopyConstruct), "lanec_ships", "STL_PairVector_CopyConstruct", GAME_MEMBER(STL_PairVector_CopyConstruct)},
+    {EXE_ROW(fn::scene::bindingsForType), "lanec_ships", "STL_ResourceInstanceTypeTree_Subscript", GAME_MEMBER(STL_ResourceInstanceTypeTree_Subscript)},
+    {EXE_ROW(fn::application::window), "lanec_ships", "Platform_GetWindow_Provisional", GAME_MEMBER(Platform_GetWindow_Provisional)},
 };
+extern "C" const x32::Fn k3a_00425500 = GAME_MEMBER(AutoTest_FocusLobby); extern "C" void k3_00425500(x32::Cpu& c) { k3a_00425500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425B20 = GAME_MEMBER(RecordVector_CountFlagged); extern "C" void k3_00425B20(x32::Cpu& c) { k3a_00425B20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425E50 = GAME_MEMBER(STL_inst); extern "C" void k3_00425E50(x32::Cpu& c) { k3a_00425E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425EB0 = GAME_STDCALL(AutoTest_SelectListboxItem); extern "C" void k3_00425EB0(x32::Cpu& c) { k3a_00425EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00426350 = GAME_STDCALL(AutoTest_EnsureScreen); extern "C" void k3_00426350(x32::Cpu& c) { k3a_00426350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00427190 = GAME_MEMBER(AutoTest_Step); extern "C" void k3_00427190(x32::Cpu& c) { k3a_00427190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00432050 = GAME_REGISTERS(STL_NativeStringRange_Destroy); extern "C" void k3_00432050(x32::Cpu& c) { k3a_00432050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B47E0 = GAME_STDCALL(function_4B47E0); extern "C" void k3_004B47E0(x32::Cpu& c) { k3a_004B47E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F8960 = GAME_MEMBER(function_4F8960); extern "C" void k3_004F8960(x32::Cpu& c) { k3a_004F8960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D6350 = GAME_MEMBER(MultiGameLobby_SetSettingForRow1); extern "C" void k3_005D6350(x32::Cpu& c) { k3a_005D6350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077BAC0 = GAME_STDCALL(SessionDeferred_AllocateMessageNode); extern "C" void k3_0077BAC0(x32::Cpu& c) { k3a_0077BAC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9C860 = GAME_MEMBER(GuiListbox_SelectFirstItem); extern "C" void k3_00A9C860(x32::Cpu& c) { k3a_00A9C860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B87640 = GAME_REGISTERS(STL_PairRange_UninitializedCopy); extern "C" void k3_00B87640(x32::Cpu& c) { k3a_00B87640(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B887D0 = GAME_MEMBER(STL_PairVector_CopyConstruct); extern "C" void k3_00B887D0(x32::Cpu& c) { k3a_00B887D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BEC230 = GAME_MEMBER(Platform_GetWindow_Provisional); extern "C" void k3_00BEC230(x32::Cpu& c) { k3a_00BEC230(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

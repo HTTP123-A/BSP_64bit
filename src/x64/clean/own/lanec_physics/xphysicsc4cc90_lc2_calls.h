@@ -6,8 +6,8 @@
 namespace game::xphysicsc4cc90_lc2 {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 DynSap_RemoveEndpoints(Word self, Word edx_, Word eax_) { return callWith<s32>(0xC40800, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
-inline s32 DynSap_RetireEndpointPairs(Word ebx_, Word a1) { return callWith<s32>(0xC4C550, {{&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 DynSap_RemoveEndpoints(Word self, Word edx_, Word eax_) { return callWith<s32>(game::exe::fn::other::BSP_DynSap_RemoveEndpoints_00C40800, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
+inline s32 DynSap_RetireEndpointPairs(Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_DynSap_RetireEndpointPairs_00C4C550, {{&Cpu::ebx, ebx_}}, {a1}); }
 }
 }

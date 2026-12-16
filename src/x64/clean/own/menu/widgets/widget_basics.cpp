@@ -5,7 +5,6 @@
 namespace menu {
 namespace {
 constexpr char kModule[] = "menu_widget_basics";
-constexpr u32 kResizeEntries = 0xAA77B0, kCreateEntry = 0xAD3A80;
 
 // ---- place and size
 Vec3* localPlace(Widget* w) { return &w->position; }
@@ -33,8 +32,8 @@ void setNode(Widget* w, SceneNode* node) {
     if (node) field<u32>(node, 0x138) &= ~3u;
 }
 void setListener(Widget* w, u32 listener, u8 doubleClicks) { w->listener.address = listener; w->doubleClickMode = doubleClicks; }
-u32 nameOfNode(Widget* w) { return call(0xB6D800, w->node); }
-void nameNode(Widget* w, u32 name) { call(0xB6F960, w->node, {name}); }
+u32 nameOfNode(Widget* w) { return call(::game::exe::fn::node::nameOf, w->node); }
+void nameNode(Widget* w, u32 name) { call(::game::exe::fn::node::assignName, w->node, {name}); }
 bool isBefore(const Ref<Widget>* a, const Ref<Widget>* b) {               // order by name
     const auto* nameB = callVirtual<const String*>(b->get(), 10);
     const auto* nameA = callVirtual<const String*>(a->get(), 10);
@@ -52,7 +51,7 @@ void setHitAreaFrom(Widget* w, const Widget* area, bool childrenToo) {
     setHitArea(w, limits, childrenToo);
 }
 void refreshClip(Widget* w) {
-    if (w->node && call(kHasGeometry, w->node) && call(kElements, geometryOf(w))) call(0xAA9F10, w, {materialOf(w)});
+    if (w->node && call(exe::fn::menu::hasGeometry, w->node) && call(exe::fn::menu::elements, geometryOf(w))) call(::game::exe::fn::menu::linkClipping, w, {materialOf(w)});
     for (const Ref<Widget>& child : w->children) callVirtual(child.get(), 28);
 }
 // tells the listener: 0 under the pointer, 1 button 0 went down, 2 button 1 went down; without a listener the parent is asked
@@ -63,7 +62,7 @@ void pointerOver(Widget* w, u32) {
         return;
     }
     callVirtual(listener, 0, {w});
-    const auto* mouse = call<const u8*>(0x4BA6D0, object<void>(calls::kInputDevices), {1, 0});
+    const auto* mouse = call<const u8*>(::game::exe::fn::menu::device, object<void>(exe::var::inputDevices), {1, 0});
     if (!mouse) return;
     for (u32 button = 0; button < 2; ++button)
         if (mouse[0xC + button] && !mouse[0x10C + button]) callVirtual(w->listener.get(), static_cast<int>(1 + button), {w});
@@ -71,12 +70,12 @@ void pointerOver(Widget* w, u32) {
 
 // ---- fades and moves
 Ref<void>* entryPlace(Widget* w, s32 index) {
-    if (index >= w->timedEntries.count) call(kResizeEntries, &w->timedEntries, {index + 1});
+    if (index >= w->timedEntries.count) call(exe::fn::menu::resizeEntries, &w->timedEntries, {index + 1});
     return &w->timedEntries[index];
 }
 void* entryOf(Widget* w, s32 index) {                                     // made when it is asked for the first time
     if (!*entryPlace(w, index)) {
-        void* made = callRegisters<void*>(kCreateEntry, index, w);
+        void* made = callRegisters<void*>(exe::fn::menu::createEntry, index, w);
         setRef(*entryPlace(w, index), made);
     }
     return entryPlace(w, index)->get();
@@ -97,7 +96,7 @@ bool fadeStep(Fade* f, float seconds) {                                   // fal
 }
 void pauseFilms(Widget* w, u32 on) {                                      // all films below a widget
     for (const Ref<Widget>& child : w->children) {
-        if (kindOf(child.get()) == kFilm) call(0xAAC8A0, child, {on});
+        if (kindOf(child.get()) == kFilm) call(::game::exe::fn::menu::pauseFilmsCall, child, {on});
         pauseFilms(child.get(), on);
     }
 }
@@ -116,7 +115,7 @@ void pointerPicture(Manager* m, s32 picture) {
 void movePointer(Manager* m, float x, float y) { m->pointerPlace = {x, y}; moveTo(m->pointer.get(), x, y); }
 void showSafeZone(Manager* m, bool on) {                                  // two pictures: for normal and for wide screens
     if (on == (m->safeZoneShown != 0)) return;
-    if (on) show(m->safeZone[field<u8>(object<void>(0x109CF04), 0xD) ? 1 : 0], true);
+    if (on) show(m->safeZone[field<u8>(object<void>(::game::exe::var::application), 0xD) ? 1 : 0], true);
     else { show(m->safeZone[1], false); show(m->safeZone[0], false); }
     m->safeZoneShown = on;
 }
@@ -128,8 +127,8 @@ void forgetPage(Manager* m, u32 page) {
         return;
     }
 }
-void languageChanged(Manager* m) { for (const Ref<Widget>& page : m->pages) callVia<u32>(k3_00AA40A0, 0xAA40A0, m, {page}); }
-void resetDrawing(void*) { call(0xB1C4B0, call<void*>(0x4C11F0, 0)); }
+void languageChanged(Manager* m) { for (const Ref<Widget>& page : m->pages) callVia<u32>(k3_00AA40A0, ::game::exe::fn::guiManager::refreshWidgetLocale, m, {page}); }
+void resetDrawing(void*) { call(::game::exe::fn::renderCommandQueue::resetModeAndCycleFrame, call<void*>(::game::exe::fn::render::commandQueue, 0)); }
 
 x32::Rep rows[] = {
     MENU_ROW(0xAA67F0, localPlace),

@@ -6,17 +6,17 @@ namespace game::xrenderce0cf0_lc3 {
 namespace {
 // CE0CF0
 s32 HardwareVertexLayoutPool_StaticShutdown() {
-    return exe::HardwareVertexLayoutPool_Destroy(0x108FD70u);
+    return exe::HardwareVertexLayoutPool_Destroy(game::exe::var::render::declaredLayouts);
 }
 
 // CE0D00
 s32 PhysicalIndexBufferPool_StaticShutdown() {
-    return exe::PhysicalBufferPool_Destroy(0x108FDA8u);
+    return exe::PhysicalBufferPool_Destroy(game::exe::var::render::indexBuffers);
 }
 
 x32::Rep rows[] = {
-    {0xCE0CF0, "lanec_render", "HardwareVertexLayoutPool_StaticShutdown", GAME_STDCALL(HardwareVertexLayoutPool_StaticShutdown)},
-    {0xCE0D00, "lanec_render", "PhysicalIndexBufferPool_StaticShutdown", GAME_STDCALL(PhysicalIndexBufferPool_StaticShutdown)},
+    {EXE_ROW(fn::render::BSP_HardwareVertexLayoutPool_StaticShutdown), "lanec_render", "HardwareVertexLayoutPool_StaticShutdown", GAME_STDCALL(HardwareVertexLayoutPool_StaticShutdown)},
+    {EXE_ROW(fn::app::BSP_PhysicalIndexBufferPool_StaticShutdown), "lanec_render", "PhysicalIndexBufferPool_StaticShutdown", GAME_STDCALL(PhysicalIndexBufferPool_StaticShutdown)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -331,17 +331,17 @@ void Plane_OnWaterContact(Plane* self) {
 void enter_7C3700(Cpu& c) { enterPrivate(c, 0, [&] { return Plane_UpdateBowWaveEffect(incoming<Plane*>(c.ecx), incoming<Object_8*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x6E2570, "auto_ocean", "ProjectileShot_IsInWater", GAME_MEMBER(ProjectileShot_IsInWater)},
-    {0x6E6450, "auto_ocean", "ProjectileShot_SetWaterMode", GAME_MEMBER(ProjectileShot_SetWaterMode)},
-    {0x6EA5E0, "auto_ocean", "WaterMineClass_Construct", GAME_MEMBER(WaterMineClass_Construct)},
-    {0x6EA610, "auto_ocean", "function_6EA610", GAME_STDCALL(function_6EA610)},
-    {0x6EA620, "auto_ocean", "WaterMineClass_IsKindOf", GAME_STDCALL(WaterMineClass_IsKindOf)},
-    {0x6EA640, "auto_ocean", "WaterMineClass_Destruct", GAME_MEMBER(WaterMineClass_Destruct)},
-    {0x6FCD20, "auto_ocean", "DepthChargeProjectile_AdvanceInWater", GAME_MEMBER(DepthChargeProjectile_AdvanceInWater)},
-    {0x78CF20, "auto_ocean", "GameWorld_SampleWaterHeight", GAME_MEMBER(GameWorld_SampleWaterHeight)},
-    {0x78D1B0, "auto_ocean", "GameWorld_BisectWaterCrossing", GAME_MEMBER(GameWorld_BisectWaterCrossing)},
-    {0x7C3700, "auto_ocean", "Plane_UpdateBowWaveEffect", enter_7C3700},
-    {0x7CB7F0, "auto_ocean", "Plane_OnWaterContact", GAME_MEMBER(Plane_OnWaterContact)},
+    {EXE_ROW(fn::ocean::ProjectileShot_IsInWater), "auto_ocean", "ProjectileShot_IsInWater", GAME_MEMBER(ProjectileShot_IsInWater)},
+    {EXE_ROW(fn::ocean::BSP_ProjectileShot_SetWaterMode), "auto_ocean", "ProjectileShot_SetWaterMode", GAME_MEMBER(ProjectileShot_SetWaterMode)},
+    {EXE_ROW(fn::shotClass::makeWaterMine), "auto_ocean", "WaterMineClass_Construct", GAME_MEMBER(WaterMineClass_Construct)},
+    {EXE_ROW(fn::ocean::function_6EA610), "auto_ocean", "function_6EA610", GAME_STDCALL(function_6EA610)},
+    {EXE_ROW(fn::ocean::WaterMineClass_IsKindOf), "auto_ocean", "WaterMineClass_IsKindOf", GAME_STDCALL(WaterMineClass_IsKindOf)},
+    {EXE_ROW(fn::ocean::WaterMineClass_Destruct), "auto_ocean", "WaterMineClass_Destruct", GAME_MEMBER(WaterMineClass_Destruct)},
+    {EXE_ROW(fn::ocean::DepthChargeProjectile_AdvanceInWater), "auto_ocean", "DepthChargeProjectile_AdvanceInWater", GAME_MEMBER(DepthChargeProjectile_AdvanceInWater)},
+    {EXE_ROW(fn::sea::waveHeight), "auto_ocean", "GameWorld_SampleWaterHeight", GAME_MEMBER(GameWorld_SampleWaterHeight)},
+    {EXE_ROW(fn::sea::meetWave), "auto_ocean", "GameWorld_BisectWaterCrossing", GAME_MEMBER(GameWorld_BisectWaterCrossing)},
+    {s32(game::exe::fn::planes::stepBowWave), "auto_ocean", "Plane_UpdateBowWaveEffect", enter_7C3700},
+    {EXE_ROW(fn::planes::touchWater), "auto_ocean", "Plane_OnWaterContact", GAME_MEMBER(Plane_OnWaterContact)},
 };
 extern "C" const x32::Fn k3a_006E6450 = GAME_MEMBER(ProjectileShot_SetWaterMode); extern "C" void k3_006E6450(x32::Cpu& c) { k3a_006E6450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078D1B0 = GAME_MEMBER(GameWorld_BisectWaterCrossing); extern "C" void k3_0078D1B0(x32::Cpu& c) { k3a_0078D1B0(c); }   // K3 direct target

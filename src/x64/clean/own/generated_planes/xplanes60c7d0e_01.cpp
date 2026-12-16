@@ -224,18 +224,18 @@ void enter_60C830(Cpu& c) { enterPrivate(c, 1, [&] { return HudPlaneSpawnScreen_
 void enter_60D1C0(Cpu& c) { enterPrivate(c, 0, [&] { return HudPlaneSpawnScreen_Register(incoming<HudPlaneSpawnScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x60C7D0, "auto_planes", "HudPlaneSpawnScreen_OnObjectReleased", GAME_MEMBER(HudPlaneSpawnScreen_OnObjectReleased)},
-    {0x60C830, "auto_planes", "HudPlaneSpawnScreen_Update", enter_60C830},
-    {0x60C870, "auto_planes", "HudPlaneSpawnScreen_Enter", GAME_STDCALL(HudPlaneSpawnScreen_Enter)},
-    {0x60C880, "auto_planes", "HudPlaneSpawnScreen_Exit", GAME_MEMBER(HudPlaneSpawnScreen_Exit)},
-    {0x60CA20, "auto_planes", "HudPlaneSpawnScreen_GetHomeEntity", GAME_MEMBER(HudPlaneSpawnScreen_GetHomeEntity)},
-    {0x60CAE0, "auto_planes", "HudPlaneSpawnScreen_Construct", GAME_MEMBER(HudPlaneSpawnScreen_Construct)},
-    {0x60CB20, "auto_planes", "HudPlaneSpawnScreen_GetScreenId", GAME_STDCALL(HudPlaneSpawnScreen_GetScreenId)},
-    {0x60CB60, "auto_planes", "PlaneSpawnCamera_GetTargetPosition", GAME_MEMBER(PlaneSpawnCamera_GetTargetPosition)},
-    {0x60CD50, "auto_planes", "PlaneSpawnCamera_SetTargets", GAME_MEMBER(PlaneSpawnCamera_SetTargets)},
-    {0x60D130, "auto_planes", "HudPlaneSpawnScreen_Destroy", GAME_MEMBER(HudPlaneSpawnScreen_Destroy)},
-    {0x60D1C0, "auto_planes", "HudPlaneSpawnScreen_Register", enter_60D1C0},
-    {0x60D280, "auto_planes", "HudPlaneSpawnScreen_CollectChildren", GAME_MEMBER(HudPlaneSpawnScreen_CollectChildren)},
+    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_OnObjectReleased), "auto_planes", "HudPlaneSpawnScreen_OnObjectReleased", GAME_MEMBER(HudPlaneSpawnScreen_OnObjectReleased)},
+    {s32(game::exe::fn::planes::BSP_HudPlaneSpawnScreen_Update), "auto_planes", "HudPlaneSpawnScreen_Update", enter_60C830},
+    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_Enter), "auto_planes", "HudPlaneSpawnScreen_Enter", GAME_STDCALL(HudPlaneSpawnScreen_Enter)},
+    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_Exit), "auto_planes", "HudPlaneSpawnScreen_Exit", GAME_MEMBER(HudPlaneSpawnScreen_Exit)},
+    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_GetHomeEntity), "auto_planes", "HudPlaneSpawnScreen_GetHomeEntity", GAME_MEMBER(HudPlaneSpawnScreen_GetHomeEntity)},
+    {EXE_ROW(fn::planes::BSP_HudPlaneSpawnScreen_Construct), "auto_planes", "HudPlaneSpawnScreen_Construct", GAME_MEMBER(HudPlaneSpawnScreen_Construct)},
+    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_GetScreenId), "auto_planes", "HudPlaneSpawnScreen_GetScreenId", GAME_STDCALL(HudPlaneSpawnScreen_GetScreenId)},
+    {EXE_ROW(fn::planes::PlaneSpawnCamera_GetTargetPosition), "auto_planes", "PlaneSpawnCamera_GetTargetPosition", GAME_MEMBER(PlaneSpawnCamera_GetTargetPosition)},
+    {EXE_ROW(fn::planes::BSP_PlaneSpawnCamera_SetTargets), "auto_planes", "PlaneSpawnCamera_SetTargets", GAME_MEMBER(PlaneSpawnCamera_SetTargets)},
+    {EXE_ROW(fn::planes::BSP_HudPlaneSpawnScreen_Destroy), "auto_planes", "HudPlaneSpawnScreen_Destroy", GAME_MEMBER(HudPlaneSpawnScreen_Destroy)},
+    {s32(game::exe::fn::planes::BSP_HudPlaneSpawnScreen_Register), "auto_planes", "HudPlaneSpawnScreen_Register", enter_60D1C0},
+    {EXE_ROW(fn::planes::HudPlaneSpawnScreen_CollectChildren), "auto_planes", "HudPlaneSpawnScreen_CollectChildren", GAME_MEMBER(HudPlaneSpawnScreen_CollectChildren)},
 };
 extern "C" const x32::Fn k3a_0060CAE0 = GAME_MEMBER(HudPlaneSpawnScreen_Construct); extern "C" void k3_0060CAE0(x32::Cpu& c) { k3a_0060CAE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0060CD50 = GAME_MEMBER(PlaneSpawnCamera_SetTargets); extern "C" void k3_0060CD50(x32::Cpu& c) { k3a_0060CD50(c); }   // K3 direct target

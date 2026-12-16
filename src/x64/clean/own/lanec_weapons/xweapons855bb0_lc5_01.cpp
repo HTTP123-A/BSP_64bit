@@ -20,13 +20,13 @@ void enter_855BB0(Cpu& c) {
     word8 = ecx;
     part<float>(word8, 0) = float(fpu.pop());
     ecx = memory<u32>(eax + 0xC);
-    enter(c, entry - 8, 0xB6DA70u, 0x855BCAu);  // SceneNode_SetVisibilityFactor
+    enter(c, entry - 8, game::exe::fn::node::setVisibility, game::exe::fn::weapons::BSP_TorpedoProjectile_HideNode + 0x1A);  // SceneNode_SetVisibilityFactor
 at855BCA:
     c.esp = entry + 8; return;
 }
 
 x32::Rep rows[] = {
-    {0x855BB0, "lanec_weapons", "TorpedoProjectile_HideNode", enter_855BB0},
+    {s32(game::exe::fn::weapons::BSP_TorpedoProjectile_HideNode), "lanec_weapons", "TorpedoProjectile_HideNode", enter_855BB0},
 };
 const bool installed = install(rows);
 }  // namespace

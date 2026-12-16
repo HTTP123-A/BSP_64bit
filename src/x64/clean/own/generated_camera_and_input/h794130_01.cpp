@@ -30,7 +30,7 @@ void CameraPosition_AimAtTargetOffset(MovCam* self, Entity* target, float lead) 
 }
 
 x32::Rep rows[] = {
-    {0x794130, "auto_camera_and_input", "CameraPosition_AimAtTargetOffset", GAME_MEMBER(CameraPosition_AimAtTargetOffset)},
+    {EXE_ROW(fn::ai::BSP_CameraPosition_AimAtTargetOffset), "auto_camera_and_input", "CameraPosition_AimAtTargetOffset", GAME_MEMBER(CameraPosition_AimAtTargetOffset)},
 };
 extern "C" const x32::Fn k3a_00794130 = GAME_MEMBER(CameraPosition_AimAtTargetOffset); extern "C" void k3_00794130(x32::Cpu& c) { k3a_00794130(c); }   // K3 direct target
 const bool installed = install(rows);

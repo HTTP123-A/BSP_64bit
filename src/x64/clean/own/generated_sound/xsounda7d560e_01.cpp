@@ -17,7 +17,7 @@ SoundChannel* SoundChannel_Construct(SoundChannel* self, s32 arg1, s32 arg2, s32
 }
 
 x32::Rep rows[] = {
-    {0xA7D560, "auto_sound", "SoundChannel_Construct", GAME_MEMBER(SoundChannel_Construct)},
+    {EXE_ROW(fn::sound::BSP_SoundChannel_Construct), "auto_sound", "SoundChannel_Construct", GAME_MEMBER(SoundChannel_Construct)},
 };
 extern "C" const x32::Fn k3a_00A7D560 = GAME_MEMBER(SoundChannel_Construct); extern "C" void k3_00A7D560(x32::Cpu& c) { k3a_00A7D560(c); }   // K3 direct target
 const bool installed = install(rows);

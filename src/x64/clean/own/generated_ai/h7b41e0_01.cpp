@@ -29,7 +29,7 @@ BotApproachRocket* BotApproachRocket_ConstructBase(BotApproachRocket* self, u32 
 }
 
 x32::Rep rows[] = {
-    {0x7B41E0, "auto_ai", "BotApproachRocket_ConstructBase", GAME_MEMBER(BotApproachRocket_ConstructBase)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachRocket_ConstructBase), "auto_ai", "BotApproachRocket_ConstructBase", GAME_MEMBER(BotApproachRocket_ConstructBase)},
 };
 extern "C" const x32::Fn k3a_007B41E0 = GAME_MEMBER(BotApproachRocket_ConstructBase); extern "C" void k3_007B41E0(x32::Cpu& c) { k3a_007B41E0(c); }   // K3 direct target
 const bool installed = install(rows);

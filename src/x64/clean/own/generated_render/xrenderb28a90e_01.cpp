@@ -297,7 +297,7 @@ void D3D9Renderer_RecreateDevice(D3D9Renderer* self) {
     exe::D3D9Renderer_ReleaseResourcesForReset(self);
     auto* child_0 = g_108D534->field_0.get();
     hardwareVertexLayoutTree.field_4.address = addressOf(child_0);
-    hardwareVertexLayoutTree.field_0 = 0x108d530;
+    hardwareVertexLayoutTree.field_0 = game::exe::var::data::data_108D530;
     for (;;) {
         auto* object_26 = g_108D534.get();
         if (child_0 == object_26) break;
@@ -345,8 +345,8 @@ void D3D9Renderer_RecreateDevice(D3D9Renderer* self) {
     if (g_F8ABE8 != 0) exe::XLiveOnCreateDevice(*p, p2);
     auto* child_02 = g_108D534->field_0.get();
     hardwareVertexLayoutTree.field_4.address = addressOf(child_02);
-    hardwareVertexLayoutTree.field_0 = 0x108d530;
-    s32 value_0 = 0x108d530;
+    hardwareVertexLayoutTree.field_0 = game::exe::var::data::data_108D530;
+    s32 value_0 = game::exe::var::data::data_108D530;
     for (;;) {
         auto* object_262 = g_108D534.get();
         if (child_02 == object_262) break;
@@ -409,18 +409,18 @@ void RendererRecords40_Destroy(RendererRecords40* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB28A90, "auto_render", "D3D9Renderer_StopWorkerMode", GAME_MEMBER(D3D9Renderer_StopWorkerMode)},
-    {0xB28AC0, "auto_render", "D3D9Renderer_AppendDebugLine2D", GAME_MEMBER(D3D9Renderer_AppendDebugLine2D)},
-    {0xB28D00, "auto_render", "D3D9Renderer_DrawDebugLineRecords", GAME_MEMBER(D3D9Renderer_DrawDebugLineRecords)},
-    {0xB290D0, "auto_render", "D3D9Renderer_AppendDebugLine", GAME_MEMBER(D3D9Renderer_AppendDebugLine)},
-    {0xB29230, "auto_render", "D3D9Renderer_ClearDebugLineRecords", GAME_MEMBER(D3D9Renderer_ClearDebugLineRecords)},
-    {0xB29270, "auto_render", "Renderer_AppendDebugSphereRecord", GAME_MEMBER(Renderer_AppendDebugSphereRecord)},
-    {0xB29330, "auto_render", "Renderer_AppendDebugRecord40", GAME_MEMBER(Renderer_AppendDebugRecord40)},
-    {0xB29670, "auto_render", "D3D9Renderer_RecreateDevice", GAME_MEMBER(D3D9Renderer_RecreateDevice)},
-    {0xB29BA0, "auto_render", "RendererRecords16_Destroy", GAME_MEMBER(RendererRecords16_Destroy)},
-    {0xB29BE0, "auto_render", "RendererRecords20_Destroy", GAME_MEMBER(RendererRecords20_Destroy)},
-    {0xB29C20, "auto_render", "RendererRecords24_Destroy", GAME_MEMBER(RendererRecords24_Destroy)},
-    {0xB29C60, "auto_render", "RendererRecords40_Destroy", GAME_MEMBER(RendererRecords40_Destroy)},
+    {EXE_ROW(fn::render::D3D9Renderer_StopWorkerMode), "auto_render", "D3D9Renderer_StopWorkerMode", GAME_MEMBER(D3D9Renderer_StopWorkerMode)},
+    {EXE_ROW(fn::render::D3D9Renderer_AppendDebugLine2D), "auto_render", "D3D9Renderer_AppendDebugLine2D", GAME_MEMBER(D3D9Renderer_AppendDebugLine2D)},
+    {EXE_ROW(fn::render::D3D9Renderer_DrawDebugLineRecords), "auto_render", "D3D9Renderer_DrawDebugLineRecords", GAME_MEMBER(D3D9Renderer_DrawDebugLineRecords)},
+    {EXE_ROW(fn::render::D3D9Renderer_AppendDebugLine), "auto_render", "D3D9Renderer_AppendDebugLine", GAME_MEMBER(D3D9Renderer_AppendDebugLine)},
+    {EXE_ROW(fn::render::D3D9Renderer_ClearDebugLineRecords), "auto_render", "D3D9Renderer_ClearDebugLineRecords", GAME_MEMBER(D3D9Renderer_ClearDebugLineRecords)},
+    {EXE_ROW(fn::render::Renderer_AppendDebugSphereRecord), "auto_render", "Renderer_AppendDebugSphereRecord", GAME_MEMBER(Renderer_AppendDebugSphereRecord)},
+    {EXE_ROW(fn::render::Renderer_AppendDebugRecord40), "auto_render", "Renderer_AppendDebugRecord40", GAME_MEMBER(Renderer_AppendDebugRecord40)},
+    {EXE_ROW(fn::render::recreate), "auto_render", "D3D9Renderer_RecreateDevice", GAME_MEMBER(D3D9Renderer_RecreateDevice)},
+    {EXE_ROW(fn::render::RendererRecords16_Destroy), "auto_render", "RendererRecords16_Destroy", GAME_MEMBER(RendererRecords16_Destroy)},
+    {EXE_ROW(fn::render::RendererRecords20_Destroy), "auto_render", "RendererRecords20_Destroy", GAME_MEMBER(RendererRecords20_Destroy)},
+    {EXE_ROW(fn::render::RendererRecords24_Destroy), "auto_render", "RendererRecords24_Destroy", GAME_MEMBER(RendererRecords24_Destroy)},
+    {EXE_ROW(fn::render::RendererRecords40_Destroy), "auto_render", "RendererRecords40_Destroy", GAME_MEMBER(RendererRecords40_Destroy)},
 };
 extern "C" const x32::Fn k3a_00B29670 = GAME_MEMBER(D3D9Renderer_RecreateDevice); extern "C" void k3_00B29670(x32::Cpu& c) { k3a_00B29670(c); }   // K3 direct target
 const bool installed = install(rows);

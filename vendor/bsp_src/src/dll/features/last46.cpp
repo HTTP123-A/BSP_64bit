@@ -152,7 +152,7 @@ const Vanilla kVanilla[] = {
 #include "last46_vanilla.inc"
 };
 static_assert(sizeof(kVanilla) / sizeof(kVanilla[0]) == kN, "run tools/gen_last46_vanilla.py");
-bool Hole(u32 va, u32 a) { return (va == 0x8BE2F0 && a - 0x8BE3DA < 7) || (va == 0xB46A70 && (a - 0xB47612 < 4 || a - 0xB4762A < 4)); }
+bool Hole(u32 va, u32 a) { return (va == ::game::exe::fn::script::LuaBinding_GetPlayerActWeapon && a - 0x8BE3DA < 7) || (va == ::game::exe::fn::shaderConstants::gatherAndUploadSystemPrefix && (a - 0xB47612 < 4 || a - 0xB4762A < 4)); }
 bool BodyVanilla(const Vanilla& v) {
     u32 h = 0x811C9DC5;
     for (u32 a = v.va; a < v.va + v.len; ++a) h = (h ^ (Hole(v.va, a) ? 0u : *reinterpret_cast<const u8*>(static_cast<uintptr_t>(a)))) * 0x01000193u;
@@ -213,7 +213,7 @@ void Install() {
             continue;
         }
         if (kVanilla[i].va != r.va || !BodyVanilla(kVanilla[i])) { Log("%s: %08X is patched inside its body, left alone", nm, r.va); ++g_patched; continue; }
-        if (r.va == 0x8BE2F0 && !RoleSite()) { Log("%s: %08X holds another patch at 008BE3DA, left alone", nm, r.va); ++g_patched; continue; }
+        if (r.va == ::game::exe::fn::script::LuaBinding_GetPlayerActWeapon && !RoleSite()) { Log("%s: %08X holds another patch at 008BE3DA, left alone", nm, r.va); ++g_patched; continue; }
         if (!l46_orig[i] && !(l46_orig[i] = MakeTramp(r))) { Log("%s: no trampoline memory", nm); continue; }
         const void* target = m == 2 ? static_cast<const void*>(MakeShim(i)) : r.body;
         if (!target) { Log("%s: no entry memory", nm); continue; }

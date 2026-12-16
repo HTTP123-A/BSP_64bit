@@ -21,13 +21,13 @@ s32 Static_InitializeHardwareLayoutTree() {
 
 // CD7B60
 s32 D3D9Texture2DPool_StaticInitialize() {
-    exe::D3D9Texture2DPool_Construct(0x108DB38u);
+    exe::D3D9Texture2DPool_Construct(game::exe::var::render::textures);
     return exe::function_BF6FF5(kFunction_D3D9Texture2DPool_StaticDestroy);
 }
 
 x32::Rep rows[] = {
-    {0xCD7960, "lanec_scene", "Static_InitializeHardwareLayoutTree", GAME_STDCALL(Static_InitializeHardwareLayoutTree)},
-    {0xCD7B60, "lanec_scene", "D3D9Texture2DPool_StaticInitialize", GAME_STDCALL(D3D9Texture2DPool_StaticInitialize)},
+    {EXE_ROW(fn::scene::Static_InitializeHardwareLayoutTree), "lanec_scene", "Static_InitializeHardwareLayoutTree", GAME_STDCALL(Static_InitializeHardwareLayoutTree)},
+    {EXE_ROW(fn::scene::D3D9Texture2DPool_StaticInitialize), "lanec_scene", "D3D9Texture2DPool_StaticInitialize", GAME_STDCALL(D3D9Texture2DPool_StaticInitialize)},
 };
 const bool installed = install(rows);
 }  // namespace

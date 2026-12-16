@@ -41,12 +41,12 @@ float CompilerGlue_BombShot_Adjust_Speed(DepthChargeProjectile* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6E2770, "auto_weapons", "function_6E2770", GAME_MEMBER(function_6E2770)},
-    {0x6E2780, "auto_weapons", "function_6E2780", GAME_MEMBER(function_6E2780)},
-    {0x6E2950, "auto_weapons", "CompilerGlue_BombShot_Adjust_Damage", GAME_MEMBER(CompilerGlue_BombShot_Adjust_Damage)},
-    {0x6E2960, "auto_weapons", "CompilerGlue_BombShot_Adjust_Velocity", GAME_MEMBER(CompilerGlue_BombShot_Adjust_Velocity)},
-    {0x6E2970, "auto_weapons", "CompilerGlue_BombShot_Adjust_Scale", GAME_MEMBER(CompilerGlue_BombShot_Adjust_Scale)},
-    {0x6E2980, "auto_weapons", "CompilerGlue_BombShot_Adjust_Speed", GAME_MEMBER(CompilerGlue_BombShot_Adjust_Speed)},
+    {EXE_ROW(fn::weapons::function_6E2770), "auto_weapons", "function_6E2770", GAME_MEMBER(function_6E2770)},
+    {EXE_ROW(fn::weapons::function_6E2780), "auto_weapons", "function_6E2780", GAME_MEMBER(function_6E2780)},
+    {EXE_ROW(fn::weapons::CompilerGlue_BombShot_Adjust_Damage), "auto_weapons", "CompilerGlue_BombShot_Adjust_Damage", GAME_MEMBER(CompilerGlue_BombShot_Adjust_Damage)},
+    {EXE_ROW(fn::weapons::CompilerGlue_BombShot_Adjust_Velocity), "auto_weapons", "CompilerGlue_BombShot_Adjust_Velocity", GAME_MEMBER(CompilerGlue_BombShot_Adjust_Velocity)},
+    {EXE_ROW(fn::weapons::CompilerGlue_BombShot_Adjust_Scale), "auto_weapons", "CompilerGlue_BombShot_Adjust_Scale", GAME_MEMBER(CompilerGlue_BombShot_Adjust_Scale)},
+    {EXE_ROW(fn::weapons::CompilerGlue_BombShot_Adjust_Speed), "auto_weapons", "CompilerGlue_BombShot_Adjust_Speed", GAME_MEMBER(CompilerGlue_BombShot_Adjust_Speed)},
 };
 const bool installed = install(rows);
 }  // namespace

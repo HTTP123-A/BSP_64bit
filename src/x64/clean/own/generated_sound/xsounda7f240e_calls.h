@@ -7,7 +7,7 @@
 namespace game::xsounda7f240e {
 
 namespace exe {
-inline s32 SoundConfiguredGroup_DestroyStorage(Word self, Word ebx_) { return callWith<s32>(0xA7BFE0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 SoundConfiguredGroups_Reserve(Word self, Word a1) { return callVia<s32>(k3_00A7F160, 0xA7F160, self, {a1}); }
+inline s32 SoundConfiguredGroup_DestroyStorage(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::sound::BSP_SoundConfiguredGroup_DestroyStorage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 SoundConfiguredGroups_Reserve(Word self, Word a1) { return callVia<s32>(k3_00A7F160, game::exe::fn::sound::BSP_SoundConfiguredGroups_Reserve, self, {a1}); }
 }
 }

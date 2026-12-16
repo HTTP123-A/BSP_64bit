@@ -39,7 +39,7 @@ typedef union GCObject GCObject;
 ** Common Header for all collectable objects (in macro form, to be
 ** included in other objects)
 */
-#define CommonHeader	GCObject * P32 next; lu_byte tt; lu_byte marked
+#define CommonHeader	P32P(GCObject) next; lu_byte tt; lu_byte marked
 
 
 /*
@@ -56,8 +56,8 @@ typedef struct GCheader {
 ** Union of all Lua values
 */
 typedef union {
-  GCObject * P32 gc;
-  void * P32 p;
+  P32P(GCObject) gc;
+  P32P(void) p;
   lua_Number n;
   int b;
 } Value;
@@ -215,8 +215,8 @@ typedef union Udata {
   L_Umaxalign dummy;  /* ensures maximum alignment for `local' udata */
   struct {
     CommonHeader;
-    struct Table * P32 metatable;
-    struct Table * P32 env;
+    P32P(struct Table) metatable;
+    P32P(struct Table) env;
     size_t len;
   } uv;
 } Udata;
@@ -229,13 +229,13 @@ typedef union Udata {
 */
 typedef struct Proto {
   CommonHeader;
-  TValue * P32 k;  /* constants used by the function */
-  Instruction * P32 code;
-  struct Proto * P32 * P32 p;  /* functions defined inside the function */
-  int * P32 lineinfo;  /* map from opcodes to source lines */
-  struct LocVar * P32 locvars;  /* information about local variables */
-  TString * P32 * P32 upvalues;  /* upvalue names */
-  TString * P32 source;
+  P32P(TValue) k;  /* constants used by the function */
+  P32P(Instruction) code;
+  P32P(P32P(struct Proto)) p;  /* functions defined inside the function */
+  P32P(int) lineinfo;  /* map from opcodes to source lines */
+  P32P(struct LocVar) locvars;  /* information about local variables */
+  P32P(P32P(TString)) upvalues;  /* upvalue names */
+  P32P(TString) source;
   int sizeupvalues;
   int sizek;  /* size of `k' */
   int sizecode;
@@ -244,7 +244,7 @@ typedef struct Proto {
   int sizelocvars;
   int linedefined;
   int lastlinedefined;
-  GCObject * P32 gclist;
+  P32P(GCObject) gclist;
   lu_byte nups;  /* number of upvalues */
   lu_byte numparams;
   lu_byte is_vararg;
@@ -259,7 +259,7 @@ typedef struct Proto {
 
 
 typedef struct LocVar {
-  TString * P32 varname;
+  P32P(TString) varname;
   int startpc;  /* first point where variable is active */
   int endpc;    /* first point where variable is dead */
 } LocVar;
@@ -272,12 +272,12 @@ typedef struct LocVar {
 
 typedef struct UpVal {
   CommonHeader;
-  TValue * P32 v;  /* points to stack or to its own value */
+  P32P(TValue) v;  /* points to stack or to its own value */
   union {
     TValue value;  /* the value (when closed) */
     struct {  /* double linked list (when open) */
-      struct UpVal * P32 prev;
-      struct UpVal * P32 next;
+      P32P(struct UpVal) prev;
+      P32P(struct UpVal) next;
     } l;
   } u;
 } UpVal;
@@ -288,8 +288,8 @@ typedef struct UpVal {
 */
 
 #define ClosureHeader \
-	CommonHeader; lu_byte isC; lu_byte nupvalues; GCObject * P32 gclist; \
-	struct Table * P32 env
+	CommonHeader; lu_byte isC; lu_byte nupvalues; P32P(GCObject) gclist; \
+	P32P(struct Table) env
 
 typedef struct CClosure {
   ClosureHeader;
@@ -300,8 +300,8 @@ typedef struct CClosure {
 
 typedef struct LClosure {
   ClosureHeader;
-  struct Proto * P32 p;
-  UpVal * P32 upvals[1];
+  P32P(struct Proto) p;
+  P32P(UpVal) upvals[1];
 } LClosure;
 
 
@@ -322,7 +322,7 @@ typedef union Closure {
 typedef union TKey {
   struct {
     TValuefields;
-    struct Node * P32 next;  /* for chaining */
+    P32P(struct Node) next;  /* for chaining */
   } nk;
   TValue tvk;
 } TKey;
@@ -338,11 +338,11 @@ typedef struct Table {
   CommonHeader;
   lu_byte flags;  /* 1<<p means tagmethod(p) is not present */ 
   lu_byte lsizenode;  /* log2 of size of `node' array */
-  struct Table * P32 metatable;
-  TValue * P32 array;  /* array part */
-  Node * P32 node;
-  Node * P32 lastfree;  /* any free position is before this position */
-  GCObject * P32 gclist;
+  P32P(struct Table) metatable;
+  P32P(TValue) array;  /* array part */
+  P32P(Node) node;
+  P32P(Node) lastfree;  /* any free position is before this position */
+  P32P(GCObject) gclist;
   int sizearray;  /* size of `array' array */
 } Table;
 

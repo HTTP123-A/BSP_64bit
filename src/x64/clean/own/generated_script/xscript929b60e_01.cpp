@@ -113,12 +113,12 @@ void LuaSpawn_RingPoints(LuaSpawn* self, Vec3* to, Vec3* to2, float x2, float x3
 }
 
 x32::Rep rows[] = {
-    {0x929B60, "auto_script", "MissionEntity_OnKilledLua", GAME_MEMBER(MissionEntity_OnKilledLua)},
-    {0x92BEB0, "auto_script", "function_92BEB0", GAME_MEMBER(function_92BEB0)},
-    {0x93A390, "auto_script", "function_93A390", GAME_MEMBER(function_93A390)},
-    {0x93BD80, "auto_script", "LuaBinding_AddEngineJamFailure", GAME_MEMBER(LuaBinding_AddEngineJamFailure)},
-    {0x941AA0, "auto_script", "LuaSpawn_RaySphere", GAME_REGISTERS(LuaSpawn_RaySphere)},
-    {0x941FA0, "auto_script", "LuaSpawn_RingPoints", GAME_REGISTERS(LuaSpawn_RingPoints)},
+    {EXE_ROW(fn::script::BSP_MissionEntity_OnKilledLua), "auto_script", "MissionEntity_OnKilledLua", GAME_MEMBER(MissionEntity_OnKilledLua)},
+    {EXE_ROW(fn::script::function_92BEB0), "auto_script", "function_92BEB0", GAME_MEMBER(function_92BEB0)},
+    {EXE_ROW(fn::script::clearAllFailuresCall), "auto_script", "function_93A390", GAME_MEMBER(function_93A390)},
+    {EXE_ROW(fn::failure::jamEngine), "auto_script", "LuaBinding_AddEngineJamFailure", GAME_MEMBER(LuaBinding_AddEngineJamFailure)},
+    {EXE_ROW(fn::script::LuaSpawn_RaySphere), "auto_script", "LuaSpawn_RaySphere", GAME_REGISTERS(LuaSpawn_RaySphere)},
+    {EXE_ROW(fn::script::BSP_LuaSpawn_RingPoints), "auto_script", "LuaSpawn_RingPoints", GAME_REGISTERS(LuaSpawn_RingPoints)},
 };
 const bool installed = install(rows);
 }  // namespace

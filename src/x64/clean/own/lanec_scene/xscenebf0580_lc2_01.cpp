@@ -14,7 +14,7 @@ StreamWriterChunk* StreamWriterChunk_CopyConstruct(StreamWriterChunk* self, Stri
 }
 
 x32::Rep rows[] = {
-    {0xBF0580, "lanec_scene", "StreamWriterChunk_CopyConstruct", GAME_MEMBER(StreamWriterChunk_CopyConstruct)},
+    {EXE_ROW(fn::models::BSP_StreamWriterChunk_CopyConstruct), "lanec_scene", "StreamWriterChunk_CopyConstruct", GAME_MEMBER(StreamWriterChunk_CopyConstruct)},
 };
 const bool installed = install(rows);
 }  // namespace

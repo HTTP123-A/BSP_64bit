@@ -13,17 +13,17 @@ void enter_875490(Cpu& c) {
     const u32 entry = c.esp;
     eax = memory<u32>(ecx + 4);
     edx = memory<u32>(ecx + 8);
-    memory<u32>(ecx) = 0xD0DEC8u;
+    memory<u32>(ecx) = game::exe::var::rdata::rdata_D0DEC8;
     memory<u32>(eax + 8) = edx;
     eax = memory<u32>(ecx + 8);
     edx = memory<u32>(ecx + 4);
     memory<u32>(eax + 4) = edx;
     ecx += 0x1Cu;
-    { leaveTo(c, entry, 0x874F00u); return; }  // UnitTickElement_ClearSubList
+    { leaveTo(c, entry, game::exe::fn::other::BSP_UnitTickElement_ClearSubList); return; }  // UnitTickElement_ClearSubList
 }
 
 x32::Rep rows[] = {
-    {0x875490, "auto_mixed", "UnitTickElement_Destruct", enter_875490},
+    {s32(game::exe::fn::other::BSP_UnitTickElement_Destruct), "auto_mixed", "UnitTickElement_Destruct", enter_875490},
 };
 const bool installed = install(rows);
 }  // namespace

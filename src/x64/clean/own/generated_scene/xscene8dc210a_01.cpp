@@ -23,34 +23,34 @@ void enter_8DC210(Cpu& c) {
     memory<u32>(eax) = 0;
     ecx = memory<u32>(edi + 8);
     if (ecx != 0) goto at8DC22E;
-    ecx = 0xF88C14u;
+    ecx = game::exe::var::data::data_F88C14;
 at8DC22E:
     esi = memory<u32>(esp + 0x20);
     memory<u32>(eax + 4) = ecx;
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE59B4u;
+    memory<u32>(eax + 4) = game::exe::var::text::ID;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC250u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x40);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
     ecx = memory<u32>(edi + 0x10);
     if (ecx != 0) goto at8DC267;
-    ecx = 0xF88C14u;
+    ecx = game::exe::var::data::data_F88C14;
 at8DC267:
     memory<u32>(eax + 4) = ecx;
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF1010u;  // "text"
+    memory<u32>(eax + 4) = game::exe::var::text::text;  // "text"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC285u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x75);
     setLow(ecx, memory<u8>(edi + 0x14));
     esp -= 8;
     eax = esp;
@@ -59,15 +59,15 @@ at8DC267:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD16048u;  // "quiet"
+    memory<u32>(eax + 4) = game::exe::var::text::quiet;  // "quiet"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC2B1u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0xA1);
     ebx = memory<u32>(edi + 0x18);
     esp -= 8;
     eax = esp;
-    edx = 0xCE4AD0u;  // "type"
+    edx = game::exe::var::strings::type;  // "type"
     ecx = 0;
     push(c, edx);
     memory<u32>(eax) = 1;
@@ -76,11 +76,11 @@ at8DC267:
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC2D4u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0xC4);
     ebx = memory<u32>(edi + 0x1C);
     esp -= 8;
     eax = esp;
-    edx = 0xCE7324u;  // "state"
+    edx = game::exe::var::text::state;  // "state"
     ecx = 0;
     push(c, edx);
     memory<u32>(eax) = 1;
@@ -89,15 +89,15 @@ at8DC267:
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC2F7u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0xE7);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD1603Cu;  // "positions"
+    memory<u32>(eax + 4) = game::exe::var::text::positions;  // "positions"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 4);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC312u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x102);
     eax = memory<u32>(edi + 0x24);
     ebp = edi + 0x20;
     edi = memory<u32>(eax);
@@ -106,11 +106,11 @@ at8DC322:
     { const u32 left = ebp, right = ebp, result = u32(left - right); zero = result == 0; }
     ebx = memory<u32>(ebp + 4);
     if (zero) goto at8DC32E;
-    enter(c, esp, 0xBF6713u, 0x8DC32Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x11E);  // LIBCRT_unmatched_00bf6713
 at8DC32E:
     if (edi == ebx) goto at8DC3C0;
     if (edi != memory<u32>(ebp + 4)) goto at8DC340;
-    enter(c, esp, 0xBF6713u, 0x8DC340u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x130);  // LIBCRT_unmatched_00bf6713
 at8DC340:
     ecx = memory<u32>(esp + 0x18);
     edx = memory<u32>(esi);
@@ -120,13 +120,13 @@ at8DC340:
     eax = 1;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC357u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x147);
     ecx = memory<u32>(ebx);
     esp -= 8;
     { const u32 result = u32(ecx); zero = result == 0; }
     eax = esp;
     if (zero) goto at8DC37A;
-    ebx = 0xCE5818u;  // "entity"
+    ebx = game::exe::var::text::entity;  // "entity"
     memory<u32>(esp + 0x18) = esp;
     edx = 0;
     push(c, ebx);
@@ -141,18 +141,18 @@ at8DC37A:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8FA4u;  // "pos"
+    memory<u32>(eax + 4) = game::exe::var::text::pos;  // "pos"
 at8DC398:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC3A1u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x191);
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC3AAu);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x19A);
     if (edi != memory<u32>(ebp + 4)) goto at8DC3B4;
-    enter(c, esp, 0xBF6713u, 0x8DC3B4u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x1A4);  // LIBCRT_unmatched_00bf6713
 at8DC3B4:
     edi = memory<u32>(edi);
     memory<u32>(esp + 0x18) += 1;
@@ -161,7 +161,7 @@ at8DC3C0:
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
     ecx = esi;
-    enter(c, esp, edx, 0x8DC3C9u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MapPingEntry_DescribeProperties + 0x1B9);
     edi = pop(c);
     esi = pop(c);
     ebp = pop(c);
@@ -171,7 +171,7 @@ at8DC3C0:
 }
 
 x32::Rep rows[] = {
-    {0x8DC210, "auto_scene", "MapPingEntry_DescribeProperties", enter_8DC210},
+    {s32(game::exe::fn::other::BSP_MapPingEntry_DescribeProperties), "auto_scene", "MapPingEntry_DescribeProperties", enter_8DC210},
 };
 const bool installed = install(rows);
 }  // namespace

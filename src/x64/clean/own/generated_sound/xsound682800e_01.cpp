@@ -10,11 +10,11 @@ void HudWarningScreen_PlayWarningSound(HudWarningScreen* self, Object_2* object)
     Ref<Object_2> local{};
     local.address = addressOf(object);
     auto* local2 = local.get();
-    const s32 value = self->sounds[s32(addressOf(local2))] ? 0xe19311 : 0;
+    const s32 value = self->sounds[s32(addressOf(local2))] ? s32(game::exe::var::data::data_E19311) : 0;
     if (value == 0) {
         String string{};
         if (!(g_E19890 & 1)) {
-            global<u32>(0xE19890) |= 1;
+            global<u32>(game::exe::var::data::data_E19890) |= 1;
             exe::NativeString_Assign(&string, kText_InGameGUI);
             const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
             auto* characters = string.characters.get();
@@ -48,7 +48,7 @@ void HudWarningScreen_PlayWarningSound(HudWarningScreen* self, Object_2* object)
 }
 
 x32::Rep rows[] = {
-    {0x682800, "auto_sound", "HudWarningScreen_PlayWarningSound", GAME_MEMBER(HudWarningScreen_PlayWarningSound)},
+    {EXE_ROW(fn::hud::BSP_HudWarningScreen_PlayWarningSound), "auto_sound", "HudWarningScreen_PlayWarningSound", GAME_MEMBER(HudWarningScreen_PlayWarningSound)},
 };
 extern "C" const x32::Fn k3a_00682800 = GAME_MEMBER(HudWarningScreen_PlayWarningSound); extern "C" void k3_00682800(x32::Cpu& c) { k3a_00682800(c); }   // K3 direct target
 const bool installed = install(rows);

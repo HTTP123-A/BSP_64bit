@@ -46,12 +46,12 @@ void BulletClassCacheSingleton_Destruct(BulletClassCacheSingleton* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6E4950, "auto_weapons", "bomb_platform_fire_message_read", GAME_MEMBER(bomb_platform_fire_message_read)},
-    {0x6E7DA0, "auto_weapons", "CompilerGlue_BulletShot_Adjust_Scale", GAME_MEMBER(CompilerGlue_BulletShot_Adjust_Scale)},
-    {0x6E7DB0, "auto_weapons", "CompilerGlue_BulletShot_Adjust_Speed", GAME_MEMBER(CompilerGlue_BulletShot_Adjust_Speed)},
-    {0x6E7DC0, "auto_weapons", "CompilerGlue_BulletShot_Adjust_Damage", GAME_MEMBER(CompilerGlue_BulletShot_Adjust_Damage)},
-    {0x6E7DD0, "auto_weapons", "CompilerGlue_BulletShot_Adjust_Velocity", GAME_MEMBER(CompilerGlue_BulletShot_Adjust_Velocity)},
-    {0x6E9B10, "auto_weapons", "BulletClassCacheSingleton_Destruct", GAME_MEMBER(BulletClassCacheSingleton_Destruct)},
+    {EXE_ROW(fn::weapons::bomb_platform_fire_message_read), "auto_weapons", "bomb_platform_fire_message_read", GAME_MEMBER(bomb_platform_fire_message_read)},
+    {EXE_ROW(fn::weapons::CompilerGlue_BulletShot_Adjust_Scale), "auto_weapons", "CompilerGlue_BulletShot_Adjust_Scale", GAME_MEMBER(CompilerGlue_BulletShot_Adjust_Scale)},
+    {EXE_ROW(fn::weapons::CompilerGlue_BulletShot_Adjust_Speed), "auto_weapons", "CompilerGlue_BulletShot_Adjust_Speed", GAME_MEMBER(CompilerGlue_BulletShot_Adjust_Speed)},
+    {EXE_ROW(fn::weapons::CompilerGlue_BulletShot_Adjust_Damage), "auto_weapons", "CompilerGlue_BulletShot_Adjust_Damage", GAME_MEMBER(CompilerGlue_BulletShot_Adjust_Damage)},
+    {EXE_ROW(fn::weapons::CompilerGlue_BulletShot_Adjust_Velocity), "auto_weapons", "CompilerGlue_BulletShot_Adjust_Velocity", GAME_MEMBER(CompilerGlue_BulletShot_Adjust_Velocity)},
+    {EXE_ROW(fn::weapons::BulletClassCacheSingleton_Destruct), "auto_weapons", "BulletClassCacheSingleton_Destruct", GAME_MEMBER(BulletClassCacheSingleton_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -33,7 +33,7 @@ void MNetworkClient_Destruct(MNetworkClient* self) {
 }
 
 x32::Rep rows[] = {
-    {0x784D60, "auto_network", "MNetworkClient_Destruct", GAME_MEMBER(MNetworkClient_Destruct)},
+    {EXE_ROW(fn::network::BSP_MNetworkClient_Destruct), "auto_network", "MNetworkClient_Destruct", GAME_MEMBER(MNetworkClient_Destruct)},
 };
 extern "C" const x32::Fn k3a_00784D60 = GAME_MEMBER(MNetworkClient_Destruct); extern "C" void k3_00784D60(x32::Cpu& c) { k3a_00784D60(c); }   // K3 direct target
 const bool installed = install(rows);

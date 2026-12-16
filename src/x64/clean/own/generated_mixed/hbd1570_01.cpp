@@ -16,7 +16,7 @@ GameAllocator* GameAllocator_Construct(GameAllocator* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBD1570, "auto_mixed", "GameAllocator_Construct", GAME_MEMBER(GameAllocator_Construct)},
+    {EXE_ROW(fn::other::BSP_GameAllocator_Construct), "auto_mixed", "GameAllocator_Construct", GAME_MEMBER(GameAllocator_Construct)},
 };
 extern "C" const x32::Fn k3a_00BD1570 = GAME_MEMBER(GameAllocator_Construct); extern "C" void k3_00BD1570(x32::Cpu& c) { k3a_00BD1570(c); }   // K3 direct target
 const bool installed = install(rows);

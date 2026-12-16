@@ -47,9 +47,9 @@ void Unit_PushLuaSelfSlot(Unit* self, LuaMachine* luaMachine) {
 }
 
 x32::Rep rows[] = {
-    {0x9238A0, "auto_script", "SEntity_GetSavedEntityLuaData", GAME_MEMBER(SEntity_GetSavedEntityLuaData)},
-    {0x926B80, "auto_script", "StlListAssignRange", GAME_MEMBER(StlListAssignRange)},
-    {0x927BF0, "auto_script", "Unit_PushLuaSelfSlot", GAME_MEMBER(Unit_PushLuaSelfSlot)},
+    {EXE_ROW(fn::saved::data), "auto_script", "SEntity_GetSavedEntityLuaData", GAME_MEMBER(SEntity_GetSavedEntityLuaData)},
+    {EXE_ROW(fn::other::BSP_StlListAssignRange), "auto_script", "StlListAssignRange", GAME_MEMBER(StlListAssignRange)},
+    {EXE_ROW(fn::script::Unit_PushLuaSelfSlot), "auto_script", "Unit_PushLuaSelfSlot", GAME_MEMBER(Unit_PushLuaSelfSlot)},
 };
 extern "C" const x32::Fn k3a_009238A0 = GAME_MEMBER(SEntity_GetSavedEntityLuaData); extern "C" void k3_009238A0(x32::Cpu& c) { k3a_009238A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00926B80 = GAME_MEMBER(StlListAssignRange); extern "C" void k3_00926B80(x32::Cpu& c) { k3a_00926B80(c); }   // K3 direct target

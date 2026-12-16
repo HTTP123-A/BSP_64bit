@@ -16,7 +16,7 @@ void function_BBAAD0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -88,7 +88,7 @@ void function_BBB2B0(Object_4* self, u32, String* string, u32 arg3, s32 arg4) {
             const s32 value4 = s32(self->field_8.address - addressOf(child_4)) / 24;
             value3 = value4;
         }
-        if (u32(0xaaaaaaa - value3) < arg3) exe::function_BBAAD0();
+        if (u32(s32(maxItems(24)) - value3) < arg3) exe::function_BBAAD0();
         s32 value5{};
         if (!child_4) {
             value5 = 0;
@@ -119,7 +119,7 @@ void function_BBB2B0(Object_4* self, u32, String* string, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0xaaaaaaa - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(24)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!child_4) {
                 value12 = 0;
@@ -377,18 +377,18 @@ RawInflateStream* RawInflateStream_Construct(RawInflateStream* self, Object_23* 
 }
 
 x32::Rep rows[] = {
-    {0xBBAAD0, "auto_scene", "function_BBAAD0", GAME_STDCALL(function_BBAAD0)},
-    {0xBBAC80, "auto_scene", "function_BBAC80", GAME_REGISTERS(function_BBAC80)},
-    {0xBBAF40, "auto_scene", "function_BBAF40", GAME_REGISTERS(function_BBAF40)},
-    {0xBBB170, "auto_scene", "function_BBB170", GAME_MEMBER(function_BBB170)},
-    {0xBBB2B0, "auto_scene", "function_BBB2B0", GAME_MEMBER(function_BBB2B0)},
-    {0xBBB890, "auto_scene", "MsarProvider_ReadToc", GAME_MEMBER(MsarProvider_ReadToc)},
-    {0xBBBDD0, "auto_scene", "RawInflateStream_GetLength", GAME_MEMBER(RawInflateStream_GetLength)},
-    {0xBBBE10, "auto_scene", "RawInflateStream_ResetDecoderAndCounters", GAME_MEMBER(RawInflateStream_ResetDecoderAndCounters)},
-    {0xBBBE50, "auto_scene", "RawInflateStream_GetPosition", GAME_MEMBER(RawInflateStream_GetPosition)},
-    {0xBBC060, "auto_scene", "RawInflateStream_Seek", GAME_MEMBER(RawInflateStream_Seek)},
-    {0xBBC140, "auto_scene", "RawInflateStream_Read", GAME_MEMBER(RawInflateStream_Read)},
-    {0xBBC1D0, "auto_scene", "RawInflateStream_Construct", GAME_MEMBER(RawInflateStream_Construct)},
+    {EXE_ROW(fn::scene::fn_BBAAD0), "auto_scene", "function_BBAAD0", GAME_STDCALL(function_BBAAD0)},
+    {EXE_ROW(fn::scene::fn_BBAC80), "auto_scene", "function_BBAC80", GAME_REGISTERS(function_BBAC80)},
+    {EXE_ROW(fn::scene::fn_BBAF40), "auto_scene", "function_BBAF40", GAME_REGISTERS(function_BBAF40)},
+    {EXE_ROW(fn::scene::fn_BBB170), "auto_scene", "function_BBB170", GAME_MEMBER(function_BBB170)},
+    {EXE_ROW(fn::scene::function_BBB2B0), "auto_scene", "function_BBB2B0", GAME_MEMBER(function_BBB2B0)},
+    {EXE_ROW(fn::other::BSP_MsarProvider_ReadToc), "auto_scene", "MsarProvider_ReadToc", GAME_MEMBER(MsarProvider_ReadToc)},
+    {EXE_ROW(fn::scene::RawInflateStream_GetLength), "auto_scene", "RawInflateStream_GetLength", GAME_MEMBER(RawInflateStream_GetLength)},
+    {EXE_ROW(fn::files::BSP_RawInflateStream_ResetDecoderAndCounters), "auto_scene", "RawInflateStream_ResetDecoderAndCounters", GAME_MEMBER(RawInflateStream_ResetDecoderAndCounters)},
+    {EXE_ROW(fn::scene::RawInflateStream_GetPosition), "auto_scene", "RawInflateStream_GetPosition", GAME_MEMBER(RawInflateStream_GetPosition)},
+    {EXE_ROW(fn::scene::RawInflateStream_Seek), "auto_scene", "RawInflateStream_Seek", GAME_MEMBER(RawInflateStream_Seek)},
+    {EXE_ROW(fn::scene::RawInflateStream_Read), "auto_scene", "RawInflateStream_Read", GAME_MEMBER(RawInflateStream_Read)},
+    {EXE_ROW(fn::files::BSP_RawInflateStream_Construct), "auto_scene", "RawInflateStream_Construct", GAME_MEMBER(RawInflateStream_Construct)},
 };
 extern "C" const x32::Fn k3a_00BBAAD0 = GAME_STDCALL(function_BBAAD0); extern "C" void k3_00BBAAD0(x32::Cpu& c) { k3a_00BBAAD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBAC80 = GAME_REGISTERS(function_BBAC80); extern "C" void k3_00BBAC80(x32::Cpu& c) { k3a_00BBAC80(c); }   // K3 direct target

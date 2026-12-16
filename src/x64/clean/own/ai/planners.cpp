@@ -3,6 +3,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "planners.h"
 #include <vector>
+#include "../exe/addresses.h"
 
 namespace game::ai {
 // ---- its groups
@@ -31,18 +32,18 @@ static float costOfGroups(const Planner* planner) {
 // ---- beginning and end
 struct PlannerKind { u32 table, size; const char *name, *title; };
 constexpr PlannerKind kKinds[kPlannerSlots] = {
-    {tables::kDefendPlanner, sizeof(Planner), "Defend", "Defend Coordinator"},
-    {tables::kAttackPlanner, sizeof(Planner), "Attack", "Attack Coordinator"},
-    {tables::kSellPlanner, sizeof(Planner), "Sell", "Sell Coordinator"},
-    {tables::kCapturePlanner, sizeof(CapturePlanner), "Capture", "Capture Coordinator"},
-    {tables::kDuelPlanner, sizeof(Planner), "Duel", "Duel Coordinator"},
-    {tables::kEscortPlanner, sizeof(Planner), "Escort", "Escort Coordinator"},
-    {tables::kSiegePlanner, sizeof(Planner), "Siege", "Siege Coordinator"},
-    {tables::kCompetitivePlanner, sizeof(Planner), "Competitive", "Competitive Coordinator"},
+    {::game::exe::vtable::DefendPlanner, sizeof(Planner), "Defend", "Defend Coordinator"},
+    {::game::exe::vtable::AttackPlanner, sizeof(Planner), "Attack", "Attack Coordinator"},
+    {::game::exe::vtable::SellPlanner, sizeof(Planner), "Sell", "Sell Coordinator"},
+    {::game::exe::vtable::CapturePlanner, sizeof(CapturePlanner), "Capture", "Capture Coordinator"},
+    {::game::exe::vtable::DuelPlanner, sizeof(Planner), "Duel", "Duel Coordinator"},
+    {::game::exe::vtable::EscortPlanner, sizeof(Planner), "Escort", "Escort Coordinator"},
+    {::game::exe::vtable::SiegePlanner, sizeof(Planner), "Siege", "Siege Coordinator"},
+    {::game::exe::vtable::CompetitivePlanner, sizeof(Planner), "Competitive", "Competitive Coordinator"},
 };
 static Planner* constructPlanner(Planner* planner, PartyBrain* brain) {
     *planner = {};
-    planner->table = tables::kPlanner;
+    planner->table = ::game::exe::vtable::AiPlanner;
     setRef(planner->brain, brain);
     planner->groups.construct();
     planner->side = brain->side;
@@ -78,7 +79,7 @@ template <PlannerSlot SLOT> String* titleOf(const Planner*, String* out) {
     return out;
 }
 static void destroyPlanner(Planner* planner) {
-    planner->table = tables::kPlanner;
+    planner->table = ::game::exe::vtable::AiPlanner;
     while (!planner->groups.isEmpty()) releaseGroup(planner, planner->groups.head->next->value.get());
     planner->groups.destroy();
     planner->name.destroy();
@@ -132,7 +133,7 @@ static void orderCapture(const Planner* planner, Group* group, Unit* goal) {
 static void planSelling(Planner* planner) {
     auto* const end = planner->groups.head.get();
     for (auto* node = end->next.get(); node != end; node = node->next.get()) if (Group* aircraft = splitOffAircraft(node->value.get())) claimGroup(planner, aircraft);
-    for (Ref<Group> group : planner->groups) if (!isSelling(group.get())) setCommand(group.get(), newPlainCommand(tables::kSelling, group.get()));
+    for (Ref<Group> group : planner->groups) if (!isSelling(group.get())) setCommand(group.get(), newPlainCommand(::game::exe::vtable::AiSelling, group.get()));
 }
 
 // ---- new units

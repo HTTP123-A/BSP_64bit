@@ -318,16 +318,16 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
         }
         else {
             const s32 value_C2 = find4->field_C;
-            auto* find5 = exe::ScenePropertyBag_Find(value_C2, 0xce60ec);
+            auto* find5 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60EC));
             const double value9 = find5->field_4 != 0 ? floatOf(find5->field_C) : double(find5->field_C);
             self->field_1160 = float(value9);
-            auto* find6 = exe::ScenePropertyBag_Find(value_C2, 0xce60e8);
+            auto* find6 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60E8));
             const double value10 = find6->field_4 != 0 ? floatOf(find6->field_C) : double(find6->field_C);
             self->field_1164 = float(value10);
-            auto* find7 = exe::ScenePropertyBag_Find(value_C2, 0xce60e4);
+            auto* find7 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60E4));
             const double value11 = find7->field_4 != 0 ? floatOf(find7->field_C) : double(find7->field_C);
             self->field_1168 = float(value11);
-            auto* find8 = exe::ScenePropertyBag_Find(value_C2, 0xce608c);
+            auto* find8 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE608C));
             value8 = find8->field_4 != 0 ? floatOf(find8->field_C) : double(find8->field_C);
         }
         self->field_116C = float(value8);
@@ -1090,7 +1090,7 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
 }
 
 x32::Rep rows[] = {
-    {0x822C20, "auto_ships", "UnitInstance_SEntityInit", GAME_MEMBER(UnitInstance_SEntityInit)},
+    {EXE_ROW(fn::ship::init), "auto_ships", "UnitInstance_SEntityInit", GAME_MEMBER(UnitInstance_SEntityInit)},
 };
 const bool installed = install(rows);
 }  // namespace

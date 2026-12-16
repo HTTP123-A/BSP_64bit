@@ -41,7 +41,7 @@ WideString* WideString_Substring(WideString* self, WideString* wideString, Sized
 }
 
 x32::Rep rows[] = {
-    {0x770E50, "auto_network", "WideString_Substring", GAME_MEMBER(WideString_Substring)},
+    {EXE_ROW(fn::other::BSP_WideString_Substring), "auto_network", "WideString_Substring", GAME_MEMBER(WideString_Substring)},
 };
 extern "C" const x32::Fn k3a_00770E50 = GAME_MEMBER(WideString_Substring); extern "C" void k3_00770E50(x32::Cpu& c) { k3a_00770E50(c); }   // K3 direct target
 const bool installed = install(rows);

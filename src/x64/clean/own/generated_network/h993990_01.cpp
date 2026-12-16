@@ -14,7 +14,7 @@ void function_993990(s32 value, s32 extra, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x993990, "auto_network", "function_993990", GAME_REGISTERS(function_993990)},
+    {EXE_ROW(fn::network::fn_993990), "auto_network", "function_993990", GAME_REGISTERS(function_993990)},
 };
 extern "C" const x32::Fn k3a_00993990 = GAME_REGISTERS(function_993990); extern "C" void k3_00993990(x32::Cpu& c) { k3a_00993990(c); }   // K3 direct target
 const bool installed = install(rows);

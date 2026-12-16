@@ -12,13 +12,25 @@ namespace guns { inline unsigned pc_bits_now() { return 0; } }   // x86-only in 
 #include "weapon_more3.h"   // the old ports of 548300 and 545B30 (vendor/bsp_src, as built into the 32-bit DLL)
 #include "../../own/weapons/parts/weapon_groups.h"
 #include "../../own/weapons/parts/target_pick.h"
+#include "../../own/weapons/missiles/missile_map.h"
+#include "../../own/weapons/missiles/missile_host.h"
+#include "../../own/weapons/missiles/guest_text.h"
+#include "../../own/weapons/missiles/cell_launch.h"
+#include "../../own/weapons/missiles/launch_style.h"
+#include "../../own/weapons/missiles/missile_reach.h"
 #include "asset_missiles.inc"   // made by run.py from assets\tables: every device whose bullet is a DummyKamikazePlane
 #include <cstdio>
 #include <cstring>
+#include <functional>
 #include <map>
+#include <memory>
+#include <mutex>
+#include <set>
+#include <thread>
 #include <random>
 #include <string>
 #include <tuple>
+#include <variant>
 #include <vector>
 
 using guns::u32;
@@ -26,7 +38,18 @@ using guns::u8;
 using guns::CallRet;
 using s32 = int32_t;
 
+extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* at, size_t size, unsigned long type, unsigned long protect);
+extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* at, size_t size, unsigned long type);
 namespace {
+// every thread that made a call into the mock Lua (MockLua below): the game's Lua may only be called on the thread of the fixed step
+struct LuaCallThreads {
+    std::mutex lock;
+    std::set<std::thread::id> seen;
+    void note() { const std::lock_guard<std::mutex> guard(lock); seen.insert(std::this_thread::get_id()); }
+    void clear() { const std::lock_guard<std::mutex> guard(lock); seen.clear(); }
+    std::set<std::thread::id> all() { const std::lock_guard<std::mutex> guard(lock); return seen; }
+};
+LuaCallThreads g_luaCallThreads;
 constexpr u32 kKindOfFn = 0x00100010;   // fake address of the IsKindOf slot function (outside the game)
 
 struct Call {
@@ -423,6 +446,652 @@ int main(int argc, char** argv) {
                "M1: vehicle fields (Missile behind the rocket's 0xE8 bytes, DummyKamikazePlane +DCh, a plain Rocket none)", 0, -1);
         expect(wm::kMissileClassSize == 0xEC && std::strcmp(wm::kOwnShotKindNames[wm::kMissileShot - game::limits::kShotKindsOfGame], "MISSILE") == 0,
                "M1: class size and name", 0, -1);
+        // M5: ship anti-ship, ship SAMs (973/997), air-launched cruise (1000/1001/1013..1015), and guided AAMs (1010/1011/1029) switched;
+        // Ohka (156), Funryu (370), and AIM-54 (1026, no SmartAamFlights profile yet) remain DummyKamikazePlane
+        int switchedShip = 0, switchedAir = 0, untouched = 0;
+        for (const AssetMissile& d : kAssetMissiles) {
+            const bool onShip = std::strcmp(d.function, "BOMBPLATFORM") != 0;
+            const bool expectSwitched = onShip || (d.vehicle != 156 && d.vehicle != 370 && d.vehicle != 1026);
+            expect(wm::isSwitchedMissile(d.vehicle) == expectSwitched, "M5: switched table matches guided ship + air missiles", d.device, d.vehicle);
+            expect(wm::isSwitchedAirMissile(d.vehicle) == (!onShip && expectSwitched), "M5: air-missile subset matches plane-rack guided missiles", d.device, d.vehicle);
+            if (!expectSwitched) ++untouched;
+            else if (onShip) ++switchedShip;
+            else ++switchedAir;
+        }
+        expect(switchedShip == 8 && switchedAir == 8 && untouched == 3 && !wm::isSwitchedMissile(156) && !wm::isSwitchedMissile(370) && !wm::isSwitchedMissile(1026),
+               "M5: 8 ship launchers + 8 plane racks switched, 3 untouched (Ohka, Funryu, AIM-54)", switchedShip, switchedAir);
+    }
+    // ---- M5 guidance dispatch (missile_host.h stepShot): SAM (SmartSamProfiles), air-launched cruise (SmartMissile air), AAM (SmartAamFlights)
+    {
+        wm::claimLuaThread();                                            // this thread plays the fixed step's thread: stepShot runs only there
+        struct MockState;
+        struct MockTable;
+        using TablePtr = std::shared_ptr<MockTable>;
+        using Fn = std::function<int(MockState*, int)>;
+        struct Nil {};
+        struct Val { std::variant<Nil, bool, double, std::string, TablePtr, Fn> v; };
+        struct MockTable { std::map<std::string, Val> fields; std::map<int, Val> items; };
+        struct MockState {
+            std::vector<Val> stack;
+            TablePtr globals = std::make_shared<MockTable>();
+            double now = 0.0;
+            int impacts = 0, kills = 0, effects = 0, narratives = 0;
+            double damageTotal = 0.0;
+            std::string lastNarrative, lastEffect;
+            int absIndex(int i) const { return i > 0 ? i - 1 : static_cast<int>(stack.size()) + i; }
+            Val& at(int i) { return stack[static_cast<size_t>(absIndex(i))]; }
+        };
+        struct MockLua {
+            using S = MockState;
+            static int gettop(S* L) { g_luaCallThreads.note(); return static_cast<int>(L->stack.size()); }
+            static void settop(S* L, int i) { g_luaCallThreads.note();
+                const int n = i >= 0 ? i : static_cast<int>(L->stack.size()) + i + 1;
+                L->stack.resize(static_cast<size_t>(n > 0 ? n : 0), Val{Nil{}});
+            }
+            static int type(S* L, int i) { g_luaCallThreads.note();
+                const int idx = L->absIndex(i);
+                if (idx < 0 || idx >= static_cast<int>(L->stack.size())) return 0;
+                const auto& v = L->stack[static_cast<size_t>(idx)].v;
+                if (std::holds_alternative<Nil>(v)) return 0;
+                if (std::holds_alternative<bool>(v)) return 1;
+                if (std::holds_alternative<double>(v)) return 3;
+                if (std::holds_alternative<std::string>(v)) return 4;
+                if (std::holds_alternative<TablePtr>(v)) return 5;
+                return 6;
+            }
+            static double tonumber(S* L, int i) {
+                const auto& v = L->at(i).v;
+                if (auto* d = std::get_if<double>(&v)) return *d;
+                if (auto* s = std::get_if<std::string>(&v)) return std::strtod(s->c_str(), nullptr);
+                return 0.0;
+            }
+            static int toboolean(S* L, int i) {
+                const auto& v = L->at(i).v;
+                if (std::holds_alternative<Nil>(v)) return 0;
+                if (auto* b = std::get_if<bool>(&v)) return *b ? 1 : 0;
+                return 1;
+            }
+            static const char* tostr(S* L, int i) {
+                if (auto* s = std::get_if<std::string>(&L->at(i).v)) return s->c_str();
+                return nullptr;
+            }
+            static void pushnil(S* L) { L->stack.push_back(Val{Nil{}}); }
+            static void pushnumber(S* L, double v) { g_luaCallThreads.note(); L->stack.push_back(Val{v}); }
+            static void pushboolean(S* L, int b) { L->stack.push_back(Val{b != 0}); }
+            static void pushstring(S* L, const char* s) { g_luaCallThreads.note(); L->stack.push_back(Val{std::string(s ? s : "")}); }
+            static void pushvalue(S* L, int i) { Val copy = L->at(i); L->stack.push_back(copy); }
+            static void getfield(S* L, int i, const char* k) { g_luaCallThreads.note();
+                if (auto* t = std::get_if<TablePtr>(&L->at(i).v)) {
+                    auto it = (*t)->fields.find(k);
+                    L->stack.push_back(it != (*t)->fields.end() ? it->second : Val{Nil{}});
+                } else pushnil(L);
+            }
+            static void setfield(S* L, int i, const char* k) { g_luaCallThreads.note();
+                const int idx = L->absIndex(i);
+                Val val = L->stack.back(); L->stack.pop_back();
+                if (auto* t = std::get_if<TablePtr>(&L->stack[static_cast<size_t>(idx)].v)) {
+                    if (std::holds_alternative<Nil>(val.v)) (*t)->fields.erase(k);
+                    else (*t)->fields[k] = val;
+                }
+            }
+            static void gettable(S* L, int i) {
+                const int idx = L->absIndex(i);
+                Val key = L->stack.back(); L->stack.pop_back();
+                if (auto* t = std::get_if<TablePtr>(&L->stack[static_cast<size_t>(idx)].v)) {
+                    if (auto* d = std::get_if<double>(&key.v)) {
+                        auto it = (*t)->items.find(static_cast<int>(*d));
+                        L->stack.push_back(it != (*t)->items.end() ? it->second : Val{Nil{}});
+                        return;
+                    }
+                    if (auto* s = std::get_if<std::string>(&key.v)) {
+                        auto it = (*t)->fields.find(*s);
+                        L->stack.push_back(it != (*t)->fields.end() ? it->second : Val{Nil{}});
+                        return;
+                    }
+                }
+                pushnil(L);
+            }
+            static void getglobal(S* L, const char* n) { g_luaCallThreads.note();
+                auto it = L->globals->fields.find(n);
+                L->stack.push_back(it != L->globals->fields.end() ? it->second : Val{Nil{}});
+            }
+            static void setglobal(S* L, const char* n) {
+                Val val = L->stack.back(); L->stack.pop_back();
+                L->globals->fields[n] = val;
+            }
+            static int pcall(S* L, int nargs, int nres) {
+                const int fnIdx = static_cast<int>(L->stack.size()) - nargs - 1;
+                if (fnIdx < 0 || !std::holds_alternative<Fn>(L->stack[static_cast<size_t>(fnIdx)].v)) {
+                    settop(L, fnIdx); pushstring(L, "not a function"); return 1;
+                }
+                Fn fn = std::get<Fn>(L->stack[static_cast<size_t>(fnIdx)].v);
+                const int got = fn(L, fnIdx + 2);
+                std::vector<Val> res;
+                for (int r = 0; r < nres; ++r)
+                    res.push_back(r < got ? L->stack[L->stack.size() - static_cast<size_t>(got - r)] : Val{Nil{}});
+                L->stack.resize(static_cast<size_t>(fnIdx));
+                for (Val& rv : res) L->stack.push_back(rv);
+                return 0;
+            }
+            static void rawgeti(S* L, int i, int n) {
+                if (auto* t = std::get_if<TablePtr>(&L->at(i).v)) {
+                    auto it = (*t)->items.find(n);
+                    L->stack.push_back(it != (*t)->items.end() ? it->second : Val{Nil{}});
+                } else pushnil(L);
+            }
+            static int rawequal(S* L, int a, int b) {
+                const auto& va = L->at(a).v; const auto& vb = L->at(b).v;
+                if (va.index() != vb.index()) return 0;
+                if (std::holds_alternative<Nil>(va)) return 1;
+                if (auto* x = std::get_if<bool>(&va)) return *x == std::get<bool>(vb);
+                if (auto* x = std::get_if<double>(&va)) return *x == std::get<double>(vb);
+                if (auto* x = std::get_if<std::string>(&va)) return *x == std::get<std::string>(vb);
+                if (auto* x = std::get_if<TablePtr>(&va)) return *x == std::get<TablePtr>(vb);
+                return 0;
+            }
+            static void createtable(S* L, int, int) { L->stack.push_back(Val{std::make_shared<MockTable>()}); }
+            static void insert(S* L, int i) {
+                const int idx = L->absIndex(i);
+                Val top = L->stack.back(); L->stack.pop_back();
+                L->stack.insert(L->stack.begin() + idx, top);
+            }
+            static int checkstack(S*, int) { g_luaCallThreads.note(); return 1; }
+        };
+        struct ShotBody {
+            msl::Vec3 p{}, f{0, 0, 1};
+            double v = 0.0;
+            bool ended = false;
+            msl::Vec3 place() const { return p; }
+            msl::Vec3 forward() const { return f; }
+            void steer(const msl::Vec3& d) { f = d; }
+            void setSpeed(double s) { v = s; }
+            void end() { ended = true; }
+            void fly(double dt) { if (!ended) { p.x += f.x * v * dt; p.y += f.y * v * dt; p.z += f.z * v * dt; } }
+        };
+        static std::map<double, msl::GuideState> guideMap;
+        guideMap.clear();
+        auto guideFor = [](double key, double) -> msl::GuideState& { return guideMap[key]; };
+        auto mkTab = []() { return std::make_shared<MockTable>(); };
+        auto mkVec = [&](double x, double y, double z) {
+            auto t = mkTab(); t->fields["x"] = Val{x}; t->fields["y"] = Val{y}; t->fields["z"] = Val{z}; return t;
+        };
+        auto mkUnit = [&](double id, const char* name, double party, double x, double y, double z) {
+            auto u = mkTab();
+            u->fields["ID"] = Val{id}; u->fields["Name"] = Val{std::string(name)}; u->fields["Party"] = Val{party};
+            u->fields["_pos"] = Val{mkVec(x, y, z)};
+            auto cls = mkTab(); cls->fields["ID"] = Val{100.0}; cls->fields["Length"] = Val{120.0};
+            u->fields["Class"] = Val{cls};
+            return u;
+        };
+        auto initLua = [&](MockState& L) {
+            auto& G = L.globals->fields;
+            G["GameTime"] = Val{Fn{[](MockState* s, int) { MockLua::pushnumber(s, s->now); return 1; }}};
+            G["tostring"] = Val{Fn{[](MockState* s, int a) {
+                const int ty = MockLua::type(s, a);
+                if (ty == 4) MockLua::pushvalue(s, a);
+                else if (ty == 3) MockLua::pushstring(s, msl::LuaNum(MockLua::tonumber(s, a)).c_str());
+                else MockLua::pushstring(s, ty == 0 ? "nil" : "obj");
+                return 1;
+            }}};
+            G["GetPosition"] = Val{Fn{[](MockState* s, int a) { MockLua::getfield(s, a, "_pos"); return 1; }}};
+            G["GetRotation"] = Val{Fn{[&](MockState* s, int) { s->stack.push_back(Val{mkVec(0, 0, 0)}); return 1; }}};
+            G["luaSmartSelected"] = Val{Fn{[](MockState* s, int) { MockLua::pushnil(s); return 1; }}};
+            G["luaSmartLog"] = Val{Fn{[](MockState*, int) { return 0; }}};
+            G["luaSmartRand"] = Val{Fn{[](MockState* s, int) { MockLua::pushnumber(s, 0.99); return 1; }}};
+            G["luaSmartCanAskTarget"] = Val{Fn{[](MockState* s, int a) { MockLua::pushboolean(s, MockLua::type(s, a) == 5 ? 1 : 0); return 1; }}};
+            G["UnitGetAttackTarget"] = Val{Fn{[](MockState* s, int a) { MockLua::getfield(s, a, "_attack"); return 1; }}};
+            G["luaTomahawkTargetAllowed"] = Val{Fn{[](MockState* s, int a) {
+                MockLua::getfield(s, a, "Dead");
+                const bool dead = MockLua::toboolean(s, -1) != 0; MockLua::settop(s, -2);
+                MockLua::pushboolean(s, MockLua::type(s, a) == 5 && !dead ? 1 : 0); return 1;
+            }}};
+            G["luaStandardGetPlane"] = Val{Fn{[](MockState* s, int a) {
+                MockLua::getfield(s, a, "_member");
+                if (MockLua::type(s, -1) == 5) { MockLua::getfield(s, -1, "ID"); return 2; }
+                MockLua::settop(s, -2);
+                if (MockLua::type(s, a) == 5) { MockLua::pushvalue(s, a); MockLua::getfield(s, a, "ID"); return 2; }
+                MockLua::pushnil(s); MockLua::pushnil(s); return 2;
+            }}};
+            G["luaStandardPlaneByID"] = Val{Fn{[](MockState* s, int a) {
+                const int id = static_cast<int>(MockLua::tonumber(s, a));
+                MockLua::getglobal(s, "thisTable");
+                MockLua::rawgeti(s, -1, id);
+                return 1;
+            }}};
+            G["luaStandardImpact"] = Val{Fn{[](MockState* s, int) { ++s->impacts; return 0; }}};
+            G["Effect"] = Val{Fn{[](MockState* s, int a) {
+                ++s->effects; if (const char* n = MockLua::tostr(s, a)) s->lastEffect = n; return 0;
+            }}};
+            G["AddDamage"] = Val{Fn{[](MockState* s, int a) { s->damageTotal += MockLua::tonumber(s, a + 1); return 0; }}};
+            G["Kill"] = Val{Fn{[](MockState* s, int a) {
+                ++s->kills; MockLua::pushboolean(s, 1); MockLua::setfield(s, a, "Dead"); return 0;
+            }}};
+            G["MissionNarrative"] = Val{Fn{[](MockState* s, int a) {
+                ++s->narratives; if (const char* n = MockLua::tostr(s, a)) s->lastNarrative = n; return 0;
+            }}};
+            G["SmartAamFlightLog"] = Val{Fn{[](MockState*, int) { return 0; }}};
+            G["SmartAamTraceWrite"] = Val{Fn{[](MockState*, int) { return 0; }}};
+            G["SmartAamTracePoint"] = Val{Fn{[](MockState* s, int) { MockLua::pushstring(s, "0,0,0"); return 1; }}};
+            G["thisTable"] = Val{mkTab()};
+
+            // SmartMissile: 1000 AGM-109 (air = true, drop = 3, keepLock = true)
+            auto sm = mkTab();
+            auto agm = mkTab();
+            agm->fields["name"] = Val{std::string("AGM-109")}; agm->fields["cruise"] = Val{200.0}; agm->fields["boost"] = Val{0.0};
+            agm->fields["air"] = Val{true}; agm->fields["keepLock"] = Val{true}; agm->fields["drop"] = Val{3.0};
+            sm->items[1000] = Val{agm};
+            G["SmartMissile"] = Val{sm};
+
+            auto sg = mkTab();
+            sg->fields["enabled"] = Val{true}; sg->fields["turn"] = Val{40.0}; sg->fields["pitchOver"] = Val{70.0};
+            sg->fields["dive"] = Val{25.0}; sg->fields["climb"] = Val{15.0}; sg->fields["glide"] = Val{1800.0};
+            sg->fields["lead"] = Val{0.9}; sg->fields["boostDist"] = Val{6000.0}; sg->fields["boostMin"] = Val{0.45};
+            G["SmartGuide"] = Val{sg};
+            auto sad = mkTab(); sad->fields["angle"] = Val{7.0}; sad->fields["ahead"] = Val{400.0}; sad->fields["skim"] = Val{30.0};
+            G["SmartAirDrop"] = Val{sad};
+            auto sf = mkTab(); sf->fields["enabled"] = Val{true}; sf->fields["radius"] = Val{30.0}; sf->fields["height"] = Val{6.0}; sf->fields["samples"] = Val{8.0};
+            auto sfd = mkTab(); sfd->items[1000] = Val{3200.0}; sf->fields["damage"] = Val{sfd};
+            G["SmartFuze"] = Val{sf};
+            auto mkPairs = [&](std::initializer_list<std::pair<double, double>> ps) {
+                auto t = mkTab(); int idx = 1;
+                for (auto [x, y] : ps) { auto p = mkTab(); p->items[1] = Val{x}; p->items[2] = Val{y}; t->items[idx++] = Val{p}; }
+                return t;
+            };
+            G["SmartSpeedByCos"] = Val{mkPairs({{-1, 0.5}, {0.9, 0.85}, {1, 1.0}})};
+            G["SmartCapByDist"] = Val{mkPairs({{0, 80}, {1500, 400}})};
+            G["SmartAltByDist"] = Val{mkPairs({{0, 85}, {2500, 40}})};
+
+            // SmartSamProfiles + SmartStandard (973 Standard, 997 5V55R)
+            auto ssp = mkTab();
+            auto p973 = mkTab();
+            p973->fields["speed"] = Val{0.90}; p973->fields["miss"] = Val{0.05}; p973->fields["name"] = Val{std::string("SM")};
+            p973->fields["flightTime"] = Val{20.0}; p973->fields["flightRange"] = Val{7200.0}; p973->fields["maxPasses"] = Val{5.0};
+            ssp->items[973] = Val{p973};
+            auto p997 = mkTab();
+            p997->fields["speed"] = Val{1.05}; p997->fields["miss"] = Val{0.03}; p997->fields["name"] = Val{std::string("V55R")};
+            p997->fields["flightTime"] = Val{25.0}; p997->fields["flightRange"] = Val{9000.0}; p997->fields["maxPasses"] = Val{6.0};
+            ssp->items[997] = Val{p997};
+            G["SmartSamProfiles"] = Val{ssp};
+            auto sst = mkTab();
+            sst->fields["cruise"] = Val{700.0}; sst->fields["turnSpeed"] = Val{260.0}; sst->fields["startSpeed"] = Val{160.0};
+            sst->fields["boost"] = Val{0.6}; sst->fields["proxFuse"] = Val{55.0};
+            G["SmartStandard"] = Val{sst};
+
+            // SmartAamFlights + SmartAamDeparture + SmartAamRelease / Cfg (1010 AIM-9, 1029 AIM-120C)
+            auto saf = mkTab();
+            auto a1010 = mkTab();
+            a1010->fields["name"] = Val{std::string("AIM-9")}; a1010->fields["launch"] = Val{285.0}; a1010->fields["cruise"] = Val{490.0};
+            a1010->fields["time"] = Val{7.6}; a1010->fields["fuse"] = Val{30.0};
+            saf->items[1010] = Val{a1010};
+            auto a1029 = mkTab();
+            a1029->fields["name"] = Val{std::string("AIM-120C")}; a1029->fields["launch"] = Val{300.0}; a1029->fields["cruise"] = Val{560.0};
+            a1029->fields["time"] = Val{8.8}; a1029->fields["fuse"] = Val{30.0};
+            saf->items[1029] = Val{a1029};
+            G["SmartAamFlights"] = Val{saf};
+            auto sadep = mkTab();
+            sadep->fields["hold"] = Val{0.85}; sadep->fields["travel"] = Val{235.0}; sadep->fields["lead"] = Val{145.0};
+            sadep->fields["ramp"] = Val{0.24}; sadep->fields["drop"] = Val{28.0}; sadep->fields["minimumDrop"] = Val{10.0};
+            sadep->fields["ahead"] = Val{300.0}; sadep->fields["dropAhead"] = Val{135.0}; sadep->fields["waypoint"] = Val{1400.0};
+            sadep->fields["carrierGuardRange"] = Val{260.0}; sadep->fields["carrierGuardRadius"] = Val{55.0};
+            G["SmartAamDeparture"] = Val{sadep};
+            auto sar = mkTab(); sar->items[1010] = Val{std::string("rail")}; sar->items[1029] = Val{std::string("eject")};
+            G["SmartAamRelease"] = Val{sar};
+            auto sarc = mkTab();
+            auto rail = mkTab(); rail->fields["hold"] = Val{0.1}; rail->fields["drop"] = Val{0.5}; rail->fields["ignitionDelay"] = Val{0.0};
+            auto eject = mkTab(); eject->fields["hold"] = Val{0.4}; eject->fields["drop"] = Val{12.0}; eject->fields["ignitionDelay"] = Val{0.3};
+            sarc->fields["rail"] = Val{rail}; sarc->fields["eject"] = Val{eject};
+            G["SmartAamReleaseCfg"] = Val{sarc};
+        };
+
+        // 1) Ship SAM 973: locks squadron member via luaStandardGetPlane, guides via SamStepBody, triggers luaStandardImpact
+        {
+            MockState L; initLua(L);
+            auto ship = mkUnit(10, "Burke", 0, 0, 10, 0);
+            auto member = mkUnit(21, "Zero_1", 1, 0, 200, 900);
+            auto squad = mkUnit(20, "ZeroSquad", 1, 0, 200, 900);
+            squad->fields["_member"] = Val{member};
+            std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[21] = Val{member};
+            ShotBody body{{0, 15, 0}, {0, 0, 1}, 0, false};
+            L.stack.push_back(Val{ship}); const int ownerIdx = MockLua::gettop(&L);
+            L.stack.push_back(Val{squad}); const int targetIdx = MockLua::gettop(&L);
+            wm::Launch launch{973.0, 1e7, ownerIdx, targetIdx};
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000000", &launch);
+            expect(ok && std::fabs(body.v - 144.0) < 1e-3 && !body.ended, "M5 SAM 973: launch tick locks plane at 144 m/s", 0, 973);
+            MockLua::settop(&L, 0);
+            for (int k = 1; k <= 80 && !body.ended; ++k) {
+                L.now += 0.1; body.fly(0.1);
+                ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000000", nullptr);
+                if (!ok) break;
+            }
+            expect(ok && body.ended && L.impacts == 1 && MockLua::gettop(&L) == 0, "M5 SAM 973: guides via SamStepBody to proximity impact", L.impacts, 973);
+        }
+        // 2) Ship SAM 997 without lock: airbursts cleanly; SAM 973 past flightTime enters fuel-cutoff coast (MoveTo ignored on shot) and ends at water
+        {
+            MockState L; initLua(L);
+            auto ship = mkUnit(11, "Slava", 1, 0, 10, 0);
+            ShotBody body{{0, 15, 0}, {0, 0, 1}, 0, false};
+            L.stack.push_back(Val{ship});
+            wm::Launch launch{997.0, 1e7 + 1, MockLua::gettop(&L), 0};
+            const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000001", &launch);
+            expect(ok && body.ended && L.lastEffect == "Impact5InchFlak", "M5 SAM 997: no-lock airbursts immediately", L.effects, 997);
+        }
+        {
+            MockState L; initLua(L);
+            auto ship = mkUnit(12, "Burke2", 0, 0, 10, 0);
+            auto farPlane = mkUnit(22, "FarPlane", 1, 0, 500, 6000);   // in reach (acquireRange 6500); it flies off, the SAM runs out
+            std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[22] = Val{farPlane};
+            ShotBody body{{0, 15, 0}, {0, 0, 1}, 0, false};
+            L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+            L.stack.push_back(Val{farPlane}); const int tIdx = MockLua::gettop(&L);
+            wm::Launch launch{973.0, 1e7 + 6, oIdx, tIdx};
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000006", &launch);
+            MockLua::settop(&L, 0);
+            L.now += 21.0; body.fly(0.1);   // past flightTime (20 s): fuel cutoff -> coast downward -> water impact
+            for (int k = 0; k < 20 && !body.ended; ++k) {
+                ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000006", nullptr);
+                if (!ok) break;
+                L.now += 0.2; body.fly(0.2);
+            }
+            expect(ok && body.ended && L.lastEffect == "KamikazeImpactWater", "M5 SAM 973: fuel-cutoff coast ends at water without MoveTo error", L.effects, 973);
+        }
+        // 2b) B10.42: SAM 973 at a formation 8.6 km out (gun range 18000 > reach 7200): no flight to fuel-out and a dive into the sea;
+        //     luaStandardFindTarget takes no group beyond SmartStandard.acquireRange, so the launch tick bursts it in the air at once
+        {
+            MockState L; initLua(L);
+            auto ship = mkUnit(13, "Burke3", 0, 0, 10, 0);
+            auto squad = mkUnit(23, "2xB6N", 1, 0, 600, 8600);
+            ShotBody body{{0, 35, 0}, {0, 1, 0}, 40, false};
+            L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+            L.stack.push_back(Val{squad}); const int tIdx = MockLua::gettop(&L);
+            wm::Launch launch{973.0, 1e7 + 7, oIdx, tIdx};
+            const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000007", &launch);
+            expect(ok && body.ended && L.lastEffect == "Impact5InchFlak" && body.p.y > 30.0 && launch.targetId == 23.0,
+                   "M5 SAM 973: target beyond acquireRange (8.6 km) bursts in the air at launch, no fuel-out dive", L.effects, 973);
+        }
+        // 2c) B10.42: Tomahawk 972 from a ship gun with no target (log "target 0", killed in pairs right after launch): the launch tick picks
+        //     like luaMissileFindTarget (luaSmartPickTargets: lock, else best enemy ship in range); with none it still ends (Tomahawk no-lock)
+        {
+            auto addTomahawk = [&](MockState& L) {
+                auto tom = mkTab();
+                tom->fields["name"] = Val{std::string("Tomahawk")}; tom->fields["cruise"] = Val{196.0}; tom->fields["boost"] = Val{2.8};
+                tom->fields["startTime"] = Val{2.8}; tom->fields["startSpeed"] = Val{95.0}; tom->fields["fixedBoost"] = Val{true};
+                tom->fields["range"] = Val{14000.0}; tom->fields["land"] = Val{true};
+                std::get<TablePtr>(L.globals->fields["SmartMissile"].v)->items[972] = Val{tom};
+            };
+            int picked = 0, none = 0;
+            for (int withEnemy = 1; withEnemy >= 0; --withEnemy) {
+                MockState L; initLua(L); addTomahawk(L);
+                auto ship = mkUnit(14, "Burke4", 0, 0, 10, 0);
+                auto enemy = mkUnit(32, "Kongo", 1, 0, 0, 9000);
+                auto list = mkTab();
+                if (withEnemy) list->items[1] = Val{enemy};
+                L.globals->fields["luaSmartPickTargets"] = Val{Fn{[list](MockState* st, int a) {
+                    if (MockLua::tonumber(st, a + 1) != 972.0 || MockLua::tonumber(st, a + 2) != 1.0) { MockLua::pushnil(st); return 1; }
+                    st->stack.push_back(Val{list}); return 1;
+                }}};
+                ShotBody body{{0, 35, 0}, {0, 1, 0}, 40, false};
+                L.stack.push_back(Val{ship});
+                wm::Launch launch{972.0, 1e7 + 8, MockLua::gettop(&L), 0};
+                const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000008", &launch);
+                if (withEnemy) picked = ok && !body.ended && launch.targetId == 32.0;
+                else none = ok && body.ended && launch.targetId == 0.0;
+            }
+            expect(picked && none, "M5 Tomahawk 972 fired with gun target 0: picks the enemy ship from its launcher, ends in the air if none", picked + 2 * none, 972);
+        }
+        // 3) Air-launched cruise 1000 (AGM-109): inherits carrier attack target, glides 3s (SmartAirDrop), then guides & fuzes
+        {
+            MockState L; initLua(L);
+            auto bomber = mkUnit(30, "B25", 0, 0, 260, 0);
+            auto targetShip = mkUnit(31, "Yamato", 1, 0, 0, 2400);
+            bomber->fields["_attack"] = Val{targetShip};
+            ShotBody body{{0, 250, 0}, {0, 0, 1}, 120, false};
+            L.stack.push_back(Val{bomber});
+            wm::Launch launch{1000.0, 1e7 + 2, MockLua::gettop(&L), 0};
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000002", &launch);
+            MockLua::settop(&L, 0);
+            expect(ok && !body.ended && body.f.y < 0.0, "M5 air AGM-109: carrier target handoff + initial drop glide", 0, 1000);
+            for (int k = 1; k <= 200 && !body.ended; ++k) {
+                L.now += 0.1; body.fly(0.1);
+                ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000002", nullptr);
+                if (!ok) break;
+            }
+            expect(ok && body.ended && L.damageTotal == 3200.0, "M5 air AGM-109: guides after drop delay and fuzes for 3200 damage", (int)L.damageTotal, 1000);
+        }
+        // 4) Air-launched AAM 1010 (AIM-9 rail, Mission.SmartAam lock) & 1029 (AIM-120C eject, launch.target fallback)
+        {
+            MockState L; initLua(L);
+            auto jet = mkUnit(40, "F15", 0, 0, 500, 0);
+            auto enemyPlane = mkUnit(41, "Mig_1", 1, 0, 500, 1100);
+            std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[41] = Val{enemyPlane};
+            auto mission = mkTab(), smartAam = mkTab(), lock = mkTab();
+            lock->fields["group"] = Val{enemyPlane}; lock->fields["plane"] = Val{enemyPlane}; lock->fields["id"] = Val{41.0};
+            smartAam->fields["squad"] = Val{jet}; smartAam->fields["target"] = Val{lock};
+            mission->fields["SmartAam"] = Val{smartAam};
+            L.globals->fields["Mission"] = Val{mission};
+            ShotBody body{{0, 498, 0}, {0, 0, 1}, 285, false};
+            L.stack.push_back(Val{jet});
+            wm::Launch launch{1010.0, 1e7 + 3, MockLua::gettop(&L), 0};
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000003", &launch);
+            MockLua::settop(&L, 0);
+            for (int k = 1; k <= 60 && !body.ended; ++k) {
+                L.now += 0.1; body.fly(0.1);
+                ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000003", nullptr);
+                if (!ok) break;
+            }
+            expect(ok && body.ended && L.kills == 1 && L.lastNarrative == "AIM-9 HIT", "M5 AAM 1010: Mission.SmartAam lock -> departure -> hit", L.kills, 1010);
+        }
+        {
+            MockState L; initLua(L);
+            auto jet = mkUnit(50, "F16", 0, 0, 600, 0);
+            auto enemyPlane = mkUnit(51, "Su_1", 1, 0, 580, 1400);
+            std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[51] = Val{enemyPlane};
+            ShotBody body{{0, 595, 0}, {0, 0, 1}, 300, false};
+            L.stack.push_back(Val{jet}); const int oIdx = MockLua::gettop(&L);
+            L.stack.push_back(Val{enemyPlane}); const int tIdx = MockLua::gettop(&L);
+            wm::Launch launch{1029.0, 1e7 + 4, oIdx, tIdx};
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000004", &launch);
+            MockLua::settop(&L, 0);
+            for (int k = 1; k <= 70 && !body.ended; ++k) {
+                L.now += 0.1; body.fly(0.1);
+                ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000004", nullptr);
+                if (!ok) break;
+            }
+            expect(ok && body.ended && L.kills == 1 && L.lastNarrative == "AIM-120C HIT", "M5 AAM 1029: eject fallback lock -> departure -> hit", L.kills, 1029);
+        }
+        // 5) Unconfigured vehicle (1026 AIM-54): stepShot returns false cleanly with balanced Lua stack
+        {
+            MockState L; initLua(L);
+            ShotBody body{{0, 500, 0}, {0, 0, 1}, 100, false};
+            wm::Launch launch{1026.0, 1e7 + 5, 0, 0};
+            const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000005", &launch);
+            expect(!ok && MockLua::gettop(&L) == 0, "M5: vehicle without guidance profile stops cleanly", MockLua::gettop(&L), 1026);
+        }
+        // 6) threads (shot_inbox.h; B10.35 TRN9 crash: lua_pushstring from Rocket_AirStep on a FrameJobPool worker). Workers do what launched() and
+        //    afterAirStep() do there (announce / askStep) and one starts a stray stepShot: no Lua call may come from them. The Lua thread then takes
+        //    the requests out and runs the guidance; every Lua call is on it.
+        {
+            MockState L; initLua(L);
+            auto ship = mkUnit(13, "Burke3", 0, 0, 10, 0);
+            auto member = mkUnit(25, "Zero_3", 1, 0, 200, 900);
+            auto squad = mkUnit(24, "ZeroSquad3", 1, 0, 200, 900);
+            squad->fields["_member"] = Val{member};
+            std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[25] = Val{member};
+            ShotBody body{{0, 15, 0}, {0, 0, 1}, 0, false};
+            constexpr int kWorkers = 4, kStepsEach = 50;
+            constexpr uint32_t kStep = 7, kFirstRocket = 0x1000, kFlightAt = 0x310;
+            wm::ShotInbox<8> inbox;
+            g_luaCallThreads.clear();
+            const uint32_t refusedBefore = wm::refusedOffLuaThread().load();
+            std::atomic<int> strayGuided{0};
+            std::vector<std::thread> workers;
+            for (int w = 0; w < kWorkers; ++w)
+                workers.emplace_back([&, w] {
+                    const uint32_t rocket = kFirstRocket + 0x1000 * static_cast<uint32_t>(w);
+                    inbox.announce(rocket + kFlightAt, 13, 24);
+                    for (int k = 0; k < kStepsEach; ++k) inbox.askStep(rocket, kStep, 0.05f);
+                    if (w == 0 && wm::stepShot<MockLua>(&L, guideFor, body, "s10000007", nullptr)) ++strayGuided;
+                });
+            for (std::thread& t : workers) t.join();
+            const bool workersQuiet = g_luaCallThreads.all().empty() && strayGuided == 0 && wm::refusedOffLuaThread().load() == refusedBefore + 1;
+            wm::LaunchRequest launches[8];
+            wm::StepRequest steps[8];
+            const int launchCount = inbox.takeLaunches(launches), stepCount = inbox.takeSteps(steps);
+            bool merged = launchCount == kWorkers && stepCount == kWorkers && inbox.dropped() == 0;
+            for (int i = 0; i < stepCount; ++i) merged = merged && steps[i].step == kStep && std::fabs(steps[i].seconds - kStepsEach * 0.05f) < 1e-3f;
+            const bool emptied = inbox.takeSteps(steps) == 0 && inbox.takeLaunches(launches) == 0;
+            L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+            L.stack.push_back(Val{squad}); const int tIdx = MockLua::gettop(&L);
+            wm::Launch launch{973.0, 1e7 + 7, oIdx, tIdx};
+            const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000007", &launch);
+            MockLua::settop(&L, 0);
+            const std::set<std::thread::id> callers = g_luaCallThreads.all();
+            const bool onlyLuaThread = callers.size() == 1 && *callers.begin() == std::this_thread::get_id();
+            expect(workersQuiet && merged && emptied && ok && onlyLuaThread, "M5 threads: workers only queue (no Lua call off the fixed step thread), the Lua thread guides",
+                   static_cast<int>(callers.size()), stepCount);
+        }
+    }
+    // ---- texts for the game's Lua (guest_text.h; B10.38 TRN9: lua_pushstring read 3C331370 = a std::string of the 64-bit heap cut to 32 bits)
+    {
+        constexpr unsigned long kReserveCommit = 0x3000, kReadWrite = 4, kRelease = 0x8000;
+        constexpr size_t kSize = 0x10000;
+        char* low = nullptr;                                             // plays the guest stack: below 4 GB
+        for (uintptr_t a = 0x10000000; !low && a < 0x80000000; a += 0x01000000) low = static_cast<char*>(VirtualAlloc(reinterpret_cast<void*>(a), kSize, kReserveCommit, kReadWrite));
+        char* high = nullptr;                                            // plays new / std::string of the 64-bit program: above 4 GB
+        for (uintptr_t a = 0x700000000ull; !high && a < 0x7F0000000ull; a += 0x10000000) high = static_cast<char*>(VirtualAlloc(reinterpret_cast<void*>(a), kSize, kReserveCommit, kReadWrite));
+        if (!low || !high) expect(false, "guest text: test memory below / above 4 GB could not be mapped", low != nullptr, high != nullptr);
+        else {
+            struct LowStack {
+                uint32_t esp;
+                uint32_t& top() { return esp; }
+                char* at(uint32_t address) { return reinterpret_cast<char*>(static_cast<uintptr_t>(address)); }
+            };
+            const uint32_t start = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(low)) + static_cast<uint32_t>(kSize);
+            LowStack stack{start};
+            const char* const line = "MSL Standard -> Zero_3 at 15 m, boost 0.6 s (shot)";
+            std::strcpy(high, line);
+            const char* seen = nullptr; std::string read; uint32_t espInCall = 0;
+            wm::withGuestText(stack, high, [&](const char* t) { seen = t; read = t; espInCall = stack.esp; });
+            const bool copied = wm::guestCanRead(seen) && read == line && espInCall < start && espInCall % 16 == 0 && stack.esp == start;
+            std::strcpy(low, "SmartShots");                              // already below 4 GB: given as it is, the stack untouched
+            const int got = wm::withGuestText(stack, low, [&](const char* t) { seen = t; espInCall = stack.esp; return 7; });
+            const bool asIs = seen == low && espInCall == start && got == 7;
+            std::memset(high, 'x', kSize - 1); high[kSize - 1] = 0;      // longer than kMostGuestText: cut, still ended
+            wm::withGuestText(stack, high, [&](const char* t) { read = t; });
+            const bool cut = read.size() == wm::kMostGuestText - 1 && stack.esp == start;
+            expect(copied && asIs && cut && !wm::guestCanRead(high), "guest text: a text above 4 GB reaches Lua as a copy below 4 GB, one below goes as it is",
+                   static_cast<int>(read.size()), copied + 2 * asIs);
+            VirtualFree(low, 0, kRelease);
+            VirtualFree(high, 0, kRelease);
+        }
+    }
+    // ---- cell launch (cell_launch.h): Burke VLS slot #6 at 7.9 m, muzzle of the ghost launcher ~4.4 m higher; a slow exit, then the law
+    {
+        namespace cl = weapons::missile::cell;
+        const bool where = cl::isCellLaunch(0.996f) && !cl::isCellLaunch(0.34f) && std::fabs(cl::cellHeight(7.9f) - 8.9f) < 1e-4f;   // 85 deg VLS yes, 20 deg Harpoon no
+        float height = cl::cellHeight(7.9f), t = 0.0f, lastSpeed = 0.0f;
+        bool rising = true;
+        constexpr float kStep = 0.05f;                                   // the fixed step
+        while (cl::inExit(t)) {
+            const float v = cl::exitSpeed(t);
+            rising = rising && v >= lastSpeed && v >= cl::kCellExitStartSpeed && v <= cl::kCellExitEndSpeed;
+            lastSpeed = v; height += v * kStep; t += kStep;
+        }
+        const bool exit = rising && t >= cl::kCellExitSeconds && t < cl::kCellExitSeconds + kStep && height > 25.0f && height < 45.0f && !cl::inExit(-0.1f);
+        expect(where && exit, "cell launch: VLS shot starts 1 m over its mount and rises 25..40 m/s for 0.8 s (visible leaving the deck)", static_cast<int>(height), 6);
+    }
+    // ---- launch style (launch_style.h, owner B10.42 "shoots out horizontally"): a ship launcher aiming almost flat at a far target
+    {
+        namespace ls = weapons::missile::launch;
+        const ls::Dir flat{0.0f, 0.02f, 1.0f}, steep{0.6f, 0.8f, 0.0f};
+        const ls::Dir bow{0.0f, 0.0f, 1.0f};                              // the ship lies bow +z, starboard +x
+        auto pitch = [&](int vehicle, const ls::Dir& aim) { return ls::pitchDegOf(ls::shipLaunchDirection(vehicle, aim, bow)); };
+        // Burke Mk 141 (beam): a target ahead-starboard leaves to starboard, not along the deck; P-700 (bow): ahead whatever the aim; VLS: the aim's bearing
+        const ls::Dir aheadPort{-0.3f, 0.02f, 1.0f};
+        const ls::Dir harpoon = ls::shipLaunchDirection(970, steep, bow), harpoonPort = ls::shipLaunchDirection(970, aheadPort, bow);
+        const ls::Dir p700 = ls::shipLaunchDirection(983, steep, bow), vlsAim = ls::shipLaunchDirection(972, steep, bow);
+        auto bearingKept = [&](int) {
+            return harpoon.x > 0.8f && std::fabs(harpoon.z) < 1e-4f && harpoonPort.x < -0.8f && std::fabs(p700.x) < 1e-4f && p700.z > 0.0f &&
+                   vlsAim.x > 0.0f && std::fabs(vlsAim.z) < 1e-4f;
+        };
+        const bool vls = std::fabs(pitch(972, flat) - 88.0f) < 0.05f && std::fabs(pitch(973, flat) - 88.0f) < 0.05f && std::fabs(pitch(997, steep) - 88.0f) < 0.05f;
+        const bool canister = std::fabs(pitch(970, flat) - 35.0f) < 0.05f && std::fabs(pitch(970, steep) - 35.0f) < 0.05f &&
+                              std::fabs(pitch(983, flat) - 60.0f) < 0.05f && std::fabs(pitch(980, flat) - 15.0f) < 0.05f && bearingKept(970);
+        const bool arm = std::fabs(pitch(12345, flat) - ls::kArmMinPitchDeg) < 0.05f && std::fabs(pitch(12345, steep) - 53.13f) < 0.05f;
+        bool neverLow = true;
+        for (const ls::Row& r : ls::kShipLaunchers) {
+            const ls::Dir d = ls::shipLaunchDirection(r.vehicle, ls::Dir{0.0f, -0.3f, 1.0f}, bow);
+            neverLow = neverLow && ls::pitchDegOf(d) >= ls::kLowestLaunchDeg - 0.01f && std::fabs(d.x * d.x + d.y * d.y + d.z * d.z - 1.0f) < 1e-4f &&
+                       d.y >= ls::lowestLaunchUp();
+        }
+        expect(vls && canister && arm && neverLow, "launch style: VLS 88 deg, canisters at their tube (Harpoon 35, P-700 60, P-1000 15), arm >= 30, none below 10",
+               vls + 2 * canister + 4 * arm + 8 * neverLow, 15);
+    }
+    // ---- fire gate (missile_reach.h, owner 17/12: fire only when the estimate meets the target inside the range / 1.1..1.2)
+    {
+        namespace rr = weapons::missile::reach;
+        const rr::V burke{0, 9, 0}, still{0, 0, 0};
+        auto can = [&](int vehicle, float z, float y, const rr::V& v) { return rr::canHit(vehicle, burke, rr::V{0, y, z}, v); };
+        const bool sam = !can(973, 8600, 600, still) && can(973, 5000, 600, still) && can(973, 6400, 600, rr::V{0, 0, -150}) &&   // B10.42 B6N at 8.6 km: hold
+                         !can(973, 6000, 600, rr::V{0, 0, 200}) && !can(973, 6300, 600, rr::V{0, 0, 120});                     // receding: its meeting point is out
+        const bool asm_ = can(970, 7000, 0, still) && !can(970, 8000, 0, still) && can(972, 11500, 0, rr::V{0, 0, -10}) && !can(972, 12500, 0, still);
+        const rr::Row* sm = rr::rowOf(973);
+        const rr::Intercept i = rr::estimate(*sm, burke, rr::V{0, 600, 5000}, still);
+        const bool timing = i.hits && i.seconds > 7.0f && i.seconds < 9.0f && rr::canHit(12345, burke, rr::V{0, 0, 90000}, still);   // ~5 km at 630 m/s; unknown: not held
+        expect(sam && asm_ && timing, "fire gate: SAM holds at 8.6 km and on a receding plane, fires at 5 km; Harpoon 7 km yes / 8 km no; unknown missile not held",
+               sam + 2 * asm_ + 4 * timing, 7);
+    }
+    // ---- M5 part B (missile_map.h): tactical map & minimap projection, clamping, rotation and widget-pool lifecycle
+    {
+        namespace mm = weapons::missile::map;
+        using weapons::missile::ShotView;
+        mm::TacticalMapSpec mspec{1000.0f, 2000.0f, 4000.0f, 3000.0f, 0.5f, 0.5f};
+        ShotView shots[3] = {
+            {1e7, 1, 2, 0, 2000.0f, 10.0f, 2750.0f, 0.0f, 1.0f, 970, 1, 34},
+            {1e7 + 1, 1, 2, 1, 9000.0f, 10.0f, 2000.0f, 1.0f, 0.0f, 972, 1, 34},
+            {1e7 + 2, 1, 2, 0, 1000.0f, 10.0f, 2000.0f, 0.0f, 1.0f, 0, 0, -1},
+        };
+        struct FakeMapOps {
+            u32 nextId = 100;
+            std::map<u32, bool> visible;
+            std::map<u32, mm::TacticalMapPlacement> placed;
+            u32 cloneWidget() { return nextId++; }
+            bool isInside(float x, float y, float) const { return x >= 0.0f && x <= 1.0f && y >= 0.0f && y <= 1.0f; }
+            void place(u32 w, const mm::TacticalMapPlacement& p) { visible[w] = true; placed[w] = p; }
+            void hide(u32 w) { visible[w] = false; }
+        } mapOps;
+        mm::WidgetPool mapPool{};
+        const int drawn1 = mm::syncTacticalMap(mapOps, mapPool, 10, 20, mspec, shots, 3);
+        expect(drawn1 == 1 && mapPool.allocated == 1 && mapOps.visible[100], "M5 map: 1 visible in-bounds missile cloned and shown", drawn1, mapPool.allocated);
+        expect(std::fabs(mapOps.placed[100].x - 0.75f) < 1e-4f && std::fabs(mapOps.placed[100].y - 0.25f) < 1e-4f && mapOps.placed[100].icon == 34,
+               "M5 map: world-to-map projection and icon state", 0, mapOps.placed[100].icon);
+        const int drawn0 = mm::syncTacticalMap(mapOps, mapPool, 10, 20, mspec, shots, 0);
+        expect(drawn0 == 0 && mapPool.allocated == 1 && !mapOps.visible[100], "M5 map: hides unused pooled widget when no missiles fly", drawn0, -1);
+        const int drawnNew = mm::syncTacticalMap(mapOps, mapPool, 10, 21, mspec, shots, 1);
+        expect(drawnNew == 1 && mapPool.allocated == 1 && mapPool.widgets[0] == 101, "M5 map: resets pool when page changes", drawnNew, (int)mapPool.widgets[0]);
+
+        mm::MinimapSpec rspec{0.0f, 0.0f, 0.0f, 1000.0f, 2000.0f, 0.0f};
+        ShotView rshots[3] = {
+            {1e7, 1, 2, 0, 500.0f, 0.0f, 0.0f, 1.0f, 0.0f, 970, 1, 34},
+            {1e7 + 1, 1, 2, 1, 1500.0f, 0.0f, 0.0f, 0.0f, 1.0f, 972, 1, 34},
+            {1e7 + 2, 1, 2, 0, 2500.0f, 0.0f, 0.0f, 0.0f, 1.0f, 980, 1, 34},
+        };
+        struct FakeMinimapOps {
+            u32 nextId = 200;
+            std::map<u32, bool> visible;
+            std::map<u32, mm::MinimapPlacement> placed;
+            u32 cloneWidget() { return nextId++; }
+            void place(u32 w, const mm::MinimapPlacement& p) { visible[w] = true; placed[w] = p; }
+            void hide(u32 w) { visible[w] = false; }
+        } miniOps;
+        mm::WidgetPool miniPool{};
+        const int mdrawn = mm::syncMinimap(miniOps, miniPool, 30, 40, rspec, rshots, 3);
+        expect(mdrawn == 2 && miniPool.allocated == 2, "M5 minimap: draws 2 in-range missiles, skips beyond maxRange", mdrawn, miniPool.allocated);
+        expect(!miniOps.placed[200].clamped && std::fabs(miniOps.placed[200].localX - (40.0f / 1024.0f)) < 1e-5f && std::fabs(miniOps.placed[200].rotationRad) < 1e-4f,
+               "M5 minimap: inner missile position and east heading", 0, -1);
+        expect(miniOps.placed[201].clamped && std::fabs(miniOps.placed[201].localX - (80.0f / 1024.0f)) < 1e-5f && std::fabs(miniOps.placed[201].rotationRad - mm::kHalfPi) < 1e-4f,
+               "M5 minimap: outer missile clamped to radar radius and north heading", 0, -1);
+        const int mdrawn1 = mm::syncMinimap(miniOps, miniPool, 30, 40, rspec, rshots, 1);
+        expect(mdrawn1 == 1 && miniOps.visible[200] && !miniOps.visible[201], "M5 minimap: hides excess pooled widget", mdrawn1, -1);
     }
     // ---- item 2, SAM targets: every missile of the assets flies as a Kamikaze-type vehicle (kind 23 once it is a squadron), each is in
     //      exactly one list; an anti-ship missile is a SAM target (priority 2) before a plane (1); SAMs and AAMs are not

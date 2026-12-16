@@ -24,12 +24,12 @@ at8DB960:
     if (eax == 0) goto at8DB96C;
     if (eax == edi) goto at8DB971;
 at8DB96C:
-    enter(c, entry - 0xC, 0xBF6713u, 0x8DB971u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0xC, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::fn_8DB950 + 0x21);  // LIBCRT_unmatched_00bf6713
 at8DB971:
     if (arg2 == ebx) goto at8DB985;
     memory<u32>(esi) += 1;
     ecx = entry + 4;
-    enter(c, entry - 0xC, 0x8DA530u, 0x8DB983u);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_8DA530, game::exe::fn::mission::fn_8DB950 + 0x33);
     goto at8DB960;
 at8DB985:
     edi = wordC;
@@ -39,7 +39,7 @@ at8DB985:
 }
 
 x32::Rep rows[] = {
-    {0x8DB950, "lanec_mission", "sub_8DB950", enter_8DB950},
+    {s32(game::exe::fn::mission::fn_8DB950), "lanec_mission", "sub_8DB950", enter_8DB950},
 };
 const bool installed = install(rows);
 }  // namespace

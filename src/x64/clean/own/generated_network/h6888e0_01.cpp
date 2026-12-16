@@ -30,7 +30,7 @@ void MultiMenu_Destroy(MultiMenu* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6888E0, "auto_network", "MultiMenu_Destroy", GAME_MEMBER(MultiMenu_Destroy)},
+    {EXE_ROW(fn::network::MultiMenu_Destroy), "auto_network", "MultiMenu_Destroy", GAME_MEMBER(MultiMenu_Destroy)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xrender4ccbd0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrender4ccbd0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrender4ccbd0 {
 namespace {
@@ -304,32 +305,34 @@ void enter_4F0930(Cpu& c) { enterPrivate(c, 4, [&] { return SceneUnit_CreateAirF
 void enter_4F0A00(Cpu& c) { enterPrivate(c, 4, [&] { return SceneUnit_CreateShipyard(incoming<s32>(c.edx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<ScenePropertyBag*>(c, 2), incomingArgument<u32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x4CCBD0, "lanec_render", "Game_RenderFoliageAndShadows", enter_4CCBD0},
-    {0x4D3730, "lanec_render", "STL_GameVectorHeader_InitializeEmpty", GAME_MEMBER(STL_GameVectorHeader_InitializeEmpty)},
-    {0x4D6EA0, "lanec_render", "STL_LocalisedEntryVector_EraseRange", GAME_MEMBER(STL_LocalisedEntryVector_EraseRange)},
-    {0x4DC2C0, "lanec_render", "STL_LocalisedEntryVector_Resize", GAME_MEMBER(STL_LocalisedEntryVector_Resize)},
-    {0x4E5970, "lanec_render", "function_4E5970", GAME_STDCALL(function_4E5970)},
-    {0x4E5B00, "lanec_render", "function_4E5B00", GAME_STDCALL(function_4E5B00)},
-    {0x4E5BA0, "lanec_render", "function_4E5BA0", GAME_STDCALL(function_4E5BA0)},
-    {0x4E6470, "lanec_render", "function_4E6470", GAME_STDCALL(function_4E6470)},
-    {0x4E6560, "lanec_render", "function_4E6560", GAME_STDCALL(function_4E6560)},
-    {0x4E6630, "lanec_render", "function_4E6630", enter_4E6630},
-    {0x4E6660, "lanec_render", "function_4E6660", GAME_MEMBER(function_4E6660)},
-    {0x4E6680, "lanec_render", "function_4E6680", enter_4E6680},
-    {0x4E6690, "lanec_render", "function_4E6690", enter_4E6690},
-    {0x4E66B0, "lanec_render", "function_4E66B0", enter_4E66B0},
-    {0x4E9900, "lanec_render", "SceneAirField_RegisterStock", enter_4E9900},
-    {0x4F0790, "lanec_render", "SceneUnit_CreateLandingShipGen", enter_4F0790},
-    {0x4F0860, "lanec_render", "SceneUnit_CreateMotherShipGen", enter_4F0860},
-    {0x4F0930, "lanec_render", "SceneUnit_CreateAirField", enter_4F0930},
-    {0x4F0A00, "lanec_render", "SceneUnit_CreateShipyard", enter_4F0A00},
-    {0x4F16F0, "lanec_render", "ignore_argument", GAME_STDCALL(ignore_argument)},
-    {0x4F1700, "lanec_render", "function_4F1700", GAME_STDCALL(function_4F1700)},
-    {0x4F1710, "lanec_render", "ignore_argument_004f16f0", GAME_STDCALL(ignore_argument_004f16f0)},
-    {0x4F1780, "lanec_render", "function_4F1780", GAME_STDCALL(function_4F1780)},
-    {0x4F17A0, "lanec_render", "function_4F17A0", GAME_STDCALL(function_4F17A0)},
-    {0x4F17D0, "lanec_render", "return_zero", GAME_STDCALL(return_zero)},
+    {s32(game::exe::fn::render::BSP_Game_RenderFoliageAndShadows), "lanec_render", "Game_RenderFoliageAndShadows", enter_4CCBD0},
+    {EXE_ROW(fn::render::STL_GameVectorHeader_InitializeEmpty), "lanec_render", "STL_GameVectorHeader_InitializeEmpty", GAME_MEMBER(STL_GameVectorHeader_InitializeEmpty)},
+    {EXE_ROW(fn::other::STL_LocalisedEntryVector_EraseRange_004d6ea0), "lanec_render", "STL_LocalisedEntryVector_EraseRange", GAME_MEMBER(STL_LocalisedEntryVector_EraseRange)},
+    {EXE_ROW(fn::other::STL_LocalisedEntryVector_Resize_004dc2c0), "lanec_render", "STL_LocalisedEntryVector_Resize", GAME_MEMBER(STL_LocalisedEntryVector_Resize)},
+    {EXE_ROW(fn::render::function_4E5970), "lanec_render", "function_4E5970", GAME_STDCALL(function_4E5970)},
+    {EXE_ROW(fn::shared::fn_4E5B00), "lanec_render", "function_4E5B00", GAME_STDCALL(function_4E5B00)},
+    {EXE_ROW(fn::shared::fn_4E5BA0), "lanec_render", "function_4E5BA0", GAME_STDCALL(function_4E5BA0)},
+    {EXE_ROW(fn::render::function_4E6470), "lanec_render", "function_4E6470", GAME_STDCALL(function_4E6470)},
+    {EXE_ROW(fn::render::function_4E6560), "lanec_render", "function_4E6560", GAME_STDCALL(function_4E6560)},
+    {s32(game::exe::fn::shared::fn_4E6630), "lanec_render", "function_4E6630", enter_4E6630},
+    {EXE_ROW(fn::render::function_4E6660), "lanec_render", "function_4E6660", GAME_MEMBER(function_4E6660)},
+    {s32(game::exe::fn::shared::fn_4E6680), "lanec_render", "function_4E6680", enter_4E6680},
+    {s32(game::exe::fn::shared::fn_4E6690), "lanec_render", "function_4E6690", enter_4E6690},
+    {s32(game::exe::fn::shared::fn_4E66B0), "lanec_render", "function_4E66B0", enter_4E66B0},
+    {s32(game::exe::fn::planes::BSP_SceneAirField_RegisterStock), "lanec_render", "SceneAirField_RegisterStock", enter_4E9900},
+    {s32(game::exe::fn::planes::BSP_SceneUnit_CreateLandingShipGen), "lanec_render", "SceneUnit_CreateLandingShipGen", enter_4F0790},
+    {s32(game::exe::fn::ships::BSP_SceneUnit_CreateMotherShipGen), "lanec_render", "SceneUnit_CreateMotherShipGen", enter_4F0860},
+    {s32(game::exe::fn::planes::BSP_SceneUnit_CreateAirField), "lanec_render", "SceneUnit_CreateAirField", enter_4F0930},
+    {s32(game::exe::fn::ships::BSP_SceneUnit_CreateShipyard), "lanec_render", "SceneUnit_CreateShipyard", enter_4F0A00},
+    {EXE_ROW(fn::render::ignore_argument), "lanec_render", "ignore_argument", GAME_STDCALL(ignore_argument)},
+    {EXE_ROW(fn::render::function_4F1700), "lanec_render", "function_4F1700", GAME_STDCALL(function_4F1700)},
+    {EXE_ROW(fn::render::ignore_argument_004f16f0), "lanec_render", "ignore_argument_004f16f0", GAME_STDCALL(ignore_argument_004f16f0)},
+    {EXE_ROW(fn::render::function_4F1780), "lanec_render", "function_4F1780", GAME_STDCALL(function_4F1780)},
+    {EXE_ROW(fn::render::function_4F17A0), "lanec_render", "function_4F17A0", GAME_STDCALL(function_4F17A0)},
+    {EXE_ROW(fn::render::return_zero), "lanec_render", "return_zero", GAME_STDCALL(return_zero)},
 };
+extern "C" const x32::Fn k3a_004D6EA0 = GAME_MEMBER(STL_LocalisedEntryVector_EraseRange); extern "C" void k3_004D6EA0(x32::Cpu& c) { k3a_004D6EA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004DC2C0 = GAME_MEMBER(STL_LocalisedEntryVector_Resize); extern "C" void k3_004DC2C0(x32::Cpu& c) { k3a_004DC2C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

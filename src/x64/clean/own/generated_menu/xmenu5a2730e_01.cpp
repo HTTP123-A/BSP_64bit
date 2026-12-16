@@ -553,7 +553,7 @@ void function_5A4CC0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -568,7 +568,7 @@ void function_5A4DA0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -583,22 +583,22 @@ void function_5A4E10() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x5A2C30, "auto_menu", "HudMap_CreateSimpleColorModel", GAME_STDCALL(HudMap_CreateSimpleColorModel)},
-    {0x5A31A0, "auto_menu", "HudMapScreen_RefreshUnitIconTexture", GAME_MEMBER(HudMapScreen_RefreshUnitIconTexture)},
-    {0x5A3210, "auto_menu", "HudMapScreen_UpdatePointerPick", GAME_MEMBER(HudMapScreen_UpdatePointerPick)},
-    {0x5A3AA0, "auto_menu", "HudMapScreen_DeleteMarkerObjects", GAME_MEMBER(HudMapScreen_DeleteMarkerObjects)},
-    {0x5A3BF0, "auto_menu", "HudMapObject_00cf00ac_Destruct", GAME_MEMBER(HudMapObject_00cf00ac_Destruct)},
-    {0x5A4020, "auto_menu", "HudMapScreen_SetNodeVisibleByName", GAME_MEMBER(HudMapScreen_SetNodeVisibleByName)},
-    {0x5A4860, "auto_menu", "HudMapScreen_ClearSpeakingIcon", GAME_MEMBER(HudMapScreen_ClearSpeakingIcon)},
-    {0x5A48C0, "auto_menu", "HudMapScreen_ResolveIconUnit", GAME_MEMBER(HudMapScreen_ResolveIconUnit)},
-    {0x5A4CC0, "auto_menu", "function_5A4CC0", GAME_STDCALL(function_5A4CC0)},
-    {0x5A4DA0, "auto_menu", "function_5A4DA0", GAME_STDCALL(function_5A4DA0)},
-    {0x5A4E10, "auto_menu", "function_5A4E10", GAME_STDCALL(function_5A4E10)},
+    {EXE_ROW(fn::models::BSP_HudMap_CreateSimpleColorModel), "auto_menu", "HudMap_CreateSimpleColorModel", GAME_STDCALL(HudMap_CreateSimpleColorModel)},
+    {EXE_ROW(fn::menu::HudMapScreen_RefreshUnitIconTexture), "auto_menu", "HudMapScreen_RefreshUnitIconTexture", GAME_MEMBER(HudMapScreen_RefreshUnitIconTexture)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_UpdatePointerPick), "auto_menu", "HudMapScreen_UpdatePointerPick", GAME_MEMBER(HudMapScreen_UpdatePointerPick)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_DeleteMarkerObjects), "auto_menu", "HudMapScreen_DeleteMarkerObjects", GAME_MEMBER(HudMapScreen_DeleteMarkerObjects)},
+    {EXE_ROW(fn::menu::HudMapObject_00cf00ac_Destruct), "auto_menu", "HudMapObject_00cf00ac_Destruct", GAME_MEMBER(HudMapObject_00cf00ac_Destruct)},
+    {EXE_ROW(fn::hudMapScreen::setNodeVisibleByName), "auto_menu", "HudMapScreen_SetNodeVisibleByName", GAME_MEMBER(HudMapScreen_SetNodeVisibleByName)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_ClearSpeakingIcon), "auto_menu", "HudMapScreen_ClearSpeakingIcon", GAME_MEMBER(HudMapScreen_ClearSpeakingIcon)},
+    {EXE_ROW(fn::hud::BSP_HudMapScreen_ResolveIconUnit), "auto_menu", "HudMapScreen_ResolveIconUnit", GAME_MEMBER(HudMapScreen_ResolveIconUnit)},
+    {EXE_ROW(fn::menu::function_5A4CC0), "auto_menu", "function_5A4CC0", GAME_STDCALL(function_5A4CC0)},
+    {EXE_ROW(fn::menu::function_5A4DA0), "auto_menu", "function_5A4DA0", GAME_STDCALL(function_5A4DA0)},
+    {EXE_ROW(fn::menu::function_5A4E10), "auto_menu", "function_5A4E10", GAME_STDCALL(function_5A4E10)},
 };
 extern "C" const x32::Fn k3a_005A3AA0 = GAME_MEMBER(HudMapScreen_DeleteMarkerObjects); extern "C" void k3_005A3AA0(x32::Cpu& c) { k3a_005A3AA0(c); }   // K3 direct target
 const bool installed = install(rows);

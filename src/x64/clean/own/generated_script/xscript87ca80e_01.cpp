@@ -22,7 +22,7 @@ void DamageableClass_ReadLuaFields(DamageableClass* self, LuaObject* luaObject) 
         value = 0;
     }
     self->str58Len = u8(value);
-    auto* result = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 52), kText_Mesh), self, &string, 0xce3a0c);
+    auto* result = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 52), kText_Mesh), self, &string, s32(game::exe::var::strings::empty));
     auto* string2 = &self->str5cData;
     String* resize{};
     if (string2 == result) {
@@ -36,7 +36,7 @@ void DamageableClass_ReadLuaFields(DamageableClass* self, LuaObject* luaObject) 
     }
     string.destroy();
     exe::LuaObject_Destruct(advance(&string, 52), resize);
-    auto* result2 = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 52), kText_Comment), self, &string, 0xce3a0c);
+    auto* result2 = exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(luaObject, advance(&string, 52), kText_Comment), self, &string, s32(game::exe::var::strings::empty));
     auto* string3 = &self->field_58;
     String* resize2{};
     if (string3 == result2) {
@@ -99,7 +99,7 @@ void DamageableClass_ReadLuaFields(DamageableClass* self, LuaObject* luaObject) 
                 String* string5 = pointer<String>(s32(exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string, 28), advance(&string, 92), kText_Index))));
                 object2->field_8.address = addressOf(string5);
                 exe::LuaObject_Destruct(advance(&string, 92), string5);
-                auto* meshCategory2 = meshCategory ? meshCategory : pointer<MeshCategory>(0xF878E0);
+                auto* meshCategory2 = meshCategory ? meshCategory : pointer<MeshCategory>(game::exe::var::data::data_F878E0);
                 object2->field_4 = exe::MeshCategory_FromName(meshCategory2);
                 auto* acquire = exe::EffectHandle_Acquire(advance(&string, 24), exe::LuaReference_GetIntegerOrDefault(exe::LuaObject_GetByName(advance(&string, 28), advance(&string, 92), kText_FireEfx), 0), 1);
                 auto* acquire2 = (*acquire).get();
@@ -238,7 +238,7 @@ void DamageableClass_ReadLuaFields(DamageableClass* self, LuaObject* luaObject) 
 }
 
 x32::Rep rows[] = {
-    {0x87CA80, "auto_script", "DamageableClass_ReadLuaFields", GAME_MEMBER(DamageableClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::BSP_DamageableClass_ReadLuaFields), "auto_script", "DamageableClass_ReadLuaFields", GAME_MEMBER(DamageableClass_ReadLuaFields)},
 };
 const bool installed = install(rows);
 }  // namespace

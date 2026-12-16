@@ -3,8 +3,8 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
-void setCardState(Device* self, u32 state, u32 value) { call(0xB24460, self, {state, value}); }
-void setSamplerState(Device* self, u32 sampler, u32 state, u32 value) { call(0xB24610, self, {sampler, state, value}); }
+void setCardState(Device* self, u32 state, u32 value) { call(::game::exe::fn::d3D9Renderer::setRenderStateCached, self, {state, value}); }
+void setSamplerState(Device* self, u32 sampler, u32 state, u32 value) { call(::game::exe::fn::d3D9Renderer::setSamplerStateCached, self, {sampler, state, value}); }
 void bindColour(Device* self, u32 place, CardSurface* surface) {
     constexpr int kSetRenderTarget = 37;
     constexpr u32 kChanges = 0x1BA0;
@@ -29,14 +29,14 @@ void constructEntry(Entry* self, float unknown0, Section* section, u32 unknown8,
     self->unknown0 = unknown0; self->unknown18 = unknown18; self->unknown1C = unknown1C; self->unknown8 = unknown8;
     self->section.address = addressOf(section); self->model.address = addressOf(model); self->camera.address = addressOf(camera);
     if (distance <= 0) {                                                  // nobody knows it: the depth of the centre as the camera sees it
-        const auto* view = call<const Matrix*>(calls::kView, camera);
+        const auto* view = call<const Matrix*>(::game::exe::fn::cameraInput::viewOfCamera, camera);
         const auto* centre = callVirtual<const Vec3*>(model, kCentre);
         distance = section->bounds[4] + (centre->x * view->right.v.z + centre->y * view->up.v.z + centre->z * view->front.v.z + view->place.v.z);
     }
     self->distance = distance;
 }
 Batch* constructBatch(Batch* self) {
-    *self = {{0xD62064, 1}, self->unknown8, {}};
+    *self = {{::game::exe::var::render::constructBatchValue, 1}, self->unknown8, {}};
     return self;
 }
 void addEntry(Batch* self, Entry* entry) {
@@ -45,19 +45,18 @@ void addEntry(Batch* self, Entry* entry) {
     self->entries.append({addressOf(entry)});
 }
 void destructBatch(Batch* self) {
-    self->table = 0xD62064;
+    self->table = ::game::exe::vtable::DestructBatchTable;
     self->entries.destroy();
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 void sortEntries(Ref<Entry>* first, Ref<Entry>* last, s32, u32 isBefore) {                                                   // equal entries stay in the order they came: nothing flickers
-    if (isBefore == kByOrder) std::stable_sort(first, last, [](const Ref<Entry>& a, const Ref<Entry>& b) { return isBeforeByOrder(a.get(), b.get()); });
-    else if (isBefore == kByDistance) std::stable_sort(first, last, [](const Ref<Entry>& a, const Ref<Entry>& b) { return isBeforeByDistance(a.get(), b.get()); });
+    if (isBefore == ::game::exe::fn::render::byOrder) std::stable_sort(first, last, [](const Ref<Entry>& a, const Ref<Entry>& b) { return isBeforeByOrder(a.get(), b.get()); });
+    else if (isBefore == ::game::exe::fn::render::byDistance) std::stable_sort(first, last, [](const Ref<Entry>& a, const Ref<Entry>& b) { return isBeforeByDistance(a.get(), b.get()); });
     else std::stable_sort(first, last, [=](const Ref<Entry>& a, const Ref<Entry>& b) { return (callRegisters(isBefore, a, b.address) & 0xFF) != 0; });
 }
 struct BatchLock { u32 table; Ref<Lock> lock; };
 void keepBatch(Array<Ref<Batch>>* unused, Batch* batch) {                 // batches nobody uses now are kept for the next picture
-    constexpr u32 kLockOf = 0xB1CD90;
-    const Guard guard(call<BatchLock*>(kLockOf, 0)->lock.get());
+    const Guard guard(call<BatchLock*>(::game::exe::fn::render::lockOf, 0)->lock.get());
     unused->append({addressOf(batch)});
 }
 // Each entry is looked at once, for its key; then only keys are compared. A list in order of keys stays as it is.
@@ -113,14 +112,14 @@ template <int SLOT, Ref<CardShader> KnownCard::*BOUND, u32 CHANGES> void bindSha
 struct ViewportFields : CountedObject { Size corner, size; float nearest, farthest; u8 isCut, a[3]; u32 cut[4]; };
 void bindViewport(Device* self, ViewportFields* viewport) {
     constexpr int kSetViewport = 47, kSetScissorRect = 75;
-    constexpr u32 kChanges = 0x1BD0, kScissorState = 0xAE, kCutOf = 0xB1F7B0;
+    constexpr u32 kChanges = 0x1BD0, kScissorState = 0xAE;
     struct { Size corner, size; float nearest, farthest; } place{viewport->corner, viewport->size, 0, 1};
     const OptionalGuard guard(self);
     tell(self->card, kSetViewport, &place);
     ++self->counter(kChanges);
     self->known.viewport = addressOf(viewport);
     setCardState(self, kScissorState, static_cast<u32>(viewport->isCut));
-    if (viewport->isCut) tell(self->card, kSetScissorRect, call(kCutOf, viewport));
+    if (viewport->isCut) tell(self->card, kSetScissorRect, call(::game::exe::fn::render::cutOf, viewport));
 }
 void clear(Device* self, u32 count, u32 areas, u32 what, const u32* colour, float depth, u32 stencil) {
     constexpr int kClear = 43;

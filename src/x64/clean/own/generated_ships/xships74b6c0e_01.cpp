@@ -16,7 +16,7 @@ void function_74B6C0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -62,9 +62,9 @@ float LandingShip_GetLandingTime(LandingShip* self) {
 }
 
 x32::Rep rows[] = {
-    {0x74B6C0, "auto_ships", "function_74B6C0", GAME_STDCALL(function_74B6C0)},
-    {0x74BA20, "auto_ships", "function_74BA20", GAME_MEMBER(function_74BA20)},
-    {0x74BC10, "auto_ships", "LandingShip_GetLandingTime", GAME_MEMBER(LandingShip_GetLandingTime)},
+    {EXE_ROW(fn::ships::fn_74B6C0), "auto_ships", "function_74B6C0", GAME_STDCALL(function_74B6C0)},
+    {EXE_ROW(fn::ships::fn_74BA20), "auto_ships", "function_74BA20", GAME_MEMBER(function_74BA20)},
+    {EXE_ROW(fn::ships::LandingShip_GetLandingTime), "auto_ships", "LandingShip_GetLandingTime", GAME_MEMBER(LandingShip_GetLandingTime)},
 };
 extern "C" const x32::Fn k3a_0074B6C0 = GAME_STDCALL(function_74B6C0); extern "C" void k3_0074B6C0(x32::Cpu& c) { k3a_0074B6C0(c); }   // K3 direct target
 const bool installed = install(rows);

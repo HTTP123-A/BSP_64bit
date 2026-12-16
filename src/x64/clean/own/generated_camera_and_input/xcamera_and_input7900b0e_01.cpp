@@ -265,17 +265,17 @@ void GameCameraModifier_WriteBits(GameCameraModifier* self, BitCursor* bitCursor
 }
 
 x32::Rep rows[] = {
-    {0x7900B0, "auto_camera_and_input", "MovCamInterpolator_Init", GAME_MEMBER(MovCamInterpolator_Init)},
-    {0x7901D0, "auto_camera_and_input", "MovCam_ApplyInterpolators", GAME_MEMBER(MovCam_ApplyInterpolators)},
-    {0x790320, "auto_camera_and_input", "CameraRef_Assign", GAME_MEMBER(CameraRef_Assign)},
-    {0x790360, "auto_camera_and_input", "function_790360", GAME_MEMBER(function_790360)},
-    {0x790460, "auto_camera_and_input", "MovCam_SnapshotTrackedFields", GAME_MEMBER(MovCam_SnapshotTrackedFields)},
-    {0x7904D0, "auto_camera_and_input", "MovCam_WrapAndClampAngles", GAME_MEMBER(MovCam_WrapAndClampAngles)},
-    {0x790540, "auto_camera_and_input", "MovCam_KeepAboveGround", GAME_MEMBER(MovCam_KeepAboveGround)},
-    {0x791640, "auto_camera_and_input", "OrbitInputModifier_TrackTick", GAME_MEMBER(OrbitInputModifier_TrackTick)},
-    {0x7916C0, "auto_camera_and_input", "OrbitInputModifier_Begin", GAME_MEMBER(OrbitInputModifier_Begin)},
-    {0x792500, "auto_camera_and_input", "GameCameraModifier_ResolveThetaKey", GAME_MEMBER(GameCameraModifier_ResolveThetaKey)},
-    {0x792710, "auto_camera_and_input", "GameCameraModifier_WriteBits", GAME_MEMBER(GameCameraModifier_WriteBits)},
+    {EXE_ROW(fn::app::BSP_MovCamInterpolator_Init_007900b0), "auto_camera_and_input", "MovCamInterpolator_Init", GAME_MEMBER(MovCamInterpolator_Init)},
+    {EXE_ROW(fn::other::BSP_MovCam_ApplyInterpolators), "auto_camera_and_input", "MovCam_ApplyInterpolators", GAME_MEMBER(MovCam_ApplyInterpolators)},
+    {EXE_ROW(fn::camera::BSP_CameraRef_Assign), "auto_camera_and_input", "CameraRef_Assign", GAME_MEMBER(CameraRef_Assign)},
+    {EXE_ROW(fn::camera_and_input::function_790360), "auto_camera_and_input", "function_790360", GAME_MEMBER(function_790360)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SnapshotTrackedFields), "auto_camera_and_input", "MovCam_SnapshotTrackedFields", GAME_MEMBER(MovCam_SnapshotTrackedFields)},
+    {EXE_ROW(fn::other::BSP_MovCam_WrapAndClampAngles), "auto_camera_and_input", "MovCam_WrapAndClampAngles", GAME_MEMBER(MovCam_WrapAndClampAngles)},
+    {EXE_ROW(fn::other::BSP_MovCam_KeepAboveGround), "auto_camera_and_input", "MovCam_KeepAboveGround", GAME_MEMBER(MovCam_KeepAboveGround)},
+    {EXE_ROW(fn::camera_and_input::OrbitInputModifier_TrackTick), "auto_camera_and_input", "OrbitInputModifier_TrackTick", GAME_MEMBER(OrbitInputModifier_TrackTick)},
+    {EXE_ROW(fn::camera_and_input::OrbitInputModifier_Begin), "auto_camera_and_input", "OrbitInputModifier_Begin", GAME_MEMBER(OrbitInputModifier_Begin)},
+    {EXE_ROW(fn::camera::BSP_GameCameraModifier_ResolveThetaKey), "auto_camera_and_input", "GameCameraModifier_ResolveThetaKey", GAME_MEMBER(GameCameraModifier_ResolveThetaKey)},
+    {EXE_ROW(fn::camera_and_input::GameCameraModifier_WriteBits), "auto_camera_and_input", "GameCameraModifier_WriteBits", GAME_MEMBER(GameCameraModifier_WriteBits)},
 };
 extern "C" const x32::Fn k3a_007900B0 = GAME_MEMBER(MovCamInterpolator_Init); extern "C" void k3_007900B0(x32::Cpu& c) { k3a_007900B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00790320 = GAME_MEMBER(CameraRef_Assign); extern "C" void k3_00790320(x32::Cpu& c) { k3a_00790320(c); }   // K3 direct target

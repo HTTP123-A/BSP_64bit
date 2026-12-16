@@ -46,8 +46,8 @@ Unknown* Unknown_VtCF7184_Construct(Unknown* self) {
     self->field_58 = 0;
     self->field_5C = 0;
     self->field_74 = 0;
-    local.field_4.address = addressOf(pointer<s32>(0xE08CC4));
-    auto* p = pointer<s32>(0xE08CC4);
+    local.field_4.address = addressOf(pointer<s32>(game::exe::var::data::data_E08CC4));
+    auto* p = pointer<s32>(game::exe::var::data::data_E08CC4);
     struct { String part; u8 rest[4]; } string_{};
     String& string = string_.part;
     for (;;) {
@@ -83,7 +83,7 @@ Unknown* Unknown_VtCF7184_Construct(Unknown* self) {
         p = local.field_4.get() + 1;
         object = advance(object, 4);
         local.field_4.address = addressOf(p);
-        if (s32(addressOf(p)) >= 0xe08cd4) return self;
+        if (s32(addressOf(p)) >= s32(game::exe::var::data::data_E08CD4)) return self;
     }
 }
 
@@ -228,18 +228,18 @@ void enter_682E10(Cpu& c) { enterPrivate(c, 0, [&] { return HudWarningScreen_Sho
 void enter_682ED0(Cpu& c) { enterPrivate(c, 0, [&] { return HudWarningScreen_ShowStall(incoming<HudWarningScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x682150, "auto_menu", "HudWarningScreen_Exit", GAME_MEMBER(HudWarningScreen_Exit)},
-    {0x6821C0, "auto_menu", "Unknown_VtCF7184_Construct", GAME_MEMBER(Unknown_VtCF7184_Construct)},
-    {0x6823C0, "auto_menu", "HudWarningScreen_Layout", GAME_MEMBER(HudWarningScreen_Layout)},
-    {0x682740, "auto_menu", "HudWarningScreen_Register", GAME_MEMBER(HudWarningScreen_Register)},
-    {0x682990, "auto_menu", "HudWarningScreen_ShowSecondText", enter_682990},
-    {0x682BD0, "auto_menu", "HudWarningScreen_SetWarning2Text", GAME_MEMBER(HudWarningScreen_SetWarning2Text)},
-    {0x682CB0, "auto_menu", "HudWarningScreen_ShowOxygen", enter_682CB0},
-    {0x682E10, "auto_menu", "HudWarningScreen_ShowExitZone", enter_682E10},
-    {0x682ED0, "auto_menu", "HudWarningScreen_ShowStall", enter_682ED0},
-    {0x683300, "auto_menu", "GuiScroller_SetAutoScroll", GAME_MEMBER(GuiScroller_SetAutoScroll)},
-    {0x683320, "auto_menu", "GuiScroller_EndThumbDrag", GAME_MEMBER(GuiScroller_EndThumbDrag)},
-    {0x683330, "auto_menu", "GuiScroller_SetWidgetAlphas", GAME_MEMBER(GuiScroller_SetWidgetAlphas)},
+    {EXE_ROW(fn::menu::HudWarningScreen_Exit), "auto_menu", "HudWarningScreen_Exit", GAME_MEMBER(HudWarningScreen_Exit)},
+    {EXE_ROW(fn::other::Unknown_VtCF7184_Construct_006821c0), "auto_menu", "Unknown_VtCF7184_Construct", GAME_MEMBER(Unknown_VtCF7184_Construct)},
+    {EXE_ROW(fn::menu::HudWarningScreen_Layout), "auto_menu", "HudWarningScreen_Layout", GAME_MEMBER(HudWarningScreen_Layout)},
+    {EXE_ROW(fn::menu::HudWarningScreen_Register), "auto_menu", "HudWarningScreen_Register", GAME_MEMBER(HudWarningScreen_Register)},
+    {s32(game::exe::fn::hud::BSP_HudWarningScreen_ShowSecondText), "auto_menu", "HudWarningScreen_ShowSecondText", enter_682990},
+    {EXE_ROW(fn::hud::BSP_HudWarningScreen_SetWarning2Text), "auto_menu", "HudWarningScreen_SetWarning2Text", GAME_MEMBER(HudWarningScreen_SetWarning2Text)},
+    {s32(game::exe::fn::hud::BSP_HudWarningScreen_ShowOxygen), "auto_menu", "HudWarningScreen_ShowOxygen", enter_682CB0},
+    {s32(game::exe::fn::hud::BSP_HudWarningScreen_ShowExitZone), "auto_menu", "HudWarningScreen_ShowExitZone", enter_682E10},
+    {s32(game::exe::fn::planes::BSP_HudWarningScreen_ShowStall), "auto_menu", "HudWarningScreen_ShowStall", enter_682ED0},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_SetAutoScroll), "auto_menu", "GuiScroller_SetAutoScroll", GAME_MEMBER(GuiScroller_SetAutoScroll)},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_EndThumbDrag), "auto_menu", "GuiScroller_EndThumbDrag", GAME_MEMBER(GuiScroller_EndThumbDrag)},
+    {EXE_ROW(fn::hud::BSP_GuiScroller_SetWidgetAlphas), "auto_menu", "GuiScroller_SetWidgetAlphas", GAME_MEMBER(GuiScroller_SetWidgetAlphas)},
 };
 extern "C" const x32::Fn k3a_006821C0 = GAME_MEMBER(Unknown_VtCF7184_Construct); extern "C" void k3_006821C0(x32::Cpu& c) { k3a_006821C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00682BD0 = GAME_MEMBER(HudWarningScreen_SetWarning2Text); extern "C" void k3_00682BD0(x32::Cpu& c) { k3a_00682BD0(c); }   // K3 direct target

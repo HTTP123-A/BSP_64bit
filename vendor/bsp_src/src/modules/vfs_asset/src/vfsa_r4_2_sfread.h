@@ -10,28 +10,28 @@ namespace vfsa {
 namespace w2 {
 
 // ---- statics of SceneFile_Read
-constexpr u32 kSceneBase = 0xE18568;   // char[256]: path up to the last '.' (strncpy + NUL at [dot])
-constexpr u32 kSceneExt = 0xE18668;    // char[16]:  text after the last '.' (UNBOUNDED copy, as the exe) - the 16
+constexpr u32 kSceneBase = ::game::exe::var::data::data_E18568;   // char[256]: path up to the last '.' (strncpy + NUL at [dot])
+constexpr u32 kSceneExt = ::game::exe::var::data::data_E18668;    // char[16]:  text after the last '.' (UNBOUNDED copy, as the exe) - the 16
                                        //            bytes are followed by 0E18678 (SceneDatabase*), 0E1867C, 0E18680
 // ---- exe children
-constexpr u32 kClearPending = 0x46A9F0, kTokCtor = 0x8D9CF0, kReportPhase = 0x57C1A0, kStrncpy = 0xBF9280;
-constexpr u32 kBagCtor = 0x8F41A0, kLsoCtor = 0xB66BD0, kLsoOpen = 0xB6A020, kLsoRun = 0xB69D40, kLsoClose = 0xB669A0;
-constexpr u32 kLuaGlobals = 0xB67980, kLuaByName = 0xB67800, kLuaDestruct = 0xB67700, kLuaByIndex = 0xB67720;
-constexpr u32 kLuaIsNil = 0xB65FB0, kLuaGetString = 0xB662B0, kLuaGetNumber = 0xB66270, kLuaIsTable = 0xB661B0;
-constexpr u32 kLuaIsString = 0xB660A0, kStricmp = 0xBF7FBF, kBagParse = 0x8F5A00, kBagDestroyOwned = 0x8F5410;
-constexpr u32 kTokDestroy = 0x8D9C30, kBagFind = 0x8F2260, kPropSetToken = 0x8F3370, kTokPeek = 0x8D8A70;
-constexpr u32 kCStrCmpI = 0x438E10, kTokConsume = 0x8D8960, kReadHeader = 0x469BF0, kTrafficClear = 0x951160;
-constexpr u32 kReadEntity = 0x46CF40, kEntityInitAll = 0x925F20, kReadTraffic = 0x9514B0, kReadGroups = 0x467E10;
-constexpr u32 kReadBrowser = 0x469E40, kDrainStock = 0x95CA10, kVecInsert = 0x441F30, kVehGetOrCreate = 0x964790;
-constexpr u32 kResolveDeferred = 0x46AAB0, kStrEqCStrI = 0x425850, kVecAt = 0x418140, kVehPreload = 0x95C640;
-constexpr u32 kTraffic = 0xF8A084, kGame = 0xE188A8;
+constexpr u32 kClearPending = ::game::exe::fn::other::BSP_SceneDatabase_ClearPendingReferences, kTokCtor = ::game::exe::fn::other::BSP_SceneTokenizer_Construct, kReportPhase = ::game::exe::fn::other::BSP_LoadingProgress_ReportPhase, kStrncpy = ::game::exe::fn::other::strncpy;
+constexpr u32 kBagCtor = ::game::exe::fn::bag::make, kLsoCtor = ::game::exe::fn::mission::constructScripts, kLsoOpen = ::game::exe::fn::mission::openScripts, kLsoRun = ::game::exe::fn::mission::runFile, kLsoClose = ::game::exe::fn::mission::endScripts;
+constexpr u32 kLuaGlobals = ::game::exe::fn::lua::globals, kLuaByName = ::game::exe::fn::lua::byName, kLuaDestruct = ::game::exe::fn::lua::end, kLuaByIndex = ::game::exe::fn::lua::byIndex;
+constexpr u32 kLuaIsNil = ::game::exe::fn::planes::luaIsNil, kLuaGetString = ::game::exe::fn::lua::text, kLuaGetNumber = ::game::exe::fn::scriptArgs::toNumber, kLuaIsTable = ::game::exe::fn::luaObject::isTable;
+constexpr u32 kLuaIsString = ::game::exe::fn::script::BSP_LuaObject_IsString, kStricmp = ::game::exe::fn::other::stricmp, kBagParse = ::game::exe::fn::other::BSP_ScenePropertyBag_Parse, kBagDestroyOwned = ::game::exe::fn::bag::end;
+constexpr u32 kTokDestroy = ::game::exe::fn::other::BSP_SceneTokenizer_Destroy, kBagFind = ::game::exe::fn::scenePropertyBag::find, kPropSetToken = ::game::exe::fn::other::BSP_SceneProperty_SetValueFromToken, kTokPeek = ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken;
+constexpr u32 kCStrCmpI = ::game::exe::fn::cString::compareInsensitive, kTokConsume = ::game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, kReadHeader = ::game::exe::fn::files::BSP_SceneFile_ReadHeaderBlock, kTrafficClear = ::game::exe::fn::other::BSP_TrafficRecordVector_Clear;
+constexpr u32 kReadEntity = ::game::exe::fn::files::BSP_SceneFile_ReadEntityBlock, kEntityInitAll = ::game::exe::fn::sEntity::initAll, kReadTraffic = ::game::exe::fn::scene::SceneFile_ReadTrafficBlock, kReadGroups = ::game::exe::fn::scene::SceneFile_ReadGroupsBlock;
+constexpr u32 kReadBrowser = ::game::exe::fn::files::BSP_SceneFile_ReadBrowserGroupsBlock, kDrainStock = ::game::exe::fn::files::BSP_SceneFile_DrainStockClassQueue, kVecInsert = ::game::exe::fn::other::fn_441F30, kVehGetOrCreate = ::game::exe::fn::unitClass::byNumber;
+constexpr u32 kResolveDeferred = ::game::exe::fn::sceneDatabase::resolveDeferredReferences, kStrEqCStrI = ::game::exe::fn::nativeString::equalsCStringInsensitive, kVecAt = ::game::exe::fn::scene::fn_418140, kVehPreload = ::game::exe::fn::other::BSP_VehicleClass_RegisterPreload;
+constexpr u32 kTraffic = ::game::exe::var::data::data_F8A084, kGame = ::game::exe::var::theGame;
 
 // ---- vfsa_diag reasons of this worker (bits; DIAG_COUNT_FULL/DOUBLE_RETURN/LEVEL_INDEX = 1/2/4 in vfsa_env.h)
 enum : u32 {
     DIAG_SCENE_EXT_OVERFLOW = 8,    // strlen(text after last '.') >= 16: the copy writes past 0E18678 (SceneDatabase*)
     DIAG_SCENE_BASE_OVERFLOW = 16,  // index of the last '.' >= 256: strncpy/NUL write past 0E18667 (into 0E18668..)
 };
-constexpr u32 kSceneSite = 0x46DF00;
+constexpr u32 kSceneSite = ::game::exe::fn::files::BSP_SceneFile_Read;
 
 // Diag line. Harness: child kDiagLog(ecx = 46DF00, {path, dot, ext_len, caller, reason}).
 // Game: "vfsa diag 0046DF00: path=\"<first 96 chars>\" dot=%u ext_len=%u ret=%08X reason=ext_overflow|base_overflow
@@ -108,19 +108,19 @@ template <class E>
 void sub_scene_overrides(E& e, u32 F) {
     const u32 bag = F + 0x128, sub = F + 0x3C, tmp = F + 0x54;
     call_v(e, kBagParse, bag, {F + 0x820, 1, 0});
-    u32 o = call_i(e, kLuaByName, sub, {tmp, 0xCE597C});
+    u32 o = call_i(e, kLuaByName, sub, {tmp, ::game::exe::var::text::g_StaticShadowTexture});
     u32 has = lua_bool(e, kLuaIsNil, o) == 0;
     call_v(e, kLuaDestruct, tmp, {});
     if (has) {
-        const u32 p = call_i(e, kBagFind, bag, {0xCE595C});
+        const u32 p = call_i(e, kBagFind, bag, {::game::exe::var::text::g_Terrain_g_StaticShadowTexture});
         if (p) {
-            o = call_i(e, kLuaByName, sub, {tmp, 0xCE597C});
+            o = call_i(e, kLuaByName, sub, {tmp, ::game::exe::var::text::g_StaticShadowTexture});
             const u32 str = call_i(e, kLuaGetString, o, {});
             call_v(e, kPropSetToken, p, {str});
             call_v(e, kLuaDestruct, tmp, {});
         }
     }
-    static const u32 num[3][2] = {{0xCE5940, 0xCE5918}, {0xCE58FC, 0xCE58D4}, {0xCE58BC, 0xCE5898}};
+    static constexpr u32 num[3][2] = {{::game::exe::var::text::ga_StaticShadowShotOffsetX, ::game::exe::var::text::g_Terrain_ga_StaticShadowShotOffsetX}, {::game::exe::var::text::ga_StaticShadowShotOffsetZ, ::game::exe::var::text::g_Terrain_ga_StaticShadowShotOffsetZ}, {::game::exe::var::text::ga_StaticShadowShotSize, ::game::exe::var::text::g_Terrain_ga_StaticShadowShotSize}};
     for (int k = 0; k < 3; ++k) {
         o = call_i(e, kLuaByName, sub, {tmp, num[k][0]});
         has = lua_bool(e, kLuaIsNil, o) == 0;
@@ -140,17 +140,17 @@ void sub_scene_overrides(E& e, u32 F) {
 template <class E>
 void sub_scenes(E& e, u32 F, u32 a4) {
     const u32 subs = F + 0x68, sub = F + 0x3C;
-    call_v(e, kLuaByName, F + 0x98, {subs, 0xCE59B8});
+    call_v(e, kLuaByName, F + 0x98, {subs, ::game::exe::var::text::SubScenes});
     if (lua_bool(e, kLuaIsNil, subs) == 0) {
         u32 o = call_i(e, kLuaByIndex, subs, {sub, 1});
         u32 more = lua_bool(e, kLuaIsNil, o) == 0;
         call_v(e, kLuaDestruct, sub, {});
         for (u32 j = 1; more;) {
             call_v(e, kLuaByIndex, subs, {sub, j});
-            o = call_i(e, kLuaByName, sub, {F + 0x100, 0xCE59B4});   // "ID"
+            o = call_i(e, kLuaByName, sub, {F + 0x100, ::game::exe::var::text::ID});   // "ID"
             str_from_cstr(e, F + 0x20, call_i(e, kLuaGetString, o, {}));
             call_v(e, kLuaDestruct, F + 0x100, {});
-            o = call_i(e, kLuaByName, sub, {F + 0xEC, 0xCE59A8});    // "Descriptor"
+            o = call_i(e, kLuaByName, sub, {F + 0xEC, ::game::exe::var::text::Descriptor});    // "Descriptor"
             str_from_cstr(e, F + 0x28, call_i(e, kLuaGetString, o, {}));
             call_v(e, kLuaDestruct, F + 0xEC, {});
             // empty NativeString L7C (literal "") compared with the descriptor
@@ -159,7 +159,7 @@ void sub_scenes(E& e, u32 F, u32 a4) {
             e.w32(ev + 4, 0);
             call_v(e, kStrResize, ev, {0, 1});
             const u32 ep = e.r32(ev + 4), en = e.r32(ev);
-            if (ep) crt_memcpy(e, ep, 0xCE3A0C, en + 1);
+            if (ep) crt_memcpy(e, ep, ::game::exe::var::strings::empty, en + 1);
             u32 c;
             if (e.r32(F + 0x28) == 0) c = en ? 0xFFFFFFFFu : 0u;
             else if (en == 0) c = 1;
@@ -178,7 +178,7 @@ void sub_scenes(E& e, u32 F, u32 a4) {
                 const u32 dn = e.r32(F + 0x28);
                 call_v(e, kStrResize, slot, {dn, 1});
                 if (dn) crt_memcpy(e, e.r32(slot + 4), e.r32(F + 0x2C), e.r32(slot));
-                call_v(e, kTokCtor, F + 0x820, {e.r32(slot), e.r32(slot + 4), 0xCE599C});
+                call_v(e, kTokCtor, F + 0x820, {e.r32(slot), e.r32(slot + 4), ::game::exe::var::rdata::rdata_CE599C});
                 e.local_release(m);
                 const u32 idp = e.r32(F + 0x24);
                 bool match;
@@ -237,7 +237,7 @@ u32 scene_file_read_46df00(E& e, u32 s, u32 path, u32 a1, u32 a2, u32 a3, u32 a4
     if (T) {
         const u32 slot = e.local(8);   // NativeString argument by value, built in place by the ctor
         call_v(e, kStrCtor, slot, {path});
-        tok = call_i(e, kTokCtor, T, {e.r32(slot), e.r32(slot + 4), 0xCE4F40});
+        tok = call_i(e, kTokCtor, T, {e.r32(slot), e.r32(slot + 4), ::game::exe::var::rdata::rdata_CE4F40});
     }
     {   // progress = (float)(tok.[834h] / tok.[830h]): fild / fidiv at the caller's precision, fstp dword
         const i32 num = (i32)e.r32(tok + 0x834), den = (i32)e.r32(tok + 0x830);
@@ -279,7 +279,7 @@ u32 scene_file_read_46df00(E& e, u32 s, u32 path, u32 a1, u32 a2, u32 a3, u32 a4
     } else {
         call_v(e, kStrResize, sb, {0, 0});
         const u32 p = e.r32(sb + 4);
-        if (p) crt_memcpy(e, p, 0xCE3A0C, e.r32(sb));
+        if (p) crt_memcpy(e, p, ::game::exe::var::strings::empty, e.r32(sb));
     }
     // ---- SCRIPTS\datatables\Weather.lua: Weathers[i].sceneFile == path -> SubScenes
     call_v(e, kBagCtor, F + 0x128, {0});
@@ -287,12 +287,12 @@ u32 scene_file_read_46df00(E& e, u32 s, u32 path, u32 a1, u32 a2, u32 a3, u32 a4
     call_v(e, kLsoOpen, F + 0x358, {4});
     e.w32(F + 0x20, 0);
     e.w32(F + 0x24, 0);
-    str_lit(e, F + 0x20, 0xCE59DC, 0x1E);
+    str_lit(e, F + 0x20, ::game::exe::var::text::SCRIPTS_datatables_Weather_lua, 0x1E);
     call_v(e, kLsoRun, F + 0x358, {F + 0x20, 0});
     str_free(e, F + 0x20);
     {
         const u32 g = call_i(e, kLuaGlobals, F + 0x358, {F + 0x114});
-        call_v(e, kLuaByName, g, {F + 0x84, 0xCE59D0});   // "Weathers"
+        call_v(e, kLuaByName, g, {F + 0x84, ::game::exe::var::text::Weathers});   // "Weathers"
         call_v(e, kLuaDestruct, F + 0x114, {});
         const u32 ws = F + 0x84, w = F + 0x98;
         u32 o = call_i(e, kLuaByIndex, ws, {w, 1});
@@ -300,7 +300,7 @@ u32 scene_file_read_46df00(E& e, u32 s, u32 path, u32 a1, u32 a2, u32 a3, u32 a4
         call_v(e, kLuaDestruct, w, {});
         for (u32 i = 1; more;) {
             call_v(e, kLuaByIndex, ws, {w, i});
-            o = call_i(e, kLuaByName, w, {F + 0x68, 0xCE59C4});   // "sceneFile"
+            o = call_i(e, kLuaByName, w, {F + 0x68, ::game::exe::var::text::sceneFile});   // "sceneFile"
             const u32 str = call_i(e, kLuaGetString, o, {});
             const u32 sf = F + 0x30;
             e.w32(sf, 0);
@@ -331,7 +331,7 @@ u32 scene_file_read_46df00(E& e, u32 s, u32 path, u32 a1, u32 a2, u32 a3, u32 a4
     call_v(e, kLsoClose, F + 0x358, {});
     // ---- scene file body
     const u32 tk = tok;
-    if (e.call(kCStrCmpI, call_i(e, kTokPeek, tk, {}), nullptr, 0, RET_EAX, 0xCE5994).eax == 0) {   // "header"
+    if (e.call(kCStrCmpI, call_i(e, kTokPeek, tk, {}), nullptr, 0, RET_EAX, ::game::exe::var::text::header).eax == 0) {   // "header"
         call_v(e, kTokConsume, tk, {});
         call_v(e, kReadHeader, s, {tk, a3, a2, F + 0x128});
     }
@@ -352,14 +352,14 @@ u32 scene_file_read_46df00(E& e, u32 s, u32 path, u32 a1, u32 a2, u32 a3, u32 a4
             call_v(e, kTokPeek, tk, {});
             if (e.r8(tk + 0x80A)) break;
             if (e.r8(tk + 5) == 0 && e.r8(tk + 4) == 0) break;
-            if (is_kw(0xCE5818)) {   // "entity": identity matrix 4x4 by value
+            if (is_kw(::game::exe::var::text::entity)) {   // "entity": identity matrix 4x4 by value
                 call_v(e, kTokConsume, tk, {});
                 const u32 I = 0x3F800000u;
                 const u32 args[22] = {tk, 0, a1, a4, I, 0, 0, 0, 0, I, 0, 0, 0, 0, I, 0, 0, 0, 0, I, 1, a5};
                 e.call(kReadEntity, s, args, 22, RET_VOID);
                 continue;
             }
-            if (is_kw(0xCE5890)) {   // "traffic"
+            if (is_kw(::game::exe::var::planes::nameTraffic)) {   // "traffic"
                 if (stock) {
                     call_v(e, kDrainStock, 0, {});
                     break;
@@ -368,13 +368,13 @@ u32 scene_file_read_46df00(E& e, u32 s, u32 path, u32 a1, u32 a2, u32 a3, u32 a4
                 call_v(e, kReadTraffic, kTraffic, {tk});
                 continue;
             }
-            if (is_kw(0xCE55E4)) {   // "groups"
+            if (is_kw(::game::exe::var::text::groups)) {   // "groups"
                 if (stock) break;
                 init_once();
                 call_v(e, kReadGroups, s, {tk});
                 continue;
             }
-            if (is_kw(0xCE56A4)) {   // "SceneBrowserGroups"
+            if (is_kw(::game::exe::var::text::SceneBrowserGroups)) {   // "SceneBrowserGroups"
                 if (stock) break;
                 init_once();
                 call_v(e, kReadBrowser, s, {tk});
@@ -417,21 +417,21 @@ u32 scene_file_read_46df00(E& e, u32 s, u32 path, u32 a1, u32 a2, u32 a3, u32 a4
                 vec_check(e, v, i);
                 if (e.r32(e.r32(v + 4) + i * 4) == 0x47) continue;
                 const u32 gl = call_i(e, kLuaGlobals, e.r32(kGame) + 0x1A0C, {F + 0x54});
-                call_v(e, kLuaByName, gl, {F + 0x68, 0xCE5880});   // "VehicleClass"
+                call_v(e, kLuaByName, gl, {F + 0x68, ::game::exe::var::text::VehicleClass});   // "VehicleClass"
                 call_v(e, kLuaDestruct, F + 0x54, {});
                 if (lua_bool(e, kLuaIsTable, F + 0x68)) {
                     vec_check(e, v, i);
                     call_v(e, kLuaByIndex, F + 0x68, {F + 0x3C, e.r32(e.r32(v + 4) + i * 4)});
                     if (lua_bool(e, kLuaIsTable, F + 0x3C)) {
-                        call_v(e, kLuaByName, F + 0x3C, {F + 0x84, 0xCE4780});   // "Type"
+                        call_v(e, kLuaByName, F + 0x3C, {F + 0x84, ::game::exe::var::planes::nameType});   // "Type"
                         if (lua_bool(e, kLuaIsString, F + 0x84)) {
-                            const u32 o = call_i(e, kLuaByName, F + 0x3C, {F + 0xEC, 0xCE4780});
+                            const u32 o = call_i(e, kLuaByName, F + 0x3C, {F + 0xEC, ::game::exe::var::planes::nameType});
                             call_v(e, kStrCtor, F + 0x30, {call_i(e, kLuaGetString, o, {})});
                             call_v(e, kLuaDestruct, F + 0xEC, {});
                             const u32 p = e.r32(F + 0x34);
-                            bool skip = p && call_i(e, kStricmp, 0, {p, 0xCE5870}) == 0;   // CommandBuilding
-                            if (!skip) skip = (call_i(e, kStrEqCStrI, F + 0x30, {0xCE5864}) & 0xFF) != 0;   // LandFort
-                            if (!skip) skip = (call_i(e, kStrEqCStrI, F + 0x30, {0xCE5858}) & 0xFF) != 0;   // LandVehicle
+                            bool skip = p && call_i(e, kStricmp, 0, {p, ::game::exe::var::text::CommandBuilding}) == 0;   // CommandBuilding
+                            if (!skip) skip = (call_i(e, kStrEqCStrI, F + 0x30, {::game::exe::var::text::LandFort}) & 0xFF) != 0;   // LandFort
+                            if (!skip) skip = (call_i(e, kStrEqCStrI, F + 0x30, {::game::exe::var::text::LandVehicle}) & 0xFF) != 0;   // LandVehicle
                             if (!skip) call_v(e, kVehPreload, e.r32(call_i(e, kVecAt, v, {i})), {});
                             if (p) {
                                 const u32 cnt = e.r32(F + 0x30) + 1;

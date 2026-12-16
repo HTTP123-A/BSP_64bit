@@ -57,7 +57,7 @@ void GunBot_LeadAimTick(GunBot* self, u32 arg1) {
         result = callVirtual<s32>(self, 17 /* GetFireTargetEntity */);
         value_50 = child_342->field_50;
         worldPositionRefreshed = pointer<GunBot>(value_5C + 252);
-        result2 = 0xf87574;
+        result2 = game::exe::var::nowhere;
     }
     Object_4 local2{};
     exe::GunBot_InterceptSolution(worldPositionRefreshed, result, value_50, result2, advance(&gunBot2, 24), &local2);
@@ -77,7 +77,7 @@ void GunBot_LeadAimTick(GunBot* self, u32 arg1) {
     self->field_60 = float(local4);
     if (0.0 > local4) {
         local = float(0.0);
-        at<double>(&gunBot2, 12) = exe::Math_InterpolateClamped(0, 1.0f, 6.0f, 0x3e4ccccd, float(double(self->field_34)));
+        at<double>(&gunBot2, 12) = exe::Math_InterpolateClamped(0, 1.0f, 6.0f, s32(floatBits(0.2f)), float(double(self->field_34)));
         const double uniformFloatRange = exe::Random_UniformFloatRange(1, 3.0f, 8.0f);
         const s32 value2 = self->field_34 * 16;
         self->field_60 = float(uniformFloatRange * at<double>(&gunBot2, 12));
@@ -255,7 +255,7 @@ void GunBot_BallisticAimAndFireTick(GunBot* self, u32 arg1) {
         auto* child_342 = child_3F8->field_34.get();
         if (pointer<EntityPose>(value_4)->worldValid == 0) exe::EntityPose_RefreshWorld(value_4, child_3F8);
         const s32 result3 = callVirtual<s32>(self, 17 /* GetFireTargetEntity */);
-        exe::GunBot_InterceptSolution(value_4 + 252, result3, child_342->field_50, 0xF87574u, &gunBot2.field_C, &local);
+        exe::GunBot_InterceptSolution(value_4 + 252, result3, child_342->field_50, game::exe::var::nowhere, &gunBot2.field_C, &local);
     }
     Transform* transform = pointer<Transform>(at<s32>(pointer<u8>(bitsOf(self->field_64.field_4)), 972));
     if (!(transform->flags & 2)) exe::Transform_RefreshWorldMatrix(transform);
@@ -308,8 +308,8 @@ void GunBot_BallisticAimAndFireTick(GunBot* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x902920, "auto_ai", "GunBot_LeadAimTick", GAME_MEMBER(GunBot_LeadAimTick)},
-    {0x9030C0, "auto_ai", "GunBot_BallisticAimAndFireTick", GAME_MEMBER(GunBot_BallisticAimAndFireTick)},
+    {EXE_ROW(fn::ai::GunBot_LeadAimTick), "auto_ai", "GunBot_LeadAimTick", GAME_MEMBER(GunBot_LeadAimTick)},
+    {EXE_ROW(fn::ai::GunBot_BallisticAimAndFireTick), "auto_ai", "GunBot_BallisticAimAndFireTick", GAME_MEMBER(GunBot_BallisticAimAndFireTick)},
 };
 const bool installed = install(rows);
 }  // namespace

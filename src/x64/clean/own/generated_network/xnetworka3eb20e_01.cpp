@@ -16,7 +16,7 @@ void XLiveSystem_BuildStoragePath(XLiveSystem* self) {
     const s32 value_8C = self->items_8C[36];
     s32 local{};
     local = 512;
-    if (self->items_8C[value_8C] == 2 && exe::XStorageBuildServerPath(value_8C, 3, 0, 0, 0xd23f8c, &self->field_154, &local) == 0) {
+    if (self->items_8C[value_8C] == 2 && exe::XStorageBuildServerPath(value_8C, 3, 0, 0, s32(game::exe::var::rdata::rdata_D23F8C), &self->field_154, &local) == 0) {
         self->items_8C[40] = 1;
     }
 }
@@ -295,15 +295,15 @@ void XLiveSystem_GetSystemUpdatePath(String* string) {
 }
 
 x32::Rep rows[] = {
-    {0xA3EB20, "auto_network", "XenonSystemManager_GetActiveSlotByte118", GAME_MEMBER(XenonSystemManager_GetActiveSlotByte118)},
-    {0xA3ED10, "auto_network", "XLiveSystem_BuildStoragePath", GAME_MEMBER(XLiveSystem_BuildStoragePath)},
-    {0xA3ED60, "auto_network", "XLiveSystem_DownloadStorage", GAME_MEMBER(XLiveSystem_DownloadStorage)},
-    {0xA3EF20, "auto_network", "XLiveSystem_UploadStorage", GAME_MEMBER(XLiveSystem_UploadStorage)},
-    {0xA3F440, "auto_network", "XLiveManager_ToggleSigninDebounce_Provisional", GAME_MEMBER(XLiveManager_ToggleSigninDebounce_Provisional)},
-    {0xA3F4A0, "auto_network", "XLiveSystem_RequestUploadStorage", GAME_MEMBER(XLiveSystem_RequestUploadStorage)},
-    {0xA3F500, "auto_network", "XLiveSystem_RequestDownloadStorage", GAME_MEMBER(XLiveSystem_RequestDownloadStorage)},
-    {0xA3FA70, "auto_network", "XLiveSystem_PumpAchievements", GAME_MEMBER(XLiveSystem_PumpAchievements)},
-    {0xA3FDE0, "auto_network", "XLiveSystem_GetSystemUpdatePath", GAME_STDCALL(XLiveSystem_GetSystemUpdatePath)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_GetActiveSlotByte118), "auto_network", "XenonSystemManager_GetActiveSlotByte118", GAME_MEMBER(XenonSystemManager_GetActiveSlotByte118)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_BuildStoragePath), "auto_network", "XLiveSystem_BuildStoragePath", GAME_MEMBER(XLiveSystem_BuildStoragePath)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_DownloadStorage), "auto_network", "XLiveSystem_DownloadStorage", GAME_MEMBER(XLiveSystem_DownloadStorage)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_UploadStorage), "auto_network", "XLiveSystem_UploadStorage", GAME_MEMBER(XLiveSystem_UploadStorage)},
+    {EXE_ROW(fn::network::BSP_XLiveManager_ToggleSigninDebounce_Provisiona), "auto_network", "XLiveManager_ToggleSigninDebounce_Provisional", GAME_MEMBER(XLiveManager_ToggleSigninDebounce_Provisional)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_RequestUploadStorage), "auto_network", "XLiveSystem_RequestUploadStorage", GAME_MEMBER(XLiveSystem_RequestUploadStorage)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_RequestDownloadStorage), "auto_network", "XLiveSystem_RequestDownloadStorage", GAME_MEMBER(XLiveSystem_RequestDownloadStorage)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_PumpAchievements), "auto_network", "XLiveSystem_PumpAchievements", GAME_MEMBER(XLiveSystem_PumpAchievements)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_GetSystemUpdatePath), "auto_network", "XLiveSystem_GetSystemUpdatePath", GAME_STDCALL(XLiveSystem_GetSystemUpdatePath)},
 };
 extern "C" const x32::Fn k3a_00A3ED10 = GAME_MEMBER(XLiveSystem_BuildStoragePath); extern "C" void k3_00A3ED10(x32::Cpu& c) { k3a_00A3ED10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3F440 = GAME_MEMBER(XLiveManager_ToggleSigninDebounce_Provisional); extern "C" void k3_00A3F440(x32::Cpu& c) { k3a_00A3F440(c); }   // K3 direct target

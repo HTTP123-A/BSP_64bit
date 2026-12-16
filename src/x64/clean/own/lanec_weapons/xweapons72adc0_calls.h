@@ -5,56 +5,56 @@
 #include "xweapons72adc0_types.h"
 
 namespace game::xweapons72adc0 {
-constexpr u32 kTable_NarrativeList = 0xCFE960;   // table of functions
-constexpr u32 kTable_ShotCommandBase = 0xCFE2B8;   // table of functions
-constexpr u32 kText_DT = 0xCFDF48;   // "DT"
-constexpr u32 kText_barrelDelayTime = 0xCFDF1C;   // "barrelDelayTime"
-constexpr u32 kText_barrelNum = 0xCFDEB8;   // "barrelNum"
-constexpr u32 kText_barrelRecoilVec = 0xCFDF4C;   // "barrelRecoilVec"
-constexpr u32 kText_callback = 0xCE49C0;   // "callback"
-constexpr u32 kText_contFiring = 0xCFDED4;   // "contFiring"
-constexpr u32 kText_delay = 0xCF76F8;   // "delay"
-constexpr u32 kText_delayGroupCnt = 0xCFDEE0;   // "delayGroupCnt"
-constexpr u32 kText_delayGroupIndex = 0xCFDEF0;   // "delayGroupIndex"
-constexpr u32 kText_delayGroupSize = 0xCFDF00;   // "delayGroupSize"
-constexpr u32 kText_destroyed = 0xCE44D0;   // "destroyed"
-constexpr u32 kText_dist = 0xCFD71C;   // "dist"
-constexpr u32 kText_distErr = 0xCFD51C;   // "distErr"
-constexpr u32 kText_fadeIn = 0xCFE9A8;   // "fadeIn"
-constexpr u32 kText_fadeOut = 0xCFE9A0;   // "fadeOut"
-constexpr u32 kText_fire = 0xCE6798;   // "fire"
-constexpr u32 kText_fireMode = 0xCFDF5C;   // "fireMode"
-constexpr u32 kText_fireModeAmmo = 0xCFDF68;   // "fireModeAmmo"
-constexpr u32 kText_flak = 0xCFE738;   // "flak"
-constexpr u32 kText_genParam = 0xCFDF10;   // "genParam"
-constexpr u32 kText_gun = 0xCFDF78;   // "_gun"
-constexpr u32 kText_initTime = 0xCFE98C;   // "initTime"
-constexpr u32 kText_level = 0xCFE9B8;   // "level"
-constexpr u32 kText_loadTime = 0xCFDF2C;   // "loadTime"
-constexpr u32 kText_nextFireBarrel = 0xCFDEC4;   // "nextFireBarrel"
-constexpr u32 kText_speed = 0xCE6748;   // "speed"
-constexpr u32 kText_state = 0xCE7324;   // "state"
-constexpr u32 kText_status = 0xCFE998;   // "status"
-constexpr u32 kText_text = 0xCF1010;   // "text"
-constexpr u32 kText_throwA = 0xCFDF40;   // "throwA"
-constexpr u32 kText_throwB = 0xCFDF38;   // "throwB"
-constexpr u32 kText_time = 0xCE37A8;   // "time"
-constexpr u32 kText_title = 0xCFE9B0;   // "title"
-constexpr u32 kText_titleList = 0xCFE980;   // "titleList"
-constexpr u32 kText_type = 0xCE4AD0;   // "type"
+constexpr u32 kTable_NarrativeList = game::exe::var::rdata::rdata_CFE960;   // table of functions
+constexpr u32 kTable_ShotCommandBase = game::exe::var::rdata::rdata_CFE2B8;   // table of functions
+constexpr u32 kText_DT = game::exe::var::text::DT;   // "DT"
+constexpr u32 kText_barrelDelayTime = game::exe::var::text::barrelDelayTime;   // "barrelDelayTime"
+constexpr u32 kText_barrelNum = game::exe::var::text::barrelNum;   // "barrelNum"
+constexpr u32 kText_barrelRecoilVec = game::exe::var::text::barrelRecoilVec;   // "barrelRecoilVec"
+constexpr u32 kText_callback = game::exe::var::text::callback;   // "callback"
+constexpr u32 kText_contFiring = game::exe::var::text::contFiring;   // "contFiring"
+constexpr u32 kText_delay = game::exe::var::text::delay;   // "delay"
+constexpr u32 kText_delayGroupCnt = game::exe::var::text::delayGroupCnt;   // "delayGroupCnt"
+constexpr u32 kText_delayGroupIndex = game::exe::var::text::delayGroupIndex;   // "delayGroupIndex"
+constexpr u32 kText_delayGroupSize = game::exe::var::text::delayGroupSize;   // "delayGroupSize"
+constexpr u32 kText_destroyed = game::exe::var::text::destroyed;   // "destroyed"
+constexpr u32 kText_dist = game::exe::var::text::dist;   // "dist"
+constexpr u32 kText_distErr = game::exe::var::text::distErr;   // "distErr"
+constexpr u32 kText_fadeIn = game::exe::var::text::fadeIn;   // "fadeIn"
+constexpr u32 kText_fadeOut = game::exe::var::text::fadeOut;   // "fadeOut"
+constexpr u32 kText_fire = game::exe::var::text::fire;   // "fire"
+constexpr u32 kText_fireMode = game::exe::var::text::fireMode;   // "fireMode"
+constexpr u32 kText_fireModeAmmo = game::exe::var::text::fireModeAmmo;   // "fireModeAmmo"
+constexpr u32 kText_flak = game::exe::var::text::flak;   // "flak"
+constexpr u32 kText_genParam = game::exe::var::text::genParam;   // "genParam"
+constexpr u32 kText_gun = game::exe::var::text::gun_CFDF78;   // "_gun"
+constexpr u32 kText_initTime = game::exe::var::text::initTime;   // "initTime"
+constexpr u32 kText_level = game::exe::var::text::level;   // "level"
+constexpr u32 kText_loadTime = game::exe::var::text::loadTime;   // "loadTime"
+constexpr u32 kText_nextFireBarrel = game::exe::var::text::nextFireBarrel;   // "nextFireBarrel"
+constexpr u32 kText_speed = game::exe::var::text::speed;   // "speed"
+constexpr u32 kText_state = game::exe::var::text::state;   // "state"
+constexpr u32 kText_status = game::exe::var::text::status;   // "status"
+constexpr u32 kText_text = game::exe::var::text::text;   // "text"
+constexpr u32 kText_throwA = game::exe::var::text::throwA;   // "throwA"
+constexpr u32 kText_throwB = game::exe::var::text::throwB;   // "throwB"
+constexpr u32 kText_time = game::exe::var::text::time;   // "time"
+constexpr u32 kText_title = game::exe::var::text::title;   // "title"
+constexpr u32 kText_titleList = game::exe::var::text::titleList;   // "titleList"
+constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 MSVC_Vector12_PushBack(Word self, Word a1) { return call<s32>(0x4215D0, self, {a1}); }
-inline s32 DeviceEntity_SaveArchive(Word self, Word a1) { return callVia<s32>(k3_0043FEA0, 0x43FEA0, self, {a1}); }
-inline Object_15* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return callVia<Object_15*>(k3_00718870, 0x718870, self, {a1, a2}); }
-inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, 0x7293D0, self); }
-inline s32 Gun_Destruct(Word self) { return call<s32>(0x72D950, self); }
-inline s32 GunClass_CopyMuzzleOffsets(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00732560, 0x732560, 0, {a1, a2, a3, a4, a5, a6, a7}); }
-inline s32 NarrativeEntry_Destruct(Word self) { return call<s32>(0x733DC0, self); }
-inline s32 STL_NarrativeList_Incsize(Word self, Word a1) { return call<s32>(0x7341B0, self, {a1}); }
-inline Object_23* NarrativeList_BuyNode(Word a1, Word a2, Word a3) { return callVia<Object_23*>(k3_007342B0, 0x7342B0, 0, {a1, a2, a3}); }
-inline s32 DamageableClass_BindModelPoints(Word self) { return call<s32>(0x879AD0, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 MSVC_Vector12_PushBack(Word self, Word a1) { return call<s32>(game::exe::fn::effect::appendMuzzle, self, {a1}); }
+inline s32 DeviceEntity_SaveArchive(Word self, Word a1) { return callVia<s32>(k3_0043FEA0, game::exe::fn::files::BSP_DeviceEntity_SaveArchive, self, {a1}); }
+inline Object_15* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return callVia<Object_15*>(k3_00718870, game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup, self, {a1, a2}); }
+inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, game::exe::fn::other::BSP_TickSubnodeOwner_DestructBase, self); }
+inline s32 Gun_Destruct(Word self) { return call<s32>(game::exe::fn::weapons::BSP_Gun_Destruct, self); }
+inline s32 GunClass_CopyMuzzleOffsets(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00732560, game::exe::fn::weapons::BSP_GunClass_CopyMuzzleOffsets, 0, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 NarrativeEntry_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_NarrativeEntry_Destruct, self); }
+inline s32 STL_NarrativeList_Incsize(Word self, Word a1) { return callVia<s32>(k3_007341B0, game::exe::fn::other::STL_NarrativeList_Incsize_007341b0, self, {a1}); }
+inline Object_23* NarrativeList_BuyNode(Word a1, Word a2, Word a3) { return callVia<Object_23*>(k3_007342B0, game::exe::fn::other::BSP_NarrativeList_BuyNode, 0, {a1, a2, a3}); }
+inline s32 DamageableClass_BindModelPoints(Word self) { return call<s32>(game::exe::fn::models::BSP_DamageableClass_BindModelPoints_00879ad0, self); }
 }
 }

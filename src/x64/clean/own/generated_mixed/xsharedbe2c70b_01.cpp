@@ -26,7 +26,7 @@ void enter_BE2C70(Cpu& c) {
     memory<u32>(esi + 0x14) = eax;
     memory<u32>(esi + 0x20) = edi;
     push(c, ecx);
-    enter(c, esp, 0xBF79F0u, 0xBE2C98u);  // _memset
+    enter(c, esp, game::exe::fn::other::memset, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0x28);  // _memset
     edx = memory<u32>(esi + 0x14);
     esp += 0xCu;
     if (s32(edx) <= 0) goto atBE2D93;
@@ -39,7 +39,7 @@ void enter_BE2C70(Cpu& c) {
     ecx = 0 - ecx;
     ecx |= eax;
     push(c, ecx);
-    enter(c, esp, 0xBF55BEu, 0xBE2CC0u);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0x50);  // operator_new
     memory<u32>(esi + 4) = eax;
     eax = memory<u32>(esi + 0x14);
     ecx = 0;
@@ -49,7 +49,7 @@ void enter_BE2C70(Cpu& c) {
     ecx = 0 - ecx;
     ecx |= eax;
     push(c, ecx);
-    enter(c, esp, 0xBF55BEu, 0xBE2CDCu);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0x6C);  // operator_new
     memory<u32>(esi + 8) = eax;
     eax = memory<u32>(esi + 0x14);
     ecx = 0;
@@ -59,7 +59,7 @@ void enter_BE2C70(Cpu& c) {
     ecx = 0 - ecx;
     ecx |= eax;
     push(c, ecx);
-    enter(c, esp, 0xBF55BEu, 0xBE2CF8u);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0x88);  // operator_new
     memory<u32>(esi + 0xC) = eax;
     eax = memory<u32>(esi + 0x14);
     ecx = 0;
@@ -69,46 +69,46 @@ void enter_BE2C70(Cpu& c) {
     ecx = 0 - ecx;
     ecx |= eax;
     push(c, ecx);
-    enter(c, esp, 0xBF55BEu, 0xBE2D14u);  // operator_new
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0xA4);  // operator_new
     memory<u32>(esi + 0x10) = eax;
     eax = memory<u32>(esi + 0x14);
     esp += 0x10u;
     ebx = 0;
     if (s32(eax) <= 0) goto atBE2D92;
     push(c, ebp);
-    ebp = memory<u32>(0xCE2238u);
+    ebp = memory<u32>(game::exe::var::import::kernel32_CreateThread);
     ebx = ebx;
 atBE2D30:
     setLow(ecx, 1);
     edi = ebx * 4;
-    enter(c, esp, 0xBD1970u, 0xBE2D3Eu);  // Event_Create
+    enter(c, esp, game::exe::fn::other::BSP_Event_Create, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0xCE);  // Event_Create
     ecx = memory<u32>(esi + 0xC);
     memory<u32>(edi + ecx) = eax;
     setLow(ecx, 1);
-    enter(c, esp, 0xBD1970u, 0xBE2D4Bu);  // Event_Create
+    enter(c, esp, game::exe::fn::other::BSP_Event_Create, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0xDB);  // Event_Create
     edx = memory<u32>(esi + 0x10);
     memory<u32>(edi + edx) = eax;
     eax = memory<u32>(esi + 0x10);
     ecx = memory<u32>(edi + eax);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 4);
-    enter(c, esp, eax, 0xBE2D5Eu);
+    enter(c, esp, eax, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0xEE);
     ecx = memory<u32>(esi + 8);
     ecx += edi;
     push(c, ecx);
     push(c, 4);
     push(c, esi);
-    push(c, 0xBE2BA0u);
+    push(c, game::exe::fn::app::BSP_FrameJobPool_ThreadEntry);
     push(c, 0);
     push(c, 0);
-    enter(c, esp, ebp, 0xBE2D72u);
+    enter(c, esp, ebp, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0x102);
     edx = memory<u32>(esi + 4);
     memory<u32>(edi + edx) = eax;
     eax = memory<u32>(esi + 4);
     ecx = memory<u32>(eax + edi);
     push(c, 2);
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE22A0u), 0xBE2D87u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_SetThreadPriority), game::exe::fn::app::BSP_FrameJobPool_CreateWorkers + 0x117);
     edx = memory<u32>(esi + 0x14);
     ebx += 1;
     if (s32(ebx) < s32(edx)) goto atBE2D30;
@@ -122,7 +122,7 @@ atBE2D93:
 }
 
 x32::Rep rows[] = {
-    {0xBE2C70, "auto_mixed", "FrameJobPool_CreateWorkers", enter_BE2C70},
+    {s32(game::exe::fn::app::BSP_FrameJobPool_CreateWorkers), "auto_mixed", "FrameJobPool_CreateWorkers", enter_BE2C70},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -13,7 +13,7 @@ s32 BotTaskImmelmann_Save(BotTaskImmelmann* self, Object_2* object) {
 
 // 9BAA70
 s32 BotTaskGainAltitude_FactoryRecord() {
-    return 0xf8a4d8;
+    return s32(game::exe::var::data::data_F8A4D8);
 }
 
 // 9BAA90
@@ -46,7 +46,7 @@ s32 BotTaskGainAltitude_Save(BotTaskGainAltitude* self, Object_2* object) {
 
 // 9BAC20
 s32 BotTaskStop_FactoryRecord() {
-    return 0xf8a4f8;
+    return s32(game::exe::var::data::data_F8A4F8);
 }
 
 // 9BAC30
@@ -95,18 +95,18 @@ void BotTaskConditioned_DestructBody(BotTaskConditioned* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9BA9E0, "auto_ai", "BotTaskImmelmann_Save", GAME_MEMBER(BotTaskImmelmann_Save)},
-    {0x9BAA70, "auto_ai", "BotTaskGainAltitude_FactoryRecord", GAME_STDCALL(BotTaskGainAltitude_FactoryRecord)},
-    {0x9BAA90, "auto_ai", "Gainaltitude_GetTypeName", GAME_STDCALL(Gainaltitude_GetTypeName)},
-    {0x9BAAB0, "auto_ai", "BotTaskGainAltitude_ConstructFromStream", GAME_MEMBER(BotTaskGainAltitude_ConstructFromStream)},
-    {0x9BAB70, "auto_ai", "BotTaskGainAltitude_Save", GAME_MEMBER(BotTaskGainAltitude_Save)},
-    {0x9BAC20, "auto_ai", "BotTaskStop_FactoryRecord", GAME_STDCALL(BotTaskStop_FactoryRecord)},
-    {0x9BAC30, "auto_ai", "function_9BAC30", GAME_MEMBER(function_9BAC30)},
-    {0x9BADB0, "auto_ai", "BotTask_MakeStop", GAME_MEMBER(BotTask_MakeStop)},
-    {0x9BAE10, "auto_ai", "BotTaskGainAltitudeFactory_Create", GAME_STDCALL(BotTaskGainAltitudeFactory_Create)},
-    {0x9BAE80, "auto_ai", "BotTaskImmelmannFactory_Create", GAME_STDCALL(BotTaskImmelmannFactory_Create)},
-    {0x9BAEF0, "auto_ai", "BotTaskStopFactory_Create", GAME_STDCALL(BotTaskStopFactory_Create)},
-    {0x9BAF60, "auto_ai", "BotTaskConditioned_DestructBody", GAME_MEMBER(BotTaskConditioned_DestructBody)},
+    {EXE_ROW(fn::ai::BotTaskImmelmann_Save), "auto_ai", "BotTaskImmelmann_Save", GAME_MEMBER(BotTaskImmelmann_Save)},
+    {EXE_ROW(fn::ai::BotTaskGainAltitude_FactoryRecord), "auto_ai", "BotTaskGainAltitude_FactoryRecord", GAME_STDCALL(BotTaskGainAltitude_FactoryRecord)},
+    {EXE_ROW(fn::ai::Gainaltitude_GetTypeName), "auto_ai", "Gainaltitude_GetTypeName", GAME_STDCALL(Gainaltitude_GetTypeName)},
+    {EXE_ROW(fn::ai::BSP_BotTaskGainAltitude_ConstructFromStream), "auto_ai", "BotTaskGainAltitude_ConstructFromStream", GAME_MEMBER(BotTaskGainAltitude_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotTaskGainAltitude_Save), "auto_ai", "BotTaskGainAltitude_Save", GAME_MEMBER(BotTaskGainAltitude_Save)},
+    {EXE_ROW(fn::ai::BotTaskStop_FactoryRecord), "auto_ai", "BotTaskStop_FactoryRecord", GAME_STDCALL(BotTaskStop_FactoryRecord)},
+    {EXE_ROW(fn::ai::function_9BAC30), "auto_ai", "function_9BAC30", GAME_MEMBER(function_9BAC30)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeStop), "auto_ai", "BotTask_MakeStop", GAME_MEMBER(BotTask_MakeStop)},
+    {EXE_ROW(fn::ai::BotTaskGainAltitudeFactory_Create), "auto_ai", "BotTaskGainAltitudeFactory_Create", GAME_STDCALL(BotTaskGainAltitudeFactory_Create)},
+    {EXE_ROW(fn::ai::BotTaskImmelmannFactory_Create), "auto_ai", "BotTaskImmelmannFactory_Create", GAME_STDCALL(BotTaskImmelmannFactory_Create)},
+    {EXE_ROW(fn::ai::BotTaskStopFactory_Create), "auto_ai", "BotTaskStopFactory_Create", GAME_STDCALL(BotTaskStopFactory_Create)},
+    {EXE_ROW(fn::ai::BSP_BotTaskConditioned_DestructBody), "auto_ai", "BotTaskConditioned_DestructBody", GAME_MEMBER(BotTaskConditioned_DestructBody)},
 };
 extern "C" const x32::Fn k3a_009BAAB0 = GAME_MEMBER(BotTaskGainAltitude_ConstructFromStream); extern "C" void k3_009BAAB0(x32::Cpu& c) { k3a_009BAAB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BADB0 = GAME_MEMBER(BotTask_MakeStop); extern "C" void k3_009BADB0(x32::Cpu& c) { k3a_009BADB0(c); }   // K3 direct target

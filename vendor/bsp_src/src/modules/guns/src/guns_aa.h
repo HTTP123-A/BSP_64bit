@@ -99,20 +99,20 @@ inline bool solve_intercept_point_8fbb00(E& e, u32 p1, u32 p2, float s, u32 vel,
 //   - da khoa: fuse tru quang duong moi tick; het fuse -> dat vi tri tren duong bay roi Detonate(1).
 //   - chua khoa: theo doi khoang cach gan nhat (+40h); bat dau xa ra + random(0..K) < K2 -> Detonate(1).
 //   - duoi: day ban kinh/va cham (0x84C430) va mat nuoc (0x4842C0, 0x53D9C0).
-constexpr u32 X_BulletBaseTick = 0x006E6490;      // thiscall(this, dt)
-constexpr u32 X_FlakDetonate = 0x0070C210;        // thiscall(base, mode)
-constexpr u32 X_EntityRefreshPos = 0x00414DB0;    // thiscall(entity)  (cap nhat cache vi tri, co +C8h)
-constexpr u32 X_Vec3Length = 0x0042B2F0;          // thiscall(vec*) -> st0
-constexpr u32 X_EntityManager = 0x008053C0;       // thiscall(owner) -> mgr*
-constexpr u32 X_EntityPosPtr = 0x00427EB0;        // thiscall(entity) -> vec*
-constexpr u32 X_InterceptSolution = 0x00901C20;   // fastcall(ecx=pos*, edx=target) (speed, vel*, out_pt*, out_t*) RET 10h
-constexpr u32 X_RandRange = 0x00BD2F10;           // fastcall(ecx=1) (lo, hi) RET 8 -> st0
-constexpr u32 X_BulletSweep = 0x0084C430;         // fastcall(cl, dl=1) 11 dword RET 2Ch
-constexpr u32 X_ObjWorldUpdate = 0x00B6DB70;      // thiscall(node)
-constexpr u32 X_WaterTouch = 0x004842C0;          // thiscall(water, pos*)
-constexpr u32 X_BuildSplashFrame = 0x0085DC80;    // thiscall(frame*)
-constexpr u32 X_WaterSplash = 0x0053D9C0;         // thiscall(water, frame*)
-constexpr u32 kZeroVec = 0x00F87574;
+constexpr u32 X_BulletBaseTick = ::game::exe::fn::shot::shellStep;      // thiscall(this, dt)
+constexpr u32 X_FlakDetonate = ::game::exe::fn::shot::flakBursts;        // thiscall(base, mode)
+constexpr u32 X_EntityRefreshPos = ::game::exe::fn::entity::refreshWorld;    // thiscall(entity)  (cap nhat cache vi tri, co +C8h)
+constexpr u32 X_Vec3Length = ::game::exe::fn::math::length;          // thiscall(vec*) -> st0
+constexpr u32 X_EntityManager = ::game::exe::fn::entity::knowledgeOf;       // thiscall(owner) -> mgr*
+constexpr u32 X_EntityPosPtr = ::game::exe::fn::entity::worldPosition;        // thiscall(entity) -> vec*
+constexpr u32 X_InterceptSolution = ::game::exe::fn::crew::leadTarget;   // fastcall(ecx=pos*, edx=target) (speed, vel*, out_pt*, out_t*) RET 10h
+constexpr u32 X_RandRange = ::game::exe::fn::random::between;           // fastcall(ecx=1) (lo, hi) RET 8 -> st0
+constexpr u32 X_BulletSweep = ::game::exe::fn::hit::testHit;         // fastcall(cl, dl=1) 11 dword RET 2Ch
+constexpr u32 X_ObjWorldUpdate = ::game::exe::fn::node::refreshWorld;      // thiscall(node)
+constexpr u32 X_WaterTouch = ::game::exe::fn::shot::touchWater;          // thiscall(water, pos*)
+constexpr u32 X_BuildSplashFrame = ::game::exe::fn::math::makeSquare;    // thiscall(frame*)
+constexpr u32 X_WaterSplash = ::game::exe::fn::shot::splash;         // thiscall(water, frame*)
+constexpr u32 kZeroVec = ::game::exe::var::nowhere;
 constexpr float kFltMax = 3.4028234663852886e+38f; // [0xD7A248]
 constexpr float kHalf = 0.5f;                      // [0xD7A280] qword
 constexpr float kFlakMaxR2 = 90000.0f;             // [0xCFD508] (300 m)^2
@@ -229,7 +229,7 @@ inline void flak_tick_70c370_t(E& e, u32 self, float dt) {
     }
 
     // ---- duoi 0x70C808: quet duong dan (va cham) + mat nuoc
-    const u32 g = e.r32(0x00E188A8);
+    const u32 g = e.r32(::game::exe::var::theGame);
     const u8 notmode2 = (e.r32(g + 0x1FE4) == 2) ? 0 : 1;
     const u32 ebx = (base != 0) ? self - 0xD4 : 0;
     refresh(base);
@@ -275,11 +275,11 @@ inline void flak_tick_70c370(E& e, u32 self, float dt) {
 // ------------------------------------------------------------------ 0x70C210 BSP_FlakProjectile_Detonate
 // this = base entity, RET 4 (doi so khong dung). Sat thuong vung (random cls+B4h..B8h), effect no (cls+2Ch),
 // cham nuoc, roi Kill(1).
-constexpr u32 X_RadialDamage = 0x0084BAD0;        // fastcall(ecx=pos*, edx=cls+70h) (dmg*, 1, owner, self) RET 10h
-constexpr u32 X_PointEffect = 0x008685E0;         // fastcall(ecx=out*, edx=mgr) (clsptr, pos*, 0, 0) RET 10h
-constexpr u32 X_EntityKill = 0x00926D90;          // thiscall(ent, 1) RET 4
-constexpr u32 kIatInterlockedInc = 0x00CE221C;    // [IAT] InterlockedIncrement (stdcall)
-constexpr u32 kIatInterlockedDec = 0x00CE2220;    // [IAT] InterlockedDecrement
+constexpr u32 X_RadialDamage = ::game::exe::fn::shot::burstDamage;        // fastcall(ecx=pos*, edx=cls+70h) (dmg*, 1, owner, self) RET 10h
+constexpr u32 X_PointEffect = ::game::exe::fn::effect::startAtPlace;         // fastcall(ecx=out*, edx=mgr) (clsptr, pos*, 0, 0) RET 10h
+constexpr u32 X_EntityKill = ::game::exe::fn::entity::remove;          // thiscall(ent, 1) RET 4
+constexpr u32 kIatInterlockedInc = ::game::exe::var::imports::interlockedIncrement;    // [IAT] InterlockedIncrement (stdcall)
+constexpr u32 kIatInterlockedDec = ::game::exe::var::imports::interlockedDecrement;    // [IAT] InterlockedDecrement
 
 template <class E>
 inline void flak_detonate_70c210(E& e, u32 self) {
@@ -331,10 +331,10 @@ inline void flak_detonate_70c210(E& e, u32 self) {
 // speed < 2: out = vi tri tgt. Nguoc lai: V = van toc tgt (vt34) [kind 0xF va |w|^2 > 0.001: V = (V + V*R(w))/2],
 // V -= own_vel, kind 6 (mat dat) -> V.y = 0; giai |D + V t| = s t (bac 2; tiep tuyen nho -> bac 1), kep t vao
 // [0,12], t += g758 + g75c * len/1000; out = P + V t. *out_d = |out - p|.
-constexpr u32 X_MatRotByAngVel = 0x0085E4D0;   // fastcall(ecx=M1*, edx=M2*) (vec4 by value) RET 10h
-constexpr u32 X_VecMulMat = 0x004142E0;        // thiscall(ecx=v*) (out*, M*) RET 8
-constexpr u32 X_ClampInPlace = 0x00415690;     // fastcall(ecx=x*, edx=lo*) (hi*) RET 4
-constexpr u32 X_GameTiming = 0x00424C40;       // tra eax = doi tuong (+758h, +75Ch)
+constexpr u32 X_MatRotByAngVel = ::game::exe::fn::other::BSP_Matrix_RotateByAngularVelocity;   // fastcall(ecx=M1*, edx=M2*) (vec4 by value) RET 10h
+constexpr u32 X_VecMulMat = ::game::exe::fn::ship::showImpact;        // thiscall(ecx=v*) (out*, M*) RET 8
+constexpr u32 X_ClampInPlace = ::game::exe::fn::other::BSP_Math_ClampInPlace;     // fastcall(ecx=x*, edx=lo*) (hi*) RET 4
+constexpr u32 X_GameTiming = ::game::exe::fn::settings::get;       // tra eax = doi tuong (+758h, +75Ch)
 constexpr float kIsecMinSpeed = 2.0f;          // [0xCE3958]
 constexpr float kIsecAngEps = 0.001f;          // [0xD7A23C]
 constexpr float kIsecTanEps = 0.01f;           // [0xD7A238]
@@ -474,19 +474,19 @@ inline float add_wrapped_438aa0(float a, float b) {
 // thiscall(bot, dt) RET 4; ket thuc bang tail-jmp gun->vt1E8(dword) voi byte thap = co ban, 3 byte cao = bit cua
 // lim (25/dist) da ghi de len o doi so dt. Luong: kiem muc tieu -> 8FBCE0 -> InterceptSolution -> goc ngam ->
 // het cooldown thi tinh lai nhieu ngam (random) -> cong lech ngam, kep theo 25/dist -> gun->AimTo -> quyet ban.
-constexpr u32 X_HandleGet = 0x00521EA0;        // thiscall(handle) -> obj*
-constexpr u32 X_TeamHostile = 0x00803510;      // fastcall(ecx, edx) -> eax
-constexpr u32 X_LeadPreTick = 0x008FBCE0;      // thiscall(bot, dt, gun) RET 8
-constexpr u32 X_KindAllowed = 0x00927F10;      // thiscall(obj, kind) RET 4 -> AL
-constexpr u32 X_RotOf = 0x00414E10;            // thiscall(x) -> rot*
-constexpr u32 X_AimAngles = 0x008FDAF0;        // fastcall(ecx=aim*, edx=pos*) (rot*, out2f*) RET 8
-constexpr u32 X_Ent42D7E0 = 0x0042D7E0;        // thiscall(tgt) -> eax
-constexpr u32 X_ApplyOffset = 0x00414D10;      // fastcall(ecx=aim*, edx=v*) (x) RET 4
-constexpr u32 X_GunAimTo = 0x0085ABA0;         // thiscall(gun, yaw, pitch) RET 8 -> AL
-constexpr u32 X_RandRange2 = 0x00BD2F90;       // fastcall(ecx=1) (lo, hi) RET 8 -> st0
-constexpr u32 X_HandleRoleAi = 0x00521E70;     // thiscall(obj, 0) RET 4 -> AL
-constexpr u32 kAimTablePtr = 0x00E19998;       // [ ] -> bang 16 byte/muc (+0Ch he so loi goc, +14h do random)
-constexpr u32 kZeroVec3 = 0x00F87574;          // vec3 0 tinh
+constexpr u32 X_HandleGet = ::game::exe::fn::crew::orderedTarget;        // thiscall(handle) -> obj*
+constexpr u32 X_TeamHostile = ::game::exe::fn::entity::areHostile;      // fastcall(ecx, edx) -> eax
+constexpr u32 X_LeadPreTick = ::game::exe::fn::crew::rest;      // thiscall(bot, dt, gun) RET 8
+constexpr u32 X_KindAllowed = ::game::exe::fn::entity::isComputerPlayer;      // thiscall(obj, kind) RET 4 -> AL
+constexpr u32 X_RotOf = ::game::exe::fn::entity::inverseOf;            // thiscall(x) -> rot*
+constexpr u32 X_AimAngles = ::game::exe::fn::weapons::BSP_GunBot_WorldDirectionToGunAngles;        // fastcall(ecx=aim*, edx=pos*) (rot*, out2f*) RET 8
+constexpr u32 X_Ent42D7E0 = ::game::exe::fn::other::BSP_EntityPose_GetWorldMatrix;        // thiscall(tgt) -> eax
+constexpr u32 X_ApplyOffset = ::game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch;      // fastcall(ecx=aim*, edx=v*) (x) RET 4
+constexpr u32 X_GunAimTo = ::game::exe::fn::turningGun::orderAngles;         // thiscall(gun, yaw, pitch) RET 8 -> AL
+constexpr u32 X_RandRange2 = ::game::exe::fn::random::bell;       // fastcall(ecx=1) (lo, hi) RET 8 -> st0
+constexpr u32 X_HandleRoleAi = ::game::exe::fn::entity::computerHolds;     // thiscall(obj, 0) RET 4 -> AL
+constexpr u32 kAimTablePtr = ::game::exe::var::skills::bullet;       // [ ] -> bang 16 byte/muc (+0Ch he so loi goc, +14h do random)
+constexpr u32 kZeroVec3 = ::game::exe::var::nowhere;          // vec3 0 tinh
 constexpr float kFireArc = 0.0872664675116539f;   // [0xCF0098] 5 do
 
 template <class E>

@@ -182,7 +182,7 @@ void WarningManager_Init(WarningManager* self) {
     exe::NativeString_Resize(&string, 0, 1);
     auto* characters = string.characters.get();
     WarningEventRecord* length2 = pointer<WarningEventRecord>(string.length);
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), addressOf(&length2->field_1));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), addressOf(&length2->field_1));
     exe::WarningManager_LoadMessageTree(self, 0, &self->field_108, advance(&string2, 8), &string);
     if (characters) {
         auto* singleton = exe::SizedStoragePool_GetSingleton(0);
@@ -319,7 +319,7 @@ Object_29* MoveToTarget_CreateFromCommand(MoveToTarget* self) {
         auto* allocate2 = as<Object_29>(allocate(16u));
         if (allocate2) {
             auto* p = &self->field_8;
-            if (self->field_1 == 0) p = pointer<Vec3>(0xF87574);
+            if (self->field_1 == 0) p = pointer<Vec3>(game::exe::var::nowhere);
             const float x = p->x;
             const float y = p->y;
             const float z = p->z;
@@ -352,17 +352,17 @@ Object_30* create_navigator_robot_config() {
 }
 
 x32::Rep rows[] = {
-    {0x985920, "auto_mission", "WarningManager_DispatchPlayerChannel", GAME_MEMBER(WarningManager_DispatchPlayerChannel)},
-    {0x987080, "auto_mission", "WarningHook_ForwardEcx", GAME_MEMBER(WarningHook_ForwardEcx)},
-    {0x987090, "auto_mission", "WarningHook_ForwardEcxEdx", GAME_REGISTERS(WarningHook_ForwardEcxEdx)},
-    {0x9870A0, "auto_mission", "WarningManager_Init", GAME_MEMBER(WarningManager_Init)},
-    {0x9879E0, "auto_mission", "function_9879E0", GAME_STDCALL(function_9879E0)},
-    {0x988090, "auto_mission", "function_988090", GAME_MEMBER(function_988090)},
-    {0x992A50, "auto_mission", "OnlineSystem_Create", GAME_STDCALL(OnlineSystem_Create)},
-    {0x992AC0, "auto_mission", "OnlineSystem_Destroy", GAME_STDCALL(OnlineSystem_Destroy)},
-    {0x99B630, "auto_mission", "PilotCommand_GetPitchTargetOrLive", GAME_MEMBER(PilotCommand_GetPitchTargetOrLive)},
-    {0x9BE310, "auto_mission", "MoveToTarget_CreateFromCommand", GAME_MEMBER(MoveToTarget_CreateFromCommand)},
-    {0x9DBFE0, "auto_mission", "create_navigator_robot_config", GAME_STDCALL(create_navigator_robot_config)},
+    {EXE_ROW(fn::other::BSP_WarningManager_DispatchPlayerChannel), "auto_mission", "WarningManager_DispatchPlayerChannel", GAME_MEMBER(WarningManager_DispatchPlayerChannel)},
+    {EXE_ROW(fn::other::BSP_WarningHook_ForwardEcx), "auto_mission", "WarningHook_ForwardEcx", GAME_MEMBER(WarningHook_ForwardEcx)},
+    {EXE_ROW(fn::other::BSP_WarningHook_ForwardEcxEdx), "auto_mission", "WarningHook_ForwardEcxEdx", GAME_REGISTERS(WarningHook_ForwardEcxEdx)},
+    {EXE_ROW(fn::mission::WarningManager_Init), "auto_mission", "WarningManager_Init", GAME_MEMBER(WarningManager_Init)},
+    {EXE_ROW(fn::mission::function_9879E0), "auto_mission", "function_9879E0", GAME_STDCALL(function_9879E0)},
+    {EXE_ROW(fn::mission::fn_988090), "auto_mission", "function_988090", GAME_MEMBER(function_988090)},
+    {EXE_ROW(fn::other::BSP_OnlineSystem_Create), "auto_mission", "OnlineSystem_Create", GAME_STDCALL(OnlineSystem_Create)},
+    {EXE_ROW(fn::other::BSP_OnlineSystem_Destroy), "auto_mission", "OnlineSystem_Destroy", GAME_STDCALL(OnlineSystem_Destroy)},
+    {EXE_ROW(fn::planes::BSP_PilotCommand_GetPitchTargetOrLive), "auto_mission", "PilotCommand_GetPitchTargetOrLive", GAME_MEMBER(PilotCommand_GetPitchTargetOrLive)},
+    {EXE_ROW(fn::ai::BSP_MoveToTarget_CreateFromCommand), "auto_mission", "MoveToTarget_CreateFromCommand", GAME_MEMBER(MoveToTarget_CreateFromCommand)},
+    {EXE_ROW(fn::ai::create_navigator_robot_config_009dbfe0), "auto_mission", "create_navigator_robot_config", GAME_STDCALL(create_navigator_robot_config)},
 };
 extern "C" const x32::Fn k3a_00985920 = GAME_MEMBER(WarningManager_DispatchPlayerChannel); extern "C" void k3_00985920(x32::Cpu& c) { k3a_00985920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00988090 = GAME_MEMBER(function_988090); extern "C" void k3_00988090(x32::Cpu& c) { k3a_00988090(c); }   // K3 direct target

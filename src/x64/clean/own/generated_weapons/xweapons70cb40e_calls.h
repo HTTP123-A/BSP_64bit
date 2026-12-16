@@ -4,13 +4,13 @@
 #include "xweapons70cb40e_types.h"
 
 namespace game::xweapons70cb40e {
-constexpr u32 kTable_FlakProjectile = 0xCFD5D0;   // table of functions
-constexpr u32 kTable_FlakProjectile_ = 0xCFD5B8;   // table of functions
-constexpr u32 kTable_FlakProjectile__ = 0xCFD5B0;   // table of functions
-constexpr u32 kTable_FlakProjectile___ = 0xCFD570;   // table of functions
-constexpr u32 kTable_FlakProjectile____ = 0xCFD554;   // table of functions
+constexpr u32 kTable_FlakProjectile = game::exe::vtable::FlakShell;   // table of functions
+constexpr u32 kTable_FlakProjectile_ = game::exe::vtable::FlakShell_at10;   // table of functions
+constexpr u32 kTable_FlakProjectile__ = game::exe::vtable::FlakShell_at24;   // table of functions
+constexpr u32 kTable_FlakProjectile___ = game::exe::vtable::FlakShell_at170;   // table of functions
+constexpr u32 kTable_FlakProjectile____ = game::exe::vtable::FlakShell_at244;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 Bullet_Destruct(Word self, Word ebx_) { return callWith<s32>(0x6E7DE0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 Bullet_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::weapons::BSP_Bullet_Destruct, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

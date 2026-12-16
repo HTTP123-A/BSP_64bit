@@ -4,9 +4,9 @@
 #include "xsharedcd8990_lc4_types.h"
 
 namespace game::xsharedcd8990_lc4 {
-constexpr u32 kFunction_CE0FD0 = 0xCE0FD0;
+constexpr u32 kFunction_CE0FD0 = game::exe::fn::shared::fn_CE0FD0;
 namespace exe {
-inline s32 WaterdropsPool_Construct(Word self) { return call<s32>(0xBC2A30, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 WaterdropsPool_Construct(Word self) { return call<s32>(game::exe::fn::ocean::BSP_WaterdropsPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

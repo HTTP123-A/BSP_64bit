@@ -16,13 +16,13 @@ void enter_991970(Cpu& c) {
     u32 &wordC = memory<u32>(entry - 0xC);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x991150u, 0x991978u);
+    enter(c, entry - 4, game::exe::fn::scene::fn_991150, game::exe::fn::app::std_basic_ios_init_00991970 + 0x8);
     eax = arg1;
     word8 = 0x20u;
     ecx = esi;
     memory<u32>(esi + 0x28) = eax;
     memory<u32>(esi + 0x2C) = 0;
-    enter(c, entry - 8, 0x991610u, 0x99198Fu);
+    enter(c, entry - 8, game::exe::fn::scene::fn_991610, game::exe::fn::app::std_basic_ios_init_00991970 + 0x1F);
     { const u32 left = memory<u32>(esi + 0x28), right = 0, result = u32(left - right); zero = result == 0; }
     memory<u8>(esi + 0x30) = u8(u8(eax));
     if (!zero) goto at9919A8;
@@ -31,11 +31,11 @@ void enter_991970(Cpu& c) {
     word8 = 0;
     wordC = eax;
     ecx = esi;
-    enter(c, entry - 0xC, 0x991000u, 0x9919A8u);  // std_ios_base_clear_00991000
+    enter(c, entry - 0xC, game::exe::fn::other::std_ios_base_clear_00991000, game::exe::fn::app::std_basic_ios_init_00991970 + 0x38);  // std_ios_base_clear_00991000
 at9919A8:
     if (part<u8>(arg2, 0) == 0) goto at9919BC;
     word8 = esi;
-    enter(c, entry - 8, 0xBF5E73u, 0x9919B5u);
+    enter(c, entry - 8, game::exe::fn::other::fn_BF5E73, game::exe::fn::app::std_basic_ios_init_00991970 + 0x45);
     esi = word4;
     c.esp = entry + 0xC; return;
 at9919BC:
@@ -55,7 +55,7 @@ void enter_995690(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCAD346u);
+    push(c, game::exe::fn::eh::BSP_DownloadManager_ScanContentFolder);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -69,10 +69,10 @@ void enter_995690(Cpu& c) {
     ecx = ebp + 0x20;
     push(c, ebx);
     memory<u32>(esp + 0x78) = ebp;
-    enter(c, esp, 0x427110u, 0x9956C6u);  // NativeStringVector_Resize
+    enter(c, esp, game::exe::fn::stringArray::resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x36);  // NativeStringVector_Resize
     ecx = ebp + 0x2C;
     push(c, ebx);
-    enter(c, esp, 0x427110u, 0x9956CFu);  // NativeStringVector_Resize
+    enter(c, esp, game::exe::fn::stringArray::resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x3F);  // NativeStringVector_Resize
     esi = 0;
     memory<u32>(esp + 0x24) = ebx;
     memory<u32>(esp + 0x28) = esi;
@@ -92,7 +92,7 @@ at995703:
     esi = eax + ebp + 0x38;
     push(c, ebx);
     push(c, esi);
-    enter(c, esp, 0xA4D4BEu, 0x995713u);
+    enter(c, esp, game::exe::fn::shared::fn_A4D4BE, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x83);
     edx = edi + edi * 2;
     edx += edx;
     edx += edx;
@@ -113,7 +113,7 @@ at995703:
     push(c, esi);
     push(c, ebx);
     memory<u32>(esp + 0x58) = ebx;
-    enter(c, esp, 0xA4D4B8u, 0x995756u);
+    enter(c, esp, game::exe::fn::shared::fn_A4D4B8, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0xC6);
     if (eax != 0x8007007Au) goto at995783;
     if (memory<u32>(esp + 0x48) > 0x100u) goto at995783;
     eax = esp + 0x48;
@@ -123,37 +123,37 @@ at995703:
     push(c, esi);
     push(c, ebx);
     memory<u16>(esp + 0xC8) = u16(u16(ebx));
-    enter(c, esp, 0xA4D4B8u, 0x995783u);
+    enter(c, esp, game::exe::fn::shared::fn_A4D4B8, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0xF3);
 at995783:
     push(c, 1);
     push(c, 8);
     ecx = esp + 0x80;
     memory<u32>(esp + 0x80) = ebx;
     memory<u32>(esp + 0x84) = ebx;
-    enter(c, esp, 0x41DD40u, 0x9957A1u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x111);  // NativeString_Resize
     edi = memory<u32>(esp + 0x7C);
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
     ebp = memory<u32>(esp + 0x78);
     if (zero) goto at9957BF;
     edx = ebp + 1;
     push(c, edx);
-    push(c, 0xD1D82Cu);
+    push(c, game::exe::var::text::content);
     push(c, edi);
-    enter(c, esp, 0xBF7680u, 0x9957BCu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x12C);  // _memcpy
     esp += 0xCu;
 at9957BF:
     eax = esp + 0xB8;
     push(c, eax);
     ecx = esp + 0xAC;
     memory<u8>(esp + 0x2C8) = u8(2);
-    enter(c, esp, 0x436630u, 0x9957DBu);  // NativeString_ConstructFromWideLowBytes
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConstructFromWideLowBytes, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x14B);  // NativeString_ConstructFromWideLowBytes
     ecx = esp + 0x78;
     push(c, ecx);
     edx = esp + 0xB4;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x2CC) = u8(3);
-    enter(c, esp, 0x4261A0u, 0x9957F7u);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x167);  // NativeString_Concat
     esi = eax;
     eax = esp + 0x24;
     { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
@@ -163,7 +163,7 @@ at9957BF:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0x2C;
-    enter(c, esp, 0x41DD40u, 0x995817u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x187);  // NativeString_Resize
     if (memory<u32>(esi) == ebx) goto at995831;
     ecx = memory<u32>(esp + 0x24);
     edx = memory<u32>(esi + 4);
@@ -171,7 +171,7 @@ at9957BF:
     push(c, ecx);
     push(c, edx);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x99582Eu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x19E);  // _memcpy
     esp += 0xCu;
 at995831:
     ecx = memory<u32>(esp + 0xB4);
@@ -183,9 +183,9 @@ at995831:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x995857u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x1C7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x99585Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x1CE);  // SizedStoragePool_ReturnBlock
 at99585E:
     ecx = memory<u32>(esp + 0xAC);
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -196,9 +196,9 @@ at99585E:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x995884u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x1F4);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x99588Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x1FB);  // SizedStoragePool_ReturnBlock
 at99588B:
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x2C4) = u8(1);
@@ -207,21 +207,21 @@ at99588B:
     eax = ebp + 1;
     push(c, eax);
     push(c, edi);
-    enter(c, esp, 0x419CC0u, 0x9958A3u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x213);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x9958AAu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x21A);  // SizedStoragePool_ReturnBlock
 at9958AA:
     push(c, ebx);
     push(c, ebx);
     ecx = esp + 0x24;
-    enter(c, esp, 0x41DD40u, 0x9958B5u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x225);  // NativeString_Resize
     eax = memory<u32>(esp + 0x20);
     if (eax == ebx) goto at9958D0;
     ecx = memory<u32>(esp + 0x1C);
     push(c, ecx);
-    push(c, 0xCE3A0Cu);
+    push(c, game::exe::var::strings::empty);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x9958CDu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x23D);  // _memcpy
     esp += 0xCu;
 at9958D0:
     push(c, 1);
@@ -229,20 +229,20 @@ at9958D0:
     ecx = esp + 0x38;
     memory<u32>(esp + 0x38) = ebx;
     memory<u32>(esp + 0x3C) = ebx;
-    enter(c, esp, 0x41DD40u, 0x9958E5u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x255);  // NativeString_Resize
     eax = memory<u32>(esp + 0x34);
     if (eax == ebx) goto at995903;
     edx = memory<u32>(esp + 0x30);
     edx += 1;
     push(c, edx);
-    push(c, 0xCE3A70u);
+    push(c, game::exe::var::strings::dot);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x995900u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x270);  // _memcpy
     esp += 0xCu;
 at995903:
     push(c, 0xFFFFFFFFu);
     push(c, 1);
-    push(c, 0xFFFFFFF6u);
+    push(c, u32(-10));
     eax = esp + 0x3C;
     push(c, eax);
     esp -= 8;
@@ -258,7 +258,7 @@ at995903:
     push(c, 1);
     push(c, edi);
     ecx = esi;
-    enter(c, esp, 0x41DD40u, 0x99593Du);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x2AD);  // NativeString_Resize
     if (edi == ebx) goto at995955;
     eax = memory<u32>(esi);
     edx = memory<u32>(esp + 0x40);
@@ -266,18 +266,18 @@ at995903:
     eax = memory<u32>(esi + 4);
     push(c, edx);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x995952u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x2C2);  // _memcpy
     esp += 0xCu;
 at995955:
     ebp = memory<u32>(esp + 0x8C);
     ecx = esp + 0xB8;
     push(c, ecx);
     ecx = ebp;
-    enter(c, esp, 0x994770u, 0x99596Bu);  // ContentPath_Compose
-    ecx = memory<u32>(0x109CEECu);
+    enter(c, esp, game::exe::fn::other::BSP_ContentPath_Compose, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x2DB);  // ContentPath_Compose
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
     push(c, eax);
     memory<u8>(esp + 0x2D8) = u8(6);
-    enter(c, esp, 0xBE1890u, 0x99597Fu);  // VFS_MountSystemPath
+    enter(c, esp, game::exe::fn::files::BSP_VFS_MountSystemPath, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x2EF);  // VFS_MountSystemPath
     esi = eax;
     eax = memory<u32>(esp + 0xA4);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -288,9 +288,9 @@ at995955:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x9959A7u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x317);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x9959AEu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x31E);  // SizedStoragePool_ReturnBlock
 at9959AE:
     ecx = memory<u32>(esp + 0x34);
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -301,9 +301,9 @@ at9959AE:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x9959CEu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x33E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x9959D5u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x345);  // SizedStoragePool_ReturnBlock
 at9959D5:
     memory<u32>(esp + 0x10) = ebx;
     memory<u32>(esp + 0x14) = ebx;
@@ -314,15 +314,15 @@ at9959D5:
     memory<u8>(esp + 0x2CC) = u8(7);
     memory<u32>(esp + 0x48) = ebx;
     memory<u32>(esp + 0x4C) = ebx;
-    enter(c, esp, 0x41DD40u, 0x9959FDu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x36D);  // NativeString_Resize
     eax = memory<u32>(esp + 0x44);
     if (eax == ebx) goto at995A1B;
     edx = memory<u32>(esp + 0x40);
     edx += 1;
     push(c, edx);
-    push(c, 0xCE3A0Cu);
+    push(c, game::exe::var::strings::empty);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x995A18u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x388);  // _memcpy
     esp += 0xCu;
 at995A1B:
     push(c, 1);
@@ -331,15 +331,15 @@ at995A1B:
     memory<u8>(esp + 0x2CC) = u8(8);
     memory<u32>(esp + 0x40) = ebx;
     memory<u32>(esp + 0x44) = ebx;
-    enter(c, esp, 0x41DD40u, 0x995A37u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x3A7);  // NativeString_Resize
     eax = memory<u32>(esp + 0x3C);
     if (eax == ebx) goto at995A55;
     ecx = memory<u32>(esp + 0x38);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xCE3A0Cu);
+    push(c, game::exe::var::strings::empty);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x995A52u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x3C2);  // _memcpy
     esp += 0xCu;
 at995A55:
     edx = memory<u32>(esi);
@@ -353,7 +353,7 @@ at995A55:
     push(c, eax);
     ecx = esi;
     memory<u8>(esp + 0x2D4) = u8(9);
-    enter(c, esp, edx, 0x995A77u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x3E7);
     eax = memory<u32>(esp + 0x3C);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x2C4) = u8(8);
@@ -363,9 +363,9 @@ at995A55:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x995A97u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x407);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995A9Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x40E);  // SizedStoragePool_ReturnBlock
 at995A9E:
     ecx = memory<u32>(esp + 0x44);
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -376,9 +376,9 @@ at995A9E:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x995ABEu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x42E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995AC5u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x435);  // SizedStoragePool_ReturnBlock
 at995AC5:
     eax = memory<u32>(esp + 0x14);
     if (eax == ebx) goto at995C94;
@@ -387,21 +387,21 @@ at995AD5:
     ecx = memory<u32>(esp + 0x10);
     eax = memory<u32>(ecx + eax * 8 - 4);
     if (eax != ebx) goto at995AE6;
-    eax = 0xF8A308u;
+    eax = game::exe::var::data::data_F8A308;
 at995AE6:
     push(c, eax);
     push(c, edi);
-    push(c, 0xD1D820u);  // "%d    %s"
-    enter(c, esp, 0x4254B0u, 0x995AF2u);
+    push(c, game::exe::var::text::d_s);  // "%d    %s"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x462);
     eax = memory<u32>(esp + 0x20);
     edx = memory<u32>(esp + 0x1C);
     ecx = memory<u32>(edx + eax * 8 - 4);
     esi = edx + eax * 8 - 4;
     esp += 0xCu;
     if (ecx == ebx) goto at995DBA;
-    push(c, 0xCE3A0Cu);
+    push(c, game::exe::var::strings::empty);
     push(c, ecx);
-    enter(c, esp, 0xBF9440u, 0x995B18u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x488);  // _strstr
     esp += 8;
     if (eax == ebx) goto at995DB6;
     eax -= memory<u32>(esi);
@@ -411,9 +411,9 @@ at995AE6:
     esi = ecx + eax * 8 - 4;
     ecx = memory<u32>(esi);
     if (ecx == ebx) goto at995B59;
-    push(c, 0xD1D818u);  // ".mpkg"
+    push(c, game::exe::var::text::mpkg);  // ".mpkg"
     push(c, ecx);
-    enter(c, esp, 0xBF9440u, 0x995B4Au);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x4BA);  // _strstr
     esp += 8;
     if (eax != ebx) goto at995DA9;
     eax = memory<u32>(esp + 0x14);
@@ -422,17 +422,17 @@ at995B59:
 at995B5C:
     edx = memory<u32>(esp + 0x10);
     edx = memory<u32>(edx + eax * 8 - 8);
-    edx += 0xFFFFFFFBu;
+    edx += u32(-5);
     if (ecx != edx) goto at995DBA;
     ecx = memory<u32>(esp + 0x10);
     ecx = ecx + eax * 8 - 8;
     eax = memory<u32>(ecx);
     push(c, 7);
-    eax += 0xFFFFFFF4u;
+    eax += u32(-12);
     push(c, eax);
     edx = esp + 0x98;
     push(c, edx);
-    enter(c, esp, 0x469840u, 0x995B8Cu);  // NativeString_Substring
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x4FC);  // NativeString_Substring
     esi = eax;
     eax = memory<u32>(ebp + 4);
     ecx = memory<u32>(esp + 0x2C);
@@ -444,7 +444,7 @@ at995B5C:
     push(c, 1);
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0x41DD40u, 0x995BB1u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x521);  // NativeString_Resize
     if (memory<u32>(esi) == ebx) goto at995BC8;
     eax = memory<u32>(edi);
     edx = memory<u32>(esi + 4);
@@ -452,7 +452,7 @@ at995B5C:
     eax = memory<u32>(edi + 4);
     push(c, edx);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x995BC5u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x535);  // _memcpy
     esp += 0xCu;
 at995BC8:
     ecx = memory<u32>(esp + 0x94);
@@ -464,9 +464,9 @@ at995BC8:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x995BEEu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x55E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995BF5u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x565);  // SizedStoragePool_ReturnBlock
 at995BF5:
     ecx = memory<u32>(esp + 0x10);
     edx = memory<u32>(esp + 0x14);
@@ -477,7 +477,7 @@ at995BF5:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0x24;
-    enter(c, esp, 0x41DD40u, 0x995C17u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x587);  // NativeString_Resize
     if (memory<u32>(esi) == ebx) goto at995C31;
     ecx = memory<u32>(esp + 0x1C);
     edx = memory<u32>(esi + 4);
@@ -485,22 +485,22 @@ at995BF5:
     push(c, ecx);
     push(c, edx);
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x995C2Eu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x59E);  // _memcpy
     esp += 0xCu;
 at995C31:
-    push(c, 0xCE3A70u);
+    push(c, game::exe::var::strings::dot);
     ecx = esp + 0x8C;
-    enter(c, esp, 0x41E870u, 0x995C42u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x5B2);  // NativeString_Assign
     push(c, 0xFFFFFFFFu);
     push(c, ebx);
-    push(c, 0xFFFFFFF6u);
+    push(c, u32(-10));
     ecx = esp + 0x94;
     push(c, ecx);
-    ecx = memory<u32>(0x109CEECu);
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
     edx = esp + 0x2C;
     push(c, edx);
     memory<u8>(esp + 0x2D8) = u8(0xBu);
-    enter(c, esp, 0xBE1890u, 0x995C67u);  // VFS_MountSystemPath
+    enter(c, esp, game::exe::fn::files::BSP_VFS_MountSystemPath, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x5D7);  // VFS_MountSystemPath
     eax = memory<u32>(esp + 0x8C);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x2C4) = u8(7);
@@ -510,9 +510,9 @@ at995C31:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x995C8Du);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x5FD);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995C94u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x604);  // SizedStoragePool_ReturnBlock
 at995C94:
     ecx = memory<u32>(esp + 0x2C);
     eax = memory<u32>(ebp + 4);
@@ -522,18 +522,18 @@ at995C94:
     if (!zero) goto at995DFF;
     eax = memory<u32>(eax + 4);
     if (eax != ebx) goto at995CB5;
-    eax = 0xF8A308u;
+    eax = game::exe::var::data::data_F8A308;
 at995CB5:
     push(c, eax);
-    push(c, 0xD1D804u);  // "Damaged content %s"
-    enter(c, esp, 0x4254B0u, 0x995CC0u);
+    push(c, game::exe::var::text::Damaged_content_s);  // "Damaged content %s"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x630);
     edx = memory<u32>(ebp + 4);
     esi = memory<u32>(esp + 0x34);
     esp += 8;
-    push(c, 0xCE3A70u);
+    push(c, game::exe::var::strings::dot);
     ecx = esp + 0x84;
     memory<u8>(edx + esi + 0x12) = u8(1);
-    enter(c, esp, 0x41E870u, 0x995CE0u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x650);  // NativeString_Assign
     eax = esp + 0x80;
     push(c, eax);
     esp -= 8;
@@ -545,18 +545,18 @@ at995CB5:
     memory<u32>(esp + 0x7C) = esp;
     push(c, edx);
     memory<u8>(esp + 0x2DC) = u8(0xCu);
-    enter(c, esp, 0x436630u, 0x995D0Fu);  // NativeString_ConstructFromWideLowBytes
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConstructFromWideLowBytes, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x67F);  // NativeString_ConstructFromWideLowBytes
     push(c, edi);
     ecx = ebp;
-    enter(c, esp, 0x994770u, 0x995D17u);  // ContentPath_Compose
+    enter(c, esp, game::exe::fn::other::BSP_ContentPath_Compose, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x687);  // ContentPath_Compose
     eax = esp + 0xA4;
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, 0x994770u, 0x995D26u);  // ContentPath_Compose
-    ecx = memory<u32>(0x109CEECu);
+    enter(c, esp, game::exe::fn::other::BSP_ContentPath_Compose, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x696);  // ContentPath_Compose
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
     push(c, eax);
     memory<u8>(esp + 0x2CC) = u8(0xDu);
-    enter(c, esp, 0xBE0750u, 0x995D3Au);  // UnmountNativeVfsName
+    enter(c, esp, game::exe::fn::files::BSP_UnmountNativeVfsName, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x6AA);  // UnmountNativeVfsName
     eax = memory<u32>(esp + 0x9C);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x2C4) = u8(0xCu);
@@ -566,9 +566,9 @@ at995CB5:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x995D60u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x6D0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995D67u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x6D7);  // SizedStoragePool_ReturnBlock
 at995D67:
     ecx = memory<u32>(esp + 0x84);
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -579,15 +579,15 @@ at995D67:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x995D8Du);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x6FD);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995D94u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x704);  // SizedStoragePool_ReturnBlock
 at995D94:
     ecx = memory<u32>(ebp + 4);
     edx = ecx + esi + 8;
-    ecx = memory<u32>(0x109CEECu);
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
     push(c, edx);
-    enter(c, esp, 0xBDD020u, 0x995DA7u);  // VFS_RemoveContentPackageName
+    enter(c, esp, game::exe::fn::files::BSP_VFS_RemoveContentPackageName, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x717);  // VFS_RemoveContentPackageName
     goto at995E0B;
 at995DA9:
     eax -= memory<u32>(esi);
@@ -607,9 +607,9 @@ at995DBA:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x995DE2u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x752);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995DE9u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x759);  // SizedStoragePool_ReturnBlock
     eax = memory<u32>(esp + 0x14);
 at995DED:
     { const u32 left = eax, right = 1, result = u32(left - right); eax = result; zero = result == 0; }
@@ -618,16 +618,16 @@ at995DED:
     goto at995C94;
 at995DFF:
     push(c, ecx);
-    ecx = memory<u32>(0x109CEECu);
-    enter(c, esp, 0xBDEF80u, 0x995E0Bu);  // VfsManager_RegisterLuaScriptSuffix
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
+    enter(c, esp, game::exe::fn::script::BSP_VfsManager_RegisterLuaScriptSuffix, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x77B);  // VfsManager_RegisterLuaScriptSuffix
 at995E0B:
     push(c, ebx);
     ecx = esp + 0x14;
     memory<u8>(esp + 0x2C8) = u8(1);
-    enter(c, esp, 0x427110u, 0x995E1Du);  // NativeStringVector_Resize
+    enter(c, esp, game::exe::fn::stringArray::resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x78D);  // NativeStringVector_Resize
     eax = memory<u32>(esp + 0x10);
     push(c, eax);
-    enter(c, esp, 0xBF6989u, 0x995E27u);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x797);  // _free_00bf6989
     edx = memory<u32>(esp + 0x30);
     ebp = memory<u32>(esp + 0x78);
     esp += 4;
@@ -652,7 +652,7 @@ at995E4C:
     ecx = esp + 0x58;
     memory<u32>(esp + 0x58) = ebx;
     memory<u32>(esp + 0x5C) = ebx;
-    enter(c, esp, 0x41DD40u, 0x995E74u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x7E4);  // NativeString_Resize
     edi = memory<u32>(esp + 0x50);
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     esi = memory<u32>(esp + 0x54);
@@ -661,14 +661,14 @@ at995E4C:
     push(c, edi);
     push(c, ecx);
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0x995E8Cu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x7FC);  // _memcpy
     esp += 0xCu;
 at995E8F:
     edx = esp + 0x50;
     push(c, edx);
     ecx = ebp + 0x20;
     memory<u8>(esp + 0x2C8) = u8(0xEu);
-    enter(c, esp, 0x4CDC20u, 0x995EA4u);  // NativeStringVector_Append
+    enter(c, esp, game::exe::fn::stringArray::append, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x814);  // NativeStringVector_Append
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x2C4) = u8(1);
     if (zero) goto at995EC3;
@@ -676,9 +676,9 @@ at995E8F:
     eax = edi + 1;
     push(c, eax);
     push(c, esi);
-    enter(c, esp, 0x419CC0u, 0x995EBCu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x82C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995EC3u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x833);  // SizedStoragePool_ReturnBlock
 at995EC3:
     eax = memory<u32>(esp + 0x1C);
     push(c, 1);
@@ -686,7 +686,7 @@ at995EC3:
     ecx = esp + 0x60;
     memory<u32>(esp + 0x60) = ebx;
     memory<u32>(esp + 0x64) = ebx;
-    enter(c, esp, 0x41DD40u, 0x995EDBu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x84B);  // NativeString_Resize
     { const u32 left = memory<u32>(esp + 0x1C), right = ebx, result = u32(left - right); zero = result == 0; }
     esi = memory<u32>(esp + 0x5C);
     edi = memory<u32>(esp + 0x58);
@@ -695,7 +695,7 @@ at995EC3:
     push(c, edi);
     push(c, ecx);
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0x995EF5u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x865);  // _memcpy
     esp += 0xCu;
 at995EF8:
     edx = esp + 0x58;
@@ -707,23 +707,23 @@ at995F0A:
     ecx = esp + 0x68;
     memory<u32>(esp + 0x68) = ebx;
     memory<u32>(esp + 0x6C) = ebx;
-    enter(c, esp, 0x41DD40u, 0x995F1Cu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x88C);  // NativeString_Resize
     esi = memory<u32>(esp + 0x64);
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     edi = memory<u32>(esp + 0x60);
     if (zero) goto at995F3A;
     eax = edi + 1;
     push(c, eax);
-    push(c, 0xCE3A0Cu);
+    push(c, game::exe::var::strings::empty);
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0x995F37u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x8A7);  // _memcpy
     esp += 0xCu;
 at995F3A:
     ecx = esp + 0x60;
     push(c, ecx);
     ecx = ebp + 0x20;
     memory<u8>(esp + 0x2C8) = u8(0x10u);
-    enter(c, esp, 0x4CDC20u, 0x995F4Fu);  // NativeStringVector_Append
+    enter(c, esp, game::exe::fn::stringArray::append, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x8BF);  // NativeStringVector_Append
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x2C4) = u8(1);
     if (zero) goto at995F6E;
@@ -731,25 +731,25 @@ at995F3A:
     eax = edi + 1;
     push(c, eax);
     push(c, esi);
-    enter(c, esp, 0x419CC0u, 0x995F67u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x8D7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995F6Eu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x8DE);  // SizedStoragePool_ReturnBlock
 at995F6E:
     push(c, 1);
     push(c, ebx);
     ecx = esp + 0x74;
     memory<u32>(esp + 0x74) = ebx;
     memory<u32>(esp + 0x78) = ebx;
-    enter(c, esp, 0x41DD40u, 0x995F82u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x8F2);  // NativeString_Resize
     esi = memory<u32>(esp + 0x70);
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     edi = memory<u32>(esp + 0x6C);
     if (zero) goto at995FA0;
     edx = edi + 1;
     push(c, edx);
-    push(c, 0xCE3A0Cu);
+    push(c, game::exe::var::strings::empty);
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0x995F9Du);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x90D);  // _memcpy
     esp += 0xCu;
 at995FA0:
     eax = esp + 0x6C;
@@ -757,7 +757,7 @@ at995FA0:
     push(c, eax);
 at995FAD:
     ecx = ebp + 0x2C;
-    enter(c, esp, 0x4CDC20u, 0x995FB5u);  // NativeStringVector_Append
+    enter(c, esp, game::exe::fn::stringArray::append, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x925);  // NativeStringVector_Append
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u8>(esp + 0x2C4) = u8(1);
     if (zero) goto at995FD4;
@@ -765,9 +765,9 @@ at995FAD:
     eax = edi + 1;
     push(c, eax);
     push(c, esi);
-    enter(c, esp, 0x419CC0u, 0x995FCDu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x93D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x995FD4u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x944);  // SizedStoragePool_ReturnBlock
 at995FD4:
     edi = memory<u32>(esp + 0x4C);
     edi += 1;
@@ -786,9 +786,9 @@ at995FF0:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x99600Eu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x97E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x996015u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x985);  // SizedStoragePool_ReturnBlock
 at996015:
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x2C4) = 0xFFFFFFFFu;
@@ -798,9 +798,9 @@ at996015:
     ecx += 1;
     push(c, ecx);
     push(c, esi);
-    enter(c, esp, 0x419CC0u, 0x996034u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x9A4);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x99603Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_DownloadManager_ScanContentFolder + 0x9AB);  // SizedStoragePool_ReturnBlock
 at99603B:
     ecx = memory<u32>(esp + 0x2BC);
     edi = pop(c);
@@ -814,8 +814,8 @@ at99603B:
 }
 
 x32::Rep rows[] = {
-    {0x991970, "lanec_scene", "std_basic_ios_init", enter_991970},
-    {0x995690, "lanec_scene", "DownloadManager_ScanContentFolder", enter_995690},
+    {s32(game::exe::fn::app::std_basic_ios_init_00991970), "lanec_scene", "std_basic_ios_init", enter_991970},
+    {s32(game::exe::fn::other::BSP_DownloadManager_ScanContentFolder), "lanec_scene", "DownloadManager_ScanContentFolder", enter_995690},
 };
 const bool installed = install(rows);
 }  // namespace

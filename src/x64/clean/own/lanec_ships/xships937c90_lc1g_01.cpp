@@ -1053,7 +1053,7 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
 }
 
 x32::Rep rows[] = {
-    {0x937C90, "lanec_ships", "UnitController_BuildSubObjectsAndHullBody", GAME_MEMBER(UnitController_BuildSubObjectsAndHullBody)},
+    {EXE_ROW(fn::ships::BSP_UnitController_BuildSubObjectsAndHullBody), "lanec_ships", "UnitController_BuildSubObjectsAndHullBody", GAME_MEMBER(UnitController_BuildSubObjectsAndHullBody)},
 };
 const bool installed = install(rows);
 }  // namespace

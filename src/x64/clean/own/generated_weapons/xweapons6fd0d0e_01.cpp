@@ -43,9 +43,9 @@ Object_6* DummyKamikazePlaneClass_CreateEntity(DummyKamikazePlaneClass* self, s3
 void enter_6FE730(Cpu& c) { enterPrivate(c, 0, [&] { return DummyKamikazePlaneClass_ResolveLinkedClass(incoming<DummyKamikazePlaneClass*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x6FD0D0, "auto_weapons", "DepthCharge_SendCreateMessage", GAME_MEMBER(DepthCharge_SendCreateMessage)},
-    {0x6FE730, "auto_weapons", "DummyKamikazePlaneClass_ResolveLinkedClass", enter_6FE730},
-    {0x6FF100, "auto_weapons", "DummyKamikazePlaneClass_CreateEntity", GAME_MEMBER(DummyKamikazePlaneClass_CreateEntity)},
+    {EXE_ROW(fn::weapons::DepthCharge_SendCreateMessage), "auto_weapons", "DepthCharge_SendCreateMessage", GAME_MEMBER(DepthCharge_SendCreateMessage)},
+    {s32(game::exe::fn::planes::BSP_DummyKamikazePlaneClass_ResolveLinkedClass), "auto_weapons", "DummyKamikazePlaneClass_ResolveLinkedClass", enter_6FE730},
+    {EXE_ROW(fn::weapons::DummyKamikazePlaneClass_CreateEntity), "auto_weapons", "DummyKamikazePlaneClass_CreateEntity", GAME_MEMBER(DummyKamikazePlaneClass_CreateEntity)},
 };
 const bool installed = install(rows);
 }  // namespace

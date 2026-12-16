@@ -13,7 +13,7 @@ s32 TMPL_LuaVariantPair_CopyConstruct(s32 value, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x780D10, "auto_script", "TMPL_LuaVariantPair_CopyConstruct", GAME_MEMBER(TMPL_LuaVariantPair_CopyConstruct)},
+    {EXE_ROW(fn::script::TMPL_LuaVariantPair_CopyConstruct_00780d10), "auto_script", "TMPL_LuaVariantPair_CopyConstruct", GAME_MEMBER(TMPL_LuaVariantPair_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00780D10 = GAME_MEMBER(TMPL_LuaVariantPair_CopyConstruct); extern "C" void k3_00780D10(x32::Cpu& c) { k3a_00780D10(c); }   // K3 direct target
 const bool installed = install(rows);

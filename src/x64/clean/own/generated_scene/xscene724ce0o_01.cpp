@@ -53,7 +53,7 @@ at724D05:
     ecx = 0 - ecx;
     ecx |= eax;
     word54 = ecx;
-    enter(c, entry - 0x54, 0xBF55BEu, 0x724D38u);  // operator_new
+    enter(c, entry - 0x54, game::exe::fn::memory::takeBytes, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x58);  // operator_new
     memory<u32>(esi + 0x20) = eax;
     eax = memory<u32>(esi + 0x28);
     ecx = 0;
@@ -63,13 +63,13 @@ at724D05:
     ecx = 0 - ecx;
     ecx |= eax;
     word58 = ecx;
-    enter(c, entry - 0x58, 0xBF55BEu, 0x724D54u);  // operator_new
+    enter(c, entry - 0x58, game::exe::fn::memory::takeBytes, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x74);  // operator_new
     ecx = 0;
     { const u32 left = memory<u32>(esi + 0x28), right = ecx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     memory<u32>(esi + 0x24) = eax;
     if (less || zero) goto at724D8E;
-    { const u32 bits = memory<u32>(0xD7A248u); x0 = {}; x0.u[0] = bits; }
-    { const u32 bits = memory<u32>(0xD7A244u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A244); x1 = {}; x1.u[0] = bits; }
     eax = 0;
 at724D73:
     edx = memory<u32>(esi + 0x20);
@@ -88,7 +88,7 @@ at724D8E:
     ecx = 0 - ecx;
     ecx |= eax;
     word54 = ecx;
-    enter(c, entry - 0x54, 0xBF55BEu, 0x724DA8u);  // operator_new
+    enter(c, entry - 0x54, game::exe::fn::memory::takeBytes, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0xC8);  // operator_new
     edi = 0;
     { const u32 result = u32(ebp); zero = result == 0; less = s32(result) < 0; }
     ebx = eax;
@@ -108,7 +108,7 @@ at724DD4:
     eax = u32(s32(eax) >> 1);
     if (edi < eax) goto at724DEB;
 at724DE6:
-    enter(c, entry - 0x50, 0xBF6713u, 0x724DEBu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x50, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x10B);  // LIBCRT_unmatched_00bf6713
 at724DEB:
     eax = memory<u32>(esi + 0x14);
     ebx = memory<u16>(eax + edi * 2);
@@ -127,7 +127,7 @@ at724DEB:
     eax += edx;
     if (ebx < eax) goto at724E22;
 at724E1D:
-    enter(c, entry - 0x50, 0xBF6713u, 0x724E22u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x50, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x142);  // LIBCRT_unmatched_00bf6713
 at724E22:
     eax = memory<u32>(edi + 4);
     edi = memory<u32>(esi + 0xC);
@@ -147,7 +147,7 @@ at724E22:
     eax += edx;
     if (ebx < eax) goto at724E5A;
 at724E55:
-    enter(c, entry - 0x50, 0xBF6713u, 0x724E5Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x50, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x17A);  // LIBCRT_unmatched_00bf6713
 at724E5A:
     edx = memory<u32>(edi + 4);
     edi = memory<u32>(esi + 0xC);
@@ -168,7 +168,7 @@ at724E5A:
     eax += edx;
     if (ebx < eax) goto at724E96;
 at724E91:
-    enter(c, entry - 0x50, 0xBF6713u, 0x724E96u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x50, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x1B6);  // LIBCRT_unmatched_00bf6713
 at724E96:
     edx = memory<u32>(edi + 4);
     edi = memory<u32>(esi + 0xC);
@@ -189,7 +189,7 @@ at724E96:
     eax += edx;
     if (ebp < eax) goto at724ECE;
 at724EC9:
-    enter(c, entry - 0x50, 0xBF6713u, 0x724ECEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x50, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x1EE);  // LIBCRT_unmatched_00bf6713
 at724ECE:
     ecx = memory<u32>(edi + 4);
     eax = ebp + ebp * 2;
@@ -261,9 +261,9 @@ at724FA2:
     eax += ebx;
     word5C = 0;
     ecx = esi;
-    memory<u32>(0xE19BD8u) = ebx;
-    memory<u32>(0xE19BDCu) = eax;
-    enter(c, entry - 0x5C, 0x7240E0u, 0x724FC0u);  // GeomMeshPart_BuildTreeNode
+    memory<u32>(game::exe::var::data::sortItems) = ebx;
+    memory<u32>(game::exe::var::data::sortScratch) = eax;
+    enter(c, entry - 0x5C, game::exe::fn::models::BSP_GeomMeshPart_BuildTreeNode, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x2E0);  // GeomMeshPart_BuildTreeNode
     edi = 0;
     if (s32(ebp) <= 0) goto at724FFF;
     ebx += 0xCu;
@@ -275,7 +275,7 @@ at724FD0:
     eax = u32(s32(eax) >> 1);
     if (edi < eax) goto at724FE7;
 at724FE2:
-    enter(c, entry - 0x50, 0xBF6713u, 0x724FE7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x50, game::exe::fn::crt::invalidParameter, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x307);  // LIBCRT_unmatched_00bf6713
 at724FE7:
     setWord(edx, memory<u16>(ebx));
     ecx = memory<u32>(esi + 0x14);
@@ -287,9 +287,9 @@ at724FE7:
 at724FFF:
     eax = 0;
     word54 = ebx;
-    memory<u32>(0xE19BD8u) = eax;
-    memory<u32>(0xE19BDCu) = eax;
-    enter(c, entry - 0x54, 0xBF6989u, 0x725011u);  // _free_00bf6989
+    memory<u32>(game::exe::var::data::sortItems) = eax;
+    memory<u32>(game::exe::var::data::sortScratch) = eax;
+    enter(c, entry - 0x54, game::exe::fn::crt::free, game::exe::fn::models::BSP_GeomMeshPart_BuildTree + 0x331);  // _free_00bf6989
     edi = word50;
     esi = word4C;
     ebp = word48;
@@ -298,7 +298,7 @@ at724FFF:
 }
 
 x32::Rep rows[] = {
-    {0x724CE0, "auto_scene", "GeomMeshPart_BuildTree", enter_724CE0},
+    {s32(game::exe::fn::models::BSP_GeomMeshPart_BuildTree), "auto_scene", "GeomMeshPart_BuildTree", enter_724CE0},
 };
 const bool installed = install(rows);
 }  // namespace

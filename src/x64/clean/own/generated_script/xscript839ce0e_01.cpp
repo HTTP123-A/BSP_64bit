@@ -11,7 +11,7 @@ void function_839CE0(SettingsRecord30* settingsRecord30, SettingsRecord30* setti
 }
 
 x32::Rep rows[] = {
-    {0x839CE0, "auto_script", "function_839CE0", GAME_CDECL(function_839CE0)},
+    {EXE_ROW(fn::script::fn_839CE0), "auto_script", "function_839CE0", GAME_CDECL(function_839CE0)},
 };
 extern "C" const x32::Fn k3a_00839CE0 = GAME_CDECL(function_839CE0); extern "C" void k3_00839CE0(x32::Cpu& c) { k3a_00839CE0(c); }   // K3 direct target
 const bool installed = install(rows);

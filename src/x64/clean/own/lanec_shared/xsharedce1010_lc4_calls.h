@@ -4,8 +4,8 @@
 #include "xsharedce1010_lc4_types.h"
 
 namespace game::xsharedce1010_lc4 {
-constexpr u32 kFunction_TaggedLeaf_NoOp = 0xB94B20;
+constexpr u32 kFunction_TaggedLeaf_NoOp = game::exe::fn::other::BSP_TaggedLeaf_NoOp_00b94b20;
 namespace exe {
-inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF7C6E, 0, {a1, a2, a3, a4}); }
+inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 }
 }

@@ -60,8 +60,8 @@ void ShipPartClassRegistry_Destruct(ShipPartClassRegistry* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4AE990, "auto_ships", "ShipPartClassRegistry_Construct", GAME_MEMBER(ShipPartClassRegistry_Construct)},
-    {0x4AEA00, "auto_ships", "ShipPartClassRegistry_Destruct", GAME_MEMBER(ShipPartClassRegistry_Destruct)},
+    {EXE_ROW(fn::ships::ShipPartClassRegistry_Construct), "auto_ships", "ShipPartClassRegistry_Construct", GAME_MEMBER(ShipPartClassRegistry_Construct)},
+    {EXE_ROW(fn::ships::ShipPartClassRegistry_Destruct), "auto_ships", "ShipPartClassRegistry_Destruct", GAME_MEMBER(ShipPartClassRegistry_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

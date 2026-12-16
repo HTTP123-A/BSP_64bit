@@ -45,9 +45,9 @@ void function_963320(Object_4* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9632C0, "auto_ships", "function_9632C0", GAME_MEMBER(function_9632C0)},
-    {0x963310, "auto_ships", "thunk_STL_inst", GAME_MEMBER(thunk_STL_inst)},
-    {0x963320, "auto_ships", "function_963320", GAME_MEMBER(function_963320)},
+    {EXE_ROW(fn::ships::fn_9632C0), "auto_ships", "function_9632C0", GAME_MEMBER(function_9632C0)},
+    {EXE_ROW(fn::ships::thunk_STL_inst), "auto_ships", "thunk_STL_inst", GAME_MEMBER(thunk_STL_inst)},
+    {EXE_ROW(fn::ships::fn_963320), "auto_ships", "function_963320", GAME_MEMBER(function_963320)},
 };
 extern "C" const x32::Fn k3a_009632C0 = GAME_MEMBER(function_9632C0); extern "C" void k3_009632C0(x32::Cpu& c) { k3a_009632C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00963320 = GAME_MEMBER(function_963320); extern "C" void k3_00963320(x32::Cpu& c) { k3a_00963320(c); }   // K3 direct target

@@ -63,7 +63,7 @@ void function_946A80() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -200,17 +200,17 @@ void SpawnManager_RequeueRequest(SpawnManager* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x946570, "auto_mission", "spawn_member_make_heap", GAME_REGISTERS(spawn_member_make_heap)},
-    {0x946610, "auto_mission", "spawn_member_median3", GAME_REGISTERS(spawn_member_median3)},
-    {0x9466A0, "auto_mission", "record_uninit_copy", GAME_REGISTERS(record_uninit_copy)},
-    {0x946A80, "auto_mission", "function_946A80", GAME_STDCALL(function_946A80)},
-    {0x946C00, "auto_mission", "function_946C00", GAME_CDECL(function_946C00)},
-    {0x946C80, "auto_mission", "record_uninit_fill_n", GAME_REGISTERS(record_uninit_fill_n)},
-    {0x946DD0, "auto_mission", "spawn_member_median", GAME_REGISTERS(spawn_member_median)},
-    {0x947680, "auto_mission", "spawn_member_insertion_sort", GAME_REGISTERS(spawn_member_insertion_sort)},
-    {0x947750, "auto_mission", "spawn_member_sort_heap", GAME_REGISTERS(spawn_member_sort_heap)},
-    {0x947810, "auto_mission", "function_947810", GAME_MEMBER(function_947810)},
-    {0x9478B0, "auto_mission", "SpawnManager_RequeueRequest", GAME_MEMBER(SpawnManager_RequeueRequest)},
+    {EXE_ROW(fn::mission::spawn_member_make_heap), "auto_mission", "spawn_member_make_heap", GAME_REGISTERS(spawn_member_make_heap)},
+    {EXE_ROW(fn::other::spawn_member_median3_00946610), "auto_mission", "spawn_member_median3", GAME_REGISTERS(spawn_member_median3)},
+    {EXE_ROW(fn::app::record_uninit_copy_009466a0), "auto_mission", "record_uninit_copy", GAME_REGISTERS(record_uninit_copy)},
+    {EXE_ROW(fn::mission::fn_946A80), "auto_mission", "function_946A80", GAME_STDCALL(function_946A80)},
+    {EXE_ROW(fn::mission::fn_946C00), "auto_mission", "function_946C00", GAME_CDECL(function_946C00)},
+    {EXE_ROW(fn::app::record_uninit_fill_n_00946c80), "auto_mission", "record_uninit_fill_n", GAME_REGISTERS(record_uninit_fill_n)},
+    {EXE_ROW(fn::other::spawn_member_median_00946dd0), "auto_mission", "spawn_member_median", GAME_REGISTERS(spawn_member_median)},
+    {EXE_ROW(fn::mission::spawn_member_insertion_sort), "auto_mission", "spawn_member_insertion_sort", GAME_REGISTERS(spawn_member_insertion_sort)},
+    {EXE_ROW(fn::mission::spawn_member_sort_heap), "auto_mission", "spawn_member_sort_heap", GAME_REGISTERS(spawn_member_sort_heap)},
+    {EXE_ROW(fn::mission::fn_947810), "auto_mission", "function_947810", GAME_MEMBER(function_947810)},
+    {EXE_ROW(fn::mission::SpawnManager_RequeueRequest), "auto_mission", "SpawnManager_RequeueRequest", GAME_MEMBER(SpawnManager_RequeueRequest)},
 };
 extern "C" const x32::Fn k3a_00946610 = GAME_REGISTERS(spawn_member_median3); extern "C" void k3_00946610(x32::Cpu& c) { k3a_00946610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00946A80 = GAME_STDCALL(function_946A80); extern "C" void k3_00946A80(x32::Cpu& c) { k3a_00946A80(c); }   // K3 direct target

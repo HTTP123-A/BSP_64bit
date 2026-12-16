@@ -22,7 +22,7 @@ s32 function_CC8980() {
 
 // CC89A0
 s32 function_CC89A0() {
-    call(imported(kImport_InitializeCriticalSectionAndSpinCount), 0, {0x109ECD8u, 10000});
+    call(imported(kImport_InitializeCriticalSectionAndSpinCount), 0, {game::exe::var::data::data_109ECD8, 10000});
     return exe::function_BF6FF5(kFunction_CD9230);
 }
 
@@ -32,11 +32,11 @@ s32 function_CC89E0() {
 }
 
 x32::Rep rows[] = {
-    {0xC1B9F5, "lanec_shared", "function_C1B9F5", GAME_STDCALL(function_C1B9F5)},
-    {0xCC8970, "lanec_shared", "function_CC8970", GAME_STDCALL(function_CC8970)},
-    {0xCC8980, "lanec_shared", "function_CC8980", GAME_STDCALL(function_CC8980)},
-    {0xCC89A0, "lanec_shared", "function_CC89A0", GAME_STDCALL(function_CC89A0)},
-    {0xCC89E0, "lanec_shared", "function_CC89E0", GAME_STDCALL(function_CC89E0)},
+    {EXE_ROW(fn::shared::fn_C1B9F5), "lanec_shared", "function_C1B9F5", GAME_STDCALL(function_C1B9F5)},
+    {EXE_ROW(fn::shared::function_CC8970), "lanec_shared", "function_CC8970", GAME_STDCALL(function_CC8970)},
+    {EXE_ROW(fn::shared::function_CC8980), "lanec_shared", "function_CC8980", GAME_STDCALL(function_CC8980)},
+    {EXE_ROW(fn::shared::function_CC89A0), "lanec_shared", "function_CC89A0", GAME_STDCALL(function_CC89A0)},
+    {EXE_ROW(fn::shared::function_CC89E0), "lanec_shared", "function_CC89E0", GAME_STDCALL(function_CC89E0)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -30,7 +30,7 @@ void function_A40AD0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -95,7 +95,7 @@ u8 KeyCharMap_Translate(KeyCharMap* self, s32 value) {
         auto* child_C = self->field_C.get();
         value2 = 0u;
         do {
-            auto* p = child_C ? child_C : pointer<u8>(0xF8BC02);
+            auto* p = child_C ? child_C : pointer<u8>(game::exe::var::data::data_F8BC02);
             if (p[s32(value2)] == u8(value3)) break;
             ++value2;
         } while (value2 < value_8);
@@ -196,18 +196,18 @@ float Terrain_ZeroSample(u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x9FE080, "auto_scene", "Entity_IsGroupableCombatant", GAME_MEMBER(Entity_IsGroupableCombatant)},
-    {0x9FE0B0, "auto_scene", "Entity_IsStaticInstallation", GAME_MEMBER(Entity_IsStaticInstallation)},
-    {0xA40AD0, "auto_scene", "function_A40AD0", GAME_STDCALL(function_A40AD0)},
-    {0xA77EF0, "auto_scene", "DialogChannelRecord_Copy", GAME_MEMBER(DialogChannelRecord_Copy)},
-    {0xA78DC0, "auto_scene", "DialogChannelRecords_Reserve", GAME_MEMBER(DialogChannelRecords_Reserve)},
-    {0xA791D0, "auto_scene", "DialogStreamTable_Destroy", GAME_MEMBER(DialogStreamTable_Destroy)},
-    {0xA96450, "auto_scene", "KeyCharMap_Translate", GAME_MEMBER(KeyCharMap_Translate)},
-    {0xA9ABD0, "auto_scene", "Node_HierarchyFactor", GAME_MEMBER(Node_HierarchyFactor)},
-    {0xA9F0B0, "auto_scene", "StringMapNodePool_Allocate", GAME_MEMBER(StringMapNodePool_Allocate)},
-    {0xA9F460, "auto_scene", "NativeString_CopyConstruct", GAME_MEMBER(NativeString_CopyConstruct)},
-    {0xAB7100, "auto_scene", "TMPL_NodeRefRelease", GAME_MEMBER(TMPL_NodeRefRelease)},
-    {0xAD56E0, "auto_scene", "Terrain_ZeroSample", GAME_STDCALL(Terrain_ZeroSample)},
+    {EXE_ROW(fn::scene::Entity_IsGroupableCombatant), "auto_scene", "Entity_IsGroupableCombatant", GAME_MEMBER(Entity_IsGroupableCombatant)},
+    {EXE_ROW(fn::mission::isFixed), "auto_scene", "Entity_IsStaticInstallation", GAME_MEMBER(Entity_IsStaticInstallation)},
+    {EXE_ROW(fn::scene::fn_A40AD0), "auto_scene", "function_A40AD0", GAME_STDCALL(function_A40AD0)},
+    {EXE_ROW(fn::other::BSP_DialogChannelRecord_Copy), "auto_scene", "DialogChannelRecord_Copy", GAME_MEMBER(DialogChannelRecord_Copy)},
+    {EXE_ROW(fn::other::BSP_DialogChannelRecords_Reserve), "auto_scene", "DialogChannelRecords_Reserve", GAME_MEMBER(DialogChannelRecords_Reserve)},
+    {EXE_ROW(fn::scene::DialogStreamTable_Destroy), "auto_scene", "DialogStreamTable_Destroy", GAME_MEMBER(DialogStreamTable_Destroy)},
+    {EXE_ROW(fn::other::BSP_KeyCharMap_Translate), "auto_scene", "KeyCharMap_Translate", GAME_MEMBER(KeyCharMap_Translate)},
+    {EXE_ROW(fn::menu::visibilityOfNode), "auto_scene", "Node_HierarchyFactor", GAME_MEMBER(Node_HierarchyFactor)},
+    {EXE_ROW(fn::other::BSP_StringMapNodePool_Allocate), "auto_scene", "StringMapNodePool_Allocate", GAME_MEMBER(StringMapNodePool_Allocate)},
+    {EXE_ROW(fn::other::BSP_NativeString_CopyConstruct_00a9f460), "auto_scene", "NativeString_CopyConstruct", GAME_MEMBER(NativeString_CopyConstruct)},
+    {EXE_ROW(fn::scene::TMPL_NodeRefRelease), "auto_scene", "TMPL_NodeRefRelease", GAME_MEMBER(TMPL_NodeRefRelease)},
+    {EXE_ROW(fn::scene::Terrain_ZeroSample), "auto_scene", "Terrain_ZeroSample", GAME_STDCALL(Terrain_ZeroSample)},
 };
 extern "C" const x32::Fn k3a_00A40AD0 = GAME_STDCALL(function_A40AD0); extern "C" void k3_00A40AD0(x32::Cpu& c) { k3a_00A40AD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A77EF0 = GAME_MEMBER(DialogChannelRecord_Copy); extern "C" void k3_00A77EF0(x32::Cpu& c) { k3a_00A77EF0(c); }   // K3 direct target

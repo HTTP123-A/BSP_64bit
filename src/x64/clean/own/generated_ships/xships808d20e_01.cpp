@@ -20,8 +20,8 @@ void SensorClassRegistry_Destruct(SensorClassRegistry* self) {
 }
 
 x32::Rep rows[] = {
-    {0x808D20, "auto_ships", "SensorClassTable_Destruct", GAME_MEMBER(SensorClassTable_Destruct)},
-    {0x808E40, "auto_ships", "SensorClassRegistry_Destruct", GAME_MEMBER(SensorClassRegistry_Destruct)},
+    {EXE_ROW(fn::ships::SensorClassTable_Destruct), "auto_ships", "SensorClassTable_Destruct", GAME_MEMBER(SensorClassTable_Destruct)},
+    {EXE_ROW(fn::ships::SensorClassRegistry_Destruct), "auto_ships", "SensorClassRegistry_Destruct", GAME_MEMBER(SensorClassRegistry_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

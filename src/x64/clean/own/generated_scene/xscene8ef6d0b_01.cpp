@@ -45,7 +45,7 @@ at8EF710:
 at8EF712:
     setLow(ecx, memory<u8>(ecx + 1));
     if (u8(ecx) == 0) goto at8EF723;
-    enter(c, entry - 4, 0x8EF6A0u, 0x8EF71Eu);  // HexDigit_Value
+    enter(c, entry - 4, game::exe::fn::other::BSP_HexDigit_Value, game::exe::fn::other::BSP_SceneProperty_ParseHexByte + 0x4E);  // HexDigit_Value
     setLow(ebx, u8(ebx) << 4);
     setLow(ebx, u8(ebx) | u8(eax));
 at8EF723:
@@ -55,7 +55,7 @@ at8EF723:
 }
 
 x32::Rep rows[] = {
-    {0x8EF6D0, "auto_scene", "SceneProperty_ParseHexByte", enter_8EF6D0},
+    {s32(game::exe::fn::other::BSP_SceneProperty_ParseHexByte), "auto_scene", "SceneProperty_ParseHexByte", enter_8EF6D0},
 };
 const bool installed = install(rows);
 }  // namespace

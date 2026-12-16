@@ -28,7 +28,7 @@ inline float WrapOnce(float d) {
 }
 }  // namespace k
 
-enum : u32 { kGameTuning = 0x0042E740 };
+enum : u32 { kGameTuning = int(::game::exe::fn::settings::tuning) };
 template <class E> double rd(E& e, u32 a) { const uint64_t q = uint64_t(e.r32(a)) | uint64_t(e.r32(a + 4)) << 32; double d; std::memcpy(&d, &q, 8); return d; }
 
 // 0042F800 thiscall(chaseCam, dt), ret 4: plane chase camera offsets / roll (plane = [cam+388h], tuning = GameTuning singleton).
@@ -47,7 +47,7 @@ template <class E> void PlaneChaseUpdateOffsets_42F800(E& e, u32 s, float dtf) {
         if (mode == 4 || mode == 5) {
             const float x = e.rf(p + 0x9B4);
             if (3.0f > x) {
-                const float r = InterpolateClamped(1.0f, e.rf(0x00CE3D30), 4.0f, 0.0f, x);
+                const float r = InterpolateClamped(1.0f, e.rf(int(::game::exe::var::rdata::rdata_CE3D30)), 4.0f, 0.0f, x);
                 const float v = float(double(r) * e.rf(e.r32(p + 0x538) + 0x200));
                 e.wf(s + 0x3EC, MaxFloat(e.rf(s + 0x3EC), v));
             }
@@ -124,8 +124,8 @@ template <class E> void NormalizeWithFloor_42B260(E& e, u32 v) {
     const float len = double(l2) > 1e-10 ? float(std::sqrt(double(l2))) : float(1e-05);
     e.wf(v, float(double(x) / len)); e.wf(v + 4, float(double(y) / len)); e.wf(v + 8, float(double(z) / len));
 }
-enum : u32 { kRefreshWorld = 0x00414DB0, kInvalidatePose = 0x0042ED50, kSpatialIndex = 0x0042E630, kQuerySegment = 0x0098ADD0,
-             kOrthonormalizeRows = 0x0085DC80 };
+enum : u32 { kRefreshWorld = ::game::exe::fn::entity::refreshWorld, kInvalidatePose = ::game::exe::fn::entity::forgetWorld, kSpatialIndex = ::game::exe::fn::hit::space, kQuerySegment = ::game::exe::fn::hit::lineThroughTree,
+             kOrthonormalizeRows = int(::game::exe::fn::math::makeSquare) };
 template <class E> void EnsureWorld(E& e, u32 ent) { if (!e.r8(ent + 0xC8)) e.call(kRefreshWorld, ent); }
 // tail shared by the camera-mode steps: invalidate the child poses, refresh, publish the pose to the camera (vt +34h)
 template <class E> void ModePublishPose(E& e, u32 s) {
@@ -152,26 +152,26 @@ template <class E> void TorpedoCamStep_430020(E& e, u32 s, float dt) {
         EnsureWorld(e, t);
         e.wf(dir, e.rf(t + 0xEC)); e.wf(dir + 4, 0.0f); e.wf(dir + 8, e.rf(t + 0xF4));
         NormalizeWithFloor_42B260(e, dir);
-        const double back = e.rf(0x00E08080);
+        const double back = e.rf(int(::game::exe::var::data::data_E08080));
         Lx = float(Lx - float(e.rf(dir) * back)); Ly = float(Ly - float(back * e.rf(dir + 4))); Lz = float(Lz - float(back * e.rf(dir + 8)));
-        Ly = 0.0f > Ly ? e.rf(0x00E08084) : float(double(Ly) + e.rf(0x00E08084));
+        Ly = 0.0f > Ly ? e.rf(int(::game::exe::var::data::data_E08084)) : float(double(Ly) + e.rf(int(::game::exe::var::data::data_E08084)));
     } else {
         Lx = e.rf(s + 0x39C); Lz = e.rf(s + 0x3A4);
         e.wf(dir, e.rf(s + 0x94)); e.wf(dir + 4, 0.0f); e.wf(dir + 8, e.rf(s + 0x9C));
         NormalizeWithFloor_42B260(e, dir);
         Lx = float(Lx - float(e.rf(dir) * 100.0)); Lz = float(Lz - float(e.rf(dir + 8) * 100.0));
-        Ly = e.rf(0x00CE38C8);
+        Ly = e.rf(int(::game::exe::var::rdata::rdata_CE38C8));
     }
     if (dt > 0.0f) {
-        const float kStep = e.rf(0x00E08074);
+        const float kStep = e.rf(int(::game::exe::var::data::data_E08074));
         float rem = dt;
         do {
             const float step = rem > kStep ? kStep : rem;
-            const float a = float(double(e.rf(0x00E08078)) * step / kStep);
+            const float a = float(double(e.rf(int(::game::exe::var::data::data_E08078))) * step / kStep);
             const float A4 = e.rf(s + 0xA4), A8 = e.rf(s + 0xA8), AC = e.rf(s + 0xAC);
             const u32 rec = e.local(0x58), seg = e.local(0x18);
             HitRecordReset_470470(e, rec);
-            e.wf(seg, A4); e.wf(seg + 4, e.rf(0x00E08084)); e.wf(seg + 8, AC);                       // start
+            e.wf(seg, A4); e.wf(seg + 4, e.rf(int(::game::exe::var::data::data_E08084))); e.wf(seg + 8, AC);                       // start
             e.wf(seg + 12, e.rf(s + 0x39C)); e.wf(seg + 16, e.rf(s + 0x3A0)); e.wf(seg + 20, e.rf(s + 0x3A4));   // end
             const u32 sp = e.call(kSpatialIndex, 0);
             if (u8(e.call(kQuerySegment, sp, {seg, seg + 12, 0, rec, 0}))) {
@@ -183,7 +183,7 @@ template <class E> void TorpedoCamStep_430020(E& e, u32 s, float dt) {
                 }
             }
             const float n3a8 = Approach(e.rf(s + 0x3A8), Lx, a); e.wf(s + 0x3A8, n3a8);
-            const double k04 = e.rf(0x00E0807C);
+            const double k04 = e.rf(int(::game::exe::var::data::data_E0807C));
             const float n3ac = Approach(e.rf(s + 0x3AC), Ly, k04); e.wf(s + 0x3AC, n3ac);
             const float n3b0 = Approach(e.rf(s + 0x3B0), Lz, a); e.wf(s + 0x3B0, n3b0);
             const float f94 = e.rf(s + 0x94), f98 = e.rf(s + 0x98), f9c = e.rf(s + 0x9C);
@@ -191,7 +191,7 @@ template <class E> void TorpedoCamStep_430020(E& e, u32 s, float dt) {
             const float nA4 = Approach(A4, n3a8, a), nA8 = Approach(A8, n3ac, k04), nAC = Approach(AC, n3b0, a);
             e.wf(seg, e.rf(s + 0x39C));
             float ty = e.rf(s + 0x3A0);
-            e.wf(seg + 4, 0.0f > ty ? e.rf(0x00E08084) : ty + e.rf(0x00E08084));
+            e.wf(seg + 4, 0.0f > ty ? e.rf(int(::game::exe::var::data::data_E08084)) : ty + e.rf(int(::game::exe::var::data::data_E08084)));
             e.wf(seg + 8, e.rf(s + 0x3A4));
             e.wf(seg, e.rf(seg) - nA4); e.wf(seg + 4, e.rf(seg + 4) - nA8); e.wf(seg + 8, e.rf(seg + 8) - nAC);
             NormalizeWithFloor_42B260(e, seg);
@@ -251,8 +251,8 @@ template <class E> float Length_42B2F0(E& e, u32 v) {
 template <class E> u32 MatSetForwardUp_42D5A0(E& e, u32 m, u32 fwd, u32 up) {
     e.wv(m + 0x20, e.rv(fwd)); e.wv(m + 0x10, e.rv(up)); e.call(kOrthonormalizeRows, m); return m;
 }
-enum : u32 { kUpdateFocus = 0x0042DCD0, kExtractAngles = 0x0042D2E0, kGameSettings = 0x00424C40, kApplyZoom = 0x0042C610,
-             kApplyShake = 0x004329D0, kWorldUp = 0x00F8758C };
+enum : u32 { kUpdateFocus = ::game::exe::fn::camera::BSP_CameraMover_UpdateFocus, kExtractAngles = ::game::exe::fn::matrix::extractNormalizedBasisAngles, kGameSettings = ::game::exe::fn::settings::get, kApplyZoom = ::game::exe::fn::camera::BSP_CameraMover_ApplyZoom,
+             kApplyShake = ::game::exe::fn::camera::BSP_CameraMover_ApplyShakeAndPublishPose, kWorldUp = int(::game::exe::var::data::data_F8758C) };
 
 // 00432ED0 thiscall(capCam, dt), ret 4: ship captain camera. Ship [cam+3ACh], profile [ship+538h]. Matrix +2B8h = yaw(+384h) x
 //  ship heading (or the plain yaw once +3F4h is set), pitch +388h (negative before the offset, positive after), eye offset
@@ -364,7 +364,7 @@ template <class E> void TransformAffinePoint_4142E0(E& e, u32 p, u32 out, u32 M)
 }
 // 0042D5E0 thiscall(m, fwd*) ret 4 -> eax m: row +20h = fwd, then OrthonormalizeBasisRows
 template <class E> u32 MatSetForward_42D5E0(E& e, u32 m, u32 fwd) { e.wv(m + 0x20, e.rv(fwd)); e.call(kOrthonormalizeRows, m); return m; }
-enum : u32 { kPlaceSurfaced = 0x00433800, kPlaceSubmerged = 0x00433CB0, kRefreshNodeWorld = 0x00B6DB70 };
+enum : u32 { kPlaceSurfaced = ::game::exe::fn::render::BSP_SubmarineCamera_PlaceSurfaced, kPlaceSubmerged = ::game::exe::fn::ships::BSP_SubmarineCamera_PlaceSubmerged, kRefreshNodeWorld = int(::game::exe::fn::node::refreshWorld) };
 
 // 00434140 thiscall(subCam, dt), ret 4: submarine camera. Mode +40Ch: 2 periscope (pitch clamp +-0.20944, matrix =
 //  RotX(-pitch) RotY(-yaw) ship, eye = node[+3F4h] point +3F8h, y + 2 (x1.1 when > 0)); 0 surfaced / 1 submerged with
@@ -389,8 +389,8 @@ template <class E> void SubCamStep_434140(E& e, u32 s, float dt) {
         if (mode == 2) {
             const float p = e.rf(s + 0x388);
             float c = p;
-            if (-0.20943951606750488 > double(p)) c = e.rf(0x00CE3E08);
-            else if (double(p) > 0.20943951606750488) c = e.rf(0x00CE3DF8);
+            if (-0.20943951606750488 > double(p)) c = e.rf(int(::game::exe::var::rdata::rdata_CE3E08));
+            else if (double(p) > 0.20943951606750488) c = e.rf(int(::game::exe::var::text::PwV));
             e.wf(s + 0x388, c);
             EnsureWorld(e, ship);
             e.wf(ang, -0.0f - e.rf(s + 0x384));
@@ -407,14 +407,14 @@ template <class E> void SubCamStep_434140(E& e, u32 s, float dt) {
             e.wf(s + 0x2E8, e.rf(v)); e.wf(s + 0x2EC, y); e.wf(s + 0x2F0, e.rf(v + 8));
         } else {
             const float d0 = float(double(e.rf(ship + 0x1204)) + 2.0);
-            const float dl = -8.0 > double(d0) ? e.rf(0x00CE3CC8) : d0;
+            const float dl = -8.0 > double(d0) ? e.rf(int(::game::exe::var::rdata::rdata_CE3CC8)) : d0;
             if (mode == 0) { if (double(dl) - 0.5 > double(Y)) e.w32(s + 0x40C, 1); }
             else if (mode == 1) { if (double(Y) > double(dl) + 0.5) e.w32(s + 0x40C, 0); }
             if (e.r32(s + 0x40C)) {
                 e.call(kPlaceSubmerged, s, {bf(dt), 1});
             } else {
                 e.call(kPlaceSurfaced, s, {bf(dt)});
-                const double cmax = rd(e, 0x00CE3DE0) + dl;   // qword constant
+                const double cmax = rd(e, int(::game::exe::var::rdata::rdata_CE3DE0)) + dl;   // qword constant
                 if (cmax > double(Y)) {
                     const float t = InterpolateClamped(float(double(dl) + 0.5), 0.0f, float(cmax), 1.0f, Y);
                     const float Ps[3] = {e.rf(s + 0x2E8), e.rf(s + 0x2EC), e.rf(s + 0x2F0)};
@@ -444,8 +444,8 @@ template <class E> void SubCamStep_434140(E& e, u32 s, float dt) {
     if (e.r8(s + 0x405)) {
         const float x = e.rf(s + 0x408), y = e.rf(s + 0x2EC);
         float lim;
-        if (x > 0.0f) lim = 3.0 > double(x) ? e.rf(0x00CE3854) : x;
-        else lim = e.rf(0x00CE3DD0);
+        if (x > 0.0f) lim = 3.0 > double(x) ? e.rf(int(::game::exe::var::rdata::rdata_CE3854)) : x;
+        else lim = e.rf(int(::game::exe::var::rdata::rdata_CE3DD0));
         e.wf(s + 0x2EC, y > lim ? y : lim);
     }
     if (e.r8(s + 0x380)) { MatCopy_4134F0(e, s + 0x74, s + 0x2B8); e.call(kApplyShake, s, {bf(dt)}); }
@@ -455,7 +455,7 @@ template <class E> void SubCamStep_434140(E& e, u32 s, float dt) {
 // 0059AB10 thiscall(map, dt) ret 4: zoom animation +84h in [0, 1], direction +88h (1 = zooming in), flips at the ends
 template <class E> void MapAnimateZoom_59AB10(E& e, u32 m, float dt) {
     const u8 in = e.r8(m + 0x88);
-    const double K = rd(e, 0x00CE3D78);
+    const double K = rd(e, int(::game::exe::var::rdata::rdata_CE3D78));
     float v = in ? float(dt * K + e.rf(m + 0x84)) : float(e.rf(m + 0x84) - dt * K);
     e.wf(m + 0x84, v);
     if (!in && 0.0f > v) e.wf(m + 0x84, 0.0f);
@@ -465,7 +465,7 @@ template <class E> void MapAnimateZoom_59AB10(E& e, u32 m, float dt) {
 }
 // 0059ABC0 thiscall(map) -> st0: +5BCh x {0.8, 0.7, 0.6, 0.5}[mode +2Ch], 0.5 past 3
 template <class E> float MapZoomScaleForMode_59ABC0(E& e, u32 m) {
-    static const u32 kq[4] = {0x00CE3D40, 0x00CEFFA0, 0x00CEFF98, 0x00D7A280};
+    static constexpr u32 kq[4] = {int(::game::exe::var::rdata::rdata_CE3D40), int(::game::exe::var::rdata::rdata_CEFFA0), int(::game::exe::var::rdata::rdata_CEFF98), int(::game::exe::var::rdata::rdata_D7A280)};
     const u32 mode = e.r32(m + 0x2C);
     return float(e.rf(m + 0x5BC) * rd(e, kq[mode > 3 ? 3 : mode]));
 }
@@ -481,19 +481,19 @@ template <class E> float RecipLength2_419260(E& e, u32 v) {
 //  +54Ch/+550h), clamped to the visible frame (x: [c1 + 1/48, c2 - 1/48] by widescreen, y: [0.0778, 0.9222]), out.z = 110;
 //  angle = signed acos of the direction from the clamped to the real point vs (0, -1) (edge arrow rotation).
 template <class E> void MapWorldToClampedPoint_59F7C0(E& e, u32 m, u32 pos, u32 out, u32 angOut) {
-    const bool ws = e.r8(e.r32(0x0109CF04) + 0xD) != 0;
-    const double k = rd(e, 0x00CF0000);
-    const float c1 = float(rd(e, ws ? 0x00CEFFA8 : 0x00D7A270)), c2 = float(rd(e, ws ? 0x00CEFFB8 : 0x00CEFFB0));
+    const bool ws = e.r8(e.r32(int(::game::exe::var::application)) + 0xD) != 0;
+    const double k = rd(e, int(::game::exe::var::rdata::rdata_CF0000));
+    const float c1 = float(rd(e, ws ? int(::game::exe::var::rdata::rdata_CEFFA8) : int(::game::exe::var::rdata::rdata_D7A270))), c2 = float(rd(e, ws ? int(::game::exe::var::rdata::rdata_CEFFB8) : int(::game::exe::var::rdata::rdata_CEFFB0)));
     const float xmin = float(c1 + k), xmax = float(c2 - k);
-    auto mx = [&] { return float((double(e.rf(pos)) - e.rf(m + 0x54C)) / e.rf(m + 0x30) + e.rf(0x00E08890)); };
-    auto my = [&] { return float((double(e.rf(m + 0x550)) - e.rf(pos + 8)) / e.rf(m + 0x34) + e.rf(0x00E08894)); };
-    e.wf(out, mx()); e.wf(out + 8, e.rf(0x00CEFFFC)); e.wf(out + 4, my()); e.wf(angOut, 0.0f);
+    auto mx = [&] { return float((double(e.rf(pos)) - e.rf(m + 0x54C)) / e.rf(m + 0x30) + e.rf(int(::game::exe::var::data::mapOriginX))); };
+    auto my = [&] { return float((double(e.rf(m + 0x550)) - e.rf(pos + 8)) / e.rf(m + 0x34) + e.rf(int(::game::exe::var::data::mapOriginY))); };
+    e.wf(out, mx()); e.wf(out + 8, e.rf(int(::game::exe::var::rdata::rdata_CEFFFC))); e.wf(out + 4, my()); e.wf(angOut, 0.0f);
     const float X = e.rf(out);
     if (xmin > X) e.wf(out, xmin);
     else if (X > xmax) e.wf(out, xmax);
     const float Y = e.rf(out + 4);
-    if (e.rf(0x00CEFFF8) > Y) e.wf(out + 4, e.rf(0x00CEFFF8));
-    else if (double(Y) > rd(e, 0x00CEFFF0)) e.wf(out + 4, e.rf(0x00CEFFEC));
+    if (e.rf(int(::game::exe::var::rdata::rdata_CEFFF8)) > Y) e.wf(out + 4, e.rf(int(::game::exe::var::rdata::rdata_CEFFF8)));
+    else if (double(Y) > rd(e, int(::game::exe::var::rdata::rdata_CEFFF0))) e.wf(out + 4, e.rf(int(::game::exe::var::rdata::rdata_CEFFEC)));
     const float cx = e.rf(out), cy = e.rf(out + 4);
     const float ux = mx(), uy = my();
     const u32 mk = e.mark(), v = e.local(8);
@@ -509,21 +509,21 @@ template <class E> void MapWorldToClampedPoint_59F7C0(E& e, u32 m, u32 pos, u32 
 // 0078CFF0 thiscall(env, cam, dt) ret 8: push the environment to the camera: water particles, light beams, clear colour,
 //  fog owner [cam+184h] colours/scalars, ocean wave field (dt x 0.1). Both colour branches of the exe are identical.
 template <class E> void EnvApplyToCamera_78CFF0(E& e, u32 env, u32 cam, float dt) {
-    if (const u32 p = e.r32(env + 0xB0)) e.call(0x00BA40F0, p, {cam, bf(dt)});                                // OceanWaterParticles_Update
-    if (const u32 b = e.r32(env + 0xAC)) e.call(0x00BA2FF0, b, {cam, e.r32(e.r32(kScene) + 0x64C)});        // OceanBeams_Update
+    if (const u32 p = e.r32(env + 0xB0)) e.call(::game::exe::fn::ocean::BSP_OceanWaterParticles_Update, p, {cam, bf(dt)});                                // OceanWaterParticles_Update
+    if (const u32 b = e.r32(env + 0xAC)) e.call(::game::exe::fn::ocean::BSP_OceanBeams_Update, b, {cam, e.r32(e.r32(kScene) + 0x64C)});        // OceanBeams_Update
     const u32 mk = e.mark(), argb = e.local(4);
-    e.call(0x004FB850, argb, {env + 0x84});                 // Color_ConvertFloatRgbaToArgb (exe writes into its own arg slot)
-    e.call(0x00B6FE50, cam, {e.r32(argb)});                 // Camera_SetClearColorWord
+    e.call(::game::exe::fn::ocean::packColour, argb, {env + 0x84});                 // Color_ConvertFloatRgbaToArgb (exe writes into its own arg slot)
+    e.call(::game::exe::fn::render::clearColour, cam, {e.r32(argb)});                 // Camera_SetClearColorWord
     e.release(mk);
     auto fog = [&] { return e.r32(cam + 0x184); };
-    e.call(0x00B84C40, fog(), {env + 0x34});
-    for (u32 i = 0; i < 4; i++) e.call(0x00B84FA0, fog(), {env + 0x44 + 16 * i, i});
-    static const u32 sc1[6][2] = {{0x00B84D00, 0x08}, {0x00B84D10, 0x0C}, {0x00B84D20, 0x10}, {0x00B84D40, 0x14}, {0x00B84D30, 0x18}, {0x00B84D50, 0x1C}};
+    e.call(::game::exe::fn::ocean::fogColour, fog(), {env + 0x34});
+    for (u32 i = 0; i < 4; i++) e.call(::game::exe::fn::ocean::fogDirection, fog(), {env + 0x44 + 16 * i, i});
+    static constexpr u32 sc1[6][2] = {{int(::game::exe::fn::ocean::fog68), 0x08}, {int(::game::exe::fn::ocean::fog6C), 0x0C}, {int(::game::exe::fn::ocean::fog70), 0x10}, {int(::game::exe::fn::ocean::fog78), 0x14}, {int(::game::exe::fn::ocean::fog74), 0x18}, {int(::game::exe::fn::ocean::fog7C), 0x1C}};
     for (auto& c : sc1) e.call(c[0], fog(), {e.r32(env + c[1])});
-    e.call(0x00B84C70, fog(), {env + 0x84});
-    static const u32 sc2[5][2] = {{0x00B84D60, 0x2C}, {0x00B84D80, 0x30}, {0x00B84DC0, 0x20}, {0x00B84DE0, 0x28}, {0x00B84E00, 0x24}};
+    e.call(::game::exe::fn::render::SystemFogOwner_SetUnderwaterColor18, fog(), {env + 0x84});
+    static constexpr u32 sc2[5][2] = {{int(::game::exe::fn::ocean::fog80), 0x2C}, {int(::game::exe::fn::ocean::fog84), 0x30}, {int(::game::exe::fn::ocean::fog88), 0x20}, {int(::game::exe::fn::ocean::fog8C), 0x28}, {int(::game::exe::fn::ocean::fog90), 0x24}};
     for (auto& c : sc2) e.call(c[0], fog(), {e.r32(env + c[1])});
-    e.call(0x00BA0090, e.r32(env + 0xA8), {cam, bf(float(double(dt) * 0.10000000149011612))});              // OceanWaveField_Update
+    e.call(::game::exe::fn::ocean::BSP_OceanWaveField_Update, e.r32(env + 0xA8), {cam, bf(float(double(dt) * 0.10000000149011612))});              // OceanWaveField_Update
 }
 
 // 00452BD0 thiscall(flare, rate, a2) ret 8: lens flare from the global camera [00E188B0]. Underwater (cam y <= 0): effect off.
@@ -532,11 +532,11 @@ template <class E> void EnvApplyToCamera_78CFF0(E& e, u32 env, u32 cam, float dt
 //  +4 approaches v^k (k = +1Ch) at rate x +14h, +8 approaches +4; intensity = (+8)^(1/k).
 template <class E> void LensFlareUpdate_452BD0(E& e, u32 fl, float a1, float a2) {
     using namespace k;
-    u32 cam = e.r32(0x00E188B0);
-    if (!(e.r8(cam + 0x5C) & 2)) { e.call(kRefreshNodeWorld, cam); cam = e.r32(0x00E188B0); }
+    u32 cam = e.r32(int(::game::exe::var::data::data_E188B0));
+    if (!(e.r8(cam + 0x5C) & 2)) { e.call(kRefreshNodeWorld, cam); cam = e.r32(int(::game::exe::var::data::data_E188B0)); }
     const float px = e.rf(cam + 0x120), py = e.rf(cam + 0x124), pz = e.rf(cam + 0x128);
-    const u32 fx = 0x00B0D020;
-    if (!(0.0f < py)) { e.call(fx, e.r32(0x00F8D39C), {0, 0, 0, 0, 0, bf(1.0f)}); return; }
+    const u32 fx = ::game::exe::fn::render::BSP_RenderService_SetLensEffect;
+    if (!(0.0f < py)) { e.call(fx, e.r32(int(::game::exe::var::ship::updateSubmarine)), {0, 0, 0, 0, 0, bf(1.0f)}); return; }
     if (!(e.r8(cam + 0x5C) & 2)) e.call(kRefreshNodeWorld, cam);
     const u32 mk = e.mark(), seg = e.local(32), rec = e.local(0x58), dir = e.local(16);
     const float wx = float(e.rf(cam + 0x110) * 10000.0), wy = float(e.rf(cam + 0x114) * 10000.0), wz = float(e.rf(cam + 0x118) * 10000.0);
@@ -554,7 +554,7 @@ template <class E> void LensFlareUpdate_452BD0(E& e, u32 fl, float a1, float a2)
         v = float((double(c114) * dy + double(c110) * dx) + double(dz) * c118);
         if (1.0f > v) v = 1.0f;
     } else {
-        const float q = float(double(e.rf(e.r32(0x00E188B0) + 0x1C4)) * 0.25);
+        const float q = float(double(e.rf(e.r32(int(::game::exe::var::data::data_E188B0)) + 0x1C4)) * 0.25);
         float best = float(std::cos(double(q)));
         u32 found = 0;
         for (u32 n = e.r32(e.r32(e.r32(kScene) + 0x19CC) + 0xD0); n; n = e.r32(n + 4)) {
@@ -565,14 +565,14 @@ template <class E> void LensFlareUpdate_452BD0(E& e, u32 fl, float a1, float a2)
             const float d = float((double(c114) * e.rf(dir + 4) + double(c110) * e.rf(dir)) + double(e.rf(dir + 8)) * c118);
             if (d > best) { best = d; found = ent; }
         }
-        if (found) { EnsureWorld(e, found); v = e.rf(0x00CE4BC8); }
+        if (found) { EnsureWorld(e, found); v = e.rf(int(::game::exe::var::rdata::rdata_CE4BC8)); }
         else if (0.0f > e.rf(dir + 4)) {
             const float sn = float(std::sin(double(-0.0f - c114)));
             const float y = float(double(py) / sn);
             if (!(1.0f <= y) && y == y) v = 1.0f;
-            else if (y > e.rf(0x00CE4BC8)) v = e.rf(0x00CE4BC8);
+            else if (y > e.rf(int(::game::exe::var::rdata::rdata_CE4BC8))) v = e.rf(int(::game::exe::var::rdata::rdata_CE4BC8));
             else v = (1.0f > y) ? 1.0f : y;
-        } else v = e.rf(0x00CE3D64);
+        } else v = e.rf(int(::game::exe::var::rdata::rdata_CE3D64));
     }
     auto powf_ = [](float x, float k) -> float {
         if (x == 0.0f) return 0.0f;
@@ -586,7 +586,7 @@ template <class E> void LensFlareUpdate_452BD0(E& e, u32 fl, float a1, float a2)
     const float n8 = Approach(e.rf(fl + 8), n4, rate); e.wf(fl + 8, n8);
     const float ik = float(1.0 / double(e.rf(fl + 0x1C)));
     const float sI = powf_(n8, ik);
-    e.call(fx, e.r32(0x00F8D39C), {1, bf(sI), bf(sI), bf(sI), bf(B44), bf(1.0f)});
+    e.call(fx, e.r32(int(::game::exe::var::ship::updateSubmarine)), {1, bf(sI), bf(sI), bf(sI), bf(B44), bf(1.0f)});
     HitRecordDestroy_4704B0(e, rec);
     e.release(mk);
 }
@@ -596,9 +596,9 @@ template <class E> void LensFlareUpdate_452BD0(E& e, u32 fl, float a1, float a2)
 //  rotates by the camera world 3x3 (+F0h rows). out rows = the 4 rays, w = 1. (Near points are rotated too, then dropped.)
 template <class E> void CameraFarCornerRays_B0EB10(E& e, u32 cam, u32 out) {
     const u32 mk = e.mark(), P = e.local(64), Inv = e.local(64), v = e.local(16), o = e.local(16);
-    const float n0 = e.rf(cam + 0x1D4), nearv = 0.5 > double(n0) ? e.rf(0x00CE3800) : n0;
-    const u32 persp = e.call(0x00B642F0, P, {e.r32(cam + 0x1C4), e.r32(cam + 0x1C8), bf(nearv), e.r32(cam + 0x1D8)});   // BuildPerspective
-    e.raw(0x00B632D0, Inv, persp, nullptr, 0, R_EAX);                                                             // InvertGeneral(ecx out, edx src)
+    const float n0 = e.rf(cam + 0x1D4), nearv = 0.5 > double(n0) ? e.rf(int(::game::exe::var::rdata::rdata_CE3800)) : n0;
+    const u32 persp = e.call(::game::exe::fn::cameraInput::perspective, P, {e.r32(cam + 0x1C4), e.r32(cam + 0x1C8), bf(nearv), e.r32(cam + 0x1D8)});   // BuildPerspective
+    e.raw(int(::game::exe::fn::cameraInput::inverse), Inv, persp, nullptr, 0, R_EAX);                                                             // InvertGeneral(ecx out, edx src)
     static const float corner[4][2] = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}};
     float pt[8][3];
     for (int i = 0; i < 4; i++) {

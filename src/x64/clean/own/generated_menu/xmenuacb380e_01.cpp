@@ -99,16 +99,16 @@ void GuiModel_DescribeProperties(GuiModel* self, Object_9* object) {
     Object_10 local{};
     local.field_0 = 0;
     s32 characters = self->field_10C.characters.address;
-    if (characters == 0) characters = 0xf8c0e4;
+    if (characters == 0) characters = game::exe::var::data::data_F8C0E4;
     local.field_4 = characters;
     callVirtual(object, 3, {0, kText_ModelName, local.field_0, local.field_4});
     s32 characters2 = self->field_114.characters.address;
     char local3[8]{};
     at<s32>(local3, 0) = 0;
-    at<s32>(local3, 4) = 0xce3a0c;
+    at<s32>(local3, 4) = game::exe::var::strings::empty;
     char local2[8]{};
     at<s32>(local2, 0) = 0;
-    if (characters2 == 0) characters2 = 0xf8c0e4;
+    if (characters2 == 0) characters2 = game::exe::var::data::data_F8C0E4;
     at<s32>(local2, 4) = characters2;
     if (!exe::TaggedValue_Equals(local2, local3)) {
         callVirtual(object, 3, {0, kText_ModelTextureOverride, at<s32>(local2, 0), at<s32>(local2, 4)});
@@ -209,7 +209,7 @@ void GuiModel_ReadProperties(GuiModel* self, Object_16* object) {
     auto* string = &self->field_10C;
     callVirtual(object, 4, {0, kText_ModelName, 0, string});
     auto* string2 = &self->field_114;
-    callVirtual(object, 3, {0, kText_ModelTextureOverride, 0, string2, 0, 0xce3a0c});
+    callVirtual(object, 3, {0, kText_ModelTextureOverride, 0, string2, 0, s32(game::exe::var::strings::empty)});
     Vec3 place{};
     place.x = 1.0f;
     place.y = 1.0f;
@@ -341,7 +341,7 @@ s32 GuiFrameBox_DescribeProperties(GuiFrameBox* self, Object_9* object) {
         at<s32>(local4, 0) = 0;
         at<s32>(local4, 4) = kText_GuiDefault_mshd;
         at<s32>(local, 0) = 0;
-        if (value_108 == 0) value_108 = 0xf8c1d0;
+        if (value_108 == 0) value_108 = game::exe::var::data::data_F8C1D0;
         at<s32>(local, 4) = value_108;
         if (!exe::TaggedValue_Equals(local, local4)) callVirtual(object, 3, {0, kText_ShaderName, at<s32>(local, 0), at<s32>(local, 4)});
     }
@@ -368,9 +368,9 @@ s32 GuiFrameBox_DescribeProperties(GuiFrameBox* self, Object_9* object) {
         Object_24* object2 = pointer<Object_24>(self->firstPair + value5);
         s32 value_8 = object2->field_8;
         at<s32>(local5, 0) = 0;
-        at<s32>(local5, 4) = 0xce3a0c;
+        at<s32>(local5, 4) = game::exe::var::strings::empty;
         at<s32>(local2, 0) = 0;
-        if (value_8 == 0) value_8 = 0xf8c1d0;
+        if (value_8 == 0) value_8 = game::exe::var::data::data_F8C1D0;
         at<s32>(local2, 4) = value_8;
         if (!exe::TaggedValue_Equals(local2, local5)) callVirtual(object, 3, {0, kText_Texture, at<s32>(local2, 0), at<s32>(local2, 4)});
         at<s32>(local6, 0) = 6;
@@ -414,18 +414,18 @@ GuiRecord2C* GuiRecord2C_CopyConstruct(GuiRecord2C* self, Object_26* object) {
 }
 
 x32::Rep rows[] = {
-    {0xACB380, "auto_menu", "function_ACB380", GAME_MEMBER(function_ACB380)},
-    {0xACB870, "auto_menu", "function_ACB870", GAME_MEMBER(function_ACB870)},
-    {0xACB9B0, "auto_menu", "GuiGrid_SetCellCount", GAME_MEMBER(GuiGrid_SetCellCount)},
-    {0xACC4E0, "auto_menu", "GuiModel_DescribeProperties", GAME_MEMBER(GuiModel_DescribeProperties)},
-    {0xACC8A0, "auto_menu", "GuiModel_SetupMaterialConstants", GAME_MEMBER(GuiModel_SetupMaterialConstants)},
-    {0xACCCF0, "auto_menu", "GuiModel_LoadModel", GAME_MEMBER(GuiModel_LoadModel)},
-    {0xACCE20, "auto_menu", "GuiModel_ReadProperties", GAME_MEMBER(GuiModel_ReadProperties)},
-    {0xACCF70, "auto_menu", "GuiModel_CopyConstruct", GAME_MEMBER(GuiModel_CopyConstruct)},
-    {0xACE120, "auto_menu", "GuiClipBox_UpdateParameters", GAME_MEMBER(GuiClipBox_UpdateParameters)},
-    {0xACF8F0, "auto_menu", "GuiFrameBox_ConstructedHook", GAME_MEMBER(GuiFrameBox_ConstructedHook)},
-    {0xAD0290, "auto_menu", "GuiFrameBox_DescribeProperties", GAME_MEMBER(GuiFrameBox_DescribeProperties)},
-    {0xAD0C60, "auto_menu", "GuiRecord2C_CopyConstruct", GAME_MEMBER(GuiRecord2C_CopyConstruct)},
+    {EXE_ROW(fn::menu::fn_ACB380), "auto_menu", "function_ACB380", GAME_MEMBER(function_ACB380)},
+    {EXE_ROW(fn::menu::fn_ACB870), "auto_menu", "function_ACB870", GAME_MEMBER(function_ACB870)},
+    {EXE_ROW(fn::guiGrid::setCellCount), "auto_menu", "GuiGrid_SetCellCount", GAME_MEMBER(GuiGrid_SetCellCount)},
+    {EXE_ROW(fn::menu::GuiModel_DescribeProperties), "auto_menu", "GuiModel_DescribeProperties", GAME_MEMBER(GuiModel_DescribeProperties)},
+    {EXE_ROW(fn::menu::setUpModel), "auto_menu", "GuiModel_SetupMaterialConstants", GAME_MEMBER(GuiModel_SetupMaterialConstants)},
+    {EXE_ROW(fn::models::BSP_GuiModel_LoadModel), "auto_menu", "GuiModel_LoadModel", GAME_MEMBER(GuiModel_LoadModel)},
+    {EXE_ROW(fn::menu::GuiModel_ReadProperties), "auto_menu", "GuiModel_ReadProperties", GAME_MEMBER(GuiModel_ReadProperties)},
+    {EXE_ROW(fn::menu::GuiModel_CopyConstruct), "auto_menu", "GuiModel_CopyConstruct", GAME_MEMBER(GuiModel_CopyConstruct)},
+    {EXE_ROW(fn::menu::GuiClipBox_UpdateParameters), "auto_menu", "GuiClipBox_UpdateParameters", GAME_MEMBER(GuiClipBox_UpdateParameters)},
+    {EXE_ROW(fn::menu::GuiFrameBox_ConstructedHook), "auto_menu", "GuiFrameBox_ConstructedHook", GAME_MEMBER(GuiFrameBox_ConstructedHook)},
+    {EXE_ROW(fn::menu::GuiFrameBox_DescribeProperties), "auto_menu", "GuiFrameBox_DescribeProperties", GAME_MEMBER(GuiFrameBox_DescribeProperties)},
+    {EXE_ROW(fn::hud::BSP_GuiRecord2C_CopyConstruct), "auto_menu", "GuiRecord2C_CopyConstruct", GAME_MEMBER(GuiRecord2C_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00ACB380 = GAME_MEMBER(function_ACB380); extern "C" void k3_00ACB380(x32::Cpu& c) { k3a_00ACB380(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ACB870 = GAME_MEMBER(function_ACB870); extern "C" void k3_00ACB870(x32::Cpu& c) { k3a_00ACB870(c); }   // K3 direct target

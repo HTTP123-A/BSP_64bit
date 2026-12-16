@@ -5,8 +5,8 @@
 #include "xsounda7bce0e_types.h"
 
 namespace game::xsounda7bce0e {
-constexpr u32 kTable_SoundListener = 0xD5ABB0;   // table of functions
+constexpr u32 kTable_SoundListener = game::exe::var::rdata::rdata_D5ABB0;   // table of functions
 namespace exe {
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 }
 }

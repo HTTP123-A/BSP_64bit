@@ -63,9 +63,9 @@ GunBarrelTable* function_72AC70(GunBarrelTable* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x729600, "auto_weapons", "GunShotDecision_Destruct", GAME_MEMBER(GunShotDecision_Destruct)},
-    {0x72A3B0, "auto_weapons", "NativeVector14_Reserve", GAME_MEMBER(NativeVector14_Reserve)},
-    {0x72AC70, "auto_weapons", "function_72AC70", GAME_MEMBER(function_72AC70)},
+    {EXE_ROW(fn::weapons::BSP_GunShotDecision_Destruct), "auto_weapons", "GunShotDecision_Destruct", GAME_MEMBER(GunShotDecision_Destruct)},
+    {EXE_ROW(fn::other::BSP_NativeVector14_Reserve_0072a3b0), "auto_weapons", "NativeVector14_Reserve", GAME_MEMBER(NativeVector14_Reserve)},
+    {EXE_ROW(fn::weapons::function_72AC70), "auto_weapons", "function_72AC70", GAME_MEMBER(function_72AC70)},
 };
 extern "C" const x32::Fn k3a_00729600 = GAME_MEMBER(GunShotDecision_Destruct); extern "C" void k3_00729600(x32::Cpu& c) { k3a_00729600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072A3B0 = GAME_MEMBER(NativeVector14_Reserve); extern "C" void k3_0072A3B0(x32::Cpu& c) { k3a_0072A3B0(c); }   // K3 direct target

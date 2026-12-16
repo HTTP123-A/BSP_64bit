@@ -58,11 +58,11 @@ void MainMenu_ActivateTopLevelItem(MainMenu* self, s32 extra) {
     }
     else if (selectedData == 6) {
         String string3{};
-        exe::NativeString_Assign(&string3, 0xce3a0c);
+        exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
         String string2{};
         exe::NativeString_Assign(&string2, kText_FE_pc_main_quit_confirm);
         String string{};
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton, 6, &string2, 1, kFunction_MainMenu_QuitConfirmCallback, 0, &string3, 0, 0, string.length, string.characters, 1);
         exe::NativeString_DestroyStorage(&string2);
@@ -79,7 +79,7 @@ void MainMenu_StartSelectedMission() {
     auto* object = &selectedMission->sides[sideIndex];
     string->assign(*as<String>(selectedMission));
     s32 value_24 = selectedMission->field_24;
-    if (value_24 == 0) value_24 = 0xe19504;
+    if (value_24 == 0) value_24 = game::exe::var::data::data_E19504;
     exe::Game_SetPendingScene(g_E188A8, value_24, 0);
     StringVector stringVector{};
     stringVector.field_4 = 0;
@@ -270,11 +270,11 @@ void MainMenu_PlaySelectedMission(MainMenu* self) {
     exe::MainMenu_StartSelectedMission();
     struct { String part; u8 rest[32]; } string_{};
     String& string = string_.part;
-    exe::NativeString_Assign(advance(&string, 32), 0xce3a0c);
-    exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
-    exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
-    exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(advance(&string, 32), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, 0, &string, 1, 0, advance(&string, 8), 1, 0, advance(&string, 16), 1, 0, advance(&string, 24), 1, 0, advance(&string, 32), 1);
     string.destroy();
@@ -339,16 +339,16 @@ void enter_588A80(Cpu& c) { enterPrivate(c, 0, [&] { return MainMenu_ActivateTop
 void enter_592640(Cpu& c) { enterPrivate(c, 1, [&] { return MainMenu_OnPlayMissionPromptResult(incoming<MainMenu*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x588640, "auto_menu", "LegacySboStringPair_Construct", GAME_MEMBER(LegacySboStringPair_Construct)},
-    {0x588A80, "auto_menu", "MainMenu_ActivateTopLevelItem", enter_588A80},
-    {0x58BDF0, "auto_menu", "MainMenu_StartSelectedMission", GAME_STDCALL(MainMenu_StartSelectedMission)},
-    {0x590250, "auto_menu", "DebugTextList_Destruct", GAME_MEMBER(DebugTextList_Destruct)},
-    {0x5902E0, "auto_menu", "MainMenuScreen_Construct", GAME_MEMBER(MainMenuScreen_Construct)},
-    {0x5905D0, "auto_menu", "MainMenuScreen_ScalarDeletingDtor_Adjustor8", GAME_MEMBER(MainMenuScreen_ScalarDeletingDtor_Adjustor8)},
-    {0x590A00, "auto_menu", "MainMenu_FinishAsyncTextRequest", GAME_MEMBER(MainMenu_FinishAsyncTextRequest)},
-    {0x5922F0, "auto_menu", "MainMenu_PlaySelectedMission", GAME_MEMBER(MainMenu_PlaySelectedMission)},
-    {0x592640, "auto_menu", "MainMenu_OnPlayMissionPromptResult", enter_592640},
-    {0x594B60, "auto_menu", "MainMenu_UpdateMissionMedal", GAME_MEMBER(MainMenu_UpdateMissionMedal)},
+    {EXE_ROW(fn::other::BSP_LegacySboStringPair_Construct_00588640), "auto_menu", "LegacySboStringPair_Construct", GAME_MEMBER(LegacySboStringPair_Construct)},
+    {s32(game::exe::fn::hud::BSP_MainMenu_ActivateTopLevelItem), "auto_menu", "MainMenu_ActivateTopLevelItem", enter_588A80},
+    {EXE_ROW(fn::mainMenu::startSelectedMission), "auto_menu", "MainMenu_StartSelectedMission", GAME_STDCALL(MainMenu_StartSelectedMission)},
+    {EXE_ROW(fn::menu::DebugTextList_Destruct), "auto_menu", "DebugTextList_Destruct", GAME_MEMBER(DebugTextList_Destruct)},
+    {EXE_ROW(fn::hud::BSP_MainMenuScreen_Construct), "auto_menu", "MainMenuScreen_Construct", GAME_MEMBER(MainMenuScreen_Construct)},
+    {EXE_ROW(fn::menu::MainMenuScreen_ScalarDeletingDtor_Adjustor8), "auto_menu", "MainMenuScreen_ScalarDeletingDtor_Adjustor8", GAME_MEMBER(MainMenuScreen_ScalarDeletingDtor_Adjustor8)},
+    {EXE_ROW(fn::mainMenu::finishAsyncTextRequest), "auto_menu", "MainMenu_FinishAsyncTextRequest", GAME_MEMBER(MainMenu_FinishAsyncTextRequest)},
+    {EXE_ROW(fn::script::BSP_MainMenu_PlaySelectedMission), "auto_menu", "MainMenu_PlaySelectedMission", GAME_MEMBER(MainMenu_PlaySelectedMission)},
+    {s32(game::exe::fn::mainMenu::onPlayMissionPromptResult), "auto_menu", "MainMenu_OnPlayMissionPromptResult", enter_592640},
+    {EXE_ROW(fn::script::BSP_MainMenu_UpdateMissionMedal), "auto_menu", "MainMenu_UpdateMissionMedal", GAME_MEMBER(MainMenu_UpdateMissionMedal)},
 };
 extern "C" const x32::Fn k3a_00588640 = GAME_MEMBER(LegacySboStringPair_Construct); extern "C" void k3_00588640(x32::Cpu& c) { k3a_00588640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005902E0 = GAME_MEMBER(MainMenuScreen_Construct); extern "C" void k3_005902E0(x32::Cpu& c) { k3a_005902E0(c); }   // K3 direct target

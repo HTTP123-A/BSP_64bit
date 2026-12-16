@@ -4,14 +4,14 @@
 #include "xscriptb65e20e_types.h"
 
 namespace game::xscriptb65e20e {
-constexpr u32 kFunction_LuaStateOwner_DoFileCallback = 0xB69E00;
-constexpr u32 kText_DoBuffer = 0xD62C0C;   // "DoBuffer"
-constexpr u32 kText_DoFile = 0xD62C04;   // "DoFile"
+constexpr u32 kFunction_LuaStateOwner_DoFileCallback = game::exe::fn::script::BSP_LuaStateOwner_DoFileCallback;
+constexpr u32 kText_DoBuffer = game::exe::var::text::DoBuffer;   // "DoBuffer"
+constexpr u32 kText_DoFile = game::exe::var::text::DoFile;   // "DoFile"
 namespace exe {
-inline s32 function_A67B20(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67B20, self, edx_, {a1}); }
-inline s32 function_A67E40(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67E40, self, edx_, {a1}); }
-inline s32 function_A68090(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA68090, self, edx_, {a1}); }
-inline s32 lua_close(Word self) { return call<s32>(0xA68A90, self); }
-inline s32 function_A6A160(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xA6A160, self, edx_, {a1, a2}); }
+inline s32 function_A67B20(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67B20, self, edx_, {a1}); }
+inline s32 function_A67E40(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67E40, self, edx_, {a1}); }
+inline s32 function_A68090(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A68090, self, edx_, {a1}); }
+inline s32 lua_close(Word self) { return call<s32>(game::exe::fn::other::lua_close, self); }
+inline s32 function_A6A160(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::other::fn_A6A160, self, edx_, {a1, a2}); }
 }
 }

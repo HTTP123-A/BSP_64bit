@@ -143,7 +143,7 @@ void OptionsScreen_BuildSettingsPage(OptionsScreen* self, s32 extra, FrontEndFra
         exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree, advance(&string, 16), 1), 0, rowLabelAt, 1);
         advance(&string, 32)->destroy();
         advance(&string, 16)->destroy();
-        if (i != 0 && to == pointer<s32>(0xCF385C) && self->field_188 == 0) {
+        if (i != 0 && to == pointer<s32>(game::exe::var::rdata::rdata_CF385C) && self->field_188 == 0) {
             cloneSubtree->field_77 = 1;
             exe::GuiWidget_SetListenerFields(cloneSubtree, 0, 0);
         }
@@ -195,7 +195,7 @@ void OptionsScreen_BuildSettingsPage(OptionsScreen* self, s32 extra, FrontEndFra
         list->field_130 = 0.0027777778f;
         list->field_134 = 0.0f;
         exe::OptionsScreen_RefreshHelpLine();
-        advance(&string, 40)->construct(pointer<char>(0xCE3A0Cu));
+        advance(&string, 40)->construct(pointer<char>(game::exe::var::strings::empty));
         exe::MainMenuCommandBar_SetHelpLine(g_E1930C, advance(&string, 40));
         advance(&string, 40)->destroy();
         callVirtual(self->guiWidget_254.get(), 13 /* SetVisible */, {1});
@@ -208,10 +208,10 @@ void OptionsScreen_BuildSettingsPage(OptionsScreen* self, s32 extra, FrontEndFra
     }
     else {
         exe::GuiListbox_ClearOtherTwo(listB, listB, self->list);
-        advance(&string, 32)->construct(pointer<char>(0xCE3A0Cu));
+        advance(&string, 32)->construct(pointer<char>(game::exe::var::strings::empty));
         advance(&string, 24)->construct(pointer<char>(kText_globals_back));
-        string.construct(pointer<char>(0xCE3A0Cu));
-        advance(&string, 8)->construct(pointer<char>(0xCE3A0Cu));
+        string.construct(pointer<char>(game::exe::var::strings::empty));
+        advance(&string, 8)->construct(pointer<char>(game::exe::var::strings::empty));
         advance(&string, 16)->construct(pointer<char>(kText_globals_select));
         auto* mainMenuCommandOwner = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandOwner, -94, advance(&string, 16), 0, 0, advance(&string, 8), 1, 0, &string, 1, -93, advance(&string, 24), 2, 0, advance(&string, 32), 1);
@@ -364,7 +364,7 @@ void OptionsScreen_BuildControlPage(OptionsScreen* self, s32 extra) {
     g_E19650 = 4;
     String string{};
     string.construct(pointer<char>(kText_FE_opt_title_control));
-    exe::OptionsScreen_BuildSettingsPage(self, &string, 0xE08B78u, 8, 6, 0xcf385c, 0);
+    exe::OptionsScreen_BuildSettingsPage(self, &string, game::exe::var::data::data_E08B78, 8, 6, s32(game::exe::var::rdata::rdata_CF385C), 0);
     string.destroy();
     auto* p = &self->field_119;
     exe::ControlLayout_GetButtonFlags(g_E198B8->controlLayout_44, p, &self->field_11A, &self->field_11B, &self->field_118);
@@ -376,7 +376,7 @@ void OptionsScreen_BuildVideoPage(OptionsScreen* self) {
     g_E19650 = 3;
     String string{};
     string.construct(pointer<char>(kText_FE_opt_title_video));
-    exe::OptionsScreen_BuildSettingsPage(self, &string, 0xE08AF8u, 16, 13, 0xcf3820, 0);
+    exe::OptionsScreen_BuildSettingsPage(self, &string, game::exe::var::data::data_E08AF8, 16, 13, s32(game::exe::var::rdata::rdata_CF3820), 0);
     string.destroy();
     exe::OptionsScreen_RefreshVideoRows(self);
 }
@@ -406,7 +406,7 @@ void function_5F4A60() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -416,18 +416,18 @@ void enter_5F24D0(Cpu& c) { enterPrivate(c, 6, [&] { return OptionsScreen_BuildS
 void enter_5F40F0(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_BuildControlPage(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5F1930, "auto_menu", "NativeStringPairArray_RemoveSwapLast", GAME_MEMBER(NativeStringPairArray_RemoveSwapLast)},
-    {0x5F1BB0, "auto_menu", "OptionsScreen_Destruct", enter_5F1BB0},
-    {0x5F1CB0, "auto_menu", "function_5F1CB0", GAME_MEMBER(function_5F1CB0)},
-    {0x5F1CC0, "auto_menu", "OptionsScreen_BindWidgets", GAME_MEMBER(OptionsScreen_BindWidgets)},
-    {0x5F24D0, "auto_menu", "OptionsScreen_BuildSettingsPage", enter_5F24D0},
-    {0x5F2F20, "auto_menu", "OptionsScreen_RefreshVideoRows", GAME_MEMBER(OptionsScreen_RefreshVideoRows)},
-    {0x5F34D0, "auto_menu", "OptionsScreen_RefreshControlRows", GAME_MEMBER(OptionsScreen_RefreshControlRows)},
-    {0x5F3750, "auto_menu", "ControlBindingScreen_SetSliderRow", GAME_REGISTERS(ControlBindingScreen_SetSliderRow)},
-    {0x5F40F0, "auto_menu", "OptionsScreen_BuildControlPage", enter_5F40F0},
-    {0x5F41E0, "auto_menu", "OptionsScreen_BuildVideoPage", GAME_MEMBER(OptionsScreen_BuildVideoPage)},
-    {0x5F4A20, "auto_menu", "OptionPage_Tidy", GAME_MEMBER(OptionPage_Tidy)},
-    {0x5F4A60, "auto_menu", "function_5F4A60", GAME_STDCALL(function_5F4A60)},
+    {EXE_ROW(fn::other::BSP_NativeStringPairArray_RemoveSwapLast), "auto_menu", "NativeStringPairArray_RemoveSwapLast", GAME_MEMBER(NativeStringPairArray_RemoveSwapLast)},
+    {s32(game::exe::fn::other::BSP_OptionsScreen_Destruct), "auto_menu", "OptionsScreen_Destruct", enter_5F1BB0},
+    {EXE_ROW(fn::menu::function_5F1CB0), "auto_menu", "function_5F1CB0", GAME_MEMBER(function_5F1CB0)},
+    {EXE_ROW(fn::menu::OptionsScreen_BindWidgets), "auto_menu", "OptionsScreen_BindWidgets", GAME_MEMBER(OptionsScreen_BindWidgets)},
+    {s32(game::exe::fn::other::BSP_OptionsScreen_BuildSettingsPage), "auto_menu", "OptionsScreen_BuildSettingsPage", enter_5F24D0},
+    {EXE_ROW(fn::other::BSP_OptionsScreen_RefreshVideoRows), "auto_menu", "OptionsScreen_RefreshVideoRows", GAME_MEMBER(OptionsScreen_RefreshVideoRows)},
+    {EXE_ROW(fn::other::BSP_OptionsScreen_RefreshControlRows), "auto_menu", "OptionsScreen_RefreshControlRows", GAME_MEMBER(OptionsScreen_RefreshControlRows)},
+    {EXE_ROW(fn::camera::BSP_ControlBindingScreen_SetSliderRow), "auto_menu", "ControlBindingScreen_SetSliderRow", GAME_REGISTERS(ControlBindingScreen_SetSliderRow)},
+    {s32(game::exe::fn::other::BSP_OptionsScreen_BuildControlPage), "auto_menu", "OptionsScreen_BuildControlPage", enter_5F40F0},
+    {EXE_ROW(fn::other::BSP_OptionsScreen_BuildVideoPage), "auto_menu", "OptionsScreen_BuildVideoPage", GAME_MEMBER(OptionsScreen_BuildVideoPage)},
+    {EXE_ROW(fn::menu::OptionPage_Tidy), "auto_menu", "OptionPage_Tidy", GAME_MEMBER(OptionPage_Tidy)},
+    {EXE_ROW(fn::menu::function_5F4A60), "auto_menu", "function_5F4A60", GAME_STDCALL(function_5F4A60)},
 };
 extern "C" const x32::Fn k3a_005F1930 = GAME_MEMBER(NativeStringPairArray_RemoveSwapLast); extern "C" void k3_005F1930(x32::Cpu& c) { k3a_005F1930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F3750 = GAME_REGISTERS(ControlBindingScreen_SetSliderRow); extern "C" void k3_005F3750(x32::Cpu& c) { k3a_005F3750(c); }   // K3 direct target

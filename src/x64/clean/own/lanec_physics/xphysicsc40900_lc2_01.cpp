@@ -1,6 +1,7 @@
 // xphysicsc40900_lc2_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xphysicsc40900_lc2_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xphysicsc40900_lc2 {
 namespace {
@@ -61,8 +62,9 @@ void DynSap_AppendAxisEndpoints(DynSap* self, Object_3* object, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xC40900, "lanec_physics", "DynSap_AppendAxisEndpoints", GAME_MEMBER(DynSap_AppendAxisEndpoints)},
+    {EXE_ROW(fn::other::BSP_DynSap_AppendAxisEndpoints_00C40900), "lanec_physics", "DynSap_AppendAxisEndpoints", GAME_MEMBER(DynSap_AppendAxisEndpoints)},
 };
+extern "C" const x32::Fn k3a_00C40900 = GAME_MEMBER(DynSap_AppendAxisEndpoints); extern "C" void k3_00C40900(x32::Cpu& c) { k3a_00C40900(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

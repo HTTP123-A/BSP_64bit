@@ -183,18 +183,18 @@ Object_24* MovCam_GetPathPointPair(MovCam* self, Object_24* object, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x6AB6B0, "auto_camera_and_input", "InputSettings_Construct", GAME_MEMBER(InputSettings_Construct)},
-    {0x6AC030, "auto_camera_and_input", "InputSettings_LoadForCurrentProfile", GAME_MEMBER(InputSettings_LoadForCurrentProfile)},
-    {0x6F5840, "auto_camera_and_input", "command_building_powerup_binding", GAME_MEMBER(command_building_powerup_binding)},
-    {0x78E230, "auto_camera_and_input", "VehicleCameraLimits_Initialize", GAME_MEMBER(VehicleCameraLimits_Initialize)},
-    {0x78E2B0, "auto_camera_and_input", "MovCam_AngleWindowContains", GAME_MEMBER(MovCam_AngleWindowContains)},
-    {0x78E480, "auto_camera_and_input", "MovCam_SetZoom", GAME_MEMBER(MovCam_SetZoom)},
-    {0x78E770, "auto_camera_and_input", "CameraModifier_ConstructBase", GAME_MEMBER(CameraModifier_ConstructBase)},
-    {0x78E780, "auto_camera_and_input", "CameraModifier_SetOwner", GAME_MEMBER(CameraModifier_SetOwner)},
-    {0x78E790, "auto_camera_and_input", "OrbitInputModifier_Construct", GAME_MEMBER(OrbitInputModifier_Construct)},
-    {0x78E870, "auto_camera_and_input", "GameCameraModifier_TrackTick", GAME_MEMBER(GameCameraModifier_TrackTick)},
-    {0x78E9E0, "auto_camera_and_input", "function_78E9E0", GAME_MEMBER(function_78E9E0)},
-    {0x78FC60, "auto_camera_and_input", "MovCam_GetPathPointPair", GAME_MEMBER(MovCam_GetPathPointPair)},
+    {EXE_ROW(fn::camera_and_input::InputSettings_Construct), "auto_camera_and_input", "InputSettings_Construct", GAME_MEMBER(InputSettings_Construct)},
+    {EXE_ROW(fn::camera::BSP_InputSettings_LoadForCurrentProfile), "auto_camera_and_input", "InputSettings_LoadForCurrentProfile", GAME_MEMBER(InputSettings_LoadForCurrentProfile)},
+    {EXE_ROW(fn::camera_and_input::command_building_powerup_binding), "auto_camera_and_input", "command_building_powerup_binding", GAME_MEMBER(command_building_powerup_binding)},
+    {EXE_ROW(fn::camera::BSP_VehicleCameraLimits_Initialize), "auto_camera_and_input", "VehicleCameraLimits_Initialize", GAME_MEMBER(VehicleCameraLimits_Initialize)},
+    {EXE_ROW(fn::other::BSP_MovCam_AngleWindowContains), "auto_camera_and_input", "MovCam_AngleWindowContains", GAME_MEMBER(MovCam_AngleWindowContains)},
+    {EXE_ROW(fn::movCam::setZoom), "auto_camera_and_input", "MovCam_SetZoom", GAME_MEMBER(MovCam_SetZoom)},
+    {EXE_ROW(fn::camera_and_input::CameraModifier_ConstructBase), "auto_camera_and_input", "CameraModifier_ConstructBase", GAME_MEMBER(CameraModifier_ConstructBase)},
+    {EXE_ROW(fn::camera_and_input::CameraModifier_SetOwner), "auto_camera_and_input", "CameraModifier_SetOwner", GAME_MEMBER(CameraModifier_SetOwner)},
+    {EXE_ROW(fn::camera::BSP_OrbitInputModifier_Construct), "auto_camera_and_input", "OrbitInputModifier_Construct", GAME_MEMBER(OrbitInputModifier_Construct)},
+    {EXE_ROW(fn::camera_and_input::GameCameraModifier_TrackTick), "auto_camera_and_input", "GameCameraModifier_TrackTick", GAME_MEMBER(GameCameraModifier_TrackTick)},
+    {EXE_ROW(fn::camera_and_input::fn_78E9E0), "auto_camera_and_input", "function_78E9E0", GAME_MEMBER(function_78E9E0)},
+    {EXE_ROW(fn::other::BSP_MovCam_GetPathPointPair), "auto_camera_and_input", "MovCam_GetPathPointPair", GAME_MEMBER(MovCam_GetPathPointPair)},
 };
 extern "C" const x32::Fn k3a_0078E480 = GAME_MEMBER(MovCam_SetZoom); extern "C" void k3_0078E480(x32::Cpu& c) { k3a_0078E480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078E9E0 = GAME_MEMBER(function_78E9E0); extern "C" void k3_0078E9E0(x32::Cpu& c) { k3a_0078E9E0(c); }   // K3 direct target

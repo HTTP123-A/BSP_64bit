@@ -1,6 +1,7 @@
 // xmenu44e9b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu44e9b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu44e9b0 {
@@ -36,7 +37,7 @@ void STL_PanelSequenceSlotVector_InsertN(Object_2* self, u32, s32 arg2, u32 arg3
             const s32 value4 = (self->field_8 - value_4) / 20;
             value3 = value4;
         }
-        if (u32(0xccccccc - value3) < arg3) exe::function_44D250();
+        if (u32(s32(maxItems(20)) - value3) < arg3) exe::function_44D250();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -67,7 +68,7 @@ void STL_PanelSequenceSlotVector_InsertN(Object_2* self, u32, s32 arg2, u32 arg3
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0xccccccc - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(20)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -335,31 +336,45 @@ void NativePhysicalIndex_DestroySubtree(s32 value, Object_10* object) {
 }
 
 x32::Rep rows[] = {
-    {0x44E9B0, "lanec_menu", "STL_PanelSequenceSlotRange_Destroy", GAME_STDCALL(STL_PanelSequenceSlotRange_Destroy)},
-    {0x44F6F0, "lanec_menu", "STL_PanelSequenceSlotVector_InsertN", GAME_MEMBER(STL_PanelSequenceSlotVector_InsertN)},
-    {0x450210, "lanec_menu", "STL_PanelSequenceSlotVector_Resize", GAME_MEMBER(STL_PanelSequenceSlotVector_Resize)},
-    {0x478B30, "lanec_menu", "STL_Tree_ConstructNode", GAME_MEMBER(STL_Tree_ConstructNode)},
-    {0x478BF0, "lanec_menu", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
-    {0x4C9C90, "lanec_menu", "Trace_MessageStub", GAME_STDCALL(Trace_MessageStub)},
-    {0x664120, "lanec_menu", "STL_Vector_Buy", GAME_MEMBER(STL_Vector_Buy)},
-    {0x6F34F0, "lanec_menu", "ObserverMember_SetTarget", GAME_MEMBER(ObserverMember_SetTarget)},
-    {0x71BDC0, "lanec_menu", "function_71BDC0", GAME_STDCALL(function_71BDC0)},
-    {0x72B990, "lanec_menu", "Entity_AsKind08", GAME_MEMBER(Entity_AsKind08)},
-    {0x8DB6A0, "lanec_menu", "STL_List_BuyNode4", GAME_STDCALL(STL_List_BuyNode4)},
-    {0x923B80, "lanec_menu", "Entity_SetPartyRace", GAME_MEMBER(Entity_SetPartyRace)},
-    {0x99B660, "lanec_menu", "BotTask_UpdateCruiseProfileBase", GAME_STDCALL(BotTask_UpdateCruiseProfileBase)},
-    {0xA4D482, "lanec_menu", "function_A4D482", GAME_STDCALL(function_A4D482)},
-    {0xA4D4A0, "lanec_menu", "XUserReadProfileSettings", GAME_STDCALL(XUserReadProfileSettings)},
-    {0xAD56C0, "lanec_menu", "TerrainRenderObject_SetField3C_Provisional", GAME_MEMBER(TerrainRenderObject_SetField3C_Provisional)},
-    {0xB9A1C0, "lanec_menu", "TaggedLeaf_NoOpPop04", GAME_STDCALL(TaggedLeaf_NoOpPop04)},
-    {0xB9D240, "lanec_menu", "OceanPairVector_Reserve", GAME_MEMBER(OceanPairVector_Reserve)},
-    {0xB9D360, "lanec_menu", "OceanPairVector_Resize", GAME_MEMBER(OceanPairVector_Resize)},
-    {0xBBDDB0, "lanec_menu", "Atmosphere_GetSkyBox", GAME_MEMBER(Atmosphere_GetSkyBox)},
-    {0xBBDDC0, "lanec_menu", "Atmosphere_GetSource", GAME_MEMBER(Atmosphere_GetSource)},
-    {0xBBF200, "lanec_menu", "SkyBox_SetLuminance", GAME_MEMBER(SkyBox_SetLuminance)},
-    {0xBDCFC0, "lanec_menu", "NativeVfsMountRecord_ConstructFromPayload", GAME_MEMBER(NativeVfsMountRecord_ConstructFromPayload)},
-    {0xBDF7A0, "lanec_menu", "NativePhysicalIndex_DestroySubtree", GAME_MEMBER(NativePhysicalIndex_DestroySubtree)},
+    {EXE_ROW(fn::other::STL_PanelSequenceSlotRange_Destroy), "lanec_menu", "STL_PanelSequenceSlotRange_Destroy", GAME_STDCALL(STL_PanelSequenceSlotRange_Destroy)},
+    {EXE_ROW(fn::other::STL_PanelSequenceSlotVector_InsertN), "lanec_menu", "STL_PanelSequenceSlotVector_InsertN", GAME_MEMBER(STL_PanelSequenceSlotVector_InsertN)},
+    {EXE_ROW(fn::other::STL_PanelSequenceSlotVector_Resize_00450210), "lanec_menu", "STL_PanelSequenceSlotVector_Resize", GAME_MEMBER(STL_PanelSequenceSlotVector_Resize)},
+    {EXE_ROW(fn::other::STL_Tree_ConstructNode_00478B30), "lanec_menu", "STL_Tree_ConstructNode", GAME_MEMBER(STL_Tree_ConstructNode)},
+    {EXE_ROW(fn::menu::STL_Tree_BuyNode_478BF0), "lanec_menu", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
+    {EXE_ROW(fn::other::BSP_Trace_MessageStub), "lanec_menu", "Trace_MessageStub", GAME_STDCALL(Trace_MessageStub)},
+    {EXE_ROW(fn::other::STL_Vector_Buy_00664120), "lanec_menu", "STL_Vector_Buy", GAME_MEMBER(STL_Vector_Buy)},
+    {EXE_ROW(fn::ai::BSP_ObserverMember_SetTarget_006f34f0), "lanec_menu", "ObserverMember_SetTarget", GAME_MEMBER(ObserverMember_SetTarget)},
+    {EXE_ROW(fn::planes::fn_71BDC0), "lanec_menu", "function_71BDC0", GAME_STDCALL(function_71BDC0)},
+    {EXE_ROW(fn::entity::asSubmarine), "lanec_menu", "Entity_AsKind08", GAME_MEMBER(Entity_AsKind08)},
+    {EXE_ROW(fn::other::STL_List_BuyNode4_008DB6A0), "lanec_menu", "STL_List_BuyNode4", GAME_STDCALL(STL_List_BuyNode4)},
+    {EXE_ROW(fn::menu::Entity_SetPartyRace), "lanec_menu", "Entity_SetPartyRace", GAME_MEMBER(Entity_SetPartyRace)},
+    {EXE_ROW(fn::ai::BSP_BotTask_UpdateCruiseProfileBase), "lanec_menu", "BotTask_UpdateCruiseProfileBase", GAME_STDCALL(BotTask_UpdateCruiseProfileBase)},
+    {EXE_ROW(fn::network::fn_A4D482), "lanec_menu", "function_A4D482", GAME_STDCALL(function_A4D482)},
+    {EXE_ROW(fn::other::XUserReadProfileSettings), "lanec_menu", "XUserReadProfileSettings", GAME_STDCALL(XUserReadProfileSettings)},
+    {EXE_ROW(fn::render::BSP_TerrainRenderObject_SetField3C_Provisional), "lanec_menu", "TerrainRenderObject_SetField3C_Provisional", GAME_MEMBER(TerrainRenderObject_SetField3C_Provisional)},
+    {EXE_ROW(fn::menu::TaggedLeaf_NoOpPop04), "lanec_menu", "TaggedLeaf_NoOpPop04", GAME_STDCALL(TaggedLeaf_NoOpPop04)},
+    {EXE_ROW(fn::ocean::BSP_OceanPairVector_Reserve), "lanec_menu", "OceanPairVector_Reserve", GAME_MEMBER(OceanPairVector_Reserve)},
+    {EXE_ROW(fn::menu::OceanPairVector_Resize), "lanec_menu", "OceanPairVector_Resize", GAME_MEMBER(OceanPairVector_Resize)},
+    {EXE_ROW(fn::ocean::BSP_Atmosphere_GetSkyBox), "lanec_menu", "Atmosphere_GetSkyBox", GAME_MEMBER(Atmosphere_GetSkyBox)},
+    {EXE_ROW(fn::other::BSP_Atmosphere_GetSource), "lanec_menu", "Atmosphere_GetSource", GAME_MEMBER(Atmosphere_GetSource)},
+    {EXE_ROW(fn::ocean::BSP_SkyBox_SetLuminance), "lanec_menu", "SkyBox_SetLuminance", GAME_MEMBER(SkyBox_SetLuminance)},
+    {EXE_ROW(fn::weapons::BSP_NativeVfsMountRecord_ConstructFromPayload), "lanec_menu", "NativeVfsMountRecord_ConstructFromPayload", GAME_MEMBER(NativeVfsMountRecord_ConstructFromPayload)},
+    {EXE_ROW(fn::other::BSP_NativePhysicalIndex_DestroySubtree_00BDF7A0), "lanec_menu", "NativePhysicalIndex_DestroySubtree", GAME_MEMBER(NativePhysicalIndex_DestroySubtree)},
 };
+extern "C" const x32::Fn k3a_0044E9B0 = GAME_STDCALL(STL_PanelSequenceSlotRange_Destroy); extern "C" void k3_0044E9B0(x32::Cpu& c) { k3a_0044E9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044F6F0 = GAME_MEMBER(STL_PanelSequenceSlotVector_InsertN); extern "C" void k3_0044F6F0(x32::Cpu& c) { k3a_0044F6F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00450210 = GAME_MEMBER(STL_PanelSequenceSlotVector_Resize); extern "C" void k3_00450210(x32::Cpu& c) { k3a_00450210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C9C90 = GAME_STDCALL(Trace_MessageStub); extern "C" void k3_004C9C90(x32::Cpu& c) { k3a_004C9C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00664120 = GAME_MEMBER(STL_Vector_Buy); extern "C" void k3_00664120(x32::Cpu& c) { k3a_00664120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F34F0 = GAME_MEMBER(ObserverMember_SetTarget); extern "C" void k3_006F34F0(x32::Cpu& c) { k3a_006F34F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DB6A0 = GAME_STDCALL(STL_List_BuyNode4); extern "C" void k3_008DB6A0(x32::Cpu& c) { k3a_008DB6A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099B660 = GAME_STDCALL(BotTask_UpdateCruiseProfileBase); extern "C" void k3_0099B660(x32::Cpu& c) { k3a_0099B660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD56C0 = GAME_MEMBER(TerrainRenderObject_SetField3C_Provisional); extern "C" void k3_00AD56C0(x32::Cpu& c) { k3a_00AD56C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B9D240 = GAME_MEMBER(OceanPairVector_Reserve); extern "C" void k3_00B9D240(x32::Cpu& c) { k3a_00B9D240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBDDB0 = GAME_MEMBER(Atmosphere_GetSkyBox); extern "C" void k3_00BBDDB0(x32::Cpu& c) { k3a_00BBDDB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBDDC0 = GAME_MEMBER(Atmosphere_GetSource); extern "C" void k3_00BBDDC0(x32::Cpu& c) { k3a_00BBDDC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBF200 = GAME_MEMBER(SkyBox_SetLuminance); extern "C" void k3_00BBF200(x32::Cpu& c) { k3a_00BBF200(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDF7A0 = GAME_MEMBER(NativePhysicalIndex_DestroySubtree); extern "C" void k3_00BDF7A0(x32::Cpu& c) { k3a_00BDF7A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

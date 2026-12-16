@@ -14,7 +14,7 @@ void enter_B2C8E0(Cpu& c) {
     bool carry = false, zero = false, less = false;
     push(c, 0xFFFFFFFFu);
     eax = memory<u32>(x32::g_fs);
-    push(c, 0xCBD56Bu);
+    push(c, game::exe::fn::eh::BSP_D3D9Renderer_GatherCapabilities);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
     esp -= 0x760u;
@@ -32,7 +32,7 @@ void enter_B2C8E0(Cpu& c) {
     push(c, ebx);
     push(c, eax);
     eax = memory<u32>(ecx + 0x38);
-    enter(c, esp, eax, 0xB2C91Cu);
+    enter(c, esp, eax, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x3C);
     eax = memory<u32>(esp + 0x200);
     edx = memory<u32>(esp + 0x24C);
     ecx = eax;
@@ -61,7 +61,7 @@ void enter_B2C8E0(Cpu& c) {
     edx = memory<u32>(ecx + 0x28);
     push(c, ebx);
     push(c, eax);
-    enter(c, esp, edx, 0xB2C99Au);
+    enter(c, esp, edx, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xBA);
     if (eax != 0) goto atB2C9A5;
     memory<u8>(ebp + 0x1B55) = u8(1);
 atB2C9A5:
@@ -73,7 +73,7 @@ atB2C9A5:
     push(c, ebx);
     push(c, eax);
     eax = memory<u32>(ecx + 0x14);
-    enter(c, esp, eax, 0xB2C9BDu);
+    enter(c, esp, eax, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xDD);
     eax = esp + 0x524;
     memory<u32>(esp + 0x14) = ebx;
     memory<u32>(esp + 0x18) = ebx;
@@ -86,7 +86,7 @@ atB2C9D0:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0x1C;
-    enter(c, esp, 0x41DD40u, 0xB2C9E7u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x107);  // NativeString_Resize
     esi = memory<u32>(esp + 0x18);
     if (esi == ebx) goto atB2CA08;
     ecx = memory<u32>(esp + 0x14);
@@ -95,39 +95,39 @@ atB2C9D0:
     edx = esp + 0x528;
     push(c, edx);
     push(c, esi);
-    enter(c, esp, 0xBF7680u, 0xB2CA05u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x125);  // _memcpy
     esp += 0xCu;
 atB2CA08:
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x778) = ebx;
     if (zero) goto atB2CA77;
-    push(c, 0xD5E810u);  // "8800"
+    push(c, game::exe::var::rdata::rdata_D5E810);  // "8800"
     push(c, esi);
-    enter(c, esp, 0xBF9440u, 0xB2CA1Eu);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x13E);  // _strstr
     esp += 8;
     if (eax == ebx) goto atB2CA2C;
     eax -= esi;
     if (eax != 0xFFFFFFFFu) goto atB2CA7B;
 atB2CA2C:
-    push(c, 0xD5E808u);  // "8600"
+    push(c, game::exe::var::rdata::rdata_D5E808);  // "8600"
     push(c, esi);
-    enter(c, esp, 0xBF9440u, 0xB2CA37u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x157);  // _strstr
     esp += 8;
     if (eax == ebx) goto atB2CA45;
     eax -= esi;
     if (eax != 0xFFFFFFFFu) goto atB2CA7B;
 atB2CA45:
-    push(c, 0xD5E800u);  // "8200"
+    push(c, game::exe::var::rdata::rdata_D5E800);  // "8200"
     push(c, esi);
-    enter(c, esp, 0xBF9440u, 0xB2CA50u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x170);  // _strstr
     esp += 8;
     if (eax == ebx) goto atB2CA5E;
     eax -= esi;
     if (eax != 0xFFFFFFFFu) goto atB2CA7B;
 atB2CA5E:
-    push(c, 0xD5E7FCu);  // "ATI"
+    push(c, game::exe::var::text::ATI);  // "ATI"
     push(c, esi);
-    enter(c, esp, 0xBF9440u, 0xB2CA69u);  // _strstr
+    enter(c, esp, game::exe::fn::other::strstr, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x189);  // _strstr
     esp += 8;
     if (eax == ebx) goto atB2CA77;
     eax -= esi;
@@ -192,7 +192,7 @@ atB2CB55:
 atB2CB75:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CB7Du);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x29D);  // RendererCapabilityDwords_Reserve
 atB2CB7D:
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(esi);
@@ -209,7 +209,7 @@ atB2CB8B:
 atB2CBA3:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CBABu);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x2CB);  // RendererCapabilityDwords_Reserve
 atB2CBAB:
     eax = memory<u32>(esi + 4);
     ecx = memory<u32>(esi);
@@ -226,7 +226,7 @@ atB2CBBD:
 atB2CBD5:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CBDDu);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x2FD);  // RendererCapabilityDwords_Reserve
 atB2CBDD:
     edx = memory<u32>(esi + 4);
     eax = memory<u32>(esi);
@@ -243,7 +243,7 @@ atB2CBEF:
 atB2CC07:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CC0Fu);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x32F);  // RendererCapabilityDwords_Reserve
 atB2CC0F:
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(esi);
@@ -260,7 +260,7 @@ atB2CC21:
 atB2CC39:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CC41u);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x361);  // RendererCapabilityDwords_Reserve
 atB2CC41:
     eax = memory<u32>(esi + 4);
     ecx = memory<u32>(esi);
@@ -278,7 +278,7 @@ atB2CC4F:
 atB2CC71:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CC79u);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x399);  // RendererCapabilityDwords_Reserve
 atB2CC79:
     edx = memory<u32>(esi + 4);
     eax = memory<u32>(esi);
@@ -297,7 +297,7 @@ atB2CC8F:
 atB2CCAD:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CCB5u);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x3D5);  // RendererCapabilityDwords_Reserve
 atB2CCB5:
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(esi);
@@ -316,7 +316,7 @@ atB2CCCB:
 atB2CCE9:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CCF1u);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x411);  // RendererCapabilityDwords_Reserve
 atB2CCF1:
     eax = memory<u32>(esi + 4);
     ecx = memory<u32>(esi);
@@ -335,7 +335,7 @@ atB2CD07:
 atB2CD25:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CD2Du);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x44D);  // RendererCapabilityDwords_Reserve
 atB2CD2D:
     edx = memory<u32>(esi + 4);
     eax = memory<u32>(esi);
@@ -354,7 +354,7 @@ atB2CD43:
 atB2CD61:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CD69u);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x489);  // RendererCapabilityDwords_Reserve
 atB2CD69:
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(esi);
@@ -373,7 +373,7 @@ atB2CD7F:
 atB2CD9D:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CDA5u);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x4C5);  // RendererCapabilityDwords_Reserve
 atB2CDA5:
     eax = memory<u32>(esi + 4);
     ecx = memory<u32>(esi);
@@ -392,7 +392,7 @@ atB2CDBB:
 atB2CDD9:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CDE1u);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x501);  // RendererCapabilityDwords_Reserve
 atB2CDE1:
     edx = memory<u32>(esi + 4);
     eax = memory<u32>(esi);
@@ -411,7 +411,7 @@ atB2CDF7:
 atB2CE15:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CE1Du);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x53D);  // RendererCapabilityDwords_Reserve
 atB2CE1D:
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(esi);
@@ -430,7 +430,7 @@ atB2CE33:
 atB2CE54:
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0xB236B0u, 0xB2CE5Cu);  // RendererCapabilityDwords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityDwords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x57C);  // RendererCapabilityDwords_Reserve
 atB2CE5C:
     eax = memory<u32>(esi + 4);
     ecx = memory<u32>(esi);
@@ -451,7 +451,7 @@ atB2CE72:
     push(c, ebx);
     push(c, eax);
     eax = memory<u32>(edx + 0x28);
-    enter(c, esp, eax, 0xB2CE99u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0x5B9);
     if (eax != 0) goto atB2CEA4;
 atB2CE9D:
     memory<u8>(ebp + 0x1B50) = u8(1);
@@ -610,7 +610,7 @@ atB2CEA4:
     memory<u8>(esp + 0x119) = u8(u8(ebx));
     memory<u8>(esp + 0x11A) = u8(u8(ebx));
     memory<u8>(esp + 0x11B) = u8(u8(ebx));
-    memory<u32>(esp + 0x11C) = 0x47424752u;
+    memory<u32>(esp + 0x11C) = floatBits(49735.32f);
     memory<u8>(esp + 0x120) = u8(1);
     memory<u8>(esp + 0x121) = u8(u8(ebx));
     memory<u8>(esp + 0x122) = u8(u8(ebx));
@@ -620,7 +620,7 @@ atB2CEA4:
     memory<u8>(esp + 0x129) = u8(u8(ebx));
     memory<u8>(esp + 0x12A) = u8(u8(ebx));
     memory<u8>(esp + 0x12B) = u8(u8(ebx));
-    memory<u32>(esp + 0x12C) = 0x42475247u;
+    memory<u32>(esp + 0x12C) = floatBits(49.83035f);
     memory<u8>(esp + 0x130) = u8(1);
     memory<u8>(esp + 0x131) = u8(u8(ebx));
     memory<u8>(esp + 0x132) = u8(u8(ebx));
@@ -763,7 +763,7 @@ atB2D730:
     push(c, 1);
     push(c, ebx);
     push(c, eax);
-    enter(c, esp, edx, 0xB2D74Eu);
+    enter(c, esp, edx, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xE6E);
     if (eax != 0) goto atB2D879;
     eax = memory<u32>(esp + 0x10);
     { const u8 left = memory<u8>(esp + eax * 8 + 0x30), right = u8(ebx), result = u8(left - right); zero = result == 0; }
@@ -782,7 +782,7 @@ atB2D730:
     push(c, 1);
     push(c, ebx);
     push(c, eax);
-    enter(c, esp, edx, 0xB2D787u);
+    enter(c, esp, edx, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xEA7);
     setLow(eax, (eax == 0) ? 1 : 0);
     memory<u8>(esp + 0x20) = u8(u8(eax));
 atB2D790:
@@ -798,7 +798,7 @@ atB2D790:
     push(c, ebx);
     push(c, eax);
     eax = memory<u32>(edx + 0x28);
-    enter(c, esp, eax, 0xB2D7B1u);
+    enter(c, esp, eax, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xED1);
     setLow(ecx, (eax == 0) ? 1 : 0);
     memory<u8>(esp + 0x21) = u8(u8(ecx));
 atB2D7BA:
@@ -814,7 +814,7 @@ atB2D7BA:
     push(c, 1);
     push(c, ebx);
     push(c, eax);
-    enter(c, esp, edx, 0xB2D7DEu);
+    enter(c, esp, edx, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xEFE);
     setLow(eax, (eax == 0) ? 1 : 0);
     memory<u8>(esp + 0x22) = u8(u8(eax));
 atB2D7E7:
@@ -828,7 +828,7 @@ atB2D7E7:
     push(c, 1);
     push(c, ebx);
     push(c, eax);
-    enter(c, esp, edx, 0xB2D801u);
+    enter(c, esp, edx, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xF21);
     setLow(eax, (eax == 0) ? 1 : 0);
     { const u32 left = esi, right = memory<u32>(ebp + 0x1B6C), result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
     memory<u8>(esp + 0x24) = u8(u8(eax));
@@ -836,7 +836,7 @@ atB2D7E7:
     ecx = esi + 1;
     push(c, ecx);
     ecx = ebp + 0x1B68;
-    enter(c, esp, 0xB2AE20u, 0xB2D821u);  // RendererCapabilityHeaders_Resize
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityHeaders_Resize, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xF41);  // RendererCapabilityHeaders_Resize
 atB2D821:
     eax = memory<u32>(ebp + 0x1B68);
     edx = esi + esi * 2;
@@ -851,7 +851,7 @@ atB2D821:
 atB2D848:
     ecx = memory<u32>(esp + 0x28);
     push(c, eax);
-    enter(c, esp, 0xB22B30u, 0xB2D852u);  // RendererCapabilityRecords_Reserve
+    enter(c, esp, game::exe::fn::render::BSP_RendererCapabilityRecords_Reserve, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xF72);  // RendererCapabilityRecords_Reserve
     eax = memory<u32>(esp + 0x28);
 atB2D856:
     ecx = memory<u32>(eax + 4);
@@ -887,9 +887,9 @@ atB2D879:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xB2D8C2u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xFE2);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xB2D8C9u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities + 0xFE9);  // SizedStoragePool_ReturnBlock
 atB2D8C9:
     ecx = memory<u32>(esp + 0x760);
     memory<u32>(x32::g_fs) = ecx;
@@ -898,7 +898,7 @@ atB2D8C9:
 }
 
 x32::Rep rows[] = {
-    {0xB2C8E0, "auto_render", "D3D9Renderer_GatherCapabilities", enter_B2C8E0},
+    {s32(game::exe::fn::render::BSP_D3D9Renderer_GatherCapabilities), "auto_render", "D3D9Renderer_GatherCapabilities", enter_B2C8E0},
 };
 const bool installed = install(rows);
 }  // namespace

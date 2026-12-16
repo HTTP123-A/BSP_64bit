@@ -233,7 +233,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string11 = pointer<Object_7>(0xCE3A0C);
+                    string11 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p18 = &string11->field_1;
                 object16 = string11;
@@ -282,7 +282,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string13 = pointer<Object_7>(0xCE3A0C);
+                    string13 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p8 = &string13->field_1;
                 object9 = string13;
@@ -331,7 +331,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string15 = pointer<Object_7>(0xCE3A0C);
+                    string15 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p39 = &string15->field_1;
                 object3 = string15;
@@ -380,7 +380,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string2 = pointer<Object_7>(0xCE3A0C);
+                    string2 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p28 = &string2->field_1;
                 object25 = string2;
@@ -429,7 +429,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string4 = pointer<Object_7>(0xCE3A0C);
+                    string4 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p17 = &string4->field_1;
                 object15 = string4;
@@ -478,7 +478,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string6 = pointer<Object_7>(0xCE3A0C);
+                    string6 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p6 = &string6->field_1;
                 object7 = string6;
@@ -527,7 +527,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string8 = pointer<Object_7>(0xCE3A0C);
+                    string8 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p37 = &string8->field_1;
                 object2 = string8;
@@ -576,7 +576,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string9 = pointer<Object_7>(0xCE3A0C);
+                    string9 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p27 = &string9->field_1;
                 object24 = string9;
@@ -625,7 +625,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                     }
                 }
                 else {
-                    string10 = pointer<Object_7>(0xCE3A0C);
+                    string10 = pointer<Object_7>(game::exe::var::strings::empty);
                 }
                 p15 = &string10->field_1;
                 object13 = string10;
@@ -876,7 +876,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                                 }
                             }
                             else {
-                                string3 = pointer<Object_7>(0xCE3A0C);
+                                string3 = pointer<Object_7>(game::exe::var::strings::empty);
                             }
                             p19 = &string3->field_1;
                             object17 = string3;
@@ -925,7 +925,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                                 }
                             }
                             else {
-                                string5 = pointer<Object_7>(0xCE3A0C);
+                                string5 = pointer<Object_7>(game::exe::var::strings::empty);
                             }
                             p7 = &string5->field_1;
                             object8 = string5;
@@ -974,7 +974,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
                                 }
                             }
                             else {
-                                string7 = pointer<Object_7>(0xCE3A0C);
+                                string7 = pointer<Object_7>(game::exe::var::strings::empty);
                             }
                             p38 = &string7->field_1;
                             object = string7;
@@ -1062,7 +1062,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
 }
 
 x32::Rep rows[] = {
-    {0x68F030, "auto_menu", "AwardTracker_LoadHintDefinitions", GAME_MEMBER(AwardTracker_LoadHintDefinitions)},
+    {EXE_ROW(fn::app::BSP_AwardTracker_LoadHintDefinitions), "auto_menu", "AwardTracker_LoadHintDefinitions", GAME_MEMBER(AwardTracker_LoadHintDefinitions)},
 };
 const bool installed = install(rows);
 }  // namespace

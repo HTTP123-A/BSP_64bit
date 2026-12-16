@@ -1,6 +1,7 @@
 // xmenu53ba60_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu53ba60_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu53ba60 {
@@ -39,10 +40,10 @@ void enter_540C80(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5402D0u, 0x540C88u);  // HudFreeCameraScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::camera::BSP_HudFreeCameraScreen_Destruct, game::exe::fn::shared::fn_540C80 + 0x8);  // HudFreeCameraScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at540C98;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x540C95u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_540C80 + 0x15);  // _free
 at540C98:
     eax = esi;
     esi = word4;
@@ -272,7 +273,7 @@ void TMPL_ByteSboPairVector_InsertN(Object_12* self, u32, Object_10* object, u32
             const s32 value4 = s32(self->field_8.address - addressOf(child_4)) / 36;
             value3 = value4;
         }
-        if (u32(0x71c71c7 - value3) < arg3) exe::function_543BB0();
+        if (u32(s32(maxItems(36)) - value3) < arg3) exe::function_543BB0();
         s32 value5{};
         if (!child_4) {
             value5 = 0;
@@ -303,7 +304,7 @@ void TMPL_ByteSboPairVector_InsertN(Object_12* self, u32, Object_10* object, u32
         }
         else {
             const s32 value11 = value >> 1;
-            auto* bad_alloc_std = u32(0x71c71c7 - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(36)) - value11) >= value ? pointer<Bad_alloc_std>(s32(value) + value11) : nullptr;
             s32 value12{};
             if (!child_4) {
                 value12 = 0;
@@ -416,7 +417,7 @@ void enter_546A20(Cpu& c) {
     ebp = esp;
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC6CDB8u);
+    push(c, game::exe::fn::eh::BSP_HudWeaponGroupScreen_Layout);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -450,31 +451,31 @@ at546A60:
     case 7: goto at546CB5;
     case 8: goto at546CDE;
     case 9: goto at546CEF;
-    default: x32::trap(c, 0x546A74u); return;
+    default: x32::trap(c, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x54); return;
     }
 at546A7B:
-    push(c, 0xCEDF0Cu);  // "ship_AA_Group"
+    push(c, game::exe::var::text::ship_AA_Group);  // "ship_AA_Group"
     goto at546A9C;
 at546A82:
-    push(c, 0xCEDEFCu);  // "ship_art_Group"
+    push(c, game::exe::var::text::ship_art_Group);  // "ship_art_Group"
     goto at546A9C;
 at546A89:
-    push(c, 0xCEDEE8u);  // "ship_rocket_Group"
+    push(c, game::exe::var::text::ship_rocket_Group);  // "ship_rocket_Group"
     goto at546A9C;
 at546A90:
-    push(c, 0xCEDED4u);  // "ship_torpedo_Group"
+    push(c, game::exe::var::text::ship_torpedo_Group);  // "ship_torpedo_Group"
     goto at546A9C;
 at546A97:
-    push(c, 0xCEDEC4u);  // "ship_DC_Group"
+    push(c, game::exe::var::text::ship_DC_Group);  // "ship_DC_Group"
 at546A9C:
     ecx = esp + 0x2C;
-    enter(c, esp, 0x41E350u, 0x546AA5u);  // NativeString_AssignCString
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_AssignCString, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x85);  // NativeString_AssignCString
 at546AA5:
     ecx = memory<u32>(esi + 0x58);
     push(c, 1);
     eax = esp + 0x2C;
     push(c, eax);
-    enter(c, esp, 0xAA7E00u, 0x546AB4u);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x94);  // GuiWidget_FindChildByName
     { const u32 left = ebp, right = 1, result = u32(left - right); zero = result == 0; }
     edi = eax;
     memory<u32>(esp + 0x18) = edi;
@@ -484,15 +485,15 @@ at546AA5:
     ecx = esp + 0x38;
     memory<u32>(esp + 0x38) = ebx;
     memory<u32>(esp + 0x3C) = ebx;
-    enter(c, esp, 0x41DD40u, 0x546AD7u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0xB7);  // NativeString_Resize
     eax = memory<u32>(esp + 0x34);
     if (eax == ebx) goto at546AF4;
     ecx = memory<u32>(esp + 0x30);
     ecx += ebp;
     push(c, ecx);
-    push(c, 0xCEDEB0u);  // "cross_botton_Icon"
+    push(c, game::exe::var::text::cross_botton_Icon);  // "cross_botton_Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546AF1u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0xD1);  // _memcpy
     esp += 0xCu;
 at546AF4:
     push(c, 1);
@@ -500,7 +501,7 @@ at546AF4:
     push(c, edx);
     ecx = edi;
     memory<u8>(esp + 0x9C) = u8(1);
-    enter(c, esp, 0xAA7E00u, 0x546B0Au);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0xEA);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0xC4) = eax;
     eax = memory<u32>(esp + 0x34);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -511,24 +512,24 @@ at546AF4:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x546B2Fu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x10F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x546B36u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x116);  // SizedStoragePool_ReturnBlock
 at546B36:
     push(c, 1);
     push(c, 0xFu);
     ecx = esp + 0x40;
     memory<u32>(esp + 0x40) = ebx;
     memory<u32>(esp + 0x44) = ebx;
-    enter(c, esp, 0x41DD40u, 0x546B4Bu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x12B);  // NativeString_Resize
     eax = memory<u32>(esp + 0x3C);
     if (eax == ebx) goto at546B69;
     ecx = memory<u32>(esp + 0x38);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xCEDEA0u);  // "cross_left_Icon"
+    push(c, game::exe::var::text::cross_left_Icon);  // "cross_left_Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546B66u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x146);  // _memcpy
     esp += 0xCu;
 at546B69:
     push(c, 1);
@@ -536,7 +537,7 @@ at546B69:
     push(c, edx);
     ecx = edi;
     memory<u8>(esp + 0x9C) = u8(2);
-    enter(c, esp, 0xAA7E00u, 0x546B7Fu);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x15F);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0xC8) = eax;
     eax = memory<u32>(esp + 0x3C);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -547,24 +548,24 @@ at546B69:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x546BA4u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x184);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x546BABu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x18B);  // SizedStoragePool_ReturnBlock
 at546BAB:
     push(c, 1);
     push(c, 0x10u);
     ecx = esp + 0x48;
     memory<u32>(esp + 0x48) = ebx;
     memory<u32>(esp + 0x4C) = ebx;
-    enter(c, esp, 0x41DD40u, 0x546BC0u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x1A0);  // NativeString_Resize
     eax = memory<u32>(esp + 0x44);
     if (eax == ebx) goto at546BDE;
     ecx = memory<u32>(esp + 0x40);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xCEDE8Cu);  // "cross_right_Icon"
+    push(c, game::exe::var::text::cross_right_Icon);  // "cross_right_Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546BDBu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x1BB);  // _memcpy
     esp += 0xCu;
 at546BDE:
     push(c, 1);
@@ -572,7 +573,7 @@ at546BDE:
     push(c, edx);
     ecx = edi;
     memory<u8>(esp + 0x9C) = u8(3);
-    enter(c, esp, 0xAA7E00u, 0x546BF4u);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x1D4);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0xCC) = eax;
     eax = memory<u32>(esp + 0x44);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -583,9 +584,9 @@ at546BDE:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x546C19u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x1F9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x546C20u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x200);  // SizedStoragePool_ReturnBlock
 at546C20:
     edi = 0;
     goto at546C28;
@@ -607,20 +608,20 @@ at546C28:
     case 2: goto at546CB5;
     case 3: goto at546CDE;
     case 4: goto at546CEF;
-    default: x32::trap(c, 0x546C4Cu); return;
+    default: x32::trap(c, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x22C); return;
     }
 at546C53:
     push(c, ebx);
     push(c, 0xBu);
     ecx = esp + 0x28;
-    enter(c, esp, 0x41DD40u, 0x546C5Fu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x23F);  // NativeString_Resize
     eax = memory<u32>(esp + 0x24);
     if (eax == ebx) goto at546D0C;
     ecx = memory<u32>(esp + 0x20);
     push(c, ecx);
-    push(c, 0xCEDE80u);  // "cross__Icon"
+    push(c, game::exe::var::text::cross_Icon);  // "cross__Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546C7Bu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x25B);  // _memcpy
     esp += 0xCu;
     goto at546D0C;
 at546C83:
@@ -628,49 +629,49 @@ at546C83:
     push(c, ebx);
     push(c, 0xCu);
     ecx = esp + 0x28;
-    enter(c, esp, 0x41DD40u, 0x546C98u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x278);  // NativeString_Resize
     eax = memory<u32>(esp + 0x24);
     if (eax == ebx) goto at546D0C;
     edx = memory<u32>(esp + 0x20);
     push(c, edx);
-    push(c, 0xCEDE70u);  // "cross_F_Icon"
+    push(c, game::exe::var::text::cross_F_Icon);  // "cross_F_Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546CB0u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x290);  // _memcpy
     esp += 0xCu;
     goto at546D0C;
 at546CB5:
     push(c, ebx);
     push(c, 0xCu);
     ecx = esp + 0x28;
-    enter(c, esp, 0x41DD40u, 0x546CC1u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x2A1);  // NativeString_Resize
     eax = memory<u32>(esp + 0x24);
     if (eax == ebx) goto at546D0C;
     ecx = memory<u32>(esp + 0x20);
     push(c, ecx);
-    push(c, 0xCEDE60u);  // "cross_H_Icon"
+    push(c, game::exe::var::text::cross_H_Icon);  // "cross_H_Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546CD9u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x2B9);  // _memcpy
     esp += 0xCu;
     goto at546D0C;
 at546CDE:
     if (ebp == 3) goto at546D46;
     if (ebp == 2) goto at546D46;
-    push(c, 0xCEDE50u);  // "cross_HF_Icon"
+    push(c, game::exe::var::text::cross_HF_Icon);  // "cross_HF_Icon"
     goto at546D03;
 at546CEF:
     if (ebp == 1) goto at546D46;
     if (ebp == 3) goto at546D46;
     if (ebp == 2) goto at546D46;
-    push(c, 0xCEDE40u);  // "cross_L_Icon"
+    push(c, game::exe::var::text::cross_L_Icon);  // "cross_L_Icon"
 at546D03:
     ecx = esp + 0x24;
-    enter(c, esp, 0x41E350u, 0x546D0Cu);  // NativeString_AssignCString
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_AssignCString, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x2EC);  // NativeString_AssignCString
 at546D0C:
     ecx = memory<u32>(esp + 0x18);
     push(c, 1);
     edx = esp + 0x24;
     push(c, edx);
-    enter(c, esp, 0xAA7E00u, 0x546D1Cu);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x2FC);  // GuiWidget_FindChildByName
     memory<u32>(esi) = eax;
     eax = memory<u32>(esp + 0x24);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -681,9 +682,9 @@ at546D0C:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x546D3Du);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x31D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x546D44u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x324);  // SizedStoragePool_ReturnBlock
     goto at546D4D;
 at546D46:
     memory<u8>(esp + 0x94) = u8(u8(ebx));
@@ -700,15 +701,15 @@ at546D4D:
     ecx = esp + 0x50;
     memory<u32>(esp + 0x50) = ebx;
     memory<u32>(esp + 0x54) = ebx;
-    enter(c, esp, 0x41DD40u, 0x546D84u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x364);  // NativeString_Resize
     eax = memory<u32>(esp + 0x4C);
     if (eax == ebx) goto at546DA2;
     edx = memory<u32>(esp + 0x48);
     edx += 1;
     push(c, edx);
-    push(c, 0xCEDE30u);  // "cross_F2_Icon"
+    push(c, game::exe::var::text::cross_F2_Icon);  // "cross_F2_Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546D9Fu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x37F);  // _memcpy
     esp += 0xCu;
 at546DA2:
     ecx = memory<u32>(edi);
@@ -716,7 +717,7 @@ at546DA2:
     eax = esp + 0x4C;
     push(c, eax);
     memory<u8>(esp + 0x9C) = u8(5);
-    enter(c, esp, 0xAA7E00u, 0x546DB8u);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x398);  // GuiWidget_FindChildByName
     esi = eax;
     eax = memory<u32>(esp + 0x4C);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -727,12 +728,12 @@ at546DA2:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x546DD9u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x3B9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x546DE0u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x3C0);  // SizedStoragePool_ReturnBlock
 at546DE0:
     ecx = memory<u32>(edi);
-    enter(c, esp, 0xAA6740u, 0x546DE7u);  // GuiWidget_GetSize
+    enter(c, esp, game::exe::fn::hud::BSP_GuiWidget_GetSize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x3C7);  // GuiWidget_GetSize
     fpu.push(memory<float>(eax));
     memory<float>(esp + 0x50) = float(fpu.pop());
     x0 = {};
@@ -742,7 +743,7 @@ at546DE0:
     push(c, ecx);
     fpu.push(memory<float>(esp + 0x54));
     ecx = esi;
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     memory<u32>(esp + 0x64) = x0.u[0];
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
@@ -753,15 +754,15 @@ at546DE0:
     memory<float>(esp + 0x5C) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x20));
     memory<float>(esp + 0x60) = float(fpu.pop());
-    enter(c, esp, 0xAA7DC0u, 0x546E33u);  // GuiWidget_SetLocalPositionAndBounds
+    enter(c, esp, game::exe::fn::widget::setLocalPlace, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x413);  // GuiWidget_SetLocalPositionAndBounds
     edx = esp + 0x7C;
     push(c, edx);
     ecx = esi;
-    enter(c, esp, 0xAA6750u, 0x546E3Fu);  // GuiWidget_GetResolvedPosition
+    enter(c, esp, game::exe::fn::widget::place, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x41F);  // GuiWidget_GetResolvedPosition
     if (ebp != 2) goto at546E6E;
     { const u32 bits = memory<u32>(esp + 0x7C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x64) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCEDE2Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEDE2C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x68) = x0.u[0];
     x0 = {};
     eax = esp + 0x64;
@@ -772,7 +773,7 @@ at546E6E:
     if (ebp != 1) goto at546EA2;
     { const u32 bits = memory<u32>(esp + 0x7C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x70) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE3800u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x74) = x0.u[0];
     x0 = {};
     ecx = esp + 0x70;
@@ -780,7 +781,7 @@ at546E6E:
     push(c, ecx);
 at546E9B:
     ecx = esi;
-    enter(c, esp, 0xAA8240u, 0x546EA2u);  // GuiWidget_SetResolvedPosition
+    enter(c, esp, game::exe::fn::widget::setPlace, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x482);  // GuiWidget_SetResolvedPosition
 at546EA2:
     ecx = memory<u32>(esp + 0x2C);
     { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -791,9 +792,9 @@ at546EA2:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x546EC5u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x4A5);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x546ECCu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x4AC);  // SizedStoragePool_ReturnBlock
 at546ECC:
     esi = memory<u32>(esp + 0x14);
     ebp += 1;
@@ -804,15 +805,15 @@ at546EDC:
     ecx = esp + 0x50;
     memory<u32>(esp + 0x50) = ebx;
     memory<u32>(esp + 0x54) = ebx;
-    enter(c, esp, 0x41DD40u, 0x546EF1u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x4D1);  // NativeString_Resize
     eax = memory<u32>(esp + 0x4C);
     if (eax == ebx) goto at546F0F;
     edx = memory<u32>(esp + 0x48);
     edx += 1;
     push(c, edx);
-    push(c, 0xCEDE14u);  // "CrosshairDisable_Icon"
+    push(c, game::exe::var::text::CrosshairDisable_Icon);  // "CrosshairDisable_Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546F0Cu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x4EC);  // _memcpy
     esp += 0xCu;
 at546F0F:
     ecx = memory<u32>(esi + 0xDC);
@@ -820,7 +821,7 @@ at546F0F:
     eax = esp + 0x4C;
     push(c, eax);
     memory<u32>(esp + 0x9C) = 6;
-    enter(c, esp, 0xAA7E00u, 0x546F2Cu);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x50C);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0xC0) = eax;
     eax = memory<u32>(esp + 0x4C);
     edi |= 0xFFFFFFFFu;
@@ -832,24 +833,24 @@ at546F0F:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x546F54u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x534);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x546F5Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x53B);  // SizedStoragePool_ReturnBlock
 at546F5B:
     push(c, 1);
     push(c, 0xDu);
     ecx = esp + 0x50;
     memory<u32>(esp + 0x50) = ebx;
     memory<u32>(esp + 0x54) = ebx;
-    enter(c, esp, 0x41DD40u, 0x546F70u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x550);  // NativeString_Resize
     eax = memory<u32>(esp + 0x4C);
     if (eax == ebx) goto at546F8E;
     ecx = memory<u32>(esp + 0x48);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xCEDE04u);  // "GunState_Icon"
+    push(c, game::exe::var::text::GunState_Icon);  // "GunState_Icon"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x546F8Bu);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x56B);  // _memcpy
     esp += 0xCu;
 at546F8E:
     ecx = memory<u32>(esi + 0xDC);
@@ -857,7 +858,7 @@ at546F8E:
     edx = esp + 0x4C;
     push(c, edx);
     memory<u32>(esp + 0x9C) = 7;
-    enter(c, esp, 0xAA7E00u, 0x546FABu);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x58B);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0xFC) = eax;
     eax = memory<u32>(esp + 0x4C);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -868,29 +869,29 @@ at546F8E:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x546FD0u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x5B0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x546FD7u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x5B7);  // SizedStoragePool_ReturnBlock
 at546FD7:
     ecx = memory<u32>(esi + 0xFC);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x34);
     push(c, ebx);
-    enter(c, esp, edx, 0x546FE5u);
+    enter(c, esp, edx, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x5C5);
     push(c, 1);
     push(c, 0xEu);
     ecx = esp + 0x48;
     memory<u32>(esp + 0x48) = ebx;
     memory<u32>(esp + 0x4C) = ebx;
-    enter(c, esp, 0x41DD40u, 0x546FFAu);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x5DA);  // NativeString_Resize
     eax = memory<u32>(esp + 0x44);
     if (eax == ebx) goto at547018;
     ecx = memory<u32>(esp + 0x40);
     ecx += 1;
     push(c, ecx);
-    push(c, 0xCEDDF4u);  // "circle_Section"
+    push(c, game::exe::var::text::circle_Section);  // "circle_Section"
     push(c, eax);
-    enter(c, esp, 0xBF7680u, 0x547015u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x5F5);  // _memcpy
     esp += 0xCu;
 at547018:
     ecx = memory<u32>(esi + 0xDC);
@@ -898,7 +899,7 @@ at547018:
     edx = esp + 0x44;
     push(c, edx);
     memory<u32>(esp + 0x9C) = 8;
-    enter(c, esp, 0xAA7E00u, 0x547035u);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x615);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0xD8) = eax;
     eax = memory<u32>(esp + 0x44);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -909,9 +910,9 @@ at547018:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x54705Au);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x63A);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x547061u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout + 0x641);  // SizedStoragePool_ReturnBlock
 at547061:
     ecx = memory<u32>(esp + 0x8C);
     edi = pop(c);
@@ -933,10 +934,10 @@ void enter_547A00(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x547390u, 0x547A08u);  // HudScreen2E_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudScreen2E_Destruct, game::exe::fn::shared::fn_547A00 + 0x8);  // HudScreen2E_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at547A18;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x547A15u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_547A00 + 0x15);  // _free
 at547A18:
     eax = esi;
     esi = word4;
@@ -954,32 +955,40 @@ void MainMenuCommandOwner_UpdateNoOp(u32) {
 }
 
 x32::Rep rows[] = {
-    {0x53BA60, "lanec_menu", "FrameStatsScreen_IsSelfManaged", GAME_STDCALL(FrameStatsScreen_IsSelfManaged)},
-    {0x53BA90, "lanec_menu", "FrameStatsScreen_Exit", GAME_STDCALL(FrameStatsScreen_Exit)},
-    {0x53D220, "lanec_menu", "FrameStatsScreen_CollectChildren", GAME_MEMBER(FrameStatsScreen_CollectChildren)},
-    {0x53D280, "lanec_menu", "HudFreeCameraScreen_Exit", GAME_STDCALL(HudFreeCameraScreen_Exit)},
-    {0x540380, "lanec_menu", "HudFreeCameraScreen_CollectChildren", GAME_MEMBER(HudFreeCameraScreen_CollectChildren)},
-    {0x540C80, "lanec_menu", "sub_540C80", enter_540C80},
-    {0x542620, "lanec_menu", "DebugTextList_DeleteRows", GAME_MEMBER(DebugTextList_DeleteRows)},
-    {0x5427E0, "lanec_menu", "DebugTextList_NextEnabled", GAME_MEMBER(DebugTextList_NextEnabled)},
-    {0x542890, "lanec_menu", "DebugTextList_PreviousEnabled", GAME_MEMBER(DebugTextList_PreviousEnabled)},
-    {0x543CF0, "lanec_menu", "TMPL_ByteSboPair_CopyBackward", GAME_CDECL(TMPL_ByteSboPair_CopyBackward)},
-    {0x543D40, "lanec_menu", "TMPL_ByteSboPair_UninitCopy", GAME_REGISTERS(TMPL_ByteSboPair_UninitCopy)},
-    {0x5443B0, "lanec_menu", "TMPL_ByteSboPair_Fill", GAME_CDECL(TMPL_ByteSboPair_Fill)},
-    {0x5443F0, "lanec_menu", "TMPL_ByteSboPair_UninitFillN", GAME_REGISTERS(TMPL_ByteSboPair_UninitFillN)},
-    {0x5444B0, "lanec_menu", "function_5444B0", GAME_CDECL(function_5444B0)},
-    {0x5446F0, "lanec_menu", "function_5446F0", GAME_CDECL(function_5446F0)},
-    {0x544820, "lanec_menu", "function_544820", GAME_MEMBER(function_544820)},
-    {0x544880, "lanec_menu", "function_544880", GAME_MEMBER(function_544880)},
-    {0x544B60, "lanec_menu", "TMPL_ByteSboPairVector_InsertN", GAME_MEMBER(TMPL_ByteSboPairVector_InsertN)},
-    {0x544E60, "lanec_menu", "TMPL_ByteSboPairVector_Resize", GAME_MEMBER(TMPL_ByteSboPairVector_Resize)},
-    {0x546200, "lanec_menu", "HudWeaponGroupEntryA_OnReleased", GAME_MEMBER(HudWeaponGroupEntryA_OnReleased)},
-    {0x546280, "lanec_menu", "HudWeaponGroupEntryB_OnReleased", GAME_MEMBER(HudWeaponGroupEntryB_OnReleased)},
-    {0x546A20, "lanec_menu", "HudWeaponGroupScreen_Layout", enter_546A20},
-    {0x547A00, "lanec_menu", "sub_547A00", enter_547A00},
-    {0x549570, "lanec_menu", "MainMenuCommandOwner_ExitNoOp", GAME_STDCALL(MainMenuCommandOwner_ExitNoOp)},
-    {0x549580, "lanec_menu", "MainMenuCommandOwner_UpdateNoOp", GAME_STDCALL(MainMenuCommandOwner_UpdateNoOp)},
+    {EXE_ROW(fn::menu::FrameStatsScreen_IsSelfManaged), "lanec_menu", "FrameStatsScreen_IsSelfManaged", GAME_STDCALL(FrameStatsScreen_IsSelfManaged)},
+    {EXE_ROW(fn::menu::FrameStatsScreen_Exit), "lanec_menu", "FrameStatsScreen_Exit", GAME_STDCALL(FrameStatsScreen_Exit)},
+    {EXE_ROW(fn::menu::FrameStatsScreen_CollectChildren), "lanec_menu", "FrameStatsScreen_CollectChildren", GAME_MEMBER(FrameStatsScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::HudFreeCameraScreen_Exit), "lanec_menu", "HudFreeCameraScreen_Exit", GAME_STDCALL(HudFreeCameraScreen_Exit)},
+    {EXE_ROW(fn::menu::HudFreeCameraScreen_CollectChildren), "lanec_menu", "HudFreeCameraScreen_CollectChildren", GAME_MEMBER(HudFreeCameraScreen_CollectChildren)},
+    {s32(game::exe::fn::shared::fn_540C80), "lanec_menu", "sub_540C80", enter_540C80},
+    {EXE_ROW(fn::hud::BSP_DebugTextList_DeleteRows), "lanec_menu", "DebugTextList_DeleteRows", GAME_MEMBER(DebugTextList_DeleteRows)},
+    {EXE_ROW(fn::menu::DebugTextList_NextEnabled), "lanec_menu", "DebugTextList_NextEnabled", GAME_MEMBER(DebugTextList_NextEnabled)},
+    {EXE_ROW(fn::menu::DebugTextList_PreviousEnabled), "lanec_menu", "DebugTextList_PreviousEnabled", GAME_MEMBER(DebugTextList_PreviousEnabled)},
+    {EXE_ROW(fn::other::TMPL_ByteSboPair_CopyBackward_00543cf0), "lanec_menu", "TMPL_ByteSboPair_CopyBackward", GAME_CDECL(TMPL_ByteSboPair_CopyBackward)},
+    {EXE_ROW(fn::app::TMPL_ByteSboPair_UninitCopy_00543d40), "lanec_menu", "TMPL_ByteSboPair_UninitCopy", GAME_REGISTERS(TMPL_ByteSboPair_UninitCopy)},
+    {EXE_ROW(fn::other::TMPL_ByteSboPair_Fill_005443b0), "lanec_menu", "TMPL_ByteSboPair_Fill", GAME_CDECL(TMPL_ByteSboPair_Fill)},
+    {EXE_ROW(fn::app::TMPL_ByteSboPair_UninitFillN_005443f0), "lanec_menu", "TMPL_ByteSboPair_UninitFillN", GAME_REGISTERS(TMPL_ByteSboPair_UninitFillN)},
+    {EXE_ROW(fn::menu::function_5444B0), "lanec_menu", "function_5444B0", GAME_CDECL(function_5444B0)},
+    {EXE_ROW(fn::menu::fn_5446F0), "lanec_menu", "function_5446F0", GAME_CDECL(function_5446F0)},
+    {EXE_ROW(fn::menu::fn_544820), "lanec_menu", "function_544820", GAME_MEMBER(function_544820)},
+    {EXE_ROW(fn::menu::fn_544880), "lanec_menu", "function_544880", GAME_MEMBER(function_544880)},
+    {EXE_ROW(fn::other::TMPL_ByteSboPairVector_InsertN_00544b60), "lanec_menu", "TMPL_ByteSboPairVector_InsertN", GAME_MEMBER(TMPL_ByteSboPairVector_InsertN)},
+    {EXE_ROW(fn::menu::TMPL_ByteSboPairVector_Resize), "lanec_menu", "TMPL_ByteSboPairVector_Resize", GAME_MEMBER(TMPL_ByteSboPairVector_Resize)},
+    {EXE_ROW(fn::menu::HudWeaponGroupEntryA_OnReleased), "lanec_menu", "HudWeaponGroupEntryA_OnReleased", GAME_MEMBER(HudWeaponGroupEntryA_OnReleased)},
+    {EXE_ROW(fn::menu::HudWeaponGroupEntryB_OnReleased), "lanec_menu", "HudWeaponGroupEntryB_OnReleased", GAME_MEMBER(HudWeaponGroupEntryB_OnReleased)},
+    {s32(game::exe::fn::weapons::BSP_HudWeaponGroupScreen_Layout), "lanec_menu", "HudWeaponGroupScreen_Layout", enter_546A20},
+    {s32(game::exe::fn::shared::fn_547A00), "lanec_menu", "sub_547A00", enter_547A00},
+    {EXE_ROW(fn::menu::MainMenuCommandOwner_ExitNoOp), "lanec_menu", "MainMenuCommandOwner_ExitNoOp", GAME_STDCALL(MainMenuCommandOwner_ExitNoOp)},
+    {EXE_ROW(fn::menu::MainMenuCommandOwner_UpdateNoOp), "lanec_menu", "MainMenuCommandOwner_UpdateNoOp", GAME_STDCALL(MainMenuCommandOwner_UpdateNoOp)},
 };
+extern "C" const x32::Fn k3a_00542620 = GAME_MEMBER(DebugTextList_DeleteRows); extern "C" void k3_00542620(x32::Cpu& c) { k3a_00542620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00543CF0 = GAME_CDECL(TMPL_ByteSboPair_CopyBackward); extern "C" void k3_00543CF0(x32::Cpu& c) { k3a_00543CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00543D40 = GAME_REGISTERS(TMPL_ByteSboPair_UninitCopy); extern "C" void k3_00543D40(x32::Cpu& c) { k3a_00543D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005443F0 = GAME_REGISTERS(TMPL_ByteSboPair_UninitFillN); extern "C" void k3_005443F0(x32::Cpu& c) { k3a_005443F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005446F0 = GAME_CDECL(function_5446F0); extern "C" void k3_005446F0(x32::Cpu& c) { k3a_005446F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00544820 = GAME_MEMBER(function_544820); extern "C" void k3_00544820(x32::Cpu& c) { k3a_00544820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00544880 = GAME_MEMBER(function_544880); extern "C" void k3_00544880(x32::Cpu& c) { k3a_00544880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00544B60 = GAME_MEMBER(TMPL_ByteSboPairVector_InsertN); extern "C" void k3_00544B60(x32::Cpu& c) { k3a_00544B60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

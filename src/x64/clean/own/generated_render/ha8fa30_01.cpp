@@ -28,7 +28,7 @@ DirectionalShadowOwner* DirectionalShadowOwner_Construct(DirectionalShadowOwner*
 }
 
 x32::Rep rows[] = {
-    {0xA8FA30, "auto_render", "DirectionalShadowOwner_Construct", GAME_MEMBER(DirectionalShadowOwner_Construct)},
+    {EXE_ROW(fn::render::BSP_DirectionalShadowOwner_Construct), "auto_render", "DirectionalShadowOwner_Construct", GAME_MEMBER(DirectionalShadowOwner_Construct)},
 };
 extern "C" const x32::Fn k3a_00A8FA30 = GAME_MEMBER(DirectionalShadowOwner_Construct); extern "C" void k3_00A8FA30(x32::Cpu& c) { k3a_00A8FA30(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -5,15 +5,15 @@
 #include "xshared875b30e_types.h"
 
 namespace game::xshared875b30e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_CommandControllerBase = 0xCFD99C;   // table of functions
-constexpr u32 kTable_DamageableSection = 0xD0DF04;   // table of functions
-constexpr u32 kTable_MissionLua = 0xD0E6F4;   // table of functions
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_CommandControllerBase = game::exe::var::rdata::rdata_CFD99C;   // table of functions
+constexpr u32 kTable_DamageableSection = game::exe::var::rdata::rdata_D0DF04;   // table of functions
+constexpr u32 kTable_MissionLua = game::exe::var::rdata::rdata_D0E6F4;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 TickSubList_UnlinkNode(Word self, Word a1) { return callVia<s32>(k3_00874E60, 0x874E60, self, {a1}); }
-inline Object_2* PendingRegistry_Get(Word self) { return call<Object_2*>(0x875280, self); }
-inline s32 variant_clear(Word self) { return callVia<s32>(k3_00886920, 0x886920, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 TickSubList_UnlinkNode(Word self, Word a1) { return callVia<s32>(k3_00874E60, game::exe::fn::other::BSP_TickSubList_UnlinkNode, self, {a1}); }
+inline Object_2* PendingRegistry_Get(Word self) { return call<Object_2*>(game::exe::fn::shared::lockOfTree, self); }
+inline s32 variant_clear(Word self) { return callVia<s32>(k3_00886920, game::exe::fn::other::variant_clear_00886920, self); }
 }
 }

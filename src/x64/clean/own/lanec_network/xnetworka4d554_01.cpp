@@ -1,6 +1,7 @@
 // xnetworka4d554_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka4d554_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka4d554 {
 namespace {
@@ -87,13 +88,13 @@ s32 function_A60870(s32 value) {
 
 // A61620
 s32 function_A61620(s32 value) {
-    exe::function_A6AA00(value, kText_debug, 0xd56f80);
+    exe::function_A6AA00(value, kText_debug, s32(game::exe::var::rdata::rdata_D56F80));
     return 1;
 }
 
 // A61C50
 s32 luaopen_math(s32 value) {
-    exe::function_A6AA00(value, kText_math, 0xd57240);
+    exe::function_A6AA00(value, kText_math, s32(game::exe::var::rdata::rdata_D57240));
     exe::function_A679D0(value, lowWord(3.141592653589793), highWord(3.141592653589793));
     exe::function_A67E40(value, -2, kText_pi);
     const double global_E15870 = g_E15870;
@@ -352,32 +353,33 @@ void enter_A625D0(Cpu& c) { enterPrivate(c, 2, [&] { return min_expand(incoming<
 void enter_A62660(Cpu& c) { enterPrivate(c, 2, [&] { return start_capture(incoming<Object_12*>(c.ebx), incoming<Object_10*>(c.esi), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xA4D554, "lanec_network", "XSocketSend", GAME_STDCALL(XSocketSend)},
-    {0xA4D578, "lanec_network", "XStorageBuildServerPath", GAME_STDCALL(XStorageBuildServerPath)},
-    {0xA4D57E, "lanec_network", "XStorageDownloadToMemoryGetProgress", GAME_STDCALL(XStorageDownloadToMemoryGetProgress)},
-    {0xA4D584, "lanec_network", "XStorageDownloadToMemory", GAME_STDCALL(XStorageDownloadToMemory)},
-    {0xA4D58A, "lanec_network", "XStorageUploadFromMemoryGetProgress", GAME_STDCALL(XStorageUploadFromMemoryGetProgress)},
-    {0xA4D590, "lanec_network", "XStorageUploadFromMemory", GAME_STDCALL(XStorageUploadFromMemory)},
-    {0xA4D59C, "lanec_network", "XLiveGetUpdateInformation", GAME_STDCALL(XLiveGetUpdateInformation)},
-    {0xA4D5E4, "lanec_network", "XUserMuteListQuery", GAME_STDCALL(XUserMuteListQuery)},
-    {0xA4D5F0, "lanec_network", "XHVCreateEngine", GAME_STDCALL(XHVCreateEngine)},
-    {0xA4D5FC, "lanec_network", "XNetQosLookup", GAME_STDCALL(XNetQosLookup)},
-    {0xA4D602, "lanec_network", "XUserSetProperty", GAME_STDCALL(XUserSetProperty)},
-    {0xA4D608, "lanec_network", "XSessionSearchEx", GAME_STDCALL(XSessionSearchEx)},
-    {0xA607D0, "lanec_network", "function_A607D0", GAME_STDCALL(function_A607D0)},
-    {0xA607D6, "lanec_network", "function_A607D6", GAME_STDCALL(function_A607D6)},
-    {0xA607E2, "lanec_network", "function_A607E2", GAME_STDCALL(function_A607E2)},
-    {0xA60870, "lanec_network", "function_A60870", GAME_MEMBER(function_A60870)},
-    {0xA61620, "lanec_network", "function_A61620", GAME_MEMBER(function_A61620)},
-    {0xA61C50, "lanec_network", "luaopen_math", GAME_MEMBER(luaopen_math)},
-    {0xA62250, "lanec_network", "classend", enter_A62250},
-    {0xA622C0, "lanec_network", "match_class", enter_A622C0},
-    {0xA623D0, "lanec_network", "matchbracketclass", enter_A623D0},
-    {0xA624D0, "lanec_network", "matchbalance", enter_A624D0},
-    {0xA62540, "lanec_network", "max_expand", GAME_STDCALL(max_expand)},
-    {0xA625D0, "lanec_network", "min_expand", enter_A625D0},
-    {0xA62660, "lanec_network", "start_capture", enter_A62660},
+    {EXE_ROW(fn::network::XSocketSend), "lanec_network", "XSocketSend", GAME_STDCALL(XSocketSend)},
+    {EXE_ROW(fn::other::XStorageBuildServerPath), "lanec_network", "XStorageBuildServerPath", GAME_STDCALL(XStorageBuildServerPath)},
+    {EXE_ROW(fn::other::XStorageDownloadToMemoryGetProgress), "lanec_network", "XStorageDownloadToMemoryGetProgress", GAME_STDCALL(XStorageDownloadToMemoryGetProgress)},
+    {EXE_ROW(fn::other::XStorageDownloadToMemory), "lanec_network", "XStorageDownloadToMemory", GAME_STDCALL(XStorageDownloadToMemory)},
+    {EXE_ROW(fn::other::XStorageUploadFromMemoryGetProgress), "lanec_network", "XStorageUploadFromMemoryGetProgress", GAME_STDCALL(XStorageUploadFromMemoryGetProgress)},
+    {EXE_ROW(fn::other::XStorageUploadFromMemory), "lanec_network", "XStorageUploadFromMemory", GAME_STDCALL(XStorageUploadFromMemory)},
+    {EXE_ROW(fn::ai::XLiveGetUpdateInformation), "lanec_network", "XLiveGetUpdateInformation", GAME_STDCALL(XLiveGetUpdateInformation)},
+    {EXE_ROW(fn::other::XUserMuteListQuery), "lanec_network", "XUserMuteListQuery", GAME_STDCALL(XUserMuteListQuery)},
+    {EXE_ROW(fn::planes::XHVCreateEngine), "lanec_network", "XHVCreateEngine", GAME_STDCALL(XHVCreateEngine)},
+    {EXE_ROW(fn::other::XNetQosLookup), "lanec_network", "XNetQosLookup", GAME_STDCALL(XNetQosLookup)},
+    {EXE_ROW(fn::other::XUserSetProperty), "lanec_network", "XUserSetProperty", GAME_STDCALL(XUserSetProperty)},
+    {EXE_ROW(fn::network::XSessionSearchEx), "lanec_network", "XSessionSearchEx", GAME_STDCALL(XSessionSearchEx)},
+    {EXE_ROW(fn::network::function_A607D0), "lanec_network", "function_A607D0", GAME_STDCALL(function_A607D0)},
+    {EXE_ROW(fn::network::function_A607D6), "lanec_network", "function_A607D6", GAME_STDCALL(function_A607D6)},
+    {EXE_ROW(fn::network::function_A607E2), "lanec_network", "function_A607E2", GAME_STDCALL(function_A607E2)},
+    {EXE_ROW(fn::lua::firstLibraryFunction), "lanec_network", "function_A60870", GAME_MEMBER(function_A60870)},
+    {EXE_ROW(fn::network::function_A61620), "lanec_network", "function_A61620", GAME_MEMBER(function_A61620)},
+    {EXE_ROW(fn::network::luaopen_math), "lanec_network", "luaopen_math", GAME_MEMBER(luaopen_math)},
+    {s32(game::exe::fn::other::classend), "lanec_network", "classend", enter_A62250},
+    {s32(game::exe::fn::other::match_class), "lanec_network", "match_class", enter_A622C0},
+    {s32(game::exe::fn::other::matchbracketclass), "lanec_network", "matchbracketclass", enter_A623D0},
+    {s32(game::exe::fn::other::matchbalance), "lanec_network", "matchbalance", enter_A624D0},
+    {EXE_ROW(fn::other::max_expand), "lanec_network", "max_expand", GAME_STDCALL(max_expand)},
+    {s32(game::exe::fn::other::min_expand), "lanec_network", "min_expand", enter_A625D0},
+    {s32(game::exe::fn::other::start_capture), "lanec_network", "start_capture", enter_A62660},
 };
+extern "C" const x32::Fn k3a_00A62540 = GAME_STDCALL(max_expand); extern "C" void k3_00A62540(x32::Cpu& c) { k3a_00A62540(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

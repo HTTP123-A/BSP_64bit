@@ -38,9 +38,9 @@ s32 EffectSlopeRumble_ReadLua(EffectSlopeRumble* self, LuaObject* luaObject) {
 }
 
 x32::Rep rows[] = {
-    {0x868EC0, "auto_script", "EffectRumble_ReadLuaBase", GAME_MEMBER(EffectRumble_ReadLuaBase)},
-    {0x869010, "auto_script", "ConstantForceEventDefinition_Create", GAME_MEMBER(ConstantForceEventDefinition_Create)},
-    {0x869080, "auto_script", "EffectSlopeRumble_ReadLua", GAME_MEMBER(EffectSlopeRumble_ReadLua)},
+    {EXE_ROW(fn::script::BSP_EffectRumble_ReadLuaBase), "auto_script", "EffectRumble_ReadLuaBase", GAME_MEMBER(EffectRumble_ReadLuaBase)},
+    {EXE_ROW(fn::script::ConstantForceEventDefinition_Create), "auto_script", "ConstantForceEventDefinition_Create", GAME_MEMBER(ConstantForceEventDefinition_Create)},
+    {EXE_ROW(fn::script::EffectSlopeRumble_ReadLua), "auto_script", "EffectSlopeRumble_ReadLua", GAME_MEMBER(EffectSlopeRumble_ReadLua)},
 };
 extern "C" const x32::Fn k3a_00868EC0 = GAME_MEMBER(EffectRumble_ReadLuaBase); extern "C" void k3_00868EC0(x32::Cpu& c) { k3a_00868EC0(c); }   // K3 direct target
 const bool installed = install(rows);

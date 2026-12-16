@@ -1,5 +1,6 @@
 // field.cpp - the sea of every frame: the waves at this moment, where the picture's corners meet the water, rings of splashes, the numbers the shaders read.
 #include "ocean_types.h"
+#include "../exe/addresses.h"
 
 namespace game::ocean {
 namespace {
@@ -8,13 +9,13 @@ enum SpectrumFunction { kAdvance = 2, kFrameEnds = 3, kRefreshPictures = 6 };
 // ---- the grid is drawn a second time, into the height picture: same points, other material
 void shareGrid(const Model* grid, Model* heightModel) {
     Section *from = sectionOf(const_cast<Model*>(grid)), *to = sectionOf(heightModel);
-    call(calls::kClearStreams, to);
-    call(calls::kSetLayout, to, {from->layout});
+    call(::game::exe::fn::render::clearStreams, to);
+    call(::game::exe::fn::render::setLayout, to, {from->layout});
     for (u32 i = 0; i < from->streamCount; ++i) {
-        call(calls::kSetStream, heightModel->geometry, {i, from->streams[i]});
-        call(calls::kAddStream, to, {from->streams[i]});
+        call(::game::exe::fn::menu::setCorners, heightModel->geometry, {i, from->streams[i]});
+        call(::game::exe::fn::render::addStream, to, {from->streams[i]});
     }
-    call(calls::kSetIndexes, heightModel->geometry, {grid->geometry->indexes});
+    call(::game::exe::fn::menu::setNumbers, heightModel->geometry, {grid->geometry->indexes});
     to->primitive = from->primitive;
     to->baseVertex = from->baseVertex;
     to->vertexCount = from->vertexCount;
@@ -34,7 +35,7 @@ void tellShaders(WaveField* self) {
     setTexture(foam, 2, self->generator->targets[0].get());
 }
 void moveSmallWaves(WaveField* self) {
-    const float now = global<float>(calls::kNow);
+    const float now = global<float>(::game::exe::var::ocean::now);
     const float speeds[3] = {self->layerSpeed.x, self->layerSpeed.y, self->layerSpeed.z}, scales[3] = {self->layerScale.x, self->layerScale.y, self->layerScale.z};
     for (int i = 0; i < 3; ++i) self->scroll[i] = {speeds[i] * self->wind.x * now * scales[i], speeds[i] * self->wind.y * now * scales[i]};
 }
@@ -48,7 +49,7 @@ void computeProjections(WaveField* self) {                                // fro
     const auto toPicture = [](Camera* camera, u32 width, u32 height) {
         const Matrix half{{{0.5f, 0, 0}, 0}, {{0, -0.5f, 0}, 0}, {{0, 0, 1}, 0}, {{0.5f + 0.5f / static_cast<float>(width), 0.5f + 0.5f / static_cast<float>(height), 0}, 1}};
         Matrix result;
-        call(calls::kMultiply, call(calls::kViewProjection, camera), {&result, &half});
+        call(::game::exe::fn::ship::multiplied, call(::game::exe::fn::planes::viewOfCamera, camera), {&result, &half});
         return result;
     };
     Size room;
@@ -59,32 +60,32 @@ void computeProjections(WaveField* self) {                                // fro
     self->look = {self->unknown40C, self->unknown40C, self->unknown40C, 1};
     self->foamData = {1 / foam.sizeX, foam.unknown94, 1 / foam.sizeZ, 1};
     self->foamData1 = {foam.unknown88, foam.unknown90, self->windAngle, 1 / foam.unknown8C};
-    self->lightning = global<float>(calls::kLightning);
+    self->lightning = global<float>(::game::exe::var::ocean::lightning);
 }
 
 void update(WaveField* self, Camera* camera, float time) {
-    global<float>(calls::kNow) = 10 * time;
+    global<float>(::game::exe::var::ocean::now) = 10 * time;
     Spectrum* spectrum = self->spectrum.get();
     callVirtual(spectrum, kAdvance, {time * self->speed});
     callVirtual(spectrum, kRefreshPictures);
     shareGrid(self->grid.get(), self->heightModel.get());
     tellShaders(self);
-    call(calls::kFarCorners, 0, {camera, self->farCorners});
+    call(::game::exe::fn::render::farCorners, 0, {camera, self->farCorners});
     moveSmallWaves(self);
     computePixelSteps(self);
     for (const Floating& f : self->floating) callVirtual(f.node.get(), 13, {&worldOf(f.owner.get())});
-    call(calls::kProjector, self, {camera});
+    call(::game::exe::fn::ocean::projector, self, {camera});
     computeCorners(self);
     updateRings(self);
     const float flat = self->heightScale * spectrum->smallHeight;
     self->waveScale = {flat, self->heightScale, flat};
     self->generator->waveScale = self->waveScale;
     renderHeights(self->generator.get(), self->heights.get(), camera);
-    call(calls::kReflections, self, {camera});
+    call(::game::exe::fn::ocean::reflections, self, {camera});
     self->sampleScale = self->waveScale.y;
     std::swap(self->heights.address, self->lastHeights.address);
     computeProjections(self);
-    call(calls::kUseSmallPicture, global<Ref<void>>(calls::kRenderService), {self->isUnderWater});
+    call(::game::exe::fn::ocean::useSmallPicture, global<Ref<void>>(::game::exe::var::ship::updateSubmarine), {self->isUnderWater});
     callVirtual(spectrum, kFrameEnds, {time});
 }
 
@@ -97,7 +98,7 @@ Ring* addRing(WaveField* self, const Vec3* place, float radius, float strength, 
     if (static_cast<u32>(self->rings.count) >= kMostRings) return nullptr;
     auto* ring = static_cast<Ring*>(allocate(sizeof(Ring)));
     const float life = (radius - kWaveLength) / speed;
-    *ring = {*place, radius, strength, speed, global<float>(calls::kNow), life, life};
+    *ring = {*place, radius, strength, speed, global<float>(::game::exe::var::ocean::now), life, life};
     self->rings.append({addressOf(ring)});
     return ring;
 }
@@ -128,7 +129,7 @@ const bool installed = install(rows);
 void computeCorners(WaveField* self) {
     for (int i = 0; i < 4; ++i) {
         Vec4 corner;
-        call(calls::kRayToSea, 0, {&corner, static_cast<float>(i & 1), static_cast<float>(i >> 1), &self->clipToWorld});
+        call(::game::exe::fn::ocean::rayToSea, 0, {&corner, static_cast<float>(i & 1), static_cast<float>(i >> 1), &self->clipToWorld});
         self->corners[i] = {corner.x, 0, corner.z, corner.w};
     }
 }
@@ -137,7 +138,7 @@ void updateRings(WaveField* self) {
     const u32 count = static_cast<u32>(self->rings.count);
     if (count == 0) { show(model, false); return; }
     const Sphere everywhere{{0, 0, 0}, 1.0e10f};
-    call(calls::kModelBounds, model, {&everywhere});
+    call(::game::exe::fn::render::modelBounds, model, {&everywhere});
     setScene(model, self->generator->heightScene.get());
     setPlace(model, Matrix::of({{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {0, 0, 0}}));
     show(model, true);

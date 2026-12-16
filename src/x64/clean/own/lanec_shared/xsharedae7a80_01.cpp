@@ -33,7 +33,7 @@ void enter_AE7A80(Cpu& c) {
     word24 = edi;
     word28 = esi;
     word2C = ebx;
-    enter(c, entry - 0x2C, 0xAE78B0u, 0xAE7AB3u);
+    enter(c, entry - 0x2C, game::exe::fn::shared::fn_AE78B0, game::exe::fn::shared::fn_AE7A80 + 0x33);
     esi -= ebx;
     eax = 0x2AAAAAABu;
     { const int64_t product = int64_t(s32(eax)) * s32(esi); eax = u32(product); edx = u32(product >> 32); }
@@ -65,9 +65,9 @@ void function_AECF20(u32) {
 }
 
 x32::Rep rows[] = {
-    {0xAE7A80, "lanec_shared", "sub_AE7A80", enter_AE7A80},
-    {0xAECF10, "lanec_shared", "function_AECF10", GAME_STDCALL(function_AECF10)},
-    {0xAECF20, "lanec_shared", "function_AECF20", GAME_STDCALL(function_AECF20)},
+    {s32(game::exe::fn::shared::fn_AE7A80), "lanec_shared", "sub_AE7A80", enter_AE7A80},
+    {EXE_ROW(fn::shared::function_AECF10), "lanec_shared", "function_AECF10", GAME_STDCALL(function_AECF10)},
+    {EXE_ROW(fn::shared::function_AECF20), "lanec_shared", "function_AECF20", GAME_STDCALL(function_AECF20)},
 };
 const bool installed = install(rows);
 }  // namespace

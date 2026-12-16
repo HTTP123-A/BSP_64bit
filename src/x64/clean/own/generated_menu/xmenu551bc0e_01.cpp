@@ -177,7 +177,7 @@ Object_10* function_55BBE0(Length_error_std* self, Object_10* object, u32 arg2, 
         Logic_error_std& logic_error_std = logic_error_std_.part;
         exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_length_error_std;
-        exe::throwException(&logic_error_std, 0xd83f98);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     }
     auto* child_4 = self->field_4.get();
     auto* inputDevicePair = exe::STL_Tree_Buynode_InputDevicePair(child_4, object2, child_4, object3, 0);
@@ -428,18 +428,18 @@ void ControlBindingScreen_RefreshSelectedBinding(ControlBindingScreen* self) {
 void enter_555C60(Cpu& c) { enterPrivate(c, 0, [&] { return ControlBindingScreen_Register(incoming<ControlBindingScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x551BC0, "auto_menu", "ControlBindingScreen_OnWidgetHover", GAME_MEMBER(ControlBindingScreen_OnWidgetHover)},
-    {0x553B00, "auto_menu", "ControlBindingScreen_PositionMarker", GAME_MEMBER(ControlBindingScreen_PositionMarker)},
-    {0x553C80, "auto_menu", "NativeString_HasPrefixAt", GAME_MEMBER(NativeString_HasPrefixAt)},
-    {0x554020, "auto_menu", "function_554020", GAME_MEMBER(function_554020)},
-    {0x555770, "auto_menu", "ControlBindingScreen_Construct", GAME_MEMBER(ControlBindingScreen_Construct)},
-    {0x555810, "auto_menu", "ControlBindingScreen_Destroy_Adjustor8", GAME_MEMBER(ControlBindingScreen_Destroy_Adjustor8)},
-    {0x555940, "auto_menu", "function_555940", GAME_MEMBER(function_555940)},
-    {0x555C60, "auto_menu", "ControlBindingScreen_Register", enter_555C60},
-    {0x55BBE0, "auto_menu", "function_55BBE0", GAME_MEMBER(function_55BBE0)},
-    {0x55BDE0, "auto_menu", "function_55BDE0", GAME_MEMBER(function_55BDE0)},
-    {0x55C200, "auto_menu", "ControlBindingScreen_ShowConflictText", GAME_MEMBER(ControlBindingScreen_ShowConflictText)},
-    {0x55C3B0, "auto_menu", "ControlBindingScreen_RefreshSelectedBinding", GAME_MEMBER(ControlBindingScreen_RefreshSelectedBinding)},
+    {EXE_ROW(fn::menu::ControlBindingScreen_OnWidgetHover), "auto_menu", "ControlBindingScreen_OnWidgetHover", GAME_MEMBER(ControlBindingScreen_OnWidgetHover)},
+    {EXE_ROW(fn::camera::BSP_ControlBindingScreen_PositionMarker), "auto_menu", "ControlBindingScreen_PositionMarker", GAME_MEMBER(ControlBindingScreen_PositionMarker)},
+    {EXE_ROW(fn::other::BSP_NativeString_HasPrefixAt), "auto_menu", "NativeString_HasPrefixAt", GAME_MEMBER(NativeString_HasPrefixAt)},
+    {EXE_ROW(fn::menu::fn_554020), "auto_menu", "function_554020", GAME_MEMBER(function_554020)},
+    {EXE_ROW(fn::menu::ControlBindingScreen_Construct), "auto_menu", "ControlBindingScreen_Construct", GAME_MEMBER(ControlBindingScreen_Construct)},
+    {EXE_ROW(fn::menu::ControlBindingScreen_Destroy_Adjustor8), "auto_menu", "ControlBindingScreen_Destroy_Adjustor8", GAME_MEMBER(ControlBindingScreen_Destroy_Adjustor8)},
+    {EXE_ROW(fn::menu::fn_555940), "auto_menu", "function_555940", GAME_MEMBER(function_555940)},
+    {s32(game::exe::fn::camera::BSP_ControlBindingScreen_Register), "auto_menu", "ControlBindingScreen_Register", enter_555C60},
+    {EXE_ROW(fn::menu::fn_55BBE0), "auto_menu", "function_55BBE0", GAME_MEMBER(function_55BBE0)},
+    {EXE_ROW(fn::menu::function_55BDE0), "auto_menu", "function_55BDE0", GAME_MEMBER(function_55BDE0)},
+    {EXE_ROW(fn::camera::BSP_ControlBindingScreen_ShowConflictText), "auto_menu", "ControlBindingScreen_ShowConflictText", GAME_MEMBER(ControlBindingScreen_ShowConflictText)},
+    {EXE_ROW(fn::camera::BSP_ControlBindingScreen_RefreshSelectedBinding), "auto_menu", "ControlBindingScreen_RefreshSelectedBinding", GAME_MEMBER(ControlBindingScreen_RefreshSelectedBinding)},
 };
 extern "C" const x32::Fn k3a_00553B00 = GAME_MEMBER(ControlBindingScreen_PositionMarker); extern "C" void k3_00553B00(x32::Cpu& c) { k3a_00553B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00554020 = GAME_MEMBER(function_554020); extern "C" void k3_00554020(x32::Cpu& c) { k3a_00554020(c); }   // K3 direct target

@@ -9,7 +9,7 @@ namespace {
 void SupportManager_PlayUnitToUnitSound(SupportManager* self) {
     String string{};
     if (!(g_E1985C & 1)) {
-        global<u32>(0xE1985C) |= 1;
+        global<u32>(game::exe::var::data::data_E1985C) |= 1;
         exe::NativeString_Assign(&string, kText_InGameGUI);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -38,7 +38,7 @@ void SupportManager_PlayUnitToUnitSound(SupportManager* self) {
 void SupportManager_PlayLeftRightSound(SupportManager* self) {
     String string{};
     if (!(g_E19864 & 1)) {
-        global<u32>(0xE19864) |= 1;
+        global<u32>(game::exe::var::data::data_E19864) |= 1;
         exe::NativeString_Assign(&string, kText_InGameGUI);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -67,7 +67,7 @@ void SupportManager_PlayLeftRightSound(SupportManager* self) {
 void SupportManager_PlayOpenSound(SupportManager* self) {
     String string{};
     if (!(g_E1986C & 1)) {
-        global<u32>(0xE1986C) |= 1;
+        global<u32>(game::exe::var::data::data_E1986C) |= 1;
         exe::NativeString_Assign(&string, kText_InGameGUI);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -93,9 +93,9 @@ void SupportManager_PlayOpenSound(SupportManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0x65F6B0, "auto_sound", "SupportManager_PlayUnitToUnitSound", GAME_MEMBER(SupportManager_PlayUnitToUnitSound)},
-    {0x65F800, "auto_sound", "SupportManager_PlayLeftRightSound", GAME_MEMBER(SupportManager_PlayLeftRightSound)},
-    {0x65F950, "auto_sound", "SupportManager_PlayOpenSound", GAME_MEMBER(SupportManager_PlayOpenSound)},
+    {EXE_ROW(fn::sound::BSP_SupportManager_PlayUnitToUnitSound), "auto_sound", "SupportManager_PlayUnitToUnitSound", GAME_MEMBER(SupportManager_PlayUnitToUnitSound)},
+    {EXE_ROW(fn::sound::BSP_SupportManager_PlayLeftRightSound), "auto_sound", "SupportManager_PlayLeftRightSound", GAME_MEMBER(SupportManager_PlayLeftRightSound)},
+    {EXE_ROW(fn::sound::BSP_SupportManager_PlayOpenSound), "auto_sound", "SupportManager_PlayOpenSound", GAME_MEMBER(SupportManager_PlayOpenSound)},
 };
 extern "C" const x32::Fn k3a_0065F6B0 = GAME_MEMBER(SupportManager_PlayUnitToUnitSound); extern "C" void k3_0065F6B0(x32::Cpu& c) { k3a_0065F6B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0065F800 = GAME_MEMBER(SupportManager_PlayLeftRightSound); extern "C" void k3_0065F800(x32::Cpu& c) { k3a_0065F800(c); }   // K3 direct target

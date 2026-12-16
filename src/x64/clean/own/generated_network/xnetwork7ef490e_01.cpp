@@ -220,18 +220,18 @@ void SessionMessage_SHIP_CREATE_Destruct(SessionMessage* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7EF490, "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Construct", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Construct)},
-    {0x7EF590, "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Write", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Write)},
-    {0x7EF610, "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Read", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Read)},
-    {0x7F7450, "auto_network", "function_7F7450", GAME_MEMBER(function_7F7450)},
-    {0x7F7CF0, "auto_network", "SessionMessageByteVec3Word_WriteBits", GAME_MEMBER(SessionMessageByteVec3Word_WriteBits)},
-    {0x7F7D40, "auto_network", "SessionMessageByteVec3Word_ReadBits", GAME_MEMBER(SessionMessageByteVec3Word_ReadBits)},
-    {0x7F81C0, "auto_network", "NoseArt_SetSelection", GAME_MEMBER(NoseArt_SetSelection)},
-    {0x7F8210, "auto_network", "Session_ReceiveMessageE3", GAME_MEMBER(Session_ReceiveMessageE3)},
-    {0x7F8690, "auto_network", "Session_SendMessageE3", GAME_STDCALL(Session_SendMessageE3)},
-    {0x7FBA30, "auto_network", "ByteListRecord_Assign", GAME_MEMBER(ByteListRecord_Assign)},
-    {0x80E2C0, "auto_network", "SessionMessage_SHIP_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_CREATE_ConstructForRead)},
-    {0x80E380, "auto_network", "SessionMessage_SHIP_CREATE_Destruct", GAME_MEMBER(SessionMessage_SHIP_CREATE_Destruct)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_PLANESQUADRON_CREATE_Construc), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Construct", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_Write), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Write", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_Read), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Read", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Read)},
+    {EXE_ROW(fn::network::fn_7F7450), "auto_network", "function_7F7450", GAME_MEMBER(function_7F7450)},
+    {EXE_ROW(fn::network::SessionMessageByteVec3Word_WriteBits), "auto_network", "SessionMessageByteVec3Word_WriteBits", GAME_MEMBER(SessionMessageByteVec3Word_WriteBits)},
+    {EXE_ROW(fn::network::SessionMessageByteVec3Word_ReadBits), "auto_network", "SessionMessageByteVec3Word_ReadBits", GAME_MEMBER(SessionMessageByteVec3Word_ReadBits)},
+    {EXE_ROW(fn::other::BSP_NoseArt_SetSelection), "auto_network", "NoseArt_SetSelection", GAME_MEMBER(NoseArt_SetSelection)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveMessageE3), "auto_network", "Session_ReceiveMessageE3", GAME_MEMBER(Session_ReceiveMessageE3)},
+    {EXE_ROW(fn::network::BSP_Session_SendMessageE3), "auto_network", "Session_SendMessageE3", GAME_STDCALL(Session_SendMessageE3)},
+    {EXE_ROW(fn::other::BSP_ByteListRecord_Assign), "auto_network", "ByteListRecord_Assign", GAME_MEMBER(ByteListRecord_Assign)},
+    {EXE_ROW(fn::ships::BSP_SessionMessage_SHIP_CREATE_ConstructForRead), "auto_network", "SessionMessage_SHIP_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_CREATE_ConstructForRead)},
+    {EXE_ROW(fn::ships::BSP_SessionMessage_SHIP_CREATE_Destruct), "auto_network", "SessionMessage_SHIP_CREATE_Destruct", GAME_MEMBER(SessionMessage_SHIP_CREATE_Destruct)},
 };
 extern "C" const x32::Fn k3a_007EF490 = GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Construct); extern "C" void k3_007EF490(x32::Cpu& c) { k3a_007EF490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007F81C0 = GAME_MEMBER(NoseArt_SetSelection); extern "C" void k3_007F81C0(x32::Cpu& c) { k3a_007F81C0(c); }   // K3 direct target

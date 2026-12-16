@@ -1,6 +1,7 @@
 // xeffectsafec20_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsafec20_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsafec20 {
 namespace {
@@ -53,10 +54,12 @@ void ParticleTypeRecords_Reserve(ParticleTypeRecords* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xAFEC20, "lanec_effects", "TMPL_PointerArray_Resize", GAME_MEMBER(TMPL_PointerArray_Resize)},
-    {0xB00740, "lanec_effects", "ParticleTypeBase_NoOpWord", GAME_STDCALL(ParticleTypeBase_NoOpWord)},
-    {0xB00C20, "lanec_effects", "ParticleTypeRecords_Reserve", GAME_MEMBER(ParticleTypeRecords_Reserve)},
+    {EXE_ROW(fn::other::TMPL_PointerArray_Resize_00afec20), "lanec_effects", "TMPL_PointerArray_Resize", GAME_MEMBER(TMPL_PointerArray_Resize)},
+    {EXE_ROW(fn::effects::ParticleTypeBase_NoOpWord), "lanec_effects", "ParticleTypeBase_NoOpWord", GAME_STDCALL(ParticleTypeBase_NoOpWord)},
+    {EXE_ROW(fn::effects::BSP_ParticleTypeRecords_Reserve), "lanec_effects", "ParticleTypeRecords_Reserve", GAME_MEMBER(ParticleTypeRecords_Reserve)},
 };
+extern "C" const x32::Fn k3a_00AFEC20 = GAME_MEMBER(TMPL_PointerArray_Resize); extern "C" void k3_00AFEC20(x32::Cpu& c) { k3a_00AFEC20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B00C20 = GAME_MEMBER(ParticleTypeRecords_Reserve); extern "C" void k3_00B00C20(x32::Cpu& c) { k3a_00B00C20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -41,7 +41,7 @@ void OptionsScreen_BuildMainList(OptionsScreen* self, s32 extra) {
         exe::FrontEndManager_PushInterfaceRequest(g_E198B8, 14, 0);
         return;
     }
-    exe::OptionsSettings_CopyAssign(&self->field_D8, 0xF88980u);
+    exe::OptionsSettings_CopyAssign(&self->field_D8, game::exe::var::settingsObject);
     g_E19650 = 0;
     auto* controlLayout_44 = g_E198B8->controlLayout_44.get();
     exe::ControlLayout_GetButtonFlags(controlLayout_44, advance(&self->field_118, 1), advance(&self->field_118, 2), advance(&self->field_118, 3), &self->field_118);
@@ -128,17 +128,7 @@ void OptionsScreen_BuildMainList(OptionsScreen* self, s32 extra) {
     exe::GuiListbox_ClearOtherTwo(listB, listB, self->list);
 }
 
-// 5F58F0
-void OptionsScreen_BuildGamePage(OptionsScreen* self, s32 extra) {
-    g_E19650 = 1;
-    const u32 value = (exe::function_8D45C0() > 1) * 0x1000000;
-    String string{};
-    string.construct(pointer<char>(kText_FE_opt_title_game));
-    exe::OptionsScreen_BuildSettingsPage(self, &string, 0xE08BE0u, 12, 9, 0xcf3874, 0);
-    string.destroy();
-    if (value >> 24 == 0u) at<u8>(exe::STL_inst(self->list, 0), 119) = 1;
-    exe::OptionsScreen_RefreshGameRows(self, extra);
-}
+// 5F58F0 OptionsScreen_BuildGamePage: by hand in menu/options/perf_overlay_option.cpp (17/12, the row of the performance overlay)
 
 // 5F5AF0
 s32 function_5F5AF0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
@@ -159,7 +149,7 @@ s32 OptionsScreen_Enter(OptionsScreen* self) {
         exe::FrontEndFrame_Select(6, 0, 0, &string2);
         string2.destroy();
     }
-    exe::OptionsSettings_CopyAssign(&self->field_D8, 0xF88980u);
+    exe::OptionsSettings_CopyAssign(&self->field_D8, game::exe::var::settingsObject);
     if (g_E188A8->hudOff == 0) {
         exe::NativeString_Assign(&string2, kText_Main_Listbox);
         self->listB.address = addressOf(exe::GuiWidget_FindChildByName(self->children, &string2, 1));
@@ -198,16 +188,16 @@ s32 OptionsScreen_Enter(OptionsScreen* self) {
 // 5F5E60
 void OptionsScreen_ReturnToList(OptionsScreen* self, s32 extra, s32 extra2) {
     if (self->field_250 == 0) {
-        exe::Settings_ApplyAll(0xF88980u, extra);
+        exe::Settings_ApplyAll(game::exe::var::settingsObject, extra);
         exe::OptionsScreen_BuildMainList(self, extra, extra2);
         return;
     }
     String string3{};
-    exe::NativeString_Assign(&string3, 0xce3a0c);
+    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
     String string2{};
     exe::NativeString_Assign(&string2, kText_FE_opt_discardchanges);
     String string{};
-    exe::NativeString_Assign(&string, 0xce3a0c);
+    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
     auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
     exe::MenuPromptScreen_Raise(singleton, 0, &string2, 1, kFunction_PromptResult_ApplyOptions, 0, &string3, 0, 0, string.length, string.characters, 1);
     string2.destroy();
@@ -285,21 +275,19 @@ void OptionsScreen_SyncProfileValues(OptionsScreen* self) {
 
 // ---- functions whose arguments come in registers
 void enter_5F54F0(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_BuildMainList(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
-void enter_5F58F0(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_BuildGamePage(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 void enter_5F5E60(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_ReturnToList(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0x5F4AD0, "auto_menu", "function_5F4AD0", GAME_CDECL(function_5F4AD0)},
-    {0x5F5070, "auto_menu", "OptionsScreen_RefreshGamePageRows", GAME_MEMBER(OptionsScreen_RefreshGamePageRows)},
-    {0x5F54F0, "auto_menu", "OptionsScreen_BuildMainList", enter_5F54F0},
-    {0x5F58F0, "auto_menu", "OptionsScreen_BuildGamePage", enter_5F58F0},
-    {0x5F5AF0, "auto_menu", "function_5F5AF0", GAME_MEMBER(function_5F5AF0)},
-    {0x5F5B30, "auto_menu", "function_5F5B30", GAME_STDCALL(function_5F5B30)},
-    {0x5F5BD0, "auto_menu", "OptionsScreen_Enter", GAME_MEMBER(OptionsScreen_Enter)},
-    {0x5F5E60, "auto_menu", "OptionsScreen_ReturnToList", enter_5F5E60},
-    {0x5F5F80, "auto_menu", "function_5F5F80", GAME_MEMBER(function_5F5F80)},
-    {0x5F6030, "auto_menu", "OptionsScreen_Construct", GAME_MEMBER(OptionsScreen_Construct)},
-    {0x5F6EF0, "auto_menu", "OptionsScreen_SyncProfileValues", GAME_MEMBER(OptionsScreen_SyncProfileValues)},
+    {EXE_ROW(fn::menu::function_5F4AD0), "auto_menu", "function_5F4AD0", GAME_CDECL(function_5F4AD0)},
+    {EXE_ROW(fn::menu::OptionsScreen_RefreshGamePageRows), "auto_menu", "OptionsScreen_RefreshGamePageRows", GAME_MEMBER(OptionsScreen_RefreshGamePageRows)},
+    {s32(game::exe::fn::optionsScreen::buildMainList), "auto_menu", "OptionsScreen_BuildMainList", enter_5F54F0},
+    {EXE_ROW(fn::menu::function_5F5AF0), "auto_menu", "function_5F5AF0", GAME_MEMBER(function_5F5AF0)},
+    {EXE_ROW(fn::menu::function_5F5B30), "auto_menu", "function_5F5B30", GAME_STDCALL(function_5F5B30)},
+    {EXE_ROW(fn::menu::OptionsScreen_Enter), "auto_menu", "OptionsScreen_Enter", GAME_MEMBER(OptionsScreen_Enter)},
+    {s32(game::exe::fn::other::BSP_OptionsScreen_ReturnToList), "auto_menu", "OptionsScreen_ReturnToList", enter_5F5E60},
+    {EXE_ROW(fn::menu::fn_5F5F80), "auto_menu", "function_5F5F80", GAME_MEMBER(function_5F5F80)},
+    {EXE_ROW(fn::menu::OptionsScreen_Construct), "auto_menu", "OptionsScreen_Construct", GAME_MEMBER(OptionsScreen_Construct)},
+    {EXE_ROW(fn::optionsScreen::syncProfileValues), "auto_menu", "OptionsScreen_SyncProfileValues", GAME_MEMBER(OptionsScreen_SyncProfileValues)},
 };
 extern "C" const x32::Fn k3a_005F5F80 = GAME_MEMBER(function_5F5F80); extern "C" void k3_005F5F80(x32::Cpu& c) { k3a_005F5F80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F6EF0 = GAME_MEMBER(OptionsScreen_SyncProfileValues); extern "C" void k3_005F6EF0(x32::Cpu& c) { k3a_005F6EF0(c); }   // K3 direct target

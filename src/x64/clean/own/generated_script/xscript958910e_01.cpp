@@ -28,7 +28,7 @@ float* copy_backward_14(Object_1* object, Object_1* object2, float* to) {
 }
 
 x32::Rep rows[] = {
-    {0x958910, "auto_script", "copy_backward_14", GAME_CDECL(copy_backward_14)},
+    {EXE_ROW(fn::other::copy_backward_14_00958910), "auto_script", "copy_backward_14", GAME_CDECL(copy_backward_14)},
 };
 extern "C" const x32::Fn k3a_00958910 = GAME_CDECL(copy_backward_14); extern "C" void k3_00958910(x32::Cpu& c) { k3a_00958910(c); }   // K3 direct target
 const bool installed = install(rows);

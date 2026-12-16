@@ -29,7 +29,7 @@ private:
     bool chosen[kPlayers] = {};
 };
 
-bool isPlace(const LuaObject* o) { return thiscall<bool, 0x88B840>(o); }
+bool isPlace(const LuaObject* o) { return thiscall<bool, ::game::exe::fn::luaObject::isVector3Table>(o); }
 Vec3 placeOf(const LuaObject* o) {
     return std::bit_cast<Vec3>(lua_cpp::toVector(o));
 }
@@ -46,7 +46,7 @@ template <class Work> void forEachTarget(const Call& call, int32_t first, Work w
     for (int32_t k = first; k < call.count(); ++k)
         call.read(k, [&](const LuaObject* o) {
             if (lua_cpp::isUnit(o) || isPlace(o)) one(o);
-            else if (thiscall<bool, 0xB661B0>(o)) Call::forEachEntry(o, one);
+            else if (thiscall<bool, ::game::exe::fn::luaObject::isTable>(o)) Call::forEachEntry(o, one);
         });
 }
 
@@ -107,7 +107,7 @@ void isHintActive(Call& call) {
     if (call.count() == 0) {
         if (active.length == 0) return;
         lua_cpp::LuaTable table(call);
-        thiscall<void, 0xB67630>(&table.value, "HintID", static_cast<const String*>(&active));
+        thiscall<void, ::game::exe::fn::luaObject::setString>(&table.value, "HintID", static_cast<const String*>(&active));
         putInteger(&table.value, "duration", hintSeconds());
     } else if (_stricmp(active.text(), call.text(0)) == 0) {
         call.push(hintSeconds());

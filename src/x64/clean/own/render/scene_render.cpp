@@ -22,9 +22,9 @@ namespace slots { constexpr int kCanDraw = 11, kBindTargets = 38, kMark = 69, kS
 void bindTargets(FrameTargets* targets) { callVirtual(renderer(), slots::kBindTargets, {targets}); }
 bool canDrawNow() { return (callVirtual(renderer(), slots::kCanDraw) & 0xFF) != 0; }
 
-void startCamera(CameraFields* camera) { call(0xB71360, camera); }        // tells the card its viewport and clears
-void showCamera(CameraFields* camera) { call(0xB700A0, camera); }
-void useCamera(CameraFields* camera, Scene* scene) { callRegisters(0xB46A70, scene, camera); }                                 // the numbers every shader wants
+void startCamera(CameraFields* camera) { call(::game::exe::fn::camera::executeFrameCommand, camera); }        // tells the card its viewport and clears
+void showCamera(CameraFields* camera) { call(::game::exe::fn::camera::submitViewToRenderer, camera); }
+void useCamera(CameraFields* camera, Scene* scene) { callRegisters(::game::exe::fn::shaderConstants::gatherAndUploadSystemPrefix, scene, camera); }                                 // the numbers every shader wants
 void setMode(CameraFields* camera, u32 mode) { camera->mode = mode; camera->modeMask = 1u << (mode & 31); }
 void sortBatch(Batch* batch, List list) { constexpr int kSort = 3; callVirtual(batch, kSort, {list}); }
 void drawBatch(Batch* batch, List list, CameraFields* camera) { constexpr int kDraw = 2; callVirtual(batch, kDraw, {list, camera}); }
@@ -41,9 +41,9 @@ void checkOrder(const Command& command, List list) { if (OrderCheck::isOn()) pic
 void drawBoth(const Command& command) { for (List list : {kSolid, kClear}) drawBatch(command.batches[list].get(), list, command.camera()); }
 class Step {                                                              // the name of what is drawn now, for whoever asks the service
 public:
-    explicit Step(const String& name) { if (void* service = global<Ref<void>>(calls::kRenderService).get()) call(0xB13030, service, {&name}); }
+    explicit Step(const String& name) { if (void* service = global<Ref<void>>(::game::exe::var::ship::updateSubmarine).get()) call(::game::exe::fn::renderDiagnostics::setCommandLabel, service, {&name}); }
     explicit Step(std::string_view name) : Step(static_cast<const String&>(OwnedString(name))) {}
-    ~Step() { call(0xB13510, 0); }
+    ~Step() { call(::game::exe::fn::renderDiagnostics::resetCommandLabel, 0); }
     Step(const Step&) = delete;
     Step& operator=(const Step&) = delete;
 };
@@ -65,7 +65,6 @@ void drawCommand(Command* self) {
 struct Queue { u32 table; u8 a[0x10]; Array<Ref<Command>> commands; s32 isKept; u8 b[0x30 - 0x24]; Counted<CountedObject> viewNow; };
 AT(Queue, commands, 0x14); AT(Queue, viewNow, 0x30);
 void drawQueue(Queue* self) {
-    constexpr u32 kEndCommand = 0xB1DDD0;
     for (s32 i = 0; i < self->commands.count; ++i) {                      // a command may add others
         const Ref<Command> command = self->commands[i];
         self->viewNow.set(reinterpret_cast<CountedObject*>(command->view.get()));
@@ -73,7 +72,7 @@ void drawQueue(Queue* self) {
         self->viewNow.set(nullptr);
         const Ref<Command> done = self->commands[i];                      // looked up again: a command may take itself out
         if (self->isKept != 0 || !done) continue;
-        call(kEndCommand, done);
+        call(::game::exe::fn::render::endCommand, done);
         release(done.get());
     }
     if (self->isKept == 0) self->commands.count = 0;
@@ -107,25 +106,24 @@ Pair onePoint(const Holder* holder) { return {static_cast<float>(1.0 / holder->t
 Pair halfPoint(const Holder* holder) { return {static_cast<float>(0.5 / holder->texture->width()), static_cast<float>(0.5 / holder->texture->height())}; }
 void work(Ref<void> part) { constexpr int kWork = 4; callVirtual(part.get(), kWork); }
 void use(Effect* effect, int slot, Texture* texture) { setTexture(effect->material.get(), slot, texture); }
-void draw(Effect* effect) { call(0xB4DCC0, effect, {0}); }
-void drawOn(Effect* effect, FrameTargets* targets) { call(0xB4E2B0, effect, {targets}); }
-void setColour(FrameTargets* targets, u32 place, Surface* surface) { call(calls::kColourTarget, targets, {place, surface}); }
-void copyIfWanted(Holder* holder) { if (holder->isCopied) call(0xB3CDA0, holder->copyOf, {holder->surface}); }
-void drawSharpNode(SceneRenderer* self, Command* command, FrameTargets* targets) { call(0xB10500, self, {command, targets}); }                                                            // what motion blur must leave alone
+void draw(Effect* effect) { call(::game::exe::fn::postEffect::drawFullscreenPrimitive, effect, {0}); }
+void drawOn(Effect* effect, FrameTargets* targets) { call(::game::exe::fn::postEffect20::assignFrameTargetOwner, effect, {targets}); }
+void setColour(FrameTargets* targets, u32 place, Surface* surface) { call(::game::exe::fn::render::colourTarget, targets, {place, surface}); }
+void copyIfWanted(Holder* holder) { if (holder->isCopied) call(::game::exe::fn::d3D9Surface::stretchFrom, holder->copyOf, {holder->surface}); }
+void drawSharpNode(SceneRenderer* self, Command* command, FrameTargets* targets) { call(::game::exe::fn::sceneRenderer::drawExcludedMotionBlurNode, self, {command, targets}); }                                                            // what motion blur must leave alone
 
 void prepareNumbers(SceneRenderer* self, CameraFields* camera) {          // what the shaders of this picture want to know
-    constexpr u32 kUp = 0xB70EA0, kRight = 0xB70FE0, kRemember = 0xB0DB00, kInvert = 0xB632D0, kClock = 0x1090AB0;
-    const Vec3 up = *call<const Vec3*>(kUp, camera), right = *call<const Vec3*>(kRight, camera), sun = unit(self->toSun);
+    const Vec3 up = *call<const Vec3*>(::game::exe::fn::render::up, camera), right = *call<const Vec3*>(::game::exe::fn::effects::rightOfCamera, camera), sun = unit(self->toSun);
     self->sunOnScreen = {-0.5f * dot(sun, right), -0.5f * dot(sun, up)};
-    call(kRemember, &at<u32>(self, kHistory), {*reinterpret_cast<const float*>(global<Ref<u8>>(kClock).get() + 4), camera});
+    call(::game::exe::fn::render::remember, &at<u32>(self, kHistory), {*reinterpret_cast<const float*>(global<Ref<u8>>(::game::exe::var::timer).get() + 4), camera});
     at<Matrix>(self, kLastViewCopy) = at<Matrix>(self, kLastView);
     Matrix fromScreen;
-    callRegisters(kInvert, &fromScreen, call<const Matrix*>(calls::kViewProjection, camera));
+    callRegisters(::game::exe::fn::cameraInput::inverse, &fromScreen, call<const Matrix*>(::game::exe::fn::planes::viewOfCamera, camera));
     at<Matrix>(self, kFromScreen) = fromScreen;
     self->halfPoint = halfPoint(self->screen.get());
     self->point = onePoint(self->screen.get());
     for (int y = 0; y < 3; ++y) for (int x = 0; x < 3; ++x) self->nine[3 * y + x] = {static_cast<float>(x - 1) * self->point.x, static_cast<float>(y - 1) * self->point.y, 0, 0};
-    call(calls::kFarCorners, 0, {camera, self->farCorners});
+    call(::game::exe::fn::render::farCorners, 0, {camera, self->farCorners});
     if (self->hasFocus) {
         constexpr float kFarthest = 20000;
         self->halfBlurPoint = halfPoint(self->blurred->result.get());
@@ -211,17 +209,16 @@ void drawBending(SceneRenderer* self, Command* command) {                 // hot
     camera->clearStencil = 0;
     showCamera(camera);
     drawClearThings(command, kBending);
-    call(0xB3CDA0, self->bendCopy, {self->bendSurface});
+    call(::game::exe::fn::d3D9Surface::stretchFrom, self->bendCopy, {self->bendSurface});
 }
 void lightWorld(SceneRenderer* self, Command* command) {                  // light and fog over the world, then the things that come after them; the cockpit in front
-    constexpr u32 kStartCockpit = 0xB3C960, kDrawCockpit = 0xB3C6E0, kNothingSeen = 0x01000000;
     CameraFields* camera = command->camera();
     FrameTargets* targets = self->worldTargets.get();
     const bool hasCockpit = self->cockpit && self->cockpit->isVisible();
     Holder* lit = self->litWorld->holder.get();
     bindTargets(nullptr);
-    camera->clearColour = kNothingSeen;
-    if (hasCockpit) call(kStartCockpit, self->cockpit, {camera, targets});
+    camera->clearColour = ::game::exe::var::render::makesSteps;
+    if (hasCockpit) call(::game::exe::fn::render::startCockpit, self->cockpit, {camera, targets});
     setTargets(targets, lit->surface.get(), callVirtual<Surface*>(renderer(), slots::kScreenDepth));
     bindTargets(targets);
     use(self->light.get(), 0, self->world->texture.get());
@@ -241,39 +238,37 @@ void lightWorld(SceneRenderer* self, Command* command) {                  // lig
         setMode(camera, before);
     }
     drawClearThings(command, kAfterEffects);
-    if (hasCockpit) call(kDrawCockpit, self->cockpit, {camera, targets});
+    if (hasCockpit) call(::game::exe::fn::render::drawCockpit, self->cockpit, {camera, targets});
     copyIfWanted(lit);
     camera->clearFlags = kAllThree;
     if (hasCockpit) bindTargets(nullptr);
 }
 void finishLight(SceneRenderer* self) {                                   // brightness of the picture, shine, sharpness: onto the screen's own picture
-    constexpr u32 kMeasure = 0xB50050, kShine = 0xB548C0, kWritesGamma = 0xB1F700;
     const bool needsBlur = self->hasFocus || self->hasSightBlur;
     if (needsBlur) work(self->smaller);
     if (needsBlur) work({self->blurred.address});
-    call(kMeasure, self->brightness, {self->adaptSpeed});
+    call(::game::exe::fn::render::measure, self->brightness, {self->adaptSpeed});
     const Ref<Holder> brightness = self->brightness->result;
-    call(kShine, self->bright, {brightness, self->exposure[0], self->exposure[1], self->exposure[2], self->bloomNumbers[0], self->bloomNumbers[1]});
+    call(::game::exe::fn::render::shine, self->bright, {brightness, self->exposure[0], self->exposure[1], self->exposure[2], self->bloomNumbers[0], self->bloomNumbers[1]});
     work(self->bloom);
     Effect* finish = self->hasFocus ? self->finishFocus.get() : self->hasSightBlur ? self->finishSight.get() : self->finish.get();
     use(finish, 2, brightness->texture.get());
     if (needsBlur) use(finish, 3, self->blurred->result->texture.get());
     if (self->hasFocus) use(finish, 4, self->depths->texture.get());
-    call(kWritesGamma, finish->targets, {1});
+    call(::game::exe::fn::render::writesGamma, finish->targets, {1});
     draw(finish);
 }
 void showOnScreen(SceneRenderer* self, CameraFields* camera) {            // bending, colours of the place, old film
-    constexpr u32 kBend = 0xB4F1C0, kSizeOf = 0xB4ED30, kShapeOf = 0xAA1FE0, kOldFilm = 0xB529A0;
     constexpr s32 kWideFilm = 3;
     if (self->bending) {
         Pair size{};
-        call(kBend, self->bending, {camera});
-        self->bendSize = *call<const Pair*>(kSizeOf, self->bending, {&size});
+        call(::game::exe::fn::render::bend, self->bending, {camera});
+        self->bendSize = *call<const Pair*>(::game::exe::fn::render::sizeOf, self->bending, {&size});
     }
     const bool isFilm = self->film != 0 && (self->blackBars > 0 || self->film >= 2);
     Pair shape{};
     if (isFilm) {
-        call(kShapeOf, &shape);
+        call(::game::exe::fn::render::shapeOf, &shape);
         self->barsShape = static_cast<float>(shape.y / (1 - (static_cast<double>(self->blackBars) + self->blackBars)));
         Texture* grain = at<Ref<Texture>>(self, kGrainPicture).get();
         const Texture* screen = self->screen->texture.get();
@@ -287,20 +282,20 @@ void showOnScreen(SceneRenderer* self, CameraFields* camera) {            // ben
     use(last, 1, isBent ? self->bending->result->texture.get() : at<Ref<Texture>>(self, kNothing).get());
     use(last, 2, (&at<Ref<Texture>>(self, kRemaps))[end].get());
     draw(last);
-    if (isFilm) call(kOldFilm, self->oldFilm, {self->screenTargets, &at<u32>(self, kFilm), self->blackBars > 0 || self->film == kWideFilm ? 1 : 0, shape.y, self->blackBars});
+    if (isFilm) call(::game::exe::fn::render::oldFilm, self->oldFilm, {self->screenTargets, &at<u32>(self, kFilm), self->blackBars > 0 || self->film == kWideFilm ? 1 : 0, shape.y, self->blackBars});
 }
 void drawPicture(SceneRenderer* self, Command* command) {
-    constexpr u32 kSetNear = 0xB6FBF0, kDrawNumbers = 0xB151E0, kOpaque = 0xFF000000;
+    constexpr u32 kOpaque = 0xFF000000;
     constexpr float kNearest = 0.5f;
     constexpr u32 kNearOf = 0x1D4;
     if (!canDrawNow()) return;
     CameraFields* camera = command->camera();
     const float nearest = *reinterpret_cast<const float*>(reinterpret_cast<const u8*>(camera) + kNearOf);
     const u32 clearColour = camera->clearColour | kOpaque;
-    call(kSetNear, camera, {kNearest});
+    call(::game::exe::fn::camera::setValue1D4, camera, {kNearest});
     prepareNumbers(self, camera);
     drawDepths(self, command);
-    call(kSetNear, camera, {nearest});
+    call(::game::exe::fn::camera::setValue1D4, camera, {nearest});
     work({self->cloudShadow.address});
     useCamera(camera, camera->scene.get());
     camera->clearColour = clearColour;
@@ -315,7 +310,7 @@ void drawPicture(SceneRenderer* self, Command* command) {
     callVirtual(renderer(), slots::kMark, {marker});
     finishLight(self);
     showOnScreen(self, camera);
-    call(kDrawNumbers, self);
+    call(::game::exe::fn::render::drawNumbers, self);
     if (OrderCheck::isOn()) pictureCheck.endPicture("world picture");
 }
 

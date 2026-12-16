@@ -70,7 +70,7 @@ void HudCounter_LayoutCountdown(HudCounter* self, s32 arg1, char* to, s32 arg3) 
 }
 
 x32::Rep rows[] = {
-    {0x52A860, "auto_menu", "HudCounter_LayoutCountdown", GAME_MEMBER(HudCounter_LayoutCountdown)},
+    {EXE_ROW(fn::hud::BSP_HudCounter_LayoutCountdown), "auto_menu", "HudCounter_LayoutCountdown", GAME_MEMBER(HudCounter_LayoutCountdown)},
 };
 extern "C" const x32::Fn k3a_0052A860 = GAME_MEMBER(HudCounter_LayoutCountdown); extern "C" void k3_0052A860(x32::Cpu& c) { k3a_0052A860(c); }   // K3 direct target
 const bool installed = install(rows);

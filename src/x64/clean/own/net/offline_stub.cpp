@@ -2,6 +2,7 @@
 // Owner's decision of 15.12.2026: online play gets its own network module later; until then these functions only keep the objects in the state
 // the exe has when no connection was ever made. Style and helpers as core\no_online.cpp. Switch in clean\replace.ini: net_offline.
 #include "x64/reg_common.inc"   // as clean\own\no_online.cpp (include path clean\)
+#include "../exe/addresses.h"
 namespace {
 using x32::Cpu; using x32::u32; using x32::m32;
 // void thiscall cNetworkConsole::CloseSockets() (0x00A39500, ret 0).
@@ -13,7 +14,7 @@ using x32::Cpu; using x32::u32; using x32::m32;
 // a no-op offline), so nothing leaks. This is the one socket call left until our own network module replaces the layer.
 void close_sockets(Cpu& c) {
     const x64::Keep k(c, 0); const u32 o = c.ecx;
-    for (const u32 at : {0x858u, 0x85Cu}) { const u32 s = m32(o + at); if (s != 0xFFFFFFFFu) { x32::gcall(c, 0x00A4D500, {s}); m32(o + at) = 0xFFFFFFFFu; } }
+    for (const u32 at : {0x858u, 0x85Cu}) { const u32 s = m32(o + at); if (s != 0xFFFFFFFFu) { x32::gcall(c, ::game::exe::fn::net::close_socketsCall, {s}); m32(o + at) = 0xFFFFFFFFu; } }
     c.esp += 4;
 }
 // void thiscall NetworkConsoleSend::ResetForSocket(SOCKET s, int unused) (0x00A3B870, ret 8).

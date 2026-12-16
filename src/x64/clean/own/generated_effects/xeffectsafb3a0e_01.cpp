@@ -291,18 +291,18 @@ void emitter_collect_percentages(BSP* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xAFB3A0, "auto_effects", "ParticleKey_ComputeHermiteCoefficients", GAME_MEMBER(ParticleKey_ComputeHermiteCoefficients)},
-    {0xAFCD90, "auto_effects", "NativeParticleArrayByte_Construct", GAME_MEMBER(NativeParticleArrayByte_Construct)},
-    {0xAFE1A0, "auto_effects", "InitializeNativeParticleRecord", GAME_MEMBER(InitializeNativeParticleRecord)},
-    {0xAFECE0, "auto_effects", "TMPL_PointerArray_Assign", GAME_MEMBER(TMPL_PointerArray_Assign)},
-    {0xAFEE90, "auto_effects", "NamedPointerList_Destroy", GAME_MEMBER(NamedPointerList_Destroy)},
-    {0xAFEF30, "auto_effects", "NativeString_ConstructFromBuffer", GAME_MEMBER(NativeString_ConstructFromBuffer)},
-    {0xAFF010, "auto_effects", "NamedPointerList_CopyConstruct", GAME_MEMBER(NamedPointerList_CopyConstruct)},
-    {0xAFF0B0, "auto_effects", "NamedPointerListArray_Reserve", GAME_MEMBER(NamedPointerListArray_Reserve)},
-    {0xAFF190, "auto_effects", "NamedPointerListArray_PushBack", GAME_MEMBER(NamedPointerListArray_PushBack)},
-    {0xAFF290, "auto_effects", "NamedPointerListArray_AddUnderName", GAME_MEMBER(NamedPointerListArray_AddUnderName)},
-    {0xAFF410, "auto_effects", "named_list_array_clear", GAME_MEMBER(named_list_array_clear)},
-    {0xAFF580, "auto_effects", "emitter_collect_percentages", GAME_MEMBER(emitter_collect_percentages)},
+    {EXE_ROW(fn::effects::ParticleKey_ComputeHermiteCoefficients), "auto_effects", "ParticleKey_ComputeHermiteCoefficients", GAME_MEMBER(ParticleKey_ComputeHermiteCoefficients)},
+    {EXE_ROW(fn::effects::NativeParticleArrayByte_Construct), "auto_effects", "NativeParticleArrayByte_Construct", GAME_MEMBER(NativeParticleArrayByte_Construct)},
+    {EXE_ROW(fn::effects::InitializeNativeParticleRecord), "auto_effects", "InitializeNativeParticleRecord", GAME_MEMBER(InitializeNativeParticleRecord)},
+    {EXE_ROW(fn::other::TMPL_PointerArray_Assign_00afece0), "auto_effects", "TMPL_PointerArray_Assign", GAME_MEMBER(TMPL_PointerArray_Assign)},
+    {EXE_ROW(fn::other::BSP_NamedPointerList_Destroy), "auto_effects", "NamedPointerList_Destroy", GAME_MEMBER(NamedPointerList_Destroy)},
+    {EXE_ROW(fn::other::BSP_NativeString_ConstructFromBuffer_00afef30), "auto_effects", "NativeString_ConstructFromBuffer", GAME_MEMBER(NativeString_ConstructFromBuffer)},
+    {EXE_ROW(fn::other::BSP_NamedPointerList_CopyConstruct), "auto_effects", "NamedPointerList_CopyConstruct", GAME_MEMBER(NamedPointerList_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_NamedPointerListArray_Reserve), "auto_effects", "NamedPointerListArray_Reserve", GAME_MEMBER(NamedPointerListArray_Reserve)},
+    {EXE_ROW(fn::other::BSP_NamedPointerListArray_PushBack), "auto_effects", "NamedPointerListArray_PushBack", GAME_MEMBER(NamedPointerListArray_PushBack)},
+    {EXE_ROW(fn::other::BSP_NamedPointerListArray_AddUnderName), "auto_effects", "NamedPointerListArray_AddUnderName", GAME_MEMBER(NamedPointerListArray_AddUnderName)},
+    {EXE_ROW(fn::effects::named_list_array_clear), "auto_effects", "named_list_array_clear", GAME_MEMBER(named_list_array_clear)},
+    {EXE_ROW(fn::effects::emitter_collect_percentages), "auto_effects", "emitter_collect_percentages", GAME_MEMBER(emitter_collect_percentages)},
 };
 extern "C" const x32::Fn k3a_00AFECE0 = GAME_MEMBER(TMPL_PointerArray_Assign); extern "C" void k3_00AFECE0(x32::Cpu& c) { k3a_00AFECE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AFEE90 = GAME_MEMBER(NamedPointerList_Destroy); extern "C" void k3_00AFEE90(x32::Cpu& c) { k3a_00AFEE90(c); }   // K3 direct target

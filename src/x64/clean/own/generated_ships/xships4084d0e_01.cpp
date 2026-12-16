@@ -38,7 +38,7 @@ s32 DYN_ConvexHull_FilteredSupportVertex(s32 extra, Vec3* to, s32 arg1, s32* to2
         const s32 value6 = -20 - extra;
         Object_5* object2 = pointer<Object_5>(extra + 20);
         value2 = -1;
-        auto* object3 = pointer<Object_6>(0xFFFFFFF4);
+        auto* object3 = pointer<Object_6>(u32(-12));
         value = 0;
         float y{};
         float x{};
@@ -212,12 +212,12 @@ void enter_40EF40(Cpu& c) { enterPrivate(c, 2, [&] { return DYN_ConvexHull_Filte
 void enter_42CB70(Cpu& c) { enterPrivate(c, 1, [&] { return SubmarineCamera_SelectMode(incoming<SubmarineCamera*>(c.ecx), incoming<s32>(c.eax), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x4084D0, "auto_ships", "Mit_PoolAllocator_36_128_PageConstruct", enter_4084D0},
-    {0x40EF40, "auto_ships", "DYN_ConvexHull_FilteredSupportVertex", enter_40EF40},
-    {0x420750, "auto_ships", "function_420750", GAME_MEMBER(function_420750)},
-    {0x42A9D0, "auto_ships", "ShipCamera_OnObservedReleased", GAME_MEMBER(ShipCamera_OnObservedReleased)},
-    {0x42C5A0, "auto_ships", "ShipCamera_FocusPoint", GAME_MEMBER(ShipCamera_FocusPoint)},
-    {0x42CB70, "auto_ships", "SubmarineCamera_SelectMode", enter_42CB70},
+    {s32(game::exe::fn::other::Mit_PoolAllocator_36_128_PageConstruct_004084D0), "auto_ships", "Mit_PoolAllocator_36_128_PageConstruct", enter_4084D0},
+    {s32(game::exe::fn::render::DYN_ConvexHull_FilteredSupportVertex_0040EF40), "auto_ships", "DYN_ConvexHull_FilteredSupportVertex", enter_40EF40},
+    {EXE_ROW(fn::ships::fn_420750), "auto_ships", "function_420750", GAME_MEMBER(function_420750)},
+    {EXE_ROW(fn::ships::ShipCamera_OnObservedReleased), "auto_ships", "ShipCamera_OnObservedReleased", GAME_MEMBER(ShipCamera_OnObservedReleased)},
+    {EXE_ROW(fn::ships::ShipCamera_FocusPoint), "auto_ships", "ShipCamera_FocusPoint", GAME_MEMBER(ShipCamera_FocusPoint)},
+    {s32(game::exe::fn::ships::BSP_SubmarineCamera_SelectMode), "auto_ships", "SubmarineCamera_SelectMode", enter_42CB70},
 };
 extern "C" const x32::Fn k3a_00420750 = GAME_MEMBER(function_420750); extern "C" void k3_00420750(x32::Cpu& c) { k3a_00420750(c); }   // K3 direct target
 const bool installed = install(rows);

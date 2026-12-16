@@ -46,7 +46,7 @@ bool ShipAi_ObstacleNodeClipArc(ShipAi* self, Geometry* center, float radius, fl
 }
 
 x32::Rep rows[] = {
-    {0x9DD010, "auto_ai", "ShipAi_ObstacleNodeClipArc", GAME_MEMBER(ShipAi_ObstacleNodeClipArc)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeClipArc), "auto_ai", "ShipAi_ObstacleNodeClipArc", GAME_MEMBER(ShipAi_ObstacleNodeClipArc)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -4,11 +4,11 @@
 #include "xrendercd7be0_lc3_types.h"
 
 namespace game::xrendercd7be0_lc3 {
-constexpr u32 kFunction_HardwareVertexLayoutPool_StaticShutdown = 0xCE0CF0;
-constexpr u32 kFunction_VertexDeclarationPool_StaticShutdown = 0xCE0CE0;
+constexpr u32 kFunction_HardwareVertexLayoutPool_StaticShutdown = game::exe::fn::render::BSP_HardwareVertexLayoutPool_StaticShutdown;
+constexpr u32 kFunction_VertexDeclarationPool_StaticShutdown = game::exe::fn::render::BSP_VertexDeclarationPool_StaticShutdown;
 namespace exe {
-inline s32 VertexDeclarationPool_Construct(Word self) { return call<s32>(0xB48480, self); }
-inline s32 HardwareVertexLayoutPool_Construct(Word self) { return call<s32>(0xB486A0, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 VertexDeclarationPool_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_VertexDeclarationPool_Construct, self); }
+inline s32 HardwareVertexLayoutPool_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_HardwareVertexLayoutPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

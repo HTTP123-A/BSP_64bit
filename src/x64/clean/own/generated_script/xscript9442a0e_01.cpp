@@ -21,7 +21,7 @@ void function_9442A0(Object_1* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9442A0, "auto_script", "function_9442A0", GAME_MEMBER(function_9442A0)},
+    {EXE_ROW(fn::script::fn_9442A0), "auto_script", "function_9442A0", GAME_MEMBER(function_9442A0)},
 };
 extern "C" const x32::Fn k3a_009442A0 = GAME_MEMBER(function_9442A0); extern "C" void k3_009442A0(x32::Cpu& c) { k3a_009442A0(c); }   // K3 direct target
 const bool installed = install(rows);

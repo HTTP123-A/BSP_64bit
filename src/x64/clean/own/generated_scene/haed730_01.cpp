@@ -20,7 +20,7 @@ void TerrainFloatLayer_GetQuantized16(TerrainFloatBlock* self, u16* to, s32 arg2
 }
 
 x32::Rep rows[] = {
-    {0xAED730, "auto_scene", "TerrainFloatLayer_GetQuantized16", GAME_MEMBER(TerrainFloatLayer_GetQuantized16)},
+    {EXE_ROW(fn::scene::TerrainFloatLayer_GetQuantized16), "auto_scene", "TerrainFloatLayer_GetQuantized16", GAME_MEMBER(TerrainFloatLayer_GetQuantized16)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -26,7 +26,7 @@ Vec3* water_surface_normal(GameWorld* self, Vec3* to, float x, float z) {
 }
 
 x32::Rep rows[] = {
-    {0x78D3D0, "auto_render", "water_surface_normal", GAME_MEMBER(water_surface_normal)},
+    {EXE_ROW(fn::render::water_surface_normal_0078d3d0), "auto_render", "water_surface_normal", GAME_MEMBER(water_surface_normal)},
 };
 extern "C" const x32::Fn k3a_0078D3D0 = GAME_MEMBER(water_surface_normal); extern "C" void k3_0078D3D0(x32::Cpu& c) { k3a_0078D3D0(c); }   // K3 direct target
 const bool installed = install(rows);

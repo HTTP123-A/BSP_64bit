@@ -12,7 +12,7 @@ BotTaskMoveTo* function_9C3190(BotTaskMoveTo* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9C3190, "auto_ai", "function_9C3190", GAME_MEMBER(function_9C3190)},
+    {EXE_ROW(fn::ai::function_9C3190), "auto_ai", "function_9C3190", GAME_MEMBER(function_9C3190)},
 };
 const bool installed = install(rows);
 }  // namespace

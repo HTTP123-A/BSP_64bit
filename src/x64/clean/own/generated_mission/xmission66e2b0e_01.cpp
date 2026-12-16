@@ -85,7 +85,7 @@ bool Game_AcceptPendingInvite() {
     allocate2->field_4 = object_162->field_14;
     allocate2->field_8 = object_162->field_18;
     std::memcpy(&allocate2->field_1C, &g_E19880->field_1C, 36u);
-    exe::STL_WString_AssignN(&sessionRecord.field_8, 0xcf6dec, 7);
+    exe::STL_WString_AssignN(&sessionRecord.field_8, s32(game::exe::var::rdata::rdata_CF6DEC), 7);
     sessionRecord.field_24 = -1;
     callVirtual(g_F8A2FC.get(), 27, {&sessionRecord});
     g_E19880.address = 0;
@@ -181,7 +181,7 @@ void enter_6AEA00(Cpu& c) {
     u32 &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
     u32 &word60 = memory<u32>(entry - 0x60);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC7FE70u;
+    word8 = game::exe::fn::eh::BSP_MissionLoad_DecodeSlotByStringKey;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -193,13 +193,13 @@ void enter_6AEA00(Cpu& c) {
     word48 = ecx;
     ecx = entry + 4;
     word4 = 1;
-    enter(c, entry - 0x48, 0xB68100u, 0x6AEA35u);  // LuaObject_GetByNativeString_00b68100
+    enter(c, entry - 0x48, game::exe::fn::units::valueAtString, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x35);  // LuaObject_GetByNativeString_00b68100
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x40, 0xB662B0u, 0x6AEA43u);  // LuaObject_GetString
+    enter(c, entry - 0x40, game::exe::fn::lua::text, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x43);  // LuaObject_GetString
     word44 = eax;
     ecx = entry - 0x28;
-    enter(c, entry - 0x44, 0x41E870u, 0x6AEA4Du);  // NativeString_Assign
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x4D);  // NativeString_Assign
     esi = word28;
     { const u32 left = esi, right = 3, result = u32(left - right); carry = left < right; }
     part<u8>(word4, 0) = u8(3);
@@ -209,64 +209,64 @@ void enter_6AEA00(Cpu& c) {
     edx = entry - 0x30;
     word4C = edx;
     ecx = entry - 0x28;
-    enter(c, entry - 0x4C, 0x469840u, 0x6AEA71u);  // NativeString_Substring
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x71);  // NativeString_Substring
     setLow(ebx, 4);
-    word44 = 0xCF8298u;  // "_t_"
+    word44 = game::exe::var::rdata::rdata_CF8298;  // "_t_"
     ecx = entry - 0x30;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x44, 0x425850u, 0x6AEA85u);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x44, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x85);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at6AEAC2;
     eax = entry + 0x18;
     ecx = (entry - 0x48);
     word38 = (entry - 0x48);
     word4C = eax;
-    enter(c, entry - 0x4C, 0x426060u, 0x6AEA9Cu);  // NativeString_CopyConstruct
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x9C);  // NativeString_CopyConstruct
     edx = entry + 4;
     ecx = (entry - 0x5C);
     word34 = (entry - 0x5C);
     word60 = edx;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x60, 0xB66FA0u, 0x6AEAB4u);  // LuaObject_CopyConstruct
+    enter(c, entry - 0x60, game::exe::fn::luaObject::copyConstruct, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0xB4);  // LuaObject_CopyConstruct
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0x6ADDC0u, 0x6AEABDu);  // MissionLoad_ResolveTableRefByStringKey
+    enter(c, entry - 0x5C, game::exe::fn::script::BSP_MissionLoad_ResolveTableRefByStringKey, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0xBD);  // MissionLoad_ResolveTableRefByStringKey
     goto at6AEB50;
 at6AEAC2:
-    word44 = 0xCF8294u;  // "_f_"
+    word44 = game::exe::var::rdata::rdata_CF8294;  // "_f_"
     ecx = entry - 0x30;
-    enter(c, entry - 0x44, 0x425850u, 0x6AEAD0u);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x44, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0xD0);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at6AEB0A;
     eax = entry + 0x18;
     ecx = (entry - 0x48);
     word34 = (entry - 0x48);
     word4C = eax;
-    enter(c, entry - 0x4C, 0x426060u, 0x6AEAE7u);  // NativeString_CopyConstruct
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0xE7);  // NativeString_CopyConstruct
     edx = entry + 4;
     ecx = (entry - 0x5C);
     word38 = (entry - 0x5C);
     word60 = edx;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x60, 0xB66FA0u, 0x6AEAFFu);  // LuaObject_CopyConstruct
+    enter(c, entry - 0x60, game::exe::fn::luaObject::copyConstruct, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0xFF);  // LuaObject_CopyConstruct
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0x6AE120u, 0x6AEB08u);  // MissionLoad_ResolveFunctionRefByStringKey
+    enter(c, entry - 0x5C, game::exe::fn::script::BSP_MissionLoad_ResolveFunctionRefByStringKey, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x108);  // MissionLoad_ResolveFunctionRefByStringKey
     goto at6AEB50;
 at6AEB0A:
-    word44 = 0xCF8290u;  // "_p_"
+    word44 = game::exe::var::rdata::rdata_CF8290;  // "_p_"
     ecx = entry - 0x30;
-    enter(c, entry - 0x44, 0x425850u, 0x6AEB18u);  // NativeString_EqualsCStringInsensitive
+    enter(c, entry - 0x44, game::exe::fn::nativeString::equalsCStringInsensitive, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x118);  // NativeString_EqualsCStringInsensitive
     if (u8(eax) == 0) goto at6AEB50;
     eax = entry + 0x18;
     ecx = (entry - 0x48);
     word34 = (entry - 0x48);
     word4C = eax;
-    enter(c, entry - 0x4C, 0x426060u, 0x6AEB2Fu);  // NativeString_CopyConstruct
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x12F);  // NativeString_CopyConstruct
     edx = entry + 4;
     ecx = (entry - 0x5C);
     word38 = (entry - 0x5C);
     word60 = edx;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x60, 0xB66FA0u, 0x6AEB47u);  // LuaObject_CopyConstruct
+    enter(c, entry - 0x60, game::exe::fn::luaObject::copyConstruct, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x147);  // LuaObject_CopyConstruct
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0x6AE280u, 0x6AEB50u);  // MissionLoad_ResolveEntityRefByStringKey
+    enter(c, entry - 0x5C, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x150);  // MissionLoad_ResolveEntityRefByStringKey
 at6AEB50:
     ecx = word2C;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -277,9 +277,9 @@ at6AEB50:
     eax += 1;
     word48 = eax;
     word4C = ecx;
-    enter(c, entry - 0x4C, 0x419CC0u, 0x6AEB6Du);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x16D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4C, 0xBD1510u, 0x6AEB74u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x174);  // SizedStoragePool_ReturnBlock
 at6AEB74:
     ecx = word24;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -289,16 +289,16 @@ at6AEB74:
     eax = esi + 1;
     word48 = eax;
     word4C = ecx;
-    enter(c, entry - 0x4C, 0x419CC0u, 0x6AEB8Du);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x18D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4C, 0xBD1510u, 0x6AEB94u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x194);  // SizedStoragePool_ReturnBlock
 at6AEB94:
     ecx = entry - 0x20;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x40, 0xB67700u, 0x6AEBA2u);  // LuaObject_Destruct
+    enter(c, entry - 0x40, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x1A2);  // LuaObject_Destruct
     ecx = entry + 4;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x40, 0xB67700u, 0x6AEBB0u);  // LuaObject_Destruct
+    enter(c, entry - 0x40, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x1B0);  // LuaObject_Destruct
     ecx = arg7;
     { const u32 result = u32(ecx); zero = result == 0; }
     word4 = 0xFFFFFFFFu;
@@ -308,9 +308,9 @@ at6AEB94:
     eax += 1;
     word48 = eax;
     word4C = ecx;
-    enter(c, entry - 0x4C, 0x419CC0u, 0x6AEBD0u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x4C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x1D0);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x4C, 0xBD1510u, 0x6AEBD7u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey + 0x1D7);  // SizedStoragePool_ReturnBlock
 at6AEBD7:
     ecx = wordC;
     esi = word40;
@@ -662,17 +662,17 @@ void MissionLoad_StripVisitMarks(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg
 void enter_6AF120(Cpu& c) { enterPrivate(c, 6, [&] { return MissionLoad_DecodeSlotByNumberKey(incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3), incomingArgument<s32>(c, 4), incomingArgument<s32>(c, 5)); }); }
 
 x32::Rep rows[] = {
-    {0x66E2B0, "auto_mission", "SupportSites_Filter", GAME_REGISTERS(SupportSites_Filter)},
-    {0x67C8F0, "auto_mission", "Game_IsSignInStateValid", GAME_STDCALL(Game_IsSignInStateValid)},
-    {0x67D6E0, "auto_mission", "Game_AcceptPendingInvite", GAME_STDCALL(Game_AcceptPendingInvite)},
-    {0x685170, "auto_mission", "LogoSequence_PollSkip", GAME_MEMBER(LogoSequence_PollSkip)},
-    {0x6851E0, "auto_mission", "LogoSequence_Construct", GAME_MEMBER(LogoSequence_Construct)},
-    {0x6AE120, "auto_mission", "MissionLoad_ResolveFunctionRefByStringKey", GAME_STDCALL(MissionLoad_ResolveFunctionRefByStringKey)},
-    {0x6AE730, "auto_mission", "MissionLoad_ResolveFunctionRefByNumberKey", GAME_STDCALL(MissionLoad_ResolveFunctionRefByNumberKey)},
-    {0x6AEA00, "auto_mission", "MissionLoad_DecodeSlotByStringKey", enter_6AEA00},
-    {0x6AF120, "auto_mission", "MissionLoad_DecodeSlotByNumberKey", enter_6AF120},
-    {0x6B0020, "auto_mission", "MissionLoad_DecodeTableByStringKey", GAME_STDCALL(MissionLoad_DecodeTableByStringKey)},
-    {0x6B1490, "auto_mission", "MissionLoad_StripVisitMarks", GAME_STDCALL(MissionLoad_StripVisitMarks)},
+    {EXE_ROW(fn::mission::SupportSites_Filter), "auto_mission", "SupportSites_Filter", GAME_REGISTERS(SupportSites_Filter)},
+    {EXE_ROW(fn::other::BSP_Game_IsSignInStateValid), "auto_mission", "Game_IsSignInStateValid", GAME_STDCALL(Game_IsSignInStateValid)},
+    {EXE_ROW(fn::other::BSP_Game_AcceptPendingInvite), "auto_mission", "Game_AcceptPendingInvite", GAME_STDCALL(Game_AcceptPendingInvite)},
+    {EXE_ROW(fn::mission::LogoSequence_PollSkip), "auto_mission", "LogoSequence_PollSkip", GAME_MEMBER(LogoSequence_PollSkip)},
+    {EXE_ROW(fn::mission::LogoSequence_Construct), "auto_mission", "LogoSequence_Construct", GAME_MEMBER(LogoSequence_Construct)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_ResolveFunctionRefByStringKey), "auto_mission", "MissionLoad_ResolveFunctionRefByStringKey", GAME_STDCALL(MissionLoad_ResolveFunctionRefByStringKey)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_ResolveFunctionRefByNumberKey), "auto_mission", "MissionLoad_ResolveFunctionRefByNumberKey", GAME_STDCALL(MissionLoad_ResolveFunctionRefByNumberKey)},
+    {s32(game::exe::fn::script::BSP_MissionLoad_DecodeSlotByStringKey), "auto_mission", "MissionLoad_DecodeSlotByStringKey", enter_6AEA00},
+    {s32(game::exe::fn::script::BSP_MissionLoad_DecodeSlotByNumberKey), "auto_mission", "MissionLoad_DecodeSlotByNumberKey", enter_6AF120},
+    {EXE_ROW(fn::script::BSP_MissionLoad_DecodeTableByStringKey), "auto_mission", "MissionLoad_DecodeTableByStringKey", GAME_STDCALL(MissionLoad_DecodeTableByStringKey)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_StripVisitMarks), "auto_mission", "MissionLoad_StripVisitMarks", GAME_STDCALL(MissionLoad_StripVisitMarks)},
 };
 extern "C" const x32::Fn k3a_0067C8F0 = GAME_STDCALL(Game_IsSignInStateValid); extern "C" void k3_0067C8F0(x32::Cpu& c) { k3a_0067C8F0(c); }   // K3 direct target
 const bool installed = install(rows);

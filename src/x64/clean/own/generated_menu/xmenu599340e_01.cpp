@@ -46,11 +46,11 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
                 else {
                     if (object != self->field_180.get()) {
                         if (object == self->field_18C.get()) {
-                            exe::GuiScroller_SetAutoScroll(&self->field_194, 2, 0x3b83126f, 1);
+                            exe::GuiScroller_SetAutoScroll(&self->field_194, 2, s32(floatBits(0.004f)), 1);
                             break;
                         }
                         if (object == self->field_188.get()) {
-                            exe::GuiScroller_SetAutoScroll(&self->field_194, 1, 0x3b83126f, 1);
+                            exe::GuiScroller_SetAutoScroll(&self->field_194, 1, s32(floatBits(0.004f)), 1);
                             break;
                         }
                         if (object != self->field_1F4.get()) break;
@@ -73,10 +73,10 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
             }
             if (object_5 != pointer<Object_5>(0x9)) return object_5;
             if (object == self->field_30C.get()) {
-                exe::GuiScroller_SetAutoScroll(&self->field_314, 2, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->field_314, 2, s32(floatBits(0.004f)), 1);
             }
             else if (object == self->field_308.get()) {
-                exe::GuiScroller_SetAutoScroll(&self->field_314, 1, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->field_314, 1, s32(floatBits(0.004f)), 1);
             }
             else if (object == self->field_374.get()) {
                 guiScroller = &self->field_314;
@@ -90,7 +90,7 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
         return result2;
     }
     auto* child_F0 = object->field_F0.get();
-    if (!child_F0) child_F0 = pointer<Object_5>(0xE19508);
+    if (!child_F0) child_F0 = pointer<Object_5>(game::exe::var::data::data_E19508);
     String string10{};
     if (at<u8>(child_F0, 0) == 162) {
         auto* object3 = advance(g_E08874.get(), -1);
@@ -134,10 +134,10 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
             auto* playerProfile = as<PlayerProfile>(advance(g_E188A8.get(), 1616));
             String* string11{};
             if (!exe::PlayerProfile_CheckpointVehicleClassValid(playerProfile, exe::MainMenu_GetSelectedMission())) {
-                exe::NativeString_Assign(&string6, 0xce3a0c);
+                exe::NativeString_Assign(&string6, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string4, kText_globals_continue_without_checkpoint);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* concat = exe::NativeString_Concat(exe::NativeString_ConstructPrefixedHeader(&string10, kText_globals_checkpoint_unit_notavailable, (addressOf(playerProfile) & 0xFFFFFF00u) | 0xCu, &local2.field_C), &string9, &string4);
                 auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton, 5, concat, 1, kFunction_MainMenu_OnMissionDetailPromptResult, 0, &string6, 0, 0, string.length, string.characters, at<s32>(&string, 8));
@@ -148,10 +148,10 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
             }
             else {
                 if (exe::MainMenu_IsVehicleClassUnlocked(self->field_524 == 0, local2.field_8)) {
-                    exe::NativeString_Assign(&string3, 0xce3a0c);
+                    exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string2, kText_globals_checkpoint_available);
                     at<s32>(&string, 8) = 1;
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton2, 5, &string2, 1, kFunction_MainMenu_OnPlayMissionPromptResultThunk, 0, &string3, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                     exe::NativeString_DestroyStorage(&string2);
@@ -159,10 +159,10 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
                     exe::FrontEndPrompt_FocusFirstNavigation(exe::MenuPromptScreen_GetSingleton(0));
                     return exe::NativeStringAt0C_DestroyStorage(&local2);
                 }
-                exe::NativeString_Assign(&string5, 0xce3a0c);
+                exe::NativeString_Assign(&string5, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string4, kText_globals_continue_without_checkpoint);
                 at<s32>(&string, 8) = 1;
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* concat2 = exe::NativeString_Concat(exe::NativeString_ConstructPrefixedHeader(&string8, kText_globals_checkpoint_unit_locked, (addressOf(playerProfile) & 0xFFFFFF00u) | 4, &local2.field_C), &string7, &string4);
                 auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton3, 5, concat2, 1, kFunction_MainMenu_OnMissionDetailPromptResult, 0, &string5, 0, 0, string.length, string.characters, at<s32>(&string, 8));
@@ -191,10 +191,10 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
     }
     else {
         auto* child_F02 = object->field_F0.get();
-        if (!child_F02) child_F02 = pointer<Object_5>(0xE19508);
+        if (!child_F02) child_F02 = pointer<Object_5>(game::exe::var::data::data_E19508);
         if (at<u8>(child_F02, 0) != 163) {
             auto* child_F03 = object->field_F0.get();
-            if (!child_F03) child_F03 = pointer<Object_5>(0xE19508);
+            if (!child_F03) child_F03 = pointer<Object_5>(game::exe::var::data::data_E19508);
             if (at<u8>(child_F03, 0) == 180) {
                 auto* object4 = advance(g_E08874.get(), -4);
                 if (object4 <= pointer<Object_5>(0x4)) {
@@ -204,7 +204,7 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
                 return object4;
             }
             auto* child_F04 = object->field_F0.get();
-            if (!child_F04) child_F04 = pointer<Object_5>(0xE19508);
+            if (!child_F04) child_F04 = pointer<Object_5>(game::exe::var::data::data_E19508);
             if (at<u8>(child_F04, 0) == 182) {
                 auto* object5 = advance(g_E08874.get(), -4);
                 if (object5 <= pointer<Object_5>(0x4)) {
@@ -214,7 +214,7 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
                 return object5;
             }
             auto* child_F05 = object->field_F0.get();
-            if (!child_F05) child_F05 = pointer<Object_5>(0xE19508);
+            if (!child_F05) child_F05 = pointer<Object_5>(game::exe::var::data::data_E19508);
             Object_9 local{};
             if (at<u8>(child_F05, 0) == 167) {
                 if (g_E08874.get() == pointer<Object_5>(0xC)) {
@@ -350,11 +350,11 @@ void MainMenuScreen_Update(MainMenuScreen* self, float x1) {
                     g_E0887C = 0;
                 }
                 else {
-                    exe::NativeString_Assign(&string2, 0xce3a0c);
+                    exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_dlcdamaged);
                     at<s32>(&string, 8) = 1;
                     local = floatOf(addressOf(&string));
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton, 2, &string3, 2, 0, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                     string3.destroy();
@@ -378,11 +378,11 @@ void MainMenuScreen_Update(MainMenuScreen* self, float x1) {
             auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
             if (singleton3->field_5 == 0 && exe::XenonSystemManager_HasSelectedUser(xenonSystemManager) && exe::XenonSystemManager_GetSelectedSignInState(xenonSystemManager) == 2 && (exe::XenonSystemManager_GetSelectedSignInState(xenonSystemManager) == 2 || exe::XenonSystemManager_GetSelectedSignInState(xenonSystemManager) == 1) && callVirtual<bool>(g_F8A304.get(), 6)) {
                 callVirtual(g_F8A304.get(), 9);
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_dlcdownloaded);
                 at<s32>(&string, 8) = 1;
                 local = floatOf(addressOf(&string));
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton4 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton4, 2, &string3, 2, 0, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                 exe::NativeString_DestroyStorage(&string3);
@@ -415,9 +415,9 @@ void MainMenuScreen_Update(MainMenuScreen* self, float x1) {
                     auto* construct = exe::StringBuilder_Construct(&stringBuilder);
                     Object_23* object2 = pointer<Object_23>(at<s32>(&local2.field_4, 0));
                     if (local2.field_18 < 8u) object2 = &local2.field_4;
-                    auto* appendCString = exe::StringBuilder_AppendCString(exe::StringBuilder_AppendPointer(exe::StringBuilder_AppendCString(construct, 0, kText_Title), object2), 0, 0xce4390);
+                    auto* appendCString = exe::StringBuilder_AppendCString(exe::StringBuilder_AppendPointer(exe::StringBuilder_AppendCString(construct, 0, kText_Title), object2), 0, s32(game::exe::var::rdata::rdata_CE4390));
                     s32 value_4 = appendCString->field_4;
-                    if (value_4 == 0) value_4 = 0xe19504;
+                    if (value_4 == 0) value_4 = game::exe::var::data::data_E19504;
                     exe::CharacterString_AssignCounted(&local2.field_1C, value_4, s32(std::strlen(as<char>(pointer<void>(value_4)))));
                     exe::StringBuilder_Destroy(&stringBuilder);
                 }
@@ -509,7 +509,7 @@ void MainMenuScreen_Update(MainMenuScreen* self, float x1) {
                 auto* math = &self->field_1A8;
                 string3.length = bitsOf(-0.21f);
                 math->field_0 = exe::Math_Lerp(math, &string3, &local);
-                exe::MainMenuScreen_UpdateMapPointGeometry(self, x1, self->field_110, 0x3e4ccccd, object3, &self->field_1A4, 0);
+                exe::MainMenuScreen_UpdateMapPointGeometry(self, x1, self->field_110, s32(floatBits(0.2f)), object3, &self->field_1A4, 0);
                 if (!exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 75)) {
                     if (exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 74)) exe::MainMenu_BuildObjectiveRows(self);
                     exe::GuiScroller_Update(&self->field_354, 1);
@@ -867,18 +867,18 @@ void HudMapIcon_PlaceWidget(HudMapIcon* self, Object_55* object) {
 }
 
 x32::Rep rows[] = {
-    {0x599340, "auto_menu", "MainMenuScreen_ReturnToSelectedMissionList", GAME_MEMBER(MainMenuScreen_ReturnToSelectedMissionList)},
-    {0x5993A0, "auto_menu", "MainMenuWidgetListener_Current04", GAME_MEMBER(MainMenuWidgetListener_Current04)},
-    {0x599DB0, "auto_menu", "MainMenuScreen_Update", GAME_MEMBER(MainMenuScreen_Update)},
-    {0x59A840, "auto_menu", "HudMap_WorldToMapX", GAME_MEMBER(HudMap_WorldToMapX)},
-    {0x59A860, "auto_menu", "HudMap_WorldToMapY", GAME_MEMBER(HudMap_WorldToMapY)},
-    {0x59A910, "auto_menu", "HudMap_ClassifyOffscreenEdge", GAME_MEMBER(HudMap_ClassifyOffscreenEdge)},
-    {0x59A9B0, "auto_menu", "HudMapIcon_SetColor", GAME_MEMBER(HudMapIcon_SetColor)},
-    {0x59D150, "auto_menu", "HudMapIcon_QueryUnitStatusFlags", GAME_MEMBER(HudMapIcon_QueryUnitStatusFlags)},
-    {0x59D2A0, "auto_menu", "HudMapIcon_RefreshSideTexture", GAME_MEMBER(HudMapIcon_RefreshSideTexture)},
-    {0x59D350, "auto_menu", "HudMapLabel_CenterOnWidget", GAME_MEMBER(HudMapLabel_CenterOnWidget)},
-    {0x59D410, "auto_menu", "HudMap_IsPointInsideMapArea", GAME_STDCALL(HudMap_IsPointInsideMapArea)},
-    {0x59D4A0, "auto_menu", "HudMapIcon_PlaceWidget", GAME_MEMBER(HudMapIcon_PlaceWidget)},
+    {EXE_ROW(fn::script::BSP_MainMenuScreen_ReturnToSelectedMissionList), "auto_menu", "MainMenuScreen_ReturnToSelectedMissionList", GAME_MEMBER(MainMenuScreen_ReturnToSelectedMissionList)},
+    {EXE_ROW(fn::menu::MainMenuWidgetListener_Current04), "auto_menu", "MainMenuWidgetListener_Current04", GAME_MEMBER(MainMenuWidgetListener_Current04)},
+    {EXE_ROW(fn::menu::MainMenuScreen_Update), "auto_menu", "MainMenuScreen_Update", GAME_MEMBER(MainMenuScreen_Update)},
+    {EXE_ROW(fn::hud::BSP_HudMap_WorldToMapX), "auto_menu", "HudMap_WorldToMapX", GAME_MEMBER(HudMap_WorldToMapX)},
+    {EXE_ROW(fn::hud::BSP_HudMap_WorldToMapY), "auto_menu", "HudMap_WorldToMapY", GAME_MEMBER(HudMap_WorldToMapY)},
+    {EXE_ROW(fn::menu::HudMap_ClassifyOffscreenEdge), "auto_menu", "HudMap_ClassifyOffscreenEdge", GAME_MEMBER(HudMap_ClassifyOffscreenEdge)},
+    {EXE_ROW(fn::hud::BSP_HudMapIcon_SetColor), "auto_menu", "HudMapIcon_SetColor", GAME_MEMBER(HudMapIcon_SetColor)},
+    {EXE_ROW(fn::hud::BSP_HudMapIcon_QueryUnitStatusFlags), "auto_menu", "HudMapIcon_QueryUnitStatusFlags", GAME_MEMBER(HudMapIcon_QueryUnitStatusFlags)},
+    {EXE_ROW(fn::render::BSP_HudMapIcon_RefreshSideTexture), "auto_menu", "HudMapIcon_RefreshSideTexture", GAME_MEMBER(HudMapIcon_RefreshSideTexture)},
+    {EXE_ROW(fn::hud::BSP_HudMapLabel_CenterOnWidget), "auto_menu", "HudMapLabel_CenterOnWidget", GAME_MEMBER(HudMapLabel_CenterOnWidget)},
+    {EXE_ROW(fn::hud::BSP_HudMap_IsPointInsideMapArea), "auto_menu", "HudMap_IsPointInsideMapArea", GAME_STDCALL(HudMap_IsPointInsideMapArea)},
+    {EXE_ROW(fn::hud::BSP_HudMapIcon_PlaceWidget), "auto_menu", "HudMapIcon_PlaceWidget", GAME_MEMBER(HudMapIcon_PlaceWidget)},
 };
 extern "C" const x32::Fn k3a_00599340 = GAME_MEMBER(MainMenuScreen_ReturnToSelectedMissionList); extern "C" void k3_00599340(x32::Cpu& c) { k3a_00599340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0059D2A0 = GAME_MEMBER(HudMapIcon_RefreshSideTexture); extern "C" void k3_0059D2A0(x32::Cpu& c) { k3a_0059D2A0(c); }   // K3 direct target

@@ -123,7 +123,7 @@ void Session_SetMode(Session* self, s32 mode) {
                 do {
                     auto* child_42 = object->field_4.get();
                     s32 value5 = at<s32>(object->field_4, value4 + 36);
-                    if (value5 == 0) value5 = 0xf1b03c;
+                    if (value5 == 0) value5 = game::exe::var::data::data_F1B03C;
                     exe::Game_BuildSceneRecord(g_E188A8, value4, value5, 0, -1, 0);
                     exe::PleaseWaitScreen_RenderFrameNow();
                     ++value3;
@@ -250,7 +250,7 @@ void Session_UpdateClientClockScale(Session* self) {
                 math.field_0 = math.field_4 - self->field_240;
                 const float x_0 = math.field_0;
                 if (x_0 > 0.0f) math.field_0 = x_0 * 1.5f;
-                math.field_4 = exe::Math_InterpolateClamped(1.5f, 1.0f, 3.0f, 0x3f8ccccd, exe::Math_AbsFloatByRef_Provisional(&math));
+                math.field_4 = exe::Math_InterpolateClamped(1.5f, 1.0f, 3.0f, s32(floatBits(1.1f)), exe::Math_AbsFloatByRef_Provisional(&math));
                 if (0.0f > math.field_0) {
                     g_E0B6C8 = 1.0f / math.field_4;
                 }
@@ -296,7 +296,7 @@ void Session_HostRemovePeerPlayer(Session* self, Object_24* peer) {
     const s32 state = game2->state;
     if (state == 13 || state == 10 || state == 16) {
         auto* characters = string2.characters.get();
-        if (!characters) characters = pointer<char>(0xF1B03C);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_F1B03C);
         const s32 value = at<s32>(game2, string.length * 4 + 6348) + 88 - s32(addressOf(characters));
         s32 characters2{};
         do {
@@ -321,7 +321,7 @@ void Session_HostRemovePeerPlayer(Session* self, Object_24* peer) {
     const s32 value3 = s8(self->field_127);
     const s32 value4 = s8(self->field_128);
     exe::function_4254B0_6(value2, kText_MMultiPlayer_ServerRemovePlayer_slot_d_d, value4, value3, value2, s8(self->field_129), s8(self->field_12B));
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::Session_PostSystemChatLine(8, 8, 0, &string2, &string);
     string.destroy();
     string2.destroy();
@@ -341,7 +341,7 @@ void Session_SendHintMessage(Session* self, String* string) {
 void Session_ShowChatText(Session* self, s32 extra, Object_30* object, s32 arg2) {
     if (self->role != 1) {
         s32 value_4 = object->field_4;
-        if (value_4 == 0) value_4 = 0xf1b03c;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_F1B03C;
         exe::Game_SetCommandLineText(g_E188A8, value_4);
         auto* object_31 = g_E198B4.get();
         if (object_31 && object_31->multiGameLobby_48) {
@@ -355,17 +355,17 @@ void Session_ShowChatText(Session* self, s32 extra, Object_30* object, s32 arg2)
 void enter_7708E0(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ShowChatText(incoming<Session*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_30*>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x76F630, "auto_network", "Session_ReceiveMovCamRefPosRadius", GAME_STDCALL(Session_ReceiveMovCamRefPosRadius)},
-    {0x76F7B0, "auto_network", "function_76F7B0", GAME_MEMBER(function_76F7B0)},
-    {0x76F8A0, "auto_network", "function_76F8A0", GAME_MEMBER(function_76F8A0)},
-    {0x76F8C0, "auto_network", "SessionMessage33_ConstructChat", GAME_MEMBER(SessionMessage33_ConstructChat)},
-    {0x76F9E0, "auto_network", "SessionMessage34_ConstructWithString", GAME_MEMBER(SessionMessage34_ConstructWithString)},
-    {0x76FAD0, "auto_network", "Session_SetMode", GAME_MEMBER(Session_SetMode)},
-    {0x76FFC0, "auto_network", "Session_FlushOutboundStep", GAME_MEMBER(Session_FlushOutboundStep)},
-    {0x7700E0, "auto_network", "Session_UpdateClientClockScale", GAME_MEMBER(Session_UpdateClientClockScale)},
-    {0x7702E0, "auto_network", "Session_HostRemovePeerPlayer", GAME_MEMBER(Session_HostRemovePeerPlayer)},
-    {0x770870, "auto_network", "Session_SendHintMessage", GAME_MEMBER(Session_SendHintMessage)},
-    {0x7708E0, "auto_network", "Session_ShowChatText", enter_7708E0},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamRefPosRadius), "auto_network", "Session_ReceiveMovCamRefPosRadius", GAME_STDCALL(Session_ReceiveMovCamRefPosRadius)},
+    {EXE_ROW(fn::network::fn_76F7B0), "auto_network", "function_76F7B0", GAME_MEMBER(function_76F7B0)},
+    {EXE_ROW(fn::network::fn_76F8A0), "auto_network", "function_76F8A0", GAME_MEMBER(function_76F8A0)},
+    {EXE_ROW(fn::network::BSP_SessionMessage33_ConstructChat), "auto_network", "SessionMessage33_ConstructChat", GAME_MEMBER(SessionMessage33_ConstructChat)},
+    {EXE_ROW(fn::network::BSP_SessionMessage34_ConstructWithString), "auto_network", "SessionMessage34_ConstructWithString", GAME_MEMBER(SessionMessage34_ConstructWithString)},
+    {EXE_ROW(fn::menu::setSession), "auto_network", "Session_SetMode", GAME_MEMBER(Session_SetMode)},
+    {EXE_ROW(fn::network::BSP_Session_FlushOutboundStep), "auto_network", "Session_FlushOutboundStep", GAME_MEMBER(Session_FlushOutboundStep)},
+    {EXE_ROW(fn::network::BSP_Session_UpdateClientClockScale), "auto_network", "Session_UpdateClientClockScale", GAME_MEMBER(Session_UpdateClientClockScale)},
+    {EXE_ROW(fn::network::BSP_Session_HostRemovePeerPlayer), "auto_network", "Session_HostRemovePeerPlayer", GAME_MEMBER(Session_HostRemovePeerPlayer)},
+    {EXE_ROW(fn::session::sendHintMessage), "auto_network", "Session_SendHintMessage", GAME_MEMBER(Session_SendHintMessage)},
+    {s32(game::exe::fn::hud::BSP_Session_ShowChatText), "auto_network", "Session_ShowChatText", enter_7708E0},
 };
 extern "C" const x32::Fn k3a_0076F8A0 = GAME_MEMBER(function_76F8A0); extern "C" void k3_0076F8A0(x32::Cpu& c) { k3a_0076F8A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F8C0 = GAME_MEMBER(SessionMessage33_ConstructChat); extern "C" void k3_0076F8C0(x32::Cpu& c) { k3a_0076F8C0(c); }   // K3 direct target

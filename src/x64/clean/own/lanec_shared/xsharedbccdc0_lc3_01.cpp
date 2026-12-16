@@ -59,8 +59,8 @@ void enter_BCCDC0(Cpu& c) { enterPrivate(c, 0, [&] { return function_BCCDC0(inco
 void enter_BCDE90(Cpu& c) { enterPrivate(c, 1, [&] { return pqdownheap__prov(incoming<Object_1*>(c.eax), incoming<Object_2*>(c.edi), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xBCCDC0, "lanec_shared", "function_BCCDC0", enter_BCCDC0},
-    {0xBCDE90, "lanec_shared", "pqdownheap__prov", enter_BCDE90},
+    {s32(game::exe::fn::shared::fn_BCCDC0), "lanec_shared", "function_BCCDC0", enter_BCCDC0},
+    {s32(game::exe::fn::other::pqdownheap_prov), "lanec_shared", "pqdownheap__prov", enter_BCDE90},
 };
 const bool installed = install(rows);
 }  // namespace

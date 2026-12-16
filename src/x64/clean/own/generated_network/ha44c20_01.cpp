@@ -36,7 +36,7 @@ void Heap_Adjust(Found* first, s32 top, s32 size, u32, u32, u32, u32, u32, u32, 
 }
 
 x32::Rep rows[] = {
-    {0xA44C20, "auto_network", "Heap_Adjust", GAME_REGISTERS(Heap_Adjust)},
+    {EXE_ROW(fn::network::Heap_Adjust), "auto_network", "Heap_Adjust", GAME_REGISTERS(Heap_Adjust)},
 };
 extern "C" const x32::Fn k3a_00A44C20 = GAME_REGISTERS(Heap_Adjust); extern "C" void k3_00A44C20(x32::Cpu& c) { k3a_00A44C20(c); }   // K3 direct target
 const bool installed = install(rows);

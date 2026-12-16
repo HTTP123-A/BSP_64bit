@@ -14,7 +14,7 @@ void function_98F900(Vtable_D1D46C* self) {
 }
 
 x32::Rep rows[] = {
-    {0x98F900, "auto_menu", "function_98F900", GAME_MEMBER(function_98F900)},
+    {EXE_ROW(fn::menu::function_98F900), "auto_menu", "function_98F900", GAME_MEMBER(function_98F900)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -165,18 +165,18 @@ Object_15* function_7B1560(Vec3* self, Vec3* to, Object_15* object, u32, u32, u3
 }
 
 x32::Rep rows[] = {
-    {0x7B0BA0, "auto_scene", "PathOwner_SaveEntityAndPoints", GAME_MEMBER(PathOwner_SaveEntityAndPoints)},
-    {0x7B0DD0, "auto_scene", "function_7B0DD0", GAME_MEMBER(function_7B0DD0)},
-    {0x7B0E30, "auto_scene", "SimplePathSource_PointCount", GAME_MEMBER(SimplePathSource_PointCount)},
-    {0x7B0E60, "auto_scene", "PointList_LastPoint", GAME_MEMBER(PointList_LastPoint)},
-    {0x7B1030, "auto_scene", "AuthoredPathSource_PointCount", GAME_MEMBER(AuthoredPathSource_PointCount)},
-    {0x7B10A0, "auto_scene", "AuthoredPathSource_GetPoint", GAME_MEMBER(AuthoredPathSource_GetPoint)},
-    {0x7B10C0, "auto_scene", "AuthoredPathSource_LastPoint", GAME_MEMBER(AuthoredPathSource_LastPoint)},
-    {0x7B1100, "auto_scene", "AuthoredPathSource_NearestIndex", GAME_MEMBER(AuthoredPathSource_NearestIndex)},
-    {0x7B1170, "auto_scene", "AuthoredPathSource_Save", GAME_MEMBER(AuthoredPathSource_Save)},
-    {0x7B11F0, "auto_scene", "EntityPathSource_StartIndexForPosition", GAME_MEMBER(EntityPathSource_StartIndexForPosition)},
-    {0x7B1350, "auto_scene", "PathCursor_FollowModeLastPoint", GAME_MEMBER(PathCursor_FollowModeLastPoint)},
-    {0x7B1560, "auto_scene", "function_7B1560", GAME_REGISTERS(function_7B1560)},
+    {EXE_ROW(fn::other::BSP_PathOwner_SaveEntityAndPoints_0077c160), "auto_scene", "PathOwner_SaveEntityAndPoints", GAME_MEMBER(PathOwner_SaveEntityAndPoints)},
+    {EXE_ROW(fn::scene::function_7B0DD0), "auto_scene", "function_7B0DD0", GAME_MEMBER(function_7B0DD0)},
+    {EXE_ROW(fn::scene::SimplePathSource_PointCount), "auto_scene", "SimplePathSource_PointCount", GAME_MEMBER(SimplePathSource_PointCount)},
+    {EXE_ROW(fn::scene::PointList_LastPoint), "auto_scene", "PointList_LastPoint", GAME_MEMBER(PointList_LastPoint)},
+    {EXE_ROW(fn::scene::AuthoredPathSource_PointCount), "auto_scene", "AuthoredPathSource_PointCount", GAME_MEMBER(AuthoredPathSource_PointCount)},
+    {EXE_ROW(fn::scene::AuthoredPathSource_GetPoint), "auto_scene", "AuthoredPathSource_GetPoint", GAME_MEMBER(AuthoredPathSource_GetPoint)},
+    {EXE_ROW(fn::scene::AuthoredPathSource_LastPoint), "auto_scene", "AuthoredPathSource_LastPoint", GAME_MEMBER(AuthoredPathSource_LastPoint)},
+    {EXE_ROW(fn::scene::AuthoredPathSource_NearestIndex), "auto_scene", "AuthoredPathSource_NearestIndex", GAME_MEMBER(AuthoredPathSource_NearestIndex)},
+    {EXE_ROW(fn::scene::AuthoredPathSource_Save), "auto_scene", "AuthoredPathSource_Save", GAME_MEMBER(AuthoredPathSource_Save)},
+    {EXE_ROW(fn::scene::EntityPathSource_StartIndexForPosition), "auto_scene", "EntityPathSource_StartIndexForPosition", GAME_MEMBER(EntityPathSource_StartIndexForPosition)},
+    {EXE_ROW(fn::path::lastPoint), "auto_scene", "PathCursor_FollowModeLastPoint", GAME_MEMBER(PathCursor_FollowModeLastPoint)},
+    {EXE_ROW(fn::scene::fn_7B1560), "auto_scene", "function_7B1560", GAME_REGISTERS(function_7B1560)},
 };
 extern "C" const x32::Fn k3a_007B0BA0 = GAME_MEMBER(PathOwner_SaveEntityAndPoints); extern "C" void k3_007B0BA0(x32::Cpu& c) { k3a_007B0BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B1350 = GAME_MEMBER(PathCursor_FollowModeLastPoint); extern "C" void k3_007B1350(x32::Cpu& c) { k3a_007B1350(c); }   // K3 direct target

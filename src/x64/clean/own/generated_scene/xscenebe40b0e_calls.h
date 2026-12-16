@@ -5,15 +5,15 @@
 #include "xscenebe40b0e_types.h"
 
 namespace game::xscenebe40b0e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kTable_FileStoreFactory = 0xD688AC;   // table of functions
-constexpr u32 kTable_FileStoreFactory_ = 0xD688B4;   // table of functions
-constexpr u32 kTable_FileStoreFactory__ = 0xD688B0;   // table of functions
-inline Ref<Object_18>& g_109CEEC = global<Ref<Object_18>>(0x109CEEC);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kTable_FileStoreFactory = game::exe::var::rdata::rdata_D688AC;   // table of functions
+constexpr u32 kTable_FileStoreFactory_ = game::exe::var::rdata::rdata_D688B4;   // table of functions
+constexpr u32 kTable_FileStoreFactory__ = game::exe::var::rdata::rdata_D688B0;   // table of functions
+inline Ref<Object_18>& g_109CEEC = global<Ref<Object_18>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 FileStorePendingIterator_Advance(Word self) { return call<s32>(0xBE4E40, self); }
-inline Object_17* FileStore_FindNativeName(Word self, Word a1, Word a2) { return call<Object_17*>(0xBE5A50, self, {a1, a2}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, 0x54AA70, self, {a1}); }
+inline s32 FileStorePendingIterator_Advance(Word self) { return callVia<s32>(k3_00BE4E40, game::exe::fn::files::BSP_FileStorePendingIterator_Advance, self); }
+inline Object_17* FileStore_FindNativeName(Word self, Word a1, Word a2) { return callVia<Object_17*>(k3_00BE5A50, game::exe::fn::files::BSP_FileStore_FindNativeName, self, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 NativeString_AppendByte(Word self, Word a1) { return callVia<s32>(k3_0054AA70, game::exe::fn::other::BSP_NativeString_AppendByte, self, {a1}); }
 }
 }

@@ -113,11 +113,11 @@ ShipPartClass* ShipPartClass_Construct(ShipPartClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4A6580, "auto_ships", "ShipIdleActors_Destruct", GAME_MEMBER(ShipIdleActors_Destruct)},
-    {0x4A66B0, "auto_ships", "LandingLane_Construct", GAME_MEMBER(LandingLane_Construct)},
-    {0x4A67C0, "auto_ships", "LandingLane_Destruct", GAME_MEMBER(LandingLane_Destruct)},
-    {0x4AC870, "auto_ships", "ShipPart_Construct", GAME_MEMBER(ShipPart_Construct)},
-    {0x4AC910, "auto_ships", "ShipPartClass_Construct", GAME_MEMBER(ShipPartClass_Construct)},
+    {EXE_ROW(fn::ships::ShipIdleActors_Destruct), "auto_ships", "ShipIdleActors_Destruct", GAME_MEMBER(ShipIdleActors_Destruct)},
+    {EXE_ROW(fn::planes::BSP_LandingLane_Construct), "auto_ships", "LandingLane_Construct", GAME_MEMBER(LandingLane_Construct)},
+    {EXE_ROW(fn::ships::LandingLane_Destruct), "auto_ships", "LandingLane_Destruct", GAME_MEMBER(LandingLane_Destruct)},
+    {EXE_ROW(fn::ships::BSP_ShipPart_Construct), "auto_ships", "ShipPart_Construct", GAME_MEMBER(ShipPart_Construct)},
+    {EXE_ROW(fn::ships::BSP_ShipPartClass_Construct), "auto_ships", "ShipPartClass_Construct", GAME_MEMBER(ShipPartClass_Construct)},
 };
 extern "C" const x32::Fn k3a_004A66B0 = GAME_MEMBER(LandingLane_Construct); extern "C" void k3_004A66B0(x32::Cpu& c) { k3a_004A66B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004AC870 = GAME_MEMBER(ShipPart_Construct); extern "C" void k3_004AC870(x32::Cpu& c) { k3a_004AC870(c); }   // K3 direct target

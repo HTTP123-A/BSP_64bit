@@ -36,7 +36,7 @@ struct lua_longjmp;  /* defined in ldo.c */
 
 
 typedef struct stringtable {
-  GCObject * P32 * P32 hash;
+  P32P(P32P(GCObject)) hash;
   lu_int32 nuse;  /* number of elements */
   int size;
 } stringtable;
@@ -46,10 +46,10 @@ typedef struct stringtable {
 ** informations about a call
 */
 typedef struct CallInfo {
-  TValue * P32 base;  /* base for this function */
-  TValue * P32 func;  /* function index in the stack */
-  TValue * P32 top;  /* top for this function */
-  const Instruction * P32 savedpc;
+  P32P(TValue) base;  /* base for this function */
+  P32P(TValue) func;  /* function index in the stack */
+  P32P(TValue) top;  /* top for this function */
+  P32P(const Instruction) savedpc;
   int nresults;  /* expected number of results from this function */
   int tailcalls;  /* number of tail calls lost under this entry */
 } CallInfo;
@@ -68,16 +68,16 @@ typedef struct CallInfo {
 typedef struct global_State {
   stringtable strt;  /* hash table for strings */
   lua_Alloc frealloc;  /* function to reallocate memory */
-  void * P32 ud;         /* auxiliary data to `frealloc' */
+  P32P(void) ud;         /* auxiliary data to `frealloc' */
   lu_byte currentwhite;
   lu_byte gcstate;  /* state of garbage collector */
   int sweepstrgc;  /* position of sweep in `strt' */
-  GCObject * P32 rootgc;  /* list of all collectable objects */
-  GCObject * P32 * P32 sweepgc;  /* position of sweep in `rootgc' */
-  GCObject * P32 gray;  /* list of gray objects */
-  GCObject * P32 grayagain;  /* list of objects to be traversed atomically */
-  GCObject * P32 weak;  /* list of weak tables (to be cleared) */
-  GCObject * P32 tmudata;  /* last element of list of userdata to be GC */
+  P32P(GCObject) rootgc;  /* list of all collectable objects */
+  P32P(P32P(GCObject)) sweepgc;  /* position of sweep in `rootgc' */
+  P32P(GCObject) gray;  /* list of gray objects */
+  P32P(GCObject) grayagain;  /* list of objects to be traversed atomically */
+  P32P(GCObject) weak;  /* list of weak tables (to be cleared) */
+  P32P(GCObject) tmudata;  /* last element of list of userdata to be GC */
   Mbuffer buff;  /* temporary buffer for string concatentation */
   lu_mem GCthreshold;
   lu_mem totalbytes;  /* number of bytes currently allocated */
@@ -87,10 +87,10 @@ typedef struct global_State {
   int gcstepmul;  /* GC `granularity' */
   lua_CFunction panic;  /* to be called in unprotected errors */
   TValue l_registry;
-  struct lua_State * P32 mainthread;
+  P32P(struct lua_State) mainthread;
   UpVal uvhead;  /* head of double-linked list of all open upvalues */
-  struct Table * P32 mt[NUM_TAGS];  /* metatables for basic types */
-  TString * P32 tmname[TM_N];  /* array with tag-method names */
+  P32P(struct Table) mt[NUM_TAGS];  /* metatables for basic types */
+  P32P(TString) tmname[TM_N];  /* array with tag-method names */
 } global_State;
 
 
@@ -100,15 +100,15 @@ typedef struct global_State {
 struct lua_State {
   CommonHeader;
   lu_byte status;
-  TValue * P32 top;  /* first free slot in the stack */
-  TValue * P32 base;  /* base of current function */
-  global_State * P32 l_G;
-  CallInfo * P32 ci;  /* call info for current function */
-  const Instruction * P32 savedpc;  /* `savedpc' of current function */
-  TValue * P32 stack_last;  /* last free slot in the stack */
-  TValue * P32 stack;  /* stack base */
-  CallInfo * P32 end_ci;  /* points after end of ci array*/
-  CallInfo * P32 base_ci;  /* array of CallInfo's */
+  P32P(TValue) top;  /* first free slot in the stack */
+  P32P(TValue) base;  /* base of current function */
+  P32P(global_State) l_G;
+  P32P(CallInfo) ci;  /* call info for current function */
+  P32P(const Instruction) savedpc;  /* `savedpc' of current function */
+  P32P(TValue) stack_last;  /* last free slot in the stack */
+  P32P(TValue) stack;  /* stack base */
+  P32P(CallInfo) end_ci;  /* points after end of ci array*/
+  P32P(CallInfo) base_ci;  /* array of CallInfo's */
   int stacksize;
   int size_ci;  /* size of array `base_ci' */
   unsigned short nCcalls;  /* number of nested C calls */
@@ -119,9 +119,9 @@ struct lua_State {
   lua_Hook hook;
   TValue l_gt;  /* table of globals */
   TValue env;  /* temporary place for environments */
-  GCObject * P32 openupval;  /* list of open upvalues in this stack */
-  GCObject * P32 gclist;
-  struct lua_longjmp * P32 errorJmp;  /* current error recover point */
+  P32P(GCObject) openupval;  /* list of open upvalues in this stack */
+  P32P(GCObject) gclist;
+  P32P(struct lua_longjmp) errorJmp;  /* current error recover point */
   ptrdiff_t errfunc;  /* current error handling function (stack index) */
 };
 

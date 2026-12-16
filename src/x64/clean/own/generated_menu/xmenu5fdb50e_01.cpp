@@ -25,7 +25,7 @@ u8* HudPauseScreen_HandleGuiEvent(HudPauseScreen* self, Object_5* object) {
     callVirtual(object, 19, {1.0f});
     auto* child_4 = object->field_EC.field_4.get();
     auto* object2 = &object->field_EC;
-    if (!child_4) child_4 = pointer<u8>(0xE19688);
+    if (!child_4) child_4 = pointer<u8>(game::exe::var::data::emptyWideRowText);
     if (*child_4 == 162) {
         const s32 stringListSize = self->stringListSize;
         Object_7* object3 = pointer<Object_7>(at<s32>(self, -4));
@@ -33,13 +33,13 @@ u8* HudPauseScreen_HandleGuiEvent(HudPauseScreen* self, Object_5* object) {
         return call<u8*>(u32(object3->field_4), advance(self, -4), {inst, stringListSize});
     }
     auto* child_42 = object2->field_4.get();
-    if (!child_42) child_42 = pointer<u8>(0xE19688);
+    if (!child_42) child_42 = pointer<u8>(game::exe::var::data::emptyWideRowText);
     if (*child_42 == 183) return child_42;
     auto* child_43 = object2->field_4.get();
-    if (!child_43) child_43 = pointer<u8>(0xE19688);
+    if (!child_43) child_43 = pointer<u8>(game::exe::var::data::emptyWideRowText);
     if (*child_43 == 184) return child_43;
     auto* child_44 = object2->field_4.get();
-    if (!child_44) child_44 = pointer<u8>(0xE19688);
+    if (!child_44) child_44 = pointer<u8>(game::exe::var::data::emptyWideRowText);
     if (*child_44 != 163) return child_44;
     g_E19660 = 0;
     return exe::HudPauseScreen_Resume(advance(self, -12));
@@ -190,7 +190,7 @@ void function_5FE8B0(RenderAliasList* self, String* key) {
 // 5FEE90
 // to polish: block left with break
 Object_17* function_5FEE90(Length_error_std* self, Object_17* object, u32 arg2, Object_18* object2, String* string) {
-    if (self->field_8 >= 0xD79434u) {
+    if (self->field_8 >= game::exe::var::rdata::rdata_D79434) {
         CharacterString characterString{};
         characterString.field_18 = 15;
         characterString.field_14 = 0;
@@ -200,7 +200,7 @@ Object_17* function_5FEE90(Length_error_std* self, Object_17* object, u32 arg2, 
         Logic_error_std& logic_error_std = logic_error_std_.part;
         exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_length_error_std;
-        exe::throwException(&logic_error_std, 0xd83f98);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     }
     auto* child_4 = self->field_4.get();
     auto* result = exe::function_5FEC30(child_4, object2, child_4, string, 0);
@@ -509,18 +509,18 @@ void* function_5FFB20(Length_error_std* self, String* name) {
 }
 
 x32::Rep rows[] = {
-    {0x5FDB50, "auto_menu", "HudPauseScreen_HandleGuiEvent", GAME_MEMBER(HudPauseScreen_HandleGuiEvent)},
-    {0x5FDCA0, "auto_menu", "IdNamePair_Construct", GAME_MEMBER(IdNamePair_Construct)},
-    {0x5FE010, "auto_menu", "HintDefinition_CopyConstruct", GAME_MEMBER(HintDefinition_CopyConstruct)},
-    {0x5FE370, "auto_menu", "NamedValue_ConstructFromString", GAME_MEMBER(NamedValue_ConstructFromString)},
-    {0x5FE430, "auto_menu", "NativeStringRecord_CopyConstruct", GAME_MEMBER(NativeStringRecord_CopyConstruct)},
-    {0x5FE8B0, "auto_menu", "function_5FE8B0", GAME_MEMBER(function_5FE8B0)},
-    {0x5FEE90, "auto_menu", "function_5FEE90", GAME_MEMBER(function_5FEE90)},
-    {0x5FF3B0, "auto_menu", "function_5FF3B0", GAME_MEMBER(function_5FF3B0)},
-    {0x5FF5D0, "auto_menu", "function_5FF5D0", GAME_MEMBER(function_5FF5D0)},
-    {0x5FF6F0, "auto_menu", "function_5FF6F0", GAME_MEMBER(function_5FF6F0)},
-    {0x5FF980, "auto_menu", "HudPauseScreen_Destruct", GAME_MEMBER(HudPauseScreen_Destruct)},
-    {0x5FFB20, "auto_menu", "function_5FFB20", GAME_MEMBER(function_5FFB20)},
+    {EXE_ROW(fn::menu::HudPauseScreen_HandleGuiEvent), "auto_menu", "HudPauseScreen_HandleGuiEvent", GAME_MEMBER(HudPauseScreen_HandleGuiEvent)},
+    {EXE_ROW(fn::other::BSP_IdNamePair_Construct), "auto_menu", "IdNamePair_Construct", GAME_MEMBER(IdNamePair_Construct)},
+    {EXE_ROW(fn::app::BSP_HintDefinition_CopyConstruct_005fe010), "auto_menu", "HintDefinition_CopyConstruct", GAME_MEMBER(HintDefinition_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_NamedValue_ConstructFromString_005fe370), "auto_menu", "NamedValue_ConstructFromString", GAME_MEMBER(NamedValue_ConstructFromString)},
+    {EXE_ROW(fn::menu::NativeStringRecord_CopyConstruct), "auto_menu", "NativeStringRecord_CopyConstruct", GAME_MEMBER(NativeStringRecord_CopyConstruct)},
+    {EXE_ROW(fn::menu::fn_5FE8B0), "auto_menu", "function_5FE8B0", GAME_MEMBER(function_5FE8B0)},
+    {EXE_ROW(fn::menu::fn_5FEE90), "auto_menu", "function_5FEE90", GAME_MEMBER(function_5FEE90)},
+    {EXE_ROW(fn::menu::fn_5FF3B0), "auto_menu", "function_5FF3B0", GAME_MEMBER(function_5FF3B0)},
+    {EXE_ROW(fn::menu::fn_5FF5D0), "auto_menu", "function_5FF5D0", GAME_MEMBER(function_5FF5D0)},
+    {EXE_ROW(fn::menu::fn_5FF6F0), "auto_menu", "function_5FF6F0", GAME_MEMBER(function_5FF6F0)},
+    {EXE_ROW(fn::hud::BSP_HudPauseScreen_Destruct), "auto_menu", "HudPauseScreen_Destruct", GAME_MEMBER(HudPauseScreen_Destruct)},
+    {EXE_ROW(fn::menu::fn_5FFB20), "auto_menu", "function_5FFB20", GAME_MEMBER(function_5FFB20)},
 };
 extern "C" const x32::Fn k3a_005FDCA0 = GAME_MEMBER(IdNamePair_Construct); extern "C" void k3_005FDCA0(x32::Cpu& c) { k3a_005FDCA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005FE010 = GAME_MEMBER(HintDefinition_CopyConstruct); extern "C" void k3_005FE010(x32::Cpu& c) { k3a_005FE010(c); }   // K3 direct target

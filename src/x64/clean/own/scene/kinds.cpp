@@ -6,7 +6,6 @@
 namespace game {
 namespace {
 using namespace scene;
-constexpr u32 kTableOfSingleton = 0xCE3818;
 constexpr int kIsKind = 23;
 
 struct UnitNode { Ref<void> list; Ref<UnitNode> next; Ref<void> object; };
@@ -21,12 +20,12 @@ template <s32 KIND> void* castTo(void* object) { return object && callVirtual<bo
 
 template <u32 BASE, u32... LISTS> void enterLists(WorldObject* self) {
     if (BASE != 0) call(BASE, self);
-    (call(kEnterList, self->world + LISTS, {self}), ...);
+    (call(::game::exe::fn::list::append, self->world + LISTS, {self}), ...);
 }
 void leaveList(WorldObject* self, u32 listAt) {
     auto* list = x32::gp<UnitList>(listAt);
     for (UnitNode* node = list->first.get(); node; node = node->next.get())
-        if (node->object.get() == self) { call(kLeaveList, list, {node}); return; }
+        if (node->object.get() == self) { call(::game::exe::fn::list::erase, list, {node}); return; }
 }
 template <u32 BASE, u32... LISTS> void leaveLists(WorldObject* self) {
     call(BASE, self);
@@ -35,7 +34,7 @@ template <u32 BASE, u32... LISTS> void leaveLists(WorldObject* self) {
 
 template <u32 TEXT> String* typeName(void*, String* to) { to->construct(x32::gp<char>(TEXT)); return to; }
 template <u32 VALUE> u32 constant() { return VALUE; }
-template <u32 KEPT_AT> void endSingleton(u32* self) { global<u32>(KEPT_AT) = 0; *self = kTableOfSingleton; }
+template <u32 KEPT_AT> void endSingleton(u32* self) { global<u32>(KEPT_AT) = 0; *self = ::game::exe::vtable::NoTable; }
 template <u32 TABLE, u32 END> u32 endAsBase(u32* self) { *self = TABLE; return call(END, self); }
 template <u32 RESIZE> void endArray(Ref<void>* self) { call(RESIZE, self, {0}); release(self->get()); }
 template <u32 ERASE> void endTree(Tree<u32>* self) {

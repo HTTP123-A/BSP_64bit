@@ -33,7 +33,7 @@ at7AF0A0:
     eax = u32(s32(eax) >> 2);
     if (esi < eax) goto at7AF0C8;
 at7AF0C3:
-    enter(c, entry - 0xC, 0xBF6713u, 0x7AF0C8u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0xC, game::exe::fn::crt::invalidParameter, game::exe::fn::files::BSP_Point3PtrArray_SaveToArchive + 0x38);  // LIBCRT_unmatched_00bf6713
 at7AF0C8:
     eax = memory<u32>(edi + 8);
     { const u32 left = memory<u32>(eax + esi * 4), right = 0, result = u32(left - right); zero = result == 0; }
@@ -48,7 +48,7 @@ at7AF0C8:
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx + 0xC);
     ecx = ebx;
-    enter(c, entry - 0x1C, eax, 0x7AF0FAu);
+    enter(c, entry - 0x1C, eax, game::exe::fn::files::BSP_Point3PtrArray_SaveToArchive + 0x6A);
     esi += 1;
     goto at7AF0A0;
 at7AF0FF:
@@ -59,7 +59,7 @@ at7AF0FF:
 }
 
 x32::Rep rows[] = {
-    {0x7AF090, "auto_save", "Point3PtrArray_SaveToArchive", enter_7AF090},
+    {s32(game::exe::fn::files::BSP_Point3PtrArray_SaveToArchive), "auto_save", "Point3PtrArray_SaveToArchive", enter_7AF090},
 };
 const bool installed = install(rows);
 }  // namespace

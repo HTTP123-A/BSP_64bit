@@ -33,7 +33,7 @@ ProjectileShot* WaterMineClass_CreateProjectile(WaterMineClass* self, s32 arg1, 
 }
 
 x32::Rep rows[] = {
-    {0x85F310, "auto_ocean", "WaterMineClass_CreateProjectile", GAME_MEMBER(WaterMineClass_CreateProjectile)},
+    {EXE_ROW(fn::ocean::WaterMineClass_CreateProjectile), "auto_ocean", "WaterMineClass_CreateProjectile", GAME_MEMBER(WaterMineClass_CreateProjectile)},
 };
 const bool installed = install(rows);
 }  // namespace

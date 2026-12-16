@@ -1,6 +1,7 @@
 // xmenu4cfe20_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu4cfe20_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu4cfe20 {
 namespace {
@@ -15,7 +16,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -401,31 +402,49 @@ void SubmarineClass_Destruct(SubmarineClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4CFE20, "lanec_menu", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x69CB40, "lanec_menu", "function_69CB40", GAME_MEMBER(function_69CB40)},
-    {0x69DF70, "lanec_menu", "STL_Tree_Find_StrKeyCI_N24", GAME_MEMBER(STL_Tree_Find_StrKeyCI_N24)},
-    {0x69DFE0, "lanec_menu", "STL_Tree_Find_IntKey_N1C", GAME_MEMBER(STL_Tree_Find_IntKey_N1C)},
-    {0x6F7D40, "lanec_menu", "CommandList_Append", GAME_MEMBER(CommandList_Append)},
-    {0x787850, "lanec_menu", "NetworkPacketStatistics_AccumulatePacket", GAME_MEMBER(NetworkPacketStatistics_AccumulatePacket)},
-    {0x787B00, "lanec_menu", "NetworkPacketStatistics_RecordSent", GAME_MEMBER(NetworkPacketStatistics_RecordSent)},
-    {0x839960, "lanec_menu", "STL_UncheckedCopySettingsRecords30", GAME_CDECL(STL_UncheckedCopySettingsRecords30)},
-    {0x8F8F30, "lanec_menu", "STL_RefPtrRange_Copy_8F8F30", GAME_CDECL(STL_RefPtrRange_Copy_8F8F30)},
-    {0x8F8F90, "lanec_menu", "STL_RefPtrRange_Copy_8F8F90", GAME_CDECL(STL_RefPtrRange_Copy_8F8F90)},
-    {0x8F8FF0, "lanec_menu", "STL_RefPtrRange_CopyBackward_8F8FF0", GAME_CDECL(STL_RefPtrRange_CopyBackward_8F8FF0)},
-    {0x8F9060, "lanec_menu", "STL_RefPtrRange_CopyBackward_8F9060", GAME_CDECL(STL_RefPtrRange_CopyBackward_8F9060)},
-    {0x8F9300, "lanec_menu", "STL_RefPtrRange_Fill_8F9300", GAME_CDECL(STL_RefPtrRange_Fill_8F9300)},
-    {0x8F9360, "lanec_menu", "STL_RefPtrRange_Fill_8F9360", GAME_CDECL(STL_RefPtrRange_Fill_8F9360)},
-    {0x8F93C0, "lanec_menu", "STL_RefPtrRange_Fill_8F93C0", GAME_CDECL(STL_RefPtrRange_Fill_8F93C0)},
-    {0x8F9420, "lanec_menu", "STL_RefPtrRange_Copy_8F9420", GAME_CDECL(STL_RefPtrRange_Copy_8F9420)},
-    {0x8F9610, "lanec_menu", "STL_RefPtrRange_CopyBackward_8F9610", GAME_CDECL(STL_RefPtrRange_CopyBackward_8F9610)},
-    {0x8F99D0, "lanec_menu", "function_8F99D0", GAME_CDECL(function_8F99D0)},
-    {0x8F9A20, "lanec_menu", "function_8F9A20", GAME_CDECL(function_8F9A20)},
-    {0x8F9B30, "lanec_menu", "function_8F9B30", GAME_CDECL(function_8F9B30)},
-    {0x8F9FD0, "lanec_menu", "function_8F9FD0", GAME_MEMBER(function_8F9FD0)},
-    {0x8FA1A0, "lanec_menu", "function_8FA1A0", GAME_MEMBER(function_8FA1A0)},
-    {0x8FA220, "lanec_menu", "function_8FA220", GAME_MEMBER(function_8FA220)},
-    {0x963F90, "lanec_menu", "SubmarineClass_Destruct", GAME_MEMBER(SubmarineClass_Destruct)},
+    {EXE_ROW(fn::other::STL_xlen_throw_004cfe20), "lanec_menu", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::menu::fn_69CB40), "lanec_menu", "function_69CB40", GAME_MEMBER(function_69CB40)},
+    {EXE_ROW(fn::other::STL_Tree_Find_StrKeyCI_N24_0069df70), "lanec_menu", "STL_Tree_Find_StrKeyCI_N24", GAME_MEMBER(STL_Tree_Find_StrKeyCI_N24)},
+    {EXE_ROW(fn::other::STL_Tree_Find_IntKey_N1C_0069dfe0), "lanec_menu", "STL_Tree_Find_IntKey_N1C", GAME_MEMBER(STL_Tree_Find_IntKey_N1C)},
+    {EXE_ROW(fn::other::BSP_CommandList_Append), "lanec_menu", "CommandList_Append", GAME_MEMBER(CommandList_Append)},
+    {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_AccumulatePacket), "lanec_menu", "NetworkPacketStatistics_AccumulatePacket", GAME_MEMBER(NetworkPacketStatistics_AccumulatePacket)},
+    {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_RecordSent), "lanec_menu", "NetworkPacketStatistics_RecordSent", GAME_MEMBER(NetworkPacketStatistics_RecordSent)},
+    {EXE_ROW(fn::other::STL_UncheckedCopySettingsRecords30_00839960), "lanec_menu", "STL_UncheckedCopySettingsRecords30", GAME_CDECL(STL_UncheckedCopySettingsRecords30)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_Copy_008F8F30), "lanec_menu", "STL_RefPtrRange_Copy_8F8F30", GAME_CDECL(STL_RefPtrRange_Copy_8F8F30)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_Copy_008F8F90), "lanec_menu", "STL_RefPtrRange_Copy_8F8F90", GAME_CDECL(STL_RefPtrRange_Copy_8F8F90)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_CopyBackward_008F8FF0), "lanec_menu", "STL_RefPtrRange_CopyBackward_8F8FF0", GAME_CDECL(STL_RefPtrRange_CopyBackward_8F8FF0)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_CopyBackward_008F9060), "lanec_menu", "STL_RefPtrRange_CopyBackward_8F9060", GAME_CDECL(STL_RefPtrRange_CopyBackward_8F9060)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_Fill_008F9300), "lanec_menu", "STL_RefPtrRange_Fill_8F9300", GAME_CDECL(STL_RefPtrRange_Fill_8F9300)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_Fill_008F9360), "lanec_menu", "STL_RefPtrRange_Fill_8F9360", GAME_CDECL(STL_RefPtrRange_Fill_8F9360)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_Fill_008F93C0), "lanec_menu", "STL_RefPtrRange_Fill_8F93C0", GAME_CDECL(STL_RefPtrRange_Fill_8F93C0)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_Copy_008F9420), "lanec_menu", "STL_RefPtrRange_Copy_8F9420", GAME_CDECL(STL_RefPtrRange_Copy_8F9420)},
+    {EXE_ROW(fn::other::STL_RefPtrRange_CopyBackward_008F9610), "lanec_menu", "STL_RefPtrRange_CopyBackward_8F9610", GAME_CDECL(STL_RefPtrRange_CopyBackward_8F9610)},
+    {EXE_ROW(fn::scene::fn_8F99D0), "lanec_menu", "function_8F99D0", GAME_CDECL(function_8F99D0)},
+    {EXE_ROW(fn::scene::fn_8F9A20), "lanec_menu", "function_8F9A20", GAME_CDECL(function_8F9A20)},
+    {EXE_ROW(fn::scene::fn_8F9B30), "lanec_menu", "function_8F9B30", GAME_CDECL(function_8F9B30)},
+    {EXE_ROW(fn::scene::fn_8F9FD0), "lanec_menu", "function_8F9FD0", GAME_MEMBER(function_8F9FD0)},
+    {EXE_ROW(fn::scene::fn_8FA1A0), "lanec_menu", "function_8FA1A0", GAME_MEMBER(function_8FA1A0)},
+    {EXE_ROW(fn::scene::fn_8FA220), "lanec_menu", "function_8FA220", GAME_MEMBER(function_8FA220)},
+    {EXE_ROW(fn::menu::SubmarineClass_Destruct), "lanec_menu", "SubmarineClass_Destruct", GAME_MEMBER(SubmarineClass_Destruct)},
 };
+extern "C" const x32::Fn k3a_004CFE20 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_004CFE20(x32::Cpu& c) { k3a_004CFE20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F7D40 = GAME_MEMBER(CommandList_Append); extern "C" void k3_006F7D40(x32::Cpu& c) { k3a_006F7D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00839960 = GAME_CDECL(STL_UncheckedCopySettingsRecords30); extern "C" void k3_00839960(x32::Cpu& c) { k3a_00839960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F8F30 = GAME_CDECL(STL_RefPtrRange_Copy_8F8F30); extern "C" void k3_008F8F30(x32::Cpu& c) { k3a_008F8F30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F8F90 = GAME_CDECL(STL_RefPtrRange_Copy_8F8F90); extern "C" void k3_008F8F90(x32::Cpu& c) { k3a_008F8F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F8FF0 = GAME_CDECL(STL_RefPtrRange_CopyBackward_8F8FF0); extern "C" void k3_008F8FF0(x32::Cpu& c) { k3a_008F8FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9060 = GAME_CDECL(STL_RefPtrRange_CopyBackward_8F9060); extern "C" void k3_008F9060(x32::Cpu& c) { k3a_008F9060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9300 = GAME_CDECL(STL_RefPtrRange_Fill_8F9300); extern "C" void k3_008F9300(x32::Cpu& c) { k3a_008F9300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9360 = GAME_CDECL(STL_RefPtrRange_Fill_8F9360); extern "C" void k3_008F9360(x32::Cpu& c) { k3a_008F9360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F93C0 = GAME_CDECL(STL_RefPtrRange_Fill_8F93C0); extern "C" void k3_008F93C0(x32::Cpu& c) { k3a_008F93C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9420 = GAME_CDECL(STL_RefPtrRange_Copy_8F9420); extern "C" void k3_008F9420(x32::Cpu& c) { k3a_008F9420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9610 = GAME_CDECL(STL_RefPtrRange_CopyBackward_8F9610); extern "C" void k3_008F9610(x32::Cpu& c) { k3a_008F9610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F99D0 = GAME_CDECL(function_8F99D0); extern "C" void k3_008F99D0(x32::Cpu& c) { k3a_008F99D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9A20 = GAME_CDECL(function_8F9A20); extern "C" void k3_008F9A20(x32::Cpu& c) { k3a_008F9A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9B30 = GAME_CDECL(function_8F9B30); extern "C" void k3_008F9B30(x32::Cpu& c) { k3a_008F9B30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9FD0 = GAME_MEMBER(function_8F9FD0); extern "C" void k3_008F9FD0(x32::Cpu& c) { k3a_008F9FD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FA1A0 = GAME_MEMBER(function_8FA1A0); extern "C" void k3_008FA1A0(x32::Cpu& c) { k3a_008FA1A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FA220 = GAME_MEMBER(function_8FA220); extern "C" void k3_008FA220(x32::Cpu& c) { k3a_008FA220(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

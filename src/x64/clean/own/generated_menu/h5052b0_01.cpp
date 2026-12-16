@@ -16,7 +16,7 @@ void TMPL_Rec2C_DestroyRange(Object_1* record, Object_1* end, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x5052B0, "auto_menu", "TMPL_Rec2C_DestroyRange", GAME_REGISTERS(TMPL_Rec2C_DestroyRange)},
+    {EXE_ROW(fn::other::TMPL_Rec2C_DestroyRange_005052b0), "auto_menu", "TMPL_Rec2C_DestroyRange", GAME_REGISTERS(TMPL_Rec2C_DestroyRange)},
 };
 extern "C" const x32::Fn k3a_005052B0 = GAME_REGISTERS(TMPL_Rec2C_DestroyRange); extern "C" void k3_005052B0(x32::Cpu& c) { k3a_005052B0(c); }   // K3 direct target
 const bool installed = install(rows);

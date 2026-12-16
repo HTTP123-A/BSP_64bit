@@ -13,7 +13,7 @@ s32 LuaBinding_CountdownCancel(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_CountdownCancel_failed));
     string.destroy();
     if (!(g_F8830C & 1)) {
-        global<u32>(0xF8830C) |= 1;
+        global<u32>(game::exe::var::data::data_F8830C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88308 = 0;
@@ -44,7 +44,7 @@ s32 LuaBinding_CountdownCancel(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8B19A0, "auto_script", "LuaBinding_CountdownCancel", GAME_MEMBER(LuaBinding_CountdownCancel)},
+    {EXE_ROW(fn::script::LuaBinding_CountdownCancel), "auto_script", "LuaBinding_CountdownCancel", GAME_MEMBER(LuaBinding_CountdownCancel)},
 };
 const bool installed = install(rows);
 }  // namespace

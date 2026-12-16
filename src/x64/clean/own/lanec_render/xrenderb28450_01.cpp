@@ -15,8 +15,8 @@ void function_B28460() {
 }
 
 x32::Rep rows[] = {
-    {0xB28450, "lanec_render", "function_B28450", GAME_STDCALL(function_B28450)},
-    {0xB28460, "lanec_render", "function_B28460", GAME_STDCALL(function_B28460)},
+    {EXE_ROW(fn::render::function_B28450), "lanec_render", "function_B28450", GAME_STDCALL(function_B28450)},
+    {EXE_ROW(fn::render::function_B28460), "lanec_render", "function_B28460", GAME_STDCALL(function_B28460)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -23,12 +23,12 @@ void enter_6D7B43(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4);
     word4 = ebp;
     eax = eax + 0xCCCCCCC3u + u32(carry);
-    x32::trap(c, 0x6D7B49u); return;
+    x32::trap(c, game::exe::fn::shared::fn_6D7B43 + 0x6); return;
 }
 
 x32::Rep rows[] = {
-    {0x6D6676, "auto_mixed", "sub_6D6676", enter_6D6676},
-    {0x6D7B43, "auto_mixed", "sub_6D7B43", enter_6D7B43},
+    {s32(game::exe::fn::shared::fn_6D6676), "auto_mixed", "sub_6D6676", enter_6D6676},
+    {s32(game::exe::fn::shared::fn_6D7B43), "auto_mixed", "sub_6D7B43", enter_6D7B43},
 };
 const bool installed = install(rows);
 }  // namespace

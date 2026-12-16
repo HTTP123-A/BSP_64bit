@@ -23,7 +23,7 @@ at852360:
     edx = memory<u32>(eax + 0x5C);
     wordC = 0x25u;
     ecx = esi;
-    enter(c, entry - 0xC, edx, 0x85236Bu);
+    enter(c, entry - 0xC, edx, game::exe::fn::weapons::BSP_Unit_CountBombPlatformChildren + 0x1B);
     if (u8(eax) == 0) goto at852372;
     edi += 1;
 at852372:
@@ -37,7 +37,7 @@ at852379:
 }
 
 x32::Rep rows[] = {
-    {0x852350, "lanec_weapons", "Unit_CountBombPlatformChildren", enter_852350},
+    {s32(game::exe::fn::weapons::BSP_Unit_CountBombPlatformChildren), "lanec_weapons", "Unit_CountBombPlatformChildren", enter_852350},
 };
 const bool installed = install(rows);
 }  // namespace

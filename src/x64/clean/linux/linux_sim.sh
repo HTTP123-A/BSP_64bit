@@ -5,14 +5,19 @@
 #   bash src/x64/clean/linux/linux_sim.sh gate                (the fault-sim gate stage: PASS/FAIL line, exit 0/1/2; under a minute)
 #   bash src/x64/clean/linux/linux_sim.sh nightly             (the same with the long captain run)
 #   bash src/x64/clean/linux/linux_sim.sh "./sim ships Fletcher"      (setarch -R: about 1 run in 8 the exe image cannot be mapped at 0x7C000000 with ASLR)
-# Programs there:  ./sim ships|captain|gunnery [CLASS]   env TICKS DT SWELL HEEL2 HULL=box STUB_YAW SHOW_SPLIT
+# LH_HOST=big|small (small = pctest; default big), LH_ORA=folder of the oracle next to the agent folder (default fn_ora; pctest: fn_ora_big = a copy of big's)
+# LH_CORE=path: the translation archive to link (default fn_ora o/core.a), e.g. ~/bsp_ci/agents/faultsim/core_g2e6daa8a7b7_1216/core.a
+# LH_EXTRA="own/planes own/ai ... own/x.cpp" adds every .cpp of those folders (with subfolders) or those files to the host (trying the next subsystems).
+# Programs there:  ./sim ships|captain|gunnery|integrate|lead|snap [CLASS]   (snap: SNAP=<snapshot> SNAP_WORLD SNAP_TOL SNAP_SHIPS)
+#                  ./sim ships|captain|gunnery [CLASS]   env TICKS DT SWELL HEEL2 HULL=box STUB_YAW SHOW_SPLIT
 #                  ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua SEEDS TICKS
 H="$(cd "$(dirname "$0")" && pwd)"; C="$H/.."; R="$(cd "$C/../../.." && pwd)"; OUT="$R/out/linux/sim"; mkdir -p "$OUT"
 GAME="${GAME:-$R/out/game}"; MSL="$R/../Battlestation Pacifics/MOD/native/test/msl/step"
 [ -f "$GAME/scripts/datatables/autoload/vehicleclasses.lua" ] || { echo "INFRA: no game data in $GAME"; exit 2; }
 cd "$C" && { for f in geometry library_arrays library_objects library_trees memory observers strings tick_order; do echo own/shared/$f.cpp; done
-             for f in ../own/physics/*.cpp; do echo own/physics/$(basename $f); done; for f in ship_drive ship_steering ship_neighbours path_nodes; do echo own/ai/$f.cpp; done; echo own/weapon_cpp.cpp; echo own/gui_call.cpp; echo own/weapons/shots/flight.cpp; echo own/ships/hydro.cpp; echo own/ships/turning.cpp; echo own/units/power_ups.cpp; echo own/ocean/spectrum.cpp; echo own/ocean/coverage.cpp; echo own/ocean/field.cpp; echo own/ocean/heights.cpp; echo own/ships/heel.cpp; echo own/ships/helm.cpp; echo tests/writer/harness.cpp; echo linux/bsp_linux_sim.cpp; } > "$OUT/linux_sources.txt"
+             for f in ../own/physics/*.cpp; do echo own/physics/$(basename $f); done; for f in ship_drive ship_steering ship_neighbours path_nodes; do echo own/ai/$f.cpp; done; echo own/weapon_cpp.cpp; echo own/gui_call.cpp; echo own/weapons/shots/flight.cpp; echo own/ships/hydro.cpp; echo own/ships/turning.cpp; echo own/ships/motion.cpp; echo own/units/power_ups.cpp; echo own/ocean/spectrum.cpp; echo own/ocean/coverage.cpp; echo own/ocean/field.cpp; echo own/ocean/heights.cpp; echo own/ships/heel.cpp; echo own/ships/helm.cpp; echo own/hot_math.cpp; echo own/hot_pose.cpp; echo own/hot_tick.cpp; echo own/hot_ship_ai.cpp; echo own/ships/repair.cpp; echo tests/writer/harness.cpp; echo linux/bsp_linux_sim.cpp; echo linux/snapshot.cpp; for d in $LH_EXTRA; do if [ -f "$d" ]; then echo $d; else find $d -name '*.cpp' | sort; fi; done; } | awk '!seen[$0]++' > "$OUT/linux_sources.txt"
 python -I -B "$H/settings_keys.py" own/generated_script/xscript83b5e0l_01.cpp > "$H/settings_keys.tsv" || exit 1
+[ -s "$H/settings_keys.tsv" ] || { echo "LINUXHOST INFRA: settings_keys.py found no keys in the settings reader (generated file changed form?)"; exit 2; }
 rm -rf "$OUT/stage" && mkdir -p "$OUT/stage/game/scripts/datatables/autoload" "$OUT/stage/game/scripts/global" "$OUT/stage/msl" "$OUT/stage/shared"
 S="$GAME/scripts"; cp "$S/fundamentals.lua" "$OUT/stage/game/scripts/"; cp "$S/datatables/shipglobals.lua" "$S/datatables/scriptoptions.lua" "$OUT/stage/game/scripts/datatables/"
 cp "$S/datatables/autoload/vehicleclasses.lua" "$OUT/stage/game/scripts/datatables/autoload/"; mkdir -p "$OUT/stage/game/scripts/datatables/classtables/realistic"; cp "$S/datatables/classtables/realistic/"*.lua "$OUT/stage/game/scripts/datatables/classtables/realistic/"; cp "$S/global/smartweapons.lua" "$OUT/stage/game/scripts/global/"
@@ -31,23 +36,36 @@ for name in wanted:
     shutil.copy(src, os.path.join(sys.argv[3], folder, os.path.basename(src)))
 PY
 cp "$R"/src/shared/msl_*.h "$R"/src/shared/r4_ipc.h "$R"/src/shared/r7_ipc.h "$OUT/stage/shared/"; cp "$H/linux_sim.mk" "$OUT/linux_sources.txt" "$OUT/stage/"
-tar --exclude='own/generated_*' --exclude='own/lanec_*' -czf "$OUT/stage/clean.tgz" *.h own tests/writer linux || exit 1
+# lua/: the Lua and GUI headers of this tree: gen_src/modules (generated, untracked) when present, else the tracked src/game/script/lua_cpp and src/game/ui/gui
+# (a fresh worktree such as the pre-flight's has no gen_src)
+if [ -d gen_src/modules/lua_cpp ]; then LUAHDR=(-C gen_src/modules lua_cpp gui); else LUAHDR=(-C "$R/src/game/script" lua_cpp -C "$R/src/game/ui" gui -C "$R/src/game" ui/gui); fi   # ui/gui once more: lua_cpp reaches it as ../../ui/gui
+[ -d "${LUAHDR[1]}/lua_cpp" ] || { echo "LINUXHOST INFRA: no Lua headers (gen_src/modules or src/game/script)"; exit 2; }
+tar --exclude='own/generated_*' --exclude='own/lanec_*' --transform='s,^\(lua_cpp\|gui\)/,lua/\1/,' -czf "$OUT/stage/clean.tgz" *.h own x64 tests/writer linux "${LUAHDR[@]}" || exit 1
 # gate: the stage of the fault-sim pre-flight gate (tools/faultsim/gate/gate.py). Fresh binaries; ships + captain + gunnery against the exe, r4null on the
 # reference trace (must be CLEAN with the recorded draw-list hash). Last line "LINUXHOST PASS|FAIL ... (N s)"; exit 0 / 1, 2 = could not run.
 # nightly: the same with the slow lengths (captain 2400 ticks = 2 min of sea); gate keeps every build under a minute (captain 1200 ticks).
-GATE=0; PRE=":"; CAPT="TICKS=1200"; SEEDS=8
+GATE=0; PRE=":"; CAPT="TICKS=1200"; SEEDS=6   # 6 seeds: the gate stays <= 45 s on a loaded big (8 took 14 s)
+# snap: the world snapshot of the gate on big (linux/snapshot.cpp): GSNAP, the atomic snapshot of B10.30 (IJN12, 60 s, threads parked at the
+# fixed step, collision testers filled); snaps/gate.snp.gz links to it for hand runs. 8 ships x 100 ticks of 0x825F20 + the engine step 0xC5C540
+# (LINUX_TEST_HOST.md 6c). The older B1025 snapshot is torn (broken physics lists) and has no testers.
+GSNAP=snaps/snap_B1030_ijn12_60s_atomic.bin.gz
+SNAPW="TICKS=100 SNAP_TOL=0.05"   # B1030: resting ships differ by up to 2e-2 m/s, rudders by 2e-3 (positions equal); behaviour, not bits
+# snapframe: the game's whole fixed step 0x875BB0 for 25 frames from the same snapshot, key X first (combat AI on the player's target):
+# ships, planes, AI, weapons; our C++ below the exe's step on our side (about 3 s)
+SNAPF="SNAP_MODE=frame SNAP_X=1 TICKS=25 SNAP_TOL=0.05"
 [ "$1" = nightly ] && { CAPT="TICKS=2400"; SEEDS=20; set -- gate; }
 if [ "$1" = gate ]; then
   GATE=1; PRE="rm -f sim r4null"
-  set -- "t0=\$(date +%s); bad=; for g in ships captain gunnery integrate lead; do s0=\$(date +%s); o=\$( [ \$g = captain ] && export $CAPT; nice -n 19 setarch -R ./sim \$g 2>&1); l=\$(echo \"\$o\" | tail -1); f=\$(echo \"\$o\" | grep -c ' FAIL'); echo \"\$g: \$l, \$f FAIL verdicts (\$((\$(date +%s)-s0)) s)\"; { echo \"\$l\" | grep -qE '^[1-9][0-9]* tests, 0 not equal, 0 without' && [ \$f = 0 ]; } || bad=\"\$bad \$g\"; done
+  set -- "t0=\$(date +%s); bad=; for g in ships captain gunnery integrate lead snap snapframe; do s0=\$(date +%s); o=\$( [ \$g = captain ] && export $CAPT; [ \$g = snap ] && export SNAP=$GSNAP $SNAPW; [ \$g = snapframe ] && export SNAP=$GSNAP $SNAPF; nice -n 19 setarch -R ./sim \${g%frame} 2>&1); l=\$(echo \"\$o\" | tail -1); f=\$(echo \"\$o\" | grep -c ' FAIL'); echo \"\$g: \$l, \$f FAIL verdicts (\$((\$(date +%s)-s0)) s)\"; { echo \"\$l\" | grep -qE '^[1-9][0-9]* tests, 0 not equal, 0 without' && [ \$f = 0 ]; } || bad=\"\$bad \$g\"; done
 [ -f traces/trace.rec ] || bad=\"\$bad r4null-no-trace\"; l=\$(nice -n 19 ./r4null traces/trace.rec 2>&1 | tail -1); echo \"r4null: \$l\"; [ \"\$l\" = 'draw list $(cat "$H/r4null_expected.txt"), CLEAN' ] || bad=\"\$bad r4null\"
 s0=\$(date +%s); m=\$(nice -n 19 ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua $SEEDS 600 2>&1); x=\$(echo \"\$m\" | grep -o 'C++ vs Lua: [0-9]*' | grep -o '[0-9]*\$'); d=\$(echo \"\$m\" | grep -oE '(SAM|AAM|torpedo) ticks differ [0-9]*' | tr '\\n' ' '); echo \"lua smartweapons ($SEEDS seeds, shipped script vs src/shared/msl_*.h): \$d missile \$x (\$((\$(date +%s)-s0)) s)\"; { [ \"\$x\" = 0 ] && ! echo \"\$d\" | grep -qE 'differ [1-9]' && echo \"\$m\" | grep -qx PASS; } || bad=\"\$bad lua\"
 echo \"LINUXHOST \$( [ -z \"\$bad\" ] && echo PASS || echo FAIL\$bad ) (run \$((\$(date +%s)-t0)) s)\""
 fi
 CMD="${1:-for g in ships captain gunnery; do nice -n 19 setarch -R ./sim \$g | tail -1; done; nice -n 19 ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua 20 600 | tail -6}"
-bash "$R/../Battlestation Pacifics/MOD/tools/autotest/ub.sh" big linuxhost "renice -n 19 \$\$ >/dev/null; cp -r stage/. . && rm -rf stage
-ln -sfn ../fn_ora/bodies/runtime runtime; mkdir -p clean new && rm -rf new/* && tar -xzf clean.tgz -C new && rsync -rc new/ clean/ && { [ -d clean/lua ] || cp -r ../laneE_hydro/clean/lua clean/; }
+LH_HOST="${LH_HOST:-big}"; ORA="${LH_ORA:-fn_ora}"
+bash "$R/../Battlestation Pacifics/MOD/tools/autotest/ub.sh" "$LH_HOST" linuxhost "exec 9>.run.lock; flock 9; renice -n 19 \$\$ >/dev/null; cp -r stage/. . && rm -rf stage
+ln -sfn ../$ORA/bodies/runtime runtime; mkdir -p clean new && rm -rf new/* && tar -xzf clean.tgz -C new && rsync -rc new/ clean/
 [ -f lua51/liblua.a ] || { rm -rf lua51 && cp -r ~/lua51src/lua-5.1.5/src lua51 && sed -i \"s/^#define LUA_COMPAT_LSTR\t\t1/#define LUA_COMPAT_LSTR\t\t2/\" lua51/luaconf.h && make -C lua51 -j8 liblua.a CFLAGS=\"-O2 -DLUA_USE_LINUX\" > lua51.log 2>&1; }
-$PRE; make -k -j8 -f linux_sim.mk all > make.log 2>&1 || echo BUILD FAILED; grep -E 'error|undefined|multiple' make.log | sort -u | head -40 | cut -c1-260
-export ORA_EXE=\$PWD/../fn_ora/bsp_hybrid.exe GAME=\$PWD/game/scripts KEYS=\$PWD/clean/linux/settings_keys.tsv LC_ALL=C; $CMD" "$OUT/stage" | tee "$OUT/last.txt"
+$PRE; [ \"$LH_CORE\" = \"\$(cat core_used.txt 2>/dev/null)\" ] || rm -f sim sim_static bspserver; echo \"$LH_CORE\" > core_used.txt; CORE=\"${LH_CORE:-o/core.a}\" make -k -j8 -f linux_sim.mk R=../$ORA all > make.log 2>&1 || echo BUILD FAILED; grep -E 'error|undefined|multiple' make.log | sort -u | head -40 | cut -c1-260
+export ORA_EXE=\$PWD/../$ORA/bsp_hybrid.exe GAME=\$PWD/game/scripts KEYS=\$PWD/clean/linux/settings_keys.tsv LC_ALL=C; $CMD" "$OUT/stage" | tee "$OUT/last.txt"
 if [ $GATE = 1 ]; then grep -q '^LINUXHOST PASS' "$OUT/last.txt" && exit 0; grep -q '^LINUXHOST FAIL' "$OUT/last.txt" && exit 1; echo "LINUXHOST INFRA (no verdict)"; exit 2; fi

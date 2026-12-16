@@ -20,17 +20,17 @@ void SceneRecord_ReadSunLightProperties(SceneRecord* self, Object_5* object) {
     auto* find = exe::ScenePropertyBag_Find(self, kText_WaterTracerColor);
     if (find) {
         const s32 value_C = find->field_C;
-        auto* find2 = exe::ScenePropertyBag_Find(value_C, 0xce60ec);
+        auto* find2 = exe::ScenePropertyBag_Find(value_C, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x = find2->type != 0 ? floatOf(find2->field_C) : float(find2->field_C);
         auto* color = as<Color>(advance(object, 3140));
         color->field_0 = x;
-        auto* find3 = exe::ScenePropertyBag_Find(value_C, 0xce60e8);
+        auto* find3 = exe::ScenePropertyBag_Find(value_C, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x2 = find3->type != 0 ? floatOf(find3->field_C) : float(find3->field_C);
         object->field_C48 = x2;
-        auto* find4 = exe::ScenePropertyBag_Find(value_C, 0xce60e4);
+        auto* find4 = exe::ScenePropertyBag_Find(value_C, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x3 = find4->type != 0 ? floatOf(find4->field_C) : float(find4->field_C);
         object->field_C4C = x3;
-        auto* find5 = exe::ScenePropertyBag_Find(value_C, 0xce608c);
+        auto* find5 = exe::ScenePropertyBag_Find(value_C, s32(game::exe::var::rdata::rdata_CE608C));
         const float x4 = find5->type != 0 ? floatOf(find5->field_C) : float(find5->field_C);
         object->field_C50 = x4;
         if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color);
@@ -63,33 +63,33 @@ void SceneRecord_ReadSunLightProperties(SceneRecord* self, Object_5* object) {
     exe::FoliageSystem_SetBushNormalAllowed(g_F8C210, value_C2);
     auto* result2 = exe::ScenePropertyBag_FindByCString_B(self, kText_Ambient);
     const s32 value_C3 = result2->field_C;
-    auto* find12 = exe::ScenePropertyBag_Find(value_C3, 0xce60ec);
+    auto* find12 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60EC));
     const float x9 = find12->type != 0 ? floatOf(find12->field_C) : float(find12->field_C);
     auto* color2 = &object->field_F48;
     color2->field_0 = x9;
-    auto* find13 = exe::ScenePropertyBag_Find(value_C3, 0xce60e8);
+    auto* find13 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60E8));
     const float x10 = find13->type != 0 ? floatOf(find13->field_C) : float(find13->field_C);
     object->field_F48.field_4 = x10;
-    auto* find14 = exe::ScenePropertyBag_Find(value_C3, 0xce60e4);
+    auto* find14 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE60E4));
     const float x11 = find14->type != 0 ? floatOf(find14->field_C) : float(find14->field_C);
     object->field_F48.field_8 = x11;
-    auto* find15 = exe::ScenePropertyBag_Find(value_C3, 0xce9304);
+    auto* find15 = exe::ScenePropertyBag_Find(value_C3, s32(game::exe::var::rdata::rdata_CE9304));
     const float x12 = find15->type != 0 ? floatOf(find15->field_C) : float(find15->field_C);
     object->field_F48.field_C = x12 * x6 + x7;
     if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color2);
     auto* result3 = exe::ScenePropertyBag_FindByCString_B(self, kText_UWAmbient);
     const s32 value_C4 = result3->field_C;
-    auto* find16 = exe::ScenePropertyBag_Find(value_C4, 0xce60ec);
+    auto* find16 = exe::ScenePropertyBag_Find(value_C4, s32(game::exe::var::rdata::rdata_CE60EC));
     const float x13 = find16->type != 0 ? floatOf(find16->field_C) : float(find16->field_C);
     auto* color3 = &object->field_F58;
     color3->field_0 = x13;
-    auto* find17 = exe::ScenePropertyBag_Find(value_C4, 0xce60e8);
+    auto* find17 = exe::ScenePropertyBag_Find(value_C4, s32(game::exe::var::rdata::rdata_CE60E8));
     const float x14 = find17->type != 0 ? floatOf(find17->field_C) : float(find17->field_C);
     object->field_F58.field_4 = x14;
-    auto* find18 = exe::ScenePropertyBag_Find(value_C4, 0xce60e4);
+    auto* find18 = exe::ScenePropertyBag_Find(value_C4, s32(game::exe::var::rdata::rdata_CE60E4));
     const float x15 = find18->type != 0 ? floatOf(find18->field_C) : float(find18->field_C);
     object->field_F58.field_8 = x15;
-    auto* find19 = exe::ScenePropertyBag_Find(value_C4, 0xce9304);
+    auto* find19 = exe::ScenePropertyBag_Find(value_C4, s32(game::exe::var::rdata::rdata_CE9304));
     const float x16 = find19->type != 0 ? floatOf(find19->field_C) : float(find19->field_C);
     color3->field_0 *= x16;
     color3->field_4 = x16 * color3->field_4;
@@ -117,16 +117,16 @@ void SceneRecord_ReadSunLightProperties(SceneRecord* self, Object_5* object) {
     s32 value = 0;
     do {
         const s32 value_0 = local.items_0[value];
-        auto* find20 = exe::ScenePropertyBag_Find(value_0, 0xce60ec);
+        auto* find20 = exe::ScenePropertyBag_Find(value_0, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x17 = find20->type != 0 ? floatOf(find20->field_C) : float(find20->field_C);
         at<float>(object2, -8) = x17;
-        auto* find21 = exe::ScenePropertyBag_Find(value_0, 0xce60e8);
+        auto* find21 = exe::ScenePropertyBag_Find(value_0, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x18 = find21->type != 0 ? floatOf(find21->field_C) : float(find21->field_C);
         at<float>(object2, -4) = x18;
-        auto* find22 = exe::ScenePropertyBag_Find(value_0, 0xce60e4);
+        auto* find22 = exe::ScenePropertyBag_Find(value_0, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x19 = find22->type != 0 ? floatOf(find22->field_C) : float(find22->field_C);
         at<float>(object2, 0) = x19;
-        auto* find23 = exe::ScenePropertyBag_Find(value_0, 0xce9304);
+        auto* find23 = exe::ScenePropertyBag_Find(value_0, s32(game::exe::var::rdata::rdata_CE9304));
         const float x20 = find23->type != 0 ? floatOf(find23->field_C) : float(find23->field_C);
         at<float>(object2, 4) = x20 * x6 + x7;
         if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(advance(object2, -8));
@@ -135,14 +135,14 @@ void SceneRecord_ReadSunLightProperties(SceneRecord* self, Object_5* object) {
     } while (value < 6);
     auto* result12 = exe::ScenePropertyBag_FindByCString_B(self, kText_Diffuse);
     const s32 value_C6 = result12->field_C;
-    auto* find24 = exe::ScenePropertyBag_Find(value_C6, 0xce60ec);
+    auto* find24 = exe::ScenePropertyBag_Find(value_C6, s32(game::exe::var::rdata::rdata_CE60EC));
     const float x21 = find24->type != 0 ? floatOf(find24->field_C) : float(find24->field_C);
     auto* color4 = &object->field_FC8;
     color4->field_0 = x21;
-    auto* find25 = exe::ScenePropertyBag_Find(value_C6, 0xce60e8);
+    auto* find25 = exe::ScenePropertyBag_Find(value_C6, s32(game::exe::var::rdata::rdata_CE60E8));
     const float x22 = find25->type != 0 ? floatOf(find25->field_C) : float(find25->field_C);
     object->field_FC8.field_4 = x22;
-    auto* find26 = exe::ScenePropertyBag_Find(value_C6, 0xce60e4);
+    auto* find26 = exe::ScenePropertyBag_Find(value_C6, s32(game::exe::var::rdata::rdata_CE60E4));
     const float x23 = find26->type != 0 ? floatOf(find26->field_C) : float(find26->field_C);
     object->field_FC8.field_8 = x23;
     object->field_FC8.field_C = 1.0f;
@@ -155,17 +155,17 @@ void SceneRecord_ReadSunLightProperties(SceneRecord* self, Object_5* object) {
     }
     auto* result13 = exe::ScenePropertyBag_FindByCString_B(self, kText_UWDiffuse);
     const s32 value_C7 = result13->field_C;
-    auto* find28 = exe::ScenePropertyBag_Find(value_C7, 0xce60ec);
+    auto* find28 = exe::ScenePropertyBag_Find(value_C7, s32(game::exe::var::rdata::rdata_CE60EC));
     const float x25 = find28->type != 0 ? floatOf(find28->field_C) : float(find28->field_C);
     auto* color5 = &object->field_FD8;
     color5->field_0 = x25;
-    auto* find29 = exe::ScenePropertyBag_Find(value_C7, 0xce60e8);
+    auto* find29 = exe::ScenePropertyBag_Find(value_C7, s32(game::exe::var::rdata::rdata_CE60E8));
     const float x26 = find29->type != 0 ? floatOf(find29->field_C) : float(find29->field_C);
     object->field_FD8.field_4 = x26;
-    auto* find30 = exe::ScenePropertyBag_Find(value_C7, 0xce60e4);
+    auto* find30 = exe::ScenePropertyBag_Find(value_C7, s32(game::exe::var::rdata::rdata_CE60E4));
     const float x27 = find30->type != 0 ? floatOf(find30->field_C) : float(find30->field_C);
     object->field_FD8.field_8 = x27;
-    auto* find31 = exe::ScenePropertyBag_Find(value_C7, 0xce9304);
+    auto* find31 = exe::ScenePropertyBag_Find(value_C7, s32(game::exe::var::rdata::rdata_CE9304));
     const float x28 = find31->type != 0 ? floatOf(find31->field_C) : float(find31->field_C);
     color5->field_0 = x28 * color5->field_0;
     color5->field_4 = x28 * color5->field_4;
@@ -181,14 +181,14 @@ void SceneRecord_ReadSunLightProperties(SceneRecord* self, Object_5* object) {
     }
     else {
         value_C2 = result->field_C;
-        auto* find32 = exe::ScenePropertyBag_Find(value_C2, 0xce60ec);
+        auto* find32 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60EC));
         const float x29 = find32->type != 0 ? floatOf(find32->field_C) : float(find32->field_C);
         auto* color6 = &object->field_FE8;
         color6->field_0 = x29;
-        auto* find33 = exe::ScenePropertyBag_Find(value_C2, 0xce60e8);
+        auto* find33 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60E8));
         const float x30 = find33->type != 0 ? floatOf(find33->field_C) : float(find33->field_C);
         object->field_FE8.field_4 = x30;
-        auto* find34 = exe::ScenePropertyBag_Find(value_C2, 0xce60e4);
+        auto* find34 = exe::ScenePropertyBag_Find(value_C2, s32(game::exe::var::rdata::rdata_CE60E4));
         const float x31 = find34->type != 0 ? floatOf(find34->field_C) : float(find34->field_C);
         object->field_FE8.field_8 = x31;
         if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(color6);
@@ -240,16 +240,16 @@ void SceneRecord_ReadAnimatedTextureFrames(SceneRecord* self, Object_17* object)
     if (characters) std::memcpy(characters, pointer<void>(stringValue), u32(string->length));
     auto* result = exe::ScenePropertyBag_FindByCString_B(self, kText_Color);
     const s32 value_C = result->field_C;
-    auto* find3 = exe::ScenePropertyBag_Find(value_C, 0xce60ec);
+    auto* find3 = exe::ScenePropertyBag_Find(value_C, s32(game::exe::var::rdata::rdata_CE60EC));
     const float x2 = find3->type != 0 ? floatOf(find3->field_C) : float(find3->field_C);
     object->field_C18->field_10.field_0 = x2;
-    auto* find4 = exe::ScenePropertyBag_Find(value_C, 0xce60e8);
+    auto* find4 = exe::ScenePropertyBag_Find(value_C, s32(game::exe::var::rdata::rdata_CE60E8));
     const float x3 = find4->type != 0 ? floatOf(find4->field_C) : float(find4->field_C);
     object->field_C18->field_10.field_4 = x3;
-    auto* find5 = exe::ScenePropertyBag_Find(value_C, 0xce60e4);
+    auto* find5 = exe::ScenePropertyBag_Find(value_C, s32(game::exe::var::rdata::rdata_CE60E4));
     const float x4 = find5->type != 0 ? floatOf(find5->field_C) : float(find5->field_C);
     object->field_C18->field_10.field_8 = x4;
-    auto* find6 = exe::ScenePropertyBag_Find(value_C, 0xce608c);
+    auto* find6 = exe::ScenePropertyBag_Find(value_C, s32(game::exe::var::rdata::rdata_CE608C));
     const float x5 = find6->type != 0 ? floatOf(find6->field_C) : float(find6->field_C);
     object->field_C18->field_10.field_C = x5;
     if (g_F88A0C != 0) exe::Color_LinearizeRgbGamma22(&object->field_C18->field_10);
@@ -334,7 +334,7 @@ void SceneFile_ApplyTerrainTextureHeader(SceneFile* self) {
     exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BDC);
     string.destroy();
     string.construct(pointer<char>(kText_TerrainLUT));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, 0xE18990u);
+    exe::WorldParameterTable_SetString(g_F8D434, &string, game::exe::var::data::data_E18990);
     string.destroy();
     string.construct(pointer<char>(kText_StaticShadowTexture));
     exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BE4);
@@ -372,7 +372,7 @@ void SceneFile_ApplyTerrainTextureHeader(SceneFile* self) {
     exe::NativeString_Resize(&string4, 0, 1);
     auto* characters = string4.characters.get();
     SceneFile* length3 = pointer<SceneFile>(string4.length);
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), addressOf(as<Object_12>(length3->items_1)));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), addressOf(as<Object_12>(length3->items_1)));
     auto* object2 = &self->field_918;
     s32 stricmp{};
     if (object2->field_0 == 0) {
@@ -551,7 +551,7 @@ void InterfaceView_DrawTargetOrtho(InterfaceView* self, s32 extra) {
     exe::Camera_SetViewMatrix(self->camera_10, buildLookAt);
     const float x_34 = self->field_34;
     const float x_302 = self->field_30;
-    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_302, x_302 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, 1.0f, 0x466a6000);
+    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_302, x_302 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, 1.0f, s32(floatBits(1.5e+04f)));
     exe::Simple3dScene_SubmitRender(&self->field_8, extra);
 }
 
@@ -573,7 +573,7 @@ void InterfaceView_DrawGroundOrtho(InterfaceView* self, s32 extra) {
     exe::Camera_SetViewMatrix(self->camera_10, buildLookAt);
     const float x_34 = self->field_34;
     const float x_30 = self->field_30;
-    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_30, x_30 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, 1.0f, 0x466a6000);
+    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_30, x_30 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, 1.0f, s32(floatBits(1.5e+04f)));
     const float x_302 = self->field_30;
     place.y = 4.5e+03f;
     const float x = x_302 * 0.5f * 2.0f;
@@ -816,18 +816,18 @@ void enter_535430(Cpu& c) { enterPrivate(c, 0, [&] { return InterfaceView_DrawTa
 void enter_59D7B0(Cpu& c) { enterPrivate(c, 0, [&] { return InterfaceView_DrawGroundOrtho(incoming<InterfaceView*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4D2660, "auto_render", "RenderAliasList_AppendCopiedString", GAME_MEMBER(RenderAliasList_AppendCopiedString)},
-    {0x4EA870, "auto_render", "SceneRecord_ReadSunLightProperties", GAME_REGISTERS(SceneRecord_ReadSunLightProperties)},
-    {0x4EB180, "auto_render", "SceneRecord_ReadAnimatedTextureFrames", GAME_REGISTERS(SceneRecord_ReadAnimatedTextureFrames)},
-    {0x4ED910, "auto_render", "SceneFile_ApplyTerrainTextureHeader", GAME_MEMBER(SceneFile_ApplyTerrainTextureHeader)},
-    {0x4EE450, "auto_render", "SceneRecord_ReadSkyAndLights", GAME_REGISTERS(SceneRecord_ReadSkyAndLights)},
-    {0x535430, "auto_render", "InterfaceView_DrawTargetOrtho", enter_535430},
-    {0x59D7B0, "auto_render", "InterfaceView_DrawGroundOrtho", enter_59D7B0},
-    {0x5D36B0, "auto_render", "PromptResult_Surrender", GAME_MEMBER(PromptResult_Surrender)},
-    {0x68A0D0, "auto_render", "Game_SubmitMainSceneRender", GAME_STDCALL(Game_SubmitMainSceneRender)},
-    {0x6F0800, "auto_render", "fog_chunk_all_slots_free", GAME_MEMBER(fog_chunk_all_slots_free)},
-    {0x708120, "auto_render", "FishSchoolModel_Render", GAME_MEMBER(FishSchoolModel_Render)},
-    {0x70AC00, "auto_render", "FlagModel_Render", GAME_MEMBER(FlagModel_Render)},
+    {EXE_ROW(fn::render::BSP_RenderAliasList_AppendCopiedString), "auto_render", "RenderAliasList_AppendCopiedString", GAME_MEMBER(RenderAliasList_AppendCopiedString)},
+    {EXE_ROW(fn::render::BSP_SceneRecord_ReadSunLightProperties), "auto_render", "SceneRecord_ReadSunLightProperties", GAME_REGISTERS(SceneRecord_ReadSunLightProperties)},
+    {EXE_ROW(fn::render::BSP_SceneRecord_ReadAnimatedTextureFrames), "auto_render", "SceneRecord_ReadAnimatedTextureFrames", GAME_REGISTERS(SceneRecord_ReadAnimatedTextureFrames)},
+    {EXE_ROW(fn::render::SceneFile_ApplyTerrainTextureHeader), "auto_render", "SceneFile_ApplyTerrainTextureHeader", GAME_MEMBER(SceneFile_ApplyTerrainTextureHeader)},
+    {EXE_ROW(fn::render::BSP_SceneRecord_ReadSkyAndLights), "auto_render", "SceneRecord_ReadSkyAndLights", GAME_REGISTERS(SceneRecord_ReadSkyAndLights)},
+    {s32(game::exe::fn::render::BSP_InterfaceView_DrawTargetOrtho), "auto_render", "InterfaceView_DrawTargetOrtho", enter_535430},
+    {s32(game::exe::fn::render::BSP_InterfaceView_DrawGroundOrtho), "auto_render", "InterfaceView_DrawGroundOrtho", enter_59D7B0},
+    {EXE_ROW(fn::render::BSP_PromptResult_Surrender), "auto_render", "PromptResult_Surrender", GAME_MEMBER(PromptResult_Surrender)},
+    {EXE_ROW(fn::render::BSP_Game_SubmitMainSceneRender), "auto_render", "Game_SubmitMainSceneRender", GAME_STDCALL(Game_SubmitMainSceneRender)},
+    {EXE_ROW(fn::render::fog_chunk_all_slots_free), "auto_render", "fog_chunk_all_slots_free", GAME_MEMBER(fog_chunk_all_slots_free)},
+    {EXE_ROW(fn::render::FishSchoolModel_Render), "auto_render", "FishSchoolModel_Render", GAME_MEMBER(FishSchoolModel_Render)},
+    {EXE_ROW(fn::render::FlagModel_Render), "auto_render", "FlagModel_Render", GAME_MEMBER(FlagModel_Render)},
 };
 extern "C" const x32::Fn k3a_004D2660 = GAME_MEMBER(RenderAliasList_AppendCopiedString); extern "C" void k3_004D2660(x32::Cpu& c) { k3a_004D2660(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004EB180 = GAME_REGISTERS(SceneRecord_ReadAnimatedTextureFrames); extern "C" void k3_004EB180(x32::Cpu& c) { k3a_004EB180(c); }   // K3 direct target

@@ -7,7 +7,7 @@
 namespace game::xsharedcdfad0e {
 
 namespace exe {
-inline s32 BotTaskFactory_Unregister(Word self) { return callVia<s32>(k3_0099EBE0, 0x99EBE0, self); }
-inline s32 AwardIndexList_DestroyActualStorage(Word self) { return call<s32>(0x487110, self); }
+inline s32 BotTaskFactory_Unregister(Word self) { return callVia<s32>(k3_0099EBE0, game::exe::fn::ai::BSP_BotTaskFactory_Unregister, self); }
+inline s32 AwardIndexList_DestroyActualStorage(Word self) { return callVia<s32>(k3_00487110, game::exe::fn::other::BSP_AwardIndexList_DestroyActualStorage, self); }
 }
 }

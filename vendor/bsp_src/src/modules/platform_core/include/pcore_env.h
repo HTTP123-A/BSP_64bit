@@ -136,12 +136,12 @@ struct HarnessEnv {
     // Imports. The exe calls them through the IAT slot `iat`; the harness logs them under the IAT address.
     // Interlocked*: single-threaded harness -> plain read-modify-write, then a log entry (the exe stub logs on entry and
     // runs a real `lock xadd`), so the ORDER of atomics relative to the other children is compared.
-    i32 xinc(u32 a, u32 iat = 0xCE221C) { i32 v = (i32)r32(a) + 1; w32(a, (u32)v); u32 x[1] = {a}; call(iat, 0, x, 1, RET_EAX); return v; }
-    i32 xdec(u32 a, u32 iat = 0xCE2220) { i32 v = (i32)r32(a) - 1; w32(a, (u32)v); u32 x[1] = {a}; call(iat, 0, x, 1, RET_EAX); return v; }
+    i32 xinc(u32 a, u32 iat = ::game::exe::var::imports::interlockedIncrement) { i32 v = (i32)r32(a) + 1; w32(a, (u32)v); u32 x[1] = {a}; call(iat, 0, x, 1, RET_EAX); return v; }
+    i32 xdec(u32 a, u32 iat = ::game::exe::var::imports::interlockedDecrement) { i32 v = (i32)r32(a) - 1; w32(a, (u32)v); u32 x[1] = {a}; call(iat, 0, x, 1, RET_EAX); return v; }
     // stdcall import with u32 args (QueryPerformanceCounter ...): harness stub writes the outputs.
     u32 imp(u32 iat, const u32* args, int n) { return call(iat, 0, args, n, RET_EAX).eax; }
     // InterlockedExchangeAdd (returns the OLD value), logged like xinc
-    i32 xadd(u32 a, i32 v, u32 iat = 0xCE22C4) { i32 o = (i32)r32(a); w32(a, (u32)(o + v)); u32 x[2] = {a, (u32)v}; call(iat, 0, x, 2, RET_EAX); return o; }
+    i32 xadd(u32 a, i32 v, u32 iat = ::game::exe::var::import::kernel32_InterlockedExchangeAdd) { i32 o = (i32)r32(a); w32(a, (u32)(o + v)); u32 x[2] = {a, (u32)v}; call(iat, 0, x, 2, RET_EAX); return o; }
 };
 
 // ------------------------------------------------------------------ Game32Env (x86 only, inside the DLL)
@@ -258,10 +258,10 @@ using envs::Game32EnvLua;
 
 // ------------------------------------------------------------------ helpers
 // IAT slots of bsp_vanilla.exe (= bsp_hybrid.exe) used by platform_core (iat.txt in the job folder).
-constexpr u32 kIatInterlockedIncrement = 0xCE221C;
-constexpr u32 kIatInterlockedDecrement = 0xCE2220;
-constexpr u32 kIatQueryPerformanceCounter = 0xCE2270;
-constexpr u32 kIatQueryPerformanceFrequency = 0xCE2278;
+constexpr u32 kIatInterlockedIncrement = ::game::exe::var::imports::interlockedIncrement;
+constexpr u32 kIatInterlockedDecrement = ::game::exe::var::imports::interlockedDecrement;
+constexpr u32 kIatQueryPerformanceCounter = ::game::exe::var::import::kernel32_QueryPerformanceCounter;
+constexpr u32 kIatQueryPerformanceFrequency = ::game::exe::var::import::kernel32_QueryPerformanceFrequency;
 template <class E>
 inline u32 imp_v(E& e, u32 iat, std::initializer_list<u32> a) { return e.imp(iat, a.begin(), (int)a.size()); }
 
@@ -281,7 +281,7 @@ template <class E>
 inline u32 vfn(E& e, u32 obj, u32 off) { return e.r32(e.r32(obj) + off); }
 
 // _invalid_parameter_noinfo (checked iterators): never returns in the game; called through the exe like the original.
-constexpr u32 kInvalidParam = 0xBF6713;
+constexpr u32 kInvalidParam = ::game::exe::fn::crt::invalidParameter;
 template <class E>
 inline void invalid_param(E& e) { call_v(e, kInvalidParam, 0, {}); }
 

@@ -54,9 +54,9 @@ void ShipCaptainCamera_CopyStateFromCamera(ShipCaptainCamera* self, Object_8* re
 }
 
 x32::Rep rows[] = {
-    {0x42DC20, "auto_ships", "ShipCamera_CopyState", GAME_MEMBER(ShipCamera_CopyState)},
-    {0x42EA40, "auto_ships", "ShipCamera_FocusEntity", GAME_MEMBER(ShipCamera_FocusEntity)},
-    {0x42EAC0, "auto_ships", "ShipCaptainCamera_CopyStateFromCamera", GAME_MEMBER(ShipCaptainCamera_CopyStateFromCamera)},
+    {EXE_ROW(fn::ships::BSP_ShipCamera_CopyState), "auto_ships", "ShipCamera_CopyState", GAME_MEMBER(ShipCamera_CopyState)},
+    {EXE_ROW(fn::ships::ShipCamera_FocusEntity), "auto_ships", "ShipCamera_FocusEntity", GAME_MEMBER(ShipCamera_FocusEntity)},
+    {EXE_ROW(fn::ships::ShipCaptainCamera_CopyStateFromCamera), "auto_ships", "ShipCaptainCamera_CopyStateFromCamera", GAME_MEMBER(ShipCaptainCamera_CopyStateFromCamera)},
 };
 extern "C" const x32::Fn k3a_0042DC20 = GAME_MEMBER(ShipCamera_CopyState); extern "C" void k3_0042DC20(x32::Cpu& c) { k3a_0042DC20(c); }   // K3 direct target
 const bool installed = install(rows);

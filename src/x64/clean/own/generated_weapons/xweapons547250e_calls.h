@@ -7,7 +7,7 @@
 namespace game::xweapons547250e {
 
 namespace exe {
-inline Object_2* STL_IntSet_Find_N14(Word self, Word a1, Word a2) { return call<Object_2*>(0x546840, self, {a1, a2}); }
-inline s32 RefCountedPointerArray_Resize(Word self, Word a1) { return callVia<s32>(k3_005471B0, 0x5471B0, self, {a1}); }
+inline Object_2* STL_IntSet_Find_N14(Word self, Word a1, Word a2) { return callVia<Object_2*>(k3_00546840, game::exe::fn::other::STL_IntSet_Find_N14_00546840, self, {a1, a2}); }
+inline s32 RefCountedPointerArray_Resize(Word self, Word a1) { return callVia<s32>(k3_005471B0, game::exe::fn::mountArray::resize, self, {a1}); }
 }
 }

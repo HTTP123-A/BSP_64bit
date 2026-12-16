@@ -67,7 +67,7 @@ void function_95D510(Object_5* self, u32, s32 arg2, u32 arg3, Object_6* object) 
             const s32 value4 = (self->field_8 - value_4) / 20;
             value3 = value4;
         }
-        if (u32(0xccccccc - value3) < arg3) exe::function_747800();
+        if (u32(s32(maxItems(20)) - value3) < arg3) exe::function_747800();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -98,7 +98,7 @@ void function_95D510(Object_5* self, u32, s32 arg2, u32 arg3, Object_6* object) 
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0xccccccc - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(20)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -180,9 +180,9 @@ void function_95D850(Object_5* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, cha
 }
 
 x32::Rep rows[] = {
-    {0x95CA70, "auto_script", "VehicleClassRegistry_ClearLuaClassTables", GAME_STDCALL(VehicleClassRegistry_ClearLuaClassTables)},
-    {0x95D510, "auto_script", "function_95D510", GAME_MEMBER(function_95D510)},
-    {0x95D850, "auto_script", "function_95D850", GAME_MEMBER(function_95D850)},
+    {EXE_ROW(fn::script::BSP_VehicleClassRegistry_ClearLuaClassTables), "auto_script", "VehicleClassRegistry_ClearLuaClassTables", GAME_STDCALL(VehicleClassRegistry_ClearLuaClassTables)},
+    {EXE_ROW(fn::script::fn_95D510), "auto_script", "function_95D510", GAME_MEMBER(function_95D510)},
+    {EXE_ROW(fn::script::fn_95D850), "auto_script", "function_95D850", GAME_MEMBER(function_95D850)},
 };
 extern "C" const x32::Fn k3a_0095CA70 = GAME_STDCALL(VehicleClassRegistry_ClearLuaClassTables); extern "C" void k3_0095CA70(x32::Cpu& c) { k3a_0095CA70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0095D510 = GAME_MEMBER(function_95D510); extern "C" void k3_0095D510(x32::Cpu& c) { k3a_0095D510(c); }   // K3 direct target

@@ -125,7 +125,7 @@ void GunBot_DepthChargeTick(GunBot* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x8FC080, "auto_scene", "GunBot_DepthChargeTick", GAME_MEMBER(GunBot_DepthChargeTick)},
+    {EXE_ROW(fn::scene::GunBot_DepthChargeTick), "auto_scene", "GunBot_DepthChargeTick", GAME_MEMBER(GunBot_DepthChargeTick)},
 };
 const bool installed = install(rows);
 }  // namespace

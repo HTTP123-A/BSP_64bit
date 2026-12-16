@@ -581,18 +581,18 @@ void TMPL_PtrFloat_UnguardedPartition(Object_22* self, Object_17* object, Object
 void enter_51F910(Cpu& c) { enterPrivate(c, 0, [&] { return CheatMenuScreen_DestroyMembers(incoming<CheatMenuScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x51F830, "auto_menu", "CheatMenuScreen_Register", GAME_MEMBER(CheatMenuScreen_Register)},
-    {0x51F910, "auto_menu", "CheatMenuScreen_DestroyMembers", enter_51F910},
-    {0x5213D0, "auto_menu", "HudCommandBuildingView_BindUnitCamera", GAME_MEMBER(HudCommandBuildingView_BindUnitCamera)},
-    {0x521D40, "auto_menu", "TMPL_PtrFloatHeap_PushHeap", GAME_REGISTERS(TMPL_PtrFloatHeap_PushHeap)},
-    {0x5226D0, "auto_menu", "HudUnitPick_IsCommandCandidate", GAME_STDCALL(HudUnitPick_IsCommandCandidate)},
-    {0x522CF0, "auto_menu", "TMPL_PtrFloat_Med3", GAME_REGISTERS(TMPL_PtrFloat_Med3)},
-    {0x522D60, "auto_menu", "TMPL_PtrFloatHeap_AdjustHeap", GAME_REGISTERS(TMPL_PtrFloatHeap_AdjustHeap)},
-    {0x523480, "auto_menu", "ObserverHandle_Construct", GAME_MEMBER(ObserverHandle_Construct)},
-    {0x523740, "auto_menu", "TMPL_PtrFloat_Median", GAME_REGISTERS(TMPL_PtrFloat_Median)},
-    {0x5237C0, "auto_menu", "TMPL_PtrFloatHeap_MakeHeap", GAME_REGISTERS(TMPL_PtrFloatHeap_MakeHeap)},
-    {0x523810, "auto_menu", "TMPL_PtrFloat_InsertionSort", GAME_REGISTERS(TMPL_PtrFloat_InsertionSort)},
-    {0x523B70, "auto_menu", "TMPL_PtrFloat_UnguardedPartition", GAME_REGISTERS(TMPL_PtrFloat_UnguardedPartition)},
+    {EXE_ROW(fn::menu::CheatMenuScreen_Register), "auto_menu", "CheatMenuScreen_Register", GAME_MEMBER(CheatMenuScreen_Register)},
+    {s32(game::exe::fn::cheatMenuScreen::destroyMembers), "auto_menu", "CheatMenuScreen_DestroyMembers", enter_51F910},
+    {EXE_ROW(fn::camera::BSP_HudCommandBuildingView_BindUnitCamera), "auto_menu", "HudCommandBuildingView_BindUnitCamera", GAME_MEMBER(HudCommandBuildingView_BindUnitCamera)},
+    {EXE_ROW(fn::other::TMPL_PtrFloatHeap_PushHeap_00521d40), "auto_menu", "TMPL_PtrFloatHeap_PushHeap", GAME_REGISTERS(TMPL_PtrFloatHeap_PushHeap)},
+    {EXE_ROW(fn::hud::BSP_HudUnitPick_IsCommandCandidate), "auto_menu", "HudUnitPick_IsCommandCandidate", GAME_STDCALL(HudUnitPick_IsCommandCandidate)},
+    {EXE_ROW(fn::other::TMPL_PtrFloat_Med3_00522cf0), "auto_menu", "TMPL_PtrFloat_Med3", GAME_REGISTERS(TMPL_PtrFloat_Med3)},
+    {EXE_ROW(fn::other::TMPL_PtrFloatHeap_AdjustHeap_00522d60), "auto_menu", "TMPL_PtrFloatHeap_AdjustHeap", GAME_REGISTERS(TMPL_PtrFloatHeap_AdjustHeap)},
+    {EXE_ROW(fn::other::BSP_ObserverHandle_Construct_00523480), "auto_menu", "ObserverHandle_Construct", GAME_MEMBER(ObserverHandle_Construct)},
+    {EXE_ROW(fn::other::TMPL_PtrFloat_Median_00523740), "auto_menu", "TMPL_PtrFloat_Median", GAME_REGISTERS(TMPL_PtrFloat_Median)},
+    {EXE_ROW(fn::other::TMPL_PtrFloatHeap_MakeHeap_005237c0), "auto_menu", "TMPL_PtrFloatHeap_MakeHeap", GAME_REGISTERS(TMPL_PtrFloatHeap_MakeHeap)},
+    {EXE_ROW(fn::other::TMPL_PtrFloat_InsertionSort_00523810), "auto_menu", "TMPL_PtrFloat_InsertionSort", GAME_REGISTERS(TMPL_PtrFloat_InsertionSort)},
+    {EXE_ROW(fn::other::TMPL_PtrFloat_UnguardedPartition_00523b70), "auto_menu", "TMPL_PtrFloat_UnguardedPartition", GAME_REGISTERS(TMPL_PtrFloat_UnguardedPartition)},
 };
 extern "C" const x32::Fn k3a_00522D60 = GAME_REGISTERS(TMPL_PtrFloatHeap_AdjustHeap); extern "C" void k3_00522D60(x32::Cpu& c) { k3a_00522D60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00523480 = GAME_MEMBER(ObserverHandle_Construct); extern "C" void k3_00523480(x32::Cpu& c) { k3a_00523480(c); }   // K3 direct target

@@ -19,7 +19,7 @@ void enter_5C6850(Cpu& c) {
     u32 &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
     word4 = 0xFFFFFFFFu;
     eax = memory<u32>(x32::g_fs);
-    word8 = 0xC72E90u;
+    word8 = game::exe::fn::eh::fn_5C6850;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word3C = ebx;
@@ -51,7 +51,7 @@ at5C6895:
     if (s32(eax) >= s32(memory<u32>(ecx + 0xC))) goto at5C6974;
 at5C68A8:
     ecx = entry - 0x28;
-    enter(c, entry - 0x48, 0x4E7AE0u, 0x5C68B1u);
+    enter(c, entry - 0x48, game::exe::fn::other::fn_4E7AE0, game::exe::fn::network::fn_5C6850 + 0x61);
     word24 = eax;
     memory<u8>(eax + 0x15) = u8(1);
     eax = word24;
@@ -68,7 +68,7 @@ at5C68A8:
     ecx = entry - 0x18;
     word4 = ebx;
     word1C = edx;
-    enter(c, entry - 0x4C, 0x5C4A40u, 0x5C68EDu);
+    enter(c, entry - 0x4C, game::exe::fn::other::fn_5C4A40, game::exe::fn::network::fn_5C6850 + 0x9D);
     ecx = entry - 0x1C;
     word4C = ecx;
     word50 = edi;
@@ -77,7 +77,7 @@ at5C68A8:
     word58 = edx;
     ecx = esi;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x58, 0x5C65D0u, 0x5C6905u);
+    enter(c, entry - 0x58, game::exe::fn::other::fn_5C65D0, game::exe::fn::network::fn_5C6850 + 0xB5);
     esi = memory<u32>(eax);
     edi = memory<u32>(eax + 4);
     eax = word14;
@@ -91,10 +91,10 @@ at5C68A8:
     eax = entry - 0x30;
     word5C = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x5C, 0x4F02E0u, 0x5C6928u);
+    enter(c, entry - 0x5C, game::exe::fn::other::fn_4F02E0, game::exe::fn::network::fn_5C6850 + 0xD8);
     ecx = word14;
     word4C = ecx;
-    enter(c, entry - 0x4C, 0xBF65ACu, 0x5C6932u);  // _free
+    enter(c, entry - 0x4C, game::exe::fn::ship::deleteSlot, game::exe::fn::network::fn_5C6850 + 0xE2);  // _free
     eax = word24;
     word4C = eax;
     ecx = entry - 0x28;
@@ -108,18 +108,18 @@ at5C68A8:
     edx = entry - 0x30;
     word5C = edx;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x5C, 0x4F02E0u, 0x5C695Fu);
+    enter(c, entry - 0x5C, game::exe::fn::other::fn_4F02E0, game::exe::fn::network::fn_5C6850 + 0x10F);
     eax = word24;
     word4C = eax;
-    enter(c, entry - 0x4C, 0xBF65ACu, 0x5C6969u);  // _free
+    enter(c, entry - 0x4C, game::exe::fn::ship::deleteSlot, game::exe::fn::network::fn_5C6850 + 0x119);  // _free
     word24 = ebx;
     word20 = ebx;
 at5C6974:
     if (esi != ebx) goto at5C697D;
-    enter(c, entry - 0x48, 0xBF6713u, 0x5C697Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x48, game::exe::fn::crt::invalidParameter, game::exe::fn::network::fn_5C6850 + 0x12D);  // LIBCRT_unmatched_00bf6713
 at5C697D:
     if (edi != memory<u32>(esi + 4)) goto at5C6987;
-    enter(c, entry - 0x48, 0xBF6713u, 0x5C6987u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x48, game::exe::fn::crt::invalidParameter, game::exe::fn::network::fn_5C6850 + 0x137);  // LIBCRT_unmatched_00bf6713
 at5C6987:
     ecx = wordC;
     eax = edi + 0x10;
@@ -132,7 +132,7 @@ at5C6987:
 }
 
 x32::Rep rows[] = {
-    {0x5C6850, "auto_network", "sub_5C6850", enter_5C6850},
+    {s32(game::exe::fn::network::fn_5C6850), "auto_network", "sub_5C6850", enter_5C6850},
 };
 const bool installed = install(rows);
 }  // namespace

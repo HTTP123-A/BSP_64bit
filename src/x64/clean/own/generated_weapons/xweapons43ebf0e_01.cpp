@@ -23,8 +23,8 @@ BSP* ref_slot_assign(BSP* self, Ref<Object_3>* to) {
 }
 
 x32::Rep rows[] = {
-    {0x43EBF0, "auto_weapons", "DeviceClassRegistry_UnpublishAndBaseProfile", GAME_MEMBER(DeviceClassRegistry_UnpublishAndBaseProfile)},
-    {0x440000, "auto_weapons", "ref_slot_assign", GAME_REGISTERS(ref_slot_assign)},
+    {EXE_ROW(fn::weapons::DeviceClassRegistry_UnpublishAndBaseProfile), "auto_weapons", "DeviceClassRegistry_UnpublishAndBaseProfile", GAME_MEMBER(DeviceClassRegistry_UnpublishAndBaseProfile)},
+    {EXE_ROW(fn::weapons::ref_slot_assign), "auto_weapons", "ref_slot_assign", GAME_REGISTERS(ref_slot_assign)},
 };
 const bool installed = install(rows);
 }  // namespace

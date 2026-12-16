@@ -25,7 +25,7 @@ s32 AnimTrack_FindKey(const AnimKey* keys, s32 count, float time) {
 }
 
 x32::Rep rows[] = {
-    {0xB75C10, "auto_scene", "AnimTrack_FindKey", GAME_REGISTERS(AnimTrack_FindKey)},
+    {EXE_ROW(fn::scene::AnimTrack_FindKey), "auto_scene", "AnimTrack_FindKey", GAME_REGISTERS(AnimTrack_FindKey)},
 };
 const bool installed = install(rows);
 }  // namespace

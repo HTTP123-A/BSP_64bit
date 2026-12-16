@@ -20,7 +20,7 @@ bool function_5B9EB0(Object_1* self, Bad_alloc_std* bad_alloc_std) {
 }
 
 x32::Rep rows[] = {
-    {0x5B9EB0, "auto_sound", "function_5B9EB0", GAME_MEMBER(function_5B9EB0)},
+    {EXE_ROW(fn::sound::fn_5B9EB0), "auto_sound", "function_5B9EB0", GAME_MEMBER(function_5B9EB0)},
 };
 extern "C" const x32::Fn k3a_005B9EB0 = GAME_MEMBER(function_5B9EB0); extern "C" void k3_005B9EB0(x32::Cpu& c) { k3a_005B9EB0(c); }   // K3 direct target
 const bool installed = install(rows);

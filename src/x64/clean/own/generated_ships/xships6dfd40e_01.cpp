@@ -45,8 +45,8 @@ u32 MDestroyer_ReleaseSubObjects(MParatrooper* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6DFD40, "auto_ships", "function_6DFD40", GAME_MEMBER(function_6DFD40)},
-    {0x6E1860, "auto_ships", "MDestroyer_ReleaseSubObjects", GAME_MEMBER(MDestroyer_ReleaseSubObjects)},
+    {EXE_ROW(fn::ships::function_6DFD40), "auto_ships", "function_6DFD40", GAME_MEMBER(function_6DFD40)},
+    {EXE_ROW(fn::other::BSP_MDestroyer_ReleaseSubObjects), "auto_ships", "MDestroyer_ReleaseSubObjects", GAME_MEMBER(MDestroyer_ReleaseSubObjects)},
 };
 extern "C" const x32::Fn k3a_006E1860 = GAME_MEMBER(MDestroyer_ReleaseSubObjects); extern "C" void k3_006E1860(x32::Cpu& c) { k3a_006E1860(c); }   // K3 direct target
 const bool installed = install(rows);

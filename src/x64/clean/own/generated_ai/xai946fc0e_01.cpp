@@ -206,17 +206,17 @@ s32 BotConditionSimpleTimed_Test(BotCondition* self) {
 }
 
 x32::Rep rows[] = {
-    {0x946FC0, "auto_ai", "AiParty_AvailableResources", GAME_MEMBER(AiParty_AvailableResources)},
-    {0x94C830, "auto_ai", "spawn_manager_send_spawn_request", GAME_MEMBER(spawn_manager_send_spawn_request)},
-    {0x9523B0, "auto_ai", "function_9523B0", GAME_MEMBER(function_9523B0)},
-    {0x9523C0, "auto_ai", "ShipAi_RangeCurvePeak", GAME_MEMBER(ShipAi_RangeCurvePeak)},
-    {0x952530, "auto_ai", "ShipAi_RangeCurveEffectiveRange", GAME_MEMBER(ShipAi_RangeCurveEffectiveRange)},
-    {0x954940, "auto_ai", "ShipAi_RangeCurveClear", GAME_MEMBER(ShipAi_RangeCurveClear)},
-    {0x972B60, "auto_ai", "TargetSubscription_Load", GAME_MEMBER(TargetSubscription_Load)},
-    {0x97AD80, "auto_ai", "TargetSubscription_Construct", GAME_MEMBER(TargetSubscription_Construct)},
-    {0x97AE30, "auto_ai", "TargetSubscription_Destruct", GAME_MEMBER(TargetSubscription_Destruct)},
-    {0x996120, "auto_ai", "BotConditionTimed_DestructBody", GAME_MEMBER(BotConditionTimed_DestructBody)},
-    {0x9961B0, "auto_ai", "BotConditionSimpleTimed_Test", GAME_MEMBER(BotConditionSimpleTimed_Test)},
+    {EXE_ROW(fn::ai::AiParty_AvailableResources), "auto_ai", "AiParty_AvailableResources", GAME_MEMBER(AiParty_AvailableResources)},
+    {EXE_ROW(fn::other::spawn_manager_send_spawn_request_0094c830), "auto_ai", "spawn_manager_send_spawn_request", GAME_MEMBER(spawn_manager_send_spawn_request)},
+    {EXE_ROW(fn::AI::fn_9523B0), "auto_ai", "function_9523B0", GAME_MEMBER(function_9523B0)},
+    {EXE_ROW(fn::shipAi::rangeCurvePeak), "auto_ai", "ShipAi_RangeCurvePeak", GAME_MEMBER(ShipAi_RangeCurvePeak)},
+    {EXE_ROW(fn::shipAi::rangeCurveEffectiveRange), "auto_ai", "ShipAi_RangeCurveEffectiveRange", GAME_MEMBER(ShipAi_RangeCurveEffectiveRange)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_RangeCurveClear), "auto_ai", "ShipAi_RangeCurveClear", GAME_MEMBER(ShipAi_RangeCurveClear)},
+    {EXE_ROW(fn::ai::TargetSubscription_Load), "auto_ai", "TargetSubscription_Load", GAME_MEMBER(TargetSubscription_Load)},
+    {EXE_ROW(fn::ai::TargetSubscription_Construct), "auto_ai", "TargetSubscription_Construct", GAME_MEMBER(TargetSubscription_Construct)},
+    {EXE_ROW(fn::ai::TargetSubscription_Destruct), "auto_ai", "TargetSubscription_Destruct", GAME_MEMBER(TargetSubscription_Destruct)},
+    {EXE_ROW(fn::ai::BotConditionTimed_DestructBody), "auto_ai", "BotConditionTimed_DestructBody", GAME_MEMBER(BotConditionTimed_DestructBody)},
+    {EXE_ROW(fn::ai::BotConditionSimpleTimed_Test), "auto_ai", "BotConditionSimpleTimed_Test", GAME_MEMBER(BotConditionSimpleTimed_Test)},
 };
 extern "C" const x32::Fn k3a_0094C830 = GAME_MEMBER(spawn_manager_send_spawn_request); extern "C" void k3_0094C830(x32::Cpu& c) { k3a_0094C830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009523C0 = GAME_MEMBER(ShipAi_RangeCurvePeak); extern "C" void k3_009523C0(x32::Cpu& c) { k3a_009523C0(c); }   // K3 direct target

@@ -28,12 +28,12 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D6Cu;  // "bbv"
+    memory<u32>(eax + 4) = game::exe::var::text::bbv;  // "bbv"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x1C) = esp;
-    enter(c, esp, eax, 0x6E6EBEu);
+    enter(c, esp, eax, game::exe::fn::saved::writeFlight + 0x3E);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 5;
@@ -43,25 +43,25 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D64u;  // "bberror"
+    memory<u32>(eax + 4) = game::exe::var::text::bberror;  // "bberror"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, eax, 0x6E6EF2u);
+    enter(c, esp, eax, game::exe::fn::saved::writeFlight + 0x72);
     edx = memory<u32>(esi);
-    ecx = 0xCF9620u;  // "owner"
+    ecx = game::exe::var::text::owner;  // "owner"
     eax = 0;
     push(c, ecx);
     push(c, eax);
     eax = memory<u32>(edx + 4);
     ecx = esi;
-    enter(c, esp, eax, 0x6E6F04u);
+    enter(c, esp, eax, game::exe::fn::saved::writeFlight + 0x84);
     ebx = memory<u16>(edi + 0xB0);
     esp -= 8;
     eax = esp;
     ebx = u16(ebx);
-    edx = 0xCF16BCu;
+    edx = game::exe::var::text::id;
     ecx = 0;
     push(c, edx);
     memory<u32>(eax) = 1;
@@ -70,26 +70,26 @@ void enter_6E6E80(Cpu& c) {
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x6E6F2Eu);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0xAE);
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
     ecx = esi;
-    enter(c, esp, edx, 0x6E6F37u);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0xB7);
     esp -= 0x18u;
     ebx = esp;
     eax = edi + 0xB4;
     memory<u32>(esp + 0x2C) = esp;
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, 0x6E6670u, 0x6E6F4Eu);  // ObserverMember9348_CopyConstruct
+    enter(c, esp, game::exe::fn::other::BSP_ObserverMember9348_CopyConstruct, game::exe::fn::saved::writeFlight + 0xCE);  // ObserverMember9348_CopyConstruct
     esp -= 8;
     eax = esp;
-    memory<u32>(ebx) = 0xCF938Cu;
+    memory<u32>(ebx) = game::exe::vtable::TargetWatcher;
     ecx = esi;
     memory<u32>(esp + 0x34) = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D58u;  // "collOwner"
-    enter(c, esp, 0x6E6810u, 0x6E6F71u);  // SaveWriter_WriteObserverRef9348
+    memory<u32>(eax + 4) = game::exe::var::text::collOwner;  // "collOwner"
+    enter(c, esp, game::exe::fn::other::BSP_SaveWriter_WriteObserverRef9348, game::exe::fn::saved::writeFlight + 0xF1);  // SaveWriter_WriteObserverRef9348
     { const u32 bits = memory<u32>(edi + 0x94); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -99,16 +99,16 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D4Cu;  // "ownerTime"
+    memory<u32>(eax + 4) = game::exe::var::text::ownerTime;  // "ownerTime"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, eax, 0x6E6FACu);
+    enter(c, esp, eax, game::exe::fn::saved::writeFlight + 0x12C);
     ebx = memory<u32>(edi + 0x14);
     esp -= 8;
     eax = esp;
-    edx = 0xCF9D40u;  // "ownerType"
+    edx = game::exe::var::text::ownerType;  // "ownerType"
     ecx = 0;
     push(c, edx);
     memory<u32>(eax) = 1;
@@ -117,7 +117,7 @@ void enter_6E6E80(Cpu& c) {
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x6E6FCFu);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0x14F);
     ecx = memory<u32>(edi + 0x18);
     esp -= 8;
     eax = esp;
@@ -127,12 +127,12 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D34u;  // "partyIndex"
+    memory<u32>(eax + 4) = game::exe::var::text::partyIndex;  // "partyIndex"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x6E7003u);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0x183);
     ecx = memory<u32>(edi + 0x1C);
     esp -= 8;
     eax = esp;
@@ -142,12 +142,12 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D28u;  // "playerIndex"
+    memory<u32>(eax + 4) = game::exe::var::text::playerIndex;  // "playerIndex"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x6E7037u);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0x1B7);
     setLow(ecx, memory<u8>(edi + 0x20));
     esp -= 8;
     eax = esp;
@@ -157,12 +157,12 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D1Cu;  // "hitAnything"
+    memory<u32>(eax + 4) = game::exe::var::text::hitAnything;  // "hitAnything"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x6E706Bu);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0x1EB);
     setLow(ecx, memory<u8>(edi + 0x44));
     esp -= 8;
     eax = esp;
@@ -172,12 +172,12 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D10u;  // "underWater"
+    memory<u32>(eax + 4) = game::exe::var::text::underWater;  // "underWater"
     eax = memory<u32>(esi);
     memory<u32>(esp + 0x24) = esp;
     ecx = esi;
     edx = memory<u32>(eax + 0xC);
-    enter(c, esp, edx, 0x6E709Fu);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0x21F);
     { const u32 bits = memory<u32>(edi + 0x54); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -187,12 +187,12 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9D08u;  // "flyTime"
+    memory<u32>(eax + 4) = game::exe::var::text::flyTime;  // "flyTime"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x6E70D7u);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0x257);
     { const u32 bits = memory<u32>(edi + 0x58); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -202,12 +202,12 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9CFCu;  // "penetration"
+    memory<u32>(eax + 4) = game::exe::var::text::penetration;  // "penetration"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x6E710Fu);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0x28F);
     { const u32 bits = memory<u32>(edi + 0xD0); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -217,12 +217,12 @@ void enter_6E6E80(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9CECu;  // "hitDamageMul"
+    memory<u32>(eax + 4) = game::exe::var::text::hitDamageMul;  // "hitDamageMul"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x6E714Au);
+    enter(c, esp, edx, game::exe::fn::saved::writeFlight + 0x2CA);
     eax = memory<u32>(edi + 0x28);
     { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
     eax = carry ? 0xFFFFFFFFu : 0;
@@ -244,12 +244,12 @@ at6E716D:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF9CE4u;  // "tracers"
+    memory<u32>(eax + 4) = game::exe::var::text::tracers;  // "tracers"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, eax, 0x6E719Eu);
+    enter(c, esp, eax, game::exe::fn::saved::writeFlight + 0x31E);
     edi = pop(c);
     esi = pop(c);
     ebx = pop(c);
@@ -258,7 +258,7 @@ at6E716D:
 }
 
 x32::Rep rows[] = {
-    {0x6E6E80, "lanec_weapons", "BulletBase_WriteState", enter_6E6E80},
+    {s32(game::exe::fn::saved::writeFlight), "lanec_weapons", "BulletBase_WriteState", enter_6E6E80},
 };
 const bool installed = install(rows);
 }  // namespace

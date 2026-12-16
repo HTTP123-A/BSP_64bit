@@ -94,7 +94,7 @@ void function_AB4A70() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -124,10 +124,10 @@ void GuiAnimIcon_VisitChildPaths(GuiIcon* self, String* string) {
             exe::GuiWidget_VisitChildPaths(self, string);
             return;
         }
-        string4.construct(pointer<char>(0xCE584Cu));
-        string3.construct(pointer<char>(0xCE5850u));
-        string2.construct(pointer<char>(0xCF00B0u));
-        string5.construct(pointer<char>(0xCE3A70u));
+        string4.construct(pointer<char>(game::exe::var::rdata::rdata_CE584C));
+        string3.construct(pointer<char>(game::exe::var::rdata::rdata_CE5850));
+        string2.construct(pointer<char>(game::exe::var::rdata::rdata_CF00B0));
+        string5.construct(pointer<char>(game::exe::var::strings::dot));
         auto* characters = string5.characters.get();
         auto* concat = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_ConcatInt(exe::NativeString_Concat(string, &string11, &string5), &string10, value), &string9, &string2), &string8, advance(firstPair, 4)), &string7, &string3);
         exe::NativeString_Concat(exe::NativeString_Concat(concat, &string6, exe::LogicalTextureBase_GetNameAddress(firstPair->logicalTextureBase_0)), &string12, &string4);
@@ -282,18 +282,18 @@ void function_AB57E0(GuiTextureRef* guiTextureRef, GuiTextureRef* guiTextureRef2
 }
 
 x32::Rep rows[] = {
-    {0xAB3C10, "auto_menu", "GuiRecord40_Assign", GAME_MEMBER(GuiRecord40_Assign)},
-    {0xAB4690, "auto_menu", "GuiNamedValue_CopyConstruct", GAME_MEMBER(GuiNamedValue_CopyConstruct)},
-    {0xAB4720, "auto_menu", "GuiNamedValueArray_Reserve", GAME_MEMBER(GuiNamedValueArray_Reserve)},
-    {0xAB4990, "auto_menu", "GuiNamedValueArray_PushBack", GAME_MEMBER(GuiNamedValueArray_PushBack)},
-    {0xAB4A70, "auto_menu", "function_AB4A70", GAME_STDCALL(function_AB4A70)},
-    {0xAB4AF0, "auto_menu", "function_AB4AF0", GAME_CDECL(function_AB4AF0)},
-    {0xAB4CE0, "auto_menu", "GuiAnimIcon_VisitChildPaths", GAME_MEMBER(GuiAnimIcon_VisitChildPaths)},
-    {0xAB50E0, "auto_menu", "GuiIconDelayedLoads_CancelOwner", GAME_MEMBER(GuiIconDelayedLoads_CancelOwner)},
-    {0xAB51B0, "auto_menu", "GuiIconDelayedLoads_Deliver", GAME_MEMBER(GuiIconDelayedLoads_Deliver)},
-    {0xAB5650, "auto_menu", "function_AB5650", GAME_CDECL(function_AB5650)},
-    {0xAB56C0, "auto_menu", "function_AB56C0", GAME_MEMBER(function_AB56C0)},
-    {0xAB57E0, "auto_menu", "function_AB57E0", GAME_STDCALL(function_AB57E0)},
+    {EXE_ROW(fn::hud::BSP_GuiRecord40_Assign), "auto_menu", "GuiRecord40_Assign", GAME_MEMBER(GuiRecord40_Assign)},
+    {EXE_ROW(fn::hud::BSP_GuiNamedValue_CopyConstruct), "auto_menu", "GuiNamedValue_CopyConstruct", GAME_MEMBER(GuiNamedValue_CopyConstruct)},
+    {EXE_ROW(fn::hud::BSP_GuiNamedValueArray_Reserve), "auto_menu", "GuiNamedValueArray_Reserve", GAME_MEMBER(GuiNamedValueArray_Reserve)},
+    {EXE_ROW(fn::menu::GuiNamedValueArray_PushBack), "auto_menu", "GuiNamedValueArray_PushBack", GAME_MEMBER(GuiNamedValueArray_PushBack)},
+    {EXE_ROW(fn::menu::fn_AB4A70), "auto_menu", "function_AB4A70", GAME_STDCALL(function_AB4A70)},
+    {EXE_ROW(fn::menu::fn_AB4AF0), "auto_menu", "function_AB4AF0", GAME_CDECL(function_AB4AF0)},
+    {EXE_ROW(fn::menu::GuiAnimIcon_VisitChildPaths), "auto_menu", "GuiAnimIcon_VisitChildPaths", GAME_MEMBER(GuiAnimIcon_VisitChildPaths)},
+    {EXE_ROW(fn::menu::GuiIconDelayedLoads_CancelOwner), "auto_menu", "GuiIconDelayedLoads_CancelOwner", GAME_MEMBER(GuiIconDelayedLoads_CancelOwner)},
+    {EXE_ROW(fn::guiIconDelayedLoads::deliver), "auto_menu", "GuiIconDelayedLoads_Deliver", GAME_MEMBER(GuiIconDelayedLoads_Deliver)},
+    {EXE_ROW(fn::menu::fn_AB5650), "auto_menu", "function_AB5650", GAME_CDECL(function_AB5650)},
+    {EXE_ROW(fn::menu::fn_AB56C0), "auto_menu", "function_AB56C0", GAME_MEMBER(function_AB56C0)},
+    {EXE_ROW(fn::menu::fn_AB57E0), "auto_menu", "function_AB57E0", GAME_STDCALL(function_AB57E0)},
 };
 extern "C" const x32::Fn k3a_00AB3C10 = GAME_MEMBER(GuiRecord40_Assign); extern "C" void k3_00AB3C10(x32::Cpu& c) { k3a_00AB3C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB4690 = GAME_MEMBER(GuiNamedValue_CopyConstruct); extern "C" void k3_00AB4690(x32::Cpu& c) { k3a_00AB4690(c); }   // K3 direct target

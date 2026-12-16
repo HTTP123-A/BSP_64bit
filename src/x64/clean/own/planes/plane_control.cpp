@@ -24,16 +24,16 @@ void useCommand(Plane* p) {
     if (isSteeredFromElsewhere(p) || !p->commandIsNew) return;
     if (!isOutside(p->state)) p->command.unknown10 = 1.0f;
     if (isKind(p, kKamikaze) && !p->isCommitted) p->command.power = 1.0f;
-    call(calls::kRoundControls, p, {&p->command});
+    call(::game::exe::fn::planes::roundControls, p, {&p->command});
     p->commandIsNew = 0;
 }
 void setCommandTime(Plane* p, u32 kind, float time) {                        // the leader tells his wingmen
     ai::Game* game = theGame();
     if (game->sessionMode != 0 && game->sessionMode != 1) {
-        Message m(0xCC, calls::kTimeMessage);
+        Message m(0xCC, ::game::exe::var::planes::timeMessage);
         m.numbers[0] = time;
         m.words[1] = kind;
-        call(calls::kSendBySecondWay, &at<u8>(game, calls::kPeersOfGame), {&m});
+        call(::game::exe::fn::planes::sendBySecondWay, &at<u8>(game, calls::kPeersOfGame), {&m});
         return;
     }
     if (!p->squadron || p->commandTime == time) return;
@@ -41,7 +41,7 @@ void setCommandTime(Plane* p, u32 kind, float time) {                        // 
     p->commandKind = kind;
     if (p->index != 0) return;
     const PlaneList& planes = p->squadron->planes;
-    for (s32 i = 1; i < planes.count; ++i) call(calls::kSetCommandTime, planes.items[i].get(), {kind, time});
+    for (s32 i = 1; i < planes.count; ++i) call(::game::exe::fn::planes::setCommandTime, planes.items[i].get(), {kind, time});
 }
 void setEngine(Plane* p, u32 on) {
     const bool starts = (on & 0xFF) != 0 && !p->engineIsOn;
@@ -50,7 +50,7 @@ void setEngine(Plane* p, u32 on) {
 }
 void setSkill(Plane* p, u32 level) {
     if (p->skill) callVirtual(p->skill.get(), 6, {level});
-    call(calls::kSetSkill, p, {level});
+    call(::game::exe::fn::planes::setSkill, p, {level});
 }
 
 // ---- what damage has left of the controls. Names as in the Lua tables of the parts
@@ -65,13 +65,13 @@ bool setShare(Plane* p, const String* name, s32 engine, float share) {
     if (isName(name, "roll")) p->shares.roll = share;
     else if (isName(name, "pitch")) p->shares.pitch = share;
     else if (isName(name, "power")) {
-        call(calls::kAddShare, &p->shares, {engine, p->cls->engineCount, share});
-        if (share <= 0.0f) call(calls::kStopEngine, &p->engines, {engine});
+        call(::game::exe::fn::planes::addShare, &p->shares, {engine, p->cls->engineCount, share});
+        if (share <= 0.0f) call(::game::exe::fn::planes::stopEngine, &p->engines, {engine});
     } else return false;
-    Message m(0xC9, calls::kSharesMessage);
+    Message m(0xC9, ::game::exe::var::planes::sharesMessage);
     static_assert(sizeof m.words == sizeof p->shares);
     std::memcpy(m.words, &p->shares, sizeof m.words);
-    call(calls::kBroadcast, p, {&m, 0});
+    call(::game::exe::fn::unit::sendToOthers, p, {&m, 0});
     return true;
 }
 bool getShare(const Plane* p, const String* name, s32 engine, float* out) {
@@ -123,8 +123,8 @@ void addSample(PoseHistory* h, const Sample& now) {
 }
 void addSampleEntry(PoseHistory* h, float x, float y, float z, float fx, float fy, float fz, float ux, float uy, float uz, float time) { addSample(h, {{x, y, z}, {fx, fy, fz}, {ux, uy, uz}, time}); }
 void placeFromElsewhere(Plane* p, float x, float y, float z, float fx, float fy, float fz, float ux, float uy, float uz, float time) {
-    call(calls::kAddToHistory, &p->history, {x, y, z, fx, fy, fz, ux, uy, uz, time});
-    call(calls::kPlaceInParent, p, {x, y, z, fx, fy, fz, ux, uy, uz, time});
+    call(::game::exe::fn::planes::addSampleToHistory, &p->history, {x, y, z, fx, fy, fz, ux, uy, uz, time});
+    call(::game::exe::fn::planes::placeInParent, p, {x, y, z, fx, fy, fz, ux, uy, uz, time});
 }
 void stepFollower(Follower* f, float wanted, float seconds) { f->step(wanted, seconds); }
 
@@ -135,7 +135,7 @@ void holdDirection(Plane* p, const Vec3* direction, float seconds) {
         const float gap = std::fabs(wrapAngle(std::atan2(way.x, way.z) - callVirtualFloat(p, 20)));
         seconds *= interpolateClamped(0.2617994f, 1.0f, 1.0471976f, 0.4f, gap);
     }
-    call(calls::kHoldDirection, &p->flight, {&way, seconds});
+    call(::game::exe::fn::planes::holdDirection, &p->flight, {&way, seconds});
 }
 
 // ---- angles of the plane and of its way
@@ -171,11 +171,11 @@ bool isFasterThanLevelFlight(const u32* mode) {                              // 
 
 // ---- heights below
 constexpr s32 kLandscape = 0x44;                                             // ? kind, and number of the chain in the world
-float landHeight(float x, float z) {                                         // the first landscape that has ground there
+float landHeight(const ai::Game* game, float x, float z) {                  // the first landscape that has ground there; game = this of 7BA340
     constexpr float kNoGround = -1000.0f;
-    for (const Unit* land : theGame()->world->chains[kLandscape]) {
+    for (const Unit* land : game->world->chains[kLandscape]) {
         if (!isKind(land, kLandscape)) continue;
-        const float height = callFloat(calls::kLandHeight, land, {x, z});
+        const float height = callFloat(::game::exe::fn::entity::groundHeight, land, {x, z});
         if (height > kNoGround) return height;
     }
     return kNoGround;
@@ -183,8 +183,8 @@ float landHeight(float x, float z) {                                         // 
 Vec3* releasePoint(const Plane* p, Vec3* out) {                              // where the nose points to on the sea or the land, for level bombers
     const Vec3 place = worldPose(p).place.v, nose = localPose(p).front.v;
     *out = place + nose * (place.y / 2.8f);
-    out->y = callFloat(calls::kWaterHeight, ownedByGame(calls::kSea), {out->x, out->z});
-    for (const Unit* land : theGame()->world->chains[kLandscape]) out->y = std::max(out->y, callFloat(calls::kLandHeight, land, {out->x, out->z}));
+    out->y = callFloat(::game::exe::fn::sea::waveHeight, ownedByGame(calls::kSea), {out->x, out->z});
+    for (const Unit* land : theGame()->world->chains[kLandscape]) out->y = std::max(out->y, callFloat(::game::exe::fn::entity::groundHeight, land, {out->x, out->z}));
     return out;
 }
 
@@ -195,7 +195,7 @@ void* taskTarget(const Plane* p, u8* out) {                                  // 
     else out[12] = 0;
     return out;
 }
-void forgetTarget(const Plane* p) { if (p->neighbours) call(calls::kForgetTarget, p->neighbours.get()); }
+void forgetTarget(const Plane* p) { if (p->neighbours) call(::game::exe::fn::planes::forgetTarget, p->neighbours.get()); }
 void keepPlace(Plane* p, const Vec3* place) { at<Vec3>(p, 0xF0) = *place; }  // ?
 
 // ---- what a guest was told last about a plane; -1 = nothing yet
@@ -245,7 +245,7 @@ x32::Rep rows[] = {
     {0x7B9080, "planes_control", "isFasterThanLevelFlight", GAME_MEMBER(isFasterThanLevelFlight)},
     {0x7B9740, "planes_control", "forgetTarget", GAME_MEMBER(forgetTarget)},
     {0x7B9770, "planes_control", "keepInput", GAME_MEMBER(keepInput)},
-    {0x7BA340, "planes_control", "landHeight", GAME_STDCALL(landHeight)},
+    {0x7BA340, "planes_control", "landHeight", GAME_MEMBER(landHeight)},
     {0x7BA600, "planes_control", "keepPlace", GAME_MEMBER(keepPlace)},
     {0x7BA7B0, "planes_control", "resetSent", GAME_MEMBER(resetSent)},
     {0x7BAE90, "planes_control", "stepFollower", GAME_MEMBER(stepFollower)},

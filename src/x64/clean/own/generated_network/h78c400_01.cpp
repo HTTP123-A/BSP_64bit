@@ -55,7 +55,7 @@ NetworkPacketStatistics* NetworkPacketStatistics_Construct(NetworkPacketStatisti
 }
 
 x32::Rep rows[] = {
-    {0x78C400, "auto_network", "NetworkPacketStatistics_Construct", GAME_MEMBER(NetworkPacketStatistics_Construct)},
+    {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_Construct), "auto_network", "NetworkPacketStatistics_Construct", GAME_MEMBER(NetworkPacketStatistics_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

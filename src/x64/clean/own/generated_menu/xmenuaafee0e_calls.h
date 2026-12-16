@@ -5,77 +5,77 @@
 #include "xmenuaafee0e_types.h"
 
 namespace game::xmenuaafee0e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kText_AutoRotate = 0xD5C3E8;   // "AutoRotate"
-constexpr u32 kText_DelayedTextureLoad = 0xD5C3F4;   // "DelayedTextureLoad"
-constexpr u32 kText_DynamicVB = 0xD5C43C;   // "DynamicVB"
-constexpr u32 kText_Error = 0xCF9044;   // "Error"
-constexpr u32 kText_GuiDefault_mshd = 0xD5C3D8;   // "GuiDefault.mshd"
-constexpr u32 kText_HasTexture = 0xD5C430;   // "HasTexture"
-constexpr u32 kText_Movie_file_not_found_on_installed_locati = 0xD5C338;   // "Movie file not found on installed location!\nPlease, Insert 'Battlestations: Pacific' CD in the Drive !"
-constexpr u32 kText_PartialDisplayRatio = 0xD5C408;   // "PartialDisplayRatio"
-constexpr u32 kText_PartialDisplayType = 0xD5C41C;   // "PartialDisplayType"
-constexpr u32 kText_Pivot = 0xD5C228;   // "Pivot"
-constexpr u32 kText_ShaderName = 0xD5C3CC;   // "ShaderName"
-constexpr u32 kText_Size = 0xCFF278;   // "Size"
-constexpr u32 kText_States = 0xD5C3C4;   // "States"
-constexpr u32 kText_SubtitlesNormal_Text = 0xD5C2FC;   // "SubtitlesNormal_Text"
-constexpr u32 kText_SubtitlesWideScreen_Text = 0xD5C314;   // "SubtitlesWideScreen_Text"
-constexpr u32 kText_Texture = 0xCE5FEC;   // "Texture"
-constexpr u32 kText_UV_LURB = 0xD5C3BC;   // "UV_LURB"
-constexpr u32 kText_extratitles = 0xD5C2F0;   // "extratitles"
-constexpr u32 kText_interface_textures_common_transparent_tg = 0xD5C058;   // "interface/textures/common/transparent.tga"
-constexpr u32 kText_mws = 0xD5C330;   // ".mws"
-constexpr u32 kText_subtitles = 0xCFD348;   // "subtitles"
-inline s32& g_CE2348 = global<s32>(0xCE2348);
-inline Ref<Object_33>& g_F8D394 = global<Ref<Object_33>>(0xF8D394);
-inline Ref<Object_34>& g_109CEEC = global<Ref<Object_34>>(0x109CEEC);
-inline Ref<Object_10>& g_109CF04 = global<Ref<Object_10>>(0x109CF04);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kText_AutoRotate = game::exe::var::text::AutoRotate;   // "AutoRotate"
+constexpr u32 kText_DelayedTextureLoad = game::exe::var::text::DelayedTextureLoad;   // "DelayedTextureLoad"
+constexpr u32 kText_DynamicVB = game::exe::var::text::DynamicVB;   // "DynamicVB"
+constexpr u32 kText_Error = game::exe::var::text::Error;   // "Error"
+constexpr u32 kText_GuiDefault_mshd = game::exe::var::text::GuiDefault_mshd;   // "GuiDefault.mshd"
+constexpr u32 kText_HasTexture = game::exe::var::text::HasTexture;   // "HasTexture"
+constexpr u32 kText_Movie_file_not_found_on_installed_locati = game::exe::var::rdata::rdata_D5C338;   // "Movie file not found on installed location!\nPlease, Insert 'Battlestations: Pacific' CD in the Drive !"
+constexpr u32 kText_PartialDisplayRatio = game::exe::var::text::PartialDisplayRatio;   // "PartialDisplayRatio"
+constexpr u32 kText_PartialDisplayType = game::exe::var::text::PartialDisplayType;   // "PartialDisplayType"
+constexpr u32 kText_Pivot = game::exe::var::text::Pivot;   // "Pivot"
+constexpr u32 kText_ShaderName = game::exe::var::text::ShaderName;   // "ShaderName"
+constexpr u32 kText_Size = game::exe::var::text::Size;   // "Size"
+constexpr u32 kText_States = game::exe::var::text::States;   // "States"
+constexpr u32 kText_SubtitlesNormal_Text = game::exe::var::text::SubtitlesNormal_Text;   // "SubtitlesNormal_Text"
+constexpr u32 kText_SubtitlesWideScreen_Text = game::exe::var::text::SubtitlesWideScreen_Text;   // "SubtitlesWideScreen_Text"
+constexpr u32 kText_Texture = game::exe::var::text::Texture;   // "Texture"
+constexpr u32 kText_UV_LURB = game::exe::var::text::UV_LURB;   // "UV_LURB"
+constexpr u32 kText_extratitles = game::exe::var::text::extratitles;   // "extratitles"
+constexpr u32 kText_interface_textures_common_transparent_tg = game::exe::var::text::interface_textures_common_transparent_tg;   // "interface/textures/common/transparent.tga"
+constexpr u32 kText_mws = game::exe::var::text::mws;   // ".mws"
+constexpr u32 kText_subtitles = game::exe::var::text::subtitles;   // "subtitles"
+inline s32& g_CE2348 = global<s32>(game::exe::var::import::user32_MessageBoxA);
+inline Ref<Object_33>& g_F8D394 = global<Ref<Object_33>>(game::exe::var::mission::renderer);
+inline Ref<Object_34>& g_109CEEC = global<Ref<Object_34>>(game::exe::var::mission::fileSystem);
+inline Ref<Object_10>& g_109CF04 = global<Ref<Object_10>>(game::exe::var::application);
 namespace exe {
-inline s32 MovieDecoder_SetVolumeImmediate(Word self, Word a1) { return callVia<s32>(k3_00A4CBD0, 0xA4CBD0, self, {a1}); }
-inline Object_13* GuiWidget_GetSize(Word self) { return call<Object_13*>(0xAA6740, self); }
-inline Object_12* GuiWidget_GetLocalPosition(Word self) { return call<Object_12*>(0xAA67F0, self); }
-inline char* GuiWidget_SetLocalXYAndBounds(Word self, Word a1, Word a2) { return call<char*>(0xAA7D00, self, {a1, a2}); }
-inline GuiText* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiText*>(0xAA7E00, self, {a1, a2}); }
-inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(0xAAA710, self, {a1}); }
-inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return call<s32>(0xAAAED0, self, {a1}); }
-inline GuiText* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiText*>(0xAAB4C0, self, {a1}); }
-inline s32 GuiMovie_BindVideoTextures(Word self) { return call<s32>(0xAAC820, self); }
-inline s32 function_AAE130(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE130, 0xAAE130, 0, {a1, a2, a3}); }
-inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xAAF120, self, edx_, {a1, a2}); }
-inline s32 function_AAF580(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00AAF580, 0xAAF580, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_AAF620(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00AAF620, 0xAAF620, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_AAF820(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00AAF820, 0xAAF820, self, {a1, a2, a3, a4}); }
-inline s32 function_AAFB20(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00AAFB20, 0xAAFB20, self, {a1, a2, a3, a4}); }
-inline s32 GuiMovie_ClearSubtitles(Word self) { return call<s32>(0xAB00C0, self); }
-inline s32 GuiMovie_ResizeSubtitles(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00AB0220, 0xAB0220, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 GuiMovie_ResizeExtratitles(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10) { return callVia<s32>(k3_00AB0350, 0xAB0350, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10}); }
-inline s32 GuiMovie_LoadSubtitles(Word self, Word a1) { return call<s32>(0xAB0520, self, {a1}); }
-inline Object_26* GuiIcon_NativeSizeFromTexture(Word self, Word edx_, Word a1) { return callRegisters<Object_26*>(0xAB17B0, self, edx_, {a1}); }
-inline Object_20* GuiIcon_StateTextureSize(Word self, Word a1, Word a2) { return call<Object_20*>(0xAB27A0, self, {a1, a2}); }
-inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABAED0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABBE50, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline u8 LuaObject_IsNil(Word self) { return call<u8>(0xB65FB0, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline u32 LuaObject_GetString(Word self) { return call<u32>(0xB662B0, self); }
-inline bool LuaReference_GetBooleanOrDefault(Word self, Word a1) { return callVia<bool>(k3_00B662F0, 0xB662F0, self, {a1}); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(0xB66BD0, self); }
-inline char* LuaObject_Destruct(Word self, Word eax_) { return callWith<char*>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67720, self, {a1, a2}); }
-inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<char*>(0xB67800, self, {a1, a2}); }
-inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<LuaObject*>(0xB67980, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(0xB69D40, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, self, {a1}); }
-inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<char*>(0xBD1120, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(0x4261A0, self, {a1, a2}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
+inline s32 MovieDecoder_SetVolumeImmediate(Word self, Word a1) { return callVia<s32>(k3_00A4CBD0, game::exe::fn::other::BSP_MovieDecoder_SetVolumeImmediate, self, {a1}); }
+inline Object_13* GuiWidget_GetSize(Word self) { return call<Object_13*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline Object_12* GuiWidget_GetLocalPosition(Word self) { return call<Object_12*>(game::exe::fn::hud::BSP_GuiWidget_GetLocalPosition, self); }
+inline char* GuiWidget_SetLocalXYAndBounds(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::hud::BSP_GuiWidget_SetLocalXYAndBounds, self, {a1, a2}); }
+inline GuiText* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiText*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(game::exe::fn::menu::readWidget, self, {a1}); }
+inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return call<s32>(game::exe::fn::menu::writeWidget, self, {a1}); }
+inline GuiText* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiText*>(game::exe::fn::widget::clone, self, {a1}); }
+inline s32 GuiMovie_BindVideoTextures(Word self) { return call<s32>(game::exe::fn::render::BSP_GuiMovie_BindVideoTextures, self); }
+inline s32 function_AAE130(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE130, game::exe::fn::menu::fn_AAE130, 0, {a1, a2, a3}); }
+inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00AAF120, game::exe::fn::other::STL_inst_00aaf120, self, edx_, {a1, a2}); }
+inline s32 function_AAF580(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00AAF580, game::exe::fn::menu::fn_AAF580, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_AAF620(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00AAF620, game::exe::fn::menu::fn_AAF620, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_AAF820(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00AAF820, game::exe::fn::menu::fn_AAF820, self, {a1, a2, a3, a4}); }
+inline s32 function_AAFB20(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00AAFB20, game::exe::fn::menu::fn_AAFB20, self, {a1, a2, a3, a4}); }
+inline s32 GuiMovie_ClearSubtitles(Word self) { return call<s32>(game::exe::fn::guiMovie::clearSubtitles, self); }
+inline s32 GuiMovie_ResizeSubtitles(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00AB0220, game::exe::fn::hud::BSP_GuiMovie_ResizeSubtitles, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 GuiMovie_ResizeExtratitles(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10) { return callVia<s32>(k3_00AB0350, game::exe::fn::hud::BSP_GuiMovie_ResizeExtratitles, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10}); }
+inline s32 GuiMovie_LoadSubtitles(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiMovie_LoadSubtitles, self, {a1}); }
+inline Object_26* GuiIcon_NativeSizeFromTexture(Word self, Word edx_, Word a1) { return callRegisters<Object_26*>(game::exe::fn::render::BSP_GuiIcon_NativeSizeFromTexture, self, edx_, {a1}); }
+inline Object_20* GuiIcon_StateTextureSize(Word self, Word a1, Word a2) { return call<Object_20*>(game::exe::fn::render::BSP_GuiIcon_StateTextureSize, self, {a1, a2}); }
+inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setText, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline u8 LuaObject_IsNil(Word self) { return callVia<u8>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline u32 LuaObject_GetString(Word self) { return callVia<u32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline bool LuaReference_GetBooleanOrDefault(Word self, Word a1) { return callVia<bool>(k3_00B662F0, game::exe::fn::script::BSP_LuaReference_GetBooleanOrDefault, self, {a1}); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline char* LuaObject_Destruct(Word self, Word eax_) { return callWith<char*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
+inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 }
 }

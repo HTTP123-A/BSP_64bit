@@ -1,6 +1,7 @@
 // xnetwork42dfd0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork42dfd0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork42dfd0 {
@@ -340,7 +341,7 @@ void STL_Vector_InsertN(Object_3* self, u32, Object_1* object, u32 arg3, Object_
     const u32 value = child_4 ? u32(self->field_C - s32(addressOf(child_4)) >> 2) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 2 : 0;
-    if (u32(0x3fffffff - value2) < arg3) exe::function_688310();
+    if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_688310();
     const s32 value3 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 2 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         auto* child_8 = self->field_8.get();
@@ -361,7 +362,7 @@ void STL_Vector_InsertN(Object_3* self, u32, Object_1* object, u32 arg3, Object_
         return;
     }
     const s32 value6 = value >> 1;
-    auto* bad_alloc_std = u32(0x3fffffff - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(4)) - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
     const s32 value7 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 2 : 0;
     if (addressOf(bad_alloc_std) < u32(value7 + s32(arg3))) {
         const s32 value8 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 2 : 0;
@@ -515,31 +516,43 @@ Object_42* function_BD3CA0(Object_41* self, Object_42* object, s32 arg2, Object_
 }
 
 x32::Rep rows[] = {
-    {0x42DFD0, "lanec_network", "SubmarineCamera_CopyStateIfSameTarget", GAME_MEMBER(SubmarineCamera_CopyStateIfSameTarget)},
-    {0x5198F0, "lanec_network", "BomberView_EnsureCamera", GAME_MEMBER(BomberView_EnsureCamera)},
-    {0x5BCA70, "lanec_network", "function_5BCA70", GAME_STDCALL(function_5BCA70)},
-    {0x659070, "lanec_network", "function_659070", GAME_MEMBER(function_659070)},
-    {0x65B160, "lanec_network", "STL_Tree_Find_65B160", GAME_MEMBER(STL_Tree_Find_65B160)},
-    {0x65CD40, "lanec_network", "STL_Tree_Find_65CD40", GAME_MEMBER(STL_Tree_Find_65CD40)},
-    {0x65EFA0, "lanec_network", "HudSupportManagerScreen_SyncWeaponCursor", GAME_MEMBER(HudSupportManagerScreen_SyncWeaponCursor)},
-    {0x665150, "lanec_network", "STL_List_PushBack", GAME_MEMBER(STL_List_PushBack)},
-    {0x6654C0, "lanec_network", "STL_List_ClearNested", GAME_MEMBER(STL_List_ClearNested)},
-    {0x668480, "lanec_network", "STL_Tree_Construct", GAME_MEMBER(STL_Tree_Construct)},
-    {0x66FC30, "lanec_network", "STL_Map_U16Map_Subscript", GAME_MEMBER(STL_Map_U16Map_Subscript)},
-    {0x687FA0, "lanec_network", "function_687FA0", GAME_CDECL(function_687FA0)},
-    {0x688470, "lanec_network", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x6C48F0, "lanec_network", "function_6C48F0", GAME_MEMBER(function_6C48F0)},
-    {0x744C40, "lanec_network", "function_744C40", GAME_MEMBER(function_744C40)},
-    {0x848D70, "lanec_network", "Shipyard_CopyStockRecord", GAME_MEMBER(Shipyard_CopyStockRecord)},
-    {0x943C00, "lanec_network", "SpawnList_LinkNode", GAME_STDCALL(SpawnList_LinkNode)},
-    {0x9658B0, "lanec_network", "function_9658B0", GAME_MEMBER(function_9658B0)},
-    {0xA4D452, "lanec_network", "function_A4D452", GAME_STDCALL(function_A4D452)},
-    {0xA4D458, "lanec_network", "function_A4D458", GAME_STDCALL(function_A4D458)},
-    {0xA94AB0, "lanec_network", "function_A94AB0", GAME_MEMBER(function_A94AB0)},
-    {0xA9AF60, "lanec_network", "function_A9AF60", GAME_MEMBER(function_A9AF60)},
-    {0xA9B430, "lanec_network", "function_A9B430", GAME_MEMBER(function_A9B430)},
-    {0xBD3CA0, "lanec_network", "function_BD3CA0", GAME_MEMBER(function_BD3CA0)},
+    {EXE_ROW(fn::ships::BSP_SubmarineCamera_CopyStateIfSameTarget), "lanec_network", "SubmarineCamera_CopyStateIfSameTarget", GAME_MEMBER(SubmarineCamera_CopyStateIfSameTarget)},
+    {EXE_ROW(fn::weaponGroups::bomberCamera), "lanec_network", "BomberView_EnsureCamera", GAME_MEMBER(BomberView_EnsureCamera)},
+    {EXE_ROW(fn::network::function_5BCA70), "lanec_network", "function_5BCA70", GAME_STDCALL(function_5BCA70)},
+    {EXE_ROW(fn::menu::fn_659070), "lanec_network", "function_659070", GAME_MEMBER(function_659070)},
+    {EXE_ROW(fn::other::STL_Tree_Find_0065B160), "lanec_network", "STL_Tree_Find_65B160", GAME_MEMBER(STL_Tree_Find_65B160)},
+    {EXE_ROW(fn::other::STL_Tree_Find_0065CD40), "lanec_network", "STL_Tree_Find_65CD40", GAME_MEMBER(STL_Tree_Find_65CD40)},
+    {EXE_ROW(fn::network::HudSupportManagerScreen_SyncWeaponCursor), "lanec_network", "HudSupportManagerScreen_SyncWeaponCursor", GAME_MEMBER(HudSupportManagerScreen_SyncWeaponCursor)},
+    {EXE_ROW(fn::other::STL_List_PushBack_00665150), "lanec_network", "STL_List_PushBack", GAME_MEMBER(STL_List_PushBack)},
+    {EXE_ROW(fn::other::STL_List_ClearNested_006654C0), "lanec_network", "STL_List_ClearNested", GAME_MEMBER(STL_List_ClearNested)},
+    {EXE_ROW(fn::other::STL_Tree_Construct_00668480), "lanec_network", "STL_Tree_Construct", GAME_MEMBER(STL_Tree_Construct)},
+    {EXE_ROW(fn::script::STL_Map_U16Map_Subscript_0066fc30), "lanec_network", "STL_Map_U16Map_Subscript", GAME_MEMBER(STL_Map_U16Map_Subscript)},
+    {EXE_ROW(fn::network::fn_687FA0), "lanec_network", "function_687FA0", GAME_CDECL(function_687FA0)},
+    {EXE_ROW(fn::network::STL_Vector_InsertN), "lanec_network", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::planes::removeFromQueue), "lanec_network", "function_6C48F0", GAME_MEMBER(function_6C48F0)},
+    {EXE_ROW(fn::effects::fn_744C40), "lanec_network", "function_744C40", GAME_MEMBER(function_744C40)},
+    {EXE_ROW(fn::ships::BSP_Shipyard_CopyStockRecord), "lanec_network", "Shipyard_CopyStockRecord", GAME_MEMBER(Shipyard_CopyStockRecord)},
+    {EXE_ROW(fn::other::BSP_SpawnList_LinkNode), "lanec_network", "SpawnList_LinkNode", GAME_STDCALL(SpawnList_LinkNode)},
+    {EXE_ROW(fn::script::fn_9658B0), "lanec_network", "function_9658B0", GAME_MEMBER(function_9658B0)},
+    {EXE_ROW(fn::network::fn_A4D452), "lanec_network", "function_A4D452", GAME_STDCALL(function_A4D452)},
+    {EXE_ROW(fn::network::fn_A4D458), "lanec_network", "function_A4D458", GAME_STDCALL(function_A4D458)},
+    {EXE_ROW(fn::camera_and_input::fn_A94AB0), "lanec_network", "function_A94AB0", GAME_MEMBER(function_A94AB0)},
+    {EXE_ROW(fn::network::function_A9AF60), "lanec_network", "function_A9AF60", GAME_MEMBER(function_A9AF60)},
+    {EXE_ROW(fn::network::function_A9B430), "lanec_network", "function_A9B430", GAME_MEMBER(function_A9B430)},
+    {EXE_ROW(fn::network::function_BD3CA0), "lanec_network", "function_BD3CA0", GAME_MEMBER(function_BD3CA0)},
 };
+extern "C" const x32::Fn k3a_00659070 = GAME_MEMBER(function_659070); extern "C" void k3_00659070(x32::Cpu& c) { k3a_00659070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0065B160 = GAME_MEMBER(STL_Tree_Find_65B160); extern "C" void k3_0065B160(x32::Cpu& c) { k3a_0065B160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0065CD40 = GAME_MEMBER(STL_Tree_Find_65CD40); extern "C" void k3_0065CD40(x32::Cpu& c) { k3a_0065CD40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00665150 = GAME_MEMBER(STL_List_PushBack); extern "C" void k3_00665150(x32::Cpu& c) { k3a_00665150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006654C0 = GAME_MEMBER(STL_List_ClearNested); extern "C" void k3_006654C0(x32::Cpu& c) { k3a_006654C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00668480 = GAME_MEMBER(STL_Tree_Construct); extern "C" void k3_00668480(x32::Cpu& c) { k3a_00668480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0066FC30 = GAME_MEMBER(STL_Map_U16Map_Subscript); extern "C" void k3_0066FC30(x32::Cpu& c) { k3a_0066FC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00687FA0 = GAME_CDECL(function_687FA0); extern "C" void k3_00687FA0(x32::Cpu& c) { k3a_00687FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00744C40 = GAME_MEMBER(function_744C40); extern "C" void k3_00744C40(x32::Cpu& c) { k3a_00744C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00943C00 = GAME_STDCALL(SpawnList_LinkNode); extern "C" void k3_00943C00(x32::Cpu& c) { k3a_00943C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009658B0 = GAME_MEMBER(function_9658B0); extern "C" void k3_009658B0(x32::Cpu& c) { k3a_009658B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A94AB0 = GAME_MEMBER(function_A94AB0); extern "C" void k3_00A94AB0(x32::Cpu& c) { k3a_00A94AB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

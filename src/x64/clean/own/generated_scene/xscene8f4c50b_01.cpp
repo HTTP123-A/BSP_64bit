@@ -37,7 +37,7 @@ at8F4C80:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax);
     word20 = ebp;
-    enter(c, entry - 0x20, edx, 0x8F4C91u);
+    enter(c, entry - 0x20, edx, game::exe::fn::propertyLibraryMap::clearOwnedBags + 0x41);
     memory<u32>(esi + 8) = 0;
 at8F4C98:
     ecx = memory<u32>(esi + 4);
@@ -47,15 +47,15 @@ at8F4C98:
     eax += ebp;
     word24 = eax;
     word28 = ecx;
-    enter(c, entry - 0x28, 0x419CC0u, 0x8F4CABu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::propertyLibraryMap::clearOwnedBags + 0x5B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x28, 0xBD1510u, 0x8F4CB2u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::propertyLibraryMap::clearOwnedBags + 0x62);  // SizedStoragePool_ReturnBlock
 at8F4CB2:
-    word20 = 0xE1754Cu;
-    enter(c, entry - 0x20, memory<u32>(0xCE2218u), 0x8F4CBDu);
-    memory<u32>(0xE17564u) += ebp;
+    word20 = game::exe::var::data::data_E1754C;
+    enter(c, entry - 0x20, memory<u32>(game::exe::var::imports::enterCriticalSection), game::exe::fn::propertyLibraryMap::clearOwnedBags + 0x6D);
+    memory<u32>(game::exe::var::data::data_E17564) += ebp;
     edi = memory<u32>(esi + 0x10);
-    eax = memory<u32>(0xE17568u);
+    eax = memory<u32>(game::exe::var::data::data_E17568);
     ecx = memory<u32>(eax + edi * 4);
     esi -= ecx;
     eax = 0x66666667u;
@@ -67,12 +67,12 @@ at8F4CB2:
     edx = memory<u16>(ecx + 0x580);
     memory<u16>(ecx + edx * 2 + 0x500) = u16(u16(eax));
     memory<u16>(ecx + 0x580) = u16(memory<u16>(ecx + 0x580) + u16(ebp));
-    if (edi >= memory<u32>(0xE17574u)) goto at8F4D05;
-    memory<u32>(0xE17574u) = edi;
+    if (edi >= memory<u32>(game::exe::var::data::data_E17574)) goto at8F4D05;
+    memory<u32>(game::exe::var::data::data_E17574) = edi;
 at8F4D05:
-    memory<u32>(0xE17564u) -= ebp;
-    word20 = 0xE1754Cu;
-    enter(c, entry - 0x20, memory<u32>(0xCE2210u), 0x8F4D16u);
+    memory<u32>(game::exe::var::data::data_E17564) -= ebp;
+    word20 = game::exe::var::data::data_E1754C;
+    enter(c, entry - 0x20, memory<u32>(game::exe::var::imports::leaveCriticalSection), game::exe::fn::propertyLibraryMap::clearOwnedBags + 0xC6);
     { const u32 result = u32(ebx); zero = result == 0; }
     esi = ebx;
     if (!zero) goto at8F4C80;
@@ -93,7 +93,7 @@ at8F4D24:
 }
 
 x32::Rep rows[] = {
-    {0x8F4C50, "auto_scene", "PropertyLibraryMap_ClearOwnedBags", enter_8F4C50},
+    {s32(game::exe::fn::propertyLibraryMap::clearOwnedBags), "auto_scene", "PropertyLibraryMap_ClearOwnedBags", enter_8F4C50},
 };
 const bool installed = install(rows);
 }  // namespace

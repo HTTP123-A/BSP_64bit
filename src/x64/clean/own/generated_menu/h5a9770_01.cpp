@@ -11,7 +11,7 @@ void HudMapScreen_AcquireConeModel(HudMapScreen* self, Matrix* matrix, float x2,
     struct { Object_4 part; u8 rest[60]; } local_{};
     Object_4& local = local_.part;
     if (!child_4 || s32(object->field_8.address - addressOf(child_4)) >> 2 == 0) {
-        local.field_0 = floatOf(exe::HudMap_CreateConeModel(0x459c4000, x6));
+        local.field_0 = floatOf(exe::HudMap_CreateConeModel(s32(floatBits(5e+03f)), x6));
         exe::STL_CheckedDwordVector_Append(object, &local);
     }
     for (;;) {
@@ -177,7 +177,7 @@ void HudMapScreen_AcquireConeModel(HudMapScreen* self, Matrix* matrix, float x2,
 }
 
 x32::Rep rows[] = {
-    {0x5A9770, "auto_menu", "HudMapScreen_AcquireConeModel", GAME_MEMBER(HudMapScreen_AcquireConeModel)},
+    {EXE_ROW(fn::models::BSP_HudMapScreen_AcquireConeModel), "auto_menu", "HudMapScreen_AcquireConeModel", GAME_MEMBER(HudMapScreen_AcquireConeModel)},
 };
 const bool installed = install(rows);
 }  // namespace

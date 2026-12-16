@@ -38,8 +38,8 @@ void SoundSampleOptions_Destruct(SoundSampleOptions* self) {
 }
 
 x32::Rep rows[] = {
-    {0x93FD00, "auto_sound", "SoundSampleParameters_Assign", GAME_MEMBER(SoundSampleParameters_Assign)},
-    {0x93FDB0, "auto_sound", "SoundSampleOptions_Destruct", GAME_MEMBER(SoundSampleOptions_Destruct)},
+    {EXE_ROW(fn::sound::BSP_SoundSampleParameters_Assign), "auto_sound", "SoundSampleParameters_Assign", GAME_MEMBER(SoundSampleParameters_Assign)},
+    {EXE_ROW(fn::sound::SoundSampleOptions_Destruct), "auto_sound", "SoundSampleOptions_Destruct", GAME_MEMBER(SoundSampleOptions_Destruct)},
 };
 extern "C" const x32::Fn k3a_0093FD00 = GAME_MEMBER(SoundSampleParameters_Assign); extern "C" void k3_0093FD00(x32::Cpu& c) { k3a_0093FD00(c); }   // K3 direct target
 const bool installed = install(rows);

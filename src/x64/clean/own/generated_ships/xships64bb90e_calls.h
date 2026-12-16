@@ -5,15 +5,15 @@
 #include "xships64bb90e_types.h"
 
 namespace game::xships64bb90e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kText_environment_environment_unavailable_fsb = 0xCF5E68;   // "environment/environment_unavailable.fsb"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<SoundSampleCache>& g_F8BBE8 = global<Ref<SoundSampleCache>>(0xF8BBE8);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kText_environment_environment_unavailable_fsb = game::exe::var::text::environment_environment_unavailable_fsb;   // "environment/environment_unavailable.fsb"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<SoundSampleCache>& g_F8BBE8 = global<Ref<SoundSampleCache>>(game::exe::var::data::soundSamples);
 namespace exe {
-inline Ref<Object_10>* SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return call<Ref<Object_10>*>(0xA83FD0, self, {a1, a2}); }
-inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(0xAA6750, self, {a1}); }
-inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline Ref<Object_7>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_7>*>(k3_00870CD0, 0x870CD0, self, edx_, {a1}); }
+inline Ref<Object_10>* SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return call<Ref<Object_10>*>(game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, self, {a1, a2}); }
+inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(game::exe::fn::widget::place, self, {a1}); }
+inline s32 FrontEndScreen_Register(Word self) { return callVia<s32>(k3_004F71D0, game::exe::fn::weaponGroups::beginScreen, self); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline Ref<Object_7>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_7>*>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }
 }
 }

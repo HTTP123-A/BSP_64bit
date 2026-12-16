@@ -278,18 +278,18 @@ void MovieCameraTrack_GetKeyTimeSpan(MovieCameraTrack* self, float* to, float* t
 }
 
 x32::Rep rows[] = {
-    {0x795D90, "auto_menu", "MovieCameraKeyframe_ConvertAnchorSpace", GAME_MEMBER(MovieCameraKeyframe_ConvertAnchorSpace)},
-    {0x796EE0, "auto_menu", "function_796EE0", GAME_MEMBER(function_796EE0)},
-    {0x797980, "auto_menu", "MovieCameraTrack_HasActiveKeyForEntity", GAME_MEMBER(MovieCameraTrack_HasActiveKeyForEntity)},
-    {0x797A00, "auto_menu", "MovieCameraTrack_SyncTimeToCurrentKey", GAME_MEMBER(MovieCameraTrack_SyncTimeToCurrentKey)},
-    {0x797AF0, "auto_menu", "MovieCameraTrack_AdvanceCurrentKey", GAME_MEMBER(MovieCameraTrack_AdvanceCurrentKey)},
-    {0x797C60, "auto_menu", "MovieCameraTrack_FindKeyById", GAME_MEMBER(MovieCameraTrack_FindKeyById)},
-    {0x797CD0, "auto_menu", "function_797CD0", GAME_MEMBER(function_797CD0)},
-    {0x797D20, "auto_menu", "MovieCameraTrack_FirstActiveKeyEntity", GAME_MEMBER(MovieCameraTrack_FirstActiveKeyEntity)},
-    {0x797DA0, "auto_menu", "MovieCameraTrack_ResetCuesAfterRewind", GAME_MEMBER(MovieCameraTrack_ResetCuesAfterRewind)},
-    {0x797E40, "auto_menu", "MovieCameraTrack_ForwardToKeyModifiers", GAME_MEMBER(MovieCameraTrack_ForwardToKeyModifiers)},
-    {0x797ED0, "auto_menu", "MovieCameraTrack_TickActiveKeys", GAME_MEMBER(MovieCameraTrack_TickActiveKeys)},
-    {0x797F50, "auto_menu", "MovieCameraTrack_GetKeyTimeSpan", GAME_MEMBER(MovieCameraTrack_GetKeyTimeSpan)},
+    {EXE_ROW(fn::menu::MovieCameraKeyframe_ConvertAnchorSpace), "auto_menu", "MovieCameraKeyframe_ConvertAnchorSpace", GAME_MEMBER(MovieCameraKeyframe_ConvertAnchorSpace)},
+    {EXE_ROW(fn::menu::function_796EE0), "auto_menu", "function_796EE0", GAME_MEMBER(function_796EE0)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_HasActiveKeyForEntity), "auto_menu", "MovieCameraTrack_HasActiveKeyForEntity", GAME_MEMBER(MovieCameraTrack_HasActiveKeyForEntity)},
+    {EXE_ROW(fn::menu::MovieCameraTrack_SyncTimeToCurrentKey), "auto_menu", "MovieCameraTrack_SyncTimeToCurrentKey", GAME_MEMBER(MovieCameraTrack_SyncTimeToCurrentKey)},
+    {EXE_ROW(fn::menu::MovieCameraTrack_AdvanceCurrentKey), "auto_menu", "MovieCameraTrack_AdvanceCurrentKey", GAME_MEMBER(MovieCameraTrack_AdvanceCurrentKey)},
+    {EXE_ROW(fn::menu::MovieCameraTrack_FindKeyById), "auto_menu", "MovieCameraTrack_FindKeyById", GAME_MEMBER(MovieCameraTrack_FindKeyById)},
+    {EXE_ROW(fn::menu::function_797CD0), "auto_menu", "function_797CD0", GAME_MEMBER(function_797CD0)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_FirstActiveKeyEntity), "auto_menu", "MovieCameraTrack_FirstActiveKeyEntity", GAME_MEMBER(MovieCameraTrack_FirstActiveKeyEntity)},
+    {EXE_ROW(fn::menu::MovieCameraTrack_ResetCuesAfterRewind), "auto_menu", "MovieCameraTrack_ResetCuesAfterRewind", GAME_MEMBER(MovieCameraTrack_ResetCuesAfterRewind)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_ForwardToKeyModifiers), "auto_menu", "MovieCameraTrack_ForwardToKeyModifiers", GAME_MEMBER(MovieCameraTrack_ForwardToKeyModifiers)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_TickActiveKeys), "auto_menu", "MovieCameraTrack_TickActiveKeys", GAME_MEMBER(MovieCameraTrack_TickActiveKeys)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_GetKeyTimeSpan), "auto_menu", "MovieCameraTrack_GetKeyTimeSpan", GAME_MEMBER(MovieCameraTrack_GetKeyTimeSpan)},
 };
 extern "C" const x32::Fn k3a_00797980 = GAME_MEMBER(MovieCameraTrack_HasActiveKeyForEntity); extern "C" void k3_00797980(x32::Cpu& c) { k3a_00797980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00797D20 = GAME_MEMBER(MovieCameraTrack_FirstActiveKeyEntity); extern "C" void k3_00797D20(x32::Cpu& c) { k3a_00797D20(c); }   // K3 direct target

@@ -361,17 +361,17 @@ void TrafficRuntime_KillAllMembers(TrafficRuntime* self) {
 }
 
 x32::Rep rows[] = {
-    {0x484A10, "auto_scene", "QuadTree_ResetCell", GAME_MEMBER(QuadTree_ResetCell)},
-    {0x484AE0, "auto_scene", "QuadTree_CollectNodes", GAME_MEMBER(QuadTree_CollectNodes)},
-    {0x4872D0, "auto_scene", "ListNode_RemoveChild", GAME_MEMBER(ListNode_RemoveChild)},
-    {0x487380, "auto_scene", "ClassEntity37_DestructBase", GAME_MEMBER(ClassEntity37_DestructBase)},
-    {0x487470, "auto_scene", "SceneTrafficRuntime_RemapSideTemplates", GAME_MEMBER(SceneTrafficRuntime_RemapSideTemplates)},
-    {0x4879B0, "auto_scene", "TrafficBounds_IsInView", GAME_MEMBER(TrafficBounds_IsInView)},
-    {0x4881F0, "auto_scene", "Manager21D0_DeleteKind1And2Objects", GAME_MEMBER(Manager21D0_DeleteKind1And2Objects)},
-    {0x489760, "auto_scene", "SceneNode_SetPositionAndInvalidate", GAME_MEMBER(SceneNode_SetPositionAndInvalidate)},
-    {0x4897B0, "auto_scene", "SceneNode_SetMatrixAndInvalidate", GAME_MEMBER(SceneNode_SetMatrixAndInvalidate)},
-    {0x489DD0, "auto_scene", "ListNode_Destruct", GAME_MEMBER(ListNode_Destruct)},
-    {0x48A5A0, "auto_scene", "TrafficRuntime_KillAllMembers", GAME_MEMBER(TrafficRuntime_KillAllMembers)},
+    {EXE_ROW(fn::other::BSP_QuadTree_ResetCell), "auto_scene", "QuadTree_ResetCell", GAME_MEMBER(QuadTree_ResetCell)},
+    {EXE_ROW(fn::other::BSP_QuadTree_CollectNodes), "auto_scene", "QuadTree_CollectNodes", GAME_MEMBER(QuadTree_CollectNodes)},
+    {EXE_ROW(fn::other::BSP_ListNode_RemoveChild), "auto_scene", "ListNode_RemoveChild", GAME_MEMBER(ListNode_RemoveChild)},
+    {EXE_ROW(fn::other::BSP_ClassEntity37_DestructBase), "auto_scene", "ClassEntity37_DestructBase", GAME_MEMBER(ClassEntity37_DestructBase)},
+    {EXE_ROW(fn::other::BSP_SceneTrafficRuntime_RemapSideTemplates), "auto_scene", "SceneTrafficRuntime_RemapSideTemplates", GAME_MEMBER(SceneTrafficRuntime_RemapSideTemplates)},
+    {EXE_ROW(fn::scene::trafficCell), "auto_scene", "TrafficBounds_IsInView", GAME_MEMBER(TrafficBounds_IsInView)},
+    {EXE_ROW(fn::other::BSP_Manager21D0_DeleteKind1And2Objects), "auto_scene", "Manager21D0_DeleteKind1And2Objects", GAME_MEMBER(Manager21D0_DeleteKind1And2Objects)},
+    {EXE_ROW(fn::planes::setPlace), "auto_scene", "SceneNode_SetPositionAndInvalidate", GAME_MEMBER(SceneNode_SetPositionAndInvalidate)},
+    {EXE_ROW(fn::scene::SceneNode_SetMatrixAndInvalidate), "auto_scene", "SceneNode_SetMatrixAndInvalidate", GAME_MEMBER(SceneNode_SetMatrixAndInvalidate)},
+    {EXE_ROW(fn::other::BSP_ListNode_Destruct), "auto_scene", "ListNode_Destruct", GAME_MEMBER(ListNode_Destruct)},
+    {EXE_ROW(fn::other::BSP_TrafficRuntime_KillAllMembers), "auto_scene", "TrafficRuntime_KillAllMembers", GAME_MEMBER(TrafficRuntime_KillAllMembers)},
 };
 extern "C" const x32::Fn k3a_00484A10 = GAME_MEMBER(QuadTree_ResetCell); extern "C" void k3_00484A10(x32::Cpu& c) { k3a_00484A10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00484AE0 = GAME_MEMBER(QuadTree_CollectNodes); extern "C" void k3_00484AE0(x32::Cpu& c) { k3a_00484AE0(c); }   // K3 direct target

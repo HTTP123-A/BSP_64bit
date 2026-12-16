@@ -127,7 +127,7 @@ void Profile::read(const Archive& archive) {
 
 // ---- requests to the storage
 namespace {
-enum { kOnFirstFileOpen = 0x7FA670, kOnProfileOpen = 0x7FA120 };
+enum { kOnFirstFileOpen = ::game::exe::fn::playerProfile::onStorageWriteComplete, kOnProfileOpen = ::game::exe::fn::mission::onProfileOpen };
 // the storage is open for the first of two files: settings, then the profile
 void onFirstFileOpen() {
     if (storage().result == Storage::kFailed) {

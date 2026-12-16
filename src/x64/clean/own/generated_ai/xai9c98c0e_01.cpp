@@ -88,7 +88,7 @@ BotTaskRetreat* BotTaskRetreat_Construct(BotTaskRetreat* self, BotTask* bot) {
     exe::BotTask_ConstructBase(self, bot, 9);
     auto* botApproachRetreat = as<BotApproachRetreat>(advance(self, 1016));
     exe::BotApproachRetreat_Construct(botApproachRetreat, bot);
-    self->field_0 = 0xd20f60;
+    self->field_0 = game::exe::var::rdata::rdata_D20F60;
     at<s32>(botApproachRetreat, 0) = kTable_BotTaskRetreat;
     self->field_464.profileWord00 = kTable_BotTaskRetreat_;
     self->field_55C = 1.0f;
@@ -104,14 +104,14 @@ BotTaskRetreat* BotTaskRetreat_Construct(BotTaskRetreat* self, BotTask* bot) {
 
 // 9C9E20
 s32 BotTaskRetreat_CommandClass() {
-    return 0xe08f90;
+    return s32(game::exe::var::ai::returnToMap);
 }
 
 // 9C9E30
 s32 BotTaskRetreat_StillValid(BotTaskRetreat* self) {
     auto* child_404 = self->field_404.get();
     if (!child_404) return 2;
-    return exe::WeaponDirector_CurrentCommand(callVirtual<WeaponDirector*>(child_404, 69)) == 0xe08f90;
+    return exe::WeaponDirector_CurrentCommand(callVirtual<WeaponDirector*>(child_404, 69)) == game::exe::var::ai::returnToMap;
 }
 
 // 9C9EA0
@@ -162,18 +162,18 @@ void enter_9C9A80(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskRetreat_Destr
 void enter_9C9EA0(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskRetreat_InsideEnterZone(incoming<BotTaskRetreat*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x9C98C0, "auto_ai", "BotStateRetreatEnterZone_Tick", GAME_MEMBER(BotStateRetreatEnterZone_Tick)},
-    {0x9C9A80, "auto_ai", "BotTaskRetreat_DestructApproachBlock", enter_9C9A80},
-    {0x9C9BB0, "auto_ai", "BotApproachRetreat_Construct", GAME_MEMBER(BotApproachRetreat_Construct)},
-    {0x9C9CD0, "auto_ai", "function_9C9CD0", GAME_MEMBER(function_9C9CD0)},
-    {0x9C9D00, "auto_ai", "BotTaskRetreat_Construct", GAME_MEMBER(BotTaskRetreat_Construct)},
-    {0x9C9E20, "auto_ai", "BotTaskRetreat_CommandClass", GAME_STDCALL(BotTaskRetreat_CommandClass)},
-    {0x9C9E30, "auto_ai", "BotTaskRetreat_StillValid", GAME_MEMBER(BotTaskRetreat_StillValid)},
-    {0x9C9EA0, "auto_ai", "BotTaskRetreat_InsideEnterZone", enter_9C9EA0},
-    {0x9CA0A0, "auto_ai", "BotTaskRetreat_Slot4C", GAME_MEMBER(BotTaskRetreat_Slot4C)},
-    {0x9CA1A0, "auto_ai", "BotTaskRetreat_DestructBody", GAME_MEMBER(BotTaskRetreat_DestructBody)},
-    {0x9CA200, "auto_ai", "BotTaskRetreat_Describe", GAME_MEMBER(BotTaskRetreat_Describe)},
-    {0x9CA2B0, "auto_ai", "BotTask_MakeRetreat", GAME_MEMBER(BotTask_MakeRetreat)},
+    {EXE_ROW(fn::ai::BotStateRetreatEnterZone_Tick), "auto_ai", "BotStateRetreatEnterZone_Tick", GAME_MEMBER(BotStateRetreatEnterZone_Tick)},
+    {s32(game::exe::fn::ai::BSP_BotTaskRetreat_DestructApproachBlock), "auto_ai", "BotTaskRetreat_DestructApproachBlock", enter_9C9A80},
+    {EXE_ROW(fn::other::BSP_BotApproachRetreat_Construct), "auto_ai", "BotApproachRetreat_Construct", GAME_MEMBER(BotApproachRetreat_Construct)},
+    {EXE_ROW(fn::ai::function_9C9CD0), "auto_ai", "function_9C9CD0", GAME_MEMBER(function_9C9CD0)},
+    {EXE_ROW(fn::ai::BSP_BotTaskRetreat_Construct), "auto_ai", "BotTaskRetreat_Construct", GAME_MEMBER(BotTaskRetreat_Construct)},
+    {EXE_ROW(fn::ai::BotTaskRetreat_CommandClass), "auto_ai", "BotTaskRetreat_CommandClass", GAME_STDCALL(BotTaskRetreat_CommandClass)},
+    {EXE_ROW(fn::ai::BotTaskRetreat_StillValid), "auto_ai", "BotTaskRetreat_StillValid", GAME_MEMBER(BotTaskRetreat_StillValid)},
+    {s32(game::exe::fn::ai::BSP_BotTaskRetreat_InsideEnterZone), "auto_ai", "BotTaskRetreat_InsideEnterZone", enter_9C9EA0},
+    {EXE_ROW(fn::ai::BotTaskRetreat_Slot4C), "auto_ai", "BotTaskRetreat_Slot4C", GAME_MEMBER(BotTaskRetreat_Slot4C)},
+    {EXE_ROW(fn::ai::BSP_BotTaskRetreat_DestructBody), "auto_ai", "BotTaskRetreat_DestructBody", GAME_MEMBER(BotTaskRetreat_DestructBody)},
+    {EXE_ROW(fn::ai::BotTaskRetreat_Describe), "auto_ai", "BotTaskRetreat_Describe", GAME_MEMBER(BotTaskRetreat_Describe)},
+    {EXE_ROW(fn::ai::BSP_BotTask_MakeRetreat), "auto_ai", "BotTask_MakeRetreat", GAME_MEMBER(BotTask_MakeRetreat)},
 };
 extern "C" const x32::Fn k3a_009C9BB0 = GAME_MEMBER(BotApproachRetreat_Construct); extern "C" void k3_009C9BB0(x32::Cpu& c) { k3a_009C9BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009C9D00 = GAME_MEMBER(BotTaskRetreat_Construct); extern "C" void k3_009C9D00(x32::Cpu& c) { k3a_009C9D00(c); }   // K3 direct target

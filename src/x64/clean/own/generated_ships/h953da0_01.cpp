@@ -20,7 +20,7 @@ bool Unit_SetInferiorFailureProperty(DummyTargetVehicle* self, Object_2* object,
 }
 
 x32::Rep rows[] = {
-    {0x953DA0, "auto_ships", "Unit_SetInferiorFailureProperty", GAME_MEMBER(Unit_SetInferiorFailureProperty)},
+    {EXE_ROW(fn::units::beginFailure), "auto_ships", "Unit_SetInferiorFailureProperty", GAME_MEMBER(Unit_SetInferiorFailureProperty)},
 };
 const bool installed = install(rows);
 }  // namespace

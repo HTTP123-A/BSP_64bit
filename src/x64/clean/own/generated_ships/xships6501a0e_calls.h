@@ -5,15 +5,15 @@
 #include "xships6501a0e_types.h"
 
 namespace game::xships6501a0e {
-constexpr u32 kTable_HudSubmarineScreen = 0xCF61D4;   // table of functions
-constexpr u32 kTable_SubmarineCamera = 0xCF6250;   // table of functions
-constexpr u32 kTable_SubmarineCamera_ = 0xCF6238;   // table of functions
-constexpr u32 kTable_SubmarineCamera__ = 0xCF6230;   // table of functions
-constexpr u32 kTable_SubmarineCamera___ = 0xCF6218;   // table of functions
+constexpr u32 kTable_HudSubmarineScreen = game::exe::var::rdata::rdata_CF61D4;   // table of functions
+constexpr u32 kTable_SubmarineCamera = game::exe::var::rdata::rdata_CF6250;   // table of functions
+constexpr u32 kTable_SubmarineCamera_ = game::exe::var::rdata::rdata_CF6238;   // table of functions
+constexpr u32 kTable_SubmarineCamera__ = game::exe::var::rdata::rdata_CF6230;   // table of functions
+constexpr u32 kTable_SubmarineCamera___ = game::exe::var::rdata::rdata_CF6218;   // table of functions
 namespace exe {
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(0xAA31F0, self, {a1}); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 FrontEndScreen_Destruct(Word self) { return call<s32>(0x4F71A0, self); }
-inline s32 ShipCamera_ConstructBase(Word self) { return callVia<s32>(k3_00519290, 0x519290, self); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
+inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
+inline s32 ShipCamera_ConstructBase(Word self) { return callVia<s32>(k3_00519290, game::exe::fn::ships::BSP_ShipCamera_ConstructBase, self); }
 }
 }

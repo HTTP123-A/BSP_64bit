@@ -4,16 +4,15 @@
 
 namespace game::ocean {
 namespace {
-constexpr u32 kBaseTable = 0xD63E34, kTable = 0xD64168;
 constexpr std::string_view kPassName = "X";
 
 VertexStream* shownStream(HeightGenerator* self) { return self->streams[self->shown].get(); }
 Texture* target(HeightGenerator* self, u32 number) { return self->targets[number].get(); }
 void setWaveScale(HeightGenerator* self, const Vec3* scale) { self->waveScale = *scale; }
-u32 sharp(u32 size) { return global<u32>(calls::kSharpness) * size; }
+u32 sharp(u32 size) { return global<u32>(::game::exe::var::ocean::sharpness) * size; }
 void setViewportSize(HeightGenerator* self, u32 width, u32 height) {
     const Size size{sharp(width), sharp(height)};
-    call(calls::kViewportSize, call(calls::kViewport, self->heightCamera), {&size});
+    call(::game::exe::fn::render::viewportSize, call(::game::exe::fn::render::viewport, self->heightCamera), {&size});
 }
 
 // ---- every frame
@@ -28,8 +27,8 @@ void copyField(HeightGenerator* self) {
 void lookDown(Camera* camera) {                                           // from very high, so that the picture is flat
     Matrix memory;
     const Vec3 eye{0, 100000, 0}, middle{0, 0, 0};
-    call(calls::kSetProjection, camera, {call(calls::kPerspective, &memory, {1.57079637f, 1.0f, 1000.0f, 100000.0f})});
-    call(calls::kSetView, camera, {callRegisters(calls::kLookAt, &memory, &eye, {&middle, 0.0f, 0.0f, 1.0f})});
+    call(::game::exe::fn::render::setProjection, camera, {call(::game::exe::fn::cameraInput::perspective, &memory, {1.57079637f, 1.0f, 1000.0f, 100000.0f})});
+    call(::game::exe::fn::render::setView, camera, {callRegisters(::game::exe::fn::cameraInput::lookAt, &memory, &eye, {&middle, 0.0f, 0.0f, 1.0f})});
 }
 void render(HeightGenerator* self, Texture* waves, Camera* eye) {
     self->eye = placeOf(eye);
@@ -43,13 +42,13 @@ void render(HeightGenerator* self, Texture* waves, Camera* eye) {
 
     const Matrix toClip{{{2, 0, 0}, 0}, {{0, -2, 0}, 0}, {{0, 0, 1}, 0}, {{-1, 1, 0}, 1}};
     Matrix projection;
-    call(calls::kMultiply, &self->field->projector, {&projection, &toClip});
-    call(calls::kSetProjection, wavesCamera, {&projection});
+    call(::game::exe::fn::ship::multiplied, &self->field->projector, {&projection, &toClip});
+    call(::game::exe::fn::render::setProjection, wavesCamera, {&projection});
     setPlace(wavesCamera, placeOf(eye));
-    call(calls::kSetProjection, heightCamera, {call(calls::kProjection, eye)});
-    call(calls::kSetView, heightCamera, {call(calls::kView, eye)});
+    call(::game::exe::fn::render::setProjection, heightCamera, {call(::game::exe::fn::render::projection, eye)});
+    call(::game::exe::fn::render::setView, heightCamera, {call(::game::exe::fn::cameraInput::viewOfCamera, eye)});
     drawScene(self->heightScene.get(), heightCamera, self->heightTargets.get(), kPassName);
-    call(calls::kSetProjection, heightCamera, {&projection});
+    call(::game::exe::fn::render::setProjection, heightCamera, {&projection});
     setPlace(heightCamera, placeOf(eye));
     if (self->vertexHeights) {
         setTexture(self->vertexMaterial.get(), 0, self->targets[0].get());
@@ -60,7 +59,7 @@ void render(HeightGenerator* self, Texture* waves, Camera* eye) {
 }
 void readBack(HeightGenerator* self) {                                    // for cards whose vertex shaders cannot read a texture
     constexpr u32 kReadOnly = 0x10;
-    call(calls::kCopyTarget, renderer(), {self->vertexSurface, self->copySurface});
+    call(::game::exe::fn::render::copyTarget, renderer(), {self->vertexSurface, self->copySurface});
     const LockedPixels from = self->copySurface->lock(kReadOnly);
     VertexStream* stream = shownStream(self);
     void* to = stream->lock(0, 0, 0);
@@ -78,16 +77,16 @@ void createStreams(HeightGenerator* self, u32 width, u32 height) {
     letGo(format);
 }
 void resize(HeightGenerator* self, u32 width, u32 height) {
-    const u32 sharpness = global<u32>(calls::kSharpnessToo);
-    for (auto& texture : self->targets) call(calls::kSetTextureSize, texture, {sharpness * width, sharpness * height});
-    call(calls::kSetTextureSize, self->copy, {width, height});
-    call(calls::kSetTextureSize, self->vertexHeights, {width, height});
+    const u32 sharpness = global<u32>(::game::exe::var::ocean::sharpnessToo);
+    for (auto& texture : self->targets) call(::game::exe::fn::render::setTextureSize, texture, {sharpness * width, sharpness * height});
+    call(::game::exe::fn::render::setTextureSize, self->copy, {width, height});
+    call(::game::exe::fn::render::setTextureSize, self->vertexHeights, {width, height});
     createStreams(self, width, height);
     setViewportSize(self, width, height);
 }
 HeightGenerator* constructBase(HeightGenerator* self, WaveField* field, u32 width, u32 height, const Vec4* look) {
     std::memset(static_cast<void*>(self), 0, sizeof(HeightGenerator));
-    self->table = kBaseTable;
+    self->table = ::game::exe::vtable::HeightsBase;
     self->users = 1;
     setRef(self->field, field);
     self->look = *look;
@@ -103,12 +102,12 @@ HeightGenerator* constructBase(HeightGenerator* self, WaveField* field, u32 widt
     adopt(self->waves, r->texture({128, 128}, 1, kColour8, kTarget));
     adopt(self->wavesSurface, self->waves->surface(0));
     createStreams(self, width, height);
-    call(calls::kFillPasses, self, {width, height});
+    call(::game::exe::fn::ocean::fillPasses, self, {width, height});
     return self;
 }
 HeightGenerator* construct(HeightGenerator* self, WaveField* field, u32 width, u32 height, const Vec4* look) {
     constructBase(self, field, width, height, look);
-    self->table = kTable;
+    self->table = ::game::exe::vtable::Heights;
     Surface* first = self->targetSurfaces[0].get();
     Surface* depth = renderer()->depth({first->width(), first->height()}, kDepth24);
     const auto make = [&](Counted<FrameTargets>& place, Surface* colour) {
@@ -125,7 +124,7 @@ HeightGenerator* create(WaveField* field, u32 width, u32 height, const Vec4* loo
     return construct(static_cast<HeightGenerator*>(allocate(sizeof(HeightGenerator))), field, width, height, look);
 }
 void destruct(HeightGenerator* self) {
-    self->table = kBaseTable;
+    self->table = ::game::exe::vtable::HeightsBase;
     clearAll(self->heightTargets, self->vertexTargets, self->blurTargets, self->wavesTargets);
     releaseNode(self->unknown20);
     self->blurScene.set(nullptr);
@@ -148,7 +147,7 @@ void destruct(HeightGenerator* self) {
     releaseNode(self->wavesCamera);
     self->wavesScene.set(nullptr);
     clearAll(self->targets[0], self->targets[1]);
-    call(calls::kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 
 x32::Rep rows[] = {

@@ -31,7 +31,7 @@ BotApproachCloseToShip* BotApproachCloseToShip_ConstructFromStream(BotApproachCl
 }
 
 x32::Rep rows[] = {
-    {0x9A1DC0, "auto_ai", "BotApproachCloseToShip_ConstructFromStream", GAME_MEMBER(BotApproachCloseToShip_ConstructFromStream)},
+    {EXE_ROW(fn::ships::BSP_BotApproachCloseToShip_ConstructFromStream), "auto_ai", "BotApproachCloseToShip_ConstructFromStream", GAME_MEMBER(BotApproachCloseToShip_ConstructFromStream)},
 };
 extern "C" const x32::Fn k3a_009A1DC0 = GAME_MEMBER(BotApproachCloseToShip_ConstructFromStream); extern "C" void k3_009A1DC0(x32::Cpu& c) { k3a_009A1DC0(c); }   // K3 direct target
 const bool installed = install(rows);

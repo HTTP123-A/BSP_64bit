@@ -190,12 +190,12 @@ bool LandingShipClass_IsSlotC12Clear(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x963600, "auto_ships", "ShipClass_DestructBase", GAME_MEMBER(ShipClass_DestructBase)},
-    {0x963B60, "auto_ships", "function_963B60", GAME_STDCALL(function_963B60)},
-    {0x963BE0, "auto_ships", "CruiserClass_GetName", GAME_STDCALL(CruiserClass_GetName)},
-    {0x963C20, "auto_ships", "VehicleClass_ConstructLandingShip", GAME_MEMBER(VehicleClass_ConstructLandingShip)},
-    {0x963C60, "auto_ships", "function_963C60", GAME_STDCALL(function_963C60)},
-    {0x963C70, "auto_ships", "LandingShipClass_IsSlotC12Clear", GAME_MEMBER(LandingShipClass_IsSlotC12Clear)},
+    {EXE_ROW(fn::ships::BSP_ShipClass_DestructBase_00963600), "auto_ships", "ShipClass_DestructBase", GAME_MEMBER(ShipClass_DestructBase)},
+    {EXE_ROW(fn::ships::function_963B60), "auto_ships", "function_963B60", GAME_STDCALL(function_963B60)},
+    {EXE_ROW(fn::ships::CruiserClass_GetName), "auto_ships", "CruiserClass_GetName", GAME_STDCALL(CruiserClass_GetName)},
+    {EXE_ROW(fn::ships::VehicleClass_ConstructLandingShip), "auto_ships", "VehicleClass_ConstructLandingShip", GAME_MEMBER(VehicleClass_ConstructLandingShip)},
+    {EXE_ROW(fn::ships::function_963C60), "auto_ships", "function_963C60", GAME_STDCALL(function_963C60)},
+    {EXE_ROW(fn::ships::LandingShipClass_IsSlotC12Clear), "auto_ships", "LandingShipClass_IsSlotC12Clear", GAME_MEMBER(LandingShipClass_IsSlotC12Clear)},
 };
 extern "C" const x32::Fn k3a_00963600 = GAME_MEMBER(ShipClass_DestructBase); extern "C" void k3_00963600(x32::Cpu& c) { k3a_00963600(c); }   // K3 direct target
 const bool installed = install(rows);

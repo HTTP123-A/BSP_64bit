@@ -71,11 +71,11 @@ inline void setColour(Widget* w, const Colour& colour) { Colour copy = colour; c
 inline s32 kindOf(const Widget* w) { return callVirtual<s32>(w, 23); }
 inline void setActive(Widget* w, bool on) { callVirtual(w, 24, {on}); }
 inline void setFrame(Widget* icon, s32 frame, s32 next = 0, float share = 1.0f) { callVirtual(icon, 34, {frame, next, share}); }       // picture of an icon
-inline void setText(Widget* text, const char* key) { call(calls::kSetText, text, {Text(key), 1}); }
-inline void setTextAt(Widget* text, const char* inGameMemory) { call(calls::kSetText, text, {inGameMemory, 1}); }
-inline Vec3 placeOf(const Widget* w) { alignas(16) Vec3 room; return *call<const Vec3*>(calls::kPlaceOfWidget, w, {&room}); }
-inline s32 selectedRow(const Widget* list) { return call<s32>(calls::kSelectedRow, list); }
-inline void selectRow(Widget* list, s32 row) { call(calls::kSelectRow, list, {row}); }
+inline void setText(Widget* text, const char* key) { call(exe::fn::widget::setText, text, {Text(key), 1}); }
+inline void setTextAt(Widget* text, const char* inGameMemory) { call(exe::fn::widget::setText, text, {inGameMemory, 1}); }
+inline Vec3 placeOf(const Widget* w) { alignas(16) Vec3 room; return *call<const Vec3*>(exe::fn::widget::place, w, {&room}); }
+inline s32 selectedRow(const Widget* list) { return call<s32>(exe::fn::listbox::selectedRow, list); }
+inline void selectRow(Widget* list, s32 row) { call(exe::fn::listbox::selectRow, list, {row}); }
 
 // ---- an observer is told when the object it looks at goes away
 struct Observer {
@@ -86,9 +86,9 @@ struct Observer {
     void construct(u32 ownTable) { *this = {}; table = ownTable; }
 };
 static_assert(sizeof(Observer) == 0x14);
-inline void observe(Observer* observer, void* target) { callRegisters(calls::kObserve, target, observer); }
-inline void stopObserving(Observer* observer, void* target) { callRegisters(calls::kStopObserving, target, observer); }
-inline void observeOnce(Observer* observer, void* target) { if (!callRegisters<bool>(calls::kIsObserving, target, observer)) observe(observer, target); }
+inline void observe(Observer* observer, void* target) { callRegisters(exe::fn::entity::watch, target, observer); }
+inline void stopObserving(Observer* observer, void* target) { callRegisters(exe::fn::entity::watchEnds, target, observer); }
+inline void observeOnce(Observer* observer, void* target) { if (!callRegisters<bool>(exe::fn::entity::isWatching, target, observer)) observe(observer, target); }
 
 // ---- screens
 struct Screen { u32 table; u8 isWanted, isShown, gap06[2]; };
@@ -96,16 +96,16 @@ static_assert(sizeof(Screen) == 8);
 struct WatchingScreen : Screen { Observer observer; };                    // looks at a unit
 static_assert(sizeof(WatchingScreen) == 0x1C);
 using WidgetList = Vector<Ref<Widget>>;                                   // the pages a screen shows and hides
-inline void commitVisibility(Screen* s) { call(calls::kCommitVisibility, s); }
-inline void addPage(WidgetList* pages, const Ref<Widget>* page) { call(calls::kAddPage, pages, {page}); }
+inline void commitVisibility(Screen* s) { call(exe::fn::screen::commitVisibility, s); }
+inline void addPage(WidgetList* pages, const Ref<Widget>* page) { call(exe::fn::gui::addPage, pages, {page}); }
 inline void bindLayout(Screen* s) { callVirtual(s, 5); }
 inline void enter(Screen* s) { callVirtual(s, 6); }
 inline void exit(Screen* s) { callVirtual(s, 7); }
 inline void updateScreen(Screen* s, float seconds) { callVirtual(s, 8, {seconds}); }
 inline void showNow(Screen* s) { s->isWanted = s->isShown = 1; commitVisibility(s); enter(s); }
-inline void openScreen(void* manager, s32 screen, Word argument = 0) { call(calls::kOpenScreen, manager, {screen, argument}); }
-inline void* guiManager() { return call<void*>(calls::kGuiManager, 0); }
-inline void removePage(Widget* page) { call(calls::kRemovePage, guiManager(), {page}); }
+inline void openScreen(void* manager, s32 screen, Word argument = 0) { call(exe::fn::screen::open, manager, {screen, argument}); }
+inline void* guiManager() { return call<void*>(exe::fn::gui::managerOf, 0); }
+inline void removePage(Widget* page) { call(exe::fn::gui::removePage, guiManager(), {page}); }
 void registerScreen(Screen* s);
 void constructScreen(Screen* s, u32 table);
 void destroyScreen(Screen* s);
@@ -116,15 +116,15 @@ inline void* theGame() { return object<void>(exe::var::theGame); }
 template <class T> T& ofGame(u32 offset) { return field<T>(theGame(), offset); }
 inline s32 missionState() { return ofGame<s32>(0x5D4); }
 inline bool isNetworkGame() { return ofGame<s32>(0x1FE4) != 0; }
-inline bool actionPressed(s32 action) { return call<bool>(calls::kActionPressed, theGame(), {action}); }                                // once per press
-inline bool actionRepeats(s32 action) { return call<bool>(calls::kActionRepeats, theGame(), {action}); }                                // once, then again while held
+inline bool actionPressed(s32 action) { return call<bool>(exe::fn::input::actionPressed, theGame(), {action}); }                                // once per press
+inline bool actionRepeats(s32 action) { return call<bool>(exe::fn::input::actionRepeats, theGame(), {action}); }                                // once, then again while held
 inline void* input() { return call<void*>(exe::fn::input::get, 0); }
-inline void setInputContext(s32 context, s32 level) { call(calls::kSetInputContext, input(), {context, level}); }
+inline void setInputContext(s32 context, s32 level) { call(exe::fn::input::setContext, input(), {context, level}); }
 inline Widget* controlledUnit() { return object<Widget>(exe::var::playerObject); }
 inline void* hud() { return object<void>(exe::var::view); }                  // InGameInterface: the screens of a battle
-inline void* mainMenu() { return object<void>(calls::kMainMenu); }
+inline void* mainMenu() { return object<void>(exe::var::menus::main); }
 template <class T = Screen> T* hudScreen(u32 offset) { return field<Ref<T>>(hud(), offset).get(); }
 template <class T = Screen> T* menuScreen(u32 offset) { return field<Ref<T>>(mainMenu(), offset).get(); }
-inline u8* soundRequests() { return call<u8*>(calls::kSoundRequests, 0); }
-inline void setCinematic(bool on, bool a, bool b) { call(calls::kSetCinematic, theGame(), {on, a, b}); }
+inline u8* soundRequests() { return call<u8*>(exe::fn::sound::requests, 0); }
+inline void setCinematic(bool on, bool a, bool b) { call(exe::fn::session::setCinematic, theGame(), {on, a, b}); }
 }  // namespace menu

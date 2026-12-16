@@ -5,20 +5,20 @@
 #include "xweapons6e2a20e_types.h"
 
 namespace game::xweapons6e2a20e {
-constexpr u32 kTable_BombProjectile = 0xCF9438;   // table of functions
-constexpr u32 kTable_BombProjectile_ = 0xCF941C;   // table of functions
-constexpr u32 kTable_BombProjectile__ = 0xCF9414;   // table of functions
-constexpr u32 kTable_BombProjectile___ = 0xCF9410;   // table of functions
-constexpr u32 kTable_BombProjectile____ = 0xCF9408;   // table of functions
-constexpr u32 kText_P_n = 0xCF93F0;   // "P'n"
-constexpr u32 kText_p_n = 0xCF95E0;   // "p'n"
+constexpr u32 kTable_BombProjectile = game::exe::vtable::Bomb;   // table of functions
+constexpr u32 kTable_BombProjectile_ = game::exe::vtable::Bomb_at10;   // table of functions
+constexpr u32 kTable_BombProjectile__ = game::exe::vtable::Bomb_at24;   // table of functions
+constexpr u32 kTable_BombProjectile___ = game::exe::vtable::Bomb_at170;   // table of functions
+constexpr u32 kTable_BombProjectile____ = game::exe::vtable::Bomb_at1E4;   // table of functions
+constexpr u32 kText_P_n = game::exe::vtable::Bomb_step;   // "P'n"
+constexpr u32 kText_p_n = game::exe::vtable::Bomb_at310;   // "p'n"
 namespace exe {
-inline s32 BitCursor_WriteSignedDwordBits(Word self, Word a1, Word a2) { return call<s32>(0x429090, self, {a1, a2}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(0x4290B0, self, {a1}); }
-inline s32 ProjectileShot_Destruct(Word self) { return call<s32>(0x6E25A0, self); }
-inline s32 Gun_SetupFromDescriptor(Word self) { return call<s32>(0x72E6D0, self); }
-inline s32 SessionMessage_WriteExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B480, 0x75B480, self, {a1}); }
-inline s32 UnitOwnerEntity_Destruct(Word self) { return call<s32>(0x77E380, self); }
-inline s32 UnitTickElement_Destruct(Word self) { return call<s32>(0x875490, self); }
+inline s32 BitCursor_WriteSignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429090, game::exe::fn::other::BSP_BitCursor_WriteSignedDwordBits, self, {a1, a2}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 ProjectileShot_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_ProjectileShot_Destruct, self); }
+inline s32 Gun_SetupFromDescriptor(Word self) { return call<s32>(game::exe::fn::gun::setUp, self); }
+inline s32 SessionMessage_WriteExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B480, game::exe::fn::network::BSP_SessionMessage_WriteExtendedHeader, self, {a1}); }
+inline s32 UnitOwnerEntity_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_UnitOwnerEntity_Destruct, self); }
+inline s32 UnitTickElement_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_UnitTickElement_Destruct, self); }
 }
 }

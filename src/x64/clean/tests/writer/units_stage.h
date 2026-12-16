@@ -57,10 +57,10 @@ inline Stage stage(Random& r, u32 unitBytes = 0x1100) {
     s.game->effectRoot.address = addressOf(s.world);
     s.game->scoring.address = addressOf(s.world);
     s.game->sounds.address = addressOf(s.world);
-    global<u32>(units::calls::kGame) = addressOf(s.game);
-    global<u32>(units::calls::kHud) = addressOf(s.hud);
-    global<u32>(units::calls::kWarnings) = addressOf(s.warnings);
-    global<float>(units::calls::kTime) = r.chance(80) ? r.number(2.0f, 900.0f) : 0.5f;
+    global<u32>(::game::exe::var::theGame) = addressOf(s.game);
+    global<u32>(::game::exe::var::view) = addressOf(s.hud);
+    global<u32>(::game::exe::var::missionEvents) = addressOf(s.warnings);
+    global<float>(::game::exe::var::gameTime) = r.chance(80) ? r.number(2.0f, 900.0f) : 0.5f;
     return s;
 }
 inline void functionsOfTheGame() {

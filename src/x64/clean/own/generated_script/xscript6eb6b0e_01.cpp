@@ -53,11 +53,11 @@ LuaVariantPair* LuaVariantPair_CopyConstruct(LuaVariantPair* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6EB6B0, "auto_script", "CatapultClass_ReadLuaFields", GAME_MEMBER(CatapultClass_ReadLuaFields)},
-    {0x6ED890, "auto_script", "LuaVariantMap_KeyLess", GAME_STDCALL(LuaVariantMap_KeyLess)},
-    {0x6EDF00, "auto_script", "LuaVariantVector_PushBack", GAME_MEMBER(LuaVariantVector_PushBack)},
-    {0x6EE040, "auto_script", "MissionLuaVariantMap_DestroyNode", GAME_MEMBER(MissionLuaVariantMap_DestroyNode)},
-    {0x6EE150, "auto_script", "LuaVariantPair_CopyConstruct", GAME_MEMBER(LuaVariantPair_CopyConstruct)},
+    {EXE_ROW(fn::script::CatapultClass_ReadLuaFields), "auto_script", "CatapultClass_ReadLuaFields", GAME_MEMBER(CatapultClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::LuaVariantMap_KeyLess), "auto_script", "LuaVariantMap_KeyLess", GAME_STDCALL(LuaVariantMap_KeyLess)},
+    {EXE_ROW(fn::luaVariantVector::pushBack), "auto_script", "LuaVariantVector_PushBack", GAME_MEMBER(LuaVariantVector_PushBack)},
+    {EXE_ROW(fn::script::BSP_MissionLuaVariantMap_DestroyNode), "auto_script", "MissionLuaVariantMap_DestroyNode", GAME_MEMBER(MissionLuaVariantMap_DestroyNode)},
+    {EXE_ROW(fn::script::LuaVariantPair_CopyConstruct), "auto_script", "LuaVariantPair_CopyConstruct", GAME_MEMBER(LuaVariantPair_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_006EDF00 = GAME_MEMBER(LuaVariantVector_PushBack); extern "C" void k3_006EDF00(x32::Cpu& c) { k3a_006EDF00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006EE040 = GAME_MEMBER(MissionLuaVariantMap_DestroyNode); extern "C" void k3_006EE040(x32::Cpu& c) { k3a_006EE040(c); }   // K3 direct target

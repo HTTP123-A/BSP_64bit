@@ -76,7 +76,7 @@ inline float PowF(float b, float e, uint16_t cw) {
 
     return b;
 }
-#else
+#elif defined(_MSC_VER)
 //                                                        fld [rcx]   fsin        fstp dword [rdx]  ret
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kSinF[] = {0xD9, 0x01, 0xD9, 0xFE, 0xD9, 0x1A, 0xC3, 0xCC};
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kCosF[] = {0xD9, 0x01, 0xD9, 0xFF, 0xD9, 0x1A, 0xC3, 0xCC};
@@ -91,6 +91,18 @@ inline float PowF(float b, float e, uint16_t cw) {
     reinterpret_cast<void (*)(const float*, const float*, float*, const uint16_t*)>(reinterpret_cast<uintptr_t>(kPowF))(&b, &e, &r, &cw);
     return r;
 }
+#elif defined(__GNUC__) && defined(__x86_64__)
+// gcc/clang x64: the same bytes as kSinF / kCosF / kPowF above, as naked functions with the Microsoft convention (rcx, rdx, r8, r9)
+__attribute__((naked, ms_abi)) inline void ThunkSinF(const float*, float*) { __asm__(".byte 0xD9, 0x01, 0xD9, 0xFE, 0xD9, 0x1A, 0xC3"); }
+__attribute__((naked, ms_abi)) inline void ThunkCosF(const float*, float*) { __asm__(".byte 0xD9, 0x01, 0xD9, 0xFF, 0xD9, 0x1A, 0xC3"); }
+__attribute__((naked, ms_abi)) inline void ThunkPowF(const float*, const float*, float*, const uint16_t*) {
+    __asm__(".byte 0x50, 0xD9, 0x3C, 0x24, 0x41, 0xD9, 0x29, 0xD9, 0x02, 0xD9, 0x01, 0xD9, 0xF1, 0xD9, 0xC0, 0xD9, 0xFC, 0xDC, 0xE9, 0xD9, 0xC9, 0xD9, 0xF0\n"
+            ".byte 0xD9, 0xE8, 0xDE, 0xC1, 0xD9, 0xFD, 0xDD, 0xD9, 0x41, 0xD9, 0x18, 0xD9, 0x2C, 0x24, 0x58, 0xC3"); }
+inline float SinF(float a) { float r; ThunkSinF(&a, &r); return r; }
+inline float CosF(float a) { float r; ThunkCosF(&a, &r); return r; }
+inline float PowF(float b, float e, uint16_t cw) { float r; ThunkPowF(&b, &e, &r, &cw); return r; }
+#else
+#error "plane_kernel.h: x87 code for this compiler/CPU (sin, cos, pow at the game's precision) is not written yet"
 #endif
 
 template <int PC> struct X {                      // PC = 24 or 53

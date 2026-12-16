@@ -165,18 +165,18 @@ void enter_6E7BE0(Cpu& c) { enterPrivate(c, 1, [&] { return function_6E7BE0(inco
 void enter_6E7BF0(Cpu& c) { enterPrivate(c, 1, [&] { return function_6E7BF0(incoming<ProjectileTickableEntity*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x6E3DC0, "auto_mixed", "Slot_CopyVec3Identity", GAME_STDCALL(Slot_CopyVec3Identity)},
-    {0x6E5AB0, "auto_mixed", "MultiRack_FillDisplayRounds", GAME_MEMBER(MultiRack_FillDisplayRounds)},
-    {0x6E7BC0, "auto_mixed", "function_6E7BC0", enter_6E7BC0},
-    {0x6E7BD0, "auto_mixed", "function_6E7BD0", enter_6E7BD0},
-    {0x6E7BE0, "auto_mixed", "function_6E7BE0", enter_6E7BE0},
-    {0x6E7BF0, "auto_mixed", "function_6E7BF0", enter_6E7BF0},
-    {0x6E7FD0, "auto_mixed", "Singleton_E199A8_ResetOnUnwind", GAME_MEMBER(Singleton_E199A8_ResetOnUnwind)},
-    {0x6EA6E0, "auto_mixed", "function_6EA6E0", GAME_STDCALL(function_6EA6E0)},
-    {0x6EA750, "auto_mixed", "function_6EA750", GAME_STDCALL(function_6EA750)},
-    {0x6EA780, "auto_mixed", "ParatrooperClass_Destruct", GAME_MEMBER(ParatrooperClass_Destruct)},
-    {0x6F26B0, "auto_mixed", "command_building_capture_message_write", GAME_MEMBER(command_building_capture_message_write)},
-    {0x6F2700, "auto_mixed", "command_building_capture_message_read", GAME_MEMBER(command_building_capture_message_read)},
+    {EXE_ROW(fn::mixed::Slot_CopyVec3Identity), "auto_mixed", "Slot_CopyVec3Identity", GAME_STDCALL(Slot_CopyVec3Identity)},
+    {EXE_ROW(fn::mixed::MultiRack_FillDisplayRounds), "auto_mixed", "MultiRack_FillDisplayRounds", GAME_MEMBER(MultiRack_FillDisplayRounds)},
+    {s32(game::exe::fn::shared::fn_6E7BC0), "auto_mixed", "function_6E7BC0", enter_6E7BC0},
+    {s32(game::exe::fn::shared::fn_6E7BD0), "auto_mixed", "function_6E7BD0", enter_6E7BD0},
+    {s32(game::exe::fn::shared::fn_6E7BE0), "auto_mixed", "function_6E7BE0", enter_6E7BE0},
+    {s32(game::exe::fn::shared::fn_6E7BF0), "auto_mixed", "function_6E7BF0", enter_6E7BF0},
+    {EXE_ROW(fn::mixed::Singleton_E199A8_ResetOnUnwind), "auto_mixed", "Singleton_E199A8_ResetOnUnwind", GAME_MEMBER(Singleton_E199A8_ResetOnUnwind)},
+    {EXE_ROW(fn::mixed::function_6EA6E0), "auto_mixed", "function_6EA6E0", GAME_STDCALL(function_6EA6E0)},
+    {EXE_ROW(fn::mixed::function_6EA750), "auto_mixed", "function_6EA750", GAME_STDCALL(function_6EA750)},
+    {EXE_ROW(fn::mixed::ParatrooperClass_Destruct), "auto_mixed", "ParatrooperClass_Destruct", GAME_MEMBER(ParatrooperClass_Destruct)},
+    {EXE_ROW(fn::mixed::command_building_capture_message_write), "auto_mixed", "command_building_capture_message_write", GAME_MEMBER(command_building_capture_message_write)},
+    {EXE_ROW(fn::mixed::command_building_capture_message_read), "auto_mixed", "command_building_capture_message_read", GAME_MEMBER(command_building_capture_message_read)},
 };
 const bool installed = install(rows);
 }  // namespace

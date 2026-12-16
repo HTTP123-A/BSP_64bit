@@ -174,7 +174,7 @@ DynRing* DynRing_ConstructOwner(DynRing* dynRing, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xC4D5A0, "lanec_physics", "DynRing_ConstructOwner", GAME_STDCALL(DynRing_ConstructOwner)},
+    {EXE_ROW(fn::physics::DynRing_ConstructOwner), "lanec_physics", "DynRing_ConstructOwner", GAME_STDCALL(DynRing_ConstructOwner)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xweapons42a910_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons42a910_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xweapons42a910 {
@@ -74,7 +75,7 @@ s32 function_521AA0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 24)));
@@ -106,7 +107,7 @@ void enter_5FDD00(Cpu& c) {
     word10 = 1;
     word14 = edx;
     ecx = esi;
-    enter(c, entry - 0x14, 0x41DD40u, 0x5FDD30u);  // NativeString_Resize
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_5FDD00 + 0x30);  // NativeString_Resize
     if (memory<u32>(edi) == 0) goto at5FDD48;
     eax = memory<u32>(esi);
     ecx = memory<u32>(edi + 4);
@@ -114,7 +115,7 @@ void enter_5FDD00(Cpu& c) {
     word10 = eax;
     word14 = ecx;
     word18 = edx;
-    enter(c, entry - 0x18, 0xBF7680u, 0x5FDD45u);  // _memcpy
+    enter(c, entry - 0x18, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_5FDD00 + 0x45);  // _memcpy
 at5FDD48:
     edi = wordC;
     esi = word8;
@@ -203,7 +204,7 @@ void MMultipleBombPlatform_GenerateRealAmmo(MMultipleBombPlatform* self, s32 arg
         exe::Matrix_Copy4x4X87(&matrix, exe::Entity_ChildLocalFrame(entity_538, self, self->field_3F4->items_E8[arg1]));
         exe::Matrix_MultiplyInto(&matrix, &matrix2);
         const s32 value_54 = self->field_3C->field_54;
-        auto* result = callVirtual<Projectile*>(self->field_3F8->field_34.get(), 8, {0, value_54, &matrix.place, 0xF87598u, 0, 0, 0});
+        auto* result = callVirtual<Projectile*>(self->field_3F8->field_34.get(), 8, {0, value_54, &matrix.place, game::exe::var::data::data_F87598, 0, 0, 0});
         if (result) {
             auto* child_CC = result->field_CC.get();
             child_CC->field_58 = self->field_3F0->field_58;
@@ -384,7 +385,7 @@ s32 function_9416B0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -526,31 +527,42 @@ BSP* ConstructNativeFileStorePendingNode(BSP* self, s32 arg1, s32 arg2, s32 arg3
 void enter_9C70A0(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskDiveBomb_DestructApproachBlock(incoming<BotTaskDiveBomb*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x42A910, "lanec_weapons", "Entity_InheritRaceAndActivate", GAME_MEMBER(Entity_InheritRaceAndActivate)},
-    {0x465FF0, "lanec_weapons", "MovieAction_ForceAAFlak_Construct", GAME_MEMBER(MovieAction_ForceAAFlak_Construct)},
-    {0x47F930, "lanec_weapons", "Record54_CopyAssign", GAME_MEMBER(Record54_CopyAssign)},
-    {0x4E7A40, "lanec_weapons", "function_4E7A40", GAME_MEMBER(function_4E7A40)},
-    {0x521AA0, "lanec_weapons", "function_521AA0", GAME_MEMBER(function_521AA0)},
-    {0x5FDD00, "lanec_weapons", "sub_5FDD00", enter_5FDD00},
-    {0x659AA0, "lanec_weapons", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
-    {0x65B0F0, "lanec_weapons", "STL_Tree_Find", GAME_MEMBER(STL_Tree_Find)},
-    {0x6BFBD0, "lanec_weapons", "STL_List_BuyNode4", GAME_STDCALL(STL_List_BuyNode4)},
-    {0x6E5D70, "lanec_weapons", "MMultipleBombPlatform_GenerateRealAmmo", GAME_MEMBER(MMultipleBombPlatform_GenerateRealAmmo)},
-    {0x71E050, "lanec_weapons", "WeaponDirector_SendSubKind4Message", GAME_MEMBER(WeaponDirector_SendSubKind4Message)},
-    {0x781260, "lanec_weapons", "function_781260", GAME_MEMBER(function_781260)},
-    {0x80E620, "lanec_weapons", "function_80E620", GAME_MEMBER(function_80E620)},
-    {0x812B00, "lanec_weapons", "ShipUnit_IsCommandAvailable", GAME_MEMBER(ShipUnit_IsCommandAvailable)},
-    {0x815870, "lanec_weapons", "Ship_GetPropertyTorpedoStock", GAME_MEMBER(Ship_GetPropertyTorpedoStock)},
-    {0x817FC0, "lanec_weapons", "STL_CopyBackwardRefPtrPair", GAME_CDECL(STL_CopyBackwardRefPtrPair)},
-    {0x846850, "lanec_weapons", "STL_VectorShipyardStock_Tidy", GAME_MEMBER(STL_VectorShipyardStock_Tidy)},
-    {0x8468A0, "lanec_weapons", "STL_VectorShipyardHangars_Tidy", GAME_MEMBER(STL_VectorShipyardHangars_Tidy)},
-    {0x8468F0, "lanec_weapons", "STL_VectorShipyardSlots_Tidy", GAME_MEMBER(STL_VectorShipyardSlots_Tidy)},
-    {0x9416B0, "lanec_weapons", "function_9416B0", GAME_MEMBER(function_9416B0)},
-    {0x946D70, "lanec_weapons", "function_946D70", GAME_REGISTERS(function_946D70)},
-    {0x9C70A0, "lanec_weapons", "BotTaskDiveBomb_DestructApproachBlock", enter_9C70A0},
-    {0x9C73A0, "lanec_weapons", "BotTaskDiveBomb_ConstructApproachBlock", GAME_MEMBER(BotTaskDiveBomb_ConstructApproachBlock)},
-    {0xBE63E0, "lanec_weapons", "ConstructNativeFileStorePendingNode", GAME_MEMBER(ConstructNativeFileStorePendingNode)},
+    {EXE_ROW(fn::other::BSP_Entity_InheritRaceAndActivate), "lanec_weapons", "Entity_InheritRaceAndActivate", GAME_MEMBER(Entity_InheritRaceAndActivate)},
+    {EXE_ROW(fn::weapons::MovieAction_ForceAAFlak_Construct), "lanec_weapons", "MovieAction_ForceAAFlak_Construct", GAME_MEMBER(MovieAction_ForceAAFlak_Construct)},
+    {EXE_ROW(fn::other::BSP_Record54_CopyAssign_0047F930), "lanec_weapons", "Record54_CopyAssign", GAME_MEMBER(Record54_CopyAssign)},
+    {EXE_ROW(fn::menu::fn_4E7A40), "lanec_weapons", "function_4E7A40", GAME_MEMBER(function_4E7A40)},
+    {EXE_ROW(fn::menu::fn_521AA0), "lanec_weapons", "function_521AA0", GAME_MEMBER(function_521AA0)},
+    {s32(game::exe::fn::shared::fn_5FDD00), "lanec_weapons", "sub_5FDD00", enter_5FDD00},
+    {EXE_ROW(fn::other::STL_List_BuyNode_00659AA0), "lanec_weapons", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
+    {EXE_ROW(fn::other::STL_Tree_Find_0065B0F0), "lanec_weapons", "STL_Tree_Find", GAME_MEMBER(STL_Tree_Find)},
+    {EXE_ROW(fn::weapons::STL_List_BuyNode4), "lanec_weapons", "STL_List_BuyNode4", GAME_STDCALL(STL_List_BuyNode4)},
+    {EXE_ROW(fn::rack::makeRounds), "lanec_weapons", "MMultipleBombPlatform_GenerateRealAmmo", GAME_MEMBER(MMultipleBombPlatform_GenerateRealAmmo)},
+    {EXE_ROW(fn::weaponDirector::sendSubKind4Message), "lanec_weapons", "WeaponDirector_SendSubKind4Message", GAME_MEMBER(WeaponDirector_SendSubKind4Message)},
+    {EXE_ROW(fn::scene::fn_781260), "lanec_weapons", "function_781260", GAME_MEMBER(function_781260)},
+    {EXE_ROW(fn::effects::fn_80E620), "lanec_weapons", "function_80E620", GAME_MEMBER(function_80E620)},
+    {EXE_ROW(fn::ship::knowsCommand), "lanec_weapons", "ShipUnit_IsCommandAvailable", GAME_MEMBER(ShipUnit_IsCommandAvailable)},
+    {EXE_ROW(fn::ship::getProperty), "lanec_weapons", "Ship_GetPropertyTorpedoStock", GAME_MEMBER(Ship_GetPropertyTorpedoStock)},
+    {EXE_ROW(fn::other::STL_CopyBackwardRefPtrPair_00817FC0), "lanec_weapons", "STL_CopyBackwardRefPtrPair", GAME_CDECL(STL_CopyBackwardRefPtrPair)},
+    {EXE_ROW(fn::stl::vectorShipyardStockTidy), "lanec_weapons", "STL_VectorShipyardStock_Tidy", GAME_MEMBER(STL_VectorShipyardStock_Tidy)},
+    {EXE_ROW(fn::stl::vectorShipyardHangarsTidy), "lanec_weapons", "STL_VectorShipyardHangars_Tidy", GAME_MEMBER(STL_VectorShipyardHangars_Tidy)},
+    {EXE_ROW(fn::stl::vectorShipyardSlotsTidy), "lanec_weapons", "STL_VectorShipyardSlots_Tidy", GAME_MEMBER(STL_VectorShipyardSlots_Tidy)},
+    {EXE_ROW(fn::mission::fn_9416B0), "lanec_weapons", "function_9416B0", GAME_MEMBER(function_9416B0)},
+    {EXE_ROW(fn::mission::fn_946D70), "lanec_weapons", "function_946D70", GAME_REGISTERS(function_946D70)},
+    {s32(game::exe::fn::weapons::BSP_BotTaskDiveBomb_DestructApproachBlock), "lanec_weapons", "BotTaskDiveBomb_DestructApproachBlock", enter_9C70A0},
+    {EXE_ROW(fn::weapons::BSP_BotTaskDiveBomb_ConstructApproachBlock), "lanec_weapons", "BotTaskDiveBomb_ConstructApproachBlock", GAME_MEMBER(BotTaskDiveBomb_ConstructApproachBlock)},
+    {EXE_ROW(fn::files::BSP_ConstructNativeFileStorePendingNode), "lanec_weapons", "ConstructNativeFileStorePendingNode", GAME_MEMBER(ConstructNativeFileStorePendingNode)},
 };
+extern "C" const x32::Fn k3a_0042A910 = GAME_MEMBER(Entity_InheritRaceAndActivate); extern "C" void k3_0042A910(x32::Cpu& c) { k3a_0042A910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047F930 = GAME_MEMBER(Record54_CopyAssign); extern "C" void k3_0047F930(x32::Cpu& c) { k3a_0047F930(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004E7A40 = GAME_MEMBER(function_4E7A40); extern "C" void k3_004E7A40(x32::Cpu& c) { k3a_004E7A40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00521AA0 = GAME_MEMBER(function_521AA0); extern "C" void k3_00521AA0(x32::Cpu& c) { k3a_00521AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00659AA0 = GAME_STDCALL(STL_List_BuyNode); extern "C" void k3_00659AA0(x32::Cpu& c) { k3a_00659AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0065B0F0 = GAME_MEMBER(STL_Tree_Find); extern "C" void k3_0065B0F0(x32::Cpu& c) { k3a_0065B0F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00781260 = GAME_MEMBER(function_781260); extern "C" void k3_00781260(x32::Cpu& c) { k3a_00781260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080E620 = GAME_MEMBER(function_80E620); extern "C" void k3_0080E620(x32::Cpu& c) { k3a_0080E620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00817FC0 = GAME_CDECL(STL_CopyBackwardRefPtrPair); extern "C" void k3_00817FC0(x32::Cpu& c) { k3a_00817FC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009416B0 = GAME_MEMBER(function_9416B0); extern "C" void k3_009416B0(x32::Cpu& c) { k3a_009416B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00946D70 = GAME_REGISTERS(function_946D70); extern "C" void k3_00946D70(x32::Cpu& c) { k3a_00946D70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

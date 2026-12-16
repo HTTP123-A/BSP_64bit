@@ -6,6 +6,6 @@
 namespace game::xphysicsc321b0_lc2 {
 
 namespace exe {
-inline s32 Dyn_Profiler_ResetCounterTree(Word self) { return call<s32>(0xC321B0, self); }
+inline s32 Dyn_Profiler_ResetCounterTree(Word self) { return call<s32>(game::exe::fn::other::Dyn_Profiler_ResetCounterTree, self); }
 }
 }

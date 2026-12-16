@@ -16,7 +16,7 @@ void function_420250() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -31,7 +31,7 @@ void function_4202C0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -46,7 +46,7 @@ void function_420330() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -121,8 +121,8 @@ s32 EntityRegistry_InitializePendingInitOwner() {
 
 // CD3A70
 s32 EntityRegistry_InitializeIdPair() {
-    exe::EntityIdTable_Construct(0xF89A08u, 0, 4096);
-    exe::EntityIdTable_Construct(0xF89A5Cu, 4096, 4096);
+    exe::EntityIdTable_Construct(game::exe::var::mission::entityIds, 0, 4096);
+    exe::EntityIdTable_Construct(game::exe::var::mission::otherEntityIds, 4096, 4096);
     return exe::function_BF6FF5(kFunction_EntityRegistry_DestroyIdPair);
 }
 
@@ -130,7 +130,7 @@ s32 EntityRegistry_InitializeIdPair() {
 s32 Static_DestroyHardwareLayoutTree() {
     auto* global_108D534 = g_108D534.get();
     u32 local[2]{};
-    exe::HardwareLayoutTree_EraseRange(0x108D530u, local, 0x108D530u, *global_108D534, 0x108D530u, global_108D534);
+    exe::HardwareLayoutTree_EraseRange(game::exe::var::data::data_108D530, local, game::exe::var::data::data_108D530, *global_108D534, game::exe::var::data::data_108D530, global_108D534);
     exe::free(g_108D534);
     g_108D534.address = 0;
     g_108D538 = 0;
@@ -138,18 +138,18 @@ s32 Static_DestroyHardwareLayoutTree() {
 }
 
 x32::Rep rows[] = {
-    {0x420250, "auto_scene", "function_420250", GAME_STDCALL(function_420250)},
-    {0x4202C0, "auto_scene", "function_4202C0", GAME_STDCALL(function_4202C0)},
-    {0x420330, "auto_scene", "function_420330", GAME_STDCALL(function_420330)},
-    {0xBF4F50, "auto_scene", "PhysicalStream_Write", GAME_MEMBER(PhysicalStream_Write)},
-    {0xBF4F90, "auto_scene", "PhysicalStream_GetSize", GAME_MEMBER(PhysicalStream_GetSize)},
-    {0xBF5020, "auto_scene", "PhysicalStream_IsValid", GAME_MEMBER(PhysicalStream_IsValid)},
-    {0xBF50D0, "auto_scene", "PhysicalStream_Construct", GAME_MEMBER(PhysicalStream_Construct)},
-    {0xBF5590, "auto_scene", "PhysicalStream_OpenThunk", GAME_MEMBER(PhysicalStream_OpenThunk)},
-    {0xC37F60, "auto_scene", "function_C37F60", GAME_MEMBER(function_C37F60)},
-    {0xCD39A0, "auto_scene", "EntityRegistry_InitializePendingInitOwner", GAME_STDCALL(EntityRegistry_InitializePendingInitOwner)},
-    {0xCD3A70, "auto_scene", "EntityRegistry_InitializeIdPair", GAME_STDCALL(EntityRegistry_InitializeIdPair)},
-    {0xCE0C50, "auto_scene", "Static_DestroyHardwareLayoutTree", GAME_STDCALL(Static_DestroyHardwareLayoutTree)},
+    {EXE_ROW(fn::script::fn_420250), "auto_scene", "function_420250", GAME_STDCALL(function_420250)},
+    {EXE_ROW(fn::scene::function_4202C0), "auto_scene", "function_4202C0", GAME_STDCALL(function_4202C0)},
+    {EXE_ROW(fn::script::fn_420330), "auto_scene", "function_420330", GAME_STDCALL(function_420330)},
+    {EXE_ROW(fn::scene::PhysicalStream_Write), "auto_scene", "PhysicalStream_Write", GAME_MEMBER(PhysicalStream_Write)},
+    {EXE_ROW(fn::scene::PhysicalStream_GetSize), "auto_scene", "PhysicalStream_GetSize", GAME_MEMBER(PhysicalStream_GetSize)},
+    {EXE_ROW(fn::scene::PhysicalStream_IsValid), "auto_scene", "PhysicalStream_IsValid", GAME_MEMBER(PhysicalStream_IsValid)},
+    {EXE_ROW(fn::scene::PhysicalStream_Construct), "auto_scene", "PhysicalStream_Construct", GAME_MEMBER(PhysicalStream_Construct)},
+    {EXE_ROW(fn::scene::PhysicalStream_OpenThunk), "auto_scene", "PhysicalStream_OpenThunk", GAME_MEMBER(PhysicalStream_OpenThunk)},
+    {EXE_ROW(fn::scene::function_C37F60), "auto_scene", "function_C37F60", GAME_MEMBER(function_C37F60)},
+    {EXE_ROW(fn::scene::EntityRegistry_InitializePendingInitOwner), "auto_scene", "EntityRegistry_InitializePendingInitOwner", GAME_STDCALL(EntityRegistry_InitializePendingInitOwner)},
+    {EXE_ROW(fn::scene::EntityRegistry_InitializeIdPair), "auto_scene", "EntityRegistry_InitializeIdPair", GAME_STDCALL(EntityRegistry_InitializeIdPair)},
+    {EXE_ROW(fn::other::BSP_Static_DestroyHardwareLayoutTree), "auto_scene", "Static_DestroyHardwareLayoutTree", GAME_STDCALL(Static_DestroyHardwareLayoutTree)},
 };
 extern "C" const x32::Fn k3a_00420250 = GAME_STDCALL(function_420250); extern "C" void k3_00420250(x32::Cpu& c) { k3a_00420250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00420330 = GAME_STDCALL(function_420330); extern "C" void k3_00420330(x32::Cpu& c) { k3a_00420330(c); }   // K3 direct target

@@ -17,32 +17,32 @@ void enter_B33DA0(Cpu& c) {
     esi = ecx;
     push(c, edi);
     edi = esi + 0x14;
-    memory<u32>(esi) = 0xD5F1F0u;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D5F1F0;
     memory<u8>(esi + 4) = u8(0);
     memory<u8>(esi + 5) = u8(0);
     memory<u32>(esi + 8) = 0;
     memory<u32>(edi) = 0;
     setLow(ecx, 0);
-    memory<u32>(0x108D6E4u) = x0.u[0];
-    enter(c, esp, 0xBD1970u, 0xB33DD4u);  // Event_Create
+    memory<u32>(game::exe::var::data::data_108D6E4) = x0.u[0];
+    enter(c, esp, game::exe::fn::other::BSP_Event_Create, game::exe::fn::render::BSP_RendererControlWorker_Construct + 0x34);  // Event_Create
     setLow(ecx, 0);
     memory<u32>(esi + 0xC) = eax;
-    enter(c, esp, 0xBD1970u, 0xB33DDEu);  // Event_Create
+    enter(c, esp, game::exe::fn::other::BSP_Event_Create, game::exe::fn::render::BSP_RendererControlWorker_Construct + 0x3E);  // Event_Create
     push(c, edi);
     push(c, 4);
     push(c, esi);
-    push(c, 0xB33C20u);
+    push(c, game::exe::fn::render::BSP_RendererControlWorker_Thread);
     push(c, 0);
     push(c, 0);
     memory<u32>(esi + 0x10) = eax;
-    enter(c, esp, memory<u32>(0xCE2238u), 0xB33DF4u);
-    push(c, 0xFFFFFFFEu);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_CreateThread), game::exe::fn::render::BSP_RendererControlWorker_Construct + 0x54);
+    push(c, u32(-2));
     push(c, eax);
     memory<u32>(esi + 8) = eax;
-    enter(c, esp, memory<u32>(0xCE22A0u), 0xB33E00u);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_SetThreadPriority), game::exe::fn::render::BSP_RendererControlWorker_Construct + 0x60);
     eax = memory<u32>(esi + 8);
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE22CCu), 0xB33E0Au);
+    enter(c, esp, memory<u32>(game::exe::var::shared::resumeThread), game::exe::fn::render::BSP_RendererControlWorker_Construct + 0x6A);
     edi = pop(c);
     eax = esi;
     esi = pop(c);
@@ -50,7 +50,7 @@ void enter_B33DA0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xB33DA0, "auto_render", "RendererControlWorker_Construct", enter_B33DA0},
+    {s32(game::exe::fn::render::BSP_RendererControlWorker_Construct), "auto_render", "RendererControlWorker_Construct", enter_B33DA0},
 };
 const bool installed = install(rows);
 }  // namespace

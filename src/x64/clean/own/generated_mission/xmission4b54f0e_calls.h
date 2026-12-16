@@ -5,19 +5,19 @@
 #include "xmission4b54f0e_types.h"
 
 namespace game::xmission4b54f0e {
-constexpr u32 kImport_CloseHandle = 0xCE225C;   // import
-inline s32& g_E198C4 = global<s32>(0xE198C4);
-inline u8& g_E1AE75 = global<u8>(0xE1AE75);
-inline Ref<Object_26>& g_F8A2FC = global<Ref<Object_26>>(0xF8A2FC);
-inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(0xF8ABE8);
-inline Ref<Object_24>& g_109CF04 = global<Ref<Object_24>>(0x109CF04);
+constexpr u32 kImport_CloseHandle = game::exe::var::imports::closeHandle;   // import
+inline s32& g_E198C4 = global<s32>(game::exe::var::view);
+inline u8& g_E1AE75 = global<u8>(game::exe::var::menu::quitAnswerValue);
+inline Ref<Object_26>& g_F8A2FC = global<Ref<Object_26>>(game::exe::var::networkSession);
+inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
+inline Ref<Object_24>& g_109CF04 = global<Ref<Object_24>>(game::exe::var::application);
 namespace exe {
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, 0xA3E510, self); }
-inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, 0xA3EAC0, self); }
-inline s32 function_A4D3F2(Word a1, Word a2, Word a3) { return call<s32>(0xA4D3F2, 0, {a1, a2, a3}); }
-inline s32 function_A4D3F8(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xA4D3F8, 0, {a1, a2, a3, a4, a5}); }
-inline s32 function_A4D3FE(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xA4D3FE, 0, {a1, a2, a3, a4, a5}); }
-inline s32 strcmp(Word a1, Word a2) { return call<s32>(0xC05920, 0, {a1, a2}); }
-inline s32 Game_CountActiveParticipantsBySide(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BB770, 0x4BB770, self, {a1, a2}); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
+inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
+inline s32 function_A4D3F2(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D3F2, 0, {a1, a2, a3}); }
+inline s32 function_A4D3F8(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::mission::fn_A4D3F8, 0, {a1, a2, a3, a4, a5}); }
+inline s32 function_A4D3FE(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::mission::fn_A4D3FE, 0, {a1, a2, a3, a4, a5}); }
+inline s32 strcmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strcmp, 0, {a1, a2}); }
+inline s32 Game_CountActiveParticipantsBySide(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BB770, game::exe::fn::other::BSP_Game_CountActiveParticipantsBySide, self, {a1, a2}); }
 }
 }

@@ -93,9 +93,9 @@ void GunRecordArray_Resize(GunRecordArray* self, s32 count) {
 }
 
 x32::Rep rows[] = {
-    {0x442840, "auto_weapons", "GunRecord_CopyConstruct", GAME_MEMBER(GunRecord_CopyConstruct)},
-    {0x442940, "auto_weapons", "GunRecordArray_Reserve", GAME_MEMBER(GunRecordArray_Reserve)},
-    {0x442A30, "auto_weapons", "GunRecordArray_Resize", GAME_MEMBER(GunRecordArray_Resize)},
+    {EXE_ROW(fn::weapons::BSP_GunRecord_CopyConstruct), "auto_weapons", "GunRecord_CopyConstruct", GAME_MEMBER(GunRecord_CopyConstruct)},
+    {EXE_ROW(fn::weapons::BSP_GunRecordArray_Reserve), "auto_weapons", "GunRecordArray_Reserve", GAME_MEMBER(GunRecordArray_Reserve)},
+    {EXE_ROW(fn::weapons::BSP_GunRecordArray_Resize), "auto_weapons", "GunRecordArray_Resize", GAME_MEMBER(GunRecordArray_Resize)},
 };
 extern "C" const x32::Fn k3a_00442840 = GAME_MEMBER(GunRecord_CopyConstruct); extern "C" void k3_00442840(x32::Cpu& c) { k3a_00442840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00442940 = GAME_MEMBER(GunRecordArray_Reserve); extern "C" void k3_00442940(x32::Cpu& c) { k3a_00442940(c); }   // K3 direct target

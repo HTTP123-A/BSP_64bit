@@ -166,10 +166,10 @@ void MovieAction_SetTarget_Run(MovieAction* self, Entity* entity) {
     if (!entity2) return;
     s32 value{};
     if (!callVirtual<bool>(entity, 23 /* IsKindOf */, {6})) {
-        value = 0xe08ef8;
+        value = game::exe::var::orders;
     }
     else {
-        value = 0xe08f78;
+        value = game::exe::var::attackMoveOrder;
     }
     Object_15 local{};
     local.field_8 = g_F87574;
@@ -191,23 +191,23 @@ MovieTimedItem* MovieTimedItem_Construct(MovieTimedItem* self, float x1) {
     self->field_0 = x1;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     return self;
 }
 
 x32::Rep rows[] = {
-    {0x4648F0, "auto_menu", "MovieAction_ForceRelease_Run", GAME_STDCALL(MovieAction_ForceRelease_Run)},
-    {0x4649B0, "auto_menu", "MovieAction_TogglePeriscope_Run", GAME_MEMBER(MovieAction_TogglePeriscope_Run)},
-    {0x4649F0, "auto_menu", "MovieAction_DontMove_Run", GAME_MEMBER(MovieAction_DontMove_Run)},
-    {0x464A30, "auto_menu", "MovieAction_SetGear_Run", GAME_MEMBER(MovieAction_SetGear_Run)},
-    {0x464AB0, "auto_menu", "MovieAction_CameraShake_Run", GAME_MEMBER(MovieAction_CameraShake_Run)},
-    {0x464C40, "auto_menu", "MovieAction_Binocular_Run", GAME_MEMBER(MovieAction_Binocular_Run)},
-    {0x464D70, "auto_menu", "MovieAction_TakeOffHack_Run", GAME_MEMBER(MovieAction_TakeOffHack_Run)},
-    {0x464DC0, "auto_menu", "MovieAction_MoveToPoint_Run", GAME_MEMBER(MovieAction_MoveToPoint_Run)},
-    {0x464E00, "auto_menu", "MovieAction_WideBlackBars_Run", GAME_MEMBER(MovieAction_WideBlackBars_Run)},
-    {0x464EE0, "auto_menu", "MovieAction_HideEntity_Run", GAME_MEMBER(MovieAction_HideEntity_Run)},
-    {0x4650F0, "auto_menu", "MovieAction_SetTarget_Run", GAME_MEMBER(MovieAction_SetTarget_Run)},
-    {0x465850, "auto_menu", "MovieTimedItem_Construct", GAME_MEMBER(MovieTimedItem_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_ForceRelease_Run), "auto_menu", "MovieAction_ForceRelease_Run", GAME_STDCALL(MovieAction_ForceRelease_Run)},
+    {EXE_ROW(fn::menu::MovieAction_TogglePeriscope_Run), "auto_menu", "MovieAction_TogglePeriscope_Run", GAME_MEMBER(MovieAction_TogglePeriscope_Run)},
+    {EXE_ROW(fn::menu::MovieAction_DontMove_Run), "auto_menu", "MovieAction_DontMove_Run", GAME_MEMBER(MovieAction_DontMove_Run)},
+    {EXE_ROW(fn::menu::MovieAction_SetGear_Run), "auto_menu", "MovieAction_SetGear_Run", GAME_MEMBER(MovieAction_SetGear_Run)},
+    {EXE_ROW(fn::menu::MovieAction_CameraShake_Run), "auto_menu", "MovieAction_CameraShake_Run", GAME_MEMBER(MovieAction_CameraShake_Run)},
+    {EXE_ROW(fn::menu::MovieAction_Binocular_Run), "auto_menu", "MovieAction_Binocular_Run", GAME_MEMBER(MovieAction_Binocular_Run)},
+    {EXE_ROW(fn::menu::MovieAction_TakeOffHack_Run), "auto_menu", "MovieAction_TakeOffHack_Run", GAME_MEMBER(MovieAction_TakeOffHack_Run)},
+    {EXE_ROW(fn::menu::MovieAction_MoveToPoint_Run), "auto_menu", "MovieAction_MoveToPoint_Run", GAME_MEMBER(MovieAction_MoveToPoint_Run)},
+    {EXE_ROW(fn::menu::MovieAction_WideBlackBars_Run), "auto_menu", "MovieAction_WideBlackBars_Run", GAME_MEMBER(MovieAction_WideBlackBars_Run)},
+    {EXE_ROW(fn::menu::MovieAction_HideEntity_Run), "auto_menu", "MovieAction_HideEntity_Run", GAME_MEMBER(MovieAction_HideEntity_Run)},
+    {EXE_ROW(fn::menu::MovieAction_SetTarget_Run), "auto_menu", "MovieAction_SetTarget_Run", GAME_MEMBER(MovieAction_SetTarget_Run)},
+    {EXE_ROW(fn::other::BSP_MovieTimedItem_Construct), "auto_menu", "MovieTimedItem_Construct", GAME_MEMBER(MovieTimedItem_Construct)},
 };
 extern "C" const x32::Fn k3a_00465850 = GAME_MEMBER(MovieTimedItem_Construct); extern "C" void k3_00465850(x32::Cpu& c) { k3a_00465850(c); }   // K3 direct target
 const bool installed = install(rows);

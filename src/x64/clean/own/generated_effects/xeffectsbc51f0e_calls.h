@@ -5,66 +5,66 @@
 #include "xeffectsbc51f0e_types.h"
 
 namespace game::xeffectsbc51f0e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_CloudPlaneModel = 0xD648E0;   // table of functions
-constexpr u32 kTable_CloudRenderModel = 0xD64878;   // table of functions
-constexpr u32 kTable_LightningModel = 0xD64958;   // table of functions
-constexpr u32 kText_cloud_mvfm = 0xD5EBD8;   // "cloud.mvfm"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<Object_7>& g_F8D394 = global<Ref<Object_7>>(0xF8D394);
-inline float& g_1090904 = global<float>(0x1090904);
-inline float& g_1090908 = global<float>(0x1090908);
-inline s32& g_1090970 = global<s32>(0x1090970);
-inline s32& g_1090974 = global<s32>(0x1090974);
-inline s32& g_1090978 = global<s32>(0x1090978);
-inline s32& g_109097C = global<s32>(0x109097C);
-inline s32& g_1090980 = global<s32>(0x1090980);
-inline s32& g_1090984 = global<s32>(0x1090984);
-inline s32& g_1090988 = global<s32>(0x1090988);
-inline s32& g_109098C = global<s32>(0x109098C);
-inline s32& g_1090990 = global<s32>(0x1090990);
-inline s32& g_1090994 = global<s32>(0x1090994);
-inline s32& g_1090998 = global<s32>(0x1090998);
-inline s32& g_109099C = global<s32>(0x109099C);
-inline s32& g_10909A0 = global<s32>(0x10909A0);
-inline s32& g_10909A4 = global<s32>(0x10909A4);
-inline s32& g_10909A8 = global<s32>(0x10909A8);
-inline s32& g_10909AC = global<s32>(0x10909AC);
-inline LightningModelPool& g_1090A68 = global<LightningModelPool>(0x1090A68);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_CloudPlaneModel = game::exe::var::rdata::rdata_D648E0;   // table of functions
+constexpr u32 kTable_CloudRenderModel = game::exe::var::rdata::rdata_D64878;   // table of functions
+constexpr u32 kTable_LightningModel = game::exe::var::rdata::rdata_D64958;   // table of functions
+constexpr u32 kText_cloud_mvfm = game::exe::var::text::cloud_mvfm;   // "cloud.mvfm"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<Object_7>& g_F8D394 = global<Ref<Object_7>>(game::exe::var::mission::renderer);
+inline float& g_1090904 = global<float>(game::exe::var::effects::blurRadiusValue);
+inline float& g_1090908 = global<float>(game::exe::var::effects::densityValue);
+inline s32& g_1090970 = global<s32>(game::exe::var::data::data_1090970);
+inline s32& g_1090974 = global<s32>(game::exe::var::data::data_1090974);
+inline s32& g_1090978 = global<s32>(game::exe::var::data::data_1090978);
+inline s32& g_109097C = global<s32>(game::exe::var::data::data_109097C);
+inline s32& g_1090980 = global<s32>(game::exe::var::data::data_1090980);
+inline s32& g_1090984 = global<s32>(game::exe::var::data::data_1090984);
+inline s32& g_1090988 = global<s32>(game::exe::var::data::data_1090988);
+inline s32& g_109098C = global<s32>(game::exe::var::data::data_109098C);
+inline s32& g_1090990 = global<s32>(game::exe::var::data::data_1090990);
+inline s32& g_1090994 = global<s32>(game::exe::var::data::data_1090994);
+inline s32& g_1090998 = global<s32>(game::exe::var::data::data_1090998);
+inline s32& g_109099C = global<s32>(game::exe::var::data::data_109099C);
+inline s32& g_10909A0 = global<s32>(game::exe::var::data::data_10909A0);
+inline s32& g_10909A4 = global<s32>(game::exe::var::data::data_10909A4);
+inline s32& g_10909A8 = global<s32>(game::exe::var::data::data_10909A8);
+inline s32& g_10909AC = global<s32>(game::exe::var::data::data_10909AC);
+inline LightningModelPool& g_1090A68 = global<LightningModelPool>(game::exe::var::data::data_1090A68);
 namespace exe {
-inline Material* Material_AllocateRawSlot() { return call<Material*>(0xB18780, 0); }
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
-inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(0xB18A40, self, {a1, a2}); }
-inline Material* Material_CloneConstruct(Word self, Word a1) { return call<Material*>(0xB18B60, self, {a1}); }
-inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(0xB6DA70, self, {a1, a2}); }
-inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(0xB6E680, self, {a1}); }
-inline s32 NativeParticleGeometry_SetBounds(Word self, Word a1) { return call<s32>(0xB72650, self, {a1}); }
-inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(0xB73B60, 0); }
-inline s32 Geometry_SetIndexStream(Word self, Word a1) { return call<s32>(0xB73B70, self, {a1}); }
-inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(0xB73BB0, self, {a1, a2}); }
-inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(0xB73C60, self, {a1}); }
-inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(0xB73D70, self); }
-inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return call<s32>(0xB74390, self, {a1}); }
-inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
-inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(0xB85B80, self, {a1}); }
-inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
-inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(0xB865A0, self, {a1}); }
-inline s32 function_BBE2D0(Word self) { return callVia<s32>(k3_00BBE2D0, 0xBBE2D0, self); }
-inline s32 CloudInstance_Construct(Word self) { return callVia<s32>(k3_00BBE7D0, 0xBBE7D0, self); }
-inline float Raw_LoadF32_2C(Word self) { return callFloat(0xBC3010, self); }
-inline s32 NativeTaggedBCBD_ReadDword68(Word self) { return call<s32>(0xBC3080, self); }
-inline s32 NativeTaggedBCBD_ReadDword20(Word self) { return call<s32>(0xBC3100, self); }
-inline s32 CloudRenderModelPool_Free(Word self, Word a1) { return callVia<s32>(k3_00BC5070, 0xBC5070, self, {a1}); }
-inline s32 CloudRenderModelPool_Allocate(Word self) { return call<s32>(0xBC53A0, self); }
-inline s32 CloudPlaneModelPool_Free(Word self, Word a1) { return call<s32>(0xBC5BE0, self, {a1}); }
-inline s32 CloudPlaneModelPool_Allocate(Word self) { return call<s32>(0xBC5F10, self); }
-inline s32 LightningModelPool_Free(Word self, Word a1) { return callVia<s32>(k3_00BC6DF0, 0xBC6DF0, self, {a1}); }
-inline s32 function_BC7BB0(Word self) { return callVia<s32>(k3_00BC7BB0, 0xBC7BB0, self); }
-inline s32 CloudPlaneModel_ConstructBase(Word self) { return call<s32>(0xBC7DB0, self); }
-inline s32 LightningModel_DestructBody(Word self) { return callVia<s32>(k3_00BC8380, 0xBC8380, self); }
-inline s32 Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x4F9B30, self, edx_, {a1}); }
-inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }
-inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }
+inline Material* Material_AllocateRawSlot() { return call<Material*>(game::exe::fn::material::take, 0); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setOwner, self, {a1, a2}); }
+inline Material* Material_CloneConstruct(Word self, Word a1) { return call<Material*>(game::exe::fn::material::copyConstruct, self, {a1}); }
+inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::node::setVisibility, self, {a1, a2}); }
+inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(game::exe::fn::node::putBelow, self, {a1}); }
+inline s32 NativeParticleGeometry_SetBounds(Word self, Word a1) { return call<s32>(game::exe::fn::effects::BSP_NativeParticleGeometry_SetBounds, self, {a1}); }
+inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(game::exe::fn::menu::allocateMesh, 0); }
+inline s32 Geometry_SetIndexStream(Word self, Word a1) { return call<s32>(game::exe::fn::menu::setNumbers, self, {a1}); }
+inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setCorners, self, {a1, a2}); }
+inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(game::exe::fn::menu::appendSection, self, {a1}); }
+inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(game::exe::fn::menu::constructMesh, self); }
+inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return call<s32>(game::exe::fn::render::modelBounds, self, {a1}); }
+inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
+inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(game::exe::fn::render::addStream, self, {a1}); }
+inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(game::exe::fn::section::setMaterial, self, {a1}); }
+inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(game::exe::fn::menu::rebuildLayout, self, {a1}); }
+inline s32 function_BBE2D0(Word self) { return callVia<s32>(k3_00BBE2D0, game::exe::fn::effects::fn_BBE2D0, self); }
+inline s32 CloudInstance_Construct(Word self) { return callVia<s32>(k3_00BBE7D0, game::exe::fn::ocean::BSP_CloudInstance_Construct, self); }
+inline float Raw_LoadF32_2C(Word self) { return callFloatVia(k3_00BC3010, game::exe::fn::other::BSP_Raw_LoadF32_2C_00bc3010, self); }
+inline s32 NativeTaggedBCBD_ReadDword68(Word self) { return callVia<s32>(k3_00BC3080, game::exe::fn::other::BSP_NativeTaggedBCBD_ReadDword68_00bc3080, self); }
+inline s32 NativeTaggedBCBD_ReadDword20(Word self) { return callVia<s32>(k3_00BC3100, game::exe::fn::other::BSP_NativeTaggedBCBD_ReadDword20_00bc3100, self); }
+inline s32 CloudRenderModelPool_Free(Word self, Word a1) { return callVia<s32>(k3_00BC5070, game::exe::fn::render::BSP_CloudRenderModelPool_Free, self, {a1}); }
+inline s32 CloudRenderModelPool_Allocate(Word self) { return call<s32>(game::exe::fn::render::BSP_CloudRenderModelPool_Allocate, self); }
+inline s32 CloudPlaneModelPool_Free(Word self, Word a1) { return callVia<s32>(k3_00BC5BE0, game::exe::fn::models::BSP_CloudPlaneModelPool_Free, self, {a1}); }
+inline s32 CloudPlaneModelPool_Allocate(Word self) { return call<s32>(game::exe::fn::models::BSP_CloudPlaneModelPool_Allocate, self); }
+inline s32 LightningModelPool_Free(Word self, Word a1) { return callVia<s32>(k3_00BC6DF0, game::exe::fn::render::BSP_LightningModelPool_Free, self, {a1}); }
+inline s32 function_BC7BB0(Word self) { return callVia<s32>(k3_00BC7BB0, game::exe::fn::effects::fn_BC7BB0, self); }
+inline s32 CloudPlaneModel_ConstructBase(Word self) { return call<s32>(game::exe::fn::models::BSP_CloudPlaneModel_ConstructBase, self); }
+inline s32 LightningModel_DestructBody(Word self) { return callVia<s32>(k3_00BC8380, game::exe::fn::render::BSP_LightningModel_DestructBody, self); }
+inline s32 Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::BSP_Vector3f_Cross, self, edx_, {a1}); }
+inline DrawSection* DrawSection_Create() { return call<DrawSection*>(game::exe::fn::menu::createSection, 0); }
+inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(game::exe::fn::menu::createMaterial, self); }
 }
 }

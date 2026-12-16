@@ -7,6 +7,6 @@
 namespace game::xweapons6ea400e {
 
 namespace exe {
-inline s32 BombClass_DestructBody(Word self) { return callVia<s32>(k3_006EA2C0, 0x6EA2C0, self); }
+inline s32 BombClass_DestructBody(Word self) { return callVia<s32>(k3_006EA2C0, game::exe::fn::weapons::BSP_BombClass_DestructBody, self); }
 }
 }

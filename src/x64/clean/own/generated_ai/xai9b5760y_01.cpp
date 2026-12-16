@@ -20,7 +20,7 @@ void BotStateLevelBombGoAway_Tick(BotApproachLevelBomb* self, u32) {
         pilotBot = &self->rounds2c;
         const s32 value_BC = bitsOf(child_02->field_BC);
         const s32 dropAltB0 = self->dropAltB0;
-        const float flyToPointHeading = exe::Bot_FlyToPointHeading(self, callVirtual<s32>(child_02, 0, {&local}), child_4, dropAltB0, &self->attackDistB4, value_BC, 0x3f19999a);
+        const float flyToPointHeading = exe::Bot_FlyToPointHeading(self, callVirtual<s32>(child_02, 0, {&local}), child_4, dropAltB0, &self->attackDistB4, value_BC, s32(floatBits(0.6f)));
         auto* child_03 = pilotBot->field_0.get();
         local.field_C = 1e+02f;
         local.field_10 = 2e+02f;
@@ -99,8 +99,8 @@ void BotStateDiveBombGoAway_UpdateTurnHeading(BotStateDiveBombGoAway* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9B5760, "auto_ai", "BotStateLevelBombGoAway_Tick", GAME_MEMBER(BotStateLevelBombGoAway_Tick)},
-    {0x9C47D0, "auto_ai", "BotStateDiveBombGoAway_UpdateTurnHeading", GAME_MEMBER(BotStateDiveBombGoAway_UpdateTurnHeading)},
+    {EXE_ROW(fn::ai::BotStateLevelBombGoAway_Tick), "auto_ai", "BotStateLevelBombGoAway_Tick", GAME_MEMBER(BotStateLevelBombGoAway_Tick)},
+    {EXE_ROW(fn::weapons::BSP_BotStateDiveBombGoAway_UpdateTurnHeading), "auto_ai", "BotStateDiveBombGoAway_UpdateTurnHeading", GAME_MEMBER(BotStateDiveBombGoAway_UpdateTurnHeading)},
 };
 const bool installed = install(rows);
 }  // namespace

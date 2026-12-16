@@ -218,15 +218,15 @@ std::string tryObject(const Row& row, Run& go, Random& r, const std::vector<Row>
     auto* pool = fresh<ObjectPool>();
     auto* other = fresh<ObjectPool>();
     if (name == "constructPool") {
-        Ref<ObjectPool>& newest = global<Ref<ObjectPool>>(calls::kNewestPool);
+        Ref<ObjectPool>& newest = global<Ref<ObjectPool>>(::game::exe::var::scene::newestPool);
         const u32 result = go(f, pool);
         return say("%X %X %X %d %d %d %X %d %X", pool->table, pool->previous.address, pool->next.address, pool->blocks.count, pool->blocks.capacity, pool->lock.depth, pool->firstFree, newest.get() == pool, result) + state();
     }
     pool->firstFree = kNone;
-    call(global<u32>(calls::kInitializeLock), 0, {&pool->lock});
+    call(global<u32>(::game::exe::var::scene::startLock), 0, {&pool->lock});
     if (name == "destroyPool") {
         auto* third = fresh<ObjectPool>();
-        Ref<ObjectPool>& newest = global<Ref<ObjectPool>>(calls::kNewestPool);
+        Ref<ObjectPool>& newest = global<Ref<ObjectPool>>(::game::exe::var::scene::newestPool);
         setRef(pool->next, other); setRef(other->previous, pool);
         const bool isNewest = r.chance(50);
         if (isNewest) setRef(newest, pool); else { setRef(pool->previous, third); setRef(third->next, pool); }

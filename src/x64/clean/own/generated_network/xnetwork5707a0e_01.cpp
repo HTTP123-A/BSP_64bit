@@ -82,7 +82,7 @@ void function_570B10() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -316,18 +316,18 @@ void SessionRecord_Swap(SessionRecord* self, SessionRecord* sessionRecord) {
 }
 
 x32::Rep rows[] = {
-    {0x5707A0, "auto_network", "SessionRecord_Reset", GAME_MEMBER(SessionRecord_Reset)},
-    {0x570A30, "auto_network", "SessionRecord_CopyConstruct", GAME_MEMBER(SessionRecord_CopyConstruct)},
-    {0x570B10, "auto_network", "function_570B10", GAME_STDCALL(function_570B10)},
-    {0x571A20, "auto_network", "SessionRecord_Assign", GAME_MEMBER(SessionRecord_Assign)},
-    {0x571AF0, "auto_network", "SessionRecord_DestroyRange", GAME_REGISTERS(SessionRecord_DestroyRange)},
-    {0x571B70, "auto_network", "TMPL_SessionRecord_Copy", GAME_CDECL(TMPL_SessionRecord_Copy)},
-    {0x571BF0, "auto_network", "TMPL_SessionRecord_CopyBackward", GAME_CDECL(TMPL_SessionRecord_CopyBackward)},
-    {0x571C30, "auto_network", "TMPL_SessionRecordHeap_PushHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_PushHeap)},
-    {0x571CE0, "auto_network", "TMPL_SessionRecord_SortHelper", GAME_REGISTERS(TMPL_SessionRecord_SortHelper)},
-    {0x571E50, "auto_network", "SessionRecord_Construct", GAME_MEMBER(SessionRecord_Construct)},
-    {0x571EA0, "auto_network", "SessionBrowserRow_Create", GAME_STDCALL(SessionBrowserRow_Create)},
-    {0x5725A0, "auto_network", "SessionRecord_Swap", GAME_REGISTERS(SessionRecord_Swap)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_Reset), "auto_network", "SessionRecord_Reset", GAME_MEMBER(SessionRecord_Reset)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_CopyConstruct), "auto_network", "SessionRecord_CopyConstruct", GAME_MEMBER(SessionRecord_CopyConstruct)},
+    {EXE_ROW(fn::network::fn_570B10), "auto_network", "function_570B10", GAME_STDCALL(function_570B10)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_Assign), "auto_network", "SessionRecord_Assign", GAME_MEMBER(SessionRecord_Assign)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_DestroyRange), "auto_network", "SessionRecord_DestroyRange", GAME_REGISTERS(SessionRecord_DestroyRange)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_Copy_00571b70), "auto_network", "TMPL_SessionRecord_Copy", GAME_CDECL(TMPL_SessionRecord_Copy)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_CopyBackward_00571bf0), "auto_network", "TMPL_SessionRecord_CopyBackward", GAME_CDECL(TMPL_SessionRecord_CopyBackward)},
+    {EXE_ROW(fn::network::TMPL_SessionRecordHeap_PushHeap_00571c30), "auto_network", "TMPL_SessionRecordHeap_PushHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_PushHeap)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_SortHelper_00571ce0), "auto_network", "TMPL_SessionRecord_SortHelper", GAME_REGISTERS(TMPL_SessionRecord_SortHelper)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_Construct), "auto_network", "SessionRecord_Construct", GAME_MEMBER(SessionRecord_Construct)},
+    {EXE_ROW(fn::network::BSP_SessionBrowserRow_Create), "auto_network", "SessionBrowserRow_Create", GAME_STDCALL(SessionBrowserRow_Create)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_Swap), "auto_network", "SessionRecord_Swap", GAME_REGISTERS(SessionRecord_Swap)},
 };
 extern "C" const x32::Fn k3a_005707A0 = GAME_MEMBER(SessionRecord_Reset); extern "C" void k3_005707A0(x32::Cpu& c) { k3a_005707A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00570B10 = GAME_STDCALL(function_570B10); extern "C" void k3_00570B10(x32::Cpu& c) { k3a_00570B10(c); }   // K3 direct target

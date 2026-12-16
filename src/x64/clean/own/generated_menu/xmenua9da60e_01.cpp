@@ -230,7 +230,7 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                     const s32 find = exe::StringMap_Find(&wideString3.localization_8->field_14, substring, advance(&string2, 8));
                     if (find == 0) {
                         s32 value3 = at<s32>(&string2, 12);
-                        if (value3 == 0) value3 = 0xf8bc54;
+                        if (value3 == 0) value3 = game::exe::var::data::data_F8BC54;
                         exe::WideString_ConstructFromCString(&wideString2, value3);
                         exe::WideString_Append(wideString, &wideString2);
                         exe::WideString_Destruct(&wideString2);
@@ -238,7 +238,7 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                     else {
                         exe::WideString_Append(wideString, find + 8);
                     }
-                    exe::WideString_ConstructFromCString(&wideString2, 0xcf828c);
+                    exe::WideString_ConstructFromCString(&wideString2, s32(game::exe::var::rdata::rdata_CF828C));
                     auto* firstOf = exe::WideString_FindFirstOf(wideString, &wideString2, wideString3.localization_C);
                     wideString2.localization_8.address = addressOf(firstOf);
                     exe::WideString_Destruct(&wideString2);
@@ -263,7 +263,7 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                         Localization* localization4{};
                         for (;;) {
                             do {
-                                exe::WideString_ConstructFromCString(advance(&string2, 32), 0xcf828c);
+                                exe::WideString_ConstructFromCString(advance(&string2, 32), s32(game::exe::var::rdata::rdata_CF828C));
                                 text2 = wideString->text.get();
                                 localization = advance(firstOf, 1);
                                 if (!text2) {
@@ -304,7 +304,7 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                             }
                             auto* substring2 = exe::WideString_Substring(wideString, advance(&string2, 72), localization, s32(addressOf(localization3) - wideString2.localization_8.address) - 1);
                             auto* text5 = substring2->text.get();
-                            if (!text5) text5 = pointer<SizedStoragePool>(0xF8BC58);
+                            if (!text5) text5 = pointer<SizedStoragePool>(game::exe::var::data::data_F8BC58);
                             exe::NativeString_ConstructFromWideLowBytes(&string2, text5);
                             SizedStoragePool* sizedStoragePool7 = pointer<SizedStoragePool>(at<s32>(&string2, 76));
                             if (sizedStoragePool7) {
@@ -318,14 +318,14 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                                 wideString3.length.address = 0;
                                 wideString3.text.address = 0;
                                 if (string2.length == 0) {
-                                    exe::WideString_ConstructFromCString(&wideString2, 0xce4390);
+                                    exe::WideString_ConstructFromCString(&wideString2, s32(game::exe::var::rdata::rdata_CE4390));
                                     exe::WideString_Assign(&wideString3, &wideString2);
                                     text4 = wideString2.text.get();
                                     if (!text4) break;
                                     length5 = wideString2.length.get();
                                 }
                                 else {
-                                    if (!exe::NativeString_EqualsCStringInsensitive(&string2, 0xcf00b0)) {
+                                    if (!exe::NativeString_EqualsCStringInsensitive(&string2, s32(game::exe::var::rdata::rdata_CF00B0))) {
                                         exe::NativeString_AssignHeader(advance(&string2, 16), exe::LuaObject_GetPathAsString(exe::LuaStateOwner_GetGlobals(callVirtual<LuaStateOwner*>(g_E1AE90.get(), 5), advance(&string2, 96)), 0, advance(&string2, 56), &string2));
                                         returnBlock = pointer<SizedStoragePool>(at<s32>(&string2, 60));
                                         if (returnBlock) {
@@ -337,7 +337,7 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                                         exe::Localization_ResolveKeyList(wideString3.localization_8, &wideString3, advance(&string2, 16));
                                         break;
                                     }
-                                    exe::WideString_ConstructFromCString(advance(&string2, 24), 0xcf828c);
+                                    exe::WideString_ConstructFromCString(advance(&string2, 24), s32(game::exe::var::rdata::rdata_CF828C));
                                     exe::WideString_Assign(&wideString3, advance(&string2, 24));
                                     text4 = pointer<SizedStoragePool>(at<s32>(&string2, 28));
                                     if (!text4) break;
@@ -375,7 +375,7 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                                 exe::SizedStoragePool_ReturnBlock(singleton8, singleton8, sizedStoragePool15, sizedStoragePool16, 1);
                             }
                             do {
-                                exe::WideString_ConstructFromCString(advance(&string2, 80), 0xcf828c);
+                                exe::WideString_ConstructFromCString(advance(&string2, 80), s32(game::exe::var::rdata::rdata_CF828C));
                                 object = as<Object_12>(&wideString3.length->items_0[s32(addressOf(localization_8))]);
                                 text3 = wideString->text.get();
                                 sizedStoragePool = pointer<SizedStoragePool>(at<s32>(&string2, 84));
@@ -423,7 +423,7 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                 }
                 else {
                     s32 value4 = at<s32>(&string2, 12);
-                    if (value4 == 0) value4 = 0xf8bc54;
+                    if (value4 == 0) value4 = game::exe::var::data::data_F8BC54;
                     exe::WideString_ConstructFromCString(&wideString2, value4);
                     exe::WideString_Append(wideString, &wideString2);
                     exe::WideString_Destruct(&wideString2);
@@ -456,7 +456,7 @@ void function_A9FD50(Object_20* self, u32, Object_16* object, u32 arg3, Object_2
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 1) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? s32(self->field_8.address) - value_4 >> 1 : 0;
-    if (u32(0x7fffffff - value2) < arg3) exe::function_73C340();
+    if (u32(s32(maxItems(2)) - value2) < arg3) exe::function_73C340();
     const s32 value3 = value_4 != 0 ? s32(self->field_8.address) - value_4 >> 1 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         auto* child_8 = self->field_8.get();
@@ -476,7 +476,7 @@ void function_A9FD50(Object_20* self, u32, Object_16* object, u32 arg3, Object_2
         return;
     }
     const s32 value5 = value >> 1;
-    auto* bad_alloc_std = u32(0x7fffffff - value5) >= value ? pointer<Bad_alloc_std>(s32(value) + value5) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(2)) - value5) >= value ? pointer<Bad_alloc_std>(s32(value) + value5) : nullptr;
     const s32 value6 = value_4 != 0 ? s32(self->field_8.address) - value_4 >> 1 : 0;
     if (addressOf(bad_alloc_std) < u32(value6 + s32(arg3))) {
         const s32 value7 = value_4 != 0 ? s32(self->field_8.address) - value_4 >> 1 : 0;
@@ -504,16 +504,16 @@ void function_A9FD50(Object_20* self, u32, Object_16* object, u32 arg3, Object_2
 }
 
 x32::Rep rows[] = {
-    {0xA9DA60, "auto_menu", "GuiListbox_Navigate", GAME_MEMBER(GuiListbox_Navigate)},
-    {0xA9EBA0, "auto_menu", "Localization_UppercaseCodeUnit", GAME_MEMBER(Localization_UppercaseCodeUnit)},
-    {0xA9EC30, "auto_menu", "Localization_UppercaseWideStringInPlace", GAME_MEMBER(Localization_UppercaseWideStringInPlace)},
-    {0xA9EF60, "auto_menu", "WideString_FindFirstOf", GAME_MEMBER(WideString_FindFirstOf)},
-    {0xA9F060, "auto_menu", "function_A9F060", GAME_CDECL(function_A9F060)},
-    {0xA9F080, "auto_menu", "function_A9F080", GAME_CDECL(function_A9F080)},
-    {0xA9F400, "auto_menu", "function_A9F400", GAME_STDCALL(function_A9F400)},
-    {0xA9F430, "auto_menu", "function_A9F430", GAME_STDCALL(function_A9F430)},
-    {0xA9F4B0, "auto_menu", "Localization_ResolveKey", GAME_MEMBER(Localization_ResolveKey)},
-    {0xA9FD50, "auto_menu", "function_A9FD50", GAME_MEMBER(function_A9FD50)},
+    {EXE_ROW(fn::menu::GuiListbox_Navigate), "auto_menu", "GuiListbox_Navigate", GAME_MEMBER(GuiListbox_Navigate)},
+    {EXE_ROW(fn::other::BSP_Localization_UppercaseCodeUnit), "auto_menu", "Localization_UppercaseCodeUnit", GAME_MEMBER(Localization_UppercaseCodeUnit)},
+    {EXE_ROW(fn::menu::upperCase), "auto_menu", "Localization_UppercaseWideStringInPlace", GAME_MEMBER(Localization_UppercaseWideStringInPlace)},
+    {EXE_ROW(fn::other::BSP_WideString_FindFirstOf), "auto_menu", "WideString_FindFirstOf", GAME_MEMBER(WideString_FindFirstOf)},
+    {EXE_ROW(fn::menu::fn_A9F060), "auto_menu", "function_A9F060", GAME_CDECL(function_A9F060)},
+    {EXE_ROW(fn::menu::fn_A9F080), "auto_menu", "function_A9F080", GAME_CDECL(function_A9F080)},
+    {EXE_ROW(fn::menu::fn_A9F400), "auto_menu", "function_A9F400", GAME_STDCALL(function_A9F400)},
+    {EXE_ROW(fn::menu::fn_A9F430), "auto_menu", "function_A9F430", GAME_STDCALL(function_A9F430)},
+    {EXE_ROW(fn::menu::Localization_ResolveKey), "auto_menu", "Localization_ResolveKey", GAME_MEMBER(Localization_ResolveKey)},
+    {EXE_ROW(fn::menu::function_A9FD50), "auto_menu", "function_A9FD50", GAME_MEMBER(function_A9FD50)},
 };
 extern "C" const x32::Fn k3a_00A9EBA0 = GAME_MEMBER(Localization_UppercaseCodeUnit); extern "C" void k3_00A9EBA0(x32::Cpu& c) { k3a_00A9EBA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A9EF60 = GAME_MEMBER(WideString_FindFirstOf); extern "C" void k3_00A9EF60(x32::Cpu& c) { k3a_00A9EF60(c); }   // K3 direct target

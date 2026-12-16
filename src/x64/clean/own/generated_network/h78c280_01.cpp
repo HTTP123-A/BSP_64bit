@@ -48,7 +48,7 @@ void NetworkPacketStatistics_Destruct(NetworkPacketStatistics* self) {
 }
 
 x32::Rep rows[] = {
-    {0x78C280, "auto_network", "NetworkPacketStatistics_Destruct", GAME_MEMBER(NetworkPacketStatistics_Destruct)},
+    {EXE_ROW(fn::network::NetworkPacketStatistics_Destruct), "auto_network", "NetworkPacketStatistics_Destruct", GAME_MEMBER(NetworkPacketStatistics_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

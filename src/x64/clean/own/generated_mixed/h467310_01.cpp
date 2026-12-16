@@ -11,7 +11,7 @@ void FormatString32(u32 to, u32 format) {
 }
 
 x32::Rep rows[] = {
-    {0x467310, "auto_mixed", "FormatString32", GAME_CDECL(FormatString32)},
+    {EXE_ROW(fn::other::BSP_FormatToBuffer32), "auto_mixed", "FormatString32", GAME_CDECL(FormatString32)},
 };
 extern "C" const x32::Fn k3a_00467310 = GAME_CDECL(FormatString32); extern "C" void k3_00467310(x32::Cpu& c) { k3a_00467310(c); }   // K3 direct target
 const bool installed = install(rows);

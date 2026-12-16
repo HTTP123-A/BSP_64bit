@@ -330,18 +330,18 @@ WideString* WideString_Assign(WideString* self, WideString* src) {
 }
 
 x32::Rep rows[] = {
-    {0x4BB8A0, "auto_network", "Game_SessionLocalSideCheck", GAME_MEMBER(Game_SessionLocalSideCheck)},
-    {0x4BC6D0, "auto_network", "Game_BeginLeaderboardRead", GAME_MEMBER(Game_BeginLeaderboardRead)},
-    {0x4BC7F0, "auto_network", "Game_CancelLeaderboardRead", GAME_MEMBER(Game_CancelLeaderboardRead)},
-    {0x4BCD20, "auto_network", "function_4BCD20", GAME_MEMBER(function_4BCD20)},
-    {0x4BDF50, "auto_network", "MultiplayerInterface_ApplyPendingSize", GAME_MEMBER(MultiplayerInterface_ApplyPendingSize)},
-    {0x4BFD70, "auto_network", "Game_ReleaseSessionRenderResources", GAME_MEMBER(Game_ReleaseSessionRenderResources)},
-    {0x4C04C0, "auto_network", "OnlineStats_WriteSessionStats", GAME_MEMBER(OnlineStats_WriteSessionStats)},
-    {0x4C0E40, "auto_network", "GameSingleton_00f87440_Destroy", GAME_STDCALL(GameSingleton_00f87440_Destroy)},
-    {0x4C0EF0, "auto_network", "Singleton_Destroy", GAME_STDCALL(Singleton_Destroy)},
-    {0x4C0FD0, "auto_network", "function_4C0FD0", GAME_MEMBER(function_4C0FD0)},
-    {0x4C3430, "auto_network", "TMPL_RefPtrRange_Copy", GAME_CDECL(TMPL_RefPtrRange_Copy)},
-    {0x4C5E20, "auto_network", "WideString_Assign", GAME_MEMBER(WideString_Assign)},
+    {EXE_ROW(fn::network::BSP_Game_SessionLocalSideCheck), "auto_network", "Game_SessionLocalSideCheck", GAME_MEMBER(Game_SessionLocalSideCheck)},
+    {EXE_ROW(fn::network::Game_BeginLeaderboardRead), "auto_network", "Game_BeginLeaderboardRead", GAME_MEMBER(Game_BeginLeaderboardRead)},
+    {EXE_ROW(fn::other::BSP_Game_CancelLeaderboardRead), "auto_network", "Game_CancelLeaderboardRead", GAME_MEMBER(Game_CancelLeaderboardRead)},
+    {EXE_ROW(fn::network::fn_4BCD20), "auto_network", "function_4BCD20", GAME_MEMBER(function_4BCD20)},
+    {EXE_ROW(fn::network::BSP_MultiplayerInterface_ApplyPendingSize), "auto_network", "MultiplayerInterface_ApplyPendingSize", GAME_MEMBER(MultiplayerInterface_ApplyPendingSize)},
+    {EXE_ROW(fn::render::BSP_Game_ReleaseSessionRenderResources), "auto_network", "Game_ReleaseSessionRenderResources", GAME_MEMBER(Game_ReleaseSessionRenderResources)},
+    {EXE_ROW(fn::network::BSP_OnlineStats_WriteSessionStats), "auto_network", "OnlineStats_WriteSessionStats", GAME_MEMBER(OnlineStats_WriteSessionStats)},
+    {EXE_ROW(fn::app::BSP_GameSingleton_00f87440_Destroy), "auto_network", "GameSingleton_00f87440_Destroy", GAME_STDCALL(GameSingleton_00f87440_Destroy)},
+    {EXE_ROW(fn::app::BSP_Singleton_Destroy_00f8753c), "auto_network", "Singleton_Destroy", GAME_STDCALL(Singleton_Destroy)},
+    {EXE_ROW(fn::network::fn_4C0FD0), "auto_network", "function_4C0FD0", GAME_MEMBER(function_4C0FD0)},
+    {EXE_ROW(fn::other::TMPL_RefPtrRange_Copy), "auto_network", "TMPL_RefPtrRange_Copy", GAME_CDECL(TMPL_RefPtrRange_Copy)},
+    {EXE_ROW(fn::menu::assignWide), "auto_network", "WideString_Assign", GAME_MEMBER(WideString_Assign)},
 };
 extern "C" const x32::Fn k3a_004BB8A0 = GAME_MEMBER(Game_SessionLocalSideCheck); extern "C" void k3_004BB8A0(x32::Cpu& c) { k3a_004BB8A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BC7F0 = GAME_MEMBER(Game_CancelLeaderboardRead); extern "C" void k3_004BC7F0(x32::Cpu& c) { k3a_004BC7F0(c); }   // K3 direct target

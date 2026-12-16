@@ -44,7 +44,7 @@ void DownloadManager_FilterKnownNames(DownloadManager* self, Object_4* object) {
                     leave = false;
                     for (;;) {
                         characters = child_0->characters.get();
-                        if (!characters) characters = pointer<char>(0xE17BF0);
+                        if (!characters) characters = pointer<char>(game::exe::var::data::data_E17BF0);
                         child_03 = object2->field_0.get();
                         if (child_03 && characters) {
                             value_0 = child_03->field_0;
@@ -99,7 +99,7 @@ s32 Wreck_SaveArchive(Wreck* self, Object_12* object) {
     Object_13 local{};
     local.field_0 = 0;
     s32 value_4 = object2->field_4;
-    if (value_4 == 0) value_4 = 0xe187fc;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_E187FC;
     local.field_4 = value_4;
     callVirtual(object, 3, {0, kText_wreckclass, local.field_0, local.field_4});
     callVirtual(object, 1, {0, kText_wreck});
@@ -163,7 +163,7 @@ void MissionSave_EmitLuaGlobal(MissionSave* self) {
     LuaValue& luaValue = luaValue_.part;
     char* characters{};
     if (!exe::LuaObject_IsTable(&luaObject)) {
-        exe::NativeString_Assign(&string2, 0xce4390);
+        exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CE4390));
         exe::NativeString_Assign(&string, kText_x);
         auto* formatSourceText = exe::LuaValue_FormatSourceText(&luaValue, &luaObject);
         exe::SaveStorage_AppendArchiveBytes(storageOperation, exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(self, &string5, &string), &string4, formatSourceText), &string3, &string2));
@@ -205,7 +205,7 @@ void MissionSave_EncodeEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
         char* characters2{};
         s32 length2{};
         if (!toUserdata) {
-            exe::NativeString_Assign(&string, 0xceb488);
+            exe::NativeString_Assign(&string, s32(game::exe::var::rdata::rdata_CEB488));
             exe::LuaObject_SetStringField(&luaObject2, &missionSave, exe::NativeString_Concat(exe::NativeString_Assign(&string3, kText_p), &string2, &string));
             characters = string2.characters.get();
             if (characters) {
@@ -239,18 +239,18 @@ void MissionSave_EncodeEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0x437EA0, "auto_save", "VehicleClassRegistry_Destruct", GAME_MEMBER(VehicleClassRegistry_Destruct)},
-    {0x43EA80, "auto_save", "DownloadManager_FilterKnownNames", GAME_MEMBER(DownloadManager_FilterKnownNames)},
-    {0x43FEA0, "auto_save", "DeviceEntity_SaveArchive", GAME_MEMBER(DeviceEntity_SaveArchive)},
-    {0x4B2680, "auto_save", "Wreck_SaveArchive", GAME_MEMBER(Wreck_SaveArchive)},
-    {0x57BDA0, "auto_save", "StorageOperation_BeginUpdateGuard", GAME_STDCALL(StorageOperation_BeginUpdateGuard)},
-    {0x57BDC0, "auto_save", "StorageOperation_EndUpdateGuard", GAME_STDCALL(StorageOperation_EndUpdateGuard)},
-    {0x586150, "auto_save", "PlayerProfile_CopyMissionId68", GAME_MEMBER(PlayerProfile_CopyMissionId68)},
-    {0x61F630, "auto_save", "ProfileBonusRecord_DestroyStrings", GAME_MEMBER(ProfileBonusRecord_DestroyStrings)},
-    {0x6AD3C0, "auto_save", "StorageOperation_RespondPrompt", GAME_MEMBER(StorageOperation_RespondPrompt)},
-    {0x6AD3F0, "auto_save", "SingletonBase_Destruct", GAME_MEMBER(SingletonBase_Destruct)},
-    {0x6AD8D0, "auto_save", "MissionSave_EmitLuaGlobal", GAME_MEMBER(MissionSave_EmitLuaGlobal)},
-    {0x6AEBF0, "auto_save", "MissionSave_EncodeEntityRefByStringKey", GAME_STDCALL(MissionSave_EncodeEntityRefByStringKey)},
+    {EXE_ROW(fn::save::VehicleClassRegistry_Destruct), "auto_save", "VehicleClassRegistry_Destruct", GAME_MEMBER(VehicleClassRegistry_Destruct)},
+    {EXE_ROW(fn::other::BSP_DownloadManager_FilterKnownNames), "auto_save", "DownloadManager_FilterKnownNames", GAME_MEMBER(DownloadManager_FilterKnownNames)},
+    {EXE_ROW(fn::files::BSP_DeviceEntity_SaveArchive), "auto_save", "DeviceEntity_SaveArchive", GAME_MEMBER(DeviceEntity_SaveArchive)},
+    {EXE_ROW(fn::save::Wreck_SaveArchive), "auto_save", "Wreck_SaveArchive", GAME_MEMBER(Wreck_SaveArchive)},
+    {EXE_ROW(fn::save::StorageOperation_BeginUpdateGuard), "auto_save", "StorageOperation_BeginUpdateGuard", GAME_STDCALL(StorageOperation_BeginUpdateGuard)},
+    {EXE_ROW(fn::save::StorageOperation_EndUpdateGuard), "auto_save", "StorageOperation_EndUpdateGuard", GAME_STDCALL(StorageOperation_EndUpdateGuard)},
+    {EXE_ROW(fn::script::BSP_PlayerProfile_CopyMissionId68), "auto_save", "PlayerProfile_CopyMissionId68", GAME_MEMBER(PlayerProfile_CopyMissionId68)},
+    {EXE_ROW(fn::other::BSP_ProfileBonusRecord_DestroyStrings), "auto_save", "ProfileBonusRecord_DestroyStrings", GAME_MEMBER(ProfileBonusRecord_DestroyStrings)},
+    {EXE_ROW(fn::save::StorageOperation_RespondPrompt), "auto_save", "StorageOperation_RespondPrompt", GAME_MEMBER(StorageOperation_RespondPrompt)},
+    {EXE_ROW(fn::save::SingletonBase_Destruct), "auto_save", "SingletonBase_Destruct", GAME_MEMBER(SingletonBase_Destruct)},
+    {EXE_ROW(fn::save::MissionSave_EmitLuaGlobal), "auto_save", "MissionSave_EmitLuaGlobal", GAME_MEMBER(MissionSave_EmitLuaGlobal)},
+    {EXE_ROW(fn::script::BSP_MissionSave_EncodeEntityRefByStringKey), "auto_save", "MissionSave_EncodeEntityRefByStringKey", GAME_STDCALL(MissionSave_EncodeEntityRefByStringKey)},
 };
 extern "C" const x32::Fn k3a_0043EA80 = GAME_MEMBER(DownloadManager_FilterKnownNames); extern "C" void k3_0043EA80(x32::Cpu& c) { k3a_0043EA80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043FEA0 = GAME_MEMBER(DeviceEntity_SaveArchive); extern "C" void k3_0043FEA0(x32::Cpu& c) { k3a_0043FEA0(c); }   // K3 direct target

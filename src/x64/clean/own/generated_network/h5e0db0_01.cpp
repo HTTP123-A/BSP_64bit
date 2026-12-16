@@ -53,7 +53,7 @@ void MultiGameLobbyScreen_Destruct(MultiGameLobbyScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5E0DB0, "auto_network", "MultiGameLobbyScreen_Destruct", GAME_MEMBER(MultiGameLobbyScreen_Destruct)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobbyScreen_Destruct), "auto_network", "MultiGameLobbyScreen_Destruct", GAME_MEMBER(MultiGameLobbyScreen_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

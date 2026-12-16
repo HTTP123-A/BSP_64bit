@@ -44,10 +44,10 @@ void enter_C54DA0(Cpu& c) {
     word40 = x0.u[0];
     word3C = x0.u[0];
     word38 = x0.u[0];
-    enter(c, entry - 0x1050, 0xC0F700u, 0xC54E02u);
+    enter(c, entry - 0x1050, game::exe::fn::other::fn_C0F700, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x62);
     fpu.push(part<float>(word14, 0));
     eax = memory<u32>(edi + 0xAC);
-    fpu.push(memory<double>(0xD7A280u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
     edx = edi + 0xB0;
     ecx = 0;
     { const u32 left = eax, right = edx, result = u32(left - right); zero = result == 0; }
@@ -244,13 +244,13 @@ atC55003:
     if (less) goto atC55000;
 atC55030:
     eax = ebx * 8;
-    enter(c, entry - 0x1050, 0xC0F700u, 0xC5503Cu);
+    enter(c, entry - 0x1050, game::exe::fn::other::fn_C0F700, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x29C);
     word8 = (entry - 0x1050);
     word1054 = 0x1000u;
     eax = entry - 0x1044;
     word1058 = 0;
     word105C = eax;
-    enter(c, entry - 0x105C, 0xBF79F0u, 0xC55052u);  // _memset
+    enter(c, entry - 0x105C, game::exe::fn::other::memset, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x2B2);  // _memset
     ecx = 0;
     if (s32(ebx) <= 0) goto atC550CB;
     goto atC55060;
@@ -468,7 +468,7 @@ atC552B2:
     if (!carry && !zero) goto atC55300;
     word1054 = ecx;
     word1058 = edx;
-    enter(c, entry - 0x1058, 0xC40A30u, 0xC55300u);  // DynPairStorage_AddPair_00C40A30
+    enter(c, entry - 0x1058, game::exe::fn::other::BSP_DynPairStorage_AddPair_00C40A30, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x560);  // DynPairStorage_AddPair_00C40A30
 atC55300:
     eax = word8;
     eax += 1;
@@ -491,15 +491,15 @@ atC55334:
     word1054 = 0;
     word1058 = esi;
     ecx = edi;
-    enter(c, entry - 0x1058, 0xC40900u, 0xC55347u);  // DynSap_AppendAxisEndpoints_00C40900
+    enter(c, entry - 0x1058, game::exe::fn::other::BSP_DynSap_AppendAxisEndpoints_00C40900, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x5A7);  // DynSap_AppendAxisEndpoints_00C40900
     word1054 = 1;
     word1058 = esi;
     ecx = edi;
-    enter(c, entry - 0x1058, 0xC40900u, 0xC55351u);  // DynSap_AppendAxisEndpoints_00C40900
+    enter(c, entry - 0x1058, game::exe::fn::other::BSP_DynSap_AppendAxisEndpoints_00C40900, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x5B1);  // DynSap_AppendAxisEndpoints_00C40900
     word1054 = 2;
     word1058 = esi;
     ecx = edi;
-    enter(c, entry - 0x1058, 0xC40900u, 0xC5535Bu);  // DynSap_AppendAxisEndpoints_00C40900
+    enter(c, entry - 0x1058, game::exe::fn::other::BSP_DynSap_AppendAxisEndpoints_00C40900, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x5BB);  // DynSap_AppendAxisEndpoints_00C40900
     ebx += 1;
     memory<u8>(esi + 0x2C) = u8(1);
     if (ebx < memory<u32>(edi + 0x198)) goto atC55334;
@@ -570,7 +570,7 @@ atC55413:
     if (s32(esi) < s32(ebx)) goto atC55382;
 atC5543B:
     eax = ebx * 8;
-    enter(c, entry - 0x1050, 0xC0F700u, 0xC55447u);
+    enter(c, entry - 0x1050, game::exe::fn::other::fn_C0F700, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x6A7);
     edx = word28;
     edi = memory<u32>(edx + 4);
     esi = (entry - 0x1050);
@@ -578,7 +578,7 @@ atC5543B:
     eax = entry - 0x1044;
     word1058 = 0;
     word105C = eax;
-    enter(c, entry - 0x105C, 0xBF79F0u, 0xC55462u);  // _memset
+    enter(c, entry - 0x105C, game::exe::fn::other::memset, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x6C2);  // _memset
     ecx = 0;
     if (s32(ebx) <= 0) goto atC554DB;
     goto atC55470;
@@ -721,7 +721,7 @@ atC55620:
     ecx = entry - 0x1044;
     word1058 = 0;
     word105C = ecx;
-    enter(c, entry - 0x105C, 0xBF79F0u, 0xC55639u);  // _memset
+    enter(c, entry - 0x105C, game::exe::fn::other::memset, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0x899);  // _memset
     ecx = 0;
     if (s32(ebx) <= 0) goto atC556AD;
 atC55642:
@@ -862,7 +862,7 @@ atC557F4:
     ecx = entry - 0x1044;
     word1058 = 0;
     word105C = ecx;
-    enter(c, entry - 0x105C, 0xBF79F0u, 0xC5580Du);  // _memset
+    enter(c, entry - 0x105C, game::exe::fn::other::memset, game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0 + 0xA6D);  // _memset
     ecx = 0;
     if (s32(ebx) <= 0) goto atC5588B;
     ebx = ebx;
@@ -1049,7 +1049,7 @@ atC55A44:
 }
 
 x32::Rep rows[] = {
-    {0xC54DA0, "lanec_physics", "DynSap_RebuildRadixPairs", enter_C54DA0},
+    {s32(game::exe::fn::other::BSP_DynSap_RebuildRadixPairs_00C54DA0), "lanec_physics", "DynSap_RebuildRadixPairs", enter_C54DA0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -85,10 +85,10 @@ s32 Mit_PoolAllocator_532_128_Construct() {
     auto* object_9 = g_E188B4.get();
     g_109ECF4.address = 0;
     g_109ECF8.address = addressOf(object_9);
-    if (object_9) object_9->field_4.address = addressOf(pointer<Object_10>(0x109ECF0));
-    g_E188B4.address = addressOf(pointer<Object_9>(0x109ECF0));
+    if (object_9) object_9->field_4.address = addressOf(pointer<Object_10>(game::exe::var::data::data_109ECF0));
+    g_E188B4.address = addressOf(pointer<Object_9>(game::exe::var::data::data_109ECF0));
     g_109ECF0 = kText__0;
-    call(imported(kImport_InitializeCriticalSection), 0, {0x109ECFCu});
+    call(imported(kImport_InitializeCriticalSection), 0, {game::exe::var::data::data_109ECFC});
     g_109ED14 = 0;
     g_109ED18.address = 0;
     g_109ED1C = 0;
@@ -102,7 +102,7 @@ s32 Mit_PoolAllocator_532_128_Construct() {
     auto* global_109ED18 = g_109ED18.get();
     if (global_109ED18) exe::free_BF6989(global_109ED18);
     g_109ED18.address = addressOf(new_);
-    return 0x109ecf0;
+    return s32(game::exe::var::data::data_109ECF0);
 }
 
 // 407D70
@@ -115,10 +115,10 @@ Object_10* Mit_PoolAllocator_532_128_DestroyGlobal() {
         const s32 global_CE2210 = g_CE2210;
         do {
             --g_109ED14;
-            call(u32(global_CE2210), 0, {0x109ECFCu});
+            call(u32(global_CE2210), 0, {game::exe::var::data::data_109ECFC});
         } while (g_109ED14 > 0);
     }
-    call(imported(kImport_DeleteCriticalSection), 0, {0x109ECFCu});
+    call(imported(kImport_DeleteCriticalSection), 0, {game::exe::var::data::data_109ECFC});
     auto* object_10 = g_109ECF4.get();
     g_109ECF0 = kTable_allocator_list_elem_Mit;
     Object_9* object_9{};
@@ -142,16 +142,16 @@ void enter_4071B0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_TaskManager_Dele
 void enter_407210(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_WorldBuckets_Destroy(incoming<Object_7*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0x401C20, "auto_physics", "Vec3d_CrossReversed", enter_401C20},
-    {0x401CB0, "auto_physics", "Vec3d_SubtractReversed", enter_401CB0},
-    {0x401CD0, "auto_physics", "Vec3d_ScaleInPlace", enter_401CD0},
-    {0x403C40, "auto_physics", "Dyn_SAPRadixBroadPhaseManager_vslot2", GAME_STDCALL(Dyn_SAPRadixBroadPhaseManager_vslot2)},
-    {0x403CC0, "auto_physics", "Dyn_CollisionSystem_IntersectTask2_vslot0", GAME_MEMBER(Dyn_CollisionSystem_IntersectTask2_vslot0)},
-    {0x404540, "auto_physics", "Dyn_TerrainShape_vslot2", GAME_STDCALL(Dyn_TerrainShape_vslot2)},
-    {0x4071B0, "auto_physics", "DYN_TaskManager_Delete", enter_4071B0},
-    {0x407210, "auto_physics", "DYN_WorldBuckets_Destroy", enter_407210},
-    {0x407C70, "auto_physics", "Mit_PoolAllocator_532_128_Construct", GAME_STDCALL(Mit_PoolAllocator_532_128_Construct)},
-    {0x407D70, "auto_physics", "Mit_PoolAllocator_532_128_DestroyGlobal", GAME_STDCALL(Mit_PoolAllocator_532_128_DestroyGlobal)},
+    {s32(game::exe::fn::other::BSP_Vec3d_CrossReversed), "auto_physics", "Vec3d_CrossReversed", enter_401C20},
+    {s32(game::exe::fn::other::BSP_Vec3d_SubtractReversed), "auto_physics", "Vec3d_SubtractReversed", enter_401CB0},
+    {s32(game::exe::fn::other::BSP_Vec3d_ScaleInPlace), "auto_physics", "Vec3d_ScaleInPlace", enter_401CD0},
+    {EXE_ROW(fn::physics::Dyn_SAPRadixBroadPhaseManager_vslot2), "auto_physics", "Dyn_SAPRadixBroadPhaseManager_vslot2", GAME_STDCALL(Dyn_SAPRadixBroadPhaseManager_vslot2)},
+    {EXE_ROW(fn::physics::Dyn_CollisionSystem_IntersectTask2_vslot0), "auto_physics", "Dyn_CollisionSystem_IntersectTask2_vslot0", GAME_MEMBER(Dyn_CollisionSystem_IntersectTask2_vslot0)},
+    {EXE_ROW(fn::physics::Dyn_TerrainShape_vslot2), "auto_physics", "Dyn_TerrainShape_vslot2", GAME_STDCALL(Dyn_TerrainShape_vslot2)},
+    {s32(game::exe::fn::ai::DYN_TaskManager_Delete_004071B0), "auto_physics", "DYN_TaskManager_Delete", enter_4071B0},
+    {s32(game::exe::fn::other::DYN_WorldBuckets_Destroy_00407210), "auto_physics", "DYN_WorldBuckets_Destroy", enter_407210},
+    {EXE_ROW(fn::other::Mit_PoolAllocator_532_128_Construct_00407C70), "auto_physics", "Mit_PoolAllocator_532_128_Construct", GAME_STDCALL(Mit_PoolAllocator_532_128_Construct)},
+    {EXE_ROW(fn::other::Mit_PoolAllocator_532_128_DestroyGlobal_00407D70), "auto_physics", "Mit_PoolAllocator_532_128_DestroyGlobal", GAME_STDCALL(Mit_PoolAllocator_532_128_DestroyGlobal)},
 };
 extern "C" const x32::Fn k3a_00407C70 = GAME_STDCALL(Mit_PoolAllocator_532_128_Construct); extern "C" void k3_00407C70(x32::Cpu& c) { k3a_00407C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00407D70 = GAME_STDCALL(Mit_PoolAllocator_532_128_DestroyGlobal); extern "C" void k3_00407D70(x32::Cpu& c) { k3a_00407D70(c); }   // K3 direct target

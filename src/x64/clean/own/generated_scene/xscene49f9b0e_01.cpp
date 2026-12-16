@@ -657,18 +657,18 @@ void OwnedPathRuntime_Destruct(OwnedPathRuntime* self) {
 }
 
 x32::Rep rows[] = {
-    {0x49F9B0, "auto_scene", "TrafficRecord_Construct", GAME_MEMBER(TrafficRecord_Construct)},
-    {0x49FA70, "auto_scene", "TrafficRecord_Copy", GAME_MEMBER(TrafficRecord_Copy)},
-    {0x49FB20, "auto_scene", "PathRuntime_Destruct", GAME_MEMBER(PathRuntime_Destruct)},
-    {0x49FC80, "auto_scene", "SoldierType_ConstructWithAnims", GAME_MEMBER(SoldierType_ConstructWithAnims)},
-    {0x4A43C0, "auto_scene", "TrafficConfig_Construct", GAME_MEMBER(TrafficConfig_Construct)},
-    {0x4A50D0, "auto_scene", "SceneTrafficRuntime_Construct", GAME_MEMBER(SceneTrafficRuntime_Construct)},
-    {0x4A5470, "auto_scene", "UnitPathRuntime_Construct", GAME_MEMBER(UnitPathRuntime_Construct)},
-    {0x4A5620, "auto_scene", "TrafficManager_BuildRuntime", GAME_MEMBER(TrafficManager_BuildRuntime)},
-    {0x4A5750, "auto_scene", "function_4A5750", GAME_MEMBER(function_4A5750)},
-    {0x4A5B30, "auto_scene", "function_4A5B30", GAME_MEMBER(function_4A5B30)},
-    {0x4A5C60, "auto_scene", "UnitTraffic_KillInBox", GAME_MEMBER(UnitTraffic_KillInBox)},
-    {0x4A6510, "auto_scene", "OwnedPathRuntime_Destruct", GAME_MEMBER(OwnedPathRuntime_Destruct)},
+    {EXE_ROW(fn::other::BSP_TrafficRecord_Construct), "auto_scene", "TrafficRecord_Construct", GAME_MEMBER(TrafficRecord_Construct)},
+    {EXE_ROW(fn::other::BSP_TrafficRecord_Copy), "auto_scene", "TrafficRecord_Copy", GAME_MEMBER(TrafficRecord_Copy)},
+    {EXE_ROW(fn::other::BSP_PathRuntime_Destruct), "auto_scene", "PathRuntime_Destruct", GAME_MEMBER(PathRuntime_Destruct)},
+    {EXE_ROW(fn::models::BSP_SoldierType_ConstructWithAnims), "auto_scene", "SoldierType_ConstructWithAnims", GAME_MEMBER(SoldierType_ConstructWithAnims)},
+    {EXE_ROW(fn::scene::TrafficConfig_Construct), "auto_scene", "TrafficConfig_Construct", GAME_MEMBER(TrafficConfig_Construct)},
+    {EXE_ROW(fn::other::BSP_SceneTrafficRuntime_Construct), "auto_scene", "SceneTrafficRuntime_Construct", GAME_MEMBER(SceneTrafficRuntime_Construct)},
+    {EXE_ROW(fn::other::BSP_UnitPathRuntime_Construct), "auto_scene", "UnitPathRuntime_Construct", GAME_MEMBER(UnitPathRuntime_Construct)},
+    {EXE_ROW(fn::other::BSP_TrafficManager_BuildRuntime), "auto_scene", "TrafficManager_BuildRuntime", GAME_MEMBER(TrafficManager_BuildRuntime)},
+    {EXE_ROW(fn::scene::fn_4A5750), "auto_scene", "function_4A5750", GAME_MEMBER(function_4A5750)},
+    {EXE_ROW(fn::scene::fn_4A5B30), "auto_scene", "function_4A5B30", GAME_MEMBER(function_4A5B30)},
+    {EXE_ROW(fn::scene::UnitTraffic_KillInBox), "auto_scene", "UnitTraffic_KillInBox", GAME_MEMBER(UnitTraffic_KillInBox)},
+    {EXE_ROW(fn::other::BSP_OwnedPathRuntime_Destruct), "auto_scene", "OwnedPathRuntime_Destruct", GAME_MEMBER(OwnedPathRuntime_Destruct)},
 };
 extern "C" const x32::Fn k3a_0049F9B0 = GAME_MEMBER(TrafficRecord_Construct); extern "C" void k3_0049F9B0(x32::Cpu& c) { k3a_0049F9B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0049FA70 = GAME_MEMBER(TrafficRecord_Copy); extern "C" void k3_0049FA70(x32::Cpu& c) { k3a_0049FA70(c); }   // K3 direct target

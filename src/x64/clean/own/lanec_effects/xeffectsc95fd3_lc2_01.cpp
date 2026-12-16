@@ -14,7 +14,7 @@ void GameplayEffectDefinition_UnwindName(Object_1* object) {
 void enter_C95FD3(Cpu& c) { enterPrivate(c, 0, [&] { return GameplayEffectDefinition_UnwindName(incoming<Object_1*>(c.ebp)); }); }
 
 x32::Rep rows[] = {
-    {0xC95FD3, "lanec_effects", "GameplayEffectDefinition_UnwindName", enter_C95FD3},
+    {s32(game::exe::fn::app::BSP_GameplayEffectDefinition_UnwindName), "lanec_effects", "GameplayEffectDefinition_UnwindName", enter_C95FD3},
 };
 const bool installed = install(rows);
 }  // namespace

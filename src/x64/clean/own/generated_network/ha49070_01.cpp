@@ -17,7 +17,7 @@ s32 XLiveVoice_UnregisterAllRemoteTalkers(XLiveVoice* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA49070, "auto_network", "XLiveVoice_UnregisterAllRemoteTalkers", GAME_MEMBER(XLiveVoice_UnregisterAllRemoteTalkers)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_UnregisterAllRemoteTalkers), "auto_network", "XLiveVoice_UnregisterAllRemoteTalkers", GAME_MEMBER(XLiveVoice_UnregisterAllRemoteTalkers)},
 };
 extern "C" const x32::Fn k3a_00A49070 = GAME_MEMBER(XLiveVoice_UnregisterAllRemoteTalkers); extern "C" void k3_00A49070(x32::Cpu& c) { k3a_00A49070(c); }   // K3 direct target
 const bool installed = install(rows);

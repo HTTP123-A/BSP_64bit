@@ -11,7 +11,7 @@ u8* std_ctype_char_do_tolower_range(StdCtypeChar* self, u8* to, u8* to2) {
 }
 
 x32::Rep rows[] = {
-    {0x990D80, "auto_render", "std_ctype_char_do_tolower_range", GAME_MEMBER(std_ctype_char_do_tolower_range)},
+    {EXE_ROW(fn::render::std_ctype_char_do_tolower_range), "auto_render", "std_ctype_char_do_tolower_range", GAME_MEMBER(std_ctype_char_do_tolower_range)},
 };
 const bool installed = install(rows);
 }  // namespace

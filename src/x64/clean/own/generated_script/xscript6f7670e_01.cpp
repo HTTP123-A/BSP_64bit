@@ -58,7 +58,7 @@ void LuaMW_RunInitScriptOnce(LuaMW* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6F7670, "auto_script", "LuaMW_RunInitScriptOnce", GAME_MEMBER(LuaMW_RunInitScriptOnce)},
+    {EXE_ROW(fn::script::BSP_LuaMW_RunInitScriptOnce), "auto_script", "LuaMW_RunInitScriptOnce", GAME_MEMBER(LuaMW_RunInitScriptOnce)},
 };
 const bool installed = install(rows);
 }  // namespace

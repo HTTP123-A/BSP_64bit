@@ -9,7 +9,7 @@ s32 function_84DA20(PlaneSquadronCommandBlock* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x84DA20, "auto_planes", "function_84DA20", GAME_MEMBER(function_84DA20)},
+    {EXE_ROW(fn::planes::function_84DA20), "auto_planes", "function_84DA20", GAME_MEMBER(function_84DA20)},
 };
 const bool installed = install(rows);
 }  // namespace

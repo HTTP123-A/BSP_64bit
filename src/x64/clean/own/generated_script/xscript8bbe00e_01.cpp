@@ -11,7 +11,7 @@ EntityPose* LuaBinding_ScoringSetConditionMessage(LuaBinding* self) {
     string3.destroy();
     String string2{};
     if (!(g_F8852C & 1)) {
-        global<u32>(0xF8852C) |= 1;
+        global<u32>(game::exe::var::data::data_F8852C) |= 1;
         exe::NativeString_Assign(&string2, kText_luakod);
         const s32 characters = string2.characters.address;
         g_F88528 = 0;
@@ -53,7 +53,7 @@ EntityPose* LuaBinding_ScoringSetConditionMessage(LuaBinding* self) {
         sessionMessage.vtable = kTable_LuaBinding;
         sessionMessage.name = 21;
         sessionMessage.direction.address = addressOf(child_18CC);
-        s32 value2 = characters2 != 0 ? characters2 : 0xf8790c;
+        s32 value2 = characters2 != 0 ? characters2 : s32(game::exe::var::data::data_F8790C);
         struct { Object_5 part; u8 rest[268]; } local_{};
         Object_5& local = local_.part;
         auto* object2 = &local;
@@ -99,7 +99,7 @@ EntityPose* LuaBinding_ScoringGetPlayerShotDown(LuaBinding* self) {
     string.destroy();
     String string2{};
     if (!(g_F8854C & 1)) {
-        global<u32>(0xF8854C) |= 1;
+        global<u32>(game::exe::var::data::data_F8854C) |= 1;
         exe::NativeString_Assign(&string2, kText_luakod);
         const s32 characters = string2.characters.address;
         g_F88548 = 0;
@@ -210,7 +210,7 @@ EntityPose* LuaBinding_Multi_GetPlayers(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_Multi_GetPlayers_failed));
     string.destroy();
     if (!(g_F88554 & 1)) {
-        global<u32>(0xF88554) |= 1;
+        global<u32>(game::exe::var::data::data_F88554) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const s32 characters = string.characters.address;
         g_F88550 = 0;
@@ -250,7 +250,7 @@ EntityPose* LuaBinding_GetCameraRelPosL(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_GetCameraRelPosL_failed));
     string.destroy();
     if (!(g_F885D4 & 1)) {
-        global<u32>(0xF885D4) |= 1;
+        global<u32>(game::exe::var::data::data_F885D4) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const s32 characters = string.characters.address;
         g_F885D0 = 0;
@@ -305,7 +305,7 @@ EntityPose* LuaBinding_GetInputOn(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_GetInputOn_failed));
     string.destroy();
     if (!(g_F885EC & 1)) {
-        global<u32>(0xF885EC) |= 1;
+        global<u32>(game::exe::var::data::data_F885EC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const s32 characters = string.characters.address;
         g_F885E8 = 0;
@@ -360,12 +360,12 @@ EntityPose* LuaBinding_InsertFishSchool(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8BBE00, "auto_script", "LuaBinding_ScoringSetConditionMessage", GAME_MEMBER(LuaBinding_ScoringSetConditionMessage)},
-    {0x8BC9B0, "auto_script", "LuaBinding_ScoringGetPlayerShotDown", GAME_MEMBER(LuaBinding_ScoringGetPlayerShotDown)},
-    {0x8BCD80, "auto_script", "LuaBinding_Multi_GetPlayers", GAME_MEMBER(LuaBinding_Multi_GetPlayers)},
-    {0x8BF460, "auto_script", "LuaBinding_GetCameraRelPosL", GAME_MEMBER(LuaBinding_GetCameraRelPosL)},
-    {0x8BFD50, "auto_script", "LuaBinding_GetInputOn", GAME_MEMBER(LuaBinding_GetInputOn)},
-    {0x8C2970, "auto_script", "LuaBinding_InsertFishSchool", GAME_MEMBER(LuaBinding_InsertFishSchool)},
+    {EXE_ROW(fn::script::LuaBinding_ScoringSetConditionMessage), "auto_script", "LuaBinding_ScoringSetConditionMessage", GAME_MEMBER(LuaBinding_ScoringSetConditionMessage)},
+    {EXE_ROW(fn::script::LuaBinding_ScoringGetPlayerShotDown), "auto_script", "LuaBinding_ScoringGetPlayerShotDown", GAME_MEMBER(LuaBinding_ScoringGetPlayerShotDown)},
+    {EXE_ROW(fn::script::LuaBinding_Multi_GetPlayers), "auto_script", "LuaBinding_Multi_GetPlayers", GAME_MEMBER(LuaBinding_Multi_GetPlayers)},
+    {EXE_ROW(fn::script::LuaBinding_GetCameraRelPosL), "auto_script", "LuaBinding_GetCameraRelPosL", GAME_MEMBER(LuaBinding_GetCameraRelPosL)},
+    {EXE_ROW(fn::script::LuaBinding_GetInputOn), "auto_script", "LuaBinding_GetInputOn", GAME_MEMBER(LuaBinding_GetInputOn)},
+    {EXE_ROW(fn::script::LuaBinding_InsertFishSchool), "auto_script", "LuaBinding_InsertFishSchool", GAME_MEMBER(LuaBinding_InsertFishSchool)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -15,14 +15,14 @@ void enter_98C940(Cpu& c) {
     push(c, esi);
     eax = esp + 0x14;
     push(c, eax);
-    enter(c, esp, memory<u32>(0xCE2278u), 0x98C94Fu);
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_QueryPerformanceFrequency), game::exe::fn::app::BSP_HardwareInfo_MeasureCpuClock + 0xF);
     { const u64 time = x32::rdtsc(); eax = u32(time); edx = u32(time >> 32); }
     memory<u32>(esp + 0x24) = eax;
     memory<u32>(esp + 0x28) = edx;
-    esi = memory<u32>(0xCE2270u);
+    esi = memory<u32>(game::exe::var::import::kernel32_QueryPerformanceCounter);
     ecx = esp + 4;
     push(c, ecx);
-    enter(c, esp, esi, 0x98C966u);
+    enter(c, esp, esi, game::exe::fn::app::BSP_HardwareInfo_MeasureCpuClock + 0x26);
     edx = memory<u32>(esp + 0x14);
     { const u32 left = memory<u32>(esp + 4), right = edx, result = u32(left + right); memory<u32>(esp + 4) = result; carry = result < left; }
     eax = memory<u32>(esp + 0x18);
@@ -30,7 +30,7 @@ void enter_98C940(Cpu& c) {
 at98C976:
     ecx = esp + 0xC;
     push(c, ecx);
-    enter(c, esp, esi, 0x98C97Du);
+    enter(c, esp, esi, game::exe::fn::app::BSP_HardwareInfo_MeasureCpuClock + 0x3D);
     edx = memory<u32>(esp + 0x10);
     { const u32 left = edx, right = memory<u32>(esp + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
     if (carry) goto at98C976;
@@ -53,7 +53,7 @@ at98C993:
 }
 
 x32::Rep rows[] = {
-    {0x98C940, "auto_menu", "HardwareInfo_MeasureCpuClock", enter_98C940},
+    {s32(game::exe::fn::app::BSP_HardwareInfo_MeasureCpuClock), "auto_menu", "HardwareInfo_MeasureCpuClock", enter_98C940},
 };
 const bool installed = install(rows);
 }  // namespace

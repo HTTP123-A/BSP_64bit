@@ -26,9 +26,9 @@ VehicleClass* VehicleClass_ConstructBattleShip(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x963CB0, "auto_ships", "VehicleClass_ConstructCargo", GAME_MEMBER(VehicleClass_ConstructCargo)},
-    {0x963CF0, "auto_ships", "function_963CF0", GAME_STDCALL(function_963CF0)},
-    {0x963D30, "auto_ships", "VehicleClass_ConstructBattleShip", GAME_MEMBER(VehicleClass_ConstructBattleShip)},
+    {EXE_ROW(fn::ships::VehicleClass_ConstructCargo), "auto_ships", "VehicleClass_ConstructCargo", GAME_MEMBER(VehicleClass_ConstructCargo)},
+    {EXE_ROW(fn::ships::function_963CF0), "auto_ships", "function_963CF0", GAME_STDCALL(function_963CF0)},
+    {EXE_ROW(fn::ships::VehicleClass_ConstructBattleShip), "auto_ships", "VehicleClass_ConstructBattleShip", GAME_MEMBER(VehicleClass_ConstructBattleShip)},
 };
 const bool installed = install(rows);
 }  // namespace

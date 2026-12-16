@@ -52,8 +52,8 @@ void LandingTroopManager_RemoveShip(LandingTroopManager* self, s32 arg1, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0x491860, "auto_ships", "ShipIdleActors_ReleaseMember", GAME_MEMBER(ShipIdleActors_ReleaseMember)},
-    {0x491E70, "auto_ships", "LandingTroopManager_RemoveShip", GAME_MEMBER(LandingTroopManager_RemoveShip)},
+    {EXE_ROW(fn::ships::ShipIdleActors_ReleaseMember), "auto_ships", "ShipIdleActors_ReleaseMember", GAME_MEMBER(ShipIdleActors_ReleaseMember)},
+    {EXE_ROW(fn::planes::BSP_LandingTroopManager_RemoveShip), "auto_ships", "LandingTroopManager_RemoveShip", GAME_MEMBER(LandingTroopManager_RemoveShip)},
 };
 extern "C" const x32::Fn k3a_00491E70 = GAME_MEMBER(LandingTroopManager_RemoveShip); extern "C" void k3_00491E70(x32::Cpu& c) { k3a_00491E70(c); }   // K3 direct target
 const bool installed = install(rows);

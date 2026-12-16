@@ -36,7 +36,7 @@ void CommandEventSubscription_Destruct(CommandEventSubscription* self) {
 }
 
 x32::Rep rows[] = {
-    {0x97C9B0, "auto_mission", "CommandEventSubscription_Destruct", GAME_MEMBER(CommandEventSubscription_Destruct)},
+    {EXE_ROW(fn::mission::CommandEventSubscription_Destruct), "auto_mission", "CommandEventSubscription_Destruct", GAME_MEMBER(CommandEventSubscription_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -5,37 +5,37 @@
 #include "xrenderb25fe0e_types.h"
 
 namespace game::xrenderb25fe0e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_RendererBase = 0xD5E76C;   // table of functions
-constexpr u32 kTable_RendererBase_ = 0xD5E628;   // table of functions
-constexpr u32 kTable_RendererRecordGuard = 0xD5E60C;   // table of functions
-constexpr u32 kTable_RendererSingletonSubobject = 0xD5E610;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-constexpr u32 kText_Texture_db = 0xD5E618;   // "Texture db {"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline s32& g_CE2274 = global<s32>(0xCE2274);
-inline s32& g_F8D394 = global<s32>(0xF8D394);
-inline s32& g_108D5A0 = global<s32>(0x108D5A0);
-inline u8& g_108D6DC = global<u8>(0x108D6DC);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_RendererBase = game::exe::var::rdata::rdata_D5E76C;   // table of functions
+constexpr u32 kTable_RendererBase_ = game::exe::var::rdata::rdata_D5E628;   // table of functions
+constexpr u32 kTable_RendererRecordGuard = game::exe::var::rdata::rdata_D5E60C;   // table of functions
+constexpr u32 kTable_RendererSingletonSubobject = game::exe::var::rdata::rdata_D5E610;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+constexpr u32 kText_Texture_db = game::exe::var::text::Texture_db;   // "Texture db {"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline s32& g_CE2274 = global<s32>(game::exe::var::import::kernel32_OutputDebugStringA);
+inline s32& g_F8D394 = global<s32>(game::exe::var::mission::renderer);
+inline s32& g_108D5A0 = global<s32>(game::exe::var::data::data_108D5A0);
+inline u8& g_108D6DC = global<u8>(game::exe::var::render::guardFlag);
 namespace exe {
-inline s32 D3D9Renderer_BindPixelShader(Word self, Word a1) { return call<s32>(0xB21C20, self, {a1}); }
-inline s32 D3D9Renderer_BindVertexShader(Word self, Word a1) { return call<s32>(0xB21D10, self, {a1}); }
-inline s32 D3D9Renderer_SetRenderStateCached(Word self, Word a1, Word a2) { return call<s32>(0xB24460, self, {a1, a2}); }
-inline s32 FUN(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B24510, 0xB24510, self, {a1, a2, a3}); }
-inline s32 D3D9Renderer_SetSamplerStateCached(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB24610, self, {a1, a2, a3}); }
-inline s32 RendererSingletonSubobject_Construct(Word self) { return callVia<s32>(k3_00B25F40, 0xB25F40, self); }
-inline s32 RendererSingletonSubobject_Destroy(Word self) { return call<s32>(0xB25FE0, self); }
-inline s32 RendererBase_ScalarDelete(Word self, Word a1) { return call<s32>(0xB28540, self, {a1}); }
-inline s32 RendererPrimaryBase_Construct(Word self) { return callVia<s32>(k3_00B33A70, 0xB33A70, self); }
-inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, 0xB33AD0, self); }
-inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<s32>(0xB33B00, self, {a1}); }
-inline s32 RendererPrimaryBase_Destroy(Word self) { return callVia<s32>(k3_00B33D90, 0xB33D90, self); }
-inline s32 Camera_GetViewMatrix(Word self) { return call<s32>(0xB6FCB0, self); }
-inline s32 Camera_GetProjectionMatrix(Word self) { return callVia<s32>(k3_00B6FCF0, 0xB6FCF0, self); }
-inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return callVia<s32>(k3_00BCFCA0, 0xBCFCA0, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(0x415350, 0); }
-inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, 0x41CC80, self); }
+inline s32 D3D9Renderer_BindPixelShader(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_D3D9Renderer_BindPixelShader, self, {a1}); }
+inline s32 D3D9Renderer_BindVertexShader(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_D3D9Renderer_BindVertexShader, self, {a1}); }
+inline s32 D3D9Renderer_SetRenderStateCached(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::d3D9Renderer::setRenderStateCached, self, {a1, a2}); }
+inline s32 FUN(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B24510, game::exe::fn::other::fn_B24510, self, {a1, a2, a3}); }
+inline s32 D3D9Renderer_SetSamplerStateCached(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::d3D9Renderer::setSamplerStateCached, self, {a1, a2, a3}); }
+inline s32 RendererSingletonSubobject_Construct(Word self) { return callVia<s32>(k3_00B25F40, game::exe::fn::render::BSP_RendererSingletonSubobject_Construct, self); }
+inline s32 RendererSingletonSubobject_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_RendererSingletonSubobject_Destroy, self); }
+inline s32 RendererBase_ScalarDelete(Word self, Word a1) { return callVia<s32>(k3_00B28540, game::exe::fn::render::BSP_RendererBase_ScalarDelete, self, {a1}); }
+inline s32 RendererPrimaryBase_Construct(Word self) { return callVia<s32>(k3_00B33A70, game::exe::fn::render::BSP_RendererPrimaryBase_Construct, self); }
+inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, game::exe::fn::renderer::enterOptionalGuard, self); }
+inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<s32>(game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
+inline s32 RendererPrimaryBase_Destroy(Word self) { return callVia<s32>(k3_00B33D90, game::exe::fn::render::BSP_RendererPrimaryBase_Destroy, self); }
+inline s32 Camera_GetViewMatrix(Word self) { return call<s32>(game::exe::fn::cameraInput::viewOfCamera, self); }
+inline s32 Camera_GetProjectionMatrix(Word self) { return callVia<s32>(k3_00B6FCF0, game::exe::fn::render::projection, self); }
+inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return callVia<s32>(k3_00BCFCA0, game::exe::fn::shared::forgetSingleton, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
 }
 }

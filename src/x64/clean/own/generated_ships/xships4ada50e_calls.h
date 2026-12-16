@@ -6,6 +6,6 @@
 namespace game::xships4ada50e {
 
 namespace exe {
-inline s32 function_4AD5E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4AD5E0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_4AD5E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::shared::fn_4AD5E0, self, {a1, a2, a3, a4, a5}); }
 }
 }

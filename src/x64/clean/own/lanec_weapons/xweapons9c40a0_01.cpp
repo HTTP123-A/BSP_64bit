@@ -109,10 +109,10 @@ void enter_9CA290(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x9CA1A0u, 0x9CA298u);  // BotTaskRetreat_DestructBody
+    enter(c, entry - 4, game::exe::fn::ai::BSP_BotTaskRetreat_DestructBody, game::exe::fn::shared::fn_9CA290 + 0x8);  // BotTaskRetreat_DestructBody
     if ((part<u8>(arg1, 0) & 1) == 0) goto at9CA2A8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x9CA2A5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_9CA290 + 0x15);  // _free
 at9CA2A8:
     eax = esi;
     esi = word4;
@@ -146,14 +146,14 @@ void BotTaskStrafe_DebugDraw(BotTaskStrafe* self) {
     exe::function_99B6E0();
     if (self->field_35D == 0) return;
     if (!(g_F8A604 & 1)) {
-        global<u32>(0xF8A604) |= 1;
+        global<u32>(game::exe::var::data::data_F8A604) |= 1;
         g_F8A5F4 = 1.0f;
         g_F8A5F8 = 0.0f;
         g_F8A5FC = 0.0f;
         g_F8A600 = 1.0f;
     }
     if (!(g_F8A618 & 1)) {
-        global<u32>(0xF8A618) |= 1;
+        global<u32>(game::exe::var::data::data_F8A618) |= 1;
         g_F8A608 = 0.0f;
         g_F8A60C = 0.0f;
         g_F8A610 = 1.0f;
@@ -163,7 +163,7 @@ void BotTaskStrafe_DebugDraw(BotTaskStrafe* self) {
     debugDraw.field_24 = self->field_370;
     debugDraw.field_28 = self->field_374;
     debugDraw.field_2C = self->field_378;
-    auto* wireSphereMarker = exe::DebugDraw_WireSphereMarker(&debugDraw.field_24, 0xF8A608u, 1e+01f, 0xF8A5F4u, 1);
+    auto* wireSphereMarker = exe::DebugDraw_WireSphereMarker(&debugDraw.field_24, game::exe::var::data::data_F8A608, 1e+01f, game::exe::var::data::data_F8A5F4, 1);
     auto* entityPose_3FC = self->entityPose_3FC.get();
     const s32 worldValid = entityPose_3FC->worldValid;
     debugDraw.field_18 = self->field_370;
@@ -206,7 +206,7 @@ void BotTaskStrafe_DebugDraw(BotTaskStrafe* self) {
             g_F8A5EC = 1.0f;
         }
     }
-    auto* wireSphereMarker2 = exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A5E0u, 1e+01f, 0xF8A5E0u, 1);
+    auto* wireSphereMarker2 = exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A5E0, 1e+01f, game::exe::var::data::data_F8A5E0, 1);
     auto* entityPose_3FC4 = self->entityPose_3FC.get();
     if (entityPose_3FC4->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_3FC4, wireSphereMarker2);
     auto* object2 = &entityPose_3FC4->world;
@@ -242,10 +242,10 @@ void BotTaskStrafe_DebugDraw(BotTaskStrafe* self) {
         g_F8A624 = 0.5f;
         g_F8A628 = 1.0f;
     }
-    const s32 value2 = global<s32>(0xF8A61C);
-    const s32 value3 = global<s32>(0xF8A620);
-    const s32 value4 = global<s32>(0xF8A624);
-    const s32 value5 = global<s32>(0xF8A628);
+    const s32 value2 = global<s32>(game::exe::var::data::data_F8A61C);
+    const s32 value3 = global<s32>(game::exe::var::data::data_F8A620);
+    const s32 value4 = global<s32>(game::exe::var::data::data_F8A624);
+    const s32 value5 = global<s32>(game::exe::var::data::data_F8A628);
     auto* lineRgbaFloats = exe::DebugDraw_LineRgbaFloats(&debugDraw, &debugDraw.field_C, value2, value3, value4, value5, value2, value3, value4, value5);
     auto* entityPose_3FC5 = self->entityPose_3FC.get();
     if (entityPose_3FC5->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_3FC5, lineRgbaFloats);
@@ -282,10 +282,10 @@ void BotTaskStrafe_DebugDraw(BotTaskStrafe* self) {
         g_F8A638 = 1.0f;
         g_F8A63C = 1.0f;
     }
-    const s32 value6 = global<s32>(0xF8A630);
-    const s32 value7 = global<s32>(0xF8A634);
-    const s32 value8 = global<s32>(0xF8A638);
-    const s32 value9 = global<s32>(0xF8A63C);
+    const s32 value6 = global<s32>(game::exe::var::data::data_F8A630);
+    const s32 value7 = global<s32>(game::exe::var::data::data_F8A634);
+    const s32 value8 = global<s32>(game::exe::var::data::data_F8A638);
+    const s32 value9 = global<s32>(game::exe::var::data::data_F8A63C);
     exe::DebugDraw_LineRgbaFloats(&debugDraw, &debugDraw.field_C, value6, value7, value8, value9, value6, value7, value8, value9);
 }
 
@@ -330,10 +330,10 @@ void enter_9CD2E0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x9CD1F0u, 0x9CD2E8u);  // BotTaskStrafe_DestructBody
+    enter(c, entry - 4, game::exe::fn::ai::BSP_BotTaskStrafe_DestructBody, game::exe::fn::shared::fn_9CD2E0 + 0x8);  // BotTaskStrafe_DestructBody
     if ((part<u8>(arg1, 0) & 1) == 0) goto at9CD2F8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x9CD2F5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_9CD2E0 + 0x15);  // _free
 at9CD2F8:
     eax = esi;
     esi = word4;
@@ -351,29 +351,29 @@ void function_9CD530() {
 }
 
 x32::Rep rows[] = {
-    {0x9C40A0, "lanec_weapons", "dive_bomb_approach_aim_point", GAME_MEMBER(dive_bomb_approach_aim_point)},
-    {0x9C4200, "lanec_weapons", "BotStateDiveBombAttackRun_Enter", GAME_MEMBER(BotStateDiveBombAttackRun_Enter)},
-    {0x9C44E0, "lanec_weapons", "BotStateDiveBombTurnDown_Exit", GAME_MEMBER(BotStateDiveBombTurnDown_Exit)},
-    {0x9C58A0, "lanec_weapons", "BotStateDiveBombAimDive_Exit", GAME_MEMBER(BotStateDiveBombAimDive_Exit)},
-    {0x9C6210, "lanec_weapons", "BotStateDiveBombFlyAbove_Exit", GAME_MEMBER(BotStateDiveBombFlyAbove_Exit)},
-    {0x9C7260, "lanec_weapons", "BotStateDiveBombDone_Exit", GAME_MEMBER(BotStateDiveBombDone_Exit)},
-    {0x9C79B0, "lanec_weapons", "function_9C79B0", GAME_STDCALL(function_9C79B0)},
-    {0x9C7FF0, "lanec_weapons", "BotTaskDiveBomb_DumpRemainingRounds", GAME_MEMBER(BotTaskDiveBomb_DumpRemainingRounds)},
-    {0x9C88E0, "lanec_weapons", "BotTaskDiveBomb_GetTargetPoint", GAME_MEMBER(BotTaskDiveBomb_GetTargetPoint)},
-    {0x9C9E60, "lanec_weapons", "BotTaskRetreat_Kind", GAME_STDCALL(BotTaskRetreat_Kind)},
-    {0x9C9E70, "lanec_weapons", "BotTaskRetreat_Name", GAME_STDCALL(BotTaskRetreat_Name)},
-    {0x9C9F70, "lanec_weapons", "BotTaskRetreat_SetState", GAME_MEMBER(BotTaskRetreat_SetState)},
-    {0x9CA290, "lanec_weapons", "sub_9CA290", enter_9CA290},
-    {0x9CAD90, "lanec_weapons", "BotStateStrafeAttackRun_Enter", GAME_MEMBER(BotStateStrafeAttackRun_Enter)},
-    {0x9CC3E0, "lanec_weapons", "BotTaskStrafe_Slot10", GAME_STDCALL(BotTaskStrafe_Slot10)},
-    {0x9CC3F0, "lanec_weapons", "Strafe_GetTypeName", GAME_STDCALL(Strafe_GetTypeName)},
-    {0x9CC400, "lanec_weapons", "BotTaskStrafe_OnHit", GAME_MEMBER(BotTaskStrafe_OnHit)},
-    {0x9CC8F0, "lanec_weapons", "BotTaskStrafe_DebugDraw", GAME_MEMBER(BotTaskStrafe_DebugDraw)},
-    {0x9CCE90, "lanec_weapons", "BotTaskStrafe_TargetRecord", GAME_MEMBER(BotTaskStrafe_TargetRecord)},
-    {0x9CD0D0, "lanec_weapons", "BotTaskStrafe_Stop", GAME_MEMBER(BotTaskStrafe_Stop)},
-    {0x9CD2E0, "lanec_weapons", "sub_9CD2E0", enter_9CD2E0},
-    {0x9CD520, "lanec_weapons", "function_9CD520", GAME_MEMBER(function_9CD520)},
-    {0x9CD530, "lanec_weapons", "function_9CD530", GAME_STDCALL(function_9CD530)},
+    {EXE_ROW(fn::weapons::dive_bomb_approach_aim_point), "lanec_weapons", "dive_bomb_approach_aim_point", GAME_MEMBER(dive_bomb_approach_aim_point)},
+    {EXE_ROW(fn::weapons::BotStateDiveBombAttackRun_Enter), "lanec_weapons", "BotStateDiveBombAttackRun_Enter", GAME_MEMBER(BotStateDiveBombAttackRun_Enter)},
+    {EXE_ROW(fn::weapons::BotStateDiveBombTurnDown_Exit), "lanec_weapons", "BotStateDiveBombTurnDown_Exit", GAME_MEMBER(BotStateDiveBombTurnDown_Exit)},
+    {EXE_ROW(fn::weapons::BotStateDiveBombAimDive_Exit), "lanec_weapons", "BotStateDiveBombAimDive_Exit", GAME_MEMBER(BotStateDiveBombAimDive_Exit)},
+    {EXE_ROW(fn::weapons::BotStateDiveBombFlyAbove_Exit), "lanec_weapons", "BotStateDiveBombFlyAbove_Exit", GAME_MEMBER(BotStateDiveBombFlyAbove_Exit)},
+    {EXE_ROW(fn::weapons::BotStateDiveBombDone_Exit), "lanec_weapons", "BotStateDiveBombDone_Exit", GAME_MEMBER(BotStateDiveBombDone_Exit)},
+    {EXE_ROW(fn::weapons::function_9C79B0), "lanec_weapons", "function_9C79B0", GAME_STDCALL(function_9C79B0)},
+    {EXE_ROW(fn::weapons::BotTaskDiveBomb_DumpRemainingRounds), "lanec_weapons", "BotTaskDiveBomb_DumpRemainingRounds", GAME_MEMBER(BotTaskDiveBomb_DumpRemainingRounds)},
+    {EXE_ROW(fn::weapons::BotTaskDiveBomb_GetTargetPoint), "lanec_weapons", "BotTaskDiveBomb_GetTargetPoint", GAME_MEMBER(BotTaskDiveBomb_GetTargetPoint)},
+    {EXE_ROW(fn::weapons::BotTaskRetreat_Kind), "lanec_weapons", "BotTaskRetreat_Kind", GAME_STDCALL(BotTaskRetreat_Kind)},
+    {EXE_ROW(fn::weapons::BotTaskRetreat_Name), "lanec_weapons", "BotTaskRetreat_Name", GAME_STDCALL(BotTaskRetreat_Name)},
+    {EXE_ROW(fn::weapons::BotTaskRetreat_SetState), "lanec_weapons", "BotTaskRetreat_SetState", GAME_MEMBER(BotTaskRetreat_SetState)},
+    {s32(game::exe::fn::shared::fn_9CA290), "lanec_weapons", "sub_9CA290", enter_9CA290},
+    {EXE_ROW(fn::weapons::BotStateStrafeAttackRun_Enter), "lanec_weapons", "BotStateStrafeAttackRun_Enter", GAME_MEMBER(BotStateStrafeAttackRun_Enter)},
+    {EXE_ROW(fn::weapons::BotTaskStrafe_Slot10), "lanec_weapons", "BotTaskStrafe_Slot10", GAME_STDCALL(BotTaskStrafe_Slot10)},
+    {EXE_ROW(fn::weapons::Strafe_GetTypeName), "lanec_weapons", "Strafe_GetTypeName", GAME_STDCALL(Strafe_GetTypeName)},
+    {EXE_ROW(fn::weapons::BotTaskStrafe_OnHit), "lanec_weapons", "BotTaskStrafe_OnHit", GAME_MEMBER(BotTaskStrafe_OnHit)},
+    {EXE_ROW(fn::weapons::BotTaskStrafe_DebugDraw), "lanec_weapons", "BotTaskStrafe_DebugDraw", GAME_MEMBER(BotTaskStrafe_DebugDraw)},
+    {EXE_ROW(fn::weapons::BotTaskStrafe_TargetRecord), "lanec_weapons", "BotTaskStrafe_TargetRecord", GAME_MEMBER(BotTaskStrafe_TargetRecord)},
+    {EXE_ROW(fn::weapons::BotTaskStrafe_Stop), "lanec_weapons", "BotTaskStrafe_Stop", GAME_MEMBER(BotTaskStrafe_Stop)},
+    {s32(game::exe::fn::shared::fn_9CD2E0), "lanec_weapons", "sub_9CD2E0", enter_9CD2E0},
+    {EXE_ROW(fn::weapons::function_9CD520), "lanec_weapons", "function_9CD520", GAME_MEMBER(function_9CD520)},
+    {EXE_ROW(fn::weapons::function_9CD530), "lanec_weapons", "function_9CD530", GAME_STDCALL(function_9CD530)},
 };
 const bool installed = install(rows);
 }  // namespace

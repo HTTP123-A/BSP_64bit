@@ -4,11 +4,11 @@
 #include "xsharedbd5da0_types.h"
 
 namespace game::xsharedbd5da0 {
-constexpr u32 kTable_PlayerProfile = 0xCE3784;   // table of functions
-constexpr u32 kTable_StdioFileStream = 0xD68340;   // table of functions
+constexpr u32 kTable_PlayerProfile = game::exe::var::rdata::rdata_CE3784;   // table of functions
+constexpr u32 kTable_StdioFileStream = game::exe::var::rdata::rdata_D68340;   // table of functions
 namespace exe {
-inline s32 LuaObjectVector_PopBack(Word self) { return call<s32>(0xBD7130, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 function_BF8081(Word a1) { return call<s32>(0xBF8081, 0, {a1}); }
+inline s32 LuaObjectVector_PopBack(Word self) { return call<s32>(game::exe::fn::script::BSP_LuaObjectVector_PopBack, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 function_BF8081(Word a1) { return call<s32>(game::exe::fn::mission::closeFile, 0, {a1}); }
 }
 }

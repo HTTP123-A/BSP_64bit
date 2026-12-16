@@ -131,8 +131,8 @@ void enter_A41250(Cpu& c) {
     using namespace plain;
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
-    ecx += 0xFFFFFF5Cu;
-    { leaveTo(c, entry, 0x7858C0u); return; }  // MNetwork_ReceivePacket
+    ecx += u32(-164);
+    { leaveTo(c, entry, game::exe::fn::network::BSP_MNetwork_ReceivePacket); return; }  // MNetwork_ReceivePacket
 }
 
 // A41260
@@ -141,18 +141,18 @@ void MNetworkServerXLive_Update(MNetworkServerXLive* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0xA40020, "auto_network", "XenonSystemManager_ResetSignInState", GAME_MEMBER(XenonSystemManager_ResetSignInState)},
-    {0xA409F0, "auto_network", "XLiveSystem_Pump", GAME_MEMBER(XLiveSystem_Pump)},
-    {0xA410A0, "auto_network", "OnlineAwards_GrantIfSessionActive", GAME_MEMBER(OnlineAwards_GrantIfSessionActive)},
-    {0xA410F0, "auto_network", "MNetworkServerXLive_Slot4C_AdjustorThunk", GAME_MEMBER(MNetworkServerXLive_Slot4C_AdjustorThunk)},
-    {0xA41100, "auto_network", "MNetworkClientXLive_BeginLanSearch", GAME_MEMBER(MNetworkClientXLive_BeginLanSearch)},
-    {0xA41120, "auto_network", "MNetworkClientXLive_EndLanSearch", GAME_MEMBER(MNetworkClientXLive_EndLanSearch)},
-    {0xA41140, "auto_network", "cNetworkClient_WriteLocalAddress", GAME_MEMBER(cNetworkClient_WriteLocalAddress)},
-    {0xA411A0, "auto_network", "XnAddr_Equals", GAME_STDCALL(XnAddr_Equals)},
-    {0xA41210, "auto_network", "MNetworkClientXLive_Slot8_AdjustorThunk", GAME_MEMBER(MNetworkClientXLive_Slot8_AdjustorThunk)},
-    {0xA41220, "auto_network", "MNetworkClientXLive_OnDisconnected", GAME_MEMBER(MNetworkClientXLive_OnDisconnected)},
-    {0xA41250, "auto_network", "MNetworkServerXLive_Slot38_AdjustorThunk", enter_A41250},
-    {0xA41260, "auto_network", "MNetworkServerXLive_Update", GAME_MEMBER(MNetworkServerXLive_Update)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_ResetSignInState), "auto_network", "XenonSystemManager_ResetSignInState", GAME_MEMBER(XenonSystemManager_ResetSignInState)},
+    {EXE_ROW(fn::network::BSP_XLiveSystem_Pump), "auto_network", "XLiveSystem_Pump", GAME_MEMBER(XLiveSystem_Pump)},
+    {EXE_ROW(fn::network::BSP_OnlineAwards_GrantIfSessionActive), "auto_network", "OnlineAwards_GrantIfSessionActive", GAME_MEMBER(OnlineAwards_GrantIfSessionActive)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_Slot4C_AdjustorThunk), "auto_network", "MNetworkServerXLive_Slot4C_AdjustorThunk", GAME_MEMBER(MNetworkServerXLive_Slot4C_AdjustorThunk)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_BeginLanSearch), "auto_network", "MNetworkClientXLive_BeginLanSearch", GAME_MEMBER(MNetworkClientXLive_BeginLanSearch)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_EndLanSearch), "auto_network", "MNetworkClientXLive_EndLanSearch", GAME_MEMBER(MNetworkClientXLive_EndLanSearch)},
+    {EXE_ROW(fn::network::cNetworkClient_WriteLocalAddress), "auto_network", "cNetworkClient_WriteLocalAddress", GAME_MEMBER(cNetworkClient_WriteLocalAddress)},
+    {EXE_ROW(fn::network::XnAddr_Equals), "auto_network", "XnAddr_Equals", GAME_STDCALL(XnAddr_Equals)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_Slot8_AdjustorThunk), "auto_network", "MNetworkClientXLive_Slot8_AdjustorThunk", GAME_MEMBER(MNetworkClientXLive_Slot8_AdjustorThunk)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_OnDisconnected), "auto_network", "MNetworkClientXLive_OnDisconnected", GAME_MEMBER(MNetworkClientXLive_OnDisconnected)},
+    {s32(game::exe::fn::network::BSP_MNetworkServerXLive_Slot38_AdjustorThunk), "auto_network", "MNetworkServerXLive_Slot38_AdjustorThunk", enter_A41250},
+    {EXE_ROW(fn::network::MNetworkServerXLive_Update), "auto_network", "MNetworkServerXLive_Update", GAME_MEMBER(MNetworkServerXLive_Update)},
 };
 extern "C" const x32::Fn k3a_00A40020 = GAME_MEMBER(XenonSystemManager_ResetSignInState); extern "C" void k3_00A40020(x32::Cpu& c) { k3a_00A40020(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A410A0 = GAME_MEMBER(OnlineAwards_GrantIfSessionActive); extern "C" void k3_00A410A0(x32::Cpu& c) { k3a_00A410A0(c); }   // K3 direct target

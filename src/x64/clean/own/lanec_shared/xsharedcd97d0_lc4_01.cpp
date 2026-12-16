@@ -24,13 +24,13 @@ at466400:
     if (esi == edi) goto at466421;
 at466413:
     ecx = esi;
-    enter(c, entry - 0xC, 0x45CFC0u, 0x46641Au);  // SceneRecord_DestroyEightStrings
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_SceneRecord_DestroyEightStrings, game::exe::fn::other::BSP_MovieAction_HideEntity_Construct + 0xAA);  // SceneRecord_DestroyEightStrings
     esi += 0x58u;
     if (esi != edi) goto at466413;
 at466421:
     eax = memory<u32>(ebx + 4);
     word10 = eax;
-    enter(c, entry - 0x10, 0xBF65ACu, 0x46642Au);  // _free
+    enter(c, entry - 0x10, game::exe::fn::ship::deleteSlot, game::exe::fn::other::BSP_MovieAction_HideEntity_Construct + 0xBA);  // _free
     edi = wordC;
 at46642E:
     esi = word8;
@@ -40,12 +40,12 @@ at46642E:
     ebx = word4;
     c.esp = entry + 4; return;
 atCD97D0:
-    ecx = 0xE18550u;
+    ecx = game::exe::var::data::data_E18550;
     goto at466400;
 }
 
 x32::Rep rows[] = {
-    {0xCD97D0, "lanec_shared", "sub_CD97D0", enter_CD97D0},
+    {s32(game::exe::fn::shared::fn_CD97D0), "lanec_shared", "sub_CD97D0", enter_CD97D0},
 };
 const bool installed = install(rows);
 }  // namespace

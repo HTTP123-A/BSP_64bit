@@ -14,7 +14,7 @@ void function_CD7DF0() {
     if (g_108FFE8 != 0) return;
     g_108FFE8 = 1;
     g_108FFF4 = kText_cMesh;
-    exe::TypeInfo_InitializeRoot(0x109DB84u);
+    exe::TypeInfo_InitializeRoot(game::exe::var::scene::rootTypeId);
     g_108FFF0 = g_109DB84;
     auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
     const s32 value_4 = counterSingleton->field_4;
@@ -23,8 +23,8 @@ void function_CD7DF0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7D00, "lanec_shared", "function_CD7D00", GAME_STDCALL(function_CD7D00)},
-    {0xCD7DF0, "lanec_shared", "function_CD7DF0", GAME_STDCALL(function_CD7DF0)},
+    {EXE_ROW(fn::shared::function_CD7D00), "lanec_shared", "function_CD7D00", GAME_STDCALL(function_CD7D00)},
+    {EXE_ROW(fn::shared::function_CD7DF0), "lanec_shared", "function_CD7DF0", GAME_STDCALL(function_CD7DF0)},
 };
 const bool installed = install(rows);
 }  // namespace

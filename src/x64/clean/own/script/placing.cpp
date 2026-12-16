@@ -192,11 +192,11 @@ void getRepairLevel(Call& call) {
 }
 struct RepairMessage : Message {
     uint8_t isOn, unknown1D[3];
-    explicit RepairMessage(bool on) : Message(159, 0xD03360), isOn(on) {}
+    explicit RepairMessage(bool on) : Message(159, ::game::exe::vtable::SessionMessage2), isOn(on) {}
 };
 struct PriorityMessage : Message {
     int32_t priority;
-    explicit PriorityMessage(int32_t priority_) : Message(160, 0xCF5C38), priority(priority_) {}
+    explicit PriorityMessage(int32_t priority_) : Message(160, ::game::exe::vtable::SessionMessage160), priority(priority_) {}
 };
 void repairEnable(Call& call) {
     Vehicle* const unit = call.object<Vehicle>(0);

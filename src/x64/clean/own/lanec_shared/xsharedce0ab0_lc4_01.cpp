@@ -6,17 +6,17 @@ namespace game::xsharedce0ab0_lc4 {
 namespace {
 // CE0AB0
 s32 function_CE0AB0() {
-    return exe::GuiSectionPool_Destroy(0xF8BEACu);
+    return exe::GuiSectionPool_Destroy(game::exe::var::data::data_F8BEAC);
 }
 
 // CE0AC0
 s32 function_CE0AC0() {
-    return exe::GuiLinePool_Destroy(0xF8BEFCu);
+    return exe::GuiLinePool_Destroy(game::exe::var::menu::deleteLineValue);
 }
 
 x32::Rep rows[] = {
-    {0xCE0AB0, "lanec_shared", "function_CE0AB0", GAME_STDCALL(function_CE0AB0)},
-    {0xCE0AC0, "lanec_shared", "function_CE0AC0", GAME_STDCALL(function_CE0AC0)},
+    {EXE_ROW(fn::shared::fn_CE0AB0), "lanec_shared", "function_CE0AB0", GAME_STDCALL(function_CE0AB0)},
+    {EXE_ROW(fn::shared::fn_CE0AC0), "lanec_shared", "function_CE0AC0", GAME_STDCALL(function_CE0AC0)},
 };
 const bool installed = install(rows);
 }  // namespace

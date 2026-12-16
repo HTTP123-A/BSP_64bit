@@ -83,7 +83,7 @@ void Session_SpawnPlayerVehicles(Session* self) {
                                 auto* child_103 = local.field_10.get();
                                 auto* child_1032 = (*child_103).get();
                                 auto* orCreate = exe::VehicleClass_GetOrCreate(child_1032->vehicleClass_8, 1, value3);
-                                exe::NativeString_Assign(&string, 0xce3a0c);
+                                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                                 const s32 result2 = exe::function_9FFF60(orCreate);
                                 exe::spawn_manager_send_single(g_F89B3C, value3, orCreate, supportSite_8, 3, result2, 3, 0, &string);
                                 string.destroy();
@@ -193,17 +193,17 @@ void cNetworkConsole_OpenSockets(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9D6650, "auto_network", "SessionMessage9D_Construct", GAME_MEMBER(SessionMessage9D_Construct)},
-    {0x9FFF60, "auto_network", "function_9FFF60", GAME_MEMBER(function_9FFF60)},
-    {0xA38DA0, "auto_network", "Session_SpawnPlayerVehicles", GAME_MEMBER(Session_SpawnPlayerVehicles)},
-    {0xA39050, "auto_network", "function_A39050", GAME_MEMBER(function_A39050)},
-    {0xA39060, "auto_network", "NetworkConsoleBase_HandlePacket", GAME_MEMBER(NetworkConsoleBase_HandlePacket)},
-    {0xA390B0, "auto_network", "NetworkConsoleBase_Construct", GAME_MEMBER(NetworkConsoleBase_Construct)},
-    {0xA390E0, "auto_network", "cNetworkConsole_Construct", GAME_MEMBER(cNetworkConsole_Construct)},
-    {0xA39110, "auto_network", "cNetworkConsole_IsEthernetLinkUp", GAME_STDCALL(cNetworkConsole_IsEthernetLinkUp)},
-    {0xA39120, "auto_network", "SessionTransport_EnqueueDirect", GAME_MEMBER(SessionTransport_EnqueueDirect)},
-    {0xA39160, "auto_network", "SessionTransport_EnqueueNormal", GAME_MEMBER(SessionTransport_EnqueueNormal)},
-    {0xA39300, "auto_network", "cNetworkConsole_OpenSockets", GAME_MEMBER(cNetworkConsole_OpenSockets)},
+    {EXE_ROW(fn::network::SessionMessage9D_Construct), "auto_network", "SessionMessage9D_Construct", GAME_MEMBER(SessionMessage9D_Construct)},
+    {EXE_ROW(fn::network::fn_9FFF60), "auto_network", "function_9FFF60", GAME_MEMBER(function_9FFF60)},
+    {EXE_ROW(fn::session::spawnPlayerVehicles), "auto_network", "Session_SpawnPlayerVehicles", GAME_MEMBER(Session_SpawnPlayerVehicles)},
+    {EXE_ROW(fn::network::function_A39050), "auto_network", "function_A39050", GAME_MEMBER(function_A39050)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleBase_HandlePacket), "auto_network", "NetworkConsoleBase_HandlePacket", GAME_MEMBER(NetworkConsoleBase_HandlePacket)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleBase_Construct), "auto_network", "NetworkConsoleBase_Construct", GAME_MEMBER(NetworkConsoleBase_Construct)},
+    {EXE_ROW(fn::network::BSP_cNetworkConsole_Construct), "auto_network", "cNetworkConsole_Construct", GAME_MEMBER(cNetworkConsole_Construct)},
+    {EXE_ROW(fn::network::cNetworkConsole_IsEthernetLinkUp), "auto_network", "cNetworkConsole_IsEthernetLinkUp", GAME_STDCALL(cNetworkConsole_IsEthernetLinkUp)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_EnqueueDirect), "auto_network", "SessionTransport_EnqueueDirect", GAME_MEMBER(SessionTransport_EnqueueDirect)},
+    {EXE_ROW(fn::network::BSP_SessionTransport_EnqueueNormal), "auto_network", "SessionTransport_EnqueueNormal", GAME_MEMBER(SessionTransport_EnqueueNormal)},
+    {EXE_ROW(fn::network::BSP_cNetworkConsole_OpenSockets), "auto_network", "cNetworkConsole_OpenSockets", GAME_MEMBER(cNetworkConsole_OpenSockets)},
 };
 extern "C" const x32::Fn k3a_00A39060 = GAME_MEMBER(NetworkConsoleBase_HandlePacket); extern "C" void k3_00A39060(x32::Cpu& c) { k3a_00A39060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A390E0 = GAME_MEMBER(cNetworkConsole_Construct); extern "C" void k3_00A390E0(x32::Cpu& c) { k3a_00A390E0(c); }   // K3 direct target

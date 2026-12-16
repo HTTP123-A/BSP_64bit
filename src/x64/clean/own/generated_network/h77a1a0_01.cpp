@@ -14,7 +14,7 @@ void SessionMessage_FORMATION_SET_Write(SessionMessage* self, BitCursor* bitCurs
 }
 
 x32::Rep rows[] = {
-    {0x77A1A0, "auto_network", "SessionMessage_FORMATION_SET_Write", GAME_MEMBER(SessionMessage_FORMATION_SET_Write)},
+    {EXE_ROW(fn::network::SessionMessage_FORMATION_SET_Write), "auto_network", "SessionMessage_FORMATION_SET_Write", GAME_MEMBER(SessionMessage_FORMATION_SET_Write)},
 };
 const bool installed = install(rows);
 }  // namespace

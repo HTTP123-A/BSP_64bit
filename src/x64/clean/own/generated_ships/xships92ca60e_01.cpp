@@ -240,12 +240,12 @@ void UnitController_ApplyNetworkCorrection(UnitController* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x92CA60, "auto_ships", "function_92CA60", GAME_CDECL(function_92CA60)},
-    {0x92CBA0, "auto_ships", "function_92CBA0", GAME_CDECL(function_92CBA0)},
-    {0x92CD30, "auto_ships", "function_92CD30", GAME_CDECL(function_92CD30)},
-    {0x92CED0, "auto_ships", "UnitMessage_PartDestroyed_Construct", GAME_MEMBER(UnitMessage_PartDestroyed_Construct)},
-    {0x92E250, "auto_ships", "transform_box", GAME_MEMBER(transform_box)},
-    {0x92E5B0, "auto_ships", "UnitController_ApplyNetworkCorrection", GAME_MEMBER(UnitController_ApplyNetworkCorrection)},
+    {EXE_ROW(fn::ships::fn_92CA60), "auto_ships", "function_92CA60", GAME_CDECL(function_92CA60)},
+    {EXE_ROW(fn::ships::fn_92CBA0), "auto_ships", "function_92CBA0", GAME_CDECL(function_92CBA0)},
+    {EXE_ROW(fn::ships::fn_92CD30), "auto_ships", "function_92CD30", GAME_CDECL(function_92CD30)},
+    {EXE_ROW(fn::ships::UnitMessage_PartDestroyed_Construct), "auto_ships", "UnitMessage_PartDestroyed_Construct", GAME_MEMBER(UnitMessage_PartDestroyed_Construct)},
+    {EXE_ROW(fn::scene::boxInWorld), "auto_ships", "transform_box", GAME_MEMBER(transform_box)},
+    {EXE_ROW(fn::network::BSP_UnitController_ApplyNetworkCorrection), "auto_ships", "UnitController_ApplyNetworkCorrection", GAME_MEMBER(UnitController_ApplyNetworkCorrection)},
 };
 extern "C" const x32::Fn k3a_0092E5B0 = GAME_MEMBER(UnitController_ApplyNetworkCorrection); extern "C" void k3_0092E5B0(x32::Cpu& c) { k3a_0092E5B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0092CA60 = GAME_CDECL(function_92CA60); extern "C" void k3_0092CA60(x32::Cpu& c) { k3a_0092CA60(c); }   // K3 direct target

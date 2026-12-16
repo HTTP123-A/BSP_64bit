@@ -124,18 +124,18 @@ void function_76A700(Object_6* self) {
 }
 
 x32::Rep rows[] = {
-    {0x767810, "auto_network", "SessionMessage_PLANE_CREATE_Write", GAME_MEMBER(SessionMessage_PLANE_CREATE_Write)},
-    {0x7679D0, "auto_network", "SessionMessage_AIRFIELD_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_ConstructForRead)},
-    {0x767A70, "auto_network", "SessionMessage_LANDFORT_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_ConstructForRead)},
-    {0x767AA0, "auto_network", "SessionMessage_TORPEDO_CREATE_IsType", GAME_STDCALL(SessionMessage_TORPEDO_CREATE_IsType)},
-    {0x767AD0, "auto_network", "SessionMessage_TORPEDO_CREATE_Write", GAME_MEMBER(SessionMessage_TORPEDO_CREATE_Write)},
-    {0x767C00, "auto_network", "SessionMessage_PARATROOPER_CREATE_IsType", GAME_STDCALL(SessionMessage_PARATROOPER_CREATE_IsType)},
-    {0x767C30, "auto_network", "SessionMessage_PARATROOPER_CREATE_Write", GAME_MEMBER(SessionMessage_PARATROOPER_CREATE_Write)},
-    {0x767D40, "auto_network", "SessionMessage_MNETTABLESYNCENTITY_CREATE_IsType", GAME_STDCALL(SessionMessage_MNETTABLESYNCENTITY_CREATE_IsType)},
-    {0x7683C0, "auto_network", "SessionMessage_MNETTABLESYNCENTITY_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_MNETTABLESYNCENTITY_SYNC_ConstructForRead)},
-    {0x768440, "auto_network", "SessionMessage_MNETTABLESYNCENTITY_SYNC_IsType", GAME_STDCALL(SessionMessage_MNETTABLESYNCENTITY_SYNC_IsType)},
-    {0x76A6F0, "auto_network", "function_76A6F0", GAME_MEMBER(function_76A6F0)},
-    {0x76A700, "auto_network", "function_76A700", GAME_MEMBER(function_76A700)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CREATE_Write), "auto_network", "SessionMessage_PLANE_CREATE_Write", GAME_MEMBER(SessionMessage_PLANE_CREATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_AIRFIELD_CREATE_ConstructForRead), "auto_network", "SessionMessage_AIRFIELD_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_CREATE_ConstructForRead), "auto_network", "SessionMessage_LANDFORT_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_LANDFORT_CREATE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_TORPEDO_CREATE_IsType), "auto_network", "SessionMessage_TORPEDO_CREATE_IsType", GAME_STDCALL(SessionMessage_TORPEDO_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_TORPEDO_CREATE_Write), "auto_network", "SessionMessage_TORPEDO_CREATE_Write", GAME_MEMBER(SessionMessage_TORPEDO_CREATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PARATROOPER_CREATE_IsType), "auto_network", "SessionMessage_PARATROOPER_CREATE_IsType", GAME_STDCALL(SessionMessage_PARATROOPER_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PARATROOPER_CREATE_Write), "auto_network", "SessionMessage_PARATROOPER_CREATE_Write", GAME_MEMBER(SessionMessage_PARATROOPER_CREATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_MNETTABLESYNCENTITY_CREATE_IsType), "auto_network", "SessionMessage_MNETTABLESYNCENTITY_CREATE_IsType", GAME_STDCALL(SessionMessage_MNETTABLESYNCENTITY_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_MNETTABLESYNCENTITY_SYNC_Construc), "auto_network", "SessionMessage_MNETTABLESYNCENTITY_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_MNETTABLESYNCENTITY_SYNC_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_MNETTABLESYNCENTITY_SYNC_IsType), "auto_network", "SessionMessage_MNETTABLESYNCENTITY_SYNC_IsType", GAME_STDCALL(SessionMessage_MNETTABLESYNCENTITY_SYNC_IsType)},
+    {EXE_ROW(fn::network::fn_76A6F0), "auto_network", "function_76A6F0", GAME_MEMBER(function_76A6F0)},
+    {EXE_ROW(fn::network::fn_76A700), "auto_network", "function_76A700", GAME_MEMBER(function_76A700)},
 };
 extern "C" const x32::Fn k3a_0076A6F0 = GAME_MEMBER(function_76A6F0); extern "C" void k3_0076A6F0(x32::Cpu& c) { k3a_0076A6F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076A700 = GAME_MEMBER(function_76A700); extern "C" void k3_0076A700(x32::Cpu& c) { k3a_0076A700(c); }   // K3 direct target

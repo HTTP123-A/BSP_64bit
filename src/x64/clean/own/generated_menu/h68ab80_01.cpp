@@ -22,7 +22,7 @@ void InGameInterface_CollapseOverlays(InGameInterface* self, s32 clearLevel2, s3
 }
 
 x32::Rep rows[] = {
-    {0x68AB80, "auto_menu", "InGameInterface_CollapseOverlays", GAME_MEMBER(InGameInterface_CollapseOverlays)},
+    {EXE_ROW(fn::hud::collapseOverlays), "auto_menu", "InGameInterface_CollapseOverlays", GAME_MEMBER(InGameInterface_CollapseOverlays)},
 };
 extern "C" const x32::Fn k3a_0068AB80 = GAME_MEMBER(InGameInterface_CollapseOverlays); extern "C" void k3_0068AB80(x32::Cpu& c) { k3a_0068AB80(c); }   // K3 direct target
 const bool installed = install(rows);

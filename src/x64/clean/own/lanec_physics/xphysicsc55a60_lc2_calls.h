@@ -6,9 +6,9 @@
 namespace game::xphysicsc55a60_lc2 {
 
 namespace exe {
-inline s32* operator_new(Word a1) { return call<s32*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline Object_2* malloc(Word a1) { return call<Object_2*>(0xBF9F1A, 0, {a1}); }
-inline s32 DynSap_InitializeEndpoint(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xC4CE60, self, edx_, {a1, a2}); }
+inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline Object_2* malloc(Word a1) { return call<Object_2*>(game::exe::fn::shared::malloc, 0, {a1}); }
+inline s32 DynSap_InitializeEndpoint(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::app::BSP_DynSap_InitializeEndpoint_00C4CE60, self, edx_, {a1, a2}); }
 }
 }

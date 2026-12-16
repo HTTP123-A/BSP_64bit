@@ -56,7 +56,7 @@ atA6DE00:
     ecx = word8;
     word88 = ecx;
     esi = ebx;
-    enter(c, entry - 0x88, 0xA6D250u, 0xA6DE0Bu);  // traceexec
+    enter(c, entry - 0x88, game::exe::fn::other::traceexec, game::exe::fn::script::fn_A6DDB0 + 0x5B);  // traceexec
     if (memory<u8>(ebx + 6) == 1) goto atA6ECE5;
     edx = memory<u32>(ebx + 0xC);
     wordC = edx;
@@ -114,7 +114,7 @@ atA6DE1E:
     case 35: goto atA6EA87;
     case 36: goto atA6EA95;
     case 37: goto atA6EB41;
-    default: x32::trap(c, 0xA6DE44u); return;
+    default: x32::trap(c, game::exe::fn::script::fn_A6DDB0 + 0x94); return;
     }
 atA6DE4B:
     edi = edi >> 23;
@@ -179,7 +179,7 @@ atA6DED3:
     ecx = ebx;
     word50 = 5;
     memory<u32>(ebx + 0x18) = eax;
-    enter(c, entry - 0x8C, 0xA6D420u, 0xA6DEFEu);  // luaV_gettable
+    enter(c, entry - 0x8C, game::exe::fn::script::luaV_gettable, game::exe::fn::script::fn_A6DDB0 + 0x14E);  // luaV_gettable
     ecx = memory<u32>(ebx + 0xC);
     wordC = ecx;
     goto atA6DDE4;
@@ -205,7 +205,7 @@ atA6DF2F:
     word88 = esi;
     word8C = eax;
     ecx = ebx;
-    enter(c, entry - 0x8C, 0xA6D420u, 0xA6DF43u);  // luaV_gettable
+    enter(c, entry - 0x8C, game::exe::fn::script::luaV_gettable, game::exe::fn::script::fn_A6DDB0 + 0x193);  // luaV_gettable
     edx = memory<u32>(ebx + 0xC);
     wordC = edx;
     goto atA6DDE4;
@@ -223,7 +223,7 @@ atA6DF4E:
     edx = entry - 0x68;
     ecx = ebx;
     word60 = 5;
-    enter(c, entry - 0x8C, 0xA6D500u, 0xA6DF79u);  // luaV_settable
+    enter(c, entry - 0x8C, game::exe::fn::script::luaV_settable, game::exe::fn::script::fn_A6DDB0 + 0x1C9);  // luaV_settable
     eax = memory<u32>(ebx + 0xC);
     wordC = eax;
     goto atA6DDE4;
@@ -245,7 +245,7 @@ atA6DF84:
     word88 = esi;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6CFD0u, 0xA6DFCBu);  // luaC_barrierf
+    enter(c, entry - 0x88, game::exe::fn::script::luaC_barrierf, game::exe::fn::script::fn_A6DDB0 + 0x21B);  // luaC_barrierf
     goto atA6DDE4;
 atA6DFD0:
     eax = edi;
@@ -276,7 +276,7 @@ atA6E014:
     word8C = edi;
     edx = esi;
     ecx = ebx;
-    enter(c, entry - 0x8C, 0xA6D500u, 0xA6E01Fu);  // luaV_settable
+    enter(c, entry - 0x8C, game::exe::fn::script::luaV_settable, game::exe::fn::script::fn_A6DDB0 + 0x26F);  // luaV_settable
     eax = memory<u32>(ebx + 0xC);
     wordC = eax;
     goto atA6DDE4;
@@ -284,14 +284,14 @@ atA6E02A:
     ecx = edi;
     ecx = ecx >> 14;
     ecx &= 0x1FFu;
-    enter(c, entry - 0x84, 0xA6BA80u, 0xA6E03Au);
+    enter(c, entry - 0x84, game::exe::fn::script::fn_A6BA80, game::exe::fn::script::fn_A6DDB0 + 0x28A);
     ecx = edi;
     word88 = eax;
     ecx = ecx >> 23;
-    enter(c, entry - 0x88, 0xA6BA80u, 0xA6E045u);
+    enter(c, entry - 0x88, game::exe::fn::script::fn_A6BA80, game::exe::fn::script::fn_A6DDB0 + 0x295);
     edx = eax;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6F380u, 0xA6E04Eu);
+    enter(c, entry - 0x88, game::exe::fn::script::fn_A6F380, game::exe::fn::script::fn_A6DDB0 + 0x29E);
     ecx = word8;
     memory<u32>(esi) = eax;
     memory<u32>(esi + 8) = 5;
@@ -300,7 +300,7 @@ atA6E02A:
     edx = memory<u32>(eax + 0x44);
     if (edx < memory<u32>(eax + 0x40)) goto atA6E06F;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA6CEE0u, 0xA6E06Fu);
+    enter(c, entry - 0x84, game::exe::fn::script::fn_A6CEE0, game::exe::fn::script::fn_A6DDB0 + 0x2BF);
 atA6E06F:
     eax = memory<u32>(ebx + 0xC);
     wordC = eax;
@@ -327,7 +327,7 @@ atA6E07A:
     word88 = esi;
     word8C = edi;
     ecx = ebx;
-    enter(c, entry - 0x8C, 0xA6D420u, 0xA6E0BCu);  // luaV_gettable
+    enter(c, entry - 0x8C, game::exe::fn::script::luaV_gettable, game::exe::fn::script::fn_A6DDB0 + 0x30C);  // luaV_gettable
     ecx = memory<u32>(ebx + 0xC);
     wordC = ecx;
     goto atA6DDE4;
@@ -338,7 +338,7 @@ atA6E0C7:
     word88 = esi;
     word8C = edi;
     ecx = ebx;
-    enter(c, entry - 0x8C, 0xA6D420u, 0xA6E0DBu);  // luaV_gettable
+    enter(c, entry - 0x8C, game::exe::fn::script::luaV_gettable, game::exe::fn::script::fn_A6DDB0 + 0x32B);  // luaV_gettable
     ecx = memory<u32>(ebx + 0xC);
     wordC = ecx;
     goto atA6DDE4;
@@ -520,7 +520,7 @@ atA6E2CA:
     memory<double>(entry - 0x30) = fpu[0];
     fpu[1] = fpu.div(fpu[1], fpu[0]); fpu.drop();
     memory<double>(entry - 0x8C) = fpu.pop();
-    enter(c, entry - 0x8C, 0xBF85B0u, 0xA6E2F0u);  // LIBCRT_unmatched_00bf85b0
+    enter(c, entry - 0x8C, game::exe::fn::other::LIBCRT_unmatched_00bf85b0, game::exe::fn::script::fn_A6DDB0 + 0x540);  // LIBCRT_unmatched_00bf85b0
     fpu[0] = fpu.mul(fpu[0], memory<double>(entry - 0x30));
     memory<u32>(esi + 8) = 3;
     fpu[0] = fpu.sub(memory<double>(entry - 0x28), fpu[0]);
@@ -559,7 +559,7 @@ atA6E34F:
     if (memory<u32>(edi + 8) != eax) goto atA6E375;
     fpu.push(memory<double>(edx));
     fpu.push(memory<double>(edi));
-    enter(c, entry - 0x84, 0xBFEB10u, 0xA6E367u);  // CRT_PowDispatchCurrentControls
+    enter(c, entry - 0x84, game::exe::fn::other::BSP_CRT_PowDispatchCurrentControls, game::exe::fn::script::fn_A6DDB0 + 0x5B7);  // CRT_PowDispatchCurrentControls
     memory<double>(esi) = fpu.pop();
     memory<u32>(esi + 8) = 3;
     goto atA6DDE4;
@@ -572,7 +572,7 @@ atA6E377:
     edi = word18;
     word8C = ebx;
     esi = edx;
-    enter(c, entry - 0x8C, 0xA6DC00u, 0xA6E38Au);  // lvm_Arith
+    enter(c, entry - 0x8C, game::exe::fn::other::lvm_Arith, game::exe::fn::script::fn_A6DDB0 + 0x5DA);  // lvm_Arith
     ecx = memory<u32>(ebx + 0xC);
     wordC = ecx;
     goto atA6DDE4;
@@ -598,7 +598,7 @@ atA6E3C4:
     ecx = memory<u32>(edi);
     ecx += 0x10u;
     edx = entry - 0x38;
-    enter(c, entry - 0x84, 0xA6BB20u, 0xA6E3D6u);  // luaO_str2d
+    enter(c, entry - 0x84, game::exe::fn::script::luaO_str2d, game::exe::fn::script::fn_A6DDB0 + 0x626);  // luaO_str2d
     if (eax == 0) goto atA6E426;
     fpu.push(memory<double>(entry - 0x38));
     edx = entry - 0x78;
@@ -612,7 +612,7 @@ atA6E3ED:
     ecx = memory<u32>(edi);
     ecx += 0x10u;
     edx = entry - 0x48;
-    enter(c, entry - 0x84, 0xA6BB20u, 0xA6E407u);  // luaO_str2d
+    enter(c, entry - 0x84, game::exe::fn::script::luaO_str2d, game::exe::fn::script::fn_A6DDB0 + 0x657);  // luaO_str2d
     if (eax == 0) goto atA6E426;
 atA6E40B:
     eax = word1C;
@@ -627,12 +627,12 @@ atA6E426:
     word88 = 0xBu;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6D130u, 0xA6E431u);  // luaT_gettmbyobj
+    enter(c, entry - 0x88, game::exe::fn::script::luaT_gettmbyobj, game::exe::fn::script::fn_A6DDB0 + 0x681);  // luaT_gettmbyobj
     if (memory<u32>(eax + 8) != 0) goto atA6E442;
     word88 = 0xBu;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6D130u, 0xA6E442u);  // luaT_gettmbyobj
+    enter(c, entry - 0x88, game::exe::fn::script::luaT_gettmbyobj, game::exe::fn::script::fn_A6DDB0 + 0x692);  // luaT_gettmbyobj
 atA6E442:
     { const u32 left = memory<u32>(eax + 8), right = 6, result = u32(left - right); zero = result == 0; }
     edx = edi;
@@ -641,14 +641,14 @@ atA6E442:
     word8C = ebx;
     ecx = edi;
     eax = esi;
-    enter(c, entry - 0x8C, 0xA6D2E0u, 0xA6E455u);  // callTMres
+    enter(c, entry - 0x8C, game::exe::fn::other::callTMres, game::exe::fn::script::fn_A6DDB0 + 0x6A5);  // callTMres
     ecx = memory<u32>(ebx + 0xC);
     wordC = ecx;
     goto atA6DDE4;
 atA6E460:
     word88 = edi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6B9B0u, 0xA6E468u);
+    enter(c, entry - 0x88, game::exe::fn::script::fn_A6B9B0, game::exe::fn::script::fn_A6DDB0 + 0x6B8);
     ecx = memory<u32>(ebx + 0xC);
     wordC = ecx;
     goto atA6DDE4;
@@ -684,34 +684,34 @@ atA6E4AC:
     word88 = 0xCu;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6D130u, 0xA6E4D3u);  // luaT_gettmbyobj
+    enter(c, entry - 0x88, game::exe::fn::script::luaT_gettmbyobj, game::exe::fn::script::fn_A6DDB0 + 0x723);  // luaT_gettmbyobj
     if (memory<u32>(eax + 8) != 0) goto atA6E4E7;
     word88 = 0xCu;
-    edx = 0xD583A0u;
+    edx = game::exe::var::rdata::rdata_D583A0;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6D130u, 0xA6E4E7u);  // luaT_gettmbyobj
+    enter(c, entry - 0x88, game::exe::fn::script::luaT_gettmbyobj, game::exe::fn::script::fn_A6DDB0 + 0x737);  // luaT_gettmbyobj
 atA6E4E7:
     { const u32 left = memory<u32>(eax + 8), right = 6, result = u32(left - right); zero = result == 0; }
     edx = edi;
     if (!zero) goto atA6E508;
     word88 = eax;
     word8C = ebx;
-    ecx = 0xD583A0u;
+    ecx = game::exe::var::rdata::rdata_D583A0;
     eax = esi;
-    enter(c, entry - 0x8C, 0xA6D2E0u, 0xA6E4FDu);  // callTMres
+    enter(c, entry - 0x8C, game::exe::fn::other::callTMres, game::exe::fn::script::fn_A6DDB0 + 0x74D);  // callTMres
     eax = memory<u32>(ebx + 0xC);
     wordC = eax;
     goto atA6DDE4;
 atA6E508:
-    word88 = 0xD58698u;  // "get length of"
+    word88 = game::exe::var::text::get_length_of;  // "get length of"
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6B900u, 0xA6E514u);
+    enter(c, entry - 0x88, game::exe::fn::script::fn_A6B900, game::exe::fn::script::fn_A6DDB0 + 0x764);
     eax = memory<u32>(ebx + 0xC);
     wordC = eax;
     goto atA6DDE4;
 atA6E51F:
     ecx = memory<u32>(edi);
-    enter(c, entry - 0x84, 0xA6F720u, 0xA6E526u);  // luaH_getn
+    enter(c, entry - 0x84, game::exe::fn::script::luaH_getn, game::exe::fn::script::fn_A6DDB0 + 0x776);  // luaH_getn
     word2C = eax;
     fpu.push(part<s32>(word2C, 0));
     memory<u32>(esi + 8) = 3;
@@ -722,7 +722,7 @@ atA6E53A:
     edx = memory<u32>(ecx + 0xC);
     fpu.push(memory<s32>(ecx + 0xC));
     if (s32(edx) >= 0) goto atA6E54C;
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD57DA0u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D57DA0));
 atA6E54C:
     memory<double>(esi) = fpu.pop();
     memory<u32>(esi + 8) = 3;
@@ -739,12 +739,12 @@ atA6E55A:
     edx += 1;
     ecx = ebx;
     memory<u32>(ebx + 0x18) = eax;
-    enter(c, entry - 0x88, 0xA6DA10u, 0xA6E57Du);  // luaV_concat
+    enter(c, entry - 0x88, game::exe::fn::script::luaV_concat, game::exe::fn::script::fn_A6DDB0 + 0x7CD);  // luaV_concat
     eax = memory<u32>(ebx + 0x10);
     ecx = memory<u32>(eax + 0x44);
     if (ecx < memory<u32>(eax + 0x40)) goto atA6E58F;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA6CEE0u, 0xA6E58Fu);
+    enter(c, entry - 0x84, game::exe::fn::script::fn_A6CEE0, game::exe::fn::script::fn_A6DDB0 + 0x7DF);
 atA6E58F:
     eax = memory<u32>(ebx + 0xC);
     ecx = word24;
@@ -792,7 +792,7 @@ atA6E60A:
     word88 = edi;
     edx = eax;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6D910u, 0xA6E61Fu);  // luaV_equalval
+    enter(c, entry - 0x88, game::exe::fn::script::luaV_equalval, game::exe::fn::script::fn_A6DDB0 + 0x86F);  // luaV_equalval
     if (eax == 0) goto atA6E62D;
     eax = 1;
     goto atA6E6DA;
@@ -822,7 +822,7 @@ atA6E65A:
     word88 = eax;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6D7F0u, 0xA6E67Bu);  // luaV_lessthan
+    enter(c, entry - 0x88, game::exe::fn::script::luaV_lessthan, game::exe::fn::script::fn_A6DDB0 + 0x8CB);  // luaV_lessthan
     goto atA6E6DA;
 atA6E67D:
     edi = edi << 4;
@@ -830,7 +830,7 @@ atA6E67D:
     word88 = eax;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6D7F0u, 0xA6E68Cu);  // luaV_lessthan
+    enter(c, entry - 0x88, game::exe::fn::script::luaV_lessthan, game::exe::fn::script::fn_A6DDB0 + 0x8DC);  // luaV_lessthan
     goto atA6E6DA;
 atA6E68E:
     eax = edi;
@@ -859,7 +859,7 @@ atA6E6CD:
 atA6E6D2:
     word88 = ebx;
     esi = eax;
-    enter(c, entry - 0x88, 0xA6D870u, 0xA6E6DAu);  // lessequal
+    enter(c, entry - 0x88, game::exe::fn::other::lessequal, game::exe::fn::script::fn_A6DDB0 + 0x92A);  // lessequal
 atA6E6DA:
     if (eax != word1C) goto atA6E6F1;
     eax = word8;
@@ -943,7 +943,7 @@ atA6E7BB:
     edx = esi;
     ecx = ebx;
     memory<u32>(ebx + 0x18) = eax;
-    enter(c, entry - 0x88, 0xA693B0u, 0xA6E7CBu);
+    enter(c, entry - 0x88, game::exe::fn::script::fn_A693B0, game::exe::fn::script::fn_A6DDB0 + 0xA1B);
     eax -= 0;
     if (eax == 0) goto atA6EC06;
     eax -= 1;
@@ -968,7 +968,7 @@ atA6E802:
     word88 = 0xFFFFFFFFu;
     edx = esi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA693B0u, 0xA6E813u);
+    enter(c, entry - 0x88, game::exe::fn::script::fn_A693B0, game::exe::fn::script::fn_A6DDB0 + 0xA63);
     eax -= 0;
     if (eax == 0) goto atA6EC0F;
     eax -= 1;
@@ -1015,7 +1015,7 @@ atA6E87B:
     ecx = memory<u32>(esi);
     ecx += 0x10u;
     edx = entry - 0x40;
-    enter(c, entry - 0x84, 0xA6BB20u, 0xA6E89Eu);  // luaO_str2d
+    enter(c, entry - 0x84, game::exe::fn::script::luaO_str2d, game::exe::fn::script::fn_A6DDB0 + 0xAEE);  // luaO_str2d
     if (eax == 0) goto atA6E8C9;
     fpu.push(memory<double>(entry - 0x40));
     memory<u32>(esi + 8) = 3;
@@ -1024,25 +1024,25 @@ atA6E8AE:
     if (memory<u32>(esi + 0x18) == 3) goto atA6E8D0;
     ecx = esi + 0x10;
     edx = ecx;
-    enter(c, entry - 0x84, 0xA6D190u, 0xA6E8BEu);
+    enter(c, entry - 0x84, game::exe::fn::script::fn_A6D190, game::exe::fn::script::fn_A6DDB0 + 0xB0E);
     if (eax != 0) goto atA6E8D0;
-    word88 = 0xD58678u;  // "'for' limit must be a number"
+    word88 = game::exe::var::text::for_limit_must_be_a_number;  // "'for' limit must be a number"
     goto atA6E8EC;
 atA6E8C9:
-    word88 = 0xD58650u;  // "'for' initial value must be a number"
+    word88 = game::exe::var::text::for_initial_value_must_be_a_number;  // "'for' initial value must be a number"
     goto atA6E8EC;
 atA6E8D0:
     edx = word18;
     if (memory<u32>(edx + 8) == 3) goto atA6E8F5;
     ecx = edx;
-    enter(c, entry - 0x84, 0xA6D190u, 0xA6E8E0u);
+    enter(c, entry - 0x84, game::exe::fn::script::fn_A6D190, game::exe::fn::script::fn_A6DDB0 + 0xB30);
     { const u32 result = u32(eax); zero = result == 0; }
     word18 = eax;
     if (!zero) goto atA6E8F5;
-    word88 = 0xD58634u;  // "'for' step must be a number"
+    word88 = game::exe::var::text::for_step_must_be_a_number;  // "'for' step must be a number"
 atA6E8EC:
     word8C = ebx;
-    enter(c, entry - 0x8C, 0xA6B6D0u, 0xA6E8F2u);
+    enter(c, entry - 0x8C, game::exe::fn::script::fn_A6B6D0, game::exe::fn::script::fn_A6DDB0 + 0xB42);
 atA6E8F5:
     fpu.push(memory<double>(esi));
     eax = word18;
@@ -1082,7 +1082,7 @@ atA6E91A:
     word88 = edi;
     ecx = ebx;
     memory<u32>(ebx + 0x18) = eax;
-    enter(c, entry - 0x88, 0xA69580u, 0xA6E96Eu);
+    enter(c, entry - 0x88, game::exe::fn::script::fn_A69580, game::exe::fn::script::fn_A6DDB0 + 0xBBE);
     edx = memory<u32>(ebx + 0x14);
     eax = memory<u32>(edx + 8);
     ecx = memory<u32>(ebx + 0xC);
@@ -1140,7 +1140,7 @@ atA6E9F2:
     if (less || zero) goto atA6EA1B;
     word88 = ecx;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6F930u, 0xA6EA18u);  // luaH_resizearray
+    enter(c, entry - 0x88, game::exe::fn::script::luaH_resizearray, game::exe::fn::script::fn_A6DDB0 + 0xC68);  // luaH_resizearray
     eax = word1C;
 atA6EA1B:
     if (s32(eax) <= 0) goto atA6DDE4;
@@ -1153,7 +1153,7 @@ atA6EA30:
     edx = word24;
     word88 = esi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6F640u, 0xA6EA3Eu);  // luaH_setnum
+    enter(c, entry - 0x88, game::exe::fn::script::luaH_setnum, game::exe::fn::script::fn_A6DDB0 + 0xC8E);  // luaH_setnum
     edx = memory<u32>(edi);
     memory<u32>(eax) = edx;
     ecx = memory<u32>(edi + 4);
@@ -1169,7 +1169,7 @@ atA6EA30:
     edx = word24;
     if ((memory<u8>(edx + 5) & 4) == 0) goto atA6EA72;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA6D000u, 0xA6EA72u);  // luaC_barrierback
+    enter(c, entry - 0x84, game::exe::fn::script::luaC_barrierback, game::exe::fn::script::fn_A6DDB0 + 0xCC2);  // luaC_barrierback
 atA6EA72:
     eax = word1C;
     eax -= 1;
@@ -1181,7 +1181,7 @@ atA6EA72:
 atA6EA87:
     edx = esi;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA70070u, 0xA6EA90u);  // luaF_close
+    enter(c, entry - 0x84, game::exe::fn::script::luaF_close, game::exe::fn::script::fn_A6DDB0 + 0xCE0);  // luaF_close
     goto atA6DDE4;
 atA6EA95:
     eax = word14;
@@ -1195,7 +1195,7 @@ atA6EA95:
     word88 = eax;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0x88, 0xA6FF10u, 0xA6EAB8u);  // luaF_newLclosure
+    enter(c, entry - 0x88, game::exe::fn::script::luaF_newLclosure, game::exe::fn::script::fn_A6DDB0 + 0xD08);  // luaF_newLclosure
     { const u32 result = u32(edi); zero = result == 0; less = s32(result) < 0; }
     ecx = word2C;
     word18 = eax;
@@ -1221,7 +1221,7 @@ atA6EAEE:
     edx = edx << 4;
     edx += wordC;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA6FFA0u, 0xA6EAFBu);  // luaF_findupval
+    enter(c, entry - 0x84, game::exe::fn::script::luaF_findupval, game::exe::fn::script::fn_A6DDB0 + 0xD4B);  // luaF_findupval
     ecx = word1C;
     memory<u32>(ecx) = eax;
 atA6EB00:
@@ -1242,7 +1242,7 @@ atA6EB15:
     ecx = memory<u32>(eax + 0x44);
     if (ecx < memory<u32>(eax + 0x40)) goto atA6EB36;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA6CEE0u, 0xA6EB36u);
+    enter(c, entry - 0x84, game::exe::fn::script::fn_A6CEE0, game::exe::fn::script::fn_A6DDB0 + 0xD86);
 atA6EB36:
     edx = memory<u32>(ebx + 0xC);
     wordC = edx;
@@ -1275,7 +1275,7 @@ atA6EB41:
     if (!less && !zero) goto atA6EB92;
     edx = edi;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA68D50u, 0xA6EB8Fu);  // luaD_growstack
+    enter(c, entry - 0x84, game::exe::fn::script::luaD_growstack, game::exe::fn::script::fn_A6DDB0 + 0xDDF);  // luaD_growstack
     ecx = word18;
 atA6EB92:
     eax = memory<u32>(ebx + 0xC);
@@ -1334,7 +1334,7 @@ atA6EC0F:
     if (zero) goto atA6EC30;
     edx = memory<u32>(esi);
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA70070u, 0xA6EC2Du);  // luaF_close
+    enter(c, entry - 0x84, game::exe::fn::script::luaF_close, game::exe::fn::script::fn_A6DDB0 + 0xE7D);  // luaF_close
     ecx = word24;
 atA6EC30:
     edx = memory<u32>(esi + 0x18);
@@ -1374,7 +1374,7 @@ atA6EC7C:
     edx = memory<u32>(ebx + 0x18);
     memory<u32>(esi + 0x14) += 1;
     memory<u32>(esi + 0xC) = edx;
-    memory<u32>(ebx + 0x14) += 0xFFFFFFE8u;
+    memory<u32>(ebx + 0x14) += u32(-24);
     goto atA6DDC0;
 atA6EC9B:
     { const u32 old = edi; const u32 result = u32(edi >> 23); edi = result; zero = result == 0; }
@@ -1386,13 +1386,13 @@ atA6ECAA:
     if (memory<u32>(ebx + 0x68) == 0) goto atA6ECBA;
     edx = wordC;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA70070u, 0xA6ECBAu);  // luaF_close
+    enter(c, entry - 0x84, game::exe::fn::script::luaF_close, game::exe::fn::script::fn_A6DDB0 + 0xF0A);  // luaF_close
 atA6ECBA:
     ecx = word8;
     memory<u32>(ebx + 0x18) = ecx;
     edx = esi;
     ecx = ebx;
-    enter(c, entry - 0x84, 0xA69080u, 0xA6ECC9u);  // luaD_poscall
+    enter(c, entry - 0x84, game::exe::fn::script::luaD_poscall, game::exe::fn::script::fn_A6DDB0 + 0xF19);  // luaD_poscall
     { const u32 left = word20, right = 1, result = u32(left - right); word20 = result; zero = result == 0; }
     if (zero) goto atA6ECEE;
     if (eax == 0) goto atA6DDC0;
@@ -1402,7 +1402,7 @@ atA6ECBA:
     goto atA6DDC0;
 atA6ECE5:
     ecx = word8;
-    ecx += 0xFFFFFFFCu;
+    ecx += u32(-4);
     memory<u32>(ebx + 0x18) = ecx;
 atA6ECEE:
     edi = word84;
@@ -1413,7 +1413,7 @@ atA6ECEE:
 }
 
 x32::Rep rows[] = {
-    {0xA6DDB0, "lanec_script", "sub_A6DDB0", enter_A6DDB0},
+    {s32(game::exe::fn::script::fn_A6DDB0), "lanec_script", "sub_A6DDB0", enter_A6DDB0},
 };
 const bool installed = install(rows);
 }  // namespace

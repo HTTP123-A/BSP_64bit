@@ -28,8 +28,8 @@ void RendererIndexPointerArray_Clear(RendererIndexPointerArray* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB25830, "lanec_render", "RendererCapabilityRecords_PushBack", GAME_MEMBER(RendererCapabilityRecords_PushBack)},
-    {0xB28000, "lanec_render", "RendererIndexPointerArray_Clear", GAME_MEMBER(RendererIndexPointerArray_Clear)},
+    {EXE_ROW(fn::render::RendererCapabilityRecords_PushBack), "lanec_render", "RendererCapabilityRecords_PushBack", GAME_MEMBER(RendererCapabilityRecords_PushBack)},
+    {EXE_ROW(fn::render::RendererIndexPointerArray_Clear), "lanec_render", "RendererIndexPointerArray_Clear", GAME_MEMBER(RendererIndexPointerArray_Clear)},
 };
 const bool installed = install(rows);
 }  // namespace

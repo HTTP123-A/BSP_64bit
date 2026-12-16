@@ -11,7 +11,7 @@ BotTaskLevelBomb* BotTaskLevelBomb_Construct(BotTaskLevelBomb* self, s32 arg1, s
     auto* botApproachLevelBomb = &self->field_3F8;
     exe::BotApproachLevelBomb_Construct(botApproachLevelBomb, arg1, arg2);
     auto* unit_3FC = self->unit_3FC.get();
-    self->field_0 = 0xd20210;
+    self->field_0 = game::exe::var::rdata::rdata_D20210;
     botApproachLevelBomb->speedRatio24.address = addressOf(pointer<s32>(kTable_BotTaskLevelBomb));
     self->field_4D4 = kTable_BotTaskLevelBomb_;
     const bool isSquadronFlightLeader = exe::Unit_IsSquadronFlightLeader(unit_3FC);
@@ -46,7 +46,7 @@ bool BotStateLevelBombAim_ShouldAbort(BotStateLevelBombAim* self) {
 
 // 9B7B60
 s32 Static00F8A474_Get() {
-    return 0xf8a474;
+    return s32(game::exe::var::data::data_F8A474);
 }
 
 // 9B7B70
@@ -60,7 +60,7 @@ bool BotTaskLevelBomb_IsAttackState(BotTaskLevelBomb* self, BotStateLevelBombPre
 
 // 9B7BB0
 s32 BotTaskLevelBomb_CommandClass() {
-    return 0xe08f28;
+    return s32(game::exe::var::ai::cmdBombDive);
 }
 
 // 9B7BD0
@@ -84,7 +84,7 @@ s32 BotTaskLevelBomb_IsCommandStillValid(BotTaskLevelBomb* self) {
     auto* child_404 = self->field_404.get();
     if (!child_404) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_404, 69);
-    if (result && (exe::WeaponDirector_CurrentCommand(result) == 0xe08f28 || exe::WeaponDirector_CurrentCommand(result) == 0xe08f78)) {
+    if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::cmdBombDive || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
         const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         const s32 value_440 = self->field_440;
         if (value_440 == 0 || resolveObject == value_440) return 1;
@@ -111,7 +111,7 @@ void BotTaskLevelBomb_DebugDraw(BotTaskLevelBomb* self) {
             g_F8A468 = 1.0f;
         }
     }
-    exe::DebugDraw_WireSphereMarker(&self->field_4C8, 0xF8A45Cu, 1e+01f, 0xF8A45Cu, 0);
+    exe::DebugDraw_WireSphereMarker(&self->field_4C8, game::exe::var::data::data_F8A45C, 1e+01f, game::exe::var::data::data_F8A45C, 0);
     const u32 global_F8A458 = g_F8A458;
     if (!(global_F8A458 & 1)) {
         const u32 value2 = global_F8A458 | 1;
@@ -129,7 +129,7 @@ void BotTaskLevelBomb_DebugDraw(BotTaskLevelBomb* self) {
         }
     }
     u32 local[3]{};
-    exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(*self->field_3F8.speedRatio24.get()), &self->field_3F8, {local}), 0xF8A448u, 1e+01f, 0xF8A448u, 0);
+    exe::DebugDraw_WireSphereMarker(call<DebugDraw*>(u32(*self->field_3F8.speedRatio24.get()), &self->field_3F8, {local}), game::exe::var::data::data_F8A448, 1e+01f, game::exe::var::data::data_F8A448, 0);
 }
 
 // 9B83D0
@@ -148,18 +148,18 @@ bool BotTaskLevelBomb_OfferReleaseOrder(BotTaskLevelBomb* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9B7990, "auto_ai", "BotTaskLevelBomb_Construct", GAME_MEMBER(BotTaskLevelBomb_Construct)},
-    {0x9B7AB0, "auto_ai", "BotStateLevelBombGoAway_IsClear", GAME_MEMBER(BotStateLevelBombGoAway_IsClear)},
-    {0x9B7B10, "auto_ai", "BotStateLevelBombAim_ShouldRelease", GAME_MEMBER(BotStateLevelBombAim_ShouldRelease)},
-    {0x9B7B40, "auto_ai", "BotStateLevelBombAim_ShouldAbort", GAME_MEMBER(BotStateLevelBombAim_ShouldAbort)},
-    {0x9B7B60, "auto_ai", "Static00F8A474_Get", GAME_STDCALL(Static00F8A474_Get)},
-    {0x9B7B70, "auto_ai", "BotTaskLevelBomb_IsAttackState", GAME_MEMBER(BotTaskLevelBomb_IsAttackState)},
-    {0x9B7BB0, "auto_ai", "BotTaskLevelBomb_CommandClass", GAME_STDCALL(BotTaskLevelBomb_CommandClass)},
-    {0x9B7BD0, "auto_ai", "BotTaskLevelBomb_GetName", GAME_STDCALL(BotTaskLevelBomb_GetName)},
-    {0x9B8100, "auto_ai", "BotStateLevelBombPrepare_ArmReleaseTimer", GAME_MEMBER(BotStateLevelBombPrepare_ArmReleaseTimer)},
-    {0x9B81F0, "auto_ai", "BotTaskLevelBomb_IsCommandStillValid", GAME_MEMBER(BotTaskLevelBomb_IsCommandStillValid)},
-    {0x9B8260, "auto_ai", "BotTaskLevelBomb_DebugDraw", GAME_MEMBER(BotTaskLevelBomb_DebugDraw)},
-    {0x9B83D0, "auto_ai", "BotTaskLevelBomb_OfferReleaseOrder", GAME_MEMBER(BotTaskLevelBomb_OfferReleaseOrder)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_Construct), "auto_ai", "BotTaskLevelBomb_Construct", GAME_MEMBER(BotTaskLevelBomb_Construct)},
+    {EXE_ROW(fn::weapons::BSP_BotStateLevelBombGoAway_IsClear), "auto_ai", "BotStateLevelBombGoAway_IsClear", GAME_MEMBER(BotStateLevelBombGoAway_IsClear)},
+    {EXE_ROW(fn::weapons::BSP_BotStateLevelBombAim_ShouldRelease), "auto_ai", "BotStateLevelBombAim_ShouldRelease", GAME_MEMBER(BotStateLevelBombAim_ShouldRelease)},
+    {EXE_ROW(fn::weapons::BSP_BotStateLevelBombAim_ShouldAbort), "auto_ai", "BotStateLevelBombAim_ShouldAbort", GAME_MEMBER(BotStateLevelBombAim_ShouldAbort)},
+    {EXE_ROW(fn::ai::Static00F8A474_Get), "auto_ai", "Static00F8A474_Get", GAME_STDCALL(Static00F8A474_Get)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_IsAttackState), "auto_ai", "BotTaskLevelBomb_IsAttackState", GAME_MEMBER(BotTaskLevelBomb_IsAttackState)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_CommandClass), "auto_ai", "BotTaskLevelBomb_CommandClass", GAME_STDCALL(BotTaskLevelBomb_CommandClass)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_GetName), "auto_ai", "BotTaskLevelBomb_GetName", GAME_STDCALL(BotTaskLevelBomb_GetName)},
+    {EXE_ROW(fn::weapons::BSP_BotStateLevelBombPrepare_ArmReleaseTimer), "auto_ai", "BotStateLevelBombPrepare_ArmReleaseTimer", GAME_MEMBER(BotStateLevelBombPrepare_ArmReleaseTimer)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_IsCommandStillValid), "auto_ai", "BotTaskLevelBomb_IsCommandStillValid", GAME_MEMBER(BotTaskLevelBomb_IsCommandStillValid)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_DebugDraw), "auto_ai", "BotTaskLevelBomb_DebugDraw", GAME_MEMBER(BotTaskLevelBomb_DebugDraw)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_OfferReleaseOrder), "auto_ai", "BotTaskLevelBomb_OfferReleaseOrder", GAME_MEMBER(BotTaskLevelBomb_OfferReleaseOrder)},
 };
 extern "C" const x32::Fn k3a_009B7990 = GAME_MEMBER(BotTaskLevelBomb_Construct); extern "C" void k3_009B7990(x32::Cpu& c) { k3a_009B7990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B8100 = GAME_MEMBER(BotStateLevelBombPrepare_ArmReleaseTimer); extern "C" void k3_009B8100(x32::Cpu& c) { k3a_009B8100(c); }   // K3 direct target

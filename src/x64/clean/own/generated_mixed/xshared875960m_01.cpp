@@ -30,8 +30,8 @@ void enter_876B78(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x875960, "auto_mixed", "TickSubList_UnlinkFromReceiver", GAME_MEMBER(TickSubList_UnlinkFromReceiver)},
-    {0x876B78, "auto_mixed", "sub_876B78", enter_876B78},
+    {EXE_ROW(fn::other::BSP_TickSubList_UnlinkFromReceiver), "auto_mixed", "TickSubList_UnlinkFromReceiver", GAME_MEMBER(TickSubList_UnlinkFromReceiver)},
+    {s32(game::exe::fn::shared::fn_876B78), "auto_mixed", "sub_876B78", enter_876B78},
 };
 const bool installed = install(rows);
 }  // namespace

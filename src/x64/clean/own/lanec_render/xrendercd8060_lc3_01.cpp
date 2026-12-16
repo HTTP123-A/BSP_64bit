@@ -6,12 +6,12 @@ namespace game::xrendercd8060_lc3 {
 namespace {
 // CD8060
 s32 PointLightPool_InitializeStatic() {
-    exe::PointLightPool_Initialize(0x109011Cu);
+    exe::PointLightPool_Initialize(game::exe::var::render::pointLights);
     return exe::function_BF6FF5(kFunction_PointLightPool_DestroyStatic);
 }
 
 x32::Rep rows[] = {
-    {0xCD8060, "lanec_render", "PointLightPool_InitializeStatic", GAME_STDCALL(PointLightPool_InitializeStatic)},
+    {EXE_ROW(fn::render::PointLightPool_InitializeStatic), "lanec_render", "PointLightPool_InitializeStatic", GAME_STDCALL(PointLightPool_InitializeStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

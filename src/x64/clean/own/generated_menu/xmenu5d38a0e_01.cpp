@@ -80,7 +80,7 @@ void function_5DA450() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -258,18 +258,18 @@ void enter_5D38A0(Cpu& c) { enterPrivate(c, 0, [&] { return HudPauseMultiScreen_
 void enter_5E7160(Cpu& c) { enterPrivate(c, 2, [&] { return MultiMainMenuScreen_OnListboxActivate(incoming<MultiMainMenuScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0), incomingArgument<GuiListbox*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x5D38A0, "auto_menu", "HudPauseMultiScreen_Register", enter_5D38A0},
-    {0x5D4A00, "auto_menu", "function_5D4A00", GAME_MEMBER(function_5D4A00)},
-    {0x5D7070, "auto_menu", "MenuRecords_FindForEntryKind", GAME_MEMBER(MenuRecords_FindForEntryKind)},
-    {0x5DA450, "auto_menu", "function_5DA450", GAME_STDCALL(function_5DA450)},
-    {0x5E6B10, "auto_menu", "MultiMainMenuScreen_SetButtonsVisible", GAME_MEMBER(MultiMainMenuScreen_SetButtonsVisible)},
-    {0x5E6B80, "auto_menu", "MultiMainMenuWidgetListener_Current18", GAME_MEMBER(MultiMainMenuWidgetListener_Current18)},
-    {0x5E6C70, "auto_menu", "MultiMainMenu_OpenFriends", GAME_STDCALL(MultiMainMenu_OpenFriends)},
-    {0x5E6E20, "auto_menu", "MultiMainMenuWidgetListener_Current0C", GAME_MEMBER(MultiMainMenuWidgetListener_Current0C)},
-    {0x5E6F00, "auto_menu", "MultiMainMenu_StartHosting", GAME_STDCALL(MultiMainMenu_StartHosting)},
-    {0x5E70B0, "auto_menu", "MultiMainMenuScreen_Destruct", GAME_MEMBER(MultiMainMenuScreen_Destruct)},
-    {0x5E7160, "auto_menu", "MultiMainMenuScreen_OnListboxActivate", enter_5E7160},
-    {0x5E73A0, "auto_menu", "MultiMainMenuScreen_OnListboxSelectionChanged", GAME_MEMBER(MultiMainMenuScreen_OnListboxSelectionChanged)},
+    {s32(game::exe::fn::hud::BSP_HudPauseMultiScreen_Register), "auto_menu", "HudPauseMultiScreen_Register", enter_5D38A0},
+    {EXE_ROW(fn::menu::function_5D4A00), "auto_menu", "function_5D4A00", GAME_MEMBER(function_5D4A00)},
+    {EXE_ROW(fn::hud::BSP_MenuRecords_FindForEntryKind), "auto_menu", "MenuRecords_FindForEntryKind", GAME_MEMBER(MenuRecords_FindForEntryKind)},
+    {EXE_ROW(fn::menu::function_5DA450), "auto_menu", "function_5DA450", GAME_STDCALL(function_5DA450)},
+    {EXE_ROW(fn::hud::BSP_MultiMainMenuScreen_SetButtonsVisible), "auto_menu", "MultiMainMenuScreen_SetButtonsVisible", GAME_MEMBER(MultiMainMenuScreen_SetButtonsVisible)},
+    {EXE_ROW(fn::menu::MultiMainMenuWidgetListener_Current18), "auto_menu", "MultiMainMenuWidgetListener_Current18", GAME_MEMBER(MultiMainMenuWidgetListener_Current18)},
+    {EXE_ROW(fn::hud::BSP_MultiMainMenu_OpenFriends), "auto_menu", "MultiMainMenu_OpenFriends", GAME_STDCALL(MultiMainMenu_OpenFriends)},
+    {EXE_ROW(fn::menu::MultiMainMenuWidgetListener_Current0C), "auto_menu", "MultiMainMenuWidgetListener_Current0C", GAME_MEMBER(MultiMainMenuWidgetListener_Current0C)},
+    {EXE_ROW(fn::hud::BSP_MultiMainMenu_StartHosting), "auto_menu", "MultiMainMenu_StartHosting", GAME_STDCALL(MultiMainMenu_StartHosting)},
+    {EXE_ROW(fn::hud::BSP_MultiMainMenuScreen_Destruct), "auto_menu", "MultiMainMenuScreen_Destruct", GAME_MEMBER(MultiMainMenuScreen_Destruct)},
+    {s32(game::exe::fn::hud::BSP_MultiMainMenuScreen_OnListboxActivate), "auto_menu", "MultiMainMenuScreen_OnListboxActivate", enter_5E7160},
+    {EXE_ROW(fn::menu::MultiMainMenuScreen_OnListboxSelectionChanged), "auto_menu", "MultiMainMenuScreen_OnListboxSelectionChanged", GAME_MEMBER(MultiMainMenuScreen_OnListboxSelectionChanged)},
 };
 extern "C" const x32::Fn k3a_005D7070 = GAME_MEMBER(MenuRecords_FindForEntryKind); extern "C" void k3_005D7070(x32::Cpu& c) { k3a_005D7070(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005E6B10 = GAME_MEMBER(MultiMainMenuScreen_SetButtonsVisible); extern "C" void k3_005E6B10(x32::Cpu& c) { k3a_005E6B10(c); }   // K3 direct target

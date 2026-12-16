@@ -26,11 +26,11 @@ void Game_PollPlatformSessionEvents(Game* self) {
             self->field_2180 = 0;
             exe::Game_OnInitTitle(self);
         }
-        exe::NativeString_Assign(&string3, 0xce3a0c);
+        exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(&string2, kText_FE_xbox_xsm_profilechanged);
         at<s32>(&string, 8) = 1;
         local.field_4.address = addressOf(&string);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton, 2, &string2, 2, 0, 0, &string3, 0, 0, string.length, string.characters, at<s32>(&string, 8));
         string2.destroy();
@@ -41,11 +41,11 @@ void Game_PollPlatformSessionEvents(Game* self) {
         auto* storageOperation = g_109CECC.get();
         if (storageOperation->updateGuard00e194b8 == 0) {
             exe::StorageOperation_ResetAvailability(storageOperation);
-            exe::NativeString_Assign(&string2, 0xce3a0c);
+            exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_storageremovedauto);
             at<s32>(&string, 8) = 1;
             local.field_4.address = addressOf(&string);
-            exe::NativeString_Assign(&string, 0xce3a0c);
+            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
             auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
             exe::MenuPromptScreen_Raise(singleton2, 0, &string3, 2, 0, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             string3.destroy();
@@ -68,11 +68,11 @@ void Game_PollPlatformSessionEvents(Game* self) {
             String string4{};
             String* string5{};
             if (exe::function_A4D434(&exe::XenonSystemManager_GetAcceptedInviteInfo(xLiveSystem)->field_1C, &local) == 0 && local.field_0 != 2) {
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_crossplatform_notsupported);
                 at<s32>(&string, 8) = 1;
                 local.field_4.address = addressOf(&string);
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton3, 2, &string3, 2, 0, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
@@ -96,10 +96,10 @@ void Game_PollPlatformSessionEvents(Game* self) {
                         exe::NativeString_Assign(&string3, kText_globals_areyousure);
                         exe::NativeString_Append(&local.field_8, &string3);
                         exe::NativeString_DestroyStorage(&string3);
-                        exe::NativeString_Assign(&string4, 0xce3a0c);
+                        exe::NativeString_Assign(&string4, s32(game::exe::var::strings::empty));
                         at<s32>(&string, 8) = 0;
                         local.field_4.address = addressOf(&string);
-                        exe::NativeString_Assign(&string, 0xce3a0c);
+                        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                         auto* singleton4 = exe::MenuPromptScreen_GetSingleton(0);
                         exe::MenuPromptScreen_Raise(singleton4, 2, &local.field_8, 1, kFunction_PromptResult_CloseHostedGame, 1, &string4, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                         exe::NativeString_DestroyStorage(&string4);
@@ -110,13 +110,13 @@ void Game_PollPlatformSessionEvents(Game* self) {
                 }
                 auto* acceptedInviteInfo2 = exe::XenonSystemManager_GetAcceptedInviteInfo(xLiveSystem);
                 const s32 value_50 = acceptedInviteInfo2->field_50;
-                at<s32>(&string, 8) = 0xce3a0c;
+                at<s32>(&string, 8) = game::exe::var::strings::empty;
                 if (value_50 == 0) {
                     exe::NativeString_Assign(&string2, at<s32>(&string, 8));
                     exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_joinotherplayer);
                     at<s32>(&string, 8) = 1;
                     local.field_4.address = addressOf(&string);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton5 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton5, 2, &string3, 1, kFunction_PromptResult_SetPresence, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                 }
@@ -125,17 +125,17 @@ void Game_PollPlatformSessionEvents(Game* self) {
                     exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_inviteotherplayer);
                     at<s32>(&string, 8) = 1;
                     local.field_4.address = addressOf(&string);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton6 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton6, 2, &string3, 1, kFunction_PromptResult_SetPresence, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
                 }
             }
             else {
-                exe::NativeString_Assign(&string2, 0xce3a0c);
+                exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(&string3, kText_FE_xbox_xsm_invitesameconsole);
                 at<s32>(&string, 8) = 1;
                 local.field_4.address = addressOf(&string);
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 auto* singleton7 = exe::MenuPromptScreen_GetSingleton(0);
                 exe::MenuPromptScreen_Raise(singleton7, 2, &string3, 2, 0, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
             }
@@ -147,7 +147,7 @@ void Game_PollPlatformSessionEvents(Game* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4DB290, "auto_network", "Game_PollPlatformSessionEvents", GAME_MEMBER(Game_PollPlatformSessionEvents)},
+    {EXE_ROW(fn::network::BSP_Game_PollPlatformSessionEvents), "auto_network", "Game_PollPlatformSessionEvents", GAME_MEMBER(Game_PollPlatformSessionEvents)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -53,12 +53,12 @@ u8 NetworkPacketStatistics_StartCsvLog(NetworkPacketStatistics* self) {
         String string7{};
         exe::NativeString_Assign(&string7, kText_csv);
         String string5{};
-        exe::NativeString_Assign(&string5, 0xceed40);
+        exe::NativeString_Assign(&string5, s32(game::exe::var::rdata::rdata_CEED40));
         String string6{};
-        exe::NativeString_Assign(&string6, 0xceed40);
+        exe::NativeString_Assign(&string6, s32(game::exe::var::rdata::rdata_CEED40));
         String string4{};
-        exe::NativeString_Assign(&string4, 0xceed40);
-        exe::NativeString_Assign(&string2, 0xceed40);
+        exe::NativeString_Assign(&string4, s32(game::exe::var::rdata::rdata_CEED40));
+        exe::NativeString_Assign(&string2, s32(game::exe::var::rdata::rdata_CEED40));
         exe::NativeString_Assign(&string3, kText_send);
         auto* object_7 = g_109CEEC.get();
         auto* assign2 = exe::NativeString_Assign(&string21, kText_ns);
@@ -103,10 +103,10 @@ u8 NetworkPacketStatistics_StartCsvLog(NetworkPacketStatistics* self) {
         string5.destroy();
         string7.destroy();
         exe::NativeString_Assign(&string2, kText_csv);
-        exe::NativeString_Assign(&string3, 0xceed40);
-        exe::NativeString_Assign(&string4, 0xceed40);
-        exe::NativeString_Assign(&string6, 0xceed40);
-        exe::NativeString_Assign(&string5, 0xceed40);
+        exe::NativeString_Assign(&string3, s32(game::exe::var::rdata::rdata_CEED40));
+        exe::NativeString_Assign(&string4, s32(game::exe::var::rdata::rdata_CEED40));
+        exe::NativeString_Assign(&string6, s32(game::exe::var::rdata::rdata_CEED40));
+        exe::NativeString_Assign(&string5, s32(game::exe::var::rdata::rdata_CEED40));
         exe::NativeString_Assign(&string7, kText_recv);
         auto* object_72 = g_109CEEC.get();
         auto* concat6 = exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Assign(&string11, kText_ns), &string17, string24), &string8, &string), &string13, &string7);
@@ -183,7 +183,7 @@ u8 NetworkPacketStatistics_StartCsvLog(NetworkPacketStatistics* self) {
 }
 
 x32::Rep rows[] = {
-    {0x789560, "auto_network", "NetworkPacketStatistics_StartCsvLog", GAME_MEMBER(NetworkPacketStatistics_StartCsvLog)},
+    {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_StartCsvLog), "auto_network", "NetworkPacketStatistics_StartCsvLog", GAME_MEMBER(NetworkPacketStatistics_StartCsvLog)},
 };
 const bool installed = install(rows);
 }  // namespace

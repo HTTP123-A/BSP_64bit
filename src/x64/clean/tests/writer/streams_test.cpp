@@ -43,7 +43,7 @@ u32 makeDevice(Random& r) {
     at(at(d + 0x1A10) + 12) = kErrors[r.below(5)];
     at(d + 0x1974) = thing(bufferTable, 3);
     global<u8>(0x108D6DC) = static_cast<u8>(r.below(2));
-    global<u32>(render::calls::kRenderer) = d;
+    global<u32>(::game::exe::var::mission::renderer) = d;
     at(0x108FEE0) = 70;
     return d;
 }

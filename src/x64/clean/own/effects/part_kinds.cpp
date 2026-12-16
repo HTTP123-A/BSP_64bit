@@ -12,14 +12,12 @@ void PartKind::construct(u32 itsTable) {
     range = 0.0f;
 }
 void PartKind::destroy() {
-    table = calls::kPartKindTable;
+    table = exe::vtable::PartKind;
     name.destroy();
-    call(calls::kEndCounted, this);
+    call(exe::fn::counted::end, this);
 }
 
 namespace {
-constexpr u32 kModelKindTable = 0xD0D5B4, kShakeKindTable = 0xD0D5F4, kFlareKindTable = 0xD0D614, kDropsKindTable = 0xD0D634, kLightKindTable = 0xD0D654, kSplashKindTable = 0xD0D674;
-constexpr u32 kConstantForceTable = 0xD0D76C, kAlternatingForceTable = 0xD0D7AC, kStormKindTable = 0xD0DA38, kTraceLineTable = 0xD0D4A4;
 
 // ---- their own fields
 struct ModelKind : PartKind { String file; Array<Counted<SystemKind>> systems; };
@@ -35,14 +33,14 @@ FIELD_AT(ModelKind, systems, 0x28); FIELD_AT(DropsKind, texture, 0x48); FIELD_AT
 // ---- beginning
 template <u32 TABLE> PartKind* construct(PartKind* kind) { kind->construct(TABLE); return kind; }
 ModelKind* constructModel(ModelKind* kind) {
-    kind->construct(kModelKindTable);
+    kind->construct(exe::vtable::ModelKind);
     kind->file.construct();
     kind->systems = {};
     return kind;
 }
-FlareKind* constructFlare(FlareKind* kind) { kind->construct(kFlareKindTable); kind->rays = {}; return kind; }
+FlareKind* constructFlare(FlareKind* kind) { kind->construct(exe::vtable::FlareKind); kind->rays = {}; return kind; }
 StormKind* constructStorm(StormKind* kind) {
-    kind->construct(kStormKindTable);
+    kind->construct(exe::vtable::StormKind);
     kind->sound.construct();
     kind->lightnings = {};
     return kind;
@@ -66,7 +64,8 @@ void resizeLightnings(Array<Lightning>* list, s32 wanted) {
 void appendLightning(Array<Lightning>* list, const Lightning* one) {
     const Lightning copy = *one;                                          // it may stand in this list
     if (list->count == list->capacity) list->reserve(std::max(2 * list->capacity, 1));
-    copyLightning(&(*list)[list->count++], &copy);
+    if (Lightning* to = list->place(list->count)) copyLightning(to, &copy);
+    ++list->count;
 }
 void appendKind(Array<Counted<PartKind>>* list, const Counted<PartKind>* one) {
     if (list->count == list->capacity) list->reserve(std::max(2 * list->capacity, 1));
@@ -76,14 +75,14 @@ void appendKind(Array<Counted<PartKind>>* list, const Counted<PartKind>* one) {
 // ---- end
 void destroyPartKind(PartKind* kind) { kind->destroy(); }
 void destroyModelKind(ModelKind* kind) {
-    kind->table = kModelKindTable;
+    kind->table = exe::vtable::ModelKind;
     kind->systems.resize(0);
     release(kind->systems.items.get());
     kind->file.destroy();
     kind->destroy();
 }
 void destroyDropsKind(DropsKind* kind) {
-    kind->table = kDropsKindTable;
+    kind->table = exe::vtable::DropsKind;
     static_cast<Counted<CountedObject>&>(kind->texture).set(nullptr);
     kind->destroy();
 }
@@ -94,12 +93,12 @@ void destroyStormFields(StormFields* fields) {
     fields->sound.destroy();
 }
 void destroyStormKind(StormKind* kind) {
-    kind->table = kStormKindTable;
+    kind->table = exe::vtable::StormKind;
     destroyStormFields(reinterpret_cast<StormFields*>(&kind->sound));
     kind->destroy();
 }
 void destroyTraceLine(TraceLineKind* kind) {
-    kind->table = kTraceLineTable;
+    kind->table = exe::vtable::TraceLook;
     static_cast<Counted<CountedObject>&>(kind->material).set(nullptr);
     static_cast<Counted<CountedObject>&>(kind->drawing).set(nullptr);
     release(kind->points.get());
@@ -114,21 +113,21 @@ void destroyTraceLineKind(TraceLineKind* kind) {
 template <u32 CONSTRUCT, u32 BYTES> u32 createPart(PartKind* kind, Effect* effect) { return call(CONSTRUCT, allocate(BYTES), {kind, effect}); }
 u32 createModelPart(PartKind* kind, Effect* effect) {                     // null when the options say: no models
     struct Options { u32 table; u8 hasNoModels; };
-    return call<Options*>(calls::kModelOptions, 0)->hasNoModels ? 0 : createPart<calls::kModelPartConstruct, 0x20>(kind, effect);
+    return call<Options*>(exe::fn::effects::modelOptions, 0)->hasNoModels ? 0 : createPart<exe::fn::effects::modelPartConstruct, 0x20>(kind, effect);
 }
 u32 shakeCamera(ShakeKind* kind, Effect* effect) {                        // happens at once, there is no part
     Target* player = world()->player.get();
     if (kind->isOff || !player) return 0;
-    if (!player->poseIsFresh) call(calls::kRefreshPose, player);
+    if (!player->poseIsFresh) call(exe::fn::entity::refreshWorld, player);
     const float strength = (1.0f - length(effect->place() - player->place) / kind->reach) * kind->strength;
-    if (strength > 0.0f) call(calls::kShakeCamera, player, {strength});
+    if (strength > 0.0f) call(exe::fn::effect::shakeCamera, player, {strength});
     return 0;
 }
 bool isModelSeen(ModelKind* kind, const Vec3* place, SceneNode* camera) { // one that runs for ever counts as seen
     for (const Counted<SystemKind>& system : kind->systems) {
         if (system->isLooping) return true;
         float distance = 0.0f;
-        if (callFloat(calls::kSystemFade, system, {place->x, place->y, place->z, camera, &distance}) > 0.0f && call<bool>(calls::kSystemIsSeen, system, {place->x, place->y, place->z, camera})) return true;
+        if (callFloat(exe::fn::effects::systemFade, system, {place->x, place->y, place->z, camera, &distance}) > 0.0f && call<bool>(exe::fn::effects::systemIsSeen, system, {place->x, place->y, place->z, camera})) return true;
     }
     return false;
 }
@@ -145,39 +144,38 @@ void setIdentity(EffectKind* kind, s32 number, const String* name) {
     kind->number = number;
     if (&kind->name != name) kind->name.assign(name->view());
 }
-void* effectKinds() { return call<void*>(calls::kEffectKinds, 0); }
-u32 idOfEffect(const String* name) { return call(calls::kIdOfEffect, effectKinds(), {name}); }
+void* effectKinds() { return call<void*>(exe::fn::effects::effectKinds, 0); }
+u32 idOfEffect(const String* name) { return call(exe::fn::effects::idOfEffect, effectKinds(), {name}); }
 Ref<EffectKind>* effectByNumber(Ref<EffectKind>* out, s32 number, u32 isSure) {
-    call(calls::kEffectById, effectKinds(), {out, number, isSure});
+    call(exe::fn::effects::effectById, effectKinds(), {out, number, isSure});
     return out;
 }
 Ref<EffectKind>* findEffect(void* kinds, Ref<EffectKind>* out, const String* name, u32 isSure) {
     if (name->length == 0) out->address = 0;
-    else call(calls::kEffectById, kinds, {out, call(calls::kIdOfEffect, kinds, {name}), isSure});
+    else call(exe::fn::effects::effectById, kinds, {out, call(exe::fn::effects::idOfEffect, kinds, {name}), isSure});
     return out;
 }
 Ref<EffectKind>* effectByName(Ref<EffectKind>* out, const String* name, u32 isSure) { return findEffect(effectKinds(), out, name, isSure); }
 
 // ---- particle files that stay loaded
-constexpr u32 kParticleFilesObject = 0xF87668, kLoadedSystemTable = 0xD0D418;
 void forgetParticleFiles(u32* table) {
-    global<u32>(kParticleFilesObject) = 0;
-    *table = calls::kSingletonTable;
+    global<u32>(exe::var::effects::particleFilesObject) = 0;
+    *table = exe::vtable::NoTable;
 }
 String* nameOfParticleFile(String* out, const String* name, u32) {
     out->construct(name->view());
     return out;
 }
 void destroyLoadedSystem(SystemKind* system) {
-    system->table = kLoadedSystemTable;
-    call(calls::kForgetFile, call<u8*>(calls::kParticleFiles, 0) + 4, {&system->name});
+    system->table = exe::vtable::LoadedSystem;
+    call(exe::fn::effects::forgetFile, call<u8*>(exe::fn::effects::particleFiles, 0) + 4, {&system->name});
     system->destroy();
 }
 
 x32::Rep rows[] = {
     {0x868D70, "effect_part_kinds", "createWaterTracer", GAME_MEMBER((createPart<0x8744A0, 0x3C>))},
-    {0x869370, "effect_part_kinds", "createStorm", GAME_MEMBER((createPart<calls::kStormPartConstruct, 0x24>))},
-    {0x8693E0, "effect_part_kinds", "createDrops", GAME_MEMBER((createPart<calls::kDropsPartConstruct, 0x24>))},
+    {0x869370, "effect_part_kinds", "createStorm", GAME_MEMBER((createPart<exe::fn::effects::stormPartConstruct, 0x24>))},
+    {0x8693E0, "effect_part_kinds", "createDrops", GAME_MEMBER((createPart<exe::fn::effects::dropsPartConstruct, 0x24>))},
     {0x869450, "effect_part_kinds", "createLight", GAME_MEMBER((createPart<0x8740E0, 0x24>))},
     {0x869D70, "effect_part_kinds", "isModelSeen", GAME_MEMBER(isModelSeen)},
     {0x86A200, "effect_part_kinds", "forgetParticleFiles", GAME_MEMBER(forgetParticleFiles)},
@@ -191,15 +189,15 @@ x32::Rep rows[] = {
     {0x86BA10, "effect_part_kinds", "nameOfParticleFile", GAME_STDCALL(nameOfParticleFile)},
     {0x86BB80, "effect_part_kinds", "destroyModelKind", GAME_MEMBER(destroyModelKind)},
     {0x86BC80, "effect_part_kinds", "constructModel", GAME_MEMBER(constructModel)},
-    {0x86BD30, "effect_part_kinds", "constructShake", GAME_MEMBER(construct<kShakeKindTable>)},
+    {0x86BD30, "effect_part_kinds", "constructShake", GAME_MEMBER(construct<exe::vtable::ShakeKind>)},
     {0x86BD70, "effect_part_kinds", "constructFlare", GAME_MEMBER(constructFlare)},
-    {0x86BDC0, "effect_part_kinds", "constructDrops", GAME_MEMBER(construct<kDropsKindTable>)},
-    {0x86BE00, "effect_part_kinds", "constructLight", GAME_MEMBER(construct<kLightKindTable>)},
-    {0x86BE40, "effect_part_kinds", "constructSplash", GAME_MEMBER(construct<kSplashKindTable>)},
+    {0x86BDC0, "effect_part_kinds", "constructDrops", GAME_MEMBER(construct<exe::vtable::DropsKind>)},
+    {0x86BE00, "effect_part_kinds", "constructLight", GAME_MEMBER(construct<exe::vtable::LightKind>)},
+    {0x86BE40, "effect_part_kinds", "constructSplash", GAME_MEMBER(construct<exe::vtable::SplashKind>)},
     {0x86CD40, "effect_part_kinds", "destroyDropsKind", GAME_MEMBER(destroyDropsKind)},
     {0x86CDB0, "effect_part_kinds", "copyLightning", GAME_MEMBER(copyLightning)},
-    {0x86CF90, "effect_part_kinds", "constructConstantForce", GAME_MEMBER(construct<kConstantForceTable>)},
-    {0x86D030, "effect_part_kinds", "constructAlternatingForce", GAME_MEMBER(construct<kAlternatingForceTable>)},
+    {0x86CF90, "effect_part_kinds", "constructConstantForce", GAME_MEMBER(construct<exe::vtable::ConstantForce>)},
+    {0x86D030, "effect_part_kinds", "constructAlternatingForce", GAME_MEMBER(construct<exe::vtable::AlternatingForce>)},
     {0x86E670, "effect_part_kinds", "appendLightning", GAME_MEMBER(appendLightning)},
     {0x86E6F0, "effect_part_kinds", "resizeLightnings", GAME_MEMBER(resizeLightnings)},
     {0x86EB60, "effect_part_kinds", "appendKind", GAME_MEMBER(appendKind)},

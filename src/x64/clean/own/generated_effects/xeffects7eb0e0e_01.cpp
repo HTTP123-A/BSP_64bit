@@ -36,7 +36,7 @@ void Rain_SetDropNumPercent(float x1) {
 
 // 800B10
 void Mit_PoolAllocator_532_2_FreeThunk(PoolAllocator* self) {
-    exe::Mit_PoolAllocator_532_2_Free(0xF87478u, self);
+    exe::Mit_PoolAllocator_532_2_Free(game::exe::var::data::data_F87478, self);
 }
 
 // 800B20
@@ -188,7 +188,7 @@ void function_801D40() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -196,18 +196,18 @@ void function_801D40() {
 void enter_7EB0E0(Cpu& c) { enterPrivate(c, 0, [&] { return PlaneFxComponent_StopAllEffects(incoming<PlaneFxComponent*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x7EB0E0, "auto_effects", "PlaneFxComponent_StopAllEffects", enter_7EB0E0},
-    {0x8003B0, "auto_effects", "Rain_SetDropNumPercent", GAME_STDCALL(Rain_SetDropNumPercent)},
-    {0x800B10, "auto_effects", "Mit_PoolAllocator_532_2_FreeThunk", GAME_MEMBER(Mit_PoolAllocator_532_2_FreeThunk)},
-    {0x800B20, "auto_effects", "RainModel_SubmitDrawSections", GAME_MEMBER(RainModel_SubmitDrawSections)},
-    {0x8010F0, "auto_effects", "LIBINST_fill_five_floats", GAME_CDECL(LIBINST_fill_five_floats)},
-    {0x801160, "auto_effects", "function_801160", GAME_CDECL(function_801160)},
-    {0x8012A0, "auto_effects", "function_8012A0", GAME_CDECL(function_8012A0)},
-    {0x8019A0, "auto_effects", "RainModelParams_Assign", GAME_MEMBER(RainModelParams_Assign)},
-    {0x801A50, "auto_effects", "function_801A50", GAME_MEMBER(function_801A50)},
-    {0x801AA0, "auto_effects", "function_801AA0", GAME_MEMBER(function_801AA0)},
-    {0x801B70, "auto_effects", "RainModel_Destruct", GAME_MEMBER(RainModel_Destruct)},
-    {0x801D40, "auto_effects", "function_801D40", GAME_STDCALL(function_801D40)},
+    {s32(game::exe::fn::planes::BSP_PlaneFxComponent_StopAllEffects), "auto_effects", "PlaneFxComponent_StopAllEffects", enter_7EB0E0},
+    {EXE_ROW(fn::rain::setDropNumPercent), "auto_effects", "Rain_SetDropNumPercent", GAME_STDCALL(Rain_SetDropNumPercent)},
+    {EXE_ROW(fn::effects::Mit_PoolAllocator_532_2_FreeThunk), "auto_effects", "Mit_PoolAllocator_532_2_FreeThunk", GAME_MEMBER(Mit_PoolAllocator_532_2_FreeThunk)},
+    {EXE_ROW(fn::effects::RainModel_SubmitDrawSections), "auto_effects", "RainModel_SubmitDrawSections", GAME_MEMBER(RainModel_SubmitDrawSections)},
+    {EXE_ROW(fn::effects::LIBINST_fill_five_floats), "auto_effects", "LIBINST_fill_five_floats", GAME_CDECL(LIBINST_fill_five_floats)},
+    {EXE_ROW(fn::effects::function_801160), "auto_effects", "function_801160", GAME_CDECL(function_801160)},
+    {EXE_ROW(fn::effects::fn_8012A0), "auto_effects", "function_8012A0", GAME_CDECL(function_8012A0)},
+    {EXE_ROW(fn::models::BSP_RainModelParams_Assign), "auto_effects", "RainModelParams_Assign", GAME_MEMBER(RainModelParams_Assign)},
+    {EXE_ROW(fn::effects::fn_801A50), "auto_effects", "function_801A50", GAME_MEMBER(function_801A50)},
+    {EXE_ROW(fn::effects::fn_801AA0), "auto_effects", "function_801AA0", GAME_MEMBER(function_801AA0)},
+    {EXE_ROW(fn::models::BSP_RainModel_Destruct), "auto_effects", "RainModel_Destruct", GAME_MEMBER(RainModel_Destruct)},
+    {EXE_ROW(fn::effects::fn_801D40), "auto_effects", "function_801D40", GAME_STDCALL(function_801D40)},
 };
 extern "C" const x32::Fn k3a_008012A0 = GAME_CDECL(function_8012A0); extern "C" void k3_008012A0(x32::Cpu& c) { k3a_008012A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008019A0 = GAME_MEMBER(RainModelParams_Assign); extern "C" void k3_008019A0(x32::Cpu& c) { k3a_008019A0(c); }   // K3 direct target

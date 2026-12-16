@@ -301,7 +301,7 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
 }
 
 x32::Rep rows[] = {
-    {0x81F980, "lanec_ships", "ShipUnit_BindSectionPoints_Provisional", GAME_MEMBER(ShipUnit_BindSectionPoints_Provisional)},
+    {EXE_ROW(fn::ship::bindSectionPoints), "lanec_ships", "ShipUnit_BindSectionPoints_Provisional", GAME_MEMBER(ShipUnit_BindSectionPoints_Provisional)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -17,7 +17,7 @@ void enter_88D6E0(Cpu& c) {
     u32 &word514 = memory<u32>(entry - 0x514), &word518 = memory<u32>(entry - 0x518), &word51C = memory<u32>(entry - 0x51C), &word520 = memory<u32>(entry - 0x520);
     u32 &word524 = memory<u32>(entry - 0x524), &word528 = memory<u32>(entry - 0x528);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC97D1Au;
+    word8 = game::exe::fn::eh::BSP_LuaBinding_NetworkLog;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -32,70 +32,70 @@ void enter_88D6E0(Cpu& c) {
     ecx = entry - 0x50C;
     word50C = ebp;
     word508 = ebp;
-    enter(c, entry - 0x524, 0x41DD40u, 0x88D718u);  // NativeString_Resize
+    enter(c, entry - 0x524, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x38);  // NativeString_Resize
     edi = word508;
     if (edi == ebp) goto at88D746;
     esi = word50C;
     esi += 1;
     word520 = esi;
-    word524 = 0xD114C4u;  // "luaMW_NetworkLog failed:"
+    word524 = game::exe::var::text::luaMW_NetworkLog_failed;  // "luaMW_NetworkLog failed:"
     word528 = edi;
-    enter(c, entry - 0x528, 0xBF7680u, 0x88D733u);  // _memcpy
+    enter(c, entry - 0x528, game::exe::fn::other::memcpy, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x53);  // _memcpy
     word520 = 1;
     word524 = esi;
     word528 = edi;
-    enter(c, entry - 0x528, 0x419CC0u, 0x88D73Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x528, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x5F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x528, 0xBD1510u, 0x88D746u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x528, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x66);  // SizedStoragePool_ReturnBlock
 at88D746:
-    if ((memory<u8>(0xF8799Cu) & 1) != 0) goto at88D79B;
-    memory<u32>(0xF8799Cu) |= 1;
-    word520 = 0xD11294u;  // "luakod"
+    if ((memory<u8>(game::exe::var::data::data_F8799C) & 1) != 0) goto at88D79B;
+    memory<u32>(game::exe::var::data::data_F8799C) |= 1;
+    word520 = game::exe::var::text::luakod;  // "luakod"
     ecx = entry - 0x50C;
     word4 = ebp;
-    enter(c, entry - 0x520, 0x41E870u, 0x88D76Bu);  // NativeString_Assign
+    enter(c, entry - 0x520, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x8B);  // NativeString_Assign
     ecx = word508;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
-    memory<u32>(0xF87998u) = ebp;
+    memory<u32>(game::exe::var::data::data_F87998) = ebp;
     if (zero) goto at88D790;
     eax = word50C;
     word520 = 1;
     eax += 1;
     word524 = eax;
     word528 = ecx;
-    enter(c, entry - 0x528, 0x419CC0u, 0x88D789u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x528, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0xA9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x528, 0xBD1510u, 0x88D790u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x528, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0xB0);  // SizedStoragePool_ReturnBlock
 at88D790:
     word4 = 0xFFFFFFFFu;
 at88D79B:
     word520 = ebx;
     ecx = entry - 0x4D4;
-    enter(c, entry - 0x520, 0xB66C00u, 0x88D7A5u);  // LuaStateOwner_ConstructBorrowed
+    enter(c, entry - 0x520, game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0xC5);  // LuaStateOwner_ConstructBorrowed
     eax = entry - 0x4FC;
     word520 = eax;
     ecx = entry - 0x4D4;
     word4 = 1;
-    enter(c, entry - 0x520, 0xB679B0u, 0x88D7BEu);  // LuaObject_OpenCallFrame
+    enter(c, entry - 0x520, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0xDE);  // LuaObject_OpenCallFrame
     ecx = entry - 0x4FC;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x51C, 0xB663F0u, 0x88D7CFu);  // NativeTaggedB6_ReadDword0C_00b663f0
+    enter(c, entry - 0x51C, game::exe::fn::other::BSP_NativeTaggedB6_ReadDword0C_00b663f0, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0xEF);  // NativeTaggedB6_ReadDword0C_00b663f0
     if (eax != 1) goto at88D875;
     word520 = ebp;
     ecx = entry - 0x4E8;
     word524 = ecx;
     ecx = entry - 0x4FC;
-    enter(c, entry - 0x524, 0xB677E0u, 0x88D7E7u);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x524, game::exe::fn::scriptArgs::argument, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x107);  // LuaObject_ArgumentAt
     setLow(ebx, 3);
     ecx = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x51C, 0xB662B0u, 0x88D7F7u);  // LuaObject_GetString
+    enter(c, entry - 0x51C, game::exe::fn::lua::text, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x117);  // LuaObject_GetString
     word520 = eax;
     ecx = entry - 0x504;
-    enter(c, entry - 0x520, 0x41E870u, 0x88D801u);  // NativeString_Assign
+    enter(c, entry - 0x520, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x121);  // NativeString_Assign
     esi = eax;
-    edi = memory<u32>(0xF871B4u);
-    edi += 0x7649ACu;
+    edi = memory<u32>(game::exe::var::data::data_F871B4);
+    edi += game::exe::fn::other::fn_7649AC;
     { const u32 left = edi, right = esi, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(4);
     if (zero) goto at88D83E;
@@ -103,7 +103,7 @@ at88D79B:
     word520 = 1;
     word524 = eax;
     ecx = edi;
-    enter(c, entry - 0x524, 0x41DD40u, 0x88D827u);  // NativeString_Resize
+    enter(c, entry - 0x524, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x147);  // NativeString_Resize
     if (memory<u32>(esi) == ebp) goto at88D83E;
     eax = memory<u32>(edi);
     edx = memory<u32>(esi + 4);
@@ -111,7 +111,7 @@ at88D79B:
     eax = memory<u32>(edi + 4);
     word524 = edx;
     word528 = eax;
-    enter(c, entry - 0x528, 0xBF7680u, 0x88D83Bu);  // _memcpy
+    enter(c, entry - 0x528, game::exe::fn::other::memcpy, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x15B);  // _memcpy
 at88D83E:
     ecx = word500;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -122,30 +122,30 @@ at88D83E:
     eax += 1;
     word524 = eax;
     word528 = ecx;
-    enter(c, entry - 0x528, 0x419CC0u, 0x88D85Du);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x528, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x17D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x528, 0xBD1510u, 0x88D864u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x528, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x184);  // SizedStoragePool_ReturnBlock
 at88D864:
     ecx = entry - 0x4E8;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x51C, 0xB67700u, 0x88D875u);  // LuaObject_Destruct
+    enter(c, entry - 0x51C, game::exe::fn::lua::end, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x195);  // LuaObject_Destruct
 at88D875:
-    ecx = memory<u32>(0xF871B4u);
-    enter(c, entry - 0x51C, 0x789560u, 0x88D880u);  // NetworkPacketStatistics_StartCsvLog
+    ecx = memory<u32>(game::exe::var::data::data_F871B4);
+    enter(c, entry - 0x51C, game::exe::fn::network::BSP_NetworkPacketStatistics_StartCsvLog, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x1A0);  // NetworkPacketStatistics_StartCsvLog
     part<u8>(word50C, 0) = u8(u8(eax));
     ecx = word50C;
     word520 = ecx;
     ecx = entry - 0x4FC;
-    enter(c, entry - 0x520, 0xB66450u, 0x88D892u);  // LuaObject_PushBoolean
+    enter(c, entry - 0x520, game::exe::fn::planes::pushYesNo, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x1B2);  // LuaObject_PushBoolean
     ecx = entry - 0x4FC;
-    enter(c, entry - 0x51C, 0xB66400u, 0x88D89Bu);  // LuaObject_ResultCount
+    enter(c, entry - 0x51C, game::exe::fn::script::BSP_LuaObject_ResultCount, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x1BB);  // LuaObject_ResultCount
     ecx = entry - 0x4FC;
     esi = eax;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x51C, 0xB67700u, 0x88D8AEu);  // LuaObject_Destruct
+    enter(c, entry - 0x51C, game::exe::fn::lua::end, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x1CE);  // LuaObject_Destruct
     ecx = entry - 0x4D4;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x51C, 0xB669A0u, 0x88D8C2u);  // LuaStateOwner_Close_00b669a0
+    enter(c, entry - 0x51C, game::exe::fn::mission::endScripts, game::exe::fn::camera::BSP_LuaBinding_NetworkLog + 0x1E2);  // LuaStateOwner_Close_00b669a0
     ecx = wordC;
     edi = word51C;
     eax = esi;
@@ -164,7 +164,7 @@ Vec3* LuaBinding_GameCameraLookAtTarget(s32 value) {
     string.construct(pointer<char>(kText_luaMW_GameCameraLookAtTarget_failed));
     string.destroy();
     if (!(g_F87AD4 & 1)) {
-        global<u32>(0xF87AD4) |= 1;
+        global<u32>(game::exe::var::data::data_F87AD4) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87AD0 = 0;
@@ -262,7 +262,7 @@ Vec3* LuaBinding_FreeCameraGetPos(s32 value) {
     string.construct(pointer<char>(kText_luaMW_FreeCameraGetPos_failed));
     string.destroy();
     if (!(g_F87AE4 & 1)) {
-        global<u32>(0xF87AE4) |= 1;
+        global<u32>(game::exe::var::data::data_F87AE4) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87AE0 = 0;
@@ -303,9 +303,9 @@ Vec3* LuaBinding_FreeCameraGetPos(s32 value) {
 }
 
 x32::Rep rows[] = {
-    {0x88D6E0, "auto_script", "LuaBinding_NetworkLog", enter_88D6E0},
-    {0x891FB0, "auto_script", "LuaBinding_GameCameraLookAtTarget", GAME_MEMBER(LuaBinding_GameCameraLookAtTarget)},
-    {0x892660, "auto_script", "LuaBinding_FreeCameraGetPos", GAME_MEMBER(LuaBinding_FreeCameraGetPos)},
+    {s32(game::exe::fn::camera::BSP_LuaBinding_NetworkLog), "auto_script", "LuaBinding_NetworkLog", enter_88D6E0},
+    {EXE_ROW(fn::script::LuaBinding_GameCameraLookAtTarget), "auto_script", "LuaBinding_GameCameraLookAtTarget", GAME_MEMBER(LuaBinding_GameCameraLookAtTarget)},
+    {EXE_ROW(fn::script::LuaBinding_FreeCameraGetPos), "auto_script", "LuaBinding_FreeCameraGetPos", GAME_MEMBER(LuaBinding_FreeCameraGetPos)},
 };
 const bool installed = install(rows);
 }  // namespace

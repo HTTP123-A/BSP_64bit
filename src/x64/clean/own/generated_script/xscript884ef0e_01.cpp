@@ -59,9 +59,9 @@ String* lua_key_to_text(Object_6* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0x884EF0, "auto_script", "lua_key_copy", GAME_MEMBER(lua_key_copy)},
-    {0x885110, "auto_script", "MissionLuaHost_RunScriptFile", GAME_MEMBER(MissionLuaHost_RunScriptFile)},
-    {0x885400, "auto_script", "lua_key_to_text", GAME_MEMBER(lua_key_to_text)},
+    {EXE_ROW(fn::script::lua_key_copy_00884ef0), "auto_script", "lua_key_copy", GAME_MEMBER(lua_key_copy)},
+    {EXE_ROW(fn::script::BSP_MissionLuaHost_RunScriptFile), "auto_script", "MissionLuaHost_RunScriptFile", GAME_MEMBER(MissionLuaHost_RunScriptFile)},
+    {EXE_ROW(fn::script::lua_key_to_text_00885400), "auto_script", "lua_key_to_text", GAME_MEMBER(lua_key_to_text)},
 };
 extern "C" const x32::Fn k3a_00884EF0 = GAME_MEMBER(lua_key_copy); extern "C" void k3_00884EF0(x32::Cpu& c) { k3a_00884EF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00885400 = GAME_MEMBER(lua_key_to_text); extern "C" void k3_00885400(x32::Cpu& c) { k3a_00885400(c); }   // K3 direct target

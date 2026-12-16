@@ -5,19 +5,19 @@
 #include "xscenecd7e40_lc3_types.h"
 
 namespace game::xscenecd7e40_lc3 {
-constexpr u32 kFunction_MeshObjectPool_DestroyStatic = 0xCE0E40;
-constexpr u32 kText_c3dObject = 0xD62DD4;   // "c3dObject"
-inline s32& g_108FF90 = global<s32>(0x108FF90);
-inline Ref<TypeId>& g_108FF94 = global<Ref<TypeId>>(0x108FF94);
-inline u8& g_1090030 = global<u8>(0x1090030);
-inline s32& g_1090034 = global<s32>(0x1090034);
-inline s32& g_1090038 = global<s32>(0x1090038);
-inline Ref<TypeId>& g_109003C = global<Ref<TypeId>>(0x109003C);
-inline s32& g_1090040 = global<s32>(0x1090040);
+constexpr u32 kFunction_MeshObjectPool_DestroyStatic = game::exe::fn::models::BSP_MeshObjectPool_DestroyStatic;
+constexpr u32 kText_c3dObject = game::exe::var::scene::textC3dObject;   // "c3dObject"
+inline s32& g_108FF90 = global<s32>(game::exe::var::describeType::base);
+inline Ref<TypeId>& g_108FF94 = global<Ref<TypeId>>(game::exe::var::data::data_108FF94);
+inline u8& g_1090030 = global<u8>(game::exe::var::describeType::made2);
+inline s32& g_1090034 = global<s32>(game::exe::var::describeType::base2);
+inline s32& g_1090038 = global<s32>(game::exe::var::data::data_1090038);
+inline Ref<TypeId>& g_109003C = global<Ref<TypeId>>(game::exe::var::data::data_109003C);
+inline s32& g_1090040 = global<s32>(game::exe::var::data::data_1090040);
 namespace exe {
-inline s32 TypeInfo_Initialize3dNode(Word self) { return call<s32>(0xB6F110, self); }
-inline s32 MeshObjectPool_Construct(Word self) { return call<s32>(0xB73890, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, 0x6FAC20, self); }
+inline s32 TypeInfo_Initialize3dNode(Word self) { return callVia<s32>(k3_00B6F110, game::exe::fn::typeInfo::initialize3dNode, self); }
+inline s32 MeshObjectPool_Construct(Word self) { return call<s32>(game::exe::fn::models::BSP_MeshObjectPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
+inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }
 }

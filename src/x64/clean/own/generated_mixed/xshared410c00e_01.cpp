@@ -27,7 +27,7 @@ void TimeFreqPair_Read(TimeFreqPair* self, s32 arg1, s32 arg2, Object_4* object)
 
 // CE04F0
 void function_CE04F0() {
-    exe::destroyArray(0xF8AB08u, 12, 7, kFunction_A31920);
+    exe::destroyArray(game::exe::var::data::data_F8AB08, 12, 7, kFunction_A31920);
 }
 
 // CE0510
@@ -38,32 +38,32 @@ void function_CE0510() {
 
 // CE0900
 void function_CE0900() {
-    exe::destroyArray(0xF8ACF8u, 16, 32, kFunction_PooledString_ReleaseStorage);
+    exe::destroyArray(game::exe::var::data::data_F8ACF8, 16, 32, kFunction_PooledString_ReleaseStorage);
 }
 
 // CE0A00
 s32 function_CE0A00() {
-    return exe::GuiWidgetD5BBF8Pool_Destroy(0xF8BC10u);
+    return exe::GuiWidgetD5BBF8Pool_Destroy(game::exe::var::data::data_F8BC10);
 }
 
 // CE0A20
 s32 function_CE0A20() {
-    return exe::GuiWidgetPool_Destroy(0xF8BC94u);
+    return exe::GuiWidgetPool_Destroy(game::exe::var::data::guiWidgetPool);
 }
 
 // CE0A30
 s32 function_CE0A30() {
-    return exe::GuiButtonPool_Destroy(0xF8BD00u);
+    return exe::GuiButtonPool_Destroy(game::exe::var::data::allocateButton);
 }
 
 // CE0A50
 s32 function_CE0A50() {
-    return exe::GuiMoviePool_Destroy(0xF8BD4Cu);
+    return exe::GuiMoviePool_Destroy(game::exe::var::data::data_F8BD4C);
 }
 
 // CE0A70
 s32 function_CE0A70() {
-    return exe::GuiIconPool_Destroy(0xF8BDA0u);
+    return exe::GuiIconPool_Destroy(game::exe::var::data::guiIconPool);
 }
 
 // CE0B80
@@ -73,24 +73,24 @@ s32 function_CE0B80() {
 
 // CE0FA0
 void function_CE0FA0() {
-    exe::PooledStringList_ClearStorage(0x10904E4u);
+    exe::PooledStringList_ClearStorage(game::exe::var::data::data_10904E4);
     exe::free_BF65AC(g_10904E8);
     g_10904E8 = 0;
 }
 
 x32::Rep rows[] = {
-    {0x410C00, "auto_mixed", "BotStatePairs_CopyForward", GAME_REGISTERS(BotStatePairs_CopyForward)},
-    {0x410D80, "auto_mixed", "TimeFreqPair_Read", GAME_MEMBER(TimeFreqPair_Read)},
-    {0xCE04F0, "auto_mixed", "function_CE04F0", GAME_STDCALL(function_CE04F0)},
-    {0xCE0510, "auto_mixed", "function_CE0510", GAME_STDCALL(function_CE0510)},
-    {0xCE0900, "auto_mixed", "function_CE0900", GAME_STDCALL(function_CE0900)},
-    {0xCE0A00, "auto_mixed", "function_CE0A00", GAME_STDCALL(function_CE0A00)},
-    {0xCE0A20, "auto_mixed", "function_CE0A20", GAME_STDCALL(function_CE0A20)},
-    {0xCE0A30, "auto_mixed", "function_CE0A30", GAME_STDCALL(function_CE0A30)},
-    {0xCE0A50, "auto_mixed", "function_CE0A50", GAME_STDCALL(function_CE0A50)},
-    {0xCE0A70, "auto_mixed", "function_CE0A70", GAME_STDCALL(function_CE0A70)},
-    {0xCE0B80, "auto_mixed", "function_CE0B80", GAME_STDCALL(function_CE0B80)},
-    {0xCE0FA0, "auto_mixed", "function_CE0FA0", GAME_STDCALL(function_CE0FA0)},
+    {EXE_ROW(fn::other::BSP_BotStatePairs_CopyForward), "auto_mixed", "BotStatePairs_CopyForward", GAME_REGISTERS(BotStatePairs_CopyForward)},
+    {EXE_ROW(fn::other::BSP_TimeFreqPair_Read), "auto_mixed", "TimeFreqPair_Read", GAME_MEMBER(TimeFreqPair_Read)},
+    {EXE_ROW(fn::shared::fn_CE04F0), "auto_mixed", "function_CE04F0", GAME_STDCALL(function_CE04F0)},
+    {EXE_ROW(fn::shared::fn_CE0510), "auto_mixed", "function_CE0510", GAME_STDCALL(function_CE0510)},
+    {EXE_ROW(fn::shared::fn_CE0900), "auto_mixed", "function_CE0900", GAME_STDCALL(function_CE0900)},
+    {EXE_ROW(fn::shared::fn_CE0A00), "auto_mixed", "function_CE0A00", GAME_STDCALL(function_CE0A00)},
+    {EXE_ROW(fn::shared::fn_CE0A20), "auto_mixed", "function_CE0A20", GAME_STDCALL(function_CE0A20)},
+    {EXE_ROW(fn::shared::fn_CE0A30), "auto_mixed", "function_CE0A30", GAME_STDCALL(function_CE0A30)},
+    {EXE_ROW(fn::shared::fn_CE0A50), "auto_mixed", "function_CE0A50", GAME_STDCALL(function_CE0A50)},
+    {EXE_ROW(fn::shared::fn_CE0A70), "auto_mixed", "function_CE0A70", GAME_STDCALL(function_CE0A70)},
+    {EXE_ROW(fn::shared::fn_CE0B80), "auto_mixed", "function_CE0B80", GAME_STDCALL(function_CE0B80)},
+    {EXE_ROW(fn::shared::fn_CE0FA0), "auto_mixed", "function_CE0FA0", GAME_STDCALL(function_CE0FA0)},
 };
 extern "C" const x32::Fn k3a_00410D80 = GAME_MEMBER(TimeFreqPair_Read); extern "C" void k3_00410D80(x32::Cpu& c) { k3a_00410D80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00410C00 = GAME_REGISTERS(BotStatePairs_CopyForward); extern "C" void k3_00410C00(x32::Cpu& c) { k3a_00410C00(c); }   // K3 direct target

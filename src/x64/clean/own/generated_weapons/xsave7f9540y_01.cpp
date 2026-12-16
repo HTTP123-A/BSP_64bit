@@ -59,14 +59,14 @@ void WeaponDirector_Step(WeaponDirector* self) {
             do {
                 auto* order = self->order.get();
                 child_188 = self->field_188.get();
-                if (order == pointer<Object_18>(0xE08F88)) {
+                if (order == pointer<Object_18>(game::exe::var::ai::patrol)) {
                     if (exe::WeaponDirector_FilledSlotCount(self) <= 1) {
                         const s32 value_24C2 = self->field_24C;
                         if (pointer<EntityPose>(value_24C2)->field_184 == 0 && !(pointer<EntityPose>(value_24C2)->field_73C->field_28 >= 0.0f)) break;
                     }
                     exe::WeaponDirector_RaiseCommandStage(self, 2);
                 }
-                else if (order == pointer<Object_18>(0xE08F60)) {
+                else if (order == pointer<Object_18>(game::exe::var::data::data_E08F60)) {
                     const s32 value_24C3 = self->field_24C;
                     if (pointer<EntityPose>(value_24C3)->field_284 != 0 && exe::Unit_FormationLeader(value_24C3) != 0) {
                         const s32 value_24C4 = self->field_24C;
@@ -78,7 +78,7 @@ void WeaponDirector_Step(WeaponDirector* self) {
                     }
                     exe::WeaponDirector_RaiseCommandStage(self, 2);
                 }
-                else if (order == pointer<Object_18>(0xE08F78)) {
+                else if (order == pointer<Object_18>(game::exe::var::attackMoveOrder)) {
                     const s32 resolveObject2 = exe::CommandTarget_ResolveObject(&self->target);
                     if (resolveObject2 != 0) {
                         if (callVirtual<bool>(pointer<void>(resolveObject2), 23, {65})) break;
@@ -93,12 +93,12 @@ void WeaponDirector_Step(WeaponDirector* self) {
                             if (pointer<EntityPose>(resolveObject2)->field_5E == 0 && pointer<EntityPose>(resolveObject2)->field_54 != self->field_34->field_54) {
                                 break;
                             }
-                            exe::WeaponDirector_IssueCommand(self, 0xE08F68u, exe::CommandTarget_FromEntity(advance(&string, 8), resolveObject2, 0));
+                            exe::WeaponDirector_IssueCommand(self, game::exe::var::ai::moveOrder, exe::CommandTarget_FromEntity(advance(&string, 8), resolveObject2, 0));
                         }
                     }
                     exe::WeaponDirector_RaiseCommandStage(self, 2);
                 }
-                else if (order == pointer<Object_18>(0xE08F80)) {
+                else if (order == pointer<Object_18>(game::exe::var::ai::followPath)) {
                     do {
                         const s32 value_24C5 = self->field_24C;
                         auto* shipClass_538 = pointer<EntityPose>(value_24C5)->shipClass_538.get();
@@ -138,7 +138,7 @@ void WeaponDirector_Step(WeaponDirector* self) {
                     }
                 }
             } while (false);
-            if (child_188 == pointer<Object_18>(0xE08F78)) {
+            if (child_188 == pointer<Object_18>(game::exe::var::attackMoveOrder)) {
                 const s32 resolveObject3 = exe::CommandTarget_ResolveObject(&self->guard);
                 if (resolveObject3 != 0 && pointer<EntityPose>(resolveObject3)->field_5C != 0 && pointer<EntityPose>(resolveObject3)->field_5D == 0 && pointer<EntityPose>(resolveObject3)->field_60 == 0 && pointer<EntityPose>(resolveObject3)->field_5E == 0) {
                     const s32 value_54 = pointer<EntityPose>(resolveObject3)->field_54;
@@ -160,16 +160,16 @@ void WeaponDirector_Step(WeaponDirector* self) {
                 const s32 value_24C8 = self->field_24C;
                 if (pointer<EntityPose>(value_24C8)->field_184 == 0 && !(pointer<EntityPose>(value_24C8)->field_73C->field_28 >= 0.0f)) {
                     fromEntity = exe::CommandTarget_FromEntity(advance(&string, 32), value_24C8, 0);
-                    value3 = 0xe08f88;
+                    value3 = game::exe::var::ai::patrol;
                 }
                 else {
                     fromEntity = exe::CommandTarget_FromEntity(advance(&string, 56), value_24C8, 0);
-                    value3 = 0xe08f70;
+                    value3 = game::exe::var::script::setTurnsValue2;
                 }
             }
             else {
                 fromEntity = exe::CommandTarget_FromEntity(advance(&string, 32), exe::Unit_FormationLeader(self->field_24C), 0);
-                value3 = 0xe08f60;
+                value3 = game::exe::var::data::data_E08F60;
             }
             exe::WeaponDirector_IssueCommand(self, value3, fromEntity);
         }
@@ -177,7 +177,7 @@ void WeaponDirector_Step(WeaponDirector* self) {
 }
 
 x32::Rep rows[] = {
-    {0x836920, "auto_weapons", "WeaponDirector_Step", GAME_MEMBER(WeaponDirector_Step)},
+    {EXE_ROW(fn::weapons::WeaponDirector_Step), "auto_weapons", "WeaponDirector_Step", GAME_MEMBER(WeaponDirector_Step)},
 };
 const bool installed = install(rows);
 }  // namespace

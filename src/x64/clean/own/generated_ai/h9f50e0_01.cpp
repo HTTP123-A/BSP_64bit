@@ -38,7 +38,7 @@ void ShipAi_ControllerStep(ShipAi* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x9F50E0, "auto_ai", "ShipAi_ControllerStep", GAME_MEMBER(ShipAi_ControllerStep)},
+    {EXE_ROW(fn::ai::ShipAi_ControllerStep), "auto_ai", "ShipAi_ControllerStep", GAME_MEMBER(ShipAi_ControllerStep)},
 };
 const bool installed = install(rows);
 }  // namespace

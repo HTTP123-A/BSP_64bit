@@ -20,7 +20,7 @@ void enter_656D61(Cpu& c) {
     if (zero) goto at656D72;
     if (eax == memory<u32>(edi)) goto at656D77;
 at656D72:
-    enter(c, esp, 0xBF6713u, 0x656D77u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_656D61 + 0x16);  // LIBCRT_unmatched_00bf6713
 at656D77:
     eax = memory<u32>(esi + 4);
     ecx = 0;
@@ -33,7 +33,7 @@ at656D77:
 }
 
 x32::Rep rows[] = {
-    {0x656D61, "auto_mixed", "sub_656D61", enter_656D61},
+    {s32(game::exe::fn::shared::fn_656D61), "auto_mixed", "sub_656D61", enter_656D61},
 };
 const bool installed = install(rows);
 }  // namespace

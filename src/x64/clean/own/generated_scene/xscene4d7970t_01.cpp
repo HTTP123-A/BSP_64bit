@@ -17,24 +17,24 @@ void enter_4D7970(Cpu& c) {
     u32 &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC663D8u;
+    word8 = game::exe::fn::eh::BSP_Game_EndScene;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word2C = ebx;
     word30 = esi;
-    word34 = 0xCE7954u;  // "GGame::EndScene()"
+    word34 = game::exe::var::text::GGame_EndScene;  // "GGame::EndScene()"
     esi = ecx;
-    enter(c, entry - 0x34, 0x4254B0u, 0x4D7996u);
+    enter(c, entry - 0x34, game::exe::fn::planes::complain, game::exe::fn::units::endScene + 0x26);
     ebx = arg1;
     { const u8 left = memory<u8>(esi + 0x1EE2), right = 0, result = u8(left - right); zero = result == 0; }
     memory<u8>(esi + 0x1EE1) = u8(u8(ebx));
     if (!zero) goto at4D7A4E;
     ecx = memory<u32>(esi + 0x21A0);
     word34 = ebx;
-    enter(c, entry - 0x34, 0x920A20u, 0x4D79BCu);  // debrief_bringup_00920a20
+    enter(c, entry - 0x34, game::exe::fn::other::debrief_bringup_00920a20, game::exe::fn::units::endScene + 0x4C);  // debrief_bringup_00920a20
     if (u8(ebx) != 0) goto at4D7A16;
     eax = memory<u32>(esi + 0x21A0);
-    edx = memory<u32>(0xE188A8u);
+    edx = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(edx + 0x6B4);
     word34 = edi;
     edi = memory<u32>(eax + 0x1424);
@@ -43,7 +43,7 @@ void enter_4D7970(Cpu& c) {
     word38 = eax;
     edx += 0x2198u;
     word3C = edx;
-    enter(c, entry - 0x3C, 0x9205E0u, 0x4D79F0u);  // MissionProgress_CommitMissionRecord
+    enter(c, entry - 0x3C, game::exe::fn::script::BSP_MissionProgress_CommitMissionRecord, game::exe::fn::units::endScene + 0x80);  // MissionProgress_CommitMissionRecord
     { const u32 left = memory<u32>(esi + 0x1FE4), right = 0, result = u32(left - right); zero = result == 0; }
     edi = word34;
     if (zero) goto at4D7A3C;
@@ -51,19 +51,19 @@ void enter_4D7970(Cpu& c) {
     if (memory<u32>(esi + 0x624) != 0) goto at4D7A3C;
     word34 = 0;
     ecx = esi;
-    enter(c, entry - 0x34, 0x4BCAA0u, 0x4D7A14u);  // Game_AdjustMissionStartCounters
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_Game_AdjustMissionStartCounters, game::exe::fn::units::endScene + 0xA4);  // Game_AdjustMissionStartCounters
     goto at4D7A3C;
 at4D7A16:
-    word34 = 0xBD53C0u;
+    word34 = game::exe::fn::session::nothingToDo;
     word38 = 0;
     ecx = esi + 0x650;
-    enter(c, entry - 0x38, 0x7FA1B0u, 0x4D7A28u);  // PlayerProfile_SaveThenCall
+    enter(c, entry - 0x38, game::exe::fn::playerProfile::saveThenCall, game::exe::fn::units::endScene + 0xB8);  // PlayerProfile_SaveThenCall
     if (memory<u32>(esi + 0x1FE4) != 0) goto at4D7A3C;
     ecx = memory<u32>(esi + 0x21A0);
-    enter(c, entry - 0x30, 0x916980u, 0x4D7A3Cu);  // MissionPlayerRecords_Reset
+    enter(c, entry - 0x30, game::exe::fn::missionPlayerRecords::reset, game::exe::fn::units::endScene + 0xCC);  // MissionPlayerRecords_Reset
 at4D7A3C:
-    ecx = memory<u32>(0xE1AED4u);
-    enter(c, entry - 0x30, 0x7556A0u, 0x4D7A47u);  // MetricsSystem_ReportMissionEnd
+    ecx = memory<u32>(game::exe::var::data::data_E1AED4);
+    enter(c, entry - 0x30, game::exe::fn::script::BSP_MetricsSystem_ReportMissionEnd, game::exe::fn::units::endScene + 0xD7);  // MetricsSystem_ReportMissionEnd
     memory<u8>(esi + 0x1EE2) = u8(1);
 at4D7A4E:
     eax = memory<u32>(esi + 0x5D4);
@@ -75,7 +75,7 @@ at4D7A62:
     if (u8(ebx) != 0) goto at4D7A90;
     word34 = eax;
     ecx = esi + 0x1EF0;
-    enter(c, entry - 0x34, 0x7727A0u, 0x4D7A7Du);  // Session_BroadcastEndScene
+    enter(c, entry - 0x34, game::exe::fn::network::BSP_Session_BroadcastEndScene, game::exe::fn::units::endScene + 0x10D);  // Session_BroadcastEndScene
     esi = word30;
     ebx = word2C;
     ecx = wordC;
@@ -86,22 +86,22 @@ at4D7A90:
     if (u8(ebx) == 0) goto at4D7AD9;
     word34 = 0x13u;
     ecx = entry - 0x28;
-    enter(c, entry - 0x34, 0x75B430u, 0x4D7AA4u);  // SessionMessage_ConstructBase
+    enter(c, entry - 0x34, game::exe::fn::message::construct, game::exe::fn::units::endScene + 0x134);  // SessionMessage_ConstructBase
     word24 = 1;
-    word28 = 0xCE74DCu;
+    word28 = game::exe::var::rdata::rdata_CE74DC;
     part<u8>(word10, 0) = u8(0);
     ecx = entry - 0x28;
     word34 = ecx;
     ecx = esi + 0x1EF0;
     word4 = 0;
-    enter(c, entry - 0x34, 0x770AF0u, 0x4D7AD1u);  // Session_SendMessageToSecondaryFirstPeer
+    enter(c, entry - 0x34, game::exe::fn::planes::sendBySecondWay, game::exe::fn::units::endScene + 0x161);  // Session_SendMessageToSecondaryFirstPeer
     word4 = 0xFFFFFFFFu;
 at4D7AD9:
     edx = entry + 4;
     word34 = edx;
     ecx = esi + 0x5D8;
     arg1 = 0x10u;
-    enter(c, entry - 0x34, 0x4D3ED0u, 0x4D7AF1u);  // Game_EnqueueStateRequest
+    enter(c, entry - 0x34, game::exe::fn::mission::addState, game::exe::fn::units::endScene + 0x181);  // Game_EnqueueStateRequest
 at4D7AF1:
     ecx = wordC;
     esi = word30;
@@ -126,7 +126,7 @@ void enter_6881F0(Cpu& c) {
     word14 = edi;
     edi = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= edi) goto at688208;
-    enter(c, entry - 0x14, 0xBF6713u, 0x688208u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::popNetworkScreen + 0x18);  // LIBCRT_unmatched_00bf6713
 at688208:
     eax = edi - 4;
     { const u32 left = eax, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -134,20 +134,20 @@ at688208:
     if (!carry && !zero) goto at688219;
     if (eax >= memory<u32>(esi + 4)) goto at68821E;
 at688219:
-    enter(c, entry - 0x14, 0xBF6713u, 0x68821Eu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::popNetworkScreen + 0x2E);  // LIBCRT_unmatched_00bf6713
 at68821E:
-    edi += 0xFFFFFFFCu;
+    edi += u32(-4);
     if (edi < memory<u32>(esi + 8)) goto at68822B;
-    enter(c, entry - 0x14, 0xBF6713u, 0x68822Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::popNetworkScreen + 0x3B);  // LIBCRT_unmatched_00bf6713
 at68822B:
     eax = memory<u32>(edi);
-    ecx = memory<u32>(eax * 4 + 0xE08CD8);
+    ecx = memory<u32>(eax * 4 + game::exe::var::data::data_E08CD8);
     word18 = ecx;
-    word1C = 0xCF77F4u;  // "GVMultiMenu::PopRequestInterface() req:%s"
-    enter(c, entry - 0x1C, 0x4254B0u, 0x68823Fu);
+    word1C = game::exe::var::text::GVMultiMenu_PopRequestInterface_req_s;  // "GVMultiMenu::PopRequestInterface() req:%s"
+    enter(c, entry - 0x1C, game::exe::fn::planes::complain, game::exe::fn::menu::popNetworkScreen + 0x4F);
     edi = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= edi) goto at68824F;
-    enter(c, entry - 0x14, 0xBF6713u, 0x68824Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::popNetworkScreen + 0x5F);  // LIBCRT_unmatched_00bf6713
 at68824F:
     eax = edi - 4;
     { const u32 left = eax, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
@@ -155,17 +155,17 @@ at68824F:
     if (!carry && !zero) goto at688260;
     if (eax >= memory<u32>(esi + 4)) goto at688265;
 at688260:
-    enter(c, entry - 0x14, 0xBF6713u, 0x688265u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::popNetworkScreen + 0x75);  // LIBCRT_unmatched_00bf6713
 at688265:
-    edi += 0xFFFFFFFCu;
+    edi += u32(-4);
     if (edi < memory<u32>(esi + 8)) goto at688272;
-    enter(c, entry - 0x14, 0xBF6713u, 0x688272u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::popNetworkScreen + 0x82);  // LIBCRT_unmatched_00bf6713
 at688272:
     edx = memory<u32>(edi);
     word18 = 0;
     word1C = edx;
     ecx = ebx;
-    enter(c, entry - 0x1C, 0x4CC460u, 0x68827Eu);  // FrontEndManager_PushInterfaceRequest
+    enter(c, entry - 0x1C, game::exe::fn::screen::open, game::exe::fn::menu::popNetworkScreen + 0x8E);  // FrontEndManager_PushInterfaceRequest
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto at688297;
     ecx = memory<u32>(esi + 8);
@@ -173,7 +173,7 @@ at688272:
     edx -= eax;
     { const u32 old = u32(s32(edx)); const u32 result = u32(u32(s32(edx) >> 2)); edx = result; zero = result == 0; }
     if (zero) goto at688297;
-    ecx += 0xFFFFFFFCu;
+    ecx += u32(-4);
     memory<u32>(esi + 8) = ecx;
 at688297:
     edi = word14;
@@ -183,8 +183,8 @@ at688297:
 }
 
 x32::Rep rows[] = {
-    {0x4D7970, "auto_scene", "Game_EndScene", enter_4D7970},
-    {0x6881F0, "auto_scene", "MultiMenu_PopRequestInterface", enter_6881F0},
+    {s32(game::exe::fn::units::endScene), "auto_scene", "Game_EndScene", enter_4D7970},
+    {s32(game::exe::fn::menu::popNetworkScreen), "auto_scene", "MultiMenu_PopRequestInterface", enter_6881F0},
 };
 const bool installed = install(rows);
 }  // namespace

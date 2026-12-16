@@ -5,13 +5,13 @@
 #include "xships759090e_types.h"
 
 namespace game::xships759090e {
-constexpr u32 kText_liftexitpoint = 0xD018CC;   // "liftexitpoint"
-constexpr u32 kText_runwaycenter = 0xD018BC;   // "runwaycenter"
+constexpr u32 kText_liftexitpoint = game::exe::var::text::liftexitpoint;   // "liftexitpoint"
+constexpr u32 kText_runwaycenter = game::exe::var::text::runwaycenter;   // "runwaycenter"
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline Object_4* GameResource_FindLastNamedPointGroup(Word self, Word a1, Word a2) { return call<Object_4*>(0x718000, self, {a1, a2}); }
-inline s32 SessionMessage_SHIP_CREATE_Instantiate(Word self) { return call<s32>(0x81BFE0, self); }
-inline s32 ShipClass_BindModelData_Provisional(Word self) { return call<s32>(0x82FE30, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline Object_4* GameResource_FindLastNamedPointGroup(Word self, Word a1, Word a2) { return call<Object_4*>(game::exe::fn::files::BSP_GameResource_FindLastNamedPointGroup, self, {a1, a2}); }
+inline s32 SessionMessage_SHIP_CREATE_Instantiate(Word self) { return call<s32>(game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_Instantiate, self); }
+inline s32 ShipClass_BindModelData_Provisional(Word self) { return call<s32>(game::exe::fn::models::BSP_ShipClass_BindModelData_Provisional, self); }
 }
 }

@@ -22,7 +22,7 @@ bool VFS_TryExtensionPrefixes(VFS* self, String* found, const String* name, cons
 }
 
 x32::Rep rows[] = {
-    {0xBDDAA0, "auto_scene", "VFS_TryExtensionPrefixes", GAME_MEMBER(VFS_TryExtensionPrefixes)},
+    {EXE_ROW(fn::scene::VFS_TryExtensionPrefixes), "auto_scene", "VFS_TryExtensionPrefixes", GAME_MEMBER(VFS_TryExtensionPrefixes)},
 };
 const bool installed = install(rows);
 }  // namespace

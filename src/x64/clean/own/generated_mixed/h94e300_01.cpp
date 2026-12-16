@@ -13,7 +13,7 @@ void function_94E300(TOrderedMap_PBDVZString_iostdnet* self, s32 arg1, s32 arg2)
 }
 
 x32::Rep rows[] = {
-    {0x94E300, "auto_mixed", "function_94E300", GAME_MEMBER(function_94E300)},
+    {EXE_ROW(fn::mixed::function_94E300), "auto_mixed", "function_94E300", GAME_MEMBER(function_94E300)},
 };
 const bool installed = install(rows);
 }  // namespace

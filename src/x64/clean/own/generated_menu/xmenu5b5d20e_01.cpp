@@ -24,7 +24,7 @@ s32 function_5B63C0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 52)));
@@ -191,7 +191,7 @@ void enter_5B9BA0(Cpu& c) {
     u32 &word18 = memory<u32>(entry - 0x18);
     goto at12527D2;
 at5B9BAA:
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A268u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A268));
     word4 = ebx;
     ebx = arg3;
     word8 = esi;
@@ -206,7 +206,7 @@ at5B9BAA:
     word10 = 1;
     word14 = eax;
     ecx = edi;
-    enter(c, entry - 0x14, 0x41DD40u, 0x5B9BDDu);  // NativeString_Resize
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::hudNarrativeScreen::armBlackoutFade + 0x3D);  // NativeString_Resize
     if (memory<u32>(ebx) == 0) goto at5B9BF5;
     ecx = memory<u32>(edi);
     edx = memory<u32>(ebx + 4);
@@ -214,14 +214,14 @@ at5B9BAA:
     word10 = ecx;
     word14 = edx;
     word18 = eax;
-    enter(c, entry - 0x18, 0xBF7680u, 0x5B9BF2u);  // _memcpy
+    enter(c, entry - 0x18, game::exe::fn::other::memcpy, game::exe::fn::hudNarrativeScreen::armBlackoutFade + 0x52);  // _memcpy
 at5B9BF5:
-    fpu.push(memory<float>(0xCE3C68u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3C68));
     word10 = ecx;
     ecx = esi;
     part<float>(word10, 0) = float(fpu.pop());
-    enter(c, entry - 0x10, 0x5B9800u, 0x5B9C06u);  // HudNarrativeScreen_UpdateBlackoutFade
-    ecx = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x10, game::exe::fn::hud::BSP_HudNarrativeScreen_UpdateBlackoutFade, game::exe::fn::hudNarrativeScreen::armBlackoutFade + 0x66);  // HudNarrativeScreen_UpdateBlackoutFade
+    ecx = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(ecx + 0x1FE4);
     { const u32 result = u32(eax); zero = result == 0; }
     edi = wordC;
@@ -234,7 +234,7 @@ at5B9BF5:
     ecx += 0x1EF0u;
     fpu.push(part<float>(arg1, 0));
     part<float>(word8, 0) = float(fpu.pop());
-    enter(c, entry - 8, 0x76D310u, 0x5B9C3Bu);  // Session_BroadcastBlackout
+    enter(c, entry - 8, game::exe::fn::network::BSP_Session_BroadcastBlackout, game::exe::fn::hudNarrativeScreen::armBlackoutFade + 0x9B);  // Session_BroadcastBlackout
 at5B9C3B:
     c.esp = entry + 0x10; return;
 at12527D2:
@@ -261,23 +261,23 @@ void function_5B9CD0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x5B5D20, "auto_menu", "Narrative_QueryText", GAME_MEMBER(Narrative_QueryText)},
-    {0x5B63C0, "auto_menu", "function_5B63C0", GAME_MEMBER(function_5B63C0)},
-    {0x5B6F60, "auto_menu", "function_5B6F60", GAME_CDECL(function_5B6F60)},
-    {0x5B70F0, "auto_menu", "function_5B70F0", GAME_CDECL(function_5B70F0)},
-    {0x5B7140, "auto_menu", "function_5B7140", GAME_REGISTERS(function_5B7140)},
-    {0x5B79B0, "auto_menu", "function_5B79B0", GAME_CDECL(function_5B79B0)},
-    {0x5B7A20, "auto_menu", "function_5B7A20", GAME_REGISTERS(function_5B7A20)},
-    {0x5B7AB0, "auto_menu", "function_5B7AB0", GAME_REGISTERS(function_5B7AB0)},
-    {0x5B8220, "auto_menu", "function_5B8220", GAME_MEMBER(function_5B8220)},
-    {0x5B8E10, "auto_menu", "function_5B8E10", GAME_MEMBER(function_5B8E10)},
-    {0x5B9BA0, "auto_menu", "HudNarrativeScreen_ArmBlackoutFade", enter_5B9BA0},
-    {0x5B9CD0, "auto_menu", "function_5B9CD0", GAME_STDCALL(function_5B9CD0)},
+    {EXE_ROW(fn::menu::textVisibility), "auto_menu", "Narrative_QueryText", GAME_MEMBER(Narrative_QueryText)},
+    {EXE_ROW(fn::menu::fn_5B63C0), "auto_menu", "function_5B63C0", GAME_MEMBER(function_5B63C0)},
+    {EXE_ROW(fn::menu::fn_5B6F60), "auto_menu", "function_5B6F60", GAME_CDECL(function_5B6F60)},
+    {EXE_ROW(fn::menu::function_5B70F0), "auto_menu", "function_5B70F0", GAME_CDECL(function_5B70F0)},
+    {EXE_ROW(fn::menu::fn_5B7140), "auto_menu", "function_5B7140", GAME_REGISTERS(function_5B7140)},
+    {EXE_ROW(fn::menu::fn_5B79B0), "auto_menu", "function_5B79B0", GAME_CDECL(function_5B79B0)},
+    {EXE_ROW(fn::menu::fn_5B7A20), "auto_menu", "function_5B7A20", GAME_REGISTERS(function_5B7A20)},
+    {EXE_ROW(fn::menu::fn_5B7AB0), "auto_menu", "function_5B7AB0", GAME_REGISTERS(function_5B7AB0)},
+    {EXE_ROW(fn::menu::fn_5B8220), "auto_menu", "function_5B8220", GAME_MEMBER(function_5B8220)},
+    {EXE_ROW(fn::menu::fn_5B8E10), "auto_menu", "function_5B8E10", GAME_MEMBER(function_5B8E10)},
+    {s32(game::exe::fn::hudNarrativeScreen::armBlackoutFade), "auto_menu", "HudNarrativeScreen_ArmBlackoutFade", enter_5B9BA0},
+    {EXE_ROW(fn::menu::fn_5B9CD0), "auto_menu", "function_5B9CD0", GAME_STDCALL(function_5B9CD0)},
 };
 extern "C" const x32::Fn k3a_005B5D20 = GAME_MEMBER(Narrative_QueryText); extern "C" void k3_005B5D20(x32::Cpu& c) { k3a_005B5D20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005B63C0 = GAME_MEMBER(function_5B63C0); extern "C" void k3_005B63C0(x32::Cpu& c) { k3a_005B63C0(c); }   // K3 direct target

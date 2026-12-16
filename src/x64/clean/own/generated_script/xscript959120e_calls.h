@@ -7,6 +7,6 @@
 namespace game::xscript959120e {
 
 namespace exe {
-inline s32 copy_backward_14(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00958910, 0x958910, 0, {a1, a2, a3}); }
+inline s32 copy_backward_14(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00958910, game::exe::fn::other::copy_backward_14_00958910, 0, {a1, a2, a3}); }
 }
 }

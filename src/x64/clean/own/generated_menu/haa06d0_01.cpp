@@ -82,7 +82,7 @@ void Localization_ReloadTables(Localization* self, void* to) {
 }
 
 x32::Rep rows[] = {
-    {0xAA06D0, "auto_menu", "Localization_ReloadTables", GAME_MEMBER(Localization_ReloadTables)},
+    {EXE_ROW(fn::localization::reloadTables), "auto_menu", "Localization_ReloadTables", GAME_MEMBER(Localization_ReloadTables)},
 };
 extern "C" const x32::Fn k3a_00AA06D0 = GAME_MEMBER(Localization_ReloadTables); extern "C" void k3_00AA06D0(x32::Cpu& c) { k3a_00AA06D0(c); }   // K3 direct target
 const bool installed = install(rows);

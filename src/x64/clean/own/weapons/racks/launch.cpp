@@ -83,12 +83,21 @@ constexpr ShotKind kShotKinds[] = {                                       // the
     {"Missile", missile::kMissileClassSize, make::makeRocket, 0, kMissileShot, readVehicle}};   // ours: a rocket with its missile (missile_kind.h)
 using CountedClass = Counted<CountedObject>;
 // the missile's vehicle (Lua KamikazePlaneClass): what the DummyKamikazePlane class reads at 6FF1CD..6FF1EE, kept behind the rocket's fields
-void readVehicle(ShotClass* cls, LuaValue& entry) {
+s32 readVehicleId(LuaValue& entry) {
     LuaValue value;
     call(exe::fn::lua::byName, &entry, {&value, missile::kVehicleKey});
-    const s32 id = call<s32>(exe::fn::scriptArgs::toInteger, &value);
+    return call<s32>(exe::fn::scriptArgs::toInteger, &value);
+}
+void readVehicle(ShotClass* cls, LuaValue& entry) {
+    const s32 id = readVehicleId(entry);
     constexpr u32 kCreateWhenMissing = 1;
     *reinterpret_cast<u32*>(reinterpret_cast<u8*>(cls) + missile::kVehicleAt) = id > 0 ? callRegisters(exe::fn::unitClass::byNumber, id, kCreateWhenMissing) : 0;
+    if (cls->valueE0 <= 0.0f && missile::isSwitchedAirMissile(id)) {       // plane-rack bullets keep their drop clearance in OpenAfterTime
+        LuaValue dropDelay;
+        call(exe::fn::lua::byName, &entry, {&dropDelay, "OpenAfterTime"});
+        const float seconds = callFloat(exe::fn::scriptArgs::toNumber, &dropDelay);
+        if (seconds > 0.0f) cls->valueE0 = seconds;
+    }
 }
 // a missile (DummyKamikazePlane today, Missile from M5) shows the payload pictures of its look in the weapon selector (missile_icons.h):
 // ShotClass+78h / +7Ch the small / big picture, +80h / +90h their areas in the atlas, as the class's own load (6E8770) resolves
@@ -121,8 +130,9 @@ CountedObject* loadClass(s32 id) {
     const game::OwnedString name(call<const char*>(exe::fn::lua::text, &type) ? call<const char*>(exe::fn::lua::text, &type) : "");
     const game::OwnedString got("Got");                                   // marks the entries that are used
     call(exe::fn::lua::setBool, &entry, {&got, 1});
+    const bool promoteToMissile = game::sameName(name, "DummyKamikazePlane") && missile::isSwitchedMissile(readVehicleId(entry));
     for (const ShotKind& kind : kShotKinds) {
-        if (!game::sameName(name, kind.name)) continue;
+        if (promoteToMissile ? kind.kind != kMissileShot : !game::sameName(name, kind.name)) continue;
         auto* cls = reinterpret_cast<ShotClass*>(makeObject(kind.size, kind.constructor, {}));
         if (!cls) return nullptr;
         if (kind.table) cls->table = kind.table;

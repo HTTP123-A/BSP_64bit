@@ -6,11 +6,11 @@ namespace game::xscenece0e60_lc2 {
 namespace {
 // CE0E60
 s32 ModelBase_DestroyStaticNodePool() {
-    return exe::NativeNodePool_Destroy(0x109008Cu);
+    return exe::NativeNodePool_Destroy(game::exe::var::scene::nodePool2);
 }
 
 x32::Rep rows[] = {
-    {0xCE0E60, "lanec_scene", "ModelBase_DestroyStaticNodePool", GAME_STDCALL(ModelBase_DestroyStaticNodePool)},
+    {EXE_ROW(fn::scene::ModelBase_DestroyStaticNodePool), "lanec_scene", "ModelBase_DestroyStaticNodePool", GAME_STDCALL(ModelBase_DestroyStaticNodePool)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -27,25 +27,25 @@ atBD6115:
     { const u32 result = u32(edi); zero = result == 0; }
     eax = edi;
     if (!zero) goto atBD6120;
-    eax = 0x109CEE5u;
+    eax = game::exe::var::data::data_109CEE5;
 atBD6120:
     if (memory<u8>(eax + esi) == 0x20u) goto atBD6193;
     { const u32 result = u32(edi); zero = result == 0; }
     eax = edi;
     if (!zero) goto atBD6131;
-    eax = 0x109CEE5u;
+    eax = game::exe::var::data::data_109CEE5;
 atBD6131:
     if (memory<u8>(eax + esi) == 0xDu) goto atBD6193;
     { const u32 result = u32(edi); zero = result == 0; }
     eax = edi;
     if (!zero) goto atBD6142;
-    eax = 0x109CEE5u;
+    eax = game::exe::var::data::data_109CEE5;
 atBD6142:
     if (memory<u8>(eax + esi) == 0xAu) goto atBD6193;
     { const u32 result = u32(edi); zero = result == 0; }
     eax = edi;
     if (!zero) goto atBD6153;
-    eax = 0x109CEE5u;
+    eax = game::exe::var::data::data_109CEE5;
 atBD6153:
     if (memory<u8>(eax + esi) == 9) goto atBD6193;
     if (edi == 0) goto atBD6163;
@@ -53,12 +53,12 @@ atBD6153:
     eax = edi;
     goto atBD616A;
 atBD6163:
-    ecx = 0x109CEE5u;
+    ecx = game::exe::var::data::data_109CEE5;
     eax = ecx;
 atBD616A:
     setLow(ecx, memory<u8>(ecx + esi));
     setLow(edx, memory<u8>(eax + esi));
-    eax = memory<u32>(0x109CEE0u);
+    eax = memory<u32>(game::exe::var::data::data_109CEE0);
     setLow(ecx, u32(s8(u8(ecx)) >> 4));
     word10 = eax;
     setLow(edx, u8(edx) << 4);
@@ -68,7 +68,7 @@ atBD616A:
     ecx = entry + 4;
     word18 = 1;
     word1C = ecx;
-    enter(c, entry - 0x1C, 0xBFB08Bu, 0xBD6190u);
+    enter(c, entry - 0x1C, game::exe::fn::mission::writeToFile, game::exe::fn::files::BSP_ArchiveTextWriter_EmitCompactEncoded + 0x90);
 atBD6193:
     esi += 1;
     if (esi < ebx) goto atBD6115;
@@ -78,9 +78,9 @@ atBD619E:
     ebx += 1;
     word14 = ebx;
     word18 = edi;
-    enter(c, entry - 0x18, 0x419CC0u, 0xBD61AEu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x18, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::files::BSP_ArchiveTextWriter_EmitCompactEncoded + 0xAE);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x18, 0xBD1510u, 0xBD61B5u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::files::BSP_ArchiveTextWriter_EmitCompactEncoded + 0xB5);  // SizedStoragePool_ReturnBlock
 atBD61B5:
     edi = wordC;
     esi = word8;
@@ -104,7 +104,7 @@ void enter_BD63B0(Cpu& c) {
     u32 &word98 = memory<u32>(entry - 0x98);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCC5AF8u;
+    word8 = game::exe::fn::script::EHHandler_LuaReader_StoreValue_00cc5af8;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word84 = esi;
@@ -115,7 +115,7 @@ void enter_BD63B0(Cpu& c) {
     esi = ecx;
     if (!zero) goto atBD642A;
     edi = memory<u32>(edi + 4);
-    enter(c, entry - 0x88, 0xB662B0u, 0xBD63DCu);  // LuaObject_GetString
+    enter(c, entry - 0x88, game::exe::fn::lua::text, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x2C);  // LuaObject_GetString
     esi = eax;
     if (esi == 0) goto atBD63F2;
     edx = eax + 1;
@@ -131,14 +131,14 @@ atBD63F4:
     word8C = 0;
     word90 = eax;
     ecx = edi;
-    enter(c, entry - 0x90, 0x41DD40u, 0xBD63FEu);  // NativeString_Resize
+    enter(c, entry - 0x90, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x4E);  // NativeString_Resize
     eax = memory<u32>(edi + 4);
     if (eax == 0) goto atBD6813;
     ecx = memory<u32>(edi);
     word8C = ecx;
     word90 = esi;
     word94 = eax;
-    enter(c, entry - 0x94, 0xBF7680u, 0xBD6413u);  // _memcpy
+    enter(c, entry - 0x94, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x63);  // _memcpy
     edi = word88;
     esi = word84;
     ecx = wordC;
@@ -147,7 +147,7 @@ atBD63F4:
 atBD642A:
     if (eax != 1) goto atBD644D;
     edi = memory<u32>(edi + 4);
-    enter(c, entry - 0x88, 0xB66290u, 0xBD6437u);  // LuaObject_GetInteger
+    enter(c, entry - 0x88, game::exe::fn::scriptArgs::toInteger, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x87);  // LuaObject_GetInteger
     memory<u32>(edi) = eax;
     edi = word88;
     esi = word84;
@@ -157,7 +157,7 @@ atBD642A:
 atBD644D:
     if (eax != 2) goto atBD6470;
     edi = memory<u32>(edi + 4);
-    enter(c, entry - 0x88, 0xB66270u, 0xBD645Au);  // LuaObject_GetNumber
+    enter(c, entry - 0x88, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0xAA);  // LuaObject_GetNumber
     memory<float>(edi) = float(fpu.pop());
     edi = word88;
     esi = word84;
@@ -169,7 +169,7 @@ atBD6470:
     ebx = 3;
     if (eax != ebx) goto atBD6499;
     edi = memory<u32>(edi + 4);
-    enter(c, entry - 0x8C, 0xB66250u, 0xBD6482u);  // LuaObject_GetBoolean
+    enter(c, entry - 0x8C, game::exe::fn::mission::yesNo, game::exe::fn::script::BSP_LuaReader_StoreValue + 0xD2);  // LuaObject_GetBoolean
     ebx = word8C;
     memory<u8>(edi) = u8(u8(eax));
     edi = word88;
@@ -179,14 +179,14 @@ atBD6470:
     c.esp = entry + 4; return;
 atBD6499:
     if (eax != 4) goto atBD64FF;
-    enter(c, entry - 0x8C, 0xB66A60u, 0xBD64A3u);  // LuaObject_IsInteger
+    enter(c, entry - 0x8C, game::exe::fn::mission::isWhole, game::exe::fn::script::BSP_LuaReader_StoreValue + 0xF3);  // LuaObject_IsInteger
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     ecx = esi;
     if (zero) goto atBD64D0;
-    enter(c, entry - 0x8C, 0xB66290u, 0xBD64AEu);  // LuaObject_GetInteger
+    enter(c, entry - 0x8C, game::exe::fn::scriptArgs::toInteger, game::exe::fn::script::BSP_LuaReader_StoreValue + 0xFE);  // LuaObject_GetInteger
     edi = memory<u32>(edi + 4);
     ecx = eax;
-    enter(c, entry - 0x8C, memory<u32>(0x109CED4u), 0xBD64B9u);
+    enter(c, entry - 0x8C, memory<u32>(game::exe::var::script::colourOfNumberValue), game::exe::fn::script::BSP_LuaReader_StoreValue + 0x109);
     ebx = word8C;
     memory<u32>(edi) = eax;
     edi = word88;
@@ -195,11 +195,11 @@ atBD6499:
     memory<u32>(x32::g_fs) = ecx;
     c.esp = entry + 4; return;
 atBD64D0:
-    enter(c, entry - 0x8C, 0xB661B0u, 0xBD64D5u);  // LuaObject_IsTable
+    enter(c, entry - 0x8C, game::exe::fn::luaObject::isTable, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x125);  // LuaObject_IsTable
     if (u8(eax) == 0) goto atBD6812;
     edi = memory<u32>(edi + 4);
     ecx = esi;
-    enter(c, entry - 0x8C, memory<u32>(0x109CED8u), 0xBD64E8u);
+    enter(c, entry - 0x8C, memory<u32>(game::exe::var::script::colourOfTableValue), game::exe::fn::script::BSP_LuaReader_StoreValue + 0x138);
     ebx = word8C;
     memory<u32>(edi) = eax;
     edi = word88;
@@ -214,30 +214,30 @@ atBD64FF:
     word94 = ebx;
     edx = entry - 0x48;
     word98 = edx;
-    enter(c, entry - 0x98, 0xB67720u, 0xBD6514u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x164);  // LuaObject_GetByIndex
     ebx = eax;
     word94 = 2;
     eax = entry - 0x5C;
     word98 = eax;
     ecx = esi;
     word4 = 0;
-    enter(c, entry - 0x98, 0xB67720u, 0xBD652Fu);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x17F);  // LuaObject_GetByIndex
     ebp = eax;
     word94 = 1;
     ecx = entry - 0x70;
     word98 = ecx;
     ecx = esi;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x98, 0xB67720u, 0xBD6547u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x197);  // LuaObject_GetByIndex
     ecx = eax;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x90, 0xB66270u, 0xBD6556u);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x1A6);  // LuaObject_GetNumber
     part<float>(word80, 0) = float(fpu.pop());
     ecx = ebp;
-    enter(c, entry - 0x90, 0xB66270u, 0xBD6561u);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x1B1);  // LuaObject_GetNumber
     part<float>(word7C, 0) = float(fpu.pop());
     ecx = ebx;
-    enter(c, entry - 0x90, 0xB66270u, 0xBD656Cu);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x1BC);  // LuaObject_GetNumber
     part<float>(word78, 0) = float(fpu.pop());
     edi = memory<u32>(edi + 4);
     fpu.push(part<float>(word80, 0));
@@ -248,33 +248,33 @@ atBD64FF:
     memory<float>(edi + 4) = float(fpu.pop());
     fpu.push(part<float>(word78, 0));
     memory<float>(edi + 8) = float(fpu.pop());
-    enter(c, entry - 0x90, 0xB67700u, 0xBD6598u);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x1E8);  // LuaObject_Destruct
     ecx = entry - 0x5C;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x90, 0xB67700u, 0xBD65A9u);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x1F9);  // LuaObject_Destruct
     ecx = entry - 0x48;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x90, 0xB67700u, 0xBD65BDu);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x20D);  // LuaObject_Destruct
     goto atBD6811;
 atBD65C2:
     if (eax != 6) goto atBD6641;
     word94 = 2;
     edx = entry - 0x5C;
     word98 = edx;
-    enter(c, entry - 0x98, 0xB67720u, 0xBD65D3u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x223);  // LuaObject_GetByIndex
     ebp = eax;
     word94 = 1;
     eax = entry - 0x48;
     word98 = eax;
     ecx = esi;
     word4 = ebx;
-    enter(c, entry - 0x98, 0xB67720u, 0xBD65EAu);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x23A);  // LuaObject_GetByIndex
     ecx = eax;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x90, 0xB66270u, 0xBD65F9u);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x249);  // LuaObject_GetNumber
     part<float>(word78, 0) = float(fpu.pop());
     ecx = ebp;
-    enter(c, entry - 0x90, 0xB66270u, 0xBD6604u);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x254);  // LuaObject_GetNumber
     part<float>(word7C, 0) = float(fpu.pop());
     edi = memory<u32>(edi + 4);
     fpu.push(part<float>(word78, 0));
@@ -283,10 +283,10 @@ atBD65C2:
     fpu.push(part<float>(word7C, 0));
     part<u8>(word4, 0) = u8(u8(ebx));
     memory<float>(edi + 4) = float(fpu.pop());
-    enter(c, entry - 0x90, 0xB67700u, 0xBD6628u);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x278);  // LuaObject_Destruct
     ecx = entry - 0x5C;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x90, 0xB67700u, 0xBD663Cu);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x28C);  // LuaObject_Destruct
     goto atBD6811;
 atBD6641:
     if (eax != 7) goto atBD66CF;
@@ -299,7 +299,7 @@ atBD6651:
     ecx = entry - 0x70;
     word98 = ecx;
     ecx = esi;
-    enter(c, entry - 0x98, 0xB67720u, 0xBD6661u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x2B1);  // LuaObject_GetByIndex
     word4 = 5;
     eax = 0;
     edi = edi;
@@ -309,20 +309,20 @@ atBD6670:
     edx = entry - 0x48;
     word98 = edx;
     ecx = entry - 0x70;
-    enter(c, entry - 0x98, 0xB67720u, 0xBD6682u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x2D2);  // LuaObject_GetByIndex
     ecx = eax;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x90, 0xB66270u, 0xBD6691u);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x2E1);  // LuaObject_GetNumber
     memory<float>(ebp) = float(fpu.pop());
     ecx = entry - 0x48;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x90, 0xB67700u, 0xBD66A5u);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x2F5);  // LuaObject_Destruct
     eax = edi;
     ebp += 4;
     if (s32(eax) < 4) goto atBD6670;
     ecx = entry - 0x70;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x90, 0xB67700u, 0xBD66C3u);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x313);  // LuaObject_Destruct
     eax = ebx;
     if (s32(eax) < 4) goto atBD6651;
     goto atBD6811;
@@ -331,40 +331,40 @@ atBD66CF:
     word94 = 4;
     eax = entry - 0x20;
     word98 = eax;
-    enter(c, entry - 0x98, 0xB67720u, 0xBD66E4u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x334);  // LuaObject_GetByIndex
     ebp = eax;
     word94 = ebx;
     ecx = entry - 0x34;
     word98 = ecx;
     ecx = esi;
     word4 = 7;
-    enter(c, entry - 0x98, 0xB67720u, 0xBD66FEu);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x34E);  // LuaObject_GetByIndex
     ebx = eax;
     word94 = 2;
     edx = entry - 0x5C;
     word98 = edx;
     ecx = esi;
     part<u8>(word4, 0) = u8(8);
-    enter(c, entry - 0x98, 0xB67720u, 0xBD6716u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x366);  // LuaObject_GetByIndex
     word78 = eax;
     word94 = 1;
     eax = entry - 0x48;
     word98 = eax;
     ecx = esi;
     part<u8>(word4, 0) = u8(9);
-    enter(c, entry - 0x98, 0xB67720u, 0xBD6730u);  // LuaObject_GetByIndex
+    enter(c, entry - 0x98, game::exe::fn::lua::byIndex, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x380);  // LuaObject_GetByIndex
     ecx = eax;
     part<u8>(word4, 0) = u8(0xAu);
-    enter(c, entry - 0x90, 0xB66270u, 0xBD673Fu);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x38F);  // LuaObject_GetNumber
     part<float>(word7C, 0) = float(fpu.pop());
     ecx = word78;
-    enter(c, entry - 0x90, 0xB66270u, 0xBD674Cu);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x39C);  // LuaObject_GetNumber
     part<float>(word78, 0) = float(fpu.pop());
     ecx = ebx;
-    enter(c, entry - 0x90, 0xB66270u, 0xBD6757u);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x3A7);  // LuaObject_GetNumber
     part<float>(word80, 0) = float(fpu.pop());
     ecx = ebp;
-    enter(c, entry - 0x90, 0xB66270u, 0xBD6762u);  // LuaObject_GetNumber
+    enter(c, entry - 0x90, game::exe::fn::scriptArgs::toNumber, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x3B2);  // LuaObject_GetNumber
     part<float>(word74, 0) = float(fpu.pop());
     fpu.push(part<float>(word7C, 0));
     eax = memory<u32>(edi + 4);
@@ -385,22 +385,22 @@ atBD66CF:
     ecx = entry - 0x48;
     memory<u32>(eax + 0xC) = edx;
     part<u8>(word4, 0) = u8(9);
-    enter(c, entry - 0x90, 0xB67700u, 0xBD67B5u);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x405);  // LuaObject_Destruct
     ecx = entry - 0x5C;
     part<u8>(word4, 0) = u8(8);
-    enter(c, entry - 0x90, 0xB67700u, 0xBD67C6u);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x416);  // LuaObject_Destruct
     ecx = entry - 0x34;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x90, 0xB67700u, 0xBD67D7u);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x427);  // LuaObject_Destruct
     ecx = entry - 0x20;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x90, 0xB67700u, 0xBD67EBu);  // LuaObject_Destruct
+    enter(c, entry - 0x90, game::exe::fn::lua::end, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x43B);  // LuaObject_Destruct
     goto atBD6811;
 atBD67ED:
     if (eax != 0xAu) goto atBD6811;
-    enter(c, entry - 0x90, 0xB662B0u, 0xBD67F7u);  // LuaObject_GetString
+    enter(c, entry - 0x90, game::exe::fn::lua::text, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x447);  // LuaObject_GetString
     word94 = eax;
-    enter(c, entry - 0x94, 0xBF8417u, 0xBD67FDu);
+    enter(c, entry - 0x94, game::exe::fn::other::fn_BF8417, game::exe::fn::script::BSP_LuaReader_StoreValue + 0x44D);
     word74 = eax;
     eax = memory<u32>(edi + 4);
     { const u32 bits = word74; x0 = {}; x0.u[0] = bits; }
@@ -418,8 +418,8 @@ atBD6813:
 }
 
 x32::Rep rows[] = {
-    {0xBD6100, "auto_save", "ArchiveTextWriter_EmitCompactEncoded", enter_BD6100},
-    {0xBD63B0, "auto_save", "LuaReader_StoreValue", enter_BD63B0},
+    {s32(game::exe::fn::files::BSP_ArchiveTextWriter_EmitCompactEncoded), "auto_save", "ArchiveTextWriter_EmitCompactEncoded", enter_BD6100},
+    {s32(game::exe::fn::script::BSP_LuaReader_StoreValue), "auto_save", "LuaReader_StoreValue", enter_BD63B0},
 };
 const bool installed = install(rows);
 }  // namespace

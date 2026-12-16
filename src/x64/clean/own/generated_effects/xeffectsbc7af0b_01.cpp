@@ -20,7 +20,7 @@ void enter_BC7AF0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xBC7AF0, "auto_effects", "CloudPuff_SetLight", enter_BC7AF0},
+    {s32(game::exe::fn::render::BSP_CloudPuff_SetLight), "auto_effects", "CloudPuff_SetLight", enter_BC7AF0},
 };
 const bool installed = install(rows);
 }  // namespace

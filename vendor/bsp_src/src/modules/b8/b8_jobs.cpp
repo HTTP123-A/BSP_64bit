@@ -15,8 +15,8 @@ namespace {
 volatile long* Counter(u32 a) { return reinterpret_cast<volatile long*>(a); }
 // call through a slot of the exe's import table (slots may be redirected, so no direct import)
 template <class... X> inline u32 Iat(u32 slot, X... x) { return reinterpret_cast<u32(__stdcall*)(X...)>(M(slot))(x...); }
-constexpr u32 kPeekMessageA = 0xCE2334, kDispatchMessageA = 0xCE2338, kTranslateMessage = 0xCE233C;
-constexpr u32 kJobScope = 0x109DBE4;                    // dispatches in progress, nobody reads it
+constexpr u32 kPeekMessageA = ::game::exe::var::import::user32_PeekMessageA, kDispatchMessageA = ::game::exe::var::import::user32_DispatchMessageA, kTranslateMessage = ::game::exe::var::import::user32_TranslateMessage;
+constexpr u32 kJobScope = ::game::exe::var::shared::scopeCount;                    // dispatches in progress, nobody reads it
 
 B8_FN(fBE2FA0);
 void __fastcall fBE2FA0(u32 pool, u32) {                // FrameJobPool_DrainAndWait
@@ -51,7 +51,7 @@ void __fastcall fBEC1A0(u32 self, u32) {                // Win32Platform_RunLoop
     u32 msg[7];                                         // MSG
     do {
         if (Iat(kPeekMessageA, A(msg), 0u, 0u, 0u, 1u)) {           // PM_REMOVE
-            if (!Std(0xC2F1D2u, A(msg))) {              // XLivePreTranslateMessage
+            if (!Std(::game::exe::fn::network::XLivePreTranslateMessage, A(msg))) {              // XLivePreTranslateMessage
                 Iat(kTranslateMessage, A(msg));
                 Iat(kDispatchMessageA, A(msg));
             }
@@ -63,11 +63,11 @@ void __fastcall fBEC1A0(u32 self, u32) {                // Win32Platform_RunLoop
     B(self + 0x43) = 1;
 }
 const Row kRows[] = {
-    {0xBE2FA0, 8, {0x53, 0x55, 0x8B, 0x2D, 0x20, 0x22, 0xCE, 0x00}, &fBE2FA0, &n_fBE2FA0, "FrameJobPool_DrainAndWait"},
-    {0xBE3020, 6, {0x8B, 0x41, 0x20, 0x8B, 0x51, 0x20}, &fBE3020, &n_fBE3020, "FrameJobPool_Enqueue"},
-    {0xBF2CE0, 5, {0x68, 0xE4, 0xDB, 0x09, 0x01}, &fBF2CE0, &n_fBF2CE0, "FrameJobScope_Enter"},
-    {0xBF2CF0, 5, {0x68, 0xE4, 0xDB, 0x09, 0x01}, &fBF2CF0, &n_fBF2CF0, "FrameJobScope_Leave"},
-    {0xBEC1A0, 10, {0x83, 0xEC, 0x1C, 0x53, 0x8B, 0x1D, 0x3C, 0x23, 0xCE, 0x00}, &fBEC1A0, &n_fBEC1A0, "Win32Platform_RunLoop"},
+    {::game::exe::fn::app::BSP_FrameJobPool_DrainAndWait, 8, {0x53, 0x55, 0x8B, 0x2D, 0x20, 0x22, 0xCE, 0x00}, &fBE2FA0, &n_fBE2FA0, "FrameJobPool_DrainAndWait"},
+    {::game::exe::fn::app::BSP_FrameJobPool_Enqueue, 6, {0x8B, 0x41, 0x20, 0x8B, 0x51, 0x20}, &fBE3020, &n_fBE3020, "FrameJobPool_Enqueue"},
+    {::game::exe::fn::app::BSP_FrameJobScope_Enter, 5, {0x68, 0xE4, 0xDB, 0x09, 0x01}, &fBF2CE0, &n_fBF2CE0, "FrameJobScope_Enter"},
+    {::game::exe::fn::app::BSP_FrameJobScope_Leave, 5, {0x68, 0xE4, 0xDB, 0x09, 0x01}, &fBF2CF0, &n_fBF2CF0, "FrameJobScope_Leave"},
+    {::game::exe::fn::other::BSP_Win32Platform_RunLoop, 10, {0x83, 0xEC, 0x1C, 0x53, 0x8B, 0x1D, 0x3C, 0x23, 0xCE, 0x00}, &fBEC1A0, &n_fBEC1A0, "Win32Platform_RunLoop"},
 };
 }
 const Table b8::kJobRows = {kRows, sizeof kRows / sizeof *kRows};

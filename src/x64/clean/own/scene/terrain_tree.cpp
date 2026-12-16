@@ -3,11 +3,12 @@
 // The line is followed from its start, square by square: always into the quarter it enters first, and only where it comes as low as the ground goes.
 // To have a single case, a line that runs towards smaller x or z is mirrored; "mirror" then says which quarter is meant.
 #include "terrain.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <emmintrin.h>
+#include "../exe/addresses.h"
 
 namespace game {
 namespace {
-constexpr u32 kTableTree = 0xD5D6A4, kHitTile = 0xADF1B0, kHitUpright = 0xAECC40, kToTile = 0xB6E0D0;
 constexpr float kUnknownLow = -1000.0f, kUnknownHigh = 1000.0f;           // of a tile that is missing
 constexpr float kLeastSlope = 0.001f;
 
@@ -63,12 +64,12 @@ void setPlace(HeightTree* tree, HeightField* field, const Vec3* low, const Vec3*
     tree->squares.resize(0);
 }
 HeightTree* construct(HeightTree* tree) {
-    tree->table = kTableTree;
+    tree->table = ::game::exe::var::scene::tableTree;
     tree->squares = {};
     return tree;
 }
 void destroy(HeightTree* tree) {
-    tree->table = kTableTree;
+    tree->table = ::game::exe::var::scene::tableTree;
     tree->squares.destroy();
 }
 HeightTree* destroyAndFree(HeightTree* tree, u32 how) {
@@ -96,7 +97,7 @@ bool hitTile(HeightTree* tree, s32 column, s32 row, const Vec3* from, const Vec3
     const HeightField* f = tree->field.get();
     HeightTile* tile = column < f->columns && row < f->rows ? f->tile(column, row) : nullptr;
     if (!tile || lengthSquared(*from - *to) < kNothing) return false;
-    return call<bool>(kHitTile, tile, {from, to, hit});
+    return call<bool>(::game::exe::fn::scene::hitTile, tile, {from, to, hit});
 }
 s32 firstCrossed(float x, float z, s32 ifX, s32 ifZ) { return x <= z ? ifX : ifZ; }
 
@@ -154,9 +155,9 @@ bool hitFromTo(HeightTree* tree, const Vec3* from, const Vec3* to, Vec3* hit) { 
 // ---- the same for places in the world
 bool hitGround(HeightField* f, const Vec3* from, const Vec3* to, Vec3* hit) {
     auto* node = callVirtual<SceneNode*>(f, kNode);
-    const Pose toNode = call<Matrix*>(kToTile, node)->pose();
+    const Pose toNode = call<Matrix*>(::game::exe::fn::physics::matrixToPart, node)->pose();
     const Vec3 start = toNode.toWorld(*from), end = toNode.toWorld(*to), corner{f->startX, 0, f->startZ};
-    if (std::fabs(start.x - end.x) < kLeastSlope && std::fabs(start.z - end.z) < kLeastSlope) return callRegisters<bool>(kHitUpright, f, from, {to, hit});
+    if (std::fabs(start.x - end.x) < kLeastSlope && std::fabs(start.z - end.z) < kLeastSlope) return callRegisters<bool>(::game::exe::fn::scene::hitUpright, f, from, {to, hit});
     const Vec3 treeStart = start - corner, treeEnd = end - corner;
     Vec3 found;
     if (!hitFromTo(&f->tree, &treeStart, &treeEnd, &found)) return false;
@@ -183,6 +184,10 @@ x32::Rep rows[] = {
     ROW(0xAEA2B0, "hitFromTo", hitFromTo)
     ROW(0xADA240, "hitGround", hitGround)
 };
+extern "C" const x32::Fn k3a_00AEA820 = (GAME_MEMBER(build)); extern "C" void k3_00AEA820(x32::Cpu& c) { k3a_00AEA820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AEA8C0 = (GAME_MEMBER(construct)); extern "C" void k3_00AEA8C0(x32::Cpu& c) { k3a_00AEA8C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AEA8E0 = (GAME_MEMBER(destroy)); extern "C" void k3_00AEA8E0(x32::Cpu& c) { k3a_00AEA8E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AEA900 = (GAME_MEMBER(setPlace)); extern "C" void k3_00AEA900(x32::Cpu& c) { k3a_00AEA900(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

@@ -145,11 +145,11 @@ void LoadingScreen_WorkerTick(LoadingScreen* self) {
 
 // 57D060
 void LoadingScreen_SetMissionText(LoadingScreen* self) {
-    exe::StringVector_Assign(0xE0879Cu, self);
+    exe::StringVector_Assign(game::exe::var::callFor::object, self);
     auto* string = &self->radarGroup;
     as<String>(&g_E087AC)->assign(*string);
     g_E087B4 = self->hintText;
-    exe::LoadingScreen_PublishConfig(0xE0879Cu);
+    exe::LoadingScreen_PublishConfig(game::exe::var::callFor::object);
 }
 
 // 57D0D0
@@ -227,18 +227,18 @@ s32 function_580650() {
 void enter_57C360(Cpu& c) { enterPrivate(c, 0, [&] { return LoadingScreen_AdvanceHint(incoming<LoadingScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x57C090, "auto_menu", "SingletonCEF260_Destruct", GAME_MEMBER(SingletonCEF260_Destruct)},
-    {0x57C1C0, "auto_menu", "LoadingScreen_Construct", GAME_MEMBER(LoadingScreen_Construct)},
-    {0x57C2E0, "auto_menu", "LoadingScreen_Destruct", GAME_MEMBER(LoadingScreen_Destruct)},
-    {0x57C360, "auto_menu", "LoadingScreen_AdvanceHint", enter_57C360},
-    {0x57C4C0, "auto_menu", "LoadingScreen_TickHint", GAME_MEMBER(LoadingScreen_TickHint)},
-    {0x57C990, "auto_menu", "LoadingScreen_ResetHints", GAME_MEMBER(LoadingScreen_ResetHints)},
-    {0x57CA00, "auto_menu", "LoadingScreen_WorkerTick", GAME_MEMBER(LoadingScreen_WorkerTick)},
-    {0x57D060, "auto_menu", "LoadingScreen_SetMissionText", GAME_MEMBER(LoadingScreen_SetMissionText)},
-    {0x57D0D0, "auto_menu", "LoadingScreen_BuildDefaultConfig", GAME_MEMBER(LoadingScreen_BuildDefaultConfig)},
-    {0x57D350, "auto_menu", "set_fields", GAME_MEMBER(set_fields)},
-    {0x57D3E0, "auto_menu", "function_57D3E0", GAME_STDCALL(function_57D3E0)},
-    {0x580650, "auto_menu", "function_580650", GAME_STDCALL(function_580650)},
+    {EXE_ROW(fn::app::BSP_SingletonCEF260_Destruct), "auto_menu", "SingletonCEF260_Destruct", GAME_MEMBER(SingletonCEF260_Destruct)},
+    {EXE_ROW(fn::menu::LoadingScreen_Construct), "auto_menu", "LoadingScreen_Construct", GAME_MEMBER(LoadingScreen_Construct)},
+    {EXE_ROW(fn::other::BSP_LoadingScreen_Destruct), "auto_menu", "LoadingScreen_Destruct", GAME_MEMBER(LoadingScreen_Destruct)},
+    {s32(game::exe::fn::other::BSP_LoadingScreen_AdvanceHint), "auto_menu", "LoadingScreen_AdvanceHint", enter_57C360},
+    {EXE_ROW(fn::other::BSP_LoadingScreen_TickHint), "auto_menu", "LoadingScreen_TickHint", GAME_MEMBER(LoadingScreen_TickHint)},
+    {EXE_ROW(fn::menu::LoadingScreen_ResetHints), "auto_menu", "LoadingScreen_ResetHints", GAME_MEMBER(LoadingScreen_ResetHints)},
+    {EXE_ROW(fn::menu::LoadingScreen_WorkerTick), "auto_menu", "LoadingScreen_WorkerTick", GAME_MEMBER(LoadingScreen_WorkerTick)},
+    {EXE_ROW(fn::script::BSP_LoadingScreen_SetMissionText), "auto_menu", "LoadingScreen_SetMissionText", GAME_MEMBER(LoadingScreen_SetMissionText)},
+    {EXE_ROW(fn::other::BSP_LoadingScreen_BuildDefaultConfig), "auto_menu", "LoadingScreen_BuildDefaultConfig", GAME_MEMBER(LoadingScreen_BuildDefaultConfig)},
+    {EXE_ROW(fn::menu::set_fields), "auto_menu", "set_fields", GAME_MEMBER(set_fields)},
+    {EXE_ROW(fn::menu::function_57D3E0), "auto_menu", "function_57D3E0", GAME_STDCALL(function_57D3E0)},
+    {EXE_ROW(fn::menu::fn_580650), "auto_menu", "function_580650", GAME_STDCALL(function_580650)},
 };
 extern "C" const x32::Fn k3a_0057C4C0 = GAME_MEMBER(LoadingScreen_TickHint); extern "C" void k3_0057C4C0(x32::Cpu& c) { k3a_0057C4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0057D060 = GAME_MEMBER(LoadingScreen_SetMissionText); extern "C" void k3_0057D060(x32::Cpu& c) { k3a_0057D060(c); }   // K3 direct target

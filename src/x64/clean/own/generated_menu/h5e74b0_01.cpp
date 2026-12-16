@@ -7,11 +7,11 @@ namespace {
 bool MainMenu_CheckLiveConnection() {
     if (!callVirtual<bool>(g_F8A2FC.get(), 5)) {
         String string4{};
-        exe::NativeString_Assign(&string4, 0xce3a0c);
+        exe::NativeString_Assign(&string4, s32(game::exe::var::strings::empty));
         String string3{};
         exe::NativeString_Assign(&string3, kText_FE_multi_cablelost_live);
         String string{};
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton, 2, &string3, 2, 0, 0, &string4, 0, 0, string.length, string.characters, 1);
         string3.destroy();
@@ -34,7 +34,7 @@ bool MainMenu_CheckLiveConnection() {
     g_E188A8->field_6A9 = 0;
     g_E188A8->field_6A8 = child_42->field_38;
     String string2{};
-    exe::NativeString_Assign(&string2, 0xce3a0c);
+    exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
     exe::PlayerProfile_SetDisplayName(&g_E188A8->profile, &string2);
     string2.destroy();
     exe::Game_RequestState(g_E188A8, 6);
@@ -43,7 +43,7 @@ bool MainMenu_CheckLiveConnection() {
 }
 
 x32::Rep rows[] = {
-    {0x5E74B0, "auto_menu", "MainMenu_CheckLiveConnection", GAME_STDCALL(MainMenu_CheckLiveConnection)},
+    {EXE_ROW(fn::menu::MainMenu_CheckLiveConnection), "auto_menu", "MainMenu_CheckLiveConnection", GAME_STDCALL(MainMenu_CheckLiveConnection)},
 };
 const bool installed = install(rows);
 }  // namespace

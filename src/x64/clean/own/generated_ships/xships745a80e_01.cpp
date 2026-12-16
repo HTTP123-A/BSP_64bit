@@ -97,9 +97,9 @@ void LandFort_StartFire(LandFort* self) {
 }
 
 x32::Rep rows[] = {
-    {0x745A80, "auto_ships", "function_745A80", GAME_MEMBER(function_745A80)},
-    {0x745A90, "auto_ships", "function_745A90", GAME_MEMBER(function_745A90)},
-    {0x746320, "auto_ships", "LandFort_StartFire", GAME_MEMBER(LandFort_StartFire)},
+    {EXE_ROW(fn::ships::function_745A80), "auto_ships", "function_745A80", GAME_MEMBER(function_745A80)},
+    {EXE_ROW(fn::ships::function_745A90), "auto_ships", "function_745A90", GAME_MEMBER(function_745A90)},
+    {EXE_ROW(fn::ships::LandFort_StartFire), "auto_ships", "LandFort_StartFire", GAME_MEMBER(LandFort_StartFire)},
 };
 const bool installed = install(rows);
 }  // namespace

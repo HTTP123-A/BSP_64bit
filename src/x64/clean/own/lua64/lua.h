@@ -343,10 +343,10 @@ LUA_API int lua_gethookcount (lua_State *L);
 
 struct lua_Debug {
   int event;
-  const char * P32 name;	/* (n) */
-  const char * P32 namewhat;	/* (n) `global', `local', `field', `method' */
-  const char * P32 what;	/* (S) `Lua', `C', `main', `tail' */
-  const char * P32 source;	/* (S) */
+  P32P(const char) name;	/* (n) */
+  P32P(const char) namewhat;	/* (n) `global', `local', `field', `method' */
+  P32P(const char) what;	/* (S) `Lua', `C', `main', `tail' */
+  P32P(const char) source;	/* (S) */
   int currentline;	/* (l) */
   int nups;		/* (u) number of upvalues */
   int linedefined;	/* (S) */

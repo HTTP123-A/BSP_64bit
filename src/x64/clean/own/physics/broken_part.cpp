@@ -4,10 +4,6 @@
 
 namespace game::physics {
 namespace {
-constexpr u32 kSettings = ::game::exe::fn::settings::get, kTree = ::game::exe::fn::hit::space;                     // one-of-a-kind objects: pointer ()
-constexpr u32 kWakeThing = ::game::exe::fn::physics::wakeThing, kUpdateMatrix = ::game::exe::fn::entity::refreshWorld;            // of the thing
-constexpr u32 kMatrixToPart = ::game::exe::fn::physics::matrixToPart;                                   // Matrix* of a drawn part: world to part
-constexpr u32 kSetLocalBox = ::game::exe::fn::physics::setLocalBox, kPutInTree = ::game::exe::fn::physics::putInTree;             // of a node; (tree, node, 0, 0, 0)
 constexpr int kSpeedOfUnit = 0x34 / 4;                                    // Vec3* (Vec3* room)
 constexpr float kTopSpeed = 1000.0f, kSpinDamping = 1.0f, kTurnOver = 2.0f;
 constexpr float kShareOfMass = 0.5f, kInertiaParts = 5.0f;
@@ -68,10 +64,10 @@ BodyDescription describe(Thing& thing, const Break& b) {
     d.spinDamping = kSpinDamping;
     d.topSpeed = d.topSpin = kTopSpeed;
     setRef(d.owner, static_cast<void*>(&thing));
-    if (!thing.isMatrixFresh) call(kUpdateMatrix, &thing);
+    if (!thing.isMatrixFresh) call(::game::exe::fn::entity::refreshWorld, &thing);
     d.pose = thing.world.pose();
     d.pose.place = d.pose.toWorld(thing.middle);
-    d.spin = spinOutwards(d.pose.place - thing.world.place.v, call<const Settings*>(exe::fn::settings::get, 0)->breakSpin * b.strength);
+    d.spin = spinOutwards(d.pose.place - thing.world.place.v, call<const Settings*>(::game::exe::fn::settings::get, 0)->breakSpin * b.strength);
     Vec3 room;
     d.speed = *callVirtual<const Vec3*>(b.unit.get(), kSpeedOfUnit, {&room});
     return d;
@@ -79,17 +75,17 @@ BodyDescription describe(Thing& thing, const Break& b) {
 void enterTree(Thing& thing, const Box& box) {
     Node& node = thing.node;
     if (node.partCount < 10) setRef(node.parts[node.partCount++], static_cast<void*>(thing.tracePart));
-    call(kSetLocalBox, &node, {&box.low, &box.high});
-    call(kPutInTree, call<void*>(kTree, 0), {&node, 0, 0, 0});
+    call(::game::exe::fn::physics::setLocalBox, &node, {&box.low, &box.high});
+    call(::game::exe::fn::physics::putInTree, call<void*>(::game::exe::fn::hit::space, 0), {&node, 0, 0, 0});
     thing.isInTree = 1;
 }
 }  // namespace
 
 static void makeBrokenPart(Thing* thing, const Break* b) {
     const Unit& unit = *b->unit.get();
-    const Battle* battle = global<Ref<Battle>>(calls::kBattle).get();
-    call(kWakeThing, thing);
-    thing->breakPlace = call<const Matrix*>(kMatrixToPart, b->part)->pose().toWorld(b->place);
+    const Battle* battle = global<Ref<Battle>>(::game::exe::var::theGame).get();
+    call(::game::exe::fn::physics::wakeThing, thing);
+    thing->breakPlace = call<const Matrix*>(::game::exe::fn::physics::matrixToPart, b->part)->pose().toWorld(b->place);
     thing->turned = 0.0f;
     thing->partNumber = b->partNumber;
     thing->kind = unit.kind;

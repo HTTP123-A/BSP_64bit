@@ -1,6 +1,7 @@
 // xscript43f880_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript43f880_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript43f880 {
@@ -504,7 +505,7 @@ void STL_Vector_InsertN(Object_7* self, u32, u32 arg2, u32 arg3, Ref<Object_8>* 
     const u32 value = value_4 != 0u ? u32(self->field_C - s32(value_4) >> 2) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 != 0u ? s32(self->field_8 - value_4) >> 2 : 0;
-        if (u32(0x3fffffff - value2) < arg3) exe::function_82BA50();
+        if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_82BA50();
         const s32 value3 = value_4 != 0u ? s32(self->field_8 - value_4) >> 2 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const u32 value_8 = self->field_8;
@@ -526,7 +527,7 @@ void STL_Vector_InsertN(Object_7* self, u32, u32 arg2, u32 arg3, Ref<Object_8>* 
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0x3fffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(4)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0u ? s32(self->field_8 - value_4) >> 2 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0u ? s32(self->field_8 - value_4) >> 2 : 0;
@@ -606,7 +607,7 @@ void enter_96D9F0(Cpu& c) {
     memory<u32>(esi + 0x18) = eax;
     eax += 4;
     word8 = eax;
-    enter(c, entry - 8, memory<u32>(0xCE221Cu), 0x96DA37u);
+    enter(c, entry - 8, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::shared::fn_96D9F0 + 0x47);
 at96DA37:
     setLow(edx, part<u8>(arg5, 0));
     memory<u8>(esi + 0x1C) = u8(u8(edx));
@@ -617,32 +618,42 @@ at96DA37:
 }
 
 x32::Rep rows[] = {
-    {0x43F880, "lanec_script", "function_43F880", GAME_MEMBER(function_43F880)},
-    {0x44CD80, "lanec_script", "STL_MapNativeStringDword_ConstructNode", GAME_MEMBER(STL_MapNativeStringDword_ConstructNode)},
-    {0x44D4B0, "lanec_script", "STL_MapNativeStringDword_BuyNode", GAME_STDCALL(STL_MapNativeStringDword_BuyNode)},
-    {0x469F50, "lanec_script", "STL_Tree_ConstructNode", GAME_MEMBER(STL_Tree_ConstructNode)},
-    {0x46A340, "lanec_script", "STL_Tree_BuyNode_46A340", GAME_STDCALL(STL_Tree_BuyNode_46A340)},
-    {0x49CDC0, "lanec_script", "STL_Tree_BuyNode_49CDC0", GAME_STDCALL(STL_Tree_BuyNode_49CDC0)},
-    {0x55AF60, "lanec_script", "STL_IntIntTreeTree_DestroySubtree_N20", GAME_MEMBER(STL_IntIntTreeTree_DestroySubtree_N20)},
-    {0x5F6190, "lanec_script", "STL_BitVector_Clear", GAME_MEMBER(STL_BitVector_Clear)},
-    {0x604C20, "lanec_script", "HudPlaneScreen_HideIndicatorGrid", GAME_MEMBER(HudPlaneScreen_HideIndicatorGrid)},
-    {0x609620, "lanec_script", "HudPlaneScreen_UpdateDropIndicator", GAME_MEMBER(HudPlaneScreen_UpdateDropIndicator)},
-    {0x637790, "lanec_script", "function_637790", GAME_MEMBER(function_637790)},
-    {0x6377B0, "lanec_script", "function_6377B0", GAME_MEMBER(function_6377B0)},
-    {0x6A6D20, "lanec_script", "STL_StringVectorGroupRange_TransferToEmpty", GAME_REGISTERS(STL_StringVectorGroupRange_TransferToEmpty)},
-    {0x6D2FF0, "lanec_script", "AirFieldLockSingleton_Construct", GAME_MEMBER(AirFieldLockSingleton_Construct)},
-    {0x7BCFA0, "lanec_script", "WeaponController_TorpedoRunValue", GAME_MEMBER(WeaponController_TorpedoRunValue)},
-    {0x7CD370, "lanec_script", "STL_UninitFillN", GAME_REGISTERS(STL_UninitFillN)},
-    {0x829BC0, "lanec_script", "STL_CopyBackwardRefPtr", GAME_CDECL(STL_CopyBackwardRefPtr)},
-    {0x82A3F0, "lanec_script", "STL_FillRefPtr", GAME_CDECL(STL_FillRefPtr)},
-    {0x82AF70, "lanec_script", "function_82AF70", GAME_CDECL(function_82AF70)},
-    {0x82C710, "lanec_script", "function_82C710", GAME_MEMBER(function_82C710)},
-    {0x82CB20, "lanec_script", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x8E70B0, "lanec_script", "STL_PowerupClassPair_Destroy", GAME_MEMBER(STL_PowerupClassPair_Destroy)},
-    {0x8E7AE0, "lanec_script", "STL_PowerupClassMapValue_CopyConstruct", GAME_MEMBER(STL_PowerupClassMapValue_CopyConstruct)},
-    {0x8E7C80, "lanec_script", "STL_PowerupClassPair_Construct", GAME_MEMBER(STL_PowerupClassPair_Construct)},
-    {0x96D9F0, "lanec_script", "sub_96D9F0", enter_96D9F0},
+    {EXE_ROW(fn::script::function_43F880), "lanec_script", "function_43F880", GAME_MEMBER(function_43F880)},
+    {EXE_ROW(fn::other::STL_MapNativeStringDword_ConstructNode), "lanec_script", "STL_MapNativeStringDword_ConstructNode", GAME_MEMBER(STL_MapNativeStringDword_ConstructNode)},
+    {EXE_ROW(fn::script::STL_MapNativeStringDword_BuyNode), "lanec_script", "STL_MapNativeStringDword_BuyNode", GAME_STDCALL(STL_MapNativeStringDword_BuyNode)},
+    {EXE_ROW(fn::other::STL_Tree_ConstructNode_00469F50), "lanec_script", "STL_Tree_ConstructNode", GAME_MEMBER(STL_Tree_ConstructNode)},
+    {EXE_ROW(fn::script::STL_Tree_BuyNode_46A340), "lanec_script", "STL_Tree_BuyNode_46A340", GAME_STDCALL(STL_Tree_BuyNode_46A340)},
+    {EXE_ROW(fn::script::STL_Tree_BuyNode_49CDC0), "lanec_script", "STL_Tree_BuyNode_49CDC0", GAME_STDCALL(STL_Tree_BuyNode_49CDC0)},
+    {EXE_ROW(fn::other::STL_IntIntTreeTree_DestroySubtree_N20_0055AF60), "lanec_script", "STL_IntIntTreeTree_DestroySubtree_N20", GAME_MEMBER(STL_IntIntTreeTree_DestroySubtree_N20)},
+    {EXE_ROW(fn::mission::clearBits), "lanec_script", "STL_BitVector_Clear", GAME_MEMBER(STL_BitVector_Clear)},
+    {EXE_ROW(fn::planes::BSP_HudPlaneScreen_HideIndicatorGrid), "lanec_script", "HudPlaneScreen_HideIndicatorGrid", GAME_MEMBER(HudPlaneScreen_HideIndicatorGrid)},
+    {EXE_ROW(fn::planes::BSP_HudPlaneScreen_UpdateDropIndicator), "lanec_script", "HudPlaneScreen_UpdateDropIndicator", GAME_MEMBER(HudPlaneScreen_UpdateDropIndicator)},
+    {EXE_ROW(fn::script::function_637790), "lanec_script", "function_637790", GAME_MEMBER(function_637790)},
+    {EXE_ROW(fn::script::function_6377B0), "lanec_script", "function_6377B0", GAME_MEMBER(function_6377B0)},
+    {EXE_ROW(fn::script::STL_StringVectorGroupRange_TransferToEmpty), "lanec_script", "STL_StringVectorGroupRange_TransferToEmpty", GAME_REGISTERS(STL_StringVectorGroupRange_TransferToEmpty)},
+    {EXE_ROW(fn::script::AirFieldLockSingleton_Construct), "lanec_script", "AirFieldLockSingleton_Construct", GAME_MEMBER(AirFieldLockSingleton_Construct)},
+    {EXE_ROW(fn::weapons::BSP_WeaponController_TorpedoRunValue), "lanec_script", "WeaponController_TorpedoRunValue", GAME_MEMBER(WeaponController_TorpedoRunValue)},
+    {EXE_ROW(fn::app::STL_UninitFillN_007cd370), "lanec_script", "STL_UninitFillN", GAME_REGISTERS(STL_UninitFillN)},
+    {EXE_ROW(fn::other::STL_CopyBackwardRefPtr_00829BC0), "lanec_script", "STL_CopyBackwardRefPtr", GAME_CDECL(STL_CopyBackwardRefPtr)},
+    {EXE_ROW(fn::other::STL_FillRefPtr_0082A3F0), "lanec_script", "STL_FillRefPtr", GAME_CDECL(STL_FillRefPtr)},
+    {EXE_ROW(fn::script::fn_82AF70), "lanec_script", "function_82AF70", GAME_CDECL(function_82AF70)},
+    {EXE_ROW(fn::script::fn_82C710), "lanec_script", "function_82C710", GAME_MEMBER(function_82C710)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_0082CB20), "lanec_script", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::other::STL_PowerupClassPair_Destroy), "lanec_script", "STL_PowerupClassPair_Destroy", GAME_MEMBER(STL_PowerupClassPair_Destroy)},
+    {EXE_ROW(fn::script::STL_PowerupClassMapValue_CopyConstruct), "lanec_script", "STL_PowerupClassMapValue_CopyConstruct", GAME_MEMBER(STL_PowerupClassMapValue_CopyConstruct)},
+    {EXE_ROW(fn::other::STL_PowerupClassPair_Construct), "lanec_script", "STL_PowerupClassPair_Construct", GAME_MEMBER(STL_PowerupClassPair_Construct)},
+    {s32(game::exe::fn::shared::fn_96D9F0), "lanec_script", "sub_96D9F0", enter_96D9F0},
 };
+extern "C" const x32::Fn k3a_0055AF60 = GAME_MEMBER(STL_IntIntTreeTree_DestroySubtree_N20); extern "C" void k3_0055AF60(x32::Cpu& c) { k3a_0055AF60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F6190 = GAME_MEMBER(STL_BitVector_Clear); extern "C" void k3_005F6190(x32::Cpu& c) { k3a_005F6190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007CD370 = GAME_REGISTERS(STL_UninitFillN); extern "C" void k3_007CD370(x32::Cpu& c) { k3a_007CD370(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00829BC0 = GAME_CDECL(STL_CopyBackwardRefPtr); extern "C" void k3_00829BC0(x32::Cpu& c) { k3a_00829BC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082A3F0 = GAME_CDECL(STL_FillRefPtr); extern "C" void k3_0082A3F0(x32::Cpu& c) { k3a_0082A3F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082AF70 = GAME_CDECL(function_82AF70); extern "C" void k3_0082AF70(x32::Cpu& c) { k3a_0082AF70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082C710 = GAME_MEMBER(function_82C710); extern "C" void k3_0082C710(x32::Cpu& c) { k3a_0082C710(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082CB20 = GAME_MEMBER(STL_Vector_InsertN); extern "C" void k3_0082CB20(x32::Cpu& c) { k3a_0082CB20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E70B0 = GAME_MEMBER(STL_PowerupClassPair_Destroy); extern "C" void k3_008E70B0(x32::Cpu& c) { k3a_008E70B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E7C80 = GAME_MEMBER(STL_PowerupClassPair_Construct); extern "C" void k3_008E7C80(x32::Cpu& c) { k3a_008E7C80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

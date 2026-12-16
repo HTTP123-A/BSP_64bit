@@ -34,28 +34,28 @@ constexpr double kG = (double)9.81f;   // 0xCF9058 (double of 9.81f)
 inline float Bits(u32 b) { float f; std::memcpy(&f, &b, 4); return f; }
 static const float kPi3 = Bits(0x3F860A92u);       // 0xD05AAC pi/3
 static const float kTaxiFast = Bits(0x40DE38E4u);  // 0xD0686C / 0xD06878 (double) 6.944444 (25 km/h)
-static const float kTaxiSlow = Bits(0x3FB1C71Du);  // 0xCF8AAC 1.388889 (5 km/h)
-static const float kTaxiBack = Bits(0xC0B1C71Du);  // 0xD06870 -5.555556
+static const float kTaxiSlow = Bits(::game::exe::floatBits(1.388889f));  // 0xCF8AAC 1.388889 (5 km/h)
+static const float kTaxiBack = Bits(::game::exe::floatBits(-5.555556f));  // 0xD06870 -5.555556
 
 // exe globals (tuning values, .data)
 inline float G(u32 va) { return M<float>(va); }
 enum : u32 {
-    gLevelFlight = 0xF8732C, gAccelMul = 0xF873FC, gLostDragTime = 0xF87344, gExtraGravMul = 0xF87348,
-    gCeiling = 0xF872F0, gCeilingCoef = 0xF872F4, gSteerLo = 0xF8737C, gSteerHi = 0xF87380,
-    gStallY0 = 0xF87370, gStallX0 = 0xF87374, gStallX1 = 0xF87378,
-    gLiftPow = 0xF873B8, gLiftPowMax = 0xF873BC, gPushMul = 0xF873C0, gYawMul = 0xF873C4, gYawMax = 0xF873C8,
-    gMinRollSpeed = 0xF873DC, gDiveDiv = 0xF873E0,
-    gModsOn = 0xE0C978, gMods = 0xF88C30,
+    gLevelFlight = ::game::exe::var::planes::liftSpeed, gAccelMul = ::game::exe::var::planes::weight, gLostDragTime = ::game::exe::var::data::data_F87344, gExtraGravMul = ::game::exe::var::data::data_F87348,
+    gCeiling = ::game::exe::var::data::data_F872F0, gCeilingCoef = ::game::exe::var::data::data_F872F4, gSteerLo = ::game::exe::var::data::data_F8737C, gSteerHi = ::game::exe::var::data::data_F87380,
+    gStallY0 = ::game::exe::var::data::data_F87370, gStallX0 = ::game::exe::var::data::data_F87374, gStallX1 = ::game::exe::var::data::data_F87378,
+    gLiftPow = ::game::exe::var::data::data_F873B8, gLiftPowMax = ::game::exe::var::data::data_F873BC, gPushMul = ::game::exe::var::data::data_F873C0, gYawMul = ::game::exe::var::data::data_F873C4, gYawMax = ::game::exe::var::data::data_F873C8,
+    gMinRollSpeed = ::game::exe::var::data::data_F873DC, gDiveDiv = ::game::exe::var::data::data_F873E0,
+    gModsOn = ::game::exe::var::modifiersOn, gMods = ::game::exe::var::modifiers,
 };
 
 // exe children
-inline float Interp(float x0, float y0, float x1, float y1, float x) { return l3::ExeStd<float>(0x419010, x0, y0, x1, y1, x); }   // InterpolateClamped
-inline float MinRef(u32 a, u32 b) { return l3::ExeFast<float>(0x415510, a, b); }              // b > a ? a : b
-inline float MaxRef(u32 a, u32 b) { return l3::ExeFast<float>(0x415550, a, b); }              // a > b ? a : b
-inline float ClampRef(u32 v, u32 lo, u32 hi) { return l3::ExeFast<float>(0x415620, v, lo, hi); }
-inline void ClampInPlace(u32 v, u32 lo, u32 hi) { l3::ExeFast<void>(0x415690, v, lo, hi); }
-inline float ForwardSpeed(u32 ctl) { return l3::ExeThis<float>(0x7D99C0, ctl); }
-inline void RefreshWorld(u32 unit) { l3::ExeThis<void>(0x414DB0, unit); }
+inline float Interp(float x0, float y0, float x1, float y1, float x) { return l3::ExeStd<float>(::game::exe::fn::math::rampThroughTwo, x0, y0, x1, y1, x); }   // InterpolateClamped
+inline float MinRef(u32 a, u32 b) { return l3::ExeFast<float>(::game::exe::fn::other::BSP_Math_MinFloatByRef, a, b); }              // b > a ? a : b
+inline float MaxRef(u32 a, u32 b) { return l3::ExeFast<float>(::game::exe::fn::other::BSP_Math_MaxFloatByRef, a, b); }              // a > b ? a : b
+inline float ClampRef(u32 v, u32 lo, u32 hi) { return l3::ExeFast<float>(::game::exe::fn::other::BSP_Math_ClampFloatByRef, v, lo, hi); }
+inline void ClampInPlace(u32 v, u32 lo, u32 hi) { l3::ExeFast<void>(::game::exe::fn::other::BSP_Math_ClampInPlace, v, lo, hi); }
+inline float ForwardSpeed(u32 ctl) { return l3::ExeThis<float>(::game::exe::fn::planes::forwardSpeed, ctl); }
+inline void RefreshWorld(u32 unit) { l3::ExeThis<void>(::game::exe::fn::entity::refreshWorld, unit); }
 
 // x87 power as the exe writes it: fyl2x, frndint, f2xm1, fscale (an infinite or invalid exponent product gives NaN, as inf - inf)
 inline float X87Pow(float base, float e) {
@@ -78,10 +78,10 @@ struct Law {
 
 // 7DB680: tick timers, body frame, control rates, begin the dynamics step
 inline void Begin(Law& L) {
-    l3::ExeThis<void>(0x7D81B0, L.ctl, L.dt);                         // TickContactTimers
-    l3::ExeThis<void>(0x7D9C10, L.ctl);                               // RefreshBodyFrame
-    l3::ExeThis<void>(0x7DA710, L.ctl, L.dt);                         // ControlRateLaw
-    l3::ExeThis<void>(0x7D7C00, M<u32>(L.ctl + 0x10), L.ctl + 0x18, L.ctl + 0x3C);   // BeginStep(dyn, velocity, body velocity)
+    l3::ExeThis<void>(::game::exe::fn::render::BSP_PlaneFlight_TickContactTimers, L.ctl, L.dt);                         // TickContactTimers
+    l3::ExeThis<void>(::game::exe::fn::planes::refreshLocal, L.ctl);                               // RefreshBodyFrame
+    l3::ExeThis<void>(::game::exe::fn::render::BSP_PlaneFlight_ControlRateLaw, L.ctl, L.dt);                         // ControlRateLaw
+    l3::ExeThis<void>(::game::exe::fn::planes::beginStep, M<u32>(L.ctl + 0x10), L.ctl + 0x18, L.ctl + 0x3C);   // BeginStep(dyn, velocity, body velocity)
     L.unit = M<u32>(L.ctl + 8);
     L.flag904 = M<u8>(L.unit + 0x904);
 }
@@ -105,10 +105,10 @@ inline void Thrust(Law& L) {
     if (!(L.throttle > 0.01f)) return;
     L3F_COV(1);
     const float c64 = M<float>(L.unit + 0xC64);
-    float t = l3::ExeFast<float>(0x7D9050, L.cls, (u32)M<u8>(L.ctl + 4), c64, L.throttle, (u32)M<u8>(L.ctl + 5));   // ThrustAccel
+    float t = l3::ExeFast<float>(::game::exe::fn::render::BSP_PlaneFlight_ThrustAccel, L.cls, (u32)M<u8>(L.ctl + 4), c64, L.throttle, (u32)M<u8>(L.ctl + 5));   // ThrustAccel
     t = (float)((double)M<float>(L.unit + 0xCC8) * t);
     float mod = 1.0f;
-    if (M<u8>(gModsOn) && M<u32>(M<u32>(gMods) + 0xD0)) { L3F_COV(2); mod = l3::ExeThis<float>(0x8E6430, M<u32>(gMods), 6u, L.unit); }
+    if (M<u8>(gModsOn) && M<u32>(M<u32>(gMods) + 0xD0)) { L3F_COV(2); mod = l3::ExeThis<float>(::game::exe::fn::sea::modifierProduct, M<u32>(gMods), 6u, L.unit); }
     const float add = (float)((double)mod * t);
     const u32 dyn = M<u32>(L.ctl + 0x10);
     M<float>(dyn + 0x24) = (float)((double)add + M<float>(dyn + 0x24));
@@ -116,7 +116,7 @@ inline void Thrust(Law& L) {
 
 // 7DB80D: lift ramp ctl+90 (reset to 3 on an owned ground site, else grows with dt up to 6)
 inline void LiftRamp(Law& L) {
-    if (L.unit && (l3::ExeThis<u32>(0x7BBC50, L.unit) & 0xFF)) { L3F_COV(3); M<float>(L.ctl + 0x90) = 3.0f; return; }
+    if (L.unit && (l3::ExeThis<u32>(::game::exe::fn::planes::BSP_Plane_IsGroundedOnOwnedSite, L.unit) & 0xFF)) { L3F_COV(3); M<float>(L.ctl + 0x90) = 3.0f; return; }
     const float r = M<float>(L.ctl + 0x90);
     if (3.0f > r) { L3F_COV(4); M<float>(L.ctl + 0x90) = (float)((double)r + L.dt); }
     else if (6.0f > r) { L3F_COV(5); M<float>(L.ctl + 0x90) = (float)((double)L.dt * 3.0 + r); }
@@ -186,7 +186,7 @@ inline void Drag(Law& L) {
     const float tf = Interp(0.0f, 1.0f, G(gLostDragTime), 0.0f, M<float>(L.unit + 0xC3C));
     const float factor = Interp(-0.3f, tf, 0.1f, 1.0f, c64);
     const u32 pA = L.unit + 0x9E4, pB = L.unit + 0xBB0;
-    const float r = l3::ExeThis<float>(0x7D9140, M<u32>(L.ctl + 0xC), L.speed, M<float>(pA + 0xC), c64, M<float>(pB + 0x10), M<float>(pB + 4));   // DragAccel
+    const float r = l3::ExeThis<float>(::game::exe::fn::planes::drag, M<u32>(L.ctl + 0xC), L.speed, M<float>(pA + 0xC), c64, M<float>(pB + 0x10), M<float>(pB + 4));   // DragAccel
     float mag = (float)((double)r * factor);
     if (0.0f > M<float>(L.ctl + 0x44)) { L3F_COV(12); mag = (float)((double)mag * 5.0); }
     const float d0 = (float)((double)L.dir[0] * mag), d1 = (float)((double)L.dir[1] * mag), d2 = (float)((double)L.dir[2] * mag);
@@ -213,7 +213,7 @@ inline void Damping(Law& L) {
     const u32 cls = M<u32>(L.ctl + 0xC);
     const float dx = (float)((double)M<float>(cls + 0x174) * -(double)M<float>(L.ctl + 0x3C));
     const float dy = (float)(-(double)M<float>(L.ctl + 0x40) * M<float>(cls + 0x170));
-    const float cv = l3::ExeStd<float>(0x7D92B0, L.q0);   // AeroResponseCurve
+    const float cv = l3::ExeStd<float>(::game::exe::fn::planes::response, L.q0);   // AeroResponseCurve
     u32 dyn = M<u32>(L.ctl + 0x10);
     M<float>(dyn + 4) = (float)((double)cv * dx + M<float>(dyn + 4));
     dyn = M<u32>(L.ctl + 0x10);
@@ -248,24 +248,24 @@ inline void Ceiling(Law& L) {
 inline bool SteerAccumulate(Law& L, u32 ac) {
     const float hdg = l3::VCall<float>(L.unit, 0x50);
     float h = hdg;
-    if (M<u8>(L.unit + 0xBF8) && M<u32>(L.unit + 0xBF4)) { L3F_COV(18); h = M<float>(l3::ExeThis<u32>(0x6049F0, L.unit) + 0x88); }
-    const float dh = l3::ExeStd<float>(0x438B10, hdg, h);   // SubtractWrappedAngle
+    if (M<u8>(L.unit + 0xBF8) && M<u32>(L.unit + 0xBF4)) { L3F_COV(18); h = M<float>(l3::ExeThis<u32>(::game::exe::fn::planes::BSP_Plane_GetGroundContactOwner, L.unit) + 0x88); }
+    const float dh = l3::ExeStd<float>(::game::exe::fn::math::turnBetween, hdg, h);   // SubtractWrappedAngle
     const float adh = dh > 0.0f ? dh : -0.0f - dh;
     if (!(kPi3 > adh)) { L3F_COV(44); return false; }
     float v2[2] = {M<float>(L.ctl + 0x3C), M<float>(L.ctl + 0x44)};
-    if (!((double)l3::ExeThis<float>(0x414C60, A(v2)) > (double)kTaxiFast)) return false;
+    if (!((double)l3::ExeThis<float>(::game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, A(v2)) > (double)kTaxiFast)) return false;
     L3F_COV(19);
     v2[0] = M<float>(L.ctl + 0x3C); v2[1] = M<float>(L.ctl + 0x44);
-    const u32 tun = l3::ExeCdecl<u32>(0x42E740);                 // GameTuning_GetSingleton
-    const float len = l3::ExeThis<float>(0x414C60, A(v2));
+    const u32 tun = l3::ExeCdecl<u32>(::game::exe::fn::settings::tuning);                 // GameTuning_GetSingleton
+    const float len = l3::ExeThis<float>(::game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, A(v2));
     M<float>(ac) = (float)((double)len * L.dt * M<float>(tun + 0x518) + M<float>(ac));
-    const u32 tun2 = l3::ExeCdecl<u32>(0x42E740);
+    const u32 tun2 = l3::ExeCdecl<u32>(::game::exe::fn::settings::tuning);
     const float m = MinRef(tun2 + 0x51C, ac);
     M<float>(ac) = m;
     const u32 unit = M<u32>(L.ctl + 8);
-    if (l3::ExeThis<u32>(0x6049F0, unit)) {
+    if (l3::ExeThis<u32>(::game::exe::fn::planes::BSP_Plane_GetGroundContactOwner, unit)) {
         L3F_COV(20);
-        const u32 own = l3::ExeThis<u32>(0x6049F0, unit);
+        const u32 own = l3::ExeThis<u32>(::game::exe::fn::planes::BSP_Plane_GetGroundContactOwner, unit);
         M<float>(ac) = (float)((double)Interp(160.0f, 1.4f, 250.0f, 1.0f, M<float>(own + 0xB4)) * m);
     }
     return true;
@@ -284,10 +284,10 @@ inline void GroundRoll(Law& L) {
     const u32 o3c = M<u32>(M<u32>(L.ctl + 8) + 0x3C);
     if (o3c) {
         L3F_COV(21);
-        const u32 mat = l3::ExeThis<u32>(0x414E10, M<u32>(L.ctl + 8));   // EntityPose_GetDerivedAffineInverse
+        const u32 mat = l3::ExeThis<u32>(::game::exe::fn::entity::inverseOf, M<u32>(L.ctl + 8));   // EntityPose_GetDerivedAffineInverse
         float tmp[3], out[3];
         const u32 vec = l3::VCall<u32>(o3c, 0x34, A(tmp));
-        l3::ExeFast<u32>(0x42D0D0, A(out), vec, mat, 0u);              // TransformDirection (no normalise)
+        l3::ExeFast<u32>(::game::exe::fn::entity::intoWorld, A(out), vec, mat, 0u);              // TransformDirection (no normalise)
         const float z = out[2];
         const float r = 0.0f > z ? (L3F_COV(22), Interp(kTaxiBack, 0.35f, 0.0f, 1.0f, z)) : Interp(kTaxiSlow, 1.0f, kTaxiFast, 1.3f, z);
         cl = (float)((double)r * cl);
@@ -398,7 +398,7 @@ inline void Post(Law& L) {
     M<u8>(M<u32>(L.ctl + 0x10) + 0xC4) = L.flag904;
     const u32 unit = M<u32>(L.ctl + 8);
     if (!unit || !(l3::VCall<u32>(unit + 0x72C, 0x38) & 0xFF)) { L3F_COV(46); M<float>(M<u32>(L.ctl + 0x10) + 0xC0) = 0.0f; }
-    l3::ExeThis<void>(0x7D8470, M<u32>(L.ctl + 0x10), L.dt, M<u32>(L.ctl + 8) + 0x74, L.ctl + 0xB0);   // IntegrateStep(dt, M, Minv)
+    l3::ExeThis<void>(::game::exe::fn::planes::integrate, M<u32>(L.ctl + 0x10), L.dt, M<u32>(L.ctl + 8) + 0x74, L.ctl + 0xB0);   // IntegrateStep(dt, M, Minv)
     const u32 dyn = M<u32>(L.ctl + 0x10);
     for (int i = 0; i < 3; ++i) M<float>(L.ctl + 0x3C + 4 * i) = M<float>(dyn + 0x64 + 4 * i);   // body velocity
     for (int i = 0; i < 3; ++i) M<float>(L.ctl + 0x18 + 4 * i) = M<float>(dyn + 0x4C + 4 * i);   // world velocity
@@ -417,8 +417,8 @@ inline void Post(Law& L) {
         for (int i = 0; i < 3; ++i) sm[i] = (float)((double)(float)((double)b[i] + a[i]) * 4.0);
     }
     for (int i = 0; i < 3; ++i) M<float>(L.ctl + 0x30 + 4 * i) = sm[i];
-    l3::ExeThis<void>(0x7D9C80, L.ctl);                               // BodyToWorldVelocity
-    l3::ExeThis<void>(0x7D80C0, L.ctl, L.dt);                         // UpdateRateOf44
+    l3::ExeThis<void>(::game::exe::fn::planes::toWorldVelocity, L.ctl);                               // BodyToWorldVelocity
+    l3::ExeThis<void>(::game::exe::fn::planes::updateForward, L.ctl, L.dt);                         // UpdateRateOf44
 }
 
 inline void CoreLaw(u32 ctl, float dt, float a1, float a2, u32 a3) {

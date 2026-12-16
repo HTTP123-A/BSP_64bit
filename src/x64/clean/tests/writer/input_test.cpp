@@ -94,13 +94,13 @@ void makeTables() {
     timerTable = table({{5, noteClock}});
     afterUpdateStub = addressFor(noteAfterUpdate); onRemovedStub = addressFor(note<&s_onRemoved>);
     const std::pair<u32, x32::Fn> replaced[] = {
-        {calls::kBindAgain, note<&s_bindAgain>}, {calls::kTakeInUse, note<&s_takeInUse>}, {calls::kWindowOf, note<&s_window>}, {calls::kXInputGetState, noteGetState},
-        {calls::kXInputSetState, noteSetState}, {calls::kEraseShake, note<&s_eraseShake>}, {calls::kInsertShake, note<&s_insertShake>}, {calls::kButtonHistory, note<&s_buttonHistory>},
-        {calls::kAssignBinding, note<&s_assign>}, {calls::kEndBinding, note<&s_endBinding>}, {calls::kCopyBinding, note<&s_copyBinding>}, {calls::kReserveBindings, note<&s_reserveBindings>},
-        {calls::kResizeWords, note<&s_resizeWords>}, {calls::kReserveWords, note<&s_reserveWords>}, {calls::kInvalidParameter, noteWithoutThis<&s_invalid>}, {calls::kPutGuids, note<&s_putGuids>},
-        {calls::kInsertGuids, note<&s_insertGuids>}, {calls::kDeviceSettings, noteSettings}};
+        {::game::exe::fn::input::bindAgain, note<&s_bindAgain>}, {::game::exe::fn::inputDevices::takeInUse, note<&s_takeInUse>}, {::game::exe::fn::application::window, note<&s_window>}, {::game::exe::fn::xinput::getState, noteGetState},
+        {::game::exe::fn::xinput::setState, noteSetState}, {::game::exe::fn::input::eraseShake, note<&s_eraseShake>}, {::game::exe::fn::input::insertShake, note<&s_insertShake>}, {::game::exe::fn::mouse::updateButtonHistory, note<&s_buttonHistory>},
+        {::game::exe::fn::binding::assign, note<&s_assign>}, {::game::exe::fn::binding::end, note<&s_endBinding>}, {::game::exe::fn::binding::copy, note<&s_copyBinding>}, {::game::exe::fn::binding::reserve, note<&s_reserveBindings>},
+        {::game::exe::fn::words::resize, note<&s_resizeWords>}, {::game::exe::fn::words::reserve, note<&s_reserveWords>}, {::game::exe::fn::crt::invalidParameter, noteWithoutThis<&s_invalid>}, {::game::exe::fn::guids::put, note<&s_putGuids>},
+        {::game::exe::fn::guids::insert, note<&s_insertGuids>}, {::game::exe::fn::inputSettings::ofDevice, noteSettings}};
     for (const auto& [address, f] : replaced) x32::set_fn(address, f, "note");
-    const u32 metrics = x32::m32(calls::kGetSystemMetrics), doubleClick = x32::m32(calls::kGetDoubleClickTime);   // what the import slots hold
+    const u32 metrics = x32::m32(::game::exe::var::imports::getSystemMetrics), doubleClick = x32::m32(::game::exe::var::imports::getDoubleClickTime);   // what the import slots hold
     importsAnswer = x32::core_fn(metrics) && x32::core_fn(doubleClick);
     if (importsAnswer) { x32::set_fn(metrics, noteMetrics, "note"); x32::set_fn(doubleClick, note<&s_doubleClick>, "note"); }
     std::printf("input: import slots %X %X %s\n", metrics, doubleClick, importsAnswer ? "answered by note takers" : "not functions here");
@@ -135,7 +135,7 @@ void makeWorld(Random& r) {
         if (r.chance(90)) fill(w.devices.classes[c].active, w.active[c], count, 8);
         w.devices.classes[c].wanted = r.below(4);
     }
-    global<u32>(calls::kDevices) = addressOf(&w.devices);
+    global<u32>(::game::exe::var::inputDevices) = addressOf(&w.devices);
     // actions
     w.manager.table = 0x1234;
     fill(w.manager.actions, w.actions, kActions, kActions);
@@ -179,9 +179,9 @@ void makeWorld(Random& r) {
             l.sinceRelease = r.number(0, 1); l.sincePress = r.number(0, 1); l.heldFor = r.number(0, 1); l.repeatClock = r.number(0, 1);
         }
     }
-    global<u32>(calls::kManager) = addressOf(&w.manager);
-    global<u32>(calls::kAfterUpdate) = r.chance(50) ? 0 : afterUpdateStub;
-    global<float>(calls::kTapSeconds) = r.number(0.1f, 0.5f); global<float>(calls::kRepeatSeconds) = r.number(0.2f, 0.8f); global<float>(calls::kRepeatStepSeconds) = r.number(0.05f, 0.2f);
+    global<u32>(::game::exe::var::input::manager) = addressOf(&w.manager);
+    global<u32>(::game::exe::var::input::afterUpdate) = r.chance(50) ? 0 : afterUpdateStub;
+    global<float>(::game::exe::var::input::tapSeconds) = r.number(0.1f, 0.5f); global<float>(::game::exe::var::input::repeatSeconds) = r.number(0.2f, 0.8f); global<float>(::game::exe::var::input::repeatStepSeconds) = r.number(0.05f, 0.2f);
     // keyboard, mouse, joystick: their DirectInput objects
     w.directInput[0] = comTable;
     for (u8& k : w.keyboard.read) k = r.chance(5);
@@ -195,10 +195,10 @@ void makeWorld(Random& r) {
     w.application[0] = 0x4321;
     x32::m8(addressOf(w.application) + 0x2C) = r.chance(50);
     x32::m8(addressOf(w.application) + 0x170) = r.chance(20);
-    global<u32>(calls::kApplication) = addressOf(w.application);
-    global<u8>(calls::kInvertsMouse) = r.chance(50);
-    global<float>(calls::kMouseSpeed) = r.number(10, 200);
-    global<u8>(calls::kShakesPads) = r.chance(70);
+    global<u32>(::game::exe::var::application) = addressOf(w.application);
+    global<u8>(::game::exe::var::input::mouseInverted) = r.chance(50);
+    global<float>(::game::exe::var::input::mouseSpeed) = r.number(10, 200);
+    global<u8>(::game::exe::var::input::shakesPads) = r.chance(70);
     if (!importsAnswer) x32::m8(addressOf(w.application) + 0x2C) = 0;   // the import table is read-only here: Windows is not asked
     w.joystick.controls = 1 + r.below(kControls); w.joystick.stateBytes = static_cast<u32>(w.joystick.controls) * 4;
     setRef(w.joystick.about, w.joystickControls); setRef(w.joystick.before, w.before); setRef(w.joystick.now, w.now);
@@ -212,7 +212,7 @@ void makeWorld(Random& r) {
     w.joystick.readsTriggers = r.chance(50);
     w.timer[0] = timerTable;
     w.clock[0] = r.next(); w.clock[1] = r.below(4); w.clock[2] = 1000000 + r.below(1000000);
-    global<u32>(calls::kTimer) = addressOf(w.timer);
+    global<u32>(::game::exe::var::timer) = addressOf(w.timer);
     // pads and their shake requests: a tree as a line to the right, by key
     for (int p = 0; p < kPads; ++p) {
         Pad& pad = w.pads[p];

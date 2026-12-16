@@ -90,7 +90,7 @@ void FrontEndPreview_Draw(FrontEndPreview* self) {
     Matrix look{};
     Vec3 eye = cameraPlace(distance, height);
     setCamera(self, exe::Matrix_BuildLookAt(&look, &eye, &target, 0, 1.0f, 0));
-    exe::Camera_SetFieldOfView(self->camera_10, 0x3f490fdb);
+    exe::Camera_SetFieldOfView(self->camera_10, s32(floatBits(0.7853982f)));
     exe::Camera_SetNearPlane(self->camera_10, 1.0f);
     exe::Camera_SetFarPlane(self->camera_10, 10000.0f);
 
@@ -126,7 +126,7 @@ void FrontEndPreview_Draw(FrontEndPreview* self) {
 }
 
 x32::Rep rows[] = {
-    {0x503510, "auto_menu", "FrontEndPreview_Draw", GAME_MEMBER(FrontEndPreview_Draw)},
+    {EXE_ROW(fn::render::BSP_FrontEndPreview_Draw), "auto_menu", "FrontEndPreview_Draw", GAME_MEMBER(FrontEndPreview_Draw)},
 };
 const bool installed = install(rows);
 }  // namespace

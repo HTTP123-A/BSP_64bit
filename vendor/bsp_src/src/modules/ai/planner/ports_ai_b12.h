@@ -17,9 +17,9 @@ template <class M> inline uint32_t az_next(M& m, uint32_t s) {
 // 00419FC0 BSP_AvoidZoneSegmentList_PointDistance: thiscall(list, float2* pt), RET 4 -> ST0 = min over the segments of
 // Segment2f_PointDistance 00419AB0 (fastcall ecx = node, edx = node+8, push pt; ST0), start K D7A248.
 template <class M> uint32_t az_ptdist_419fc0(M& m, uint32_t t, const uint32_t* a) {
-    uint32_t best = m.u32(0xD7A248);
+    uint32_t best = m.u32(::game::exe::var::rdata::rdata_D7A248);
     for (uint32_t s = m.u32(t); s; s = az_next(m, s)) {
-        uint32_t d = a3::x87_pass(a3::fbits(m.callrf(0x419AB0, s, s + 8, {a[0]})));
+        uint32_t d = a3::x87_pass(a3::fbits(m.callrf(::game::exe::fn::other::BSP_Segment2f_PointDistance, s, s + 8, {a[0]})));
         if (a3::bitsf(best) > a3::bitsf(d)) best = d;
     }
     return a3::x87_pass(best);
@@ -34,7 +34,7 @@ template <class M> uint32_t az_nearesthit_4158e0(M& m, uint32_t t, const uint32_
     m.w32(io + 4, a3::x87_pass(m.u32(pt + 4)));
     uint32_t hit = 0, L = m.local(8);
     for (uint32_t s = m.u32(t); s; s = az_next(m, s)) {
-        if ((uint8_t)m.callr(0x4F3730, a[0], io, {s, s + 8, L})) {
+        if ((uint8_t)m.callr(::game::exe::fn::other::BSP_Math_SegmentCrossing2D, a[0], io, {s, s + 8, L})) {
             m.w32(io, m.u32(L));
             m.w32(io + 4, m.u32(L + 4));
             hit = s;
@@ -47,7 +47,7 @@ template <class M> uint32_t az_nearesthit_4158e0(M& m, uint32_t t, const uint32_
 // -> ST0 = min over ring edges (prev, cur) of Segment2f_SegmentDistance 004F49F0 (ecx = {prev, cur}, edx = &cur copy,
 // push &A copy, &B copy; ST0), start K D7A248.
 template <class M> uint32_t az_minsegdist_4171f0(M& m, uint32_t t, const uint32_t* a) {
-    uint32_t best = m.u32(0xD7A248);
+    uint32_t best = m.u32(::game::exe::var::rdata::rdata_D7A248);
     uint32_t A = m.local(8), B = m.local(8), S = m.local(16);
     m.w32(A, m.u32(a[0]));
     m.w32(A + 4, m.u32(a[0] + 4));
@@ -60,7 +60,7 @@ template <class M> uint32_t az_minsegdist_4171f0(M& m, uint32_t t, const uint32_
         uint32_t e = m.u32(it);
         uint32_t cx = m.u32(e), cy = m.u32(e + 4);
         m.w32(S, px); m.w32(S + 4, py); m.w32(S + 8, cx); m.w32(S + 12, cy);
-        uint32_t d = a3::x87_pass(a3::fbits(m.callrf(0x4F49F0, S, S + 8, {A, B})));
+        uint32_t d = a3::x87_pass(a3::fbits(m.callrf(::game::exe::fn::other::BSP_Segment2f_SegmentDistance, S, S + 8, {A, B})));
         if (a3::bitsf(best) > a3::bitsf(d)) best = d;
         px = cx; py = cy;
     }
@@ -87,10 +87,10 @@ template <class M> uint32_t az_prevlayer_417d60(M& m, uint32_t t, const uint32_t
 // +10h = max over the n x n byte grid of the first layer (node +8 of the list +8) of byte * layer+10h.
 // Out-of-range index: CRT invalid parameter 00BF6713 (ecx as the exe leaves it: column, or the grid size), as the exe.
 template <class M> uint32_t az_endload_41e000(M& m, uint32_t t, const uint32_t*) {
-    m.w32(t + 0x10, m.u32(0xCE38B8));
+    m.w32(t + 0x10, m.u32(::game::exe::var::rdata::rdata_CE38B8));
     if (m.u32(t + 0xC) == 0) return 0;
     uint32_t h = m.u32(t + 8), s = m.u32(h);
-    if (s == h) m.call(0xBF6713, t);
+    if (s == h) m.call(::game::exe::fn::crt::invalidParameter, t);
     uint32_t e = m.u32(s + 8);
     int32_t n = (int32_t)m.u32(e + 8);
     if (n <= 0) return 0;
@@ -101,8 +101,8 @@ template <class M> uint32_t az_endload_41e000(M& m, uint32_t t, const uint32_t*)
             int32_t y = c < 0 ? 0 : (c > lim ? lim : c);
             uint32_t idx = (uint32_t)w * (uint32_t)y + (uint32_t)x;
             uint32_t base = m.u32(e + 0x1C);
-            if (!base) m.call(0xBF6713, (uint32_t)y);                         // ecx = clamped column
-            else if (!(idx < m.u32(e + 0x20) - base)) m.call(0xBF6713, m.u32(e + 0x20) - base);   // ecx = size
+            if (!base) m.call(::game::exe::fn::crt::invalidParameter, (uint32_t)y);                         // ecx = clamped column
+            else if (!(idx < m.u32(e + 0x20) - base)) m.call(::game::exe::fn::crt::invalidParameter, m.u32(e + 0x20) - base);   // ecx = size
             uint32_t b = m.u8(m.u32(e + 0x1C) + idx);
             float v = (float)xm_mul(m, (double)b, m.f32(e + 0x10));
             float cur = q(m.u32(t + 0x10));
@@ -127,13 +127,13 @@ template <class M> uint32_t az_distdir_41aea0(M& m, uint32_t z, const uint32_t* 
     float lo1 = (float)xr_sub(m, (double)b1, mg);
     float hi1 = (float)xm_add(m, mg, b3);
     float x = q(m.u32(P));
-    if (!(x >= lo0) || !(hi0 > x)) return a3::x87_pass(m.u32(0xD7A248));
+    if (!(x >= lo0) || !(hi0 > x)) return a3::x87_pass(m.u32(::game::exe::var::rdata::rdata_D7A248));
     float y = q(m.u32(P + 4));
-    if (!(y >= lo1) || !(hi1 > y)) return a3::x87_pass(m.u32(0xD7A248));
-    if ((uint8_t)m.call(0x416B50, z, {P})) {
+    if (!(y >= lo1) || !(hi1 > y)) return a3::x87_pass(m.u32(::game::exe::var::rdata::rdata_D7A248));
+    if ((uint8_t)m.call(::game::exe::fn::ai::BSP_AvoidZone_ContainsPoint, z, {P})) {
         uint32_t L18 = m.local(8), L58 = m.local(16), slot = m.local(4);
         m.w32(slot, a3::fbits(y));
-        m.call(0x416F30, z, {P, L18, L58, slot, 0x3F800000u});
+        m.call(::game::exe::fn::ai::BSP_AvoidZone_ClosestOffsetBoundaryPoint, z, {P, L18, L58, slot, 0x3F800000u});
         uint32_t cx = m.u32(L18), cy = m.u32(L18 + 4);
         m.w32(O, cx);
         m.w32(O + 4, cy);
@@ -141,14 +141,14 @@ template <class M> uint32_t az_distdir_41aea0(M& m, uint32_t z, const uint32_t* 
         m.w32(O, a3::fbits(dx));
         float dy = (float)xm_sub(m, dq(cy), m.f32(P + 4));
         m.w32(O + 4, a3::fbits(dy));
-        double r = (double)q(a3::fbits(m.callf(0x419260, O)));
+        double r = (double)q(a3::fbits(m.callf(::game::exe::fn::other::BSP_Vector2f_ReciprocalLength, O)));
         float nx = (float)xr_mul(m, (double)dx, r);
         float ny = (float)xm_mul(m, r, dy);
         m.w32(O, a3::fbits(nx));
         m.w32(O + 4, a3::fbits(ny));
         return 0;
     }
-    uint32_t best = m.u32(0xD7A248);
+    uint32_t best = m.u32(::game::exe::var::rdata::rdata_D7A248);
     uint32_t S = m.local(16), Lc = m.local(8);
     uint32_t it = m.u32(z);
     uint32_t pp = m.u32(it + m.u32(z + 4) * 4 - 4);
@@ -157,15 +157,15 @@ template <class M> uint32_t az_distdir_41aea0(M& m, uint32_t z, const uint32_t* 
         uint32_t e = m.u32(it);
         uint32_t cx = m.u32(e), cy = m.u32(e + 4);
         m.w32(S, px); m.w32(S + 4, py); m.w32(S + 8, cx); m.w32(S + 12, cy);
-        uint32_t d = a3::x87_pass(a3::fbits(m.callrf(0x419AB0, S, S + 8, {P})));
+        uint32_t d = a3::x87_pass(a3::fbits(m.callrf(::game::exe::fn::other::BSP_Segment2f_PointDistance, S, S + 8, {P})));
         if (a3::bitsf(best) > a3::bitsf(d)) {
             best = d;
-            uint32_t ep = m.call(0x4F4B50, S, {Lc, P});
+            uint32_t ep = m.call(::game::exe::fn::other::BSP_Segment2f_ClampedClosestPoint, S, {Lc, P});
             float dx = (float)xm_sub(m, dq(m.u32(P)), m.f32(ep));
             float dy = (float)xm_sub(m, dq(m.u32(P + 4)), m.f32(ep + 4));
             m.w32(O, a3::fbits(dx));
             m.w32(O + 4, a3::fbits(dy));
-            double r = (double)q(a3::fbits(m.callf(0x419260, O)));
+            double r = (double)q(a3::fbits(m.callf(::game::exe::fn::other::BSP_Vector2f_ReciprocalLength, O)));
             m.w32(O, a3::fbits((float)xm_mul(m, r, dx)));
             m.w32(O + 4, a3::fbits((float)xm_mul(m, r, dy)));
         }
@@ -180,14 +180,14 @@ template <class M> uint32_t az_distdir_41aea0(M& m, uint32_t z, const uint32_t* 
 // >= K D7A24C -> cur, else lerp), C = closest point; the nearest C (squared distance < best, start K D7A248) is moved
 // along lerp(prev.n, cur.n, t) * s (when s != 0) and written out with the edge and the clamp flag.
 template <class M> uint32_t az_closestoff_416f30(M& m, uint32_t t, const uint32_t* a) {
-    uint32_t best = m.u32(0xD7A248);
+    uint32_t best = m.u32(::game::exe::var::rdata::rdata_D7A248);
     uint32_t pv = m.u32(t) + m.u32(t + 4) * 4 - 4;       // ebp: slot of the previous record
     uint32_t it = m.u32(t);
     if (it == m.u32(t) + m.u32(t + 4) * 4) return 0;
     double s = dq(a[4]);
     uint32_t sraw = a[4];
     const double one = 1.0;
-    uint32_t K = m.u32(0xD7A24C);
+    uint32_t K = m.u32(::game::exe::var::rdata::rdata_D7A24C);
     for (;;) {
         uint32_t P = a[0];
         double px = dq(m.u32(P));
@@ -278,24 +278,24 @@ template <class M> uint32_t az_slacktan_41b290(M& m, uint32_t z, const uint32_t*
     if (!(x >= lo0) || !(hi0 > x)) { m.w8(O + 8, 0); return 0; }
     float y = q(m.u32(P + 4));
     if (!(y >= lo1) || !(hi1 > y)) { m.w8(O + 8, 0); return 0; }
-    uint8_t in = (uint8_t)m.call(0x416B50, z, {P});
+    uint8_t in = (uint8_t)m.call(::game::exe::fn::ai::BSP_AvoidZone_ContainsPoint, z, {P});
     uint32_t C = m.local(8), E = m.local(16), slot = m.local(4);
     m.w32(slot, a3::fbits(y));
-    m.call(0x416F30, z, {P, C, E, slot, 0});
+    m.call(::game::exe::fn::ai::BSP_AvoidZone_ClosestOffsetBoundaryPoint, z, {P, C, E, slot, 0});
     float dx = (float)xm_sub(m, dq(m.u32(P)), m.f32(C));
     float dy = (float)xm_sub(m, dq(m.u32(P + 4)), m.f32(C + 4));
     double xx = xr_mul(m, (double)dx, (double)dx);
     double yy = xr_mul(m, (double)dy, (double)dy);
     float d2 = (float)xr_add(m, yy, xx);
     float len = 0.0f;
-    if ((double)d2 > m.f64(0xCE3820)) {
-        m.call(0xBF7030, 0);
+    if ((double)d2 > m.f64(::game::exe::var::rdata::rdata_CE3820)) {
+        m.call(::game::exe::fn::libcrt::sqrt, 0);
         len = (float)std::sqrt((double)d2);
     }
     float nx = (float)xr_div2(m, (double)dx, (double)len);
     float ny = (float)xr_div2(m, (double)dy, (double)len);
     if (in) {
-        double k = m.f64(0xD7A250);
+        double k = m.f64(::game::exe::var::rdata::rdata_D7A250);
         nx = (float)xr_mul(m, (double)nx, k);
         ny = (float)xr_mul(m, (double)ny, k);
         len = q(a3::fbits((float)xr_mul(m, (double)len, k)));
@@ -307,9 +307,9 @@ template <class M> uint32_t az_slacktan_41b290(M& m, uint32_t z, const uint32_t*
     m.w8(O + 8, 1);
     float g = (float)xr_sub(m, mv, (double)len);
     float nxg = (float)xr_mul(m, (double)nx, (double)g);
-    float K = m.f32(0xD7A208);
+    float K = m.f32(::game::exe::var::rdata::rdata_D7A208);
     // subss NaN rule: first operand's NaN wins, then the second's (quieted)
-    uint32_t o4 = (K != K) ? (m.u32(0xD7A208) | 0x400000u)
+    uint32_t o4 = (K != K) ? (m.u32(::game::exe::var::rdata::rdata_D7A208) | 0x400000u)
                 : (nxg != nxg) ? (a3::fbits(nxg) | 0x400000u) : a3::fbits(K - nxg);
     m.w32(O + 4, o4);
     m.w32(O, a3::fbits((float)xm_mul(m, (double)g, ny)));
@@ -321,10 +321,10 @@ template <class M> uint32_t az_slacktan_41b290(M& m, uint32_t z, const uint32_t*
 template <class M> inline void az_vgrow(M& m, uint32_t t, uint32_t c) {
     m.w32(t + 8, c);
     uint64_t by = (uint64_t)c * 4;
-    uint32_t nb = m.call(0xBF55BE, 0, {by > 0xFFFFFFFFull ? 0xFFFFFFFFu : (uint32_t)by});
+    uint32_t nb = m.call(::game::exe::fn::memory::takeBytes, 0, {by > 0xFFFFFFFFull ? 0xFFFFFFFFu : (uint32_t)by});
     if (m.u32(t)) {
         for (uint32_t i = 0; i < m.u32(t + 4); ++i) m.w32(nb + 4 * i, m.u32(m.u32(t) + 4 * i));
-        m.call(0xBF6989, 0, {m.u32(t)});
+        m.call(::game::exe::fn::crt::free, 0, {m.u32(t)});
     }
     m.w32(t, nb);
 }
@@ -342,7 +342,7 @@ template <class M> uint32_t az_copyctor_41a030(M& m, uint32_t t, const uint32_t*
     if (n > m.u32(t + 8)) az_vgrow(m, t, n);
     m.w32(t + 4, n);
     for (uint32_t it = m.u32(s); it != m.u32(s) + m.u32(s + 4) * 4; it += 4) {
-        uint32_t p = m.call(0xBF681B, 0, {0x24});
+        uint32_t p = m.call(::game::exe::fn::crt::newMemory, 0, {0x24});
         if (p) {
             uint32_t c = m.u32(it);
             for (uint32_t k = 0; k < 9; ++k) m.w32(p + 4 * k, a3::x87_pass(m.u32(c + 4 * k)));

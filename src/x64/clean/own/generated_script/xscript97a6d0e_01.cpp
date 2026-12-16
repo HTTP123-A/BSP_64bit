@@ -24,7 +24,7 @@ void ExitZoneSubscription_Destruct(ExitZoneSubscription* self) {
 }
 
 x32::Rep rows[] = {
-    {0x97A6D0, "auto_script", "ExitZoneSubscription_Destruct", GAME_MEMBER(ExitZoneSubscription_Destruct)},
+    {EXE_ROW(fn::script::ExitZoneSubscription_Destruct), "auto_script", "ExitZoneSubscription_Destruct", GAME_MEMBER(ExitZoneSubscription_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

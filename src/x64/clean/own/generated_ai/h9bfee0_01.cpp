@@ -822,7 +822,7 @@ void BotStateFollow_SteerGeometry(BotStateFollow* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9BFEE0, "auto_ai", "BotStateFollow_SteerGeometry", GAME_MEMBER(BotStateFollow_SteerGeometry)},
+    {EXE_ROW(fn::ai::BotStateFollow_SteerGeometry), "auto_ai", "BotStateFollow_SteerGeometry", GAME_MEMBER(BotStateFollow_SteerGeometry)},
 };
 const bool installed = install(rows);
 }  // namespace

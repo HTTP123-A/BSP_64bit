@@ -5,27 +5,27 @@
 #include "xai9bb820e_types.h"
 
 namespace game::xai9bb820e {
-constexpr u32 kTable_BotTaskBarrelRoll = 0xD206D0;   // table of functions
-constexpr u32 kTable_BotTaskFlikFlak = 0xD20748;   // table of functions
-constexpr u32 kTable_BotTaskSplitS = 0xD207C0;   // table of functions
-constexpr u32 kTable_BotTaskTightTurn = 0xD205E0;   // table of functions
-constexpr u32 kText_barrelRollSpeed = 0xD20374;   // "barrelRollSpeed"
-constexpr u32 kText_barrelroll = 0xD2073C;   // "barrelroll"
-constexpr u32 kText_left = 0xD20368;   // "left"
-constexpr u32 kText_sign = 0xD20830;   // "sign"
-constexpr u32 kText_spd = 0xD09548;   // "spd"
-constexpr u32 kText_split_s = 0xD20828;   // "split s"
-constexpr u32 kText_stage = 0xD20474;   // "stage"
-constexpr u32 kText_started = 0xD20348;   // "started"
-constexpr u32 kText_timer = 0xD06BE4;   // "timer"
+constexpr u32 kTable_BotTaskBarrelRoll = game::exe::var::rdata::rdata_D206D0;   // table of functions
+constexpr u32 kTable_BotTaskFlikFlak = game::exe::var::rdata::rdata_D20748;   // table of functions
+constexpr u32 kTable_BotTaskSplitS = game::exe::var::rdata::rdata_D207C0;   // table of functions
+constexpr u32 kTable_BotTaskTightTurn = game::exe::var::rdata::rdata_D205E0;   // table of functions
+constexpr u32 kText_barrelRollSpeed = game::exe::var::text::barrelRollSpeed;   // "barrelRollSpeed"
+constexpr u32 kText_barrelroll = game::exe::var::text::barrelroll;   // "barrelroll"
+constexpr u32 kText_left = game::exe::var::text::left;   // "left"
+constexpr u32 kText_sign = game::exe::var::text::sign;   // "sign"
+constexpr u32 kText_spd = game::exe::var::text::spd;   // "spd"
+constexpr u32 kText_split_s = game::exe::var::text::split_s;   // "split s"
+constexpr u32 kText_stage = game::exe::var::text::stage;   // "stage"
+constexpr u32 kText_started = game::exe::var::text::started;   // "started"
+constexpr u32 kText_timer = game::exe::var::text::timer;   // "timer"
 namespace exe {
-inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, 0x99C6F0, self, {a1, a2}); }
-inline s32 BotTask_ConstructBaseFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0099C8B0, 0x99C8B0, self, {a1, a2, a3}); }
-inline s32 BotTask_SaveBase(Word self, Word a1) { return callVia<s32>(k3_0099D060, 0x99D060, self, {a1}); }
-inline s32 BotTaskConditioned_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BA830, 0x9BA830, self, {a1, a2}); }
-inline s32 BotTaskPullUp_Construct(Word self, Word a1, Word a2) { return call<s32>(0x9BAFC0, self, {a1, a2}); }
-inline s32 BotTaskPullUp_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BB180, 0x9BB180, self, {a1, a2}); }
-inline BotTaskFlikFlak* BotTaskFlikFlak_Construct(Word self, Word a1, Word a2) { return callVia<BotTaskFlikFlak*>(k3_009BB910, 0x9BB910, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
+inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, game::exe::fn::ai::BSP_BotTask_ConstructBase, self, {a1, a2}); }
+inline s32 BotTask_ConstructBaseFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0099C8B0, game::exe::fn::ai::BSP_BotTask_ConstructBaseFromStream, self, {a1, a2, a3}); }
+inline s32 BotTask_SaveBase(Word self, Word a1) { return callVia<s32>(k3_0099D060, game::exe::fn::ai::BSP_BotTask_SaveBase, self, {a1}); }
+inline s32 BotTaskConditioned_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BA830, game::exe::fn::ai::BSP_BotTaskConditioned_ConstructFromStream, self, {a1, a2}); }
+inline s32 BotTaskPullUp_Construct(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ai::BSP_BotTaskPullUp_Construct, self, {a1, a2}); }
+inline s32 BotTaskPullUp_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BB180, game::exe::fn::ai::BSP_BotTaskPullUp_ConstructFromStream, self, {a1, a2}); }
+inline BotTaskFlikFlak* BotTaskFlikFlak_Construct(Word self, Word a1, Word a2) { return callVia<BotTaskFlikFlak*>(k3_009BB910, game::exe::fn::weapons::BSP_BotTaskFlikFlak_Construct, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
 }
 }

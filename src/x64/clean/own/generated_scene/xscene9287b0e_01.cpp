@@ -12,7 +12,7 @@ void GameEntity_Destruct(GameEntity* self) {
     self->field_24 = kTable_GameEntity__;
     self->field_170 = kTable_GameEntity___;
     const s32 value_174 = self->field_174;
-    auto* entityIdTable = u16(value_174) < g_F89A10 ? pointer<EntityIdTable>(0xF89A08) : pointer<EntityIdTable>(0xF89A5C);
+    auto* entityIdTable = u16(value_174) < g_F89A10 ? pointer<EntityIdTable>(game::exe::var::mission::entityIds) : pointer<EntityIdTable>(game::exe::var::mission::otherEntityIds);
     exe::EntityIdTable_Release(entityIdTable, value_174);
     self->field_178.destroy();
     exe::Entity_DestructBase(self);
@@ -65,10 +65,10 @@ void SEntity_DefaultInitSlotA4(Landscape* self) {
     String string2{};
     string2.length = 0;
     string2.characters.address = 0;
-    exe::LuaReader_ReadFieldOrDefault(&luaReader, 0, kText_thinkFunction, 0, &string2, 0, 0xce3a0c);
+    exe::LuaReader_ReadFieldOrDefault(&luaReader, 0, kText_thinkFunction, 0, &string2, 0, s32(game::exe::var::strings::empty));
     if (string2.length != 0) {
         s32 characters = string2.characters.address;
-        if (characters == 0) characters = 0xf89ac8;
+        if (characters == 0) characters = game::exe::var::data::data_F89AC8;
         exe::Entity_SetThinkScriptName(self, characters);
     }
     local.field_10 = bitsOf(0.0f);
@@ -199,7 +199,7 @@ void function_930150() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -434,18 +434,18 @@ void Simple3dScene_Init(Simple3dScene* self) {
 void enter_9291D0(Cpu& c) { enterPrivate(c, 1, [&] { return EntityInvokeThinkOnce(incoming<BSP*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9287B0, "auto_scene", "GameEntity_Destruct", GAME_MEMBER(GameEntity_Destruct)},
-    {0x9291D0, "auto_scene", "EntityInvokeThinkOnce", enter_9291D0},
-    {0x9295B0, "auto_scene", "SEntity_DefaultInitSlotA4", GAME_MEMBER(SEntity_DefaultInitSlotA4)},
-    {0x929C80, "auto_scene", "EntityAttachAndRegister", GAME_MEMBER(EntityAttachAndRegister)},
-    {0x929CB0, "auto_scene", "TickableGameEntity_PlaceStepPose", GAME_MEMBER(TickableGameEntity_PlaceStepPose)},
-    {0x929D70, "auto_scene", "EntityDetachAndKill", GAME_MEMBER(EntityDetachAndKill)},
-    {0x929E30, "auto_scene", "EntityShutdownOnce", GAME_MEMBER(EntityShutdownOnce)},
-    {0x92D620, "auto_scene", "MotionProxySyncTransform", GAME_MEMBER(MotionProxySyncTransform)},
-    {0x930150, "auto_scene", "function_930150", GAME_STDCALL(function_930150)},
-    {0x93CB10, "auto_scene", "Simple3dScene_Construct", GAME_MEMBER(Simple3dScene_Construct)},
-    {0x93CC20, "auto_scene", "Simple3dScene_Release", GAME_MEMBER(Simple3dScene_Release)},
-    {0x93CCC0, "auto_scene", "Simple3dScene_Init", GAME_MEMBER(Simple3dScene_Init)},
+    {EXE_ROW(fn::units::endEntity), "auto_scene", "GameEntity_Destruct", GAME_MEMBER(GameEntity_Destruct)},
+    {s32(game::exe::fn::script::thinkCall), "auto_scene", "EntityInvokeThinkOnce", enter_9291D0},
+    {EXE_ROW(fn::app::SEntity_DefaultInitSlotA4), "auto_scene", "SEntity_DefaultInitSlotA4", GAME_MEMBER(SEntity_DefaultInitSlotA4)},
+    {EXE_ROW(fn::scene::EntityAttachAndRegister), "auto_scene", "EntityAttachAndRegister", GAME_MEMBER(EntityAttachAndRegister)},
+    {EXE_ROW(fn::scene::TickableGameEntity_PlaceStepPose), "auto_scene", "TickableGameEntity_PlaceStepPose", GAME_MEMBER(TickableGameEntity_PlaceStepPose)},
+    {EXE_ROW(fn::other::BSP_EntityDetachAndKill), "auto_scene", "EntityDetachAndKill", GAME_MEMBER(EntityDetachAndKill)},
+    {EXE_ROW(fn::scene::EntityShutdownOnce), "auto_scene", "EntityShutdownOnce", GAME_MEMBER(EntityShutdownOnce)},
+    {EXE_ROW(fn::hullBody::movePart), "auto_scene", "MotionProxySyncTransform", GAME_MEMBER(MotionProxySyncTransform)},
+    {EXE_ROW(fn::scene::function_930150), "auto_scene", "function_930150", GAME_STDCALL(function_930150)},
+    {EXE_ROW(fn::other::BSP_Simple3dScene_Construct), "auto_scene", "Simple3dScene_Construct", GAME_MEMBER(Simple3dScene_Construct)},
+    {EXE_ROW(fn::simple3dScene::release), "auto_scene", "Simple3dScene_Release", GAME_MEMBER(Simple3dScene_Release)},
+    {EXE_ROW(fn::app::BSP_Simple3dScene_Init), "auto_scene", "Simple3dScene_Init", GAME_MEMBER(Simple3dScene_Init)},
 };
 extern "C" const x32::Fn k3a_00929D70 = GAME_MEMBER(EntityDetachAndKill); extern "C" void k3_00929D70(x32::Cpu& c) { k3a_00929D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093CB10 = GAME_MEMBER(Simple3dScene_Construct); extern "C" void k3_0093CB10(x32::Cpu& c) { k3a_0093CB10(c); }   // K3 direct target

@@ -87,7 +87,7 @@ void AwardTracker_DropMissionSeenHint(AwardTracker* self, Object_3* name) {
 }
 
 x32::Rep rows[] = {
-    {0x68EE00, "auto_menu", "AwardTracker_DropMissionSeenHint", GAME_MEMBER(AwardTracker_DropMissionSeenHint)},
+    {EXE_ROW(fn::script::BSP_AwardTracker_DropMissionSeenHint), "auto_menu", "AwardTracker_DropMissionSeenHint", GAME_MEMBER(AwardTracker_DropMissionSeenHint)},
 };
 const bool installed = install(rows);
 }  // namespace

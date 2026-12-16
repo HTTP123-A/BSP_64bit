@@ -58,8 +58,8 @@ void LandVehicleClass_BindModel(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x746E65, "auto_mixed", "sub_746E65", enter_746E65},
-    {0x74DA10, "auto_mixed", "LandVehicleClass_BindModel", GAME_MEMBER(LandVehicleClass_BindModel)},
+    {s32(game::exe::fn::shared::fn_746E65), "auto_mixed", "sub_746E65", enter_746E65},
+    {EXE_ROW(fn::mixed::LandVehicleClass_BindModel), "auto_mixed", "LandVehicleClass_BindModel", GAME_MEMBER(LandVehicleClass_BindModel)},
 };
 const bool installed = install(rows);
 }  // namespace

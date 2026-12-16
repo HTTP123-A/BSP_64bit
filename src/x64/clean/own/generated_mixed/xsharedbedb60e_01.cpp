@@ -36,7 +36,7 @@ void function_C2F3E0(s32 extra) {
         auto* strrchr = exe::strrchr(local, local, 92);
         if (strrchr) {
             *strrchr = 0;
-            exe::function_A6A820(extra, exe::function_A67810(extra, -1, 0), 0xd76310, local);
+            exe::function_A6A820(extra, exe::function_A67810(extra, -1, 0), s32(game::exe::var::rdata::rdata_D76310), local);
             exe::function_A67430(extra, -2);
             return;
         }
@@ -105,14 +105,14 @@ void enter_C2F600(Cpu& c) {
     edi = ecx;
     ebx = eax;
     esi = edi;
-    enter(c, entry - 0x10, 0xC2F520u, 0xC2F611u);
+    enter(c, entry - 0x10, game::exe::fn::shared::fn_C2F520, game::exe::fn::shared::fn_C2F600 + 0x11);
     esi = eax;
     if (memory<u32>(esi) != 0) goto atC2F63A;
     word14 = ebx;
-    enter(c, entry - 0x14, memory<u32>(0xCE2164u), 0xC2F61Fu);
+    enter(c, entry - 0x14, memory<u32>(game::exe::var::import::kernel32_LoadLibraryA), game::exe::fn::shared::fn_C2F600 + 0x1F);
     ebx = eax;
     if (ebx != 0) goto atC2F62A;
-    enter(c, entry - 0x10, 0xC2F470u, 0xC2F62Au);
+    enter(c, entry - 0x10, game::exe::fn::shared::fn_C2F470, game::exe::fn::shared::fn_C2F600 + 0x2A);
 atC2F62A:
     { const u32 result = u32(ebx); zero = result == 0; }
     memory<u32>(esi) = ebx;
@@ -128,9 +128,9 @@ atC2F63A:
     esi = memory<u32>(esi);
     word14 = eax;
     word18 = esi;
-    enter(c, entry - 0x18, memory<u32>(0xCE20F4u), 0xC2F647u);
+    enter(c, entry - 0x18, memory<u32>(game::exe::var::import::kernel32_GetProcAddress), game::exe::fn::shared::fn_C2F600 + 0x47);
     if (eax != 0) goto atC2F65C;
-    enter(c, entry - 0x10, 0xC2F470u, 0xC2F650u);
+    enter(c, entry - 0x10, game::exe::fn::shared::fn_C2F470, game::exe::fn::shared::fn_C2F600 + 0x50);
     edi = word10;
     esi = wordC;
     eax = 2;
@@ -141,7 +141,7 @@ atC2F65C:
     word14 = 0;
     edx = eax;
     ecx = edi;
-    enter(c, entry - 0x14, 0xA67B20u, 0xC2F667u);
+    enter(c, entry - 0x14, game::exe::fn::other::fn_A67B20, game::exe::fn::shared::fn_C2F600 + 0x67);
     edi = word10;
     esi = wordC;
     eax = 0;
@@ -174,15 +174,15 @@ Object_4* function_C2F710(Object_4* object, s32 arg1) {
 
 // C2F780
 void* function_C2F780(s32 extra, s32 extra2, s32 arg1) {
-    void* result = pointer<void>(exe::function_A6A820(extra2, arg1, 0xce3a70, 0xce7894));
+    void* result = pointer<void>(exe::function_A6A820(extra2, arg1, s32(game::exe::var::strings::dot), s32(game::exe::var::rdata::rdata_CE7894)));
     exe::function_A67C40(extra2, -10001, extra);
     Object_4* result2 = pointer<Object_4>(exe::function_A67810(extra2, -1, 0));
     if (!result2) exe::function_A698B0(extra2, kText_package_s_must_be_a_string);
-    exe::function_A67A50(extra2, 0xce3a0c);
+    exe::function_A67A50(extra2, s32(game::exe::var::strings::empty));
     auto* result3 = exe::function_C2F710(result2, extra2);
     while (result3) {
-        void* result4 = pointer<void>(exe::function_A6A820(extra2, exe::function_A67810(extra2, -1, 0), 0xd5809c, result));
-        const s32 fopen = exe::fopen(result4, 0xd579b8);
+        void* result4 = pointer<void>(exe::function_A6A820(extra2, exe::function_A67810(extra2, -1, 0), s32(game::exe::var::rdata::rdata_D5809C), result));
+        const s32 fopen = exe::fopen(result4, s32(game::exe::var::rdata::rdata_D579B8));
         if (fopen != 0) {
             exe::function_BF8081(fopen);
             return result4;
@@ -203,18 +203,18 @@ void enter_C2F710(Cpu& c) { enterPrivate(c, 1, [&] { return function_C2F710(inco
 void enter_C2F780(Cpu& c) { enterPrivate(c, 1, [&] { return function_C2F780(incoming<s32>(c.eax), incoming<s32>(c.esi), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xBEDB60, "auto_mixed", "FrameClock_DisableFixedCounter", GAME_MEMBER(FrameClock_DisableFixedCounter)},
-    {0xBEDFA0, "auto_mixed", "FrameClockBase_DestroyThunk", GAME_MEMBER(FrameClockBase_DestroyThunk)},
-    {0xBEE060, "auto_mixed", "FrameClock_GetPrevious", GAME_MEMBER(FrameClock_GetPrevious)},
-    {0xBEE110, "auto_mixed", "FrameClock_ScalarDelete", GAME_MEMBER(FrameClock_ScalarDelete)},
-    {0xC2F3E0, "auto_mixed", "function_C2F3E0", enter_C2F3E0},
-    {0xC2F470, "auto_mixed", "function_C2F470", enter_C2F470},
-    {0xC2F520, "auto_mixed", "function_C2F520", enter_C2F520},
-    {0xC2F5D0, "auto_mixed", "function_C2F5D0", GAME_MEMBER(function_C2F5D0)},
-    {0xC2F600, "auto_mixed", "sub_C2F600", enter_C2F600},
-    {0xC2F670, "auto_mixed", "function_C2F670", GAME_MEMBER(function_C2F670)},
-    {0xC2F710, "auto_mixed", "function_C2F710", enter_C2F710},
-    {0xC2F780, "auto_mixed", "function_C2F780", enter_C2F780},
+    {EXE_ROW(fn::mixed::FrameClock_DisableFixedCounter), "auto_mixed", "FrameClock_DisableFixedCounter", GAME_MEMBER(FrameClock_DisableFixedCounter)},
+    {EXE_ROW(fn::mixed::FrameClockBase_DestroyThunk), "auto_mixed", "FrameClockBase_DestroyThunk", GAME_MEMBER(FrameClockBase_DestroyThunk)},
+    {EXE_ROW(fn::mixed::FrameClock_GetPrevious), "auto_mixed", "FrameClock_GetPrevious", GAME_MEMBER(FrameClock_GetPrevious)},
+    {EXE_ROW(fn::mixed::FrameClock_ScalarDelete), "auto_mixed", "FrameClock_ScalarDelete", GAME_MEMBER(FrameClock_ScalarDelete)},
+    {s32(game::exe::fn::shared::fn_C2F3E0), "auto_mixed", "function_C2F3E0", enter_C2F3E0},
+    {s32(game::exe::fn::shared::fn_C2F470), "auto_mixed", "function_C2F470", enter_C2F470},
+    {s32(game::exe::fn::shared::fn_C2F520), "auto_mixed", "function_C2F520", enter_C2F520},
+    {EXE_ROW(fn::shared::fn_C2F5D0), "auto_mixed", "function_C2F5D0", GAME_MEMBER(function_C2F5D0)},
+    {s32(game::exe::fn::shared::fn_C2F600), "auto_mixed", "sub_C2F600", enter_C2F600},
+    {EXE_ROW(fn::mixed::function_C2F670), "auto_mixed", "function_C2F670", GAME_MEMBER(function_C2F670)},
+    {s32(game::exe::fn::shared::fn_C2F710), "auto_mixed", "function_C2F710", enter_C2F710},
+    {s32(game::exe::fn::shared::fn_C2F780), "auto_mixed", "function_C2F780", enter_C2F780},
 };
 const bool installed = install(rows);
 }  // namespace

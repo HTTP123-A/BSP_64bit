@@ -130,17 +130,17 @@ void CameraMover_SetTarget(CameraMover* self, EntityPose* unit2) {
 }
 
 x32::Rep rows[] = {
-    {0x42AA00, "auto_camera_and_input", "Camera_SetAngles", GAME_MEMBER(Camera_SetAngles)},
-    {0x42AE20, "auto_camera_and_input", "Vector3f_DivideScalarTo", GAME_MEMBER(Vector3f_DivideScalarTo)},
-    {0x42AEE0, "auto_camera_and_input", "Vector3f_SubtractInPlace", GAME_MEMBER(Vector3f_SubtractInPlace)},
-    {0x42B220, "auto_camera_and_input", "Vector3f_Dot", GAME_REGISTERS(Vector3f_Dot)},
-    {0x42B450, "auto_camera_and_input", "Matrix_SetRotationXNegated", GAME_MEMBER(Matrix_SetRotationXNegated)},
-    {0x42B680, "auto_camera_and_input", "Matrix_Assign", GAME_MEMBER(Matrix_Assign)},
-    {0x42C450, "auto_camera_and_input", "CameraMover_ClampZoom", GAME_MEMBER(CameraMover_ClampZoom)},
-    {0x42C4C0, "auto_camera_and_input", "CameraMover_SetShake", GAME_MEMBER(CameraMover_SetShake)},
-    {0x42CD00, "auto_camera_and_input", "Camera_GetEyeOffset", GAME_MEMBER(Camera_GetEyeOffset)},
-    {0x42E3D0, "auto_camera_and_input", "CameraMover_FrustumContainsPoint", GAME_MEMBER(CameraMover_FrustumContainsPoint)},
-    {0x42F650, "auto_camera_and_input", "CameraMover_SetTarget", GAME_MEMBER(CameraMover_SetTarget)},
+    {EXE_ROW(fn::camera::BSP_Camera_SetAngles), "auto_camera_and_input", "Camera_SetAngles", GAME_MEMBER(Camera_SetAngles)},
+    {EXE_ROW(fn::other::BSP_Vector3f_DivideScalarTo), "auto_camera_and_input", "Vector3f_DivideScalarTo", GAME_MEMBER(Vector3f_DivideScalarTo)},
+    {EXE_ROW(fn::other::BSP_Vector3f_SubtractInPlace), "auto_camera_and_input", "Vector3f_SubtractInPlace", GAME_MEMBER(Vector3f_SubtractInPlace)},
+    {EXE_ROW(fn::other::BSP_Vector3f_Dot), "auto_camera_and_input", "Vector3f_Dot", GAME_REGISTERS(Vector3f_Dot)},
+    {EXE_ROW(fn::other::BSP_Matrix_SetRotationXNegated), "auto_camera_and_input", "Matrix_SetRotationXNegated", GAME_MEMBER(Matrix_SetRotationXNegated)},
+    {EXE_ROW(fn::other::BSP_Matrix_Assign_0042B680), "auto_camera_and_input", "Matrix_Assign", GAME_MEMBER(Matrix_Assign)},
+    {EXE_ROW(fn::camera::BSP_CameraMover_ClampZoom), "auto_camera_and_input", "CameraMover_ClampZoom", GAME_MEMBER(CameraMover_ClampZoom)},
+    {EXE_ROW(fn::camera::BSP_CameraMover_SetShake), "auto_camera_and_input", "CameraMover_SetShake", GAME_MEMBER(CameraMover_SetShake)},
+    {EXE_ROW(fn::camera::BSP_Camera_GetEyeOffset), "auto_camera_and_input", "Camera_GetEyeOffset", GAME_MEMBER(Camera_GetEyeOffset)},
+    {EXE_ROW(fn::camera_and_input::CameraMover_FrustumContainsPoint), "auto_camera_and_input", "CameraMover_FrustumContainsPoint", GAME_MEMBER(CameraMover_FrustumContainsPoint)},
+    {EXE_ROW(fn::ai::BSP_CameraMover_SetTarget), "auto_camera_and_input", "CameraMover_SetTarget", GAME_MEMBER(CameraMover_SetTarget)},
 };
 extern "C" const x32::Fn k3a_0042B450 = GAME_MEMBER(Matrix_SetRotationXNegated); extern "C" void k3_0042B450(x32::Cpu& c) { k3a_0042B450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042B680 = GAME_MEMBER(Matrix_Assign); extern "C" void k3_0042B680(x32::Cpu& c) { k3a_0042B680(c); }   // K3 direct target

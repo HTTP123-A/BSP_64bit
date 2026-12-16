@@ -16,11 +16,11 @@ void enter_A05552(Cpu& c) {
     setLow(eax, u8(eax) | 0xB0u);
     memory<u32>(esi - 0x3E) += ebx;
     setLow(eax, u8(eax) + 0);
-    x32::trap(c, 0xA0555Au); return;
+    x32::trap(c, game::exe::fn::shared::fn_A05552 + 0x8); return;
 }
 
 x32::Rep rows[] = {
-    {0xA05552, "auto_mixed", "sub_A05552", enter_A05552},
+    {s32(game::exe::fn::shared::fn_A05552), "auto_mixed", "sub_A05552", enter_A05552},
 };
 const bool installed = install(rows);
 }  // namespace

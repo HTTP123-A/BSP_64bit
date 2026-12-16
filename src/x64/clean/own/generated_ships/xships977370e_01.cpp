@@ -53,7 +53,7 @@ void WarningManager_ReportSubmarineDepthDamage(WarningManager* self, Unit* unit2
 }
 
 x32::Rep rows[] = {
-    {0x977370, "auto_ships", "WarningManager_ReportSubmarineDepthDamage", GAME_MEMBER(WarningManager_ReportSubmarineDepthDamage)},
+    {EXE_ROW(fn::ships::BSP_WarningManager_ReportSubmarineDepthDamage), "auto_ships", "WarningManager_ReportSubmarineDepthDamage", GAME_MEMBER(WarningManager_ReportSubmarineDepthDamage)},
 };
 const bool installed = install(rows);
 }  // namespace

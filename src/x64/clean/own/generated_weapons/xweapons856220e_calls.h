@@ -7,7 +7,7 @@
 namespace game::xweapons856220e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 TorpedoProjectile_Destruct(Word self) { return callVia<s32>(k3_008562A0, 0x8562A0, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 TorpedoProjectile_Destruct(Word self) { return callVia<s32>(k3_008562A0, game::exe::fn::weapons::BSP_TorpedoProjectile_Destruct, self); }
 }
 }

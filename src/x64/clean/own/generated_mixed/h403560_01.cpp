@@ -11,7 +11,7 @@ void vector_constructor_iterator(s32 thing, s32 size, s32 count, u32 constructor
 }
 
 x32::Rep rows[] = {
-    {0x403560, "auto_mixed", "vector_constructor_iterator", GAME_STDCALL(vector_constructor_iterator)},
+    {EXE_ROW(fn::shared::vector_constructor_iterator), "auto_mixed", "vector_constructor_iterator", GAME_STDCALL(vector_constructor_iterator)},
 };
 extern "C" const x32::Fn k3a_00403560 = GAME_STDCALL(vector_constructor_iterator); extern "C" void k3_00403560(x32::Cpu& c) { k3a_00403560(c); }   // K3 direct target
 const bool installed = install(rows);

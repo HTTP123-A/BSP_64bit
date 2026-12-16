@@ -12,7 +12,7 @@ s32 BotTask_MakeTorpedo(BotTask* self, s32 extra) {
 }
 
 x32::Rep rows[] = {
-    {0x9C8C70, "auto_ai", "BotTask_MakeTorpedo", GAME_REGISTERS(BotTask_MakeTorpedo)},
+    {EXE_ROW(fn::weapons::BSP_BotTask_MakeDiveBomb), "auto_ai", "BotTask_MakeTorpedo", GAME_REGISTERS(BotTask_MakeTorpedo)},
 };
 extern "C" const x32::Fn k3a_009C8C70 = GAME_REGISTERS(BotTask_MakeTorpedo); extern "C" void k3_009C8C70(x32::Cpu& c) { k3a_009C8C70(c); }   // K3 direct target
 const bool installed = install(rows);

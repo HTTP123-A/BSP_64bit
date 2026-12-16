@@ -1,6 +1,7 @@
 // xscene427eb0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene427eb0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene427eb0 {
 namespace {
@@ -146,7 +147,7 @@ Object_30* luaH_getnum(Object_28* self, s32 extra) {
     for (;;) {
         if (child_1C->field_18 == 3 && child_1C->field_10 == value) return child_1C;
         child_1C = child_1C->field_1C.get();
-        if (!child_1C) return pointer<Object_30>(0xD583A0);
+        if (!child_1C) return pointer<Object_30>(game::exe::var::rdata::rdata_D583A0);
     }
 }
 
@@ -157,7 +158,7 @@ Object_30* luaH_getstr(Object_28* self, Object_34* object) {
     for (;;) {
         if (child_1C->field_18 == 4 && part<s32>(child_1C->field_10, 0) == s32(addressOf(object))) return child_1C;
         child_1C = child_1C->field_1C.get();
-        if (!child_1C) return pointer<Object_30>(0xD583A0);
+        if (!child_1C) return pointer<Object_30>(game::exe::var::rdata::rdata_D583A0);
     }
 }
 
@@ -178,12 +179,12 @@ Object_30* luaH_get(Object_28* self, Object_32* object) {
             mainposition = mainposition->field_1C.get();
         } while (mainposition);
     }
-    return pointer<Object_30>(0xD583A0);
+    return pointer<Object_30>(game::exe::var::rdata::rdata_D583A0);
 }
 
 // A6FC70
 Object_13* newlstr(u32 extra, u32 extra2, Object_11* object, Object_17* object2) {
-    if (extra2 + 1 > 0xFFFFFFEDu) exe::luaM_toobig(object);
+    if (extra2 + 1 > u32(-19)) exe::luaM_toobig(object);
     auto* result = as<Object_13>(exe::luaM_realloc(object, 0, extra2 + 17));
     result->field_C = extra2;
     result->field_8 = extra;
@@ -481,9 +482,9 @@ RandomState* RandomThreads_GetState(RandomThreads* self) {
     const s32 result = call<s32>(imported(kImport_GetCurrentThreadId), 0);
     const s32 global_1090AEC = g_1090AEC;
     for (s32 i = 0; i < global_1090AEC; ++i) {
-        if (result == table_1090AC4[i]) return pointer<RandomState>(s32(addressOf(advance(self, i * 2))) * 2504 + 0x1090af0);
+        if (result == table_1090AC4[i]) return pointer<RandomState>(s32(addressOf(advance(self, i * 2))) * 2504 + game::exe::var::data::data_1090AF0);
     }
-    return pointer<RandomState>(0xE14748);
+    return pointer<RandomState>(game::exe::var::data::data_E14748);
 }
 
 // BD2F10
@@ -498,31 +499,35 @@ void enter_A6EDD0(Cpu& c) { enterPrivate(c, 0, [&] { return mainposition(incomin
 void enter_A6FC70(Cpu& c) { enterPrivate(c, 2, [&] { return newlstr(incoming<u32>(c.eax), incoming<u32>(c.edi), incomingArgument<Object_11*>(c, 0), incomingArgument<Object_17*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x427EB0, "lanec_scene", "EntityPose_GetWorldPositionRefreshed", enter_427EB0},
-    {0x7F6530, "lanec_scene", "GunPlatform_ArcRoutedStepDeltas", GAME_MEMBER(GunPlatform_ArcRoutedStepDeltas)},
-    {0xA6BAD0, "lanec_scene", "luaO_rawequalObj", GAME_REGISTERS(luaO_rawequalObj)},
-    {0xA6ED90, "lanec_scene", "hashnum", enter_A6ED90},
-    {0xA6EDD0, "lanec_scene", "mainposition", enter_A6EDD0},
-    {0xA6F460, "lanec_scene", "luaH_getnum", GAME_REGISTERS(luaH_getnum)},
-    {0xA6F4F0, "lanec_scene", "luaH_getstr", GAME_REGISTERS(luaH_getstr)},
-    {0xA6F530, "lanec_scene", "luaH_get", GAME_REGISTERS(luaH_get)},
-    {0xA6FC70, "lanec_scene", "newlstr", enter_A6FC70},
-    {0xA6FD10, "lanec_scene", "function_A6FD10", GAME_REGISTERS(function_A6FD10)},
-    {0xAFD9F0, "lanec_scene", "ParticleTemporary_Destroy", GAME_STDCALL(ParticleTemporary_Destroy)},
-    {0xB1BFA0, "lanec_scene", "RenderCommandQueue_GetCurrentContext", GAME_MEMBER(RenderCommandQueue_GetCurrentContext)},
-    {0xB21820, "lanec_scene", "D3D9Renderer_SetVertexShaderConstantsF", GAME_MEMBER(D3D9Renderer_SetVertexShaderConstantsF)},
-    {0xB218C0, "lanec_scene", "D3D9Renderer_SetPixelShaderConstantsF", GAME_MEMBER(D3D9Renderer_SetPixelShaderConstantsF)},
-    {0xB24460, "lanec_scene", "D3D9Renderer_SetRenderStateCached", GAME_MEMBER(D3D9Renderer_SetRenderStateCached)},
-    {0xB48DE0, "lanec_scene", "LogicalIndexStream_GetBaseIndex", GAME_MEMBER(LogicalIndexStream_GetBaseIndex)},
-    {0xB65BA0, "lanec_scene", "Plane_Transform", GAME_MEMBER(Plane_Transform)},
-    {0xB6DA30, "lanec_scene", "Transform_InvalidateValidDescendants", GAME_MEMBER(Transform_InvalidateValidDescendants)},
-    {0xB6FCB0, "lanec_scene", "Camera_GetViewMatrix", GAME_MEMBER(Camera_GetViewMatrix)},
-    {0xB855A0, "lanec_scene", "DrawSection_GetInstanceCount", GAME_MEMBER(DrawSection_GetInstanceCount)},
-    {0xBA2C20, "lanec_scene", "RandomState_NextU32", GAME_MEMBER(RandomState_NextU32)},
-    {0xBD2E60, "lanec_scene", "RandomState_UniformFloatRange", GAME_MEMBER(RandomState_UniformFloatRange)},
-    {0xBD2ED0, "lanec_scene", "RandomThreads_GetState", GAME_MEMBER(RandomThreads_GetState)},
-    {0xBD2F10, "lanec_scene", "Random_UniformFloatRange", GAME_MEMBER(Random_UniformFloatRange)},
+    {s32(game::exe::fn::entity::worldPosition), "lanec_scene", "EntityPose_GetWorldPositionRefreshed", enter_427EB0},
+    {EXE_ROW(fn::scene::GunPlatform_ArcRoutedStepDeltas), "lanec_scene", "GunPlatform_ArcRoutedStepDeltas", GAME_MEMBER(GunPlatform_ArcRoutedStepDeltas)},
+    {EXE_ROW(fn::script::luaO_rawequalObj), "lanec_scene", "luaO_rawequalObj", GAME_REGISTERS(luaO_rawequalObj)},
+    {s32(game::exe::fn::other::hashnum), "lanec_scene", "hashnum", enter_A6ED90},
+    {s32(game::exe::fn::other::mainposition), "lanec_scene", "mainposition", enter_A6EDD0},
+    {EXE_ROW(fn::script::luaH_getnum), "lanec_scene", "luaH_getnum", GAME_REGISTERS(luaH_getnum)},
+    {EXE_ROW(fn::script::luaH_getstr), "lanec_scene", "luaH_getstr", GAME_REGISTERS(luaH_getstr)},
+    {EXE_ROW(fn::script::luaH_get), "lanec_scene", "luaH_get", GAME_REGISTERS(luaH_get)},
+    {s32(game::exe::fn::other::newlstr), "lanec_scene", "newlstr", enter_A6FC70},
+    {EXE_ROW(fn::script::fn_A6FD10), "lanec_scene", "function_A6FD10", GAME_REGISTERS(function_A6FD10)},
+    {EXE_ROW(fn::scene::ParticleTemporary_Destroy), "lanec_scene", "ParticleTemporary_Destroy", GAME_STDCALL(ParticleTemporary_Destroy)},
+    {EXE_ROW(fn::scene::RenderCommandQueue_GetCurrentContext), "lanec_scene", "RenderCommandQueue_GetCurrentContext", GAME_MEMBER(RenderCommandQueue_GetCurrentContext)},
+    {EXE_ROW(fn::render::BSP_D3D9Renderer_SetVertexShaderConstantsF), "lanec_scene", "D3D9Renderer_SetVertexShaderConstantsF", GAME_MEMBER(D3D9Renderer_SetVertexShaderConstantsF)},
+    {EXE_ROW(fn::render::BSP_D3D9Renderer_SetPixelShaderConstantsF), "lanec_scene", "D3D9Renderer_SetPixelShaderConstantsF", GAME_MEMBER(D3D9Renderer_SetPixelShaderConstantsF)},
+    {EXE_ROW(fn::d3D9Renderer::setRenderStateCached), "lanec_scene", "D3D9Renderer_SetRenderStateCached", GAME_MEMBER(D3D9Renderer_SetRenderStateCached)},
+    {EXE_ROW(fn::scene::LogicalIndexStream_GetBaseIndex), "lanec_scene", "LogicalIndexStream_GetBaseIndex", GAME_MEMBER(LogicalIndexStream_GetBaseIndex)},
+    {EXE_ROW(fn::planes::BSP_Plane_Transform), "lanec_scene", "Plane_Transform", GAME_MEMBER(Plane_Transform)},
+    {EXE_ROW(fn::scene::forgetWorldPlace), "lanec_scene", "Transform_InvalidateValidDescendants", GAME_MEMBER(Transform_InvalidateValidDescendants)},
+    {EXE_ROW(fn::cameraInput::viewOfCamera), "lanec_scene", "Camera_GetViewMatrix", GAME_MEMBER(Camera_GetViewMatrix)},
+    {EXE_ROW(fn::scene::DrawSection_GetInstanceCount), "lanec_scene", "DrawSection_GetInstanceCount", GAME_MEMBER(DrawSection_GetInstanceCount)},
+    {EXE_ROW(fn::ocean::random), "lanec_scene", "RandomState_NextU32", GAME_MEMBER(RandomState_NextU32)},
+    {EXE_ROW(fn::other::BSP_RandomState_UniformFloatRange), "lanec_scene", "RandomState_UniformFloatRange", GAME_MEMBER(RandomState_UniformFloatRange)},
+    {EXE_ROW(fn::other::BSP_RandomThreads_GetState), "lanec_scene", "RandomThreads_GetState", GAME_MEMBER(RandomThreads_GetState)},
+    {EXE_ROW(fn::random::between), "lanec_scene", "Random_UniformFloatRange", GAME_MEMBER(Random_UniformFloatRange)},
 };
+extern "C" const x32::Fn k3a_00A6BAD0 = GAME_REGISTERS(luaO_rawequalObj); extern "C" void k3_00A6BAD0(x32::Cpu& c) { k3a_00A6BAD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6F4F0 = GAME_REGISTERS(luaH_getstr); extern "C" void k3_00A6F4F0(x32::Cpu& c) { k3a_00A6F4F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6F530 = GAME_REGISTERS(luaH_get); extern "C" void k3_00A6F530(x32::Cpu& c) { k3a_00A6F530(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6FD10 = GAME_REGISTERS(function_A6FD10); extern "C" void k3_00A6FD10(x32::Cpu& c) { k3a_00A6FD10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -295,18 +295,18 @@ bool MSARFile_ContainsFile(MsarProvider* self, Object_24* object) {
 }
 
 x32::Rep rows[] = {
-    {0xBB8570, "auto_scene", "StreamBuffer_Destruct", GAME_MEMBER(StreamBuffer_Destruct)},
-    {0xBB8850, "auto_scene", "MPKG_ReadFixedHeaderFields", GAME_STDCALL(MPKG_ReadFixedHeaderFields)},
-    {0xBB8A90, "auto_scene", "MPKG_ResolveEntryDataOffset", GAME_MEMBER(MPKG_ResolveEntryDataOffset)},
-    {0xBB8BE0, "auto_scene", "MPKG_OpenEntryStream", GAME_MEMBER(MPKG_OpenEntryStream)},
-    {0xBB8D60, "auto_scene", "MPKG_OpenNamedEntry", GAME_MEMBER(MPKG_OpenNamedEntry)},
-    {0xBB8E70, "auto_scene", "MpkgProvider_OpenEntry", GAME_MEMBER(MpkgProvider_OpenEntry)},
-    {0xBB8E80, "auto_scene", "MpkgProvider_ContainsEntry", GAME_MEMBER(MpkgProvider_ContainsEntry)},
-    {0xBBA030, "auto_scene", "Crc32_Update", GAME_MEMBER(Crc32_Update)},
-    {0xBBA090, "auto_scene", "MsarProvider_ReadHeader", GAME_MEMBER(MsarProvider_ReadHeader)},
-    {0xBBA500, "auto_scene", "MsarProvider_OpenEntryByIndex", GAME_MEMBER(MsarProvider_OpenEntryByIndex)},
-    {0xBBA650, "auto_scene", "MSARFile_FindFileIndex", GAME_MEMBER(MSARFile_FindFileIndex)},
-    {0xBBA710, "auto_scene", "MSARFile_ContainsFile", GAME_MEMBER(MSARFile_ContainsFile)},
+    {EXE_ROW(fn::scene::StreamBuffer_Destruct), "auto_scene", "StreamBuffer_Destruct", GAME_MEMBER(StreamBuffer_Destruct)},
+    {EXE_ROW(fn::other::BSP_MPKG_ReadFixedHeaderFields), "auto_scene", "MPKG_ReadFixedHeaderFields", GAME_STDCALL(MPKG_ReadFixedHeaderFields)},
+    {EXE_ROW(fn::other::BSP_MPKG_ResolveEntryDataOffset), "auto_scene", "MPKG_ResolveEntryDataOffset", GAME_MEMBER(MPKG_ResolveEntryDataOffset)},
+    {EXE_ROW(fn::files::BSP_MPKG_OpenEntryStream), "auto_scene", "MPKG_OpenEntryStream", GAME_MEMBER(MPKG_OpenEntryStream)},
+    {EXE_ROW(fn::other::BSP_MPKG_OpenNamedEntry), "auto_scene", "MPKG_OpenNamedEntry", GAME_MEMBER(MPKG_OpenNamedEntry)},
+    {EXE_ROW(fn::scene::MpkgProvider_OpenEntry), "auto_scene", "MpkgProvider_OpenEntry", GAME_MEMBER(MpkgProvider_OpenEntry)},
+    {EXE_ROW(fn::scene::MpkgProvider_ContainsEntry), "auto_scene", "MpkgProvider_ContainsEntry", GAME_MEMBER(MpkgProvider_ContainsEntry)},
+    {EXE_ROW(fn::scene::Crc32_Update), "auto_scene", "Crc32_Update", GAME_MEMBER(Crc32_Update)},
+    {EXE_ROW(fn::other::BSP_MsarProvider_ReadHeader), "auto_scene", "MsarProvider_ReadHeader", GAME_MEMBER(MsarProvider_ReadHeader)},
+    {EXE_ROW(fn::other::BSP_MsarProvider_OpenEntryByIndex), "auto_scene", "MsarProvider_OpenEntryByIndex", GAME_MEMBER(MsarProvider_OpenEntryByIndex)},
+    {EXE_ROW(fn::files::BSP_MSARFile_FindFileIndex), "auto_scene", "MSARFile_FindFileIndex", GAME_MEMBER(MSARFile_FindFileIndex)},
+    {EXE_ROW(fn::scene::MSARFile_ContainsFile), "auto_scene", "MSARFile_ContainsFile", GAME_MEMBER(MSARFile_ContainsFile)},
 };
 extern "C" const x32::Fn k3a_00BB8A90 = GAME_MEMBER(MPKG_ResolveEntryDataOffset); extern "C" void k3_00BB8A90(x32::Cpu& c) { k3a_00BB8A90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB8BE0 = GAME_MEMBER(MPKG_OpenEntryStream); extern "C" void k3_00BB8BE0(x32::Cpu& c) { k3a_00BB8BE0(c); }   // K3 direct target

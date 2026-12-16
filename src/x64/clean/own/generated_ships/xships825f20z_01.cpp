@@ -479,7 +479,7 @@ void UnitInstance_UpdateShipMotion(Battleship* self, float dt) {
 }
 
 x32::Rep rows[] = {
-    {0x825F20, "auto_ships", "UnitInstance_UpdateShipMotion", GAME_MEMBER(UnitInstance_UpdateShipMotion)},
+    {EXE_ROW(fn::vehicle::move), "auto_ships", "UnitInstance_UpdateShipMotion", GAME_MEMBER(UnitInstance_UpdateShipMotion)},
 };
 const bool installed = install(rows);
 }  // namespace

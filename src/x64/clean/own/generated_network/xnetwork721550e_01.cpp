@@ -140,18 +140,18 @@ SessionMessage105* SessionMessage105_Construct(SessionMessage105* self) {
 }
 
 x32::Rep rows[] = {
-    {0x721550, "auto_network", "ControllerSnapshot_Write", GAME_MEMBER(ControllerSnapshot_Write)},
-    {0x721610, "auto_network", "ControllerSnapshot_Read", GAME_MEMBER(ControllerSnapshot_Read)},
-    {0x728B80, "auto_network", "SessionMessage_GUN_CREATE_Destruct", GAME_MEMBER(SessionMessage_GUN_CREATE_Destruct)},
-    {0x728BB0, "auto_network", "SessionMessage_GUN_CREATE_IsType", GAME_STDCALL(SessionMessage_GUN_CREATE_IsType)},
-    {0x728BE0, "auto_network", "SessionMessage_GUN_CREATE_Write", GAME_MEMBER(SessionMessage_GUN_CREATE_Write)},
-    {0x728C90, "auto_network", "SessionMessage_GUN_CREATE_Read", GAME_MEMBER(SessionMessage_GUN_CREATE_Read)},
-    {0x728DB0, "auto_network", "SessionMessage_GUN_SET_FIRE_MODE_IsType", GAME_STDCALL(SessionMessage_GUN_SET_FIRE_MODE_IsType)},
-    {0x728DE0, "auto_network", "SessionMessage_GUN_SET_FIRE_MODE_Write", GAME_MEMBER(SessionMessage_GUN_SET_FIRE_MODE_Write)},
-    {0x728E90, "auto_network", "SessionMessage_R_T_GUN_SET_CONTFIRING_IsType", GAME_STDCALL(SessionMessage_R_T_GUN_SET_CONTFIRING_IsType)},
-    {0x728F20, "auto_network", "SessionMessage104_Construct", GAME_MEMBER(SessionMessage104_Construct)},
-    {0x728F70, "auto_network", "SessionMessage104_MatchesType", GAME_STDCALL(SessionMessage104_MatchesType)},
-    {0x728FA0, "auto_network", "SessionMessage105_Construct", GAME_MEMBER(SessionMessage105_Construct)},
+    {EXE_ROW(fn::other::BSP_ControllerSnapshot_Write), "auto_network", "ControllerSnapshot_Write", GAME_MEMBER(ControllerSnapshot_Write)},
+    {EXE_ROW(fn::other::BSP_ControllerSnapshot_Read), "auto_network", "ControllerSnapshot_Read", GAME_MEMBER(ControllerSnapshot_Read)},
+    {EXE_ROW(fn::network::SessionMessage_GUN_CREATE_Destruct), "auto_network", "SessionMessage_GUN_CREATE_Destruct", GAME_MEMBER(SessionMessage_GUN_CREATE_Destruct)},
+    {EXE_ROW(fn::network::SessionMessage_GUN_CREATE_IsType), "auto_network", "SessionMessage_GUN_CREATE_IsType", GAME_STDCALL(SessionMessage_GUN_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_GUN_CREATE_Write), "auto_network", "SessionMessage_GUN_CREATE_Write", GAME_MEMBER(SessionMessage_GUN_CREATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_GUN_CREATE_Read), "auto_network", "SessionMessage_GUN_CREATE_Read", GAME_MEMBER(SessionMessage_GUN_CREATE_Read)},
+    {EXE_ROW(fn::network::SessionMessage_GUN_SET_FIRE_MODE_IsType), "auto_network", "SessionMessage_GUN_SET_FIRE_MODE_IsType", GAME_STDCALL(SessionMessage_GUN_SET_FIRE_MODE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_GUN_SET_FIRE_MODE_Write), "auto_network", "SessionMessage_GUN_SET_FIRE_MODE_Write", GAME_MEMBER(SessionMessage_GUN_SET_FIRE_MODE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_R_T_GUN_SET_CONTFIRING_IsType), "auto_network", "SessionMessage_R_T_GUN_SET_CONTFIRING_IsType", GAME_STDCALL(SessionMessage_R_T_GUN_SET_CONTFIRING_IsType)},
+    {EXE_ROW(fn::network::SessionMessage104_Construct), "auto_network", "SessionMessage104_Construct", GAME_MEMBER(SessionMessage104_Construct)},
+    {EXE_ROW(fn::network::SessionMessage104_MatchesType), "auto_network", "SessionMessage104_MatchesType", GAME_STDCALL(SessionMessage104_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage105_Construct), "auto_network", "SessionMessage105_Construct", GAME_MEMBER(SessionMessage105_Construct)},
 };
 extern "C" const x32::Fn k3a_00721550 = GAME_MEMBER(ControllerSnapshot_Write); extern "C" void k3_00721550(x32::Cpu& c) { k3a_00721550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00721610 = GAME_MEMBER(ControllerSnapshot_Read); extern "C" void k3_00721610(x32::Cpu& c) { k3a_00721610(c); }   // K3 direct target

@@ -71,7 +71,7 @@ void Application_CaptureModulePath() {
         object2 = object3;
     }
     const u32 value = s32(addressOf(object3) - addressOf(&local2));
-    auto* object4 = pointer<Object_9>(0xE176C7);
+    auto* object4 = pointer<Object_9>(game::exe::var::data::data_E176C7);
     Object_9* object5{};
     for (;;) {
         object5 = as<Object_9>(advance(&object4->items_0[0], 1));
@@ -93,7 +93,7 @@ String* PropertyMap_FindBorrowedKeyNode(PropertyMap* self, String* key, Ref<Stri
         do {
             if (size->length == length2) {
                 auto* characters = size->characters.get();
-                if (!characters) characters = pointer<char>(0xE177E4);
+                if (!characters) characters = pointer<char>(game::exe::var::data::data_E177E4);
                 auto* dataOrEmpty = exe::NativeString_DataOrEmpty(key);
                 if (dataOrEmpty == characters || (dataOrEmpty && characters && exe::stricmp(dataOrEmpty, characters) == 0)) break;
             }
@@ -113,7 +113,7 @@ void PropertyMapNode_Destroy(String* string) {
     }
     if (string) {
         string->destroy();
-        exe::EnumNodePool_Return14h(0xE175B0u, string);
+        exe::EnumNodePool_Return14h(game::exe::var::data::data_E175B0, string);
     }
 }
 
@@ -207,18 +207,18 @@ Object_20* function_454340(Object_19* self, Object_20* object, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x42E630, "auto_scene", "SpatialIndex_GetSingleton", GAME_STDCALL(SpatialIndex_GetSingleton)},
-    {0x438FE0, "auto_scene", "transfer_cstring_key", GAME_MEMBER(transfer_cstring_key)},
-    {0x439040, "auto_scene", "Application_CaptureModulePath", GAME_STDCALL(Application_CaptureModulePath)},
-    {0x43B8B0, "auto_scene", "PropertyMap_FindBorrowedKeyNode", GAME_MEMBER(PropertyMap_FindBorrowedKeyNode)},
-    {0x43D2D0, "auto_scene", "PropertyMapNode_Destroy", GAME_STDCALL(PropertyMapNode_Destroy)},
-    {0x43D4D0, "auto_scene", "PropertyMap_Erase", GAME_MEMBER(PropertyMap_Erase)},
-    {0x43D7F0, "auto_scene", "function_43D7F0", GAME_CDECL(function_43D7F0)},
-    {0x43D870, "auto_scene", "PropertyMap_EraseByName", GAME_MEMBER(PropertyMap_EraseByName)},
-    {0x43EBD0, "auto_scene", "DamageableClass_EnsureModelResource", GAME_MEMBER(DamageableClass_EnsureModelResource)},
-    {0x43F860, "auto_scene", "Entity_HandleMessages4B4C", GAME_MEMBER(Entity_HandleMessages4B4C)},
-    {0x444BE0, "auto_scene", "WeatherFloatMap_LookupOrInsert", GAME_MEMBER(WeatherFloatMap_LookupOrInsert)},
-    {0x454340, "auto_scene", "function_454340", GAME_MEMBER(function_454340)},
+    {EXE_ROW(fn::hit::space), "auto_scene", "SpatialIndex_GetSingleton", GAME_STDCALL(SpatialIndex_GetSingleton)},
+    {EXE_ROW(fn::other::transfer_cstring_key_00438fe0), "auto_scene", "transfer_cstring_key", GAME_MEMBER(transfer_cstring_key)},
+    {EXE_ROW(fn::app::BSP_Application_CaptureModulePath), "auto_scene", "Application_CaptureModulePath", GAME_STDCALL(Application_CaptureModulePath)},
+    {EXE_ROW(fn::other::BSP_PropertyMap_FindBorrowedKeyNode), "auto_scene", "PropertyMap_FindBorrowedKeyNode", GAME_MEMBER(PropertyMap_FindBorrowedKeyNode)},
+    {EXE_ROW(fn::other::BSP_PropertyMapNode_Destroy), "auto_scene", "PropertyMapNode_Destroy", GAME_STDCALL(PropertyMapNode_Destroy)},
+    {EXE_ROW(fn::other::BSP_PropertyMap_Erase), "auto_scene", "PropertyMap_Erase", GAME_MEMBER(PropertyMap_Erase)},
+    {EXE_ROW(fn::scene::function_43D7F0), "auto_scene", "function_43D7F0", GAME_CDECL(function_43D7F0)},
+    {EXE_ROW(fn::other::BSP_PropertyMap_EraseByName), "auto_scene", "PropertyMap_EraseByName", GAME_MEMBER(PropertyMap_EraseByName)},
+    {EXE_ROW(fn::gunClass::needModel), "auto_scene", "DamageableClass_EnsureModelResource", GAME_MEMBER(DamageableClass_EnsureModelResource)},
+    {EXE_ROW(fn::scene::Entity_HandleMessages4B4C), "auto_scene", "Entity_HandleMessages4B4C", GAME_MEMBER(Entity_HandleMessages4B4C)},
+    {EXE_ROW(fn::ocean::BSP_WeatherFloatMap_LookupOrInsert), "auto_scene", "WeatherFloatMap_LookupOrInsert", GAME_MEMBER(WeatherFloatMap_LookupOrInsert)},
+    {EXE_ROW(fn::scene::function_454340), "auto_scene", "function_454340", GAME_MEMBER(function_454340)},
 };
 extern "C" const x32::Fn k3a_00439040 = GAME_STDCALL(Application_CaptureModulePath); extern "C" void k3_00439040(x32::Cpu& c) { k3a_00439040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043B8B0 = GAME_MEMBER(PropertyMap_FindBorrowedKeyNode); extern "C" void k3_0043B8B0(x32::Cpu& c) { k3a_0043B8B0(c); }   // K3 direct target

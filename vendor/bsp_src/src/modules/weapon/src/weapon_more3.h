@@ -36,20 +36,20 @@ inline float len2_cutoff_414c60(float x, float y) {
 //  4. Yaw += +-RNG(bang [E1998Ch][bot+34h]) do; vung cam (0x417940) -> ngung; nguoc lai tao TorpedoShotCommand,
 //     vt[1F0h] ban, 0x951FC0 dao do lech loat.
 enum : u32 {
-    X_PARTY_RELATIVE_TO = 0x803510,         // fastcall(ecx = phe a, edx = phe b) -> eax
-    X_GUNBOT_IDLE_REST_TIMER = 0x8FBCE0,    // thiscall(bot, float dt, gun), ret 8
-    X_ENTITY_IS_ABOVE_DC_DEPTH = 0x852820,  // da port (fn 23) - goi qua exe
-    X_ENTITY_AS_SHIP_OR_NULL = 0x8FE140,    // thiscall(ent) -> eax (ket qua bo, chi giu loi goi vt[5Ch](6))
-    X_SUB_SHALLOW_ENOUGH = 0x8527E0,        // thiscall(sub) -> al
-    X_SOLVE_INTERCEPT_POINT = 0x8FBB00,     // fastcall(ecx = &p0, edx = &p1, float v, V3* vel, V3* out) ret 0Ch -> al
-    X_POSE_AFFINE_INVERSE = 0x414E10,       // thiscall(ent) -> eax = M44*
-    X_SEGMENT_CROSSING_2D = 0x4F3730,       // fastcall(ecx = a0*, edx = a1*, b0*, b1*, out*) ret 0Ch -> al
-    X_RANDOM_NEXT_U32 = 0xBD2FC0,           // ecx = kenh (1) -> eax
-    X_AVOID_ZONE_MGR = 0x4218E0,            // () -> eax
-    X_AVOID_ZONE_GROUP = 0x4120D0,          // thiscall(mgr, layer), ret 4 -> eax
-    X_AVOID_ZONE_SEG_KEEPS_OUT = 0x417940,  // thiscall(grp, V2* a, V2* b), ret 8 -> al
-    X_UNIT_FLIP_TORPEDO_SPREAD = 0x951FC0,  // da port (fn 19) - goi qua exe
-    G_TORPEDO_AIM_ERR_TABLE = 0xE1998C,     // con tro bang 20 byte/muc: [+0Ch] lo, [+10h] hi (do)
+    X_PARTY_RELATIVE_TO = ::game::exe::fn::entity::areHostile,         // fastcall(ecx = phe a, edx = phe b) -> eax
+    X_GUNBOT_IDLE_REST_TIMER = ::game::exe::fn::crew::rest,    // thiscall(bot, float dt, gun), ret 8
+    X_ENTITY_IS_ABOVE_DC_DEPTH = ::game::exe::fn::entity::isAtTorpedoDepth,  // da port (fn 23) - goi qua exe
+    X_ENTITY_AS_SHIP_OR_NULL = ::game::exe::fn::weapons::Entity_AsShipOrNull,    // thiscall(ent) -> eax (ket qua bo, chi giu loi goi vt[5Ch](6))
+    X_SUB_SHALLOW_ENOUGH = ::game::exe::fn::submarine::tubesCanFire,        // thiscall(sub) -> al
+    X_SOLVE_INTERCEPT_POINT = ::game::exe::fn::other::BSP_Math_SolveInterceptPoint,     // fastcall(ecx = &p0, edx = &p1, float v, V3* vel, V3* out) ret 0Ch -> al
+    X_POSE_AFFINE_INVERSE = ::game::exe::fn::entity::inverseOf,       // thiscall(ent) -> eax = M44*
+    X_SEGMENT_CROSSING_2D = ::game::exe::fn::other::BSP_Math_SegmentCrossing2D,       // fastcall(ecx = a0*, edx = a1*, b0*, b1*, out*) ret 0Ch -> al
+    X_RANDOM_NEXT_U32 = ::game::exe::fn::random::bits,           // ecx = kenh (1) -> eax
+    X_AVOID_ZONE_MGR = ::game::exe::fn::zones::all,            // () -> eax
+    X_AVOID_ZONE_GROUP = ::game::exe::fn::zones::ofKind,          // thiscall(mgr, layer), ret 4 -> eax
+    X_AVOID_ZONE_SEG_KEEPS_OUT = ::game::exe::fn::zones::lineIsFree,  // thiscall(grp, V2* a, V2* b), ret 8 -> al
+    X_UNIT_FLIP_TORPEDO_SPREAD = ::game::exe::fn::crew::nextTorpedoSpread,  // da port (fn 19) - goi qua exe
+    G_TORPEDO_AIM_ERR_TABLE = ::game::exe::var::skills::torpedo,     // con tro bang 20 byte/muc: [+0Ch] lo, [+10h] hi (do)
 };
 
 template <class R, class E>
@@ -241,43 +241,43 @@ inline void gunbot_heading_aim_tick_8fff20(E& e, u32 bot, float dt) {
 // ================================================================== luot 3, lo 1: ham nho (constructor, HUD nhom vu khi,
 // message, danh sach). Dich 1-1 tu asm\<addr>_*.asm.
 enum : u32 {
-    X_HUD_CLEAR_TIMED_ENTRIES = 0x5464E0,     // thiscall(scr) (tail jmp tu 0x548300)
-    X_HUD_LAYOUT_SIGHTS_FOR_KIND = 0x547A20,  // thiscall(scr, kind), ret 4
-    X_HUD_SET_UNIT_GROUP_ROLES = 0x545410,    // thiscall(scr, unit, role), ret 8
-    X_UNIT_HAS_WEAPON_GROUP = 0x9542B0,       // thiscall(unit, grp), ret 4 -> al
-    G_GUNNERY_DC_CATEGORY_LIST = 0xE0A528,    // int[], ket thuc khi >= 12
-    X_CRT_FREE = 0xBF65AC,                    // cdecl(p)
-    X_DEVCLASS_RESERVE_SLOTS = 0x43FA60,      // thiscall(reg, n), ret 4
-    X_SESSION_ROUTE_MESSAGE = 0x77C2A0,       // thiscall(sess, msg*, 7, 0), ret 0Ch
-    X_UNIT_TICK_ELEMENT_DESTRUCT = 0x875490,  // thiscall(x)
-    X_PROJECTILE_SHOT_DESTRUCT = 0x6E25A0,    // thiscall(x)
-    X_ENTITY_DESTRUCT_BASE = 0x925780,        // thiscall(ent)
-    X_BOTTASK_DESCRIBE_AVOID = 0x9A1A90,      // thiscall(task, std::string* out), ret 4 -> eax
-    X_BOTSTATE_NAME_OR_UNDEF = 0x411430,      // thiscall(reg, state), ret 4 -> eax
-    X_BOTTASK_BUILD_DEBUG_STR = 0x7B7E70,     // cdecl(out, a, b) -> eax
-    X_GUNNERY_TARGET_CLASS_ALLOWED = 0x862820,// thiscall(ai, cat, tgt), ret 8 -> al
-    X_UNIT_GET_PROP_RECON = 0x779BB0,         // thiscall(unit, lua, prop), ret 8
-    X_LUA_PUSH_INTEGER = 0xB664B0,            // thiscall(lua, int), ret 4
-    X_BULLETCLASS_GET_OR_CREATE = 0x6EA910,   // thiscall(x)
-    X_BOMB_CREATE_MSG_CTOR = 0x6E0D20,        // thiscall(msg, type, cls, ent), ret 0Ch -> eax
-    X_ENTITY_SEND_MSG_TO_PEER = 0x779FC0,     // thiscall(ent, peer, msg), ret 8
-    X_NET_ENTITY_CREATE_MSG_DTOR = 0x7668E0,  // thiscall(msg)
-    X_GAMEENTITY_REGISTER_PARENT = 0x928560,  // thiscall(ent)
-    X_UNITLIST_PUSH_BACK = 0x484540,          // thiscall(list, unit), ret 4
-    X_TURNING_GUN_BASE_CTOR = 0x6FDDA0,       // thiscall(gun, a), ret 4
-    X_SINGLE_TURNING_GUN_CTOR = 0x6FDED0,     // thiscall(gun, a), ret 4 (fn 106)
-    X_MOVIE_ACTION_CTOR_BASE = 0x465B60,      // thiscall(act, float), ret 4
-    X_CLASS_ENTITY37_CTOR_BASE = 0x489F30,    // thiscall(ent)
-    X_BOTTASK_GUN_RESEED_WANDER = 0x9FA620,   // thiscall(x)
-    X_AUTOTARGET_SEARCH_INIT = 0x9F69C0,      // thiscall(st, n), ret 4
-    X_BOMB_PROJECTILE_CTOR = 0x6E2670,        // thiscall(p, a), ret 4
-    X_CAMERA_MOVER_CTOR_BASE = 0x432750,      // thiscall(cam)
-    X_OPERATOR_NEW2 = 0xBF55BE,               // cdecl(size) -> eax
-    X_MPLANE_BOMBER_CTOR = 0x7D7720,          // thiscall(p, a), ret 4 -> eax
-    X_UNIT_SET_VEHICLE_CLASS = 0x9553D0,      // thiscall(unit, cls), ret 4
-    X_PTRVEC_RESERVE_6E8150 = 0x6E8150,       // thiscall(vec, n), ret 4
-    G_GAME_PTR = 0xE188A8,
-    G_ORIGIN_V3 = 0xF87574,                   // 3 float (vector 0 toan cuc)
+    X_HUD_CLEAR_TIMED_ENTRIES = ::game::exe::fn::weaponGroups::leaveView,     // thiscall(scr) (tail jmp tu 0x548300)
+    X_HUD_LAYOUT_SIGHTS_FOR_KIND = ::game::exe::fn::weaponGroups::layoutSights,  // thiscall(scr, kind), ret 4
+    X_HUD_SET_UNIT_GROUP_ROLES = ::game::exe::fn::weaponGroups::setUnitGroupRoles,    // thiscall(scr, unit, role), ret 8
+    X_UNIT_HAS_WEAPON_GROUP = ::game::exe::fn::unit::hasWeaponGroup,       // thiscall(unit, grp), ret 4 -> al
+    G_GUNNERY_DC_CATEGORY_LIST = ::game::exe::var::categories::depthCharges,    // int[], ket thuc khi >= 12
+    X_CRT_FREE = ::game::exe::fn::ship::deleteSlot,                    // cdecl(p)
+    X_DEVCLASS_RESERVE_SLOTS = ::game::exe::fn::weapons::BSP_DeviceClassRegistry_ReserveSlots,      // thiscall(reg, n), ret 4
+    X_SESSION_ROUTE_MESSAGE = ::game::exe::fn::message::sendToHost,       // thiscall(sess, msg*, 7, 0), ret 0Ch
+    X_UNIT_TICK_ELEMENT_DESTRUCT = ::game::exe::fn::other::BSP_UnitTickElement_Destruct,  // thiscall(x)
+    X_PROJECTILE_SHOT_DESTRUCT = ::game::exe::fn::other::BSP_ProjectileShot_Destruct,    // thiscall(x)
+    X_ENTITY_DESTRUCT_BASE = ::game::exe::fn::ship::destructProp,        // thiscall(ent)
+    X_BOTTASK_DESCRIBE_AVOID = ::game::exe::fn::ai::BSP_BotTask_DescribeAvoidFlags,      // thiscall(task, std::string* out), ret 4 -> eax
+    X_BOTSTATE_NAME_OR_UNDEF = ::game::exe::fn::other::BSP_BotStateRegistry_NameOrUndefined,      // thiscall(reg, state), ret 4 -> eax
+    X_BOTTASK_BUILD_DEBUG_STR = ::game::exe::fn::ai::BSP_BotTask_BuildDebugString,     // cdecl(out, a, b) -> eax
+    X_GUNNERY_TARGET_CLASS_ALLOWED = ::game::exe::fn::weapons::BSP_UnitGunneryAi_TargetClassAllowed,// thiscall(ai, cat, tgt), ret 8 -> al
+    X_UNIT_GET_PROP_RECON = ::game::exe::fn::entity::property,         // thiscall(unit, lua, prop), ret 8
+    X_LUA_PUSH_INTEGER = ::game::exe::fn::planes::pushNumber,            // thiscall(lua, int), ret 4
+    X_BULLETCLASS_GET_OR_CREATE = ::game::exe::fn::weapons::BSP_BulletClass_GetOrCreate,   // thiscall(x)
+    X_BOMB_CREATE_MSG_CTOR = ::game::exe::fn::weapons::BSP_SessionMessage_BOMB_CREATE_Construct,        // thiscall(msg, type, cls, ent), ret 0Ch -> eax
+    X_ENTITY_SEND_MSG_TO_PEER = ::game::exe::fn::network::BSP_Entity_SendMessageToPeer,     // thiscall(ent, peer, msg), ret 8
+    X_NET_ENTITY_CREATE_MSG_DTOR = ::game::exe::fn::other::BSP_NetEntityCreateMessage_Destruct,  // thiscall(msg)
+    X_GAMEENTITY_REGISTER_PARENT = ::game::exe::fn::entity::enterWorld,  // thiscall(ent)
+    X_UNITLIST_PUSH_BACK = ::game::exe::fn::list::append,          // thiscall(list, unit), ret 4
+    X_TURNING_GUN_BASE_CTOR = ::game::exe::fn::weapons::BSP_TurningGunBase_Construct,       // thiscall(gun, a), ret 4
+    X_SINGLE_TURNING_GUN_CTOR = ::game::exe::fn::weapons::BSP_SingleTurningGun_Construct,     // thiscall(gun, a), ret 4 (fn 106)
+    X_MOVIE_ACTION_CTOR_BASE = ::game::exe::fn::movie::newAction,      // thiscall(act, float), ret 4
+    X_CLASS_ENTITY37_CTOR_BASE = ::game::exe::fn::ship::createBuoy,    // thiscall(ent)
+    X_BOTTASK_GUN_RESEED_WANDER = ::game::exe::fn::weapons::BSP_BotTaskGun_ReseedAimWander,   // thiscall(x)
+    X_AUTOTARGET_SEARCH_INIT = ::game::exe::fn::ai::BSP_AutoTarget_SearchStateInit,      // thiscall(st, n), ret 4
+    X_BOMB_PROJECTILE_CTOR = ::game::exe::fn::weapons::BSP_BombProjectile_Construct,        // thiscall(p, a), ret 4
+    X_CAMERA_MOVER_CTOR_BASE = ::game::exe::fn::camera::BSP_CameraMover_ConstructBase,      // thiscall(cam)
+    X_OPERATOR_NEW2 = ::game::exe::fn::memory::takeBytes,               // cdecl(size) -> eax
+    X_MPLANE_BOMBER_CTOR = ::game::exe::fn::weapons::BSP_MPlaneBomber_Construct,          // thiscall(p, a), ret 4 -> eax
+    X_UNIT_SET_VEHICLE_CLASS = ::game::exe::fn::unit::setVehicleClass,      // thiscall(unit, cls), ret 4
+    X_PTRVEC_RESERVE_6E8150 = ::game::exe::fn::other::BSP_PointerVector_Reserve_006e8150,       // thiscall(vec, n), ret 4
+    G_GAME_PTR = ::game::exe::var::theGame,
+    G_ORIGIN_V3 = ::game::exe::var::nowhere,                   // 3 float (vector 0 toan cuc)
 };
 
 // _stricmp(s, k) == 0 (locale "C", nhu name_is_mesh_holder).
@@ -390,7 +390,7 @@ template <class E> inline void wd_send_kind_msg(E& e, u32 wd, u32 arg, u32 kind)
     e.w8(m + 0x1A, 0);
     e.w32(m + 4, 1);
     e.w8(m + 0x1C, 0);
-    e.w32(m, 0xCFD9C4);
+    e.w32(m, ::game::exe::vtable::DirectorSettingMessage);
     e.w32(m + 0x20, kind);
     e.w32(m + 0x24, arg & 0xFF);
     call_v(e, X_SESSION_ROUTE_MESSAGE, e.r32(wd + 0x34), {m, 7u, 0u});
@@ -401,8 +401,8 @@ template <class E> inline void wd_send_subkind4_71e050(E& e, u32 wd, u32 a) { wd
 // 0x730FB0 BSP_GunAimError_Write (thiscall err, writer; ret 4): writer->vt[0Ch](key, value) 2 lan, doi so theo gia tri
 // {0, "type"} {0, "flak"} va {0, "distErr"} {2, float [err+4]}.
 template <class E> inline void gun_aim_error_write_730fb0(E& e, u32 err, u32 w) {
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCE4AD0u, 0u, 0xCFE738u});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFD51Cu, 2u, e.r32(err + 4)});
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::strings::type, 0u, ::game::exe::var::text::flak});
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::distErr, 2u, e.r32(err + 4)});
 }
 // 0x6E7DE0 BSP_Bullet_Destruct (thiscall b).
 template <class E> inline void bullet_destruct_6e7de0(E& e, u32 b) {
@@ -417,8 +417,8 @@ template <class E> inline u32 gunbot_construct_base_72bbd0(E& e, u32 o, u32 gun)
     e.w32(o + 0x18, 2);
     e.w8(o + 0x11, 1);
     e.w8(o + 0x2C, 0);
-    e.w32(o, 0xCFDFA0);
-    e.w32(o + 0x1C, 0xCFDF88);
+    e.w32(o, ::game::exe::var::rdata::rdata_CFDFA0);
+    e.w32(o + 0x1C, ::game::exe::var::rdata::rdata_CFDF88);
     e.w32(o + 0x34, 1);
     e.w32(o + 0x30, gun);
     e.w32(o + 0x40, e.r32(G_ORIGIN_V3));
@@ -494,7 +494,7 @@ template <class E> inline u32 msg_torpedogenerate_ctor_760fd0(E& e, u32 m) {
     e.w16(m + 0x18, 0);
     e.w8(m + 0x1A, 0);
     e.w32(m + 4, 1);
-    e.w32(m, 0xD0339C);
+    e.w32(m, ::game::exe::var::rdata::rdata_D0339C);
     return m;
 }
 // 0x6E1640 BSP_BombProjectile_SendCreateMessage (thiscall bomb, peer; ret 4).
@@ -503,7 +503,7 @@ template <class E> inline void bomb_send_create_msg_6e1640(E& e, u32 b, u32 peer
     const u32 m = e.local(0x120);
     const u32 r = call_i(e, X_BOMB_CREATE_MSG_CTOR, m, {0xB6u, e.r32(e.r32(b + 0x314) + 0xC), b});
     call_v(e, X_ENTITY_SEND_MSG_TO_PEER, b, {peer, r});
-    e.w32(m, 0xCF9324);
+    e.w32(m, ::game::exe::var::rdata::rdata_CF9324);
     call_v(e, X_NET_ENTITY_CREATE_MSG_DTOR, m, {});
     e.local_release(mk);
 }
@@ -525,7 +525,7 @@ template <class E> inline void set_entity_vtables(E& e, u32 o, const u32* vt, u3
 // 0x6FDED0 BSP_SingleTurningGun_Construct (thiscall gun, a; ret 4) -> eax.
 template <class E> inline u32 single_turning_gun_ctor_6fded0(E& e, u32 g, u32 a) {
     call_v(e, X_TURNING_GUN_BASE_CTOR, g, {a});
-    static const u32 vt[6] = {0xCFBF58, 0xCFBF3C, 0xCFBF34, 0xCFBF30, 0xCFBF28, 0xCFBF10};
+    static constexpr u32 vt[6] = {::game::exe::vtable::SingleTurningGun, ::game::exe::vtable::SingleTurningGun_at10, ::game::exe::vtable::SingleTurningGun_at24, ::game::exe::vtable::SingleTurningGun_at170, ::game::exe::vtable::SingleTurningGun_at1E4, ::game::exe::vtable::SingleTurningGun_at310};
     set_entity_vtables(e, g, vt, 0);
     e.w32(g + 0xC4, 0x24);
     return g;
@@ -533,7 +533,7 @@ template <class E> inline u32 single_turning_gun_ctor_6fded0(E& e, u32 g, u32 a)
 // 0x6FDFC0 BSP_DepthChargeLauncher_Construct (thiscall gun, a; ret 4) -> eax.
 template <class E> inline u32 depth_charge_launcher_ctor_6fdfc0(E& e, u32 g, u32 a) {
     call_i(e, X_SINGLE_TURNING_GUN_CTOR, g, {a});
-    static const u32 vt[6] = {0xCFC190, 0xCFC178, 0xCFC170, 0xCFC16C, 0xCFC164, 0xCFC14C};
+    static constexpr u32 vt[6] = {::game::exe::vtable::DepthChargeRack, ::game::exe::vtable::DepthChargeRack_at10, ::game::exe::vtable::DepthChargeRack_at24, ::game::exe::vtable::DepthChargeRack_at170, ::game::exe::vtable::DepthChargeRack_at1E4, ::game::exe::vtable::DepthChargeRack_at310};
     set_entity_vtables(e, g, vt, 0);
     e.w8(g + 0x4D8, 0);
     e.w32(g + 0xC4, 0x27);
@@ -544,16 +544,16 @@ template <class E> inline u32 movie_force_aaflak_ctor_465ff0(E& e, u32 o, u32 f)
     // fld/fstp dword: SNaN -> QNaN (x87), con lai giu nguyen bit
     if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x7FFFFFu) != 0) f |= 0x400000u;
     call_v(e, X_MOVIE_ACTION_CTOR_BASE, o, {f});
-    e.w32(o, 0xCE5538);
+    e.w32(o, ::game::exe::var::text::pUF);
     e.w32(o + 0x10, 0x11);
     return o;
 }
 // 0x4724D0 BSP_BulletVisualEntity_Construct (thiscall ent) -> eax.
 template <class E> inline u32 bullet_visual_entity_ctor_4724d0(E& e, u32 o) {
     call_v(e, X_CLASS_ENTITY37_CTOR_BASE, o, {});
-    e.w32(o, 0xCE5B90);
-    e.w32(o + 0x10, 0xCE5B78);
-    e.w32(o + 0x24, 0xCE5B70);
+    e.w32(o, ::game::exe::var::rdata::rdata_CE5B90);
+    e.w32(o + 0x10, ::game::exe::var::text::P_G);
+    e.w32(o + 0x24, ::game::exe::var::rdata::rdata_CE5B70);
     e.w32(o + 0xC4, 0x39);
     return o;
 }
@@ -583,7 +583,7 @@ template <class E> inline u32 bottask_gun_ctor_9faad0(E& e, u32 t, u32 owner) {
 // 0x9F6A20 BSP_WeaponDirector_AutoTargetConstruct (thiscall at, wd; ret 4) -> eax.
 template <class E> inline u32 wd_autotarget_ctor_9f6a20(E& e, u32 o, u32 wd) {
     e.w32(o + 4, wd);
-    e.w32(o, 0xD21B48);
+    e.w32(o, ::game::exe::var::rdata::rdata_D21B48);
     e.w32(o + 8, e.r32(wd + 0x24C));
     call_v(e, X_AUTOTARGET_SEARCH_INIT, o + 0x10, {e.r32(wd + 0x24C)});
     e.wf(o + 0x34, 1.0f);
@@ -596,12 +596,12 @@ template <class E> inline u32 wd_autotarget_ctor_9f6a20(E& e, u32 o, u32 wd) {
 // 0x80AB40 BSP_RocketProjectile_Construct (thiscall p, a; ret 4) -> eax.
 template <class E> inline u32 rocket_projectile_ctor_80ab40(E& e, u32 p, u32 a) {
     call_v(e, X_BOMB_PROJECTILE_CTOR, p, {a});
-    static const u32 vt[6] = {0xD090E8, 0xD090CC, 0xD090C4, 0xD090C0, 0xD090B8, 0xD09078};
+    static constexpr u32 vt[6] = {::game::exe::var::rdata::rdata_D090E8, ::game::exe::var::rdata::rdata_D090CC, ::game::exe::var::rdata::rdata_D090C4, ::game::exe::var::rdata::rdata_D090C0, ::game::exe::var::rdata::rdata_D090B8, ::game::exe::var::rdata::rdata_D09078};
     set_entity_vtables(e, p, vt, 0);
-    e.w32(p + 0x3E4, 0xD09060);
+    e.w32(p + 0x3E4, ::game::exe::var::rdata::rdata_D09060);
     for (u32 off : {0x46Cu, 0x470u, 0x474u, 0x47Cu}) e.w32(p + off, 0);
     e.w8(p + 0x478, 1);
-    e.w32(p + 0x468, 0xCE75CC);
+    e.w32(p + 0x468, ::game::exe::vtable::EntityWatcherB);
     e.w32(p + 0x480, e.r32(G_ORIGIN_V3));
     e.w32(p + 0x484, e.r32(G_ORIGIN_V3 + 4));
     e.w32(p + 0x488, e.r32(G_ORIGIN_V3 + 8));
@@ -616,16 +616,16 @@ template <class E> inline u32 rocket_projectile_ctor_80ab40(E& e, u32 p, u32 a) 
 template <class E> inline u32 torpedo_view_camera_ctor_435120(E& e, u32 c) {
     call_v(e, X_CAMERA_MOVER_CTOR_BASE, c, {});
     const u32 s = c + 0x384;
-    e.w32(c, 0xCE3E60);
-    e.w32(c + 0x10, 0xCE3E48);
-    e.w32(c + 0x24, 0xCE3E40);
-    e.w32(c + 0x170, 0xCE3E28);
+    e.w32(c, ::game::exe::var::text::RC);
+    e.w32(c + 0x10, ::game::exe::var::rdata::rdata_CE3E48);
+    e.w32(c + 0x24, ::game::exe::var::rdata::rdata_CE3E40);
+    e.w32(c + 0x170, ::game::exe::var::rdata::rdata_CE3E28);
     e.w32(s + 4, 0);
     e.w32(s + 8, 0);
     e.w32(s + 0xC, 0);
     e.w32(s + 0x14, 0);
     e.w8(s + 0x10, 1);
-    e.w32(s, 0xCE3CF0);
+    e.w32(s, ::game::exe::vtable::EntityWatcherC);
     return c;
 }
 // 0x7D7850 BSP_MPlaneBomberClass_Create (thiscall cls, a; ret 4) -> eax = unit moi.
@@ -639,7 +639,7 @@ template <class E> inline u32 plane_bomber_class_create_7d7850(E& e, u32 cls, u3
 }
 // 0x6E8320 BSP_BulletClass_Construct (thiscall c) -> eax.
 template <class E> inline u32 bullet_class_ctor_6e8320(E& e, u32 c) {
-    e.w32(c, 0xCFA138);
+    e.w32(c, ::game::exe::var::rdata::rdata_CFA138);
     e.w32(c + 4, 1);
     for (u32 off : {0x10u, 0x14u, 0x18u, 0x1Cu, 0x24u, 0x28u, 0x2Cu, 0x30u, 0x34u, 0x38u, 0x3Cu, 0x40u, 0x44u, 0x48u,
                     0xA0u, 0xA4u, 0xA8u, 0x78u, 0x7Cu})
@@ -673,37 +673,37 @@ template <class E> inline void bullet_class_cache_resize_6e86f0(E& e, u32 v, u32
 
 // ================================================================== luot 3, lo 2 (fn 116..)
 enum : u32 {
-    X_TREE_HEAD_ALLOC_A = 0x96BA00,         // thiscall(tree) -> eax = nut dau (sentinel)
-    X_TREE_HEAD_ALLOC_B = 0x96BA50,         // thiscall(tree) -> eax
-    X_NAMED_CLASS_BASE_CTOR = 0x489E60,     // thiscall(o)
-    X_NATIVE_STRING_RESIZE = 0x41DD40,      // thiscall(str, n, 0), ret 8
-    G_EMPTY_CSTR = 0xE18694,
-    X_NATIVE_STRING_EQ_CI = 0x425850,       // thiscall(str, const char*), ret 4 -> al
-    X_NETENTITY_WRITE_REPL = 0x77C160,      // thiscall(ent, w), ret 4
-    X_BULLETBASE_WRITE_STATE = 0x6E6E80,    // thiscall(bb, w), ret 4
-    X_GUN_RECORD_ARRAY_RESIZE = 0x442A30,   // thiscall(arr, n), ret 4
-    X_CRT_FREE_BF6989 = 0xBF6989,           // cdecl(p)
-    X_DEVICE_CLASS_DESTRUCT = 0x4420D0,     // thiscall(dc)
-    X_TREE_ERASE_RANGE_971910 = 0x971910,   // thiscall(tree, it* out, cont, first, cont, last), ret 14h
-    X_TREE_ERASE_RANGE_971840 = 0x971840,   // nhu tren
-    X_SIZED_POOL_SINGLETON = 0x419CC0,      // () -> eax
-    X_SIZED_POOL_RETURN = 0xBD1510,         // thiscall(pool, p, n, 1), ret 0Ch
-    X_BIT_WRITE_SDWORD = 0x429090,          // thiscall(cur, v, nbits), ret 8
-    X_ENTITY_HOSTILE_TO_PARTY = 0x5457C0,   // thiscall(party, party2), ret 4 -> al
-    X_BULLET_WRITE_STATE = 0x6E71B0,        // thiscall(b, w), ret 4
-    X_OBSERVER_UNREGISTER_PAIR = 0x6952A0,  // fastcall(ecx = doi tuong, edx = cap)
-    X_OBSERVER_REGISTER_PAIR = 0x694A60,    // fastcall
-    X_BOTAPPROACH_TORPEDO_UPDATE = 0x9D3420,// thiscall(ap, float dt), ret 4
-    X_BOTSTATE_MOVETO_SET_RANGES = 0x9BDE80,// thiscall(st, a, b, c), ret 0Ch
-    X_BOTTASK_TORPEDO_TRANSITION = 0x9D4030,// thiscall(t, float dt), ret 4
-    X_BIT_READ_UBYTE = 0x428C70,            // thiscall(cur+4, u8*, nbits), ret 8
-    X_BIT_READ_WORD = 0x428E30,             // thiscall(cur+4, u16*, nbits), ret 8
-    X_BIT_READ_FLOAT_ARRAY = 0x4294F0,      // thiscall(cur+4, float*, n, 0, 1, max, nbits), ret 18h
-    X_BIT_READ_FLOAT = 0x4293F0,            // thiscall(cur+4, float*, 0, 1, max, nbits), ret 14h
-    X_MSG_WRITE_EXT_HEADER = 0x75B480,      // thiscall(msg, cur), ret 4
-    X_TG_WRITE_SNAPSHOT = 0x859B10,         // thiscall(gun, rec, cur), ret 8 (fn 131)
-    X_GUN_IS_AA_KIND = 0x728A90,            // thiscall(gun) -> al
-    X_SETTINGS_WEAPON_HIT_ACC = 0x8386F0,   // thiscall(set, kind, x, r), ret 0Ch -> st0
+    X_TREE_HEAD_ALLOC_A = ::game::exe::fn::other::fn_96BA00,         // thiscall(tree) -> eax = nut dau (sentinel)
+    X_TREE_HEAD_ALLOC_B = ::game::exe::fn::other::fn_96BA50,         // thiscall(tree) -> eax
+    X_NAMED_CLASS_BASE_CTOR = ::game::exe::fn::other::NamedClassBase_Construct_00489E60,     // thiscall(o)
+    X_NATIVE_STRING_RESIZE = ::game::exe::fn::other::BSP_NativeString_Resize,      // thiscall(str, n, 0), ret 8
+    G_EMPTY_CSTR = ::game::exe::var::data::data_E18694,
+    X_NATIVE_STRING_EQ_CI = ::game::exe::fn::nativeString::equalsCStringInsensitive,       // thiscall(str, const char*), ret 4 -> al
+    X_NETENTITY_WRITE_REPL = ::game::exe::fn::other::BSP_NetEntity_WriteReplicationState,      // thiscall(ent, w), ret 4
+    X_BULLETBASE_WRITE_STATE = ::game::exe::fn::saved::writeFlight,    // thiscall(bb, w), ret 4
+    X_GUN_RECORD_ARRAY_RESIZE = ::game::exe::fn::weapons::BSP_GunRecordArray_Resize,   // thiscall(arr, n), ret 4
+    X_CRT_FREE_BF6989 = ::game::exe::fn::crt::free,           // cdecl(p)
+    X_DEVICE_CLASS_DESTRUCT = ::game::exe::fn::weapons::BSP_DeviceClass_Destruct,     // thiscall(dc)
+    X_TREE_ERASE_RANGE_971910 = ::game::exe::fn::other::fn_971910,   // thiscall(tree, it* out, cont, first, cont, last), ret 14h
+    X_TREE_ERASE_RANGE_971840 = ::game::exe::fn::other::fn_971840,   // nhu tren
+    X_SIZED_POOL_SINGLETON = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton,      // () -> eax
+    X_SIZED_POOL_RETURN = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock,         // thiscall(pool, p, n, 1), ret 0Ch
+    X_BIT_WRITE_SDWORD = ::game::exe::fn::other::BSP_BitCursor_WriteSignedDwordBits,          // thiscall(cur, v, nbits), ret 8
+    X_ENTITY_HOSTILE_TO_PARTY = ::game::exe::fn::entity::isHostileTo,   // thiscall(party, party2), ret 4 -> al
+    X_BULLET_WRITE_STATE = ::game::exe::fn::weapons::BSP_Bullet_WriteState,        // thiscall(b, w), ret 4
+    X_OBSERVER_UNREGISTER_PAIR = ::game::exe::fn::entity::watchEnds,  // fastcall(ecx = doi tuong, edx = cap)
+    X_OBSERVER_REGISTER_PAIR = ::game::exe::fn::entity::watch,    // fastcall
+    X_BOTAPPROACH_TORPEDO_UPDATE = ::game::exe::fn::weapons::BSP_BotApproachTorpedo_Update,// thiscall(ap, float dt), ret 4
+    X_BOTSTATE_MOVETO_SET_RANGES = ::game::exe::fn::other::BSP_BotStateMoveTo_SetRanges,// thiscall(st, a, b, c), ret 0Ch
+    X_BOTTASK_TORPEDO_TRANSITION = ::game::exe::fn::weapons::BSP_BotTaskTorpedo_TransitionRule,// thiscall(t, float dt), ret 4
+    X_BIT_READ_UBYTE = ::game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte,            // thiscall(cur+4, u8*, nbits), ret 8
+    X_BIT_READ_WORD = ::game::exe::fn::reader::bits,             // thiscall(cur+4, u16*, nbits), ret 8
+    X_BIT_READ_FLOAT_ARRAY = ::game::exe::fn::other::BSP_BitCursor_ReadNumericFloatArray,      // thiscall(cur+4, float*, n, 0, 1, max, nbits), ret 18h
+    X_BIT_READ_FLOAT = ::game::exe::fn::reader::float32,            // thiscall(cur+4, float*, 0, 1, max, nbits), ret 14h
+    X_MSG_WRITE_EXT_HEADER = ::game::exe::fn::network::BSP_SessionMessage_WriteExtendedHeader,      // thiscall(msg, cur), ret 4
+    X_TG_WRITE_SNAPSHOT = ::game::exe::fn::weapons::BSP_TurningGun_WriteSnapshotFields,         // thiscall(gun, rec, cur), ret 8 (fn 131)
+    X_GUN_IS_AA_KIND = ::game::exe::fn::gun::isAntiAir,            // thiscall(gun) -> al
+    X_SETTINGS_WEAPON_HIT_ACC = ::game::exe::fn::weapons::BSP_GameSettings_WeaponHitAccuracy,   // thiscall(set, kind, x, r), ret 0Ch -> st0
 };
 // x87 fld/fstp dword: SNaN -> QNaN, con lai giu bit.
 inline u32 x87_fcopy(u32 f) { return ((f & 0x7F800000u) == 0x7F800000u && (f & 0x7FFFFFu) != 0) ? (f | 0x400000u) : f; }
@@ -723,17 +723,17 @@ template <class E> inline void tree_init_head(E& e, u32 tree, u32 fn, u32 niloff
 template <class E> inline u32 ammo_subscription_ctor_97aef0(E& e, u32 s) {
     e.w32(s + 4, 0);
     e.w32(s + 8, 0);
-    e.w32(s, 0xD1B70C);
-    e.w32(s + 0xC, 0xD1B670);
+    e.w32(s, ::game::exe::var::rdata::rdata_D1B70C);
+    e.w32(s + 0xC, ::game::exe::var::rdata::rdata_D1B670);
     tree_init_head(e, s + 0x10, X_TREE_HEAD_ALLOC_A, 0xF);
-    e.w32(s + 0x1C, 0xD1B674);
+    e.w32(s + 0x1C, ::game::exe::var::rdata::rdata_D1B674);
     tree_init_head(e, s + 0x20, X_TREE_HEAD_ALLOC_B, 0x11);
     return s;
 }
 // 0x472FF0 BSP_BulletVisualClass_ConstructFromBulletClass (thiscall o, bc; ret 4) -> eax.
 template <class E> inline u32 bullet_visual_class_ctor_472ff0(E& e, u32 o, u32 bc) {
     call_v(e, X_NAMED_CLASS_BASE_CTOR, o, {});
-    e.w32(o, 0xCE5CB4);
+    e.w32(o, ::game::exe::var::rdata::rdata_CE5CB4);
     e.w32(o + 0x28, bc);
     u32 s = e.r32(bc + 0x14);
     if (s == 0) s = G_EMPTY_CSTR;
@@ -772,26 +772,26 @@ template <class E> inline void movie_set_gunfire_enabled_run_465290(E& e, u32 ac
     if (unit == 0 || (call_i(e, vfn(e, unit, 0x5C), unit, {5u}) & 0xFF) == 0) return;
     const u32 s = act + 0x2C;
     auto eq = [&](u32 k) { return (call_i(e, X_NATIVE_STRING_EQ_CI, s, {k}) & 0xFF) != 0; };
-    if (eq(0xCE5468)) { e.w8(unit + 0x634, 0); return; }
-    static const u32 names[4] = {0xCE5460, 0xCE5454, 0xCE544C, 0xCE5448};
-    static const u32 masks[4] = {0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFB, 0xFFFFFFF7};
+    if (eq(::game::exe::var::text::All)) { e.w8(unit + 0x634, 0); return; }
+    static constexpr u32 names[4] = {::game::exe::var::text::AA_Flak, ::game::exe::var::text::Artillery, ::game::exe::var::text::Torpedo, ::game::exe::var::text::DC};
+    static const u32 masks[4] = {uint32_t(-2), uint32_t(-3), uint32_t(-5), uint32_t(-9)};
     for (int i = 0; i < 4; ++i)
         if (eq(names[i])) { e.w32(unit + 0x634, e.r32(unit + 0x634) & masks[i]); return; }
 }
 // 0x6E0F40 BSP_BombProjectile_WriteState (thiscall b, w; ret 4). Doi so byte (type 3): exe chi ghi byte thap.
 template <class E> inline void bomb_write_state_6e0f40(E& e, u32 b, u32 w) {
     call_v(e, X_NETENTITY_WRITE_REPL, b, {w});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCF9380u, 1u, e.r32(e.r32(b + 0x314) + 0xC)});
-    call_v(e, vfn(e, w, 4), w, {0u, 0xCF9378u});
-    call_v(e, vfn(e, w, 4), w, {0u, 0xCF936Cu});
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::bulletclass, 1u, e.r32(e.r32(b + 0x314) + 0xC)});
+    call_v(e, vfn(e, w, 4), w, {0u, ::game::exe::var::text::bomb});
+    call_v(e, vfn(e, w, 4), w, {0u, ::game::exe::var::text::bulletBase});
     call_v(e, X_BULLETBASE_WRITE_STATE, b + 0x310, {w});
     call_v(e, vfn(e, w, 8), w, {});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCF9364u, 3u, (u32)e.r8(b + 0x458)});
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::flying, 3u, (u32)e.r8(b + 0x458)});
     call_v(e, vfn(e, w, 8), w, {});
 }
 // 0x732F50 BSP_GunClassBase_Destruct (thiscall c).
 template <class E> inline void gun_class_base_destruct_732f50(E& e, u32 c) {
-    e.w32(c, 0xCE4534);
+    e.w32(c, ::game::exe::vtable::GunClass);
     const u32 p = e.r32(c + 0xC8);
     if (p != 0) {
         if (call_i(e, e.r32(IAT_INTERLOCKED_DEC), 0, {p + 4}) == 0) call_v(e, vfn(e, p, 0), p, {});
@@ -821,7 +821,7 @@ template <class E> inline void ammo_subscription_destruct_97afa0(E& e, u32 s) {
         call_v(e, X_CRT_FREE, 0, {e.r32(t + 4)});
         e.w32(t + 4, 0); e.w32(t + 8, 0);
     }
-    e.w32(s, 0xD1AF88);
+    e.w32(s, ::game::exe::var::rdata::subscriptionVtable);
     const u32 blk = e.r32(s + 8);
     if (blk != 0) {
         const u32 pool = call_i(e, X_SIZED_POOL_SINGLETON, 0, {});
@@ -877,7 +877,7 @@ template <class E> inline void wd_release_invalid_fire_target_835f60(E& e, u32 w
     e.w16(m + 0x18, 0); e.w8(m + 0x1A, 0);
     e.w32(m + 4, 1);
     e.w8(m + 0x1C, 0);
-    e.w32(m, 0xD02E98);
+    e.w32(m, ::game::exe::vtable::FireTargetMessage);
     e.w16(m + 0x20, 0); e.w8(m + 0x22, 0); e.w8(m + 0x23, 1);
     call_v(e, X_SESSION_ROUTE_MESSAGE, e.r32(wd + 0x34), {m, 7u, 0u});
     e.local_release(mk);
@@ -885,11 +885,11 @@ template <class E> inline void wd_release_invalid_fire_target_835f60(E& e, u32 w
 // 0x70C0F0 BSP_FlakBullet_WriteState (thiscall b, w; ret 4).
 template <class E> inline void flak_bullet_write_state_70c0f0(E& e, u32 b, u32 w) {
     call_v(e, X_BULLET_WRITE_STATE, b, {w});
-    call_v(e, vfn(e, w, 4), w, {0u, 0xCFD548u});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFD53Cu, 2u, e.r32(b + 0x284)});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFD530u, 3u, (u32)e.r8(b + 0x288)});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFD524u, 2u, e.r32(b + 0x28C)});
-    call_v(e, vfn(e, w, 0xC), w, {0u, 0xCFD51Cu, 2u, e.r32(b + 0x290)});
+    call_v(e, vfn(e, w, 4), w, {0u, ::game::exe::var::text::flakBullet});
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::minDist2, 2u, e.r32(b + 0x284)});
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::shouldBlast, 3u, (u32)e.r8(b + 0x288)});
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::blastDist, 2u, e.r32(b + 0x28C)});
+    call_v(e, vfn(e, w, 0xC), w, {0u, ::game::exe::var::text::distErr, 2u, e.r32(b + 0x290)});
     call_v(e, vfn(e, w, 8), w, {});
 }
 // 0x42FEE0 BSP_TorpedoViewCamera_SetTarget (thiscall cam, tgt; ret 4).
@@ -1031,28 +1031,28 @@ template <class E> inline float weapon_hit_prob_for_range_6eb060(E& e, u32 w, u3
 
 // ================================================================== luot 3, lo 3 (fn 135..)
 enum : u32 {
-    G_BOMB_NET_GATE = 0xE0AF20,             // byte
-    X_PROJECTILE_BIND_OWNER = 0x6E6BB0,     // thiscall(proj, owner), ret 4
-    X_BOMB_SET_VISIBLE = 0x6E0B40,          // thiscall(bomb, bool), ret 4
-    X_ENTITY_INHERIT_RACE_ACTIVATE = 0x923840, // thiscall(ent)
-    X_NODE_PROPAGATE_ROOT_REG = 0xB6D890,   // thiscall(node, root), ret 4
-    X_ENTITY_GET_SAVED_LUA = 0x9238A0,      // thiscall(ent, out 14h), ret 4
-    X_LUA_READER_CTOR = 0x4425C0,           // thiscall(rdr, 5 dword theo gia tri), ret 14h
-    X_LUA_READER_ENTER_KEY = 0xBD8E20,      // thiscall(rdr, key{2 dword}), ret 8
-    X_BULLETBASE_READ_STATE = 0x6E7850,     // thiscall(bb, rdr), ret 4
-    X_LUA_READER_LEAVE_KEY = 0xBD7A20,      // thiscall(rdr)
-    X_LUA_READER_DESTROY = 0x441A20,        // thiscall(rdr)
-    X_LUA_READER_READ_FIELD = 0xBD6830,     // thiscall(rdr, key{2}, val{2}), ret 10h
-    X_BULLET_ACTIVATE = 0x6E7E80,           // thiscall(b) (fn 136)
-    X_BIT_READ_SDWORD = 0x428D30,           // thiscall(cur+4, i32*, nbits), ret 8
-    G_LUA_GV_A = 0x108FF30,                 // vector<8 byte> {+4 begin, +8 end}
-    G_LUA_GV_B = 0x108FF40,                 // vector<12 byte> {+4 begin, +8 end}
-    X_STL_ERASE_RANGE_4954F0 = 0x4954F0,    // thiscall(vec, it* out, cont, first, cont, last), ret 14h
-    X_STL_REC12_COPY_FWD = 0xB6C360,        // cdecl(dst, end, src, alloc x3) -> eax
-    X_LANDSCAPE_FWD_HEIGHT = 0x87FA50,      // thiscall(land, x, z), ret 8 -> st0
-    G_GUNBOT_AIM_ERR_TABLE = 0xE19990,      // con tro bang 28 byte/muc: [+0Ch] thang, [+10h] mu
-    X_NODE_BOUNDS_98A710 = 0x98A710,        // thiscall(node, V3* a, V3* b), ret 8
-    X_TORPEDO_BOT_ATTACK_RANGE = 0x901BA0,  // thiscall(bot, float size, bool), ret 8 -> st0
+    G_BOMB_NET_GATE = ::game::exe::var::unitLife::deathsAreSent,             // byte
+    X_PROJECTILE_BIND_OWNER = ::game::exe::fn::shot::setOwner,     // thiscall(proj, owner), ret 4
+    X_BOMB_SET_VISIBLE = ::game::exe::fn::shot::setVisible,          // thiscall(bomb, bool), ret 4
+    X_ENTITY_INHERIT_RACE_ACTIVATE = ::game::exe::fn::physics::wakeThing, // thiscall(ent)
+    X_NODE_PROPAGATE_ROOT_REG = ::game::exe::fn::ship::initModel,   // thiscall(node, root), ret 4
+    X_ENTITY_GET_SAVED_LUA = ::game::exe::fn::saved::data,      // thiscall(ent, out 14h), ret 4
+    X_LUA_READER_CTOR = ::game::exe::fn::script::BSP_LuaReader_Construct,           // thiscall(rdr, 5 dword theo gia tri), ret 14h
+    X_LUA_READER_ENTER_KEY = ::game::exe::fn::saved::enterKey,      // thiscall(rdr, key{2 dword}), ret 8
+    X_BULLETBASE_READ_STATE = ::game::exe::fn::weapons::BSP_BulletBase_ReadState,     // thiscall(bb, rdr), ret 4
+    X_LUA_READER_LEAVE_KEY = ::game::exe::fn::saved::leaveKey,      // thiscall(rdr)
+    X_LUA_READER_DESTROY = ::game::exe::fn::saved::endReader,        // thiscall(rdr)
+    X_LUA_READER_READ_FIELD = ::game::exe::fn::saved::readField,     // thiscall(rdr, key{2}, val{2}), ret 10h
+    X_BULLET_ACTIVATE = ::game::exe::fn::weapons::BSP_Bullet_Activate,           // thiscall(b) (fn 136)
+    X_BIT_READ_SDWORD = ::game::exe::fn::reader::word,           // thiscall(cur+4, i32*, nbits), ret 8
+    G_LUA_GV_A = ::game::exe::var::data::data_108FF30,                 // vector<8 byte> {+4 begin, +8 end}
+    G_LUA_GV_B = ::game::exe::var::data::data_108FF40,                 // vector<12 byte> {+4 begin, +8 end}
+    X_STL_ERASE_RANGE_4954F0 = ::game::exe::fn::other::STL_CheckedNativeStringVector_EraseRange_004954f,    // thiscall(vec, it* out, cont, first, cont, last), ret 14h
+    X_STL_REC12_COPY_FWD = ::game::exe::fn::other::STL_Record12_CopyForward_00B6C360,        // cdecl(dst, end, src, alloc x3) -> eax
+    X_LANDSCAPE_FWD_HEIGHT = ::game::exe::fn::entity::groundHeight,      // thiscall(land, x, z), ret 8 -> st0
+    G_GUNBOT_AIM_ERR_TABLE = ::game::exe::var::data::data_E19990,      // con tro bang 28 byte/muc: [+0Ch] thang, [+10h] mu
+    X_NODE_BOUNDS_98A710 = ::game::exe::fn::other::node_bounds_0098a710,        // thiscall(node, V3* a, V3* b), ret 8
+    X_TORPEDO_BOT_ATTACK_RANGE = ::game::exe::fn::torpedo::botAttackRange,  // thiscall(bot, float size, bool), ret 8 -> st0
 };
 // 0x6E3E70 BSP_MBombPlatform_AttachNextRound (thiscall plat).
 template <class E> inline void bomb_platform_attach_next_6e3e70(E& e, u32 p) {
@@ -1060,7 +1060,7 @@ template <class E> inline void bomb_platform_attach_next_6e3e70(E& e, u32 p) {
     if (!(e.r8(G_BOMB_NET_GATE) != 0 && e.r32(e.r32(G_GAME_PTR) + 0x1FE4) == 2)) {
         const u32 bc = e.r32(e.r32(p + 0x3F8) + 0x34);
         const u32 r = call_i(e, vfn(e, bc, 0x20), bc,
-                             {0u, e.r32(e.r32(p + 0x3C) + 0x54), G_ORIGIN_V3, 0xF87598u, 0u, 0u, 0u});
+                             {0u, e.r32(e.r32(p + 0x3C) + 0x54), G_ORIGIN_V3, ::game::exe::var::data::data_F87598, 0u, 0u, 0u});
         if (r != 0) {
             const u32 b = e.r32(r + 0xCC);
             e.w32(b + 0x58, e.r32(e.r32(p + 0x3F0) + 0x58));
@@ -1104,8 +1104,8 @@ template <class E> inline void bullet_activate_6e7e80(E& e, u32 b) {
     const u32 mk = e.local_mark();
     const u32 rdr = e.local(0x20);
     lua_reader_open(e, b, rdr);
-    call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, 0xCF9D70u});
-    call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, 0xCF936Cu});
+    call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, ::game::exe::var::text::bullet});
+    call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, ::game::exe::var::text::bulletBase});
     call_v(e, X_BULLETBASE_READ_STATE, b + 0x170, {rdr});
     call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
     call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
@@ -1120,11 +1120,11 @@ template <class E> inline void flak_bullet_activate_70cea0(E& e, u32 b) {
     const u32 mk = e.local_mark();
     const u32 rdr = e.local(0x20);
     lua_reader_open(e, b, rdr);
-    call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, 0xCFD548u});
-    call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFD53Cu, 2u, b + 0x284});
-    call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFD530u, 3u, b + 0x288});
-    call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFD524u, 2u, b + 0x28C});
-    call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, 0xCFD51Cu, 2u, b + 0x290});
+    call_v(e, X_LUA_READER_ENTER_KEY, rdr, {0u, ::game::exe::var::text::flakBullet});
+    call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::minDist2, 2u, b + 0x284});
+    call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::shouldBlast, 3u, b + 0x288});
+    call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::blastDist, 2u, b + 0x28C});
+    call_v(e, X_LUA_READER_READ_FIELD, rdr, {0u, ::game::exe::var::text::distErr, 2u, b + 0x290});
     call_v(e, X_LUA_READER_LEAVE_KEY, rdr, {});
     call_v(e, X_LUA_READER_DESTROY, rdr, {});
     e.local_release(mk);
@@ -1254,14 +1254,14 @@ template <class E> inline void torpedo_bot_target_size_903420(E& e, u32 bot) {
 
 // ================================================================== luot 3, lo 4 (fn 143..)
 enum : u32 {
-    X_GUN_SHOT_CMD_FLAK_VT = 0xCFE4F8,
-    X_DEBUG_PRINTF_4254B0 = 0x4254B0,        // cdecl(fmt, ...)
-    X_ENTITY_CHILD_LOCAL_FRAME = 0x6E5A80,   // thiscall(e, idx), ret 4 -> eax = M44*
-    X_MATRIX_MULTIPLY_INTO = 0x47C210,       // thiscall(M, B*), ret 4
-    X_V3_TRANSFORM_AFFINE_SCRATCH = 0x414D10,// fastcall(ecx = out, edx = v, M*), ret 4 -> eax
-    X_OBJECT_SET_VEC3_PAIR60 = 0x6E05F0,     // thiscall(o, V3*), ret 4
-    X_MBOMB_KILL_RACK_ROUND = 0x6E3790,      // thiscall(plat, idx), ret 4
-    X_POSE_GET_WORLD_MATRIX = 0x42D7E0,      // thiscall(ent) -> eax = M44*
+    X_GUN_SHOT_CMD_FLAK_VT = ::game::exe::vtable::FlakOrder,
+    X_DEBUG_PRINTF_4254B0 = ::game::exe::fn::planes::complain,        // cdecl(fmt, ...)
+    X_ENTITY_CHILD_LOCAL_FRAME = ::game::exe::fn::app::BSP_Entity_ChildLocalFrame_006e5a80,   // thiscall(e, idx), ret 4 -> eax = M44*
+    X_MATRIX_MULTIPLY_INTO = ::game::exe::fn::other::BSP_Matrix_MultiplyInto,       // thiscall(M, B*), ret 4
+    X_V3_TRANSFORM_AFFINE_SCRATCH = ::game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch,// fastcall(ecx = out, edx = v, M*), ret 4 -> eax
+    X_OBJECT_SET_VEC3_PAIR60 = ::game::exe::fn::other::BSP_Object_SetVec3Pair60,     // thiscall(o, V3*), ret 4
+    X_MBOMB_KILL_RACK_ROUND = ::game::exe::fn::weapons::BSP_MultipleBombPlatform_KillRackRound,      // thiscall(plat, idx), ret 4
+    X_POSE_GET_WORLD_MATRIX = ::game::exe::fn::other::BSP_EntityPose_GetWorldMatrix,      // thiscall(ent) -> eax = M44*
 };
 // 0x731AE0 BSP_GunShotCommand_ReadAndCreate (thiscall rdr) -> eax = lenh moi ("flak" -> {CFE4F8, 0}; "torpedo" ->
 // TorpedoShotCommand(0, -2.5, 0)), roi lenh->vt[4](rdr); tra khoi chuoi tam ve pool.
@@ -1270,13 +1270,13 @@ template <class E> inline u32 gun_shot_cmd_read_create_731ae0(E& e, u32 rdr) {
     const u32 str = e.local(8);   // {L14 = do dai, L10 = du lieu}
     e.w32(str, 0);
     e.w32(str + 4, 0);
-    call_v(e, vfn(e, rdr, 0x10), rdr, {0u, 0xCE4AD0u, 0u, str});
+    call_v(e, vfn(e, rdr, 0x10), rdr, {0u, ::game::exe::var::strings::type, 0u, str});
     u32 cmd = 0;
     const u32 p = e.r32(str + 4);
     if (p != 0 && stricmp_eq(e, p, "flak")) {
         cmd = call_i(e, X_OPERATOR_NEW, 0, {8u});
         if (cmd != 0) { e.w32(cmd, X_GUN_SHOT_CMD_FLAK_VT); e.wf(cmd + 4, 0.0f); }
-    } else if ((call_i(e, X_NATIVE_STRING_EQ_CI, str, {0xCFB414u}) & 0xFF) != 0) {
+    } else if ((call_i(e, X_NATIVE_STRING_EQ_CI, str, {::game::exe::var::text::torpedo}) & 0xFF) != 0) {
         cmd = call_i(e, X_OPERATOR_NEW, 0, {0x24u});
         if (cmd != 0) cmd = call_i(e, X_TORPEDO_SHOT_CMD_CTOR, cmd, {bitsf(0.0f), bitsf(-2.5f), 0u});
     }
@@ -1307,7 +1307,7 @@ template <class E> inline void mbomb_generate_real_ammo_6e5d70(E& e, u32 p, u32 
     if (e.r8(p + 0x5E) != 0 || e.r8(p + 0x5D) != 0 || e.r8(p + 0x5F) != 0 || e.r8(p + 0x60) != 0) return;
     const u32 st = e.r32(e.r32(G_GAME_PTR) + 0x1FE4);
     if (st == 0 || st == 1) {
-        call_v(e, X_DEBUG_PRINTF_4254B0, 0, {0xCF9C54u, idx});
+        call_v(e, X_DEBUG_PRINTF_4254B0, 0, {::game::exe::var::text::MultiBomb_GenerateRealAmmo_d, idx});
         const u32 mk = e.local_mark();
         const u32 L8c = e.local(0x40), L40 = e.local(0x40), L4c = e.local(16);
         const u32 f1 = call_i(e, X_ENTITY_CHILD_LOCAL_FRAME, e.r32(e.r32(p + 0x3F0) + 0x538), {e.r32(p + 0x38C)});
@@ -1318,7 +1318,7 @@ template <class E> inline void mbomb_generate_real_ammo_6e5d70(E& e, u32 p, u32 
         for (u32 i = 0; i < 0x40; i += 4) fcopy(e, L8c + i, f2 + i);
         call_v(e, X_MATRIX_MULTIPLY_INTO, L8c, {L40});
         const u32 bc = e.r32(e.r32(p + 0x3F8) + 0x34);
-        const u32 r = call_i(e, vfn(e, bc, 0x20), bc, {0u, e.r32(e.r32(p + 0x3C) + 0x54), L8c + 0x30, 0xF87598u, 0u, 0u, 0u});
+        const u32 r = call_i(e, vfn(e, bc, 0x20), bc, {0u, e.r32(e.r32(p + 0x3C) + 0x54), L8c + 0x30, ::game::exe::var::data::data_F87598, 0u, 0u, 0u});
         if (r != 0) {
             const u32 b = e.r32(r + 0xCC);
             e.w32(b + 0x58, e.r32(e.r32(p + 0x3F0) + 0x58));

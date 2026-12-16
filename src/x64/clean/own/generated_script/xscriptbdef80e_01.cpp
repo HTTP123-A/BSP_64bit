@@ -15,7 +15,7 @@ void VfsManager_RegisterLuaScriptSuffix(VfsManager* self, String* suffix) {
 void VfsManager_AppendLuaScriptOverrides(VfsManager* self, String* string, Ref<String>* to) {
     s32 value{};
     do {
-        const s32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(string, 0xce7898, 0x7fffffff);
+        const s32 reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(string, s32(game::exe::var::rdata::rdata_CE7898), 0x7fffffff);
         s32 value2 = reverseFindAnyByte != -1 ? reverseFindAnyByte : 0;
         auto* characters = string->characters.get();
         if (!characters) {
@@ -36,7 +36,7 @@ void VfsManager_AppendLuaScriptOverrides(VfsManager* self, String* string, Ref<S
                 else {
                     value2 = 0;
                 }
-                value = exe::strcspn(characters + value2, 0xce3a70) + value2;
+                value = exe::strcspn(characters + value2, s32(game::exe::var::strings::dot)) + value2;
                 if (value == string->length) value = -1;
             }
         }
@@ -66,7 +66,7 @@ void VfsManager_AppendLuaScriptOverrides(VfsManager* self, String* string, Ref<S
             string2.assign(*substring);
             string5.destroy();
             auto* characters4 = string->characters.get();
-            if (!characters4) characters4 = pointer<char>(0x109CEF0);
+            if (!characters4) characters4 = pointer<char>(game::exe::var::data::data_109CEF0);
             characters3 = characters4 + value;
             s32 value3{};
             if (!characters3) {
@@ -92,7 +92,7 @@ void VfsManager_AppendLuaScriptOverrides(VfsManager* self, String* string, Ref<S
         exe::NativeString_Resize(&string4, 1, 1);
         auto* characters5 = string4.characters.get();
         const s32 length4 = string4.length;
-        if (characters5) std::memcpy(characters5, pointer<void>(0xCE7890u), u32(length4 + 1));
+        if (characters5) std::memcpy(characters5, pointer<void>(game::exe::var::rdata::rdata_CE7890), u32(length4 + 1));
         exe::NativeString_Concat(exe::NativeString_Concat(exe::NativeString_Concat(&string2, advance(&string5, 16), &string4), advance(&string5, 8), child_48), &string5, &string3);
         advance(&string5, 8)->destroy();
         advance(&string5, 16)->destroy();
@@ -108,7 +108,7 @@ void VfsManager_AppendLuaScriptOverrides(VfsManager* self, String* string, Ref<S
                 value4 &= 0xFFFFFFu;
             }
             auto* characters6 = string5.characters.get();
-            if (!characters6) characters6 = pointer<char>(0x109CEF0);
+            if (!characters6) characters6 = pointer<char>(game::exe::var::data::data_109CEF0);
             exe::function_4254B0(characters6, kText_s, characters6);
         }
         string5.destroy();
@@ -122,7 +122,7 @@ void FileType_InitializeDescriptor(FileType* self) {
     if (g_109DB54 != 0) return;
     g_109DB54 = 1;
     self->field_8 = kText_cFile;
-    exe::TypeInfo_InitializeRoot(0x109DB84u);
+    exe::TypeInfo_InitializeRoot(game::exe::var::scene::rootTypeId);
     self->field_4 = g_109DB84;
     auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
     const s32 value_4 = counterSingleton->field_4;
@@ -131,9 +131,9 @@ void FileType_InitializeDescriptor(FileType* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBDEF80, "auto_script", "VfsManager_RegisterLuaScriptSuffix", GAME_MEMBER(VfsManager_RegisterLuaScriptSuffix)},
-    {0xBDEF90, "auto_script", "VfsManager_AppendLuaScriptOverrides", GAME_MEMBER(VfsManager_AppendLuaScriptOverrides)},
-    {0xBE4530, "auto_script", "FileType_InitializeDescriptor", GAME_MEMBER(FileType_InitializeDescriptor)},
+    {EXE_ROW(fn::script::BSP_VfsManager_RegisterLuaScriptSuffix), "auto_script", "VfsManager_RegisterLuaScriptSuffix", GAME_MEMBER(VfsManager_RegisterLuaScriptSuffix)},
+    {EXE_ROW(fn::script::BSP_VfsManager_AppendLuaScriptOverrides), "auto_script", "VfsManager_AppendLuaScriptOverrides", GAME_MEMBER(VfsManager_AppendLuaScriptOverrides)},
+    {EXE_ROW(fn::script::BSP_FileType_InitializeDescriptor), "auto_script", "FileType_InitializeDescriptor", GAME_MEMBER(FileType_InitializeDescriptor)},
 };
 extern "C" const x32::Fn k3a_00BDEF80 = GAME_MEMBER(VfsManager_RegisterLuaScriptSuffix); extern "C" void k3_00BDEF80(x32::Cpu& c) { k3a_00BDEF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE4530 = GAME_MEMBER(FileType_InitializeDescriptor); extern "C" void k3_00BE4530(x32::Cpu& c) { k3a_00BE4530(c); }   // K3 direct target

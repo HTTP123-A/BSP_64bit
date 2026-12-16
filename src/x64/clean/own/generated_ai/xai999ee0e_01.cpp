@@ -89,12 +89,12 @@ void Bot_InstallCommandTask(Bot* self) {
     s32 currentCommand = exe::WeaponDirector_CurrentCommand(result);
     if (currentCommand == 0) return;
     auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
-    if (currentCommand == 0xe08fa0 && !resolveObject) currentCommand = 0xe08f98;
+    if (currentCommand == game::exe::var::ship::moveCommand && !resolveObject) currentCommand = game::exe::var::returnToBaseOrder;
     s32 local[7]{};
-    if (currentCommand == 0xe08f78) {
+    if (currentCommand == game::exe::var::attackMoveOrder) {
         if (resolveObject) currentCommand = exe::Unit_ChooseAttackCommand(self->field_50->unit_9D4, resolveObject, 1, 1);
     }
-    else if (currentCommand == 0xe08f98) {
+    else if (currentCommand == game::exe::var::returnToBaseOrder) {
         exe::Plane_ResolveReturnToBase(self->field_50->unit_9D4, local);
         currentCommand = *local;
     }
@@ -102,64 +102,64 @@ void Bot_InstallCommandTask(Bot* self) {
     if (currentCommand == 0) {
         moveToForAttackMove = exe::BotTask_MakeMoveToForAttackMove(self, exe::EntityCommand_ActiveTargetDescriptor(result));
     }
-    else if (currentCommand == 0xe08f68) {
+    else if (currentCommand == game::exe::var::ai::moveOrder) {
         moveToForAttackMove = exe::BotTask_MakeMoveTo(self, exe::EntityCommand_ActiveTargetDescriptor(result));
     }
-    else if (currentCommand == 0xe08f80) {
+    else if (currentCommand == game::exe::var::ai::followPath) {
         moveToForAttackMove = exe::BotTaskMoveOnPath_Create(self);
     }
-    else if (currentCommand == 0xe08f20) {
+    else if (currentCommand == game::exe::var::ai::cmdBomb) {
         if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
         moveToForAttackMove = exe::BotTask_MakeDiveBomb(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f28) {
+    else if (currentCommand == game::exe::var::ai::cmdBombDive) {
         if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
         moveToForAttackMove = exe::BotTask_MakeLevelBomb(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f30) {
+    else if (currentCommand == game::exe::var::ai::cmdBombKamikaze) {
         if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
         moveToForAttackMove = exe::BotTask_MakeDropKamikaze(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f18) {
+    else if (currentCommand == game::exe::var::ai::withValue) {
         if (!resolveObject || !exe::Entity_KindOrFakedKind(resolveObject, 6)) return;
         moveToForAttackMove = exe::BotTask_MakeTorpedo(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f40) {
+    else if (currentCommand == game::exe::var::script::setTurnsValue) {
         if (!resolveObject) return;
         moveToForAttackMove = exe::BotTask_MakeStrafe(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f48) {
+    else if (currentCommand == game::exe::var::ai::withValue3) {
         if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2}) || callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {24})) {
             return;
         }
         moveToForAttackMove = exe::BotTask_MakeRocket(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f50) {
+    else if (currentCommand == game::exe::var::ai::withValue2) {
         if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
         moveToForAttackMove = exe::BotTask_MakeKamikaze(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f58) {
+    else if (currentCommand == game::exe::var::ai::land) {
         if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
         moveToForAttackMove = exe::BotTask_MakeDogfight(self, resolveObject);
     }
-    else if (currentCommand == 0xe08fa0) {
+    else if (currentCommand == game::exe::var::ship::moveCommand) {
         auto* block = exe::AirOps_GetBlock(resolveObject, 1);
         if (!block || !exe::AirOps_SquadronNotExcluded(block, self->field_50->unit_9D4)) return;
         moveToForAttackMove = exe::BotTask_MakeLand(self, block);
     }
-    else if (currentCommand == 0xe08fa8) {
+    else if (currentCommand == game::exe::var::script::setTurnsValue3) {
         if (!resolveObject || !exe::Entity_KindOrFakedKind(resolveObject, 6)) return;
         moveToForAttackMove = exe::BotTask_MakeCloseToShip(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f38) {
+    else if (currentCommand == game::exe::var::ai::captureAttack) {
         if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {8})) return;
         moveToForAttackMove = exe::BotTask_MakeDepthCharge(self, resolveObject);
     }
-    else if (currentCommand == 0xe08f90) {
+    else if (currentCommand == game::exe::var::ai::returnToMap) {
         moveToForAttackMove = exe::BotTask_MakeRetreat(self);
     }
     else {
-        if (currentCommand != 0xe08f88) return;
+        if (currentCommand != game::exe::var::ai::patrol) return;
         moveToForAttackMove = exe::BotTask_MakeStop(self);
     }
     if (moveToForAttackMove) exe::PilotBot_AppendActiveTask(self, moveToForAttackMove);
@@ -172,7 +172,7 @@ void PilotBot_InstallTakeoffTask(PilotBot* self) {
 
 // 99A4C0
 void PilotBot_RetireFinishedTasks(PilotBot* self) {
-    if (exe::WeaponDirector_CurrentCommand(callVirtual<WeaponDirector*>(self->field_50->field_9D4.get(), 69)) == 0xe08f88) {
+    if (exe::WeaponDirector_CurrentCommand(callVirtual<WeaponDirector*>(self->field_50->field_9D4.get(), 69)) == game::exe::var::ai::patrol) {
         exe::PilotBot_RetireLeadingTasks(self);
     }
     bool leave = false;
@@ -317,18 +317,18 @@ s32 PilotBot_HeadTaskSlot08(PilotBot* self) {
 }
 
 x32::Rep rows[] = {
-    {0x999EE0, "auto_ai", "PilotBot_DrainRetiredTasks", GAME_MEMBER(PilotBot_DrainRetiredTasks)},
-    {0x99A020, "auto_ai", "PilotBot_AppendActiveTask", GAME_MEMBER(PilotBot_AppendActiveTask)},
-    {0x99A0A0, "auto_ai", "PilotBot_RetireLeadingTasks", GAME_MEMBER(PilotBot_RetireLeadingTasks)},
-    {0x99A170, "auto_ai", "Bot_InstallCommandTask", GAME_MEMBER(Bot_InstallCommandTask)},
-    {0x99A4A0, "auto_ai", "PilotBot_InstallTakeoffTask", GAME_MEMBER(PilotBot_InstallTakeoffTask)},
-    {0x99A4C0, "auto_ai", "PilotBot_RetireFinishedTasks", GAME_MEMBER(PilotBot_RetireFinishedTasks)},
-    {0x99A600, "auto_ai", "thunk_BSP_PilotBot_RetireFinishedTasks", GAME_MEMBER(thunk_BSP_PilotBot_RetireFinishedTasks)},
-    {0x99A630, "auto_ai", "PilotBot_InitObserverNode", GAME_MEMBER(PilotBot_InitObserverNode)},
-    {0x99A660, "auto_ai", "PilotBot_RetireTask", GAME_MEMBER(PilotBot_RetireTask)},
-    {0x99A720, "auto_ai", "PilotBot_DestroyOwnedTaskStorage", GAME_MEMBER(PilotBot_DestroyOwnedTaskStorage)},
-    {0x99A800, "auto_ai", "function_99A800", GAME_MEMBER(function_99A800)},
-    {0x99A810, "auto_ai", "PilotBot_HeadTaskSlot08", GAME_MEMBER(PilotBot_HeadTaskSlot08)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_DrainRetiredTasks), "auto_ai", "PilotBot_DrainRetiredTasks", GAME_MEMBER(PilotBot_DrainRetiredTasks)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_AppendActiveTask), "auto_ai", "PilotBot_AppendActiveTask", GAME_MEMBER(PilotBot_AppendActiveTask)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_RetireLeadingTasks), "auto_ai", "PilotBot_RetireLeadingTasks", GAME_MEMBER(PilotBot_RetireLeadingTasks)},
+    {EXE_ROW(fn::planes::BSP_Bot_InstallCommandTask), "auto_ai", "Bot_InstallCommandTask", GAME_MEMBER(Bot_InstallCommandTask)},
+    {EXE_ROW(fn::planes::startTask), "auto_ai", "PilotBot_InstallTakeoffTask", GAME_MEMBER(PilotBot_InstallTakeoffTask)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_RetireFinishedTasks), "auto_ai", "PilotBot_RetireFinishedTasks", GAME_MEMBER(PilotBot_RetireFinishedTasks)},
+    {EXE_ROW(fn::planes::endTasks), "auto_ai", "thunk_BSP_PilotBot_RetireFinishedTasks", GAME_MEMBER(thunk_BSP_PilotBot_RetireFinishedTasks)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_InitObserverNode), "auto_ai", "PilotBot_InitObserverNode", GAME_MEMBER(PilotBot_InitObserverNode)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_RetireTask), "auto_ai", "PilotBot_RetireTask", GAME_MEMBER(PilotBot_RetireTask)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_DestroyOwnedTaskStorage), "auto_ai", "PilotBot_DestroyOwnedTaskStorage", GAME_MEMBER(PilotBot_DestroyOwnedTaskStorage)},
+    {EXE_ROW(fn::ai::function_99A800), "auto_ai", "function_99A800", GAME_MEMBER(function_99A800)},
+    {EXE_ROW(fn::ai::PilotBot_HeadTaskSlot08), "auto_ai", "PilotBot_HeadTaskSlot08", GAME_MEMBER(PilotBot_HeadTaskSlot08)},
 };
 extern "C" const x32::Fn k3a_00999EE0 = GAME_MEMBER(PilotBot_DrainRetiredTasks); extern "C" void k3_00999EE0(x32::Cpu& c) { k3a_00999EE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099A020 = GAME_MEMBER(PilotBot_AppendActiveTask); extern "C" void k3_0099A020(x32::Cpu& c) { k3a_0099A020(c); }   // K3 direct target

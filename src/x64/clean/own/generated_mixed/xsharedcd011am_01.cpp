@@ -12,14 +12,14 @@ void enter_CD011A(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    word4 = 0xCDD6C0u;
-    enter(c, entry - 4, 0xBF6FF5u, 0xCD0124u);
+    word4 = game::exe::fn::other::fn_CDD6C0;
+    enter(c, entry - 4, game::exe::fn::scene::atEnd, game::exe::fn::shared::fn_CD011A + 0xA);
     ecx = word4;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCD011A, "auto_mixed", "sub_CD011A", enter_CD011A},
+    {s32(game::exe::fn::shared::fn_CD011A), "auto_mixed", "sub_CD011A", enter_CD011A},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -346,7 +346,7 @@ void HudSupportManager_BuildLoadoutRing(HudSupportManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0x665F30, "auto_menu", "HudSupportManager_BuildLoadoutRing", GAME_MEMBER(HudSupportManager_BuildLoadoutRing)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_BuildLoadoutRing), "auto_menu", "HudSupportManager_BuildLoadoutRing", GAME_MEMBER(HudSupportManager_BuildLoadoutRing)},
 };
 const bool installed = install(rows);
 }  // namespace

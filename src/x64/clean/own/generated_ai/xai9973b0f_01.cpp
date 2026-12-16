@@ -23,7 +23,7 @@ s32 read_PilotBot_parameters(RobotConfig* self, LuaObject* luaObject, s32 arg2) 
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject4, 0));
     object->field_48 = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(exe::LuaObject_GetByName(luaObject, &luaObject4, kText_DiveBombReleaseAlt), &luaObject2, 2));
     exe::LuaObject_Destruct(&luaObject4, exe::LuaObject_Destruct(&luaObject2, 0));
-    object->field_4C = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_DiveBombNewReleaseMul), 0x3f19999a);
+    object->field_4C = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_DiveBombNewReleaseMul), s32(floatBits(0.6f)));
     exe::LuaObject_Destruct(&luaObject2, 0);
     object->field_50 = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_DiveBombMaxPowerCtrl));
     exe::LuaObject_Destruct(&luaObject2, 0);
@@ -83,7 +83,7 @@ s32 read_PilotBot_parameters(RobotConfig* self, LuaObject* luaObject, s32 arg2) 
     exe::LuaObject_Destruct(&luaObject2, 0);
     object->field_14 = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_TorpReleaseDistFar));
     exe::LuaObject_Destruct(&luaObject2, 0);
-    object->field_18 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_TorpReleaseDropCloserMul), 0x3f19999a);
+    object->field_18 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_TorpReleaseDropCloserMul), s32(floatBits(0.6f)));
     exe::LuaObject_Destruct(&luaObject2, 0);
     object->field_1C = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(exe::LuaObject_GetByName(luaObject, &luaObject4, kText_TorpFlikFlakTime), &luaObject2, 1));
     exe::LuaObject_Destruct(&luaObject4, exe::LuaObject_Destruct(&luaObject2, 0));
@@ -419,7 +419,7 @@ s32 read_PilotBot_parameters(RobotConfig* self, LuaObject* luaObject, s32 arg2) 
 }
 
 x32::Rep rows[] = {
-    {0x9973B0, "auto_ai", "read_PilotBot_parameters", GAME_MEMBER(read_PilotBot_parameters)},
+    {EXE_ROW(fn::ai::read_PilotBot_parameters), "auto_ai", "read_PilotBot_parameters", GAME_MEMBER(read_PilotBot_parameters)},
 };
 const bool installed = install(rows);
 }  // namespace

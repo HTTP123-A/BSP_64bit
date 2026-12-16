@@ -5,55 +5,55 @@
 #include "xmenu45c220e_types.h"
 
 namespace game::xmenu45c220e {
-constexpr u32 kTable_bad_alloc_std = 0xD6923C;   // table of functions
-constexpr u32 kText_Action = 0xCE4E6C;   // "Action"
-constexpr u32 kText_ActivateTime = 0xCE4E5C;   // "ActivateTime"
-constexpr u32 kText_Alpha = 0xCE4E8C;   // "Alpha"
-constexpr u32 kText_CameraPosition_01 = 0xCE4DA4;   // "CameraPosition 01"
-constexpr u32 kText_Comment = 0xCE4E54;   // "Comment"
-constexpr u32 kText_Enum = 0xCE4E40;   // "Enum"
-constexpr u32 kText_InTangent = 0xCE4E80;   // "InTangent"
-constexpr u32 kText_Num1 = 0xCE4E38;   // "Num1"
-constexpr u32 kText_Num2 = 0xCE4E30;   // "Num2"
-constexpr u32 kText_Num3 = 0xCE4E28;   // "Num3"
-constexpr u32 kText_OffsetX = 0xCE4E20;   // "OffsetX"
-constexpr u32 kText_OffsetY = 0xCE4E18;   // "OffsetY"
-constexpr u32 kText_OffsetZ = 0xCE4E10;   // "OffsetZ"
-constexpr u32 kText_OutTangent = 0xCE4E74;   // "OutTangent"
-constexpr u32 kText_Point = 0xCE4EAC;   // "Point"
-constexpr u32 kText_PointPos = 0xCE4E94;   // "PointPos"
-constexpr u32 kText_PointType = 0xCE4EA0;   // "PointType"
-constexpr u32 kText_ReferPath = 0xCE4E48;   // "ReferPath"
-constexpr u32 kText_Type = 0xCE4780;   // "Type"
-inline Ref<Object_14>& g_E18554 = global<Ref<Object_14>>(0xE18554);
-inline s32& g_E18558 = global<s32>(0xE18558);
-inline Ref<Object_11>& g_E198C4 = global<Ref<Object_11>>(0xE198C4);
+constexpr u32 kTable_bad_alloc_std = game::exe::var::rdata::rdata_D6923C;   // table of functions
+constexpr u32 kText_Action = game::exe::var::text::Action;   // "Action"
+constexpr u32 kText_ActivateTime = game::exe::var::text::ActivateTime;   // "ActivateTime"
+constexpr u32 kText_Alpha = game::exe::var::text::Alpha;   // "Alpha"
+constexpr u32 kText_CameraPosition_01 = game::exe::var::text::CameraPosition_01;   // "CameraPosition 01"
+constexpr u32 kText_Comment = game::exe::var::text::Comment;   // "Comment"
+constexpr u32 kText_Enum = game::exe::var::text::Enum;   // "Enum"
+constexpr u32 kText_InTangent = game::exe::var::text::InTangent;   // "InTangent"
+constexpr u32 kText_Num1 = game::exe::var::text::Num1;   // "Num1"
+constexpr u32 kText_Num2 = game::exe::var::text::Num2;   // "Num2"
+constexpr u32 kText_Num3 = game::exe::var::text::Num3;   // "Num3"
+constexpr u32 kText_OffsetX = game::exe::var::text::OffsetX;   // "OffsetX"
+constexpr u32 kText_OffsetY = game::exe::var::text::OffsetY;   // "OffsetY"
+constexpr u32 kText_OffsetZ = game::exe::var::text::OffsetZ;   // "OffsetZ"
+constexpr u32 kText_OutTangent = game::exe::var::text::OutTangent;   // "OutTangent"
+constexpr u32 kText_Point = game::exe::var::text::Point;   // "Point"
+constexpr u32 kText_PointPos = game::exe::var::text::PointPos;   // "PointPos"
+constexpr u32 kText_PointType = game::exe::var::text::PointType;   // "PointType"
+constexpr u32 kText_ReferPath = game::exe::var::text::ReferPath;   // "ReferPath"
+constexpr u32 kText_Type = game::exe::var::planes::nameType;   // "Type"
+inline Ref<Object_14>& g_E18554 = global<Ref<Object_14>>(game::exe::var::data::types);
+inline s32& g_E18558 = global<s32>(game::exe::var::data::data_E18558);
+inline Ref<Object_11>& g_E198C4 = global<Ref<Object_11>>(game::exe::var::view);
 namespace exe {
-inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<char*>(0xBD1120, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 exception(Word self, Word a1) { return call<s32>(0xBF6340, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline u8 NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<u8>(k3_00435C40, 0x435C40, self, {a1}); }
-inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, 0x438E10, self, edx_); }
-inline s32 MovieTrack_InsertActionSorted(Word self, Word a1) { return callVia<s32>(k3_0045A210, 0x45A210, self, {a1}); }
-inline s32 MovieEntityTrack_Construct(Word self) { return callVia<s32>(k3_0045B100, 0x45B100, self); }
-inline s32 MovieEntityTrack_Destroy(Word self) { return callVia<s32>(k3_0045B220, 0x45B220, self); }
-inline s32 MovieSpline_AddPoint(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14) { return call<s32>(0x45B420, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14}); }
-inline s32 MovieCameraTrack_Construct(Word self) { return callVia<s32>(k3_0045BD00, 0x45BD00, self); }
-inline s32 MovieCameraTrack_Destroy(Word self) { return call<s32>(0x45BE40, self); }
-inline s32 EngineMovie_UpdateTracks(Word self) { return callVia<s32>(k3_0045C560, 0x45C560, self); }
-inline Object_15* MovieAction_Create(Word a1, Word a2, Word a3, Word a4) { return call<Object_15*>(0x45DE50, 0, {a1, a2, a3, a4}); }
-inline s32 VoiceManager_BeginSoundFade(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B9760, 0x5B9760, self, {a1, a2, a3}); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(0x8D8A70, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(0x8D9930, self, {a1}); }
-inline s32 SceneTokenizer_ReadToken(Word self) { return call<s32>(0x8D9980, self); }
-inline Object_16* SceneTokenizer_ReadNonemptyString(Word self, Word a1) { return call<Object_16*>(0x8D99F0, self, {a1}); }
-inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return call<s32>(0x8D9AD0, self, {a1}); }
-inline float SceneTokenizer_ReadFloat(Word self, Word a1) { return callFloat(0x8D9B40, self, {a1}); }
+inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline u8 NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<u8>(k3_00435C40, game::exe::fn::menu::equalNames, self, {a1}); }
+inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
+inline s32 MovieTrack_InsertActionSorted(Word self, Word a1) { return callVia<s32>(k3_0045A210, game::exe::fn::other::BSP_MovieTrack_InsertActionSorted, self, {a1}); }
+inline s32 MovieEntityTrack_Construct(Word self) { return callVia<s32>(k3_0045B100, game::exe::fn::other::BSP_MovieEntityTrack_Construct, self); }
+inline s32 MovieEntityTrack_Destroy(Word self) { return callVia<s32>(k3_0045B220, game::exe::fn::other::BSP_MovieEntityTrack_Destroy, self); }
+inline s32 MovieSpline_AddPoint(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14) { return call<s32>(game::exe::fn::other::BSP_MovieSpline_AddPoint, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14}); }
+inline s32 MovieCameraTrack_Construct(Word self) { return callVia<s32>(k3_0045BD00, game::exe::fn::camera::BSP_MovieCameraTrack_Construct, self); }
+inline s32 MovieCameraTrack_Destroy(Word self) { return call<s32>(game::exe::fn::camera::BSP_MovieCameraTrack_Destroy, self); }
+inline s32 EngineMovie_UpdateTracks(Word self) { return callVia<s32>(k3_0045C560, game::exe::fn::planes::BSP_EngineMovie_UpdateTracks, self); }
+inline Object_15* MovieAction_Create(Word a1, Word a2, Word a3, Word a4) { return call<Object_15*>(game::exe::fn::other::BSP_MovieAction_Create, 0, {a1, a2, a3, a4}); }
+inline s32 VoiceManager_BeginSoundFade(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B9760, game::exe::fn::sound::BSP_VoiceManager_BeginSoundFade, self, {a1, a2, a3}); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
+inline s32 SceneTokenizer_ReadToken(Word self) { return call<s32>(game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
+inline Object_16* SceneTokenizer_ReadNonemptyString(Word self, Word a1) { return call<Object_16*>(game::exe::fn::other::BSP_SceneTokenizer_ReadNonemptyString, self, {a1}); }
+inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_SceneTokenizer_ReadInt, self, {a1}); }
+inline float SceneTokenizer_ReadFloat(Word self, Word a1) { return callFloat(game::exe::fn::other::BSP_SceneTokenizer_ReadFloat, self, {a1}); }
 }
 }

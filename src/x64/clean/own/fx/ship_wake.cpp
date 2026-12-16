@@ -22,6 +22,7 @@
 #include <cstring>
 #include <mutex>
 #include <unordered_map>
+#include "../exe/addresses.h"
 
 namespace x32::gfx { struct Lock { Lock(); ~Lock(); }; }   // d3d9/facade.h: every ring call is made under it
 
@@ -40,9 +41,7 @@ extern "C" void ship_wake_no_unlock(void*) {}
 namespace fx::ship_wake {
 namespace {
 using x32::u32;
-constexpr u32 kUpdateInMission = 0x4C40A0;                                // fastcall Game_UpdateInMissionSubsystems, once per game update in a mission
-constexpr u32 kGame = 0xE188A8, kGameWorld = 0x19CC, kChains = 0x18, kShipChain = 6;
-constexpr u32 kWaveHeight = 0x109FF00, kChoppy = 0x109FF04;
+constexpr u32 kGameWorld = 0x19CC, kChains = 0x18, kShipChain = 6;
 
 template <class T> T at(u32 address) { T v; memcpy(&v, x32::gp<void>(address), sizeof v); return v; }
 bool plausible(u32 address) { return address >= 0x10000u && address < 0xFFFF0000u; }
@@ -122,7 +121,7 @@ void send() {
     if (!(*x32::ring::host_caps() & wake::kHostCapShipWake)) return;      // a renderer without the wake: nothing to send
     const u32 frame = x32::ring::frame();
     if (frame == s.lastFrame) return;                                     // several updates in one picture: the first one is enough
-    const u32 game = at<u32>(kGame);
+    const u32 game = at<u32>(::game::exe::var::theGame);
     if (!plausible(game)) return;
     const u32 world = at<u32>(game + kGameWorld);
     if (!plausible(world)) return;
@@ -140,7 +139,7 @@ void send() {
         for (u32 i = 0; i < n; ++i) { const float r = 0.75f * list[i].length + 25.0f; sn.ships[i] = {list[i].x, list[i].z, r * r}; }
         sn.count = n; sn.frame = frame;
     }
-    const wake::Head head{n, 2, at<float>(kWaveHeight), at<float>(kChoppy)};
+    const wake::Head head{n, 2, at<float>(::game::exe::var::weather::waveHeight), at<float>(::game::exe::var::weather::choppiness)};
     const u32 bytes = sizeof head + n * sizeof(wake::Ship2);
     {
         x32::gfx::Lock lock;
@@ -162,7 +161,6 @@ void wrapped(x32::Cpu& c) {
 // ---- the game's own ship trails (foam parts of BowWave_* / SternWave_*) while the renderer draws the wake
 // FoamInstance (BSP_Source src/game/effects/effect/cpp/game_types.h): owner PointEffect +10h, trail +34h; PointEffect: position +3Ch, template +84h;
 // EffectTemplate: name {length +1Ch, text +20h} = the Name of effects.lua.
-constexpr u32 kFoamUpdate = 0x872790, kFoamSetAlpha = 0x872080, kTrailSetAlpha = 0xBA9960;
 x32::Fn g_foamNext = nullptr, g_alphaNext = nullptr;
 bool shipTrailName(u32 tmpl) {
     if (!plausible(tmpl)) return false;
@@ -189,7 +187,7 @@ void foamWrapped(x32::Cpu& c) {                                           // fas
     g_foamNext(c);
     if (!hideThis(part)) return;
     const u32 trail = at<u32>(part + 0x34);
-    if (plausible(trail)) { game::call(kTrailSetAlpha, trail, {0.0f}); g_hidden.fetch_add(1, std::memory_order_relaxed); }
+    if (plausible(trail)) { game::call(::game::exe::fn::fx::trailSetAlpha, trail, {0.0f}); g_hidden.fetch_add(1, std::memory_order_relaxed); }
 }
 void alphaWrapped(x32::Cpu& c) {                                          // fastcall (part, edx, float alpha): ret 4
     if (hideThis(c.ecx)) x32::m32(c.esp + 4) = 0;                         // 0.0f
@@ -205,18 +203,18 @@ void ship_wake_install() {
     static const bool on = readSwitch();
     if (!on) { glog("ship_wake: off ([ship_wake] enabled=0 or missing in clean\\replace.ini)"); return; }
     State& s = state();
-    const Fn old = wrap_fn(kUpdateInMission, &wrapped);
-    if (!old) { glog("ship_wake: no function at %08X, off", kUpdateInMission); return; }
+    const Fn old = wrap_fn(::game::exe::fn::fx::updateInMission, &wrapped);
+    if (!old) { glog("ship_wake: no function at %08X, off", ::game::exe::fn::fx::updateInMission); return; }
     if (old == &wrapped) { glog("ship_wake: already on"); return; }
     s.next = old;
-    glog("ship_wake: on, the ship list (version 2) follows every %08X (renderer needs [v] ocean_v5=1, ocean_v5_wake=1)", kUpdateInMission);
-    const Fn f = wrap_fn(kFoamUpdate, &foamWrapped), a = f ? wrap_fn(kFoamSetAlpha, &alphaWrapped) : nullptr;
+    glog("ship_wake: on, the ship list (version 2) follows every %08X (renderer needs [v] ocean_v5=1, ocean_v5_wake=1)", ::game::exe::fn::fx::updateInMission);
+    const Fn f = wrap_fn(::game::exe::fn::fx::foamUpdate, &foamWrapped), a = f ? wrap_fn(::game::exe::fn::fx::foamSetAlpha, &alphaWrapped) : nullptr;
     if (f && f != &foamWrapped) g_foamNext = f;
     if (a && a != &alphaWrapped) g_alphaNext = a;
     if (!g_foamNext || !g_alphaNext) {                                    // put back what was there: the game's trails stay (doubled wake, as B10.13)
-        if (g_foamNext) wrap_fn(kFoamUpdate, g_foamNext);
+        if (g_foamNext) wrap_fn(::game::exe::fn::fx::foamUpdate, g_foamNext);
         g_foamNext = g_alphaNext = nullptr;
-        glog("ship_wake: no function at %08X / %08X: the game's ship trails stay", kFoamUpdate, kFoamSetAlpha);
+        glog("ship_wake: no function at %08X / %08X: the game's ship trails stay", ::game::exe::fn::fx::foamUpdate, ::game::exe::fn::fx::foamSetAlpha);
     } else glog("ship_wake: the game's ship trails (BowWave_* / SternWave_*) are hidden near listed ships while the renderer draws the wake");
 }
 }  // namespace x32

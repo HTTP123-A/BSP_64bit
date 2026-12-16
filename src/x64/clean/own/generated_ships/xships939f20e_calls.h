@@ -5,11 +5,11 @@
 #include "xships939f20e_types.h"
 
 namespace game::xships939f20e {
-constexpr u32 kTable_UnitController = 0xD196F0;   // table of functions
-constexpr u32 kTable_UnitController_ = 0xD196F4;   // table of functions
+constexpr u32 kTable_UnitController = game::exe::var::rdata::rdata_D196F0;   // table of functions
+constexpr u32 kTable_UnitController_ = game::exe::var::rdata::rdata_D196F4;   // table of functions
 namespace exe {
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 UnitController_Construct(Word self, Word a1) { return callVia<s32>(k3_00939CB0, 0x939CB0, self, {a1}); }
-inline Object_2* named_row_find(Word self, Word edx_, Word a1) { return callRegistersVia<Object_2*>(k3_0093A8B0, 0x93A8B0, self, edx_, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 UnitController_Construct(Word self, Word a1) { return callVia<s32>(k3_00939CB0, game::exe::fn::unitLife::shipBody, self, {a1}); }
+inline Object_2* named_row_find(Word self, Word edx_, Word a1) { return callRegistersVia<Object_2*>(k3_0093A8B0, game::exe::fn::other::named_row_find_0093a8b0, self, edx_, {a1}); }
 }
 }

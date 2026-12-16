@@ -42,8 +42,8 @@ void VoiceSlot_SetVolume(VoiceSlot* self, float volume) {
 }
 
 x32::Rep rows[] = {
-    {0x701870, "auto_sound", "AlternateVoice_SetNamedVolume", GAME_MEMBER(AlternateVoice_SetNamedVolume)},
-    {0x702130, "auto_sound", "VoiceSlot_SetVolume", GAME_MEMBER(VoiceSlot_SetVolume)},
+    {EXE_ROW(fn::sound::BSP_AlternateVoice_SetNamedVolume), "auto_sound", "AlternateVoice_SetNamedVolume", GAME_MEMBER(AlternateVoice_SetNamedVolume)},
+    {EXE_ROW(fn::sound::BSP_VoiceSlot_SetVolume), "auto_sound", "VoiceSlot_SetVolume", GAME_MEMBER(VoiceSlot_SetVolume)},
 };
 extern "C" const x32::Fn k3a_00701870 = GAME_MEMBER(AlternateVoice_SetNamedVolume); extern "C" void k3_00701870(x32::Cpu& c) { k3a_00701870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00702130 = GAME_MEMBER(VoiceSlot_SetVolume); extern "C" void k3_00702130(x32::Cpu& c) { k3a_00702130(c); }   // K3 direct target

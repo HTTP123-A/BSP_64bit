@@ -172,11 +172,11 @@ void function_BBE2D0(CloudInstance* self) {
 
 // BBE2E0
 bool CloudInstance_AcceptsRuntimeTypeToken(s32 arg1) {
-    auto* object = pointer<Object_11>(0x1090910);
+    auto* object = pointer<Object_11>(game::exe::var::data::data_1090910);
     for (;;) {
         if (object->field_0 == arg1) return true;
         object = advance(object, 4);
-        if (object == pointer<Object_11>(0x1090920)) return false;
+        if (object == pointer<Object_11>(game::exe::var::data::data_1090920)) return false;
     }
 }
 
@@ -186,18 +186,18 @@ void CloudInstance_SetScale(CloudInstance* self, float v) {
 }
 
 x32::Rep rows[] = {
-    {0xBBD770, "auto_effects", "CloudManager_CreateInstance", GAME_MEMBER(CloudManager_CreateInstance)},
-    {0xBBD910, "auto_effects", "CloudManager_ReleaseInstance", GAME_MEMBER(CloudManager_ReleaseInstance)},
-    {0xBBD950, "auto_effects", "CloudManager_DestructBody", GAME_MEMBER(CloudManager_DestructBody)},
-    {0xBBDA50, "auto_effects", "CloudManager_Construct", GAME_MEMBER(CloudManager_Construct)},
-    {0xBBDD30, "auto_effects", "Atmosphere_GetTimeOfDay", GAME_MEMBER(Atmosphere_GetTimeOfDay)},
-    {0xBBDD60, "auto_effects", "Atmosphere_GetWindDirection", GAME_MEMBER(Atmosphere_GetWindDirection)},
-    {0xBBDDD0, "auto_effects", "Atmosphere_UpdateClouds", GAME_MEMBER(Atmosphere_UpdateClouds)},
-    {0xBBDF20, "auto_effects", "FogReceiver_SetSystemFogOwner", GAME_MEMBER(FogReceiver_SetSystemFogOwner)},
-    {0xBBE2C0, "auto_effects", "CloudInstance_GetRuntimeTypeNameAddress", GAME_STDCALL(CloudInstance_GetRuntimeTypeNameAddress)},
-    {0xBBE2D0, "auto_effects", "function_BBE2D0", GAME_MEMBER(function_BBE2D0)},
-    {0xBBE2E0, "auto_effects", "CloudInstance_AcceptsRuntimeTypeToken", GAME_STDCALL(CloudInstance_AcceptsRuntimeTypeToken)},
-    {0xBBE470, "auto_effects", "CloudInstance_SetScale", GAME_MEMBER(CloudInstance_SetScale)},
+    {EXE_ROW(fn::ocean::BSP_CloudManager_CreateInstance), "auto_effects", "CloudManager_CreateInstance", GAME_MEMBER(CloudManager_CreateInstance)},
+    {EXE_ROW(fn::ocean::BSP_CloudManager_ReleaseInstance), "auto_effects", "CloudManager_ReleaseInstance", GAME_MEMBER(CloudManager_ReleaseInstance)},
+    {EXE_ROW(fn::effects::CloudManager_DestructBody), "auto_effects", "CloudManager_DestructBody", GAME_MEMBER(CloudManager_DestructBody)},
+    {EXE_ROW(fn::effects::CloudManager_Construct), "auto_effects", "CloudManager_Construct", GAME_MEMBER(CloudManager_Construct)},
+    {EXE_ROW(fn::other::BSP_Atmosphere_GetTimeOfDay), "auto_effects", "Atmosphere_GetTimeOfDay", GAME_MEMBER(Atmosphere_GetTimeOfDay)},
+    {EXE_ROW(fn::effects::Atmosphere_GetWindDirection), "auto_effects", "Atmosphere_GetWindDirection", GAME_MEMBER(Atmosphere_GetWindDirection)},
+    {EXE_ROW(fn::effects::Atmosphere_UpdateClouds), "auto_effects", "Atmosphere_UpdateClouds", GAME_MEMBER(Atmosphere_UpdateClouds)},
+    {EXE_ROW(fn::effects::FogReceiver_SetSystemFogOwner), "auto_effects", "FogReceiver_SetSystemFogOwner", GAME_MEMBER(FogReceiver_SetSystemFogOwner)},
+    {EXE_ROW(fn::effects::CloudInstance_GetRuntimeTypeNameAddress), "auto_effects", "CloudInstance_GetRuntimeTypeNameAddress", GAME_STDCALL(CloudInstance_GetRuntimeTypeNameAddress)},
+    {EXE_ROW(fn::effects::fn_BBE2D0), "auto_effects", "function_BBE2D0", GAME_MEMBER(function_BBE2D0)},
+    {EXE_ROW(fn::effects::CloudInstance_AcceptsRuntimeTypeToken), "auto_effects", "CloudInstance_AcceptsRuntimeTypeToken", GAME_STDCALL(CloudInstance_AcceptsRuntimeTypeToken)},
+    {EXE_ROW(fn::ocean::BSP_CloudInstance_SetScale), "auto_effects", "CloudInstance_SetScale", GAME_MEMBER(CloudInstance_SetScale)},
 };
 extern "C" const x32::Fn k3a_00BBD770 = GAME_MEMBER(CloudManager_CreateInstance); extern "C" void k3_00BBD770(x32::Cpu& c) { k3a_00BBD770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBE2D0 = GAME_MEMBER(function_BBE2D0); extern "C" void k3_00BBE2D0(x32::Cpu& c) { k3a_00BBE2D0(c); }   // K3 direct target

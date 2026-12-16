@@ -21,7 +21,7 @@ s32 HardwareInfo_GpuDeviceName(HardwareInfo* self) {
             if (object->field_E0CFF8 == 0) return g_E0CFF8;
         }
     }
-    return at<s32>(0xE0CFF8, value * 12);
+    return at<s32>(game::exe::var::data::gpuNames, value * 12);
 }
 
 // 98D400
@@ -602,16 +602,16 @@ s32 function_98F6F0(StdBasicStreambuf* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x98C890, "auto_menu", "HardwareInfo_GpuDeviceName", GAME_MEMBER(HardwareInfo_GpuDeviceName)},
-    {0x98D400, "auto_menu", "Localization_LanguageRowForLcid", GAME_MEMBER(Localization_LanguageRowForLcid)},
-    {0x98D570, "auto_menu", "HardwareRegistry_WriteDword", GAME_REGISTERS(HardwareRegistry_WriteDword)},
-    {0x98D590, "auto_menu", "HardwareRegistry_WriteString", GAME_REGISTERS(HardwareRegistry_WriteString)},
-    {0x98E1B0, "auto_menu", "function_98E1B0", GAME_MEMBER(function_98E1B0)},
-    {0x98E910, "auto_menu", "HardwareInfo_BuildDefaultOptionsText", GAME_MEMBER(HardwareInfo_BuildDefaultOptionsText)},
-    {0x98F490, "auto_menu", "function_98F490", GAME_MEMBER(function_98F490)},
-    {0x98F580, "auto_menu", "function_98F580", GAME_REGISTERS(function_98F580)},
-    {0x98F5E0, "auto_menu", "function_98F5E0", GAME_MEMBER(function_98F5E0)},
-    {0x98F6F0, "auto_menu", "function_98F6F0", GAME_MEMBER(function_98F6F0)},
+    {EXE_ROW(fn::other::BSP_HardwareInfo_GpuDeviceName), "auto_menu", "HardwareInfo_GpuDeviceName", GAME_MEMBER(HardwareInfo_GpuDeviceName)},
+    {EXE_ROW(fn::other::BSP_Localization_LanguageRowForLcid), "auto_menu", "Localization_LanguageRowForLcid", GAME_MEMBER(Localization_LanguageRowForLcid)},
+    {EXE_ROW(fn::other::BSP_HardwareRegistry_WriteDword), "auto_menu", "HardwareRegistry_WriteDword", GAME_REGISTERS(HardwareRegistry_WriteDword)},
+    {EXE_ROW(fn::other::BSP_HardwareRegistry_WriteString), "auto_menu", "HardwareRegistry_WriteString", GAME_REGISTERS(HardwareRegistry_WriteString)},
+    {EXE_ROW(fn::menu::fn_98E1B0), "auto_menu", "function_98E1B0", GAME_MEMBER(function_98E1B0)},
+    {EXE_ROW(fn::menu::HardwareInfo_BuildDefaultOptionsText), "auto_menu", "HardwareInfo_BuildDefaultOptionsText", GAME_MEMBER(HardwareInfo_BuildDefaultOptionsText)},
+    {EXE_ROW(fn::menu::fn_98F490), "auto_menu", "function_98F490", GAME_MEMBER(function_98F490)},
+    {EXE_ROW(fn::menu::fn_98F580), "auto_menu", "function_98F580", GAME_REGISTERS(function_98F580)},
+    {EXE_ROW(fn::menu::function_98F5E0), "auto_menu", "function_98F5E0", GAME_MEMBER(function_98F5E0)},
+    {EXE_ROW(fn::menu::function_98F6F0), "auto_menu", "function_98F6F0", GAME_MEMBER(function_98F6F0)},
 };
 extern "C" const x32::Fn k3a_0098D570 = GAME_REGISTERS(HardwareRegistry_WriteDword); extern "C" void k3_0098D570(x32::Cpu& c) { k3a_0098D570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098D590 = GAME_REGISTERS(HardwareRegistry_WriteString); extern "C" void k3_0098D590(x32::Cpu& c) { k3a_0098D590(c); }   // K3 direct target

@@ -1,6 +1,8 @@
 // hot_node.h - matrices, spheres and the nodes of the game's scene tree. Row vectors: point * matrix, the place of a thing is row 3.
 #pragma once
 #include "hot.h"
+#include <cstdint>
+#include <cstring>
 
 namespace hot {
 struct Matrix { float row[4][4]; };
@@ -46,6 +48,54 @@ inline __m128 turn(__m128 v, const Rows& m) {
     return _mm_add_ps(_mm_add_ps(_mm_mul_ps(lane<0>(v), m.r[0]), _mm_mul_ps(lane<1>(v), m.r[1])), _mm_mul_ps(lane<2>(v), m.r[2]));
 }
 inline __m128 firstThree(__m128 v) { return _mm_and_ps(v, _mm_castsi128_ps(_mm_setr_epi32(-1, -1, -1, 0))); }
+// a * b, all four columns (row vectors: a point through a, then through b)
+__forceinline Rows multiplied(const Rows& a, const Rows& b) {
+    Rows result;
+    for (int i = 0; i < 4; ++i) result.r[i] = _mm_add_ps(turn(a.r[i], b), _mm_mul_ps(lane<3>(a.r[i]), b.r[3]));
+    return result;
+}
+// The same product as the exe's 0x413920, bit for bit at the x87 precision of the calling thread (control word): at 24 bits every operation rounds
+// to a float's 24 bits but keeps a wide exponent, so the SSE product in float is the same except for results below FLT_MIN (made again here);
+// at 53 bits the sums run in double and only the stored element is a float.
+inline double roundTo24Bits(double x) {                                   // keeps the exponent of a double (x87 at 24 bits)
+    uint64_t u; std::memcpy(&u, &x, 8);
+    if ((u & 0x7FF0000000000000ull) == 0x7FF0000000000000ull) return x;
+    const uint64_t low = u & 0x1FFFFFFFull, half = 0x10000000ull;
+    u &= ~0x1FFFFFFFull;
+    if (low > half || (low == half && (u & 0x20000000ull))) u += 0x20000000ull;
+    std::memcpy(&x, &u, 8);
+    return x;
+}
+template <bool Bits24> float elementLikeX87(const Matrix& a, const Matrix& b, int i, int j) {   // ((a1 b1j + a0 b0j) + a2 b2j) + a3 b3j
+    const auto r = [](double x) { return Bits24 ? roundTo24Bits(x) : x; };
+    double sum = r(r(static_cast<double>(a.row[i][1]) * b.row[1][j]) + r(static_cast<double>(a.row[i][0]) * b.row[0][j]));
+    sum = r(sum + r(static_cast<double>(a.row[i][2]) * b.row[2][j]));
+    sum = r(sum + r(static_cast<double>(a.row[i][3]) * b.row[3][j]));
+    return static_cast<float>(sum);
+}
+inline Matrix multipliedLikeExe(const Matrix& a, const Matrix& b, u16 controlWord) {
+    Matrix out;
+    if ((controlWord & 0x300) != 0) {                                     // 53 bits (workers)
+        for (int i = 0; i < 4; ++i) for (int j = 0; j < 4; ++j) out.row[i][j] = elementLikeX87<false>(a, b, i, j);
+        return out;
+    }
+    store(out, multiplied(load(a), load(b)));
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j)
+            if (std::fabs(out.row[i][j]) < 1.17549435e-38f) out.row[i][j] = elementLikeX87<true>(a, b, i, j);   // zero or below: the wide exponent counts
+    return out;
+}
+// the inverse of rows at right angles, each with a length of its own, and a place
+__forceinline Rows invertedAffine(const Rows& m) {
+    __m128 x = _mm_div_ps(m.r[0], _mm_set1_ps(dot3(m.r[0], m.r[0])));
+    __m128 y = _mm_div_ps(m.r[1], _mm_set1_ps(dot3(m.r[1], m.r[1])));
+    __m128 z = _mm_div_ps(m.r[2], _mm_set1_ps(dot3(m.r[2], m.r[2])));
+    __m128 unused = _mm_setzero_ps();
+    _MM_TRANSPOSE4_PS(x, y, z, unused);
+    const Rows turned{firstThree(x), firstThree(y), firstThree(z)};
+    const __m128 place = _mm_sub_ps(_mm_setzero_ps(), turn(m.r[3], turned));
+    return {turned.r[0], turned.r[1], turned.r[2], _mm_or_ps(firstThree(place), _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f))};
+}
 
 // for matrices whose last column is 0 0 0 1
 inline void composeAffine(Matrix& out, const Matrix& local, const Matrix& parent) {

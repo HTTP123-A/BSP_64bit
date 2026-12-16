@@ -334,7 +334,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x601200, "auto_menu", "HudPauseScreen_BuildHintList", GAME_MEMBER(HudPauseScreen_BuildHintList)},
+    {EXE_ROW(fn::hud::BSP_HudPauseScreen_BuildHintList), "auto_menu", "HudPauseScreen_BuildHintList", GAME_MEMBER(HudPauseScreen_BuildHintList)},
 };
 extern "C" const x32::Fn k3a_00601200 = GAME_MEMBER(HudPauseScreen_BuildHintList); extern "C" void k3_00601200(x32::Cpu& c) { k3a_00601200(c); }   // K3 direct target
 const bool installed = install(rows);

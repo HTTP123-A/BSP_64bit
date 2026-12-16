@@ -66,7 +66,7 @@ UnitOwnerEntity* function_7810D0(MultiScore* self, u32 arg1) {
     unitOwnerEntity->field_170 = kTable_MultiScore___;
     unitOwnerEntity->field_1E4 = kTable_MultiScore____;
     local.address = addressOf(unitOwnerEntity);
-    exe::function_781260(0xF899CCu, &local);
+    exe::function_781260(game::exe::var::entityRegistry::object, &local);
     exe::UnitOwnerEntity_Destruct(unitOwnerEntity);
     if (arg1 & 1) exe::free_BF6989(unitOwnerEntity);
     return unitOwnerEntity;
@@ -83,7 +83,7 @@ UnitOwnerEntity* function_7810E0(MultiScore* self, u32 arg1) {
     unitOwnerEntity->field_170 = kTable_MultiScore___;
     unitOwnerEntity->field_1E4 = kTable_MultiScore____;
     local.address = addressOf(unitOwnerEntity);
-    exe::function_781260(0xF899CCu, &local);
+    exe::function_781260(game::exe::var::entityRegistry::object, &local);
     exe::UnitOwnerEntity_Destruct(unitOwnerEntity);
     if (arg1 & 1) exe::free_BF6989(unitOwnerEntity);
     return unitOwnerEntity;
@@ -99,7 +99,7 @@ MultiScore* function_781350(MultiScore* self, u32 arg1) {
     self->field_1E4 = kTable_MultiScore____;
     Ref<UnitOwnerEntity> local{};
     local.address = addressOf(self);
-    exe::function_781260(0xF899CCu, &local);
+    exe::function_781260(game::exe::var::entityRegistry::object, &local);
     exe::UnitOwnerEntity_Destruct(self);
     if (arg1 & 1) exe::free_BF6989(self);
     return self;
@@ -125,18 +125,18 @@ OrbitInputModifier* function_78FBF0(OrbitInputModifier* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x768370, "auto_mixed", "read_paratrooper_create", GAME_MEMBER(read_paratrooper_create)},
-    {0x76A9F0, "auto_mixed", "function_76A9F0", GAME_MEMBER(function_76A9F0)},
-    {0x76B200, "auto_mixed", "OptionalBuffer_Destruct", GAME_MEMBER(OptionalBuffer_Destruct)},
-    {0x77B030, "auto_mixed", "FreeVectorC", GAME_MEMBER(FreeVectorC)},
-    {0x77D500, "auto_mixed", "broadcast_activate_if_clear", GAME_MEMBER(broadcast_activate_if_clear)},
-    {0x77E4A0, "auto_mixed", "function_77E4A0", GAME_MEMBER(function_77E4A0)},
-    {0x77E4B0, "auto_mixed", "function_77E4B0", GAME_MEMBER(function_77E4B0)},
-    {0x7810D0, "auto_mixed", "function_7810D0", GAME_MEMBER(function_7810D0)},
-    {0x7810E0, "auto_mixed", "function_7810E0", GAME_MEMBER(function_7810E0)},
-    {0x781350, "auto_mixed", "function_781350", GAME_MEMBER(function_781350)},
-    {0x78CFB0, "auto_mixed", "copy_ref_holder_from_owner", GAME_MEMBER(copy_ref_holder_from_owner)},
-    {0x78FBF0, "auto_mixed", "function_78FBF0", GAME_MEMBER(function_78FBF0)},
+    {EXE_ROW(fn::mixed::read_paratrooper_create), "auto_mixed", "read_paratrooper_create", GAME_MEMBER(read_paratrooper_create)},
+    {EXE_ROW(fn::mission::sendToAll), "auto_mixed", "function_76A9F0", GAME_MEMBER(function_76A9F0)},
+    {EXE_ROW(fn::mixed::OptionalBuffer_Destruct), "auto_mixed", "OptionalBuffer_Destruct", GAME_MEMBER(OptionalBuffer_Destruct)},
+    {EXE_ROW(fn::mixed::FreeVectorC), "auto_mixed", "FreeVectorC", GAME_MEMBER(FreeVectorC)},
+    {EXE_ROW(fn::mixed::broadcast_activate_if_clear), "auto_mixed", "broadcast_activate_if_clear", GAME_MEMBER(broadcast_activate_if_clear)},
+    {EXE_ROW(fn::mixed::function_77E4A0), "auto_mixed", "function_77E4A0", GAME_MEMBER(function_77E4A0)},
+    {EXE_ROW(fn::mixed::function_77E4B0), "auto_mixed", "function_77E4B0", GAME_MEMBER(function_77E4B0)},
+    {EXE_ROW(fn::mixed::function_7810D0), "auto_mixed", "function_7810D0", GAME_MEMBER(function_7810D0)},
+    {EXE_ROW(fn::mixed::function_7810E0), "auto_mixed", "function_7810E0", GAME_MEMBER(function_7810E0)},
+    {EXE_ROW(fn::mixed::function_781350), "auto_mixed", "function_781350", GAME_MEMBER(function_781350)},
+    {EXE_ROW(fn::mixed::copy_ref_holder_from_owner), "auto_mixed", "copy_ref_holder_from_owner", GAME_MEMBER(copy_ref_holder_from_owner)},
+    {EXE_ROW(fn::mixed::function_78FBF0), "auto_mixed", "function_78FBF0", GAME_MEMBER(function_78FBF0)},
 };
 extern "C" const x32::Fn k3a_0076A9F0 = GAME_MEMBER(function_76A9F0); extern "C" void k3_0076A9F0(x32::Cpu& c) { k3a_0076A9F0(c); }   // K3 direct target
 const bool installed = install(rows);

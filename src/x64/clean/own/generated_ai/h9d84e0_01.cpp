@@ -44,7 +44,7 @@ Object_2* ShipAi_ObstacleNodeChoosePassingSide(ShipAi* self, Object_2* out, Obje
 }
 
 x32::Rep rows[] = {
-    {0x9D84E0, "auto_ai", "ShipAi_ObstacleNodeChoosePassingSide", GAME_MEMBER(ShipAi_ObstacleNodeChoosePassingSide)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeChoosePassingSide), "auto_ai", "ShipAi_ObstacleNodeChoosePassingSide", GAME_MEMBER(ShipAi_ObstacleNodeChoosePassingSide)},
 };
 const bool installed = install(rows);
 }  // namespace

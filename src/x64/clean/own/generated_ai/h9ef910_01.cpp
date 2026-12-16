@@ -88,7 +88,7 @@ void ShipAi_RefreshTurnClearance(ShipAi* self, float seconds) {
     }
     const bool usesFirst = self->field_35C == 1 ? self->field_364 == 0 : self->field_35C == 2 && self->field_364 != 0;
     if (auto* unit = self->unit.get()) {
-        const bool occupied = exe::UnitInstance_IsOccupantOwner(unit) || (unit->occupant && unit->occupant->kind == 0xE08F80);
+        const bool occupied = exe::UnitInstance_IsOccupantOwner(unit) || (unit->occupant && unit->occupant->kind == game::exe::var::ai::followPath);
         if (occupied) {
             const float share = self->field_330 / double(exe::Unit_TurnCircleRadiusAtThrottle(unit, 1.0f));
             turn = exe::Math_InterpolateClamped(1.0f, 1.0f, 2.0f, 0.0f, share) * double(turn);
@@ -99,7 +99,7 @@ void ShipAi_RefreshTurnClearance(ShipAi* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x9EF910, "auto_ai", "ShipAi_RefreshTurnClearance", GAME_MEMBER(ShipAi_RefreshTurnClearance)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_RefreshTurnClearance), "auto_ai", "ShipAi_RefreshTurnClearance", GAME_MEMBER(ShipAi_RefreshTurnClearance)},
 };
 const bool installed = install(rows);
 }  // namespace

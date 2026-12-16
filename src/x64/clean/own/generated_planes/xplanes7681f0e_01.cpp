@@ -182,7 +182,7 @@ void Plane_StepCountdown964(Plane* self, s32 arg1) {
     local2.field_10 = float(20.0);
     if (value_900 != 6u && exe::World_SegmentBlockedByGround(g_E188A8->noseArt_18CC[64], &local2.field_C, &local2)) return;
     local2.field_4 = float(1.0);
-    const double uniformFloatRange = exe::Random_UniformFloatRange(0, 0x3d8f5c29, 0x3e3851ec);
+    const double uniformFloatRange = exe::Random_UniformFloatRange(0, s32(floatBits(0.07f)), s32(floatBits(0.18f)));
     Object_19 local{};
     local.field_C = 0;
     self->field_964 = float(uniformFloatRange);
@@ -226,7 +226,7 @@ void Plane_SEntityInitPassCHelper(Plane* self) {
         if (object_12->field_1FE4 == 0) {
             exe::NativeString_Resize(&string, 0, 0);
             auto* characters = string.characters.get();
-            if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string.length));
+            if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string.length));
         }
         else {
             const s32 party = self->party;
@@ -262,21 +262,21 @@ void Plane_SendSyncAckBatch() {
     u32 global_F872882 = g_F87288;
     if (global_F872882 > global_F8728C) global_F872882 = g_F87288;
     u32 local[2]{};
-    exe::function_489370(0xF87284u, local, 0xF87284u, global_F872882, 0xF87284u, global_F8728C);
+    exe::function_489370(game::exe::var::data::data_F87284, local, game::exe::var::data::data_F87284, global_F872882, game::exe::var::data::data_F87284, global_F8728C);
 }
 
 x32::Rep rows[] = {
-    {0x7681F0, "auto_planes", "read_plane_create", GAME_MEMBER(read_plane_create)},
-    {0x77C6B0, "auto_planes", "function_77C6B0", GAME_MEMBER(function_77C6B0)},
-    {0x798C30, "auto_planes", "function_798C30", GAME_MEMBER(function_798C30)},
-    {0x7B58D0, "auto_planes", "PilotControl_AltLoadoutActive", GAME_MEMBER(PilotControl_AltLoadoutActive)},
-    {0x7BAA80, "auto_planes", "PlaneStateRecord_Copy", GAME_MEMBER(PlaneStateRecord_Copy)},
-    {0x7BB060, "auto_planes", "PlaneClass_ActivateResources", GAME_MEMBER(PlaneClass_ActivateResources)},
-    {0x7C2880, "auto_planes", "Plane_SendControlStateMessage", GAME_MEMBER(Plane_SendControlStateMessage)},
-    {0x7C3CB0, "auto_planes", "Plane_StepCountdown964", GAME_MEMBER(Plane_StepCountdown964)},
-    {0x7C93B0, "auto_planes", "function_7C93B0", GAME_CDECL(function_7C93B0)},
-    {0x7C95A0, "auto_planes", "Plane_SEntityInitPassCHelper", GAME_MEMBER(Plane_SEntityInitPassCHelper)},
-    {0x7CCA50, "auto_planes", "Plane_SendSyncAckBatch", GAME_STDCALL(Plane_SendSyncAckBatch)},
+    {EXE_ROW(fn::planes::read_plane_create), "auto_planes", "read_plane_create", GAME_MEMBER(read_plane_create)},
+    {EXE_ROW(fn::planes::fn_77C6B0), "auto_planes", "function_77C6B0", GAME_MEMBER(function_77C6B0)},
+    {EXE_ROW(fn::planes::fn_798C30), "auto_planes", "function_798C30", GAME_MEMBER(function_798C30)},
+    {EXE_ROW(fn::pilotControl::altLoadoutActive), "auto_planes", "PilotControl_AltLoadoutActive", GAME_MEMBER(PilotControl_AltLoadoutActive)},
+    {EXE_ROW(fn::planes::BSP_PlaneStateRecord_Copy), "auto_planes", "PlaneStateRecord_Copy", GAME_MEMBER(PlaneStateRecord_Copy)},
+    {EXE_ROW(fn::planes::PlaneClass_ActivateResources), "auto_planes", "PlaneClass_ActivateResources", GAME_MEMBER(PlaneClass_ActivateResources)},
+    {EXE_ROW(fn::planes::Plane_SendControlStateMessage), "auto_planes", "Plane_SendControlStateMessage", GAME_MEMBER(Plane_SendControlStateMessage)},
+    {EXE_ROW(fn::planes::BSP_Plane_StepCountdown964), "auto_planes", "Plane_StepCountdown964", GAME_MEMBER(Plane_StepCountdown964)},
+    {EXE_ROW(fn::planes::fn_7C93B0), "auto_planes", "function_7C93B0", GAME_CDECL(function_7C93B0)},
+    {EXE_ROW(fn::planes::paintNoseArt), "auto_planes", "Plane_SEntityInitPassCHelper", GAME_MEMBER(Plane_SEntityInitPassCHelper)},
+    {EXE_ROW(fn::planes::BSP_Plane_SendSyncAckBatch), "auto_planes", "Plane_SendSyncAckBatch", GAME_STDCALL(Plane_SendSyncAckBatch)},
 };
 extern "C" const x32::Fn k3a_0077C6B0 = GAME_MEMBER(function_77C6B0); extern "C" void k3_0077C6B0(x32::Cpu& c) { k3a_0077C6B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00798C30 = GAME_MEMBER(function_798C30); extern "C" void k3_00798C30(x32::Cpu& c) { k3a_00798C30(c); }   // K3 direct target

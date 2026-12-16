@@ -5,44 +5,44 @@
 #include "xmenu65daa0f_types.h"
 
 namespace game::xmenu65daa0f {
-constexpr u32 kText_GUI_support_infopanel = 0xCF661C;   // "GUI_support_infopanel"
-constexpr u32 kText_SpawnThing_Icon = 0xCF65A0;   // "SpawnThing_Icon"
-constexpr u32 kText_Unit_Icon = 0xCF6594;   // "Unit_Icon"
-constexpr u32 kText_center_Group = 0xCF4CD4;   // "center_Group"
-constexpr u32 kText_circle_full_Section = 0xCF66D8;   // "circle_full_Section"
-constexpr u32 kText_circle_large_Group = 0xCF6638;   // "circle_large_Group"
-constexpr u32 kText_circle_left_Section = 0xCF66C4;   // "circle_left_Section"
-constexpr u32 kText_circle_right_Section = 0xCF66AC;   // "circle_right_Section"
-constexpr u32 kText_icon_L_Icon = 0xCF4DDC;   // "icon_L_Icon"
-constexpr u32 kText_keret_FrameBox = 0xCF65D4;   // "keret_FrameBox"
-constexpr u32 kText_map_Group = 0xCF4C40;   // "map_Group"
-constexpr u32 kText_minimap_FrameBox = 0xCF6580;   // "minimap_FrameBox"
-constexpr u32 kText_minimap_map_Icon = 0xCF65B0;   // "minimap_map_Icon"
-constexpr u32 kText_nagykep_Icon = 0xCF669C;   // "nagykep_Icon"
-constexpr u32 kText_piros_Icon = 0xCF6600;   // "piros_Icon"
-constexpr u32 kText_pload_Group = 0xCF667C;   // "pload_Group"
-constexpr u32 kText_powerup_tip_FrameBox = 0xCF6568;   // "powerup_tip_FrameBox"
-constexpr u32 kText_pum_info_Text = 0xCF66FC;   // "pum_info_Text"
-constexpr u32 kText_resource_Text = 0xCF660C;   // "resource_Text"
-constexpr u32 kText_sm_close_Group = 0xCF66EC;   // "sm_close_Group"
-constexpr u32 kText_sotet_Icon = 0xCF65E4;   // "sotet_Icon"
-constexpr u32 kText_support_Icon = 0xCF65C4;   // "support_Icon"
-constexpr u32 kText_unit_name_Text = 0xCED824;   // "unit_name_Text"
-constexpr u32 kText_up_1_Icon = 0xCF6670;   // "up_1_Icon"
-constexpr u32 kText_up_2_Icon = 0xCF6658;   // "up_2_Icon"
-constexpr u32 kText_up_3_Icon = 0xCF664C;   // "up_3_Icon"
-constexpr u32 kText_up_4_Icon = 0xCF6664;   // "up_4_Icon"
-constexpr u32 kText_vilagos_Icon = 0xCF65F0;   // "vilagos_Icon"
-constexpr u32 kText_without_pload_Group = 0xCF6688;   // "without_pload_Group"
+constexpr u32 kText_GUI_support_infopanel = game::exe::var::text::GUI_support_infopanel;   // "GUI_support_infopanel"
+constexpr u32 kText_SpawnThing_Icon = game::exe::var::text::SpawnThing_Icon;   // "SpawnThing_Icon"
+constexpr u32 kText_Unit_Icon = game::exe::var::text::Unit_Icon;   // "Unit_Icon"
+constexpr u32 kText_center_Group = game::exe::var::text::center_Group;   // "center_Group"
+constexpr u32 kText_circle_full_Section = game::exe::var::text::circle_full_Section;   // "circle_full_Section"
+constexpr u32 kText_circle_large_Group = game::exe::var::text::circle_large_Group;   // "circle_large_Group"
+constexpr u32 kText_circle_left_Section = game::exe::var::text::circle_left_Section;   // "circle_left_Section"
+constexpr u32 kText_circle_right_Section = game::exe::var::text::circle_right_Section;   // "circle_right_Section"
+constexpr u32 kText_icon_L_Icon = game::exe::var::text::icon_L_Icon;   // "icon_L_Icon"
+constexpr u32 kText_keret_FrameBox = game::exe::var::text::keret_FrameBox;   // "keret_FrameBox"
+constexpr u32 kText_map_Group = game::exe::var::text::map_Group;   // "map_Group"
+constexpr u32 kText_minimap_FrameBox = game::exe::var::text::minimap_FrameBox;   // "minimap_FrameBox"
+constexpr u32 kText_minimap_map_Icon = game::exe::var::text::minimap_map_Icon;   // "minimap_map_Icon"
+constexpr u32 kText_nagykep_Icon = game::exe::var::text::nagykep_Icon;   // "nagykep_Icon"
+constexpr u32 kText_piros_Icon = game::exe::var::text::piros_Icon;   // "piros_Icon"
+constexpr u32 kText_pload_Group = game::exe::var::text::pload_Group;   // "pload_Group"
+constexpr u32 kText_powerup_tip_FrameBox = game::exe::var::text::powerup_tip_FrameBox;   // "powerup_tip_FrameBox"
+constexpr u32 kText_pum_info_Text = game::exe::var::text::pum_info_Text;   // "pum_info_Text"
+constexpr u32 kText_resource_Text = game::exe::var::text::resource_Text;   // "resource_Text"
+constexpr u32 kText_sm_close_Group = game::exe::var::text::sm_close_Group;   // "sm_close_Group"
+constexpr u32 kText_sotet_Icon = game::exe::var::text::sotet_Icon;   // "sotet_Icon"
+constexpr u32 kText_support_Icon = game::exe::var::text::support_Icon;   // "support_Icon"
+constexpr u32 kText_unit_name_Text = game::exe::var::text::unit_name_Text;   // "unit_name_Text"
+constexpr u32 kText_up_1_Icon = game::exe::var::text::up_1_Icon;   // "up_1_Icon"
+constexpr u32 kText_up_2_Icon = game::exe::var::text::up_2_Icon;   // "up_2_Icon"
+constexpr u32 kText_up_3_Icon = game::exe::var::text::up_3_Icon;   // "up_3_Icon"
+constexpr u32 kText_up_4_Icon = game::exe::var::text::up_4_Icon;   // "up_4_Icon"
+constexpr u32 kText_vilagos_Icon = game::exe::var::text::vilagos_Icon;   // "vilagos_Icon"
+constexpr u32 kText_without_pload_Group = game::exe::var::text::without_pload_Group;   // "without_pload_Group"
 namespace exe {
-inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(0xAA5840, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(0xAA6750, self, {a1}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(0xAA7E00, self, {a1, a2}); }
-inline s32 function_AA86B0(Word self, Word a1) { return call<s32>(0xAA86B0, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 HudSupportManager_RebindSlots(Word self) { return call<s32>(0x65D220, self); }
+inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
+inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(game::exe::fn::widget::place, self, {a1}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 function_AA86B0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_AA86B0, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
+inline s32 HudSupportManager_RebindSlots(Word self) { return call<s32>(game::exe::fn::hud::BSP_HudSupportManager_RebindSlots, self); }
 }
 }

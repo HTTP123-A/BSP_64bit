@@ -15,8 +15,8 @@ u8 VfsFlaggedExistsVisitor_ReadResultByte(VFS* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBD90F0, "lanec_scene", "VfsExistsVisitor_ReadResultByte", GAME_MEMBER(VfsExistsVisitor_ReadResultByte)},
-    {0xBD9160, "lanec_scene", "VfsFlaggedExistsVisitor_ReadResultByte", GAME_MEMBER(VfsFlaggedExistsVisitor_ReadResultByte)},
+    {EXE_ROW(fn::scene::VfsExistsVisitor_ReadResultByte), "lanec_scene", "VfsExistsVisitor_ReadResultByte", GAME_MEMBER(VfsExistsVisitor_ReadResultByte)},
+    {EXE_ROW(fn::scene::VfsFlaggedExistsVisitor_ReadResultByte), "lanec_scene", "VfsFlaggedExistsVisitor_ReadResultByte", GAME_MEMBER(VfsFlaggedExistsVisitor_ReadResultByte)},
 };
 const bool installed = install(rows);
 }  // namespace

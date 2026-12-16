@@ -77,7 +77,7 @@ void TMPL_Rec2CVector_InsertN(Object_17* self, u32, s32 arg2, u32 arg3, s32 arg4
             const s32 value4 = (self->field_8 - value_4) / 44;
             value3 = value4;
         }
-        if (u32(0x5d1745d - value3) < arg3) exe::function_504FF0();
+        if (u32(s32(maxItems(44)) - value3) < arg3) exe::function_504FF0();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -108,7 +108,7 @@ void TMPL_Rec2CVector_InsertN(Object_17* self, u32, s32 arg2, u32 arg3, s32 arg4
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0x5d1745d - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(44)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -500,11 +500,11 @@ void TacticalLibraryScreen_OnListboxSelectionChanged(TacticalLibraryScreen* self
         if (arg2 == self->field_54) {
             auto* result = callVirtual<Object_46*>(object, 10);
             s32 value_4 = result->field_4;
-            if (value_4 == 0) value_4 = 0xe18d78;
+            if (value_4 == 0) value_4 = game::exe::var::data::emptyText;
             if (exe::function_BF8417(value_4) == 99999) return;
             auto* result2 = callVirtual<Object_47*>(object, 10);
             s32 value_42 = result2->field_4;
-            if (value_42 == 0) value_42 = 0xe18d78;
+            if (value_42 == 0) value_42 = game::exe::var::data::emptyText;
             exe::TacticalLibraryScreen_SelectOrderOfBattleSide(advance(self, -100), exe::function_BF8417(value_42));
         }
         if (self->field_4A4 == 0) return;
@@ -530,7 +530,7 @@ void TacticalLibraryScreen_Leave(TacticalLibraryScreen* self, s32 extra) {
             exe::NativeString_Assign(advance(&string, 24), kText_globals_scroll_menu);
             exe::NativeString_Assign(advance(&string, 16), kText_globals_navigate);
             exe::NativeString_Assign(advance(&string, 8), kText_globals_3dview);
-            exe::NativeString_Assign(&string, 0xce3a0c);
+            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
             auto* mainMenuCommandBar = g_E1930C.get();
             exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, 0, &string, 0, -89, advance(&string, 8), 1, -77, advance(&string, 16), 1, -78, advance(&string, 24), 1, -93, advance(&string, 32), 2);
             string.destroy();
@@ -562,7 +562,7 @@ void TacticalLibraryScreen_StepCarousel(TacticalLibraryScreen* self, s32 arg1) {
             exe::TacticalLibraryScreen_ShowCurrentEntryDetail(self);
         }
         else if (view2 == 6) exe::TacticalLibraryScreen_ShowCurrentEntry(self);
-        exe::TacticalLibraryScreen_UpdateTutorialMovie(self, 0x3a83126f);
+        exe::TacticalLibraryScreen_UpdateTutorialMovie(self, s32(floatBits(0.001f)));
         const float x = self->view != 4 ? 0.0f : 0.013888889f;
         auto* guiScroller = &self->scroller;
         exe::GuiScroller_AttachContent(guiScroller, 0);
@@ -578,7 +578,7 @@ void TacticalLibraryScreen_StepCarousel(TacticalLibraryScreen* self, s32 arg1) {
         exe::TacticalLibraryScreen_ShowCurrentEntryDetail(self);
     }
     else if (view3 == 6) exe::TacticalLibraryScreen_ShowCurrentEntry(self);
-    exe::TacticalLibraryScreen_UpdateTutorialMovie(self, 0x3a83126f);
+    exe::TacticalLibraryScreen_UpdateTutorialMovie(self, s32(floatBits(0.001f)));
     const float x2 = self->view != 4 ? 0.0f : 0.013888889f;
     auto* guiScroller2 = &self->scroller;
     exe::GuiScroller_AttachContent(guiScroller2, 0);
@@ -591,16 +591,16 @@ void TacticalLibraryScreen_StepCarousel(TacticalLibraryScreen* self, s32 arg1) {
 void enter_515BC0(Cpu& c) { enterPrivate(c, 0, [&] { return TacticalLibraryScreen_Leave(incoming<TacticalLibraryScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x50D900, "auto_menu", "TacticalLibraryScreen_ClearList", GAME_MEMBER(TacticalLibraryScreen_ClearList)},
-    {0x50DA40, "auto_menu", "TMPL_Rec2CVector_InsertN", GAME_MEMBER(TMPL_Rec2CVector_InsertN)},
-    {0x50DF40, "auto_menu", "function_50DF40", GAME_MEMBER(function_50DF40)},
-    {0x50FC30, "auto_menu", "AwardTable_FindRecord", GAME_MEMBER(AwardTable_FindRecord)},
-    {0x50FD10, "auto_menu", "TacticalLibrary_IsMapUnlocked", GAME_MEMBER(TacticalLibrary_IsMapUnlocked)},
-    {0x511B40, "auto_menu", "TacticalLibraryScreen_ToggleView", GAME_MEMBER(TacticalLibraryScreen_ToggleView)},
-    {0x515050, "auto_menu", "TacticalLibraryScreen_UpdateTutorialMovie", GAME_MEMBER(TacticalLibraryScreen_UpdateTutorialMovie)},
-    {0x515B40, "auto_menu", "TacticalLibraryScreen_OnListboxSelectionChanged", GAME_MEMBER(TacticalLibraryScreen_OnListboxSelectionChanged)},
-    {0x515BC0, "auto_menu", "TacticalLibraryScreen_Leave", enter_515BC0},
-    {0x516010, "auto_menu", "TacticalLibraryScreen_StepCarousel", GAME_MEMBER(TacticalLibraryScreen_StepCarousel)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_ClearList), "auto_menu", "TacticalLibraryScreen_ClearList", GAME_MEMBER(TacticalLibraryScreen_ClearList)},
+    {EXE_ROW(fn::other::TMPL_Rec2CVector_InsertN_0050da40), "auto_menu", "TMPL_Rec2CVector_InsertN", GAME_MEMBER(TMPL_Rec2CVector_InsertN)},
+    {EXE_ROW(fn::menu::function_50DF40), "auto_menu", "function_50DF40", GAME_MEMBER(function_50DF40)},
+    {EXE_ROW(fn::mission::findAward), "auto_menu", "AwardTable_FindRecord", GAME_MEMBER(AwardTable_FindRecord)},
+    {EXE_ROW(fn::other::BSP_TacticalLibrary_IsMapUnlocked), "auto_menu", "TacticalLibrary_IsMapUnlocked", GAME_MEMBER(TacticalLibrary_IsMapUnlocked)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_ToggleView), "auto_menu", "TacticalLibraryScreen_ToggleView", GAME_MEMBER(TacticalLibraryScreen_ToggleView)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_UpdateTutorialMovie), "auto_menu", "TacticalLibraryScreen_UpdateTutorialMovie", GAME_MEMBER(TacticalLibraryScreen_UpdateTutorialMovie)},
+    {EXE_ROW(fn::menu::TacticalLibraryScreen_OnListboxSelectionChanged), "auto_menu", "TacticalLibraryScreen_OnListboxSelectionChanged", GAME_MEMBER(TacticalLibraryScreen_OnListboxSelectionChanged)},
+    {s32(game::exe::fn::other::BSP_TacticalLibraryScreen_Leave), "auto_menu", "TacticalLibraryScreen_Leave", enter_515BC0},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_StepCarousel), "auto_menu", "TacticalLibraryScreen_StepCarousel", GAME_MEMBER(TacticalLibraryScreen_StepCarousel)},
 };
 extern "C" const x32::Fn k3a_0050D900 = GAME_MEMBER(TacticalLibraryScreen_ClearList); extern "C" void k3_0050D900(x32::Cpu& c) { k3a_0050D900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050DA40 = GAME_MEMBER(TMPL_Rec2CVector_InsertN); extern "C" void k3_0050DA40(x32::Cpu& c) { k3a_0050DA40(c); }   // K3 direct target

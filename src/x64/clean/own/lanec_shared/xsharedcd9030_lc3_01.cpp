@@ -9,7 +9,7 @@ void PhysicalFileType_InitializeStatic() {
     if (g_109DC2C != 0) return;
     g_109DC2C = 1;
     g_109DC3C = kText_cFileX86;
-    exe::FileType_InitializeDescriptor(0x109DB58u);
+    exe::FileType_InitializeDescriptor(game::exe::var::data::data_109DB58);
     auto* typeId = g_109DB5C.get();
     g_109DC34 = g_109DB58;
     g_109DC38.address = addressOf(typeId);
@@ -21,12 +21,12 @@ void PhysicalFileType_InitializeStatic() {
 
 // CD91D0
 s32 DynGeneralConvexIntersect_StaticTeardown() {
-    return call<s32>(imported(kImport_DeleteCriticalSection), 0, {0x109ECC0u});
+    return call<s32>(imported(kImport_DeleteCriticalSection), 0, {game::exe::var::data::data_109ECC0});
 }
 
 x32::Rep rows[] = {
-    {0xCD9030, "lanec_shared", "PhysicalFileType_InitializeStatic", GAME_STDCALL(PhysicalFileType_InitializeStatic)},
-    {0xCD91D0, "lanec_shared", "DynGeneralConvexIntersect_StaticTeardown", GAME_STDCALL(DynGeneralConvexIntersect_StaticTeardown)},
+    {EXE_ROW(fn::shared::PhysicalFileType_InitializeStatic), "lanec_shared", "PhysicalFileType_InitializeStatic", GAME_STDCALL(PhysicalFileType_InitializeStatic)},
+    {EXE_ROW(fn::other::BSP_DynGeneralConvexIntersect_StaticTeardown), "lanec_shared", "DynGeneralConvexIntersect_StaticTeardown", GAME_STDCALL(DynGeneralConvexIntersect_StaticTeardown)},
 };
 const bool installed = install(rows);
 }  // namespace

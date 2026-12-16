@@ -120,7 +120,7 @@ void EngineMovie_Stop(EngineMovie* self) {
         u32 value{};
         String* assign{};
         if (game3->mission == 0) {
-            assign = exe::NativeString_Assign(&string3, 0xce3a0c);
+            assign = exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
             value = 4u;
         }
         else {
@@ -166,7 +166,7 @@ void function_45FC30() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -181,7 +181,7 @@ void function_45FCA0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -210,7 +210,7 @@ void enter_4602C0(Cpu& c) {
     u32 &word43C = memory<u32>(entry - 0x43C), &word440 = memory<u32>(entry - 0x440), &word444 = memory<u32>(entry - 0x444), &word448 = memory<u32>(entry - 0x448);
     u32 &word44C = memory<u32>(entry - 0x44C), &word450 = memory<u32>(entry - 0x450), &word454 = memory<u32>(entry - 0x454);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC610A4u;
+    word8 = game::exe::fn::eh::BSP_EngineMovie_ParseFile;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -230,7 +230,7 @@ void enter_4602C0(Cpu& c) {
     word444 = 1;
     word448 = eax;
     ecx = entry - 0x430;
-    enter(c, entry - 0x448, 0x41DD40u, 0x460308u);  // NativeString_Resize
+    enter(c, entry - 0x448, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x48);  // NativeString_Resize
     if (memory<u32>(esi) == ebp) goto at460322;
     ecx = word430;
     edx = memory<u32>(esi + 4);
@@ -238,19 +238,19 @@ void enter_4602C0(Cpu& c) {
     word444 = ecx;
     word448 = edx;
     word44C = eax;
-    enter(c, entry - 0x44C, 0xBF7680u, 0x46031Fu);  // _memcpy
+    enter(c, entry - 0x44C, game::exe::fn::other::memcpy, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x5F);  // _memcpy
 at460322:
     ecx = entry - 0x430;
     word444 = ecx;
-    ecx = memory<u32>(0x109CEECu);
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
     word4 = ebp;
-    enter(c, entry - 0x444, 0xBDF4C0u, 0x460339u);  // VFS_ResolveExistingName
+    enter(c, entry - 0x444, game::exe::fn::effects::resolveName, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x79);  // VFS_ResolveExistingName
     if (u8(eax) != 0) goto at460349;
     memory<u32>(ebx + 0x60) = 5;
     goto at4606FF;
 at460349:
     word444 = 0x838u;
-    enter(c, entry - 0x444, 0xBF681Bu, 0x460353u);  // operator_new_00bf681b
+    enter(c, entry - 0x444, game::exe::fn::crt::newMemory, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x93);  // operator_new_00bf681b
     edi = eax;
     word418 = edi;
     { const u32 left = edi, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -258,50 +258,50 @@ at460349:
     if (zero) goto at460393;
     esi = memory<u32>(esi + 4);
     { const u32 left = esi, right = ebp, result = u32(left - right); zero = result == 0; }
-    word444 = 0xCE4F40u;  // ";{}=:(,)"
+    word444 = game::exe::var::rdata::rdata_CE4F40;  // ";{}=:(,)"
     if (!zero) goto at460379;
-    esi = 0xE18511u;
+    esi = game::exe::var::data::data_E18511;
 at460379:
     ecx = (entry - 0x44C);
     word41C = (entry - 0x44C);
     word450 = esi;
-    enter(c, entry - 0x450, 0x41E870u, 0x460388u);  // NativeString_Assign
+    enter(c, entry - 0x450, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0xC8);  // NativeString_Assign
     ecx = edi;
-    enter(c, entry - 0x44C, 0x8D9CF0u, 0x46038Fu);  // SceneTokenizer_Construct
+    enter(c, entry - 0x44C, game::exe::fn::other::BSP_SceneTokenizer_Construct, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0xCF);  // SceneTokenizer_Construct
     esi = eax;
     goto at460395;
 at460393:
     esi = 0;
 at460395:
-    word444 = 0xCE4F34u;  // "Animations"
+    word444 = game::exe::var::text::Animations;  // "Animations"
     ecx = esi;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x444, 0x8D9930u, 0x4603A9u);  // SceneTokenizer_ExpectToken
-    word444 = 0xCE4D38u;
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0xE9);  // SceneTokenizer_ExpectToken
+    word444 = game::exe::var::rdata::rdata_CE4D38;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x4603B5u);  // SceneTokenizer_ExpectToken
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0xF5);  // SceneTokenizer_ExpectToken
     ecx = ebx;
-    enter(c, entry - 0x440, 0x45DDA0u, 0x4603BCu);  // EngineMovie_Reset
-    word444 = 0xCE4F28u;  // "Movielen"
+    enter(c, entry - 0x440, game::exe::fn::planes::BSP_EngineMovie_Reset, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0xFC);  // EngineMovie_Reset
+    word444 = game::exe::var::text::Movielen;  // "Movielen"
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x4603C8u);  // SceneTokenizer_ExpectToken
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x108);  // SceneTokenizer_ExpectToken
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D9980u, 0x4603CFu);  // SceneTokenizer_ReadToken
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x10F);  // SceneTokenizer_ReadToken
     edx = entry - 0x425;
     word444 = edx;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9B40u, 0x4603DBu);  // SceneTokenizer_ReadFloat
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ReadFloat, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x11B);  // SceneTokenizer_ReadFloat
     memory<float>(ebx) = float(fpu.pop());
-    word444 = 0xCE4F20u;  // "AspectR"
+    word444 = game::exe::var::text::AspectR;  // "AspectR"
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x4603E9u);  // SceneTokenizer_ExpectToken
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x129);  // SceneTokenizer_ExpectToken
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D9980u, 0x4603F0u);  // SceneTokenizer_ReadToken
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x130);  // SceneTokenizer_ReadToken
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D9980u, 0x4603F7u);  // SceneTokenizer_ReadToken
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x137);  // SceneTokenizer_ReadToken
     word444 = eax;
     ecx = entry - 0x424;
-    enter(c, entry - 0x444, 0x41E870u, 0x460401u);  // NativeString_Assign
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x141);  // NativeString_Assign
     edi = ebx + 0x58;
     eax = entry - 0x424;
     { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
@@ -311,7 +311,7 @@ at460395:
     word444 = 1;
     word448 = ecx;
     ecx = edi;
-    enter(c, entry - 0x448, 0x41DD40u, 0x460422u);  // NativeString_Resize
+    enter(c, entry - 0x448, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x162);  // NativeString_Resize
     if (word424 == ebp) goto at46043C;
     eax = memory<u32>(edi);
     edx = word420;
@@ -319,34 +319,34 @@ at460395:
     eax = memory<u32>(edi + 4);
     word448 = edx;
     word44C = eax;
-    enter(c, entry - 0x44C, 0xBF7680u, 0x460439u);  // _memcpy
+    enter(c, entry - 0x44C, game::exe::fn::other::memcpy, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x179);  // _memcpy
 at46043C:
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D8A70u, 0x460443u);  // SceneTokenizer_PeekToken
-    edx = 0xCE4F14u;  // "Animation"
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x183);  // SceneTokenizer_PeekToken
+    edx = game::exe::var::text::Animation;  // "Animation"
     ecx = eax;
-    enter(c, entry - 0x440, 0x438E10u, 0x46044Fu);  // CString_CompareInsensitive
+    enter(c, entry - 0x440, game::exe::fn::cString::compareInsensitive, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x18F);  // CString_CompareInsensitive
     if (eax != 0) goto at46067B;
     goto at460460;
 at460460:
-    word444 = 0xCE4F14u;  // "Animation"
+    word444 = game::exe::var::text::Animation;  // "Animation"
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x46046Cu);  // SceneTokenizer_ExpectToken
-    word444 = 0xCE4D38u;
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x1AC);  // SceneTokenizer_ExpectToken
+    word444 = game::exe::var::rdata::rdata_CE4D38;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x460478u);  // SceneTokenizer_ExpectToken
-    word444 = 0xCE4F08u;  // "Entitypath"
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x1B8);  // SceneTokenizer_ExpectToken
+    word444 = game::exe::var::text::Entitypath;  // "Entitypath"
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x460484u);  // SceneTokenizer_ExpectToken
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x1C4);  // SceneTokenizer_ExpectToken
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D9980u, 0x46048Bu);  // SceneTokenizer_ReadToken
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x1CB);  // SceneTokenizer_ReadToken
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D9980u, 0x460492u);  // SceneTokenizer_ReadToken
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x1D2);  // SceneTokenizer_ReadToken
     word444 = eax;
     ecx = entry - 0x40C;
     word448 = 0x400u;
     word44C = ecx;
-    enter(c, entry - 0x44C, 0xBF93A4u, 0x4604A2u);
+    enter(c, entry - 0x44C, game::exe::fn::other::fn_BF93A4, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x1E2);
     edi = (entry - 0x448);
     eax = entry - 0x40C;
     word41C = (entry - 0x448);
@@ -361,7 +361,7 @@ at4604B7:
     word44C = 1;
     word450 = eax;
     ecx = edi;
-    enter(c, entry - 0x450, 0x41DD40u, 0x4604CCu);  // NativeString_Resize
+    enter(c, entry - 0x450, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x20C);  // NativeString_Resize
     eax = memory<u32>(edi + 4);
     if (eax == ebp) goto at4604E7;
     edi = memory<u32>(edi);
@@ -370,17 +370,17 @@ at4604B7:
     edx = entry - 0x40C;
     word450 = edx;
     word454 = eax;
-    enter(c, entry - 0x454, 0xBF7680u, 0x4604E4u);  // _memcpy
+    enter(c, entry - 0x454, game::exe::fn::other::memcpy, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x224);  // _memcpy
 at4604E7:
     ecx = ebx;
-    enter(c, entry - 0x448, 0x45EFB0u, 0x4604EEu);  // EngineMovie_CreateTrack
-    word444 = 0xCE4EFCu;  // "PointList"
+    enter(c, entry - 0x448, game::exe::fn::planes::BSP_EngineMovie_CreateTrack, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x22E);  // EngineMovie_CreateTrack
+    word444 = game::exe::var::text::PointList;  // "PointList"
     ecx = esi;
     ebp = eax;
-    enter(c, entry - 0x444, 0x8D9930u, 0x4604FCu);  // SceneTokenizer_ExpectToken
-    word444 = 0xCE4D38u;
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x23C);  // SceneTokenizer_ExpectToken
+    word444 = game::exe::var::rdata::rdata_CE4D38;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x460508u);  // SceneTokenizer_ExpectToken
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x248);  // SceneTokenizer_ExpectToken
     edi = (entry - 0x448);
     eax = entry - 0x40C;
     word41C = (entry - 0x448);
@@ -395,7 +395,7 @@ at460525:
     word44C = 1;
     word450 = eax;
     ecx = edi;
-    enter(c, entry - 0x450, 0x41DD40u, 0x46053Au);  // NativeString_Resize
+    enter(c, entry - 0x450, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x27A);  // NativeString_Resize
     eax = memory<u32>(edi + 4);
     if (eax == 0) goto at460555;
     edi = memory<u32>(edi);
@@ -404,62 +404,62 @@ at460525:
     ecx = entry - 0x40C;
     word450 = ecx;
     word454 = eax;
-    enter(c, entry - 0x454, 0xBF7680u, 0x460552u);  // _memcpy
+    enter(c, entry - 0x454, game::exe::fn::other::memcpy, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x292);  // _memcpy
 at460555:
     ecx = ebp;
-    enter(c, entry - 0x448, 0x45D8A0u, 0x46055Cu);  // MovieTrack_SetEntityPath
+    enter(c, entry - 0x448, game::exe::fn::other::BSP_MovieTrack_SetEntityPath, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x29C);  // MovieTrack_SetEntityPath
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D8A70u, 0x460563u);  // SceneTokenizer_PeekToken
-    edx = 0xCE4EACu;  // "Point"
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2A3);  // SceneTokenizer_PeekToken
+    edx = game::exe::var::text::Point;  // "Point"
     ecx = eax;
-    enter(c, entry - 0x440, 0x438E10u, 0x46056Fu);  // CString_CompareInsensitive
+    enter(c, entry - 0x440, game::exe::fn::cString::compareInsensitive, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2AF);  // CString_CompareInsensitive
     if (eax != 0) goto at460593;
 at460573:
     word444 = ebp;
     word448 = esi;
     ecx = ebx;
-    enter(c, entry - 0x448, 0x45ECA0u, 0x46057Cu);  // MovieSpline_ReadPoint
+    enter(c, entry - 0x448, game::exe::fn::other::BSP_MovieSpline_ReadPoint, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2BC);  // MovieSpline_ReadPoint
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D8A70u, 0x460583u);  // SceneTokenizer_PeekToken
-    edx = 0xCE4EACu;  // "Point"
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2C3);  // SceneTokenizer_PeekToken
+    edx = game::exe::var::text::Point;  // "Point"
     ecx = eax;
-    enter(c, entry - 0x440, 0x438E10u, 0x46058Fu);  // CString_CompareInsensitive
+    enter(c, entry - 0x440, game::exe::fn::cString::compareInsensitive, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2CF);  // CString_CompareInsensitive
     if (eax == 0) goto at460573;
 at460593:
-    word444 = 0xCE4CD4u;
+    word444 = game::exe::var::rdata::rdata_CE4CD4;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x46059Fu);  // SceneTokenizer_ExpectToken
-    word444 = 0xCE4EF0u;  // "ActionList"
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2DF);  // SceneTokenizer_ExpectToken
+    word444 = game::exe::var::text::ActionList;  // "ActionList"
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x4605ABu);  // SceneTokenizer_ExpectToken
-    word444 = 0xCE4D38u;
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2EB);  // SceneTokenizer_ExpectToken
+    word444 = game::exe::var::rdata::rdata_CE4D38;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x4605B7u);  // SceneTokenizer_ExpectToken
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2F7);  // SceneTokenizer_ExpectToken
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D8A70u, 0x4605BEu);  // SceneTokenizer_PeekToken
-    edx = 0xCE4E6Cu;  // "Action"
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x2FE);  // SceneTokenizer_PeekToken
+    edx = game::exe::var::text::Action;  // "Action"
     ecx = eax;
-    enter(c, entry - 0x440, 0x438E10u, 0x4605CAu);  // CString_CompareInsensitive
+    enter(c, entry - 0x440, game::exe::fn::cString::compareInsensitive, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x30A);  // CString_CompareInsensitive
     if (eax != 0) goto at4605F0;
     edi = edi;
 at4605D0:
     word444 = ebp;
     word448 = esi;
     ecx = ebx;
-    enter(c, entry - 0x448, 0x45E5E0u, 0x4605D9u);  // MovieAnimation_ReadAction
+    enter(c, entry - 0x448, game::exe::fn::models::BSP_MovieAnimation_ReadAction, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x319);  // MovieAnimation_ReadAction
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D8A70u, 0x4605E0u);  // SceneTokenizer_PeekToken
-    edx = 0xCE4E6Cu;  // "Action"
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x320);  // SceneTokenizer_PeekToken
+    edx = game::exe::var::text::Action;  // "Action"
     ecx = eax;
-    enter(c, entry - 0x440, 0x438E10u, 0x4605ECu);  // CString_CompareInsensitive
+    enter(c, entry - 0x440, game::exe::fn::cString::compareInsensitive, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x32C);  // CString_CompareInsensitive
     if (eax == 0) goto at4605D0;
 at4605F0:
-    word444 = 0xCE4CD4u;
+    word444 = game::exe::var::rdata::rdata_CE4CD4;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x4605FCu);  // SceneTokenizer_ExpectToken
-    word444 = 0xCE4CD4u;
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x33C);  // SceneTokenizer_ExpectToken
+    word444 = game::exe::var::rdata::rdata_CE4CD4;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x460608u);  // SceneTokenizer_ExpectToken
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x348);  // SceneTokenizer_ExpectToken
     eax = memory<u32>(ebx + 0x68);
     { const u32 result = u32(eax); zero = result == 0; }
     edi = ebx + 0x64;
@@ -485,7 +485,7 @@ at460622:
 at46063F:
     ebp = memory<u32>(edi + 8);
     if (eax <= ebp) goto at46064B;
-    enter(c, entry - 0x440, 0xBF6713u, 0x46064Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x440, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x38B);  // LIBCRT_unmatched_00bf6713
 at46064B:
     edx = entry - 0x418;
     word444 = edx;
@@ -494,25 +494,25 @@ at46064B:
     eax = entry - 0x414;
     word450 = eax;
     ecx = edi;
-    enter(c, entry - 0x450, 0x460120u, 0x46065Eu);
+    enter(c, entry - 0x450, game::exe::fn::other::fn_460120, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x39E);
 at46065E:
     ecx = esi;
-    enter(c, entry - 0x440, 0x8D8A70u, 0x460665u);  // SceneTokenizer_PeekToken
-    edx = 0xCE4F14u;  // "Animation"
+    enter(c, entry - 0x440, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x3A5);  // SceneTokenizer_PeekToken
+    edx = game::exe::var::text::Animation;  // "Animation"
     ecx = eax;
-    enter(c, entry - 0x440, 0x438E10u, 0x460671u);  // CString_CompareInsensitive
+    enter(c, entry - 0x440, game::exe::fn::cString::compareInsensitive, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x3B1);  // CString_CompareInsensitive
     ebp = 0;
     if (eax == 0) goto at460460;
 at46067B:
-    word444 = 0xCE4CD4u;
+    word444 = game::exe::var::rdata::rdata_CE4CD4;
     ecx = esi;
-    enter(c, entry - 0x444, 0x8D9930u, 0x460687u);  // SceneTokenizer_ExpectToken
+    enter(c, entry - 0x444, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x3C7);  // SceneTokenizer_ExpectToken
     if (esi == ebp) goto at460695;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     word444 = 1;
     ecx = esi;
-    enter(c, entry - 0x444, eax, 0x460695u);
+    enter(c, entry - 0x444, eax, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x3D5);
 at460695:
     esi = 0;
 at460697:
@@ -528,18 +528,18 @@ at460697:
     eax = u32(s32(eax) >> 2);
     if (esi < eax) goto at4606BF;
 at4606BA:
-    enter(c, entry - 0x440, 0xBF6713u, 0x4606BFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x440, game::exe::fn::crt::invalidParameter, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x3FF);  // LIBCRT_unmatched_00bf6713
 at4606BF:
     ecx = memory<u32>(ebx + 0x68);
     ecx = memory<u32>(ecx + esi * 4);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 8);
-    enter(c, entry - 0x440, eax, 0x4606CCu);
+    enter(c, entry - 0x440, eax, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x40C);
     esi += 1;
     goto at460697;
 at4606D1:
     ecx = ebx;
-    enter(c, entry - 0x440, 0x45C5B0u, 0x4606D8u);  // EngineMovie_Rewind
+    enter(c, entry - 0x440, game::exe::fn::planes::BSP_EngineMovie_Rewind, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x418);  // EngineMovie_Rewind
     ecx = word420;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(0);
@@ -549,9 +549,9 @@ at4606D1:
     eax += 1;
     word448 = eax;
     word44C = ecx;
-    enter(c, entry - 0x44C, 0x419CC0u, 0x4606F8u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x438);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44C, 0xBD1510u, 0x4606FFu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x43F);  // SizedStoragePool_ReturnBlock
 at4606FF:
     ecx = word42C;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -562,9 +562,9 @@ at4606FF:
     eax += 1;
     word448 = eax;
     word44C = ecx;
-    enter(c, entry - 0x44C, 0x419CC0u, 0x460722u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x44C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x462);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x44C, 0xBD1510u, 0x460729u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x44C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::planes::BSP_EngineMovie_ParseFile + 0x469);  // SizedStoragePool_ReturnBlock
 at460729:
     ecx = wordC;
     edi = word440;
@@ -627,18 +627,18 @@ void MovieAction_SetParent_Run(MovieAction* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x45F110, "auto_menu", "MovieRecord_CopyConstruct", GAME_MEMBER(MovieRecord_CopyConstruct)},
-    {0x45F3A0, "auto_menu", "function_45F3A0", GAME_CDECL(function_45F3A0)},
-    {0x45F600, "auto_menu", "EngineMovie_Stop", GAME_MEMBER(EngineMovie_Stop)},
-    {0x45FAF0, "auto_menu", "function_45FAF0", GAME_CDECL(function_45FAF0)},
-    {0x45FC30, "auto_menu", "function_45FC30", GAME_STDCALL(function_45FC30)},
-    {0x45FCA0, "auto_menu", "function_45FCA0", GAME_STDCALL(function_45FCA0)},
-    {0x4600E0, "auto_menu", "function_4600E0", GAME_MEMBER(function_4600E0)},
-    {0x4601B0, "auto_menu", "function_4601B0", GAME_STDCALL(function_4601B0)},
-    {0x4602C0, "auto_menu", "EngineMovie_ParseFile", enter_4602C0},
-    {0x460A20, "auto_menu", "function_460A20", GAME_MEMBER(function_460A20)},
-    {0x464350, "auto_menu", "MovieAction_UnParent_Run", GAME_MEMBER(MovieAction_UnParent_Run)},
-    {0x464870, "auto_menu", "MovieAction_SetParent_Run", GAME_MEMBER(MovieAction_SetParent_Run)},
+    {EXE_ROW(fn::other::BSP_MovieRecord_CopyConstruct), "auto_menu", "MovieRecord_CopyConstruct", GAME_MEMBER(MovieRecord_CopyConstruct)},
+    {EXE_ROW(fn::menu::function_45F3A0), "auto_menu", "function_45F3A0", GAME_CDECL(function_45F3A0)},
+    {EXE_ROW(fn::planes::BSP_EngineMovie_Stop), "auto_menu", "EngineMovie_Stop", GAME_MEMBER(EngineMovie_Stop)},
+    {EXE_ROW(fn::menu::fn_45FAF0), "auto_menu", "function_45FAF0", GAME_CDECL(function_45FAF0)},
+    {EXE_ROW(fn::menu::function_45FC30), "auto_menu", "function_45FC30", GAME_STDCALL(function_45FC30)},
+    {EXE_ROW(fn::menu::fn_45FCA0), "auto_menu", "function_45FCA0", GAME_STDCALL(function_45FCA0)},
+    {EXE_ROW(fn::menu::fn_4600E0), "auto_menu", "function_4600E0", GAME_MEMBER(function_4600E0)},
+    {EXE_ROW(fn::menu::fn_4601B0), "auto_menu", "function_4601B0", GAME_STDCALL(function_4601B0)},
+    {s32(game::exe::fn::planes::BSP_EngineMovie_ParseFile), "auto_menu", "EngineMovie_ParseFile", enter_4602C0},
+    {EXE_ROW(fn::menu::function_460A20), "auto_menu", "function_460A20", GAME_MEMBER(function_460A20)},
+    {EXE_ROW(fn::menu::MovieAction_UnParent_Run), "auto_menu", "MovieAction_UnParent_Run", GAME_MEMBER(MovieAction_UnParent_Run)},
+    {EXE_ROW(fn::menu::MovieAction_SetParent_Run), "auto_menu", "MovieAction_SetParent_Run", GAME_MEMBER(MovieAction_SetParent_Run)},
 };
 extern "C" const x32::Fn k3a_0045F110 = GAME_MEMBER(MovieRecord_CopyConstruct); extern "C" void k3_0045F110(x32::Cpu& c) { k3a_0045F110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0045FAF0 = GAME_CDECL(function_45FAF0); extern "C" void k3_0045FAF0(x32::Cpu& c) { k3a_0045FAF0(c); }   // K3 direct target

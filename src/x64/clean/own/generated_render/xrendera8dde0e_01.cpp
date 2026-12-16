@@ -518,18 +518,18 @@ void ShadowDepthTarget_Destroy(ShadowDepthTarget* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA8DDE0, "auto_render", "ShadowJob_DeletingDestructor", GAME_MEMBER(ShadowJob_DeletingDestructor)},
-    {0xA8DEC0, "auto_render", "DirectionalShadowOwner_Destroy", GAME_MEMBER(DirectionalShadowOwner_Destroy)},
-    {0xA8E180, "auto_render", "DirectionalShadowOwner_RenderSingleView", GAME_MEMBER(DirectionalShadowOwner_RenderSingleView)},
-    {0xA8E2E0, "auto_render", "DirectionalShadowBase_Construct", GAME_MEMBER(DirectionalShadowBase_Construct)},
-    {0xA8EA20, "auto_render", "DirectionalShadowOwner_SubmitCascades", GAME_MEMBER(DirectionalShadowOwner_SubmitCascades)},
-    {0xA8FCF0, "auto_render", "SystemShadowMap_GetDepthTexture", GAME_MEMBER(SystemShadowMap_GetDepthTexture)},
-    {0xA8FD10, "auto_render", "SystemShadowMap_GetColorTexture", GAME_MEMBER(SystemShadowMap_GetColorTexture)},
-    {0xA8FD30, "auto_render", "DirectionalLight_CreateShadowOwner", GAME_MEMBER(DirectionalLight_CreateShadowOwner)},
-    {0xA8FDD0, "auto_render", "SystemShadowTarget_ToggleReportedDimensions", GAME_MEMBER(SystemShadowTarget_ToggleReportedDimensions)},
-    {0xA8FE30, "auto_render", "ShadowDepthTarget_Construct", GAME_MEMBER(ShadowDepthTarget_Construct)},
-    {0xA8FF30, "auto_render", "ShadowDepthTarget_CreateResources", GAME_MEMBER(ShadowDepthTarget_CreateResources)},
-    {0xA8FFF0, "auto_render", "ShadowDepthTarget_Destroy", GAME_MEMBER(ShadowDepthTarget_Destroy)},
+    {EXE_ROW(fn::render::BSP_ShadowJob_DeletingDestructor), "auto_render", "ShadowJob_DeletingDestructor", GAME_MEMBER(ShadowJob_DeletingDestructor)},
+    {EXE_ROW(fn::render::DirectionalShadowOwner_Destroy), "auto_render", "DirectionalShadowOwner_Destroy", GAME_MEMBER(DirectionalShadowOwner_Destroy)},
+    {EXE_ROW(fn::render::BSP_DirectionalShadowOwner_RenderSingleView), "auto_render", "DirectionalShadowOwner_RenderSingleView", GAME_MEMBER(DirectionalShadowOwner_RenderSingleView)},
+    {EXE_ROW(fn::render::BSP_DirectionalShadowBase_Construct), "auto_render", "DirectionalShadowBase_Construct", GAME_MEMBER(DirectionalShadowBase_Construct)},
+    {EXE_ROW(fn::render::BSP_DirectionalShadowOwner_SubmitCascades), "auto_render", "DirectionalShadowOwner_SubmitCascades", GAME_MEMBER(DirectionalShadowOwner_SubmitCascades)},
+    {EXE_ROW(fn::render::SystemShadowMap_GetDepthTexture), "auto_render", "SystemShadowMap_GetDepthTexture", GAME_MEMBER(SystemShadowMap_GetDepthTexture)},
+    {EXE_ROW(fn::render::SystemShadowMap_GetColorTexture), "auto_render", "SystemShadowMap_GetColorTexture", GAME_MEMBER(SystemShadowMap_GetColorTexture)},
+    {EXE_ROW(fn::render::BSP_DirectionalLight_CreateShadowOwner), "auto_render", "DirectionalLight_CreateShadowOwner", GAME_MEMBER(DirectionalLight_CreateShadowOwner)},
+    {EXE_ROW(fn::render::SystemShadowTarget_ToggleReportedDimensions), "auto_render", "SystemShadowTarget_ToggleReportedDimensions", GAME_MEMBER(SystemShadowTarget_ToggleReportedDimensions)},
+    {EXE_ROW(fn::render::BSP_ShadowDepthTarget_Construct), "auto_render", "ShadowDepthTarget_Construct", GAME_MEMBER(ShadowDepthTarget_Construct)},
+    {EXE_ROW(fn::render::ShadowDepthTarget_CreateResources), "auto_render", "ShadowDepthTarget_CreateResources", GAME_MEMBER(ShadowDepthTarget_CreateResources)},
+    {EXE_ROW(fn::render::ShadowDepthTarget_Destroy), "auto_render", "ShadowDepthTarget_Destroy", GAME_MEMBER(ShadowDepthTarget_Destroy)},
 };
 extern "C" const x32::Fn k3a_00A8DDE0 = GAME_MEMBER(ShadowJob_DeletingDestructor); extern "C" void k3_00A8DDE0(x32::Cpu& c) { k3a_00A8DDE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8E180 = GAME_MEMBER(DirectionalShadowOwner_RenderSingleView); extern "C" void k3_00A8E180(x32::Cpu& c) { k3a_00A8E180(c); }   // K3 direct target

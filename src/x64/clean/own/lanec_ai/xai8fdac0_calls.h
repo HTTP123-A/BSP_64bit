@@ -5,40 +5,40 @@
 #include "xai8fdac0_types.h"
 
 namespace game::xai8fdac0 {
-constexpr u32 kTable_RobotConfig = 0xD17DC0;   // table of functions
-constexpr u32 kText_DepthChargeBot = 0xD17DB0;   // "DepthChargeBot"
-constexpr u32 kText_IJN = 0xD18780;   // "IJN"
-constexpr u32 kText_USN = 0xCF1468;   // "USN"
-constexpr u32 kText_actFireState = 0xD18210;   // "actFireState"
-constexpr u32 kText_aimPeriodMax = 0xD1819C;   // "aimPeriodMax"
-constexpr u32 kText_aimPeriodMin = 0xD181AC;   // "aimPeriodMin"
-constexpr u32 kText_aimTime = 0xD181CC;   // "aimTime"
-constexpr u32 kText_angleError = 0xD181BC;   // "angleError"
-constexpr u32 kText_bot = 0xCF904C;   // "_bot"
-constexpr u32 kText_fireDelay = 0xD181F4;   // "fireDelay"
-constexpr u32 kText_horzAngleError = 0xD181E4;   // "horzAngleError"
-constexpr u32 kText_nextFireState = 0xD18200;   // "nextFireState"
-constexpr u32 kText_shootRange = 0xD18190;   // "shootRange"
-constexpr u32 kText_tr = 0xD181C8;   // "tr"
-constexpr u32 kText_vertAngleError = 0xD181D4;   // "vertAngleError"
+constexpr u32 kTable_RobotConfig = game::exe::var::rdata::rdata_D17DC0;   // table of functions
+constexpr u32 kText_DepthChargeBot = game::exe::var::text::DepthChargeBot;   // "DepthChargeBot"
+constexpr u32 kText_IJN = game::exe::var::text::IJN;   // "IJN"
+constexpr u32 kText_USN = game::exe::var::text::USN;   // "USN"
+constexpr u32 kText_actFireState = game::exe::var::text::actFireState;   // "actFireState"
+constexpr u32 kText_aimPeriodMax = game::exe::var::text::aimPeriodMax;   // "aimPeriodMax"
+constexpr u32 kText_aimPeriodMin = game::exe::var::text::aimPeriodMin;   // "aimPeriodMin"
+constexpr u32 kText_aimTime = game::exe::var::text::aimTime;   // "aimTime"
+constexpr u32 kText_angleError = game::exe::var::text::angleError;   // "angleError"
+constexpr u32 kText_bot = game::exe::var::text::bot;   // "_bot"
+constexpr u32 kText_fireDelay = game::exe::var::text::fireDelay;   // "fireDelay"
+constexpr u32 kText_horzAngleError = game::exe::var::text::horzAngleError;   // "horzAngleError"
+constexpr u32 kText_nextFireState = game::exe::var::text::nextFireState;   // "nextFireState"
+constexpr u32 kText_shootRange = game::exe::var::text::shootRange;   // "shootRange"
+constexpr u32 kText_tr = game::exe::var::text::tr;   // "tr"
+constexpr u32 kText_vertAngleError = game::exe::var::text::vertAngleError;   // "vertAngleError"
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
-inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(0x4260B0, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<s32>(0x4263B0, self, {a1, a2}); }
-inline Object_19* STL_CaseInsensitiveStringIntMap_LowerBound(Word self, Word a1) { return call<Object_19*>(0x4BF370, self, {a1}); }
-inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, 0x7293D0, self); }
-inline s32 GunBot_ClearFireTarget(Word self) { return callVia<s32>(k3_0072BD50, 0x72BD50, self); }
-inline s32 GunBot_ReadBaseProperties(Word self, Word a1) { return callVia<s32>(k3_008FE660, 0x8FE660, self, {a1}); }
-inline s32 GunBot_WriteBaseProperties(Word self, Word a1) { return callVia<s32>(k3_008FE6D0, 0x8FE6D0, self, {a1}); }
-inline s32 find_robot_config(Word self) { return callVia<s32>(k3_00900AF0, 0x900AF0, self); }
-inline s32 function_904250(Word a1, Word a2) { return callVia<s32>(k3_00904250, 0x904250, 0, {a1, a2}); }
-inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(0x927F10, 0, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
+inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NativeString_FromInt, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
+inline Object_19* STL_CaseInsensitiveStringIntMap_LowerBound(Word self, Word a1) { return callVia<Object_19*>(k3_004BF370, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_LowerBound, self, {a1}); }
+inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, game::exe::fn::other::BSP_TickSubnodeOwner_DestructBase, self); }
+inline s32 GunBot_ClearFireTarget(Word self) { return callVia<s32>(k3_0072BD50, game::exe::fn::weapons::BSP_GunBot_ClearFireTarget, self); }
+inline s32 GunBot_ReadBaseProperties(Word self, Word a1) { return callVia<s32>(k3_008FE660, game::exe::fn::weapons::BSP_GunBot_ReadBaseProperties, self, {a1}); }
+inline s32 GunBot_WriteBaseProperties(Word self, Word a1) { return callVia<s32>(k3_008FE6D0, game::exe::fn::weapons::BSP_GunBot_WriteBaseProperties, self, {a1}); }
+inline s32 find_robot_config(Word self) { return callVia<s32>(k3_00900AF0, game::exe::fn::ai::find_robot_config_00900af0, self); }
+inline s32 function_904250(Word a1, Word a2) { return callVia<s32>(k3_00904250, game::exe::fn::save::fn_904250, 0, {a1, a2}); }
+inline bool PartySlot_IsAiHeld(Word a1) { return call<bool>(game::exe::fn::entity::isComputerPlayer, 0, {a1}); }
 }
 }

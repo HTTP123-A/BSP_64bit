@@ -101,7 +101,7 @@ void MultiMainMenuScreen_BindLayout(MultiMainMenuScreen* self) {
     string.construct(pointer<char>(kText_rankgraf_FrameBox));
     self->guiWidget_5C.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_2C, &string, 1));
     string.destroy();
-    string2.construct(pointer<char>(0xCE3A0Cu));
+    string2.construct(pointer<char>(game::exe::var::strings::empty));
     string.construct(pointer<char>(kText_achievement_Group));
     self->achievements.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_C8, &string, 1));
     string.destroy();
@@ -150,7 +150,7 @@ void MultiMainMenuScreen_BindLayout(MultiMainMenuScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5E7B10, "auto_menu", "MultiMainMenuScreen_BindLayout", GAME_MEMBER(MultiMainMenuScreen_BindLayout)},
+    {EXE_ROW(fn::menu::MultiMainMenuScreen_BindLayout), "auto_menu", "MultiMainMenuScreen_BindLayout", GAME_MEMBER(MultiMainMenuScreen_BindLayout)},
 };
 const bool installed = install(rows);
 }  // namespace

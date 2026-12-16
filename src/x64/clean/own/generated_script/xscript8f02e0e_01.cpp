@@ -16,7 +16,7 @@ bool ScenePropertyDecl_IsLuaSLetter(ScenePropertyDecl* self) {
 void SceneEnum_DeclareSymbolsFromLua(SceneEnum* self, s32 arg1, char* to) {
     String& string = argumentObject<String>(1);
     auto* characters = string.characters.get();
-    if (!characters) characters = pointer<char>(0xF89450);
+    if (!characters) characters = pointer<char>(game::exe::var::data::emptyPropertyName);
     auto* object = as<Object_4>(self->items_11C);
     s32 characters2{};
     do {
@@ -50,7 +50,7 @@ void SceneEnum_DeclareSymbolsFromLua(SceneEnum* self, s32 arg1, char* to) {
         while (u8(isUnbound) == 0) {
             auto* toDisplayString = exe::LuaObject_ToDisplayString(exe::LuaObject_GetByName(&luaObject3, &luaObject5, kText_Name), 6, &local);
             s32 value_4 = toDisplayString->field_4;
-            if (value_4 == 0) value_4 = 0xf89450;
+            if (value_4 == 0) value_4 = game::exe::var::data::emptyPropertyName;
             exe::SceneEnum_InsertID(self, 6, value_4, exe::LuaObject_GetInteger(&luaObject));
             s32 value_42 = local.field_4;
             if (value_42 != 0) {
@@ -78,9 +78,9 @@ SpawnRefFrame* SpawnRefFrame_Assign(SpawnRefFrame* self, Object_11* object) {
 }
 
 x32::Rep rows[] = {
-    {0x8F02E0, "auto_script", "ScenePropertyDecl_IsLuaSLetter", GAME_MEMBER(ScenePropertyDecl_IsLuaSLetter)},
-    {0x8F2F70, "auto_script", "SceneEnum_DeclareSymbolsFromLua", GAME_MEMBER(SceneEnum_DeclareSymbolsFromLua)},
-    {0x8F84A0, "auto_script", "SpawnRefFrame_Assign", GAME_MEMBER(SpawnRefFrame_Assign)},
+    {EXE_ROW(fn::script::ScenePropertyDecl_IsLuaSLetter), "auto_script", "ScenePropertyDecl_IsLuaSLetter", GAME_MEMBER(ScenePropertyDecl_IsLuaSLetter)},
+    {EXE_ROW(fn::script::SceneEnum_DeclareSymbolsFromLua), "auto_script", "SceneEnum_DeclareSymbolsFromLua", GAME_MEMBER(SceneEnum_DeclareSymbolsFromLua)},
+    {EXE_ROW(fn::spawnRefFrame::assign), "auto_script", "SpawnRefFrame_Assign", GAME_MEMBER(SpawnRefFrame_Assign)},
 };
 extern "C" const x32::Fn k3a_008F84A0 = GAME_MEMBER(SpawnRefFrame_Assign); extern "C" void k3_008F84A0(x32::Cpu& c) { k3a_008F84A0(c); }   // K3 direct target
 const bool installed = install(rows);

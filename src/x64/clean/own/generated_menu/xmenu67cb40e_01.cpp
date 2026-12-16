@@ -8,7 +8,7 @@ namespace {
 // 67CB40
 void PressStartScreen_Enter(PressStartScreen* self) {
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::FrontEndFrame_Select(0, 0, -1, &string);
     string.destroy();
     String string2{};
@@ -156,14 +156,14 @@ void PressStartScreen_Update(PressStartScreen* self, float x1) {
                         g_E19885 = 0;
                         if (!exe::XenonSystemManager_HasSelectedUser(triv)) {
                             exe::ProfileManager_RefreshCheckpointState(exe::ProfileManager_GetSingleton(triv));
-                            exe::Settings_ResetControlDefaults(0xF88980u);
-                            exe::Settings_ResetGameDefaults(0xF88980u);
-                            exe::Settings_ResetAudioDefaults(0xF88980u);
-                            exe::Settings_ResetVideoDefaults(0xF88980u, 0, 1);
-                            exe::Settings_ApplyAll(0xF88980u, 0);
+                            exe::Settings_ResetControlDefaults(game::exe::var::settingsObject);
+                            exe::Settings_ResetGameDefaults(game::exe::var::settingsObject);
+                            exe::Settings_ResetAudioDefaults(game::exe::var::settingsObject);
+                            exe::Settings_ResetVideoDefaults(game::exe::var::settingsObject, 0, 1);
+                            exe::Settings_ApplyAll(game::exe::var::settingsObject, 0);
                             exe::InputSettings_LoadForCurrentProfile(exe::InputSettings_GetSingleton(0), 0);
                             callVirtual(g_F8BBF4.get(), 3 /* EnumerateNoop */);
-                            exe::Settings_SetXboxCompatibilityMode(0xF88980u, callVirtual<s32>(g_F8BBF4.get(), 2 /* DefaultSlot08False */));
+                            exe::Settings_SetXboxCompatibilityMode(game::exe::var::settingsObject, callVirtual<s32>(g_F8BBF4.get(), 2 /* DefaultSlot08False */));
                             exe::InputConfiguration_Load(advance(g_E188A8.get(), 60), 0);
                             exe::TitleScreen_Skip();
                         }
@@ -193,11 +193,11 @@ void PressStartScreen_Update(PressStartScreen* self, float x1) {
         }
         else {
             String string3{};
-            exe::NativeString_Assign(&string3, 0xce3a0c);
+            exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
             String string2{};
             exe::NativeString_Assign(&string2, kText_FE_xbox_xsm_profilechanged);
             String string{};
-            exe::NativeString_Assign(&string, 0xce3a0c);
+            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
             auto* singleton10 = exe::MenuPromptScreen_GetSingleton(0);
             exe::MenuPromptScreen_Raise(singleton10, 2, &string2, 2, 0, 0, &string3, 0, 0, string.length, string.characters, 1);
             string2.destroy();
@@ -289,10 +289,10 @@ void UnitLibraryScreen_ToggleDescription(UnitLibraryScreen* self) {
     String& string = string_.part;
     part<u8>(string.length, 0) = !callVirtual<bool>(self->togglePanel.get(), 14);
     callVirtual(self->togglePanel.get(), 13, {string.length});
-    advance(&string, 32)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 32)->construct(pointer<char>(game::exe::var::strings::empty));
     advance(&string, 24)->construct(pointer<char>(kText_globals_back));
-    advance(&string, 16)->construct(pointer<char>(0xCE3A0Cu));
-    advance(&string, 8)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 16)->construct(pointer<char>(game::exe::var::strings::empty));
+    advance(&string, 8)->construct(pointer<char>(game::exe::var::strings::empty));
     string.construct(pointer<char>(kText_FE_unitlib_toggledesc));
     auto* mainMenuCommandBar = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, -94, &string, 1, 0, advance(&string, 8), 1, 0, advance(&string, 16), 1, -93, advance(&string, 24), 2, 0, advance(&string, 32), 1);
@@ -301,7 +301,7 @@ void UnitLibraryScreen_ToggleDescription(UnitLibraryScreen* self) {
     advance(&string, 16)->destroy();
     advance(&string, 24)->destroy();
     advance(&string, 32)->destroy();
-    advance(&string, 40)->construct(pointer<char>(0xCE3A0Cu));
+    advance(&string, 40)->construct(pointer<char>(game::exe::var::strings::empty));
     exe::MainMenuCommandBar_SetHelpLine(g_E1930C, advance(&string, 40));
     advance(&string, 40)->destroy();
 }
@@ -847,18 +847,18 @@ void HudWarningScreen_ResetWidgets(HudWarningScreen* self) {
 void enter_67CF50(Cpu& c) { enterPrivate(c, 0, [&] { return PressStartScreen_RunInviteFastPath(incoming<PressStartScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x67CB40, "auto_menu", "PressStartScreen_Enter", GAME_MEMBER(PressStartScreen_Enter)},
-    {0x67CF50, "auto_menu", "PressStartScreen_RunInviteFastPath", enter_67CF50},
-    {0x67CFB0, "auto_menu", "PressStartScreen_Update", GAME_MEMBER(PressStartScreen_Update)},
-    {0x67D870, "auto_menu", "GuiText_SetSourceRange", GAME_REGISTERS(GuiText_SetSourceRange)},
-    {0x67D940, "auto_menu", "GuiText_FitRangeToOneLine", GAME_REGISTERS(GuiText_FitRangeToOneLine)},
-    {0x67E580, "auto_menu", "UnitLibraryScreen_ResetSelection", GAME_MEMBER(UnitLibraryScreen_ResetSelection)},
-    {0x67E9A0, "auto_menu", "UnitLibraryScreen_ToggleDescription", GAME_MEMBER(UnitLibraryScreen_ToggleDescription)},
-    {0x67ED30, "auto_menu", "UnitLibraryScreen_ReleaseModelParts", GAME_MEMBER(UnitLibraryScreen_ReleaseModelParts)},
-    {0x67F080, "auto_menu", "UnitLibraryScreen_Register", GAME_MEMBER(UnitLibraryScreen_Register)},
-    {0x680DB0, "auto_menu", "UnitLibraryScreen_LoadUnitModel", GAME_MEMBER(UnitLibraryScreen_LoadUnitModel)},
-    {0x681BA0, "auto_menu", "UnitLibraryScreen_Update", GAME_MEMBER(UnitLibraryScreen_Update)},
-    {0x681EF0, "auto_menu", "HudWarningScreen_ResetWidgets", GAME_MEMBER(HudWarningScreen_ResetWidgets)},
+    {EXE_ROW(fn::menu::PressStartScreen_Enter), "auto_menu", "PressStartScreen_Enter", GAME_MEMBER(PressStartScreen_Enter)},
+    {s32(game::exe::fn::other::BSP_PressStartScreen_RunInviteFastPath), "auto_menu", "PressStartScreen_RunInviteFastPath", enter_67CF50},
+    {EXE_ROW(fn::menu::PressStartScreen_Update), "auto_menu", "PressStartScreen_Update", GAME_MEMBER(PressStartScreen_Update)},
+    {EXE_ROW(fn::hud::BSP_GuiText_SetSourceRange), "auto_menu", "GuiText_SetSourceRange", GAME_REGISTERS(GuiText_SetSourceRange)},
+    {EXE_ROW(fn::hud::BSP_GuiText_FitRangeToOneLine), "auto_menu", "GuiText_FitRangeToOneLine", GAME_REGISTERS(GuiText_FitRangeToOneLine)},
+    {EXE_ROW(fn::other::BSP_UnitLibraryScreen_ResetSelection), "auto_menu", "UnitLibraryScreen_ResetSelection", GAME_MEMBER(UnitLibraryScreen_ResetSelection)},
+    {EXE_ROW(fn::menu::UnitLibraryScreen_ToggleDescription), "auto_menu", "UnitLibraryScreen_ToggleDescription", GAME_MEMBER(UnitLibraryScreen_ToggleDescription)},
+    {EXE_ROW(fn::models::BSP_UnitLibraryScreen_ReleaseModelParts), "auto_menu", "UnitLibraryScreen_ReleaseModelParts", GAME_MEMBER(UnitLibraryScreen_ReleaseModelParts)},
+    {EXE_ROW(fn::menu::UnitLibraryScreen_Register), "auto_menu", "UnitLibraryScreen_Register", GAME_MEMBER(UnitLibraryScreen_Register)},
+    {EXE_ROW(fn::models::BSP_UnitLibraryScreen_LoadUnitModel), "auto_menu", "UnitLibraryScreen_LoadUnitModel", GAME_MEMBER(UnitLibraryScreen_LoadUnitModel)},
+    {EXE_ROW(fn::menu::UnitLibraryScreen_Update), "auto_menu", "UnitLibraryScreen_Update", GAME_MEMBER(UnitLibraryScreen_Update)},
+    {EXE_ROW(fn::menu::HudWarningScreen_ResetWidgets), "auto_menu", "HudWarningScreen_ResetWidgets", GAME_MEMBER(HudWarningScreen_ResetWidgets)},
 };
 extern "C" const x32::Fn k3a_0067D870 = GAME_REGISTERS(GuiText_SetSourceRange); extern "C" void k3_0067D870(x32::Cpu& c) { k3a_0067D870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067D940 = GAME_REGISTERS(GuiText_FitRangeToOneLine); extern "C" void k3_0067D940(x32::Cpu& c) { k3a_0067D940(c); }   // K3 direct target

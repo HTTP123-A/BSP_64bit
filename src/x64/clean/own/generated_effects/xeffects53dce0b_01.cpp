@@ -44,7 +44,7 @@ at54AF08:
     edx |= 0xFFFFFFFFu;
     edx -= ecx;
     if (edx >= ebx) goto at54AF16;
-    enter(c, entry - 0xC, 0x54AD60u, 0x54AF16u);
+    enter(c, entry - 0xC, game::exe::fn::menu::fn_54AD60, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x46);
 at54AF16:
     if (eax != 0) goto at54AF1E;
     ecx = 0;
@@ -87,7 +87,7 @@ at54AF61:
 at54AF64:
     word14 = ebp;
     ecx = esi;
-    enter(c, entry - 0x14, 0x408B60u, 0x54AF6Cu);  // LegacySboString_AllocateBytes
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_LegacySboString_AllocateBytes, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x9C);  // LegacySboString_AllocateBytes
     ecx = memory<u32>(esi + 4);
     edi = eax;
     eax = arg2;
@@ -99,7 +99,7 @@ at54AF64:
     word18 = ecx;
     word1C = eax;
     word20 = edi;
-    enter(c, entry - 0x20, 0xBF67A7u, 0x54AF89u);  // _memmove_s
+    enter(c, entry - 0x20, game::exe::fn::other::memmove_s, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0xB9);  // _memmove_s
 at54AF8C:
     ecx = arg3;
     eax = entry + 0x10;
@@ -107,7 +107,7 @@ at54AF8C:
     word18 = ebx;
     word1C = ecx;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x54ACA0u, 0x54AF9Eu);
+    enter(c, entry - 0x1C, game::exe::fn::menu::fn_54ACA0, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0xCE);
     ecx = memory<u32>(esi + 8);
     edx = arg2;
     ecx -= edx;
@@ -116,7 +116,7 @@ at54AF8C:
     word18 = edx;
     word1C = ecx;
     word20 = eax;
-    enter(c, entry - 0x20, 0xBF67A7u, 0x54AFB2u);  // _memmove_s
+    enter(c, entry - 0x20, game::exe::fn::other::memmove_s, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0xE2);  // _memmove_s
 at54AFB5:
     ecx = memory<u32>(esi + 4);
     if (ecx != 0) goto at54AFC0;
@@ -129,7 +129,7 @@ at54AFC5:
     ebx += eax;
     if (ecx == 0) goto at54AFD4;
     word14 = ecx;
-    enter(c, entry - 0x14, 0xBF65ACu, 0x54AFD1u);  // _free
+    enter(c, entry - 0x14, game::exe::fn::ship::deleteSlot, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x101);  // _free
 at54AFD4:
     edx = edi + ebp;
     eax = edi + ebx;
@@ -153,7 +153,7 @@ at54AFEA:
     word14 = edx;
     word18 = ebp;
     word1C = edi;
-    enter(c, entry - 0x1C, 0x54AB90u, 0x54B006u);
+    enter(c, entry - 0x1C, game::exe::fn::menu::fn_54AB90, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x136);
     eax = memory<u32>(esi + 8);
     edx = edi;
     ecx = entry + 0x10;
@@ -163,7 +163,7 @@ at54AFEA:
     word18 = edx;
     word1C = eax;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x54ACA0u, 0x54B01Du);
+    enter(c, entry - 0x1C, game::exe::fn::menu::fn_54ACA0, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x14D);
     memory<u32>(esi + 8) += ebx;
     esi = memory<u32>(esi + 8);
     eax = entry + 0x10;
@@ -171,7 +171,7 @@ at54AFEA:
     esi -= ebx;
     word18 = esi;
     word1C = edi;
-    enter(c, entry - 0x1C, 0x54A570u, 0x54B031u);
+    enter(c, entry - 0x1C, game::exe::fn::menu::fn_54A570, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x161);
     edi = word10;
     esi = wordC;
     ebp = word8;
@@ -184,19 +184,19 @@ at54B03B:
     word18 = ebp;
     word1C = eax;
     arg3 = eax;
-    enter(c, entry - 0x1C, 0x54AB90u, 0x54B04Bu);
+    enter(c, entry - 0x1C, game::exe::fn::menu::fn_54AB90, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x17B);
     ecx = arg3;
     word14 = ebp;
     word18 = ecx;
     word1C = edi;
     memory<u32>(esi + 8) = eax;
-    enter(c, entry - 0x1C, 0x54A590u, 0x54B05Au);
+    enter(c, entry - 0x1C, game::exe::fn::menu::fn_54A590, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x18A);
     edx = entry + 0x10;
     word20 = edx;
     eax = edi + ebx;
     word24 = eax;
     word28 = edi;
-    enter(c, entry - 0x28, 0x54A570u, 0x54B069u);
+    enter(c, entry - 0x28, game::exe::fn::menu::fn_54A570, game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0 + 0x199);
     edi = word10;
 at54B06D:
     esi = wordC;
@@ -206,7 +206,7 @@ at54B06D:
 }
 
 x32::Rep rows[] = {
-    {0x54AED0, "auto_effects", "TMPL_ByteVector_InsertN", enter_54AED0},
+    {s32(game::exe::fn::other::TMPL_ByteVector_InsertN_0054aed0), "auto_effects", "TMPL_ByteVector_InsertN", enter_54AED0},
 };
 const bool installed = install(rows);
 }  // namespace

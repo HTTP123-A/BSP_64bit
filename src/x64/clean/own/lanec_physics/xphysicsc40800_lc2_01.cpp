@@ -67,7 +67,7 @@ void DynSap_RemoveEndpoints(DynSap* self, s32 extra, Object_3* object) {
 void enter_C40800(Cpu& c) { enterPrivate(c, 0, [&] { return DynSap_RemoveEndpoints(incoming<DynSap*>(c.ecx), incoming<s32>(c.edx), incoming<Object_3*>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xC40800, "lanec_physics", "DynSap_RemoveEndpoints", enter_C40800},
+    {s32(game::exe::fn::other::BSP_DynSap_RemoveEndpoints_00C40800), "lanec_physics", "DynSap_RemoveEndpoints", enter_C40800},
 };
 const bool installed = install(rows);
 }  // namespace

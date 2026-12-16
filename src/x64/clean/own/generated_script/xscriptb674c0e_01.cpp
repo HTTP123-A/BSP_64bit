@@ -10,11 +10,11 @@ void LuaObject_SetStringField(LuaObject* self, Object_2* key, Object_3* value) {
     exe::lua_checkstack(self->words->field_4, 2);
     const s32 value_0 = key->field_0;
     s32 value_4 = key->field_4;
-    if (value_4 == 0) value_4 = 0x108ff2c;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_108FF2C;
     exe::function_A67A10(self->words->field_4, value_4, value_0);
     const s32 value_02 = value->field_0;
     s32 value_42 = value->field_4;
-    if (value_42 == 0) value_42 = 0x108ff2c;
+    if (value_42 == 0) value_42 = game::exe::var::data::data_108FF2C;
     exe::function_A67A10(self->words->field_4, value_42, value_02);
     exe::function_A67E10(self->words->field_4, self->index);
 }
@@ -22,7 +22,7 @@ void LuaObject_SetStringField(LuaObject* self, Object_2* key, Object_3* value) {
 // B678E0
 s32 LuaObject_GetByNativeString(LuaObject* self, s32 arg1, Object_5* object) {
     s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = 0x108ff2c;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_108FF2C;
     exe::LuaObject_GetByName(self, arg1, value_4);
     return arg1;
 }
@@ -180,12 +180,12 @@ LuaType* LuaType_ToName(LuaType* self, s32 type) {
 }
 
 x32::Rep rows[] = {
-    {0xB674C0, "auto_script", "LuaObject_SetStringField", GAME_MEMBER(LuaObject_SetStringField)},
-    {0xB678E0, "auto_script", "LuaObject_GetByNativeString", GAME_MEMBER(LuaObject_GetByNativeString)},
-    {0xB68130, "auto_script", "function_B68130", GAME_REGISTERS(function_B68130)},
-    {0xB68220, "auto_script", "function_B68220", GAME_REGISTERS(function_B68220)},
-    {0xB68340, "auto_script", "LuaFundamentals_Construct", GAME_MEMBER(LuaFundamentals_Construct)},
-    {0xB68460, "auto_script", "LuaType_ToName", GAME_REGISTERS(LuaType_ToName)},
+    {EXE_ROW(fn::script::BSP_LuaObject_SetStringField), "auto_script", "LuaObject_SetStringField", GAME_MEMBER(LuaObject_SetStringField)},
+    {EXE_ROW(fn::lua::byString), "auto_script", "LuaObject_GetByNativeString", GAME_MEMBER(LuaObject_GetByNativeString)},
+    {EXE_ROW(fn::script::fn_B68130), "auto_script", "function_B68130", GAME_REGISTERS(function_B68130)},
+    {EXE_ROW(fn::script::fn_B68220), "auto_script", "function_B68220", GAME_REGISTERS(function_B68220)},
+    {EXE_ROW(fn::script::LuaFundamentals_Construct), "auto_script", "LuaFundamentals_Construct", GAME_MEMBER(LuaFundamentals_Construct)},
+    {EXE_ROW(fn::script::LuaType_ToName), "auto_script", "LuaType_ToName", GAME_REGISTERS(LuaType_ToName)},
 };
 extern "C" const x32::Fn k3a_00B674C0 = GAME_MEMBER(LuaObject_SetStringField); extern "C" void k3_00B674C0(x32::Cpu& c) { k3a_00B674C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B678E0 = GAME_MEMBER(LuaObject_GetByNativeString); extern "C" void k3_00B678E0(x32::Cpu& c) { k3a_00B678E0(c); }   // K3 direct target

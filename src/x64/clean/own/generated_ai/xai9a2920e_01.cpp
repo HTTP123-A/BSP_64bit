@@ -9,7 +9,7 @@ namespace {
 s32 BotTaskCloseToShip_IsCommandStillValid(BotTaskCloseToShip* self) {
     auto* child_C = self->field_3F8.field_C.get();
     if (!child_C || callVirtual<s32>(child_C, 93) == 0) return 2;
-    if (callVirtual<s32>(self->field_3F8.field_C.get(), 93) == 0xe08fa8) {
+    if (callVirtual<s32>(self->field_3F8.field_C.get(), 93) == game::exe::var::script::setTurnsValue3) {
         auto* entityPose_40 = self->field_3F8.entityPose_40.get();
         u32 local[6]{};
         if (exe::CommandTarget_ResolveObject(callVirtual<CommandTarget*>(self->field_3F8.field_C.get(), 94, {local})) == entityPose_40) {
@@ -130,7 +130,7 @@ BotTaskCloseToShip* BotTaskCloseToShip_ConstructFromStream(BotTaskCloseToShip* s
     auto* botApproachCloseToShip = &self->field_3F8;
     exe::BotTaskCloseToShip_ConstructApproachBlockFromStream(botApproachCloseToShip, object->field_50, object2);
     auto* botStateRegistry = &self->field_448;
-    self->field_0 = 0xd1f4e8;
+    self->field_0 = game::exe::var::rdata::rdata_D1F4E8;
     botApproachCloseToShip->field_0 = kTable_BotTaskCloseToShip;
     botStateRegistry->profileWord00 = kTable_BotTaskCloseToShip_;
     exe::BotStateRegistry_ReadCurrent(botStateRegistry, &self->field_30C, object2);
@@ -161,18 +161,18 @@ void BotTaskDepthCharge_RegisterStateNames(BotTaskDepthCharge* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9A2920, "auto_ai", "BotTaskCloseToShip_IsCommandStillValid", GAME_MEMBER(BotTaskCloseToShip_IsCommandStillValid)},
-    {0x9A29F0, "auto_ai", "BotTaskCloseToShip_SelectState", GAME_MEMBER(BotTaskCloseToShip_SelectState)},
-    {0x9A2B00, "auto_ai", "BotTaskCloseToShip_Tick", GAME_MEMBER(BotTaskCloseToShip_Tick)},
-    {0x9A2BD0, "auto_ai", "BotTaskCloseToShip_StepResult", GAME_MEMBER(BotTaskCloseToShip_StepResult)},
-    {0x9A2C00, "auto_ai", "BotTaskCloseToShip_GetWaitValue", GAME_MEMBER(BotTaskCloseToShip_GetWaitValue)},
-    {0x9A2C50, "auto_ai", "BotApproachCloseToShip_Save", GAME_MEMBER(BotApproachCloseToShip_Save)},
-    {0x9A2CF0, "auto_ai", "BotTaskCloseToShip_Save", GAME_MEMBER(BotTaskCloseToShip_Save)},
-    {0x9A2D60, "auto_ai", "BotTaskCloseToShip_UpdateCruiseProfile", GAME_MEMBER(BotTaskCloseToShip_UpdateCruiseProfile)},
-    {0x9A2DF0, "auto_ai", "BotTaskCloseToShip_DestructBody", GAME_MEMBER(BotTaskCloseToShip_DestructBody)},
-    {0x9A2E50, "auto_ai", "BotTaskCloseToShip_ConstructFromStream", GAME_MEMBER(BotTaskCloseToShip_ConstructFromStream)},
-    {0x9A2F40, "auto_ai", "BotTask_MakeCloseToShip", GAME_REGISTERS(BotTask_MakeCloseToShip)},
-    {0x9A3090, "auto_ai", "BotTaskDepthCharge_RegisterStateNames", GAME_MEMBER(BotTaskDepthCharge_RegisterStateNames)},
+    {EXE_ROW(fn::ai::BotTaskCloseToShip_IsCommandStillValid), "auto_ai", "BotTaskCloseToShip_IsCommandStillValid", GAME_MEMBER(BotTaskCloseToShip_IsCommandStillValid)},
+    {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_SelectState), "auto_ai", "BotTaskCloseToShip_SelectState", GAME_MEMBER(BotTaskCloseToShip_SelectState)},
+    {EXE_ROW(fn::ai::BotTaskCloseToShip_Tick), "auto_ai", "BotTaskCloseToShip_Tick", GAME_MEMBER(BotTaskCloseToShip_Tick)},
+    {EXE_ROW(fn::ai::BotTaskCloseToShip_StepResult), "auto_ai", "BotTaskCloseToShip_StepResult", GAME_MEMBER(BotTaskCloseToShip_StepResult)},
+    {EXE_ROW(fn::ai::BotTaskCloseToShip_GetWaitValue), "auto_ai", "BotTaskCloseToShip_GetWaitValue", GAME_MEMBER(BotTaskCloseToShip_GetWaitValue)},
+    {EXE_ROW(fn::ships::BSP_BotApproachCloseToShip_Save), "auto_ai", "BotApproachCloseToShip_Save", GAME_MEMBER(BotApproachCloseToShip_Save)},
+    {EXE_ROW(fn::ai::BotTaskCloseToShip_Save), "auto_ai", "BotTaskCloseToShip_Save", GAME_MEMBER(BotTaskCloseToShip_Save)},
+    {EXE_ROW(fn::ai::BotTaskCloseToShip_UpdateCruiseProfile), "auto_ai", "BotTaskCloseToShip_UpdateCruiseProfile", GAME_MEMBER(BotTaskCloseToShip_UpdateCruiseProfile)},
+    {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_DestructBody), "auto_ai", "BotTaskCloseToShip_DestructBody", GAME_MEMBER(BotTaskCloseToShip_DestructBody)},
+    {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_ConstructFromStream), "auto_ai", "BotTaskCloseToShip_ConstructFromStream", GAME_MEMBER(BotTaskCloseToShip_ConstructFromStream)},
+    {EXE_ROW(fn::ships::BSP_BotTask_MakeCloseToShip), "auto_ai", "BotTask_MakeCloseToShip", GAME_REGISTERS(BotTask_MakeCloseToShip)},
+    {EXE_ROW(fn::ai::BSP_BotTaskDepthCharge_RegisterStateNames), "auto_ai", "BotTaskDepthCharge_RegisterStateNames", GAME_MEMBER(BotTaskDepthCharge_RegisterStateNames)},
 };
 extern "C" const x32::Fn k3a_009A29F0 = GAME_MEMBER(BotTaskCloseToShip_SelectState); extern "C" void k3_009A29F0(x32::Cpu& c) { k3a_009A29F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A2C50 = GAME_MEMBER(BotApproachCloseToShip_Save); extern "C" void k3_009A2C50(x32::Cpu& c) { k3a_009A2C50(c); }   // K3 direct target

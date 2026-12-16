@@ -1,0 +1,44 @@
+K3 scan of C:/BSP/laneAC_wt/src/x64 (rows on with the B10.16 replace.ini: 28943 addresses; rows any: 29641; leaf game functions 0)
+call sites by constant address in our C++: 16132; into C++ that is ON (C++ -> C++ through the dispatcher): 13745 sites, 4453 distinct targets
+by form: {'game.h': 13735, 'slot': 10}
+batch 1 (game.h form, one row on, one row text in clean/own, leaf, not hooked): 3012 sites, 1373 targets, 910 files
+not batch 1: {'row not written as GAME_*(F)': 5450, 'HOOKS.tsv': 3113, 'adapter names a game address with no exe.tsv name': 720, 'owner: the row o': 684, 'two or more rows on': 645, 'template F': 68, 'more than one row text': 37, 'not game.h form': 10, 'site outside K3_SITE_DIRS': 3}
+
+per module (C++ -> C++ sites: total game.h env slot):
+  generated_menu                             2891   2891      0      0
+  generated_script                           1286   1286      0      0
+  generated_scene                            1252   1252      0      0
+  generated_network                          1081   1081      0      0
+  generated_ai                               1047   1047      0      0
+  generated_render                            703    703      0      0
+  generated_effects                           596    596      0      0
+  generated_ships                             518    518      0      0
+  generated_mixed                             415    415      0      0
+  generated_mission                           378    378      0      0
+  generated_camera_and_input                  366    366      0      0
+  lanec_scene                                 301    301      0      0
+  lanec_shared                                276    276      0      0
+  generated_planes                            272    272      0      0
+  generated_ocean                             270    270      0      0
+  generated_save                              237    237      0      0
+  generated_sound                             231    231      0      0
+  lanec_menu                                  194    194      0      0
+  lanec_ai                                    185    185      0      0
+  lanec_script                                182    182      0      0
+  generated_weapons                           174    174      0      0
+  lanec_weapons                               166    166      0      0
+  lanec_network                               130    130      0      0
+  lanec_ships                                 126    126      0      0
+  lanec_planes                                120    120      0      0
+  lanec_render                                 77     77      0      0
+  lanec_camera_and_input                       46     46      0      0
+  lanec_mission                                43     43      0      0
+  lanec_effects                                42     42      0      0
+  lanec_physics                                41     41      0      0
+  lanec_sound                                  28     28      0      0
+  menu                                         21     21      0      0
+  generated_physics                            20     20      0      0
+  lanec_save                                   15     15      0      0
+  legacy                                       10      0      0     10
+  weapons                                       3      3      0      0
+  lanec_ocean                                   2      2      0      0

@@ -5,6 +5,6 @@
 namespace game::h5019d0 {
 
 namespace exe {
-inline s32 ReserveNativeLoadingWorkItems(Word self, Word a1) { return callVia<s32>(k3_005018A0, 0x5018A0, self, {a1}); }
+inline s32 ReserveNativeLoadingWorkItems(Word self, Word a1) { return callVia<s32>(k3_005018A0, game::exe::fn::other::BSP_ReserveNativeLoadingWorkItems, self, {a1}); }
 }
 }

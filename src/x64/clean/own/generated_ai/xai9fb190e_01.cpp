@@ -388,7 +388,7 @@ void BotApproach_RefreshPathLeg(BotApproach* self, float d, BotPathLegManager* p
     if (d >= 0.0f && 3e+03f > d) {
         auto* child_4 = self->field_4.get();
         exe::BotPathLegManager_Register(exe::BotPathLegManager_Get(point), child_4, point);
-        self->field_28 = exe::Math_InterpolateClamped(1.2e+03f, 1.0f, 0x453b8000, 0, d);
+        self->field_28 = exe::Math_InterpolateClamped(1.2e+03f, 1.0f, s32(floatBits(3e+03f)), 0, d);
         return;
     }
     auto* child_42 = self->field_4.get();
@@ -510,7 +510,7 @@ void PilotBot_OpportunisticRocketTick(PilotBot* self, s32 arg1) {
         local4.field_0 = vector3f.field_4;
         const double value3 = double(s32(bitsOf(object->items_4[7])));
         at<double>(&local, 0) = vector3f.field_0;
-        local2.field_4 = exe::Math_InterpolateClamped(0, 0x3f28f5c3, float(value3), 1.0f, float(value2));
+        local2.field_4 = exe::Math_InterpolateClamped(0, s32(floatBits(0.66f)), float(value3), 1.0f, float(value2));
         const double value4 = at<double>(&local, 0);
         const double value_06 = local4.field_0;
         local.field_0 = float(value4 * value4 + value_06 * value_06);
@@ -538,18 +538,18 @@ void PilotBot_OpportunisticRocketTick(PilotBot* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9FB190, "auto_ai", "BotApproachTargetRef_BindTarget", GAME_MEMBER(BotApproachTargetRef_BindTarget)},
-    {0x9FB200, "auto_ai", "BotApproachTargetRef_Construct", GAME_MEMBER(BotApproachTargetRef_Construct)},
-    {0x9FB3E0, "auto_ai", "BotApproachTargetRef_ConstructFromStream", GAME_MEMBER(BotApproachTargetRef_ConstructFromStream)},
-    {0x9FB5E0, "auto_ai", "BotApproachTargetRef_SetTarget", GAME_MEMBER(BotApproachTargetRef_SetTarget)},
-    {0x9FB700, "auto_ai", "PilotBot_PitchForAltitude", GAME_MEMBER(PilotBot_PitchForAltitude)},
-    {0x9FB800, "auto_ai", "PilotBot_CommandPitchFromAltitude", GAME_MEMBER(PilotBot_CommandPitchFromAltitude)},
-    {0x9FBA50, "auto_ai", "PilotBot_CommandCruiseAltitude", GAME_MEMBER(PilotBot_CommandCruiseAltitude)},
-    {0x9FC000, "auto_ai", "BotPathLegManager_Register", GAME_MEMBER(BotPathLegManager_Register)},
-    {0x9FC1C0, "auto_ai", "BotPathLegManager_Remove", GAME_MEMBER(BotPathLegManager_Remove)},
-    {0x9FCEF0, "auto_ai", "PilotBot_OpportunisticRocketConstruct", GAME_MEMBER(PilotBot_OpportunisticRocketConstruct)},
-    {0x9FD050, "auto_ai", "BotApproach_RefreshPathLeg", GAME_MEMBER(BotApproach_RefreshPathLeg)},
-    {0x9FD0E0, "auto_ai", "PilotBot_OpportunisticRocketTick", GAME_MEMBER(PilotBot_OpportunisticRocketTick)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_BindTarget), "auto_ai", "BotApproachTargetRef_BindTarget", GAME_MEMBER(BotApproachTargetRef_BindTarget)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_Construct), "auto_ai", "BotApproachTargetRef_Construct", GAME_MEMBER(BotApproachTargetRef_Construct)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_ConstructFromStream), "auto_ai", "BotApproachTargetRef_ConstructFromStream", GAME_MEMBER(BotApproachTargetRef_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BSP_BotApproachTargetRef_SetTarget), "auto_ai", "BotApproachTargetRef_SetTarget", GAME_MEMBER(BotApproachTargetRef_SetTarget)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_PitchForAltitude), "auto_ai", "PilotBot_PitchForAltitude", GAME_MEMBER(PilotBot_PitchForAltitude)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_CommandPitchFromAltitude), "auto_ai", "PilotBot_CommandPitchFromAltitude", GAME_MEMBER(PilotBot_CommandPitchFromAltitude)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_CommandCruiseAltitude), "auto_ai", "PilotBot_CommandCruiseAltitude", GAME_MEMBER(PilotBot_CommandCruiseAltitude)},
+    {EXE_ROW(fn::other::BSP_BotPathLegManager_Register), "auto_ai", "BotPathLegManager_Register", GAME_MEMBER(BotPathLegManager_Register)},
+    {EXE_ROW(fn::other::BSP_BotPathLegManager_Remove), "auto_ai", "BotPathLegManager_Remove", GAME_MEMBER(BotPathLegManager_Remove)},
+    {EXE_ROW(fn::weapons::BSP_PilotBot_OpportunisticRocketConstruct), "auto_ai", "PilotBot_OpportunisticRocketConstruct", GAME_MEMBER(PilotBot_OpportunisticRocketConstruct)},
+    {EXE_ROW(fn::other::BSP_BotApproach_RefreshPathLeg), "auto_ai", "BotApproach_RefreshPathLeg", GAME_MEMBER(BotApproach_RefreshPathLeg)},
+    {EXE_ROW(fn::weapons::BSP_PilotBot_OpportunisticRocketTick), "auto_ai", "PilotBot_OpportunisticRocketTick", GAME_MEMBER(PilotBot_OpportunisticRocketTick)},
 };
 extern "C" const x32::Fn k3a_009FB190 = GAME_MEMBER(BotApproachTargetRef_BindTarget); extern "C" void k3_009FB190(x32::Cpu& c) { k3a_009FB190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FB3E0 = GAME_MEMBER(BotApproachTargetRef_ConstructFromStream); extern "C" void k3_009FB3E0(x32::Cpu& c) { k3a_009FB3E0(c); }   // K3 direct target

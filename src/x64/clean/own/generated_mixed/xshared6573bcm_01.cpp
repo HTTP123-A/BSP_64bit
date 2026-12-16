@@ -18,7 +18,7 @@ void enter_6573BC(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x6573BC, "auto_mixed", "sub_6573BC", enter_6573BC},
+    {s32(game::exe::fn::shared::fn_6573BC), "auto_mixed", "sub_6573BC", enter_6573BC},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -8,7 +8,7 @@ namespace {
 // A99710
 // to polish: 3 places without a name
 String* JoystickInputDevice_ControlName(JoystickInputDevice* self, String* string, s32 arg2) {
-    exe::NativeString_Assign(string, 0xce3a0c);
+    exe::NativeString_Assign(string, s32(game::exe::var::strings::empty));
     const s32 value = arg2 * 3;
     auto* object = as<Object_5>(advance(self, value * 4 + 668));
     if (at<s32>(self, value * 4 + 668) == 0) return string;
@@ -251,11 +251,11 @@ JoystickInputDevice* JoystickInputDevice_Construct(JoystickInputDevice* self, Ob
             do {
                 effectKind2 = self->effectKind;
                 if (effectKind2 == 0) {
-                    value9 = 0xd78f5c;
+                    value9 = game::exe::var::rdata::rdata_D78F5C;
                 }
                 else {
                     if (effectKind2 != 1) break;
-                    value9 = 0xd78f6c;
+                    value9 = game::exe::var::rdata::rdata_D78F6C;
                 }
                 callInterface((*p).get(), 18, {value9, &local3.field_18, object6, 0});
             } while (false);
@@ -334,18 +334,18 @@ void MouseInput_SetCooperativeLevel_Provisional(MouseInput* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xA99710, "auto_camera_and_input", "JoystickInputDevice_ControlName", GAME_MEMBER(JoystickInputDevice_ControlName)},
-    {0xA99920, "auto_camera_and_input", "JoystickInputDevice_ObjectCallbackA", GAME_STDCALL(JoystickInputDevice_ObjectCallbackA)},
-    {0xA99940, "auto_camera_and_input", "JoystickInputDevice_Construct", GAME_MEMBER(JoystickInputDevice_Construct)},
-    {0xA99E90, "auto_camera_and_input", "MouseDevice_UpdateButtonHistory", GAME_MEMBER(MouseDevice_UpdateButtonHistory)},
-    {0xA99F10, "auto_camera_and_input", "native_mouse_accumulated_x", GAME_MEMBER(native_mouse_accumulated_x)},
-    {0xA99F20, "auto_camera_and_input", "native_mouse_accumulated_y", GAME_MEMBER(native_mouse_accumulated_y)},
-    {0xA99F30, "auto_camera_and_input", "native_mouse_accumulated_z", GAME_MEMBER(native_mouse_accumulated_z)},
-    {0xA99F40, "auto_camera_and_input", "set_native_mouse_accumulated_x", GAME_MEMBER(set_native_mouse_accumulated_x)},
-    {0xA99F50, "auto_camera_and_input", "set_native_mouse_accumulated_y", GAME_MEMBER(set_native_mouse_accumulated_y)},
-    {0xA99F60, "auto_camera_and_input", "set_native_mouse_accumulated_z", GAME_MEMBER(set_native_mouse_accumulated_z)},
-    {0xA9A100, "auto_camera_and_input", "native_mouse_device_name", GAME_STDCALL(native_mouse_device_name)},
-    {0xA9A140, "auto_camera_and_input", "MouseInput_SetCooperativeLevel_Provisional", GAME_MEMBER(MouseInput_SetCooperativeLevel_Provisional)},
+    {EXE_ROW(fn::camera_and_input::JoystickInputDevice_ControlName), "auto_camera_and_input", "JoystickInputDevice_ControlName", GAME_MEMBER(JoystickInputDevice_ControlName)},
+    {EXE_ROW(fn::camera::BSP_JoystickInputDevice_ObjectCallbackA), "auto_camera_and_input", "JoystickInputDevice_ObjectCallbackA", GAME_STDCALL(JoystickInputDevice_ObjectCallbackA)},
+    {EXE_ROW(fn::camera::BSP_JoystickInputDevice_Construct), "auto_camera_and_input", "JoystickInputDevice_Construct", GAME_MEMBER(JoystickInputDevice_Construct)},
+    {EXE_ROW(fn::mouse::updateButtonHistory), "auto_camera_and_input", "MouseDevice_UpdateButtonHistory", GAME_MEMBER(MouseDevice_UpdateButtonHistory)},
+    {EXE_ROW(fn::camera_and_input::native_mouse_accumulated_x), "auto_camera_and_input", "native_mouse_accumulated_x", GAME_MEMBER(native_mouse_accumulated_x)},
+    {EXE_ROW(fn::camera_and_input::native_mouse_accumulated_y), "auto_camera_and_input", "native_mouse_accumulated_y", GAME_MEMBER(native_mouse_accumulated_y)},
+    {EXE_ROW(fn::camera_and_input::native_mouse_accumulated_z), "auto_camera_and_input", "native_mouse_accumulated_z", GAME_MEMBER(native_mouse_accumulated_z)},
+    {EXE_ROW(fn::camera_and_input::set_native_mouse_accumulated_x), "auto_camera_and_input", "set_native_mouse_accumulated_x", GAME_MEMBER(set_native_mouse_accumulated_x)},
+    {EXE_ROW(fn::camera_and_input::set_native_mouse_accumulated_y), "auto_camera_and_input", "set_native_mouse_accumulated_y", GAME_MEMBER(set_native_mouse_accumulated_y)},
+    {EXE_ROW(fn::camera_and_input::set_native_mouse_accumulated_z), "auto_camera_and_input", "set_native_mouse_accumulated_z", GAME_MEMBER(set_native_mouse_accumulated_z)},
+    {EXE_ROW(fn::camera_and_input::native_mouse_device_name), "auto_camera_and_input", "native_mouse_device_name", GAME_STDCALL(native_mouse_device_name)},
+    {EXE_ROW(fn::camera_and_input::MouseInput_SetCooperativeLevel_Provisional), "auto_camera_and_input", "MouseInput_SetCooperativeLevel_Provisional", GAME_MEMBER(MouseInput_SetCooperativeLevel_Provisional)},
 };
 extern "C" const x32::Fn k3a_00A99940 = GAME_MEMBER(JoystickInputDevice_Construct); extern "C" void k3_00A99940(x32::Cpu& c) { k3a_00A99940(c); }   // K3 direct target
 const bool installed = install(rows);

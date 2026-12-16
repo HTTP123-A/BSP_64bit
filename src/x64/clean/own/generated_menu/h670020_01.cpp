@@ -173,7 +173,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                                         length5 = string.length;
                                     }
                                 } while (false);
-                                reverseFindAnyByte2 = exe::NativeString_ReverseFindAnyByte(&string, 0xcf100c, 0x7fffffff);
+                                reverseFindAnyByte2 = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CF100C), 0x7fffffff);
                                 value15 = length5 - reverseFindAnyByte2;
                                 if (u32(value15 - 1) > 2u) {
                                     callVirtual(pointer<void>(at<s32>(&self->field_8C, at<s32>(&string, 8) * 4 + 16)), 13, {0});
@@ -232,7 +232,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                                         length4 = string.length;
                                     }
                                 } while (false);
-                                reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, 0xcf100c, 0x7fffffff);
+                                reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CF100C), 0x7fffffff);
                                 value11 = length4 - reverseFindAnyByte;
                                 if (u32(value11 - 1) > 2u) {
                                     callVirtual(pointer<void>(at<s32>(&self->field_8C, at<s32>(&string, 8) * 4 + 16)), 13, {0});
@@ -470,7 +470,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                                     length9 = string.length;
                                 }
                             } while (false);
-                            reverseFindAnyByte5 = exe::NativeString_ReverseFindAnyByte(&string, 0xcf100c, 0x7fffffff);
+                            reverseFindAnyByte5 = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CF100C), 0x7fffffff);
                             value25 = length9 - reverseFindAnyByte5;
                             if (u32(value25 - 1) > 2u) {
                                 callVirtual(pointer<void>(at<s32>(&self->field_8C, at<s32>(&string, 8) * 4 + 16)), 13, {0});
@@ -529,7 +529,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                                     length8 = string.length;
                                 }
                             } while (false);
-                            reverseFindAnyByte4 = exe::NativeString_ReverseFindAnyByte(&string, 0xcf100c, 0x7fffffff);
+                            reverseFindAnyByte4 = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CF100C), 0x7fffffff);
                             value23 = length8 - reverseFindAnyByte4;
                             if (u32(value23 - 1) > 2u) {
                                 callVirtual(pointer<void>(at<s32>(&self->field_8C, at<s32>(&string, 8) * 4 + 16)), 13, {0});
@@ -581,7 +581,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                                 length6 = string.length;
                             }
                         } while (false);
-                        reverseFindAnyByte3 = exe::NativeString_ReverseFindAnyByte(&string, 0xcf100c, 0x7fffffff);
+                        reverseFindAnyByte3 = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CF100C), 0x7fffffff);
                         value19 = length6 - reverseFindAnyByte3;
                         if (u32(value19 - 1) > 2u) {
                             callVirtual(pointer<void>(at<s32>(&self->field_8C, at<s32>(&string, 8) * 4 + 16)), 13, {0});
@@ -930,8 +930,8 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                     callVirtual(self->guiWidget_134.get(), 13 /* SetVisible */, {1});
                     auto* guiWidget_134 = self->guiWidget_134.get();
                     string.length = bitsOf((1.0f - local2.field_48) * 0.5f);
-                    exe::GuiWidget_SetQuadFloats(guiWidget_134, string.length, 0x3f49096c, 0, 1.0f);
-                    callVirtual(self->guiWidget_134.get(), 19 /* SetAlpha */, {0x3ecccccd});
+                    exe::GuiWidget_SetQuadFloats(guiWidget_134, string.length, s32(floatBits(0.7853f)), 0, 1.0f);
+                    callVirtual(self->guiWidget_134.get(), 19 /* SetAlpha */, {s32(floatBits(0.4f))});
                 }
                 if (local2.field_2.field_3 == 0) {
                     leave6 = true;
@@ -940,9 +940,9 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                 callVirtual(self->guiWidget_130.get(), 13 /* SetVisible */, {1});
                 auto* guiWidget_1302 = self->guiWidget_130.get();
                 string.length = bitsOf((1.0f - local2.field_40) * 0.5f);
-                exe::GuiWidget_SetQuadFloats(guiWidget_1302, string.length, 0x407b50b1, 0, 1.0f);
+                exe::GuiWidget_SetQuadFloats(guiWidget_1302, string.length, s32(floatBits(3.9268f)), 0, 1.0f);
                 guiWidget_130 = self->guiWidget_130.get();
-                callVirtual(guiWidget_130, 19 /* SetAlpha */, {0x3ecccccd});
+                callVirtual(guiWidget_130, 19 /* SetAlpha */, {s32(floatBits(0.4f))});
                 leave6 = true;
                 break;
             }
@@ -974,7 +974,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
         if (!leave6) {
             exe::GuiWidget_SetQuadFloats(self->guiWidget_12C, length11, 0, 0, 1.0f);
             guiWidget_130 = self->guiWidget_12C.get();
-            callVirtual(guiWidget_130, 19 /* SetAlpha */, {0x3ecccccd});
+            callVirtual(guiWidget_130, 19 /* SetAlpha */, {s32(floatBits(0.4f))});
         }
         exe::function_5A0B80(&local2.field_4C);
         if (self->field_34C != 0) {
@@ -1029,7 +1029,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x670020, "auto_menu", "HudSupportManagerScreen_RefreshView", GAME_MEMBER(HudSupportManagerScreen_RefreshView)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_RefreshView), "auto_menu", "HudSupportManagerScreen_RefreshView", GAME_MEMBER(HudSupportManagerScreen_RefreshView)},
 };
 const bool installed = install(rows);
 }  // namespace

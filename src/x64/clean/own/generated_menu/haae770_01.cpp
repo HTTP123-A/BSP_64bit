@@ -111,7 +111,7 @@ void GuiMovie_LoadedHook(GuiMovie* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAAE770, "auto_menu", "GuiMovie_LoadedHook", GAME_MEMBER(GuiMovie_LoadedHook)},
+    {EXE_ROW(fn::menu::GuiMovie_LoadedHook), "auto_menu", "GuiMovie_LoadedHook", GAME_MEMBER(GuiMovie_LoadedHook)},
 };
 const bool installed = install(rows);
 }  // namespace

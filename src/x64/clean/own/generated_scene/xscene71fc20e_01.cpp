@@ -13,7 +13,7 @@ Vec3Vector* function_71FC20(DirectorPathObject* self) {
 // 71FC40
 bool DirectorPathObject_IsAttached(DirectorPathObject* self) {
     auto* child_4 = self->cursor18.field_4.get();
-    if (!child_4) return self == pointer<DirectorPathObject>(0xFFFFFFC0);
+    if (!child_4) return self == pointer<DirectorPathObject>(u32(-64));
     return callVirtual<Vec3Vector*>(child_4, 9) == &self->field_40;
 }
 
@@ -77,7 +77,7 @@ s32 function_722840(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 6)));
@@ -296,7 +296,7 @@ void function_725C50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -311,23 +311,23 @@ void function_725CC0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x71FC20, "auto_scene", "function_71FC20", GAME_MEMBER(function_71FC20)},
-    {0x71FC40, "auto_scene", "DirectorPathObject_IsAttached", GAME_MEMBER(DirectorPathObject_IsAttached)},
-    {0x71FC70, "auto_scene", "DirectorPathObject_Destruct", GAME_MEMBER(DirectorPathObject_Destruct)},
-    {0x71FD10, "auto_scene", "DirectorPathObject_CopyFrom", GAME_MEMBER(DirectorPathObject_CopyFrom)},
-    {0x722840, "auto_scene", "function_722840", GAME_MEMBER(function_722840)},
-    {0x723030, "auto_scene", "GeomMeshElement_RootBoxCentre", GAME_MEMBER(GeomMeshElement_RootBoxCentre)},
-    {0x7240E0, "auto_scene", "GeomMeshPart_BuildTreeNode", GAME_MEMBER(GeomMeshPart_BuildTreeNode)},
-    {0x725620, "auto_scene", "function_725620", GAME_MEMBER(function_725620)},
-    {0x725730, "auto_scene", "function_725730", GAME_MEMBER(function_725730)},
-    {0x725B40, "auto_scene", "function_725B40", GAME_MEMBER(function_725B40)},
-    {0x725C50, "auto_scene", "function_725C50", GAME_STDCALL(function_725C50)},
-    {0x725CC0, "auto_scene", "function_725CC0", GAME_STDCALL(function_725CC0)},
+    {EXE_ROW(fn::scene::function_71FC20), "auto_scene", "function_71FC20", GAME_MEMBER(function_71FC20)},
+    {EXE_ROW(fn::scene::DirectorPathObject_IsAttached), "auto_scene", "DirectorPathObject_IsAttached", GAME_MEMBER(DirectorPathObject_IsAttached)},
+    {EXE_ROW(fn::scene::DirectorPathObject_Destruct), "auto_scene", "DirectorPathObject_Destruct", GAME_MEMBER(DirectorPathObject_Destruct)},
+    {EXE_ROW(fn::scene::DirectorPathObject_CopyFrom), "auto_scene", "DirectorPathObject_CopyFrom", GAME_MEMBER(DirectorPathObject_CopyFrom)},
+    {EXE_ROW(fn::scene::fn_722840), "auto_scene", "function_722840", GAME_MEMBER(function_722840)},
+    {EXE_ROW(fn::models::BSP_GeomMeshElement_RootBoxCentre), "auto_scene", "GeomMeshElement_RootBoxCentre", GAME_MEMBER(GeomMeshElement_RootBoxCentre)},
+    {EXE_ROW(fn::models::BSP_GeomMeshPart_BuildTreeNode), "auto_scene", "GeomMeshPart_BuildTreeNode", GAME_MEMBER(GeomMeshPart_BuildTreeNode)},
+    {EXE_ROW(fn::scene::fn_725620), "auto_scene", "function_725620", GAME_MEMBER(function_725620)},
+    {EXE_ROW(fn::scene::fn_725730), "auto_scene", "function_725730", GAME_MEMBER(function_725730)},
+    {EXE_ROW(fn::scene::fn_725B40), "auto_scene", "function_725B40", GAME_MEMBER(function_725B40)},
+    {EXE_ROW(fn::scene::fn_725C50), "auto_scene", "function_725C50", GAME_STDCALL(function_725C50)},
+    {EXE_ROW(fn::scene::fn_725CC0), "auto_scene", "function_725CC0", GAME_STDCALL(function_725CC0)},
 };
 extern "C" const x32::Fn k3a_00722840 = GAME_MEMBER(function_722840); extern "C" void k3_00722840(x32::Cpu& c) { k3a_00722840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00725620 = GAME_MEMBER(function_725620); extern "C" void k3_00725620(x32::Cpu& c) { k3a_00725620(c); }   // K3 direct target

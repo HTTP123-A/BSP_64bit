@@ -7,6 +7,6 @@
 namespace game::xsounda86670e {
 
 namespace exe {
-inline s32 DialogTable_FindRecordByName(Word self, Word a1) { return callVia<s32>(k3_00A865F0, 0xA865F0, self, {a1}); }
+inline s32 DialogTable_FindRecordByName(Word self, Word a1) { return callVia<s32>(k3_00A865F0, game::exe::fn::other::BSP_DialogTable_FindRecordByName, self, {a1}); }
 }
 }

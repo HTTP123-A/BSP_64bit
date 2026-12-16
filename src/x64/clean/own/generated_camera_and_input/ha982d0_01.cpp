@@ -4,7 +4,7 @@
 namespace game::ha982d0 {
 namespace {
 // A982D0
-constexpr u32 kIID_IDirectInput8A = 0xD78D8C;
+constexpr u32 kIID_IDirectInput8A = game::exe::var::rdata::rdata_D78D8C;
 constexpr s32 kGamePads = 4;
 
 InputDeviceManager* InputDeviceManager_Construct(InputDeviceManager* self) {
@@ -25,7 +25,7 @@ InputDeviceManager* InputDeviceManager_Construct(InputDeviceManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA982D0, "auto_camera_and_input", "InputDeviceManager_Construct", GAME_MEMBER(InputDeviceManager_Construct)},
+    {EXE_ROW(fn::camera::BSP_InputDeviceManager_Construct), "auto_camera_and_input", "InputDeviceManager_Construct", GAME_MEMBER(InputDeviceManager_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

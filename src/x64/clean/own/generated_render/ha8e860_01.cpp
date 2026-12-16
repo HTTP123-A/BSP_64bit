@@ -31,7 +31,7 @@ void DirectionalShadowOwner_RenderGroundOrthoView(DirectionalShadowOwner* self, 
 }
 
 x32::Rep rows[] = {
-    {0xA8E860, "auto_render", "DirectionalShadowOwner_RenderGroundOrthoView", GAME_MEMBER(DirectionalShadowOwner_RenderGroundOrthoView)},
+    {EXE_ROW(fn::render::BSP_DirectionalShadowOwner_RenderGroundOrthoView), "auto_render", "DirectionalShadowOwner_RenderGroundOrthoView", GAME_MEMBER(DirectionalShadowOwner_RenderGroundOrthoView)},
 };
 const bool installed = install(rows);
 }  // namespace

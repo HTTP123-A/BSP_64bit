@@ -17,7 +17,7 @@ void enter_6DEEC0(Cpu& c) {
     eax = memory<u32>(ecx + eax * 4 + 0x1AC);
     if (eax == 8) goto at6DEEE2;
     word4 = eax;
-    enter(c, entry - 4, 0x927F10u, 0x6DEED9u);  // PartySlot_IsAiHeld
+    enter(c, entry - 4, game::exe::fn::entity::isComputerPlayer, game::exe::fn::planes::BSP_PilotBot_PartySlotAiControlled + 0x19);  // PartySlot_IsAiHeld
     if (u8(eax) != 0) goto at6DEEE2;
     eax = 0;
     c.esp = entry + 8; return;
@@ -27,7 +27,7 @@ at6DEEE2:
 }
 
 x32::Rep rows[] = {
-    {0x6DEEC0, "auto_ai", "PilotBot_PartySlotAiControlled", enter_6DEEC0},
+    {s32(game::exe::fn::planes::BSP_PilotBot_PartySlotAiControlled), "auto_ai", "PilotBot_PartySlotAiControlled", enter_6DEEC0},
 };
 const bool installed = install(rows);
 }  // namespace

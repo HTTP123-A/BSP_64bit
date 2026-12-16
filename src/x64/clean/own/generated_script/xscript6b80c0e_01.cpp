@@ -11,7 +11,7 @@ void LuaMachine_PushBoolean(LuaMachine* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6B80C0, "auto_script", "LuaMachine_PushBoolean", GAME_MEMBER(LuaMachine_PushBoolean)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_PushBoolean), "auto_script", "LuaMachine_PushBoolean", GAME_MEMBER(LuaMachine_PushBoolean)},
 };
 extern "C" const x32::Fn k3a_006B80C0 = GAME_MEMBER(LuaMachine_PushBoolean); extern "C" void k3_006B80C0(x32::Cpu& c) { k3a_006B80C0(c); }   // K3 direct target
 const bool installed = install(rows);

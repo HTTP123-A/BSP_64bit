@@ -41,7 +41,7 @@ void Shipyard_LaunchSlot(Shipyard* self, s32 peer, s32 number, bool withTarget) 
 }
 
 x32::Rep rows[] = {
-    {0x846D90, "auto_ships", "Shipyard_LaunchSlot", GAME_MEMBER(Shipyard_LaunchSlot)},
+    {EXE_ROW(fn::shipyard::launchSlot), "auto_ships", "Shipyard_LaunchSlot", GAME_MEMBER(Shipyard_LaunchSlot)},
 };
 const bool installed = install(rows);
 }  // namespace

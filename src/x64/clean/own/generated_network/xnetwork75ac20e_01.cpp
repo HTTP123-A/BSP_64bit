@@ -142,18 +142,18 @@ SessionMessage* SessionMessage_LANDINGSHIP_STARTLANDING_ConstructForRead(Session
 }
 
 x32::Rep rows[] = {
-    {0x75AC20, "auto_network", "SessionMessage_PLANE_HIT_IsType", GAME_STDCALL(SessionMessage_PLANE_HIT_IsType)},
-    {0x75AC50, "auto_network", "SessionMessage_PLANE_PCMDLASTTIME_ConstructForRead", GAME_MEMBER(SessionMessage_PLANE_PCMDLASTTIME_ConstructForRead)},
-    {0x75AC90, "auto_network", "is_type_cc_49_46", GAME_STDCALL(is_type_cc_49_46)},
-    {0x75AD30, "auto_network", "SessionMessage_PLANESQUADRON_ATTACKRUN_ConstructForRead", GAME_MEMBER(SessionMessage_PLANESQUADRON_ATTACKRUN_ConstructForRead)},
-    {0x75AD60, "auto_network", "LeaderPromotionMessage_ConstructZero", GAME_MEMBER(LeaderPromotionMessage_ConstructZero)},
-    {0x75ADA0, "auto_network", "LeaderPromotionMessage_AcceptsType", GAME_STDCALL(LeaderPromotionMessage_AcceptsType)},
-    {0x75ADE0, "auto_network", "SessionMessage_SUBMARINE_DIP_RISE_ConstructForRead", GAME_MEMBER(SessionMessage_SUBMARINE_DIP_RISE_ConstructForRead)},
-    {0x75AE10, "auto_network", "SessionMessage_SUBMARINE_DIP_RISE_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_SUBMARINE_DIP_RISE_SYNC_ConstructForRead)},
-    {0x75AE50, "auto_network", "SessionMessage_SUBMARINE_DIP_RISE_SYNC_IsType", GAME_STDCALL(SessionMessage_SUBMARINE_DIP_RISE_SYNC_IsType)},
-    {0x75AEA0, "auto_network", "SessionMessage_GRND_VEHICLE_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_GRND_VEHICLE_SYNC_ConstructForRead)},
-    {0x75AED0, "auto_network", "SessionMessage_LANDFORT_EFFECT_ConstructForRead", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_ConstructForRead)},
-    {0x75AF00, "auto_network", "SessionMessage_LANDINGSHIP_STARTLANDING_ConstructForRead", GAME_MEMBER(SessionMessage_LANDINGSHIP_STARTLANDING_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_HIT_IsType), "auto_network", "SessionMessage_PLANE_HIT_IsType", GAME_STDCALL(SessionMessage_PLANE_HIT_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_PCMDLASTTIME_ConstructForRe), "auto_network", "SessionMessage_PLANE_PCMDLASTTIME_ConstructForRead", GAME_MEMBER(SessionMessage_PLANE_PCMDLASTTIME_ConstructForRead)},
+    {EXE_ROW(fn::network::is_type_cc_49_46), "auto_network", "is_type_cc_49_46", GAME_STDCALL(is_type_cc_49_46)},
+    {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_ATTACKRUN_Construct), "auto_network", "SessionMessage_PLANESQUADRON_ATTACKRUN_ConstructForRead", GAME_MEMBER(SessionMessage_PLANESQUADRON_ATTACKRUN_ConstructForRead)},
+    {EXE_ROW(fn::network::LeaderPromotionMessage_ConstructZero), "auto_network", "LeaderPromotionMessage_ConstructZero", GAME_MEMBER(LeaderPromotionMessage_ConstructZero)},
+    {EXE_ROW(fn::network::LeaderPromotionMessage_AcceptsType), "auto_network", "LeaderPromotionMessage_AcceptsType", GAME_STDCALL(LeaderPromotionMessage_AcceptsType)},
+    {EXE_ROW(fn::network::SessionMessage_SUBMARINE_DIP_RISE_ConstructForRe), "auto_network", "SessionMessage_SUBMARINE_DIP_RISE_ConstructForRead", GAME_MEMBER(SessionMessage_SUBMARINE_DIP_RISE_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_SUBMARINE_DIP_RISE_SYNC_Construct), "auto_network", "SessionMessage_SUBMARINE_DIP_RISE_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_SUBMARINE_DIP_RISE_SYNC_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_SUBMARINE_DIP_RISE_SYNC_IsType), "auto_network", "SessionMessage_SUBMARINE_DIP_RISE_SYNC_IsType", GAME_STDCALL(SessionMessage_SUBMARINE_DIP_RISE_SYNC_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_GRND_VEHICLE_SYNC_ConstructForRea), "auto_network", "SessionMessage_GRND_VEHICLE_SYNC_ConstructForRead", GAME_MEMBER(SessionMessage_GRND_VEHICLE_SYNC_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_LANDFORT_EFFECT_ConstructForRead), "auto_network", "SessionMessage_LANDFORT_EFFECT_ConstructForRead", GAME_MEMBER(SessionMessage_LANDFORT_EFFECT_ConstructForRead)},
+    {EXE_ROW(fn::network::SessionMessage_LANDINGSHIP_STARTLANDING_Construc), "auto_network", "SessionMessage_LANDINGSHIP_STARTLANDING_ConstructForRead", GAME_MEMBER(SessionMessage_LANDINGSHIP_STARTLANDING_ConstructForRead)},
 };
 const bool installed = install(rows);
 }  // namespace

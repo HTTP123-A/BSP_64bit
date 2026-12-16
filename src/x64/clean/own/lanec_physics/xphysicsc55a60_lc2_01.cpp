@@ -111,7 +111,7 @@ Object_2* Dyn_SAPBroadPhaseManager_vslot0(SAPBroadPhaseManager_Dyn* self, DynSap
 }
 
 x32::Rep rows[] = {
-    {0xC55A60, "lanec_physics", "Dyn_SAPBroadPhaseManager_vslot0", GAME_MEMBER(Dyn_SAPBroadPhaseManager_vslot0)},
+    {EXE_ROW(fn::physics::Dyn_SAPBroadPhaseManager_vslot0), "lanec_physics", "Dyn_SAPBroadPhaseManager_vslot0", GAME_MEMBER(Dyn_SAPBroadPhaseManager_vslot0)},
 };
 const bool installed = install(rows);
 }  // namespace

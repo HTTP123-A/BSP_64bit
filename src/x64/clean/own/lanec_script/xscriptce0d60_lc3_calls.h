@@ -4,7 +4,7 @@
 #include "xscriptce0d60_lc3_types.h"
 
 namespace game::xscriptce0d60_lc3 {
-inline String& g_108FF24 = global<String>(0x108FF24);
+inline String& g_108FF24 = global<String>(game::exe::var::data::data_108FF24);
 namespace exe {
 
 }

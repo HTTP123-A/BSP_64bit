@@ -61,7 +61,7 @@ void BitCursor_AllocateByteLengthString(BitCursor* self, Ref<Object_10>* to) {
 
 // 9F6D80
 bool Command_IsOrdnanceAttackClass(s32 arg1) {
-    if (arg1 != 0xe08f28 && arg1 != 0xe08f30 && arg1 != 0xe08f20 && arg1 != 0xe08f18 && arg1 != 0xe08f50 && arg1 != 0xe08f48 && arg1 != 0xe08f38) {
+    if (arg1 != game::exe::var::ai::cmdBombDive && arg1 != game::exe::var::ai::cmdBombKamikaze && arg1 != game::exe::var::ai::cmdBomb && arg1 != game::exe::var::ai::withValue && arg1 != game::exe::var::ai::withValue2 && arg1 != game::exe::var::ai::withValue3 && arg1 != game::exe::var::ai::captureAttack) {
         return false;
     }
     return true;
@@ -106,18 +106,18 @@ s32 FrameJobPool_ReadProcessorEnvironment() {
 }
 
 x32::Rep rows[] = {
-    {0x425AC0, "auto_mission", "function_425AC0", GAME_MEMBER(function_425AC0)},
-    {0x428B80, "auto_mission", "BitCursor_Rewind", GAME_MEMBER(BitCursor_Rewind)},
-    {0x428C70, "auto_mission", "BitCursor_ReadUnsignedByte", GAME_MEMBER(BitCursor_ReadUnsignedByte)},
-    {0x428C80, "auto_mission", "BitCursor_ReadSignedByte", GAME_MEMBER(BitCursor_ReadSignedByte)},
-    {0x428CB0, "auto_mission", "BitCursor_ReadUnsignedWord", GAME_MEMBER(BitCursor_ReadUnsignedWord)},
-    {0x428DA0, "auto_mission", "BitCursor_AllocateByteLengthString", GAME_MEMBER(BitCursor_AllocateByteLengthString)},
-    {0x9F6D80, "auto_mission", "Command_IsOrdnanceAttackClass", GAME_STDCALL(Command_IsOrdnanceAttackClass)},
-    {0x9FFD60, "auto_mission", "Game_PlayerSlotTeam", GAME_MEMBER(Game_PlayerSlotTeam)},
-    {0xA785D0, "auto_mission", "LogicalDialogConfiguration_Assign", GAME_MEMBER(LogicalDialogConfiguration_Assign)},
-    {0xA9AC60, "auto_mission", "function_A9AC60", GAME_MEMBER(function_A9AC60)},
-    {0xA9AC80, "auto_mission", "function_A9AC80", GAME_MEMBER(function_A9AC80)},
-    {0xBE4800, "auto_mission", "FrameJobPool_ReadProcessorEnvironment", GAME_STDCALL(FrameJobPool_ReadProcessorEnvironment)},
+    {EXE_ROW(fn::network::fn_425AC0), "auto_mission", "function_425AC0", GAME_MEMBER(function_425AC0)},
+    {EXE_ROW(fn::other::BSP_BitCursor_Rewind), "auto_mission", "BitCursor_Rewind", GAME_MEMBER(BitCursor_Rewind)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadUnsignedByte), "auto_mission", "BitCursor_ReadUnsignedByte", GAME_MEMBER(BitCursor_ReadUnsignedByte)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadSignedByte), "auto_mission", "BitCursor_ReadSignedByte", GAME_MEMBER(BitCursor_ReadSignedByte)},
+    {EXE_ROW(fn::other::BSP_BitCursor_ReadUnsignedWord), "auto_mission", "BitCursor_ReadUnsignedWord", GAME_MEMBER(BitCursor_ReadUnsignedWord)},
+    {EXE_ROW(fn::other::BSP_BitCursor_AllocateByteLengthString), "auto_mission", "BitCursor_AllocateByteLengthString", GAME_MEMBER(BitCursor_AllocateByteLengthString)},
+    {EXE_ROW(fn::command::isOrdnanceAttackClass), "auto_mission", "Command_IsOrdnanceAttackClass", GAME_STDCALL(Command_IsOrdnanceAttackClass)},
+    {EXE_ROW(fn::game::playerSlotTeam), "auto_mission", "Game_PlayerSlotTeam", GAME_MEMBER(Game_PlayerSlotTeam)},
+    {EXE_ROW(fn::mission::LogicalDialogConfiguration_Assign), "auto_mission", "LogicalDialogConfiguration_Assign", GAME_MEMBER(LogicalDialogConfiguration_Assign)},
+    {EXE_ROW(fn::mission::fn_A9AC60), "auto_mission", "function_A9AC60", GAME_MEMBER(function_A9AC60)},
+    {EXE_ROW(fn::mission::fn_A9AC80), "auto_mission", "function_A9AC80", GAME_MEMBER(function_A9AC80)},
+    {EXE_ROW(fn::app::BSP_FrameJobPool_ReadProcessorEnvironment), "auto_mission", "FrameJobPool_ReadProcessorEnvironment", GAME_STDCALL(FrameJobPool_ReadProcessorEnvironment)},
 };
 extern "C" const x32::Fn k3a_00425AC0 = GAME_MEMBER(function_425AC0); extern "C" void k3_00425AC0(x32::Cpu& c) { k3a_00425AC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00428C70 = GAME_MEMBER(BitCursor_ReadUnsignedByte); extern "C" void k3_00428C70(x32::Cpu& c) { k3a_00428C70(c); }   // K3 direct target

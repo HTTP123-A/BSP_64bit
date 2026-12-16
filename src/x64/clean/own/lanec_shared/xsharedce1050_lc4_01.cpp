@@ -10,7 +10,7 @@ void function_CE1050() {
 }
 
 x32::Rep rows[] = {
-    {0xCE1050, "lanec_shared", "function_CE1050", GAME_STDCALL(function_CE1050)},
+    {EXE_ROW(fn::shared::fn_CE1050), "lanec_shared", "function_CE1050", GAME_STDCALL(function_CE1050)},
 };
 const bool installed = install(rows);
 }  // namespace

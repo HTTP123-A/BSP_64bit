@@ -182,14 +182,14 @@ void enter_C40140(Cpu& c) {
     edi += 8;
     if (edi > 0x400u) goto atC40192;
     eax = edi;
-    enter(c, entry - 0x105C, 0xC0F700u, 0xC40184u);
+    enter(c, entry - 0x105C, game::exe::fn::other::fn_C0F700, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x44);
     eax = (entry - 0x105C);
     if (eax == ebx) goto atC401A8;
     memory<u32>(eax) = 0xCCCCu;
     goto atC401A5;
 atC40192:
     word1060 = edi;
-    enter(c, entry - 0x1060, 0xBF9F1Au, 0xC40198u);  // _malloc
+    enter(c, entry - 0x1060, game::exe::fn::shared::malloc, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x58);  // _malloc
     if (eax == ebx) goto atC401A8;
     memory<u32>(eax) = 0xDDDDu;
 atC401A5:
@@ -199,14 +199,14 @@ atC401A8:
     wordC = eax;
     if (!carry && !zero) goto atC401C8;
     eax = edi;
-    enter(c, entry - 0x105C, 0xC0F700u, 0xC401BAu);
+    enter(c, entry - 0x105C, game::exe::fn::other::fn_C0F700, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x7A);
     eax = (entry - 0x105C);
     if (eax == ebx) goto atC401DE;
     memory<u32>(eax) = 0xCCCCu;
     goto atC401DB;
 atC401C8:
     word1060 = edi;
-    enter(c, entry - 0x1060, 0xBF9F1Au, 0xC401CEu);  // _malloc
+    enter(c, entry - 0x1060, game::exe::fn::shared::malloc, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x8E);  // _malloc
     if (eax == ebx) goto atC401DE;
     memory<u32>(eax) = 0xDDDDu;
 atC401DB:
@@ -275,7 +275,7 @@ atC4029C:
     eax = entry - 0x1050;
     word1064 = 0;
     word1068 = eax;
-    enter(c, entry - 0x1068, 0xBF79F0u, 0xC402AFu);  // _memset
+    enter(c, entry - 0x1068, game::exe::fn::other::memset, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x16F);  // _memset
     esi = edi + edi;
     ecx = 0;
     if (s32(esi) <= 0) goto atC4034D;
@@ -460,7 +460,7 @@ atC404DD:
 atC40500:
     if (memory<u32>(esi - 0x14) != 0) goto atC4059D;
     word1060 = 0x3E80u;
-    enter(c, entry - 0x1060, 0xBF9F1Au, 0xC40514u);  // _malloc
+    enter(c, entry - 0x1060, game::exe::fn::shared::malloc, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x3D4);  // _malloc
     ebx = eax;
     eax = ebx + 0xC;
     ecx = 0x3E7u;
@@ -480,7 +480,7 @@ atC40521:
     eax += eax;
     eax += eax;
     word1060 = eax;
-    enter(c, entry - 0x1060, 0xBF55BEu, 0xC40550u);  // operator_new
+    enter(c, entry - 0x1060, game::exe::fn::memory::takeBytes, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x410);  // operator_new
     edi = eax;
     eax = 0;
     if (memory<u32>(esi - 0x1C) <= eax) goto atC40577;
@@ -499,7 +499,7 @@ atC40577:
     eax = memory<u32>(esi - 0x20);
     if (eax == 0) goto atC40587;
     word1060 = eax;
-    enter(c, entry - 0x1060, 0xBF6989u, 0xC40584u);  // _free_00bf6989
+    enter(c, entry - 0x1060, game::exe::fn::crt::free, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x444);  // _free_00bf6989
 atC40587:
     memory<u32>(esi - 0x20) = edi;
 atC4058A:
@@ -596,14 +596,14 @@ atC4065F:
     eax = edx - 8;
     if (!zero) goto atC40690;
     word1060 = eax;
-    enter(c, entry - 0x1060, 0xBF9DC8u, 0xC4068Du);  // _free_00bf9dc8
+    enter(c, entry - 0x1060, game::exe::fn::shared::free, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x54D);  // _free_00bf9dc8
 atC40690:
     if (edi == 0) goto atC406A9;
     { const u32 left = memory<u32>(edi - 8), right = 0xDDDDu, result = u32(left - right); zero = result == 0; }
     eax = edi - 8;
     if (!zero) goto atC406A9;
     word1060 = eax;
-    enter(c, entry - 0x1060, 0xBF9DC8u, 0xC406A6u);  // _free_00bf9dc8
+    enter(c, entry - 0x1060, game::exe::fn::shared::free, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x566);  // _free_00bf9dc8
 atC406A9:
     edi = word2C;
     edx = 0;
@@ -690,7 +690,7 @@ atC4077A:
     if (!carry && !zero) goto atC407C8;
     word1060 = ecx;
     word1064 = edx;
-    enter(c, entry - 0x1064, 0xC3FFE0u, 0xC407C2u);  // DYN_SAPBroadPhaseManager2_CreatePair_00C3FFE0
+    enter(c, entry - 0x1064, game::exe::fn::other::DYN_SAPBroadPhaseManager2_CreatePair_00C3FFE0, game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140 + 0x682);  // DYN_SAPBroadPhaseManager2_CreatePair_00C3FFE0
     goto atC407C8;
 atC407C4:
      fpu.drop();
@@ -1086,17 +1086,17 @@ void enter_C44000(Cpu& c) { enterPrivate(c, 2, [&] { return Dyn_ProfileNode_Cons
 void enter_C48BE0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_GeneralConvex_ProjectContact(incoming<Object_40*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0xC37B50, "auto_physics", "Dyn_LCPSolver_WriteBackVelocities", enter_C37B50},
-    {0xC385B0, "auto_physics", "DYN_ConvexMeshShape_SupportPointF64Interface", GAME_MEMBER(DYN_ConvexMeshShape_SupportPointF64Interface)},
-    {0xC3FFE0, "auto_physics", "DYN_SAPBroadPhaseManager2_CreatePair", enter_C3FFE0},
-    {0xC40140, "auto_physics", "DYN_SAPBroadPhaseManager2_BatchPending", enter_C40140},
-    {0xC40D80, "auto_physics", "DYN_SAPProxy_RemovePairReferenceAt", enter_C40D80},
-    {0xC421B0, "auto_physics", "DYN_Engine_DestroyStorage", GAME_STDCALL(DYN_Engine_DestroyStorage)},
-    {0xC42230, "auto_physics", "Dyn_LCPSolver_SolveFrictionRows", GAME_MEMBER(Dyn_LCPSolver_SolveFrictionRows)},
-    {0xC42530, "auto_physics", "Dyn_LCPSolver_SolveNormalRows", GAME_MEMBER(Dyn_LCPSolver_SolveNormalRows)},
-    {0xC42BA0, "auto_physics", "Dyn_LCPSolver_ApplyWarmStart", enter_C42BA0},
-    {0xC44000, "auto_physics", "Dyn_ProfileNode_Construct", enter_C44000},
-    {0xC48BE0, "auto_physics", "DYN_GeneralConvex_ProjectContact", enter_C48BE0},
+    {s32(game::exe::fn::other::Dyn_LCPSolver_WriteBackVelocities), "auto_physics", "Dyn_LCPSolver_WriteBackVelocities", enter_C37B50},
+    {EXE_ROW(fn::dyn::convexMeshShapeSupportPointF64Interface), "auto_physics", "DYN_ConvexMeshShape_SupportPointF64Interface", GAME_MEMBER(DYN_ConvexMeshShape_SupportPointF64Interface)},
+    {s32(game::exe::fn::other::DYN_SAPBroadPhaseManager2_CreatePair_00C3FFE0), "auto_physics", "DYN_SAPBroadPhaseManager2_CreatePair", enter_C3FFE0},
+    {s32(game::exe::fn::other::DYN_SAPBroadPhaseManager2_BatchPending_00C40140), "auto_physics", "DYN_SAPBroadPhaseManager2_BatchPending", enter_C40140},
+    {s32(game::exe::fn::other::DYN_SAPProxy_RemovePairReferenceAt_00C40D80), "auto_physics", "DYN_SAPProxy_RemovePairReferenceAt", enter_C40D80},
+    {EXE_ROW(fn::physics::DYN_Engine_DestroyStorage), "auto_physics", "DYN_Engine_DestroyStorage", GAME_STDCALL(DYN_Engine_DestroyStorage)},
+    {EXE_ROW(fn::physics::Dyn_LCPSolver_SolveFrictionRows), "auto_physics", "Dyn_LCPSolver_SolveFrictionRows", GAME_MEMBER(Dyn_LCPSolver_SolveFrictionRows)},
+    {EXE_ROW(fn::physics::Dyn_LCPSolver_SolveNormalRows), "auto_physics", "Dyn_LCPSolver_SolveNormalRows", GAME_MEMBER(Dyn_LCPSolver_SolveNormalRows)},
+    {s32(game::exe::fn::other::Dyn_LCPSolver_ApplyWarmStart), "auto_physics", "Dyn_LCPSolver_ApplyWarmStart", enter_C42BA0},
+    {s32(game::exe::fn::other::Dyn_ProfileNode_Construct), "auto_physics", "Dyn_ProfileNode_Construct", enter_C44000},
+    {s32(game::exe::fn::other::DYN_GeneralConvex_ProjectContact_00C48BE0), "auto_physics", "DYN_GeneralConvex_ProjectContact", enter_C48BE0},
 };
 const bool installed = install(rows);
 }  // namespace

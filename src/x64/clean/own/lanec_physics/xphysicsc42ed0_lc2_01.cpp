@@ -102,7 +102,7 @@ void Dyn_LCPSolver2_SolveFrictionRows(Object_1* object) {
 void enter_C42ED0(Cpu& c) { enterPrivate(c, 0, [&] { return Dyn_LCPSolver2_SolveFrictionRows(incoming<Object_1*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xC42ED0, "lanec_physics", "Dyn_LCPSolver2_SolveFrictionRows", enter_C42ED0},
+    {s32(game::exe::fn::other::Dyn_LCPSolver2_SolveFrictionRows), "lanec_physics", "Dyn_LCPSolver2_SolveFrictionRows", enter_C42ED0},
 };
 const bool installed = install(rows);
 }  // namespace

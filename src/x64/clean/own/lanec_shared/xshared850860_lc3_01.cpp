@@ -27,7 +27,7 @@ void enter_850860(Cpu& c) {
     if (zero) goto at85087A;
     if (edi == esi) goto at85087F;
 at85087A:
-    enter(c, entry - 0x18, 0xBF6713u, 0x85087Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_850860 + 0x1F);  // LIBCRT_unmatched_00bf6713
 at85087F:
     ebx = arg3;
     if (ebx != ebp) goto at8508E0;
@@ -37,14 +37,14 @@ at85087F:
     if (zero) goto at850896;
     if (eax == esi) goto at85089B;
 at850896:
-    enter(c, entry - 0x18, 0xBF6713u, 0x85089Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_850860 + 0x3B);  // LIBCRT_unmatched_00bf6713
 at85089B:
     if (arg5 != ebp) goto at8508E0;
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(ecx + 4);
     word1C = edx;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x8501D0u, 0x8508AFu);
+    enter(c, entry - 0x1C, game::exe::fn::other::fn_8501D0, game::exe::fn::shared::fn_850860 + 0x4F);
     eax = memory<u32>(esi + 4);
     memory<u32>(eax + 4) = eax;
     eax = memory<u32>(esi + 4);
@@ -66,17 +66,17 @@ at8508E0:
     if (edi == 0) goto at8508EA;
     if (edi == arg4) goto at8508EF;
 at8508EA:
-    enter(c, entry - 0x18, 0xBF6713u, 0x8508EFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_850860 + 0x8F);  // LIBCRT_unmatched_00bf6713
 at8508EF:
     if (ebx == arg5) goto at850916;
     ecx = entry + 8;
-    enter(c, entry - 0x18, 0x84EE80u, 0x8508FEu);
+    enter(c, entry - 0x18, game::exe::fn::other::fn_84EE80, game::exe::fn::shared::fn_850860 + 0x9E);
     word1C = ebx;
     word20 = edi;
     edx = entry - 8;
     word24 = edx;
     ecx = esi;
-    enter(c, entry - 0x24, 0x84FE20u, 0x85090Cu);
+    enter(c, entry - 0x24, game::exe::fn::other::fn_84FE20, game::exe::fn::shared::fn_850860 + 0xAC);
     ebx = arg3;
     edi = arg2;
     goto at8508E0;
@@ -111,8 +111,8 @@ Object_1* NativeIntVector_Assign(Object_1* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x850860, "lanec_shared", "sub_850860", enter_850860},
-    {0x8D4DF0, "lanec_shared", "NativeIntVector_Assign", GAME_MEMBER(NativeIntVector_Assign)},
+    {s32(game::exe::fn::shared::fn_850860), "lanec_shared", "sub_850860", enter_850860},
+    {EXE_ROW(fn::other::BSP_NativeIntVector_Assign), "lanec_shared", "NativeIntVector_Assign", GAME_MEMBER(NativeIntVector_Assign)},
 };
 const bool installed = install(rows);
 }  // namespace

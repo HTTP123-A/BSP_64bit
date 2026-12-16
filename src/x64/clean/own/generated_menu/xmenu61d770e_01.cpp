@@ -119,7 +119,7 @@ void RewardsScreen_PlayTestSpeech(RewardsScreen* self, Object_14* object) {
     if (local3 && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(local3, 4)}) == 0) callVirtual(local3, 0);
     String string{};
     if (!(g_E196B4 & 1)) {
-        global<u32>(0xE196B4) |= 1;
+        global<u32>(game::exe::var::data::data_E196B4) |= 1;
         exe::NativeString_Assign(&string, kText_GUITestSpeech);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -212,7 +212,7 @@ u32 RewardsScreen_Exit(RewardsScreen* self) {
 void RewardsScreen_OnListboxSelectionChanged(RewardsScreen* self, u32, s32 arg2) {
     const s32 value = part<u8>(self->field_14, 1);
     RewardsScreen* rewardsScreen = pointer<RewardsScreen>(u8(u8(value) != 0 ? 179 : 0));
-    const s32 value2 = u8(value) != 0 ? kText_globals_navigate : 0xce3a0c;
+    const s32 value2 = u8(value) != 0 ? kText_globals_navigate : s32(game::exe::var::strings::empty);
     struct { String part; u8 rest[36]; } string_{};
     String& string = string_.part;
     exe::NativeString_Assign(&string, value2);
@@ -233,9 +233,9 @@ void RewardsScreen_OnListboxSelectionChanged(RewardsScreen* self, u32, s32 arg2)
     do {
         auto* rewardsScreen2 = advance(self, -8);
         if (!exe::RewardsScreen_IsSelectedEntryFlagged(rewardsScreen2)) {
-            exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
-            exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
-            exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
+            exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
+            exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 32), kText_globals_continue);
             auto* mainMenuCommandBar = g_E1930C.get();
             exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, -94, advance(&string, 32), 0, rewardsScreen, &string, 1, 0, advance(&string, 24), 1, 0, advance(&string, 16), 1, 0, advance(&string, 8), 1);
@@ -247,7 +247,7 @@ void RewardsScreen_OnListboxSelectionChanged(RewardsScreen* self, u32, s32 arg2)
             const u64 result = exe::function_61D710(rewardsScreen2);
             const u64 activeXuid = exe::XenonSystemManager_GetActiveXuid(xenonSystemManager);
             if (activeXuid != result) {
-                exe::NativeString_Assign(advance(&string, 32), 0xce3a0c);
+                exe::NativeString_Assign(advance(&string, 32), s32(game::exe::var::strings::empty));
                 exe::NativeString_Assign(advance(&string, 24), kText_globals_showgamercard);
                 exe::NativeString_Assign(advance(&string, 16), kText_globals_playerreview);
                 exe::NativeString_Assign(advance(&string, 8), kText_globals_continue);
@@ -269,9 +269,9 @@ void RewardsScreen_OnListboxSelectionChanged(RewardsScreen* self, u32, s32 arg2)
                 }
                 return;
             }
-            exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 16), kText_globals_showgamercard);
-            exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 32), kText_globals_continue);
             auto* mainMenuCommandBar3 = g_E1930C.get();
             exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar3, -94, advance(&string, 32), 0, rewardsScreen, &string, 1, 0, advance(&string, 24), 1, -91, advance(&string, 16), 2, 0, advance(&string, 8), 1);
@@ -323,7 +323,7 @@ void RewardsScreen_RefreshPage(RewardsScreen* self, s32 page) {
     if (length2->field_258 == 0) {
         const s32 value_1D = length2->field_1D;
         part<u8>(string.length, 0) = u8(value_1D) != 0 ? 179 : 0;
-        const s32 value3 = u8(value_1D) != 0 ? kText_globals_navigate : 0xce3a0c;
+        const s32 value3 = u8(value_1D) != 0 ? kText_globals_navigate : s32(game::exe::var::strings::empty);
         advance(&string, 8)->construct(pointer<char>(value3));
         do {
             char* p2{};
@@ -332,9 +332,9 @@ void RewardsScreen_RefreshPage(RewardsScreen* self, s32 page) {
                 const u64 activeXuid = exe::XenonSystemManager_GetActiveXuid(g_F8ABE8);
                 const u64 result = exe::function_61D710(length2);
                 if (activeXuid == result) {
-                    exe::NativeString_Assign(advance(&string, 48), 0xce3a0c);
+                    exe::NativeString_Assign(advance(&string, 48), s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(advance(&string, 56), kText_globals_showgamercard);
-                    exe::NativeString_Assign(advance(&string, 64), 0xce3a0c);
+                    exe::NativeString_Assign(advance(&string, 64), s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(advance(&string, 72), kText_globals_continue);
                     RewardsScreen* length3 = pointer<RewardsScreen>(string.length);
                     auto* mainMenuCommandBar = g_E1930C.get();
@@ -343,7 +343,7 @@ void RewardsScreen_RefreshPage(RewardsScreen* self, s32 page) {
                     advance(&string, 64)->destroy();
                 }
                 else {
-                    exe::NativeString_Assign(advance(&string, 48), 0xce3a0c);
+                    exe::NativeString_Assign(advance(&string, 48), s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(advance(&string, 56), kText_globals_showgamercard);
                     exe::NativeString_Assign(advance(&string, 64), kText_globals_playerreview);
                     exe::NativeString_Assign(advance(&string, 72), kText_globals_continue);
@@ -359,9 +359,9 @@ void RewardsScreen_RefreshPage(RewardsScreen* self, s32 page) {
                 value4 = at<s32>(&string, 48);
             }
             else {
-                advance(&string, 72)->construct(pointer<char>(0xCE3A0Cu));
-                advance(&string, 64)->construct(pointer<char>(0xCE3A0Cu));
-                advance(&string, 56)->construct(pointer<char>(0xCE3A0Cu));
+                advance(&string, 72)->construct(pointer<char>(game::exe::var::strings::empty));
+                advance(&string, 64)->construct(pointer<char>(game::exe::var::strings::empty));
+                advance(&string, 56)->construct(pointer<char>(game::exe::var::strings::empty));
                 advance(&string, 48)->construct(pointer<char>(kText_globals_continue));
                 RewardsScreen* length5 = pointer<RewardsScreen>(string.length);
                 auto* mainMenuCommandBar3 = g_E1930C.get();
@@ -381,11 +381,11 @@ void RewardsScreen_RefreshPage(RewardsScreen* self, s32 page) {
         value2 = at<s32>(&string, 8);
     }
     else {
-        advance(&string, 40)->construct(pointer<char>(0xCE3A0Cu));
-        advance(&string, 32)->construct(pointer<char>(0xCE3A0Cu));
-        advance(&string, 24)->construct(pointer<char>(0xCE3A0Cu));
-        advance(&string, 16)->construct(pointer<char>(0xCE3A0Cu));
-        string.construct(pointer<char>(0xCE3A0Cu));
+        advance(&string, 40)->construct(pointer<char>(game::exe::var::strings::empty));
+        advance(&string, 32)->construct(pointer<char>(game::exe::var::strings::empty));
+        advance(&string, 24)->construct(pointer<char>(game::exe::var::strings::empty));
+        advance(&string, 16)->construct(pointer<char>(game::exe::var::strings::empty));
+        string.construct(pointer<char>(game::exe::var::strings::empty));
         auto* mainMenuCommandBar4 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar4, 0, &string, 1, 0, advance(&string, 16), 1, 0, advance(&string, 24), 1, 0, advance(&string, 32), 1, 0, advance(&string, 40), 1);
         string.destroy();
@@ -511,18 +511,18 @@ RewardsScoreRow* RewardsScoreRow_CopyConstruct(RewardsScoreRow* self, Object_29*
 }
 
 x32::Rep rows[] = {
-    {0x61D770, "auto_menu", "RewardsScreen_OnWidgetRelease0C", GAME_MEMBER(RewardsScreen_OnWidgetRelease0C)},
-    {0x61D8B0, "auto_menu", "RewardsScreen_IsSelectedEntryFlagged", GAME_MEMBER(RewardsScreen_IsSelectedEntryFlagged)},
-    {0x61E350, "auto_menu", "function_61E350", GAME_MEMBER(function_61E350)},
-    {0x61E610, "auto_menu", "function_61E610", GAME_MEMBER(function_61E610)},
-    {0x61EB80, "auto_menu", "Profile_HasPendingAwards", GAME_MEMBER(Profile_HasPendingAwards)},
-    {0x61F540, "auto_menu", "RewardsScoreRow_Assign", GAME_MEMBER(RewardsScoreRow_Assign)},
-    {0x61F9D0, "auto_menu", "RewardsScreen_PlayTestSpeech", GAME_MEMBER(RewardsScreen_PlayTestSpeech)},
-    {0x621720, "auto_menu", "RewardsScreen_Exit", GAME_MEMBER(RewardsScreen_Exit)},
-    {0x621870, "auto_menu", "RewardsScreen_OnListboxSelectionChanged", GAME_MEMBER(RewardsScreen_OnListboxSelectionChanged)},
-    {0x621C60, "auto_menu", "RewardsScreen_RefreshPage", GAME_MEMBER(RewardsScreen_RefreshPage)},
-    {0x622360, "auto_menu", "RewardsScreen_CollectVehicleUnlocks", GAME_MEMBER(RewardsScreen_CollectVehicleUnlocks)},
-    {0x622790, "auto_menu", "RewardsScoreRow_CopyConstruct", GAME_MEMBER(RewardsScoreRow_CopyConstruct)},
+    {EXE_ROW(fn::menu::RewardsScreen_OnWidgetRelease0C), "auto_menu", "RewardsScreen_OnWidgetRelease0C", GAME_MEMBER(RewardsScreen_OnWidgetRelease0C)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_IsSelectedEntryFlagged), "auto_menu", "RewardsScreen_IsSelectedEntryFlagged", GAME_MEMBER(RewardsScreen_IsSelectedEntryFlagged)},
+    {EXE_ROW(fn::menu::fn_61E350), "auto_menu", "function_61E350", GAME_MEMBER(function_61E350)},
+    {EXE_ROW(fn::menu::fn_61E610), "auto_menu", "function_61E610", GAME_MEMBER(function_61E610)},
+    {EXE_ROW(fn::files::BSP_Profile_HasPendingAwards), "auto_menu", "Profile_HasPendingAwards", GAME_MEMBER(Profile_HasPendingAwards)},
+    {EXE_ROW(fn::other::BSP_RewardsScoreRow_Assign), "auto_menu", "RewardsScoreRow_Assign", GAME_MEMBER(RewardsScoreRow_Assign)},
+    {EXE_ROW(fn::rewardsScreen::playTestSpeech), "auto_menu", "RewardsScreen_PlayTestSpeech", GAME_MEMBER(RewardsScreen_PlayTestSpeech)},
+    {EXE_ROW(fn::menu::RewardsScreen_Exit), "auto_menu", "RewardsScreen_Exit", GAME_MEMBER(RewardsScreen_Exit)},
+    {EXE_ROW(fn::menu::RewardsScreen_OnListboxSelectionChanged), "auto_menu", "RewardsScreen_OnListboxSelectionChanged", GAME_MEMBER(RewardsScreen_OnListboxSelectionChanged)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_RefreshPage), "auto_menu", "RewardsScreen_RefreshPage", GAME_MEMBER(RewardsScreen_RefreshPage)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_CollectVehicleUnlocks), "auto_menu", "RewardsScreen_CollectVehicleUnlocks", GAME_MEMBER(RewardsScreen_CollectVehicleUnlocks)},
+    {EXE_ROW(fn::other::BSP_RewardsScoreRow_CopyConstruct), "auto_menu", "RewardsScoreRow_CopyConstruct", GAME_MEMBER(RewardsScoreRow_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_0061D8B0 = GAME_MEMBER(RewardsScreen_IsSelectedEntryFlagged); extern "C" void k3_0061D8B0(x32::Cpu& c) { k3a_0061D8B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0061E350 = GAME_MEMBER(function_61E350); extern "C" void k3_0061E350(x32::Cpu& c) { k3a_0061E350(c); }   // K3 direct target

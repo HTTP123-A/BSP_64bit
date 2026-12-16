@@ -348,18 +348,18 @@ s32 function_41E590(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x41B510, "auto_ai", "AvoidZoneGroup_CircleArcHit", GAME_MEMBER(AvoidZoneGroup_CircleArcHit)},
-    {0x41B680, "auto_ai", "AvoidZoneGroup_DistanceWithinSlack", GAME_MEMBER(AvoidZoneGroup_DistanceWithinSlack)},
-    {0x41B840, "auto_ai", "AvoidZoneGroup_NearestBoundaryPoint", GAME_MEMBER(AvoidZoneGroup_NearestBoundaryPoint)},
-    {0x41BAE0, "auto_ai", "AvoidZoneLayer_CellHeight", GAME_MEMBER(AvoidZoneLayer_CellHeight)},
-    {0x41CCD0, "auto_ai", "AvoidZone_ConstructFromScenePath", GAME_MEMBER(AvoidZone_ConstructFromScenePath)},
-    {0x41D0C0, "auto_ai", "AvoidZoneGroup_Clear", GAME_MEMBER(AvoidZoneGroup_Clear)},
-    {0x41D150, "auto_ai", "AvoidZoneGroup_RemoveOwner", GAME_MEMBER(AvoidZoneGroup_RemoveOwner)},
-    {0x41D1E0, "auto_ai", "AvoidZoneGroup_AddSceneEntity", GAME_MEMBER(AvoidZoneGroup_AddSceneEntity)},
-    {0x41DE70, "auto_ai", "AvoidZoneGroup_Destruct", GAME_MEMBER(AvoidZoneGroup_Destruct)},
-    {0x41DED0, "auto_ai", "AvoidZoneRegistry_ClearLayers", GAME_MEMBER(AvoidZoneRegistry_ClearLayers)},
-    {0x41DF40, "auto_ai", "AvoidZoneRegistry_SelectLayerBySlope", GAME_MEMBER(AvoidZoneRegistry_SelectLayerBySlope)},
-    {0x41E590, "auto_ai", "function_41E590", GAME_MEMBER(function_41E590)},
+    {EXE_ROW(fn::ai::AvoidZoneGroup_CircleArcHit), "auto_ai", "AvoidZoneGroup_CircleArcHit", GAME_MEMBER(AvoidZoneGroup_CircleArcHit)},
+    {EXE_ROW(fn::ai::AvoidZoneGroup_DistanceWithinSlack), "auto_ai", "AvoidZoneGroup_DistanceWithinSlack", GAME_MEMBER(AvoidZoneGroup_DistanceWithinSlack)},
+    {EXE_ROW(fn::units::nearestBoundary), "auto_ai", "AvoidZoneGroup_NearestBoundaryPoint", GAME_MEMBER(AvoidZoneGroup_NearestBoundaryPoint)},
+    {EXE_ROW(fn::ai::AvoidZoneLayer_CellHeight), "auto_ai", "AvoidZoneLayer_CellHeight", GAME_MEMBER(AvoidZoneLayer_CellHeight)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_ConstructFromScenePath), "auto_ai", "AvoidZone_ConstructFromScenePath", GAME_MEMBER(AvoidZone_ConstructFromScenePath)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneGroup_Clear), "auto_ai", "AvoidZoneGroup_Clear", GAME_MEMBER(AvoidZoneGroup_Clear)},
+    {EXE_ROW(fn::ai::AvoidZoneGroup_RemoveOwner), "auto_ai", "AvoidZoneGroup_RemoveOwner", GAME_MEMBER(AvoidZoneGroup_RemoveOwner)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneGroup_AddSceneEntity), "auto_ai", "AvoidZoneGroup_AddSceneEntity", GAME_MEMBER(AvoidZoneGroup_AddSceneEntity)},
+    {EXE_ROW(fn::ai::AvoidZoneGroup_Destruct), "auto_ai", "AvoidZoneGroup_Destruct", GAME_MEMBER(AvoidZoneGroup_Destruct)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneRegistry_ClearLayers), "auto_ai", "AvoidZoneRegistry_ClearLayers", GAME_MEMBER(AvoidZoneRegistry_ClearLayers)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneRegistry_SelectLayerBySlope), "auto_ai", "AvoidZoneRegistry_SelectLayerBySlope", GAME_MEMBER(AvoidZoneRegistry_SelectLayerBySlope)},
+    {EXE_ROW(fn::AI::fn_41E590), "auto_ai", "function_41E590", GAME_MEMBER(function_41E590)},
 };
 extern "C" const x32::Fn k3a_0041B840 = GAME_MEMBER(AvoidZoneGroup_NearestBoundaryPoint); extern "C" void k3_0041B840(x32::Cpu& c) { k3a_0041B840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041D0C0 = GAME_MEMBER(AvoidZoneGroup_Clear); extern "C" void k3_0041D0C0(x32::Cpu& c) { k3a_0041D0C0(c); }   // K3 direct target

@@ -99,7 +99,7 @@ void FoliageGroups_BuildVisibleSet(FoliageGroups* self, Transform* transform, Tr
 }
 
 x32::Rep rows[] = {
-    {0xAF0C50, "auto_scene", "FoliageGroups_BuildVisibleSet", GAME_MEMBER(FoliageGroups_BuildVisibleSet)},
+    {EXE_ROW(fn::ocean::BSP_FoliageGroups_BuildVisibleSet), "auto_scene", "FoliageGroups_BuildVisibleSet", GAME_MEMBER(FoliageGroups_BuildVisibleSet)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -55,14 +55,14 @@ bool OceanCoverageRegion_ReadMaskTexture(LogicalTextureBase* logicalTextureBase,
     if (result == 0u) {
         auto* nameAddress = exe::LogicalTextureBase_GetNameAddress(logicalTextureBase);
         s32 value_4 = nameAddress->field_4;
-        if (value_4 == 0) value_4 = 0x1090498;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_1090498;
         exe::function_4254B0(value_4, kText_Invalid_Wave_Damp_texture_s, value_4);
         return false;
     }
     if (value >= exe::NativeTaggedB3_read_dword_14(logicalTextureBase)) {
         auto* nameAddress2 = exe::LogicalTextureBase_GetNameAddress(logicalTextureBase);
         s32 value_42 = nameAddress2->field_4;
-        if (value_42 == 0) value_42 = 0x1090498;
+        if (value_42 == 0) value_42 = game::exe::var::data::data_1090498;
         exe::function_4254B0(value_42, kText_Invalid_Wave_Damp_texture_MIPLEVELS_NEED, value_42);
         return false;
     }
@@ -109,8 +109,8 @@ bool OceanCoverageRegion_ReadMaskTexture(LogicalTextureBase* logicalTextureBase,
 }
 
 x32::Rep rows[] = {
-    {0xB9DC20, "auto_ocean", "OceanWaveField_CreateReflectionTargets", GAME_MEMBER(OceanWaveField_CreateReflectionTargets)},
-    {0xB9E170, "auto_ocean", "OceanCoverageRegion_ReadMaskTexture", GAME_STDCALL(OceanCoverageRegion_ReadMaskTexture)},
+    {EXE_ROW(fn::ocean::createPictures), "auto_ocean", "OceanWaveField_CreateReflectionTargets", GAME_MEMBER(OceanWaveField_CreateReflectionTargets)},
+    {EXE_ROW(fn::render::BSP_OceanCoverageRegion_ReadMaskTexture), "auto_ocean", "OceanCoverageRegion_ReadMaskTexture", GAME_STDCALL(OceanCoverageRegion_ReadMaskTexture)},
 };
 const bool installed = install(rows);
 }  // namespace

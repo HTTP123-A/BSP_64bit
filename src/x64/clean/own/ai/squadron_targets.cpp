@@ -1,13 +1,14 @@
 // squadron_targets.cpp - how a squadron of the computer looks for targets itself, and when it gives an order up.
 #include "director.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "../exe/addresses.h"
 
 namespace game::ai {
 
 
 namespace {
 constexpr s32 kAnyLevelBomber = 0x13, kAnyBase = 2;
-constexpr u32 kAttackOrders[] = {0xE08F28, 0xE08F30, 0xE08F20, 0xE08F18, 0xE08F50, 0xE08F48, kCaptureAttack};         // with bombs, torpedoes and so on
+constexpr u32 kAttackOrders[] = {::game::exe::var::ai::cmdBombDive, ::game::exe::var::ai::cmdBombKamikaze, ::game::exe::var::ai::cmdBomb, ::game::exe::var::ai::withValue, ::game::exe::var::ai::withValue2, ::game::exe::var::ai::withValue3, ::game::exe::var::ai::captureAttack};         // with bombs, torpedoes and so on
 
 // ---- questions about units
 const Unit* baseOf(const Unit* unit) { return callVirtual<const Unit*>(unit, 80); }                                    // ? the airfield or harbour to which it belongs; null = none
@@ -18,7 +19,7 @@ bool isSpared(const Unit* unit) {                                            // 
 struct Sighting { u32 unknown00; Ref<Unit> unit; };
 struct SightingNode { u32 unknown00; Ref<SightingNode> next; Ref<Sighting> sighting; };
 struct Sightings { u8 unknown000[0xDE8]; Ref<SightingNode> first; };
-const Sightings* enemiesSeenBy(s32 side) { return callRegisters<const Sightings*>(0x8053C0, side, 0); }
+const Sightings* enemiesSeenBy(s32 side) { return callRegisters<const Sightings*>(::game::exe::fn::entity::knowledgeOf, side, 0); }
 
 // ---- the filters: which targets count, and how much
 struct SquadronTargets;
@@ -41,7 +42,7 @@ AT(SquadronTargets, freeFilter, 0xC); AT(SquadronTargets, holdFilter, 0x14); AT(
 
 bool accepts(const void*, const Unit* target) { return target && !isSpared(target); }
 struct GuardPlace { Vec3 place; u8 isSet; };
-GuardPlace guardPlaceOf(const SquadronTargets* targets) { GuardPlace out; callVia<u32>(k3_0071E4C0, 0x71E4C0, targets->director, {&out}); return out; }
+GuardPlace guardPlaceOf(const SquadronTargets* targets) { GuardPlace out; callVia<u32>(k3_0071E4C0, ::game::exe::fn::weaponDirector::currentPathPoint, targets->director, {&out}); return out; }
 float distance(const Vec3& a, const Vec3& b) {
     const Vec3 way{a.x - b.x, a.y - b.y, a.z - b.z};
     const float square = way.x * way.x + way.y * way.y + way.z * way.z;
@@ -57,13 +58,12 @@ bool isNearGuardPlace(const Filter* filter, const Unit* target) {
     const GuardPlace guard = guardPlaceOf(filter->owner.get());
     if (!guard.isSet) return true;
     const Vec3& place = positionOf(target);
-    const float x = place.x - guard.place.x, z = place.z - guard.place.z, radius = call<const Tuning*>(0x42E740, 0)->guardRadius;
+    const float x = place.x - guard.place.x, z = place.z - guard.place.z, radius = call<const Tuning*>(::game::exe::fn::settings::tuning, 0)->guardRadius;
     return x * x + z * z < radius * radius;
 }
 bool hasLevelBombers(const Squadron* squadron) { return isKind(reinterpret_cast<const VehicleClass*>(squadron->type.get()), kAnyLevelBomber); }
 GuardFilter* constructGuardFilter(GuardFilter* filter, SquadronTargets* owner) {
-    constexpr u32 kTable = 0xD21BE4;
-    filter->table = kTable;
+    filter->table = ::game::exe::vtable::SquadronTargets;
     setRef(filter->owner, owner);
     filter->isLevelBomber = hasLevelBombers(owner->squadron.get());
     return filter;
@@ -72,8 +72,8 @@ GuardFilter* constructGuardFilter(GuardFilter* filter, SquadronTargets* owner) {
 // ---- the choice
 bool isAllowed(const Picker* picker, const Unit* target) {
     if (isKind(target, kPlane)) return false;                                // the squadron counts, not its planes
-    if (isKind(target, kShip) && isOutsideMap(positionOf(target)) && call<bool>(0x811F50, target, {0})) return false;
-    if (isKind(target, kSquadron) && callVia<bool>(k3_007EE8B0, 0x7EE8B0, target)) return false;
+    if (isKind(target, kShip) && isOutsideMap(positionOf(target)) && call<bool>(::game::exe::fn::border::leavesOnItsOwn, target, {0})) return false;
+    if (isKind(target, kSquadron) && callVia<bool>(k3_007EE8B0, ::game::exe::fn::planeSquadron::outsideMapAndDetached, target)) return false;
     if (isSpared(target)) return false;
     if (isKind(target, kFort)) {                                             // guns of a base: the base is the target
         const Unit* base = baseOf(target);
@@ -98,17 +98,17 @@ void chooseTarget(Picker* picker, float) {
     if (!picker->best || most > scoreOf(picker->filter.get(), picker->best.get()) + kMustBeBetter) setRef(picker->best, best);
 }
 bool hasUnguidedLoad(const Squadron* squadron) {                             // ? bombs, torpedoes, depth charges or a pilot who is one
-    return callVia<bool>(k3_007EDAC0, 0x7EDAC0, squadron) || call<bool>(0x7ED7E0, squadron, {0}) || call<bool>(0x7ED8D0, squadron, {0}) || call<bool>(0x7EDA10, squadron, {0}) || call<bool>(0x7ED880, squadron, {0});
+    return callVia<bool>(k3_007EDAC0, ::game::exe::fn::planeSquadron::leaderFlagC24, squadron) || call<bool>(::game::exe::fn::planes::hasBombs, squadron, {0}) || call<bool>(::game::exe::fn::planes::hasTorpedoes, squadron, {0}) || call<bool>(::game::exe::fn::unit::hasDepthChargeOrdnance, squadron, {0}) || call<bool>(::game::exe::fn::unit::hasDropKamikazeOrdnance, squadron, {0});
 }
 Filter* filterFor(SquadronTargets* targets) {
     const Director* director = targets->director.get();
     const Squadron* squadron = targets->squadron.get();
     if (isOnKamikazeRun(squadron)) return &targets->freeFilter;
-    const bool isOnItsWay = director->order == kMoveOrder || director->order == kPatrol || director->order == kFollowPath;
+    const bool isOnItsWay = director->order == ::game::exe::var::ai::moveOrder || director->order == ::game::exe::var::ai::patrol || director->order == ::game::exe::var::ai::followPath;
     if (!isOnItsWay || !hasUnguidedLoad(squadron) || !director->firesFreely) return &targets->holdFilter;
     return director->movesFreely ? &targets->freeFilter : &targets->guardFilter;
 }
-u32 attackOrderFor(const SquadronTargets* targets, const Unit* target, u32 movesFreely) { return call(0x7EEC50, targets->squadron, {target, movesFreely, 1}); }
+u32 attackOrderFor(const SquadronTargets* targets, const Unit* target, u32 movesFreely) { return call(::game::exe::fn::planes::chooseAttack, targets->squadron, {target, movesFreely, 1}); }
 
 // ---- when an order is over
 void forgetOrders(SquadronTargets* targets, u32) { targets->endsWhenFree = targets->endsWhenArrived = targets->isTargetLost = 0; }
@@ -117,39 +117,39 @@ void endOrders(SquadronTargets* targets) {
     Director* director = targets->director.get();
     const Squadron* squadron = targets->squadron.get();
     if (!hasLevelBombers(squadron)) {
-        const bool hasRockets = call<bool>(0x7ED920, squadron, {0});
+        const bool hasRockets = call<bool>(::game::exe::fn::planeSquadron::anyHasRockets, squadron, {0});
         if (targets->hadRockets && !hasRockets && !maySave(squadron)) targets->endsWhenFree = 1;
         targets->hadRockets = hasRockets;
     }
-    if (targets->endsWhenFree && call<bool>(0x7EE6B0, squadron)) endOrderNow(director);
-    if (!targets->endsWhenArrived || !call<bool>(0x7EE720, squadron)) return;
+    if (targets->endsWhenFree && call<bool>(::game::exe::fn::planeSquadron::allTasksBreakOff, squadron)) endOrderNow(director);
+    if (!targets->endsWhenArrived || !call<bool>(::game::exe::fn::planeSquadron::firstMemberDF4Entry, squadron)) return;
     Unit* target = unitOf(&director->target);
-    if (target && isKind(target, kHeadquarters) && isAttack(orderNow(director)) && callVia<s32>(k3_0071BE60, 0x71BE60, director) == 1) addOrder(director, kMoveOrder, Target::of(target));  // its last order: stay there
+    if (target && isKind(target, kHeadquarters) && isAttack(orderNow(director)) && callVia<s32>(k3_0071BE60, ::game::exe::fn::planes::countOrders, director) == 1) addOrder(director, ::game::exe::var::ai::moveOrder, Target::of(target));  // its last order: stay there
     endOrderNow(director);
 }
 bool canStillAttack(const Squadron* squadron, u32 order, const Unit* target) {
-    const u32 usesOther = callVia<u32>(k3_007B58D0, 0x7B58D0, squadron), isOnSurface = callVia<u32>(k3_00922DC0, 0x922DC0, target);
-    return call<bool>(0x7EE8F0, squadron, {order, target, isOnSurface, usesOther});
+    const u32 usesOther = callVia<u32>(k3_007B58D0, ::game::exe::fn::pilotControl::altLoadoutActive, squadron), isOnSurface = callVia<u32>(k3_00922DC0, ::game::exe::fn::entity::isSurfaceTargetThunk, target);
+    return call<bool>(::game::exe::fn::unit::attackCommandApplies, squadron, {order, target, isOnSurface, usesOther});
 }
 void checkOrdnanceAttack(SquadronTargets* targets, u32 order, const Unit* target) {
     const Squadron* squadron = targets->squadron.get();
-    const bool canDrop = callVia<bool>(k3_007ED790, 0x7ED790, squadron, {0});
+    const bool canDrop = callVia<bool>(k3_007ED790, ::game::exe::fn::planeSquadron::anyCanDropOrdnance, squadron, {0});
     if (!maySave(squadron) && !canDrop) {
         (hasLevelBombers(squadron) ? targets->endsWhenArrived : targets->endsWhenFree) = 1;
         return;
     }
     if (targets->endsWhenArrived) return;
     if (!target || !canStillAttack(squadron, order, target)) targets->endsWhenArrived = 1;
-    else if (order == kCaptureAttack && isKind(target, static_cast<UnitKind>(kAnyBase))) {
-        if (call(0x521F10, reinterpret_cast<const u8*>(target) + 0x1E4, {squadron->side}) == 0) targets->endsWhenArrived = 1;                   // ? nothing left to hit
+    else if (order == ::game::exe::var::ai::captureAttack && isKind(target, static_cast<UnitKind>(kAnyBase))) {
+        if (call(::game::exe::fn::unitPickRows::getValue, reinterpret_cast<const u8*>(target) + 0x1E4, {squadron->side}) == 0) targets->endsWhenArrived = 1;                   // ? nothing left to hit
     }
 }
 void checkEscort(SquadronTargets* targets, const Unit* target) {
     const Squadron* squadron = targets->squadron.get();
-    if (target && !target->removed && !target->dead && (!callVia<bool>(k3_00927C90, 0x927C90, squadron, {0}) || squadron->side == target->side)) return;
+    if (target && !target->removed && !target->dead && (!callVia<bool>(k3_00927C90, ::game::exe::fn::planes::hasPlayer, squadron, {0}) || squadron->side == target->side)) return;
     targets->endsWhenFree = 1;
 }
-bool isOrderedBack(const Unit* unit) { return callVirtual<u32>(unit, 93) == kReturnToMap; }
+bool isOrderedBack(const Unit* unit) { return callVirtual<u32>(unit, 93) == ::game::exe::var::ai::returnToMap; }
 bool isLandingOver(const Unit* target) {                                     // ? the one it follows is called back to the map and wholly outside
     if (!target) return false;
     if (isKind(target, kSquadron)) {
@@ -169,16 +169,16 @@ void checkOrder(SquadronTargets* targets) {
     if (!order) return;
     const Unit* target = unitOf(orderedTarget(director));
     if (std::find(std::begin(kAttackOrders), std::end(kAttackOrders), order) != std::end(kAttackOrders)) return checkOrdnanceAttack(targets, order, target);
-    if (order == kEscortOrder) return checkEscort(targets, target);
+    if (order == ::game::exe::var::ship::moveCommand) return checkEscort(targets, target);
     if (isAttack(order) && (!target || !canStillAttack(targets->squadron.get(), order, target))) {
         targets->endsWhenArrived = 1;
         return;
     }
-    if (order == kLand && isLandingOver(target)) endOrder(director, order);
+    if (order == ::game::exe::var::ai::land && isLandingOver(target)) endOrder(director, order);
     const bool isOwnAttack = isAttack(order) && director->order != order;    // the squadron found this target itself
-    if (isOwnAttack && !callVia<bool>(k3_0080DC70, 0x80DC70, director) && !call<bool>(0x9F7FE0, targets, {&director->guard, kGuardMargin})) {
+    if (isOwnAttack && !callVia<bool>(k3_0080DC70, ::game::exe::fn::weaponDirector::allowsFireAndMove, director) && !call<bool>(::game::exe::fn::bot::withinGuardDistance, targets, {&director->guard, kGuardMargin})) {
         setOwnTargets(director, 2);
-        callVia<u32>(k3_009F7810, 0x9F7810, &targets->picker, {kNoLimit});
+        callVia<u32>(k3_009F7810, ::game::exe::fn::autoTargetSelector::pickBestReconTarget, &targets->picker, {kNoLimit});
     }
     if (targets->isTargetLost) targets->endsWhenArrived = 1;
 }
@@ -187,33 +187,33 @@ void checkOrder(SquadronTargets* targets) {
 bool mayAttack(const SquadronTargets* targets, const Unit* target) {
     const Director* director = targets->director.get();
     const Unit* leader = targets->squadron->planes[0].get();
-    if (!target || !callVia<bool>(k3_0071DF70, 0x71DF70, director) || !leader || unitOf(&director->target) == target) return false;
+    if (!target || !callVia<bool>(k3_0071DF70, ::game::exe::fn::weaponDirector::acceptsNewTarget, director) || !leader || unitOf(&director->target) == target) return false;
     return isKind(leader, static_cast<UnitKind>(kAnyLevelBomber)) || callVirtual<s32>(director, 20) != 1 || isKind(target, kPlane) || isKind(target, kSquadron);                   // ?
 }
 void attackOwnTarget(SquadronTargets* targets, Unit* target) {
     Director* director = targets->director.get();
-    const u32 next = callVia<u32>(k3_009F6D60, 0x9F6D60, targets, {target, u32{director->movesFreely}}), first = director->order;
+    const u32 next = callVia<u32>(k3_009F6D60, ::game::exe::fn::squadronAutoTarget::chooseAttackCommand, targets, {target, u32{director->movesFreely}}), first = director->order;
     if (usesOrdnance(first) && usesOrdnance(next)) return;
-    if (first == kPatrol) {                                                  // ? so that it comes back here
-        callVia<u32>(k3_0071D880, 0x71D880, director);
-        addOrder(director, kMoveOrder, Target::at(positionOf(targets->squadron.get())));
+    if (first == ::game::exe::var::ai::patrol) {                                                  // ? so that it comes back here
+        callVia<u32>(k3_0071D880, ::game::exe::fn::planes::clearOrders, director);
+        addOrder(director, ::game::exe::var::ai::moveOrder, Target::at(positionOf(targets->squadron.get())));
     }
     insertOrder(director, next, Target::of(target));
 }
 void lookAround(SquadronTargets* targets, float seconds) {
     Director* director = targets->director.get();
     Picker& picker = targets->picker;
-    picker.filter.address = callVia<u32>(k3_009F6C80, 0x9F6C80, targets);
+    picker.filter.address = callVia<u32>(k3_009F6C80, ::game::exe::fn::squadronAutoTarget::pickFilter, targets);
     picker.best.address = 0;
-    call(0x9F8160, targets);
-    callVia<u32>(k3_009F7C90, 0x9F7C90, targets);
+    call(::game::exe::fn::bot::revalidateCurrentCommand, targets);
+    callVia<u32>(k3_009F7C90, ::game::exe::fn::squadronAutoTarget::ordnanceLatch, targets);
     if (director->stance == 2 && !director->firesFreely) return setOwnTargets(director, 2);
     if (director->stance != 1) return;
     const Unit* leader = targets->squadron->planes[0].get();
     if (!leader) return;
     const bool isFree = isLedByComputer(leader) && leader->unknown184 == 0;
     if (!isFree && !(director->firesFreely && director->movesFreely && targets->squadron->unknown370 == 2)) return;
-    if (isOn(picker.filter.get())) callVia<u32>(k3_009F7810, 0x9F7810, &picker, {seconds});
+    if (isOn(picker.filter.get())) callVia<u32>(k3_009F7810, ::game::exe::fn::autoTargetSelector::pickBestReconTarget, &picker, {seconds});
     if (mayAttack(targets, picker.best.get())) attackOwnTarget(targets, picker.best.get());
 }
 
@@ -226,7 +226,7 @@ bool looksForTargets(const void* bot) {
 bool canReachDepth(const Unit* self, const Unit* target) {                   // a submarine in the deep needs depth charges
     constexpr s32 kWeapon = 0x20, kDepthCharge = 8, kDepthChargeThrower = 9; // ?
     struct Weapon : Unit { u8 unknown30C[0xE8]; Ref<s32> type; };
-    if (!target || !isKind(target, static_cast<UnitKind>(kSubmarine)) || call<bool>(0x852820, target)) return true;
+    if (!target || !isKind(target, static_cast<UnitKind>(kSubmarine)) || call<bool>(::game::exe::fn::entity::isAtTorpedoDepth, target)) return true;
     for (const Unit* part = self->firstPart.get(); part; part = part->nextPart.get()) {
         if (!isKind(part, static_cast<UnitKind>(kWeapon))) continue;
         const s32 kind = static_cast<const Weapon*>(part)->type.get()[0x20];
@@ -239,7 +239,7 @@ void searchTargets(Search* search) {
     const SightingNode* node = enemiesSeenBy(search->self->side)->first.get();
     search->best.address = 0;
     search->score = 0.0f;
-    for (; node; node = node->next.get()) if (const Unit* target = node->sighting->unit.get(); target && !isSpared(target)) call<u32>(0x9F5B70, search, {target});
+    for (; node; node = node->next.get()) if (const Unit* target = node->sighting->unit.get(); target && !isSpared(target)) call<u32>(::game::exe::fn::autoTarget::scoreCandidate, search, {target});
 }
 s32 rankOf(const Vector<s32>* kinds, const Unit* unit) {                     // the first kind of the list counts most; 0 = none fits
     s32 rank = kinds->size();

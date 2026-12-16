@@ -45,7 +45,7 @@ void RendererControlWorker_Thread(Object_1* object) {
 void enter_B33C20(Cpu& c) { enterPrivate(c, 0, [&] { return RendererControlWorker_Thread(incomingArgument<Object_1*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xB33C20, "auto_render", "RendererControlWorker_Thread", enter_B33C20},
+    {s32(game::exe::fn::render::BSP_RendererControlWorker_Thread), "auto_render", "RendererControlWorker_Thread", enter_B33C20},
 };
 const bool installed = install(rows);
 }  // namespace

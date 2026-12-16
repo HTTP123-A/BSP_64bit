@@ -27,8 +27,8 @@ s32 function_959190(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x959120, "auto_script", "function_959120", GAME_CDECL(function_959120)},
-    {0x959190, "auto_script", "function_959190", GAME_CDECL(function_959190)},
+    {EXE_ROW(fn::script::fn_959120), "auto_script", "function_959120", GAME_CDECL(function_959120)},
+    {EXE_ROW(fn::script::function_959190), "auto_script", "function_959190", GAME_CDECL(function_959190)},
 };
 extern "C" const x32::Fn k3a_00959120 = GAME_CDECL(function_959120); extern "C" void k3_00959120(x32::Cpu& c) { k3a_00959120(c); }   // K3 direct target
 const bool installed = install(rows);

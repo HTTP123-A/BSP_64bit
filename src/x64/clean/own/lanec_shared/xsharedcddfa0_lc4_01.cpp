@@ -12,19 +12,19 @@ void enter_CDDFA0(Cpu& c) {
     u32 &eax = c.eax;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4);
-    eax = memory<u32>(0xF87464u);
+    eax = memory<u32>(game::exe::var::data::data_F87464);
     if (eax == 0) goto atCDDFB2;
     word4 = eax;
-    enter(c, entry - 4, 0xBF65ACu, 0xCDDFAFu);  // _free
+    enter(c, entry - 4, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_CDDFA0 + 0xF);  // _free
 atCDDFB2:
-    memory<u32>(0xF87464u) = 0;
-    memory<u32>(0xF87468u) = 0;
-    memory<u32>(0xF8746Cu) = 0;
+    memory<u32>(game::exe::var::data::data_F87464) = 0;
+    memory<u32>(game::exe::var::data::data_F87468) = 0;
+    memory<u32>(game::exe::var::data::data_F8746C) = 0;
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCDDFA0, "lanec_shared", "sub_CDDFA0", enter_CDDFA0},
+    {s32(game::exe::fn::shared::fn_CDDFA0), "lanec_shared", "sub_CDDFA0", enter_CDDFA0},
 };
 const bool installed = install(rows);
 }  // namespace

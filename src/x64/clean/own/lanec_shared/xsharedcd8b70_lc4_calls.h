@@ -5,10 +5,10 @@
 #include "xsharedcd8b70_lc4_types.h"
 
 namespace game::xsharedcd8b70_lc4 {
-constexpr u32 kText_PERF_VALIDATEBOXES = 0xD686CC;   // "PERF_VALIDATEBOXES"
-inline s32& g_E15118 = global<s32>(0xE15118);
-inline s32& g_109DB0C = global<s32>(0x109DB0C);
+constexpr u32 kText_PERF_VALIDATEBOXES = game::exe::var::text::PERF_VALIDATEBOXES;   // "PERF_VALIDATEBOXES"
+inline s32& g_E15118 = global<s32>(game::exe::var::data::data_E15118);
+inline s32& g_109DB0C = global<s32>(game::exe::var::data::data_109DB0C);
 namespace exe {
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 }
 }

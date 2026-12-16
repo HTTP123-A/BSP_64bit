@@ -252,7 +252,7 @@ s32 BotTask_IsCommandStillValidBase(BotTask* self) {
                 value = 0;
             }
             do {
-                if (exe::WeaponDirector_CurrentCommand(result2) == pointer<Object_19>(0xE08F78)) {
+                if (exe::WeaponDirector_CurrentCommand(result2) == pointer<Object_19>(game::exe::var::attackMoveOrder)) {
                     const s32 result3 = callVirtual<s32>(result, 3);
                     if (result3 == 1 || result3 == 2) break;
                 }
@@ -309,18 +309,18 @@ BotTask* BotTask_ConstructBase(BotTask* self, Object_13* object, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x99BA10, "auto_ai", "Math_NormalizeAngleToPiByRef", GAME_REGISTERS(Math_NormalizeAngleToPiByRef)},
-    {0x99BB40, "auto_ai", "PilotBot_SlewSlot", GAME_MEMBER(PilotBot_SlewSlot)},
-    {0x99BC00, "auto_ai", "PilotBot_EvaluatePlanSlotAxes", GAME_MEMBER(PilotBot_EvaluatePlanSlotAxes)},
-    {0x99BDB0, "auto_ai", "PilotPlan_Construct_99BDB0", GAME_MEMBER(PilotPlan_Construct_99BDB0)},
-    {0x99BE30, "auto_ai", "PilotPlan_Construct_99BE30", GAME_MEMBER(PilotPlan_Construct_99BE30)},
-    {0x99BF30, "auto_ai", "PilotBot_RepairCommandBands", GAME_MEMBER(PilotBot_RepairCommandBands)},
-    {0x99C210, "auto_ai", "BotTask_PilotRobotsRow", GAME_MEMBER(BotTask_PilotRobotsRow)},
-    {0x99C230, "auto_ai", "BotTask_BreakOffAllowedForUnit", GAME_MEMBER(BotTask_BreakOffAllowedForUnit)},
-    {0x99C270, "auto_ai", "BotTask_TickGatePasses", GAME_MEMBER(BotTask_TickGatePasses)},
-    {0x99C2A0, "auto_ai", "BotTask_CurrentStateQuery18", GAME_MEMBER(BotTask_CurrentStateQuery18)},
-    {0x99C2C0, "auto_ai", "BotTask_IsCommandStillValidBase", GAME_MEMBER(BotTask_IsCommandStillValidBase)},
-    {0x99C6F0, "auto_ai", "BotTask_ConstructBase", GAME_MEMBER(BotTask_ConstructBase)},
+    {EXE_ROW(fn::other::BSP_Math_NormalizeAngleToPiByRef), "auto_ai", "Math_NormalizeAngleToPiByRef", GAME_REGISTERS(Math_NormalizeAngleToPiByRef)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_SlewSlot), "auto_ai", "PilotBot_SlewSlot", GAME_MEMBER(PilotBot_SlewSlot)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_EvaluatePlanSlotAxes), "auto_ai", "PilotBot_EvaluatePlanSlotAxes", GAME_MEMBER(PilotBot_EvaluatePlanSlotAxes)},
+    {EXE_ROW(fn::planes::BSP_PilotPlan_Construct), "auto_ai", "PilotPlan_Construct_99BDB0", GAME_MEMBER(PilotPlan_Construct_99BDB0)},
+    {EXE_ROW(fn::planes::BSP_PilotPlan_Construct_0099be30), "auto_ai", "PilotPlan_Construct_99BE30", GAME_MEMBER(PilotPlan_Construct_99BE30)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_RepairCommandBands), "auto_ai", "PilotBot_RepairCommandBands", GAME_MEMBER(PilotBot_RepairCommandBands)},
+    {EXE_ROW(fn::planes::BSP_BotTask_PilotRobotsRow), "auto_ai", "BotTask_PilotRobotsRow", GAME_MEMBER(BotTask_PilotRobotsRow)},
+    {EXE_ROW(fn::ai::BSP_BotTask_BreakOffAllowedForUnit), "auto_ai", "BotTask_BreakOffAllowedForUnit", GAME_MEMBER(BotTask_BreakOffAllowedForUnit)},
+    {EXE_ROW(fn::ai::BSP_BotTask_TickGatePasses), "auto_ai", "BotTask_TickGatePasses", GAME_MEMBER(BotTask_TickGatePasses)},
+    {EXE_ROW(fn::ai::BotTask_CurrentStateQuery18), "auto_ai", "BotTask_CurrentStateQuery18", GAME_MEMBER(BotTask_CurrentStateQuery18)},
+    {EXE_ROW(fn::ai::BotTask_IsCommandStillValidBase), "auto_ai", "BotTask_IsCommandStillValidBase", GAME_MEMBER(BotTask_IsCommandStillValidBase)},
+    {EXE_ROW(fn::ai::BSP_BotTask_ConstructBase), "auto_ai", "BotTask_ConstructBase", GAME_MEMBER(BotTask_ConstructBase)},
 };
 extern "C" const x32::Fn k3a_0099BC00 = GAME_MEMBER(PilotBot_EvaluatePlanSlotAxes); extern "C" void k3_0099BC00(x32::Cpu& c) { k3a_0099BC00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099BE30 = GAME_MEMBER(PilotPlan_Construct_99BE30); extern "C" void k3_0099BE30(x32::Cpu& c) { k3a_0099BE30(c); }   // K3 direct target

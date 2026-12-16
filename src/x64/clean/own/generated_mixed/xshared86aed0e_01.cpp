@@ -78,7 +78,7 @@ at874F54:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
     wordC = 1;
-    enter(c, entry - 0xC, eax, 0x874F5Cu);
+    enter(c, entry - 0xC, eax, game::exe::fn::other::BSP_UnitTickElement_ClearSubList + 0x5C);
     if (memory<u32>(esi + 8) != edi) goto at874F10;
 at874F61:
     edi = word8;
@@ -133,7 +133,7 @@ TickRegistration* TickRegistration_Construct(TickRegistration* self, PendingRegi
         ++child_4->field_18;
     }
     self->tickRegistration_4.address = g_E0B708.address;
-    self->tickRegistration_8.address = addressOf(pointer<TickRegistration>(0xE0B704));
+    self->tickRegistration_8.address = addressOf(pointer<TickRegistration>(game::exe::var::data::data_E0B704));
     g_E0B708->tickRegistration_8.address = addressOf(self);
     g_E0B708.address = addressOf(self);
     self->field_2C = 0.0f;
@@ -156,16 +156,16 @@ UnitTickElement* TickElement_ScalarDeletingDtor(UnitTickElement* self, u32 arg1)
 }
 
 x32::Rep rows[] = {
-    {0x86AED0, "auto_mixed", "NativeQwordVector_Destroy", GAME_MEMBER(NativeQwordVector_Destroy)},
-    {0x872160, "auto_mixed", "ForceEvent_CancelRequest", GAME_MEMBER(ForceEvent_CancelRequest)},
-    {0x874740, "auto_mixed", "FixedStepCallbackRegistry_ClearSingleton_Unwind", GAME_MEMBER(FixedStepCallbackRegistry_ClearSingleton_Unwind)},
-    {0x8748F0, "auto_mixed", "PendingRegistry_ClearPublicationAndResetBase", GAME_MEMBER(PendingRegistry_ClearPublicationAndResetBase)},
-    {0x874F00, "auto_mixed", "UnitTickElement_ClearSubList", enter_874F00},
-    {0x874FB0, "auto_mixed", "function_874FB0", GAME_MEMBER(function_874FB0)},
-    {0x875450, "auto_mixed", "function_875450", GAME_MEMBER(function_875450)},
-    {0x875850, "auto_mixed", "PendingRegistry_ScalarRetire", GAME_MEMBER(PendingRegistry_ScalarRetire)},
-    {0x875890, "auto_mixed", "TickRegistration_Construct", GAME_MEMBER(TickRegistration_Construct)},
-    {0x875920, "auto_mixed", "TickElement_ScalarDeletingDtor", GAME_MEMBER(TickElement_ScalarDeletingDtor)},
+    {EXE_ROW(fn::mixed::NativeQwordVector_Destroy), "auto_mixed", "NativeQwordVector_Destroy", GAME_MEMBER(NativeQwordVector_Destroy)},
+    {EXE_ROW(fn::mixed::ForceEvent_CancelRequest), "auto_mixed", "ForceEvent_CancelRequest", GAME_MEMBER(ForceEvent_CancelRequest)},
+    {EXE_ROW(fn::mixed::FixedStepCallbackRegistry_ClearSingleton_Unwind), "auto_mixed", "FixedStepCallbackRegistry_ClearSingleton_Unwind", GAME_MEMBER(FixedStepCallbackRegistry_ClearSingleton_Unwind)},
+    {EXE_ROW(fn::mixed::PendingRegistry_ClearPublicationAndResetBase), "auto_mixed", "PendingRegistry_ClearPublicationAndResetBase", GAME_MEMBER(PendingRegistry_ClearPublicationAndResetBase)},
+    {s32(game::exe::fn::other::BSP_UnitTickElement_ClearSubList), "auto_mixed", "UnitTickElement_ClearSubList", enter_874F00},
+    {EXE_ROW(fn::mixed::function_874FB0), "auto_mixed", "function_874FB0", GAME_MEMBER(function_874FB0)},
+    {EXE_ROW(fn::mixed::function_875450), "auto_mixed", "function_875450", GAME_MEMBER(function_875450)},
+    {EXE_ROW(fn::mixed::PendingRegistry_ScalarRetire), "auto_mixed", "PendingRegistry_ScalarRetire", GAME_MEMBER(PendingRegistry_ScalarRetire)},
+    {EXE_ROW(fn::step::construct), "auto_mixed", "TickRegistration_Construct", GAME_MEMBER(TickRegistration_Construct)},
+    {EXE_ROW(fn::mixed::TickElement_ScalarDeletingDtor), "auto_mixed", "TickElement_ScalarDeletingDtor", GAME_MEMBER(TickElement_ScalarDeletingDtor)},
 };
 extern "C" const x32::Fn k3a_00875890 = GAME_MEMBER(TickRegistration_Construct); extern "C" void k3_00875890(x32::Cpu& c) { k3a_00875890(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -221,7 +221,7 @@ BotTaskLevelBomb* BotTaskLevelBomb_ConstructFromStream(BotTaskLevelBomb* self, s
     auto* botApproachLevelBomb = &self->field_3F8;
     exe::BotTaskLevelBomb_ConstructApproachBlockFromStream(botApproachLevelBomb, arg1, arg2);
     auto* botStateRegistry = as<BotStateRegistry>(advance(&self->field_3F8, 220));
-    self->table = 0xD20210u;
+    self->table = game::exe::var::rdata::rdata_D20210;
     botApproachLevelBomb->speedRatio24.address = addressOf(pointer<s32>(kTable_BotTaskLevelBomb));
     botStateRegistry->profileWord00 = kTable_BotTaskLevelBomb_;
     exe::BotApproach_BindToTask(botApproachLevelBomb, self);
@@ -244,17 +244,17 @@ BotTaskLevelBomb* BotTaskLevelBombFactory_Create(s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x9B8420, "auto_ai", "BotTaskLevelBomb_FollowWaitValue", GAME_MEMBER(BotTaskLevelBomb_FollowWaitValue)},
-    {0x9B8450, "auto_ai", "BotTaskLevelBomb_StepResult", GAME_MEMBER(BotTaskLevelBomb_StepResult)},
-    {0x9B87B0, "auto_ai", "BotTaskLevelBomb_Save", GAME_MEMBER(BotTaskLevelBomb_Save)},
-    {0x9B8820, "auto_ai", "BotTaskLevelBomb_EnterAttackState", GAME_MEMBER(BotTaskLevelBomb_EnterAttackState)},
-    {0x9B88F0, "auto_ai", "BotTaskLevelBomb_UpdateState", GAME_MEMBER(BotTaskLevelBomb_UpdateState)},
-    {0x9B8C90, "auto_ai", "BotTaskLevelBomb_UpdateCruiseProfile", GAME_MEMBER(BotTaskLevelBomb_UpdateCruiseProfile)},
-    {0x9B8D80, "auto_ai", "BotTaskLevelBomb_ShouldBreakOff", GAME_MEMBER(BotTaskLevelBomb_ShouldBreakOff)},
-    {0x9B8E80, "auto_ai", "BotTaskLevelBomb_DestructBody", GAME_MEMBER(BotTaskLevelBomb_DestructBody)},
-    {0x9B8EE0, "auto_ai", "BotTaskLevelBomb_ConstructFromStream", GAME_MEMBER(BotTaskLevelBomb_ConstructFromStream)},
-    {0x9B9030, "auto_ai", "BotTask_MakeLevelBomb", GAME_REGISTERS(BotTask_MakeLevelBomb)},
-    {0x9B90A0, "auto_ai", "BotTaskLevelBombFactory_Create", GAME_STDCALL(BotTaskLevelBombFactory_Create)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_FollowWaitValue), "auto_ai", "BotTaskLevelBomb_FollowWaitValue", GAME_MEMBER(BotTaskLevelBomb_FollowWaitValue)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_StepResult), "auto_ai", "BotTaskLevelBomb_StepResult", GAME_MEMBER(BotTaskLevelBomb_StepResult)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_Save), "auto_ai", "BotTaskLevelBomb_Save", GAME_MEMBER(BotTaskLevelBomb_Save)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_EnterAttackState), "auto_ai", "BotTaskLevelBomb_EnterAttackState", GAME_MEMBER(BotTaskLevelBomb_EnterAttackState)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_UpdateState), "auto_ai", "BotTaskLevelBomb_UpdateState", GAME_MEMBER(BotTaskLevelBomb_UpdateState)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_UpdateCruiseProfile), "auto_ai", "BotTaskLevelBomb_UpdateCruiseProfile", GAME_MEMBER(BotTaskLevelBomb_UpdateCruiseProfile)},
+    {EXE_ROW(fn::ai::BotTaskLevelBomb_ShouldBreakOff), "auto_ai", "BotTaskLevelBomb_ShouldBreakOff", GAME_MEMBER(BotTaskLevelBomb_ShouldBreakOff)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_DestructBody), "auto_ai", "BotTaskLevelBomb_DestructBody", GAME_MEMBER(BotTaskLevelBomb_DestructBody)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_ConstructFromStream), "auto_ai", "BotTaskLevelBomb_ConstructFromStream", GAME_MEMBER(BotTaskLevelBomb_ConstructFromStream)},
+    {EXE_ROW(fn::weapons::BSP_BotTask_MakeLevelBomb), "auto_ai", "BotTask_MakeLevelBomb", GAME_REGISTERS(BotTask_MakeLevelBomb)},
+    {EXE_ROW(fn::ai::BotTaskLevelBombFactory_Create), "auto_ai", "BotTaskLevelBombFactory_Create", GAME_STDCALL(BotTaskLevelBombFactory_Create)},
 };
 extern "C" const x32::Fn k3a_009B8820 = GAME_MEMBER(BotTaskLevelBomb_EnterAttackState); extern "C" void k3_009B8820(x32::Cpu& c) { k3a_009B8820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B88F0 = GAME_MEMBER(BotTaskLevelBomb_UpdateState); extern "C" void k3_009B88F0(x32::Cpu& c) { k3a_009B88F0(c); }   // K3 direct target

@@ -375,18 +375,18 @@ float GamepadForce_ConstantRequestValue(GamepadForce* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7AF150, "auto_camera_and_input", "CameraPath_DeriveKnots", GAME_MEMBER(CameraPath_DeriveKnots)},
-    {0x7AFAC0, "auto_camera_and_input", "CameraPath_SampleLocalLinear", GAME_MEMBER(CameraPath_SampleLocalLinear)},
-    {0x7AFD60, "auto_camera_and_input", "CameraPath_SampleWorldLinear", GAME_MEMBER(CameraPath_SampleWorldLinear)},
-    {0x7B03C0, "auto_camera_and_input", "CameraPath_SampleWorld_7B03C0", GAME_MEMBER(CameraPath_SampleWorld_7B03C0)},
-    {0x7B04C0, "auto_camera_and_input", "CameraPath_SampleWorld_7B04C0", GAME_MEMBER(CameraPath_SampleWorld_7B04C0)},
-    {0x7B0610, "auto_camera_and_input", "function_7B0610", GAME_MEMBER(function_7B0610)},
-    {0x7B28F0, "auto_camera_and_input", "CameraPathComponent_Construct", GAME_MEMBER(CameraPathComponent_Construct)},
-    {0x7B3730, "auto_camera_and_input", "CameraPath_LoadPathPoints", GAME_MEMBER(CameraPath_LoadPathPoints)},
-    {0x7B3A80, "auto_camera_and_input", "CameraPath_Activate", GAME_MEMBER(CameraPath_Activate)},
-    {0x7F7C60, "auto_camera_and_input", "PlayerRecord_SetCameraState", GAME_MEMBER(PlayerRecord_SetCameraState)},
-    {0x7F7CD0, "auto_camera_and_input", "PlayerRecord_HasRecentCameraState", GAME_MEMBER(PlayerRecord_HasRecentCameraState)},
-    {0x872320, "auto_camera_and_input", "GamepadForce_ConstantRequestValue", GAME_MEMBER(GamepadForce_ConstantRequestValue)},
+    {EXE_ROW(fn::camera::BSP_CameraPath_DeriveKnots), "auto_camera_and_input", "CameraPath_DeriveKnots", GAME_MEMBER(CameraPath_DeriveKnots)},
+    {EXE_ROW(fn::camera::BSP_CameraPath_SampleLocalLinear), "auto_camera_and_input", "CameraPath_SampleLocalLinear", GAME_MEMBER(CameraPath_SampleLocalLinear)},
+    {EXE_ROW(fn::camera::BSP_CameraPath_SampleWorldLinear), "auto_camera_and_input", "CameraPath_SampleWorldLinear", GAME_MEMBER(CameraPath_SampleWorldLinear)},
+    {EXE_ROW(fn::camera::BSP_CameraPath_SampleWorld), "auto_camera_and_input", "CameraPath_SampleWorld_7B03C0", GAME_MEMBER(CameraPath_SampleWorld_7B03C0)},
+    {EXE_ROW(fn::camera::BSP_CameraPath_SampleWorld_007b04c0), "auto_camera_and_input", "CameraPath_SampleWorld_7B04C0", GAME_MEMBER(CameraPath_SampleWorld_7B04C0)},
+    {EXE_ROW(fn::camera_and_input::fn_7B0610), "auto_camera_and_input", "function_7B0610", GAME_MEMBER(function_7B0610)},
+    {EXE_ROW(fn::camera::BSP_CameraPathComponent_Construct), "auto_camera_and_input", "CameraPathComponent_Construct", GAME_MEMBER(CameraPathComponent_Construct)},
+    {EXE_ROW(fn::camera::BSP_CameraPath_LoadPathPoints), "auto_camera_and_input", "CameraPath_LoadPathPoints", GAME_MEMBER(CameraPath_LoadPathPoints)},
+    {EXE_ROW(fn::camera_and_input::CameraPath_Activate), "auto_camera_and_input", "CameraPath_Activate", GAME_MEMBER(CameraPath_Activate)},
+    {EXE_ROW(fn::camera::BSP_PlayerRecord_SetCameraState), "auto_camera_and_input", "PlayerRecord_SetCameraState", GAME_MEMBER(PlayerRecord_SetCameraState)},
+    {EXE_ROW(fn::camera::BSP_PlayerRecord_HasRecentCameraState), "auto_camera_and_input", "PlayerRecord_HasRecentCameraState", GAME_MEMBER(PlayerRecord_HasRecentCameraState)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_ConstantRequestValue), "auto_camera_and_input", "GamepadForce_ConstantRequestValue", GAME_MEMBER(GamepadForce_ConstantRequestValue)},
 };
 extern "C" const x32::Fn k3a_007AF150 = GAME_MEMBER(CameraPath_DeriveKnots); extern "C" void k3_007AF150(x32::Cpu& c) { k3a_007AF150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B03C0 = GAME_MEMBER(CameraPath_SampleWorld_7B03C0); extern "C" void k3_007B03C0(x32::Cpu& c) { k3a_007B03C0(c); }   // K3 direct target

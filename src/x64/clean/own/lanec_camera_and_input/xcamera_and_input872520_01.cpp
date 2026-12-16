@@ -1,6 +1,7 @@
 // xcamera_and_input872520_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input872520_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input872520 {
 namespace {
@@ -78,7 +79,7 @@ s32 allocate_native_damageable_fake_effect_rows(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -110,7 +111,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -296,32 +297,42 @@ void scored_make_heap(Object_18* self, s32 extra, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x872520, "lanec_camera_and_input", "GamepadForce_AlternatingRequestDeletingDestructor", GAME_MEMBER(GamepadForce_AlternatingRequestDeletingDestructor)},
-    {0x873060, "lanec_camera_and_input", "function_873060", GAME_MEMBER(function_873060)},
-    {0x873420, "lanec_camera_and_input", "function_873420", GAME_MEMBER(function_873420)},
-    {0x873530, "lanec_camera_and_input", "CG_scalar_deleting_dtor_873530", GAME_MEMBER(CG_scalar_deleting_dtor_873530)},
-    {0x873720, "lanec_camera_and_input", "CG_scalar_deleting_dtor_873720", GAME_MEMBER(CG_scalar_deleting_dtor_873720)},
-    {0x873860, "lanec_camera_and_input", "CG_scalar_deleting_dtor_873860", GAME_MEMBER(CG_scalar_deleting_dtor_873860)},
-    {0x8746F0, "lanec_camera_and_input", "function_8746F0", GAME_STDCALL(function_8746F0)},
-    {0x874700, "lanec_camera_and_input", "function_874700", GAME_STDCALL(function_874700)},
-    {0x8769B0, "lanec_camera_and_input", "allocate_native_damageable_fake_effect_rows", GAME_MEMBER(allocate_native_damageable_fake_effect_rows)},
-    {0x87A4E0, "lanec_camera_and_input", "function_87A4E0", GAME_MEMBER(function_87A4E0)},
-    {0x87A4F0, "lanec_camera_and_input", "function_87A4F0", GAME_MEMBER(function_87A4F0)},
-    {0x87A500, "lanec_camera_and_input", "function_87A500", GAME_MEMBER(function_87A500)},
-    {0x87A510, "lanec_camera_and_input", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x87B8F0, "lanec_camera_and_input", "STL_DamageableFakeEffectVector_Erase", GAME_MEMBER(STL_DamageableFakeEffectVector_Erase)},
-    {0x87C6F0, "lanec_camera_and_input", "function_87C6F0", GAME_STDCALL(function_87C6F0)},
-    {0x87F9F0, "lanec_camera_and_input", "Landscape_SetMatrixNoOp", GAME_STDCALL(Landscape_SetMatrixNoOp)},
-    {0x87FE80, "lanec_camera_and_input", "Landscape_VSlot198_NoOp", GAME_STDCALL(Landscape_VSlot198_NoOp)},
-    {0x887500, "lanec_camera_and_input", "function_887500", GAME_MEMBER(function_887500)},
-    {0x8898C0, "lanec_camera_and_input", "scored_push_heap", GAME_REGISTERS(scored_push_heap)},
-    {0x88A0C0, "lanec_camera_and_input", "scored_med3", GAME_REGISTERS(scored_med3)},
-    {0x88A130, "lanec_camera_and_input", "scored_adjust_heap", GAME_REGISTERS(scored_adjust_heap)},
-    {0x88A1E0, "lanec_camera_and_input", "scored_uninitialized_copy", GAME_REGISTERS(scored_uninitialized_copy)},
-    {0x88A5C0, "lanec_camera_and_input", "scored_uninitialized_fill_n", GAME_REGISTERS(scored_uninitialized_fill_n)},
-    {0x88A650, "lanec_camera_and_input", "scored_median", GAME_REGISTERS(scored_median)},
-    {0x88A6D0, "lanec_camera_and_input", "scored_make_heap", GAME_REGISTERS(scored_make_heap)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_AlternatingRequestDeletingDestructo), "lanec_camera_and_input", "GamepadForce_AlternatingRequestDeletingDestructor", GAME_MEMBER(GamepadForce_AlternatingRequestDeletingDestructor)},
+    {EXE_ROW(fn::camera_and_input::function_873060), "lanec_camera_and_input", "function_873060", GAME_MEMBER(function_873060)},
+    {EXE_ROW(fn::camera_and_input::function_873420), "lanec_camera_and_input", "function_873420", GAME_MEMBER(function_873420)},
+    {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor_873530), "lanec_camera_and_input", "CG_scalar_deleting_dtor_873530", GAME_MEMBER(CG_scalar_deleting_dtor_873530)},
+    {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor_873720), "lanec_camera_and_input", "CG_scalar_deleting_dtor_873720", GAME_MEMBER(CG_scalar_deleting_dtor_873720)},
+    {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor_873860), "lanec_camera_and_input", "CG_scalar_deleting_dtor_873860", GAME_MEMBER(CG_scalar_deleting_dtor_873860)},
+    {EXE_ROW(fn::AI::fn_8746F0), "lanec_camera_and_input", "function_8746F0", GAME_STDCALL(function_8746F0)},
+    {EXE_ROW(fn::AI::fn_874700), "lanec_camera_and_input", "function_874700", GAME_STDCALL(function_874700)},
+    {EXE_ROW(fn::other::allocate_native_damageable_fake_effect_rows_0087), "lanec_camera_and_input", "allocate_native_damageable_fake_effect_rows", GAME_MEMBER(allocate_native_damageable_fake_effect_rows)},
+    {EXE_ROW(fn::camera_and_input::function_87A4E0), "lanec_camera_and_input", "function_87A4E0", GAME_MEMBER(function_87A4E0)},
+    {EXE_ROW(fn::camera_and_input::function_87A4F0), "lanec_camera_and_input", "function_87A4F0", GAME_MEMBER(function_87A4F0)},
+    {EXE_ROW(fn::camera_and_input::function_87A500), "lanec_camera_and_input", "function_87A500", GAME_MEMBER(function_87A500)},
+    {EXE_ROW(fn::other::STL_xlen_throw_0087a510), "lanec_camera_and_input", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::other::STL_DamageableFakeEffectVector_Erase_0087B8F0), "lanec_camera_and_input", "STL_DamageableFakeEffectVector_Erase", GAME_MEMBER(STL_DamageableFakeEffectVector_Erase)},
+    {EXE_ROW(fn::camera_and_input::function_87C6F0), "lanec_camera_and_input", "function_87C6F0", GAME_STDCALL(function_87C6F0)},
+    {EXE_ROW(fn::camera_and_input::Landscape_SetMatrixNoOp), "lanec_camera_and_input", "Landscape_SetMatrixNoOp", GAME_STDCALL(Landscape_SetMatrixNoOp)},
+    {EXE_ROW(fn::camera_and_input::Landscape_VSlot198_NoOp), "lanec_camera_and_input", "Landscape_VSlot198_NoOp", GAME_STDCALL(Landscape_VSlot198_NoOp)},
+    {EXE_ROW(fn::camera_and_input::function_887500), "lanec_camera_and_input", "function_887500", GAME_MEMBER(function_887500)},
+    {EXE_ROW(fn::other::scored_push_heap_008898c0), "lanec_camera_and_input", "scored_push_heap", GAME_REGISTERS(scored_push_heap)},
+    {EXE_ROW(fn::other::scored_med3_0088a0c0), "lanec_camera_and_input", "scored_med3", GAME_REGISTERS(scored_med3)},
+    {EXE_ROW(fn::other::scored_adjust_heap_0088a130), "lanec_camera_and_input", "scored_adjust_heap", GAME_REGISTERS(scored_adjust_heap)},
+    {EXE_ROW(fn::camera_and_input::scored_uninitialized_copy), "lanec_camera_and_input", "scored_uninitialized_copy", GAME_REGISTERS(scored_uninitialized_copy)},
+    {EXE_ROW(fn::camera_and_input::scored_uninitialized_fill_n), "lanec_camera_and_input", "scored_uninitialized_fill_n", GAME_REGISTERS(scored_uninitialized_fill_n)},
+    {EXE_ROW(fn::other::scored_median_0088a650), "lanec_camera_and_input", "scored_median", GAME_REGISTERS(scored_median)},
+    {EXE_ROW(fn::other::scored_make_heap_0088a6d0), "lanec_camera_and_input", "scored_make_heap", GAME_REGISTERS(scored_make_heap)},
 };
+extern "C" const x32::Fn k3a_008746F0 = GAME_STDCALL(function_8746F0); extern "C" void k3_008746F0(x32::Cpu& c) { k3a_008746F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00874700 = GAME_STDCALL(function_874700); extern "C" void k3_00874700(x32::Cpu& c) { k3a_00874700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008769B0 = GAME_MEMBER(allocate_native_damageable_fake_effect_rows); extern "C" void k3_008769B0(x32::Cpu& c) { k3a_008769B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087A510 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_0087A510(x32::Cpu& c) { k3a_0087A510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087B8F0 = GAME_MEMBER(STL_DamageableFakeEffectVector_Erase); extern "C" void k3_0087B8F0(x32::Cpu& c) { k3a_0087B8F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008898C0 = GAME_REGISTERS(scored_push_heap); extern "C" void k3_008898C0(x32::Cpu& c) { k3a_008898C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0088A0C0 = GAME_REGISTERS(scored_med3); extern "C" void k3_0088A0C0(x32::Cpu& c) { k3a_0088A0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0088A130 = GAME_REGISTERS(scored_adjust_heap); extern "C" void k3_0088A130(x32::Cpu& c) { k3a_0088A130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0088A650 = GAME_REGISTERS(scored_median); extern "C" void k3_0088A650(x32::Cpu& c) { k3a_0088A650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0088A6D0 = GAME_REGISTERS(scored_make_heap); extern "C" void k3_0088A6D0(x32::Cpu& c) { k3a_0088A6D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

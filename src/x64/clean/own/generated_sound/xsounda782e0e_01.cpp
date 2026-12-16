@@ -55,7 +55,7 @@ void LogicalDialog_Start(LogicalDialog* self) {
             if (value_20 == 0 || value_20 == 3) {
                 auto* copyName = exe::SoundStream_CopyName(soundStream_4, &string2);
                 auto* characters = copyName->characters.get();
-                if (!characters) characters = pointer<char>(0xF8BBD0);
+                if (!characters) characters = pointer<char>(game::exe::var::data::data_F8BBD0);
                 exe::function_4254B0(characters, kText_Restarting_s, characters);
                 string2.destroy();
                 exe::SoundStream_Start(self->soundStream_4, &self->field_8);
@@ -67,7 +67,7 @@ void LogicalDialog_Start(LogicalDialog* self) {
     }
     s32 value_14 = self->field_14;
     auto* logicalDialogConfiguration = &self->field_10;
-    if (value_14 == 0) value_14 = 0xf8bbd0;
+    if (value_14 == 0) value_14 = game::exe::var::data::data_F8BBD0;
     exe::function_4254B0(value_14, kText_Start_pending_s, value_14);
     self->field_4C = 0;
     auto* soundStream_42 = self->soundStream_4.get();
@@ -123,14 +123,14 @@ void enter_A78620(Cpu& c) {
     ecx = entry - 8;
     word10 = ecx;
     ecx = memory<u32>(eax + 4);
-    enter(c, entry - 0x10, 0xA77FF0u, 0xA7863Cu);  // SoundStream_CopyName
+    enter(c, entry - 0x10, game::exe::fn::files::BSP_SoundStream_CopyName, game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream + 0x1C);  // SoundStream_CopyName
     eax = memory<u32>(eax + 4);
     if (eax != 0) goto atA78648;
-    eax = 0xF8BBD0u;
+    eax = game::exe::var::data::data_F8BBD0;
 atA78648:
     word10 = eax;
-    word14 = 0xD58EACu;  // "cMusicManager::EndDialogStream %s"
-    enter(c, entry - 0x14, 0x4254B0u, 0xA78653u);
+    word14 = game::exe::var::text::cMusicManager_EndDialogStream_s;  // "cMusicManager::EndDialogStream %s"
+    enter(c, entry - 0x14, game::exe::fn::planes::complain, game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream + 0x33);
     ecx = word4;
     if (ecx == 0) goto atA78675;
     eax = word8;
@@ -138,14 +138,14 @@ atA78648:
     eax += 1;
     word14 = eax;
     word18 = ecx;
-    enter(c, entry - 0x18, 0x419CC0u, 0xA7866Eu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x18, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream + 0x4E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x18, 0xBD1510u, 0xA78675u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream + 0x55);  // SizedStoragePool_ReturnBlock
 atA78675:
     edx = memory<u32>(esi + 0xC);
     ecx = memory<u32>(edx + 4);
     esi = wordC;
-    { leaveTo(c, entry, 0xA86F40u); return; }  // SoundStream_RequestStop
+    { leaveTo(c, entry, game::exe::fn::files::BSP_SoundStream_RequestStop); return; }  // SoundStream_RequestStop
 atA78684:
     esi = wordC;
     c.esp = entry + 4; return;
@@ -154,7 +154,7 @@ atA78684:
 // A786F0
 void StreamedDialogManager_RequestMusic(StreamedDialogManager* self, Object_3* object, Object_10* object2, float x3) {
     s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = 0xf8bbd0;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_F8BBD0;
     exe::function_4254B0_3(value_4, kText_New_music_requested_s_at_d, value_4, self->field_50);
     s32 global_CE2220{};
     String* string{};
@@ -239,12 +239,12 @@ void MusicDirector_SetLevel(MusicDirector* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xA782E0, "auto_sound", "MusicDirector_SelectRowAndStoreName", GAME_MEMBER(MusicDirector_SelectRowAndStoreName)},
-    {0xA78330, "auto_sound", "StreamedDialogManager_SetChannelVolumeByName", GAME_MEMBER(StreamedDialogManager_SetChannelVolumeByName)},
-    {0xA783F0, "auto_sound", "LogicalDialog_Start", GAME_MEMBER(LogicalDialog_Start)},
-    {0xA78620, "auto_sound", "StreamedDialogManager_EndDialogStream", enter_A78620},
-    {0xA786F0, "auto_sound", "StreamedDialogManager_RequestMusic", GAME_MEMBER(StreamedDialogManager_RequestMusic)},
-    {0xA788A0, "auto_sound", "MusicDirector_SetLevel", GAME_MEMBER(MusicDirector_SetLevel)},
+    {EXE_ROW(fn::sound::BSP_MusicDirector_SelectRowAndStoreName), "auto_sound", "MusicDirector_SelectRowAndStoreName", GAME_MEMBER(MusicDirector_SelectRowAndStoreName)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogManager_SetChannelVolumeByName), "auto_sound", "StreamedDialogManager_SetChannelVolumeByName", GAME_MEMBER(StreamedDialogManager_SetChannelVolumeByName)},
+    {EXE_ROW(fn::sound::LogicalDialog_Start), "auto_sound", "LogicalDialog_Start", GAME_MEMBER(LogicalDialog_Start)},
+    {s32(game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream), "auto_sound", "StreamedDialogManager_EndDialogStream", enter_A78620},
+    {EXE_ROW(fn::files::BSP_StreamedDialogManager_RequestMusic), "auto_sound", "StreamedDialogManager_RequestMusic", GAME_MEMBER(StreamedDialogManager_RequestMusic)},
+    {EXE_ROW(fn::sound::BSP_MusicDirector_SetLevel), "auto_sound", "MusicDirector_SetLevel", GAME_MEMBER(MusicDirector_SetLevel)},
 };
 extern "C" const x32::Fn k3a_00A782E0 = GAME_MEMBER(MusicDirector_SelectRowAndStoreName); extern "C" void k3_00A782E0(x32::Cpu& c) { k3a_00A782E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A78330 = GAME_MEMBER(StreamedDialogManager_SetChannelVolumeByName); extern "C" void k3_00A78330(x32::Cpu& c) { k3a_00A78330(c); }   // K3 direct target

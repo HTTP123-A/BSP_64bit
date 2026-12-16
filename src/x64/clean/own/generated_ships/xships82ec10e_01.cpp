@@ -60,12 +60,12 @@ Object_8* function_82F4E0(Object_7* self, Object_8* object, s32 arg2, s32 arg3, 
 }
 
 x32::Rep rows[] = {
-    {0x82EC10, "auto_ships", "ShipTrafficRecord_CopyConstructAt", GAME_REGISTERS(ShipTrafficRecord_CopyConstructAt)},
-    {0x82F260, "auto_ships", "function_82F260", GAME_STDCALL(function_82F260)},
-    {0x82F390, "auto_ships", "function_82F390", GAME_STDCALL(function_82F390)},
-    {0x82F3C0, "auto_ships", "function_82F3C0", GAME_MEMBER(function_82F3C0)},
-    {0x82F440, "auto_ships", "function_82F440", GAME_MEMBER(function_82F440)},
-    {0x82F4E0, "auto_ships", "function_82F4E0", GAME_MEMBER(function_82F4E0)},
+    {EXE_ROW(fn::ships::ShipTrafficRecord_CopyConstructAt), "auto_ships", "ShipTrafficRecord_CopyConstructAt", GAME_REGISTERS(ShipTrafficRecord_CopyConstructAt)},
+    {EXE_ROW(fn::ships::fn_82F260), "auto_ships", "function_82F260", GAME_STDCALL(function_82F260)},
+    {EXE_ROW(fn::ships::fn_82F390), "auto_ships", "function_82F390", GAME_STDCALL(function_82F390)},
+    {EXE_ROW(fn::ships::fn_82F3C0), "auto_ships", "function_82F3C0", GAME_MEMBER(function_82F3C0)},
+    {EXE_ROW(fn::ships::fn_82F440), "auto_ships", "function_82F440", GAME_MEMBER(function_82F440)},
+    {EXE_ROW(fn::ships::fn_82F4E0), "auto_ships", "function_82F4E0", GAME_MEMBER(function_82F4E0)},
 };
 extern "C" const x32::Fn k3a_0082F260 = GAME_STDCALL(function_82F260); extern "C" void k3_0082F260(x32::Cpu& c) { k3a_0082F260(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082F390 = GAME_STDCALL(function_82F390); extern "C" void k3_0082F390(x32::Cpu& c) { k3a_0082F390(c); }   // K3 direct target

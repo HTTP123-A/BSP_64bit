@@ -287,18 +287,18 @@ void MultiSessionBrowserScreen_MoveSelection(MultiSessionBrowserScreen* self, Gu
 }
 
 x32::Rep rows[] = {
-    {0x568CB0, "auto_network", "MultiSessionBrowserScreen_BackFromResults", GAME_STDCALL(MultiSessionBrowserScreen_BackFromResults)},
-    {0x568CE0, "auto_network", "SessionSearchResult_CopyConstruct", GAME_MEMBER(SessionSearchResult_CopyConstruct)},
-    {0x568D40, "auto_network", "MultiSessionBrowserScreen_GetSelectedXuid", GAME_MEMBER(MultiSessionBrowserScreen_GetSelectedXuid)},
-    {0x568DF0, "auto_network", "MultiSessionBrowserScreen_SelectToggle", GAME_MEMBER(MultiSessionBrowserScreen_SelectToggle)},
-    {0x568EB0, "auto_network", "Singleton00F8894C_ClearBase", GAME_MEMBER(Singleton00F8894C_ClearBase)},
-    {0x569F30, "auto_network", "function_569F30", GAME_MEMBER(function_569F30)},
-    {0x56A870, "auto_network", "SessionRecord_LessBySortKey", GAME_MEMBER(SessionRecord_LessBySortKey)},
-    {0x56AA70, "auto_network", "MultiSessionBrowserScreen_FocusList", GAME_MEMBER(MultiSessionBrowserScreen_FocusList)},
-    {0x56AAD0, "auto_network", "MultiSessionBrowserScreen_ReturnToList", GAME_MEMBER(MultiSessionBrowserScreen_ReturnToList)},
-    {0x56AC40, "auto_network", "function_56AC40", GAME_MEMBER(function_56AC40)},
-    {0x56B0F0, "auto_network", "function_56B0F0", GAME_MEMBER(function_56B0F0)},
-    {0x56B610, "auto_network", "MultiSessionBrowserScreen_MoveSelection", GAME_MEMBER(MultiSessionBrowserScreen_MoveSelection)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_BackFromResults), "auto_network", "MultiSessionBrowserScreen_BackFromResults", GAME_STDCALL(MultiSessionBrowserScreen_BackFromResults)},
+    {EXE_ROW(fn::network::BSP_SessionSearchResult_CopyConstruct), "auto_network", "SessionSearchResult_CopyConstruct", GAME_MEMBER(SessionSearchResult_CopyConstruct)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_GetSelectedXuid), "auto_network", "MultiSessionBrowserScreen_GetSelectedXuid", GAME_MEMBER(MultiSessionBrowserScreen_GetSelectedXuid)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_SelectToggle), "auto_network", "MultiSessionBrowserScreen_SelectToggle", GAME_MEMBER(MultiSessionBrowserScreen_SelectToggle)},
+    {EXE_ROW(fn::network::Singleton00F8894C_ClearBase), "auto_network", "Singleton00F8894C_ClearBase", GAME_MEMBER(Singleton00F8894C_ClearBase)},
+    {EXE_ROW(fn::network::fn_569F30), "auto_network", "function_569F30", GAME_MEMBER(function_569F30)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_LessBySortKey), "auto_network", "SessionRecord_LessBySortKey", GAME_MEMBER(SessionRecord_LessBySortKey)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_FocusList), "auto_network", "MultiSessionBrowserScreen_FocusList", GAME_MEMBER(MultiSessionBrowserScreen_FocusList)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_ReturnToList), "auto_network", "MultiSessionBrowserScreen_ReturnToList", GAME_MEMBER(MultiSessionBrowserScreen_ReturnToList)},
+    {EXE_ROW(fn::network::fn_56AC40), "auto_network", "function_56AC40", GAME_MEMBER(function_56AC40)},
+    {EXE_ROW(fn::network::fn_56B0F0), "auto_network", "function_56B0F0", GAME_MEMBER(function_56B0F0)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_MoveSelection), "auto_network", "MultiSessionBrowserScreen_MoveSelection", GAME_MEMBER(MultiSessionBrowserScreen_MoveSelection)},
 };
 extern "C" const x32::Fn k3a_00568CB0 = GAME_STDCALL(MultiSessionBrowserScreen_BackFromResults); extern "C" void k3_00568CB0(x32::Cpu& c) { k3a_00568CB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00568DF0 = GAME_MEMBER(MultiSessionBrowserScreen_SelectToggle); extern "C" void k3_00568DF0(x32::Cpu& c) { k3a_00568DF0(c); }   // K3 direct target

@@ -364,18 +364,18 @@ void enter_5CC5E0(Cpu& c) { enterPrivate(c, 2, [&] { return MovCam_ShowModeText(
 void enter_5CC770(Cpu& c) { enterPrivate(c, 0, [&] { return HudMovieCameraDebugScreen_Register(incoming<HudMovieCameraDebugScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5C0810, "auto_menu", "HudMinimapScreen_Construct", GAME_MEMBER(HudMinimapScreen_Construct)},
-    {0x5C3470, "auto_menu", "MissionTreeScreen_FindMissionByName", GAME_MEMBER(MissionTreeScreen_FindMissionByName)},
-    {0x5C3BE0, "auto_menu", "MissionTreeScreen_IsGroupCompleted", GAME_MEMBER(MissionTreeScreen_IsGroupCompleted)},
-    {0x5C5B40, "auto_menu", "MissionTree_AppendBriefingLayerNames", GAME_MEMBER(MissionTree_AppendBriefingLayerNames)},
-    {0x5CA520, "auto_menu", "function_5CA520", GAME_MEMBER(function_5CA520)},
-    {0x5CBC30, "auto_menu", "HudMovieScreen_ShowBlackBars", GAME_MEMBER(HudMovieScreen_ShowBlackBars)},
-    {0x5CBCC0, "auto_menu", "HudMovieScreen_HideBlackBars", GAME_MEMBER(HudMovieScreen_HideBlackBars)},
-    {0x5CC170, "auto_menu", "HudMovieScreen_EnsureCamera", GAME_MEMBER(HudMovieScreen_EnsureCamera)},
-    {0x5CC5E0, "auto_menu", "MovCam_ShowModeText", enter_5CC5E0},
-    {0x5CC770, "auto_menu", "HudMovieCameraDebugScreen_Register", enter_5CC770},
-    {0x5CCA80, "auto_menu", "HudMovieCameraDebugScreen_BindWidgets", GAME_MEMBER(HudMovieCameraDebugScreen_BindWidgets)},
-    {0x5CCE70, "auto_menu", "HudEngineMovieScreen_Register", GAME_MEMBER(HudEngineMovieScreen_Register)},
+    {EXE_ROW(fn::hud::BSP_HudMinimapScreen_Construct), "auto_menu", "HudMinimapScreen_Construct", GAME_MEMBER(HudMinimapScreen_Construct)},
+    {EXE_ROW(fn::missionTreeScreen::findMissionByName), "auto_menu", "MissionTreeScreen_FindMissionByName", GAME_MEMBER(MissionTreeScreen_FindMissionByName)},
+    {EXE_ROW(fn::script::BSP_MissionTreeScreen_IsGroupCompleted), "auto_menu", "MissionTreeScreen_IsGroupCompleted", GAME_MEMBER(MissionTreeScreen_IsGroupCompleted)},
+    {EXE_ROW(fn::menu::MissionTree_AppendBriefingLayerNames), "auto_menu", "MissionTree_AppendBriefingLayerNames", GAME_MEMBER(MissionTree_AppendBriefingLayerNames)},
+    {EXE_ROW(fn::menu::function_5CA520), "auto_menu", "function_5CA520", GAME_MEMBER(function_5CA520)},
+    {EXE_ROW(fn::hudMovieScreen::showBlackBars), "auto_menu", "HudMovieScreen_ShowBlackBars", GAME_MEMBER(HudMovieScreen_ShowBlackBars)},
+    {EXE_ROW(fn::hudMovieScreen::hideBlackBars), "auto_menu", "HudMovieScreen_HideBlackBars", GAME_MEMBER(HudMovieScreen_HideBlackBars)},
+    {EXE_ROW(fn::movieCamera::make), "auto_menu", "HudMovieScreen_EnsureCamera", GAME_MEMBER(HudMovieScreen_EnsureCamera)},
+    {s32(game::exe::fn::hud::BSP_MovCam_ShowModeText), "auto_menu", "MovCam_ShowModeText", enter_5CC5E0},
+    {s32(game::exe::fn::camera::BSP_HudMovieCameraDebugScreen_Register), "auto_menu", "HudMovieCameraDebugScreen_Register", enter_5CC770},
+    {EXE_ROW(fn::menu::HudMovieCameraDebugScreen_BindWidgets), "auto_menu", "HudMovieCameraDebugScreen_BindWidgets", GAME_MEMBER(HudMovieCameraDebugScreen_BindWidgets)},
+    {EXE_ROW(fn::menu::HudEngineMovieScreen_Register), "auto_menu", "HudEngineMovieScreen_Register", GAME_MEMBER(HudEngineMovieScreen_Register)},
 };
 extern "C" const x32::Fn k3a_005C0810 = GAME_MEMBER(HudMinimapScreen_Construct); extern "C" void k3_005C0810(x32::Cpu& c) { k3a_005C0810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C3470 = GAME_MEMBER(MissionTreeScreen_FindMissionByName); extern "C" void k3_005C3470(x32::Cpu& c) { k3a_005C3470(c); }   // K3 direct target

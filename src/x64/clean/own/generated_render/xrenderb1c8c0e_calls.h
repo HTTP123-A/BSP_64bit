@@ -5,26 +5,26 @@
 #include "xrenderb1c8c0e_types.h"
 
 namespace game::xrenderb1c8c0e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_PooledRenderBatch = 0xD5E5AC;   // table of functions
-constexpr u32 kTable_RenderBatchLock = 0xD5E5D4;   // table of functions
-constexpr u32 kTable_RenderCommandContext = 0xD5E5C4;   // table of functions
-constexpr u32 kTable_RenderLabelLock = 0xD5E5D8;   // table of functions
-constexpr u32 kText_A = 0xCE3818;   // "@$A"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline s32& g_109DBBC = global<s32>(0x109DBBC);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_PooledRenderBatch = game::exe::var::rdata::rdata_D5E5AC;   // table of functions
+constexpr u32 kTable_RenderBatchLock = game::exe::var::rdata::rdata_D5E5D4;   // table of functions
+constexpr u32 kTable_RenderCommandContext = game::exe::var::rdata::rdata_D5E5C4;   // table of functions
+constexpr u32 kTable_RenderLabelLock = game::exe::var::rdata::rdata_D5E5D8;   // table of functions
+constexpr u32 kText_A = game::exe::vtable::NoTable;   // "@$A"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline s32& g_109DBBC = global<s32>(game::exe::var::data::data_109DBBC);
 namespace exe {
-inline s32 RenderEntries_PushHeap(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(0xB1C1B0, self, edx_, {a1, a2, a3}); }
-inline s32 RenderEntries_RotatePointers(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(0xB1C210, self, edx_, {a1, a2, a3}); }
-inline s32 RenderEntries_OrderThreeSamples(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xB1C8C0, self, edx_, {a1, a2}); }
-inline s32 RenderEntries_AdjustHeap(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00B1C910, 0xB1C910, self, edx_, {a1, a2, a3}); }
-inline Object_10* RenderBatchLock_GetSingleton(Word self) { return call<Object_10*>(0xB1CD90, self); }
-inline s32 RenderEntries_ChooseMedianPivot(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xB1CF80, self, edx_, {a1, a2}); }
-inline s32 RenderBatch_Construct(Word self) { return callVia<s32>(k3_00B51D20, 0xB51D20, self); }
-inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, 0xBD1860, 0); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, 0x41CC80, self); }
+inline s32 RenderEntries_PushHeap(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(game::exe::fn::render::BSP_RenderEntries_PushHeap, self, edx_, {a1, a2, a3}); }
+inline s32 RenderEntries_RotatePointers(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(game::exe::fn::render::BSP_RenderEntries_RotatePointers, self, edx_, {a1, a2, a3}); }
+inline s32 RenderEntries_OrderThreeSamples(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::render::BSP_RenderEntries_OrderThreeSamples, self, edx_, {a1, a2}); }
+inline s32 RenderEntries_AdjustHeap(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00B1C910, game::exe::fn::render::BSP_RenderEntries_AdjustHeap, self, edx_, {a1, a2, a3}); }
+inline Object_10* RenderBatchLock_GetSingleton(Word self) { return call<Object_10*>(game::exe::fn::render::lockOf, self); }
+inline s32 RenderEntries_ChooseMedianPivot(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::render::BSP_RenderEntries_ChooseMedianPivot, self, edx_, {a1, a2}); }
+inline s32 RenderBatch_Construct(Word self) { return callVia<s32>(k3_00B51D20, game::exe::fn::render::BSP_RenderBatch_Construct, self); }
+inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
 }
 }

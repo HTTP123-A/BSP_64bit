@@ -5,13 +5,13 @@
 #include "xeffectsaffe20e_types.h"
 
 namespace game::xeffectsaffe20e {
-constexpr u32 kTable_RenderEffectBase = 0xD5E140;   // table of functions
-inline s32& g_CE2220 = global<s32>(0xCE2220);
+constexpr u32 kTable_RenderEffectBase = game::exe::var::rdata::rdata_D5E140;   // table of functions
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 namespace exe {
-inline s32 NamedPointerListArray_AddUnderName(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AFF290, 0xAFF290, self, {a1, a2, a3}); }
-inline s32 ParticleRows_SortDescending(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xB05420, self, edx_, {a1}); }
-inline Matrix* Node_GetLocalMatrix(Word self) { return call<Matrix*>(0xB6DB60, self); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline Object_9* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Object_9*>(0x413920, self, {a1, a2}); }
+inline s32 NamedPointerListArray_AddUnderName(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AFF290, game::exe::fn::other::BSP_NamedPointerListArray_AddUnderName, self, {a1, a2, a3}); }
+inline s32 ParticleRows_SortDescending(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::effects::BSP_ParticleRows_SortDescending, self, edx_, {a1}); }
+inline Matrix* Node_GetLocalMatrix(Word self) { return call<Matrix*>(game::exe::fn::ship::movePeriscope, self); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline Object_9* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Object_9*>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
 }
 }

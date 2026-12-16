@@ -256,18 +256,18 @@ IntMapRecord* IntMapRecord_Assign(IntMapRecord* self, s32* to) {
 }
 
 x32::Rep rows[] = {
-    {0x5CA970, "auto_scene", "function_5CA970", GAME_MEMBER(function_5CA970)},
-    {0x5CF460, "auto_scene", "ChatOverlayLine_CopyConstruct", GAME_MEMBER(ChatOverlayLine_CopyConstruct)},
-    {0x5CF4F0, "auto_scene", "ChatHistoryLine_CopyConstruct", GAME_MEMBER(ChatHistoryLine_CopyConstruct)},
-    {0x5F9710, "auto_scene", "Unit_IsKind9Or45Or46", GAME_MEMBER(Unit_IsKind9Or45Or46)},
-    {0x5FF330, "auto_scene", "StringMapCI_NodeValue_Construct", GAME_MEMBER(StringMapCI_NodeValue_Construct)},
-    {0x5FF4D0, "auto_scene", "NativeStringRecord_CopyConstruct", GAME_MEMBER(NativeStringRecord_CopyConstruct)},
-    {0x604A50, "auto_scene", "Entity_IsKind17AndReady", GAME_MEMBER(Entity_IsKind17AndReady)},
-    {0x60C610, "auto_scene", "Entity_InheritRaceAndActivate", GAME_MEMBER(Entity_InheritRaceAndActivate)},
-    {0x622F90, "auto_scene", "NativeStringPairInt_Construct", GAME_MEMBER(NativeStringPairInt_Construct)},
-    {0x6646F0, "auto_scene", "function_6646F0", GAME_MEMBER(function_6646F0)},
-    {0x6658D0, "auto_scene", "function_6658D0", GAME_MEMBER(function_6658D0)},
-    {0x669350, "auto_scene", "IntMapRecord_Assign", GAME_MEMBER(IntMapRecord_Assign)},
+    {EXE_ROW(fn::scene::function_5CA970), "auto_scene", "function_5CA970", GAME_MEMBER(function_5CA970)},
+    {EXE_ROW(fn::other::BSP_ChatOverlayLine_CopyConstruct), "auto_scene", "ChatOverlayLine_CopyConstruct", GAME_MEMBER(ChatOverlayLine_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_ChatHistoryLine_CopyConstruct), "auto_scene", "ChatHistoryLine_CopyConstruct", GAME_MEMBER(ChatHistoryLine_CopyConstruct)},
+    {EXE_ROW(fn::models::BSP_Unit_IsKind9Or45Or46), "auto_scene", "Unit_IsKind9Or45Or46", GAME_MEMBER(Unit_IsKind9Or45Or46)},
+    {EXE_ROW(fn::other::BSP_StringMapCI_NodeValue_Construct), "auto_scene", "StringMapCI_NodeValue_Construct", GAME_MEMBER(StringMapCI_NodeValue_Construct)},
+    {EXE_ROW(fn::scene::NativeStringRecord_CopyConstruct), "auto_scene", "NativeStringRecord_CopyConstruct", GAME_MEMBER(NativeStringRecord_CopyConstruct)},
+    {EXE_ROW(fn::models::BSP_Entity_IsKind17AndReady), "auto_scene", "Entity_IsKind17AndReady", GAME_MEMBER(Entity_IsKind17AndReady)},
+    {EXE_ROW(fn::scene::Entity_InheritRaceAndActivate), "auto_scene", "Entity_InheritRaceAndActivate", GAME_MEMBER(Entity_InheritRaceAndActivate)},
+    {EXE_ROW(fn::other::BSP_NativeStringPairInt_Construct_00622F90), "auto_scene", "NativeStringPairInt_Construct", GAME_MEMBER(NativeStringPairInt_Construct)},
+    {EXE_ROW(fn::scene::fn_6646F0), "auto_scene", "function_6646F0", GAME_MEMBER(function_6646F0)},
+    {EXE_ROW(fn::scene::function_6658D0), "auto_scene", "function_6658D0", GAME_MEMBER(function_6658D0)},
+    {EXE_ROW(fn::other::BSP_IntMapRecord_Assign_00669350), "auto_scene", "IntMapRecord_Assign", GAME_MEMBER(IntMapRecord_Assign)},
 };
 extern "C" const x32::Fn k3a_005CF460 = GAME_MEMBER(ChatOverlayLine_CopyConstruct); extern "C" void k3_005CF460(x32::Cpu& c) { k3a_005CF460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CF4F0 = GAME_MEMBER(ChatHistoryLine_CopyConstruct); extern "C" void k3_005CF4F0(x32::Cpu& c) { k3a_005CF4F0(c); }   // K3 direct target

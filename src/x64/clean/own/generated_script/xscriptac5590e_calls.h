@@ -4,7 +4,7 @@
 #include "xscriptac5590e_types.h"
 
 namespace game::xscriptac5590e {
-inline s32& g_CE221C = global<s32>(0xCE221C);
+inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement);
 namespace exe {
 
 }

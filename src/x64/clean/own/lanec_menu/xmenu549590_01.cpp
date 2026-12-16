@@ -1,6 +1,7 @@
 // xmenu549590_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu549590_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu549590 {
@@ -24,10 +25,10 @@ void enter_54ABF0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x54A990u, 0x54ABF8u);  // MainMenuCommandOwner_Destruct_0054a990
+    enter(c, entry - 4, game::exe::fn::hud::BSP_MainMenuCommandOwner_Destruct_0054a990, game::exe::fn::shared::fn_54ABF0 + 0x8);  // MainMenuCommandOwner_Destruct_0054a990
     if ((part<u8>(arg1, 0) & 1) == 0) goto at54AC08;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x54AC05u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_54ABF0 + 0x15);  // _free
 at54AC08:
     eax = esi;
     esi = word4;
@@ -68,10 +69,10 @@ void enter_54EFA0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x54EC90u, 0x54EFA8u);  // HudIdleCameraScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::camera::BSP_HudIdleCameraScreen_Destruct, game::exe::fn::shared::fn_54EFA0 + 0x8);  // HudIdleCameraScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at54EFB8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x54EFB5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_54EFA0 + 0x15);  // _free
 at54EFB8:
     eax = esi;
     esi = word4;
@@ -119,10 +120,10 @@ void enter_5635D0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x563440u, 0x5635D8u);  // LeaderboardsScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_LeaderboardsScreen_Destruct, game::exe::fn::shared::fn_5635D0 + 0x8);  // LeaderboardsScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5635E8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5635E5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5635D0 + 0x15);  // _free
 at5635E8:
     eax = esi;
     esi = word4;
@@ -268,32 +269,41 @@ void STL_WString_Clear(Object_28* self) {
 }
 
 x32::Rep rows[] = {
-    {0x549590, "lanec_menu", "MainMenuCommandOwner_ListenerNoOp1C", GAME_STDCALL(MainMenuCommandOwner_ListenerNoOp1C)},
-    {0x54A970, "lanec_menu", "MainMenuCommandOwner_Virtual04False", GAME_STDCALL(MainMenuCommandOwner_Virtual04False)},
-    {0x54ABF0, "lanec_menu", "sub_54ABF0", enter_54ABF0},
-    {0x54D440, "lanec_menu", "PointerSlot_ConstructNull", GAME_MEMBER(PointerSlot_ConstructNull)},
-    {0x54D670, "lanec_menu", "HudHintsScreen_Virtual04True", GAME_STDCALL(HudHintsScreen_Virtual04True)},
-    {0x54E370, "lanec_menu", "HudHintsScreen_CollectChildren", GAME_MEMBER(HudHintsScreen_CollectChildren)},
-    {0x54ED10, "lanec_menu", "function_54ED10", GAME_MEMBER(function_54ED10)},
-    {0x54EFA0, "lanec_menu", "sub_54EFA0", enter_54EFA0},
-    {0x551B90, "lanec_menu", "ControlBindingScreen_Exit", GAME_STDCALL(ControlBindingScreen_Exit)},
-    {0x551BB0, "lanec_menu", "ControlBindingScreen_ListenerNoOp1C", GAME_STDCALL(ControlBindingScreen_ListenerNoOp1C)},
-    {0x554600, "lanec_menu", "GuiRect_DrawOutline", GAME_REGISTERS(GuiRect_DrawOutline)},
-    {0x5610D0, "lanec_menu", "LeaderboardsScreen_OnListboxActivateNoOp", GAME_STDCALL(LeaderboardsScreen_OnListboxActivateNoOp)},
-    {0x5635D0, "lanec_menu", "sub_5635D0", enter_5635D0},
-    {0x565FA0, "lanec_menu", "HudLimboScreen_CollectChildren", GAME_MEMBER(HudLimboScreen_CollectChildren)},
-    {0x5662D0, "lanec_menu", "function_5662D0", GAME_STDCALL(function_5662D0)},
-    {0x568380, "lanec_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x568F00, "lanec_menu", "function_568F00", GAME_MEMBER(function_568F00)},
-    {0x569E40, "lanec_menu", "Math_RemapLinear", GAME_REGISTERS(Math_RemapLinear)},
-    {0x569FF0, "lanec_menu", "function_569FF0", GAME_MEMBER(function_569FF0)},
-    {0x56AB80, "lanec_menu", "function_56AB80", GAME_MEMBER(function_56AB80)},
-    {0x56AC70, "lanec_menu", "function_56AC70", GAME_MEMBER(function_56AC70)},
-    {0x56ACA0, "lanec_menu", "function_56ACA0", GAME_MEMBER(function_56ACA0)},
-    {0x56B930, "lanec_menu", "function_56B930", GAME_MEMBER(function_56B930)},
-    {0x56BCD0, "lanec_menu", "STL_WString_EraseRange", GAME_MEMBER(STL_WString_EraseRange)},
-    {0x56F280, "lanec_menu", "STL_WString_Clear", GAME_MEMBER(STL_WString_Clear)},
+    {EXE_ROW(fn::menu::MainMenuCommandOwner_ListenerNoOp1C), "lanec_menu", "MainMenuCommandOwner_ListenerNoOp1C", GAME_STDCALL(MainMenuCommandOwner_ListenerNoOp1C)},
+    {EXE_ROW(fn::menu::MainMenuCommandOwner_Virtual04False), "lanec_menu", "MainMenuCommandOwner_Virtual04False", GAME_STDCALL(MainMenuCommandOwner_Virtual04False)},
+    {s32(game::exe::fn::shared::fn_54ABF0), "lanec_menu", "sub_54ABF0", enter_54ABF0},
+    {EXE_ROW(fn::other::BSP_PointerSlot_ConstructNull_0054d440), "lanec_menu", "PointerSlot_ConstructNull", GAME_MEMBER(PointerSlot_ConstructNull)},
+    {EXE_ROW(fn::menu::HudHintsScreen_Virtual04True), "lanec_menu", "HudHintsScreen_Virtual04True", GAME_STDCALL(HudHintsScreen_Virtual04True)},
+    {EXE_ROW(fn::menu::HudHintsScreen_CollectChildren), "lanec_menu", "HudHintsScreen_CollectChildren", GAME_MEMBER(HudHintsScreen_CollectChildren)},
+    {EXE_ROW(fn::camera_and_input::fn_54ED10), "lanec_menu", "function_54ED10", GAME_MEMBER(function_54ED10)},
+    {s32(game::exe::fn::shared::fn_54EFA0), "lanec_menu", "sub_54EFA0", enter_54EFA0},
+    {EXE_ROW(fn::menu::ControlBindingScreen_Exit), "lanec_menu", "ControlBindingScreen_Exit", GAME_STDCALL(ControlBindingScreen_Exit)},
+    {EXE_ROW(fn::menu::ControlBindingScreen_ListenerNoOp1C), "lanec_menu", "ControlBindingScreen_ListenerNoOp1C", GAME_STDCALL(ControlBindingScreen_ListenerNoOp1C)},
+    {EXE_ROW(fn::menu::GuiRect_DrawOutline), "lanec_menu", "GuiRect_DrawOutline", GAME_REGISTERS(GuiRect_DrawOutline)},
+    {EXE_ROW(fn::menu::LeaderboardsScreen_OnListboxActivateNoOp), "lanec_menu", "LeaderboardsScreen_OnListboxActivateNoOp", GAME_STDCALL(LeaderboardsScreen_OnListboxActivateNoOp)},
+    {s32(game::exe::fn::shared::fn_5635D0), "lanec_menu", "sub_5635D0", enter_5635D0},
+    {EXE_ROW(fn::menu::HudLimboScreen_CollectChildren), "lanec_menu", "HudLimboScreen_CollectChildren", GAME_MEMBER(HudLimboScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::function_5662D0), "lanec_menu", "function_5662D0", GAME_STDCALL(function_5662D0)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_568380), "lanec_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::network::fn_568F00), "lanec_menu", "function_568F00", GAME_MEMBER(function_568F00)},
+    {EXE_ROW(fn::menu::Math_RemapLinear), "lanec_menu", "Math_RemapLinear", GAME_REGISTERS(Math_RemapLinear)},
+    {EXE_ROW(fn::network::fn_569FF0), "lanec_menu", "function_569FF0", GAME_MEMBER(function_569FF0)},
+    {EXE_ROW(fn::network::fn_56AB80), "lanec_menu", "function_56AB80", GAME_MEMBER(function_56AB80)},
+    {EXE_ROW(fn::network::fn_56AC70), "lanec_menu", "function_56AC70", GAME_MEMBER(function_56AC70)},
+    {EXE_ROW(fn::network::fn_56ACA0), "lanec_menu", "function_56ACA0", GAME_MEMBER(function_56ACA0)},
+    {EXE_ROW(fn::network::fn_56B930), "lanec_menu", "function_56B930", GAME_MEMBER(function_56B930)},
+    {EXE_ROW(fn::other::STL_WString_EraseRange_0056bcd0), "lanec_menu", "STL_WString_EraseRange", GAME_MEMBER(STL_WString_EraseRange)},
+    {EXE_ROW(fn::other::STL_WString_Clear_0056f280), "lanec_menu", "STL_WString_Clear", GAME_MEMBER(STL_WString_Clear)},
 };
+extern "C" const x32::Fn k3a_0054ED10 = GAME_MEMBER(function_54ED10); extern "C" void k3_0054ED10(x32::Cpu& c) { k3a_0054ED10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00568F00 = GAME_MEMBER(function_568F00); extern "C" void k3_00568F00(x32::Cpu& c) { k3a_00568F00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00569FF0 = GAME_MEMBER(function_569FF0); extern "C" void k3_00569FF0(x32::Cpu& c) { k3a_00569FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056AB80 = GAME_MEMBER(function_56AB80); extern "C" void k3_0056AB80(x32::Cpu& c) { k3a_0056AB80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056AC70 = GAME_MEMBER(function_56AC70); extern "C" void k3_0056AC70(x32::Cpu& c) { k3a_0056AC70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056ACA0 = GAME_MEMBER(function_56ACA0); extern "C" void k3_0056ACA0(x32::Cpu& c) { k3a_0056ACA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056B930 = GAME_MEMBER(function_56B930); extern "C" void k3_0056B930(x32::Cpu& c) { k3a_0056B930(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056BCD0 = GAME_MEMBER(STL_WString_EraseRange); extern "C" void k3_0056BCD0(x32::Cpu& c) { k3a_0056BCD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056F280 = GAME_MEMBER(STL_WString_Clear); extern "C" void k3_0056F280(x32::Cpu& c) { k3a_0056F280(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

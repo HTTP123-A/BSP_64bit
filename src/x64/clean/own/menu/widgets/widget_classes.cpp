@@ -7,9 +7,6 @@
 namespace menu {
 namespace {
 constexpr char kModule[] = "menu_widget_classes";
-constexpr u32 kConstructWidget = 0xAA9390, kCopyWidget = 0xAA9520, kDestroyWidget = 0xAA9730, kConstructIcon = 0xAB5C60, kCopyIcon = 0xAB5D30, kDestroyIcon = 0xAB5E70;
-constexpr u32 kGroupTable = 0xD5CB80, kLineTable = 0xD5C9E8, kBarTable = 0xD5CC18, kScrollbarTable = 0xD5CCF8, kModelTable = 0xD5CF38, kClipTable = 0xD5D058;
-constexpr u32 kAnimatedTable = 0xD5BCE0, kSectionTable = 0xD5C8E8, kButtonTable = 0xD5BED0, kListTable = 0xD5BBF8, kEntryTable = 0xD5D204, kFadeTable = 0xD5CA74;
 
 // ---- type numbers: each class has its own number, followed by those of the classes it comes from, and its name
 template <u32 PLACE> u32 typeWord(const Widget*) { return global<u32>(PLACE); }
@@ -17,21 +14,21 @@ template <u32 FIRST, u32 COUNT> bool isKindOf(const Widget*, u32 type) {
     for (u32 i = 0; i < COUNT; ++i) if (global<u32>(FIRST + 4 * i) == type) return true;
     return false;
 }
-u32 newTypeNumber() { return field<u32>(callVia<u8*>(k3_006FAC20, 0x6FAC20, 0), 4)++; }
-void nameBaseClass() { call(0xAA8200, 0xF8BC88); }
+u32 newTypeNumber() { return field<u32>(callVia<u8*>(k3_006FAC20, ::game::exe::fn::scene::typeCounter, 0), 4)++; }
+void nameBaseClass() { call(::game::exe::fn::guiElement::typeIdInit, ::game::exe::var::menu::nameBaseClassValue); }
 struct TypeRecord { u32 type, base, root, name; };
 void nameClass(TypeRecord* record, u8& isNamed, u32 name) {               // type = own number, base = number of Widget
     if (isNamed) return;
     isNamed = 1;
     record->name = name;
     nameBaseClass();
-    record->base = global<u32>(0xF8BC88);
-    record->root = global<u32>(0xF8BC8C);
+    record->base = global<u32>(::game::exe::var::menu::nameBaseClassValue);
+    record->root = global<u32>(::game::exe::var::menu::nameClassValue);
     record->type = newTypeNumber();
 }
-void nameIcon(TypeRecord* record) { nameClass(record, global<u8>(0xF8BD9C), 0xD5C448); }
-void nameIconAtStart() { nameIcon(&global<TypeRecord>(0xF8BDD8)); }
-void nameTextAtStart() { nameClass(&global<TypeRecord>(0xF8BE28), global<u8>(0xF8BDEC), 0xD5C5DC); }
+void nameIcon(TypeRecord* record) { nameClass(record, global<u8>(::game::exe::var::menu::nameIconValue), ::game::exe::var::menu::nameIconValue2); }
+void nameIconAtStart() { nameIcon(&global<TypeRecord>(::game::exe::var::menu::nameIconAtStartValue)); }
+void nameTextAtStart() { nameClass(&global<TypeRecord>(::game::exe::var::menu::nameTextAtStartValue), global<u8>(::game::exe::var::menu::nameTextAtStartValue2), ::game::exe::var::menu::nameTextAtStartValue3); }
 
 // ---- memory
 template <u32 POOL, u32 FUNCTION> void* takePlace(u32) { return call<void*>(FUNCTION, POOL); }
@@ -48,14 +45,14 @@ template <u32 TAKE, u32 BYTES, u32 COPY, u32 CONSTRUCT> Widget* create(const Wid
 Widget* createWidget(s32 kind, const Widget* from) {                      // the order is that of WidgetKind, from 1
     if (kind < 1 || kind > 18) return nullptr;
     // the jump table of the exe: layer, group, text, line, bar, icon, scrollbar, grid, model, film, list, moving icon, curve, sound, button, clip box, section, frame
-    static constexpr u32 kMakers[] = {0xAA3BD0, 0xAA12F0, 0xAA1380, 0xAA1530, 0xAA14A0, 0xAA1410, 0xAA15C0, 0xAA1650, 0xAA16E0, 0xAA1770, 0xAA64B0, 0xAA2340, 0xAA1800, 0xAA1890, 0xAA4440, 0xAA1920, 0xAA19B0, 0xAA1A40};
+    static constexpr u32 kMakers[] = {::game::exe::fn::guiLayer::createInstance, ::game::exe::fn::guiGroup::create, ::game::exe::fn::guiText::defaultOrCopyFactory, ::game::exe::fn::guiLine::defaultOrCopyFactory, ::game::exe::fn::guiProgbar::defaultOrCopyFactory, ::game::exe::fn::guiIcon::defaultOrCopyFactory, ::game::exe::fn::guiScrollbar::defaultOrCopyFactory, ::game::exe::fn::guiGrid::defaultOrCopyFactory, ::game::exe::fn::guiModel::defaultOrCopyFactory, ::game::exe::fn::guiMovie::defaultOrCopyFactory, ::game::exe::fn::guiListbox::createOrCopy, ::game::exe::fn::guiAnimIcon::defaultOrCopyFactory, ::game::exe::fn::guiCurve::defaultOrCopyFactory, ::game::exe::fn::guiSound::defaultOrCopyFactory, ::game::exe::fn::guiButton::defaultOrCopyFactory, ::game::exe::fn::guiClipBox::defaultOrCopyFactory, ::game::exe::fn::guiSection::defaultOrCopyFactory, ::game::exe::fn::guiFrameBox::allocateAndConstruct};
     return call<Widget*>(kMakers[kind - 1], from);
 }
 Widget* createNamedInScene(s32 kind, u32 name, const Widget* from) {      // and a node of the scene that draws it
-    Widget* w = callRegisters<Widget*>(0xAA6560, kind, from);
-    void* model = call<void*>(0xB74EB0, 0x184);
-    if (model) model = call<void*>(0xB75030, model, {name});
-    callVia<u32>(k3_00AA6720, 0xAA6720, w, {model});
+    Widget* w = callRegisters<Widget*>(::game::exe::fn::guiLayout::createWidgetOfType, kind, from);
+    void* model = call<void*>(::game::exe::fn::menu::allocateNode, 0x184);
+    if (model) model = call<void*>(::game::exe::fn::effects::generatedModel, model, {name});
+    callVia<u32>(k3_00AA6720, ::game::exe::fn::menu::setNode, w, {model});
     callVirtual(w, 29);
     return w;
 }
@@ -73,50 +70,50 @@ template <u32 DESTROY, u32 POOL, u32 GIVE, u32 TABLE = 0> Widget* deleteInto(Wid
     if (how & 1) call(GIVE, POOL, {w});
     return w;
 }
-void destroyAnimated(Widget* w) { w->table = kAnimatedTable; call(kDestroyIcon, w); }
-void destroyCounted(u32* w) { *w = 0xD5C104; callVia<u32>(k3_00BD30F0, 0xBD30F0, w); }
+void destroyAnimated(Widget* w) { w->table = exe::vtable::MenuAnimated; call(exe::fn::menu::destroyIcon, w); }
+void destroyCounted(u32* w) { *w = ::game::exe::vtable::CountedObject; callVia<u32>(k3_00BD30F0, ::game::exe::fn::counted::end, w); }
 u32* deleteCounted(u32* w, u32 how) { destroyCounted(w); if (how & 1) game::release(w); return w; }
 
 // ---- group, clip box: nothing but their children
-template <u32 TABLE, s32 KIND> Widget* constructPlain(Widget* w) { call(kConstructWidget, w, {KIND}); w->table = TABLE; return w; }
-template <u32 TABLE> Widget* copyPlain(Widget* w, const Widget* from) { call(kCopyWidget, w, {from}); w->table = TABLE; return w; }
+template <u32 TABLE, s32 KIND> Widget* constructPlain(Widget* w) { call(exe::fn::menu::constructWidget, w, {KIND}); w->table = TABLE; return w; }
+template <u32 TABLE> Widget* copyPlain(Widget* w, const Widget* from) { call(exe::fn::menu::copyWidget, w, {from}); w->table = TABLE; return w; }
 // ---- line
 struct Line : Widget { Vector<Vec2> points; u32 unknownFC, unknown100; };
 AT_OFFSET(Line, unknown100, 0x100);
 Line* constructLine(Line* w) {
-    call(kConstructWidget, w, {kLine});
-    w->table = kLineTable;
+    call(exe::fn::menu::constructWidget, w, {kLine});
+    w->table = exe::vtable::MenuLine;
     for (const u32 offset : {0xF0u, 0xF4u, 0xF8u, 0xFCu}) field<u32>(w, offset) = 0;
     field<u32>(w, 0x100) = 4;
     return w;
 }
 Line* copyLine(Line* w, const Line* from) {
-    call(kCopyWidget, w, {from});
-    w->table = kLineTable;
-    callVia<u32>(k3_0079EE20, 0x79EE20, &w->points, {&from->points});
+    call(exe::fn::menu::copyWidget, w, {from});
+    w->table = exe::vtable::MenuLine;
+    callVia<u32>(k3_0079EE20, ::game::exe::fn::menu::copyLineCall, &w->points, {&from->points});
     return w;
 }
 Line* deleteLine(Line* w, u32 how) {                                      // its points are a std::vector at +EC
-    w->table = kLineTable;
+    w->table = exe::vtable::MenuLine;
     if (void* points = field<Ref<void>>(w, 0xF0).get()) game::release(points);
     field<u32>(w, 0xF0) = field<u32>(w, 0xF4) = field<u32>(w, 0xF8) = 0;
-    call(kDestroyWidget, w);
-    if (how & 1) call(0xAC1F30, 0xF8BEFC, {w});
+    call(exe::fn::menu::destroyWidget, w);
+    if (how & 1) call(::game::exe::fn::guiLinePool::free, ::game::exe::var::menu::deleteLineValue, {w});
     return w;
 }
 // ---- progress bar
 struct ProgressBar : Widget { GAP(EC, 138); float value; };
 AT_OFFSET(ProgressBar, value, 0x138);
 ProgressBar* constructBar(ProgressBar* w) {
-    call(kConstructIcon, w);
-    w->table = kBarTable;
+    call(exe::fn::menu::constructIcon, w);
+    w->table = exe::vtable::MenuBar;
     w->value = 1;
     w->kind = kProgressBar;
     return w;
 }
 ProgressBar* copyBar(ProgressBar* w, const ProgressBar* from) {
-    call(kCopyIcon, w, {from});
-    w->table = kBarTable;
+    call(exe::fn::menu::copyIcon, w, {from});
+    w->table = exe::vtable::MenuBar;
     w->value = from->value;
     return w;
 }
@@ -125,15 +122,15 @@ float barValue(const ProgressBar* w) { return w->value; }
 struct Scrollbar : Widget { float value, least, most; u32 unknownF8; };
 AT_OFFSET(Scrollbar, unknownF8, 0xF8);
 Scrollbar* constructScrollbar(Scrollbar* w) {
-    call(kConstructWidget, w, {kScrollbar});
-    w->table = kScrollbarTable;
+    call(exe::fn::menu::constructWidget, w, {kScrollbar});
+    w->table = exe::vtable::MenuScrollbar;
     w->value = w->least = w->most = 0;
     w->unknownF8 = 1;
     return w;
 }
 Scrollbar* copyScrollbar(Scrollbar* w, const Scrollbar* from) {
-    call(kCopyWidget, w, {from});
-    w->table = kScrollbarTable;
+    call(exe::fn::menu::copyWidget, w, {from});
+    w->table = exe::vtable::MenuScrollbar;
     w->value = from->value;
     w->least = from->least;
     w->most = from->most;
@@ -143,13 +140,13 @@ Scrollbar* copyScrollbar(Scrollbar* w, const Scrollbar* from) {
 void setMost(Scrollbar* w, float most) {
     w->most = most;
     if (w->least > most) w->least = most;
-    if (w->value > most) call(0xAC7D00, w, {most});
+    if (w->value > most) call(::game::exe::fn::guiScrollbar::setValue, w, {most});
     callVirtual(w, 31);
 }
 // ---- model
 Widget* constructModel(Widget* w) {
-    call(kConstructWidget, w, {kModel});
-    w->table = kModelTable;
+    call(exe::fn::menu::constructWidget, w, {kModel});
+    w->table = exe::vtable::MenuModel;
     for (const u32 offset : {0xECu, 0xF0u, 0x10Cu, 0x110u, 0x114u, 0x118u}) field<u32>(w, offset) = 0;
     return w;
 }
@@ -157,8 +154,8 @@ Widget* constructModel(Widget* w) {
 struct AnimatedIcon : Widget { GAP(EC, 138); float picturesPerSecond, unknown13C; u8 unknown140, isLoop, isForward; };
 AT_OFFSET(AnimatedIcon, isForward, 0x142);
 AnimatedIcon* constructAnimated(AnimatedIcon* w) {
-    call(kConstructIcon, w);
-    w->table = kAnimatedTable;
+    call(exe::fn::menu::constructIcon, w);
+    w->table = exe::vtable::MenuAnimated;
     w->unknown140 = w->isLoop = w->isForward = 1;
     w->picturesPerSecond = 30;
     w->unknown13C = 0;
@@ -166,8 +163,8 @@ AnimatedIcon* constructAnimated(AnimatedIcon* w) {
     return w;
 }
 AnimatedIcon* copyAnimated(AnimatedIcon* w, const AnimatedIcon* from) {
-    call(kCopyIcon, w, {from});
-    w->table = kAnimatedTable;
+    call(exe::fn::menu::copyIcon, w, {from});
+    w->table = exe::vtable::MenuAnimated;
     w->picturesPerSecond = from->picturesPerSecond;
     w->unknown13C = from->unknown13C;
     w->unknown140 = from->unknown140;
@@ -180,8 +177,8 @@ void setLoop(AnimatedIcon* w, u8 on) { w->isLoop = on; }
 void setPicturesPerSecond(AnimatedIcon* w, float speed) { w->picturesPerSecond = speed; }
 // ---- section of a circle
 Widget* constructSection(Widget* w) {
-    call(kConstructWidget, w, {kSection});
-    w->table = kSectionTable;
+    call(exe::fn::menu::constructWidget, w, {kSection});
+    w->table = exe::vtable::MenuSection;
     for (const u32 offset : {0xECu, 0xF0u, 0x110u, 0x114u}) field<u32>(w, offset) = 0;
     for (const u32 offset : {0xF4u, 0xF8u, 0xFCu, 0x100u, 0x118u, 0x11Cu}) field<float>(w, offset) = 0;
     for (const u32 offset : {0x104u, 0x120u, 0x124u}) field<float>(w, offset) = 1;
@@ -189,7 +186,7 @@ Widget* constructSection(Widget* w) {
     field<u8>(w, 0x10C) = 1;
     return w;
 }
-void setSizeOfSection(Widget* w, const Vec2* size) { call(0xAA7970, w, {size}); callVirtual(w, 31); }
+void setSizeOfSection(Widget* w, const Vec2* size) { call(::game::exe::fn::guiWidget::setSize, w, {size}); callVirtual(w, 31); }
 float angleInCircle(void*, float angle) {                                 // into -pi .. pi
     constexpr float kTurn = 6.28318548f, kHalf = 3.14159274f;
     angle = static_cast<float>(std::fmod(static_cast<double>(angle), static_cast<double>(kTurn)));
@@ -200,37 +197,37 @@ float angleInCircle(void*, float angle) {                                 // int
 struct Button : Widget { u32 unknownEC; Ref<Widget> label; String labelName; };
 AT_OFFSET(Button, labelName, 0xF4);
 Button* constructButton(Button* w) {
-    call(kConstructWidget, w, {15});
-    w->table = kButtonTable;
+    call(exe::fn::menu::constructWidget, w, {15});
+    w->table = exe::vtable::MenuButton;
     w->unknownEC = 0;
     w->label.address = 0;
     w->labelName.construct();
     Ref<Widget> self;
     setRef(self, static_cast<Widget*>(w));
-    global<List<Ref<Widget>>>(0xF8BD38).append(self);
+    global<List<Ref<Widget>>>(::game::exe::var::menu::constructButtonValue).append(self);
     return w;
 }
 void destroyButton(Button* w) {
-    w->table = kButtonTable;
+    w->table = exe::vtable::MenuButton;
     Ref<Widget> self;
     setRef(self, static_cast<Widget*>(w));
-    call(0xAAC310, 0xF8BD38, {&self});
-    global<u32>(0xF8BCF8) = 0;                                            // the chosen button
+    call(::game::exe::fn::stl::buttonListRemove, ::game::exe::var::menu::constructButtonValue, {&self});
+    global<u32>(::game::exe::var::menu::theValue) = 0;                                            // the chosen button
     w->labelName.destroy();
-    call(kDestroyWidget, w);
+    call(exe::fn::menu::destroyWidget, w);
 }
 void startButtonList() {
-    auto& list = global<List<Ref<Widget>>>(0xF8BD38);
-    setRef(list.head, call<List<Ref<Widget>>::Node*>(0xAAC180, &list));
+    auto& list = global<List<Ref<Widget>>>(::game::exe::var::menu::constructButtonValue);
+    setRef(list.head, call<List<Ref<Widget>>::Node*>(::game::exe::fn::stl::buttonListAllocateSentinel, &list));
     list.count = 0;
-    call(0xBF6FF5, 0, {0xCE0A40});
+    call(::game::exe::fn::scene::atEnd, 0, {::game::exe::fn::guiButtonRegistry::destroyGlobal});
 }
 
 // ---- fades and moves that run on a widget
 struct TimedEntry { u32 table; float left; u32 owner; };
-TimedEntry* constructEntry(TimedEntry* e, u32 owner) { *e = {kEntryTable, 0, owner}; return e; }
-void resetEntry(TimedEntry* e) { e->table = kEntryTable; }
-TimedEntry* deleteEntry(TimedEntry* e, u32 how) { e->table = kEntryTable; if (how & 1) game::release(e); return e; }
+TimedEntry* constructEntry(TimedEntry* e, u32 owner) { *e = {exe::vtable::MenuEntry, 0, owner}; return e; }
+void resetEntry(TimedEntry* e) { e->table = exe::vtable::MenuEntry; }
+TimedEntry* deleteEntry(TimedEntry* e, u32 how) { e->table = exe::vtable::MenuEntry; if (how & 1) game::release(e); return e; }
 bool advanceEntry(TimedEntry* e, float seconds, u32) {                    // true = still runs or went on with the next step
     e->left -= seconds;
     if (e->left >= 0) return true;
@@ -239,7 +236,7 @@ bool advanceEntry(TimedEntry* e, float seconds, u32) {                    // tru
     return goesOn;
 }
 struct FadeEntry : TimedEntry { float from, to; };
-FadeEntry* constructFade(FadeEntry* e, u32 owner) { constructEntry(e, owner); e->table = kFadeTable; e->from = e->to = 1; return e; }
+FadeEntry* constructFade(FadeEntry* e, u32 owner) { constructEntry(e, owner); e->table = exe::vtable::MenuFade; e->from = e->to = 1; return e; }
 void fadeRange(FadeEntry* e, float from, float to) { e->from = from; e->to = to; }
 
 x32::Rep rows[] = {
@@ -307,10 +304,10 @@ x32::Rep rows[] = {
     MENU_ROW(0xAA64B0, create<0xA9B7E0, 0x17C, 0xAA5B40, 0xA9DF40>),       // list
     MENU_ROW2(0xAA6560, createWidget),
     MENU_ROW2(0xAA6640, createNamedInScene),
-    MENU_ROW(0xAC6F50, constructPlain<kGroupTable, kGroup>),
-    MENU_ROW(0xAC6FA0, copyPlain<kGroupTable>),
-    MENU_ROW(0xACE0A0, constructPlain<kClipTable, kClipBox>),
-    MENU_ROW(0xACE0F0, copyPlain<kClipTable>),
+    MENU_ROW(0xAC6F50, constructPlain<exe::vtable::MenuGroup, kGroup>),
+    MENU_ROW(0xAC6FA0, copyPlain<exe::vtable::MenuGroup>),
+    MENU_ROW(0xACE0A0, constructPlain<exe::vtable::MenuClip, kClipBox>),
+    MENU_ROW(0xACE0F0, copyPlain<exe::vtable::MenuClip>),
     MENU_ROW(0xAC2D00, constructLine),
     MENU_ROW(0xAC2D60, copyLine),
     MENU_ROW(0xAC2CA0, deleteLine),
@@ -337,7 +334,7 @@ x32::Rep rows[] = {
     MENU_ROW(0xAA1D50, deleteFrom<0xAD2DC0, 0xAD3420>),
     MENU_ROW(0xAA38F0, deleteFrom<0xAC5480, 0xAC4C40>),
     MENU_ROW(0xAA3D10, deleteFrom<0xAAC530, 0xAABD60>),
-    MENU_ROW(0xAC7900, deleteFrom<kDestroyIcon, 0xAB24A0, kBarTable>),
+    MENU_ROW(0xAC7900, deleteFrom<exe::fn::menu::destroyIcon, 0xAB24A0, exe::vtable::MenuBar>),
     MENU_ROW(0xA9E210, deleteInto<0xA9E130, 0xF8BC10, 0xA9B150>),
     MENU_ROW(0xAB0480, deleteInto<0xAAFEF0, 0xF8BD4C, 0xAAD1C0>),
     MENU_ROW(0xAB8EE0, deleteInto<0xAB8250, 0xF8BDF0, 0xAB75A0>),
@@ -346,9 +343,9 @@ x32::Rep rows[] = {
     MENU_ROW(0xACBC90, deleteInto<0xACBBF0, 0xF8C050, 0xAC9640>),
     MENU_ROW(0xACC880, deleteInto<0xACC7B0, 0xF8C09C, 0xACC050>),
     MENU_ROW(0xAD29B0, deleteInto<0xAD2880, 0xF8C188, 0xACF610>),
-    MENU_ROW(0xAC8210, deleteInto<kDestroyWidget, 0xF8C004, 0xAC80A0, kScrollbarTable>),
-    MENU_ROW(0xACE620, deleteInto<kDestroyWidget, 0xF8C13C, 0xACE4A0, kClipTable>),
-    MENU_ROW(0xAC73E0, deleteInto<kDestroyWidget, 0xF8BFA0, 0xAC7260, kGroupTable>),
+    MENU_ROW(0xAC8210, deleteInto<exe::fn::menu::destroyWidget, 0xF8C004, 0xAC80A0, exe::vtable::MenuScrollbar>),
+    MENU_ROW(0xACE620, deleteInto<exe::fn::menu::destroyWidget, 0xF8C13C, 0xACE4A0, exe::vtable::MenuClip>),
+    MENU_ROW(0xAC73E0, deleteInto<exe::fn::menu::destroyWidget, 0xF8BFA0, 0xAC7260, exe::vtable::MenuGroup>),
     MENU_ROW(0xAA6E10, destroyCounted),
     MENU_ROW(0xAA6E30, deleteCounted),
     // pools
@@ -402,6 +399,11 @@ x32::Rep rows[] = {
     MENU_ROW(0xAC2ED0, constructFade),
     MENU_ROW(0xAC2F20, fadeRange),
 };
+extern "C" const x32::Fn k3a_00AA6560 = (game::entryOf<x32::CC_FASTCALL, &createWidget>()); extern "C" void k3_00AA6560(x32::Cpu& c) { k3a_00AA6560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA6640 = (game::entryOf<x32::CC_FASTCALL, &createNamedInScene>()); extern "C" void k3_00AA6640(x32::Cpu& c) { k3a_00AA6640(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB3180 = (game::entryOf<x32::CC_THISCALL, &nameIcon>()); extern "C" void k3_00AB3180(x32::Cpu& c) { k3a_00AB3180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ABE960 = (game::entryOf<x32::CC_THISCALL, &angleInCircle>()); extern "C" void k3_00ABE960(x32::Cpu& c) { k3a_00ABE960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AC2F20 = (game::entryOf<x32::CC_THISCALL, &fadeRange>()); extern "C" void k3_00AC2F20(x32::Cpu& c) { k3a_00AC2F20(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu

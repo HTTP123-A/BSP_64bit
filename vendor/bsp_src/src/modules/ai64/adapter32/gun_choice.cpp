@@ -20,7 +20,7 @@
 namespace ultra::ai64 {
 namespace {
 using namespace ai::objects;
-constexpr uintptr_t kChoose = 0x9F5D30, kMaySwitch = 0x9F52F0;
+constexpr uintptr_t kChoose = ::game::exe::fn::ai::BSP_AutoTarget_ScanPartyList, kMaySwitch = ::game::exe::fn::ai::BSP_AutoTarget_SwitchAllowed;
 constexpr uint32_t kForget = 400;                                            // steps without a choice until a gun is not expected any more
 constexpr float kAlmostDue = 0.0501f;                                        // a step is 0.05 s
 

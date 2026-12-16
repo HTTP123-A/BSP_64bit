@@ -10,7 +10,7 @@ s32 BotTaskMoveOnPath_IsStillValid(BotTaskMoveOnPath* self) {
     auto* entityPose_C = self->field_3F8.entityPose_C.get();
     if (!entityPose_C) return 2;
     auto* result = callVirtual<WeaponDirector*>(entityPose_C, 69);
-    if (exe::WeaponDirector_CurrentCommand(result) == 0xe08f80) {
+    if (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::followPath) {
         const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
         if (exe::BotApproachMoveOnPath_PathEntity(&self->field_3F8) == resolveObject) return 1;
     }
@@ -46,7 +46,7 @@ void BotApproachMoveOnPath_Update(BotApproachMoveOnPath* self, PathCursor* resul
     Object_11 local{};
     if (entityPose_C) {
         result = callVirtual<PathCursor*>(entityPose_C, 69);
-        if (result->field_54 == 0xe08f80) {
+        if (result->field_54 == game::exe::var::ai::followPath) {
             result = exe::WeaponDirector_CommandPathCursor(callVirtual<WeaponDirector*>(self->entityPose_C.get(), 69), 0);
             if (result) {
                 PathCursor* commandPathCursor{};
@@ -54,7 +54,7 @@ void BotApproachMoveOnPath_Update(BotApproachMoveOnPath* self, PathCursor* resul
                     auto* entityPose_C2 = self->entityPose_C.get();
                     if (entityPose_C2) {
                         auto* result2 = callVirtual<Object_12*>(entityPose_C2, 69);
-                        if (result2->field_54 == 0xe08f80) {
+                        if (result2->field_54 == game::exe::var::ai::followPath) {
                             commandPathCursor = exe::WeaponDirector_CommandPathCursor(callVirtual<WeaponDirector*>(self->entityPose_C.get(), 69), 0);
                             break;
                         }
@@ -131,7 +131,7 @@ BotTaskMoveOnPath* BotTaskMoveOnPath_ConstructFromStream(BotTaskMoveOnPath* self
     auto* botApproachMoveOnPath = &self->field_3F8;
     exe::BotApproachMoveOnPath_ConstructWithStatesFromStream(botApproachMoveOnPath, arg1, arg2);
     auto* botStateRegistry = &self->field_438;
-    self->legWeight28 = 0xd20910;
+    self->legWeight28 = game::exe::var::rdata::rdata_D20910;
     botApproachMoveOnPath->field_0 = kTable_BotTaskMoveOnPath;
     botStateRegistry->profileWord00 = kTable_BotTaskMoveOnPath_;
     self->field_518 = 1.0f;
@@ -182,18 +182,18 @@ s32 LandMoveTo_ObservedSlot04(BotStateLevelBombMoveTo* self, Object_17* object) 
 void enter_9BD4D0(Cpu& c) { enterPrivate(c, 1, [&] { return BotApproachMoveOnPath_Update(incoming<BotApproachMoveOnPath*>(c.ecx), incoming<PathCursor*>(c.eax), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9BD280, "auto_ai", "BotTaskMoveOnPath_IsStillValid", GAME_MEMBER(BotTaskMoveOnPath_IsStillValid)},
-    {0x9BD2E0, "auto_ai", "BotTaskMoveOnPath_FollowWaitValue", GAME_MEMBER(BotTaskMoveOnPath_FollowWaitValue)},
-    {0x9BD300, "auto_ai", "BotApproachMoveOnPath_SaveOffsets", GAME_MEMBER(BotApproachMoveOnPath_SaveOffsets)},
-    {0x9BD380, "auto_ai", "BotTaskMoveOnPath_Save", GAME_MEMBER(BotTaskMoveOnPath_Save)},
-    {0x9BD4D0, "auto_ai", "BotApproachMoveOnPath_Update", enter_9BD4D0},
-    {0x9BD990, "auto_ai", "BotTaskMoveOnPath_Tick", GAME_MEMBER(BotTaskMoveOnPath_Tick)},
-    {0x9BDA30, "auto_ai", "BotTaskMoveOnPath_ConstructFromStream", GAME_MEMBER(BotTaskMoveOnPath_ConstructFromStream)},
-    {0x9BDB00, "auto_ai", "BotTaskMoveOnPath_DebugName", GAME_MEMBER(BotTaskMoveOnPath_DebugName)},
-    {0x9BDBB0, "auto_ai", "BotTaskMoveOnPath_Create", GAME_MEMBER(BotTaskMoveOnPath_Create)},
-    {0x9BDC10, "auto_ai", "BotTaskMoveOnPath_CreateFromStream", GAME_STDCALL(BotTaskMoveOnPath_CreateFromStream)},
-    {0x9BDE80, "auto_ai", "BotStateMoveTo_SetRanges", GAME_MEMBER(BotStateMoveTo_SetRanges)},
-    {0x9BDEB0, "auto_ai", "LandMoveTo_ObservedSlot04", GAME_MEMBER(LandMoveTo_ObservedSlot04)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_IsStillValid), "auto_ai", "BotTaskMoveOnPath_IsStillValid", GAME_MEMBER(BotTaskMoveOnPath_IsStillValid)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_FollowWaitValue), "auto_ai", "BotTaskMoveOnPath_FollowWaitValue", GAME_MEMBER(BotTaskMoveOnPath_FollowWaitValue)},
+    {EXE_ROW(fn::other::BSP_BotApproachMoveOnPath_SaveOffsets), "auto_ai", "BotApproachMoveOnPath_SaveOffsets", GAME_MEMBER(BotApproachMoveOnPath_SaveOffsets)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_Save), "auto_ai", "BotTaskMoveOnPath_Save", GAME_MEMBER(BotTaskMoveOnPath_Save)},
+    {s32(game::exe::fn::other::BSP_BotApproachMoveOnPath_Update), "auto_ai", "BotApproachMoveOnPath_Update", enter_9BD4D0},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_Tick), "auto_ai", "BotTaskMoveOnPath_Tick", GAME_MEMBER(BotTaskMoveOnPath_Tick)},
+    {EXE_ROW(fn::ai::BSP_BotTaskMoveOnPath_ConstructFromStream), "auto_ai", "BotTaskMoveOnPath_ConstructFromStream", GAME_MEMBER(BotTaskMoveOnPath_ConstructFromStream)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_DebugName), "auto_ai", "BotTaskMoveOnPath_DebugName", GAME_MEMBER(BotTaskMoveOnPath_DebugName)},
+    {EXE_ROW(fn::ai::BSP_BotTaskMoveOnPath_Create), "auto_ai", "BotTaskMoveOnPath_Create", GAME_MEMBER(BotTaskMoveOnPath_Create)},
+    {EXE_ROW(fn::ai::BotTaskMoveOnPath_CreateFromStream), "auto_ai", "BotTaskMoveOnPath_CreateFromStream", GAME_STDCALL(BotTaskMoveOnPath_CreateFromStream)},
+    {EXE_ROW(fn::other::BSP_BotStateMoveTo_SetRanges), "auto_ai", "BotStateMoveTo_SetRanges", GAME_MEMBER(BotStateMoveTo_SetRanges)},
+    {EXE_ROW(fn::ai::LandMoveTo_ObservedSlot04), "auto_ai", "LandMoveTo_ObservedSlot04", GAME_MEMBER(LandMoveTo_ObservedSlot04)},
 };
 extern "C" const x32::Fn k3a_009BD300 = GAME_MEMBER(BotApproachMoveOnPath_SaveOffsets); extern "C" void k3_009BD300(x32::Cpu& c) { k3a_009BD300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BDA30 = GAME_MEMBER(BotTaskMoveOnPath_ConstructFromStream); extern "C" void k3_009BDA30(x32::Cpu& c) { k3a_009BDA30(c); }   // K3 direct target

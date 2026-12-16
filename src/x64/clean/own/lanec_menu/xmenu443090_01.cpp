@@ -556,32 +556,40 @@ void enter_855250(Cpu& c) { enterPrivate(c, 1, [&] { return SubmarineUnit_StepAi
 void enter_A687E0(Cpu& c) { enterPrivate(c, 0, [&] { return close_state(incoming<Object_29*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0x443090, "lanec_menu", "DeviceClass_ResolveFromLua", GAME_REGISTERS(DeviceClass_ResolveFromLua)},
-    {0x485920, "lanec_menu", "function_485920", GAME_STDCALL(function_485920)},
-    {0x4F05F0, "lanec_menu", "SceneUnit_CreateSubmarineGen", enter_4F05F0},
-    {0x4F4430, "lanec_menu", "Circle2D_TangentPoints", GAME_MEMBER(Circle2D_TangentPoints)},
-    {0x4F6210, "lanec_menu", "STL_CheckedDwordVector_CopyConstruct_4F6210", GAME_MEMBER(STL_CheckedDwordVector_CopyConstruct_4F6210)},
-    {0x519E00, "lanec_menu", "function_519E00", GAME_MEMBER(function_519E00)},
-    {0x54A5E0, "lanec_menu", "function_54A5E0", GAME_REGISTERS(function_54A5E0)},
-    {0x6D1E50, "lanec_menu", "WeaponKind_IsArtillery", GAME_MEMBER(WeaponKind_IsArtillery)},
-    {0x6FF7C0, "lanec_menu", "ObserverMember_SetTarget", GAME_MEMBER(ObserverMember_SetTarget)},
-    {0x712040, "lanec_menu", "STL_CheckedDwordVector_CopyConstruct_712040", GAME_MEMBER(STL_CheckedDwordVector_CopyConstruct_712040)},
-    {0x715B80, "lanec_menu", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
-    {0x717940, "lanec_menu", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {0x7EF2C0, "lanec_menu", "Squadron_WingmenWaitValue", GAME_MEMBER(Squadron_WingmenWaitValue)},
-    {0x8551C0, "lanec_menu", "SubmarineUnit_StepCrushDepthDamage", enter_8551C0},
-    {0x855250, "lanec_menu", "SubmarineUnit_StepAirSupply", enter_855250},
-    {0x86B650, "lanec_menu", "STL_IntPointerTree18_Find", GAME_MEMBER(STL_IntPointerTree18_Find)},
-    {0x922B70, "lanec_menu", "Entity_CastToSubmarine", GAME_MEMBER(Entity_CastToSubmarine)},
-    {0x922B90, "lanec_menu", "Entity_CastToLandFort", GAME_MEMBER(Entity_CastToLandFort)},
-    {0xA4D4CA, "lanec_menu", "function_A4D4CA", GAME_STDCALL(function_A4D4CA)},
-    {0xA687E0, "lanec_menu", "close_state", enter_A687E0},
-    {0xA6CBC0, "lanec_menu", "luaC_freeall", GAME_MEMBER(luaC_freeall)},
-    {0xAAC930, "lanec_menu", "function_AAC930", GAME_MEMBER(function_AAC930)},
-    {0xB23640, "lanec_menu", "ReferenceSlot_Assign", GAME_REGISTERS(ReferenceSlot_Assign)},
-    {0xB25580, "lanec_menu", "RendererTexturePointerArray_RemoveSwapLast", GAME_MEMBER(RendererTexturePointerArray_RemoveSwapLast)},
-    {0xB30510, "lanec_menu", "NativeRenderResourceRecord_Assign", GAME_MEMBER(NativeRenderResourceRecord_Assign)},
+    {EXE_ROW(fn::weapons::BSP_DeviceClass_ResolveFromLua), "lanec_menu", "DeviceClass_ResolveFromLua", GAME_REGISTERS(DeviceClass_ResolveFromLua)},
+    {EXE_ROW(fn::scene::fn_485920), "lanec_menu", "function_485920", GAME_STDCALL(function_485920)},
+    {s32(game::exe::fn::ships::BSP_SceneUnit_CreateSubmarineGen), "lanec_menu", "SceneUnit_CreateSubmarineGen", enter_4F05F0},
+    {EXE_ROW(fn::other::BSP_Circle2D_TangentPoints), "lanec_menu", "Circle2D_TangentPoints", GAME_MEMBER(Circle2D_TangentPoints)},
+    {EXE_ROW(fn::other::STL_CheckedDwordVector_CopyConstruct_004F6210), "lanec_menu", "STL_CheckedDwordVector_CopyConstruct_4F6210", GAME_MEMBER(STL_CheckedDwordVector_CopyConstruct_4F6210)},
+    {EXE_ROW(fn::network::fn_519E00), "lanec_menu", "function_519E00", GAME_MEMBER(function_519E00)},
+    {EXE_ROW(fn::menu::function_54A5E0), "lanec_menu", "function_54A5E0", GAME_REGISTERS(function_54A5E0)},
+    {EXE_ROW(fn::menu::WeaponKind_IsArtillery), "lanec_menu", "WeaponKind_IsArtillery", GAME_MEMBER(WeaponKind_IsArtillery)},
+    {EXE_ROW(fn::ai::BSP_ObserverMember_SetTarget_006ff7c0), "lanec_menu", "ObserverMember_SetTarget", GAME_MEMBER(ObserverMember_SetTarget)},
+    {EXE_ROW(fn::other::STL_CheckedDwordVector_CopyConstruct_00712040), "lanec_menu", "STL_CheckedDwordVector_CopyConstruct_712040", GAME_MEMBER(STL_CheckedDwordVector_CopyConstruct_712040)},
+    {EXE_ROW(fn::menu::STL_UninitCopy8), "lanec_menu", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
+    {EXE_ROW(fn::menu::STL_CopyBackward8), "lanec_menu", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
+    {EXE_ROW(fn::menu::Squadron_WingmenWaitValue), "lanec_menu", "Squadron_WingmenWaitValue", GAME_MEMBER(Squadron_WingmenWaitValue)},
+    {s32(game::exe::fn::submarineUnit::stepCrushDepthDamage), "lanec_menu", "SubmarineUnit_StepCrushDepthDamage", enter_8551C0},
+    {s32(game::exe::fn::submarineUnit::stepAirSupply), "lanec_menu", "SubmarineUnit_StepAirSupply", enter_855250},
+    {EXE_ROW(fn::menu::STL_IntPointerTree18_Find), "lanec_menu", "STL_IntPointerTree18_Find", GAME_MEMBER(STL_IntPointerTree18_Find)},
+    {EXE_ROW(fn::ships::BSP_Entity_CastToSubmarine), "lanec_menu", "Entity_CastToSubmarine", GAME_MEMBER(Entity_CastToSubmarine)},
+    {EXE_ROW(fn::other::BSP_Entity_CastToLandFort), "lanec_menu", "Entity_CastToLandFort", GAME_MEMBER(Entity_CastToLandFort)},
+    {EXE_ROW(fn::network::fn_A4D4CA), "lanec_menu", "function_A4D4CA", GAME_STDCALL(function_A4D4CA)},
+    {s32(game::exe::fn::other::close_state), "lanec_menu", "close_state", enter_A687E0},
+    {EXE_ROW(fn::script::luaC_freeall), "lanec_menu", "luaC_freeall", GAME_MEMBER(luaC_freeall)},
+    {EXE_ROW(fn::menu::function_AAC930), "lanec_menu", "function_AAC930", GAME_MEMBER(function_AAC930)},
+    {EXE_ROW(fn::other::BSP_ReferenceSlot_Assign), "lanec_menu", "ReferenceSlot_Assign", GAME_REGISTERS(ReferenceSlot_Assign)},
+    {EXE_ROW(fn::menu::RendererTexturePointerArray_RemoveSwapLast), "lanec_menu", "RendererTexturePointerArray_RemoveSwapLast", GAME_MEMBER(RendererTexturePointerArray_RemoveSwapLast)},
+    {EXE_ROW(fn::menu::NativeRenderResourceRecord_Assign), "lanec_menu", "NativeRenderResourceRecord_Assign", GAME_MEMBER(NativeRenderResourceRecord_Assign)},
 };
+extern "C" const x32::Fn k3a_00485920 = GAME_STDCALL(function_485920); extern "C" void k3_00485920(x32::Cpu& c) { k3a_00485920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F6210 = GAME_MEMBER(STL_CheckedDwordVector_CopyConstruct_4F6210); extern "C" void k3_004F6210(x32::Cpu& c) { k3a_004F6210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00519E00 = GAME_MEMBER(function_519E00); extern "C" void k3_00519E00(x32::Cpu& c) { k3a_00519E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FF7C0 = GAME_MEMBER(ObserverMember_SetTarget); extern "C" void k3_006FF7C0(x32::Cpu& c) { k3a_006FF7C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00712040 = GAME_MEMBER(STL_CheckedDwordVector_CopyConstruct_712040); extern "C" void k3_00712040(x32::Cpu& c) { k3a_00712040(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00922B90 = GAME_MEMBER(Entity_CastToLandFort); extern "C" void k3_00922B90(x32::Cpu& c) { k3a_00922B90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6CBC0 = GAME_MEMBER(luaC_freeall); extern "C" void k3_00A6CBC0(x32::Cpu& c) { k3a_00A6CBC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B23640 = GAME_REGISTERS(ReferenceSlot_Assign); extern "C" void k3_00B23640(x32::Cpu& c) { k3a_00B23640(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

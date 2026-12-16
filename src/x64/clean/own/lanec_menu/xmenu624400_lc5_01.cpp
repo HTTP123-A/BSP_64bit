@@ -20,7 +20,7 @@ void enter_624400(Cpu& c) {
     word4 = ebp;
     ebp = (entry - 4);
     word8 = 0xFFFFFFFFu;
-    wordC = 0xC78791u;
+    wordC = game::exe::fn::eh::STL_UninitFillN_RewardsRecord10_00624400;
     eax = memory<u32>(x32::g_fs);
     word10 = eax;
     memory<u32>(x32::g_fs) = (entry - 0x10);
@@ -56,7 +56,7 @@ at624433:
     word38 = 1;
     word3C = eax;
     ecx = esi;
-    enter(c, entry - 0x3C, 0x41DD40u, 0x624479u);  // NativeString_Resize
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::app::STL_UninitFillN_RewardsRecord10_00624400 + 0x79);  // NativeString_Resize
     if (memory<u32>(ebx) == 0) goto at624491;
     eax = memory<u32>(esi);
     edx = memory<u32>(ebx + 4);
@@ -64,7 +64,7 @@ at624433:
     eax = memory<u32>(esi + 4);
     word3C = edx;
     word40 = eax;
-    enter(c, entry - 0x40, 0xBF7680u, 0x62448Eu);  // _memcpy
+    enter(c, entry - 0x40, game::exe::fn::other::memcpy, game::exe::fn::app::STL_UninitFillN_RewardsRecord10_00624400 + 0x8E);  // _memcpy
 at624491:
     edx = word18;
     edx -= 1;
@@ -84,7 +84,7 @@ at6244CB:
 }
 
 x32::Rep rows[] = {
-    {0x624400, "lanec_menu", "STL_UninitFillN_RewardsRecord10", enter_624400},
+    {s32(game::exe::fn::app::STL_UninitFillN_RewardsRecord10_00624400), "lanec_menu", "STL_UninitFillN_RewardsRecord10", enter_624400},
 };
 const bool installed = install(rows);
 }  // namespace

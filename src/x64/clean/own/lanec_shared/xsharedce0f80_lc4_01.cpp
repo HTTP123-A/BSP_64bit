@@ -11,12 +11,12 @@ void function_CE0F80() {
 
 // CE0FD0
 s32 function_CE0FD0() {
-    return exe::WaterdropsPool_Destroy(0x10909BCu);
+    return exe::WaterdropsPool_Destroy(game::exe::var::data::data_10909BC);
 }
 
 x32::Rep rows[] = {
-    {0xCE0F80, "lanec_shared", "function_CE0F80", GAME_STDCALL(function_CE0F80)},
-    {0xCE0FD0, "lanec_shared", "function_CE0FD0", GAME_STDCALL(function_CE0FD0)},
+    {EXE_ROW(fn::shared::fn_CE0F80), "lanec_shared", "function_CE0F80", GAME_STDCALL(function_CE0F80)},
+    {EXE_ROW(fn::shared::fn_CE0FD0), "lanec_shared", "function_CE0FD0", GAME_STDCALL(function_CE0FD0)},
 };
 const bool installed = install(rows);
 }  // namespace

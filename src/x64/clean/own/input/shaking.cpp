@@ -11,7 +11,7 @@ struct ByKey {
 };
 using ShakeNode = Tree<ShakeEntry>::Node;
 ShakeRequest* requestOf(const ShakeNode* n) { return n->value.request.get(); }
-bool shakesPads() { return global<u8>(calls::kShakesPads) != 0; }
+bool shakesPads() { return global<u8>(exe::var::input::shakesPads) != 0; }
 s32 activePads() { const ClassDevices& pads = devices()->classes[kPad]; return pads.active.first ? static_cast<s32>(pads.active.last.address - pads.active.first.address) >> 2 : 0; }
 template <class F> void eachActivePad(F f) {                              // as many as at the start; the list is read again for every pad
     const s32 count = activePads();
@@ -55,7 +55,7 @@ void tickShakes(Pad* pad, float seconds) {                                // 0xA
         if (callVirtual<bool>(requestOf(here), kShakeIsOver)) {
             if (ShakeRequest* r = requestOf(here)) callVirtual(r, kShakeDelete, {1});
             u32 next[4] = {};                                             // the iterator erase answers
-            call(calls::kEraseShake, &pad->shakes, {next, &pad->shakes, here});
+            call(exe::fn::input::eraseShake, &pad->shakes, {next, &pad->shakes, here});
         } else if (shakesPads()) {
             const u32 motor = callVirtual<u32>(requestOf(here), kShakeMotor);
             const float strength = callVirtualFloat(requestOf(here), kShakeStrength);
@@ -70,7 +70,7 @@ void tickAllPads(float seconds) { eachActivePad([&](Pad* pad) { tickShakes(pad, 
 void addShake(Pad* pad, u32 key, ShakeRequest* request) {                 // 0xA95780
     ShakeEntry entry{key, {addressOf(request)}};
     u32 answer[4] = {};
-    call(calls::kInsertShake, &pad->shakes, {answer, &entry});
+    call(exe::fn::input::insertShake, &pad->shakes, {answer, &entry});
     refreshMotor(pad, callVirtual<u32>(request, kShakeMotor));
 }
 // two kinds of requests

@@ -5,23 +5,23 @@
 #include "xships651370e_types.h"
 
 namespace game::xships651370e {
-constexpr u32 kTable_SubmarineCamera = 0xCF6250;   // table of functions
-constexpr u32 kTable_SubmarineCamera_ = 0xCF6238;   // table of functions
-constexpr u32 kTable_SubmarineCamera__ = 0xCF6230;   // table of functions
-constexpr u32 kTable_SubmarineCamera___ = 0xCF6218;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
+constexpr u32 kTable_SubmarineCamera = game::exe::var::rdata::rdata_CF6250;   // table of functions
+constexpr u32 kTable_SubmarineCamera_ = game::exe::var::rdata::rdata_CF6238;   // table of functions
+constexpr u32 kTable_SubmarineCamera__ = game::exe::var::rdata::rdata_CF6230;   // table of functions
+constexpr u32 kTable_SubmarineCamera___ = game::exe::var::rdata::rdata_CF6218;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 namespace exe {
-inline ShipCamera* operator_new(Word a1) { return call<ShipCamera*>(0xBF55BE, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline Object_5* GameSettings_GetSingleton(Word self) { return call<Object_5*>(0x424C40, self); }
-inline s32 SubmarineCamera_Setup(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0042F6C0, 0x42F6C0, self, {a1, a2, a3}); }
-inline s32 Game_SetCameraMover(Word self, Word a1) { return call<s32>(0x4BC410, self, {a1}); }
-inline s32 ShipCamera_ConstructBase(Word self) { return callVia<s32>(k3_00519290, 0x519290, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 EntityPlaceAndCommit(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x923870, self, {a1, a2, a3}); }
+inline ShipCamera* operator_new(Word a1) { return call<ShipCamera*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline Object_5* GameSettings_GetSingleton(Word self) { return call<Object_5*>(game::exe::fn::settings::get, self); }
+inline s32 SubmarineCamera_Setup(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0042F6C0, game::exe::fn::ships::BSP_SubmarineCamera_Setup, self, {a1, a2, a3}); }
+inline s32 Game_SetCameraMover(Word self, Word a1) { return call<s32>(game::exe::fn::camera::BSP_Game_SetCameraMover, self, {a1}); }
+inline s32 ShipCamera_ConstructBase(Word self) { return callVia<s32>(k3_00519290, game::exe::fn::ships::BSP_ShipCamera_ConstructBase, self); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 EntityPlaceAndCommit(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::entity::enterScene, self, {a1, a2, a3}); }
 }
 }

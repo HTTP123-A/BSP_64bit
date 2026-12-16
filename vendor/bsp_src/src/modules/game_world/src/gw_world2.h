@@ -11,12 +11,12 @@
 
 namespace gw {
 
-constexpr u32 kIatEnterCs = 0xCE2218;
-constexpr u32 kIatLeaveCs = 0xCE2210;
-constexpr u32 kIatDecrement = 0xCE2220;
-constexpr u32 kNew = 0xBF681B;          // operator new (cdecl), stays in the exe
-constexpr u32 kUnregPair = 0x6952A0;    // Observer_UnregisterPair (ECX observed, EDX observer)
-constexpr u32 kRegPair = 0x694A60;      // Observer_RegisterPair (ECX observed, EDX observer)
+constexpr u32 kIatEnterCs = ::game::exe::var::imports::enterCriticalSection;
+constexpr u32 kIatLeaveCs = ::game::exe::var::imports::leaveCriticalSection;
+constexpr u32 kIatDecrement = ::game::exe::var::imports::interlockedDecrement;
+constexpr u32 kNew = ::game::exe::fn::crt::newMemory;          // operator new (cdecl), stays in the exe
+constexpr u32 kUnregPair = ::game::exe::fn::entity::watchEnds;    // Observer_UnregisterPair (ECX observed, EDX observer)
+constexpr u32 kRegPair = ::game::exe::fn::entity::watch;      // Observer_RegisterPair (ECX observed, EDX observer)
 
 // one x87 rounding at the precision of the calling thread. PC24 keeps the x87 15-bit exponent: round the mantissa to
 // 24 bits without clamping to the float range (a float cast would overflow / denormalise earlier than the FPU).
@@ -53,7 +53,7 @@ template <class E>
 void node_handle_release_59bef0(E& e, u32 s) {
     const u32 n = e.r32(s);
     if (!n) return;
-    call_v(e, 0xB6DFA0, n, {});
+    call_v(e, ::game::exe::fn::effects::endNode, n, {});
     e.w32(s, 0);
 }
 
@@ -76,7 +76,7 @@ void node_unlink_before_release(E& e, u32 s) {
     } else {
         const u32 sc = e.r32(s + 0xA4);
         if (sc) {
-            call_v(e, 0xB72220, sc, {s});
+            call_v(e, ::game::exe::fn::other::BSP_NodeRootList_Unlink, sc, {s});
             e.w32(s + 0xA4, 0);
         }
     }
@@ -92,8 +92,8 @@ void node_unlink_release_b6dfa0(E& e, u32 s) {
 // return the slot to the pool 0x108FF58 (0xB6E490). Prolog 3 bytes before the call: native only.
 template <class E>
 u32 node_scalar_delete_b6f8d0(E& e, u32 s, u32 flags) {
-    call_v(e, 0xB6F440, s, {});
-    if (flags & 1u) call_v(e, 0xB6E490, 0x108FF58, {s});
+    call_v(e, ::game::exe::fn::render::endNode, s, {});
+    if (flags & 1u) call_v(e, ::game::exe::fn::nativeNodePool::returnRawSlot, ::game::exe::var::scene::nodePool, {s});
     return s;
 }
 
@@ -104,11 +104,11 @@ template <class E>
 u32 node_get_inverse_world_b6e0d0(E& e, u32 s) {
     const u32 f = e.r32(s + 0x5C);
     if (!(f & 8u)) {
-        if (!(f & 2u)) call_v(e, 0xB6DB70, s, {});
+        if (!(f & 2u)) call_v(e, ::game::exe::fn::node::refreshWorld, s, {});
         const u32 mk = e.local_mark();
         const u32 tmp = e.local(0x40);
-        const u32 m = call_cx_dx_i(e, 0xB63B30, tmp, s + 0xF0);
-        call_v(e, 0x4134F0, s + 0x60, {m});
+        const u32 m = call_cx_dx_i(e, ::game::exe::fn::cameraInput::inverseOfPose, tmp, s + 0xF0);
+        call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, s + 0x60, {m});
         e.w32(s + 0x5C, e.r32(s + 0x5C) | 8u);
         e.local_release(mk);
     }
@@ -142,7 +142,7 @@ template <class E>
 void node_remove_scene_b6ee10(E& e, u32 s, u32 scene, u32 rec) {
     const u32 c = e.r32(s + 0x170);
     if (c == scene) {
-        if (c) call_v(e, 0xB83EC0, c, {s});
+        if (c) call_v(e, ::game::exe::fn::scene::lightLeaves, c, {s});
         const u32 o = e.r32(s + 0x170);
         if (o) {
             e.w32(s + 0x170, 0);
@@ -158,19 +158,19 @@ void node_remove_scene_b6ee10(E& e, u32 s, u32 scene, u32 rec) {
 // memcpy when size != 0; skipped when name == &scene+10h), +1Ch/+20h = 0, +18h = 1.0f.
 template <class E>
 u32 native_scene_construct_b724e0(E& e, u32 s, u32 name) {
-    call_v(e, 0x925490, s, {});
+    call_v(e, ::game::exe::fn::render::startLinked, s, {});
     const u32 str = s + 0x10;
-    e.w32(s, 0xD62D48);
+    e.w32(s, ::game::exe::vtable::DestroySceneTable);
     e.w32(s + 0x0C, 0);
     e.w32(str, 0);
     e.w32(str + 4, 0);
     e.w32(s + 0x1C, 0);
     e.w32(s + 0x20, 0);
     if (str != name) {
-        call_v(e, 0x41DD40, str, {e.r32(name), 1u});
+        call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, str, {e.r32(name), 1u});
         if (e.r32(name)) {
             const u32 n = e.r32(str);
-            call_v(e, 0xBF7680, 0, {e.r32(str + 4), e.r32(name + 4), n});
+            call_v(e, ::game::exe::fn::other::memcpy, 0, {e.r32(str + 4), e.r32(name + 4), n});
         }
     }
     e.w32(s + 0x18, 0x3F800000u);
@@ -198,7 +198,7 @@ void observer_ref_destruct(E& e, u32 s, u32 vt) {
     e.w32(s, vt);
     const u32 c = e.r32(s + 0x14);
     if (c) call_cx_dx(e, kUnregPair, c, s);
-    call_v(e, 0x695870, s, {});
+    call_v(e, ::game::exe::fn::observer::end, s, {});
 }
 
 // Observer copy constructors (thiscall ref, const ref* src), ret 4, EAX = ref: 0x6587C0 (vt CF64AC), 0x7B3FC0 (vt
@@ -231,8 +231,8 @@ void observer_ref_released_65aff0(E& e, u32 s, u32 obj) {
 template <class E>
 void buffered_cb_owner_destruct_6ce430(E& e, u32 s) {
     const u32 b = e.r32(s + 0x14);
-    if (b) call_v(e, 0xBF6989, 0, {b});
-    call_v(e, 0x695870, s, {});
+    if (b) call_v(e, ::game::exe::fn::crt::free, 0, {b});
+    call_v(e, ::game::exe::fn::observer::end, s, {});
 }
 
 // 0x695000 ObserverPair_Destroy (thiscall pair), ret 0: erase the pair from both edge arrays (observed +4, observer
@@ -241,8 +241,8 @@ template <class E>
 void observer_pair_destroy_695000(E& e, u32 s) {
     const u32 a = e.r32(s + 4);
     const u32 b = e.r32(s + 8);
-    call_cx_dx(e, 0x694F60, a + 4, s);
-    call_cx_dx(e, 0x694F60, b + 4, s);
+    call_cx_dx(e, ::game::exe::fn::other::BSP_ObserverEdgeArray_Erase, a + 4, s);
+    call_cx_dx(e, ::game::exe::fn::other::BSP_ObserverEdgeArray_Erase, b + 4, s);
     call_v(e, vfn(e, s, 0), s, {1u});
 }
 
@@ -250,28 +250,28 @@ void observer_pair_destroy_695000(E& e, u32 s) {
 // (0x415350 manager, lock +10h): new(8) + 0x694200 ctor, registered with 0xBD0C30.
 template <class E>
 u32 observer_lock_owner_get_694280(E& e) {
-    if (e.r32(0xE198E0)) return e.r32(0xE198E0);
-    const u32 L = e.r32(call_i(e, 0x415350, 0, {}) + 0x10);
+    if (e.r32(::game::exe::var::observerLockOwner::at)) return e.r32(::game::exe::var::observerLockOwner::at);
+    const u32 L = e.r32(call_i(e, ::game::exe::fn::shared::getSingletons, 0, {}) + 0x10);
     obs_lock(e, L);
-    if (!e.r32(0xE198E0)) {
+    if (!e.r32(::game::exe::var::observerLockOwner::at)) {
         u32 p = call_i(e, kNew, 0, {8u});
-        p = p ? call_i(e, 0x694200, p, {}) : 0u;
-        e.w32(0xE198E0, p);
-        const u32 m = call_i(e, 0x415350, 0, {});
-        call_v(e, 0xBD0C30, m, {e.r32(0xE198E0)});
+        p = p ? call_i(e, ::game::exe::fn::scene::ObserverLockOwner_Construct, p, {}) : 0u;
+        e.w32(::game::exe::var::observerLockOwner::at, p);
+        const u32 m = call_i(e, ::game::exe::fn::shared::getSingletons, 0, {});
+        call_v(e, ::game::exe::fn::scene::endSingleton, m, {e.r32(::game::exe::var::observerLockOwner::at)});
     }
     obs_unlock(e, L);
-    return e.r32(0xE198E0);
+    return e.r32(::game::exe::var::observerLockOwner::at);
 }
 
 // 0x694A60 Observer_RegisterPair (ECX observed, EDX observer), ret 0: under the owner lock, existing pair (0x6949D0)
 // -> refcount +0Ch += 1, else 0x694850 ObserverEdge_Create.
 template <class E>
 void observer_register_pair_694a60(E& e, u32 a, u32 b) {
-    const u32 L = e.r32(call_i(e, 0x694280, 0, {}) + 4);
+    const u32 L = e.r32(call_i(e, ::game::exe::fn::shared::lockOfLinks, 0, {}) + 4);
     obs_lock(e, L);
-    const u32 p = call_cx_dx_i(e, 0x6949D0, a, b);
-    if (!p) call_cx_dx(e, 0x694850, a, b);
+    const u32 p = call_cx_dx_i(e, ::game::exe::fn::other::BSP_Observer_FindPair, a, b);
+    if (!p) call_cx_dx(e, ::game::exe::fn::other::BSP_ObserverEdge_Create, a, b);
     else e.w32(p + 0x0C, e.r32(p + 0x0C) + 1u);
     obs_unlock(e, L);
 }
@@ -279,9 +279,9 @@ void observer_register_pair_694a60(E& e, u32 a, u32 b) {
 // 0x6956A0 Observer_UnregisterPairIfRegistered (ECX, EDX), ret 0: under the owner lock, 0x694AF0 -> 0x6952A0.
 template <class E>
 void observer_unregister_if_6956a0(E& e, u32 a, u32 b) {
-    const u32 L = e.r32(call_i(e, 0x694280, 0, {}) + 4);
+    const u32 L = e.r32(call_i(e, ::game::exe::fn::shared::lockOfLinks, 0, {}) + 4);
     obs_lock(e, L);
-    if (call_cx_dx_i(e, 0x694AF0, a, b) & 0xFFu) call_cx_dx(e, kUnregPair, a, b);
+    if (call_cx_dx_i(e, ::game::exe::fn::entity::isWatching, a, b) & 0xFFu) call_cx_dx(e, kUnregPair, a, b);
     obs_unlock(e, L);
 }
 
@@ -292,7 +292,7 @@ u32 observer_string_record_assign_6626e0(E& e, u32 s, u32 src) {
     e.w32(s + 4, e.r32(src + 4));
     e.w32(s + 8, e.r32(src + 8));
     e.w32(s + 0x0C, e.r32(src + 0x0C));
-    call_v(e, 0x408120, s + 0x10, {src + 0x10, 0u, 0xFFFFFFFFu});
+    call_v(e, ::game::exe::fn::other::BSP_LegacySboString_AssignSubstring, s + 0x10, {src + 0x10, 0u, 0xFFFFFFFFu});
     e.w32(s + 0x2C, e.r32(src + 0x2C));
     e.w32(s + 0x30, e.r32(src + 0x30));
     observer_slot_set(e, s + 0x34, e.r32(src + 0x48));
@@ -307,12 +307,12 @@ void landstate_vec_push_9fcfd0(E& e, u32 s, u32 el) {
     if (e.r32(s + 4) == cap) {
         u32 n = cap + cap;
         if ((i32)n <= 1) n = 1;
-        call_v(e, 0x7B4400, s, {n});
+        call_v(e, ::game::exe::fn::other::BSP_LandStateObserverVector_Reserve, s, {n});
     }
     const u32 p = e.r32(s) + e.r32(s + 4) * 0x18u;
     if (p) {
-        call_v(e, 0x7B3FC0, p, {el});
-        e.w32(p, 0xCF5C94);
+        call_v(e, ::game::exe::fn::other::BSP_LandStateObserverElement_Copy, p, {el});
+        e.w32(p, ::game::exe::var::rdata::rdata_CF5C94);
     }
     e.w32(s + 4, e.r32(s + 4) + 1u);
 }
@@ -339,7 +339,7 @@ void world_unlink_update_903f30(E& e, u32 s, u32 n) {
 // float) and *out = max. Result compare: float out against double -1000 (NaN -> 1).
 template <class E>
 u32 world_ground_height_903860(E& e, u32 s, u32 pt, u32 out) {
-    e.w32(out, 0xC47A0000u);
+    e.w32(out, ::game::exe::floatBits(-1e+03f));
     for (u32 n = e.r32(s + 0x34C); n; n = e.r32(n + 4)) {
         const u32 o = e.r32(e.r32(n + 8) + 0x3D0);
         const u32 z = x87copy(e.r32(pt + 8)), x = x87copy(e.r32(pt));
@@ -370,28 +370,28 @@ u32 game_is_aabb_in_view_4b48e0(E& e, u32 s, u32 box) {
     if (!a) return 0;
     const u32 c = e.r32(a + 0x1BC);
     if (!c) return 0;
-    return call_i(e, 0xB71590, c, {box}) != 0xAAAu ? 1u : 0u;
+    return call_i(e, ::game::exe::fn::camera::BSP_Camera_ClassifyAabb, c, {box}) != 0xAAAu ? 1u : 0u;
 }
 
 // 0x4B4B00 Game_GetControlledVehicle (no args), ret 0: player object [E188D8] if vt[5Ch](5), else its +3D0h if
 // vt[5Ch](18h), else 0 (the global is re-read before each use).
 template <class E>
 u32 game_controlled_vehicle_4b4b00(E& e) {
-    u32 p = e.r32(0xE188D8);
+    u32 p = e.r32(::game::exe::var::playerObject);
     if (!p) return 0;
-    if (call_i(e, vfn(e, p, 0x5C), p, {5u}) & 0xFFu) return e.r32(0xE188D8);
-    p = e.r32(0xE188D8);
-    if (call_i(e, vfn(e, p, 0x5C), p, {0x18u}) & 0xFFu) return e.r32(e.r32(0xE188D8) + 0x3D0);
+    if (call_i(e, vfn(e, p, 0x5C), p, {5u}) & 0xFFu) return e.r32(::game::exe::var::playerObject);
+    p = e.r32(::game::exe::var::playerObject);
+    if (call_i(e, vfn(e, p, 0x5C), p, {0x18u}) & 0xFFu) return e.r32(e.r32(::game::exe::var::playerObject) + 0x3D0);
     return 0;
 }
 
 // 0x5D4A10 Game_IsStandardGameMode (no args), ret 0: 0x4BCA50(Game) in {0, 1, 2, 3} (called 4 times like the exe).
 template <class E>
 u32 game_is_standard_mode_5d4a10(E& e) {
-    const u32 m0 = call_i(e, 0x4BCA50, e.r32(kGame), {});
-    const u32 m1 = call_i(e, 0x4BCA50, e.r32(kGame), {});
-    const u32 m2 = call_i(e, 0x4BCA50, e.r32(kGame), {});
-    const u32 m3 = call_i(e, 0x4BCA50, e.r32(kGame), {});
+    const u32 m0 = call_i(e, ::game::exe::fn::session::gameMode, e.r32(kGame), {});
+    const u32 m1 = call_i(e, ::game::exe::fn::session::gameMode, e.r32(kGame), {});
+    const u32 m2 = call_i(e, ::game::exe::fn::session::gameMode, e.r32(kGame), {});
+    const u32 m3 = call_i(e, ::game::exe::fn::session::gameMode, e.r32(kGame), {});
     return (m0 == 0 || m1 == 1 || m2 == 2 || m3 == 3) ? 1u : 0u;
 }
 
@@ -414,20 +414,20 @@ void game_update_cutscene_4c6b20(E& e, u32 s, u32 dt) {
     const u32 p = e.r32(s + 0x38);
     if (e.r8(s + 0x634) && !e.r8(s + 0x635)) return;
     if (!p) return;
-    const u32 ui = call_i(e, 0x425D10, 0, {});
-    call_v(e, 0x530630, ui, {0u});
+    const u32 ui = call_i(e, ::game::exe::fn::mission::promptScreen, 0, {});
+    call_v(e, ::game::exe::fn::menu::fn_530630, ui, {0u});
     if (e.r32(p + 0x60) == 4) return;
-    if (call_i(e, 0x4C43C0, s, {3u}) & 0xFFu) {
-        call_v(e, 0x45F600, p, {});
+    if (call_i(e, ::game::exe::fn::input::actionPressed, s, {3u}) & 0xFFu) {
+        call_v(e, ::game::exe::fn::planes::BSP_EngineMovie_Stop, p, {});
         const u32 mk = e.local_mark();
         const u32 loc = e.local(4);
         e.w32(loc, p);
-        call_v(e, 0x4BEA40, loc, {});
+        call_v(e, ::game::exe::fn::menu::CutscenePlayerPtr_Delete, loc, {});
         e.local_release(mk);
         e.w32(s + 0x38, 0);
         return;
     }
-    call_v(e, 0x45F970, p, {x87copy(dt)});
+    call_v(e, ::game::exe::fn::planes::BSP_EngineMovie_Advance, p, {x87copy(dt)});
 }
 
 // 0x4D3ED0 Game_EnqueueStateRequest (thiscall std::deque<int> {+4 map, +8 mapsize, +0Ch off, +10h size}, const int*),
@@ -435,7 +435,7 @@ void game_update_cutscene_4c6b20(E& e, u32 s, u32 dt) {
 template <class E>
 void game_enqueue_state_4d3ed0(E& e, u32 s, u32 v) {
     const u32 sz = e.r32(s + 0x10);
-    if (!((e.r32(s + 0x0C) + sz) & 3u) && e.r32(s + 8) <= ((sz + 4u) >> 2)) call_v(e, 0x4D20D0, s, {1u});
+    if (!((e.r32(s + 0x0C) + sz) & 3u) && e.r32(s + 8) <= ((sz + 4u) >> 2)) call_v(e, ::game::exe::fn::scene::Game_GrowStateRequestMap, s, {1u});
     const u32 ms = e.r32(s + 8);
     const u32 pos = e.r32(s + 0x0C) + e.r32(s + 0x10);
     u32 blk = pos >> 2;
@@ -453,20 +453,20 @@ void game_enqueue_state_4d3ed0(E& e, u32 s, u32 v) {
 // on +5D8h, else +5D4h = 2; not signed in (0x67C8F0) -> tail 0xA3E6A0(ECX [F8ABE8]).
 template <class E>
 void game_return_to_title_4d7f90(E& e, u32 s) {
-    call_v(e, 0x4C88A0, s, {});
-    if (e.r32(0xE198C4)) {
+    call_v(e, ::game::exe::fn::other::BSP_Game_DrainStateRequests, s, {});
+    if (e.r32(::game::exe::var::view)) {
         const u32 mk = e.local_mark();
         const u32 loc = e.local(4);
         e.w32(loc, 0x10);
-        call_v(e, 0x4D3ED0, s + 0x5D8, {loc});
+        call_v(e, ::game::exe::fn::mission::addState, s + 0x5D8, {loc});
         e.w32(loc, 2);
-        call_v(e, 0x4D3ED0, s + 0x5D8, {loc});
+        call_v(e, ::game::exe::fn::mission::addState, s + 0x5D8, {loc});
         e.local_release(mk);
     } else {
         e.w32(s + 0x5D4, 2);
     }
-    if (call_i(e, 0x67C8F0, 0, {}) & 0xFFu) return;
-    call_v(e, 0xA3E6A0, e.r32(0xF8ABE8), {});
+    if (call_i(e, ::game::exe::fn::other::BSP_Game_IsSignInStateValid, 0, {}) & 0xFFu) return;
+    call_v(e, ::game::exe::fn::network::BSP_XLiveManager_RestartSignin_Provisional, e.r32(::game::exe::var::users), {});
 }
 
 // 0x4BB550 Game_OccupyParticipantSlot (thiscall game, idx, name, name2, a3..a11), ret 30h, EAX = [F8A2FC]->vt[28h]().
@@ -488,7 +488,7 @@ u32 game_occupy_slot_4bb550(E& e, u32 s, const u32* a) {
     e.w32(d + 0xD4, a[9]);
     e.w32(d + 0xD8, a[10]);
     e.w32(d + 0xDC, a[11]);
-    const u32 o = e.r32(0xF8A2FC);
+    const u32 o = e.r32(::game::exe::var::networkSession);
     return call_i(e, vfn(e, o, 0x28), o, {});
 }
 
@@ -496,14 +496,14 @@ u32 game_occupy_slot_4bb550(E& e, u32 s, const u32* a) {
 template <class E>
 void game_rebuild_local_units_45c470(E& e, u32 s) {
     e.w8(s + 0x193C, 0);
-    call_v(e, 0x4C3CB0, s, {});
+    call_v(e, ::game::exe::fn::mission::listLocalUnits, s, {});
 }
 
 // 0x4B4F40 EntityIdTablePair_Reset (thiscall), ret 0: 0x951560 on this and this+54h. Prolog 3 bytes: native only.
 template <class E>
 void entity_id_pair_reset_4b4f40(E& e, u32 s) {
-    call_v(e, 0x951560, s, {});
-    call_v(e, 0x951560, s + 0x54, {});
+    call_v(e, ::game::exe::fn::other::BSP_EntityIdTable_Reset, s, {});
+    call_v(e, ::game::exe::fn::other::BSP_EntityIdTable_Reset, s + 0x54, {});
 }
 
 // 0x9517C0 EntityIdTable_Allocate (thiscall table, u16 id (0 = first free), owner), ret 8, EAX = id (word of the
@@ -511,7 +511,7 @@ void entity_id_pair_reset_4b4f40(E& e, u32 s) {
 // list to the used list head +3Ch; free count +50h -= 1 (rebuilt by 0x951720 when 0). Prolog 4 bytes: native only.
 template <class E>
 u32 entity_id_allocate_9517c0(E& e, u32 s, u32 id, u32 owner) {
-    if (e.r32(s + 0x50) == 0) call_v(e, 0x951720, s, {});
+    if (e.r32(s + 0x50) == 0) call_v(e, ::game::exe::fn::scene::EntityIdTable_RebuildFreeList, s, {});
     u32 rec, r;
     if ((id & 0xFFFFu) == 0) {
         rec = e.r32(s + 0x10);
@@ -537,8 +537,8 @@ u32 entity_id_allocate_9517c0(E& e, u32 s, u32 id, u32 owner) {
 // 0x4B8A40 world_view_job scalar delete (thiscall job, flags), ret 4, EAX = job: [E18AD8] = 0, vt CE3818, free.
 template <class E>
 u32 world_view_job_delete_4b8a40(E& e, u32 s, u32 flags) {
-    e.w32(0xE18AD8, 0);
-    e.w32(s, 0xCE3818);
+    e.w32(::game::exe::var::data::data_E18AD8, 0);
+    e.w32(s, ::game::exe::vtable::NoTable);
     if (flags & 1u) call_v(e, kFree, 0, {s});
     return s;
 }
@@ -551,13 +551,13 @@ void class_registry_destroy_4a9800(E& e, u32 s) {
     const u32 head = e.r32(s + 8);
     const u32 mk = e.local_mark();
     const u32 it = e.local(4);
-    call_v(e, 0x4A9240, t, {it, t, e.r32(head), t, head});
+    call_v(e, ::game::exe::fn::other::STL_ClassKeyTree_EraseRange_004a9240, t, {it, t, e.r32(head), t, head});
     e.local_release(mk);
     call_v(e, kFree, 0, {e.r32(t + 4)});
     e.w32(t + 4, 0);
     e.w32(t + 8, 0);
-    e.w32(0xE187BC, 0);
-    e.w32(s, 0xCE3818);
+    e.w32(::game::exe::var::data::data_E187BC, 0);
+    e.w32(s, ::game::exe::vtable::NoTable);
 }
 
 // 0x926FA0 PendingEntityList_Copy (thiscall list, const list* src), ret 4, EAX = list: sentinel 0x924A50, size 0,
@@ -565,12 +565,12 @@ void class_registry_destroy_4a9800(E& e, u32 s) {
 // irrelevant).
 template <class E>
 u32 pending_list_copy_926fa0(E& e, u32 s, u32 src) {
-    const u32 h = call_i(e, 0x924A50, s, {});
+    const u32 h = call_i(e, ::game::exe::fn::other::STL_list_BuySentinelNode_00924a50, s, {});
     e.w32(s + 4, h);
     e.w32(s + 8, 0);
     const u32 sh = e.r32(src + 4);
     const u32 a[7] = {s, e.r32(h), src, e.r32(sh), src, sh, src};
-    e.call(0x9269B0, s, a, 7, RET_VOID);
+    e.call(::game::exe::fn::other::STL_list_InsertRange_009269b0, s, a, 7, RET_VOID);
     return s;
 }
 
@@ -589,7 +589,7 @@ u32 packet_stat_reset_786c40(E& e, u32 s) {
 // 0x872180 ForceEvent_IsRequestComplete (thiscall), ret 0: 0xA957D0(this+1Ch) then handle == 0.
 template <class E>
 u32 force_event_complete_872180(E& e, u32 s) {
-    call_v(e, 0xA957D0, s + 0x1C, {});
+    call_v(e, ::game::exe::fn::camera::BSP_GamepadForce_ValidateHandle, s + 0x1C, {});
     return e.r32(s + 0x1C) == 0 ? 1u : 0u;
 }
 
@@ -597,8 +597,8 @@ u32 force_event_complete_872180(E& e, u32 s) {
 // dword (3 bits) into +1Ch from the bit cursor stream+4.
 template <class E>
 u32 leader_promotion_read_7ef710(E& e, u32 s, u32 st) {
-    call_v(e, 0x75B4C0, s, {st});
-    return call_i(e, 0x428D30, st + 4, {s + 0x1C, 3u});
+    call_v(e, ::game::exe::fn::message::readHeader, s, {st});
+    return call_i(e, ::game::exe::fn::reader::word, st + 4, {s + 0x1C, 3u});
 }
 
 // 0x761310 BreakupMessage_Construct (ECX msg), ret 0, EAX = msg. Base fields then vt D033C4, type 1; +14h = local
@@ -608,7 +608,7 @@ u32 breakup_message_construct_761310(E& e, u32 s) {
     e.w32(s + 4, 3);
     e.w32(s + 8, 0);
     e.w32(s + 0x0C, 0);
-    e.w32(s, 0xD02C68);
+    e.w32(s, ::game::exe::var::rdata::rdata_D02C68);
     e.w8(s + 0x10, 0x98);
     const u32 g = e.r32(kGame);
     const i32 i = (i32)e.r32(g + 0x18EC);
@@ -617,17 +617,17 @@ u32 breakup_message_construct_761310(E& e, u32 s) {
     e.w8(s + 0x1A, 0);
     e.w8(s + 0x1C, 0);
     e.w32(s + 4, 1);
-    e.w32(s, 0xD033C4);
+    e.w32(s, ::game::exe::var::rdata::rdata_D033C4);
     return s;
 }
 
 // 0x71C830 GameUnitSetCommandMessage_Construct (thiscall msg, unit, const cmd*, u8 flag), ret 0Ch, EAX = msg.
 template <class E>
 u32 unit_set_command_msg_71c830(E& e, u32 s, u32 unit, u32 cmd, u32 flag) {
-    call_v(e, 0x75B430, s, {0x5Cu});
+    call_v(e, ::game::exe::fn::message::construct, s, {0x5Cu});
     e.w8(s + 0x20, (u8)flag);
     e.w32(s + 4, 1);
-    e.w32(s, 0xCFD9EC);
+    e.w32(s, ::game::exe::var::rdata::rdata_CFD9EC);
     e.w16(s + 0x18, 0);
     e.w8(s + 0x1A, 0);
     e.w8(s + 0x1C, 0);
@@ -650,8 +650,8 @@ void net_key_set_int_7814e0(E& e, u32 s, u32 v) {
     if (len) {
         const u32 d = e.r32(s + 8);
         if (d) {
-            const u32 pool = call_i(e, 0x419CC0, 0, {});
-            call_v(e, 0xBD1510, pool, {d, len + 1u, 1u});
+            const u32 pool = call_i(e, ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, 0, {});
+            call_v(e, ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {d, len + 1u, 1u});
         }
         e.w32(s + 8, 0);
         e.w32(s + 4, 0);
@@ -665,13 +665,13 @@ void net_key_set_int_7814e0(E& e, u32 s, u32 v) {
 // not the own table (0x6EE960 clear, 0x781890 copy).
 template <class E>
 u32 net_table_sync_construct_781f60(E& e, u32 s, u32 src) {
-    call_v(e, 0x75B430, s, {0xE0u});
+    call_v(e, ::game::exe::fn::message::construct, s, {0xE0u});
     e.w16(s + 0x18, 0);
     e.w8(s + 0x1A, 0);
     e.w32(s + 4, 0);
     const u32 t = s + 0x1C;
-    e.w32(s, 0xD03824);
-    const u32 h = call_i(e, 0x6EDEA0, t, {});
+    e.w32(s, ::game::exe::var::rdata::rdata_D03824);
+    const u32 h = call_i(e, ::game::exe::fn::script::BSP_MissionLuaVariant_AllocateLinkRecord, t, {});
     e.w32(t + 4, h);
     e.w8(h + 0x31, 1);
     { const u32 x = e.r32(t + 4); e.w32(x + 4, x); }
@@ -685,15 +685,15 @@ u32 net_table_sync_construct_781f60(E& e, u32 s, u32 src) {
         const u32 hh = e.r32(t + 4);
         const u32 mk = e.local_mark();
         const u32 it = e.local(4);
-        call_v(e, 0x6EE960, t, {it, t, e.r32(hh), t, hh});
+        call_v(e, ::game::exe::fn::other::fn_6EE960, t, {it, t, e.r32(hh), t, hh});
         e.local_release(mk);
-        call_v(e, 0x781890, t, {src});
+        call_v(e, ::game::exe::fn::other::fn_781890, t, {src});
     }
     return s;
 }
 
 // ================================================================== luot 2b: Node tree, observer search, tick, vectors
-constexpr u32 kIatIncrement = 0xCE221C;   // InterlockedIncrement (stdcall, 1 arg)
+constexpr u32 kIatIncrement = ::game::exe::var::imports::interlockedIncrement;   // InterlockedIncrement (stdcall, 1 arg)
 
 // 0xB6D890 Node_PropagateRootRegistration (thiscall node, scene), ret 4. Re-roots the node (+A4h scene, +30h parent):
 // a root node moves between scene root lists (0xB72220 unlink, 0xB721F0 prepend); with no scene ref +170h the node
@@ -703,16 +703,16 @@ template <class E>
 void node_propagate_root_b6d890(E& e, u32 s, u32 scene) {
     const u32 c = e.r32(s + 0xA4);
     if (c == scene && e.r32(s + 0x30)) return;
-    if (c && !e.r32(s + 0x30)) call_v(e, 0xB72220, c, {s});
+    if (c && !e.r32(s + 0x30)) call_v(e, ::game::exe::fn::other::BSP_NodeRootList_Unlink, c, {s});
     e.w32(s + 0xA4, scene);
     if (scene) {
         const u32 p = e.r32(s + 0x30);
         if (!p) {
-            call_v(e, 0xB721F0, scene, {s});
+            call_v(e, ::game::exe::fn::other::BSP_NodeRootList_Prepend, scene, {s});
             if (!e.r32(s + 0x170)) {
                 const u32 sc = e.r32(s + 0xA4);
                 const u32 f = vfn(e, s, 0x50);
-                const u32 L = call_i(e, 0xB72110, sc, {});
+                const u32 L = call_i(e, ::game::exe::fn::render::BSP_Scene_GetLightingOwner, sc, {});
                 call_v(e, f, s, {L, 0u});
             }
         } else if (!e.r32(s + 0x170)) {
@@ -732,22 +732,22 @@ void node_set_parent_b6e680(E& e, u32 s, u32 par) {
     const u32 c = e.r32(s + 0x30);
     if (c == par) return;
     if (c) {
-        call_v(e, 0xB6D940, c, {s});
+        call_v(e, ::game::exe::fn::scene::unlinkChild, c, {s});
         const u32 a = e.r32(s + 0xA0);
         if (a) {
-            call_v(e, 0xB8F4C0, a, {s});
+            call_v(e, ::game::exe::fn::scene::leaveGroup, a, {s});
             e.w32(s + 0xA0, 0);
         }
     } else {
-        call_v(e, 0xB6D890, s, {0u});
+        call_v(e, ::game::exe::fn::ship::initModel, s, {0u});
     }
     bool unreg = true;
     if (par) {
         const u32 vt = e.r32(par);
-        const u32 t = call_i(e, 0xB8E600, 0, {});
+        const u32 t = call_i(e, ::game::exe::fn::scene::typeGroup, 0, {});
         const u32 r = call_i(e, e.r32(vt + 0x0C), par, {t});
         const u32 g = (r & 0xFFu) ? par : e.r32(par + 0xA0);
-        call_v(e, 0xB6E010, par, {s});
+        call_v(e, ::game::exe::fn::node::addChild, par, {s});
         if (g) {
             call_v(e, vfn(e, s, 0x1C), s, {g});
             unreg = false;
@@ -757,14 +757,14 @@ void node_set_parent_b6e680(E& e, u32 s, u32 par) {
         e.w32(s + 0x30, 0);
         e.w32(s + 0xA4, 0);
         e.w32(s + 0xA0, 0);
-        call_v(e, 0xB6D890, s, {old});
+        call_v(e, ::game::exe::fn::ship::initModel, s, {old});
     }
-    if (unreg) call_v(e, 0xB6D850, s, {});
+    if (unreg) call_v(e, ::game::exe::fn::scene::leaveGroups, s, {});
     const u32 f = e.r32(s + 0x5C);
     if (f & 2u) {
         e.w32(s + 0x138, e.r32(s + 0x138) & 0xFFFFFFCFu);
         e.w32(s + 0x5C, f & 0xFFFFFFF5u);
-        if (e.r32(s + 0x34)) call_v(e, 0xB6DA30, s, {});
+        if (e.r32(s + 0x34)) call_v(e, ::game::exe::fn::scene::forgetWorldPlace, s, {});
     }
     call_v(e, vfn(e, s, 0x40), s, {});
 }
@@ -773,7 +773,7 @@ void node_set_parent_b6e680(E& e, u32 s, u32 par) {
 // shorter edge array (+4 data, +8 count): observed's pairs for +8 == observer, else observer's pairs for +4 == observed.
 template <class E>
 u32 observer_find_pair_6949d0(E& e, u32 a, u32 b) {
-    const u32 L = e.r32(call_i(e, 0x694280, 0, {}) + 4);
+    const u32 L = e.r32(call_i(e, ::game::exe::fn::shared::lockOfLinks, 0, {}) + 4);
     obs_lock(e, L);
     u32 r = 0;
     if (e.r32(a + 8) < e.r32(b + 8)) {
@@ -806,7 +806,7 @@ void tick_element_run_subnodes_8759b0(E& e, u32 s, u32 dt) {
         const u32 nx = e.r32(n + 0x0C);
         if (e.r8(n + 0x11)) call_v(e, vfn(e, n, 0x0C), n, {x87copy(dt)});
         if (e.r8(n + 0x10)) {
-            const u32 L = e.r32(call_i(e, 0x875280, 0, {}) + 4);
+            const u32 L = e.r32(call_i(e, ::game::exe::fn::shared::lockOfTree, 0, {}) + 4);
             obs_lock(e, L);
             const u32 p = e.r32(n + 8);
             if (!(p == 0 && e.r32(n + 0x0C) == 0 && (i32)e.r32(s + 0x24) > 1)) {
@@ -835,19 +835,19 @@ template <class E>
 void landstate_vec_reserve_7b4400(E& e, u32 s, u32 n) {
     if ((i32)n < 1) n = 1;
     if ((i32)e.r32(s + 8) >= (i32)n) return;
-    const u32 buf = call_i(e, 0xBF55BE, 0, {n * 0x18u});
+    const u32 buf = call_i(e, ::game::exe::fn::memory::takeBytes, 0, {n * 0x18u});
     for (i32 i = 0; i < (i32)e.r32(s + 4); ++i) {
         const u32 d = (u32)i * 0x18u + buf;
         if (d) {
-            call_v(e, 0x7B3FC0, d, {e.r32(s) + (u32)i * 0x18u});
-            e.w32(d, 0xCF5C94);
+            call_v(e, ::game::exe::fn::other::BSP_LandStateObserverElement_Copy, d, {e.r32(s) + (u32)i * 0x18u});
+            e.w32(d, ::game::exe::var::rdata::rdata_CF5C94);
         }
     }
     for (i32 j = 0; j < (i32)e.r32(s + 4); ++j) {
         const u32 el = e.r32(s) + (u32)j * 0x18u;
         call_v(e, vfn(e, el, 0), el, {0u});
     }
-    call_v(e, 0xBF6989, 0, {e.r32(s)});
+    call_v(e, ::game::exe::fn::crt::free, 0, {e.r32(s)});
     e.w32(s, buf);
     e.w32(s + 8, n);
 }
@@ -859,7 +859,7 @@ template <class E>
 void ref_slots_reserve_4c86a0(E& e, u32 s, u32 n) {
     if ((i32)n < 1) n = 1;
     if ((i32)e.r32(s + 8) >= (i32)n) return;
-    const u32 buf = call_i(e, 0xBF55BE, 0, {n * 4u});
+    const u32 buf = call_i(e, ::game::exe::fn::memory::takeBytes, 0, {n * 4u});
     if ((i32)e.r32(s + 4) > 0) {
         u32 d = buf;
         for (i32 i = 0; i < (i32)e.r32(s + 4); ++i, d += 4) {
@@ -880,7 +880,7 @@ void ref_slots_reserve_4c86a0(E& e, u32 s, u32 n) {
         if (call_i(e, e.r32(kIatDecrement), 0, {o + 4}) == 0) call_v(e, vfn(e, o, 0), o, {});
         e.w32(slot, 0);
     }
-    call_v(e, 0xBF6989, 0, {e.r32(s)});
+    call_v(e, ::game::exe::fn::crt::free, 0, {e.r32(s)});
     e.w32(s, buf);
     e.w32(s + 8, n);
 }
@@ -899,13 +899,13 @@ u32 spatial_sweep_segments_98b370(E& e, u32 s, u32 sh, u32 a1, u32 a2) {
             e.w32(A + 4 * i, e.r32(sh + 4 * i));
             e.w32(B + 4 * i, e.r32(sh + 0x0C + 4 * i));
         }
-        const u32 r = call_i(e, 0x98ADD0, s, {A, B, a1, a2, 0u});
+        const u32 r = call_i(e, ::game::exe::fn::hit::lineThroughTree, s, {A, B, a1, a2, 0u});
         e.local_release(mk);
         return r;
     }
     const u32 end = sh + n * 0x18u;
     for (u32 p = sh + 0x18; p != end; p += 0x18)
-        if (call_i(e, 0x98ADD0, s, {p, p + 0x0C, a1, a2, 0u}) & 0xFFu) return 1;
+        if (call_i(e, ::game::exe::fn::hit::lineThroughTree, s, {p, p + 0x0C, a1, a2, 0u}) & 0xFFu) return 1;
     return 0;
 }
 
@@ -914,8 +914,8 @@ template <class E>
 inline void native_string_release(E& e, u32 str) {
     const u32 d = e.r32(str + 4);
     if (!d) return;
-    const u32 pool = call_i(e, 0x419CC0, 0, {});
-    call_v(e, 0xBD1510, pool, {d, e.r32(str) + 1u, 1u});
+    const u32 pool = call_i(e, ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, 0, {});
+    call_v(e, ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {d, e.r32(str) + 1u, 1u});
 }
 
 // 0x4D0FC0 Game_NotifyPlayerLeft (thiscall game, player record), ret 4. Warning channel (+21E0h): 0x985920(record
@@ -927,12 +927,12 @@ void game_notify_player_left_4d0fc0(E& e, u32 s, u32 rec) {
     const u32 str = e.local(8);
     const u32 res = e.local(8);
     if (e.r32(s + 0x21E0)) {
-        call_v(e, 0x41E870, str, {0xCE78B4u});
-        call_v(e, 0x985920, e.r32(s + 0x21E0), {e.r32(rec + 0x20), str});
+        call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, str, {::game::exe::var::text::leave});
+        call_v(e, ::game::exe::fn::other::BSP_WarningManager_DispatchPlayerChannel, e.r32(s + 0x21E0), {e.r32(rec + 0x20), str});
         native_string_release(e, str);
     }
-    call_v(e, 0x41E870, str, {rec + 0x58});
-    call_v(e, 0x4D0640, 0xE18A60, {res, str});
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, str, {rec + 0x58});
+    call_v(e, ::game::exe::fn::stl::nativeStringSetCIInsert, ::game::exe::var::data::data_E18A60, {res, str});
     native_string_release(e, str);
     e.local_release(mk);
     const u32 idx = e.r32(rec + 0x1C);
@@ -964,9 +964,9 @@ void game_set_hint_pause_4d94f0(E& e, u32 s, u32 on) {
     static const u32 ids[5] = {0x28, 0x55, 0x57, 0x5D, 0x34};
     for (u32 id : ids) {
         e.w32(tmp, id);
-        call_v(e, 0x442190, vec, {tmp});
+        call_v(e, ::game::exe::fn::other::fn_442190, vec, {tmp});
     }
-    call_v(e, 0x4D6480, s, {vec, on});
+    call_v(e, ::game::exe::fn::mission::hidePanels, s, {vec, on});
     const u32 b = e.r32(vec + 4);
     if (b) call_v(e, kFree, 0, {b});
     e.local_release(mk);
@@ -977,28 +977,28 @@ void game_set_hint_pause_4d94f0(E& e, u32 s, u32 on) {
 // 0x4BBC50, 1, &text, 0.0f, 0, NativeString by value "CE3A0C", 1) on the 0x425D10 screen) and focuses it (0x530C20).
 template <class E>
 void game_window_close_4ca2f0(E& e, u32 s) {
-    const u32 w = e.r32(0x109CF04);
+    const u32 w = e.r32(::game::exe::var::application);
     const u8 f = e.r8(w + 0x180);
     e.w8(w + 0x180, 0);
     if (!f) return;
-    if (e.r8(e.r32(0xF8ABE8) + 0x3E8)) return;
+    if (e.r8(e.r32(::game::exe::var::users) + 0x3E8)) return;
     const u32 st = e.r32(s + 0x5D4);
     if (st == 1 || st == 2 || st == 4) {
-        e.w8(0xE1AE75, 1);
+        e.w8(::game::exe::var::menu::quitAnswerValue, 1);
         return;
     }
     const u32 mk = e.local_mark();
     const u32 s1 = e.local(8), s2 = e.local(8), tmp = e.local(8);
-    call_v(e, 0x41E870, s1, {0xCE3A0Cu});
-    call_v(e, 0x41E870, s2, {0xCE76D4u});
-    call_v(e, 0x41E870, tmp, {0xCE3A0Cu});
-    const u32 ui = call_i(e, 0x425D10, 0, {});
-    call_v(e, 0x531B00, ui, {6u, s2, 1u, 0x4BBC50u, 1u, s1, 0u, 0u, e.r32(tmp), e.r32(tmp + 4), 1u});
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, s1, {::game::exe::var::strings::empty});
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, s2, {::game::exe::var::text::FE_pc_main_quit_confirm});
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, tmp, {::game::exe::var::strings::empty});
+    const u32 ui = call_i(e, ::game::exe::fn::mission::promptScreen, 0, {});
+    call_v(e, ::game::exe::fn::menuPromptScreen::raise, ui, {6u, s2, 1u, ::game::exe::fn::mission::Game_OnQuitConfirmation, 1u, s1, 0u, 0u, e.r32(tmp), e.r32(tmp + 4), 1u});
     native_string_release(e, s2);
     native_string_release(e, s1);
     e.local_release(mk);
-    const u32 ui2 = call_i(e, 0x425D10, 0, {});
-    call_v(e, 0x530C20, ui2, {});
+    const u32 ui2 = call_i(e, ::game::exe::fn::mission::promptScreen, 0, {});
+    call_v(e, ::game::exe::fn::frontEndPrompt::focusLastNavigation, ui2, {});
 }
 
 
@@ -1025,7 +1025,7 @@ void grid_calc_normals_709cf0(E& e, u32 s) {
             e.wf(n + 4, (float)rnd(rnd((double)az * bx) - rnd((double)bz * ax)));
             e.wf(n + 8, (float)rnd(rnd((double)ax * by) - rnd((double)bx * ay)));
             const u32 nn = e.r32(s + 0x1C) + ((e.r32(s + 0x3C) * (u32)y + (u32)x) * 12u);
-            call_v(e, 0x42B260, nn, {});
+            call_v(e, ::game::exe::fn::math::normalize, nn, {});
         }
     }
     for (i32 y = 0; y < (i32)e.r32(s + 0x40); ++y) {
@@ -1089,7 +1089,7 @@ u32 collision_trace_segment_98ac20(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3, 
             const u32 ent = e.r32(s + 0x4C);
             hit = 1;
             copy3(e, END, a3 + 8);
-            call_v(e, 0x470370, a3, {ent});
+            call_v(e, ::game::exe::fn::other::BSP_HitRecord_SetEntity, a3, {ent});
         }
     }
     const u32 cb = e.r32(s + 0xFC);
@@ -1099,7 +1099,7 @@ u32 collision_trace_segment_98ac20(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3, 
             const u32 c = e.r32(p);
             if (a2 == c) continue;
             const u32 ov[2] = {a0, END};
-            if (!(e.call(0x85CAD0, c + 0x13C, ov, 2, RET_EAX, c + 0x148).eax & 0xFFu)) continue;
+            if (!(e.call(::game::exe::fn::other::BSP_Geometry_SegmentOverlapsAabb, c + 0x13C, ov, 2, RET_EAX, c + 0x148).eax & 0xFFu)) continue;
             if (!(collision_trace_segment_98ac20(e, c, a0, END, a2, a3, 0) & 0xFFu)) continue;
             copy3(e, END, a3 + 8);
             hit = 1;
@@ -1121,10 +1121,10 @@ u32 spatial_query_segment_98add0(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3, u3
     copy3(e, END, a1);
     {
         const u32 mm[2] = {MIN, MAX};
-        e.call(0x722B20, a0, mm, 2, RET_VOID, a1);
+        e.call(::game::exe::fn::other::BSP_Vector3f_MinMax, a0, mm, 2, RET_VOID, a1);
     }
-    e.call(0x98AD60, CMIN, nullptr, 0, RET_VOID, MIN);
-    e.call(0x98AD60, CMAX, nullptr, 0, RET_VOID, MAX);
+    e.call(::game::exe::fn::other::BSP_SpatialIndex_CellOfPoint, CMIN, nullptr, 0, RET_VOID, MIN);
+    e.call(::game::exe::fn::other::BSP_SpatialIndex_CellOfPoint, CMAX, nullptr, 0, RET_VOID, MAX);
     i32 x0 = (i32)e.r32(CMIN);
     if (x0 < 0) x0 = 0;
     if ((i32)e.r32(CMIN + 4) < 0) e.w32(CMIN + 4, 0);
@@ -1140,8 +1140,8 @@ u32 spatial_query_segment_98add0(E& e, u32 s, u32 a0, u32 a1, u32 a2, u32 a3, u3
         if (a2 == n) return;
         if (box_rejects(e, n, MIN, MAX)) return;
         const u32 ov[2] = {a0, END};
-        if (!(e.call(0x85CAD0, n + 0x13C, ov, 2, RET_EAX, n + 0x148).eax & 0xFFu)) return;
-        if (!(call_i(e, 0x98AC20, n, {a0, END, a2, a3, a4}) & 0xFFu)) return;
+        if (!(e.call(::game::exe::fn::other::BSP_Geometry_SegmentOverlapsAabb, n + 0x13C, ov, 2, RET_EAX, n + 0x148).eax & 0xFFu)) return;
+        if (!(call_i(e, ::game::exe::fn::hit::traceInTree, n, {a0, END, a2, a3, a4}) & 0xFFu)) return;
         copy3(e, END, a3 + 8);
         hit = 1;
     };
@@ -1169,12 +1169,12 @@ u32 collision_overlap_sphere_98c510(E& e, u32 s, u32 a0, u32 rad, u32 ex, u32 no
     if (node == ex) return 0;
     const u32 mk = e.local_mark();
     const u32 rec = e.local(0x60);
-    call_v(e, 0x470470, rec, {});
-    call_v(e, 0x470370, rec, {e.r32(node + 0x4C)});
+    call_v(e, ::game::exe::fn::hit::reset, rec, {});
+    call_v(e, ::game::exe::fn::other::BSP_HitRecord_SetEntity, rec, {e.r32(node + 0x4C)});
     u8 hit = 0;
     const u32 r = x87copy(rad);
     if (call_i(e, vfn(e, node, 0x0C), node, {a0, r, ex, rec}) & 0xFFu) {
-        call_v(e, 0x98C460, out, {rec});
+        call_v(e, ::game::exe::fn::other::BSP_HitRecordVector_Append, out, {rec});
         hit = 1;
     }
     const i32 n = (i32)e.r32(node + 0x100);
@@ -1182,7 +1182,7 @@ u32 collision_overlap_sphere_98c510(E& e, u32 s, u32 a0, u32 rad, u32 ex, u32 no
         const u32 c = e.r32(e.r32(node + 0xFC) + (u32)i * 4u);
         hit |= (u8)collision_overlap_sphere_98c510(e, s, a0, x87copy(rad), ex, c, out);
     }
-    call_v(e, 0x4704B0, rec, {});
+    call_v(e, ::game::exe::fn::hit::letGo, rec, {});
     e.local_release(mk);
     return hit;
 }
@@ -1210,7 +1210,7 @@ void spatial_union_shape_bounds_98b7d0(E& e, u32 s) {
         if (e.rf(sh + 0x14) > e.rf(MAX + 4)) e.w32(MAX + 4, e.r32(sh + 0x14));
         if (e.rf(sh + 0x18) > e.rf(MAX + 8)) e.w32(MAX + 8, e.r32(sh + 0x18));
     }
-    call_v(e, 0x98A920, s, {MIN, MAX});
+    call_v(e, ::game::exe::fn::physics::setLocalBox, s, {MIN, MAX});
     e.local_release(mk);
 }
 
@@ -1232,9 +1232,9 @@ u32 spatial_query_sphere_98c630(E& e, u32 s, u32 c, u32 rb, u32 ex, u32 out) {
     e.wf(MAX, x + r);
     e.wf(MAX + 4, y + r);
     e.wf(MAX + 8, z + r);
-    e.call(0x98AD60, CMIN, nullptr, 0, RET_VOID, MIN);
+    e.call(::game::exe::fn::other::BSP_SpatialIndex_CellOfPoint, CMIN, nullptr, 0, RET_VOID, MIN);
     const u32 CMAX = MIN;
-    e.call(0x98AD60, CMAX, nullptr, 0, RET_VOID, MAX);
+    e.call(::game::exe::fn::other::BSP_SpatialIndex_CellOfPoint, CMAX, nullptr, 0, RET_VOID, MAX);
     i32 x0 = (i32)e.r32(CMIN);
     if (x0 < 0) x0 = 0;
     if ((i32)e.r32(CMIN + 4) < 0) e.w32(CMIN + 4, 0);
@@ -1253,7 +1253,7 @@ u32 spatial_query_sphere_98c630(E& e, u32 s, u32 c, u32 rb, u32 ex, u32 out) {
                     const u32 o = e.r32(it + 8);
                     if (e.r32(o + 4) == stamp) continue;
                     e.w32(o + 4, stamp);
-                    hit |= (u8)call_i(e, 0x98C510, s, {c, x87copy(rb), ex, e.r32(it + 8), out});
+                    hit |= (u8)call_i(e, ::game::exe::fn::other::BSP_CollisionNode_OverlapSphere, s, {c, x87copy(rb), ex, e.r32(it + 8), out});
                 }
             }
         }
@@ -1285,28 +1285,28 @@ inline void list_clear_nodes(E& e, u32 headp, u32 sizep) {
 // observer lock) notified 0x696330, vt[80h](); then the copies are freed.
 template <class E>
 void entity_event_flush_9273a0(E& e) {
-    while (e.r32(0xF899B0) || e.r32(0xF899BC)) {
+    while (e.r32(::game::exe::var::data::data_F899B0) || e.r32(::game::exe::var::data::data_F899BC)) {
         const u32 mk = e.local_mark();
         const u32 A = e.local(12), B = e.local(12);
-        call_v(e, 0x926FA0, A, {0xF899A8u});
-        call_v(e, 0x926FA0, B, {0xF899B4u});
+        call_v(e, ::game::exe::fn::other::BSP_PendingEntityList_Copy, A, {::game::exe::var::data::data_F899A8});
+        call_v(e, ::game::exe::fn::other::BSP_PendingEntityList_Copy, B, {::game::exe::var::data::data_F899B4});
         {   // clear activation list (size written before the free loop)
-            const u32 h = e.r32(0xF899AC);
+            const u32 h = e.r32(::game::exe::var::data::data_F899AC);
             u32 n = e.r32(h);
             e.w32(h, h);
-            const u32 h2 = e.r32(0xF899AC);
+            const u32 h2 = e.r32(::game::exe::var::data::data_F899AC);
             e.w32(h2 + 4, h2);
-            e.w32(0xF899B0, 0);
-            while (n != e.r32(0xF899AC)) { const u32 nx = e.r32(n); call_v(e, kFree, 0, {n}); n = nx; }
+            e.w32(::game::exe::var::data::data_F899B0, 0);
+            while (n != e.r32(::game::exe::var::data::data_F899AC)) { const u32 nx = e.r32(n); call_v(e, kFree, 0, {n}); n = nx; }
         }
         {
-            const u32 h = e.r32(0xF899B8);
+            const u32 h = e.r32(::game::exe::var::data::data_F899B8);
             u32 n = e.r32(h);
             e.w32(h, h);
-            const u32 h2 = e.r32(0xF899B8);
+            const u32 h2 = e.r32(::game::exe::var::data::data_F899B8);
             e.w32(h2 + 4, h2);
-            e.w32(0xF899BC, 0);
-            while (n != e.r32(0xF899B8)) { const u32 nx = e.r32(n); call_v(e, kFree, 0, {n}); n = nx; }
+            e.w32(::game::exe::var::data::data_F899BC, 0);
+            while (n != e.r32(::game::exe::var::data::data_F899B8)) { const u32 nx = e.r32(n); call_v(e, kFree, 0, {n}); n = nx; }
         }
         for (u32 n = e.r32(e.r32(A + 4)); n != e.r32(A + 4); n = e.r32(n)) {
             const u32 o = e.r32(n + 8);
@@ -1316,19 +1316,19 @@ void entity_event_flush_9273a0(E& e) {
             const u32 o = e.r32(n + 8);
             if (call_i(e, vfn(e, o, 0x18), o, {})) {
                 const u32 f = vfn(e, o, 0x18);
-                const u32 pl = e.r32(0xE188DC);
-                if (call_i(e, f, o, {}) == pl) call_v(e, 0x4BCA80, 0, {});
+                const u32 pl = e.r32(::game::exe::var::shipUnit::controlledUnit);
+                if (call_i(e, f, o, {}) == pl) call_v(e, ::game::exe::fn::shipUnit::endControl, 0, {});
             }
             if (e.r8(o + 0x5E)) continue;
             e.w8(o + 0x5D, 1);
             e.w8(o + 0x5E, 1);
             e.w8(o + 0x5F, 1);
             e.w8(o + 0x5C, 0);
-            const u32 L = e.r32(call_i(e, 0x694280, 0, {}) + 4);
+            const u32 L = e.r32(call_i(e, ::game::exe::fn::shared::lockOfLinks, 0, {}) + 4);
             obs_lock(e, L);
             const bool any = e.r32(o + 8) != 0;
             obs_unlock(e, L);
-            if (any) call_v(e, 0x696330, o, {});
+            if (any) call_v(e, ::game::exe::fn::observerEndpoint::notifySlot04, o, {});
             call_v(e, vfn(e, o, 0x80), o, {});
         }
         list_clear_nodes(e, B + 4, B + 8);
@@ -1361,7 +1361,7 @@ void world_update_matrix_interp_904600(E& e, u32 s) {
     const u32 AX = e.local(4), AY = e.local(4), AZ = e.local(4);
     u32 n = e.r32(e.r32(head + 4));
     while (n != e.r32(head + 4)) {
-        const float now = e.rf(0xF876A4);
+        const float now = e.rf(::game::exe::var::gameTime);
         const float t = now - e.rf(n + 0x68);
         const u32 o = e.r32(n + 8);
         if (e.r8(o + 0x5C)) {
@@ -1380,22 +1380,22 @@ void world_update_matrix_interp_904600(E& e, u32 s) {
             e.wf(T + 0x38, e.rf(n + 0x14) * k);
             e.wf(T + 0x3C, 1.0f);
             e.wf(AX, -(k * e.rf(n + 0x18)));
-            copy16(e, RX, e.call(0xB64640, BX, nullptr, 0, RET_EAX, AX).eax);
+            copy16(e, RX, e.call(::game::exe::fn::ship::moveRamps, BX, nullptr, 0, RET_EAX, AX).eax);
             e.wf(AY, -(e.rf(n + 0x1C) * k));
-            copy16(e, RY, e.call(0xB646E0, BY, nullptr, 0, RET_EAX, AY).eax);
+            copy16(e, RY, e.call(::game::exe::fn::matrix::buildRotationY, BY, nullptr, 0, RET_EAX, AY).eax);
             e.wf(AZ, -(e.rf(n + 0x20) * k));
-            copy16(e, RZ, e.call(0xB64780, BZ, nullptr, 0, RET_EAX, AZ).eax);
+            copy16(e, RZ, e.call(::game::exe::fn::matrix::buildRotationZ, BZ, nullptr, 0, RET_EAX, AZ).eax);
             const u32 fp = e.r32(ob) + 0x88;
-            u32 m = call_i(e, 0x413920, RZ, {S4, RY});
-            m = call_i(e, 0x413920, m, {S3, RX});
-            m = call_i(e, 0x413920, m, {S2, T});
-            m = call_i(e, 0x413920, m, {S1, n + 0x28});
+            u32 m = call_i(e, ::game::exe::fn::ship::multiplied, RZ, {S4, RY});
+            m = call_i(e, ::game::exe::fn::ship::multiplied, m, {S3, RX});
+            m = call_i(e, ::game::exe::fn::ship::multiplied, m, {S2, T});
+            m = call_i(e, ::game::exe::fn::ship::multiplied, m, {S1, n + 0x28});
             call_v(e, e.r32(fp), ob, {m});
             const u32 o2 = e.r32(n + 8);
             u32 c = e.r32(o2 + 0x48);
             e.w8(o2 + 0xC8, 0);
             e.w8(o2 + 0x10C, 0);
-            for (; c; c = e.r32(c + 0x44)) call_v(e, 0x42ED50, c, {});
+            for (; c; c = e.r32(c + 0x44)) call_v(e, ::game::exe::fn::entity::forgetWorld, c, {});
             const u32 o3 = e.r32(n + 8);
             call_v(e, vfn(e, o3, 0xD8), o3, {});
         }
@@ -1418,20 +1418,20 @@ void world_update_matrix_interp_904600(E& e, u32 s) {
 template <class E>
 inline void screen_update_or_close(E& e, u32 scr, u32 dt) {
     if (!scr || !e.r8(scr + 5)) return;
-    if (e.r8(scr + 4)) call_v(e, 0x4F71F0, scr, {x87copy(dt)});
-    else call_v(e, 0x4B6E50, scr, {});
+    if (e.r8(scr + 4)) call_v(e, ::game::exe::fn::other::BSP_FrontEndScreen_Update, scr, {x87copy(dt)});
+    else call_v(e, ::game::exe::fn::other::BSP_FrontEndScreen_Close, scr, {});
 }
 // visible screen: active ? Update(dt) : (vt[1Ch]() when +5, clear +4/+5, 0x4F83B0 CommitVisibility)
 template <class E>
 inline void screen_update_or_hide(E& e, u32 scr, u32 dt) {
     if (e.r8(scr + 4)) {
-        call_v(e, 0x4F71F0, scr, {x87copy(dt)});
+        call_v(e, ::game::exe::fn::other::BSP_FrontEndScreen_Update, scr, {x87copy(dt)});
         return;
     }
     if (e.r8(scr + 5)) call_v(e, vfn(e, scr, 0x1C), scr, {});
     e.w8(scr + 4, 0);
     e.w8(scr + 5, 0);
-    call_v(e, 0x4F83B0, scr, {});
+    call_v(e, ::game::exe::fn::screen::commitVisibility, scr, {});
 }
 
 // 0x4C40F0 Game_UpdateInterfaceOnly (thiscall game), ret 0. Pause edge: ([E188AE] or the previous [E18B34]) and not
@@ -1441,49 +1441,49 @@ inline void screen_update_or_hide(E& e, u32 scr, u32 dt) {
 // vt[18h]()) and the function tail-jumps to 0x5B6960 BlackOutScreen(ECX = that screen).
 template <class E>
 void game_update_interface_4c40f0(E& e, u32 s) {
-    const bool edge = (e.r8(0xE188AE) || e.r8(0xE18B34)) && !e.r8(s + 0x719E);
+    const bool edge = (e.r8(::game::exe::var::mission::windowIsAway) || e.r8(::game::exe::var::data::data_E18B34)) && !e.r8(s + 0x719E);
     e.w8(s + 0x719E, 0);
-    e.w8(0xE18B34, e.r8(0xE188AE));
+    e.w8(::game::exe::var::data::data_E18B34, e.r8(::game::exe::var::mission::windowIsAway));
     const u32 dt = s + 0x21F0;
     if (!edge) {
-        u32 ui = call_i(e, 0x425D10, 0, {});
+        u32 ui = call_i(e, ::game::exe::fn::mission::promptScreen, 0, {});
         if (!e.r8(ui + 0x25C)) {
             const u32 v = e.r8(s + 0x635) ? e.r32(s + 0x21EC) : e.r32(s + 0x21F0);
-            call_v(e, 0x4F8830, 0, {x87copy(v)});
+            call_v(e, ::game::exe::fn::other::BSP_FrontEndScreens_Pump, 0, {x87copy(v)});
         } else {
-            ui = call_i(e, 0x425D10, 0, {});
+            ui = call_i(e, ::game::exe::fn::mission::promptScreen, 0, {});
             if (e.r8(ui + 5)) {
-                ui = call_i(e, 0x425D10, 0, {});
+                ui = call_i(e, ::game::exe::fn::mission::promptScreen, 0, {});
                 if (e.r8(ui + 4)) {
                     const u32 v = x87copy(e.r32(dt));
-                    ui = call_i(e, 0x425D10, 0, {});
-                    call_v(e, 0x4F71F0, ui, {v});
+                    ui = call_i(e, ::game::exe::fn::mission::promptScreen, 0, {});
+                    call_v(e, ::game::exe::fn::other::BSP_FrontEndScreen_Update, ui, {v});
                 } else {
-                    ui = call_i(e, 0x425D10, 0, {});
+                    ui = call_i(e, ::game::exe::fn::mission::promptScreen, 0, {});
                     if (e.r8(ui + 5)) call_v(e, vfn(e, ui, 0x1C), ui, {});
                     e.w8(ui + 4, 0);
                     e.w8(ui + 5, 0);
-                    call_v(e, 0x4F83B0, ui, {});
+                    call_v(e, ::game::exe::fn::screen::commitVisibility, ui, {});
                 }
             }
-            const u32 x = e.r32(0xE19698);
+            const u32 x = e.r32(::game::exe::var::menu::pleaseWait);
             if (e.r8(x + 5)) screen_update_or_hide(e, x, e.r32(dt));
         }
-    } else if (e.r32(0xE198C4)) {
-        screen_update_or_close(e, e.r32(e.r32(0xE198C4) + 0xC8), e.r32(dt));
-        screen_update_or_close(e, e.r32(e.r32(0xE198C4) + 0x9C), e.r32(dt));
-        screen_update_or_close(e, e.r32(e.r32(0xE198C4) + 0xA4), e.r32(dt));
+    } else if (e.r32(::game::exe::var::view)) {
+        screen_update_or_close(e, e.r32(e.r32(::game::exe::var::view) + 0xC8), e.r32(dt));
+        screen_update_or_close(e, e.r32(e.r32(::game::exe::var::view) + 0x9C), e.r32(dt));
+        screen_update_or_close(e, e.r32(e.r32(::game::exe::var::view) + 0xA4), e.r32(dt));
     }
     if (!e.r32(s + 0x624)) return;
-    const u32 m = e.r32(0xE198C4);
+    const u32 m = e.r32(::game::exe::var::view);
     if (!m) return;
     const u32 scr = e.r32(m + 0xA4);
     if (!scr) return;
     e.w8(scr + 4, 1);
     e.w8(scr + 5, 1);
-    call_v(e, 0x4F83B0, scr, {});
+    call_v(e, ::game::exe::fn::screen::commitVisibility, scr, {});
     call_v(e, vfn(e, scr, 0x18), scr, {});
-    call_v(e, 0x5B6960, e.r32(e.r32(0xE198C4) + 0xA4), {});
+    call_v(e, ::game::exe::fn::hud::BSP_HudNarrativeScreen_BlackOutScreen, e.r32(e.r32(::game::exe::var::view) + 0xA4), {});
 }
 
 // ================================================================== game state machine
@@ -1499,65 +1499,65 @@ void game_drain_state_4e4430(E& e, u32 s) {
     auto tail = [&]() {
         bool skip_tail_10 = false;
         if (e.r32(s + 0x5D4) == 0x0D) {
-            const u32 p = e.r32(call_i(e, 0x4BEC00, 0, {}) + 4) + 0x180;
+            const u32 p = e.r32(call_i(e, ::game::exe::fn::input::get, 0, {}) + 4) + 0x180;
             if (e.r8(p + 0x28) && e.rf(p + 0x24) > 0.0f && !(e.r8(p + 0x20) && e.rf(p + 0x1C) > 0.0f)) {
-                call_v(e, 0x4D7970, s, {0u});
+                call_v(e, ::game::exe::fn::units::endScene, s, {0u});
                 skip_tail_10 = true;
             }
         }
         if (!skip_tail_10 && e.r32(s + 0x5D4) == 0x10) {
-            const u32 x = e.r32(0xE198B4);
+            const u32 x = e.r32(::game::exe::var::menus::network);
             e.w32(s + 0x5D4, (x && e.r8(x + 0x3C)) ? 8u : 5u);
         }
-        call_v(e, 0xA95960, 0, {x87copy(e.r32(s + 0x21F0))});
+        call_v(e, ::game::exe::fn::camera::BSP_GamepadForce_PumpCurrentRequests, 0, {x87copy(e.r32(s + 0x21F0))});
     };
     // exit path of state 10h when +1EE3h (multiplayer session ending): returns without the tail
     auto mp_exit = [&]() {
-        e.w32(0xE198B0, 0);
-        call_v(e, 0x4E4000, s, {});
-        const u32 fe = e.r32(0xE198AC);
+        e.w32(::game::exe::var::data::data_E198B0, 0);
+        call_v(e, ::game::exe::fn::mission::Game_EnterFrontEndShell, s, {});
+        const u32 fe = e.r32(::game::exe::var::menus::main);
         if (fe) call_v(e, vfn(e, fe, 0x0C), fe, {});
         e.w32(s + 0x5D4, 8);
-        u32 mm = e.r32(0xE198B4);
+        u32 mm = e.r32(::game::exe::var::menus::network);
         if (mm) {
-            call_v(e, 0x688E40, mm, {});
-            mm = e.r32(0xE198B4);
+            call_v(e, ::game::exe::fn::hud::BSP_MultiMenu_OnSceneExit, mm, {});
+            mm = e.r32(::game::exe::var::menus::network);
         }
         bool leave = true;   // L49E7
         if (e.r8(s + 0x1EE1) || e.r32(s + 0x624) == 3) {
             if (e.r32(s + 0x1FE4) == 2 && (i32)e.r32(e.r32(s + 0x207C) + 0x9C) >= 7) {
-                call_v(e, 0x7828C0, e.r32(s + 0x207C), {});
-                mm = e.r32(0xE198B4);
+                call_v(e, ::game::exe::fn::network::MNetworkClient_DisconnectAndSetState2, e.r32(s + 0x207C), {});
+                mm = e.r32(::game::exe::var::menus::network);
             }
         } else if (e.r8(s + 0x1EE4)) {
-            if (mm) call_v(e, 0x688AD0, mm, {4u});
+            if (mm) call_v(e, ::game::exe::fn::menu::pushNetworkScreen, mm, {4u});
             const bool two = e.r32(s + 0x1FE4) == 2;
             e.w8(s + 0x610, 1);
-            mm = e.r32(0xE198B4);
-            const u32 fe2 = e.r32(0xE198AC);
+            mm = e.r32(::game::exe::var::menus::network);
+            const u32 fe2 = e.r32(::game::exe::var::menus::main);
             if (!two && fe2 && e.r32(e.r32(mm + 0x50) + 0x54)) {
                 e.w8(e.r32(fe2 + 0x60) + 0x3C, 1);
                 e.w32(s + 0x624, 0);
                 return;
             }
             leave = false;
-            if (e.r8(e.r32(0xF8A2FC) + 0x4D)) {
+            if (e.r8(e.r32(::game::exe::var::networkSession) + 0x4D)) {
                 if (fe2) {
-                    call_v(e, 0x4B6E30, e.r32(fe2 + 0x60), {});
-                    mm = e.r32(0xE198B4);
+                    call_v(e, ::game::exe::fn::other::BSP_FrontEndScreen_MarkVisibleAndRefresh, e.r32(fe2 + 0x60), {});
+                    mm = e.r32(::game::exe::var::menus::network);
                 }
                 if (mm) {
-                    call_v(e, 0x688C70, mm, {});
-                    call_v(e, 0x688AD0, e.r32(0xE198B4), {4u});
+                    call_v(e, ::game::exe::fn::hud::BSP_MultiMenu_LeaveToMainInterface, mm, {});
+                    call_v(e, ::game::exe::fn::menu::pushNetworkScreen, e.r32(::game::exe::var::menus::network), {4u});
                     e.w32(s + 0x624, 0);
                     return;
                 }
             }
         }
-        if (leave && mm) call_v(e, 0x688C70, mm, {});
+        if (leave && mm) call_v(e, ::game::exe::fn::hud::BSP_MultiMenu_LeaveToMainInterface, mm, {});
         e.w32(s + 0x624, 0);
     };
-    auto set_error = [&](u32 code) { call_v(e, 0x5D2E70, e.r32(e.r32(0xE198B4) + 0x50), {code}); };
+    auto set_error = [&](u32 code) { call_v(e, ::game::exe::fn::other::BSP_MultiErrorScreen_SetErrorCode, e.r32(e.r32(::game::exe::var::menus::network) + 0x50), {code}); };
     while (e.r32(s + 0x5E8)) {
         const u32 off = e.r32(s + 0x5E4);
         u32 blk = off >> 2;
@@ -1576,53 +1576,53 @@ void game_drain_state_4e4430(E& e, u32 s) {
         const u32 st = e.r32(s + 0x5D4);
         switch (st) {
         case 0x13:
-            e.w8(0xE1AE75, 1);
+            e.w8(::game::exe::var::menu::quitAnswerValue, 1);
             return;
-        case 4: call_v(e, 0x4E4000, s, {}); break;
+        case 4: call_v(e, ::game::exe::fn::mission::Game_EnterFrontEndShell, s, {}); break;
         case 5: case 8: case 0x15: case 0x0C: break;
-        case 6: { const u32 o = e.r32(0xE198AC); call_v(e, vfn(e, o, 0x0C), o, {}); break; }
-        case 7: call_v(e, 0x4BFC70, s, {}); break;
-        case 9: { const u32 o = e.r32(0xE198B4); call_v(e, vfn(e, o, 0x0C), o, {}); break; }
-        case 0x0A: case 0x0B: call_v(e, 0x4DFB70, s, {}); break;
-        case 0x0E: call_v(e, 0x4C6B00, s, {}); break;
+        case 6: { const u32 o = e.r32(::game::exe::var::menus::main); call_v(e, vfn(e, o, 0x0C), o, {}); break; }
+        case 7: call_v(e, ::game::exe::fn::hud::BSP_Game_RaiseMultiplayerMenu, s, {}); break;
+        case 9: { const u32 o = e.r32(::game::exe::var::menus::network); call_v(e, vfn(e, o, 0x0C), o, {}); break; }
+        case 0x0A: case 0x0B: call_v(e, ::game::exe::fn::scene::Game_LoadMissionScene, s, {}); break;
+        case 0x0E: call_v(e, ::game::exe::fn::scene::Game_SelectNextSceneRecord, s, {}); break;
         case 0x0D: tail(); return;
         case 0x12:
             e.w32(s + 0x5D4, 0x0D);
-            call_v(e, 0x4CD0F0, s, {1u, 1u, 1u});
-            e.w8(e.r32(e.r32(0xE198C4) + 0xDC) + 4, 1);
+            call_v(e, ::game::exe::fn::session::setCinematic, s, {1u, 1u, 1u});
+            e.w8(e.r32(e.r32(::game::exe::var::view) + 0xDC) + 4, 1);
             break;
-        case 0x14: call_v(e, 0x4BAC20, s, {}); break;
-        case 0x16: { const u32 o = e.r32(0xE198B8); call_v(e, vfn(e, o, 0x0C), o, {}); break; }
-        case 0x0F: call_v(e, 0x4D7970, s, {0u}); break;
-        case 2: call_v(e, 0x4D8000, s, {}); break;
+        case 0x14: call_v(e, ::game::exe::fn::menu::Game_RaiseOptionsMenu, s, {}); break;
+        case 0x16: { const u32 o = e.r32(::game::exe::var::menus::options); call_v(e, vfn(e, o, 0x0C), o, {}); break; }
+        case 0x0F: call_v(e, ::game::exe::fn::units::endScene, s, {0u}); break;
+        case 2: call_v(e, ::game::exe::fn::hud::BSP_Game_SetUserPresenceContextForMode, s, {}); break;
         case 0x10: {
             const u8 hp = e.r8(s + 0x620);
             e.w8(s + 0x2180, 0);
-            if (hp) call_v(e, 0x4D94F0, s, {0u});
-            if (e.r8(s + 0x61F)) call_v(e, 0x4D95F0, s, {0u});
-            if (!e.r32(0xE198C4)) break;
-            call_v(e, 0x4BC4E0, s, {});
+            if (hp) call_v(e, ::game::exe::fn::game::setHintPause, s, {0u});
+            if (e.r8(s + 0x61F)) call_v(e, ::game::exe::fn::game::setPause, s, {0u});
+            if (!e.r32(::game::exe::var::view)) break;
+            call_v(e, ::game::exe::fn::mission::Game_SetPresenceContext, s, {});
             if (e.r8(s + 0x1EE3)) {
                 if (e.r32(s + 0x1FE4) == 1) {
-                    if (e.r8(s + 0x1EE1)) call_v(e, 0x7728B0, s + 0x1EF0, {0u});
-                    else call_v(e, 0x7727A0, s + 0x1EF0, {0u});
+                    if (e.r8(s + 0x1EE1)) call_v(e, ::game::exe::fn::network::BSP_Session_BroadcastGameClosed, s + 0x1EF0, {0u});
+                    else call_v(e, ::game::exe::fn::network::BSP_Session_BroadcastEndScene, s + 0x1EF0, {0u});
                 }
-                if (e.r32(s + 0x1FE4) == 2 && (call_i(e, 0x4B61C0, s + 0x1EF0, {}) & 0xFFu)) {
+                if (e.r32(s + 0x1FE4) == 2 && (call_i(e, ::game::exe::fn::network::BSP_Session_IsClientStage3Or4, s + 0x1EF0, {}) & 0xFFu)) {
                     const u32 nc = e.r32(e.r32(s + 0x207C) + 0x9C);
-                    const u32 req = e.r32(e.r32(0xE198B4) + 0x20);
-                    call_v(e, 0x688C70, e.r32(0xE198B4), {});
-                    if (e.r32(0xF1B038) != 2) {
-                        call_v(e, 0x688AD0, e.r32(0xE198B4), {0x1Bu});
+                    const u32 req = e.r32(e.r32(::game::exe::var::menus::network) + 0x20);
+                    call_v(e, ::game::exe::fn::hud::BSP_MultiMenu_LeaveToMainInterface, e.r32(::game::exe::var::menus::network), {});
+                    if (e.r32(::game::exe::var::data::data_F1B038) != 2) {
+                        call_v(e, ::game::exe::fn::menu::pushNetworkScreen, e.r32(::game::exe::var::menus::network), {0x1Bu});
                         if (req != 0x1B) {
                             if (nc == 3) {
                                 set_error(3);
-                            } else if (e.r8(e.r32(0xF8ABE8) + 0x128)) {
+                            } else if (e.r8(e.r32(::game::exe::var::users) + 0x128)) {
                                 set_error(6);
                             } else {
-                                const u32 x = e.r32(0xF8A2FC);
+                                const u32 x = e.r32(::game::exe::var::networkSession);
                                 bool err1 = false;
                                 if (x && !(call_i(e, vfn(e, x, 0x19C), x, {}) & 0xFFu)) {
-                                    const u32 y = e.r32(0xF8A2FC);
+                                    const u32 y = e.r32(::game::exe::var::networkSession);
                                     err1 = !(call_i(e, vfn(e, y, 0x40), y, {}) & 0xFFu);
                                 }
                                 set_error(err1 ? 1u : 2u);
@@ -1630,37 +1630,37 @@ void game_drain_state_4e4430(E& e, u32 s) {
                         }
                     }
                 }
-                e.w32(0xF1B038, 0);
+                e.w32(::game::exe::var::data::data_F1B038, 0);
             } else if (!e.r8(s + 0x1EE1)) {
-                const u32 x = e.r32(0xF8A2FC);
+                const u32 x = e.r32(::game::exe::var::networkSession);
                 call_v(e, vfn(e, x, 0x188), x, {});
             }
-            call_v(e, 0x4DA780, s, {});
+            call_v(e, ::game::exe::fn::network::BSP_Game_TeardownSessionState, s, {});
             if (e.r8(s + 0x1EE3)) {
                 mp_exit();
                 return;
             }
             const u32 res = e.r32(s + 0x7188);
             if (res) {
-                const u32 mp = e.r32(0xE18D48);
-                call_v(e, 0x4F8A20, mp, {res + 0x14, 0u, x87copy(0x447A0000u), 0u});
-                e.w8(e.r32(0xE18D48) + 0x30, 1);
-                call_v(e, 0x4F8970, e.r32(0xE18D48), {0x4F89D0u});
-                call_v(e, 0x4CD610, s, {1u});
-                call_v(e, 0x4CC510, s + 0x7188, {});
+                const u32 mp = e.r32(::game::exe::var::moviePlayer);
+                call_v(e, ::game::exe::fn::mission::playFilm, mp, {res + 0x14, 0u, x87copy(::game::exe::floatBits(1e+03f)), 0u});
+                e.w8(e.r32(::game::exe::var::moviePlayer) + 0x30, 1);
+                call_v(e, ::game::exe::fn::mission::whenFilmEnds, e.r32(::game::exe::var::moviePlayer), {::game::exe::fn::mission::filmEnded});
+                call_v(e, ::game::exe::fn::mission::changeSounds, s, {1u});
+                call_v(e, ::game::exe::fn::mission::releaseResult, s + 0x7188, {});
                 e.w32(s + 0x5D4, 0x11);
                 e.w8(s + 0x5EC, 1);
             } else if (!e.r32(s + 0x5E8)) {
                 const u32 mk = e.local_mark();
                 const u32 loc = e.local(4);
                 e.w32(loc, 4);
-                call_v(e, 0x4D3ED0, s + 0x5D8, {loc});
+                call_v(e, ::game::exe::fn::mission::addState, s + 0x5D8, {loc});
                 e.local_release(mk);
-                e.w32(0xE198B0, e.r8(s + 0x1EE1) == 0 ? 1u : 0u);
+                e.w32(::game::exe::var::data::data_E198B0, e.r8(s + 0x1EE1) == 0 ? 1u : 0u);
             }
             if (e.r8(s + 0x1EE1)) {
-                const u32 x = e.r32(0xE198B4);
-                if (x && !e.r32(x + 0x40)) call_v(e, 0x688E40, x, {});
+                const u32 x = e.r32(::game::exe::var::menus::network);
+                if (x && !e.r32(x + 0x40)) call_v(e, ::game::exe::fn::hud::BSP_MultiMenu_OnSceneExit, x, {});
             }
             break;
         }

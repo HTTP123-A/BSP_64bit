@@ -10,17 +10,17 @@ void HudScoringScreen_OnWidgetActivated(HudScoringScreen* self, Object_2* object
     if (callVirtual<s32>(object, 23) == 3) {
         callVirtual(object, 19, {1.0f});
         auto* child_F0 = object->field_F0.get();
-        if (!child_F0) child_F0 = pointer<u8>(0xE196A8);
+        if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E196A8);
         if (*child_F0 == 163) {
             exe::HudScoringScreen_Close(advance(self, -12));
         }
         else {
             auto* child_F02 = object->field_F0.get();
-            if (!child_F02) child_F02 = pointer<u8>(0xE196A8);
+            if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E196A8);
             if (*child_F02 == 165) {
                 auto* result = callVirtual<Object_3*>(exe::STL_inst(self->listbox18), 10);
                 s32 value_4 = result->field_4;
-                if (value_4 == 0) value_4 = 0xe196a4;
+                if (value_4 == 0) value_4 = game::exe::var::data::data_E196A4;
                 const s32 result2 = exe::function_BF8417(value_4);
                 if (g_E188A8->items_18CC[result2]->field_9 == 0 && exe::XenonSystemManager_IsSignedIntoLive(g_F8ABE8) && !callVirtual<bool>(g_F8A2FC.get(), 103)) {
                     auto* child_18CC = g_E188A8->items_18CC[result2].get();
@@ -41,7 +41,7 @@ void HudScoringScreen_OnListboxSelectionChanged(HudScoringScreen* self, u32, Gui
     if (host != guiText_10) return;
     auto* result = callVirtual<Object_10*>(exe::STL_inst(guiText_10), 10);
     s32 value_4 = result->field_4;
-    if (value_4 == 0) value_4 = 0xe196a4;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_E196A4;
     const s32 result2 = exe::function_BF8417(value_4);
     struct { String part; u8 rest[76]; } string_{};
     String& string = string_.part;
@@ -51,10 +51,10 @@ void HudScoringScreen_OnListboxSelectionChanged(HudScoringScreen* self, u32, Gui
     if (g_E188A8->items_18CC[result2]->field_9 == 0) {
         auto* xenonSystemManager = g_F8ABE8.get();
         if (exe::XenonSystemManager_HasSelectedUser(xenonSystemManager) && exe::XenonSystemManager_GetSelectedSignInState(xenonSystemManager) == 2 && !callVirtual<bool>(g_F8A2FC.get(), 103)) {
-            exe::NativeString_Assign(advance(&string, 32), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 32), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(advance(&string, 24), kText_globals_back);
-            exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
-            exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
+            exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
+            exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
             exe::NativeString_Assign(&string, kText_globals_showgamercard);
             auto* mainMenuCommandBar = g_E1930C.get();
             exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, -91, &string, 1, 0, advance(&string, 8), 1, 0, advance(&string, 16), 1, -93, advance(&string, 24), 2, 0, advance(&string, 32), 1);
@@ -71,11 +71,11 @@ void HudScoringScreen_OnListboxSelectionChanged(HudScoringScreen* self, u32, Gui
             return;
         }
     }
-    exe::NativeString_Assign(advance(&string, 72), 0xce3a0c);
+    exe::NativeString_Assign(advance(&string, 72), s32(game::exe::var::strings::empty));
     exe::NativeString_Assign(advance(&string, 64), kText_globals_back);
-    exe::NativeString_Assign(advance(&string, 56), 0xce3a0c);
-    exe::NativeString_Assign(advance(&string, 48), 0xce3a0c);
-    exe::NativeString_Assign(advance(&string, 40), 0xce3a0c);
+    exe::NativeString_Assign(advance(&string, 56), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(advance(&string, 48), s32(game::exe::var::strings::empty));
+    exe::NativeString_Assign(advance(&string, 40), s32(game::exe::var::strings::empty));
     auto* mainMenuCommandBar2 = g_E1930C.get();
     exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar2, 0, advance(&string, 40), 1, 0, advance(&string, 48), 1, 0, advance(&string, 56), 1, -93, advance(&string, 64), 2, 0, advance(&string, 72), 1);
     advance(&string, 40)->destroy();
@@ -99,7 +99,7 @@ void HudScoringScreen_Update(HudScoringScreen* self, u32) {
     if (exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 79)) {
         auto* result = callVirtual<Object_14*>(exe::STL_inst(self->guiText_18), 10);
         s32 value_4 = result->field_4;
-        if (value_4 == 0) value_4 = 0xe196a4;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_E196A4;
         const s32 result2 = exe::function_BF8417(value_4);
         if (g_E188A8->items_18CC[result2]->field_9 != 0) return;
         auto* xenonSystemManager = g_F8ABE8.get();
@@ -310,7 +310,7 @@ void function_60F640() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -558,17 +558,17 @@ void HudPowerupManagerScreen_TickLabelFade(HudPowerupManagerScreen* self, float 
 void enter_60F210(Cpu& c) { enterPrivate(c, 0, [&] { return HudScoringScreen_LoadLayout(incoming<HudScoringScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x60DE90, "auto_menu", "HudScoringScreen_OnWidgetActivated", GAME_MEMBER(HudScoringScreen_OnWidgetActivated)},
-    {0x60E0E0, "auto_menu", "HudScoringScreen_OnListboxSelectionChanged", GAME_MEMBER(HudScoringScreen_OnListboxSelectionChanged)},
-    {0x60E440, "auto_menu", "HudScoringScreen_Update", GAME_MEMBER(HudScoringScreen_Update)},
-    {0x60F020, "auto_menu", "HudScoreRow_CopyConstruct", GAME_MEMBER(HudScoreRow_CopyConstruct)},
-    {0x60F210, "auto_menu", "HudScoringScreen_LoadLayout", enter_60F210},
-    {0x60F640, "auto_menu", "function_60F640", GAME_STDCALL(function_60F640)},
-    {0x6113A0, "auto_menu", "HudPowerupCarousel_AnimateScroll", GAME_MEMBER(HudPowerupCarousel_AnimateScroll)},
-    {0x611770, "auto_menu", "HudPowerupManagerScreen_TickSlide", GAME_MEMBER(HudPowerupManagerScreen_TickSlide)},
-    {0x611AE0, "auto_menu", "HudPowerupManagerScreen_TickResetFade", GAME_MEMBER(HudPowerupManagerScreen_TickResetFade)},
-    {0x612970, "auto_menu", "identity", GAME_MEMBER(identity)},
-    {0x612B70, "auto_menu", "HudPowerupManagerScreen_TickLabelFade", GAME_MEMBER(HudPowerupManagerScreen_TickLabelFade)},
+    {EXE_ROW(fn::menu::HudScoringScreen_OnWidgetActivated), "auto_menu", "HudScoringScreen_OnWidgetActivated", GAME_MEMBER(HudScoringScreen_OnWidgetActivated)},
+    {EXE_ROW(fn::menu::HudScoringScreen_OnListboxSelectionChanged), "auto_menu", "HudScoringScreen_OnListboxSelectionChanged", GAME_MEMBER(HudScoringScreen_OnListboxSelectionChanged)},
+    {EXE_ROW(fn::menu::HudScoringScreen_Update), "auto_menu", "HudScoringScreen_Update", GAME_MEMBER(HudScoringScreen_Update)},
+    {EXE_ROW(fn::menu::HudScoreRow_CopyConstruct), "auto_menu", "HudScoreRow_CopyConstruct", GAME_MEMBER(HudScoreRow_CopyConstruct)},
+    {s32(game::exe::fn::hud::BSP_HudScoringScreen_LoadLayout), "auto_menu", "HudScoringScreen_LoadLayout", enter_60F210},
+    {EXE_ROW(fn::menu::function_60F640), "auto_menu", "function_60F640", GAME_STDCALL(function_60F640)},
+    {EXE_ROW(fn::models::BSP_HudPowerupCarousel_AnimateScroll), "auto_menu", "HudPowerupCarousel_AnimateScroll", GAME_MEMBER(HudPowerupCarousel_AnimateScroll)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupManagerScreen_TickSlide), "auto_menu", "HudPowerupManagerScreen_TickSlide", GAME_MEMBER(HudPowerupManagerScreen_TickSlide)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupManagerScreen_TickResetFade), "auto_menu", "HudPowerupManagerScreen_TickResetFade", GAME_MEMBER(HudPowerupManagerScreen_TickResetFade)},
+    {EXE_ROW(fn::menu::identity), "auto_menu", "identity", GAME_MEMBER(identity)},
+    {EXE_ROW(fn::hud::BSP_HudPowerupManagerScreen_TickLabelFade), "auto_menu", "HudPowerupManagerScreen_TickLabelFade", GAME_MEMBER(HudPowerupManagerScreen_TickLabelFade)},
 };
 extern "C" const x32::Fn k3a_00611770 = GAME_MEMBER(HudPowerupManagerScreen_TickSlide); extern "C" void k3_00611770(x32::Cpu& c) { k3a_00611770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00611AE0 = GAME_MEMBER(HudPowerupManagerScreen_TickResetFade); extern "C" void k3_00611AE0(x32::Cpu& c) { k3a_00611AE0(c); }   // K3 direct target

@@ -5,57 +5,57 @@
 #include "xai9a65f0e_types.h"
 
 namespace game::xai9a65f0e {
-constexpr u32 kTable_AirOps = 0xCF6514;   // table of functions
-constexpr u32 kTable_BotApproachDogfight = 0xD1F844;   // table of functions
-constexpr u32 kTable_BotStateDogfightAttackRun = 0xD1F8B0;   // table of functions
-constexpr u32 kTable_BotTaskDepthCharge = 0xD1F738;   // table of functions
-constexpr u32 kTable_BotTaskDepthCharge_ = 0xD1F734;   // table of functions
-constexpr u32 kTable_BotTaskDepthCharge__ = 0xD1F730;   // table of functions
-constexpr u32 kTable_MotherShipSite = 0xCF89B4;   // table of functions
-constexpr u32 kText_dogfight_aim = 0xD1F804;   // "dogfight/aim"
-constexpr u32 kText_dogfight_attackrun = 0xD1F7C8;   // "dogfight/attackrun"
-constexpr u32 kText_dogfight_avoid_roll = 0xD1F7B4;   // "dogfight/avoid_roll"
-constexpr u32 kText_dogfight_avoid_turn = 0xD1F7A0;   // "dogfight/avoid_turn"
-constexpr u32 kText_dogfight_maneuver = 0xD1F7DC;   // "dogfight/maneuver"
-constexpr u32 kText_dogfight_prepare = 0xD1F7F0;   // "dogfight/prepare"
-constexpr u32 kText_follow_dogfight = 0xD1F814;   // "follow (dogfight)"
-constexpr u32 kText_moveto_dogfight = 0xD1F828;   // "moveto (dogfight)"
-inline u8& g_E17BF2 = global<u8>(0xE17BF2);
-inline s32& g_F87574 = global<s32>(0xF87574);
-inline s32& g_F87578 = global<s32>(0xF87578);
-inline s32& g_F8757C = global<s32>(0xF8757C);
+constexpr u32 kTable_AirOps = game::exe::vtable::SquadronWatcher;   // table of functions
+constexpr u32 kTable_BotApproachDogfight = game::exe::var::rdata::rdata_D1F844;   // table of functions
+constexpr u32 kTable_BotStateDogfightAttackRun = game::exe::var::rdata::rdata_D1F8B0;   // table of functions
+constexpr u32 kTable_BotTaskDepthCharge = game::exe::var::rdata::rdata_D1F738;   // table of functions
+constexpr u32 kTable_BotTaskDepthCharge_ = game::exe::var::rdata::rdata_D1F734;   // table of functions
+constexpr u32 kTable_BotTaskDepthCharge__ = game::exe::var::rdata::rdata_D1F730;   // table of functions
+constexpr u32 kTable_MotherShipSite = game::exe::vtable::Watcher;   // table of functions
+constexpr u32 kText_dogfight_aim = game::exe::var::text::dogfight_aim;   // "dogfight/aim"
+constexpr u32 kText_dogfight_attackrun = game::exe::var::text::dogfight_attackrun;   // "dogfight/attackrun"
+constexpr u32 kText_dogfight_avoid_roll = game::exe::var::text::dogfight_avoid_roll;   // "dogfight/avoid_roll"
+constexpr u32 kText_dogfight_avoid_turn = game::exe::var::text::dogfight_avoid_turn;   // "dogfight/avoid_turn"
+constexpr u32 kText_dogfight_maneuver = game::exe::var::text::dogfight_maneuver;   // "dogfight/maneuver"
+constexpr u32 kText_dogfight_prepare = game::exe::var::text::dogfight_prepare;   // "dogfight/prepare"
+constexpr u32 kText_follow_dogfight = game::exe::var::text::follow_dogfight;   // "follow (dogfight)"
+constexpr u32 kText_moveto_dogfight = game::exe::var::text::moveto_dogfight;   // "moveto (dogfight)"
+inline u8& g_E17BF2 = global<u8>(game::exe::var::ai::squadronsStayValue);
+inline s32& g_F87574 = global<s32>(game::exe::var::nowhere);
+inline s32& g_F87578 = global<s32>(game::exe::var::data::data_F87578);
+inline s32& g_F8757C = global<s32>(game::exe::var::data::data_F8757C);
 namespace exe {
-inline bool BotTask_BreakOffAllowedForUnit(Word self) { return callVia<bool>(k3_0099C230, 0x99C230, self); }
-inline s32 BotTask_ConstructBaseFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0099C8B0, 0x99C8B0, self, {a1, a2, a3}); }
-inline s32 BotTask_DescribeAvoidFlags(Word self, Word a1) { return callVia<s32>(k3_009A1A90, 0x9A1A90, self, {a1}); }
-inline s32 BotTaskDepthCharge_ConstructApproachBlockFromStream(Word self, Word a1, Word a2) { return call<s32>(0x9A5000, self, {a1, a2}); }
-inline s32 BotTaskDepthCharge_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009A5240, 0x9A5240, self, {a1, a2}); }
-inline bool BotTaskDepthCharge_IsAttackState(Word self, Word a1) { return callVia<bool>(k3_009A5420, 0x9A5420, self, {a1}); }
-inline s32 BotTaskDepthCharge_UpdateState(Word self, Word a1) { return callVia<s32>(k3_009A5870, 0x9A5870, self, {a1}); }
-inline s32 BotApproachDepthCharge_Update(Word self, Word a1) { return call<s32>(0x9A5F50, self, {a1}); }
-inline BotTaskDepthCharge* BotTaskDepthCharge_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<BotTaskDepthCharge*>(k3_009A6820, 0x9A6820, self, {a1, a2}); }
-inline s32 BotStateMoveTo_SetRanges(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009BDE80, 0x9BDE80, self, {a1, a2, a3}); }
-inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, 0x9F9980, self, {a1}); }
-inline s32 BotApproach_ConstructSpeedReference(Word self, Word a1, Word a2) { return callVia<s32>(k3_009F9CE0, 0x9F9CE0, self, {a1, a2}); }
-inline s32 BotApproachTargetRef_ResetAimOffset(Word self) { return callVia<s32>(k3_009FA350, 0x9FA350, self); }
-inline s32 BotApproachTargetRef_Construct(Word self, Word a1) { return call<s32>(0x9FB200, self, {a1}); }
-inline s32 BotApproachTargetRef_SetTarget(Word self, Word a1) { return callVia<s32>(k3_009FB5E0, 0x9FB5E0, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 BotStateRegistry_ReadCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411170, 0x411170, self, {a1, a2}); }
-inline s32 BotStateRegistry_NameOrUndefined(Word self, Word a1) { return callVia<s32>(k3_00411430, 0x411430, self, {a1}); }
-inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411E70, 0x411E70, self, {a1, a2}); }
-inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vec3*>(0x427EB0, self); }
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
-inline Object_9* GameTuning_GetSingleton(Word self) { return call<Object_9*>(0x42E740, self); }
-inline s32 ObserverMember_Cleanup(Word self) { return callVia<s32>(k3_00653390, 0x653390, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, 0x6CDD70, self); }
-inline s32 PilotBot_OpportunisticRocketSetTarget(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_007B7870, 0x7B7870, self, {a1, a2, a3, a4}); }
-inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return call<s32>(0x7B7E70, 0, {a1, a2, a3}); }
-inline EntityPose* Unit_RequestOrdnanceRelease(Word self) { return callVia<EntityPose*>(k3_007BBBA0, 0x7BBBA0, self); }
-inline s32 ObserverMember_Initialize(Word self, Word a1) { return callVia<s32>(k3_007F0F80, 0x7F0F80, self, {a1}); }
+inline bool BotTask_BreakOffAllowedForUnit(Word self) { return callVia<bool>(k3_0099C230, game::exe::fn::ai::BSP_BotTask_BreakOffAllowedForUnit, self); }
+inline s32 BotTask_ConstructBaseFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0099C8B0, game::exe::fn::ai::BSP_BotTask_ConstructBaseFromStream, self, {a1, a2, a3}); }
+inline s32 BotTask_DescribeAvoidFlags(Word self, Word a1) { return callVia<s32>(k3_009A1A90, game::exe::fn::ai::BSP_BotTask_DescribeAvoidFlags, self, {a1}); }
+inline s32 BotTaskDepthCharge_ConstructApproachBlockFromStream(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ai::BSP_BotTaskDepthCharge_ConstructApproachBlockFro, self, {a1, a2}); }
+inline s32 BotTaskDepthCharge_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009A5240, game::exe::fn::ai::BSP_BotTaskDepthCharge_Construct, self, {a1, a2}); }
+inline bool BotTaskDepthCharge_IsAttackState(Word self, Word a1) { return callVia<bool>(k3_009A5420, game::exe::fn::ai::BSP_BotTaskDepthCharge_IsAttackState, self, {a1}); }
+inline s32 BotTaskDepthCharge_UpdateState(Word self, Word a1) { return callVia<s32>(k3_009A5870, game::exe::fn::ai::BSP_BotTaskDepthCharge_UpdateState, self, {a1}); }
+inline s32 BotApproachDepthCharge_Update(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotApproachDepthCharge_Update, self, {a1}); }
+inline BotTaskDepthCharge* BotTaskDepthCharge_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<BotTaskDepthCharge*>(k3_009A6820, game::exe::fn::ai::BSP_BotTaskDepthCharge_ConstructFromStream, self, {a1, a2}); }
+inline s32 BotStateMoveTo_SetRanges(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009BDE80, game::exe::fn::other::BSP_BotStateMoveTo_SetRanges, self, {a1, a2, a3}); }
+inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
+inline s32 BotApproach_ConstructSpeedReference(Word self, Word a1, Word a2) { return callVia<s32>(k3_009F9CE0, game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference, self, {a1, a2}); }
+inline s32 BotApproachTargetRef_ResetAimOffset(Word self) { return callVia<s32>(k3_009FA350, game::exe::fn::ai::BSP_BotApproachTargetRef_ResetAimOffset, self); }
+inline s32 BotApproachTargetRef_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::ai::BSP_BotApproachTargetRef_Construct, self, {a1}); }
+inline s32 BotApproachTargetRef_SetTarget(Word self, Word a1) { return callVia<s32>(k3_009FB5E0, game::exe::fn::ai::BSP_BotApproachTargetRef_SetTarget, self, {a1}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 BotStateRegistry_ReadCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411170, game::exe::fn::other::BSP_BotStateRegistry_ReadCurrent, self, {a1, a2}); }
+inline s32 BotStateRegistry_NameOrUndefined(Word self, Word a1) { return callVia<s32>(k3_00411430, game::exe::fn::other::BSP_BotStateRegistry_NameOrUndefined, self, {a1}); }
+inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411E70, game::exe::fn::other::BSP_BotStateRegistry_Add, self, {a1, a2}); }
+inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vec3*>(game::exe::fn::entity::worldPosition, self); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(game::exe::fn::math::length, self); }
+inline Object_9* GameTuning_GetSingleton(Word self) { return call<Object_9*>(game::exe::fn::settings::tuning, self); }
+inline s32 ObserverMember_Cleanup(Word self) { return callVia<s32>(k3_00653390, game::exe::fn::other::BSP_ObserverMember_Cleanup, self); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, game::exe::fn::followObserverMember::destroy, self); }
+inline s32 PilotBot_OpportunisticRocketSetTarget(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_007B7870, game::exe::fn::weapons::BSP_PilotBot_OpportunisticRocketSetTarget, self, {a1, a2, a3, a4}); }
+inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
+inline EntityPose* Unit_RequestOrdnanceRelease(Word self) { return callVia<EntityPose*>(k3_007BBBA0, game::exe::fn::planes::releaseOrdnance, self); }
+inline s32 ObserverMember_Initialize(Word self, Word a1) { return callVia<s32>(k3_007F0F80, game::exe::fn::app::BSP_ObserverMember_Initialize, self, {a1}); }
 }
 }

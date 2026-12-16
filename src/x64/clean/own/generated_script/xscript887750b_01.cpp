@@ -19,26 +19,26 @@ void enter_887750(Cpu& c) {
     u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34);
     u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC97560u;
+    word8 = game::exe::fn::eh::BSP_MissionLuaHost_CallNamed;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
-    eax = memory<u32>(0x109CEECu);
+    eax = memory<u32>(game::exe::var::mission::fileSystem);
     word28 = ebx;
     word2C = esi;
     esi = ecx;
     ecx = memory<u32>(eax + 0x14);
-    word20 = 0xD0E6ECu;
+    word20 = game::exe::var::rdata::rdata_D0E6EC;
     word1C = ecx;
     ebx = 0;
     { const u8 left = part<u8>(arg7, 0), right = u8(ebx), result = u8(left - right); zero = result == 0; }
     word4 = ebx;
     if (!zero) goto at8877BF;
-    edx = memory<u32>(0xE188A8u);
+    edx = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(edx + 0x1FE4) != 2) goto at8877BF;
     ecx = entry - 0x20;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x2C, 0x885350u, 0x8877ACu);  // VfsFileBlockScope_Destruct
+    enter(c, entry - 0x2C, game::exe::fn::files::BSP_VfsFileBlockScope_Destruct, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x5C);  // VfsFileBlockScope_Destruct
     esi = word2C;
     ebx = word28;
     ecx = wordC;
@@ -55,22 +55,22 @@ at8877BF:
     if (zero) goto at8877DD;
     word38 = ebx;
     ecx = ebp + 8;
-    enter(c, entry - 0x38, 0x6B88E0u, 0x8877DAu);  // LuaVariantVector_Resize
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaVariantVector_Resize, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x8A);  // LuaVariantVector_Resize
     memory<u32>(ebp + 4) = ebx;
 at8877DD:
     memory<u32>(ebp + 4) = edi;
 at8877E0:
     ecx = memory<u32>(esi + 4);
-    enter(c, entry - 0x34, 0x6B7E70u, 0x8877E8u);  // LuaMachine_GetTop
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_LuaMachine_GetTop, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x98);  // LuaMachine_GetTop
     ebp = arg4;
     { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
     word24 = eax;
     if (zero) goto at88782A;
     ecx = memory<u32>(esi + 4);
-    enter(c, entry - 0x34, 0x6B7E70u, 0x8877FCu);  // LuaMachine_GetTop
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_LuaMachine_GetTop, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0xAC);  // LuaMachine_GetTop
     if (s32(ebp) >= s32(ebx)) goto at887812;
     ecx = memory<u32>(esi + 4);
-    enter(c, entry - 0x34, 0x6B7E70u, 0x887808u);  // LuaMachine_GetTop
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_LuaMachine_GetTop, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0xB8);  // LuaMachine_GetTop
     eax = eax + ebp + 1;
     arg4 = eax;
     ebp = eax;
@@ -78,17 +78,17 @@ at887812:
     edi = arg5;
     if (s32(edi) >= s32(ebx)) goto at88782A;
     ecx = memory<u32>(esi + 4);
-    enter(c, entry - 0x34, 0x6B7E70u, 0x887822u);  // LuaMachine_GetTop
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_LuaMachine_GetTop, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0xD2);  // LuaMachine_GetTop
     ecx = edi + eax + 1;
     arg5 = ecx;
 at88782A:
     ecx = memory<u32>(esi + 4);
-    word38 = 0xD0E79Cu;  // "debugtrap"
-    enter(c, entry - 0x38, 0x6B8460u, 0x887837u);  // LuaMachine_GetGlobal
+    word38 = game::exe::var::text::debugtrap;  // "debugtrap"
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_GetGlobal, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0xE7);  // LuaMachine_GetGlobal
     ecx = memory<u32>(esi + 4);
-    enter(c, entry - 0x34, 0x6B7E70u, 0x88783Fu);  // LuaMachine_GetTop
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_LuaMachine_GetTop, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0xEF);  // LuaMachine_GetTop
     edi = 1;
-    memory<u32>(0xF87900u) += edi;
+    memory<u32>(game::exe::var::data::data_F87900) += edi;
     arg7 = eax;
     word18 = ebx;
     word14 = ebx;
@@ -98,31 +98,31 @@ at88782A:
     word38 = edx;
     setLow(edx, 0x2Eu);
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x38, 0xBD20A0u, 0x88786Fu);  // String_SplitNonemptyOnByte
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_String_SplitNonemptyOnByte, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x11F);  // String_SplitNonemptyOnByte
     eax = word18;
     eax = memory<u32>(eax + 4);
     if (eax != ebx) goto at88787F;
-    eax = 0xF87904u;
+    eax = game::exe::var::data::data_F87904;
 at88787F:
     ecx = memory<u32>(esi + 4);
     word38 = eax;
-    enter(c, entry - 0x38, 0x6B8460u, 0x887888u);  // LuaMachine_GetGlobal
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_GetGlobal, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x138);  // LuaMachine_GetGlobal
     if (s32(word14) <= 1) goto at8878C7;
 at887890:
     ecx = word18;
     eax = memory<u32>(ecx + edi * 8 + 4);
     if (eax != ebx) goto at8878A1;
-    eax = 0xF87904u;
+    eax = game::exe::var::data::data_F87904;
 at8878A1:
     ecx = memory<u32>(esi + 4);
     word38 = eax;
-    enter(c, entry - 0x38, 0x6B8120u, 0x8878AAu);  // LuaMachine_PushString
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_PushString, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x15A);  // LuaMachine_PushString
     ecx = memory<u32>(esi + 4);
-    word38 = 0xFFFFFFFEu;
-    enter(c, entry - 0x38, 0x6B8470u, 0x8878B4u);  // LuaMachine_GetTable
+    word38 = u32(-2);
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_GetTable, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x164);  // LuaMachine_GetTable
     ecx = memory<u32>(esi + 4);
-    word38 = 0xFFFFFFFEu;
-    enter(c, entry - 0x38, 0x6B7EA0u, 0x8878BEu);  // LuaMachine_Remove
+    word38 = u32(-2);
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_Remove, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x16E);  // LuaMachine_Remove
     edi += 1;
     if (s32(edi) < s32(word14)) goto at887890;
 at8878C7:
@@ -130,22 +130,22 @@ at8878C7:
     if (edi == 0) goto at88790F;
     if (memory<u32>(edi) == 0) goto at88790F;
     ecx = memory<u32>(esi + 4);
-    word38 = 0xCE7494u;  // "thisTable"
+    word38 = game::exe::var::text::thisTable;  // "thisTable"
     ebx = 1;
-    enter(c, entry - 0x38, 0x6B8460u, 0x8878E6u);  // LuaMachine_GetGlobal
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_GetGlobal, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x196);  // LuaMachine_GetGlobal
     eax = memory<u32>(edi + 4);
     if (eax != 0) goto at8878F2;
-    eax = 0xF87904u;
+    eax = game::exe::var::data::data_F87904;
 at8878F2:
     ecx = memory<u32>(esi + 4);
     word38 = eax;
-    enter(c, entry - 0x38, 0x6B8120u, 0x8878FBu);  // LuaMachine_PushString
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_PushString, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x1AB);  // LuaMachine_PushString
     ecx = memory<u32>(esi + 4);
-    word38 = 0xFFFFFFFEu;
-    enter(c, entry - 0x38, 0x6B8470u, 0x887905u);  // LuaMachine_GetTable
+    word38 = u32(-2);
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_GetTable, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x1B5);  // LuaMachine_GetTable
     ecx = memory<u32>(esi + 4);
-    word38 = 0xFFFFFFFEu;
-    enter(c, entry - 0x38, 0x6B7EA0u, 0x88790Fu);  // LuaMachine_Remove
+    word38 = u32(-2);
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_Remove, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x1BF);  // LuaMachine_Remove
 at88790F:
     ecx = arg3;
     if (ecx == 0) goto at887943;
@@ -158,7 +158,7 @@ at887926:
     eax = memory<u32>(esi + 4);
     word38 = eax;
     ecx = edi;
-    enter(c, entry - 0x38, 0x885DA0u, 0x887931u);  // MissionLua_PushArgumentRecord
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_MissionLua_PushArgumentRecord, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x1E1);  // MissionLua_PushArgumentRecord
     edi += 0x14u;
     if (edi != ebp) goto at887926;
     ecx = arg3;
@@ -176,25 +176,25 @@ at887943:
 at887957:
     ecx = memory<u32>(esi + 4);
     word38 = edi;
-    enter(c, entry - 0x38, 0x6B7E90u, 0x887960u);  // LuaMachine_PushValue
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_PushValue, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x210);  // LuaMachine_PushValue
     edi += 1;
     if (s32(edi) <= s32(arg5)) goto at887957;
 at887969:
     ecx = memory<u32>(esi + 4);
-    enter(c, entry - 0x34, 0x6B7E70u, 0x887971u);  // LuaMachine_GetTop
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_LuaMachine_GetTop, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x221);  // LuaMachine_GetTop
     ecx = arg7;
     word38 = ecx;
     edi = eax;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     memory<u32>(eax + 0x1A18) += edi;
     ecx = memory<u32>(esi + 4);
     word3C = 0xFFFFFFFFu;
     word40 = ebx;
-    enter(c, entry - 0x40, 0x6B8530u, 0x88798Eu);  // LuaMachine_ProtectedCall
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x40, game::exe::fn::script::BSP_LuaMachine_ProtectedCall, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x23E);  // LuaMachine_ProtectedCall
+    eax = memory<u32>(game::exe::var::theGame);
     memory<u32>(eax + 0x1A18) -= edi;
     ecx = memory<u32>(esi + 4);
-    enter(c, entry - 0x34, 0x6B7E70u, 0x8879A1u);  // LuaMachine_GetTop
+    enter(c, entry - 0x34, game::exe::fn::script::BSP_LuaMachine_GetTop, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x251);  // LuaMachine_GetTop
     edi = word24;
     ecx = arg6;
     eax -= edi;
@@ -202,22 +202,22 @@ at887969:
     if (eax == 0) goto at8879BB;
     word38 = 4;
     word3C = eax;
-    enter(c, entry - 0x3C, 0x887220u, 0x8879BBu);  // MissionLua_CollectStackResults
+    enter(c, entry - 0x3C, game::exe::fn::script::BSP_MissionLua_CollectStackResults, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x26B);  // MissionLua_CollectStackResults
 at8879BB:
     ecx = memory<u32>(esi + 4);
     word38 = edi;
-    enter(c, entry - 0x38, 0x6B7E80u, 0x8879C4u);  // LuaMachine_SetTop
-    memory<u32>(0xF87900u) -= 1;
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaMachine_SetTop, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x274);  // LuaMachine_SetTop
+    memory<u32>(game::exe::var::data::data_F87900) -= 1;
     word38 = 0;
     ecx = entry - 0x18;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x38, 0x427110u, 0x8879DBu);  // NativeStringVector_Resize
+    enter(c, entry - 0x38, game::exe::fn::stringArray::resize, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x28B);  // NativeStringVector_Resize
     edx = word18;
     word38 = edx;
-    enter(c, entry - 0x38, 0xBF6989u, 0x8879E5u);  // _free_00bf6989
+    enter(c, entry - 0x38, game::exe::fn::crt::free, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x295);  // _free_00bf6989
     ecx = entry - 0x20;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x34, 0x885350u, 0x8879F9u);  // VfsFileBlockScope_Destruct
+    enter(c, entry - 0x34, game::exe::fn::files::BSP_VfsFileBlockScope_Destruct, game::exe::fn::script::BSP_MissionLuaHost_CallNamed + 0x2A9);  // VfsFileBlockScope_Destruct
     ecx = wordC;
     edi = word34;
     ebp = word30;
@@ -228,7 +228,7 @@ at8879BB:
 }
 
 x32::Rep rows[] = {
-    {0x887750, "auto_script", "MissionLuaHost_CallNamed", enter_887750},
+    {s32(game::exe::fn::script::BSP_MissionLuaHost_CallNamed), "auto_script", "MissionLuaHost_CallNamed", enter_887750},
 };
 const bool installed = install(rows);
 }  // namespace

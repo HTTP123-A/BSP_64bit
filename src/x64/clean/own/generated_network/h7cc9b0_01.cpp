@@ -28,7 +28,7 @@ Object_3* SessionMessage_PLANE_CREATE_CreateEntity(SessionMessage* self, s32 mes
 void enter_7CC9B0(Cpu& c) { enterPrivate(c, 0, [&] { return SessionMessage_PLANE_CREATE_CreateEntity(incoming<SessionMessage*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x7CC9B0, "auto_network", "SessionMessage_PLANE_CREATE_CreateEntity", enter_7CC9B0},
+    {s32(game::exe::fn::planes::BSP_SessionMessage_PLANE_CREATE_CreateEntity), "auto_network", "SessionMessage_PLANE_CREATE_CreateEntity", enter_7CC9B0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -106,9 +106,9 @@ ExitZoneSubscription* ExitZoneSubscription_Construct(ExitZoneSubscription* self)
 }
 
 x32::Rep rows[] = {
-    {0x97A450, "auto_script", "KillSubscription_Construct", GAME_MEMBER(KillSubscription_Construct)},
-    {0x97A530, "auto_script", "KillSubscription_Destruct", GAME_MEMBER(KillSubscription_Destruct)},
-    {0x97A620, "auto_script", "ExitZoneSubscription_Construct", GAME_MEMBER(ExitZoneSubscription_Construct)},
+    {EXE_ROW(fn::script::KillSubscription_Construct), "auto_script", "KillSubscription_Construct", GAME_MEMBER(KillSubscription_Construct)},
+    {EXE_ROW(fn::script::KillSubscription_Destruct), "auto_script", "KillSubscription_Destruct", GAME_MEMBER(KillSubscription_Destruct)},
+    {EXE_ROW(fn::script::ExitZoneSubscription_Construct), "auto_script", "ExitZoneSubscription_Construct", GAME_MEMBER(ExitZoneSubscription_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

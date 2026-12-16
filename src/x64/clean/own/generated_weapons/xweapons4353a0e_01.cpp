@@ -14,7 +14,7 @@ void BombViewCamera_Destruct(BombViewCamera* self, s32 extra) {
 void enter_4353A0(Cpu& c) { enterPrivate(c, 0, [&] { return BombViewCamera_Destruct(incoming<BombViewCamera*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4353A0, "auto_weapons", "BombViewCamera_Destruct", enter_4353A0},
+    {s32(game::exe::fn::weapons::BSP_BombViewCamera_Destruct), "auto_weapons", "BombViewCamera_Destruct", enter_4353A0},
 };
 const bool installed = install(rows);
 }  // namespace

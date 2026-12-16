@@ -33,7 +33,7 @@ void function_94E990(ZIterator___TRedBlackTree_V__TOrderedMapElement_PBDVZString
 }
 
 x32::Rep rows[] = {
-    {0x94E990, "auto_mixed", "function_94E990", GAME_MEMBER(function_94E990)},
+    {EXE_ROW(fn::mixed::function_94E990), "auto_mixed", "function_94E990", GAME_MEMBER(function_94E990)},
 };
 const bool installed = install(rows);
 }  // namespace

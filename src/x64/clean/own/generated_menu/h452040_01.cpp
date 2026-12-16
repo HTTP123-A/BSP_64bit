@@ -29,7 +29,7 @@ void PanelOwner_Destroy(PanelOwner* self) {
 }
 
 x32::Rep rows[] = {
-    {0x452040, "auto_menu", "PanelOwner_Destroy", GAME_MEMBER(PanelOwner_Destroy)},
+    {EXE_ROW(fn::menu::PanelOwner_Destroy), "auto_menu", "PanelOwner_Destroy", GAME_MEMBER(PanelOwner_Destroy)},
 };
 const bool installed = install(rows);
 }  // namespace

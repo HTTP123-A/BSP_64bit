@@ -4,9 +4,9 @@
 #include "xmenucd73d0_lc3_types.h"
 
 namespace game::xmenucd73d0_lc3 {
-constexpr u32 kFunction_GuiObjectPool_DestroyGlobal = 0xCE0AD0;
+constexpr u32 kFunction_GuiObjectPool_DestroyGlobal = game::exe::fn::hud::BSP_GuiObjectPool_DestroyGlobal;
 namespace exe {
-inline s32 GuiObjectPool_Initialize(Word self) { return call<s32>(0xAC4D70, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 GuiObjectPool_Initialize(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiObjectPool_Initialize, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

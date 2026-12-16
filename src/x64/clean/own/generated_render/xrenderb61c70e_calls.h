@@ -5,40 +5,40 @@
 #include "xrenderb61c70e_types.h"
 
 namespace game::xrenderb61c70e {
-constexpr u32 kTable_AmbientLight = 0xD62F3C;   // table of functions
-constexpr u32 kTable_CausticsTextureSource = 0xD64478;   // table of functions
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_ProceduralFactory = 0xD64468;   // table of functions
-constexpr u32 kTable_SingletonLifetimeClient = 0xD62B50;   // table of functions
+constexpr u32 kTable_AmbientLight = game::exe::var::rdata::rdata_D62F3C;   // table of functions
+constexpr u32 kTable_CausticsTextureSource = game::exe::var::rdata::rdata_D64478;   // table of functions
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_ProceduralFactory = game::exe::var::rdata::rdata_D64468;   // table of functions
+constexpr u32 kTable_SingletonLifetimeClient = game::exe::var::rdata::rdata_D62B50;   // table of functions
 namespace exe {
-inline s32 LightingRecord_Initialize(Word self) { return call<s32>(0xB17840, self); }
-inline s32 function_B179C0(Word self) { return callVia<s32>(k3_00B179C0, 0xB179C0, self); }
-inline s32 Material_SetLightingRecord(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B179D0, 0xB179D0, self, {a1, a2}); }
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
-inline s32 SingletonLifetimeClient_Construct(Word self) { return call<s32>(0xB61B10, self); }
-inline s32 SingletonLifetimeClient_Destruct(Word self) { return call<s32>(0xB61BB0, self); }
-inline u32 PlaneSet_GetCount(Word self) { return call<u32>(0xB65080, self); }
-inline s32 Node_GetNotificationContext(Word self) { return call<s32>(0xB6D810, self); }
-inline s32 Node_RenderChildren(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB6D990, self, {a1, a2, a3, a4}); }
-inline Object_16* Camera_GetPlane(Word self, Word a1) { return call<Object_16*>(0xB6FDC0, self, {a1}); }
-inline s32 Camera_GetViewProjectionMatrix(Word self) { return callVia<s32>(k3_00B70490, 0xB70490, self); }
-inline PlaneSet* Camera_GetFrustum(Word self) { return call<PlaneSet*>(0xB70710, self); }
-inline u32 MeshObject_GetCount58(Word self) { return call<u32>(0xB72B40, self); }
-inline Object_5* MeshObject_GetElement(Word self, Word a1) { return call<Object_5*>(0xB732C0, self, {a1}); }
-inline s32 GeneratedModel_GetCurrentType() { return call<s32>(0xB74310, 0); }
-inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(0xB74640, self, {a1}); }
-inline u32 GeneratedModel_HasGeometry(Word self) { return call<u32>(0xB74650, self); }
-inline s32 NativeGeneratedModel_Render(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB748E0, self, {a1, a2, a3, a4}); }
-inline s32 Model_SetTextureSlotAll_Provisional(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B850F0, 0xB850F0, self, edx_, {a1}); }
-inline s32 QuadTreeNode_ClipRange(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B917D0, 0xB917D0, self, {a1, a2, a3, a4}); }
-inline s32 StructuredReader_ReadLightingRecord(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B93390, 0xB93390, self, edx_); }
-inline Stream* RawInflateStream_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Stream*>(k3_00BBC1D0, 0xBBC1D0, self, {a1, a2, a3, a4}); }
-inline float StructuredNode_ReadFloat(Word self) { return callFloatVia(k3_00BE99D0, 0xBE99D0, self); }
-inline s32 StructuredNode_ReadDwordSlot38(Word self) { return call<s32>(0xBE99F0, self); }
-inline s32 Stream_ConvertToMemory(Word self) { return callVia<s32>(k3_00BEF750, 0xBEF750, self); }
-inline s32 Stream_CopyRangeToMemory(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BEF840, 0xBEF840, self, {a1, a2, a3, a4}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 TextureSource_Construct(Word self) { return call<s32>(0xC30470, self); }
-inline s32 Sphere_TransformAffine(Word self, Word a1, Word a2) { return call<s32>(0x7C1180, self, {a1, a2}); }
+inline s32 LightingRecord_Initialize(Word self) { return call<s32>(game::exe::fn::scene::beginLight, self); }
+inline s32 function_B179C0(Word self) { return callVia<s32>(k3_00B179C0, game::exe::fn::other::fn_B179C0, self); }
+inline s32 Material_SetLightingRecord(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B179D0, game::exe::fn::scene::setLight, self, {a1, a2}); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 SingletonLifetimeClient_Construct(Word self) { return call<s32>(game::exe::fn::app::BSP_SingletonLifetimeClient_Construct_00b61b10, self); }
+inline s32 SingletonLifetimeClient_Destruct(Word self) { return call<s32>(game::exe::fn::app::BSP_SingletonLifetimeClient_Destruct_00b61bb0, self); }
+inline u32 PlaneSet_GetCount(Word self) { return callVia<u32>(k3_00B65080, game::exe::fn::planes::BSP_PlaneSet_GetCount, self); }
+inline s32 Node_GetNotificationContext(Word self) { return call<s32>(game::exe::fn::hud::BSP_Node_GetNotificationContext, self); }
+inline s32 Node_RenderChildren(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::scene::drawChildren, self, {a1, a2, a3, a4}); }
+inline Object_16* Camera_GetPlane(Word self, Word a1) { return callVia<Object_16*>(k3_00B6FDC0, game::exe::fn::planes::BSP_Camera_GetPlane, self, {a1}); }
+inline s32 Camera_GetViewProjectionMatrix(Word self) { return callVia<s32>(k3_00B70490, game::exe::fn::planes::viewOfCamera, self); }
+inline PlaneSet* Camera_GetFrustum(Word self) { return call<PlaneSet*>(game::exe::fn::scene::cameraPlanes, self); }
+inline u32 MeshObject_GetCount58(Word self) { return call<u32>(game::exe::fn::menu::elements, self); }
+inline Object_5* MeshObject_GetElement(Word self, Word a1) { return call<Object_5*>(game::exe::fn::effects::part, self, {a1}); }
+inline s32 GeneratedModel_GetCurrentType() { return callVia<s32>(k3_00B74310, game::exe::fn::render::modelType, 0); }
+inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(game::exe::fn::effects::geometry, self, {a1}); }
+inline u32 GeneratedModel_HasGeometry(Word self) { return call<u32>(game::exe::fn::menu::hasGeometry, self); }
+inline s32 NativeGeneratedModel_Render(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::hotScene::drawMeshNode, self, {a1, a2, a3, a4}); }
+inline s32 Model_SetTextureSlotAll_Provisional(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B850F0, game::exe::fn::render::BSP_Model_SetTextureSlotAll_Provisional, self, edx_, {a1}); }
+inline s32 QuadTreeNode_ClipRange(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B917D0, game::exe::fn::other::BSP_QuadTreeNode_ClipRange, self, {a1, a2, a3, a4}); }
+inline s32 StructuredReader_ReadLightingRecord(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B93390, game::exe::fn::scene::readLight, self, edx_); }
+inline Stream* RawInflateStream_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Stream*>(k3_00BBC1D0, game::exe::fn::files::BSP_RawInflateStream_Construct, self, {a1, a2, a3, a4}); }
+inline float StructuredNode_ReadFloat(Word self) { return callFloatVia(k3_00BE99D0, game::exe::fn::scene::fileReadFloat, self); }
+inline s32 StructuredNode_ReadDwordSlot38(Word self) { return call<s32>(game::exe::fn::scene::fileReadCount, self); }
+inline s32 Stream_ConvertToMemory(Word self) { return callVia<s32>(k3_00BEF750, game::exe::fn::scene::toMemory, self); }
+inline s32 Stream_CopyRangeToMemory(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BEF840, game::exe::fn::files::BSP_Stream_CopyRangeToMemory, self, {a1, a2, a3, a4}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 TextureSource_Construct(Word self) { return callVia<s32>(k3_00C30470, game::exe::fn::ocean::startSource, self); }
+inline s32 Sphere_TransformAffine(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::planes::sphereInView, self, {a1, a2}); }
 }
 }

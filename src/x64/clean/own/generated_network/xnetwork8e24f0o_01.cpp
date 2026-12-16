@@ -14,8 +14,8 @@ void enter_8E24F0(Cpu& c) {
     push(c, ebp);
     ebp = esp;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xDD62C8u);
-    push(c, 0xBFB8F0u);
+    push(c, game::exe::var::rdata::rdata_DD62C8);
+    push(c, game::exe::fn::other::except_handler3);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -34,8 +34,8 @@ void enter_8E24F0(Cpu& c) {
     push(c, ecx);
     push(c, 4);
     push(c, eax);
-    push(c, 0x406D1388u);
-    enter(c, esp, memory<u32>(0xCE2280u), 0x8E253Du);
+    push(c, floatBits(3.704317f));
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_RaiseException), game::exe::fn::other::BSP_Thread_SetDebugName + 0x4D);
     goto at8E2546;
 at8E2546:
     memory<u32>(ebp - 4) = 0xFFFFFFFFu;
@@ -50,7 +50,7 @@ at8E2546:
 }
 
 x32::Rep rows[] = {
-    {0x8E24F0, "auto_network", "Thread_SetDebugName", enter_8E24F0},
+    {s32(game::exe::fn::other::BSP_Thread_SetDebugName), "auto_network", "Thread_SetDebugName", enter_8E24F0},
 };
 const bool installed = install(rows);
 }  // namespace

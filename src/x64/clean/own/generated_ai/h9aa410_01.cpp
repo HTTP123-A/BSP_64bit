@@ -17,7 +17,7 @@ void BotApproachDogfight_Save(BotApproachDogfight* self, ArchiveWriterRef* archi
 }
 
 x32::Rep rows[] = {
-    {0x9AA410, "auto_ai", "BotApproachDogfight_Save", GAME_MEMBER(BotApproachDogfight_Save)},
+    {EXE_ROW(fn::other::BSP_BotApproachDogfight_Save), "auto_ai", "BotApproachDogfight_Save", GAME_MEMBER(BotApproachDogfight_Save)},
 };
 extern "C" const x32::Fn k3a_009AA410 = GAME_MEMBER(BotApproachDogfight_Save); extern "C" void k3_009AA410(x32::Cpu& c) { k3a_009AA410(c); }   // K3 direct target
 const bool installed = install(rows);

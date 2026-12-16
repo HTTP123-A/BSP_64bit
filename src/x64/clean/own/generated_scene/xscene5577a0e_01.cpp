@@ -54,7 +54,7 @@ Object_5* function_557CA0(Out_of_range_std* self, Object_5* object, s32 arg2, Ob
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_6* child_8{};
     Object_6* child_43{};
@@ -243,7 +243,7 @@ Object_11* function_557F90(Out_of_range_std* self, Object_11* object, s32 arg2, 
         Logic_error_std& logic_error_std = logic_error_std_.part;
         exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_6* child_43{};
     Object_6* child_8{};
@@ -443,7 +443,7 @@ Object_13* function_558770(Out_of_range_std* self, Object_13* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_6* child_8{};
     Object_6* child_43{};
@@ -632,7 +632,7 @@ Object_15* function_558A60(Out_of_range_std* self, Object_15* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_6* child_43{};
     Object_6* child_8{};
@@ -852,18 +852,18 @@ bool MissionTree_HasUsnDlcMissions(MissionTree* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5577A0, "auto_scene", "TMPL_StringWordVecPair_CopyConstruct", GAME_MEMBER(TMPL_StringWordVecPair_CopyConstruct)},
-    {0x557820, "auto_scene", "function_557820", GAME_MEMBER(function_557820)},
-    {0x557CA0, "auto_scene", "function_557CA0", GAME_MEMBER(function_557CA0)},
-    {0x557F90, "auto_scene", "function_557F90", GAME_MEMBER(function_557F90)},
-    {0x5584D0, "auto_scene", "TMPL_StringPair_CopyConstruct_5584D0", GAME_MEMBER(TMPL_StringPair_CopyConstruct_5584D0)},
-    {0x558770, "auto_scene", "function_558770", GAME_MEMBER(function_558770)},
-    {0x558A60, "auto_scene", "function_558A60", GAME_MEMBER(function_558A60)},
-    {0x558F80, "auto_scene", "TMPL_StringPair_CopyConstruct_558F80", GAME_MEMBER(TMPL_StringPair_CopyConstruct_558F80)},
-    {0x55AC60, "auto_scene", "TMPL_StringVectorRange_DestroyWrap", GAME_MEMBER(TMPL_StringVectorRange_DestroyWrap)},
-    {0x55AFF0, "auto_scene", "TMPL_StringVectorVector_Tidy", GAME_MEMBER(TMPL_StringVectorVector_Tidy)},
-    {0x57C1A0, "auto_scene", "LoadingProgress_ReportPhase", GAME_MEMBER(LoadingProgress_ReportPhase)},
-    {0x580530, "auto_scene", "MissionTree_HasUsnDlcMissions", GAME_MEMBER(MissionTree_HasUsnDlcMissions)},
+    {EXE_ROW(fn::scene::TMPL_StringWordVecPair_CopyConstruct), "auto_scene", "TMPL_StringWordVecPair_CopyConstruct", GAME_MEMBER(TMPL_StringWordVecPair_CopyConstruct)},
+    {EXE_ROW(fn::scene::fn_557820), "auto_scene", "function_557820", GAME_MEMBER(function_557820)},
+    {EXE_ROW(fn::scene::function_557CA0), "auto_scene", "function_557CA0", GAME_MEMBER(function_557CA0)},
+    {EXE_ROW(fn::scene::function_557F90), "auto_scene", "function_557F90", GAME_MEMBER(function_557F90)},
+    {EXE_ROW(fn::scene::TMPL_StringPair_CopyConstruct_5584D0), "auto_scene", "TMPL_StringPair_CopyConstruct_5584D0", GAME_MEMBER(TMPL_StringPair_CopyConstruct_5584D0)},
+    {EXE_ROW(fn::scene::function_558770), "auto_scene", "function_558770", GAME_MEMBER(function_558770)},
+    {EXE_ROW(fn::scene::function_558A60), "auto_scene", "function_558A60", GAME_MEMBER(function_558A60)},
+    {EXE_ROW(fn::scene::TMPL_StringPair_CopyConstruct_558F80), "auto_scene", "TMPL_StringPair_CopyConstruct_558F80", GAME_MEMBER(TMPL_StringPair_CopyConstruct_558F80)},
+    {EXE_ROW(fn::other::TMPL_StringVectorRange_DestroyWrap_0055ac60), "auto_scene", "TMPL_StringVectorRange_DestroyWrap", GAME_MEMBER(TMPL_StringVectorRange_DestroyWrap)},
+    {EXE_ROW(fn::scene::TMPL_StringVectorVector_Tidy), "auto_scene", "TMPL_StringVectorVector_Tidy", GAME_MEMBER(TMPL_StringVectorVector_Tidy)},
+    {EXE_ROW(fn::other::BSP_LoadingProgress_ReportPhase), "auto_scene", "LoadingProgress_ReportPhase", GAME_MEMBER(LoadingProgress_ReportPhase)},
+    {EXE_ROW(fn::scene::MissionTree_HasUsnDlcMissions), "auto_scene", "MissionTree_HasUsnDlcMissions", GAME_MEMBER(MissionTree_HasUsnDlcMissions)},
 };
 extern "C" const x32::Fn k3a_00557820 = GAME_MEMBER(function_557820); extern "C" void k3_00557820(x32::Cpu& c) { k3a_00557820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055AC60 = GAME_MEMBER(TMPL_StringVectorRange_DestroyWrap); extern "C" void k3_0055AC60(x32::Cpu& c) { k3a_0055AC60(c); }   // K3 direct target

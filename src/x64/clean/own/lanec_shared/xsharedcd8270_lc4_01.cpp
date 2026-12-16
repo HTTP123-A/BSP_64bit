@@ -9,7 +9,7 @@ void function_CD8270() {
     if (g_109020C != 0) return;
     g_109020C = 1;
     g_1090218 = kText_cSceneResource;
-    exe::TypeInfo_InitializeRoot(0x109DB84u);
+    exe::TypeInfo_InitializeRoot(game::exe::var::scene::rootTypeId);
     g_1090214.address = g_109DB84.address;
     auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
     const s32 value_4 = counterSingleton->field_4;
@@ -22,7 +22,7 @@ void function_CD8390() {
     if (g_1090266 != 0) return;
     g_1090266 = 1;
     g_1090294 = kText_cCameraResource;
-    exe::InitializeSceneResource(0x1090210u);
+    exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
     auto* typeId = g_1090214.get();
     g_109028C = g_1090210;
     g_1090290.address = addressOf(typeId);
@@ -33,8 +33,8 @@ void function_CD8390() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8270, "lanec_shared", "function_CD8270", GAME_STDCALL(function_CD8270)},
-    {0xCD8390, "lanec_shared", "function_CD8390", GAME_STDCALL(function_CD8390)},
+    {EXE_ROW(fn::shared::function_CD8270), "lanec_shared", "function_CD8270", GAME_STDCALL(function_CD8270)},
+    {EXE_ROW(fn::shared::function_CD8390), "lanec_shared", "function_CD8390", GAME_STDCALL(function_CD8390)},
 };
 const bool installed = install(rows);
 }  // namespace

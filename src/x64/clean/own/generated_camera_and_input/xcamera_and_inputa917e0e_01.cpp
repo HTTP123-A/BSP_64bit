@@ -153,17 +153,17 @@ s32 InputManager_CountBindings(InputManager* self, s32 action) {
 }
 
 x32::Rep rows[] = {
-    {0xA917E0, "auto_camera_and_input", "InputBackend_ConfigureClass", GAME_MEMBER(InputBackend_ConfigureClass)},
-    {0xA919F0, "auto_camera_and_input", "InputAction_ForceHeld", GAME_MEMBER(InputAction_ForceHeld)},
-    {0xA91E20, "auto_camera_and_input", "InputAction_Reset", GAME_MEMBER(InputAction_Reset)},
-    {0xA92050, "auto_camera_and_input", "InputAction_AnyBindingForcesUnitScale", GAME_MEMBER(InputAction_AnyBindingForcesUnitScale)},
-    {0xA92150, "auto_camera_and_input", "InputActionListener_ScalarDelete", GAME_MEMBER(InputActionListener_ScalarDelete)},
-    {0xA92180, "auto_camera_and_input", "InputManagerBase_Destruct", GAME_MEMBER(InputManagerBase_Destruct)},
-    {0xA92260, "auto_camera_and_input", "InputManager_IsActionRegistered", GAME_MEMBER(InputManager_IsActionRegistered)},
-    {0xA922A0, "auto_camera_and_input", "InputManager_RebindAllActions", GAME_MEMBER(InputManager_RebindAllActions)},
-    {0xA926F0, "auto_camera_and_input", "InputAction_ApplyModifierName", GAME_MEMBER(InputAction_ApplyModifierName)},
-    {0xA92790, "auto_camera_and_input", "InputManager_ReadBindingDescriptor", GAME_MEMBER(InputManager_ReadBindingDescriptor)},
-    {0xA92820, "auto_camera_and_input", "InputManager_CountBindings", GAME_MEMBER(InputManager_CountBindings)},
+    {EXE_ROW(fn::camera::BSP_InputBackend_ConfigureClass), "auto_camera_and_input", "InputBackend_ConfigureClass", GAME_MEMBER(InputBackend_ConfigureClass)},
+    {EXE_ROW(fn::camera_and_input::InputAction_ForceHeld), "auto_camera_and_input", "InputAction_ForceHeld", GAME_MEMBER(InputAction_ForceHeld)},
+    {EXE_ROW(fn::camera::BSP_InputAction_Reset), "auto_camera_and_input", "InputAction_Reset", GAME_MEMBER(InputAction_Reset)},
+    {EXE_ROW(fn::camera::BSP_InputAction_AnyBindingForcesUnitScale), "auto_camera_and_input", "InputAction_AnyBindingForcesUnitScale", GAME_MEMBER(InputAction_AnyBindingForcesUnitScale)},
+    {EXE_ROW(fn::camera_and_input::InputActionListener_ScalarDelete), "auto_camera_and_input", "InputActionListener_ScalarDelete", GAME_MEMBER(InputActionListener_ScalarDelete)},
+    {EXE_ROW(fn::camera_and_input::InputManagerBase_Destruct), "auto_camera_and_input", "InputManagerBase_Destruct", GAME_MEMBER(InputManagerBase_Destruct)},
+    {EXE_ROW(fn::camera::BSP_InputManager_IsActionRegistered), "auto_camera_and_input", "InputManager_IsActionRegistered", GAME_MEMBER(InputManager_IsActionRegistered)},
+    {EXE_ROW(fn::input::bindAgain), "auto_camera_and_input", "InputManager_RebindAllActions", GAME_MEMBER(InputManager_RebindAllActions)},
+    {EXE_ROW(fn::camera::BSP_InputAction_ApplyModifierName), "auto_camera_and_input", "InputAction_ApplyModifierName", GAME_MEMBER(InputAction_ApplyModifierName)},
+    {EXE_ROW(fn::camera_and_input::InputManager_ReadBindingDescriptor), "auto_camera_and_input", "InputManager_ReadBindingDescriptor", GAME_MEMBER(InputManager_ReadBindingDescriptor)},
+    {EXE_ROW(fn::camera_and_input::InputManager_CountBindings), "auto_camera_and_input", "InputManager_CountBindings", GAME_MEMBER(InputManager_CountBindings)},
 };
 extern "C" const x32::Fn k3a_00A917E0 = GAME_MEMBER(InputBackend_ConfigureClass); extern "C" void k3_00A917E0(x32::Cpu& c) { k3a_00A917E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A926F0 = GAME_MEMBER(InputAction_ApplyModifierName); extern "C" void k3_00A926F0(x32::Cpu& c) { k3a_00A926F0(c); }   // K3 direct target

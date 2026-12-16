@@ -9,7 +9,7 @@ void function_CD7910() {
     if (g_F8D424 != 0) return;
     g_F8D424 = 1;
     g_F8D430 = kText_cShaderDataSource;
-    exe::TypeInfo_InitializeRoot(0x109DB84u);
+    exe::TypeInfo_InitializeRoot(game::exe::var::scene::rootTypeId);
     g_F8D42C = g_109DB84;
     auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
     const s32 value_4 = counterSingleton->field_4;
@@ -48,8 +48,8 @@ void function_CD79A0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7910, "lanec_shared", "function_CD7910", GAME_STDCALL(function_CD7910)},
-    {0xCD79A0, "lanec_shared", "function_CD79A0", GAME_STDCALL(function_CD79A0)},
+    {EXE_ROW(fn::shared::function_CD7910), "lanec_shared", "function_CD7910", GAME_STDCALL(function_CD7910)},
+    {EXE_ROW(fn::shared::function_CD79A0), "lanec_shared", "function_CD79A0", GAME_STDCALL(function_CD79A0)},
 };
 const bool installed = install(rows);
 }  // namespace

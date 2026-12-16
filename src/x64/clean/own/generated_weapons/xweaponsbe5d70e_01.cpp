@@ -47,8 +47,8 @@ void FingerprintPayload_DecodeDefinedPrefix(s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xBE5D70, "auto_weapons", "FileStorePayload_Destroy", GAME_MEMBER(FileStorePayload_Destroy)},
-    {0xBE9630, "auto_weapons", "FingerprintPayload_DecodeDefinedPrefix", GAME_STDCALL(FingerprintPayload_DecodeDefinedPrefix)},
+    {EXE_ROW(fn::weapons::BSP_FileStorePayload_Destroy), "auto_weapons", "FileStorePayload_Destroy", GAME_MEMBER(FileStorePayload_Destroy)},
+    {EXE_ROW(fn::weapons::BSP_FingerprintPayload_DecodeDefinedPrefix), "auto_weapons", "FingerprintPayload_DecodeDefinedPrefix", GAME_STDCALL(FingerprintPayload_DecodeDefinedPrefix)},
 };
 extern "C" const x32::Fn k3a_00BE5D70 = GAME_MEMBER(FileStorePayload_Destroy); extern "C" void k3_00BE5D70(x32::Cpu& c) { k3a_00BE5D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE9630 = GAME_STDCALL(FingerprintPayload_DecodeDefinedPrefix); extern "C" void k3_00BE9630(x32::Cpu& c) { k3a_00BE9630(c); }   // K3 direct target

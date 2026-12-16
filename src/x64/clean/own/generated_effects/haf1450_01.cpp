@@ -61,7 +61,7 @@ ParticleShaderSet* ParticleSystem_LoadShaders(ParticleShaderSet* self) {
 }
 
 x32::Rep rows[] = {
-    {0xAF1450, "auto_effects", "ParticleSystem_LoadShaders", GAME_MEMBER(ParticleSystem_LoadShaders)},
+    {EXE_ROW(fn::render::BSP_ParticleSystem_LoadShaders), "auto_effects", "ParticleSystem_LoadShaders", GAME_MEMBER(ParticleSystem_LoadShaders)},
 };
 extern "C" const x32::Fn k3a_00AF1450 = GAME_MEMBER(ParticleSystem_LoadShaders); extern "C" void k3_00AF1450(x32::Cpu& c) { k3a_00AF1450(c); }   // K3 direct target
 const bool installed = install(rows);

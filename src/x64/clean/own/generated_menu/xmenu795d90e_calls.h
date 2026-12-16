@@ -7,13 +7,13 @@
 namespace game::xmenu795d90e {
 
 namespace exe {
-inline Vec3* Vector3f_TransformAffinePointViaScratch(Word self, Word edx_, Word a1) { return callRegistersVia<Vec3*>(k3_00414D10, 0x414D10, self, edx_, {a1}); }
-inline s32 EntityPose_GetDerivedAffineInverse(Word self) { return call<s32>(0x414E10, self); }
-inline Vec3* Vector3f_SubtractTo(Word self, Word a1, Word a2) { return call<Vec3*>(0x427C90, self, {a1, a2}); }
-inline s32 EntityPose_GetWorldMatrix(Word self) { return call<s32>(0x42D7E0, self); }
-inline s32 MovieKeyframe_Tick(Word self, Word a1) { return callVia<s32>(k3_0078E630, 0x78E630, self, {a1}); }
-inline Object_19* function_793400(Word self, Word a1, Word a2) { return callVia<Object_19*>(k3_00793400, 0x793400, self, {a1, a2}); }
-inline Ref<MovieKeyframe>* function_796610(Word self) { return call<Ref<MovieKeyframe>*>(0x796610, self); }
-inline s32 function_796680(Word self, Word a1, Word a2) { return call<s32>(0x796680, self, {a1, a2}); }
+inline Vec3* Vector3f_TransformAffinePointViaScratch(Word self, Word edx_, Word a1) { return callRegistersVia<Vec3*>(k3_00414D10, game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch, self, edx_, {a1}); }
+inline s32 EntityPose_GetDerivedAffineInverse(Word self) { return call<s32>(game::exe::fn::entity::inverseOf, self); }
+inline Vec3* Vector3f_SubtractTo(Word self, Word a1, Word a2) { return call<Vec3*>(game::exe::fn::other::BSP_Vector3f_SubtractTo, self, {a1, a2}); }
+inline s32 EntityPose_GetWorldMatrix(Word self) { return call<s32>(game::exe::fn::other::BSP_EntityPose_GetWorldMatrix, self); }
+inline s32 MovieKeyframe_Tick(Word self, Word a1) { return callVia<s32>(k3_0078E630, game::exe::fn::app::BSP_MovieKeyframe_Tick, self, {a1}); }
+inline Object_19* function_793400(Word self, Word a1, Word a2) { return callVia<Object_19*>(k3_00793400, game::exe::fn::menu::fn_793400, self, {a1, a2}); }
+inline Ref<MovieKeyframe>* function_796610(Word self) { return callVia<Ref<MovieKeyframe>*>(k3_00796610, game::exe::fn::menu::fn_796610, self); }
+inline s32 function_796680(Word self, Word a1, Word a2) { return callVia<s32>(k3_00796680, game::exe::fn::menu::fn_796680, self, {a1, a2}); }
 }
 }

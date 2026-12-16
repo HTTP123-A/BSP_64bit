@@ -66,7 +66,7 @@ void BotStateRocketAim_Tick(BotStateRocketAim* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x7B5430, "auto_ai", "BotStateRocketAim_Tick", GAME_MEMBER(BotStateRocketAim_Tick)},
+    {EXE_ROW(fn::ai::BotStateRocketAim_Tick), "auto_ai", "BotStateRocketAim_Tick", GAME_MEMBER(BotStateRocketAim_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

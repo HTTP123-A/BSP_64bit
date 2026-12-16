@@ -17,7 +17,7 @@ Exact* function_C38470(BoxShape_Dyn* self, Exact* out, const Exact* direction, c
 }
 
 x32::Rep rows[] = {
-    {0xC38470, "auto_mixed", "function_C38470", GAME_MEMBER(function_C38470)},
+    {EXE_ROW(fn::motion::shapeCall2), "auto_mixed", "function_C38470", GAME_MEMBER(function_C38470)},
 };
 const bool installed = install(rows);
 }  // namespace

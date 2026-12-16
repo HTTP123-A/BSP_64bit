@@ -2,6 +2,7 @@
 // Linked by fn_tools/ora/mybuild.py with the memory image of the oracle, without its made-up cases:  python mybuild.py WORKTREE test.exe
 #pragma once
 #include "../../own/shared/containers.h"
+#include "../../own/exe/addresses.h"
 #include <cstdio>
 #include <functional>
 #include <string>

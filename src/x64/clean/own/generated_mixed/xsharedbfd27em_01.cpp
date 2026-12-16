@@ -16,14 +16,14 @@ void enter_BFD27E(Cpu& c) {
     memory<u32>(ebp - 0x1C) = eax;
     if (memory<u32>(ebp - 0x20) != 0) goto atBFD293;
     push(c, eax);
-    enter(c, esp, 0xBFBDCCu, 0xBFD293u);
+    enter(c, esp, game::exe::fn::other::fn_BFBDCC, game::exe::fn::shared::fn_BFD27E + 0x15);
 atBFD293:
-    enter(c, esp, 0xBFBDECu, 0xBFD298u);
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;
+    enter(c, esp, game::exe::fn::other::fn_BFBDEC, game::exe::fn::shared::fn_BFD27E + 0x1A);
+    memory<u32>(ebp - 4) = u32(-2);
     eax = memory<u32>(ebp - 0x1C);
     goto atBFD2B7;
 atBFD2B7:
-    enter(c, esp, 0xC07C45u, 0xBFD2BCu);  // __SEH_epilog4
+    enter(c, esp, game::exe::fn::other::SEH_epilog4, game::exe::fn::shared::fn_BFD27E + 0x3E);  // __SEH_epilog4
     c.esp = esp + 4; return;
 }
 
@@ -34,14 +34,14 @@ void enter_C06DB2(Cpu& c) {
     u32 &ebp = c.ebp;
     u32& esp = c.esp;
     esp = memory<u32>(ebp - 0x18);
-    memory<u32>(ebp - 4) = 0xFFFFFFFEu;
-    enter(c, esp, 0xC07C45u, 0xC06DC1u);  // __SEH_epilog4
+    memory<u32>(ebp - 4) = u32(-2);
+    enter(c, esp, game::exe::fn::other::SEH_epilog4, game::exe::fn::shared::fn_C06DB2 + 0xF);  // __SEH_epilog4
     c.esp = esp + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xBFD27E, "auto_mixed", "sub_BFD27E", enter_BFD27E},
-    {0xC06DB2, "auto_mixed", "sub_C06DB2", enter_C06DB2},
+    {s32(game::exe::fn::shared::fn_BFD27E), "auto_mixed", "sub_BFD27E", enter_BFD27E},
+    {s32(game::exe::fn::shared::fn_C06DB2), "auto_mixed", "sub_C06DB2", enter_C06DB2},
 };
 const bool installed = install(rows);
 }  // namespace

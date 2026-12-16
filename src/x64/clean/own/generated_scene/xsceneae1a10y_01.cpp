@@ -179,8 +179,8 @@ s32 FoliageCell_CullAndEmit(FoliageCell* self, Camera* camera, Object_9* object,
 }
 
 x32::Rep rows[] = {
-    {0xAE1A10, "auto_scene", "BushCell_CullAndEmitLod", GAME_MEMBER(BushCell_CullAndEmitLod)},
-    {0xAE47E0, "auto_scene", "FoliageCell_CullAndEmit", GAME_MEMBER(FoliageCell_CullAndEmit)},
+    {EXE_ROW(fn::models::BSP_BushCell_CullAndEmitLod), "auto_scene", "BushCell_CullAndEmitLod", GAME_MEMBER(BushCell_CullAndEmitLod)},
+    {EXE_ROW(fn::ocean::BSP_FoliageCell_CullAndEmit), "auto_scene", "FoliageCell_CullAndEmit", GAME_MEMBER(FoliageCell_CullAndEmit)},
 };
 extern "C" const x32::Fn k3a_00AE47E0 = GAME_MEMBER(FoliageCell_CullAndEmit); extern "C" void k3_00AE47E0(x32::Cpu& c) { k3a_00AE47E0(c); }   // K3 direct target
 const bool installed = install(rows);

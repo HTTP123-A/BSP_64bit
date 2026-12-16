@@ -1,5 +1,6 @@
 // texture_objects.cpp - the objects around the Direct3D textures and surfaces: making, describing, locking, letting go.
 #include "textures.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 
 namespace game {
@@ -15,7 +16,7 @@ u32 usageOf(u32 flags) {
         case 0x500: usage |= kRtPatches; break;
     }
     if ((flags & 0xF000) == 0x1000) usage |= kDynamic;
-    if ((flags & 0xFF000000) == 0x01000000) usage |= kMakeLevels;
+    if ((flags & 0xFF000000) == ::game::exe::var::render::makesSteps) usage |= kMakeLevels;
     return usage;
 }
 }  // namespace scene
@@ -23,11 +24,6 @@ u32 usageOf(u32 flags) {
 namespace {
 using namespace scene;
 using D = Direct3d;
-constexpr u32 kTableFlat = 0xD61948, kTableCube = 0xD61870, kTableVolume = 0xD618B0, kTableSurface = 0xD619A0;
-constexpr u32 kTableBase = 0xD5F1F4, kTableFlatBase = 0xD5F228, kTableCubeBase = 0xD5F280, kTableVolumeBase = 0xD5F2C0;
-constexpr u32 kTexturesMade = 0x108D6E8, kTargetTextures = 0x108DAF8, kTargetSurfaces = 0x108DAFC;                             // counters
-constexpr u32 kUnregisterTexture = 0xB27D40, kUnregisterSurface = 0xB27D60, kTakeSurface = 0xB3ED40, kMakeSurface = 0xB3F630, kDescribeSurface = 0xB3CC80;
-constexpr u32 kSaveTexture = 0xC2DFFE, kSaveSurface = 0xC2DFF8;                                                                // D3DX
 
 // ---- base
 void begin(Texture* self, u32 table, std::string_view name, Ref<void> handle, u32 flags) {
@@ -38,14 +34,14 @@ void begin(Texture* self, u32 table, std::string_view name, Ref<void> handle, u3
     self->levels = 0;
     self->format = 0;
     self->flags = flags;
-    self->number = global<u32>(kTexturesMade)++;
+    self->number = global<u32>(::game::exe::var::scene::texturesMade)++;
 }
 template <u32 TABLE> Texture* constructNamed(Texture* self, const String* name, Ref<void> handle, u32 flags) { begin(self, TABLE, name->view(), handle, flags); return self; }
 template <u32 TABLE> Texture* constructUnnamed(Texture* self, Ref<void> handle, u32 flags) { begin(self, TABLE, {}, handle, flags); return self; }
 void endBase(Texture* self) {
-    self->table = kTableBase;
+    self->table = ::game::exe::var::scene::tableBase;
     self->name.destroy();
-    call(kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 String* nameOf(Texture* self) { return &self->name; }
 
@@ -80,29 +76,29 @@ void beginFlat(FlatTexture* self, s32 fileWidth, s32 fileHeight, u32 flags) {
     describe(self, self->width, self->height);
     self->fileWidth = fileWidth;
     self->fileHeight = fileHeight;
-    if (flags & TextureFlags::kRenderTarget) ++global<s32>(kTargetTextures);
+    if (flags & TextureFlags::kRenderTarget) ++global<s32>(::game::exe::var::scene::targetTextures);
 }
 FlatTexture* constructMade(FlatTexture* self, Ref<void> handle, s32 width, s32 height, u32 flags) {                           // keeps a use of the handle
-    begin(self, kTableFlat, {}, handle, flags);
+    begin(self, ::game::exe::var::scene::tableFlat, {}, handle, flags);
     addDeviceUser(handle);
     beginFlat(self, width, height, flags);
     return self;
 }
 FlatTexture* constructLoaded(FlatTexture* self, const String* name, Ref<void> handle, s32 width, s32 height, u32 flags) {     // takes over the caller's use of the handle
-    begin(self, kTableFlat, name->view(), handle, flags);
+    begin(self, ::game::exe::var::scene::tableFlat, name->view(), handle, flags);
     beginFlat(self, width, height, flags);
     return self;
 }
 void letSurfacesGo(FlatTexture* self) { for (LevelSurface& s : self->surfaces) { letGo(s.surface.get()); s.surface.address = 0; } }
 void endFlat(FlatTexture* self) {
-    self->table = kTableFlat;
+    self->table = ::game::exe::var::scene::tableFlat;
     letGo(self->file.get());
     self->file.address = 0;
     forgetName(self);
-    call(kUnregisterTexture, renderer(), {self});
+    call(::game::exe::fn::scene::unregisterTexture, renderer(), {self});
     releaseDevice(self->device);
     letSurfacesGo(self);
-    if (self->flags & TextureFlags::kRenderTarget) --global<s32>(kTargetTextures);
+    if (self->flags & TextureFlags::kRenderTarget) --global<s32>(::game::exe::var::scene::targetTextures);
     self->surfaces.destroy();
     endBase(self);
 }
@@ -129,8 +125,8 @@ void afterReset(FlatTexture* self, Ref<void> device3d) {
     }
 }
 Surface* makeSurface(Ref<void> handle, u32 flags, bool isDepth) {
-    auto* memory = call<Surface*>(kTakeSurface, 0x108DB00);
-    return memory ? call<Surface*>(kMakeSurface, memory, {handle, flags, isDepth}) : nullptr;
+    auto* memory = call<Surface*>(::game::exe::fn::scene::takeSurface, ::game::exe::var::render::surfaces);
+    return memory ? call<Surface*>(::game::exe::fn::render::construct3, memory, {handle, flags, isDepth}) : nullptr;
 }
 // one level to draw into, with one use for the caller. Textures that survive a lost device get a new object each time
 Surface* levelSurface(FlatTexture* self, s32 level, u32) {
@@ -152,11 +148,11 @@ Surface* levelSurface(FlatTexture* self, s32 level, u32) {
 }
 bool lockLevel(Texture* self, s32 level, void* locked, const void* area, u32 flags) { device(self->device, D::kLock, {level, locked, area, flags}); return true; }
 void unlockLevel(Texture* self, s32 level) { device(self->device, D::kUnlock, {level}); }
-void saveTexture(Texture* self, const String* path, u32 fileFormat) { call(kSaveTexture, 0, {path->text(), fileFormat, self->device, 0}); }
+void saveTexture(Texture* self, const String* path, u32 fileFormat) { call(::game::exe::fn::scene::saveTexture, 0, {path->text(), fileFormat, self->device, 0}); }
 
 // ---- cube textures
 CubeTexture* constructCube(CubeTexture* self, const String* name, Ref<void> handle, u32 flags) {
-    begin(self, kTableCube, name->view(), handle, flags);
+    begin(self, ::game::exe::var::scene::tableCube, name->view(), handle, flags);
     self->width = self->height = 0;
     self->file.address = 0;
     describe(self, self->width, self->height);
@@ -164,7 +160,7 @@ CubeTexture* constructCube(CubeTexture* self, const String* name, Ref<void> hand
 }
 CubeTexture* constructMadeCube(CubeTexture* self, Ref<void> handle, u32 flags) { const String none{}; return constructCube(self, &none, handle, flags); }
 void endCube(CubeTexture* self) {
-    self->table = kTableCube;
+    self->table = ::game::exe::var::scene::tableCube;
     letGo(self->file.get());
     self->file.address = 0;
     forgetName(self);
@@ -182,7 +178,7 @@ Surface* faceSurface(CubeTexture* self, s32 level, u32 face) {
 
 // ---- volume textures
 VolumeTexture* constructVolume(VolumeTexture* self, const String* name, Ref<void> handle, u32 flags) {
-    begin(self, kTableVolume, name->view(), handle, flags);
+    begin(self, ::game::exe::var::scene::tableVolume, name->view(), handle, flags);
     self->width = self->height = self->depth = 0;
     self->file.address = 0;
     describe(self);
@@ -190,7 +186,7 @@ VolumeTexture* constructVolume(VolumeTexture* self, const String* name, Ref<void
 }
 VolumeTexture* constructMadeVolume(VolumeTexture* self, Ref<void> handle, u32 flags) { const String none{}; return constructVolume(self, &none, handle, flags); }
 void endVolume(VolumeTexture* self) {
-    self->table = kTableVolume;
+    self->table = ::game::exe::var::scene::tableVolume;
     forgetName(self);
     letGo(self->file.get());
     self->file.address = 0;
@@ -205,7 +201,7 @@ Surface* constructSurfaceEmpty(Surface* self) {
     *self = {};
     self->users = 1;
     self->scaleX = self->scaleY = 1.0f;
-    self->table = kTableSurface;
+    self->table = ::game::exe::var::scene::tableSurface;
     return self;
 }
 bool isTarget(const Surface* self) { return (self->flags & (TextureFlags::kRenderTarget | TextureFlags::kDepthSurface)) != 0; }
@@ -213,24 +209,24 @@ Surface* constructSurface(Surface* self, Ref<void> handle, u32 flags, bool isDep
     constructSurfaceEmpty(self);
     self->isDepth = isDepth;
     self->flags = flags;
-    call(kDescribeSurface, self, {handle});
-    if (isTarget(self)) ++global<s32>(kTargetSurfaces);
+    call(::game::exe::fn::scene::describeSurface, self, {handle});
+    if (isTarget(self)) ++global<s32>(::game::exe::var::scene::targetSurfaces);
     return self;
 }
 void endSurface(Surface* self) {
-    self->table = kTableSurface;
-    call(kUnregisterSurface, renderer(), {self});
+    self->table = ::game::exe::var::scene::tableSurface;
+    call(::game::exe::fn::scene::unregisterSurface, renderer(), {self});
     releaseDevice(self->device);
-    if (isTarget(self)) --global<s32>(kTargetSurfaces);
+    if (isTarget(self)) --global<s32>(::game::exe::var::scene::targetSurfaces);
     self->name.destroy();
-    call(kEndCounted, self);
+    call(::game::exe::fn::counted::end, self);
 }
 void dropSurface(Surface* self) { releaseDevice(self->device); }
 void remakeSurface(Surface* self, Ref<void> device3d) {
     constexpr int kCreateDepth = 29;
     device(device3d, self->isDepth ? kCreateDepth : D::kCreateRenderTarget, {self->width, self->height, self->format, self->multisample, 0, self->isDepth, &self->device, 0});
 }
-void saveSurface(Surface* self, const String* path, u32 fileFormat) { call(kSaveSurface, 0, {path->text(), fileFormat, self->device, 0, 0}); }
+void saveSurface(Surface* self, const String* path, u32 fileFormat) { call(::game::exe::fn::scene::saveSurface, 0, {path->text(), fileFormat, self->device, 0, 0}); }
 
 // ---- small answers
 template <int AT> u32 numberAt(const u8* self) { return *reinterpret_cast<const u32*>(self + AT); }
@@ -239,13 +235,13 @@ bool isMadeWithLevels(const Texture* self) { return (self->flags >> 25 & 1) != 0
 
 #define ROW(VA, NAME, ENTRY) {VA, "scene_textures", NAME, ENTRY},
 x32::Rep rows[] = {
-    ROW(0xB34120, "constructNamed", GAME_MEMBER(constructNamed<kTableBase>))
-    ROW(0xB34230, "constructNamed", GAME_MEMBER(constructNamed<kTableFlatBase>))
-    ROW(0xB34280, "constructNamed", GAME_MEMBER(constructNamed<kTableCubeBase>))
-    ROW(0xB342D0, "constructNamed", GAME_MEMBER(constructNamed<kTableVolumeBase>))
-    ROW(0xB33FC0, "constructUnnamed", GAME_MEMBER(constructUnnamed<kTableFlatBase>))
-    ROW(0xB34020, "constructUnnamed", GAME_MEMBER(constructUnnamed<kTableCubeBase>))
-    ROW(0xB340A0, "constructUnnamed", GAME_MEMBER(constructUnnamed<kTableVolumeBase>))
+    ROW(0xB34120, "constructNamed", GAME_MEMBER(constructNamed<::game::exe::var::scene::tableBase>))
+    ROW(0xB34230, "constructNamed", GAME_MEMBER(constructNamed<::game::exe::var::scene::tableFlatBase>))
+    ROW(0xB34280, "constructNamed", GAME_MEMBER(constructNamed<::game::exe::var::scene::tableCubeBase>))
+    ROW(0xB342D0, "constructNamed", GAME_MEMBER(constructNamed<::game::exe::var::scene::tableVolumeBase>))
+    ROW(0xB33FC0, "constructUnnamed", GAME_MEMBER(constructUnnamed<::game::exe::var::scene::tableFlatBase>))
+    ROW(0xB34020, "constructUnnamed", GAME_MEMBER(constructUnnamed<::game::exe::var::scene::tableCubeBase>))
+    ROW(0xB340A0, "constructUnnamed", GAME_MEMBER(constructUnnamed<::game::exe::var::scene::tableVolumeBase>))
     ROW(0xB33F50, "endBase", GAME_MEMBER(endBase))
     ROW(0xB33E40, "nameOf", GAME_MEMBER(nameOf))
     ROW(0xB33E90, "isMadeWithLevels", GAME_MEMBER(isMadeWithLevels))
@@ -297,6 +293,13 @@ x32::Rep rows[] = {
     ROW(0xB3CF60, "cubeKind", GAME_STDCALL(constantValue<1>))
     ROW(0xB3D080, "volumeKind", GAME_STDCALL(constantValue<2>))
 };
+extern "C" const x32::Fn k3a_00B33E40 = (GAME_MEMBER(nameOf)); extern "C" void k3_00B33E40(x32::Cpu& c) { k3a_00B33E40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B33E50 = (GAME_MEMBER(numberAt<0x14>)); extern "C" void k3_00B33E50(x32::Cpu& c) { k3a_00B33E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B33F50 = (GAME_MEMBER(endBase)); extern "C" void k3_00B33F50(x32::Cpu& c) { k3a_00B33F50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3CED0 = (GAME_MEMBER(constructCube)); extern "C" void k3_00B3CED0(x32::Cpu& c) { k3a_00B3CED0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3F450 = (GAME_MEMBER(constructSurfaceEmpty)); extern "C" void k3_00B3F450(x32::Cpu& c) { k3a_00B3F450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3F4E0 = (GAME_MEMBER(endSurface)); extern "C" void k3_00B3F4E0(x32::Cpu& c) { k3a_00B3F4E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3F930 = (GAME_MEMBER(constructLoaded)); extern "C" void k3_00B3F930(x32::Cpu& c) { k3a_00B3F930(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

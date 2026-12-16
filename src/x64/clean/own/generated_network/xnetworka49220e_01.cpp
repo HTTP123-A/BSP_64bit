@@ -37,8 +37,8 @@ void XLiveVoice_RegisterActiveLocalTalker(XLiveVoice* self) {
     self->field_114 = self->field_118;
     self->field_118 = exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8);
     if (self->field_108 == 0) callInterface(self->field_78.get(), 8, {0});
-    callInterface(self->field_78.get(), 3, {0, 0xd24a34, 1});
-    callInterface(self->field_78.get(), 4, {0, 0xd24a30, 1});
+    callInterface(self->field_78.get(), 3, {0, s32(game::exe::var::rdata::rdata_D24A34), 1});
+    callInterface(self->field_78.get(), 4, {0, s32(game::exe::var::rdata::rdata_D24A30), 1});
     self->field_108 = 1;
     self->field_6C = 0;
 }
@@ -161,7 +161,7 @@ s32 XLiveVoice_AddRemoteTalker(XLiveVoice* self, u32 arg1, s32 arg2) {
     }
     const s32 result = callInterface<s32>(self->field_78.get(), 10, {arg1, arg2, 0, 0, 0});
     if (result < 0) return result;
-    callInterface(self->field_78.get(), 5, {arg1, arg2, 0xd24a34, 1});
+    callInterface(self->field_78.get(), 5, {arg1, arg2, s32(game::exe::var::rdata::rdata_D24A34), 1});
     auto* object = as<Object_3>(advance(self->field_80.get(), s32(self->field_7C) * 56));
     object->field_0 = arg1;
     object->field_4 = arg2;
@@ -216,18 +216,18 @@ s32 XLiveVoice_SetTalkerGameMuteFlag(XLiveVoice* self, u32 arg1, s32 arg2, s32 a
 }
 
 x32::Rep rows[] = {
-    {0xA49220, "auto_network", "XLiveVoice_IsLocalTalking", GAME_MEMBER(XLiveVoice_IsLocalTalking)},
-    {0xA49270, "auto_network", "XLiveVoice_Shutdown", GAME_MEMBER(XLiveVoice_Shutdown)},
-    {0xA492D0, "auto_network", "XLiveVoice_RegisterActiveLocalTalker", GAME_MEMBER(XLiveVoice_RegisterActiveLocalTalker)},
-    {0xA49340, "auto_network", "XLiveVoice_FindRemoteTalker", GAME_MEMBER(XLiveVoice_FindRemoteTalker)},
-    {0xA493A0, "auto_network", "XLiveVoice_Destroy", GAME_MEMBER(XLiveVoice_Destroy)},
-    {0xA493C0, "auto_network", "XLiveVoice_Initialize", GAME_MEMBER(XLiveVoice_Initialize)},
-    {0xA49530, "auto_network", "XLiveVoice_Update", GAME_MEMBER(XLiveVoice_Update)},
-    {0xA495E0, "auto_network", "XLiveVoice_AddRemoteTalker", GAME_MEMBER(XLiveVoice_AddRemoteTalker)},
-    {0xA49680, "auto_network", "XLiveVoice_RemoveRemoteTalker", GAME_MEMBER(XLiveVoice_RemoveRemoteTalker)},
-    {0xA49710, "auto_network", "XLiveVoice_SetTalkerPriority", GAME_MEMBER(XLiveVoice_SetTalkerPriority)},
-    {0xA49780, "auto_network", "XLiveVoice_SetTalkerMuteListFlag", GAME_MEMBER(XLiveVoice_SetTalkerMuteListFlag)},
-    {0xA497E0, "auto_network", "XLiveVoice_SetTalkerGameMuteFlag", GAME_MEMBER(XLiveVoice_SetTalkerGameMuteFlag)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_IsLocalTalking), "auto_network", "XLiveVoice_IsLocalTalking", GAME_MEMBER(XLiveVoice_IsLocalTalking)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_Shutdown), "auto_network", "XLiveVoice_Shutdown", GAME_MEMBER(XLiveVoice_Shutdown)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_RegisterActiveLocalTalker), "auto_network", "XLiveVoice_RegisterActiveLocalTalker", GAME_MEMBER(XLiveVoice_RegisterActiveLocalTalker)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_FindRemoteTalker), "auto_network", "XLiveVoice_FindRemoteTalker", GAME_MEMBER(XLiveVoice_FindRemoteTalker)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_Destroy), "auto_network", "XLiveVoice_Destroy", GAME_MEMBER(XLiveVoice_Destroy)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_Initialize), "auto_network", "XLiveVoice_Initialize", GAME_MEMBER(XLiveVoice_Initialize)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_Update), "auto_network", "XLiveVoice_Update", GAME_MEMBER(XLiveVoice_Update)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_AddRemoteTalker), "auto_network", "XLiveVoice_AddRemoteTalker", GAME_MEMBER(XLiveVoice_AddRemoteTalker)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_RemoveRemoteTalker), "auto_network", "XLiveVoice_RemoveRemoteTalker", GAME_MEMBER(XLiveVoice_RemoveRemoteTalker)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_SetTalkerPriority), "auto_network", "XLiveVoice_SetTalkerPriority", GAME_MEMBER(XLiveVoice_SetTalkerPriority)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_SetTalkerMuteListFlag), "auto_network", "XLiveVoice_SetTalkerMuteListFlag", GAME_MEMBER(XLiveVoice_SetTalkerMuteListFlag)},
+    {EXE_ROW(fn::sound::BSP_XLiveVoice_SetTalkerGameMuteFlag), "auto_network", "XLiveVoice_SetTalkerGameMuteFlag", GAME_MEMBER(XLiveVoice_SetTalkerGameMuteFlag)},
 };
 extern "C" const x32::Fn k3a_00A49220 = GAME_MEMBER(XLiveVoice_IsLocalTalking); extern "C" void k3_00A49220(x32::Cpu& c) { k3a_00A49220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49270 = GAME_MEMBER(XLiveVoice_Shutdown); extern "C" void k3_00A49270(x32::Cpu& c) { k3a_00A49270(c); }   // K3 direct target

@@ -44,17 +44,17 @@ void SentityInitNow(BSP* self, s32 extra) {
         } while (false);
     }
     auto* buyNodeEntityPtr2 = as<Object_4>(exe::STL_list_BuyNodeEntityPtr(object_4, object_4->field_4, &local));
-    exe::STL_xlen_throw(0xF899CCu, 1);
+    exe::STL_xlen_throw(game::exe::var::entityRegistry::object, 1);
     object_4->field_4.address = addressOf(buyNodeEntityPtr2);
     buyNodeEntityPtr2->field_4->field_0.address = addressOf(buyNodeEntityPtr2);
     exe::SEntity_InitAll(u8(value), value);
     auto* child_45 = local2.field_4.get();
-    exe::StlListAssignRange(0xF899CCu, &local2, child_45->field_0, &local2, child_45, local);
+    exe::StlListAssignRange(game::exe::var::entityRegistry::object, &local2, child_45->field_0, &local2, child_45, local);
     exe::STL_PodList_Destruct(&local2);
 }
 
 x32::Rep rows[] = {
-    {0x927610, "auto_script", "SentityInitNow", GAME_REGISTERS(SentityInitNow)},
+    {EXE_ROW(fn::script::initNowCall), "auto_script", "SentityInitNow", GAME_REGISTERS(SentityInitNow)},
 };
 extern "C" const x32::Fn k3a_00927610 = GAME_REGISTERS(SentityInitNow); extern "C" void k3_00927610(x32::Cpu& c) { k3a_00927610(c); }   // K3 direct target
 const bool installed = install(rows);

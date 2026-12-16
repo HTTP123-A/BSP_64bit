@@ -21,7 +21,7 @@ void scoreBroadside(RingSlot* slot, float heading) {
 bool canSeeTarget(const GunRing* ring) {
     Gunnery* gunnery = fighting(ring->ship())->gunnery.get();
     const Vec3& goal = ring->brain->goal;
-    return targetOf(ring) ? callVia<bool>(k3_00864FD0, 0x864FD0, gunnery, {targetOf(ring)}) : call<bool>(0x864BA0, gunnery, {goal.x, goal.y, goal.z});
+    return targetOf(ring) ? callVia<bool>(k3_00864FD0, ::game::exe::fn::ai::canSeeTargetCall, gunnery, {targetOf(ring)}) : call<bool>(::game::exe::fn::unitGunneryVisibility::traceLineOfSightJump, gunnery, {goal.x, goal.y, goal.z});
 }
 void rateGuns(GunRing* ring) {
     ring->ownFire.unknown18 = 20.0f;
@@ -67,10 +67,10 @@ Span captureSpan(const GunRing* ring) {
 float bestGunRange(const GunRing* ring) {                                    // where the own guns win most against the enemy's
     constexpr float kFirst = 50.0f, kStep = 25.0f;
     constexpr s32 kSteps = 119;
-    float best = callFloatVia(k3_00952530, 0x952530, &ring->enemyCurve) + 300.0f, least = std::numeric_limits<float>::max();
-    const float peak = callFloatVia(k3_009523C0, 0x9523C0, &ring->ownCurve);
+    float best = callFloatVia(k3_00952530, ::game::exe::fn::shipAi::rangeCurveEffectiveRange, &ring->enemyCurve) + 300.0f, least = std::numeric_limits<float>::max();
+    const float peak = callFloatVia(k3_009523C0, ::game::exe::fn::shipAi::rangeCurvePeak, &ring->ownCurve);
     for (s32 i = 0; i < kSteps; ++i) {
-        const float distance = kFirst + kStep * static_cast<float>(i), own = callFloat(0x955A40, &ring->ownCurve, {distance}), enemy = callFloat(0x955A40, &ring->enemyCurve, {distance});
+        const float distance = kFirst + kStep * static_cast<float>(i), own = callFloat(::game::exe::fn::shipAi::rangeCurveSample, &ring->ownCurve, {distance}), enemy = callFloat(::game::exe::fn::shipAi::rangeCurveSample, &ring->enemyCurve, {distance});
         if (own <= 0.0f) continue;
         const float price = std::max(enemy, 1.0f) * (ring->ownFire.unknown08 / own) * ramp(own / peak, 0.0f, 2.0f, 1.0f, 1.0f);
         if (price > least) continue;
@@ -81,7 +81,7 @@ float bestGunRange(const GunRing* ring) {                                    // 
 }
 bool rams(const GunRing* ring) {                                             // ? no distance at all
     if (ring->kind == kUnknownFight1 || ring->kind == kUnknownFight3) return true;
-    return targetOf(ring) && isKind(targetOf(ring), static_cast<UnitKind>(kSubmarine)) && !callVia<bool>(k3_00827F70, 0x827F70, ring->brain->type);
+    return targetOf(ring) && isKind(targetOf(ring), static_cast<UnitKind>(kSubmarine)) && !callVia<bool>(k3_00827F70, ::game::exe::fn::mission::isSmallBoat, ring->brain->type);
 }
 void chooseRange(GunRing* ring) {
     if (ring->passesRight && ring->passesLeft) ring->range = -1000.0f;
@@ -122,14 +122,14 @@ void addThreat(GunRing* ring, const Unit* unit) {
     for (const Ref<Threat>& threat : ring->threats) if (threat->unit.get() == unit) return;
     Ref<Threat> threat;
     setRef(threat, static_cast<Threat*>(allocate(sizeof(Threat))));
-    callVia<u32>(k3_009E8360, 0x9E8360, threat, {unit});
+    callVia<u32>(k3_009E8360, ::game::exe::fn::shipAi::trafficRecordConstruct, threat, {unit});
     ring->threats.append(threat);
 }
 void findThreats(GunRing* ring) {
     constexpr s32 kFighter = 5;                                              // ? ships and bases
     constexpr float kMargin = 200.0f;
     const Point place = mapPoint(positionOf(ring->ship()));
-    for (const Contact* contact = call<const Recon*>(0x8053C0, ring->ship()->side)->contacts.get(); contact; contact = contact->next.get()) {
+    for (const Contact* contact = call<const Recon*>(::game::exe::fn::entity::knowledgeOf, ring->ship()->side)->contacts.get(); contact; contact = contact->next.get()) {
         const Unit* unit = contact->record->unit.get();
         if (!unit || !isKind(unit, static_cast<UnitKind>(kFighter)) || unit == targetOf(ring)) continue;
         const float reach = fighting(unit)->range + kMargin;
@@ -177,8 +177,8 @@ void scoreGuns(GunRing* ring) {
 void scoreDistance(GunRing* ring) {
     const Ship* ship = ring->ship();
     chooseRange(ring);
-    const float reach = std::max(callFloat(0x811A30, ship, {1.0f}) * 1.5f, 250.0f);
-    if (ring->ownFire.hasTorpedoes && ring->ownFire.torpedoRange > 0.0f && callVia<s32>(k3_0080DF40, 0x80DF40, ship) > 0) ring->range = std::min(ring->range, ring->ownFire.torpedoRange - reach);
+    const float reach = std::max(callFloat(::game::exe::fn::unit::turnCircleRadiusAtThrottle, ship, {1.0f}) * 1.5f, 250.0f);
+    if (ring->ownFire.hasTorpedoes && ring->ownFire.torpedoRange > 0.0f && callVia<s32>(k3_0080DF40, ::game::exe::fn::unitInstance::readyTorpedoBarrels, ship) > 0) ring->range = std::min(ring->range, ring->ownFire.torpedoRange - reach);
     float over = (ring->distance - ring->range) / reach;                     // 1 = one turning circle too far
     if (ring->hasLongGuns) over += over < 0.0f ? -1.25f : 1.25f;
     RangeAim aim{0.0f, ramp(std::fabs(over), 0.3f, 0.436332315f, 1.3f, 0.0f), ring->wayHeading, ring->skill().distance};

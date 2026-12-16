@@ -380,18 +380,18 @@ bool NetworkConsoleSend_EnqueuePacket(NetworkConsoleSend* self, s32 arg1, Object
 }
 
 x32::Rep rows[] = {
-    {0xA3BAA0, "auto_network", "NetworkConsoleSend_ActivateFirstFreeChannel", GAME_MEMBER(NetworkConsoleSend_ActivateFirstFreeChannel)},
-    {0xA3BB30, "auto_network", "NetworkConsoleSend_FindChannelByIpv4", GAME_MEMBER(NetworkConsoleSend_FindChannelByIpv4)},
-    {0xA3BBB0, "auto_network", "NetworkConsoleSend_RequestDisconnectByIpv4", GAME_MEMBER(NetworkConsoleSend_RequestDisconnectByIpv4)},
-    {0xA3BC60, "auto_network", "NetworkConsoleSend_RemoveChannelByIpv4", GAME_MEMBER(NetworkConsoleSend_RemoveChannelByIpv4)},
-    {0xA3BD20, "auto_network", "NetworkConsoleSend_GetAverageLatencyByIpv4", GAME_MEMBER(NetworkConsoleSend_GetAverageLatencyByIpv4)},
-    {0xA3BDA0, "auto_network", "NetworkConsoleSend_EstimateLatencyByIpv4", GAME_MEMBER(NetworkConsoleSend_EstimateLatencyByIpv4)},
-    {0xA3BE60, "auto_network", "NetworkConsoleSend_GetProfileValueByIpv4", GAME_MEMBER(NetworkConsoleSend_GetProfileValueByIpv4)},
-    {0xA3BEE0, "auto_network", "NetworkConsoleSend_GetPendingCountByIpv4", GAME_MEMBER(NetworkConsoleSend_GetPendingCountByIpv4)},
-    {0xA3BF50, "auto_network", "NetworkConsoleSend_SecondsSinceChannelTimeByIpv4", GAME_MEMBER(NetworkConsoleSend_SecondsSinceChannelTimeByIpv4)},
-    {0xA3C080, "auto_network", "NetworkConsoleSend_RecvFromLocked", GAME_MEMBER(NetworkConsoleSend_RecvFromLocked)},
-    {0xA3C140, "auto_network", "NetworkConsoleSend_SendToLocked", GAME_MEMBER(NetworkConsoleSend_SendToLocked)},
-    {0xA3C1A0, "auto_network", "NetworkConsoleSend_EnqueuePacket", GAME_MEMBER(NetworkConsoleSend_EnqueuePacket)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_ActivateFirstFreeChannel), "auto_network", "NetworkConsoleSend_ActivateFirstFreeChannel", GAME_MEMBER(NetworkConsoleSend_ActivateFirstFreeChannel)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_FindChannelByIpv4), "auto_network", "NetworkConsoleSend_FindChannelByIpv4", GAME_MEMBER(NetworkConsoleSend_FindChannelByIpv4)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RequestDisconnectByIpv4), "auto_network", "NetworkConsoleSend_RequestDisconnectByIpv4", GAME_MEMBER(NetworkConsoleSend_RequestDisconnectByIpv4)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RemoveChannelByIpv4), "auto_network", "NetworkConsoleSend_RemoveChannelByIpv4", GAME_MEMBER(NetworkConsoleSend_RemoveChannelByIpv4)},
+    {EXE_ROW(fn::network::NetworkConsoleSend_GetAverageLatencyByIpv4), "auto_network", "NetworkConsoleSend_GetAverageLatencyByIpv4", GAME_MEMBER(NetworkConsoleSend_GetAverageLatencyByIpv4)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_EstimateLatencyByIpv4), "auto_network", "NetworkConsoleSend_EstimateLatencyByIpv4", GAME_MEMBER(NetworkConsoleSend_EstimateLatencyByIpv4)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_GetProfileValueByIpv4), "auto_network", "NetworkConsoleSend_GetProfileValueByIpv4", GAME_MEMBER(NetworkConsoleSend_GetProfileValueByIpv4)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_GetPendingCountByIpv4), "auto_network", "NetworkConsoleSend_GetPendingCountByIpv4", GAME_MEMBER(NetworkConsoleSend_GetPendingCountByIpv4)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_SecondsSinceChannelTimeBy), "auto_network", "NetworkConsoleSend_SecondsSinceChannelTimeByIpv4", GAME_MEMBER(NetworkConsoleSend_SecondsSinceChannelTimeByIpv4)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RecvFromLocked), "auto_network", "NetworkConsoleSend_RecvFromLocked", GAME_MEMBER(NetworkConsoleSend_RecvFromLocked)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_SendToLocked), "auto_network", "NetworkConsoleSend_SendToLocked", GAME_MEMBER(NetworkConsoleSend_SendToLocked)},
+    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_EnqueuePacket), "auto_network", "NetworkConsoleSend_EnqueuePacket", GAME_MEMBER(NetworkConsoleSend_EnqueuePacket)},
 };
 extern "C" const x32::Fn k3a_00A3BB30 = GAME_MEMBER(NetworkConsoleSend_FindChannelByIpv4); extern "C" void k3_00A3BB30(x32::Cpu& c) { k3a_00A3BB30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BBB0 = GAME_MEMBER(NetworkConsoleSend_RequestDisconnectByIpv4); extern "C" void k3_00A3BBB0(x32::Cpu& c) { k3a_00A3BBB0(c); }   // K3 direct target

@@ -5,39 +5,39 @@
 #include "xmenu4fe870f_types.h"
 
 namespace game::xmenu4fe870f {
-constexpr u32 kFunction_FrontEnd_ReadNavigationActions = 0x4F90D0;
-constexpr u32 kText_Bonus_Text = 0xCEB2F8;   // "Bonus_Text"
-constexpr u32 kText_Changeable_Text = 0xCEB304;   // "Changeable_Text"
-constexpr u32 kText_Difficulty_Listbox = 0xCEB320;   // "Difficulty_Listbox"
-constexpr u32 kText_Fixed_Text = 0xCEB314;   // "Fixed_Text"
-constexpr u32 kText_INFO_box_Group = 0xCEB220;   // "INFO_box_Group"
-constexpr u32 kText_MainOOB_Listbox = 0xCEB344;   // "MainOOB_Listbox"
-constexpr u32 kText_Main_Listbox = 0xCEB334;   // "Main_Listbox"
-constexpr u32 kText_achievment_Group = 0xCEB2C4;   // "achievment_Group"
-constexpr u32 kText_arrow_botton_scroll_Icon = 0xCEB1B8;   // "arrow_botton_scroll_Icon"
-constexpr u32 kText_arrow_left_Icon = 0xCEB278;   // "arrow_left_Icon"
-constexpr u32 kText_arrow_right_Icon = 0xCEB264;   // "arrow_right_Icon"
-constexpr u32 kText_arrow_top_scroll_Icon = 0xCEB1D4;   // "arrow_top_scroll_Icon"
-constexpr u32 kText_background_Group = 0xCEB230;   // "background_Group"
-constexpr u32 kText_content_main_Text = 0xCEB1EC;   // "content_main_Text"
-constexpr u32 kText_hajnal_Group = 0xCEB2E8;   // "hajnal_Group"
-constexpr u32 kText_homaly_Clipbox = 0xCEB354;   // "homaly_Clipbox"
-constexpr u32 kText_left_big_Icon = 0xCEB254;   // "left_big_Icon"
-constexpr u32 kText_movies_Group = 0xCEB2B4;   // "movies_Group"
-constexpr u32 kText_noseart_Group = 0xCEB288;   // "noseart_Group"
-constexpr u32 kText_powerups_Group = 0xCEB2D8;   // "powerups_Group"
-constexpr u32 kText_right_big_Icon = 0xCEB244;   // "right_big_Icon"
-constexpr u32 kText_test_Clipbox = 0xCEB210;   // "test_Clipbox"
-constexpr u32 kText_textbox_Group = 0xCEB200;   // "textbox_Group"
-constexpr u32 kText_textx_scroll_Framebox = 0xCEB1A0;   // "textx_scroll_Framebox"
-constexpr u32 kText_tutorial_Group = 0xCEB2A4;   // "tutorial_Group"
-constexpr u32 kText_units_Group = 0xCEB298;   // "units_Group"
+constexpr u32 kFunction_FrontEnd_ReadNavigationActions = game::exe::fn::other::BSP_FrontEnd_ReadNavigationActions;
+constexpr u32 kText_Bonus_Text = game::exe::var::text::Bonus_Text;   // "Bonus_Text"
+constexpr u32 kText_Changeable_Text = game::exe::var::text::Changeable_Text;   // "Changeable_Text"
+constexpr u32 kText_Difficulty_Listbox = game::exe::var::text::Difficulty_Listbox;   // "Difficulty_Listbox"
+constexpr u32 kText_Fixed_Text = game::exe::var::text::Fixed_Text;   // "Fixed_Text"
+constexpr u32 kText_INFO_box_Group = game::exe::var::text::INFO_box_Group;   // "INFO_box_Group"
+constexpr u32 kText_MainOOB_Listbox = game::exe::var::text::MainOOB_Listbox;   // "MainOOB_Listbox"
+constexpr u32 kText_Main_Listbox = game::exe::var::text::Main_Listbox;   // "Main_Listbox"
+constexpr u32 kText_achievment_Group = game::exe::var::text::achievment_Group;   // "achievment_Group"
+constexpr u32 kText_arrow_botton_scroll_Icon = game::exe::var::text::arrow_botton_scroll_Icon;   // "arrow_botton_scroll_Icon"
+constexpr u32 kText_arrow_left_Icon = game::exe::var::text::arrow_left_Icon;   // "arrow_left_Icon"
+constexpr u32 kText_arrow_right_Icon = game::exe::var::text::arrow_right_Icon;   // "arrow_right_Icon"
+constexpr u32 kText_arrow_top_scroll_Icon = game::exe::var::text::arrow_top_scroll_Icon;   // "arrow_top_scroll_Icon"
+constexpr u32 kText_background_Group = game::exe::var::text::background_Group;   // "background_Group"
+constexpr u32 kText_content_main_Text = game::exe::var::text::content_main_Text;   // "content_main_Text"
+constexpr u32 kText_hajnal_Group = game::exe::var::text::hajnal_Group;   // "hajnal_Group"
+constexpr u32 kText_homaly_Clipbox = game::exe::var::text::homaly_Clipbox;   // "homaly_Clipbox"
+constexpr u32 kText_left_big_Icon = game::exe::var::text::left_big_Icon;   // "left_big_Icon"
+constexpr u32 kText_movies_Group = game::exe::var::text::movies_Group;   // "movies_Group"
+constexpr u32 kText_noseart_Group = game::exe::var::text::noseart_Group;   // "noseart_Group"
+constexpr u32 kText_powerups_Group = game::exe::var::text::powerups_Group;   // "powerups_Group"
+constexpr u32 kText_right_big_Icon = game::exe::var::text::right_big_Icon;   // "right_big_Icon"
+constexpr u32 kText_test_Clipbox = game::exe::var::text::test_Clipbox;   // "test_Clipbox"
+constexpr u32 kText_textbox_Group = game::exe::var::text::textbox_Group;   // "textbox_Group"
+constexpr u32 kText_textx_scroll_Framebox = game::exe::var::text::textx_scroll_Framebox;   // "textx_scroll_Framebox"
+constexpr u32 kText_tutorial_Group = game::exe::var::text::tutorial_Group;   // "tutorial_Group"
+constexpr u32 kText_units_Group = game::exe::var::text::units_Group;   // "units_Group"
 namespace exe {
-inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, 0xA9AC40, self, {a1}); }
-inline s32 GuiListbox_SetInputFilter(Word self, Word a1) { return callVia<s32>(k3_00A9AC70, 0xA9AC70, self, {a1}); }
-inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, 0xAA6BC0, self, {a1, a2}); }
-inline GuiListbox* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiListbox*>(0xAA7E00, self, {a1, a2}); }
-inline s32 GuiScroller_AttachScrollBar(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00683380, 0x683380, self, {a1, a2, a3, a4}); }
-inline s32 GuiScroller_AttachContent(Word self, Word a1) { return callVia<s32>(k3_00683790, 0x683790, self, {a1}); }
+inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, game::exe::fn::hud::BSP_GuiListbox_SetListener, self, {a1}); }
+inline s32 GuiListbox_SetInputFilter(Word self, Word a1) { return callVia<s32>(k3_00A9AC70, game::exe::fn::camera::BSP_GuiListbox_SetInputFilter, self, {a1}); }
+inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, game::exe::fn::menu::setListener, self, {a1, a2}); }
+inline GuiListbox* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiListbox*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiScroller_AttachScrollBar(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00683380, game::exe::fn::hud::BSP_GuiScroller_AttachScrollBar, self, {a1, a2, a3, a4}); }
+inline s32 GuiScroller_AttachContent(Word self, Word a1) { return callVia<s32>(k3_00683790, game::exe::fn::hud::BSP_GuiScroller_AttachContent, self, {a1}); }
 }
 }

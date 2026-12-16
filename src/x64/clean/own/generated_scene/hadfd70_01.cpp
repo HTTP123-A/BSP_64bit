@@ -18,7 +18,7 @@ void TerrainTile_ReadU16Block(TerrainTile* self, s32 node) {
 }
 
 x32::Rep rows[] = {
-    {0xADFD70, "auto_scene", "TerrainTile_ReadU16Block", GAME_MEMBER(TerrainTile_ReadU16Block)},
+    {EXE_ROW(fn::ocean::BSP_TerrainTile_ReadU16Block), "auto_scene", "TerrainTile_ReadU16Block", GAME_MEMBER(TerrainTile_ReadU16Block)},
 };
 extern "C" const x32::Fn k3a_00ADFD70 = GAME_MEMBER(TerrainTile_ReadU16Block); extern "C" void k3_00ADFD70(x32::Cpu& c) { k3a_00ADFD70(c); }   // K3 direct target
 const bool installed = install(rows);

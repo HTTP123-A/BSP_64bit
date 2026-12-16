@@ -5,16 +5,16 @@
 #include "xsharedcd7d00_lc4_types.h"
 
 namespace game::xsharedcd7d00_lc4 {
-constexpr u32 kFunction_CE0D90 = 0xCE0D90;
-constexpr u32 kText_cMesh = 0xD62D58;   // "cMesh"
-inline u8& g_108FFE8 = global<u8>(0x108FFE8);
-inline s32& g_108FFEC = global<s32>(0x108FFEC);
-inline s32& g_108FFF0 = global<s32>(0x108FFF0);
-inline s32& g_108FFF4 = global<s32>(0x108FFF4);
-inline s32& g_109DB84 = global<s32>(0x109DB84);
+constexpr u32 kFunction_CE0D90 = game::exe::fn::shared::fn_CE0D90;
+constexpr u32 kText_cMesh = game::exe::var::text::cMesh;   // "cMesh"
+inline u8& g_108FFE8 = global<u8>(game::exe::var::data::data_108FFE8);
+inline s32& g_108FFEC = global<s32>(game::exe::var::data::data_108FFEC);
+inline s32& g_108FFF0 = global<s32>(game::exe::var::data::data_108FFF0);
+inline s32& g_108FFF4 = global<s32>(game::exe::var::data::data_108FFF4);
+inline s32& g_109DB84 = global<s32>(game::exe::var::scene::rootTypeId);
 namespace exe {
-inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, 0xBEA780, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline Object_1* TypeId_GetCounterSingleton(Word self) { return callVia<Object_1*>(k3_006FAC20, 0x6FAC20, self); }
+inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, game::exe::fn::scene::rootType, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
+inline Object_1* TypeId_GetCounterSingleton(Word self) { return callVia<Object_1*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }
 }

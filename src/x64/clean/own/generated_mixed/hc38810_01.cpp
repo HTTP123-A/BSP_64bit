@@ -20,7 +20,7 @@ Exact* function_C38810(CylinderShape_Dyn* self, Exact* out, const Exact* directi
 }
 
 x32::Rep rows[] = {
-    {0xC38810, "auto_mixed", "function_C38810", GAME_MEMBER(function_C38810)},
+    {EXE_ROW(fn::motion::shapeCall3), "auto_mixed", "function_C38810", GAME_MEMBER(function_C38810)},
 };
 const bool installed = install(rows);
 }  // namespace

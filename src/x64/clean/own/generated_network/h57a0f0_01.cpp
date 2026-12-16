@@ -60,7 +60,7 @@ void MultiSessionBrowserScreen_SetPage(MultiSessionBrowserScreen* self, s32 arg1
             }
         } while (false);
         if (!leave) {
-            callVirtual(g_F8A2FC.get(), 34, {0xE08700u});
+            callVirtual(g_F8A2FC.get(), 34, {game::exe::var::data::data_E08700});
             value = 0x1000000u;
         }
         self->field_270 = 2.5f;
@@ -68,11 +68,11 @@ void MultiSessionBrowserScreen_SetPage(MultiSessionBrowserScreen* self, s32 arg1
         exe::function_56AC40(&self->field_278);
         if (value >> 24 == 0u || self->field_265 != 0) return;
         exe::FrontEndScreen_MarkVisibleAndRefresh(g_E19698);
-        exe::NativeString_Assign(advance(&string, 32), 0xce3a0c);
-        exe::NativeString_Assign(advance(&string, 24), 0xce3a0c);
-        exe::NativeString_Assign(advance(&string, 16), 0xce3a0c);
-        exe::NativeString_Assign(advance(&string, 8), 0xce3a0c);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 32), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(advance(&string, 24), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(advance(&string, 16), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(advance(&string, 8), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* mainMenuCommandBar = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, 0, &string, 1, 0, advance(&string, 8), 1, 0, advance(&string, 16), 1, 0, advance(&string, 24), 1, 0, advance(&string, 32), 1);
         exe::NativeString_DestroyStorage(&string);
@@ -125,11 +125,11 @@ void MultiSessionBrowserScreen_SetPage(MultiSessionBrowserScreen* self, s32 arg1
         self->field_284 = 0.0f;
         exe::MultiSessionBrowserScreen_RefreshRowDetails(self);
         exe::FrontEndScreen_MarkVisibleAndRefresh(g_E19698);
-        exe::NativeString_Assign(advance(&string, 72), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 72), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string, 64), kText_globals_back);
-        exe::NativeString_Assign(advance(&string, 56), 0xce3a0c);
-        exe::NativeString_Assign(advance(&string, 48), 0xce3a0c);
-        exe::NativeString_Assign(advance(&string, 40), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string, 56), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(advance(&string, 48), s32(game::exe::var::strings::empty));
+        exe::NativeString_Assign(advance(&string, 40), s32(game::exe::var::strings::empty));
         auto* mainMenuCommandBar2 = g_E1930C.get();
         exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar2, 0, advance(&string, 40), 1, 0, advance(&string, 48), 1, 0, advance(&string, 56), 1, -93, advance(&string, 64), 2, 0, advance(&string, 72), 1);
         exe::NativeString_DestroyStorage(advance(&string, 40));
@@ -142,7 +142,7 @@ void MultiSessionBrowserScreen_SetPage(MultiSessionBrowserScreen* self, s32 arg1
 }
 
 x32::Rep rows[] = {
-    {0x57A0F0, "auto_network", "MultiSessionBrowserScreen_SetPage", GAME_MEMBER(MultiSessionBrowserScreen_SetPage)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_SetPage), "auto_network", "MultiSessionBrowserScreen_SetPage", GAME_MEMBER(MultiSessionBrowserScreen_SetPage)},
 };
 const bool installed = install(rows);
 }  // namespace

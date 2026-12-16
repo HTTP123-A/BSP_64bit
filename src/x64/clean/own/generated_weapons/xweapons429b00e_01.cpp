@@ -141,12 +141,12 @@ ObserverRef* ObserverRef_Set(ObserverRef* self, Observer* object) {
 }
 
 x32::Rep rows[] = {
-    {0x429B00, "auto_weapons", "VoiceDataPayload_WriteBits", GAME_MEMBER(VoiceDataPayload_WriteBits)},
-    {0x429E50, "auto_weapons", "function_429E50", GAME_MEMBER(function_429E50)},
-    {0x429EB0, "auto_weapons", "function_429EB0", GAME_MEMBER(function_429EB0)},
-    {0x42A380, "auto_weapons", "function_42A380", GAME_MEMBER(function_42A380)},
-    {0x42A480, "auto_weapons", "VoiceDataPayload_ReadBits", GAME_MEMBER(VoiceDataPayload_ReadBits)},
-    {0x42ECA0, "auto_weapons", "ObserverRef_Set", GAME_MEMBER(ObserverRef_Set)},
+    {EXE_ROW(fn::weapons::BSP_VoiceDataPayload_WriteBits), "auto_weapons", "VoiceDataPayload_WriteBits", GAME_MEMBER(VoiceDataPayload_WriteBits)},
+    {EXE_ROW(fn::weapons::fn_429E50), "auto_weapons", "function_429E50", GAME_MEMBER(function_429E50)},
+    {EXE_ROW(fn::weapons::fn_429EB0), "auto_weapons", "function_429EB0", GAME_MEMBER(function_429EB0)},
+    {EXE_ROW(fn::weapons::fn_42A380), "auto_weapons", "function_42A380", GAME_MEMBER(function_42A380)},
+    {EXE_ROW(fn::weapons::BSP_VoiceDataPayload_ReadBits), "auto_weapons", "VoiceDataPayload_ReadBits", GAME_MEMBER(VoiceDataPayload_ReadBits)},
+    {EXE_ROW(fn::other::BSP_ObserverRef_Set_0042ECA0), "auto_weapons", "ObserverRef_Set", GAME_MEMBER(ObserverRef_Set)},
 };
 extern "C" const x32::Fn k3a_00429B00 = GAME_MEMBER(VoiceDataPayload_WriteBits); extern "C" void k3_00429B00(x32::Cpu& c) { k3a_00429B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00429E50 = GAME_MEMBER(function_429E50); extern "C" void k3_00429E50(x32::Cpu& c) { k3a_00429E50(c); }   // K3 direct target

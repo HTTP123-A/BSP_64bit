@@ -168,14 +168,7 @@ Level* resizeLevel(Level* self, s32 width, s32 height);
 void renderHeights(HeightGenerator* self, Texture* waves, Camera* eye);
 void addCoverage(WaveField* self, Node* owner, Node* node);
 
-namespace calls {
-using namespace render::calls;
-inline constexpr u32 kNow = 0x1090494, kQuality = 0xE130BC, kSharpness = 0xE14454, kSharpnessToo = 0xE144E8, kLightning = 0x10909B4;
-inline constexpr u32 kBuildSpectrum = 0xB95750, kRayToSea = 0xB99C80, kProjector = 0xB9AE00, kReflections = 0xB9F0A0, kToSmallFloats = 0xC2DFCE, kUseSmallPicture = 0xB0D160;
-inline constexpr u32 kFillPasses = 0xBA7530, kFieldBase = 0xBA1400, kFieldPictures = 0xBA5610;
-inline constexpr u32 kRandom = 0xBA2C20, kRandomState = 0xE130C0, kPackColour = 0x4FB850;
-inline constexpr u32 kFirstSettingsDust = 0x4C62A0, kFirstSettingsBeams = 0x4C63E0;
-}  // namespace calls
+
 }  // namespace game::ocean
 
 namespace game {

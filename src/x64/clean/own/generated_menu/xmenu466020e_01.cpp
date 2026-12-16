@@ -32,7 +32,7 @@ MovieAction* MovieAction_BlackOut_Construct(MovieAction* self, float x1) {
 // 4660B0
 void MovieAction_BlackOut_Run(MovieAction* self, u32) {
     String string{};
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::HudNarrativeScreen_ArmBlackoutFade(g_E198C4->hudNarrativeScreen_A4, self->num, self->field_24, &string);
     string.destroy();
 }
@@ -103,18 +103,18 @@ void AllocatorList_TrimAll() {
 }
 
 x32::Rep rows[] = {
-    {0x466020, "auto_menu", "MovieAction_FOV_Construct", GAME_MEMBER(MovieAction_FOV_Construct)},
-    {0x466050, "auto_menu", "MovieAction_FOVNow_Construct", GAME_MEMBER(MovieAction_FOVNow_Construct)},
-    {0x466080, "auto_menu", "MovieAction_BlackOut_Construct", GAME_MEMBER(MovieAction_BlackOut_Construct)},
-    {0x4660B0, "auto_menu", "MovieAction_BlackOut_Run", GAME_MEMBER(MovieAction_BlackOut_Run)},
-    {0x4661C0, "auto_menu", "MovieAction_DontMove_Construct", GAME_MEMBER(MovieAction_DontMove_Construct)},
-    {0x4661F0, "auto_menu", "MovieAction_SetGear_Construct", GAME_MEMBER(MovieAction_SetGear_Construct)},
-    {0x466220, "auto_menu", "MovieAction_CameraShake_Construct", GAME_MEMBER(MovieAction_CameraShake_Construct)},
-    {0x466250, "auto_menu", "MovieAction_Binocular_Construct", GAME_MEMBER(MovieAction_Binocular_Construct)},
-    {0x466280, "auto_menu", "MovieAction_TakeOffHack_Construct", GAME_MEMBER(MovieAction_TakeOffHack_Construct)},
-    {0x4662E0, "auto_menu", "MovieAction_MoveToPoint_Construct", GAME_MEMBER(MovieAction_MoveToPoint_Construct)},
-    {0x466310, "auto_menu", "MovieAction_WideBlackBars_Construct", GAME_MEMBER(MovieAction_WideBlackBars_Construct)},
-    {0x4B46B0, "auto_menu", "AllocatorList_TrimAll", GAME_STDCALL(AllocatorList_TrimAll)},
+    {EXE_ROW(fn::other::BSP_MovieAction_FOV_Construct), "auto_menu", "MovieAction_FOV_Construct", GAME_MEMBER(MovieAction_FOV_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_FOVNow_Construct), "auto_menu", "MovieAction_FOVNow_Construct", GAME_MEMBER(MovieAction_FOVNow_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_BlackOut_Construct), "auto_menu", "MovieAction_BlackOut_Construct", GAME_MEMBER(MovieAction_BlackOut_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_BlackOut_Run), "auto_menu", "MovieAction_BlackOut_Run", GAME_MEMBER(MovieAction_BlackOut_Run)},
+    {EXE_ROW(fn::menu::MovieAction_DontMove_Construct), "auto_menu", "MovieAction_DontMove_Construct", GAME_MEMBER(MovieAction_DontMove_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_SetGear_Construct), "auto_menu", "MovieAction_SetGear_Construct", GAME_MEMBER(MovieAction_SetGear_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_CameraShake_Construct), "auto_menu", "MovieAction_CameraShake_Construct", GAME_MEMBER(MovieAction_CameraShake_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_Binocular_Construct), "auto_menu", "MovieAction_Binocular_Construct", GAME_MEMBER(MovieAction_Binocular_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_TakeOffHack_Construct), "auto_menu", "MovieAction_TakeOffHack_Construct", GAME_MEMBER(MovieAction_TakeOffHack_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_MoveToPoint_Construct), "auto_menu", "MovieAction_MoveToPoint_Construct", GAME_MEMBER(MovieAction_MoveToPoint_Construct)},
+    {EXE_ROW(fn::menu::MovieAction_WideBlackBars_Construct), "auto_menu", "MovieAction_WideBlackBars_Construct", GAME_MEMBER(MovieAction_WideBlackBars_Construct)},
+    {EXE_ROW(fn::other::BSP_AllocatorList_TrimAll), "auto_menu", "AllocatorList_TrimAll", GAME_STDCALL(AllocatorList_TrimAll)},
 };
 extern "C" const x32::Fn k3a_004B46B0 = GAME_STDCALL(AllocatorList_TrimAll); extern "C" void k3_004B46B0(x32::Cpu& c) { k3a_004B46B0(c); }   // K3 direct target
 const bool installed = install(rows);

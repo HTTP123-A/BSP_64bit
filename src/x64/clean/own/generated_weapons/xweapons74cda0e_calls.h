@@ -5,11 +5,11 @@
 #include "xweapons74cda0e_types.h"
 
 namespace game::xweapons74cda0e {
-constexpr u32 kTable_FiringGunRegistry = 0xD05A80;   // table of functions
+constexpr u32 kTable_FiringGunRegistry = game::exe::var::rdata::rdata_D05A80;   // table of functions
 namespace exe {
-inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, 0xBD1860, 0); }
-inline s32 RawStringTree_Increment(Word self) { return call<s32>(0x4BE730, self); }
-inline s32 NativeStringSet_EraseSubtree(Word self, Word a1) { return call<s32>(0x4CEC60, self, {a1}); }
-inline s32 STL_NativeStringSetCI_Insert(Word self, Word a1, Word a2) { return call<s32>(0x4D0640, self, {a1, a2}); }
+inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
+inline s32 RawStringTree_Increment(Word self) { return callVia<s32>(k3_004BE730, game::exe::fn::other::BSP_RawStringTree_Increment_004be730, self); }
+inline s32 NativeStringSet_EraseSubtree(Word self, Word a1) { return callVia<s32>(k3_004CEC60, game::exe::fn::other::BSP_NativeStringSet_EraseSubtree, self, {a1}); }
+inline s32 STL_NativeStringSetCI_Insert(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::stl::nativeStringSetCIInsert, self, {a1, a2}); }
 }
 }

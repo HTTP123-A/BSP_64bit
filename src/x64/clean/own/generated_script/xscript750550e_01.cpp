@@ -132,12 +132,12 @@ s32 Unit_LuaThisTableEntry(Unit* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x750550, "auto_script", "LineOfSightTrigger_Create", GAME_MEMBER(LineOfSightTrigger_Create)},
-    {0x7505C0, "auto_script", "ProximityTrigger_Create", GAME_MEMBER(ProximityTrigger_Create)},
-    {0x750660, "auto_script", "SquadOrdnanceTrigger_Create", GAME_STDCALL(SquadOrdnanceTrigger_Create)},
-    {0x750790, "auto_script", "LuaTrigger_SetCallbackName", GAME_MEMBER(LuaTrigger_SetCallbackName)},
-    {0x759590, "auto_script", "MothershipClass_ReadLuaFields", GAME_MEMBER(MothershipClass_ReadLuaFields)},
-    {0x77CD80, "auto_script", "Unit_LuaThisTableEntry", GAME_MEMBER(Unit_LuaThisTableEntry)},
+    {EXE_ROW(fn::script::LineOfSightTrigger_Create), "auto_script", "LineOfSightTrigger_Create", GAME_MEMBER(LineOfSightTrigger_Create)},
+    {EXE_ROW(fn::proximityTrigger::create), "auto_script", "ProximityTrigger_Create", GAME_MEMBER(ProximityTrigger_Create)},
+    {EXE_ROW(fn::script::SquadOrdnanceTrigger_Create), "auto_script", "SquadOrdnanceTrigger_Create", GAME_STDCALL(SquadOrdnanceTrigger_Create)},
+    {EXE_ROW(fn::luaTrigger::setCallbackName), "auto_script", "LuaTrigger_SetCallbackName", GAME_MEMBER(LuaTrigger_SetCallbackName)},
+    {EXE_ROW(fn::script::MothershipClass_ReadLuaFields), "auto_script", "MothershipClass_ReadLuaFields", GAME_MEMBER(MothershipClass_ReadLuaFields)},
+    {EXE_ROW(fn::script::BSP_Unit_LuaThisTableEntry), "auto_script", "Unit_LuaThisTableEntry", GAME_MEMBER(Unit_LuaThisTableEntry)},
 };
 extern "C" const x32::Fn k3a_0077CD80 = GAME_MEMBER(Unit_LuaThisTableEntry); extern "C" void k3_0077CD80(x32::Cpu& c) { k3a_0077CD80(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -472,18 +472,18 @@ s32 ShadowJob_Secondary_DeletingDestructor(ShadowJob* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x990E90, "auto_render", "function_990E90", GAME_MEMBER(function_990E90)},
-    {0x990EC0, "auto_render", "function_990EC0", GAME_STDCALL(function_990EC0)},
-    {0x990F40, "auto_render", "function_990F40", GAME_MEMBER(function_990F40)},
-    {0x990F90, "auto_render", "std_ctype_char_Getcat", GAME_CDECL(std_ctype_char_Getcat)},
-    {0x991A90, "auto_render", "std_basic_istream_Ipfx", GAME_MEMBER(std_basic_istream_Ipfx)},
-    {0xA8A980, "auto_render", "ShadowTargetExtents_Construct", GAME_MEMBER(ShadowTargetExtents_Construct)},
-    {0xA8A9D0, "auto_render", "ShadowTargetExtents_Destroy", GAME_MEMBER(ShadowTargetExtents_Destroy)},
-    {0xA8A9E0, "auto_render", "function_A8A9E0", GAME_MEMBER(function_A8A9E0)},
-    {0xA8AAA0, "auto_render", "ShadowOwner_BuildViewportMatrix", GAME_MEMBER(ShadowOwner_BuildViewportMatrix)},
-    {0xA8AE50, "auto_render", "ShadowFrameJob_Execute", GAME_STDCALL(ShadowFrameJob_Execute)},
-    {0xA8AEB0, "auto_render", "DirectionalShadow_FitSingleView_Provisional", GAME_MEMBER(DirectionalShadow_FitSingleView_Provisional)},
-    {0xA8DDB0, "auto_render", "ShadowJob_Secondary_DeletingDestructor", GAME_MEMBER(ShadowJob_Secondary_DeletingDestructor)},
+    {EXE_ROW(fn::render::function_990E90), "auto_render", "function_990E90", GAME_MEMBER(function_990E90)},
+    {EXE_ROW(fn::render::function_990EC0), "auto_render", "function_990EC0", GAME_STDCALL(function_990EC0)},
+    {EXE_ROW(fn::render::function_990F40), "auto_render", "function_990F40", GAME_MEMBER(function_990F40)},
+    {EXE_ROW(fn::other::std_ctype_char_Getcat_00990f90), "auto_render", "std_ctype_char_Getcat", GAME_CDECL(std_ctype_char_Getcat)},
+    {EXE_ROW(fn::render::std_basic_istream_Ipfx_00991a90), "auto_render", "std_basic_istream_Ipfx", GAME_MEMBER(std_basic_istream_Ipfx)},
+    {EXE_ROW(fn::render::BSP_ShadowTargetExtents_Construct), "auto_render", "ShadowTargetExtents_Construct", GAME_MEMBER(ShadowTargetExtents_Construct)},
+    {EXE_ROW(fn::render::BSP_ShadowTargetExtents_Destroy), "auto_render", "ShadowTargetExtents_Destroy", GAME_MEMBER(ShadowTargetExtents_Destroy)},
+    {EXE_ROW(fn::render::function_A8A9E0), "auto_render", "function_A8A9E0", GAME_MEMBER(function_A8A9E0)},
+    {EXE_ROW(fn::render::BSP_ShadowOwner_BuildViewportMatrix), "auto_render", "ShadowOwner_BuildViewportMatrix", GAME_MEMBER(ShadowOwner_BuildViewportMatrix)},
+    {EXE_ROW(fn::render::ShadowFrameJob_Execute), "auto_render", "ShadowFrameJob_Execute", GAME_STDCALL(ShadowFrameJob_Execute)},
+    {EXE_ROW(fn::render::BSP_DirectionalShadow_FitSingleView_Provisional), "auto_render", "DirectionalShadow_FitSingleView_Provisional", GAME_MEMBER(DirectionalShadow_FitSingleView_Provisional)},
+    {EXE_ROW(fn::render::ShadowJob_Secondary_DeletingDestructor), "auto_render", "ShadowJob_Secondary_DeletingDestructor", GAME_MEMBER(ShadowJob_Secondary_DeletingDestructor)},
 };
 extern "C" const x32::Fn k3a_00990F90 = GAME_CDECL(std_ctype_char_Getcat); extern "C" void k3_00990F90(x32::Cpu& c) { k3a_00990F90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8A980 = GAME_MEMBER(ShadowTargetExtents_Construct); extern "C" void k3_00A8A980(x32::Cpu& c) { k3a_00A8A980(c); }   // K3 direct target

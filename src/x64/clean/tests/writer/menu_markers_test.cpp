@@ -92,8 +92,8 @@ void makeWorld(Random& r) {
     at<float>(w.all, 0x2C) = r.number(0, 3);
     at<float>(w.all, 0x88) = r.number(0.05f, 0.6f);
     at<u32>(w.all, 0x8C) = addressOf(w.widgets[0]);
-    global<u32>(calls::kGame) = addressOf(w.game); global<u32>(calls::kHud) = addressOf(w.hud);
-    global<u32>(calls::kControlledUnit) = r.chance(90) ? addressOf(w.units[r.below(2)]) : 0;
+    global<u32>(::game::exe::var::theGame) = addressOf(w.game); global<u32>(::game::exe::var::view) = addressOf(w.hud);
+    global<u32>(::game::exe::var::playerObject) = r.chance(90) ? addressOf(w.units[r.below(2)]) : 0;
     global<u8>(0xF88988) = r.chance(50);
     const int player = r.below(2);
     at<s32>(w.game, 0x18EC) = player; at<u32>(w.game, 0x18CC + 4 * static_cast<u32>(player)) = addressOf(w.player); at<u32>(w.game, 0x21A4 + 4 * static_cast<u32>(player)) = addressOf(w.order);

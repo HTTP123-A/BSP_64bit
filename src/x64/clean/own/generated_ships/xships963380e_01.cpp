@@ -96,8 +96,8 @@ float ShipClass_GetUnderwaterArmour(ShipClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x963380, "auto_ships", "ShipClass_ConstructBase", GAME_MEMBER(ShipClass_ConstructBase)},
-    {0x9635D0, "auto_ships", "ShipClass_GetUnderwaterArmour", GAME_MEMBER(ShipClass_GetUnderwaterArmour)},
+    {EXE_ROW(fn::shipClass::construct), "auto_ships", "ShipClass_ConstructBase", GAME_MEMBER(ShipClass_ConstructBase)},
+    {EXE_ROW(fn::ships::ShipClass_GetUnderwaterArmour), "auto_ships", "ShipClass_GetUnderwaterArmour", GAME_MEMBER(ShipClass_GetUnderwaterArmour)},
 };
 extern "C" const x32::Fn k3a_00963380 = GAME_MEMBER(ShipClass_ConstructBase); extern "C" void k3_00963380(x32::Cpu& c) { k3a_00963380(c); }   // K3 direct target
 const bool installed = install(rows);

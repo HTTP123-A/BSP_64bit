@@ -62,7 +62,7 @@ void StreamedDialogManager_SetSlotRecord(StreamedDialogManager* self, String* st
 }
 
 x32::Rep rows[] = {
-    {0xA79480, "auto_sound", "StreamedDialogManager_SetSlotRecord", GAME_MEMBER(StreamedDialogManager_SetSlotRecord)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogManager_SetSlotRecord), "auto_sound", "StreamedDialogManager_SetSlotRecord", GAME_MEMBER(StreamedDialogManager_SetSlotRecord)},
 };
 extern "C" const x32::Fn k3a_00A79480 = GAME_MEMBER(StreamedDialogManager_SetSlotRecord); extern "C" void k3_00A79480(x32::Cpu& c) { k3a_00A79480(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -32,6 +32,6 @@ struct DynPhysicsSite {
     unsigned patch_length;
 };
 extern "C" BSP_PORT_EXPORT const DynPhysicsSite dyn_physics_sites[] = {
-    {0x00c39040, dyn_cyclic_equal_game32, 5}
+    {::game::exe::fn::other::BSP_DynTriplet_CyclicEqual_00C39040, dyn_cyclic_equal_game32, 5}
 };
 #endif

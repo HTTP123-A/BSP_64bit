@@ -115,7 +115,7 @@ void DynSap_UpdateKeysMoveLeft(DynSap* self, Object_2* axisArrays, s32 axis) {
 void enter_C40B30(Cpu& c) { enterPrivate(c, 0, [&] { return DynSap_UpdateKeysMoveLeft(incoming<DynSap*>(c.ecx), incoming<Object_2*>(c.edx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xC40B30, "lanec_physics", "DynSap_UpdateKeysMoveLeft", enter_C40B30},
+    {s32(game::exe::fn::other::BSP_DynSap_UpdateKeysMoveLeft_00C40B30), "lanec_physics", "DynSap_UpdateKeysMoveLeft", enter_C40B30},
 };
 const bool installed = install(rows);
 }  // namespace

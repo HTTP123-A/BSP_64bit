@@ -6,6 +6,6 @@
 namespace game::xweapons803480e {
 
 namespace exe {
-inline bool Gun_HandleNetworkMessage(Word self, Word a1) { return call<bool>(0x72D830, self, {a1}); }
+inline bool Gun_HandleNetworkMessage(Word self, Word a1) { return call<bool>(game::exe::fn::gun::handleMessage, self, {a1}); }
 }
 }

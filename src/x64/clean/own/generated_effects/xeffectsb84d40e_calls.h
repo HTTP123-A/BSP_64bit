@@ -4,8 +4,8 @@
 #include "xeffectsb84d40e_types.h"
 
 namespace game::xeffectsb84d40e {
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_SystemFogOwner = 0xD63180;   // table of functions
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_SystemFogOwner = game::exe::var::rdata::rdata_D63180;   // table of functions
 namespace exe {
 
 }

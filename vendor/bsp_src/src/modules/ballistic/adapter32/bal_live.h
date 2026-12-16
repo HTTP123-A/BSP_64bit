@@ -8,7 +8,7 @@ uint32_t LiveU(void*, uint32_t id, uint32_t ecx, uint32_t edx, const uint32_t* a
     const u32 target = (id & bal::V) ? Vfn(ecx, id & 0x7FFFFFFFu) : id;
     const u32 r = CallGuest(target, ecx, edx, args, n);
     if (out && no) {   // the callee wrote through a pointer to a local of the port; the port wants it in `out`
-        const u32 src = id == 0x84B4B0 ? ecx : id == 0x78D1B0 ? args[0] : id == 0x98B370 ? args[2] : 0;
+        const u32 src = id == ::game::exe::fn::hit::meetSeaFloor ? ecx : id == ::game::exe::fn::sea::meetWave ? args[0] : id == ::game::exe::fn::hit::meetsObject ? args[2] : 0;
         if (src) memmove(out, reinterpret_cast<const void*>(static_cast<uintptr_t>(src)), 4 * size_t(no));
     }
     return r;
@@ -22,7 +22,7 @@ float LiveF(void*, uint32_t id, uint32_t ecx, uint32_t edx, const uint32_t* args
     default: break;
     }
     const u32 target = (id & bal::V) ? Vfn(ecx, id & 0x7FFFFFFFu) : id;
-    if (id == 0x8E6430) ecx = *reinterpret_cast<const u32*>(static_cast<uintptr_t>(0xF88C30));   // the port core leaves ecx 0; the exe passes the list of the mission's power-ups (0x8570A6) and 0x8E6430 reads through it
+    if (id == ::game::exe::fn::sea::modifierProduct) ecx = *reinterpret_cast<const u32*>(static_cast<uintptr_t>(::game::exe::var::modifiers));   // the port core leaves ecx 0; the exe passes the list of the mission's power-ups (0x8570A6) and 0x8E6430 reads through it
     return CallGuestF(target, ecx, edx, args, n);
 }
 const BalHost kLiveHost{nullptr, &LiveU, &LiveF};

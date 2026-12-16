@@ -13,7 +13,7 @@ void BotStateTorpedoGoAway_UpdateGeometry(BotStateTorpedoGoAway* self) {
     const s32 value_24 = bitsOf(self->field_24);
     struct { Object_2 part; u8 rest[8]; } local_{};
     Object_2& local = local_.part;
-    const float flyToPointHeading = exe::Bot_FlyToPointHeading(self, callVirtual<s32>(child_4, 0, {&local}), child_42, value_24, &self->field_2C, value_90, 0x3f4ccccd);
+    const float flyToPointHeading = exe::Bot_FlyToPointHeading(self, callVirtual<s32>(child_4, 0, {&local}), child_42, value_24, &self->field_2C, value_90, s32(floatBits(0.8f)));
     auto* child_43 = self->field_4.get();
     local.field_C = 6e+01f;
     local.field_10 = 5e+01f;
@@ -53,7 +53,7 @@ BotApproachTorpedo* BotStateTorpedoGoAway_Enter(BotTaskTorpedo* self) {
         }
         largestAaGunRange = x_438;
     } while (false);
-    self->field_24 = exe::Random_UniformFloatRange(1, 1.0f, 0x3f933333) * largestAaGunRange;
+    self->field_24 = exe::Random_UniformFloatRange(1, 1.0f, s32(floatBits(1.15f))) * largestAaGunRange;
     exe::BotStateTorpedoGoAway_UpdateGeometry(self);
     auto* botApproachTorpedo_4 = self->botApproachTorpedo_4.get();
     float x_394{};
@@ -209,7 +209,7 @@ void BotStateTorpedoDonePrepare_Tick(BotStateTorpedoDone* self, float x1) {
             if (!(value_0 > 2.5) && !(subtractWrappedAngle > 1.3962634801864624)) {
                 if (1.5 > math.field_0) {
                     at<double>(&vector2f, 0) = subtractWrappedAngle;
-                    const double interpolateClamped = exe::Math_InterpolateClamped(0.5f, 0x3f860a92, 0x3f99999a, 0x3e860a92, value_0);
+                    const double interpolateClamped = exe::Math_InterpolateClamped(0.5f, 0x3f860a92, s32(floatBits(1.2f)), s32(floatBits(0.2617994f)), value_0);
                     if (interpolateClamped > at<double>(&vector2f, 0)) {
                         auto* entityPose_43 = botApproachTorpedo_03->entityPose_4.get();
                         if (0.5235987901687622 > entityPose_43->field_C68) {
@@ -258,7 +258,7 @@ void BotStateTorpedoDonePrepare_Tick(BotStateTorpedoDone* self, float x1) {
         if (300.0 > math.field_0 && 3.5 > value4) {
             auto* singleton = exe::GameTuning_GetSingleton(0);
             pilotBot->botApproachTorpedo_0->field_1C->field_40 = singleton->field_66C;
-            const double interpolateClamped2 = exe::Math_InterpolateClamped(1.0f, 0x3e99999a, 0x400ccccd, 1.5f, value4);
+            const double interpolateClamped2 = exe::Math_InterpolateClamped(1.0f, s32(floatBits(0.3f)), s32(floatBits(2.2f)), 1.5f, value4);
             pilotBot->botApproachTorpedo_0->field_18->field_2C8 = float(interpolateClamped2);
             pilotBot->botApproachTorpedo_0->field_A4 = 3;
             pilotBot->botApproachTorpedo_0->field_1C->field_40 = float(0.0);
@@ -275,13 +275,13 @@ void BotStateTorpedoDonePrepare_Tick(BotStateTorpedoDone* self, float x1) {
             if (1.600000023841858 > value4) {
                 value6 = 0.30000001192092896;
                 value9 = 0x3fb2b8c3;
-                value8 = 0x3fcccccd;
-                value7 = 0x3f060a92;
+                value8 = floatBits(1.6f);
+                value7 = floatBits(0.5235988f);
             }
             else {
                 value6 = 1.600000023841858;
-                value9 = 0x3f060a92;
-                value8 = 0x40400000;
+                value9 = floatBits(0.5235988f);
+                value8 = floatBits(3.0f);
                 value7 = 0x3e32b8c3;
             }
             vector2f.field_0 = exe::Math_InterpolateClamped(value6, value9, value8, value7, value4);
@@ -291,15 +291,15 @@ void BotStateTorpedoDonePrepare_Tick(BotStateTorpedoDone* self, float x1) {
             double value13{};
             if (value4 > 1.5) {
                 value13 = 2.0;
-                value12 = 0x40200000;
-                value11 = 0x40600000;
+                value12 = floatBits(2.5f);
+                value11 = floatBits(3.5f);
                 value10 = 0x3f800000;
             }
             else {
                 value13 = 0.30000001192092896;
                 value12 = 0x3f800000;
                 value11 = 0x3fc00000;
-                value10 = 0x40200000;
+                value10 = floatBits(2.5f);
             }
             const double interpolateClamped3 = exe::Math_InterpolateClamped(value13, value12, value11, value10, value4);
             const double value14 = double(math.field_0) / vector2f.field_0;
@@ -359,18 +359,18 @@ void enter_9D2390(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskTorpedo_Destr
 void enter_9D2D00(Cpu& c) { enterPrivate(c, 1, [&] { return function_9D2D00(incoming<BotStateTorpedoDone*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9D0C10, "auto_ai", "BotStateTorpedoGoAway_UpdateGeometry", GAME_MEMBER(BotStateTorpedoGoAway_UpdateGeometry)},
-    {0x9D0D90, "auto_ai", "BotStateTorpedoGoAway_Enter", GAME_MEMBER(BotStateTorpedoGoAway_Enter)},
-    {0x9D1350, "auto_ai", "BotStateTorpedoAim_Exit", GAME_MEMBER(BotStateTorpedoAim_Exit)},
-    {0x9D1360, "auto_ai", "BotApproachTorpedo_UpdateRunTime", enter_9D1360},
-    {0x9D1500, "auto_ai", "BotApproachTorpedo_TimeToTarget", GAME_MEMBER(BotApproachTorpedo_TimeToTarget)},
-    {0x9D15D0, "auto_ai", "BotStateTorpedoAim_Enter", GAME_MEMBER(BotStateTorpedoAim_Enter)},
-    {0x9D2390, "auto_ai", "BotTaskTorpedo_DestructApproachBlock", enter_9D2390},
-    {0x9D2530, "auto_ai", "BotStateTorpedoDonePrepare_Enter", GAME_MEMBER(BotStateTorpedoDonePrepare_Enter)},
-    {0x9D2720, "auto_ai", "BotStateTorpedoDonePrepare_Tick", GAME_MEMBER(BotStateTorpedoDonePrepare_Tick)},
-    {0x9D2D00, "auto_ai", "function_9D2D00", enter_9D2D00},
-    {0x9D3050, "auto_ai", "BotTaskTorpedo_Construct", GAME_MEMBER(BotTaskTorpedo_Construct)},
-    {0x9D3150, "auto_ai", "BotStateTorpedoGoAway_IsComplete", GAME_MEMBER(BotStateTorpedoGoAway_IsComplete)},
+    {EXE_ROW(fn::weapons::BSP_BotStateTorpedoGoAway_UpdateGeometry), "auto_ai", "BotStateTorpedoGoAway_UpdateGeometry", GAME_MEMBER(BotStateTorpedoGoAway_UpdateGeometry)},
+    {EXE_ROW(fn::ai::BotStateTorpedoGoAway_Enter), "auto_ai", "BotStateTorpedoGoAway_Enter", GAME_MEMBER(BotStateTorpedoGoAway_Enter)},
+    {EXE_ROW(fn::ai::BotStateTorpedoAim_Exit), "auto_ai", "BotStateTorpedoAim_Exit", GAME_MEMBER(BotStateTorpedoAim_Exit)},
+    {s32(game::exe::fn::weapons::BSP_BotApproachTorpedo_UpdateRunTime), "auto_ai", "BotApproachTorpedo_UpdateRunTime", enter_9D1360},
+    {EXE_ROW(fn::weapons::BSP_BotApproachTorpedo_TimeToTarget), "auto_ai", "BotApproachTorpedo_TimeToTarget", GAME_MEMBER(BotApproachTorpedo_TimeToTarget)},
+    {EXE_ROW(fn::ai::BotStateTorpedoAim_Enter), "auto_ai", "BotStateTorpedoAim_Enter", GAME_MEMBER(BotStateTorpedoAim_Enter)},
+    {s32(game::exe::fn::weapons::BSP_BotTaskTorpedo_DestructApproachBlock), "auto_ai", "BotTaskTorpedo_DestructApproachBlock", enter_9D2390},
+    {EXE_ROW(fn::ai::BotStateTorpedoDonePrepare_Enter), "auto_ai", "BotStateTorpedoDonePrepare_Enter", GAME_MEMBER(BotStateTorpedoDonePrepare_Enter)},
+    {EXE_ROW(fn::ai::BotStateTorpedoDonePrepare_Tick), "auto_ai", "BotStateTorpedoDonePrepare_Tick", GAME_MEMBER(BotStateTorpedoDonePrepare_Tick)},
+    {s32(game::exe::fn::AI::fn_9D2D00), "auto_ai", "function_9D2D00", enter_9D2D00},
+    {EXE_ROW(fn::weapons::BSP_BotTaskTorpedo_Construct), "auto_ai", "BotTaskTorpedo_Construct", GAME_MEMBER(BotTaskTorpedo_Construct)},
+    {EXE_ROW(fn::ai::BotStateTorpedoGoAway_IsComplete), "auto_ai", "BotStateTorpedoGoAway_IsComplete", GAME_MEMBER(BotStateTorpedoGoAway_IsComplete)},
 };
 extern "C" const x32::Fn k3a_009D0C10 = GAME_MEMBER(BotStateTorpedoGoAway_UpdateGeometry); extern "C" void k3_009D0C10(x32::Cpu& c) { k3a_009D0C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D3050 = GAME_MEMBER(BotTaskTorpedo_Construct); extern "C" void k3_009D3050(x32::Cpu& c) { k3a_009D3050(c); }   // K3 direct target

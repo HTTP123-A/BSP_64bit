@@ -5,7 +5,7 @@
 namespace game::hadf960 {
 
 namespace exe {
-inline s32 TerrainTile_SetBlock(Word self, Word a1) { return call<s32>(0xADF8B0, self, {a1}); }
-inline TerrainFloatBlock* TerrainFloatBlock_Construct(Word self, Word a1, Word a2) { return callVia<TerrainFloatBlock*>(k3_00AEDAC0, 0xAEDAC0, self, {a1, a2}); }
+inline s32 TerrainTile_SetBlock(Word self, Word a1) { return call<s32>(game::exe::fn::ocean::BSP_TerrainTile_SetBlock, self, {a1}); }
+inline TerrainFloatBlock* TerrainFloatBlock_Construct(Word self, Word a1, Word a2) { return callVia<TerrainFloatBlock*>(k3_00AEDAC0, game::exe::fn::ocean::BSP_TerrainFloatBlock_Construct, self, {a1, a2}); }
 }
 }

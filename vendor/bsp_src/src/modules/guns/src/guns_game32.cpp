@@ -436,25 +436,25 @@ struct Guns32Site {
     const char* name;
 };
 extern "C" const Guns32Site guns32_sites[] = {
-    {1, 0x605070, 6, 'A', (void*)guns32_wrap_angle_605070, "WrapAngle"},                 // 51 56 8BF1 D906
-    {2, 0x438B10, 8, 'A', (void*)guns32_sub_wrapped_438b10, "SubWrappedAngle"},          // D9442404 D8642408
-    {3, 0x419010, 6, 'A', (void*)guns32_interp_clamped_419010, "InterpClamped"},         // D944240C D9C0
-    {34, 0x438AA0, 8, 'A', (void*)guns32_add_wrapped_438aa0, "AddWrappedAngle"},         // D9442404 D8442408
-    {30, 0x8FB8D0, 5, 'A', (void*)guns32_intercept_time_8fb8d0, "SolveInterceptTime"},   // 83EC10 D901
-    {31, 0x8FBB00, 7, 'A', (void*)guns32_intercept_point_8fbb00, "SolveInterceptPoint"}, // D9442404 83EC18
-    {32, 0x901C20, 8, 'A', (void*)guns32_intercept_solution_901c20, "InterceptSolution"}, // F30F10055839CE00
-    {4, 0x72AD40, 0, 'B', (void*)guns32_age_pending_72ad40, "Gun_AgePendingTimers"},
-    {5, 0x72D130, 0, 'B', (void*)guns32_fixed_step_72d130, "Gun_FixedStepTick"},
-    {6, 0x84C5B0, 0, 'B', (void*)guns32_turning_fixed_step_84c5b0, "TurningGun_FixedStep"},
-    {7, 0x727E30, 0, 'B', (void*)guns32_fire_if_ready_727e30, "Gun_FireIfReady"},
-    {8, 0x84C4E0, 0, 'B', (void*)guns32_stgun_fire_if_ready_84c4e0, "STGun_FireIfReady"},
-    {9, 0x6FE0D0, 0, 'B', (void*)guns32_mstgun_tick_6fe0d0, "MSTGun_Tick"},
-    {10, 0x85AD80, 0, 'B', (void*)guns32_step_aim_85ad80, "TurningGun_StepAim"},
-    {11, 0x85A270, 0, 'B', (void*)guns32_update_85a270, "TurningGun_Update"},
-    {20, 0x730160, 0, 'B', (void*)guns32_gun_fire_730160, "BSP_Gun_Fire"},
-    {33, 0x902920, 0, 'B', (void*)guns32_lead_aim_tick_902920, "GunBot_LeadAimTick"},
-    {40, 0x70C370, 0, 'B', (void*)guns32_flak_tick_70c370, "FlakProjectile_TickAdvance"},
-    {41, 0x70C210, 0, 'B', (void*)guns32_flak_detonate_70c210, "FlakProjectile_Detonate"},
+    {1, ::game::exe::fn::other::BSP_Math_WrapAngleInPlace_Provisional, 6, 'A', (void*)guns32_wrap_angle_605070, "WrapAngle"},                 // 51 56 8BF1 D906
+    {2, ::game::exe::fn::math::turnBetween, 8, 'A', (void*)guns32_sub_wrapped_438b10, "SubWrappedAngle"},          // D9442404 D8642408
+    {3, ::game::exe::fn::math::rampThroughTwo, 6, 'A', (void*)guns32_interp_clamped_419010, "InterpClamped"},         // D944240C D9C0
+    {34, ::game::exe::fn::math::addWrappedAngle, 8, 'A', (void*)guns32_add_wrapped_438aa0, "AddWrappedAngle"},         // D9442404 D8442408
+    {30, ::game::exe::fn::network::Math_SolveInterceptTime, 5, 'A', (void*)guns32_intercept_time_8fb8d0, "SolveInterceptTime"},   // 83EC10 D901
+    {31, ::game::exe::fn::other::BSP_Math_SolveInterceptPoint, 7, 'A', (void*)guns32_intercept_point_8fbb00, "SolveInterceptPoint"}, // D9442404 83EC18
+    {32, ::game::exe::fn::crew::leadTarget, 8, 'A', (void*)guns32_intercept_solution_901c20, "InterceptSolution"}, // F30F10055839CE00
+    {4, ::game::exe::fn::script::Gun_AgePendingTimers, 0, 'B', (void*)guns32_age_pending_72ad40, "Gun_AgePendingTimers"},
+    {5, ::game::exe::fn::gun::fixedStep, 0, 'B', (void*)guns32_fixed_step_72d130, "Gun_FixedStepTick"},
+    {6, ::game::exe::fn::gun::fixedStepOfTurret, 0, 'B', (void*)guns32_turning_fixed_step_84c5b0, "TurningGun_FixedStep"},
+    {7, ::game::exe::fn::gun::fires, 0, 'B', (void*)guns32_fire_if_ready_727e30, "Gun_FireIfReady"},
+    {8, ::game::exe::fn::script::STGun_FireIfReady, 0, 'B', (void*)guns32_stgun_fire_if_ready_84c4e0, "STGun_FireIfReady"},
+    {9, ::game::exe::fn::weapons::BSP_MSTGun_Tick, 0, 'B', (void*)guns32_mstgun_tick_6fe0d0, "MSTGun_Tick"},
+    {10, ::game::exe::fn::weapons::BSP_TurningGun_StepAim, 0, 'B', (void*)guns32_step_aim_85ad80, "TurningGun_StepAim"},
+    {11, ::game::exe::fn::weapons::BSP_TurningGun_Update, 0, 'B', (void*)guns32_update_85a270, "TurningGun_Update"},
+    {20, ::game::exe::fn::weapons::BSP_Gun_Fire, 0, 'B', (void*)guns32_gun_fire_730160, "BSP_Gun_Fire"},
+    {33, ::game::exe::fn::ai::GunBot_LeadAimTick, 0, 'B', (void*)guns32_lead_aim_tick_902920, "GunBot_LeadAimTick"},
+    {40, ::game::exe::fn::weapons::BSP_FlakProjectile_TickAdvance, 0, 'B', (void*)guns32_flak_tick_70c370, "FlakProjectile_TickAdvance"},
+    {41, ::game::exe::fn::shot::flakBursts, 0, 'B', (void*)guns32_flak_detonate_70c210, "FlakProjectile_Detonate"},
 };
 extern "C" const int guns32_nsites = (int)(sizeof(guns32_sites) / sizeof(guns32_sites[0]));
 
@@ -483,26 +483,26 @@ extern "C" const int guns32_ntierb_prolog = (int)(sizeof(guns32_tierb_prolog) / 
 // A row counts only when the VA's E9 really reaches the entry (dcall_build); [direct_calls] default 0 = unused.
 #include "../../x32common/include/dcall.h"
 #if DCALL_ENABLE   // bsp_ultra only (CMakeLists.txt): module harnesses link without dcall.cpp
-static const dcall::EntryRow kguns32_dc_rows[] = {
-    {0x00605070u, (const void*)&guns32_wrap_angle_605070, 0, 0, 0u},
-    {0x00438B10u, (const void*)&guns32_sub_wrapped_438b10, 2, 8, dcall::F_ST0},
-    {0x00419010u, (const void*)&guns32_interp_clamped_419010, 5, 20, dcall::F_ST0},
-    {0x00438AA0u, (const void*)&guns32_add_wrapped_438aa0, 2, 8, dcall::F_ST0},
-    {0x008FB8D0u, (const void*)&guns32_intercept_time_8fb8d0, 4, 16, 0u},
-    {0x008FBB00u, (const void*)&guns32_intercept_point_8fbb00, 3, 12, 0u},
-    {0x00901C20u, (const void*)&guns32_intercept_solution_901c20, 4, 16, 0u},
-    {0x0072AD40u, (const void*)&guns32_age_pending_72ad40, 1, 4, 0u},
-    {0x0072D130u, (const void*)&guns32_fixed_step_72d130, 1, 4, 0u},
-    {0x0084C5B0u, (const void*)&guns32_turning_fixed_step_84c5b0, 1, 4, 0u},
-    {0x00727E30u, (const void*)&guns32_fire_if_ready_727e30, 0, 0, 0u},
-    {0x0084C4E0u, (const void*)&guns32_stgun_fire_if_ready_84c4e0, 0, 0, 0u},
-    {0x006FE0D0u, (const void*)&guns32_mstgun_tick_6fe0d0, 1, 4, 0u},
-    {0x0085AD80u, (const void*)&guns32_step_aim_85ad80, 1, 4, 0u},
-    {0x0085A270u, (const void*)&guns32_update_85a270, 1, 4, 0u},
-    {0x00730160u, (const void*)&guns32_gun_fire_730160, 3, 12, 0u},
-    {0x00902920u, (const void*)&guns32_lead_aim_tick_902920, 1, 4, 0u},
-    {0x0070C370u, (const void*)&guns32_flak_tick_70c370, 1, 4, 0u},
-    {0x0070C210u, (const void*)&guns32_flak_detonate_70c210, 1, 4, 0u},
+static constexpr dcall::EntryRow kguns32_dc_rows[] = {
+    {::game::exe::fn::other::BSP_Math_WrapAngleInPlace_Provisional, (const void*)&guns32_wrap_angle_605070, 0, 0, 0u},
+    {::game::exe::fn::math::turnBetween, (const void*)&guns32_sub_wrapped_438b10, 2, 8, dcall::F_ST0},
+    {::game::exe::fn::math::rampThroughTwo, (const void*)&guns32_interp_clamped_419010, 5, 20, dcall::F_ST0},
+    {::game::exe::fn::math::addWrappedAngle, (const void*)&guns32_add_wrapped_438aa0, 2, 8, dcall::F_ST0},
+    {::game::exe::fn::network::Math_SolveInterceptTime, (const void*)&guns32_intercept_time_8fb8d0, 4, 16, 0u},
+    {::game::exe::fn::other::BSP_Math_SolveInterceptPoint, (const void*)&guns32_intercept_point_8fbb00, 3, 12, 0u},
+    {::game::exe::fn::crew::leadTarget, (const void*)&guns32_intercept_solution_901c20, 4, 16, 0u},
+    {::game::exe::fn::script::Gun_AgePendingTimers, (const void*)&guns32_age_pending_72ad40, 1, 4, 0u},
+    {::game::exe::fn::gun::fixedStep, (const void*)&guns32_fixed_step_72d130, 1, 4, 0u},
+    {::game::exe::fn::gun::fixedStepOfTurret, (const void*)&guns32_turning_fixed_step_84c5b0, 1, 4, 0u},
+    {::game::exe::fn::gun::fires, (const void*)&guns32_fire_if_ready_727e30, 0, 0, 0u},
+    {::game::exe::fn::script::STGun_FireIfReady, (const void*)&guns32_stgun_fire_if_ready_84c4e0, 0, 0, 0u},
+    {::game::exe::fn::weapons::BSP_MSTGun_Tick, (const void*)&guns32_mstgun_tick_6fe0d0, 1, 4, 0u},
+    {::game::exe::fn::weapons::BSP_TurningGun_StepAim, (const void*)&guns32_step_aim_85ad80, 1, 4, 0u},
+    {::game::exe::fn::weapons::BSP_TurningGun_Update, (const void*)&guns32_update_85a270, 1, 4, 0u},
+    {::game::exe::fn::weapons::BSP_Gun_Fire, (const void*)&guns32_gun_fire_730160, 3, 12, 0u},
+    {::game::exe::fn::ai::GunBot_LeadAimTick, (const void*)&guns32_lead_aim_tick_902920, 1, 4, 0u},
+    {::game::exe::fn::weapons::BSP_FlakProjectile_TickAdvance, (const void*)&guns32_flak_tick_70c370, 1, 4, 0u},
+    {::game::exe::fn::shot::flakBursts, (const void*)&guns32_flak_detonate_70c210, 1, 4, 0u},
 };
 extern "C" void __cdecl guns32_dcall_register() {
     dcall_add_entry(dcall::M_GUNS, kguns32_dc_rows, (int)(sizeof(kguns32_dc_rows) / sizeof(kguns32_dc_rows[0])));

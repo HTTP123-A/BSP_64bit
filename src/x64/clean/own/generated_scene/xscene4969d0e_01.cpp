@@ -144,7 +144,7 @@ void enter_49C6E0(Cpu& c) {
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word74 = memory<u32>(entry - 0x74);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC63323u;
+    word8 = game::exe::fn::eh::BSP_TrafficRecordOwner_Destruct;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -153,7 +153,7 @@ void enter_49C6E0(Cpu& c) {
     word20 = esi;
     word24 = edi;
     word10 = ecx;
-    memory<u32>(ecx) = 0xCE6850u;
+    memory<u32>(ecx) = game::exe::var::rdata::rdata_CE6850;
     edi = 0;
     word4 = 1;
     esi = ecx + 0x20;
@@ -182,7 +182,7 @@ at49C715:
     eax += edx;
     if (edi < eax) goto at49C764;
 at49C75F:
-    enter(c, entry - 0x24, 0xBF6713u, 0x49C764u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0x84);  // LIBCRT_unmatched_00bf6713
 at49C764:
     eax = memory<u32>(esi + 4);
     ebx = memory<u32>(eax + ebp);
@@ -191,10 +191,10 @@ at49C764:
     eax = memory<u32>(edx + 0x114);
     word28 = 0;
     ecx = ebx;
-    enter(c, entry - 0x28, eax, 0x49C77Cu);
+    enter(c, entry - 0x28, eax, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0x9C);
     word28 = 2;
     ecx = ebx;
-    enter(c, entry - 0x28, 0x926D90u, 0x49C785u);  // MissionEntity_Kill
+    enter(c, entry - 0x28, game::exe::fn::entity::remove, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0xA5);  // MissionEntity_Kill
 at49C785:
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto at49C7A6;
@@ -208,7 +208,7 @@ at49C785:
     eax += edx;
     if (edi < eax) goto at49C7AB;
 at49C7A6:
-    enter(c, entry - 0x24, 0xBF6713u, 0x49C7ABu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0xCB);  // LIBCRT_unmatched_00bf6713
 at49C7AB:
     ecx = memory<u32>(esi + 4);
     memory<u32>(ecx + ebp) = 0;
@@ -218,16 +218,16 @@ at49C7AB:
 at49C7C0:
     ebx = memory<u32>(esi + 8);
     if (memory<u32>(esi + 4) <= ebx) goto at49C7CD;
-    enter(c, entry - 0x24, 0xBF6713u, 0x49C7CDu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0xED);  // LIBCRT_unmatched_00bf6713
 at49C7CD:
     edi = memory<u32>(esi + 4);
     { const u32 left = edi, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
     word14 = edi;
     if (carry || zero) goto at49C7DE;
-    enter(c, entry - 0x24, 0xBF6713u, 0x49C7DEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0xFE);  // LIBCRT_unmatched_00bf6713
 at49C7DE:
     if (esi == esi) goto at49C7E7;
-    enter(c, entry - 0x24, 0xBF6713u, 0x49C7E7u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0x107);  // LIBCRT_unmatched_00bf6713
 at49C7E7:
     if (edi == ebx) goto at49C8A7;
     ebp = memory<u32>(esi + 8);
@@ -297,18 +297,18 @@ at49C8A7:
     edi = 0;
     word74 = edi;
     ecx = esi;
-    enter(c, entry - 0x74, 0x495E20u, 0x49C8B8u);
+    enter(c, entry - 0x74, game::exe::fn::mission::fn_495E20, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0x1D8);
     eax = memory<u32>(esi + 4);
     if (eax == edi) goto at49C8C8;
     word28 = eax;
-    enter(c, entry - 0x28, 0xBF65ACu, 0x49C8C5u);  // _free
+    enter(c, entry - 0x28, game::exe::fn::ship::deleteSlot, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0x1E5);  // _free
 at49C8C8:
     ecx = word10;
     memory<u32>(esi + 4) = edi;
     memory<u32>(esi + 8) = edi;
     memory<u32>(esi + 0xC) = edi;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x24, 0x489DD0u, 0x49C8E2u);  // ListNode_Destruct
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_ListNode_Destruct, game::exe::fn::other::BSP_TrafficRecordOwner_Destruct + 0x202);  // ListNode_Destruct
     ecx = wordC;
     edi = word24;
     esi = word20;
@@ -664,18 +664,18 @@ void TrafficRecord_Destruct(TrafficRecord* self) {
 void enter_49CF80(Cpu& c) { enterPrivate(c, 1, [&] { return TrafficRecord_ApplyProperties(incoming<TrafficRecord*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x4969D0, "auto_scene", "ListGroup_ReleaseMember", GAME_MEMBER(ListGroup_ReleaseMember)},
-    {0x498D60, "auto_scene", "TempAddedAnim_Construct", GAME_MEMBER(TempAddedAnim_Construct)},
-    {0x499200, "auto_scene", "Library_PointerVectorResizeZeroFill", GAME_MEMBER(Library_PointerVectorResizeZeroFill)},
-    {0x499320, "auto_scene", "function_499320", GAME_MEMBER(function_499320)},
-    {0x49C6E0, "auto_scene", "TrafficRecordOwner_Destruct", enter_49C6E0},
-    {0x49CF80, "auto_scene", "TrafficRecord_ApplyProperties", enter_49CF80},
-    {0x49D540, "auto_scene", "TrafficCellTree_Destruct", GAME_MEMBER(TrafficCellTree_Destruct)},
-    {0x49DC00, "auto_scene", "TrafficManager_TempAddAnim", GAME_MEMBER(TrafficManager_TempAddAnim)},
-    {0x49DE90, "auto_scene", "TrafficManager_RemoveTempAdded", GAME_MEMBER(TrafficManager_RemoveTempAdded)},
-    {0x49F0E0, "auto_scene", "TrafficManager_Destruct", GAME_MEMBER(TrafficManager_Destruct)},
-    {0x49F260, "auto_scene", "Traffic_RefreshCurrentLayersIfSet", GAME_MEMBER(Traffic_RefreshCurrentLayersIfSet)},
-    {0x49F910, "auto_scene", "TrafficRecord_Destruct", GAME_MEMBER(TrafficRecord_Destruct)},
+    {EXE_ROW(fn::scene::ListGroup_ReleaseMember), "auto_scene", "ListGroup_ReleaseMember", GAME_MEMBER(ListGroup_ReleaseMember)},
+    {EXE_ROW(fn::models::BSP_TempAddedAnim_Construct), "auto_scene", "TempAddedAnim_Construct", GAME_MEMBER(TempAddedAnim_Construct)},
+    {EXE_ROW(fn::scene::Library_PointerVectorResizeZeroFill), "auto_scene", "Library_PointerVectorResizeZeroFill", GAME_MEMBER(Library_PointerVectorResizeZeroFill)},
+    {EXE_ROW(fn::scene::fn_499320), "auto_scene", "function_499320", GAME_MEMBER(function_499320)},
+    {s32(game::exe::fn::other::BSP_TrafficRecordOwner_Destruct), "auto_scene", "TrafficRecordOwner_Destruct", enter_49C6E0},
+    {s32(game::exe::fn::other::BSP_TrafficRecord_ApplyProperties), "auto_scene", "TrafficRecord_ApplyProperties", enter_49CF80},
+    {EXE_ROW(fn::scene::TrafficCellTree_Destruct), "auto_scene", "TrafficCellTree_Destruct", GAME_MEMBER(TrafficCellTree_Destruct)},
+    {EXE_ROW(fn::trafficManager::tempAddAnim), "auto_scene", "TrafficManager_TempAddAnim", GAME_MEMBER(TrafficManager_TempAddAnim)},
+    {EXE_ROW(fn::trafficManager::removeTempAdded), "auto_scene", "TrafficManager_RemoveTempAdded", GAME_MEMBER(TrafficManager_RemoveTempAdded)},
+    {EXE_ROW(fn::scene::TrafficManager_Destruct), "auto_scene", "TrafficManager_Destruct", GAME_MEMBER(TrafficManager_Destruct)},
+    {EXE_ROW(fn::scene::Traffic_RefreshCurrentLayersIfSet), "auto_scene", "Traffic_RefreshCurrentLayersIfSet", GAME_MEMBER(Traffic_RefreshCurrentLayersIfSet)},
+    {EXE_ROW(fn::other::BSP_TrafficRecord_Destruct), "auto_scene", "TrafficRecord_Destruct", GAME_MEMBER(TrafficRecord_Destruct)},
 };
 extern "C" const x32::Fn k3a_00498D60 = GAME_MEMBER(TempAddedAnim_Construct); extern "C" void k3_00498D60(x32::Cpu& c) { k3a_00498D60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00499320 = GAME_MEMBER(function_499320); extern "C" void k3_00499320(x32::Cpu& c) { k3a_00499320(c); }   // K3 direct target

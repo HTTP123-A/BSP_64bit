@@ -26,7 +26,7 @@ s32 SessionMessage_AIRFIELD_CREATE_CreateEntity(SessionMessage* self, s32 extra)
 void enter_6D4210(Cpu& c) { enterPrivate(c, 0, [&] { return SessionMessage_AIRFIELD_CREATE_CreateEntity(incoming<SessionMessage*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x6D4210, "auto_network", "SessionMessage_AIRFIELD_CREATE_CreateEntity", enter_6D4210},
+    {s32(game::exe::fn::planes::BSP_SessionMessage_AIRFIELD_CREATE_CreateEntity), "auto_network", "SessionMessage_AIRFIELD_CREATE_CreateEntity", enter_6D4210},
 };
 const bool installed = install(rows);
 }  // namespace

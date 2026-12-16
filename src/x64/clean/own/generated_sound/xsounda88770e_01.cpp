@@ -55,7 +55,7 @@ SoundSystem* SoundSystem_Initialize(SoundSystem* self, SoundAuxiliaryTree* sound
     if (exe::function_C2DF08(*p2, kFunction_SoundFile_FmodOpen, kFunction_SoundFile_FmodClose, kFunction_SoundFile_FmodRead, kFunction_SoundFile_FmodSeek, 0) == 43) {
         exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
     }
-    if (exe::function_C2DF02(*p2, 0x3e99999a, 1.0f, 1.0f) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
+    if (exe::function_C2DF02(*p2, s32(floatBits(0.3f)), 1.0f, 1.0f) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
     u32 local2{};
     if (exe::function_C2DEFC(*p2, &local2) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
     u32 local3{};
@@ -103,7 +103,7 @@ SoundSystem* SoundSystem_Initialize(SoundSystem* self, SoundAuxiliaryTree* sound
 }
 
 x32::Rep rows[] = {
-    {0xA88770, "auto_sound", "SoundSystem_Initialize", GAME_MEMBER(SoundSystem_Initialize)},
+    {EXE_ROW(fn::sound::BSP_SoundSystem_Initialize), "auto_sound", "SoundSystem_Initialize", GAME_MEMBER(SoundSystem_Initialize)},
 };
 extern "C" const x32::Fn k3a_00A88770 = GAME_MEMBER(SoundSystem_Initialize); extern "C" void k3_00A88770(x32::Cpu& c) { k3a_00A88770(c); }   // K3 direct target
 const bool installed = install(rows);

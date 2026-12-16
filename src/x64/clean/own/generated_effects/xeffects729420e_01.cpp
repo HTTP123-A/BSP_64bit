@@ -99,7 +99,7 @@ void DecalListCFF230_Destruct(DecalListCFF230* self) {
 // 7407C0
 void DecalList_AddDecal(u32, u32, u32, u32) {
     if (!(g_E1AEA8 & 1)) {
-        global<u32>(0xE1AEA8) |= 1;
+        global<u32>(game::exe::var::data::data_E1AEA8) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_cDecalList_AddDecal);
         auto* characters = string.characters.get();
@@ -242,7 +242,7 @@ DecalSystem* DecalSystem_LoadDefinitions(DecalSystem* self) {
 // 740E10
 void DecalManager_Update(DecalManager* self, u32) {
     if (!(g_E1AEB0 & 1)) {
-        global<u32>(0xE1AEB0) |= 1;
+        global<u32>(game::exe::var::data::data_E1AEB0) |= 1;
         String string{};
         exe::NativeString_Assign(&string, kText_cDecalManager_Update);
         auto* characters = string.characters.get();
@@ -425,18 +425,18 @@ Object_27* LandFort_CreateStateEffect(LandFort* self, Object_27* object, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0x729420, "auto_effects", "NativeParticlePopulationLock_ClearBase", GAME_MEMBER(NativeParticlePopulationLock_ClearBase)},
-    {0x7401B0, "auto_effects", "RefPairHolder_ReleaseAll", GAME_MEMBER(RefPairHolder_ReleaseAll)},
-    {0x740410, "auto_effects", "DecalDefinition_Ctor", GAME_MEMBER(DecalDefinition_Ctor)},
-    {0x7404D0, "auto_effects", "DecalListCFF230_Destruct", GAME_MEMBER(DecalListCFF230_Destruct)},
-    {0x7407C0, "auto_effects", "DecalList_AddDecal", GAME_STDCALL(DecalList_AddDecal)},
-    {0x740840, "auto_effects", "DecalSystem_LoadDefinitions", GAME_MEMBER(DecalSystem_LoadDefinitions)},
-    {0x740E10, "auto_effects", "DecalManager_Update", GAME_MEMBER(DecalManager_Update)},
-    {0x740F10, "auto_effects", "DecalListCFF2A0_Destruct", GAME_MEMBER(DecalListCFF2A0_Destruct)},
-    {0x743F40, "auto_effects", "thunk_BSP_Unit_ReleaseEffects", GAME_MEMBER(thunk_BSP_Unit_ReleaseEffects)},
-    {0x745130, "auto_effects", "LandFort_SetEffectAnchor", GAME_MEMBER(LandFort_SetEffectAnchor)},
-    {0x745FA0, "auto_effects", "LandFort_CreateDamageEffect", GAME_MEMBER(LandFort_CreateDamageEffect)},
-    {0x7460E0, "auto_effects", "LandFort_CreateStateEffect", GAME_MEMBER(LandFort_CreateStateEffect)},
+    {EXE_ROW(fn::effects::NativeParticlePopulationLock_ClearBase), "auto_effects", "NativeParticlePopulationLock_ClearBase", GAME_MEMBER(NativeParticlePopulationLock_ClearBase)},
+    {EXE_ROW(fn::other::BSP_RefPairHolder_ReleaseAll), "auto_effects", "RefPairHolder_ReleaseAll", GAME_MEMBER(RefPairHolder_ReleaseAll)},
+    {EXE_ROW(fn::effects::BSP_DecalDefinition_Ctor), "auto_effects", "DecalDefinition_Ctor", GAME_MEMBER(DecalDefinition_Ctor)},
+    {EXE_ROW(fn::effects::DecalListCFF230_Destruct), "auto_effects", "DecalListCFF230_Destruct", GAME_MEMBER(DecalListCFF230_Destruct)},
+    {EXE_ROW(fn::effects::BSP_DecalList_AddDecal), "auto_effects", "DecalList_AddDecal", GAME_STDCALL(DecalList_AddDecal)},
+    {EXE_ROW(fn::effects::BSP_DecalSystem_LoadDefinitions), "auto_effects", "DecalSystem_LoadDefinitions", GAME_MEMBER(DecalSystem_LoadDefinitions)},
+    {EXE_ROW(fn::effects::DecalManager_Update), "auto_effects", "DecalManager_Update", GAME_MEMBER(DecalManager_Update)},
+    {EXE_ROW(fn::effects::DecalListCFF2A0_Destruct), "auto_effects", "DecalListCFF2A0_Destruct", GAME_MEMBER(DecalListCFF2A0_Destruct)},
+    {EXE_ROW(fn::effects::thunk_BSP_Unit_ReleaseEffects), "auto_effects", "thunk_BSP_Unit_ReleaseEffects", GAME_MEMBER(thunk_BSP_Unit_ReleaseEffects)},
+    {EXE_ROW(fn::landFort::setEffectAnchor), "auto_effects", "LandFort_SetEffectAnchor", GAME_MEMBER(LandFort_SetEffectAnchor)},
+    {EXE_ROW(fn::effects::LandFort_CreateDamageEffect), "auto_effects", "LandFort_CreateDamageEffect", GAME_MEMBER(LandFort_CreateDamageEffect)},
+    {EXE_ROW(fn::effects::LandFort_CreateStateEffect), "auto_effects", "LandFort_CreateStateEffect", GAME_MEMBER(LandFort_CreateStateEffect)},
 };
 extern "C" const x32::Fn k3a_007401B0 = GAME_MEMBER(RefPairHolder_ReleaseAll); extern "C" void k3_007401B0(x32::Cpu& c) { k3a_007401B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00740410 = GAME_MEMBER(DecalDefinition_Ctor); extern "C" void k3_00740410(x32::Cpu& c) { k3a_00740410(c); }   // K3 direct target

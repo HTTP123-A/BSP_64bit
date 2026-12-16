@@ -15,7 +15,7 @@ void function_4900C0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -30,7 +30,7 @@ void function_4901D0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -45,14 +45,14 @@ void function_490320() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
 x32::Rep rows[] = {
-    {0x4900C0, "auto_ships", "function_4900C0", GAME_STDCALL(function_4900C0)},
-    {0x4901D0, "auto_ships", "function_4901D0", GAME_STDCALL(function_4901D0)},
-    {0x490320, "auto_ships", "function_490320", GAME_STDCALL(function_490320)},
+    {EXE_ROW(fn::ships::function_4900C0), "auto_ships", "function_4900C0", GAME_STDCALL(function_4900C0)},
+    {EXE_ROW(fn::ships::function_4901D0), "auto_ships", "function_4901D0", GAME_STDCALL(function_4901D0)},
+    {EXE_ROW(fn::ships::function_490320), "auto_ships", "function_490320", GAME_STDCALL(function_490320)},
 };
 const bool installed = install(rows);
 }  // namespace

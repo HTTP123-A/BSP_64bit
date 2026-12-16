@@ -143,7 +143,7 @@ void enter_A24BD0(Cpu& c) {
     word24 = edi;
     word28 = esi;
     word2C = ebx;
-    enter(c, entry - 0x2C, 0xA233F0u, 0xA24C03u);
+    enter(c, entry - 0x2C, game::exe::fn::AI::fn_A233F0, game::exe::fn::shared::fn_A24BD0 + 0x33);
     esi -= ebx;
     eax = 0x4EC4EC4Fu;
     { const int64_t product = int64_t(s32(eax)) * s32(esi); eax = u32(product); edx = u32(product >> 32); }
@@ -194,7 +194,7 @@ void enter_A26BC0(Cpu& c) {
     memory<float>(esi + 0x20) = float(fpu.pop());
     word8 = eax;
     ecx = esi + 0x24;
-    enter(c, entry - 8, 0xA23060u, 0xA26C0Au);
+    enter(c, entry - 8, game::exe::fn::other::fn_A23060, game::exe::fn::shared::fn_A26BC0 + 0x4A);
     setLow(eax, part<u8>(arg5, 0));
     memory<u8>(esi + 0x30) = u8(u8(eax));
     memory<u8>(esi + 0x31) = u8(0);
@@ -288,13 +288,13 @@ void AiGroup_OrderRetreat(AiGroup* self) {
 
 // A2C050
 s32 AiDebug_DefaultTextStyle() {
-    if (g_F8AAF8 & 1) return 0xf8aae8;
-    global<u32>(0xF8AAF8) |= 1;
+    if (g_F8AAF8 & 1) return s32(game::exe::var::data::data_F8AAE8);
+    global<u32>(game::exe::var::data::data_F8AAF8) |= 1;
     g_F8AAE8 = 0.0f;
     g_F8AAEC = 0.5f;
     g_F8AAF0 = 1.0f;
     g_F8AAF4 = 1.0f;
-    return 0xf8aae8;
+    return s32(game::exe::var::data::data_F8AAE8);
 }
 
 // A2C9F0
@@ -305,7 +305,7 @@ bool AiGroup_ShouldRouteCautiously(AiGroup* self, Vec3* to) {
         const float x = x_1F0 * x_1F0;
         Vec3* p{};
         if (self->field_5644 == 0) {
-            p = pointer<Vec3>(0xF87574);
+            p = pointer<Vec3>(game::exe::var::nowhere);
         }
         else {
             auto* aiGroup_5640 = self->aiGroup_5640.get();
@@ -378,7 +378,7 @@ void AiDebug_GroupMembersOverlay(AiDebug* self) {
         auto* aiGroup_42 = object->aiGroup_4.get();
         if (vtable2 == aiGroup_42) break;
         if (!(g_F8AAA8 & 1)) {
-            global<u32>(0xF8AAA8) |= 1;
+            global<u32>(game::exe::var::data::data_F8AAA8) |= 1;
             g_F8AA98 = 0.5f;
             g_F8AA9C = 0.5f;
             g_F8AAA0 = 0.5f;
@@ -411,7 +411,7 @@ void AiDebug_GroupMembersOverlay(AiDebug* self) {
                         if (place3->worldValid == 0) exe::EntityPose_RefreshWorld(place3, isFormationFollower);
                         isFormationFollower = exe::TargetDescriptor_ResolvePosition(exe::EntityCommand_ActiveTargetDescriptor(callVirtual<EntityCommand*>(place3, 69)), &local);
                         if (!(g_F8AABC & 1)) {
-                            global<u32>(0xF8AABC) |= 1;
+                            global<u32>(game::exe::var::data::data_F8AABC) |= 1;
                             g_F8AAAC = 0.0f;
                             g_F8AAB0 = 1.0f;
                             g_F8AAB4 = 0.0f;
@@ -430,7 +430,7 @@ void AiDebug_GroupMembersOverlay(AiDebug* self) {
             exe::NativeString_FromInt(&string, length3->field_5658);
             if (length3->field_5658 != g_F8A9E4) {
                 if (!(g_F8AAE4 & 1)) {
-                    global<u32>(0xF8AAE4) |= 1;
+                    global<u32>(game::exe::var::data::data_F8AAE4) |= 1;
                     g_F8AAD4 = 1.0f;
                     g_F8AAD8 = 1.0f;
                     g_F8AADC = 0.0f;
@@ -488,31 +488,35 @@ void function_A31920(s32* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA1F5E0, "lanec_ai", "AiPlanner_Duel_IsType", GAME_STDCALL(AiPlanner_Duel_IsType)},
-    {0xA1F700, "lanec_ai", "function_A1F700", GAME_STDCALL(function_A1F700)},
-    {0xA1F710, "lanec_ai", "AiPlanner_Escort_IsType", GAME_STDCALL(AiPlanner_Escort_IsType)},
-    {0xA1F830, "lanec_ai", "function_A1F830", GAME_STDCALL(function_A1F830)},
-    {0xA1F840, "lanec_ai", "AiPlanner_Siege_IsType", GAME_STDCALL(AiPlanner_Siege_IsType)},
-    {0xA1F960, "lanec_ai", "function_A1F960", GAME_STDCALL(function_A1F960)},
-    {0xA1F970, "lanec_ai", "AiPlanner_Competitive_IsType", GAME_STDCALL(AiPlanner_Competitive_IsType)},
-    {0xA1FE30, "lanec_ai", "function_A1FE30", GAME_REGISTERS(function_A1FE30)},
-    {0xA21CA0, "lanec_ai", "function_A21CA0", GAME_MEMBER(function_A21CA0)},
-    {0xA24BD0, "lanec_ai", "sub_A24BD0", enter_A24BD0},
-    {0xA26BC0, "lanec_ai", "sub_A26BC0", enter_A26BC0},
-    {0xA28300, "lanec_ai", "STL_IntroSortLoop52", GAME_REGISTERS(STL_IntroSortLoop52)},
-    {0xA2BD40, "lanec_ai", "AiGroup_ForwardSlot04", enter_A2BD40},
-    {0xA2BD50, "lanec_ai", "AiGroup_CopyCommandFrom", GAME_MEMBER(AiGroup_CopyCommandFrom)},
-    {0xA2BE70, "lanec_ai", "AiGroup_OrderRetreat", GAME_MEMBER(AiGroup_OrderRetreat)},
-    {0xA2C050, "lanec_ai", "AiDebug_DefaultTextStyle", GAME_STDCALL(AiDebug_DefaultTextStyle)},
-    {0xA2C9F0, "lanec_ai", "AiGroup_ShouldRouteCautiously", GAME_MEMBER(AiGroup_ShouldRouteCautiously)},
-    {0xA2CBD0, "lanec_ai", "AiGroup_OrderAttackOnGroup", GAME_MEMBER(AiGroup_OrderAttackOnGroup)},
-    {0xA2D580, "lanec_ai", "AiDebug_GroupMembersOverlay", GAME_MEMBER(AiDebug_GroupMembersOverlay)},
-    {0xA317C0, "lanec_ai", "AiController_TickElement", GAME_MEMBER(AiController_TickElement)},
-    {0xA317D0, "lanec_ai", "function_A317D0", GAME_STDCALL(function_A317D0)},
-    {0xA317E0, "lanec_ai", "function_A317E0", GAME_STDCALL(function_A317E0)},
-    {0xA31910, "lanec_ai", "function_A31910", GAME_MEMBER(function_A31910)},
-    {0xA31920, "lanec_ai", "function_A31920", GAME_MEMBER(function_A31920)},
+    {EXE_ROW(fn::ai::AiPlanner_Duel_IsType), "lanec_ai", "AiPlanner_Duel_IsType", GAME_STDCALL(AiPlanner_Duel_IsType)},
+    {EXE_ROW(fn::ai::function_A1F700), "lanec_ai", "function_A1F700", GAME_STDCALL(function_A1F700)},
+    {EXE_ROW(fn::ai::AiPlanner_Escort_IsType), "lanec_ai", "AiPlanner_Escort_IsType", GAME_STDCALL(AiPlanner_Escort_IsType)},
+    {EXE_ROW(fn::ai::function_A1F830), "lanec_ai", "function_A1F830", GAME_STDCALL(function_A1F830)},
+    {EXE_ROW(fn::ai::AiPlanner_Siege_IsType), "lanec_ai", "AiPlanner_Siege_IsType", GAME_STDCALL(AiPlanner_Siege_IsType)},
+    {EXE_ROW(fn::ai::function_A1F960), "lanec_ai", "function_A1F960", GAME_STDCALL(function_A1F960)},
+    {EXE_ROW(fn::ai::AiPlanner_Competitive_IsType), "lanec_ai", "AiPlanner_Competitive_IsType", GAME_STDCALL(AiPlanner_Competitive_IsType)},
+    {EXE_ROW(fn::AI::fn_A1FE30), "lanec_ai", "function_A1FE30", GAME_REGISTERS(function_A1FE30)},
+    {EXE_ROW(fn::AI::fn_A21CA0), "lanec_ai", "function_A21CA0", GAME_MEMBER(function_A21CA0)},
+    {s32(game::exe::fn::shared::fn_A24BD0), "lanec_ai", "sub_A24BD0", enter_A24BD0},
+    {s32(game::exe::fn::shared::fn_A26BC0), "lanec_ai", "sub_A26BC0", enter_A26BC0},
+    {EXE_ROW(fn::other::STL_IntroSortLoop52_00a28300), "lanec_ai", "STL_IntroSortLoop52", GAME_REGISTERS(STL_IntroSortLoop52)},
+    {s32(game::exe::fn::other::BSP_AiGroup_ForwardSlot04_00a2bd40), "lanec_ai", "AiGroup_ForwardSlot04", enter_A2BD40},
+    {EXE_ROW(fn::ai::AiGroup_CopyCommandFrom), "lanec_ai", "AiGroup_CopyCommandFrom", GAME_MEMBER(AiGroup_CopyCommandFrom)},
+    {EXE_ROW(fn::ai::AiGroup_OrderRetreat), "lanec_ai", "AiGroup_OrderRetreat", GAME_MEMBER(AiGroup_OrderRetreat)},
+    {EXE_ROW(fn::hud::BSP_AiDebug_DefaultTextStyle), "lanec_ai", "AiDebug_DefaultTextStyle", GAME_STDCALL(AiDebug_DefaultTextStyle)},
+    {EXE_ROW(fn::aiGroup::shouldRouteCautiously), "lanec_ai", "AiGroup_ShouldRouteCautiously", GAME_MEMBER(AiGroup_ShouldRouteCautiously)},
+    {EXE_ROW(fn::aiGroup::orderAttackOnGroup), "lanec_ai", "AiGroup_OrderAttackOnGroup", GAME_MEMBER(AiGroup_OrderAttackOnGroup)},
+    {EXE_ROW(fn::ai::AiDebug_GroupMembersOverlay), "lanec_ai", "AiDebug_GroupMembersOverlay", GAME_MEMBER(AiDebug_GroupMembersOverlay)},
+    {EXE_ROW(fn::ai::AiController_TickElement), "lanec_ai", "AiController_TickElement", GAME_MEMBER(AiController_TickElement)},
+    {EXE_ROW(fn::ai::function_A317D0), "lanec_ai", "function_A317D0", GAME_STDCALL(function_A317D0)},
+    {EXE_ROW(fn::ai::function_A317E0), "lanec_ai", "function_A317E0", GAME_STDCALL(function_A317E0)},
+    {EXE_ROW(fn::shared::fn_A31910), "lanec_ai", "function_A31910", GAME_MEMBER(function_A31910)},
+    {EXE_ROW(fn::shared::fn_A31920), "lanec_ai", "function_A31920", GAME_MEMBER(function_A31920)},
 };
+extern "C" const x32::Fn k3a_00A1FE30 = GAME_REGISTERS(function_A1FE30); extern "C" void k3_00A1FE30(x32::Cpu& c) { k3a_00A1FE30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A21CA0 = GAME_MEMBER(function_A21CA0); extern "C" void k3_00A21CA0(x32::Cpu& c) { k3a_00A21CA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A28300 = GAME_REGISTERS(STL_IntroSortLoop52); extern "C" void k3_00A28300(x32::Cpu& c) { k3a_00A28300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2C050 = GAME_STDCALL(AiDebug_DefaultTextStyle); extern "C" void k3_00A2C050(x32::Cpu& c) { k3a_00A2C050(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -10,7 +10,7 @@ u8 function_80E3D0(Object_1* self) {
 }
 
 x32::Rep rows[] = {
-    {0x80E3D0, "auto_ships", "function_80E3D0", GAME_MEMBER(function_80E3D0)},
+    {EXE_ROW(fn::ships::function_80E3D0), "auto_ships", "function_80E3D0", GAME_MEMBER(function_80E3D0)},
 };
 const bool installed = install(rows);
 }  // namespace

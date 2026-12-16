@@ -25,7 +25,7 @@ void DynSap_ProcessPendingEndpoints(DynSap* dynSap) {
 void enter_C4CBF0(Cpu& c) { enterPrivate(c, 0, [&] { return DynSap_ProcessPendingEndpoints(incoming<DynSap*>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0xC4CBF0, "lanec_physics", "DynSap_ProcessPendingEndpoints", enter_C4CBF0},
+    {s32(game::exe::fn::other::BSP_DynSap_ProcessPendingEndpoints_00C4CBF0), "lanec_physics", "DynSap_ProcessPendingEndpoints", enter_C4CBF0},
 };
 const bool installed = install(rows);
 }  // namespace

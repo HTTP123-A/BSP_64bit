@@ -153,7 +153,7 @@ void enter_B63D50(Cpu& c) {
     fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + 0x28));
     memory<u32>(ecx + 0x1C) = x0.u[0];
     memory<u32>(ecx + 0x2C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
     memory<u32>(ecx + 0x3C) = x0.u[0];
     memory<float>(ecx + 0x38) = float(fpu.pop());
@@ -179,7 +179,7 @@ void enter_B63F10(Cpu& c) {
     word3C = edi;
     ecx = entry + 8;
     edi = edx;
-    enter(c, entry - 0x3C, 0x419440u, 0xB63F22u);  // Vector3f_Length
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::cameraInput::lookAt + 0x12);  // Vector3f_Length
     part<float>(word34, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(word34, 0));
@@ -223,7 +223,7 @@ atB63F47:
     fpu.push(memory<float>(eax + 8));
     fpu[0] = fpu.sub(fpu[0], part<float>(word4, 0));
     part<float>(arg4, 0) = float(fpu.pop());
-    enter(c, entry - 0x3C, 0x419440u, 0xB63FACu);  // Vector3f_Length
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::cameraInput::lookAt + 0x9C);  // Vector3f_Length
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(arg1, 0));
@@ -274,10 +274,10 @@ atB63FCF:
     { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
     goto atB64045;
 atB64037:
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     x0.f[0] -= part<float>(arg1, 0);
 atB64045:
-    fpu.push(memory<double>(0xD62BA0u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D62BA0));
     arg1 = x0.u[0];
     fpu.push(part<float>(arg1, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
@@ -305,7 +305,7 @@ atB64045:
     fpu[1] = fpu[0]; fpu.drop();
     fpu[1] = fpu[0]; fpu.drop();
      fpu.drop();
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A3A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A3A0));
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     part<float>(word1C, 0) = float(fpu.pop());
     goto atB64113;
@@ -326,7 +326,7 @@ atB640A5:
     fpu[3] = fpu[0]; fpu.drop();
     fpu[1] = fpu[0]; fpu.drop();
     fpu[1] = fpu[0]; fpu.drop();
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A3A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A3A0));
     fpu[0] = fpu.add(fpu[0], part<float>(word24, 0));
     part<float>(word24, 0) = float(fpu.pop());
     goto atB64113;
@@ -343,7 +343,7 @@ atB640D9:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto atB64111;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A3A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A3A0));
     fpu[0] = fpu.add(fpu[0], part<float>(word24, 0));
     part<float>(word24, 0) = float(fpu.pop());
     goto atB64113;
@@ -362,9 +362,9 @@ atB64113:
     word40 = eax;
     edx = entry - 0x24;
     ecx = entry - 0x18;
-    enter(c, entry - 0x40, 0x4F9B30u, 0xB64125u);  // Vector3f_Cross
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_Vector3f_Cross, game::exe::fn::cameraInput::lookAt + 0x215);  // Vector3f_Cross
     ecx = entry - 0x18;
-    enter(c, entry - 0x3C, 0x419440u, 0xB6412Eu);  // Vector3f_Length
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::cameraInput::lookAt + 0x21E);  // Vector3f_Length
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(0.0);
     fpu.push(part<float>(arg1, 0));
@@ -399,9 +399,9 @@ atB64153:
     part<float>(word14, 0) = float(fpu.pop());
     fpu.push(part<float>(arg4, 0));
     part<float>(word10, 0) = float(fpu.pop());
-    enter(c, entry - 0x40, 0x4F9B30u, 0xB6419Du);  // Vector3f_Cross
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_Vector3f_Cross, game::exe::fn::cameraInput::lookAt + 0x28D);  // Vector3f_Cross
     ecx = entry - 0x24;
-    enter(c, entry - 0x3C, 0x419440u, 0xB641A6u);  // Vector3f_Length
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::cameraInput::lookAt + 0x296);  // Vector3f_Length
     part<float>(arg1, 0) = float(fpu.pop());
     fpu.push(0.0);
     x0 = {};
@@ -439,7 +439,7 @@ atB641CB:
     { const u32 bits = word28; x1 = {}; x1.u[0] = bits; }
     fpu[0] = fpu.mul(fpu[0], part<float>(word1C, 0));
     memory<u32>(esi + 0x2C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     edi = word3C;
     part<float>(word10, 0) = float(fpu.pop());
     memory<u32>(esi + 0x28) = x1.u[0];
@@ -500,8 +500,8 @@ atB641CB:
 }
 
 x32::Rep rows[] = {
-    {0xB63D50, "auto_mixed", "Matrix_BuildOrthogonalScaledAffineInverse", enter_B63D50},
-    {0xB63F10, "auto_mixed", "Matrix_BuildLookAt", enter_B63F10},
+    {s32(game::exe::fn::math::invertAffine), "auto_mixed", "Matrix_BuildOrthogonalScaledAffineInverse", enter_B63D50},
+    {s32(game::exe::fn::cameraInput::lookAt), "auto_mixed", "Matrix_BuildLookAt", enter_B63F10},
 };
 const bool installed = install(rows);
 }  // namespace

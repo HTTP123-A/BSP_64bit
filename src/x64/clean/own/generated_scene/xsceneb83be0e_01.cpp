@@ -77,7 +77,7 @@ void InitializeSceneResource(InitializeSceneResource_2* self) {
     if (g_109020C != 0) return;
     g_109020C = 1;
     self->field_8 = kText_cSceneResource;
-    exe::TypeInfo_InitializeRoot(0x109DB84u);
+    exe::TypeInfo_InitializeRoot(game::exe::var::scene::rootTypeId);
     self->typeId_4.address = g_109DB84.address;
     auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
     const s32 value_4 = counterSingleton->field_4;
@@ -93,7 +93,7 @@ void FallbackResourceType_InitializeDescriptor(FallbackResourceType* self) {
     if (g_109020C == 0) {
         g_109020C = 1;
         g_1090218 = kText_cSceneResource;
-        exe::TypeInfo_InitializeRoot(0x109DB84u);
+        exe::TypeInfo_InitializeRoot(game::exe::var::scene::rootTypeId);
         g_1090214.address = g_109DB84.address;
         auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
         const s32 value_4 = counterSingleton->field_4;
@@ -127,7 +127,7 @@ void function_B886B0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -146,7 +146,7 @@ Object_20* function_B88DE0(Out_of_range_std* self, Object_20* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         resourceInstanceTypeTree_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     ResourceInstanceTypeTree* resourceInstanceTypeTree_8{};
     ResourceInstanceTypeTree* resourceInstanceTypeTree_43{};
@@ -331,21 +331,21 @@ float SkinItem_GetScalar(SkinItem* self) {
 // B8F8C0
 Group* Group_DeletingDestructor(Group* self, s32 extra, u32 arg1) {
     exe::Group_Destroy(self, extra);
-    if (arg1 & 1) exe::GroupPool_ReturnRawSlot(0x10902F4u, self);
+    if (arg1 & 1) exe::GroupPool_ReturnRawSlot(game::exe::var::scene::backValue, self);
     return self;
 }
 
 // B915A0
 BoneModel* BoneModel_ScalarDelete(BoneModel* self, s32 extra, u32 arg1) {
     exe::BoneModel_Destruct(self, extra);
-    if (arg1 & 1) exe::Mit_PoolAllocator_400_32_Free(0x1090390u, self);
+    if (arg1 & 1) exe::Mit_PoolAllocator_400_32_Free(game::exe::var::scene::backValue2, self);
     return self;
 }
 
 // B916C0
 SkinModel* SkinModel_ScalarDelete(SkinModel* self, u32 arg1) {
     exe::SkinModel_Destruct(self);
-    if (arg1 & 1) exe::Mit_PoolAllocator_404_32_Free(0x1090358u, self);
+    if (arg1 & 1) exe::Mit_PoolAllocator_404_32_Free(game::exe::var::scene::backValue3, self);
     return self;
 }
 
@@ -354,18 +354,18 @@ void enter_B8F8C0(Cpu& c) { enterPrivate(c, 1, [&] { return Group_DeletingDestru
 void enter_B915A0(Cpu& c) { enterPrivate(c, 1, [&] { return BoneModel_ScalarDelete(incoming<BoneModel*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xB83BE0, "auto_scene", "SceneRegistry_ClearAndReset", GAME_MEMBER(SceneRegistry_ClearAndReset)},
-    {0xB83C50, "auto_scene", "SceneResource_Construct", GAME_MEMBER(SceneResource_Construct)},
-    {0xB83E50, "auto_scene", "SceneRegistry_EraseKey", GAME_MEMBER(SceneRegistry_EraseKey)},
-    {0xB869C0, "auto_scene", "InitializeSceneResource", GAME_MEMBER(InitializeSceneResource)},
-    {0xB86A00, "auto_scene", "FallbackResourceType_InitializeDescriptor", GAME_MEMBER(FallbackResourceType_InitializeDescriptor)},
-    {0xB86AE0, "auto_scene", "ResourceInterface_ScalarDelete", GAME_MEMBER(ResourceInterface_ScalarDelete)},
-    {0xB886B0, "auto_scene", "function_B886B0", GAME_STDCALL(function_B886B0)},
-    {0xB88DE0, "auto_scene", "function_B88DE0", GAME_MEMBER(function_B88DE0)},
-    {0xB8A1B0, "auto_scene", "SkinItem_GetScalar", GAME_MEMBER(SkinItem_GetScalar)},
-    {0xB8F8C0, "auto_scene", "Group_DeletingDestructor", enter_B8F8C0},
-    {0xB915A0, "auto_scene", "BoneModel_ScalarDelete", enter_B915A0},
-    {0xB916C0, "auto_scene", "SkinModel_ScalarDelete", GAME_MEMBER(SkinModel_ScalarDelete)},
+    {EXE_ROW(fn::other::BSP_SceneRegistry_ClearAndReset), "auto_scene", "SceneRegistry_ClearAndReset", GAME_MEMBER(SceneRegistry_ClearAndReset)},
+    {EXE_ROW(fn::files::BSP_SceneResource_Construct), "auto_scene", "SceneResource_Construct", GAME_MEMBER(SceneResource_Construct)},
+    {EXE_ROW(fn::sceneRegistry::eraseKey), "auto_scene", "SceneRegistry_EraseKey", GAME_MEMBER(SceneRegistry_EraseKey)},
+    {EXE_ROW(fn::files::BSP_InitializeSceneResource_00b869c0), "auto_scene", "InitializeSceneResource", GAME_MEMBER(InitializeSceneResource)},
+    {EXE_ROW(fn::script::BSP_FallbackResourceType_InitializeDescriptor), "auto_scene", "FallbackResourceType_InitializeDescriptor", GAME_MEMBER(FallbackResourceType_InitializeDescriptor)},
+    {EXE_ROW(fn::scene::ResourceInterface_ScalarDelete), "auto_scene", "ResourceInterface_ScalarDelete", GAME_MEMBER(ResourceInterface_ScalarDelete)},
+    {EXE_ROW(fn::scene::fn_B886B0), "auto_scene", "function_B886B0", GAME_STDCALL(function_B886B0)},
+    {EXE_ROW(fn::scene::function_B88DE0), "auto_scene", "function_B88DE0", GAME_MEMBER(function_B88DE0)},
+    {EXE_ROW(fn::models::BSP_SkinItem_GetScalar), "auto_scene", "SkinItem_GetScalar", GAME_MEMBER(SkinItem_GetScalar)},
+    {s32(game::exe::fn::other::BSP_Group_DeletingDestructor), "auto_scene", "Group_DeletingDestructor", enter_B8F8C0},
+    {s32(game::exe::fn::models::BSP_BoneModel_ScalarDelete), "auto_scene", "BoneModel_ScalarDelete", enter_B915A0},
+    {EXE_ROW(fn::scene::SkinModel_ScalarDelete), "auto_scene", "SkinModel_ScalarDelete", GAME_MEMBER(SkinModel_ScalarDelete)},
 };
 extern "C" const x32::Fn k3a_00B83BE0 = GAME_MEMBER(SceneRegistry_ClearAndReset); extern "C" void k3_00B83BE0(x32::Cpu& c) { k3a_00B83BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B83C50 = GAME_MEMBER(SceneResource_Construct); extern "C" void k3_00B83C50(x32::Cpu& c) { k3a_00B83C50(c); }   // K3 direct target

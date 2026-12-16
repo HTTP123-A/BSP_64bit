@@ -38,7 +38,7 @@ void Dyn_LCPSolver2_StoreContactImpulses(Object_1* object) {
 }
 
 x32::Rep rows[] = {
-    {0xC350C0, "lanec_physics", "Dyn_LCPSolver2_StoreContactImpulses", GAME_STDCALL(Dyn_LCPSolver2_StoreContactImpulses)},
+    {EXE_ROW(fn::other::Dyn_LCPSolver2_StoreContactImpulses), "lanec_physics", "Dyn_LCPSolver2_StoreContactImpulses", GAME_STDCALL(Dyn_LCPSolver2_StoreContactImpulses)},
 };
 const bool installed = install(rows);
 }  // namespace

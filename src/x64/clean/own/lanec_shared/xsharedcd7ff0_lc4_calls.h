@@ -7,7 +7,7 @@
 namespace game::xsharedcd7ff0_lc4 {
 
 namespace exe {
-inline s32 TypeInfo_InitializeCameraAnimator(Word self) { return callVia<s32>(k3_00B78170, 0xB78170, self); }
-inline s32 Optimized3dNodeAnimator_InitializeTypeInfo(Word self) { return callVia<s32>(k3_00B781F0, 0xB781F0, self); }
+inline s32 TypeInfo_InitializeCameraAnimator(Word self) { return callVia<s32>(k3_00B78170, game::exe::fn::models::BSP_TypeInfo_InitializeCameraAnimator, self); }
+inline s32 Optimized3dNodeAnimator_InitializeTypeInfo(Word self) { return callVia<s32>(k3_00B781F0, game::exe::fn::render::BSP_Optimized3dNodeAnimator_InitializeTypeInfo, self); }
 }
 }

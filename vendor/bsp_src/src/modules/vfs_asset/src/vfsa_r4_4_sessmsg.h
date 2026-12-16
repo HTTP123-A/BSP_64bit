@@ -8,8 +8,8 @@
 namespace vfsa {
 namespace w4 {
 
-constexpr u32 kBitReadU8 = 0x428C70;    // BitCursor_ReadUnsignedByte(ECX cursor, u8* out, bits) ret 8
-constexpr u32 kBitRewind = 0x428B80;    // BitCursor_Rewind(ECX cursor, bits) ret 4
+constexpr u32 kBitReadU8 = ::game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte;    // BitCursor_ReadUnsignedByte(ECX cursor, u8* out, bits) ret 8
+constexpr u32 kBitRewind = ::game::exe::fn::other::BSP_BitCursor_Rewind;    // BitCursor_Rewind(ECX cursor, bits) ret 4
 
 // this = session/bitstream holder, cursor at this+4.
 //   ReadUnsignedByte(this+4, &local+3, 8); Rewind(this+4, 8); code = local+3 (byte)

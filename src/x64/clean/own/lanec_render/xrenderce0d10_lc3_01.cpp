@@ -6,11 +6,11 @@ namespace game::xrenderce0d10_lc3 {
 namespace {
 // CE0D10
 s32 PhysicalVertexBufferPool_StaticShutdown() {
-    return exe::PhysicalBufferPool_Destroy(0x108FDE0u);
+    return exe::PhysicalBufferPool_Destroy(game::exe::var::render::vertexBuffers);
 }
 
 x32::Rep rows[] = {
-    {0xCE0D10, "lanec_render", "PhysicalVertexBufferPool_StaticShutdown", GAME_STDCALL(PhysicalVertexBufferPool_StaticShutdown)},
+    {EXE_ROW(fn::render::BSP_PhysicalVertexBufferPool_StaticShutdown), "lanec_render", "PhysicalVertexBufferPool_StaticShutdown", GAME_STDCALL(PhysicalVertexBufferPool_StaticShutdown)},
 };
 const bool installed = install(rows);
 }  // namespace

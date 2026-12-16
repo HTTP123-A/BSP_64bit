@@ -585,9 +585,9 @@ void SpawnMember_ReadLuaTable(SpawnMember* self, s32 extra, LuaTable* luaTable) 
 void enter_944210(Cpu& c) { enterPrivate(c, 1, [&] { return SpawnMember_ReadLuaTable(incoming<SpawnMember*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<LuaTable*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9426D0, "auto_script", "LuaSpawn_LineSearch", GAME_REGISTERS(LuaSpawn_LineSearch)},
-    {0x942CB0, "auto_script", "LuaSpawn_PlaceDirectly", GAME_REGISTERS(LuaSpawn_PlaceDirectly)},
-    {0x944210, "auto_script", "SpawnMember_ReadLuaTable", enter_944210},
+    {EXE_ROW(fn::script::LuaSpawn_LineSearch), "auto_script", "LuaSpawn_LineSearch", GAME_REGISTERS(LuaSpawn_LineSearch)},
+    {EXE_ROW(fn::script::LuaSpawn_PlaceDirectly), "auto_script", "LuaSpawn_PlaceDirectly", GAME_REGISTERS(LuaSpawn_PlaceDirectly)},
+    {s32(game::exe::fn::script::BSP_SpawnMember_ReadLuaTable), "auto_script", "SpawnMember_ReadLuaTable", enter_944210},
 };
 const bool installed = install(rows);
 }  // namespace

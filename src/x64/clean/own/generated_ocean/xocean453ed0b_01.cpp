@@ -25,7 +25,7 @@ void enter_453ED0(Cpu& c) {
 at453EF0:
     push(c, edi);
     ecx = esi;
-    enter(c, esp, memory<u32>(esp + 0x28), 0x453EF7u);
+    enter(c, esp, memory<u32>(esp + 0x28), game::exe::fn::ocean::vector_copy_constructor_iterator + 0x27);
     esi += ebx;
     edi += ebx;
     ebp -= 1;
@@ -39,7 +39,7 @@ at453F03:
 }
 
 x32::Rep rows[] = {
-    {0x453ED0, "auto_ocean", "_vector_copy_constructor_iterator_", enter_453ED0},
+    {s32(game::exe::fn::ocean::vector_copy_constructor_iterator), "auto_ocean", "_vector_copy_constructor_iterator_", enter_453ED0},
 };
 const bool installed = install(rows);
 }  // namespace

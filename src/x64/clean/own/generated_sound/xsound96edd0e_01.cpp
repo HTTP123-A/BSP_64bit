@@ -136,9 +136,9 @@ String* function_97BD10(String* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0x96EDD0, "auto_sound", "function_96EDD0", GAME_STDCALL(function_96EDD0)},
-    {0x97B5E0, "auto_sound", "resolve_message_key", GAME_STDCALL(resolve_message_key)},
-    {0x97BD10, "auto_sound", "function_97BD10", GAME_MEMBER(function_97BD10)},
+    {EXE_ROW(fn::sound::fn_96EDD0), "auto_sound", "function_96EDD0", GAME_STDCALL(function_96EDD0)},
+    {EXE_ROW(fn::sound::resolve_message_key), "auto_sound", "resolve_message_key", GAME_STDCALL(resolve_message_key)},
+    {EXE_ROW(fn::sound::function_97BD10), "auto_sound", "function_97BD10", GAME_MEMBER(function_97BD10)},
 };
 extern "C" const x32::Fn k3a_0096EDD0 = GAME_STDCALL(function_96EDD0); extern "C" void k3_0096EDD0(x32::Cpu& c) { k3a_0096EDD0(c); }   // K3 direct target
 const bool installed = install(rows);

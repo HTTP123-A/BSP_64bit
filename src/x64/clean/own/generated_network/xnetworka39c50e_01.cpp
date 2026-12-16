@@ -10,7 +10,7 @@ s32 cNetworkClient_JoinLocalPlayer(BSP* self, s32 invited) {
     Object_2 local2{};
     local2.field_0 = invited;
     const s32 value = part<u8>(local2.field_0, 0);
-    const s32 value2 = u8(value) != 0 ? kText_Invite : 0xce3a90;
+    const s32 value2 = u8(value) != 0 ? kText_Invite : s32(game::exe::var::rdata::rdata_CE3A90);
     exe::function_4254B0(value2, kText_ONLINE_Client_Join_Local_Player_s, value2);
     s32 local{};
     local = exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8);
@@ -228,18 +228,18 @@ void enter_A39CC0(Cpu& c) { enterPrivate(c, 0, [&] { return cNetworkClient_Leave
 void enter_A39DC0(Cpu& c) { enterPrivate(c, 0, [&] { return cNetworkClient_DisconnectFromServer(incoming<BSP*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xA39C50, "auto_network", "cNetworkClient_JoinLocalPlayer", GAME_MEMBER(cNetworkClient_JoinLocalPlayer)},
-    {0xA39CC0, "auto_network", "cNetworkClient_LeaveLocalPlayer", enter_A39CC0},
-    {0xA39D10, "auto_network", "cNetworkClient_Update", GAME_MEMBER(cNetworkClient_Update)},
-    {0xA39D40, "auto_network", "cNetworkClient_SetServerAddress", GAME_MEMBER(cNetworkClient_SetServerAddress)},
-    {0xA39D90, "auto_network", "cNetworkClient_Close", GAME_MEMBER(cNetworkClient_Close)},
-    {0xA39DC0, "auto_network", "cNetworkClient_DisconnectFromServer", enter_A39DC0},
-    {0xA39E30, "auto_network", "cNetworkClient_Destruct", GAME_MEMBER(cNetworkClient_Destruct)},
-    {0xA39F00, "auto_network", "cNetworkClient_RemoveRemotePlayer", GAME_MEMBER(cNetworkClient_RemoveRemotePlayer)},
-    {0xA39F70, "auto_network", "cNetworkClient_Open", GAME_MEMBER(cNetworkClient_Open)},
-    {0xA3A0C0, "auto_network", "WideString_AssignCString", GAME_MEMBER(WideString_AssignCString)},
-    {0xA3A110, "auto_network", "WideString_AssignPadded", GAME_REGISTERS(WideString_AssignPadded)},
-    {0xA3A160, "auto_network", "cNetworkClient_HandlePacket", GAME_MEMBER(cNetworkClient_HandlePacket)},
+    {EXE_ROW(fn::network::BSP_cNetworkClient_JoinLocalPlayer), "auto_network", "cNetworkClient_JoinLocalPlayer", GAME_MEMBER(cNetworkClient_JoinLocalPlayer)},
+    {s32(game::exe::fn::network::BSP_cNetworkClient_LeaveLocalPlayer), "auto_network", "cNetworkClient_LeaveLocalPlayer", enter_A39CC0},
+    {EXE_ROW(fn::network::BSP_cNetworkClient_Update), "auto_network", "cNetworkClient_Update", GAME_MEMBER(cNetworkClient_Update)},
+    {EXE_ROW(fn::network::BSP_cNetworkClient_SetServerAddress), "auto_network", "cNetworkClient_SetServerAddress", GAME_MEMBER(cNetworkClient_SetServerAddress)},
+    {EXE_ROW(fn::network::cNetworkClient_Close), "auto_network", "cNetworkClient_Close", GAME_MEMBER(cNetworkClient_Close)},
+    {s32(game::exe::fn::network::BSP_cNetworkClient_DisconnectFromServer), "auto_network", "cNetworkClient_DisconnectFromServer", enter_A39DC0},
+    {EXE_ROW(fn::network::BSP_cNetworkClient_Destruct), "auto_network", "cNetworkClient_Destruct", GAME_MEMBER(cNetworkClient_Destruct)},
+    {EXE_ROW(fn::network::BSP_cNetworkClient_RemoveRemotePlayer), "auto_network", "cNetworkClient_RemoveRemotePlayer", GAME_MEMBER(cNetworkClient_RemoveRemotePlayer)},
+    {EXE_ROW(fn::network::BSP_cNetworkClient_Open), "auto_network", "cNetworkClient_Open", GAME_MEMBER(cNetworkClient_Open)},
+    {EXE_ROW(fn::other::BSP_WideString_AssignCString), "auto_network", "WideString_AssignCString", GAME_MEMBER(WideString_AssignCString)},
+    {EXE_ROW(fn::other::BSP_WideString_AssignPadded), "auto_network", "WideString_AssignPadded", GAME_REGISTERS(WideString_AssignPadded)},
+    {EXE_ROW(fn::network::BSP_cNetworkClient_HandlePacket), "auto_network", "cNetworkClient_HandlePacket", GAME_MEMBER(cNetworkClient_HandlePacket)},
 };
 extern "C" const x32::Fn k3a_00A39D10 = GAME_MEMBER(cNetworkClient_Update); extern "C" void k3_00A39D10(x32::Cpu& c) { k3a_00A39D10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39D40 = GAME_MEMBER(cNetworkClient_SetServerAddress); extern "C" void k3_00A39D40(x32::Cpu& c) { k3a_00A39D40(c); }   // K3 direct target

@@ -32,7 +32,7 @@ GuiSoundRefPtr* GuiSoundRefPtr_CopyAssign(GuiSoundRefPtr* self, Ref<Object_2>* t
 }
 
 x32::Rep rows[] = {
-    {0xACD8E0, "auto_sound", "GuiSoundRefPtr_CopyAssign", GAME_REGISTERS(GuiSoundRefPtr_CopyAssign)},
+    {EXE_ROW(fn::hud::BSP_GuiSoundRefPtr_CopyAssign_00acd8e0), "auto_sound", "GuiSoundRefPtr_CopyAssign", GAME_REGISTERS(GuiSoundRefPtr_CopyAssign)},
 };
 extern "C" const x32::Fn k3a_00ACD8E0 = GAME_REGISTERS(GuiSoundRefPtr_CopyAssign); extern "C" void k3_00ACD8E0(x32::Cpu& c) { k3a_00ACD8E0(c); }   // K3 direct target
 const bool installed = install(rows);

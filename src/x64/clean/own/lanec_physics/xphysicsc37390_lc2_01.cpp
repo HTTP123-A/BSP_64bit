@@ -28,7 +28,7 @@ void DynPairReferences_Append(Object_1* object, s32 arg1) {
 void enter_C37390(Cpu& c) { enterPrivate(c, 1, [&] { return DynPairReferences_Append(incoming<Object_1*>(c.esi), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xC37390, "lanec_physics", "DynPairReferences_Append", enter_C37390},
+    {s32(game::exe::fn::other::BSP_DynPairReferences_Append_00C37390), "lanec_physics", "DynPairReferences_Append", enter_C37390},
 };
 const bool installed = install(rows);
 }  // namespace

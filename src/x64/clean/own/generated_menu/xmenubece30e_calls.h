@@ -5,29 +5,29 @@
 #include "xmenubece30e_types.h"
 
 namespace game::xmenubece30e {
-constexpr u32 kFunction_GuiTextPool_DestroyGlobal = 0xCE0A80;
-constexpr u32 kImport_SystemParametersInfoA = 0xCE2340;   // import
-constexpr u32 kTable_Win32Platform = 0xD68CC4;   // table of functions
-inline s32& g_E15334 = global<s32>(0xE15334);
+constexpr u32 kFunction_GuiTextPool_DestroyGlobal = game::exe::fn::hud::BSP_GuiTextPool_DestroyGlobal;
+constexpr u32 kImport_SystemParametersInfoA = game::exe::var::import::user32_SystemParametersInfoA;   // import
+constexpr u32 kTable_Win32Platform = game::exe::var::rdata::rdata_D68CC4;   // table of functions
+inline s32& g_E15334 = global<s32>(game::exe::var::data::data_E15334);
 namespace exe {
-inline s32 STL_ButtonList_Destroy(Word self) { return call<s32>(0xAAC3B0, self); }
-inline s32 GuiTextPool_Construct(Word self) { return call<s32>(0xAB77C0, self); }
-inline s32 WindowPlatformBase_Destroy(Word self) { return callVia<s32>(k3_00BE2B10, 0xBE2B10, self); }
-inline s32 TextQueue_Destroy(Word self) { return call<s32>(0xBEC730, self); }
-inline Object_6* TextQueue_CreateNode(Word a1, Word a2, Word a3) { return callVia<Object_6*>(k3_00BEC7B0, 0xBEC7B0, 0, {a1, a2, a3}); }
-inline s32 TextQueue_EraseIterator(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBEC990, self, {a1, a2, a3}); }
-inline s32 TextQueue_IncreaseCount(Word self, Word a1) { return call<s32>(0xBED290, self, {a1}); }
-inline s32 TextScanner_AcceptToken(Word self) { return callVia<s32>(k3_00BEE800, 0xBEE800, self); }
-inline u8 TextScanner_PeekByte(Word self) { return callVia<u8>(k3_00BEE840, 0xBEE840, self); }
-inline s32 TextScanner_AdvanceByte(Word self) { return call<s32>(0xBEE8C0, self); }
-inline Object_10* TextScanner_PeekToken(Word self) { return callVia<Object_10*>(k3_00BEE8E0, 0xBEE8E0, self); }
-inline s32 TextScanner_SkipWhitespace(Word self) { return callVia<s32>(k3_00BEEDB0, 0xBEEDB0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline s32 strchr(Word a1, Word a2) { return call<s32>(0xBF86F0, 0, {a1, a2}); }
-inline s32 function_BFB7B0(Word a1, Word a2, Word a3) { return call<s32>(0xBFB7B0, 0, {a1, a2, a3}); }
-inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, 0x427110, self, {a1}); }
-inline s32 LocaleNodePool_Destroy(Word self) { return call<s32>(0x435A50, self); }
+inline s32 STL_ButtonList_Destroy(Word self) { return callVia<s32>(k3_00AAC3B0, game::exe::fn::other::STL_ButtonList_Destroy, self); }
+inline s32 GuiTextPool_Construct(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiTextPool_Construct, self); }
+inline s32 WindowPlatformBase_Destroy(Word self) { return callVia<s32>(k3_00BE2B10, game::exe::fn::other::BSP_WindowPlatformBase_Destroy, self); }
+inline s32 TextQueue_Destroy(Word self) { return callVia<s32>(k3_00BEC730, game::exe::fn::hud::BSP_TextQueue_Destroy, self); }
+inline Object_6* TextQueue_CreateNode(Word a1, Word a2, Word a3) { return callVia<Object_6*>(k3_00BEC7B0, game::exe::fn::hud::BSP_TextQueue_CreateNode, 0, {a1, a2, a3}); }
+inline s32 TextQueue_EraseIterator(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BEC990, game::exe::fn::hud::BSP_TextQueue_EraseIterator, self, {a1, a2, a3}); }
+inline s32 TextQueue_IncreaseCount(Word self, Word a1) { return callVia<s32>(k3_00BED290, game::exe::fn::hud::BSP_TextQueue_IncreaseCount, self, {a1}); }
+inline s32 TextScanner_AcceptToken(Word self) { return callVia<s32>(k3_00BEE800, game::exe::fn::mission::takeWord, self); }
+inline u8 TextScanner_PeekByte(Word self) { return callVia<u8>(k3_00BEE840, game::exe::fn::hud::BSP_TextScanner_PeekByte, self); }
+inline s32 TextScanner_AdvanceByte(Word self) { return call<s32>(game::exe::fn::hud::BSP_TextScanner_AdvanceByte, self); }
+inline Object_10* TextScanner_PeekToken(Word self) { return callVia<Object_10*>(k3_00BEE8E0, game::exe::fn::mission::peekWord, self); }
+inline s32 TextScanner_SkipWhitespace(Word self) { return callVia<s32>(k3_00BEEDB0, game::exe::fn::hud::BSP_TextScanner_SkipWhitespace, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
+inline s32 strchr(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strchr, 0, {a1, a2}); }
+inline s32 function_BFB7B0(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_BFB7B0, 0, {a1, a2, a3}); }
+inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, game::exe::fn::stringArray::resize, self, {a1}); }
+inline s32 LocaleNodePool_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_LocaleNodePool_Destroy, self); }
 }
 }

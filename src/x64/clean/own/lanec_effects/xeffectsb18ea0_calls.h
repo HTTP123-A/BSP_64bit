@@ -5,9 +5,9 @@
 #include "xeffectsb18ea0_types.h"
 
 namespace game::xeffectsb18ea0 {
-constexpr u32 kTable_PhysicalStream = 0xD5C104;   // table of functions
+constexpr u32 kTable_PhysicalStream = game::exe::vtable::CountedObject;   // table of functions
 namespace exe {
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 }
 }

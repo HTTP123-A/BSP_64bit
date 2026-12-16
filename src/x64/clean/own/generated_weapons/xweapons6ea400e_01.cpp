@@ -15,7 +15,7 @@ void DepthChargeClass_Destruct(DepthChargeClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6EA400, "auto_weapons", "DepthChargeClass_Destruct", GAME_MEMBER(DepthChargeClass_Destruct)},
+    {EXE_ROW(fn::weapons::DepthChargeClass_Destruct), "auto_weapons", "DepthChargeClass_Destruct", GAME_MEMBER(DepthChargeClass_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -44,7 +44,7 @@ VFS* VFS_OpenStreamInto(VFS* self, s32 arg1, s32 arg2) {
 s32 NativeStream_WriteString(MemoryStream* self, Object_7* object, s32 arg2) {
     const s32 value_0 = object->field_0;
     s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = 0x109db64;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_109DB64;
     return callVirtual<s32>(self, 10, {value_4, value_0, arg2});
 }
 
@@ -150,18 +150,18 @@ Object_16* FileStore_GetFileDateSentinel(FileStore* self, Object_16* object, s32
 void enter_BE44A0(Cpu& c) { enterPrivate(c, 0, [&] { return VFS_ReleaseStream(incoming<VFS*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0xBE40B0, "auto_scene", "Stream_WriteDwordSlot50", GAME_MEMBER(Stream_WriteDwordSlot50)},
-    {0xBE40F0, "auto_scene", "Stream_WriteFloat", GAME_MEMBER(Stream_WriteFloat)},
-    {0xBE41A0, "auto_scene", "Stream_GetSizeLowAndOptionalHigh", GAME_MEMBER(Stream_GetSizeLowAndOptionalHigh)},
-    {0xBE4320, "auto_scene", "Stream_ReadWord40", GAME_MEMBER(Stream_ReadWord40)},
-    {0xBE4380, "auto_scene", "VFS_OpenStreamInto", GAME_MEMBER(VFS_OpenStreamInto)},
-    {0xBE4430, "auto_scene", "NativeStream_WriteString", GAME_MEMBER(NativeStream_WriteString)},
-    {0xBE44A0, "auto_scene", "VFS_ReleaseStream", enter_BE44A0},
-    {0xBE4770, "auto_scene", "Stream_ReadToEndAsString", GAME_MEMBER(Stream_ReadToEndAsString)},
-    {0xBE5320, "auto_scene", "FileStoreFactory_Construct", GAME_MEMBER(FileStoreFactory_Construct)},
-    {0xBE5630, "auto_scene", "UpperBoundNativeFileStorePendingName", GAME_MEMBER(UpperBoundNativeFileStorePendingName)},
-    {0xBE5750, "auto_scene", "DistanceNativeFileStorePendingIterators", GAME_CDECL(DistanceNativeFileStorePendingIterators)},
-    {0xBE5C80, "auto_scene", "FileStore_GetFileDateSentinel", GAME_MEMBER(FileStore_GetFileDateSentinel)},
+    {EXE_ROW(fn::scene::Stream_WriteDwordSlot50), "auto_scene", "Stream_WriteDwordSlot50", GAME_MEMBER(Stream_WriteDwordSlot50)},
+    {EXE_ROW(fn::scene::Stream_WriteFloat), "auto_scene", "Stream_WriteFloat", GAME_MEMBER(Stream_WriteFloat)},
+    {EXE_ROW(fn::scene::Stream_GetSizeLowAndOptionalHigh), "auto_scene", "Stream_GetSizeLowAndOptionalHigh", GAME_MEMBER(Stream_GetSizeLowAndOptionalHigh)},
+    {EXE_ROW(fn::scene::Stream_ReadWord40), "auto_scene", "Stream_ReadWord40", GAME_MEMBER(Stream_ReadWord40)},
+    {EXE_ROW(fn::files::BSP_VFS_OpenStreamInto), "auto_scene", "VFS_OpenStreamInto", GAME_MEMBER(VFS_OpenStreamInto)},
+    {EXE_ROW(fn::scene::NativeStream_WriteString), "auto_scene", "NativeStream_WriteString", GAME_MEMBER(NativeStream_WriteString)},
+    {s32(game::exe::fn::files::BSP_VFS_ReleaseStream), "auto_scene", "VFS_ReleaseStream", enter_BE44A0},
+    {EXE_ROW(fn::scene::Stream_ReadToEndAsString), "auto_scene", "Stream_ReadToEndAsString", GAME_MEMBER(Stream_ReadToEndAsString)},
+    {EXE_ROW(fn::files::BSP_FileStoreFactory_Construct), "auto_scene", "FileStoreFactory_Construct", GAME_MEMBER(FileStoreFactory_Construct)},
+    {EXE_ROW(fn::files::BSP_UpperBoundNativeFileStorePendingName), "auto_scene", "UpperBoundNativeFileStorePendingName", GAME_MEMBER(UpperBoundNativeFileStorePendingName)},
+    {EXE_ROW(fn::files::BSP_DistanceNativeFileStorePendingIterators), "auto_scene", "DistanceNativeFileStorePendingIterators", GAME_CDECL(DistanceNativeFileStorePendingIterators)},
+    {EXE_ROW(fn::scene::FileStore_GetFileDateSentinel), "auto_scene", "FileStore_GetFileDateSentinel", GAME_MEMBER(FileStore_GetFileDateSentinel)},
 };
 extern "C" const x32::Fn k3a_00BE5630 = GAME_MEMBER(UpperBoundNativeFileStorePendingName); extern "C" void k3_00BE5630(x32::Cpu& c) { k3a_00BE5630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE5750 = GAME_CDECL(DistanceNativeFileStorePendingIterators); extern "C" void k3_00BE5750(x32::Cpu& c) { k3a_00BE5750(c); }   // K3 direct target

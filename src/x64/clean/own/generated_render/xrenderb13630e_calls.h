@@ -5,37 +5,37 @@
 #include "xrenderb13630e_types.h"
 
 namespace game::xrenderb13630e {
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kTable_MaterialPassRoot = 0xD5E508;   // table of functions
-constexpr u32 kTable_RenderResources = 0xD5E480;   // table of functions
-constexpr u32 kText_XXXX = 0xD5E460;   // "XXXX"
-constexpr u32 kText_black_tga = 0xD5E474;   // "black.tga"
-constexpr u32 kText_noise_dds = 0xD5E468;   // "noise.dds"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(0xF8D394);
-inline Ref<SceneRenderer>& g_F8D39C = global<Ref<SceneRenderer>>(0xF8D39C);
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kTable_MaterialPassRoot = game::exe::var::rdata::rdata_D5E508;   // table of functions
+constexpr u32 kTable_RenderResources = game::exe::var::rdata::rdata_D5E480;   // table of functions
+constexpr u32 kText_XXXX = game::exe::var::text::XXXX;   // "XXXX"
+constexpr u32 kText_black_tga = game::exe::var::text::black_tga;   // "black.tga"
+constexpr u32 kText_noise_dds = game::exe::var::text::noise_dds;   // "noise.dds"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(game::exe::var::mission::renderer);
+inline Ref<SceneRenderer>& g_F8D39C = global<Ref<SceneRenderer>>(game::exe::var::ship::updateSubmarine);
 namespace exe {
-inline s32 RenderService_InitializeParameters(Word self) { return callVia<s32>(k3_00B0CD80, 0xB0CD80, self); }
-inline s32 RenderService_PublishBase(Word self) { return call<s32>(0xB0F020, self); }
-inline s32 RenderService_DestroyBase(Word self) { return call<s32>(0xB0F0C0, self); }
-inline s32 RenderResources_ReleaseMembers(Word self) { return callVia<s32>(k3_00B0F6E0, 0xB0F6E0, self); }
-inline s32 RendererRecord_Destroy(Word self) { return call<s32>(0xB10740, self); }
-inline s32 RendererRecords_CopyForward(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B13280, 0xB13280, 0, {a1, a2, a3}); }
-inline RendererRecord* RendererRecords_CopyTail(Word a1, Word a2, Word a3) { return call<RendererRecord*>(0xB13630, 0, {a1, a2, a3}); }
-inline Object_3* RendererRecords_Erase(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<Object_3*>(0xB14480, self, {a1, a2, a3, a4, a5}); }
-inline s32 RendererRecordVector_DestroyStorage(Word self) { return callVia<s32>(k3_00B14500, 0xB14500, self); }
-inline s32 SceneRenderer_RenderScene(Word self, Word a1) { return call<s32>(0xB156C0, self, {a1}); }
-inline s32 RenderCommand_GetCamera(Word self) { return call<s32>(0xB1BF40, self); }
-inline s32 FrameTargets_SetColorSurface(Word self, Word a1, Word a2) { return call<s32>(0xB1FAB0, self, {a1, a2}); }
-inline s32 FrameTargets_SetDepthSurface(Word self, Word a1) { return callVia<s32>(k3_00B1FB00, 0xB1FB00, self, {a1}); }
-inline FrameTargets* FrameTargets_Construct(Word self) { return callVia<FrameTargets*>(k3_00B1FBB0, 0xB1FBB0, self); }
-inline bool D3D9Renderer_CanExecuteCommand(Word self) { return call<bool>(0xB20240, self); }
-inline Object_12* CockpitHelper_Construct(Word self) { return callVia<Object_12*>(k3_00B3C800, 0xB3C800, self); }
-inline s32 ShaderConstants_GatherAndUploadSystemPrefix(Word self, Word edx_) { return callRegisters<s32>(0xB46A70, self, edx_); }
-inline Object_11* RenderServiceTextureHelper_Construct(Word self) { return callVia<Object_11*>(k3_00B52550, 0xB52550, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x432050, self, edx_, {a1, a2}); }
+inline s32 RenderService_InitializeParameters(Word self) { return callVia<s32>(k3_00B0CD80, game::exe::fn::render::BSP_RenderService_InitializeParameters, self); }
+inline s32 RenderService_PublishBase(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderService_PublishBase, self); }
+inline s32 RenderService_DestroyBase(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderService_DestroyBase, self); }
+inline s32 RenderResources_ReleaseMembers(Word self) { return callVia<s32>(k3_00B0F6E0, game::exe::fn::render::BSP_RenderResources_ReleaseMembers, self); }
+inline s32 RendererRecord_Destroy(Word self) { return callVia<s32>(k3_00B10740, game::exe::fn::render::BSP_RendererRecord_Destroy, self); }
+inline s32 RendererRecords_CopyForward(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B13280, game::exe::fn::render::BSP_RendererRecords_CopyForward, 0, {a1, a2, a3}); }
+inline RendererRecord* RendererRecords_CopyTail(Word a1, Word a2, Word a3) { return call<RendererRecord*>(game::exe::fn::render::BSP_RendererRecords_CopyTail, 0, {a1, a2, a3}); }
+inline Object_3* RendererRecords_Erase(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<Object_3*>(game::exe::fn::render::BSP_RendererRecords_Erase, self, {a1, a2, a3, a4, a5}); }
+inline s32 RendererRecordVector_DestroyStorage(Word self) { return callVia<s32>(k3_00B14500, game::exe::fn::render::BSP_RendererRecordVector_DestroyStorage, self); }
+inline s32 SceneRenderer_RenderScene(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_SceneRenderer_RenderScene, self, {a1}); }
+inline s32 RenderCommand_GetCamera(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderCommand_GetCamera, self); }
+inline s32 FrameTargets_SetColorSurface(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::render::colourTarget, self, {a1, a2}); }
+inline s32 FrameTargets_SetDepthSurface(Word self, Word a1) { return callVia<s32>(k3_00B1FB00, game::exe::fn::render::depthTarget, self, {a1}); }
+inline FrameTargets* FrameTargets_Construct(Word self) { return callVia<FrameTargets*>(k3_00B1FBB0, game::exe::fn::render::startTargets, self); }
+inline bool D3D9Renderer_CanExecuteCommand(Word self) { return call<bool>(game::exe::fn::render::BSP_D3D9Renderer_CanExecuteCommand, self); }
+inline Object_12* CockpitHelper_Construct(Word self) { return callVia<Object_12*>(k3_00B3C800, game::exe::fn::other::BSP_CockpitHelper_Construct, self); }
+inline s32 ShaderConstants_GatherAndUploadSystemPrefix(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::shaderConstants::gatherAndUploadSystemPrefix, self, edx_); }
+inline Object_11* RenderServiceTextureHelper_Construct(Word self) { return callVia<Object_11*>(k3_00B52550, game::exe::fn::render::BSP_RenderServiceTextureHelper_Construct, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00432050, game::exe::fn::other::STL_NativeStringRange_Destroy_00432050, self, edx_, {a1, a2}); }
 }
 }

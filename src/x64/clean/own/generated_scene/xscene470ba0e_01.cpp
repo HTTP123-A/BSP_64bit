@@ -89,7 +89,7 @@ NamedClassBase* AnimClass_GetOrCreate(AnimClass* self) {
         exe::LuaStateOwner_GetGlobals(&g_E188A8->field_1A0C, advance(&luaObject, 40));
         exe::LuaObject_GetByName(advance(&luaObject, 40), advance(&luaObject, 20), kText_AnimClass);
         s32 name = self->name;
-        if (name == 0) name = 0xe1868c;
+        if (name == 0) name = game::exe::var::data::data_E1868C;
         exe::LuaObject_GetByName(advance(&luaObject, 20), &luaObject, name);
         index2 = as<NamedClassBase>(allocate(44u));
         if (!index2) {
@@ -189,18 +189,18 @@ s32 cloud_animation(CloudEntity* self) {
 }
 
 x32::Rep rows[] = {
-    {0x470BA0, "auto_scene", "ClassEntity37_GetVelocityZero", GAME_STDCALL(ClassEntity37_GetVelocityZero)},
-    {0x470C90, "auto_scene", "AnimClass_CreateEntity", GAME_MEMBER(AnimClass_CreateEntity)},
-    {0x471080, "auto_scene", "AnimEntity_SEntityInit", GAME_MEMBER(AnimEntity_SEntityInit)},
-    {0x4710D0, "auto_scene", "anim_entity_advance_time", GAME_MEMBER(anim_entity_advance_time)},
-    {0x472100, "auto_scene", "AnimClassRegistry_Construct", GAME_MEMBER(AnimClassRegistry_Construct)},
-    {0x472170, "auto_scene", "AnimClassRegistry_DestructBody", GAME_MEMBER(AnimClassRegistry_DestructBody)},
-    {0x4722D0, "auto_scene", "AnimClass_GetOrCreate", GAME_MEMBER(AnimClass_GetOrCreate)},
-    {0x472420, "auto_scene", "AnimClassRegistry_DeleteAllClasses", GAME_MEMBER(AnimClassRegistry_DeleteAllClasses)},
-    {0x4728F0, "auto_scene", "BulletVisualClass_CreateEntity", GAME_MEMBER(BulletVisualClass_CreateEntity)},
-    {0x475E60, "auto_scene", "Node_OrFlagsRecursive", GAME_MEMBER(Node_OrFlagsRecursive)},
-    {0x476B90, "auto_scene", "Entity_GetVisualClassField160", GAME_MEMBER(Entity_GetVisualClassField160)},
-    {0x476BB0, "auto_scene", "cloud_animation", GAME_MEMBER(cloud_animation)},
+    {EXE_ROW(fn::scene::ClassEntity37_GetVelocityZero), "auto_scene", "ClassEntity37_GetVelocityZero", GAME_STDCALL(ClassEntity37_GetVelocityZero)},
+    {EXE_ROW(fn::scene::AnimClass_CreateEntity), "auto_scene", "AnimClass_CreateEntity", GAME_MEMBER(AnimClass_CreateEntity)},
+    {EXE_ROW(fn::scene::AnimEntity_SEntityInit), "auto_scene", "AnimEntity_SEntityInit", GAME_MEMBER(AnimEntity_SEntityInit)},
+    {EXE_ROW(fn::scene::anim_entity_advance_time), "auto_scene", "anim_entity_advance_time", GAME_MEMBER(anim_entity_advance_time)},
+    {EXE_ROW(fn::scene::AnimClassRegistry_Construct), "auto_scene", "AnimClassRegistry_Construct", GAME_MEMBER(AnimClassRegistry_Construct)},
+    {EXE_ROW(fn::scene::AnimClassRegistry_DestructBody), "auto_scene", "AnimClassRegistry_DestructBody", GAME_MEMBER(AnimClassRegistry_DestructBody)},
+    {EXE_ROW(fn::models::BSP_AnimClass_GetOrCreate), "auto_scene", "AnimClass_GetOrCreate", GAME_MEMBER(AnimClass_GetOrCreate)},
+    {EXE_ROW(fn::models::BSP_AnimClassRegistry_DeleteAllClasses), "auto_scene", "AnimClassRegistry_DeleteAllClasses", GAME_MEMBER(AnimClassRegistry_DeleteAllClasses)},
+    {EXE_ROW(fn::scene::BulletVisualClass_CreateEntity), "auto_scene", "BulletVisualClass_CreateEntity", GAME_MEMBER(BulletVisualClass_CreateEntity)},
+    {EXE_ROW(fn::node::setFlags), "auto_scene", "Node_OrFlagsRecursive", GAME_MEMBER(Node_OrFlagsRecursive)},
+    {EXE_ROW(fn::entity::getVisualClassField160), "auto_scene", "Entity_GetVisualClassField160", GAME_MEMBER(Entity_GetVisualClassField160)},
+    {EXE_ROW(fn::scene::cloud_animation), "auto_scene", "cloud_animation", GAME_MEMBER(cloud_animation)},
 };
 extern "C" const x32::Fn k3a_004722D0 = GAME_MEMBER(AnimClass_GetOrCreate); extern "C" void k3_004722D0(x32::Cpu& c) { k3a_004722D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00472420 = GAME_MEMBER(AnimClassRegistry_DeleteAllClasses); extern "C" void k3_00472420(x32::Cpu& c) { k3a_00472420(c); }   // K3 direct target

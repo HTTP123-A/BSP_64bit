@@ -6,12 +6,12 @@ namespace game::xrendercd8250_lc3 {
 namespace {
 // CD8250
 s32 DrawSectionPool_InitializeStatic() {
-    exe::DrawSectionPool_Construct(0x10901D4u);
+    exe::DrawSectionPool_Construct(game::exe::var::render::sections);
     return exe::function_BF6FF5(kFunction_DrawSectionPool_DestroyStatic);
 }
 
 x32::Rep rows[] = {
-    {0xCD8250, "lanec_render", "DrawSectionPool_InitializeStatic", GAME_STDCALL(DrawSectionPool_InitializeStatic)},
+    {EXE_ROW(fn::render::DrawSectionPool_InitializeStatic), "lanec_render", "DrawSectionPool_InitializeStatic", GAME_STDCALL(DrawSectionPool_InitializeStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

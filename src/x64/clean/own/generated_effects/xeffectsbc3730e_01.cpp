@@ -341,18 +341,18 @@ void CloudRenderModelPool_FreeThunk(CloudRenderModelPool* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBC3730, "auto_effects", "CloudClass_PuffTransmittance", GAME_MEMBER(CloudClass_PuffTransmittance)},
-    {0xBC42E0, "auto_effects", "CloudClass_ReadSystemSpheres", GAME_MEMBER(CloudClass_ReadSystemSpheres)},
-    {0xBC43D0, "auto_effects", "CloudClass_ReadResource", GAME_MEMBER(CloudClass_ReadResource)},
-    {0xBC4480, "auto_effects", "CloudClass_ReadResourceFile", GAME_MEMBER(CloudClass_ReadResourceFile)},
-    {0xBC4530, "auto_effects", "CloudClass_LoadResource", GAME_MEMBER(CloudClass_LoadResource)},
-    {0xBC4620, "auto_effects", "CloudSphereVector_Destroy", GAME_MEMBER(CloudSphereVector_Destroy)},
-    {0xBC4660, "auto_effects", "CloudClass_DestructBody", GAME_MEMBER(CloudClass_DestructBody)},
-    {0xBC47D0, "auto_effects", "CloudClass_Load", GAME_MEMBER(CloudClass_Load)},
-    {0xBC4A60, "auto_effects", "CloudClass_Construct", GAME_MEMBER(CloudClass_Construct)},
-    {0xBC4D20, "auto_effects", "CloudRenderModel_Update", GAME_MEMBER(CloudRenderModel_Update)},
-    {0xBC5070, "auto_effects", "CloudRenderModelPool_Free", GAME_MEMBER(CloudRenderModelPool_Free)},
-    {0xBC51E0, "auto_effects", "CloudRenderModelPool_FreeThunk", GAME_MEMBER(CloudRenderModelPool_FreeThunk)},
+    {EXE_ROW(fn::effects::CloudClass_PuffTransmittance), "auto_effects", "CloudClass_PuffTransmittance", GAME_MEMBER(CloudClass_PuffTransmittance)},
+    {EXE_ROW(fn::ocean::BSP_CloudClass_ReadSystemSpheres), "auto_effects", "CloudClass_ReadSystemSpheres", GAME_MEMBER(CloudClass_ReadSystemSpheres)},
+    {EXE_ROW(fn::files::BSP_CloudClass_ReadResource), "auto_effects", "CloudClass_ReadResource", GAME_MEMBER(CloudClass_ReadResource)},
+    {EXE_ROW(fn::files::BSP_CloudClass_ReadResourceFile), "auto_effects", "CloudClass_ReadResourceFile", GAME_MEMBER(CloudClass_ReadResourceFile)},
+    {EXE_ROW(fn::files::BSP_CloudClass_LoadResource), "auto_effects", "CloudClass_LoadResource", GAME_MEMBER(CloudClass_LoadResource)},
+    {EXE_ROW(fn::effects::CloudSphereVector_Destroy), "auto_effects", "CloudSphereVector_Destroy", GAME_MEMBER(CloudSphereVector_Destroy)},
+    {EXE_ROW(fn::effects::CloudClass_DestructBody), "auto_effects", "CloudClass_DestructBody", GAME_MEMBER(CloudClass_DestructBody)},
+    {EXE_ROW(fn::ocean::BSP_CloudClass_Load), "auto_effects", "CloudClass_Load", GAME_MEMBER(CloudClass_Load)},
+    {EXE_ROW(fn::ocean::BSP_CloudClass_Construct_00bc4a60), "auto_effects", "CloudClass_Construct", GAME_MEMBER(CloudClass_Construct)},
+    {EXE_ROW(fn::effects::CloudRenderModel_Update), "auto_effects", "CloudRenderModel_Update", GAME_MEMBER(CloudRenderModel_Update)},
+    {EXE_ROW(fn::render::BSP_CloudRenderModelPool_Free), "auto_effects", "CloudRenderModelPool_Free", GAME_MEMBER(CloudRenderModelPool_Free)},
+    {EXE_ROW(fn::effects::CloudRenderModelPool_FreeThunk), "auto_effects", "CloudRenderModelPool_FreeThunk", GAME_MEMBER(CloudRenderModelPool_FreeThunk)},
 };
 extern "C" const x32::Fn k3a_00BC42E0 = GAME_MEMBER(CloudClass_ReadSystemSpheres); extern "C" void k3_00BC42E0(x32::Cpu& c) { k3a_00BC42E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC43D0 = GAME_MEMBER(CloudClass_ReadResource); extern "C" void k3_00BC43D0(x32::Cpu& c) { k3a_00BC43D0(c); }   // K3 direct target

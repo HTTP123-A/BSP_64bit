@@ -324,9 +324,9 @@ void MovCam_SetPathWalkPointProperty(MovCam* self, s32 arg1, s32 arg2, s32 arg3,
                 if (fromLuaTable != 0 && fromLuaTable != allocate2->field_24) exe::Observer_RegisterPair(fromLuaTable, allocate2);
             }
             exe::LuaObject_Destruct(advance(&luaObject, 116), exe::LuaObject_Assign(&luaObject, exe::LuaObject_GetByName(advance(&luaObject, 52), advance(&luaObject, 116), kText_pos)));
-            auto* byName = exe::LuaObject_GetByName(&luaObject, &luaObject.accuracy60percentRange, 0xcfd718);
-            auto* byName2 = exe::LuaObject_GetByName(&luaObject, advance(&luaObject, 96), 0xd045f8);
-            luaObject.field_48 = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(&luaObject, advance(&luaObject, 116), 0xceb488));
+            auto* byName = exe::LuaObject_GetByName(&luaObject, &luaObject.accuracy60percentRange, s32(game::exe::var::rdata::rdata_CFD718));
+            auto* byName2 = exe::LuaObject_GetByName(&luaObject, advance(&luaObject, 96), s32(game::exe::var::rdata::rdata_D045F8));
+            luaObject.field_48 = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(&luaObject, advance(&luaObject, 116), s32(game::exe::var::rdata::rdata_CEB488)));
             luaObject.owned = exe::LuaObject_GetNumber(byName2);
             luaObject.accuracy50percentRange = exe::LuaObject_GetNumber(byName);
             allocate2->offset = luaObject.field_48;
@@ -363,8 +363,8 @@ void MovCam_SetPathWalkPointProperty(MovCam* self, s32 arg1, s32 arg2, s32 arg3,
             }
             exe::LuaObject_Destruct(&luaObject.accuracy60percentRange, exe::LuaObject_Assign(&luaObject, exe::LuaObject_GetByName(advance(&luaObject, 52), &luaObject.accuracy60percentRange, kText_rotRefRotW)));
             if (exe::LuaObject_IsNil(&luaObject) == 0) {
-                auto* byName3 = exe::LuaObject_GetByName(&luaObject, advance(&luaObject, 96), 0xd045f8);
-                luaObject.accuracy50percentRange = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(&luaObject, &luaObject.accuracy60percentRange, 0xceb488));
+                auto* byName3 = exe::LuaObject_GetByName(&luaObject, advance(&luaObject, 96), s32(game::exe::var::rdata::rdata_D045F8));
+                luaObject.accuracy50percentRange = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(&luaObject, &luaObject.accuracy60percentRange, s32(game::exe::var::rdata::rdata_CEB488)));
                 luaObject.owned = exe::LuaObject_GetNumber(byName3);
                 allocate2->field_34 = luaObject.accuracy50percentRange;
                 allocate2->field_38 = luaObject.owned;
@@ -373,8 +373,8 @@ void MovCam_SetPathWalkPointProperty(MovCam* self, s32 arg1, s32 arg2, s32 arg3,
             }
             exe::LuaObject_Destruct(&luaObject.accuracy60percentRange, exe::LuaObject_Assign(&luaObject, exe::LuaObject_GetByName(advance(&luaObject, 52), &luaObject.accuracy60percentRange, kText_rotRefRotL)));
             if (exe::LuaObject_IsNil(&luaObject) == 0) {
-                auto* byName4 = exe::LuaObject_GetByName(&luaObject, advance(&luaObject, 96), 0xd045f8);
-                luaObject.accuracy50percentRange = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(&luaObject, &luaObject.accuracy60percentRange, 0xceb488));
+                auto* byName4 = exe::LuaObject_GetByName(&luaObject, advance(&luaObject, 96), s32(game::exe::var::rdata::rdata_D045F8));
+                luaObject.accuracy50percentRange = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(&luaObject, &luaObject.accuracy60percentRange, s32(game::exe::var::rdata::rdata_CEB488)));
                 luaObject.owned = exe::LuaObject_GetNumber(byName4);
                 allocate2->field_34 = luaObject.accuracy50percentRange;
                 allocate2->field_38 = luaObject.owned;
@@ -861,7 +861,7 @@ void enter_7A8DA0(Cpu& c) {
     u32 &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58);
     u32 &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC8BC68u;
+    word8 = game::exe::fn::eh::BSP_MovCam_StepDeckWalk;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -876,7 +876,7 @@ void enter_7A8DA0(Cpu& c) {
     word24 = esi;
     word20 = ebx;
     word1C = ebp;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     edx = memory<u32>(eax + 0x18EC);
     edi = memory<u32>(eax + edx * 4 + 0x18CC);
     edi = memory<u32>(edi + 0x28);
@@ -903,12 +903,12 @@ at7A8E20:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x5C);
     word5C = 5;
-    enter(c, entry - 0x5C, eax, 0x7A8E2Fu);
+    enter(c, entry - 0x5C, eax, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x8F);
     if (u8(eax) == 0) goto at7A8E79;
     ecx = memory<u32>(edi + 8);
     esi = memory<u32>(ecx + 4);
     word5C = 0xCu;
-    enter(c, entry - 0x5C, 0xBF681Bu, 0x7A8E40u);  // operator_new_00bf681b
+    enter(c, entry - 0x5C, game::exe::fn::crt::newMemory, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0xA0);  // operator_new_00bf681b
     if (eax == ebx) goto at7A8E51;
     memory<u32>(eax) = ebx;
     memory<u32>(eax + 4) = ebx;
@@ -939,7 +939,7 @@ at7A8E79:
 at7A8E89:
     word5C = ebx;
     word60 = ebx;
-    enter(c, entry - 0x60, 0x797070u, 0x7A8E90u);  // MovCam_SetLookTarget
+    enter(c, entry - 0x60, game::exe::fn::ai::BSP_MovCam_SetLookTarget, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0xF0);  // MovCam_SetLookTarget
     goto at7A917D;
 at7A8E95:
     edi = word40;
@@ -974,7 +974,7 @@ at7A8EE9:
     word5C = ebx;
     word60 = ecx;
     ecx = entry - 0x24;
-    enter(c, entry - 0x60, 0x793380u, 0x7A8EF7u);  // ReconList_PayloadAt
+    enter(c, entry - 0x60, game::exe::fn::weapons::BSP_ReconList_PayloadAt, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x157);  // ReconList_PayloadAt
     goto at7A9121;
 at7A8EFC:
     if (esi != 1) goto at7A8F15;
@@ -985,7 +985,7 @@ at7A8F0D:
     eax = memory<u32>(eax + 8);
     goto at7A9120;
 at7A8F15:
-    { const u32 bits = memory<u32>(0xCE4ADCu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE4ADC); x0 = {}; x0.u[0] = bits; }
     ebp = 0;
     { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     word34 = x0.u[0];
@@ -1026,7 +1026,7 @@ at7A8F87:
     edx = entry - 0x2C;
     word68 = edx;
     ecx = edi;
-    enter(c, entry - 0x68, 0x79F710u, 0x7A8F9Cu);  // MovCam_GetVehicleCameraPose
+    enter(c, entry - 0x68, game::exe::fn::camera::BSP_MovCam_GetVehicleCameraPose, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x1FC);  // MovCam_GetVehicleCameraPose
     fpu.push(memory<float>(eax + 4));
     fpu.push(memory<float>(eax));
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
@@ -1034,7 +1034,7 @@ at7A8F87:
     fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     part<float>(word44, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(part<float>(word44, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -1050,7 +1050,7 @@ at7A8FD0:
     word3C = x0.u[0];
 at7A8FDB:
     fpu.push(part<float>(word3C, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE6840u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE6840));
     fpu.push(0.0);
     fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
     part<float>(word44, 0) = float(fpu.pop());
@@ -1077,13 +1077,13 @@ at7A9014:
 at7A9016:
     if (memory<u8>(edi + 0xC8) != u8(ebx)) goto at7A9025;
     ecx = edi;
-    enter(c, entry - 0x58, 0x414DB0u, 0x7A9025u);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x58, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x285);  // EntityPose_RefreshWorld
 at7A9025:
     eax = word40;
     esi = memory<u32>(eax + 0x38C);
     if (memory<u8>(esi + 0xC8) != u8(ebx)) goto at7A903E;
     ecx = esi;
-    enter(c, entry - 0x58, 0x414DB0u, 0x7A903Eu);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x58, game::exe::fn::entity::refreshWorld, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x29E);  // EntityPose_RefreshWorld
 at7A903E:
     fpu.push(memory<float>(esi + 0xFC));
     fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 0xFC));
@@ -1106,7 +1106,7 @@ at7A903E:
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     part<float>(word30, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(part<float>(word30, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -1157,7 +1157,7 @@ at7A9121:
     word60 = eax;
 at7A9122:
     ecx = edi;
-    enter(c, entry - 0x60, 0x797070u, 0x7A9129u);  // MovCam_SetLookTarget
+    enter(c, entry - 0x60, game::exe::fn::ai::BSP_MovCam_SetLookTarget, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x389);  // MovCam_SetLookTarget
     eax = memory<u32>(edi + 0x390);
     if (eax == ebx) goto at7A917D;
     if (memory<u32>(edi + 0x384) != 2) goto at7A917D;
@@ -1169,7 +1169,7 @@ at7A9122:
     eax = entry - 0x2C;
     word68 = eax;
     ecx = edi;
-    enter(c, entry - 0x68, 0x79F710u, 0x7A9155u);  // MovCam_GetVehicleCameraPose
+    enter(c, entry - 0x68, game::exe::fn::camera::BSP_MovCam_GetVehicleCameraPose, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x3B5);  // MovCam_GetVehicleCameraPose
     if (part<u8>(word48, 3) != u8(ebx)) goto at7A917D;
     ecx = memory<u32>(edi + 0x38C);
     edx = memory<u32>(ecx + 0x538);
@@ -1177,10 +1177,10 @@ at7A9122:
     eax = memory<u32>(edi + 0x390);
     word5C = eax;
     ecx = edi;
-    enter(c, entry - 0x5C, 0x7A8C60u, 0x7A917Du);  // MovCam_PickDeckPointScored
+    enter(c, entry - 0x5C, game::exe::fn::other::BSP_MovCam_PickDeckPointScored, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x3DD);  // MovCam_PickDeckPointScored
 at7A917D:
     ecx = entry - 0x24;
-    enter(c, entry - 0x58, 0x4BF8E0u, 0x7A9186u);  // ParentList_ClearRawHeaderStorage
+    enter(c, entry - 0x58, game::exe::fn::mission::clearUnitLinks, game::exe::fn::other::BSP_MovCam_StepDeckWalk + 0x3E6);  // ParentList_ClearRawHeaderStorage
     ecx = wordC;
     edi = word58;
     esi = word54;
@@ -1199,18 +1199,18 @@ Vector3f* Vector3f_LerpStaged(Vector3f* self, float x1, float x2, float x3, floa
 }
 
 x32::Rep rows[] = {
-    {0x7A6B90, "auto_camera_and_input", "MovCam_SetHandModeDeck", GAME_MEMBER(MovCam_SetHandModeDeck)},
-    {0x7A6BC0, "auto_camera_and_input", "MovCam_SetHandModeOverview", GAME_MEMBER(MovCam_SetHandModeOverview)},
-    {0x7A6CD0, "auto_camera_and_input", "MovCam_SetRefPos", GAME_MEMBER(MovCam_SetRefPos)},
-    {0x7A7070, "auto_camera_and_input", "MovCam_SetRefPosRadius", GAME_MEMBER(MovCam_SetRefPosRadius)},
-    {0x7A7200, "auto_camera_and_input", "MovCam_SetPathWalk", GAME_MEMBER(MovCam_SetPathWalk)},
-    {0x7A74F0, "auto_camera_and_input", "MovCam_SetPathWalkPointProperty", GAME_MEMBER(MovCam_SetPathWalkPointProperty)},
-    {0x7A7DE0, "auto_camera_and_input", "MovCam_SetViktorMode", GAME_MEMBER(MovCam_SetViktorMode)},
-    {0x7A84D0, "auto_camera_and_input", "MovCam_CycleTarget", GAME_MEMBER(MovCam_CycleTarget)},
-    {0x7A87B0, "auto_camera_and_input", "MovCam_UpdateHandMode", GAME_MEMBER(MovCam_UpdateHandMode)},
-    {0x7A8C60, "auto_camera_and_input", "MovCam_PickDeckPointScored", GAME_MEMBER(MovCam_PickDeckPointScored)},
-    {0x7A8DA0, "auto_camera_and_input", "MovCam_StepDeckWalk", enter_7A8DA0},
-    {0x7AE200, "auto_camera_and_input", "Vector3f_LerpStaged", GAME_MEMBER(Vector3f_LerpStaged)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetHandModeDeck), "auto_camera_and_input", "MovCam_SetHandModeDeck", GAME_MEMBER(MovCam_SetHandModeDeck)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetHandModeOverview), "auto_camera_and_input", "MovCam_SetHandModeOverview", GAME_MEMBER(MovCam_SetHandModeOverview)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetRefPos), "auto_camera_and_input", "MovCam_SetRefPos", GAME_MEMBER(MovCam_SetRefPos)},
+    {EXE_ROW(fn::movCam::setRefPosRadius), "auto_camera_and_input", "MovCam_SetRefPosRadius", GAME_MEMBER(MovCam_SetRefPosRadius)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetPathWalk), "auto_camera_and_input", "MovCam_SetPathWalk", GAME_MEMBER(MovCam_SetPathWalk)},
+    {EXE_ROW(fn::movCam::setPathWalkPointProperty), "auto_camera_and_input", "MovCam_SetPathWalkPointProperty", GAME_MEMBER(MovCam_SetPathWalkPointProperty)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetViktorMode), "auto_camera_and_input", "MovCam_SetViktorMode", GAME_MEMBER(MovCam_SetViktorMode)},
+    {EXE_ROW(fn::ai::BSP_MovCam_CycleTarget), "auto_camera_and_input", "MovCam_CycleTarget", GAME_MEMBER(MovCam_CycleTarget)},
+    {EXE_ROW(fn::other::BSP_MovCam_UpdateHandMode), "auto_camera_and_input", "MovCam_UpdateHandMode", GAME_MEMBER(MovCam_UpdateHandMode)},
+    {EXE_ROW(fn::other::BSP_MovCam_PickDeckPointScored), "auto_camera_and_input", "MovCam_PickDeckPointScored", GAME_MEMBER(MovCam_PickDeckPointScored)},
+    {s32(game::exe::fn::other::BSP_MovCam_StepDeckWalk), "auto_camera_and_input", "MovCam_StepDeckWalk", enter_7A8DA0},
+    {EXE_ROW(fn::other::BSP_Vector3f_LerpStaged), "auto_camera_and_input", "Vector3f_LerpStaged", GAME_MEMBER(Vector3f_LerpStaged)},
 };
 extern "C" const x32::Fn k3a_007A7070 = GAME_MEMBER(MovCam_SetRefPosRadius); extern "C" void k3_007A7070(x32::Cpu& c) { k3a_007A7070(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007AE200 = GAME_MEMBER(Vector3f_LerpStaged); extern "C" void k3_007AE200(x32::Cpu& c) { k3a_007AE200(c); }   // K3 direct target

@@ -93,18 +93,18 @@ u8 XLiveSystem_GetSlotFlag1C12(XLiveSystem* self, s32 i) {
 void enter_A42800(Cpu& c) { enterPrivate(c, 4, [&] { return XLiveSystem_SetTalkerMuteListFlag(incoming<XLiveSystem*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0xA427D0, "auto_network", "XLiveSystem_RemoveRemoteTalker", GAME_MEMBER(XLiveSystem_RemoveRemoteTalker)},
-    {0xA42800, "auto_network", "XLiveSystem_SetTalkerMuteListFlag", enter_A42800},
-    {0xA42830, "auto_network", "XLiveSystem_IsRemoteTalking", GAME_MEMBER(XLiveSystem_IsRemoteTalking)},
-    {0xA42870, "auto_network", "XLiveSystem_GetSlotFlag1C02", GAME_MEMBER(XLiveSystem_GetSlotFlag1C02)},
-    {0xA428A0, "auto_network", "XLiveSystem_GetBlock1F1C", GAME_MEMBER(XLiveSystem_GetBlock1F1C)},
-    {0xA428B0, "auto_network", "XLiveSystem_GetVoiceMaskRecord", GAME_MEMBER(XLiveSystem_GetVoiceMaskRecord)},
-    {0xA428D0, "auto_network", "XLiveSystem_HasPlayersDispatch_Unreferenced", GAME_MEMBER(XLiveSystem_HasPlayersDispatch_Unreferenced)},
-    {0xA428F0, "auto_network", "XLiveSystem_GetFlag2060", GAME_MEMBER(XLiveSystem_GetFlag2060)},
-    {0xA42900, "auto_network", "XLiveSystem_GetFlag205C", GAME_MEMBER(XLiveSystem_GetFlag205C)},
-    {0xA42910, "auto_network", "XLiveSystem_ClearFlag2060", GAME_MEMBER(XLiveSystem_ClearFlag2060)},
-    {0xA42920, "auto_network", "XLiveSystem_ClearFlag205C", GAME_MEMBER(XLiveSystem_ClearFlag205C)},
-    {0xA42940, "auto_network", "XLiveSystem_GetSlotFlag1C12", GAME_MEMBER(XLiveSystem_GetSlotFlag1C12)},
+    {EXE_ROW(fn::network::XLiveSystem_RemoveRemoteTalker), "auto_network", "XLiveSystem_RemoveRemoteTalker", GAME_MEMBER(XLiveSystem_RemoveRemoteTalker)},
+    {s32(game::exe::fn::network::BSP_XLiveSystem_SetTalkerMuteListFlag), "auto_network", "XLiveSystem_SetTalkerMuteListFlag", enter_A42800},
+    {EXE_ROW(fn::network::XLiveSystem_IsRemoteTalking), "auto_network", "XLiveSystem_IsRemoteTalking", GAME_MEMBER(XLiveSystem_IsRemoteTalking)},
+    {EXE_ROW(fn::network::XLiveSystem_GetSlotFlag1C02), "auto_network", "XLiveSystem_GetSlotFlag1C02", GAME_MEMBER(XLiveSystem_GetSlotFlag1C02)},
+    {EXE_ROW(fn::network::XLiveSystem_GetBlock1F1C), "auto_network", "XLiveSystem_GetBlock1F1C", GAME_MEMBER(XLiveSystem_GetBlock1F1C)},
+    {EXE_ROW(fn::network::XLiveSystem_GetVoiceMaskRecord), "auto_network", "XLiveSystem_GetVoiceMaskRecord", GAME_MEMBER(XLiveSystem_GetVoiceMaskRecord)},
+    {EXE_ROW(fn::network::XLiveSystem_HasPlayersDispatch_Unreferenced), "auto_network", "XLiveSystem_HasPlayersDispatch_Unreferenced", GAME_MEMBER(XLiveSystem_HasPlayersDispatch_Unreferenced)},
+    {EXE_ROW(fn::network::XLiveSystem_GetFlag2060), "auto_network", "XLiveSystem_GetFlag2060", GAME_MEMBER(XLiveSystem_GetFlag2060)},
+    {EXE_ROW(fn::network::XLiveSystem_GetFlag205C), "auto_network", "XLiveSystem_GetFlag205C", GAME_MEMBER(XLiveSystem_GetFlag205C)},
+    {EXE_ROW(fn::network::XLiveSystem_ClearFlag2060), "auto_network", "XLiveSystem_ClearFlag2060", GAME_MEMBER(XLiveSystem_ClearFlag2060)},
+    {EXE_ROW(fn::network::XLiveSystem_ClearFlag205C), "auto_network", "XLiveSystem_ClearFlag205C", GAME_MEMBER(XLiveSystem_ClearFlag205C)},
+    {EXE_ROW(fn::network::XLiveSystem_GetSlotFlag1C12), "auto_network", "XLiveSystem_GetSlotFlag1C12", GAME_MEMBER(XLiveSystem_GetSlotFlag1C12)},
 };
 const bool installed = install(rows);
 }  // namespace

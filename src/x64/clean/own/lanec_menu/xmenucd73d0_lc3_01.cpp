@@ -6,12 +6,12 @@ namespace game::xmenucd73d0_lc3 {
 namespace {
 // CD73D0
 s32 GuiObjectPool_InitializeGlobal() {
-    exe::GuiObjectPool_Initialize(0xF8BF50u);
+    exe::GuiObjectPool_Initialize(game::exe::var::data::data_F8BF50);
     return exe::function_BF6FF5(kFunction_GuiObjectPool_DestroyGlobal);
 }
 
 x32::Rep rows[] = {
-    {0xCD73D0, "lanec_menu", "GuiObjectPool_InitializeGlobal", GAME_STDCALL(GuiObjectPool_InitializeGlobal)},
+    {EXE_ROW(fn::menu::GuiObjectPool_InitializeGlobal), "lanec_menu", "GuiObjectPool_InitializeGlobal", GAME_STDCALL(GuiObjectPool_InitializeGlobal)},
 };
 const bool installed = install(rows);
 }  // namespace

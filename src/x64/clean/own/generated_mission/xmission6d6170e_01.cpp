@@ -327,17 +327,17 @@ void MarkerManager_DropUnitMarker(MarkerManager* self, s32 arg1, u32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x6D6170, "auto_mission", "Vec3_LexicographicLess", GAME_STDCALL(Vec3_LexicographicLess)},
-    {0x6D7880, "auto_mission", "function_6D7880", GAME_MEMBER(function_6D7880)},
-    {0x6DA460, "auto_mission", "function_6DA460", GAME_STDCALL(function_6DA460)},
-    {0x6DA4F0, "auto_mission", "function_6DA4F0", GAME_STDCALL(function_6DA4F0)},
-    {0x6DCB50, "auto_mission", "function_6DCB50", GAME_STDCALL(function_6DCB50)},
-    {0x6DCBF0, "auto_mission", "function_6DCBF0", GAME_STDCALL(function_6DCBF0)},
-    {0x6DD590, "auto_mission", "function_6DD590", GAME_MEMBER(function_6DD590)},
-    {0x6DDD00, "auto_mission", "function_6DDD00", GAME_MEMBER(function_6DDD00)},
-    {0x6DE150, "auto_mission", "function_6DE150", GAME_MEMBER(function_6DE150)},
-    {0x6DE3E0, "auto_mission", "function_6DE3E0", GAME_STDCALL(function_6DE3E0)},
-    {0x6DE3F0, "auto_mission", "MarkerManager_DropUnitMarker", GAME_MEMBER(MarkerManager_DropUnitMarker)},
+    {EXE_ROW(fn::other::BSP_Vec3_LexicographicLess), "auto_mission", "Vec3_LexicographicLess", GAME_STDCALL(Vec3_LexicographicLess)},
+    {EXE_ROW(fn::mission::fn_6D7880), "auto_mission", "function_6D7880", GAME_MEMBER(function_6D7880)},
+    {EXE_ROW(fn::mission::function_6DA460), "auto_mission", "function_6DA460", GAME_STDCALL(function_6DA460)},
+    {EXE_ROW(fn::mission::function_6DA4F0), "auto_mission", "function_6DA4F0", GAME_STDCALL(function_6DA4F0)},
+    {EXE_ROW(fn::mission::function_6DCB50), "auto_mission", "function_6DCB50", GAME_STDCALL(function_6DCB50)},
+    {EXE_ROW(fn::mission::function_6DCBF0), "auto_mission", "function_6DCBF0", GAME_STDCALL(function_6DCBF0)},
+    {EXE_ROW(fn::mission::fn_6DD590), "auto_mission", "function_6DD590", GAME_MEMBER(function_6DD590)},
+    {EXE_ROW(fn::mission::fn_6DDD00), "auto_mission", "function_6DDD00", GAME_MEMBER(function_6DDD00)},
+    {EXE_ROW(fn::mission::fn_6DE150), "auto_mission", "function_6DE150", GAME_MEMBER(function_6DE150)},
+    {EXE_ROW(fn::mission::markerBindPlace), "auto_mission", "function_6DE3E0", GAME_STDCALL(function_6DE3E0)},
+    {EXE_ROW(fn::mission::markerDropUnit), "auto_mission", "MarkerManager_DropUnitMarker", GAME_MEMBER(MarkerManager_DropUnitMarker)},
 };
 extern "C" const x32::Fn k3a_006DD590 = GAME_MEMBER(function_6DD590); extern "C" void k3_006DD590(x32::Cpu& c) { k3a_006DD590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006DDD00 = GAME_MEMBER(function_6DDD00); extern "C" void k3_006DDD00(x32::Cpu& c) { k3a_006DDD00(c); }   // K3 direct target

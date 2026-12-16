@@ -3,6 +3,7 @@
 // a step or the makers' movie editor run the translation.
 #include "dll/features/camera64_table.h"
 #include "dll/features/camera64_exe_movie.h"
+#include "exe/addresses.h"
 namespace x32 { Fn core_fn(u32 va); }
 namespace {
 using camx::Kind; using camx::M; using camx::u32; using camx::u8;
@@ -41,14 +42,14 @@ template <size_t I> void cameraStep(x32::Cpu& c) {
     enter(c, k.step, M<u32>(c.ecx - k.part) == k.vtable, [&](u32 self, float dt) { return step(k, self - k.part, dt); });
 }
 void movieStep(x32::Cpu& c) {
-    enter(c, 0x79A3B0, M<u32>(c.ecx) == 0xD0482C - 0xDC && !M<u8>(c.ecx + 0x568), [](u32 cam, float dt) {
+    enter(c, ::game::exe::fn::hudMovieCamera::update, M<u32>(c.ecx) == ::game::exe::var::camera64::movieSlot - 0xDC && !M<u8>(c.ecx + 0x568), [](u32 cam, float dt) {
         MovieRunner run; camx::StepMovieCamera(run, cam, dt); return true;
     });
 }
 // rep_own: these count before the older ports of the same steps (camera_input, weapon, physics_port), as in the 32-bit DLL, where [camera64] installs last.
 // camera64=0 in replace.ini: the older port, or the translation, runs
 bool own(u32 va, x32::Fn f, const char* name) { return x32::rep_own(new x32::Rep(va, "camera64", name, f)); }
-template <size_t... I> bool add(std::index_sequence<I...>) { return (own(camx::kKinds[I].step, &cameraStep<I>, camx::kKinds[I].name) & ...) & own(0x79A3B0, &movieStep, "movie"); }
+template <size_t... I> bool add(std::index_sequence<I...>) { return (own(camx::kKinds[I].step, &cameraStep<I>, camx::kKinds[I].name) & ...) & own(::game::exe::fn::hudMovieCamera::update, &movieStep, "movie"); }
 const bool done = add(std::make_index_sequence<camx::kKindCount>{});
 }
 extern "C" int x64_keep_camera64() { return done; }

@@ -5,75 +5,75 @@
 #include "xscripta13a60e_types.h"
 
 namespace game::xscripta13a60e {
-constexpr u32 kText_aggressiveRatio = 0xD23B6C;   // "aggressiveRatio"
-constexpr u32 kText_attackRatio = 0xD23B7C;   // "attackRatio"
-constexpr u32 kText_autoGrouping = 0xD230BC;   // "autoGrouping"
-constexpr u32 kText_capture = 0xD22CA8;   // "[capture]"
-constexpr u32 kText_command = 0xD186C4;   // "command"
-constexpr u32 kText_commandType = 0xD22A88;   // "commandType"
-constexpr u32 kText_defend = 0xD22C9C;   // "[defend]"
-constexpr u32 kText_leader = 0xCFD760;   // "leader"
-constexpr u32 kText_luakod = 0xD11294;   // "luakod"
-constexpr u32 kText_members = 0xD230CC;   // "members"
-constexpr u32 kText_objectiveMembers = 0xD2309C;   // "objectiveMembers"
-constexpr u32 kText_party = 0xD14754;   // "party"
-constexpr u32 kText_playerIndex = 0xCF9D28;   // "playerIndex"
-constexpr u32 kText_reconRatio = 0xD230B0;   // "reconRatio"
-constexpr u32 kText_target = 0xCFD964;   // "target"
-constexpr u32 kText_unitTypes = 0xD23090;   // "unitTypes"
-inline s32* const table_E0B590 = &global<s32>(0xE0B590);
-inline s32* const table_E0E308 = &global<s32>(0xE0E308);
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
-inline Ref<Object_11>* const table_F8A89C = &global<Ref<Object_11>>(0xF8A89C);
-inline s32& g_F8AB6C = global<s32>(0xF8AB6C);
-inline u8& g_F8AB70 = global<u8>(0xF8AB70);
-inline s32& g_F8AB74 = global<s32>(0xF8AB74);
-inline u8& g_F8AB78 = global<u8>(0xF8AB78);
+constexpr u32 kText_aggressiveRatio = game::exe::var::text::aggressiveRatio;   // "aggressiveRatio"
+constexpr u32 kText_attackRatio = game::exe::var::text::attackRatio;   // "attackRatio"
+constexpr u32 kText_autoGrouping = game::exe::var::text::autoGrouping;   // "autoGrouping"
+constexpr u32 kText_capture = game::exe::var::text::capture;   // "[capture]"
+constexpr u32 kText_command = game::exe::var::text::command;   // "command"
+constexpr u32 kText_commandType = game::exe::var::text::commandType;   // "commandType"
+constexpr u32 kText_defend = game::exe::var::text::defend;   // "[defend]"
+constexpr u32 kText_leader = game::exe::var::text::leader;   // "leader"
+constexpr u32 kText_luakod = game::exe::var::text::luakod;   // "luakod"
+constexpr u32 kText_members = game::exe::var::text::members;   // "members"
+constexpr u32 kText_objectiveMembers = game::exe::var::text::objectiveMembers;   // "objectiveMembers"
+constexpr u32 kText_party = game::exe::var::text::party;   // "party"
+constexpr u32 kText_playerIndex = game::exe::var::text::playerIndex;   // "playerIndex"
+constexpr u32 kText_reconRatio = game::exe::var::text::reconRatio;   // "reconRatio"
+constexpr u32 kText_target = game::exe::var::text::target;   // "target"
+constexpr u32 kText_unitTypes = game::exe::var::text::unitTypes;   // "unitTypes"
+inline s32* const table_E0B590 = &global<s32>(game::exe::var::ship::categoryNamed);
+inline s32* const table_E0E308 = &global<s32>(game::exe::var::ai::commandNameValue);
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Object_11>* const table_F8A89C = &global<Ref<Object_11>>(game::exe::var::ai::brainOfValue);
+inline s32& g_F8AB6C = global<s32>(game::exe::var::data::data_F8AB6C);
+inline u8& g_F8AB70 = global<u8>(game::exe::var::data::data_F8AB70);
+inline s32& g_F8AB74 = global<s32>(game::exe::var::data::data_F8AB74);
+inline u8& g_F8AB78 = global<u8>(game::exe::var::data::data_F8AB78);
 namespace exe {
-inline s32 Unit_LossCountingSlot(Word self) { return callVia<s32>(k3_009FFD20, 0x9FFD20, self); }
-inline s32 AiPlanner_OrderDefendGroup(Word a1, Word a2) { return call<s32>(0xA1A6D0, 0, {a1, a2}); }
-inline s32 AiPlanner_OrderCaptureGroup(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A1A720, 0xA1A720, self, {a1, a2}); }
-inline s32 AiPlanner_ClaimGroup(Word self, Word a1) { return callVia<s32>(k3_00A22750, 0xA22750, self, {a1}); }
-inline s32 AiGroup_IssueDefendPosition(Word self) { return callVia<s32>(k3_00A2BE20, 0xA2BE20, self); }
-inline float AiGroup_ReconRatio(Word self) { return callFloatVia(k3_00A2C3D0, 0xA2C3D0, self); }
-inline s32 AiGroup_AddEntity(Word self, Word a1) { return callVia<s32>(k3_00A2D8E0, 0xA2D8E0, self, {a1}); }
-inline s32 AiGroup_CollectMembersInWorldSet(Word self, Word a1, Word a2) { return call<s32>(0xA2DEF0, self, {a1, a2}); }
-inline AiGroup* AiGroup_Construct(Word self, Word a1) { return call<AiGroup*>(0xA2DFA0, self, {a1}); }
-inline s32 AiGroup_CountUnitTypes(Word self, Word a1) { return callVia<s32>(k3_00A2E1E0, 0xA2E1E0, self, {a1}); }
-inline s32 AiController_Create() { return call<s32>(0xA32350, 0); }
-inline bool LuaObject_GetBoolean(Word self) { return call<bool>(0xB66250, self); }
-inline Object_6* LuaObject_GetInteger(Word self) { return call<Object_6*>(0xB66290, self); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
-inline s32 NativeTaggedB6_ReadDword0C(Word self) { return call<s32>(0xB663F0, self); }
-inline Object_6* LuaObject_ResultCount(Word self) { return call<Object_6*>(0xB66400, self); }
-inline Object_6* LuaObject_SetObjectAtIndex(Word self, Word a1, Word a2) { return call<Object_6*>(0xB666C0, self, {a1, a2}); }
-inline s32 LuaObject_SetCString(Word self, Word a1, Word a2) { return call<s32>(0xB66790, self, {a1, a2}); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(0xB66C00, self, {a1}); }
-inline s32 LuaObject_SetBoolean(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B673A0, 0xB673A0, self, {a1, a2}); }
-inline s32 LuaObject_SetNativeStringInteger(Word self, Word a1, Word a2) { return call<s32>(0xB67460, self, {a1, a2}); }
-inline s32 LuaObject_SetNewTable(Word self, Word a1) { return call<s32>(0xB67580, self, {a1}); }
-inline Object_6* LuaObject_SetObject(Word self, Word a1, Word a2) { return call<Object_6*>(0xB675D0, self, {a1, a2}); }
-inline Object_6* LuaObject_Destruct(Word self, Word eax_) { return callWith<Object_6*>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB677E0, self, {a1, a2}); }
-inline LuaReference* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaReference*>(0xB67800, self, {a1, a2}); }
-inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline Object_6* free(Word a1) { return call<Object_6*>(0xBF65AC, 0, {a1}); }
-inline EntityHandleTable* function_BF8417(Word a1) { return call<EntityHandleTable*>(0xBF8417, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline u8 NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<u8>(k3_00425850, 0x425850, self, {a1}); }
-inline EntityHandleTable* NativeString_ToLong(Word self) { return callVia<EntityHandleTable*>(k3_00425BD0, 0x425BD0, self); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
-inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, 0x4BCA50, self); }
-inline Object_15* function_4C1630() { return call<Object_15*>(0x4C1630, 0); }
-inline s32 EntityHandleTable_Resolve(Word self) { return call<s32>(0x521E30, self); }
-inline s32 function_57F4A0(Word self) { return call<s32>(0x57F4A0, self); }
-inline char* function_5827F0() { return call<char*>(0x5827F0, 0); }
-inline s32 STL_MissionScalarTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x58AD40, self, {a1, a2, a3, a4, a5}); }
-inline Object_6* ObjectHandle_FromLuaTable(Word self) { return callVia<Object_6*>(k3_00888AA0, 0x888AA0, self); }
-inline s32 MissionEntity_LuaSelfObject(Word self, Word a1) { return call<s32>(0x927B40, self, {a1}); }
+inline s32 Unit_LossCountingSlot(Word self) { return callVia<s32>(k3_009FFD20, game::exe::fn::mission::lossSlot, self); }
+inline s32 AiPlanner_OrderDefendGroup(Word a1, Word a2) { return call<s32>(game::exe::fn::ai::BSP_AiPlanner_OrderDefendGroup, 0, {a1, a2}); }
+inline s32 AiPlanner_OrderCaptureGroup(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A1A720, game::exe::fn::ai::BSP_AiPlanner_OrderCaptureGroup, self, {a1, a2}); }
+inline s32 AiPlanner_ClaimGroup(Word self, Word a1) { return callVia<s32>(k3_00A22750, game::exe::fn::ai::BSP_AiPlanner_ClaimGroup, self, {a1}); }
+inline s32 AiGroup_IssueDefendPosition(Word self) { return callVia<s32>(k3_00A2BE20, game::exe::fn::other::BSP_AiGroup_IssueDefendPosition, self); }
+inline float AiGroup_ReconRatio(Word self) { return callFloatVia(k3_00A2C3D0, game::exe::fn::other::BSP_AiGroup_ReconRatio, self); }
+inline s32 AiGroup_AddEntity(Word self, Word a1) { return callVia<s32>(k3_00A2D8E0, game::exe::fn::other::BSP_AiGroup_AddEntity, self, {a1}); }
+inline s32 AiGroup_CollectMembersInWorldSet(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_AiGroup_CollectMembersInWorldSet, self, {a1, a2}); }
+inline AiGroup* AiGroup_Construct(Word self, Word a1) { return call<AiGroup*>(game::exe::fn::aiGroup::construct, self, {a1}); }
+inline s32 AiGroup_CountUnitTypes(Word self, Word a1) { return callVia<s32>(k3_00A2E1E0, game::exe::fn::other::BSP_AiGroup_CountUnitTypes, self, {a1}); }
+inline s32 AiController_Create() { return call<s32>(game::exe::fn::hud::BSP_AiController_Create, 0); }
+inline bool LuaObject_GetBoolean(Word self) { return callVia<bool>(k3_00B66250, game::exe::fn::mission::yesNo, self); }
+inline Object_6* LuaObject_GetInteger(Word self) { return callVia<Object_6*>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
+inline s32 NativeTaggedB6_ReadDword0C(Word self) { return callVia<s32>(k3_00B663F0, game::exe::fn::other::BSP_NativeTaggedB6_ReadDword0C_00b663f0, self); }
+inline Object_6* LuaObject_ResultCount(Word self) { return callVia<Object_6*>(k3_00B66400, game::exe::fn::script::BSP_LuaObject_ResultCount, self); }
+inline Object_6* LuaObject_SetObjectAtIndex(Word self, Word a1, Word a2) { return callVia<Object_6*>(k3_00B666C0, game::exe::fn::mission::setValueAtIndex, self, {a1, a2}); }
+inline s32 LuaObject_SetCString(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::setTextAtName, self, {a1, a2}); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, self, {a1}); }
+inline s32 LuaObject_SetBoolean(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B673A0, game::exe::fn::lua::setBool, self, {a1, a2}); }
+inline s32 LuaObject_SetNativeStringInteger(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67460, game::exe::fn::scriptArgs::setField, self, {a1, a2}); }
+inline s32 LuaObject_SetNewTable(Word self, Word a1) { return callVia<s32>(k3_00B67580, game::exe::fn::mission::setTableAtName, self, {a1}); }
+inline Object_6* LuaObject_SetObject(Word self, Word a1, Word a2) { return callVia<Object_6*>(k3_00B675D0, game::exe::fn::mission::setValueAtName, self, {a1, a2}); }
+inline Object_6* LuaObject_Destruct(Word self, Word eax_) { return callWith<Object_6*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B677E0, game::exe::fn::scriptArgs::argument, self, {a1, a2}); }
+inline LuaReference* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaReference*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return callVia<s32>(k3_00B679B0, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline Object_6* free(Word a1) { return call<Object_6*>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline EntityHandleTable* function_BF8417(Word a1) { return call<EntityHandleTable*>(game::exe::fn::other::fn_BF8417, 0, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline u8 NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<u8>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
+inline EntityHandleTable* NativeString_ToLong(Word self) { return callVia<EntityHandleTable*>(k3_00425BD0, game::exe::fn::other::BSP_NativeString_ToLong, self); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
+inline Object_15* function_4C1630() { return callVia<Object_15*>(k3_004C1630, game::exe::fn::other::fn_4C1630, 0); }
+inline s32 EntityHandleTable_Resolve(Word self) { return call<s32>(game::exe::fn::entity::ofHandle, self); }
+inline s32 function_57F4A0(Word self) { return callVia<s32>(k3_0057F4A0, game::exe::fn::other::fn_57F4A0, self); }
+inline char* function_5827F0() { return callVia<char*>(k3_005827F0, game::exe::fn::other::fn_5827F0, 0); }
+inline s32 STL_MissionScalarTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::script::STL_MissionScalarTree_EraseRange_0058ad40, self, {a1, a2, a3, a4, a5}); }
+inline Object_6* ObjectHandle_FromLuaTable(Word self) { return callVia<Object_6*>(k3_00888AA0, game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, self); }
+inline s32 MissionEntity_LuaSelfObject(Word self, Word a1) { return call<s32>(game::exe::fn::scriptArgs::thisTableOf, self, {a1}); }
 }
 }

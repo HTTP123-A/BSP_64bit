@@ -21,7 +21,7 @@ void enter_71EA90(Cpu& c) {
     memory<u32>(eax + 4) = esi;
     esi = memory<u32>(esp + 0x1C);
     edi = ecx;
-    edx = 0xCFDACCu;  // "followMode"
+    edx = game::exe::var::text::followMode;  // "followMode"
     ecx = 0;
     push(c, edx);
     memory<u32>(eax) = 1;
@@ -29,12 +29,12 @@ void enter_71EA90(Cpu& c) {
     edx = memory<u32>(eax + 0x10);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x71EABEu);
+    enter(c, esp, edx, game::exe::fn::other::PathFollowParams_Read_0071ea90 + 0x2E);
     eax = memory<u32>(esp + 0xC);
     memory<u32>(edi) = eax;
     esp -= 8;
     eax = esp;
-    edx = 0xCFDAC0u;  // "startMode"
+    edx = game::exe::var::text::startMode;  // "startMode"
     ecx = 0;
     ebx = esp + 0x1C;
     push(c, edx);
@@ -44,7 +44,7 @@ void enter_71EA90(Cpu& c) {
     edx = memory<u32>(eax + 0x10);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x71EAE8u);
+    enter(c, esp, edx, game::exe::fn::other::PathFollowParams_Read_0071ea90 + 0x58);
     eax = memory<u32>(esp + 0x14);
     memory<u32>(edi + 4) = eax;
     edi = pop(c);
@@ -55,7 +55,7 @@ void enter_71EA90(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x71EA90, "auto_scene", "PathFollowParams_Read", enter_71EA90},
+    {s32(game::exe::fn::other::PathFollowParams_Read_0071ea90), "auto_scene", "PathFollowParams_Read", enter_71EA90},
 };
 const bool installed = install(rows);
 }  // namespace

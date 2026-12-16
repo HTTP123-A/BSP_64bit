@@ -52,7 +52,7 @@ void VoiceOwner_StopAndClear(VoiceOwner* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5B83E0, "auto_menu", "VoiceOwner_StopAndClear", GAME_MEMBER(VoiceOwner_StopAndClear)},
+    {EXE_ROW(fn::menu::VoiceOwner_StopAndClear), "auto_menu", "VoiceOwner_StopAndClear", GAME_MEMBER(VoiceOwner_StopAndClear)},
 };
 const bool installed = install(rows);
 }  // namespace

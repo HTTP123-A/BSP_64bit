@@ -118,18 +118,18 @@ void* VehicleVisualClassRegistry_Index(VehicleVisualClassRegistry* self, u32* to
 }
 
 x32::Rep rows[] = {
-    {0x45CA40, "auto_mixed", "Win32FileWriter_Close", GAME_MEMBER(Win32FileWriter_Close)},
-    {0x45CA70, "auto_mixed", "function_45CA70", GAME_MEMBER(function_45CA70)},
-    {0x4647D0, "auto_mixed", "function_4647D0", GAME_MEMBER(function_4647D0)},
-    {0x464810, "auto_mixed", "vehicle_launch_message_read", GAME_MEMBER(vehicle_launch_message_read)},
-    {0x466E70, "auto_mixed", "Compiler_DwordCopyConstructIfNonNull", GAME_REGISTERS(Compiler_DwordCopyConstructIfNonNull)},
-    {0x4704B0, "auto_mixed", "HitRecord_Destroy", GAME_MEMBER(HitRecord_Destroy)},
-    {0x470B80, "auto_mixed", "Memory_AllocZeroed", GAME_MEMBER(Memory_AllocZeroed)},
-    {0x472530, "auto_mixed", "function_472530", GAME_MEMBER(function_472530)},
-    {0x474130, "auto_mixed", "function_474130", GAME_MEMBER(function_474130)},
-    {0x475D10, "auto_mixed", "function_475D10", GAME_MEMBER(function_475D10)},
-    {0x475D20, "auto_mixed", "function_475D20", GAME_MEMBER(function_475D20)},
-    {0x47B0C0, "auto_mixed", "VehicleVisualClassRegistry_Index", GAME_MEMBER(VehicleVisualClassRegistry_Index)},
+    {EXE_ROW(fn::mixed::Win32FileWriter_Close), "auto_mixed", "Win32FileWriter_Close", GAME_MEMBER(Win32FileWriter_Close)},
+    {EXE_ROW(fn::mixed::function_45CA70), "auto_mixed", "function_45CA70", GAME_MEMBER(function_45CA70)},
+    {EXE_ROW(fn::mixed::function_4647D0), "auto_mixed", "function_4647D0", GAME_MEMBER(function_4647D0)},
+    {EXE_ROW(fn::mixed::vehicle_launch_message_read), "auto_mixed", "vehicle_launch_message_read", GAME_MEMBER(vehicle_launch_message_read)},
+    {EXE_ROW(fn::mixed::Compiler_DwordCopyConstructIfNonNull), "auto_mixed", "Compiler_DwordCopyConstructIfNonNull", GAME_REGISTERS(Compiler_DwordCopyConstructIfNonNull)},
+    {EXE_ROW(fn::hit::letGo), "auto_mixed", "HitRecord_Destroy", GAME_MEMBER(HitRecord_Destroy)},
+    {EXE_ROW(fn::other::BSP_Memory_AllocZeroed), "auto_mixed", "Memory_AllocZeroed", GAME_MEMBER(Memory_AllocZeroed)},
+    {EXE_ROW(fn::mixed::function_472530), "auto_mixed", "function_472530", GAME_MEMBER(function_472530)},
+    {EXE_ROW(fn::mixed::function_474130), "auto_mixed", "function_474130", GAME_MEMBER(function_474130)},
+    {EXE_ROW(fn::mixed::function_475D10), "auto_mixed", "function_475D10", GAME_MEMBER(function_475D10)},
+    {EXE_ROW(fn::mixed::function_475D20), "auto_mixed", "function_475D20", GAME_MEMBER(function_475D20)},
+    {EXE_ROW(fn::other::BSP_VehicleVisualClassRegistry_Index), "auto_mixed", "VehicleVisualClassRegistry_Index", GAME_MEMBER(VehicleVisualClassRegistry_Index)},
 };
 extern "C" const x32::Fn k3a_004704B0 = GAME_MEMBER(HitRecord_Destroy); extern "C" void k3_004704B0(x32::Cpu& c) { k3a_004704B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00470B80 = GAME_MEMBER(Memory_AllocZeroed); extern "C" void k3_00470B80(x32::Cpu& c) { k3a_00470B80(c); }   // K3 direct target

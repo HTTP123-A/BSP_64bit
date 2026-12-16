@@ -2,6 +2,7 @@
 #pragma once
 #include "planes_types.h"
 #include "../shared/containers.h"
+#include "../exe/addresses.h"
 
 namespace game::planes {
 // more than one thread of the game looks at a base; the game guards the lists with the locks of Windows
@@ -10,13 +11,13 @@ class Guard {
 public:
     explicit Guard(void* l) : lock(l) {
         if (!lock) return;
-        call(global<u32>(calls::kEnterLock), 0, {lock});
+        call(global<u32>(::game::exe::var::imports::enterCriticalSection), 0, {lock});
         ++at<s32>(lock, 0x18);
     }
     ~Guard() {
         if (!lock) return;
         --at<s32>(lock, 0x18);
-        call(global<u32>(calls::kLeaveLock), 0, {lock});
+        call(global<u32>(::game::exe::var::imports::leaveCriticalSection), 0, {lock});
     }
     Guard(const Guard&) = delete;
 };
@@ -111,23 +112,23 @@ inline Vec3 touchdownInWorld(const Holder* h) { return h->pose.pose().toWorld(h-
 inline Vec3 placeOf(const Unit* u) { return worldPose(u).place.v; }
 inline float flatLength(Vec3 v) { const float square = v.x * v.x + v.z * v.z; return square > 1e-10f ? std::sqrt(square) : 0.0f; }
 inline float headingOf(Vec3 v) { const float angle = std::atan2(v.x, v.z); return angle < 0.0f ? angle + 6.2831855f : angle; }        // 0 .. 2 pi
-inline float tuningNumber(u32 offset) { return at<float>(call<void*>(calls::kTuning, 0), offset); }
+inline float tuningNumber(u32 offset) { return at<float>(call<void*>(::game::exe::fn::settings::tuning, 0), offset); }
 inline void setLuaNumber(const Unit* u, std::string_view name, u32 number) {        // a field of the table the mission scripts know this unit by
     const OwnedString text(name);
     u32 room[8];
-    call(calls::kSetLuaNumber, call<void*>(calls::kLuaTableOf, u, {room}), {&text, number});
-    call(calls::kEndLuaTable, room);
+    call(::game::exe::fn::scriptArgs::setField, call<void*>(::game::exe::fn::scriptArgs::thisTableOf, u, {room}), {&text, number});
+    call(::game::exe::fn::lua::end, room);
 }
 
 // ---- slots and stock, for all files of the base
 inline void publishSlot(AirBase* base, s32 number) {
-    callRegisters(calls::kTellObserversOfHome, base->owner.get(), 4, {0});
+    callRegisters(::game::exe::fn::entity::runsOut, base->owner.get(), 4, {0});
     u32 room[16];                                                            // the game fills it
-    call(calls::kBroadcast, base->owner.get(), {call<void*>(calls::kSlotMessage, room, {base, number}), 0});
+    call(::game::exe::fn::unit::sendToOthers, base->owner.get(), {call<void*>(::game::exe::fn::planes::slotMessage, room, {base, number}), 0});
 }
 inline void warnOfStock(AirBase* base, const PlaneClass* cls) {                     // "only a few fighters left"
-    const s32 left = call<s32>(calls::kStockOfKind, base, {cls->number});
-    call(calls::kWarnOfStock, global<Ref<void>>(calls::kWarnings).get(), {base->owner.get(), cls->number, left});
+    const s32 left = call<s32>(::game::exe::fn::planes::stockOfKind, base, {cls->number});
+    call(::game::exe::fn::planes::warnOfStock, global<Ref<void>>(::game::exe::var::missionEvents).get(), {base->owner.get(), cls->number, left});
 }
 struct Stock { s32 left, all; };                                             // left: what no filled slot has taken yet
 inline void setClass(Slot* s, PlaneClass* cls, s32 planes) {

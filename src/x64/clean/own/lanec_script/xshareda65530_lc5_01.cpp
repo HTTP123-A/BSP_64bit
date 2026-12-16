@@ -29,18 +29,18 @@ void enter_A697F0(Cpu& c) {
     word28 = edx;
     eax = entry - 0x18;
     word2C = eax;
-    edx = 0xA691A0u;
+    edx = game::exe::fn::other::f_parser;
     ecx = esi;
     word14 = 0;
     wordC = 0;
-    enter(c, entry - 0x2C, 0xA696F0u, 0xA6982Cu);  // luaD_pcall
+    enter(c, entry - 0x2C, game::exe::fn::script::luaD_pcall, game::exe::fn::script::luaD_protectedparser + 0x3C);  // luaD_pcall
     ecx = wordC;
     edx = word14;
     word24 = 0;
     word28 = ecx;
     ecx = esi;
     edi = eax;
-    enter(c, entry - 0x28, 0xA70A10u, 0xA6983Eu);  // luaM_realloc_
+    enter(c, entry - 0x28, game::exe::fn::script::luaM_realloc, game::exe::fn::script::luaD_protectedparser + 0x4E);  // luaM_realloc_
     eax = edi;
     edi = word20;
     esi = word1C;
@@ -49,7 +49,7 @@ void enter_A697F0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xA697F0, "lanec_script", "luaD_protectedparser", enter_A697F0},
+    {s32(game::exe::fn::script::luaD_protectedparser), "lanec_script", "luaD_protectedparser", enter_A697F0},
 };
 const bool installed = install(rows);
 }  // namespace

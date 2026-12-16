@@ -15,7 +15,7 @@ s32 BotConditionTurnTo_Test(BotConditionTurnTo* self) {
 }
 
 x32::Rep rows[] = {
-    {0x996270, "auto_ai", "BotConditionTurnTo_Test", GAME_MEMBER(BotConditionTurnTo_Test)},
+    {EXE_ROW(fn::ai::BotConditionTurnTo_Test), "auto_ai", "BotConditionTurnTo_Test", GAME_MEMBER(BotConditionTurnTo_Test)},
 };
 const bool installed = install(rows);
 }  // namespace

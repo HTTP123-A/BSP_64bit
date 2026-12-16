@@ -7,7 +7,7 @@ namespace game::xeffectsbc7450e {
 namespace {
 // BC7450
 s32 LightningModelPool_AllocateThunk() {
-    return exe::LightningModelPool_Allocate(0x1090A68u);
+    return exe::LightningModelPool_Allocate(game::exe::var::data::data_1090A68);
 }
 
 // BC7460
@@ -22,7 +22,7 @@ LightningModel* LightningModel_Construct(LightningModel* self, s32 arg1, Object_
         do {
             auto* child_184 = self->field_184.get();
             s32 value3 = at<s32>(child_184->field_24, value + 12);
-            if (value3 == 0) value3 = 0x1090a64;
+            if (value3 == 0) value3 = game::exe::var::data::data_1090A64;
             auto* object2 = as<Object_5>(advance(child_184->field_24.get(), value));
             object2->field_10 = exe::TextureAtlas_FindItem(g_F8C26C, value3);
             ++value2;
@@ -177,12 +177,12 @@ CloudPlaneModel* CloudPlaneModel_ConstructBase(CloudPlaneModel* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBC7450, "auto_effects", "LightningModelPool_AllocateThunk", GAME_STDCALL(LightningModelPool_AllocateThunk)},
-    {0xBC7460, "auto_effects", "LightningModel_Construct", GAME_MEMBER(LightningModel_Construct)},
-    {0xBC7A70, "auto_effects", "CloudPuff_GetPosition", GAME_MEMBER(CloudPuff_GetPosition)},
-    {0xBC7AB0, "auto_effects", "CloudPuff_GetSize", GAME_MEMBER(CloudPuff_GetSize)},
-    {0xBC7BB0, "auto_effects", "function_BC7BB0", GAME_MEMBER(function_BC7BB0)},
-    {0xBC7DB0, "auto_effects", "CloudPlaneModel_ConstructBase", GAME_MEMBER(CloudPlaneModel_ConstructBase)},
+    {EXE_ROW(fn::render::BSP_LightningModelPool_AllocateThunk), "auto_effects", "LightningModelPool_AllocateThunk", GAME_STDCALL(LightningModelPool_AllocateThunk)},
+    {EXE_ROW(fn::render::BSP_LightningModel_Construct), "auto_effects", "LightningModel_Construct", GAME_MEMBER(LightningModel_Construct)},
+    {EXE_ROW(fn::ocean::BSP_CloudPuff_GetPosition), "auto_effects", "CloudPuff_GetPosition", GAME_MEMBER(CloudPuff_GetPosition)},
+    {EXE_ROW(fn::ocean::BSP_CloudPuff_GetSize), "auto_effects", "CloudPuff_GetSize", GAME_MEMBER(CloudPuff_GetSize)},
+    {EXE_ROW(fn::effects::fn_BC7BB0), "auto_effects", "function_BC7BB0", GAME_MEMBER(function_BC7BB0)},
+    {EXE_ROW(fn::models::BSP_CloudPlaneModel_ConstructBase), "auto_effects", "CloudPlaneModel_ConstructBase", GAME_MEMBER(CloudPlaneModel_ConstructBase)},
 };
 extern "C" const x32::Fn k3a_00BC7450 = GAME_STDCALL(LightningModelPool_AllocateThunk); extern "C" void k3_00BC7450(x32::Cpu& c) { k3a_00BC7450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC7460 = GAME_MEMBER(LightningModel_Construct); extern "C" void k3_00BC7460(x32::Cpu& c) { k3a_00BC7460(c); }   // K3 direct target

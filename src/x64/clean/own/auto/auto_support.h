@@ -2,6 +2,7 @@
 #pragma once
 #include "../shared/containers.h"
 #include "../shared/vectors.h"
+#include "../exe/addresses.h"         // game::exe::fn / var / vtable: the names of the game's addresses (src/game/exe/exe.tsv, tools/build/name_generated.py)
 #include <cmath>
 #include <cstring>
 
@@ -18,6 +19,8 @@ template <class T, class F> T& at(Ref<F> object, s32 bytes) { return *pointer<T>
 template <class T> T& at(u32 address, s32 bytes) { return *pointer<T>(address + bytes); }
 template <class T, class F> T& part(F& field, s32 bytes) { return *reinterpret_cast<T*>(reinterpret_cast<u8*>(&field) + bytes); }  // a byte of a larger field
 inline u32 bitsOf(float f) { return std::bit_cast<u32>(f); }
+consteval u32 floatBits(float f) { return std::bit_cast<u32>(f); }       // a float the game passes in a word: floatBits(0.01f) (name_generated.py values)
+consteval u32 maxItems(u32 bytes) { return 0xFFFFFFFFu / bytes; }      // max_size of the game's vectors of items `bytes` long: s32(maxItems(12))
 inline float floatOf(u32 bits) { return std::bit_cast<float>(bits); }
 inline u32 lowWord(double d) { return static_cast<u32>(std::bit_cast<u64>(d)); }
 inline u32 highWord(double d) { return static_cast<u32>(std::bit_cast<u64>(d) >> 32); }

@@ -79,8 +79,8 @@ Object_12* D3D9LogicalIndexStream_Clone(D3D9LogicalIndexStream* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB4C700, "auto_render", "D3D9Renderer_CreateGeneratedModel", GAME_REGISTERS(D3D9Renderer_CreateGeneratedModel)},
-    {0xB729A0, "auto_render", "D3D9LogicalIndexStream_Clone", GAME_MEMBER(D3D9LogicalIndexStream_Clone)},
+    {EXE_ROW(fn::render::BSP_D3D9Renderer_CreateGeneratedModel), "auto_render", "D3D9Renderer_CreateGeneratedModel", GAME_REGISTERS(D3D9Renderer_CreateGeneratedModel)},
+    {EXE_ROW(fn::render::D3D9LogicalIndexStream_Clone), "auto_render", "D3D9LogicalIndexStream_Clone", GAME_MEMBER(D3D9LogicalIndexStream_Clone)},
 };
 const bool installed = install(rows);
 }  // namespace

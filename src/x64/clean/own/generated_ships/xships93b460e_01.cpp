@@ -39,7 +39,7 @@ void insert_n_named_row(Object_2* self, u32, Object_1* object, u32 arg3, Object_
     const u32 value = child_4 ? u32(s32(self->field_C.address - addressOf(child_4)) >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = !child_4 ? 0 : s32(self->field_8.address - addressOf(child_4)) >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::function_93B150();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_93B150();
         const s32 value3 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             auto* child_8 = self->field_8.get();
@@ -62,7 +62,7 @@ void insert_n_named_row(Object_2* self, u32, Object_1* object, u32 arg3, Object_
         }
         else {
             const s32 value6 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
             const s32 value7 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value7 + s32(arg3))) {
                 const s32 value8 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
@@ -122,12 +122,12 @@ void UnitGameObject_OnKilledClearSceneHandle(Battleship* self) {
 }
 
 x32::Rep rows[] = {
-    {0x93B460, "auto_ships", "function_93B460", GAME_CDECL(function_93B460)},
-    {0x93B4F0, "auto_ships", "function_93B4F0", GAME_MEMBER(function_93B4F0)},
-    {0x93B5C0, "auto_ships", "function_93B5C0", GAME_MEMBER(function_93B5C0)},
-    {0x93B690, "auto_ships", "insert_n_named_row", GAME_MEMBER(insert_n_named_row)},
-    {0x93BA80, "auto_ships", "function_93BA80", GAME_MEMBER(function_93BA80)},
-    {0x951FB0, "auto_ships", "UnitGameObject_OnKilledClearSceneHandle", GAME_MEMBER(UnitGameObject_OnKilledClearSceneHandle)},
+    {EXE_ROW(fn::ships::fn_93B460), "auto_ships", "function_93B460", GAME_CDECL(function_93B460)},
+    {EXE_ROW(fn::ships::fn_93B4F0), "auto_ships", "function_93B4F0", GAME_MEMBER(function_93B4F0)},
+    {EXE_ROW(fn::ships::fn_93B5C0), "auto_ships", "function_93B5C0", GAME_MEMBER(function_93B5C0)},
+    {EXE_ROW(fn::other::insert_n_named_row_0093b690), "auto_ships", "insert_n_named_row", GAME_MEMBER(insert_n_named_row)},
+    {EXE_ROW(fn::ships::function_93BA80), "auto_ships", "function_93BA80", GAME_MEMBER(function_93BA80)},
+    {EXE_ROW(fn::units::sceneHandleGone), "auto_ships", "UnitGameObject_OnKilledClearSceneHandle", GAME_MEMBER(UnitGameObject_OnKilledClearSceneHandle)},
 };
 extern "C" const x32::Fn k3a_0093B460 = GAME_CDECL(function_93B460); extern "C" void k3_0093B460(x32::Cpu& c) { k3a_0093B460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093B4F0 = GAME_MEMBER(function_93B4F0); extern "C" void k3_0093B4F0(x32::Cpu& c) { k3a_0093B4F0(c); }   // K3 direct target

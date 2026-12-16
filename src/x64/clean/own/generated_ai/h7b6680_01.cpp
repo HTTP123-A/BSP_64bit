@@ -22,7 +22,7 @@ void BotTaskRocket_DestroyStates(BotTaskRocket* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7B6680, "auto_ai", "BotTaskRocket_DestroyStates", GAME_MEMBER(BotTaskRocket_DestroyStates)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskRocket_DestroyStates), "auto_ai", "BotTaskRocket_DestroyStates", GAME_MEMBER(BotTaskRocket_DestroyStates)},
 };
 extern "C" const x32::Fn k3a_007B6680 = GAME_MEMBER(BotTaskRocket_DestroyStates); extern "C" void k3_007B6680(x32::Cpu& c) { k3a_007B6680(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -211,13 +211,13 @@ void BotStateLevelBombPrepare_Tick(BotApproachLevelBomb* self, s32 arg1) {
                     self->rounds2c->field_C8 = 3;
                     value7 = 0.20000000298023224;
                     value4 = 0x3fb2b8c3;
-                    value5 = 0x3f4ccccd;
-                    value6 = 0x3f060a92;
+                    value5 = floatBits(0.8f);
+                    value6 = floatBits(0.5235988f);
                 }
                 else {
                     value7 = 0.800000011920929;
-                    value4 = 0x3f060a92;
-                    value5 = 0x3fb33333;
+                    value4 = floatBits(0.5235988f);
+                    value5 = floatBits(1.4f);
                     value6 = 0x3e32b8c3;
                 }
                 vector2f.field_C.field_0 = exe::Math_InterpolateClamped(value7, value4, value5, value6, value_14);
@@ -226,7 +226,7 @@ void BotStateLevelBombPrepare_Tick(BotApproachLevelBomb* self, s32 arg1) {
                 vector2f.field_C.field_0 = float((1.2000000476837158 - value8) * 5.0);
                 vector2f.field_C.field_0 = exe::Math_MaxFloatByRef(&vector2f, &vector2f.field_C);
                 vector2f.field_0 = float(1.0);
-                at<double>(&vector2f, 20) = exe::Math_InterpolateClamped(0x3fb33333, 1.0f, 0.5f, 0, vector2f.field_14) - 1.0;
+                at<double>(&vector2f, 20) = exe::Math_InterpolateClamped(s32(floatBits(1.4f)), 1.0f, 0.5f, 0, vector2f.field_14) - 1.0;
                 const double minFloatByRef = exe::Math_MinFloatByRef(&vector2f, &vector2f.field_C);
                 self->field_8C = float(minFloatByRef * at<double>(&vector2f, 20) + 1.0);
             }
@@ -294,7 +294,7 @@ LandMoveToState* function_9B6CD0(BotStateLevelBombMoveTo* self, u32 arg1) {
 // 9B6CE0
 void BotStateLevelBombMoveTo_Enter(BotStateLevelBombMoveTo* self) {
     self->field_3C = 0.0f;
-    self->field_44 = exe::Random_UniformFloatRange(0, 0x3ecccccd, 0x3f333333);
+    self->field_44 = exe::Random_UniformFloatRange(0, s32(floatBits(0.4f)), s32(floatBits(0.7f)));
     self->field_40 = 1.0f;
 }
 
@@ -366,18 +366,18 @@ void enter_9B6480(Cpu& c) { enterPrivate(c, 0, [&] { return BotTaskLevelBomb_Des
 void enter_9B6BB0(Cpu& c) { enterPrivate(c, 1, [&] { return function_9B6BB0(incoming<BotApproachLevelBomb*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9B59F0, "auto_ai", "BotStateLevelBombRelease_Tick", GAME_MEMBER(BotStateLevelBombRelease_Tick)},
-    {0x9B5B00, "auto_ai", "BotStateLevelBombRelease_Enter", GAME_MEMBER(BotStateLevelBombRelease_Enter)},
-    {0x9B5C60, "auto_ai", "BotStateLevelBombAim_Enter", GAME_MEMBER(BotStateLevelBombAim_Enter)},
-    {0x9B6480, "auto_ai", "BotTaskLevelBomb_DestructApproachBlock", enter_9B6480},
-    {0x9B6600, "auto_ai", "BotStateLevelBombPrepare_Enter", GAME_MEMBER(BotStateLevelBombPrepare_Enter)},
-    {0x9B6670, "auto_ai", "BotStateLevelBombPrepare_Tick", GAME_MEMBER(BotStateLevelBombPrepare_Tick)},
-    {0x9B6BB0, "auto_ai", "function_9B6BB0", enter_9B6BB0},
-    {0x9B6C10, "auto_ai", "BotStateLevelBombMoveTo_Construct", GAME_MEMBER(BotStateLevelBombMoveTo_Construct)},
-    {0x9B6CD0, "auto_ai", "function_9B6CD0", GAME_MEMBER(function_9B6CD0)},
-    {0x9B6CE0, "auto_ai", "BotStateLevelBombMoveTo_Enter", GAME_MEMBER(BotStateLevelBombMoveTo_Enter)},
-    {0x9B7480, "auto_ai", "BotStateLevelBombRun_ConstructFromStream", GAME_MEMBER(BotStateLevelBombRun_ConstructFromStream)},
-    {0x9B77C0, "auto_ai", "BotTaskLevelBomb_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskLevelBomb_ConstructApproachBlockFromStream)},
+    {EXE_ROW(fn::ai::BotStateLevelBombRelease_Tick), "auto_ai", "BotStateLevelBombRelease_Tick", GAME_MEMBER(BotStateLevelBombRelease_Tick)},
+    {EXE_ROW(fn::ai::BotStateLevelBombRelease_Enter), "auto_ai", "BotStateLevelBombRelease_Enter", GAME_MEMBER(BotStateLevelBombRelease_Enter)},
+    {EXE_ROW(fn::ai::BotStateLevelBombAim_Enter), "auto_ai", "BotStateLevelBombAim_Enter", GAME_MEMBER(BotStateLevelBombAim_Enter)},
+    {s32(game::exe::fn::weapons::BSP_BotTaskLevelBomb_DestructApproachBlock), "auto_ai", "BotTaskLevelBomb_DestructApproachBlock", enter_9B6480},
+    {EXE_ROW(fn::ai::BotStateLevelBombPrepare_Enter), "auto_ai", "BotStateLevelBombPrepare_Enter", GAME_MEMBER(BotStateLevelBombPrepare_Enter)},
+    {EXE_ROW(fn::ai::BotStateLevelBombPrepare_Tick), "auto_ai", "BotStateLevelBombPrepare_Tick", GAME_MEMBER(BotStateLevelBombPrepare_Tick)},
+    {s32(game::exe::fn::AI::fn_9B6BB0), "auto_ai", "function_9B6BB0", enter_9B6BB0},
+    {EXE_ROW(fn::weapons::BSP_BotStateLevelBombMoveTo_Construct), "auto_ai", "BotStateLevelBombMoveTo_Construct", GAME_MEMBER(BotStateLevelBombMoveTo_Construct)},
+    {EXE_ROW(fn::ai::function_9B6CD0), "auto_ai", "function_9B6CD0", GAME_MEMBER(function_9B6CD0)},
+    {EXE_ROW(fn::ai::BotStateLevelBombMoveTo_Enter), "auto_ai", "BotStateLevelBombMoveTo_Enter", GAME_MEMBER(BotStateLevelBombMoveTo_Enter)},
+    {EXE_ROW(fn::weapons::BSP_BotStateLevelBombRun_ConstructFromStream), "auto_ai", "BotStateLevelBombRun_ConstructFromStream", GAME_MEMBER(BotStateLevelBombRun_ConstructFromStream)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_ConstructApproachBlockFromS), "auto_ai", "BotTaskLevelBomb_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskLevelBomb_ConstructApproachBlockFromStream)},
 };
 extern "C" const x32::Fn k3a_009B6C10 = GAME_MEMBER(BotStateLevelBombMoveTo_Construct); extern "C" void k3_009B6C10(x32::Cpu& c) { k3a_009B6C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B7480 = GAME_MEMBER(BotStateLevelBombRun_ConstructFromStream); extern "C" void k3_009B7480(x32::Cpu& c) { k3a_009B7480(c); }   // K3 direct target

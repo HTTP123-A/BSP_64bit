@@ -39,8 +39,8 @@ void ReconSlot_SendDetectionLevelsToPeer(ReconSlot* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x803B80, "auto_ships", "Recon_ArmRefreshNow", GAME_STDCALL(Recon_ArmRefreshNow)},
-    {0x803E40, "auto_ships", "ReconSlot_SendDetectionLevelsToPeer", GAME_MEMBER(ReconSlot_SendDetectionLevelsToPeer)},
+    {EXE_ROW(fn::ships::Recon_ArmRefreshNow), "auto_ships", "Recon_ArmRefreshNow", GAME_STDCALL(Recon_ArmRefreshNow)},
+    {EXE_ROW(fn::ships::ReconSlot_SendDetectionLevelsToPeer), "auto_ships", "ReconSlot_SendDetectionLevelsToPeer", GAME_MEMBER(ReconSlot_SendDetectionLevelsToPeer)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -21,7 +21,7 @@ void BotTaskStrafe_DestructApproachBlock(BotTaskStrafe* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9CBE90, "auto_ai", "BotTaskStrafe_DestructApproachBlock", GAME_MEMBER(BotTaskStrafe_DestructApproachBlock)},
+    {EXE_ROW(fn::ai::BSP_BotTaskStrafe_DestructApproachBlock), "auto_ai", "BotTaskStrafe_DestructApproachBlock", GAME_MEMBER(BotTaskStrafe_DestructApproachBlock)},
 };
 const bool installed = install(rows);
 }  // namespace

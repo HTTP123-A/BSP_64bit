@@ -49,12 +49,12 @@ void SceneMusicTrack_Read(SceneMusicTrack* self, s32 extra, s32 arg1, s32 arg2) 
     String* string3 = pointer<String>(arg2 + (value * 3 + 435) * 8);
     exe::NativeString_Resize(string3, 0, 0);
     auto* characters = string3->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string3->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string3->length));
     const s32 value2 = arg2 + value * 24;
     String* string4 = pointer<String>(value2 + 3488);
     exe::NativeString_Resize(string4, 0, 0);
     auto* characters2 = string4->characters.get();
-    if (characters2) std::memcpy(characters2, pointer<void>(0xCE3A0Cu), u32(string4->length));
+    if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::strings::empty), u32(string4->length));
     if (self && self->field_4 == 6) {
         auto* find = exe::ScenePropertyBag_Find(self->scenePropertyBag_C, kText_FileName);
         struct { String part; u8 rest[16]; } string2_{};
@@ -111,9 +111,9 @@ void SceneMusicTrack_Read(SceneMusicTrack* self, s32 extra, s32 arg1, s32 arg2) 
 }
 
 x32::Rep rows[] = {
-    {0x4C87F0, "auto_sound", "StreamedDialogRecord_Destroy", GAME_MEMBER(StreamedDialogRecord_Destroy)},
-    {0x4CD610, "auto_sound", "Game_PrepareSoundTransition", GAME_MEMBER(Game_PrepareSoundTransition)},
-    {0x4ED2D0, "auto_sound", "SceneMusicTrack_Read", GAME_REGISTERS(SceneMusicTrack_Read)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogRecord_Destroy), "auto_sound", "StreamedDialogRecord_Destroy", GAME_MEMBER(StreamedDialogRecord_Destroy)},
+    {EXE_ROW(fn::mission::changeSounds), "auto_sound", "Game_PrepareSoundTransition", GAME_MEMBER(Game_PrepareSoundTransition)},
+    {EXE_ROW(fn::sound::BSP_SceneMusicTrack_Read), "auto_sound", "SceneMusicTrack_Read", GAME_REGISTERS(SceneMusicTrack_Read)},
 };
 extern "C" const x32::Fn k3a_004C87F0 = GAME_MEMBER(StreamedDialogRecord_Destroy); extern "C" void k3_004C87F0(x32::Cpu& c) { k3a_004C87F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004ED2D0 = GAME_REGISTERS(SceneMusicTrack_Read); extern "C" void k3_004ED2D0(x32::Cpu& c) { k3a_004ED2D0(c); }   // K3 direct target

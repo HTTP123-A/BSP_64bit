@@ -1,6 +1,7 @@
 // xmenuaa4550_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuaa4550_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenuaa4550 {
 namespace {
@@ -1053,32 +1054,46 @@ s32 function_AC2F00() {
 }
 
 x32::Rep rows[] = {
-    {0xAA4550, "lanec_menu", "STL_SortHeap_WidgetByName_AA4550", GAME_REGISTERS(STL_SortHeap_WidgetByName_AA4550)},
-    {0xAA4C50, "lanec_menu", "STL_PointerVector_CopyConstruct", GAME_MEMBER(STL_PointerVector_CopyConstruct)},
-    {0xAA4E00, "lanec_menu", "STL_sort_loop_AA4E00", GAME_REGISTERS(STL_sort_loop_AA4E00)},
-    {0xAA5390, "lanec_menu", "GuiManager_ShowOnlyWidgets", GAME_MEMBER(GuiManager_ShowOnlyWidgets)},
-    {0xAA57C0, "lanec_menu", "STL_WidgetList_CopyConstruct", GAME_MEMBER(STL_WidgetList_CopyConstruct)},
-    {0xAA7810, "lanec_menu", "GuiWidget_NameLess", GAME_STDCALL(GuiWidget_NameLess)},
-    {0xAA7BF0, "lanec_menu", "STL_Med3_WidgetByName", GAME_REGISTERS(STL_Med3_WidgetByName)},
-    {0xAA7F70, "lanec_menu", "STL_insertion_sort", GAME_REGISTERS(STL_insertion_sort)},
-    {0xAA8080, "lanec_menu", "STL_Median_WidgetByName", GAME_REGISTERS(STL_Median_WidgetByName)},
-    {0xAA8120, "lanec_menu", "STL_AdjustHeap_WidgetByName", GAME_REGISTERS(STL_AdjustHeap_WidgetByName)},
-    {0xAA8FB0, "lanec_menu", "STL_UnguardedPartition_WidgetByName", GAME_REGISTERS(STL_UnguardedPartition_WidgetByName)},
-    {0xAA92E0, "lanec_menu", "STL_MakeHeap_WidgetByName", GAME_REGISTERS(STL_MakeHeap_WidgetByName)},
-    {0xAAA260, "lanec_menu", "STL_SortHeap_WidgetByName_AAA260", GAME_REGISTERS(STL_SortHeap_WidgetByName_AAA260)},
-    {0xAAA480, "lanec_menu", "STL_sort_loop_AAA480", GAME_REGISTERS(STL_sort_loop_AAA480)},
-    {0xAAC210, "lanec_menu", "STL_ButtonList_BuyNode", GAME_STDCALL(STL_ButtonList_BuyNode)},
-    {0xAAC310, "lanec_menu", "STL_ButtonList_Remove", GAME_MEMBER(STL_ButtonList_Remove)},
-    {0xAB6A50, "lanec_menu", "function_AB6A50", GAME_STDCALL(function_AB6A50)},
-    {0xAB6CB0, "lanec_menu", "GuiFrameBox_GetBorderIconLayout", GAME_MEMBER(GuiFrameBox_GetBorderIconLayout)},
-    {0xABE630, "lanec_menu", "GuiSection_Loaded", GAME_MEMBER(GuiSection_Loaded)},
-    {0xABE640, "lanec_menu", "GuiSection_GetFirstVertexStream", GAME_MEMBER(GuiSection_GetFirstVertexStream)},
-    {0xAC0610, "lanec_menu", "GuiFrameBox_PlaceBorderIcon", GAME_MEMBER(GuiFrameBox_PlaceBorderIcon)},
-    {0xAC0970, "lanec_menu", "GuiFrameBox_SetIconExtent", GAME_STDCALL(GuiFrameBox_SetIconExtent)},
-    {0xAC0C90, "lanec_menu", "GuiNineSliceTemplate_Construct_Unreferenced", GAME_MEMBER(GuiNineSliceTemplate_Construct_Unreferenced)},
-    {0xAC10A0, "lanec_menu", "GuiFrameBox_LayoutBorderIcons", GAME_MEMBER(GuiFrameBox_LayoutBorderIcons)},
-    {0xAC2F00, "lanec_menu", "function_AC2F00", GAME_STDCALL(function_AC2F00)},
+    {EXE_ROW(fn::hud::STL_SortHeap_WidgetByName_00aa4550), "lanec_menu", "STL_SortHeap_WidgetByName_AA4550", GAME_REGISTERS(STL_SortHeap_WidgetByName_AA4550)},
+    {EXE_ROW(fn::other::STL_PointerVector_CopyConstruct_00aa4c50), "lanec_menu", "STL_PointerVector_CopyConstruct", GAME_MEMBER(STL_PointerVector_CopyConstruct)},
+    {EXE_ROW(fn::other::STL_sort_loop_00aa4e00), "lanec_menu", "STL_sort_loop_AA4E00", GAME_REGISTERS(STL_sort_loop_AA4E00)},
+    {EXE_ROW(fn::menu::GuiManager_ShowOnlyWidgets), "lanec_menu", "GuiManager_ShowOnlyWidgets", GAME_MEMBER(GuiManager_ShowOnlyWidgets)},
+    {EXE_ROW(fn::hud::STL_WidgetList_CopyConstruct_00aa57c0), "lanec_menu", "STL_WidgetList_CopyConstruct", GAME_MEMBER(STL_WidgetList_CopyConstruct)},
+    {EXE_ROW(fn::hud::BSP_GuiWidget_NameLess_00aa7810), "lanec_menu", "GuiWidget_NameLess", GAME_STDCALL(GuiWidget_NameLess)},
+    {EXE_ROW(fn::hud::STL_Med3_WidgetByName_00aa7bf0), "lanec_menu", "STL_Med3_WidgetByName", GAME_REGISTERS(STL_Med3_WidgetByName)},
+    {EXE_ROW(fn::other::STL_insertion_sort_00aa7f70), "lanec_menu", "STL_insertion_sort", GAME_REGISTERS(STL_insertion_sort)},
+    {EXE_ROW(fn::hud::STL_Median_WidgetByName_00aa8080), "lanec_menu", "STL_Median_WidgetByName", GAME_REGISTERS(STL_Median_WidgetByName)},
+    {EXE_ROW(fn::hud::STL_AdjustHeap_WidgetByName_00aa8120), "lanec_menu", "STL_AdjustHeap_WidgetByName", GAME_REGISTERS(STL_AdjustHeap_WidgetByName)},
+    {EXE_ROW(fn::hud::STL_UnguardedPartition_WidgetByName_00aa8fb0), "lanec_menu", "STL_UnguardedPartition_WidgetByName", GAME_REGISTERS(STL_UnguardedPartition_WidgetByName)},
+    {EXE_ROW(fn::hud::STL_MakeHeap_WidgetByName_00aa92e0), "lanec_menu", "STL_MakeHeap_WidgetByName", GAME_REGISTERS(STL_MakeHeap_WidgetByName)},
+    {EXE_ROW(fn::hud::STL_SortHeap_WidgetByName_00aaa260), "lanec_menu", "STL_SortHeap_WidgetByName_AAA260", GAME_REGISTERS(STL_SortHeap_WidgetByName_AAA260)},
+    {EXE_ROW(fn::other::STL_sort_loop_00aaa480), "lanec_menu", "STL_sort_loop_AAA480", GAME_REGISTERS(STL_sort_loop_AAA480)},
+    {EXE_ROW(fn::menu::STL_ButtonList_BuyNode), "lanec_menu", "STL_ButtonList_BuyNode", GAME_STDCALL(STL_ButtonList_BuyNode)},
+    {EXE_ROW(fn::stl::buttonListRemove), "lanec_menu", "STL_ButtonList_Remove", GAME_MEMBER(STL_ButtonList_Remove)},
+    {EXE_ROW(fn::menu::function_AB6A50), "lanec_menu", "function_AB6A50", GAME_STDCALL(function_AB6A50)},
+    {EXE_ROW(fn::hud::BSP_GuiFrameBox_GetBorderIconLayout), "lanec_menu", "GuiFrameBox_GetBorderIconLayout", GAME_MEMBER(GuiFrameBox_GetBorderIconLayout)},
+    {EXE_ROW(fn::menu::GuiSection_Loaded), "lanec_menu", "GuiSection_Loaded", GAME_MEMBER(GuiSection_Loaded)},
+    {EXE_ROW(fn::menu::GuiSection_GetFirstVertexStream), "lanec_menu", "GuiSection_GetFirstVertexStream", GAME_MEMBER(GuiSection_GetFirstVertexStream)},
+    {EXE_ROW(fn::hud::BSP_GuiFrameBox_PlaceBorderIcon), "lanec_menu", "GuiFrameBox_PlaceBorderIcon", GAME_MEMBER(GuiFrameBox_PlaceBorderIcon)},
+    {EXE_ROW(fn::hud::BSP_GuiFrameBox_SetIconExtent), "lanec_menu", "GuiFrameBox_SetIconExtent", GAME_STDCALL(GuiFrameBox_SetIconExtent)},
+    {EXE_ROW(fn::menu::GuiNineSliceTemplate_Construct_Unreferenced), "lanec_menu", "GuiNineSliceTemplate_Construct_Unreferenced", GAME_MEMBER(GuiNineSliceTemplate_Construct_Unreferenced)},
+    {EXE_ROW(fn::menu::GuiFrameBox_LayoutBorderIcons), "lanec_menu", "GuiFrameBox_LayoutBorderIcons", GAME_MEMBER(GuiFrameBox_LayoutBorderIcons)},
+    {EXE_ROW(fn::menu::function_AC2F00), "lanec_menu", "function_AC2F00", GAME_STDCALL(function_AC2F00)},
 };
+extern "C" const x32::Fn k3a_00AA4550 = GAME_REGISTERS(STL_SortHeap_WidgetByName_AA4550); extern "C" void k3_00AA4550(x32::Cpu& c) { k3a_00AA4550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA4C50 = GAME_MEMBER(STL_PointerVector_CopyConstruct); extern "C" void k3_00AA4C50(x32::Cpu& c) { k3a_00AA4C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA4E00 = GAME_REGISTERS(STL_sort_loop_AA4E00); extern "C" void k3_00AA4E00(x32::Cpu& c) { k3a_00AA4E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA57C0 = GAME_MEMBER(STL_WidgetList_CopyConstruct); extern "C" void k3_00AA57C0(x32::Cpu& c) { k3a_00AA57C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA7810 = GAME_STDCALL(GuiWidget_NameLess); extern "C" void k3_00AA7810(x32::Cpu& c) { k3a_00AA7810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA7BF0 = GAME_REGISTERS(STL_Med3_WidgetByName); extern "C" void k3_00AA7BF0(x32::Cpu& c) { k3a_00AA7BF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA8080 = GAME_REGISTERS(STL_Median_WidgetByName); extern "C" void k3_00AA8080(x32::Cpu& c) { k3a_00AA8080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA8120 = GAME_REGISTERS(STL_AdjustHeap_WidgetByName); extern "C" void k3_00AA8120(x32::Cpu& c) { k3a_00AA8120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA92E0 = GAME_REGISTERS(STL_MakeHeap_WidgetByName); extern "C" void k3_00AA92E0(x32::Cpu& c) { k3a_00AA92E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AAA260 = GAME_REGISTERS(STL_SortHeap_WidgetByName_AAA260); extern "C" void k3_00AAA260(x32::Cpu& c) { k3a_00AAA260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AAA480 = GAME_REGISTERS(STL_sort_loop_AAA480); extern "C" void k3_00AAA480(x32::Cpu& c) { k3a_00AAA480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB6CB0 = GAME_MEMBER(GuiFrameBox_GetBorderIconLayout); extern "C" void k3_00AB6CB0(x32::Cpu& c) { k3a_00AB6CB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AC0610 = GAME_MEMBER(GuiFrameBox_PlaceBorderIcon); extern "C" void k3_00AC0610(x32::Cpu& c) { k3a_00AC0610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AC0970 = GAME_STDCALL(GuiFrameBox_SetIconExtent); extern "C" void k3_00AC0970(x32::Cpu& c) { k3a_00AC0970(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

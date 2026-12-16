@@ -33,7 +33,7 @@ void MultiSessionBrowserScreen_LayoutFilterRows(MultiSessionBrowserScreen* self)
 }
 
 x32::Rep rows[] = {
-    {0x568930, "auto_network", "MultiSessionBrowserScreen_LayoutFilterRows", GAME_MEMBER(MultiSessionBrowserScreen_LayoutFilterRows)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_LayoutFilterRows), "auto_network", "MultiSessionBrowserScreen_LayoutFilterRows", GAME_MEMBER(MultiSessionBrowserScreen_LayoutFilterRows)},
 };
 extern "C" const x32::Fn k3a_00568930 = GAME_MEMBER(MultiSessionBrowserScreen_LayoutFilterRows); extern "C" void k3_00568930(x32::Cpu& c) { k3a_00568930(c); }   // K3 direct target
 const bool installed = install(rows);

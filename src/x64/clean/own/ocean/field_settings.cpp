@@ -1,5 +1,6 @@
 // field_settings.cpp - what a mission says about its sea: colours, foam, wind, pictures of the small waves, fog under water.
 #include "ocean_types.h"
+#include "../exe/addresses.h"
 
 namespace game::ocean {
 namespace {
@@ -12,8 +13,7 @@ void setLayers(WaveField* self, const Vec4* size, const Vec4* speed) {
     self->layerSpeed = *speed;
 }
 void setWind(WaveField* self, float angle, float speed) {
-    constexpr u32 kSpectrumWind = 0xB96C10;
-    call(kSpectrumWind, self->spectrum, {angle, speed});
+    call(::game::exe::fn::ocean::spectrumWind, self->spectrum, {angle, speed});
     self->windAngle = angle;
     self->wind = {std::cos(angle), std::sin(angle)};
 }

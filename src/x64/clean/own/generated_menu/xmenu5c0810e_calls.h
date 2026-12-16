@@ -5,60 +5,60 @@
 #include "xmenu5c0810e_types.h"
 
 namespace game::xmenu5c0810e {
-constexpr u32 kTable_EntityWarning = 0xCE3CD4;   // table of functions
-constexpr u32 kTable_HudMinimapScreen = 0xCF1404;   // table of functions
-constexpr u32 kTable_HudMinimapScreen_ = 0xCF13EC;   // table of functions
-constexpr u32 kTable_HudMovieScreen = 0xCF17F8;   // table of functions
-constexpr u32 kText_DeckPosName_Text = 0xCF1908;   // "DeckPosName_Text"
-constexpr u32 kText_DefaultDeviationFactor = 0xCF182C;   // "DefaultDeviationFactor"
-constexpr u32 kText_GUI_movie = 0xCF1944;   // "GUI_movie"
-constexpr u32 kText_GUI_moviecamera_debug = 0xCF18C8;   // "GUI_moviecamera_debug"
-constexpr u32 kText_GeneralAccelerationDefaultTime = 0xCF1844;   // "GeneralAccelerationDefaultTime"
-constexpr u32 kText_MoveSpeedDefaultLimit = 0xCF1880;   // "MoveSpeedDefaultLimit"
-constexpr u32 kText_MovieCamera = 0xCF1898;   // "MovieCamera"
-constexpr u32 kText_OverviewModeDefaultHeight = 0xCF1810;   // "OverviewModeDefaultHeight"
-constexpr u32 kText_RotationSpeedDefaultLimit = 0xCF1864;   // "RotationSpeedDefaultLimit"
-constexpr u32 kText_Scripts_datatables_MovieCamera_lua = 0xCF18A4;   // "Scripts\datatables\MovieCamera.lua"
-constexpr u32 kText_TargetNames_Text = 0xCF191C;   // "TargetNames_Text"
-constexpr u32 kText_TempEditArrow_Icon = 0xCF18E0;   // "TempEditArrow_Icon"
-constexpr u32 kText_TempEditCursor_Icon = 0xCF18F4;   // "TempEditCursor_Icon"
-constexpr u32 kText_down_Icon = 0xCF1930;   // "down_Icon"
-constexpr u32 kText_up_Icon = 0xCF193C;   // "up_Icon"
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
-inline Ref<Object_38>& g_109CF04 = global<Ref<Object_38>>(0x109CF04);
+constexpr u32 kTable_EntityWarning = game::exe::vtable::Observer;   // table of functions
+constexpr u32 kTable_HudMinimapScreen = game::exe::var::rdata::rdata_CF1404;   // table of functions
+constexpr u32 kTable_HudMinimapScreen_ = game::exe::var::rdata::rdata_CF13EC;   // table of functions
+constexpr u32 kTable_HudMovieScreen = game::exe::var::rdata::rdata_CF17F8;   // table of functions
+constexpr u32 kText_DeckPosName_Text = game::exe::var::text::DeckPosName_Text;   // "DeckPosName_Text"
+constexpr u32 kText_DefaultDeviationFactor = game::exe::var::text::DefaultDeviationFactor;   // "DefaultDeviationFactor"
+constexpr u32 kText_GUI_movie = game::exe::var::text::GUI_movie;   // "GUI_movie"
+constexpr u32 kText_GUI_moviecamera_debug = game::exe::var::text::GUI_moviecamera_debug;   // "GUI_moviecamera_debug"
+constexpr u32 kText_GeneralAccelerationDefaultTime = game::exe::var::text::GeneralAccelerationDefaultTime;   // "GeneralAccelerationDefaultTime"
+constexpr u32 kText_MoveSpeedDefaultLimit = game::exe::var::text::MoveSpeedDefaultLimit;   // "MoveSpeedDefaultLimit"
+constexpr u32 kText_MovieCamera = game::exe::var::text::MovieCamera;   // "MovieCamera"
+constexpr u32 kText_OverviewModeDefaultHeight = game::exe::var::text::OverviewModeDefaultHeight;   // "OverviewModeDefaultHeight"
+constexpr u32 kText_RotationSpeedDefaultLimit = game::exe::var::text::RotationSpeedDefaultLimit;   // "RotationSpeedDefaultLimit"
+constexpr u32 kText_Scripts_datatables_MovieCamera_lua = game::exe::var::text::Scripts_datatables_MovieCamera_lua;   // "Scripts\datatables\MovieCamera.lua"
+constexpr u32 kText_TargetNames_Text = game::exe::var::text::TargetNames_Text;   // "TargetNames_Text"
+constexpr u32 kText_TempEditArrow_Icon = game::exe::var::text::TempEditArrow_Icon;   // "TempEditArrow_Icon"
+constexpr u32 kText_TempEditCursor_Icon = game::exe::var::text::TempEditCursor_Icon;   // "TempEditCursor_Icon"
+constexpr u32 kText_down_Icon = game::exe::var::text::down_Icon;   // "down_Icon"
+constexpr u32 kText_up_Icon = game::exe::var::text::up_Icon;   // "up_Icon"
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Object_38>& g_109CF04 = global<Ref<Object_38>>(game::exe::var::application);
 namespace exe {
-inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(0xAA5840, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline Object_36* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<Object_36*>(0xAA7E00, self, {a1, a2}); }
-inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABAED0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(0xB66BD0, self); }
-inline LuaObject* LuaObject_Destruct(Word self, Word eax_) { return callWith<LuaObject*>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(0xB67800, self, {a1, a2}); }
-inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<LuaObject*>(0xB67980, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(0xB69D40, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, self, {a1}); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(0xB6DB70, self); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline HudMovieCamera* operator_new(Word a1) { return call<HudMovieCamera*>(0xBF55BE, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(0x450540, self, {a1}); }
-inline s32 Game_SetCameraMover(Word self, Word a1) { return call<s32>(0x4BC410, self, {a1}); }
-inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 FrontEndScreen_Construct(Word self) { return call<s32>(0x4F7180, self); }
-inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
-inline Object_3* function_5BDD40() { return call<Object_3*>(0x5BDD40, 0); }
-inline Object_5* MissionTreeScreen_FindMissionByName(Word self, Word a1, Word a2) { return callVia<Object_5*>(k3_005C3470, 0x5C3470, self, {a1, a2}); }
-inline s32 MissionTree_DestroyGroup(Word self) { return call<s32>(0x5C9B60, self); }
-inline s32 HudMovieScreen_EnsureMovCam(Word self) { return call<s32>(0x5CC000, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, 0x76A9F0, self, {a1, a2}); }
-inline BSP* HudMovieCamera_Construct(Word self) { return call<BSP*>(0x79D020, self); }
-inline s32 HudMovieCamera_SeedFromMatrix(Word self, Word a1) { return call<s32>(0x7A0860, self, {a1}); }
-inline bool MissionProgress_IsCompleted(Word self, Word a1) { return callVia<bool>(k3_0090C560, 0x90C560, self, {a1}); }
-inline s32 EntityPlaceAndCommit(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x923870, self, {a1, a2, a3}); }
+inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
+inline Object_36* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<Object_36*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline LuaObject* LuaObject_Destruct(Word self, Word eax_) { return callWith<LuaObject*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline HudMovieCamera* operator_new(Word a1) { return call<HudMovieCamera*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
+inline s32 Game_SetCameraMover(Word self, Word a1) { return call<s32>(game::exe::fn::camera::BSP_Game_SetCameraMover, self, {a1}); }
+inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
+inline s32 FrontEndScreen_Construct(Word self) { return callVia<s32>(k3_004F7180, game::exe::fn::other::BSP_FrontEndScreen_Construct, self); }
+inline s32 FrontEndScreen_Register(Word self) { return callVia<s32>(k3_004F71D0, game::exe::fn::weaponGroups::beginScreen, self); }
+inline Object_3* function_5BDD40() { return callVia<Object_3*>(k3_005BDD40, game::exe::fn::other::fn_5BDD40, 0); }
+inline Object_5* MissionTreeScreen_FindMissionByName(Word self, Word a1, Word a2) { return callVia<Object_5*>(k3_005C3470, game::exe::fn::missionTreeScreen::findMissionByName, self, {a1, a2}); }
+inline s32 MissionTree_DestroyGroup(Word self) { return call<s32>(game::exe::fn::script::BSP_MissionTree_DestroyGroup, self); }
+inline s32 HudMovieScreen_EnsureMovCam(Word self) { return call<s32>(game::exe::fn::hud::BSP_HudMovieScreen_EnsureMovCam, self); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, game::exe::fn::mission::sendToAll, self, {a1, a2}); }
+inline BSP* HudMovieCamera_Construct(Word self) { return call<BSP*>(game::exe::fn::camera::BSP_HudMovieCamera_Construct, self); }
+inline s32 HudMovieCamera_SeedFromMatrix(Word self, Word a1) { return call<s32>(game::exe::fn::camera::HudMovieCamera_SeedFromMatrix, self, {a1}); }
+inline bool MissionProgress_IsCompleted(Word self, Word a1) { return callVia<bool>(k3_0090C560, game::exe::fn::script::BSP_MissionProgress_IsCompleted, self, {a1}); }
+inline s32 EntityPlaceAndCommit(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::entity::enterScene, self, {a1, a2, a3}); }
 }
 }

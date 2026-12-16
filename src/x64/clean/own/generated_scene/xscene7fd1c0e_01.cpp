@@ -20,7 +20,7 @@ Object_2* function_7FD1C0(Out_of_range_std* self, Object_2* object, s32 arg2, Ob
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_3* child_8{};
     Object_3* child_43{};
@@ -291,12 +291,12 @@ void EntityOrder_ApplyFireTargetOrder(EntityOrder* self, EntityOrderMessage* ent
     commandTarget.unit = position;
     commandTarget.radius = x_38;
     const s32 commandFromOrdinal = exe::EntityOrderMessage_CommandFromOrdinal(entityOrderMessage);
-    if (commandFromOrdinal == 0xe08ef8) {
+    if (commandFromOrdinal == game::exe::var::orders) {
         const s32 resolveObject = exe::CommandTarget_ResolveObject(&commandTarget);
         exe::WeaponDirector_SetFireTarget(self->weaponDirector_7A0, resolveObject, 1);
         return;
     }
-    if (commandFromOrdinal == 0xe08f08 || commandFromOrdinal == 0xe08f00) {
+    if (commandFromOrdinal == game::exe::var::ai::stopOrder || commandFromOrdinal == game::exe::var::planes::orderCancel) {
         exe::WeaponDirector_SetFireTarget(self->weaponDirector_7A0, 0, 1);
     }
 }
@@ -377,18 +377,18 @@ BSP* construct_native_particle_resource_cache(BSP* self) {
 void enter_852860(Cpu& c) { enterPrivate(c, 0, [&] { return Entity_IsBelowAltitudeThird(incoming<Entity*>(c.ecx), incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {0x7FD1C0, "auto_scene", "function_7FD1C0", GAME_MEMBER(function_7FD1C0)},
-    {0x7FFD60, "auto_scene", "RaceRecords_DeleteAll", GAME_STDCALL(RaceRecords_DeleteAll)},
-    {0x80D690, "auto_scene", "EntityPath_Construct", GAME_MEMBER(EntityPath_Construct)},
-    {0x80D700, "auto_scene", "EntityPath_Destruct", GAME_MEMBER(EntityPath_Destruct)},
-    {0x82DF00, "auto_scene", "TrafficRecord_Assign", GAME_MEMBER(TrafficRecord_Assign)},
-    {0x835620, "auto_scene", "director_archive_enter", GAME_MEMBER(director_archive_enter)},
-    {0x835690, "auto_scene", "director_archive_leave", GAME_MEMBER(director_archive_leave)},
-    {0x8438B0, "auto_scene", "EntityOrder_ApplyFireTargetOrder", GAME_MEMBER(EntityOrder_ApplyFireTargetOrder)},
-    {0x852860, "auto_scene", "Entity_IsBelowAltitudeThird", enter_852860},
-    {0x8658E0, "auto_scene", "WorldAtmosphere_ReleaseNode", GAME_MEMBER(WorldAtmosphere_ReleaseNode)},
-    {0x865900, "auto_scene", "WorldAtmosphere_ApplyPreset", GAME_MEMBER(WorldAtmosphere_ApplyPreset)},
-    {0x8713E0, "auto_scene", "construct_native_particle_resource_cache", GAME_MEMBER(construct_native_particle_resource_cache)},
+    {EXE_ROW(fn::scene::function_7FD1C0), "auto_scene", "function_7FD1C0", GAME_MEMBER(function_7FD1C0)},
+    {EXE_ROW(fn::other::BSP_RaceRecords_DeleteAll), "auto_scene", "RaceRecords_DeleteAll", GAME_STDCALL(RaceRecords_DeleteAll)},
+    {EXE_ROW(fn::other::BSP_EntityPath_Construct), "auto_scene", "EntityPath_Construct", GAME_MEMBER(EntityPath_Construct)},
+    {EXE_ROW(fn::other::BSP_EntityPath_Destruct), "auto_scene", "EntityPath_Destruct", GAME_MEMBER(EntityPath_Destruct)},
+    {EXE_ROW(fn::other::BSP_TrafficRecord_Assign), "auto_scene", "TrafficRecord_Assign", GAME_MEMBER(TrafficRecord_Assign)},
+    {EXE_ROW(fn::scene::director_archive_enter), "auto_scene", "director_archive_enter", GAME_MEMBER(director_archive_enter)},
+    {EXE_ROW(fn::scene::director_archive_leave), "auto_scene", "director_archive_leave", GAME_MEMBER(director_archive_leave)},
+    {EXE_ROW(fn::scene::EntityOrder_ApplyFireTargetOrder), "auto_scene", "EntityOrder_ApplyFireTargetOrder", GAME_MEMBER(EntityOrder_ApplyFireTargetOrder)},
+    {s32(game::exe::fn::entity::isBelowAltitudeThird), "auto_scene", "Entity_IsBelowAltitudeThird", enter_852860},
+    {EXE_ROW(fn::scene::WorldAtmosphere_ReleaseNode), "auto_scene", "WorldAtmosphere_ReleaseNode", GAME_MEMBER(WorldAtmosphere_ReleaseNode)},
+    {EXE_ROW(fn::scene::WorldAtmosphere_ApplyPreset), "auto_scene", "WorldAtmosphere_ApplyPreset", GAME_MEMBER(WorldAtmosphere_ApplyPreset)},
+    {EXE_ROW(fn::scene::construct_native_particle_resource_cache), "auto_scene", "construct_native_particle_resource_cache", GAME_MEMBER(construct_native_particle_resource_cache)},
 };
 extern "C" const x32::Fn k3a_007FFD60 = GAME_STDCALL(RaceRecords_DeleteAll); extern "C" void k3_007FFD60(x32::Cpu& c) { k3a_007FFD60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080D690 = GAME_MEMBER(EntityPath_Construct); extern "C" void k3_0080D690(x32::Cpu& c) { k3a_0080D690(c); }   // K3 direct target

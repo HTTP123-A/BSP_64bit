@@ -4,11 +4,11 @@
 #include "xscript968790e_types.h"
 
 namespace game::xscript968790e {
-constexpr u32 kText_LuaListener_Kill_matched_s_callback_func = 0xD1AF4C;   // "LuaListener Kill matched, '%s' callback function called"
-constexpr u32 kText_callback = 0xCE49C0;   // "callback"
-constexpr u32 kText_max = 0xD1AF48;   // "max"
-constexpr u32 kText_min = 0xD15F48;   // "min"
+constexpr u32 kText_LuaListener_Kill_matched_s_callback_func = game::exe::var::text::LuaListener_Kill_matched_s_callback_func;   // "LuaListener Kill matched, '%s' callback function called"
+constexpr u32 kText_callback = game::exe::var::text::callback;   // "callback"
+constexpr u32 kText_max = game::exe::var::text::max_;   // "max"
+constexpr u32 kText_min = game::exe::var::text::min_;   // "min"
 namespace exe {
-inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2}); }
+inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2}); }
 }
 }

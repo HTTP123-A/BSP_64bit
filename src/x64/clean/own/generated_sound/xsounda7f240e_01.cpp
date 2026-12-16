@@ -36,7 +36,7 @@ void SoundConfiguredGroups_Resize_Provisional(SoundConfiguredGroups* self, s32 a
 }
 
 x32::Rep rows[] = {
-    {0xA7F240, "auto_sound", "SoundConfiguredGroups_Resize_Provisional", GAME_MEMBER(SoundConfiguredGroups_Resize_Provisional)},
+    {EXE_ROW(fn::sound::BSP_SoundConfiguredGroups_Resize_Provisional), "auto_sound", "SoundConfiguredGroups_Resize_Provisional", GAME_MEMBER(SoundConfiguredGroups_Resize_Provisional)},
 };
 extern "C" const x32::Fn k3a_00A7F240 = GAME_MEMBER(SoundConfiguredGroups_Resize_Provisional); extern "C" void k3_00A7F240(x32::Cpu& c) { k3a_00A7F240(c); }   // K3 direct target
 const bool installed = install(rows);

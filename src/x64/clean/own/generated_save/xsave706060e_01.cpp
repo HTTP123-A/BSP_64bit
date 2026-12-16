@@ -302,7 +302,7 @@ void enter_7C9860(Cpu& c) {
     bool zero = false;
     eax = memory<u32>(x32::g_fs);
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC8C8CBu);
+    push(c, game::exe::fn::eh::BSP_Plane_SaveToArchive);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
     push(c, ebx);
@@ -311,16 +311,16 @@ void enter_7C9860(Cpu& c) {
     push(c, edi);
     push(c, esi);
     edi = ecx;
-    enter(c, esp, 0x95BB10u, 0x7C9884u);  // VehicleUnit_LoadArchiveCommon
+    enter(c, esp, game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x24);  // VehicleUnit_LoadArchiveCommon
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05DF8u;  // "_plane"
+    memory<u32>(eax + 4) = game::exe::var::text::plane;  // "_plane"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 4);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x7C98A3u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x43);
     ecx = memory<u32>(edi + 0xC54);
     esp -= 8;
     eax = esp;
@@ -330,12 +330,12 @@ void enter_7C9860(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05DE0u;  // "originalEquipmentIndex"
+    memory<u32>(eax + 4) = game::exe::var::text::originalEquipmentIndex;  // "originalEquipmentIndex"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C98DAu);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x7A);
     ecx = memory<u32>(edi + 0xC58);
     esp -= 8;
     eax = esp;
@@ -345,35 +345,35 @@ void enter_7C9860(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05DD4u;  // "forcedDrop"
+    memory<u32>(eax + 4) = game::exe::var::text::forcedDrop;  // "forcedDrop"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C9911u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xB1);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF936Cu;  // "_bulletBase"
+    memory<u32>(eax + 4) = game::exe::var::text::bulletBase;  // "_bulletBase"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 4);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x7C9930u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xD0);
     push(c, esi);
     ecx = edi + 0x72C;
-    enter(c, esp, 0x6E6E80u, 0x7C993Cu);  // BulletBase_WriteState
+    enter(c, esp, game::exe::fn::saved::writeFlight, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xDC);  // BulletBase_WriteState
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
     ecx = esi;
-    enter(c, esp, edx, 0x7C9945u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xE5);
     ecx = memory<u32>(edi + 0x9D4);
     if (ecx == 0) goto at7C99E5;
     esp -= 8;
     eax = esp;
     memory<u32>(esp + 0x24) = esp;
     edx = 0;
-    ebx = 0xCF886Cu;  // "squadron"
+    ebx = game::exe::var::text::squadron;  // "squadron"
     memory<u32>(eax + 4) = ecx;
     memory<u32>(eax) = 4;
     eax = memory<u32>(esi);
@@ -381,7 +381,7 @@ void enter_7C9860(Cpu& c) {
     push(c, edx);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x7C9977u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x117);
     ecx = memory<u32>(edi + 0x9D0);
     esp -= 8;
     eax = esp;
@@ -391,12 +391,12 @@ void enter_7C9860(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05DC4u;  // "formationIndex"
+    memory<u32>(eax + 4) = game::exe::var::text::formationIndex;  // "formationIndex"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C99AEu);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x14E);
     ecx = memory<u32>(edi + 0x9D8);
     esp -= 8;
     eax = esp;
@@ -406,22 +406,22 @@ void enter_7C9860(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05DB4u;  // "squadronIndex"
+    memory<u32>(eax + 4) = game::exe::var::text::squadronIndex;  // "squadronIndex"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C99E5u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x185);
 at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05DACu;  // "control"
+    memory<u32>(eax + 4) = game::exe::var::text::control;  // "control"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 4);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, edx, 0x7C9A04u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x1A4);
     { const u32 bits = memory<u32>(edi + 0x9F0); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -431,12 +431,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05DA0u;  // "pwrInput"
+    memory<u32>(eax + 4) = game::exe::var::text::pwrInput;  // "pwrInput"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C9A3Fu);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x1DF);
     { const u32 bits = memory<u32>(edi + 0x9E4); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -446,12 +446,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D94u;  // "yawInput"
+    memory<u32>(eax + 4) = game::exe::var::text::yawInput;  // "yawInput"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C9A7Au);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x21A);
     { const u32 bits = memory<u32>(edi + 0x9EC); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -461,12 +461,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D88u;  // "rollInput"
+    memory<u32>(eax + 4) = game::exe::var::text::rollInput;  // "rollInput"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C9AB5u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x255);
     { const u32 bits = memory<u32>(edi + 0x9E8); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -476,12 +476,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D7Cu;  // "pitchInput"
+    memory<u32>(eax + 4) = game::exe::var::text::pitchInput;  // "pitchInput"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C9AF0u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x290);
     { const u32 bits = memory<u32>(edi + 0x9F4); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -491,12 +491,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D6Cu;  // "airBrakeInput"
+    memory<u32>(eax + 4) = game::exe::var::text::airBrakeInput;  // "airBrakeInput"
     eax = memory<u32>(esi);
     memory<u32>(esp + 0x2C) = esp;
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x7C9B2Bu);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x2CB);
     setLow(ecx, memory<u8>(edi + 0x9FA));
     esp -= 8;
     eax = esp;
@@ -506,12 +506,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D64u;  // "gunFire"
+    memory<u32>(eax + 4) = game::exe::var::text::gunFire;  // "gunFire"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C9B62u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x302);
     setLow(ecx, memory<u8>(edi + 0x9F9));
     esp -= 8;
     eax = esp;
@@ -521,40 +521,40 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D58u;  // "turboInput"
+    memory<u32>(eax + 4) = game::exe::var::text::turboInput;  // "turboInput"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7C9B99u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x339);
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
     ecx = esi;
-    enter(c, esp, edx, 0x7C9BA2u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x342);
     edx = memory<u32>(esi);
-    ecx = 0xD05D4Cu;  // "dynamics"
+    ecx = game::exe::var::text::dynamics;  // "dynamics"
     eax = 0;
     push(c, ecx);
     push(c, eax);
     eax = memory<u32>(edx + 4);
     ecx = esi;
-    enter(c, esp, eax, 0x7C9BB4u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x354);
     push(c, esi);
     ecx = edi + 0xAB0;
-    enter(c, esp, 0x7D9B70u, 0x7C9BC0u);  // PlaneFlightController_SaveToArchive
+    enter(c, esp, game::exe::fn::render::BSP_PlaneFlightController_SaveToArchive, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x360);  // PlaneFlightController_SaveToArchive
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x7C9BC9u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x369);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D40u;  // "ctrlParams"
+    memory<u32>(eax + 4) = game::exe::var::text::ctrlParams;  // "ctrlParams"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, eax, 0x7C9BE8u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x388);
     { const u32 bits = memory<u32>(edi + 0xBB8); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -564,12 +564,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D38u;  // "rollF"
+    memory<u32>(eax + 4) = game::exe::var::text::rollF;  // "rollF"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9C23u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x3C3);
     { const u32 bits = memory<u32>(edi + 0xBB0); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -579,12 +579,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D30u;  // "yawF"
+    memory<u32>(eax + 4) = game::exe::var::text::yawF;  // "yawF"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9C5Eu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x3FE);
     { const u32 bits = memory<u32>(edi + 0xBC0); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -594,12 +594,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D24u;  // "airBrakeF"
+    memory<u32>(eax + 4) = game::exe::var::text::airBrakeF;  // "airBrakeF"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9C99u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x439);
     { const u32 bits = memory<u32>(edi + 0xBBC); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -609,12 +609,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D1Cu;  // "pwrF"
+    memory<u32>(eax + 4) = game::exe::var::text::pwrF;  // "pwrF"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9CD4u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x474);
     { const u32 bits = memory<u32>(edi + 0xBB4); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -624,25 +624,25 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D14u;  // "pitchF"
+    memory<u32>(eax + 4) = game::exe::var::text::pitchF;  // "pitchF"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9D0Fu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x4AF);
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x7C9D18u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x4B8);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05D04u;  // "controlFactors"
+    memory<u32>(eax + 4) = game::exe::var::text::controlFactors;  // "controlFactors"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, eax, 0x7C9D37u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x4D7);
     { const u32 bits = memory<u32>(edi + 0xBCC); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -652,12 +652,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05CF8u;  // "rollFactor"
+    memory<u32>(eax + 4) = game::exe::var::text::rollFactor;  // "rollFactor"
     edx = memory<u32>(esi);
     memory<u32>(esp + 0x2C) = esp;
     ecx = esi;
     eax = memory<u32>(edx + 0xC);
-    enter(c, esp, eax, 0x7C9D72u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x512);
     { const u32 bits = memory<u32>(edi + 0xBD0); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -667,12 +667,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05CECu;  // "pitchFactor"
+    memory<u32>(eax + 4) = game::exe::var::text::pitchFactor;  // "pitchFactor"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9DADu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x54D);
     { const u32 bits = memory<u32>(edi + 0xBD4); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -682,12 +682,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05CE0u;  // "pwrFactor"
+    memory<u32>(eax + 4) = game::exe::var::text::pwrFactor;  // "pwrFactor"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9DE8u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x588);
     { const u32 bits = memory<u32>(edi + 0xBD8); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -697,12 +697,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05CD4u;  // "engFactor0"
+    memory<u32>(eax + 4) = game::exe::var::text::engFactor0;  // "engFactor0"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9E23u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x5C3);
     { const u32 bits = memory<u32>(edi + 0xBDC); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -712,12 +712,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05CC8u;  // "engFactor1"
+    memory<u32>(eax + 4) = game::exe::var::text::engFactor1;  // "engFactor1"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9E5Eu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x5FE);
     { const u32 bits = memory<u32>(edi + 0xBE0); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -727,12 +727,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05CBCu;  // "engFactor2"
+    memory<u32>(eax + 4) = game::exe::var::text::engFactor2;  // "engFactor2"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9E99u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x639);
     { const u32 bits = memory<u32>(edi + 0xBE4); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     memory<u32>(esp + 0x24) = esp;
@@ -742,25 +742,25 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05CB0u;  // "engFactor3"
+    memory<u32>(eax + 4) = game::exe::var::text::engFactor3;  // "engFactor3"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9ED4u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x674);
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x7C9EDDu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x67D);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05CA0u;  // "controlShake"
+    memory<u32>(eax + 4) = game::exe::var::text::controlShake;  // "controlShake"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, eax, 0x7C9EFCu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x69C);
     { const u32 bits = memory<u32>(edi + 0xBE8); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -770,12 +770,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C94u;  // "rollShake"
+    memory<u32>(eax + 4) = game::exe::var::text::rollShake;  // "rollShake"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9F37u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x6D7);
     { const u32 bits = memory<u32>(edi + 0xBEC); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -785,12 +785,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C88u;  // "pitchShake"
+    memory<u32>(eax + 4) = game::exe::var::text::pitchShake;  // "pitchShake"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9F72u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x712);
     { const u32 bits = memory<u32>(edi + 0xBF0); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -800,21 +800,21 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C7Cu;  // "pwrShake"
+    memory<u32>(eax + 4) = game::exe::var::text::pwrShake;  // "pwrShake"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9FADu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x74D);
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x7C9FB6u);
-    fpu.push(memory<float>(0xD7A260u));
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x756);
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
     push(c, ecx);
     ecx = edi;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x7C5AC0u, 0x7C9FC7u);  // Plane_LandingSiteProbe
+    enter(c, esp, game::exe::fn::planes::lookForSite, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x767);  // Plane_LandingSiteProbe
     setLow(ecx, memory<u8>(edi + 0xC25));
     esp -= 8;
     memory<u32>(esp + 0x24) = esp;
@@ -824,12 +824,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C74u;  // "bombing"
+    memory<u32>(eax + 4) = game::exe::var::text::bombing;  // "bombing"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7C9FFEu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x79E);
     { const u32 bits = memory<u32>(edi + 0xC28); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -839,12 +839,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C68u;  // "bombDelay"
+    memory<u32>(eax + 4) = game::exe::var::text::bombDelay;  // "bombDelay"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7CA039u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x7D9);
     setLow(ecx, memory<u8>(edi + 0xC0C));
     esp -= 8;
     eax = esp;
@@ -854,12 +854,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C54u;  // "playerControllable"
+    memory<u32>(eax + 4) = game::exe::var::text::playerControllable;  // "playerControllable"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7CA070u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x810);
     ecx = memory<u32>(edi + 0xC20);
     esp -= 8;
     eax = esp;
@@ -869,12 +869,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C40u;  // "numBombsTriggered"
+    memory<u32>(eax + 4) = game::exe::var::text::numBombsTriggered;  // "numBombsTriggered"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7CA0A7u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x847);
     setLow(ecx, memory<u8>(edi + 0xC35));
     esp -= 8;
     eax = esp;
@@ -884,12 +884,12 @@ at7C99E5:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C30u;  // "lastGunState"
+    memory<u32>(eax + 4) = game::exe::var::text::lastGunState;  // "lastGunState"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7CA0DEu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x87E);
     setLow(ecx, memory<u8>(edi + 0xC40));
     esp -= 8;
     eax = esp;
@@ -900,20 +900,20 @@ at7C99E5:
     memory<u32>(esp + 0x2C) = esp;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C20u;  // "shootingListIn"
+    memory<u32>(eax + 4) = game::exe::var::text::shootingListIn;  // "shootingListIn"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
-    enter(c, esp, eax, 0x7CA115u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x8B5);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C14u;  // "failures"
+    memory<u32>(eax + 4) = game::exe::var::text::failures;  // "failures"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u32>(esp + 0x24) = esp;
-    enter(c, esp, eax, 0x7CA134u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x8D4);
     ebx = 0;
     goto at7CA140;
 at7CA140:
@@ -931,13 +931,13 @@ at7CA140:
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7CA174u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x914);
     ebx += 1;
     if (s32(ebx) < 4) goto at7CA140;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x7CA185u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x925);
     setLow(ecx, memory<u8>(edi + 0xC3A));
     esp -= 8;
     eax = esp;
@@ -947,16 +947,16 @@ at7CA140:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05C08u;  // "someFailure"
+    memory<u32>(eax + 4) = game::exe::var::text::someFailure;  // "someFailure"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, eax, 0x7CA1BCu);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x95C);
     ebx = memory<u32>(edi + 0x900);
     esp -= 8;
     eax = esp;
-    edx = 0xD05BFCu;  // "planestate"
+    edx = game::exe::var::text::planestate;  // "planestate"
     ecx = 0;
     push(c, edx);
     memory<u32>(eax) = 1;
@@ -965,7 +965,7 @@ at7CA140:
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x7CA1E2u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x982);
     { const u32 bits = memory<u32>(edi + 0x908); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -975,12 +975,12 @@ at7CA140:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05BF0u;  // "planeflown"
+    memory<u32>(eax + 4) = game::exe::var::text::planeflown;  // "planeflown"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7CA21Du);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x9BD);
     setLow(ecx, memory<u8>(edi + 0x904));
     esp -= 8;
     eax = esp;
@@ -990,12 +990,12 @@ at7CA140:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05BE4u;  // "planelanded"
+    memory<u32>(eax + 4) = game::exe::var::text::planelanded;  // "planelanded"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7CA254u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0x9F4);
     { const u32 bits = memory<u32>(edi + 0x90C); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -1005,21 +1005,21 @@ at7CA140:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05BD4u;  // "planewaterfill"
+    memory<u32>(eax + 4) = game::exe::var::text::planewaterfill;  // "planewaterfill"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7CA28Fu);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xA2F);
     push(c, 0xBCu);
-    enter(c, esp, 0xBF681Bu, 0x7CA299u);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xA39);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0x1C) = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u32>(esp + 0x14) = 0;
     if (zero) goto at7CA2B5;
     ecx = eax;
-    enter(c, esp, 0x99A880u, 0x7CA2B3u);  // PilotBot_Construct
+    enter(c, esp, game::exe::fn::planes::BSP_PilotBot_Construct, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xA53);  // PilotBot_Construct
     goto at7CA2B7;
 at7CA2B5:
     eax = 0;
@@ -1031,16 +1031,16 @@ at7CA2B7:
     push(c, ecx);
     ecx = eax;
     memory<u32>(esp + 0x18) = 0xFFFFFFFFu;
-    enter(c, esp, edx, 0x7CA2D5u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xA75);
     fpu.push(0.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     ecx = edi;
-    enter(c, esp, 0x7C18B0u, 0x7CA2E2u);  // Plane_UpdatePoseDerivedState
+    enter(c, esp, game::exe::fn::planes::updateAngles, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xA82);  // Plane_UpdatePoseDerivedState
     ebx = memory<u32>(edi + 0xC08);
     esp -= 8;
     eax = esp;
-    edx = 0xD05BC8u;  // "gearsState"
+    edx = game::exe::var::text::gearsState;  // "gearsState"
     ecx = 0;
     push(c, edx);
     memory<u32>(eax) = 1;
@@ -1049,7 +1049,7 @@ at7CA2B7:
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x7CA308u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xAA8);
     esp -= 0xCu;
     ecx = esp;
     memory<u32>(esp + 0x28) = esp;
@@ -1059,14 +1059,14 @@ at7CA2B7:
     push(c, ecx);
     ecx = esi;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05BBCu;  // "partAnims"
-    enter(c, esp, 0xBD5010u, 0x7CA32Fu);  // ArchiveWriterRef_Open
+    memory<u32>(eax + 4) = game::exe::var::text::partAnims;  // "partAnims"
+    enter(c, esp, game::exe::fn::files::BSP_ArchiveWriterRef_Open, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xACF);  // ArchiveWriterRef_Open
     ecx = memory<u32>(edi + 0xDEC);
-    enter(c, esp, 0x7DEB70u, 0x7CA33Au);  // ActuatorBlock_SaveToArchive
+    enter(c, esp, game::exe::fn::models::BSP_ActuatorBlock_SaveToArchive, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xADA);  // ActuatorBlock_SaveToArchive
     ebx = memory<u32>(edi + 0xDF8);
     esp -= 8;
     eax = esp;
-    edx = 0xD05BACu;  // "aiBayDoorState"
+    edx = game::exe::var::text::aiBayDoorState;  // "aiBayDoorState"
     ecx = 0;
     push(c, edx);
     memory<u32>(eax) = 1;
@@ -1075,7 +1075,7 @@ at7CA2B7:
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x7CA360u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xB00);
     setLow(ecx, memory<u8>(edi + 0xDF0));
     esp -= 8;
     eax = esp;
@@ -1085,12 +1085,12 @@ at7CA2B7:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05B9Cu;  // "bayDoorTrgState"
+    memory<u32>(eax + 4) = game::exe::var::text::bayDoorTrgState;  // "bayDoorTrgState"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x2C) = esp;
-    enter(c, esp, edx, 0x7CA397u);
+    enter(c, esp, edx, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xB37);
     esp -= 0xCu;
     ecx = esp;
     memory<u32>(esp + 0x28) = esp;
@@ -1100,14 +1100,14 @@ at7CA2B7:
     push(c, ecx);
     ecx = esi;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD05B8Cu;  // "rotorManager"
-    enter(c, esp, 0xBD5010u, 0x7CA3BEu);  // ArchiveWriterRef_Open
+    memory<u32>(eax + 4) = game::exe::var::text::rotorManager;  // "rotorManager"
+    enter(c, esp, game::exe::fn::files::BSP_ArchiveWriterRef_Open, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xB5E);  // ArchiveWriterRef_Open
     ecx = edi + 0xC98;
-    enter(c, esp, 0x7E0D20u, 0x7CA3C9u);  // PlaneStateBlock_SaveToArchive
+    enter(c, esp, game::exe::fn::planes::BSP_PlaneStateBlock_SaveToArchive, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xB69);  // PlaneStateBlock_SaveToArchive
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x7CA3D2u);
+    enter(c, esp, eax, game::exe::fn::planes::BSP_Plane_SaveToArchive + 0xB72);
     ecx = memory<u32>(esp + 0xC);
     edi = pop(c);
     esi = pop(c);
@@ -1119,23 +1119,23 @@ at7CA2B7:
 
 // 7D9B70
 void PlaneFlightController_SaveToArchive(PlaneFlightController* self, Object_31* object) {
-    callVirtual(object, 3, {0, 0xd06864, 5, &self->field_18});
+    callVirtual(object, 3, {0, s32(game::exe::var::rdata::rdata_D06864), 5, &self->field_18});
     callVirtual(object, 3, {0, kText_Om, 5, &self->field_24});
     callVirtual(object, 3, {0, kText_Turbo, 3, self->field_4});
 }
 
 x32::Rep rows[] = {
-    {0x706060, "auto_save", "MessageRef_ReadArchive", GAME_REGISTERS(MessageRef_ReadArchive)},
-    {0x736C30, "auto_save", "PakArchiveRegistry_GetSingleton", GAME_STDCALL(PakArchiveRegistry_GetSingleton)},
-    {0x74A1F0, "auto_save", "LandingShip_Serialize", GAME_MEMBER(LandingShip_Serialize)},
-    {0x74D3B0, "auto_save", "LandVehicle_Serialize", GAME_MEMBER(LandVehicle_Serialize)},
-    {0x758DC0, "auto_save", "MotherShip_Serialize", GAME_MEMBER(MotherShip_Serialize)},
-    {0x7AE650, "auto_save", "Point3Vector_SaveToArchive", GAME_MEMBER(Point3Vector_SaveToArchive)},
-    {0x7AF020, "auto_save", "Point3PtrArray_LoadFromArchive", GAME_MEMBER(Point3PtrArray_LoadFromArchive)},
-    {0x7B2EC0, "auto_save", "PathSource_CreateFromArchiveKind", GAME_REGISTERS(PathSource_CreateFromArchiveKind)},
-    {0x7C2AF0, "auto_save", "PlaneStateRecord_Serialize", GAME_MEMBER(PlaneStateRecord_Serialize)},
-    {0x7C9860, "auto_save", "Plane_SaveToArchive", enter_7C9860},
-    {0x7D9B70, "auto_save", "PlaneFlightController_SaveToArchive", GAME_MEMBER(PlaneFlightController_SaveToArchive)},
+    {EXE_ROW(fn::save::MessageRef_ReadArchive), "auto_save", "MessageRef_ReadArchive", GAME_REGISTERS(MessageRef_ReadArchive)},
+    {EXE_ROW(fn::files::BSP_PakArchiveRegistry_GetSingleton), "auto_save", "PakArchiveRegistry_GetSingleton", GAME_STDCALL(PakArchiveRegistry_GetSingleton)},
+    {EXE_ROW(fn::save::LandingShip_Serialize), "auto_save", "LandingShip_Serialize", GAME_MEMBER(LandingShip_Serialize)},
+    {EXE_ROW(fn::save::LandVehicle_Serialize), "auto_save", "LandVehicle_Serialize", GAME_MEMBER(LandVehicle_Serialize)},
+    {EXE_ROW(fn::save::MotherShip_Serialize), "auto_save", "MotherShip_Serialize", GAME_MEMBER(MotherShip_Serialize)},
+    {EXE_ROW(fn::save::Point3Vector_SaveToArchive), "auto_save", "Point3Vector_SaveToArchive", GAME_MEMBER(Point3Vector_SaveToArchive)},
+    {EXE_ROW(fn::save::Point3PtrArray_LoadFromArchive), "auto_save", "Point3PtrArray_LoadFromArchive", GAME_MEMBER(Point3PtrArray_LoadFromArchive)},
+    {EXE_ROW(fn::save::PathSource_CreateFromArchiveKind), "auto_save", "PathSource_CreateFromArchiveKind", GAME_REGISTERS(PathSource_CreateFromArchiveKind)},
+    {EXE_ROW(fn::planes::BSP_PlaneStateRecord_Serialize), "auto_save", "PlaneStateRecord_Serialize", GAME_MEMBER(PlaneStateRecord_Serialize)},
+    {s32(game::exe::fn::planes::BSP_Plane_SaveToArchive), "auto_save", "Plane_SaveToArchive", enter_7C9860},
+    {EXE_ROW(fn::render::BSP_PlaneFlightController_SaveToArchive), "auto_save", "PlaneFlightController_SaveToArchive", GAME_MEMBER(PlaneFlightController_SaveToArchive)},
 };
 extern "C" const x32::Fn k3a_00736C30 = GAME_STDCALL(PakArchiveRegistry_GetSingleton); extern "C" void k3_00736C30(x32::Cpu& c) { k3a_00736C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007C2AF0 = GAME_MEMBER(PlaneStateRecord_Serialize); extern "C" void k3_007C2AF0(x32::Cpu& c) { k3a_007C2AF0(c); }   // K3 direct target

@@ -7,7 +7,7 @@ namespace game::xsave7db430e {
 namespace {
 // 7DB430
 void PlaneFlightController_LoadFromArchive(PlaneFlightController* self, Object_2* object) {
-    callVirtual(object, 4, {0, 0xd06864, 5, &self->field_18});
+    callVirtual(object, 4, {0, s32(game::exe::var::rdata::rdata_D06864), 5, &self->field_18});
     callVirtual(object, 4, {0, kText_Om, 5, &self->field_24});
     callVirtual(object, 4, {0, kText_Turbo, 3, &self->field_4});
     exe::PlaneFlightController_RefreshBodyFrame(self);
@@ -142,18 +142,18 @@ void PlaneStateBlock_LoadFromArchive(PlaneStateBlock* self, s32 arg1, s32 arg2, 
 }
 
 x32::Rep rows[] = {
-    {0x7DB430, "auto_save", "PlaneFlightController_LoadFromArchive", GAME_MEMBER(PlaneFlightController_LoadFromArchive)},
-    {0x7DE880, "auto_save", "ActuatorChannel_LoadFromArchive", GAME_MEMBER(ActuatorChannel_LoadFromArchive)},
-    {0x7DE900, "auto_save", "ActuatorChannel_SaveToArchive", GAME_MEMBER(ActuatorChannel_SaveToArchive)},
-    {0x7DEA60, "auto_save", "ActuatorBlock_LoadFromArchive", GAME_MEMBER(ActuatorBlock_LoadFromArchive)},
-    {0x7DEB70, "auto_save", "ActuatorBlock_SaveToArchive", GAME_MEMBER(ActuatorBlock_SaveToArchive)},
-    {0x7E0740, "auto_save", "PlaneLerpValue_LoadFromArchive", GAME_MEMBER(PlaneLerpValue_LoadFromArchive)},
-    {0x7E07E0, "auto_save", "PlaneLerpValue_SaveToArchive", GAME_MEMBER(PlaneLerpValue_SaveToArchive)},
-    {0x7E08B0, "auto_save", "PlaneLerpPair_LoadFromArchive", GAME_MEMBER(PlaneLerpPair_LoadFromArchive)},
-    {0x7E0960, "auto_save", "PlaneLerpPair_SaveToArchive", GAME_MEMBER(PlaneLerpPair_SaveToArchive)},
-    {0x7E0A10, "auto_save", "PlaneTimedFlag_LoadFromArchive", GAME_MEMBER(PlaneTimedFlag_LoadFromArchive)},
-    {0x7E0AB0, "auto_save", "PlaneTimedFlag_SaveToArchive", GAME_MEMBER(PlaneTimedFlag_SaveToArchive)},
-    {0x7E0B80, "auto_save", "PlaneStateBlock_LoadFromArchive", GAME_MEMBER(PlaneStateBlock_LoadFromArchive)},
+    {EXE_ROW(fn::render::BSP_PlaneFlightController_LoadFromArchive), "auto_save", "PlaneFlightController_LoadFromArchive", GAME_MEMBER(PlaneFlightController_LoadFromArchive)},
+    {EXE_ROW(fn::models::BSP_ActuatorChannel_LoadFromArchive), "auto_save", "ActuatorChannel_LoadFromArchive", GAME_MEMBER(ActuatorChannel_LoadFromArchive)},
+    {EXE_ROW(fn::models::BSP_ActuatorChannel_SaveToArchive), "auto_save", "ActuatorChannel_SaveToArchive", GAME_MEMBER(ActuatorChannel_SaveToArchive)},
+    {EXE_ROW(fn::models::BSP_ActuatorBlock_LoadFromArchive), "auto_save", "ActuatorBlock_LoadFromArchive", GAME_MEMBER(ActuatorBlock_LoadFromArchive)},
+    {EXE_ROW(fn::models::BSP_ActuatorBlock_SaveToArchive), "auto_save", "ActuatorBlock_SaveToArchive", GAME_MEMBER(ActuatorBlock_SaveToArchive)},
+    {EXE_ROW(fn::planes::BSP_PlaneLerpValue_LoadFromArchive), "auto_save", "PlaneLerpValue_LoadFromArchive", GAME_MEMBER(PlaneLerpValue_LoadFromArchive)},
+    {EXE_ROW(fn::planes::BSP_PlaneLerpValue_SaveToArchive), "auto_save", "PlaneLerpValue_SaveToArchive", GAME_MEMBER(PlaneLerpValue_SaveToArchive)},
+    {EXE_ROW(fn::planes::BSP_PlaneLerpPair_LoadFromArchive), "auto_save", "PlaneLerpPair_LoadFromArchive", GAME_MEMBER(PlaneLerpPair_LoadFromArchive)},
+    {EXE_ROW(fn::planes::BSP_PlaneLerpPair_SaveToArchive), "auto_save", "PlaneLerpPair_SaveToArchive", GAME_MEMBER(PlaneLerpPair_SaveToArchive)},
+    {EXE_ROW(fn::planes::BSP_PlaneTimedFlag_LoadFromArchive), "auto_save", "PlaneTimedFlag_LoadFromArchive", GAME_MEMBER(PlaneTimedFlag_LoadFromArchive)},
+    {EXE_ROW(fn::planes::BSP_PlaneTimedFlag_SaveToArchive), "auto_save", "PlaneTimedFlag_SaveToArchive", GAME_MEMBER(PlaneTimedFlag_SaveToArchive)},
+    {EXE_ROW(fn::planes::BSP_PlaneStateBlock_LoadFromArchive), "auto_save", "PlaneStateBlock_LoadFromArchive", GAME_MEMBER(PlaneStateBlock_LoadFromArchive)},
 };
 extern "C" const x32::Fn k3a_007DE880 = GAME_MEMBER(ActuatorChannel_LoadFromArchive); extern "C" void k3_007DE880(x32::Cpu& c) { k3a_007DE880(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007DE900 = GAME_MEMBER(ActuatorChannel_SaveToArchive); extern "C" void k3_007DE900(x32::Cpu& c) { k3a_007DE900(c); }   // K3 direct target

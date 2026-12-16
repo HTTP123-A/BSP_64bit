@@ -18,7 +18,7 @@ void InGameInterface_CollapseLevel3WhenSpectating(InGameInterface* self) {
 }
 
 x32::Rep rows[] = {
-    {0x68B3F0, "auto_menu", "InGameInterface_CollapseLevel3WhenSpectating", GAME_MEMBER(InGameInterface_CollapseLevel3WhenSpectating)},
+    {EXE_ROW(fn::other::BSP_InGameInterface_CollapseLevel3WhenSpectating), "auto_menu", "InGameInterface_CollapseLevel3WhenSpectating", GAME_MEMBER(InGameInterface_CollapseLevel3WhenSpectating)},
 };
 const bool installed = install(rows);
 }  // namespace

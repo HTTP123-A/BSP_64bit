@@ -27,7 +27,7 @@ void enter_6DB020(Cpu& c) {
     if (zero) goto at6DB03A;
     if (edi == esi) goto at6DB03F;
 at6DB03A:
-    enter(c, entry - 0x18, 0xBF6713u, 0x6DB03Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_6DB020 + 0x1F);  // LIBCRT_unmatched_00bf6713
 at6DB03F:
     ebx = arg3;
     if (ebx != ebp) goto at6DB0A0;
@@ -37,14 +37,14 @@ at6DB03F:
     if (zero) goto at6DB056;
     if (eax == esi) goto at6DB05B;
 at6DB056:
-    enter(c, entry - 0x18, 0xBF6713u, 0x6DB05Bu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_6DB020 + 0x3B);  // LIBCRT_unmatched_00bf6713
 at6DB05B:
     if (arg5 != ebp) goto at6DB0A0;
     ecx = memory<u32>(esi + 4);
     edx = memory<u32>(ecx + 4);
     word1C = edx;
     ecx = esi;
-    enter(c, entry - 0x1C, 0x6DA6B0u, 0x6DB06Fu);  // MarkerClassRegistry_FullRootKeyDestruction
+    enter(c, entry - 0x1C, game::exe::fn::other::MarkerClassRegistry_FullRootKeyDestruction, game::exe::fn::shared::fn_6DB020 + 0x4F);  // MarkerClassRegistry_FullRootKeyDestruction
     eax = memory<u32>(esi + 4);
     memory<u32>(eax + 4) = eax;
     eax = memory<u32>(esi + 4);
@@ -66,17 +66,17 @@ at6DB0A0:
     if (edi == 0) goto at6DB0AA;
     if (edi == arg4) goto at6DB0AF;
 at6DB0AA:
-    enter(c, entry - 0x18, 0xBF6713u, 0x6DB0AFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_6DB020 + 0x8F);  // LIBCRT_unmatched_00bf6713
 at6DB0AF:
     if (ebx == arg5) goto at6DB0D6;
     ecx = entry + 8;
-    enter(c, entry - 0x18, 0x6D7C10u, 0x6DB0BEu);
+    enter(c, entry - 0x18, game::exe::fn::other::fn_6D7C10, game::exe::fn::shared::fn_6DB020 + 0x9E);
     word1C = ebx;
     word20 = edi;
     edx = entry - 8;
     word24 = edx;
     ecx = esi;
-    enter(c, entry - 0x24, 0x6DA190u, 0x6DB0CCu);
+    enter(c, entry - 0x24, game::exe::fn::other::fn_6DA190, game::exe::fn::shared::fn_6DB020 + 0xAC);
     ebx = arg3;
     edi = arg2;
     goto at6DB0A0;
@@ -92,7 +92,7 @@ at6DB0D6:
 }
 
 x32::Rep rows[] = {
-    {0x6DB020, "lanec_shared", "sub_6DB020", enter_6DB020},
+    {s32(game::exe::fn::shared::fn_6DB020), "lanec_shared", "sub_6DB020", enter_6DB020},
 };
 const bool installed = install(rows);
 }  // namespace

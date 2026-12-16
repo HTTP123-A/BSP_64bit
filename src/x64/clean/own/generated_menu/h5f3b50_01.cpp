@@ -63,7 +63,7 @@ void OptionsScreen_BuildContentPage(OptionsScreen* self, s32 extra) {
     list->field_130 = 0.0027777778f;
     list->field_134 = 0.0f;
     exe::OptionsScreen_RefreshHelpLine();
-    string.construct(pointer<char>(0xCE3A0Cu));
+    string.construct(pointer<char>(game::exe::var::strings::empty));
     exe::MainMenuCommandBar_SetHelpLine(g_E1930C, &string);
     string.destroy();
     callVirtual(self->field_254.get(), 13, {1});
@@ -86,7 +86,7 @@ void OptionsScreen_BuildContentPage(OptionsScreen* self, s32 extra) {
 void enter_5F3B50(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_BuildContentPage(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x5F3B50, "auto_menu", "OptionsScreen_BuildContentPage", enter_5F3B50},
+    {s32(game::exe::fn::other::BSP_OptionsScreen_BuildContentPage), "auto_menu", "OptionsScreen_BuildContentPage", enter_5F3B50},
 };
 const bool installed = install(rows);
 }  // namespace

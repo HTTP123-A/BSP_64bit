@@ -8,7 +8,7 @@ namespace {
 // 5D92B0
 void MultiGameLobby_SelectMapByName(MultiGameLobby* self, String* string, s32 arg2) {
     auto* characters = string->characters.get();
-    if (characters && exe::stricmp(characters, 0xce3a0c) != 0) {
+    if (characters && exe::stricmp(characters, s32(game::exe::var::strings::empty)) != 0) {
         Object_3* length2 = nullptr;
         s32 value = 0;
         bool leave = false;
@@ -85,7 +85,7 @@ void MultiGameLobby_SelectMapByName(MultiGameLobby* self, String* string, s32 ar
             self->field_2F4 = value2;
         }
         else {
-            string2.construct(pointer<char>(0xCE3A0Cu));
+            string2.construct(pointer<char>(game::exe::var::strings::empty));
             exe::MultiGameLobby_SelectMapByName(self, &string2, -1);
             string2.destroy();
             auto* guiListbox = g_E188A8.get();
@@ -101,7 +101,7 @@ void MultiGameLobby_SelectMapByName(MultiGameLobby* self, String* string, s32 ar
                 object5->field_0 = 0;
             }
             auto* sizedStoragePool_42 = object5->sizedStoragePool_4.get();
-            if (sizedStoragePool_42) std::memcpy(sizedStoragePool_42, pointer<void>(0xCE3A0Cu), u32(object5->field_0));
+            if (sizedStoragePool_42) std::memcpy(sizedStoragePool_42, pointer<void>(game::exe::var::strings::empty), u32(object5->field_0));
         }
     }
     else {
@@ -109,10 +109,10 @@ void MultiGameLobby_SelectMapByName(MultiGameLobby* self, String* string, s32 ar
         self->field_2F0 = -1;
         exe::NativeString_Resize(&g_E195BC, 0, 0);
         auto* characters2 = g_E195BC.characters.get();
-        if (characters2) std::memcpy(characters2, pointer<void>(0xCE3A0Cu), u32(g_E195BC.length));
+        if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::strings::empty), u32(g_E195BC.length));
         exe::NativeString_Resize(&g_E195C4, 0, 0);
         auto* characters3 = g_E195C4.characters.get();
-        if (characters3) std::memcpy(characters3, pointer<void>(0xCE3A0Cu), u32(g_E195C4.length));
+        if (characters3) std::memcpy(characters3, pointer<void>(game::exe::var::strings::empty), u32(g_E195C4.length));
     }
 }
 
@@ -242,12 +242,12 @@ u64 MultiGameLobby_SelectedMapNumberMask(u32) {
     auto* string3 = as<String>(&result->field_10);
     if (result->field_10 == 0) return 0ull;
     String string{};
-    exe::NativeString_Assign(&string, 0xce7890);
+    exe::NativeString_Assign(&string, s32(game::exe::var::rdata::rdata_CE7890));
     String string2{};
     exe::NativeString_Substring(string3, &string2, exe::NativeString_ReverseFindHeader(string3, &string, 0x7fffffff) + 1, 0x7fffffff);
     string.destroy();
     auto* characters = string2.characters.get();
-    if (!characters) characters = pointer<char>(0xE19605);
+    if (!characters) characters = pointer<char>(game::exe::var::data::emptyDigits);
     const u64 value = shiftLeft(1ull, u8(exe::function_BF83F1(characters) - 1));
     string2.destroy();
     return value;
@@ -339,17 +339,17 @@ void PromptResult_CloseGame(PromptResult* self) {
 // ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
-    {0x5D92B0, "auto_network", "MultiGameLobby_SelectMapByName", GAME_MEMBER(MultiGameLobby_SelectMapByName)},
-    {0x5D9660, "auto_network", "MultiGameLobbyScreen_StepSelectedSlotAi", GAME_MEMBER(MultiGameLobbyScreen_StepSelectedSlotAi)},
-    {0x5D98C0, "auto_network", "PromptResult_LeaveLobby", GAME_MEMBER(PromptResult_LeaveLobby)},
-    {0x5D98E0, "auto_network", "MultiGameLobby_RefreshMapAvailability", GAME_MEMBER(MultiGameLobby_RefreshMapAvailability)},
-    {0x5D9A10, "auto_network", "MultiGameLobbyScreen_Exit", GAME_MEMBER(MultiGameLobbyScreen_Exit)},
-    {0x5D9C50, "auto_network", "MultiGameLobby_SelectedMapNumberMask", GAME_STDCALL(MultiGameLobby_SelectedMapNumberMask)},
-    {0x5D9D60, "auto_network", "MultiGameLobby_OnLocalSlotChanged", GAME_MEMBER(MultiGameLobby_OnLocalSlotChanged)},
-    {0x5D9D90, "auto_network", "MultiGameLobbyScreen_OnListboxActivate", GAME_MEMBER(MultiGameLobbyScreen_OnListboxActivate)},
-    {0x5D9EF0, "auto_network", "MultiGameLobby_CloseGame", GAME_MEMBER(MultiGameLobby_CloseGame)},
-    {0x5D9F90, "auto_network", "MultiGameLobby_ApplyLocalMap", GAME_STDCALL(MultiGameLobby_ApplyLocalMap)},
-    {0x5D9FE0, "auto_network", "PromptResult_CloseGame", GAME_MEMBER(PromptResult_CloseGame)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_SelectMapByName), "auto_network", "MultiGameLobby_SelectMapByName", GAME_MEMBER(MultiGameLobby_SelectMapByName)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobbyScreen_StepSelectedSlotAi), "auto_network", "MultiGameLobbyScreen_StepSelectedSlotAi", GAME_MEMBER(MultiGameLobbyScreen_StepSelectedSlotAi)},
+    {EXE_ROW(fn::network::BSP_PromptResult_LeaveLobby), "auto_network", "PromptResult_LeaveLobby", GAME_MEMBER(PromptResult_LeaveLobby)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_RefreshMapAvailability), "auto_network", "MultiGameLobby_RefreshMapAvailability", GAME_MEMBER(MultiGameLobby_RefreshMapAvailability)},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_Exit), "auto_network", "MultiGameLobbyScreen_Exit", GAME_MEMBER(MultiGameLobbyScreen_Exit)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_SelectedMapNumberMask), "auto_network", "MultiGameLobby_SelectedMapNumberMask", GAME_STDCALL(MultiGameLobby_SelectedMapNumberMask)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_OnLocalSlotChanged), "auto_network", "MultiGameLobby_OnLocalSlotChanged", GAME_MEMBER(MultiGameLobby_OnLocalSlotChanged)},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_OnListboxActivate), "auto_network", "MultiGameLobbyScreen_OnListboxActivate", GAME_MEMBER(MultiGameLobbyScreen_OnListboxActivate)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_CloseGame), "auto_network", "MultiGameLobby_CloseGame", GAME_MEMBER(MultiGameLobby_CloseGame)},
+    {EXE_ROW(fn::network::BSP_MultiGameLobby_ApplyLocalMap), "auto_network", "MultiGameLobby_ApplyLocalMap", GAME_STDCALL(MultiGameLobby_ApplyLocalMap)},
+    {EXE_ROW(fn::other::BSP_PromptResult_CloseGame), "auto_network", "PromptResult_CloseGame", GAME_MEMBER(PromptResult_CloseGame)},
 };
 extern "C" const x32::Fn k3a_005D9660 = GAME_MEMBER(MultiGameLobbyScreen_StepSelectedSlotAi); extern "C" void k3_005D9660(x32::Cpu& c) { k3a_005D9660(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D98E0 = GAME_MEMBER(MultiGameLobby_RefreshMapAvailability); extern "C" void k3_005D98E0(x32::Cpu& c) { k3a_005D98E0(c); }   // K3 direct target

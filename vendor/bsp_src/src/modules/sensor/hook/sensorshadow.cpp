@@ -76,9 +76,9 @@
 namespace ultra::sensor {
 namespace {
 static_assert(sizeof(void*) == 4, "32-bit DLL only");
-constexpr uintptr_t kEval = 0x8048A0;            // fastcall ECX obs, EDX tgt; mask, scale, float* out; RET 0Ch
+constexpr uintptr_t kEval = ::game::exe::fn::planes::Recon_EvaluateSensors;            // fastcall ECX obs, EDX tgt; mask, scale, float* out; RET 0Ch
 const uint8_t kOrig[8] = {0x83, 0xEC, 0x2C, 0x53, 0x56, 0x57, 0x8B, 0xF9};   // sub esp,2Ch ; push ebx/esi/edi ; mov edi,ecx
-constexpr uintptr_t kEnvFn = 0x8E6430, kFlag922 = 0x922DC0, kAtan2Crt = 0xBF701A, kRefresh = 0x414DB0;
+constexpr uintptr_t kEnvFn = ::game::exe::fn::sea::modifierProduct, kFlag922 = ::game::exe::fn::entity::isSurfaceTargetThunk, kAtan2Crt = ::game::exe::fn::libcrt::atan2, kRefresh = ::game::exe::fn::entity::refreshWorld;
 
 using EvalFn = char(__fastcall*)(uint8_t*, uint8_t*, uint32_t, float, float*);
 using KindFn = bool(__thiscall*)(void*, int);
@@ -179,10 +179,10 @@ char __fastcall EvalHook(uint8_t* obs, uint8_t* tgt, uint32_t mask, float scale,
         void** vt = *reinterpret_cast<void***>(tgt);
         in.tgtKind5 = reinterpret_cast<KindFn>(vt[0x5C / 4])(tgt, 5) ? 1 : 0;
         if (in.tgtKind5) in.tgtSig = Field<float>(Field<uint8_t*>(tgt, 0x538), 0xB8);
-        uint8_t* mods = At<uint8_t*>(0xF88C30);
-        in.envOn = (At<uint8_t>(0xE0C978) && Ptr(mods) && Field<uint32_t>(mods, 0x118)) ? 1 : 0;
+        uint8_t* mods = At<uint8_t*>(::game::exe::var::modifiers);
+        in.envOn = (At<uint8_t>(::game::exe::var::modifiersOn) && Ptr(mods) && Field<uint32_t>(mods, 0x118)) ? 1 : 0;
         if (in.envOn) in.env = reinterpret_cast<EnvFn>(kEnvFn)(mods, 0xC, obs);
-        uint8_t* g = Field<uint8_t*>(At<uint8_t*>(0xE188A8), 0x21C4);
+        uint8_t* g = Field<uint8_t*>(At<uint8_t*>(::game::exe::var::theGame), 0x21C4);
         in.w74 = Field<float>(g, 0x74);
         in.w78 = Field<float>(g, 0x78);
         in.tgtKind8 = reinterpret_cast<KindFn>(vt[0x5C / 4])(tgt, 8) ? 1 : 0;
@@ -238,12 +238,12 @@ bool Pre(uint8_t* obs, uint8_t* tgt, uint8_t*& ocls, bool& table) {
         void** vt = *reinterpret_cast<void***>(tgt);
         if (!Ptr(vt) || !Ptr(vt[0x5C / 4]) || !Ptr(*reinterpret_cast<void* const*>(obs))) return false;
         if (!Ptr(*reinterpret_cast<void* const*>(tgt + 0x1E4)) || !Ptr(*reinterpret_cast<void* const*>(obs + 0x1E4))) return false;
-        if (At<uint8_t>(0xE0C978)) {
-            uint8_t* mods = At<uint8_t*>(0xF88C30);
+        if (At<uint8_t>(::game::exe::var::modifiersOn)) {
+            uint8_t* mods = At<uint8_t*>(::game::exe::var::modifiers);
             if (!Ptr(mods)) return false;
             (void)Field<uint32_t>(mods, 0x118);
         }
-        uint8_t* w = At<uint8_t*>(0xE188A8);
+        uint8_t* w = At<uint8_t*>(::game::exe::var::theGame);
         if (!Ptr(w) || !Ptr(Field<uint8_t*>(w, 0x21C4))) return false;
         (void)Field<float>(Field<uint8_t*>(w, 0x21C4), 0x78);
         (void)tgt[0xC8]; (void)obs[0xC8]; (void)Field<float>(tgt, 0x104); (void)Field<float>(obs, 0x104); (void)Field<int>(obs, 0x54);
@@ -262,18 +262,18 @@ void Gather(uint8_t* obs, uint8_t* tgt, uint32_t mask, float scale, uint8_t* ocl
     in.hasTable = 1;
     in.tgtKind5 = reinterpret_cast<KindFn>((*reinterpret_cast<void***>(tgt))[0x5C / 4])(tgt, 5) ? 1 : 0;   // 0x8048D5
     if (in.tgtKind5) in.tgtSig = Field<float>(Field<uint8_t*>(tgt, 0x538), 0xB8);                        // 0x8048E7
-    if (At<uint8_t>(0xE0C978)) {
-        uint8_t* mods = At<uint8_t*>(0xF88C30);
+    if (At<uint8_t>(::game::exe::var::modifiersOn)) {
+        uint8_t* mods = At<uint8_t*>(::game::exe::var::modifiers);
         if (Field<uint32_t>(mods, 0x118)) {
             in.envOn = 1;
             in.env = reinterpret_cast<EnvFn>(kEnvFn)(mods, 0xC, obs);                                     // 0x80491E
         }
     }
-    in.w74 = Field<float>(Field<uint8_t*>(At<uint8_t*>(0xE188A8), 0x21C4), 0x74);                       // 0x80493B
+    in.w74 = Field<float>(Field<uint8_t*>(At<uint8_t*>(::game::exe::var::theGame), 0x21C4), 0x74);                       // 0x80493B
     in.tgtKind8 = reinterpret_cast<KindFn>((*reinterpret_cast<void***>(tgt))[0x5C / 4])(tgt, 8) ? 1 : 0;   // 0x80497F
     if (in.tgtKind8) {
         in.tgtFlag922 = reinterpret_cast<BoolFn>(kFlag922)(tgt) ? 1 : 0;                                  // 0x804987
-        if (!in.tgtFlag922) in.w78 = Field<float>(Field<uint8_t*>(At<uint8_t*>(0xE188A8), 0x21C4), 0x78);
+        if (!in.tgtFlag922) in.w78 = Field<float>(Field<uint8_t*>(At<uint8_t*>(::game::exe::var::theGame), 0x21C4), 0x78);
     }
     bool fresh = false;
     if (!tgt[0xC8]) { reinterpret_cast<RefreshFn>(kRefresh)(tgt); fresh = true; }                       // 0x8049C4
@@ -337,7 +337,7 @@ int ToExe() {   // counted fallback; the 60 s line must also come when every cal
 }
 
 // ================================================================ SENSOR64 (lg_sensor.h)
-constexpr uintptr_t kPass = 0x806840;            // thiscall ECX this, a1 = target list, a2 = observer list; RET 8
+constexpr uintptr_t kPass = ::game::exe::fn::other::BSP_Recon_RunSensorPass;            // thiscall ECX this, a1 = target list, a2 = observer list; RET 8
 const uint8_t kPassOrig[7] = {0x83, 0xEC, 0x10, 0x8B, 0x44, 0x24, 0x14};   // sub esp,10h ; mov eax,[esp+14h]
 constexpr uint32_t kPasses = 194;                // 0x807547 / 0x807563: 2 x 61h lists of 0Ch from this+4C0h, a2 = this+DD8h
 constexpr uint32_t kMaxObs = 4096, kMaxGroups = 65536, kMaxEnt = 4096;
@@ -387,7 +387,7 @@ int WalkLists(uint8_t* self, uint8_t** tgtOut, uint32_t* passOut, uint32_t cap, 
             obsOut[no++] = Field<uint8_t*>(Field<uint8_t*>(on, 8), 4);                            // 0x8068B7 [[node+8]+4]
         }
         *nObs = no;
-        if (Field<int>(At<uint8_t*>(0xE188A8), 0x1FE4) == 2) return 0;                          // 0x80686A: every group skipped
+        if (Field<int>(At<uint8_t*>(::game::exe::var::theGame), 0x1FE4) == 2) return 0;                          // 0x80686A: every group skipped
         uint32_t ng = 0;
         for (uint32_t k = 0; k < kPasses; ++k) {
             for (uint8_t* n = Field<uint8_t*>(self + 0x4C0 + 0xC * k, 4); n; n = Field<uint8_t*>(n, 4)) {   // 0x806849 / 0x806984
@@ -679,10 +679,10 @@ int Recheck(const lg::SensorItem& it, const PlanX& x, const lg::Legacy32_SensorE
         if (!x.table) return 1;
         if (!tgt[0xC8] || !obs[0xC8]) return 0;                                         // the exe would refresh the pose now
         if (it.in.tgtKind5 && Bits(Field<float>(Field<uint8_t*>(tgt, 0x538), 0xB8)) != Bits(it.in.tgtSig)) return 0;
-        uint8_t* mods = At<uint8_t*>(0xF88C30);
-        const bool envOn = At<uint8_t>(0xE0C978) && Field<uint32_t>(mods, 0x118) != 0;
+        uint8_t* mods = At<uint8_t*>(::game::exe::var::modifiers);
+        const bool envOn = At<uint8_t>(::game::exe::var::modifiersOn) && Field<uint32_t>(mods, 0x118) != 0;
         if (envOn != (it.in.envOn != 0)) return 0;
-        uint8_t* w = Field<uint8_t*>(At<uint8_t*>(0xE188A8), 0x21C4);
+        uint8_t* w = Field<uint8_t*>(At<uint8_t*>(::game::exe::var::theGame), 0x21C4);
         if (Bits(Field<float>(w, 0x74)) != Bits(it.in.w74)) return 0;
         if (it.in.tgtKind8 && !it.in.tgtFlag922 && Bits(Field<float>(w, 0x78)) != Bits(it.in.w78)) return 0;
         if (Field<uint32_t>(x.lst, 0) != x.begin || Field<int32_t>(x.lst, 4) != x.count) return 0;

@@ -16,7 +16,7 @@ void enter_866018(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x866018, "auto_mixed", "sub_866018", enter_866018},
+    {s32(game::exe::fn::shared::fn_866018), "auto_mixed", "sub_866018", enter_866018},
 };
 const bool installed = install(rows);
 }  // namespace

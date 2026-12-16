@@ -69,7 +69,7 @@ void collidePairs(CollisionSystem& system, s32 first, s32 last) {
 void collide(CollisionSystem& system) {
     for (Body& body : system.world->movable)
         if (body.is(kHasProxy) && !body.is(kAsleep)) body.proxy->box = boxInWorld(body.box, body.pose);
-    sortProxies(*system.broadPhase.get());
+    callVirtual(system.broadPhase.get(), static_cast<int>(ListSlot::sort));
     refreshAll(*system.manifolds.get());
     system.meetings.count = 0;
     listPairs(system);

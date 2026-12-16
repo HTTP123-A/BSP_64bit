@@ -157,7 +157,7 @@ s32 HudPauseScreen_Register(HudPauseScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x602280, "auto_menu", "HudPauseScreen_Register", GAME_MEMBER(HudPauseScreen_Register)},
+    {EXE_ROW(fn::menu::HudPauseScreen_Register), "auto_menu", "HudPauseScreen_Register", GAME_MEMBER(HudPauseScreen_Register)},
 };
 const bool installed = install(rows);
 }  // namespace

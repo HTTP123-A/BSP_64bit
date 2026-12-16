@@ -29,7 +29,7 @@ void HudOrderScreen_Idle(HudOrderScreen* self, Math* math, Unit* unit2) {
             if (exe::InputAction_WasPressedThisFrame(209)) return;
             inGameInterface2 = g_E198C4.get();
         }
-        if (!exe::PointerVector_IsEmpty(0xE18D18u)) {
+        if (!exe::PointerVector_IsEmpty(game::exe::var::screens::level3List)) {
             if (exe::function_6529E0(inGameInterface2->hudSupportManagerScreen_BC) && !exe::HudSupportManagerScreen_IsMode2(g_E198C4->hudSupportManagerScreen_BC)) {
                 auto* hudSupportManagerScreen_BC = g_E198C4->hudSupportManagerScreen_BC.get();
                 if (exe::function_6529E0(hudSupportManagerScreen_BC)) {
@@ -150,11 +150,11 @@ void HudOrderScreen_Idle(HudOrderScreen* self, Math* math, Unit* unit2) {
                             auto* castToSquadron = exe::Unit_CastToSquadron(unit5);
                             if (!castToSquadron) return;
                             if (exe::Unit_DirectorFlagsAllow(64, g_E188D8)) {
-                                exe::GuiText_SetLocalisedCString(self->guiText_58, math, 0xce3a0c, 1);
+                                exe::GuiText_SetLocalisedCString(self->guiText_58, math, s32(game::exe::var::strings::empty), 1);
                                 exe::HudOrder_ResolveReturnToBase(&string);
                                 const s32 length2 = string.length;
                                 if (length2 != 0) {
-                                    auto* object2 = length2 != 0xe08fa0 ? self->field_30.get() : self->field_34.get();
+                                    auto* object2 = length2 != game::exe::var::ship::moveCommand ? self->field_30.get() : self->field_34.get();
                                     callVirtual(object2, 13, {1});
                                 }
                             }
@@ -600,7 +600,7 @@ void HudOrderScreen_Idle(HudOrderScreen* self, Math* math, Unit* unit2) {
 void enter_5FB080(Cpu& c) { enterPrivate(c, 0, [&] { return HudOrderScreen_Idle(incoming<HudOrderScreen*>(c.ecx), incoming<Math*>(c.ebx), incoming<Unit*>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0x5FB080, "auto_menu", "HudOrderScreen_Idle", enter_5FB080},
+    {s32(game::exe::fn::hud::BSP_HudOrderScreen_Idle), "auto_menu", "HudOrderScreen_Idle", enter_5FB080},
 };
 const bool installed = install(rows);
 }  // namespace

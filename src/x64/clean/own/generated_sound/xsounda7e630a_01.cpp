@@ -20,10 +20,10 @@ void enter_A7E630(Cpu& c) {
     push(c, esi);
     push(c, edi);
     edi = ecx;
-    ecx = memory<u32>(0x1090AB0u);
+    ecx = memory<u32>(game::exe::var::timer);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x14);
-    enter(c, esp, edx, 0xA7E646u);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x16);
     ecx = memory<u32>(eax + 8);
     ebx = memory<u32>(eax);
     ebp = memory<u32>(eax + 4);
@@ -37,7 +37,7 @@ void enter_A7E630(Cpu& c) {
     memory<u32>(esp + 0x60) = ebx;
     memory<u32>(esp + 0x64) = ebp;
     memory<u32>(esp + 0x6C) = edx;
-    enter(c, esp, 0x530890u, 0xA7E676u);  // Timestamp_Subtract
+    enter(c, esp, game::exe::fn::other::BSP_Timestamp_Subtract, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x46);  // Timestamp_Subtract
     fpu.push(double(memory<int64_t>(eax)));
     fpu.push(double(memory<int64_t>(eax + 8)));
     ecx = memory<u32>(esp + 0x60);
@@ -47,7 +47,7 @@ void enter_A7E630(Cpu& c) {
     memory<u32>(esi + 4) = ebp;
     memory<u32>(esi + 8) = ecx;
     memory<u32>(esi + 0xC) = edx;
-    ecx = memory<u32>(0xF8BBCCu);
+    ecx = memory<u32>(game::exe::var::mission::dialogs);
     { const u32 result = u32(ecx); zero = result == 0; }
     memory<float>(esp + 0x10) = float(fpu.pop());
     if (zero) goto atA7E6AD;
@@ -56,14 +56,14 @@ void enter_A7E630(Cpu& c) {
     edx = memory<u32>(eax + 4);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, edx, 0xA7E6ADu);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x7D);
 atA7E6AD:
     ecx = memory<u32>(edi + 0x44);
     eax = esp + 0x14;
     push(c, eax);
     push(c, ecx);
     memory<u32>(esp + 0x1C) = 0;
-    enter(c, esp, 0xA4C296u, 0xA7E6C3u);
+    enter(c, esp, game::exe::fn::sound::fn_A4C296, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x93);
     if (memory<u8>(edi + 0x69) != 0) goto atA7EA18;
     { const u32 bits = memory<u32>(esp + 0x70); x2 = {}; x2.u[0] = bits; }
     { const u32 bits = memory<u32>(esp + 0x74); x1 = {}; x1.u[0] = bits; }
@@ -109,7 +109,7 @@ atA7E6AD:
     memory<u32>(esp + 0x70) = edx;
     fpu.push(memory<float>(esp + 0x70));
     fpu.push(memory<float>(esp + 0x10));
-    fpu[0] = fpu.div(memory<double>(0xCE3938u), fpu[0]);
+    fpu[0] = fpu.div(memory<double>(game::exe::var::rdata::rdata_CE3938), fpu[0]);
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); } fpu.drop();
      fpu.drop();
@@ -129,7 +129,7 @@ atA7E6AD:
     edx &= 0x7FFFFFFFu;
     memory<u32>(esp + 0x70) = edx;
     fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x70));
-    fpu.push(memory<double>(0xD20198u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D20198));
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); } fpu.drop();
      fpu.drop();
@@ -146,7 +146,7 @@ atA7E813:
     push(c, eax);
     ecx = esi + 0x20;
     memory<u32>(esi + 0x1C) = x0.u[0];
-    enter(c, esp, 0x4134F0u, 0xA7E835u);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x205);  // Matrix_Copy4x4X87
     fpu.push(memory<float>(esi + 0x40));
     memory<float>(esi + 0x40) = float(fpu.pop());
     ebp = edi + 0x8C;
@@ -193,11 +193,11 @@ atA7E8E4:
     push(c, esi);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, edx, 0xA7E8F6u);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x2C6);
     ecx = memory<u32>(ebx);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x24);
-    enter(c, esp, edx, 0xA7E8FFu);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x2CF);
     if (u8(eax) == 0) goto atA7E90A;
     memory<u32>(edi + 0x168) += 1;
 atA7E90A:
@@ -241,12 +241,12 @@ atA7E913:
     push(c, 0);
     push(c, eax);
     eax = memory<u32>(ecx + 0x7C);
-    enter(c, esp, eax, 0xA7E994u);
+    enter(c, esp, eax, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x364);
     eax = memory<u32>(edi + 0x48);
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx + 8);
     push(c, eax);
-    enter(c, esp, edx, 0xA7E99Fu);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x36F);
     esi = memory<u32>(ebp);
     eax = memory<u32>(ebp + 4);
     ecx = esi;
@@ -258,16 +258,16 @@ atA7E9B2:
     ecx = memory<u32>(esi);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x10);
-    enter(c, esp, edx, 0xA7E9BBu);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x38B);
     ecx = memory<u32>(esi);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0xC);
-    enter(c, esp, edx, 0xA7E9C4u);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x394);
     ecx = memory<u32>(esi);
     setLow(ebx, u8(eax));
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x14);
-    enter(c, esp, edx, 0xA7E9CFu);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x39F);
     if (u8(ebx) != 0) goto atA7E9ED;
     if (u8(eax) != 0) goto atA7E9E4;
     eax = memory<u32>(esi);
@@ -282,11 +282,11 @@ atA7E9ED:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 8);
     push(c, 0);
-    enter(c, esp, edx, 0xA7E9F8u);
+    enter(c, esp, edx, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x3C8);
     eax = esp + 0x6C;
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, 0xA7D680u, 0xA7EA04u);  // SoundEntryArray_EraseSwapLast
+    enter(c, esp, game::exe::fn::sound::BSP_SoundEntryArray_EraseSwapLast, game::exe::fn::sound::BSP_SoundSystem_UpdateBase + 0x3D4);  // SoundEntryArray_EraseSwapLast
     memory<u32>(edi + 0x164) += 1;
 atA7EA0B:
     ecx = memory<u32>(ebp + 4);
@@ -303,7 +303,7 @@ atA7EA18:
 }
 
 x32::Rep rows[] = {
-    {0xA7E630, "auto_sound", "SoundSystem_UpdateBase", enter_A7E630},
+    {s32(game::exe::fn::sound::BSP_SoundSystem_UpdateBase), "auto_sound", "SoundSystem_UpdateBase", enter_A7E630},
 };
 const bool installed = install(rows);
 }  // namespace

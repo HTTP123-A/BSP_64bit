@@ -4,8 +4,8 @@
 #include "xscript8f84d0e_types.h"
 
 namespace game::xscript8f84d0e {
-constexpr u32 kTable_SpawnRefFrame = 0xD16AA4;   // table of functions
+constexpr u32 kTable_SpawnRefFrame = game::exe::var::rdata::rdata_D16AA4;   // table of functions
 namespace exe {
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
 }
 }

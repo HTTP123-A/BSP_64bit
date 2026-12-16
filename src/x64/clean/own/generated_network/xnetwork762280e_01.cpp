@@ -168,18 +168,18 @@ SessionMessage* SessionMessage_PLANE_CHANGE_STATE_Construct(SessionMessage* self
 }
 
 x32::Rep rows[] = {
-    {0x762280, "auto_network", "SessionMessage_SHIP_ADDTORQUE_IsType", GAME_STDCALL(SessionMessage_SHIP_ADDTORQUE_IsType)},
-    {0x7622B0, "auto_network", "SessionMessage_SHIP_ADDTORQUE_Write", GAME_MEMBER(SessionMessage_SHIP_ADDTORQUE_Write)},
-    {0x762340, "auto_network", "SessionMessage_SHIP_ADDTORQUE_Read", GAME_MEMBER(SessionMessage_SHIP_ADDTORQUE_Read)},
-    {0x7623D0, "auto_network", "SessionMessage_SHIP_AVOIDSIDE_Construct", GAME_MEMBER(SessionMessage_SHIP_AVOIDSIDE_Construct)},
-    {0x762430, "auto_network", "SessionMessage_SHIP_AVOIDSIDE_IsType", GAME_STDCALL(SessionMessage_SHIP_AVOIDSIDE_IsType)},
-    {0x762460, "auto_network", "SessionMessage_SHIP_AVOIDSIDE_Write", GAME_MEMBER(SessionMessage_SHIP_AVOIDSIDE_Write)},
-    {0x7624B0, "auto_network", "SessionMessage_SHIP_AVOIDSIDE_Read", GAME_MEMBER(SessionMessage_SHIP_AVOIDSIDE_Read)},
-    {0x7626E0, "auto_network", "SessionMessage_PLANE_SYNC_ACK_Construct", GAME_MEMBER(SessionMessage_PLANE_SYNC_ACK_Construct)},
-    {0x762750, "auto_network", "SessionMessage_PLANE_SYNC_ACK_IsType", GAME_MEMBER(SessionMessage_PLANE_SYNC_ACK_IsType)},
-    {0x762770, "auto_network", "SessionMessage_PLANE_SYNC_ACK_Write", GAME_MEMBER(SessionMessage_PLANE_SYNC_ACK_Write)},
-    {0x762800, "auto_network", "SessionMessage_PLANE_SYNC_ACK_Read", GAME_MEMBER(SessionMessage_PLANE_SYNC_ACK_Read)},
-    {0x762880, "auto_network", "SessionMessage_PLANE_CHANGE_STATE_Construct", GAME_MEMBER(SessionMessage_PLANE_CHANGE_STATE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_ADDTORQUE_IsType), "auto_network", "SessionMessage_SHIP_ADDTORQUE_IsType", GAME_STDCALL(SessionMessage_SHIP_ADDTORQUE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_ADDTORQUE_Write), "auto_network", "SessionMessage_SHIP_ADDTORQUE_Write", GAME_MEMBER(SessionMessage_SHIP_ADDTORQUE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_ADDTORQUE_Read), "auto_network", "SessionMessage_SHIP_ADDTORQUE_Read", GAME_MEMBER(SessionMessage_SHIP_ADDTORQUE_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_AVOIDSIDE_Construct), "auto_network", "SessionMessage_SHIP_AVOIDSIDE_Construct", GAME_MEMBER(SessionMessage_SHIP_AVOIDSIDE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_AVOIDSIDE_IsType), "auto_network", "SessionMessage_SHIP_AVOIDSIDE_IsType", GAME_STDCALL(SessionMessage_SHIP_AVOIDSIDE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_AVOIDSIDE_Write), "auto_network", "SessionMessage_SHIP_AVOIDSIDE_Write", GAME_MEMBER(SessionMessage_SHIP_AVOIDSIDE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_AVOIDSIDE_Read), "auto_network", "SessionMessage_SHIP_AVOIDSIDE_Read", GAME_MEMBER(SessionMessage_SHIP_AVOIDSIDE_Read)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_ACK_Construct), "auto_network", "SessionMessage_PLANE_SYNC_ACK_Construct", GAME_MEMBER(SessionMessage_PLANE_SYNC_ACK_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_ACK_IsType), "auto_network", "SessionMessage_PLANE_SYNC_ACK_IsType", GAME_MEMBER(SessionMessage_PLANE_SYNC_ACK_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_ACK_Write), "auto_network", "SessionMessage_PLANE_SYNC_ACK_Write", GAME_MEMBER(SessionMessage_PLANE_SYNC_ACK_Write)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_ACK_Read), "auto_network", "SessionMessage_PLANE_SYNC_ACK_Read", GAME_MEMBER(SessionMessage_PLANE_SYNC_ACK_Read)},
+    {EXE_ROW(fn::network::SessionMessage_PLANE_CHANGE_STATE_Construct), "auto_network", "SessionMessage_PLANE_CHANGE_STATE_Construct", GAME_MEMBER(SessionMessage_PLANE_CHANGE_STATE_Construct)},
 };
 const bool installed = install(rows);
 }  // namespace

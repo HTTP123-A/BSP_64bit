@@ -1,6 +1,7 @@
 // xscript42d7e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript42d7e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript42d7e0 {
 namespace {
@@ -453,7 +454,7 @@ Object_29* luaT_gettmbyobj(Object_30* self, Object_31* object, s32 arg1) {
     else {
         child_8 = object->field_0->field_8.get();
     }
-    if (!child_8) return pointer<Object_29>(0xD583A0);
+    if (!child_8) return pointer<Object_29>(game::exe::var::rdata::rdata_D583A0);
     return exe::luaH_getstr(child_8, self->field_10->items_BC[arg1]);
 }
 
@@ -557,32 +558,41 @@ void enter_A6D2E0(Cpu& c) { enterPrivate(c, 2, [&] { return callTMres(incoming<O
 void enter_A6D380(Cpu& c) { enterPrivate(c, 1, [&] { return callTM(incoming<Object_13*>(c.ecx), incoming<Object_14*>(c.edx), incoming<Object_15*>(c.eax), incoming<Object_16*>(c.esi), incomingArgument<Object_17*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x42D7E0, "lanec_script", "EntityPose_GetWorldMatrix", enter_42D7E0},
-    {0x72AD40, "lanec_script", "Gun_AgePendingTimers", GAME_MEMBER(Gun_AgePendingTimers)},
-    {0xA4C2AE, "lanec_script", "function_A4C2AE", GAME_STDCALL(function_A4C2AE)},
-    {0xA68BE0, "lanec_script", "correctstack", GAME_REGISTERS(correctstack)},
-    {0xA68C70, "lanec_script", "luaD_reallocstack", GAME_REGISTERS(luaD_reallocstack)},
-    {0xA68D50, "lanec_script", "luaD_growstack", GAME_REGISTERS(luaD_growstack)},
-    {0xA69020, "lanec_script", "callrethooks", enter_A69020},
-    {0xA69370, "lanec_script", "function_A69370", enter_A69370},
-    {0xA693B0, "lanec_script", "function_A693B0", GAME_REGISTERS(function_A693B0)},
-    {0xA6CC00, "lanec_script", "markmt", enter_A6CC00},
-    {0xA6CC30, "lanec_script", "markroot", enter_A6CC30},
-    {0xA6CCA0, "lanec_script", "remarkupvals", enter_A6CCA0},
-    {0xA6CCE0, "lanec_script", "atomic", enter_A6CCE0},
-    {0xA6CDE0, "lanec_script", "singlestep", enter_A6CDE0},
-    {0xA6CEE0, "lanec_script", "function_A6CEE0", GAME_MEMBER(function_A6CEE0)},
-    {0xA6CFD0, "lanec_script", "luaC_barrierf", GAME_REGISTERS(luaC_barrierf)},
-    {0xA6D000, "lanec_script", "luaC_barrierback", GAME_REGISTERS(luaC_barrierback)},
-    {0xA6D020, "lanec_script", "function_A6D020", GAME_REGISTERS(function_A6D020)},
-    {0xA6D100, "lanec_script", "luaT_gettm", GAME_REGISTERS(luaT_gettm)},
-    {0xA6D130, "lanec_script", "luaT_gettmbyobj", GAME_REGISTERS(luaT_gettmbyobj)},
-    {0xA6D190, "lanec_script", "function_A6D190", GAME_REGISTERS(function_A6D190)},
-    {0xA6D1E0, "lanec_script", "luaV_tostring", GAME_REGISTERS(luaV_tostring)},
-    {0xA6D2E0, "lanec_script", "callTMres", enter_A6D2E0},
-    {0xA6D380, "lanec_script", "callTM", enter_A6D380},
-    {0xA81860, "lanec_script", "SoundSample_GetOptions", GAME_MEMBER(SoundSample_GetOptions)},
+    {s32(game::exe::fn::other::BSP_EntityPose_GetWorldMatrix), "lanec_script", "EntityPose_GetWorldMatrix", enter_42D7E0},
+    {EXE_ROW(fn::script::Gun_AgePendingTimers), "lanec_script", "Gun_AgePendingTimers", GAME_MEMBER(Gun_AgePendingTimers)},
+    {EXE_ROW(fn::script::function_A4C2AE), "lanec_script", "function_A4C2AE", GAME_STDCALL(function_A4C2AE)},
+    {EXE_ROW(fn::other::correctstack), "lanec_script", "correctstack", GAME_REGISTERS(correctstack)},
+    {EXE_ROW(fn::script::luaD_reallocstack), "lanec_script", "luaD_reallocstack", GAME_REGISTERS(luaD_reallocstack)},
+    {EXE_ROW(fn::script::luaD_growstack), "lanec_script", "luaD_growstack", GAME_REGISTERS(luaD_growstack)},
+    {s32(game::exe::fn::other::callrethooks), "lanec_script", "callrethooks", enter_A69020},
+    {s32(game::exe::fn::script::fn_A69370), "lanec_script", "function_A69370", enter_A69370},
+    {EXE_ROW(fn::script::fn_A693B0), "lanec_script", "function_A693B0", GAME_REGISTERS(function_A693B0)},
+    {s32(game::exe::fn::other::markmt), "lanec_script", "markmt", enter_A6CC00},
+    {s32(game::exe::fn::other::markroot), "lanec_script", "markroot", enter_A6CC30},
+    {s32(game::exe::fn::other::remarkupvals), "lanec_script", "remarkupvals", enter_A6CCA0},
+    {s32(game::exe::fn::other::atomic), "lanec_script", "atomic", enter_A6CCE0},
+    {s32(game::exe::fn::other::singlestep), "lanec_script", "singlestep", enter_A6CDE0},
+    {EXE_ROW(fn::script::fn_A6CEE0), "lanec_script", "function_A6CEE0", GAME_MEMBER(function_A6CEE0)},
+    {EXE_ROW(fn::script::luaC_barrierf), "lanec_script", "luaC_barrierf", GAME_REGISTERS(luaC_barrierf)},
+    {EXE_ROW(fn::script::luaC_barrierback), "lanec_script", "luaC_barrierback", GAME_REGISTERS(luaC_barrierback)},
+    {EXE_ROW(fn::script::fn_A6D020), "lanec_script", "function_A6D020", GAME_REGISTERS(function_A6D020)},
+    {EXE_ROW(fn::script::luaT_gettm), "lanec_script", "luaT_gettm", GAME_REGISTERS(luaT_gettm)},
+    {EXE_ROW(fn::script::luaT_gettmbyobj), "lanec_script", "luaT_gettmbyobj", GAME_REGISTERS(luaT_gettmbyobj)},
+    {EXE_ROW(fn::script::fn_A6D190), "lanec_script", "function_A6D190", GAME_REGISTERS(function_A6D190)},
+    {EXE_ROW(fn::script::luaV_tostring), "lanec_script", "luaV_tostring", GAME_REGISTERS(luaV_tostring)},
+    {s32(game::exe::fn::other::callTMres), "lanec_script", "callTMres", enter_A6D2E0},
+    {s32(game::exe::fn::other::callTM), "lanec_script", "callTM", enter_A6D380},
+    {EXE_ROW(fn::sound::BSP_SoundSample_GetOptions), "lanec_script", "SoundSample_GetOptions", GAME_MEMBER(SoundSample_GetOptions)},
 };
+extern "C" const x32::Fn k3a_00A68BE0 = GAME_REGISTERS(correctstack); extern "C" void k3_00A68BE0(x32::Cpu& c) { k3a_00A68BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A68C70 = GAME_REGISTERS(luaD_reallocstack); extern "C" void k3_00A68C70(x32::Cpu& c) { k3a_00A68C70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A693B0 = GAME_REGISTERS(function_A693B0); extern "C" void k3_00A693B0(x32::Cpu& c) { k3a_00A693B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6D000 = GAME_REGISTERS(luaC_barrierback); extern "C" void k3_00A6D000(x32::Cpu& c) { k3a_00A6D000(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6D020 = GAME_REGISTERS(function_A6D020); extern "C" void k3_00A6D020(x32::Cpu& c) { k3a_00A6D020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6D100 = GAME_REGISTERS(luaT_gettm); extern "C" void k3_00A6D100(x32::Cpu& c) { k3a_00A6D100(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6D130 = GAME_REGISTERS(luaT_gettmbyobj); extern "C" void k3_00A6D130(x32::Cpu& c) { k3a_00A6D130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6D190 = GAME_REGISTERS(function_A6D190); extern "C" void k3_00A6D190(x32::Cpu& c) { k3a_00A6D190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6D1E0 = GAME_REGISTERS(luaV_tostring); extern "C" void k3_00A6D1E0(x32::Cpu& c) { k3a_00A6D1E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscene41c1f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene41c1f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene41c1f0 {
 namespace {
@@ -357,31 +358,46 @@ s32 function_A4D56C(s32 arg1, s32 arg2) {
 void enter_56A9B0(Cpu& c) { enterPrivate(c, 2, [&] { return STL_WString_Erase(incoming<Object_5*>(c.ecx), incoming<Object_7*>(c.ebp), incomingArgument<u32>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x41C1F0, "lanec_scene", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
-    {0x4CE5C0, "lanec_scene", "TMPL_RefPtrRange_Release_4CE5C0", GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE5C0)},
-    {0x4CE600, "lanec_scene", "TMPL_RefPtrRange_Release_4CE600", GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE600)},
-    {0x522E10, "lanec_scene", "TMPL_Pod8_UninitCopy", GAME_REGISTERS(TMPL_Pod8_UninitCopy)},
-    {0x523640, "lanec_scene", "TMPL_Pod8_UninitFillN", GAME_REGISTERS(TMPL_Pod8_UninitFillN)},
-    {0x523AF0, "lanec_scene", "TMPL_Pod8_CopyBackward", GAME_CDECL(TMPL_Pod8_CopyBackward)},
-    {0x5357E0, "lanec_scene", "function_5357E0", GAME_STDCALL(function_5357E0)},
-    {0x562F80, "lanec_scene", "STL_LeaderboardRowVector_EraseRange", GAME_MEMBER(STL_LeaderboardRowVector_EraseRange)},
-    {0x56A9B0, "lanec_scene", "STL_WString_Erase", enter_56A9B0},
-    {0x56F160, "lanec_scene", "STL_WString_AssignSubstr", GAME_MEMBER(STL_WString_AssignSubstr)},
-    {0x6226F0, "lanec_scene", "function_6226F0", GAME_MEMBER(function_6226F0)},
-    {0x6243C0, "lanec_scene", "function_6243C0", GAME_REGISTERS(function_6243C0)},
-    {0x67D5A0, "lanec_scene", "STL_WString_AssignN", GAME_MEMBER(STL_WString_AssignN)},
-    {0x688780, "lanec_scene", "STL_List_ClearStrings", GAME_MEMBER(STL_List_ClearStrings)},
-    {0x6AD180, "lanec_scene", "function_6AD180", GAME_STDCALL(function_6AD180)},
-    {0x6B8CC0, "lanec_scene", "STL_List_Begin", GAME_MEMBER(STL_List_Begin)},
-    {0x6D94B0, "lanec_scene", "function_6D94B0", GAME_MEMBER(function_6D94B0)},
-    {0x750880, "lanec_scene", "Metrics_EncodeIdChar", GAME_MEMBER(Metrics_EncodeIdChar)},
-    {0x82DFC0, "lanec_scene", "STL_CopyIdleRecords", GAME_CDECL(STL_CopyIdleRecords)},
-    {0x82E600, "lanec_scene", "STL_UncheckedCopyIdleRecords", GAME_CDECL(STL_UncheckedCopyIdleRecords)},
-    {0x8D88E0, "lanec_scene", "function_8D88E0", GAME_STDCALL(function_8D88E0)},
-    {0xA4D356, "lanec_scene", "function_A4D356", GAME_STDCALL(function_A4D356)},
-    {0xA4D566, "lanec_scene", "function_A4D566", GAME_STDCALL(function_A4D566)},
-    {0xA4D56C, "lanec_scene", "function_A4D56C", GAME_STDCALL(function_A4D56C)},
+    {EXE_ROW(fn::other::STL_List_BuyNode_0041c1f0), "lanec_scene", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
+    {EXE_ROW(fn::other::TMPL_RefPtrRange_Release_004ce5c0), "lanec_scene", "TMPL_RefPtrRange_Release_4CE5C0", GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE5C0)},
+    {EXE_ROW(fn::other::TMPL_RefPtrRange_Release_004ce600), "lanec_scene", "TMPL_RefPtrRange_Release_4CE600", GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE600)},
+    {EXE_ROW(fn::scene::TMPL_Pod8_UninitCopy), "lanec_scene", "TMPL_Pod8_UninitCopy", GAME_REGISTERS(TMPL_Pod8_UninitCopy)},
+    {EXE_ROW(fn::scene::TMPL_Pod8_UninitFillN), "lanec_scene", "TMPL_Pod8_UninitFillN", GAME_REGISTERS(TMPL_Pod8_UninitFillN)},
+    {EXE_ROW(fn::scene::TMPL_Pod8_CopyBackward), "lanec_scene", "TMPL_Pod8_CopyBackward", GAME_CDECL(TMPL_Pod8_CopyBackward)},
+    {EXE_ROW(fn::AI::fn_5357E0), "lanec_scene", "function_5357E0", GAME_STDCALL(function_5357E0)},
+    {EXE_ROW(fn::other::STL_LeaderboardRowVector_EraseRange_00562f80), "lanec_scene", "STL_LeaderboardRowVector_EraseRange", GAME_MEMBER(STL_LeaderboardRowVector_EraseRange)},
+    {s32(game::exe::fn::other::STL_WString_Erase_0056a9b0), "lanec_scene", "STL_WString_Erase", enter_56A9B0},
+    {EXE_ROW(fn::other::STL_WString_AssignSubstr_0056f160), "lanec_scene", "STL_WString_AssignSubstr", GAME_MEMBER(STL_WString_AssignSubstr)},
+    {EXE_ROW(fn::mission::fn_6226F0), "lanec_scene", "function_6226F0", GAME_MEMBER(function_6226F0)},
+    {EXE_ROW(fn::menu::fn_6243C0), "lanec_scene", "function_6243C0", GAME_REGISTERS(function_6243C0)},
+    {EXE_ROW(fn::other::STL_WString_AssignN_0067d5a0), "lanec_scene", "STL_WString_AssignN", GAME_MEMBER(STL_WString_AssignN)},
+    {EXE_ROW(fn::other::STL_List_ClearStrings_00688780), "lanec_scene", "STL_List_ClearStrings", GAME_MEMBER(STL_List_ClearStrings)},
+    {EXE_ROW(fn::mission::fn_6AD180), "lanec_scene", "function_6AD180", GAME_STDCALL(function_6AD180)},
+    {EXE_ROW(fn::other::STL_List_Begin_006b8cc0), "lanec_scene", "STL_List_Begin", GAME_MEMBER(STL_List_Begin)},
+    {EXE_ROW(fn::mission::fn_6D94B0), "lanec_scene", "function_6D94B0", GAME_MEMBER(function_6D94B0)},
+    {EXE_ROW(fn::other::BSP_Metrics_EncodeIdChar), "lanec_scene", "Metrics_EncodeIdChar", GAME_MEMBER(Metrics_EncodeIdChar)},
+    {EXE_ROW(fn::other::STL_CopyIdleRecords_0082DFC0), "lanec_scene", "STL_CopyIdleRecords", GAME_CDECL(STL_CopyIdleRecords)},
+    {EXE_ROW(fn::other::STL_UncheckedCopyIdleRecords_0082E600), "lanec_scene", "STL_UncheckedCopyIdleRecords", GAME_CDECL(STL_UncheckedCopyIdleRecords)},
+    {EXE_ROW(fn::shared::fn_8D88E0), "lanec_scene", "function_8D88E0", GAME_STDCALL(function_8D88E0)},
+    {EXE_ROW(fn::menu::fn_A4D356), "lanec_scene", "function_A4D356", GAME_STDCALL(function_A4D356)},
+    {EXE_ROW(fn::network::fn_A4D566), "lanec_scene", "function_A4D566", GAME_STDCALL(function_A4D566)},
+    {EXE_ROW(fn::network::fn_A4D56C), "lanec_scene", "function_A4D56C", GAME_STDCALL(function_A4D56C)},
 };
+extern "C" const x32::Fn k3a_0041C1F0 = GAME_STDCALL(STL_List_BuyNode); extern "C" void k3_0041C1F0(x32::Cpu& c) { k3a_0041C1F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CE5C0 = GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE5C0); extern "C" void k3_004CE5C0(x32::Cpu& c) { k3a_004CE5C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CE600 = GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE600); extern "C" void k3_004CE600(x32::Cpu& c) { k3a_004CE600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005357E0 = GAME_STDCALL(function_5357E0); extern "C" void k3_005357E0(x32::Cpu& c) { k3a_005357E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056F160 = GAME_MEMBER(STL_WString_AssignSubstr); extern "C" void k3_0056F160(x32::Cpu& c) { k3a_0056F160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006226F0 = GAME_MEMBER(function_6226F0); extern "C" void k3_006226F0(x32::Cpu& c) { k3a_006226F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006243C0 = GAME_REGISTERS(function_6243C0); extern "C" void k3_006243C0(x32::Cpu& c) { k3a_006243C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0067D5A0 = GAME_MEMBER(STL_WString_AssignN); extern "C" void k3_0067D5A0(x32::Cpu& c) { k3a_0067D5A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00688780 = GAME_MEMBER(STL_List_ClearStrings); extern "C" void k3_00688780(x32::Cpu& c) { k3a_00688780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006AD180 = GAME_STDCALL(function_6AD180); extern "C" void k3_006AD180(x32::Cpu& c) { k3a_006AD180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006B8CC0 = GAME_MEMBER(STL_List_Begin); extern "C" void k3_006B8CC0(x32::Cpu& c) { k3a_006B8CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00750880 = GAME_MEMBER(Metrics_EncodeIdChar); extern "C" void k3_00750880(x32::Cpu& c) { k3a_00750880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082DFC0 = GAME_CDECL(STL_CopyIdleRecords); extern "C" void k3_0082DFC0(x32::Cpu& c) { k3a_0082DFC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082E600 = GAME_CDECL(STL_UncheckedCopyIdleRecords); extern "C" void k3_0082E600(x32::Cpu& c) { k3a_0082E600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D88E0 = GAME_STDCALL(function_8D88E0); extern "C" void k3_008D88E0(x32::Cpu& c) { k3a_008D88E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

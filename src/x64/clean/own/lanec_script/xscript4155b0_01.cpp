@@ -1,6 +1,7 @@
 // xscript4155b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript4155b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript4155b0 {
@@ -50,7 +51,7 @@ Object_32* index2adr(Object_31* self, s32 extra) {
         Object_32* object4 = pointer<Object_32>(self->field_C + extra * 16 - 16);
         if (addressOf(object4) < self->field_8) return object4;
     }
-    return pointer<Object_32>(0xD583A0);
+    return pointer<Object_32>(game::exe::var::rdata::rdata_D583A0);
 }
 
 // A68CD0
@@ -87,10 +88,10 @@ void enter_A68CD0(Cpu& c) {
     eax += eax;
     word1C = eax;
     ecx = esi;
-    enter(c, entry - 0x1C, 0xA70A10u, 0xA68D09u);  // luaM_realloc_
+    enter(c, entry - 0x1C, game::exe::fn::script::luaM_realloc, game::exe::fn::script::luaD_reallocCI + 0x39);  // luaM_realloc_
     goto atA68D10;
 atA68D0B:
-    enter(c, entry - 0x14, 0xA709F0u, 0xA68D10u);  // luaM_toobig
+    enter(c, entry - 0x14, game::exe::fn::script::luaM_toobig, game::exe::fn::script::luaD_reallocCI + 0x40);  // luaM_toobig
 atA68D10:
     ecx = memory<u32>(esi + 0x14);
     ecx -= word8;
@@ -169,7 +170,7 @@ atA68DD3:
     if (!less) goto atA68DF1;
     edx = eax + 0x14;
 atA68DF1:
-    enter(c, esp, 0xA68C70u, 0xA68DF6u);  // luaD_reallocstack
+    enter(c, esp, game::exe::fn::script::luaD_reallocstack, game::exe::fn::script::luaD_callhook + 0x86);  // luaD_reallocstack
 atA68DF6:
     edx = memory<u32>(esi + 8);
     eax = memory<u32>(esi + 0x14);
@@ -178,7 +179,7 @@ atA68DF6:
     edx = ebp - 0x68;
     ecx = esi;
     memory<u8>(esi + 0x37) = u8(0);
-    enter(c, esp, memory<u32>(ebp - 4), 0xA68E11u);
+    enter(c, esp, memory<u32>(ebp - 4), game::exe::fn::script::luaD_callhook + 0xA1);
     ecx = memory<u32>(esi + 0x20);
     edx = memory<u32>(esi + 0x14);
     ecx += ebx;
@@ -231,7 +232,7 @@ Object_14* adjust_varargs(Object_12* self, Object_13* object, s32 arg1) {
             setnum->field_4 = object2->field_4;
             setnum->field_8 = object2->field_8;
         }
-        auto* setstr = exe::luaH_setstr(object, result, exe::function_A6FD10(object, 0xd580cc, 1));
+        auto* setstr = exe::luaH_setstr(object, result, exe::function_A6FD10(object, s32(game::exe::var::rdata::rdata_D580CC), 1));
         setstr->field_8 = 3;
         setstr->field_0 = double(value3);
     }
@@ -276,17 +277,17 @@ void enter_A68F80(Cpu& c) {
     word10 = 0x10u;
     edx = edi;
     ecx = esi;
-    enter(c, entry - 0x10, 0xA6D130u, 0xA68F90u);  // luaT_gettmbyobj
+    enter(c, entry - 0x10, game::exe::fn::script::luaT_gettmbyobj, game::exe::fn::other::tryfuncTM + 0x10);  // luaT_gettmbyobj
     ebx = eax;
     eax = edi;
     eax -= memory<u32>(esi + 0x20);
     { const u32 left = memory<u32>(ebx + 8), right = 6, result = u32(left - right); zero = result == 0; }
     word8 = eax;
     if (zero) goto atA68FAE;
-    word10 = 0xD56F5Cu;  // "call"
+    word10 = game::exe::var::text::call;  // "call"
     edx = edi;
     ecx = esi;
-    enter(c, entry - 0x10, 0xA6B900u, 0xA68FAEu);
+    enter(c, entry - 0x10, game::exe::fn::script::fn_A6B900, game::exe::fn::other::tryfuncTM + 0x2E);
 atA68FAE:
     ecx = memory<u32>(esi + 8);
     if (ecx <= edi) goto atA68FD2;
@@ -312,7 +313,7 @@ atA68FD2:
     if (!less) goto atA68FED;
     edx = eax + 1;
 atA68FED:
-    enter(c, entry - 0xC, 0xA68C70u, 0xA68FF2u);  // luaD_reallocstack
+    enter(c, entry - 0xC, game::exe::fn::script::luaD_reallocstack, game::exe::fn::other::tryfuncTM + 0x72);  // luaD_reallocstack
 atA68FF2:
     memory<u32>(esi + 8) += 0x10u;
     eax = memory<u32>(esi + 0x20);
@@ -421,7 +422,7 @@ atA6C110:
     case 4: goto atA6C18C;
     case 5: goto atA6C198;
     case 6: goto atA6C14B;
-    default: x32::trap(c, 0xA6C110u); return;
+    default: x32::trap(c, game::exe::fn::other::reallymarkobject + 0x20); return;
     }
 atA6C117:
     edx = memory<u32>(esi + 8);
@@ -429,7 +430,7 @@ atA6C117:
     if (edx == 0) goto atA6C12F;
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C12F;
     ecx = edi;
-    enter(c, entry - 8, 0xA6C0F0u, 0xA6C12Fu);  // reallymarkobject
+    enter(c, entry - 8, game::exe::fn::other::reallymarkobject, game::exe::fn::other::reallymarkobject + 0x3F);  // reallymarkobject
 atA6C12F:
     esi = memory<u32>(esi + 0xC);
     if ((memory<u8>(esi + 5) & 3) == 0) goto atA6C1A1;
@@ -447,7 +448,7 @@ atA6C14B:
     if ((memory<u8>(eax + 5) & 3) == 0) goto atA6C165;
     edx = eax;
     ecx = edi;
-    enter(c, entry - 8, 0xA6C0F0u, 0xA6C165u);  // reallymarkobject
+    enter(c, entry - 8, game::exe::fn::other::reallymarkobject, game::exe::fn::other::reallymarkobject + 0x75);  // reallymarkobject
 atA6C165:
     eax = esi + 0x10;
     if (memory<u32>(esi + 8) != eax) goto atA6C1A1;
@@ -546,7 +547,7 @@ void enter_A6C2A0(Cpu& c) {
     if (zero) goto atA6C2C5;
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C2C5;
     ecx = arg1;
-    enter(c, entry - 0x18, 0xA6C0F0u, 0xA6C2C5u);  // reallymarkobject
+    enter(c, entry - 0x18, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traversetable + 0x25);  // reallymarkobject
 atA6C2C5:
     ecx = memory<u32>(ebx + 8);
     if (ecx == esi) goto atA6C373;
@@ -555,7 +556,7 @@ atA6C2C5:
     edx = memory<u32>(eax + 0xC8);
     word1C = edx;
     edx = 3;
-    enter(c, entry - 0x1C, 0xA6D100u, 0xA6C2EEu);  // luaT_gettm
+    enter(c, entry - 0x1C, game::exe::fn::script::luaT_gettm, game::exe::fn::other::traversetable + 0x4E);  // luaT_gettm
     esi = eax;
     if (esi == 0) goto atA6C373;
     if (memory<u32>(esi + 8) != 4) goto atA6C373;
@@ -563,7 +564,7 @@ atA6C2C5:
     eax += 0x10u;
     word1C = 0x6Bu;
     word20 = eax;
-    enter(c, entry - 0x20, 0xBF86F0u, 0xA6C307u);  // _strchr
+    enter(c, entry - 0x20, game::exe::fn::other::strchr, game::exe::fn::other::traversetable + 0x67);  // _strchr
     ecx = memory<u32>(esi);
     { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
     eax = carry ? 0xFFFFFFFFu : 0;
@@ -572,7 +573,7 @@ atA6C2C5:
     word24 = 0x76u;
     word28 = ecx;
     word8 = eax;
-    enter(c, entry - 0x28, 0xBF86F0u, 0xA6C31Du);  // _strchr
+    enter(c, entry - 0x28, game::exe::fn::other::strchr, game::exe::fn::other::traversetable + 0x7D);  // _strchr
     ecx = word8;
     { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
     eax = carry ? 0xFFFFFFFFu : 0;
@@ -623,7 +624,7 @@ atA6C380:
     if ((memory<u8>(eax + 5) & 3) == 0) goto atA6C3A3;
     ecx = arg1;
     edx = eax;
-    enter(c, entry - 0x18, 0xA6C0F0u, 0xA6C3A3u);  // reallymarkobject
+    enter(c, entry - 0x18, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traversetable + 0x103);  // reallymarkobject
 atA6C3A3:
     if (edi != 0) goto atA6C380;
 atA6C3A7:
@@ -651,7 +652,7 @@ atA6C3E3:
     edx = memory<u32>(esi + 0x10);
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C403;
     ecx = arg1;
-    enter(c, entry - 0x18, 0xA6C0F0u, 0xA6C400u);  // reallymarkobject
+    enter(c, entry - 0x18, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traversetable + 0x160);  // reallymarkobject
     eax = word10;
 atA6C403:
     if (wordC != 0) goto atA6C424;
@@ -660,7 +661,7 @@ atA6C403:
     if ((memory<u8>(esi + 5) & 3) == 0) goto atA6C424;
     ecx = arg1;
     edx = esi;
-    enter(c, entry - 0x18, 0xA6C0F0u, 0xA6C421u);  // reallymarkobject
+    enter(c, entry - 0x18, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traversetable + 0x181);  // reallymarkobject
     eax = word10;
 atA6C424:
     if (edi != 0) goto atA6C3C0;
@@ -702,7 +703,7 @@ atA6C470:
     if ((memory<u8>(eax + 5) & 3) == 0) goto atA6C48D;
     ecx = arg1;
     edx = eax;
-    enter(c, entry - 0xC, 0xA6C0F0u, 0xA6C48Du);  // reallymarkobject
+    enter(c, entry - 0xC, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traverseproto + 0x3D);  // reallymarkobject
 atA6C48D:
     edi += 1;
     ebx += 0x10u;
@@ -732,7 +733,7 @@ atA6C4C1:
     if ((memory<u8>(eax + 5) & 3) == 0) goto atA6C4DF;
     ecx = arg1;
     edx = eax;
-    enter(c, entry - 8, 0xA6C0F0u, 0xA6C4DFu);  // reallymarkobject
+    enter(c, entry - 8, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traverseproto + 0x8F);  // reallymarkobject
 atA6C4DF:
     edi += 1;
     if (s32(edi) < s32(memory<u32>(esi + 0x34))) goto atA6C4C1;
@@ -773,7 +774,7 @@ void enter_A6C520(Cpu& c) {
     edx = memory<u32>(esi + 0xC);
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C534;
     ecx = arg1;
-    enter(c, entry - 4, 0xA6C0F0u, 0xA6C534u);  // reallymarkobject
+    enter(c, entry - 4, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traverseclosure + 0x14);  // reallymarkobject
 atA6C534:
     { const u8 left = memory<u8>(esi + 6), right = 0, result = u8(left - right); zero = result == 0; }
     word8 = ebx;
@@ -787,7 +788,7 @@ atA6C546:
     edx = memory<u32>(edi);
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C55C;
     ecx = arg1;
-    enter(c, entry - 0xC, 0xA6C0F0u, 0xA6C55Cu);  // reallymarkobject
+    enter(c, entry - 0xC, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traverseclosure + 0x3C);  // reallymarkobject
 atA6C55C:
     eax = memory<u8>(esi + 7);
     ebx += 1;
@@ -801,7 +802,7 @@ atA6C570:
     edx = memory<u32>(esi + 0x10);
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C581;
     ecx = arg1;
-    enter(c, entry - 0xC, 0xA6C0F0u, 0xA6C581u);  // reallymarkobject
+    enter(c, entry - 0xC, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traverseclosure + 0x61);  // reallymarkobject
 atA6C581:
     edi = 0;
     if (memory<u8>(esi + 7) <= 0) goto atA6C5AE;
@@ -810,7 +811,7 @@ atA6C590:
     edx = memory<u32>(ebx);
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C5A0;
     ecx = arg1;
-    enter(c, entry - 0xC, 0xA6C0F0u, 0xA6C5A0u);  // reallymarkobject
+    enter(c, entry - 0xC, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traverseclosure + 0x80);  // reallymarkobject
 atA6C5A0:
     ecx = memory<u8>(esi + 7);
     edi += 1;
@@ -837,7 +838,7 @@ void enter_A6C630(Cpu& c) {
     edx = memory<u32>(edi + 0x48);
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C64A;
     ecx = arg1;
-    enter(c, entry - 4, 0xA6C0F0u, 0xA6C64Au);  // reallymarkobject
+    enter(c, entry - 4, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traversestack + 0x1A);  // reallymarkobject
 atA6C64A:
     eax = memory<u32>(edi + 0x28);
     edx = memory<u32>(edi + 8);
@@ -861,7 +862,7 @@ atA6C676:
     edx = memory<u32>(esi);
     if ((memory<u8>(edx + 5) & 3) == 0) goto atA6C68C;
     ecx = arg1;
-    enter(c, entry - 0xC, 0xA6C0F0u, 0xA6C68Cu);  // reallymarkobject
+    enter(c, entry - 0xC, game::exe::fn::other::reallymarkobject, game::exe::fn::other::traversestack + 0x5C);  // reallymarkobject
 atA6C68C:
     esi += 0x10u;
     if (esi < memory<u32>(edi + 8)) goto atA6C676;
@@ -896,7 +897,7 @@ atA6C6AA:
     edx = eax;
     edx = u32(s32(edx) >> 1);
     ecx = edi;
-    enter(c, entry - 0xC, 0xA68CD0u, 0xA6C6EFu);  // luaD_reallocCI
+    enter(c, entry - 0xC, game::exe::fn::script::luaD_reallocCI, game::exe::fn::other::traversestack + 0xBF);  // luaD_reallocCI
 atA6C6EF:
     eax = memory<u32>(edi + 0x2C);
     ecx = ebx * 4;
@@ -907,7 +908,7 @@ atA6C6EF:
     edx = eax;
     edx = u32(s32(edx) >> 1);
     ecx = edi;
-    enter(c, entry - 0xC, 0xA68C70u, 0xA6C710u);  // luaD_reallocstack
+    enter(c, entry - 0xC, game::exe::fn::script::luaD_reallocstack, game::exe::fn::other::traversestack + 0xE0);  // luaD_reallocstack
 atA6C710:
     esi = wordC;
     ebx = word8;
@@ -927,7 +928,7 @@ void enter_A6C720(Cpu& c) {
     esi = memory<u32>(eax + 0x24);
     ecx = memory<u8>(esi + 4);
     memory<u8>(esi + 5) = u8(memory<u8>(esi + 5) | 4);
-    ecx += 0xFFFFFFFBu;
+    ecx += u32(-5);
     if (ecx > 4) goto atA6C7F2;
     switch (ecx) {
     case 0: goto atA6C73F;
@@ -935,7 +936,7 @@ void enter_A6C720(Cpu& c) {
     case 2: goto atA6C7F2;
     case 3: goto atA6C794;
     case 4: goto atA6C7C5;
-    default: x32::trap(c, 0xA6C738u); return;
+    default: x32::trap(c, game::exe::fn::other::propagatemark + 0x18); return;
     }
 atA6C73F:
     ecx = memory<u32>(esi + 0x18);
@@ -943,7 +944,7 @@ atA6C73F:
     wordC = eax;
     ebx = esi;
     memory<u32>(eax + 0x24) = ecx;
-    enter(c, entry - 0xC, 0xA6C2A0u, 0xA6C74Eu);  // traversetable
+    enter(c, entry - 0xC, game::exe::fn::other::traversetable, game::exe::fn::other::propagatemark + 0x2E);  // traversetable
     { const u32 result = u32(eax); zero = result == 0; }
     ebx = word8;
     if (zero) goto atA6C757;
@@ -961,7 +962,7 @@ atA6C76D:
     ecx = memory<u32>(esi + 8);
     word8 = eax;
     memory<u32>(eax + 0x24) = ecx;
-    enter(c, entry - 8, 0xA6C520u, 0xA6C779u);  // traverseclosure
+    enter(c, entry - 8, game::exe::fn::other::traverseclosure, game::exe::fn::other::propagatemark + 0x59);  // traverseclosure
     { const u8 left = memory<u8>(esi + 6), right = 0, result = u8(left - right); zero = result == 0; }
     eax = memory<u8>(esi + 7);
     if (zero) goto atA6C78B;
@@ -983,7 +984,7 @@ atA6C794:
     memory<u8>(esi + 5) = u8(memory<u8>(esi + 5) & 0xFBu);
     wordC = eax;
     edi = esi;
-    enter(c, entry - 0xC, 0xA6C630u, 0xA6C7B0u);  // traversestack
+    enter(c, entry - 0xC, game::exe::fn::other::traversestack, game::exe::fn::other::propagatemark + 0x90);  // traversestack
     eax = memory<u32>(esi + 0x30);
     eax += 5;
     edx = eax + eax * 2;
@@ -997,7 +998,7 @@ atA6C7C5:
     ecx = memory<u32>(esi + 0x44);
     word8 = eax;
     memory<u32>(eax + 0x24) = ecx;
-    enter(c, entry - 8, 0xA6C450u, 0xA6C7D1u);  // traverseproto
+    enter(c, entry - 8, game::exe::fn::other::traverseproto, game::exe::fn::other::propagatemark + 0xB1);  // traverseproto
     eax = memory<u32>(esi + 0x38);
     edx = eax + eax * 2;
     eax = memory<u32>(esi + 0x28);
@@ -1107,7 +1108,7 @@ void freeobj(Object_39* self, Object_40* object) {
         return;
     }
     case 1: {
-        if (object->field_10.get() != pointer<Object_54>(0xD586A8)) exe::luaM_realloc(self, (1u << s32(object->field_7 & 0x1Fu)) * 32, 0);
+        if (object->field_10.get() != pointer<Object_54>(game::exe::var::rdata::rdata_D586A8)) exe::luaM_realloc(self, (1u << s32(object->field_7 & 0x1Fu)) * 32, 0);
         exe::luaM_realloc(self, object->field_1C * 16, 0);
         exe::luaM_realloc(self, 32, 0);
         return;
@@ -1195,7 +1196,7 @@ void checkSizes(Object_21* object) {
     const u32 value_3C = child_10->field_3C;
     if (value_3C <= 64u) return;
     const u32 value = value_3C >> 1;
-    if (value + 1 > 0xFFFFFFFDu) {
+    if (value + 1 > u32(-3)) {
         const s32 toobig = addressOf(exe::luaM_toobig(object));
         child_10->field_3C = value;
         child_10->field_34 = toobig;
@@ -1269,7 +1270,7 @@ void enter_A6D250(Cpu& c) {
     word10 = 0xFFFFFFFFu;
     edx = 3;
     ecx = esi;
-    enter(c, entry - 0x10, 0xA68D70u, 0xA6D280u);  // luaD_callhook
+    enter(c, entry - 0x10, game::exe::fn::script::luaD_callhook, game::exe::fn::other::traceexec + 0x30);  // luaD_callhook
 atA6D280:
     if ((u8(ebx) & 4) == 0) goto atA6D2D7;
     edx = memory<u32>(esi + 0x14);
@@ -1303,7 +1304,7 @@ atA6D2CA:
     word10 = ebx;
     edx = 2;
     ecx = esi;
-    enter(c, entry - 0x10, 0xA68D70u, 0xA6D2D7u);  // luaD_callhook
+    enter(c, entry - 0x10, game::exe::fn::script::luaD_callhook, game::exe::fn::other::traceexec + 0x87);  // luaD_callhook
 atA6D2D7:
     edi = wordC;
     ebx = word8;
@@ -1313,7 +1314,7 @@ atA6D2D7:
 
 // A6F3E0
 s32 luaH_free(s32 value, Object_56* object) {
-    if (object->field_10 != 0xd586a8) exe::luaM_realloc(value, (1u << s32(object->field_7 & 0x1Fu)) * 32, 0);
+    if (object->field_10 != game::exe::var::rdata::rdata_D586A8) exe::luaM_realloc(value, (1u << s32(object->field_7 & 0x1Fu)) * 32, 0);
     exe::luaM_realloc(value, object->field_1C * 16, 0);
     return addressOf(exe::luaM_realloc(value, 32, 0));
 }
@@ -1321,7 +1322,7 @@ s32 luaH_free(s32 value, Object_56* object) {
 // A6FB70
 Object_18* luaH_setstr(Object_13* self, s32 extra, s32 arg1) {
     auto* getstr = exe::luaH_getstr(extra, arg1);
-    if (getstr != pointer<Object_18>(0xD583A0)) return getstr;
+    if (getstr != pointer<Object_18>(game::exe::var::rdata::rdata_D583A0)) return getstr;
     struct { Object_20 part; u8 rest[4]; } local_{};
     Object_20& local = local_.part;
     local.field_0 = arg1;
@@ -1347,31 +1348,37 @@ void enter_A6CA60(Cpu& c) { enterPrivate(c, 0, [&] { return checkSizes(incoming<
 void enter_A6CAD0(Cpu& c) { enterPrivate(c, 0, [&] { return GCTM(incoming<Object_23*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0x4155B0, "lanec_script", "Float_ClampByPointer", GAME_REGISTERS(Float_ClampByPointer)},
-    {0x4845D0, "lanec_script", "RetainedReference_Assign", GAME_MEMBER(RetainedReference_Assign)},
-    {0xA67230, "lanec_script", "index2adr", enter_A67230},
-    {0xA68CD0, "lanec_script", "luaD_reallocCI", enter_A68CD0},
-    {0xA68D70, "lanec_script", "luaD_callhook", enter_A68D70},
-    {0xA68E40, "lanec_script", "adjust_varargs", enter_A68E40},
-    {0xA68F80, "lanec_script", "tryfuncTM", enter_A68F80},
-    {0xA69080, "lanec_script", "luaD_poscall", GAME_REGISTERS(luaD_poscall)},
-    {0xA6C0F0, "lanec_script", "reallymarkobject", enter_A6C0F0},
-    {0xA6C1F0, "lanec_script", "luaC_separateudata", GAME_REGISTERS(luaC_separateudata)},
-    {0xA6C2A0, "lanec_script", "traversetable", enter_A6C2A0},
-    {0xA6C450, "lanec_script", "traverseproto", enter_A6C450},
-    {0xA6C520, "lanec_script", "traverseclosure", enter_A6C520},
-    {0xA6C630, "lanec_script", "traversestack", enter_A6C630},
-    {0xA6C720, "lanec_script", "propagatemark", enter_A6C720},
-    {0xA6C870, "lanec_script", "cleartable", enter_A6C870},
-    {0xA6C960, "lanec_script", "freeobj", GAME_REGISTERS(freeobj)},
-    {0xA6C9D0, "lanec_script", "sweeplist", GAME_REGISTERS(sweeplist)},
-    {0xA6CA60, "lanec_script", "checkSizes", enter_A6CA60},
-    {0xA6CAD0, "lanec_script", "GCTM", enter_A6CAD0},
-    {0xA6D250, "lanec_script", "traceexec", enter_A6D250},
-    {0xA6F3E0, "lanec_script", "luaH_free", GAME_REGISTERS(luaH_free)},
-    {0xA6FB70, "lanec_script", "luaH_setstr", GAME_REGISTERS(luaH_setstr)},
-    {0xA70A10, "lanec_script", "luaM_realloc", GAME_MEMBER(luaM_realloc)},
+    {EXE_ROW(fn::other::BSP_Float_ClampByPointer), "lanec_script", "Float_ClampByPointer", GAME_REGISTERS(Float_ClampByPointer)},
+    {EXE_ROW(fn::effect::keepEffect), "lanec_script", "RetainedReference_Assign", GAME_MEMBER(RetainedReference_Assign)},
+    {s32(game::exe::fn::other::index2adr), "lanec_script", "index2adr", enter_A67230},
+    {s32(game::exe::fn::script::luaD_reallocCI), "lanec_script", "luaD_reallocCI", enter_A68CD0},
+    {s32(game::exe::fn::script::luaD_callhook), "lanec_script", "luaD_callhook", enter_A68D70},
+    {s32(game::exe::fn::other::adjust_varargs), "lanec_script", "adjust_varargs", enter_A68E40},
+    {s32(game::exe::fn::other::tryfuncTM), "lanec_script", "tryfuncTM", enter_A68F80},
+    {EXE_ROW(fn::script::luaD_poscall), "lanec_script", "luaD_poscall", GAME_REGISTERS(luaD_poscall)},
+    {s32(game::exe::fn::other::reallymarkobject), "lanec_script", "reallymarkobject", enter_A6C0F0},
+    {EXE_ROW(fn::script::luaC_separateudata), "lanec_script", "luaC_separateudata", GAME_REGISTERS(luaC_separateudata)},
+    {s32(game::exe::fn::other::traversetable), "lanec_script", "traversetable", enter_A6C2A0},
+    {s32(game::exe::fn::other::traverseproto), "lanec_script", "traverseproto", enter_A6C450},
+    {s32(game::exe::fn::other::traverseclosure), "lanec_script", "traverseclosure", enter_A6C520},
+    {s32(game::exe::fn::other::traversestack), "lanec_script", "traversestack", enter_A6C630},
+    {s32(game::exe::fn::other::propagatemark), "lanec_script", "propagatemark", enter_A6C720},
+    {s32(game::exe::fn::other::cleartable), "lanec_script", "cleartable", enter_A6C870},
+    {EXE_ROW(fn::other::freeobj), "lanec_script", "freeobj", GAME_REGISTERS(freeobj)},
+    {EXE_ROW(fn::other::sweeplist), "lanec_script", "sweeplist", GAME_REGISTERS(sweeplist)},
+    {s32(game::exe::fn::other::checkSizes), "lanec_script", "checkSizes", enter_A6CA60},
+    {s32(game::exe::fn::other::GCTM), "lanec_script", "GCTM", enter_A6CAD0},
+    {s32(game::exe::fn::other::traceexec), "lanec_script", "traceexec", enter_A6D250},
+    {EXE_ROW(fn::script::luaH_free), "lanec_script", "luaH_free", GAME_REGISTERS(luaH_free)},
+    {EXE_ROW(fn::script::luaH_setstr), "lanec_script", "luaH_setstr", GAME_REGISTERS(luaH_setstr)},
+    {EXE_ROW(fn::script::luaM_realloc), "lanec_script", "luaM_realloc", GAME_MEMBER(luaM_realloc)},
 };
+extern "C" const x32::Fn k3a_004845D0 = GAME_MEMBER(RetainedReference_Assign); extern "C" void k3_004845D0(x32::Cpu& c) { k3a_004845D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A69080 = GAME_REGISTERS(luaD_poscall); extern "C" void k3_00A69080(x32::Cpu& c) { k3a_00A69080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6C1F0 = GAME_REGISTERS(luaC_separateudata); extern "C" void k3_00A6C1F0(x32::Cpu& c) { k3a_00A6C1F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6C9D0 = GAME_REGISTERS(sweeplist); extern "C" void k3_00A6C9D0(x32::Cpu& c) { k3a_00A6C9D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6FB70 = GAME_REGISTERS(luaH_setstr); extern "C" void k3_00A6FB70(x32::Cpu& c) { k3a_00A6FB70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A70A10 = GAME_MEMBER(luaM_realloc); extern "C" void k3_00A70A10(x32::Cpu& c) { k3a_00A70A10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -91,12 +91,12 @@ u8 LandingShip_HandleMessage(LandingShip* self, Object_7* object) {
 }
 
 x32::Rep rows[] = {
-    {0x74A160, "auto_ships", "function_74A160", GAME_REGISTERS(function_74A160)},
-    {0x74A5A0, "auto_ships", "LandingShip_ReplicateLandingState", GAME_MEMBER(LandingShip_ReplicateLandingState)},
-    {0x74A800, "auto_ships", "function_74A800", GAME_REGISTERS(function_74A800)},
-    {0x74ACF0, "auto_ships", "function_74ACF0", GAME_MEMBER(function_74ACF0)},
-    {0x74AED0, "auto_ships", "function_74AED0", GAME_MEMBER(function_74AED0)},
-    {0x74B570, "auto_ships", "LandingShip_HandleMessage", GAME_MEMBER(LandingShip_HandleMessage)},
+    {EXE_ROW(fn::ships::fn_74A160), "auto_ships", "function_74A160", GAME_REGISTERS(function_74A160)},
+    {EXE_ROW(fn::ships::LandingShip_ReplicateLandingState), "auto_ships", "LandingShip_ReplicateLandingState", GAME_MEMBER(LandingShip_ReplicateLandingState)},
+    {EXE_ROW(fn::ships::fn_74A800), "auto_ships", "function_74A800", GAME_REGISTERS(function_74A800)},
+    {EXE_ROW(fn::ships::fn_74ACF0), "auto_ships", "function_74ACF0", GAME_MEMBER(function_74ACF0)},
+    {EXE_ROW(fn::ships::fn_74AED0), "auto_ships", "function_74AED0", GAME_MEMBER(function_74AED0)},
+    {EXE_ROW(fn::ships::LandingShip_HandleMessage), "auto_ships", "LandingShip_HandleMessage", GAME_MEMBER(LandingShip_HandleMessage)},
 };
 extern "C" const x32::Fn k3a_0074ACF0 = GAME_MEMBER(function_74ACF0); extern "C" void k3_0074ACF0(x32::Cpu& c) { k3a_0074ACF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0074AED0 = GAME_MEMBER(function_74AED0); extern "C" void k3_0074AED0(x32::Cpu& c) { k3a_0074AED0(c); }   // K3 direct target

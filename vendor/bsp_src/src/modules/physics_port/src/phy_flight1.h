@@ -51,7 +51,7 @@ template <class E> void plane_publish_step_pose(E& e, u32 dyn, float dt) {
             u32 wp = e.local(16), out = e.local(16);
             wv(e, wp, xpoint(p, rm(e, world_pose(e, par))));
             e.wf(out, 0.0f);
-            call_v(e, 0x6BC530, e.r32(pl + 0xBF4), {wp, out});         // OverRunway -> do cao so voi duong bang
+            call_v(e, ::game::exe::fn::planes::overRunwayAt, e.r32(pl + 0xBF4), {wp, out});         // OverRunway -> do cao so voi duong bang
             float h = e.rf(out) - (e.rf(cls + 0x1FC) + 0.01f);
             e.local_release(mk);
             if (h < 0.0f) {
@@ -118,7 +118,7 @@ template <class E> u32 plane_control_copy(E& e, u32 d, u32 s) {
 // 007BDF50 (state, out): ma tran tu Euler (+20/+24/+28) + vi tri (+2C). 467050 Matrix_SetRotationFromEuler(a, b, c).
 template <class E> u32 plane_control_matrix(E& e, u32 s, u32 out) {
     wm(e, out, identity());
-    call_v(e, 0x467050, out, {e.r32(s + 0x20), e.r32(s + 0x24), e.r32(s + 0x28)});
+    call_v(e, ::game::exe::fn::matrix::setRotationFromEuler, out, {e.r32(s + 0x20), e.r32(s + 0x24), e.r32(s + 0x28)});
     copy32(e, out + 0x30, s + 0x2C, 3);
     return out;
 }
@@ -143,68 +143,68 @@ template <class E> void plane_wanderer_step(E& e, u32 w, float dt) {
         float t = e.rf(w + 0x24) - dt;
         e.wf(w + 0x24, t);
         if (t < 0.0f) {
-            float amp = (call_i(e, 0x47B850, pl, {}) & 0xFF) ? 1.0f : e.rf(0xE0B034);
-            float per = (call_i(e, 0x47B850, pl, {}) & 0xFF) ? 1.0f : e.rf(0xE0B038);
-            e.wf(w + 0x24, (float)call_d(e, 0xBD2F10, 1, {e.r32(0xE0B00C), e.r32(0xE0B010)}) * per);
-            V3 off = rv(e, w) * (1.0f / e.rf(0xE0B014));
+            float amp = (call_i(e, ::game::exe::fn::planes::isParkBomber, pl, {}) & 0xFF) ? 1.0f : e.rf(::game::exe::var::planes::makeWandererValue16);
+            float per = (call_i(e, ::game::exe::fn::planes::isParkBomber, pl, {}) & 0xFF) ? 1.0f : e.rf(::game::exe::var::planes::makeWandererValue17);
+            e.wf(w + 0x24, (float)call_d(e, ::game::exe::fn::random::between, 1, {e.r32(::game::exe::var::planes::makeWandererValue9), e.r32(::game::exe::var::planes::makeWandererValue10)}) * per);
+            V3 off = rv(e, w) * (1.0f / e.rf(::game::exe::var::planes::makeWandererValue11));
             // 439950 huong ngau nhien tren cau
-            float z = (float)call_d(e, 0xBD2F10, 1, {fu(-1.0f), fu(1.0f)});
-            float th = (float)call_d(e, 0xBD2F10, 1, {0, fu(6.28318548f)});
+            float z = (float)call_d(e, ::game::exe::fn::random::between, 1, {fu(-1.0f), fu(1.0f)});
+            float th = (float)call_d(e, ::game::exe::fn::random::between, 1, {0, fu(6.28318548f)});
             float rr = std::sqrt(1.0f - z * z);
             V3 d = V3{rr * std::cos(th), rr * std::sin(th), z} - off;
             float ld = len_thr(len2(d));
             if (ld > 1.5f) d = d * (1.5f / ld);
-            acc = acc + d * (e.rf(0xE0B018) * amp);
+            acc = acc + d * (e.rf(::game::exe::var::planes::makeWandererValue12) * amp);
             la = len_thr(len2(acc));
-            float amax = e.rf(0xE0B01C);
+            float amax = e.rf(::game::exe::var::planes::makeWandererValue13);
             if (la > amax) { acc = acc * (amax / la); la = amax; }
             wv(e, w + 0x18, acc);
-            float u = (float)call_d(e, 0xBD2F10, 1, {0, fu(1.0f)});
-            float th2 = e.rf(w + 0x30) * e.rf(0xE0B004);
+            float u = (float)call_d(e, ::game::exe::fn::random::between, 1, {0, fu(1.0f)});
+            float th2 = e.rf(w + 0x30) * e.rf(::game::exe::var::planes::makeWandererValue7);
             float k = th2 > u ? interp(0.0f, 1.0f, th2, 0.2f, u) : interp(th2, 0.2f, 0.8f, 0.0f, u);
             if (k > 0.0f) {
                 int odd = (int)(e.rf(w + 0x24) * 9999.0) % 2;
-                e.wf(w + 0x2C, e.rf(0xF87274) * k * (odd ? 1.0f : -1.0f) + e.rf(w + 0x2C));
+                e.wf(w + 0x2C, e.rf(::game::exe::var::planes::makeWandererValue5) * k * (odd ? 1.0f : -1.0f) + e.rf(w + 0x2C));
             }
         }
     }
     // giam gia toc
     if (la < 0.001f) acc = zero;
-    else acc = shrink(acc, la, std::min(dt * e.rf(0xE0B020), la));
+    else acc = shrink(acc, la, std::min(dt * e.rf(::game::exe::var::planes::makeWandererValue20), la));
     wv(e, w + 0x18, acc);
     // van toc
     const float k30 = e.rf(w + 0x30);
     V3 v = rv(e, w + 0xC) + acc * dt * k30;
     float lv = len_thr(len2(v));
-    float vmax = e.rf(0xE0B024);
+    float vmax = e.rf(::game::exe::var::planes::makeWandererValue14);
     if (lv > vmax) { v = v * (vmax / lv); lv = vmax; }
     wv(e, w + 0xC, v);
     // he so theo toc do + do cao
-    float a1 = interp(e.rf(0xF87268), 0.0f, e.rf(0xF8726C), 1.0f, vcf(e, pl, 0x38));
-    float f = interp(e.rf(0xE0AFFC), 0.0f, e.rf(0xE0B000), 1.0f, e.rf(pl + 0x9B4)) * a1;
+    float a1 = interp(e.rf(::game::exe::var::planes::makeWandererValue3), 0.0f, e.rf(::game::exe::var::planes::makeWandererValue4), 1.0f, vcf(e, pl, 0x38));
+    float f = interp(e.rf(::game::exe::var::planes::makeWandererValue), 0.0f, e.rf(::game::exe::var::planes::makeWandererValue2), 1.0f, e.rf(pl + 0x9B4)) * a1;
     auto big = [&] { return vcb(e, pl, 0x5C, {0x10}) || vcb(e, pl, 0x5C, {0x16}); };
-    if (!big()) f /= e.rf(0xE0B030);
+    if (!big()) f /= e.rf(::game::exe::var::planes::makeWandererValue15);
     float q = e.r8(w + 0x34) ? 1.5f / (f + 0.5f) : 3.0f;
     if (lv < 0.001f) v = zero;
-    else v = shrink(v, lv, std::min(q * k30 * dt * e.rf(0xE0B028), lv));
+    else v = shrink(v, lv, std::min(q * k30 * dt * e.rf(::game::exe::var::planes::makeWandererValue21), lv));
     wv(e, w + 0xC, v);
     V3 pos = rv(e, w) + v * f * dt;
     wv(e, w, pos);
     float lp = len_thr(len2(pos));
-    if (!big()) lp /= e.rf(0xE0B03C);
+    if (!big()) lp /= e.rf(::game::exe::var::planes::makeWandererValue18);
     if (lp < 0.001f) pos = zero;
     else {
-        float r0 = e.rf(0xE0B014);
-        float k = interp(r0 * 0.7f, 1.0f, r0 * 3.0f, 5.0f, lp) * q * e.rf(0xE0B02C);   // q (esp+14h), khong phai f
+        float r0 = e.rf(::game::exe::var::planes::makeWandererValue11);
+        float k = interp(r0 * 0.7f, 1.0f, r0 * 3.0f, 5.0f, lp) * q * e.rf(::game::exe::var::planes::makeWandererValue22);   // q (esp+14h), khong phai f
         pos = shrink(pos, lp, std::min(k, lp) * dt);
     }
     wv(e, w, pos);
     e.wf(w + 0x30, 1.0f);
-    if (call_i(e, 0x927F30, pl, {1}) & 0xFF) e.wf(w + 0x2C, 0.0f);      // nguoi choi dang lai
+    if (call_i(e, ::game::exe::fn::unit::isLocalPlayersRole, pl, {1}) & 0xFF) e.wf(w + 0x2C, 0.0f);      // nguoi choi dang lai
     float cur = e.rf(w + 0x28), tgt = e.rf(w + 0x2C);
-    if (cur != tgt) e.wf(w + 0x28, (tgt - cur) * dt * e.rf(0xE0B008) + cur);
-    float dec = e.rf(0xF87270) * dt;
-    if (!big()) dec *= e.rf(0xE0B040);
+    if (cur != tgt) e.wf(w + 0x28, (tgt - cur) * dt * e.rf(::game::exe::var::planes::makeWandererValue8) + cur);
+    float dec = e.rf(::game::exe::var::planes::makeWandererValue6) * dt;
+    if (!big()) dec *= e.rf(::game::exe::var::planes::makeWandererValue19);
     float n = tgt > 0.0f ? tgt - dec : tgt + dec;
     if (tgt > 0.0f) e.wf(w + 0x2C, n < 0.0f ? 0.0f : n);
     else e.wf(w + 0x2C, n > 0.0f ? 0.0f : n);
@@ -216,7 +216,7 @@ template <class E> float squadron_wait_value(E& e, u32 sq) {
     if (n < 2 || e.r32(sq + 0x3E4) == 0) return 1.0f;
     float m = 1.0f;
     for (i32 i = 1; i < n; ++i) {
-        float v = e.rf(e.r32(sq + 0x3D0 + 4 * i) + 0x9C4 + (u32)e.r8(0xF876B8) * 8);
+        float v = e.rf(e.r32(sq + 0x3D0 + 4 * i) + 0x9C4 + (u32)e.r8(::game::exe::var::pictureParity) * 8);
         if (v >= 0.0f && v <= m) m = v;
     }
     return m;
@@ -232,12 +232,12 @@ template <class E> float squadron_max908(E& e, u32 sq) {
 }
 // 007EFFB0 PlaneSquadron_PromoteArmedLeader: may bay dau het bom -> dua may bay con bom len dau.
 template <class E> u32 squadron_promote_armed(E& e, u32 sq) {
-    if (!(call_i(e, 0x7ED790, sq, {0}) & 0xFF)) return 0;
-    if (call_i(e, 0x7B9140, e.r32(sq + 0x3D0), {0}) & 0xFF) return 0;
+    if (!(call_i(e, ::game::exe::fn::planeSquadron::anyCanDropOrdnance, sq, {0}) & 0xFF)) return 0;
+    if (call_i(e, ::game::exe::fn::planes::canDrop, e.r32(sq + 0x3D0), {0}) & 0xFF) return 0;
     for (i32 i = 1; i < (i32)e.r32(sq + 0x3CC); ++i) {
         u32 p = e.r32(sq + 0x3D0 + 4 * i);
-        if (e.r8(p + 0xC25) == 0 && (i32)e.r32(p + 0xC20) < 1 && (call_i(e, 0x7B9140, p, {0}) & 0xFF)) {
-            call_v(e, 0x7EEE50, sq, {e.r32(sq + 0x3D0 + 4 * i)});
+        if (e.r8(p + 0xC25) == 0 && (i32)e.r32(p + 0xC20) < 1 && (call_i(e, ::game::exe::fn::planes::canDrop, p, {0}) & 0xFF)) {
+            call_v(e, ::game::exe::fn::planes::askForLeader, sq, {e.r32(sq + 0x3D0 + 4 * i)});
             return 1;
         }
     }
@@ -258,12 +258,12 @@ template <class E> void pilot_seed_slots(E& e, u32 b) {
     e.w32(b + 0x2D8, 1); e.w32(b + 0x2CC, 1); e.w32(b + 0x2D0, 2); e.w32(b + 0x2D4, 1);
     e.wf(b + 0x2C8, 20.0f);
     e.w8(b + 0x2DC, 0); e.w8(b + 0x2E4, 0); e.w8(b + 0x2E5, 0);
-    e.w32(b + 0x2EC, e.r32(0xE0E2EC));
+    e.w32(b + 0x2EC, e.r32(::game::exe::var::data::data_E0E2EC));
 }
 
 // 0099BB40 PilotBot_SlewSlot (slot*, ...) con o exe. 0099BEE0 EvaluatePlanSlots -> goi 99BC00 roi chep 3 co.
 template <class E> void pilot_eval_slots(E& e, u32 b, u32 out, u32 a, u32 c) {   // a, c = bit float
-    call_v(e, 0x99BC00, b + 0x274, {out, x87copy(a), x87copy(c)});
+    call_v(e, ::game::exe::fn::planes::BSP_PilotBot_EvaluatePlanSlotAxes, b + 0x274, {out, x87copy(a), x87copy(c)});
     e.w8(out + 0x16, e.r8(b + 0x2DC)); e.w8(out + 0x15, e.r8(b + 0x2E5)); e.w8(out + 0x14, e.r8(b + 0x2E4));
 }
 
@@ -346,7 +346,7 @@ template <class E> u32 plane_local_input(E& e, u32 p) {
     u32 q = e.r32(p + 0x9D4);
     if (q && e.r8(q + 0x3B0) != 0) return 0;
     // L 12/12 (A19f crash read 0x900): exe calls 0x604A20 with ecx untouched = p (it reads [ecx+0x900]); was ecx 0
-    return !(call_i(e, 0x604A20, p, {}) & 0xFF) && e.r8(p + 0x5D) == 0;
+    return !(call_i(e, ::game::exe::fn::camera::BSP_InGameInterface_AllowsInput, p, {}) & 0xFF) && e.r8(p + 0x5D) == 0;
 }
 
 
@@ -360,10 +360,10 @@ template <class E> void squadron_follow_leader_pose(E& e, u32 sq, u32 /*arg0_kho
     for (int i = 0; i < 16; ++i) e.w32(sq + 0x74 + 4 * i, x87copy(e.r32(pm + 4 * i)));
     e.w8(sq + 0xC8, 0);
     e.w8(sq + 0x10C, 0);
-    for (u32 c = e.r32(sq + 0x48); c; c = e.r32(c + 0x44)) call_v(e, 0x42ED50, c, {});
+    for (u32 c = e.r32(sq + 0x48); c; c = e.r32(c + 0x44)) call_v(e, ::game::exe::fn::entity::forgetWorld, c, {});
     const float v = e.rf(sq + 0x308);
     if (v == 0.0f) return;                                            // ucomiss: NaN di tiep
-    if ((double)e.rf(0xF876A4) + 2.0 > (double)v)
+    if ((double)e.rf(::game::exe::var::gameTime) + 2.0 > (double)v)
         for (i32 i = 0; i < (i32)e.r32(sq + 0x3CC); ++i) e.wf(e.r32(sq + 0x3D0 + 4 * i) + 0x2F4, 0.0f);
 }
 
@@ -402,26 +402,26 @@ template <class E> u32 find_nearest_landing_site(E& e, u32 pos, u32 excl, u32 ki
 // thanh: +BBC/+BB8 vcall +1Ch("D08688", muc ga), +BB4 vcall +1Ch("D09998", toc do truc / toc do tham chieu),
 // +BC0 vcall +0Ch(0) khi +5Dh.
 template <class E> void unit_update_engine_audio(E& e, u32 u, float dt) {
-    const u32 set = call_i(e, 0x424C40, 0, {});
+    const u32 set = call_i(e, ::game::exe::fn::settings::get, 0, {});
     if (e.r8(u + 0x9C4) == 0) return;
     u32 blk = vcb(e, u, 0x5C, {0xE}) ? set + 0x5E0 : (vcb(e, u, 0x5C, {8}) ? set + 0x604 : set + 0x5BC);
     const float rate = (float)((double)e.rf(blk + 8) * dt);
     const bool off = e.r8(u + 0x5D) != 0;
     const float tgt = off ? 0.0f : std::fabs(e.rf(u + 0x980));
-    call_v(e, 0x42AC60, u + 0xBC4, {bitsf(tgt), bitsf(rate)});
+    call_v(e, ::game::exe::fn::math::stepTowards, u + 0xBC4, {bitsf(tgt), bitsf(rate)});
     for (u32 o : {0xBBCu, 0xBB8u}) {
         u32 snd = e.r32(u + o);
-        if (snd) call_v(e, vfn(e, snd, 0x1C), snd, {0xD08688, x87copy(e.r32(u + 0xBC4))});
+        if (snd) call_v(e, vfn(e, snd, 0x1C), snd, {::game::exe::var::text::rpm, x87copy(e.r32(u + 0xBC4))});
     }
     if (u32 snd = e.r32(u + 0xBB4)) {
         float v = 0.0f;
         if (!off) {
-            const float ref = (float)call_d(e, 0x80FC30, u, {});
-            const float spd = (float)call_d(e, 0x92D730, e.r32(u + 0x1018), {});
+            const float ref = (float)call_d(e, ::game::exe::fn::hullBody::referenceSpeed, u, {});
+            const float spd = (float)call_d(e, ::game::exe::fn::body::axisSpeed, e.r32(u + 0x1018), {});
             v = (float)((double)spd * (1.0 / (double)ref));
         }
         snd = e.r32(u + 0xBB4);
-        call_v(e, vfn(e, snd, 0x1C), snd, {0xD09998, bitsf(v)});
+        call_v(e, vfn(e, snd, 0x1C), snd, {::game::exe::var::text::param00, bitsf(v)});
     }
     if (u32 snd = e.r32(u + 0xBC0))
         if (off) call_v(e, vfn(e, snd, 0xC), snd, {0});
@@ -447,7 +447,7 @@ template <class E> void plane_advance_pose(E& e, u32 s, float dt) {
     auto invalidate = [&] {
         e.w8(base + 0xC8, 0);
         e.w8(base + 0x10C, 0);
-        for (u32 c = e.r32(base + 0x48); c; c = e.r32(c + 0x44)) call_v(e, 0x42ED50, c, {});
+        for (u32 c = e.r32(base + 0x48); c; c = e.r32(c + 0x44)) call_v(e, ::game::exe::fn::entity::forgetWorld, c, {});
     };
     if (e.r8(s - 0x2B4) == 0) {
         invalidate();
@@ -470,18 +470,18 @@ template <class E> void plane_advance_pose(E& e, u32 s, float dt) {
             const i32 n = (i32)e.r32(s + q.cnt);
             for (i32 i = 0; i < n; ++i) {
                 u32 v = q.neg ? bitsf(-0.0f - e.rf(s + q.src)) : x87copy(e.r32(s + q.src));
-                call_v(e, 0x7DE2E0, e.r32(s + q.arr + 4 * i), {v});
+                call_v(e, ::game::exe::fn::render::BSP_PlaneControlSurface_StepDeflection, e.r32(s + q.arr + 4 * i), {v});
             }
         }
     }
     const u32 mode = e.r32(s + 0x5F0);
     if (mode != 1 && mode != 0) {
-        call_v(e, 0x7DE540, s + 0x988, {bitsf(dt)});
-        call_v(e, 0x7DE580, s + 0x988, {});
+        call_v(e, ::game::exe::fn::planes::BSP_PlaneEngineList_SpinAll, s + 0x988, {bitsf(dt)});
+        call_v(e, ::game::exe::fn::planes::BSP_PlaneEngineList_BlurBlendAll, s + 0x988, {});
     }
     const u32 h = e.r32(s + 0x6C4);
     if (h == 0 || (e.r8(s - 0x2AF) == 0 && e.r8(h + 0x61) == 0))
-        call_v(e, e.r8(s + 0x210) ? 0x7D8230u : 0x7D9F60u, s + 0x7A0, {bitsf(dt)});
+        call_v(e, e.r8(s + 0x210) ? ::game::exe::fn::planes::BSP_Plane_PublishInterpolatedPose : ::game::exe::fn::planes::BSP_Plane_PublishStepPose_Unlocked, s + 0x7A0, {bitsf(dt)});
     invalidate();
     vc(e, base, 0x1E0);
     vc(e, base, 0xD8);

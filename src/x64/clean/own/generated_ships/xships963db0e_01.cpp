@@ -15,7 +15,7 @@ VehicleClass* VehicleClass_ConstructSubmarine(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x963DB0, "auto_ships", "VehicleClass_ConstructSubmarine", GAME_MEMBER(VehicleClass_ConstructSubmarine)},
+    {EXE_ROW(fn::ships::BSP_VehicleClass_ConstructSubmarine), "auto_ships", "VehicleClass_ConstructSubmarine", GAME_MEMBER(VehicleClass_ConstructSubmarine)},
 };
 extern "C" const x32::Fn k3a_00963DB0 = GAME_MEMBER(VehicleClass_ConstructSubmarine); extern "C" void k3_00963DB0(x32::Cpu& c) { k3a_00963DB0(c); }   // K3 direct target
 const bool installed = install(rows);

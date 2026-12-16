@@ -52,7 +52,7 @@ void function_B96EA0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -258,7 +258,7 @@ void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transfor
     exe::Camera_SetClearColorWord(self->camera_49C, 0);
     Material* material_12C{};
     if (self->field_CC == 0) {
-        string.construct(pointer<char>(0xCE9A38u));
+        string.construct(pointer<char>(game::exe::var::rdata::passName));
         auto* singleton3 = exe::RenderCommandQueue_GetSingleton(0);
         auto* characters2 = string.characters.get();
         exe::RenderCommandQueue_SubmitScene(singleton3, self->field_14, self->camera_49C, self->frameTargets_60C, string.length, characters2);
@@ -319,7 +319,7 @@ void enter_BA5000(Cpu& c) {
     eax = memory<u32>(ecx + 4);
     ecx = memory<u32>(eax + 0x20);
     word4 = esi;
-    enter(c, entry - 4, 0xB17370u, 0xBA500Cu);
+    enter(c, entry - 4, game::exe::fn::effects::fn_B17370, game::exe::fn::ocean::fn_BA5000 + 0xC);
     if (eax == 0) goto atBA5015;
     esi = eax - 4;
     goto atBA5017;
@@ -327,7 +327,7 @@ atBA5015:
     esi = 0;
 atBA5017:
     ecx = esi;
-    enter(c, entry - 4, 0xBA4EB0u, 0xBA501Eu);  // OceanWaveField_BindHeightStream
+    enter(c, entry - 4, game::exe::fn::files::BSP_OceanWaveField_BindHeightStream, game::exe::fn::ocean::fn_BA5000 + 0x1E);  // OceanWaveField_BindHeightStream
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
@@ -535,18 +535,18 @@ WaterSprayResource* WaterSprayResource_Construct(WaterSprayResource* self, Objec
 }
 
 x32::Rep rows[] = {
-    {0x4015A0, "auto_ocean", "Mit_Vec3_Cross", GAME_REGISTERS(Mit_Vec3_Cross)},
-    {0xB0EA70, "auto_ocean", "SceneRenderer_SetUnderwaterWaveParams", GAME_MEMBER(SceneRenderer_SetUnderwaterWaveParams)},
-    {0xB17350, "auto_ocean", "function_B17350", GAME_MEMBER(function_B17350)},
-    {0xB96EA0, "auto_ocean", "function_B96EA0", GAME_STDCALL(function_B96EA0)},
-    {0xB9A330, "auto_ocean", "function_B9A330", GAME_STDCALL(function_B9A330)},
-    {0xB9A7A0, "auto_ocean", "Vector2f_ComponentMinimum", GAME_REGISTERS(Vector2f_ComponentMinimum)},
-    {0xB9A820, "auto_ocean", "Vector2f_ComponentMaximum", GAME_REGISTERS(Vector2f_ComponentMaximum)},
-    {0xB9F0A0, "auto_ocean", "OceanWaveField_RenderReflectionAndRefraction", GAME_MEMBER(OceanWaveField_RenderReflectionAndRefraction)},
-    {0xBA5000, "auto_ocean", "sub_BA5000", enter_BA5000},
-    {0xBA51C0, "auto_ocean", "OceanWaveField_CaptureSceneColor", GAME_MEMBER(OceanWaveField_CaptureSceneColor)},
-    {0xBA7190, "auto_ocean", "TaggedLeaf_ReadDword0044", GAME_MEMBER(TaggedLeaf_ReadDword0044)},
-    {0xBAE2E0, "auto_ocean", "WaterSprayResource_Construct", GAME_MEMBER(WaterSprayResource_Construct)},
+    {EXE_ROW(fn::ocean::Mit_Vec3_Cross), "auto_ocean", "Mit_Vec3_Cross", GAME_REGISTERS(Mit_Vec3_Cross)},
+    {EXE_ROW(fn::render::BSP_SceneRenderer_SetUnderwaterWaveParams), "auto_ocean", "SceneRenderer_SetUnderwaterWaveParams", GAME_MEMBER(SceneRenderer_SetUnderwaterWaveParams)},
+    {EXE_ROW(fn::ocean::fn_B17350), "auto_ocean", "function_B17350", GAME_MEMBER(function_B17350)},
+    {EXE_ROW(fn::ocean::function_B96EA0), "auto_ocean", "function_B96EA0", GAME_STDCALL(function_B96EA0)},
+    {EXE_ROW(fn::ocean::function_B9A330), "auto_ocean", "function_B9A330", GAME_STDCALL(function_B9A330)},
+    {EXE_ROW(fn::ocean::Vector2f_ComponentMinimum), "auto_ocean", "Vector2f_ComponentMinimum", GAME_REGISTERS(Vector2f_ComponentMinimum)},
+    {EXE_ROW(fn::ocean::Vector2f_ComponentMaximum), "auto_ocean", "Vector2f_ComponentMaximum", GAME_REGISTERS(Vector2f_ComponentMaximum)},
+    {EXE_ROW(fn::ocean::reflections), "auto_ocean", "OceanWaveField_RenderReflectionAndRefraction", GAME_MEMBER(OceanWaveField_RenderReflectionAndRefraction)},
+    {s32(game::exe::fn::ocean::fn_BA5000), "auto_ocean", "sub_BA5000", enter_BA5000},
+    {EXE_ROW(fn::ocean::OceanWaveField_CaptureSceneColor), "auto_ocean", "OceanWaveField_CaptureSceneColor", GAME_MEMBER(OceanWaveField_CaptureSceneColor)},
+    {EXE_ROW(fn::ocean::TaggedLeaf_ReadDword0044), "auto_ocean", "TaggedLeaf_ReadDword0044", GAME_MEMBER(TaggedLeaf_ReadDword0044)},
+    {EXE_ROW(fn::files::BSP_WaterSprayResource_Construct), "auto_ocean", "WaterSprayResource_Construct", GAME_MEMBER(WaterSprayResource_Construct)},
 };
 extern "C" const x32::Fn k3a_00BAE2E0 = GAME_MEMBER(WaterSprayResource_Construct); extern "C" void k3_00BAE2E0(x32::Cpu& c) { k3a_00BAE2E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0EA70 = GAME_MEMBER(SceneRenderer_SetUnderwaterWaveParams); extern "C" void k3_00B0EA70(x32::Cpu& c) { k3a_00B0EA70(c); }   // K3 direct target

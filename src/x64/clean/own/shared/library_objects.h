@@ -2,6 +2,7 @@
 #pragma once
 #include "containers.h"
 #include "game_calls.h"
+#include "../exe/addresses.h"
 
 namespace game::library {
 // ---- "delete object": function 0 of most tables. flags 1 = free the memory, too
@@ -14,13 +15,13 @@ template <u32 DESTROY> void* deleteObject(void* object, u8 flags) {
 template <int BEHIND, u32 DESTROY> void* deleteFromBase(u8* base, u8 flags) { return deleteObject<DESTROY>(base - BEHIND, flags); }
 template <u32 PLACE> void* deleteSingleton(u32* object, u8 flags) {       // PLACE = the global that held it
     global<u32>(PLACE) = 0;
-    *object = calls::kEmptyTable;
+    *object = ::game::exe::vtable::NoTable;
     if (flags & 1) release(object);
     return object;
 }
 
 // ---- one-of-a-kind objects, made when first asked for
-inline void registerSingleton(u32 object) { call(calls::kRegisterSingleton, &singletons(), {object}); }
+inline void registerSingleton(u32 object) { call(::game::exe::fn::scene::endSingleton, &singletons(), {object}); }
 template <u32 PLACE, u32 BYTES, u32 CONSTRUCT> u32 getSingleton() {
     u32& place = global<u32>(PLACE);
     if (place == 0) {
@@ -61,10 +62,10 @@ template <u32 TABLE, u32 PLACE> void destroySingleton(u32* object) {
     *object = TABLE;
     {
         Guard guard(singletons().lock.get());
-        call(calls::kForgetSingleton, &singletons(), {global<u32>(PLACE)});
+        call(::game::exe::fn::shared::forgetSingleton, &singletons(), {global<u32>(PLACE)});
         global<u32>(PLACE) = 0;
     }
-    *object = calls::kEmptyTable;
+    *object = ::game::exe::vtable::NoTable;
 }
 
 // ---- pools of equal objects, in blocks. A block: the objects (each ends with the number of its block), then a stack of free places and its height
@@ -80,13 +81,13 @@ constexpr u32 kNone = ~0u;
 template <int HEIGHT> u16& freeCount(u8* block) { return *reinterpret_cast<u16*>(block + HEIGHT); }
 
 template <u32 TABLE, s32 CAPACITY> ObjectPool* constructPool(ObjectPool* pool) {
-    auto& newest = global<Ref<ObjectPool>>(calls::kNewestPool);
+    auto& newest = global<Ref<ObjectPool>>(::game::exe::var::scene::newestPool);
     pool->previous.address = 0;
     pool->next = newest;
     if (newest) setRef(newest->previous, pool);
     setRef(newest, pool);
     pool->table = TABLE;
-    call(global<u32>(calls::kInitializeLock), 0, {&pool->lock});
+    call(global<u32>(::game::exe::var::scene::startLock), 0, {&pool->lock});
     pool->lock.depth = 0;
     pool->blocks = {};
     pool->firstFree = kNone;
@@ -98,9 +99,9 @@ template <u32 TABLE> void destroyPool(ObjectPool* pool) {
     for (Ref<u8> block : pool->blocks) release(block.get());
     release(pool->blocks.items.get());
     while (pool->lock.depth > 0) leave(pool->lock);
-    call(global<u32>(calls::kDeleteLock), 0, {&pool->lock});
-    pool->table = calls::kPoolListTable;
-    (pool->previous ? pool->previous->next : global<Ref<ObjectPool>>(calls::kNewestPool)) = pool->next;
+    call(global<u32>(::game::exe::var::scene::endLock), 0, {&pool->lock});
+    pool->table = ::game::exe::var::scene::poolBase;
+    (pool->previous ? pool->previous->next : global<Ref<ObjectPool>>(::game::exe::var::scene::newestPool)) = pool->next;
     if (pool->next) pool->next->previous = pool->previous;
 }
 template <int COUNT, int SIZE, int OWNER, int STACK, int HEIGHT> u8* constructBlock(u8* block, u32 number) {

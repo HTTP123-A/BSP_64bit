@@ -142,18 +142,18 @@ SessionMessage05* SessionMessage05_BuildServerInfo(SessionMessage05* self, s32 a
 }
 
 x32::Rep rows[] = {
-    {0x76A710, "auto_network", "decrement_session_byte12b", GAME_MEMBER(decrement_session_byte12b)},
-    {0x76A7A0, "auto_network", "function_76A7A0", GAME_MEMBER(function_76A7A0)},
-    {0x76A870, "auto_network", "Session_ReceiveMovCamPathPointProperty", GAME_STDCALL(Session_ReceiveMovCamPathPointProperty)},
-    {0x76A8A0, "auto_network", "Session_ReceiveMovCamAddInterpolator", GAME_STDCALL(Session_ReceiveMovCamAddInterpolator)},
-    {0x76A940, "auto_network", "Session_ReceiveMovCamDeviationFactor", GAME_STDCALL(Session_ReceiveMovCamDeviationFactor)},
-    {0x76A970, "auto_network", "Session_ReceiveMovCamBlackBar", GAME_STDCALL(Session_ReceiveMovCamBlackBar)},
-    {0x76AA00, "auto_network", "Session_UpdateTransport", GAME_MEMBER(Session_UpdateTransport)},
-    {0x76B220, "auto_network", "function_76B220", GAME_MEMBER(function_76B220)},
-    {0x76B320, "auto_network", "MNetwork_LockIncomingPeers", GAME_MEMBER(MNetwork_LockIncomingPeers)},
-    {0x76B350, "auto_network", "MNetwork_LockRemovalQueue", GAME_MEMBER(MNetwork_LockRemovalQueue)},
-    {0x76B400, "auto_network", "SessionStartGate_TickCounter", GAME_MEMBER(SessionStartGate_TickCounter)},
-    {0x76B670, "auto_network", "SessionMessage05_BuildServerInfo", GAME_MEMBER(SessionMessage05_BuildServerInfo)},
+    {EXE_ROW(fn::network::decrement_session_byte12b), "auto_network", "decrement_session_byte12b", GAME_MEMBER(decrement_session_byte12b)},
+    {EXE_ROW(fn::network::fn_76A7A0), "auto_network", "function_76A7A0", GAME_MEMBER(function_76A7A0)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamPathPointProperty), "auto_network", "Session_ReceiveMovCamPathPointProperty", GAME_STDCALL(Session_ReceiveMovCamPathPointProperty)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamAddInterpolator), "auto_network", "Session_ReceiveMovCamAddInterpolator", GAME_STDCALL(Session_ReceiveMovCamAddInterpolator)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamDeviationFactor), "auto_network", "Session_ReceiveMovCamDeviationFactor", GAME_STDCALL(Session_ReceiveMovCamDeviationFactor)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamBlackBar), "auto_network", "Session_ReceiveMovCamBlackBar", GAME_STDCALL(Session_ReceiveMovCamBlackBar)},
+    {EXE_ROW(fn::network::BSP_Session_UpdateTransport), "auto_network", "Session_UpdateTransport", GAME_MEMBER(Session_UpdateTransport)},
+    {EXE_ROW(fn::network::function_76B220), "auto_network", "function_76B220", GAME_MEMBER(function_76B220)},
+    {EXE_ROW(fn::network::MNetwork_LockIncomingPeers), "auto_network", "MNetwork_LockIncomingPeers", GAME_MEMBER(MNetwork_LockIncomingPeers)},
+    {EXE_ROW(fn::network::MNetwork_LockRemovalQueue), "auto_network", "MNetwork_LockRemovalQueue", GAME_MEMBER(MNetwork_LockRemovalQueue)},
+    {EXE_ROW(fn::network::BSP_SessionStartGate_TickCounter), "auto_network", "SessionStartGate_TickCounter", GAME_MEMBER(SessionStartGate_TickCounter)},
+    {EXE_ROW(fn::network::BSP_SessionMessage05_BuildServerInfo), "auto_network", "SessionMessage05_BuildServerInfo", GAME_MEMBER(SessionMessage05_BuildServerInfo)},
 };
 extern "C" const x32::Fn k3a_0076A7A0 = GAME_MEMBER(function_76A7A0); extern "C" void k3_0076A7A0(x32::Cpu& c) { k3a_0076A7A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076A870 = GAME_STDCALL(Session_ReceiveMovCamPathPointProperty); extern "C" void k3_0076A870(x32::Cpu& c) { k3a_0076A870(c); }   // K3 direct target

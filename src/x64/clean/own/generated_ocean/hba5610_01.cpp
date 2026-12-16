@@ -256,7 +256,7 @@ void OceanWaveField_InitializeRenderResources(OceanWaveField* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBA5610, "auto_ocean", "OceanWaveField_InitializeRenderResources", GAME_MEMBER(OceanWaveField_InitializeRenderResources)},
+    {EXE_ROW(fn::ocean::fieldPictures), "auto_ocean", "OceanWaveField_InitializeRenderResources", GAME_MEMBER(OceanWaveField_InitializeRenderResources)},
 };
 const bool installed = install(rows);
 }  // namespace

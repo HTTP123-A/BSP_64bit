@@ -200,18 +200,18 @@ void FishSchoolModel_Destruct(FishSchoolModel* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7030D0, "auto_scene", "MessageRefMap_FindKeyByValue", GAME_MEMBER(MessageRefMap_FindKeyByValue)},
-    {0x703B90, "auto_scene", "MessageTimedKeys_Destroy", GAME_MEMBER(MessageTimedKeys_Destroy)},
-    {0x704060, "auto_scene", "MessageRecord_Destroy", GAME_MEMBER(MessageRecord_Destroy)},
-    {0x704120, "auto_scene", "MessageRecordPair_Destroy", GAME_MEMBER(MessageRecordPair_Destroy)},
-    {0x7042B0, "auto_scene", "MessageRecord_CopyConstruct", GAME_MEMBER(MessageRecord_CopyConstruct)},
-    {0x7043E0, "auto_scene", "MessageRecordPair_CopyConstruct_7043E0", GAME_MEMBER(MessageRecordPair_CopyConstruct_7043E0)},
-    {0x7044A0, "auto_scene", "MessageRecordPair_CopyConstruct_7044A0", GAME_MEMBER(MessageRecordPair_CopyConstruct_7044A0)},
-    {0x705C50, "auto_scene", "MessageRecordMap_LookupOrInsert", GAME_MEMBER(MessageRecordMap_LookupOrInsert)},
-    {0x7065E0, "auto_scene", "MessageManager_LoadMessages", GAME_MEMBER(MessageManager_LoadMessages)},
-    {0x7071F0, "auto_scene", "MessageManager_Destruct", GAME_MEMBER(MessageManager_Destruct)},
-    {0x707480, "auto_scene", "MessageManager_Construct", GAME_MEMBER(MessageManager_Construct)},
-    {0x707570, "auto_scene", "FishSchoolModel_Destruct", GAME_MEMBER(FishSchoolModel_Destruct)},
+    {EXE_ROW(fn::other::BSP_MessageRefMap_FindKeyByValue), "auto_scene", "MessageRefMap_FindKeyByValue", GAME_MEMBER(MessageRefMap_FindKeyByValue)},
+    {EXE_ROW(fn::other::BSP_MessageTimedKeys_Destroy), "auto_scene", "MessageTimedKeys_Destroy", GAME_MEMBER(MessageTimedKeys_Destroy)},
+    {EXE_ROW(fn::other::BSP_MessageRecord_Destroy), "auto_scene", "MessageRecord_Destroy", GAME_MEMBER(MessageRecord_Destroy)},
+    {EXE_ROW(fn::other::BSP_MessageRecordPair_Destroy), "auto_scene", "MessageRecordPair_Destroy", GAME_MEMBER(MessageRecordPair_Destroy)},
+    {EXE_ROW(fn::other::BSP_MessageRecord_CopyConstruct), "auto_scene", "MessageRecord_CopyConstruct", GAME_MEMBER(MessageRecord_CopyConstruct)},
+    {EXE_ROW(fn::scene::MessageRecordPair_CopyConstruct_7043E0), "auto_scene", "MessageRecordPair_CopyConstruct_7043E0", GAME_MEMBER(MessageRecordPair_CopyConstruct_7043E0)},
+    {EXE_ROW(fn::other::BSP_MessageRecordPair_CopyConstruct), "auto_scene", "MessageRecordPair_CopyConstruct_7044A0", GAME_MEMBER(MessageRecordPair_CopyConstruct_7044A0)},
+    {EXE_ROW(fn::scene::MessageRecordMap_LookupOrInsert), "auto_scene", "MessageRecordMap_LookupOrInsert", GAME_MEMBER(MessageRecordMap_LookupOrInsert)},
+    {EXE_ROW(fn::other::BSP_MessageManager_LoadMessages), "auto_scene", "MessageManager_LoadMessages", GAME_MEMBER(MessageManager_LoadMessages)},
+    {EXE_ROW(fn::scene::MessageManager_Destruct), "auto_scene", "MessageManager_Destruct", GAME_MEMBER(MessageManager_Destruct)},
+    {EXE_ROW(fn::scene::MessageManager_Construct), "auto_scene", "MessageManager_Construct", GAME_MEMBER(MessageManager_Construct)},
+    {EXE_ROW(fn::models::BSP_FishSchoolModel_Destruct), "auto_scene", "FishSchoolModel_Destruct", GAME_MEMBER(FishSchoolModel_Destruct)},
 };
 extern "C" const x32::Fn k3a_007030D0 = GAME_MEMBER(MessageRefMap_FindKeyByValue); extern "C" void k3_007030D0(x32::Cpu& c) { k3a_007030D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00703B90 = GAME_MEMBER(MessageTimedKeys_Destroy); extern "C" void k3_00703B90(x32::Cpu& c) { k3a_00703B90(c); }   // K3 direct target

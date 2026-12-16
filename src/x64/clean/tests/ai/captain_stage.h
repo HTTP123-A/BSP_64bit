@@ -30,7 +30,7 @@ struct Bridgehead : Stage {                                                  // 
         ship->leadingParty = random.chance(40) ? 8 : random.below(8); ship->unknown184 = random.chance(30);
         if (random.chance(50)) x32::m32(addressOf(ship) + 0x1F00) = 12; else if (random.chance(20)) x32::m32(addressOf(ship) + 0x1F00) = 14;
         director = reinterpret_cast<Director*>(fresh<u8>(0x300));
-        director->order = random.chance(50) ? kMoveOrder : kFollowPath;
+        director->order = random.chance(50) ? ::game::exe::var::ai::moveOrder : ::game::exe::var::ai::followPath;
         float* order = at<float>(addressOf(director) + 0x23C);                // rudder, heading?, throttle: what the exe's getters read
         order[0] = random.number(-1, 1); order[1] = random.number(0, 6); order[2] = random.chance(20) ? 0.0f : random.number(-1, 1); order[3] = random.chance(20) ? 0.0f : random.number(-1, 1);
         x32::m8(addressOf(director) + 0x243) = random.chance(50);

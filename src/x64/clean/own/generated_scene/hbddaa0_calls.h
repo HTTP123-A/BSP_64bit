@@ -5,9 +5,9 @@
 namespace game::hbddaa0 {
 
 namespace exe {
-inline void PhysicalDirectory_AdvanceIndexIterator(Word self) { call(0xBD9860, self); }
-inline IndexNode* PhysicalDirectory_LowerBoundIndexedName(Word self, Word a1) { return call<IndexNode*>(0xBDA260, self, {a1}); }
-inline IndexNode* VFS_ExtensionPrefixUpperBound(Word self, Word a1) { return callVia<IndexNode*>(k3_00BDA2C0, 0xBDA2C0, self, {a1}); }
-inline bool VFS_TryConstructedCandidate(Word self, Word a1, Word a2, Word a3) { return call<bool>(0xBDC680, self, {a1, a2, a3}); }
+inline void PhysicalDirectory_AdvanceIndexIterator(Word self) { callVia<u32>(k3_00BD9860, game::exe::fn::other::BSP_PhysicalDirectory_AdvanceIndexIterator, self); }
+inline IndexNode* PhysicalDirectory_LowerBoundIndexedName(Word self, Word a1) { return callVia<IndexNode*>(k3_00BDA260, game::exe::fn::other::BSP_PhysicalDirectory_LowerBoundIndexedName, self, {a1}); }
+inline IndexNode* VFS_ExtensionPrefixUpperBound(Word self, Word a1) { return callVia<IndexNode*>(k3_00BDA2C0, game::exe::fn::files::BSP_VFS_ExtensionPrefixUpperBound, self, {a1}); }
+inline bool VFS_TryConstructedCandidate(Word self, Word a1, Word a2, Word a3) { return call<bool>(game::exe::fn::files::BSP_VFS_TryConstructedCandidate, self, {a1, a2, a3}); }
 }
 }

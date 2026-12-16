@@ -12,7 +12,7 @@ s32 CloudPuff_CompareSortKeyDescending(const Ref<CloudPuff>* a, const Ref<CloudP
 }
 
 x32::Rep rows[] = {
-    {0xBC2FE0, "auto_effects", "CloudPuff_CompareSortKeyDescending", GAME_CDECL(CloudPuff_CompareSortKeyDescending)},
+    {EXE_ROW(fn::effects::CloudPuff_CompareSortKeyDescending), "auto_effects", "CloudPuff_CompareSortKeyDescending", GAME_CDECL(CloudPuff_CompareSortKeyDescending)},
 };
 const bool installed = install(rows);
 }  // namespace

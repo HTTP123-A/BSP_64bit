@@ -59,7 +59,7 @@ MissionLuaVariant* variant_assign(MissionLuaVariant* self, MissionLuaVariant* mi
 }
 
 x32::Rep rows[] = {
-    {0x886C10, "auto_script", "variant_assign", GAME_MEMBER(variant_assign)},
+    {EXE_ROW(fn::other::variant_assign_00886c10), "auto_script", "variant_assign", GAME_MEMBER(variant_assign)},
 };
 extern "C" const x32::Fn k3a_00886C10 = GAME_MEMBER(variant_assign); extern "C" void k3_00886C10(x32::Cpu& c) { k3a_00886C10(c); }   // K3 direct target
 const bool installed = install(rows);

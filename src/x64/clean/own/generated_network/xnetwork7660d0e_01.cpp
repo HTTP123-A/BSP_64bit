@@ -59,7 +59,7 @@ void SessionMessage09_Write(SessionMessage09* self, BitCursor* bitCursor) {
     exe::BitCursor_WriteByteBits(bitCursor, self->field_10, 8);
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, self->field_20, 8);
     auto* characters = self->empty00f1af25.characters.get();
-    if (!characters) characters = pointer<char>(0xF1AF25);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_F1AF25);
     exe::BitCursor_WriteByteLengthString(bitCursor, characters);
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, self->field_28, 32);
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, u32(shiftRight(at<u64>(self, 40), 32)), 32);
@@ -160,18 +160,18 @@ void SessionMessage_COUNTDOWN_Read(SessionMessage* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7660D0, "auto_network", "SessionMessage24_Write", GAME_MEMBER(SessionMessage24_Write)},
-    {0x766110, "auto_network", "SessionMessage24_Read", GAME_MEMBER(SessionMessage24_Read)},
-    {0x766150, "auto_network", "SessionMessage24_Destroy", GAME_MEMBER(SessionMessage24_Destroy)},
-    {0x7661D0, "auto_network", "SessionMessage09_Construct", GAME_MEMBER(SessionMessage09_Construct)},
-    {0x766230, "auto_network", "SessionMessage09_IsType", GAME_STDCALL(SessionMessage09_IsType)},
-    {0x766240, "auto_network", "SessionMessage09_Write", GAME_MEMBER(SessionMessage09_Write)},
-    {0x7662A0, "auto_network", "SessionMessage09_Destroy", GAME_MEMBER(SessionMessage09_Destroy)},
-    {0x766300, "auto_network", "SessionMessage09_Read", GAME_MEMBER(SessionMessage09_Read)},
-    {0x7663F0, "auto_network", "SessionMessage_COUNTDOWN_Construct", GAME_MEMBER(SessionMessage_COUNTDOWN_Construct)},
-    {0x766450, "auto_network", "SessionMessage_COUNTDOWN_IsType", GAME_STDCALL(SessionMessage_COUNTDOWN_IsType)},
-    {0x766460, "auto_network", "SessionMessage_COUNTDOWN_Write", GAME_MEMBER(SessionMessage_COUNTDOWN_Write)},
-    {0x7664E0, "auto_network", "SessionMessage_COUNTDOWN_Read", GAME_MEMBER(SessionMessage_COUNTDOWN_Read)},
+    {EXE_ROW(fn::network::SessionMessage24_Write), "auto_network", "SessionMessage24_Write", GAME_MEMBER(SessionMessage24_Write)},
+    {EXE_ROW(fn::network::SessionMessage24_Read), "auto_network", "SessionMessage24_Read", GAME_MEMBER(SessionMessage24_Read)},
+    {EXE_ROW(fn::network::BSP_SessionMessage24_Destroy), "auto_network", "SessionMessage24_Destroy", GAME_MEMBER(SessionMessage24_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage09_Construct), "auto_network", "SessionMessage09_Construct", GAME_MEMBER(SessionMessage09_Construct)},
+    {EXE_ROW(fn::network::SessionMessage09_IsType), "auto_network", "SessionMessage09_IsType", GAME_STDCALL(SessionMessage09_IsType)},
+    {EXE_ROW(fn::network::SessionMessage09_Write), "auto_network", "SessionMessage09_Write", GAME_MEMBER(SessionMessage09_Write)},
+    {EXE_ROW(fn::network::BSP_SessionMessage09_Destroy), "auto_network", "SessionMessage09_Destroy", GAME_MEMBER(SessionMessage09_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage09_Read), "auto_network", "SessionMessage09_Read", GAME_MEMBER(SessionMessage09_Read)},
+    {EXE_ROW(fn::network::SessionMessage_COUNTDOWN_Construct), "auto_network", "SessionMessage_COUNTDOWN_Construct", GAME_MEMBER(SessionMessage_COUNTDOWN_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_COUNTDOWN_IsType), "auto_network", "SessionMessage_COUNTDOWN_IsType", GAME_STDCALL(SessionMessage_COUNTDOWN_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_COUNTDOWN_Write), "auto_network", "SessionMessage_COUNTDOWN_Write", GAME_MEMBER(SessionMessage_COUNTDOWN_Write)},
+    {EXE_ROW(fn::network::SessionMessage_COUNTDOWN_Read), "auto_network", "SessionMessage_COUNTDOWN_Read", GAME_MEMBER(SessionMessage_COUNTDOWN_Read)},
 };
 extern "C" const x32::Fn k3a_00766150 = GAME_MEMBER(SessionMessage24_Destroy); extern "C" void k3_00766150(x32::Cpu& c) { k3a_00766150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007662A0 = GAME_MEMBER(SessionMessage09_Destroy); extern "C" void k3_007662A0(x32::Cpu& c) { k3a_007662A0(c); }   // K3 direct target

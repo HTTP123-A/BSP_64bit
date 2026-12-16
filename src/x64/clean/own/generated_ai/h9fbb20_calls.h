@@ -5,8 +5,8 @@
 namespace game::h9fbb20 {
 
 namespace exe {
-inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }
-inline GameTuning* GameTuning_GetSingleton(Word self) { return call<GameTuning*>(0x42E740, self); }
-inline s32 Circle2D_TangentPointsFrom(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_004F4840, 0x4F4840, self, edx_, {a1, a2, a3}); }
+inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(game::exe::fn::entity::refreshWorld, self); }
+inline GameTuning* GameTuning_GetSingleton(Word self) { return call<GameTuning*>(game::exe::fn::settings::tuning, self); }
+inline s32 Circle2D_TangentPointsFrom(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_004F4840, game::exe::fn::other::BSP_Circle2D_TangentPointsFrom, self, edx_, {a1, a2, a3}); }
 }
 }

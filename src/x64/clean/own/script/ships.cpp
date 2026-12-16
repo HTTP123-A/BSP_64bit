@@ -29,7 +29,7 @@ struct DamageMessage : Message {
     float amount;
     uint8_t isUsual, unknown21[3];                                           // ? off when the script gives true as third argument
     int32_t isWater;
-    DamageMessage(float amount_, bool isUsual_, bool isWater_) : Message(158, 0xD0334C), amount(amount_), isUsual(isUsual_), isWater(isWater_) {}
+    DamageMessage(float amount_, bool isUsual_, bool isWater_) : Message(158, ::game::exe::vtable::LuaBinding7), amount(amount_), isUsual(isUsual_), isWater(isWater_) {}
 };
 template <bool water> void setDamageOf(Call& call) {
     if (const Unit* const unit = call.object(0)) send(unit, DamageMessage(call.number(1), !thirdOfThree(call), water), kToAll);
@@ -72,7 +72,7 @@ void shipSink(Call& call) {
 struct HoleMessage : Message {
     uint32_t holes;
     Vec3 place;
-    HoleMessage(uint32_t holes_, const Vec3& place_) : Message(144, 0xD034A0), holes(holes_), place(place_) {}
+    HoleMessage(uint32_t holes_, const Vec3& place_) : Message(144, ::game::exe::var::script::textV), holes(holes_), place(place_) {}
 };
 void addWaterLoad(Call& call) {
     const Ship* const ship = call.object<Ship>(0);
@@ -108,7 +108,7 @@ void shipSetTorpedoStock(Call& call) {
 struct CatapultMessage : Message {
     uint8_t unknown1C = 0, unknown1D[3];
     float seconds;                                                           // ? second argument, 0 without
-    explicit CatapultMessage(float seconds_) : Message(123, 0xCE53AC), seconds(seconds_) {}
+    explicit CatapultMessage(float seconds_) : Message(123, ::game::exe::vtable::CatapultAction), seconds(seconds_) {}
 };
 void shipUseCatapult(Call& call) {
     if (const Unit* const ship = call.pointed(0)) send(ship, CatapultMessage(call.isNumber(1) ? call.number(1) : 0.0f), kToHost);

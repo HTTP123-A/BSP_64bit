@@ -20,7 +20,7 @@ void DeviceEntity_SetLuaClass(GunBase* self) {
 }
 
 x32::Rep rows[] = {
-    {0x440E10, "auto_script", "DeviceEntity_SetLuaClass", GAME_MEMBER(DeviceEntity_SetLuaClass)},
+    {EXE_ROW(fn::script::BSP_DeviceEntity_SetLuaClass), "auto_script", "DeviceEntity_SetLuaClass", GAME_MEMBER(DeviceEntity_SetLuaClass)},
 };
 extern "C" const x32::Fn k3a_00440E10 = GAME_MEMBER(DeviceEntity_SetLuaClass); extern "C" void k3_00440E10(x32::Cpu& c) { k3a_00440E10(c); }   // K3 direct target
 const bool installed = install(rows);

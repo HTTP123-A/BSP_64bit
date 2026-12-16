@@ -136,7 +136,7 @@ void function_7853F0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -412,18 +412,18 @@ void MNetworkClient_PushPendingHost(MNetworkClient* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x784F90, "auto_network", "MNetwork_Construct", GAME_MEMBER(MNetwork_Construct)},
-    {0x7850E0, "auto_network", "MNetworkClient_CheckServerSilence", GAME_MEMBER(MNetworkClient_CheckServerSilence)},
-    {0x785170, "auto_network", "MNetworkClient_ClearHostLists", GAME_MEMBER(MNetworkClient_ClearHostLists)},
-    {0x785330, "auto_network", "MNetworkClient_ClearHostsAndBeginLanSearch", GAME_MEMBER(MNetworkClient_ClearHostsAndBeginLanSearch)},
-    {0x7853F0, "auto_network", "function_7853F0", GAME_STDCALL(function_7853F0)},
-    {0x785790, "auto_network", "MNetwork_QueueIncomingPeer", GAME_MEMBER(MNetwork_QueueIncomingPeer)},
-    {0x7857F0, "auto_network", "MNetwork_QueuePeerRemoval", GAME_MEMBER(MNetwork_QueuePeerRemoval)},
-    {0x7858C0, "auto_network", "MNetwork_ReceivePacket", GAME_MEMBER(MNetwork_ReceivePacket)},
-    {0x785B80, "auto_network", "MNetworkClient_Construct", GAME_MEMBER(MNetworkClient_Construct)},
-    {0x785C10, "auto_network", "MNetwork_AppendPeer", GAME_MEMBER(MNetwork_AppendPeer)},
-    {0x785CC0, "auto_network", "MNetworkClient_MergePendingHosts", GAME_MEMBER(MNetworkClient_MergePendingHosts)},
-    {0x785EE0, "auto_network", "MNetworkClient_PushPendingHost", GAME_MEMBER(MNetworkClient_PushPendingHost)},
+    {EXE_ROW(fn::network::BSP_MNetwork_Construct), "auto_network", "MNetwork_Construct", GAME_MEMBER(MNetwork_Construct)},
+    {EXE_ROW(fn::network::BSP_MNetworkClient_CheckServerSilence), "auto_network", "MNetworkClient_CheckServerSilence", GAME_MEMBER(MNetworkClient_CheckServerSilence)},
+    {EXE_ROW(fn::network::BSP_MNetworkClient_ClearHostLists), "auto_network", "MNetworkClient_ClearHostLists", GAME_MEMBER(MNetworkClient_ClearHostLists)},
+    {EXE_ROW(fn::network::BSP_MNetworkClient_ClearHostsAndBeginLanSearch), "auto_network", "MNetworkClient_ClearHostsAndBeginLanSearch", GAME_MEMBER(MNetworkClient_ClearHostsAndBeginLanSearch)},
+    {EXE_ROW(fn::network::function_7853F0), "auto_network", "function_7853F0", GAME_STDCALL(function_7853F0)},
+    {EXE_ROW(fn::network::BSP_MNetwork_QueueIncomingPeer), "auto_network", "MNetwork_QueueIncomingPeer", GAME_MEMBER(MNetwork_QueueIncomingPeer)},
+    {EXE_ROW(fn::network::BSP_MNetwork_QueuePeerRemoval), "auto_network", "MNetwork_QueuePeerRemoval", GAME_MEMBER(MNetwork_QueuePeerRemoval)},
+    {EXE_ROW(fn::network::BSP_MNetwork_ReceivePacket), "auto_network", "MNetwork_ReceivePacket", GAME_MEMBER(MNetwork_ReceivePacket)},
+    {EXE_ROW(fn::network::BSP_MNetworkClient_Construct), "auto_network", "MNetworkClient_Construct", GAME_MEMBER(MNetworkClient_Construct)},
+    {EXE_ROW(fn::network::BSP_MNetwork_AppendPeer), "auto_network", "MNetwork_AppendPeer", GAME_MEMBER(MNetwork_AppendPeer)},
+    {EXE_ROW(fn::network::BSP_MNetworkClient_MergePendingHosts), "auto_network", "MNetworkClient_MergePendingHosts", GAME_MEMBER(MNetworkClient_MergePendingHosts)},
+    {EXE_ROW(fn::network::BSP_MNetworkClient_PushPendingHost), "auto_network", "MNetworkClient_PushPendingHost", GAME_MEMBER(MNetworkClient_PushPendingHost)},
 };
 extern "C" const x32::Fn k3a_00785170 = GAME_MEMBER(MNetworkClient_ClearHostLists); extern "C" void k3_00785170(x32::Cpu& c) { k3a_00785170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00785790 = GAME_MEMBER(MNetwork_QueueIncomingPeer); extern "C" void k3_00785790(x32::Cpu& c) { k3a_00785790(c); }   // K3 direct target

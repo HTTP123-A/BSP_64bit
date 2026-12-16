@@ -60,7 +60,7 @@ void TacticalLibraryScreen_SelectOrderOfBattleSide(TacticalLibraryScreen* self, 
 }
 
 x32::Rep rows[] = {
-    {0x511BF0, "auto_menu", "TacticalLibraryScreen_SelectOrderOfBattleSide", GAME_MEMBER(TacticalLibraryScreen_SelectOrderOfBattleSide)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_SelectOrderOfBattleSid), "auto_menu", "TacticalLibraryScreen_SelectOrderOfBattleSide", GAME_MEMBER(TacticalLibraryScreen_SelectOrderOfBattleSide)},
 };
 extern "C" const x32::Fn k3a_00511BF0 = GAME_MEMBER(TacticalLibraryScreen_SelectOrderOfBattleSide); extern "C" void k3_00511BF0(x32::Cpu& c) { k3a_00511BF0(c); }   // K3 direct target
 const bool installed = install(rows);

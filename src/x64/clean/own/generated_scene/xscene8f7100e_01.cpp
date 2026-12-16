@@ -14,7 +14,7 @@ void PropTreeLibrary_LoadFolder(PropTreeLibrary* self, s32 extra, s32 arg1) {
 void enter_8F7100(Cpu& c) { enterPrivate(c, 1, [&] { return PropTreeLibrary_LoadFolder(incoming<PropTreeLibrary*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x8F7100, "auto_scene", "PropTreeLibrary_LoadFolder", enter_8F7100},
+    {s32(game::exe::fn::other::BSP_PropTreeLibrary_LoadFolder), "auto_scene", "PropTreeLibrary_LoadFolder", enter_8F7100},
 };
 const bool installed = install(rows);
 }  // namespace

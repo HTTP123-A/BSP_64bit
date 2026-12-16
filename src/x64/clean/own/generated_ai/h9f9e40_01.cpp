@@ -16,7 +16,7 @@ void PilotBot_CommandHeadingToPoint(PilotBot* self, Vec3* to) {
 }
 
 x32::Rep rows[] = {
-    {0x9F9E40, "auto_ai", "PilotBot_CommandHeadingToPoint", GAME_MEMBER(PilotBot_CommandHeadingToPoint)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_CommandHeadingToPoint), "auto_ai", "PilotBot_CommandHeadingToPoint", GAME_MEMBER(PilotBot_CommandHeadingToPoint)},
 };
 extern "C" const x32::Fn k3a_009F9E40 = GAME_MEMBER(PilotBot_CommandHeadingToPoint); extern "C" void k3_009F9E40(x32::Cpu& c) { k3a_009F9E40(c); }   // K3 direct target
 const bool installed = install(rows);

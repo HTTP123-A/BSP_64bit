@@ -14,7 +14,7 @@ void Landscape_TickTerrain(Landscape* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x880000, "auto_scene", "Landscape_TickTerrain", GAME_MEMBER(Landscape_TickTerrain)},
+    {EXE_ROW(fn::scene::Landscape_TickTerrain), "auto_scene", "Landscape_TickTerrain", GAME_MEMBER(Landscape_TickTerrain)},
 };
 const bool installed = install(rows);
 }  // namespace

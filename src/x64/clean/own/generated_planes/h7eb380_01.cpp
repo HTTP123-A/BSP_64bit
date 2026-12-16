@@ -196,7 +196,7 @@ void PlaneFxComponent_Step(PlaneFxComponent* self, float seconds) {
 }
 
 x32::Rep rows[] = {
-    {0x7EB380, "auto_planes", "PlaneFxComponent_Step", GAME_MEMBER(PlaneFxComponent_Step)},
+    {EXE_ROW(fn::planes::stepEffects), "auto_planes", "PlaneFxComponent_Step", GAME_MEMBER(PlaneFxComponent_Step)},
 };
 const bool installed = install(rows);
 }  // namespace

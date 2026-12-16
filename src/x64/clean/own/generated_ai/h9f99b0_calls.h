@@ -4,6 +4,6 @@
 namespace game::h9f99b0 {
 
 namespace exe {
-inline bool Unit_UsesSmallTurnRollLimit(Word self) { return call<bool>(0x47B880, self); }
+inline bool Unit_UsesSmallTurnRollLimit(Word self) { return call<bool>(game::exe::fn::planes::turnsWell, self); }
 }
 }

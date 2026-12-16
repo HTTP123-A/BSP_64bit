@@ -7,6 +7,6 @@
 namespace game::xphysicscd9240_lc3 {
 
 namespace exe {
-inline s32 Mit_PoolAllocator_532_128_DestroyGlobal() { return callVia<s32>(k3_00407D70, 0x407D70, 0); }
+inline s32 Mit_PoolAllocator_532_128_DestroyGlobal() { return callVia<s32>(k3_00407D70, game::exe::fn::other::Mit_PoolAllocator_532_128_DestroyGlobal_00407D70, 0); }
 }
 }

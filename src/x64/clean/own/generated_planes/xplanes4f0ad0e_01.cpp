@@ -252,18 +252,18 @@ void HudPlaneScreen_UpdatePayloadIcon(HudPlaneScreen* self) {
 void enter_4F0AD0(Cpu& c) { enterPrivate(c, 4, [&] { return SceneUnit_CreatePlaneSquadronGen(incoming<s32>(c.edx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<ScenePropertyBag*>(c, 2), incomingArgument<u32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x4F0AD0, "auto_planes", "SceneUnit_CreatePlaneSquadronGen", enter_4F0AD0},
-    {0x5176F0, "auto_planes", "AirfieldCamera_Construct", GAME_MEMBER(AirfieldCamera_Construct)},
-    {0x519520, "auto_planes", "PlanePilotView_BuildPlayerCommand", GAME_MEMBER(PlanePilotView_BuildPlayerCommand)},
-    {0x6049F0, "auto_planes", "Plane_GetGroundContactOwner", GAME_MEMBER(Plane_GetGroundContactOwner)},
-    {0x604C80, "auto_planes", "HudPlaneScreen_GetPayloadFrame", GAME_MEMBER(HudPlaneScreen_GetPayloadFrame)},
-    {0x604CF0, "auto_planes", "HudPlaneScreen_PulseAlpha", GAME_MEMBER(HudPlaneScreen_PulseAlpha)},
-    {0x604DF0, "auto_planes", "PlaneHudScreen_ReleasePlaneView", GAME_MEMBER(PlaneHudScreen_ReleasePlaneView)},
-    {0x604E70, "auto_planes", "PlaneHudScreen_OnObservedDestroyed", GAME_MEMBER(PlaneHudScreen_OnObservedDestroyed)},
-    {0x604F30, "auto_planes", "PlaneHudScreen_GetCockpitViewFlag", GAME_MEMBER(PlaneHudScreen_GetCockpitViewFlag)},
-    {0x605130, "auto_planes", "PlaneChaseCamera_Construct", GAME_MEMBER(PlaneChaseCamera_Construct)},
-    {0x605180, "auto_planes", "PlaneChaseCamera_GetModeName", GAME_STDCALL(PlaneChaseCamera_GetModeName)},
-    {0x605380, "auto_planes", "HudPlaneScreen_UpdatePayloadIcon", GAME_MEMBER(HudPlaneScreen_UpdatePayloadIcon)},
+    {s32(game::exe::fn::squadron::create), "auto_planes", "SceneUnit_CreatePlaneSquadronGen", enter_4F0AD0},
+    {EXE_ROW(fn::planes::BSP_AirfieldCamera_Construct), "auto_planes", "AirfieldCamera_Construct", GAME_MEMBER(AirfieldCamera_Construct)},
+    {EXE_ROW(fn::planes::BSP_PlanePilotView_BuildPlayerCommand), "auto_planes", "PlanePilotView_BuildPlayerCommand", GAME_MEMBER(PlanePilotView_BuildPlayerCommand)},
+    {EXE_ROW(fn::planes::BSP_Plane_GetGroundContactOwner), "auto_planes", "Plane_GetGroundContactOwner", GAME_MEMBER(Plane_GetGroundContactOwner)},
+    {EXE_ROW(fn::weapons::BSP_HudPlaneScreen_GetPayloadFrame), "auto_planes", "HudPlaneScreen_GetPayloadFrame", GAME_MEMBER(HudPlaneScreen_GetPayloadFrame)},
+    {EXE_ROW(fn::planes::BSP_HudPlaneScreen_PulseAlpha), "auto_planes", "HudPlaneScreen_PulseAlpha", GAME_MEMBER(HudPlaneScreen_PulseAlpha)},
+    {EXE_ROW(fn::planes::BSP_PlaneHudScreen_ReleasePlaneView), "auto_planes", "PlaneHudScreen_ReleasePlaneView", GAME_MEMBER(PlaneHudScreen_ReleasePlaneView)},
+    {EXE_ROW(fn::planes::PlaneHudScreen_OnObservedDestroyed), "auto_planes", "PlaneHudScreen_OnObservedDestroyed", GAME_MEMBER(PlaneHudScreen_OnObservedDestroyed)},
+    {EXE_ROW(fn::planes::BSP_PlaneHudScreen_GetCockpitViewFlag), "auto_planes", "PlaneHudScreen_GetCockpitViewFlag", GAME_MEMBER(PlaneHudScreen_GetCockpitViewFlag)},
+    {EXE_ROW(fn::planes::BSP_PlaneChaseCamera_Construct), "auto_planes", "PlaneChaseCamera_Construct", GAME_MEMBER(PlaneChaseCamera_Construct)},
+    {EXE_ROW(fn::planes::PlaneChaseCamera_GetModeName), "auto_planes", "PlaneChaseCamera_GetModeName", GAME_STDCALL(PlaneChaseCamera_GetModeName)},
+    {EXE_ROW(fn::weapons::BSP_HudPlaneScreen_UpdatePayloadIcon), "auto_planes", "HudPlaneScreen_UpdatePayloadIcon", GAME_MEMBER(HudPlaneScreen_UpdatePayloadIcon)},
 };
 extern "C" const x32::Fn k3a_005176F0 = GAME_MEMBER(AirfieldCamera_Construct); extern "C" void k3_005176F0(x32::Cpu& c) { k3a_005176F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00604CF0 = GAME_MEMBER(HudPlaneScreen_PulseAlpha); extern "C" void k3_00604CF0(x32::Cpu& c) { k3a_00604CF0(c); }   // K3 direct target

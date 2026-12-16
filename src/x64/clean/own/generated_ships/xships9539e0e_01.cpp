@@ -32,7 +32,7 @@ bool ship_spectate_last_catapulted(Object_1* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9539E0, "auto_ships", "ship_spectate_last_catapulted", GAME_MEMBER(ship_spectate_last_catapulted)},
+    {EXE_ROW(fn::ships::ship_spectate_last_catapulted_009539e0), "auto_ships", "ship_spectate_last_catapulted", GAME_MEMBER(ship_spectate_last_catapulted)},
 };
 extern "C" const x32::Fn k3a_009539E0 = GAME_MEMBER(ship_spectate_last_catapulted); extern "C" void k3_009539E0(x32::Cpu& c) { k3a_009539E0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -22,7 +22,7 @@ void ScriptEntity_Destruct(ScriptEntity* self, s32 extra) {
 void enter_928920(Cpu& c) { enterPrivate(c, 0, [&] { return ScriptEntity_Destruct(incoming<ScriptEntity*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x928920, "auto_script", "ScriptEntity_Destruct", enter_928920},
+    {s32(game::exe::fn::script::BSP_ScriptEntity_Destruct), "auto_script", "ScriptEntity_Destruct", enter_928920},
 };
 const bool installed = install(rows);
 }  // namespace

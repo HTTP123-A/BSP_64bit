@@ -11,7 +11,7 @@ s32 HudSupportManager_UnitSlotKind(s32 it, Object_1* host) {
 }
 
 x32::Rep rows[] = {
-    {0x65A4D0, "auto_menu", "HudSupportManager_UnitSlotKind", GAME_STDCALL(HudSupportManager_UnitSlotKind)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_UnitSlotKind), "auto_menu", "HudSupportManager_UnitSlotKind", GAME_STDCALL(HudSupportManager_UnitSlotKind)},
 };
 const bool installed = install(rows);
 }  // namespace

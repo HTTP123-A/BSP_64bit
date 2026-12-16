@@ -6,17 +6,17 @@ namespace game::xscenece0e40_lc3 {
 namespace {
 // CE0E40
 s32 MeshObjectPool_DestroyStatic() {
-    return exe::MeshObjectPool_Destroy(0x108FFF8u);
+    return exe::MeshObjectPool_Destroy(game::exe::var::scene::meshPool);
 }
 
 // CE0E50
 s32 NativeModelPool_StaticDestroy() {
-    return exe::NativeModelPool_Destroy(0x1090054u);
+    return exe::NativeModelPool_Destroy(game::exe::var::scene::modelPool);
 }
 
 x32::Rep rows[] = {
-    {0xCE0E40, "lanec_scene", "MeshObjectPool_DestroyStatic", GAME_STDCALL(MeshObjectPool_DestroyStatic)},
-    {0xCE0E50, "lanec_scene", "NativeModelPool_StaticDestroy", GAME_STDCALL(NativeModelPool_StaticDestroy)},
+    {EXE_ROW(fn::models::BSP_MeshObjectPool_DestroyStatic), "lanec_scene", "MeshObjectPool_DestroyStatic", GAME_STDCALL(MeshObjectPool_DestroyStatic)},
+    {EXE_ROW(fn::models::BSP_NativeModelPool_StaticDestroy), "lanec_scene", "NativeModelPool_StaticDestroy", GAME_STDCALL(NativeModelPool_StaticDestroy)},
 };
 const bool installed = install(rows);
 }  // namespace

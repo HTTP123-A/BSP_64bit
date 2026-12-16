@@ -64,7 +64,7 @@ void MainMenu_StartTitleMusic() {
         construct = exe::SoundStream_Construct(allocate2, string.length, string.characters, at<s32>(&string, 8));
     }
     g_E198AC->soundStream_50.address = addressOf(construct);
-    exe::NativeString_Assign(&string2, 0xE19504u);
+    exe::NativeString_Assign(&string2, game::exe::var::data::data_E19504);
     exe::SoundStream_Start(g_E198AC->soundStream_50, &string2);
     string2.destroy();
     exe::SoundStream_SetGain(g_E198AC->soundStream_50, g_F889A8);
@@ -72,8 +72,8 @@ void MainMenu_StartTitleMusic() {
 }
 
 x32::Rep rows[] = {
-    {0x4ED690, "auto_sound", "SceneRecord_ReadMusicAndAmbience", GAME_REGISTERS(SceneRecord_ReadMusicAndAmbience)},
-    {0x5884A0, "auto_sound", "MainMenu_StartTitleMusic", GAME_STDCALL(MainMenu_StartTitleMusic)},
+    {EXE_ROW(fn::sound::BSP_SceneRecord_ReadMusicAndAmbience), "auto_sound", "SceneRecord_ReadMusicAndAmbience", GAME_REGISTERS(SceneRecord_ReadMusicAndAmbience)},
+    {EXE_ROW(fn::mainMenu::startTitleMusic), "auto_sound", "MainMenu_StartTitleMusic", GAME_STDCALL(MainMenu_StartTitleMusic)},
 };
 extern "C" const x32::Fn k3a_004ED690 = GAME_REGISTERS(SceneRecord_ReadMusicAndAmbience); extern "C" void k3_004ED690(x32::Cpu& c) { k3a_004ED690(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -150,7 +150,7 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                                 }
                                 else {
                                     exe::NativeString_Assign(advance(&string4, 8), kText_x_ingame_selector_torpedo);
-                                    auto* assign3 = exe::NativeString_Assign(&string, 0xce3a70);
+                                    auto* assign3 = exe::NativeString_Assign(&string, s32(game::exe::var::strings::dot));
                                     assign2 = exe::NativeString_Concat(exe::NativeString_ConcatInt(assign3, &string2, exe::Unit_TorpedoStockTotal(unit2)), &string3, advance(&string4, 8));
                                     assign = pointer<String>(0xF);
                                 }
@@ -217,7 +217,7 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                             if (yes) {
                                 if (exe::WeaponController_HasGeneralBombOrdnance(planes, 0)) {
                                     exe::NativeString_Assign(advance(&string4, 8), kText_x_ingame_selector_bomb);
-                                    assign = exe::NativeString_Assign(&string2, 0xce3a70);
+                                    assign = exe::NativeString_Assign(&string2, s32(game::exe::var::strings::dot));
                                     exe::NativeString_AssignHeader(advance(&string4, 16), exe::NativeString_Concat(exe::NativeString_ConcatInt(assign, &string3, exe::Unit_CountRemainingOrdnanceRounds(planes)), &string4, advance(&string4, 8)));
                                     exe::NativeString_DestroyStorage(&string4);
                                     exe::NativeString_DestroyStorage(&string3);
@@ -227,7 +227,7 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                                 }
                                 if (exe::WeaponController_HasTorpedoOrdnance(planes, 0)) {
                                     exe::NativeString_Assign(advance(&string4, 8), kText_x_ingame_selector_torpedo);
-                                    auto* assign4 = exe::NativeString_Assign(&string2, 0xce3a70);
+                                    auto* assign4 = exe::NativeString_Assign(&string2, s32(game::exe::var::strings::dot));
                                     auto* concatInt = exe::NativeString_ConcatInt(assign4, &string3, exe::Unit_CountRemainingOrdnanceRounds(planes));
                                     assign = pointer<String>((addressOf(assign4) & 0xFFFFFF00u) | 7);
                                     exe::NativeString_AssignHeader(advance(&string4, 16), exe::NativeString_Concat(concatInt, &string4, advance(&string4, 8)));
@@ -239,7 +239,7 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                                 }
                                 if (exe::WeaponController_HasDepthChargeOrdnance(planes, 0)) {
                                     exe::NativeString_Assign(advance(&string4, 8), kText_x_ingame_selector_depthcharge);
-                                    auto* assign5 = exe::NativeString_Assign(&string2, 0xce3a70);
+                                    auto* assign5 = exe::NativeString_Assign(&string2, s32(game::exe::var::strings::dot));
                                     auto* concatInt2 = exe::NativeString_ConcatInt(assign5, &string3, exe::Unit_CountRemainingOrdnanceRounds(planes));
                                     assign = pointer<String>((addressOf(assign5) & 0xFFFFFF00u) | 0xBu);
                                     exe::NativeString_AssignHeader(advance(&string4, 16), exe::NativeString_Concat(concatInt2, &string4, advance(&string4, 8)));
@@ -251,7 +251,7 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                                 }
                                 if (exe::WeaponController_HasRocketKind33(planes, 0)) {
                                     exe::NativeString_Assign(advance(&string4, 8), kText_x_ingame_selector_rocket);
-                                    assign = exe::NativeString_Assign(&string2, 0xce3a70);
+                                    assign = exe::NativeString_Assign(&string2, s32(game::exe::var::strings::dot));
                                     exe::NativeString_AssignHeader(advance(&string4, 16), exe::NativeString_Concat(exe::NativeString_ConcatInt(assign, &string3, exe::Plane_RocketRoundCount(planes)), &string4, advance(&string4, 8)));
                                     exe::NativeString_DestroyStorage(&string4);
                                     exe::NativeString_DestroyStorage(&string3);
@@ -261,7 +261,7 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                                 }
                             }
                             if (planes->hasMachineGun == 0) {
-                                exe::NativeString_AssignCString(advance(&string4, 16), 0xce3a70);
+                                exe::NativeString_AssignCString(advance(&string4, 16), s32(game::exe::var::strings::dot));
                                 assign = nullptr;
                                 leave = true;
                                 leave2 = true;
@@ -335,18 +335,18 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                     if (currentCommand == 0) {
                         value3 = 0;
                     }
-                    else if (currentCommand != 0xe08f10 && currentCommand != 0xe08f18 && currentCommand != 0xe08f20 && currentCommand != 0xe08f28 && currentCommand != 0xe08f38 && currentCommand != 0xe08f40 && currentCommand != 0xe08f48 && currentCommand != 0xe08f50 && currentCommand != 0xe08f30 && currentCommand != 0xe08f58) {
-                        if (currentCommand != 0xe08f60 && currentCommand != 0xe08f68) {
-                            if (currentCommand == 0xe08f70) {
+                    else if (currentCommand != game::exe::var::data::orderRecords && currentCommand != game::exe::var::ai::withValue && currentCommand != game::exe::var::ai::cmdBomb && currentCommand != game::exe::var::ai::cmdBombDive && currentCommand != game::exe::var::ai::captureAttack && currentCommand != game::exe::var::script::setTurnsValue && currentCommand != game::exe::var::ai::withValue3 && currentCommand != game::exe::var::ai::withValue2 && currentCommand != game::exe::var::ai::cmdBombKamikaze && currentCommand != game::exe::var::ai::land) {
+                        if (currentCommand != game::exe::var::data::data_E08F60 && currentCommand != game::exe::var::ai::moveOrder) {
+                            if (currentCommand == game::exe::var::script::setTurnsValue2) {
                                 value3 = 2;
                                 break;
                             }
-                            if (currentCommand == 0xe08f78) {
+                            if (currentCommand == game::exe::var::attackMoveOrder) {
                                 value3 = 3;
                                 break;
                             }
-                            if (currentCommand != 0xe08f80) {
-                                if (currentCommand != 0xe08f88 && currentCommand != 0xe08f90 && currentCommand == 0xe08fa0) {
+                            if (currentCommand != game::exe::var::ai::followPath) {
+                                if (currentCommand != game::exe::var::ai::patrol && currentCommand != game::exe::var::ai::returnToMap && currentCommand == game::exe::var::ship::moveCommand) {
                                     value3 = 4;
                                     break;
                                 }
@@ -483,8 +483,8 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x639230, "auto_menu", "HudColourIconSet_ShowForKind", GAME_MEMBER(HudColourIconSet_ShowForKind)},
-    {0x648C20, "auto_menu", "InGameHudRootScreen_UpdateUnitRowWidgets", GAME_MEMBER(InGameHudRootScreen_UpdateUnitRowWidgets)},
+    {EXE_ROW(fn::hud::showArrow), "auto_menu", "HudColourIconSet_ShowForKind", GAME_MEMBER(HudColourIconSet_ShowForKind)},
+    {EXE_ROW(fn::menu::InGameHudRootScreen_UpdateUnitRowWidgets), "auto_menu", "InGameHudRootScreen_UpdateUnitRowWidgets", GAME_MEMBER(InGameHudRootScreen_UpdateUnitRowWidgets)},
 };
 const bool installed = install(rows);
 }  // namespace

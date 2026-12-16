@@ -1,6 +1,7 @@
 // xrenderb5b650_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb5b650_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb5b650 {
 namespace {
@@ -51,9 +52,10 @@ s32 ShaderConstant_GetSecondDimension(ShaderConstant* self) {
 void enter_B5B650(Cpu& c) { enterPrivate(c, 0, [&] { return MshdLayer_Destruct(incoming<MshdLayer*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0xB5B650, "lanec_render", "MshdLayer_Destruct", enter_B5B650},
-    {0xB5B840, "lanec_render", "ShaderConstant_GetSecondDimension", GAME_MEMBER(ShaderConstant_GetSecondDimension)},
+    {s32(game::exe::fn::other::BSP_MshdLayer_Destruct), "lanec_render", "MshdLayer_Destruct", enter_B5B650},
+    {EXE_ROW(fn::render::BSP_ShaderConstant_GetSecondDimension), "lanec_render", "ShaderConstant_GetSecondDimension", GAME_MEMBER(ShaderConstant_GetSecondDimension)},
 };
+extern "C" const x32::Fn k3a_00B5B840 = GAME_MEMBER(ShaderConstant_GetSecondDimension); extern "C" void k3_00B5B840(x32::Cpu& c) { k3a_00B5B840(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

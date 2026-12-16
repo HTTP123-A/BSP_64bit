@@ -22,7 +22,7 @@ BotStateRocketGoAway* BotStateRocketGoAway_Construct(BotStateRocketGoAway* self,
     self->field_3C = exe::Random_UniformFloatRange(1, 0, 5.0f);
     self->field_40 = 1.0f;
     self->field_44 = -exe::Random_UniformFloatRange(1, 0, 1.0f);
-    self->field_18 = exe::Random_UniformFloatRange(1, 0x3e99999a, 0x3f666666);
+    self->field_18 = exe::Random_UniformFloatRange(1, s32(floatBits(0.3f)), s32(floatBits(0.9f)));
     self->field_4C = 1e+03f;
     return self;
 }
@@ -180,18 +180,18 @@ void enter_7B65E0(Cpu& c) { enterPrivate(c, 0, [&] { return LandMoveToState_Dest
 void enter_7B6630(Cpu& c) { enterPrivate(c, 0, [&] { return LandFollowState_Destroy(incoming<LandFollowState*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x7B5780, "auto_ai", "BotStateRocketGoAway_Construct", GAME_MEMBER(BotStateRocketGoAway_Construct)},
-    {0x7B59D0, "auto_ai", "BotStateRocketGoAway_ReplanPitch", GAME_MEMBER(BotStateRocketGoAway_ReplanPitch)},
-    {0x7B5AF0, "auto_ai", "BotStateRocketGoAway_ReplanBank", GAME_MEMBER(BotStateRocketGoAway_ReplanBank)},
-    {0x7B5C70, "auto_ai", "BotCondition_ConstructBase", GAME_MEMBER(BotCondition_ConstructBase)},
-    {0x7B5CD0, "auto_ai", "BotCondition_DeletingDtor", GAME_MEMBER(BotCondition_DeletingDtor)},
-    {0x7B5D30, "auto_ai", "BotCondition_PointOffNose_Construct", GAME_MEMBER(BotCondition_PointOffNose_Construct)},
-    {0x7B5DC0, "auto_ai", "BotCondition_PointOffNose_DeletingDtor", GAME_MEMBER(BotCondition_PointOffNose_DeletingDtor)},
-    {0x7B5E20, "auto_ai", "BotCondition_PointDistance_Construct", GAME_MEMBER(BotCondition_PointDistance_Construct)},
-    {0x7B5EB0, "auto_ai", "BotCondition_PointDistance_DeletingDtor", GAME_MEMBER(BotCondition_PointDistance_DeletingDtor)},
-    {0x7B65E0, "auto_ai", "LandMoveToState_Destroy", enter_7B65E0},
-    {0x7B6630, "auto_ai", "LandFollowState_Destroy", enter_7B6630},
-    {0x7B6830, "auto_ai", "BotApproachRocket_Construct", GAME_MEMBER(BotApproachRocket_Construct)},
+    {EXE_ROW(fn::weapons::BSP_BotStateRocketGoAway_Construct), "auto_ai", "BotStateRocketGoAway_Construct", GAME_MEMBER(BotStateRocketGoAway_Construct)},
+    {EXE_ROW(fn::weapons::BSP_BotStateRocketGoAway_ReplanPitch), "auto_ai", "BotStateRocketGoAway_ReplanPitch", GAME_MEMBER(BotStateRocketGoAway_ReplanPitch)},
+    {EXE_ROW(fn::weapons::BSP_BotStateRocketGoAway_ReplanBank), "auto_ai", "BotStateRocketGoAway_ReplanBank", GAME_MEMBER(BotStateRocketGoAway_ReplanBank)},
+    {EXE_ROW(fn::other::BSP_BotCondition_ConstructBase), "auto_ai", "BotCondition_ConstructBase", GAME_MEMBER(BotCondition_ConstructBase)},
+    {EXE_ROW(fn::ai::BotCondition_DeletingDtor), "auto_ai", "BotCondition_DeletingDtor", GAME_MEMBER(BotCondition_DeletingDtor)},
+    {EXE_ROW(fn::other::BSP_BotCondition_PointOffNose_Construct), "auto_ai", "BotCondition_PointOffNose_Construct", GAME_MEMBER(BotCondition_PointOffNose_Construct)},
+    {EXE_ROW(fn::ai::BotCondition_PointOffNose_DeletingDtor), "auto_ai", "BotCondition_PointOffNose_DeletingDtor", GAME_MEMBER(BotCondition_PointOffNose_DeletingDtor)},
+    {EXE_ROW(fn::other::BSP_BotCondition_PointDistance_Construct), "auto_ai", "BotCondition_PointDistance_Construct", GAME_MEMBER(BotCondition_PointDistance_Construct)},
+    {EXE_ROW(fn::ai::BotCondition_PointDistance_DeletingDtor), "auto_ai", "BotCondition_PointDistance_DeletingDtor", GAME_MEMBER(BotCondition_PointDistance_DeletingDtor)},
+    {s32(game::exe::fn::other::BSP_LandMoveToState_Destroy), "auto_ai", "LandMoveToState_Destroy", enter_7B65E0},
+    {s32(game::exe::fn::other::BSP_LandFollowState_Destroy), "auto_ai", "LandFollowState_Destroy", enter_7B6630},
+    {EXE_ROW(fn::weapons::BSP_BotApproachRocket_Construct), "auto_ai", "BotApproachRocket_Construct", GAME_MEMBER(BotApproachRocket_Construct)},
 };
 extern "C" const x32::Fn k3a_007B5780 = GAME_MEMBER(BotStateRocketGoAway_Construct); extern "C" void k3_007B5780(x32::Cpu& c) { k3a_007B5780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B59D0 = GAME_MEMBER(BotStateRocketGoAway_ReplanPitch); extern "C" void k3_007B59D0(x32::Cpu& c) { k3a_007B59D0(c); }   // K3 direct target

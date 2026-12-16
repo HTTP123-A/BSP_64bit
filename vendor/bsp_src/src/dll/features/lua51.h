@@ -42,6 +42,6 @@ inline const auto checkstack = reinterpret_cast<int(__fastcall*)(State*, int)>(0
 inline const auto rawequal = reinterpret_cast<int(__fastcall*)(State*, int, int)>(0xA67680);   // 2x index2adr 0xA67230, luaO_nilobject 0xD583A0 -> 0, luaO_rawequalObj 0xA6BAD0, ret 4; next fn lua_equal 0xA676C0 (luaV_equalval)
 constexpr int kFunctionType = 6;
 // luaL_register(L, libname, l) = 0xA6AA00: push ebp / mov ebp,esp / mov eax,[ebp+8] / push 0 / push eax / call luaI_openlib / ret 4
-constexpr uintptr_t kLuaLRegister = 0xA6AA00;
+constexpr uintptr_t kLuaLRegister = ::game::exe::fn::other::luaLRegister;
 constexpr uint8_t kLuaLRegisterOrig[6] = {0x55, 0x8B, 0xEC, 0x8B, 0x45, 0x08};
 }  // namespace ultra::lua

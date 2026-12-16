@@ -93,10 +93,10 @@ void ShipAi_DebugDrawStateLabel(ShipAi* self, s32 arg1, s32 arg2) {
             exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters3, length3 + 1, 1);
         }
     }
-    const s32 value = characters != 0 ? characters : 0xf8a718;
+    const s32 value = characters != 0 ? characters : s32(game::exe::var::data::data_F8A718);
     exe::DiagnosticPrintf(g_E188A8, float(arg1), float(arg2), kText_s, value);
     if (!(g_F8A714 & 1)) {
-        global<u32>(0xF8A714) |= 1;
+        global<u32>(game::exe::var::data::data_F8A714) |= 1;
         g_F8A708 = 0.5f;
         g_F8A704 = 1.0f;
         g_F8A70C = 0.0f;
@@ -108,7 +108,7 @@ void ShipAi_DebugDrawStateLabel(ShipAi* self, s32 arg1, s32 arg2) {
     at<float>(&string2, 8) = pointer<Object_5>(value2)->field_B34;
     const s32 value_AA8 = pointer<Object_5>(value2)->field_AA8;
     if (pointer<EntityPose>(value_AA8)->worldValid == 0) exe::EntityPose_RefreshWorld(value_AA8, value2);
-    exe::DebugDraw_ArrowRgbaFloatsOneColour(value_AA8 + 252, &string2, global<s32>(0xF8A704), global<s32>(0xF8A708), global<s32>(0xF8A70C), global<s32>(0xF8A710));
+    exe::DebugDraw_ArrowRgbaFloatsOneColour(value_AA8 + 252, &string2, global<s32>(game::exe::var::data::data_F8A704), global<s32>(game::exe::var::data::data_F8A708), global<s32>(game::exe::var::data::data_F8A70C), global<s32>(game::exe::var::data::data_F8A710));
     callVirtual(self->shipAi_1508.get(), 6 /* DebugDrawNoOp */, {arg1, arg2});
     if (characters != 0) {
         const s32 value3 = string.length + 1;
@@ -154,7 +154,7 @@ void function_9E8D50() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -1061,18 +1061,18 @@ void ShipAiPathSearch_Tick(ShipAiPathSearch* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x9E8450, "auto_ai", "ShipAi_AttackMoveConstruct", GAME_MEMBER(ShipAi_AttackMoveConstruct)},
-    {0x9E8900, "auto_ai", "ShipAi_DebugDrawStateLabel", GAME_MEMBER(ShipAi_DebugDrawStateLabel)},
-    {0x9E8C10, "auto_ai", "ShipAiBrain_Destruct", GAME_MEMBER(ShipAiBrain_Destruct)},
-    {0x9E8CD0, "auto_ai", "function_9E8CD0", GAME_MEMBER(function_9E8CD0)},
-    {0x9E8D50, "auto_ai", "function_9E8D50", GAME_STDCALL(function_9E8D50)},
-    {0x9EAAD0, "auto_ai", "ShipAiSubAttack_DebugText", GAME_MEMBER(ShipAiSubAttack_DebugText)},
-    {0x9EACA0, "auto_ai", "ShipAi_ContactTrackConstruct_Provisional", GAME_MEMBER(ShipAi_ContactTrackConstruct_Provisional)},
-    {0x9EAE20, "auto_ai", "ShipAi_NeighbourNearBoxRefresh", GAME_MEMBER(ShipAi_NeighbourNearBoxRefresh)},
-    {0x9EAFC0, "auto_ai", "ShipAi_NeighbourAvoidBoxRefresh", GAME_MEMBER(ShipAi_NeighbourAvoidBoxRefresh)},
-    {0x9EB660, "auto_ai", "ShipAi_ScanObstacleSector", GAME_MEMBER(ShipAi_ScanObstacleSector)},
-    {0x9EC280, "auto_ai", "ShipAiPathSearch_CostGraph", GAME_MEMBER(ShipAiPathSearch_CostGraph)},
-    {0x9EC680, "auto_ai", "ShipAiPathSearch_Tick", GAME_MEMBER(ShipAiPathSearch_Tick)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_AttackMoveConstruct), "auto_ai", "ShipAi_AttackMoveConstruct", GAME_MEMBER(ShipAi_AttackMoveConstruct)},
+    {EXE_ROW(fn::ai::ShipAi_DebugDrawStateLabel), "auto_ai", "ShipAi_DebugDrawStateLabel", GAME_MEMBER(ShipAi_DebugDrawStateLabel)},
+    {EXE_ROW(fn::ships::BSP_ShipAiBrain_Destruct), "auto_ai", "ShipAiBrain_Destruct", GAME_MEMBER(ShipAiBrain_Destruct)},
+    {EXE_ROW(fn::ai::function_9E8CD0), "auto_ai", "function_9E8CD0", GAME_MEMBER(function_9E8CD0)},
+    {EXE_ROW(fn::ai::function_9E8D50), "auto_ai", "function_9E8D50", GAME_STDCALL(function_9E8D50)},
+    {EXE_ROW(fn::ai::ShipAiSubAttack_DebugText), "auto_ai", "ShipAiSubAttack_DebugText", GAME_MEMBER(ShipAiSubAttack_DebugText)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ContactTrackConstruct_Provisional), "auto_ai", "ShipAi_ContactTrackConstruct_Provisional", GAME_MEMBER(ShipAi_ContactTrackConstruct_Provisional)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_NeighbourNearBoxRefresh), "auto_ai", "ShipAi_NeighbourNearBoxRefresh", GAME_MEMBER(ShipAi_NeighbourNearBoxRefresh)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_NeighbourAvoidBoxRefresh), "auto_ai", "ShipAi_NeighbourAvoidBoxRefresh", GAME_MEMBER(ShipAi_NeighbourAvoidBoxRefresh)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ScanObstacleSector), "auto_ai", "ShipAi_ScanObstacleSector", GAME_MEMBER(ShipAi_ScanObstacleSector)},
+    {EXE_ROW(fn::ships::BSP_ShipAiPathSearch_CostGraph), "auto_ai", "ShipAiPathSearch_CostGraph", GAME_MEMBER(ShipAiPathSearch_CostGraph)},
+    {EXE_ROW(fn::ships::BSP_ShipAiPathSearch_Tick), "auto_ai", "ShipAiPathSearch_Tick", GAME_MEMBER(ShipAiPathSearch_Tick)},
 };
 extern "C" const x32::Fn k3a_009E8C10 = GAME_MEMBER(ShipAiBrain_Destruct); extern "C" void k3_009E8C10(x32::Cpu& c) { k3a_009E8C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009EACA0 = GAME_MEMBER(ShipAi_ContactTrackConstruct_Provisional); extern "C" void k3_009EACA0(x32::Cpu& c) { k3a_009EACA0(c); }   // K3 direct target

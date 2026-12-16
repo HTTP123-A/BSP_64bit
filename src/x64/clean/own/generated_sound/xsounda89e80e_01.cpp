@@ -15,7 +15,7 @@ Vec3* SpatialSoundEvent_GetPosition(SpatialSoundEvent* self, Vec3* to) {
 }
 
 x32::Rep rows[] = {
-    {0xA89E80, "auto_sound", "SpatialSoundEvent_GetPosition", GAME_MEMBER(SpatialSoundEvent_GetPosition)},
+    {EXE_ROW(fn::sound::SpatialSoundEvent_GetPosition), "auto_sound", "SpatialSoundEvent_GetPosition", GAME_MEMBER(SpatialSoundEvent_GetPosition)},
 };
 const bool installed = install(rows);
 }  // namespace

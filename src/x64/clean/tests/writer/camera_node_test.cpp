@@ -43,10 +43,10 @@ void cameras() {
         CameraWorld w(run, r);
         auto* renderer = fresh<u32>(1);
         renderer[0] = noteTable({{2, [](Cpu& c) { notesOfCase += say("clear %d %d %d %X ", argument(c, 1), argument(c, 2), argument(c, 3), x32::m32(argument(c, 4))) + about(floatArgument(c, 5)) + say("%d", argument(c, 6)); leaveStub(c, 6, 0); }}});
-        const u32 old = global<u32>(camera_input::calls::kRenderer);
-        global<u32>(camera_input::calls::kRenderer) = addressOf(renderer);
+        const u32 old = global<u32>(::game::exe::var::mission::renderer);
+        global<u32>(::game::exe::var::mission::renderer) = addressOf(renderer);
         run(0xB700A0, w.camera);
-        global<u32>(camera_input::calls::kRenderer) = old;
+        global<u32>(::game::exe::var::mission::renderer) = old;
         return w.text();
     });
     for (u32 f : {0xB700E0u, 0xB70320u}) check(f == 0xB700E0 ? "lookFromTo" : "lookFromAlong", f, 60, [f](Run& run, Random& r) {

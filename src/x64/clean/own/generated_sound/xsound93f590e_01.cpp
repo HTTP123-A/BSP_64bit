@@ -71,9 +71,9 @@ void array12_resize(Object_1* self, s32 n) {
 }
 
 x32::Rep rows[] = {
-    {0x93F590, "auto_sound", "array12_reserve", GAME_MEMBER(array12_reserve)},
-    {0x93F6E0, "auto_sound", "SoundSampleParameters_Reserve", GAME_MEMBER(SoundSampleParameters_Reserve)},
-    {0x93F840, "auto_sound", "array12_resize", GAME_MEMBER(array12_resize)},
+    {EXE_ROW(fn::other::array12_reserve_0093f590), "auto_sound", "array12_reserve", GAME_MEMBER(array12_reserve)},
+    {EXE_ROW(fn::sound::BSP_SoundSampleParameters_Reserve), "auto_sound", "SoundSampleParameters_Reserve", GAME_MEMBER(SoundSampleParameters_Reserve)},
+    {EXE_ROW(fn::other::array12_resize_0093f840), "auto_sound", "array12_resize", GAME_MEMBER(array12_resize)},
 };
 extern "C" const x32::Fn k3a_0093F590 = GAME_MEMBER(array12_reserve); extern "C" void k3_0093F590(x32::Cpu& c) { k3a_0093F590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093F6E0 = GAME_MEMBER(SoundSampleParameters_Reserve); extern "C" void k3_0093F6E0(x32::Cpu& c) { k3a_0093F6E0(c); }   // K3 direct target

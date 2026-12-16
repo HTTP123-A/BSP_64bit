@@ -52,7 +52,7 @@ void function_441B70(Object_5* self, u32, s32 arg2, u32 arg3, s32 arg4) {
             const s32 value5 = (self->field_8 - value_4) / 20;
             value4 = value5;
         }
-        if (u32(0xccccccc - value4) < arg3) exe::function_4413D0();
+        if (u32(s32(maxItems(20)) - value4) < arg3) exe::function_4413D0();
         s32 value6{};
         if (value_4 == 0) {
             value6 = 0;
@@ -83,7 +83,7 @@ void function_441B70(Object_5* self, u32, s32 arg2, u32 arg3, s32 arg4) {
         }
         else {
             const s32 value13 = value >> 1;
-            auto* bad_alloc_std = u32(0xccccccc - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(20)) - value13) >= value ? pointer<Bad_alloc_std>(s32(value) + value13) : nullptr;
             s32 value14{};
             if (value_4 == 0) {
                 value14 = 0;
@@ -376,18 +376,18 @@ void Game_CallLuaEntryPointForced(Game* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x441A20, "auto_script", "LuaReader_DestroyStackInstance", GAME_MEMBER(LuaReader_DestroyStackInstance)},
-    {0x441B20, "auto_script", "function_441B20", GAME_MEMBER(function_441B20)},
-    {0x441B70, "auto_script", "function_441B70", GAME_MEMBER(function_441B70)},
-    {0x4426C0, "auto_script", "DeviceEntity_PlaceInWorldLua", GAME_MEMBER(DeviceEntity_PlaceInWorldLua)},
-    {0x4439B0, "auto_script", "TimeOfDay_SetHoursMinutesSecondsMs", GAME_MEMBER(TimeOfDay_SetHoursMinutesSecondsMs)},
-    {0x443A30, "auto_script", "TimeOfDay_SplitClock", GAME_MEMBER(TimeOfDay_SplitClock)},
-    {0x450750, "auto_script", "DialogRegistry_CollectActiveIds", GAME_MEMBER(DialogRegistry_CollectActiveIds)},
-    {0x452A50, "auto_script", "DepthOfField_SetRange", GAME_MEMBER(DepthOfField_SetRange)},
-    {0x454EF0, "auto_script", "ShakeChannel_Evaluate", GAME_MEMBER(ShakeChannel_Evaluate)},
-    {0x4569E0, "auto_script", "ShakeList_Evaluate", GAME_MEMBER(ShakeList_Evaluate)},
-    {0x45F440, "auto_script", "Game_CallLuaEntryPointThreadSafe", GAME_MEMBER(Game_CallLuaEntryPointThreadSafe)},
-    {0x45F520, "auto_script", "Game_CallLuaEntryPointForced", GAME_MEMBER(Game_CallLuaEntryPointForced)},
+    {EXE_ROW(fn::saved::endReader), "auto_script", "LuaReader_DestroyStackInstance", GAME_MEMBER(LuaReader_DestroyStackInstance)},
+    {EXE_ROW(fn::script::fn_441B20), "auto_script", "function_441B20", GAME_MEMBER(function_441B20)},
+    {EXE_ROW(fn::script::function_441B70), "auto_script", "function_441B70", GAME_MEMBER(function_441B70)},
+    {EXE_ROW(fn::device::place), "auto_script", "DeviceEntity_PlaceInWorldLua", GAME_MEMBER(DeviceEntity_PlaceInWorldLua)},
+    {EXE_ROW(fn::timeOfDay::setHoursMinutesSecondsMs), "auto_script", "TimeOfDay_SetHoursMinutesSecondsMs", GAME_MEMBER(TimeOfDay_SetHoursMinutesSecondsMs)},
+    {EXE_ROW(fn::timeOfDay::splitClock), "auto_script", "TimeOfDay_SplitClock", GAME_MEMBER(TimeOfDay_SplitClock)},
+    {EXE_ROW(fn::dialogRegistry::collectActiveIds), "auto_script", "DialogRegistry_CollectActiveIds", GAME_MEMBER(DialogRegistry_CollectActiveIds)},
+    {EXE_ROW(fn::depthOfField::setRange), "auto_script", "DepthOfField_SetRange", GAME_MEMBER(DepthOfField_SetRange)},
+    {EXE_ROW(fn::script::BSP_ShakeChannel_Evaluate), "auto_script", "ShakeChannel_Evaluate", GAME_MEMBER(ShakeChannel_Evaluate)},
+    {EXE_ROW(fn::script::BSP_ShakeList_Evaluate), "auto_script", "ShakeList_Evaluate", GAME_MEMBER(ShakeList_Evaluate)},
+    {EXE_ROW(fn::script::BSP_Game_CallLuaEntryPointThreadSafe), "auto_script", "Game_CallLuaEntryPointThreadSafe", GAME_MEMBER(Game_CallLuaEntryPointThreadSafe)},
+    {EXE_ROW(fn::script::BSP_Game_CallLuaEntryPointForced), "auto_script", "Game_CallLuaEntryPointForced", GAME_MEMBER(Game_CallLuaEntryPointForced)},
 };
 extern "C" const x32::Fn k3a_00441A20 = GAME_MEMBER(LuaReader_DestroyStackInstance); extern "C" void k3_00441A20(x32::Cpu& c) { k3a_00441A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00441B20 = GAME_MEMBER(function_441B20); extern "C" void k3_00441B20(x32::Cpu& c) { k3a_00441B20(c); }   // K3 direct target

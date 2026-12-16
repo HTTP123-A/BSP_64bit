@@ -269,18 +269,18 @@ void BotTask_AbandonIfStale(BotTask* self) {
 }
 
 x32::Rep rows[] = {
-    {0x99A830, "auto_ai", "PilotBot_DeactivateAndDrainTasks", GAME_MEMBER(PilotBot_DeactivateAndDrainTasks)},
-    {0x99A870, "auto_ai", "PilotBot_RetireTaskThunk", GAME_MEMBER(PilotBot_RetireTaskThunk)},
-    {0x99A880, "auto_ai", "PilotBot_Construct", GAME_MEMBER(PilotBot_Construct)},
-    {0x99A9B0, "auto_ai", "PilotPlan_SetObservedEndpoint", GAME_MEMBER(PilotPlan_SetObservedEndpoint)},
-    {0x99A9E0, "auto_ai", "PilotPlan_CopyEndpoint", GAME_MEMBER(PilotPlan_CopyEndpoint)},
-    {0x99ACD0, "auto_ai", "PilotBot_Tick", GAME_MEMBER(PilotBot_Tick)},
-    {0x99B260, "auto_ai", "PilotBot_OverrideOrValue", GAME_MEMBER(PilotBot_OverrideOrValue)},
-    {0x99B650, "auto_ai", "BotTask_SetOwner25C", GAME_MEMBER(BotTask_SetOwner25C)},
-    {0x99B670, "auto_ai", "PilotBot_AvoidVehicles", GAME_MEMBER(PilotBot_AvoidVehicles)},
-    {0x99B690, "auto_ai", "BotTask_Retire", GAME_MEMBER(BotTask_Retire)},
-    {0x99B6A0, "auto_ai", "BotTask_RequestOrdnanceReleaseBase", GAME_MEMBER(BotTask_RequestOrdnanceReleaseBase)},
-    {0x99B740, "auto_ai", "BotTask_AbandonIfStale", GAME_MEMBER(BotTask_AbandonIfStale)},
+    {EXE_ROW(fn::ai::PilotBot_DeactivateAndDrainTasks), "auto_ai", "PilotBot_DeactivateAndDrainTasks", GAME_MEMBER(PilotBot_DeactivateAndDrainTasks)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_RetireTaskThunk), "auto_ai", "PilotBot_RetireTaskThunk", GAME_MEMBER(PilotBot_RetireTaskThunk)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_Construct), "auto_ai", "PilotBot_Construct", GAME_MEMBER(PilotBot_Construct)},
+    {EXE_ROW(fn::planes::BSP_PilotPlan_SetObservedEndpoint), "auto_ai", "PilotPlan_SetObservedEndpoint", GAME_MEMBER(PilotPlan_SetObservedEndpoint)},
+    {EXE_ROW(fn::planes::BSP_PilotPlan_CopyEndpoint), "auto_ai", "PilotPlan_CopyEndpoint", GAME_MEMBER(PilotPlan_CopyEndpoint)},
+    {EXE_ROW(fn::ai::PilotBot_Tick), "auto_ai", "PilotBot_Tick", GAME_MEMBER(PilotBot_Tick)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_OverrideOrValue), "auto_ai", "PilotBot_OverrideOrValue", GAME_MEMBER(PilotBot_OverrideOrValue)},
+    {EXE_ROW(fn::ai::BSP_BotTask_SetOwner25C), "auto_ai", "BotTask_SetOwner25C", GAME_MEMBER(BotTask_SetOwner25C)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_AvoidVehicles), "auto_ai", "PilotBot_AvoidVehicles", GAME_MEMBER(PilotBot_AvoidVehicles)},
+    {EXE_ROW(fn::ai::BSP_BotTask_Retire), "auto_ai", "BotTask_Retire", GAME_MEMBER(BotTask_Retire)},
+    {EXE_ROW(fn::ai::BSP_BotTask_RequestOrdnanceReleaseBase), "auto_ai", "BotTask_RequestOrdnanceReleaseBase", GAME_MEMBER(BotTask_RequestOrdnanceReleaseBase)},
+    {EXE_ROW(fn::ai::BSP_BotTask_AbandonIfStale), "auto_ai", "BotTask_AbandonIfStale", GAME_MEMBER(BotTask_AbandonIfStale)},
 };
 extern "C" const x32::Fn k3a_0099A870 = GAME_MEMBER(PilotBot_RetireTaskThunk); extern "C" void k3_0099A870(x32::Cpu& c) { k3a_0099A870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099A9B0 = GAME_MEMBER(PilotPlan_SetObservedEndpoint); extern "C" void k3_0099A9B0(x32::Cpu& c) { k3a_0099A9B0(c); }   // K3 direct target

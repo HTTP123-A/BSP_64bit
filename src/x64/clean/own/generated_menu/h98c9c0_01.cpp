@@ -98,7 +98,7 @@ bool HardwareInfo_DescribeOsVersion(HardwareInfo* self) {
 }
 
 x32::Rep rows[] = {
-    {0x98C9C0, "auto_menu", "HardwareInfo_DescribeOsVersion", GAME_MEMBER(HardwareInfo_DescribeOsVersion)},
+    {EXE_ROW(fn::other::BSP_HardwareInfo_DescribeOsVersion), "auto_menu", "HardwareInfo_DescribeOsVersion", GAME_MEMBER(HardwareInfo_DescribeOsVersion)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -82,10 +82,10 @@ u8* LeaderboardsWidgetListener_Current04(LeaderboardsScreen* self, GuiListbox* g
         auto* result = callVirtual<u8*>(guiListbox, 19 /* SetAlpha */, {1.0f});
         if (guiListbox != self->guiListbox_128.get()) {
             result = guiListbox->field_F0.get();
-            if (!result) result = pointer<u8>(0xE19474);
+            if (!result) result = pointer<u8>(game::exe::var::data::data_E19474);
             if (*result != 167) {
                 auto* child_F0 = guiListbox->field_F0.get();
-                if (!child_F0) child_F0 = pointer<u8>(0xE19474);
+                if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E19474);
                 if (*child_F0 == 165) {
                     auto* guiListbox_1102 = self->guiListbox_110.get();
                     if (guiListbox_1102->field_85 != 0) {
@@ -100,7 +100,7 @@ u8* LeaderboardsWidgetListener_Current04(LeaderboardsScreen* self, GuiListbox* g
                 }
                 else {
                     auto* child_F02 = guiListbox->field_F0.get();
-                    if (!child_F02) child_F02 = pointer<u8>(0xE19474);
+                    if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E19474);
                     if (*child_F02 == 163) return exe::LeaderboardsScreen_ReturnToMenu(advance(self, -12));
                 }
                 return child_F0;
@@ -111,7 +111,7 @@ u8* LeaderboardsWidgetListener_Current04(LeaderboardsScreen* self, GuiListbox* g
     }
     do {
         if (guiListbox == self->guiListbox_98.get()) {
-            exe::GuiScroller_SetAutoScroll(&self->upperScroller, 2, 0x3b83126f, 1);
+            exe::GuiScroller_SetAutoScroll(&self->upperScroller, 2, s32(floatBits(0.004f)), 1);
             if (self->field_148 == 0 && self->guiListbox_88->field_85 == 0) {
                 self->field_13C.address = addressOf(exe::GuiListbox_GetSelectedIndex(self->guiListbox_110));
                 exe::GuiListbox_Clear(self->guiListbox_110);
@@ -123,7 +123,7 @@ u8* LeaderboardsWidgetListener_Current04(LeaderboardsScreen* self, GuiListbox* g
         }
         else {
             if (guiListbox == self->upperArrows.get()) {
-                exe::GuiScroller_SetAutoScroll(&self->upperScroller, 1, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->upperScroller, 1, s32(floatBits(0.004f)), 1);
             }
             else {
                 if (guiListbox != self->upperThumb.get()) break;
@@ -135,7 +135,7 @@ u8* LeaderboardsWidgetListener_Current04(LeaderboardsScreen* self, GuiListbox* g
     do {
         if (guiListbox == self->lowerList.get()) {
             if (g_E19430 != 0) {
-                exe::GuiScroller_SetAutoScroll(&self->lowerScroller, 2, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->lowerScroller, 2, s32(floatBits(0.004f)), 1);
                 break;
             }
             if (self->guiListbox_110->field_85 != 0) {
@@ -156,7 +156,7 @@ u8* LeaderboardsWidgetListener_Current04(LeaderboardsScreen* self, GuiListbox* g
                 break;
             }
             if (g_E19430 != 0) {
-                exe::GuiScroller_SetAutoScroll(&self->lowerScroller, 1, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->lowerScroller, 1, s32(floatBits(0.004f)), 1);
                 break;
             }
             if (self->guiListbox_110->field_85 != 0) {
@@ -267,7 +267,7 @@ void LeaderboardsScreen_Update(LeaderboardsScreen* self, float x1) {
             }
             if (self->field_150 == 0.0f && value_154 == 1) {
                 if (self->field_168 == 0) {
-                    auto* result2 = exe::function_561510(0xE19464u, exe::LeaderboardsScreen_GetSelectedRow(self));
+                    auto* result2 = exe::function_561510(game::exe::var::data::data_E19464, exe::LeaderboardsScreen_GetSelectedRow(self));
                     if (self->field_20 == *result2) {
                         self->field_154 = 0;
                         break;
@@ -284,9 +284,9 @@ void LeaderboardsScreen_Update(LeaderboardsScreen* self, float x1) {
     do {
         self->field_168 = 0;
         value2 = addressOf(child_B8) & 0xFFFFFF00u;
-        exe::NativeString_Assign(advance(&string2, 8), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string2, 8), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string2, 16), kText_FE_toggle_filter);
-        exe::NativeString_Assign(&string2, 0xce3a0c);
+        exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
         auto* lowerList4 = self->lowerList.get();
         if (lowerList4->field_85 != 0 && lowerList4->rowCount > 0 && exe::GuiListbox_GetSelectedIndex(lowerList4) != pointer<u8>(0xFFFFFFFF)) {
             value2 = (value2 & 0xFFFFFF00u) | 0xA5u;
@@ -313,9 +313,9 @@ void LeaderboardsScreen_Update(LeaderboardsScreen* self, float x1) {
                 if (completeLeaderboardRead == -0x7FFFBFFB || completeLeaderboardRead == -0x7FFF0001) {
                     g_E19698->field_4 = 0;
                     if (completeLeaderboardRead == -0x7FFFBFFB) {
-                        exe::NativeString_Assign(advance(&string2, 24), 0xce3a0c);
+                        exe::NativeString_Assign(advance(&string2, 24), s32(game::exe::var::strings::empty));
                         exe::NativeString_Assign(advance(&string2, 32), kText_FE_error_while_reading_leaderboard);
-                        exe::NativeString_Assign(&string, 0xce3a0c);
+                        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                         auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
                         exe::MenuPromptScreen_Raise(singleton, 2, advance(&string2, 32), 2, 0, 0, advance(&string2, 24), 0, 0, string.length, string.characters, 1);
                         exe::NativeString_DestroyStorage(advance(&string2, 32));
@@ -327,9 +327,9 @@ void LeaderboardsScreen_Update(LeaderboardsScreen* self, float x1) {
                 const float x2 = at<float>(self, 348) + x1;
                 at<float>(self, 348) = x2;
                 if (g_E19698->field_4 != 0 && x2 > 3e+01f) {
-                    exe::NativeString_Assign(advance(&string2, 24), 0xce3a0c);
+                    exe::NativeString_Assign(advance(&string2, 24), s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(advance(&string2, 32), kText_FE_leaderboards_cantaccess);
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton2, 2, advance(&string2, 32), 2, 0, 0, advance(&string2, 24), 0, 0, string.length, string.characters, 1);
                     exe::NativeString_DestroyStorage(advance(&string2, 32));
@@ -346,9 +346,9 @@ void LeaderboardsScreen_Update(LeaderboardsScreen* self, float x1) {
         }
     }
     else {
-        exe::NativeString_Assign(advance(&string2, 24), 0xce3a0c);
+        exe::NativeString_Assign(advance(&string2, 24), s32(game::exe::var::strings::empty));
         exe::NativeString_Assign(advance(&string2, 32), kText_FE_pc_multi_liveerrorduplicate);
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
         exe::MenuPromptScreen_Raise(singleton3, 2, advance(&string2, 32), 2, 0, 0, advance(&string2, 24), 0, 0, string.length, string.characters, 1);
         advance(&string2, 32)->destroy();
@@ -395,7 +395,7 @@ s32 function_567BA0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 160)));
@@ -413,7 +413,7 @@ s32 function_567EE0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 2)));
@@ -462,17 +462,17 @@ GuiListbox* MultiSessionBrowserScreen_OnWidgetHover(MultiSessionBrowserScreen* s
 void enter_5650C0(Cpu& c) { enterPrivate(c, 0, [&] { return LeaderboardsScreen_CycleFilter(incoming<LeaderboardsScreen*>(c.ecx), incoming<GuiScroller*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x564F60, "auto_network", "LeaderboardsScreen_OnReadComplete", GAME_MEMBER(LeaderboardsScreen_OnReadComplete)},
-    {0x5650C0, "auto_network", "LeaderboardsScreen_CycleFilter", enter_5650C0},
-    {0x565190, "auto_network", "LeaderboardsWidgetListener_Current04", GAME_MEMBER(LeaderboardsWidgetListener_Current04)},
-    {0x565540, "auto_network", "LeaderboardsScreen_Update", GAME_MEMBER(LeaderboardsScreen_Update)},
-    {0x5661C0, "auto_network", "MultiSessionBrowserScreen_GetSelectedSessionIndex", GAME_MEMBER(MultiSessionBrowserScreen_GetSelectedSessionIndex)},
-    {0x5662F0, "auto_network", "function_5662F0", GAME_MEMBER(function_5662F0)},
-    {0x566370, "auto_network", "function_566370", GAME_MEMBER(function_566370)},
-    {0x567BA0, "auto_network", "function_567BA0", GAME_MEMBER(function_567BA0)},
-    {0x567EE0, "auto_network", "function_567EE0", GAME_MEMBER(function_567EE0)},
-    {0x568490, "auto_network", "SessionRecord_HasRequiredContent", GAME_MEMBER(SessionRecord_HasRequiredContent)},
-    {0x568B60, "auto_network", "MultiSessionBrowserScreen_OnWidgetHover", GAME_MEMBER(MultiSessionBrowserScreen_OnWidgetHover)},
+    {EXE_ROW(fn::network::LeaderboardsScreen_OnReadComplete), "auto_network", "LeaderboardsScreen_OnReadComplete", GAME_MEMBER(LeaderboardsScreen_OnReadComplete)},
+    {s32(game::exe::fn::other::BSP_LeaderboardsScreen_CycleFilter), "auto_network", "LeaderboardsScreen_CycleFilter", enter_5650C0},
+    {EXE_ROW(fn::network::LeaderboardsWidgetListener_Current04), "auto_network", "LeaderboardsWidgetListener_Current04", GAME_MEMBER(LeaderboardsWidgetListener_Current04)},
+    {EXE_ROW(fn::network::LeaderboardsScreen_Update), "auto_network", "LeaderboardsScreen_Update", GAME_MEMBER(LeaderboardsScreen_Update)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_GetSelectedSession), "auto_network", "MultiSessionBrowserScreen_GetSelectedSessionIndex", GAME_MEMBER(MultiSessionBrowserScreen_GetSelectedSessionIndex)},
+    {EXE_ROW(fn::network::fn_5662F0), "auto_network", "function_5662F0", GAME_MEMBER(function_5662F0)},
+    {EXE_ROW(fn::network::fn_566370), "auto_network", "function_566370", GAME_MEMBER(function_566370)},
+    {EXE_ROW(fn::network::fn_567BA0), "auto_network", "function_567BA0", GAME_MEMBER(function_567BA0)},
+    {EXE_ROW(fn::network::fn_567EE0), "auto_network", "function_567EE0", GAME_MEMBER(function_567EE0)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_HasRequiredContent), "auto_network", "SessionRecord_HasRequiredContent", GAME_MEMBER(SessionRecord_HasRequiredContent)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_OnWidgetHover), "auto_network", "MultiSessionBrowserScreen_OnWidgetHover", GAME_MEMBER(MultiSessionBrowserScreen_OnWidgetHover)},
 };
 extern "C" const x32::Fn k3a_00566370 = GAME_MEMBER(function_566370); extern "C" void k3_00566370(x32::Cpu& c) { k3a_00566370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00567BA0 = GAME_MEMBER(function_567BA0); extern "C" void k3_00567BA0(x32::Cpu& c) { k3a_00567BA0(c); }   // K3 direct target

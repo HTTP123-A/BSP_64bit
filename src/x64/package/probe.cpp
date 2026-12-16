@@ -1,6 +1,6 @@
 // probe.cpp - test of the package on a laptop: probe.exe <start exe> <output folder> step step ...   opens the start file like a double click, then presses real keys / moves the mouse (SendInput, the way of every device
 // into Raw Input), takes pictures of the screen and reads the level meter of the sound card. Sends input only while the game is in front. Never part of the package.
-//   w:SECONDS  key:VK[:MS]  move:DX:DY (in steps of 20)  hold:VK:MS+click  click[:MS]  rclick  altf4  shot:NAME  meter:SECONDS  front (brings the game in front)  until:TEXT:SECONDS (text in logs\guest64.log)
+//   w:SECONDS  key:VK[:MS]  move:DX:DY (in steps of 20)  wheel:N[:MS] (N notches of the mouse wheel, + away from the user = in, - = out; MS between notches)  hold:VK:MS+click  click[:MS]  rclick  altf4  shot:NAME  meter:SECONDS  front (brings the game in front)  until:TEXT:SECONDS (text in logs\guest64.log)
 #define NOMINMAX
 #include <winsock2.h>
 #include <windows.h>
@@ -22,7 +22,7 @@ static std::set<DWORD> tree() { std::set<DWORD> r{g_pid}; for (int k = 0; k < 3;
 static bool front() { DWORD p = 0; GetWindowThreadProcessId(GetForegroundWindow(), &p); static std::set<DWORD> t; if (!t.count(p)) t = tree(); return t.count(p) != 0; }
 static void send(INPUT i) { (i.type == INPUT_MOUSE ? i.mi.dwExtraInfo : i.ki.dwExtraInfo) = 0x42535054; SendInput(1, &i, sizeof i); }
 static void key(WORD vk, bool up) { INPUT i{}; i.type = INPUT_KEYBOARD; i.ki.wVk = vk; i.ki.wScan = (WORD)MapVirtualKeyW(vk, 0); const bool e = vk >= 33 && vk <= 46; i.ki.dwFlags = KEYEVENTF_SCANCODE | (e ? KEYEVENTF_EXTENDEDKEY : 0) | (up ? KEYEVENTF_KEYUP : 0); send(i); }
-static void mouse(DWORD f, int x = 0, int y = 0) { INPUT i{}; i.type = INPUT_MOUSE; i.mi.dwFlags = f; i.mi.dx = x; i.mi.dy = y; send(i); }
+static void mouse(DWORD f, int x = 0, int y = 0, int data = 0) { INPUT i{}; i.type = INPUT_MOUSE; i.mi.dwFlags = f; i.mi.dx = x; i.mi.dy = y; i.mi.mouseData = (DWORD)data; send(i); }
 static BOOL CALLBACK find(HWND h, LPARAM r) { DWORD p; GetWindowThreadProcessId(h, &p); const auto t = tree(); if (t.count(p) && IsWindowVisible(h)) { *(HWND*)r = h; return FALSE; } return TRUE; }
 static void who(const char* w) { const HWND h = GetForegroundWindow(); DWORD p = 0; GetWindowThreadProcessId(h, &p); wchar_t c[100] = L"", t[100] = L"", e[MAX_PATH] = L""; GetClassNameW(h, c, 100); GetWindowTextW(h, t, 100); DWORD n = MAX_PATH; if (const HANDLE q = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, p)) { QueryFullProcessImageNameW(q, 0, e, &n); CloseHandle(q); }
     const HDESK d = OpenInputDesktop(0, FALSE, DESKTOP_READOBJECTS); wchar_t dn[60] = L"none"; if (d) { GetUserObjectInformationW(d, UOI_NAME, dn, sizeof dn, nullptr); CloseDesktop(d); } SAY("%s: in front: %ls [%ls] '%ls', input desktop %ls", w, e, c, t, dn); }
@@ -48,11 +48,12 @@ int wmain(int c, wchar_t** a) {
     const S dir = S(a[1]).substr(0, S(a[1]).rfind(L'\\')); SHELLEXECUTEINFOW x{sizeof x}; x.fMask = SEE_MASK_NOCLOSEPROCESS; x.lpFile = a[1]; x.lpDirectory = L"C:\\"; x.nShow = SW_SHOWNORMAL; if (!ShellExecuteExW(&x)) { SAY("not started %lu", GetLastError()); return 1; } g_p = x.hProcess; g_pid = GetProcessId(g_p); SAY("started %lu, screen %dx%d", g_pid, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
     for (int i = 3; i < c; ++i) {
         std::vector<S> v; S w = a[i]; for (size_t p; (p = w.find(L':')) != w.npos; w.erase(0, p + 1)) v.push_back(w.substr(0, p)); v.push_back(w); const S& k = v[0]; const auto num = [&](size_t n, double d) { return n < v.size() ? _wtof(v[n].c_str()) : d; }; if (WaitForSingleObject(g_p, 0) == WAIT_OBJECT_0 && k != L"w") { DWORD r; GetExitCodeProcess(g_p, &r); SAY("the game has ended, code %lu, at step %ls", r, a[i]); break; }
-        const bool f = front(); if (k != L"w" && k != L"until") SAY("%ls   in front %d", a[i], f); const bool input = k == L"key" || k == L"keys" || k == L"move" || k == L"click" || k == L"rclick" || k == L"altf4"; if (input && !f) continue;
+        const bool f = front(); if (k != L"w" && k != L"until") SAY("%ls   in front %d", a[i], f); const bool input = k == L"key" || k == L"keys" || k == L"move" || k == L"wheel" || k == L"click" || k == L"rclick" || k == L"altf4"; if (input && !f) continue;
         if (k == L"front") { who("before"); bring(); }
         if (k == L"w") { const ULONGLONG t = GetTickCount64(); while (GetTickCount64() - t < num(1, 1) * 1000 && WaitForSingleObject(g_p, 50) == WAIT_TIMEOUT); }
         if (k == L"key") { const WORD q = (WORD)num(1, 13); key(q, false); Sleep((DWORD)num(2, 100)); key(q, true); Sleep(150); }
         if (k == L"move") { const int dx = (int)num(1, 0), dy = (int)num(2, 0); for (int s = 0; s < 20; ++s) { mouse(MOUSEEVENTF_MOVE, dx / 20, dy / 20); Sleep(15); } }
+        if (k == L"wheel") { const int n = (int)num(1, 1); for (int s = 0; s < std::abs(n); ++s) { mouse(MOUSEEVENTF_WHEEL, 0, 0, n < 0 ? -WHEEL_DELTA : WHEEL_DELTA); Sleep((DWORD)num(2, 120)); } }
         if (k == L"click") { mouse(MOUSEEVENTF_LEFTDOWN); Sleep((DWORD)num(1, 100)); mouse(MOUSEEVENTF_LEFTUP); } if (k == L"rclick") { mouse(MOUSEEVENTF_RIGHTDOWN); Sleep(100); mouse(MOUSEEVENTF_RIGHTUP); }
         if (k == L"altf4") { key(VK_LMENU, false); Sleep(60); key(VK_F4, false); Sleep(60); key(VK_F4, true); key(VK_LMENU, true); }
         if (k == L"shot" && f) shot(out + v[1] + L".jpg"); if (k == L"meter") meter(num(1, 3));

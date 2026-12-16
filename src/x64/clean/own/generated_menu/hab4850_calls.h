@@ -5,6 +5,6 @@
 namespace game::hab4850 {
 
 namespace exe {
-inline s32 GuiNamedValueArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00AB4720, 0xAB4720, self, {a1}); }
+inline s32 GuiNamedValueArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00AB4720, game::exe::fn::hud::BSP_GuiNamedValueArray_Reserve, self, {a1}); }
 }
 }

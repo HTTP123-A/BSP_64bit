@@ -4,9 +4,9 @@
 #include "xsharedcd76d0_lc4_types.h"
 
 namespace game::xsharedcd76d0_lc4 {
-constexpr u32 kFunction_CE0B30 = 0xCE0B30;
+constexpr u32 kFunction_CE0B30 = game::exe::fn::shared::fn_CE0B30;
 namespace exe {
-inline s32 GuiClipBoxPool_Construct(Word self) { return call<s32>(0xACE750, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 GuiClipBoxPool_Construct(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiClipBoxPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

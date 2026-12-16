@@ -5,21 +5,21 @@
 #include "xscript8c3610e_types.h"
 
 namespace game::xscript8c3610e {
-constexpr u32 kText_luaMW_TempAddAnim_failed = 0xD150C4;   // "luaMW_TempAddAnim failed:"
-constexpr u32 kText_luakod = 0xD11294;   // "luakod"
-inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(0xE188A8);
-inline s32& g_F88768 = global<s32>(0xF88768);
-inline u8& g_F8876C = global<u8>(0xF8876C);
+constexpr u32 kText_luaMW_TempAddAnim_failed = game::exe::var::text::luaMW_TempAddAnim_failed;   // "luaMW_TempAddAnim failed:"
+constexpr u32 kText_luakod = game::exe::var::text::luakod;   // "luakod"
+inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
+inline s32& g_F88768 = global<s32>(game::exe::var::data::data_F88768);
+inline u8& g_F8876C = global<u8>(game::exe::var::data::data_F8876C);
 namespace exe {
-inline s32 TrafficManager_TempAddAnim_placed(Word self, Word ebx_, const void* arguments) { return callPlaced<s32>(0x49DC00, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}, arguments); }
-inline s32 LuaObject_ResultCount(Word self) { return call<s32>(0xB66400, self); }
-inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
-inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(0xB66C00, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return call<s32>(0xB677E0, self, {a1, a2}); }
-inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline s32 TrafficManager_TempAddAnim_placed(Word self, Word ebx_, const void* arguments) { return callPlaced<s32>(game::exe::fn::trafficManager::tempAddAnim, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}, arguments); }
+inline s32 LuaObject_ResultCount(Word self) { return callVia<s32>(k3_00B66400, game::exe::fn::script::BSP_LuaObject_ResultCount, self); }
+inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
+inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B677E0, game::exe::fn::scriptArgs::argument, self, {a1, a2}); }
+inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return callVia<s32>(k3_00B679B0, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, self, {a1}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 }
 }

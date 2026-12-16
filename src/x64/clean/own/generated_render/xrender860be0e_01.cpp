@@ -101,28 +101,28 @@ void Landscape_BindTerrainMaterialParams(Landscape* self) {
                 element = exe::MeshObject_GetElement(geometry, i);
                 material_20 = element->material_20.get();
                 string.construct(pointer<char>(kText_cStaticShot_Size_OffsetX_OffsetY));
-                exe::Material_RegisterFloat3Parameter(material_20, &string, 0xE1891Cu);
+                exe::Material_RegisterFloat3Parameter(material_20, &string, game::exe::var::ocean::shadowLook);
                 string.destroy();
                 advance(&string, 8)->construct(pointer<char>(kText_cBasic___ShoreH_DirtH_SimpleDist_SimpleF));
-                exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string, 8), 0xE18928u, 1);
+                exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string, 8), game::exe::var::data::data_E18928, 1);
                 advance(&string, 8)->destroy();
                 advance(&string, 16)->construct(pointer<char>(kText_cSnoise___Div_Max_UV));
-                exe::Material_RegisterFloat3Parameter(material_20, advance(&string, 16), 0xE18938u);
+                exe::Material_RegisterFloat3Parameter(material_20, advance(&string, 16), game::exe::var::data::data_E18938);
                 advance(&string, 16)->destroy();
                 advance(&string, 24)->construct(pointer<char>(kText_cHnoise___Div_Max));
-                exe::Material_RegisterFloat2Parameter(material_20, advance(&string, 24), 0xE18944u);
+                exe::Material_RegisterFloat2Parameter(material_20, advance(&string, 24), game::exe::var::data::data_E18944);
                 advance(&string, 24)->destroy();
                 advance(&string, 32)->construct(pointer<char>(kText_cGround___slope_UV_maskUV));
-                exe::Material_RegisterFloat3Parameter(material_20, advance(&string, 32), 0xE1894Cu);
+                exe::Material_RegisterFloat3Parameter(material_20, advance(&string, 32), game::exe::var::data::data_E1894C);
                 advance(&string, 32)->destroy();
                 advance(&string, 40)->construct(pointer<char>(kText_cUW___slope_UV));
-                exe::Material_RegisterFloat2Parameter(material_20, advance(&string, 40), 0xE18958u);
+                exe::Material_RegisterFloat2Parameter(material_20, advance(&string, 40), game::exe::var::data::data_E18958);
                 advance(&string, 40)->destroy();
                 advance(&string, 48)->construct(pointer<char>(kText_cUWColor0));
-                exe::Material_RegisterFloat4Parameter(material_20, advance(&string, 48), 0xE18960u);
+                exe::Material_RegisterFloat4Parameter(material_20, advance(&string, 48), game::exe::var::data::data_E18960);
                 advance(&string, 48)->destroy();
                 advance(&string, 56)->construct(pointer<char>(kText_cUWColor1));
-                exe::Material_RegisterFloat4Parameter(material_20, advance(&string, 56), 0xE18970u);
+                exe::Material_RegisterFloat4Parameter(material_20, advance(&string, 56), game::exe::var::data::data_E18970);
                 advance(&string, 56)->destroy();
             }
         }
@@ -164,7 +164,7 @@ void RendererResolutionPairs_Destroy(RendererResolutionPairs* self) {
 // 93D250
 void Simple3dScene_SubmitRender(Simple3dScene* self) {
     String string{};
-    exe::NativeString_Assign(&string, 0xce9a38);
+    exe::NativeString_Assign(&string, s32(game::exe::var::rdata::passName));
     const s32 global_F8D39C = g_F8D39C;
     auto* singleton = exe::RenderCommandQueue_GetSingleton(0);
     const s32 result = exe::function_B0D0D0(global_F8D39C);
@@ -232,7 +232,7 @@ void SurrenderSubscription_Save(SurrenderSubscription* self, ArchiveWriter* arch
     Object_17 local{};
     local.field_0 = 0;
     auto* characters = self->values.characters.get();
-    if (!characters) characters = pointer<char>(0xF8A0C8);
+    if (!characters) characters = pointer<char>(game::exe::var::data::data_F8A0C8);
     local.field_4.address = addressOf(characters);
     callVirtual(archiveWriter, 3, {0, kText_callback, local.field_0, local.field_4});
     exe::ArchiveWriter_SaveIntSet(archiveWriter, &self->party, 0, kText_party);
@@ -301,18 +301,18 @@ void function_98DAF0(Ref<Object_21>* self) {
 }
 
 x32::Rep rows[] = {
-    {0x860BE0, "auto_render", "DebugDraw_WireSphereMarker", GAME_REGISTERS(DebugDraw_WireSphereMarker)},
-    {0x881600, "auto_render", "Landscape_BindTerrainMaterialParams", GAME_MEMBER(Landscape_BindTerrainMaterialParams)},
-    {0x8D4750, "auto_render", "IntPairVector_Reserve", GAME_MEMBER(IntPairVector_Reserve)},
-    {0x8D4E60, "auto_render", "RendererResolutionPairs_Destroy", GAME_MEMBER(RendererResolutionPairs_Destroy)},
-    {0x93D250, "auto_render", "Simple3dScene_SubmitRender", GAME_MEMBER(Simple3dScene_SubmitRender)},
-    {0x9574D0, "auto_render", "Flag_SelectNationTexture", GAME_MEMBER(Flag_SelectNationTexture)},
-    {0x96EAD0, "auto_render", "SurrenderSubscription_Save", GAME_MEMBER(SurrenderSubscription_Save)},
-    {0x9727B0, "auto_render", "SurrenderSubscription_Load", GAME_MEMBER(SurrenderSubscription_Load)},
-    {0x97A8B0, "auto_render", "SurrenderSubscription_Construct", GAME_MEMBER(SurrenderSubscription_Construct)},
-    {0x97A930, "auto_render", "SurrenderSubscription_Destruct", GAME_MEMBER(SurrenderSubscription_Destruct)},
-    {0x98D9C0, "auto_render", "function_98D9C0", GAME_MEMBER(function_98D9C0)},
-    {0x98DAF0, "auto_render", "function_98DAF0", GAME_MEMBER(function_98DAF0)},
+    {EXE_ROW(fn::render::BSP_DebugDraw_WireSphereMarker), "auto_render", "DebugDraw_WireSphereMarker", GAME_REGISTERS(DebugDraw_WireSphereMarker)},
+    {EXE_ROW(fn::render::BSP_Landscape_BindTerrainMaterialParams), "auto_render", "Landscape_BindTerrainMaterialParams", GAME_MEMBER(Landscape_BindTerrainMaterialParams)},
+    {EXE_ROW(fn::other::BSP_IntPairVector_Reserve), "auto_render", "IntPairVector_Reserve", GAME_MEMBER(IntPairVector_Reserve)},
+    {EXE_ROW(fn::render::RendererResolutionPairs_Destroy), "auto_render", "RendererResolutionPairs_Destroy", GAME_MEMBER(RendererResolutionPairs_Destroy)},
+    {EXE_ROW(fn::render::BSP_Simple3dScene_SubmitRender), "auto_render", "Simple3dScene_SubmitRender", GAME_MEMBER(Simple3dScene_SubmitRender)},
+    {EXE_ROW(fn::render::Flag_SelectNationTexture), "auto_render", "Flag_SelectNationTexture", GAME_MEMBER(Flag_SelectNationTexture)},
+    {EXE_ROW(fn::render::SurrenderSubscription_Save), "auto_render", "SurrenderSubscription_Save", GAME_MEMBER(SurrenderSubscription_Save)},
+    {EXE_ROW(fn::render::SurrenderSubscription_Load), "auto_render", "SurrenderSubscription_Load", GAME_MEMBER(SurrenderSubscription_Load)},
+    {EXE_ROW(fn::render::SurrenderSubscription_Construct), "auto_render", "SurrenderSubscription_Construct", GAME_MEMBER(SurrenderSubscription_Construct)},
+    {EXE_ROW(fn::render::SurrenderSubscription_Destruct), "auto_render", "SurrenderSubscription_Destruct", GAME_MEMBER(SurrenderSubscription_Destruct)},
+    {EXE_ROW(fn::render::fn_98D9C0), "auto_render", "function_98D9C0", GAME_MEMBER(function_98D9C0)},
+    {EXE_ROW(fn::render::fn_98DAF0), "auto_render", "function_98DAF0", GAME_MEMBER(function_98DAF0)},
 };
 extern "C" const x32::Fn k3a_008D4750 = GAME_MEMBER(IntPairVector_Reserve); extern "C" void k3_008D4750(x32::Cpu& c) { k3a_008D4750(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098D9C0 = GAME_MEMBER(function_98D9C0); extern "C" void k3_0098D9C0(x32::Cpu& c) { k3a_0098D9C0(c); }   // K3 direct target

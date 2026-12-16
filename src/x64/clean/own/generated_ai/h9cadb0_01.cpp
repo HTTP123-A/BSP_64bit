@@ -65,7 +65,7 @@ void BotStateStrafeAttackRun_Tick(BotStateStrafeAttackRun* self, float seconds) 
 }
 
 x32::Rep rows[] = {
-    {0x9CADB0, "auto_ai", "BotStateStrafeAttackRun_Tick", GAME_MEMBER(BotStateStrafeAttackRun_Tick)},
+    {EXE_ROW(fn::ai::BotStateStrafeAttackRun_Tick), "auto_ai", "BotStateStrafeAttackRun_Tick", GAME_MEMBER(BotStateStrafeAttackRun_Tick)},
 };
 const bool installed = install(rows);
 }  // namespace

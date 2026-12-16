@@ -5,19 +5,19 @@
 #include "xsounda7d910e_types.h"
 
 namespace game::xsounda7d910e {
-constexpr u32 kTable_RetainedSoundChannel = 0xD5AD58;   // table of functions
-constexpr u32 kTable_RetainedSoundChannel_ = 0xD5ADA0;   // table of functions
-constexpr u32 kTable_RetainedSoundChannel__ = 0xD5ADE8;   // table of functions
-constexpr u32 kText_Air = 0xCE9B1C;   // "Air"
-constexpr u32 kText_Underwater = 0xCE5484;   // "Underwater"
-inline s32& g_F8BBD8 = global<s32>(0xF8BBD8);
+constexpr u32 kTable_RetainedSoundChannel = game::exe::var::rdata::rdata_D5AD58;   // table of functions
+constexpr u32 kTable_RetainedSoundChannel_ = game::exe::var::rdata::rdata_D5ADA0;   // table of functions
+constexpr u32 kTable_RetainedSoundChannel__ = game::exe::var::rdata::rdata_D5ADE8;   // table of functions
+constexpr u32 kText_Air = game::exe::var::text::Air;   // "Air"
+constexpr u32 kText_Underwater = game::exe::var::text::Underwater;   // "Underwater"
+inline s32& g_F8BBD8 = global<s32>(game::exe::var::mission::sounds);
 namespace exe {
-inline s32 SoundListenerTable_FindIndexOrZero(Word self, Word a1) { return call<s32>(0xA7AE00, self, {a1}); }
-inline s32 SoundChannel_Destruct(Word self) { return callVia<s32>(k3_00A7BF40, 0xA7BF40, self); }
-inline s32 SoundInstance_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xA7C480, self, {a1, a2, a3, a4}); }
-inline s32 SoundRetainedSourceRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00A7C5F0, 0xA7C5F0, self, {a1}); }
-inline s32 SoundListenerTable_Reserve(Word self, Word a1) { return call<s32>(0xA7D750, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 SoundRetainedSourceRecord_Destruct(Word self) { return call<s32>(0x4C7FA0, self); }
+inline s32 SoundListenerTable_FindIndexOrZero(Word self, Word a1) { return call<s32>(game::exe::fn::sound::BSP_SoundListenerTable_FindIndexOrZero, self, {a1}); }
+inline s32 SoundChannel_Destruct(Word self) { return callVia<s32>(k3_00A7BF40, game::exe::fn::sound::BSP_SoundChannel_Destruct, self); }
+inline s32 SoundInstance_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::sound::BSP_SoundInstance_Construct, self, {a1, a2, a3, a4}); }
+inline s32 SoundRetainedSourceRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00A7C5F0, game::exe::fn::sound::BSP_SoundRetainedSourceRecord_CopyConstruct, self, {a1}); }
+inline s32 SoundListenerTable_Reserve(Word self, Word a1) { return callVia<s32>(k3_00A7D750, game::exe::fn::sound::BSP_SoundListenerTable_Reserve, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 SoundRetainedSourceRecord_Destruct(Word self) { return call<s32>(game::exe::fn::sound::BSP_SoundRetainedSourceRecord_Destruct, self); }
 }
 }

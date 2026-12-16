@@ -31,7 +31,7 @@ void function_84F7F0(Object_1* self, Object_2* object) {
             return;
         }
     }
-    p = pointer<Vec3>(0xF87574);
+    p = pointer<Vec3>(game::exe::var::nowhere);
     self->field_188 = p->x;
     self->field_18C = p->y;
     self->field_190 = p->z;
@@ -40,7 +40,7 @@ void function_84F7F0(Object_1* self, Object_2* object) {
 }
 
 x32::Rep rows[] = {
-    {0x84F7F0, "auto_ships", "function_84F7F0", GAME_MEMBER(function_84F7F0)},
+    {EXE_ROW(fn::ship::createProp), "auto_ships", "function_84F7F0", GAME_MEMBER(function_84F7F0)},
 };
 const bool installed = install(rows);
 }  // namespace

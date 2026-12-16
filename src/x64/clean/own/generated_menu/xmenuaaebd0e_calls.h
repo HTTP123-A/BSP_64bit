@@ -5,40 +5,40 @@
 #include "xmenuaaebd0e_types.h"
 
 namespace game::xmenuaaebd0e {
-constexpr u32 kTable_GuiMovie = 0xD5C270;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
+constexpr u32 kTable_GuiMovie = game::exe::var::rdata::guiMovieVtable;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 namespace exe {
-inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, 0xAA9390, self, {a1}); }
-inline s32 STL_Vector14hElements_Size(Word self) { return call<s32>(0xAAC910, self); }
-inline s32 STL_Vector24hElements_Size(Word self) { return call<s32>(0xAAC970, self); }
-inline String* STL_Allocate14hElements(Word self) { return call<String*>(0xAACD30, self); }
-inline s32 STL_Allocate24hElements(Word self) { return call<s32>(0xAACD90, self); }
-inline s32 function_AAE0C0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE0C0, 0xAAE0C0, 0, {a1, a2, a3}); }
-inline s32 function_AAE130(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE130, 0xAAE130, 0, {a1, a2, a3}); }
-inline s32 GuiStringRecord14_CopyConstruct(Word self, Word a1) { return call<s32>(0xAAE390, self, {a1}); }
-inline s32 GuiStringRecord24_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AAE3F0, 0xAAE3F0, self, {a1}); }
-inline s32 function_AAE520(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE520, 0xAAE520, 0, {a1, a2, a3}); }
-inline s32 function_AAE580(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE580, 0xAAE580, 0, {a1, a2, a3}); }
-inline s32 function_AAEB60() { return callVia<s32>(k3_00AAEB60, 0xAAEB60, 0); }
-inline s32 function_AAEBD0() { return callVia<s32>(k3_00AAEBD0, 0xAAEBD0, 0); }
-inline s32 function_AAEC40(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAEC40, 0xAAEC40, 0, {a1, a2, a3}); }
-inline s32 function_AAECA0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAECA0, 0xAAECA0, 0, {a1, a2, a3}); }
-inline String* function_AAEE60(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<String*>(k3_00AAEE60, 0xAAEE60, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_AAEF40(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0xAAEF40, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_AAF080(Word a1, Word a2, Word a3) { return call<s32>(0xAAF080, 0, {a1, a2, a3}); }
-inline s32 function_AAF0B0(Word a1, Word a2, Word a3) { return call<s32>(0xAAF0B0, 0, {a1, a2, a3}); }
-inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xAAF0E0, self, edx_, {a1, a2}); }
-inline s32 STL_inst_AAF120(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xAAF120, self, edx_, {a1, a2}); }
-inline s32 function_AAF160(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00AAF160, 0xAAF160, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_AAF240(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0xAAF240, self, edx_, {a1, a2, a3, a4}); }
-inline String* function_AAF4A0(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00AAF4A0, 0xAAF4A0, self, {a1, a2, a3}); }
-inline s32 function_AAF4E0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAF4E0, 0xAAF4E0, self, {a1, a2, a3}); }
-inline String* function_AAF6C0(Word self, Word a1, Word a2, Word a3) { return call<String*>(0xAAF6C0, self, {a1, a2, a3}); }
-inline s32 function_AAF6F0(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xAAF6F0, self, {a1, a2, a3}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
+inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, game::exe::fn::menu::constructWidget, self, {a1}); }
+inline s32 STL_Vector14hElements_Size(Word self) { return callVia<s32>(k3_00AAC910, game::exe::fn::other::STL_Vector14hElements_Size_00aac910, self); }
+inline s32 STL_Vector24hElements_Size(Word self) { return callVia<s32>(k3_00AAC970, game::exe::fn::other::STL_Vector24hElements_Size_00aac970, self); }
+inline String* STL_Allocate14hElements(Word self) { return callVia<String*>(k3_00AACD30, game::exe::fn::other::STL_Allocate14hElements_00aacd30, self); }
+inline s32 STL_Allocate24hElements(Word self) { return callVia<s32>(k3_00AACD90, game::exe::fn::other::STL_Allocate24hElements_00aacd90, self); }
+inline s32 function_AAE0C0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE0C0, game::exe::fn::menu::fn_AAE0C0, 0, {a1, a2, a3}); }
+inline s32 function_AAE130(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE130, game::exe::fn::menu::fn_AAE130, 0, {a1, a2, a3}); }
+inline s32 GuiStringRecord14_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiStringRecord14_CopyConstruct, self, {a1}); }
+inline s32 GuiStringRecord24_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AAE3F0, game::exe::fn::hud::BSP_GuiStringRecord24_CopyConstruct, self, {a1}); }
+inline s32 function_AAE520(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE520, game::exe::fn::menu::fn_AAE520, 0, {a1, a2, a3}); }
+inline s32 function_AAE580(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE580, game::exe::fn::menu::fn_AAE580, 0, {a1, a2, a3}); }
+inline s32 function_AAEB60() { return callVia<s32>(k3_00AAEB60, game::exe::fn::menu::fn_AAEB60, 0); }
+inline s32 function_AAEBD0() { return callVia<s32>(k3_00AAEBD0, game::exe::fn::menu::fn_AAEBD0, 0); }
+inline s32 function_AAEC40(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAEC40, game::exe::fn::menu::fn_AAEC40, 0, {a1, a2, a3}); }
+inline s32 function_AAECA0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAECA0, game::exe::fn::menu::fn_AAECA0, 0, {a1, a2, a3}); }
+inline String* function_AAEE60(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<String*>(k3_00AAEE60, game::exe::fn::menu::fn_AAEE60, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_AAEF40(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00AAEF40, game::exe::fn::other::fn_AAEF40, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_AAF080(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAF080, game::exe::fn::other::fn_AAF080, 0, {a1, a2, a3}); }
+inline s32 function_AAF0B0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAF0B0, game::exe::fn::other::fn_AAF0B0, 0, {a1, a2, a3}); }
+inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00AAF0E0, game::exe::fn::other::STL_inst_00aaf0e0, self, edx_, {a1, a2}); }
+inline s32 STL_inst_AAF120(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00AAF120, game::exe::fn::other::STL_inst_00aaf120, self, edx_, {a1, a2}); }
+inline s32 function_AAF160(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00AAF160, game::exe::fn::menu::fn_AAF160, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_AAF240(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00AAF240, game::exe::fn::other::fn_AAF240, self, edx_, {a1, a2, a3, a4}); }
+inline String* function_AAF4A0(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00AAF4A0, game::exe::fn::menu::fn_AAF4A0, self, {a1, a2, a3}); }
+inline s32 function_AAF4E0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAF4E0, game::exe::fn::menu::fn_AAF4E0, self, {a1, a2, a3}); }
+inline String* function_AAF6C0(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00AAF6C0, game::exe::fn::other::fn_AAF6C0, self, {a1, a2, a3}); }
+inline s32 function_AAF6F0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAF6F0, game::exe::fn::other::fn_AAF6F0, self, {a1, a2, a3}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 }
 }

@@ -67,12 +67,12 @@ void* DamageableSection_UninitializedFillWrapper(DamageableSection* self, Damage
 }
 
 x32::Rep rows[] = {
-    {0x878AC0, "auto_ships", "DamageableSection_DestroyRange", GAME_STDCALL(DamageableSection_DestroyRange)},
-    {0x878B40, "auto_ships", "DamageableSection_CopyConstruct", GAME_MEMBER(DamageableSection_CopyConstruct)},
-    {0x879390, "auto_ships", "DamageableSection_AssignFill", GAME_CDECL(DamageableSection_AssignFill)},
-    {0x8794F0, "auto_ships", "DamageableSection_UninitializedCopy", GAME_REGISTERS(DamageableSection_UninitializedCopy)},
-    {0x8798F0, "auto_ships", "DamageableSection_UninitializedFill", GAME_REGISTERS(DamageableSection_UninitializedFill)},
-    {0x87AD20, "auto_ships", "DamageableSection_UninitializedFillWrapper", GAME_MEMBER(DamageableSection_UninitializedFillWrapper)},
+    {EXE_ROW(fn::ships::DamageableSection_DestroyRange), "auto_ships", "DamageableSection_DestroyRange", GAME_STDCALL(DamageableSection_DestroyRange)},
+    {EXE_ROW(fn::other::BSP_DamageableSection_CopyConstruct), "auto_ships", "DamageableSection_CopyConstruct", GAME_MEMBER(DamageableSection_CopyConstruct)},
+    {EXE_ROW(fn::ships::DamageableSection_AssignFill), "auto_ships", "DamageableSection_AssignFill", GAME_CDECL(DamageableSection_AssignFill)},
+    {EXE_ROW(fn::ships::DamageableSection_UninitializedCopy), "auto_ships", "DamageableSection_UninitializedCopy", GAME_REGISTERS(DamageableSection_UninitializedCopy)},
+    {EXE_ROW(fn::app::BSP_DamageableSection_UninitializedFill), "auto_ships", "DamageableSection_UninitializedFill", GAME_REGISTERS(DamageableSection_UninitializedFill)},
+    {EXE_ROW(fn::ships::DamageableSection_UninitializedFillWrapper), "auto_ships", "DamageableSection_UninitializedFillWrapper", GAME_MEMBER(DamageableSection_UninitializedFillWrapper)},
 };
 extern "C" const x32::Fn k3a_00878B40 = GAME_MEMBER(DamageableSection_CopyConstruct); extern "C" void k3_00878B40(x32::Cpu& c) { k3a_00878B40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008798F0 = GAME_REGISTERS(DamageableSection_UninitializedFill); extern "C" void k3_008798F0(x32::Cpu& c) { k3a_008798F0(c); }   // K3 direct target

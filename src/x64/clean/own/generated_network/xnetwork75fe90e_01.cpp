@@ -196,18 +196,18 @@ s32 SessionMessage_VEHICLE_SET_RACE_IsType(s32 type) {
 }
 
 x32::Rep rows[] = {
-    {0x75FE90, "auto_network", "SessionMessage_T_GUN_TURN_SYNC_Construct", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_Construct)},
-    {0x75FF10, "auto_network", "SessionMessage_T_GUN_TURN_SYNC_IsType", GAME_STDCALL(SessionMessage_T_GUN_TURN_SYNC_IsType)},
-    {0x75FF60, "auto_network", "SessionMessage_VEHICLE_GUN_CONTROL_Construct", GAME_MEMBER(SessionMessage_VEHICLE_GUN_CONTROL_Construct)},
-    {0x75FFD0, "auto_network", "SessionMessage_VEHICLE_GUN_CONTROL_IsType", GAME_STDCALL(SessionMessage_VEHICLE_GUN_CONTROL_IsType)},
-    {0x7601A0, "auto_network", "SessionMessage_VEHICLE_UNIT_LAUNCH_Construct", GAME_MEMBER(SessionMessage_VEHICLE_UNIT_LAUNCH_Construct)},
-    {0x760200, "auto_network", "SessionMessage_VEHICLE_ADD_LAUNCHED_Construct", GAME_MEMBER(SessionMessage_VEHICLE_ADD_LAUNCHED_Construct)},
-    {0x760260, "auto_network", "SessionMessage_VEHICLE_SET_PARTY_Construct", GAME_MEMBER(SessionMessage_VEHICLE_SET_PARTY_Construct)},
-    {0x7602C0, "auto_network", "SessionMessage_VEHICLE_SET_PARTY_IsType", GAME_STDCALL(SessionMessage_VEHICLE_SET_PARTY_IsType)},
-    {0x7602F0, "auto_network", "SessionMessage_VEHICLE_SET_PARTY_Write", GAME_MEMBER(SessionMessage_VEHICLE_SET_PARTY_Write)},
-    {0x760340, "auto_network", "SessionMessage_VEHICLE_SET_PARTY_Read", GAME_MEMBER(SessionMessage_VEHICLE_SET_PARTY_Read)},
-    {0x760390, "auto_network", "SessionMessage_VEHICLE_SET_RACE_Construct", GAME_MEMBER(SessionMessage_VEHICLE_SET_RACE_Construct)},
-    {0x7603F0, "auto_network", "SessionMessage_VEHICLE_SET_RACE_IsType", GAME_STDCALL(SessionMessage_VEHICLE_SET_RACE_IsType)},
+    {EXE_ROW(fn::weapons::BSP_SessionMessage_T_GUN_TURN_SYNC_Construct), "auto_network", "SessionMessage_T_GUN_TURN_SYNC_Construct", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_T_GUN_TURN_SYNC_IsType), "auto_network", "SessionMessage_T_GUN_TURN_SYNC_IsType", GAME_STDCALL(SessionMessage_T_GUN_TURN_SYNC_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_GUN_CONTROL_Construct), "auto_network", "SessionMessage_VEHICLE_GUN_CONTROL_Construct", GAME_MEMBER(SessionMessage_VEHICLE_GUN_CONTROL_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_GUN_CONTROL_IsType), "auto_network", "SessionMessage_VEHICLE_GUN_CONTROL_IsType", GAME_STDCALL(SessionMessage_VEHICLE_GUN_CONTROL_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_UNIT_LAUNCH_Construct), "auto_network", "SessionMessage_VEHICLE_UNIT_LAUNCH_Construct", GAME_MEMBER(SessionMessage_VEHICLE_UNIT_LAUNCH_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_ADD_LAUNCHED_Construct), "auto_network", "SessionMessage_VEHICLE_ADD_LAUNCHED_Construct", GAME_MEMBER(SessionMessage_VEHICLE_ADD_LAUNCHED_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SET_PARTY_Construct), "auto_network", "SessionMessage_VEHICLE_SET_PARTY_Construct", GAME_MEMBER(SessionMessage_VEHICLE_SET_PARTY_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SET_PARTY_IsType), "auto_network", "SessionMessage_VEHICLE_SET_PARTY_IsType", GAME_STDCALL(SessionMessage_VEHICLE_SET_PARTY_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SET_PARTY_Write), "auto_network", "SessionMessage_VEHICLE_SET_PARTY_Write", GAME_MEMBER(SessionMessage_VEHICLE_SET_PARTY_Write)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SET_PARTY_Read), "auto_network", "SessionMessage_VEHICLE_SET_PARTY_Read", GAME_MEMBER(SessionMessage_VEHICLE_SET_PARTY_Read)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SET_RACE_Construct), "auto_network", "SessionMessage_VEHICLE_SET_RACE_Construct", GAME_MEMBER(SessionMessage_VEHICLE_SET_RACE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_VEHICLE_SET_RACE_IsType), "auto_network", "SessionMessage_VEHICLE_SET_RACE_IsType", GAME_STDCALL(SessionMessage_VEHICLE_SET_RACE_IsType)},
 };
 const bool installed = install(rows);
 }  // namespace

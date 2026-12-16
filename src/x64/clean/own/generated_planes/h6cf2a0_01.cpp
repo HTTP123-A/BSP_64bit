@@ -26,7 +26,7 @@ void AirOpsSite_WriteState(AirOpsSite* self, SaveWriter* writer) {
 }
 
 x32::Rep rows[] = {
-    {0x6CF2A0, "auto_planes", "AirOpsSite_WriteState", GAME_MEMBER(AirOpsSite_WriteState)},
+    {EXE_ROW(fn::other::BSP_AirOpsSite_WriteState), "auto_planes", "AirOpsSite_WriteState", GAME_MEMBER(AirOpsSite_WriteState)},
 };
 extern "C" const x32::Fn k3a_006CF2A0 = GAME_MEMBER(AirOpsSite_WriteState); extern "C" void k3_006CF2A0(x32::Cpu& c) { k3a_006CF2A0(c); }   // K3 direct target
 const bool installed = install(rows);

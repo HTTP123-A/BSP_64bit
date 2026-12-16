@@ -40,7 +40,7 @@ void enter_9473B0(Cpu& c) {
     edx = ebx;
     ecx = edi;
     wordC = edi;
-    enter(c, entry - 0x28, 0x946DD0u, 0x9473EAu);  // spawn_member_median_00946dd0
+    enter(c, entry - 0x28, game::exe::fn::other::spawn_member_median_00946dd0, game::exe::fn::other::spawn_member_unguarded_partition_009473b0 + 0x3A);  // spawn_member_median_00946dd0
     { const u32 left = edi, right = ebx, result = u32(left - right); carry = left < right; }
     esi = ebx + 0x10;
     if (!carry) goto at94742B;
@@ -59,7 +59,7 @@ at9473F1:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (!carry && !zero) goto at94742B;
-    ebx += 0xFFFFFFF0u;
+    ebx += u32(-16);
     if (edi < ebx) goto at9473F1;
     goto at94742B;
 at947427:
@@ -189,7 +189,7 @@ at947554:
     ecx = esi;
     edx = edi;
     esi += 0x10u;
-    enter(c, entry - 0x20, 0x945E00u, 0x94758Cu);  // record_swap_00945e00
+    enter(c, entry - 0x20, game::exe::fn::other::record_swap_00945e00, game::exe::fn::other::spawn_member_unguarded_partition_009473b0 + 0x1DC);  // record_swap_00945e00
     goto at947592;
 at94758E:
      fpu.drop();
@@ -205,7 +205,7 @@ at9475A3:
     eax = memory<u32>(ebp - 0x10);
     fpu.push(memory<float>(eax + 0xB0));
     ecx = memory<u32>(ebx);
-    ebp += 0xFFFFFFF0u;
+    ebp += u32(-16);
     part<float>(word8, 0) = float(fpu.pop());
     fpu.push(memory<float>(ecx + 0xB0));
     part<float>(arg2, 0) = float(fpu.pop());
@@ -220,7 +220,7 @@ at9475A3:
     ebx -= 0x10u;
     edx = ebp;
     ecx = ebx;
-    enter(c, entry - 0x20, 0x945E00u, 0x9475E3u);  // record_swap_00945e00
+    enter(c, entry - 0x20, game::exe::fn::other::record_swap_00945e00, game::exe::fn::other::spawn_member_unguarded_partition_009473b0 + 0x233);  // record_swap_00945e00
     goto at9475E9;
 at9475E5:
      fpu.drop();
@@ -238,14 +238,14 @@ at9475F7:
     if (esi == edi) goto at947612;
     edx = esi;
     ecx = ebx;
-    enter(c, entry - 0x20, 0x945E00u, 0x947612u);  // record_swap_00945e00
+    enter(c, entry - 0x20, game::exe::fn::other::record_swap_00945e00, game::exe::fn::other::spawn_member_unguarded_partition_009473b0 + 0x262);  // record_swap_00945e00
 at947612:
     edx = edi;
     ecx = ebx;
     esi += 0x10u;
     ebx += 0x10u;
     edi += 0x10u;
-    enter(c, entry - 0x20, 0x945E00u, 0x947624u);  // record_swap_00945e00
+    enter(c, entry - 0x20, game::exe::fn::other::record_swap_00945e00, game::exe::fn::other::spawn_member_unguarded_partition_009473b0 + 0x274);  // record_swap_00945e00
     goto at947550;
 at947629:
     ecx -= 0x10u;
@@ -255,17 +255,17 @@ at947629:
     ebx -= 0x10u;
     if (ecx == ebx) goto at947642;
     edx = ebx;
-    enter(c, entry - 0x20, 0x945E00u, 0x947642u);  // record_swap_00945e00
+    enter(c, entry - 0x20, game::exe::fn::other::record_swap_00945e00, game::exe::fn::other::spawn_member_unguarded_partition_009473b0 + 0x292);  // record_swap_00945e00
 at947642:
     esi -= 0x10u;
     edx = esi;
     ecx = ebx;
-    enter(c, entry - 0x20, 0x945E00u, 0x94764Eu);  // record_swap_00945e00
+    enter(c, entry - 0x20, game::exe::fn::other::record_swap_00945e00, game::exe::fn::other::spawn_member_unguarded_partition_009473b0 + 0x29E);  // record_swap_00945e00
     goto at947550;
 at947653:
     edx = ecx;
     ecx = edi;
-    enter(c, entry - 0x20, 0x945E00u, 0x94765Cu);  // record_swap_00945e00
+    enter(c, entry - 0x20, game::exe::fn::other::record_swap_00945e00, game::exe::fn::other::spawn_member_unguarded_partition_009473b0 + 0x2AC);  // record_swap_00945e00
     edi += 0x10u;
     goto at947550;
 at947664:
@@ -294,12 +294,12 @@ at951F88:
     edx = memory<u32>(eax + 0x5C);
     word8 = 0x20u;
     ecx = esi;
-    enter(c, entry - 8, edx, 0x951F93u);
+    enter(c, entry - 8, edx, game::exe::fn::planes::makeUnitDevices + 0x13);
     if (u8(eax) == 0) goto at951FA3;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x1EC);
     ecx = esi;
-    enter(c, entry - 4, edx, 0x951FA3u);
+    enter(c, entry - 4, edx, game::exe::fn::planes::makeUnitDevices + 0x23);
 at951FA3:
     esi = memory<u32>(esi + 0x44);
     if (esi != 0) goto at951F88;
@@ -309,8 +309,8 @@ at951FAA:
 }
 
 x32::Rep rows[] = {
-    {0x9473B0, "auto_mission", "spawn_member_unguarded_partition", enter_9473B0},
-    {0x951F80, "auto_mission", "devices_kind20_call_1ec", enter_951F80},
+    {s32(game::exe::fn::other::spawn_member_unguarded_partition_009473b0), "auto_mission", "spawn_member_unguarded_partition", enter_9473B0},
+    {s32(game::exe::fn::planes::makeUnitDevices), "auto_mission", "devices_kind20_call_1ec", enter_951F80},
 };
 const bool installed = install(rows);
 }  // namespace

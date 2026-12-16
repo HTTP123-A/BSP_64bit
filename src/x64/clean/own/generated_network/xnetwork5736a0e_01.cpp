@@ -326,18 +326,18 @@ MultiSessionBrowserScreen* MultiSessionBrowserScreen_Construct(MultiSessionBrows
 }
 
 x32::Rep rows[] = {
-    {0x5736A0, "auto_network", "TMPL_SessionRecord_UnguardedPartition", GAME_REGISTERS(TMPL_SessionRecord_UnguardedPartition)},
-    {0x5738C0, "auto_network", "TMPL_SessionRecord_InsertionSort", GAME_REGISTERS(TMPL_SessionRecord_InsertionSort)},
-    {0x573A60, "auto_network", "MultiSessionBrowserScreen_Destruct", GAME_MEMBER(MultiSessionBrowserScreen_Destruct)},
-    {0x573BB0, "auto_network", "MultiSessionBrowserScreen_GetScreenId", GAME_STDCALL(MultiSessionBrowserScreen_GetScreenId)},
-    {0x573BD0, "auto_network", "MultiSessionBrowserWidgetListener_Current1C", GAME_MEMBER(MultiSessionBrowserWidgetListener_Current1C)},
-    {0x573C00, "auto_network", "MultiSessionBrowserScreen_CollectChildren", GAME_MEMBER(MultiSessionBrowserScreen_CollectChildren)},
-    {0x573C90, "auto_network", "function_573C90", GAME_MEMBER(function_573C90)},
-    {0x573DC0, "auto_network", "function_573DC0", GAME_MEMBER(function_573DC0)},
-    {0x573FD0, "auto_network", "TMPL_SessionRecordHeap_SortHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_SortHeap)},
-    {0x574050, "auto_network", "SessionFilter_ReadRankSetting", GAME_MEMBER(SessionFilter_ReadRankSetting)},
-    {0x574100, "auto_network", "SessionRecord_IsJoinable", GAME_MEMBER(SessionRecord_IsJoinable)},
-    {0x574240, "auto_network", "MultiSessionBrowserScreen_Construct", GAME_MEMBER(MultiSessionBrowserScreen_Construct)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_UnguardedPartition_005736a0), "auto_network", "TMPL_SessionRecord_UnguardedPartition", GAME_REGISTERS(TMPL_SessionRecord_UnguardedPartition)},
+    {EXE_ROW(fn::network::TMPL_SessionRecord_InsertionSort_005738c0), "auto_network", "TMPL_SessionRecord_InsertionSort", GAME_REGISTERS(TMPL_SessionRecord_InsertionSort)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_Destruct), "auto_network", "MultiSessionBrowserScreen_Destruct", GAME_MEMBER(MultiSessionBrowserScreen_Destruct)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_GetScreenId), "auto_network", "MultiSessionBrowserScreen_GetScreenId", GAME_STDCALL(MultiSessionBrowserScreen_GetScreenId)},
+    {EXE_ROW(fn::network::MultiSessionBrowserWidgetListener_Current1C), "auto_network", "MultiSessionBrowserWidgetListener_Current1C", GAME_MEMBER(MultiSessionBrowserWidgetListener_Current1C)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_CollectChildren), "auto_network", "MultiSessionBrowserScreen_CollectChildren", GAME_MEMBER(MultiSessionBrowserScreen_CollectChildren)},
+    {EXE_ROW(fn::network::fn_573C90), "auto_network", "function_573C90", GAME_MEMBER(function_573C90)},
+    {EXE_ROW(fn::network::fn_573DC0), "auto_network", "function_573DC0", GAME_MEMBER(function_573DC0)},
+    {EXE_ROW(fn::network::TMPL_SessionRecordHeap_SortHeap_00573fd0), "auto_network", "TMPL_SessionRecordHeap_SortHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_SortHeap)},
+    {EXE_ROW(fn::network::BSP_SessionFilter_ReadRankSetting), "auto_network", "SessionFilter_ReadRankSetting", GAME_MEMBER(SessionFilter_ReadRankSetting)},
+    {EXE_ROW(fn::network::BSP_SessionRecord_IsJoinable), "auto_network", "SessionRecord_IsJoinable", GAME_MEMBER(SessionRecord_IsJoinable)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_Construct), "auto_network", "MultiSessionBrowserScreen_Construct", GAME_MEMBER(MultiSessionBrowserScreen_Construct)},
 };
 extern "C" const x32::Fn k3a_005736A0 = GAME_REGISTERS(TMPL_SessionRecord_UnguardedPartition); extern "C" void k3_005736A0(x32::Cpu& c) { k3a_005736A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005738C0 = GAME_REGISTERS(TMPL_SessionRecord_InsertionSort); extern "C" void k3_005738C0(x32::Cpu& c) { k3a_005738C0(c); }   // K3 direct target

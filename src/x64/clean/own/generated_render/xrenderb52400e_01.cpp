@@ -422,18 +422,18 @@ void ShaderSampler_Destroy(ShaderSampler* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB52400, "auto_render", "RenderServiceTextureHelper_Destroy", GAME_MEMBER(RenderServiceTextureHelper_Destroy)},
-    {0xB52550, "auto_render", "RenderServiceTextureHelper_Construct", GAME_MEMBER(RenderServiceTextureHelper_Construct)},
-    {0xB540B0, "auto_render", "DepthDownscalePass_Initialize", GAME_MEMBER(DepthDownscalePass_Initialize)},
-    {0xB544F0, "auto_render", "Downscale4x4Pass_Initialize", GAME_MEMBER(Downscale4x4Pass_Initialize)},
-    {0xB546F0, "auto_render", "Downscale2x2Pass_Initialize", GAME_MEMBER(Downscale2x2Pass_Initialize)},
-    {0xB54940, "auto_render", "BrightPass_Initialize_D5E1B4", GAME_MEMBER(BrightPass_Initialize_D5E1B4)},
-    {0xB54CE0, "auto_render", "BloomOwner_Render", GAME_MEMBER(BloomOwner_Render)},
-    {0xB54E70, "auto_render", "BloomOwner_Construct_D62150", GAME_MEMBER(BloomOwner_Construct_D62150)},
-    {0xB54EA0, "auto_render", "BloomOwner_Destroy_D62150", GAME_MEMBER(BloomOwner_Destroy_D62150)},
-    {0xB55680, "auto_render", "PooledRenderBatch_RecycleZeroReference", GAME_MEMBER(PooledRenderBatch_RecycleZeroReference)},
-    {0xB56DE0, "auto_render", "ShaderStateList_DestroyAndReturn", GAME_MEMBER(ShaderStateList_DestroyAndReturn)},
-    {0xB56EA0, "auto_render", "ShaderSampler_Destroy", GAME_MEMBER(ShaderSampler_Destroy)},
+    {EXE_ROW(fn::render::RenderServiceTextureHelper_Destroy), "auto_render", "RenderServiceTextureHelper_Destroy", GAME_MEMBER(RenderServiceTextureHelper_Destroy)},
+    {EXE_ROW(fn::render::BSP_RenderServiceTextureHelper_Construct), "auto_render", "RenderServiceTextureHelper_Construct", GAME_MEMBER(RenderServiceTextureHelper_Construct)},
+    {EXE_ROW(fn::app::BSP_DepthDownscalePass_Initialize), "auto_render", "DepthDownscalePass_Initialize", GAME_MEMBER(DepthDownscalePass_Initialize)},
+    {EXE_ROW(fn::app::BSP_Downscale4x4Pass_Initialize), "auto_render", "Downscale4x4Pass_Initialize", GAME_MEMBER(Downscale4x4Pass_Initialize)},
+    {EXE_ROW(fn::app::BSP_Downscale2x2Pass_Initialize), "auto_render", "Downscale2x2Pass_Initialize", GAME_MEMBER(Downscale2x2Pass_Initialize)},
+    {EXE_ROW(fn::app::BSP_BrightPass_Initialize_D5E1B4), "auto_render", "BrightPass_Initialize_D5E1B4", GAME_MEMBER(BrightPass_Initialize_D5E1B4)},
+    {EXE_ROW(fn::render::BloomOwner_Render), "auto_render", "BloomOwner_Render", GAME_MEMBER(BloomOwner_Render)},
+    {EXE_ROW(fn::other::BSP_BloomOwner_Construct_D62150), "auto_render", "BloomOwner_Construct_D62150", GAME_MEMBER(BloomOwner_Construct_D62150)},
+    {EXE_ROW(fn::render::BloomOwner_Destroy_D62150), "auto_render", "BloomOwner_Destroy_D62150", GAME_MEMBER(BloomOwner_Destroy_D62150)},
+    {EXE_ROW(fn::render::PooledRenderBatch_RecycleZeroReference), "auto_render", "PooledRenderBatch_RecycleZeroReference", GAME_MEMBER(PooledRenderBatch_RecycleZeroReference)},
+    {EXE_ROW(fn::render::BSP_ShaderStateList_DestroyAndReturn), "auto_render", "ShaderStateList_DestroyAndReturn", GAME_MEMBER(ShaderStateList_DestroyAndReturn)},
+    {EXE_ROW(fn::render::ShaderSampler_Destroy), "auto_render", "ShaderSampler_Destroy", GAME_MEMBER(ShaderSampler_Destroy)},
 };
 extern "C" const x32::Fn k3a_00B52550 = GAME_MEMBER(RenderServiceTextureHelper_Construct); extern "C" void k3_00B52550(x32::Cpu& c) { k3a_00B52550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B56DE0 = GAME_MEMBER(ShaderStateList_DestroyAndReturn); extern "C" void k3_00B56DE0(x32::Cpu& c) { k3a_00B56DE0(c); }   // K3 direct target

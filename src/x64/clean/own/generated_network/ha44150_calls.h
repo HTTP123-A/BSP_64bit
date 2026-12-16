@@ -5,6 +5,6 @@
 namespace game::ha44150 {
 
 namespace exe {
-inline void XLiveVoice_SetMuteAllAndReapply(Word self, Word a1, Word a2) { callVia<void>(k3_00A49180, 0xA49180, self, {a1, a2}); }
+inline void XLiveVoice_SetMuteAllAndReapply(Word self, Word a1, Word a2) { callVia<void>(k3_00A49180, game::exe::fn::sound::BSP_XLiveVoice_SetMuteAllAndReapply, self, {a1, a2}); }
 }
 }

@@ -1,6 +1,7 @@
 // xai419960_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai419960_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai419960 {
 namespace {
@@ -72,7 +73,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -278,32 +279,37 @@ s32 XNetQosListen(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 x32::Rep rows[] = {
-    {0x419960, "lanec_ai", "STL_Pod8Range_UninitializedCopy", GAME_REGISTERS(STL_Pod8Range_UninitializedCopy)},
-    {0x41C7E0, "lanec_ai", "STL_Pod8Range_UninitializedFillN", GAME_REGISTERS(STL_Pod8Range_UninitializedFillN)},
-    {0x41DAC0, "lanec_ai", "STL_Pod8Range_CopyBackward", GAME_CDECL(STL_Pod8Range_CopyBackward)},
-    {0x41E200, "lanec_ai", "STL_List_Clear", GAME_MEMBER(STL_List_Clear)},
-    {0x4203A0, "lanec_ai", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x468C90, "lanec_ai", "STL_CheckedDwordVector_ClearEmbedded8", GAME_MEMBER(STL_CheckedDwordVector_ClearEmbedded8)},
-    {0x4C2C80, "lanec_ai", "SceneRecordList_PushBack", GAME_MEMBER(SceneRecordList_PushBack)},
-    {0x522B70, "lanec_ai", "TMPL_DList_EraseNode", GAME_MEMBER(TMPL_DList_EraseNode)},
-    {0x6D6200, "lanec_ai", "function_6D6200", GAME_STDCALL(function_6D6200)},
-    {0x6F7B50, "lanec_ai", "function_6F7B50", GAME_STDCALL(function_6F7B50)},
-    {0x7018C0, "lanec_ai", "function_7018C0", GAME_STDCALL(function_7018C0)},
-    {0x752120, "lanec_ai", "Metric_AddInt", GAME_MEMBER(Metric_AddInt)},
-    {0x752170, "lanec_ai", "Metric_AddBool", GAME_MEMBER(Metric_AddBool)},
-    {0x752D50, "lanec_ai", "SessionMessage_METRICSSESSION_Construct", GAME_MEMBER(SessionMessage_METRICSSESSION_Construct)},
-    {0x78BA70, "lanec_ai", "function_78BA70", GAME_REGISTERS(function_78BA70)},
-    {0x888750, "lanec_ai", "function_888750", GAME_STDCALL(function_888750)},
-    {0x8DA160, "lanec_ai", "function_8DA160", GAME_STDCALL(function_8DA160)},
-    {0x920EC0, "lanec_ai", "function_920EC0", GAME_STDCALL(function_920EC0)},
-    {0x941310, "lanec_ai", "function_941310", GAME_STDCALL(function_941310)},
-    {0x96B4C0, "lanec_ai", "STL_WarningRosterList_AllocateCopyNode", GAME_STDCALL(STL_WarningRosterList_AllocateCopyNode)},
-    {0xA4B410, "lanec_ai", "XLiveHostQos_Cancel_Copy", GAME_MEMBER(XLiveHostQos_Cancel_Copy)},
-    {0xA4D476, "lanec_ai", "function_A4D476", GAME_STDCALL(function_A4D476)},
-    {0xA4D488, "lanec_ai", "function_A4D488", GAME_STDCALL(function_A4D488)},
-    {0xA4D5EA, "lanec_ai", "XOnlineCleanup", GAME_STDCALL(XOnlineCleanup)},
-    {0xA4D5F6, "lanec_ai", "XNetQosListen", GAME_STDCALL(XNetQosListen)},
+    {EXE_ROW(fn::ai::STL_Pod8Range_UninitializedCopy), "lanec_ai", "STL_Pod8Range_UninitializedCopy", GAME_REGISTERS(STL_Pod8Range_UninitializedCopy)},
+    {EXE_ROW(fn::ai::STL_Pod8Range_UninitializedFillN), "lanec_ai", "STL_Pod8Range_UninitializedFillN", GAME_REGISTERS(STL_Pod8Range_UninitializedFillN)},
+    {EXE_ROW(fn::ai::STL_Pod8Range_CopyBackward), "lanec_ai", "STL_Pod8Range_CopyBackward", GAME_CDECL(STL_Pod8Range_CopyBackward)},
+    {EXE_ROW(fn::other::STL_List_Clear_0041E200), "lanec_ai", "STL_List_Clear", GAME_MEMBER(STL_List_Clear)},
+    {EXE_ROW(fn::ai::STL_xlen_throw), "lanec_ai", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::other::STL_CheckedDwordVector_ClearEmbedded8_00468C90), "lanec_ai", "STL_CheckedDwordVector_ClearEmbedded8", GAME_MEMBER(STL_CheckedDwordVector_ClearEmbedded8)},
+    {EXE_ROW(fn::ai::SceneRecordList_PushBack), "lanec_ai", "SceneRecordList_PushBack", GAME_MEMBER(SceneRecordList_PushBack)},
+    {EXE_ROW(fn::other::TMPL_DList_EraseNode_00522b70), "lanec_ai", "TMPL_DList_EraseNode", GAME_MEMBER(TMPL_DList_EraseNode)},
+    {EXE_ROW(fn::ai::function_6D6200), "lanec_ai", "function_6D6200", GAME_STDCALL(function_6D6200)},
+    {EXE_ROW(fn::ai::function_6F7B50), "lanec_ai", "function_6F7B50", GAME_STDCALL(function_6F7B50)},
+    {EXE_ROW(fn::ai::function_7018C0), "lanec_ai", "function_7018C0", GAME_STDCALL(function_7018C0)},
+    {EXE_ROW(fn::ai::Metric_AddInt), "lanec_ai", "Metric_AddInt", GAME_MEMBER(Metric_AddInt)},
+    {EXE_ROW(fn::ai::Metric_AddBool), "lanec_ai", "Metric_AddBool", GAME_MEMBER(Metric_AddBool)},
+    {EXE_ROW(fn::ai::SessionMessage_METRICSSESSION_Construct), "lanec_ai", "SessionMessage_METRICSSESSION_Construct", GAME_MEMBER(SessionMessage_METRICSSESSION_Construct)},
+    {EXE_ROW(fn::network::fn_78BA70), "lanec_ai", "function_78BA70", GAME_REGISTERS(function_78BA70)},
+    {EXE_ROW(fn::script::fn_888750), "lanec_ai", "function_888750", GAME_STDCALL(function_888750)},
+    {EXE_ROW(fn::ai::function_8DA160), "lanec_ai", "function_8DA160", GAME_STDCALL(function_8DA160)},
+    {EXE_ROW(fn::ai::function_920EC0), "lanec_ai", "function_920EC0", GAME_STDCALL(function_920EC0)},
+    {EXE_ROW(fn::ai::function_941310), "lanec_ai", "function_941310", GAME_STDCALL(function_941310)},
+    {EXE_ROW(fn::ai::STL_WarningRosterList_AllocateCopyNode), "lanec_ai", "STL_WarningRosterList_AllocateCopyNode", GAME_STDCALL(STL_WarningRosterList_AllocateCopyNode)},
+    {EXE_ROW(fn::network::BSP_XLiveHostQos_Cancel_Copy), "lanec_ai", "XLiveHostQos_Cancel_Copy", GAME_MEMBER(XLiveHostQos_Cancel_Copy)},
+    {EXE_ROW(fn::shared::fn_A4D476), "lanec_ai", "function_A4D476", GAME_STDCALL(function_A4D476)},
+    {EXE_ROW(fn::network::fn_A4D488), "lanec_ai", "function_A4D488", GAME_STDCALL(function_A4D488)},
+    {EXE_ROW(fn::other::XOnlineCleanup), "lanec_ai", "XOnlineCleanup", GAME_STDCALL(XOnlineCleanup)},
+    {EXE_ROW(fn::other::XNetQosListen), "lanec_ai", "XNetQosListen", GAME_STDCALL(XNetQosListen)},
 };
+extern "C" const x32::Fn k3a_0041E200 = GAME_MEMBER(STL_List_Clear); extern "C" void k3_0041E200(x32::Cpu& c) { k3a_0041E200(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00522B70 = GAME_MEMBER(TMPL_DList_EraseNode); extern "C" void k3_00522B70(x32::Cpu& c) { k3a_00522B70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078BA70 = GAME_REGISTERS(function_78BA70); extern "C" void k3_0078BA70(x32::Cpu& c) { k3a_0078BA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00888750 = GAME_STDCALL(function_888750); extern "C" void k3_00888750(x32::Cpu& c) { k3a_00888750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A4B410 = GAME_MEMBER(XLiveHostQos_Cancel_Copy); extern "C" void k3_00A4B410(x32::Cpu& c) { k3a_00A4B410(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

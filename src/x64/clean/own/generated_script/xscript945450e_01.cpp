@@ -12,7 +12,7 @@ Object_7* lua_spawn_light(s32 value) {
     struct { String part; u8 rest[4]; } string_{};
     String& string = string_.part;
     if (!(g_F89B58 & 1)) {
-        global<u32>(0xF89B58) |= 1;
+        global<u32>(game::exe::var::data::data_F89B58) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const s32 characters = string.characters.address;
         g_F89B54 = 0;
@@ -36,7 +36,7 @@ Object_7* lua_spawn_light(s32 value) {
     LuaObject& luaObject4 = luaObject4_.part;
     Object_7* vector3{};
     if (exe::NativeTaggedB6_ReadDword0C(&luaObject) < 3) {
-        vector3 = pointer<Object_7>(0xF87574);
+        vector3 = pointer<Object_7>(game::exe::var::nowhere);
     }
     else {
         auto* argumentAt = exe::LuaObject_ArgumentAt(&luaObject, &luaObject4, 2);
@@ -94,7 +94,7 @@ Object_7* lua_spawn_light(s32 value) {
 Object_7* SpawnManager_LuaIsIDRequested(SpawnManager* self, s32 arg1) {
     String string{};
     if (!(g_F89B60 & 1)) {
-        global<u32>(0xF89B60) |= 1;
+        global<u32>(game::exe::var::data::data_F89B60) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         const s32 characters = string.characters.address;
         g_F89B5C = 0;
@@ -158,8 +158,8 @@ Object_7* SpawnManager_LuaIsIDRequested(SpawnManager* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x945450, "auto_script", "lua_spawn_light", GAME_MEMBER(lua_spawn_light)},
-    {0x945850, "auto_script", "SpawnManager_LuaIsIDRequested", GAME_MEMBER(SpawnManager_LuaIsIDRequested)},
+    {EXE_ROW(fn::script::lua_spawn_light), "auto_script", "lua_spawn_light", GAME_MEMBER(lua_spawn_light)},
+    {EXE_ROW(fn::script::BSP_SpawnManager_LuaIsIDRequested), "auto_script", "SpawnManager_LuaIsIDRequested", GAME_MEMBER(SpawnManager_LuaIsIDRequested)},
 };
 const bool installed = install(rows);
 }  // namespace

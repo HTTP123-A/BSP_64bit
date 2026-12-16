@@ -7,7 +7,7 @@
 namespace game::xscript88ba00e {
 
 namespace exe {
-inline bool LuaValue_IsEntityHandle(Word self) { return callVia<bool>(k3_008889C0, 0x8889C0, self); }
-inline bool LuaObject_IsVector3Table(Word self) { return callVia<bool>(k3_0088B840, 0x88B840, self); }
+inline bool LuaValue_IsEntityHandle(Word self) { return callVia<bool>(k3_008889C0, game::exe::fn::script::BSP_LuaValue_IsEntityHandle, self); }
+inline bool LuaObject_IsVector3Table(Word self) { return callVia<bool>(k3_0088B840, game::exe::fn::luaObject::isVector3Table, self); }
 }
 }

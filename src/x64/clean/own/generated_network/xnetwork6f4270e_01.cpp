@@ -90,7 +90,7 @@ void enter_70E890(Cpu& c) {
     eax = esp;
     memory<u32>(eax + 4) = esi;
     esi = memory<u32>(esp + 0x24);
-    edx = 0xCFD760u;  // "leader"
+    edx = game::exe::var::text::leader;  // "leader"
     memory<u32>(esp + 0x1C) = esp;
     ecx = 0;
     push(c, edx);
@@ -100,7 +100,7 @@ void enter_70E890(Cpu& c) {
     push(c, ecx);
     ecx = esi;
     memory<u32>(esp + 0x20) = ebp;
-    enter(c, esp, edx, 0x70E8C8u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x38);
     ecx = memory<u32>(ebp + 0x4FC);
     esp -= 8;
     eax = esp;
@@ -109,11 +109,11 @@ void enter_70E890(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE4AD0u;  // "type"
+    memory<u32>(eax + 4) = game::exe::var::strings::type;  // "type"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x70E8F7u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x67);
     ecx = memory<u32>(ebp + 0x500);
     esp -= 8;
     eax = esp;
@@ -122,11 +122,11 @@ void enter_70E890(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFD758u;  // "shape"
+    memory<u32>(eax + 4) = game::exe::var::text::shape;  // "shape"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x70E926u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x96);
     { const u32 bits = memory<u32>(ebp + 0x504); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -135,19 +135,19 @@ void enter_70E890(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFD74Cu;  // "maxSpeed"
+    memory<u32>(eax + 4) = game::exe::var::text::maxSpeed;  // "maxSpeed"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x70E959u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0xC9);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFD740u;  // "unitList"
+    memory<u32>(eax + 4) = game::exe::var::text::unitList;  // "unitList"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 4);
     ecx = esi;
-    enter(c, esp, edx, 0x70E974u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0xE4);
     { const u32 left = memory<u32>(ebp + 0x4F8), right = 0, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     memory<u32>(esp + 0x1C) = 0;
     if (less || zero) goto at70EADE;
@@ -161,7 +161,7 @@ at70E98C:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
-    enter(c, esp, eax, 0x70E9A7u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x117);
     ecx = memory<u32>(ebp - 0x20);
     esp -= 8;
     eax = esp;
@@ -169,13 +169,13 @@ at70E98C:
     memory<u32>(eax) = 4;
     edx = memory<u32>(esi);
     memory<u32>(esp + 0x1C) = esp;
-    eax = 0xCFD738u;  // "unitID"
+    eax = game::exe::var::text::unitID;  // "unitID"
     push(c, eax);
     eax = 0;
     push(c, eax);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
-    enter(c, esp, eax, 0x70E9CEu);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x13E);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 5;
@@ -184,19 +184,19 @@ at70E98C:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFD724u;  // "relativePosition"
+    memory<u32>(eax + 4) = game::exe::var::text::relativePosition;  // "relativePosition"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
-    enter(c, esp, eax, 0x70E9FAu);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x16A);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFD71Cu;  // "dist"
+    memory<u32>(eax + 4) = game::exe::var::text::dist;  // "dist"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
-    enter(c, esp, eax, 0x70EA15u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x185);
     edi = 0;
     ebx = ebp;
     esp = esp;
@@ -208,7 +208,7 @@ at70EA20:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 4);
     ecx = esi;
-    enter(c, esp, eax, 0x70EA37u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x1A7);
     { const u32 bits = memory<u32>(ebx - 0x10); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -217,11 +217,11 @@ at70EA20:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCEB488u;
+    memory<u32>(eax + 4) = game::exe::var::rdata::rdata_CEB488;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
-    enter(c, esp, eax, 0x70EA67u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x1D7);
     { const u32 bits = memory<u32>(ebx); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     eax = esp;
@@ -230,26 +230,26 @@ at70EA20:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFD718u;
+    memory<u32>(eax + 4) = game::exe::var::rdata::rdata_CFD718;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
-    enter(c, esp, eax, 0x70EA96u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x206);
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x70EA9Fu);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x20F);
     edi += 1;
     ebx += 4;
     if (s32(edi) < 4) goto at70EA20;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x70EAB7u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x227);
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x70EAC0u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x230);
     eax = memory<u32>(esp + 0x1C);
     ecx = memory<u32>(esp + 0x10);
     eax += 1;
@@ -261,7 +261,7 @@ at70EADE:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x70EAE7u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890 + 0x257);
     edi = pop(c);
     esi = pop(c);
     ebp = pop(c);
@@ -320,18 +320,18 @@ s32 SessionMessage93_MatchesType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6F4270, "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_Read", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_Read)},
-    {0x6F4300, "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_DestructBody", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_DestructBody)},
-    {0x6FC9F0, "auto_network", "SessionMessage_DEPTHCHARGE_CREATE_ApplyFields", GAME_MEMBER(SessionMessage_DEPTHCHARGE_CREATE_ApplyFields)},
-    {0x6FCB30, "auto_network", "SessionMessage_DEPTHCHARGE_CREATE_IsType", GAME_STDCALL(SessionMessage_DEPTHCHARGE_CREATE_IsType)},
-    {0x6FCB60, "auto_network", "SessionMessage_DEPTHCHARGE_CREATE_Write", GAME_MEMBER(SessionMessage_DEPTHCHARGE_CREATE_Write)},
-    {0x6FCBC0, "auto_network", "SessionMessage_DEPTHCHARGE_CREATE_Read", GAME_MEMBER(SessionMessage_DEPTHCHARGE_CREATE_Read)},
-    {0x70E890, "auto_network", "ObserverMember_WriteRef", enter_70E890},
-    {0x71C640, "auto_network", "SessionMessage90_MatchesType", GAME_STDCALL(SessionMessage90_MatchesType)},
-    {0x71C670, "auto_network", "SessionMessage90_Write", GAME_MEMBER(SessionMessage90_Write)},
-    {0x71C6C0, "auto_network", "SessionMessage90_Read", GAME_MEMBER(SessionMessage90_Read)},
-    {0x71C730, "auto_network", "SessionMessage_GAMEUNIT_CLEARCMD_Construct", GAME_MEMBER(SessionMessage_GAMEUNIT_CLEARCMD_Construct)},
-    {0x71C770, "auto_network", "SessionMessage93_MatchesType", GAME_STDCALL(SessionMessage93_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_INFERIORLIST_Read), "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_Read", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_Read)},
+    {EXE_ROW(fn::network::SessionMessage_COMMANDBUILDING_INFERIORLIST_Dest), "auto_network", "SessionMessage_COMMANDBUILDING_INFERIORLIST_DestructBody", GAME_MEMBER(SessionMessage_COMMANDBUILDING_INFERIORLIST_DestructBody)},
+    {EXE_ROW(fn::network::SessionMessage_DEPTHCHARGE_CREATE_ApplyFields), "auto_network", "SessionMessage_DEPTHCHARGE_CREATE_ApplyFields", GAME_MEMBER(SessionMessage_DEPTHCHARGE_CREATE_ApplyFields)},
+    {EXE_ROW(fn::network::SessionMessage_DEPTHCHARGE_CREATE_IsType), "auto_network", "SessionMessage_DEPTHCHARGE_CREATE_IsType", GAME_STDCALL(SessionMessage_DEPTHCHARGE_CREATE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_DEPTHCHARGE_CREATE_Write), "auto_network", "SessionMessage_DEPTHCHARGE_CREATE_Write", GAME_MEMBER(SessionMessage_DEPTHCHARGE_CREATE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_DEPTHCHARGE_CREATE_Read), "auto_network", "SessionMessage_DEPTHCHARGE_CREATE_Read", GAME_MEMBER(SessionMessage_DEPTHCHARGE_CREATE_Read)},
+    {s32(game::exe::fn::other::BSP_ObserverMember_WriteRef_0070e890), "auto_network", "ObserverMember_WriteRef", enter_70E890},
+    {EXE_ROW(fn::network::SessionMessage90_MatchesType), "auto_network", "SessionMessage90_MatchesType", GAME_STDCALL(SessionMessage90_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage90_Write), "auto_network", "SessionMessage90_Write", GAME_MEMBER(SessionMessage90_Write)},
+    {EXE_ROW(fn::network::SessionMessage90_Read), "auto_network", "SessionMessage90_Read", GAME_MEMBER(SessionMessage90_Read)},
+    {EXE_ROW(fn::message::clearOrder), "auto_network", "SessionMessage_GAMEUNIT_CLEARCMD_Construct", GAME_MEMBER(SessionMessage_GAMEUNIT_CLEARCMD_Construct)},
+    {EXE_ROW(fn::network::SessionMessage93_MatchesType), "auto_network", "SessionMessage93_MatchesType", GAME_STDCALL(SessionMessage93_MatchesType)},
 };
 const bool installed = install(rows);
 }  // namespace

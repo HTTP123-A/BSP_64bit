@@ -225,18 +225,18 @@ ShipAi* function_9E8420(ShipAi* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9E4A00, "auto_ai", "function_9E4A00", GAME_MEMBER(function_9E4A00)},
-    {0x9E4DF0, "auto_ai", "function_9E4DF0", GAME_MEMBER(function_9E4DF0)},
-    {0x9E50E0, "auto_ai", "function_9E50E0", GAME_MEMBER(function_9E50E0)},
-    {0x9E5110, "auto_ai", "ShipAiListOwner_Destruct", GAME_MEMBER(ShipAiListOwner_Destruct)},
-    {0x9E5130, "auto_ai", "ShipAiPlanner_Destruct", GAME_MEMBER(ShipAiPlanner_Destruct)},
-    {0x9E52E0, "auto_ai", "ShipAi_ObstacleNodeConstruct", GAME_MEMBER(ShipAi_ObstacleNodeConstruct)},
-    {0x9E5460, "auto_ai", "ShipAi_DestructBase", GAME_MEMBER(ShipAi_DestructBase)},
-    {0x9E5530, "auto_ai", "ShipAi_AttackMoveRingConstruct", GAME_MEMBER(ShipAi_AttackMoveRingConstruct)},
-    {0x9E5CA0, "auto_ai", "ShipAi_AttackMoveApproachConstruct", GAME_MEMBER(ShipAi_AttackMoveApproachConstruct)},
-    {0x9E5DA0, "auto_ai", "ShipAi_ApproachRateSlotBearing", GAME_MEMBER(ShipAi_ApproachRateSlotBearing)},
-    {0x9E8360, "auto_ai", "ShipAi_TrafficRecord_Construct", GAME_MEMBER(ShipAi_TrafficRecord_Construct)},
-    {0x9E8420, "auto_ai", "function_9E8420", GAME_MEMBER(function_9E8420)},
+    {EXE_ROW(fn::ai::function_9E4A00), "auto_ai", "function_9E4A00", GAME_MEMBER(function_9E4A00)},
+    {EXE_ROW(fn::ai::function_9E4DF0), "auto_ai", "function_9E4DF0", GAME_MEMBER(function_9E4DF0)},
+    {EXE_ROW(fn::ai::function_9E50E0), "auto_ai", "function_9E50E0", GAME_MEMBER(function_9E50E0)},
+    {EXE_ROW(fn::ai::ShipAiListOwner_Destruct), "auto_ai", "ShipAiListOwner_Destruct", GAME_MEMBER(ShipAiListOwner_Destruct)},
+    {EXE_ROW(fn::ships::BSP_ShipAiPlanner_Destruct), "auto_ai", "ShipAiPlanner_Destruct", GAME_MEMBER(ShipAiPlanner_Destruct)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeConstruct), "auto_ai", "ShipAi_ObstacleNodeConstruct", GAME_MEMBER(ShipAi_ObstacleNodeConstruct)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_DestructBase), "auto_ai", "ShipAi_DestructBase", GAME_MEMBER(ShipAi_DestructBase)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_AttackMoveRingConstruct), "auto_ai", "ShipAi_AttackMoveRingConstruct", GAME_MEMBER(ShipAi_AttackMoveRingConstruct)},
+    {EXE_ROW(fn::ships::BSP_ShipAi_AttackMoveApproachConstruct), "auto_ai", "ShipAi_AttackMoveApproachConstruct", GAME_MEMBER(ShipAi_AttackMoveApproachConstruct)},
+    {EXE_ROW(fn::ai::ShipAi_ApproachRateSlotBearing), "auto_ai", "ShipAi_ApproachRateSlotBearing", GAME_MEMBER(ShipAi_ApproachRateSlotBearing)},
+    {EXE_ROW(fn::shipAi::trafficRecordConstruct), "auto_ai", "ShipAi_TrafficRecord_Construct", GAME_MEMBER(ShipAi_TrafficRecord_Construct)},
+    {EXE_ROW(fn::ai::function_9E8420), "auto_ai", "function_9E8420", GAME_MEMBER(function_9E8420)},
 };
 extern "C" const x32::Fn k3a_009E5130 = GAME_MEMBER(ShipAiPlanner_Destruct); extern "C" void k3_009E5130(x32::Cpu& c) { k3a_009E5130(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E52E0 = GAME_MEMBER(ShipAi_ObstacleNodeConstruct); extern "C" void k3_009E52E0(x32::Cpu& c) { k3a_009E52E0(c); }   // K3 direct target

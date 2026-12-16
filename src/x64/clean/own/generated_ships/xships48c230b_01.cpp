@@ -25,7 +25,7 @@ void enter_48C230(Cpu& c) {
     u32 &word84 = memory<u32>(entry - 0x84), &word88 = memory<u32>(entry - 0x88), &word8C = memory<u32>(entry - 0x8C), &word90 = memory<u32>(entry - 0x90);
     u32 &word94 = memory<u32>(entry - 0x94), &word98 = memory<u32>(entry - 0x98), &word9C = memory<u32>(entry - 0x9C), &wordA0 = memory<u32>(entry - 0xA0);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC62A48u;
+    word8 = game::exe::fn::eh::BSP_LandingLane_RebuildPathOntoIsland;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -40,7 +40,7 @@ void enter_48C230(Cpu& c) {
     { const u32 bits = memory<u32>(eax + 0x11B8); x0 = {}; x0.u[0] = bits; }
     word6C = x0.u[0];
     { const u32 bits = memory<u32>(eax + 0x11BC); x0 = {}; x0.u[0] = bits; }
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x19CC);
     word90 = edi;
     edi = memory<u32>(ecx + 0x34C);
@@ -53,7 +53,7 @@ at48C2A0:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x5C);
     word94 = 0x44u;
-    enter(c, entry - 0x94, eax, 0x48C2ACu);
+    enter(c, entry - 0x94, eax, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x7C);
     if (u8(eax) == 0) goto at48C2DA;
     fpu.push(part<float>(word68, 0));
     ebx = memory<u32>(edi + 8);
@@ -61,8 +61,8 @@ at48C2A0:
     ecx = ebx;
     fpu.push(part<float>(word70, 0));
     part<float>(word98, 0) = float(fpu.pop());
-    enter(c, entry - 0x98, 0x87FA50u, 0x48C2CCu);  // Landscape_ForwardHeightAt
-    fpu.push(memory<double>(0xCE6658u));
+    enter(c, entry - 0x98, game::exe::fn::entity::groundHeight, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x9C);  // Landscape_ForwardHeightAt
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE6658));
     std::swap(fpu[0], fpu[1]);
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -75,26 +75,26 @@ at48C2E3:
     memory<u32>(esi + 0xD8) = ebx;
 at48C2E9:
     word94 = 0x210u;
-    enter(c, entry - 0x94, 0xBF55BEu, 0x48C2F3u);  // operator_new
+    enter(c, entry - 0x94, game::exe::fn::memory::takeBytes, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0xC3);  // operator_new
     word98 = 0x210u;
     edi = eax;
     word9C = 0;
     wordA0 = edi;
-    enter(c, entry - 0xA0, 0xBF79F0u, 0x48C302u);  // _memset
+    enter(c, entry - 0xA0, game::exe::fn::other::memset, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0xD2);  // _memset
     word80 = edi;
     { const u32 result = u32(edi); zero = result == 0; }
     word4 = 0;
     if (zero) goto at48C325;
     word94 = 0;
     ecx = edi;
-    enter(c, entry - 0x94, 0x47B660u, 0x48C321u);  // Path_Construct
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_Path_Construct, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0xF1);  // Path_Construct
     ebx = eax;
     goto at48C327;
 at48C325:
     ebx = 0;
 at48C327:
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
     eax = memory<u32>(esi + 0xD8);
     edx = memory<u32>(ebx);
     edx = memory<u32>(edx + 0x98);
@@ -121,7 +121,7 @@ at48C327:
     word9C = eax;
     ecx = ebx;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x9C, edx, 0x48C3BFu);
+    enter(c, entry - 0x9C, edx, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x18F);
     edi = 0;
 at48C3C1:
     ecx = memory<u32>(esi + 0x20);
@@ -138,10 +138,10 @@ at48C3D7:
     word94 = edi;
     eax = entry - 0x58;
     word98 = eax;
-    enter(c, entry - 0x98, 0x7AF800u, 0x48C3E6u);  // ScenePath_TransformPointToWorld
+    enter(c, entry - 0x98, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x1B6);  // ScenePath_TransformPointToWorld
     word94 = eax;
     ecx = ebx + 0x1E4;
-    enter(c, entry - 0x94, 0x7AD330u, 0x48C3F2u);  // PathPoints_AddPointLocal
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x1C2);  // PathPoints_AddPointLocal
     edi += 1;
     goto at48C3C1;
 at48C3F7:
@@ -173,19 +173,19 @@ at48C3F7:
     part<float>(word94, 0) = float(fpu.pop());
     fpu.push(part<float>(word7C, 0));
     part<float>(word98, 0) = float(fpu.pop());
-    enter(c, entry - 0x98, 0x87FA50u, 0x48C46Fu);  // Landscape_ForwardHeightAt
+    enter(c, entry - 0x98, game::exe::fn::entity::groundHeight, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x23F);  // Landscape_ForwardHeightAt
     ecx = entry - 0x7C;
     part<float>(word78, 0) = float(fpu.pop());
     edi = ebx + 0x1E4;
     word94 = ecx;
     ecx = edi;
-    enter(c, entry - 0x94, 0x7AD330u, 0x48C485u);  // PathPoints_AddPointLocal
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x255);  // PathPoints_AddPointLocal
     fpu.push(memory<float>(esi + 0x190));
     fpu[0] = fpu.sub(fpu[0], memory<float>(esi + 0x184));
     eax = memory<u32>(esi + 0x14C);
     eax += 0x94u;
     ecx = memory<u32>(esi + 0xD8);
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A210u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A210));
     part<float>(word80, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax));
     fpu.push(part<float>(word80, 0));
@@ -215,12 +215,12 @@ at48C3F7:
     part<float>(word74, 0) = float(fpu[0]);
     part<float>(word94, 0) = float(fpu.pop());
     part<float>(word98, 0) = float(fpu.pop());
-    enter(c, entry - 0x98, 0x87FA50u, 0x48C517u);  // Landscape_ForwardHeightAt
+    enter(c, entry - 0x98, game::exe::fn::entity::groundHeight, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x2E7);  // Landscape_ForwardHeightAt
     edx = entry - 0x7C;
     part<float>(word78, 0) = float(fpu.pop());
     word94 = edx;
     ecx = edi;
-    enter(c, entry - 0x94, 0x7AD330u, 0x48C527u);  // PathPoints_AddPointLocal
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_PathPoints_AddPointLocal, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x2F7);  // PathPoints_AddPointLocal
     eax = memory<u32>(ebx + 0x1EC);
     if (eax != 0) goto at48C535;
     ebx = 0;
@@ -233,8 +233,8 @@ at48C540:
     ebx += 0xFFFFFFFFu;
     word94 = ebx;
     ecx = edi;
-    enter(c, entry - 0x94, 0x7B05E0u, 0x48C54Bu);
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xD7A210u));
+    enter(c, entry - 0x94, game::exe::fn::shared::fn_7B05E0, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x31B);
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A210));
     memory<u32>(esi + 0x28) += 2;
     memory<u32>(esi + 0x20) = edi;
     memory<float>(esi + 0x190) = float(fpu.pop());
@@ -251,7 +251,7 @@ at48C573:
     eax = entry - 0x58;
     word98 = eax;
     ecx = edi;
-    enter(c, entry - 0x98, 0x7AF800u, 0x48C580u);  // ScenePath_TransformPointToWorld
+    enter(c, entry - 0x98, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x350);  // ScenePath_TransformPointToWorld
     fpu.push(memory<float>(eax));
     memory<float>(esi + 0x1A8) = float(fpu.pop());
     edi = esi + 0x19C;
@@ -273,10 +273,10 @@ at48C5C1:
     ecx = entry - 0x58;
     word98 = ecx;
     ecx = memory<u32>(esi + 0x20);
-    enter(c, entry - 0x98, 0x7AF800u, 0x48C5CFu);  // ScenePath_TransformPointToWorld
+    enter(c, entry - 0x98, game::exe::fn::planes::pointOfPath, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x39F);  // ScenePath_TransformPointToWorld
     word94 = eax;
     ecx = edi;
-    enter(c, entry - 0x94, 0x427D10u, 0x48C5D7u);  // Aabb3_IncludePoint
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_Aabb3_IncludePoint, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x3A7);  // Aabb3_IncludePoint
     ebx += 1;
     if (s32(ebx) <= s32(ebp)) goto at48C5C1;
 at48C5DE:
@@ -284,7 +284,7 @@ at48C5DE:
     ecx = esi;
     fpu[0] = fpu.sub(fpu[0], memory<float>(esi + 0x184));
     fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x188));
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A210u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A210));
     fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x3C));
     part<float>(word80, 0) = float(fpu.pop());
     fpu.push(memory<float>(esi + 0x138));
@@ -324,7 +324,7 @@ at48C5DE:
     memory<float>(esi + 0x1AC) = float(fpu.pop());
     fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x1B0));
     memory<float>(esi + 0x1B0) = float(fpu.pop());
-    enter(c, entry - 0x90, 0x48A5A0u, 0x48C684u);  // TrafficRuntime_KillAllMembers
+    enter(c, entry - 0x90, game::exe::fn::other::BSP_TrafficRuntime_KillAllMembers, game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland + 0x454);  // TrafficRuntime_KillAllMembers
     ecx = wordC;
     edi = word90;
     esi = word8C;
@@ -335,7 +335,7 @@ at48C5DE:
 }
 
 x32::Rep rows[] = {
-    {0x48C230, "auto_ships", "LandingLane_RebuildPathOntoIsland", enter_48C230},
+    {s32(game::exe::fn::planes::BSP_LandingLane_RebuildPathOntoIsland), "auto_ships", "LandingLane_RebuildPathOntoIsland", enter_48C230},
 };
 const bool installed = install(rows);
 }  // namespace

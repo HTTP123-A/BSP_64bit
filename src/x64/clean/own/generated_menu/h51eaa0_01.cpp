@@ -68,7 +68,7 @@ void HudBinoculars_StepInputAxes(HudBinoculars* self, float* wantedZoom, float m
 }
 
 x32::Rep rows[] = {
-    {0x51EAA0, "auto_menu", "HudBinoculars_StepInputAxes", GAME_REGISTERS(HudBinoculars_StepInputAxes)},
+    {EXE_ROW(fn::camera::BSP_HudBinoculars_StepInputAxes), "auto_menu", "HudBinoculars_StepInputAxes", GAME_REGISTERS(HudBinoculars_StepInputAxes)},
 };
 extern "C" const x32::Fn k3a_0051EAA0 = GAME_REGISTERS(HudBinoculars_StepInputAxes); extern "C" void k3_0051EAA0(x32::Cpu& c) { k3a_0051EAA0(c); }   // K3 direct target
 const bool installed = install(rows);

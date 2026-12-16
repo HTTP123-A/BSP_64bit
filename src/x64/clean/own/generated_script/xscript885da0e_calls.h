@@ -5,26 +5,26 @@
 #include "xscript885da0e_types.h"
 
 namespace game::xscript885da0e {
-constexpr u32 kText_Scripts_missions = 0xD0E738;   // "Scripts/missions/"
-constexpr u32 kText_d = 0xCE3A34;   // "%d"
-constexpr u32 kText_lua = 0xCFD2C8;   // ".lua"
-constexpr u32 kText_thisTable = 0xCE7494;   // "thisTable"
+constexpr u32 kText_Scripts_missions = game::exe::var::text::Scripts_missions;   // "Scripts/missions/"
+constexpr u32 kText_d = game::exe::var::rdata::rdata_CE3A34;   // "%d"
+constexpr u32 kText_lua = game::exe::var::text::lua;   // ".lua"
+constexpr u32 kText_thisTable = game::exe::var::text::thisTable;   // "thisTable"
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 LuaMachine_Remove(Word self, Word a1) { return callVia<s32>(k3_006B7EA0, 0x6B7EA0, self, {a1}); }
-inline s32 LuaMachine_PushBoolean(Word self, Word a1) { return callVia<s32>(k3_006B80C0, 0x6B80C0, self, {a1}); }
-inline s32 LuaMachine_PushNumber(Word self, Word a1) { return callVia<s32>(k3_006B80E0, 0x6B80E0, self, {a1}); }
-inline s32 LuaMachine_PushString(Word self, Word a1) { return call<s32>(0x6B8120, self, {a1}); }
-inline s32 LuaMachine_PushNil(Word self) { return callVia<s32>(k3_006B8130, 0x6B8130, self); }
-inline s32 LuaMachine_GetGlobal(Word self, Word a1) { return callVia<s32>(k3_006B8460, 0x6B8460, self, {a1}); }
-inline s32 LuaMachine_GetTable(Word self, Word a1) { return call<s32>(0x6B8470, self, {a1}); }
-inline s32 LuaMachine_CreateTable(Word self) { return callVia<s32>(k3_006B84B0, 0x6B84B0, self); }
-inline s32 MissionLuaVariant_AdvancePair(Word self) { return call<s32>(0x6EDA20, self); }
-template <class... A> s32 MissionLua_FormatSelfKey(A... a) { return callVia<s32>(k3_00884240, 0x884240, 0, {Word(a)...}); }
-inline s32 variant_store_in_table(Word self, Word a1, Word a2) { return call<s32>(0x885A70, self, {a1, a2}); }
-inline s32 MissionLuaHost_RunScriptWithVariants(Word self, Word a1, Word a2) { return call<s32>(0x885FB0, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 LuaMachine_Remove(Word self, Word a1) { return callVia<s32>(k3_006B7EA0, game::exe::fn::script::BSP_LuaMachine_Remove, self, {a1}); }
+inline s32 LuaMachine_PushBoolean(Word self, Word a1) { return callVia<s32>(k3_006B80C0, game::exe::fn::script::BSP_LuaMachine_PushBoolean, self, {a1}); }
+inline s32 LuaMachine_PushNumber(Word self, Word a1) { return callVia<s32>(k3_006B80E0, game::exe::fn::script::BSP_LuaMachine_PushNumber, self, {a1}); }
+inline s32 LuaMachine_PushString(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaMachine_PushString, self, {a1}); }
+inline s32 LuaMachine_PushNil(Word self) { return callVia<s32>(k3_006B8130, game::exe::fn::script::BSP_LuaMachine_PushNil, self); }
+inline s32 LuaMachine_GetGlobal(Word self, Word a1) { return callVia<s32>(k3_006B8460, game::exe::fn::script::BSP_LuaMachine_GetGlobal, self, {a1}); }
+inline s32 LuaMachine_GetTable(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaMachine_GetTable, self, {a1}); }
+inline s32 LuaMachine_CreateTable(Word self) { return callVia<s32>(k3_006B84B0, game::exe::fn::script::BSP_LuaMachine_CreateTable, self); }
+inline s32 MissionLuaVariant_AdvancePair(Word self) { return callVia<s32>(k3_006EDA20, game::exe::fn::script::BSP_MissionLuaVariant_AdvancePair, self); }
+template <class... A> s32 MissionLua_FormatSelfKey(A... a) { return callVia<s32>(k3_00884240, game::exe::fn::script::BSP_MissionLua_FormatSelfKey, 0, {Word(a)...}); }
+inline s32 variant_store_in_table(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::variant_store_in_table_00885a70, self, {a1, a2}); }
+inline s32 MissionLuaHost_RunScriptWithVariants(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::script::BSP_MissionLuaHost_RunScriptWithVariants, self, {a1, a2}); }
 }
 }

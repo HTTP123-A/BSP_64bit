@@ -84,7 +84,7 @@ void PowerUpManager_RemoveItemsBoundTo(PowerUpManager* self, Object_4* binding) 
 }
 
 x32::Rep rows[] = {
-    {0x8E8A30, "auto_mission", "PowerUpManager_RemoveItemsBoundTo", GAME_MEMBER(PowerUpManager_RemoveItemsBoundTo)},
+    {EXE_ROW(fn::other::BSP_PowerUpManager_RemoveItemsBoundTo), "auto_mission", "PowerUpManager_RemoveItemsBoundTo", GAME_MEMBER(PowerUpManager_RemoveItemsBoundTo)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -125,18 +125,18 @@ void function_6DD140(s32 value, Object_15* object) {
 }
 
 x32::Rep rows[] = {
-    {0x6D1DB0, "auto_mixed", "function_6D1DB0", GAME_MEMBER(function_6D1DB0)},
-    {0x6D1EB0, "auto_mixed", "Unit_SetSkillLevel_Forward", enter_6D1EB0},
-    {0x6D1F30, "auto_mixed", "Unit_GetClassTypeName", GAME_MEMBER(Unit_GetClassTypeName)},
-    {0x6D1F40, "auto_mixed", "Unit_VSlot1E4_GlobalFlag", GAME_STDCALL(Unit_VSlot1E4_GlobalFlag)},
-    {0x6D1FB0, "auto_mixed", "unit_class", GAME_MEMBER(unit_class)},
-    {0x6D1FC0, "auto_mixed", "UnitTickElement_CommitStepPose", GAME_MEMBER(UnitTickElement_CommitStepPose)},
-    {0x6D2FA0, "auto_mixed", "Unit_VSlot1C0_Get6F4Field", GAME_MEMBER(Unit_VSlot1C0_Get6F4Field)},
-    {0x6D37A0, "auto_mixed", "function_6D37A0", GAME_MEMBER(function_6D37A0)},
-    {0x6D43C0, "auto_mixed", "function_6D43C0", GAME_MEMBER(function_6D43C0)},
-    {0x6D60B0, "auto_mixed", "air_field_send_create", GAME_MEMBER(air_field_send_create)},
-    {0x6D8BC0, "auto_mixed", "MarkerClass_Destroy", GAME_MEMBER(MarkerClass_Destroy)},
-    {0x6DD140, "auto_mixed", "function_6DD140", GAME_MEMBER(function_6DD140)},
+    {EXE_ROW(fn::mixed::function_6D1DB0), "auto_mixed", "function_6D1DB0", GAME_MEMBER(function_6D1DB0)},
+    {s32(game::exe::fn::other::BSP_Unit_SetSkillLevel_Forward), "auto_mixed", "Unit_SetSkillLevel_Forward", enter_6D1EB0},
+    {EXE_ROW(fn::mixed::Unit_GetClassTypeName), "auto_mixed", "Unit_GetClassTypeName", GAME_MEMBER(Unit_GetClassTypeName)},
+    {EXE_ROW(fn::mixed::Unit_VSlot1E4_GlobalFlag), "auto_mixed", "Unit_VSlot1E4_GlobalFlag", GAME_STDCALL(Unit_VSlot1E4_GlobalFlag)},
+    {EXE_ROW(fn::mixed::unit_class), "auto_mixed", "unit_class", GAME_MEMBER(unit_class)},
+    {EXE_ROW(fn::mixed::UnitTickElement_CommitStepPose), "auto_mixed", "UnitTickElement_CommitStepPose", GAME_MEMBER(UnitTickElement_CommitStepPose)},
+    {EXE_ROW(fn::mixed::Unit_VSlot1C0_Get6F4Field), "auto_mixed", "Unit_VSlot1C0_Get6F4Field", GAME_MEMBER(Unit_VSlot1C0_Get6F4Field)},
+    {EXE_ROW(fn::mixed::function_6D37A0), "auto_mixed", "function_6D37A0", GAME_MEMBER(function_6D37A0)},
+    {EXE_ROW(fn::mixed::function_6D43C0), "auto_mixed", "function_6D43C0", GAME_MEMBER(function_6D43C0)},
+    {EXE_ROW(fn::mixed::air_field_send_create), "auto_mixed", "air_field_send_create", GAME_MEMBER(air_field_send_create)},
+    {EXE_ROW(fn::mixed::MarkerClass_Destroy), "auto_mixed", "MarkerClass_Destroy", GAME_MEMBER(MarkerClass_Destroy)},
+    {EXE_ROW(fn::shared::fn_6DD140), "auto_mixed", "function_6DD140", GAME_MEMBER(function_6DD140)},
 };
 extern "C" const x32::Fn k3a_006DD140 = GAME_MEMBER(function_6DD140); extern "C" void k3_006DD140(x32::Cpu& c) { k3a_006DD140(c); }   // K3 direct target
 const bool installed = install(rows);

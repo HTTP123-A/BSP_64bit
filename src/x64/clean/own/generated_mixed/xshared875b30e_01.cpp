@@ -124,18 +124,18 @@ void owner_clear_byte_290(BSP* self) {
 }
 
 x32::Rep rows[] = {
-    {0x875B30, "auto_mixed", "TickSubnode_BaseCleanup", GAME_MEMBER(TickSubnode_BaseCleanup)},
-    {0x876710, "auto_mixed", "function_876710", GAME_MEMBER(function_876710)},
-    {0x8774C0, "auto_mixed", "function_8774C0", GAME_MEMBER(function_8774C0)},
-    {0x877620, "auto_mixed", "LIBINST_opaque_type_destroy", enter_877620},
-    {0x877640, "auto_mixed", "LIBINST_opaque_type_copy_word", GAME_STDCALL(LIBINST_opaque_type_copy_word)},
-    {0x878EF0, "auto_mixed", "DamageableSection_Destroy", GAME_MEMBER(DamageableSection_Destroy)},
-    {0x878F30, "auto_mixed", "function_878F30", GAME_MEMBER(function_878F30)},
-    {0x8849D0, "auto_mixed", "variant_construct_number", GAME_MEMBER(variant_construct_number)},
-    {0x884A00, "auto_mixed", "variant_construct_int", GAME_MEMBER(variant_construct_int)},
-    {0x884A90, "auto_mixed", "variant_construct_entity", GAME_MEMBER(variant_construct_entity)},
-    {0x884AF0, "auto_mixed", "variant_destruct", GAME_MEMBER(variant_destruct)},
-    {0x888FB0, "auto_mixed", "owner_clear_byte_290", GAME_MEMBER(owner_clear_byte_290)},
+    {EXE_ROW(fn::other::BSP_TickSubnode_BaseCleanup), "auto_mixed", "TickSubnode_BaseCleanup", GAME_MEMBER(TickSubnode_BaseCleanup)},
+    {EXE_ROW(fn::mixed::function_876710), "auto_mixed", "function_876710", GAME_MEMBER(function_876710)},
+    {EXE_ROW(fn::mixed::function_8774C0), "auto_mixed", "function_8774C0", GAME_MEMBER(function_8774C0)},
+    {s32(game::exe::fn::other::LIBINST_opaque_type_destroy_00877620), "auto_mixed", "LIBINST_opaque_type_destroy", enter_877620},
+    {EXE_ROW(fn::mixed::LIBINST_opaque_type_copy_word), "auto_mixed", "LIBINST_opaque_type_copy_word", GAME_STDCALL(LIBINST_opaque_type_copy_word)},
+    {EXE_ROW(fn::mixed::DamageableSection_Destroy), "auto_mixed", "DamageableSection_Destroy", GAME_MEMBER(DamageableSection_Destroy)},
+    {EXE_ROW(fn::mixed::function_878F30), "auto_mixed", "function_878F30", GAME_MEMBER(function_878F30)},
+    {EXE_ROW(fn::mixed::variant_construct_number), "auto_mixed", "variant_construct_number", GAME_MEMBER(variant_construct_number)},
+    {EXE_ROW(fn::other::variant_construct_int_00884a00), "auto_mixed", "variant_construct_int", GAME_MEMBER(variant_construct_int)},
+    {EXE_ROW(fn::other::variant_construct_entity_00884a90), "auto_mixed", "variant_construct_entity", GAME_MEMBER(variant_construct_entity)},
+    {EXE_ROW(fn::other::variant_destruct_00884af0), "auto_mixed", "variant_destruct", GAME_MEMBER(variant_destruct)},
+    {EXE_ROW(fn::mixed::owner_clear_byte_290), "auto_mixed", "owner_clear_byte_290", GAME_MEMBER(owner_clear_byte_290)},
 };
 extern "C" const x32::Fn k3a_00875B30 = GAME_MEMBER(TickSubnode_BaseCleanup); extern "C" void k3_00875B30(x32::Cpu& c) { k3a_00875B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00884AF0 = GAME_MEMBER(variant_destruct); extern "C" void k3_00884AF0(x32::Cpu& c) { k3a_00884AF0(c); }   // K3 direct target

@@ -12,7 +12,7 @@ UnitDebugInspector* function_6FB9B0(UnitDebugInspector* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6FB9B0, "auto_mixed", "function_6FB9B0", GAME_MEMBER(function_6FB9B0)},
+    {EXE_ROW(fn::mixed::function_6FB9B0), "auto_mixed", "function_6FB9B0", GAME_MEMBER(function_6FB9B0)},
 };
 const bool installed = install(rows);
 }  // namespace

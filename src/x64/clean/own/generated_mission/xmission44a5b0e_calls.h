@@ -5,23 +5,23 @@
 #include "xmission44a5b0e_types.h"
 
 namespace game::xmission44a5b0e {
-constexpr u32 kTable_DialogCommandHidePanel = 0xCE4940;   // table of functions
-constexpr u32 kText_callback = 0xCE49C0;   // "callback"
-constexpr u32 kText_hidepanel = 0xCE4AB8;   // "hidepanel"
-constexpr u32 kText_msg = 0xCE4AD8;   // "msg"
-constexpr u32 kText_panel = 0xCE499C;   // "panel"
-constexpr u32 kText_pause = 0xCE4AB0;   // "pause"
-constexpr u32 kText_setpanel = 0xCE4AC4;   // "setpanel"
-constexpr u32 kText_time = 0xCE37A8;   // "time"
-constexpr u32 kText_type = 0xCE4AD0;   // "type"
-inline u8& g_E0C978 = global<u8>(0xE0C978);
-inline Ref<Object_12>& g_E19A70 = global<Ref<Object_12>>(0xE19A70);
+constexpr u32 kTable_DialogCommandHidePanel = game::exe::var::rdata::rdata_CE4940;   // table of functions
+constexpr u32 kText_callback = game::exe::var::text::callback;   // "callback"
+constexpr u32 kText_hidepanel = game::exe::var::text::hidepanel;   // "hidepanel"
+constexpr u32 kText_msg = game::exe::var::text::msg;   // "msg"
+constexpr u32 kText_panel = game::exe::var::text::panel;   // "panel"
+constexpr u32 kText_pause = game::exe::var::text::pause;   // "pause"
+constexpr u32 kText_setpanel = game::exe::var::text::setpanel;   // "setpanel"
+constexpr u32 kText_time = game::exe::var::text::time;   // "time"
+constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
+inline u8& g_E0C978 = global<u8>(game::exe::var::modifiersOn);
+inline Ref<Object_12>& g_E19A70 = global<Ref<Object_12>>(game::exe::var::data::data_E19A70);
 namespace exe {
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, 0x438E10, self, edx_); }
-inline s32 DialogCommand_WriteBase(Word self, Word a1) { return callVia<s32>(k3_0044C060, 0x44C060, self, {a1}); }
-inline float GameplayModifiers_ProductForUnit(Word self, Word a1, Word a2) { return callFloatVia(k3_008E6430, 0x8E6430, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
+inline s32 DialogCommand_WriteBase(Word self, Word a1) { return callVia<s32>(k3_0044C060, game::exe::fn::other::BSP_DialogCommand_WriteBase, self, {a1}); }
+inline float GameplayModifiers_ProductForUnit(Word self, Word a1, Word a2) { return callFloatVia(k3_008E6430, game::exe::fn::sea::modifierProduct, self, {a1, a2}); }
 }
 }

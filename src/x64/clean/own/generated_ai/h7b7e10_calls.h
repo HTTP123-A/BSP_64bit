@@ -5,7 +5,7 @@
 namespace game::h7b7e10 {
 
 namespace exe {
-inline s32 BotTask_DestructBase(Word self) { return callVia<s32>(k3_007B4030, 0x7B4030, self); }
-inline s32 BotTaskRocket_DestroyStates(Word self) { return callVia<s32>(k3_007B6680, 0x7B6680, self); }
+inline s32 BotTask_DestructBase(Word self) { return callVia<s32>(k3_007B4030, game::exe::fn::ai::BSP_BotTask_DestructBase_007b4030, self); }
+inline s32 BotTaskRocket_DestroyStates(Word self) { return callVia<s32>(k3_007B6680, game::exe::fn::weapons::BSP_BotTaskRocket_DestroyStates, self); }
 }
 }

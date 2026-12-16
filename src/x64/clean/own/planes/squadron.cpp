@@ -13,40 +13,39 @@ u32 classOfLeader(const Squadron* s) { return s->leader() ? callVirtual(s->leade
 float speedOfLeader(const Squadron* s) { return s->leader() ? callVirtualFloat(s->leader(), 14) : 0.0f; }
 float headingWordOfLeader(const Squadron* s) { return s->leader() ? callVirtualFloat(s->leader(), 20) : 0.0f; }
 const char* descriptionOf(const Squadron* s) {
-    constexpr u32 kNoPlanes = 0xD0872C;                                      // the game's text for an empty squadron; it must lie below 4 GB
-    return s->leader() ? callVirtual<const char*>(s->leader(), 10) : x32::gp<const char>(kNoPlanes);
+    return s->leader() ? callVirtual<const char*>(s->leader(), 10) : x32::gp<const char>(::game::exe::var::planes::noPlanes);
 }
 float headingOf(const Squadron* s) {                                         // radians, against the clock
     if (s->leader()) return callVirtualFloat(s->leader(), 50);
-    call(calls::kRefreshWorld, s);
+    call(::game::exe::fn::entity::refreshWorld, s);
     return -std::atan2(s->nose.x, s->nose.z);
 }
 bool leaderIsCommitted(const Squadron* s) { return s->leader() && s->leader()->isCommitted != 0; }
 bool leaderIsThere(const Squadron* s) { return s->isLeaving == 0 && s->isLanding == 0 && s->leader() && s->leader()->isActive(); }
-u32 orderNow(const Squadron* s) { return call(calls::kOrderNow, s->director.get()); }
+u32 orderNow(const Squadron* s) { return call(::game::exe::fn::director::currentOrder, s->director.get()); }
 ai::Target* orderedTarget(const Squadron* s, ai::Target* out) {
-    *out = *call<const ai::Target*>(calls::kOrderedTarget, s->director.get());
+    *out = *call<const ai::Target*>(::game::exe::fn::planes::orderedTarget, s->director.get());
     return out;
 }
 
 // ---- the same to every plane
 void setSkill(const Squadron* s, u32 level) { for (Ref<Plane> p : s->planes) callVirtual(p.get(), 74, {level}); }
 void setRole(const Squadron* s, s32 role, u32 available) {
-    call(calls::kSetRole, s, {role, available});
+    call(::game::exe::fn::ship::openRolesAndShow, s, {role, available});
     for (Ref<Plane> p : s->planes) callVirtual(p.get(), 82, {role, available});
 }
 void shareRoles(const Squadron* s, u32 from, u32 to, u32 roles) {
-    call(calls::kShareRoles, s, {from, to, roles});
+    call(::game::exe::fn::planes::shareRoles, s, {from, to, roles});
     for (Ref<Plane> p : s->planes) callVirtual(p.get(), 83, {from, to, roles});
 }
 void setShown(const Squadron* s, u32 value) { for (Ref<Plane> p : s->planes) callVirtual(p.get(), 16, {value}); }     // ?
 void reEquip(Squadron* s, u32 loadout) {
-    for (Ref<Plane> p : s->planes) call(calls::kReEquip, p.get(), {loadout});
+    for (Ref<Plane> p : s->planes) call(::game::exe::fn::planes::reEquip, p.get(), {loadout});
     s->racksHaveChanged = 1;
 }
 void stow(Squadron* s) {
     s->isStowed = 1;
-    for (Ref<Plane> p : s->planes) call(calls::kStowPlane, p.get());
+    for (Ref<Plane> p : s->planes) call(::game::exe::fn::planes::stowPlane, p.get());
 }
 void removeStowed(Squadron* s) {                                             // planes that never left the hangar
     for (Ref<Plane> p : s->planes) if (p->inWorld == 0 && p->state == kStowed) kill(p.get(), 1);
@@ -72,7 +71,7 @@ void addPlane(Squadron* s, Plane* plane, s32 number) {                       // 
 void makeLeader(Squadron* s, s32 number) {                                   // the others move back by one
     if (number <= 0 || number >= s->planes.count) return;
     std::rotate(s->planes.items, s->planes.items + number, s->planes.items + number + 1);
-    call(calls::kNumberPlanes, s);
+    call(::game::exe::fn::planes::numberPlanes, s);
 }
 s32 planesUnderWay(const Squadron* s) {                                      // without those that have landed or still wait
     return static_cast<s32>(std::count_if(s->planes.begin(), s->planes.end(), [](Ref<Plane> p) {
@@ -86,11 +85,11 @@ void countReadyWingmen(Squadron* s) {
 float meanHealth(const Squadron* s) {                                        // lost planes count as 0
     if (s->fullCount <= 0) return 0.0f;
     float sum = 0.0f;
-    for (Ref<Plane> p : s->planes) sum += callFloat(calls::kGetHealth, p.get());
+    for (Ref<Plane> p : s->planes) sum += callFloat(::game::exe::fn::entity::health, p.get());
     return sum / static_cast<float>(s->fullCount);
 }
-bool allFlyOrStand(const Squadron* s) { return s->planes.count > 0 && allOf(s, [](Plane* p) { return call<bool>(calls::kFliesOrStands, p); }); }
-bool anyCanDrop(const Squadron* s, u32 what) { return !allOf(s, [&](Plane* p) { return !call<bool>(calls::kCanDrop, p, {what}); }); }
+bool allFlyOrStand(const Squadron* s) { return s->planes.count > 0 && allOf(s, [](Plane* p) { return call<bool>(::game::exe::fn::planes::fliesOrStands, p); }); }
+bool anyCanDrop(const Squadron* s, u32 what) { return !allOf(s, [&](Plane* p) { return !call<bool>(::game::exe::fn::planes::canDrop, p, {what}); }); }
 template <int QUESTION> bool allPilotsSay(const Squadron* s) {               // planes without a task do not count
     return allOf(s, [](Plane* p) {
         const void* task = p->pilot ? p->pilot->current() : nullptr;
@@ -99,13 +98,13 @@ template <int QUESTION> bool allPilotsSay(const Squadron* s) {               // 
 }
 bool hasLeftTheMap(const Squadron* s) {
     worldPose(s);
-    return call<bool>(calls::kIsOutsideMap, theGame(), {&s->place}) && s->isLeaving != 0;
+    return call<bool>(::game::exe::fn::planes::isOutsideMap, theGame(), {&s->place}) && s->isLeaving != 0;
 }
 
 // ---- what can still be dropped, and the order to drop it
 void clearRelease(Squadron* s) {
     s->leaderDropsToo = 0;
-    if (s->planes.count > 0) call(calls::kSetRoundsToDrop, s->leader(), {0});
+    if (s->planes.count > 0) call(::game::exe::fn::planes::setRoundsToDrop, s->leader(), {0});
 }
 void startLeaving(Squadron* s, u32) { s->isLeaving = 1; }
 void setReleaseMode(Squadron* s, s32 mode) { s->releaseMode = mode; }
@@ -116,23 +115,23 @@ void updateArmedShare(Squadron* s, const Plane* dropping) {                  // 
     for (Ref<Plane> p : s->planes) {
         if (!p || p->inWorld == 0) continue;
         ++present;
-        if (call<s32>(calls::kDroppableRounds, p.get()) - (p.get() == dropping) > 0) ++armed;
+        if (call<s32>(::game::exe::fn::planes::droppableRounds, p.get()) - (p.get() == dropping) > 0) ++armed;
     }
     s->armedShare = present > 0 ? static_cast<float>(armed) / static_cast<float>(present) : 0.0f;
 }
 void letLeaderDropToo(Squadron* s) {
-    call(calls::kArmedShare, s, {0});
+    call(::game::exe::fn::planes::armedShare, s, {0});
     if (s->armedShare >= s->releaseAllBelow) s->leaderDropsToo = 1;
 }
 void release(Squadron* s, const Plane* first) {                              // first has just let a round go
     constexpr s32 kAll = 999;
-    call(calls::kArmedShare, s, {first});
+    call(::game::exe::fn::planes::armedShare, s, {first});
     if (s->armedShare < s->releaseAllBelow)
-        for (Ref<Plane> p : s->planes) if (s->leaderDropsToo != 0 || !call<bool>(calls::kIsFlightLeader, p.get())) call(calls::kSetRoundsToDrop, p.get(), {kAll});
-    if (!first || !call<bool>(calls::kIsFlightLeader, first) || s->releaseMode == kReleaseAlone) return;
+        for (Ref<Plane> p : s->planes) if (s->leaderDropsToo != 0 || !call<bool>(::game::exe::fn::plane::isLeader, p.get())) call(::game::exe::fn::planes::setRoundsToDrop, p.get(), {kAll});
+    if (!first || !call<bool>(::game::exe::fn::plane::isLeader, first) || s->releaseMode == kReleaseAlone) return;
     const s32 player = pilotRoleOwner(first);
     if (player == kNobody || isComputer(first, player)) return;
-    for (Ref<Plane> p : s->planes) if (p.get() != first) call(calls::kSetRoundsToDrop, p.get(), {1});                 // the wingmen follow a human leader
+    for (Ref<Plane> p : s->planes) if (p.get() != first) call(::game::exe::fn::planes::setRoundsToDrop, p.get(), {1});                 // the wingmen follow a human leader
 }
 
 // ---- speed on the way

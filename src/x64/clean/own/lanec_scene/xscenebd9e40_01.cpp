@@ -19,8 +19,8 @@ VFS* VfsFileDateVisitor_ScalarDelete(VFS* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xBD9E40, "lanec_scene", "VfsOpenVisitor_ScalarDelete", GAME_MEMBER(VfsOpenVisitor_ScalarDelete)},
-    {0xBD9F30, "lanec_scene", "VfsFileDateVisitor_ScalarDelete", GAME_MEMBER(VfsFileDateVisitor_ScalarDelete)},
+    {EXE_ROW(fn::scene::VfsOpenVisitor_ScalarDelete), "lanec_scene", "VfsOpenVisitor_ScalarDelete", GAME_MEMBER(VfsOpenVisitor_ScalarDelete)},
+    {EXE_ROW(fn::scene::VfsFileDateVisitor_ScalarDelete), "lanec_scene", "VfsFileDateVisitor_ScalarDelete", GAME_MEMBER(VfsFileDateVisitor_ScalarDelete)},
 };
 const bool installed = install(rows);
 }  // namespace

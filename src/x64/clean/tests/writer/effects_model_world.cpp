@@ -54,15 +54,15 @@ static void nothing(Cpu& c) { leaveStub(c, 0, 0); }
 
 ModelWorld::ModelWorld(Run& newRun, Random& random) : run(newRun), r(random) {
     static const bool isSet = [] {
-        for (const auto& [address, f] : std::initializer_list<std::pair<u32, x32::Fn>>{{calls::kRandomWhole, randomWhole}, {calls::kRandomFraction, randomPart}, {calls::kRandomBetween, randomRange},
-                 {calls::kSceneLock, lockOwner}, {calls::kRefreshWorld, refreshWorld}, {calls::kNewLight, newLight}, {calls::kLightConstruct, constructLight}, {calls::kSetRoot, setRoot},
-                 {calls::kEndNode, endNode}, {calls::kSwitchOffLight, lightOff}, {calls::kEndCounted, nothing}})
+        for (const auto& [address, f] : std::initializer_list<std::pair<u32, x32::Fn>>{{::game::exe::fn::random::bits, randomWhole}, {::game::exe::fn::effects::randomFraction, randomPart}, {::game::exe::fn::random::between, randomRange},
+                 {::game::exe::fn::effect::lockOwner, lockOwner}, {::game::exe::fn::node::refreshWorld, refreshWorld}, {::game::exe::fn::effects::newLight, newLight}, {::game::exe::fn::effects::lightConstruct, constructLight}, {::game::exe::fn::ship::initModel, setRoot},
+                 {::game::exe::fn::effects::endNode, endNode}, {::game::exe::fn::effects::switchOffLight, lightOff}, {::game::exe::fn::counted::end, nothing}})
             x32::set_fn(address, f, "stand-in");
         return true;
     }();
     (void)isSet;
     chance = r.below(1 << 30);
-    global<Vec3>(calls::kWind) = {r.number(-3, 3), 0.1f, r.number(-3, 3)};
+    global<Vec3>(::game::exe::var::effects::wind) = {r.number(-3, 3), 0.1f, r.number(-3, 3)};
     system = newSystem(run, r);
     system->isLocal = static_cast<u8>(r.chance(30));
     system->isFakeLocal = static_cast<u8>(r.chance(20));
@@ -102,7 +102,7 @@ Curve* ModelWorld::positive(float low, float high) {
 }
 ParticleKind* ModelWorld::kind(int shape) {
     static constexpr u32 kConstruct[] = {0xB08830, 0xB058E0, 0xB076F0, 0xAF89E0, 0xB0A0B0};
-    static constexpr u32 kTables[] = {calls::kSpriteTable, calls::kAxialTable, calls::kFloatingTable, calls::kObjectTable, calls::kTracerTable};
+    static constexpr u32 kTables[] = {::game::exe::vtable::EffectsSprite, ::game::exe::vtable::EffectsAxial, ::game::exe::vtable::EffectsFloating, ::game::exe::vtable::EffectsObject, ::game::exe::vtable::EffectsTracer};
     auto* p = fresh<TracerKind>();
     run.prepare(kConstruct[shape], p, {newText("particle"), system, 0});
     p->table = kTables[shape];

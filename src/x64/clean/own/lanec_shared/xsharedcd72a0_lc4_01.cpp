@@ -9,7 +9,7 @@ void function_CD72A0() {
     if (g_F8BE58 != 0) return;
     g_F8BE58 = 1;
     g_F8BEA0 = kText_cGuiCurve;
-    exe::GuiElement_TypeIdInit(0xF8BC88u);
+    exe::GuiElement_TypeIdInit(game::exe::var::menu::nameBaseClassValue);
     auto* typeId = g_F8BC8C.get();
     g_F8BE98 = g_F8BC88;
     g_F8BE9C.address = addressOf(typeId);
@@ -20,7 +20,7 @@ void function_CD72A0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD72A0, "lanec_shared", "function_CD72A0", GAME_STDCALL(function_CD72A0)},
+    {EXE_ROW(fn::shared::function_CD72A0), "lanec_shared", "function_CD72A0", GAME_STDCALL(function_CD72A0)},
 };
 const bool installed = install(rows);
 }  // namespace

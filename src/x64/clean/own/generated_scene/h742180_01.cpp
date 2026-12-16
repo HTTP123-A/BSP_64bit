@@ -23,7 +23,7 @@ void LandConvoy_DisbandAndKillMembers(LandConvoy* self) {
 }
 
 x32::Rep rows[] = {
-    {0x742180, "auto_scene", "LandConvoy_DisbandAndKillMembers", GAME_MEMBER(LandConvoy_DisbandAndKillMembers)},
+    {EXE_ROW(fn::scene::LandConvoy_DisbandAndKillMembers), "auto_scene", "LandConvoy_DisbandAndKillMembers", GAME_MEMBER(LandConvoy_DisbandAndKillMembers)},
 };
 const bool installed = install(rows);
 }  // namespace

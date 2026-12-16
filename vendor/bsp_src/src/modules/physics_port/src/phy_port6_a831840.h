@@ -11,12 +11,12 @@ namespace p6a831840 {
 
 constexpr u32 kLuaSz = 0x14;
 enum : u32 {
-    GetByName = 0xB67800, Destruct = 0xB67700, GetNumber = 0xB66270, GetFloatOrDef = 0xB66330, GetIntOrDef = 0xB66380,
-    GetInteger = 0xB66290, IsInteger = 0xB66A60, IsNil = 0xB65FB0, IsTable = 0xB661B0, IsNumber = 0xB66050,
-    Assign = 0xB67690, Construct = 0xB65F50, GetByIndex = 0xB67720, IterFirst = 0xB67080, IterNext = 0xB67190,
-    IsUnbound = 0xB66420, GetString = 0xB662B0, GetFloat4 = 0xB67C40, GetVector3 = 0xB67A80, ArgumentAt = 0xB677E0,
-    FxAcquire = 0x870CD0, RefVecPushBack = 0x4D9C00, StrResize = 0x41DD40, Memcpy = 0xBF7680, PoolGet = 0x419CC0,
-    PoolReturn = 0xBD1510, VehGetOrCreate = 0x964790, GameSettings = 0x424C40
+    GetByName = ::game::exe::fn::lua::byName, Destruct = ::game::exe::fn::lua::end, GetNumber = ::game::exe::fn::scriptArgs::toNumber, GetFloatOrDef = ::game::exe::fn::luaReference::getFloatOrDefault, GetIntOrDef = ::game::exe::fn::luaReference::getIntegerOrDefault,
+    GetInteger = ::game::exe::fn::scriptArgs::toInteger, IsInteger = ::game::exe::fn::mission::isWhole, IsNil = ::game::exe::fn::planes::luaIsNil, IsTable = ::game::exe::fn::luaObject::isTable, IsNumber = ::game::exe::fn::script::BSP_LuaObject_IsNumber,
+    Assign = ::game::exe::fn::mission::valueAssign, Construct = ::game::exe::fn::luaObject::construct, GetByIndex = ::game::exe::fn::lua::byIndex, IterFirst = ::game::exe::fn::mission::firstPair, IterNext = ::game::exe::fn::mission::nextPair,
+    IsUnbound = ::game::exe::fn::mission::pairsOver, GetString = ::game::exe::fn::lua::text, GetFloat4 = ::game::exe::fn::script::BSP_LuaObject_GetFloat4, GetVector3 = ::game::exe::fn::script::BSP_LuaObject_GetVector3, ArgumentAt = ::game::exe::fn::scriptArgs::argument,
+    FxAcquire = ::game::exe::fn::units::effectByName, RefVecPushBack = ::game::exe::fn::other::BSP_RefCountedPointerVector_PushBack, StrResize = ::game::exe::fn::other::BSP_NativeString_Resize, Memcpy = ::game::exe::fn::other::memcpy, PoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton,
+    PoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, VehGetOrCreate = ::game::exe::fn::unitClass::byNumber, GameSettings = ::game::exe::fn::settings::get
 };
 
 inline bool b8(u32 v) { return (v & 0xFF) != 0; }
@@ -36,9 +36,9 @@ template <class E> void destruct(E& e, u32 o) { call_v(e, Destruct, o, {}); }
 template <class E> bool is_(E& e, u32 fn, u32 o) { return b8(call_i(e, fn, o, {})); }
 
 // refptr: InterlockedIncrement/Decrement qua IAT CE221C/CE2220; dec = 0 -> vt+0 (giai phong)
-template <class E> void ref_inc(E& e, u32 p) { call_i(e, e.r32(0xCE221C), 0, {p + 4}); }
+template <class E> void ref_inc(E& e, u32 p) { call_i(e, e.r32(::game::exe::var::imports::interlockedIncrement), 0, {p + 4}); }
 template <class E> void ref_dec(E& e, u32 p) {
-    if (call_i(e, e.r32(0xCE2220), 0, {p + 4}) == 0) call_v(e, e.r32(e.r32(p)), p, {});
+    if (call_i(e, e.r32(::game::exe::var::imports::interlockedDecrement), 0, {p + 4}) == 0) call_v(e, e.r32(e.r32(p)), p, {});
 }
 // Acquire(ecx = H, edx = id, flag) -> eax = H; *dst = *H (refptr gan), roi tha H.
 template <class E> void fx_assign(E& e, u32 dst, u32 id, u32 flag) {
@@ -82,7 +82,7 @@ template <class E> void push_int(E& e, u32 vec, u32 v) {
         const u32 last = e.r32(vec + 8);
         if (first > last) invalid_param(e);
         const u32 o = e.local(8);
-        call_v(e, 0x441F30, vec, {o, vec, last, tmp});
+        call_v(e, ::game::exe::fn::other::fn_441F30, vec, {o, vec, last, tmp});
     }
     e.local_release(mk);
 }
@@ -116,8 +116,8 @@ template <class E> float num_def(E& e, u32 o, u32 defbits) { return (float)call_
 // ---------------------------------------------------------------- khoi 1: so co ban, hieu ung 55C/51C, 6B4/6B8
 template <class E> void blk_basic(E& e, u32 s, u32 t) {
     u32 o;
-    static const u32 nums[][2] = {{0xD09D58, 0x4F8}, {0xD09D40, 0x4FC}, {0xD09D34, 0x500}, {0xD09D28, 0x504},
-                                  {0xD09D1C, 0x508}};
+    static constexpr u32 nums[][2] = {{::game::exe::var::text::MaxRotAngle, 0x4F8}, {::game::exe::var::text::MaxRotAngleChangeRatio, 0x4FC}, {::game::exe::var::text::MaxSpeed, 0x500}, {::game::exe::var::text::MaxAccel, 0x504},
+                                  {::game::exe::var::text::Retardation, 0x508}};
     for (auto& f : nums) {
         const u32 mk = e.local_mark();
         const u32 r = by_name(e, t, f[0], &o);
@@ -125,8 +125,8 @@ template <class E> void blk_basic(E& e, u32 s, u32 t) {
         destruct(e, o);
         e.local_release(mk);
     }
-    static const u32 defs[][3] = {{0xD09D04, 0x50C, 0}, {0xD09CF4, 0x510, 0}, {0xD09CE0, 0x514, 0}, {0xD09CCC, 0x518, 0},
-                                  {0xD09CB8, 0x69C, 0}, {0xD09CAC, 0x6A0, 0x41700000u /*15*/}};
+    static constexpr u32 defs[][3] = {{::game::exe::var::text::CollisionMaxSpeedDamage, 0x50C, 0}, {::game::exe::var::text::KamikazeDamage, 0x510, 0}, {::game::exe::var::text::KamikazeBlastDamage, 0x514, 0}, {::game::exe::var::text::KamikazeBlastRange, 0x518, 0},
+                                  {::game::exe::var::text::RotorSpdTurnDiff, 0x69C, 0}, {::game::exe::var::text::RotorSpd, 0x6A0, ::game::exe::floatBits(15.0f) /*15*/}};
     for (auto& f : defs) {
         const u32 mk = e.local_mark();
         const u32 r = by_name(e, t, f[0], &o);
@@ -137,26 +137,26 @@ template <class E> void blk_basic(E& e, u32 s, u32 t) {
     {
         const u32 mk = e.local_mark();
         // D09CA0: IsInteger -> +55Ch = hieu ung GetIntegerOrDefault(0), co 1
-        bool ok = is_(e, IsInteger, by_name(e, t, 0xD09CA0, &o));
+        bool ok = is_(e, IsInteger, by_name(e, t, ::game::exe::var::text::DeathEfx, &o));
         destruct(e, o);
         if (ok) {
-            const u32 r = by_name(e, t, 0xD09CA0, &o);
+            const u32 r = by_name(e, t, ::game::exe::var::text::DeathEfx, &o);
             const u32 id = call_i(e, GetIntOrDef, r, {0});
             fx_assign(e, s + 0x55C, id, 1);
             destruct(e, o);
         }
         // CE44AC: IsInteger -> +51Ch = hieu ung GetInteger, co 1
-        ok = is_(e, IsInteger, by_name(e, t, 0xCE44AC, &o));
+        ok = is_(e, IsInteger, by_name(e, t, ::game::exe::var::text::ExplosionEfx, &o));
         destruct(e, o);
         if (ok) {
-            const u32 r = by_name(e, t, 0xCE44AC, &o);
+            const u32 r = by_name(e, t, ::game::exe::var::text::ExplosionEfx, &o);
             const u32 id = call_i(e, GetInteger, r, {});
             fx_assign(e, s + 0x51C, id, 1);
             destruct(e, o);
         }
         e.local_release(mk);
     }
-    static const u32 defs2[][3] = {{0xD09C8C, 0x6B4, 0}, {0xD09C7C, 0x6B8, 0x42C80000u /*100*/}};
+    static constexpr u32 defs2[][3] = {{::game::exe::var::text::UnderwaterArmour, 0x6B4, 0}, {::game::exe::var::text::DamageThreshold, 0x6B8, ::game::exe::floatBits(1e+02f) /*100*/}};
     for (auto& f : defs2) {
         const u32 mk = e.local_mark();
         const u32 r = by_name(e, t, f[0], &o);
@@ -179,21 +179,21 @@ template <class E> void blk_rows(E& e, u32 s, u32 T) {
             call_v(e, Construct, B, {});
             u32 sub;
             // D09B78: bo (442190 insert) tai base-24h
-            by_name(e, row, 0xD09B78, &sub);
+            by_name(e, row, ::game::exe::var::text::Flag, &sub);
             if (is_(e, IsTable, sub)) {
                 call_v(e, IterFirst, sub, {A, B});
                 if (!b8(call_i(e, IsUnbound, sub, {B}))) {
                     const u32 tmp = e.local(4);
                     do {
                         e.w32(tmp, call_i(e, GetInteger, B, {}));
-                        call_i(e, 0x442190, base - 0x24, {tmp});
+                        call_i(e, ::game::exe::fn::other::fn_442190, base - 0x24, {tmp});
                         call_v(e, IterNext, sub, {A, B});
                     } while (!b8(call_i(e, IsUnbound, sub, {B})));
                 }
             }
             destruct(e, sub);
             // CE72E4: vector<int> tai base-14h
-            by_name(e, row, 0xCE72E4, &sub);
+            by_name(e, row, ::game::exe::var::text::Smoke, &sub);
             if (is_(e, IsTable, sub)) {
                 call_v(e, IterFirst, sub, {A, B});
                 if (!b8(call_i(e, IsUnbound, sub, {B}))) {
@@ -205,7 +205,7 @@ template <class E> void blk_rows(E& e, u32 s, u32 T) {
             }
             destruct(e, sub);
             // D09B70: vector<int> tai base-4
-            by_name(e, row, 0xD09B70, &sub);
+            by_name(e, row, ::game::exe::var::text::Idle, &sub);
             if (is_(e, IsTable, sub)) {
                 call_v(e, IterFirst, sub, {A, B});
                 if (!b8(call_i(e, IsUnbound, sub, {B}))) {
@@ -238,22 +238,22 @@ template <class E> void blk_traffic(E& e, u32 s, u32 T) {
         u32 row;
         by_index(e, T, idx, &row);
         const u32 rec = e.local(0x50);
-        call_v(e, 0x49F9B0, rec, {});           // TrafficRecord_Construct (exe: tai cho, vung doi so tren stack)
+        call_v(e, ::game::exe::fn::other::BSP_TrafficRecord_Construct, rec, {});           // TrafficRecord_Construct (exe: tai cho, vung doi so tren stack)
         e.w32(rec + 0x4C, 0);
         u32 args[21];
         args[0] = idx;
         for (u32 k = 0; k < 20; ++k) args[1 + k] = e.r32(rec + 4 * k);
-        e.call(0x82FD20, vec, args, 21, RET_VOID);   // ResizeTrafficRecords(n, TrafficRecord theo gia tri; callee huy)
+        e.call(::game::exe::fn::ships::BSP_ShipClass_ResizeTrafficRecords, vec, args, 21, RET_VOID);   // ResizeTrafficRecords(n, TrafficRecord theo gia tri; callee huy)
         const u32 last = e.r32(vec + 8);
         if (e.r32(vec + 4) > last) invalid_param(e);
         const u32 el = last - 0x50;
         if (el > e.r32(vec + 8) || el < e.r32(vec + 4)) invalid_param(e);
         if (el >= e.r32(vec + 8)) invalid_param(e);
         u32 o;
-        const u32 q = by_name(e, row, 0xD05378, &o);
+        const u32 q = by_name(e, row, ::game::exe::var::text::pathID, &o);
         e.w32(el + 0x4C, call_i(e, GetInteger, q, {}) - 1);
         destruct(e, o);
-        call_v(e, 0x49D4C0, el, {row});           // TrafficRecord_ApplyFromLua
+        call_v(e, ::game::exe::fn::script::BSP_TrafficRecord_ApplyFromLua, el, {row});           // TrafficRecord_ApplyFromLua
         destruct(e, row);
         ++idx;
         by_index(e, T, idx, &r);
@@ -278,22 +278,22 @@ template <class E> void blk_idle(E& e, u32 s, u32 T) {
         u32 row;
         by_index(e, T, idx, &row);
         const u32 rec = e.local(0x1C);
-        call_v(e, 0x82E1F0, rec, {});           // ShipIdleRecord_Construct
+        call_v(e, ::game::exe::fn::ships::BSP_ShipIdleRecord_Construct, rec, {});           // ShipIdleRecord_Construct
         u32 args[8];
         args[0] = idx;
         for (u32 k = 0; k < 7; ++k) args[1 + k] = e.r32(rec + 4 * k);
-        e.call(0x82F8E0, vec, args, 8, RET_VOID);    // ResizeIdleRecords(n, ShipIdleRecord theo gia tri)
+        e.call(::game::exe::fn::ships::BSP_ShipClass_ResizeIdleRecords, vec, args, 8, RET_VOID);    // ResizeIdleRecords(n, ShipIdleRecord theo gia tri)
         const u32 last = e.r32(vec + 8);
         if (e.r32(vec + 4) > last) invalid_param(e);
         const u32 el = last - 0x1C;
         if (el > e.r32(vec + 8) || el < e.r32(vec + 4)) invalid_param(e);
         if (el >= e.r32(vec + 8)) invalid_param(e);
         u32 o;
-        const u32 q = by_name(e, row, 0xD09B2C, &o);
+        const u32 q = by_name(e, row, ::game::exe::var::text::posID, &o);
         e.w32(el + 0x18, call_i(e, GetInteger, q, {}) - 1);
         destruct(e, o);
         u32 X;                                     // CE66F4 (sau gan lai CE66EC)
-        by_name(e, row, 0xCE66F4, &X);
+        by_name(e, row, ::game::exe::var::text::templates, &X);
         const u32 K = e.local(kLuaSz), V = e.local(kLuaSz);
         call_v(e, Construct, K, {});
         call_v(e, Construct, V, {});
@@ -304,20 +304,20 @@ template <class E> void blk_idle(E& e, u32 s, u32 T) {
                 const u32 str = call_i(e, GetString, K, {});
                 str_from(e, S, str);
                 u32 cs = e.r32(S + 4);
-                const u32 sym = call_i(e, 0x48E960, e.r32(0xE1867C), {0xCE6710});   // EnumTable_ReadWord
-                const bool has = b8(call_i(e, 0x48E8D0, sym, {cs ? cs : 0xF87538u}));   // EnumSymbol_Contains
+                const u32 sym = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::LandVehicleclasses});   // EnumTable_ReadWord
+                const bool has = b8(call_i(e, ::game::exe::fn::other::BSP_EnumSymbol_Contains, sym, {cs ? cs : ::game::exe::var::data::data_F87538}));   // EnumSymbol_Contains
                 cs = e.r32(S + 4);
                 if (!has) {
-                    const u32 sy2 = call_i(e, 0x48E960, e.r32(0xE1867C), {0xCE6700});
-                    e.w32(key, call_i(e, 0x48E840, sy2, {cs ? cs : 0xF87538u}));
-                    call_i(e, 0x4B1400, S, {});
+                    const u32 sy2 = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::SoldierTypes});
+                    e.w32(key, call_i(e, ::game::exe::fn::other::BSP_EnumSymbol_ReadWord, sy2, {cs ? cs : ::game::exe::var::data::data_F87538}));
+                    call_i(e, ::game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, S, {});
                 } else {
-                    const u32 sy2 = call_i(e, 0x48E960, e.r32(0xE1867C), {0xCE6710});
-                    const u32 id = call_i(e, 0x48E840, sy2, {cs ? cs : 0xF87538u});
+                    const u32 sy2 = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {::game::exe::var::text::LandVehicleclasses});
+                    const u32 id = call_i(e, ::game::exe::fn::other::BSP_EnumSymbol_ReadWord, sy2, {cs ? cs : ::game::exe::var::data::data_F87538});
                     e.w32(key, id);
                     e.call(VehGetOrCreate, id, nullptr, 0, RET_EAX, 1);    // dl = 1 (exe chi dat dl)
                 }
-                const u32 f = call_i(e, 0x499030, el, {key});
+                const u32 f = call_i(e, ::game::exe::fn::shared::fn_499030, el, {key});
                 e.wf(f, num(e, V));
                 str_free(e, e.r32(S + 4), e.r32(S));
                 call_v(e, IterNext, X, {K, V});
@@ -326,7 +326,7 @@ template <class E> void blk_idle(E& e, u32 s, u32 T) {
         {
             const u32 m2 = e.local_mark();
             u32 tmp;
-            const u32 g = by_name(e, row, 0xCE66EC, &tmp);
+            const u32 g = by_name(e, row, ::game::exe::var::text::anims, &tmp);
             call_i(e, Assign, X, {g});
             destruct(e, tmp);
             e.local_release(m2);
@@ -338,7 +338,7 @@ template <class E> void blk_idle(E& e, u32 s, u32 T) {
                 const u32 str = call_i(e, GetString, K, {});
                 str_from(e, S, str);
                 const u32 ptr = e.r32(S + 4), size = e.r32(S);
-                const u32 f = call_i(e, 0x444BE0, el + 0xC, {S});     // WeatherFloatMap_LookupOrInsert
+                const u32 f = call_i(e, ::game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, el + 0xC, {S});     // WeatherFloatMap_LookupOrInsert
                 e.wf(f, num(e, V));
                 str_free(e, ptr, size);
                 call_v(e, IterNext, X, {K, V});
@@ -368,12 +368,12 @@ template <class E> void blk_70c(E& e, u32 s, u32 T) {
         do {
             const u32 mk = e.local_mark();
             const u32 idx = call_i(e, GetInteger, K, {});
-            call_v(e, 0x82D7F0, vec, {idx + 1, 0});      // resize(idx + 1, refptr null theo gia tri)
-            const u32 obj = call_i(e, 0xBF681B, 0, {0x2C});   // operator new (cdecl)
+            call_v(e, ::game::exe::fn::script::fn_82D7F0, vec, {idx + 1, 0});      // resize(idx + 1, refptr null theo gia tri)
+            const u32 obj = call_i(e, ::game::exe::fn::crt::newMemory, 0, {0x2C});   // operator new (cdecl)
             if (obj) {
-                e.w32(obj, 0xCEB130);
+                e.w32(obj, ::game::exe::vtable::EffectsCounted);
                 e.w32(obj + 4, 1);
-                e.w32(obj, 0xD099B0);
+                e.w32(obj, ::game::exe::var::rdata::rdata_D099B0);
                 e.w32(obj + 0xC, 0);
                 e.w32(obj + 0x10, 0);
                 e.w32(obj + 0x14, 0);
@@ -395,7 +395,7 @@ template <class E> void blk_70c(E& e, u32 s, u32 T) {
             }
             const u32 rec = e.r32(e.r32(vec + 4) + idx * 4);
             u32 sub;
-            by_name(e, V, 0xD09B14, &sub);
+            by_name(e, V, ::game::exe::var::text::TextureRemaps, &sub);
             if (!is_(e, IsNil, sub)) {
                 const u32 W = e.local(kLuaSz);
                 call_v(e, Construct, W, {});
@@ -416,9 +416,9 @@ template <class E> void blk_70c(E& e, u32 s, u32 T) {
                         const u32 s2 = call_i(e, GetString, call_i(e, GetByIndex, p, {q2, 1}), {});
                         str_from(e, S2, s2);
                         const u32 s2p = e.r32(S2 + 4), s2n = e.r32(S2);
-                        const u32 pp = call_i(e, 0x82B170, pr, {S2, S1});   // NativeStringPair_Construct
-                        call_v(e, 0x82E160, rec + 8, {pp});
-                        call_v(e, 0x82AD20, pr, {});                        // NativeStringPair_Destruct
+                        const u32 pp = call_i(e, ::game::exe::fn::other::BSP_NativeStringPair_Construct, pr, {S2, S1});   // NativeStringPair_Construct
+                        call_v(e, ::game::exe::fn::other::fn_82E160, rec + 8, {pp});
+                        call_v(e, ::game::exe::fn::other::BSP_NativeStringPair_Destruct, pr, {});                        // NativeStringPair_Destruct
                         str_free(e, s2p, s2n);
                         destruct(e, q2);
                         str_free(e, e.r32(S1 + 4), e.r32(S1));
@@ -434,7 +434,7 @@ template <class E> void blk_70c(E& e, u32 s, u32 T) {
                 destruct(e, W);
             }
             u32 c;
-            by_name(e, V, 0xD09B08, &c);
+            by_name(e, V, ::game::exe::var::text::GunColor, &c);
             if (is_(e, IsNil, c)) {
                 e.w8(rec + 0x18, 0);
             } else {
@@ -478,23 +478,23 @@ template <class E> void assign_from(E& e, u32 dst, u32 t, u32 name) {
 template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
     using namespace p6a831840;
     const u32 mk0 = e.local_mark();
-    call_v(e, 0x960230, s, {t});                       // VehicleClass_ReadLuaFields
+    call_v(e, ::game::exe::fn::script::BSP_VehicleClass_ReadLuaFields, s, {t});                       // VehicleClass_ReadLuaFields
     blk_basic(e, s, t);
 
     // v (D09C68, song tron ham): IsNil ? mac dinh : GetNumber; gan lai tu ten ke tiep
     u32 v;
-    by_name(e, t, 0xD09C68, &v);
-    e.w32(s + 0x538, is_(e, IsNil, v) ? 0x41200000u /*10, movss*/ : bitsf(num(e, v)));
+    by_name(e, t, ::game::exe::var::text::CaptainCameraHeight, &v);
+    e.w32(s + 0x538, is_(e, IsNil, v) ? ::game::exe::floatBits(1e+01f) /*10, movss*/ : bitsf(num(e, v)));
     struct NF { u32 name, dst, defoff; };
-    static const NF nf[] = {{0xD09C54, 0x53C, 0xA0}, {0xD09C40, 0x540, 0x53C}, {0xD09C28, 0x544, 0x53C},
-                            {0xD09C18, 0x548, 0x538}};
+    static constexpr NF nf[] = {{::game::exe::var::text::CameraDistanceFront, 0x53C, 0xA0}, {::game::exe::var::text::CameraDistanceSide, 0x540, 0x53C}, {::game::exe::var::text::CameraDistanceVertical, 0x544, 0x53C},
+                            {::game::exe::var::text::CameraMinHeight, 0x548, 0x538}};
     for (auto& f : nf) {
         assign_from(e, v, t, f.name);
         const u32 b = is_(e, IsNil, v) ? x87copy(e.r32(s + f.defoff)) : bitsf(num(e, v));
         e.w32(s + f.dst, b);
     }
-    static const u32 defs3[][3] = {{0xD09C08, 0x54C, 0xBF800000u}, {0xD09BFC, 0x550, 0xBF800000u},
-                                   {0xD09BEC, 0x554, 0xBF800000u}, {0xD09BD4, 0x558, 0x3F800000u}};
+    static constexpr u32 defs3[][3] = {{::game::exe::var::text::DamageToDeath, 0x54C, ::game::exe::floatBits(-1.0f)}, {::game::exe::var::text::TimeToDeath, 0x550, ::game::exe::floatBits(-1.0f)},
+                                   {::game::exe::var::text::PumpTimeToEmpty, 0x554, ::game::exe::floatBits(-1.0f)}, {::game::exe::var::text::WaterForceMultiplier, 0x558, 0x3F800000u}};
     for (auto& f : defs3) {
         const u32 mk = e.local_mark();
         u32 o;
@@ -505,26 +505,26 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
     }
     // hieu ung tren doi tuong song tron ham: D09BC8 -> 5ACh, D09BC0 -> 630h, D09BB4 -> 634h, (gan) D09BA4 -> 65Ch (co 0)
     u32 o3d8, o3ec, o1d0;
-    by_name(e, t, 0xD09BC8, &o3d8);
+    by_name(e, t, ::game::exe::var::text::BowParticle, &o3d8);
     if (is_(e, IsInteger, o3d8)) fx_assign(e, s + 0x5AC, call_i(e, GetInteger, o3d8, {}), 1);
-    by_name(e, t, 0xD09BC0, &o3ec);
+    by_name(e, t, ::game::exe::var::text::BowWave, &o3ec);
     if (is_(e, IsInteger, o3ec)) fx_assign(e, s + 0x630, call_i(e, GetInteger, o3ec, {}), 1);
-    by_name(e, t, 0xD09BB4, &o1d0);
+    by_name(e, t, ::game::exe::var::text::WaveStern, &o1d0);
     if (is_(e, IsInteger, o1d0)) fx_assign(e, s + 0x634, call_i(e, GetInteger, o1d0, {}), 1);
-    assign_from(e, o1d0, t, 0xD09BA4);
+    assign_from(e, o1d0, t, ::game::exe::var::text::RotorParticle);
     if (is_(e, IsInteger, o1d0)) fx_assign(e, s + 0x65C, call_i(e, GetInteger, o1d0, {}), 0);
 
     // D09B98: +660h so luong / vector refptr +664h
     u32 o2ac;
-    by_name(e, t, 0xD09B98, &o2ac);
+    by_name(e, t, ::game::exe::var::text::DamageSmoke, &o2ac);
     if (is_(e, IsTable, o2ac)) {
         const u32 mk = e.local_mark();
         u32 o;
-        u32 r = by_name(e, o2ac, 0xD09B8C, &o);
+        u32 r = by_name(e, o2ac, ::game::exe::var::text::MaxNumber, &o);
         e.w32(s + 0x660, call_i(e, GetInteger, r, {}));
         destruct(e, o);
         u32 T2;
-        by_name(e, o2ac, 0xD09B84, &T2);
+        by_name(e, o2ac, ::game::exe::var::text::Effect_D09B84, &T2);
         const u32 h = e.local(4);
         u32 i = 1;
         by_index(e, T2, i, &o);
@@ -562,18 +562,18 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
         if (first > e.r32(vec + 8)) invalid_param(e);
         const u32 mk = e.local_mark();
         const u32 out = e.local(8);
-        call_v(e, 0x4D17C0, vec, {out, vec, first, vec, last0});   // erase(begin, end)
+        call_v(e, ::game::exe::fn::network::fn_4D17C0, vec, {out, vec, first, vec, last0});   // erase(begin, end)
         e.local_release(mk);
     }
 
     // D09B80: 20 hang
     u32 o39c;
-    by_name(e, t, 0xD09B80, &o39c);
+    by_name(e, t, ::game::exe::var::text::HoD, &o39c);
     if (is_(e, IsTable, o39c)) blk_rows(e, s, o39c);
 
     // D09B60: so nguyen 1..23 -> mang POD +690h
     u32 o2e8;
-    by_name(e, t, 0xD09B60, &o2e8);
+    by_name(e, t, ::game::exe::var::text::ExplosionTypes, &o2e8);
     if (is_(e, IsTable, o2e8)) {
         for (u32 i = 1; i < 0x18; ++i) {
             const u32 mk = e.local_mark();
@@ -586,7 +586,7 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
                 if (e.r32(arr + 4) == e.r32(arr + 8)) {
                     i32 nc = (i32)(e.r32(arr + 8) * 2);
                     if (nc <= 1) nc = 1;
-                    call_v(e, 0x4674F0, arr, {(u32)nc});    // PodPointerArray_Reserve
+                    call_v(e, ::game::exe::fn::other::BSP_PodPointerArray_Reserve, arr, {(u32)nc});    // PodPointerArray_Reserve
                 }
                 const u32 pp = e.r32(arr) + e.r32(arr + 4) * 4;
                 if (pp) e.w32(pp, val);
@@ -601,7 +601,7 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
     {
         const u32 mk = e.local_mark();
         u32 o;
-        const u32 r = by_name(e, t, 0xCE72E4, &o);
+        const u32 r = by_name(e, t, ::game::exe::var::text::Smoke, &o);
         const u32 id = call_i(e, GetIntOrDef, r, {0});
         fx_assign(e, s + 0x674, id, 1);
         destruct(e, o);
@@ -612,14 +612,14 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
 
     // D09B58: bang -> +71Ch so, +720h = _ftol2(so)
     u32 o2c0;
-    by_name(e, t, 0xD09B58, &o2c0);
+    by_name(e, t, ::game::exe::var::text::Hull, &o2c0);
     if (is_(e, IsTable, o2c0)) {
         const u32 mk = e.local_mark();
         u32 o;
-        u32 r = by_name(e, o2c0, 0xD09B48, &o);
+        u32 r = by_name(e, o2c0, ::game::exe::var::text::WaterLineRatio, &o);
         e.wf(s + 0x71C, num(e, r));
         destruct(e, o);
-        r = by_name(e, o2c0, 0xD09B3C, &o);
+        r = by_name(e, o2c0, ::game::exe::var::text::Segments, &o);
         e.w32(s + 0x720, ftol2(call_d(e, GetNumber, r, {})));
         destruct(e, o);
         e.local_release(mk);
@@ -627,15 +627,15 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
 
     // D09B34: ban ghi giao thong
     u32 o270;
-    by_name(e, t, 0xD09B34, &o270);
+    by_name(e, t, ::game::exe::var::text::Traffic, &o270);
     if (!is_(e, IsNil, o270)) blk_traffic(e, s, o270);
     // D09B70: ban ghi dung
     u32 o248;
-    by_name(e, t, 0xD09B70, &o248);
+    by_name(e, t, ::game::exe::var::text::Idle, &o248);
     if (!is_(e, IsNil, o248)) blk_idle(e, s, o248);
     // D09B24: vector refptr 70Ch
     u32 o1a8;
-    by_name(e, t, 0xD09B24, &o1a8);
+    by_name(e, t, ::game::exe::var::text::Camos, &o1a8);
     if (is_(e, IsTable, o1a8)) {
         const u32 mk = e.local_mark();
         blk_70c(e, s, o1a8);
@@ -644,12 +644,12 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
 
     // D09AFC: +724h; D09AF0 doi so 1..8 -> Vector3 +728h..+784h; D09AE4 -> +788h = 1/so
     u32 o374;
-    by_name(e, t, 0xD09AFC, &o374);
+    by_name(e, t, ::game::exe::var::text::LSClassId, &o374);
     if (!is_(e, IsNil, o374)) {
         const u32 mk = e.local_mark();
         e.w32(s + 0x724, call_i(e, GetInteger, o374, {}));
         u32 B;
-        by_name(e, t, 0xD09AF0, &B);
+        by_name(e, t, ::game::exe::var::text::LSPoints, &B);
         const u32 vout = e.local(0x10);
         for (u32 i = 1; i <= 8; ++i) {
             const u32 m2 = e.local_mark();
@@ -664,7 +664,7 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
             e.local_release(m2);
         }
         u32 o;
-        const u32 r = by_name(e, t, 0xD09AE4, &o);
+        const u32 r = by_name(e, t, ::game::exe::var::text::LSReload, &o);
         const double xv = call_d(e, GetNumber, r, {});
         e.wf(s + 0x788, (float)(1.0 / xv));          // fld1; fdivrp (PC24 lam tron 24 bit; kiem bang nguong)
         destruct(e, o);
@@ -677,17 +677,17 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
         const u32 mk = e.local_mark();
         e.w32(s + 0x78C, 0);
         u32 o;
-        u32 r = by_name(e, t, 0xCEB7BC, &o);
+        u32 r = by_name(e, t, ::game::exe::var::text::LandingShip, &o);
         const u32 n = call_i(e, GetIntOrDef, r, {0});
         destruct(e, o);
         if (n) {
             const u32 cls = e.call(VehGetOrCreate, n, nullptr, 0, RET_EAX, 1).eax;
             if (b8(call_i(e, vfn(e, cls, 0x18), cls, {0xC}))) e.w32(s + 0x78C, cls);
         }
-        r = by_name(e, t, 0xD09AD0, &o);
+        r = by_name(e, t, ::game::exe::var::text::LandingShipAmount, &o);
         e.w32(s + 0x790, call_i(e, GetIntOrDef, r, {0}));
         destruct(e, o);
-        r = by_name(e, t, 0xD09ABC, &o);
+        r = by_name(e, t, ::game::exe::var::text::LandingShipCoolDown, &o);
         e.w32(s + 0x794, call_i(e, GetIntOrDef, r, {0x3C}));
         destruct(e, o);
         e.local_release(mk);
@@ -695,12 +695,12 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
 
     // CE7310 (song tron ham): +574h = G[D09AA4] neu la so, khong thi GameSettings+74Ch
     u32 o34c;
-    by_name(e, t, 0xCE7310, &o34c);
+    by_name(e, t, ::game::exe::var::text::Fire, &o34c);
     const u32 gs = call_i(e, GameSettings, 0, {});
     if (!is_(e, IsNil, o34c)) {
         const u32 mk = e.local_mark();
         u32 o;
-        by_name(e, o34c, 0xD09AA4, &o);
+        by_name(e, o34c, ::game::exe::var::text::FireDamagePerFireTick, &o);
         const u32 b = is_(e, IsNumber, o) ? bitsf(num(e, o)) : x87copy(e.r32(gs + 0x74C));
         e.w32(s + 0x574, b);
         destruct(e, o);
@@ -711,27 +711,27 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
 
     // x (song tron ham, gan lai nhieu lan)
     u32 x;
-    by_name(e, t, 0xD09A94, &x);
+    by_name(e, t, ::game::exe::var::text::MaxTorpedoStock, &x);
     e.w32(s + 0x7A0, is_(e, IsNil, x) ? 0u : call_i(e, GetInteger, x, {}));
-    assign_from(e, x, t, 0xD09A80);
+    assign_from(e, x, t, ::game::exe::var::text::DamagedGFXRemove);
     if (!is_(e, IsNil, x)) {
         const u32 mk = e.local_mark();
         u32 y;
-        by_name(e, x, 0xD09A78, &y);
+        by_name(e, x, ::game::exe::var::text::Slots, &y);
         const u32 K = e.local(kLuaSz), V = e.local(kLuaSz);
         call_v(e, Construct, K, {});
         call_v(e, Construct, V, {});
         if (!is_(e, IsNil, y)) iter_push(e, y, K, V, s + 0x7A4, 0);
-        assign_from(e, y, x, 0xD09A70);
+        assign_from(e, y, x, ::game::exe::var::text::Funnels);
         if (!is_(e, IsNil, y)) iter_push(e, y, K, V, s + 0x7B4, 1);
-        assign_from(e, y, x, 0xD09A68);
+        assign_from(e, y, x, ::game::exe::var::text::Flags);
         if (!is_(e, IsNil, y)) iter_push(e, y, K, V, s + 0x7C4, 1);
         destruct(e, V);
         destruct(e, K);
         destruct(e, y);
         e.local_release(mk);
     }
-    assign_from(e, x, t, 0xD09A54);
+    assign_from(e, x, t, ::game::exe::var::text::InnerExplosionEfx);
     if (!is_(e, IsNil, x)) {
         const u32 mk = e.local_mark();
         const u32 K = e.local(kLuaSz), V = e.local(kLuaSz);
@@ -749,7 +749,7 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
         destruct(e, K);
         e.local_release(mk);
     }
-    assign_from(e, x, t, 0xD09A40);
+    assign_from(e, x, t, ::game::exe::var::text::StructuralDamageEfx);
     if (!is_(e, IsNil, x)) {
         const u32 mk = e.local_mark();
         const u32 K = e.local(kLuaSz), V = e.local(kLuaSz);
@@ -766,12 +766,12 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
         destruct(e, K);
         e.local_release(mk);
     }
-    assign_from(e, x, t, 0xD09A2C);
+    assign_from(e, x, t, ::game::exe::var::text::HackShipRotationAdd);
     {
         const u32 g = call_i(e, GameSettings, 0, {});
         e.wf(s + 0x798, num_def(e, x, x87copy(e.r32(g + 0x238))));
     }
-    assign_from(e, x, t, 0xD09A18);
+    assign_from(e, x, t, ::game::exe::var::text::HackShipHeightAdd);
     {
         const u32 g = call_i(e, GameSettings, 0, {});
         e.wf(s + 0x79C, num_def(e, x, x87copy(e.r32(g + 0x23C))));
@@ -779,7 +779,7 @@ template <class E> void ship_class_read_lua(E& e, u32 s, u32 t) {
     {
         const u32 mk = e.local_mark();
         u32 o;
-        const u32 r = by_name(e, t, 0xD05220, &o);
+        const u32 r = by_name(e, t, ::game::exe::var::text::CapturePower, &o);
         e.wf(s + 0x804, (float)(i32)call_i(e, GetIntOrDef, r, {0xA}));   // cvtsi2ss
         destruct(e, o);
         e.local_release(mk);
@@ -795,7 +795,7 @@ int dispatch6_a831840(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, flo
     auto F = [&](int i) { return fbits(A(i)); };
     (void)e; (void)self; (void)eax; (void)st0; (void)A; (void)F;
     switch (fn) {
-    case 0x831840: ship_class_read_lua(e, self, A(0)); return 0;
+    case ::game::exe::fn::ships::BSP_ShipClass_ReadLuaFields: ship_class_read_lua(e, self, A(0)); return 0;
     default: return 1;
     }
 }

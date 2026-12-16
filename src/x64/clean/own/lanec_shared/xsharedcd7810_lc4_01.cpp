@@ -15,7 +15,7 @@ void function_CD7850() {
     if (g_F8D2CC != 0) return;
     g_F8D2CC = 1;
     g_F8D318 = kText_MwParticleSystem;
-    exe::TypeInfo_Initialize3dObject(0x1090034u);
+    exe::TypeInfo_Initialize3dObject(game::exe::var::describeType::base2);
     auto* typeId = g_1090038.get();
     g_F8D30C = g_1090034;
     g_F8D310.address = addressOf(typeId);
@@ -27,8 +27,8 @@ void function_CD7850() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7810, "lanec_shared", "function_CD7810", GAME_STDCALL(function_CD7810)},
-    {0xCD7850, "lanec_shared", "function_CD7850", GAME_STDCALL(function_CD7850)},
+    {EXE_ROW(fn::shared::function_CD7810), "lanec_shared", "function_CD7810", GAME_STDCALL(function_CD7810)},
+    {EXE_ROW(fn::shared::function_CD7850), "lanec_shared", "function_CD7850", GAME_STDCALL(function_CD7850)},
 };
 const bool installed = install(rows);
 }  // namespace

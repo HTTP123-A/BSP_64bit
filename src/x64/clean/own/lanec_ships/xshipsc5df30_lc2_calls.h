@@ -7,6 +7,6 @@
 namespace game::xshipsc5df30_lc2 {
 
 namespace exe {
-inline s32 DYN_ConvexHull_Replace(Word self, Word a1, Word a2) { return callVia<s32>(k3_00C5DEB0, 0xC5DEB0, self, {a1, a2}); }
+inline s32 DYN_ConvexHull_Replace(Word self, Word a1, Word a2) { return callVia<s32>(k3_00C5DEB0, game::exe::fn::ships::DYN_ConvexHull_Replace_00C5DEB0, self, {a1, a2}); }
 }
 }

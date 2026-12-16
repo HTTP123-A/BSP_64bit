@@ -121,7 +121,7 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
                 idleCameraShot.field_28 = 0;
                 idleCameraShot.field_2C = 0;
                 idleCameraShot.field_30 = 0;
-                idleCameraShotVector4 = as<IdleCameraShotVector>(advance(object3, 0xe19328));
+                idleCameraShotVector4 = as<IdleCameraShotVector>(advance(object3, s32(game::exe::var::data::data_E19328)));
                 exe::IdleCameraShotVector_PushBack(idleCameraShotVector4, advance(&idleCameraShot, 28));
                 exe::IdleCameraShot_Destroy(advance(&idleCameraShot, 28));
                 value_E193302 = object3->field_E19330;
@@ -278,7 +278,7 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
 }
 
 x32::Rep rows[] = {
-    {0x551440, "auto_camera_and_input", "IdleCamera_LoadShotPairs", GAME_MEMBER(IdleCamera_LoadShotPairs)},
+    {EXE_ROW(fn::camera::BSP_IdleCamera_LoadShotPairs), "auto_camera_and_input", "IdleCamera_LoadShotPairs", GAME_MEMBER(IdleCamera_LoadShotPairs)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -6,6 +6,8 @@
 #include "../shared/containers.h"
 #include "../shared/strings.h"
 #include "lua_types.h"
+#include "../exe/addresses.h"
+#include "../shared/views.h"
 
 namespace script {
 using lua_cpp::CommandTarget; using lua_cpp::LuaObject; using lua_cpp::LuaState; using lua_cpp::LuaValue; using game::Ref; using game::String; using game::Vec3;
@@ -23,7 +25,6 @@ template <class R, uint32_t ADDRESS, class... A> R fastcall(const void* self, ui
 template <class R, uint32_t OFFSET, class... A> R vcall(const void* self, A... a) { return callAt<R>(*ptr<uint32_t>(*static_cast<const uint32_t*>(self) + OFFSET), self, 0, a...); }
 
 // All fields of an object share one union. FIELD: in an object of its own; MORE: in a class that adds fields behind those of Base.
-#define FIELD(offset, type, name) struct { uint8_t before_##name[offset]; type name; }                  // no arrays but [1]: the size would count for the bytes before, too
 #define MORE(offset, type, name) struct { uint8_t before_##name[(offset) - sizeof(Base)]; type name; }
 
 struct Matrix { float right[4], up[4], forward[4]; Vec3 place; float one; };  // metres, y = height
@@ -108,7 +109,7 @@ struct Unit {                                                                // 
     };
     bool is(Kind kind) const { return vcall<bool, 0x5C>(this, kind); }
     const Matrix& matrix() {
-        if (worldIsFresh == 0) thiscall<void, 0x414DB0>(this);
+        if (worldIsFresh == 0) thiscall<void, ::game::exe::fn::entity::refreshWorld>(this);
         return world;
     }
     const Vec3& place() { return matrix().place; }

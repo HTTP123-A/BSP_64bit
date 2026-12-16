@@ -1,6 +1,7 @@
 // xscene4193e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4193e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4193e0 {
 namespace {
@@ -175,7 +176,7 @@ s32 DamageableSection_Allocate(DamageableSection* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 48)));
@@ -192,7 +193,7 @@ void STL_xlen_throw_87A580() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -300,7 +301,7 @@ s32 STL_allocator_allocate(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 44)));
@@ -317,7 +318,7 @@ void STL_xlen_throw_AD1810() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -346,32 +347,45 @@ ResourceNameTree* ResourceNameTree_ConstructNode(ResourceNameTree* self, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0x4193E0, "lanec_scene", "Vector3f_LengthSquared", GAME_MEMBER(Vector3f_LengthSquared)},
-    {0x453F40, "lanec_scene", "Vector3_ExactEquals", GAME_MEMBER(Vector3_ExactEquals)},
-    {0x4E7BB0, "lanec_scene", "SoundSampleReference_Assign", GAME_MEMBER(SoundSampleReference_Assign)},
-    {0x54D4C0, "lanec_scene", "VoiceSoundReference_Assign", GAME_MEMBER(VoiceSoundReference_Assign)},
-    {0x58AAC0, "lanec_scene", "STL_VectorU16_CopyConstruct", GAME_MEMBER(STL_VectorU16_CopyConstruct)},
-    {0x59BEB0, "lanec_scene", "function_59BEB0", GAME_MEMBER(function_59BEB0)},
-    {0x658A60, "lanec_scene", "function_658A60", GAME_MEMBER(function_658A60)},
-    {0x69E810, "lanec_scene", "STL_IntStringPair_CopyConstruct", GAME_MEMBER(STL_IntStringPair_CopyConstruct)},
-    {0x6A2310, "lanec_scene", "STL_DwordVectorRange_TransferToEmpty", GAME_REGISTERS(STL_DwordVectorRange_TransferToEmpty)},
-    {0x7267B0, "lanec_scene", "STL_ConstructGeomMeshElement", GAME_REGISTERS(STL_ConstructGeomMeshElement)},
-    {0x726B10, "lanec_scene", "STL_UninitFillN_GeomMeshElements", GAME_REGISTERS(STL_UninitFillN_GeomMeshElements)},
-    {0x7E0F20, "lanec_scene", "PlaneNeighbours_AppendObserved", GAME_MEMBER(PlaneNeighbours_AppendObserved)},
-    {0x876A10, "lanec_scene", "DamageableSection_Allocate", GAME_MEMBER(DamageableSection_Allocate)},
-    {0x87A580, "lanec_scene", "STL_xlen_throw_87A580", GAME_STDCALL(STL_xlen_throw_87A580)},
-    {0x8E9700, "lanec_scene", "STL_PowerupRandomNameMapValue_Destroy", GAME_MEMBER(STL_PowerupRandomNameMapValue_Destroy)},
-    {0x90CA30, "lanec_scene", "function_90CA30", GAME_MEMBER(function_90CA30)},
-    {0x92CBF0, "lanec_scene", "function_92CBF0", GAME_CDECL(function_92CBF0)},
-    {0x92F080, "lanec_scene", "function_92F080", GAME_CDECL(function_92F080)},
-    {0x92FE70, "lanec_scene", "function_92FE70", GAME_MEMBER(function_92FE70)},
-    {0x931760, "lanec_scene", "function_931760", GAME_REGISTERS(function_931760)},
-    {0xA84680, "lanec_scene", "SoundResourceCacheRecord_Assign_Provisional", GAME_MEMBER(SoundResourceCacheRecord_Assign_Provisional)},
-    {0xACEF10, "lanec_scene", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
-    {0xAD1810, "lanec_scene", "STL_xlen_throw_AD1810", GAME_STDCALL(STL_xlen_throw_AD1810)},
-    {0xAF4110, "lanec_scene", "ParticleParameterBuilder_ReleaseKeys", GAME_MEMBER(ParticleParameterBuilder_ReleaseKeys)},
-    {0xB7F220, "lanec_scene", "ResourceNameTree_ConstructNode", GAME_MEMBER(ResourceNameTree_ConstructNode)},
+    {EXE_ROW(fn::other::BSP_Vector3f_LengthSquared), "lanec_scene", "Vector3f_LengthSquared", GAME_MEMBER(Vector3f_LengthSquared)},
+    {EXE_ROW(fn::other::BSP_Vector3_ExactEquals), "lanec_scene", "Vector3_ExactEquals", GAME_MEMBER(Vector3_ExactEquals)},
+    {EXE_ROW(fn::sound::BSP_SoundSampleReference_Assign), "lanec_scene", "SoundSampleReference_Assign", GAME_MEMBER(SoundSampleReference_Assign)},
+    {EXE_ROW(fn::sound::BSP_VoiceSoundReference_Assign), "lanec_scene", "VoiceSoundReference_Assign", GAME_MEMBER(VoiceSoundReference_Assign)},
+    {EXE_ROW(fn::other::STL_VectorU16_CopyConstruct_0058aac0), "lanec_scene", "STL_VectorU16_CopyConstruct", GAME_MEMBER(STL_VectorU16_CopyConstruct)},
+    {EXE_ROW(fn::menu::fn_59BEB0), "lanec_scene", "function_59BEB0", GAME_MEMBER(function_59BEB0)},
+    {EXE_ROW(fn::menu::fn_658A60), "lanec_scene", "function_658A60", GAME_MEMBER(function_658A60)},
+    {EXE_ROW(fn::scene::STL_IntStringPair_CopyConstruct), "lanec_scene", "STL_IntStringPair_CopyConstruct", GAME_MEMBER(STL_IntStringPair_CopyConstruct)},
+    {EXE_ROW(fn::other::STL_DwordVectorRange_TransferToEmpty_006A2310), "lanec_scene", "STL_DwordVectorRange_TransferToEmpty", GAME_REGISTERS(STL_DwordVectorRange_TransferToEmpty)},
+    {EXE_ROW(fn::models::STL_ConstructGeomMeshElement_007267b0), "lanec_scene", "STL_ConstructGeomMeshElement", GAME_REGISTERS(STL_ConstructGeomMeshElement)},
+    {EXE_ROW(fn::models::STL_UninitFillN_GeomMeshElements_00726b10), "lanec_scene", "STL_UninitFillN_GeomMeshElements", GAME_REGISTERS(STL_UninitFillN_GeomMeshElements)},
+    {EXE_ROW(fn::planes::watchNeighbour), "lanec_scene", "PlaneNeighbours_AppendObserved", GAME_MEMBER(PlaneNeighbours_AppendObserved)},
+    {EXE_ROW(fn::scene::DamageableSection_Allocate), "lanec_scene", "DamageableSection_Allocate", GAME_MEMBER(DamageableSection_Allocate)},
+    {EXE_ROW(fn::scene::STL_xlen_throw_87A580), "lanec_scene", "STL_xlen_throw_87A580", GAME_STDCALL(STL_xlen_throw_87A580)},
+    {EXE_ROW(fn::other::STL_PowerupRandomNameMapValue_Destroy_008E9700), "lanec_scene", "STL_PowerupRandomNameMapValue_Destroy", GAME_MEMBER(STL_PowerupRandomNameMapValue_Destroy)},
+    {EXE_ROW(fn::scene::function_90CA30), "lanec_scene", "function_90CA30", GAME_MEMBER(function_90CA30)},
+    {EXE_ROW(fn::effects::fn_92CBF0), "lanec_scene", "function_92CBF0", GAME_CDECL(function_92CBF0)},
+    {EXE_ROW(fn::effects::fn_92F080), "lanec_scene", "function_92F080", GAME_CDECL(function_92F080)},
+    {EXE_ROW(fn::scene::function_92FE70), "lanec_scene", "function_92FE70", GAME_MEMBER(function_92FE70)},
+    {EXE_ROW(fn::ships::fn_931760), "lanec_scene", "function_931760", GAME_REGISTERS(function_931760)},
+    {EXE_ROW(fn::files::BSP_SoundResourceCacheRecord_Assign_Provisional), "lanec_scene", "SoundResourceCacheRecord_Assign_Provisional", GAME_MEMBER(SoundResourceCacheRecord_Assign_Provisional)},
+    {EXE_ROW(fn::other::STL_allocator_allocate_00acef10), "lanec_scene", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
+    {EXE_ROW(fn::other::STL_xlen_throw_00ad1810), "lanec_scene", "STL_xlen_throw_AD1810", GAME_STDCALL(STL_xlen_throw_AD1810)},
+    {EXE_ROW(fn::scene::ParticleParameterBuilder_ReleaseKeys), "lanec_scene", "ParticleParameterBuilder_ReleaseKeys", GAME_MEMBER(ParticleParameterBuilder_ReleaseKeys)},
+    {EXE_ROW(fn::files::BSP_ResourceNameTree_ConstructNode), "lanec_scene", "ResourceNameTree_ConstructNode", GAME_MEMBER(ResourceNameTree_ConstructNode)},
 };
+extern "C" const x32::Fn k3a_004E7BB0 = GAME_MEMBER(SoundSampleReference_Assign); extern "C" void k3_004E7BB0(x32::Cpu& c) { k3a_004E7BB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0054D4C0 = GAME_MEMBER(VoiceSoundReference_Assign); extern "C" void k3_0054D4C0(x32::Cpu& c) { k3a_0054D4C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0058AAC0 = GAME_MEMBER(STL_VectorU16_CopyConstruct); extern "C" void k3_0058AAC0(x32::Cpu& c) { k3a_0058AAC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0059BEB0 = GAME_MEMBER(function_59BEB0); extern "C" void k3_0059BEB0(x32::Cpu& c) { k3a_0059BEB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00658A60 = GAME_MEMBER(function_658A60); extern "C" void k3_00658A60(x32::Cpu& c) { k3a_00658A60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A2310 = GAME_REGISTERS(STL_DwordVectorRange_TransferToEmpty); extern "C" void k3_006A2310(x32::Cpu& c) { k3a_006A2310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007267B0 = GAME_REGISTERS(STL_ConstructGeomMeshElement); extern "C" void k3_007267B0(x32::Cpu& c) { k3a_007267B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E9700 = GAME_MEMBER(STL_PowerupRandomNameMapValue_Destroy); extern "C" void k3_008E9700(x32::Cpu& c) { k3a_008E9700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092CBF0 = GAME_CDECL(function_92CBF0); extern "C" void k3_0092CBF0(x32::Cpu& c) { k3a_0092CBF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092F080 = GAME_CDECL(function_92F080); extern "C" void k3_0092F080(x32::Cpu& c) { k3a_0092F080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00931760 = GAME_REGISTERS(function_931760); extern "C" void k3_00931760(x32::Cpu& c) { k3a_00931760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ACEF10 = GAME_MEMBER(STL_allocator_allocate); extern "C" void k3_00ACEF10(x32::Cpu& c) { k3a_00ACEF10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD1810 = GAME_STDCALL(STL_xlen_throw_AD1810); extern "C" void k3_00AD1810(x32::Cpu& c) { k3a_00AD1810(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

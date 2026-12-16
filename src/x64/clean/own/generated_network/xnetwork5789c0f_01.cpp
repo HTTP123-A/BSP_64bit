@@ -68,9 +68,9 @@ void MultiSessionBrowserScreen_BuildRows(MultiSessionBrowserScreen* self, Object
         } while (false);
         exe::GuiListbox_GetSelectedIndex(self->sessionTab);
         String string3{};
-        exe::NativeString_Assign(&string3, 0xce3a0c);
+        exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
         String string2{};
-        exe::NativeString_Assign(&string2, 0xce3a0c);
+        exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
         struct { String part; u8 rest[4]; } string_{};
         String& string = string_.part;
         if (self->guiWidget_26C) {
@@ -235,7 +235,7 @@ void MultiSessionBrowserScreen_BuildRows(MultiSessionBrowserScreen* self, Object
             exe::NativeString_Resize(&string10, 1, 1);
             auto* characters2 = string10.characters.get();
             const s32 length2 = string10.length;
-            if (characters2) std::memcpy(characters2, pointer<void>(0xCE7898u), u32(length2 + 1));
+            if (characters2) std::memcpy(characters2, pointer<void>(game::exe::var::rdata::rdata_CE7898), u32(length2 + 1));
             auto* concat = exe::NativeString_Concat(exe::NativeString_FromInt(&string11, object11->field_28), &string13, &string10);
             auto* concatInt = exe::NativeString_ConcatInt(concat, &string14, object11->field_2C);
             exe::GuiText_SetLocalisedSource(at<s32>(&string6, 16), object11, concatInt, 0);
@@ -275,23 +275,23 @@ void MultiSessionBrowserScreen_BuildRows(MultiSessionBrowserScreen* self, Object
             }
             else {
                 if (!(g_E194A8 & 1)) {
-                    global<u32>(0xE194A8) |= 1;
+                    global<u32>(game::exe::var::data::data_E194A8) |= 1;
                     g_E19498 = 1.0f;
                     g_E1949C = 0.0f;
                     g_E194A0 = 0.0f;
                     g_E194A4 = 1.0f;
                 }
-                callVirtual(pointer<void>(at<s32>(&string6, 8)), 20, {0xE19498u});
+                callVirtual(pointer<void>(at<s32>(&string6, 8)), 20, {game::exe::var::data::data_E19498});
                 if (!(g_E194A8 & 1)) {
-                    global<u32>(0xE194A8) |= 1;
+                    global<u32>(game::exe::var::data::data_E194A8) |= 1;
                     g_E19498 = 1.0f;
                     g_E1949C = 0.0f;
                     g_E194A0 = 0.0f;
                     g_E194A4 = 1.0f;
                 }
-                callVirtual(pointer<void>(at<s32>(&string6, 12)), 20, {0xE19498u});
+                callVirtual(pointer<void>(at<s32>(&string6, 12)), 20, {game::exe::var::data::data_E19498});
                 if (!(g_E194A8 & 1)) {
-                    global<u32>(0xE194A8) |= 1;
+                    global<u32>(game::exe::var::data::data_E194A8) |= 1;
                     g_E19498 = 1.0f;
                     g_E1949C = 0.0f;
                     g_E194A0 = 0.0f;
@@ -299,7 +299,7 @@ void MultiSessionBrowserScreen_BuildRows(MultiSessionBrowserScreen* self, Object
                 }
                 guiText2 = pointer<GuiText>(at<s32>(&string6, 16));
                 value14 = at<s32>(pointer<u8>(guiText2->table), 80);
-                p3 = pointer<float>(0xE19498);
+                p3 = pointer<float>(game::exe::var::data::data_E19498);
             }
             call(u32(value14), guiText2, {p3});
             exe::GuiListbox_InsertRow(self->sessionTab, cloneSubtree, 0, 0);
@@ -406,7 +406,7 @@ void MultiSessionBrowserScreen_BuildRows(MultiSessionBrowserScreen* self, Object
 }
 
 x32::Rep rows[] = {
-    {0x5789C0, "auto_network", "MultiSessionBrowserScreen_BuildRows", GAME_MEMBER(MultiSessionBrowserScreen_BuildRows)},
+    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_BuildRows), "auto_network", "MultiSessionBrowserScreen_BuildRows", GAME_MEMBER(MultiSessionBrowserScreen_BuildRows)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -331,7 +331,7 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
 }
 
 x32::Rep rows[] = {
-    {0x58D9E0, "auto_menu", "MainMenuScreen_BuildMissionMapIcons", GAME_MEMBER(MainMenuScreen_BuildMissionMapIcons)},
+    {EXE_ROW(fn::mainMenuScreen::buildMissionMapIcons), "auto_menu", "MainMenuScreen_BuildMissionMapIcons", GAME_MEMBER(MainMenuScreen_BuildMissionMapIcons)},
 };
 const bool installed = install(rows);
 }  // namespace

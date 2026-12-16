@@ -12,16 +12,16 @@ void enter_CDAD10(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
-    ecx = memory<u32>(0xE19540u);
+    ecx = memory<u32>(game::exe::var::data::data_E19540);
     if (ecx == 0) goto atCDAD33;
-    eax = memory<u32>(0xE1953Cu);
+    eax = memory<u32>(game::exe::var::data::data_E1953C);
     word4 = 1;
     eax = eax + eax + 2;
     word8 = eax;
     wordC = ecx;
-    enter(c, entry - 0xC, 0x419CC0u, 0xCDAD2Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0xC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::shared::fn_CDAD10 + 0x1C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0xC, 0xBD1510u, 0xCDAD33u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::shared::fn_CDAD10 + 0x23);  // SizedStoragePool_ReturnBlock
 atCDAD33:
     c.esp = entry + 4; return;
 }
@@ -33,23 +33,23 @@ void enter_CDAE10(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
-    ecx = memory<u32>(0xE195C0u);
+    ecx = memory<u32>(game::exe::var::data::data_E195C0);
     if (ecx == 0) goto atCDAE32;
-    eax = memory<u32>(0xE195BCu);
+    eax = memory<u32>(game::exe::var::data::data_E195BC);
     word4 = 1;
     eax += 1;
     word8 = eax;
     wordC = ecx;
-    enter(c, entry - 0xC, 0x419CC0u, 0xCDAE2Bu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0xC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::shared::fn_CDAE10 + 0x1B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0xC, 0xBD1510u, 0xCDAE32u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::shared::fn_CDAE10 + 0x22);  // SizedStoragePool_ReturnBlock
 atCDAE32:
     c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0xCDAD10, "lanec_shared", "sub_CDAD10", enter_CDAD10},
-    {0xCDAE10, "lanec_shared", "sub_CDAE10", enter_CDAE10},
+    {s32(game::exe::fn::shared::fn_CDAD10), "lanec_shared", "sub_CDAD10", enter_CDAD10},
+    {s32(game::exe::fn::shared::fn_CDAE10), "lanec_shared", "sub_CDAE10", enter_CDAE10},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -6,6 +6,6 @@
 namespace game::xscript885a30e {
 
 namespace exe {
-inline s32 variant_append_text(Word self, Word ebx_, Word a1) { return callWith<s32>(0x8855B0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 variant_append_text(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::hud::variant_append_text_008855b0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 }
 }

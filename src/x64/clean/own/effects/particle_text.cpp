@@ -1,7 +1,9 @@
 // particle_text.cpp - see particle_text.h.
 #include "particle_text.h"
 #include <cstdlib>
+#include "../exe/addresses.h"
 
+namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 namespace {
 constexpr bool isPrintable(char c) { return c >= ' ' && c <= '~'; }
@@ -57,8 +59,8 @@ u32 TextFile::load(const char* path) {
     bytes = end = place = lines = 0;
     data.address = 0;
     name.assign(path ? path : "");
-    void* files = global<Ref<void>>(calls::kFileSystem).get();
-    call(calls::kResolveName, files, {&name});
+    void* files = global<Ref<void>>(exe::var::mission::fileSystem).get();
+    call(exe::fn::effects::resolveName, files, {&name});
     auto* file = callVirtual<CountedObject*>(files, 1, {&name, 0x32});
     if (!file) return 0;                                                  // the game crashed here
     bytes = end = callVirtual<s32>(file, 12);

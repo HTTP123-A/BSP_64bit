@@ -5,7 +5,7 @@ import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(C)))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
 V = os.path.join(REPO, 'vendor', 'bsp_src', 'src')
-EXTERNAL = ['modules/weapon/src', 'modules/weapon/include', 'modules/guns/include', 'modules/guns/src', 'dll/features', 'shared/ipc', 'modules/x32common/include',
+EXTERNAL = ['modules/weapon/src', 'modules/weapon/include', 'modules/guns/include', 'modules/guns/src', 'dll/features', 'shared', 'shared/ipc', 'modules/x32common/include',
             'modules/argchk', 'shared/n3']
 ASSETS = os.environ.get('BSP_ASSETS', os.path.join(REPO, 'assets') if os.path.exists(os.path.join(REPO, 'assets', 'tables')) else r'C:\BSP\BSP_Source\assets')
 def asset_missiles(to):

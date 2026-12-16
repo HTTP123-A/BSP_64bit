@@ -16,7 +16,7 @@ void enter_8721C7(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x8721C7, "auto_mixed", "sub_8721C7", enter_8721C7},
+    {s32(game::exe::fn::shared::fn_8721C7), "auto_mixed", "sub_8721C7", enter_8721C7},
 };
 const bool installed = install(rows);
 }  // namespace

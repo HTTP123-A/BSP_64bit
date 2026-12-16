@@ -5,27 +5,27 @@
 #include "xmenu58f5b0m_types.h"
 
 namespace game::xmenu58f5b0m {
-constexpr u32 kText_BG_01_Group = 0xCEC880;   // "BG_01_Group"
-constexpr u32 kText__1_pri_Group = 0xCEC85C;   // "1_pri_Group"
-constexpr u32 kText__1_pri_objective_Group = 0xCEC868;   // "1_pri_objective_Group"
-constexpr u32 kText__1_sec_Group = 0xCEC814;   // "1_sec_Group"
-constexpr u32 kText__1_sec_objective_Group = 0xCEC820;   // "1_sec_objective_Group"
-constexpr u32 kText_pri_Group = 0xCEC838;   // "_pri_Group"
-constexpr u32 kText_pri_objective_Group = 0xCEC844;   // "_pri_objective_Group"
-constexpr u32 kText_sec_Group = 0xCEC7F0;   // "_sec_Group"
-constexpr u32 kText_sec_objective_Group = 0xCEC7FC;   // "_sec_objective_Group"
-inline Ref<Object_8>& g_E198AC = global<Ref<Object_8>>(0xE198AC);
+constexpr u32 kText_BG_01_Group = game::exe::var::text::BG_01_Group;   // "BG_01_Group"
+constexpr u32 kText__1_pri_Group = game::exe::var::text::n1_pri_Group;   // "1_pri_Group"
+constexpr u32 kText__1_pri_objective_Group = game::exe::var::text::n1_pri_objective_Group;   // "1_pri_objective_Group"
+constexpr u32 kText__1_sec_Group = game::exe::var::text::n1_sec_Group;   // "1_sec_Group"
+constexpr u32 kText__1_sec_objective_Group = game::exe::var::text::n1_sec_objective_Group;   // "1_sec_objective_Group"
+constexpr u32 kText_pri_Group = game::exe::var::text::pri_Group;   // "_pri_Group"
+constexpr u32 kText_pri_objective_Group = game::exe::var::text::pri_objective_Group;   // "_pri_objective_Group"
+constexpr u32 kText_sec_Group = game::exe::var::text::sec_Group;   // "_sec_Group"
+constexpr u32 kText_sec_objective_Group = game::exe::var::text::sec_objective_Group;   // "_sec_objective_Group"
+inline Ref<Object_8>& g_E198AC = global<Ref<Object_8>>(game::exe::var::menus::main);
 namespace exe {
-inline char* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<char*>(0xAA7E00, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline String* NativeString_FromInt(Word self, Word a1) { return call<String*>(0x4260B0, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 function_51AEB0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x51AEB0, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_51C5F0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x51C5F0, self, {a1, a2, a3, a4}); }
-inline Ref<GuiWidget>* STL_BriefingPageMap_Index(Word self, Word a1) { return call<Ref<GuiWidget>*>(0x51CC90, self, {a1}); }
-inline MissionRecord* MainMenu_GetSelectedMission() { return call<MissionRecord*>(0x5806A0, 0); }
-inline s32 MissionRecord_SideIndex(Word self) { return callVia<s32>(k3_005C27E0, 0x5C27E0, self); }
+inline char* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline String* NativeString_FromInt(Word self, Word a1) { return call<String*>(game::exe::fn::other::BSP_NativeString_FromInt, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 function_51AEB0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0051AEB0, game::exe::fn::other::fn_51AEB0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_51C5F0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_51C5F0, self, {a1, a2, a3, a4}); }
+inline Ref<GuiWidget>* STL_BriefingPageMap_Index(Word self, Word a1) { return call<Ref<GuiWidget>*>(game::exe::fn::other::STL_BriefingPageMap_Index_0051cc90, self, {a1}); }
+inline MissionRecord* MainMenu_GetSelectedMission() { return call<MissionRecord*>(game::exe::fn::script::BSP_MainMenu_GetSelectedMission, 0); }
+inline s32 MissionRecord_SideIndex(Word self) { return callVia<s32>(k3_005C27E0, game::exe::fn::script::BSP_MissionRecord_SideIndex, self); }
 }
 }

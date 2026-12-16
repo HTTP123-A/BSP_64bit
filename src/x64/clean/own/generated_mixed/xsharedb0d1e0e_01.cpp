@@ -72,7 +72,7 @@ s32 TMPL_InlineArray_At8_Unreferenced(s32 value, s32 arg1) {
 
 // B49940
 void NativePhysicalIndexPool_ReturnSlot(s32 value) {
-    exe::NativePhysicalBufferPool_ReturnSlot(0x108FDA8u, value);
+    exe::NativePhysicalBufferPool_ReturnSlot(game::exe::var::render::indexBuffers, value);
 }
 
 // B4A570
@@ -151,18 +151,18 @@ s32 function_B78670(s32 value, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xB0D1E0, "auto_mixed", "function_B0D1E0", GAME_MEMBER(function_B0D1E0)},
-    {0xB194F0, "auto_mixed", "function_B194F0", GAME_STDCALL(function_B194F0)},
-    {0xB19500, "auto_mixed", "function_B19500", GAME_STDCALL(function_B19500)},
-    {0xB3C520, "auto_mixed", "function_B3C520", GAME_MEMBER(function_B3C520)},
-    {0xB3C5C0, "auto_mixed", "CockpitHelper_Destroy", GAME_MEMBER(CockpitHelper_Destroy)},
-    {0xB40900, "auto_mixed", "TMPL_InlineArray_At8_Unreferenced", GAME_MEMBER(TMPL_InlineArray_At8_Unreferenced)},
-    {0xB49940, "auto_mixed", "NativePhysicalIndexPool_ReturnSlot", GAME_MEMBER(NativePhysicalIndexPool_ReturnSlot)},
-    {0xB4A570, "auto_mixed", "LogicalIndexBufferPool_TrimEmptySlabs", GAME_MEMBER(LogicalIndexBufferPool_TrimEmptySlabs)},
-    {0xB5DF00, "auto_mixed", "NativeSystemConstants_Destroy_Provisional", GAME_MEMBER(NativeSystemConstants_Destroy_Provisional)},
-    {0xB61CA0, "auto_mixed", "function_B61CA0", GAME_MEMBER(function_B61CA0)},
-    {0xB6DC90, "auto_mixed", "function_B6DC90", GAME_MEMBER(function_B6DC90)},
-    {0xB78670, "auto_mixed", "function_B78670", GAME_MEMBER(function_B78670)},
+    {EXE_ROW(fn::shared::fn_B0D1E0), "auto_mixed", "function_B0D1E0", GAME_MEMBER(function_B0D1E0)},
+    {EXE_ROW(fn::mixed::function_B194F0), "auto_mixed", "function_B194F0", GAME_STDCALL(function_B194F0)},
+    {EXE_ROW(fn::mixed::function_B19500), "auto_mixed", "function_B19500", GAME_STDCALL(function_B19500)},
+    {EXE_ROW(fn::mixed::function_B3C520), "auto_mixed", "function_B3C520", GAME_MEMBER(function_B3C520)},
+    {EXE_ROW(fn::mixed::CockpitHelper_Destroy), "auto_mixed", "CockpitHelper_Destroy", GAME_MEMBER(CockpitHelper_Destroy)},
+    {EXE_ROW(fn::mixed::TMPL_InlineArray_At8_Unreferenced), "auto_mixed", "TMPL_InlineArray_At8_Unreferenced", GAME_MEMBER(TMPL_InlineArray_At8_Unreferenced)},
+    {EXE_ROW(fn::mixed::NativePhysicalIndexPool_ReturnSlot), "auto_mixed", "NativePhysicalIndexPool_ReturnSlot", GAME_MEMBER(NativePhysicalIndexPool_ReturnSlot)},
+    {EXE_ROW(fn::mixed::LogicalIndexBufferPool_TrimEmptySlabs), "auto_mixed", "LogicalIndexBufferPool_TrimEmptySlabs", GAME_MEMBER(LogicalIndexBufferPool_TrimEmptySlabs)},
+    {EXE_ROW(fn::mixed::NativeSystemConstants_Destroy_Provisional), "auto_mixed", "NativeSystemConstants_Destroy_Provisional", GAME_MEMBER(NativeSystemConstants_Destroy_Provisional)},
+    {EXE_ROW(fn::mixed::function_B61CA0), "auto_mixed", "function_B61CA0", GAME_MEMBER(function_B61CA0)},
+    {EXE_ROW(fn::shared::fn_B6DC90), "auto_mixed", "function_B6DC90", GAME_MEMBER(function_B6DC90)},
+    {EXE_ROW(fn::scene::movementNumber), "auto_mixed", "function_B78670", GAME_MEMBER(function_B78670)},
 };
 extern "C" const x32::Fn k3a_00B0D1E0 = GAME_MEMBER(function_B0D1E0); extern "C" void k3_00B0D1E0(x32::Cpu& c) { k3a_00B0D1E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B6DC90 = GAME_MEMBER(function_B6DC90); extern "C" void k3_00B6DC90(x32::Cpu& c) { k3a_00B6DC90(c); }   // K3 direct target

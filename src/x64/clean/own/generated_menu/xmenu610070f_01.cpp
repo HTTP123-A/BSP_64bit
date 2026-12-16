@@ -109,7 +109,7 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                         value5 = at<s32>(&string10, 12);
                         if (value5 == 0) break;
                         hudScoringScreen4 = pointer<HudScoringScreen>(at<s32>(&string10, 8));
-                        p = pointer<void>(0xCE3A90);
+                        p = pointer<void>(game::exe::var::rdata::rdata_CE3A90);
                     }
                     std::memcpy(pointer<void>(value5), p, addressOf(hudScoringScreen4));
                 } while (false);
@@ -420,7 +420,7 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x610070, "auto_menu", "HudScoringScreen_Enter", GAME_MEMBER(HudScoringScreen_Enter)},
+    {EXE_ROW(fn::menu::HudScoringScreen_Enter), "auto_menu", "HudScoringScreen_Enter", GAME_MEMBER(HudScoringScreen_Enter)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -11,11 +11,11 @@ void enter_CDA890(Cpu& c) {
     using namespace plain;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
-    word4 = 0x41CB90u;
+    word4 = game::exe::fn::other::fn_41CB90;
     word8 = 3;
     wordC = 0x10u;
-    word10 = 0xE19434u;
-    enter(c, entry - 0x10, 0xBF7C6Eu, 0xCDA8A3u);
+    word10 = game::exe::var::data::data_E19434;
+    enter(c, entry - 0x10, game::exe::fn::other::fn_BF7C6E, game::exe::fn::shared::fn_CDA890 + 0x13);
     c.esp = entry + 4; return;
 }
 
@@ -38,13 +38,13 @@ at562FF0:
     if (esi == edi) goto at563011;
 at563003:
     ecx = esi;
-    enter(c, entry - 0xC, 0x5617C0u, 0x56300Au);  // LeaderboardRow_Destroy
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_LeaderboardRow_Destroy, game::exe::fn::other::STL_LeaderboardRowVector_EraseRange_00562f80 + 0x8A);  // LeaderboardRow_Destroy
     esi += 0x40u;
     if (esi != edi) goto at563003;
 at563011:
     eax = memory<u32>(ebx + 4);
     word10 = eax;
-    enter(c, entry - 0x10, 0xBF65ACu, 0x56301Au);  // _free
+    enter(c, entry - 0x10, game::exe::fn::ship::deleteSlot, game::exe::fn::other::STL_LeaderboardRowVector_EraseRange_00562f80 + 0x9A);  // _free
     edi = wordC;
 at56301E:
     esi = word8;
@@ -54,13 +54,13 @@ at56301E:
     ebx = word4;
     c.esp = entry + 4; return;
 atCDA8B0:
-    ecx = 0xE19464u;
+    ecx = game::exe::var::data::data_E19464;
     goto at562FF0;
 }
 
 x32::Rep rows[] = {
-    {0xCDA890, "lanec_shared", "sub_CDA890", enter_CDA890},
-    {0xCDA8B0, "lanec_shared", "sub_CDA8B0", enter_CDA8B0},
+    {s32(game::exe::fn::shared::fn_CDA890), "lanec_shared", "sub_CDA890", enter_CDA890},
+    {s32(game::exe::fn::shared::fn_CDA8B0), "lanec_shared", "sub_CDA8B0", enter_CDA8B0},
 };
 const bool installed = install(rows);
 }  // namespace

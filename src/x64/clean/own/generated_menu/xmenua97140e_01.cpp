@@ -207,7 +207,7 @@ void function_A97CB0(Object_15* self, u32, Object_13* object, u32 arg3, Object_1
     const u32 value = child_4 ? u32(s32(self->field_C.address - addressOf(child_4)) >> 4) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
-    if (u32(0xfffffff - value2) < arg3) exe::function_A97B90();
+    if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_A97B90();
     const s32 value3 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         auto* child_8 = self->field_8.get();
@@ -228,7 +228,7 @@ void function_A97CB0(Object_15* self, u32, Object_13* object, u32 arg3, Object_1
         return;
     }
     const s32 value6 = value >> 1;
-    auto* bad_alloc_std = u32(0xfffffff - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(16)) - value6) >= value ? pointer<Bad_alloc_std>(s32(value) + value6) : nullptr;
     const s32 value7 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
     if (addressOf(bad_alloc_std) < u32(value7 + s32(arg3))) {
         const s32 value8 = child_4 ? s32(self->field_8.address - addressOf(child_4)) >> 4 : 0;
@@ -313,7 +313,7 @@ s32 GuiListbox_DescribeProperties(GuiListbox* self, Object_19* object) {
         Object_23* object2 = pointer<Object_23>(self->field_170 + s32(value * 8));
         local.field_0 = 0;
         s32 value_4 = object2->field_4;
-        if (value_4 == 0) value_4 = 0xf8bc48;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_F8BC48;
         local.field_4 = value_4;
         ++value;
         callVirtual(object, 3, {1, value, local.field_0, local.field_4});
@@ -321,18 +321,18 @@ s32 GuiListbox_DescribeProperties(GuiListbox* self, Object_19* object) {
 }
 
 x32::Rep rows[] = {
-    {0xA97140, "auto_menu", "TextListenerBase_Destroy", GAME_MEMBER(TextListenerBase_Destroy)},
-    {0xA97260, "auto_menu", "TextListenerBase_Construct", GAME_MEMBER(TextListenerBase_Construct)},
-    {0xA972E0, "auto_menu", "InputInstanceGuid_Equals", GAME_REGISTERS(InputInstanceGuid_Equals)},
-    {0xA97740, "auto_menu", "function_A97740", GAME_CDECL(function_A97740)},
-    {0xA97790, "auto_menu", "function_A97790", GAME_REGISTERS(function_A97790)},
-    {0xA97850, "auto_menu", "function_A97850", GAME_CDECL(function_A97850)},
-    {0xA97880, "auto_menu", "function_A97880", GAME_REGISTERS(function_A97880)},
-    {0xA97A20, "auto_menu", "function_A97A20", GAME_MEMBER(function_A97A20)},
-    {0xA97CB0, "auto_menu", "function_A97CB0", GAME_MEMBER(function_A97CB0)},
-    {0xA9AC40, "auto_menu", "GuiListbox_SetListener", GAME_MEMBER(GuiListbox_SetListener)},
-    {0xA9AC70, "auto_menu", "GuiListbox_SetInputFilter", GAME_MEMBER(GuiListbox_SetInputFilter)},
-    {0xA9B7F0, "auto_menu", "GuiListbox_DescribeProperties", GAME_MEMBER(GuiListbox_DescribeProperties)},
+    {EXE_ROW(fn::hud::BSP_TextListenerBase_Destroy), "auto_menu", "TextListenerBase_Destroy", GAME_MEMBER(TextListenerBase_Destroy)},
+    {EXE_ROW(fn::hud::BSP_TextListenerBase_Construct), "auto_menu", "TextListenerBase_Construct", GAME_MEMBER(TextListenerBase_Construct)},
+    {EXE_ROW(fn::camera::BSP_InputInstanceGuid_Equals), "auto_menu", "InputInstanceGuid_Equals", GAME_REGISTERS(InputInstanceGuid_Equals)},
+    {EXE_ROW(fn::menu::function_A97740), "auto_menu", "function_A97740", GAME_CDECL(function_A97740)},
+    {EXE_ROW(fn::menu::fn_A97790), "auto_menu", "function_A97790", GAME_REGISTERS(function_A97790)},
+    {EXE_ROW(fn::menu::fn_A97850), "auto_menu", "function_A97850", GAME_CDECL(function_A97850)},
+    {EXE_ROW(fn::guids::put), "auto_menu", "function_A97880", GAME_REGISTERS(function_A97880)},
+    {EXE_ROW(fn::menu::fn_A97A20), "auto_menu", "function_A97A20", GAME_MEMBER(function_A97A20)},
+    {EXE_ROW(fn::menu::function_A97CB0), "auto_menu", "function_A97CB0", GAME_MEMBER(function_A97CB0)},
+    {EXE_ROW(fn::hud::BSP_GuiListbox_SetListener), "auto_menu", "GuiListbox_SetListener", GAME_MEMBER(GuiListbox_SetListener)},
+    {EXE_ROW(fn::camera::BSP_GuiListbox_SetInputFilter), "auto_menu", "GuiListbox_SetInputFilter", GAME_MEMBER(GuiListbox_SetInputFilter)},
+    {EXE_ROW(fn::menu::GuiListbox_DescribeProperties), "auto_menu", "GuiListbox_DescribeProperties", GAME_MEMBER(GuiListbox_DescribeProperties)},
 };
 extern "C" const x32::Fn k3a_00A97140 = GAME_MEMBER(TextListenerBase_Destroy); extern "C" void k3_00A97140(x32::Cpu& c) { k3a_00A97140(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A97260 = GAME_MEMBER(TextListenerBase_Construct); extern "C" void k3_00A97260(x32::Cpu& c) { k3a_00A97260(c); }   // K3 direct target

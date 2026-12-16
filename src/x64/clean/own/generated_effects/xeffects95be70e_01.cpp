@@ -194,7 +194,7 @@ void ParticleSystem_DestroyLock() {
 
 // AF3430
 s32 NativeTraceline_AllocateSlot() {
-    return exe::NativeTracelinePool_AllocateRawSlot(0xF8C288u);
+    return exe::NativeTracelinePool_AllocateRawSlot(game::exe::var::data::data_F8C288);
 }
 
 // AF3750
@@ -222,7 +222,7 @@ bool ParticleTexture_HasFrameSuffix(u8* to) {
 ParticleTexture* ParticleTexture_ConstructStem(ParticleTexture* self, s32 extra) {
     exe::NativeString_Assign(self, extra);
     String string{};
-    string.construct(pointer<char>(0xCE3A70u));
+    string.construct(pointer<char>(game::exe::var::strings::dot));
     auto* characters = string.characters.get();
     const s32 reverseFindHeader = exe::NativeString_ReverseFindHeader(self, &string, 0x7fffffff);
     if (characters) {
@@ -501,7 +501,7 @@ Node* NativeParticleModel_Construct(Node* self, Object_24* object) {
     self->field_1F0 = 0;
     self->field_1F4 = 0;
     self->field_1F8 = 0;
-    const float uniformFloatRange = exe::Random_UniformFloatRange(0, 0, 0x461c4000);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(0, 0, s32(floatBits(1e+04f)));
     auto* firstChild = self->firstChild.get();
     string.length = u16(allocate3) | 0xC00u;
     self->views = 27;
@@ -528,17 +528,17 @@ void ParticleDefinition_AppendEmitter(ParticleDefinition* self, Object_33* objec
 void enter_AF3750(Cpu& c) { enterPrivate(c, 0, [&] { return ParticleTexture_HasFrameSuffix(incoming<u8*>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0x95BE70, "auto_effects", "function_95BE70", GAME_MEMBER(function_95BE70)},
-    {0x95D400, "auto_effects", "Unit_ReleaseEffects", GAME_MEMBER(Unit_ReleaseEffects)},
-    {0x96AE90, "auto_effects", "ShipNoiseInfo_StopAirRaidEffect", GAME_STDCALL(ShipNoiseInfo_StopAirRaidEffect)},
-    {0x96C070, "auto_effects", "ShipNoiseInfo_StartAirRaidEffect", GAME_MEMBER(ShipNoiseInfo_StartAirRaidEffect)},
-    {0xAF0F20, "auto_effects", "FoliageGroupManager_CreateFloatingParticles", GAME_MEMBER(FoliageGroupManager_CreateFloatingParticles)},
-    {0xAF2650, "auto_effects", "ParticleSystem_DestroyLock", GAME_STDCALL(ParticleSystem_DestroyLock)},
-    {0xAF3430, "auto_effects", "NativeTraceline_AllocateSlot", GAME_STDCALL(NativeTraceline_AllocateSlot)},
-    {0xAF3750, "auto_effects", "ParticleTexture_HasFrameSuffix", enter_AF3750},
-    {0xAF37D0, "auto_effects", "ParticleTexture_ConstructStem", GAME_REGISTERS(ParticleTexture_ConstructStem)},
-    {0xAF74A0, "auto_effects", "NativeParticleModel_Construct", GAME_MEMBER(NativeParticleModel_Construct)},
-    {0xAF9F00, "auto_effects", "ParticleDefinition_AppendEmitter", GAME_MEMBER(ParticleDefinition_AppendEmitter)},
+    {EXE_ROW(fn::effects::fn_95BE70), "auto_effects", "function_95BE70", GAME_MEMBER(function_95BE70)},
+    {EXE_ROW(fn::planes::releaseUnitEffects), "auto_effects", "Unit_ReleaseEffects", GAME_MEMBER(Unit_ReleaseEffects)},
+    {EXE_ROW(fn::effects::ShipNoiseInfo_StopAirRaidEffect), "auto_effects", "ShipNoiseInfo_StopAirRaidEffect", GAME_STDCALL(ShipNoiseInfo_StopAirRaidEffect)},
+    {EXE_ROW(fn::mission::startRaidSound), "auto_effects", "ShipNoiseInfo_StartAirRaidEffect", GAME_MEMBER(ShipNoiseInfo_StartAirRaidEffect)},
+    {EXE_ROW(fn::ocean::BSP_FoliageGroupManager_CreateFloatingParticles), "auto_effects", "FoliageGroupManager_CreateFloatingParticles", GAME_MEMBER(FoliageGroupManager_CreateFloatingParticles)},
+    {EXE_ROW(fn::effects::BSP_ParticleSystem_DestroyLock), "auto_effects", "ParticleSystem_DestroyLock", GAME_STDCALL(ParticleSystem_DestroyLock)},
+    {EXE_ROW(fn::effects::newTrace), "auto_effects", "NativeTraceline_AllocateSlot", GAME_STDCALL(NativeTraceline_AllocateSlot)},
+    {s32(game::exe::fn::render::BSP_ParticleTexture_HasFrameSuffix), "auto_effects", "ParticleTexture_HasFrameSuffix", enter_AF3750},
+    {EXE_ROW(fn::effects::ParticleTexture_ConstructStem), "auto_effects", "ParticleTexture_ConstructStem", GAME_REGISTERS(ParticleTexture_ConstructStem)},
+    {EXE_ROW(fn::effects::NativeParticleModel_Construct), "auto_effects", "NativeParticleModel_Construct", GAME_MEMBER(NativeParticleModel_Construct)},
+    {EXE_ROW(fn::effects::ParticleDefinition_AppendEmitter), "auto_effects", "ParticleDefinition_AppendEmitter", GAME_MEMBER(ParticleDefinition_AppendEmitter)},
 };
 extern "C" const x32::Fn k3a_0095BE70 = GAME_MEMBER(function_95BE70); extern "C" void k3_0095BE70(x32::Cpu& c) { k3a_0095BE70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF2650 = GAME_STDCALL(ParticleSystem_DestroyLock); extern "C" void k3_00AF2650(x32::Cpu& c) { k3a_00AF2650(c); }   // K3 direct target

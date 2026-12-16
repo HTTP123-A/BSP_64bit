@@ -21,7 +21,7 @@ void enter_9B8B50(Cpu& c) {
     ecx = esi + 0x3F8;
     memory<float>(esp) = float(fpu.pop());
     memory<u32>(esi + 0x4C0) = 0xFFu;
-    enter(c, esp, 0x9B7C90u, 0x9B8B71u);  // BotApproachLevelBomb_Update
+    enter(c, esp, game::exe::fn::weapons::BSP_BotApproachLevelBomb_Update, game::exe::fn::weapons::BSP_BotTaskLevelBomb_Tick + 0x21);  // BotApproachLevelBomb_Update
     fpu.push(memory<float>(esi + 0x4A8));
     memory<float>(esp + 4) = float(fpu.pop());
     esp -= 0xCu;
@@ -30,23 +30,23 @@ void enter_9B8B50(Cpu& c) {
     memory<float>(esp + 8) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     memory<float>(esp + 4) = float(fpu[0]);
-    fpu[0] = fpu.sub(fpu[0], memory<double>(0xD7A220u));
+    fpu[0] = fpu.sub(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A220));
     memory<float>(esp + 0x10) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x9BDE80u, 0x9B8BACu);  // BotStateMoveTo_SetRanges
+    enter(c, esp, game::exe::fn::other::BSP_BotStateMoveTo_SetRanges, game::exe::fn::weapons::BSP_BotTaskLevelBomb_Tick + 0x5C);  // BotStateMoveTo_SetRanges
     fpu.push(memory<float>(esp + 0xC));
     push(c, ecx);
     ecx = esi;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x9B88F0u, 0x9B8BBBu);  // BotTaskLevelBomb_UpdateState
+    enter(c, esp, game::exe::fn::weapons::BSP_BotTaskLevelBomb_UpdateState, game::exe::fn::weapons::BSP_BotTaskLevelBomb_Tick + 0x6B);  // BotTaskLevelBomb_UpdateState
     fpu.push(memory<float>(esp + 0xC));
     ecx = memory<u32>(esi + 0x310);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, edx, 0x9B8BD0u);
+    enter(c, esp, edx, game::exe::fn::weapons::BSP_BotTaskLevelBomb_Tick + 0x80);
     { const u32 left = memory<u32>(esi + 0x424), right = 0, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     eax = memory<u32>(esi + 0x4C0);
     memory<u32>(esi + 0x2E4) = eax;
@@ -56,7 +56,7 @@ void enter_9B8B50(Cpu& c) {
     edx = memory<u32>(eax + 0x72C);
     ecx = eax + 0x72C;
     eax = memory<u32>(edx + 0x38);
-    enter(c, esp, eax, 0x9B8C00u);
+    enter(c, esp, eax, game::exe::fn::weapons::BSP_BotTaskLevelBomb_Tick + 0xB0);
     if (u8(eax) == 0) goto at9B8C44;
     eax = memory<u32>(esi + 0x310);
     ecx = esi + 0x5F4;
@@ -68,7 +68,7 @@ void enter_9B8B50(Cpu& c) {
     edx = esi + 0x610;
     if (eax == edx) goto at9B8C44;
     ecx = memory<u32>(esi + 0x3FC);
-    enter(c, esp, 0x7BBBA0u, 0x9B8C3Du);  // Unit_RequestOrdnanceRelease
+    enter(c, esp, game::exe::fn::planes::releaseOrdnance, game::exe::fn::weapons::BSP_BotTaskLevelBomb_Tick + 0xED);  // Unit_RequestOrdnanceRelease
     memory<u32>(esi + 0x424) += 0xFFFFFFFFu;
 at9B8C44:
     esi = pop(c);
@@ -86,7 +86,7 @@ void enter_9C1DC0(Cpu& c) {
     const Fpu fpu{c};
     bool zero = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCAF73Bu);
+    push(c, game::exe::fn::eh::BSP_BotApproachMoveTo_ConstructFromStream);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -97,16 +97,16 @@ void enter_9C1DC0(Cpu& c) {
     push(c, edi);
     edi = ecx;
     memory<u32>(esp + 0x10) = edi;
-    enter(c, esp, 0x42E740u, 0x9C1DE5u);  // GameTuning_GetSingleton
+    enter(c, esp, game::exe::fn::settings::tuning, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x25);  // GameTuning_GetSingleton
     fpu.push(memory<float>(eax + 0x37C));
     eax = memory<u32>(esp + 0x24);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0x9F9CE0u, 0x9C1DFBu);  // BotApproach_ConstructSpeedReference
+    enter(c, esp, game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x3B);  // BotApproach_ConstructSpeedReference
     ebx = edi + 0x30;
-    memory<u32>(edi) = 0xD209CCu;
+    memory<u32>(edi) = game::exe::var::rdata::rdata_D209CC;
     esi = 0;
     memory<u32>(ebx + 4) = esi;
     memory<u32>(ebx + 8) = esi;
@@ -114,9 +114,9 @@ void enter_9C1DC0(Cpu& c) {
     ecx = 1;
     memory<u32>(ebx + 0x14) = esi;
     memory<u8>(ebx + 0x10) = u8(u8(ecx));
-    memory<u32>(ebx) = 0xCE3CF0u;
+    memory<u32>(ebx) = game::exe::vtable::EntityWatcherC;
     fpu.push(1.0);
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     esp -= 8;
     memory<float>(esp + 4) = float(fpu.pop());
     ebp = edi + 0x54;
@@ -124,9 +124,9 @@ void enter_9C1DC0(Cpu& c) {
     memory<u32>(esp + 0x24) = esi;
     memory<float>(esp) = float(fpu.pop());
     memory<u32>(ebp) = x0.u[0];
-    enter(c, esp, 0xBD2F10u, 0x9C1E47u);  // Random_UniformFloatRange
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x87);  // Random_UniformFloatRange
     fpu[0] = -fpu[0];
-    { const u32 bits = memory<u32>(0xCEB4D4u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEB4D4); x0 = {}; x0.u[0] = bits; }
     memory<float>(ebp + 4) = float(fpu.pop());
     esp -= 8;
     memory<u32>(edi + 0x68) = x0.u[0];
@@ -139,12 +139,12 @@ void enter_9C1DC0(Cpu& c) {
     eax = esp;
     memory<u32>(eax) = esi;
     esi = memory<u32>(esp + 0x38);
-    memory<u32>(eax + 4) = 0xD20894u;  // "altOffset"
+    memory<u32>(eax + 4) = game::exe::var::text::altOffset;  // "altOffset"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x34) = esp;
-    enter(c, esp, eax, 0x9C1E8Du);
+    enter(c, esp, eax, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0xCD);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 3;
@@ -154,12 +154,12 @@ void enter_9C1DC0(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD20A54u;  // "closingComplete"
+    memory<u32>(eax + 4) = game::exe::var::text::closingComplete;  // "closingComplete"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x34) = esp;
-    enter(c, esp, eax, 0x9C1EC1u);
+    enter(c, esp, eax, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x101);
     esp -= 0xCu;
     ecx = esp;
     memory<u32>(esp + 0x30) = esp;
@@ -169,10 +169,10 @@ void enter_9C1DC0(Cpu& c) {
     push(c, ecx);
     ecx = esi;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD20A40u;  // "_updateTrgPosTimer"
-    enter(c, esp, 0xBD4FE0u, 0x9C1EE8u);  // ArchiveReaderRef_Open
+    memory<u32>(eax + 4) = game::exe::var::text::updateTrgPosTimer;  // "_updateTrgPosTimer"
+    enter(c, esp, game::exe::fn::files::BSP_ArchiveReaderRef_Open, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x128);  // ArchiveReaderRef_Open
     ecx = ebp;
-    enter(c, esp, 0x410D80u, 0x9C1EEFu);  // TimeFreqPair_Read
+    enter(c, esp, game::exe::fn::other::BSP_TimeFreqPair_Read, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x12F);  // TimeFreqPair_Read
     esp -= 8;
     eax = esp;
     memory<u32>(esp + 0x2C) = esp;
@@ -182,12 +182,12 @@ void enter_9C1DC0(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD20A34u;  // "closingTime"
+    memory<u32>(eax + 4) = game::exe::var::text::closingTime;  // "closingTime"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x34) = esp;
-    enter(c, esp, edx, 0x9C1F23u);
+    enter(c, esp, edx, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x163);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 5;
@@ -197,16 +197,16 @@ void enter_9C1DC0(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD20A28u;  // "targetpos"
+    memory<u32>(eax + 4) = game::exe::var::text::targetpos;  // "targetpos"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x34) = esp;
-    enter(c, esp, eax, 0x9C1F57u);
+    enter(c, esp, eax, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x197);
     esp -= 8;
     eax = esp;
     memory<u32>(esp + 0x2C) = esp;
-    edx = 0xD04F30u;  // "targetentity"
+    edx = game::exe::var::text::targetentity;  // "targetentity"
     ecx = 0;
     ebp = esp + 0x2C;
     push(c, edx);
@@ -216,23 +216,23 @@ void enter_9C1DC0(Cpu& c) {
     edx = memory<u32>(eax + 0x10);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x9C1F7Fu);
+    enter(c, esp, edx, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x1BF);
     ecx = memory<u32>(ebx + 0x14);
     esi = memory<u32>(esp + 0x24);
     if (ecx == esi) goto at9C1FA5;
     if (ecx == 0) goto at9C1F95;
     edx = ebx;
-    enter(c, esp, 0x6952A0u, 0x9C1F95u);  // Observer_UnregisterPair
+    enter(c, esp, game::exe::fn::entity::watchEnds, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x1D5);  // Observer_UnregisterPair
 at9C1F95:
     { const u32 result = u32(esi); zero = result == 0; }
     memory<u32>(ebx + 0x14) = esi;
     if (zero) goto at9C1FA5;
     edx = ebx;
     ecx = esi;
-    enter(c, esp, 0x694A60u, 0x9C1FA5u);  // Observer_RegisterPair
+    enter(c, esp, game::exe::fn::entity::watch, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x1E5);  // Observer_RegisterPair
 at9C1FA5:
     ecx = edi;
-    enter(c, esp, 0x9BEBA0u, 0x9C1FACu);  // BotApproach_RefreshTarget
+    enter(c, esp, game::exe::fn::ai::BSP_BotApproach_RefreshTarget, game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream + 0x1EC);  // BotApproach_RefreshTarget
     ecx = memory<u32>(esp + 0x14);
     eax = edi;
     edi = pop(c);
@@ -245,8 +245,8 @@ at9C1FA5:
 }
 
 x32::Rep rows[] = {
-    {0x9B8B50, "auto_ai", "BotTaskLevelBomb_Tick", enter_9B8B50},
-    {0x9C1DC0, "auto_ai", "BotApproachMoveTo_ConstructFromStream", enter_9C1DC0},
+    {s32(game::exe::fn::weapons::BSP_BotTaskLevelBomb_Tick), "auto_ai", "BotTaskLevelBomb_Tick", enter_9B8B50},
+    {s32(game::exe::fn::files::BSP_BotApproachMoveTo_ConstructFromStream), "auto_ai", "BotApproachMoveTo_ConstructFromStream", enter_9C1DC0},
 };
 const bool installed = install(rows);
 }  // namespace

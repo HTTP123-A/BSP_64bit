@@ -68,12 +68,12 @@ void SensorGuiRangeList_Reserve(SensorGuiRangeList* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x804300, "auto_ships", "ReconDetectionRecord_Destruct", GAME_MEMBER(ReconDetectionRecord_Destruct)},
-    {0x805230, "auto_ships", "function_805230", GAME_MEMBER(function_805230)},
-    {0x806400, "auto_ships", "ReconScanClassIds_Destruct", GAME_MEMBER(ReconScanClassIds_Destruct)},
-    {0x807B40, "auto_ships", "SensorClassRegistry_ResetSingletonBase", GAME_MEMBER(SensorClassRegistry_ResetSingletonBase)},
-    {0x807BD0, "auto_ships", "SensorEntryList_Reserve", GAME_MEMBER(SensorEntryList_Reserve)},
-    {0x807C60, "auto_ships", "SensorGuiRangeList_Reserve", GAME_MEMBER(SensorGuiRangeList_Reserve)},
+    {EXE_ROW(fn::other::BSP_ReconDetectionRecord_Destruct), "auto_ships", "ReconDetectionRecord_Destruct", GAME_MEMBER(ReconDetectionRecord_Destruct)},
+    {EXE_ROW(fn::ships::function_805230), "auto_ships", "function_805230", GAME_MEMBER(function_805230)},
+    {EXE_ROW(fn::ships::ReconScanClassIds_Destruct), "auto_ships", "ReconScanClassIds_Destruct", GAME_MEMBER(ReconScanClassIds_Destruct)},
+    {EXE_ROW(fn::ships::SensorClassRegistry_ResetSingletonBase), "auto_ships", "SensorClassRegistry_ResetSingletonBase", GAME_MEMBER(SensorClassRegistry_ResetSingletonBase)},
+    {EXE_ROW(fn::other::BSP_SensorEntryList_Reserve), "auto_ships", "SensorEntryList_Reserve", GAME_MEMBER(SensorEntryList_Reserve)},
+    {EXE_ROW(fn::hud::BSP_SensorGuiRangeList_Reserve), "auto_ships", "SensorGuiRangeList_Reserve", GAME_MEMBER(SensorGuiRangeList_Reserve)},
 };
 extern "C" const x32::Fn k3a_00807BD0 = GAME_MEMBER(SensorEntryList_Reserve); extern "C" void k3_00807BD0(x32::Cpu& c) { k3a_00807BD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00807C60 = GAME_MEMBER(SensorGuiRangeList_Reserve); extern "C" void k3_00807C60(x32::Cpu& c) { k3a_00807C60(c); }   // K3 direct target

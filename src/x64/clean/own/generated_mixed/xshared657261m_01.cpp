@@ -13,12 +13,12 @@ void enter_657261(Cpu& c) {
     u32& esp = c.esp;
     esi = ecx;
     if (memory<u32>(esi) != 0) goto at65726D;
-    enter(c, esp, 0xBF6713u, 0x65726Du);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_657261 + 0xC);  // LIBCRT_unmatched_00bf6713
 at65726D:
     eax = memory<u32>(esi);
     ecx = memory<u32>(esi + 4);
     if (ecx != memory<u32>(eax + 4)) goto at65727C;
-    enter(c, esp, 0xBF6713u, 0x65727Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_65726F + 0xD);  // LIBCRT_unmatched_00bf6713
 at65727C:
     eax = memory<u32>(esi + 4);
     eax += 8;
@@ -34,7 +34,7 @@ void enter_65726F(Cpu& c) {
     u32& esp = c.esp;
     ecx = memory<u32>(esi + 4);
     if (ecx != memory<u32>(eax + 4)) goto at65727C;
-    enter(c, esp, 0xBF6713u, 0x65727Cu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_65726F + 0xD);  // LIBCRT_unmatched_00bf6713
 at65727C:
     eax = memory<u32>(esi + 4);
     eax += 8;
@@ -43,8 +43,8 @@ at65727C:
 }
 
 x32::Rep rows[] = {
-    {0x657261, "auto_mixed", "sub_657261", enter_657261},
-    {0x65726F, "auto_mixed", "sub_65726F", enter_65726F},
+    {s32(game::exe::fn::shared::fn_657261), "auto_mixed", "sub_657261", enter_657261},
+    {s32(game::exe::fn::shared::fn_65726F), "auto_mixed", "sub_65726F", enter_65726F},
 };
 const bool installed = install(rows);
 }  // namespace

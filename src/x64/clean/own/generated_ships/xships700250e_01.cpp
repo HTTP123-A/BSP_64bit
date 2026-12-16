@@ -103,8 +103,8 @@ float ShipGroup_StationExtent(ShipGroup* self) {
 }
 
 x32::Rep rows[] = {
-    {0x700250, "auto_ships", "DummyTargetVehicleClass_ReconMarkDirty", GAME_STDCALL(DummyTargetVehicleClass_ReconMarkDirty)},
-    {0x70D400, "auto_ships", "ShipGroup_StationExtent", GAME_MEMBER(ShipGroup_StationExtent)},
+    {EXE_ROW(fn::ships::DummyTargetVehicleClass_ReconMarkDirty), "auto_ships", "DummyTargetVehicleClass_ReconMarkDirty", GAME_STDCALL(DummyTargetVehicleClass_ReconMarkDirty)},
+    {EXE_ROW(fn::ships::BSP_ShipGroup_StationExtent_0070d400), "auto_ships", "ShipGroup_StationExtent", GAME_MEMBER(ShipGroup_StationExtent)},
 };
 const bool installed = install(rows);
 }  // namespace

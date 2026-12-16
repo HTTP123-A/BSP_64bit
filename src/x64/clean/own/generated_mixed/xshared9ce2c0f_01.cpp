@@ -103,7 +103,7 @@ s32 TakeoffStateTakeoff_Step(TakeoffTask* self, float x1) {
             value_64 = pointer<EntityPose>(value_64)->field_4;
         } while (value_64 != 0);
     }
-    const s32 value6 = planeClass_538->hookOrWheels != 0.0 ? 0x3d4ccccd : 0x3dcccccd;
+    const s32 value6 = planeClass_538->hookOrWheels != 0.0 ? s32(floatBits(0.05f)) : s32(floatBits(0.1f));
     Object_7* object{};
     double interpolateClamped2{};
     do {
@@ -114,8 +114,8 @@ s32 TakeoffStateTakeoff_Step(TakeoffTask* self, float x1) {
                 const double stallRangeSpeed = exe::PlaneClass_StallRangeSpeed(planeClass_538);
                 local.field_0 = float(at<double>(&vector3f, 0) / stallRangeSpeed);
                 const s32 value_1EC = planeClass_538->field_1EC;
-                local.field_0 = exe::Math_InterpolateClamped(0x3fb33333, 0x3d4ccccd, 0x3fe66666, value_1EC, local.field_0);
-                interpolateClamped2 = exe::Math_InterpolateClamped(8e+01f, 0x3d4ccccd, 3e+01f, value_1EC, value);
+                local.field_0 = exe::Math_InterpolateClamped(s32(floatBits(1.4f)), s32(floatBits(0.05f)), s32(floatBits(1.8f)), value_1EC, local.field_0);
+                interpolateClamped2 = exe::Math_InterpolateClamped(8e+01f, s32(floatBits(0.05f)), 3e+01f, value_1EC, value);
                 if (!(local.field_0 > interpolateClamped2)) break;
             }
             else {
@@ -123,8 +123,8 @@ s32 TakeoffStateTakeoff_Step(TakeoffTask* self, float x1) {
                 at<double>(&vector3f, 0) = local.field_0;
                 const double stallRangeSpeed2 = exe::PlaneClass_StallRangeSpeed(planeClass_538);
                 local.field_0 = float(at<double>(&vector3f, 0) / stallRangeSpeed2);
-                local.field_0 = exe::Math_InterpolateClamped(1.0f, 0x3d4ccccd, 1.5f, value_1EC2, local.field_0);
-                const double interpolateClamped3 = exe::Math_InterpolateClamped(1.5e+02f, 0x3d4ccccd, 5e+01f, value_1EC2, float(value5 * 150.0 + value));
+                local.field_0 = exe::Math_InterpolateClamped(1.0f, s32(floatBits(0.05f)), 1.5f, value_1EC2, local.field_0);
+                const double interpolateClamped3 = exe::Math_InterpolateClamped(1.5e+02f, s32(floatBits(0.05f)), 5e+01f, value_1EC2, float(value5 * 150.0 + value));
                 const double value_1EC3 = floatOf(planeClass_538->field_1EC);
                 const double value7 = -value_1EC3;
                 interpolateClamped2 = exe::Math_InterpolateClamped(0, float(value7 + value7), 7.0f, value_1EC3, self->field_1C);
@@ -515,11 +515,11 @@ s32 TakeoffStateTakeoff_Step(TakeoffTask* self, float x1) {
         auto* singleton6 = exe::GameTuning_GetSingleton(0);
         auto* singleton7 = exe::GameTuning_GetSingleton(0);
         const double interpolateClamped6 = exe::Math_InterpolateClamped(0x3e32b8c3, singleton7->field_184, 0x3edf66f3, float(singleton6->field_2A8 * 0.6000000238418579), value22);
-        interpolateClamped5 = float(exe::Math_InterpolateClamped(0x3f060a92, 1.0f, 0x3fb2b8c3, 0x3e4ccccd, value22) * interpolateClamped6);
+        interpolateClamped5 = float(exe::Math_InterpolateClamped(s32(floatBits(0.5235988f)), 1.0f, 0x3fb2b8c3, s32(floatBits(0.2f)), value22) * interpolateClamped6);
         if (0.8333333730697632 > interpolateClamped5) interpolateClamped5 = 0.8333333730697632;
     }
     else {
-        interpolateClamped5 = exe::Math_InterpolateClamped(0x3db2b8c3, 0x4031c71d, 0x3f860a92, 0x3f0e38e4, value22);
+        interpolateClamped5 = exe::Math_InterpolateClamped(s32(floatBits(0.08726647f)), s32(floatBits(2.777778f)), 0x3f860a92, s32(floatBits(0.5555556f)), value22);
     }
     PilotPlan* pilotPlan13 = pointer<PilotPlan>(at<s32>(pointer<u8>(self->field_4), 24));
     pilotPlan13->field_2B4 = float(interpolateClamped5);
@@ -529,7 +529,7 @@ s32 TakeoffStateTakeoff_Step(TakeoffTask* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x9CE2C0, "auto_mixed", "TakeoffStateTakeoff_Step", GAME_MEMBER(TakeoffStateTakeoff_Step)},
+    {EXE_ROW(fn::mixed::TakeoffStateTakeoff_Step), "auto_mixed", "TakeoffStateTakeoff_Step", GAME_MEMBER(TakeoffStateTakeoff_Step)},
 };
 const bool installed = install(rows);
 }  // namespace

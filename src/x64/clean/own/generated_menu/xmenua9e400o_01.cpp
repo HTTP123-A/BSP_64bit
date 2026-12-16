@@ -20,7 +20,7 @@ void enter_AC2090(Cpu& c) {
     wordC = edi;
     word10 = ebx;
     edi = ecx;
-    enter(c, entry - 0x10, 0xAAAED0u, 0xAC209Fu);  // GuiWidget_DescribeProperties
+    enter(c, entry - 0x10, game::exe::fn::menu::writeWidget, game::exe::fn::hud::BSP_GuiLine_DescribeProperties + 0xF);  // GuiWidget_DescribeProperties
     eax = memory<u32>(edi + 0xF0);
     if (eax == 0) goto atAC214D;
     ecx = memory<u32>(edi + 0xF4);
@@ -29,11 +29,11 @@ void enter_AC2090(Cpu& c) {
     if (zero) goto atAC214D;
     eax = (entry - 0x14);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCFD91Cu;  // "Points"
+    memory<u32>(eax + 4) = game::exe::var::text::Points;  // "Points"
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx + 4);
     ecx = ebx;
-    enter(c, entry - 0x14, eax, 0xAC20D9u);
+    enter(c, entry - 0x14, eax, game::exe::fn::hud::BSP_GuiLine_DescribeProperties + 0x49);
     esi = 0;
     goto atAC20E0;
 atAC20E0:
@@ -49,7 +49,7 @@ atAC20E0:
     eax = u32(s32(eax) >> 3);
     if (esi < eax) goto atAC2111;
 atAC210C:
-    enter(c, entry - 0xC, 0xBF6713u, 0xAC2111u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0xC, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_GuiLine_DescribeProperties + 0x81);  // LIBCRT_unmatched_00bf6713
 atAC2111:
     ecx = memory<u32>(edi + 0xF0);
     eax = (entry - 0x14);
@@ -63,13 +63,13 @@ atAC2111:
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx + 0xC);
     ecx = ebx;
-    enter(c, entry - 0x1C, eax, 0xAC2142u);
+    enter(c, entry - 0x1C, eax, game::exe::fn::hud::BSP_GuiLine_DescribeProperties + 0xB2);
     goto atAC20E0;
 atAC2144:
     edx = memory<u32>(ebx);
     eax = memory<u32>(edx + 8);
     ecx = ebx;
-    enter(c, entry - 0xC, eax, 0xAC214Du);
+    enter(c, entry - 0xC, eax, game::exe::fn::hud::BSP_GuiLine_DescribeProperties + 0xBD);
 atAC214D:
     edi = wordC;
     esi = word8;
@@ -78,7 +78,7 @@ atAC214D:
 }
 
 x32::Rep rows[] = {
-    {0xAC2090, "auto_menu", "GuiLine_DescribeProperties", enter_AC2090},
+    {s32(game::exe::fn::hud::BSP_GuiLine_DescribeProperties), "auto_menu", "GuiLine_DescribeProperties", enter_AC2090},
 };
 const bool installed = install(rows);
 }  // namespace

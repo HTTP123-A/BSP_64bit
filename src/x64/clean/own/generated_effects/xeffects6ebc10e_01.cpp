@@ -31,13 +31,13 @@ void FogCloudModel_Render(FogCloudModel* self, s32 arg1, float x2, u32, s32 arg4
 
 // 6F06F0
 void FogCloudModel_OperatorDelete(FogCloudModel* self) {
-    exe::FogCloudModelPool_ReturnSlot(0xE199B0u, self);
+    exe::FogCloudModelPool_ReturnSlot(game::exe::var::data::data_E199B0, self);
 }
 
 // 6F0C30
 FogCloudModel* FogCloudModel_ScalarDeletingDestructor(FogCloudModel* self, u32 arg1) {
     exe::Model_Destroy(self);
-    if (arg1 & 1) exe::FogCloudModelPool_ReturnSlot(0xE199B0u, self);
+    if (arg1 & 1) exe::FogCloudModelPool_ReturnSlot(game::exe::var::data::data_E199B0, self);
     return self;
 }
 
@@ -332,18 +332,18 @@ void UnitPartEffect_StartByIndex(UnitPartEffect* self, UnitPartEffect* unitPartE
 }
 
 x32::Rep rows[] = {
-    {0x6EBC10, "auto_effects", "catapult_fire_message_write", GAME_MEMBER(catapult_fire_message_write)},
-    {0x6EBC60, "auto_effects", "catapult_fire_message_read", GAME_MEMBER(catapult_fire_message_read)},
-    {0x6EF2A0, "auto_effects", "FogCloudModel_Render", GAME_MEMBER(FogCloudModel_Render)},
-    {0x6F06F0, "auto_effects", "FogCloudModel_OperatorDelete", GAME_MEMBER(FogCloudModel_OperatorDelete)},
-    {0x6F0C30, "auto_effects", "FogCloudModel_ScalarDeletingDestructor", GAME_MEMBER(FogCloudModel_ScalarDeletingDestructor)},
-    {0x709760, "auto_effects", "GameGrid_ReleaseCpuArrays", GAME_MEMBER(GameGrid_ReleaseCpuArrays)},
-    {0x709C90, "auto_effects", "GameGrid_CopyDescriptor", GAME_MEMBER(GameGrid_CopyDescriptor)},
-    {0x70A710, "auto_effects", "FlagCloth_LockVertexBuffer", GAME_MEMBER(FlagCloth_LockVertexBuffer)},
-    {0x70B220, "auto_effects", "GameGrid_Destroy", GAME_MEMBER(GameGrid_Destroy)},
-    {0x70BD70, "auto_effects", "GameGrid_Construct", GAME_MEMBER(GameGrid_Construct)},
-    {0x710E10, "auto_effects", "UnitPartEffect_AttachAtPart", GAME_MEMBER(UnitPartEffect_AttachAtPart)},
-    {0x711210, "auto_effects", "UnitPartEffect_StartByIndex", GAME_MEMBER(UnitPartEffect_StartByIndex)},
+    {EXE_ROW(fn::effects::catapult_fire_message_write), "auto_effects", "catapult_fire_message_write", GAME_MEMBER(catapult_fire_message_write)},
+    {EXE_ROW(fn::effects::catapult_fire_message_read), "auto_effects", "catapult_fire_message_read", GAME_MEMBER(catapult_fire_message_read)},
+    {EXE_ROW(fn::effects::FogCloudModel_Render), "auto_effects", "FogCloudModel_Render", GAME_MEMBER(FogCloudModel_Render)},
+    {EXE_ROW(fn::effects::FogCloudModel_OperatorDelete), "auto_effects", "FogCloudModel_OperatorDelete", GAME_MEMBER(FogCloudModel_OperatorDelete)},
+    {EXE_ROW(fn::effects::FogCloudModel_ScalarDeletingDestructor), "auto_effects", "FogCloudModel_ScalarDeletingDestructor", GAME_MEMBER(FogCloudModel_ScalarDeletingDestructor)},
+    {EXE_ROW(fn::other::BSP_GameGrid_ReleaseCpuArrays), "auto_effects", "GameGrid_ReleaseCpuArrays", GAME_MEMBER(GameGrid_ReleaseCpuArrays)},
+    {EXE_ROW(fn::script::BSP_GameGrid_CopyDescriptor), "auto_effects", "GameGrid_CopyDescriptor", GAME_MEMBER(GameGrid_CopyDescriptor)},
+    {EXE_ROW(fn::effects::FlagCloth_LockVertexBuffer), "auto_effects", "FlagCloth_LockVertexBuffer", GAME_MEMBER(FlagCloth_LockVertexBuffer)},
+    {EXE_ROW(fn::effects::GameGrid_Destroy), "auto_effects", "GameGrid_Destroy", GAME_MEMBER(GameGrid_Destroy)},
+    {EXE_ROW(fn::effects::GameGrid_Construct), "auto_effects", "GameGrid_Construct", GAME_MEMBER(GameGrid_Construct)},
+    {EXE_ROW(fn::other::BSP_UnitPartEffect_AttachAtPart), "auto_effects", "UnitPartEffect_AttachAtPart", GAME_MEMBER(UnitPartEffect_AttachAtPart)},
+    {EXE_ROW(fn::unitPartEffect::startByIndex), "auto_effects", "UnitPartEffect_StartByIndex", GAME_MEMBER(UnitPartEffect_StartByIndex)},
 };
 extern "C" const x32::Fn k3a_00709760 = GAME_MEMBER(GameGrid_ReleaseCpuArrays); extern "C" void k3_00709760(x32::Cpu& c) { k3a_00709760(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00710E10 = GAME_MEMBER(UnitPartEffect_AttachAtPart); extern "C" void k3_00710E10(x32::Cpu& c) { k3a_00710E10(c); }   // K3 direct target

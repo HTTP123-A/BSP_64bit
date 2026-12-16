@@ -6,7 +6,7 @@
 namespace game::xphysicsc4c700_lc2 {
 
 namespace exe {
-inline s32 DynPairStorage_AddPair(Word edi_, Word a1, Word a2) { return callWith<s32>(0xC40A30, {{&Cpu::edi, edi_}}, {a1, a2}); }
-inline s32 DynPairStorage_RetirePair(Word eax_, Word a1, Word a2) { return callWith<s32>(0xC4C5D0, {{&Cpu::eax, eax_}}, {a1, a2}); }
+inline s32 DynPairStorage_AddPair(Word edi_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::BSP_DynPairStorage_AddPair_00C40A30, {{&Cpu::edi, edi_}}, {a1, a2}); }
+inline s32 DynPairStorage_RetirePair(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::BSP_DynPairStorage_RetirePair_00C4C5D0, {{&Cpu::eax, eax_}}, {a1, a2}); }
 }
 }

@@ -44,9 +44,9 @@ void ShaderBuilder_GeneratePixelSource(ShaderBuilder* self, s32 extra, void* to,
     } while (false);
     exe::ShaderBuilder_AppendSystemConstantHeader(self, 1);
     s32 value_EC = self->field_74->field_EC;
-    if (value_EC == 0) value_EC = 0x108d6f2;
+    if (value_EC == 0) value_EC = game::exe::var::data::data_108D6F2;
     s32 value_EC2 = self->field_70->field_EC;
-    if (value_EC2 == 0) value_EC2 = 0x108d6f2;
+    if (value_EC2 == 0) value_EC2 = game::exe::var::data::data_108D6F2;
     exe::ShaderSource_AppendFormattedLine(shaderSource, kText_s_s, value_EC2, value_EC);
     exe::ShaderBuilder_AppendInterpolatorStruct(self, 0, self->field_98 == 0, 1);
     String string2{};
@@ -77,8 +77,8 @@ void ShaderBuilder_GeneratePixelSource(ShaderBuilder* self, s32 extra, void* to,
         exe::ShaderBuilder_AppendShadowHelper(self);
         exe::ShaderBuilder_AppendMapShadowHelper(self);
     }
-    exe::ShaderSource_AppendCStringLine(shaderSource, length3, 0xd60448);
-    exe::ShaderSource_AppendCStringLine(shaderSource, length3, 0xd60258);
+    exe::ShaderSource_AppendCStringLine(shaderSource, length3, s32(game::exe::var::rdata::rdata_D60448));
+    exe::ShaderSource_AppendCStringLine(shaderSource, length3, s32(game::exe::var::rdata::rdata_D60258));
     string2.length = 0;
     string2.characters.address = 0;
     exe::NativeString_Resize(&string2, 51, 1);
@@ -95,7 +95,7 @@ void ShaderBuilder_GeneratePixelSource(ShaderBuilder* self, s32 extra, void* to,
     exe::NativeString_Resize(&string2, 1, 1);
     auto* characters4 = string2.characters.get();
     const s32 length5 = string2.length;
-    if (characters4) std::memcpy(characters4, pointer<void>(0xCE4D38u), u32(length5 + 1));
+    if (characters4) std::memcpy(characters4, pointer<void>(game::exe::var::rdata::rdata_CE4D38), u32(length5 + 1));
     exe::ShaderSource_AppendStringLine(shaderSource, &string2);
     if (characters4) {
         auto* singleton5 = exe::SizedStoragePool_GetSingleton(0);
@@ -107,7 +107,7 @@ void ShaderBuilder_GeneratePixelSource(ShaderBuilder* self, s32 extra, void* to,
     exe::NativeString_Resize(&string2, 1, 1);
     auto* characters5 = string2.characters.get();
     const s32 length6 = string2.length;
-    if (characters5) std::memcpy(characters5, pointer<void>(0xCE4CD4u), u32(length6 + 1));
+    if (characters5) std::memcpy(characters5, pointer<void>(game::exe::var::rdata::rdata_CE4CD4), u32(length6 + 1));
     exe::ShaderSource_AppendStringLine(shaderSource, &string2);
     if (characters5) {
         auto* singleton6 = exe::SizedStoragePool_GetSingleton(0);
@@ -146,7 +146,7 @@ void ShaderBuilder_GeneratePixelSource(ShaderBuilder* self, s32 extra, void* to,
         exe::SizedStoragePool_ReturnBlock(singleton7, singleton7, characters6, length7 + 1, 1);
     } while (false);
     string2.destroy();
-    string.construct(pointer<char>(0xCE4D38u));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE4D38));
     auto* characters7 = string.characters.get();
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
     if (characters7) {
@@ -155,7 +155,7 @@ void ShaderBuilder_GeneratePixelSource(ShaderBuilder* self, s32 extra, void* to,
         exe::SizedStoragePool_ReturnBlock(singleton8, singleton8, characters7, value2, 1);
     }
     exe::ShaderSource_AppendStringLine(shaderSource, &self->field_74->field_F8);
-    string.construct(pointer<char>(0xCE4CD4u));
+    string.construct(pointer<char>(game::exe::var::rdata::rdata_CE4CD4));
     auto* characters8 = string.characters.get();
     exe::ShaderSource_AppendStringLine(shaderSource, &string);
     if (characters8) {
@@ -311,7 +311,7 @@ void ShaderBuilder_GeneratePixelSource(ShaderBuilder* self, s32 extra, void* to,
 void enter_B39880(Cpu& c) { enterPrivate(c, 2, [&] { return ShaderBuilder_GeneratePixelSource(incoming<ShaderBuilder*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<void*>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xB39880, "auto_render", "ShaderBuilder_GeneratePixelSource", enter_B39880},
+    {s32(game::exe::fn::render::BSP_ShaderBuilder_GeneratePixelSource), "auto_render", "ShaderBuilder_GeneratePixelSource", enter_B39880},
 };
 const bool installed = install(rows);
 }  // namespace

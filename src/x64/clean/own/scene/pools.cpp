@@ -5,18 +5,17 @@
 namespace game {
 namespace {
 using namespace scene;
-constexpr u32 kPoolBase = 0xD7A0C0;
 struct AnyBlock {};
 using AnyPool = Pool<AnyBlock>;
 
 template <u32 TABLE> AnyPool* construct(AnyPool* self) {
-    auto& newest = global<Ref<PoolHead>>(kNewestPool);
+    auto& newest = global<Ref<PoolHead>>(::game::exe::var::scene::newestPool);
     self->newer.address = 0;
     self->older = newest;
     if (newest) newest->newer.address = addressOf(self);
     newest.address = addressOf(self);
     self->table = TABLE;
-    call(global<u32>(kStartLock), 0, {&self->lock});
+    call(global<u32>(::game::exe::var::scene::startLock), 0, {&self->lock});
     self->lock.depth = 0;
     self->blocks = {};
     self->firstWithSpace = AnyPool::kNone;
@@ -27,10 +26,10 @@ void destroy(AnyPool* self) {
     for (Ref<AnyBlock>& block : self->blocks) release(block.get());
     release(self->blocks.items.get());
     while (self->lock.depth > 0) leave(self->lock);
-    call(global<u32>(kEndLock), 0, {&self->lock});
-    self->table = kPoolBase;
+    call(global<u32>(::game::exe::var::scene::endLock), 0, {&self->lock});
+    self->table = ::game::exe::var::scene::poolBase;
     if (self->newer) self->newer->older = self->older;
-    else global<Ref<PoolHead>>(kNewestPool) = self->older;
+    else global<Ref<PoolHead>>(::game::exe::var::scene::newestPool) = self->older;
     if (self->older) self->older->newer = self->newer;
 }
 template <class BLOCK> BLOCK* startBlock(BLOCK* self, u32 number) { self->start(number); return self; }
@@ -44,8 +43,8 @@ template <u32 END, u32 POOL, u32 GIVE> void* deleteToPool(void* object, u32 flag
     return object;
 }
 template <u32 POOL, u32 AT_END> void startPool() {
-    call(kStartNamePool, POOL);
-    call(kAtEnd, 0, {AT_END});
+    call(::game::exe::fn::scene::startNamePool, POOL);
+    call(::game::exe::fn::scene::atEnd, 0, {AT_END});
 }
 // the arguments stay where they are; only the object is set or moved to the start of the whole object
 template <u32 OBJECT, u32 FUNCTION> void callFor(Cpu& c) { c.ecx = OBJECT; x32::call(c, FUNCTION); }

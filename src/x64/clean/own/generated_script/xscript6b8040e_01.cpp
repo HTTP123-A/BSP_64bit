@@ -21,9 +21,9 @@ s32 LuaStack_ToUserdata(LuaStack* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6B8040, "auto_script", "LuaStack_ToIntegerLowWord", GAME_MEMBER(LuaStack_ToIntegerLowWord)},
-    {0x6B8060, "auto_script", "LuaStack_ToString", GAME_MEMBER(LuaStack_ToString)},
-    {0x6B80A0, "auto_script", "LuaStack_ToUserdata", GAME_MEMBER(LuaStack_ToUserdata)},
+    {EXE_ROW(fn::script::BSP_LuaStack_ToIntegerLowWord), "auto_script", "LuaStack_ToIntegerLowWord", GAME_MEMBER(LuaStack_ToIntegerLowWord)},
+    {EXE_ROW(fn::script::BSP_LuaStack_ToString), "auto_script", "LuaStack_ToString", GAME_MEMBER(LuaStack_ToString)},
+    {EXE_ROW(fn::script::BSP_LuaStack_ToUserdata), "auto_script", "LuaStack_ToUserdata", GAME_MEMBER(LuaStack_ToUserdata)},
 };
 extern "C" const x32::Fn k3a_006B8040 = GAME_MEMBER(LuaStack_ToIntegerLowWord); extern "C" void k3_006B8040(x32::Cpu& c) { k3a_006B8040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B8060 = GAME_MEMBER(LuaStack_ToString); extern "C" void k3_006B8060(x32::Cpu& c) { k3a_006B8060(c); }   // K3 direct target

@@ -4,6 +4,7 @@
 // handle 0 when there is no helper on the PC. No thread, no socket, no event is made, so there is nothing to wait for.
 // Switches in clean\replace.ini: no_statistics, no_xlive_pipe. Reports go before every return value: all of them are void functions.
 #include "x64/reg_common.inc"
+#include "exe/addresses.h"
 namespace {
 using x32::Cpu; using x32::u32; using x32::u8; using x32::m32; using x32::m8;
 template <u32 POP> void nothing(Cpu& c) { c.esp += 4 + POP; }
@@ -41,8 +42,16 @@ static const bool g_reg = [] {
     };
     for (x32::Rep& r : rows) x32::rep_own(&r);
     // the 25 start-up constructors of the pipe code's key objects (slots 0xCE33E0..0xCE3440 of the exe's table of constructors); nobody else reads them
-    static const u32 ctor[] = {0xCD6E16, 0xCD6E2C, 0xCD6E47, 0xCD6E62, 0xCD6E7D, 0xCD6E98, 0xCD6EB3, 0xCD6EC3, 0xCD6ED3, 0xCD6EE3, 0xCD6EF3, 0xCD6F03, 0xCD6F13,
-        0xCD6F23, 0xCD6F33, 0xCD6F43, 0xCD6F53, 0xCD6F63, 0xCD6F73, 0xCD6F83, 0xCD6F93, 0xCD6FA3, 0xCD6FB3, 0xCD6FC3, 0xCD6FD3};
+    static constexpr u32 ctor[] = {
+        ::game::exe::fn::xlivePipeGlobals::initializeAcquisition, ::game::exe::fn::xlivePipeGlobals::initializeWideA, ::game::exe::fn::xlivePipeGlobals::initializeWideB,
+        ::game::exe::fn::xlivePipeGlobals::initializeSeed, ::game::exe::fn::xlivePipeGlobals::initializeFrameValue, ::game::exe::fn::xlivePipeGlobals::initializeKey,
+        ::game::exe::fn::xlivePipeGlobals::initialize7, ::game::exe::fn::xlivePipeGlobals::initialize8, ::game::exe::fn::xlivePipeGlobals::initialize9,
+        ::game::exe::fn::xlivePipeGlobals::initialize10, ::game::exe::fn::xlivePipeGlobals::initialize11, ::game::exe::fn::xlivePipeGlobals::initializeRaw72,
+        ::game::exe::fn::xlivePipeGlobals::initialize13, ::game::exe::fn::xlivePipeGlobals::initialize14, ::game::exe::fn::xlivePipeGlobals::initialize15,
+        ::game::exe::fn::xlivePipeGlobals::initialize16, ::game::exe::fn::xlivePipeGlobals::initialize17, ::game::exe::fn::xlivePipeGlobals::initialize18,
+        ::game::exe::fn::xlivePipeGlobals::initialize19, ::game::exe::fn::xlivePipeGlobals::initialize20, ::game::exe::fn::xlivePipeGlobals::initialize21,
+        ::game::exe::fn::xlivePipeGlobals::initialize22, ::game::exe::fn::xlivePipeGlobals::initialize23, ::game::exe::fn::xlivePipeGlobals::initialize24,
+        ::game::exe::fn::xlivePipeGlobals::initialize25};
     for (const u32 va : ctor) x32::rep_own(new x32::Rep(va, "no_xlive_pipe", "start_up_object", &nothing<0>));
     // no_online_block=1: the whole block is gone, a call of any of its functions stops the program. Proof that it can be left out of game_core
     static const u32 block[] = {

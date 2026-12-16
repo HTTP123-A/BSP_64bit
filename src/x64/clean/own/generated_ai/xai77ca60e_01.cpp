@@ -157,7 +157,7 @@ void BotApproachRocket_SeedGlide(BotApproachRocket* self) {
     const float x = float(std::atan2(double(self->field_C->field_398), double(self->field_34)));
     float x_100 = self->field_14->field_100;
     if (x_100 > x) x_100 = x;
-    const float x2 = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 0x3f99999a) * x_100;
+    const float x2 = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), s32(floatBits(1.2f))) * x_100;
     self->field_2C = x2;
     self->field_30 = exe::Math_TangentX87Float(x2);
     const float uniformFloatRange = exe::Random_UniformFloatRange(1, -1e+01f, 4e+01f);
@@ -186,18 +186,18 @@ s32 BotTask_Base_GetName() {
 }
 
 x32::Rep rows[] = {
-    {0x77CA60, "auto_ai", "UnitGroup_SnapshotMembers", GAME_MEMBER(UnitGroup_SnapshotMembers)},
-    {0x77F940, "auto_ai", "UnitGroup_JoinOrMerge", GAME_MEMBER(UnitGroup_JoinOrMerge)},
-    {0x7B3BA0, "auto_ai", "PilotPlanElement_Destruct", GAME_MEMBER(PilotPlanElement_Destruct)},
-    {0x7B3CD0, "auto_ai", "BotObserverHolder_Destruct", GAME_MEMBER(BotObserverHolder_Destruct)},
-    {0x7B3DA0, "auto_ai", "Vt00D056D0_Destruct", GAME_MEMBER(Vt00D056D0_Destruct)},
-    {0x7B3E00, "auto_ai", "function_7B3E00", GAME_MEMBER(function_7B3E00)},
-    {0x7B3E20, "auto_ai", "OwnedObjectHolder_Destruct", GAME_MEMBER(OwnedObjectHolder_Destruct)},
-    {0x7B3E40, "auto_ai", "function_7B3E40", GAME_MEMBER(function_7B3E40)},
-    {0x7B3EA0, "auto_ai", "BotApproachRocket_SeedGlide", GAME_MEMBER(BotApproachRocket_SeedGlide)},
-    {0x7B3F70, "auto_ai", "BotObserverHolder_DestructFull", GAME_MEMBER(BotObserverHolder_DestructFull)},
-    {0x7B4030, "auto_ai", "BotTask_DestructBase", GAME_MEMBER(BotTask_DestructBase)},
-    {0x7B40E0, "auto_ai", "BotTask_Base_GetName", GAME_STDCALL(BotTask_Base_GetName)},
+    {EXE_ROW(fn::unitGroup::snapshotMembers), "auto_ai", "UnitGroup_SnapshotMembers", GAME_MEMBER(UnitGroup_SnapshotMembers)},
+    {EXE_ROW(fn::other::BSP_UnitGroup_JoinOrMerge), "auto_ai", "UnitGroup_JoinOrMerge", GAME_MEMBER(UnitGroup_JoinOrMerge)},
+    {EXE_ROW(fn::planes::BSP_PilotPlanElement_Destruct), "auto_ai", "PilotPlanElement_Destruct", GAME_MEMBER(PilotPlanElement_Destruct)},
+    {EXE_ROW(fn::other::BSP_BotObserverHolder_Destruct), "auto_ai", "BotObserverHolder_Destruct", GAME_MEMBER(BotObserverHolder_Destruct)},
+    {EXE_ROW(fn::ai::Vt00D056D0_Destruct), "auto_ai", "Vt00D056D0_Destruct", GAME_MEMBER(Vt00D056D0_Destruct)},
+    {EXE_ROW(fn::ai::function_7B3E00), "auto_ai", "function_7B3E00", GAME_MEMBER(function_7B3E00)},
+    {EXE_ROW(fn::ai::OwnedObjectHolder_Destruct), "auto_ai", "OwnedObjectHolder_Destruct", GAME_MEMBER(OwnedObjectHolder_Destruct)},
+    {EXE_ROW(fn::ai::function_7B3E40), "auto_ai", "function_7B3E40", GAME_MEMBER(function_7B3E40)},
+    {EXE_ROW(fn::weapons::BSP_BotApproachRocket_SeedGlide), "auto_ai", "BotApproachRocket_SeedGlide", GAME_MEMBER(BotApproachRocket_SeedGlide)},
+    {EXE_ROW(fn::other::BSP_BotObserverHolder_DestructFull), "auto_ai", "BotObserverHolder_DestructFull", GAME_MEMBER(BotObserverHolder_DestructFull)},
+    {EXE_ROW(fn::ai::BSP_BotTask_DestructBase_007b4030), "auto_ai", "BotTask_DestructBase", GAME_MEMBER(BotTask_DestructBase)},
+    {EXE_ROW(fn::ai::BotTask_Base_GetName), "auto_ai", "BotTask_Base_GetName", GAME_STDCALL(BotTask_Base_GetName)},
 };
 extern "C" const x32::Fn k3a_0077F940 = GAME_MEMBER(UnitGroup_JoinOrMerge); extern "C" void k3_0077F940(x32::Cpu& c) { k3a_0077F940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B3CD0 = GAME_MEMBER(BotObserverHolder_Destruct); extern "C" void k3_007B3CD0(x32::Cpu& c) { k3a_007B3CD0(c); }   // K3 direct target

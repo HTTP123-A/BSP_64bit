@@ -20,7 +20,7 @@ s32 function_798D70(Object_1* self) {
 }
 
 x32::Rep rows[] = {
-    {0x798D70, "auto_ships", "function_798D70", GAME_MEMBER(function_798D70)},
+    {EXE_ROW(fn::ships::fn_798D70), "auto_ships", "function_798D70", GAME_MEMBER(function_798D70)},
 };
 extern "C" const x32::Fn k3a_00798D70 = GAME_MEMBER(function_798D70); extern "C" void k3_00798D70(x32::Cpu& c) { k3a_00798D70(c); }   // K3 direct target
 const bool installed = install(rows);

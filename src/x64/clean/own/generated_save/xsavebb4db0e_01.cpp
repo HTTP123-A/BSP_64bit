@@ -7,7 +7,7 @@ namespace game::xsavebb4db0e {
 namespace {
 // BB4DB0
 void function_BB4DB0() {
-    exe::CriticalSection_DestroyOwned(0x10904E0u);
+    exe::CriticalSection_DestroyOwned(game::exe::var::data::data_10904E0);
 }
 
 // BB4FB0
@@ -216,18 +216,18 @@ void MPKG_LoadDirectoryEntries(MPKG* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBB4DB0, "auto_save", "function_BB4DB0", GAME_STDCALL(function_BB4DB0)},
-    {0xBB4FB0, "auto_save", "PakArchiveRegistry_Ctor", GAME_MEMBER(PakArchiveRegistry_Ctor)},
-    {0xBB4FF0, "auto_save", "PakArchiveRegistry_SecondaryDeletingDestructor", GAME_MEMBER(PakArchiveRegistry_SecondaryDeletingDestructor)},
-    {0xBB5E50, "auto_save", "ArchiveNameRecord_Destroy", GAME_STDCALL(ArchiveNameRecord_Destroy)},
-    {0xBB87A0, "auto_save", "MPKG_FindEndOfCentralDirectory", GAME_MEMBER(MPKG_FindEndOfCentralDirectory)},
-    {0xBB9090, "auto_save", "MPKG_ReadEntryName", GAME_MEMBER(MPKG_ReadEntryName)},
-    {0xBB9330, "auto_save", "MPKG_CopyEntryRecord", GAME_MEMBER(MPKG_CopyEntryRecord)},
-    {0xBB93A0, "auto_save", "NativeMpkgEntries_Reserve", GAME_MEMBER(NativeMpkgEntries_Reserve)},
-    {0xBB94A0, "auto_save", "NativeMpkgEntries_Resize", GAME_MEMBER(NativeMpkgEntries_Resize)},
-    {0xBB9520, "auto_save", "MPKG_AppendEntryRecord", GAME_MEMBER(MPKG_AppendEntryRecord)},
-    {0xBB95B0, "auto_save", "MPKG_ParseDirectoryEntry", GAME_MEMBER(MPKG_ParseDirectoryEntry)},
-    {0xBB9700, "auto_save", "MPKG_LoadDirectoryEntries", GAME_MEMBER(MPKG_LoadDirectoryEntries)},
+    {EXE_ROW(fn::save::fn_BB4DB0), "auto_save", "function_BB4DB0", GAME_STDCALL(function_BB4DB0)},
+    {EXE_ROW(fn::files::BSP_PakArchiveRegistry_Ctor), "auto_save", "PakArchiveRegistry_Ctor", GAME_MEMBER(PakArchiveRegistry_Ctor)},
+    {EXE_ROW(fn::save::PakArchiveRegistry_SecondaryDeletingDestructor), "auto_save", "PakArchiveRegistry_SecondaryDeletingDestructor", GAME_MEMBER(PakArchiveRegistry_SecondaryDeletingDestructor)},
+    {EXE_ROW(fn::save::ArchiveNameRecord_Destroy), "auto_save", "ArchiveNameRecord_Destroy", GAME_STDCALL(ArchiveNameRecord_Destroy)},
+    {EXE_ROW(fn::other::BSP_MPKG_FindEndOfCentralDirectory), "auto_save", "MPKG_FindEndOfCentralDirectory", GAME_MEMBER(MPKG_FindEndOfCentralDirectory)},
+    {EXE_ROW(fn::other::BSP_MPKG_ReadEntryName), "auto_save", "MPKG_ReadEntryName", GAME_MEMBER(MPKG_ReadEntryName)},
+    {EXE_ROW(fn::other::BSP_MPKG_CopyEntryRecord), "auto_save", "MPKG_CopyEntryRecord", GAME_MEMBER(MPKG_CopyEntryRecord)},
+    {EXE_ROW(fn::other::BSP_NativeMpkgEntries_Reserve), "auto_save", "NativeMpkgEntries_Reserve", GAME_MEMBER(NativeMpkgEntries_Reserve)},
+    {EXE_ROW(fn::other::BSP_NativeMpkgEntries_Resize), "auto_save", "NativeMpkgEntries_Resize", GAME_MEMBER(NativeMpkgEntries_Resize)},
+    {EXE_ROW(fn::other::BSP_MPKG_AppendEntryRecord), "auto_save", "MPKG_AppendEntryRecord", GAME_MEMBER(MPKG_AppendEntryRecord)},
+    {EXE_ROW(fn::other::BSP_MPKG_ParseDirectoryEntry), "auto_save", "MPKG_ParseDirectoryEntry", GAME_MEMBER(MPKG_ParseDirectoryEntry)},
+    {EXE_ROW(fn::other::BSP_MPKG_LoadDirectoryEntries), "auto_save", "MPKG_LoadDirectoryEntries", GAME_MEMBER(MPKG_LoadDirectoryEntries)},
 };
 extern "C" const x32::Fn k3a_00BB4DB0 = GAME_STDCALL(function_BB4DB0); extern "C" void k3_00BB4DB0(x32::Cpu& c) { k3a_00BB4DB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB87A0 = GAME_MEMBER(MPKG_FindEndOfCentralDirectory); extern "C" void k3_00BB87A0(x32::Cpu& c) { k3a_00BB87A0(c); }   // K3 direct target

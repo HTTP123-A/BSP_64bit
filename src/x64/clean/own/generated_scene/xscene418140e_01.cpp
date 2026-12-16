@@ -21,7 +21,7 @@ void function_41F870() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -36,7 +36,7 @@ void function_41FD60() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -51,7 +51,7 @@ void function_4200D0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -142,18 +142,18 @@ SpatialIndex* SpatialIndex_Construct(SpatialIndex* self) {
 void enter_426E60(Cpu& c) { enterPrivate(c, 1, [&] { return AutoLog_Group(incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x418140, "auto_scene", "function_418140", GAME_MEMBER(function_418140)},
-    {0x41F870, "auto_scene", "function_41F870", GAME_STDCALL(function_41F870)},
-    {0x41FD60, "auto_scene", "function_41FD60", GAME_STDCALL(function_41FD60)},
-    {0x4200D0, "auto_scene", "function_4200D0", GAME_STDCALL(function_4200D0)},
-    {0x423960, "auto_scene", "TerrainGridLayer_SetDimension", GAME_MEMBER(TerrainGridLayer_SetDimension)},
-    {0x4239E0, "auto_scene", "TerrainGridLayer_Deserialize", GAME_MEMBER(TerrainGridLayer_Deserialize)},
-    {0x424680, "auto_scene", "TerrainGridLayer_Construct", GAME_MEMBER(TerrainGridLayer_Construct)},
-    {0x425560, "auto_scene", "AutoTest_SelectMpakClasses", GAME_MEMBER(AutoTest_SelectMpakClasses)},
-    {0x425570, "auto_scene", "AutoTest_SelectMpakScenes", GAME_MEMBER(AutoTest_SelectMpakScenes)},
-    {0x426E60, "auto_scene", "AutoLog_Group", enter_426E60},
-    {0x42B8F0, "auto_scene", "ClassId00_IsKindOf", GAME_MEMBER(ClassId00_IsKindOf)},
-    {0x42D450, "auto_scene", "SpatialIndex_Construct", GAME_MEMBER(SpatialIndex_Construct)},
+    {EXE_ROW(fn::scene::fn_418140), "auto_scene", "function_418140", GAME_MEMBER(function_418140)},
+    {EXE_ROW(fn::scene::fn_41F870), "auto_scene", "function_41F870", GAME_STDCALL(function_41F870)},
+    {EXE_ROW(fn::scene::fn_41FD60), "auto_scene", "function_41FD60", GAME_STDCALL(function_41FD60)},
+    {EXE_ROW(fn::scene::fn_4200D0), "auto_scene", "function_4200D0", GAME_STDCALL(function_4200D0)},
+    {EXE_ROW(fn::ocean::BSP_TerrainGridLayer_SetDimension), "auto_scene", "TerrainGridLayer_SetDimension", GAME_MEMBER(TerrainGridLayer_SetDimension)},
+    {EXE_ROW(fn::ocean::BSP_TerrainGridLayer_Deserialize), "auto_scene", "TerrainGridLayer_Deserialize", GAME_MEMBER(TerrainGridLayer_Deserialize)},
+    {EXE_ROW(fn::ocean::BSP_TerrainGridLayer_Construct), "auto_scene", "TerrainGridLayer_Construct", GAME_MEMBER(TerrainGridLayer_Construct)},
+    {EXE_ROW(fn::files::BSP_AutoTest_SelectMpakClasses), "auto_scene", "AutoTest_SelectMpakClasses", GAME_MEMBER(AutoTest_SelectMpakClasses)},
+    {EXE_ROW(fn::files::BSP_AutoTest_SelectMpakScenes), "auto_scene", "AutoTest_SelectMpakScenes", GAME_MEMBER(AutoTest_SelectMpakScenes)},
+    {s32(game::exe::fn::other::BSP_AutoLog_Group), "auto_scene", "AutoLog_Group", enter_426E60},
+    {EXE_ROW(fn::scene::ClassId00_IsKindOf), "auto_scene", "ClassId00_IsKindOf", GAME_MEMBER(ClassId00_IsKindOf)},
+    {EXE_ROW(fn::other::BSP_SpatialIndex_Construct), "auto_scene", "SpatialIndex_Construct", GAME_MEMBER(SpatialIndex_Construct)},
 };
 extern "C" const x32::Fn k3a_00418140 = GAME_MEMBER(function_418140); extern "C" void k3_00418140(x32::Cpu& c) { k3a_00418140(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041F870 = GAME_STDCALL(function_41F870); extern "C" void k3_0041F870(x32::Cpu& c) { k3a_0041F870(c); }   // K3 direct target

@@ -4,6 +4,6 @@
 namespace game::hb8b980 {
 
 namespace exe {
-inline Buffer* Geometry_GetVertexStream(Word self, Word a1) { return call<Buffer*>(0xB73260, self, {a1}); }
+inline Buffer* Geometry_GetVertexStream(Word self, Word a1) { return call<Buffer*>(game::exe::fn::effects::vertexStream, self, {a1}); }
 }
 }

@@ -4,10 +4,9 @@
 
 namespace game::ocean {
 namespace {
-constexpr u32 kBeamsTable = 0xD63B88, kDustTable = 0xD63BB4, kDustRandomState = 0xE13A88;
 
-float randomPart(u32 state = calls::kRandomState) {                       // 0 ... 1
-    return static_cast<float>(call<u32>(calls::kRandom, state)) * 2.3283064e-10f;
+float randomPart(u32 state = ::game::exe::var::ocean::randomState) {                       // 0 ... 1
+    return static_cast<float>(call<u32>(::game::exe::fn::ocean::random, state)) * 2.3283064e-10f;
 }
 
 // ---- both: settings, four points and two triangles for each piece
@@ -108,7 +107,7 @@ void updateBeams(Beams* self, Camera* camera, float time) {
     self->section->primitiveCount = 2 * self->shown;
     if (self->shown == 0) { show(self->model.get(), false); return; }
     u32 memory;
-    const u32 colour = *call<const u32*>(calls::kPackColour, &memory, {&self->settings.colour});
+    const u32 colour = *call<const u32*>(::game::exe::fn::ocean::packColour, &memory, {&self->settings.colour});
     auto* points = static_cast<BeamPoint*>(self->points->lock(0, 0, 0));
     for (u32 i = 0; i < self->shown; ++i, points += 4) writeBeam(self, *self->beams[i].get(), sun, colour, points);
     self->points->unlock();
@@ -116,15 +115,15 @@ void updateBeams(Beams* self, Camera* camera, float time) {
 void assignBeamSettings(Beams* self, const LayerSettings* settings) { assignSettings(self->settings, *settings); }
 Beams* constructBeams(Beams* self, const Counted<Handle>* scene, const Counted<Handle>* field) {
     std::memset(static_cast<void*>(self), 0, sizeof(Beams));
-    call(calls::kStartLinked, self);
-    self->table = kBeamsTable;
+    call(::game::exe::fn::render::startLinked, self);
+    self->table = ::game::exe::vtable::OceanBeams;
     self->scene.set(scene->get());
     self->field.set(field->get());
-    firstSettings(self->settings, calls::kFirstSettingsBeams);
+    firstSettings(self->settings, ::game::exe::fn::ocean::firstSettingsBeams);
     return self;
 }
 void destructBeams(Beams* self) {
-    self->table = kBeamsTable;
+    self->table = ::game::exe::vtable::OceanBeams;
     self->section.set(nullptr);
     self->geometry.set(nullptr);
     release(self->beams.get());
@@ -136,7 +135,7 @@ void destructBeams(Beams* self) {
     self->points.set(nullptr);
     self->indexes.set(nullptr);
     clearAll(self->field, self->scene);
-    call(calls::kEndLinked, self);
+    call(::game::exe::fn::render::endLinked, self);
 }
 void initializeBeams(Beams* self) {
     const u32 count = self->settings.count;
@@ -153,9 +152,9 @@ void initializeBeams(Beams* self) {
     adopt(self->points, r->vertexStream(self->pointCount, 1, format));
     letGo(format);
     adopt(self->indexes, r->indexStream(self->indexCount, 1, kIndex16));
-    adopt(self->section, call<Section*>(calls::kNewSection, 0));
+    adopt(self->section, call<Section*>(::game::exe::fn::menu::createSection, 0));
     Section* section = self->section.get();
-    call(calls::kSetMaterial, section, {material});
+    call(::game::exe::fn::section::setMaterial, section, {material});
     letGo(material);
     describeQuads(section, count);
     setRef(self->model, newModel("UnderwaterBeam"));
@@ -165,13 +164,13 @@ void initializeBeams(Beams* self) {
     writeQuads(self->indexes.get(), count);
     adopt(self->geometry, newGeometry());
     Geometry* geometry = self->geometry.get();
-    call(calls::kSetStream, geometry, {0, self->points});
-    call(calls::kSetIndexes, geometry, {self->indexes});
-    call(calls::kAddStream, section, {self->points});
-    call(calls::kSetLayout, section, {self->layout});
-    call(calls::kRebuildLayout, section, {geometry});
-    call(calls::kAddSection, geometry, {section});
-    call(calls::kGiveGeometry, model, {0, geometry, -1.0f, -1.0f});
+    call(::game::exe::fn::menu::setCorners, geometry, {0, self->points});
+    call(::game::exe::fn::menu::setNumbers, geometry, {self->indexes});
+    call(::game::exe::fn::render::addStream, section, {self->points});
+    call(::game::exe::fn::render::setLayout, section, {self->layout});
+    call(::game::exe::fn::menu::rebuildLayout, section, {geometry});
+    call(::game::exe::fn::menu::appendSection, geometry, {section});
+    call(::game::exe::fn::menu::setMesh, model, {0, geometry, -1.0f, -1.0f});
     self->count = self->shown = count;
     setRef(self->memory, allocateArray<Beam>(static_cast<s32>(count)));
     setRef(self->beams, allocateArray<Ref<Beam>>(static_cast<s32>(count)));
@@ -206,21 +205,21 @@ void updateDust(Dust* self, Camera* camera, float time) {
 void assignDustSettings(Dust* self, const LayerSettings* settings) { assignSettings(self->settings, *settings); }
 Dust* constructDust(Dust* self, const Counted<Handle>* scene) {
     std::memset(static_cast<void*>(self), 0, sizeof(Dust));
-    call(calls::kStartLinked, self);
-    self->table = kDustTable;
+    call(::game::exe::fn::render::startLinked, self);
+    self->table = ::game::exe::vtable::OceanDust;
     self->scene.set(scene->get());
-    firstSettings(self->settings, calls::kFirstSettingsDust);
+    firstSettings(self->settings, ::game::exe::fn::ocean::firstSettingsDust);
     return self;
 }
 void destructDust(Dust* self) {
-    self->table = kDustTable;
+    self->table = ::game::exe::vtable::OceanDust;
     releaseNode(self->model);
     self->layout.set(nullptr);
     self->settings.texture.destroy();
     self->points.set(nullptr);
     self->indexes.set(nullptr);
     self->scene.set(nullptr);
-    call(calls::kEndLinked, self);
+    call(::game::exe::fn::render::endLinked, self);
 }
 Material* dustMaterial(Dust* self) {
     Texture* picture = renderer()->loadTexture(self->settings.texture);
@@ -231,9 +230,8 @@ Material* dustMaterial(Dust* self) {
     setValues(material, "cTex2", &self->secondTexture);
     setValues(material, "cMyTime", &self->eyeAndTime);
     const OwnedString colour("cColor");
-    constexpr u32 kOneColour = 0xB18AA0;
-    call(kOneColour, material, {&colour, &self->settings.colour});
-    call(calls::kMaterialOwner, material, {self, 0});
+    call(::game::exe::fn::effects::colourOfMaterial, material, {&colour, &self->settings.colour});
+    call(::game::exe::fn::menu::setOwner, material, {self, 0});
     setTexture(material, 0, picture);
     setTexture(material, 1, nullptr);
     letGo(picture);
@@ -244,7 +242,7 @@ void writeDust(VertexStream* stream, u32 count) {
     stream->lock(0, 0, 0);
     for (u32 i = 0; i < count; ++i) {
         u32 place[3];
-        for (u32& part : place) part = static_cast<u32>(randomPart(kDustRandomState) * 255);
+        for (u32& part : place) part = static_cast<u32>(randomPart(::game::exe::var::ocean::dustRandomState) * 255);
         for (u32 corner = 0; corner < 4; ++corner) {
             u8* point = stream->bytes.get() + (4 * i + corner) * stream->stride;
             const u32 transparency = corner << 6;
@@ -275,21 +273,21 @@ void initializeDust(Dust* self) {
     self->points->unlock();
     letGo(format);
     adopt(self->indexes, r->indexStream(self->indexCount, 1, kIndex16));
-    auto* section = call<Section*>(calls::kNewSection, 0);
-    call(calls::kSetMaterial, section, {material});
+    auto* section = call<Section*>(::game::exe::fn::menu::createSection, 0);
+    call(::game::exe::fn::section::setMaterial, section, {material});
     letGo(material);
     describeQuads(section, count);
     setRef(self->model, newModel("WaterParticles"));
     setScene(self->model.get(), sceneOf(self->scene));
     writeQuads(self->indexes.get(), count);
     Geometry* geometry = newGeometry();
-    call(calls::kSetStream, geometry, {0, self->points});
-    call(calls::kSetIndexes, geometry, {self->indexes});
-    call(calls::kAddStream, section, {self->points});
-    call(calls::kSetLayout, section, {self->layout});
-    call(calls::kAddSection, geometry, {section});
+    call(::game::exe::fn::menu::setCorners, geometry, {0, self->points});
+    call(::game::exe::fn::menu::setNumbers, geometry, {self->indexes});
+    call(::game::exe::fn::render::addStream, section, {self->points});
+    call(::game::exe::fn::render::setLayout, section, {self->layout});
+    call(::game::exe::fn::menu::appendSection, geometry, {section});
     letGo(section);
-    call(calls::kGiveGeometry, self->model, {0, geometry, -1.0f, -1.0f});
+    call(::game::exe::fn::menu::setMesh, self->model, {0, geometry, -1.0f, -1.0f});
     letGo(geometry);
     writeDust(self->points.get(), count);
 }

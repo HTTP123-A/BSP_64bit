@@ -11,7 +11,7 @@ s32 LandingSlotMessage_AcceptsType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6BD5D0, "auto_ships", "LandingSlotMessage_AcceptsType", GAME_STDCALL(LandingSlotMessage_AcceptsType)},
+    {EXE_ROW(fn::ships::LandingSlotMessage_AcceptsType), "auto_ships", "LandingSlotMessage_AcceptsType", GAME_STDCALL(LandingSlotMessage_AcceptsType)},
 };
 const bool installed = install(rows);
 }  // namespace

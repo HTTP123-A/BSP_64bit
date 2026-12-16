@@ -22,7 +22,7 @@ void LoadingWorkItems_Resize(LoadingWorkItems* self, s32 count) {
 }
 
 x32::Rep rows[] = {
-    {0x5019D0, "auto_scene", "LoadingWorkItems_Resize", GAME_MEMBER(LoadingWorkItems_Resize)},
+    {EXE_ROW(fn::loadingWorkItems::resize), "auto_scene", "LoadingWorkItems_Resize", GAME_MEMBER(LoadingWorkItems_Resize)},
 };
 extern "C" const x32::Fn k3a_005019D0 = GAME_MEMBER(LoadingWorkItems_Resize); extern "C" void k3_005019D0(x32::Cpu& c) { k3a_005019D0(c); }   // K3 direct target
 const bool installed = install(rows);

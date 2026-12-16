@@ -330,7 +330,7 @@ void PostEffectState_RenderOldFilm(OldFilm* self, u32 target, const OldFilmSetti
 }
 
 x32::Rep rows[] = {
-    {0xB529A0, "auto_effects", "PostEffectState_RenderOldFilm", GAME_MEMBER(PostEffectState_RenderOldFilm)},
+    {EXE_ROW(fn::render::oldFilm), "auto_effects", "PostEffectState_RenderOldFilm", GAME_MEMBER(PostEffectState_RenderOldFilm)},
 };
 const bool installed = install(rows);
 }  // namespace

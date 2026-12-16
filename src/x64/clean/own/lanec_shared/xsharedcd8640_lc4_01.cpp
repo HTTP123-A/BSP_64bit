@@ -9,7 +9,7 @@ void function_CD8640() {
     if (g_1090428 != 0) return;
     g_1090428 = 1;
     g_1090438 = kText_cOptimizedMatrixAnimation;
-    exe::InitializeSceneResource(0x1090210u);
+    exe::InitializeSceneResource(game::exe::var::data::sceneResourceType);
     auto* typeId = g_1090214.get();
     g_1090430 = g_1090210;
     g_1090434.address = addressOf(typeId);
@@ -25,8 +25,8 @@ s32 function_CD86E0() {
 }
 
 x32::Rep rows[] = {
-    {0xCD8640, "lanec_shared", "function_CD8640", GAME_STDCALL(function_CD8640)},
-    {0xCD86E0, "lanec_shared", "function_CD86E0", GAME_STDCALL(function_CD86E0)},
+    {EXE_ROW(fn::shared::function_CD8640), "lanec_shared", "function_CD8640", GAME_STDCALL(function_CD8640)},
+    {EXE_ROW(fn::shared::function_CD86E0), "lanec_shared", "function_CD86E0", GAME_STDCALL(function_CD86E0)},
 };
 const bool installed = install(rows);
 }  // namespace

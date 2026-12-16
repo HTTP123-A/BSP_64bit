@@ -699,7 +699,7 @@ Object_1* Dyn_LCPSolver2_BuildConstraintRows(Object_1* object, float x2) {
 }
 
 x32::Rep rows[] = {
-    {0xC4F140, "lanec_physics", "Dyn_LCPSolver2_BuildConstraintRows", GAME_STDCALL(Dyn_LCPSolver2_BuildConstraintRows)},
+    {EXE_ROW(fn::other::Dyn_LCPSolver2_BuildConstraintRows), "lanec_physics", "Dyn_LCPSolver2_BuildConstraintRows", GAME_STDCALL(Dyn_LCPSolver2_BuildConstraintRows)},
 };
 const bool installed = install(rows);
 }  // namespace

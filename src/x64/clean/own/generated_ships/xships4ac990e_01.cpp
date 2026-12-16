@@ -68,9 +68,9 @@ void function_4AD2A0() {
 }
 
 x32::Rep rows[] = {
-    {0x4AC990, "auto_ships", "ShipPartClass_Destruct", GAME_MEMBER(ShipPartClass_Destruct)},
-    {0x4ACA30, "auto_ships", "ShipPartClass_CreateInstance", GAME_MEMBER(ShipPartClass_CreateInstance)},
-    {0x4AD2A0, "auto_ships", "function_4AD2A0", GAME_STDCALL(function_4AD2A0)},
+    {EXE_ROW(fn::ships::ShipPartClass_Destruct), "auto_ships", "ShipPartClass_Destruct", GAME_MEMBER(ShipPartClass_Destruct)},
+    {EXE_ROW(fn::ships::ShipPartClass_CreateInstance), "auto_ships", "ShipPartClass_CreateInstance", GAME_MEMBER(ShipPartClass_CreateInstance)},
+    {EXE_ROW(fn::ships::fn_4AD2A0), "auto_ships", "function_4AD2A0", GAME_STDCALL(function_4AD2A0)},
 };
 extern "C" const x32::Fn k3a_004AD2A0 = GAME_STDCALL(function_4AD2A0); extern "C" void k3_004AD2A0(x32::Cpu& c) { k3a_004AD2A0(c); }   // K3 direct target
 const bool installed = install(rows);

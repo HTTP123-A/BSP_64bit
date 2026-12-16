@@ -1,6 +1,7 @@
 // xscene407a50_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene407a50_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene407a50 {
 namespace {
@@ -72,7 +73,7 @@ s32 STL_allocator_allocate(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -89,7 +90,7 @@ void STL_xlen_throw_556C20() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -104,7 +105,7 @@ void STL_xlen_throw_556C90() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -765,31 +766,47 @@ void enter_407AF0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_EdgeHashMap_Find
 void enter_956BA0(Cpu& c) { enterPrivate(c, 1, [&] { return unit_remove_gun(incoming<Object_43*>(c.ecx), incoming<Object_45*>(c.eax), incomingArgument<Object_46*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x407A50, "lanec_scene", "DYN_EdgeHashMap_Find", enter_407A50},
-    {0x407AF0, "lanec_scene", "DYN_EdgeHashMap_FindOrInsert", enter_407AF0},
-    {0x43F8E0, "lanec_scene", "function_43F8E0", GAME_MEMBER(function_43F8E0)},
-    {0x553300, "lanec_scene", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
-    {0x556C20, "lanec_scene", "STL_xlen_throw_556C20", GAME_STDCALL(STL_xlen_throw_556C20)},
-    {0x556C90, "lanec_scene", "STL_xlen_throw_556C90", GAME_STDCALL(STL_xlen_throw_556C90)},
-    {0x557590, "lanec_scene", "STL_CheckedWordVector_CopyConstruct", GAME_MEMBER(STL_CheckedWordVector_CopyConstruct)},
-    {0x55A290, "lanec_scene", "STL_IntScalarTreeMap_AllocateCopyNode_N20", GAME_STDCALL(STL_IntScalarTreeMap_AllocateCopyNode_N20)},
-    {0x55B150, "lanec_scene", "STL_CheckedStringVectorVector_CopyConstruct", GAME_MEMBER(STL_CheckedStringVectorVector_CopyConstruct)},
-    {0x703920, "lanec_scene", "STL_Vector_Buy_MessageTimedKeys", GAME_MEMBER(STL_Vector_Buy_MessageTimedKeys)},
-    {0x703C20, "lanec_scene", "STL_MessageTimedKeys_CopyConstruct", GAME_MEMBER(STL_MessageTimedKeys_CopyConstruct)},
-    {0x72D950, "lanec_scene", "Gun_Destruct", GAME_MEMBER(Gun_Destruct)},
-    {0x72E6D0, "lanec_scene", "Gun_SetupFromDescriptor", GAME_MEMBER(Gun_SetupFromDescriptor)},
-    {0x72F060, "lanec_scene", "Gun_LoadSavedState", GAME_MEMBER(Gun_LoadSavedState)},
-    {0x92E170, "lanec_scene", "function_92E170", GAME_REGISTERS(function_92E170)},
-    {0x954F90, "lanec_scene", "function_954F90", GAME_MEMBER(function_954F90)},
-    {0x956BA0, "lanec_scene", "unit_remove_gun", enter_956BA0},
-    {0x9B7A80, "lanec_scene", "BotStateLevelBombPrepare_IsWaiting", GAME_MEMBER(BotStateLevelBombPrepare_IsWaiting)},
-    {0x9B84A0, "lanec_scene", "BotTaskLevelBomb_SetState", GAME_MEMBER(BotTaskLevelBomb_SetState)},
-    {0xA837C0, "lanec_scene", "STL_SoundSampleTree_AllocateNode", GAME_STDCALL(STL_SoundSampleTree_AllocateNode)},
-    {0xAF0A60, "lanec_scene", "ParticleManagerPointers_RemoveSwapLast", GAME_MEMBER(ParticleManagerPointers_RemoveSwapLast)},
-    {0xAF10A0, "lanec_scene", "NativeParticleResources_GetIndexStream", GAME_MEMBER(NativeParticleResources_GetIndexStream)},
-    {0xAF10B0, "lanec_scene", "NativeParticleResources_GetVertexDescriptor", GAME_MEMBER(NativeParticleResources_GetVertexDescriptor)},
-    {0xAF1120, "lanec_scene", "NativeParticleResources_GetSecondaryMaterial", GAME_MEMBER(NativeParticleResources_GetSecondaryMaterial)},
+    {s32(game::exe::fn::other::DYN_EdgeHashMap_Find_00407A50), "lanec_scene", "DYN_EdgeHashMap_Find", enter_407A50},
+    {s32(game::exe::fn::other::DYN_EdgeHashMap_FindOrInsert_00407AF0), "lanec_scene", "DYN_EdgeHashMap_FindOrInsert", enter_407AF0},
+    {EXE_ROW(fn::script::fn_43F8E0), "lanec_scene", "function_43F8E0", GAME_MEMBER(function_43F8E0)},
+    {EXE_ROW(fn::other::STL_allocator_allocate_00553300), "lanec_scene", "STL_allocator_allocate", GAME_MEMBER(STL_allocator_allocate)},
+    {EXE_ROW(fn::other::STL_xlen_throw_00556c20), "lanec_scene", "STL_xlen_throw_556C20", GAME_STDCALL(STL_xlen_throw_556C20)},
+    {EXE_ROW(fn::other::STL_xlen_throw_00556c90), "lanec_scene", "STL_xlen_throw_556C90", GAME_STDCALL(STL_xlen_throw_556C90)},
+    {EXE_ROW(fn::other::STL_CheckedWordVector_CopyConstruct_00557590), "lanec_scene", "STL_CheckedWordVector_CopyConstruct", GAME_MEMBER(STL_CheckedWordVector_CopyConstruct)},
+    {EXE_ROW(fn::scene::STL_IntScalarTreeMap_AllocateCopyNode_N20), "lanec_scene", "STL_IntScalarTreeMap_AllocateCopyNode_N20", GAME_STDCALL(STL_IntScalarTreeMap_AllocateCopyNode_N20)},
+    {EXE_ROW(fn::other::STL_CheckedStringVectorVector_CopyConstruct_0055), "lanec_scene", "STL_CheckedStringVectorVector_CopyConstruct", GAME_MEMBER(STL_CheckedStringVectorVector_CopyConstruct)},
+    {EXE_ROW(fn::other::STL_Vector_Buy_MessageTimedKeys_00703920), "lanec_scene", "STL_Vector_Buy_MessageTimedKeys", GAME_MEMBER(STL_Vector_Buy_MessageTimedKeys)},
+    {EXE_ROW(fn::other::STL_MessageTimedKeys_CopyConstruct_00703c20), "lanec_scene", "STL_MessageTimedKeys_CopyConstruct", GAME_MEMBER(STL_MessageTimedKeys_CopyConstruct)},
+    {EXE_ROW(fn::weapons::BSP_Gun_Destruct), "lanec_scene", "Gun_Destruct", GAME_MEMBER(Gun_Destruct)},
+    {EXE_ROW(fn::gun::setUp), "lanec_scene", "Gun_SetupFromDescriptor", GAME_MEMBER(Gun_SetupFromDescriptor)},
+    {EXE_ROW(fn::gun::load), "lanec_scene", "Gun_LoadSavedState", GAME_MEMBER(Gun_LoadSavedState)},
+    {EXE_ROW(fn::ships::fn_92E170), "lanec_scene", "function_92E170", GAME_REGISTERS(function_92E170)},
+    {EXE_ROW(fn::weapons::fn_954F90), "lanec_scene", "function_954F90", GAME_MEMBER(function_954F90)},
+    {s32(game::exe::fn::unit::removeGun), "lanec_scene", "unit_remove_gun", enter_956BA0},
+    {EXE_ROW(fn::weapons::BSP_BotStateLevelBombPrepare_IsWaiting), "lanec_scene", "BotStateLevelBombPrepare_IsWaiting", GAME_MEMBER(BotStateLevelBombPrepare_IsWaiting)},
+    {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_SetState), "lanec_scene", "BotTaskLevelBomb_SetState", GAME_MEMBER(BotTaskLevelBomb_SetState)},
+    {EXE_ROW(fn::scene::STL_SoundSampleTree_AllocateNode), "lanec_scene", "STL_SoundSampleTree_AllocateNode", GAME_STDCALL(STL_SoundSampleTree_AllocateNode)},
+    {EXE_ROW(fn::effects::BSP_ParticleManagerPointers_RemoveSwapLast), "lanec_scene", "ParticleManagerPointers_RemoveSwapLast", GAME_MEMBER(ParticleManagerPointers_RemoveSwapLast)},
+    {EXE_ROW(fn::files::BSP_NativeParticleResources_GetIndexStream), "lanec_scene", "NativeParticleResources_GetIndexStream", GAME_MEMBER(NativeParticleResources_GetIndexStream)},
+    {EXE_ROW(fn::render::BSP_NativeParticleResources_GetVertexDescriptor), "lanec_scene", "NativeParticleResources_GetVertexDescriptor", GAME_MEMBER(NativeParticleResources_GetVertexDescriptor)},
+    {EXE_ROW(fn::render::BSP_NativeParticleResources_GetSecondaryMaterial), "lanec_scene", "NativeParticleResources_GetSecondaryMaterial", GAME_MEMBER(NativeParticleResources_GetSecondaryMaterial)},
 };
+extern "C" const x32::Fn k3a_0043F8E0 = GAME_MEMBER(function_43F8E0); extern "C" void k3_0043F8E0(x32::Cpu& c) { k3a_0043F8E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00553300 = GAME_MEMBER(STL_allocator_allocate); extern "C" void k3_00553300(x32::Cpu& c) { k3a_00553300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00556C20 = GAME_STDCALL(STL_xlen_throw_556C20); extern "C" void k3_00556C20(x32::Cpu& c) { k3a_00556C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00556C90 = GAME_STDCALL(STL_xlen_throw_556C90); extern "C" void k3_00556C90(x32::Cpu& c) { k3a_00556C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00557590 = GAME_MEMBER(STL_CheckedWordVector_CopyConstruct); extern "C" void k3_00557590(x32::Cpu& c) { k3a_00557590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055B150 = GAME_MEMBER(STL_CheckedStringVectorVector_CopyConstruct); extern "C" void k3_0055B150(x32::Cpu& c) { k3a_0055B150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00703920 = GAME_MEMBER(STL_Vector_Buy_MessageTimedKeys); extern "C" void k3_00703920(x32::Cpu& c) { k3a_00703920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00703C20 = GAME_MEMBER(STL_MessageTimedKeys_CopyConstruct); extern "C" void k3_00703C20(x32::Cpu& c) { k3a_00703C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092E170 = GAME_REGISTERS(function_92E170); extern "C" void k3_0092E170(x32::Cpu& c) { k3a_0092E170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00954F90 = GAME_MEMBER(function_954F90); extern "C" void k3_00954F90(x32::Cpu& c) { k3a_00954F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B7A80 = GAME_MEMBER(BotStateLevelBombPrepare_IsWaiting); extern "C" void k3_009B7A80(x32::Cpu& c) { k3a_009B7A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B84A0 = GAME_MEMBER(BotTaskLevelBomb_SetState); extern "C" void k3_009B84A0(x32::Cpu& c) { k3a_009B84A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF0A60 = GAME_MEMBER(ParticleManagerPointers_RemoveSwapLast); extern "C" void k3_00AF0A60(x32::Cpu& c) { k3a_00AF0A60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF10A0 = GAME_MEMBER(NativeParticleResources_GetIndexStream); extern "C" void k3_00AF10A0(x32::Cpu& c) { k3a_00AF10A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF10B0 = GAME_MEMBER(NativeParticleResources_GetVertexDescriptor); extern "C" void k3_00AF10B0(x32::Cpu& c) { k3a_00AF10B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF1120 = GAME_MEMBER(NativeParticleResources_GetSecondaryMaterial); extern "C" void k3_00AF1120(x32::Cpu& c) { k3a_00AF1120(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -141,8 +141,10 @@ void leaveShipyard(const Ship* ship) { send(ship, Note<s32>(122, ::game::exe::vt
 
 // ---- bases to land at
 Unit* landingPlaceOf(Ship* ship) {                                           // where its orders send it, else the nearest
-    if (ship->director)
-        if (Unit* const base = vcall<Unit*, exe::slot::director::orderedTarget>(ship->director.get()); base && base->is(Kind::CommandBuilding)) return base;
+    if (auto* const director = ship->director.get()) {                      // as 812960: the director is asked anew each time (test, kind, answer)
+        const auto ordered = [director] { return vcall<Unit*, exe::slot::director::orderedTarget>(director); };
+        if (ordered() && ordered()->is(Kind::CommandBuilding)) return ordered();
+    }
     return nearestLandingPlace(ship);
 }
 bool landAt(Ship* ship, Unit* base) {

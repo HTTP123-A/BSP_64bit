@@ -92,17 +92,17 @@ UnitOwnerEntity* function_7B32F0(NetPath* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x799580, "auto_mixed", "KeyframeEvent_DestructBase", GAME_MEMBER(KeyframeEvent_DestructBase)},
-    {0x799680, "auto_mixed", "function_799680", GAME_MEMBER(function_799680)},
-    {0x799F30, "auto_mixed", "KeyframeEventNoParent_Destruct", GAME_MEMBER(KeyframeEventNoParent_Destruct)},
-    {0x79A120, "auto_mixed", "KeyframeEventSunk_Destruct", GAME_MEMBER(KeyframeEventSunk_Destruct)},
-    {0x79A340, "auto_mixed", "function_79A340", GAME_MEMBER(function_79A340)},
-    {0x79A350, "auto_mixed", "function_79A350", GAME_MEMBER(function_79A350)},
-    {0x79A360, "auto_mixed", "function_79A360", GAME_MEMBER(function_79A360)},
-    {0x79A370, "auto_mixed", "function_79A370", GAME_MEMBER(function_79A370)},
-    {0x7AB9F0, "auto_mixed", "Paratrooper_GetTypeName", GAME_STDCALL(Paratrooper_GetTypeName)},
-    {0x7B05E0, "auto_mixed", "function_7B05E0", GAME_MEMBER(function_7B05E0)},
-    {0x7B32F0, "auto_mixed", "function_7B32F0", GAME_MEMBER(function_7B32F0)},
+    {EXE_ROW(fn::mixed::KeyframeEvent_DestructBase), "auto_mixed", "KeyframeEvent_DestructBase", GAME_MEMBER(KeyframeEvent_DestructBase)},
+    {EXE_ROW(fn::mixed::function_799680), "auto_mixed", "function_799680", GAME_MEMBER(function_799680)},
+    {EXE_ROW(fn::mixed::KeyframeEventNoParent_Destruct), "auto_mixed", "KeyframeEventNoParent_Destruct", GAME_MEMBER(KeyframeEventNoParent_Destruct)},
+    {EXE_ROW(fn::mixed::KeyframeEventSunk_Destruct), "auto_mixed", "KeyframeEventSunk_Destruct", GAME_MEMBER(KeyframeEventSunk_Destruct)},
+    {EXE_ROW(fn::mixed::function_79A340), "auto_mixed", "function_79A340", GAME_MEMBER(function_79A340)},
+    {EXE_ROW(fn::mixed::function_79A350), "auto_mixed", "function_79A350", GAME_MEMBER(function_79A350)},
+    {EXE_ROW(fn::mixed::function_79A360), "auto_mixed", "function_79A360", GAME_MEMBER(function_79A360)},
+    {EXE_ROW(fn::mixed::function_79A370), "auto_mixed", "function_79A370", GAME_MEMBER(function_79A370)},
+    {EXE_ROW(fn::mixed::Paratrooper_GetTypeName), "auto_mixed", "Paratrooper_GetTypeName", GAME_STDCALL(Paratrooper_GetTypeName)},
+    {EXE_ROW(fn::shared::fn_7B05E0), "auto_mixed", "function_7B05E0", GAME_MEMBER(function_7B05E0)},
+    {EXE_ROW(fn::mixed::function_7B32F0), "auto_mixed", "function_7B32F0", GAME_MEMBER(function_7B32F0)},
 };
 extern "C" const x32::Fn k3a_007B05E0 = GAME_MEMBER(function_7B05E0); extern "C" void k3_007B05E0(x32::Cpu& c) { k3a_007B05E0(c); }   // K3 direct target
 const bool installed = install(rows);

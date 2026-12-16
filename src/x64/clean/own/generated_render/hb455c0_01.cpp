@@ -51,7 +51,7 @@ void MaterialPass_CopyStateAndAppendBindings(MaterialPass* self, const MaterialP
 }
 
 x32::Rep rows[] = {
-    {0xB455C0, "auto_render", "MaterialPass_CopyStateAndAppendBindings", GAME_MEMBER(MaterialPass_CopyStateAndAppendBindings)},
+    {EXE_ROW(fn::render::BSP_MaterialPass_CopyStateAndAppendBindings), "auto_render", "MaterialPass_CopyStateAndAppendBindings", GAME_MEMBER(MaterialPass_CopyStateAndAppendBindings)},
 };
 extern "C" const x32::Fn k3a_00B455C0 = GAME_MEMBER(MaterialPass_CopyStateAndAppendBindings); extern "C" void k3_00B455C0(x32::Cpu& c) { k3a_00B455C0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -7,7 +7,7 @@ namespace {
 // 9926A0
 StdIfstream* std_basic_ifstream_ctor(StdIfstream* self, s32 name, u32 mode, s32 protection, s32 isComplete) {
     if (isComplete != 0) {
-        self->offsets.address = 0xD1D5A4;
+        self->offsets.address = game::exe::var::rdata::rdata_D1D5A4;
         self->iosBase.table = kTable_vtable_D1D210;
     }
     self->ios()->table = kTable_vtable_D1D20C;
@@ -37,7 +37,7 @@ StdIfstream* std_basic_ifstream_ctor(StdIfstream* self, s32 name, u32 mode, s32 
 }
 
 x32::Rep rows[] = {
-    {0x9926A0, "auto_scene", "std_basic_ifstream_ctor", GAME_MEMBER(std_basic_ifstream_ctor)},
+    {EXE_ROW(fn::files::std_basic_ifstream_ctor_009926a0), "auto_scene", "std_basic_ifstream_ctor", GAME_MEMBER(std_basic_ifstream_ctor)},
 };
 extern "C" const x32::Fn k3a_009926A0 = GAME_MEMBER(std_basic_ifstream_ctor); extern "C" void k3_009926A0(x32::Cpu& c) { k3a_009926A0(c); }   // K3 direct target
 const bool installed = install(rows);

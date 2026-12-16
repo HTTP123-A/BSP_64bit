@@ -1,6 +1,7 @@
 // xmenu46a400_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu46a400_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu46a400 {
 namespace {
@@ -15,7 +16,7 @@ void STL_xlen_throw() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -174,7 +175,7 @@ s32 function_8288D0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -379,32 +380,47 @@ PostprocessItemPointers* PostprocessItemPointers_Copy(PostprocessItemPointers* s
 }
 
 x32::Rep rows[] = {
-    {0x46A400, "lanec_menu", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
-    {0x4C2310, "lanec_menu", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
-    {0x4D49B0, "lanec_menu", "STL_inst", GAME_REGISTERS(STL_inst)},
-    {0x4E5D20, "lanec_menu", "Color_ScaleRgbaByScalar", GAME_MEMBER(Color_ScaleRgbaByScalar)},
-    {0x57D4A0, "lanec_menu", "function_57D4A0", GAME_MEMBER(function_57D4A0)},
-    {0x582130, "lanec_menu", "function_582130", GAME_MEMBER(function_582130)},
-    {0x582160, "lanec_menu", "function_582160", GAME_MEMBER(function_582160)},
-    {0x5CF180, "lanec_menu", "STL_ChatHistoryList_DestroyNodeValue", GAME_MEMBER(STL_ChatHistoryList_DestroyNodeValue)},
-    {0x6A7540, "lanec_menu", "STL_InputDeviceTree_DestroySubtree", GAME_MEMBER(STL_InputDeviceTree_DestroySubtree)},
-    {0x702910, "lanec_menu", "MessageRecordMap_Find", GAME_MEMBER(MessageRecordMap_Find)},
-    {0x76E850, "lanec_menu", "function_76E850", GAME_MEMBER(function_76E850)},
-    {0x799620, "lanec_menu", "KeyframeEventKilled_SetEntity", GAME_MEMBER(KeyframeEventKilled_SetEntity)},
-    {0x799650, "lanec_menu", "KeyframeEventSunk_SetEntity", GAME_MEMBER(KeyframeEventSunk_SetEntity)},
-    {0x8288D0, "lanec_menu", "function_8288D0", GAME_MEMBER(function_8288D0)},
-    {0x828C30, "lanec_menu", "STL_Copy40", GAME_CDECL(STL_Copy40)},
-    {0x82B0E0, "lanec_menu", "function_82B0E0", GAME_CDECL(function_82B0E0)},
-    {0x82B380, "lanec_menu", "function_82B380", GAME_CDECL(function_82B380)},
-    {0x9D5DF0, "lanec_menu", "function_9D5DF0", GAME_STDCALL(function_9D5DF0)},
-    {0xA4D572, "lanec_menu", "function_A4D572", GAME_STDCALL(function_A4D572)},
-    {0xAA4960, "lanec_menu", "STL_tree_insert", GAME_MEMBER(STL_tree_insert)},
-    {0xB19750, "lanec_menu", "ProceduralTextureSource_DestroyBase", GAME_MEMBER(ProceduralTextureSource_DestroyBase)},
-    {0xB1ACA0, "lanec_menu", "ResourceRegistry_ConstructNode", GAME_MEMBER(ResourceRegistry_ConstructNode)},
-    {0xB22B30, "lanec_menu", "RendererCapabilityRecords_Reserve", GAME_MEMBER(RendererCapabilityRecords_Reserve)},
-    {0xB24610, "lanec_menu", "D3D9Renderer_SetSamplerStateCached", GAME_MEMBER(D3D9Renderer_SetSamplerStateCached)},
-    {0xB77790, "lanec_menu", "PostprocessItemPointers_Copy", GAME_MEMBER(PostprocessItemPointers_Copy)},
+    {EXE_ROW(fn::menu::STL_xlen_throw), "lanec_menu", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},
+    {EXE_ROW(fn::menu::STL_List_BuyNode), "lanec_menu", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
+    {EXE_ROW(fn::other::STL_inst_004d49b0), "lanec_menu", "STL_inst", GAME_REGISTERS(STL_inst)},
+    {EXE_ROW(fn::other::BSP_Color_ScaleRgbaByScalar), "lanec_menu", "Color_ScaleRgbaByScalar", GAME_MEMBER(Color_ScaleRgbaByScalar)},
+    {EXE_ROW(fn::menu::fn_57D4A0), "lanec_menu", "function_57D4A0", GAME_MEMBER(function_57D4A0)},
+    {EXE_ROW(fn::menu::fn_582130), "lanec_menu", "function_582130", GAME_MEMBER(function_582130)},
+    {EXE_ROW(fn::menu::fn_582160), "lanec_menu", "function_582160", GAME_MEMBER(function_582160)},
+    {EXE_ROW(fn::other::STL_ChatHistoryList_DestroyNodeValue), "lanec_menu", "STL_ChatHistoryList_DestroyNodeValue", GAME_MEMBER(STL_ChatHistoryList_DestroyNodeValue)},
+    {EXE_ROW(fn::camera::STL_InputDeviceTree_DestroySubtree_006A7540), "lanec_menu", "STL_InputDeviceTree_DestroySubtree", GAME_MEMBER(STL_InputDeviceTree_DestroySubtree)},
+    {EXE_ROW(fn::menu::MessageRecordMap_Find), "lanec_menu", "MessageRecordMap_Find", GAME_MEMBER(MessageRecordMap_Find)},
+    {EXE_ROW(fn::network::fn_76E850), "lanec_menu", "function_76E850", GAME_MEMBER(function_76E850)},
+    {EXE_ROW(fn::app::BSP_KeyframeEventKilled_SetEntity), "lanec_menu", "KeyframeEventKilled_SetEntity", GAME_MEMBER(KeyframeEventKilled_SetEntity)},
+    {EXE_ROW(fn::app::BSP_KeyframeEventSunk_SetEntity), "lanec_menu", "KeyframeEventSunk_SetEntity", GAME_MEMBER(KeyframeEventSunk_SetEntity)},
+    {EXE_ROW(fn::script::fn_8288D0), "lanec_menu", "function_8288D0", GAME_MEMBER(function_8288D0)},
+    {EXE_ROW(fn::other::STL_Copy40_00828C30), "lanec_menu", "STL_Copy40", GAME_CDECL(STL_Copy40)},
+    {EXE_ROW(fn::script::fn_82B0E0), "lanec_menu", "function_82B0E0", GAME_CDECL(function_82B0E0)},
+    {EXE_ROW(fn::script::fn_82B380), "lanec_menu", "function_82B380", GAME_CDECL(function_82B380)},
+    {EXE_ROW(fn::ships::fn_9D5DF0), "lanec_menu", "function_9D5DF0", GAME_STDCALL(function_9D5DF0)},
+    {EXE_ROW(fn::network::fn_A4D572), "lanec_menu", "function_A4D572", GAME_STDCALL(function_A4D572)},
+    {EXE_ROW(fn::other::STL_tree_insert_00aa4960), "lanec_menu", "STL_tree_insert", GAME_MEMBER(STL_tree_insert)},
+    {EXE_ROW(fn::menu::ProceduralTextureSource_DestroyBase), "lanec_menu", "ProceduralTextureSource_DestroyBase", GAME_MEMBER(ProceduralTextureSource_DestroyBase)},
+    {EXE_ROW(fn::files::BSP_ResourceRegistry_ConstructNode), "lanec_menu", "ResourceRegistry_ConstructNode", GAME_MEMBER(ResourceRegistry_ConstructNode)},
+    {EXE_ROW(fn::render::BSP_RendererCapabilityRecords_Reserve), "lanec_menu", "RendererCapabilityRecords_Reserve", GAME_MEMBER(RendererCapabilityRecords_Reserve)},
+    {EXE_ROW(fn::d3D9Renderer::setSamplerStateCached), "lanec_menu", "D3D9Renderer_SetSamplerStateCached", GAME_MEMBER(D3D9Renderer_SetSamplerStateCached)},
+    {EXE_ROW(fn::other::BSP_PostprocessItemPointers_Copy), "lanec_menu", "PostprocessItemPointers_Copy", GAME_MEMBER(PostprocessItemPointers_Copy)},
 };
+extern "C" const x32::Fn k3a_004D49B0 = GAME_REGISTERS(STL_inst); extern "C" void k3_004D49B0(x32::Cpu& c) { k3a_004D49B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00582130 = GAME_MEMBER(function_582130); extern "C" void k3_00582130(x32::Cpu& c) { k3a_00582130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00582160 = GAME_MEMBER(function_582160); extern "C" void k3_00582160(x32::Cpu& c) { k3a_00582160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CF180 = GAME_MEMBER(STL_ChatHistoryList_DestroyNodeValue); extern "C" void k3_005CF180(x32::Cpu& c) { k3a_005CF180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006A7540 = GAME_MEMBER(STL_InputDeviceTree_DestroySubtree); extern "C" void k3_006A7540(x32::Cpu& c) { k3a_006A7540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076E850 = GAME_MEMBER(function_76E850); extern "C" void k3_0076E850(x32::Cpu& c) { k3a_0076E850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00799620 = GAME_MEMBER(KeyframeEventKilled_SetEntity); extern "C" void k3_00799620(x32::Cpu& c) { k3a_00799620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00799650 = GAME_MEMBER(KeyframeEventSunk_SetEntity); extern "C" void k3_00799650(x32::Cpu& c) { k3a_00799650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008288D0 = GAME_MEMBER(function_8288D0); extern "C" void k3_008288D0(x32::Cpu& c) { k3a_008288D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00828C30 = GAME_CDECL(STL_Copy40); extern "C" void k3_00828C30(x32::Cpu& c) { k3a_00828C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082B0E0 = GAME_CDECL(function_82B0E0); extern "C" void k3_0082B0E0(x32::Cpu& c) { k3a_0082B0E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082B380 = GAME_CDECL(function_82B380); extern "C" void k3_0082B380(x32::Cpu& c) { k3a_0082B380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D5DF0 = GAME_STDCALL(function_9D5DF0); extern "C" void k3_009D5DF0(x32::Cpu& c) { k3a_009D5DF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA4960 = GAME_MEMBER(STL_tree_insert); extern "C" void k3_00AA4960(x32::Cpu& c) { k3a_00AA4960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B22B30 = GAME_MEMBER(RendererCapabilityRecords_Reserve); extern "C" void k3_00B22B30(x32::Cpu& c) { k3a_00B22B30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

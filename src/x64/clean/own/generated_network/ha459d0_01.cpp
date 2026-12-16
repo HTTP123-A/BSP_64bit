@@ -33,7 +33,7 @@ void XLiveStatRecords_InsertionSort(XLiveStatRecord* first, XLiveStatRecord* las
 }
 
 x32::Rep rows[] = {
-    {0xA459D0, "auto_network", "XLiveStatRecords_InsertionSort", GAME_REGISTERS(XLiveStatRecords_InsertionSort)},
+    {EXE_ROW(fn::network::XLiveStatRecords_InsertionSort), "auto_network", "XLiveStatRecords_InsertionSort", GAME_REGISTERS(XLiveStatRecords_InsertionSort)},
 };
 extern "C" const x32::Fn k3a_00A459D0 = GAME_REGISTERS(XLiveStatRecords_InsertionSort); extern "C" void k3_00A459D0(x32::Cpu& c) { k3a_00A459D0(c); }   // K3 direct target
 const bool installed = install(rows);

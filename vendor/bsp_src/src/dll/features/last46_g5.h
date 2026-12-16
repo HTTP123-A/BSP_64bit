@@ -34,7 +34,7 @@ template <bool kCheck> __forceinline void Put(float* p, float v, bool& ok) {
 // [+60h] = 1 / max(k, [CF7FE8h]), [+50h] = sqrt(k * g).
 template <bool kCheck> bool Spectrum(u32 sim) {
     bool ok = true;
-    const double kStep = M<double>(0xD638E8), kGrav = M<double>(0xCF9058);
+    const double kStep = M<double>(int(::game::exe::var::rdata::rdata_D638E8)), kGrav = M<double>(int(::game::exe::var::rdata::rdata_CF9058));
     float kv[65];   // (float)(n * kStep): x87 fild + fmul qword + fstp dword (exact product in double; checked offline for n = -32..32)
     for (int n = 0; n < 65; ++n) kv[n] = (float)((double)(n - 32) * kStep);
 
@@ -52,19 +52,19 @@ template <bool kCheck> bool Spectrum(u32 sim) {
     mt[0] = 0x270;
     eng[0x9C4] = 1; eng[0x9C5] = 0;
     const u32 rng = l46::A(eng);
-    const float amp = M<float>(0x109048C);
+    const float amp = M<float>(int(::game::exe::var::data::data_109048C));
     float* h0 = &M<float>(M<u32>(sim + 0x10));
     for (int i = 0; i < 65; ++i)
         for (int j = 0; j < 65; ++j, h0 += 2) {
-            const float g1 = l46::ExeThis<float>(0xBF0DF0, rng, 0.0f, 1.0f);
-            const float g2 = l46::ExeThis<float>(0xBF0DF0, rng, 0.0f, 1.0f);
-            const double p = l46::ExeThis<double>(0xB94CA0, sim, kv[j], kv[i]);   // st0 = a float value
+            const float g1 = l46::ExeThis<float>(int(::game::exe::fn::other::BSP_RandomState_NormalFloat_00bf0df0), rng, 0.0f, 1.0f);
+            const float g2 = l46::ExeThis<float>(int(::game::exe::fn::other::BSP_RandomState_NormalFloat_00bf0df0), rng, 0.0f, 1.0f);
+            const double p = l46::ExeThis<double>(int(::game::exe::fn::ocean::BSP_OceanSpectrum_PhillipsTerm), sim, kv[j], kv[i]);   // st0 = a float value
             const float s = (float)std::sqrt(p) * amp;                              // _CIsqrt(double) -> float
             Put<kCheck>(h0, g2 * s, ok);
             Put<kCheck>(h0 + 1, g1 * s, ok);
         }
 
-    const float kMin = M<float>(0xCF7FE8);
+    const float kMin = M<float>(int(::game::exe::var::rdata::rdata_CF7FE8));
     float* inv = &M<float>(M<u32>(sim + 0x60));
     float* omega = &M<float>(M<u32>(sim + 0x50));
     for (int i = 0; i < 64; ++i) {
@@ -81,7 +81,7 @@ template <bool kCheck> bool Spectrum(u32 sim) {
 // B9D7B0 level-0 / mip constants: factor handed to B9A990 for level k (k = 0: +0.0, 1..4: constants, >= 5: the exe reads past its
 // table into its own frame: [esp+54h] = local never written, then the return address and the caller's stack)
 __forceinline u32 MipFactor(u32 k, const u32* old) {
-    static const u32 kAt[5] = {0, 0xCE54A0, 0xCE3800, 0xCE3860, 0xD7A24C};
+    static constexpr u32 kAt[5] = {0, int(::game::exe::var::rdata::rdata_CE54A0), int(::game::exe::var::rdata::rdata_CE3800), int(::game::exe::var::rdata::rdata_CE3860), int(::game::exe::var::rdata::rdata_D7A24C)};
     u32 v = k == 0 ? 0u : k < 5 ? M<u32>(kAt[k]) : old[k - 3];
     if ((v & 0x7F800000u) == 0x7F800000u && (v & 0x3FFFFFu) && !(v & 0x400000u)) v |= 0x400000u;   // pushed through fld / fstp
     return v;
@@ -125,7 +125,7 @@ l46::u32 __fastcall l46_b9d7b0_body(l46::u32 f, l46::u32 stk) {
         }
         const float* const disp = &M<float>(M<u32>(o + 0x30));
         const float* const hgt = &M<float>(M<u32>(o + 0x20));
-        const float c = M<float>(0xD7A208), sc = M<float>(f + 0xB8);
+        const float c = M<float>(int(::game::exe::var::rdata::rdata_D7A208)), sc = M<float>(f + 0xB8);
         float e0 = M<float>(f + 0x104), e1 = M<float>(f + 0x108), e2 = M<float>(f + 0x10C), e3 = M<float>(f + 0x110);
         u32* cell = &M<u32>(M<u32>(lv + 8));
         for (u32 y = 0; y < h; ++y) {
@@ -148,7 +148,7 @@ l46::u32 __fastcall l46_b9d7b0_body(l46::u32 f, l46::u32 stk) {
     }
     // the exe then fills its factor table: [esp+4Ch] = [CE3860h], [esp+50h] = [D7A24Ch] are 2 of the 3 words read above; they stay on
     // the stack after the return (the next call from the same depth reads them, if nothing else wrote there): leave them the same way
-    old[0] = M<u32>(0xCE3860); old[1] = M<u32>(0xD7A24C);
+    old[0] = M<u32>(int(::game::exe::var::rdata::rdata_CE3860)); old[1] = M<u32>(int(::game::exe::var::rdata::rdata_D7A24C));
     const u32 n = M<u32>(f + 0x2B4) - 1;
     for (u32 k = 0; k < n; ++k) {
         const u32 l0 = M<u32>(f + 0x2B0) + 12 * k;
@@ -157,7 +157,7 @@ l46::u32 __fastcall l46_b9d7b0_body(l46::u32 f, l46::u32 stk) {
         for (u32 y = 0; y < h1; ++y)
             for (u32 x = 0; x < w1; ++x) {
                 const u32 p0 = d0 + 24 * (w0 * 2 * y + 2 * x), p1 = d0 + 24 * (w0 * (2 * y + 1) + 2 * x);
-                l46::ExeThis<void>(0xB9A990, d1 + 24 * (w1 * y + x), p0, p0 + 24, p1, p1 + 24, fac);
+                l46::ExeThis<void>(int(::game::exe::fn::ocean::BSP_OceanGrid_AverageQuad), d1 + 24 * (w1 * y + x), p0, p0 + 24, p1, p1 + 24, fac);
             }
     }
     return l46::VCall<u32>(f, 0xC);
@@ -193,7 +193,7 @@ void l46_check_b9d7b0(l46::Frame& f) {
         if (!VecHas(o + 0x30, 3, last) || !VecHas(o + 0x20, 3, last)) return;
         const float* const disp = &M<float>(M<u32>(o + 0x30));
         const float* const hgt = &M<float>(M<u32>(o + 0x20));
-        const float c = M<float>(0xD7A208), sc = M<float>(fld + 0xB8);
+        const float c = M<float>(int(::game::exe::var::rdata::rdata_D7A208)), sc = M<float>(fld + 0xB8);
         float* cell = &M<float>(M<u32>(lv + 8));
         for (u32 y = 0; y < h; ++y)
             for (u32 x = 0; x < w; ++x, cell += 6) {
@@ -217,7 +217,7 @@ void l46_check_b9d7b0(l46::Frame& f) {
             for (u32 x = 0; x < w1; ++x) {
                 float s[6];
                 const u32 p0 = d0 + 24 * (w0 * 2 * y + 2 * x), p1 = d0 + 24 * (w0 * (2 * y + 1) + 2 * x);
-                l46::ExeThis<void>(0xB9A990, l46::A(s), p0, p0 + 24, p1, p1 + 24, 0u);
+                l46::ExeThis<void>(int(::game::exe::fn::ocean::BSP_OceanGrid_AverageQuad), l46::A(s), p0, p0 + 24, p1, p1 + 24, 0u);
                 float* const q = &M<float>(d1 + 24 * (w1 * y + x));
                 Put<true>(q, s[0], ok); Put<true>(q + 1, s[1], ok); Put<true>(q + 2, s[2], ok);
             }

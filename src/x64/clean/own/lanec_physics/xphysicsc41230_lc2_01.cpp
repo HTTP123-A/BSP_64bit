@@ -38,7 +38,7 @@ s32 DynRing_TestPrevious(DynRing* self) {
 }
 
 x32::Rep rows[] = {
-    {0xC41230, "lanec_physics", "DynRing_TestPrevious", GAME_MEMBER(DynRing_TestPrevious)},
+    {EXE_ROW(fn::other::BSP_DynRing_TestPrevious_00C41230), "lanec_physics", "DynRing_TestPrevious", GAME_MEMBER(DynRing_TestPrevious)},
 };
 const bool installed = install(rows);
 }  // namespace

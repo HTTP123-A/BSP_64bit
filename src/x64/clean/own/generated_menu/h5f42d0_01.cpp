@@ -1,5 +1,6 @@
-// by hand: fix_menu, 15.12.2026; the judge: weak
+// by hand: fix_menu, 15.12.2026; the judge: weak. 17/12: + the row of the performance overlay
 #include "h5f42d0_calls.h"
+#include "own/menu/options/perf_overlay_option.h"
 
 namespace game::h5f42d0 {
 namespace {
@@ -56,6 +57,10 @@ void OptionsScreen_AdjustFocusedValue(OptionsScreen* self, s32 extra, s32 arg1) 
             }
             case 8: {
                 self->field_18A = self->field_18A == 0;
+                return;
+            }
+            case perf_option::kRow: {   // 17/12: performance overlay (menu/options/perf_overlay_option.h); acts and is kept at once
+                perf_option::flip();
                 return;
             }
             }
@@ -248,7 +253,7 @@ void OptionsScreen_AdjustFocusedValue(OptionsScreen* self, s32 extra, s32 arg1) 
 void enter_5F42D0(Cpu& c) { enterPrivate(c, 1, [&] { return OptionsScreen_AdjustFocusedValue(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x5F42D0, "auto_menu", "OptionsScreen_AdjustFocusedValue", enter_5F42D0},
+    {s32(game::exe::fn::other::BSP_OptionsScreen_AdjustFocusedValue), "auto_menu", "OptionsScreen_AdjustFocusedValue", enter_5F42D0},
 };
 const bool installed = install(rows);
 }  // namespace

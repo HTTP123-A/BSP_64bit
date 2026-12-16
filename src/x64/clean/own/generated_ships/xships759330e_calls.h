@@ -5,23 +5,23 @@
 #include "xships759330e_types.h"
 
 namespace game::xships759330e {
-constexpr u32 kTable_SessionMessage = 0xD02C68;   // table of functions
-constexpr u32 kTable_UnitMessage = 0xD034C8;   // table of functions
-constexpr u32 kText_reconlevel = 0xD03DA0;   // "reconlevel"
-inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(0xE188A8);
+constexpr u32 kTable_SessionMessage = game::exe::var::rdata::rdata_D02C68;   // table of functions
+constexpr u32 kTable_UnitMessage = game::exe::var::rdata::rdata_D034C8;   // table of functions
+constexpr u32 kText_reconlevel = game::exe::var::text::reconlevel;   // "reconlevel"
+inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
 namespace exe {
-inline s32 LuaObject_SetIntegerAtIndex(Word self, Word a1, Word a2) { return call<s32>(0xB665D0, self, {a1, a2}); }
-inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_NewTable(Word self, Word a1) { return call<s32>(0xB67930, self, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline s32 AirOpsStockSnapshot_Read(Word self, Word a1) { return call<s32>(0x6D4EB0, self, {a1}); }
-inline s32 SessionMessage_MOTHERSHIP_CREATE_Destruct(Word self) { return callVia<s32>(k3_00759020, 0x759020, self); }
-inline s32 SessionMessage_MOTHERSHIP_CREATE_Construct(Word self, Word a1, Word a2) { return call<s32>(0x7592A0, self, {a1, a2}); }
-inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, 0x779FC0, self, {a1, a2}); }
-inline s32 SessionMessage_SHIP_CREATE_Read(Word self, Word a1) { return callVia<s32>(k3_00813BD0, 0x813BD0, self, {a1}); }
-inline s32 Entity_GetPropertyUnitCommand(Word self, Word a1, Word a2) { return call<s32>(0x927AD0, self, {a1, a2}); }
+inline s32 LuaObject_SetIntegerAtIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B665D0, game::exe::fn::luaObject::setIntegerAtIndex, self, {a1, a2}); }
+inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 LuaObject_NewTable(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::newTable, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 AirOpsStockSnapshot_Read(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_AirOpsStockSnapshot_Read, self, {a1}); }
+inline s32 SessionMessage_MOTHERSHIP_CREATE_Destruct(Word self) { return callVia<s32>(k3_00759020, game::exe::fn::ships::BSP_SessionMessage_MOTHERSHIP_CREATE_Destruct, self); }
+inline s32 SessionMessage_MOTHERSHIP_CREATE_Construct(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ships::BSP_SessionMessage_MOTHERSHIP_CREATE_Construct, self, {a1, a2}); }
+inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
+inline s32 SessionMessage_SHIP_CREATE_Read(Word self, Word a1) { return callVia<s32>(k3_00813BD0, game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_Read, self, {a1}); }
+inline s32 Entity_GetPropertyUnitCommand(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_Entity_GetPropertyUnitCommand, self, {a1, a2}); }
 }
 }

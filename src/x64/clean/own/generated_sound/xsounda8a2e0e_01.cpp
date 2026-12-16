@@ -42,8 +42,8 @@ Vec3* SpatialSoundChannel_GetPosition(SpatialSoundChannel* self, Vec3* to) {
 }
 
 x32::Rep rows[] = {
-    {0xA8A2E0, "auto_sound", "SpatialSoundChannel_Construct", GAME_MEMBER(SpatialSoundChannel_Construct)},
-    {0xA8A3A0, "auto_sound", "SpatialSoundChannel_GetPosition", GAME_MEMBER(SpatialSoundChannel_GetPosition)},
+    {EXE_ROW(fn::sound::BSP_SpatialSoundChannel_Construct), "auto_sound", "SpatialSoundChannel_Construct", GAME_MEMBER(SpatialSoundChannel_Construct)},
+    {EXE_ROW(fn::sound::SpatialSoundChannel_GetPosition), "auto_sound", "SpatialSoundChannel_GetPosition", GAME_MEMBER(SpatialSoundChannel_GetPosition)},
 };
 extern "C" const x32::Fn k3a_00A8A2E0 = GAME_MEMBER(SpatialSoundChannel_Construct); extern "C" void k3_00A8A2E0(x32::Cpu& c) { k3a_00A8A2E0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -32,7 +32,7 @@ s32 InGameHudMarkers_AcquireObjectiveMarker(InGameHudMarkers* self) {
 }
 
 x32::Rep rows[] = {
-    {0x640860, "auto_menu", "InGameHudMarkers_AcquireObjectiveMarker", GAME_MEMBER(InGameHudMarkers_AcquireObjectiveMarker)},
+    {EXE_ROW(fn::hud::freeArrow), "auto_menu", "InGameHudMarkers_AcquireObjectiveMarker", GAME_MEMBER(InGameHudMarkers_AcquireObjectiveMarker)},
 };
 const bool installed = install(rows);
 }  // namespace

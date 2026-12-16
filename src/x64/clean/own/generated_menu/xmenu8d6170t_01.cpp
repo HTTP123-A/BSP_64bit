@@ -27,209 +27,209 @@ void enter_8D6170(Cpu& c) {
     u32 &wordEC = memory<u32>(entry - 0xEC), &wordF0 = memory<u32>(entry - 0xF0), &wordF4 = memory<u32>(entry - 0xF4), &wordF8 = memory<u32>(entry - 0xF8);
     u32 &wordFC = memory<u32>(entry - 0xFC), &word100 = memory<u32>(entry - 0x100), &word104 = memory<u32>(entry - 0x104);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCA3120u;
+    word8 = game::exe::fn::eh::BSP_Settings_WriteOptionsText;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word48 = esi;
     esi = ecx;
     ecx = entry - 0x24;
-    enter(c, entry - 0x48, 0x426500u, 0x8D6194u);  // StringBuilder_Construct
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_StringBuilder_Construct, game::exe::fn::mission::writeOptionsText + 0x24);  // StringBuilder_Construct
     edx = memory<u32>(esi + 4);
     edx = edx << 5;
-    edx += memory<u32>(0xF88974u);
+    edx += memory<u32>(game::exe::var::mission::languages);
     word4 = 0;
     edx = memory<u32>(edx + 4);
     if (edx != 0) goto at8D61B4;
-    edx = 0xF88A3Cu;
+    edx = game::exe::var::data::data_F88A3C;
 at8D61B4:
-    word4C = 0xCE4390u;
+    word4C = game::exe::var::rdata::rdata_CE4390;
     ecx = memory<u8>(esi + 0x95);
     word50 = ecx;
-    word54 = 0xD15BE8u;  // "HardwareReported "
-    word58 = 0xCE4390u;
+    word54 = game::exe::var::text::HardwareReported;  // "HardwareReported "
+    word58 = game::exe::var::rdata::rdata_CE4390;
     ecx = memory<u8>(esi + 0x94);
     word5C = ecx;
-    word60 = 0xD15BDCu;  // "Firewall "
-    word64 = 0xCE4390u;
+    word60 = game::exe::var::text::Firewall;  // "Firewall "
+    word64 = game::exe::var::rdata::rdata_CE4390;
     ecx = memory<u8>(esi + 0x24);
     word68 = ecx;
-    word6C = 0xD15BCCu;  // "SoundEnabled "
-    word70 = 0xCE4390u;
+    word6C = game::exe::var::text::SoundEnabled;  // "SoundEnabled "
+    word70 = game::exe::var::rdata::rdata_CE4390;
     ecx = memory<u32>(esi + 0x54);
     word74 = ecx;
-    word78 = 0xD15BBCu;  // "ObjectDetail "
-    word7C = 0xCE4390u;
+    word78 = game::exe::var::text::ObjectDetail;  // "ObjectDetail "
+    word7C = game::exe::var::rdata::rdata_CE4390;
     ecx = memory<u32>(esi + 0x68);
     word80 = ecx;
     ecx = memory<u8>(esi + 0x6C);
-    word84 = 0xD15BACu;  // "TextureDetail "
-    word88 = 0xCE4390u;
+    word84 = game::exe::var::text::TextureDetail;  // "TextureDetail "
+    word88 = game::exe::var::rdata::rdata_CE4390;
     word8C = ecx;
     ecx = memory<u8>(esi + 0x84);
-    word90 = 0xD15BA0u;  // "Reflection "
-    word94 = 0xCE4390u;
+    word90 = game::exe::var::text::Reflection;  // "Reflection "
+    word94 = game::exe::var::rdata::rdata_CE4390;
     word98 = ecx;
     ecx = memory<u8>(esi + 0x86);
-    word9C = 0xD15B98u;  // "Shadow "
-    wordA0 = 0xCE4390u;
+    word9C = game::exe::var::text::Shadow_D15B98;  // "Shadow "
+    wordA0 = game::exe::var::rdata::rdata_CE4390;
     wordA4 = ecx;
     ecx = memory<u8>(esi + 0x74);
-    wordA8 = 0xD15B8Cu;  // "Foliage "
-    wordAC = 0xCE4390u;
+    wordA8 = game::exe::var::text::Foliage;  // "Foliage "
+    wordAC = game::exe::var::rdata::rdata_CE4390;
     wordB0 = ecx;
     ecx = memory<u32>(esi + 0x58);
-    wordB4 = 0xD15B84u;  // "Clouds "
-    wordB8 = 0xCE4390u;
+    wordB4 = game::exe::var::text::Clouds;  // "Clouds "
+    wordB8 = game::exe::var::rdata::rdata_CE4390;
     wordBC = ecx;
     ecx = memory<u32>(esi + 0x88);
-    wordC0 = 0xD15B78u;  // "Antialias "
-    wordC4 = 0xCE4390u;
+    wordC0 = game::exe::var::text::Antialias;  // "Antialias "
+    wordC4 = game::exe::var::rdata::rdata_CE4390;
     wordC8 = ecx;
     ecx = memory<u8>(esi + 0x60);
-    wordCC = 0xD15B68u;  // "ShaderModel "
-    wordD0 = 0xCE4390u;
+    wordCC = game::exe::var::text::ShaderModel;  // "ShaderModel "
+    wordD0 = game::exe::var::rdata::rdata_CE4390;
     wordD4 = ecx;
     ecx = memory<u32>(esi + 0x18);
-    wordD8 = 0xD15B60u;  // "Vsync "
-    wordDC = 0xCE4390u;
+    wordD8 = game::exe::var::text::Vsync;  // "Vsync "
+    wordDC = game::exe::var::rdata::rdata_CE4390;
     wordE0 = ecx;
     ecx = memory<u32>(esi + 0x14);
-    wordE4 = 0xCE3A90u;
+    wordE4 = game::exe::var::rdata::rdata_CE3A90;
     wordE8 = ecx;
     ecx = memory<u8>(esi + 0x1E);
-    wordEC = 0xD15B54u;  // "Resolution "
-    wordF0 = 0xCE4390u;
+    wordEC = game::exe::var::text::Resolution_D15B54;  // "Resolution "
+    wordF0 = game::exe::var::rdata::rdata_CE4390;
     wordF4 = ecx;
-    wordF8 = 0xD15B48u;  // "Fullscreen "
-    wordFC = 0xCE4390u;
+    wordF8 = game::exe::var::text::Fullscreen;  // "Fullscreen "
+    wordFC = game::exe::var::rdata::rdata_CE4390;
     word100 = edx;
-    word104 = 0xD15B3Cu;  // "Language "
+    word104 = game::exe::var::text::Language_D15B3C;  // "Language "
     ecx = eax;
-    enter(c, entry - 0x104, 0xBD1A60u, 0x8D62ABu);  // StringBuilder_AppendCString
+    enter(c, entry - 0x104, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x13B);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x100, 0xBD1A60u, 0x8D62B2u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x100, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x142);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xFC, 0xBD1A60u, 0x8D62B9u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xFC, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x149);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xF8, 0xBD1A60u, 0x8D62C0u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xF8, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x150);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xF4, 0xBD1BB0u, 0x8D62C7u);  // StringBuilder_AppendInt
+    enter(c, entry - 0xF4, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x157);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0xF0, 0xBD1A60u, 0x8D62CEu);  // StringBuilder_AppendCString
+    enter(c, entry - 0xF0, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x15E);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xEC, 0xBD1A60u, 0x8D62D5u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xEC, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x165);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xE8, 0xBD1BB0u, 0x8D62DCu);  // StringBuilder_AppendInt
+    enter(c, entry - 0xE8, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x16C);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0xE4, 0xBD1A60u, 0x8D62E3u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xE4, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x173);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xE0, 0xBD1BB0u, 0x8D62EAu);  // StringBuilder_AppendInt
+    enter(c, entry - 0xE0, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x17A);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0xDC, 0xBD1A60u, 0x8D62F1u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xDC, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x181);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xD8, 0xBD1A60u, 0x8D62F8u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xD8, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x188);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xD4, 0xBD1BB0u, 0x8D62FFu);  // StringBuilder_AppendInt
+    enter(c, entry - 0xD4, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x18F);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0xD0, 0xBD1A60u, 0x8D6306u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xD0, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x196);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xCC, 0xBD1A60u, 0x8D630Du);  // StringBuilder_AppendCString
+    enter(c, entry - 0xCC, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x19D);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xC8, 0xBD1BB0u, 0x8D6314u);  // StringBuilder_AppendInt
+    enter(c, entry - 0xC8, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x1A4);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0xC4, 0xBD1A60u, 0x8D631Bu);  // StringBuilder_AppendCString
+    enter(c, entry - 0xC4, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1AB);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xC0, 0xBD1A60u, 0x8D6322u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xC0, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1B2);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xBC, 0xBD1BB0u, 0x8D6329u);  // StringBuilder_AppendInt
+    enter(c, entry - 0xBC, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x1B9);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0xB8, 0xBD1A60u, 0x8D6330u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xB8, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1C0);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xB4, 0xBD1A60u, 0x8D6337u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xB4, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1C7);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xB0, 0xBD1BB0u, 0x8D633Eu);  // StringBuilder_AppendInt
+    enter(c, entry - 0xB0, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x1CE);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0xAC, 0xBD1A60u, 0x8D6345u);  // StringBuilder_AppendCString
+    enter(c, entry - 0xAC, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1D5);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xA8, 0xBD1A60u, 0x8D634Cu);  // StringBuilder_AppendCString
+    enter(c, entry - 0xA8, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1DC);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0xA4, 0xBD1BB0u, 0x8D6353u);  // StringBuilder_AppendInt
+    enter(c, entry - 0xA4, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x1E3);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0xA0, 0xBD1A60u, 0x8D635Au);  // StringBuilder_AppendCString
+    enter(c, entry - 0xA0, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1EA);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x9C, 0xBD1A60u, 0x8D6361u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x9C, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1F1);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x98, 0xBD1BB0u, 0x8D6368u);  // StringBuilder_AppendInt
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x1F8);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0x94, 0xBD1A60u, 0x8D636Fu);  // StringBuilder_AppendCString
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x1FF);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x90, 0xBD1A60u, 0x8D6376u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x90, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x206);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x8C, 0xBD1BB0u, 0x8D637Du);  // StringBuilder_AppendInt
+    enter(c, entry - 0x8C, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x20D);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0x88, 0xBD1A60u, 0x8D6384u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x88, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x214);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x84, 0xBD1A60u, 0x8D638Bu);  // StringBuilder_AppendCString
+    enter(c, entry - 0x84, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x21B);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x80, 0xBD1BB0u, 0x8D6392u);  // StringBuilder_AppendInt
+    enter(c, entry - 0x80, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x222);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0x7C, 0xBD1A60u, 0x8D6399u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x7C, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x229);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x78, 0xBD1A60u, 0x8D63A0u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x78, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x230);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x74, 0xBD1BB0u, 0x8D63A7u);  // StringBuilder_AppendInt
+    enter(c, entry - 0x74, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x237);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0x70, 0xBD1A60u, 0x8D63AEu);  // StringBuilder_AppendCString
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x23E);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x6C, 0xBD1A60u, 0x8D63B5u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x245);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x68, 0xBD1BB0u, 0x8D63BCu);  // StringBuilder_AppendInt
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x24C);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0x64, 0xBD1A60u, 0x8D63C3u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x64, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x253);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x60, 0xBD1A60u, 0x8D63CAu);  // StringBuilder_AppendCString
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x25A);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x5C, 0xBD1BB0u, 0x8D63D1u);  // StringBuilder_AppendInt
+    enter(c, entry - 0x5C, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x261);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0x58, 0xBD1A60u, 0x8D63D8u);  // StringBuilder_AppendCString
+    enter(c, entry - 0x58, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x268);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x54, 0xBD1A60u, 0x8D63DFu);  // StringBuilder_AppendCString
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x26F);  // StringBuilder_AppendCString
     ecx = eax;
-    enter(c, entry - 0x50, 0xBD1BB0u, 0x8D63E6u);  // StringBuilder_AppendInt
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_StringBuilder_AppendInt, game::exe::fn::mission::writeOptionsText + 0x276);  // StringBuilder_AppendInt
     ecx = eax;
-    enter(c, entry - 0x4C, 0xBD1A60u, 0x8D63EDu);  // StringBuilder_AppendCString
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_StringBuilder_AppendCString, game::exe::fn::mission::writeOptionsText + 0x27D);  // StringBuilder_AppendCString
     word4C = eax;
     ecx = entry - 0x3C;
-    enter(c, entry - 0x4C, 0x8D5340u, 0x8D63F7u);  // StringBuilder_CopyConstruct
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_StringBuilder_CopyConstruct, game::exe::fn::mission::writeOptionsText + 0x287);  // StringBuilder_CopyConstruct
     part<u8>(word4, 0) = u8(2);
     ecx = entry - 0x24;
-    enter(c, entry - 0x48, 0x425F80u, 0x8D6405u);  // StringBuilder_Destroy
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_StringBuilder_Destroy, game::exe::fn::mission::writeOptionsText + 0x295);  // StringBuilder_Destroy
     edx = entry - 0x44;
     word4C = edx;
     ecx = esi;
-    enter(c, entry - 0x4C, 0x8D5150u, 0x8D6411u);  // Settings_BuildOptionsPath
+    enter(c, entry - 0x4C, game::exe::fn::mission::optionsPath, game::exe::fn::mission::writeOptionsText + 0x2A1);  // Settings_BuildOptionsPath
     eax = word40;
     if (eax != 0) goto at8D641E;
-    eax = 0xF88A3Cu;
+    eax = game::exe::var::data::data_F88A3C;
 at8D641E:
-    word4C = 0xD15B38u;
+    word4C = game::exe::var::text::wt;
     word50 = eax;
-    enter(c, entry - 0x50, 0xBF838Eu, 0x8D6429u);  // _fopen
+    enter(c, entry - 0x50, game::exe::fn::mission::openFile, game::exe::fn::mission::writeOptionsText + 0x2B9);  // _fopen
     esi = eax;
     if (esi == 0) goto at8D6456;
     eax = word38;
     if (eax != 0) goto at8D643F;
-    eax = 0xF88A3Cu;
+    eax = game::exe::var::data::data_F88A3C;
 at8D643F:
     ecx = word3C;
     word4C = esi;
     word50 = ecx;
     word54 = 1;
     word58 = eax;
-    enter(c, entry - 0x58, 0xBFB08Bu, 0x8D644Du);
+    enter(c, entry - 0x58, game::exe::fn::mission::writeToFile, game::exe::fn::mission::writeOptionsText + 0x2DD);
     word5C = esi;
-    enter(c, entry - 0x5C, 0xBF8081u, 0x8D6453u);
+    enter(c, entry - 0x5C, game::exe::fn::mission::closeFile, game::exe::fn::mission::writeOptionsText + 0x2E3);
 at8D6456:
     ecx = word40;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -240,13 +240,13 @@ at8D6456:
     eax += 1;
     word4C = eax;
     word50 = ecx;
-    enter(c, entry - 0x50, 0x419CC0u, 0x8D646Eu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x50, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::mission::writeOptionsText + 0x2FE);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x50, 0xBD1510u, 0x8D6475u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::mission::writeOptionsText + 0x305);  // SizedStoragePool_ReturnBlock
 at8D6475:
     ecx = entry - 0x3C;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x44, 0x425F80u, 0x8D6486u);  // StringBuilder_Destroy
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_StringBuilder_Destroy, game::exe::fn::mission::writeOptionsText + 0x316);  // StringBuilder_Destroy
     ecx = wordC;
     memory<u32>(x32::g_fs) = ecx;
     c.esp = entry + 4; return;
@@ -280,7 +280,7 @@ at8EEEF0:
     eax = memory<u32>(ebx + esi * 4);
     word14 = ebp;
     word18 = eax;
-    enter(c, entry - 0x18, arg3, 0x8EEEF9u);
+    enter(c, entry - 0x18, arg3, game::exe::fn::scene::fn_8EEED0 + 0x29);
     if (eax == 0) goto at8EEF18;
     ecx = memory<u32>(ebx + esi * 4);
     eax = esi - 1;
@@ -309,8 +309,8 @@ at8EEF22:
 }
 
 x32::Rep rows[] = {
-    {0x8D6170, "auto_menu", "Settings_WriteOptionsText", enter_8D6170},
-    {0x8EEED0, "auto_menu", "sub_8EEED0", enter_8EEED0},
+    {s32(game::exe::fn::mission::writeOptionsText), "auto_menu", "Settings_WriteOptionsText", enter_8D6170},
+    {s32(game::exe::fn::scene::fn_8EEED0), "auto_menu", "sub_8EEED0", enter_8EEED0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -5,32 +5,32 @@
 #include "xshared700430e_types.h"
 
 namespace game::xshared700430e {
-constexpr u32 kTable_DummyTargetVehicle = 0xCFCD60;   // table of functions
-constexpr u32 kTable_DummyTargetVehicle_ = 0xCFCD48;   // table of functions
-constexpr u32 kTable_DummyTargetVehicle__ = 0xCFCD40;   // table of functions
-constexpr u32 kTable_DummyTargetVehicle___ = 0xCFCD3C;   // table of functions
-constexpr u32 kTable_DummyTargetVehicle____ = 0xCFCD34;   // table of functions
-constexpr u32 kTable_DummyTargetVehicle_____ = 0xCFCD1C;   // table of functions
-constexpr u32 kTable_DummyTargetVehicle______ = 0xCFCD18;   // table of functions
-constexpr u32 kTable_FlakProjectile = 0xCFD5D0;   // table of functions
-constexpr u32 kTable_FlakProjectile_ = 0xCFD5B8;   // table of functions
-constexpr u32 kTable_FlakProjectile__ = 0xCFD5B0;   // table of functions
-constexpr u32 kTable_FlakProjectile___ = 0xCFD570;   // table of functions
-constexpr u32 kTable_FlakProjectile____ = 0xCFD554;   // table of functions
-constexpr u32 kTable_SessionMessage104 = 0xCFDE64;   // table of functions
-constexpr u32 kText_destroyed = 0xCE44D0;   // "destroyed"
-constexpr u32 kText_r = 0xCFDBFC;   // "`{r"
+constexpr u32 kTable_DummyTargetVehicle = game::exe::var::rdata::rdata_CFCD60;   // table of functions
+constexpr u32 kTable_DummyTargetVehicle_ = game::exe::var::rdata::rdata_CFCD48;   // table of functions
+constexpr u32 kTable_DummyTargetVehicle__ = game::exe::var::rdata::rdata_CFCD40;   // table of functions
+constexpr u32 kTable_DummyTargetVehicle___ = game::exe::var::rdata::rdata_CFCD3C;   // table of functions
+constexpr u32 kTable_DummyTargetVehicle____ = game::exe::var::rdata::rdata_CFCD34;   // table of functions
+constexpr u32 kTable_DummyTargetVehicle_____ = game::exe::var::rdata::rdata_CFCD1C;   // table of functions
+constexpr u32 kTable_DummyTargetVehicle______ = game::exe::var::rdata::rdata_CFCD18;   // table of functions
+constexpr u32 kTable_FlakProjectile = game::exe::vtable::FlakShell;   // table of functions
+constexpr u32 kTable_FlakProjectile_ = game::exe::vtable::FlakShell_at10;   // table of functions
+constexpr u32 kTable_FlakProjectile__ = game::exe::vtable::FlakShell_at24;   // table of functions
+constexpr u32 kTable_FlakProjectile___ = game::exe::vtable::FlakShell_at170;   // table of functions
+constexpr u32 kTable_FlakProjectile____ = game::exe::vtable::FlakShell_at244;   // table of functions
+constexpr u32 kTable_SessionMessage104 = game::exe::var::rdata::rdata_CFDE64;   // table of functions
+constexpr u32 kText_destroyed = game::exe::var::text::destroyed;   // "destroyed"
+constexpr u32 kText_r = game::exe::var::rdata::rdata_CFDBFC;   // "`{r"
 namespace exe {
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, 0x408120, self, {a1, a2, a3}); }
-inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, 0x4704B0, self); }
-inline s32 Bullet_Destruct(Word self, Word ebx_) { return callWith<s32>(0x6E7DE0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline Object_7* STL_CheckedWordVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_7*>(0x7263B0, self, {a1, a2, a3, a4}); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x77C2A0, self, {a1, a2, a3}); }
-inline s32 UnitTickableEntity_Destruct(Word self) { return callVia<s32>(k3_0087A410, 0x87A410, self); }
-inline s32 UnitGameObject_Destruct(Word self) { return callVia<s32>(k3_00959940, 0x959940, self); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, game::exe::fn::other::BSP_LegacySboString_AssignSubstring, self, {a1, a2, a3}); }
+inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, game::exe::fn::hit::letGo, self); }
+inline s32 Bullet_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::weapons::BSP_Bullet_Destruct, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+inline Object_7* STL_CheckedWordVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_7*>(k3_007263B0, game::exe::fn::other::STL_CheckedWordVector_InsertOne, self, {a1, a2, a3, a4}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 UnitTickableEntity_Destruct(Word self) { return callVia<s32>(k3_0087A410, game::exe::fn::other::BSP_UnitTickableEntity_Destruct, self); }
+inline s32 UnitGameObject_Destruct(Word self) { return callVia<s32>(k3_00959940, game::exe::fn::unitGameObject::destruct, self); }
 }
 }

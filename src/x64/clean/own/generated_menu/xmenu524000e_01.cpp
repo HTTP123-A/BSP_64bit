@@ -233,18 +233,18 @@ void Unknown_VtCECCF8_Destruct(Unknown* self) {
 }
 
 x32::Rep rows[] = {
-    {0x524000, "auto_menu", "TMPL_ObserverHandle_CopyRange", GAME_CDECL(TMPL_ObserverHandle_CopyRange)},
-    {0x5240E0, "auto_menu", "TMPL_ObserverHandle_CopyBackward", GAME_CDECL(TMPL_ObserverHandle_CopyBackward)},
-    {0x5241D0, "auto_menu", "HudUnitPickScreen_IssueCommandToTarget", GAME_MEMBER(HudUnitPickScreen_IssueCommandToTarget)},
-    {0x524560, "auto_menu", "TMPL_ObserverHandle_DestroyRange", GAME_STDCALL(TMPL_ObserverHandle_DestroyRange)},
-    {0x524590, "auto_menu", "TMPL_ObserverHandleVector_Tidy", GAME_MEMBER(TMPL_ObserverHandleVector_Tidy)},
-    {0x524690, "auto_menu", "TMPL_ObserverHandle_FillRange", GAME_CDECL(TMPL_ObserverHandle_FillRange)},
-    {0x524770, "auto_menu", "TMPL_ObserverHandle_CopyBackwardRet", GAME_CDECL(TMPL_ObserverHandle_CopyBackwardRet)},
-    {0x5247D0, "auto_menu", "TMPL_PtrFloatHeap_SortHeap", GAME_REGISTERS(TMPL_PtrFloatHeap_SortHeap)},
-    {0x524820, "auto_menu", "TMPL_ObserverHandle_UninitCopy", GAME_REGISTERS(TMPL_ObserverHandle_UninitCopy)},
-    {0x5249F0, "auto_menu", "function_5249F0", GAME_CDECL(function_5249F0)},
-    {0x524A90, "auto_menu", "TMPL_ObserverHandle_UninitFillN", GAME_REGISTERS(TMPL_ObserverHandle_UninitFillN)},
-    {0x524BA0, "auto_menu", "Unknown_VtCECCF8_Destruct", GAME_MEMBER(Unknown_VtCECCF8_Destruct)},
+    {EXE_ROW(fn::other::TMPL_ObserverHandle_CopyRange_00524000), "auto_menu", "TMPL_ObserverHandle_CopyRange", GAME_CDECL(TMPL_ObserverHandle_CopyRange)},
+    {EXE_ROW(fn::other::TMPL_ObserverHandle_CopyBackward_005240e0), "auto_menu", "TMPL_ObserverHandle_CopyBackward", GAME_CDECL(TMPL_ObserverHandle_CopyBackward)},
+    {EXE_ROW(fn::ai::BSP_HudUnitPickScreen_IssueCommandToTarget), "auto_menu", "HudUnitPickScreen_IssueCommandToTarget", GAME_MEMBER(HudUnitPickScreen_IssueCommandToTarget)},
+    {EXE_ROW(fn::other::TMPL_ObserverHandle_DestroyRange_00524560), "auto_menu", "TMPL_ObserverHandle_DestroyRange", GAME_STDCALL(TMPL_ObserverHandle_DestroyRange)},
+    {EXE_ROW(fn::menu::TMPL_ObserverHandleVector_Tidy), "auto_menu", "TMPL_ObserverHandleVector_Tidy", GAME_MEMBER(TMPL_ObserverHandleVector_Tidy)},
+    {EXE_ROW(fn::other::TMPL_ObserverHandle_FillRange_00524690), "auto_menu", "TMPL_ObserverHandle_FillRange", GAME_CDECL(TMPL_ObserverHandle_FillRange)},
+    {EXE_ROW(fn::menu::TMPL_ObserverHandle_CopyBackwardRet), "auto_menu", "TMPL_ObserverHandle_CopyBackwardRet", GAME_CDECL(TMPL_ObserverHandle_CopyBackwardRet)},
+    {EXE_ROW(fn::other::TMPL_PtrFloatHeap_SortHeap_005247d0), "auto_menu", "TMPL_PtrFloatHeap_SortHeap", GAME_REGISTERS(TMPL_PtrFloatHeap_SortHeap)},
+    {EXE_ROW(fn::app::TMPL_ObserverHandle_UninitCopy_00524820), "auto_menu", "TMPL_ObserverHandle_UninitCopy", GAME_REGISTERS(TMPL_ObserverHandle_UninitCopy)},
+    {EXE_ROW(fn::menu::fn_5249F0), "auto_menu", "function_5249F0", GAME_CDECL(function_5249F0)},
+    {EXE_ROW(fn::app::TMPL_ObserverHandle_UninitFillN_00524a90), "auto_menu", "TMPL_ObserverHandle_UninitFillN", GAME_REGISTERS(TMPL_ObserverHandle_UninitFillN)},
+    {EXE_ROW(fn::menu::Unknown_VtCECCF8_Destruct), "auto_menu", "Unknown_VtCECCF8_Destruct", GAME_MEMBER(Unknown_VtCECCF8_Destruct)},
 };
 extern "C" const x32::Fn k3a_00524000 = GAME_CDECL(TMPL_ObserverHandle_CopyRange); extern "C" void k3_00524000(x32::Cpu& c) { k3a_00524000(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005240E0 = GAME_CDECL(TMPL_ObserverHandle_CopyBackward); extern "C" void k3_005240E0(x32::Cpu& c) { k3a_005240E0(c); }   // K3 direct target

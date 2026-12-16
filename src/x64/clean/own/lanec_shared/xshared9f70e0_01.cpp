@@ -278,7 +278,7 @@ s32 function_9FF420(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 32)));
@@ -296,7 +296,7 @@ s32 function_9FF550(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 120)));
@@ -508,7 +508,7 @@ void enter_A00A50(Cpu& c) {
     word24 = edi;
     word28 = esi;
     word2C = ebx;
-    enter(c, entry - 0x2C, 0x9FF9B0u, 0xA00A83u);
+    enter(c, entry - 0x2C, game::exe::fn::shared::fn_9FF9B0, game::exe::fn::shared::fn_A00A50 + 0x33);
     esi -= ebx;
     eax = 0x66666667u;
     { const int64_t product = int64_t(s32(eax)) * s32(esi); eax = u32(product); edx = u32(product >> 32); }
@@ -529,32 +529,40 @@ void enter_A00A50(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x9F70E0, "lanec_shared", "function_9F70E0", GAME_STDCALL(function_9F70E0)},
-    {0x9F70F0, "lanec_shared", "function_9F70F0", GAME_MEMBER(function_9F70F0)},
-    {0x9F7110, "lanec_shared", "CG_SquadronFilter_ScalarDeletingDestructor_9F7110", GAME_MEMBER(CG_SquadronFilter_ScalarDeletingDestructor_9F7110)},
-    {0x9F7130, "lanec_shared", "CG_SquadronFilter_ScalarDeletingDestructor_9F7130", GAME_MEMBER(CG_SquadronFilter_ScalarDeletingDestructor_9F7130)},
-    {0x9F7270, "lanec_shared", "AutoTargetFilterC_Slot4False", GAME_STDCALL(AutoTargetFilterC_Slot4False)},
-    {0x9F7280, "lanec_shared", "CG_SquadronFilter_ScalarDeletingDestructor_9F7280", GAME_MEMBER(CG_SquadronFilter_ScalarDeletingDestructor_9F7280)},
-    {0x9F9ED0, "lanec_shared", "PilotBot_CommandPitchToPoint_Provisional", GAME_MEMBER(PilotBot_CommandPitchToPoint_Provisional)},
-    {0x9FB670, "lanec_shared", "BotApproachTargetRef_OnVehicleDestroyed", GAME_MEMBER(BotApproachTargetRef_OnVehicleDestroyed)},
-    {0x9FE270, "lanec_shared", "Ai_BulletTypeAccuracyForTarget", GAME_REGISTERS(Ai_BulletTypeAccuracyForTarget)},
-    {0x9FE860, "lanec_shared", "function_9FE860", GAME_MEMBER(function_9FE860)},
-    {0x9FE940, "lanec_shared", "function_9FE940", GAME_MEMBER(function_9FE940)},
-    {0x9FE9C0, "lanec_shared", "function_9FE9C0", GAME_MEMBER(function_9FE9C0)},
-    {0x9FF3A0, "lanec_shared", "Math_MinFloatToInt", GAME_MEMBER(Math_MinFloatToInt)},
-    {0x9FF420, "lanec_shared", "function_9FF420", GAME_MEMBER(function_9FF420)},
-    {0x9FF550, "lanec_shared", "function_9FF550", GAME_MEMBER(function_9FF550)},
-    {0x9FF6B0, "lanec_shared", "function_9FF6B0", GAME_CDECL(function_9FF6B0)},
-    {0x9FF7C0, "lanec_shared", "sub_9FF7C0", enter_9FF7C0},
-    {0x9FF9B0, "lanec_shared", "sub_9FF9B0", enter_9FF9B0},
-    {0x9FFAD0, "lanec_shared", "function_9FFAD0", GAME_REGISTERS(function_9FFAD0)},
-    {0x9FFB40, "lanec_shared", "function_9FFB40", GAME_REGISTERS(function_9FFB40)},
-    {0x9FFE50, "lanec_shared", "Ai_IsPartyAiEnabled", GAME_MEMBER(Ai_IsPartyAiEnabled)},
-    {0x9FFF70, "lanec_shared", "function_9FFF70", GAME_MEMBER(function_9FFF70)},
-    {0xA001D0, "lanec_shared", "function_A001D0", GAME_MEMBER(function_A001D0)},
-    {0xA00800, "lanec_shared", "AiCallback_FirstWord_Provisional", GAME_CDECL(AiCallback_FirstWord_Provisional)},
-    {0xA00A50, "lanec_shared", "sub_A00A50", enter_A00A50},
+    {EXE_ROW(fn::shared::function_9F70E0), "lanec_shared", "function_9F70E0", GAME_STDCALL(function_9F70E0)},
+    {EXE_ROW(fn::shared::function_9F70F0), "lanec_shared", "function_9F70F0", GAME_MEMBER(function_9F70F0)},
+    {EXE_ROW(fn::shared::CG_SquadronFilter_ScalarDeletingDestructor_9F711), "lanec_shared", "CG_SquadronFilter_ScalarDeletingDestructor_9F7110", GAME_MEMBER(CG_SquadronFilter_ScalarDeletingDestructor_9F7110)},
+    {EXE_ROW(fn::shared::CG_SquadronFilter_ScalarDeletingDestructor_9F713), "lanec_shared", "CG_SquadronFilter_ScalarDeletingDestructor_9F7130", GAME_MEMBER(CG_SquadronFilter_ScalarDeletingDestructor_9F7130)},
+    {EXE_ROW(fn::shared::AutoTargetFilterC_Slot4False), "lanec_shared", "AutoTargetFilterC_Slot4False", GAME_STDCALL(AutoTargetFilterC_Slot4False)},
+    {EXE_ROW(fn::shared::CG_SquadronFilter_ScalarDeletingDestructor_9F728), "lanec_shared", "CG_SquadronFilter_ScalarDeletingDestructor_9F7280", GAME_MEMBER(CG_SquadronFilter_ScalarDeletingDestructor_9F7280)},
+    {EXE_ROW(fn::planes::BSP_PilotBot_CommandPitchToPoint_Provisional), "lanec_shared", "PilotBot_CommandPitchToPoint_Provisional", GAME_MEMBER(PilotBot_CommandPitchToPoint_Provisional)},
+    {EXE_ROW(fn::shared::BotApproachTargetRef_OnVehicleDestroyed), "lanec_shared", "BotApproachTargetRef_OnVehicleDestroyed", GAME_MEMBER(BotApproachTargetRef_OnVehicleDestroyed)},
+    {EXE_ROW(fn::shared::Ai_BulletTypeAccuracyForTarget), "lanec_shared", "Ai_BulletTypeAccuracyForTarget", GAME_REGISTERS(Ai_BulletTypeAccuracyForTarget)},
+    {EXE_ROW(fn::shared::function_9FE860), "lanec_shared", "function_9FE860", GAME_MEMBER(function_9FE860)},
+    {EXE_ROW(fn::AI::fn_9FE940), "lanec_shared", "function_9FE940", GAME_MEMBER(function_9FE940)},
+    {EXE_ROW(fn::AI::fn_9FE9C0), "lanec_shared", "function_9FE9C0", GAME_MEMBER(function_9FE9C0)},
+    {EXE_ROW(fn::shared::Math_MinFloatToInt), "lanec_shared", "Math_MinFloatToInt", GAME_MEMBER(Math_MinFloatToInt)},
+    {EXE_ROW(fn::AI::fn_9FF420), "lanec_shared", "function_9FF420", GAME_MEMBER(function_9FF420)},
+    {EXE_ROW(fn::AI::fn_9FF550), "lanec_shared", "function_9FF550", GAME_MEMBER(function_9FF550)},
+    {EXE_ROW(fn::AI::fn_9FF6B0), "lanec_shared", "function_9FF6B0", GAME_CDECL(function_9FF6B0)},
+    {s32(game::exe::fn::shared::fn_9FF7C0), "lanec_shared", "sub_9FF7C0", enter_9FF7C0},
+    {s32(game::exe::fn::shared::fn_9FF9B0), "lanec_shared", "sub_9FF9B0", enter_9FF9B0},
+    {EXE_ROW(fn::AI::fn_9FFAD0), "lanec_shared", "function_9FFAD0", GAME_REGISTERS(function_9FFAD0)},
+    {EXE_ROW(fn::AI::fn_9FFB40), "lanec_shared", "function_9FFB40", GAME_REGISTERS(function_9FFB40)},
+    {EXE_ROW(fn::ai::isPartyAiEnabled), "lanec_shared", "Ai_IsPartyAiEnabled", GAME_MEMBER(Ai_IsPartyAiEnabled)},
+    {EXE_ROW(fn::AI::fn_9FFF70), "lanec_shared", "function_9FFF70", GAME_MEMBER(function_9FFF70)},
+    {EXE_ROW(fn::shared::function_A001D0), "lanec_shared", "function_A001D0", GAME_MEMBER(function_A001D0)},
+    {EXE_ROW(fn::shared::AiCallback_FirstWord_Provisional), "lanec_shared", "AiCallback_FirstWord_Provisional", GAME_CDECL(AiCallback_FirstWord_Provisional)},
+    {s32(game::exe::fn::shared::fn_A00A50), "lanec_shared", "sub_A00A50", enter_A00A50},
 };
+extern "C" const x32::Fn k3a_009FE940 = GAME_MEMBER(function_9FE940); extern "C" void k3_009FE940(x32::Cpu& c) { k3a_009FE940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FE9C0 = GAME_MEMBER(function_9FE9C0); extern "C" void k3_009FE9C0(x32::Cpu& c) { k3a_009FE9C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FF420 = GAME_MEMBER(function_9FF420); extern "C" void k3_009FF420(x32::Cpu& c) { k3a_009FF420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FF550 = GAME_MEMBER(function_9FF550); extern "C" void k3_009FF550(x32::Cpu& c) { k3a_009FF550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FF6B0 = GAME_CDECL(function_9FF6B0); extern "C" void k3_009FF6B0(x32::Cpu& c) { k3a_009FF6B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FFAD0 = GAME_REGISTERS(function_9FFAD0); extern "C" void k3_009FFAD0(x32::Cpu& c) { k3a_009FFAD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FFB40 = GAME_REGISTERS(function_9FFB40); extern "C" void k3_009FFB40(x32::Cpu& c) { k3a_009FFB40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FFF70 = GAME_MEMBER(function_9FFF70); extern "C" void k3_009FFF70(x32::Cpu& c) { k3a_009FFF70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

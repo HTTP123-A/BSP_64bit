@@ -17,7 +17,7 @@ void enter_4F7E50(Cpu& c) {
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto at4F7E63;
     word8 = eax;
-    enter(c, entry - 8, 0xBF65ACu, 0x4F7E60u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_4F7E50 + 0x10);  // _free
 at4F7E63:
     memory<u32>(esi + 4) = 0;
     memory<u32>(esi + 8) = 0;
@@ -41,8 +41,8 @@ void enter_4F81C0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x4F7E50, "lanec_shared", "sub_4F7E50", enter_4F7E50},
-    {0x4F81C0, "lanec_shared", "sub_4F81C0", enter_4F81C0},
+    {s32(game::exe::fn::shared::fn_4F7E50), "lanec_shared", "sub_4F7E50", enter_4F7E50},
+    {s32(game::exe::fn::shared::fn_4F81C0), "lanec_shared", "sub_4F81C0", enter_4F81C0},
 };
 const bool installed = install(rows);
 }  // namespace

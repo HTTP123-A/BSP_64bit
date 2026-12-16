@@ -26,7 +26,7 @@ void TacticalLibraryScreen_LoadDownloadableClasses(TacticalLibraryScreen* self) 
         string3.characters.address = 0;
         auto* sizedStoragePool_3F82 = self->sizedStoragePool_3F8.get();
         exe::VehicleClassLua_GetUnlockDlcMinimum(at<s32>(self->sizedStoragePool_3F8, value2 + 72), &string3);
-        string.construct(pointer<char>(0xCE3A0Cu));
+        string.construct(pointer<char>(game::exe::var::strings::empty));
         auto* characters = string.characters.get();
         string2.length = 0;
         string2.characters.address = 0;
@@ -41,7 +41,7 @@ void TacticalLibraryScreen_LoadDownloadableClasses(TacticalLibraryScreen* self) 
             exe::SizedStoragePool_ReturnBlock(exe::SizedStoragePool_GetSingleton(0), characters, value4, 1);
         }
         auto* characters3 = string3.characters.get();
-        auto* p = characters3 ? characters3 : pointer<char>(0xE18D78);
+        auto* p = characters3 ? characters3 : pointer<char>(game::exe::var::data::emptyText);
         const u64 value5 = shiftLeft(1ull, u8(exe::function_BF8417(p) - 1));
         auto* object_4 = g_E188A8.get();
         const s32 value6 = object_4->field_2064 & u32(value5 >> 32);
@@ -60,7 +60,7 @@ void TacticalLibraryScreen_LoadDownloadableClasses(TacticalLibraryScreen* self) 
 }
 
 x32::Rep rows[] = {
-    {0x5021E0, "auto_menu", "TacticalLibraryScreen_LoadDownloadableClasses", GAME_MEMBER(TacticalLibraryScreen_LoadDownloadableClasses)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_LoadDownloadableClasse), "auto_menu", "TacticalLibraryScreen_LoadDownloadableClasses", GAME_MEMBER(TacticalLibraryScreen_LoadDownloadableClasses)},
 };
 extern "C" const x32::Fn k3a_005021E0 = GAME_MEMBER(TacticalLibraryScreen_LoadDownloadableClasses); extern "C" void k3_005021E0(x32::Cpu& c) { k3a_005021E0(c); }   // K3 direct target
 const bool installed = install(rows);

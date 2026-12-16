@@ -6,6 +6,6 @@
 namespace game::xeffectsce0f90_lc2 {
 
 namespace exe {
-inline s32 NativeTracerPool_Destroy(Word self) { return call<s32>(0xBABDD0, self); }
+inline s32 NativeTracerPool_Destroy(Word self) { return call<s32>(game::exe::fn::effects::BSP_NativeTracerPool_Destroy, self); }
 }
 }

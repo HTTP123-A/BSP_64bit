@@ -139,7 +139,7 @@ float PlaneFlight_WaterSurfaceLaw(PlaneFlight* self, float seconds, float second
 }
 
 x32::Rep rows[] = {
-    {0x7DCDD0, "auto_ocean", "PlaneFlight_WaterSurfaceLaw", GAME_MEMBER(PlaneFlight_WaterSurfaceLaw)},
+    {EXE_ROW(fn::render::BSP_PlaneFlight_WaterSurfaceLaw), "auto_ocean", "PlaneFlight_WaterSurfaceLaw", GAME_MEMBER(PlaneFlight_WaterSurfaceLaw)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -2,6 +2,7 @@
 // Guest addresses are real; locals lie on the guest stack under the frame of the function (released when the adapter object ends).
 #pragma once
 #include "../pre_x64.h"
+#include "exe/addresses.h"
 namespace x32 {
 struct PortMem {
     Cpu& c; const u32 esp0; const bool pc53;
@@ -23,7 +24,7 @@ struct PortMem {
     float callf(uint32_t fn, uint32_t ecx, std::initializer_list<uint32_t> a = {}) { return callrf(fn, ecx, 0, a); }
     uint32_t call(int, uint32_t fn, uint32_t ecx, std::initializer_list<uint32_t> a) { return call(fn, ecx, a); }                         // a4_s2: first word = convention
     double call_st0(int, uint32_t fn, uint32_t ecx, std::initializer_list<uint32_t> a) { double s = 0; go(fn, ecx, 0, a, 2, s); return s; }
-    void invalid_parameter() { call(0xBF6713, 0); }
+    void invalid_parameter() { call(::game::exe::fn::crt::invalidParameter, 0); }
     static float fcosf(float x) { return (float)asm_cos(x); }  static float fsinf(float x) { return (float)asm_sin(x); }
 };
 // result kinds of the tables: 0 void, 1 al, 2 eax, 3 st0 (float bits)

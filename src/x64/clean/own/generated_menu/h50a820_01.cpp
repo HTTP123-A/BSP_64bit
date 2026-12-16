@@ -20,7 +20,7 @@ void TacticalLibrary_ReceiveDlcList(TacticalLibrary* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x50A820, "auto_menu", "TacticalLibrary_ReceiveDlcList", GAME_MEMBER(TacticalLibrary_ReceiveDlcList)},
+    {EXE_ROW(fn::other::BSP_TacticalLibrary_ReceiveDlcList), "auto_menu", "TacticalLibrary_ReceiveDlcList", GAME_MEMBER(TacticalLibrary_ReceiveDlcList)},
 };
 extern "C" const x32::Fn k3a_0050A820 = GAME_MEMBER(TacticalLibrary_ReceiveDlcList); extern "C" void k3_0050A820(x32::Cpu& c) { k3a_0050A820(c); }   // K3 direct target
 const bool installed = install(rows);

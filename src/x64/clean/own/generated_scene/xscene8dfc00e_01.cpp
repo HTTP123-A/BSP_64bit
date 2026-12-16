@@ -270,18 +270,18 @@ s32 function_8E5ED0(Object_28* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8DFC00, "auto_scene", "ObjectiveSet_RemoveUnitExpandingGroups", GAME_MEMBER(ObjectiveSet_RemoveUnitExpandingGroups)},
-    {0x8E00B0, "auto_scene", "ObjectiveSync_ApplyObjRemoveEntity", GAME_MEMBER(ObjectiveSync_ApplyObjRemoveEntity)},
-    {0x8E2B40, "auto_scene", "function_8E2B40", GAME_STDCALL(function_8E2B40)},
-    {0x8E2B90, "auto_scene", "MapPingList_Construct", GAME_MEMBER(MapPingList_Construct)},
-    {0x8E2BC0, "auto_scene", "function_8E2BC0", GAME_MEMBER(function_8E2BC0)},
-    {0x8E2D60, "auto_scene", "function_8E2D60", GAME_MEMBER(function_8E2D60)},
-    {0x8E2DA0, "auto_scene", "MapPing_HandleReceived", GAME_MEMBER(MapPing_HandleReceived)},
-    {0x8E2E50, "auto_scene", "MapPing_AddLocal", GAME_MEMBER(MapPing_AddLocal)},
-    {0x8E35D0, "auto_scene", "CommandBuildingPowerupBinding_Construct", GAME_MEMBER(CommandBuildingPowerupBinding_Construct)},
-    {0x8E4070, "auto_scene", "function_8E4070", GAME_MEMBER(function_8E4070)},
-    {0x8E4110, "auto_scene", "function_8E4110", GAME_MEMBER(function_8E4110)},
-    {0x8E5ED0, "auto_scene", "function_8E5ED0", GAME_MEMBER(function_8E5ED0)},
+    {EXE_ROW(fn::mission::removeUnitOrGroup), "auto_scene", "ObjectiveSet_RemoveUnitExpandingGroups", GAME_MEMBER(ObjectiveSet_RemoveUnitExpandingGroups)},
+    {EXE_ROW(fn::mission::applyRemoveUnit), "auto_scene", "ObjectiveSync_ApplyObjRemoveEntity", GAME_MEMBER(ObjectiveSync_ApplyObjRemoveEntity)},
+    {EXE_ROW(fn::scene::fn_8E2B40), "auto_scene", "function_8E2B40", GAME_STDCALL(function_8E2B40)},
+    {EXE_ROW(fn::scene::MapPingList_Construct), "auto_scene", "MapPingList_Construct", GAME_MEMBER(MapPingList_Construct)},
+    {EXE_ROW(fn::scene::function_8E2BC0), "auto_scene", "function_8E2BC0", GAME_MEMBER(function_8E2BC0)},
+    {EXE_ROW(fn::scene::fn_8E2D60), "auto_scene", "function_8E2D60", GAME_MEMBER(function_8E2D60)},
+    {EXE_ROW(fn::other::BSP_MapPing_HandleReceived), "auto_scene", "MapPing_HandleReceived", GAME_MEMBER(MapPing_HandleReceived)},
+    {EXE_ROW(fn::mapPing::addLocal), "auto_scene", "MapPing_AddLocal", GAME_MEMBER(MapPing_AddLocal)},
+    {EXE_ROW(fn::camera::BSP_CommandBuildingPowerupBinding_Construct), "auto_scene", "CommandBuildingPowerupBinding_Construct", GAME_MEMBER(CommandBuildingPowerupBinding_Construct)},
+    {EXE_ROW(fn::scene::fn_8E4070), "auto_scene", "function_8E4070", GAME_MEMBER(function_8E4070)},
+    {EXE_ROW(fn::scene::fn_8E4110), "auto_scene", "function_8E4110", GAME_MEMBER(function_8E4110)},
+    {EXE_ROW(fn::scene::fn_8E5ED0), "auto_scene", "function_8E5ED0", GAME_MEMBER(function_8E5ED0)},
 };
 extern "C" const x32::Fn k3a_008DFC00 = GAME_MEMBER(ObjectiveSet_RemoveUnitExpandingGroups); extern "C" void k3_008DFC00(x32::Cpu& c) { k3a_008DFC00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E2B40 = GAME_STDCALL(function_8E2B40); extern "C" void k3_008E2B40(x32::Cpu& c) { k3a_008E2B40(c); }   // K3 direct target

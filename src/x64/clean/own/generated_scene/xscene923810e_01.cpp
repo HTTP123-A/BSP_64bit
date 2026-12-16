@@ -259,18 +259,18 @@ HitRecord* HitRecord_Assign(HitRecord* self, Object_17* object) {
 void enter_923AF0(Cpu& c) { enterPrivate(c, 0, [&] { return entity_format_tree(incoming<u32>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x923810, "auto_scene", "EntityAncestor", GAME_MEMBER(EntityAncestor)},
-    {0x923840, "auto_scene", "Entity_InheritRaceAndActivate", GAME_MEMBER(Entity_InheritRaceAndActivate)},
-    {0x923AF0, "auto_scene", "entity_format_tree", enter_923AF0},
-    {0x923ED0, "auto_scene", "ThinkRecordCopyConstruct", GAME_MEMBER(ThinkRecordCopyConstruct)},
-    {0x924050, "auto_scene", "WeakOwnerMutex_Construct", GAME_MEMBER(WeakOwnerMutex_Construct)},
-    {0x924100, "auto_scene", "EntityRegistry_ConstructPendingInitLock", GAME_MEMBER(EntityRegistry_ConstructPendingInitLock)},
-    {0x924180, "auto_scene", "PendingEntityLock_Construct", GAME_MEMBER(PendingEntityLock_Construct)},
-    {0x924200, "auto_scene", "DeferredEntityEventLockConstruct", GAME_MEMBER(DeferredEntityEventLockConstruct)},
-    {0x924280, "auto_scene", "SceneProperty_CopyFloat16", GAME_MEMBER(SceneProperty_CopyFloat16)},
-    {0x9245A0, "auto_scene", "EntityAdjustWorldListCounters", GAME_MEMBER(EntityAdjustWorldListCounters)},
-    {0x924710, "auto_scene", "Entity_UnlinkFromSiblingChain", GAME_MEMBER(Entity_UnlinkFromSiblingChain)},
-    {0x925050, "auto_scene", "HitRecord_Assign", GAME_MEMBER(HitRecord_Assign)},
+    {EXE_ROW(fn::entity::ancestor), "auto_scene", "EntityAncestor", GAME_MEMBER(EntityAncestor)},
+    {EXE_ROW(fn::physics::wakeThing), "auto_scene", "Entity_InheritRaceAndActivate", GAME_MEMBER(Entity_InheritRaceAndActivate)},
+    {s32(game::exe::fn::other::BSP_entity_format_tree_00923af0), "auto_scene", "entity_format_tree", enter_923AF0},
+    {EXE_ROW(fn::other::BSP_ThinkRecordCopyConstruct), "auto_scene", "ThinkRecordCopyConstruct", GAME_MEMBER(ThinkRecordCopyConstruct)},
+    {EXE_ROW(fn::weakOwnerMutex::construct), "auto_scene", "WeakOwnerMutex_Construct", GAME_MEMBER(WeakOwnerMutex_Construct)},
+    {EXE_ROW(fn::entityRegistry::constructPendingInitLock), "auto_scene", "EntityRegistry_ConstructPendingInitLock", GAME_MEMBER(EntityRegistry_ConstructPendingInitLock)},
+    {EXE_ROW(fn::pendingEntityLock::construct), "auto_scene", "PendingEntityLock_Construct", GAME_MEMBER(PendingEntityLock_Construct)},
+    {EXE_ROW(fn::singleton::construct), "auto_scene", "DeferredEntityEventLockConstruct", GAME_MEMBER(DeferredEntityEventLockConstruct)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_CopyFloat16), "auto_scene", "SceneProperty_CopyFloat16", GAME_MEMBER(SceneProperty_CopyFloat16)},
+    {EXE_ROW(fn::scene::EntityAdjustWorldListCounters), "auto_scene", "EntityAdjustWorldListCounters", GAME_MEMBER(EntityAdjustWorldListCounters)},
+    {EXE_ROW(fn::scene::Entity_UnlinkFromSiblingChain), "auto_scene", "Entity_UnlinkFromSiblingChain", GAME_MEMBER(Entity_UnlinkFromSiblingChain)},
+    {EXE_ROW(fn::other::BSP_HitRecord_Assign), "auto_scene", "HitRecord_Assign", GAME_MEMBER(HitRecord_Assign)},
 };
 extern "C" const x32::Fn k3a_00923ED0 = GAME_MEMBER(ThinkRecordCopyConstruct); extern "C" void k3_00923ED0(x32::Cpu& c) { k3a_00923ED0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00925050 = GAME_MEMBER(HitRecord_Assign); extern "C" void k3_00925050(x32::Cpu& c) { k3a_00925050(c); }   // K3 direct target

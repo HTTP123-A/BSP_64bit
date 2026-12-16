@@ -39,7 +39,7 @@ void OptionsScreen_ResetLanguageState(OptionsScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5EF550, "auto_menu", "OptionsScreen_ResetLanguageState", GAME_MEMBER(OptionsScreen_ResetLanguageState)},
+    {EXE_ROW(fn::other::BSP_OptionsScreen_ResetLanguageState), "auto_menu", "OptionsScreen_ResetLanguageState", GAME_MEMBER(OptionsScreen_ResetLanguageState)},
 };
 extern "C" const x32::Fn k3a_005EF550 = GAME_MEMBER(OptionsScreen_ResetLanguageState); extern "C" void k3_005EF550(x32::Cpu& c) { k3a_005EF550(c); }   // K3 direct target
 const bool installed = install(rows);

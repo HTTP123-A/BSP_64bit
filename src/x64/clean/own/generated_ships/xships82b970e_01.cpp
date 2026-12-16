@@ -16,7 +16,7 @@ void function_82B970() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -267,12 +267,12 @@ void ShipClass_AppendModelType54Pointers_Provisional(ShipClass* self) {
 }
 
 x32::Rep rows[] = {
-    {0x82B970, "auto_ships", "function_82B970", GAME_STDCALL(function_82B970)},
-    {0x82C560, "auto_ships", "function_82C560", GAME_MEMBER(function_82C560)},
-    {0x82C790, "auto_ships", "function_82C790", GAME_CDECL(function_82C790)},
-    {0x82CDE0, "auto_ships", "function_82CDE0", GAME_CDECL(function_82CDE0)},
-    {0x82D040, "auto_ships", "ShipClass_BuildBuoyancyElements", GAME_MEMBER(ShipClass_BuildBuoyancyElements)},
-    {0x82D700, "auto_ships", "ShipClass_AppendModelType54Pointers_Provisional", GAME_MEMBER(ShipClass_AppendModelType54Pointers_Provisional)},
+    {EXE_ROW(fn::ships::fn_82B970), "auto_ships", "function_82B970", GAME_STDCALL(function_82B970)},
+    {EXE_ROW(fn::ships::fn_82C560), "auto_ships", "function_82C560", GAME_MEMBER(function_82C560)},
+    {EXE_ROW(fn::ships::fn_82C790), "auto_ships", "function_82C790", GAME_CDECL(function_82C790)},
+    {EXE_ROW(fn::ships::fn_82CDE0), "auto_ships", "function_82CDE0", GAME_CDECL(function_82CDE0)},
+    {EXE_ROW(fn::ships::BSP_ShipClass_BuildBuoyancyElements), "auto_ships", "ShipClass_BuildBuoyancyElements", GAME_MEMBER(ShipClass_BuildBuoyancyElements)},
+    {EXE_ROW(fn::models::BSP_ShipClass_AppendModelType54Pointers_Provisio), "auto_ships", "ShipClass_AppendModelType54Pointers_Provisional", GAME_MEMBER(ShipClass_AppendModelType54Pointers_Provisional)},
 };
 extern "C" const x32::Fn k3a_0082B970 = GAME_STDCALL(function_82B970); extern "C" void k3_0082B970(x32::Cpu& c) { k3a_0082B970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082C790 = GAME_CDECL(function_82C790); extern "C" void k3_0082C790(x32::Cpu& c) { k3a_0082C790(c); }   // K3 direct target

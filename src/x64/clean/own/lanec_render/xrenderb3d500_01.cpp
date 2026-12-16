@@ -15,8 +15,8 @@ void Texture_NoOpOneStackWord(u32) {
 }
 
 x32::Rep rows[] = {
-    {0xB3D500, "lanec_render", "NativeTaggedB3_zero_byte", GAME_STDCALL(NativeTaggedB3_zero_byte)},
-    {0xB3D640, "lanec_render", "Texture_NoOpOneStackWord", GAME_STDCALL(Texture_NoOpOneStackWord)},
+    {EXE_ROW(fn::render::NativeTaggedB3_zero_byte), "lanec_render", "NativeTaggedB3_zero_byte", GAME_STDCALL(NativeTaggedB3_zero_byte)},
+    {EXE_ROW(fn::render::Texture_NoOpOneStackWord), "lanec_render", "Texture_NoOpOneStackWord", GAME_STDCALL(Texture_NoOpOneStackWord)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -138,8 +138,8 @@ void ScenePropertyBag_DestroyOwnedRecords(ScenePropertyBag* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8F4F60, "auto_scene", "SceneProperty_Clone", GAME_MEMBER(SceneProperty_Clone)},
-    {0x8F5410, "auto_scene", "ScenePropertyBag_DestroyOwnedRecords", GAME_MEMBER(ScenePropertyBag_DestroyOwnedRecords)},
+    {EXE_ROW(fn::other::BSP_SceneProperty_Clone), "auto_scene", "SceneProperty_Clone", GAME_MEMBER(SceneProperty_Clone)},
+    {EXE_ROW(fn::bag::end), "auto_scene", "ScenePropertyBag_DestroyOwnedRecords", GAME_MEMBER(ScenePropertyBag_DestroyOwnedRecords)},
 };
 extern "C" const x32::Fn k3a_008F5410 = GAME_MEMBER(ScenePropertyBag_DestroyOwnedRecords); extern "C" void k3_008F5410(x32::Cpu& c) { k3a_008F5410(c); }   // K3 direct target
 const bool installed = install(rows);

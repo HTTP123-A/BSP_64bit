@@ -16,7 +16,7 @@ Object_2* DeviceClass_ResolveAndActivate(DeviceClass* self, s32 extra) {
 }
 
 x32::Rep rows[] = {
-    {0x443490, "auto_weapons", "DeviceClass_ResolveAndActivate", GAME_REGISTERS(DeviceClass_ResolveAndActivate)},
+    {EXE_ROW(fn::gun::loadedClass), "auto_weapons", "DeviceClass_ResolveAndActivate", GAME_REGISTERS(DeviceClass_ResolveAndActivate)},
 };
 extern "C" const x32::Fn k3a_00443490 = GAME_REGISTERS(DeviceClass_ResolveAndActivate); extern "C" void k3_00443490(x32::Cpu& c) { k3a_00443490(c); }   // K3 direct target
 const bool installed = install(rows);

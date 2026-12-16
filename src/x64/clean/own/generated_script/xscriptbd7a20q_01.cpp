@@ -12,11 +12,11 @@ void enter_BD7A20(Cpu& c) {
     u32 &ecx = c.ecx;
     const u32 entry = c.esp;
     ecx += 4;
-    { leaveTo(c, entry, 0xBD7130u); return; }  // LuaObjectVector_PopBack
+    { leaveTo(c, entry, game::exe::fn::script::BSP_LuaObjectVector_PopBack); return; }  // LuaObjectVector_PopBack
 }
 
 x32::Rep rows[] = {
-    {0xBD7A20, "auto_script", "LuaReader_LeaveKeyThunk", enter_BD7A20},
+    {s32(game::exe::fn::saved::leaveKey), "auto_script", "LuaReader_LeaveKeyThunk", enter_BD7A20},
 };
 const bool installed = install(rows);
 }  // namespace

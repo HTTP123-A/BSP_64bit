@@ -314,7 +314,7 @@ void HudSupportManager_BuildHangarLoadoutRing(HudSupportManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0x666DC0, "auto_planes", "HudSupportManager_BuildHangarLoadoutRing", GAME_MEMBER(HudSupportManager_BuildHangarLoadoutRing)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_BuildHangarLoadoutRing), "auto_planes", "HudSupportManager_BuildHangarLoadoutRing", GAME_MEMBER(HudSupportManager_BuildHangarLoadoutRing)},
 };
 const bool installed = install(rows);
 }  // namespace

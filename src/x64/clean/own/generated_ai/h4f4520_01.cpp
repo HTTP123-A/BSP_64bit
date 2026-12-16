@@ -40,7 +40,7 @@ s32 Circle2f_IntersectionsByCenters(Circle2f* center1, Object_2* center2, float 
 }
 
 x32::Rep rows[] = {
-    {0x4F4520, "auto_ai", "Circle2f_IntersectionsByCenters", GAME_REGISTERS(Circle2f_IntersectionsByCenters)},
+    {EXE_ROW(fn::other::BSP_Circle2f_IntersectionsByCenters), "auto_ai", "Circle2f_IntersectionsByCenters", GAME_REGISTERS(Circle2f_IntersectionsByCenters)},
 };
 const bool installed = install(rows);
 }  // namespace

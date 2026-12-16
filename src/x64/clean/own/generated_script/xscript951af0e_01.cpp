@@ -36,9 +36,9 @@ Object_3* copy_14(float* to, float* to2, Object_3* object) {
 }
 
 x32::Rep rows[] = {
-    {0x951AF0, "auto_script", "VehicleClass_ConstructFighter", GAME_MEMBER(VehicleClass_ConstructFighter)},
-    {0x951F30, "auto_script", "thunk_BSP_MissionEntity_SetPartyRaceLuaMirror", GAME_MEMBER(thunk_BSP_MissionEntity_SetPartyRaceLuaMirror)},
-    {0x9588A0, "auto_script", "copy_14", GAME_CDECL(copy_14)},
+    {EXE_ROW(fn::other::BSP_VehicleClass_ConstructFighter), "auto_script", "VehicleClass_ConstructFighter", GAME_MEMBER(VehicleClass_ConstructFighter)},
+    {EXE_ROW(fn::planes::setPartyOfUnit), "auto_script", "thunk_BSP_MissionEntity_SetPartyRaceLuaMirror", GAME_MEMBER(thunk_BSP_MissionEntity_SetPartyRaceLuaMirror)},
+    {EXE_ROW(fn::other::copy_14_009588a0), "auto_script", "copy_14", GAME_CDECL(copy_14)},
 };
 extern "C" const x32::Fn k3a_00951AF0 = GAME_MEMBER(VehicleClass_ConstructFighter); extern "C" void k3_00951AF0(x32::Cpu& c) { k3a_00951AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009588A0 = GAME_CDECL(copy_14); extern "C" void k3_009588A0(x32::Cpu& c) { k3a_009588A0(c); }   // K3 direct target

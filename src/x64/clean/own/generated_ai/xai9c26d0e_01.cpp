@@ -67,7 +67,7 @@ BotStateFollow* BotStateFollow_Construct(BotStateFollow* self, BotTaskMoveTo* bo
     self->field_18.field_0 = kTable_MotherShipSite;
     self->field_6C.address = addressOf(&exe::GameTuning_GetSingleton(self)->field_380);
     self->field_70 = 0.6f;
-    self->field_74 = -exe::Random_UniformFloatRange(1, 0, 0x3f19999a);
+    self->field_74 = -exe::Random_UniformFloatRange(1, 0, s32(floatBits(0.6f)));
     self->field_88 = 1e+02f;
     self->field_84 = 0;
     self->field_85 = 0;
@@ -204,12 +204,12 @@ BotTaskMoveTo* BotTaskMoveTo_ConstructApproachBlockFromStream(BotTaskMoveTo* sel
 
 // 9C3140
 s32 BotTaskMoveTo_FactoryRecord() {
-    return 0xf8a584;
+    return s32(game::exe::var::data::data_F8A584);
 }
 
 // 9C3150
 s32 BotTaskMoveTo_CommandClass() {
-    return 0xe08f68;
+    return s32(game::exe::var::ai::moveOrder);
 }
 
 // 9C31A0
@@ -224,18 +224,18 @@ BotTaskMoveTo* function_9C31A0(BotTaskMoveTo* self, u32 arg1) {
 void enter_9C2A60(Cpu& c) { enterPrivate(c, 1, [&] { return LandFollowState_ScalarDelete(incoming<BotStateFollow*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x9C26D0, "auto_ai", "BotStateMoveToCircle_Tick", GAME_MEMBER(BotStateMoveToCircle_Tick)},
-    {0x9C2980, "auto_ai", "BotStateFollow_Construct", GAME_MEMBER(BotStateFollow_Construct)},
-    {0x9C2A60, "auto_ai", "LandFollowState_ScalarDelete", enter_9C2A60},
-    {0x9C2AC0, "auto_ai", "BotStateMoveTo_Construct", GAME_MEMBER(BotStateMoveTo_Construct)},
-    {0x9C2B80, "auto_ai", "BotState_ConstructBase", GAME_MEMBER(BotState_ConstructBase)},
-    {0x9C2CA0, "auto_ai", "BotStateDogfightMoveTo_Construct", GAME_MEMBER(BotStateDogfightMoveTo_Construct)},
-    {0x9C2DF0, "auto_ai", "BotTaskMoveTo_ConstructApproachBlock", GAME_MEMBER(BotTaskMoveTo_ConstructApproachBlock)},
-    {0x9C2EE0, "auto_ai", "function_9C2EE0", GAME_MEMBER(function_9C2EE0)},
-    {0x9C2EF0, "auto_ai", "BotTaskMoveTo_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskMoveTo_ConstructApproachBlockFromStream)},
-    {0x9C3140, "auto_ai", "BotTaskMoveTo_FactoryRecord", GAME_STDCALL(BotTaskMoveTo_FactoryRecord)},
-    {0x9C3150, "auto_ai", "BotTaskMoveTo_CommandClass", GAME_STDCALL(BotTaskMoveTo_CommandClass)},
-    {0x9C31A0, "auto_ai", "function_9C31A0", GAME_MEMBER(function_9C31A0)},
+    {EXE_ROW(fn::ai::BotStateMoveToCircle_Tick), "auto_ai", "BotStateMoveToCircle_Tick", GAME_MEMBER(BotStateMoveToCircle_Tick)},
+    {EXE_ROW(fn::other::BSP_BotStateFollow_Construct), "auto_ai", "BotStateFollow_Construct", GAME_MEMBER(BotStateFollow_Construct)},
+    {s32(game::exe::fn::other::BSP_LandFollowState_ScalarDelete), "auto_ai", "LandFollowState_ScalarDelete", enter_9C2A60},
+    {EXE_ROW(fn::other::BSP_BotStateMoveTo_Construct), "auto_ai", "BotStateMoveTo_Construct", GAME_MEMBER(BotStateMoveTo_Construct)},
+    {EXE_ROW(fn::other::BSP_BotState_ConstructBase), "auto_ai", "BotState_ConstructBase", GAME_MEMBER(BotState_ConstructBase)},
+    {EXE_ROW(fn::other::BSP_BotStateDogfightMoveTo_Construct), "auto_ai", "BotStateDogfightMoveTo_Construct", GAME_MEMBER(BotStateDogfightMoveTo_Construct)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_ConstructApproachBlock), "auto_ai", "BotTaskMoveTo_ConstructApproachBlock", GAME_MEMBER(BotTaskMoveTo_ConstructApproachBlock)},
+    {EXE_ROW(fn::ai::function_9C2EE0), "auto_ai", "function_9C2EE0", GAME_MEMBER(function_9C2EE0)},
+    {EXE_ROW(fn::ai::BSP_BotTaskMoveTo_ConstructApproachBlockFromStre), "auto_ai", "BotTaskMoveTo_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskMoveTo_ConstructApproachBlockFromStream)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_FactoryRecord), "auto_ai", "BotTaskMoveTo_FactoryRecord", GAME_STDCALL(BotTaskMoveTo_FactoryRecord)},
+    {EXE_ROW(fn::ai::BotTaskMoveTo_CommandClass), "auto_ai", "BotTaskMoveTo_CommandClass", GAME_STDCALL(BotTaskMoveTo_CommandClass)},
+    {EXE_ROW(fn::ai::function_9C31A0), "auto_ai", "function_9C31A0", GAME_MEMBER(function_9C31A0)},
 };
 extern "C" const x32::Fn k3a_009C2980 = GAME_MEMBER(BotStateFollow_Construct); extern "C" void k3_009C2980(x32::Cpu& c) { k3a_009C2980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009C2AC0 = GAME_MEMBER(BotStateMoveTo_Construct); extern "C" void k3_009C2AC0(x32::Cpu& c) { k3a_009C2AC0(c); }   // K3 direct target

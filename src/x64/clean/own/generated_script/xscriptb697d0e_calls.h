@@ -5,33 +5,33 @@
 #include "xscriptb697d0e_types.h"
 
 namespace game::xscriptb697d0e {
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 namespace exe {
-inline s32 function_B68130(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B68130, 0xB68130, self, edx_); }
-inline s32 function_B695E0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00B695E0, 0xB695E0, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_B696C0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B696C0, 0xB696C0, self, edx_, {a1}); }
-inline s32 function_B69740(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00B69740, 0xB69740, self, edx_, {a1, a2}); }
-inline s32 function_B697D0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B697D0, 0xB697D0, self, edx_, {a1}); }
-inline s32 function_B69A10(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B69A10, 0xB69A10, self, edx_, {a1}); }
-inline s32 function_B69CC0(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B69CC0, 0xB69CC0, self, edx_); }
-inline s32 function_B69F50(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B69F50, 0xB69F50, self, edx_, {a1}); }
-inline s32 STL_Vector_Size(Word self) { return call<s32>(0xB6BDD0, self); }
-inline s32 function_B6BF50(Word self) { return call<s32>(0xB6BF50, self); }
-inline s32 function_B6C4E0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0xB6C4E0, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_B6C5D0(Word a1, Word a2, Word a3) { return call<s32>(0xB6C5D0, 0, {a1, a2, a3}); }
-inline s32 function_B6C780(Word a1, Word a2, Word a3) { return call<s32>(0xB6C780, 0, {a1, a2, a3}); }
-inline s32 function_B6C850(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB6C850, self, {a1, a2, a3}); }
-inline s32 function_B6CA30(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB6CA30, self, {a1, a2, a3}); }
-inline s32 function_B6CAD0() { return callVia<s32>(k3_00B6CAD0, 0xB6CAD0, 0); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 STL_NativeStringRange_CopyBackward(Word a1, Word a2, Word a3) { return call<s32>(0x44BC50, 0, {a1, a2, a3}); }
+inline s32 function_B68130(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B68130, game::exe::fn::script::fn_B68130, self, edx_); }
+inline s32 function_B695E0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00B695E0, game::exe::fn::script::fn_B695E0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_B696C0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B696C0, game::exe::fn::script::fn_B696C0, self, edx_, {a1}); }
+inline s32 function_B69740(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00B69740, game::exe::fn::script::fn_B69740, self, edx_, {a1, a2}); }
+inline s32 function_B697D0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B697D0, game::exe::fn::script::fn_B697D0, self, edx_, {a1}); }
+inline s32 function_B69A10(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B69A10, game::exe::fn::script::fn_B69A10, self, edx_, {a1}); }
+inline s32 function_B69CC0(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B69CC0, game::exe::fn::script::fn_B69CC0, self, edx_); }
+inline s32 function_B69F50(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B69F50, game::exe::fn::script::fn_B69F50, self, edx_, {a1}); }
+inline s32 STL_Vector_Size(Word self) { return callVia<s32>(k3_00B6BDD0, game::exe::fn::other::STL_Vector_Size_00b6bdd0, self); }
+inline s32 function_B6BF50(Word self) { return callVia<s32>(k3_00B6BF50, game::exe::fn::other::fn_B6BF50, self); }
+inline s32 function_B6C4E0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::script::fn_B6C4E0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_B6C5D0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B6C5D0, game::exe::fn::script::fn_B6C5D0, 0, {a1, a2, a3}); }
+inline s32 function_B6C780(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B6C780, game::exe::fn::other::fn_B6C780, 0, {a1, a2, a3}); }
+inline s32 function_B6C850(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B6C850, game::exe::fn::script::fn_B6C850, self, {a1, a2, a3}); }
+inline s32 function_B6CA30(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B6CA30, game::exe::fn::other::fn_B6CA30, self, {a1, a2, a3}); }
+inline s32 function_B6CAD0() { return callVia<s32>(k3_00B6CAD0, game::exe::fn::script::fn_B6CAD0, 0); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 STL_NativeStringRange_CopyBackward(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0044BC50, game::exe::fn::other::STL_NativeStringRange_CopyBackward_0044BC50, 0, {a1, a2, a3}); }
 }
 }

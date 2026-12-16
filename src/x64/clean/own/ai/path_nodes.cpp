@@ -16,9 +16,8 @@ float costOfNext(const PathNode* node) { return node->next->costBehind + node->n
 float costOfOther(const PathNode* node) { return node->other->costBehind + node->otherLength + node->otherPenalty; }
 
 PathNode* constructNode(PathNode* node, const Point* place, u32 unknown) {
-    constexpr u32 kTable = 0xD214F4;
     std::memset(static_cast<void*>(node), 0, sizeof *node);
-    node->table = kTable;
+    node->table = ::game::exe::vtable::ShipAiPathNode;
     node->corner = -1;
     node->place = *place;
     node->unknown40 = unknown;
@@ -61,8 +60,8 @@ bool passesOnPositiveSide(const PathPlan* plan) { return passes(plan, 1); }
 namespace {
 void findCornerRecord(PathNode* node) {
     if (node->cornerRecord || !node->zone || node->corner < 0) return;
-    node->cornerRecord.address = callVia<u32>(k3_00417610, 0x417610, node->zone, {node->corner + (node->side < 0 ? 1 : 0)});
-    callVia<u32>(k3_00423190, 0x423190, node->zone, {node->cornerRecord});
+    node->cornerRecord.address = callVia<u32>(k3_00417610, ::game::exe::fn::avoidZone::cornerRecordAtSignedIndex, node->zone, {node->corner + (node->side < 0 ? 1 : 0)});
+    callVia<u32>(k3_00423190, ::game::exe::fn::avoidZone::ensureCornerClearanceScale, node->zone, {node->cornerRecord});
 }
 // a corner in a way without a fork moves away from its zone by the room that the ship needs there
 bool moveFromCorner(PathNode* node, float roomPositive, float roomNegative) {
@@ -71,7 +70,7 @@ bool moveFromCorner(PathNode* node, float roomPositive, float roomNegative) {
     const bool hasOneBefore = !node->before != !node->beforeOther, hasOneBehind = !node->next != !node->other;
     if (!node->zone || node->side == 0 || !hasOneBefore || !hasOneBehind) return false;
     Point room;
-    node->place = *callVia<const Point*>(k3_00423520, 0x423520, node->zone, {&room, node->corner + (node->side < 0 ? 1 : 0), node->side > 0 ? roomPositive : roomNegative});
+    node->place = *callVia<const Point*>(k3_00423520, ::game::exe::fn::avoidZone::cornerOffsetPoint, node->zone, {&room, node->corner + (node->side < 0 ? 1 : 0), node->side > 0 ? roomPositive : roomNegative});
     return true;
 }
 

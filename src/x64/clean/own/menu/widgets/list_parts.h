@@ -34,6 +34,6 @@ inline void choose(ListBox* w, Rows::Node* node) { setRef(w->chosenIn, &w->rows)
 inline void chooseNone(ListBox* w) { choose(w, w->rows.head.get()); }
 inline Widget* chosenRow(const ListBox* w) { return w->chosen.address == w->rows.head.address ? nullptr : w->chosen->value.get(); }
 inline void redrawRows(ListBox* w) { callVirtual(w, 32, {0}); }
-inline void lookOfRow(ListBox* w, Rows::Node* node, RowLook look) { callVia<u32>(k3_00A9BA90, 0xA9BA90, w, {&w->rows, node, look}); }
-inline Widget* highlightOf(const ListBox* w) { return call<Widget*>(0xAA0F50, guiManager(), {w->highlightNumber}); }
+inline void lookOfRow(ListBox* w, Rows::Node* node, RowLook look) { callVia<u32>(k3_00A9BA90, ::game::exe::fn::guiListbox::applyRowState, w, {&w->rows, node, look}); }
+inline Widget* highlightOf(const ListBox* w) { return call<Widget*>(::game::exe::fn::guiManager::selectHighlightWidget, guiManager(), {w->highlightNumber}); }
 }  // namespace menu

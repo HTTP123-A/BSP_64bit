@@ -1,6 +1,7 @@
 // xweapons4887a0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons4887a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xweapons4887a0 {
@@ -43,7 +44,7 @@ LegacySboString* STL_String_AppendSubstr(LegacySboString* self, Object_24* sourc
     if (u32(-1 - value_14) <= value2 || u32(value_14 + s32(value2)) < u32(value_14)) exe::function_BF5695(source);
     if (value2 != 0u) {
         const s32 value3 = self->field_14 + s32(value2);
-        if (u32(value3) > 0xFFFFFFFEu) exe::function_BF5695(source);
+        if (u32(value3) > u32(-2)) exe::function_BF5695(source);
         const u32 value_18 = self->field_18;
         if (value_18 >= u32(value3)) {
             if (value3 == 0) {
@@ -161,7 +162,7 @@ void AwardTracker_UpdateWeaponHints(AwardTracker* self) {
             auto* plane = g_E188D8.get();
             if (plane && (!callVirtual<bool>(plane, 23, {24}) || g_E198C4->field_68->field_8 != yes) && (!callVirtual<bool>(g_E188D8.get(), 23, {6}) || g_E198C4->field_78->field_8 != 0)) {
                 String string{};
-                exe::NativeString_Assign(&string, 0xce3a0c);
+                exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                 s32 value2{};
                 if (!callVirtual<bool>(g_E188D8.get(), 23, {6}) && !callVirtual<bool>(g_E188D8.get(), 23, {27})) {
                     if (!callVirtual<bool>(g_E188D8.get(), 23, {24}) && !callVirtual<bool>(g_E188D8.get(), 23, {15})) {
@@ -246,7 +247,7 @@ void enter_720850(Cpu& c) {
     bool zero = false, less = false;
     eax = memory<u32>(x32::g_fs);
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC85386u);
+    push(c, game::exe::fn::eh::clearQueued);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
     push(c, ebx);
@@ -263,25 +264,25 @@ void enter_720850(Cpu& c) {
     if (ecx == edi) goto at72088F;
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 4);
-    enter(c, esp, eax, 0x72088Bu);
+    enter(c, esp, eax, game::exe::fn::director::clearQueued + 0x3B);
     ebp = eax;
     goto at720894;
 at72088F:
-    ebp = 0xCFDB80u;  // "EmptyCommand"
+    ebp = game::exe::var::text::EmptyCommand;  // "EmptyCommand"
 at720894:
     ecx = memory<u32>(esi + 0x34);
-    edx = memory<u32>(0xF876B0u);
+    edx = memory<u32>(game::exe::var::stepNumber);
     eax = memory<u32>(ecx);
     push(c, edx);
     edx = memory<u32>(eax + 0x10);
-    enter(c, esp, edx, 0x7208A5u);
+    enter(c, esp, edx, game::exe::fn::director::clearQueued + 0x55);
     push(c, eax);
     eax = memory<u32>(esi + 0x30);
     push(c, eax);
     push(c, ebx);
     push(c, ebp);
-    push(c, 0xCFDB44u);  // "---InternalClearPrimaryCommand: %s (%d), mode:%d, (%s, %d)"
-    enter(c, esp, 0x4254B0u, 0x7208B6u);
+    push(c, game::exe::var::text::InternalClearPrimaryCommand_s_d_mode_d_s);  // "---InternalClearPrimaryCommand: %s (%d), mode:%d, (%s, %d)"
+    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::director::clearQueued + 0x66);
     esp += 0x18u;
     { const u32 left = memory<u32>(esi + 0x30), right = edi, result = u32(left - right); zero = result == 0; }
     eax = 2;
@@ -296,7 +297,7 @@ at7208E0:
     if (ebx != edi) goto at720B6D;
     if (memory<u32>(esi + 0x30) != eax) goto at7208F4;
     ecx = esi;
-    enter(c, esp, 0x71E610u, 0x7208F4u);  // WeaponDirector_ClearOverrideCommand
+    enter(c, esp, game::exe::fn::weapons::BSP_WeaponDirector_ClearOverrideCommand, game::exe::fn::director::clearQueued + 0xA4);  // WeaponDirector_ClearOverrideCommand
 at7208F4:
     ebx = esi + 0x54;
     memory<u32>(esi + 0x30) = 1;
@@ -310,14 +311,14 @@ at720902:
 at720911:
     edi = esi + 0x58;
     ecx = edi;
-    enter(c, esp, 0x521EA0u, 0x72091Bu);  // CommandTarget_ResolveObject
+    enter(c, esp, game::exe::fn::crew::orderedTarget, game::exe::fn::director::clearQueued + 0xCB);  // CommandTarget_ResolveObject
     ecx = eax;
     edx = 0;
     { const u32 left = ecx, right = edx, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x20) = ecx;
     if (zero) goto at720935;
     edx = esi + 0x1C;
-    enter(c, esp, 0x6952A0u, 0x72092Fu);  // Observer_UnregisterPair
+    enter(c, esp, game::exe::fn::entity::watchEnds, game::exe::fn::director::clearQueued + 0xDF);  // Observer_UnregisterPair
     ecx = memory<u32>(esp + 0x20);
     edx = 0;
 at720935:
@@ -343,7 +344,7 @@ at720935:
     if (!less && !zero) goto at7209E4;
     if (ecx == edx) goto at7209DA;
     if (memory<u8>(ecx + 0xC8) != 0) goto at7209A6;
-    enter(c, esp, 0x414DB0u, 0x7209A0u);  // EntityPose_RefreshWorld
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::director::clearQueued + 0x150);  // EntityPose_RefreshWorld
     ecx = memory<u32>(esp + 0x20);
     edx = 0;
 at7209A6:
@@ -394,14 +395,14 @@ at7209F0:
     ecx = eax * 8;
     ecx -= eax;
     memory<u32>(esi + ecx * 4) = edx;
-    { const u32 bits = memory<u32>(0xF87574u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
     eax = ebp * 8;
     eax -= ebp;
     eax = esi + eax * 4 + 0x3C;
     memory<u32>(eax + 8) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87578u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
     memory<u32>(eax + 0xC) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF8757Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(eax + 0x10) = x0.u[0];
     x0 = {};
     memory<u16>(eax) = u16(u16(edx));
@@ -416,7 +417,7 @@ at720A89:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
     push(c, 1);
-    enter(c, esp, eax, 0x720AA3u);
+    enter(c, esp, eax, game::exe::fn::director::clearQueued + 0x253);
     memory<u32>(esi + 0x1A4) = 0;
 at720AAD:
     ecx = memory<u32>(esi + 0x1A8);
@@ -438,7 +439,7 @@ at720AAD:
     memory<u32>(esi + 0x1BC) = ecx;
     memory<u32>(esi + 0x1C0) = edx;
     memory<u32>(esi + 0x1C4) = eax;
-    enter(c, esp, 0xBF681Bu, 0x720B20u);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::director::clearQueued + 0x2D0);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0x20) = eax;
     { const u32 result = u32(eax); zero = result == 0; }
@@ -446,7 +447,7 @@ at720AAD:
     if (zero) goto at720B3D;
     push(c, esi);
     ecx = eax;
-    enter(c, esp, 0x71FB90u, 0x720B3Bu);  // DirectorPathObject_Construct
+    enter(c, esp, game::exe::fn::other::BSP_DirectorPathObject_Construct, game::exe::fn::director::clearQueued + 0x2EB);  // DirectorPathObject_Construct
     goto at720B3F;
 at720B3D:
     eax = 0;
@@ -458,7 +459,7 @@ at720B4D:
     eax = memory<u32>(edx + 0x6C);
     push(c, 1);
     ecx = esi;
-    enter(c, esp, eax, 0x720B58u);
+    enter(c, esp, eax, game::exe::fn::director::clearQueued + 0x308);
     ecx = memory<u32>(esp + 0x10);
     memory<u32>(x32::g_fs) = ecx;
     edi = pop(c);
@@ -475,7 +476,7 @@ at720B6D:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx);
     push(c, 1);
-    enter(c, esp, eax, 0x720B87u);
+    enter(c, esp, eax, game::exe::fn::director::clearQueued + 0x337);
     memory<u32>(ebp) = edi;
 at720B8A:
     if (s32(ebx) >= 9) goto at720C55;
@@ -512,11 +513,11 @@ at720BB0:
     memory<u32>(ecx - 4) = edx;
     if (!zero) goto at720BB0;
     memory<u32>(esi + 0x150) = edi;
-    { const u32 bits = memory<u32>(0xF87574u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x15C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF87578u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x160) = x0.u[0];
-    { const u32 bits = memory<u32>(0xF8757Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x164) = x0.u[0];
     x0 = {};
     memory<u16>(esi + 0x154) = u16(u16(edi));
@@ -526,7 +527,7 @@ at720BB0:
     memory<u32>(esi + 0x168) = x0.u[0];
 at720C55:
     push(c, 0x50u);
-    enter(c, esp, 0xBF681Bu, 0x720C5Cu);  // operator_new_00bf681b
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::director::clearQueued + 0x40C);  // operator_new_00bf681b
     esp += 4;
     memory<u32>(esp + 0x20) = eax;
     { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
@@ -534,7 +535,7 @@ at720C55:
     if (zero) goto at720C79;
     push(c, esi);
     ecx = eax;
-    enter(c, esp, 0x71FB90u, 0x720C77u);  // DirectorPathObject_Construct
+    enter(c, esp, game::exe::fn::other::BSP_DirectorPathObject_Construct, game::exe::fn::director::clearQueued + 0x427);  // DirectorPathObject_Construct
     goto at720C7B;
 at720C79:
     eax = 0;
@@ -589,7 +590,7 @@ void WeaponDirector_ApplyGameUnitMessage(WeaponDirector* self, GameUnitMessage* 
     if (callVirtual<bool>(gameUnitMessage, 3, {91})) {
         WeaponDirector* weaponDirector = pointer<WeaponDirector>(at<s32>(pointer<u8>(self->table), 0));
         const s32 fromEntity = exe::CommandTarget_FromEntity(&commandTarget, exe::GameUnitMessage_ResolveEntityAtField20(gameUnitMessage), 0);
-        call(u32(weaponDirector->field_60), self->table, {0xE08F80u, fromEntity});
+        call(u32(weaponDirector->field_60), self->table, {game::exe::var::ai::followPath, fromEntity});
         exe::WeaponDirector_SetPathFollowMode(self->table, &gameUnitMessage->field_24);
         return;
     }
@@ -808,8 +809,8 @@ void NetworkPacketStatistics_FrameUpdate(NetworkPacketStatistics* self) {
                 const s32 value19 = s32(highProductUnsigned(0xCCCCCCCDu, u32(self->field_76295C - value_762958)) >> 2) * value15 + value_762958;
                 auto* fromUnsigned = exe::NativeString_FromUnsigned(&string, value19);
                 s32 value_4 = fromUnsigned->field_4;
-                if (value_4 == 0) value_4 = 0xf871b8;
-                exe::DiagnosticPrintf(g_E188A8, float(double(value16)), 0x44366666, value_4);
+                if (value_4 == 0) value_4 = game::exe::var::data::data_F871B8;
+                exe::DiagnosticPrintf(g_E188A8, float(double(value16)), s32(floatBits(729.6f)), value_4);
                 string.destroy();
                 ++value15;
                 value16 += 256;
@@ -867,7 +868,7 @@ void NetworkPacketStatistics_FrameUpdate(NetworkPacketStatistics* self) {
                     at<double>(&debugDraw, 0) = value29;
                     at<float>(&string, 16) = float(value29 - 0.5);
                     const double value30 = at<float>(&string, 16);
-                    exe::DebugDraw_ScreenLineRgbaFloats(&debugDraw2, value30, 0x3e4ccccd, value30, at<s32>(&string, 20));
+                    exe::DebugDraw_ScreenLineRgbaFloats(&debugDraw2, value30, s32(floatBits(0.2f)), value30, at<s32>(&string, 20));
                     debugDraw4.field_0 = float(0.0);
                     debugDraw4.field_8 = float(0.0);
                     const double value_7649382 = self->field_764938;
@@ -889,7 +890,7 @@ void NetworkPacketStatistics_FrameUpdate(NetworkPacketStatistics* self) {
                     at<double>(&debugDraw, 0) = value31;
                     at<float>(&string, 20) = float(value31 - 0.49799999594688416);
                     const double value32 = at<float>(&string, 20);
-                    exe::DebugDraw_ScreenLineRgbaFloats(&debugDraw8, value32, 0x3ecccccd, value32, at<s32>(&string, 16));
+                    exe::DebugDraw_ScreenLineRgbaFloats(&debugDraw8, value32, s32(floatBits(0.4f)), value32, at<s32>(&string, 16));
                     debugDraw6.field_0 = float(0.5);
                     debugDraw6.field_4 = float(0.0);
                     debugDraw6.field_8 = float(0.0);
@@ -912,7 +913,7 @@ void NetworkPacketStatistics_FrameUpdate(NetworkPacketStatistics* self) {
                     debugDraw10.field_C = self->field_764938;
                     at<float>(&string, 20) = float(at<double>(&debugDraw, 0) - 0.49799999594688416);
                     const double value36 = at<float>(&string, 20);
-                    exe::DebugDraw_ScreenLineRgbaFloats(&debugDraw10, value36, 0x3ecccccd, value36, at<s32>(&string, 16));
+                    exe::DebugDraw_ScreenLineRgbaFloats(&debugDraw10, value36, s32(floatBits(0.4f)), value36, at<s32>(&string, 16));
                     debugDraw3.field_0 = float(0.5);
                     debugDraw3.field_4 = float(0.0);
                     debugDraw3.field_8 = float(0.0);
@@ -931,7 +932,7 @@ void NetworkPacketStatistics_FrameUpdate(NetworkPacketStatistics* self) {
                     debugDraw5.field_C = float(value_7649384);
                     at<float>(&string, 16) = float(at<double>(&debugDraw, 0) - 0.5);
                     const double value37 = at<float>(&string, 16);
-                    exe::DebugDraw_ScreenLineRgbaFloats(&debugDraw5, value37, 0x3e4ccccd, value37, at<s32>(&string, 20));
+                    exe::DebugDraw_ScreenLineRgbaFloats(&debugDraw5, value37, s32(floatBits(0.2f)), value37, at<s32>(&string, 20));
                     debugDraw7.field_0 = float(0.0);
                     debugDraw7.field_8 = float(0.0);
                     const double value_7649385 = self->field_764938;
@@ -1078,31 +1079,42 @@ Vec3* Plane_IntersectSegment(Plane* self, Vec3* to, Vec3* to2, Vec3* to3) {
 void enter_644240(Cpu& c) { enterPrivate(c, 0, [&] { return HudShipScreen45_ClearTimedEntry(incoming<HudShipScreen45*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x4887A0, "lanec_weapons", "function_4887A0", GAME_MEMBER(function_4887A0)},
-    {0x4C4CC0, "lanec_weapons", "function_4C4CC0", GAME_MEMBER(function_4C4CC0)},
-    {0x4C90D0, "lanec_weapons", "STL_String_AppendSubstr", GAME_MEMBER(STL_String_AppendSubstr)},
-    {0x4D0860, "lanec_weapons", "std__operator", GAME_CDECL(std__operator)},
-    {0x617030, "lanec_weapons", "STL_Map_Subscript", GAME_MEMBER(STL_Map_Subscript)},
-    {0x644240, "lanec_weapons", "HudShipScreen45_ClearTimedEntry", enter_644240},
-    {0x6926F0, "lanec_weapons", "AwardTracker_UpdateWeaponHints", GAME_MEMBER(AwardTracker_UpdateWeaponHints)},
-    {0x720850, "lanec_weapons", "WeaponDirector_InternalClearPrimaryCommand", enter_720850},
-    {0x720CA0, "lanec_weapons", "WeaponDirector_ClearAllCommandSlots", GAME_MEMBER(WeaponDirector_ClearAllCommandSlots)},
-    {0x720FA0, "lanec_weapons", "GameUnitMessage_ResolveEntityAtField20", GAME_MEMBER(GameUnitMessage_ResolveEntityAtField20)},
-    {0x721A40, "lanec_weapons", "WeaponDirector_ApplyGameUnitMessage", GAME_MEMBER(WeaponDirector_ApplyGameUnitMessage)},
-    {0x778820, "lanec_weapons", "EntityWeaponDirectorRef_Construct", GAME_MEMBER(EntityWeaponDirectorRef_Construct)},
-    {0x77CC50, "lanec_weapons", "GameParticipant_BindObservedEndpoint", GAME_MEMBER(GameParticipant_BindObservedEndpoint)},
-    {0x78A430, "lanec_weapons", "NetworkPacketStatistics_FrameUpdate", GAME_MEMBER(NetworkPacketStatistics_FrameUpdate)},
-    {0xA4C296, "lanec_weapons", "function_A4C296", GAME_STDCALL(function_A4C296)},
-    {0xA4D3F2, "lanec_weapons", "function_A4D3F2", GAME_STDCALL(function_A4D3F2)},
-    {0xA4D434, "lanec_weapons", "function_A4D434", GAME_STDCALL(function_A4D434)},
-    {0xA7D680, "lanec_weapons", "SoundEntryArray_EraseSwapLast", GAME_MEMBER(SoundEntryArray_EraseSwapLast)},
-    {0xA8AC00, "lanec_weapons", "function_A8AC00", GAME_STDCALL(function_A8AC00)},
-    {0xB0CCB0, "lanec_weapons", "RenderFrameCounters_PublishAndClear", GAME_MEMBER(RenderFrameCounters_PublishAndClear)},
-    {0xB4CB90, "lanec_weapons", "PostEffectPass_GetRaw08", GAME_MEMBER(PostEffectPass_GetRaw08)},
-    {0xB4CBB0, "lanec_weapons", "function_B4CBB0", GAME_MEMBER(function_B4CBB0)},
-    {0xB669A0, "lanec_weapons", "LuaStateOwner_Close", GAME_MEMBER(LuaStateOwner_Close)},
-    {0xB999F0, "lanec_weapons", "Plane_IntersectSegment", GAME_MEMBER(Plane_IntersectSegment)},
+    {EXE_ROW(fn::scene::fn_4887A0), "lanec_weapons", "function_4887A0", GAME_MEMBER(function_4887A0)},
+    {EXE_ROW(fn::network::fn_4C4CC0), "lanec_weapons", "function_4C4CC0", GAME_MEMBER(function_4C4CC0)},
+    {EXE_ROW(fn::other::STL_String_AppendSubstr_004c90d0), "lanec_weapons", "STL_String_AppendSubstr", GAME_MEMBER(STL_String_AppendSubstr)},
+    {EXE_ROW(fn::shared::std_operator), "lanec_weapons", "std__operator", GAME_CDECL(std__operator)},
+    {EXE_ROW(fn::mission::slotOfClass), "lanec_weapons", "STL_Map_Subscript", GAME_MEMBER(STL_Map_Subscript)},
+    {s32(game::exe::fn::ships::BSP_HudShipScreen45_ClearTimedEntry), "lanec_weapons", "HudShipScreen45_ClearTimedEntry", enter_644240},
+    {EXE_ROW(fn::weapons::AwardTracker_UpdateWeaponHints), "lanec_weapons", "AwardTracker_UpdateWeaponHints", GAME_MEMBER(AwardTracker_UpdateWeaponHints)},
+    {s32(game::exe::fn::director::clearQueued), "lanec_weapons", "WeaponDirector_InternalClearPrimaryCommand", enter_720850},
+    {EXE_ROW(fn::weapons::BSP_WeaponDirector_ClearAllCommandSlots), "lanec_weapons", "WeaponDirector_ClearAllCommandSlots", GAME_MEMBER(WeaponDirector_ClearAllCommandSlots)},
+    {EXE_ROW(fn::other::BSP_GameUnitMessage_ResolveEntityAtField20), "lanec_weapons", "GameUnitMessage_ResolveEntityAtField20", GAME_MEMBER(GameUnitMessage_ResolveEntityAtField20)},
+    {EXE_ROW(fn::weapons::BSP_WeaponDirector_ApplyGameUnitMessage), "lanec_weapons", "WeaponDirector_ApplyGameUnitMessage", GAME_MEMBER(WeaponDirector_ApplyGameUnitMessage)},
+    {EXE_ROW(fn::weapons::BSP_EntityWeaponDirectorRef_Construct), "lanec_weapons", "EntityWeaponDirectorRef_Construct", GAME_MEMBER(EntityWeaponDirectorRef_Construct)},
+    {EXE_ROW(fn::other::BSP_GameParticipant_BindObservedEndpoint), "lanec_weapons", "GameParticipant_BindObservedEndpoint", GAME_MEMBER(GameParticipant_BindObservedEndpoint)},
+    {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_FrameUpdate), "lanec_weapons", "NetworkPacketStatistics_FrameUpdate", GAME_MEMBER(NetworkPacketStatistics_FrameUpdate)},
+    {EXE_ROW(fn::sound::fn_A4C296), "lanec_weapons", "function_A4C296", GAME_STDCALL(function_A4C296)},
+    {EXE_ROW(fn::network::fn_A4D3F2), "lanec_weapons", "function_A4D3F2", GAME_STDCALL(function_A4D3F2)},
+    {EXE_ROW(fn::network::fn_A4D434), "lanec_weapons", "function_A4D434", GAME_STDCALL(function_A4D434)},
+    {EXE_ROW(fn::sound::BSP_SoundEntryArray_EraseSwapLast), "lanec_weapons", "SoundEntryArray_EraseSwapLast", GAME_MEMBER(SoundEntryArray_EraseSwapLast)},
+    {EXE_ROW(fn::render::fn_A8AC00), "lanec_weapons", "function_A8AC00", GAME_STDCALL(function_A8AC00)},
+    {EXE_ROW(fn::render::publishCounters), "lanec_weapons", "RenderFrameCounters_PublishAndClear", GAME_MEMBER(RenderFrameCounters_PublishAndClear)},
+    {EXE_ROW(fn::other::BSP_PostEffectPass_GetRaw08), "lanec_weapons", "PostEffectPass_GetRaw08", GAME_MEMBER(PostEffectPass_GetRaw08)},
+    {EXE_ROW(fn::render::fn_B4CBB0), "lanec_weapons", "function_B4CBB0", GAME_MEMBER(function_B4CBB0)},
+    {EXE_ROW(fn::mission::endScripts), "lanec_weapons", "LuaStateOwner_Close", GAME_MEMBER(LuaStateOwner_Close)},
+    {EXE_ROW(fn::planes::BSP_Plane_IntersectSegment), "lanec_weapons", "Plane_IntersectSegment", GAME_MEMBER(Plane_IntersectSegment)},
 };
+extern "C" const x32::Fn k3a_004887A0 = GAME_MEMBER(function_4887A0); extern "C" void k3_004887A0(x32::Cpu& c) { k3a_004887A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C4CC0 = GAME_MEMBER(function_4C4CC0); extern "C" void k3_004C4CC0(x32::Cpu& c) { k3a_004C4CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C90D0 = GAME_MEMBER(STL_String_AppendSubstr); extern "C" void k3_004C90D0(x32::Cpu& c) { k3a_004C90D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D0860 = GAME_CDECL(std__operator); extern "C" void k3_004D0860(x32::Cpu& c) { k3a_004D0860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00617030 = GAME_MEMBER(STL_Map_Subscript); extern "C" void k3_00617030(x32::Cpu& c) { k3a_00617030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00720FA0 = GAME_MEMBER(GameUnitMessage_ResolveEntityAtField20); extern "C" void k3_00720FA0(x32::Cpu& c) { k3a_00720FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077CC50 = GAME_MEMBER(GameParticipant_BindObservedEndpoint); extern "C" void k3_0077CC50(x32::Cpu& c) { k3a_0077CC50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A7D680 = GAME_MEMBER(SoundEntryArray_EraseSwapLast); extern "C" void k3_00A7D680(x32::Cpu& c) { k3a_00A7D680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8AC00 = GAME_STDCALL(function_A8AC00); extern "C" void k3_00A8AC00(x32::Cpu& c) { k3a_00A8AC00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4CBB0 = GAME_MEMBER(function_B4CBB0); extern "C" void k3_00B4CBB0(x32::Cpu& c) { k3a_00B4CBB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B669A0 = GAME_MEMBER(LuaStateOwner_Close); extern "C" void k3_00B669A0(x32::Cpu& c) { k3a_00B669A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

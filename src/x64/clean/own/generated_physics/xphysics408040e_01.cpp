@@ -6,7 +6,7 @@ namespace game::xphysics408040e {
 namespace {
 // 408040
 void Mit_PoolAllocator_532_128_Free(Object_1* object) {
-    call(imported(kImport_EnterCriticalSection), 0, {0x109ECFCu});
+    call(imported(kImport_EnterCriticalSection), 0, {game::exe::var::data::data_109ECFC});
     ++g_109ED14;
     const u32 value_214 = object->field_214;
     auto* object2 = g_109ED18.get()[s32(value_214)].get();
@@ -15,7 +15,7 @@ void Mit_PoolAllocator_532_128_Free(Object_1* object) {
     object2->field_10D00 = u16(object2->field_10D00 + 1);
     if (value_214 < g_109ED24) g_109ED24 = value_214;
     --g_109ED14;
-    call(imported(kImport_LeaveCriticalSection), 0, {0x109ECFCu});
+    call(imported(kImport_LeaveCriticalSection), 0, {game::exe::var::data::data_109ECFC});
 }
 
 // 4085F0
@@ -292,18 +292,18 @@ void enter_409270(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_BodyPool_FreePag
 void enter_40D360(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_VectorOfVectors_Destroy(incoming<Object_22*>(c.esi)); }); }
 
 x32::Rep rows[] = {
-    {0x408040, "auto_physics", "Mit_PoolAllocator_532_128_Free", enter_408040},
-    {0x4085F0, "auto_physics", "Mit_PoolAllocator_532_128_PageConstruct", enter_4085F0},
-    {0x408C00, "auto_physics", "DYN_Vector_FreeBuffer_408C00", enter_408C00},
-    {0x409170, "auto_physics", "DYN_BodyPool_Construct", GAME_STDCALL(DYN_BodyPool_Construct)},
-    {0x409270, "auto_physics", "DYN_BodyPool_FreePages", enter_409270},
-    {0x409450, "auto_physics", "DYN_MotionPool_Construct", GAME_STDCALL(DYN_MotionPool_Construct)},
-    {0x409DF0, "auto_physics", "DYN_Vector_FreeBuffer_409DF0", GAME_MEMBER(DYN_Vector_FreeBuffer_409DF0)},
-    {0x40A1E0, "auto_physics", "DYN_ManifoldPool_Construct", GAME_STDCALL(DYN_ManifoldPool_Construct)},
-    {0x40B4A0, "auto_physics", "DYN_SAPEndpointPool_Construct", GAME_MEMBER(DYN_SAPEndpointPool_Construct)},
-    {0x40B590, "auto_physics", "DYN_SAPEndpointPool_Destroy", GAME_MEMBER(DYN_SAPEndpointPool_Destroy)},
-    {0x40B750, "auto_physics", "DYN_SAPProxyPool_Construct", GAME_STDCALL(DYN_SAPProxyPool_Construct)},
-    {0x40D360, "auto_physics", "DYN_VectorOfVectors_Destroy", enter_40D360},
+    {s32(game::exe::fn::physics::giveBackHull), "auto_physics", "Mit_PoolAllocator_532_128_Free", enter_408040},
+    {s32(game::exe::fn::other::Mit_PoolAllocator_532_128_PageConstruct_004085F0), "auto_physics", "Mit_PoolAllocator_532_128_PageConstruct", enter_4085F0},
+    {s32(game::exe::fn::other::DYN_Vector_FreeBuffer_00408C00), "auto_physics", "DYN_Vector_FreeBuffer_408C00", enter_408C00},
+    {EXE_ROW(fn::physics::DYN_BodyPool_Construct), "auto_physics", "DYN_BodyPool_Construct", GAME_STDCALL(DYN_BodyPool_Construct)},
+    {s32(game::exe::fn::other::DYN_BodyPool_FreePages_00409270), "auto_physics", "DYN_BodyPool_FreePages", enter_409270},
+    {EXE_ROW(fn::physics::DYN_MotionPool_Construct), "auto_physics", "DYN_MotionPool_Construct", GAME_STDCALL(DYN_MotionPool_Construct)},
+    {EXE_ROW(fn::physics::DYN_Vector_FreeBuffer_409DF0), "auto_physics", "DYN_Vector_FreeBuffer_409DF0", GAME_MEMBER(DYN_Vector_FreeBuffer_409DF0)},
+    {EXE_ROW(fn::physics::DYN_ManifoldPool_Construct), "auto_physics", "DYN_ManifoldPool_Construct", GAME_STDCALL(DYN_ManifoldPool_Construct)},
+    {EXE_ROW(fn::physics::DYN_SAPEndpointPool_Construct), "auto_physics", "DYN_SAPEndpointPool_Construct", GAME_MEMBER(DYN_SAPEndpointPool_Construct)},
+    {EXE_ROW(fn::physics::DYN_SAPEndpointPool_Destroy), "auto_physics", "DYN_SAPEndpointPool_Destroy", GAME_MEMBER(DYN_SAPEndpointPool_Destroy)},
+    {EXE_ROW(fn::physics::DYN_SAPProxyPool_Construct), "auto_physics", "DYN_SAPProxyPool_Construct", GAME_STDCALL(DYN_SAPProxyPool_Construct)},
+    {s32(game::exe::fn::other::DYN_VectorOfVectors_Destroy_0040D360), "auto_physics", "DYN_VectorOfVectors_Destroy", enter_40D360},
 };
 const bool installed = install(rows);
 }  // namespace

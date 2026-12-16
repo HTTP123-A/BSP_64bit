@@ -721,7 +721,7 @@ void OceanHeightGenerator_InitializePasses(OceanHeightGenerator* self, s32 arg1,
 }
 
 x32::Rep rows[] = {
-    {0xBA7530, "auto_ocean", "OceanHeightGenerator_InitializePasses", GAME_MEMBER(OceanHeightGenerator_InitializePasses)},
+    {EXE_ROW(fn::ocean::fillPasses), "auto_ocean", "OceanHeightGenerator_InitializePasses", GAME_MEMBER(OceanHeightGenerator_InitializePasses)},
 };
 const bool installed = install(rows);
 }  // namespace

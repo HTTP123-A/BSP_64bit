@@ -41,9 +41,9 @@ inline float compass_heading_7b4e90(const V3& v) {
 // [gun+474h] = [F876A4h]; lop [gun+3F4h]+95h != 0 -> cong van toc chu (owner->vt[34h]) vao proj; [43Ch] != 1 ->
 // proj->vt[20h]((float)n); proj->vt[34h](&{1,1,1}, &{0,0,0}); [proj+1Ch] = phe (tau me cua may bay neu co).
 enum : u32 {
-    G_PLAYER_ENTITY = 0xE188D8,
-    G_F876A4 = 0xF876A4,
-    X_OWNER_REGISTER_PROJECTILE = 0x9555A0,   // thiscall(owner, proj), ret 4
+    G_PLAYER_ENTITY = ::game::exe::var::playerObject,
+    G_F876A4 = ::game::exe::var::gameTime,
+    X_OWNER_REGISTER_PROJECTILE = ::game::exe::fn::shot::addShot,   // thiscall(owner, proj), ret 4
 };
 template <class E> inline u32 gun_create_projectile_72bf10(E& e, u32 gun, u32 a1, u32 a2, u32 a3) {
     u32 near_player = 0;
@@ -103,7 +103,7 @@ template <class E> inline u32 gun_create_projectile_72bf10(E& e, u32 gun, u32 a1
 // vt[98h](0, [[E188A8h]+19CCh], &I4x4); [318h..] = a4 * [[314h]+50h]; [94h..9Ch] = a4; 0x85DC80(proj+74h);
 // [A4h..ACh] = [370h..] = [37Ch..] = a3; byte [C8h] = [10Ch] = 0; 0x42ED50 tren chuoi con ([48h], next +44h).
 enum : u32 {
-    X_SCENE_INVALIDATE_SUBTREE_POSE = 0x42ED50,   // thiscall(node)
+    X_SCENE_INVALIDATE_SUBTREE_POSE = ::game::exe::fn::entity::forgetWorld,   // thiscall(node)
 };
 template <class E>
 inline u32 class_create_projectile_t(E& e, u32 cls, u32 size, u32 ctor, u32 a1, u32 a2, u32 a3, u32 a4) {
@@ -136,67 +136,67 @@ inline u32 class_create_projectile_t(E& e, u32 cls, u32 size, u32 ctor, u32 a1, 
     return p + 0x310;
 }
 template <class E> inline u32 rocket_class_create_projectile_80ade0(E& e, u32 c, u32 a1, u32 a2, u32 a3, u32 a4) {
-    return class_create_projectile_t(e, c, 0x498, 0x80AB40, a1, a2, a3, a4);
+    return class_create_projectile_t(e, c, 0x498, ::game::exe::fn::weapons::BSP_RocketProjectile_Construct, a1, a2, a3, a4);
 }
 template <class E> inline u32 bomb_class_create_projectile_6e2c00(E& e, u32 c, u32 a1, u32 a2, u32 a3, u32 a4) {
-    return class_create_projectile_t(e, c, 0x468, 0x6E2670, a1, a2, a3, a4);
+    return class_create_projectile_t(e, c, 0x468, ::game::exe::fn::weapons::BSP_BombProjectile_Construct, a1, a2, a3, a4);
 }
 template <class E> inline u32 dummy_class_create_projectile_700be0(E& e, u32 c, u32 a1, u32 a2, u32 a3, u32 a4) {
-    return class_create_projectile_t(e, c, 0x4A0, 0x700A20, a1, a2, a3, a4);
+    return class_create_projectile_t(e, c, 0x4A0, ::game::exe::fn::ai::BSP_DummyTarget_Construct, a1, a2, a3, a4);
 }
 
 // ------------------------------------------------------------------ 0x8360C0 BSP_WeaponDirector_VisitProperties (fn 151)
 // thiscall(wd, visitor; ret 4): v->vt[4]({0, "_gameUnit"}); 0x71BDD0(wd, v); v->vt[8](); roi vt[0Ch](key, kieu, gia tri):
 // 4 bool [220h..223h], int [238h] "fireTargetID", bool [23Ch]. Bool: exe day ca dword (3 byte tren rac), C++ day byte.
-enum : u32 { X_WD_VISIT_GAMEUNIT = 0x71BDD0 };   // thiscall(wd, v), ret 4
+enum : u32 { X_WD_VISIT_GAMEUNIT = ::game::exe::fn::save::fn_71BDD0 };   // thiscall(wd, v), ret 4
 template <class E> inline void wd_visit_properties_8360c0(E& e, u32 wd, u32 v) {
-    call_v(e, vfn(e, v, 4), v, {0u, 0xD09E20u});
+    call_v(e, vfn(e, v, 4), v, {0u, ::game::exe::var::text::gameUnit_D09E20});
     call_v(e, X_WD_VISIT_GAMEUNIT, wd, {v});
     call_v(e, vfn(e, v, 8), v, {});
-    call_v(e, vfn(e, v, 0xC), v, {0u, 0xD09E0Cu, 3u, (u32)e.r8(wd + 0x220)});
-    call_v(e, vfn(e, v, 0xC), v, {0u, 0xD09E00u, 3u, (u32)e.r8(wd + 0x221)});
-    call_v(e, vfn(e, v, 0xC), v, {0u, 0xD09DF0u, 3u, (u32)e.r8(wd + 0x222)});
-    call_v(e, vfn(e, v, 0xC), v, {0u, 0xD09DDCu, 3u, (u32)e.r8(wd + 0x223)});
-    call_v(e, vfn(e, v, 0xC), v, {0u, 0xD09DCCu, 4u, e.r32(wd + 0x238)});
-    call_v(e, vfn(e, v, 0xC), v, {0u, 0xD09DB8u, 3u, (u32)e.r8(wd + 0x23C)});
+    call_v(e, vfn(e, v, 0xC), v, {0u, ::game::exe::var::text::artilleryEnabled, 3u, (u32)e.r8(wd + 0x220)});
+    call_v(e, vfn(e, v, 0xC), v, {0u, ::game::exe::var::text::aaEnabled, 3u, (u32)e.r8(wd + 0x221)});
+    call_v(e, vfn(e, v, 0xC), v, {0u, ::game::exe::var::text::torpedoEnabled, 3u, (u32)e.r8(wd + 0x222)});
+    call_v(e, vfn(e, v, 0xC), v, {0u, ::game::exe::var::text::depthChargeEnabled, 3u, (u32)e.r8(wd + 0x223)});
+    call_v(e, vfn(e, v, 0xC), v, {0u, ::game::exe::var::text::fireTargetID, 4u, e.r32(wd + 0x238)});
+    call_v(e, vfn(e, v, 0xC), v, {0u, ::game::exe::var::text::fireTargetIsPrimary, 3u, (u32)e.r8(wd + 0x23C)});
 }
 
 // ------------------------------------------------------------------ 0x9B75E0 BSP_BotApproachLevelBomb_Construct (fn 152)
 // thiscall(o, pilot, a2; ret 8) -> eax = o. Dung cac state con (MoveTo, Follow x2, AttackRun) + bang ten.
 enum : u32 {
-    X_LB_APPROACH_CTOR_BASE = 0x9B44F0,     // thiscall(o, [pilot+50h], a2), ret 8
-    X_BOT_STATE_REGISTRY_CTOR = 0x411E20,   // thiscall(reg)
-    X_LB_MOVETO_CTOR = 0x9B6C10,            // thiscall(st, o, a2, f, f, f), ret 14h
-    X_BOT_STATE_FOLLOW_CTOR = 0x9C2980,     // thiscall(st, o, float), ret 8
-    X_LB_ATTACKRUN_CTOR = 0x9B49B0,         // thiscall(st, o), ret 4
-    X_LB_REGISTER_STATE_NAMES = 0x9B42D0,   // thiscall(o)
+    X_LB_APPROACH_CTOR_BASE = ::game::exe::fn::weapons::BSP_BotApproachLevelBomb_ConstructBase,     // thiscall(o, [pilot+50h], a2), ret 8
+    X_BOT_STATE_REGISTRY_CTOR = ::game::exe::fn::other::BSP_BotStateRegistry_Construct,   // thiscall(reg)
+    X_LB_MOVETO_CTOR = ::game::exe::fn::weapons::BSP_BotStateLevelBombMoveTo_Construct,            // thiscall(st, o, a2, f, f, f), ret 14h
+    X_BOT_STATE_FOLLOW_CTOR = ::game::exe::fn::other::BSP_BotStateFollow_Construct,     // thiscall(st, o, float), ret 8
+    X_LB_ATTACKRUN_CTOR = ::game::exe::fn::weapons::BSP_BotStateLevelBombAttackRun_Construct,         // thiscall(st, o), ret 4
+    X_LB_REGISTER_STATE_NAMES = ::game::exe::fn::weapons::BSP_BotTaskLevelBomb_RegisterStateNames,   // thiscall(o)
 };
 template <class E> inline u32 levelbomb_approach_ctor_9b75e0(E& e, u32 o, u32 pilot, u32 a2) {
     call_v(e, X_LB_APPROACH_CTOR_BASE, o, {e.r32(pilot + 0x50), a2});
     call_v(e, X_BOT_STATE_REGISTRY_CTOR, o + 0xDC, {});
     const float b4 = e.rf(o + 0xB4), b0 = e.rf(o + 0xB0);
     const float b0m = (float)((double)b0 - 100.0);
-    e.w32(o, 0xD20204);
-    e.w32(o + 0xDC, 0xD20200);
+    e.w32(o, ::game::exe::var::rdata::rdata_D20204);
+    e.w32(o + 0xDC, ::game::exe::var::rdata::rdata_D20200);
     call_v(e, X_LB_MOVETO_CTOR, o + 0xF0, {o, a2, bitsf(b0m), bitsf(b0), bitsf(b4)});
     call_v(e, X_BOT_STATE_FOLLOW_CTOR, o + 0x13C, {o, bitsf(100.0f)});
     call_v(e, X_LB_ATTACKRUN_CTOR, o + 0x1D4, {o});
     e.w32(o + 0x200, o);
     for (u32 off : {0x208u, 0x20Cu, 0x210u, 0x204u}) e.w32(o + off, 0);
-    e.w32(o + 0x1FC, 0xD2015C);
+    e.w32(o + 0x1FC, ::game::exe::var::rdata::rdata_D2015C);
     e.w8(o + 0x215, 0);
     e.w8(o + 0x214, 0);
     const u32 f = o + 0x218;
     call_v(e, X_BOT_STATE_FOLLOW_CTOR, f, {o, bitsf(100.0f)});
-    e.w32(f, 0xD201A0);
+    e.w32(f, ::game::exe::var::rdata::rdata_D201A0);
     e.w8(f + 0xA0, 0);
     e.wf(f + 0x98, -1.0f);
     e.w32(o + 0x2C0, o);
     for (u32 off : {0x2C8u, 0x2CCu, 0x2D0u, 0x2C4u}) e.w32(o + off, 0);
-    e.w32(o + 0x2BC, 0xD20140);
+    e.w32(o + 0x2BC, ::game::exe::var::rdata::rdata_D20140);
     e.w32(o + 0x2E4, o);
     for (u32 off : {0x2ECu, 0x2F0u, 0x2F4u, 0x2E8u}) e.w32(o + off, 0);
-    e.w32(o + 0x2E0, 0xD2011C);
+    e.w32(o + 0x2E0, ::game::exe::var::rdata::rdata_D2011C);
     const float r = e.rf(e.r32(e.r32(o + 0x2E4) + 8) + 0x268);
     e.wf(o + 0x2F8, r + r);
     call_v(e, X_LB_REGISTER_STATE_NAMES, o, {});
@@ -208,7 +208,7 @@ template <class E> inline u32 levelbomb_approach_ctor_9b75e0(E& e, u32 o, u32 pi
 // tau mat: -(int)[[538h]+570h] >= torp.y -> 0. Phan con lai (dy = 0): L = |d|, s = L / toc do ([[314h]+E4h]),
 // tol = interp(2 -> 80 do, 6 -> 45 do; s); lech = SubWrapped(wrap([torp+46Ch]), wrap(CompassHeading(d)));
 // tol > lech -> 1; nguoc lai de doa khi L < 0.5 * [[538h]+A0h].
-enum : u32 { X_WRAP_ANGLE = 0x605070 };
+enum : u32 { X_WRAP_ANGLE = ::game::exe::fn::other::BSP_Math_WrapAngleInPlace_Provisional };
 template <class E> inline u8 ship_torpedo_threatens_8173e0(E& e, u32 ship, u32 t) {
     if (t == 0 || e.r8(t + 0x5D) != 0) return 0;
     if (0.0f >= e.rf(t + 0x488)) return 0;
@@ -272,9 +272,9 @@ template <class E> inline float hit_profile_eval_838530(E& e, u32 p, float x, fl
 // 0x955630(pose 0, tgt = huong * range, org F87574h, toc do [rec+50h]) -> yaw = -yaw. Cuoi: CanReachAngles
 // (yaw +- 3 do, pitch) ca hai.
 enum : u32 {
-    X_TG_CAN_REACH_ANGLES = 0x85A8B0,     // da port (fn 42) - goi qua exe
-    G_E0B588 = 0xE0B588,
-    G_ORIGIN_F87574 = 0xF87574,
+    X_TG_CAN_REACH_ANGLES = ::game::exe::fn::weapons::BSP_TurningGun_CanReachAngles,     // da port (fn 42) - goi qua exe
+    G_E0B588 = ::game::exe::var::torpedoYawSearch,
+    G_ORIGIN_F87574 = ::game::exe::var::nowhere,
 };
 template <class E> inline u8 gun_can_bear_at_range_85b7d0(E& e, u32 gun, u32 rec, float heading, float range) {
     const u32 cls = e.r32(gun + 0x3F4);
@@ -311,11 +311,11 @@ template <class E> inline u8 gun_can_bear_at_range_85b7d0(E& e, u32 gun, u32 rec
 
 // ------------------------------------------------------------------ 0x9C70A0 BSP_BotTaskDiveBomb_DestructApproachBlock (fn 156)
 enum : u32 {
-    X_LAND_SHARED_STATE_DESTROY = 0x7B45F0,
-    X_FOLLOW_OBSERVER_MEMBER_DESTROY = 0x6CDD70,
-    X_LAND_MOVETO_STATE_DESTROY = 0x7B65E0,
-    X_BOT_STATE_REGISTRY_DESTROY = 0x4116D0,
-    X_CALLBACK_OWNER_DESTROY = 0x695870,
+    X_LAND_SHARED_STATE_DESTROY = ::game::exe::fn::other::BSP_LandSharedState_Destroy,
+    X_FOLLOW_OBSERVER_MEMBER_DESTROY = ::game::exe::fn::followObserverMember::destroy,
+    X_LAND_MOVETO_STATE_DESTROY = ::game::exe::fn::other::BSP_LandMoveToState_Destroy,
+    X_BOT_STATE_REGISTRY_DESTROY = ::game::exe::fn::other::BSP_BotStateRegistry_Destroy,
+    X_CALLBACK_OWNER_DESTROY = ::game::exe::fn::observer::end,
 };
 template <class E> inline void divebomb_destruct_approach_9c70a0(E& e, u32 o) {
     for (u32 off : {0x3C4u, 0x3A4u, 0x380u, 0x35Cu, 0x33Cu, 0x30Cu}) call_v(e, X_LAND_SHARED_STATE_DESTROY, o + off, {});
@@ -337,11 +337,11 @@ template <class E> inline void divebomb_destruct_approach_9c70a0(E& e, u32 o) {
 // Don vi [[scr+20h]+14h] vt5C(1Ch): ngoai tam ([+7D0h], doi ban 0x5457C0) / tia 0x98ADD0 trung chinh no -> 2.
 // Cuoi: cua so ban 0x7F60A0 tren slot [[unit+538h]+94h][gun+38Ch]; lech pitch/yaw > 3 do (mode 5) / 5 do -> 3 : 4.
 enum : u32 {
-    X_GUN_IS_OPERATIONAL_X = 0x729F10,          // da port (fn 12) - goi qua exe
-    X_GUN_ANY_BARREL_TIMER_BELOW = 0x729A40,    // thiscall(gun) -> al
-    X_POSE_WORLD_POS_REFRESHED = 0x427EB0,      // thiscall(ent) -> eax = ent+FCh (refresh neu can)
-    X_SPATIAL_INDEX_GET = 0x42E630,             // cdecl() -> eax
-    X_SPATIAL_QUERY_SEGMENT = 0x98ADD0,         // thiscall(idx, V3* a, V3* b, x, HitRecord*, 0), ret 14h -> al
+    X_GUN_IS_OPERATIONAL_X = ::game::exe::fn::gun::isOperational,          // da port (fn 12) - goi qua exe
+    X_GUN_ANY_BARREL_TIMER_BELOW = ::game::exe::fn::weapons::BSP_Gun_AnyBarrelTimerBelowThreshold,    // thiscall(gun) -> al
+    X_POSE_WORLD_POS_REFRESHED = ::game::exe::fn::entity::worldPosition,      // thiscall(ent) -> eax = ent+FCh (refresh neu can)
+    X_SPATIAL_INDEX_GET = ::game::exe::fn::hit::space,             // cdecl() -> eax
+    X_SPATIAL_QUERY_SEGMENT = ::game::exe::fn::hit::lineThroughTree,         // thiscall(idx, V3* a, V3* b, x, HitRecord*, 0), ret 14h -> al
 };
 template <class R, class E>
 inline u32 hud_gun_sight_status_t(E& e, u32 scr, u32 unit, u32 gun, u32 mode, u32 p4, float pitch, float yaw) {
@@ -444,15 +444,15 @@ inline u32 hud_gun_sight_status_547480(E& e, u32 scr, u32 unit, u32 gun, u32 mod
 // thai, 0, 1.0). Chi so o duoc day vao vector tam A (slot [p+0Eh] != 0) / B. Thua -> vt34(0). Xep A, B thanh cung tron
 // (0.2094 rad/o) quanh ([48h], [4Ch]). Vector tam dung dung push_back exe 0x442190 + free (local cua ham).
 enum : u32 {
-    X_GUI_WIDGET_CLONE_SUBTREE = 0xAAB4C0,   // thiscall(w, 0), ret 4 -> eax
-    X_PTRARRAY_RESERVE_E4 = 0x545CB0,        // thiscall(arr, n), ret 4
-    X_PTRARRAY_RESERVE_F0 = 0x545D10,        // thiscall(arr, n), ret 4
-    X_GUN_ANY_BARREL_READY_X = 0x727D30,     // da port (fn 16) - goi qua exe
-    X_GUN_INDEX_READIEST_BARREL = 0x727C30,  // thiscall(gun) -> eax
-    X_GUI_WIDGET_SET_QUAD_FLOATS = 0xABE6E0, // thiscall(w, f, f, f, f), ret 10h
-    X_HUD_GUN_SIGHT_STATUS = 0x547480,       // da port (fn 157) - goi qua exe
-    X_VECU32_PUSH_BACK = 0x442190,           // thiscall(vec, u32*), ret 4
-    X_GUI_WIDGET_SET_LOCAL_POS_BOUNDS = 0xAA7DC0,  // thiscall(w, V3*), ret 4
+    X_GUI_WIDGET_CLONE_SUBTREE = ::game::exe::fn::widget::clone,   // thiscall(w, 0), ret 4 -> eax
+    X_PTRARRAY_RESERVE_E4 = ::game::exe::fn::other::TMPL_PtrArray_Reserve_00545cb0,        // thiscall(arr, n), ret 4
+    X_PTRARRAY_RESERVE_F0 = ::game::exe::fn::other::TMPL_PtrArray_Reserve_00545d10,        // thiscall(arr, n), ret 4
+    X_GUN_ANY_BARREL_READY_X = ::game::exe::fn::gun::anyBarrelReadyWithin,     // da port (fn 16) - goi qua exe
+    X_GUN_INDEX_READIEST_BARREL = ::game::exe::fn::weapons::BSP_Gun_IndexOfReadiestBarrel,  // thiscall(gun) -> eax
+    X_GUI_WIDGET_SET_QUAD_FLOATS = ::game::exe::fn::hud::BSP_GuiWidget_SetQuadFloats, // thiscall(w, f, f, f, f), ret 10h
+    X_HUD_GUN_SIGHT_STATUS = ::game::exe::fn::weapons::BSP_HudWeaponGroup_GunSightStatus,       // da port (fn 157) - goi qua exe
+    X_VECU32_PUSH_BACK = ::game::exe::fn::other::fn_442190,           // thiscall(vec, u32*), ret 4
+    X_GUI_WIDGET_SET_LOCAL_POS_BOUNDS = ::game::exe::fn::widget::setLocalPlace,  // thiscall(w, V3*), ret 4
 };
 template <class E> inline void hud_ptrarray_push(E& e, u32 arr, u32 reserve_fn, u32 w) {
     const u32 cap = e.r32(arr + 8);
@@ -641,9 +641,9 @@ template <class E> inline u32 looped_fx_tree_lower_bound_731c10(E& e, u32 tree, 
 // thiscall(eff, gun; ret 4): xoa gun khoi map [eff+3Ch] (0x4414B0 erase); map rong ([eff+44h] == 0) -> dung effect
 // lap [eff+38h] (StopChildren, byte +9 = 1, AdoptWithoutRetain(0)).
 enum : u32 {
-    X_LOOPED_FX_TREE_ERASE = 0x4414B0,       // thiscall(tree, out*, tree, node), ret 0Ch
-    X_POINTFX_STOP_CHILDREN = 0x867B10,      // thiscall(fx)
-    X_EFFECT_REF_ADOPT_NO_RETAIN = 0x484620, // thiscall(slot, p), ret 4
+    X_LOOPED_FX_TREE_ERASE = ::game::exe::fn::other::fn_4414B0,       // thiscall(tree, out*, tree, node), ret 0Ch
+    X_POINTFX_STOP_CHILDREN = ::game::exe::fn::pointEffect::stopAllParts,      // thiscall(fx)
+    X_EFFECT_REF_ADOPT_NO_RETAIN = ::game::exe::fn::other::BSP_EffectReference_AdoptWithoutRetain, // thiscall(slot, p), ret 4
 };
 template <class E> inline void gun_stop_looped_effect_731ef0(E& e, u32 eff, u32 gun) {
     const u32 tree = eff + 0x3C;
@@ -762,9 +762,9 @@ template <class E> inline void plane_set_gunfire_effect_956ee0(E& e, u32 p, u32 
 // thiscall(p, bool on; ret 4): 0x956EE0(on); bat + danh sach [A30h] (so [A34h]) rong -> moi nong (lop [538h]: so
 // [23Ch], ma tran [238h] + 40h*i, effect [234h]) tao effect diem duoi node [4A4h], them vao danh sach (0x74D780);
 // tat -> tu cuoi: StopChildren, +9 = 1, nha RefPtr, [A34h]--.
-enum : u32 { X_LIVE_FX_REFS_APPEND = 0x74D780 };   // thiscall(list, src*), ret 4
+enum : u32 { X_LIVE_FX_REFS_APPEND = ::game::exe::fn::planes::appendEffect };   // thiscall(list, src*), ret 4
 template <class E> inline void plane_set_gunfire_effects_7ca5f0(E& e, u32 p, u32 on) {
-    call_v(e, 0x956EE0, p, {on});
+    call_v(e, ::game::exe::fn::weapons::BSP_Plane_SetGunFireEffect, p, {on});
     if ((on & 0xFF) != 0) {
         if (e.r32(p + 0xA34) != 0) return;
         u32 m = e.r32(p + 0x538);
@@ -803,9 +803,9 @@ template <class E> inline void plane_set_gunfire_effects_7ca5f0(E& e, u32 p, u32
 // xuong. Dong ho <= 0: cap nhat diem mat = vi tri don vi + do cao mat (GlobalConfig +94h, cong cot buom [m+50h] /
 // [m+A8h]), dong ho = 0.5. Trong xuong -> 0. Tia 0x904400(mask 44h) tu diem mat toi (x,y,z): trung xa hon 25 m -> 0.
 enum : u32 {
-    X_SHIP_IN_SHIPYARD_HANGAR = 0x81DE10,   // thiscall(u) -> al
-    X_VECTOR48_IS_NON_EMPTY = 0x862C00,     // thiscall(v) -> al
-    X_WORLD_RAYCAST_904400 = 0x904400,      // thiscall(world, mask, V3* a, V3* b, HitRecord*, 0), ret 14h -> al
+    X_SHIP_IN_SHIPYARD_HANGAR = ::game::exe::fn::ai::ship_in_shipyard_hangar,   // thiscall(u) -> al
+    X_VECTOR48_IS_NON_EMPTY = ::game::exe::fn::sight::hasPoints,     // thiscall(v) -> al
+    X_WORLD_RAYCAST_904400 = ::game::exe::fn::hit::firstInWorld,      // thiscall(world, mask, V3* a, V3* b, HitRecord*, 0), ret 14h -> al
 };
 template <class R, class E> inline u8 gunnery_trace_los_t(E& e, u32 rec, float x, float y, float z) {
     const u32 u = e.r32(rec);
@@ -863,12 +863,12 @@ template <class E> inline u8 gunnery_trace_los_864680(E& e, u32 rec, float x, fl
 // thiscall(cls, lua; ret 4): ShipClass_ReadLuaFields; Turbo{Time 10, Strength 3, RechargingTime 10} -> [808h..810h];
 // [560h..56Ch] = tuning[14h], [570h] = tuning[10h] (GameSettings -> ShipTuningBlock).
 enum : u32 {
-    X_SHIPCLASS_READ_LUA_FIELDS = 0x831840,   // thiscall(cls, lua), ret 4
-    X_LUA_OBJECT_GET_BY_NAME = 0xB67800,      // thiscall(lua, out*, name), ret 8 -> eax
-    X_LUA_REF_GET_FLOAT_OR_DEFAULT = 0xB66330,// thiscall(ref, float), ret 4 -> st0
-    X_LUA_OBJECT_DESTRUCT = 0xB67700,         // thiscall(obj)
-    X_GAME_SETTINGS_GET = 0x424C40,           // () -> eax
-    X_SHIP_TUNING_BLOCK = 0x837DE0,           // thiscall(settings) -> eax
+    X_SHIPCLASS_READ_LUA_FIELDS = ::game::exe::fn::ships::BSP_ShipClass_ReadLuaFields,   // thiscall(cls, lua), ret 4
+    X_LUA_OBJECT_GET_BY_NAME = ::game::exe::fn::lua::byName,      // thiscall(lua, out*, name), ret 8 -> eax
+    X_LUA_REF_GET_FLOAT_OR_DEFAULT = ::game::exe::fn::luaReference::getFloatOrDefault,// thiscall(ref, float), ret 4 -> st0
+    X_LUA_OBJECT_DESTRUCT = ::game::exe::fn::lua::end,         // thiscall(obj)
+    X_GAME_SETTINGS_GET = ::game::exe::fn::settings::get,           // () -> eax
+    X_SHIP_TUNING_BLOCK = ::game::exe::fn::ships::BSP_GameplaySettings_GetShipTuningBlock,           // thiscall(settings) -> eax
 };
 template <class E> inline float lua_read_float_named(E& e, u32 lua, u32 name, float def) {
     const u32 mk = e.local_mark();
@@ -881,9 +881,9 @@ template <class E> inline float lua_read_float_named(E& e, u32 lua, u32 name, fl
 }
 template <class E> inline void torpedo_boat_class_read_lua_857f40(E& e, u32 cls, u32 lua) {
     call_v(e, X_SHIPCLASS_READ_LUA_FIELDS, cls, {lua});
-    e.wf(cls + 0x808, lua_read_float_named(e, lua, 0xD061F0, 10.0f));   // "TurboTime"
-    e.wf(cls + 0x80C, lua_read_float_named(e, lua, 0xD061CC, 3.0f));    // "TurboStrength"
-    e.wf(cls + 0x810, lua_read_float_named(e, lua, 0xD061DC, 10.0f));   // "TurboRechargingTime"
+    e.wf(cls + 0x808, lua_read_float_named(e, lua, ::game::exe::var::text::TurboTime, 10.0f));   // "TurboTime"
+    e.wf(cls + 0x80C, lua_read_float_named(e, lua, ::game::exe::var::text::TurboStrength, 3.0f));    // "TurboStrength"
+    e.wf(cls + 0x810, lua_read_float_named(e, lua, ::game::exe::var::text::TurboRechargingTime, 10.0f));   // "TurboRechargingTime"
     const u32 b = call_i(e, X_SHIP_TUNING_BLOCK, call_i(e, X_GAME_SETTINGS_GET, 0, {}), {});
     const u32 v = e.r32(b + 0x14);
     for (u32 off : {0x56Cu, 0x568u, 0x564u, 0x560u}) e.w32(cls + off, v);
@@ -895,8 +895,8 @@ template <class E> inline void torpedo_boat_class_read_lua_857f40(E& e, u32 cls,
 // thiscall(tree, out*, it_first{tree, node}, it_last{tree, node}; ret 14h) -> eax = out. begin..end -> xoa ca cay
 // (0x4D16C0 + reset head); nguoc lai xoa tung node (0x4D11D0) sau khi tang iterator (successor, nil = byte +25h).
 enum : u32 {
-    X_TREE28_DESTROY_SUBTREE = 0x4D16C0,   // thiscall(tree, node), ret 4
-    X_TREE28_ERASE_ITER = 0x4D11D0,        // thiscall(tree, out*, it.tree, it.node), ret 0Ch
+    X_TREE28_DESTROY_SUBTREE = ::game::exe::fn::weapons::STL_GameStringPayloadTree_DestroySubtree_N28,   // thiscall(tree, node), ret 4
+    X_TREE28_ERASE_ITER = ::game::exe::fn::other::STL_Tree_EraseIter_IntKey_N28_004d11d0,        // thiscall(tree, out*, it.tree, it.node), ret 0Ch
 };
 template <class E> inline u32 tree28_successor(E& e, u32 n) {
     // 0x4BF830 (node nil -> _invalid_parameter: khong xay ra trong vong xoa).
@@ -944,14 +944,14 @@ template <class E> inline u32 tree28_erase_range_4d41a0(E& e, u32 tree, u32 out,
 // thiscall(o, pilot, a2; ret 8) -> eax = o. Bao gom manh 0x9C3F5D (dive_bomb_approach_ctor_class_desc_load, khong phai
 // dau ham - khong co site rieng). Tham so cao do/toc do lay tu GameTuning (0x42E740) + RNG (0xBD2F10 kenh 1).
 enum : u32 {
-    X_GAME_TUNING_GET = 0x42E740,           // () -> eax
-    X_BOT_APPROACH_SPEEDREF_CTOR = 0x9F9CE0, // thiscall(o, pilot, float), ret 8
-    X_BOT_APPROACH_TARGETREF_CTOR = 0x9FB200,// thiscall(ref, a2), ret 4
-    X_DIVEBOMB_REDRAW_AIM_ERROR = 0x9C3DA0,  // thiscall(o)
+    X_GAME_TUNING_GET = ::game::exe::fn::settings::tuning,           // () -> eax
+    X_BOT_APPROACH_SPEEDREF_CTOR = ::game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference, // thiscall(o, pilot, float), ret 8
+    X_BOT_APPROACH_TARGETREF_CTOR = ::game::exe::fn::ai::BSP_BotApproachTargetRef_Construct,// thiscall(ref, a2), ret 4
+    X_DIVEBOMB_REDRAW_AIM_ERROR = ::game::exe::fn::render::BSP_BotTaskDiveBombApproach_RedrawAimError,  // thiscall(o)
 };
 template <class R, class E> inline u32 divebomb_approach_ctor_t(E& e, u32 o, u32 pilot, u32 a2) {
     call_v(e, X_BOT_APPROACH_SPEEDREF_CTOR, o, {pilot, e.r32(call_i(e, X_GAME_TUNING_GET, 0, {}) + 0x4D8)});
-    e.w32(o, 0xD20C48);
+    e.w32(o, ::game::exe::var::rdata::rdata_D20C48);
     e.w32(o + 0x2C, 0);
     call_v(e, X_BOT_APPROACH_TARGETREF_CTOR, o + 0x30, {a2});
     e.wf(o + 0xA4, (float)((double)e.rf(e.r32(o + 8) + 0x188) * 0.949999988079071));
@@ -992,8 +992,8 @@ template <class E> inline u32 divebomb_approach_ctor_9c3ea0(E& e, u32 o, u32 pil
 // thiscall(scr, unit; ret 4) -> eax: duyet map icon [scr+4F4h] (head [4F8h], nil byte +15h, gia tri +10h): don vi
 // [val+4] la xuong (vt5C(46h) -> 0x845750) / san bay (vt5C(45h) -> 0x6D2730) chua unit -> val; khong -> 0.
 enum : u32 {
-    X_SHIPYARD_FIRST_LIVE_HANGAR_OBJ = 0x845750,   // thiscall(u) -> eax
-    X_AIRFIELD_FIND_USABLE_HANGAR_OBJ = 0x6D2730,  // thiscall(u) -> eax
+    X_SHIPYARD_FIRST_LIVE_HANGAR_OBJ = ::game::exe::fn::shipyard::firstLiveHangarObject,   // thiscall(u) -> eax
+    X_AIRFIELD_FIND_USABLE_HANGAR_OBJ = ::game::exe::fn::planes::BSP_AirField_FindUsableHangarObject,  // thiscall(u) -> eax
 };
 template <class E> inline u32 tree_successor_nil(E& e, u32 n, u32 nil) {
     u32 r = e.r32(n + 8);
@@ -1027,9 +1027,9 @@ template <class E> inline u32 hud_map_find_icon_carrying_5a1220(E& e, u32 scr, u
 
 // ------------------------------------------------------------------ 0x8FD370 read_ArtilleryGunnerBot_parameters (fn 171)
 // thiscall(o, lua, idx; ret 8): ban ghi o + 1Ch*idx, [+0Ch..+24h] = 7 so Lua (0xB66270 GetNumber).
-enum : u32 { X_LUA_OBJECT_GET_NUMBER = 0xB66270 };   // thiscall(obj) -> st0
+enum : u32 { X_LUA_OBJECT_GET_NUMBER = ::game::exe::fn::scriptArgs::toNumber };   // thiscall(obj) -> st0
 template <class E> inline void artillery_bot_read_params_8fd370(E& e, u32 o, u32 lua, u32 idx) {
-    static const u32 names[7] = {0xD17FE8, 0xD059BC, 0xD17FD0, 0xD17E90, 0xD17E7C, 0xD17E6C, 0xD17E5C};
+    static constexpr u32 names[7] = {::game::exe::var::text::MaxAngleError, ::game::exe::var::text::Power, ::game::exe::var::text::TargetPointRefreshTime, ::game::exe::var::text::SectionTargetChance, ::game::exe::var::text::EngineRoomWeight, ::game::exe::var::text::MagazineWeight, ::game::exe::var::text::FueltankWeight};
     const u32 rec = o + idx * 0x1C;
     for (u32 i = 0; i < 7; ++i) {
         const u32 mk = e.local_mark();
@@ -1046,8 +1046,8 @@ template <class E> inline void artillery_bot_read_params_8fd370(E& e, u32 o, u32
 // heading hien tai), +-30 do); tranh k = -o1.x * o2.y * o2.z nguoc dau lech -> lech += k * 40 do; [st+1Ch] =
 // AddWrapped(heading, lech).
 enum : u32 {
-    X_BOT_FLY_TO_POINT_HEADING = 0x9FD570,   // thiscall(st, V3*, pilot, float, p, float, float), ret 18h -> st0
-    X_BOT_NEARFIELD_AVOID_PROBE = 0x7F0280,  // thiscall(x, pilot, V3* r, V3* o1, V3* o2, V3* v, 1), ret 18h
+    X_BOT_FLY_TO_POINT_HEADING = ::game::exe::fn::ai::BSP_Bot_FlyToPointHeading,   // thiscall(st, V3*, pilot, float, p, float, float), ret 18h -> st0
+    X_BOT_NEARFIELD_AVOID_PROBE = ::game::exe::fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe,  // thiscall(x, pilot, V3* r, V3* o1, V3* o2, V3* v, 1), ret 18h
 };
 template <class R, class E> inline void divebomb_goaway_turn_heading_t(E& e, u32 st) {
     const u32 task = e.r32(st + 4);
@@ -1085,7 +1085,7 @@ template <class E> inline void divebomb_goaway_turn_heading_9c47d0(E& e, u32 st)
 // thiscall(gp): moi node list [gp+1Ch] (head [20h]) -> 0x443490(ecx=[[node+8]+6Ch], dl=0); roi xoa khoi mang cung
 // ([3Ch] begin, [40h] so, phan tu 14h) cac cung co byte[0]==0 va (hi - lo) < 0.5 do (so sanh voi hang double).
 // Vong cuoi cua exe chi doc byte co (khong ghi) -> bo.
-enum : u32 { X_DEVICE_CLASS_RESOLVE_ACTIVATE = 0x443490 };   // fastcall(ecx=cls, dl=flag)
+enum : u32 { X_DEVICE_CLASS_RESOLVE_ACTIVATE = ::game::exe::fn::gun::loadedClass };   // fastcall(ecx=cls, dl=flag)
 template <class R, class E> inline void gunplat_activate_prune_t(E& e, u32 gp) {
     const u32 head = e.r32(gp + 0x20);
     for (u32 n = e.r32(head); n != head; n = e.r32(n))

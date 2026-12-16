@@ -146,18 +146,18 @@ void PostprocessPairs_Resize(PostprocessPairs* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xB5B880, "lanec_render", "ShaderConstant_GetRegisterCount", GAME_MEMBER(ShaderConstant_GetRegisterCount)},
-    {0xB5E5E0, "lanec_render", "MaterialPassBase_IgnoreEntry", GAME_STDCALL(MaterialPassBase_IgnoreEntry)},
-    {0xB5E810, "lanec_render", "VertexShader_SaveBytecodeAndRelease", GAME_MEMBER(VertexShader_SaveBytecodeAndRelease)},
-    {0xB5FCE0, "lanec_render", "OcclusionQuery_GetCachedSamples", GAME_MEMBER(OcclusionQuery_GetCachedSamples)},
-    {0xB5FD50, "lanec_render", "NativeTaggedB5_NoOp_B5FD50", GAME_STDCALL(NativeTaggedB5_NoOp_B5FD50)},
-    {0xB5FD60, "lanec_render", "NativeTaggedB5_NoOp_B5FD60", GAME_STDCALL(NativeTaggedB5_NoOp_B5FD60)},
-    {0xB60020, "lanec_render", "HardwareVertexLayoutPool_FreeTableUnwind", GAME_MEMBER(HardwareVertexLayoutPool_FreeTableUnwind)},
-    {0xB61F90, "lanec_render", "VertexDeclarationCache_SetElement", GAME_MEMBER(VertexDeclarationCache_SetElement)},
-    {0xB669C0, "lanec_render", "LuaStateOwner_Panic", GAME_MEMBER(LuaStateOwner_Panic)},
-    {0xB6C3E0, "lanec_render", "sub_B6C3E0", enter_B6C3E0},
-    {0xB75E70, "lanec_render", "Optimized3dNodeAnimator_GetRuntimeTypeId", GAME_STDCALL(Optimized3dNodeAnimator_GetRuntimeTypeId)},
-    {0xB76B50, "lanec_render", "PostprocessPairs_Resize", GAME_MEMBER(PostprocessPairs_Resize)},
+    {EXE_ROW(fn::render::ShaderConstant_GetRegisterCount), "lanec_render", "ShaderConstant_GetRegisterCount", GAME_MEMBER(ShaderConstant_GetRegisterCount)},
+    {EXE_ROW(fn::render::MaterialPassBase_IgnoreEntry), "lanec_render", "MaterialPassBase_IgnoreEntry", GAME_STDCALL(MaterialPassBase_IgnoreEntry)},
+    {EXE_ROW(fn::render::BSP_VertexShader_SaveBytecodeAndRelease), "lanec_render", "VertexShader_SaveBytecodeAndRelease", GAME_MEMBER(VertexShader_SaveBytecodeAndRelease)},
+    {EXE_ROW(fn::render::OcclusionQuery_GetCachedSamples), "lanec_render", "OcclusionQuery_GetCachedSamples", GAME_MEMBER(OcclusionQuery_GetCachedSamples)},
+    {EXE_ROW(fn::render::NativeTaggedB5_NoOp_B5FD50), "lanec_render", "NativeTaggedB5_NoOp_B5FD50", GAME_STDCALL(NativeTaggedB5_NoOp_B5FD50)},
+    {EXE_ROW(fn::render::NativeTaggedB5_NoOp_B5FD60), "lanec_render", "NativeTaggedB5_NoOp_B5FD60", GAME_STDCALL(NativeTaggedB5_NoOp_B5FD60)},
+    {EXE_ROW(fn::render::HardwareVertexLayoutPool_FreeTableUnwind), "lanec_render", "HardwareVertexLayoutPool_FreeTableUnwind", GAME_MEMBER(HardwareVertexLayoutPool_FreeTableUnwind)},
+    {EXE_ROW(fn::render::VertexDeclarationCache_SetElement), "lanec_render", "VertexDeclarationCache_SetElement", GAME_MEMBER(VertexDeclarationCache_SetElement)},
+    {EXE_ROW(fn::render::LuaStateOwner_Panic), "lanec_render", "LuaStateOwner_Panic", GAME_MEMBER(LuaStateOwner_Panic)},
+    {s32(game::exe::fn::shared::fn_B6C3E0), "lanec_render", "sub_B6C3E0", enter_B6C3E0},
+    {EXE_ROW(fn::render::Optimized3dNodeAnimator_GetRuntimeTypeId), "lanec_render", "Optimized3dNodeAnimator_GetRuntimeTypeId", GAME_STDCALL(Optimized3dNodeAnimator_GetRuntimeTypeId)},
+    {EXE_ROW(fn::render::PostprocessPairs_Resize), "lanec_render", "PostprocessPairs_Resize", GAME_MEMBER(PostprocessPairs_Resize)},
 };
 const bool installed = install(rows);
 }  // namespace

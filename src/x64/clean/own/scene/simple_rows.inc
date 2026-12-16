@@ -1,3 +1,4 @@
+#include "../exe/addresses.h"
 // simple_rows.inc - functions that exist once per class in the exe and differ only in addresses (bodies: simple_functions.cpp)
 // a std::vector of the game has grown past 4 GB
 TOO_LONG(0x41F870)
@@ -130,50 +131,50 @@ DELETE_WITH(0xBE25C0, 0xBE1F60)  // NativeVfsManager_ScalarDeletingDestructor
 DELETE_WITH(0xBE8090, 0xBE7BF0)  // FileStore_ScalarDeletingDestructor
 DELETE_WITH(0xBF1240, 0xBF11C0)  // Substream_ScalarDeletingDestructor
 // makes the only object of a parser class: where it is kept, table, second table
-PARSER(0x716FE0, 0xE19BD0, 0xCFD800, 0xCFD7FC)  // GeomMeshResourceParser_GetSingleton
-PARSER(0x717180, 0xE19B84, 0xCFD820, 0xCFD81C)  // NoteResourceParser_GetSingleton
-PARSER(0x717320, 0xE19B88, 0xCFD840, 0xCFD83C)  // AuxResourceParser_GetSingleton
-PARSER(0x736B60, 0x10904D4, 0xCFEA20, 0xCFEA1C)  // MpakProviderFactory_GetSingleton
-PARSER(0x736DD0, 0x1090298, 0xCFEA38, 0xCFEA34)  // AnimationChannelsParser_GetSingleton
-PARSER(0x736EA0, 0x109029C, 0xCFEA48, 0xCFEA44)  // BoneParser_GetSingleton
-PARSER(0xB7E100, 0x109033C, 0xD63088, 0xD63084)  // GroupParamsParser_GetSingleton
-PARSER(0xB7E1D0, 0x109047C, 0xD63098, 0xD63094)  // MeshParser_GetSingleton
-PARSER(0xB7E2A0, 0x1090480, 0xD630A8, 0xD630A4)  // SkinedMeshParser_GetSingleton
-PARSER(0xB7E370, 0x1090484, 0xD630B8, 0xD630B4)  // MatrixIndexedMeshParser_GetSingleton
-PARSER(0xB7E530, 0x109043C, 0xD630D8, 0xD630D4)  // SkinedMeshAnimationParser_GetSingleton
-PARSER(0xBED990, 0x109DBE8, 0xD68CFC, 0xD68CF8)  // PhysicalDirectoryFactory_Get
+PARSER(0x716FE0, ::game::exe::var::geomMeshResourceParser::keptAt, ::game::exe::vtable::GeomMeshResourceParser, ::game::exe::vtable::GeomMeshResourceParserSingleton)  // GeomMeshResourceParser_GetSingleton
+PARSER(0x717180, ::game::exe::var::noteResourceParser::keptAt, ::game::exe::vtable::NoteResourceParser, ::game::exe::vtable::NoteResourceParserSingleton)  // NoteResourceParser_GetSingleton
+PARSER(0x717320, ::game::exe::var::auxResourceParser::keptAt, ::game::exe::vtable::AuxResourceParser, ::game::exe::vtable::AuxResourceParserSingleton)  // AuxResourceParser_GetSingleton
+PARSER(0x736B60, ::game::exe::var::mpakProviderFactory::keptAt, ::game::exe::vtable::MpakProviderFactory, ::game::exe::vtable::MpakProviderFactorySingleton)  // MpakProviderFactory_GetSingleton
+PARSER(0x736DD0, ::game::exe::var::animationChannelsParser::keptAt, ::game::exe::vtable::AnimationChannelsParser, ::game::exe::vtable::AnimationChannelsParserSingleton)  // AnimationChannelsParser_GetSingleton
+PARSER(0x736EA0, ::game::exe::var::boneParser::keptAt, ::game::exe::vtable::BoneParser, ::game::exe::vtable::BoneParserSingleton)  // BoneParser_GetSingleton
+PARSER(0xB7E100, ::game::exe::var::groupParamsParser::keptAt, ::game::exe::vtable::GroupParamsParser, ::game::exe::vtable::GroupParamsParserSingleton)  // GroupParamsParser_GetSingleton
+PARSER(0xB7E1D0, ::game::exe::var::meshParser::keptAt, ::game::exe::vtable::MeshParser, ::game::exe::vtable::MeshParserSingleton)  // MeshParser_GetSingleton
+PARSER(0xB7E2A0, ::game::exe::var::skinedMeshParser::keptAt, ::game::exe::vtable::SkinedMeshParser, ::game::exe::vtable::SkinedMeshParserSingleton)  // SkinedMeshParser_GetSingleton
+PARSER(0xB7E370, ::game::exe::var::matrixIndexedMeshParser::keptAt, ::game::exe::vtable::MatrixIndexedMeshParser, ::game::exe::vtable::MatrixIndexedMeshParserSingleton)  // MatrixIndexedMeshParser_GetSingleton
+PARSER(0xB7E530, ::game::exe::var::skinedMeshAnimationParser::keptAt, ::game::exe::vtable::SkinedMeshAnimationParser, ::game::exe::vtable::SkinedMeshAnimationParserSingleton)  // SkinedMeshAnimationParser_GetSingleton
+PARSER(0xBED990, ::game::exe::var::physicalDirectoryFactory::keptAt, ::game::exe::vtable::PhysicalDirectoryFactory, ::game::exe::vtable::PhysicalDirectoryFactorySingleton)  // PhysicalDirectoryFactory_Get
 // ends a one-of-a-kind object without content: where it is kept
-DELETE_SINGLETON(0x418110, 0xE17620)
-DELETE_SINGLETON(0x42D4B0, 0xF8A0D8)  // SpatialIndex_DeletingDtor
-DELETE_SINGLETON(0x470E00, 0xE18688)
-DELETE_SINGLETON(0x47A150, 0xE186DC)
-DELETE_SINGLETON(0x480B40, 0xF87544)
-DELETE_SINGLETON(0x693E10, 0xE198DC)  // ObserverDispatchOwnerBase_ScalarDelete
-DELETE_SINGLETON(0x694250, 0xE198E0)  // ObserverSingletonE198E0_ScalarDelete
-DELETE_SINGLETON(0x714F30, 0xE19BD0)
-DELETE_SINGLETON(0x714F70, 0xE19A90)
-DELETE_SINGLETON(0x714FB0, 0xE19B84)
-DELETE_SINGLETON(0x715030, 0xE19B88)
-DELETE_SINGLETON(0x735840, 0x10904D4)  // MpakFactory_BaseDeletingDestructor
-DELETE_SINGLETON(0x735880, 0x10904F8)  // Singleton010904F8_ScalarDeletingDestruct
-DELETE_SINGLETON(0x7358C0, 0x1090298)  // Singleton01090298_ScalarDeletingDestructor
-DELETE_SINGLETON(0x735900, 0x109029C)  // Singleton0109029C_ScalarDeletingDestruct
-DELETE_SINGLETON(0x874C10, 0xF878CC)
-DELETE_SINGLETON(0x9240A0, 0x109CE90)
-DELETE_SINGLETON(0x924150, 0xF899E4)  // PendingInitLock_ScalarDelete
-DELETE_SINGLETON(0x9241D0, 0xF899E8)  // PendingEntityLock_ScalarDelete
-DELETE_SINGLETON(0x924250, 0xF899EC)  // DeferredEventLock_ScalarDelete
-DELETE_SINGLETON(0x9280D0, 0xF899FC)
-DELETE_SINGLETON(0xADB0C0, 0x109DBB4)
-DELETE_SINGLETON(0xB7D410, 0x109033C)  // GroupParamsParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D450, 0x109047C)  // MeshParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D490, 0x1090480)  // SkinedMeshParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D4D0, 0x1090484)  // MatrixIndexedMeshParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D550, 0x109043C)  // SkinedMeshAnimationParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D9A0, 0x10901C4)  // ResourceManagerBase_ScalarDelete
-DELETE_SINGLETON(0xB975F0, 0x1090490)
-DELETE_SINGLETON(0xBE5380, 0x109DB68)  // FileStoreFactoryBase_ScalarDelete
-DELETE_SINGLETON(0xBF1520, 0x109DBDC)  // ErrorReporterBase_ScalarDelete
+DELETE_SINGLETON(0x418110, ::game::exe::var::deleteSingleton::at)
+DELETE_SINGLETON(0x42D4B0, ::game::exe::var::spatialIndex::at)  // SpatialIndex_DeletingDtor
+DELETE_SINGLETON(0x470E00, ::game::exe::var::scene::animClassRegistry)
+DELETE_SINGLETON(0x47A150, ::game::exe::var::vehicleVisualClassRegistry::at)
+DELETE_SINGLETON(0x480B40, ::game::exe::var::deleteSingleton::at2)
+DELETE_SINGLETON(0x693E10, ::game::exe::var::observerDispatchOwnerBase::at)  // ObserverDispatchOwnerBase_ScalarDelete
+DELETE_SINGLETON(0x694250, ::game::exe::var::observerLockOwner::at)  // ObserverSingletonE198E0_ScalarDelete
+DELETE_SINGLETON(0x714F30, ::game::exe::var::geomMeshResourceParser::keptAt)
+DELETE_SINGLETON(0x714F70, ::game::exe::var::physics::parserInUse)
+DELETE_SINGLETON(0x714FB0, ::game::exe::var::noteResourceParser::keptAt)
+DELETE_SINGLETON(0x715030, ::game::exe::var::auxResourceParser::keptAt)
+DELETE_SINGLETON(0x735840, ::game::exe::var::mpakProviderFactory::keptAt)  // MpakFactory_BaseDeletingDestructor
+DELETE_SINGLETON(0x735880, ::game::exe::var::singleton010904F8::at)  // Singleton010904F8_ScalarDeletingDestruct
+DELETE_SINGLETON(0x7358C0, ::game::exe::var::animationChannelsParser::keptAt)  // Singleton01090298_ScalarDeletingDestructor
+DELETE_SINGLETON(0x735900, ::game::exe::var::boneParser::keptAt)  // Singleton0109029C_ScalarDeletingDestruct
+DELETE_SINGLETON(0x874C10, ::game::exe::var::singleton::keptAt)
+DELETE_SINGLETON(0x9240A0, ::game::exe::var::singleton::keptAt3)
+DELETE_SINGLETON(0x924150, ::game::exe::var::entityRegistry::at)  // PendingInitLock_ScalarDelete
+DELETE_SINGLETON(0x9241D0, ::game::exe::var::pendingEntityLock::at)  // PendingEntityLock_ScalarDelete
+DELETE_SINGLETON(0x924250, ::game::exe::var::singleton::keptAt4)  // DeferredEventLock_ScalarDelete
+DELETE_SINGLETON(0x9280D0, ::game::exe::var::entityRegistry::at2)
+DELETE_SINGLETON(0xADB0C0, ::game::exe::var::deleteSingleton::at3)
+DELETE_SINGLETON(0xB7D410, ::game::exe::var::groupParamsParser::keptAt)  // GroupParamsParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D450, ::game::exe::var::meshParser::keptAt)  // MeshParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D490, ::game::exe::var::skinedMeshParser::keptAt)  // SkinedMeshParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D4D0, ::game::exe::var::matrixIndexedMeshParser::keptAt)  // MatrixIndexedMeshParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D550, ::game::exe::var::skinedMeshAnimationParser::keptAt)  // SkinedMeshAnimationParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D9A0, ::game::exe::var::scene::endManagerBaseValue)  // ResourceManagerBase_ScalarDelete
+DELETE_SINGLETON(0xB975F0, ::game::exe::var::deleteSingleton::at4)
+DELETE_SINGLETON(0xBE5380, ::game::exe::var::fileStoreFactoryBase::at)  // FileStoreFactoryBase_ScalarDelete
+DELETE_SINGLETON(0xBF1520, ::game::exe::var::errorReporter::at)  // ErrorReporterBase_ScalarDelete
 // is this number one of the types of the class? numbers lie between the two addresses
 TYPE_TEST(0x717CA0, 0xE19B54, 0xE19B60)  // ResourceItemNote_AcceptsRuntimeTypeToken
 TYPE_TEST(0x717DD0, 0xE19B74, 0xE19B80)  // ResourceItemZoneDesc_AcceptsRuntimeTypeToken
@@ -200,20 +201,20 @@ TYPE_TEST(0xB93A40, 0x1090468, 0x1090478)  // MatchesNativeMeshResourceType
 TYPE_TEST(0xBB8B80, 0x109DB58, 0x109DB60)  // FileStream_QueryType
 TYPE_TEST(0xBB8F60, 0x109DBA0, 0x109DBAC)  // MemoryStream_IsType
 // ends it: where it is kept, table of the first base
-DELETE_PARSER(0x716380, 0xE19BD0, 0xCFD7D0)  // GeomMeshResourceParser_ScalarDelete
-DELETE_PARSER(0x716400, 0xE19B84, 0xCFD7D0)  // NoteResourceParser_ScalarDelete
-DELETE_PARSER(0x716440, 0xE19B8C, 0xCFD7D0)  // ZoneDescResourceParser_ScalarDelete
-DELETE_PARSER(0x716480, 0xE19B88, 0xCFD7D0)  // AuxResourceParser_ScalarDelete
-DELETE_PARSER(0x737090, 0x10904F4, 0xCFE9F4)  // MpkgFactory_DeletingDestructor
-DELETE_PARSER(0x7370D0, 0x10904D4, 0xCFE9F4)
-DELETE_PARSER(0x737110, 0x10904F8, 0xCFE9F4)  // MsarProviderFactory_ScalarDeletingDestruct
-DELETE_PARSER(0x737150, 0x1090298, 0xCFD7D0)
-DELETE_PARSER(0x737190, 0x109029C, 0xCFD7D0)
-DELETE_PARSER(0xB7DD00, 0x109033C, 0xCFD7D0)
-DELETE_PARSER(0xB7DD40, 0x109047C, 0xCFD7D0)
-DELETE_PARSER(0xB7DD80, 0x1090480, 0xCFD7D0)
-DELETE_PARSER(0xB7DDC0, 0x1090484, 0xCFD7D0)
-DELETE_PARSER(0xB7DE40, 0x109043C, 0xCFD7D0)
+DELETE_PARSER(0x716380, ::game::exe::var::geomMeshResourceParser::keptAt, ::game::exe::vtable::Parser)  // GeomMeshResourceParser_ScalarDelete
+DELETE_PARSER(0x716400, ::game::exe::var::noteResourceParser::keptAt, ::game::exe::vtable::Parser)  // NoteResourceParser_ScalarDelete
+DELETE_PARSER(0x716440, ::game::exe::var::zoneDescResourceParser::keptAt, ::game::exe::vtable::Parser)  // ZoneDescResourceParser_ScalarDelete
+DELETE_PARSER(0x716480, ::game::exe::var::auxResourceParser::keptAt, ::game::exe::vtable::Parser)  // AuxResourceParser_ScalarDelete
+DELETE_PARSER(0x737090, ::game::exe::var::mpkgFactory::keptAt, ::game::exe::vtable::FileStoreFactory)  // MpkgFactory_DeletingDestructor
+DELETE_PARSER(0x7370D0, ::game::exe::var::mpakProviderFactory::keptAt, ::game::exe::vtable::FileStoreFactory)
+DELETE_PARSER(0x737110, ::game::exe::var::singleton010904F8::at, ::game::exe::vtable::FileStoreFactory)  // MsarProviderFactory_ScalarDeletingDestruct
+DELETE_PARSER(0x737150, ::game::exe::var::animationChannelsParser::keptAt, ::game::exe::vtable::Parser)
+DELETE_PARSER(0x737190, ::game::exe::var::boneParser::keptAt, ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DD00, ::game::exe::var::groupParamsParser::keptAt, ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DD40, ::game::exe::var::meshParser::keptAt, ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DD80, ::game::exe::var::skinedMeshParser::keptAt, ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DDC0, ::game::exe::var::matrixIndexedMeshParser::keptAt, ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DE40, ::game::exe::var::skinedMeshAnimationParser::keptAt, ::game::exe::vtable::Parser)
 // number of a class: where it is kept
 TYPE_NUMBER(0x6F9A80, 0xE19A98)  // GameResource_Type54Token
 TYPE_NUMBER(0x713750, 0xE19B54)  // ResourceItemNote_GetRuntimeTypeToken
@@ -273,10 +274,10 @@ TYPE_NUMBER(0xB8F940, 0x1090344)
 TYPE_NUMBER(0xB8F9E0, 0x10903C8)
 TYPE_NUMBER(0xB8F9F0, 0x10903D8)
 TYPE_NUMBER(0xB91710, 0x10903E0)
-DESCRIBE_TYPE(0xB6F110, 0x108FF54, 1, kRootType, kRootTypeId, 0xD62C7C)
-DESCRIBE_TYPE(0xB74F90, 0x1090030, 2, 0xB6F110, 0x108FF90, 0xD62DD4)
-DESCRIBE_TYPE(0xB90FB0, 0x1090340, 3, 0xB74F90, 0x1090034, 0xD63564)
-DESCRIBE_TYPE(0xB911D0, 0x1090341, 3, 0xB74F90, 0x1090034, 0xD63574)
+DESCRIBE_TYPE(0xB6F110, ::game::exe::var::describeType::made, 1, ::game::exe::fn::scene::rootType, ::game::exe::var::scene::rootTypeId, ::game::exe::var::scene::textC3dNode)
+DESCRIBE_TYPE(0xB74F90, ::game::exe::var::describeType::made2, 2, ::game::exe::fn::typeInfo::initialize3dNode, ::game::exe::var::describeType::base, ::game::exe::var::scene::textC3dObject)
+DESCRIBE_TYPE(0xB90FB0, ::game::exe::var::describeType::made3, 3, ::game::exe::fn::typeInfo::initialize3dObject, ::game::exe::var::describeType::base2, ::game::exe::var::scene::textCSkined3dObject)
+DESCRIBE_TYPE(0xB911D0, ::game::exe::var::describeType::made4, 3, ::game::exe::fn::typeInfo::initialize3dObject, ::game::exe::var::describeType::base2, ::game::exe::var::scene::textCMatrixIndexed3dObject)
 PART_AT(0xB6DC50, 0x164)  // the lights of a node
 PART_AT(0xB726A0, 0x98)  // the box of a mesh
 PART_AT(0xB75D20, 8)  // the name of a track

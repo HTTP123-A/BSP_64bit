@@ -6,7 +6,7 @@ namespace game::xsharedcd7660_lc4 {
 namespace {
 // CD7660
 s32 function_CD7660() {
-    exe::GuiSoundPool_Construct(0xF8C0ECu);
+    exe::GuiSoundPool_Construct(game::exe::var::data::data_F8C0EC);
     return exe::function_BF6FF5(kFunction_CE0B20);
 }
 
@@ -15,7 +15,7 @@ void function_CD7680() {
     if (g_F8C0E8 != 0) return;
     g_F8C0E8 = 1;
     g_F8C130 = kText_cGuiSound;
-    exe::GuiElement_TypeIdInit(0xF8BC88u);
+    exe::GuiElement_TypeIdInit(game::exe::var::menu::nameBaseClassValue);
     auto* typeId = g_F8BC8C.get();
     g_F8C128 = g_F8BC88;
     g_F8C12C.address = addressOf(typeId);
@@ -26,8 +26,8 @@ void function_CD7680() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7660, "lanec_shared", "function_CD7660", GAME_STDCALL(function_CD7660)},
-    {0xCD7680, "lanec_shared", "function_CD7680", GAME_STDCALL(function_CD7680)},
+    {EXE_ROW(fn::shared::function_CD7660), "lanec_shared", "function_CD7660", GAME_STDCALL(function_CD7660)},
+    {EXE_ROW(fn::shared::function_CD7680), "lanec_shared", "function_CD7680", GAME_STDCALL(function_CD7680)},
 };
 const bool installed = install(rows);
 }  // namespace

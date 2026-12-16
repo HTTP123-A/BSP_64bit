@@ -78,7 +78,7 @@ u8 MainMenu_ApplyPendingInterface(MainMenu* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x685820, "auto_menu", "MainMenu_ApplyPendingInterface", GAME_MEMBER(MainMenu_ApplyPendingInterface)},
+    {EXE_ROW(fn::menu::MainMenu_ApplyPendingInterface), "auto_menu", "MainMenu_ApplyPendingInterface", GAME_MEMBER(MainMenu_ApplyPendingInterface)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -3,10 +3,10 @@
 #include "hbef170_types.h"
 
 namespace game::hbef170 {
-constexpr u32 kText_f = 0xCE4334;   // "%f"
+constexpr u32 kText_f = game::exe::var::rdata::rdata_CE4334;   // "%f"
 namespace exe {
-inline s32 TextScanner_PeekToken(Word self) { return callVia<s32>(k3_00BEE8E0, 0xBEE8E0, self); }
-inline s32 TextScanner_SkipWhitespace(Word self) { return callVia<s32>(k3_00BEEDB0, 0xBEEDB0, self); }
-template <class... A> s32 FID_conflict__sscanf(A... a) { return call<s32>(0xBF7533, 0, {Word(a)...}); }
+inline s32 TextScanner_PeekToken(Word self) { return callVia<s32>(k3_00BEE8E0, game::exe::fn::mission::peekWord, self); }
+inline s32 TextScanner_SkipWhitespace(Word self) { return callVia<s32>(k3_00BEEDB0, game::exe::fn::hud::BSP_TextScanner_SkipWhitespace, self); }
+template <class... A> s32 FID_conflict__sscanf(A... a) { return call<s32>(game::exe::fn::other::FID_conflict_sscanf, 0, {Word(a)...}); }
 }
 }

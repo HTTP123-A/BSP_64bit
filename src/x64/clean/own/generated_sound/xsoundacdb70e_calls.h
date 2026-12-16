@@ -5,25 +5,25 @@
 #include "xsoundacdb70e_types.h"
 
 namespace game::xsoundacdb70e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kTable_GuiSound = 0xD5CFD0;   // table of functions
-constexpr u32 kText_Category = 0xCFD924;   // "Category"
-constexpr u32 kText_SoundEfx = 0xD1AC14;   // "SoundEfx"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<SoundManager>& g_F8BBD8 = global<Ref<SoundManager>>(0xF8BBD8);
-inline Ref<SoundSampleCache>& g_F8BBE8 = global<Ref<SoundSampleCache>>(0xF8BBE8);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kTable_GuiSound = game::exe::var::rdata::rdata_D5CFD0;   // table of functions
+constexpr u32 kText_Category = game::exe::var::text::Category;   // "Category"
+constexpr u32 kText_SoundEfx = game::exe::var::text::SoundEfx;   // "SoundEfx"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<SoundManager>& g_F8BBD8 = global<Ref<SoundManager>>(game::exe::var::mission::sounds);
+inline Ref<SoundSampleCache>& g_F8BBE8 = global<Ref<SoundSampleCache>>(game::exe::var::data::soundSamples);
 namespace exe {
-inline s32 SoundManager_FindClassByName(Word self, Word a1) { return callVia<s32>(k3_00A7ACF0, 0xA7ACF0, self, {a1}); }
-inline Ref<Object_7>* SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return call<Ref<Object_7>*>(0xA83FD0, self, {a1, a2}); }
-inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, 0xAA9390, self, {a1}); }
-inline s32 GuiWidget_DestroyBase(Word self) { return call<s32>(0xAA9730, self); }
-inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(0xAAA710, self, {a1}); }
-inline s32 GuiSoundPool_Free(Word self, Word a1) { return call<s32>(0xACD3B0, self, {a1}); }
-inline s32 GuiSoundRefPtr_CopyAssign(Word self, Word edx_) { return callRegistersVia<s32>(k3_00ACD8E0, 0xACD8E0, self, edx_); }
-inline s32 GuiSound_Assign(Word self, Word edx_) { return callRegistersVia<s32>(k3_00ACD9E0, 0xACD9E0, self, edx_); }
-inline s32 GuiSound_Destroy(Word self) { return callVia<s32>(k3_00ACDC40, 0xACDC40, self); }
-inline s32 PointerVector_Count(Word self) { return call<s32>(0xBCF910, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, 0x41CC80, self); }
+inline s32 SoundManager_FindClassByName(Word self, Word a1) { return callVia<s32>(k3_00A7ACF0, game::exe::fn::mission::findSoundClass, self, {a1}); }
+inline Ref<Object_7>* SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return call<Ref<Object_7>*>(game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, self, {a1, a2}); }
+inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, game::exe::fn::menu::constructWidget, self, {a1}); }
+inline s32 GuiWidget_DestroyBase(Word self) { return call<s32>(game::exe::fn::menu::destroyWidget, self); }
+inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(game::exe::fn::menu::readWidget, self, {a1}); }
+inline s32 GuiSoundPool_Free(Word self, Word a1) { return callVia<s32>(k3_00ACD3B0, game::exe::fn::hud::BSP_GuiSoundPool_Free, self, {a1}); }
+inline s32 GuiSoundRefPtr_CopyAssign(Word self, Word edx_) { return callRegistersVia<s32>(k3_00ACD8E0, game::exe::fn::hud::BSP_GuiSoundRefPtr_CopyAssign_00acd8e0, self, edx_); }
+inline s32 GuiSound_Assign(Word self, Word edx_) { return callRegistersVia<s32>(k3_00ACD9E0, game::exe::fn::hud::BSP_GuiSound_Assign, self, edx_); }
+inline s32 GuiSound_Destroy(Word self) { return callVia<s32>(k3_00ACDC40, game::exe::fn::hud::BSP_GuiSound_Destroy, self); }
+inline s32 PointerVector_Count(Word self) { return callVia<s32>(k3_00BCF910, game::exe::fn::other::BSP_PointerVector_Count, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
 }
 }

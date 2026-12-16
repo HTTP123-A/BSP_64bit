@@ -59,12 +59,15 @@ inline u8& dot() { return variable<u8>(0xCE3A70); }   // "."
 inline u8& bar() { return variable<u8>(0xCF58FC); }   // " |"
 inline u8& limboMessage() { return variable<u8>(0xE19476); }   // the text shown when the settings have none (? guessed from its one use in hud_screens.cpp)
 inline u8& attackMove() { return variable<u8>(0xCECCA8); }   // "attackmove" (the order name slot 91 of a unit is asked with)
+inline char& missing() { return variable<char>(0x109DB8C); }   // the text the game hands on in place of a missing one ("")
 }  // namespace strings
 namespace imports {
 inline u32& interlockedIncrement() { return variable<u32>(0xCE221C); }   // import slot
 inline u32& interlockedDecrement() { return variable<u32>(0xCE2220); }   // import slot
 inline u32& enterCriticalSection() { return variable<u32>(0xCE2218); }   // import slot
 inline u32& leaveCriticalSection() { return variable<u32>(0xCE2210); }   // import slot
+inline u32& initializeCriticalSectionAndSpinCount() { return variable<u32>(0xCE2154); }   // import slot
+inline u32& deleteCriticalSection() { return variable<u32>(0xCE2214); }   // import slot
 inline u32& getSystemMetrics() { return variable<u32>(0xCE230C); }   // import slot
 inline u32& getDoubleClickTime() { return variable<u32>(0xCE2308); }   // import slot
 }  // namespace imports
@@ -116,6 +119,10 @@ inline u32& kindsEnd() { return variable<u32>(0xE19AA4); }
 inline u32& parserInUse() { return variable<u32>(0xE19A90); }
 inline u32& engine() { return variable<u32>(0x109E9FC); }
 inline u32& convexTestInUse() { return variable<u32>(0x109E9F4); }
+inline u32& ballBallTest() { return variable<u32>(0xE17440); }   // the engine's test object for two balls (vtable D7A1CC, slot 0 C518D0)
+inline u32& brickBallTest() { return variable<u32>(0xE17444); }   // the test object for a brick and a ball, both orders (vtable D7A1D4, slot 0 C48330)
+inline u32& brickBrickTest() { return variable<u32>(0xE17434); }   // the test object for two bricks (vtable D7A184, slot 0 C49A30)
+inline u32& hullTerrainTest() { return variable<u32>(0xE17438); }   // the test object for a hull and the ground, both orders (vtable D7A18C, slot 0 C53630)
 inline u32& convexTest() { return variable<u32>(0x109EA48); }
 inline u32& ballRay() { return variable<u32>(0xE174EC); }
 inline u32& brickRay() { return variable<u32>(0xE174E8); }
@@ -138,35 +145,4 @@ inline u32& updateSubmarine() { return variable<u32>(0xF8D39C); }
 namespace buoys {
 inline s32& count() { return variable<s32>(0xF874F4); }   // ? buoys counted in buildings.cpp
 }  // namespace buoys
-namespace weaponGroups {
-inline -& red() { return variable<->(0xE192F4); }   // lifted
-}  // namespace weaponGroups
-namespace mission {
-inline -& partyNames() { return variable<->(0xE0B080); }   // lifted
-inline -& awards() { return variable<->(0xE19900); }   // lifted; pointer to the list of medals; its map starts at +10
-inline -& sounds() { return variable<->(0xF8BBD8); }   // lifted
-inline -& dialogs() { return variable<->(0xF8BBCC); }   // lifted
-inline -& loudness() { return variable<->(0xF889A0); }   // lifted
-inline -& windowIsAway() { return variable<->(0xE188AE); }   // lifted
-inline -& pausedForWindow() { return variable<->(0xE188BC); }   // lifted
-inline -& languages() { return variable<->(0xF88974); }   // lifted
-inline -& screenSizes() { return variable<->(0xF8895C); }   // lifted
-inline -& antialiasList() { return variable<->(0xF88968); }   // lifted
-inline -& fileSystem() { return variable<->(0x109CEEC); }   // lifted
-inline -& unitTableCount() { return variable<->(0xF88BC0); }   // lifted
-inline -& objectiveLists() { return variable<->(0xE196CC); }   // lifted
-inline -& lastMissionName() { return variable<->(0xE19798); }   // lifted
-inline -& lastMissionTitle() { return variable<->(0xE197A0); }   // lifted
-inline -& unitStock() { return variable<->(0xE18680); }   // lifted
-inline -& translator() { return variable<->(0xF8BC4C); }   // lifted
-inline -& storage() { return variable<->(0x109CECC); }   // lifted; pointer
-inline -& scrambled() { return variable<->(0x109CEE4); }   // lifted
-inline -& numberOfReference() { return variable<->(0x109CEDC); }   // lifted
-inline -& whenDone() { return variable<->(0xF87458); }   // lifted
-inline -& rewritesCheckpoint() { return variable<->(0xF87455); }   // lifted
-inline -& whenSettingsRead() { return variable<->(0xF88958); }   // lifted
-inline -& renderer() { return variable<->(0xF8D394); }   // lifted; pointer
-inline -& entityIds() { return variable<->(0xF89A08); }   // lifted
-inline -& otherEntityIds() { return variable<->(0xF89A5C); }   // lifted
-}  // namespace mission
 }  // namespace exe

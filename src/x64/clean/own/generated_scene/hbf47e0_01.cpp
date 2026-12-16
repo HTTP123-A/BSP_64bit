@@ -49,7 +49,7 @@ void PhysicalDirectory_EnumerateNames(PhysicalDirectory* self, s32 path, String*
     append(pattern, all);
     all.destroy();
     FindData found{};
-    const char* text = pattern.characters ? pattern.characters.get() : pointer<char>(0x109DBEC);
+    const char* text = pattern.characters ? pattern.characters.get() : pointer<char>(game::exe::var::data::data_109DBEC);
     const s32 search = call<s32>(imported(kImport_FindFirstFileA), 0, {text, &found});
     if (search != -1) {
         do {
@@ -62,7 +62,7 @@ void PhysicalDirectory_EnumerateNames(PhysicalDirectory* self, s32 path, String*
 }
 
 x32::Rep rows[] = {
-    {0xBF47E0, "auto_scene", "PhysicalDirectory_EnumerateNames", GAME_MEMBER(PhysicalDirectory_EnumerateNames)},
+    {EXE_ROW(fn::scene::PhysicalDirectory_EnumerateNames), "auto_scene", "PhysicalDirectory_EnumerateNames", GAME_MEMBER(PhysicalDirectory_EnumerateNames)},
 };
 const bool installed = install(rows);
 }  // namespace

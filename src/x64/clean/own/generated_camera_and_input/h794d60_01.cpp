@@ -34,7 +34,7 @@ void MovCam_SteerAngles(MovCam* self, float stickX, float stickY, float fullStic
 }
 
 x32::Rep rows[] = {
-    {0x794D60, "auto_camera_and_input", "MovCam_SteerAngles", GAME_MEMBER(MovCam_SteerAngles)},
+    {EXE_ROW(fn::other::BSP_MovCam_SteerAngles), "auto_camera_and_input", "MovCam_SteerAngles", GAME_MEMBER(MovCam_SteerAngles)},
 };
 const bool installed = install(rows);
 }  // namespace

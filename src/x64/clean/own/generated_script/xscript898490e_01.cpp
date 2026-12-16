@@ -12,7 +12,7 @@ char* LuaBinding_ClearThink(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_ClearThink_failed));
     string.destroy();
     if (!(g_F87C74 & 1)) {
-        global<u32>(0xF87C74) |= 1;
+        global<u32>(game::exe::var::data::data_F87C74) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87C70 = 0;
@@ -49,7 +49,7 @@ char* LuaBinding_CreateScript(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_CreateScript_failed));
     string.destroy();
     if (!(g_F87C84 & 1)) {
-        global<u32>(0xF87C84) |= 1;
+        global<u32>(game::exe::var::data::data_F87C84) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87C80 = 0;
@@ -130,7 +130,7 @@ char* LuaBinding_JoinFormation(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_JoinFormation_failed));
     string.destroy();
     if (!(g_F87CDC & 1)) {
-        global<u32>(0xF87CDC) |= 1;
+        global<u32>(game::exe::var::data::data_F87CDC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87CD8 = 0;
@@ -164,7 +164,7 @@ char* LuaBinding_Order(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_Order_failed));
     string.destroy();
     if (!(g_F87D04 & 1)) {
-        global<u32>(0xF87D04) |= 1;
+        global<u32>(game::exe::var::data::data_F87D04) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F87D00 = 0;
@@ -228,7 +228,7 @@ void enter_89A8B0(Cpu& c) {
     u32 &word580 = memory<u32>(entry - 0x580), &word584 = memory<u32>(entry - 0x584), &word588 = memory<u32>(entry - 0x588), &word58C = memory<u32>(entry - 0x58C);
     u32 &word590 = memory<u32>(entry - 0x590);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC9A016u;
+    word8 = game::exe::fn::eh::BSP_LuaBinding_SetFireTarget;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -243,141 +243,141 @@ void enter_89A8B0(Cpu& c) {
     ecx = entry - 0x56C;
     word56C = ebp;
     word568 = ebp;
-    enter(c, entry - 0x588, 0x41DD40u, 0x89A8E8u);  // NativeString_Resize
+    enter(c, entry - 0x588, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x38);  // NativeString_Resize
     edi = word568;
     if (edi == ebp) goto at89A916;
     esi = word56C;
     esi += 1;
     word584 = esi;
-    word588 = 0xD122ACu;  // "luaMW_SetFireTarget failed:"
+    word588 = game::exe::var::text::luaMW_SetFireTarget_failed;  // "luaMW_SetFireTarget failed:"
     word58C = edi;
-    enter(c, entry - 0x58C, 0xBF7680u, 0x89A903u);  // _memcpy
+    enter(c, entry - 0x58C, game::exe::fn::other::memcpy, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x53);  // _memcpy
     word584 = 1;
     word588 = esi;
     word58C = edi;
-    enter(c, entry - 0x58C, 0x419CC0u, 0x89A90Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x58C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x5F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x58C, 0xBD1510u, 0x89A916u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x58C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x66);  // SizedStoragePool_ReturnBlock
 at89A916:
-    if ((memory<u8>(0xF87D0Cu) & 1) != 0) goto at89A96B;
-    memory<u32>(0xF87D0Cu) |= 1;
-    word584 = 0xD11294u;  // "luakod"
+    if ((memory<u8>(game::exe::var::data::data_F87D0C) & 1) != 0) goto at89A96B;
+    memory<u32>(game::exe::var::data::data_F87D0C) |= 1;
+    word584 = game::exe::var::text::luakod;  // "luakod"
     ecx = entry - 0x56C;
     word4 = ebp;
-    enter(c, entry - 0x584, 0x41E870u, 0x89A93Bu);  // NativeString_Assign
+    enter(c, entry - 0x584, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x8B);  // NativeString_Assign
     ecx = word568;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
-    memory<u32>(0xF87D08u) = ebp;
+    memory<u32>(game::exe::var::data::data_F87D08) = ebp;
     if (zero) goto at89A960;
     eax = word56C;
     word584 = 1;
     eax += 1;
     word588 = eax;
     word58C = ecx;
-    enter(c, entry - 0x58C, 0x419CC0u, 0x89A959u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x58C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0xA9);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x58C, 0xBD1510u, 0x89A960u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x58C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0xB0);  // SizedStoragePool_ReturnBlock
 at89A960:
     word4 = 0xFFFFFFFFu;
 at89A96B:
     word584 = ebx;
     ecx = entry - 0x4D4;
-    enter(c, entry - 0x584, 0xB66C00u, 0x89A978u);  // LuaStateOwner_ConstructBorrowed
+    enter(c, entry - 0x584, game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0xC8);  // LuaStateOwner_ConstructBorrowed
     eax = entry - 0x550;
     word584 = eax;
     ecx = entry - 0x4D4;
     word4 = 1;
-    enter(c, entry - 0x584, 0xB679B0u, 0x89A994u);  // LuaObject_OpenCallFrame
+    enter(c, entry - 0x584, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0xE4);  // LuaObject_OpenCallFrame
     word584 = ebp;
     ecx = entry - 0x4E8;
     word588 = ecx;
     ebx = 2;
     ecx = entry - 0x550;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x588, 0xB677E0u, 0x89A9B2u);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x588, game::exe::fn::scriptArgs::argument, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x102);  // LuaObject_ArgumentAt
     ecx = eax;
     part<u8>(word4, 0) = u8(3);
-    enter(c, entry - 0x580, 0x888AA0u, 0x89A9C1u);  // ObjectHandle_FromLuaTable
+    enter(c, entry - 0x580, game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x111);  // ObjectHandle_FromLuaTable
     ecx = entry - 0x4E8;
     edi = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x580, 0xB67700u, 0x89A9D6u);  // LuaObject_Destruct
+    enter(c, entry - 0x580, game::exe::fn::lua::end, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x126);  // LuaObject_Destruct
     word584 = 1;
     edx = entry - 0x564;
     word588 = edx;
     ecx = entry - 0x550;
     esi = 0;
-    enter(c, entry - 0x588, 0xB677E0u, 0x89A9E8u);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x588, game::exe::fn::scriptArgs::argument, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x138);  // LuaObject_ArgumentAt
     ecx = eax;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x580, 0xB65FB0u, 0x89A9F7u);  // LuaObject_IsNil
+    enter(c, entry - 0x580, game::exe::fn::planes::luaIsNil, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x147);  // LuaObject_IsNil
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     ecx = entry - 0x564;
     part<u8>(word570, 3) = u8((zero) ? 1 : 0);
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x580, 0xB67700u, 0x89AA0Eu);  // LuaObject_Destruct
+    enter(c, entry - 0x580, game::exe::fn::lua::end, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x15E);  // LuaObject_Destruct
     if (part<u8>(word570, 3) == 0) goto at89ABCB;
     word584 = 1;
     eax = entry - 0x564;
     word588 = eax;
     ecx = entry - 0x550;
-    enter(c, entry - 0x588, 0xB677E0u, 0x89AA29u);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x588, game::exe::fn::scriptArgs::argument, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x179);  // LuaObject_ArgumentAt
     ecx = eax;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x580, 0x8889C0u, 0x89AA38u);  // LuaValue_IsEntityHandle
+    enter(c, entry - 0x580, game::exe::fn::script::BSP_LuaValue_IsEntityHandle, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x188);  // LuaValue_IsEntityHandle
     ecx = entry - 0x564;
     part<u8>(word570, 3) = u8(u8(eax));
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x580, 0xB67700u, 0x89AA4Cu);  // LuaObject_Destruct
+    enter(c, entry - 0x580, game::exe::fn::lua::end, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x19C);  // LuaObject_Destruct
     { const u8 left = part<u8>(word570, 3), right = 0, result = u8(left - right); zero = result == 0; }
     word584 = 1;
     if (zero) goto at89AA89;
     ecx = entry - 0x564;
     word588 = ecx;
     ecx = entry - 0x550;
-    enter(c, entry - 0x588, 0xB677E0u, 0x89AA63u);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x588, game::exe::fn::scriptArgs::argument, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x1B3);  // LuaObject_ArgumentAt
     ecx = eax;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x580, 0x888AA0u, 0x89AA72u);  // ObjectHandle_FromLuaTable
+    enter(c, entry - 0x580, game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x1C2);  // ObjectHandle_FromLuaTable
     ecx = entry - 0x564;
     esi = eax;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x580, 0xB67700u, 0x89AA84u);  // LuaObject_Destruct
+    enter(c, entry - 0x580, game::exe::fn::lua::end, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x1D4);  // LuaObject_Destruct
     goto at89ABCB;
 at89AA89:
     edx = entry - 0x4FC;
     word588 = edx;
     ecx = entry - 0x550;
-    enter(c, entry - 0x588, 0xB677E0u, 0x89AA9Au);  // LuaObject_ArgumentAt
+    enter(c, entry - 0x588, game::exe::fn::scriptArgs::argument, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x1EA);  // LuaObject_ArgumentAt
     edx = eax;
     ecx = entry - 0x564;
     part<u8>(word4, 0) = u8(7);
-    enter(c, entry - 0x580, 0x888760u, 0x89AAADu);  // LuaObject_ReadVector3
+    enter(c, entry - 0x580, game::exe::fn::script::BSP_LuaObject_ReadVector3, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x1FD);  // LuaObject_ReadVector3
     ecx = entry - 0x4FC;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x580, 0xB67700u, 0x89AAC0u);  // LuaObject_Destruct
+    enter(c, entry - 0x580, game::exe::fn::lua::end, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x210);  // LuaObject_Destruct
     word584 = 0x1E4u;
-    enter(c, entry - 0x584, 0xBF55BEu, 0x89AACAu);  // operator_new
+    enter(c, entry - 0x584, game::exe::fn::memory::takeBytes, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x21A);  // operator_new
     word588 = 0x1E4u;
     esi = eax;
     word58C = ebp;
     word590 = esi;
-    enter(c, entry - 0x590, 0xBF79F0u, 0x89AAD8u);  // _memset
+    enter(c, entry - 0x590, game::exe::fn::other::memset, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x228);  // _memset
     word56C = esi;
     { const u32 left = esi, right = ebp, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(8);
     if (zero) goto at89AAF7;
     word584 = ebp;
     ecx = esi;
-    enter(c, entry - 0x584, 0x4E5980u, 0x89AAF3u);  // NavPoint_Construct
+    enter(c, entry - 0x584, game::exe::fn::navPoint::construct, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x243);  // NavPoint_Construct
     esi = eax;
     goto at89AAF9;
 at89AAF7:
     esi = 0;
 at89AAF9:
     x0 = {};
-    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
-    edx = memory<u32>(0xE188A8u);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
+    edx = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(esi);
     ecx = entry - 0x53C;
     word584 = ecx;
@@ -403,7 +403,7 @@ at89AAF9:
     word58C = ebp;
     ecx = esi;
     part<u8>(word4, 0) = u8(u8(ebx));
-    enter(c, entry - 0x58C, edx, 0x89AB90u);
+    enter(c, entry - 0x58C, edx, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x2E0);
     { const u32 bits = word564; x0 = {}; x0.u[0] = bits; }
     memory<u8>(esi + 0xC8) = u8(1);
     memory<u8>(esi + 0x10C) = u8(0);
@@ -417,20 +417,20 @@ at89ABCB:
     eax = memory<u32>(edi);
     edx = memory<u32>(eax + 0x114);
     ecx = edi;
-    enter(c, entry - 0x580, edx, 0x89ABD7u);
+    enter(c, entry - 0x580, edx, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x327);
     word584 = 1;
     word588 = esi;
     ecx = eax;
-    enter(c, entry - 0x588, 0x835860u, 0x89ABE1u);  // WeaponDirector_SetFireTarget
+    enter(c, entry - 0x588, game::exe::fn::weaponDirector::setFireTarget, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x331);  // WeaponDirector_SetFireTarget
     ecx = entry - 0x550;
-    enter(c, entry - 0x580, 0xB66400u, 0x89ABEAu);  // LuaObject_ResultCount
+    enter(c, entry - 0x580, game::exe::fn::script::BSP_LuaObject_ResultCount, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x33A);  // LuaObject_ResultCount
     ecx = entry - 0x550;
     esi = eax;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x580, 0xB67700u, 0x89ABFDu);  // LuaObject_Destruct
+    enter(c, entry - 0x580, game::exe::fn::lua::end, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x34D);  // LuaObject_Destruct
     ecx = entry - 0x4D4;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x580, 0xB669A0u, 0x89AC14u);  // LuaStateOwner_Close_00b669a0
+    enter(c, entry - 0x580, game::exe::fn::mission::endScripts, game::exe::fn::ai::BSP_LuaBinding_SetFireTarget + 0x364);  // LuaStateOwner_Close_00b669a0
     ecx = wordC;
     edi = word580;
     eax = esi;
@@ -442,11 +442,11 @@ at89ABCB:
 }
 
 x32::Rep rows[] = {
-    {0x898490, "auto_script", "LuaBinding_ClearThink", GAME_MEMBER(LuaBinding_ClearThink)},
-    {0x898750, "auto_script", "LuaBinding_CreateScript", GAME_MEMBER(LuaBinding_CreateScript)},
-    {0x899D10, "auto_script", "LuaBinding_JoinFormation", GAME_MEMBER(LuaBinding_JoinFormation)},
-    {0x89A660, "auto_script", "LuaBinding_Order", GAME_MEMBER(LuaBinding_Order)},
-    {0x89A8B0, "auto_script", "LuaBinding_SetFireTarget", enter_89A8B0},
+    {EXE_ROW(fn::script::LuaBinding_ClearThink), "auto_script", "LuaBinding_ClearThink", GAME_MEMBER(LuaBinding_ClearThink)},
+    {EXE_ROW(fn::script::LuaBinding_CreateScript), "auto_script", "LuaBinding_CreateScript", GAME_MEMBER(LuaBinding_CreateScript)},
+    {EXE_ROW(fn::script::LuaBinding_JoinFormation), "auto_script", "LuaBinding_JoinFormation", GAME_MEMBER(LuaBinding_JoinFormation)},
+    {EXE_ROW(fn::script::LuaBinding_Order), "auto_script", "LuaBinding_Order", GAME_MEMBER(LuaBinding_Order)},
+    {s32(game::exe::fn::ai::BSP_LuaBinding_SetFireTarget), "auto_script", "LuaBinding_SetFireTarget", enter_89A8B0},
 };
 const bool installed = install(rows);
 }  // namespace

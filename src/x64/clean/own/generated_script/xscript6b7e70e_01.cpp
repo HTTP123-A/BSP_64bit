@@ -12,7 +12,7 @@ s32 LuaMachine_GetTop(LuaMachine* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6B7E70, "auto_script", "LuaMachine_GetTop", GAME_MEMBER(LuaMachine_GetTop)},
+    {EXE_ROW(fn::script::BSP_LuaMachine_GetTop), "auto_script", "LuaMachine_GetTop", GAME_MEMBER(LuaMachine_GetTop)},
 };
 extern "C" const x32::Fn k3a_006B7E70 = GAME_MEMBER(LuaMachine_GetTop); extern "C" void k3_006B7E70(x32::Cpu& c) { k3a_006B7E70(c); }   // K3 direct target
 const bool installed = install(rows);

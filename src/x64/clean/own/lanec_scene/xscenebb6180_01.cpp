@@ -1,6 +1,7 @@
 // xscenebb6180_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebb6180_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscenebb6180 {
@@ -73,7 +74,7 @@ atBB6813:
     word10 = 1;
     word14 = eax;
     ecx = edi;
-    enter(c, entry - 0x14, 0x41DD40u, 0xBB6829u);  // NativeString_Resize
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_BB6800 + 0x29);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto atBB6841;
     ecx = memory<u32>(edi);
     edx = memory<u32>(esi + 4);
@@ -81,7 +82,7 @@ atBB6813:
     word10 = ecx;
     word14 = edx;
     word18 = eax;
-    enter(c, entry - 0x18, 0xBF7680u, 0xBB683Eu);  // _memcpy
+    enter(c, entry - 0x18, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_BB6800 + 0x3E);  // _memcpy
 atBB6841:
     ecx = memory<u32>(esi + 8);
     memory<u32>(edi + 8) = ecx;
@@ -92,7 +93,7 @@ atBB6841:
     word10 = ecx;
     ecx = edi + 0x14;
     memory<u8>(edi + 0x10) = u8(u8(eax));
-    enter(c, entry - 0x10, 0xBB6310u, 0xBB685Fu);
+    enter(c, entry - 0x10, game::exe::fn::scene::fn_BB6310, game::exe::fn::shared::fn_BB6800 + 0x5F);
     if (esi != ebx) goto atBB6813;
     eax = edi;
     edi = wordC;
@@ -107,10 +108,12 @@ atBB6869:
 }
 
 x32::Rep rows[] = {
-    {0xBB6180, "lanec_scene", "STL_DwordVector_CopyConstruct", GAME_MEMBER(STL_DwordVector_CopyConstruct)},
-    {0xBB6220, "lanec_scene", "STL_MpakFileRange_Destroy", GAME_REGISTERS(STL_MpakFileRange_Destroy)},
-    {0xBB6800, "lanec_scene", "sub_BB6800", enter_BB6800},
+    {EXE_ROW(fn::other::STL_DwordVector_CopyConstruct_00bb6180), "lanec_scene", "STL_DwordVector_CopyConstruct", GAME_MEMBER(STL_DwordVector_CopyConstruct)},
+    {EXE_ROW(fn::files::STL_MpakFileRange_Destroy_00bb6220), "lanec_scene", "STL_MpakFileRange_Destroy", GAME_REGISTERS(STL_MpakFileRange_Destroy)},
+    {s32(game::exe::fn::shared::fn_BB6800), "lanec_scene", "sub_BB6800", enter_BB6800},
 };
+extern "C" const x32::Fn k3a_00BB6180 = GAME_MEMBER(STL_DwordVector_CopyConstruct); extern "C" void k3_00BB6180(x32::Cpu& c) { k3a_00BB6180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB6220 = GAME_REGISTERS(STL_MpakFileRange_Destroy); extern "C" void k3_00BB6220(x32::Cpu& c) { k3a_00BB6220(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -4,11 +4,11 @@
 #include "xnetworka3e510e_types.h"
 
 namespace game::xnetworka3e510e {
-constexpr u32 kImport_ShellExecuteExA = 0xCE22F4;   // import
-constexpr u32 kText_open = 0xD05210;   // "open"
+constexpr u32 kImport_ShellExecuteExA = game::exe::var::import::shell32_ShellExecuteExA;   // import
+constexpr u32 kText_open = game::exe::var::text::open;   // "open"
 namespace exe {
-inline s32 XUserGetSigninInfo(Word a1, Word a2, Word a3) { return call<s32>(0xA4D560, 0, {a1, a2, a3}); }
-inline s32 function_A4D566(Word a1, Word a2, Word a3) { return call<s32>(0xA4D566, 0, {a1, a2, a3}); }
-inline s32 strcmp(Word a1, Word a2) { return call<s32>(0xC05920, 0, {a1, a2}); }
+inline s32 XUserGetSigninInfo(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::XUserGetSigninInfo, 0, {a1, a2, a3}); }
+inline s32 function_A4D566(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D566, 0, {a1, a2, a3}); }
+inline s32 strcmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strcmp, 0, {a1, a2}); }
 }
 }

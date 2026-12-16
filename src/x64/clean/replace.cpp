@@ -16,6 +16,9 @@ void capture_calls_install();                                             // cap
 void ship_wake_install();                                                 // own/fx/ship_wake.cpp: wraps 0x4C40A0 (ship list for the wake), off unless [ship_wake] enabled=1
 void ship_wake_none() {}
 #pragma comment(linker, "/alternatename:?ship_wake_install@x32@@YAXXZ=?ship_wake_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void missile_map_install();                                               // own/weapons/missiles/missile_map.cpp: wraps the map screen updates (missile symbols), with missile_flight
+void missile_map_none() {}
+#pragma comment(linker, "/alternatename:?missile_map_install@x32@@YAXXZ=?missile_map_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void k3_check();                                                         // own/shared/k3_direct.cpp (k3/k3gen.py): K3_BYPASS lines for direct C++ -> C++ calls
 void k3_none() {}
 #pragma comment(linker, "/alternatename:?k3_check@x32@@YAXXZ=?k3_none@x32@@YAXXZ")   // a clean.lib without the module still links
@@ -93,6 +96,7 @@ void replace_install() {
     count_calls_install();
     capture_calls_install();
     ship_wake_install();
+    missile_map_install();
     glog("clean C++: %u functions on, %u off, %u refused, %u older versions not used", on, off, failed, older);
 }
 }

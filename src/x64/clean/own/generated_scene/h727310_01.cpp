@@ -21,7 +21,7 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
         do {
             exe::StructuredNodeHandle_ReadString(nodeHandle, &local3.field_C.field_4);
             char* p = pointer<char>(at<s32>(&local3, 20));
-            if (!p) p = pointer<char>(0xE19BF4);
+            if (!p) p = pointer<char>(game::exe::var::data::data_E19BF4);
             s32 fromName = exe::MeshCategory_FromName(p);
             const s32 u32_2 = exe::StructuredNode_ReadU32(nodeHandle);
             if (fromName == 7) fromName = 9;
@@ -249,7 +249,7 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
 }
 
 x32::Rep rows[] = {
-    {0x727310, "auto_scene", "GeomMeshResourceParser_ParsePayload", GAME_MEMBER(GeomMeshResourceParser_ParsePayload)},
+    {EXE_ROW(fn::scene::GeomMeshResourceParser_ParsePayload), "auto_scene", "GeomMeshResourceParser_ParsePayload", GAME_MEMBER(GeomMeshResourceParser_ParsePayload)},
 };
 const bool installed = install(rows);
 }  // namespace

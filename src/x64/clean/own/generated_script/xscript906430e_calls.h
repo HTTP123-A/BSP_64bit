@@ -5,15 +5,15 @@
 #include "xscript906430e_types.h"
 
 namespace game::xscript906430e {
-constexpr u32 kTable_BSP = 0xD03D94;   // table of functions
-constexpr u32 kText_count = 0xCF86D8;   // "count"
-constexpr u32 kText_sum = 0xD18730;   // "sum"
-inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(0xE188A8);
+constexpr u32 kTable_BSP = game::exe::var::rdata::rdata_D03D94;   // table of functions
+constexpr u32 kText_count = game::exe::var::text::count;   // "count"
+constexpr u32 kText_sum = game::exe::var::text::sum;   // "sum"
+inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(game::exe::var::theGame);
 namespace exe {
-inline s32 function_5FE8B0(Word self, Word a1) { return callVia<s32>(k3_005FE8B0, 0x5FE8B0, self, {a1}); }
-inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x887E50, self, {a1, a2, a3, a4, a5}); }
-inline ScenePropertyBag* ScenePropertyBag_Clone(Word self) { return call<ScenePropertyBag*>(0x8F41F0, self); }
-inline s32 MissionScoreRecord_WriteArchive(Word self, Word a1) { return call<s32>(0x908A30, self, {a1}); }
-inline s32 MissionScoreRecord_ReadArchive(Word self, Word a1) { return call<s32>(0x916A00, self, {a1}); }
+inline s32 function_5FE8B0(Word self, Word a1) { return callVia<s32>(k3_005FE8B0, game::exe::fn::menu::fn_5FE8B0, self, {a1}); }
+inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
+inline ScenePropertyBag* ScenePropertyBag_Clone(Word self) { return call<ScenePropertyBag*>(game::exe::fn::scenePropertyBag::clone, self); }
+inline s32 MissionScoreRecord_WriteArchive(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_WriteArchive, self, {a1}); }
+inline s32 MissionScoreRecord_ReadArchive(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_ReadArchive, self, {a1}); }
 }
 }

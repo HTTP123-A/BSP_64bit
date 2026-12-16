@@ -8,7 +8,7 @@ namespace {
 // 76E710
 void Session_ReceiveSceneName(s32 extra, Object_1* object, u32) {
     s32 value_1C = object->field_1C;
-    if (value_1C == 0) value_1C = 0xf1b03c;
+    if (value_1C == 0) value_1C = game::exe::var::data::data_F1B03C;
     if (exe::Game_BuildSceneRecord(g_E188A8, extra, value_1C, 1, object->field_28, 0)) ++g_F1AF2C;
 }
 
@@ -31,7 +31,7 @@ void Session_BroadcastMovCamAddInterpolator(Session* self, Object_3* p) {
 // 76E7F0
 bool WideString_MatchesAt(WideString* self, Object_6* needle, u32 pos) {
     auto* child_4 = needle->field_4.get();
-    if (!child_4) child_4 = pointer<Object_7>(0xF1B040);
+    if (!child_4) child_4 = pointer<Object_7>(game::exe::var::data::data_F1B040);
     const s32 text2 = self->text;
     if (text2 == 0 || !child_4 || pos > self->length) return false;
     Object_8* object = pointer<Object_8>(text2 + s32(pos * 2));
@@ -82,7 +82,7 @@ void Session_RefreshFromOnlineSession(Session* self) {
             auto* object2 = &game2->field_6A0;
             if (game2->field_6A0.field_0 == 0) object2 = &game2->field_68C;
             value_4 = object2->field_4;
-            if (value_4 == 0) value_4 = 0xf1b03c;
+            if (value_4 == 0) value_4 = game::exe::var::data::data_F1B03C;
             p = &self->field_100;
         }
         else {
@@ -224,18 +224,18 @@ void Session_ReceiveMovCamRefPosPolar(SessionMessage2E* sessionMessage2E, u32) {
 void enter_76E710(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ReceiveSceneName(incoming<s32>(c.ebx), incomingArgument<Object_1*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x76E710, "auto_network", "Session_ReceiveSceneName", enter_76E710},
-    {0x76E750, "auto_network", "Session_BroadcastMovCamAddInterpolator", GAME_MEMBER(Session_BroadcastMovCamAddInterpolator)},
-    {0x76E7F0, "auto_network", "WideString_MatchesAt", GAME_MEMBER(WideString_MatchesAt)},
-    {0x76EB40, "auto_network", "function_76EB40", GAME_REGISTERS(function_76EB40)},
-    {0x76F0E0, "auto_network", "Session_RefreshFromOnlineSession", GAME_MEMBER(Session_RefreshFromOnlineSession)},
-    {0x76F210, "auto_network", "Session_StepEntityReplication", GAME_MEMBER(Session_StepEntityReplication)},
-    {0x76F280, "auto_network", "function_76F280", GAME_MEMBER(function_76F280)},
-    {0x76F2B0, "auto_network", "Session_ReassignPeerUnits", GAME_STDCALL(Session_ReassignPeerUnits)},
-    {0x76F360, "auto_network", "Session_CollectIncompatibleClients", GAME_MEMBER(Session_CollectIncompatibleClients)},
-    {0x76F400, "auto_network", "Session_AllPeersSceneChecked", GAME_MEMBER(Session_AllPeersSceneChecked)},
-    {0x76F4C0, "auto_network", "Session_ReceiveBlackout", GAME_STDCALL(Session_ReceiveBlackout)},
-    {0x76F560, "auto_network", "Session_ReceiveMovCamRefPosPolar", GAME_STDCALL(Session_ReceiveMovCamRefPosPolar)},
+    {s32(game::exe::fn::network::BSP_Session_ReceiveSceneName), "auto_network", "Session_ReceiveSceneName", enter_76E710},
+    {EXE_ROW(fn::network::Session_BroadcastMovCamAddInterpolator), "auto_network", "Session_BroadcastMovCamAddInterpolator", GAME_MEMBER(Session_BroadcastMovCamAddInterpolator)},
+    {EXE_ROW(fn::other::BSP_WideString_MatchesAt), "auto_network", "WideString_MatchesAt", GAME_MEMBER(WideString_MatchesAt)},
+    {EXE_ROW(fn::network::fn_76EB40), "auto_network", "function_76EB40", GAME_REGISTERS(function_76EB40)},
+    {EXE_ROW(fn::network::BSP_Session_RefreshFromOnlineSession), "auto_network", "Session_RefreshFromOnlineSession", GAME_MEMBER(Session_RefreshFromOnlineSession)},
+    {EXE_ROW(fn::network::BSP_Session_StepEntityReplication), "auto_network", "Session_StepEntityReplication", GAME_MEMBER(Session_StepEntityReplication)},
+    {EXE_ROW(fn::network::fn_76F280), "auto_network", "function_76F280", GAME_MEMBER(function_76F280)},
+    {EXE_ROW(fn::network::BSP_Session_ReassignPeerUnits), "auto_network", "Session_ReassignPeerUnits", GAME_STDCALL(Session_ReassignPeerUnits)},
+    {EXE_ROW(fn::network::BSP_Session_CollectIncompatibleClients), "auto_network", "Session_CollectIncompatibleClients", GAME_MEMBER(Session_CollectIncompatibleClients)},
+    {EXE_ROW(fn::network::BSP_Session_AllPeersSceneChecked), "auto_network", "Session_AllPeersSceneChecked", GAME_MEMBER(Session_AllPeersSceneChecked)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveBlackout), "auto_network", "Session_ReceiveBlackout", GAME_STDCALL(Session_ReceiveBlackout)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamRefPosPolar), "auto_network", "Session_ReceiveMovCamRefPosPolar", GAME_STDCALL(Session_ReceiveMovCamRefPosPolar)},
 };
 extern "C" const x32::Fn k3a_0076F0E0 = GAME_MEMBER(Session_RefreshFromOnlineSession); extern "C" void k3_0076F0E0(x32::Cpu& c) { k3a_0076F0E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F280 = GAME_MEMBER(function_76F280); extern "C" void k3_0076F280(x32::Cpu& c) { k3a_0076F280(c); }   // K3 direct target

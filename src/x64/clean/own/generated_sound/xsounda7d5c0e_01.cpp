@@ -41,8 +41,8 @@ SoundConfiguredGroup* SoundConfiguredGroup_CopyConstruct(SoundConfiguredGroup* s
 }
 
 x32::Rep rows[] = {
-    {0xA7D5C0, "auto_sound", "SoundEntryArray_Append", GAME_MEMBER(SoundEntryArray_Append)},
-    {0xA7D880, "auto_sound", "SoundConfiguredGroup_CopyConstruct", GAME_MEMBER(SoundConfiguredGroup_CopyConstruct)},
+    {EXE_ROW(fn::sound::SoundEntryArray_Append), "auto_sound", "SoundEntryArray_Append", GAME_MEMBER(SoundEntryArray_Append)},
+    {EXE_ROW(fn::sound::BSP_SoundConfiguredGroup_CopyConstruct), "auto_sound", "SoundConfiguredGroup_CopyConstruct", GAME_MEMBER(SoundConfiguredGroup_CopyConstruct)},
 };
 extern "C" const x32::Fn k3a_00A7D880 = GAME_MEMBER(SoundConfiguredGroup_CopyConstruct); extern "C" void k3_00A7D880(x32::Cpu& c) { k3a_00A7D880(c); }   // K3 direct target
 const bool installed = install(rows);

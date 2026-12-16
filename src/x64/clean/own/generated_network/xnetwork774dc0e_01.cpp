@@ -79,13 +79,13 @@ s32* SessionHostInfo_BuildBlob(GameEmbeddedState* self, Ref<Object_14>* to, s32*
     auto* object = &object_6->field_6A0;
     if (object->field_0 == 0) object = &object_6->field_68C;
     s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = 0xf1b03c;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_F1B03C;
     exe::strncpy(allocate2, value_4, 32);
     (*to)->field_1F = 0;
     u32 global_F88A34 = g_F88A34;
     if (global_F88A34 >= 4u) global_F88A34 = 4u;
     s32 global_F88A38 = g_F88A38;
-    if (global_F88A38 == 0) global_F88A38 = 0xf1b03c;
+    if (global_F88A38 == 0) global_F88A38 = game::exe::var::data::data_F1B03C;
     exe::strncpy(&(*to)->field_20, global_F88A38, global_F88A34);
     at<u8>(&(*to)->field_20, s32(global_F88A34)) = 0;
     auto* object_62 = g_E188A8.get();
@@ -98,7 +98,7 @@ s32* SessionHostInfo_BuildBlob(GameEmbeddedState* self, Ref<Object_14>* to, s32*
     (*to)->field_31 = rankSetting;
     (*to)->field_50 = g_F8ABE8->field_358;
     (*to)->field_54 = g_F8ABE8->field_35C;
-    const s32 languageName = exe::GameSettings_GetLanguageName(0xF88980u);
+    const s32 languageName = exe::GameSettings_GetLanguageName(game::exe::var::settingsObject);
     exe::strncpy(&(*to)->field_32, languageName, 16);
     auto* object_63 = g_E188A8.get();
     auto* to4 = (*to).get();
@@ -346,18 +346,18 @@ void Multiplayer_Tick(Multiplayer* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x774DC0, "auto_network", "SessionMessage_VOICEDATA_ConstructFromPacket", GAME_MEMBER(SessionMessage_VOICEDATA_ConstructFromPacket)},
-    {0x774E30, "auto_network", "Session_SendLocalVoice", GAME_MEMBER(Session_SendLocalVoice)},
-    {0x774F40, "auto_network", "function_774F40", GAME_MEMBER(function_774F40)},
-    {0x7750E0, "auto_network", "function_7750E0", GAME_MEMBER(function_7750E0)},
-    {0x775160, "auto_network", "SessionHostInfo_BuildBlob", GAME_MEMBER(SessionHostInfo_BuildBlob)},
-    {0x776050, "auto_network", "function_776050", GAME_MEMBER(function_776050)},
-    {0x776230, "auto_network", "PeerManager_PumpMessageQueues", GAME_MEMBER(PeerManager_PumpMessageQueues)},
-    {0x776540, "auto_network", "function_776540", GAME_MEMBER(function_776540)},
-    {0x7767F0, "auto_network", "function_7767F0", GAME_STDCALL(function_7767F0)},
-    {0x777820, "auto_network", "Session_ReceiveHint", GAME_MEMBER(Session_ReceiveHint)},
-    {0x778450, "auto_network", "Session_PumpStep", GAME_MEMBER(Session_PumpStep)},
-    {0x778560, "auto_network", "Multiplayer_Tick", GAME_MEMBER(Multiplayer_Tick)},
+    {EXE_ROW(fn::sound::BSP_SessionMessage_VOICEDATA_ConstructFromPacket), "auto_network", "SessionMessage_VOICEDATA_ConstructFromPacket", GAME_MEMBER(SessionMessage_VOICEDATA_ConstructFromPacket)},
+    {EXE_ROW(fn::sound::BSP_Session_SendLocalVoice), "auto_network", "Session_SendLocalVoice", GAME_MEMBER(Session_SendLocalVoice)},
+    {EXE_ROW(fn::network::fn_774F40), "auto_network", "function_774F40", GAME_MEMBER(function_774F40)},
+    {EXE_ROW(fn::network::fn_7750E0), "auto_network", "function_7750E0", GAME_MEMBER(function_7750E0)},
+    {EXE_ROW(fn::network::SessionHostInfo_BuildBlob), "auto_network", "SessionHostInfo_BuildBlob", GAME_MEMBER(SessionHostInfo_BuildBlob)},
+    {EXE_ROW(fn::network::fn_776050), "auto_network", "function_776050", GAME_MEMBER(function_776050)},
+    {EXE_ROW(fn::network::BSP_PeerManager_PumpMessageQueues), "auto_network", "PeerManager_PumpMessageQueues", GAME_MEMBER(PeerManager_PumpMessageQueues)},
+    {EXE_ROW(fn::network::fn_776540), "auto_network", "function_776540", GAME_MEMBER(function_776540)},
+    {EXE_ROW(fn::network::fn_7767F0), "auto_network", "function_7767F0", GAME_STDCALL(function_7767F0)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveHint), "auto_network", "Session_ReceiveHint", GAME_MEMBER(Session_ReceiveHint)},
+    {EXE_ROW(fn::network::BSP_Session_PumpStep), "auto_network", "Session_PumpStep", GAME_MEMBER(Session_PumpStep)},
+    {EXE_ROW(fn::network::Multiplayer_Tick), "auto_network", "Multiplayer_Tick", GAME_MEMBER(Multiplayer_Tick)},
 };
 extern "C" const x32::Fn k3a_00774DC0 = GAME_MEMBER(SessionMessage_VOICEDATA_ConstructFromPacket); extern "C" void k3_00774DC0(x32::Cpu& c) { k3a_00774DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00774F40 = GAME_MEMBER(function_774F40); extern "C" void k3_00774F40(x32::Cpu& c) { k3a_00774F40(c); }   // K3 direct target

@@ -107,18 +107,18 @@ MNetworkClientXLive* MNetworkClientXLive_Construct(MNetworkClientXLive* self, s3
 }
 
 x32::Rep rows[] = {
-    {0xA41270, "auto_network", "MNetworkClientXLive_Update", GAME_MEMBER(MNetworkClientXLive_Update)},
-    {0xA41280, "auto_network", "MNetworkClientXLive_StopReceive", GAME_MEMBER(MNetworkClientXLive_StopReceive)},
-    {0xA41330, "auto_network", "function_A41330", GAME_MEMBER(function_A41330)},
-    {0xA41360, "auto_network", "MNetworkServerXLive_Destruct", GAME_MEMBER(MNetworkServerXLive_Destruct)},
-    {0xA413D0, "auto_network", "MNetworkServerXLive_Slot50_Forward", GAME_MEMBER(MNetworkServerXLive_Slot50_Forward)},
-    {0xA413E0, "auto_network", "MNetworkServerXLive_Slot54_Forward", GAME_MEMBER(MNetworkServerXLive_Slot54_Forward)},
-    {0xA413F0, "auto_network", "MNetworkServerXLive_Slot58_Forward", enter_A413F0},
-    {0xA41400, "auto_network", "MNetworkServerXLive_DisconnectPeer", GAME_MEMBER(MNetworkServerXLive_DisconnectPeer)},
-    {0xA41440, "auto_network", "MNetworkServerXLive_GetPeerLatency", GAME_STDCALL(MNetworkServerXLive_GetPeerLatency)},
-    {0xA41470, "auto_network", "MNetworkServerXLive_GetPeerProfileValue", GAME_STDCALL(MNetworkServerXLive_GetPeerProfileValue)},
-    {0xA414A0, "auto_network", "MNetworkServerXLive_GetPeerPendingCount", GAME_STDCALL(MNetworkServerXLive_GetPeerPendingCount)},
-    {0xA414D0, "auto_network", "MNetworkClientXLive_Construct", GAME_MEMBER(MNetworkClientXLive_Construct)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_Update), "auto_network", "MNetworkClientXLive_Update", GAME_MEMBER(MNetworkClientXLive_Update)},
+    {EXE_ROW(fn::network::MNetworkClientXLive_StopReceive), "auto_network", "MNetworkClientXLive_StopReceive", GAME_MEMBER(MNetworkClientXLive_StopReceive)},
+    {EXE_ROW(fn::network::function_A41330), "auto_network", "function_A41330", GAME_MEMBER(function_A41330)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_Destruct), "auto_network", "MNetworkServerXLive_Destruct", GAME_MEMBER(MNetworkServerXLive_Destruct)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_Slot50_Forward), "auto_network", "MNetworkServerXLive_Slot50_Forward", GAME_MEMBER(MNetworkServerXLive_Slot50_Forward)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_Slot54_Forward), "auto_network", "MNetworkServerXLive_Slot54_Forward", GAME_MEMBER(MNetworkServerXLive_Slot54_Forward)},
+    {s32(game::exe::fn::network::BSP_MNetworkServerXLive_Slot58_Forward), "auto_network", "MNetworkServerXLive_Slot58_Forward", enter_A413F0},
+    {EXE_ROW(fn::network::MNetworkServerXLive_DisconnectPeer), "auto_network", "MNetworkServerXLive_DisconnectPeer", GAME_MEMBER(MNetworkServerXLive_DisconnectPeer)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_GetPeerLatency), "auto_network", "MNetworkServerXLive_GetPeerLatency", GAME_STDCALL(MNetworkServerXLive_GetPeerLatency)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_GetPeerProfileValue), "auto_network", "MNetworkServerXLive_GetPeerProfileValue", GAME_STDCALL(MNetworkServerXLive_GetPeerProfileValue)},
+    {EXE_ROW(fn::network::MNetworkServerXLive_GetPeerPendingCount), "auto_network", "MNetworkServerXLive_GetPeerPendingCount", GAME_STDCALL(MNetworkServerXLive_GetPeerPendingCount)},
+    {EXE_ROW(fn::network::BSP_MNetworkClientXLive_Construct), "auto_network", "MNetworkClientXLive_Construct", GAME_MEMBER(MNetworkClientXLive_Construct)},
 };
 extern "C" const x32::Fn k3a_00A414D0 = GAME_MEMBER(MNetworkClientXLive_Construct); extern "C" void k3_00A414D0(x32::Cpu& c) { k3a_00A414D0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -490,7 +490,7 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0x673A10, "auto_menu", "HudSupportManager_ConfirmOrder", GAME_MEMBER(HudSupportManager_ConfirmOrder)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_ConfirmOrder), "auto_menu", "HudSupportManager_ConfirmOrder", GAME_MEMBER(HudSupportManager_ConfirmOrder)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -20,14 +20,14 @@ void enter_429F20(Cpu& c) {
     word114 = eax;
     esi = ecx;
     part<u8>(word104, 3) = u8(0);
-    enter(c, entry - 0x114, 0x428BB0u, 0x429F3Bu);  // BitCursor_ReadBits
+    enter(c, entry - 0x114, game::exe::fn::other::BSP_BitCursor_ReadBits, game::exe::fn::other::BSP_BitCursor_ReadOwnedString + 0x1B);  // BitCursor_ReadBits
     edi = part<u8>(word104, 3);
     ecx = edi * 8;
     word110 = ecx;
     edx = entry - 0x100;
     word114 = edx;
     ecx = esi;
-    enter(c, entry - 0x114, 0x428BB0u, 0x429F54u);  // BitCursor_ReadBits
+    enter(c, entry - 0x114, game::exe::fn::other::BSP_BitCursor_ReadBits, game::exe::fn::other::BSP_BitCursor_ReadOwnedString + 0x34);  // BitCursor_ReadBits
     eax = entry - 0x100;
     memory<u8>(entry + edi - 0x100) = u8(0);
     edx = eax + 1;
@@ -40,7 +40,7 @@ at429F60:
     word110 = 0;
     word114 = eax;
     ecx = esi;
-    enter(c, entry - 0x114, 0x41DD40u, 0x429F7Cu);  // NativeString_Resize
+    enter(c, entry - 0x114, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_BitCursor_ReadOwnedString + 0x5C);  // NativeString_Resize
     eax = memory<u32>(esi + 4);
     if (eax == 0) goto at429F94;
     ecx = memory<u32>(esi);
@@ -48,7 +48,7 @@ at429F60:
     edx = entry - 0x100;
     word114 = edx;
     word118 = eax;
-    enter(c, entry - 0x118, 0xBF7680u, 0x429F91u);  // _memcpy
+    enter(c, entry - 0x118, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_BitCursor_ReadOwnedString + 0x71);  // _memcpy
 at429F94:
     edi = word10C;
     esi = word108;
@@ -56,7 +56,7 @@ at429F94:
 }
 
 x32::Rep rows[] = {
-    {0x429F20, "auto_network", "BitCursor_ReadOwnedString", enter_429F20},
+    {s32(game::exe::fn::other::BSP_BitCursor_ReadOwnedString), "auto_network", "BitCursor_ReadOwnedString", enter_429F20},
 };
 const bool installed = install(rows);
 }  // namespace

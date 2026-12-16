@@ -26,7 +26,7 @@ void enter_968790(Cpu& c) {
     { const u32 old = u32(s32(ecx)); const u32 result = u32(u32(s32(ecx) >> 2)); ecx = result; zero = result == 0; }
     if (!zero) goto at9687AE;
 at9687A9:
-    enter(c, entry - 8, 0xBF6713u, 0x9687AEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::script::fn_968790 + 0x1E);  // LIBCRT_unmatched_00bf6713
 at9687AE:
     esi = memory<u32>(esi + 4);
     eax = memory<u32>(esi);
@@ -70,7 +70,7 @@ bool KillSubscription_Matches(KillSubscription* self, Object_7* object) {
     const s32 result2 = call<s32>(u32(*self->lastAttackerPlayerIndex.get()), &self->lastAttackerPlayerIndex, {object->field_4->field_8});
     if (u8(value) == 0 || u8(value2) == 0 || u8(result2) == 0) return false;
     s32 value_8 = self->field_8;
-    if (value_8 == 0) value_8 = 0xf8a0c8;
+    if (value_8 == 0) value_8 = game::exe::var::data::data_F8A0C8;
     exe::function_4254B0(result2, kText_LuaListener_Kill_matched_s_callback_func, value_8);
     return true;
 }
@@ -80,18 +80,18 @@ s32 EventSubscription_SaveCallback(KillSubscription* self, Object_9* writer) {
     Object_10 local{};
     local.field_0 = 0;
     s32 value_8 = self->field_8;
-    if (value_8 == 0) value_8 = 0xf8a0c8;
+    if (value_8 == 0) value_8 = game::exe::var::data::data_F8A0C8;
     local.field_4 = value_8;
     return callVirtual<s32>(writer, 3, {0, kText_callback, local.field_0, local.field_4});
 }
 
 x32::Rep rows[] = {
-    {0x968790, "auto_script", "sub_968790", enter_968790},
-    {0x968810, "auto_script", "FailureSubscription_Matches", GAME_MEMBER(FailureSubscription_Matches)},
-    {0x96AA90, "auto_script", "EventSubscription_LoadCallback", GAME_MEMBER(EventSubscription_LoadCallback)},
-    {0x96AAD0, "auto_script", "Subscription_LoadMinMax", GAME_REGISTERS(Subscription_LoadMinMax)},
-    {0x96ACE0, "auto_script", "KillSubscription_Matches", GAME_MEMBER(KillSubscription_Matches)},
-    {0x96D2B0, "auto_script", "EventSubscription_SaveCallback", GAME_MEMBER(EventSubscription_SaveCallback)},
+    {s32(game::exe::fn::script::fn_968790), "auto_script", "sub_968790", enter_968790},
+    {EXE_ROW(fn::script::FailureSubscription_Matches), "auto_script", "FailureSubscription_Matches", GAME_MEMBER(FailureSubscription_Matches)},
+    {EXE_ROW(fn::script::EventSubscription_LoadCallback), "auto_script", "EventSubscription_LoadCallback", GAME_MEMBER(EventSubscription_LoadCallback)},
+    {EXE_ROW(fn::script::BSP_Subscription_LoadMinMax), "auto_script", "Subscription_LoadMinMax", GAME_REGISTERS(Subscription_LoadMinMax)},
+    {EXE_ROW(fn::script::KillSubscription_Matches), "auto_script", "KillSubscription_Matches", GAME_MEMBER(KillSubscription_Matches)},
+    {EXE_ROW(fn::script::EventSubscription_SaveCallback), "auto_script", "EventSubscription_SaveCallback", GAME_MEMBER(EventSubscription_SaveCallback)},
 };
 extern "C" const x32::Fn k3a_0096AAD0 = GAME_REGISTERS(Subscription_LoadMinMax); extern "C" void k3_0096AAD0(x32::Cpu& c) { k3a_0096AAD0(c); }   // K3 direct target
 const bool installed = install(rows);

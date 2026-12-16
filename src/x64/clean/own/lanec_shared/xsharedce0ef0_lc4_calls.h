@@ -6,7 +6,7 @@
 namespace game::xsharedce0ef0_lc4 {
 
 namespace exe {
-inline s32 Mit_PoolAllocator_480_32_Destruct(Word self) { return call<s32>(0xB8C2E0, self); }
-inline s32 Mit_PoolAllocator_404_32_Destruct(Word self) { return call<s32>(0xB8FF60, self); }
+inline s32 Mit_PoolAllocator_480_32_Destruct(Word self) { return call<s32>(game::exe::fn::other::Mit_PoolAllocator_480_32_Destruct, self); }
+inline s32 Mit_PoolAllocator_404_32_Destruct(Word self) { return call<s32>(game::exe::fn::other::Mit_PoolAllocator_404_32_Destruct, self); }
 }
 }

@@ -24,7 +24,7 @@ FoliageTypeRecord* FoliageTypeRecord_Assign(FoliageTypeRecord* self, Object_3* o
 }
 
 x32::Rep rows[] = {
-    {0xAE6840, "auto_scene", "FoliageTypeRecord_Assign", GAME_MEMBER(FoliageTypeRecord_Assign)},
+    {EXE_ROW(fn::ocean::BSP_FoliageTypeRecord_Assign), "auto_scene", "FoliageTypeRecord_Assign", GAME_MEMBER(FoliageTypeRecord_Assign)},
 };
 const bool installed = install(rows);
 }  // namespace

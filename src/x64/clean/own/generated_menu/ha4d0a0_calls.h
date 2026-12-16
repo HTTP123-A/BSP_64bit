@@ -5,6 +5,6 @@
 namespace game::ha4d0a0 {
 
 namespace exe {
-inline s32 MovieTextureBase_ScalarDelete(Word self, Word a1) { return callVia<s32>(k3_00A4D2F0, 0xA4D2F0, self, {a1}); }
+inline s32 MovieTextureBase_ScalarDelete(Word self, Word a1) { return callVia<s32>(k3_00A4D2F0, game::exe::fn::render::BSP_MovieTextureBase_ScalarDelete, self, {a1}); }
 }
 }

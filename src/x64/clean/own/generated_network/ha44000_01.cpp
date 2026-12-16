@@ -17,7 +17,7 @@ void XLiveSystem_OnVoicePacket(XLiveSystem* self, VoicePacket* packet) {
 }
 
 x32::Rep rows[] = {
-    {0xA44000, "auto_network", "XLiveSystem_OnVoicePacket", GAME_MEMBER(XLiveSystem_OnVoicePacket)},
+    {EXE_ROW(fn::network::XLiveSystem_OnVoicePacket), "auto_network", "XLiveSystem_OnVoicePacket", GAME_MEMBER(XLiveSystem_OnVoicePacket)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -130,18 +130,18 @@ s32 CloudManager_CreateCloudClass(CloudManager* self, s32 arg1, s32 arg2, float 
 }
 
 x32::Rep rows[] = {
-    {0xBBCD50, "auto_effects", "CloudManager_SetColour60", GAME_MEMBER(CloudManager_SetColour60)},
-    {0xBBCD70, "auto_effects", "CloudManager_GetColour70", GAME_MEMBER(CloudManager_GetColour70)},
-    {0xBBCD90, "auto_effects", "CloudManager_SetColour70", GAME_MEMBER(CloudManager_SetColour70)},
-    {0xBBCDB0, "auto_effects", "CloudManager_GetColour80", GAME_MEMBER(CloudManager_GetColour80)},
-    {0xBBCDE0, "auto_effects", "CloudManager_SetColour80", GAME_MEMBER(CloudManager_SetColour80)},
-    {0xBBCE30, "auto_effects", "CloudManager_Set94", GAME_MEMBER(CloudManager_Set94)},
-    {0xBBCE40, "auto_effects", "TaggedLeaf_ReadDword0094", GAME_MEMBER(TaggedLeaf_ReadDword0094)},
-    {0xBBCE60, "auto_effects", "CloudManager_SetWindEnabled", GAME_MEMBER(CloudManager_SetWindEnabled)},
-    {0xBBCE70, "auto_effects", "TaggedLeaf_ReadByte0099", GAME_MEMBER(TaggedLeaf_ReadByte0099)},
-    {0xBBCFE0, "auto_effects", "CloudManager_SetEnabled", GAME_MEMBER(CloudManager_SetEnabled)},
-    {0xBBD470, "auto_effects", "CloudManager_RegisterNode", GAME_MEMBER(CloudManager_RegisterNode)},
-    {0xBBD6C0, "auto_effects", "CloudManager_CreateCloudClass", GAME_MEMBER(CloudManager_CreateCloudClass)},
+    {EXE_ROW(fn::effects::CloudManager_SetColour60), "auto_effects", "CloudManager_SetColour60", GAME_MEMBER(CloudManager_SetColour60)},
+    {EXE_ROW(fn::effects::CloudManager_GetColour70), "auto_effects", "CloudManager_GetColour70", GAME_MEMBER(CloudManager_GetColour70)},
+    {EXE_ROW(fn::effects::CloudManager_SetColour70), "auto_effects", "CloudManager_SetColour70", GAME_MEMBER(CloudManager_SetColour70)},
+    {EXE_ROW(fn::effects::CloudManager_GetColour80), "auto_effects", "CloudManager_GetColour80", GAME_MEMBER(CloudManager_GetColour80)},
+    {EXE_ROW(fn::effects::CloudManager_SetColour80), "auto_effects", "CloudManager_SetColour80", GAME_MEMBER(CloudManager_SetColour80)},
+    {EXE_ROW(fn::effects::CloudManager_Set94), "auto_effects", "CloudManager_Set94", GAME_MEMBER(CloudManager_Set94)},
+    {EXE_ROW(fn::effects::TaggedLeaf_ReadDword0094), "auto_effects", "TaggedLeaf_ReadDword0094", GAME_MEMBER(TaggedLeaf_ReadDword0094)},
+    {EXE_ROW(fn::ocean::BSP_CloudManager_SetWindEnabled), "auto_effects", "CloudManager_SetWindEnabled", GAME_MEMBER(CloudManager_SetWindEnabled)},
+    {EXE_ROW(fn::effects::TaggedLeaf_ReadByte0099), "auto_effects", "TaggedLeaf_ReadByte0099", GAME_MEMBER(TaggedLeaf_ReadByte0099)},
+    {EXE_ROW(fn::ocean::BSP_CloudManager_SetEnabled), "auto_effects", "CloudManager_SetEnabled", GAME_MEMBER(CloudManager_SetEnabled)},
+    {EXE_ROW(fn::ocean::BSP_CloudManager_RegisterNode), "auto_effects", "CloudManager_RegisterNode", GAME_MEMBER(CloudManager_RegisterNode)},
+    {EXE_ROW(fn::ocean::BSP_CloudManager_CreateCloudClass), "auto_effects", "CloudManager_CreateCloudClass", GAME_MEMBER(CloudManager_CreateCloudClass)},
 };
 extern "C" const x32::Fn k3a_00BBD6C0 = GAME_MEMBER(CloudManager_CreateCloudClass); extern "C" void k3_00BBD6C0(x32::Cpu& c) { k3a_00BBD6C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBCE60 = GAME_MEMBER(CloudManager_SetWindEnabled); extern "C" void k3_00BBCE60(x32::Cpu& c) { k3a_00BBCE60(c); }   // K3 direct target

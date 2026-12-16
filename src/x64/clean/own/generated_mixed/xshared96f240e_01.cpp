@@ -268,7 +268,7 @@ s32 function_98FC20(StdBasicStreambuf* self) {
                         value_34 = local.field_34;
                         object8 = pointer<Object_29>(at<s32>(&local.field_24, 0));
                     }
-                    if (&local.field_20 != pointer<LegacySboString>(0xFFFFFFFE)) {
+                    if (&local.field_20 != pointer<LegacySboString>(u32(-2))) {
                         auto* object12 = value_38 >= 16u ? object8 : &local.field_24;
                         if (addressOf(object) >= addressOf(&object12->items_0[value_34])) {
                             value_38 = local.field_38;
@@ -301,7 +301,7 @@ s32 function_98FC20(StdBasicStreambuf* self) {
                         value_38 = local.field_38;
                         object8 = pointer<Object_29>(at<s32>(&local.field_24, 0));
                     }
-                    if (&local.field_20 != pointer<LegacySboString>(0xFFFFFFFE) && value_38 < 16u) object8 = &local.field_24;
+                    if (&local.field_20 != pointer<LegacySboString>(u32(-2)) && value_38 < 16u) object8 = &local.field_24;
                     auto* stdBasicStreambuf_8 = local.stdBasicStreambuf_8.get();
                     const s32 result3 = callVirtual<s32>(stdBasicStreambuf_8->field_3C.get(), 4, {&stdBasicStreambuf_8->field_44, object5, &object->items_0[value_34], &local.field_4, &local.field_3, &local.field_4, &local.field_C});
                     if (result3 < 0) {
@@ -352,7 +352,7 @@ s32 function_98FC20(StdBasicStreambuf* self) {
                             value_382 = local.field_38;
                             object9 = pointer<Object_29>(at<s32>(&local.field_24, 0));
                         }
-                        if (&local.field_20 != pointer<LegacySboString>(0xFFFFFFFE) && value_382 < 16u) object9 = &local.field_24;
+                        if (&local.field_20 != pointer<LegacySboString>(u32(-2)) && value_382 < 16u) object9 = &local.field_24;
                         exe::LegacySboString_Erase(&local.field_20, 0, s32(local.field_4.address - addressOf(object6)));
                     }
                     else {
@@ -381,18 +381,18 @@ s32 function_98FC20(StdBasicStreambuf* self) {
 }
 
 x32::Rep rows[] = {
-    {0x96F240, "auto_mixed", "function_96F240", GAME_STDCALL(function_96F240)},
-    {0x973CE0, "auto_mixed", "function_973CE0", GAME_STDCALL(function_973CE0)},
-    {0x975D00, "auto_mixed", "function_975D00", GAME_MEMBER(function_975D00)},
-    {0x9792B0, "auto_mixed", "function_9792B0", GAME_MEMBER(function_9792B0)},
-    {0x979320, "auto_mixed", "function_979320", GAME_MEMBER(function_979320)},
-    {0x979490, "auto_mixed", "function_979490", GAME_MEMBER(function_979490)},
-    {0x979510, "auto_mixed", "function_979510", GAME_MEMBER(function_979510)},
-    {0x97BC70, "auto_mixed", "function_97BC70", GAME_MEMBER(function_97BC70)},
-    {0x98DDE0, "auto_mixed", "function_98DDE0", GAME_MEMBER(function_98DDE0)},
-    {0x98E850, "auto_mixed", "function_98E850", GAME_MEMBER(function_98E850)},
-    {0x98F0C0, "auto_mixed", "function_98F0C0", GAME_MEMBER(function_98F0C0)},
-    {0x98FC20, "auto_mixed", "function_98FC20", GAME_MEMBER(function_98FC20)},
+    {EXE_ROW(fn::mixed::function_96F240), "auto_mixed", "function_96F240", GAME_STDCALL(function_96F240)},
+    {EXE_ROW(fn::mixed::function_973CE0), "auto_mixed", "function_973CE0", GAME_STDCALL(function_973CE0)},
+    {EXE_ROW(fn::mission::raidSoundOf), "auto_mixed", "function_975D00", GAME_MEMBER(function_975D00)},
+    {EXE_ROW(fn::shared::fn_9792B0), "auto_mixed", "function_9792B0", GAME_MEMBER(function_9792B0)},
+    {EXE_ROW(fn::mixed::function_979320), "auto_mixed", "function_979320", GAME_MEMBER(function_979320)},
+    {EXE_ROW(fn::shared::fn_979490), "auto_mixed", "function_979490", GAME_MEMBER(function_979490)},
+    {EXE_ROW(fn::mixed::function_979510), "auto_mixed", "function_979510", GAME_MEMBER(function_979510)},
+    {EXE_ROW(fn::mixed::function_97BC70), "auto_mixed", "function_97BC70", GAME_MEMBER(function_97BC70)},
+    {EXE_ROW(fn::mixed::function_98DDE0), "auto_mixed", "function_98DDE0", GAME_MEMBER(function_98DDE0)},
+    {EXE_ROW(fn::mixed::function_98E850), "auto_mixed", "function_98E850", GAME_MEMBER(function_98E850)},
+    {EXE_ROW(fn::shared::fn_98F0C0), "auto_mixed", "function_98F0C0", GAME_MEMBER(function_98F0C0)},
+    {EXE_ROW(fn::mixed::function_98FC20), "auto_mixed", "function_98FC20", GAME_MEMBER(function_98FC20)},
 };
 extern "C" const x32::Fn k3a_00975D00 = GAME_MEMBER(function_975D00); extern "C" void k3_00975D00(x32::Cpu& c) { k3a_00975D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0098F0C0 = GAME_MEMBER(function_98F0C0); extern "C" void k3_0098F0C0(x32::Cpu& c) { k3a_0098F0C0(c); }   // K3 direct target

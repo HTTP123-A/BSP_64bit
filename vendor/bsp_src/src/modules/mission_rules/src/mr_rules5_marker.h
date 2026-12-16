@@ -25,26 +25,26 @@
 
 namespace mr {
 
-constexpr u32 MK_VT_INSTANCE = 0xCF8F68;
-constexpr u32 MK_VT_CLASS = 0xCF8F78;
-constexpr u32 MK_EMPTY = 0xE19980;        // static "" used when a NativeString buffer is null
-constexpr u32 MK_REGISTRY = 0xE19974;     // MarkerClassRegistry (ecx of 6DBC10 LookupOrInsert)
-constexpr u32 MK_UPDATE_POSE = 0x6D7FC0;  // ported (fn 84), called through its exe address like the exe
-constexpr u32 MK_CLASS_CTOR = 0x6D8FC0;   // ported (fn 86), idem
-constexpr u32 MK_IT_INNER = 0x6D7D20;     // ++ inner map iterator
-constexpr u32 MK_IT_A = 0x6D6B70;         // ++ outer map +14
-constexpr u32 MK_IT_B = 0x6D7DA0;         // ++ outer map +20
-constexpr u32 MK_IT_SET = 0x6D6AD0;       // ++ set +2C / +38
-constexpr u32 MK_COPY44 = 0x4134F0;       // Matrix_Copy4x4X87(src) thiscall, ret 4
-constexpr u32 MK_ROTX = 0xB64640;         // Matrix_BuildRotationX fastcall(ecx = out, edx = &angle) -> eax, ret 0
-constexpr u32 MK_ROTY = 0xB646E0;         // Matrix_BuildRotationY, idem
-constexpr u32 MK_ROTZN = 0x42B4D0;        // Matrix_SetRotationZNegated(float) thiscall -> eax, ret 4
-constexpr u32 MK_BUILDPATH = 0x6D9300;    // GuiElement_BuildPath fastcall(ecx = out NativeString, edx = element) -> eax
-constexpr u32 MK_FINDWIDGET = 0x8C8C20;   // GuiManager_FindWidgetByDottedPath(ecx = NativeString*) -> widget, ret 0
-constexpr u32 MK_SET_INSERT = 0x6DA5B0;   // set<GuiElement*>::insert(out pair, const T*) ret 8
+constexpr u32 MK_VT_INSTANCE = ::game::exe::var::rdata::rdata_CF8F68;
+constexpr u32 MK_VT_CLASS = ::game::exe::var::rdata::rdata_CF8F78;
+constexpr u32 MK_EMPTY = ::game::exe::var::data::data_E19980;        // static "" used when a NativeString buffer is null
+constexpr u32 MK_REGISTRY = ::game::exe::var::data::data_E19974;     // MarkerClassRegistry (ecx of 6DBC10 LookupOrInsert)
+constexpr u32 MK_UPDATE_POSE = ::game::exe::fn::other::BSP_MarkerInstance_UpdatePose;  // ported (fn 84), called through its exe address like the exe
+constexpr u32 MK_CLASS_CTOR = ::game::exe::fn::other::BSP_MarkerClass_Construct;   // ported (fn 86), idem
+constexpr u32 MK_IT_INNER = ::game::exe::fn::other::fn_6D7D20;     // ++ inner map iterator
+constexpr u32 MK_IT_A = ::game::exe::fn::other::fn_6D6B70;         // ++ outer map +14
+constexpr u32 MK_IT_B = ::game::exe::fn::other::fn_6D7DA0;         // ++ outer map +20
+constexpr u32 MK_IT_SET = ::game::exe::fn::other::fn_6D6AD0;       // ++ set +2C / +38
+constexpr u32 MK_COPY44 = ::game::exe::fn::other::BSP_Matrix_Copy4x4X87;       // Matrix_Copy4x4X87(src) thiscall, ret 4
+constexpr u32 MK_ROTX = ::game::exe::fn::ship::moveRamps;         // Matrix_BuildRotationX fastcall(ecx = out, edx = &angle) -> eax, ret 0
+constexpr u32 MK_ROTY = ::game::exe::fn::matrix::buildRotationY;         // Matrix_BuildRotationY, idem
+constexpr u32 MK_ROTZN = ::game::exe::fn::scene::Matrix_SetRotationZNegated;        // Matrix_SetRotationZNegated(float) thiscall -> eax, ret 4
+constexpr u32 MK_BUILDPATH = ::game::exe::fn::hud::BSP_GuiElement_BuildPath;    // GuiElement_BuildPath fastcall(ecx = out NativeString, edx = element) -> eax
+constexpr u32 MK_FINDWIDGET = ::game::exe::fn::menu::GuiManager_FindWidgetByDottedPath;   // GuiManager_FindWidgetByDottedPath(ecx = NativeString*) -> widget, ret 0
+constexpr u32 MK_SET_INSERT = ::game::exe::fn::other::fn_6DA5B0;   // set<GuiElement*>::insert(out pair, const T*) ret 8
 // writer / reader key strings (addresses only)
-constexpr u32 MK_S_MARKERS = 0xCF8FB8, MK_S_NAME = 0xCE4AD0, MK_S_ENTITY = 0xCF16BC, MK_S_MARKERS2 = 0xCF8FA8,
-              MK_S_KEY2 = 0xCF8FA4, MK_S_SET1 = 0xCF8F94, MK_S_SET2 = 0xCF8F7C;
+constexpr u32 MK_S_MARKERS = ::game::exe::var::text::entityMarkers, MK_S_NAME = ::game::exe::var::strings::type, MK_S_ENTITY = ::game::exe::var::text::id, MK_S_MARKERS2 = ::game::exe::var::text::positionMarkers,
+              MK_S_KEY2 = ::game::exe::var::text::pos, MK_S_SET1 = ::game::exe::var::text::guiHighlights, MK_S_SET2 = ::game::exe::var::text::recursiveGuiHighlights;
 
 
 // ------------------------------------------------------------------ x87 helpers. NaN rule (HOW_TO_SUBMIT): one NaN
@@ -118,7 +118,7 @@ void mk_update_pose_6d7fc0_t(E& e, u32 s) {
     const u32 ent = e.r32(s + 4);
     u32 src = s + 8;
     if (ent) {
-        if (e.r8(ent + 0xC8) == 0) call_v(e, 0x414DB0, ent, {});   // EntityPose_RefreshWorld
+        if (e.r8(ent + 0xC8) == 0) call_v(e, ::game::exe::fn::entity::refreshWorld, ent, {});   // EntityPose_RefreshWorld
         src = ent + 0xFC;
     }
     e.w32(F + 0xC, e.r32(src));
@@ -169,12 +169,12 @@ u32 mk_instance_ctor_6d8750_t(E& e, u32 s, u32 cls, u32 ent, u32 x, u32 y, u32 z
     const u32 o = call_i(e, vfn(e, res, 8), res, {0, 0x3F800000u});   // Create(0, 1.0f)
     e.w32(s + 0x18, o);
     const u32 root = e.r32(e.r32(G_GAME) + 0x19EC);
-    call_v(e, 0xB6D890, e.r32(o + 0xC), {root});                       // Node_PropagateRootRegistration
+    call_v(e, ::game::exe::fn::ship::initModel, e.r32(o + 0xC), {root});                       // Node_PropagateRootRegistration
     if (e.r8(e.r32(s + 0x14) + 0x1C) != 0) {
         e.w32(s + 0x1C, 0);
     } else {
-        const u32 ra[2] = {0u, 0x45849000u};   // fldz / fld [CF8F74] = 4242.0f, FSTP dword
-        const double r = e.call(0xBD2F10, 1, ra, 2, RET_ST0).st0;
+        const u32 ra[2] = {0u, ::game::exe::floatBits(4242.0f)};   // fldz / fld [CF8F74] = 4242.0f, FSTP dword
+        const double r = e.call(::game::exe::fn::random::between, 1, ra, 2, RET_ST0).st0;
         e.wf(s + 0x1C, (float)r);                                          // Random_UniformFloatRange(0, 4242)
     }
     call_v(e, MK_UPDATE_POSE, s, {});
@@ -205,7 +205,7 @@ u32 mk_class_ctor_6d8fc0(E& e, u32 s, u32 mesh, u32 anim, u32 a2, u32 a3) {
     const u32 mk = e.local_mark();
     const u32 T = e.local(8);
     call_v(e, MSG_ASSIGN, T, {p});                 // NativeString(const char*) into the uninitialised local
-    const u32 r = call_i(e, 0x7188A0, T, {});       // Resource_LoadWithGameFactory
+    const u32 r = call_i(e, ::game::exe::fn::effect::load, T, {});       // Resource_LoadWithGameFactory
     const u32 buf = e.r32(T + 4);
     e.w32(s + 0x14, r);
     msg_free(e, buf, buf ? e.r32(T) : 0);
@@ -220,41 +220,41 @@ template <class E>
 void mk_load_globals_6dbeb0(E& e) {
     const u32 mk = e.local_mark();
     const u32 F = e.local(0xB0);
-    const u32 gl = call_i(e, 0xB67980, e.r32(G_GAME) + 0x1A0C, {F + 0x78});   // LuaStateOwner_GetGlobals
-    call_i(e, 0xB67800, gl, {F + 0x4C, 0xCF8FE8});                              // ["MarkerClasses"]
-    call_v(e, 0xB67700, F + 0x78, {});
-    call_v(e, 0xB65F50, F + 0x38, {});
-    call_v(e, 0xB65F50, F + 0x24, {});
-    call_v(e, 0xB67080, F + 0x4C, {F + 0x38, F + 0x24});                        // IterateFirst(&key, &value)
-    while ((call_i(e, 0xB66420, F + 0x4C, {F + 0x38}) & 0xFF) == 0) {            // !IsUnbound(key)
-        const u32 kp = call_i(e, 0xB662B0, F + 0x38, {});                       // key:GetString()
+    const u32 gl = call_i(e, ::game::exe::fn::lua::globals, e.r32(G_GAME) + 0x1A0C, {F + 0x78});   // LuaStateOwner_GetGlobals
+    call_i(e, ::game::exe::fn::lua::byName, gl, {F + 0x4C, ::game::exe::var::text::MarkerClasses});                              // ["MarkerClasses"]
+    call_v(e, ::game::exe::fn::lua::end, F + 0x78, {});
+    call_v(e, ::game::exe::fn::luaObject::construct, F + 0x38, {});
+    call_v(e, ::game::exe::fn::luaObject::construct, F + 0x24, {});
+    call_v(e, ::game::exe::fn::mission::firstPair, F + 0x4C, {F + 0x38, F + 0x24});                        // IterateFirst(&key, &value)
+    while ((call_i(e, ::game::exe::fn::mission::pairsOver, F + 0x4C, {F + 0x38}) & 0xFF) == 0) {            // !IsUnbound(key)
+        const u32 kp = call_i(e, ::game::exe::fn::lua::text, F + 0x38, {});                       // key:GetString()
         mk_str_from_c(e, F + 0x10, kp);
         if (e.r32(F + 0x14)) call_v(e, G_MEMCPY, 0, {e.r32(F + 0x14), kp, e.r32(F + 0x10) + 1});
-        u32 o = call_i(e, 0xB67800, F + 0x24, {F + 0x8C, 0xCE5FD0});            // ["Mesh"]
-        const u32 mp = call_i(e, 0xB662B0, o, {});
+        u32 o = call_i(e, ::game::exe::fn::lua::byName, F + 0x24, {F + 0x8C, ::game::exe::var::scene::textMesh});            // ["Mesh"]
+        const u32 mp = call_i(e, ::game::exe::fn::lua::text, o, {});
         mk_str_from_c(e, F + 0x18, mp);
         const u32 mbuf = e.r32(F + 0x1C), mlen = e.r32(F + 0x18);
         if (mbuf) call_v(e, G_MEMCPY, 0, {mbuf, mp, mlen + 1});
-        call_v(e, 0xB67700, F + 0x8C, {});
-        o = call_i(e, 0xB67800, F + 0x24, {F + 0x64, 0xCF8FE0});                // ["Anim"]
-        const u32 anim = call_i(e, 0xB66290, o, {});                            // GetInteger
-        call_v(e, 0xB67700, F + 0x64, {});
-        o = call_i(e, 0xB67800, F + 0x24, {F + 0x64, 0xCF8FD0});                // ["Synchronized"]
-        e.w8(F + 0x20, (u8)call_i(e, 0xB66250, o, {}));                         // GetBoolean -> al
-        call_v(e, 0xB67700, F + 0x64, {});
+        call_v(e, ::game::exe::fn::lua::end, F + 0x8C, {});
+        o = call_i(e, ::game::exe::fn::lua::byName, F + 0x24, {F + 0x64, ::game::exe::var::text::Anim});                // ["Anim"]
+        const u32 anim = call_i(e, ::game::exe::fn::scriptArgs::toInteger, o, {});                            // GetInteger
+        call_v(e, ::game::exe::fn::lua::end, F + 0x64, {});
+        o = call_i(e, ::game::exe::fn::lua::byName, F + 0x24, {F + 0x64, ::game::exe::var::text::Synchronized});                // ["Synchronized"]
+        e.w8(F + 0x20, (u8)call_i(e, ::game::exe::fn::mission::yesNo, o, {}));                         // GetBoolean -> al
+        call_v(e, ::game::exe::fn::lua::end, F + 0x64, {});
         const u32 nw = call_i(e, G_NEW, 0, {0x20});
         // the 4th argument is the whole dword at F+20: 3 upper bytes = whatever the stack slot held (harness mask FF)
         const u32 cls = nw ? call_i(e, MK_CLASS_CTOR, nw, {F + 0x10, F + 0x18, anim, e.r32(F + 0x20)}) : 0;
-        const u32 slot = call_i(e, 0x6DBC10, MK_REGISTRY, {F + 0x10});           // LookupOrInsert(&name)
+        const u32 slot = call_i(e, ::game::exe::fn::other::BSP_MarkerClassRegistry_LookupOrInsert, MK_REGISTRY, {F + 0x10});           // LookupOrInsert(&name)
         e.w32(slot, cls);
         msg_free(e, mbuf, mlen);                                                  // cached ptr / len (exe edi / ebp)
         const u32 nb = e.r32(F + 0x14);
         msg_free(e, nb, nb ? e.r32(F + 0x10) : 0);
-        call_v(e, 0xB67190, F + 0x4C, {F + 0x38, F + 0x24});                    // IterateNext
+        call_v(e, ::game::exe::fn::mission::nextPair, F + 0x4C, {F + 0x38, F + 0x24});                    // IterateNext
     }
-    call_v(e, 0xB67700, F + 0x24, {});
-    call_v(e, 0xB67700, F + 0x38, {});
-    call_v(e, 0xB67700, F + 0x4C, {});
+    call_v(e, ::game::exe::fn::lua::end, F + 0x24, {});
+    call_v(e, ::game::exe::fn::lua::end, F + 0x38, {});
+    call_v(e, ::game::exe::fn::lua::end, F + 0x4C, {});
     e.local_release(mk);
 }
 
@@ -268,7 +268,7 @@ void mk_forget_entity_6dda40(E& e, u32 s, u32 id) {
     const u32 M = s + 0x14;
     e.w32(F + 0x28, id);
     e.w32(F + 0x10, M);
-    call_v(e, 0x6D8D10, M, {F + 0x14, F + 0x28});   // find(&out it, &id)
+    call_v(e, ::game::exe::fn::scene::function_6D8D10, M, {F + 0x14, F + 0x28});   // find(&out it, &id)
     u32 bx = e.r32(F + 0x14);
     u32 di = e.r32(M + 4);
     if (bx == 0 || bx != M) invalid_param(e);

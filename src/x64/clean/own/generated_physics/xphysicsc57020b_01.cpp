@@ -29,7 +29,7 @@ void enter_C5CAE0(Cpu& c) {
     u32 &wordC8 = memory<u32>(entry - 0xC8), &wordCC = memory<u32>(entry - 0xCC), &wordD0 = memory<u32>(entry - 0xD0), &wordD4 = memory<u32>(entry - 0xD4);
     u32 &wordD8 = memory<u32>(entry - 0xD8);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCC85E8u;
+    word8 = game::exe::fn::eh::DYN_ConvexHull_BuildTriangles_00C5CAE0;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     eax = arg2;
@@ -63,7 +63,7 @@ atC5CB29:
     word7C = ebx;
     if (zero) goto atC5CB70;
     esi = entry - 0x7C;
-    enter(c, entry - 0xC8, 0x40EEF0u, 0xC5CB6Cu);  // DYN_Vector4_SetCapacity_0040EEF0
+    enter(c, entry - 0xC8, game::exe::fn::other::DYN_Vector4_SetCapacity_0040EEF0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x8C);  // DYN_Vector4_SetCapacity_0040EEF0
     ebx = word7C;
 atC5CB70:
     eax = arg2;
@@ -76,7 +76,7 @@ atC5CB70:
     word64 = edi;
     if (zero) goto atC5CBA8;
     esi = entry - 0x64;
-    enter(c, entry - 0xC8, 0x40EEF0u, 0xC5CB9Bu);  // DYN_Vector4_SetCapacity_0040EEF0
+    enter(c, entry - 0xC8, game::exe::fn::other::DYN_Vector4_SetCapacity_0040EEF0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0xBB);  // DYN_Vector4_SetCapacity_0040EEF0
     edi = word64;
     eax = arg2;
     ecx = 0;
@@ -106,7 +106,7 @@ atC5CBDC:
     ecx = 0 - ecx;
     ecx |= eax;
     wordCC = ecx;
-    enter(c, entry - 0xCC, 0xBF55BEu, 0xC5CBF8u);  // operator_new
+    enter(c, entry - 0xCC, game::exe::fn::memory::takeBytes, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x118);  // operator_new
     { const u32 left = word60, right = 0, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     edi = eax;
     word64 = edi;
@@ -124,7 +124,7 @@ atC5CC10:
 atC5CC21:
     if (esi == 0) goto atC5CC2E;
     wordCC = esi;
-    enter(c, entry - 0xCC, 0xBF6989u, 0xC5CC2Bu);  // _free_00bf6989
+    enter(c, entry - 0xCC, game::exe::fn::crt::free, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x14B);  // _free_00bf6989
 atC5CC2E:
     eax = word60;
     memory<u32>(edi + eax * 4) = 1;
@@ -147,7 +147,7 @@ atC5CC57:
     ecx = 0 - ecx;
     ecx |= eax;
     wordCC = ecx;
-    enter(c, entry - 0xCC, 0xBF55BEu, 0xC5CC73u);  // operator_new
+    enter(c, entry - 0xCC, game::exe::fn::memory::takeBytes, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x193);  // operator_new
     { const u32 left = word78, right = 0, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     ebx = eax;
     word7C = ebx;
@@ -166,7 +166,7 @@ atC5CC90:
 atC5CCA1:
     if (esi == 0) goto atC5CCAE;
     wordCC = esi;
-    enter(c, entry - 0xCC, 0xBF6989u, 0xC5CCABu);  // _free_00bf6989
+    enter(c, entry - 0xCC, game::exe::fn::crt::free, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x1CB);  // _free_00bf6989
 atC5CCAE:
     eax = word78;
     fpu.push(part<float>(word98, 0));
@@ -292,9 +292,9 @@ atC5CE2C:
     part<float>(wordB4, 0) = float(fpu.pop());
     fpu.push(part<float>(wordB4, 0));
     part<float>(wordCC, 0) = float(fpu.pop());
-    enter(c, entry - 0xCC, 0x4011D0u, 0xC5CE7Du);  // Math_SqrtFloat
+    enter(c, entry - 0xCC, game::exe::fn::other::BSP_Math_SqrtFloat, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x39D);  // Math_SqrtFloat
     ecx = arg2;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A318u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A318));
     eax = entry - 0x64;
     wordCC = eax;
     wordD0 = ecx;
@@ -302,16 +302,16 @@ atC5CE2C:
     wordD4 = ebp;
     edx = entry - 0x58;
     wordD8 = edx;
-    enter(c, entry - 0xD8, 0xC58920u, 0xC5CE9Fu);  // DYN_ConvexHull_SelectSimplex_00C58920
+    enter(c, entry - 0xD8, game::exe::fn::ships::DYN_ConvexHull_SelectSimplex_00C58920, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x3BF);  // DYN_ConvexHull_SelectSimplex_00C58920
     esi = word58;
     if (esi != 0xFFFFFFFFu) goto atC5CEC9;
     if (edi == 0) goto atC5CEB5;
     wordCC = edi;
-    enter(c, entry - 0xCC, 0xBF6989u, 0xC5CEB2u);  // _free_00bf6989
+    enter(c, entry - 0xCC, game::exe::fn::crt::free, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x3D2);  // _free_00bf6989
 atC5CEB5:
     if (ebx == 0) goto atC5CEC2;
     wordCC = ebx;
-    enter(c, entry - 0xCC, 0xBF6989u, 0xC5CEBFu);  // _free_00bf6989
+    enter(c, entry - 0xCC, game::exe::fn::crt::free, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x3DF);  // _free_00bf6989
 atC5CEC2:
     eax = 0;
     goto atC5D536;
@@ -355,7 +355,7 @@ atC5CEC9:
     fpu[0] = fpu.add(fpu[0], part<float>(wordAC, 0));
     part<float>(wordAC, 0) = float(fpu.pop());
     fpu.push(part<float>(wordB4, 0));
-    fpu.push(memory<double>(0xD7A348u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A348));
     fpu[1] = fpu.mul(fpu[1], fpu[0]);
     std::swap(fpu[0], fpu[1]);
     part<float>(wordB4, 0) = float(fpu.pop());
@@ -370,7 +370,7 @@ atC5CEC9:
     part<float>(word18, 0) = float(fpu.pop());
     fpu.push(part<float>(wordAC, 0));
     part<float>(word14, 0) = float(fpu.pop());
-    enter(c, entry - 0xC8, 0x4077F0u, 0xC5CF9Bu);  // Mit_PoolAllocator_36_128_Allocate_004077F0
+    enter(c, entry - 0xC8, game::exe::fn::other::Mit_PoolAllocator_36_128_Allocate_004077F0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x4BB);  // Mit_PoolAllocator_36_128_Allocate_004077F0
     edi = eax;
     wordB4 = edi;
     { const u32 result = u32(edi); zero = result == 0; }
@@ -379,7 +379,7 @@ atC5CEC9:
     ecx = word4C;
     eax = word50;
     edx = ebx;
-    enter(c, entry - 0xC8, 0x4060E0u, 0xC5CFBCu);  // DYN_ConvexHull_AppendTriangle_004060E0
+    enter(c, entry - 0xC8, game::exe::fn::ships::DYN_ConvexHull_AppendTriangle_004060E0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x4DC);  // DYN_ConvexHull_AppendTriangle_004060E0
     goto atC5CFC0;
 atC5CFBE:
     eax = 0;
@@ -391,7 +391,7 @@ atC5CFC0:
     edi = 1;
     memory<u32>(eax + 0x10) = edx;
     memory<u32>(eax + 0x14) = edi;
-    enter(c, entry - 0xC8, 0x4077F0u, 0xC5CFE5u);  // Mit_PoolAllocator_36_128_Allocate_004077F0
+    enter(c, entry - 0xC8, game::exe::fn::other::Mit_PoolAllocator_36_128_Allocate_004077F0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x505);  // Mit_PoolAllocator_36_128_Allocate_004077F0
     edi = eax;
     wordB4 = edi;
     { const u32 result = u32(edi); zero = result == 0; }
@@ -400,7 +400,7 @@ atC5CFC0:
     ecx = word50;
     eax = word4C;
     edx = esi;
-    enter(c, entry - 0xC8, 0x4060E0u, 0xC5D006u);  // DYN_ConvexHull_AppendTriangle_004060E0
+    enter(c, entry - 0xC8, game::exe::fn::ships::DYN_ConvexHull_AppendTriangle_004060E0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x526);  // DYN_ConvexHull_AppendTriangle_004060E0
     goto atC5D00A;
 atC5D008:
     eax = 0;
@@ -412,7 +412,7 @@ atC5D00A:
     edi = 0;
     memory<u32>(eax + 0x10) = edx;
     memory<u32>(eax + 0x14) = edi;
-    enter(c, entry - 0xC8, 0x4077F0u, 0xC5D02Cu);  // Mit_PoolAllocator_36_128_Allocate_004077F0
+    enter(c, entry - 0xC8, game::exe::fn::other::Mit_PoolAllocator_36_128_Allocate_004077F0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x54C);  // Mit_PoolAllocator_36_128_Allocate_004077F0
     edi = eax;
     wordB4 = edi;
     { const u32 result = u32(edi); zero = result == 0; }
@@ -421,7 +421,7 @@ atC5D00A:
     edx = word4C;
     ecx = ebx;
     eax = esi;
-    enter(c, entry - 0xC8, 0x4060E0u, 0xC5D04Bu);  // DYN_ConvexHull_AppendTriangle_004060E0
+    enter(c, entry - 0xC8, game::exe::fn::ships::DYN_ConvexHull_AppendTriangle_004060E0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x56B);  // DYN_ConvexHull_AppendTriangle_004060E0
     goto atC5D04F;
 atC5D04D:
     eax = 0;
@@ -433,7 +433,7 @@ atC5D04F:
     edi = 3;
     memory<u32>(eax + 0x10) = edx;
     memory<u32>(eax + 0x14) = edi;
-    enter(c, entry - 0xC8, 0x4077F0u, 0xC5D071u);  // Mit_PoolAllocator_36_128_Allocate_004077F0
+    enter(c, entry - 0xC8, game::exe::fn::other::Mit_PoolAllocator_36_128_Allocate_004077F0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x591);  // Mit_PoolAllocator_36_128_Allocate_004077F0
     edi = eax;
     wordB4 = edi;
     { const u32 result = u32(edi); zero = result == 0; }
@@ -442,7 +442,7 @@ atC5D04F:
     edx = word50;
     ecx = esi;
     eax = ebx;
-    enter(c, entry - 0xC8, 0x4060E0u, 0xC5D090u);  // DYN_ConvexHull_AppendTriangle_004060E0
+    enter(c, entry - 0xC8, game::exe::fn::ships::DYN_ConvexHull_AppendTriangle_004060E0, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x5B0);  // DYN_ConvexHull_AppendTriangle_004060E0
     goto atC5D094;
 atC5D092:
     eax = 0;
@@ -462,10 +462,10 @@ atC5D094:
     memory<u32>(eax + ebx * 4) = 1;
     ebx = 0;
     memory<u32>(eax + esi * 4) = 1;
-    if (s32(memory<u32>(0x109EA04u)) <= s32(ebx)) goto atC5D19E;
+    if (s32(memory<u32>(game::exe::var::data::data_109EA04)) <= s32(ebx)) goto atC5D19E;
     goto atC5D0F0;
 atC5D0F0:
-    eax = memory<u32>(0x109EA00u);
+    eax = memory<u32>(game::exe::var::data::data_109EA00);
     edi = memory<u32>(eax + ebx * 4);
     eax = memory<u32>(edi + 8);
     ecx = eax + eax * 2;
@@ -477,13 +477,13 @@ atC5D0F0:
     edx = edx + edx * 2;
     edx = ebp + edx * 4;
     esi = entry - 0x3C;
-    enter(c, entry - 0xC8, 0xC48170u, 0xC5D121u);  // DYN_ConvexHull_TriangleNormal_00C48170
+    enter(c, entry - 0xC8, game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x641);  // DYN_ConvexHull_TriangleNormal_00C48170
     ecx = arg2;
     eax = entry - 0x64;
     wordCC = eax;
     wordD0 = ecx;
     wordD4 = ebp;
-    enter(c, entry - 0xD4, 0x40C790u, 0xC5D134u);  // DYN_ConvexHull_StableSupportVertex_0040C790
+    enter(c, entry - 0xD4, game::exe::fn::render::DYN_ConvexHull_StableSupportVertex_0040C790, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x654);  // DYN_ConvexHull_StableSupportVertex_0040C790
     ecx = memory<u32>(edi);
     memory<u32>(edi + 0x1C) = eax;
     eax = eax + eax * 2;
@@ -509,7 +509,7 @@ atC5D0F0:
     fpu[0] = fpu.mul(fpu[0], part<float>(word68, 0));
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     memory<float>(edi + 0x20) = float(fpu.pop());
-    if (s32(ebx) < s32(memory<u32>(0x109EA04u))) goto atC5D0F0;
+    if (s32(ebx) < s32(memory<u32>(game::exe::var::data::data_109EA04))) goto atC5D0F0;
 atC5D19E:
     eax = arg3;
     eax -= 4;
@@ -520,24 +520,24 @@ atC5D1B7:
     fpu.push(part<float>(wordA8, 0));
     wordCC = ecx;
     part<float>(wordCC, 0) = float(fpu.pop());
-    enter(c, entry - 0xCC, 0xC32860u, 0xC5D1C4u);  // DYN_ConvexHull_SelectExtrudable_00C32860
+    enter(c, entry - 0xCC, game::exe::fn::ships::DYN_ConvexHull_SelectExtrudable_00C32860, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x6E4);  // DYN_ConvexHull_SelectExtrudable_00C32860
     if (eax == 0) goto atC5D50F;
     eax = memory<u32>(eax + 0x1C);
     ecx = word7C;
     memory<u32>(ecx + eax * 4) = 1;
-    edi = memory<u32>(0x109EA04u);
+    edi = memory<u32>(game::exe::var::data::data_109EA04);
     { const u32 result = u32(edi); zero = result == 0; }
     wordB0 = eax;
     if (zero) goto atC5D256;
     goto atC5D1F0;
 atC5D1F0:
-    edx = memory<u32>(0x109EA00u);
+    edx = memory<u32>(game::exe::var::data::data_109EA00);
     edi -= 1;
     if (memory<u32>(edx + edi * 4) == 0) goto atC5D252;
     fpu.push(part<float>(wordA8, 0));
     eax = edx;
     esi = memory<u32>(eax + edi * 4);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A358u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A358));
     eax = memory<u32>(esi + 8);
     ecx = memory<u32>(esi);
     edx = memory<u32>(esi + 4);
@@ -553,21 +553,21 @@ atC5D1F0:
     ebx = ebp + ecx * 4;
     ecx = entry - 0x58;
     edx = ebp;
-    enter(c, entry - 0xCC, 0xC51740u, 0xC5D244u);  // DYN_ConvexHull_PointAboveTriangle_00C51740
+    enter(c, entry - 0xCC, game::exe::fn::ships::DYN_ConvexHull_PointAboveTriangle_00C51740, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x764);  // DYN_ConvexHull_PointAboveTriangle_00C51740
     if (eax == 0) goto atC5D252;
     edx = wordB0;
     wordCC = edx;
-    enter(c, entry - 0xCC, 0xC51480u, 0xC5D252u);  // DYN_ConvexHull_ExtrudeTriangle_00C51480
+    enter(c, entry - 0xCC, game::exe::fn::ships::DYN_ConvexHull_ExtrudeTriangle_00C51480, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x772);  // DYN_ConvexHull_ExtrudeTriangle_00C51480
 atC5D252:
     if (edi != 0) goto atC5D1F0;
 atC5D256:
-    eax = memory<u32>(0x109EA04u);
+    eax = memory<u32>(game::exe::var::data::data_109EA04);
     { const u32 result = u32(eax); zero = result == 0; }
     wordA4 = eax;
     if (zero) goto atC5D405;
 atC5D267:
     eax = wordA4;
-    ecx = memory<u32>(0x109EA00u);
+    ecx = memory<u32>(game::exe::var::data::data_109EA00);
     eax -= 1;
     { const u32 left = memory<u32>(ecx + eax * 4), right = 0, result = u32(left - right); zero = result == 0; }
     wordA4 = eax;
@@ -581,7 +581,7 @@ atC5D267:
 atC5D29D:
     fpu.push(part<float>(wordA8, 0));
     ecx = memory<u32>(esi + 4);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A358u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A358));
     edx = memory<u32>(esi + 8);
     edi = memory<u32>(esi);
     wordCC = ecx;
@@ -594,7 +594,7 @@ atC5D29D:
     ecx = entry - 0x70;
     edx = ebp;
     word70 = edi;
-    enter(c, entry - 0xCC, 0xC51740u, 0xC5D2D9u);  // DYN_ConvexHull_PointAboveTriangle_00C51740
+    enter(c, entry - 0xCC, game::exe::fn::ships::DYN_ConvexHull_PointAboveTriangle_00C51740, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x7F9);  // DYN_ConvexHull_PointAboveTriangle_00C51740
     if (eax != 0) goto atC5D3DB;
     ecx = word68;
     eax = word6C;
@@ -666,29 +666,29 @@ atC5D29D:
     part<float>(wordB4, 0) = float(fpu.pop());
     fpu.push(part<float>(wordB4, 0));
     part<float>(wordCC, 0) = float(fpu.pop());
-    enter(c, entry - 0xCC, 0x4011D0u, 0xC5D3C9u);  // Math_SqrtFloat
+    enter(c, entry - 0xCC, game::exe::fn::other::BSP_Math_SqrtFloat, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x8E9);  // Math_SqrtFloat
     fpu.push(memory<double>(entry - 0x94));
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A3A0u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A3A0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto atC5D3FA;
 atC5D3DB:
     eax = wordB0;
     ecx = memory<u32>(esi + 0xC);
-    edx = memory<u32>(0x109EA00u);
+    edx = memory<u32>(game::exe::var::data::data_109EA00);
     esi = memory<u32>(edx + ecx * 4);
     wordCC = eax;
-    enter(c, entry - 0xCC, 0xC51480u, 0xC5D3F1u);  // DYN_ConvexHull_ExtrudeTriangle_00C51480
-    eax = memory<u32>(0x109EA04u);
+    enter(c, entry - 0xCC, game::exe::fn::ships::DYN_ConvexHull_ExtrudeTriangle_00C51480, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x911);  // DYN_ConvexHull_ExtrudeTriangle_00C51480
+    eax = memory<u32>(game::exe::var::data::data_109EA04);
     wordA4 = eax;
 atC5D3FA:
     if (wordA4 != 0) goto atC5D267;
 atC5D405:
-    edi = memory<u32>(0x109EA04u);
+    edi = memory<u32>(game::exe::var::data::data_109EA04);
     if (edi == 0) goto atC5D4F6;
 atC5D413:
-    ecx = memory<u32>(0x109EA00u);
+    ecx = memory<u32>(game::exe::var::data::data_109EA00);
     ebx = memory<u32>(ecx + edi * 4 - 4);
     edi -= 1;
     if (ebx == 0) goto atC5D4EE;
@@ -703,13 +703,13 @@ atC5D413:
     ecx = ebp + ecx * 4;
     edx = ebp + edx * 4;
     esi = entry - 0x28;
-    enter(c, entry - 0xC8, 0xC48170u, 0xC5D45Bu);  // DYN_ConvexHull_TriangleNormal_00C48170
+    enter(c, entry - 0xC8, game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x97B);  // DYN_ConvexHull_TriangleNormal_00C48170
     ecx = arg2;
     eax = entry - 0x64;
     wordCC = eax;
     wordD0 = ecx;
     wordD4 = ebp;
-    enter(c, entry - 0xD4, 0x40C790u, 0xC5D46Eu);  // DYN_ConvexHull_StableSupportVertex_0040C790
+    enter(c, entry - 0xD4, game::exe::fn::render::DYN_ConvexHull_StableSupportVertex_0040C790, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0x98E);  // DYN_ConvexHull_StableSupportVertex_0040C790
     edx = word7C;
     memory<u32>(ebx + 0x1C) = eax;
     if (memory<u32>(edx + eax * 4) == 0) goto atC5D484;
@@ -751,12 +751,12 @@ atC5D50F:
     eax = word64;
     if (eax == 0) goto atC5D520;
     wordCC = eax;
-    enter(c, entry - 0xCC, 0xBF6989u, 0xC5D51Du);  // _free_00bf6989
+    enter(c, entry - 0xCC, game::exe::fn::crt::free, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0xA3D);  // _free_00bf6989
 atC5D520:
     eax = word7C;
     if (eax == 0) goto atC5D531;
     wordCC = eax;
-    enter(c, entry - 0xCC, 0xBF6989u, 0xC5D52Eu);  // _free_00bf6989
+    enter(c, entry - 0xCC, game::exe::fn::crt::free, game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0 + 0xA4E);  // _free_00bf6989
 atC5D531:
     eax = 1;
 atC5D536:
@@ -770,7 +770,7 @@ atC5D536:
 }
 
 x32::Rep rows[] = {
-    {0xC5CAE0, "auto_physics", "DYN_ConvexHull_BuildTriangles", enter_C5CAE0},
+    {s32(game::exe::fn::ships::DYN_ConvexHull_BuildTriangles_00C5CAE0), "auto_physics", "DYN_ConvexHull_BuildTriangles", enter_C5CAE0},
 };
 const bool installed = install(rows);
 }  // namespace

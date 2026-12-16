@@ -354,17 +354,17 @@ void enter_772D20(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ServerReceiv
 void enter_772D80(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ServerReceiveRemoveRemoteVoice(incoming<Session*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_10*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x772AF0, "auto_network", "Session_SendToRemotePlayer", GAME_MEMBER(Session_SendToRemotePlayer)},
-    {0x772B30, "auto_network", "Session_BroadcastCountdownText", GAME_MEMBER(Session_BroadcastCountdownText)},
-    {0x772BB0, "auto_network", "Session_SetRemoteVoice", GAME_MEMBER(Session_SetRemoteVoice)},
-    {0x772D20, "auto_network", "Session_ServerReceiveAddRemoteVoice", enter_772D20},
-    {0x772D80, "auto_network", "Session_ServerReceiveRemoveRemoteVoice", enter_772D80},
-    {0x772EC0, "auto_network", "Session_OnPeerRemoved", GAME_MEMBER(Session_OnPeerRemoved)},
-    {0x7735B0, "auto_network", "Session_HostClearAllSelections", GAME_MEMBER(Session_HostClearAllSelections)},
-    {0x7740B0, "auto_network", "function_7740B0", GAME_STDCALL(function_7740B0)},
-    {0x774150, "auto_network", "function_774150", GAME_MEMBER(function_774150)},
-    {0x774280, "auto_network", "function_774280", GAME_MEMBER(function_774280)},
-    {0x7746F0, "auto_network", "Session_ReceiveSessionManager", GAME_MEMBER(Session_ReceiveSessionManager)},
+    {EXE_ROW(fn::network::BSP_Session_SendToRemotePlayer), "auto_network", "Session_SendToRemotePlayer", GAME_MEMBER(Session_SendToRemotePlayer)},
+    {EXE_ROW(fn::hud::BSP_Session_BroadcastCountdownText), "auto_network", "Session_BroadcastCountdownText", GAME_MEMBER(Session_BroadcastCountdownText)},
+    {EXE_ROW(fn::sound::BSP_Session_SetRemoteVoice), "auto_network", "Session_SetRemoteVoice", GAME_MEMBER(Session_SetRemoteVoice)},
+    {s32(game::exe::fn::sound::BSP_Session_ServerReceiveAddRemoteVoice), "auto_network", "Session_ServerReceiveAddRemoteVoice", enter_772D20},
+    {s32(game::exe::fn::sound::BSP_Session_ServerReceiveRemoveRemoteVoice), "auto_network", "Session_ServerReceiveRemoveRemoteVoice", enter_772D80},
+    {EXE_ROW(fn::network::BSP_Session_OnPeerRemoved), "auto_network", "Session_OnPeerRemoved", GAME_MEMBER(Session_OnPeerRemoved)},
+    {EXE_ROW(fn::network::Session_HostClearAllSelections), "auto_network", "Session_HostClearAllSelections", GAME_MEMBER(Session_HostClearAllSelections)},
+    {EXE_ROW(fn::network::fn_7740B0), "auto_network", "function_7740B0", GAME_STDCALL(function_7740B0)},
+    {EXE_ROW(fn::network::fn_774150), "auto_network", "function_774150", GAME_MEMBER(function_774150)},
+    {EXE_ROW(fn::network::fn_774280), "auto_network", "function_774280", GAME_MEMBER(function_774280)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveSessionManager), "auto_network", "Session_ReceiveSessionManager", GAME_MEMBER(Session_ReceiveSessionManager)},
 };
 extern "C" const x32::Fn k3a_00772B30 = GAME_MEMBER(Session_BroadcastCountdownText); extern "C" void k3_00772B30(x32::Cpu& c) { k3a_00772B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00774150 = GAME_MEMBER(function_774150); extern "C" void k3_00774150(x32::Cpu& c) { k3a_00774150(c); }   // K3 direct target

@@ -35,7 +35,7 @@ void EntityIdTable_SaveUsed(EntityIdTable* self, Writer* writer) {
 }
 
 x32::Rep rows[] = {
-    {0x951940, "auto_scene", "EntityIdTable_SaveUsed", GAME_MEMBER(EntityIdTable_SaveUsed)},
+    {EXE_ROW(fn::scene::EntityIdTable_SaveUsed), "auto_scene", "EntityIdTable_SaveUsed", GAME_MEMBER(EntityIdTable_SaveUsed)},
 };
 const bool installed = install(rows);
 }  // namespace

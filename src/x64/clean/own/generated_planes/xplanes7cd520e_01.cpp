@@ -42,7 +42,7 @@ void Plane_ScanModelPartRecords(Plane* self) {
                 const s32 value_4 = child_4->field_4;
                 exe::LegacySboString_AssignSubstring(&legacySboString, exe::PartNamedRecord_CopyLegacyName(child_4->partNamedRecord_0, &legacySboString.field_1C), 0, -1);
                 if (legacySboString.field_34 >= 16u) exe::free(legacySboString.field_20);
-                const s32 firstOf = exe::STL_LegacySboString_FindFirstOf(&legacySboString, 0xce3a90, 0, 1);
+                const s32 firstOf = exe::STL_LegacySboString_FindFirstOf(&legacySboString, s32(game::exe::var::rdata::rdata_CE3A90), 0, 1);
                 exe::STL_LegacySboString_ConstructSubstring(&legacySboString, &local, 0, firstOf);
                 auto* child_0 = local.field_4.field_0.get();
                 if (local.field_18 < 16u) child_0 = &local.field_4;
@@ -535,7 +535,7 @@ void Plane_ApplyControlStateMessage(Plane* self, PlaneStateRecord* planeStateRec
                     break;
                 }
                 local.field_0 = floatOf(self->networkId);
-                exe::function_7CF380(0xF87284u, &local);
+                exe::function_7CF380(game::exe::var::data::data_F87284, &local);
                 leave = true;
                 break;
             }
@@ -548,7 +548,7 @@ void Plane_ApplyControlStateMessage(Plane* self, PlaneStateRecord* planeStateRec
         if (self->field_9E1 == 0 && planeStateRecord->field_9D != 0) return;
         if (yes) break;
         local.field_0 = floatOf(self->networkId);
-        exe::function_7CF380(0xF87284u, &local);
+        exe::function_7CF380(game::exe::var::data::data_F87284, &local);
         leave = true;
     }
     local.field_14 = floatOf(planeStateRecord->field_C - g_F876B0);
@@ -765,18 +765,18 @@ PlaneClassBase* plane_class_construct_base(PlaneClassBase* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7CD520, "auto_planes", "PlaneFxComponent_Construct", GAME_MEMBER(PlaneFxComponent_Construct)},
-    {0x7CD5E0, "auto_planes", "Plane_ScanModelPartRecords", GAME_MEMBER(Plane_ScanModelPartRecords)},
-    {0x7CDE40, "auto_planes", "function_7CDE40", GAME_MEMBER(function_7CDE40)},
-    {0x7CF280, "auto_planes", "function_7CF280", GAME_MEMBER(function_7CF280)},
-    {0x7CFA30, "auto_planes", "PlaneClassBase_Destruct", GAME_MEMBER(PlaneClassBase_Destruct)},
-    {0x7CFD00, "auto_planes", "PlaneClass_IsKindOf", GAME_STDCALL(PlaneClass_IsKindOf)},
-    {0x7CFD20, "auto_planes", "PlaneUnitInstance_Construct", GAME_MEMBER(PlaneUnitInstance_Construct)},
-    {0x7D0350, "auto_planes", "Plane_GetField93C", GAME_MEMBER(Plane_GetField93C)},
-    {0x7D0820, "auto_planes", "Plane_HideOtherMeshHolders", GAME_MEMBER(Plane_HideOtherMeshHolders)},
-    {0x7D1360, "auto_planes", "Plane_ApplyControlStateMessage", GAME_MEMBER(Plane_ApplyControlStateMessage)},
-    {0x7D1C90, "auto_planes", "PlaneUnitInstance_Create", GAME_MEMBER(PlaneUnitInstance_Create)},
-    {0x7D1E50, "auto_planes", "plane_class_construct_base", GAME_MEMBER(plane_class_construct_base)},
+    {EXE_ROW(fn::planes::BSP_PlaneFxComponent_Construct), "auto_planes", "PlaneFxComponent_Construct", GAME_MEMBER(PlaneFxComponent_Construct)},
+    {EXE_ROW(fn::models::BSP_Plane_ScanModelPartRecords), "auto_planes", "Plane_ScanModelPartRecords", GAME_MEMBER(Plane_ScanModelPartRecords)},
+    {EXE_ROW(fn::planes::fn_7CDE40), "auto_planes", "function_7CDE40", GAME_MEMBER(function_7CDE40)},
+    {EXE_ROW(fn::planes::function_7CF280), "auto_planes", "function_7CF280", GAME_MEMBER(function_7CF280)},
+    {EXE_ROW(fn::planes::PlaneClassBase_Destruct), "auto_planes", "PlaneClassBase_Destruct", GAME_MEMBER(PlaneClassBase_Destruct)},
+    {EXE_ROW(fn::planes::PlaneClass_IsKindOf), "auto_planes", "PlaneClass_IsKindOf", GAME_STDCALL(PlaneClass_IsKindOf)},
+    {EXE_ROW(fn::plane::construct), "auto_planes", "PlaneUnitInstance_Construct", GAME_MEMBER(PlaneUnitInstance_Construct)},
+    {EXE_ROW(fn::planes::Plane_GetField93C), "auto_planes", "Plane_GetField93C", GAME_MEMBER(Plane_GetField93C)},
+    {EXE_ROW(fn::models::BSP_Plane_HideOtherMeshHolders), "auto_planes", "Plane_HideOtherMeshHolders", GAME_MEMBER(Plane_HideOtherMeshHolders)},
+    {EXE_ROW(fn::planes::Plane_ApplyControlStateMessage), "auto_planes", "Plane_ApplyControlStateMessage", GAME_MEMBER(Plane_ApplyControlStateMessage)},
+    {EXE_ROW(fn::planes::PlaneUnitInstance_Create), "auto_planes", "PlaneUnitInstance_Create", GAME_MEMBER(PlaneUnitInstance_Create)},
+    {EXE_ROW(fn::planeClass::construct), "auto_planes", "plane_class_construct_base", GAME_MEMBER(plane_class_construct_base)},
 };
 extern "C" const x32::Fn k3a_007CD520 = GAME_MEMBER(PlaneFxComponent_Construct); extern "C" void k3_007CD520(x32::Cpu& c) { k3a_007CD520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007CDE40 = GAME_MEMBER(function_7CDE40); extern "C" void k3_007CDE40(x32::Cpu& c) { k3a_007CDE40(c); }   // K3 direct target

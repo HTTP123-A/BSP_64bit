@@ -232,7 +232,7 @@ void RewardsScreen_BindLayout(RewardsScreen* self) {
     string4.destroy();
     auto* constructByte = exe::NativeString_ConstructByte(&string2, -94);
     s32 value_4 = constructByte->field_4;
-    if (value_4 == 0) value_4 = 0xe196aa;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_E196AA;
     exe::WideString_ConstructFromCString(&string3, value_4);
     string2.destroy();
     exe::TextContext_SetGlyphReference(childByName6, &string3, p, childByName6);
@@ -250,7 +250,7 @@ void RewardsScreen_BindLayout(RewardsScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x61FBE0, "auto_menu", "RewardsScreen_BindLayout", GAME_MEMBER(RewardsScreen_BindLayout)},
+    {EXE_ROW(fn::menu::RewardsScreen_BindLayout), "auto_menu", "RewardsScreen_BindLayout", GAME_MEMBER(RewardsScreen_BindLayout)},
 };
 const bool installed = install(rows);
 }  // namespace

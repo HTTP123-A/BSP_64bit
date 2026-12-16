@@ -16,7 +16,7 @@ void BotConditionTimed_Load(BotConditionTimed* self, BotCondition* botCondition)
 }
 
 x32::Rep rows[] = {
-    {0x996C00, "auto_ai", "BotConditionTimed_Load", GAME_MEMBER(BotConditionTimed_Load)},
+    {EXE_ROW(fn::ai::BotConditionTimed_Load), "auto_ai", "BotConditionTimed_Load", GAME_MEMBER(BotConditionTimed_Load)},
 };
 const bool installed = install(rows);
 }  // namespace

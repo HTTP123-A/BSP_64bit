@@ -195,18 +195,18 @@ s32 function_6BC190(Object_21* self) {
 }
 
 x32::Rep rows[] = {
-    {0x64A520, "auto_planes", "function_64A520", GAME_MEMBER(function_64A520)},
-    {0x64A530, "auto_planes", "function_64A530", GAME_MEMBER(function_64A530)},
-    {0x658530, "auto_planes", "AirOpsSlotRecord_IsOut", GAME_MEMBER(AirOpsSlotRecord_IsOut)},
-    {0x658710, "auto_planes", "ObserverRef_CopyConstruct", GAME_MEMBER(ObserverRef_CopyConstruct)},
-    {0x65CA50, "auto_planes", "AirOpsSlotRecord_Assign", GAME_MEMBER(AirOpsSlotRecord_Assign)},
-    {0x65CAF0, "auto_planes", "AirOpsSlotRecord_CopyConstruct", GAME_MEMBER(AirOpsSlotRecord_CopyConstruct)},
-    {0x662210, "auto_planes", "HudSupportManager_HighlightHangarLoadout", GAME_MEMBER(HudSupportManager_HighlightHangarLoadout)},
-    {0x695830, "auto_planes", "CallbackOwner_DetachAllIfBound", GAME_MEMBER(CallbackOwner_DetachAllIfBound)},
-    {0x6AD0D0, "auto_planes", "Application_InstallObjectHandleResolvers", GAME_STDCALL(Application_InstallObjectHandleResolvers)},
-    {0x6BA6A0, "auto_planes", "CString_EqualsInsensitive", GAME_STDCALL(CString_EqualsInsensitive)},
-    {0x6BBB00, "auto_planes", "NativeVector20_Grow", GAME_MEMBER(NativeVector20_Grow)},
-    {0x6BC190, "auto_planes", "function_6BC190", GAME_MEMBER(function_6BC190)},
+    {EXE_ROW(fn::planes::fn_64A520), "auto_planes", "function_64A520", GAME_MEMBER(function_64A520)},
+    {EXE_ROW(fn::planes::fn_64A530), "auto_planes", "function_64A530", GAME_MEMBER(function_64A530)},
+    {EXE_ROW(fn::other::BSP_AirOpsSlotRecord_IsOut), "auto_planes", "AirOpsSlotRecord_IsOut", GAME_MEMBER(AirOpsSlotRecord_IsOut)},
+    {EXE_ROW(fn::other::BSP_ObserverRef_CopyConstruct_00658710), "auto_planes", "ObserverRef_CopyConstruct", GAME_MEMBER(ObserverRef_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_AirOpsSlotRecord_Assign), "auto_planes", "AirOpsSlotRecord_Assign", GAME_MEMBER(AirOpsSlotRecord_Assign)},
+    {EXE_ROW(fn::planes::copySlot), "auto_planes", "AirOpsSlotRecord_CopyConstruct", GAME_MEMBER(AirOpsSlotRecord_CopyConstruct)},
+    {EXE_ROW(fn::render::BSP_HudSupportManager_HighlightHangarLoadout), "auto_planes", "HudSupportManager_HighlightHangarLoadout", GAME_MEMBER(HudSupportManager_HighlightHangarLoadout)},
+    {EXE_ROW(fn::planes::stopAllWatches), "auto_planes", "CallbackOwner_DetachAllIfBound", GAME_MEMBER(CallbackOwner_DetachAllIfBound)},
+    {EXE_ROW(fn::planes::BSP_Application_InstallObjectHandleResolvers), "auto_planes", "Application_InstallObjectHandleResolvers", GAME_STDCALL(Application_InstallObjectHandleResolvers)},
+    {EXE_ROW(fn::airBase::mayFollow), "auto_planes", "CString_EqualsInsensitive", GAME_STDCALL(CString_EqualsInsensitive)},
+    {EXE_ROW(fn::planes::NativeVector20_Grow), "auto_planes", "NativeVector20_Grow", GAME_MEMBER(NativeVector20_Grow)},
+    {EXE_ROW(fn::planes::function_6BC190), "auto_planes", "function_6BC190", GAME_MEMBER(function_6BC190)},
 };
 extern "C" const x32::Fn k3a_00658710 = GAME_MEMBER(ObserverRef_CopyConstruct); extern "C" void k3_00658710(x32::Cpu& c) { k3a_00658710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0065CA50 = GAME_MEMBER(AirOpsSlotRecord_Assign); extern "C" void k3_0065CA50(x32::Cpu& c) { k3a_0065CA50(c); }   // K3 direct target

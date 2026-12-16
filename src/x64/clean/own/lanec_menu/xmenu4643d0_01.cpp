@@ -1,6 +1,7 @@
 // xmenu4643d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu4643d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu4643d0 {
 namespace {
@@ -233,32 +234,33 @@ void enter_4740C0(Cpu& c) { enterPrivate(c, 1, [&] { return function_4740C0(inco
 void enter_4740D0(Cpu& c) { enterPrivate(c, 1, [&] { return function_4740D0(incoming<BuoyEntity*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x4643D0, "lanec_menu", "MovieAction_FOV_Run", GAME_STDCALL(MovieAction_FOV_Run)},
-    {0x4643E0, "lanec_menu", "MovieAction_FOVNow_Run", GAME_STDCALL(MovieAction_FOVNow_Run)},
-    {0x464510, "lanec_menu", "function_464510", GAME_MEMBER(function_464510)},
-    {0x4645F0, "lanec_menu", "function_4645F0", GAME_MEMBER(function_4645F0)},
-    {0x464FE0, "lanec_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x465290, "lanec_menu", "MovieAction_SetGunFireEnabled_Run", GAME_MEMBER(MovieAction_SetGunFireEnabled_Run)},
-    {0x465570, "lanec_menu", "MovieAction_ForceAAFlak_Run", GAME_MEMBER(MovieAction_ForceAAFlak_Run)},
-    {0x4656C0, "lanec_menu", "function_4656C0", GAME_STDCALL(function_4656C0)},
-    {0x468AF0, "lanec_menu", "STL_CheckedDwordVector_Clear", GAME_MEMBER(STL_CheckedDwordVector_Clear)},
-    {0x46FDD0, "lanec_menu", "Vector3_ProjectOntoAxis", GAME_REGISTERS(Vector3_ProjectOntoAxis)},
-    {0x470890, "lanec_menu", "function_470890", GAME_STDCALL(function_470890)},
-    {0x470BD0, "lanec_menu", "function_470BD0", GAME_STDCALL(function_470BD0)},
-    {0x471490, "lanec_menu", "STL_Tree_ConstructNode_471490", GAME_MEMBER(STL_Tree_ConstructNode_471490)},
-    {0x471550, "lanec_menu", "STL_Tree_BuyNode_471550", GAME_STDCALL(STL_Tree_BuyNode_471550)},
-    {0x4724D0, "lanec_menu", "BulletVisualEntity_Construct", GAME_MEMBER(BulletVisualEntity_Construct)},
-    {0x472850, "lanec_menu", "function_472850", enter_472850},
-    {0x472860, "lanec_menu", "function_472860", enter_472860},
-    {0x473E20, "lanec_menu", "function_473E20", GAME_STDCALL(function_473E20)},
-    {0x473E30, "lanec_menu", "function_473E30", GAME_MEMBER(function_473E30)},
-    {0x4740C0, "lanec_menu", "function_4740C0", enter_4740C0},
-    {0x4740D0, "lanec_menu", "function_4740D0", enter_4740D0},
-    {0x4748D0, "lanec_menu", "STL_Tree_ConstructNode_4748D0", GAME_MEMBER(STL_Tree_ConstructNode_4748D0)},
-    {0x474990, "lanec_menu", "STL_Tree_BuyNode_474990", GAME_STDCALL(STL_Tree_BuyNode_474990)},
-    {0x475970, "lanec_menu", "function_475970", GAME_STDCALL(function_475970)},
-    {0x476EE0, "lanec_menu", "CloudParticleArray_Clear", GAME_MEMBER(CloudParticleArray_Clear)},
+    {EXE_ROW(fn::menu::MovieAction_FOV_Run), "lanec_menu", "MovieAction_FOV_Run", GAME_STDCALL(MovieAction_FOV_Run)},
+    {EXE_ROW(fn::menu::MovieAction_FOVNow_Run), "lanec_menu", "MovieAction_FOVNow_Run", GAME_STDCALL(MovieAction_FOVNow_Run)},
+    {EXE_ROW(fn::menu::function_464510), "lanec_menu", "function_464510", GAME_MEMBER(function_464510)},
+    {EXE_ROW(fn::menu::function_4645F0), "lanec_menu", "function_4645F0", GAME_MEMBER(function_4645F0)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_464FE0), "lanec_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::menu::MovieAction_SetGunFireEnabled_Run), "lanec_menu", "MovieAction_SetGunFireEnabled_Run", GAME_MEMBER(MovieAction_SetGunFireEnabled_Run)},
+    {EXE_ROW(fn::menu::MovieAction_ForceAAFlak_Run), "lanec_menu", "MovieAction_ForceAAFlak_Run", GAME_MEMBER(MovieAction_ForceAAFlak_Run)},
+    {EXE_ROW(fn::menu::function_4656C0), "lanec_menu", "function_4656C0", GAME_STDCALL(function_4656C0)},
+    {EXE_ROW(fn::other::STL_CheckedDwordVector_Clear_00468AF0), "lanec_menu", "STL_CheckedDwordVector_Clear", GAME_MEMBER(STL_CheckedDwordVector_Clear)},
+    {EXE_ROW(fn::menu::Vector3_ProjectOntoAxis), "lanec_menu", "Vector3_ProjectOntoAxis", GAME_REGISTERS(Vector3_ProjectOntoAxis)},
+    {EXE_ROW(fn::menu::function_470890), "lanec_menu", "function_470890", GAME_STDCALL(function_470890)},
+    {EXE_ROW(fn::menu::function_470BD0), "lanec_menu", "function_470BD0", GAME_STDCALL(function_470BD0)},
+    {EXE_ROW(fn::other::STL_Tree_ConstructNode_00471490), "lanec_menu", "STL_Tree_ConstructNode_471490", GAME_MEMBER(STL_Tree_ConstructNode_471490)},
+    {EXE_ROW(fn::menu::STL_Tree_BuyNode_471550), "lanec_menu", "STL_Tree_BuyNode_471550", GAME_STDCALL(STL_Tree_BuyNode_471550)},
+    {EXE_ROW(fn::menu::BulletVisualEntity_Construct), "lanec_menu", "BulletVisualEntity_Construct", GAME_MEMBER(BulletVisualEntity_Construct)},
+    {s32(game::exe::fn::shared::fn_472850), "lanec_menu", "function_472850", enter_472850},
+    {s32(game::exe::fn::shared::fn_472860), "lanec_menu", "function_472860", enter_472860},
+    {EXE_ROW(fn::menu::function_473E20), "lanec_menu", "function_473E20", GAME_STDCALL(function_473E20)},
+    {EXE_ROW(fn::menu::function_473E30), "lanec_menu", "function_473E30", GAME_MEMBER(function_473E30)},
+    {s32(game::exe::fn::shared::fn_4740C0), "lanec_menu", "function_4740C0", enter_4740C0},
+    {s32(game::exe::fn::shared::fn_4740D0), "lanec_menu", "function_4740D0", enter_4740D0},
+    {EXE_ROW(fn::other::STL_Tree_ConstructNode_004748D0), "lanec_menu", "STL_Tree_ConstructNode_4748D0", GAME_MEMBER(STL_Tree_ConstructNode_4748D0)},
+    {EXE_ROW(fn::menu::STL_Tree_BuyNode_474990), "lanec_menu", "STL_Tree_BuyNode_474990", GAME_STDCALL(STL_Tree_BuyNode_474990)},
+    {EXE_ROW(fn::menu::function_475970), "lanec_menu", "function_475970", GAME_STDCALL(function_475970)},
+    {EXE_ROW(fn::menu::CloudParticleArray_Clear), "lanec_menu", "CloudParticleArray_Clear", GAME_MEMBER(CloudParticleArray_Clear)},
 };
+extern "C" const x32::Fn k3a_00468AF0 = GAME_MEMBER(STL_CheckedDwordVector_Clear); extern "C" void k3_00468AF0(x32::Cpu& c) { k3a_00468AF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

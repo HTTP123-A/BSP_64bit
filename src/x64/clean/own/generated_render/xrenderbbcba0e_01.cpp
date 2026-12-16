@@ -410,18 +410,18 @@ RenderEntry* RenderEntry_Initialize(RenderEntry* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBBCBA0, "auto_render", "CausticsTextureSource_SetColor", GAME_MEMBER(CausticsTextureSource_SetColor)},
-    {0xBBCC40, "auto_render", "CausticsTextureSource_WriteVertexConstants", GAME_MEMBER(CausticsTextureSource_WriteVertexConstants)},
-    {0xBBDF60, "auto_render", "Atmosphere_ReplaceSkyBox", GAME_MEMBER(Atmosphere_ReplaceSkyBox)},
-    {0xBBF1A0, "auto_render", "SkyBox_SetRotationDegrees", GAME_MEMBER(SkyBox_SetRotationDegrees)},
-    {0xBBF6D0, "auto_render", "SkyBox_DestructBody", GAME_MEMBER(SkyBox_DestructBody)},
-    {0xBBF8A0, "auto_render", "SkyBox_Construct", GAME_MEMBER(SkyBox_Construct)},
-    {0xBD2F40, "auto_render", "RandomThreads_DrawUnsignedFraction", GAME_MEMBER(RandomThreads_DrawUnsignedFraction)},
-    {0xBE3380, "auto_render", "Profiler_ClearHistory", GAME_MEMBER(Profiler_ClearHistory)},
-    {0xBE3780, "auto_render", "ProfilerBase_UnwindDestruct", GAME_MEMBER(ProfilerBase_UnwindDestruct)},
-    {0xBE37A0, "auto_render", "Profiler_Destruct", GAME_MEMBER(Profiler_Destruct)},
-    {0xBE45F0, "auto_render", "ShaderBinaryCache_ReadStringForward", GAME_MEMBER(ShaderBinaryCache_ReadStringForward)},
-    {0xBEBF00, "auto_render", "RenderEntry_Initialize", GAME_MEMBER(RenderEntry_Initialize)},
+    {EXE_ROW(fn::render::CausticsTextureSource_SetColor), "auto_render", "CausticsTextureSource_SetColor", GAME_MEMBER(CausticsTextureSource_SetColor)},
+    {EXE_ROW(fn::render::CausticsTextureSource_WriteVertexConstants), "auto_render", "CausticsTextureSource_WriteVertexConstants", GAME_MEMBER(CausticsTextureSource_WriteVertexConstants)},
+    {EXE_ROW(fn::atmosphere::replaceSkyBox), "auto_render", "Atmosphere_ReplaceSkyBox", GAME_MEMBER(Atmosphere_ReplaceSkyBox)},
+    {EXE_ROW(fn::ocean::BSP_SkyBox_SetRotationDegrees), "auto_render", "SkyBox_SetRotationDegrees", GAME_MEMBER(SkyBox_SetRotationDegrees)},
+    {EXE_ROW(fn::render::SkyBox_DestructBody), "auto_render", "SkyBox_DestructBody", GAME_MEMBER(SkyBox_DestructBody)},
+    {EXE_ROW(fn::ocean::BSP_SkyBox_Construct), "auto_render", "SkyBox_Construct", GAME_MEMBER(SkyBox_Construct)},
+    {EXE_ROW(fn::effects::randomFraction), "auto_render", "RandomThreads_DrawUnsignedFraction", GAME_MEMBER(RandomThreads_DrawUnsignedFraction)},
+    {EXE_ROW(fn::render::Profiler_ClearHistory), "auto_render", "Profiler_ClearHistory", GAME_MEMBER(Profiler_ClearHistory)},
+    {EXE_ROW(fn::render::ProfilerBase_UnwindDestruct), "auto_render", "ProfilerBase_UnwindDestruct", GAME_MEMBER(ProfilerBase_UnwindDestruct)},
+    {EXE_ROW(fn::render::Profiler_Destruct), "auto_render", "Profiler_Destruct", GAME_MEMBER(Profiler_Destruct)},
+    {EXE_ROW(fn::render::ShaderBinaryCache_ReadStringForward), "auto_render", "ShaderBinaryCache_ReadStringForward", GAME_MEMBER(ShaderBinaryCache_ReadStringForward)},
+    {EXE_ROW(fn::render::BSP_RenderEntry_Initialize_00bebf00), "auto_render", "RenderEntry_Initialize", GAME_MEMBER(RenderEntry_Initialize)},
 };
 extern "C" const x32::Fn k3a_00BBF1A0 = GAME_MEMBER(SkyBox_SetRotationDegrees); extern "C" void k3_00BBF1A0(x32::Cpu& c) { k3a_00BBF1A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD2F40 = GAME_MEMBER(RandomThreads_DrawUnsignedFraction); extern "C" void k3_00BD2F40(x32::Cpu& c) { k3a_00BD2F40(c); }   // K3 direct target

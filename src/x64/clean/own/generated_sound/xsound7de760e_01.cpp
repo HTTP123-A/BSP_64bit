@@ -156,12 +156,12 @@ void EffectSound_Destruct(EffectSound* self) {
 void enter_86EF60(Cpu& c) { enterPrivate(c, 1, [&] { return EffectSound_ReadLua(incoming<EffectSound*>(c.ecx), incoming<u32>(c.ebx), incomingArgument<LuaObject*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7DE760, "auto_sound", "PlaneSoundSet_ForEachSlot18", GAME_MEMBER(PlaneSoundSet_ForEachSlot18)},
-    {0x7F7490, "auto_sound", "PlayerRecord_StampVoiceTime", GAME_MEMBER(PlayerRecord_StampVoiceTime)},
-    {0x869E10, "auto_sound", "EffectSound_AnySampleFlag15", GAME_MEMBER(EffectSound_AnySampleFlag15)},
-    {0x86A740, "auto_sound", "EffectSound_AdmitAtPosition", GAME_MEMBER(EffectSound_AdmitAtPosition)},
-    {0x86EF60, "auto_sound", "EffectSound_ReadLua", enter_86EF60},
-    {0x86FA90, "auto_sound", "EffectSound_Destruct", GAME_MEMBER(EffectSound_Destruct)},
+    {EXE_ROW(fn::planes::BSP_PlaneSoundSet_ForEachSlot18), "auto_sound", "PlaneSoundSet_ForEachSlot18", GAME_MEMBER(PlaneSoundSet_ForEachSlot18)},
+    {EXE_ROW(fn::sound::BSP_PlayerRecord_StampVoiceTime), "auto_sound", "PlayerRecord_StampVoiceTime", GAME_MEMBER(PlayerRecord_StampVoiceTime)},
+    {EXE_ROW(fn::sound::EffectSound_AnySampleFlag15), "auto_sound", "EffectSound_AnySampleFlag15", GAME_MEMBER(EffectSound_AnySampleFlag15)},
+    {EXE_ROW(fn::sound::EffectSound_AdmitAtPosition), "auto_sound", "EffectSound_AdmitAtPosition", GAME_MEMBER(EffectSound_AdmitAtPosition)},
+    {s32(game::exe::fn::script::BSP_EffectSound_ReadLua), "auto_sound", "EffectSound_ReadLua", enter_86EF60},
+    {EXE_ROW(fn::sound::EffectSound_Destruct), "auto_sound", "EffectSound_Destruct", GAME_MEMBER(EffectSound_Destruct)},
 };
 extern "C" const x32::Fn k3a_007F7490 = GAME_MEMBER(PlayerRecord_StampVoiceTime); extern "C" void k3_007F7490(x32::Cpu& c) { k3a_007F7490(c); }   // K3 direct target
 const bool installed = install(rows);

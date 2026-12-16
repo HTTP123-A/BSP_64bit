@@ -281,18 +281,18 @@ void enter_76D840(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ClientReceiv
 void enter_76D890(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ClientReceiveRemoveRemoteVoice(incoming<s32>(c.eax), incomingArgument<Object_8*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x76D7D0, "auto_network", "Session_FindPlayerByXuid", GAME_STDCALL(Session_FindPlayerByXuid)},
-    {0x76D840, "auto_network", "Session_ClientReceiveAddRemoteVoice", enter_76D840},
-    {0x76D890, "auto_network", "Session_ClientReceiveRemoveRemoteVoice", enter_76D890},
-    {0x76D8E0, "auto_network", "Session_ReceiveMuteRemoteVoice", GAME_MEMBER(Session_ReceiveMuteRemoteVoice)},
-    {0x76D9C0, "auto_network", "Session_ReceiveVoiceData", GAME_STDCALL(Session_ReceiveVoiceData)},
-    {0x76DA10, "auto_network", "Session_ReceiveVoiceChange", GAME_MEMBER(Session_ReceiveVoiceChange)},
-    {0x76DA60, "auto_network", "Session_PurgeNetEntityMessages", GAME_MEMBER(Session_PurgeNetEntityMessages)},
-    {0x76DBE0, "auto_network", "SessionInfo_RecountSlots", GAME_MEMBER(SessionInfo_RecountSlots)},
-    {0x76E340, "auto_network", "Session_ResetAllSlots", GAME_MEMBER(Session_ResetAllSlots)},
-    {0x76E3C0, "auto_network", "SessionHostInfo_AppendBlob", GAME_MEMBER(SessionHostInfo_AppendBlob)},
-    {0x76E470, "auto_network", "Session_AppendOutgoingMessagePointer", GAME_MEMBER(Session_AppendOutgoingMessagePointer)},
-    {0x76E520, "auto_network", "Session_EnqueueIncomingMessage", GAME_MEMBER(Session_EnqueueIncomingMessage)},
+    {EXE_ROW(fn::network::BSP_Session_FindPlayerByXuid), "auto_network", "Session_FindPlayerByXuid", GAME_STDCALL(Session_FindPlayerByXuid)},
+    {s32(game::exe::fn::sound::BSP_Session_ClientReceiveAddRemoteVoice), "auto_network", "Session_ClientReceiveAddRemoteVoice", enter_76D840},
+    {s32(game::exe::fn::sound::BSP_Session_ClientReceiveRemoveRemoteVoice), "auto_network", "Session_ClientReceiveRemoveRemoteVoice", enter_76D890},
+    {EXE_ROW(fn::sound::BSP_Session_ReceiveMuteRemoteVoice), "auto_network", "Session_ReceiveMuteRemoteVoice", GAME_MEMBER(Session_ReceiveMuteRemoteVoice)},
+    {EXE_ROW(fn::sound::BSP_Session_ReceiveVoiceData), "auto_network", "Session_ReceiveVoiceData", GAME_STDCALL(Session_ReceiveVoiceData)},
+    {EXE_ROW(fn::sound::BSP_Session_ReceiveVoiceChange), "auto_network", "Session_ReceiveVoiceChange", GAME_MEMBER(Session_ReceiveVoiceChange)},
+    {EXE_ROW(fn::network::BSP_Session_PurgeNetEntityMessages), "auto_network", "Session_PurgeNetEntityMessages", GAME_MEMBER(Session_PurgeNetEntityMessages)},
+    {EXE_ROW(fn::network::BSP_SessionInfo_RecountSlots), "auto_network", "SessionInfo_RecountSlots", GAME_MEMBER(SessionInfo_RecountSlots)},
+    {EXE_ROW(fn::network::Session_ResetAllSlots), "auto_network", "Session_ResetAllSlots", GAME_MEMBER(Session_ResetAllSlots)},
+    {EXE_ROW(fn::network::SessionHostInfo_AppendBlob), "auto_network", "SessionHostInfo_AppendBlob", GAME_MEMBER(SessionHostInfo_AppendBlob)},
+    {EXE_ROW(fn::network::Session_AppendOutgoingMessagePointer), "auto_network", "Session_AppendOutgoingMessagePointer", GAME_MEMBER(Session_AppendOutgoingMessagePointer)},
+    {EXE_ROW(fn::network::BSP_Session_EnqueueIncomingMessage), "auto_network", "Session_EnqueueIncomingMessage", GAME_MEMBER(Session_EnqueueIncomingMessage)},
 };
 extern "C" const x32::Fn k3a_0076D8E0 = GAME_MEMBER(Session_ReceiveMuteRemoteVoice); extern "C" void k3_0076D8E0(x32::Cpu& c) { k3a_0076D8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D9C0 = GAME_STDCALL(Session_ReceiveVoiceData); extern "C" void k3_0076D9C0(x32::Cpu& c) { k3a_0076D9C0(c); }   // K3 direct target

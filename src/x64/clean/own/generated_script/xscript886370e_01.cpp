@@ -25,7 +25,7 @@ void MissionLua_RunScriptFolder(MissionLua* self, s32 arg1, s32 arg2) {
         exe::PooledStringList_PopFront(advance(&pooledStringList, 12), &string4);
         exe::NativeStringVector_Append(&local, &string4);
         auto* characters = string4.characters.get();
-        if (!characters) characters = pointer<char>(0xF87904);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_F87904);
         exe::MissionLuaHost_RunScriptFile(self, 6, characters);
         string4.destroy();
     }
@@ -127,7 +127,7 @@ void MissionLua_RunScriptFolder(MissionLua* self, s32 arg1, s32 arg2) {
                     break;
                 }
             }
-            characters2 = pointer<char>(0xF87904);
+            characters2 = pointer<char>(game::exe::var::data::data_F87904);
             exe::MissionLuaHost_RunScriptFile(self, characters3, characters2);
         } while (false);
         do {
@@ -222,12 +222,12 @@ void variant_set_pointer(Object_10* self, s32 arg1) {
 void enter_886900(Cpu& c) { enterPrivate(c, 0, [&] { return MissionLua_RunGlobalScriptFolders(incoming<MissionLua*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x886370, "auto_script", "MissionLua_RunScriptFolder", GAME_MEMBER(MissionLua_RunScriptFolder)},
-    {0x886900, "auto_script", "MissionLua_RunGlobalScriptFolders", enter_886900},
-    {0x886920, "auto_script", "variant_clear", GAME_MEMBER(variant_clear)},
-    {0x8869D0, "auto_script", "variant_set_number", GAME_MEMBER(variant_set_number)},
-    {0x886A10, "auto_script", "variant_set_string", GAME_MEMBER(variant_set_string)},
-    {0x886B30, "auto_script", "variant_set_pointer", GAME_MEMBER(variant_set_pointer)},
+    {EXE_ROW(fn::script::BSP_MissionLua_RunScriptFolder), "auto_script", "MissionLua_RunScriptFolder", GAME_MEMBER(MissionLua_RunScriptFolder)},
+    {s32(game::exe::fn::script::BSP_MissionLua_RunGlobalScriptFolders), "auto_script", "MissionLua_RunGlobalScriptFolders", enter_886900},
+    {EXE_ROW(fn::other::variant_clear_00886920), "auto_script", "variant_clear", GAME_MEMBER(variant_clear)},
+    {EXE_ROW(fn::other::variant_set_number_008869d0), "auto_script", "variant_set_number", GAME_MEMBER(variant_set_number)},
+    {EXE_ROW(fn::other::variant_set_string_00886a10), "auto_script", "variant_set_string", GAME_MEMBER(variant_set_string)},
+    {EXE_ROW(fn::other::variant_set_pointer_00886b30), "auto_script", "variant_set_pointer", GAME_MEMBER(variant_set_pointer)},
 };
 extern "C" const x32::Fn k3a_00886920 = GAME_MEMBER(variant_clear); extern "C" void k3_00886920(x32::Cpu& c) { k3a_00886920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008869D0 = GAME_MEMBER(variant_set_number); extern "C" void k3_008869D0(x32::Cpu& c) { k3a_008869D0(c); }   // K3 direct target

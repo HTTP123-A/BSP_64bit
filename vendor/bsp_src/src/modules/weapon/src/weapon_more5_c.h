@@ -8,20 +8,20 @@
 namespace weapon { namespace w5c {
 
 enum : u32 {
-    C5_DIVE_AIM_HEADING = 0x9C4F80,             // da port (fn 195) - goi qua exe. thiscall(st) -> st0
-    C5_TARGETREF_GET_VELOCITY = 0x9FA2E0,       // thiscall(ref = task+30h, V3* out), ret 4
-    C5_TARGETREF_UPDATE = 0x9FADA0,             // thiscall(ref = task+30h, float dt), ret 4
-    C5_WC_HAS_GENERAL_BOMB_ORDNANCE = 0x7B9320, // thiscall(unit, 0), ret 4 -> al
-    C5_BOTTASK_SET_OWNER25C = 0x99B650,         // thiscall([task+18h], [task+48h]), ret 4
-    C5_WEAPON_DROP_FALL_TIME = 0x7BCC80,        // thiscall(unit, float h), ret 4 -> st0
-    C5_PILOT_CMD_PITCH_FROM_ALT = 0x9FB800,     // thiscall(st + 4, float alt, float k), ret 8
-    C5_PLANECLASS_MIN_CONTROL_SPEED = 0x7C4810, // thiscall(cls) -> st0
-    C5_PILOT_CMD_GET_PITCH = 0x99B630,          // thiscall([task+18h]) -> st0
-    C5_BOT_SET_DIR_HEADING_PITCH = 0x9FABE0,    // thiscall([task+1Ch], float heading, float pitch), ret 8
-    C5_DIVEBOMB_APPROACH_CTOR = 0x9C3EA0,       // da port (fn 169) - goi qua exe. thiscall(o, pilot, a2), ret 8
-    C5_BOT_STATE_REGISTRY_ADD = 0x411E70,       // thiscall(reg, const char* ten, state), ret 8
-    C5_BOT_STATE_MOVETO_CTOR = 0x9C2AC0,        // thiscall(st, o, a2, f, f, f), ret 14h
-    C5_DIVEBOMB_ATTACKRUN_CTOR = 0x9C4140,      // thiscall(st, o), ret 4
+    C5_DIVE_AIM_HEADING = ::game::exe::fn::weapons::BSP_BotDiveBomb_AimHeading,             // da port (fn 195) - goi qua exe. thiscall(st) -> st0
+    C5_TARGETREF_GET_VELOCITY = ::game::exe::fn::ai::BSP_BotApproachTargetRef_GetTargetVelocity,       // thiscall(ref = task+30h, V3* out), ret 4
+    C5_TARGETREF_UPDATE = ::game::exe::fn::ai::BSP_BotApproachTargetRef_Update,             // thiscall(ref = task+30h, float dt), ret 4
+    C5_WC_HAS_GENERAL_BOMB_ORDNANCE = ::game::exe::fn::armedPlane::carriesBombs, // thiscall(unit, 0), ret 4 -> al
+    C5_BOTTASK_SET_OWNER25C = ::game::exe::fn::ai::BSP_BotTask_SetOwner25C,         // thiscall([task+18h], [task+48h]), ret 4
+    C5_WEAPON_DROP_FALL_TIME = ::game::exe::fn::weapon::dropFallTime,        // thiscall(unit, float h), ret 4 -> st0
+    C5_PILOT_CMD_PITCH_FROM_ALT = ::game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude,     // thiscall(st + 4, float alt, float k), ret 8
+    C5_PLANECLASS_MIN_CONTROL_SPEED = ::game::exe::fn::planes::BSP_PlaneClass_MinControlSpeed, // thiscall(cls) -> st0
+    C5_PILOT_CMD_GET_PITCH = ::game::exe::fn::planes::BSP_PilotCommand_GetPitchTargetOrLive,          // thiscall([task+18h]) -> st0
+    C5_BOT_SET_DIR_HEADING_PITCH = ::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch,    // thiscall([task+1Ch], float heading, float pitch), ret 8
+    C5_DIVEBOMB_APPROACH_CTOR = ::game::exe::fn::weapons::BSP_DiveBombApproach_Construct,       // da port (fn 169) - goi qua exe. thiscall(o, pilot, a2), ret 8
+    C5_BOT_STATE_REGISTRY_ADD = ::game::exe::fn::other::BSP_BotStateRegistry_Add,       // thiscall(reg, const char* ten, state), ret 8
+    C5_BOT_STATE_MOVETO_CTOR = ::game::exe::fn::other::BSP_BotStateMoveTo_Construct,        // thiscall(st, o, a2, f, f, f), ret 14h
+    C5_DIVEBOMB_ATTACKRUN_CTOR = ::game::exe::fn::weapons::BSP_BotStateDiveBombAttackRun_Construct,      // thiscall(st, o), ret 4
 };
 
 // hang float cua exe (bit chinh xac)
@@ -157,7 +157,7 @@ template <class R, class E> inline void dive_aimdive_tick_t(E& e, u32 st, float 
     if (A1 > 0.0f && C5_K_P60DEG > L38a)
         roll = interp_clamped_419010(-0.5f, 1.0f, 0.5f, -1.0f, L40);
     else
-        roll = interp_clamped_419010(c5f(0xBECCCCCDu), 1.0f, c5f(0x3ECCCCCDu), -1.0f, L34);
+        roll = interp_clamped_419010(c5f(::game::exe::floatBits(-0.4f)), 1.0f, c5f(::game::exe::floatBits(0.4f)), -1.0f, L34);
     const u32 ctl2 = e.r32(e.r32(st + 4) + 0x18);
     e.wf(ctl2 + 0x290, roll);
     e.w8(ctl2 + 0x294, 1);
@@ -199,7 +199,7 @@ template <class R, class E> inline void dive_aimdive_tick_t(E& e, u32 st, float 
     u32 ctl4 = e.r32(t7 + 0x18);
     float x1v;
     if (e.rf(t7 + 0xA8) > L44) {
-        e.wf(ctl4 + 0x278, c5f(0x3D4CCCCDu));
+        e.wf(ctl4 + 0x278, c5f(::game::exe::floatBits(0.05f)));
         x1v = 1.0f;
     } else {
         const float apc = c5_abs_or_neg(pc);
@@ -208,7 +208,7 @@ template <class R, class E> inline void dive_aimdive_tick_t(E& e, u32 st, float 
         const float L3c2 = interp_clamped_419010(0.0f, e.rf(p + 0x44), 1.0f, e.rf(p + 0x48), xx);
         const float L48b = interp_clamped_419010(0.0f, e.rf(p + 0x50), 1.0f, e.rf(p + 0x4C), xx);
         const float L34c = (float)(((R)L44 - (R)L38) / (R)120.0);
-        float c = (c5f(0x3C23D70Au) > L34c) ? c5f(0x3C23D70Au) : L34c;
+        float c = (c5f(::game::exe::floatBits(0.01f)) > L34c) ? c5f(::game::exe::floatBits(0.01f)) : L34c;
         if (c > 1.0f) c = 1.0f;
         const float x0v = (c > L3c2) ? L3c2 : c;
         const float omc = (float)((R)1.0 - (R)c);
@@ -314,7 +314,7 @@ template <class R, class E> inline void dive_flyabove_tick_t(E& e, u32 st) {
         L78 = interp_clamped_419010(0.0f, C5_K_P30DEG, 200.0f, 0.0f, L68);
         if ((R)e.rf(tk5 + 0x24) * (R)700.0 > (R)L70) {
             e.w32(tk5 + 0xCC, 3);
-            const float i3 = interp_clamped_419010(400.0f, c5f(0x3E4CCCCDu), 600.0f, c5f(0x3F99999Au), L70);
+            const float i3 = interp_clamped_419010(400.0f, c5f(::game::exe::floatBits(0.2f)), 600.0f, c5f(::game::exe::floatBits(1.2f)), L70);
             e.wf(e.r32(e.r32(st + 4) + 0x18) + 0x2C8, i3);
         }
         if (L6c > i1) {
@@ -343,7 +343,7 @@ p67d1:
         e.w8(st + 0x1A, 0);
         e.w8(st + 0x19, L55);
         L64 = C5_K_HALFPI;
-        e.wf(e.r32(tk7 + 0x18) + 0x2E8, c5f(0x3FB33333u));
+        e.wf(e.r32(tk7 + 0x18) + 0x2E8, c5f(::game::exe::floatBits(1.4f)));
         L68 = (float)((R)e.rf(e.r32(e.r32(st + 4) + 8) + 0x268) * (R)1.399999976158142);
         if (e.r8(st + 0x1C) == 0) {
             const float sn = x87_sin(L6c);
@@ -415,7 +415,7 @@ p6a3d:
             else k = 0.0f;
             if (!b) k = (float)((R)k * (R)0.5);
             L7c = k;
-            const float i6 = interp_clamped_419010(150.0f, c5f(0x3E4CCCCDu), 350.0f, 1.0f, L70);
+            const float i6 = interp_clamped_419010(150.0f, c5f(::game::exe::floatBits(0.2f)), 350.0f, 1.0f, L70);
             L68 = (float)((R)L7c * (R)0.4363323152065277);
             L78 = (float)((R)L68 * (R)i6);
             R m = (R)i6;
@@ -424,7 +424,7 @@ p6a3d:
             if (e.r8(st + 0x19) != 0 && b && e.r32(st + 0x20) == 0) {
                 float t = (o1x > 0.0f) ? o1x : no1x;
                 t = t - o2x;
-                if (c5_abs_or_neg(t) > c5f(0x3C23D70Au)) e.w8(st + 0x19, 0);
+                if (c5_abs_or_neg(t) > c5f(::game::exe::floatBits(0.01f))) e.w8(st + 0x19, 0);
                 else e.w32(st + 0x20, (o1x >= 0.0f) ? 0xFFFFFFFFu : 1u);
             }
         }
@@ -463,7 +463,7 @@ p6a3d:
         } else if (dh > L64b) {
             const float den = (1.0f > L70) ? 1.0f : L70;
             const float q = (float)(((R)dh + (R)dh) / (R)den);
-            arg = ((double)q > 0.800000011920929) ? c5f(0x3F4CCCCDu) : q;
+            arg = ((double)q > 0.800000011920929) ? c5f(::game::exe::floatBits(0.8f)) : q;
         } else {
             cmd = false;
         }
@@ -541,7 +541,7 @@ template <class R, class E> inline void dive_approach_update_t(E& e, u32 o, floa
     u8 in;
     if (e.r8(o + 0xD0) != 0) {
         const u32 t2 = e.r32(o + 0xC);
-        if (e.r8(t2 + 0x369) != 0 && e.r8(0xE17BF2) != 0) in = 1;
+        if (e.r8(t2 + 0x369) != 0 && e.r8(::game::exe::var::ai::squadronsStayValue) != 0) in = 1;
         else in = ((R)e.rf(o + 0xB8) + (R)100.0 > (R)dist) ? 1 : 0;
     } else {
         in = (e.rf(o + 0xB8) > dist) ? 1 : 0;
@@ -549,7 +549,7 @@ template <class R, class E> inline void dive_approach_update_t(E& e, u32 o, floa
     e.w8(o + 0xD0, in);
     if (e.r8(o + 0xD1) == 0) {
         const u32 t3 = e.r32(o + 0xC);
-        if (!(e.r8(t3 + 0x369) != 0 && e.r8(0xE17BF2) != 0)) {
+        if (!(e.r8(t3 + 0x369) != 0 && e.r8(::game::exe::var::ai::squadronsStayValue) != 0)) {
             const u32 p = e.r32(t3 + 0x3D0);
             if (p != e.r32(o + 4)) {
                 pose_refresh(e, p);
@@ -612,27 +612,27 @@ template <class E> inline u32 dive_construct_approach_block_9c73a0(E& e, u32 o, 
     const u32 reg = o + 0xE4;
     call_v(e, X_BOT_STATE_REGISTRY_CTOR, reg, {});
     const float b4 = e.rf(o + 0xB4), a8 = e.rf(o + 0xA8);
-    e.w32(o, 0xD20E08);
-    e.w32(reg, 0xD20E04);
+    e.w32(o, ::game::exe::var::rdata::rdata_D20E08);
+    e.w32(reg, ::game::exe::var::rdata::rdata_D20E04);
     const float a8m = (float)((double)a8 - 100.0);
     call_v(e, C5_BOT_STATE_MOVETO_CTOR, o + 0xF8, {o, a2, bitsf(a8m), bitsf(a8), bitsf(b4)});
     call_v(e, X_BOT_STATE_FOLLOW_CTOR, o + 0x134, {o, bitsf(100.0f)});
     for (u32 off : {0x1CCu, 0x26Cu}) {
         call_v(e, X_BOT_STATE_FOLLOW_CTOR, o + off, {o, bitsf(100.0f)});
-        e.w32(o + off, 0xD20D28);
+        e.w32(o + off, ::game::exe::var::rdata::rdata_D20D28);
         e.w8(o + off + 0x9C, 0);
         e.wf(o + off + 0x98, -1.0f);
     }
     e.w32(o + 0x310, o);
     for (u32 off : {0x318u, 0x31Cu, 0x320u, 0x314u}) e.w32(o + off, 0);
-    e.w32(o + 0x30C, 0xD20CA0);
+    e.w32(o + 0x30C, ::game::exe::var::rdata::rdata_D20CA0);
     const float b4b = e.rf(e.r32(o + 0x310) + 0xB4);
     e.wf(o + 0x330, 100.0f);
     e.wf(o + 0x328, 0.0f);
     e.wf(o + 0x32C, b4b + b4b);
     e.w32(o + 0x340, o);
     for (u32 off : {0x348u, 0x34Cu, 0x350u, 0x344u}) e.w32(o + off, 0);
-    e.w32(o + 0x33C, 0xD20CE8);
+    e.w32(o + 0x33C, ::game::exe::var::rdata::rdata_D20CE8);
     e.w8(o + 0x354, 0);
     e.wf(o + 0x358, 0.0f);
     e.w8(o + 0x355, 1);
@@ -640,22 +640,22 @@ template <class E> inline u32 dive_construct_approach_block_9c73a0(E& e, u32 o, 
     for (u32 off : {0x368u, 0x36Cu, 0x370u}) e.w32(o + off, 0);
     e.wf(o + 0x378, 0.0f);
     e.w32(o + 0x364, 0);
-    e.w32(o + 0x35C, 0xD20CC8);
+    e.w32(o + 0x35C, ::game::exe::var::rdata::rdata_D20CC8);
     e.w8(o + 0x374, 0);
     e.wf(o + 0x37C, 5.0f);
     const u32 fa = o + 0x380;
     e.w32(fa + 4, o);
     for (u32 off : {0xCu, 0x10u, 0x14u, 0x8u}) e.w32(fa + off, 0);
-    e.w32(fa, 0xD20D04);
+    e.w32(fa, ::game::exe::var::rdata::rdata_D20D04);
     for (u32 off : {0x18u, 0x19u, 0x1Au, 0x1Bu}) e.w8(fa + off, 0);
     e.w32(fa + 0x20, 0);
     e.w32(o + 0x3A8, o);
     for (u32 off : {0x3B0u, 0x3B4u, 0x3B8u, 0x3ACu}) e.w32(o + off, 0);
-    e.w32(o + 0x3A4, 0xD20C84);
+    e.w32(o + 0x3A4, ::game::exe::var::rdata::rdata_D20C84);
     call_v(e, C5_DIVEBOMB_ATTACKRUN_CTOR, o + 0x3C4, {o});
-    static const u32 names[10][2] = {{0xD20DF0, 0xF8},  {0xD20DDC, 0x134}, {0xD20DCC, 0x26C}, {0xD20DBC, 0x30C},
-                                     {0xD20DA8, 0x33C}, {0xD20D94, 0x35C}, {0xD20D80, 0x380}, {0xD20D6C, 0x1CC},
-                                     {0xD20D58, 0x3A4}, {0xD20D44, 0x3C4}};
+    static constexpr u32 names[10][2] = {{::game::exe::var::text::moveto_DiveBomb, 0xF8},  {::game::exe::var::text::follow_DiveBomb, 0x134}, {::game::exe::var::text::DiveBomb_done, 0x26C}, {::game::exe::var::text::DiveBomb_goaway, 0x30C},
+                                     {::game::exe::var::text::DiveBomb_aimdive, 0x33C}, {::game::exe::var::text::DiveBomb_aimglide, 0x35C}, {::game::exe::var::text::DiveBomb_flyabove, 0x380}, {::game::exe::var::text::DiveBomb_prepare, 0x1CC},
+                                     {::game::exe::var::text::DiveBomb_turndown, 0x3A4}, {::game::exe::var::text::DiveBomb_attackrun, 0x3C4}};
     for (const auto& nm : names) call_v(e, C5_BOT_STATE_REGISTRY_ADD, reg, {nm[0], o + nm[1]});
     return o;
 }

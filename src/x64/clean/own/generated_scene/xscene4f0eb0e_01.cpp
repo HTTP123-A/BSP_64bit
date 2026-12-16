@@ -235,7 +235,7 @@ void SceneHeader_AppendUnquotedNames(SceneHeader* self, Object_19* object) {
     local.field_2C = 0;
     local.field_1C = 0;
     exe::CharacterString_AssignCounted(&local.field_18, self, s32(std::strlen(as<char>(self))));
-    exe::split_command_line(&local, &local.field_18, 0xce4bfc);
+    exe::split_command_line(&local, &local.field_18, s32(game::exe::var::rdata::rdata_CE4BFC));
     if (local.field_30 >= 16u) exe::free(at<s32>(&local, 28));
     auto* child_4 = local.field_4.get();
     auto* child_8 = local.field_8.get();
@@ -555,18 +555,18 @@ void enter_4F1790(Cpu& c) { enterPrivate(c, 0, [&] { return function_4F1790(inco
 void enter_4F1A60(Cpu& c) { enterPrivate(c, 4, [&] { return SpawnPoint_CreateFromScene(incoming<s32>(c.edx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<u32>(c, 2), incomingArgument<u32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x4F0EB0, "auto_scene", "Entity5C_CreateFromScene", enter_4F0EB0},
-    {0x4F10B0, "auto_scene", "SceneUnit_CreateCommandBuilding", enter_4F10B0},
-    {0x4F11C0, "auto_scene", "Landscape_Construct", GAME_MEMBER(Landscape_Construct)},
-    {0x4F1460, "auto_scene", "SceneDatabase_CreateLandscape", enter_4F1460},
-    {0x4F1610, "auto_scene", "SpawnPoint_ConstructBody", GAME_MEMBER(SpawnPoint_ConstructBody)},
-    {0x4F1790, "auto_scene", "function_4F1790", enter_4F1790},
-    {0x4F17B0, "auto_scene", "function_4F17B0", GAME_STDCALL(function_4F17B0)},
-    {0x4F17C0, "auto_scene", "function_4F17C0", GAME_STDCALL(function_4F17C0)},
-    {0x4F19A0, "auto_scene", "SpawnPoint_Destruct", GAME_MEMBER(SpawnPoint_Destruct)},
-    {0x4F1A60, "auto_scene", "SpawnPoint_CreateFromScene", enter_4F1A60},
-    {0x4F1B60, "auto_scene", "SceneHeader_AppendUnquotedNames", GAME_REGISTERS(SceneHeader_AppendUnquotedNames)},
-    {0x4F1D70, "auto_scene", "SceneRecord_ApplyHeaderProperties", GAME_REGISTERS(SceneRecord_ApplyHeaderProperties)},
+    {s32(game::exe::fn::other::BSP_Entity5C_CreateFromScene), "auto_scene", "Entity5C_CreateFromScene", enter_4F0EB0},
+    {s32(game::exe::fn::other::BSP_SceneUnit_CreateCommandBuilding), "auto_scene", "SceneUnit_CreateCommandBuilding", enter_4F10B0},
+    {EXE_ROW(fn::ocean::BSP_Landscape_Construct), "auto_scene", "Landscape_Construct", GAME_MEMBER(Landscape_Construct)},
+    {s32(game::exe::fn::ocean::BSP_SceneDatabase_CreateLandscape), "auto_scene", "SceneDatabase_CreateLandscape", enter_4F1460},
+    {EXE_ROW(fn::other::BSP_SpawnPoint_ConstructBody), "auto_scene", "SpawnPoint_ConstructBody", GAME_MEMBER(SpawnPoint_ConstructBody)},
+    {s32(game::exe::fn::scene::fn_4F1790), "auto_scene", "function_4F1790", enter_4F1790},
+    {EXE_ROW(fn::scene::function_4F17B0), "auto_scene", "function_4F17B0", GAME_STDCALL(function_4F17B0)},
+    {EXE_ROW(fn::scene::function_4F17C0), "auto_scene", "function_4F17C0", GAME_STDCALL(function_4F17C0)},
+    {EXE_ROW(fn::other::BSP_SpawnPoint_Destruct), "auto_scene", "SpawnPoint_Destruct", GAME_MEMBER(SpawnPoint_Destruct)},
+    {s32(game::exe::fn::other::BSP_SpawnPoint_CreateFromScene), "auto_scene", "SpawnPoint_CreateFromScene", enter_4F1A60},
+    {EXE_ROW(fn::other::BSP_SceneHeader_AppendUnquotedNames), "auto_scene", "SceneHeader_AppendUnquotedNames", GAME_REGISTERS(SceneHeader_AppendUnquotedNames)},
+    {EXE_ROW(fn::scene::SceneRecord_ApplyHeaderProperties), "auto_scene", "SceneRecord_ApplyHeaderProperties", GAME_REGISTERS(SceneRecord_ApplyHeaderProperties)},
 };
 extern "C" const x32::Fn k3a_004F11C0 = GAME_MEMBER(Landscape_Construct); extern "C" void k3_004F11C0(x32::Cpu& c) { k3a_004F11C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F1610 = GAME_MEMBER(SpawnPoint_ConstructBody); extern "C" void k3_004F1610(x32::Cpu& c) { k3a_004F1610(c); }   // K3 direct target

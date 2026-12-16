@@ -59,7 +59,7 @@ void RewardsScreen_ReleaseSoundHandles(RewardsScreen* self) {
 void SupportManager_PlayUnavailableSound(SupportManager* self) {
     String string{};
     if (!(g_E1983C & 1)) {
-        global<u32>(0xE1983C) |= 1;
+        global<u32>(game::exe::var::data::data_E1983C) |= 1;
         exe::NativeString_Assign(&string, kText_InGameGUI);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -88,7 +88,7 @@ void SupportManager_PlayUnavailableSound(SupportManager* self) {
 void SupportManager_PlaySpToUnitSound(SupportManager* self) {
     String string{};
     if (!(g_E19844 & 1)) {
-        global<u32>(0xE19844) |= 1;
+        global<u32>(game::exe::var::data::data_E19844) |= 1;
         exe::NativeString_Assign(&string, kText_InGameGUI);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -117,7 +117,7 @@ void SupportManager_PlaySpToUnitSound(SupportManager* self) {
 void SupportManager_PlayChangeWeaponSound(SupportManager* self) {
     String string{};
     if (!(g_E1984C & 1)) {
-        global<u32>(0xE1984C) |= 1;
+        global<u32>(game::exe::var::data::data_E1984C) |= 1;
         exe::NativeString_Assign(&string, kText_InGameGUI);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -146,7 +146,7 @@ void SupportManager_PlayChangeWeaponSound(SupportManager* self) {
 void HudSupportManager_PlaySound(HudSupportManager* self) {
     String string{};
     if (!(g_E19854 & 1)) {
-        global<u32>(0xE19854) |= 1;
+        global<u32>(game::exe::var::data::data_E19854) |= 1;
         exe::NativeString_Assign(&string, kText_InGameGUI);
         const s32 classByName = exe::SoundManager_FindClassByName(g_F8BBD8, &string);
         auto* characters = string.characters.get();
@@ -172,12 +172,12 @@ void HudSupportManager_PlaySound(HudSupportManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5BBDC0, "auto_sound", "VoiceManager_PlayPositionalLine", GAME_MEMBER(VoiceManager_PlayPositionalLine)},
-    {0x61EC00, "auto_sound", "RewardsScreen_ReleaseSoundHandles", GAME_MEMBER(RewardsScreen_ReleaseSoundHandles)},
-    {0x65F170, "auto_sound", "SupportManager_PlayUnavailableSound", GAME_MEMBER(SupportManager_PlayUnavailableSound)},
-    {0x65F2C0, "auto_sound", "SupportManager_PlaySpToUnitSound", GAME_MEMBER(SupportManager_PlaySpToUnitSound)},
-    {0x65F410, "auto_sound", "SupportManager_PlayChangeWeaponSound", GAME_MEMBER(SupportManager_PlayChangeWeaponSound)},
-    {0x65F560, "auto_sound", "HudSupportManager_PlaySound", GAME_MEMBER(HudSupportManager_PlaySound)},
+    {EXE_ROW(fn::mission::playVoiceAt), "auto_sound", "VoiceManager_PlayPositionalLine", GAME_MEMBER(VoiceManager_PlayPositionalLine)},
+    {EXE_ROW(fn::sound::BSP_RewardsScreen_ReleaseSoundHandles), "auto_sound", "RewardsScreen_ReleaseSoundHandles", GAME_MEMBER(RewardsScreen_ReleaseSoundHandles)},
+    {EXE_ROW(fn::sound::BSP_SupportManager_PlayUnavailableSound), "auto_sound", "SupportManager_PlayUnavailableSound", GAME_MEMBER(SupportManager_PlayUnavailableSound)},
+    {EXE_ROW(fn::sound::BSP_SupportManager_PlaySpToUnitSound), "auto_sound", "SupportManager_PlaySpToUnitSound", GAME_MEMBER(SupportManager_PlaySpToUnitSound)},
+    {EXE_ROW(fn::weapons::BSP_SupportManager_PlayChangeWeaponSound), "auto_sound", "SupportManager_PlayChangeWeaponSound", GAME_MEMBER(SupportManager_PlayChangeWeaponSound)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_PlaySound), "auto_sound", "HudSupportManager_PlaySound", GAME_MEMBER(HudSupportManager_PlaySound)},
 };
 extern "C" const x32::Fn k3a_0061EC00 = GAME_MEMBER(RewardsScreen_ReleaseSoundHandles); extern "C" void k3_0061EC00(x32::Cpu& c) { k3a_0061EC00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0065F170 = GAME_MEMBER(SupportManager_PlayUnavailableSound); extern "C" void k3_0065F170(x32::Cpu& c) { k3a_0065F170(c); }   // K3 direct target

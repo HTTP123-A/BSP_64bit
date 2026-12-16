@@ -67,11 +67,11 @@ void MissionLuaHost_CallNamedForced(MissionLuaHost* self, Object_4* object, Stri
 }
 
 x32::Rep rows[] = {
-    {0x8875F0, "auto_script", "LuaScriptOverrideList_Construct", GAME_MEMBER(LuaScriptOverrideList_Construct)},
-    {0x887670, "auto_script", "LuaVariantVector_Tidy", GAME_MEMBER(LuaVariantVector_Tidy)},
-    {0x887A10, "auto_script", "deferred_call_copy", GAME_MEMBER(deferred_call_copy)},
-    {0x887AF0, "auto_script", "function_887AF0", GAME_MEMBER(function_887AF0)},
-    {0x887B30, "auto_script", "MissionLuaHost_CallNamedForced", GAME_MEMBER(MissionLuaHost_CallNamedForced)},
+    {EXE_ROW(fn::luaScriptOverrideList::construct), "auto_script", "LuaScriptOverrideList_Construct", GAME_MEMBER(LuaScriptOverrideList_Construct)},
+    {EXE_ROW(fn::luaVariantVector::tidy), "auto_script", "LuaVariantVector_Tidy", GAME_MEMBER(LuaVariantVector_Tidy)},
+    {EXE_ROW(fn::script::deferred_call_copy), "auto_script", "deferred_call_copy", GAME_MEMBER(deferred_call_copy)},
+    {EXE_ROW(fn::script::function_887AF0), "auto_script", "function_887AF0", GAME_MEMBER(function_887AF0)},
+    {EXE_ROW(fn::script::BSP_MissionLuaHost_CallNamedForced), "auto_script", "MissionLuaHost_CallNamedForced", GAME_MEMBER(MissionLuaHost_CallNamedForced)},
 };
 extern "C" const x32::Fn k3a_008875F0 = GAME_MEMBER(LuaScriptOverrideList_Construct); extern "C" void k3_008875F0(x32::Cpu& c) { k3a_008875F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00887670 = GAME_MEMBER(LuaVariantVector_Tidy); extern "C" void k3_00887670(x32::Cpu& c) { k3a_00887670(c); }   // K3 direct target

@@ -24,14 +24,14 @@ void enter_B3CC80(Cpu& c) {
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx + 4);
     word28 = eax;
-    enter(c, entry - 0x28, edx, 0xB3CC9Bu);
+    enter(c, entry - 0x28, edx, game::exe::fn::scene::describeSurface + 0x1B);
     eax = memory<u32>(esi + 0x2C);
     ecx = memory<u32>(eax);
     edx = entry - 0x20;
     word28 = edx;
     word2C = eax;
     eax = memory<u32>(ecx + 0x30);
-    enter(c, entry - 0x2C, eax, 0xB3CCABu);
+    enter(c, entry - 0x2C, eax, game::exe::fn::scene::describeSurface + 0x2B);
     ecx = word20;
     edx = word8;
     eax = word4;
@@ -53,7 +53,7 @@ atB3CCCE:
 }
 
 x32::Rep rows[] = {
-    {0xB3CC80, "auto_mixed", "D3D9Surface_InitializeBinding", enter_B3CC80},
+    {s32(game::exe::fn::scene::describeSurface), "auto_mixed", "D3D9Surface_InitializeBinding", enter_B3CC80},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -5,18 +5,18 @@
 #include "xsound7026f0e_types.h"
 
 namespace game::xsound7026f0e {
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<Object_8>& g_E188A8 = global<Ref<Object_8>>(0xE188A8);
-inline Ref<Interface>& g_E198C4 = global<Ref<Interface>>(0xE198C4);
-inline Ref<StreamedDialogManager>& g_F8BBCC = global<Ref<StreamedDialogManager>>(0xF8BBCC);
-inline Ref<SoundManager>& g_F8BBD8 = global<Ref<SoundManager>>(0xF8BBD8);
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<Object_8>& g_E188A8 = global<Ref<Object_8>>(game::exe::var::theGame);
+inline Ref<Interface>& g_E198C4 = global<Ref<Interface>>(game::exe::var::view);
+inline Ref<StreamedDialogManager>& g_F8BBCC = global<Ref<StreamedDialogManager>>(game::exe::var::mission::dialogs);
+inline Ref<SoundManager>& g_F8BBD8 = global<Ref<SoundManager>>(game::exe::var::mission::sounds);
 namespace exe {
-inline bool StreamedDialogManager_IsDialogPlaying(Word self) { return callVia<bool>(k3_00A77730, 0xA77730, self); }
-inline s32 StreamedDialogManager_EndDialogStream(Word self) { return call<s32>(0xA78620, self); }
-inline s32 SoundManager_PushPopSpeechDuck(Word self, Word ebx_, Word a1) { return callWith<s32>(0xA7D120, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 Interface_GetSoundListener(Word self, Word a1, Word a2) { return call<s32>(0x68A670, self, {a1, a2}); }
-inline s32 GunEffectSet_SetMix(Word self, Word a1) { return callVia<s32>(k3_0072AA10, 0x72AA10, self, {a1}); }
-inline s32 VoiceMuteTable_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_007785D0, 0x7785D0, self, {a1, a2}); }
-inline s32 PlayerRecord_StampVoiceTime(Word self, Word a1) { return callVia<s32>(k3_007F7490, 0x7F7490, self, {a1}); }
+inline bool StreamedDialogManager_IsDialogPlaying(Word self) { return callVia<bool>(k3_00A77730, game::exe::fn::files::BSP_StreamedDialogManager_IsDialogPlaying, self); }
+inline s32 StreamedDialogManager_EndDialogStream(Word self) { return call<s32>(game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream, self); }
+inline s32 SoundManager_PushPopSpeechDuck(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::sound::BSP_SoundManager_PushPopSpeechDuck, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 Interface_GetSoundListener(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::gameInterface::getSoundListener, self, {a1, a2}); }
+inline s32 GunEffectSet_SetMix(Word self, Word a1) { return callVia<s32>(k3_0072AA10, game::exe::fn::gunEffectSet::setMix, self, {a1}); }
+inline s32 VoiceMuteTable_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_007785D0, game::exe::fn::sound::BSP_VoiceMuteTable_Find, self, {a1, a2}); }
+inline s32 PlayerRecord_StampVoiceTime(Word self, Word a1) { return callVia<s32>(k3_007F7490, game::exe::fn::sound::BSP_PlayerRecord_StampVoiceTime, self, {a1}); }
 }
 }

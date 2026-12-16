@@ -170,7 +170,7 @@ PhysicalDirectory* NativePhysicalProvider_Construct(PhysicalDirectory* self, Obj
 // BF4DD0
 PhysicalDirectory* NativePhysicalProvider_DeletingDestroy(PhysicalDirectory* self, u32 arg1) {
     exe::PhysicalDirectory_Destroy(self);
-    if (arg1 & 1) exe::PhysicalProviderPool_ReturnSlot(0x109DBF0u, self);
+    if (arg1 & 1) exe::PhysicalProviderPool_ReturnSlot(game::exe::var::physicalProviderPool::pool, self);
     return self;
 }
 
@@ -179,11 +179,11 @@ PhysicalDirectory* PhysicalDirectoryFactory_Create(Object_14* object, String* st
     const s32 value_0 = object->field_0;
     if (value_0 != 0 && at<u8>(object->field_4, value_0 + -1) == 92) {
         if (!exe::NativeString_EqualsCStringInsensitive(string, kText_persistent_data)) {
-            auto* acquireSlot = exe::PhysicalProviderPool_AcquireSlot(0x109DBF0u);
+            auto* acquireSlot = exe::PhysicalProviderPool_AcquireSlot(game::exe::var::physicalProviderPool::pool);
             if (acquireSlot) return exe::NativePhysicalProvider_Construct(acquireSlot, object, 0);
         }
         else {
-            auto* acquireSlot2 = exe::PhysicalProviderPool_AcquireSlot(0x109DBF0u);
+            auto* acquireSlot2 = exe::PhysicalProviderPool_AcquireSlot(game::exe::var::physicalProviderPool::pool);
             if (acquireSlot2) return exe::NativePhysicalProvider_Construct(acquireSlot2, object, 1);
         }
     }
@@ -204,18 +204,18 @@ u64 PhysicalStream_GetPosition(PhysicalStream* self) {
 void enter_BF4370(Cpu& c) { enterPrivate(c, 1, [&] { return PhysicalStreamPool_DeletingDestructor(incoming<PhysicalStreamPool*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0xBF3DA0, "auto_scene", "PhysicalPendingQueue_Reserve", GAME_MEMBER(PhysicalPendingQueue_Reserve)},
-    {0xBF3ED0, "auto_scene", "PhysicalPendingQueue_Resize", GAME_MEMBER(PhysicalPendingQueue_Resize)},
-    {0xBF41C0, "auto_scene", "PhysicalReadQueue_Append", GAME_MEMBER(PhysicalReadQueue_Append)},
-    {0xBF4240, "auto_scene", "PhysicalPendingQueue_Erase", GAME_MEMBER(PhysicalPendingQueue_Erase)},
-    {0xBF42A0, "auto_scene", "PhysicalStreamPool_GetSingleton", GAME_STDCALL(PhysicalStreamPool_GetSingleton)},
-    {0xBF4370, "auto_scene", "PhysicalStreamPool_DeletingDestructor", enter_BF4370},
-    {0xBF4C70, "auto_scene", "PhysicalDirectory_Destroy", GAME_MEMBER(PhysicalDirectory_Destroy)},
-    {0xBF4D30, "auto_scene", "NativePhysicalProvider_Construct", GAME_MEMBER(NativePhysicalProvider_Construct)},
-    {0xBF4DD0, "auto_scene", "NativePhysicalProvider_DeletingDestroy", GAME_MEMBER(NativePhysicalProvider_DeletingDestroy)},
-    {0xBF4DF0, "auto_scene", "PhysicalDirectoryFactory_Create", GAME_STDCALL(PhysicalDirectoryFactory_Create)},
-    {0xBF4F20, "auto_scene", "PhysicalStream_Seek", GAME_MEMBER(PhysicalStream_Seek)},
-    {0xBF4F40, "auto_scene", "PhysicalStream_GetPosition", GAME_MEMBER(PhysicalStream_GetPosition)},
+    {EXE_ROW(fn::other::BSP_PhysicalPendingQueue_Reserve), "auto_scene", "PhysicalPendingQueue_Reserve", GAME_MEMBER(PhysicalPendingQueue_Reserve)},
+    {EXE_ROW(fn::physicalPendingQueue::resize), "auto_scene", "PhysicalPendingQueue_Resize", GAME_MEMBER(PhysicalPendingQueue_Resize)},
+    {EXE_ROW(fn::scene::PhysicalReadQueue_Append), "auto_scene", "PhysicalReadQueue_Append", GAME_MEMBER(PhysicalReadQueue_Append)},
+    {EXE_ROW(fn::scene::PhysicalPendingQueue_Erase), "auto_scene", "PhysicalPendingQueue_Erase", GAME_MEMBER(PhysicalPendingQueue_Erase)},
+    {EXE_ROW(fn::scene::PhysicalStreamPool_GetSingleton), "auto_scene", "PhysicalStreamPool_GetSingleton", GAME_STDCALL(PhysicalStreamPool_GetSingleton)},
+    {s32(game::exe::fn::files::BSP_PhysicalStreamPool_DeletingDestructor), "auto_scene", "PhysicalStreamPool_DeletingDestructor", enter_BF4370},
+    {EXE_ROW(fn::other::BSP_PhysicalDirectory_Destroy), "auto_scene", "PhysicalDirectory_Destroy", GAME_MEMBER(PhysicalDirectory_Destroy)},
+    {EXE_ROW(fn::other::BSP_NativePhysicalProvider_Construct), "auto_scene", "NativePhysicalProvider_Construct", GAME_MEMBER(NativePhysicalProvider_Construct)},
+    {EXE_ROW(fn::scene::NativePhysicalProvider_DeletingDestroy), "auto_scene", "NativePhysicalProvider_DeletingDestroy", GAME_MEMBER(NativePhysicalProvider_DeletingDestroy)},
+    {EXE_ROW(fn::scene::PhysicalDirectoryFactory_Create), "auto_scene", "PhysicalDirectoryFactory_Create", GAME_STDCALL(PhysicalDirectoryFactory_Create)},
+    {EXE_ROW(fn::scene::PhysicalStream_Seek), "auto_scene", "PhysicalStream_Seek", GAME_MEMBER(PhysicalStream_Seek)},
+    {EXE_ROW(fn::scene::PhysicalStream_GetPosition), "auto_scene", "PhysicalStream_GetPosition", GAME_MEMBER(PhysicalStream_GetPosition)},
 };
 extern "C" const x32::Fn k3a_00BF3DA0 = GAME_MEMBER(PhysicalPendingQueue_Reserve); extern "C" void k3_00BF3DA0(x32::Cpu& c) { k3a_00BF3DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF3ED0 = GAME_MEMBER(PhysicalPendingQueue_Resize); extern "C" void k3_00BF3ED0(x32::Cpu& c) { k3a_00BF3ED0(c); }   // K3 direct target

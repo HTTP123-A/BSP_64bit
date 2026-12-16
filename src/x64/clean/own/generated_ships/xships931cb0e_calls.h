@@ -7,9 +7,9 @@
 namespace game::xships931cb0e {
 
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 function_930CE0(Word self, Word a1) { return callVia<s32>(k3_00930CE0, 0x930CE0, self, {a1}); }
-inline s32 uninit_fill_n_vectors(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x931B70, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_931D90(Word a1, Word a2, Word a3) { return call<s32>(0x931D90, 0, {a1, a2, a3}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 function_930CE0(Word self, Word a1) { return callVia<s32>(k3_00930CE0, game::exe::fn::ships::fn_930CE0, self, {a1}); }
+inline s32 uninit_fill_n_vectors(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00931B70, game::exe::fn::app::uninit_fill_n_vectors_00931b70, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_931D90(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00931D90, game::exe::fn::ships::fn_931D90, 0, {a1, a2, a3}); }
 }
 }

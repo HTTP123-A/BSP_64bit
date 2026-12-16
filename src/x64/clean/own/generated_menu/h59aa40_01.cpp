@@ -15,7 +15,7 @@ float Math_PiecewiseLerp4(float k0, float k1, float k2, float k3, float t) {
 }
 
 x32::Rep rows[] = {
-    {0x59AA40, "auto_menu", "Math_PiecewiseLerp4", GAME_STDCALL(Math_PiecewiseLerp4)},
+    {EXE_ROW(fn::other::BSP_Math_PiecewiseLerp4), "auto_menu", "Math_PiecewiseLerp4", GAME_STDCALL(Math_PiecewiseLerp4)},
 };
 extern "C" const x32::Fn k3a_0059AA40 = GAME_STDCALL(Math_PiecewiseLerp4); extern "C" void k3_0059AA40(x32::Cpu& c) { k3a_0059AA40(c); }   // K3 direct target
 const bool installed = install(rows);

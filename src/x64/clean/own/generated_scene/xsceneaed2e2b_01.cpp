@@ -23,7 +23,7 @@ void enter_AED6F0(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xAED6F0, "auto_scene", "TerrainFloatLayer_Set", enter_AED6F0},
+    {s32(game::exe::fn::ocean::BSP_TerrainFloatLayer_Set_00aed6f0), "auto_scene", "TerrainFloatLayer_Set", enter_AED6F0},
 };
 const bool installed = install(rows);
 }  // namespace

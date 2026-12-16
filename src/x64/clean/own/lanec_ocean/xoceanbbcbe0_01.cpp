@@ -20,9 +20,9 @@ s32 TaggedLeaf_ReadDword0008(TaggedLeaf* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBBCBE0, "lanec_ocean", "ShoreWaveTextureSource_IgnoreColor", GAME_STDCALL(ShoreWaveTextureSource_IgnoreColor)},
-    {0xBBCBF0, "lanec_ocean", "ShoreWaveTextureSource_IgnoreScale", GAME_STDCALL(ShoreWaveTextureSource_IgnoreScale)},
-    {0xBBCE50, "lanec_ocean", "TaggedLeaf_ReadDword0008", GAME_MEMBER(TaggedLeaf_ReadDword0008)},
+    {EXE_ROW(fn::ocean::ShoreWaveTextureSource_IgnoreColor), "lanec_ocean", "ShoreWaveTextureSource_IgnoreColor", GAME_STDCALL(ShoreWaveTextureSource_IgnoreColor)},
+    {EXE_ROW(fn::ocean::ShoreWaveTextureSource_IgnoreScale), "lanec_ocean", "ShoreWaveTextureSource_IgnoreScale", GAME_STDCALL(ShoreWaveTextureSource_IgnoreScale)},
+    {EXE_ROW(fn::ocean::TaggedLeaf_ReadDword0008), "lanec_ocean", "TaggedLeaf_ReadDword0008", GAME_MEMBER(TaggedLeaf_ReadDword0008)},
 };
 const bool installed = install(rows);
 }  // namespace

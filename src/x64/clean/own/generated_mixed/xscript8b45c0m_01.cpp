@@ -21,69 +21,69 @@ void enter_8C298B(Cpu& c) {
     ecx = esp + 0x14;
     memory<u32>(esp + 0x14) = esi;
     memory<u32>(esp + 0x18) = esi;
-    enter(c, esp, 0x41DD40u, 0x8C29A7u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_8C298B + 0x1C);  // NativeString_Resize
     edi = memory<u32>(esp + 0x10);
     if (edi == esi) goto at8C29D7;
     esi = memory<u32>(esp + 0xC);
     esi += 1;
     push(c, esi);
-    push(c, 0xD14CF8u);  // "luaMW_InsertFishSchool failed:"
+    push(c, game::exe::var::text::luaMW_InsertFishSchool_failed);  // "luaMW_InsertFishSchool failed:"
     push(c, edi);
-    enter(c, esp, 0xBF7680u, 0x8C29C2u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_8C298B + 0x37);  // _memcpy
     esp += 0xCu;
     push(c, 1);
     push(c, esi);
     push(c, edi);
-    enter(c, esp, 0x419CC0u, 0x8C29CEu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::shared::fn_8C298B + 0x43);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x8C29D5u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::shared::fn_8C298B + 0x4A);  // SizedStoragePool_ReturnBlock
     esi = 0;
 at8C29D7:
     push(c, ebp);
     ecx = esp + 0x4C;
-    enter(c, esp, 0xB66C00u, 0x8C29E1u);  // LuaStateOwner_ConstructBorrowed
+    enter(c, esp, game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, game::exe::fn::shared::fn_8C298B + 0x56);  // LuaStateOwner_ConstructBorrowed
     eax = esp + 0x14;
     push(c, eax);
     ecx = esp + 0x4C;
     memory<u32>(esp + 0x51C) = esi;
-    enter(c, esp, 0xB679B0u, 0x8C29F6u);  // LuaObject_OpenCallFrame
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, game::exe::fn::shared::fn_8C298B + 0x6B);  // LuaObject_OpenCallFrame
     push(c, esi);
     ecx = esp + 0x2C;
     push(c, ecx);
     ecx = esp + 0x1C;
     memory<u8>(esp + 0x520) = u8(1);
-    enter(c, esp, 0xB677E0u, 0x8C2A0Du);  // LuaObject_ArgumentAt
+    enter(c, esp, game::exe::fn::scriptArgs::argument, game::exe::fn::shared::fn_8C298B + 0x82);  // LuaObject_ArgumentAt
     ecx = eax;
     memory<u8>(esp + 0x518) = u8(2);
-    enter(c, esp, 0xB66290u, 0x8C2A1Cu);  // LuaObject_GetInteger
+    enter(c, esp, game::exe::fn::scriptArgs::toInteger, game::exe::fn::shared::fn_8C298B + 0x91);  // LuaObject_GetInteger
     ecx = esp + 0x28;
     esi = eax;
     memory<u8>(esp + 0x518) = u8(1);
-    enter(c, esp, 0xB67700u, 0x8C2A2Fu);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::shared::fn_8C298B + 0xA4);  // LuaObject_Destruct
     push(c, 1);
     edx = esp + 0x2C;
     push(c, edx);
     ecx = esp + 0x1C;
-    enter(c, esp, 0xB677E0u, 0x8C2A3Fu);  // LuaObject_ArgumentAt
+    enter(c, esp, game::exe::fn::scriptArgs::argument, game::exe::fn::shared::fn_8C298B + 0xB4);  // LuaObject_ArgumentAt
     edx = eax;
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x518) = u8(3);
-    enter(c, esp, 0x888760u, 0x8C2A52u);  // LuaObject_ReadVector3
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_ReadVector3, game::exe::fn::shared::fn_8C298B + 0xC7);  // LuaObject_ReadVector3
     ecx = esp + 0x28;
     memory<u8>(esp + 0x518) = u8(1);
-    enter(c, esp, 0xB67700u, 0x8C2A63u);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::shared::fn_8C298B + 0xD8);  // LuaObject_Destruct
     edx = esp + 0x3C;
     ecx = esi;
-    enter(c, esp, 0x709620u, 0x8C2A6Eu);  // FishSchool_CreateFromDesc
+    enter(c, esp, game::exe::fn::fishSchool::createFromDesc, game::exe::fn::shared::fn_8C298B + 0xE3);  // FishSchool_CreateFromDesc
     ecx = esp + 0x14;
-    enter(c, esp, 0xB66400u, 0x8C2A77u);  // LuaObject_ResultCount
+    enter(c, esp, game::exe::fn::script::BSP_LuaObject_ResultCount, game::exe::fn::shared::fn_8C298B + 0xEC);  // LuaObject_ResultCount
     ecx = esp + 0x14;
     esi = eax;
     memory<u8>(esp + 0x518) = u8(0);
-    enter(c, esp, 0xB67700u, 0x8C2A8Au);  // LuaObject_Destruct
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::shared::fn_8C298B + 0xFF);  // LuaObject_Destruct
     ecx = esp + 0x48;
     memory<u32>(esp + 0x518) = 0xFFFFFFFFu;
-    enter(c, esp, 0xB669A0u, 0x8C2A9Eu);  // LuaStateOwner_Close_00b669a0
+    enter(c, esp, game::exe::fn::mission::endScripts, game::exe::fn::shared::fn_8C298B + 0x113);  // LuaStateOwner_Close_00b669a0
     ecx = memory<u32>(esp + 0x510);
     edi = pop(c);
     eax = esi;
@@ -95,7 +95,7 @@ at8C29D7:
 }
 
 x32::Rep rows[] = {
-    {0x8C298B, "auto_mixed", "sub_8C298B", enter_8C298B},
+    {s32(game::exe::fn::shared::fn_8C298B), "auto_mixed", "sub_8C298B", enter_8C298B},
 };
 const bool installed = install(rows);
 }  // namespace

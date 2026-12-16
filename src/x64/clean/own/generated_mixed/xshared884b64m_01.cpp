@@ -12,7 +12,7 @@ void enter_885458(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
     u32& esp = c.esp;
     ecx = esi;
-    enter(c, esp, 0x4260B0u, 0x88545Fu);  // NativeString_FromInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_FromInt, game::exe::fn::shared::fn_885458 + 0x7);  // NativeString_FromInt
     eax = esi;
     esi = pop(c);
     ecx = pop(c);
@@ -20,7 +20,7 @@ void enter_885458(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0x885458, "auto_mixed", "sub_885458", enter_885458},
+    {s32(game::exe::fn::shared::fn_885458), "auto_mixed", "sub_885458", enter_885458},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -23,7 +23,7 @@ void Session_ApplyServerInfo(Session* self, ServerInfo* info, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x76A7B0, "auto_network", "Session_ApplyServerInfo", GAME_MEMBER(Session_ApplyServerInfo)},
+    {EXE_ROW(fn::network::BSP_Session_ApplyServerInfo), "auto_network", "Session_ApplyServerInfo", GAME_MEMBER(Session_ApplyServerInfo)},
 };
 extern "C" const x32::Fn k3a_0076A7B0 = GAME_MEMBER(Session_ApplyServerInfo); extern "C" void k3_0076A7B0(x32::Cpu& c) { k3a_0076A7B0(c); }   // K3 direct target
 const bool installed = install(rows);

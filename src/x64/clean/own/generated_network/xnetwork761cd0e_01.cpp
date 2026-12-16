@@ -183,18 +183,18 @@ s32 SessionMessage_SHIP_LEAKCHEATWATER_IsType(s32 type) {
 }
 
 x32::Rep rows[] = {
-    {0x761CD0, "auto_network", "write_native_session_message111", GAME_MEMBER(write_native_session_message111)},
-    {0x761D30, "auto_network", "read_native_session_message111", GAME_MEMBER(read_native_session_message111)},
-    {0x761D90, "auto_network", "construct_native_session_message112", GAME_MEMBER(construct_native_session_message112)},
-    {0x761DF0, "auto_network", "native_session_message_is112", GAME_STDCALL(native_session_message_is112)},
-    {0x761E20, "auto_network", "write_native_session_message112", GAME_MEMBER(write_native_session_message112)},
-    {0x761EC0, "auto_network", "read_native_session_message112", GAME_MEMBER(read_native_session_message112)},
-    {0x761F60, "auto_network", "SessionMessage_SHIP_LEAK_Construct", GAME_MEMBER(SessionMessage_SHIP_LEAK_Construct)},
-    {0x761FC0, "auto_network", "SessionMessage_SHIP_LEAK_IsType", GAME_STDCALL(SessionMessage_SHIP_LEAK_IsType)},
-    {0x762090, "auto_network", "SessionMessage_SHIP_LEAK_Read", GAME_MEMBER(SessionMessage_SHIP_LEAK_Read)},
-    {0x762130, "auto_network", "SessionMessage_SHIP_SINK_Construct", GAME_MEMBER(SessionMessage_SHIP_SINK_Construct)},
-    {0x762190, "auto_network", "SessionMessage_SHIP_LEAKCHEATWATER_Construct", GAME_MEMBER(SessionMessage_SHIP_LEAKCHEATWATER_Construct)},
-    {0x7621F0, "auto_network", "SessionMessage_SHIP_LEAKCHEATWATER_IsType", GAME_STDCALL(SessionMessage_SHIP_LEAKCHEATWATER_IsType)},
+    {EXE_ROW(fn::network::write_native_session_message111), "auto_network", "write_native_session_message111", GAME_MEMBER(write_native_session_message111)},
+    {EXE_ROW(fn::network::read_native_session_message111), "auto_network", "read_native_session_message111", GAME_MEMBER(read_native_session_message111)},
+    {EXE_ROW(fn::network::construct_native_session_message112), "auto_network", "construct_native_session_message112", GAME_MEMBER(construct_native_session_message112)},
+    {EXE_ROW(fn::network::native_session_message_is112), "auto_network", "native_session_message_is112", GAME_STDCALL(native_session_message_is112)},
+    {EXE_ROW(fn::network::write_native_session_message112), "auto_network", "write_native_session_message112", GAME_MEMBER(write_native_session_message112)},
+    {EXE_ROW(fn::network::read_native_session_message112), "auto_network", "read_native_session_message112", GAME_MEMBER(read_native_session_message112)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LEAK_Construct), "auto_network", "SessionMessage_SHIP_LEAK_Construct", GAME_MEMBER(SessionMessage_SHIP_LEAK_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LEAK_IsType), "auto_network", "SessionMessage_SHIP_LEAK_IsType", GAME_STDCALL(SessionMessage_SHIP_LEAK_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LEAK_Read), "auto_network", "SessionMessage_SHIP_LEAK_Read", GAME_MEMBER(SessionMessage_SHIP_LEAK_Read)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_SINK_Construct), "auto_network", "SessionMessage_SHIP_SINK_Construct", GAME_MEMBER(SessionMessage_SHIP_SINK_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LEAKCHEATWATER_Construct), "auto_network", "SessionMessage_SHIP_LEAKCHEATWATER_Construct", GAME_MEMBER(SessionMessage_SHIP_LEAKCHEATWATER_Construct)},
+    {EXE_ROW(fn::network::SessionMessage_SHIP_LEAKCHEATWATER_IsType), "auto_network", "SessionMessage_SHIP_LEAKCHEATWATER_IsType", GAME_STDCALL(SessionMessage_SHIP_LEAKCHEATWATER_IsType)},
 };
 const bool installed = install(rows);
 }  // namespace

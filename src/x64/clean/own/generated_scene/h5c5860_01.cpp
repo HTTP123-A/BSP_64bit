@@ -19,7 +19,7 @@ void MissionTree_ReadStringVector(MissionTree* self, s32 arg1, s32 arg2, NameVec
 }
 
 x32::Rep rows[] = {
-    {0x5C5860, "auto_scene", "MissionTree_ReadStringVector", GAME_MEMBER(MissionTree_ReadStringVector)},
+    {EXE_ROW(fn::script::BSP_MissionTree_ReadStringVector), "auto_scene", "MissionTree_ReadStringVector", GAME_MEMBER(MissionTree_ReadStringVector)},
 };
 extern "C" const x32::Fn k3a_005C5860 = GAME_MEMBER(MissionTree_ReadStringVector); extern "C" void k3_005C5860(x32::Cpu& c) { k3a_005C5860(c); }   // K3 direct target
 const bool installed = install(rows);

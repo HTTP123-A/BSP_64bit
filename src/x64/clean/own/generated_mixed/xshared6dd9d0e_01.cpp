@@ -163,18 +163,18 @@ s32 rack_owner(TurningGunBase* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6DD9D0, "auto_mixed", "function_6DD9D0", GAME_MEMBER(function_6DD9D0)},
-    {0x6DEAC0, "auto_mixed", "MarkerManager_Destruct", GAME_MEMBER(MarkerManager_Destruct)},
-    {0x6DFDE0, "auto_mixed", "function_6DFDE0", GAME_MEMBER(function_6DFDE0)},
-    {0x6DFDF0, "auto_mixed", "function_6DFDF0", GAME_MEMBER(function_6DFDF0)},
-    {0x6DFE00, "auto_mixed", "function_6DFE00", GAME_MEMBER(function_6DFE00)},
-    {0x6DFE10, "auto_mixed", "function_6DFE10", GAME_MEMBER(function_6DFE10)},
-    {0x6DFEF0, "auto_mixed", "Battleship_Create", GAME_MEMBER(Battleship_Create)},
-    {0x6E0830, "auto_mixed", "function_6E0830", GAME_MEMBER(function_6E0830)},
-    {0x6E3CE0, "auto_mixed", "function_6E3CE0", GAME_MEMBER(function_6E3CE0)},
-    {0x6E3CF0, "auto_mixed", "function_6E3CF0", GAME_MEMBER(function_6E3CF0)},
-    {0x6E3D00, "auto_mixed", "function_6E3D00", GAME_MEMBER(function_6E3D00)},
-    {0x6E3DB0, "auto_mixed", "rack_owner", GAME_MEMBER(rack_owner)},
+    {EXE_ROW(fn::shared::fn_6DD9D0), "auto_mixed", "function_6DD9D0", GAME_MEMBER(function_6DD9D0)},
+    {EXE_ROW(fn::mixed::MarkerManager_Destruct), "auto_mixed", "MarkerManager_Destruct", GAME_MEMBER(MarkerManager_Destruct)},
+    {EXE_ROW(fn::mixed::function_6DFDE0), "auto_mixed", "function_6DFDE0", GAME_MEMBER(function_6DFDE0)},
+    {EXE_ROW(fn::mixed::function_6DFDF0), "auto_mixed", "function_6DFDF0", GAME_MEMBER(function_6DFDF0)},
+    {EXE_ROW(fn::mixed::function_6DFE00), "auto_mixed", "function_6DFE00", GAME_MEMBER(function_6DFE00)},
+    {EXE_ROW(fn::mixed::function_6DFE10), "auto_mixed", "function_6DFE10", GAME_MEMBER(function_6DFE10)},
+    {EXE_ROW(fn::mixed::Battleship_Create), "auto_mixed", "Battleship_Create", GAME_MEMBER(Battleship_Create)},
+    {EXE_ROW(fn::mixed::function_6E0830), "auto_mixed", "function_6E0830", GAME_MEMBER(function_6E0830)},
+    {EXE_ROW(fn::mixed::function_6E3CE0), "auto_mixed", "function_6E3CE0", GAME_MEMBER(function_6E3CE0)},
+    {EXE_ROW(fn::mixed::function_6E3CF0), "auto_mixed", "function_6E3CF0", GAME_MEMBER(function_6E3CF0)},
+    {EXE_ROW(fn::mixed::function_6E3D00), "auto_mixed", "function_6E3D00", GAME_MEMBER(function_6E3D00)},
+    {EXE_ROW(fn::mixed::rack_owner), "auto_mixed", "rack_owner", GAME_MEMBER(rack_owner)},
 };
 extern "C" const x32::Fn k3a_006DD9D0 = GAME_MEMBER(function_6DD9D0); extern "C" void k3_006DD9D0(x32::Cpu& c) { k3a_006DD9D0(c); }   // K3 direct target
 const bool installed = install(rows);

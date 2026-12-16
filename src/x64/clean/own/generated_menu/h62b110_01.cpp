@@ -51,7 +51,7 @@ void RewardsScreen_Continue(RewardsScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x62B110, "auto_menu", "RewardsScreen_Continue", GAME_MEMBER(RewardsScreen_Continue)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_Continue), "auto_menu", "RewardsScreen_Continue", GAME_MEMBER(RewardsScreen_Continue)},
 };
 extern "C" const x32::Fn k3a_0062B110 = GAME_MEMBER(RewardsScreen_Continue); extern "C" void k3_0062B110(x32::Cpu& c) { k3a_0062B110(c); }   // K3 direct target
 const bool installed = install(rows);

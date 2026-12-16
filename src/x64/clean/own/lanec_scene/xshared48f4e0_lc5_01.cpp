@@ -22,7 +22,7 @@ void enter_4932E0(Cpu& c) {
     word4 = ebp;
     ebp = (entry - 4);
     word8 = 0xFFFFFFFFu;
-    wordC = 0xC63060u;
+    wordC = game::exe::fn::eh::STL_Vector_InsertN_Pod18_004932E0;
     eax = memory<u32>(x32::g_fs);
     word10 = eax;
     memory<u32>(x32::g_fs) = (entry - 0x10);
@@ -77,7 +77,7 @@ at49338B:
     edx = 0xAAAAAAAu;
     edx -= eax;
     if (edx >= edi) goto at49339B;
-    enter(c, entry - 0x38, 0x4902B0u, 0x49339Bu);
+    enter(c, entry - 0x38, game::exe::fn::scene::fn_4902B0, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0xBB);
 at49339B:
     if (ecx != 0) goto at4933A3;
     eax = 0;
@@ -120,13 +120,13 @@ at4933F6:
     eax += edi;
     if (ebx >= eax) goto at493407;
     ecx = esi;
-    enter(c, entry - 0x38, 0x47C4D0u, 0x493403u);  // STL_Vector_Size_0047c4d0
+    enter(c, entry - 0x38, game::exe::fn::other::STL_Vector_Size_0047c4d0, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x123);  // STL_Vector_Size_0047c4d0
     ebx = eax;
     ebx += edi;
 at493407:
     edx = 0;
     ecx = ebx;
-    enter(c, entry - 0x38, 0x47EA00u, 0x493410u);
+    enter(c, entry - 0x38, game::exe::fn::scene::fn_47EA00, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x130);
     ecx = memory<u32>(esi + 4);
     part<u8>(arg3, 0) = u8(0);
     edx = arg3;
@@ -138,13 +138,13 @@ at493407:
     word44 = esi;
     word48 = eax;
     word8 = 0;
-    enter(c, entry - 0x48, 0x4841A0u, 0x493433u);  // STL_Pod18Range_UninitializedCopy_004841a0
+    enter(c, entry - 0x48, game::exe::fn::app::STL_Pod18Range_UninitializedCopy_004841a0, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x153);  // STL_Pod18Range_UninitializedCopy_004841a0
     ecx = entry - 0x2C;
     word3C = ecx;
     word40 = edi;
     word44 = eax;
     ecx = esi;
-    enter(c, entry - 0x44, 0x48D2F0u, 0x493440u);  // STL_inst_0048d2f0
+    enter(c, entry - 0x44, game::exe::fn::other::STL_inst_0048d2f0, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x160);  // STL_inst_0048d2f0
     edx = memory<u32>(esi + 8);
     part<u8>(arg3, 0) = u8(0);
     ecx = arg3;
@@ -154,7 +154,7 @@ at493407:
     ecx = arg2;
     word44 = esi;
     word48 = eax;
-    enter(c, entry - 0x48, 0x4841A0u, 0x493459u);  // STL_Pod18Range_UninitializedCopy_004841a0
+    enter(c, entry - 0x48, game::exe::fn::app::STL_Pod18Range_UninitializedCopy_004841a0, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x179);  // STL_Pod18Range_UninitializedCopy_004841a0
     ecx = memory<u32>(esi + 4);
     if (ecx != 0) goto at493464;
     eax = 0;
@@ -172,7 +172,7 @@ at49347A:
     edi += eax;
     if (ecx == 0) goto at493489;
     word3C = ecx;
-    enter(c, entry - 0x3C, 0xBF65ACu, 0x493486u);  // _free
+    enter(c, entry - 0x3C, game::exe::fn::ship::deleteSlot, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x1A6);  // _free
 at493489:
     eax = arg4;
     edx = ebx + ebx * 2;
@@ -213,7 +213,7 @@ at4934C9:
     word40 = ecx;
     word44 = ebx;
     ecx = esi;
-    enter(c, entry - 0x44, 0x48E670u, 0x493503u);
+    enter(c, entry - 0x44, game::exe::fn::other::fn_48E670, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x223);
     ecx = memory<u32>(esi + 8);
     edx = entry - 0x2C;
     word3C = edx;
@@ -230,7 +230,7 @@ at4934C9:
     word44 = ecx;
     ecx = esi;
     word8 = 2;
-    enter(c, entry - 0x44, 0x48D2F0u, 0x493531u);  // STL_inst_0048d2f0
+    enter(c, entry - 0x44, game::exe::fn::other::STL_inst_0048d2f0, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x251);  // STL_inst_0048d2f0
     eax = arg4;
     memory<u32>(esi + 8) += eax;
     esi = memory<u32>(esi + 8);
@@ -239,7 +239,7 @@ at4934C9:
     esi -= eax;
     word40 = esi;
     word44 = ebx;
-    enter(c, entry - 0x44, 0x47F6E0u, 0x493547u);
+    enter(c, entry - 0x44, game::exe::fn::scene::fn_47F6E0, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x267);
     ecx = word10;
     memory<u32>(x32::g_fs) = ecx;
     edi = word38;
@@ -259,20 +259,20 @@ at49355D:
     word44 = eax;
     ecx = esi;
     arg3 = eax;
-    enter(c, entry - 0x44, 0x48E670u, 0x493577u);
+    enter(c, entry - 0x44, game::exe::fn::other::fn_48E670, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x297);
     edx = arg4;
     memory<u32>(esi + 8) = eax;
     eax = arg3;
     word3C = edx;
     word40 = eax;
     word44 = ebx;
-    enter(c, entry - 0x44, 0x489460u, 0x493588u);
+    enter(c, entry - 0x44, game::exe::fn::other::fn_489460, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x2A8);
     ecx = entry - 0x2C;
     word48 = ecx;
     edi += ebx;
     word4C = edi;
     word50 = ebx;
-    enter(c, entry - 0x50, 0x47F6E0u, 0x493595u);
+    enter(c, entry - 0x50, game::exe::fn::scene::fn_47F6E0, game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0 + 0x2B5);
 at493598:
     ecx = word10;
     edi = word38;
@@ -308,9 +308,9 @@ void enter_49DF50(Cpu& c) {
     word20 = edi;
     word30 = (entry - 0x2C);
     ecx = esi;
-    enter(c, entry - 0x30, 0x48F290u, 0x49DF75u);  // STL_CheckedBitVector_End_0048F290
+    enter(c, entry - 0x30, game::exe::fn::other::STL_CheckedBitVector_End_0048F290, game::exe::fn::other::STL_CheckedBitVector_Resize_0049DF50 + 0x25);  // STL_CheckedBitVector_End_0048F290
     ecx = esi;
-    enter(c, entry - 0x2C, 0x49CC50u, 0x49DF7Cu);
+    enter(c, entry - 0x2C, game::exe::fn::shared::fn_49CC50, game::exe::fn::other::STL_CheckedBitVector_Resize_0049DF50 + 0x2C);
     edi = word18;
     esi = word14;
     ebx = word10;
@@ -319,23 +319,23 @@ at49DF85:
     if (!carry) goto at49DFCB;
     ebx = memory<u32>(esi + 8);
     if (ebx <= memory<u32>(esi + 0xC)) goto at49DF94;
-    enter(c, entry - 0x18, 0xBF6713u, 0x49DF94u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x18, game::exe::fn::crt::invalidParameter, game::exe::fn::other::STL_CheckedBitVector_Resize_0049DF50 + 0x44);  // LIBCRT_unmatched_00bf6713
 at49DF94:
     word28 = (entry - 0x24);
     ecx = esi;
     word8 = ebx;
     word4 = 0;
     wordC = esi;
-    enter(c, entry - 0x28, 0x48F290u, 0x49DFAFu);  // STL_CheckedBitVector_End_0048F290
+    enter(c, entry - 0x28, game::exe::fn::other::STL_CheckedBitVector_End_0048F290, game::exe::fn::other::STL_CheckedBitVector_Resize_0049DF50 + 0x5F);  // STL_CheckedBitVector_End_0048F290
     edx = (entry - 0x30);
     word34 = edi;
     word38 = edx;
     ecx = entry - 0xC;
-    enter(c, entry - 0x38, 0x48F2E0u, 0x49DFBFu);  // STL_CheckedBitIterator_CopyAdvance_0048F2E0
+    enter(c, entry - 0x38, game::exe::fn::other::STL_CheckedBitIterator_CopyAdvance_0048F2E0, game::exe::fn::other::STL_CheckedBitVector_Resize_0049DF50 + 0x6F);  // STL_CheckedBitIterator_CopyAdvance_0048F2E0
     eax = entry - 0xC;
     word34 = eax;
     ecx = esi;
-    enter(c, entry - 0x34, 0x499700u, 0x49DFCBu);  // STL_BitVector_Erase_00499700
+    enter(c, entry - 0x34, game::exe::fn::other::STL_BitVector_Erase_00499700, game::exe::fn::other::STL_CheckedBitVector_Resize_0049DF50 + 0x7B);  // STL_BitVector_Erase_00499700
 at49DFCB:
     edi = word18;
     esi = word14;
@@ -344,8 +344,8 @@ at49DFCB:
 }
 
 x32::Rep rows[] = {
-    {0x4932E0, "lanec_scene", "STL_Vector_InsertN_Pod18", enter_4932E0},
-    {0x49DF50, "lanec_scene", "STL_CheckedBitVector_Resize", enter_49DF50},
+    {s32(game::exe::fn::other::STL_Vector_InsertN_Pod18_004932E0), "lanec_scene", "STL_Vector_InsertN_Pod18", enter_4932E0},
+    {s32(game::exe::fn::other::STL_CheckedBitVector_Resize_0049DF50), "lanec_scene", "STL_CheckedBitVector_Resize", enter_49DF50},
 };
 const bool installed = install(rows);
 }  // namespace

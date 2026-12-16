@@ -5,395 +5,395 @@
 #define VFSA_738360_NSLOT 4
 namespace vfsa {
 struct Op738 { unsigned char kind, a, b; unsigned int x, y; };
-static const Op738 kOps738360[] = {
-    {0, 0, 0, 0xCFF084u, 3u},
-    {0, 1, 0, 0xCFF078u, 8u},
-    {2, 1, 0, 0xBE25E0u, 0u},   // RegisterSearchExtension
+static constexpr Op738 kOps738360[] = {
+    {0, 0, 0, ::game::exe::var::text::dds_CFF084, 3u},
+    {0, 1, 0, ::game::exe::var::text::textures, 8u},
+    {2, 1, 0, ::game::exe::fn::scene::VFS_RegisterSearchExtension, 0u},   // RegisterSearchExtension
     {3, 1, 0, 0u, 0u},
     {3, 0, 0, 0u, 0u},
-    {0, 1, 0, 0xCFF074u, 3u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE25E0u, 0u},   // RegisterSearchExtension
+    {0, 1, 0, ::game::exe::var::text::tga_CFF074, 3u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchExtension, 0u},   // RegisterSearchExtension
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFF068u, 9u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::textures_CFF068, 9u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFF054u, 16u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::models_textures, 16u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFF038u, 24u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::models_textures_noseart, 24u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFF020u, 21u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::models_gui_map_units, 21u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFF008u, 21u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::models_gui_map_icons, 21u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEFE8u, 28u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::interface_textures_mainmenu, 28u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEFD4u, 19u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::interface_textures, 19u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCE8228u, 19u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Particles_Textures, 19u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEFB0u, 35u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Particles_Textures_anims_fragments, 35u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCE820Cu, 24u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_Flares_Textures, 24u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEFA8u, 6u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Fonts, 6u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF9Cu, 8u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Weather, 8u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF90u, 8u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Terrain, 8u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF84u, 8u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects, 8u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF74u, 14u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_Coast, 14u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF5Cu, 20u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_WaterTracer, 20u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF4Cu, 13u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_Foam, 13u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF38u, 17u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_Caustics, 17u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF24u, 18u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_Lightning, 18u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCE81F8u, 18u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_Traceline, 18u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEF10u, 16u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_Foliage, 16u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEEF8u, 20u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::Effects_postprocess, 20u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEEDCu, 26u},
-    {0, 0, 0, 0xCFF078u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::interface_textures_terkep, 26u},
+    {0, 0, 0, ::game::exe::var::text::textures, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEED0u, 10u},
-    {0, 0, 0, 0xCFEECCu, 3u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {0, 1, 0, ::game::exe::var::text::interface__CFEED0, 10u},
+    {0, 0, 0, ::game::exe::var::text::lua_CFEECC, 3u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEEC4u, 7u},
-    {0, 0, 0, 0xCFEEBCu, 4u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {0, 1, 0, ::game::exe::var::text::models, 7u},
+    {0, 0, 0, ::game::exe::var::text::mmod_CFEEBC, 4u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEEB4u, 6u},
-    {0, 0, 0, 0xCFEEB0u, 3u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {0, 1, 0, ::game::exe::var::text::fonts, 6u},
+    {0, 0, 0, ::game::exe::var::text::dat, 3u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFF068u, 9u},
-    {0, 0, 0, 0xCFEEB0u, 3u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {0, 1, 0, ::game::exe::var::text::textures_CFF068, 9u},
+    {0, 0, 0, ::game::exe::var::text::dat, 3u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEEA0u, 13u},
-    {0, 0, 0, 0xCFEE98u, 5u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {0, 1, 0, ::game::exe::var::text::shaderfx_bin, 13u},
+    {0, 0, 0, ::game::exe::var::text::shbin, 5u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEE90u, 4u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE25E0u, 0u},   // RegisterSearchExtension
+    {0, 1, 0, ::game::exe::var::text::shfx_CFEE90, 4u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchExtension, 0u},   // RegisterSearchExtension
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEE78u, 9u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_CFEE78, 9u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEE68u, 15u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_plane, 15u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEE58u, 14u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_ship, 14u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEE44u, 16u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_common, 16u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEE30u, 19u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_particles, 19u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEE1Cu, 17u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_terrain, 17u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEE0Cu, 15u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_ocean, 15u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEDF8u, 16u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_lights, 16u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEDE0u, 21u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_postprocess, 21u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEDD0u, 13u},
-    {0, 0, 0, 0xCFEE84u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::shaderfx_gui, 13u},
+    {0, 0, 0, ::game::exe::var::text::shaderfx, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEDC4u, 8u},
-    {0, 0, 0, 0xCFEDC0u, 3u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {0, 1, 0, ::game::exe::var::text::shaders, 8u},
+    {0, 0, 0, ::game::exe::var::text::pso_CFEDC0, 3u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEDC4u, 8u},
-    {0, 0, 0, 0xCFEDBCu, 3u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {0, 1, 0, ::game::exe::var::text::shaders, 8u},
+    {0, 0, 0, ::game::exe::var::text::vso_CFEDBC, 3u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFEDB4u, 4u},
-    {0, 0, 0, 0xCFEDA8u, 8u},
-    {2, 0, 1, 0xBE25E0u, 0u},   // RegisterSearchExtension
+    {0, 1, 0, ::game::exe::var::text::mshd_CFEDB4, 4u},
+    {0, 0, 0, ::game::exe::var::text::fshaders, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchExtension, 0u},   // RegisterSearchExtension
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFED9Cu, 9u},
-    {0, 0, 0, 0xCFEDA8u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::fshaders_CFED9C, 9u},
+    {0, 0, 0, ::game::exe::var::text::fshaders, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFED8Cu, 15u},
-    {0, 0, 0, 0xCFEDA8u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::fshaders_plane, 15u},
+    {0, 0, 0, ::game::exe::var::text::fshaders, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFED7Cu, 14u},
-    {0, 0, 0, 0xCFEDA8u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::fshaders_ship, 14u},
+    {0, 0, 0, ::game::exe::var::text::fshaders, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFED68u, 16u},
-    {0, 0, 0, 0xCFEDA8u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::fshaders_common, 16u},
+    {0, 0, 0, ::game::exe::var::text::fshaders, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFED54u, 19u},
-    {0, 0, 0, 0xCFEDA8u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::fshaders_particles, 19u},
+    {0, 0, 0, ::game::exe::var::text::fshaders, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFED40u, 17u},
-    {0, 0, 0, 0xCFEDA8u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::fshaders_terrain, 17u},
+    {0, 0, 0, ::game::exe::var::text::fshaders, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {0, 1, 0, 0xCFED30u, 15u},
-    {0, 0, 0, 0xCFEDA8u, 8u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {0, 1, 0, ::game::exe::var::text::fshaders_ocean, 15u},
+    {0, 0, 0, ::game::exe::var::text::fshaders, 8u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFED18u, 0u},
-    {1, 0, 0, 0xCFED14u, 0u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {1, 1, 0, ::game::exe::var::text::effects_postprocess, 0u},
+    {1, 0, 0, ::game::exe::var::text::pel, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFED18u, 0u},
-    {1, 0, 0, 0xCFED10u, 0u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {1, 1, 0, ::game::exe::var::text::effects_postprocess, 0u},
+    {1, 0, 0, ::game::exe::var::text::pfx, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFED18u, 0u},
-    {1, 0, 0, 0xCFED0Cu, 0u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {1, 1, 0, ::game::exe::var::text::effects_postprocess, 0u},
+    {1, 0, 0, ::game::exe::var::text::pfv, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEF9Cu, 0u},
-    {1, 0, 0, 0xCFED08u, 0u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {1, 1, 0, ::game::exe::var::text::Weather, 0u},
+    {1, 0, 0, ::game::exe::var::text::raw, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFECFCu, 0u},
-    {1, 0, 0, 0xCFECF8u, 0u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {1, 1, 0, ::game::exe::var::text::particles, 0u},
+    {1, 0, 0, ::game::exe::var::text::pes, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFECF4u, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE25E0u, 0u},   // RegisterSearchExtension
+    {1, 1, 0, ::game::exe::var::text::fsb_CFECF4, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchExtension, 0u},   // RegisterSearchExtension
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFECDCu, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_events, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFECCCu, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_engines, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFECB8u, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_explosions, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFECA8u, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_weapons, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC98u, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_messages_CFEC98, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC80u, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_messages_warning, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC6Cu, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_environment_CFEC6C, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC5Cu, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_music_CFEC5C, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC4Cu, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_muzzle, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC3Cu, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_impact, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC2Cu, 0u},
-    {1, 0, 0, 0xCFECECu, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_splash, 0u},
+    {1, 0, 0, ::game::exe::var::text::sound, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC28u, 0u},
-    {1, 0, 0, 0xCFEC20u, 0u},
-    {2, 0, 1, 0xBE25E0u, 0u},   // RegisterSearchExtension
+    {1, 1, 0, ::game::exe::var::text::fev, 0u},
+    {1, 0, 0, ::game::exe::var::text::events, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchExtension, 0u},   // RegisterSearchExtension
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFECDCu, 0u},
-    {1, 0, 0, 0xCFEC20u, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::sound_events, 0u},
+    {1, 0, 0, ::game::exe::var::text::events, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC18u, 0u},
-    {1, 0, 0, 0xCFEC14u, 0u},
-    {2, 0, 1, 0xBE1480u, 0u},   // RegisterExtensionPrefix
+    {1, 1, 0, ::game::exe::var::text::movies_CFEC18, 0u},
+    {1, 0, 0, ::game::exe::var::text::bik_CFEC14, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterExtensionPrefix, 0u},   // RegisterExtensionPrefix
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEC0Cu, 0u},
-    {1, 0, 0, 0xCFEC04u, 0u},
-    {2, 0, 1, 0xBE25E0u, 0u},   // RegisterSearchExtension
+    {1, 1, 0, ::game::exe::var::text::mpak_CFEC0C, 0u},
+    {1, 0, 0, ::game::exe::var::text::mpaks, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchExtension, 0u},   // RegisterSearchExtension
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEBF4u, 0u},
-    {1, 0, 0, 0xCFEC04u, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::mpak_classes, 0u},
+    {1, 0, 0, ::game::exe::var::text::mpaks, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEBE4u, 0u},
-    {1, 0, 0, 0xCFEC04u, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::mpak_scenes, 0u},
+    {1, 0, 0, ::game::exe::var::text::mpaks, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEBD4u, 0u},
-    {1, 0, 0, 0xCFEC04u, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::mpak_global, 0u},
+    {1, 0, 0, ::game::exe::var::text::mpaks, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEBC0u, 0u},
-    {1, 0, 0, 0xCFEC04u, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::mpak_pc_classes, 0u},
+    {1, 0, 0, ::game::exe::var::text::mpaks, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 1, 0, 0xCFEBB0u, 0u},
-    {1, 0, 0, 0xCFEC04u, 0u},
-    {2, 0, 1, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 1, 0, ::game::exe::var::text::mpak_pc_scenes, 0u},
+    {1, 0, 0, ::game::exe::var::text::mpaks, 0u},
+    {2, 0, 1, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 0, 0, 0u, 0u},
     {3, 1, 0, 0u, 0u},
-    {1, 2, 0, 0xCFEBA0u, 0u},
-    {1, 3, 0, 0xCFEC04u, 0u},
-    {2, 3, 2, 0xBE2600u, 0u},   // RegisterSearchDirectory
+    {1, 2, 0, ::game::exe::var::text::mpak_pc_global, 0u},
+    {1, 3, 0, ::game::exe::var::text::mpaks, 0u},
+    {2, 3, 2, ::game::exe::fn::scene::VFS_RegisterSearchDirectory, 0u},   // RegisterSearchDirectory
     {3, 3, 0, 0u, 0u},
     {3, 2, 0, 0u, 0u},
 };

@@ -38,7 +38,7 @@ void testCoast() {
     check("findStart", 0xBAFAA0, 300, kResult, {}, [](Run& run, Random& r) { const u32 c = makeCoast(r); run(0xBAFAA0, c, {make()}); });
     check("appendPoint", 0xBAFC00, 30, kHeapToo, {}, [](Run& run, Random& r) { const u32 list = addressOf(make()); if (r.chance(60)) { at(list) = block(r, 0x800); at(list + 4) = r.chance(50) ? 3 : 18; at(list + 8) = r.chance(50) ? 18 : 40; } run(0xBAFC00, list, {block(r, 0x2C)}); });
     check("destroySegments", 0xBB0240, 4, 0, {}, [](Run& run, Random&) { auto* a = make<Array<u32>>(); a->append(4); run(0xBB0240, a); a->items.address = 0; });
-    replaceCalls({{render::calls::kSetStream, "setStream", "Tww"}, {render::calls::kRebuildLayout, "rebuildLayout", "Tw"}});
+    replaceCalls({{::game::exe::fn::menu::setCorners, "setStream", "Tww"}, {::game::exe::fn::menu::rebuildLayout, "rebuildLayout", "Tw"}});
     check("drawTrail", 0xBABA50, 200, kAnswer, {}, [](Run& run, Random& r) {
         const u32 t = block(r, 0x7C0), view = block(r, 0x200), resource = thing(kinds.counted), geometry = as<Node>(makeModel())->geometry.address;
         at(view + 0x198) = r.chance(90) ? 4 : 3;

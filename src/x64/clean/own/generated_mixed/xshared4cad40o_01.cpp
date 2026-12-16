@@ -20,7 +20,7 @@ void enter_4CAD40(Cpu& c) {
     u32 &word48 = memory<u32>(entry - 0x48);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC655F0u;
+    word8 = game::exe::fn::eh::BSP_String_ReplaceSubstrings;
     wordC = eax;
     eax = arg1;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -33,7 +33,7 @@ void enter_4CAD40(Cpu& c) {
     if (ecx == 0) goto at4CAD81;
     word38 = ecx;
     word3C = eax;
-    enter(c, entry - 0x3C, 0xBF9440u, 0x4CAD75u);  // _strstr
+    enter(c, entry - 0x3C, game::exe::fn::other::strstr, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x35);  // _strstr
     if (eax == 0) goto at4CAD81;
     eax -= memory<u32>(esi + 4);
     goto at4CAD84;
@@ -55,7 +55,7 @@ at4CAD95:
     edx = entry - 0x14;
     word48 = edx;
     ecx = esi;
-    enter(c, entry - 0x48, 0x469840u, 0x4CADAFu);  // NativeString_Substring
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x6F);  // NativeString_Substring
     edi = eax;
     word40 = ebp;
     word44 = 0;
@@ -63,19 +63,19 @@ at4CAD95:
     word48 = eax;
     ecx = esi;
     word4 = 0;
-    enter(c, entry - 0x48, 0x469840u, 0x4CADC8u);  // NativeString_Substring
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x88);  // NativeString_Substring
     word40 = ebx;
     ecx = entry - 0x24;
     word44 = ecx;
     ecx = eax;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x44, 0x4261A0u, 0x4CADDAu);  // NativeString_Concat
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x9A);  // NativeString_Concat
     word40 = edi;
     edx = entry - 0x2C;
     word44 = edx;
     ecx = eax;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x44, 0x4261A0u, 0x4CADECu);  // NativeString_Concat
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0xAC);  // NativeString_Concat
     edi = eax;
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(3);
@@ -84,7 +84,7 @@ at4CAD95:
     word40 = 1;
     word44 = eax;
     ecx = esi;
-    enter(c, entry - 0x44, 0x41DD40u, 0x4CAE03u);  // NativeString_Resize
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0xC3);  // NativeString_Resize
     if (memory<u32>(edi) == 0) goto at4CAE1B;
     eax = memory<u32>(esi);
     ecx = memory<u32>(esi + 4);
@@ -92,7 +92,7 @@ at4CAD95:
     eax = memory<u32>(edi + 4);
     word44 = eax;
     word48 = ecx;
-    enter(c, entry - 0x48, 0xBF7680u, 0x4CAE18u);  // _memcpy
+    enter(c, entry - 0x48, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0xD8);  // _memcpy
 at4CAE1B:
     ecx = word28;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -103,9 +103,9 @@ at4CAE1B:
     eax += 1;
     word44 = eax;
     word48 = ecx;
-    enter(c, entry - 0x48, 0x419CC0u, 0x4CAE38u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x48, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0xF8);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x48, 0xBD1510u, 0x4CAE3Fu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0xFF);  // SizedStoragePool_ReturnBlock
 at4CAE3F:
     ecx = word20;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -116,9 +116,9 @@ at4CAE3F:
     eax += 1;
     word44 = eax;
     word48 = ecx;
-    enter(c, entry - 0x48, 0x419CC0u, 0x4CAE5Cu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x48, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x11C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x48, 0xBD1510u, 0x4CAE63u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x123);  // SizedStoragePool_ReturnBlock
 at4CAE63:
     ecx = word18;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -129,9 +129,9 @@ at4CAE63:
     eax += 1;
     word44 = eax;
     word48 = ecx;
-    enter(c, entry - 0x48, 0x419CC0u, 0x4CAE80u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x48, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x140);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x48, 0xBD1510u, 0x4CAE87u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x147);  // SizedStoragePool_ReturnBlock
 at4CAE87:
     ecx = word10;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -142,9 +142,9 @@ at4CAE87:
     eax += 1;
     word44 = eax;
     word48 = ecx;
-    enter(c, entry - 0x48, 0x419CC0u, 0x4CAEA7u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x48, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x167);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x48, 0xBD1510u, 0x4CAEAEu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x16E);  // SizedStoragePool_ReturnBlock
 at4CAEAE:
     eax = memory<u32>(ebx);
     ecx = memory<u32>(esi + 4);
@@ -162,7 +162,7 @@ at4CAED0:
     eax += ecx;
     word40 = edx;
     word44 = eax;
-    enter(c, entry - 0x44, 0xBF9440u, 0x4CAED9u);  // _strstr
+    enter(c, entry - 0x44, game::exe::fn::other::strstr, game::exe::fn::other::BSP_String_ReplaceSubstrings + 0x199);  // _strstr
     if (eax == 0) goto at4CAEE5;
     eax -= memory<u32>(esi + 4);
     goto at4CAEE8;
@@ -185,7 +185,7 @@ at4CAEFC:
 }
 
 x32::Rep rows[] = {
-    {0x4CAD40, "auto_mixed", "String_ReplaceSubstrings", enter_4CAD40},
+    {s32(game::exe::fn::other::BSP_String_ReplaceSubstrings), "auto_mixed", "String_ReplaceSubstrings", enter_4CAD40},
 };
 const bool installed = install(rows);
 }  // namespace

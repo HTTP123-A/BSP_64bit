@@ -5,10 +5,10 @@
 #include "xships749000e_types.h"
 
 namespace game::xships749000e {
-constexpr u32 kTable_VehicleClassCFF790 = 0xCFF790;   // table of functions
-constexpr u32 kTable_VehicleClassCFF790_ = 0xCFF78C;   // table of functions
-constexpr u32 kText_MLandFort = 0xCFF7BC;   // "MLandFort"
+constexpr u32 kTable_VehicleClassCFF790 = game::exe::var::rdata::rdata_CFF790;   // table of functions
+constexpr u32 kTable_VehicleClassCFF790_ = game::exe::var::rdata::rdata_CFF78C;   // table of functions
+constexpr u32 kText_MLandFort = game::exe::var::text::MLandFort;   // "MLandFort"
 namespace exe {
-inline s32 VehicleClass_ConstructBase(Word self) { return callVia<s32>(k3_00749050, 0x749050, self); }
+inline s32 VehicleClass_ConstructBase(Word self) { return callVia<s32>(k3_00749050, game::exe::fn::other::BSP_VehicleClass_ConstructBase, self); }
 }
 }

@@ -6,17 +6,17 @@ namespace game::xrenderce0eb0_lc3 {
 namespace {
 // CE0EB0
 s32 DirectionalLightPool_AtExitDestroy() {
-    return exe::DirectionalLightPool_Destroy(0x1090154u);
+    return exe::DirectionalLightPool_Destroy(game::exe::var::render::directLights);
 }
 
 // CE0EC0
 s32 DrawSectionPool_DestroyStatic() {
-    return exe::DrawSectionPool_Destroy(0x10901D4u);
+    return exe::DrawSectionPool_Destroy(game::exe::var::render::sections);
 }
 
 x32::Rep rows[] = {
-    {0xCE0EB0, "lanec_render", "DirectionalLightPool_AtExitDestroy", GAME_STDCALL(DirectionalLightPool_AtExitDestroy)},
-    {0xCE0EC0, "lanec_render", "DrawSectionPool_DestroyStatic", GAME_STDCALL(DrawSectionPool_DestroyStatic)},
+    {EXE_ROW(fn::render::BSP_DirectionalLightPool_AtExitDestroy), "lanec_render", "DirectionalLightPool_AtExitDestroy", GAME_STDCALL(DirectionalLightPool_AtExitDestroy)},
+    {EXE_ROW(fn::render::BSP_DrawSectionPool_DestroyStatic), "lanec_render", "DrawSectionPool_DestroyStatic", GAME_STDCALL(DrawSectionPool_DestroyStatic)},
 };
 const bool installed = install(rows);
 }  // namespace

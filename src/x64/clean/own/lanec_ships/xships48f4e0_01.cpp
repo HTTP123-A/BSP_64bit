@@ -1,6 +1,7 @@
 // xships48f4e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships48f4e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xships48f4e0 {
@@ -23,7 +24,7 @@ void enter_48F4E0(Cpu& c) {
     word8 = eax;
     word4 = ecx;
     if (!zero) goto at48F4FF;
-    enter(c, entry - 0x14, 0xBF6713u, 0x48F4FFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_48F4E0 + 0x1F);  // LIBCRT_unmatched_00bf6713
 at48F4FF:
     eax = arg2;
     edx = memory<u32>(esi);
@@ -31,7 +32,7 @@ at48F4FF:
     word18 = eax;
     ecx = entry - 0xC;
     wordC = edx;
-    enter(c, entry - 0x18, 0x48D3B0u, 0x48F515u);  // STL_BitIterator_Advance_0048D3B0
+    enter(c, entry - 0x18, game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, game::exe::fn::shared::fn_48F4E0 + 0x35);  // STL_BitIterator_Advance_0048D3B0
     esi = arg1;
     edi = wordC;
     { const u32 result = u32(edi); zero = result == 0; }
@@ -41,7 +42,7 @@ at48F4FF:
     memory<u32>(esi + 4) = ecx;
     memory<u32>(esi + 8) = edx;
     if (!zero) goto at48F53A;
-    enter(c, entry - 0x14, 0xBF6713u, 0x48F53Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_48F4E0 + 0x5A);  // LIBCRT_unmatched_00bf6713
 at48F53A:
     memory<u32>(esi) = edi;
     edi = word14;
@@ -586,7 +587,7 @@ s32 function_7B9FB0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -659,7 +660,7 @@ void STL_Vector_InsertN(Object_30* self, u32, s32 arg2, u32 arg3, Object_31* obj
     const u32 value = value_4 == 0 ? 0u : u32(self->field_C - value_4 >> 4);
     if (arg3 != 0u) {
         const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
-        if (u32(0xfffffff - value2) < arg3) exe::function_7CDB00();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_7CDB00();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -682,7 +683,7 @@ void STL_Vector_InsertN(Object_30* self, u32, s32 arg2, u32 arg3, Object_31* obj
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -876,32 +877,44 @@ void RandomThreads_RegisterCurrent() {
 void enter_6E56F0(Cpu& c) { enterPrivate(c, 1, [&] { return MBombPlatform_Tick(incoming<MBombPlatform*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<float>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x48F4E0, "lanec_ships", "sub_48F4E0", enter_48F4E0},
-    {0x4916A0, "lanec_ships", "STL_BitVector_CopyBackward", GAME_CDECL(STL_BitVector_CopyBackward)},
-    {0x5540C0, "lanec_ships", "STL_InputDeviceIterator_Next", GAME_MEMBER(STL_InputDeviceIterator_Next)},
-    {0x558280, "lanec_ships", "STL_StringSensitivityPair_CopyConstruct", GAME_MEMBER(STL_StringSensitivityPair_CopyConstruct)},
-    {0x558310, "lanec_ships", "STL_StringWordVectorTree_DestroySubtree_N28", GAME_MEMBER(STL_StringWordVectorTree_DestroySubtree_N28)},
-    {0x558420, "lanec_ships", "STL_StringBitVectorTree_DestroySubtree_N2C", GAME_MEMBER(STL_StringBitVectorTree_DestroySubtree_N2C)},
-    {0x59E690, "lanec_ships", "HudMapIconArray_Reserve", GAME_MEMBER(HudMapIconArray_Reserve)},
-    {0x6A3100, "lanec_ships", "STL_StringControllerNamesPair_CopyConstruct", GAME_MEMBER(STL_StringControllerNamesPair_CopyConstruct)},
-    {0x6E56F0, "lanec_ships", "MBombPlatform_Tick", enter_6E56F0},
-    {0x7313E0, "lanec_ships", "GunClass_ReadBulletLuaFields", GAME_MEMBER(GunClass_ReadBulletLuaFields)},
-    {0x7327B0, "lanec_ships", "GunClass_ReadLuaFields", GAME_MEMBER(GunClass_ReadLuaFields)},
-    {0x787E90, "lanec_ships", "function_787E90", GAME_REGISTERS(function_787E90)},
-    {0x7B9FB0, "lanec_ships", "function_7B9FB0", GAME_MEMBER(function_7B9FB0)},
-    {0x7C4220, "lanec_ships", "STL_UninitCopy_7C4220", GAME_CDECL(STL_UninitCopy_7C4220)},
-    {0x7CCDD0, "lanec_ships", "function_7CCDD0", GAME_CDECL(function_7CCDD0)},
-    {0x7CCF10, "lanec_ships", "STL_UninitCopy_7CCF10", GAME_REGISTERS(STL_UninitCopy_7CCF10)},
-    {0x7CF770, "lanec_ships", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x8E7EB0, "lanec_ships", "STL_List_Clear", GAME_MEMBER(STL_List_Clear)},
-    {0x93A940, "lanec_ships", "function_93A940", GAME_MEMBER(function_93A940)},
-    {0x93AC30, "lanec_ships", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
-    {0x93BED0, "lanec_ships", "ShipSystems_RollComponentFailure", GAME_MEMBER(ShipSystems_RollComponentFailure)},
-    {0xB7F1B0, "lanec_ships", "STL_ResourceParserMap_ConstructNode", GAME_MEMBER(STL_ResourceParserMap_ConstructNode)},
-    {0xB7F610, "lanec_ships", "STL_ResourceParserMap_AllocateNode", GAME_STDCALL(STL_ResourceParserMap_AllocateNode)},
-    {0xBBE490, "lanec_ships", "CloudInstance_SetAlpha", GAME_MEMBER(CloudInstance_SetAlpha)},
-    {0xBD2FE0, "lanec_ships", "RandomThreads_RegisterCurrent", GAME_STDCALL(RandomThreads_RegisterCurrent)},
+    {s32(game::exe::fn::shared::fn_48F4E0), "lanec_ships", "sub_48F4E0", enter_48F4E0},
+    {EXE_ROW(fn::other::STL_BitVector_CopyBackward_004916A0), "lanec_ships", "STL_BitVector_CopyBackward", GAME_CDECL(STL_BitVector_CopyBackward)},
+    {EXE_ROW(fn::camera::STL_InputDeviceIterator_Next_005540C0), "lanec_ships", "STL_InputDeviceIterator_Next", GAME_MEMBER(STL_InputDeviceIterator_Next)},
+    {EXE_ROW(fn::ships::STL_StringSensitivityPair_CopyConstruct), "lanec_ships", "STL_StringSensitivityPair_CopyConstruct", GAME_MEMBER(STL_StringSensitivityPair_CopyConstruct)},
+    {EXE_ROW(fn::other::STL_StringWordVectorTree_DestroySubtree_N28_0055), "lanec_ships", "STL_StringWordVectorTree_DestroySubtree_N28", GAME_MEMBER(STL_StringWordVectorTree_DestroySubtree_N28)},
+    {EXE_ROW(fn::other::STL_StringBitVectorTree_DestroySubtree_N2C_00558), "lanec_ships", "STL_StringBitVectorTree_DestroySubtree_N2C", GAME_MEMBER(STL_StringBitVectorTree_DestroySubtree_N2C)},
+    {EXE_ROW(fn::hud::BSP_HudMapIconArray_Reserve), "lanec_ships", "HudMapIconArray_Reserve", GAME_MEMBER(HudMapIconArray_Reserve)},
+    {EXE_ROW(fn::ships::STL_StringControllerNamesPair_CopyConstruct), "lanec_ships", "STL_StringControllerNamesPair_CopyConstruct", GAME_MEMBER(STL_StringControllerNamesPair_CopyConstruct)},
+    {s32(game::exe::fn::rack::step), "lanec_ships", "MBombPlatform_Tick", enter_6E56F0},
+    {EXE_ROW(fn::weapons::BSP_GunClass_ReadBulletLuaFields), "lanec_ships", "GunClass_ReadBulletLuaFields", GAME_MEMBER(GunClass_ReadBulletLuaFields)},
+    {EXE_ROW(fn::weapons::BSP_GunClass_ReadLuaFields), "lanec_ships", "GunClass_ReadLuaFields", GAME_MEMBER(GunClass_ReadLuaFields)},
+    {EXE_ROW(fn::ships::function_787E90), "lanec_ships", "function_787E90", GAME_REGISTERS(function_787E90)},
+    {EXE_ROW(fn::planes::fn_7B9FB0), "lanec_ships", "function_7B9FB0", GAME_MEMBER(function_7B9FB0)},
+    {EXE_ROW(fn::app::STL_UninitCopy_007c4220), "lanec_ships", "STL_UninitCopy_7C4220", GAME_CDECL(STL_UninitCopy_7C4220)},
+    {EXE_ROW(fn::planes::fn_7CCDD0), "lanec_ships", "function_7CCDD0", GAME_CDECL(function_7CCDD0)},
+    {EXE_ROW(fn::app::STL_UninitCopy_007ccf10), "lanec_ships", "STL_UninitCopy_7CCF10", GAME_REGISTERS(STL_UninitCopy_7CCF10)},
+    {EXE_ROW(fn::ships::STL_Vector_InsertN), "lanec_ships", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::other::STL_List_Clear_008E7EB0), "lanec_ships", "STL_List_Clear", GAME_MEMBER(STL_List_Clear)},
+    {EXE_ROW(fn::ships::fn_93A940), "lanec_ships", "function_93A940", GAME_MEMBER(function_93A940)},
+    {EXE_ROW(fn::other::BSP_NativeString_ReleaseStorage_0093ac30), "lanec_ships", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
+    {EXE_ROW(fn::shipSystems::rollComponentFailure), "lanec_ships", "ShipSystems_RollComponentFailure", GAME_MEMBER(ShipSystems_RollComponentFailure)},
+    {EXE_ROW(fn::files::STL_ResourceParserMap_ConstructNode), "lanec_ships", "STL_ResourceParserMap_ConstructNode", GAME_MEMBER(STL_ResourceParserMap_ConstructNode)},
+    {EXE_ROW(fn::ships::STL_ResourceParserMap_AllocateNode), "lanec_ships", "STL_ResourceParserMap_AllocateNode", GAME_STDCALL(STL_ResourceParserMap_AllocateNode)},
+    {EXE_ROW(fn::cloudInstance::setAlpha), "lanec_ships", "CloudInstance_SetAlpha", GAME_MEMBER(CloudInstance_SetAlpha)},
+    {EXE_ROW(fn::shared::threadBegins), "lanec_ships", "RandomThreads_RegisterCurrent", GAME_STDCALL(RandomThreads_RegisterCurrent)},
 };
+extern "C" const x32::Fn k3a_005540C0 = GAME_MEMBER(STL_InputDeviceIterator_Next); extern "C" void k3_005540C0(x32::Cpu& c) { k3a_005540C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00558310 = GAME_MEMBER(STL_StringWordVectorTree_DestroySubtree_N28); extern "C" void k3_00558310(x32::Cpu& c) { k3a_00558310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00558420 = GAME_MEMBER(STL_StringBitVectorTree_DestroySubtree_N2C); extern "C" void k3_00558420(x32::Cpu& c) { k3a_00558420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0059E690 = GAME_MEMBER(HudMapIconArray_Reserve); extern "C" void k3_0059E690(x32::Cpu& c) { k3a_0059E690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B9FB0 = GAME_MEMBER(function_7B9FB0); extern "C" void k3_007B9FB0(x32::Cpu& c) { k3a_007B9FB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C4220 = GAME_CDECL(STL_UninitCopy_7C4220); extern "C" void k3_007C4220(x32::Cpu& c) { k3a_007C4220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007CCDD0 = GAME_CDECL(function_7CCDD0); extern "C" void k3_007CCDD0(x32::Cpu& c) { k3a_007CCDD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007CCF10 = GAME_REGISTERS(STL_UninitCopy_7CCF10); extern "C" void k3_007CCF10(x32::Cpu& c) { k3a_007CCF10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E7EB0 = GAME_MEMBER(STL_List_Clear); extern "C" void k3_008E7EB0(x32::Cpu& c) { k3a_008E7EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093A940 = GAME_MEMBER(function_93A940); extern "C" void k3_0093A940(x32::Cpu& c) { k3a_0093A940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093AC30 = GAME_MEMBER(NativeString_ReleaseStorage); extern "C" void k3_0093AC30(x32::Cpu& c) { k3a_0093AC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBE490 = GAME_MEMBER(CloudInstance_SetAlpha); extern "C" void k3_00BBE490(x32::Cpu& c) { k3a_00BBE490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

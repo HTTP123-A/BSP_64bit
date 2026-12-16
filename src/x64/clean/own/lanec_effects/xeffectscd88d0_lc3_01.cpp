@@ -6,19 +6,19 @@ namespace game::xeffectscd88d0_lc3 {
 namespace {
 // CD88D0
 s32 Static_InitializeTracerPool() {
-    exe::NativeTracerPool_Construct(0x109049Cu);
+    exe::NativeTracerPool_Construct(game::exe::var::data::data_109049C);
     return exe::function_BF6FF5(kFunction_Static_DestroyTracerPool);
 }
 
 // CD9010
 s32 Static_InitializePhysicalProviderPool() {
-    exe::NativePhysicalProviderPool_Construct(0x109DBF0u);
+    exe::NativePhysicalProviderPool_Construct(game::exe::var::physicalProviderPool::pool);
     return exe::function_BF6FF5(kFunction_Static_DestroyPhysicalProviderPool);
 }
 
 x32::Rep rows[] = {
-    {0xCD88D0, "lanec_effects", "Static_InitializeTracerPool", GAME_STDCALL(Static_InitializeTracerPool)},
-    {0xCD9010, "lanec_effects", "Static_InitializePhysicalProviderPool", GAME_STDCALL(Static_InitializePhysicalProviderPool)},
+    {EXE_ROW(fn::effects::Static_InitializeTracerPool), "lanec_effects", "Static_InitializeTracerPool", GAME_STDCALL(Static_InitializeTracerPool)},
+    {EXE_ROW(fn::effects::Static_InitializePhysicalProviderPool), "lanec_effects", "Static_InitializePhysicalProviderPool", GAME_STDCALL(Static_InitializePhysicalProviderPool)},
 };
 const bool installed = install(rows);
 }  // namespace

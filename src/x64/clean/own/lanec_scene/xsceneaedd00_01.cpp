@@ -1,6 +1,7 @@
 // xsceneaedd00_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneaedd00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneaedd00 {
 namespace {
@@ -56,13 +57,14 @@ void TMPL_PointerArray_Reserve(Object_3* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xAEDD00, "lanec_scene", "function_AEDD00", GAME_MEMBER(function_AEDD00)},
-    {0xAF7FB0, "lanec_scene", "ParticleEmitter_RandomSign", GAME_MEMBER(ParticleEmitter_RandomSign)},
-    {0xAF80E0, "lanec_scene", "NativeParticleObject_SetShaderNoop", GAME_STDCALL(NativeParticleObject_SetShaderNoop)},
-    {0xAF8A30, "lanec_scene", "ParticleObject_PrepareNoop", GAME_STDCALL(ParticleObject_PrepareNoop)},
-    {0xAFCDA0, "lanec_scene", "NativeParticleArrayByte_Destroy", GAME_STDCALL(NativeParticleArrayByte_Destroy)},
-    {0xAFEB60, "lanec_scene", "TMPL_PointerArray_Reserve", GAME_MEMBER(TMPL_PointerArray_Reserve)},
+    {EXE_ROW(fn::scene::function_AEDD00), "lanec_scene", "function_AEDD00", GAME_MEMBER(function_AEDD00)},
+    {EXE_ROW(fn::scene::ParticleEmitter_RandomSign), "lanec_scene", "ParticleEmitter_RandomSign", GAME_MEMBER(ParticleEmitter_RandomSign)},
+    {EXE_ROW(fn::scene::NativeParticleObject_SetShaderNoop), "lanec_scene", "NativeParticleObject_SetShaderNoop", GAME_STDCALL(NativeParticleObject_SetShaderNoop)},
+    {EXE_ROW(fn::scene::ParticleObject_PrepareNoop), "lanec_scene", "ParticleObject_PrepareNoop", GAME_STDCALL(ParticleObject_PrepareNoop)},
+    {EXE_ROW(fn::scene::NativeParticleArrayByte_Destroy), "lanec_scene", "NativeParticleArrayByte_Destroy", GAME_STDCALL(NativeParticleArrayByte_Destroy)},
+    {EXE_ROW(fn::other::TMPL_PointerArray_Reserve_00afeb60), "lanec_scene", "TMPL_PointerArray_Reserve", GAME_MEMBER(TMPL_PointerArray_Reserve)},
 };
+extern "C" const x32::Fn k3a_00AFEB60 = GAME_MEMBER(TMPL_PointerArray_Reserve); extern "C" void k3_00AFEB60(x32::Cpu& c) { k3a_00AFEB60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

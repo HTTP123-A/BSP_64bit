@@ -4,10 +4,10 @@
 #include "xscriptcd7ce0_lc3_types.h"
 
 namespace game::xscriptcd7ce0_lc3 {
-constexpr u32 kFunction_Static_DestroyLuaRegion = 0xCE0D60;
-constexpr u32 kFunction_Static_DestroyNodePool = 0xCE0E20;
+constexpr u32 kFunction_Static_DestroyLuaRegion = game::exe::fn::script::BSP_Static_DestroyLuaRegion;
+constexpr u32 kFunction_Static_DestroyNodePool = game::exe::fn::other::BSP_Static_DestroyNodePool;
 namespace exe {
-inline s32 NativeNodePool_Construct(Word self) { return call<s32>(0xB6E980, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 NativeNodePool_Construct(Word self) { return call<s32>(game::exe::fn::other::BSP_NativeNodePool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

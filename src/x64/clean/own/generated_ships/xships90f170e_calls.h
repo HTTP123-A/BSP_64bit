@@ -4,8 +4,8 @@
 #include "xships90f170e_types.h"
 
 namespace game::xships90f170e {
-inline Ref<Object_2>& g_E198C4 = global<Ref<Object_2>>(0xE198C4);
+inline Ref<Object_2>& g_E198C4 = global<Ref<Object_2>>(game::exe::var::view);
 namespace exe {
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return call<s32*>(0x5070C0, self, {a1}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return call<s32*>(game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
 }
 }

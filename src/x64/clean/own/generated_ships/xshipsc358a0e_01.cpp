@@ -51,7 +51,7 @@ Object_2* DYN_ConvexHull_FindSupportVertex(Object_1* object, Object_2* object2, 
 void enter_C358A0(Cpu& c) { enterPrivate(c, 2, [&] { return DYN_ConvexHull_FindSupportVertex(incoming<Object_1*>(c.eax), incomingArgument<Object_2*>(c, 0), incomingArgument<Vec3*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xC358A0, "auto_ships", "DYN_ConvexHull_FindSupportVertex", enter_C358A0},
+    {s32(game::exe::fn::render::DYN_ConvexHull_FindSupportVertex_00C358A0), "auto_ships", "DYN_ConvexHull_FindSupportVertex", enter_C358A0},
 };
 const bool installed = install(rows);
 }  // namespace

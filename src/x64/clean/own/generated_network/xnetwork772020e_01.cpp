@@ -281,18 +281,18 @@ void enter_772330(Cpu& c) { enterPrivate(c, 1, [&] { return Session_SendToPlayer
 void enter_7724A0(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ReceiveSceneIndex(incoming<Session*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_12*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x772020, "auto_network", "Session_HostRelayChat", GAME_MEMBER(Session_HostRelayChat)},
-    {0x772170, "auto_network", "Session_SendChat", GAME_MEMBER(Session_SendChat)},
-    {0x7722E0, "auto_network", "Session_ReceiveChat", GAME_MEMBER(Session_ReceiveChat)},
-    {0x772330, "auto_network", "Session_SendToPlayerSlot", enter_772330},
-    {0x772390, "auto_network", "Session_BroadcastSceneIndex", GAME_MEMBER(Session_BroadcastSceneIndex)},
-    {0x772430, "auto_network", "Session_BroadcastSubScene", GAME_MEMBER(Session_BroadcastSubScene)},
-    {0x7724A0, "auto_network", "Session_ReceiveSceneIndex", enter_7724A0},
-    {0x772610, "auto_network", "Session_BeginMissionReload", GAME_MEMBER(Session_BeginMissionReload)},
-    {0x772710, "auto_network", "Session_ClientCheckSceneLoad", GAME_MEMBER(Session_ClientCheckSceneLoad)},
-    {0x7727A0, "auto_network", "Session_BroadcastEndScene", GAME_MEMBER(Session_BroadcastEndScene)},
-    {0x772990, "auto_network", "Session_ReceiveEndScene", GAME_MEMBER(Session_ReceiveEndScene)},
-    {0x772A40, "auto_network", "Session_ClientSendLocalScore", GAME_MEMBER(Session_ClientSendLocalScore)},
+    {EXE_ROW(fn::network::BSP_Session_HostRelayChat), "auto_network", "Session_HostRelayChat", GAME_MEMBER(Session_HostRelayChat)},
+    {EXE_ROW(fn::network::BSP_Session_SendChat), "auto_network", "Session_SendChat", GAME_MEMBER(Session_SendChat)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveChat), "auto_network", "Session_ReceiveChat", GAME_MEMBER(Session_ReceiveChat)},
+    {s32(game::exe::fn::network::BSP_Session_SendToPlayerSlot), "auto_network", "Session_SendToPlayerSlot", enter_772330},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastSceneIndex), "auto_network", "Session_BroadcastSceneIndex", GAME_MEMBER(Session_BroadcastSceneIndex)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastSubScene), "auto_network", "Session_BroadcastSubScene", GAME_MEMBER(Session_BroadcastSubScene)},
+    {s32(game::exe::fn::network::BSP_Session_ReceiveSceneIndex), "auto_network", "Session_ReceiveSceneIndex", enter_7724A0},
+    {EXE_ROW(fn::mission::reloadMission), "auto_network", "Session_BeginMissionReload", GAME_MEMBER(Session_BeginMissionReload)},
+    {EXE_ROW(fn::network::BSP_Session_ClientCheckSceneLoad), "auto_network", "Session_ClientCheckSceneLoad", GAME_MEMBER(Session_ClientCheckSceneLoad)},
+    {EXE_ROW(fn::network::BSP_Session_BroadcastEndScene), "auto_network", "Session_BroadcastEndScene", GAME_MEMBER(Session_BroadcastEndScene)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveEndScene), "auto_network", "Session_ReceiveEndScene", GAME_MEMBER(Session_ReceiveEndScene)},
+    {EXE_ROW(fn::network::BSP_Session_ClientSendLocalScore), "auto_network", "Session_ClientSendLocalScore", GAME_MEMBER(Session_ClientSendLocalScore)},
 };
 extern "C" const x32::Fn k3a_007722E0 = GAME_MEMBER(Session_ReceiveChat); extern "C" void k3_007722E0(x32::Cpu& c) { k3a_007722E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772390 = GAME_MEMBER(Session_BroadcastSceneIndex); extern "C" void k3_00772390(x32::Cpu& c) { k3a_00772390(c); }   // K3 direct target

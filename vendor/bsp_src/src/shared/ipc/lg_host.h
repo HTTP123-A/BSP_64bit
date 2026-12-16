@@ -15,7 +15,7 @@
 namespace lg {
 
 constexpr const char* kHostEnv = "BSP_ENTRY_LOGIC";
-constexpr uint32_t kHostMagic = 0x4C35474C;   // 'LG5L'
+constexpr uint32_t kHostMagic = ::game::exe::floatBits(4.752107e+07f);   // 'LG5L'
 constexpr uint32_t kHostVersion = 1;
 constexpr uint32_t kHostSlots = 32;           // the DLL has 16 clients
 enum HostSlotState : long { kSlotFree = 0, kSlotClaimed = 1, kSlotAsked = 2, kSlotServing = 3, kSlotRefused = 4, kSlotEnded = 5 };

@@ -6,7 +6,7 @@
 namespace game::xeffectsce0b70_lc3 {
 
 namespace exe {
-inline s32 NativeTracelinePool_Destroy(Word self) { return call<s32>(0xAF1C70, self); }
-inline s32 NativeParticleModelPool_Destroy(Word self) { return call<s32>(0xAF5FF0, self); }
+inline s32 NativeTracelinePool_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_NativeTracelinePool_Destroy, self); }
+inline s32 NativeParticleModelPool_Destroy(Word self) { return call<s32>(game::exe::fn::models::BSP_NativeParticleModelPool_Destroy, self); }
 }
 }

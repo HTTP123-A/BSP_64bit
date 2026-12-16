@@ -287,18 +287,18 @@ void function_A46760(Length_error_std* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xA45D90, "auto_network", "XLiveSystem_ClearList168", GAME_MEMBER(XLiveSystem_ClearList168)},
-    {0xA45E70, "auto_network", "function_A45E70", GAME_MEMBER(function_A45E70)},
-    {0xA45F70, "auto_network", "function_A45F70", GAME_STDCALL(function_A45F70)},
-    {0xA46010, "auto_network", "function_A46010", GAME_MEMBER(function_A46010)},
-    {0xA460E0, "auto_network", "function_A460E0", GAME_REGISTERS(function_A460E0)},
-    {0xA46150, "auto_network", "StatsListMessage_Construct", GAME_MEMBER(StatsListMessage_Construct)},
-    {0xA46240, "auto_network", "XLiveSystem_StopVoice", GAME_MEMBER(XLiveSystem_StopVoice)},
-    {0xA46270, "auto_network", "XLiveSystem_RemovePlayer", GAME_MEMBER(XLiveSystem_RemovePlayer)},
-    {0xA46330, "auto_network", "XLiveSystem_SendLocalVoice", GAME_MEMBER(XLiveSystem_SendLocalVoice)},
-    {0xA46480, "auto_network", "XLiveSystem_UpdateFriendsAndVoice", GAME_MEMBER(XLiveSystem_UpdateFriendsAndVoice)},
-    {0xA46620, "auto_network", "XLiveSystem_ResetVoice", GAME_MEMBER(XLiveSystem_ResetVoice)},
-    {0xA46760, "auto_network", "function_A46760", GAME_MEMBER(function_A46760)},
+    {EXE_ROW(fn::network::XLiveSystem_ClearList168), "auto_network", "XLiveSystem_ClearList168", GAME_MEMBER(XLiveSystem_ClearList168)},
+    {EXE_ROW(fn::network::fn_A45E70), "auto_network", "function_A45E70", GAME_MEMBER(function_A45E70)},
+    {EXE_ROW(fn::network::fn_A45F70), "auto_network", "function_A45F70", GAME_STDCALL(function_A45F70)},
+    {EXE_ROW(fn::network::fn_A46010), "auto_network", "function_A46010", GAME_MEMBER(function_A46010)},
+    {EXE_ROW(fn::network::fn_A460E0), "auto_network", "function_A460E0", GAME_REGISTERS(function_A460E0)},
+    {EXE_ROW(fn::other::BSP_StatsListMessage_Construct), "auto_network", "StatsListMessage_Construct", GAME_MEMBER(StatsListMessage_Construct)},
+    {EXE_ROW(fn::network::XLiveSystem_StopVoice), "auto_network", "XLiveSystem_StopVoice", GAME_MEMBER(XLiveSystem_StopVoice)},
+    {EXE_ROW(fn::network::XLiveSystem_RemovePlayer), "auto_network", "XLiveSystem_RemovePlayer", GAME_MEMBER(XLiveSystem_RemovePlayer)},
+    {EXE_ROW(fn::sound::BSP_XLiveSystem_SendLocalVoice), "auto_network", "XLiveSystem_SendLocalVoice", GAME_MEMBER(XLiveSystem_SendLocalVoice)},
+    {EXE_ROW(fn::sound::BSP_XLiveSystem_UpdateFriendsAndVoice), "auto_network", "XLiveSystem_UpdateFriendsAndVoice", GAME_MEMBER(XLiveSystem_UpdateFriendsAndVoice)},
+    {EXE_ROW(fn::network::XLiveSystem_ResetVoice), "auto_network", "XLiveSystem_ResetVoice", GAME_MEMBER(XLiveSystem_ResetVoice)},
+    {EXE_ROW(fn::network::fn_A46760), "auto_network", "function_A46760", GAME_MEMBER(function_A46760)},
 };
 extern "C" const x32::Fn k3a_00A45E70 = GAME_MEMBER(function_A45E70); extern "C" void k3_00A45E70(x32::Cpu& c) { k3a_00A45E70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A45F70 = GAME_STDCALL(function_A45F70); extern "C" void k3_00A45F70(x32::Cpu& c) { k3a_00A45F70(c); }   // K3 direct target

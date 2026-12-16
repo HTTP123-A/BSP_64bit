@@ -105,14 +105,14 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
     Object_17 local2{};
     if (self->field_85 == 0) {
         if (!(g_F8A57C & 1)) {
-            global<u32>(0xF8A57C) |= 1;
+            global<u32>(game::exe::var::data::data_F8A57C) |= 1;
             g_F8A56C = float(0.0);
             g_F8A570 = float(1.0);
             g_F8A574 = float(0.0);
             g_F8A578 = float(1.0);
         }
         if (!(g_F8A554 & 1)) {
-            global<u32>(0xF8A554) |= 1;
+            global<u32>(game::exe::var::data::data_F8A554) |= 1;
             g_F8A544 = float(1.0);
             g_F8A548 = float(1.0);
             g_F8A54C = float(1.0);
@@ -121,14 +121,14 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
         auto* dropBalance2c = self->dropBalance2c.get();
         auto* dropKamikaze = dropBalance2c->dropKamikaze.get();
         if (dropKamikaze->worldValid == 0) exe::EntityPose_RefreshWorld(dropKamikaze, dropBalance2c);
-        const s32 value = global<s32>(0xF8A54C);
-        const s32 value2 = global<s32>(0xF8A550);
+        const s32 value = global<s32>(game::exe::var::data::data_F8A54C);
+        const s32 value2 = global<s32>(game::exe::var::data::data_F8A550);
         auto* debugDraw2 = &self->field_60;
         auto* debugDraw3 = &dropKamikaze->field_FC;
-        exe::DebugDraw_LineRgbaFloats(debugDraw3, debugDraw2, global<s32>(0xF8A544), global<s32>(0xF8A548), value, value2, global<s32>(0xF8A56C), global<s32>(0xF8A570), global<s32>(0xF8A574), global<s32>(0xF8A578));
+        exe::DebugDraw_LineRgbaFloats(debugDraw3, debugDraw2, global<s32>(game::exe::var::data::data_F8A544), global<s32>(game::exe::var::data::data_F8A548), value, value2, global<s32>(game::exe::var::data::data_F8A56C), global<s32>(game::exe::var::data::data_F8A570), global<s32>(game::exe::var::data::data_F8A574), global<s32>(game::exe::var::data::data_F8A578));
         if (at<float>(self, 92) > 0.0) {
             if (!(g_F8A57C & 1)) {
-                global<u32>(0xF8A57C) |= 1;
+                global<u32>(game::exe::var::data::data_F8A57C) |= 1;
                 g_F8A56C = float(0.0);
                 g_F8A570 = float(1.0);
                 g_F8A574 = float(0.0);
@@ -136,7 +136,7 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
             }
             const double value3 = at<float>(self, 92);
             local2.field_4 = bitsOf(float(value3));
-            exe::DebugDraw_Circle64(&self->stickHalf58.field_20, 0xF8A56Cu, local2.field_4);
+            exe::DebugDraw_Circle64(&self->stickHalf58.field_20, game::exe::var::data::data_F8A56C, local2.field_4);
         }
     }
     at<double>(&local2, 0) = self->field_94;
@@ -161,8 +161,8 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
     }
     auto* debugDraw4 = as<DebugDraw>(&self->stickHalf58.field_14);
     local.field_4 = bitsOf(float(3.0));
-    auto* wireSphereMarker = exe::DebugDraw_WireSphereMarker(debugDraw4, 0xF8A558u, local.field_4, 0xF8A558u, 1);
-    if (!(global<u8>(0xF8A568) & 1)) {
+    auto* wireSphereMarker = exe::DebugDraw_WireSphereMarker(debugDraw4, game::exe::var::data::data_F8A558, local.field_4, game::exe::var::data::data_F8A558, 1);
+    if (!(global<u8>(game::exe::var::data::data_F8A568) & 1)) {
         g_F8A568 |= 1;
         g_F8A558 = float(1.0);
         g_F8A55C = float(0.0);
@@ -170,7 +170,7 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
         g_F8A564 = float(1.0);
     }
     if (!(g_F8A554 & 1)) {
-        global<u32>(0xF8A554) |= 1;
+        global<u32>(game::exe::var::data::data_F8A554) |= 1;
         g_F8A544 = float(1.0);
         g_F8A548 = float(1.0);
         g_F8A54C = float(1.0);
@@ -178,20 +178,20 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
     }
     auto* dropKamikaze2 = self->dropBalance2c->dropKamikaze.get();
     if (dropKamikaze2->worldValid == 0) exe::EntityPose_RefreshWorld(dropKamikaze2, wireSphereMarker);
-    const s32 value5 = global<s32>(0xF8A54C);
-    const s32 value6 = global<s32>(0xF8A550);
+    const s32 value5 = global<s32>(game::exe::var::data::data_F8A54C);
+    const s32 value6 = global<s32>(game::exe::var::data::data_F8A550);
     auto* debugDraw5 = &dropKamikaze2->field_FC;
-    exe::DebugDraw_LineRgbaFloats(debugDraw5, debugDraw4, global<s32>(0xF8A544), global<s32>(0xF8A548), value5, value6, global<s32>(0xF8A558), global<s32>(0xF8A55C), global<s32>(0xF8A560), global<s32>(0xF8A564));
-    const u32 value7 = global<u32>(0xF8A57C);
+    exe::DebugDraw_LineRgbaFloats(debugDraw5, debugDraw4, global<s32>(game::exe::var::data::data_F8A544), global<s32>(game::exe::var::data::data_F8A548), value5, value6, global<s32>(game::exe::var::data::data_F8A558), global<s32>(game::exe::var::data::data_F8A55C), global<s32>(game::exe::var::data::data_F8A560), global<s32>(game::exe::var::data::data_F8A564));
+    const u32 value7 = global<u32>(game::exe::var::data::data_F8A57C);
     if (!(value7 & 1)) {
         const u32 value8 = value7 | 1;
-        global<u32>(0xF8A57C) = value8;
+        global<u32>(game::exe::var::data::data_F8A57C) = value8;
         g_F8A56C = float(0.0);
         g_F8A570 = float(1.0);
         g_F8A574 = float(0.0);
         g_F8A578 = float(1.0);
         if (!(value8 & 1)) {
-            global<u32>(0xF8A57C) = value8 | 1;
+            global<u32>(game::exe::var::data::data_F8A57C) = value8 | 1;
             g_F8A56C = float(0.0);
             g_F8A570 = float(1.0);
             g_F8A574 = float(0.0);
@@ -200,7 +200,7 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
     }
     auto* debugDraw6 = &self->stickHalf58;
     local.field_4 = bitsOf(float(5.0));
-    exe::DebugDraw_WireSphereMarker(debugDraw6, 0xF8A56Cu, local.field_4, 0xF8A56Cu, 1);
+    exe::DebugDraw_WireSphereMarker(debugDraw6, game::exe::var::data::data_F8A56C, local.field_4, game::exe::var::data::data_F8A56C, 1);
     auto* issue = self->dropBalance2c->issue.get();
     if (!issue || !issue->carrier) return;
     auto* carrier = issue->carrier.get();
@@ -214,7 +214,7 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
     auto* normalize = exe::Vector3f_Normalize(&debugDraw.field_18, &debugDraw);
     debugDraw.field_0 = normalize->x;
     debugDraw.field_4 = normalize->y;
-    const u32 value9 = global<u32>(0xF8A57C);
+    const u32 value9 = global<u32>(game::exe::var::data::data_F8A57C);
     debugDraw.field_8 = normalize->z;
     debugDraw.field_C = float(debugDraw.field_0 * 100.0);
     debugDraw.field_10 = float(debugDraw.field_4 * 100.0);
@@ -227,23 +227,23 @@ void BotStateFollow_DebugDraw(BotApproachDepthCharge* self) {
     debugDraw.field_8 = debugDraw.field_20;
     if (!(value9 & 1)) {
         const u32 value10 = value9 | 1;
-        global<u32>(0xF8A57C) = value10;
+        global<u32>(game::exe::var::data::data_F8A57C) = value10;
         g_F8A56C = float(0.0);
         g_F8A570 = float(1.0);
         g_F8A574 = float(0.0);
         g_F8A578 = float(1.0);
         if (!(value10 & 1)) {
-            global<u32>(0xF8A57C) = value10 | 1;
+            global<u32>(game::exe::var::data::data_F8A57C) = value10 | 1;
             g_F8A56C = float(0.0);
             g_F8A570 = float(1.0);
             g_F8A574 = float(0.0);
             g_F8A578 = float(1.0);
         }
     }
-    const s32 value11 = global<s32>(0xF8A56C);
-    const s32 value12 = global<s32>(0xF8A570);
-    const s32 value13 = global<s32>(0xF8A574);
-    const s32 value14 = global<s32>(0xF8A578);
+    const s32 value11 = global<s32>(game::exe::var::data::data_F8A56C);
+    const s32 value12 = global<s32>(game::exe::var::data::data_F8A570);
+    const s32 value13 = global<s32>(game::exe::var::data::data_F8A574);
+    const s32 value14 = global<s32>(game::exe::var::data::data_F8A578);
     exe::DebugDraw_LineRgbaFloats(debugDraw6, &debugDraw, value11, value12, value13, value14, value11, value12, value13, value14);
 }
 
@@ -435,17 +435,17 @@ BotStateMoveToCircle* BotStateMoveToCircle_Construct(BotStateMoveToCircle* self,
 }
 
 x32::Rep rows[] = {
-    {0x9BE150, "auto_ai", "BotFollowParameters_Copy", GAME_MEMBER(BotFollowParameters_Copy)},
-    {0x9BE2B0, "auto_ai", "BotApproachMoveTo_Destruct", GAME_MEMBER(BotApproachMoveTo_Destruct)},
-    {0x9BE3E0, "auto_ai", "BotStateFollow_WaitValue", GAME_MEMBER(BotStateFollow_WaitValue)},
-    {0x9BE590, "auto_ai", "BotStateFollow_DebugDraw", GAME_MEMBER(BotStateFollow_DebugDraw)},
-    {0x9BEAA0, "auto_ai", "BotApproach_SaveAltitudeLeg", GAME_MEMBER(BotApproach_SaveAltitudeLeg)},
-    {0x9BEBA0, "auto_ai", "BotApproach_RefreshTarget", GAME_MEMBER(BotApproach_RefreshTarget)},
-    {0x9BED80, "auto_ai", "BotStateFollow_Enter_Provisional", GAME_MEMBER(BotStateFollow_Enter_Provisional)},
-    {0x9C1C30, "auto_ai", "BotApproachMoveTo_Construct", GAME_MEMBER(BotApproachMoveTo_Construct)},
-    {0x9C23B0, "auto_ai", "BotApproachMoveTo_TargetSpeed", GAME_MEMBER(BotApproachMoveTo_TargetSpeed)},
-    {0x9C2430, "auto_ai", "BotStateMoveToTask_Tick", GAME_MEMBER(BotStateMoveToTask_Tick)},
-    {0x9C25D0, "auto_ai", "BotStateMoveToCircle_Construct", GAME_MEMBER(BotStateMoveToCircle_Construct)},
+    {EXE_ROW(fn::other::BSP_BotFollowParameters_Copy), "auto_ai", "BotFollowParameters_Copy", GAME_MEMBER(BotFollowParameters_Copy)},
+    {EXE_ROW(fn::ai::BotApproachMoveTo_Destruct), "auto_ai", "BotApproachMoveTo_Destruct", GAME_MEMBER(BotApproachMoveTo_Destruct)},
+    {EXE_ROW(fn::shot::flightWait), "auto_ai", "BotStateFollow_WaitValue", GAME_MEMBER(BotStateFollow_WaitValue)},
+    {EXE_ROW(fn::ai::BotStateFollow_DebugDraw), "auto_ai", "BotStateFollow_DebugDraw", GAME_MEMBER(BotStateFollow_DebugDraw)},
+    {EXE_ROW(fn::other::BSP_BotApproach_SaveAltitudeLeg), "auto_ai", "BotApproach_SaveAltitudeLeg", GAME_MEMBER(BotApproach_SaveAltitudeLeg)},
+    {EXE_ROW(fn::ai::BSP_BotApproach_RefreshTarget), "auto_ai", "BotApproach_RefreshTarget", GAME_MEMBER(BotApproach_RefreshTarget)},
+    {EXE_ROW(fn::other::BSP_BotStateFollow_Enter_Provisional), "auto_ai", "BotStateFollow_Enter_Provisional", GAME_MEMBER(BotStateFollow_Enter_Provisional)},
+    {EXE_ROW(fn::other::BSP_BotApproachMoveTo_Construct), "auto_ai", "BotApproachMoveTo_Construct", GAME_MEMBER(BotApproachMoveTo_Construct)},
+    {EXE_ROW(fn::ai::BSP_BotApproachMoveTo_TargetSpeed), "auto_ai", "BotApproachMoveTo_TargetSpeed", GAME_MEMBER(BotApproachMoveTo_TargetSpeed)},
+    {EXE_ROW(fn::ai::BotStateMoveToTask_Tick), "auto_ai", "BotStateMoveToTask_Tick", GAME_MEMBER(BotStateMoveToTask_Tick)},
+    {EXE_ROW(fn::other::BSP_BotStateMoveToCircle_Construct), "auto_ai", "BotStateMoveToCircle_Construct", GAME_MEMBER(BotStateMoveToCircle_Construct)},
 };
 extern "C" const x32::Fn k3a_009BE3E0 = GAME_MEMBER(BotStateFollow_WaitValue); extern "C" void k3_009BE3E0(x32::Cpu& c) { k3a_009BE3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BEAA0 = GAME_MEMBER(BotApproach_SaveAltitudeLeg); extern "C" void k3_009BEAA0(x32::Cpu& c) { k3a_009BEAA0(c); }   // K3 direct target

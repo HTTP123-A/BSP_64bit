@@ -53,7 +53,7 @@ void Session_SendGameSetupMessage(Session* self) {
 }
 
 x32::Rep rows[] = {
-    {0x773860, "auto_network", "Session_SendGameSetupMessage", GAME_MEMBER(Session_SendGameSetupMessage)},
+    {EXE_ROW(fn::mission::sendGameSetup), "auto_network", "Session_SendGameSetupMessage", GAME_MEMBER(Session_SendGameSetupMessage)},
 };
 const bool installed = install(rows);
 }  // namespace

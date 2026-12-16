@@ -7,7 +7,7 @@
 namespace game::xsound5b9eb0e {
 
 namespace exe {
-inline s32 function_5B62D0(Word self) { return call<s32>(0x5B62D0, self); }
-inline s32 function_5B9C60() { return callVia<s32>(k3_005B9C60, 0x5B9C60, 0); }
+inline s32 function_5B62D0(Word self) { return callVia<s32>(k3_005B62D0, game::exe::fn::other::fn_5B62D0, self); }
+inline s32 function_5B9C60() { return callVia<s32>(k3_005B9C60, game::exe::fn::sound::fn_5B9C60, 0); }
 }
 }

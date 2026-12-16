@@ -1,6 +1,7 @@
 // xships4b4b40_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships4b4b40_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships4b4b40 {
 namespace {
@@ -646,7 +647,7 @@ void STL_Vector_InsertN(ShipyardStockRecord* self, u32, s32 arg2, u32 arg3, Obje
     const u32 value = count != 0 ? u32(self->field_C - count >> 5) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = count == 0 ? 0 : self->field_8 - count >> 5;
-        if (u32(0x7ffffff - value2) < arg3) exe::function_8470C0();
+        if (u32(s32(maxItems(32)) - value2) < arg3) exe::function_8470C0();
         const s32 value3 = count != 0 ? self->field_8 - count >> 5 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -669,7 +670,7 @@ void STL_Vector_InsertN(ShipyardStockRecord* self, u32, s32 arg2, u32 arg3, Obje
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0x7ffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(32)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = count != 0 ? self->field_8 - count >> 5 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = count != 0 ? self->field_8 - count >> 5 : 0;
@@ -755,32 +756,46 @@ BSP* CopyNativeFileStorePendingPair(BSP* self, String* string) {
 }
 
 x32::Rep rows[] = {
-    {0x4B4B40, "lanec_ships", "function_4B4B40", GAME_MEMBER(function_4B4B40)},
-    {0x58BCD0, "lanec_ships", "STL_MissionObjectiveTree_EraseSubtree", GAME_MEMBER(STL_MissionObjectiveTree_EraseSubtree)},
-    {0x61D5C0, "lanec_ships", "STL_PushHeap_Int", GAME_REGISTERS(STL_PushHeap_Int)},
-    {0x61E900, "lanec_ships", "STL_Median_Int", GAME_REGISTERS(STL_Median_Int)},
-    {0x61EA30, "lanec_ships", "STL_MakeHeap_Int", GAME_REGISTERS(STL_MakeHeap_Int)},
-    {0x61EAB0, "lanec_ships", "STL_InsertionSort_Int", GAME_REGISTERS(STL_InsertionSort_Int)},
-    {0x61EF80, "lanec_ships", "STL_UnguardedPartition_Int", GAME_REGISTERS(STL_UnguardedPartition_Int)},
-    {0x61F7E0, "lanec_ships", "STL_SortHeap_Int", GAME_REGISTERS(STL_SortHeap_Int)},
-    {0x623170, "lanec_ships", "STL_IntroSortLoop", GAME_REGISTERS(STL_IntroSortLoop)},
-    {0x625F50, "lanec_ships", "STL_StringIntMap_Subscript", GAME_MEMBER(STL_StringIntMap_Subscript)},
-    {0x62C170, "lanec_ships", "STL_Map_Subscript", GAME_MEMBER(STL_Map_Subscript)},
-    {0x74FAB0, "lanec_ships", "Visitor_Forward04", GAME_REGISTERS(Visitor_Forward04)},
-    {0x750910, "lanec_ships", "STL_inst_750910", GAME_MEMBER(STL_inst_750910)},
-    {0x751310, "lanec_ships", "STL_inst_751310", GAME_MEMBER(STL_inst_751310)},
-    {0x752C80, "lanec_ships", "STL_inst_752C80", GAME_MEMBER(STL_inst_752C80)},
-    {0x7534D0, "lanec_ships", "STL_inst_7534D0", GAME_MEMBER(STL_inst_7534D0)},
-    {0x754220, "lanec_ships", "STL_inst_754220", GAME_MEMBER(STL_inst_754220)},
-    {0x754330, "lanec_ships", "STL_inst_754330", GAME_MEMBER(STL_inst_754330)},
-    {0x7547F0, "lanec_ships", "STL_inst_7547F0", GAME_MEMBER(STL_inst_7547F0)},
-    {0x8490C0, "lanec_ships", "STL_UninitializedCopyShipyardStock", GAME_REGISTERS(STL_UninitializedCopyShipyardStock)},
-    {0x8493F0, "lanec_ships", "STL_FillShipyardStock", GAME_CDECL(STL_FillShipyardStock)},
-    {0x849660, "lanec_ships", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
-    {0x90C170, "lanec_ships", "STL_EntityIntMap_Find", GAME_MEMBER(STL_EntityIntMap_Find)},
-    {0xBA7180, "lanec_ships", "TaggedLeaf_ReadDword0030", GAME_MEMBER(TaggedLeaf_ReadDword0030)},
-    {0xBE62E0, "lanec_ships", "CopyNativeFileStorePendingPair", GAME_MEMBER(CopyNativeFileStorePendingPair)},
+    {EXE_ROW(fn::ships::function_4B4B40), "lanec_ships", "function_4B4B40", GAME_MEMBER(function_4B4B40)},
+    {EXE_ROW(fn::script::STL_MissionObjectiveTree_EraseSubtree), "lanec_ships", "STL_MissionObjectiveTree_EraseSubtree", GAME_MEMBER(STL_MissionObjectiveTree_EraseSubtree)},
+    {EXE_ROW(fn::other::STL_PushHeap_Int_0061D5C0), "lanec_ships", "STL_PushHeap_Int", GAME_REGISTERS(STL_PushHeap_Int)},
+    {EXE_ROW(fn::other::STL_Median_Int_0061E900), "lanec_ships", "STL_Median_Int", GAME_REGISTERS(STL_Median_Int)},
+    {EXE_ROW(fn::other::STL_MakeHeap_Int_0061EA30), "lanec_ships", "STL_MakeHeap_Int", GAME_REGISTERS(STL_MakeHeap_Int)},
+    {EXE_ROW(fn::other::STL_InsertionSort_Int_0061EAB0), "lanec_ships", "STL_InsertionSort_Int", GAME_REGISTERS(STL_InsertionSort_Int)},
+    {EXE_ROW(fn::other::STL_UnguardedPartition_Int_0061EF80), "lanec_ships", "STL_UnguardedPartition_Int", GAME_REGISTERS(STL_UnguardedPartition_Int)},
+    {EXE_ROW(fn::other::STL_SortHeap_Int_0061F7E0), "lanec_ships", "STL_SortHeap_Int", GAME_REGISTERS(STL_SortHeap_Int)},
+    {EXE_ROW(fn::other::STL_IntroSortLoop_00623170), "lanec_ships", "STL_IntroSortLoop", GAME_REGISTERS(STL_IntroSortLoop)},
+    {EXE_ROW(fn::script::STL_StringIntMap_Subscript_00625f50), "lanec_ships", "STL_StringIntMap_Subscript", GAME_MEMBER(STL_StringIntMap_Subscript)},
+    {EXE_ROW(fn::script::STL_Map_Subscript_0062C170), "lanec_ships", "STL_Map_Subscript", GAME_MEMBER(STL_Map_Subscript)},
+    {EXE_ROW(fn::visitor::forward04), "lanec_ships", "Visitor_Forward04", GAME_REGISTERS(Visitor_Forward04)},
+    {EXE_ROW(fn::ships::STL_inst_750910), "lanec_ships", "STL_inst_750910", GAME_MEMBER(STL_inst_750910)},
+    {EXE_ROW(fn::ships::STL_inst_751310), "lanec_ships", "STL_inst_751310", GAME_MEMBER(STL_inst_751310)},
+    {EXE_ROW(fn::other::STL_inst_00752c80), "lanec_ships", "STL_inst_752C80", GAME_MEMBER(STL_inst_752C80)},
+    {EXE_ROW(fn::other::STL_inst_007534d0), "lanec_ships", "STL_inst_7534D0", GAME_MEMBER(STL_inst_7534D0)},
+    {EXE_ROW(fn::other::STL_inst_00754220), "lanec_ships", "STL_inst_754220", GAME_MEMBER(STL_inst_754220)},
+    {EXE_ROW(fn::other::STL_inst_00754330), "lanec_ships", "STL_inst_754330", GAME_MEMBER(STL_inst_754330)},
+    {EXE_ROW(fn::ships::STL_inst_7547F0), "lanec_ships", "STL_inst_7547F0", GAME_MEMBER(STL_inst_7547F0)},
+    {EXE_ROW(fn::ships::STL_UninitializedCopyShipyardStock_008490C0), "lanec_ships", "STL_UninitializedCopyShipyardStock", GAME_REGISTERS(STL_UninitializedCopyShipyardStock)},
+    {EXE_ROW(fn::ships::STL_FillShipyardStock_008493F0), "lanec_ships", "STL_FillShipyardStock", GAME_CDECL(STL_FillShipyardStock)},
+    {EXE_ROW(fn::ships::STL_Vector_InsertN_849660), "lanec_ships", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
+    {EXE_ROW(fn::ships::STL_EntityIntMap_Find), "lanec_ships", "STL_EntityIntMap_Find", GAME_MEMBER(STL_EntityIntMap_Find)},
+    {EXE_ROW(fn::other::BSP_TaggedLeaf_ReadDword0030_00ba7180), "lanec_ships", "TaggedLeaf_ReadDword0030", GAME_MEMBER(TaggedLeaf_ReadDword0030)},
+    {EXE_ROW(fn::ships::CopyNativeFileStorePendingPair), "lanec_ships", "CopyNativeFileStorePendingPair", GAME_MEMBER(CopyNativeFileStorePendingPair)},
 };
+extern "C" const x32::Fn k3a_0058BCD0 = GAME_MEMBER(STL_MissionObjectiveTree_EraseSubtree); extern "C" void k3_0058BCD0(x32::Cpu& c) { k3a_0058BCD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061D5C0 = GAME_REGISTERS(STL_PushHeap_Int); extern "C" void k3_0061D5C0(x32::Cpu& c) { k3a_0061D5C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061E900 = GAME_REGISTERS(STL_Median_Int); extern "C" void k3_0061E900(x32::Cpu& c) { k3a_0061E900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061EA30 = GAME_REGISTERS(STL_MakeHeap_Int); extern "C" void k3_0061EA30(x32::Cpu& c) { k3a_0061EA30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061EAB0 = GAME_REGISTERS(STL_InsertionSort_Int); extern "C" void k3_0061EAB0(x32::Cpu& c) { k3a_0061EAB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061EF80 = GAME_REGISTERS(STL_UnguardedPartition_Int); extern "C" void k3_0061EF80(x32::Cpu& c) { k3a_0061EF80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061F7E0 = GAME_REGISTERS(STL_SortHeap_Int); extern "C" void k3_0061F7E0(x32::Cpu& c) { k3a_0061F7E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00623170 = GAME_REGISTERS(STL_IntroSortLoop); extern "C" void k3_00623170(x32::Cpu& c) { k3a_00623170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0062C170 = GAME_MEMBER(STL_Map_Subscript); extern "C" void k3_0062C170(x32::Cpu& c) { k3a_0062C170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00752C80 = GAME_MEMBER(STL_inst_752C80); extern "C" void k3_00752C80(x32::Cpu& c) { k3a_00752C80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007534D0 = GAME_MEMBER(STL_inst_7534D0); extern "C" void k3_007534D0(x32::Cpu& c) { k3a_007534D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00754220 = GAME_MEMBER(STL_inst_754220); extern "C" void k3_00754220(x32::Cpu& c) { k3a_00754220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00754330 = GAME_MEMBER(STL_inst_754330); extern "C" void k3_00754330(x32::Cpu& c) { k3a_00754330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008493F0 = GAME_CDECL(STL_FillShipyardStock); extern "C" void k3_008493F0(x32::Cpu& c) { k3a_008493F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

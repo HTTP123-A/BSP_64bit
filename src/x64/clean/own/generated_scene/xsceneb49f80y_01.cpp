@@ -63,8 +63,8 @@ void LogicalIndexBuffer_RestoreAfterDeviceReset(LogicalIndexBuffer* self) {
 }
 
 x32::Rep rows[] = {
-    {0xB49F80, "auto_scene", "LogicalIndexBuffer_SaveForDeviceReset", GAME_MEMBER(LogicalIndexBuffer_SaveForDeviceReset)},
-    {0xB4A040, "auto_scene", "LogicalIndexBuffer_RestoreAfterDeviceReset", GAME_MEMBER(LogicalIndexBuffer_RestoreAfterDeviceReset)},
+    {EXE_ROW(fn::other::BSP_LogicalIndexBuffer_SaveForDeviceReset), "auto_scene", "LogicalIndexBuffer_SaveForDeviceReset", GAME_MEMBER(LogicalIndexBuffer_SaveForDeviceReset)},
+    {EXE_ROW(fn::other::BSP_LogicalIndexBuffer_RestoreAfterDeviceReset), "auto_scene", "LogicalIndexBuffer_RestoreAfterDeviceReset", GAME_MEMBER(LogicalIndexBuffer_RestoreAfterDeviceReset)},
 };
 const bool installed = install(rows);
 }  // namespace

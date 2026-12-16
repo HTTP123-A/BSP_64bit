@@ -45,8 +45,8 @@ SoundStreamTable* SoundStreamTable_Construct(SoundStreamTable* self, String* fil
 }
 
 x32::Rep rows[] = {
-    {0xA78CE0, "auto_sound", "StreamedDialogManager_PlayDialogStream", GAME_MEMBER(StreamedDialogManager_PlayDialogStream)},
-    {0xA79150, "auto_sound", "SoundStreamTable_Construct", GAME_MEMBER(SoundStreamTable_Construct)},
+    {EXE_ROW(fn::sound::StreamedDialogManager_PlayDialogStream), "auto_sound", "StreamedDialogManager_PlayDialogStream", GAME_MEMBER(StreamedDialogManager_PlayDialogStream)},
+    {EXE_ROW(fn::files::BSP_SoundStreamTable_Construct), "auto_sound", "SoundStreamTable_Construct", GAME_MEMBER(SoundStreamTable_Construct)},
 };
 extern "C" const x32::Fn k3a_00A79150 = GAME_MEMBER(SoundStreamTable_Construct); extern "C" void k3_00A79150(x32::Cpu& c) { k3a_00A79150(c); }   // K3 direct target
 const bool installed = install(rows);

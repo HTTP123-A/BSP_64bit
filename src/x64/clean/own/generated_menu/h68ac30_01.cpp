@@ -23,7 +23,7 @@ Object_2* InGameInterface_RestoreHudScreenSet(InGameInterface* self) {
 }
 
 x32::Rep rows[] = {
-    {0x68AC30, "auto_menu", "InGameInterface_RestoreHudScreenSet", GAME_MEMBER(InGameInterface_RestoreHudScreenSet)},
+    {EXE_ROW(fn::hud::BSP_InGameInterface_RestoreHudScreenSet), "auto_menu", "InGameInterface_RestoreHudScreenSet", GAME_MEMBER(InGameInterface_RestoreHudScreenSet)},
 };
 extern "C" const x32::Fn k3a_0068AC30 = GAME_MEMBER(InGameInterface_RestoreHudScreenSet); extern "C" void k3_0068AC30(x32::Cpu& c) { k3a_0068AC30(c); }   // K3 direct target
 const bool installed = install(rows);

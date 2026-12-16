@@ -313,18 +313,18 @@ s32 InputDeviceManager_EnumDevicesCallbackA(s32 extra, Object_18* object, InputD
 void enter_A982B0(Cpu& c) { enterPrivate(c, 2, [&] { return InputDeviceManager_EnumDevicesCallbackA(incoming<s32>(c.ebx), incomingArgument<Object_18*>(c, 0), incomingArgument<InputDeviceTable*>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xA95890, "auto_camera_and_input", "GamepadForce_ClearRequests", GAME_MEMBER(GamepadForce_ClearRequests)},
-    {0xA95A80, "auto_camera_and_input", "GamepadForce_DestroyState", GAME_MEMBER(GamepadForce_DestroyState)},
-    {0xA95BE0, "auto_camera_and_input", "native_gamepad_device_name", GAME_STDCALL(native_gamepad_device_name)},
-    {0xA95BF0, "auto_camera_and_input", "GamepadForce_SubmitRequest", GAME_REGISTERS(GamepadForce_SubmitRequest)},
-    {0xA95CB0, "auto_camera_and_input", "GamepadForce_ClearAllChannels", GAME_STDCALL(GamepadForce_ClearAllChannels)},
-    {0xA95D70, "auto_camera_and_input", "GamepadInputDevice_Initialize_Provisional", GAME_MEMBER(GamepadInputDevice_Initialize_Provisional)},
-    {0xA95ED0, "auto_camera_and_input", "native_keyboard_has_activity", GAME_MEMBER(native_keyboard_has_activity)},
-    {0xA962F0, "auto_camera_and_input", "KeyboardInputDevice_InitializeState_Provisional", GAME_MEMBER(KeyboardInputDevice_InitializeState_Provisional)},
-    {0xA97B80, "auto_camera_and_input", "NativeInputBackend_GetByteF4", GAME_MEMBER(NativeInputBackend_GetByteF4)},
-    {0xA97C00, "auto_camera_and_input", "NativeInputBackend_ScalarDelete", GAME_MEMBER(NativeInputBackend_ScalarDelete)},
-    {0xA98030, "auto_camera_and_input", "InputDeviceManager_OnDeviceEnumerated", GAME_STDCALL(InputDeviceManager_OnDeviceEnumerated)},
-    {0xA982B0, "auto_camera_and_input", "InputDeviceManager_EnumDevicesCallbackA", enter_A982B0},
+    {EXE_ROW(fn::camera::BSP_GamepadForce_ClearRequests), "auto_camera_and_input", "GamepadForce_ClearRequests", GAME_MEMBER(GamepadForce_ClearRequests)},
+    {EXE_ROW(fn::camera::BSP_GamepadForce_DestroyState), "auto_camera_and_input", "GamepadForce_DestroyState", GAME_MEMBER(GamepadForce_DestroyState)},
+    {EXE_ROW(fn::camera_and_input::native_gamepad_device_name), "auto_camera_and_input", "native_gamepad_device_name", GAME_STDCALL(native_gamepad_device_name)},
+    {EXE_ROW(fn::effects::startForce), "auto_camera_and_input", "GamepadForce_SubmitRequest", GAME_REGISTERS(GamepadForce_SubmitRequest)},
+    {EXE_ROW(fn::camera::BSP_GamepadForce_ClearAllChannels), "auto_camera_and_input", "GamepadForce_ClearAllChannels", GAME_STDCALL(GamepadForce_ClearAllChannels)},
+    {EXE_ROW(fn::camera::BSP_GamepadInputDevice_Initialize_Provisional), "auto_camera_and_input", "GamepadInputDevice_Initialize_Provisional", GAME_MEMBER(GamepadInputDevice_Initialize_Provisional)},
+    {EXE_ROW(fn::camera_and_input::native_keyboard_has_activity), "auto_camera_and_input", "native_keyboard_has_activity", GAME_MEMBER(native_keyboard_has_activity)},
+    {EXE_ROW(fn::camera::BSP_KeyboardInputDevice_InitializeState_Provisio), "auto_camera_and_input", "KeyboardInputDevice_InitializeState_Provisional", GAME_MEMBER(KeyboardInputDevice_InitializeState_Provisional)},
+    {EXE_ROW(fn::camera_and_input::NativeInputBackend_GetByteF4), "auto_camera_and_input", "NativeInputBackend_GetByteF4", GAME_MEMBER(NativeInputBackend_GetByteF4)},
+    {EXE_ROW(fn::camera_and_input::NativeInputBackend_ScalarDelete), "auto_camera_and_input", "NativeInputBackend_ScalarDelete", GAME_MEMBER(NativeInputBackend_ScalarDelete)},
+    {EXE_ROW(fn::camera::BSP_InputDeviceManager_OnDeviceEnumerated), "auto_camera_and_input", "InputDeviceManager_OnDeviceEnumerated", GAME_STDCALL(InputDeviceManager_OnDeviceEnumerated)},
+    {s32(game::exe::fn::camera::BSP_InputDeviceManager_EnumDevicesCallbackA), "auto_camera_and_input", "InputDeviceManager_EnumDevicesCallbackA", enter_A982B0},
 };
 extern "C" const x32::Fn k3a_00A95890 = GAME_MEMBER(GamepadForce_ClearRequests); extern "C" void k3_00A95890(x32::Cpu& c) { k3a_00A95890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A95CB0 = GAME_STDCALL(GamepadForce_ClearAllChannels); extern "C" void k3_00A95CB0(x32::Cpu& c) { k3a_00A95CB0(c); }   // K3 direct target

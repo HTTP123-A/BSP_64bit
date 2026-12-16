@@ -62,7 +62,7 @@ void DynPairStorage_AddPair(Object_1* object, u32 arg1, u32 arg2) {
 void enter_C40A30(Cpu& c) { enterPrivate(c, 2, [&] { return DynPairStorage_AddPair(incoming<Object_1*>(c.edi), incomingArgument<u32>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xC40A30, "lanec_physics", "DynPairStorage_AddPair", enter_C40A30},
+    {s32(game::exe::fn::other::BSP_DynPairStorage_AddPair_00C40A30), "lanec_physics", "DynPairStorage_AddPair", enter_C40A30},
 };
 const bool installed = install(rows);
 }  // namespace

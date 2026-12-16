@@ -33,7 +33,7 @@ void Plane_SendCreateMessage(Plane* self, s32 peer) {
 }
 
 x32::Rep rows[] = {
-    {0x7C2680, "auto_planes", "Plane_SendCreateMessage", GAME_MEMBER(Plane_SendCreateMessage)},
+    {EXE_ROW(fn::planes::Plane_SendCreateMessage), "auto_planes", "Plane_SendCreateMessage", GAME_MEMBER(Plane_SendCreateMessage)},
 };
 const bool installed = install(rows);
 }  // namespace

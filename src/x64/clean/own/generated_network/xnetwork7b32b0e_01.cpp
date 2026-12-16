@@ -185,18 +185,18 @@ SessionMessage* SessionMessage_PLANE_HIT_Construct(SessionMessage* self, s32 arg
 }
 
 x32::Rep rows[] = {
-    {0x7B32B0, "auto_network", "NetPath_GetClassName", GAME_STDCALL(NetPath_GetClassName)},
-    {0x7B3370, "auto_network", "NetPath_RegisterInWorldLists", GAME_MEMBER(NetPath_RegisterInWorldLists)},
-    {0x7B33A0, "auto_network", "NetPath_UnregisterFromWorldLists", GAME_MEMBER(NetPath_UnregisterFromWorldLists)},
-    {0x7B3940, "auto_network", "NetPath_ActivateLoadPoints", GAME_MEMBER(NetPath_ActivateLoadPoints)},
-    {0x7B3960, "auto_network", "NetPath_SendCreateMessage", GAME_MEMBER(NetPath_SendCreateMessage)},
-    {0x7B3A00, "auto_network", "SessionMessage_PATH_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_PATH_CREATE_CreateEntity)},
-    {0x7B8550, "auto_network", "IndexBlock_DecrementAll", GAME_MEMBER(IndexBlock_DecrementAll)},
-    {0x7BA170, "auto_network", "SessionMessage_ENGINEFIREFAILURE_Construct", GAME_MEMBER(SessionMessage_ENGINEFIREFAILURE_Construct)},
-    {0x7BA1C0, "auto_network", "SessionMessage_ENGINESLOSTFAILURE_Construct", GAME_MEMBER(SessionMessage_ENGINESLOSTFAILURE_Construct)},
-    {0x7BA200, "auto_network", "SessionMessage_SPINNINGFAILURE_Construct", GAME_MEMBER(SessionMessage_SPINNINGFAILURE_Construct)},
-    {0x7BA8D0, "auto_network", "SessionMessage_PLANE_DEADMEATROT_ConstructFromPlane", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_ConstructFromPlane)},
-    {0x7BA990, "auto_network", "SessionMessage_PLANE_HIT_Construct", GAME_MEMBER(SessionMessage_PLANE_HIT_Construct)},
+    {EXE_ROW(fn::network::NetPath_GetClassName), "auto_network", "NetPath_GetClassName", GAME_STDCALL(NetPath_GetClassName)},
+    {EXE_ROW(fn::network::NetPath_RegisterInWorldLists), "auto_network", "NetPath_RegisterInWorldLists", GAME_MEMBER(NetPath_RegisterInWorldLists)},
+    {EXE_ROW(fn::network::NetPath_UnregisterFromWorldLists), "auto_network", "NetPath_UnregisterFromWorldLists", GAME_MEMBER(NetPath_UnregisterFromWorldLists)},
+    {EXE_ROW(fn::network::NetPath_ActivateLoadPoints), "auto_network", "NetPath_ActivateLoadPoints", GAME_MEMBER(NetPath_ActivateLoadPoints)},
+    {EXE_ROW(fn::network::NetPath_SendCreateMessage), "auto_network", "NetPath_SendCreateMessage", GAME_MEMBER(NetPath_SendCreateMessage)},
+    {EXE_ROW(fn::network::SessionMessage_PATH_CREATE_CreateEntity), "auto_network", "SessionMessage_PATH_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_PATH_CREATE_CreateEntity)},
+    {EXE_ROW(fn::other::BSP_IndexBlock_DecrementAll_007b8550), "auto_network", "IndexBlock_DecrementAll", GAME_MEMBER(IndexBlock_DecrementAll)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_ENGINEFIREFAILURE_Construct), "auto_network", "SessionMessage_ENGINEFIREFAILURE_Construct", GAME_MEMBER(SessionMessage_ENGINEFIREFAILURE_Construct)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_ENGINESLOSTFAILURE_Construct), "auto_network", "SessionMessage_ENGINESLOSTFAILURE_Construct", GAME_MEMBER(SessionMessage_ENGINESLOSTFAILURE_Construct)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_SPINNINGFAILURE_Construct), "auto_network", "SessionMessage_SPINNINGFAILURE_Construct", GAME_MEMBER(SessionMessage_SPINNINGFAILURE_Construct)},
+    {EXE_ROW(fn::planes::BSP_SessionMessage_PLANE_DEADMEATROT_ConstructFr), "auto_network", "SessionMessage_PLANE_DEADMEATROT_ConstructFromPlane", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_ConstructFromPlane)},
+    {EXE_ROW(fn::planes::hitMessage), "auto_network", "SessionMessage_PLANE_HIT_Construct", GAME_MEMBER(SessionMessage_PLANE_HIT_Construct)},
 };
 extern "C" const x32::Fn k3a_007BA170 = GAME_MEMBER(SessionMessage_ENGINEFIREFAILURE_Construct); extern "C" void k3_007BA170(x32::Cpu& c) { k3a_007BA170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007BA1C0 = GAME_MEMBER(SessionMessage_ENGINESLOSTFAILURE_Construct); extern "C" void k3_007BA1C0(x32::Cpu& c) { k3a_007BA1C0(c); }   // K3 direct target

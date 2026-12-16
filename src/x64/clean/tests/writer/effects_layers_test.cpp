@@ -23,8 +23,8 @@ void forget(Cpu& c) { notesOfCase += say("forget %X %X; ", c.ecx, argument(c, 1)
 void endModel(Cpu& c) { notesOfCase += say("model end %X; ", c.ecx); leaveStub(c, 0, 0); }
 void setStubs() {
     static const bool isSet = [] {
-        for (const auto& [address, f] : std::initializer_list<std::pair<u32, x32::Fn>>{{calls::kPart, partOfMesh}, {calls::kVertexStream, streamOfMesh}, {calls::kGeometry, streamOfMesh},
-                 {calls::kShowDistortion, showDistortion}, {calls::kViewOfCamera, viewOfCamera}, {calls::kModelFade, fadeOfModel}, {calls::kForgetModel, forget}, {calls::kEndModel, endModel}})
+        for (const auto& [address, f] : std::initializer_list<std::pair<u32, x32::Fn>>{{::game::exe::fn::effects::part, partOfMesh}, {::game::exe::fn::effects::vertexStream, streamOfMesh}, {::game::exe::fn::effects::geometry, streamOfMesh},
+                 {::game::exe::fn::effects::showDistortion, showDistortion}, {::game::exe::fn::cameraInput::viewOfCamera, viewOfCamera}, {::game::exe::fn::effects::modelFade, fadeOfModel}, {::game::exe::fn::effects::forgetModel, forget}, {::game::exe::fn::effects::endModel, endModel}})
             x32::set_fn(address, f, "stand-in");
         return true;
     }();
@@ -103,7 +103,7 @@ u32* newParticleWorld(ModelWorld& w) {
     world[0x1C / 4] = addressOf(camera);
     world[0x24 / 4] = w.r.chance(10) ? 0 : addressOf(counted(w.r));
     world[0x28 / 4] = 0x5000;
-    global<u32>(calls::kParticleWorld) = addressOf(world);
+    global<u32>(::game::exe::var::effects::particleWorld) = addressOf(world);
     return world;
 }
 void models() {
@@ -130,7 +130,7 @@ void models() {
         check(f == 0xAF6C50 ? "destroyModel" : "deleteModel", f, 20, [f](Run& run, Random& r) {
             ModelWorld w(run, r);
             newParticleWorld(w);
-            auto& pool = global<Pool<PoolBlock<sizeof(ParticleModel), 32>>>(calls::kModelPool);
+            auto& pool = global<Pool<PoolBlock<sizeof(ParticleModel), 32>>>(::game::exe::var::effects::modelPool);
             pool.blocks = {};
             pool.firstWithSpace = pool.kNone;
             auto* m = x32::gp<ParticleModel>(run.prepare(0xAF6B60, 0));
@@ -144,29 +144,29 @@ void models() {
             setRef(m->kind, reinterpret_cast<SystemKind*>(counted(r)));
             if (r.chance(50)) setRef(m->spriteMesh, counted(r));
             if (r.chance(50)) setRef(m->distortingMesh, counted(r));
-            const s32 before = global<s32>(calls::kModelCount);
+            const s32 before = global<s32>(::game::exe::var::effects::modelCount);
             if (f == 0xAF6C50) run(f, m); else run(f, m, {r.below(2)});
-            return say("%X %X %X %d ", m->table, m->spriteMesh.address, m->distortingMesh.address, global<s32>(calls::kModelCount) - before) + say("free %d", pool.blocks[0]->freeCount);
+            return say("%X %X %X %d ", m->table, m->spriteMesh.address, m->distortingMesh.address, global<s32>(::game::exe::var::effects::modelCount) - before) + say("free %d", pool.blocks[0]->freeCount);
         });
     for (u32 f : {0xAF60B0u, 0xAF62F0u, 0xAF6B60u})
         check(f == 0xAF60B0 ? "giveModel" : f == 0xAF62F0 ? "giveBackModel" : "newModelMemory", f, 10, [f](Run& run, Random& r) {
             ModelWorld w(run, r);
-            auto& pool = global<Pool<PoolBlock<sizeof(ParticleModel), 32>>>(calls::kModelPool);
+            auto& pool = global<Pool<PoolBlock<sizeof(ParticleModel), 32>>>(::game::exe::var::effects::modelPool);
             pool.blocks = {};
             pool.firstWithSpace = pool.kNone;
             std::vector<u32> places;
             std::string text;
             for (int i = 0; i < 40; ++i) { places.push_back(run(0xAF6B60, 0)); text += say("%X ", places.back()); }
-            for (int i = 0; i < 5; ++i) { const s32 n = r.below(static_cast<s32>(places.size())); if (f == 0xAF62F0) run(f, places[n]); else run(0xAF60B0, calls::kModelPool, {places[n]}); places.erase(places.begin() + n); }
+            for (int i = 0; i < 5; ++i) { const s32 n = r.below(static_cast<s32>(places.size())); if (f == 0xAF62F0) run(f, places[n]); else run(0xAF60B0, ::game::exe::var::effects::modelPool, {places[n]}); places.erase(places.begin() + n); }
             for (int i = 0; i < 7; ++i) text += say("%X ", run(0xAF6B60, 0));
             return text + say("%d %d", pool.blocks.count, pool.firstWithSpace);
         });
-    check("typeOfModel", 0xAF5AF0, 1, [](Run& run, Random&) { global<u32>(calls::kModelTypes) = 0x77; return say("%X", run(0xAF5AF0, 0)); });
-    check("nameOfModelType", 0xAF5B00, 1, [](Run& run, Random&) { global<u32>(calls::kModelTypes + 16) = 0x78; return say("%X", run(0xAF5B00, 0)); });
-    check("modelIsType", 0xAF6DA0, 10, [](Run& run, Random& r) { for (u32 i = 0; i < 5; ++i) global<u32>(calls::kModelTypes + 4 * i) = 0x70 + i; return say("%d", run(0xAF6DA0, 0, {0x70 + r.below(6)}) & 0xFF); });
+    check("typeOfModel", 0xAF5AF0, 1, [](Run& run, Random&) { global<u32>(::game::exe::var::effects::modelTypes) = 0x77; return say("%X", run(0xAF5AF0, 0)); });
+    check("nameOfModelType", 0xAF5B00, 1, [](Run& run, Random&) { global<u32>(::game::exe::var::effects::modelTypes + 16) = 0x78; return say("%X", run(0xAF5B00, 0)); });
+    check("modelIsType", 0xAF6DA0, 10, [](Run& run, Random& r) { for (u32 i = 0; i < 5; ++i) global<u32>(::game::exe::var::effects::modelTypes + 4 * i) = 0x70 + i; return say("%d", run(0xAF6DA0, 0, {0x70 + r.below(6)}) & 0xFF); });
     check("materialFor", 0xAF10F0, 8, [](Run& run, Random& r) { auto* s = fresh<u32>(12); for (u32 i = 0; i < 12; ++i) s[i] = 0x100 + i; return say("%X", run(0xAF10F0, s, {r.below(2), r.below(2)})); });
     check("destroyShaders", 0xAF12A0, 10, [](Run& run, Random& r) {
-        static const bool isSet = x32::set_fn(calls::kShaderSetEnd, endModel, "end");
+        static const bool isSet = x32::set_fn(::game::exe::fn::effects::shaderSetEnd, endModel, "end");
         (void)isSet;
         auto* s = fresh<u32>(12);
         for (u32 i = 1; i < 12; ++i) s[i] = i > 1 && r.chance(20) ? 0 : addressOf(counted(r));

@@ -18,7 +18,7 @@ void ShaderStateDefinitionArray_Resize(ShaderStateDefinitionArray* self, s32 cou
 }
 
 x32::Rep rows[] = {
-    {0xB57930, "auto_render", "ShaderStateDefinitionArray_Resize", GAME_MEMBER(ShaderStateDefinitionArray_Resize)},
+    {EXE_ROW(fn::render::BSP_ShaderStateDefinitionArray_Resize), "auto_render", "ShaderStateDefinitionArray_Resize", GAME_MEMBER(ShaderStateDefinitionArray_Resize)},
 };
 extern "C" const x32::Fn k3a_00B57930 = GAME_MEMBER(ShaderStateDefinitionArray_Resize); extern "C" void k3_00B57930(x32::Cpu& c) { k3a_00B57930(c); }   // K3 direct target
 const bool installed = install(rows);

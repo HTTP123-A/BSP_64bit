@@ -314,17 +314,17 @@ Object_25* Library_CaseInsensitiveStringIntMapLowerBound(Library* self, Object_2
 }
 
 x32::Rep rows[] = {
-    {0x4A6830, "auto_scene", "UnitTraffic_Create", GAME_MEMBER(UnitTraffic_Create)},
-    {0x4B01E0, "auto_scene", "SoldierRegistryNode_Initialize", GAME_MEMBER(SoldierRegistryNode_Initialize)},
-    {0x4B02A0, "auto_scene", "SoldierRegistryNode_Allocate", GAME_STDCALL(SoldierRegistryNode_Allocate)},
-    {0x4B4850, "auto_scene", "Game_GetMapBoxCenter", GAME_MEMBER(Game_GetMapBoxCenter)},
-    {0x4B6C40, "auto_scene", "Game_GetMapBoxSpan", GAME_MEMBER(Game_GetMapBoxSpan)},
-    {0x4BC120, "auto_scene", "World_FirstBoxEdgeCrossing", GAME_MEMBER(World_FirstBoxEdgeCrossing)},
-    {0x4BD150, "auto_scene", "MissionEntityLock_Construct", GAME_MEMBER(MissionEntityLock_Construct)},
-    {0x4BE940, "auto_scene", "LinkedList_NthNode", GAME_MEMBER(LinkedList_NthNode)},
-    {0x4BF500, "auto_scene", "function_4BF500", GAME_MEMBER(function_4BF500)},
-    {0x4BF930, "auto_scene", "SceneRecordList_DestroyAll", GAME_MEMBER(SceneRecordList_DestroyAll)},
-    {0x4C5820, "auto_scene", "Library_CaseInsensitiveStringIntMapLowerBound", GAME_MEMBER(Library_CaseInsensitiveStringIntMapLowerBound)},
+    {EXE_ROW(fn::other::BSP_UnitTraffic_Create), "auto_scene", "UnitTraffic_Create", GAME_MEMBER(UnitTraffic_Create)},
+    {EXE_ROW(fn::app::SoldierRegistryNode_Initialize_004B01E0), "auto_scene", "SoldierRegistryNode_Initialize", GAME_MEMBER(SoldierRegistryNode_Initialize)},
+    {EXE_ROW(fn::scene::SoldierRegistryNode_Allocate), "auto_scene", "SoldierRegistryNode_Allocate", GAME_STDCALL(SoldierRegistryNode_Allocate)},
+    {EXE_ROW(fn::planes::middleOfMap), "auto_scene", "Game_GetMapBoxCenter", GAME_MEMBER(Game_GetMapBoxCenter)},
+    {EXE_ROW(fn::scene::Game_GetMapBoxSpan), "auto_scene", "Game_GetMapBoxSpan", GAME_MEMBER(Game_GetMapBoxSpan)},
+    {EXE_ROW(fn::world::firstBoxEdgeCrossing), "auto_scene", "World_FirstBoxEdgeCrossing", GAME_MEMBER(World_FirstBoxEdgeCrossing)},
+    {EXE_ROW(fn::missionEntityLock::construct), "auto_scene", "MissionEntityLock_Construct", GAME_MEMBER(MissionEntityLock_Construct)},
+    {EXE_ROW(fn::other::BSP_LinkedList_NthNode), "auto_scene", "LinkedList_NthNode", GAME_MEMBER(LinkedList_NthNode)},
+    {EXE_ROW(fn::scene::function_4BF500), "auto_scene", "function_4BF500", GAME_MEMBER(function_4BF500)},
+    {EXE_ROW(fn::other::BSP_SceneRecordList_DestroyAll), "auto_scene", "SceneRecordList_DestroyAll", GAME_MEMBER(SceneRecordList_DestroyAll)},
+    {EXE_ROW(fn::scene::Library_CaseInsensitiveStringIntMapLowerBound), "auto_scene", "Library_CaseInsensitiveStringIntMapLowerBound", GAME_MEMBER(Library_CaseInsensitiveStringIntMapLowerBound)},
 };
 extern "C" const x32::Fn k3a_004B01E0 = GAME_MEMBER(SoldierRegistryNode_Initialize); extern "C" void k3_004B01E0(x32::Cpu& c) { k3a_004B01E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BC120 = GAME_MEMBER(World_FirstBoxEdgeCrossing); extern "C" void k3_004BC120(x32::Cpu& c) { k3a_004BC120(c); }   // K3 direct target

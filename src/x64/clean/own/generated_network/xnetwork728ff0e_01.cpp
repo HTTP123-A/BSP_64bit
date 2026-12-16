@@ -147,18 +147,18 @@ SessionMessage* SessionMessage53_Create() {
 }
 
 x32::Rep rows[] = {
-    {0x728FF0, "auto_network", "SessionMessage105_MatchesType", GAME_STDCALL(SessionMessage105_MatchesType)},
-    {0x729020, "auto_network", "function_729020", GAME_MEMBER(function_729020)},
-    {0x729190, "auto_network", "SessionMessage_S_T_GUN_FIRE_IsType", GAME_STDCALL(SessionMessage_S_T_GUN_FIRE_IsType)},
-    {0x7291C0, "auto_network", "SessionMessage_S_T_GUN_FIRE_Write", GAME_MEMBER(SessionMessage_S_T_GUN_FIRE_Write)},
-    {0x7292C0, "auto_network", "SessionMessage_S_T_GUN_FIRE_Read", GAME_MEMBER(SessionMessage_S_T_GUN_FIRE_Read)},
-    {0x72A190, "auto_network", "SessionMessage_GUN_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_GUN_CREATE_CreateEntity)},
-    {0x72A1D0, "auto_network", "SessionMessage_GUN_CREATE_Construct", GAME_MEMBER(SessionMessage_GUN_CREATE_Construct)},
-    {0x733620, "auto_network", "SessionMessage53_IsType", GAME_MEMBER(SessionMessage53_IsType)},
-    {0x733640, "auto_network", "SessionMessage53_Write", GAME_MEMBER(SessionMessage53_Write)},
-    {0x733670, "auto_network", "SessionMessage53_Read", GAME_MEMBER(SessionMessage53_Read)},
-    {0x7336A0, "auto_network", "SessionMessage53_Destroy", GAME_MEMBER(SessionMessage53_Destroy)},
-    {0x733720, "auto_network", "SessionMessage53_Create", GAME_STDCALL(SessionMessage53_Create)},
+    {EXE_ROW(fn::network::SessionMessage105_MatchesType), "auto_network", "SessionMessage105_MatchesType", GAME_STDCALL(SessionMessage105_MatchesType)},
+    {EXE_ROW(fn::network::function_729020), "auto_network", "function_729020", GAME_MEMBER(function_729020)},
+    {EXE_ROW(fn::network::SessionMessage_S_T_GUN_FIRE_IsType), "auto_network", "SessionMessage_S_T_GUN_FIRE_IsType", GAME_STDCALL(SessionMessage_S_T_GUN_FIRE_IsType)},
+    {EXE_ROW(fn::network::SessionMessage_S_T_GUN_FIRE_Write), "auto_network", "SessionMessage_S_T_GUN_FIRE_Write", GAME_MEMBER(SessionMessage_S_T_GUN_FIRE_Write)},
+    {EXE_ROW(fn::network::SessionMessage_S_T_GUN_FIRE_Read), "auto_network", "SessionMessage_S_T_GUN_FIRE_Read", GAME_MEMBER(SessionMessage_S_T_GUN_FIRE_Read)},
+    {EXE_ROW(fn::network::SessionMessage_GUN_CREATE_CreateEntity), "auto_network", "SessionMessage_GUN_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_GUN_CREATE_CreateEntity)},
+    {EXE_ROW(fn::weapons::BSP_SessionMessage_GUN_CREATE_Construct), "auto_network", "SessionMessage_GUN_CREATE_Construct", GAME_MEMBER(SessionMessage_GUN_CREATE_Construct)},
+    {EXE_ROW(fn::network::SessionMessage53_IsType), "auto_network", "SessionMessage53_IsType", GAME_MEMBER(SessionMessage53_IsType)},
+    {EXE_ROW(fn::network::SessionMessage53_Write), "auto_network", "SessionMessage53_Write", GAME_MEMBER(SessionMessage53_Write)},
+    {EXE_ROW(fn::network::SessionMessage53_Read), "auto_network", "SessionMessage53_Read", GAME_MEMBER(SessionMessage53_Read)},
+    {EXE_ROW(fn::network::BSP_SessionMessage53_Destroy), "auto_network", "SessionMessage53_Destroy", GAME_MEMBER(SessionMessage53_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage53_Create), "auto_network", "SessionMessage53_Create", GAME_STDCALL(SessionMessage53_Create)},
 };
 extern "C" const x32::Fn k3a_0072A1D0 = GAME_MEMBER(SessionMessage_GUN_CREATE_Construct); extern "C" void k3_0072A1D0(x32::Cpu& c) { k3a_0072A1D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007336A0 = GAME_MEMBER(SessionMessage53_Destroy); extern "C" void k3_007336A0(x32::Cpu& c) { k3a_007336A0(c); }   // K3 direct target

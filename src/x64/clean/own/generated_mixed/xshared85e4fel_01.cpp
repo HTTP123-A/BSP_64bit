@@ -19,7 +19,7 @@ void enter_85E4FE(Cpu& c) {
     fpu[0] = fpu.mul(fpu[0], fpu[0]);
     fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
     memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<double>(0xCE3820u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
     fpu.push(memory<float>(esp + 0x10));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
     fpu[1] = fpu[0]; fpu.drop();
@@ -35,11 +35,11 @@ at85E530:
     memory<u32>(esp + 0x18) = x0.u[0];
 at85E538:
     fpu.push(memory<float>(esp + 0x18));
-    fpu.push(memory<double>(0xD7A350u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A350));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
     if (!carry && !zero) goto at85E871;
     fpu.push(memory<float>(esp + 0x1E0));
-    { const u32 bits = memory<u32>(0xD7A208u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x1 = {}; x1.u[0] = bits; }
     fpu[0] = fpu.div(fpu[0], fpu[1]);
     x6 = x0;
     x5 = x0;
@@ -98,7 +98,7 @@ at85E621:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at85E63C;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x6 = {}; x6.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x6 = {}; x6.u[0] = bits; }
     goto at85E6CF;
 at85E63C:
     if (!(x2.f[0] > x0.f[0])) goto at85E649;
@@ -142,10 +142,10 @@ at85E6AF:
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at85E6C7;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x5 = {}; x5.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x5 = {}; x5.u[0] = bits; }
     goto at85E6CF;
 at85E6C7:
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
 at85E6CF:
     esp -= 0xCu;
     eax = esp;
@@ -154,16 +154,16 @@ at85E6CF:
     memory<u32>(eax + 8) = x5.u[0];
     eax = esp + 0x1EC;
     push(c, eax);
-    edx = 0xF87574u;
+    edx = game::exe::var::nowhere;
     ecx = esp + 0xEC;
-    enter(c, esp, 0xB63F10u, 0x85E6FBu);  // Matrix_BuildLookAt
+    enter(c, esp, game::exe::fn::cameraInput::lookAt, game::exe::fn::shared::fn_85E4FE + 0x1FD);  // Matrix_BuildLookAt
     push(c, eax);
     ecx = esp + 0xA0;
-    enter(c, esp, 0x4134F0u, 0x85E708u);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::shared::fn_85E4FE + 0x20A);  // Matrix_Copy4x4X87
     ecx = esp + 0x9C;
     push(c, ecx);
     ecx = esp + 0x20;
-    enter(c, esp, 0x4134F0u, 0x85E719u);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::shared::fn_85E4FE + 0x21B);  // Matrix_Copy4x4X87
     fpu.push(memory<float>(esp + 0x18));
     { const u32 bits = memory<u32>(esp + 0x20); x0 = {}; x0.u[0] = bits; }
     fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x1EC));
@@ -196,10 +196,10 @@ at85E6CF:
     ecx = esp + 0x5C;
     memory<u32>(esp + 0x48) = x1.u[0];
     memory<u32>(esp + 0x54) = x0.u[0];
-    enter(c, esp, 0xB64780u, 0x85E7CFu);  // Matrix_BuildRotationZ
+    enter(c, esp, game::exe::fn::matrix::buildRotationZ, game::exe::fn::shared::fn_85E4FE + 0x2D1);  // Matrix_BuildRotationZ
     push(c, eax);
     ecx = esp + 0xE0;
-    enter(c, esp, 0x4134F0u, 0x85E7DCu);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::shared::fn_85E4FE + 0x2DE);  // Matrix_Copy4x4X87
     edx = esp + 0x1C;
     push(c, edx);
     ecx = 0x10u;
@@ -217,14 +217,14 @@ at85E6CF:
     ecx = esp + 0x1B0;
     push(c, ecx);
     ecx = ebp;
-    enter(c, esp, 0x413920u, 0x85E81Du);  // Matrix_Multiply4x4
+    enter(c, esp, game::exe::fn::ship::multiplied, game::exe::fn::shared::fn_85E4FE + 0x31F);  // Matrix_Multiply4x4
     ecx = eax;
-    enter(c, esp, 0x413920u, 0x85E824u);  // Matrix_Multiply4x4
+    enter(c, esp, game::exe::fn::ship::multiplied, game::exe::fn::shared::fn_85E4FE + 0x326);  // Matrix_Multiply4x4
     ecx = eax;
-    enter(c, esp, 0x413920u, 0x85E82Bu);  // Matrix_Multiply4x4
+    enter(c, esp, game::exe::fn::ship::multiplied, game::exe::fn::shared::fn_85E4FE + 0x32D);  // Matrix_Multiply4x4
     push(c, eax);
     ecx = ebx;
-    enter(c, esp, 0x4134F0u, 0x85E833u);  // Matrix_Copy4x4X87
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::shared::fn_85E4FE + 0x335);  // Matrix_Copy4x4X87
     { const u32 bits = memory<u32>(esp + 0x8C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(ebx + 0x30) = x0.u[0];
     { const u32 bits = memory<u32>(esp + 0x90); x0 = {}; x0.u[0] = bits; }
@@ -232,7 +232,7 @@ at85E6CF:
     { const u32 bits = memory<u32>(esp + 0x94); x0 = {}; x0.u[0] = bits; }
     ecx = ebx;
     memory<u32>(ebx + 0x38) = x0.u[0];
-    enter(c, esp, 0x85D3D0u, 0x85E864u);  // Matrix_OrthonormalizeFromRowX
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowX, game::exe::fn::shared::fn_85E4FE + 0x366);  // Matrix_OrthonormalizeFromRowX
     edi = pop(c);
     esi = pop(c);
     ebp = pop(c);
@@ -250,7 +250,7 @@ at85E871:
 }
 
 x32::Rep rows[] = {
-    {0x85E4FE, "auto_mixed", "sub_85E4FE", enter_85E4FE},
+    {s32(game::exe::fn::shared::fn_85E4FE), "auto_mixed", "sub_85E4FE", enter_85E4FE},
 };
 const bool installed = install(rows);
 }  // namespace

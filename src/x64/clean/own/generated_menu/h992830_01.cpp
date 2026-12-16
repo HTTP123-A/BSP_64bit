@@ -36,7 +36,7 @@ s32 SystemOptions_ReadLanguageFromOptions() {
 }
 
 x32::Rep rows[] = {
-    {0x992830, "auto_menu", "SystemOptions_ReadLanguageFromOptions", GAME_STDCALL(SystemOptions_ReadLanguageFromOptions)},
+    {EXE_ROW(fn::other::BSP_SystemOptions_ReadLanguageFromOptions), "auto_menu", "SystemOptions_ReadLanguageFromOptions", GAME_STDCALL(SystemOptions_ReadLanguageFromOptions)},
 };
 extern "C" const x32::Fn k3a_00992830 = GAME_STDCALL(SystemOptions_ReadLanguageFromOptions); extern "C" void k3_00992830(x32::Cpu& c) { k3a_00992830(c); }   // K3 direct target
 const bool installed = install(rows);

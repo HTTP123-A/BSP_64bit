@@ -12,7 +12,7 @@ void SessionMessage_StartDialog_Apply(SessionMessage* self, Object_2* object) {
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, g_E188A8->field_1A08->field_4->field_4);
     s32 value_28 = object->field_28;
     const s32 value_24 = object->field_24;
-    if (value_28 == 0) value_28 = 0xe17bfb;
+    if (value_28 == 0) value_28 = game::exe::var::data::noText;
     exe::LuaStateOwner_DoBuffer(&luaStateOwner, value_28, value_24);
     LuaObject luaObject3{};
     LuaObject luaObject4{};
@@ -110,18 +110,18 @@ void SessionMessage83_Write(SessionMessage83* self, BitCursor* bitCursor) {
 }
 
 x32::Rep rows[] = {
-    {0x451E50, "auto_network", "SessionMessage_StartDialog_Apply", GAME_MEMBER(SessionMessage_StartDialog_Apply)},
-    {0x464500, "auto_network", "SessionMessage46_IsKindOf", GAME_STDCALL(SessionMessage46_IsKindOf)},
-    {0x464590, "auto_network", "SessionMessage49_IsKindOf", GAME_STDCALL(SessionMessage49_IsKindOf)},
-    {0x4645B0, "auto_network", "SessionBoolMessage_Write", GAME_MEMBER(SessionBoolMessage_Write)},
-    {0x4645D0, "auto_network", "SessionBoolMessage_Read", GAME_MEMBER(SessionBoolMessage_Read)},
-    {0x464710, "auto_network", "SessionMessage7B_Construct", GAME_MEMBER(SessionMessage7B_Construct)},
-    {0x4647B0, "auto_network", "SessionMessage7B_IsKindOf", GAME_STDCALL(SessionMessage7B_IsKindOf)},
-    {0x4B44F0, "auto_network", "XenonSystemManager_IsSignedIntoLive", GAME_MEMBER(XenonSystemManager_IsSignedIntoLive)},
-    {0x4B4E60, "auto_network", "function_4B4E60", GAME_MEMBER(function_4B4E60)},
-    {0x4B5C00, "auto_network", "SessionMessage83_ConstructValue", GAME_MEMBER(SessionMessage83_ConstructValue)},
-    {0x4B5C50, "auto_network", "SessionMessage83_MatchesType", GAME_STDCALL(SessionMessage83_MatchesType)},
-    {0x4B5C70, "auto_network", "SessionMessage83_Write", GAME_MEMBER(SessionMessage83_Write)},
+    {EXE_ROW(fn::network::BSP_SessionMessage_StartDialog_Apply), "auto_network", "SessionMessage_StartDialog_Apply", GAME_MEMBER(SessionMessage_StartDialog_Apply)},
+    {EXE_ROW(fn::network::SessionMessage46_IsKindOf), "auto_network", "SessionMessage46_IsKindOf", GAME_STDCALL(SessionMessage46_IsKindOf)},
+    {EXE_ROW(fn::network::SessionMessage49_IsKindOf), "auto_network", "SessionMessage49_IsKindOf", GAME_STDCALL(SessionMessage49_IsKindOf)},
+    {EXE_ROW(fn::network::SessionBoolMessage_Write), "auto_network", "SessionBoolMessage_Write", GAME_MEMBER(SessionBoolMessage_Write)},
+    {EXE_ROW(fn::network::SessionBoolMessage_Read), "auto_network", "SessionBoolMessage_Read", GAME_MEMBER(SessionBoolMessage_Read)},
+    {EXE_ROW(fn::network::BSP_SessionMessage7B_Construct), "auto_network", "SessionMessage7B_Construct", GAME_MEMBER(SessionMessage7B_Construct)},
+    {EXE_ROW(fn::network::SessionMessage7B_IsKindOf), "auto_network", "SessionMessage7B_IsKindOf", GAME_STDCALL(SessionMessage7B_IsKindOf)},
+    {EXE_ROW(fn::other::BSP_XenonSystemManager_IsSignedIntoLive), "auto_network", "XenonSystemManager_IsSignedIntoLive", GAME_MEMBER(XenonSystemManager_IsSignedIntoLive)},
+    {EXE_ROW(fn::network::fn_4B4E60), "auto_network", "function_4B4E60", GAME_MEMBER(function_4B4E60)},
+    {EXE_ROW(fn::network::SessionMessage83_ConstructValue), "auto_network", "SessionMessage83_ConstructValue", GAME_MEMBER(SessionMessage83_ConstructValue)},
+    {EXE_ROW(fn::network::SessionMessage83_MatchesType), "auto_network", "SessionMessage83_MatchesType", GAME_STDCALL(SessionMessage83_MatchesType)},
+    {EXE_ROW(fn::network::SessionMessage83_Write), "auto_network", "SessionMessage83_Write", GAME_MEMBER(SessionMessage83_Write)},
 };
 extern "C" const x32::Fn k3a_00464710 = GAME_MEMBER(SessionMessage7B_Construct); extern "C" void k3_00464710(x32::Cpu& c) { k3a_00464710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B44F0 = GAME_MEMBER(XenonSystemManager_IsSignedIntoLive); extern "C" void k3_004B44F0(x32::Cpu& c) { k3a_004B44F0(c); }   // K3 direct target

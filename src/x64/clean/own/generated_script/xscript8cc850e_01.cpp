@@ -13,7 +13,7 @@ char* LuaBinding_Loading_Start(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_Loading_Start_failed));
     string.destroy();
     if (!(g_F88888 & 1)) {
-        global<u32>(0xF88888) |= 1;
+        global<u32>(game::exe::var::data::data_F88888) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88884 = 0;
@@ -51,7 +51,7 @@ char* LuaObjectives_Add(LuaObjectives* self) {
     luaObjectVector.field_10.construct(pointer<char>(kText_luaMW_Objectives_Add_failed));
     luaObjectVector.field_10.destroy();
     if (!(g_F88898 & 1)) {
-        global<u32>(0xF88898) |= 1;
+        global<u32>(game::exe::var::data::data_F88898) |= 1;
         exe::NativeString_Assign(&luaObjectVector.field_10, kText_luakod);
         auto* characters = luaObjectVector.field_10.characters.get();
         g_F88894 = 0;
@@ -286,7 +286,7 @@ char* LuaObjectives_AddUnit(LuaObjectives* self) {
     luaObjectVector.field_10.construct(pointer<char>(kText_luaMW_Objectives_AddUnit_failed));
     luaObjectVector.field_10.destroy();
     if (!(g_F888A0 & 1)) {
-        global<u32>(0xF888A0) |= 1;
+        global<u32>(game::exe::var::data::data_F888A0) |= 1;
         exe::NativeString_Assign(&luaObjectVector.field_10, kText_luakod);
         auto* characters = luaObjectVector.field_10.characters.get();
         g_F8889C = 0;
@@ -502,7 +502,7 @@ char* LuaObjectives_RemoveUnit(LuaObjectives* self) {
     luaObjectVector.field_10.construct(pointer<char>(kText_luaMW_Objectives_RemoveUnit_failed));
     luaObjectVector.field_10.destroy();
     if (!(g_F888A8 & 1)) {
-        global<u32>(0xF888A8) |= 1;
+        global<u32>(game::exe::var::data::data_F888A8) |= 1;
         exe::NativeString_Assign(&luaObjectVector.field_10, kText_luakod);
         auto* characters = luaObjectVector.field_10.characters.get();
         g_F888A4 = 0;
@@ -718,7 +718,7 @@ char* LuaBinding_DisplayMessage(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_DisplayMessage_failed));
     string.destroy();
     if (!(g_F888F0 & 1)) {
-        global<u32>(0xF888F0) |= 1;
+        global<u32>(game::exe::var::data::data_F888F0) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F888EC = 0;
@@ -852,7 +852,7 @@ char* MissionLua_Blackout(MissionLua* self) {
     string.construct(pointer<char>(kText_luaMW_Blackout_failed));
     string.destroy();
     if (!(g_F88900 & 1)) {
-        global<u32>(0xF88900) |= 1;
+        global<u32>(game::exe::var::data::data_F88900) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F888FC = 0;
@@ -932,12 +932,12 @@ char* MissionLua_Blackout(MissionLua* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8CC850, "auto_script", "LuaBinding_Loading_Start", GAME_MEMBER(LuaBinding_Loading_Start)},
-    {0x8CD440, "auto_script", "LuaObjectives_Add", GAME_MEMBER(LuaObjectives_Add)},
-    {0x8CDD60, "auto_script", "LuaObjectives_AddUnit", GAME_MEMBER(LuaObjectives_AddUnit)},
-    {0x8CE510, "auto_script", "LuaObjectives_RemoveUnit", GAME_MEMBER(LuaObjectives_RemoveUnit)},
-    {0x8D08B0, "auto_script", "LuaBinding_DisplayMessage", GAME_MEMBER(LuaBinding_DisplayMessage)},
-    {0x8D1340, "auto_script", "MissionLua_Blackout", GAME_MEMBER(MissionLua_Blackout)},
+    {EXE_ROW(fn::script::LuaBinding_Loading_Start), "auto_script", "LuaBinding_Loading_Start", GAME_MEMBER(LuaBinding_Loading_Start)},
+    {EXE_ROW(fn::script::LuaObjectives_Add), "auto_script", "LuaObjectives_Add", GAME_MEMBER(LuaObjectives_Add)},
+    {EXE_ROW(fn::script::LuaObjectives_AddUnit), "auto_script", "LuaObjectives_AddUnit", GAME_MEMBER(LuaObjectives_AddUnit)},
+    {EXE_ROW(fn::script::LuaObjectives_RemoveUnit), "auto_script", "LuaObjectives_RemoveUnit", GAME_MEMBER(LuaObjectives_RemoveUnit)},
+    {EXE_ROW(fn::script::LuaBinding_DisplayMessage), "auto_script", "LuaBinding_DisplayMessage", GAME_MEMBER(LuaBinding_DisplayMessage)},
+    {EXE_ROW(fn::script::MissionLua_Blackout), "auto_script", "MissionLua_Blackout", GAME_MEMBER(MissionLua_Blackout)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -67,7 +67,7 @@ GameSettings* GameSettings_Construct(GameSettings* self) {
     self->field_B0 = 0;
     self->field_B1 = 0;
     self->field_B2 = 1;
-    exe::NativeString_Assign(&self->field_B4, 0xce3a0c);
+    exe::NativeString_Assign(&self->field_B4, s32(game::exe::var::strings::empty));
     self->objectDetail = 0.5f;
     self->field_28 = 0.5f;
     self->field_2C = 0.5f;
@@ -161,8 +161,8 @@ s32 SceneProperty_GetValueText(SceneProperty* self) {
     }
     case 1: {
         const float x_C = floatOf(self->field_C);
-        exe::FormatString512(0xF89458u, kText__2f, lowWord(x_C), highWord(x_C));
-        return 0xf89458;
+        exe::FormatString512(game::exe::var::data::buffer, kText__2f, lowWord(x_C), highWord(x_C));
+        return s32(game::exe::var::data::buffer);
     }
     case 3: {
         const s32 global_E0C980 = g_E0C980;
@@ -171,14 +171,14 @@ s32 SceneProperty_GetValueText(SceneProperty* self) {
     }
     case 6: {
         g_F89458 = 0;
-        return 0xf89458;
+        return s32(game::exe::var::data::buffer);
     }
     case 7: {
         const float x_14 = self->field_14;
         const float text2 = self->text;
         const float x_C2 = floatOf(self->field_C);
-        exe::FormatString512(0xF89458u, kText__2f_2f_2f, lowWord(x_C2), highWord(x_C2), lowWord(text2), highWord(text2), lowWord(x_14), highWord(x_14));
-        return 0xf89458;
+        exe::FormatString512(game::exe::var::data::buffer, kText__2f_2f_2f, lowWord(x_C2), highWord(x_C2), lowWord(text2), highWord(text2), lowWord(x_14), highWord(x_14));
+        return s32(game::exe::var::data::buffer);
     }
     case 8: {
         value_C = self->field_24;
@@ -201,11 +201,11 @@ s32 SceneProperty_GetValueText(SceneProperty* self) {
         break;
     }
     default: {
-        return 0xf89458;
+        return s32(game::exe::var::data::buffer);
     }
     }
-    exe::FormatString512(0xF89458u, value, value_C);
-    return 0xf89458;
+    exe::FormatString512(game::exe::var::data::buffer, value, value_C);
+    return s32(game::exe::var::data::buffer);
 }
 
 // 8F4820
@@ -223,7 +223,7 @@ Object_11* function_8F4820(Out_of_range_std* self, Object_11* object, s32 arg2, 
         exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
         child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, 0xd863a8);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
     }
     Object_12* child_8{};
     Object_12* child_43{};
@@ -447,11 +447,11 @@ void enter_90EDE0(Cpu& c) {
     u32 &word1C0 = memory<u32>(entry - 0x1C0), &word1C4 = memory<u32>(entry - 0x1C4), &word1C8 = memory<u32>(entry - 0x1C8), &word1CC = memory<u32>(entry - 0x1CC);
     u32 &word1D0 = memory<u32>(entry - 0x1D0), &word1D4 = memory<u32>(entry - 0x1D4);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCA576Bu;
+    word8 = game::exe::fn::eh::BSP_MissionScoring_GrantAward;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(eax + 0x1FE4);
     { const u32 result = u32(eax); zero = result == 0; }
     word1B4 = ebx;
@@ -474,7 +474,7 @@ at90EE25:
     word1CC = 1;
     word1D0 = eax;
     ecx = edi;
-    enter(c, entry - 0x1D0, 0x41DD40u, 0x90EE4Bu);  // NativeString_Resize
+    enter(c, entry - 0x1D0, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::mission::grantAward + 0x6B);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto at90EE63;
     eax = memory<u32>(edi);
     ecx = memory<u32>(esi + 4);
@@ -482,17 +482,17 @@ at90EE25:
     word1CC = eax;
     word1D0 = ecx;
     word1D4 = edx;
-    enter(c, entry - 0x1D4, 0xBF7680u, 0x90EE60u);  // _memcpy
+    enter(c, entry - 0x1D4, game::exe::fn::other::memcpy, game::exe::fn::mission::grantAward + 0x80);  // _memcpy
 at90EE63:
     ecx = ebx;
-    enter(c, entry - 0x1C8, 0x90C000u, 0x90EE6Au);  // ScoreTable_IsBadgeEarned
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x1C8, game::exe::fn::other::BSP_ScoreTable_IsBadgeEarned, game::exe::fn::mission::grantAward + 0x8A);  // ScoreTable_IsBadgeEarned
+    eax = memory<u32>(game::exe::var::theGame);
     ebp = arg1;
     if (ebp == memory<u32>(eax + 0x18EC)) goto at90EF27;
     if (memory<u32>(eax + 0x5D4) != 0xDu) goto at90EF27;
     if (memory<u32>(eax + 0x1FE4) != 1) goto at90EF27;
     ecx = entry - 0x19C;
-    enter(c, entry - 0x1C0, 0x764340u, 0x90EEA5u);  // SessionMessage21_Construct
+    enter(c, entry - 0x1C0, game::exe::fn::network::BSP_SessionMessage21_Construct, game::exe::fn::mission::grantAward + 0xC5);  // SessionMessage21_Construct
     ecx = memory<u32>(esi + 4);
     { const u32 result = u32(ecx); zero = result == 0; }
     eax = arg3;
@@ -501,7 +501,7 @@ at90EE63:
     word184 = 0x14u;
     word14 = eax;
     if (!zero) goto at90EED6;
-    ecx = 0xF899A0u;
+    ecx = game::exe::var::data::data_F899A0;
 at90EED6:
     edx = entry - 0x120;
     ecx = ecx;
@@ -511,13 +511,13 @@ at90EEE0:
     ecx += 1;
     edx += 1;
     if (u8(eax) != 0) goto at90EEE0;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + ebp * 4 + 0x18CC);
     word1C4 = ecx;
     ecx = entry - 0x19C;
     word1C8 = ecx;
     ecx = eax + 0x1EF0;
-    enter(c, entry - 0x1C8, 0x772AF0u, 0x90EF0Bu);  // Session_SendToRemotePlayer
+    enter(c, entry - 0x1C8, game::exe::fn::network::BSP_Session_SendToRemotePlayer, game::exe::fn::mission::grantAward + 0x12B);  // Session_SendToRemotePlayer
     word4 = 0xFFFFFFFFu;
     part<u8>(word1B0, 3) = u8(0);
     goto at90EFA4;
@@ -532,30 +532,30 @@ at90EF27:
     word1C8 = eax;
     ecx = edi;
     word1A8 = edx;
-    enter(c, entry - 0x1C8, 0x4C8B80u, 0x90EF46u);
+    enter(c, entry - 0x1C8, game::exe::fn::shared::fn_4C8B80, game::exe::fn::mission::grantAward + 0x166);
     ebp = eax;
     eax = memory<u32>(ebp);
     if (eax == 0) goto at90EF53;
     if (eax == edi) goto at90EF58;
 at90EF53:
-    enter(c, entry - 0x1C0, 0xBF6713u, 0x90EF58u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x1C0, game::exe::fn::crt::invalidParameter, game::exe::fn::mission::grantAward + 0x178);  // LIBCRT_unmatched_00bf6713
 at90EF58:
     ecx = word1A8;
     if (memory<u32>(ebp + 4) != ecx) goto at90EFB7;
     ecx = (entry - 0x1C8);
     word1AC = (entry - 0x1C8);
     word1CC = esi;
-    enter(c, entry - 0x1CC, 0x426060u, 0x90EF70u);  // NativeString_CopyConstruct
+    enter(c, entry - 0x1CC, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::mission::grantAward + 0x190);  // NativeString_CopyConstruct
     ecx = ebx;
-    enter(c, entry - 0x1C8, 0x90C000u, 0x90EF77u);  // ScoreTable_IsBadgeEarned
+    enter(c, entry - 0x1C8, game::exe::fn::other::BSP_ScoreTable_IsBadgeEarned, game::exe::fn::mission::grantAward + 0x197);  // ScoreTable_IsBadgeEarned
     if (u8(eax) == 0) goto at90EF9D;
     ecx = (entry - 0x1C8);
     word1AC = (entry - 0x1C8);
     word1CC = esi;
-    enter(c, entry - 0x1CC, 0x426060u, 0x90EF8Au);  // NativeString_CopyConstruct
-    edx = memory<u32>(0xE198C4u);
+    enter(c, entry - 0x1CC, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::mission::grantAward + 0x1AA);  // NativeString_CopyConstruct
+    edx = memory<u32>(game::exe::var::view);
     ecx = memory<u32>(edx + 0x40);
-    enter(c, entry - 0x1C8, 0x648AB0u, 0x90EF98u);  // InGameHudRootScreen_QueueAwardTicker
+    enter(c, entry - 0x1C8, game::exe::fn::hud::BSP_InGameHudRootScreen_QueueAwardTicker, game::exe::fn::mission::grantAward + 0x1B8);  // InGameHudRootScreen_QueueAwardTicker
     part<u8>(word1B0, 3) = u8(0);
 at90EF9D:
     ebp = arg1;
@@ -572,7 +572,7 @@ at90EFC5:
     eax = eax * 0x284u;
     word1C4 = esi;
     ecx = eax + ebx + 0x70;
-    enter(c, entry - 0x1C4, 0x5070C0u, 0x90EFD7u);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, entry - 0x1C4, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::mission::grantAward + 0x1F7);  // STL_CaseInsensitiveStringIntMap_Index
     edi = memory<u32>(eax);
     edi += arg3;
 at90EFE0:
@@ -580,7 +580,7 @@ at90EFE0:
     ebp = ebx + ebp + 0x70;
     word1C4 = esi;
     ecx = ebp;
-    enter(c, entry - 0x1C4, 0x5070C0u, 0x90EFF2u);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, entry - 0x1C4, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::mission::grantAward + 0x212);  // STL_CaseInsensitiveStringIntMap_Index
     { const u8 left = part<u8>(word1B0, 3), right = 0, result = u8(left - right); zero = result == 0; }
     memory<u32>(eax) = edi;
     if (zero) goto at90F0C5;
@@ -594,7 +594,7 @@ at90EFE0:
     word1CC = 1;
     word1D0 = ecx;
     ecx = edi;
-    enter(c, entry - 0x1D0, 0x41DD40u, 0x90F025u);  // NativeString_Resize
+    enter(c, entry - 0x1D0, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::mission::grantAward + 0x245);  // NativeString_Resize
     if (memory<u32>(esi) == 0) goto at90F03D;
     edx = memory<u32>(edi);
     eax = memory<u32>(esi + 4);
@@ -602,44 +602,44 @@ at90EFE0:
     word1CC = edx;
     word1D0 = eax;
     word1D4 = ecx;
-    enter(c, entry - 0x1D4, 0xBF7680u, 0x90F03Au);  // _memcpy
+    enter(c, entry - 0x1D4, game::exe::fn::other::memcpy, game::exe::fn::mission::grantAward + 0x25A);  // _memcpy
 at90F03D:
     ecx = ebx;
-    enter(c, entry - 0x1C8, 0x90C000u, 0x90F044u);  // ScoreTable_IsBadgeEarned
+    enter(c, entry - 0x1C8, game::exe::fn::other::BSP_ScoreTable_IsBadgeEarned, game::exe::fn::mission::grantAward + 0x264);  // ScoreTable_IsBadgeEarned
     if (u8(eax) != 0) goto at90F0C5;
-    edx = memory<u32>(0xE188A8u);
+    edx = memory<u32>(game::exe::var::theGame);
     eax = arg1;
     if (eax != memory<u32>(edx + 0x18EC)) goto at90F0C5;
     word1C4 = 0;
-    word1C8 = 0xCEF15Cu;  // "RANK"
+    word1C8 = game::exe::var::text::RANK;  // "RANK"
     ecx = esi;
-    enter(c, entry - 0x1C8, 0x553C80u, 0x90F06Bu);  // NativeString_HasPrefixAt
+    enter(c, entry - 0x1C8, game::exe::fn::other::BSP_NativeString_HasPrefixAt, game::exe::fn::mission::grantAward + 0x28B);  // NativeString_HasPrefixAt
     if (u8(eax) == 0) goto at90F074;
     if (memory<u32>(esi) < 6) goto at90F0C5;
 at90F074:
     word1C4 = 0;
-    word1C8 = 0xD18794u;  // "Counter"
+    word1C8 = game::exe::var::text::Counter;  // "Counter"
     ecx = esi;
-    enter(c, entry - 0x1C8, 0x553C80u, 0x90F082u);  // NativeString_HasPrefixAt
+    enter(c, entry - 0x1C8, game::exe::fn::other::BSP_NativeString_HasPrefixAt, game::exe::fn::mission::grantAward + 0x2A2);  // NativeString_HasPrefixAt
     if (u8(eax) != 0) goto at90F0C5;
-    ecx = memory<u32>(0xE19900u);
+    ecx = memory<u32>(game::exe::var::mission::awards);
     word1C4 = esi;
-    enter(c, entry - 0x1C4, 0x6B8DA0u, 0x90F092u);  // AwardRegistry_GetAchievementId
+    enter(c, entry - 0x1C4, game::exe::fn::other::BSP_AwardRegistry_GetAchievementId, game::exe::fn::mission::grantAward + 0x2B2);  // AwardRegistry_GetAchievementId
     ecx = eax - 1;
     if (ecx > 0x62u) goto at90F0C5;
-    ecx = memory<u32>(0xF8ABE8u);
+    ecx = memory<u32>(game::exe::var::users);
     word1C4 = eax;
-    enter(c, entry - 0x1C4, 0xA410A0u, 0x90F0A6u);  // OnlineAwards_GrantIfSessionActive
-    edi = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x1C4, game::exe::fn::network::BSP_OnlineAwards_GrantIfSessionActive, game::exe::fn::mission::grantAward + 0x2C6);  // OnlineAwards_GrantIfSessionActive
+    edi = memory<u32>(game::exe::var::theGame);
     word1C4 = esi;
     ecx = ebp;
     edi += 0x650u;
-    enter(c, entry - 0x1C4, 0x5070C0u, 0x90F0BAu);  // STL_CaseInsensitiveStringIntMap_Index
+    enter(c, entry - 0x1C4, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, game::exe::fn::mission::grantAward + 0x2DA);  // STL_CaseInsensitiveStringIntMap_Index
     edx = memory<u32>(eax);
     word1C4 = edx;
     word1C8 = esi;
     ecx = edi;
-    enter(c, entry - 0x1C8, 0x7FBE20u, 0x90F0C5u);  // AwardTracker_RecordAtLeast
+    enter(c, entry - 0x1C8, game::exe::fn::other::BSP_AwardTracker_RecordAtLeast, game::exe::fn::mission::grantAward + 0x2E5);  // AwardTracker_RecordAtLeast
 at90F0C5:
     ecx = wordC;
     edi = word1C0;
@@ -703,18 +703,18 @@ Object_25* function_9102D0(s32 arg1, s32 arg2, s32 arg3, Object_24* object, s32 
 void enter_8D6C00(Cpu& c) { enterPrivate(c, 1, [&] { return Settings_SaveToProfile(incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x8D6C00, "auto_menu", "Settings_SaveToProfile", enter_8D6C00},
-    {0x8D7710, "auto_menu", "GameSettings_Construct", GAME_MEMBER(GameSettings_Construct)},
-    {0x8DA180, "auto_menu", "function_8DA180", GAME_MEMBER(function_8DA180)},
-    {0x8DD240, "auto_menu", "function_8DD240", GAME_MEMBER(function_8DD240)},
-    {0x8F0E20, "auto_menu", "SceneProperty_GetValueText", GAME_MEMBER(SceneProperty_GetValueText)},
-    {0x8F4820, "auto_menu", "function_8F4820", GAME_MEMBER(function_8F4820)},
-    {0x8F4B00, "auto_menu", "function_8F4B00", GAME_MEMBER(function_8F4B00)},
-    {0x9052E0, "auto_menu", "ScoreRecord_AddField18", GAME_MEMBER(ScoreRecord_AddField18)},
-    {0x90C000, "auto_menu", "ScoreTable_IsBadgeEarned", GAME_STDCALL(ScoreTable_IsBadgeEarned)},
-    {0x90EDE0, "auto_menu", "MissionScoring_GrantAward", enter_90EDE0},
-    {0x90F860, "auto_menu", "MissionScoring_CaptureAwards", GAME_MEMBER(MissionScoring_CaptureAwards)},
-    {0x9102D0, "auto_menu", "function_9102D0", GAME_STDCALL(function_9102D0)},
+    {s32(game::exe::fn::settings::save), "auto_menu", "Settings_SaveToProfile", enter_8D6C00},
+    {EXE_ROW(fn::other::BSP_GameSettings_Construct), "auto_menu", "GameSettings_Construct", GAME_MEMBER(GameSettings_Construct)},
+    {EXE_ROW(fn::menu::fn_8DA180), "auto_menu", "function_8DA180", GAME_MEMBER(function_8DA180)},
+    {EXE_ROW(fn::hud::targetOrder), "auto_menu", "function_8DD240", GAME_MEMBER(function_8DD240)},
+    {EXE_ROW(fn::hud::BSP_SceneProperty_GetValueText), "auto_menu", "SceneProperty_GetValueText", GAME_MEMBER(SceneProperty_GetValueText)},
+    {EXE_ROW(fn::menu::function_8F4820), "auto_menu", "function_8F4820", GAME_MEMBER(function_8F4820)},
+    {EXE_ROW(fn::menu::fn_8F4B00), "auto_menu", "function_8F4B00", GAME_MEMBER(function_8F4B00)},
+    {EXE_ROW(fn::other::BSP_ScoreRecord_AddField18), "auto_menu", "ScoreRecord_AddField18", GAME_MEMBER(ScoreRecord_AddField18)},
+    {EXE_ROW(fn::other::BSP_ScoreTable_IsBadgeEarned), "auto_menu", "ScoreTable_IsBadgeEarned", GAME_STDCALL(ScoreTable_IsBadgeEarned)},
+    {s32(game::exe::fn::mission::grantAward), "auto_menu", "MissionScoring_GrantAward", enter_90EDE0},
+    {EXE_ROW(fn::script::BSP_MissionScoring_CaptureAwards), "auto_menu", "MissionScoring_CaptureAwards", GAME_MEMBER(MissionScoring_CaptureAwards)},
+    {EXE_ROW(fn::menu::function_9102D0), "auto_menu", "function_9102D0", GAME_STDCALL(function_9102D0)},
 };
 extern "C" const x32::Fn k3a_008D7710 = GAME_MEMBER(GameSettings_Construct); extern "C" void k3_008D7710(x32::Cpu& c) { k3a_008D7710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F4B00 = GAME_MEMBER(function_8F4B00); extern "C" void k3_008F4B00(x32::Cpu& c) { k3a_008F4B00(c); }   // K3 direct target

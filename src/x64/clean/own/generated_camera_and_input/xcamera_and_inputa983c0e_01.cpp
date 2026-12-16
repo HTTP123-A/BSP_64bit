@@ -243,7 +243,7 @@ void JoystickInputDevice_Destroy(JoystickInputDevice* self) {
 char* JoystickInputDevice_ProductName_Provisional(JoystickInputDevice* self) {
     auto* characters = self->productName.characters.get();
     if (characters) return characters;
-    return pointer<char>(0xF8BC03);
+    return pointer<char>(game::exe::var::data::data_F8BC03);
 }
 
 // A992F0
@@ -429,18 +429,18 @@ s32 JoystickInputDevice_DescribeObject(JoystickInputDevice* self, Object_13* obj
 }
 
 x32::Rep rows[] = {
-    {0xA983C0, "auto_camera_and_input", "InputBackend_EnumerateDevices_Provisional", GAME_MEMBER(InputBackend_EnumerateDevices_Provisional)},
-    {0xA98400, "auto_camera_and_input", "JoystickInputDevice_ResetFeedback", GAME_MEMBER(JoystickInputDevice_ResetFeedback)},
-    {0xA98750, "auto_camera_and_input", "JoystickInputDevice_QueryRelative", GAME_MEMBER(JoystickInputDevice_QueryRelative)},
-    {0xA98940, "auto_camera_and_input", "JoystickInputDevice_BindingValue", GAME_MEMBER(JoystickInputDevice_BindingValue)},
-    {0xA98B90, "auto_camera_and_input", "JoystickInputDevice_CountObjectsCallbackA", GAME_STDCALL(JoystickInputDevice_CountObjectsCallbackA)},
-    {0xA98BB0, "auto_camera_and_input", "JoystickInputDevice_SetRelativeBinding", GAME_MEMBER(JoystickInputDevice_SetRelativeBinding)},
-    {0xA98BD0, "auto_camera_and_input", "JoystickInputDevice_QueryDown", GAME_MEMBER(JoystickInputDevice_QueryDown)},
-    {0xA98C50, "auto_camera_and_input", "JoystickInputDevice_QueryValue", GAME_MEMBER(JoystickInputDevice_QueryValue)},
-    {0xA98CC0, "auto_camera_and_input", "GamepadForce_SetJoystickOutput", GAME_MEMBER(GamepadForce_SetJoystickOutput)},
-    {0xA991F0, "auto_camera_and_input", "JoystickInputDevice_Destroy", GAME_MEMBER(JoystickInputDevice_Destroy)},
-    {0xA992E0, "auto_camera_and_input", "JoystickInputDevice_ProductName_Provisional", GAME_MEMBER(JoystickInputDevice_ProductName_Provisional)},
-    {0xA992F0, "auto_camera_and_input", "JoystickInputDevice_DescribeObject", GAME_MEMBER(JoystickInputDevice_DescribeObject)},
+    {EXE_ROW(fn::camera_and_input::InputBackend_EnumerateDevices_Provisional), "auto_camera_and_input", "InputBackend_EnumerateDevices_Provisional", GAME_MEMBER(InputBackend_EnumerateDevices_Provisional)},
+    {EXE_ROW(fn::camera_and_input::JoystickInputDevice_ResetFeedback), "auto_camera_and_input", "JoystickInputDevice_ResetFeedback", GAME_MEMBER(JoystickInputDevice_ResetFeedback)},
+    {EXE_ROW(fn::camera_and_input::JoystickInputDevice_QueryRelative), "auto_camera_and_input", "JoystickInputDevice_QueryRelative", GAME_MEMBER(JoystickInputDevice_QueryRelative)},
+    {EXE_ROW(fn::camera::BSP_JoystickInputDevice_BindingValue), "auto_camera_and_input", "JoystickInputDevice_BindingValue", GAME_MEMBER(JoystickInputDevice_BindingValue)},
+    {EXE_ROW(fn::camera::BSP_JoystickInputDevice_CountObjectsCallbackA), "auto_camera_and_input", "JoystickInputDevice_CountObjectsCallbackA", GAME_STDCALL(JoystickInputDevice_CountObjectsCallbackA)},
+    {EXE_ROW(fn::camera_and_input::JoystickInputDevice_SetRelativeBinding), "auto_camera_and_input", "JoystickInputDevice_SetRelativeBinding", GAME_MEMBER(JoystickInputDevice_SetRelativeBinding)},
+    {EXE_ROW(fn::camera_and_input::JoystickInputDevice_QueryDown), "auto_camera_and_input", "JoystickInputDevice_QueryDown", GAME_MEMBER(JoystickInputDevice_QueryDown)},
+    {EXE_ROW(fn::camera_and_input::JoystickInputDevice_QueryValue), "auto_camera_and_input", "JoystickInputDevice_QueryValue", GAME_MEMBER(JoystickInputDevice_QueryValue)},
+    {EXE_ROW(fn::camera_and_input::GamepadForce_SetJoystickOutput), "auto_camera_and_input", "GamepadForce_SetJoystickOutput", GAME_MEMBER(GamepadForce_SetJoystickOutput)},
+    {EXE_ROW(fn::camera_and_input::JoystickInputDevice_Destroy), "auto_camera_and_input", "JoystickInputDevice_Destroy", GAME_MEMBER(JoystickInputDevice_Destroy)},
+    {EXE_ROW(fn::camera_and_input::JoystickInputDevice_ProductName_Provisional), "auto_camera_and_input", "JoystickInputDevice_ProductName_Provisional", GAME_MEMBER(JoystickInputDevice_ProductName_Provisional)},
+    {EXE_ROW(fn::camera::BSP_JoystickInputDevice_DescribeObject), "auto_camera_and_input", "JoystickInputDevice_DescribeObject", GAME_MEMBER(JoystickInputDevice_DescribeObject)},
 };
 extern "C" const x32::Fn k3a_00A992F0 = GAME_MEMBER(JoystickInputDevice_DescribeObject); extern "C" void k3_00A992F0(x32::Cpu& c) { k3a_00A992F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A98940 = GAME_MEMBER(JoystickInputDevice_BindingValue); extern "C" void k3_00A98940(x32::Cpu& c) { k3a_00A98940(c); }   // K3 direct target

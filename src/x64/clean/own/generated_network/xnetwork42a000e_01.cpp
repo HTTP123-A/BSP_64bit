@@ -16,7 +16,7 @@ void function_42A000() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -165,18 +165,18 @@ void SessionMessageE1_Destruct(SessionMessageE1* self) {
 }
 
 x32::Rep rows[] = {
-    {0x42A000, "auto_network", "function_42A000", GAME_STDCALL(function_42A000)},
-    {0x449910, "auto_network", "SessionMessageRoot_ScalarDelete", GAME_MEMBER(SessionMessageRoot_ScalarDelete)},
-    {0x449940, "auto_network", "SessionMessage_WriteType", GAME_MEMBER(SessionMessage_WriteType)},
-    {0x449960, "auto_network", "SessionMessage_ReadType", GAME_MEMBER(SessionMessage_ReadType)},
-    {0x449980, "auto_network", "SessionMessage_ConstructModeOne", GAME_MEMBER(SessionMessage_ConstructModeOne)},
-    {0x4499A0, "auto_network", "SessionMessage_TypeEquals", GAME_MEMBER(SessionMessage_TypeEquals)},
-    {0x4499E0, "auto_network", "SessionMessageModeOne_ScalarDelete", GAME_MEMBER(SessionMessageModeOne_ScalarDelete)},
-    {0x449A70, "auto_network", "SessionMessageE1_WriteBody", GAME_MEMBER(SessionMessageE1_WriteBody)},
-    {0x449AB0, "auto_network", "SessionMessageE1_ReadBody", GAME_MEMBER(SessionMessageE1_ReadBody)},
-    {0x44C970, "auto_network", "SessionMessageE1_Construct", GAME_MEMBER(SessionMessageE1_Construct)},
-    {0x44CCD0, "auto_network", "SessionMessageE1_TypeEquals", GAME_STDCALL(SessionMessageE1_TypeEquals)},
-    {0x44CCE0, "auto_network", "SessionMessageE1_Destruct", GAME_MEMBER(SessionMessageE1_Destruct)},
+    {EXE_ROW(fn::network::fn_42A000), "auto_network", "function_42A000", GAME_STDCALL(function_42A000)},
+    {EXE_ROW(fn::network::SessionMessageRoot_ScalarDelete), "auto_network", "SessionMessageRoot_ScalarDelete", GAME_MEMBER(SessionMessageRoot_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessage_WriteType), "auto_network", "SessionMessage_WriteType", GAME_MEMBER(SessionMessage_WriteType)},
+    {EXE_ROW(fn::network::SessionMessage_ReadType), "auto_network", "SessionMessage_ReadType", GAME_MEMBER(SessionMessage_ReadType)},
+    {EXE_ROW(fn::network::SessionMessage_ConstructModeOne), "auto_network", "SessionMessage_ConstructModeOne", GAME_MEMBER(SessionMessage_ConstructModeOne)},
+    {EXE_ROW(fn::network::SessionMessage_TypeEquals), "auto_network", "SessionMessage_TypeEquals", GAME_MEMBER(SessionMessage_TypeEquals)},
+    {EXE_ROW(fn::network::SessionMessageModeOne_ScalarDelete), "auto_network", "SessionMessageModeOne_ScalarDelete", GAME_MEMBER(SessionMessageModeOne_ScalarDelete)},
+    {EXE_ROW(fn::network::SessionMessageE1_WriteBody), "auto_network", "SessionMessageE1_WriteBody", GAME_MEMBER(SessionMessageE1_WriteBody)},
+    {EXE_ROW(fn::network::SessionMessageE1_ReadBody), "auto_network", "SessionMessageE1_ReadBody", GAME_MEMBER(SessionMessageE1_ReadBody)},
+    {EXE_ROW(fn::network::SessionMessageE1_Construct), "auto_network", "SessionMessageE1_Construct", GAME_MEMBER(SessionMessageE1_Construct)},
+    {EXE_ROW(fn::network::SessionMessageE1_TypeEquals), "auto_network", "SessionMessageE1_TypeEquals", GAME_STDCALL(SessionMessageE1_TypeEquals)},
+    {EXE_ROW(fn::network::SessionMessageE1_Destruct), "auto_network", "SessionMessageE1_Destruct", GAME_MEMBER(SessionMessageE1_Destruct)},
 };
 extern "C" const x32::Fn k3a_0042A000 = GAME_STDCALL(function_42A000); extern "C" void k3_0042A000(x32::Cpu& c) { k3a_0042A000(c); }   // K3 direct target
 const bool installed = install(rows);

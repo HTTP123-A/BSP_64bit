@@ -80,12 +80,12 @@ Object_8* function_9790D0(Object_7* self, Object_8* outIter, u16* keyU16Ptr) {
 }
 
 x32::Rep rows[] = {
-    {0x972A20, "auto_script", "ZoneSubscription_Load", GAME_MEMBER(ZoneSubscription_Load)},
-    {0x972C60, "auto_script", "StockSubscription_Load", GAME_MEMBER(StockSubscription_Load)},
-    {0x972D70, "auto_script", "GenerateSubscription_Load", GAME_MEMBER(GenerateSubscription_Load)},
-    {0x972DF0, "auto_script", "PlayerSubscription_Load", GAME_MEMBER(PlayerSubscription_Load)},
-    {0x972E70, "auto_script", "ChatSubscription_Load", GAME_MEMBER(ChatSubscription_Load)},
-    {0x9790D0, "auto_script", "function_9790D0", GAME_MEMBER(function_9790D0)},
+    {EXE_ROW(fn::script::ZoneSubscription_Load), "auto_script", "ZoneSubscription_Load", GAME_MEMBER(ZoneSubscription_Load)},
+    {EXE_ROW(fn::script::StockSubscription_Load), "auto_script", "StockSubscription_Load", GAME_MEMBER(StockSubscription_Load)},
+    {EXE_ROW(fn::script::GenerateSubscription_Load), "auto_script", "GenerateSubscription_Load", GAME_MEMBER(GenerateSubscription_Load)},
+    {EXE_ROW(fn::script::PlayerSubscription_Load), "auto_script", "PlayerSubscription_Load", GAME_MEMBER(PlayerSubscription_Load)},
+    {EXE_ROW(fn::script::ChatSubscription_Load), "auto_script", "ChatSubscription_Load", GAME_MEMBER(ChatSubscription_Load)},
+    {EXE_ROW(fn::script::function_9790D0), "auto_script", "function_9790D0", GAME_MEMBER(function_9790D0)},
 };
 const bool installed = install(rows);
 }  // namespace

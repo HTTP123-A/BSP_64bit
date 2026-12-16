@@ -31,8 +31,8 @@ bool UnitPartCollisionShape_TraceSegment(UnitPartCollisionShape* self, s32 arg1,
 }
 
 x32::Rep rows[] = {
-    {0x723840, "auto_ships", "UnitPartCollision_WalkAllSegments", GAME_MEMBER(UnitPartCollision_WalkAllSegments)},
-    {0x724510, "auto_ships", "UnitPartCollisionShape_TraceSegment", GAME_MEMBER(UnitPartCollisionShape_TraceSegment)},
+    {EXE_ROW(fn::physics::meetAll), "auto_ships", "UnitPartCollision_WalkAllSegments", GAME_MEMBER(UnitPartCollision_WalkAllSegments)},
+    {EXE_ROW(fn::ships::UnitPartCollisionShape_TraceSegment), "auto_ships", "UnitPartCollisionShape_TraceSegment", GAME_MEMBER(UnitPartCollisionShape_TraceSegment)},
 };
 const bool installed = install(rows);
 }  // namespace

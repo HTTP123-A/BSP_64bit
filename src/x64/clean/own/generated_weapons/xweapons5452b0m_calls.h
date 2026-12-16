@@ -5,16 +5,16 @@
 #include "xweapons5452b0m_types.h"
 
 namespace game::xweapons5452b0m {
-constexpr u32 kText_FE_multi_createdroprate = 0xCEED10;   // "FE.multi_createdroprate"
-constexpr u32 kText_FE_multi_createrankmax = 0xCEED28;   // "FE.multi_createrankmax"
-constexpr u32 kText_FE_multi_createrankmin = 0xCEED44;   // "FE.multi_createrankmin"
-inline Ref<Object_7>& g_F8A2FC = global<Ref<Object_7>>(0xF8A2FC);
+constexpr u32 kText_FE_multi_createdroprate = game::exe::var::text::FE_multi_createdroprate;   // "FE.multi_createdroprate"
+constexpr u32 kText_FE_multi_createrankmax = game::exe::var::text::FE_multi_createrankmax;   // "FE.multi_createrankmax"
+constexpr u32 kText_FE_multi_createrankmin = game::exe::var::text::FE_multi_createrankmin;   // "FE.multi_createrankmin"
+inline Ref<Object_7>& g_F8A2FC = global<Ref<Object_7>>(game::exe::var::networkSession);
 namespace exe {
-inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(0xAA6750, self, {a1}); }
-inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(0xAA8240, self, {a1}); }
-inline GuiWidget* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiWidget*>(0xAAB4C0, self, {a1}); }
-inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABBE50, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 CameraMover_OrbitTargetFromYaw(Word self, Word a1) { return call<s32>(0x42C940, self, {a1}); }
-inline s32 GuiScroller_SetScrollRange(Word self, Word a1) { return callVia<s32>(k3_006834A0, 0x6834A0, self, {a1}); }
+inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(game::exe::fn::widget::place, self, {a1}); }
+inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setPlace, self, {a1}); }
+inline GuiWidget* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiWidget*>(game::exe::fn::widget::clone, self, {a1}); }
+inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setText, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 CameraMover_OrbitTargetFromYaw(Word self, Word a1) { return call<s32>(game::exe::fn::weaponGroups::turnCamera, self, {a1}); }
+inline s32 GuiScroller_SetScrollRange(Word self, Word a1) { return callVia<s32>(k3_006834A0, game::exe::fn::hud::BSP_GuiScroller_SetScrollRange, self, {a1}); }
 }
 }

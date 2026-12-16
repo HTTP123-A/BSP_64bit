@@ -4,11 +4,11 @@
 #include "xsharedcd8a30_lc4_types.h"
 
 namespace game::xsharedcd8a30_lc4 {
-constexpr u32 kFunction_CE1020 = 0xCE1020;
-constexpr u32 kFunction_RandomState_ConstructDefault = 0xBD2E00;
-constexpr u32 kFunction_TaggedLeaf_NoOp = 0xB94B20;
+constexpr u32 kFunction_CE1020 = game::exe::fn::shared::fn_CE1020;
+constexpr u32 kFunction_RandomState_ConstructDefault = game::exe::fn::other::BSP_RandomState_ConstructDefault;
+constexpr u32 kFunction_TaggedLeaf_NoOp = game::exe::fn::other::BSP_TaggedLeaf_NoOp_00b94b20;
 namespace exe {
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xBF7CD1, 0, {a1, a2, a3, a4, a5}); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
+inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 }
 }

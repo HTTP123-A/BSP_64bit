@@ -164,7 +164,7 @@ s32 read_TailGunnerBot_parameters(RobotConfig* self, LuaObject* luaObject, s32 a
     LuaObject& luaObject2 = luaObject2_.part;
     auto* byName = exe::LuaObject_GetByName(luaObject, &luaObject2, kText_AimPeriodMin);
     auto* object = as<Object_13>(advance(self, arg2 * 36));
-    object->field_10 = exe::LuaReference_GetFloatOrDefault(byName, 0x3e4ccccd);
+    object->field_10 = exe::LuaReference_GetFloatOrDefault(byName, s32(floatBits(0.2f)));
     exe::LuaObject_Destruct(&luaObject2, 0);
     object->field_14 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_AimPeriodMax), 0.5f);
     exe::LuaObject_Destruct(&luaObject2, 0);
@@ -203,18 +203,18 @@ bool validate_TailGunnerBot_parameters(RobotConfig* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8FBCE0, "auto_ai", "GunBot_IdleRestTimer", GAME_MEMBER(GunBot_IdleRestTimer)},
-    {0x8FBDC0, "auto_ai", "GunBot_AttachLeadClass", GAME_MEMBER(GunBot_AttachLeadClass)},
-    {0x8FBE00, "auto_ai", "AAGunnerBot_AcceptsTarget", GAME_MEMBER(AAGunnerBot_AcceptsTarget)},
-    {0x8FBEC0, "auto_ai", "GunBot_AttachTurretClass", GAME_MEMBER(GunBot_AttachTurretClass)},
-    {0x8FBEF0, "auto_ai", "GunBot_SetSkillTurretClass", GAME_MEMBER(GunBot_SetSkillTurretClass)},
-    {0x8FBF70, "auto_ai", "GunBot_AcceptsTargetTurretClass", GAME_MEMBER(GunBot_AcceptsTargetTurretClass)},
-    {0x8FC060, "auto_ai", "GunBot_AttachDepthChargeClass", GAME_MEMBER(GunBot_AttachDepthChargeClass)},
-    {0x8FC5A0, "auto_ai", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {0x8FC6D0, "auto_ai", "read_AAFlakBot_parameters", GAME_MEMBER(read_AAFlakBot_parameters)},
-    {0x8FC930, "auto_ai", "validate_AAFlakBot_parameters", GAME_MEMBER(validate_AAFlakBot_parameters)},
-    {0x8FCA10, "auto_ai", "read_TailGunnerBot_parameters", GAME_MEMBER(read_TailGunnerBot_parameters)},
-    {0x8FCCA0, "auto_ai", "validate_TailGunnerBot_parameters", GAME_MEMBER(validate_TailGunnerBot_parameters)},
+    {EXE_ROW(fn::crew::rest), "auto_ai", "GunBot_IdleRestTimer", GAME_MEMBER(GunBot_IdleRestTimer)},
+    {EXE_ROW(fn::ai::GunBot_AttachLeadClass), "auto_ai", "GunBot_AttachLeadClass", GAME_MEMBER(GunBot_AttachLeadClass)},
+    {EXE_ROW(fn::ai::AAGunnerBot_AcceptsTarget), "auto_ai", "AAGunnerBot_AcceptsTarget", GAME_MEMBER(AAGunnerBot_AcceptsTarget)},
+    {EXE_ROW(fn::ai::GunBot_AttachTurretClass), "auto_ai", "GunBot_AttachTurretClass", GAME_MEMBER(GunBot_AttachTurretClass)},
+    {EXE_ROW(fn::ai::GunBot_SetSkillTurretClass), "auto_ai", "GunBot_SetSkillTurretClass", GAME_MEMBER(GunBot_SetSkillTurretClass)},
+    {EXE_ROW(fn::ai::GunBot_AcceptsTargetTurretClass), "auto_ai", "GunBot_AcceptsTargetTurretClass", GAME_MEMBER(GunBot_AcceptsTargetTurretClass)},
+    {EXE_ROW(fn::ai::GunBot_AttachDepthChargeClass), "auto_ai", "GunBot_AttachDepthChargeClass", GAME_MEMBER(GunBot_AttachDepthChargeClass)},
+    {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_8FC5A0), "auto_ai", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::ai::read_AAFlakBot_parameters), "auto_ai", "read_AAFlakBot_parameters", GAME_MEMBER(read_AAFlakBot_parameters)},
+    {EXE_ROW(fn::ai::validate_AAFlakBot_parameters), "auto_ai", "validate_AAFlakBot_parameters", GAME_MEMBER(validate_AAFlakBot_parameters)},
+    {EXE_ROW(fn::ai::read_TailGunnerBot_parameters), "auto_ai", "read_TailGunnerBot_parameters", GAME_MEMBER(read_TailGunnerBot_parameters)},
+    {EXE_ROW(fn::ai::validate_TailGunnerBot_parameters), "auto_ai", "validate_TailGunnerBot_parameters", GAME_MEMBER(validate_TailGunnerBot_parameters)},
 };
 extern "C" const x32::Fn k3a_008FBCE0 = GAME_MEMBER(GunBot_IdleRestTimer); extern "C" void k3_008FBCE0(x32::Cpu& c) { k3a_008FBCE0(c); }   // K3 direct target
 const bool installed = install(rows);

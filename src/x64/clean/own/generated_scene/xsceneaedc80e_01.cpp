@@ -153,17 +153,17 @@ void WorldParameterTable_SetString(WorldParameterTable* self, s32 arg1, s32 arg2
 }
 
 x32::Rep rows[] = {
-    {0xAEDC80, "auto_scene", "function_AEDC80", GAME_MEMBER(function_AEDC80)},
-    {0xAF0950, "auto_scene", "FoliageGroupManager_RegisterWeakModel", GAME_MEMBER(FoliageGroupManager_RegisterWeakModel)},
-    {0xAF0AE0, "auto_scene", "FoliageGroupManager_UnregisterWeakModel", GAME_MEMBER(FoliageGroupManager_UnregisterWeakModel)},
-    {0xAF0B10, "auto_scene", "FoliageGroupManager_Ctor", GAME_MEMBER(FoliageGroupManager_Ctor)},
-    {0xAF0B90, "auto_scene", "FoliageGroupManager_Destroy", GAME_MEMBER(FoliageGroupManager_Destroy)},
-    {0xB01E20, "auto_scene", "SmartAreaEmitter_ProduceChildTransform", GAME_MEMBER(SmartAreaEmitter_ProduceChildTransform)},
-    {0xB1A3C0, "auto_scene", "NativeResourceRecordVector_Append", GAME_MEMBER(NativeResourceRecordVector_Append)},
-    {0xB1AD10, "auto_scene", "ResourceRegistry_AllocateNode", GAME_STDCALL(ResourceRegistry_AllocateNode)},
-    {0xB1B400, "auto_scene", "function_B1B400", GAME_MEMBER(function_B1B400)},
-    {0xB1B810, "auto_scene", "SamplerLoader_CreateFactoryResource", GAME_MEMBER(SamplerLoader_CreateFactoryResource)},
-    {0xB1B830, "auto_scene", "WorldParameterTable_SetString", GAME_MEMBER(WorldParameterTable_SetString)},
+    {EXE_ROW(fn::scene::function_AEDC80), "auto_scene", "function_AEDC80", GAME_MEMBER(function_AEDC80)},
+    {EXE_ROW(fn::models::BSP_FoliageGroupManager_RegisterWeakModel), "auto_scene", "FoliageGroupManager_RegisterWeakModel", GAME_MEMBER(FoliageGroupManager_RegisterWeakModel)},
+    {EXE_ROW(fn::effects::forgetModel), "auto_scene", "FoliageGroupManager_UnregisterWeakModel", GAME_MEMBER(FoliageGroupManager_UnregisterWeakModel)},
+    {EXE_ROW(fn::ocean::BSP_FoliageGroupManager_Ctor), "auto_scene", "FoliageGroupManager_Ctor", GAME_MEMBER(FoliageGroupManager_Ctor)},
+    {EXE_ROW(fn::scene::FoliageGroupManager_Destroy), "auto_scene", "FoliageGroupManager_Destroy", GAME_MEMBER(FoliageGroupManager_Destroy)},
+    {EXE_ROW(fn::scene::SmartAreaEmitter_ProduceChildTransform), "auto_scene", "SmartAreaEmitter_ProduceChildTransform", GAME_MEMBER(SmartAreaEmitter_ProduceChildTransform)},
+    {EXE_ROW(fn::scene::NativeResourceRecordVector_Append), "auto_scene", "NativeResourceRecordVector_Append", GAME_MEMBER(NativeResourceRecordVector_Append)},
+    {EXE_ROW(fn::scene::ResourceRegistry_AllocateNode), "auto_scene", "ResourceRegistry_AllocateNode", GAME_STDCALL(ResourceRegistry_AllocateNode)},
+    {EXE_ROW(fn::scene::function_B1B400), "auto_scene", "function_B1B400", GAME_MEMBER(function_B1B400)},
+    {EXE_ROW(fn::scene::SamplerLoader_CreateFactoryResource), "auto_scene", "SamplerLoader_CreateFactoryResource", GAME_MEMBER(SamplerLoader_CreateFactoryResource)},
+    {EXE_ROW(fn::other::BSP_WorldParameterTable_SetString), "auto_scene", "WorldParameterTable_SetString", GAME_MEMBER(WorldParameterTable_SetString)},
 };
 extern "C" const x32::Fn k3a_00AF0950 = GAME_MEMBER(FoliageGroupManager_RegisterWeakModel); extern "C" void k3_00AF0950(x32::Cpu& c) { k3a_00AF0950(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF0B10 = GAME_MEMBER(FoliageGroupManager_Ctor); extern "C" void k3_00AF0B10(x32::Cpu& c) { k3a_00AF0B10(c); }   // K3 direct target

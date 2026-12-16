@@ -5,41 +5,41 @@
 #include "xscript4d4270e_types.h"
 
 namespace game::xscript4d4270e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kText_FE_unitlib_nounlock = 0xCEB184;   // "FE.unitlib_nounlock"
-constexpr u32 kText_HeavyCruiser = 0xCEB14C;   // "HeavyCruiser"
-constexpr u32 kText_LVLAA = 0xCEDF70;   // "LVLAA"
-constexpr u32 kText_Name = 0xCE8ED0;   // "Name"
-constexpr u32 kText_Type = 0xCE4780;   // "Type"
-constexpr u32 kText_UnlockDLCMinimum = 0xCEB170;   // "UnlockDLCMinimum"
-constexpr u32 kText_VehicleClass = 0xCE5880;   // "VehicleClass"
-inline s32& g_E188A8 = global<s32>(0xE188A8);
-inline Ref<Object_9>& g_E188D8 = global<Ref<Object_9>>(0xE188D8);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kText_FE_unitlib_nounlock = game::exe::var::text::FE_unitlib_nounlock;   // "FE.unitlib_nounlock"
+constexpr u32 kText_HeavyCruiser = game::exe::var::text::HeavyCruiser;   // "HeavyCruiser"
+constexpr u32 kText_LVLAA = game::exe::var::text::LVLAA;   // "LVLAA"
+constexpr u32 kText_Name = game::exe::var::text::Name;   // "Name"
+constexpr u32 kText_Type = game::exe::var::planes::nameType;   // "Type"
+constexpr u32 kText_UnlockDLCMinimum = game::exe::var::text::UnlockDLCMinimum;   // "UnlockDLCMinimum"
+constexpr u32 kText_VehicleClass = game::exe::var::text::VehicleClass;   // "VehicleClass"
+inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
+inline Ref<Object_9>& g_E188D8 = global<Ref<Object_9>>(game::exe::var::playerObject);
 namespace exe {
-inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
-inline u8 LuaObject_IsNil(Word self) { return call<u8>(0xB65FB0, self); }
-inline u8 LuaObject_IsBoolean(Word self) { return call<u8>(0xB66000, self); }
-inline u8 LuaObject_GetBoolean(Word self) { return call<u8>(0xB66250, self); }
-inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline char* LuaObject_Assign(Word self, Word a1) { return call<char*>(0xB67690, self, {a1}); }
-inline char* LuaObject_Destruct(Word self, Word eax_) { return callWith<char*>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline char* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<char*>(0xB67720, self, {a1, a2}); }
-inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<char*>(0xB67800, self, {a1, a2}); }
-inline char* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<char*>(0xB67980, self, {a1}); }
-inline String* LuaObject_ConstructStringOrDefault(Word self, Word ebx_, Word a1, Word a2) { return callWith<String*>(0xB685C0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
-inline String* NativeString_Resize(Word self, Word a1, Word a2) { return call<String*>(0x41DD40, self, {a1, a2}); }
-inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
-inline ReferencePointerRange* function_4B8960(Word self) { return call<ReferencePointerRange*>(0x4B8960, self); }
-inline s32 TMPL_RefPtrRange_Fill(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004C32E0, 0x4C32E0, 0, {a1, a2, a3}); }
-inline ReferencePointerRange* function_4C94E0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<ReferencePointerRange*>(k3_004C94E0, 0x4C94E0, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_4CC5A0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CC5A0, 0x4CC5A0, 0, {a1, a2, a3}); }
-inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CC760, 0x4CC760, self, edx_, {a1, a2}); }
-inline ReferencePointerRange* function_4CED80(Word self, Word a1, Word a2, Word a3) { return call<ReferencePointerRange*>(0x4CED80, self, {a1, a2, a3}); }
-inline s32 function_4CF5B0() { return callVia<s32>(k3_004CF5B0, 0x4CF5B0, 0); }
-inline ReferencePointerRange* function_4D2810(Word self, Word a1, Word a2, Word a3) { return call<ReferencePointerRange*>(0x4D2810, self, {a1, a2, a3}); }
-inline AwardTracker* AwardTracker_GetSingleton(Word self) { return call<AwardTracker*>(0x4E1CA0, self); }
-inline s32 AwardTracker_TriggerHint(Word self, Word a1, Word a2) { return call<s32>(0x690FD0, self, {a1, a2}); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
+inline u8 LuaObject_IsNil(Word self) { return callVia<u8>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
+inline u8 LuaObject_IsBoolean(Word self) { return call<u8>(game::exe::fn::luaObject::isBoolean, self); }
+inline u8 LuaObject_GetBoolean(Word self) { return callVia<u8>(k3_00B66250, game::exe::fn::mission::yesNo, self); }
+inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
+inline char* LuaObject_Assign(Word self, Word a1) { return callVia<char*>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
+inline char* LuaObject_Destruct(Word self, Word eax_) { return callWith<char*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline char* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline char* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<char*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
+inline String* LuaObject_ConstructStringOrDefault(Word self, Word ebx_, Word a1, Word a2) { return callWith<String*>(game::exe::fn::script::BSP_LuaObject_ConstructStringOrDefault, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
+inline String* NativeString_Resize(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline ReferencePointerRange* function_4B8960(Word self) { return callVia<ReferencePointerRange*>(k3_004B8960, game::exe::fn::other::fn_4B8960, self); }
+inline s32 TMPL_RefPtrRange_Fill(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004C32E0, game::exe::fn::other::TMPL_RefPtrRange_Fill, 0, {a1, a2, a3}); }
+inline ReferencePointerRange* function_4C94E0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<ReferencePointerRange*>(k3_004C94E0, game::exe::fn::ships::fn_4C94E0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_4CC5A0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CC5A0, game::exe::fn::script::fn_4CC5A0, 0, {a1, a2, a3}); }
+inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CC760, game::exe::fn::other::BSP_ReferencePointerRange_Release, self, edx_, {a1, a2}); }
+inline ReferencePointerRange* function_4CED80(Word self, Word a1, Word a2, Word a3) { return callVia<ReferencePointerRange*>(k3_004CED80, game::exe::fn::other::fn_4CED80, self, {a1, a2, a3}); }
+inline s32 function_4CF5B0() { return callVia<s32>(k3_004CF5B0, game::exe::fn::ships::fn_4CF5B0, 0); }
+inline ReferencePointerRange* function_4D2810(Word self, Word a1, Word a2, Word a3) { return callVia<ReferencePointerRange*>(k3_004D2810, game::exe::fn::other::fn_4D2810, self, {a1, a2, a3}); }
+inline AwardTracker* AwardTracker_GetSingleton(Word self) { return call<AwardTracker*>(game::exe::fn::hud::awards, self); }
+inline s32 AwardTracker_TriggerHint(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::awardTracker::triggerHint, self, {a1, a2}); }
 }
 }

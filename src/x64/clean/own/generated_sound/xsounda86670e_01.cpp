@@ -40,8 +40,8 @@ void SoundStream_SelectRow(SoundStream* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0xA86670, "auto_sound", "SoundStream_SetRowGain", GAME_MEMBER(SoundStream_SetRowGain)},
-    {0xA86710, "auto_sound", "SoundStream_SelectRow", GAME_MEMBER(SoundStream_SelectRow)},
+    {EXE_ROW(fn::files::BSP_SoundStream_SetRowGain), "auto_sound", "SoundStream_SetRowGain", GAME_MEMBER(SoundStream_SetRowGain)},
+    {EXE_ROW(fn::files::BSP_SoundStream_SelectRow), "auto_sound", "SoundStream_SelectRow", GAME_MEMBER(SoundStream_SelectRow)},
 };
 extern "C" const x32::Fn k3a_00A86710 = GAME_MEMBER(SoundStream_SelectRow); extern "C" void k3_00A86710(x32::Cpu& c) { k3a_00A86710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A86670 = GAME_MEMBER(SoundStream_SetRowGain); extern "C" void k3_00A86670(x32::Cpu& c) { k3a_00A86670(c); }   // K3 direct target

@@ -7,27 +7,27 @@
 
 namespace slaw {
 using plaw::Cdecl; using plaw::M; using plaw::Read; using plaw::This; using plaw::u32; using plaw::u8; using plaw::VCall;
-constexpr u32 kShip = 0x937440, kDive = 0x936DC0, kFrozen = 0x937630, kWater = 0x9329C0;
+constexpr u32 kShip = ::game::exe::fn::ships::BSP_UnitController_ApplyShipForces, kDive = ::game::exe::fn::ships::BSP_SubmarineController_StepDepthPhysics, kFrozen = ::game::exe::fn::other::BSP_UnitController_ApplyFrozenForces, kWater = ::game::exe::fn::other::BSP_UnitController_ApplyHydroForces;
 // The four controllers of the exe and their force functions. By the vtable, not by what its only slot holds: [subai] puts its own function there.
 inline u32 ForceOf(u32 ctrl) {
     const u32 table = M<u32>(ctrl);
-    return table == 0xD19630 ? kWater : table == 0xD196EC ? kDive : table == 0xD196F0 ? kShip : table == 0xD196F4 ? kFrozen : M<u32>(table);
+    return table == ::game::exe::var::rdata::rdata_D19630 ? kWater : table == ::game::exe::var::rdata::slotDive ? kDive : table == ::game::exe::var::rdata::rdata_D196F0 ? kShip : table == ::game::exe::var::rdata::rdata_D196F4 ? kFrozen : M<u32>(table);
 }
 
 struct Heel { bool on, subFade; BspsHeelState* state; u32 unitType, step; };
 
-inline void GatherTuning(shk::Tuning& t) { Read(t.g, Cdecl<u32>(0x424C40) + 0x220); }       // patch, lagK, heel: once, GatherConstants
+inline void GatherTuning(shk::Tuning& t) { Read(t.g, Cdecl<u32>(::game::exe::fn::settings::get) + 0x220); }       // patch, lagK, heel: once, GatherConstants
 inline void GatherConstants(shk::Tuning& t) {                                               // our two exe patches, if they are in
     memset(&t.patch, 0, sizeof t.patch);
     const auto Jmp = [](u32 at, u32 to) { return M<u8>(at) == 0xE9 && at + 5 + M<u32>(at + 1) == to; };
-    if (Jmp(0x933AA7, 0xCE1220)) {
-        t.patch.heel = 1; Read(t.patch.heel_k, 0xCE1200, 20);
-        if (Jmp(0xCE135B, 0xCE19C0)) {
+    if (Jmp(0x933AA7, ::game::exe::var::rdata::rdata_CE1220)) {
+        t.patch.heel = 1; Read(t.patch.heel_k, ::game::exe::var::rdata::rdata_CE1200, 20);
+        if (Jmp(::game::exe::var::rdata::rdata_CE135B, ::game::exe::var::rdata::rdata_CE19C0)) {
             t.patch.waveroll = 1;
-            Read(t.patch.wr_kh, 0xCE1980, 24); Read(t.patch.wr_roll, 0xCE1998, 8); Read(t.patch.wr_k1, 0xCE19A0, 16); Read(t.patch.wr_p1, 0xCE19B0, 8);
+            Read(t.patch.wr_kh, ::game::exe::var::rdata::rdata_CE1980, 24); Read(t.patch.wr_roll, ::game::exe::var::rdata::rdata_CE1998, 8); Read(t.patch.wr_k1, ::game::exe::var::rdata::rdata_CE19A0, 16); Read(t.patch.wr_p1, ::game::exe::var::rdata::rdata_CE19B0, 8);
         }
     }
-    t.lagK = Jmp(0x811890, 0x122F100) || M<u32>(0x122F000) ? M<float>(0x122F000) : 0.0f;
+    t.lagK = Jmp(::game::exe::fn::ship::yawRateNow, 0x122F100) || M<u32>(0x122F000) ? M<float>(0x122F000) : 0.0f;
 }
 // nullptr = done; else the reason why this ship takes the old way. pool: at least kElem * kElemF + kLeak * kLeakF floats, written from [0] on
 // (r.at stays 0, the caller places it). water: heights of an earlier gather of this very step (same body pose), or nullptr = ask the game.
@@ -57,20 +57,20 @@ inline const char* Gather(shk::Rec& r, float* pool, u32 ctrl, float dt, float ta
     if (VCall<u32>(unit, 0x5C, 8u) & 0xFF) f |= U_SUB;
     if (move && !M<u8>(unit + 0x9E4)) { f |= S_STEER; if (VCall<u32>(unit, 0x5C, 0xEu) & 0xFF) f |= U_BOAT; }
     if (move) f |= S_MOVE;
-    if ((f & K_DIVE || (f & K_SHIP && !(f & U_DEAD)) || (leaks && !(f & U_DISABLED))) && !M<u8>(unit + 0xC8)) This<void>(0x414DB0, unit);
+    if ((f & K_DIVE || (f & K_SHIP && !(f & U_DEAD)) || (leaks && !(f & U_DISABLED))) && !M<u8>(unit + 0xC8)) This<void>(::game::exe::fn::entity::refreshWorld, unit);
     for (int k = 0; k < 3; ++k) Read(r.pose[3 * k], unit + 0xCC + 0x10 * k, 12);
     r.mass = M<float>(cls + 0xB0); r.length = M<float>(cls + 0xA0); r.width = M<float>(cls + 0xA4); r.c4f8 = M<float>(cls + 0x4F8); r.c500 = M<float>(cls + 0x500);
     r.accel = M<float>(cls + 0x504); r.retard = M<float>(cls + 0x508);
     const float expo = t.g[(0x50C - 0x220 + (f & U_SUB ? 0x70 : 0)) >> 2];
     if ((f & U_SUB || !(100.0 > static_cast<double>(r.mass))) && expo != 1.0f && expo != 2.0f && expo != 0.5f) return "unknown draught exponent";
     r.u9dc = M<float>(unit + 0x9DC); r.u1088 = M<float>(unit + 0x1088); r.u1030 = M<float>(unit + 0x1030); r.u1038 = M<float>(unit + 0x1038);
-    r.speedRef = f & (K_SHIP | K_DIVE) ? This<float>(0x80FC30, unit) : 0.0f;
-    if (const u32 power = M<u32>(0xF88C30); f & S_STEER && power) {
+    r.speedRef = f & (K_SHIP | K_DIVE) ? This<float>(::game::exe::fn::hullBody::referenceSpeed, unit) : 0.0f;
+    if (const u32 power = M<u32>(::game::exe::var::modifiers); f & S_STEER && power) {
         f |= Y_MODS;
-        r.yawFactor = M<u8>(0xE0C978) && M<u32>(power + 0xC4) ? This<float>(0x8E6430, power, 5u, unit) : 1.0f;
+        r.yawFactor = M<u8>(::game::exe::var::modifiersOn) && M<u32>(power + 0xC4) ? This<float>(::game::exe::fn::sea::modifierProduct, power, 5u, unit) : 1.0f;
     }
     // hull points with the water height at each
-    const u32 world = M<u32>(M<u32>(0xE188A8) + 0x19F0);
+    const u32 world = M<u32>(M<u32>(::game::exe::var::theGame) + 0x19F0);
     for (u32 i = 0; i < n; ++i) {
         float* e = pool + kElemF * i; const u32 p = first + 0x24 * i;
         Read(e[0], p, 16); Read(e[4], p + 0x18, 12);
@@ -78,7 +78,7 @@ inline const char* Gather(shk::Rec& r, float* pool, u32 ctrl, float dt, float ta
         if (f & U_DISABLED) { e[7] = 0.0f; continue; }                                      // the exe does not ask then
         float w[3];
         if (pcFlag) Point<24>(r.body, e[4], e[5], e[6], w); else Point<53>(r.body, e[4], e[5], e[6], w);
-        e[7] = This<float>(0x78CF20, world, w[0], w[2]);
+        e[7] = This<float>(::game::exe::fn::sea::waveHeight, world, w[0], w[2]);
     }
     if (leaks) {
         float* l = pool + kElemF * n;
@@ -88,7 +88,7 @@ inline const char* Gather(shk::Rec& r, float* pool, u32 ctrl, float dt, float ta
         if (!(f & (U_DEAD | U_DISABLED))) {                                                 // the exe asks for the health only with water in the ship
             float copy[kLeak * kLeakF], x; memcpy(copy, pool + kElemF * n, 4 * kLeakF * r.leaks);
             const float total = pcFlag ? LeakTotal<24>(copy, r.leaks, r.leakCeiling, dt, x) : LeakTotal<53>(copy, r.leaks, r.leakCeiling, dt, x);
-            if (total > 0.0f) r.health = This<float>(0x923BE0, unit);
+            if (total > 0.0f) r.health = This<float>(::game::exe::fn::entity::health, unit);
         }
     }
     if (M<u8>(leak + 0x24)) s.bits |= L_FLAG;
@@ -101,10 +101,10 @@ inline const char* Gather(shk::Rec& r, float* pool, u32 ctrl, float dt, float ta
         r.hullY = M<float>(unit + 0x100); r.seabed = M<float>(unit + 0x123C); r.plane1240 = M<float>(unit + 0x1240); r.plane1244 = M<float>(unit + 0x1244);
         r.c510 = M<float>(cls + 0x510); r.c514 = M<float>(cls + 0x514); r.upSpeed = M<float>(cls + 0x830); r.downSpeed = M<float>(cls + 0x834);
         r.stopTime = M<float>(cls + 0x82C); r.diveAccel = M<float>(cls + 0x824);
-        if (M<u8>(unit + 0x1281)) f |= D_NEEDAIR; else if (This<u32>(0x8522C0, unit) & 0xFF) f |= D_NEEDAIRFN;
-        if (const u32 at = M<u32>(unit + 0x740)) { const u32 q = M<u32>(at + 0x50), k = M<u32>(q + 0x1B0); if (k == 8 || (This<u32>(0x927F10, q, k) & 0xFF)) f |= D_SEABED; }
+        if (M<u8>(unit + 0x1281)) f |= D_NEEDAIR; else if (This<u32>(::game::exe::fn::sceneFile::catapultNeedsSurface, unit) & 0xFF) f |= D_NEEDAIRFN;
+        if (const u32 at = M<u32>(unit + 0x740)) { const u32 q = M<u32>(at + 0x50), k = M<u32>(q + 0x1B0); if (k == 8 || (This<u32>(::game::exe::fn::entity::isComputerPlayer, q, k) & 0xFF)) f |= D_SEABED; }
     }
-    r.waveHeight = M<float>(0x109FF00); r.choppy = M<float>(0x109FF04); if (M<u8>(0x109FF08)) f |= E_RAIN;
+    r.waveHeight = M<float>(::game::exe::var::weather::waveHeight); r.choppy = M<float>(::game::exe::var::weather::choppiness); if (M<u8>(::game::exe::var::weather::isRaining)) f |= E_RAIN;
     r.phase = (ctrl >> 6) & 255;
     const uint64_t clock = *reinterpret_cast<const volatile uint64_t*>(static_cast<uintptr_t>(0x7FFE0008)); memcpy(r.clock, &clock, 8);
     if (heel.on) {

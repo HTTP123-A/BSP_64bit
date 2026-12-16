@@ -22,8 +22,8 @@ Object_4* Recon_FindTargetInUnionList(Recon* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x9B3030, "auto_ships", "LandingApproach_RegistryScalarAdjustor", GAME_MEMBER(LandingApproach_RegistryScalarAdjustor)},
-    {0x9DFBE0, "auto_ships", "Recon_FindTargetInUnionList", GAME_MEMBER(Recon_FindTargetInUnionList)},
+    {EXE_ROW(fn::ships::LandingApproach_RegistryScalarAdjustor), "auto_ships", "LandingApproach_RegistryScalarAdjustor", GAME_MEMBER(LandingApproach_RegistryScalarAdjustor)},
+    {EXE_ROW(fn::ai::BSP_Recon_FindTargetInUnionList), "auto_ships", "Recon_FindTargetInUnionList", GAME_MEMBER(Recon_FindTargetInUnionList)},
 };
 extern "C" const x32::Fn k3a_009DFBE0 = GAME_MEMBER(Recon_FindTargetInUnionList); extern "C" void k3_009DFBE0(x32::Cpu& c) { k3a_009DFBE0(c); }   // K3 direct target
 const bool installed = install(rows);

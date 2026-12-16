@@ -1,6 +1,7 @@
 // xmenu475df0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu475df0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu475df0 {
 namespace {
@@ -302,7 +303,7 @@ void VFS_BuildSuccessfulSearchDiagnostic(VFS* self, s32 extra, s32 arg1, s32 arg
     if (g_109CEE8 != 0 && self->field_79 != 0) {
         struct { StringBuilder part; u8 rest[20]; } stringBuilder_{};
         StringBuilder& stringBuilder = stringBuilder_.part;
-        exe::StringBuilder_AppendCString(exe::StringBuilder_AppendHeader(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendHeader(exe::StringBuilder_AppendCString(exe::StringBuilder_Construct(&stringBuilder), extra, kText_SRCH), arg1), extra, 0xcf100c), arg2), extra, 0xcfd358);
+        exe::StringBuilder_AppendCString(exe::StringBuilder_AppendHeader(exe::StringBuilder_AppendCString(exe::StringBuilder_AppendHeader(exe::StringBuilder_AppendCString(exe::StringBuilder_Construct(&stringBuilder), extra, kText_SRCH), arg1), extra, s32(game::exe::var::rdata::rdata_CF100C)), arg2), extra, s32(game::exe::var::rdata::rdata_CFD358));
         exe::StringBuilder_Destroy(&stringBuilder);
     }
 }
@@ -334,32 +335,47 @@ Object_34* FileStore_FindNativeOpenName(FileStore* self, Object_34* object, s32 
 void enter_BDEB40(Cpu& c) { enterPrivate(c, 2, [&] { return VFS_BuildSuccessfulSearchDiagnostic(incoming<VFS*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x475DF0, "lanec_menu", "Vector4_ExactEquals", GAME_MEMBER(Vector4_ExactEquals)},
-    {0x4BF5A0, "lanec_menu", "function_4BF5A0", GAME_MEMBER(function_4BF5A0)},
-    {0x546840, "lanec_menu", "STL_IntSet_Find_N14", GAME_MEMBER(STL_IntSet_Find_N14)},
-    {0x556B10, "lanec_menu", "STL_NativeStringRange_UninitializedCopy", GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy)},
-    {0x557BC0, "lanec_menu", "STL_CheckedNativeStringVector_CopyConstruct", GAME_MEMBER(STL_CheckedNativeStringVector_CopyConstruct)},
-    {0x5A1220, "lanec_menu", "HudMapScreen_FindIconCarryingUnit", GAME_MEMBER(HudMapScreen_FindIconCarryingUnit)},
-    {0x637660, "lanec_menu", "function_637660", GAME_MEMBER(function_637660)},
-    {0x637850, "lanec_menu", "function_637850", GAME_MEMBER(function_637850)},
-    {0x63AC70, "lanec_menu", "function_63AC70", GAME_MEMBER(function_63AC70)},
-    {0x63ACE0, "lanec_menu", "function_63ACE0", GAME_MEMBER(function_63ACE0)},
-    {0x63B5E0, "lanec_menu", "function_63B5E0", GAME_MEMBER(function_63B5E0)},
-    {0x64A960, "lanec_menu", "HudShipScreen45_UpdateFormationIcon", GAME_MEMBER(HudShipScreen45_UpdateFormationIcon)},
-    {0x71EA00, "lanec_menu", "Entity_AsKind0F", GAME_MEMBER(Entity_AsKind0F)},
-    {0x728110, "lanec_menu", "function_728110", GAME_MEMBER(function_728110)},
-    {0x93A3F0, "lanec_menu", "RepairTask_EngineJamSeconds", GAME_MEMBER(RepairTask_EngineJamSeconds)},
-    {0xA68AF0, "lanec_menu", "luaD_seterrorobj", GAME_REGISTERS(luaD_seterrorobj)},
-    {0xA696F0, "lanec_menu", "luaD_pcall", GAME_REGISTERS(luaD_pcall)},
-    {0xB76890, "lanec_menu", "PostprocessPairs_Reserve", GAME_MEMBER(PostprocessPairs_Reserve)},
-    {0xB86890, "lanec_menu", "ResourceItem_DestroyReferenceBase", GAME_MEMBER(ResourceItem_DestroyReferenceBase)},
-    {0xB8A180, "lanec_menu", "SkinItem_GetName", GAME_MEMBER(SkinItem_GetName)},
-    {0xB8A190, "lanec_menu", "SkinItem_GetTranslation", GAME_MEMBER(SkinItem_GetTranslation)},
-    {0xB8A1A0, "lanec_menu", "SkinItem_GetAngles", GAME_MEMBER(SkinItem_GetAngles)},
-    {0xBDAE40, "lanec_menu", "function_BDAE40", GAME_MEMBER(function_BDAE40)},
-    {0xBDEB40, "lanec_menu", "VFS_BuildSuccessfulSearchDiagnostic", enter_BDEB40},
-    {0xBE5E90, "lanec_menu", "FileStore_FindNativeOpenName", GAME_MEMBER(FileStore_FindNativeOpenName)},
+    {EXE_ROW(fn::other::BSP_Vector4_ExactEquals), "lanec_menu", "Vector4_ExactEquals", GAME_MEMBER(Vector4_ExactEquals)},
+    {EXE_ROW(fn::menu::function_4BF5A0), "lanec_menu", "function_4BF5A0", GAME_MEMBER(function_4BF5A0)},
+    {EXE_ROW(fn::other::STL_IntSet_Find_N14_00546840), "lanec_menu", "STL_IntSet_Find_N14", GAME_MEMBER(STL_IntSet_Find_N14)},
+    {EXE_ROW(fn::app::STL_NativeStringRange_UninitializedCopy_00556b10), "lanec_menu", "STL_NativeStringRange_UninitializedCopy", GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy)},
+    {EXE_ROW(fn::other::STL_CheckedNativeStringVector_CopyConstruct_0055), "lanec_menu", "STL_CheckedNativeStringVector_CopyConstruct", GAME_MEMBER(STL_CheckedNativeStringVector_CopyConstruct)},
+    {EXE_ROW(fn::weapons::BSP_HudMapScreen_FindIconCarryingUnit), "lanec_menu", "HudMapScreen_FindIconCarryingUnit", GAME_MEMBER(HudMapScreen_FindIconCarryingUnit)},
+    {EXE_ROW(fn::menu::fn_637660), "lanec_menu", "function_637660", GAME_MEMBER(function_637660)},
+    {EXE_ROW(fn::menu::fn_637850), "lanec_menu", "function_637850", GAME_MEMBER(function_637850)},
+    {EXE_ROW(fn::menu::fn_63AC70), "lanec_menu", "function_63AC70", GAME_MEMBER(function_63AC70)},
+    {EXE_ROW(fn::menu::fn_63ACE0), "lanec_menu", "function_63ACE0", GAME_MEMBER(function_63ACE0)},
+    {EXE_ROW(fn::menu::function_63B5E0), "lanec_menu", "function_63B5E0", GAME_MEMBER(function_63B5E0)},
+    {EXE_ROW(fn::ships::BSP_HudShipScreen45_UpdateFormationIcon), "lanec_menu", "HudShipScreen45_UpdateFormationIcon", GAME_MEMBER(HudShipScreen45_UpdateFormationIcon)},
+    {EXE_ROW(fn::menu::Entity_AsKind0F), "lanec_menu", "Entity_AsKind0F", GAME_MEMBER(Entity_AsKind0F)},
+    {EXE_ROW(fn::menu::function_728110), "lanec_menu", "function_728110", GAME_MEMBER(function_728110)},
+    {EXE_ROW(fn::planes::BSP_RepairTask_EngineJamSeconds), "lanec_menu", "RepairTask_EngineJamSeconds", GAME_MEMBER(RepairTask_EngineJamSeconds)},
+    {EXE_ROW(fn::script::luaD_seterrorobj), "lanec_menu", "luaD_seterrorobj", GAME_REGISTERS(luaD_seterrorobj)},
+    {EXE_ROW(fn::script::luaD_pcall), "lanec_menu", "luaD_pcall", GAME_REGISTERS(luaD_pcall)},
+    {EXE_ROW(fn::other::BSP_PostprocessPairs_Reserve), "lanec_menu", "PostprocessPairs_Reserve", GAME_MEMBER(PostprocessPairs_Reserve)},
+    {EXE_ROW(fn::physics::endResource), "lanec_menu", "ResourceItem_DestroyReferenceBase", GAME_MEMBER(ResourceItem_DestroyReferenceBase)},
+    {EXE_ROW(fn::models::BSP_SkinItem_GetName), "lanec_menu", "SkinItem_GetName", GAME_MEMBER(SkinItem_GetName)},
+    {EXE_ROW(fn::models::BSP_SkinItem_GetTranslation), "lanec_menu", "SkinItem_GetTranslation", GAME_MEMBER(SkinItem_GetTranslation)},
+    {EXE_ROW(fn::models::BSP_SkinItem_GetAngles), "lanec_menu", "SkinItem_GetAngles", GAME_MEMBER(SkinItem_GetAngles)},
+    {EXE_ROW(fn::menu::function_BDAE40), "lanec_menu", "function_BDAE40", GAME_MEMBER(function_BDAE40)},
+    {s32(game::exe::fn::files::BSP_VFS_BuildSuccessfulSearchDiagnostic), "lanec_menu", "VFS_BuildSuccessfulSearchDiagnostic", enter_BDEB40},
+    {EXE_ROW(fn::files::BSP_FileStore_FindNativeOpenName), "lanec_menu", "FileStore_FindNativeOpenName", GAME_MEMBER(FileStore_FindNativeOpenName)},
 };
+extern "C" const x32::Fn k3a_00546840 = GAME_MEMBER(STL_IntSet_Find_N14); extern "C" void k3_00546840(x32::Cpu& c) { k3a_00546840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00556B10 = GAME_REGISTERS(STL_NativeStringRange_UninitializedCopy); extern "C" void k3_00556B10(x32::Cpu& c) { k3a_00556B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00557BC0 = GAME_MEMBER(STL_CheckedNativeStringVector_CopyConstruct); extern "C" void k3_00557BC0(x32::Cpu& c) { k3a_00557BC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00637660 = GAME_MEMBER(function_637660); extern "C" void k3_00637660(x32::Cpu& c) { k3a_00637660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00637850 = GAME_MEMBER(function_637850); extern "C" void k3_00637850(x32::Cpu& c) { k3a_00637850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0063AC70 = GAME_MEMBER(function_63AC70); extern "C" void k3_0063AC70(x32::Cpu& c) { k3a_0063AC70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0063ACE0 = GAME_MEMBER(function_63ACE0); extern "C" void k3_0063ACE0(x32::Cpu& c) { k3a_0063ACE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A68AF0 = GAME_REGISTERS(luaD_seterrorobj); extern "C" void k3_00A68AF0(x32::Cpu& c) { k3a_00A68AF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A696F0 = GAME_REGISTERS(luaD_pcall); extern "C" void k3_00A696F0(x32::Cpu& c) { k3a_00A696F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B76890 = GAME_MEMBER(PostprocessPairs_Reserve); extern "C" void k3_00B76890(x32::Cpu& c) { k3a_00B76890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B86890 = GAME_MEMBER(ResourceItem_DestroyReferenceBase); extern "C" void k3_00B86890(x32::Cpu& c) { k3a_00B86890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B8A180 = GAME_MEMBER(SkinItem_GetName); extern "C" void k3_00B8A180(x32::Cpu& c) { k3a_00B8A180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B8A190 = GAME_MEMBER(SkinItem_GetTranslation); extern "C" void k3_00B8A190(x32::Cpu& c) { k3a_00B8A190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B8A1A0 = GAME_MEMBER(SkinItem_GetAngles); extern "C" void k3_00B8A1A0(x32::Cpu& c) { k3a_00B8A1A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE5E90 = GAME_MEMBER(FileStore_FindNativeOpenName); extern "C" void k3_00BE5E90(x32::Cpu& c) { k3a_00BE5E90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

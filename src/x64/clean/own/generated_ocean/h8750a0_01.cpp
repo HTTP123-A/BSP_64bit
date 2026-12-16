@@ -16,7 +16,7 @@ void StepJobWave1_Run(Stepped* object) {
 }
 
 x32::Rep rows[] = {
-    {0x8750A0, "auto_ocean", "StepJobWave1_Run", GAME_STDCALL(StepJobWave1_Run)},
+    {EXE_ROW(fn::ocean::StepJobWave1_Run), "auto_ocean", "StepJobWave1_Run", GAME_STDCALL(StepJobWave1_Run)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -3,7 +3,9 @@
 #include "hot_scene.h"
 #include "shared/mesh_levels.h"
 #include <intrin.h>
+#include "exe/addresses.h"
 
+namespace hot { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace hot {
 OwnWalk ownWalk;
 TooSmall tooSmall;
@@ -12,12 +14,6 @@ namespace {
 struct EntryPool { u32 unknown00; Ref<DrawEntry> entries; s32 count; };
 
 // ---- the game
-constexpr u32 kDrawNode = 0xB6D990, kDrawGroup = 0xB8EF10, kDrawMeshNode = 0xB748E0, kDrawParticles = 0xAF73A0, kDrawDetailNode = 0xAE23F0, kCollect = 0xB1DFF0;
-constexpr u32 kNodeBounds = 0xB6E8C0, kGroupBounds = 0xB8F100, kAlwaysReady = 0x6EF890;
-constexpr u32 kClassifyInCamera = 0xB71530, kMakeView = 0xB6FCB0, kMakeViewProjection = 0xB70490, kReserveBatch = 0xB51B50, kReserveGroup = 0xB1C500;
-constexpr u32 kEffectOptions = 0xF8C27C, kMakeEffectOptions = 0x51F6B0, kDebugOptions = 0x10901CC, kMakeDebugOptions = 0x51F520;
-constexpr u32 kDetailOptions = 0xF8C210, kShadowsUseDetail = 0xAD5760, kChooseDetail = 0xAE1FB0;
-constexpr u32 kEntryPool = 0x108FE88, kCountUp = 0xCE221C;                // the import, so that the limit on the pool set there holds
 constexpr int kDrawSlot = 8, kBoundsSlot = 18, kReadySlot = 22;
 constexpr float kFadeDistance = 200.0f, kInvisible = 0.03f, kNearest = 0.01f, kFaintest = 0.0035f;
 constexpr float kParticleOpacity = 1365.0f;                               // sic: the bits of kInsideAll as a number; counts as solid
@@ -34,7 +30,7 @@ inline float distance(const Vec3& a, const Vec3& b) {
 const Sphere& boundsOf(Cpu& c, Node& node) {
     constexpr u32 kReady = 0x30;
     const u32 function = x32::m32(node.table + 4 * kBoundsSlot);
-    const bool simple = function == kNodeBounds || (function == kGroupBounds && !static_cast<Group&>(node).boundsFromChildren);
+    const bool simple = function == exe::fn::hotScene::nodeBounds || (function == exe::fn::hotScene::groupBounds && !static_cast<Group&>(node).boundsFromChildren);
     if (!simple) return *x32::gp<Sphere>(callGame(c, function, {}, addressOf(&node)));
     if ((node.boundsState & kReady) == 0) {
         refreshWorld(node);
@@ -45,7 +41,7 @@ const Sphere& boundsOf(Cpu& c, Node& node) {
 }
 u32 sidesOf(Cpu& c, Camera& camera, const Sphere& sphere) {
     if (camera.state & kPlanesReady) return classify(camera.planes, sphere);
-    return callGame(c, kClassifyInCamera, {addressOf(&sphere)}, addressOf(&camera));
+    return callGame(c, exe::fn::effects::isInView, {addressOf(&sphere)}, addressOf(&camera));
 }
 // a node that lies wholly inside, or whose parent does, needs no test
 u32 sidesOf(Cpu& c, Camera& camera, Node& node, u32 sides) {
@@ -54,7 +50,7 @@ u32 sidesOf(Cpu& c, Camera& camera, Node& node, u32 sides) {
 }
 // 0 = fills the screen, 1 = a point: what the detail levels are chosen by
 float sizeOnScreen(Cpu& c, Camera& camera, const Sphere& sphere) {
-    if ((camera.state & kViewProjectionReady) == 0) callGame(c, kMakeViewProjection, {}, addressOf(&camera));
+    if ((camera.state & kViewProjectionReady) == 0) callGame(c, exe::fn::planes::viewOfCamera, {}, addressOf(&camera));
     const float depth = depthOf(sphere.centre, camera.viewProjection);
     const float radius = std::sqrt(longestRowSquared(camera.viewProjection)) * sphere.radius;
     return limit(1.0f - camera.screenScale * std::fabs(radius / (depth > kNearest ? depth : kNearest)));
@@ -80,27 +76,27 @@ void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
     InstanceGroup* group = nullptr;
     if (const InstanceKind* kind = entry.surface->instances.get()) {
         if (kind->number < renderer.groupCount) group = renderer.groups[kind->number].get();
-        if (!group) return callReplaced(c, kCollect, {addressOf(&entry)}, addressOf(&renderer));   // makes the group
+        if (!group) return callReplaced(c, exe::fn::hotScene::collect, {addressOf(&entry)}, addressOf(&renderer));   // makes the group
     }
     if (parameters.fades) {
         entry.opacity *= fadeOf(entry, *renderer.walk->camera.get(), parameters.fadeZone);
         if (entry.opacity < kInvisible) return;
     }
     const bool solid = entry.opacity >= 1.0f;
-    if (!group) return append(c, renderer.batches[solid ? shader.batch : 1]->list, entry, kReserveBatch, 0x100);
+    if (!group) return append(c, renderer.batches[solid ? shader.batch : 1]->list, entry, exe::fn::hotScene::reserveBatch, 0x100);
     ++(solid ? group->solid : group->faded);
-    append(c, solid ? group->solidList : group->fadedList, entry, kReserveGroup, 1);
+    append(c, solid ? group->solidList : group->fadedList, entry, exe::fn::hotScene::reserveGroup, 1);
 }
 DrawEntry& newEntry(Cpu& c) {
-    EntryPool& pool = *global<Ref<EntryPool>>(kEntryPool).get();
-    const u32 number = callGame(c, global<u32>(kCountUp), {addressOf(&pool.count)});
+    EntryPool& pool = *global<Ref<EntryPool>>(exe::var::render::entries).get();
+    const u32 number = callGame(c, global<u32>(exe::var::imports::interlockedIncrement), {addressOf(&pool.count)});
     return pool.entries[number - 1];
 }
 }  // namespace
 
 float depthInView(Cpu& c, const Walk& walk, Node& node) {
     Camera& camera = *walk.camera.get();
-    if ((camera.flags & kInverseReady) == 0) callGame(c, kMakeView, {}, addressOf(&camera));
+    if ((camera.flags & kInverseReady) == 0) callGame(c, exe::fn::cameraInput::viewOfCamera, {}, addressOf(&camera));
     return depthOf(boundsOf(c, node).centre, camera.inverseWorld);
 }
 void drawSurface(Cpu& c, const Walk& walk, Mesh& mesh, const Look& look, Surface& surface, float depth) {
@@ -165,7 +161,7 @@ void drawOwnMesh(Cpu& c, const Walk& walk, MeshNode& node, float size, float opa
     if (sides == kOutside) return;
     if (!node.sizeFromParent) size = sizeOnScreen(c, *walk.sizeCamera.get(), boundsOf(c, node));
     const u32 ready = x32::m32(node.table + 4 * kReadySlot);
-    if (ready != kAlwaysReady && !static_cast<u8>(callGame(c, ready, {addressOf(&camera), bitsOf(size)}, addressOf(&node)))) return;
+    if (ready != exe::fn::hotScene::alwaysReady && !static_cast<u8>(callGame(c, ready, {addressOf(&camera), bitsOf(size)}, addressOf(&node)))) return;
     if (Mesh* mesh = node.mesh.get()) drawMesh(c, walk, *mesh, {&node, size, node.opacity * opacity, sides});
 }
 void drawMeshNode(Cpu& c, const Walk& walk, MeshNode& node, float size, float opacity, u32 sides) {
@@ -187,26 +183,26 @@ void drawParticles(Cpu& c, const Walk& walk, ParticleNode& node, float size, flo
     Camera& camera = *walk.camera.get();
     const ParticleKind& kind = *node.kind.get();
     if (camera.kind == kShadow || (camera.kind == kReflection && !kind.inReflection) || (kind.group == 1 && camera.kind != kParticles)) return;
-    if (option(c, kEffectOptions, kMakeEffectOptions, 5)) return;
+    if (option(c, exe::var::hotScene::effectOptions, exe::fn::effects::modelOptions, 5)) return;
     if (sidesOf(c, camera, boundsOf(c, node)) == kOutside || !(node.strength > kFaintest)) return;
-    if (option(c, kDebugOptions, kMakeDebugOptions, 4))
-        return callReplaced(c, kDrawParticles, {addressOf(&walk), bitsOf(size), bitsOf(opacity), sides}, addressOf(&node));
+    if (option(c, exe::var::hotScene::debugOptions, exe::fn::hotScene::makeDebugOptions, 4))
+        return callReplaced(c, exe::fn::hotScene::drawParticles, {addressOf(&walk), bitsOf(size), bitsOf(opacity), sides}, addressOf(&node));
     Mesh& mesh = *node.mesh.get();
     if (x32::m32(mesh.surfaces[0].address + 0x10)) drawMesh(c, walk, mesh, {&node, 1.0f, kParticleOpacity, 0});
 }
 void drawDetailNode(Cpu& c, const Walk& walk, DetailNode& node, float size, float opacity, u32 sides) {
-    if (walk.camera->kind == kShadow && !static_cast<u8>(callGame(c, kShadowsUseDetail, {}, global<u32>(kDetailOptions)))) return;
-    if (node.models) drawNode(c, walk, *x32::gp<Node>(callGame(c, kChooseDetail, {walk.camera.address}, node.models)), size, opacity, sides);
+    if (walk.camera->kind == kShadow && !static_cast<u8>(callGame(c, exe::fn::hotScene::shadowsUseDetail, {}, global<u32>(exe::var::hotScene::detailOptions)))) return;
+    if (node.models) drawNode(c, walk, *x32::gp<Node>(callGame(c, exe::fn::hotScene::chooseDetail, {walk.camera.address}, node.models)), size, opacity, sides);
 }
 }  // namespace
 void drawNode(Cpu& c, const Walk& walk, Node& node, float size, float opacity, u32 sides) {
     const u32 function = x32::m32(node.table + 4 * kDrawSlot);
     switch (function) {
-    case kDrawNode: return drawPlain(c, walk, node, size, opacity, sides);
-    case kDrawGroup: return drawGroup(c, walk, static_cast<Group&>(node), opacity, sides);
-    case kDrawMeshNode: return drawMeshNode(c, walk, static_cast<MeshNode&>(node), size, opacity, sides);
-    case kDrawParticles: return drawParticles(c, walk, static_cast<ParticleNode&>(node), size, opacity, sides);
-    case kDrawDetailNode: return drawDetailNode(c, walk, static_cast<DetailNode&>(node), size, opacity, sides);
+    case exe::fn::scene::drawChildren: return drawPlain(c, walk, node, size, opacity, sides);
+    case exe::fn::hotScene::drawGroup: return drawGroup(c, walk, static_cast<Group&>(node), opacity, sides);
+    case exe::fn::hotScene::drawMeshNode: return drawMeshNode(c, walk, static_cast<MeshNode&>(node), size, opacity, sides);
+    case exe::fn::hotScene::drawParticles: return drawParticles(c, walk, static_cast<ParticleNode&>(node), size, opacity, sides);
+    case exe::fn::hotScene::drawDetailNode: return drawDetailNode(c, walk, static_cast<DetailNode&>(node), size, opacity, sides);
     default: enter(c, function, {addressOf(&walk), bitsOf(size), bitsOf(opacity), sides}, addressOf(&node));
     }
 }
@@ -241,13 +237,13 @@ void collectAlone(Cpu& c) {
 
 x32::Rep replaced[] = {
     {0xB72190, "hot_scene", "walkScene", walkScene},
-    {kDrawNode, "hot_scene", "drawPlain", drawOne<drawPlain, Node>},
-    {kDrawGroup, "hot_scene", "drawGroup", drawGroupAlone},
-    {kDrawMeshNode, "hot_scene", "drawMeshNode", drawOne<drawMeshNode, MeshNode>},
-    {kDrawParticles, "hot_scene", "drawParticles", drawOne<drawParticles, ParticleNode>},
-    {kDrawDetailNode, "hot_scene", "drawDetailNode", drawOne<drawDetailNode, DetailNode>},
+    {exe::fn::scene::drawChildren, "hot_scene", "drawPlain", drawOne<drawPlain, Node>},
+    {exe::fn::hotScene::drawGroup, "hot_scene", "drawGroup", drawGroupAlone},
+    {exe::fn::hotScene::drawMeshNode, "hot_scene", "drawMeshNode", drawOne<drawMeshNode, MeshNode>},
+    {exe::fn::hotScene::drawParticles, "hot_scene", "drawParticles", drawOne<drawParticles, ParticleNode>},
+    {exe::fn::hotScene::drawDetailNode, "hot_scene", "drawDetailNode", drawOne<drawDetailNode, DetailNode>},
     {0xB72F80, "hot_scene", "drawMesh", drawMeshAlone},
-    {kCollect, "hot_scene", "collect", collectAlone},
+    {exe::fn::hotScene::collect, "hot_scene", "collect", collectAlone},
 };
 const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); return true; }();
 }  // namespace

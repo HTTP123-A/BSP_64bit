@@ -166,7 +166,7 @@ void DrawSection_SetNumbering(DrawSection* self, DrawSection* drawSection, u32 a
                 advance(&string2, 24)->destroy();
                 string.destroy();
                 auto* characters = string2.characters.get();
-                if (!characters) characters = pointer<char>(0xE19B4F);
+                if (!characters) characters = pointer<char>(game::exe::var::data::data_E19B4F);
                 auto* item2 = exe::TextureAtlas_FindItem(g_F8C26C, characters);
                 refPtr.field_8 = item2->field_14;
                 const float x_8 = refPtr.field_8;
@@ -206,7 +206,7 @@ void DrawSection_SetNumbering(DrawSection* self, DrawSection* drawSection, u32 a
 // 737A50
 void Application_RunFrame(Application* self) {
     if (!(g_E1AE98 & 1)) {
-        global<u32>(0xE1AE98) |= 1;
+        global<u32>(game::exe::var::data::data_E1AE98) |= 1;
         g_E1AE96 = 0;
         g_E1AE95 = 0;
         g_E1AE94 = 0;
@@ -214,7 +214,7 @@ void Application_RunFrame(Application* self) {
     }
     const s32 global_109D014 = g_109D014;
     auto* instance = exe::Profiler_GetInstance(self);
-    auto* profiler = global<Ref<Profiler>>(0xE1AE94).get();
+    auto* profiler = global<Ref<Profiler>>(game::exe::var::data::data_E1AE94).get();
     instance->field_24.get()[global_109D014].address = addressOf(profiler);
     exe::Profiler_BeginCounter(exe::Profiler_GetInstance(profiler), global_109D014);
     if (self->field_19 != 0) self->field_19 = 0;
@@ -547,7 +547,7 @@ void enter_860710(Cpu& c) {
     u32 &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58);
     fpu.push(part<float>(arg1, 0));
     word50 = ebx;
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A258u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A258));
     word54 = esi;
     eax = 0;
     word58 = edi;
@@ -560,8 +560,8 @@ void enter_860710(Cpu& c) {
     goto at860740;
 at860740:
     fpu.push(part<s32>(word4C, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3D28u));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF6108u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D28));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF6108));
     part<float>(word4C, 0) = float(fpu.pop());
     fpu.push(part<float>(word4C, 0));
     part<float>(word34, 0) = float(fpu.pop());
@@ -586,8 +586,8 @@ at860740:
     fpu[0] = fpu.mul(fpu[0], part<float>(word40, 0));
     part<float>(word1C, 0) = float(fpu.pop());
     fpu.push(part<s32>(word34, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3D28u));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF6108u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D28));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF6108));
     part<float>(word4C, 0) = float(fpu.pop());
     fpu.push(part<float>(word4C, 0));
     part<float>(word34, 0) = float(fpu.pop());
@@ -653,7 +653,7 @@ at860740:
     memory<u32>(eax + 0xC) = edx;
     edx = entry - 0x18;
     ecx = entry - 0xC;
-    enter(c, entry - 0x78, 0x85F990u, 0x860894u);  // DebugDraw_LineRgbaFloats
+    enter(c, entry - 0x78, game::exe::fn::render::BSP_DebugDraw_LineRgbaFloats, game::exe::fn::render::BSP_DebugDraw_Circle64 + 0x184);  // DebugDraw_LineRgbaFloats
     eax = ebx;
     { const u32 left = eax, right = 0x40u, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
     word4C = eax;
@@ -668,13 +668,13 @@ at860740:
 void DebugDraw_CircleWithHeading(DebugDraw* self, float x1, s32 arg2, s32 arg3, s32 arg4) {
     Object_38& local = argumentObject<Object_38>(2);
     if (!(g_F875B8 & 1)) {
-        global<u32>(0xF875B8) |= 1;
+        global<u32>(game::exe::var::data::data_F875B8) |= 1;
         g_F875AC = 0.5f;
         g_F875A8 = 1.0f;
         g_F875B0 = 0.0f;
         g_F875B4 = 1.0f;
     }
-    exe::DebugDraw_Circle64(self, 0xF875A8u, x1);
+    exe::DebugDraw_Circle64(self, game::exe::var::data::data_F875A8, x1);
     const float x = self->field_0 - local.field_0;
     Geometry geometry{};
     geometry.field_4 = 0.0f;
@@ -689,29 +689,29 @@ void DebugDraw_CircleWithHeading(DebugDraw* self, float x1, s32 arg2, s32 arg3, 
         }
     }
     exe::Geometry_NormalizeVectorWithFloor(&geometry);
-    const u32 value = global<u32>(0xF875B8);
+    const u32 value = global<u32>(game::exe::var::data::data_F875B8);
     geometry.field_0 *= x1;
     geometry.field_4 *= x1;
     geometry.field_8 = x1 * geometry.field_8;
     if (!(value & 1)) {
         const u32 value2 = value | 1;
         g_F875AC = 0.5f;
-        global<u32>(0xF875B8) = value2;
+        global<u32>(game::exe::var::data::data_F875B8) = value2;
         g_F875A8 = 1.0f;
         g_F875B0 = 0.0f;
         g_F875B4 = 1.0f;
         if (!(value2 & 1)) {
             g_F875AC = 0.5f;
-            global<u32>(0xF875B8) = value2 | 1;
+            global<u32>(game::exe::var::data::data_F875B8) = value2 | 1;
             g_F875A8 = 1.0f;
             g_F875B0 = 0.0f;
             g_F875B4 = 1.0f;
         }
     }
-    const s32 value3 = global<s32>(0xF875A8);
-    const s32 value4 = global<s32>(0xF875AC);
-    const s32 value5 = global<s32>(0xF875B0);
-    const s32 value6 = global<s32>(0xF875B4);
+    const s32 value3 = global<s32>(game::exe::var::data::data_F875A8);
+    const s32 value4 = global<s32>(game::exe::var::data::data_F875AC);
+    const s32 value5 = global<s32>(game::exe::var::data::data_F875B0);
+    const s32 value6 = global<s32>(game::exe::var::data::data_F875B4);
     local.field_0 = self->field_0 - geometry.field_0;
     local.field_4 = self->field_4 - geometry.field_4;
     local.field_8 = self->field_8 - geometry.field_8;
@@ -719,18 +719,18 @@ void DebugDraw_CircleWithHeading(DebugDraw* self, float x1, s32 arg2, s32 arg3, 
 }
 
 x32::Rep rows[] = {
-    {0x70B9D0, "auto_render", "FlagModel_BuildMaterial", GAME_MEMBER(FlagModel_BuildMaterial)},
-    {0x711510, "auto_render", "DrawSection_SetNumbering", GAME_REGISTERS(DrawSection_SetNumbering)},
-    {0x737A50, "auto_render", "Application_RunFrame", GAME_MEMBER(Application_RunFrame)},
-    {0x747560, "auto_render", "GeneratedModel_RegisterShadowFactor", GAME_REGISTERS(GeneratedModel_RegisterShadowFactor)},
-    {0x7F9F70, "auto_render", "NoseArt_GetTexturePathRet", GAME_MEMBER(NoseArt_GetTexturePathRet)},
-    {0x810160, "auto_render", "UnitWake_CopySample24_Provisional", GAME_MEMBER(UnitWake_CopySample24_Provisional)},
-    {0x810190, "auto_render", "UnitWake_AppendSample", GAME_MEMBER(UnitWake_AppendSample)},
-    {0x811150, "auto_render", "Unit_WakePointAtDistance", GAME_MEMBER(Unit_WakePointAtDistance)},
-    {0x860140, "auto_render", "DebugDraw_ArcInFrame", GAME_REGISTERS(DebugDraw_ArcInFrame)},
-    {0x860340, "auto_render", "debug_draw_basis_arc", GAME_REGISTERS(debug_draw_basis_arc)},
-    {0x860710, "auto_render", "DebugDraw_Circle64", enter_860710},
-    {0x8608B0, "auto_render", "DebugDraw_CircleWithHeading", GAME_MEMBER(DebugDraw_CircleWithHeading)},
+    {EXE_ROW(fn::render::BSP_FlagModel_BuildMaterial), "auto_render", "FlagModel_BuildMaterial", GAME_MEMBER(FlagModel_BuildMaterial)},
+    {EXE_ROW(fn::render::BSP_DrawSection_SetNumbering), "auto_render", "DrawSection_SetNumbering", GAME_REGISTERS(DrawSection_SetNumbering)},
+    {EXE_ROW(fn::render::Application_RunFrame), "auto_render", "Application_RunFrame", GAME_MEMBER(Application_RunFrame)},
+    {EXE_ROW(fn::generatedModel::registerShadowFactor), "auto_render", "GeneratedModel_RegisterShadowFactor", GAME_REGISTERS(GeneratedModel_RegisterShadowFactor)},
+    {EXE_ROW(fn::render::BSP_NoseArt_GetTexturePathRet), "auto_render", "NoseArt_GetTexturePathRet", GAME_MEMBER(NoseArt_GetTexturePathRet)},
+    {EXE_ROW(fn::ocean::BSP_UnitWake_CopySample24_Provisional), "auto_render", "UnitWake_CopySample24_Provisional", GAME_MEMBER(UnitWake_CopySample24_Provisional)},
+    {EXE_ROW(fn::unitWake::appendSample), "auto_render", "UnitWake_AppendSample", GAME_MEMBER(UnitWake_AppendSample)},
+    {EXE_ROW(fn::ocean::BSP_Unit_WakePointAtDistance), "auto_render", "Unit_WakePointAtDistance", GAME_MEMBER(Unit_WakePointAtDistance)},
+    {EXE_ROW(fn::render::DebugDraw_ArcInFrame), "auto_render", "DebugDraw_ArcInFrame", GAME_REGISTERS(DebugDraw_ArcInFrame)},
+    {EXE_ROW(fn::render::debug_draw_basis_arc), "auto_render", "debug_draw_basis_arc", GAME_REGISTERS(debug_draw_basis_arc)},
+    {s32(game::exe::fn::render::BSP_DebugDraw_Circle64), "auto_render", "DebugDraw_Circle64", enter_860710},
+    {EXE_ROW(fn::render::BSP_DebugDraw_CircleWithHeading), "auto_render", "DebugDraw_CircleWithHeading", GAME_MEMBER(DebugDraw_CircleWithHeading)},
 };
 extern "C" const x32::Fn k3a_0070B9D0 = GAME_MEMBER(FlagModel_BuildMaterial); extern "C" void k3_0070B9D0(x32::Cpu& c) { k3a_0070B9D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00711510 = GAME_REGISTERS(DrawSection_SetNumbering); extern "C" void k3_00711510(x32::Cpu& c) { k3a_00711510(c); }   // K3 direct target

@@ -11,13 +11,13 @@ s32 Static_RegisterLuaRegionCleanup() {
 
 // CD7D10
 s32 Static_InitializeNodePool() {
-    exe::NativeNodePool_Construct(0x108FF58u);
+    exe::NativeNodePool_Construct(game::exe::var::scene::nodePool);
     return exe::function_BF6FF5(kFunction_Static_DestroyNodePool);
 }
 
 x32::Rep rows[] = {
-    {0xCD7CE0, "lanec_script", "Static_RegisterLuaRegionCleanup", GAME_STDCALL(Static_RegisterLuaRegionCleanup)},
-    {0xCD7D10, "lanec_script", "Static_InitializeNodePool", GAME_STDCALL(Static_InitializeNodePool)},
+    {EXE_ROW(fn::script::Static_RegisterLuaRegionCleanup), "lanec_script", "Static_RegisterLuaRegionCleanup", GAME_STDCALL(Static_RegisterLuaRegionCleanup)},
+    {EXE_ROW(fn::script::Static_InitializeNodePool), "lanec_script", "Static_InitializeNodePool", GAME_STDCALL(Static_InitializeNodePool)},
 };
 const bool installed = install(rows);
 }  // namespace

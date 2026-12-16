@@ -4,6 +4,6 @@
 namespace game::h42d0d0 {
 
 namespace exe {
-inline s32 Vector3f_Normalize(Word self, Word edx_) { return callRegisters<s32>(0x419510, self, edx_); }
+inline s32 Vector3f_Normalize(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::BSP_Vector3f_Normalize, self, edx_); }
 }
 }

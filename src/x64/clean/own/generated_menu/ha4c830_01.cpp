@@ -10,7 +10,7 @@ s32 MovieDecoder_PrepareFrame_VtordispThunk(MovieDecoder* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA4C830, "auto_menu", "MovieDecoder_PrepareFrame_VtordispThunk", GAME_MEMBER(MovieDecoder_PrepareFrame_VtordispThunk)},
+    {EXE_ROW(fn::menu::MovieDecoder_PrepareFrame_VtordispThunk), "auto_menu", "MovieDecoder_PrepareFrame_VtordispThunk", GAME_MEMBER(MovieDecoder_PrepareFrame_VtordispThunk)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -51,9 +51,9 @@ void HudWeaponGroupEntryB_DestructUnwind(HudWeaponGroupEntryB* self) {
 void enter_519830(Cpu& c) { enterPrivate(c, 0, [&] { return HudBomberScreen_Register(incoming<HudBomberScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x519830, "auto_weapons", "HudBomberScreen_Register", enter_519830},
-    {0x519B00, "auto_weapons", "HudBomberView_BindUnit", GAME_MEMBER(HudBomberView_BindUnit)},
-    {0x545AA0, "auto_weapons", "HudWeaponGroupEntryB_DestructUnwind", GAME_MEMBER(HudWeaponGroupEntryB_DestructUnwind)},
+    {s32(game::exe::fn::weapons::BSP_HudBomberScreen_Register), "auto_weapons", "HudBomberScreen_Register", enter_519830},
+    {EXE_ROW(fn::weapons::BSP_HudBomberView_BindUnit), "auto_weapons", "HudBomberView_BindUnit", GAME_MEMBER(HudBomberView_BindUnit)},
+    {EXE_ROW(fn::weapons::HudWeaponGroupEntryB_DestructUnwind), "auto_weapons", "HudWeaponGroupEntryB_DestructUnwind", GAME_MEMBER(HudWeaponGroupEntryB_DestructUnwind)},
 };
 extern "C" const x32::Fn k3a_00519B00 = GAME_MEMBER(HudBomberView_BindUnit); extern "C" void k3_00519B00(x32::Cpu& c) { k3a_00519B00(c); }   // K3 direct target
 const bool installed = install(rows);

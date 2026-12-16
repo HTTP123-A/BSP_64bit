@@ -116,17 +116,17 @@ void TextureSource_SetTime(CausticsTextureSource* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x410630, "auto_render", "ArchiveReaderRef_Destroy", GAME_MEMBER(ArchiveReaderRef_Destroy)},
-    {0x4106A0, "auto_render", "ArchiveReaderRef_ForwardSlot04", GAME_MEMBER(ArchiveReaderRef_ForwardSlot04)},
-    {0x4106C0, "auto_render", "ArchiveReaderRef_ForwardSlot08", enter_4106C0},
-    {0x410700, "auto_render", "ArchiveReaderRef_ForwardSlot10", GAME_MEMBER(ArchiveReaderRef_ForwardSlot10)},
-    {0xBEC240, "auto_render", "RenderEntryArray_Destroy", GAME_MEMBER(RenderEntryArray_Destroy)},
-    {0xBEC3B0, "auto_render", "Win32Platform_WindowProcThunk", GAME_STDCALL(Win32Platform_WindowProcThunk)},
-    {0xBEC3E0, "auto_render", "RenderEntryArray_ReallocateUnlessUsedCountMatches", GAME_MEMBER(RenderEntryArray_ReallocateUnlessUsedCountMatches)},
-    {0xBEC870, "auto_render", "RenderEntryCache_Construct", GAME_MEMBER(RenderEntryCache_Construct)},
-    {0xBEC910, "auto_render", "RenderEntryCache_ScalarDelete", GAME_MEMBER(RenderEntryCache_ScalarDelete)},
-    {0xBF02F0, "auto_render", "StructuredReader_ReadRawBytesDebitActual", GAME_MEMBER(StructuredReader_ReadRawBytesDebitActual)},
-    {0xC302A0, "auto_render", "TextureSource_SetTime", GAME_MEMBER(TextureSource_SetTime)},
+    {EXE_ROW(fn::files::BSP_ArchiveReaderRef_Destroy), "auto_render", "ArchiveReaderRef_Destroy", GAME_MEMBER(ArchiveReaderRef_Destroy)},
+    {EXE_ROW(fn::render::ArchiveReaderRef_ForwardSlot04), "auto_render", "ArchiveReaderRef_ForwardSlot04", GAME_MEMBER(ArchiveReaderRef_ForwardSlot04)},
+    {s32(game::exe::fn::files::BSP_ArchiveReaderRef_ForwardSlot08), "auto_render", "ArchiveReaderRef_ForwardSlot08", enter_4106C0},
+    {EXE_ROW(fn::render::ArchiveReaderRef_ForwardSlot10), "auto_render", "ArchiveReaderRef_ForwardSlot10", GAME_MEMBER(ArchiveReaderRef_ForwardSlot10)},
+    {EXE_ROW(fn::render::RenderEntryArray_Destroy), "auto_render", "RenderEntryArray_Destroy", GAME_MEMBER(RenderEntryArray_Destroy)},
+    {EXE_ROW(fn::other::BSP_Win32Platform_WindowProcThunk), "auto_render", "Win32Platform_WindowProcThunk", GAME_STDCALL(Win32Platform_WindowProcThunk)},
+    {EXE_ROW(fn::render::BSP_RenderEntryArray_ReallocateUnlessUsedCountMa), "auto_render", "RenderEntryArray_ReallocateUnlessUsedCountMatches", GAME_MEMBER(RenderEntryArray_ReallocateUnlessUsedCountMatches)},
+    {EXE_ROW(fn::render::BSP_RenderEntryCache_Construct), "auto_render", "RenderEntryCache_Construct", GAME_MEMBER(RenderEntryCache_Construct)},
+    {EXE_ROW(fn::render::RenderEntryCache_ScalarDelete), "auto_render", "RenderEntryCache_ScalarDelete", GAME_MEMBER(RenderEntryCache_ScalarDelete)},
+    {EXE_ROW(fn::render::BSP_StructuredReader_ReadRawBytesDebitActual), "auto_render", "StructuredReader_ReadRawBytesDebitActual", GAME_MEMBER(StructuredReader_ReadRawBytesDebitActual)},
+    {EXE_ROW(fn::render::TextureSource_SetTime), "auto_render", "TextureSource_SetTime", GAME_MEMBER(TextureSource_SetTime)},
 };
 extern "C" const x32::Fn k3a_00410630 = GAME_MEMBER(ArchiveReaderRef_Destroy); extern "C" void k3_00410630(x32::Cpu& c) { k3a_00410630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEC3E0 = GAME_MEMBER(RenderEntryArray_ReallocateUnlessUsedCountMatches); extern "C" void k3_00BEC3E0(x32::Cpu& c) { k3a_00BEC3E0(c); }   // K3 direct target

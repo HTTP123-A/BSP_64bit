@@ -3,4 +3,4 @@
 // and everything its code references never reach vfsa::pc_mode() nor unknown external code -> VFSA_ENTER(fn) needs no
 // PcScope. nopc_check.py check re-proves the table on the final object. Default (no bit) = today's PcScope.
 #pragma once
-constexpr unsigned vfsa_nopc_bits[8] = {0xFFFF7FFEu, 0xFFDFFFFFu, 0xFFFE6FDDu, 0xFD0CDFFFu, 0x17DEC3EBu, 0xFFF1FFFEu, 0x00000003u, 0x00000000u};
+constexpr unsigned vfsa_nopc_bits[8] = {uint32_t(-32770), 0xFFDFFFFFu, 0xFFFE6FDDu, 0xFD0CDFFFu, 0x17DEC3EBu, 0xFFF1FFFEu, 0x00000003u, 0x00000000u};

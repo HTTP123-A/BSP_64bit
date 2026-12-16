@@ -58,7 +58,7 @@ void Replication_DrainChildQueues() {
     local3.field_8 = 0;
     auto* child_0 = g_F87198->field_0.get();
     Object_6 local2{};
-    local2.field_0 = 0xf87194;
+    local2.field_0 = game::exe::var::data::data_F87194;
     local2.field_4.address = addressOf(child_0);
     s32 local{};
     Object_10* child_82{};
@@ -296,7 +296,7 @@ void MultiScore_ApplySyncText(Object_35* object) {
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, g_E188A8->field_1A08->field_4->field_4);
     const s32 value_28 = object->field_28;
     s32 value_2C = object->field_2C;
-    if (value_2C == 0) value_2C = 0xf871ac;
+    if (value_2C == 0) value_2C = game::exe::var::data::data_F871AC;
     exe::LuaStateOwner_DoBuffer(&luaStateOwner, value_2C, value_28);
     exe::LuaStateOwner_Close(&luaStateOwner);
 }
@@ -318,16 +318,16 @@ s32 NetTableSyncCreate_CreateEntity(SessionMessage* self) {
 // ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
-    {0x77F090, "auto_network", "Replication_FlagRemotePlayers", GAME_MEMBER(Replication_FlagRemotePlayers)},
-    {0x77F2D0, "auto_network", "Unit_AssignSingleDeviceRole", GAME_MEMBER(Unit_AssignSingleDeviceRole)},
-    {0x77F5E0, "auto_network", "Replication_DrainChildQueues", GAME_STDCALL(Replication_DrainChildQueues)},
-    {0x780120, "auto_network", "Session_DispatchEntityMessage", GAME_MEMBER(Session_DispatchEntityMessage)},
-    {0x7808C0, "auto_network", "SessionDeferred_ConstructStorage", GAME_MEMBER(SessionDeferred_ConstructStorage)},
-    {0x780A00, "auto_network", "MultiScore_ScheduleSync", GAME_MEMBER(MultiScore_ScheduleSync)},
-    {0x780AE0, "auto_network", "MultiScore_SendCreateToPeer", GAME_MEMBER(MultiScore_SendCreateToPeer)},
-    {0x780B90, "auto_network", "MultiScore_ApplySyncText", GAME_STDCALL(MultiScore_ApplySyncText)},
-    {0x780C50, "auto_network", "MultiScoreHolder_Destruct", GAME_MEMBER(MultiScoreHolder_Destruct)},
-    {0x7813B0, "auto_network", "NetTableSyncCreate_CreateEntity", GAME_MEMBER(NetTableSyncCreate_CreateEntity)},
+    {EXE_ROW(fn::other::BSP_Replication_FlagRemotePlayers), "auto_network", "Replication_FlagRemotePlayers", GAME_MEMBER(Replication_FlagRemotePlayers)},
+    {EXE_ROW(fn::network::Unit_AssignSingleDeviceRole), "auto_network", "Unit_AssignSingleDeviceRole", GAME_MEMBER(Unit_AssignSingleDeviceRole)},
+    {EXE_ROW(fn::other::BSP_Replication_DrainChildQueues), "auto_network", "Replication_DrainChildQueues", GAME_STDCALL(Replication_DrainChildQueues)},
+    {EXE_ROW(fn::network::BSP_Session_DispatchEntityMessage), "auto_network", "Session_DispatchEntityMessage", GAME_MEMBER(Session_DispatchEntityMessage)},
+    {EXE_ROW(fn::network::SessionDeferred_ConstructStorage), "auto_network", "SessionDeferred_ConstructStorage", GAME_MEMBER(SessionDeferred_ConstructStorage)},
+    {EXE_ROW(fn::network::MultiScore_ScheduleSync), "auto_network", "MultiScore_ScheduleSync", GAME_MEMBER(MultiScore_ScheduleSync)},
+    {EXE_ROW(fn::network::MultiScore_SendCreateToPeer), "auto_network", "MultiScore_SendCreateToPeer", GAME_MEMBER(MultiScore_SendCreateToPeer)},
+    {EXE_ROW(fn::network::MultiScore_ApplySyncText), "auto_network", "MultiScore_ApplySyncText", GAME_STDCALL(MultiScore_ApplySyncText)},
+    {EXE_ROW(fn::other::BSP_MultiScoreHolder_Destruct), "auto_network", "MultiScoreHolder_Destruct", GAME_MEMBER(MultiScoreHolder_Destruct)},
+    {EXE_ROW(fn::network::NetTableSyncCreate_CreateEntity), "auto_network", "NetTableSyncCreate_CreateEntity", GAME_MEMBER(NetTableSyncCreate_CreateEntity)},
 };
 extern "C" const x32::Fn k3a_0077F5E0 = GAME_STDCALL(Replication_DrainChildQueues); extern "C" void k3_0077F5E0(x32::Cpu& c) { k3a_0077F5E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00780C50 = GAME_MEMBER(MultiScoreHolder_Destruct); extern "C" void k3_00780C50(x32::Cpu& c) { k3a_00780C50(c); }   // K3 direct target

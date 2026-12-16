@@ -40,7 +40,7 @@ void enter_4E9AE0(Cpu& c) {
     u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
     u32 &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC67C18u;
+    word8 = game::exe::fn::eh::BSP_MovieCamPos_CreateNamed;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -49,12 +49,12 @@ void enter_4E9AE0(Cpu& c) {
     word20 = edi;
     word24 = 0x1E4u;
     edi = edx;
-    enter(c, entry - 0x24, 0xBF55BEu, 0x4E9B07u);  // operator_new
+    enter(c, entry - 0x24, game::exe::fn::memory::takeBytes, game::exe::fn::other::BSP_MovieCamPos_CreateNamed + 0x27);  // operator_new
     word28 = 0x1E4u;
     esi = eax;
     word2C = 0;
     word30 = esi;
-    enter(c, entry - 0x30, 0xBF79F0u, 0x4E9B16u);  // _memset
+    enter(c, entry - 0x30, game::exe::fn::other::memset, game::exe::fn::other::BSP_MovieCamPos_CreateNamed + 0x36);  // _memset
     word10 = esi;
     { const u32 result = u32(esi); zero = result == 0; }
     word4 = 0;
@@ -62,27 +62,27 @@ void enter_4E9AE0(Cpu& c) {
     ecx = (entry - 0x28);
     word14 = (entry - 0x28);
     word2C = edi;
-    enter(c, entry - 0x2C, 0x41E870u, 0x4E9B38u);  // NativeString_Assign
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_MovieCamPos_CreateNamed + 0x58);  // NativeString_Assign
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x21D8);
-    enter(c, entry - 0x28, 0x6AF3D0u, 0x4E9B48u);  // EntityNetworkId_FromNameStub
+    enter(c, entry - 0x28, game::exe::fn::units::numberForName, game::exe::fn::other::BSP_MovieCamPos_CreateNamed + 0x68);  // EntityNetworkId_FromNameStub
     part<u16>(word14, 0) = u16(u16(eax));
     ecx = word14;
     word24 = ecx;
     word28 = 0;
     ecx = esi;
-    enter(c, entry - 0x28, 0x928630u, 0x4E9B5Bu);  // GameEntity_Construct
-    memory<u32>(esi) = 0xCE86D8u;
-    memory<u32>(esi + 0x10) = 0xCE86C0u;
-    memory<u32>(esi + 0x24) = 0xCE86B8u;
-    memory<u32>(esi + 0x170) = 0xCE86B4u;
+    enter(c, entry - 0x28, game::exe::fn::units::constructEntity, game::exe::fn::other::BSP_MovieCamPos_CreateNamed + 0x7B);  // GameEntity_Construct
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CE86D8;
+    memory<u32>(esi + 0x10) = game::exe::var::rdata::rdata_CE86C0;
+    memory<u32>(esi + 0x24) = game::exe::var::rdata::rdata_CE86B8;
+    memory<u32>(esi + 0x170) = game::exe::var::rdata::rdata_CE86B4;
     memory<u32>(esi + 0xC4) = 0x42u;
     goto at4E9B87;
 at4E9B85:
     esi = 0;
 at4E9B87:
     eax = arg2;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = memory<u32>(esi);
     edx = memory<u32>(edx + 0x98);
     word24 = eax;
@@ -92,7 +92,7 @@ at4E9B87:
     word2C = ecx;
     ecx = esi;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x2C, edx, 0x4E9BB2u);
+    enter(c, entry - 0x2C, edx, game::exe::fn::other::BSP_MovieCamPos_CreateNamed + 0xD2);
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = esi + 0x154;
     if (zero) goto at4E9BCE;
@@ -110,14 +110,14 @@ at4E9BD0:
     word24 = 0;
     word28 = eax;
     ecx = ebx;
-    enter(c, entry - 0x28, 0x41DD40u, 0x4E9BDAu);  // NativeString_Resize
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_MovieCamPos_CreateNamed + 0xFA);  // NativeString_Resize
     eax = memory<u32>(ebx + 4);
     if (eax == 0) goto at4E9BEE;
     ecx = memory<u32>(ebx);
     word24 = ecx;
     word28 = edi;
     word2C = eax;
-    enter(c, entry - 0x2C, 0xBF7680u, 0x4E9BEBu);  // _memcpy
+    enter(c, entry - 0x2C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_MovieCamPos_CreateNamed + 0x10B);  // _memcpy
 at4E9BEE:
     ecx = wordC;
     edi = word20;
@@ -140,7 +140,7 @@ void enter_4E9C10(Cpu& c) {
     u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
     u32 &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC67C38u;
+    word8 = game::exe::fn::eh::BSP_MovieCamLookat_CreateNamed;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -149,12 +149,12 @@ void enter_4E9C10(Cpu& c) {
     word20 = edi;
     word24 = 0x1E4u;
     edi = edx;
-    enter(c, entry - 0x24, 0xBF55BEu, 0x4E9C37u);  // operator_new
+    enter(c, entry - 0x24, game::exe::fn::memory::takeBytes, game::exe::fn::other::BSP_MovieCamLookat_CreateNamed + 0x27);  // operator_new
     word28 = 0x1E4u;
     esi = eax;
     word2C = 0;
     word30 = esi;
-    enter(c, entry - 0x30, 0xBF79F0u, 0x4E9C46u);  // _memset
+    enter(c, entry - 0x30, game::exe::fn::other::memset, game::exe::fn::other::BSP_MovieCamLookat_CreateNamed + 0x36);  // _memset
     word10 = esi;
     { const u32 result = u32(esi); zero = result == 0; }
     word4 = 0;
@@ -162,27 +162,27 @@ void enter_4E9C10(Cpu& c) {
     ecx = (entry - 0x28);
     word14 = (entry - 0x28);
     word2C = edi;
-    enter(c, entry - 0x2C, 0x41E870u, 0x4E9C68u);  // NativeString_Assign
-    eax = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_MovieCamLookat_CreateNamed + 0x58);  // NativeString_Assign
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x21D8);
-    enter(c, entry - 0x28, 0x6AF3D0u, 0x4E9C78u);  // EntityNetworkId_FromNameStub
+    enter(c, entry - 0x28, game::exe::fn::units::numberForName, game::exe::fn::other::BSP_MovieCamLookat_CreateNamed + 0x68);  // EntityNetworkId_FromNameStub
     part<u16>(word14, 0) = u16(u16(eax));
     ecx = word14;
     word24 = ecx;
     word28 = 0;
     ecx = esi;
-    enter(c, entry - 0x28, 0x928630u, 0x4E9C8Bu);  // GameEntity_Construct
-    memory<u32>(esi) = 0xCE8860u;  // "@jN"
-    memory<u32>(esi + 0x10) = 0xCE8848u;  // "0fN"
-    memory<u32>(esi + 0x24) = 0xCE8840u;
-    memory<u32>(esi + 0x170) = 0xCE883Cu;
+    enter(c, entry - 0x28, game::exe::fn::units::constructEntity, game::exe::fn::other::BSP_MovieCamLookat_CreateNamed + 0x7B);  // GameEntity_Construct
+    memory<u32>(esi) = game::exe::var::text::jN;  // "@jN"
+    memory<u32>(esi + 0x10) = game::exe::var::text::n0fN;  // "0fN"
+    memory<u32>(esi + 0x24) = game::exe::var::rdata::rdata_CE8840;
+    memory<u32>(esi + 0x170) = game::exe::var::rdata::rdata_CE883C;
     memory<u32>(esi + 0xC4) = 0x43u;
     goto at4E9CB7;
 at4E9CB5:
     esi = 0;
 at4E9CB7:
     eax = arg2;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = memory<u32>(esi);
     edx = memory<u32>(edx + 0x98);
     word24 = eax;
@@ -192,7 +192,7 @@ at4E9CB7:
     word2C = ecx;
     ecx = esi;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x2C, edx, 0x4E9CE2u);
+    enter(c, entry - 0x2C, edx, game::exe::fn::other::BSP_MovieCamLookat_CreateNamed + 0xD2);
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = esi + 0x154;
     if (zero) goto at4E9CFE;
@@ -210,14 +210,14 @@ at4E9D00:
     word24 = 0;
     word28 = eax;
     ecx = ebx;
-    enter(c, entry - 0x28, 0x41DD40u, 0x4E9D0Au);  // NativeString_Resize
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_MovieCamLookat_CreateNamed + 0xFA);  // NativeString_Resize
     eax = memory<u32>(ebx + 4);
     if (eax == 0) goto at4E9D1E;
     ecx = memory<u32>(ebx);
     word24 = ecx;
     word28 = edi;
     word2C = eax;
-    enter(c, entry - 0x2C, 0xBF7680u, 0x4E9D1Bu);  // _memcpy
+    enter(c, entry - 0x2C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_MovieCamLookat_CreateNamed + 0x10B);  // _memcpy
 at4E9D1E:
     ecx = wordC;
     edi = word20;
@@ -246,7 +246,7 @@ void function_4F7EC0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -273,7 +273,7 @@ void function_4F7F80(Object_11* self, u32, s32 arg2, u32 arg3, Object_12* object
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 2) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
-    if (u32(0x3fffffff - value2) < arg3) exe::function_4F7EC0();
+    if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_4F7EC0();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -294,7 +294,7 @@ void function_4F7F80(Object_11* self, u32, s32 arg2, u32 arg3, Object_12* object
         return;
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x3fffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(4)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
@@ -402,18 +402,18 @@ void MoviePlayer_Update(MoviePlayer* self, u32) {
 }
 
 x32::Rep rows[] = {
-    {0x4E7950, "auto_menu", "MovieCamPos_UnregisterFromWorldLists", GAME_MEMBER(MovieCamPos_UnregisterFromWorldLists)},
-    {0x4E7990, "auto_menu", "MovieCamLookat_RegisterInWorldLists", GAME_MEMBER(MovieCamLookat_RegisterInWorldLists)},
-    {0x4E9AE0, "auto_menu", "MovieCamPos_CreateNamed", enter_4E9AE0},
-    {0x4E9C10, "auto_menu", "MovieCamLookat_CreateNamed", enter_4E9C10},
-    {0x4F7230, "auto_menu", "PointerVector_IsEmpty", GAME_MEMBER(PointerVector_IsEmpty)},
-    {0x4F7EC0, "auto_menu", "function_4F7EC0", GAME_STDCALL(function_4F7EC0)},
-    {0x4F7F30, "auto_menu", "function_4F7F30", GAME_MEMBER(function_4F7F30)},
-    {0x4F7F80, "auto_menu", "function_4F7F80", GAME_MEMBER(function_4F7F80)},
-    {0x4F81D0, "auto_menu", "function_4F81D0", GAME_MEMBER(function_4F81D0)},
-    {0x4F8A20, "auto_menu", "MoviePlayer_Play", GAME_MEMBER(MoviePlayer_Play)},
-    {0x4F8BE0, "auto_menu", "MoviePlayer_Destruct", GAME_MEMBER(MoviePlayer_Destruct)},
-    {0x4F8C60, "auto_menu", "MoviePlayer_Update", GAME_MEMBER(MoviePlayer_Update)},
+    {EXE_ROW(fn::menu::MovieCamPos_UnregisterFromWorldLists), "auto_menu", "MovieCamPos_UnregisterFromWorldLists", GAME_MEMBER(MovieCamPos_UnregisterFromWorldLists)},
+    {EXE_ROW(fn::menu::MovieCamLookat_RegisterInWorldLists), "auto_menu", "MovieCamLookat_RegisterInWorldLists", GAME_MEMBER(MovieCamLookat_RegisterInWorldLists)},
+    {s32(game::exe::fn::other::BSP_MovieCamPos_CreateNamed), "auto_menu", "MovieCamPos_CreateNamed", enter_4E9AE0},
+    {s32(game::exe::fn::other::BSP_MovieCamLookat_CreateNamed), "auto_menu", "MovieCamLookat_CreateNamed", enter_4E9C10},
+    {EXE_ROW(fn::other::BSP_PointerVector_IsEmpty), "auto_menu", "PointerVector_IsEmpty", GAME_MEMBER(PointerVector_IsEmpty)},
+    {EXE_ROW(fn::menu::fn_4F7EC0), "auto_menu", "function_4F7EC0", GAME_STDCALL(function_4F7EC0)},
+    {EXE_ROW(fn::menu::fn_4F7F30), "auto_menu", "function_4F7F30", GAME_MEMBER(function_4F7F30)},
+    {EXE_ROW(fn::menu::function_4F7F80), "auto_menu", "function_4F7F80", GAME_MEMBER(function_4F7F80)},
+    {EXE_ROW(fn::screenList::assign), "auto_menu", "function_4F81D0", GAME_MEMBER(function_4F81D0)},
+    {EXE_ROW(fn::mission::playFilm), "auto_menu", "MoviePlayer_Play", GAME_MEMBER(MoviePlayer_Play)},
+    {EXE_ROW(fn::menu::MoviePlayer_Destruct), "auto_menu", "MoviePlayer_Destruct", GAME_MEMBER(MoviePlayer_Destruct)},
+    {EXE_ROW(fn::menu::MoviePlayer_Update), "auto_menu", "MoviePlayer_Update", GAME_MEMBER(MoviePlayer_Update)},
 };
 extern "C" const x32::Fn k3a_004F7EC0 = GAME_STDCALL(function_4F7EC0); extern "C" void k3_004F7EC0(x32::Cpu& c) { k3a_004F7EC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F7F30 = GAME_MEMBER(function_4F7F30); extern "C" void k3_004F7F30(x32::Cpu& c) { k3a_004F7F30(c); }   // K3 direct target

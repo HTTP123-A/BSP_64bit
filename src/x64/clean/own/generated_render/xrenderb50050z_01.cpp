@@ -255,7 +255,7 @@ void LuminanceOwner_MeasureAndAdapt(LuminanceOwner* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0xB50050, "auto_render", "LuminanceOwner_MeasureAndAdapt", GAME_MEMBER(LuminanceOwner_MeasureAndAdapt)},
+    {EXE_ROW(fn::render::measure), "auto_render", "LuminanceOwner_MeasureAndAdapt", GAME_MEMBER(LuminanceOwner_MeasureAndAdapt)},
 };
 const bool installed = install(rows);
 }  // namespace

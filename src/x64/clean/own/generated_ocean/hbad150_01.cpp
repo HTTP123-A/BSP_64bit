@@ -111,7 +111,7 @@ void WaterTracerResource_BuildSkinnedMesh(WaterTracerResource* self, u32 rows, f
 }
 
 x32::Rep rows[] = {
-    {0xBAD150, "auto_ocean", "WaterTracerResource_BuildSkinnedMesh", GAME_MEMBER(WaterTracerResource_BuildSkinnedMesh)},
+    {EXE_ROW(fn::ocean::WaterTracerResource_BuildSkinnedMesh), "auto_ocean", "WaterTracerResource_BuildSkinnedMesh", GAME_MEMBER(WaterTracerResource_BuildSkinnedMesh)},
 };
 const bool installed = install(rows);
 }  // namespace

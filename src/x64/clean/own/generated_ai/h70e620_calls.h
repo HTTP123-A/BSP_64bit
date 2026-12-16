@@ -2,17 +2,17 @@
 #include "h70e620_types.h"
 
 namespace game::h70e620 {
-constexpr u32 kText_dist = 0xCFD71C;   // "dist"
-constexpr u32 kText_leader = 0xCFD760;   // "leader"
-constexpr u32 kText_maxSpeed = 0xCFD74C;   // "maxSpeed"
-constexpr u32 kText_relativePosition = 0xCFD724;   // "relativePosition"
-constexpr u32 kText_shape = 0xCFD758;   // "shape"
-constexpr u32 kText_type = 0xCE4AD0;   // "type"
-constexpr u32 kText_unitID = 0xCFD738;   // "unitID"
-constexpr u32 kText_unitList = 0xCFD740;   // "unitList"
-constexpr u32 kText_x = 0xCEB488;   // "x"
-constexpr u32 kText_z = 0xCFD718;   // "z"
+constexpr u32 kText_dist = game::exe::var::text::dist;   // "dist"
+constexpr u32 kText_leader = game::exe::var::text::leader;   // "leader"
+constexpr u32 kText_maxSpeed = game::exe::var::text::maxSpeed;   // "maxSpeed"
+constexpr u32 kText_relativePosition = game::exe::var::text::relativePosition;   // "relativePosition"
+constexpr u32 kText_shape = game::exe::var::text::shape;   // "shape"
+constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
+constexpr u32 kText_unitID = game::exe::var::text::unitID;   // "unitID"
+constexpr u32 kText_unitList = game::exe::var::text::unitList;   // "unitList"
+constexpr u32 kText_x = game::exe::var::rdata::rdata_CEB488;   // "x"
+constexpr u32 kText_z = game::exe::var::rdata::rdata_CFD718;   // "z"
 namespace exe {
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
 }
 }

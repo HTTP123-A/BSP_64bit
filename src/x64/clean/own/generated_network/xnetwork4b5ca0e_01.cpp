@@ -84,7 +84,7 @@ s32 function_4B8B00(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 96)));
@@ -115,18 +115,18 @@ void Game_ResetLobbySlotsForMode(Game* self) {
 }
 
 x32::Rep rows[] = {
-    {0x4B5CA0, "auto_network", "SessionMessage83_Read", GAME_MEMBER(SessionMessage83_Read)},
-    {0x4B5FB0, "auto_network", "SessionMessage12_Construct", GAME_MEMBER(SessionMessage12_Construct)},
-    {0x4B5FE0, "auto_network", "SessionMessage12_IsType", GAME_STDCALL(SessionMessage12_IsType)},
-    {0x4B6050, "auto_network", "SessionMessage19_Construct", GAME_MEMBER(SessionMessage19_Construct)},
-    {0x4B6080, "auto_network", "SessionMessage19_IsType", GAME_STDCALL(SessionMessage19_IsType)},
-    {0x4B6090, "auto_network", "SessionMessage19_Write", GAME_MEMBER(SessionMessage19_Write)},
-    {0x4B60C0, "auto_network", "SessionMessage19_Read", GAME_MEMBER(SessionMessage19_Read)},
-    {0x4B61C0, "auto_network", "Session_IsClientStage3Or4", GAME_MEMBER(Session_IsClientStage3Or4)},
-    {0x4B6210, "auto_network", "Session_ClearFlag27DAndSetLocalMode", GAME_MEMBER(Session_ClearFlag27DAndSetLocalMode)},
-    {0x4B6260, "auto_network", "NetworkSession_CountsMissionStart", GAME_MEMBER(NetworkSession_CountsMissionStart)},
-    {0x4B8B00, "auto_network", "function_4B8B00", GAME_MEMBER(function_4B8B00)},
-    {0x4BB3E0, "auto_network", "Game_ResetLobbySlotsForMode", GAME_MEMBER(Game_ResetLobbySlotsForMode)},
+    {EXE_ROW(fn::network::SessionMessage83_Read), "auto_network", "SessionMessage83_Read", GAME_MEMBER(SessionMessage83_Read)},
+    {EXE_ROW(fn::network::SessionMessage12_Construct), "auto_network", "SessionMessage12_Construct", GAME_MEMBER(SessionMessage12_Construct)},
+    {EXE_ROW(fn::network::SessionMessage12_IsType), "auto_network", "SessionMessage12_IsType", GAME_STDCALL(SessionMessage12_IsType)},
+    {EXE_ROW(fn::network::BSP_SessionMessage19_Construct), "auto_network", "SessionMessage19_Construct", GAME_MEMBER(SessionMessage19_Construct)},
+    {EXE_ROW(fn::network::SessionMessage19_IsType), "auto_network", "SessionMessage19_IsType", GAME_STDCALL(SessionMessage19_IsType)},
+    {EXE_ROW(fn::network::SessionMessage19_Write), "auto_network", "SessionMessage19_Write", GAME_MEMBER(SessionMessage19_Write)},
+    {EXE_ROW(fn::network::SessionMessage19_Read), "auto_network", "SessionMessage19_Read", GAME_MEMBER(SessionMessage19_Read)},
+    {EXE_ROW(fn::network::BSP_Session_IsClientStage3Or4), "auto_network", "Session_IsClientStage3Or4", GAME_MEMBER(Session_IsClientStage3Or4)},
+    {EXE_ROW(fn::network::Session_ClearFlag27DAndSetLocalMode), "auto_network", "Session_ClearFlag27DAndSetLocalMode", GAME_MEMBER(Session_ClearFlag27DAndSetLocalMode)},
+    {EXE_ROW(fn::script::BSP_NetworkSession_CountsMissionStart), "auto_network", "NetworkSession_CountsMissionStart", GAME_MEMBER(NetworkSession_CountsMissionStart)},
+    {EXE_ROW(fn::network::fn_4B8B00), "auto_network", "function_4B8B00", GAME_MEMBER(function_4B8B00)},
+    {EXE_ROW(fn::network::BSP_Game_ResetLobbySlotsForMode), "auto_network", "Game_ResetLobbySlotsForMode", GAME_MEMBER(Game_ResetLobbySlotsForMode)},
 };
 extern "C" const x32::Fn k3a_004B6050 = GAME_MEMBER(SessionMessage19_Construct); extern "C" void k3_004B6050(x32::Cpu& c) { k3a_004B6050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B8B00 = GAME_MEMBER(function_4B8B00); extern "C" void k3_004B8B00(x32::Cpu& c) { k3a_004B8B00(c); }   // K3 direct target

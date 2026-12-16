@@ -156,7 +156,7 @@ Vec3* function_C37F10(Object_5* self, Vec3* to) {
 s32 GameplayEffectNameIndex_AtExit() {
     auto* global_F87674 = g_F87674.get();
     u32 local[2]{};
-    exe::STL_NativeStringIntTree_EraseRange(0xF87670u, local, 0xF87670u, *global_F87674, 0xF87670u, global_F87674);
+    exe::STL_NativeStringIntTree_EraseRange(game::exe::var::effects::tree, local, game::exe::var::effects::tree, *global_F87674, game::exe::var::effects::tree, global_F87674);
     exe::free_BF65AC(g_F87674);
     g_F87674.address = 0;
     g_F87678 = 0;
@@ -167,18 +167,18 @@ s32 GameplayEffectNameIndex_AtExit() {
 void enter_4087F0(Cpu& c) { enterPrivate(c, 2, [&] { return LegacySboString_Erase(incoming<LegacySboString*>(c.ecx), incoming<s32>(c.ebp), incomingArgument<u32>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0x4087F0, "auto_effects", "LegacySboString_Erase", enter_4087F0},
-    {0x414130, "auto_effects", "Math_Lerp", GAME_REGISTERS(Math_Lerp)},
-    {0x414220, "auto_effects", "Vector3f_Assign", GAME_MEMBER(Vector3f_Assign)},
-    {0x419210, "auto_effects", "Vector2f_Length", GAME_MEMBER(Vector2f_Length)},
-    {0x4256F0, "auto_effects", "ClockTimestamp_AddInto", GAME_MEMBER(ClockTimestamp_AddInto)},
-    {0x425780, "auto_effects", "ClockTimestamp_Less", GAME_MEMBER(ClockTimestamp_Less)},
-    {0x425A50, "auto_effects", "function_425A50", GAME_MEMBER(function_425A50)},
-    {0xBC8150, "auto_effects", "LightningSegmentVector_Append", GAME_MEMBER(LightningSegmentVector_Append)},
-    {0xBC8300, "auto_effects", "LightningSegmentVector_Destroy", GAME_MEMBER(LightningSegmentVector_Destroy)},
-    {0xBC93C0, "auto_effects", "LightningModel_DeletingDestructor", GAME_MEMBER(LightningModel_DeletingDestructor)},
-    {0xC37F10, "auto_effects", "function_C37F10", GAME_MEMBER(function_C37F10)},
-    {0xCDEB00, "auto_effects", "GameplayEffectNameIndex_AtExit", GAME_STDCALL(GameplayEffectNameIndex_AtExit)},
+    {s32(game::exe::fn::other::BSP_LegacySboString_Erase), "auto_effects", "LegacySboString_Erase", enter_4087F0},
+    {EXE_ROW(fn::other::BSP_Math_Lerp), "auto_effects", "Math_Lerp", GAME_REGISTERS(Math_Lerp)},
+    {EXE_ROW(fn::other::BSP_Vector3f_Assign_00414220), "auto_effects", "Vector3f_Assign", GAME_MEMBER(Vector3f_Assign)},
+    {EXE_ROW(fn::effects::Vector2f_Length), "auto_effects", "Vector2f_Length", GAME_MEMBER(Vector2f_Length)},
+    {EXE_ROW(fn::app::BSP_ClockTimestamp_AddInto), "auto_effects", "ClockTimestamp_AddInto", GAME_MEMBER(ClockTimestamp_AddInto)},
+    {EXE_ROW(fn::app::BSP_ClockTimestamp_Less), "auto_effects", "ClockTimestamp_Less", GAME_MEMBER(ClockTimestamp_Less)},
+    {EXE_ROW(fn::menu::fn_425A50), "auto_effects", "function_425A50", GAME_MEMBER(function_425A50)},
+    {EXE_ROW(fn::effects::LightningSegmentVector_Append), "auto_effects", "LightningSegmentVector_Append", GAME_MEMBER(LightningSegmentVector_Append)},
+    {EXE_ROW(fn::effects::LightningSegmentVector_Destroy), "auto_effects", "LightningSegmentVector_Destroy", GAME_MEMBER(LightningSegmentVector_Destroy)},
+    {EXE_ROW(fn::effects::LightningModel_DeletingDestructor), "auto_effects", "LightningModel_DeletingDestructor", GAME_MEMBER(LightningModel_DeletingDestructor)},
+    {EXE_ROW(fn::effects::function_C37F10), "auto_effects", "function_C37F10", GAME_MEMBER(function_C37F10)},
+    {EXE_ROW(fn::effects::GameplayEffectNameIndex_AtExit), "auto_effects", "GameplayEffectNameIndex_AtExit", GAME_STDCALL(GameplayEffectNameIndex_AtExit)},
 };
 extern "C" const x32::Fn k3a_004256F0 = GAME_MEMBER(ClockTimestamp_AddInto); extern "C" void k3_004256F0(x32::Cpu& c) { k3a_004256F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00425780 = GAME_MEMBER(ClockTimestamp_Less); extern "C" void k3_00425780(x32::Cpu& c) { k3a_00425780(c); }   // K3 direct target

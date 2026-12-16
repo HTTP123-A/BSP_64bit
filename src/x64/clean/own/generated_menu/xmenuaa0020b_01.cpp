@@ -13,7 +13,7 @@ void enter_AA0020(Cpu& c) {
     u32& esp = c.esp;
     bool carry = false, zero = false, less = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xCB6D54u);
+    push(c, game::exe::fn::eh::BSP_Localization_ParseTableFile);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     eax = 0x4F88u;
@@ -33,13 +33,13 @@ void enter_AA0020(Cpu& c) {
     push(c, eax);
     ecx = esp + 0x4FAC;
     push(c, ecx);
-    ecx = memory<u32>(0x109CEECu);
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
     memory<u8>(esp + 0x4FA8) = u8(1);
-    enter(c, esp, 0xBDEF90u, 0xAA007Cu);  // VfsManager_AppendLuaScriptOverrides
+    enter(c, esp, game::exe::fn::script::BSP_VfsManager_AppendLuaScriptOverrides, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x5C);  // VfsManager_AppendLuaScriptOverrides
     edx = esp + 0x4FA8;
     push(c, edx);
     ecx = esp + 0x30;
-    enter(c, esp, 0x4CDC20u, 0xAA008Du);  // NativeStringVector_Append
+    enter(c, esp, game::exe::fn::stringArray::append, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x6D);  // NativeStringVector_Append
     eax = memory<u32>(esp + 0x2C);
     ecx = memory<u32>(esp + 0x30);
     ecx = eax + ecx * 8;
@@ -49,7 +49,7 @@ void enter_AA0020(Cpu& c) {
     if (zero) goto atAA036B;
     goto atAA00B0;
 atAA00B0:
-    ecx = memory<u32>(0x109CEECu);
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
     ebx = 0;
     memory<u32>(esp + 0x14) = ebx;
     edx = memory<u32>(ecx);
@@ -58,10 +58,10 @@ atAA00B0:
     eax = memory<u32>(edx + 4);
     memory<u32>(esp + 0x2C) = 1;
     memory<u32>(esp + 0x18) = ebx;
-    enter(c, esp, eax, 0xAA00D2u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0xB2);
     ecx = eax;
     memory<u32>(esp + 0x38) = eax;
-    enter(c, esp, 0xBEF750u, 0xAA00DDu);  // Stream_ConvertToMemory
+    enter(c, esp, game::exe::fn::scene::toMemory, game::exe::fn::other::BSP_Localization_ParseTableFile + 0xBD);  // Stream_ConvertToMemory
     ebp = eax;
 atAA00E0:
     eax = memory<u32>(esp + 0x24);
@@ -77,7 +77,7 @@ atAA00E0:
     eax = esp + 0x14;
     push(c, eax);
     ecx = ebp;
-    enter(c, esp, edx, 0xAA010Cu);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0xEC);
     { const u16 left = u16(eax), right = 0xD00u, result = u16(left - right); zero = result == 0; }
     ecx = memory<u32>(esp + 0x10);
     ecx = esp + ecx * 2 + 0x178;
@@ -94,7 +94,7 @@ atAA0146:
     setLow(eax, memory<u8>(edi + 1));
     edi += 1;
     if (u8(eax) != 0) goto atAA0146;
-    setWord(eax, memory<u16>(0xCE3A70u));
+    setWord(eax, memory<u16>(game::exe::var::strings::dot));
     memory<u16>(edi) = u16(u16(eax));
     eax = esp + 0xE0;
     edx = eax;
@@ -129,7 +129,7 @@ atAA01A0:
     push(c, 1);
     push(c, eax);
     ecx = esp + 0x20;
-    enter(c, esp, 0x41DD40u, 0xAA01B7u);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x197);  // NativeString_Resize
     edi = memory<u32>(esp + 0x1C);
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = memory<u32>(esp + 0x18);
@@ -139,7 +139,7 @@ atAA01A0:
     edx = esp + 0x4C;
     push(c, edx);
     push(c, edi);
-    enter(c, esp, 0xBF7680u, 0xAA01D2u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x1B2);  // _memcpy
     esp += 0xCu;
 atAA01D5:
     ecx = memory<u32>(esp + 0x40);
@@ -147,7 +147,7 @@ atAA01D5:
     push(c, eax);
     ecx += 0x14u;
     memory<u8>(esp + 0x4FA4) = u8(2);
-    enter(c, esp, 0xA9FC30u, 0xAA01EEu);  // StringMap_InsertOrGet
+    enter(c, esp, game::exe::fn::other::BSP_StringMap_InsertOrGet, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x1CE);  // StringMap_InsertOrGet
     esi = eax;
     eax = esp + 0x178;
     edx = eax + 2;
@@ -161,7 +161,7 @@ atAA0200:
     push(c, 1);
     push(c, eax);
     ecx = esi;
-    enter(c, esp, 0x4C53E0u, 0xAA0219u);  // WideString_Resize
+    enter(c, esp, game::exe::fn::menu::resizeWide, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x1F9);  // WideString_Resize
     edx = memory<u32>(esi + 4);
     if (edx == 0) goto atAA0238;
     ecx = esp + 0x178;
@@ -179,20 +179,20 @@ atAA0238:
     eax = ebx + 1;
     push(c, eax);
     push(c, edi);
-    enter(c, esp, 0x419CC0u, 0xAA0250u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x230);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xAA0257u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x237);  // SizedStoragePool_ReturnBlock
 atAA0257:
     edx = memory<u32>(ebp);
     eax = memory<u32>(edx + 0x30);
     ecx = ebp;
-    enter(c, esp, eax, 0xAA0261u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x241);
     edi = edx;
     edx = memory<u32>(ebp);
     esi = eax;
     eax = memory<u32>(edx + 0x20);
     ecx = ebp;
-    enter(c, esp, eax, 0xAA026Fu);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x24F);
     if (eax != esi) goto atAA027B;
     if (edx == edi) goto atAA0327;
 atAA027B:
@@ -208,7 +208,7 @@ atAA0282:
     esi = esp + esi + 0xE8;
     push(c, esi);
     ecx = ebp;
-    enter(c, esp, edx, 0xAA029Eu);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x27E);
     if (memory<u8>(esi) != 0x20u) goto atAA02B7;
     memory<u32>(esp + 0x24) = 3;
     memory<u8>(esi) = u8(0);
@@ -227,17 +227,17 @@ atAA02C0:
     esi = esp + esi + 0x50;
     push(c, esi);
     ecx = ebp;
-    enter(c, esp, edx, 0xAA02DAu);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x2BA);
     eax = memory<u32>(ebp);
     edx = memory<u32>(eax + 0x30);
     ecx = ebp;
-    enter(c, esp, edx, 0xAA02E4u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x2C4);
     ebx = eax;
     eax = memory<u32>(ebp);
     edi = edx;
     edx = memory<u32>(eax + 0x20);
     ecx = ebp;
-    enter(c, esp, edx, 0xAA02F2u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x2D2);
     { const u32 left = edx, right = edi, result = u32(left - right); carry = left < right; zero = result == 0; }
     if (!carry && !zero) goto atAA0327;
     if (carry) goto atAA02FC;
@@ -254,25 +254,25 @@ atAA031B:
     ebx = 0;
     goto atAA00E0;
 atAA0327:
-    edi = memory<u32>(0xCE2220u);
+    edi = memory<u32>(game::exe::var::imports::interlockedDecrement);
     eax = ebp + 4;
     push(c, eax);
-    enter(c, esp, edi, 0xAA0333u);
+    enter(c, esp, edi, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x313);
     if (eax != 0) goto atAA0340;
     edx = memory<u32>(ebp);
     eax = memory<u32>(edx);
     ecx = ebp;
-    enter(c, esp, eax, 0xAA0340u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x320);
 atAA0340:
     esi = memory<u32>(esp + 0x38);
     ecx = esi + 4;
     push(c, ecx);
-    enter(c, esp, edi, 0xAA034Au);
+    enter(c, esp, edi, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x32A);
     if (eax != 0) goto atAA0356;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, eax, 0xAA0356u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x336);
 atAA0356:
     eax = memory<u32>(esp + 0x20);
     eax += 8;
@@ -287,11 +287,11 @@ atAA036B:
     { const u32 left = memory<u32>(ebx + 4), right = esi, result = u32(left - right); carry = left < right; zero = result == 0; }
     memory<u32>(esp + 0x28) = ebx;
     if (carry || zero) goto atAA0397;
-    enter(c, esp, 0xBF6713u, 0xAA0397u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x377);  // LIBCRT_unmatched_00bf6713
 atAA0397:
     edi = memory<u32>(ebx + 4);
     if (edi <= memory<u32>(ebx + 8)) goto atAA03A4;
-    enter(c, esp, 0xBF6713u, 0xAA03A4u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x384);  // LIBCRT_unmatched_00bf6713
 atAA03A4:
     if (edi == esi) goto atAA03C8;
     eax = memory<u32>(ebx + 8);
@@ -305,7 +305,7 @@ atAA03A4:
     push(c, esi);
     push(c, ecx);
     push(c, edi);
-    enter(c, esp, 0xBF67A7u, 0xAA03C2u);  // _memmove_s
+    enter(c, esp, game::exe::fn::other::memmove_s, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x3A2);  // _memmove_s
     esp += 0x10u;
 atAA03C5:
     memory<u32>(ebx + 8) = ebp;
@@ -314,11 +314,11 @@ atAA03C8:
     esi = memory<u32>(ebp + 0x4038);
     ebp += 0x4030u;
     if (memory<u32>(ebp + 4) <= esi) goto atAA03E2;
-    enter(c, esp, 0xBF6713u, 0xAA03E2u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x3C2);  // LIBCRT_unmatched_00bf6713
 atAA03E2:
     edi = memory<u32>(ebp + 4);
     if (edi <= memory<u32>(ebp + 8)) goto atAA03EF;
-    enter(c, esp, 0xBF6713u, 0xAA03EFu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x3CF);  // LIBCRT_unmatched_00bf6713
 atAA03EF:
     if (edi == esi) goto atAA0413;
     eax = memory<u32>(ebp + 8);
@@ -332,7 +332,7 @@ atAA03EF:
     push(c, esi);
     push(c, ecx);
     push(c, edi);
-    enter(c, esp, 0xBF67A7u, 0xAA040Du);  // _memmove_s
+    enter(c, esp, game::exe::fn::other::memmove_s, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x3ED);  // _memmove_s
     esp += 0x10u;
 atAA0410:
     memory<u32>(ebp + 8) = ebx;
@@ -343,33 +343,33 @@ atAA0413:
     ecx = esp + 0x20;
     memory<u32>(esp + 0x20) = eax;
     memory<u32>(esp + 0x24) = eax;
-    enter(c, esp, 0x41DD40u, 0xAA042Au);  // NativeString_Resize
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x40A);  // NativeString_Resize
     edi = memory<u32>(esp + 0x1C);
     { const u32 result = u32(edi); zero = result == 0; }
     ebx = memory<u32>(esp + 0x18);
     if (zero) goto atAA0448;
     ecx = ebx + 1;
     push(c, ecx);
-    push(c, 0xCEB488u);
+    push(c, game::exe::var::rdata::rdata_CEB488);
     push(c, edi);
-    enter(c, esp, 0xBF7680u, 0xAA0445u);  // _memcpy
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x425);  // _memcpy
     esp += 0xCu;
 atAA0448:
-    esi = memory<u32>(0x109CEECu);
+    esi = memory<u32>(game::exe::var::mission::fileSystem);
     edx = esp + 0x18;
     push(c, edx);
     eax = esp + 0x3C;
     push(c, eax);
     ecx = esp + 0x4FB0;
     memory<u8>(esp + 0x4FA8) = u8(3);
-    enter(c, esp, 0x4261A0u, 0xAA046Cu);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x44C);  // NativeString_Concat
     edx = memory<u32>(esi);
     push(c, 2);
     push(c, eax);
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u8>(esp + 0x4FA8) = u8(4);
-    enter(c, esp, eax, 0xAA0480u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x460);
     esi = eax;
     eax = memory<u32>(esp + 0x3C);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -380,9 +380,9 @@ atAA0448:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0xAA04A2u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x482);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xAA04A9u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x489);  // SizedStoragePool_ReturnBlock
 atAA04A9:
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u8>(esp + 0x4FA0) = u8(1);
@@ -391,9 +391,9 @@ atAA04A9:
     eax = ebx + 1;
     push(c, eax);
     push(c, edi);
-    enter(c, esp, 0x419CC0u, 0xAA04C1u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x4A1);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xAA04C8u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x4A8);  // SizedStoragePool_ReturnBlock
 atAA04C8:
     edx = memory<u32>(esi);
     edx = memory<u32>(edx + 0x24);
@@ -402,17 +402,17 @@ atAA04C8:
     eax = esp + 0x1C;
     push(c, eax);
     ecx = esi;
-    enter(c, esp, edx, 0xAA04DAu);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x4BA);
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x30);
     ecx = esi;
-    enter(c, esp, edx, 0xAA04E3u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x4C3);
     ebx = eax;
     eax = memory<u32>(esi);
     edi = edx;
     edx = memory<u32>(eax + 0x20);
     ecx = esi;
-    enter(c, esp, edx, 0xAA04F0u);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x4D0);
     { const u32 left = edx, right = edi, result = u32(left - right); carry = left < right; zero = result == 0; }
     if (!carry && !zero) goto atAA05F8;
     if (carry) goto atAA0502;
@@ -422,14 +422,14 @@ atAA0502:
     edx = memory<u32>(eax + 0x40);
     push(c, 0);
     ecx = esi;
-    enter(c, esp, edx, 0xAA050Du);
+    enter(c, esp, edx, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x4ED);
     eax = u16(eax);
     memory<u32>(esp + 0x14) = eax;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x40);
     push(c, 0);
     ecx = esi;
-    enter(c, esp, eax, 0xAA051Fu);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x4FF);
     ebx = memory<u32>(esp + 0x28);
     ecx = u16(eax);
     eax = memory<u32>(ebx + 4);
@@ -457,7 +457,7 @@ atAA053C:
 atAA055E:
     edi = memory<u32>(ebx + 8);
     if (eax <= edi) goto atAA056A;
-    enter(c, esp, 0xBF6713u, 0xAA056Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x54A);  // LIBCRT_unmatched_00bf6713
 atAA056A:
     eax = esp + 0x14;
     push(c, eax);
@@ -466,7 +466,7 @@ atAA056A:
     ecx = esp + 0x24;
     push(c, ecx);
     ecx = ebx;
-    enter(c, esp, 0xA9FF20u, 0xAA057Du);
+    enter(c, esp, game::exe::fn::other::fn_A9FF20, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x55D);
 atAA057D:
     edx = memory<u32>(ebp + 4);
     if (edx != 0) goto atAA0588;
@@ -491,7 +491,7 @@ atAA058F:
 atAA05B1:
     edi = memory<u32>(ebp + 8);
     if (edx <= edi) goto atAA05BD;
-    enter(c, esp, 0xBF6713u, 0xAA05BDu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x59D);  // LIBCRT_unmatched_00bf6713
 atAA05BD:
     eax = esp + 0x20;
     push(c, eax);
@@ -500,18 +500,18 @@ atAA05BD:
     ecx = esp + 0x4C;
     push(c, ecx);
     ecx = ebp;
-    enter(c, esp, 0xA9FF20u, 0xAA05D0u);
+    enter(c, esp, game::exe::fn::other::fn_A9FF20, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x5B0);
 atAA05D0:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x30);
     ecx = esi;
-    enter(c, esp, eax, 0xAA05D9u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x5B9);
     edi = edx;
     edx = memory<u32>(esi);
     ebx = eax;
     eax = memory<u32>(edx + 0x20);
     ecx = esi;
-    enter(c, esp, eax, 0xAA05E6u);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x5C6);
     { const u32 left = edx, right = edi, result = u32(left - right); carry = left < right; zero = result == 0; }
     if (carry) goto atAA0502;
     if (!carry && !zero) goto atAA05F8;
@@ -519,20 +519,20 @@ atAA05D0:
 atAA05F8:
     ecx = esi + 4;
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0xAA0602u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::other::BSP_Localization_ParseTableFile + 0x5E2);
     if (eax != 0) goto atAA060E;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx);
     ecx = esi;
-    enter(c, esp, eax, 0xAA060Eu);
+    enter(c, esp, eax, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x5EE);
 atAA060E:
     push(c, 0);
     ecx = esp + 0x30;
     memory<u8>(esp + 0x4FA4) = u8(0);
-    enter(c, esp, 0x427110u, 0xAA0621u);  // NativeStringVector_Resize
+    enter(c, esp, game::exe::fn::stringArray::resize, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x601);  // NativeStringVector_Resize
     ecx = memory<u32>(esp + 0x2C);
     push(c, ecx);
-    enter(c, esp, 0xBF6989u, 0xAA062Bu);  // _free_00bf6989
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x60B);  // _free_00bf6989
     ecx = memory<u32>(esp + 0x4FB0);
     esp += 4;
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -547,9 +547,9 @@ atAA060E:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0xAA065Bu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x63B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0xAA0662u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_Localization_ParseTableFile + 0x642);  // SizedStoragePool_ReturnBlock
 atAA0662:
     ecx = memory<u32>(esp + 0x4F88);
     memory<u32>(x32::g_fs) = ecx;
@@ -571,7 +571,7 @@ void enter_AC6600(Cpu& c) {
     u32 &word500 = memory<u32>(entry - 0x500), &word504 = memory<u32>(entry - 0x504), &word508 = memory<u32>(entry - 0x508), &word50C = memory<u32>(entry - 0x50C);
     u32 &word510 = memory<u32>(entry - 0x510), &word514 = memory<u32>(entry - 0x514), &word51C = memory<u32>(entry - 0x51C);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xCB8A93u;
+    word8 = game::exe::fn::hud::EHHandler_GuiPageConstruction_00cb8a93;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -582,13 +582,13 @@ void enter_AC6600(Cpu& c) {
     esi = ecx;
     word508 = 1;
     word4D8 = esi;
-    enter(c, entry - 0x508, 0xAA9390u, 0xAC662Cu);  // UIContext_Construct
+    enter(c, entry - 0x508, game::exe::fn::menu::constructWidget, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x2C);  // UIContext_Construct
     ebp = arg1;
     x0 = {};
     ebx = 0;
     edi = esi + 0x100;
     { const u32 left = edi, right = ebp, result = u32(left - right); zero = result == 0; }
-    memory<u32>(esi) = 0xD5BE38u;
+    memory<u32>(esi) = game::exe::vtable::GuiLayer;
     memory<u32>(esi + 0xEC) = ebx;
     memory<u32>(esi + 0xF0) = ebx;
     memory<u8>(esi + 0xF5) = u8(u8(ebx));
@@ -602,7 +602,7 @@ void enter_AC6600(Cpu& c) {
     word508 = 1;
     word50C = eax;
     ecx = edi;
-    enter(c, entry - 0x50C, 0x41DD40u, 0xAC6681u);  // NativeString_Resize
+    enter(c, entry - 0x50C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x81);  // NativeString_Resize
     if (memory<u32>(ebp) == ebx) goto atAC6699;
     eax = memory<u32>(edi);
     ecx = memory<u32>(edi + 4);
@@ -610,17 +610,17 @@ void enter_AC6600(Cpu& c) {
     eax = memory<u32>(ebp + 4);
     word50C = eax;
     word510 = ecx;
-    enter(c, entry - 0x510, 0xBF7680u, 0xAC6696u);  // _memcpy
+    enter(c, entry - 0x510, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x96);  // _memcpy
 atAC6699:
-    { const u32 bits = memory<u32>(0xD7A2F0u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A2F0); x0 = {}; x0.u[0] = bits; }
     x1 = {};
     setLow(edx, part<u8>(arg3, 0));
     eax = arg2;
     memory<u32>(esi + 0x108) = ebx;
     memory<u32>(esi + 0x10C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xCE3804u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3804); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x110) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x114) = x0.u[0];
     memory<u32>(esi + 0x118) = ebx;
     memory<u32>(esi + 0x11C) = x1.u[0];
@@ -631,24 +631,24 @@ atAC6699:
     part<u8>(word4, 0) = u8(1);
     memory<u32>(esi + 0x20) = x0.u[0];
     memory<u32>(esi + 0x24) = x0.u[0];
-    enter(c, entry - 0x508, 0xAA6720u, 0xAC6714u);  // GuiWidget_SetSceneNode
+    enter(c, entry - 0x508, game::exe::fn::menu::setNode, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x114);  // GuiWidget_SetSceneNode
     ecx = entry - 0x4D4;
-    enter(c, entry - 0x504, 0xB66BD0u, 0xAC671Du);  // LuaStateOwner_Construct
+    enter(c, entry - 0x504, game::exe::fn::mission::constructScripts, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x11D);  // LuaStateOwner_Construct
     word508 = 0x65u;
     ecx = entry - 0x4D4;
     part<u8>(word4, 0) = u8(2);
-    enter(c, entry - 0x508, 0xB6A020u, 0xAC6730u);  // LuaStateOwner_Open
+    enter(c, entry - 0x508, game::exe::fn::mission::openScripts, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x130);  // LuaStateOwner_Open
     word508 = ebx;
     ecx = (entry - 0x510);
     word4F4 = (entry - 0x510);
-    word514 = 0xD5CB64u;  // "_Common"
-    enter(c, entry - 0x514, 0x41E870u, 0xAC6744u);  // NativeString_Assign
+    word514 = game::exe::var::text::Common;  // "_Common"
+    enter(c, entry - 0x514, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x144);  // NativeString_Assign
     ecx = entry - 0x4F4;
-    enter(c, entry - 0x510, 0xAC5600u, 0xAC674Du);  // GuiScreen_ComposeScriptPath
+    enter(c, entry - 0x510, game::exe::fn::script::BSP_GuiScreen_ComposeScriptPath, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x14D);  // GuiScreen_ComposeScriptPath
     word50C = eax;
     ecx = entry - 0x4D4;
     part<u8>(word4, 0) = u8(3);
-    enter(c, entry - 0x50C, 0xB69D40u, 0xAC675Fu);  // LuaStateOwner_RunScriptWithOverrides
+    enter(c, entry - 0x50C, game::exe::fn::mission::runFile, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x15F);  // LuaStateOwner_RunScriptWithOverrides
     eax = word4F0;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(2);
@@ -658,19 +658,19 @@ atAC6699:
     ecx += 1;
     word50C = ecx;
     word510 = eax;
-    enter(c, entry - 0x510, 0x419CC0u, 0xAC677Fu);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x510, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x17F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x510, 0xBD1510u, 0xAC6786u);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x510, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x186);  // SizedStoragePool_ReturnBlock
 atAC6786:
     ecx = entry - 0x4F4;
     word508 = ecx;
     ecx = esi;
-    enter(c, entry - 0x508, 0xAC5770u, 0xAC6792u);  // GuiLayer_ComposeScriptPath
+    enter(c, entry - 0x508, game::exe::fn::script::BSP_GuiLayer_ComposeScriptPath, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x192);  // GuiLayer_ComposeScriptPath
     word508 = ebx;
     word50C = eax;
     ecx = entry - 0x4D4;
     part<u8>(word4, 0) = u8(4);
-    enter(c, entry - 0x50C, 0xB69D40u, 0xAC67A5u);  // LuaStateOwner_RunScriptWithOverrides
+    enter(c, entry - 0x50C, game::exe::fn::mission::runFile, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x1A5);  // LuaStateOwner_RunScriptWithOverrides
     eax = word4F0;
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(2);
@@ -680,18 +680,18 @@ atAC6786:
     ecx += 1;
     word50C = ecx;
     word510 = eax;
-    enter(c, entry - 0x510, 0x419CC0u, 0xAC67C5u);  // SizedStoragePool_GetSingleton
+    enter(c, entry - 0x510, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x1C5);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, entry - 0x510, 0xBD1510u, 0xAC67CCu);  // SizedStoragePool_ReturnBlock
+    enter(c, entry - 0x510, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x1CC);  // SizedStoragePool_ReturnBlock
 atAC67CC:
     edx = (entry - 0x518);
     word4F4 = (entry - 0x518);
     word51C = edx;
     ecx = entry - 0x4D4;
-    enter(c, entry - 0x51C, 0xB67980u, 0xAC67DFu);  // LuaStateOwner_GetGlobals
+    enter(c, entry - 0x51C, game::exe::fn::lua::globals, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x1DF);  // LuaStateOwner_GetGlobals
     ecx = entry - 0x4EC;
-    enter(c, entry - 0x518, 0x4425C0u, 0xAC67E8u);  // LuaReader_Construct
-    ecx = 0xD5CB24u;  // "GuiScreen"
+    enter(c, entry - 0x518, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x1E8);  // LuaReader_Construct
+    ecx = game::exe::var::text::GuiScreen;  // "GuiScreen"
     eax = 0;
     word508 = ecx;
     word50C = eax;
@@ -699,28 +699,28 @@ atAC67CC:
     edx = memory<u32>(eax + 4);
     ecx = entry - 0x4EC;
     part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x50C, edx, 0xAC6806u);
+    enter(c, entry - 0x50C, edx, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x206);
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x18);
     ecx = entry - 0x4EC;
     word508 = ecx;
     ecx = esi;
-    enter(c, entry - 0x508, edx, 0xAC6814u);
+    enter(c, entry - 0x508, edx, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x214);
     eax = word4EC;
     edx = memory<u32>(eax + 8);
     ecx = entry - 0x4EC;
-    enter(c, entry - 0x504, edx, 0xAC6821u);
+    enter(c, entry - 0x504, edx, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x221);
     ecx = memory<u32>(esi + 0x4C);
     word508 = ebx;
-    enter(c, entry - 0x508, 0xB6D890u, 0xAC682Au);  // Node_PropagateRootRegistration
-    word4EC = 0xCE44FCu;
+    enter(c, entry - 0x508, game::exe::fn::ship::initModel, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x22A);  // Node_PropagateRootRegistration
+    word4EC = game::exe::vtable::LuaReader;
     ecx = entry - 0x4E8;
     part<u8>(word4, 0) = u8(6);
-    enter(c, entry - 0x504, 0x441210u, 0xAC6843u);  // LuaObjectVector_Tidy
+    enter(c, entry - 0x504, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x243);  // LuaObjectVector_Tidy
     ecx = entry - 0x4D4;
-    word4EC = 0xCE374Cu;
+    word4EC = game::exe::var::rdata::rdata_CE374C;
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x504, 0xB669A0u, 0xAC685Cu);  // LuaStateOwner_Close_00b669a0
+    enter(c, entry - 0x504, game::exe::fn::mission::endScripts, game::exe::fn::script::BSP_GuiLayer_ConstructFromScript + 0x25C);  // LuaStateOwner_Close_00b669a0
     ecx = wordC;
     edi = word504;
     eax = esi;
@@ -732,8 +732,8 @@ atAC67CC:
 }
 
 x32::Rep rows[] = {
-    {0xAA0020, "auto_menu", "Localization_ParseTableFile", enter_AA0020},
-    {0xAC6600, "auto_menu", "GuiLayer_ConstructFromScript", enter_AC6600},
+    {s32(game::exe::fn::other::BSP_Localization_ParseTableFile), "auto_menu", "Localization_ParseTableFile", enter_AA0020},
+    {s32(game::exe::fn::script::BSP_GuiLayer_ConstructFromScript), "auto_menu", "GuiLayer_ConstructFromScript", enter_AC6600},
 };
 const bool installed = install(rows);
 }  // namespace

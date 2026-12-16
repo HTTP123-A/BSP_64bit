@@ -766,7 +766,7 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x5C0F20, "auto_menu", "HudMinimapScreen_Update", GAME_MEMBER(HudMinimapScreen_Update)},
+    {EXE_ROW(fn::menu::HudMinimapScreen_Update), "auto_menu", "HudMinimapScreen_Update", GAME_MEMBER(HudMinimapScreen_Update)},
 };
 const bool installed = install(rows);
 }  // namespace

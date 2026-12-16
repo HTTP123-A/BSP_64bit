@@ -103,7 +103,7 @@ void function_589620() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -134,7 +134,7 @@ Object_4* function_594540(Length_error_std* self, Object_4* object, u32 arg2, Ob
         Logic_error_std& logic_error_std = logic_error_std_.part;
         exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
         logic_error_std.field_0 = kTable_length_error_std;
-        exe::throwException(&logic_error_std, 0xd83f98);
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     }
     auto* child_4 = self->field_4.get();
     auto* missionScorePair = exe::STL_Tree_Buynode_MissionScorePair(child_4, object2, child_4, object3, 0);
@@ -380,7 +380,7 @@ s32 function_5C2DB0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 1076)));
@@ -399,18 +399,18 @@ void MissionTree_SelectById(MissionTree* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x5805A0, "auto_scene", "MissionTree_HasIjnDlcMissions", GAME_MEMBER(MissionTree_HasIjnDlcMissions)},
-    {0x5811F0, "auto_scene", "function_5811F0", GAME_MEMBER(function_5811F0)},
-    {0x585E70, "auto_scene", "function_585E70", GAME_MEMBER(function_585E70)},
-    {0x589480, "auto_scene", "TMPL_Rec1C_Construct", GAME_MEMBER(TMPL_Rec1C_Construct)},
-    {0x5894F0, "auto_scene", "TMPL_StringPair_CopyConstruct", GAME_MEMBER(TMPL_StringPair_CopyConstruct)},
-    {0x589620, "auto_scene", "function_589620", GAME_STDCALL(function_589620)},
-    {0x58A980, "auto_scene", "TMPL_Vector_ConstructN", GAME_MEMBER(TMPL_Vector_ConstructN)},
-    {0x594540, "auto_scene", "function_594540", GAME_MEMBER(function_594540)},
-    {0x594740, "auto_scene", "function_594740", GAME_MEMBER(function_594740)},
-    {0x594860, "auto_scene", "function_594860", GAME_MEMBER(function_594860)},
-    {0x5C2DB0, "auto_scene", "function_5C2DB0", GAME_MEMBER(function_5C2DB0)},
-    {0x5C35D0, "auto_scene", "MissionTree_SelectById", GAME_MEMBER(MissionTree_SelectById)},
+    {EXE_ROW(fn::scene::MissionTree_HasIjnDlcMissions), "auto_scene", "MissionTree_HasIjnDlcMissions", GAME_MEMBER(MissionTree_HasIjnDlcMissions)},
+    {EXE_ROW(fn::scene::fn_5811F0), "auto_scene", "function_5811F0", GAME_MEMBER(function_5811F0)},
+    {EXE_ROW(fn::scene::fn_585E70), "auto_scene", "function_585E70", GAME_MEMBER(function_585E70)},
+    {EXE_ROW(fn::scene::TMPL_Rec1C_Construct), "auto_scene", "TMPL_Rec1C_Construct", GAME_MEMBER(TMPL_Rec1C_Construct)},
+    {EXE_ROW(fn::scene::TMPL_StringPair_CopyConstruct), "auto_scene", "TMPL_StringPair_CopyConstruct", GAME_MEMBER(TMPL_StringPair_CopyConstruct)},
+    {EXE_ROW(fn::scene::fn_589620), "auto_scene", "function_589620", GAME_STDCALL(function_589620)},
+    {EXE_ROW(fn::other::TMPL_Vector_ConstructN_0058a980), "auto_scene", "TMPL_Vector_ConstructN", GAME_MEMBER(TMPL_Vector_ConstructN)},
+    {EXE_ROW(fn::scene::fn_594540), "auto_scene", "function_594540", GAME_MEMBER(function_594540)},
+    {EXE_ROW(fn::scene::fn_594740), "auto_scene", "function_594740", GAME_MEMBER(function_594740)},
+    {EXE_ROW(fn::scene::function_594860), "auto_scene", "function_594860", GAME_MEMBER(function_594860)},
+    {EXE_ROW(fn::scene::fn_5C2DB0), "auto_scene", "function_5C2DB0", GAME_MEMBER(function_5C2DB0)},
+    {EXE_ROW(fn::script::BSP_MissionTree_SelectById), "auto_scene", "MissionTree_SelectById", GAME_MEMBER(MissionTree_SelectById)},
 };
 extern "C" const x32::Fn k3a_005811F0 = GAME_MEMBER(function_5811F0); extern "C" void k3_005811F0(x32::Cpu& c) { k3a_005811F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00585E70 = GAME_MEMBER(function_585E70); extern "C" void k3_00585E70(x32::Cpu& c) { k3a_00585E70(c); }   // K3 direct target

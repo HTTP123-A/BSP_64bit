@@ -11,7 +11,7 @@ void function_848590(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {0x848590, "auto_ships", "function_848590", GAME_CDECL(function_848590)},
+    {EXE_ROW(fn::ships::fn_848590), "auto_ships", "function_848590", GAME_CDECL(function_848590)},
 };
 extern "C" const x32::Fn k3a_00848590 = GAME_CDECL(function_848590); extern "C" void k3_00848590(x32::Cpu& c) { k3a_00848590(c); }   // K3 direct target
 const bool installed = install(rows);

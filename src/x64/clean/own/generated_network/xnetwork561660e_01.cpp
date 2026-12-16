@@ -183,7 +183,7 @@ void LeaderboardsScreen_RefreshFilterLabel(LeaderboardsScreen* self) {
         callVirtual(self->upperArrows.get(), 24 /* SetActive */, {1});
         self->upperArrows->field_149 = 0;
         exe::GuiListbox_SetListener(self->upperArrows, &self->field_8);
-        exe::GuiListbox_SetField124(self->upperArrows, 0x3ec66666, 0);
+        exe::GuiListbox_SetField124(self->upperArrows, s32(floatBits(0.3875f)), 0);
         auto* p = &self->upperArrows->field_12C;
         p->x = float(0.010416666977107525);
         p->y = float(0.0027777778450399637);
@@ -266,7 +266,7 @@ void LeaderboardsScreen_Enter(LeaderboardsScreen* self) {
     exe::FrontEndFrame_Select(0, 0, 0, &string2);
     string2.destroy();
     exe::FrontEndFrame_SetFlag(2, 0);
-    string2.construct(pointer<char>(0xCE3A0Cu));
+    string2.construct(pointer<char>(game::exe::var::strings::empty));
     exe::MainMenuCommandBar_SetHelpLine(g_E1930C, &string2);
     string2.destroy();
     auto* string3 = as<String>(advance(self->guiText_13C.get(), 244));
@@ -274,7 +274,7 @@ void LeaderboardsScreen_Enter(LeaderboardsScreen* self) {
     string.length = 0;
     string.characters.address = 0;
     string.assign(*string3);
-    exe::GuiText_SetLocalisedCString(self->guiText_13C, 0, 0xce3a0c, 1);
+    exe::GuiText_SetLocalisedCString(self->guiText_13C, 0, s32(game::exe::var::strings::empty), 1);
     exe::GuiText_SetEllipsizedSource(self->guiText_13C, 0, &string, -1.0f, 1);
     exe::NativeString_Assign(advance(&string2, 8), table_E086B4[g_E19430]);
     exe::GuiText_SetEllipsizedSource(self->guiText_134, 0, advance(&string2, 8), -1.0f, 1);
@@ -307,7 +307,7 @@ void function_562BA0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -328,18 +328,18 @@ void function_562C50(LeaderboardRow* leaderboardRow, LeaderboardRow* leaderboard
 void enter_561660(Cpu& c) { enterPrivate(c, 0, [&] { return LeaderboardsScreen_ShowSelectedBoardName(incoming<LeaderboardsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x561660, "auto_network", "LeaderboardsScreen_ShowSelectedBoardName", enter_561660},
-    {0x5617C0, "auto_network", "LeaderboardRow_Destroy", GAME_MEMBER(LeaderboardRow_Destroy)},
-    {0x561860, "auto_network", "LeaderboardsScreen_MoveSelection", GAME_MEMBER(LeaderboardsScreen_MoveSelection)},
-    {0x561AD0, "auto_network", "LeaderboardsScreen_SyncSelection", GAME_MEMBER(LeaderboardsScreen_SyncSelection)},
-    {0x561BE0, "auto_network", "LeaderboardsScreen_RefreshFilterLabel", GAME_MEMBER(LeaderboardsScreen_RefreshFilterLabel)},
-    {0x561E50, "auto_network", "LeaderboardsScreen_OnListboxSelectionChanged", GAME_MEMBER(LeaderboardsScreen_OnListboxSelectionChanged)},
-    {0x562490, "auto_network", "LeaderboardRow_CopyConstruct", GAME_MEMBER(LeaderboardRow_CopyConstruct)},
-    {0x5625A0, "auto_network", "LeaderboardRow_Assign", GAME_MEMBER(LeaderboardRow_Assign)},
-    {0x562750, "auto_network", "LeaderboardsScreen_Enter", GAME_MEMBER(LeaderboardsScreen_Enter)},
-    {0x562BA0, "auto_network", "function_562BA0", GAME_STDCALL(function_562BA0)},
-    {0x562C10, "auto_network", "function_562C10", GAME_CDECL(function_562C10)},
-    {0x562C50, "auto_network", "function_562C50", GAME_CDECL(function_562C50)},
+    {s32(game::exe::fn::other::BSP_LeaderboardsScreen_ShowSelectedBoardName), "auto_network", "LeaderboardsScreen_ShowSelectedBoardName", enter_561660},
+    {EXE_ROW(fn::other::BSP_LeaderboardRow_Destroy), "auto_network", "LeaderboardRow_Destroy", GAME_MEMBER(LeaderboardRow_Destroy)},
+    {EXE_ROW(fn::other::BSP_LeaderboardsScreen_MoveSelection), "auto_network", "LeaderboardsScreen_MoveSelection", GAME_MEMBER(LeaderboardsScreen_MoveSelection)},
+    {EXE_ROW(fn::other::BSP_LeaderboardsScreen_SyncSelection), "auto_network", "LeaderboardsScreen_SyncSelection", GAME_MEMBER(LeaderboardsScreen_SyncSelection)},
+    {EXE_ROW(fn::other::BSP_LeaderboardsScreen_RefreshFilterLabel), "auto_network", "LeaderboardsScreen_RefreshFilterLabel", GAME_MEMBER(LeaderboardsScreen_RefreshFilterLabel)},
+    {EXE_ROW(fn::network::LeaderboardsScreen_OnListboxSelectionChanged), "auto_network", "LeaderboardsScreen_OnListboxSelectionChanged", GAME_MEMBER(LeaderboardsScreen_OnListboxSelectionChanged)},
+    {EXE_ROW(fn::other::BSP_LeaderboardRow_CopyConstruct), "auto_network", "LeaderboardRow_CopyConstruct", GAME_MEMBER(LeaderboardRow_CopyConstruct)},
+    {EXE_ROW(fn::other::BSP_LeaderboardRow_Assign), "auto_network", "LeaderboardRow_Assign", GAME_MEMBER(LeaderboardRow_Assign)},
+    {EXE_ROW(fn::network::LeaderboardsScreen_Enter), "auto_network", "LeaderboardsScreen_Enter", GAME_MEMBER(LeaderboardsScreen_Enter)},
+    {EXE_ROW(fn::network::fn_562BA0), "auto_network", "function_562BA0", GAME_STDCALL(function_562BA0)},
+    {EXE_ROW(fn::network::fn_562C10), "auto_network", "function_562C10", GAME_CDECL(function_562C10)},
+    {EXE_ROW(fn::network::fn_562C50), "auto_network", "function_562C50", GAME_CDECL(function_562C50)},
 };
 extern "C" const x32::Fn k3a_005617C0 = GAME_MEMBER(LeaderboardRow_Destroy); extern "C" void k3_005617C0(x32::Cpu& c) { k3a_005617C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00561860 = GAME_MEMBER(LeaderboardsScreen_MoveSelection); extern "C" void k3_00561860(x32::Cpu& c) { k3a_00561860(c); }   // K3 direct target

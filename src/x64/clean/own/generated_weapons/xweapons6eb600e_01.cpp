@@ -147,12 +147,12 @@ void MCatapult_InitDevice(MCatapult* self) {
 }
 
 x32::Rep rows[] = {
-    {0x6EB600, "auto_weapons", "MCatapult_VSlot9C_Thunk", GAME_MEMBER(MCatapult_VSlot9C_Thunk)},
-    {0x6EC770, "auto_weapons", "function_6EC770", GAME_MEMBER(function_6EC770)},
-    {0x6EC780, "auto_weapons", "function_6EC780", GAME_MEMBER(function_6EC780)},
-    {0x6EC790, "auto_weapons", "function_6EC790", GAME_MEMBER(function_6EC790)},
-    {0x6EC7F0, "auto_weapons", "MCatapult_DestructBody", GAME_MEMBER(MCatapult_DestructBody)},
-    {0x6ECBE0, "auto_weapons", "MCatapult_InitDevice", GAME_MEMBER(MCatapult_InitDevice)},
+    {EXE_ROW(fn::weapons::MCatapult_VSlot9C_Thunk), "auto_weapons", "MCatapult_VSlot9C_Thunk", GAME_MEMBER(MCatapult_VSlot9C_Thunk)},
+    {EXE_ROW(fn::weapons::function_6EC770), "auto_weapons", "function_6EC770", GAME_MEMBER(function_6EC770)},
+    {EXE_ROW(fn::weapons::function_6EC780), "auto_weapons", "function_6EC780", GAME_MEMBER(function_6EC780)},
+    {EXE_ROW(fn::weapons::function_6EC790), "auto_weapons", "function_6EC790", GAME_MEMBER(function_6EC790)},
+    {EXE_ROW(fn::other::BSP_MCatapult_DestructBody), "auto_weapons", "MCatapult_DestructBody", GAME_MEMBER(MCatapult_DestructBody)},
+    {EXE_ROW(fn::weapons::MCatapult_InitDevice), "auto_weapons", "MCatapult_InitDevice", GAME_MEMBER(MCatapult_InitDevice)},
 };
 extern "C" const x32::Fn k3a_006EC7F0 = GAME_MEMBER(MCatapult_DestructBody); extern "C" void k3_006EC7F0(x32::Cpu& c) { k3a_006EC7F0(c); }   // K3 direct target
 const bool installed = install(rows);

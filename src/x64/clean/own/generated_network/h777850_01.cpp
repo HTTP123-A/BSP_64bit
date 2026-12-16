@@ -152,7 +152,7 @@ void Session_PumpReceiveQueue(Session* self) {
 }
 
 x32::Rep rows[] = {
-    {0x777850, "auto_network", "Session_PumpReceiveQueue", GAME_MEMBER(Session_PumpReceiveQueue)},
+    {EXE_ROW(fn::network::BSP_Session_PumpReceiveQueue), "auto_network", "Session_PumpReceiveQueue", GAME_MEMBER(Session_PumpReceiveQueue)},
 };
 const bool installed = install(rows);
 }  // namespace

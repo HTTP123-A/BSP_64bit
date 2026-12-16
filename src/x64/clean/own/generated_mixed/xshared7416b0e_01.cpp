@@ -135,18 +135,18 @@ void LandVehicle_SendCreateMessage(LandVehicle* self, s32 arg1) {
 void enter_74CD90(Cpu& c) { enterPrivate(c, 1, [&] { return land_vehicle_handle_message(incoming<LandVehicle*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x7416B0, "auto_mixed", "function_7416B0", GAME_MEMBER(function_7416B0)},
-    {0x741D40, "auto_mixed", "LandConvoy_SendCreateMessage", GAME_MEMBER(LandConvoy_SendCreateMessage)},
-    {0x743E60, "auto_mixed", "function_743E60", GAME_MEMBER(function_743E60)},
-    {0x743F30, "auto_mixed", "function_743F30", GAME_MEMBER(function_743F30)},
-    {0x749050, "auto_mixed", "VehicleClass_ConstructBase", GAME_MEMBER(VehicleClass_ConstructBase)},
-    {0x749E10, "auto_mixed", "land_at_pad_write", GAME_MEMBER(land_at_pad_write)},
-    {0x749E40, "auto_mixed", "land_at_pad_read", GAME_MEMBER(land_at_pad_read)},
-    {0x74BDA0, "auto_mixed", "function_74BDA0", GAME_MEMBER(function_74BDA0)},
-    {0x74CCB0, "auto_mixed", "land_vehicle_create_read", GAME_MEMBER(land_vehicle_create_read)},
-    {0x74CCC0, "auto_mixed", "function_74CCC0", GAME_MEMBER(function_74CCC0)},
-    {0x74CD90, "auto_mixed", "land_vehicle_handle_message", enter_74CD90},
-    {0x74CDB0, "auto_mixed", "LandVehicle_SendCreateMessage", GAME_MEMBER(LandVehicle_SendCreateMessage)},
+    {EXE_ROW(fn::mixed::function_7416B0), "auto_mixed", "function_7416B0", GAME_MEMBER(function_7416B0)},
+    {EXE_ROW(fn::mixed::LandConvoy_SendCreateMessage), "auto_mixed", "LandConvoy_SendCreateMessage", GAME_MEMBER(LandConvoy_SendCreateMessage)},
+    {EXE_ROW(fn::mixed::function_743E60), "auto_mixed", "function_743E60", GAME_MEMBER(function_743E60)},
+    {EXE_ROW(fn::mixed::function_743F30), "auto_mixed", "function_743F30", GAME_MEMBER(function_743F30)},
+    {EXE_ROW(fn::other::BSP_VehicleClass_ConstructBase), "auto_mixed", "VehicleClass_ConstructBase", GAME_MEMBER(VehicleClass_ConstructBase)},
+    {EXE_ROW(fn::mixed::land_at_pad_write), "auto_mixed", "land_at_pad_write", GAME_MEMBER(land_at_pad_write)},
+    {EXE_ROW(fn::mixed::land_at_pad_read), "auto_mixed", "land_at_pad_read", GAME_MEMBER(land_at_pad_read)},
+    {EXE_ROW(fn::mixed::function_74BDA0), "auto_mixed", "function_74BDA0", GAME_MEMBER(function_74BDA0)},
+    {EXE_ROW(fn::mixed::land_vehicle_create_read), "auto_mixed", "land_vehicle_create_read", GAME_MEMBER(land_vehicle_create_read)},
+    {EXE_ROW(fn::mixed::function_74CCC0), "auto_mixed", "function_74CCC0", GAME_MEMBER(function_74CCC0)},
+    {s32(game::exe::fn::other::BSP_land_vehicle_handle_message_0074cd90), "auto_mixed", "land_vehicle_handle_message", enter_74CD90},
+    {EXE_ROW(fn::mixed::LandVehicle_SendCreateMessage), "auto_mixed", "LandVehicle_SendCreateMessage", GAME_MEMBER(LandVehicle_SendCreateMessage)},
 };
 extern "C" const x32::Fn k3a_00749050 = GAME_MEMBER(VehicleClass_ConstructBase); extern "C" void k3_00749050(x32::Cpu& c) { k3a_00749050(c); }   // K3 direct target
 const bool installed = install(rows);

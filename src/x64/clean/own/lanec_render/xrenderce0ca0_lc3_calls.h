@@ -6,7 +6,7 @@
 namespace game::xrenderce0ca0_lc3 {
 
 namespace exe {
-inline s32 D3D9Texture2DPool_Destroy(Word self) { return call<s32>(0xB3E430, self); }
-inline s32 CubeTexturePool_Destroy(Word self) { return call<s32>(0xB3E5B0, self); }
+inline s32 D3D9Texture2DPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_D3D9Texture2DPool_Destroy, self); }
+inline s32 CubeTexturePool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_CubeTexturePool_Destroy, self); }
 }
 }

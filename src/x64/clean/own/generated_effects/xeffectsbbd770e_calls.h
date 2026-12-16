@@ -5,28 +5,28 @@
 #include "xeffectsbbd770e_types.h"
 
 namespace game::xeffectsbbd770e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kTable_CloudInstance = 0xD64528;   // table of functions
-constexpr u32 kTable_CloudManager = 0xD644F8;   // table of functions
-constexpr u32 kTable_LogicalTextureBase = 0xCEB130;   // table of functions
-constexpr u32 kText_cloud_group = 0xD6450C;   // "cloud group"
-inline Object_11& g_1090920 = global<Object_11>(0x1090920);
-inline Ref<Object_13>& g_10909B0 = global<Ref<Object_13>>(0x10909B0);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kTable_CloudInstance = game::exe::var::rdata::rdata_D64528;   // table of functions
+constexpr u32 kTable_CloudManager = game::exe::var::rdata::rdata_D644F8;   // table of functions
+constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
+constexpr u32 kText_cloud_group = game::exe::var::text::cloud_group;   // "cloud group"
+inline Object_11& g_1090920 = global<Object_11>(game::exe::var::data::data_1090920);
+inline Ref<Object_13>& g_10909B0 = global<Ref<Object_13>>(game::exe::var::effects::puffFactory);
 namespace exe {
-inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(0xB6D890, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
-inline s32 Node_UnlinkAndRelease(Word self) { return call<s32>(0xB6DFA0, self); }
-inline s32 Model_Destroy(Word self) { return call<s32>(0xB750C0, self); }
-inline Group* GroupPool_AllocateStaticRawSlot() { return call<Group*>(0xB8F450, 0); }
-inline Node* Group_Construct(Word self, Word a1) { return call<Node*>(0xB8F5E0, self, {a1}); }
-inline s32 CloudInstanceVector_Reserve(Word self, Word a1) { return call<s32>(0xBBD110, self, {a1}); }
-inline s32 CloudClassVector_Resize(Word self, Word a1) { return call<s32>(0xBBD170, self, {a1}); }
-inline s32 CloudInstanceVector_Resize(Word self, Word a1) { return call<s32>(0xBBD1D0, self, {a1}); }
-inline s32 CloudManager_UpdateFrameAndInstances(Word self, Word a1, Word a2) { return call<s32>(0xBBD310, self, {a1, a2}); }
-inline s32 TMPL_PointerArray_Resize(Word self, Word a1) { return call<s32>(0xBBD640, self, {a1}); }
-inline bool PointerVector_RemoveSwapLast(Word self, Word a1) { return call<bool>(0xBBD880, self, {a1}); }
-inline s32 Atmosphere_GetSource(Word self) { return call<s32>(0xBBDDC0, self); }
-inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(game::exe::fn::ship::initModel, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
+inline s32 Node_UnlinkAndRelease(Word self) { return call<s32>(game::exe::fn::effects::endNode, self); }
+inline s32 Model_Destroy(Word self) { return call<s32>(game::exe::fn::effects::endModel, self); }
+inline Group* GroupPool_AllocateStaticRawSlot() { return call<Group*>(game::exe::fn::other::BSP_GroupPool_AllocateStaticRawSlot, 0); }
+inline Node* Group_Construct(Word self, Word a1) { return callVia<Node*>(k3_00B8F5E0, game::exe::fn::other::BSP_Group_Construct, self, {a1}); }
+inline s32 CloudInstanceVector_Reserve(Word self, Word a1) { return call<s32>(game::exe::fn::ocean::BSP_CloudInstanceVector_Reserve, self, {a1}); }
+inline s32 CloudClassVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00BBD170, game::exe::fn::ocean::BSP_CloudClassVector_Resize, self, {a1}); }
+inline s32 CloudInstanceVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00BBD1D0, game::exe::fn::ocean::BSP_CloudInstanceVector_Resize, self, {a1}); }
+inline s32 CloudManager_UpdateFrameAndInstances(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ocean::BSP_CloudManager_UpdateFrameAndInstances, self, {a1, a2}); }
+inline s32 TMPL_PointerArray_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::other::TMPL_PointerArray_Resize_00bbd640, self, {a1}); }
+inline bool PointerVector_RemoveSwapLast(Word self, Word a1) { return callVia<bool>(k3_00BBD880, game::exe::fn::other::BSP_PointerVector_RemoveSwapLast, self, {a1}); }
+inline s32 Atmosphere_GetSource(Word self) { return callVia<s32>(k3_00BBDDC0, game::exe::fn::other::BSP_Atmosphere_GetSource, self); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 }
 }

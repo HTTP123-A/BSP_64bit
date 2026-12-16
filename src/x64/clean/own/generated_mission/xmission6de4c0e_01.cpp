@@ -80,7 +80,7 @@ CommandClass* CommandClass_BaseScalarDeletingDestructor(CommandClass* self, u32 
             if (!(arg1 & 1)) return self;
         }
         else {
-            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_9);
+            exe::TMPL_DList_EraseNode(game::exe::var::data::data_E19A6C, object_9);
             if (!(arg1 & 1)) return self;
         }
     }
@@ -114,17 +114,17 @@ s32 CommandClass_Dogfight_Name() {
 }
 
 x32::Rep rows[] = {
-    {0x6DE4C0, "auto_mission", "MarkerManager_ClearPositionMarker", GAME_MEMBER(MarkerManager_ClearPositionMarker)},
-    {0x6E0E00, "auto_mission", "ObserverMember9348_Construct", GAME_MEMBER(ObserverMember9348_Construct)},
-    {0x6E1B90, "auto_mission", "AttackerHandle_Repoint", GAME_MEMBER(AttackerHandle_Repoint)},
-    {0x6F7B30, "auto_mission", "CommandClass_CompareFourthConstant", GAME_REGISTERS(CommandClass_CompareFourthConstant)},
-    {0x6F7F30, "auto_mission", "CommandClass_BaseName", GAME_STDCALL(CommandClass_BaseName)},
-    {0x6F7F90, "auto_mission", "CommandClass_BaseScalarDeletingDestructor", GAME_MEMBER(CommandClass_BaseScalarDeletingDestructor)},
-    {0x6F8010, "auto_mission", "CommandClass_SetTarget_Name", GAME_STDCALL(CommandClass_SetTarget_Name)},
-    {0x6F80B0, "auto_mission", "CommandClass_ClearTarget_Name", GAME_STDCALL(CommandClass_ClearTarget_Name)},
-    {0x6F8150, "auto_mission", "CommandClass_ClearOrders_Name", GAME_STDCALL(CommandClass_ClearOrders_Name)},
-    {0x6F8650, "auto_mission", "CommandClass_Strafe_Name", GAME_STDCALL(CommandClass_Strafe_Name)},
-    {0x6F8790, "auto_mission", "CommandClass_Dogfight_Name", GAME_STDCALL(CommandClass_Dogfight_Name)},
+    {EXE_ROW(fn::mission::markerDropPlace), "auto_mission", "MarkerManager_ClearPositionMarker", GAME_MEMBER(MarkerManager_ClearPositionMarker)},
+    {EXE_ROW(fn::other::BSP_ObserverMember9348_Construct), "auto_mission", "ObserverMember9348_Construct", GAME_MEMBER(ObserverMember9348_Construct)},
+    {EXE_ROW(fn::mission::AttackerHandle_Repoint), "auto_mission", "AttackerHandle_Repoint", GAME_MEMBER(AttackerHandle_Repoint)},
+    {EXE_ROW(fn::other::BSP_CommandClass_CompareFourthConstant), "auto_mission", "CommandClass_CompareFourthConstant", GAME_REGISTERS(CommandClass_CompareFourthConstant)},
+    {EXE_ROW(fn::mission::CommandClass_BaseName), "auto_mission", "CommandClass_BaseName", GAME_STDCALL(CommandClass_BaseName)},
+    {EXE_ROW(fn::mission::CommandClass_BaseScalarDeletingDestructor), "auto_mission", "CommandClass_BaseScalarDeletingDestructor", GAME_MEMBER(CommandClass_BaseScalarDeletingDestructor)},
+    {EXE_ROW(fn::mission::CommandClass_SetTarget_Name), "auto_mission", "CommandClass_SetTarget_Name", GAME_STDCALL(CommandClass_SetTarget_Name)},
+    {EXE_ROW(fn::mission::CommandClass_ClearTarget_Name), "auto_mission", "CommandClass_ClearTarget_Name", GAME_STDCALL(CommandClass_ClearTarget_Name)},
+    {EXE_ROW(fn::mission::CommandClass_ClearOrders_Name), "auto_mission", "CommandClass_ClearOrders_Name", GAME_STDCALL(CommandClass_ClearOrders_Name)},
+    {EXE_ROW(fn::mission::CommandClass_Strafe_Name), "auto_mission", "CommandClass_Strafe_Name", GAME_STDCALL(CommandClass_Strafe_Name)},
+    {EXE_ROW(fn::mission::CommandClass_Dogfight_Name), "auto_mission", "CommandClass_Dogfight_Name", GAME_STDCALL(CommandClass_Dogfight_Name)},
 };
 extern "C" const x32::Fn k3a_006E0E00 = GAME_MEMBER(ObserverMember9348_Construct); extern "C" void k3_006E0E00(x32::Cpu& c) { k3a_006E0E00(c); }   // K3 direct target
 const bool installed = install(rows);

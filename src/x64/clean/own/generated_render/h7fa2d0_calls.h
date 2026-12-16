@@ -3,8 +3,8 @@
 #include "h7fa2d0_types.h"
 
 namespace game::h7fa2d0 {
-inline Ref<Device>& g_F8D394 = global<Ref<Device>>(0xF8D394);
+inline Ref<Device>& g_F8D394 = global<Ref<Device>>(game::exe::var::mission::renderer);
 namespace exe {
-inline void NoseArt_GetTexturePathRet(Word self, Word result, Word part) { callVia<u32>(k3_007F9F70, 0x7F9F70, self, {result, part}); }
+inline void NoseArt_GetTexturePathRet(Word self, Word result, Word part) { callVia<u32>(k3_007F9F70, game::exe::fn::render::BSP_NoseArt_GetTexturePathRet, self, {result, part}); }
 }
 }

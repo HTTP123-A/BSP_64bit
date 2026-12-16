@@ -5,14 +5,14 @@
 #include "xmixedaf0990r_types.h"
 
 namespace game::xmixedaf0990r {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
-constexpr u32 kTable_GraphicsSingleton = 0xD5D7E8;   // table of functions
-constexpr u32 kTable_GraphicsSingleton_ = 0xD5D7F4;   // table of functions
-constexpr u32 kTable_GraphicsSingleton__ = 0xD5D7F0;   // table of functions
-inline Ref<Object_1>& g_F8C278 = global<Ref<Object_1>>(0xF8C278);
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
+constexpr u32 kTable_GraphicsSingleton = game::exe::var::rdata::rdata_D5D7E8;   // table of functions
+constexpr u32 kTable_GraphicsSingleton_ = game::exe::var::rdata::rdata_D5D7F4;   // table of functions
+constexpr u32 kTable_GraphicsSingleton__ = game::exe::var::rdata::rdata_D5D7F0;   // table of functions
+inline Ref<Object_1>& g_F8C278 = global<Ref<Object_1>>(game::exe::var::data::data_F8C278);
 namespace exe {
-inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, 0xBD0C30, self, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(0x415350, 0); }
+inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
 }
 }

@@ -419,7 +419,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                     characters = string6->characters.address;
                     if (characters == 0) break;
                     length2 = string6->length;
-                    object4 = pointer<Object_21>(0xCE3A90);
+                    object4 = pointer<Object_21>(game::exe::var::rdata::rdata_CE3A90);
                 }
                 std::memcpy(pointer<void>(characters), object4, u32(length2));
             } while (false);
@@ -574,13 +574,13 @@ void RewardsScreen_HandleGuiEvent(RewardsScreen* self, Object_31* object) {
     if (callVirtual<s32>(object, 23) == 3) {
         callVirtual(object, 19, {1.0f});
         auto* child_F0 = object->field_F0.get();
-        if (!child_F0) child_F0 = pointer<u8>(0xE196AC);
+        if (!child_F0) child_F0 = pointer<u8>(game::exe::var::data::data_E196AC);
         if (*child_F0 == 162) {
             exe::RewardsScreen_Continue(advance(self, -12));
         }
         else {
             auto* child_F02 = object->field_F0.get();
-            if (!child_F02) child_F02 = pointer<u8>(0xE196AC);
+            if (!child_F02) child_F02 = pointer<u8>(game::exe::var::data::data_E196AC);
             if (*child_F02 == 165) {
                 if (self->field_4C == 1) {
                     auto* rewardsScreen = advance(self, -12);
@@ -593,7 +593,7 @@ void RewardsScreen_HandleGuiEvent(RewardsScreen* self, Object_31* object) {
             }
             else {
                 auto* child_F03 = object->field_F0.get();
-                if (!child_F03) child_F03 = pointer<u8>(0xE196AC);
+                if (!child_F03) child_F03 = pointer<u8>(game::exe::var::data::data_E196AC);
                 if (*child_F03 == 167 && self->field_4C == 1 && callVirtual<bool>(g_F8A2FC.get(), 102)) {
                     auto* xenonSystemManager2 = g_F8ABE8.get();
                     auto* rewardsScreen2 = advance(self, -12);
@@ -611,10 +611,10 @@ void RewardsScreen_HandleGuiEvent(RewardsScreen* self, Object_31* object) {
     else {
         do {
             if (object == self->field_B8.get()) {
-                exe::GuiScroller_SetAutoScroll(&self->previousArrow, 1, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->previousArrow, 1, s32(floatBits(0.004f)), 1);
             }
             else if (object == self->field_BC.get()) {
-                exe::GuiScroller_SetAutoScroll(&self->previousArrow, 2, 0x3b83126f, 1);
+                exe::GuiScroller_SetAutoScroll(&self->previousArrow, 2, s32(floatBits(0.004f)), 1);
             }
             else {
                 GuiScroller* guiScroller{};
@@ -631,11 +631,11 @@ void RewardsScreen_HandleGuiEvent(RewardsScreen* self, Object_31* object) {
                         break;
                     }
                     if (object == self->field_110.get()) {
-                        exe::GuiScroller_SetAutoScroll(&self->field_11C, 1, 0x3b83126f, 1);
+                        exe::GuiScroller_SetAutoScroll(&self->field_11C, 1, s32(floatBits(0.004f)), 1);
                         break;
                     }
                     if (object == self->field_114.get()) {
-                        exe::GuiScroller_SetAutoScroll(&self->field_11C, 2, 0x3b83126f, 1);
+                        exe::GuiScroller_SetAutoScroll(&self->field_11C, 2, s32(floatBits(0.004f)), 1);
                         break;
                     }
                     if (object == self->field_118.get()) {
@@ -643,11 +643,11 @@ void RewardsScreen_HandleGuiEvent(RewardsScreen* self, Object_31* object) {
                     }
                     else {
                         if (object == self->field_184.get()) {
-                            exe::GuiScroller_SetAutoScroll(&self->field_190, 1, 0x3b83126f, 1);
+                            exe::GuiScroller_SetAutoScroll(&self->field_190, 1, s32(floatBits(0.004f)), 1);
                             break;
                         }
                         if (object == self->field_188.get()) {
-                            exe::GuiScroller_SetAutoScroll(&self->field_190, 2, 0x3b83126f, 1);
+                            exe::GuiScroller_SetAutoScroll(&self->field_190, 2, s32(floatBits(0.004f)), 1);
                             break;
                         }
                         if (object != self->field_18C.get()) break;
@@ -714,7 +714,7 @@ Game* HudSceneInitScreen_Enter(HudSceneInitScreen* self) {
                 break;
             }
         }
-        assign = pointer<void>(exe::NativeString_Assign(&string3, 0xce3a0c));
+        assign = pointer<void>(exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty)));
         string.length = 1;
     } while (false);
     String string2{};
@@ -728,7 +728,7 @@ Game* HudSceneInitScreen_Enter(HudSceneInitScreen* self) {
     string.construct(pointer<char>(kText_title_Text));
     auto* childByName2 = exe::GuiWidget_FindChildByName(childByName, &string, 1);
     string.destroy();
-    exe::GuiText_SetLocalisedSource(childByName2, 0, 0xE08790u, 1);
+    exe::GuiText_SetLocalisedSource(childByName2, 0, game::exe::var::data::missionTitle, 1);
     string3.construct(pointer<char>(kText_frameFlag_Icon));
     auto* childByName3 = exe::GuiWidget_FindChildByName(childByName, &string3, 1);
     callVirtual(childByName3, 34, {g_E08798 != 0, 0, 1.0f});
@@ -766,18 +766,18 @@ Game* HudSceneInitScreen_Enter(HudSceneInitScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x625A50, "auto_menu", "function_625A50", GAME_MEMBER(function_625A50)},
-    {0x625E40, "auto_menu", "function_625E40", GAME_MEMBER(function_625E40)},
-    {0x626630, "auto_menu", "RewardsScreen_Construct", GAME_MEMBER(RewardsScreen_Construct)},
-    {0x626770, "auto_menu", "RewardsScreen_Destruct", GAME_MEMBER(RewardsScreen_Destruct)},
-    {0x627660, "auto_menu", "function_627660", GAME_MEMBER(function_627660)},
-    {0x6277C0, "auto_menu", "function_6277C0", GAME_MEMBER(function_6277C0)},
-    {0x62A0B0, "auto_menu", "RewardsScreen_BuildScoreRows", GAME_MEMBER(RewardsScreen_BuildScoreRows)},
-    {0x62A970, "auto_menu", "RewardsScreen_FillRankPage", GAME_MEMBER(RewardsScreen_FillRankPage)},
-    {0x62B3B0, "auto_menu", "RewardsScreen_HandleGuiEvent", GAME_MEMBER(RewardsScreen_HandleGuiEvent)},
-    {0x636E00, "auto_menu", "HudSceneInitScreen_Destruct", GAME_MEMBER(HudSceneInitScreen_Destruct)},
-    {0x636E80, "auto_menu", "HudSceneInitScreen_Update", GAME_MEMBER(HudSceneInitScreen_Update)},
-    {0x637080, "auto_menu", "HudSceneInitScreen_Enter", GAME_MEMBER(HudSceneInitScreen_Enter)},
+    {EXE_ROW(fn::menu::fn_625A50), "auto_menu", "function_625A50", GAME_MEMBER(function_625A50)},
+    {EXE_ROW(fn::menu::fn_625E40), "auto_menu", "function_625E40", GAME_MEMBER(function_625E40)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_Construct), "auto_menu", "RewardsScreen_Construct", GAME_MEMBER(RewardsScreen_Construct)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_Destruct), "auto_menu", "RewardsScreen_Destruct", GAME_MEMBER(RewardsScreen_Destruct)},
+    {EXE_ROW(fn::menu::function_627660), "auto_menu", "function_627660", GAME_MEMBER(function_627660)},
+    {EXE_ROW(fn::menu::fn_6277C0), "auto_menu", "function_6277C0", GAME_MEMBER(function_6277C0)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_BuildScoreRows), "auto_menu", "RewardsScreen_BuildScoreRows", GAME_MEMBER(RewardsScreen_BuildScoreRows)},
+    {EXE_ROW(fn::other::BSP_RewardsScreen_FillRankPage), "auto_menu", "RewardsScreen_FillRankPage", GAME_MEMBER(RewardsScreen_FillRankPage)},
+    {EXE_ROW(fn::menu::RewardsScreen_HandleGuiEvent), "auto_menu", "RewardsScreen_HandleGuiEvent", GAME_MEMBER(RewardsScreen_HandleGuiEvent)},
+    {EXE_ROW(fn::hud::BSP_HudSceneInitScreen_Destruct), "auto_menu", "HudSceneInitScreen_Destruct", GAME_MEMBER(HudSceneInitScreen_Destruct)},
+    {EXE_ROW(fn::menu::HudSceneInitScreen_Update), "auto_menu", "HudSceneInitScreen_Update", GAME_MEMBER(HudSceneInitScreen_Update)},
+    {EXE_ROW(fn::menu::HudSceneInitScreen_Enter), "auto_menu", "HudSceneInitScreen_Enter", GAME_MEMBER(HudSceneInitScreen_Enter)},
 };
 extern "C" const x32::Fn k3a_00625A50 = GAME_MEMBER(function_625A50); extern "C" void k3_00625A50(x32::Cpu& c) { k3a_00625A50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00625E40 = GAME_MEMBER(function_625E40); extern "C" void k3_00625E40(x32::Cpu& c) { k3a_00625E40(c); }   // K3 direct target

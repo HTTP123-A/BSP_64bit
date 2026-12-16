@@ -5,27 +5,27 @@
 #include "xrenderaa2660e_types.h"
 
 namespace game::xrenderaa2660e {
-constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
-constexpr u32 kTable_TerrainRenderObject = 0xD5D278;   // table of functions
-constexpr u32 kTable_TerrainRenderObject_ = 0xD5D2A0;   // table of functions
-constexpr u32 kText_Terrain_mshd = 0xD5D2B8;   // "Terrain.mshd"
-inline s32& g_CE2220 = global<s32>(0xCE2220);
-inline Ref<TextureAtlas>& g_F8C26C = global<Ref<TextureAtlas>>(0xF8C26C);
-inline Ref<Object_26>& g_F8D394 = global<Ref<Object_26>>(0xF8D394);
+constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
+constexpr u32 kTable_TerrainRenderObject = game::exe::var::rdata::rdata_D5D278;   // table of functions
+constexpr u32 kTable_TerrainRenderObject_ = game::exe::var::rdata::rdata_D5D2A0;   // table of functions
+constexpr u32 kText_Terrain_mshd = game::exe::var::text::Terrain_mshd;   // "Terrain.mshd"
+inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
+inline Ref<TextureAtlas>& g_F8C26C = global<Ref<TextureAtlas>>(game::exe::var::effects::atlas);
+inline Ref<Object_26>& g_F8D394 = global<Ref<Object_26>>(game::exe::var::mission::renderer);
 namespace exe {
-inline Object_5* GUI_ResolveTextureAndAtlasUV(Word a1, Word a2, Word a3, Word a4) { return call<Object_5*>(0xAA2660, 0, {a1, a2, a3, a4}); }
-inline s32 GuiManager_SubmitLayerPass(Word ebx_, Word a1, Word a2) { return callWith<s32>(0xAA3E00, {{&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 GUI_SetStateTextureAndUV(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB2690, 0xAB2690, self, {a1, a2, a3}); }
-inline s32 TerrainRenderObject_ConstructBase(Word self) { return call<s32>(0xAD9D00, self); }
-inline s32 TerrainRenderObject_DestroyBase(Word self) { return call<s32>(0xAD9DA0, self); }
-inline s32 TerrainRenderBlock_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00ADF6B0, 0xADF6B0, self, {a1, a2, a3}); }
-inline s32 ShadowEntry_Return_AE0750() { return call<s32>(0xAE0750, 0); }
-inline s32 ShadowEntry_Return() { return call<s32>(0xAE2CA0, 0); }
-inline Object_4* TextureAtlas_FindItem(Word self, Word a1) { return call<Object_4*>(0xAEFB20, self, {a1}); }
-inline s32 RenderCommandQueue_SetMode(Word self, Word a1) { return callVia<s32>(k3_00B1C460, 0xB1C460, self, {a1}); }
-inline s32 RenderCommandQueue_StartWorker(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B1C4A0, 0xB1C4A0, 0, {a1, a2, a3}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
-inline RenderCommandQueue* RenderCommandQueue_GetSingleton(Word self) { return call<RenderCommandQueue*>(0x4C11F0, self); }
-inline s32 GuiManager_GetOrCreate(Word self) { return call<s32>(0x4C12B0, self); }
+inline Object_5* GUI_ResolveTextureAndAtlasUV(Word a1, Word a2, Word a3, Word a4) { return call<Object_5*>(game::exe::fn::gui::textureOf, 0, {a1, a2, a3, a4}); }
+inline s32 GuiManager_SubmitLayerPass(Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::guiManager::submitLayerPass, {{&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 GUI_SetStateTextureAndUV(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB2690, game::exe::fn::render::BSP_GUI_SetStateTextureAndUV, self, {a1, a2, a3}); }
+inline s32 TerrainRenderObject_ConstructBase(Word self) { return call<s32>(game::exe::fn::render::BSP_TerrainRenderObject_ConstructBase, self); }
+inline s32 TerrainRenderObject_DestroyBase(Word self) { return call<s32>(game::exe::fn::render::BSP_TerrainRenderObject_DestroyBase, self); }
+inline s32 TerrainRenderBlock_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00ADF6B0, game::exe::fn::render::BSP_TerrainRenderBlock_Construct, self, {a1, a2, a3}); }
+inline s32 ShadowEntry_Return_AE0750() { return callVia<s32>(k3_00AE0750, game::exe::fn::render::BSP_ShadowEntry_Return_00ae0750, 0); }
+inline s32 ShadowEntry_Return() { return callVia<s32>(k3_00AE2CA0, game::exe::fn::render::BSP_ShadowEntry_Return_00ae2ca0, 0); }
+inline Object_4* TextureAtlas_FindItem(Word self, Word a1) { return call<Object_4*>(game::exe::fn::effects::findPicture, self, {a1}); }
+inline s32 RenderCommandQueue_SetMode(Word self, Word a1) { return callVia<s32>(k3_00B1C460, game::exe::fn::render::BSP_RenderCommandQueue_SetMode, self, {a1}); }
+inline s32 RenderCommandQueue_StartWorker(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B1C4A0, game::exe::fn::render::BSP_RenderCommandQueue_StartWorker, 0, {a1, a2, a3}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
+inline RenderCommandQueue* RenderCommandQueue_GetSingleton(Word self) { return call<RenderCommandQueue*>(game::exe::fn::render::commandQueue, self); }
+inline s32 GuiManager_GetOrCreate(Word self) { return callVia<s32>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 }
 }

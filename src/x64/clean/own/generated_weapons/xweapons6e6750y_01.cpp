@@ -63,7 +63,7 @@ u8 WeaponDirector_BeginCommandBase(CommandControllerBase* self, s32 flag) {
             if (resolveObject2 && callVirtual<bool>(resolveObject2, 23 /* IsKindOf */, {28})) {
                 const s32 result = callVirtual<s32>(child_54, 3);
                 if ((result == 1 || result == 2) && resolveObject2->side == self->entityPose_34->field_54) {
-                    self->field_54.address = addressOf(pointer<Object_11>(0xE08F68));
+                    self->field_54.address = addressOf(pointer<Object_11>(game::exe::var::ai::moveOrder));
                 }
             }
             const bool commandAcceptsTarget2 = exe::WeaponDirector_CommandAcceptsTarget(self->field_54, commandTarget2);
@@ -75,7 +75,7 @@ u8 WeaponDirector_BeginCommandBase(CommandControllerBase* self, s32 flag) {
         auto* child_542 = self->field_54.get();
         entityPathSource.field_8.length = addressOf(child_542);
         if (value_44 != 0) {
-            if (child_542 == pointer<Object_11>(0xE08F80)) {
+            if (child_542 == pointer<Object_11>(game::exe::var::ai::followPath)) {
                 auto* commandTarget3 = as<CommandTarget>(self->items_58);
                 Object_8* object{};
                 EntityCommand* entityCommand{};
@@ -129,8 +129,8 @@ u8 WeaponDirector_BeginCommandBase(CommandControllerBase* self, s32 flag) {
 }
 
 x32::Rep rows[] = {
-    {0x6E6750, "auto_weapons", "Projectile_PlaceStepPose", GAME_MEMBER(Projectile_PlaceStepPose)},
-    {0x71F600, "auto_weapons", "WeaponDirector_BeginCommandBase", GAME_MEMBER(WeaponDirector_BeginCommandBase)},
+    {EXE_ROW(fn::weapons::Projectile_PlaceStepPose), "auto_weapons", "Projectile_PlaceStepPose", GAME_MEMBER(Projectile_PlaceStepPose)},
+    {EXE_ROW(fn::weapons::BSP_WeaponDirector_BeginCommandBase), "auto_weapons", "WeaponDirector_BeginCommandBase", GAME_MEMBER(WeaponDirector_BeginCommandBase)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -14,7 +14,7 @@ void singleton_owner_destruct(s32* self) {
 }
 
 x32::Rep rows[] = {
-    {0x93FC80, "auto_sound", "singleton_owner_destruct", GAME_MEMBER(singleton_owner_destruct)},
+    {EXE_ROW(fn::sound::singleton_owner_destruct), "auto_sound", "singleton_owner_destruct", GAME_MEMBER(singleton_owner_destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

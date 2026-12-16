@@ -26,14 +26,14 @@ void destroyList(PlaneUnitInstance* self, List& list) {
 // 7D03A0
 void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
     modForget(self);
-    self->table = 0xD05F20;
-    self->table_10 = 0xD05F08;
-    self->table_24 = 0xD05F00;
-    self->table_170 = 0xD05EFC;
-    self->table_1E4 = 0xD05EF4;
-    self->table_310 = 0xD05EDC;
-    self->table_38C = 0xD05ED8;
-    self->shotTable = 0xD06130;
+    self->table = game::exe::var::rdata::rdata_D05F20;
+    self->table_10 = game::exe::var::rdata::rdata_D05F08;
+    self->table_24 = game::exe::var::rdata::rdata_D05F00;
+    self->table_170 = game::exe::var::rdata::rdata_D05EFC;
+    self->table_1E4 = game::exe::var::rdata::rdata_D05EF4;
+    self->table_310 = game::exe::var::rdata::rdata_D05EDC;
+    self->table_38C = game::exe::var::rdata::rdata_D05ED8;
+    self->shotTable = game::exe::var::rdata::rdata_D06130;
     if (self->body) {
         exe::DYN_QueueBodyRelease_Provisional(g_E188A8->physics, self->body);
         self->body = 0;
@@ -56,7 +56,7 @@ void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
     }
     exe::PlaneFxComponent_Destruct(&self->effectComponent);
     exe::OwnedPtrHolder_Destruct(&self->ownedHolder);
-    exe::destroyArray(self->places, sizeof(self->places[0]), 4, 0x7C3680);
+    exe::destroyArray(self->places, sizeof(self->places[0]), 4, s32(game::exe::fn::other::BSP_RefPtr_Release_007c3680));
     destroyList(self, self->secondList);
     destroyList(self, self->firstList);
     exe::LiveEffectReferences_Resize(&self->effects, 0);
@@ -66,7 +66,7 @@ void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7D03A0, "auto_planes", "PlaneUnitInstance_Destruct", GAME_MEMBER(PlaneUnitInstance_Destruct)},
+    {EXE_ROW(fn::planes::BSP_PlaneUnitInstance_Destruct), "auto_planes", "PlaneUnitInstance_Destruct", GAME_MEMBER(PlaneUnitInstance_Destruct)},
 };
 extern "C" const x32::Fn k3a_007D03A0 = GAME_MEMBER(PlaneUnitInstance_Destruct); extern "C" void k3_007D03A0(x32::Cpu& c) { k3a_007D03A0(c); }   // K3 direct target
 const bool installed = install(rows);

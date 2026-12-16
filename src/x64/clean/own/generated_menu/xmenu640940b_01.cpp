@@ -15,7 +15,7 @@ void enter_640940(Cpu& c) {
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
     u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC7A2DBu;
+    word8 = game::exe::fn::eh::BSP_InGameHudMarkers_AcquireCommandUnitMarker;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -37,7 +37,7 @@ at640969:
 at640971:
     if (memory<u32>(ebx + 0x84) != eax) goto at6409BD;
     word20 = 8;
-    enter(c, entry - 0x20, 0xBF681Bu, 0x640980u);  // operator_new_00bf681b
+    enter(c, entry - 0x20, game::exe::fn::crt::newMemory, game::exe::fn::hud::BSP_InGameHudMarkers_AcquireCommandUnitMarker + 0x40);  // operator_new_00bf681b
     word10 = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     word4 = 0;
@@ -45,7 +45,7 @@ at640971:
     ecx = memory<u32>(ebx + 0x8C);
     word20 = ecx;
     ecx = eax;
-    enter(c, entry - 0x20, 0x63E1C0u, 0x6409A1u);  // HudNameMarker_Construct
+    enter(c, entry - 0x20, game::exe::fn::hud::BSP_HudNameMarker_Construct, game::exe::fn::hud::BSP_InGameHudMarkers_AcquireCommandUnitMarker + 0x61);  // HudNameMarker_Construct
     goto at6409A5;
 at6409A3:
     eax = 0;
@@ -55,7 +55,7 @@ at6409A5:
     ecx = esi;
     word4 = 0xFFFFFFFFu;
     word10 = eax;
-    enter(c, entry - 0x20, 0x6402C0u, 0x6409BDu);
+    enter(c, entry - 0x20, game::exe::fn::other::fn_6402C0, game::exe::fn::hud::BSP_InGameHudMarkers_AcquireCommandUnitMarker + 0x7D);
 at6409BD:
     edi = memory<u32>(ebx + 0x84);
     eax = edi + 1;
@@ -67,7 +67,7 @@ at6409BD:
     eax = u32(s32(eax) >> 2);
     if (edi < eax) goto at6409FC;
 at6409DF:
-    enter(c, entry - 0x1C, 0xBF6713u, 0x6409E4u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_InGameHudMarkers_AcquireCommandUnitMarker + 0xA4);  // LIBCRT_unmatched_00bf6713
     ecx = memory<u32>(esi + 4);
     eax = memory<u32>(ecx + edi * 4);
     edi = word1C;
@@ -88,7 +88,7 @@ at6409FC:
 }
 
 x32::Rep rows[] = {
-    {0x640940, "auto_menu", "InGameHudMarkers_AcquireCommandUnitMarker", enter_640940},
+    {s32(game::exe::fn::hud::BSP_InGameHudMarkers_AcquireCommandUnitMarker), "auto_menu", "InGameHudMarkers_AcquireCommandUnitMarker", enter_640940},
 };
 const bool installed = install(rows);
 }  // namespace

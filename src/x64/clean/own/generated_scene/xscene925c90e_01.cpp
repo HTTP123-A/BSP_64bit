@@ -30,7 +30,7 @@ BSP* EntityFullPathName(BSP* self, Object_5* object) {
     String string3{};
     String string4{};
     while (child_3C) {
-        string.construct(pointer<char>(0xCE7894u));
+        string.construct(pointer<char>(game::exe::var::rdata::rdata_CE7894));
         const s32 result = callVirtual<s32>(child_3C, 4);
         string2.construct(pointer<char>(result));
         auto* characters = string2.characters.get();
@@ -100,7 +100,7 @@ void SEntity_PushPending(SEntity* self) {
     auto* child_42 = object_16->field_4.get();
     local.sEntity_0.address = addressOf(self);
     auto* buyNodeEntityPtr = exe::STL_list_BuyNodeEntityPtr(object_16, child_42, &local);
-    exe::STL_xlen_throw(0xF899CCu, 1);
+    exe::STL_xlen_throw(game::exe::var::entityRegistry::object, 1);
     object_16->field_4.address = addressOf(buyNodeEntityPtr);
     (*buyNodeEntityPtr->field_4.get()).address = addressOf(buyNodeEntityPtr);
     if (child_4) {
@@ -137,7 +137,7 @@ void MissionEntity_Kill(MissionEntity* self, MissionEntity* missionEntity) {
         auto* child_42 = object_21->field_4.get();
         local.address = addressOf(self);
         auto* buyNodeEntityPtr = as<Object_22>(exe::STL_list_BuyNodeEntityPtr(object_21, child_42, &local));
-        exe::STL_xlen_throw(0xF899B4u, 1);
+        exe::STL_xlen_throw(game::exe::var::data::data_F899B4, 1);
         object_21->field_4.address = addressOf(buyNodeEntityPtr);
         (*buyNodeEntityPtr->field_4.get()).address = addressOf(buyNodeEntityPtr);
     }
@@ -160,7 +160,7 @@ void DeferredEntityEventQueue_Push(DeferredEntityEventQueue* self, Vec3* to) {
     exe::HitRecord_Reset(&hitRecord);
     auto* object_9 = g_F899C4.get();
     auto* buyNodeHitRecord = exe::STL_list_BuyNodeHitRecord(object_9, object_9->field_4, &hitRecord);
-    exe::function_926890(0xF899C0u, 1);
+    exe::function_926890(game::exe::var::data::data_F899C0, 1);
     object_9->field_4.address = addressOf(buyNodeHitRecord);
     buyNodeHitRecord->field_4->field_0.address = addressOf(buyNodeHitRecord);
     auto* object_92 = g_F899C4.get();
@@ -253,7 +253,7 @@ GameEntity* GameEntity_Construct(GameEntity* self, s32 arg1, s32 arg2) {
         ++child_4->field_18;
     }
     self->field_C4 = 1;
-    auto* entityIdTable = u8(arg1) == 0 ? pointer<EntityIdTable>(0xF89A5C) : pointer<EntityIdTable>(0xF89A08);
+    auto* entityIdTable = u8(arg1) == 0 ? pointer<EntityIdTable>(game::exe::var::mission::otherEntityIds) : pointer<EntityIdTable>(game::exe::var::mission::entityIds);
     self->field_174 = u16(exe::EntityIdTable_Allocate(entityIdTable, arg2, self));
     self->field_184 = 0;
     self->field_180 = 9;
@@ -278,18 +278,18 @@ GameEntity* GameEntity_Construct(GameEntity* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x925C90, "auto_scene", "ObserverEndpoint_NotifySlot08IfAny", GAME_MEMBER(ObserverEndpoint_NotifySlot08IfAny)},
-    {0x926420, "auto_scene", "EntityFullPathName", GAME_REGISTERS(EntityFullPathName)},
-    {0x926700, "auto_scene", "DeferredEntityEventQueue_Drain", GAME_STDCALL(DeferredEntityEventQueue_Drain)},
-    {0x926BE0, "auto_scene", "SEntity_PushPending", GAME_MEMBER(SEntity_PushPending)},
-    {0x926D90, "auto_scene", "MissionEntity_Kill", GAME_MEMBER(MissionEntity_Kill)},
-    {0x926E80, "auto_scene", "DeferredEntityEventQueue_Push", GAME_REGISTERS(DeferredEntityEventQueue_Push)},
-    {0x9277E0, "auto_scene", "Entity_InheritRaceAndActivateThunk", GAME_MEMBER(Entity_InheritRaceAndActivateThunk)},
-    {0x928080, "auto_scene", "EntityRegistry_ConstructSceneLock", GAME_MEMBER(EntityRegistry_ConstructSceneLock)},
-    {0x9281C0, "auto_scene", "Unit_SetRoleSlot_Provisional", GAME_MEMBER(Unit_SetRoleSlot_Provisional)},
-    {0x928450, "auto_scene", "GameEntity_SaveThinkTimingRoles", GAME_MEMBER(GameEntity_SaveThinkTimingRoles)},
-    {0x9285F0, "auto_scene", "EntityRegistry_DeleteSceneLock", GAME_MEMBER(EntityRegistry_DeleteSceneLock)},
-    {0x928630, "auto_scene", "GameEntity_Construct", GAME_MEMBER(GameEntity_Construct)},
+    {EXE_ROW(fn::other::BSP_ObserverEndpoint_NotifySlot08IfAny), "auto_scene", "ObserverEndpoint_NotifySlot08IfAny", GAME_MEMBER(ObserverEndpoint_NotifySlot08IfAny)},
+    {EXE_ROW(fn::planes::pathOfUnit), "auto_scene", "EntityFullPathName", GAME_REGISTERS(EntityFullPathName)},
+    {EXE_ROW(fn::other::BSP_DeferredEntityEventQueue_Drain), "auto_scene", "DeferredEntityEventQueue_Drain", GAME_STDCALL(DeferredEntityEventQueue_Drain)},
+    {EXE_ROW(fn::other::BSP_SEntity_PushPending), "auto_scene", "SEntity_PushPending", GAME_MEMBER(SEntity_PushPending)},
+    {EXE_ROW(fn::entity::remove), "auto_scene", "MissionEntity_Kill", GAME_MEMBER(MissionEntity_Kill)},
+    {EXE_ROW(fn::entity::queueHit), "auto_scene", "DeferredEntityEventQueue_Push", GAME_REGISTERS(DeferredEntityEventQueue_Push)},
+    {EXE_ROW(fn::units::activateEntity), "auto_scene", "Entity_InheritRaceAndActivateThunk", GAME_MEMBER(Entity_InheritRaceAndActivateThunk)},
+    {EXE_ROW(fn::entityRegistry::constructSceneLock), "auto_scene", "EntityRegistry_ConstructSceneLock", GAME_MEMBER(EntityRegistry_ConstructSceneLock)},
+    {EXE_ROW(fn::units::setRole), "auto_scene", "Unit_SetRoleSlot_Provisional", GAME_MEMBER(Unit_SetRoleSlot_Provisional)},
+    {EXE_ROW(fn::other::BSP_GameEntity_SaveThinkTimingRoles), "auto_scene", "GameEntity_SaveThinkTimingRoles", GAME_MEMBER(GameEntity_SaveThinkTimingRoles)},
+    {EXE_ROW(fn::scene::EntityRegistry_DeleteSceneLock), "auto_scene", "EntityRegistry_DeleteSceneLock", GAME_MEMBER(EntityRegistry_DeleteSceneLock)},
+    {EXE_ROW(fn::units::constructEntity), "auto_scene", "GameEntity_Construct", GAME_MEMBER(GameEntity_Construct)},
 };
 extern "C" const x32::Fn k3a_00925C90 = GAME_MEMBER(ObserverEndpoint_NotifySlot08IfAny); extern "C" void k3_00925C90(x32::Cpu& c) { k3a_00925C90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00926420 = GAME_REGISTERS(EntityFullPathName); extern "C" void k3_00926420(x32::Cpu& c) { k3a_00926420(c); }   // K3 direct target

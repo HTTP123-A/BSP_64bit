@@ -22,7 +22,7 @@ void GameAllocator_ReturnBlock(GameAllocator* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0xBD1620, "auto_mixed", "GameAllocator_ReturnBlock", GAME_MEMBER(GameAllocator_ReturnBlock)},
+    {EXE_ROW(fn::other::BSP_GameAllocator_ReturnBlock), "auto_mixed", "GameAllocator_ReturnBlock", GAME_MEMBER(GameAllocator_ReturnBlock)},
 };
 extern "C" const x32::Fn k3a_00BD1620 = GAME_MEMBER(GameAllocator_ReturnBlock); extern "C" void k3_00BD1620(x32::Cpu& c) { k3a_00BD1620(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -19,7 +19,7 @@ Object_2* HudSupportManagerScreen_WorldToMap(HudSupportManagerScreen* self, Obje
 }
 
 x32::Rep rows[] = {
-    {0x658580, "auto_menu", "HudSupportManagerScreen_WorldToMap", GAME_MEMBER(HudSupportManagerScreen_WorldToMap)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_WorldToMap), "auto_menu", "HudSupportManagerScreen_WorldToMap", GAME_MEMBER(HudSupportManagerScreen_WorldToMap)},
 };
 extern "C" const x32::Fn k3a_00658580 = GAME_MEMBER(HudSupportManagerScreen_WorldToMap); extern "C" void k3_00658580(x32::Cpu& c) { k3a_00658580(c); }   // K3 direct target
 const bool installed = install(rows);

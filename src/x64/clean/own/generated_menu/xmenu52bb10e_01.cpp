@@ -525,7 +525,7 @@ u32 CreditsScreen_Exit(CreditsScreen* self) {
     String string{};
     string.length = 0;
     string.characters.address = 0;
-    auto* object = pointer<Object_37>(0xE18E64);
+    auto* object = pointer<Object_37>(game::exe::var::data::data_E18E64);
     Object_37* object2{};
     for (;;) {
         object2 = advance(object, 1);
@@ -534,7 +534,7 @@ u32 CreditsScreen_Exit(CreditsScreen* self) {
     }
     exe::NativeString_Resize(&string, advance(object2, -0xE18E65), 1);
     auto* characters = string.characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xE18E64u), u32(string.length + 1));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::data::data_E18E64), u32(string.length + 1));
     exe::SoundStream_Start(g_E198AC->soundStream_50, &string);
     string.destroy();
     auto* soundStream_50 = g_E198AC->soundStream_50.get();
@@ -562,18 +562,18 @@ u32 CreditsScreen_Exit(CreditsScreen* self) {
 void enter_52CDF0(Cpu& c) { enterPrivate(c, 0, [&] { return HudCountersScreen_Destruct(incoming<HudCountersScreen*>(c.ecx), incoming<HudCounterEntry*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x52BB10, "auto_menu", "HudCounter_LayoutScore", GAME_MEMBER(HudCounter_LayoutScore)},
-    {0x52C0C0, "auto_menu", "HudCounterEntry_Destruct", GAME_MEMBER(HudCounterEntry_Destruct)},
-    {0x52C1B0, "auto_menu", "HudCounterEntry_Construct", GAME_MEMBER(HudCounterEntry_Construct)},
-    {0x52C640, "auto_menu", "HudCounterEntry_ConstructClone", GAME_MEMBER(HudCounterEntry_ConstructClone)},
-    {0x52C850, "auto_menu", "HudCountersScreen_EnsureEntry", GAME_MEMBER(HudCountersScreen_EnsureEntry)},
-    {0x52C990, "auto_menu", "HudCounters_ShowScore", GAME_MEMBER(HudCounters_ShowScore)},
-    {0x52CAC0, "auto_menu", "HudCounters_ShowScorePair", GAME_MEMBER(HudCounters_ShowScorePair)},
-    {0x52CDF0, "auto_menu", "HudCountersScreen_Destruct", enter_52CDF0},
-    {0x52CF00, "auto_menu", "HudCountersScreen_RemoveEntryWidget", GAME_MEMBER(HudCountersScreen_RemoveEntryWidget)},
-    {0x52D290, "auto_menu", "function_52D290", GAME_MEMBER(function_52D290)},
-    {0x52E0F0, "auto_menu", "WideString_ConstructFromWide", GAME_MEMBER(WideString_ConstructFromWide)},
-    {0x52E150, "auto_menu", "CreditsScreen_Exit", GAME_MEMBER(CreditsScreen_Exit)},
+    {EXE_ROW(fn::menu::HudCounter_LayoutScore), "auto_menu", "HudCounter_LayoutScore", GAME_MEMBER(HudCounter_LayoutScore)},
+    {EXE_ROW(fn::hud::BSP_HudCounterEntry_Destruct), "auto_menu", "HudCounterEntry_Destruct", GAME_MEMBER(HudCounterEntry_Destruct)},
+    {EXE_ROW(fn::menu::HudCounterEntry_Construct), "auto_menu", "HudCounterEntry_Construct", GAME_MEMBER(HudCounterEntry_Construct)},
+    {EXE_ROW(fn::hud::BSP_HudCounterEntry_ConstructClone), "auto_menu", "HudCounterEntry_ConstructClone", GAME_MEMBER(HudCounterEntry_ConstructClone)},
+    {EXE_ROW(fn::hud::BSP_HudCountersScreen_EnsureEntry), "auto_menu", "HudCountersScreen_EnsureEntry", GAME_MEMBER(HudCountersScreen_EnsureEntry)},
+    {EXE_ROW(fn::menu::HudCounters_ShowScore), "auto_menu", "HudCounters_ShowScore", GAME_MEMBER(HudCounters_ShowScore)},
+    {EXE_ROW(fn::menu::HudCounters_ShowScorePair), "auto_menu", "HudCounters_ShowScorePair", GAME_MEMBER(HudCounters_ShowScorePair)},
+    {s32(game::exe::fn::hud::BSP_HudCountersScreen_Destruct), "auto_menu", "HudCountersScreen_Destruct", enter_52CDF0},
+    {EXE_ROW(fn::menu::HudCountersScreen_RemoveEntryWidget), "auto_menu", "HudCountersScreen_RemoveEntryWidget", GAME_MEMBER(HudCountersScreen_RemoveEntryWidget)},
+    {EXE_ROW(fn::menu::fn_52D290), "auto_menu", "function_52D290", GAME_MEMBER(function_52D290)},
+    {EXE_ROW(fn::other::BSP_WideString_ConstructFromWide_0052e0f0), "auto_menu", "WideString_ConstructFromWide", GAME_MEMBER(WideString_ConstructFromWide)},
+    {EXE_ROW(fn::menu::CreditsScreen_Exit), "auto_menu", "CreditsScreen_Exit", GAME_MEMBER(CreditsScreen_Exit)},
 };
 extern "C" const x32::Fn k3a_0052C640 = GAME_MEMBER(HudCounterEntry_ConstructClone); extern "C" void k3_0052C640(x32::Cpu& c) { k3a_0052C640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0052C850 = GAME_MEMBER(HudCountersScreen_EnsureEntry); extern "C" void k3_0052C850(x32::Cpu& c) { k3a_0052C850(c); }   // K3 direct target

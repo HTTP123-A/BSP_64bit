@@ -1,6 +1,7 @@
 // xaia00ab0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xaia00ab0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xaia00ab0 {
@@ -255,7 +256,10 @@ s32 function_A01810(s32 arg1, s32 arg2, s32 arg3) {
 // A018C0
 Object_17* function_A018C0(Object_17* self, s32 i, s32 arg1, u32, u32, u32) {
     for (; i != 0; --i) {
-        if (self) std::memcpy(self, pointer<void>(arg1), 120u);
+        if (self) {                                                   // rep movsd: forward, one dword at a time (the source may lie inside the run being filled)
+            u32* d = reinterpret_cast<u32*>(self); const u32* s = static_cast<const u32*>(pointer<void>(arg1));
+            for (u32 k = 0; k < 30u; ++k) d[k] = s[k];
+        }
         self = advance(self, 120);
     }
     return self;
@@ -264,7 +268,10 @@ Object_17* function_A018C0(Object_17* self, s32 i, s32 arg1, u32, u32, u32) {
 // A018F0
 Object_18* function_A018F0(Object_18* self, s32 i, s32 arg1, u32, u32, u32) {
     for (; i != 0; --i) {
-        if (self) std::memcpy(self, pointer<void>(arg1), 120u);
+        if (self) {                                                   // rep movsd: forward, one dword at a time (the source may lie inside the run being filled)
+            u32* d = reinterpret_cast<u32*>(self); const u32* s = static_cast<const u32*>(pointer<void>(arg1));
+            for (u32 k = 0; k < 30u; ++k) d[k] = s[k];
+        }
         self = advance(self, 120);
     }
     return self;
@@ -606,7 +613,7 @@ void function_A01FA0(Object_10* self, s32 extra, u32) {
 s32 AiDebug_NameOrEmpty(AiDebug* self) {
     const s32 value_5C = self->field_5C;
     if (value_5C != 0) return value_5C;
-    return 0xf8a728;
+    return s32(game::exe::var::data::data_F8A728);
 }
 
 // A02730
@@ -1136,32 +1143,56 @@ void function_A02D90(Object_28* self, Object_8* object, Object_9* object2) {
 }
 
 x32::Rep rows[] = {
-    {0xA00AB0, "lanec_ai", "function_A00AB0", GAME_CDECL(function_A00AB0)},
-    {0xA00B10, "lanec_ai", "function_A00B10", GAME_CDECL(function_A00B10)},
-    {0xA00C40, "lanec_ai", "function_A00C40", GAME_REGISTERS(function_A00C40)},
-    {0xA00CF0, "lanec_ai", "function_A00CF0", GAME_REGISTERS(function_A00CF0)},
-    {0xA00DD0, "lanec_ai", "function_A00DD0", GAME_REGISTERS(function_A00DD0)},
-    {0xA00E80, "lanec_ai", "function_A00E80", GAME_REGISTERS(function_A00E80)},
-    {0xA00FB0, "lanec_ai", "function_A00FB0", GAME_REGISTERS(function_A00FB0)},
-    {0xA00FF0, "lanec_ai", "function_A00FF0", GAME_REGISTERS(function_A00FF0)},
-    {0xA01020, "lanec_ai", "function_A01020", GAME_REGISTERS(function_A01020)},
-    {0xA017E0, "lanec_ai", "function_A017E0", GAME_CDECL(function_A017E0)},
-    {0xA01810, "lanec_ai", "function_A01810", GAME_CDECL(function_A01810)},
-    {0xA018C0, "lanec_ai", "function_A018C0", GAME_REGISTERS(function_A018C0)},
-    {0xA018F0, "lanec_ai", "function_A018F0", GAME_REGISTERS(function_A018F0)},
-    {0xA01A00, "lanec_ai", "sub_A01A00", enter_A01A00},
-    {0xA01A90, "lanec_ai", "function_A01A90", GAME_REGISTERS(function_A01A90)},
-    {0xA01B30, "lanec_ai", "function_A01B30", GAME_REGISTERS(function_A01B30)},
-    {0xA01BB0, "lanec_ai", "function_A01BB0", GAME_REGISTERS(function_A01BB0)},
-    {0xA01C80, "lanec_ai", "function_A01C80", GAME_REGISTERS(function_A01C80)},
-    {0xA01D20, "lanec_ai", "function_A01D20", GAME_REGISTERS(function_A01D20)},
-    {0xA01DA0, "lanec_ai", "function_A01DA0", GAME_REGISTERS(function_A01DA0)},
-    {0xA01F30, "lanec_ai", "function_A01F30", GAME_REGISTERS(function_A01F30)},
-    {0xA01FA0, "lanec_ai", "function_A01FA0", GAME_REGISTERS(function_A01FA0)},
-    {0xA02010, "lanec_ai", "AiDebug_NameOrEmpty", GAME_MEMBER(AiDebug_NameOrEmpty)},
-    {0xA02730, "lanec_ai", "function_A02730", GAME_REGISTERS(function_A02730)},
-    {0xA02D90, "lanec_ai", "function_A02D90", GAME_REGISTERS(function_A02D90)},
+    {EXE_ROW(fn::AI::fn_A00AB0), "lanec_ai", "function_A00AB0", GAME_CDECL(function_A00AB0)},
+    {EXE_ROW(fn::AI::fn_A00B10), "lanec_ai", "function_A00B10", GAME_CDECL(function_A00B10)},
+    {EXE_ROW(fn::AI::fn_A00C40), "lanec_ai", "function_A00C40", GAME_REGISTERS(function_A00C40)},
+    {EXE_ROW(fn::AI::fn_A00CF0), "lanec_ai", "function_A00CF0", GAME_REGISTERS(function_A00CF0)},
+    {EXE_ROW(fn::AI::fn_A00DD0), "lanec_ai", "function_A00DD0", GAME_REGISTERS(function_A00DD0)},
+    {EXE_ROW(fn::AI::fn_A00E80), "lanec_ai", "function_A00E80", GAME_REGISTERS(function_A00E80)},
+    {EXE_ROW(fn::AI::fn_A00FB0), "lanec_ai", "function_A00FB0", GAME_REGISTERS(function_A00FB0)},
+    {EXE_ROW(fn::AI::fn_A00FF0), "lanec_ai", "function_A00FF0", GAME_REGISTERS(function_A00FF0)},
+    {EXE_ROW(fn::AI::fn_A01020), "lanec_ai", "function_A01020", GAME_REGISTERS(function_A01020)},
+    {EXE_ROW(fn::AI::fn_A017E0), "lanec_ai", "function_A017E0", GAME_CDECL(function_A017E0)},
+    {EXE_ROW(fn::AI::fn_A01810), "lanec_ai", "function_A01810", GAME_CDECL(function_A01810)},
+    {EXE_ROW(fn::AI::fn_A018C0), "lanec_ai", "function_A018C0", GAME_REGISTERS(function_A018C0)},
+    {EXE_ROW(fn::AI::fn_A018F0), "lanec_ai", "function_A018F0", GAME_REGISTERS(function_A018F0)},
+    {s32(game::exe::fn::shared::fn_A01A00), "lanec_ai", "sub_A01A00", enter_A01A00},
+    {EXE_ROW(fn::AI::fn_A01A90), "lanec_ai", "function_A01A90", GAME_REGISTERS(function_A01A90)},
+    {EXE_ROW(fn::AI::fn_A01B30), "lanec_ai", "function_A01B30", GAME_REGISTERS(function_A01B30)},
+    {EXE_ROW(fn::AI::fn_A01BB0), "lanec_ai", "function_A01BB0", GAME_REGISTERS(function_A01BB0)},
+    {EXE_ROW(fn::AI::fn_A01C80), "lanec_ai", "function_A01C80", GAME_REGISTERS(function_A01C80)},
+    {EXE_ROW(fn::AI::fn_A01D20), "lanec_ai", "function_A01D20", GAME_REGISTERS(function_A01D20)},
+    {EXE_ROW(fn::AI::fn_A01DA0), "lanec_ai", "function_A01DA0", GAME_REGISTERS(function_A01DA0)},
+    {EXE_ROW(fn::AI::fn_A01F30), "lanec_ai", "function_A01F30", GAME_REGISTERS(function_A01F30)},
+    {EXE_ROW(fn::AI::fn_A01FA0), "lanec_ai", "function_A01FA0", GAME_REGISTERS(function_A01FA0)},
+    {EXE_ROW(fn::other::BSP_AiDebug_NameOrEmpty), "lanec_ai", "AiDebug_NameOrEmpty", GAME_MEMBER(AiDebug_NameOrEmpty)},
+    {EXE_ROW(fn::AI::fn_A02730), "lanec_ai", "function_A02730", GAME_REGISTERS(function_A02730)},
+    {EXE_ROW(fn::AI::fn_A02D90), "lanec_ai", "function_A02D90", GAME_REGISTERS(function_A02D90)},
 };
+extern "C" const x32::Fn k3a_00A00AB0 = GAME_CDECL(function_A00AB0); extern "C" void k3_00A00AB0(x32::Cpu& c) { k3a_00A00AB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A00B10 = GAME_CDECL(function_A00B10); extern "C" void k3_00A00B10(x32::Cpu& c) { k3a_00A00B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A00C40 = GAME_REGISTERS(function_A00C40); extern "C" void k3_00A00C40(x32::Cpu& c) { k3a_00A00C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A00CF0 = GAME_REGISTERS(function_A00CF0); extern "C" void k3_00A00CF0(x32::Cpu& c) { k3a_00A00CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A00DD0 = GAME_REGISTERS(function_A00DD0); extern "C" void k3_00A00DD0(x32::Cpu& c) { k3a_00A00DD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A00E80 = GAME_REGISTERS(function_A00E80); extern "C" void k3_00A00E80(x32::Cpu& c) { k3a_00A00E80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A00FB0 = GAME_REGISTERS(function_A00FB0); extern "C" void k3_00A00FB0(x32::Cpu& c) { k3a_00A00FB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A00FF0 = GAME_REGISTERS(function_A00FF0); extern "C" void k3_00A00FF0(x32::Cpu& c) { k3a_00A00FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01020 = GAME_REGISTERS(function_A01020); extern "C" void k3_00A01020(x32::Cpu& c) { k3a_00A01020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A017E0 = GAME_CDECL(function_A017E0); extern "C" void k3_00A017E0(x32::Cpu& c) { k3a_00A017E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01810 = GAME_CDECL(function_A01810); extern "C" void k3_00A01810(x32::Cpu& c) { k3a_00A01810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A018C0 = GAME_REGISTERS(function_A018C0); extern "C" void k3_00A018C0(x32::Cpu& c) { k3a_00A018C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A018F0 = GAME_REGISTERS(function_A018F0); extern "C" void k3_00A018F0(x32::Cpu& c) { k3a_00A018F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01A90 = GAME_REGISTERS(function_A01A90); extern "C" void k3_00A01A90(x32::Cpu& c) { k3a_00A01A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01B30 = GAME_REGISTERS(function_A01B30); extern "C" void k3_00A01B30(x32::Cpu& c) { k3a_00A01B30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01BB0 = GAME_REGISTERS(function_A01BB0); extern "C" void k3_00A01BB0(x32::Cpu& c) { k3a_00A01BB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01C80 = GAME_REGISTERS(function_A01C80); extern "C" void k3_00A01C80(x32::Cpu& c) { k3a_00A01C80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01D20 = GAME_REGISTERS(function_A01D20); extern "C" void k3_00A01D20(x32::Cpu& c) { k3a_00A01D20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01DA0 = GAME_REGISTERS(function_A01DA0); extern "C" void k3_00A01DA0(x32::Cpu& c) { k3a_00A01DA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01F30 = GAME_REGISTERS(function_A01F30); extern "C" void k3_00A01F30(x32::Cpu& c) { k3a_00A01F30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A01FA0 = GAME_REGISTERS(function_A01FA0); extern "C" void k3_00A01FA0(x32::Cpu& c) { k3a_00A01FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A02010 = GAME_MEMBER(AiDebug_NameOrEmpty); extern "C" void k3_00A02010(x32::Cpu& c) { k3a_00A02010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A02730 = GAME_REGISTERS(function_A02730); extern "C" void k3_00A02730(x32::Cpu& c) { k3a_00A02730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A02D90 = GAME_REGISTERS(function_A02D90); extern "C" void k3_00A02D90(x32::Cpu& c) { k3a_00A02D90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

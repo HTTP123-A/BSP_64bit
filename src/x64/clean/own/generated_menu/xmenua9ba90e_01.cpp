@@ -273,15 +273,15 @@ void PointerList_AssignRange(PointerList* self, s32 arg1, s32 arg2, s32 arg3, s3
 }
 
 x32::Rep rows[] = {
-    {0xA9BA90, "auto_menu", "GuiListbox_ApplyRowState", GAME_STDCALL(GuiListbox_ApplyRowState)},
-    {0xA9BB70, "auto_menu", "GuiListbox_LayoutItem", GAME_MEMBER(GuiListbox_LayoutItem)},
-    {0xA9BEC0, "auto_menu", "GuiListbox_ClearRows", GAME_MEMBER(GuiListbox_ClearRows)},
-    {0xA9C0A0, "auto_menu", "GuiListbox_LayoutRows", GAME_MEMBER(GuiListbox_LayoutRows)},
-    {0xA9CF30, "auto_menu", "GuiListbox_ResetHighlight", GAME_MEMBER(GuiListbox_ResetHighlight)},
-    {0xA9D360, "auto_menu", "GuiListbox_ScrollToItem", GAME_MEMBER(GuiListbox_ScrollToItem)},
-    {0xA9D6C0, "auto_menu", "function_A9D6C0", GAME_MEMBER(function_A9D6C0)},
-    {0xA9D750, "auto_menu", "GuiListbox_InsertRow", GAME_MEMBER(GuiListbox_InsertRow)},
-    {0xA9D9D0, "auto_menu", "PointerList_AssignRange", GAME_MEMBER(PointerList_AssignRange)},
+    {EXE_ROW(fn::guiListbox::applyRowState), "auto_menu", "GuiListbox_ApplyRowState", GAME_STDCALL(GuiListbox_ApplyRowState)},
+    {EXE_ROW(fn::guiListbox::layoutItem), "auto_menu", "GuiListbox_LayoutItem", GAME_MEMBER(GuiListbox_LayoutItem)},
+    {EXE_ROW(fn::hud::BSP_GuiListbox_ClearRows), "auto_menu", "GuiListbox_ClearRows", GAME_MEMBER(GuiListbox_ClearRows)},
+    {EXE_ROW(fn::menu::GuiListbox_LayoutRows), "auto_menu", "GuiListbox_LayoutRows", GAME_MEMBER(GuiListbox_LayoutRows)},
+    {EXE_ROW(fn::render::BSP_GuiListbox_ResetHighlight), "auto_menu", "GuiListbox_ResetHighlight", GAME_MEMBER(GuiListbox_ResetHighlight)},
+    {EXE_ROW(fn::hud::BSP_GuiListbox_ScrollToItem), "auto_menu", "GuiListbox_ScrollToItem", GAME_MEMBER(GuiListbox_ScrollToItem)},
+    {EXE_ROW(fn::menu::fn_A9D6C0), "auto_menu", "function_A9D6C0", GAME_MEMBER(function_A9D6C0)},
+    {EXE_ROW(fn::guiListbox::insertRow), "auto_menu", "GuiListbox_InsertRow", GAME_MEMBER(GuiListbox_InsertRow)},
+    {EXE_ROW(fn::menu::PointerList_AssignRange), "auto_menu", "PointerList_AssignRange", GAME_MEMBER(PointerList_AssignRange)},
 };
 extern "C" const x32::Fn k3a_00A9BA90 = GAME_STDCALL(GuiListbox_ApplyRowState); extern "C" void k3_00A9BA90(x32::Cpu& c) { k3a_00A9BA90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A9BB70 = GAME_MEMBER(GuiListbox_LayoutItem); extern "C" void k3_00A9BB70(x32::Cpu& c) { k3a_00A9BB70(c); }   // K3 direct target

@@ -34,9 +34,9 @@ void bomb_platform_reload_message_write(GunFireMessage* self, BitCursor* bitCurs
 }
 
 x32::Rep rows[] = {
-    {0x6E2A20, "auto_weapons", "BombProjectile_Destruct", GAME_MEMBER(BombProjectile_Destruct)},
-    {0x6E35A0, "auto_weapons", "Gun_SetupFromDescriptor", GAME_MEMBER(Gun_SetupFromDescriptor)},
-    {0x6E3AD0, "auto_weapons", "bomb_platform_reload_message_write", GAME_MEMBER(bomb_platform_reload_message_write)},
+    {EXE_ROW(fn::weapons::BSP_BombProjectile_Destruct), "auto_weapons", "BombProjectile_Destruct", GAME_MEMBER(BombProjectile_Destruct)},
+    {EXE_ROW(fn::weapons::Gun_SetupFromDescriptor), "auto_weapons", "Gun_SetupFromDescriptor", GAME_MEMBER(Gun_SetupFromDescriptor)},
+    {EXE_ROW(fn::weapons::bomb_platform_reload_message_write), "auto_weapons", "bomb_platform_reload_message_write", GAME_MEMBER(bomb_platform_reload_message_write)},
 };
 extern "C" const x32::Fn k3a_006E2A20 = GAME_MEMBER(BombProjectile_Destruct); extern "C" void k3_006E2A20(x32::Cpu& c) { k3a_006E2A20(c); }   // K3 direct target
 const bool installed = install(rows);

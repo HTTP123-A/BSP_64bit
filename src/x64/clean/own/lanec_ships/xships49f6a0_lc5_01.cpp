@@ -18,7 +18,7 @@ void enter_49F6A0(Cpu& c) {
     u32 &word170 = memory<u32>(entry - 0x170), &word174 = memory<u32>(entry - 0x174), &word178 = memory<u32>(entry - 0x178), &word17C = memory<u32>(entry - 0x17C);
     u32 &word180 = memory<u32>(entry - 0x180);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC63611u;
+    word8 = game::exe::fn::eh::STL_List_Sort_0049f6a0;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -31,18 +31,18 @@ void enter_49F6A0(Cpu& c) {
     word168 = esi;
     word16C = edi;
     ecx = entry - 0x158;
-    enter(c, entry - 0x16C, 0x485410u, 0x49F6D8u);
+    enter(c, entry - 0x16C, game::exe::fn::other::fn_485410, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x38);
     ebx = 0;
     word154 = eax;
     word150 = ebx;
-    word170 = 0x488430u;
-    word174 = 0x48CE70u;
+    word170 = game::exe::fn::other::thunk_STL_List_Tidy_00485430;
+    word174 = game::exe::fn::shared::fn_48CE70;
     word178 = 0x1Au;
     word17C = 0xCu;
     eax = entry - 0x144;
     word180 = eax;
     word4 = ebx;
-    enter(c, entry - 0x180, 0xBF7CD1u, 0x49F701u);
+    enter(c, entry - 0x180, game::exe::fn::other::fn_BF7CD1, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x61);
     { const u32 left = memory<u32>(ebp + 8), right = ebx, result = u32(left - right); zero = result == 0; }
     part<u8>(word4, 0) = u8(1);
     if (zero) goto at49F80D;
@@ -50,7 +50,7 @@ at49F712:
     eax = memory<u32>(ebp + 4);
     esi = memory<u32>(eax);
     if (esi != eax) goto at49F720;
-    enter(c, entry - 0x16C, 0xBF6713u, 0x49F720u);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 0x16C, game::exe::fn::crt::invalidParameter, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x80);  // LIBCRT_unmatched_00bf6713
 at49F720:
     ebp = memory<u32>(ebp + 4);
     ecx = word154;
@@ -61,7 +61,7 @@ at49F720:
     if (edx == word15C) goto at49F749;
     word170 = 1;
     ecx = edx;
-    enter(c, entry - 0x170, 0x490130u, 0x49F741u);
+    enter(c, entry - 0x170, game::exe::fn::other::fn_490130, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0xA1);
     eax = word15C;
     memory<u32>(eax + 8) += 0xFFFFFFFFu;
 at49F749:
@@ -88,7 +88,7 @@ at49F774:
     ecx = entry - 0x158;
     word174 = ecx;
     ecx = esi - 8;
-    enter(c, entry - 0x174, 0x499E70u, 0x49F78Eu);  // STL_List_Sort_00499E70
+    enter(c, entry - 0x174, game::exe::fn::other::STL_List_Sort_00499E70, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0xEE);  // STL_List_Sort_00499E70
     eax = memory<u32>(esi - 4);
     edx = word154;
     ecx = word150;
@@ -108,7 +108,7 @@ at49F7B2:
     eax = entry - 0x158;
     word174 = eax;
     ecx = entry - 0x24;
-    enter(c, entry - 0x174, 0x499E70u, 0x49F7D0u);  // STL_List_Sort_00499E70
+    enter(c, entry - 0x174, game::exe::fn::other::STL_List_Sort_00499E70, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x130);  // STL_List_Sort_00499E70
     goto at49F7FD;
 at49F7D2:
     { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
@@ -139,7 +139,7 @@ at49F820:
     edx = esi - 0xC;
     word174 = edx;
     ecx = esi;
-    enter(c, entry - 0x174, 0x499E70u, 0x49F833u);  // STL_List_Sort_00499E70
+    enter(c, entry - 0x174, game::exe::fn::other::STL_List_Sort_00499E70, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x193);  // STL_List_Sort_00499E70
     esi += 0xCu;
     edi -= 1;
     if (edi != 0) goto at49F820;
@@ -159,7 +159,7 @@ at49F83B:
     edi = memory<u32>(esi);
     word170 = eax;
     ecx = ebp;
-    enter(c, entry - 0x170, 0x490130u, 0x49F867u);
+    enter(c, entry - 0x170, game::exe::fn::other::fn_490130, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x1C7);
     ecx = word15C;
     memory<u32>(ebx + 8) -= ecx;
     eax = memory<u32>(edi + 4);
@@ -176,13 +176,13 @@ at49F83B:
     memory<u32>(esi + 4) = eax;
     memory<u32>(edi + 4) = ecx;
 at49F893:
-    word170 = 0x488430u;
+    word170 = game::exe::fn::other::thunk_STL_List_Tidy_00485430;
     word174 = 0x1Au;
     word178 = 0xCu;
     ecx = entry - 0x144;
     word17C = ecx;
     part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x17C, 0xBF7C6Eu, 0x49F8AEu);
+    enter(c, entry - 0x17C, game::exe::fn::other::fn_BF7C6E, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x20E);
     ecx = word154;
     eax = memory<u32>(ecx);
     memory<u32>(ecx) = ecx;
@@ -196,14 +196,14 @@ at49F893:
 at49F8D0:
     esi = memory<u32>(eax);
     word170 = eax;
-    enter(c, entry - 0x170, 0xBF65ACu, 0x49F8D8u);  // _free
+    enter(c, entry - 0x170, game::exe::fn::ship::deleteSlot, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x238);  // _free
     ecx = word154;
     { const u32 left = esi, right = ecx, result = u32(left - right); zero = result == 0; }
     eax = esi;
     if (!zero) goto at49F8D0;
 at49F8E5:
     word170 = ecx;
-    enter(c, entry - 0x170, 0xBF65ACu, 0x49F8EBu);  // _free
+    enter(c, entry - 0x170, game::exe::fn::ship::deleteSlot, game::exe::fn::other::STL_List_Sort_0049f6a0 + 0x24B);  // _free
     edi = word16C;
     esi = word168;
     ebx = word164;
@@ -215,7 +215,7 @@ at49F8F1:
 }
 
 x32::Rep rows[] = {
-    {0x49F6A0, "lanec_ships", "STL_List_Sort", enter_49F6A0},
+    {s32(game::exe::fn::other::STL_List_Sort_0049f6a0), "lanec_ships", "STL_List_Sort", enter_49F6A0},
 };
 const bool installed = install(rows);
 }  // namespace

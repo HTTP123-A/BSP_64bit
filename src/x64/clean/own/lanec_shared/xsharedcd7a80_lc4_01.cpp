@@ -31,7 +31,7 @@ void function_CD7A80() {
 }
 
 x32::Rep rows[] = {
-    {0xCD7A80, "lanec_shared", "function_CD7A80", GAME_STDCALL(function_CD7A80)},
+    {EXE_ROW(fn::shared::function_CD7A80), "lanec_shared", "function_CD7A80", GAME_STDCALL(function_CD7A80)},
 };
 const bool installed = install(rows);
 }  // namespace

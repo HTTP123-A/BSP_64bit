@@ -313,7 +313,7 @@ void MovieCameraTrack_Evaluate(MovieCameraTrack* self) {
 }
 
 x32::Rep rows[] = {
-    {0x798130, "auto_menu", "MovieCameraTrack_Evaluate", GAME_MEMBER(MovieCameraTrack_Evaluate)},
+    {EXE_ROW(fn::menu::MovieCameraTrack_Evaluate), "auto_menu", "MovieCameraTrack_Evaluate", GAME_MEMBER(MovieCameraTrack_Evaluate)},
 };
 const bool installed = install(rows);
 }  // namespace

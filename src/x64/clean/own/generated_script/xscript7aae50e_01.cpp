@@ -21,8 +21,8 @@ void LuaObject_GetFloatField_7AAED0(LuaObject* self, float* to, s32 arg1, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0x7AAE50, "auto_script", "LuaObject_GetFloatField_7AAE50", GAME_REGISTERS(LuaObject_GetFloatField_7AAE50)},
-    {0x7AAED0, "auto_script", "LuaObject_GetFloatField_7AAED0", GAME_REGISTERS(LuaObject_GetFloatField_7AAED0)},
+    {EXE_ROW(fn::script::BSP_LuaObject_GetFloatField_007aae50), "auto_script", "LuaObject_GetFloatField_7AAE50", GAME_REGISTERS(LuaObject_GetFloatField_7AAE50)},
+    {EXE_ROW(fn::script::BSP_LuaObject_GetFloatField_007aaed0), "auto_script", "LuaObject_GetFloatField_7AAED0", GAME_REGISTERS(LuaObject_GetFloatField_7AAED0)},
 };
 const bool installed = install(rows);
 }  // namespace

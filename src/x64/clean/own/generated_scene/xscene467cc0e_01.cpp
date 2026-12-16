@@ -27,19 +27,19 @@ void SceneFile_ReadGroupsBlock(SceneTokenizer* sceneTokenizer) {
     local.address = addressOf(sceneTokenizer);
     auto* local2 = local.get();
     exe::SceneTokenizer_ExpectToken(local2, kText_groups);
-    exe::SceneTokenizer_ExpectToken(local2, 0xce4d38);
+    exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE4D38));
     while (exe::CString_CompareInsensitive(exe::SceneTokenizer_PeekToken(local2), kText_group) == 0) {
         exe::SceneTokenizer_ExpectToken(local2, kText_group);
-        exe::SceneTokenizer_ExpectToken(local2, 0xce4d38);
+        exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE4D38));
         exe::SceneTokenizer_ExpectToken(local2, kText_GroupName);
-        exe::SceneTokenizer_ExpectToken(local2, 0xce55bc);
+        exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE55BC));
         exe::SceneTokenizer_ReadToken(local2);
         exe::SceneTokenizer_ExpectToken(local2, kText_Index);
-        exe::SceneTokenizer_ExpectToken(local2, 0xce55bc);
+        exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE55BC));
         exe::SceneTokenizer_ReadInt(local2, &local);
-        exe::SceneTokenizer_ExpectToken(local2, 0xce4cd4);
+        exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE4CD4));
     }
-    exe::SceneTokenizer_ExpectToken(local2, 0xce4cd4);
+    exe::SceneTokenizer_ExpectToken(local2, s32(game::exe::var::rdata::rdata_CE4CD4));
 }
 
 // 467EE0
@@ -157,7 +157,7 @@ s32 SceneDatabase_ClassIdToName(SceneDatabase* self, s32 arg1) {
     }
     const s32 value_4 = child_4->field_4;
     if (value_4 != 0) return value_4;
-    return 0xe18560;
+    return s32(game::exe::var::data::data_E18560);
 }
 
 // 468790
@@ -212,18 +212,18 @@ s32 SceneDatabase_FindHiddenEntityRecord(SceneDatabase* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x467CC0, "auto_scene", "SceneTokenizer_MatchAndConsumeKeyword", GAME_MEMBER(SceneTokenizer_MatchAndConsumeKeyword)},
-    {0x467D90, "auto_scene", "NativeDword_MoveRange", GAME_CDECL(NativeDword_MoveRange)},
-    {0x467E10, "auto_scene", "SceneFile_ReadGroupsBlock", GAME_STDCALL(SceneFile_ReadGroupsBlock)},
-    {0x467EE0, "auto_scene", "SceneNameHash_FindByValue", GAME_MEMBER(SceneNameHash_FindByValue)},
-    {0x467F30, "auto_scene", "SceneNodeList_ChildAt", GAME_MEMBER(SceneNodeList_ChildAt)},
-    {0x468350, "auto_scene", "SceneCommandList_PushBack", GAME_MEMBER(SceneCommandList_PushBack)},
-    {0x4683B0, "auto_scene", "RawList_ClearStorage", GAME_MEMBER(RawList_ClearStorage)},
-    {0x468600, "auto_scene", "SceneProperty_CollectArrayElements", GAME_REGISTERS(SceneProperty_CollectArrayElements)},
-    {0x468660, "auto_scene", "SceneDatabase_ClassIdToName", GAME_MEMBER(SceneDatabase_ClassIdToName)},
-    {0x468790, "auto_scene", "thunk_BSP_RawList_ClearStorage_004683B0", GAME_MEMBER(thunk_BSP_RawList_ClearStorage_004683B0)},
-    {0x4690D0, "auto_scene", "SceneCommandRecord_Construct", GAME_MEMBER(SceneCommandRecord_Construct)},
-    {0x4691B0, "auto_scene", "SceneDatabase_FindHiddenEntityRecord", GAME_MEMBER(SceneDatabase_FindHiddenEntityRecord)},
+    {EXE_ROW(fn::other::BSP_SceneTokenizer_MatchAndConsumeKeyword), "auto_scene", "SceneTokenizer_MatchAndConsumeKeyword", GAME_MEMBER(SceneTokenizer_MatchAndConsumeKeyword)},
+    {EXE_ROW(fn::other::BSP_NativeDword_MoveRange_00467D90), "auto_scene", "NativeDword_MoveRange", GAME_CDECL(NativeDword_MoveRange)},
+    {EXE_ROW(fn::scene::SceneFile_ReadGroupsBlock), "auto_scene", "SceneFile_ReadGroupsBlock", GAME_STDCALL(SceneFile_ReadGroupsBlock)},
+    {EXE_ROW(fn::scene::SceneNameHash_FindByValue), "auto_scene", "SceneNameHash_FindByValue", GAME_MEMBER(SceneNameHash_FindByValue)},
+    {EXE_ROW(fn::other::BSP_SceneNodeList_ChildAt), "auto_scene", "SceneNodeList_ChildAt", GAME_MEMBER(SceneNodeList_ChildAt)},
+    {EXE_ROW(fn::scene::SceneCommandList_PushBack), "auto_scene", "SceneCommandList_PushBack", GAME_MEMBER(SceneCommandList_PushBack)},
+    {EXE_ROW(fn::other::BSP_RawList_ClearStorage_004683B0), "auto_scene", "RawList_ClearStorage", GAME_MEMBER(RawList_ClearStorage)},
+    {EXE_ROW(fn::scene::SceneProperty_CollectArrayElements), "auto_scene", "SceneProperty_CollectArrayElements", GAME_REGISTERS(SceneProperty_CollectArrayElements)},
+    {EXE_ROW(fn::other::BSP_SceneDatabase_ClassIdToName), "auto_scene", "SceneDatabase_ClassIdToName", GAME_MEMBER(SceneDatabase_ClassIdToName)},
+    {EXE_ROW(fn::scene::thunk_BSP_RawList_ClearStorage_004683B0), "auto_scene", "thunk_BSP_RawList_ClearStorage_004683B0", GAME_MEMBER(thunk_BSP_RawList_ClearStorage_004683B0)},
+    {EXE_ROW(fn::scene::SceneCommandRecord_Construct), "auto_scene", "SceneCommandRecord_Construct", GAME_MEMBER(SceneCommandRecord_Construct)},
+    {EXE_ROW(fn::sceneDatabase::findHiddenEntityRecord), "auto_scene", "SceneDatabase_FindHiddenEntityRecord", GAME_MEMBER(SceneDatabase_FindHiddenEntityRecord)},
 };
 extern "C" const x32::Fn k3a_00467CC0 = GAME_MEMBER(SceneTokenizer_MatchAndConsumeKeyword); extern "C" void k3_00467CC0(x32::Cpu& c) { k3a_00467CC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00467D90 = GAME_CDECL(NativeDword_MoveRange); extern "C" void k3_00467D90(x32::Cpu& c) { k3a_00467D90(c); }   // K3 direct target

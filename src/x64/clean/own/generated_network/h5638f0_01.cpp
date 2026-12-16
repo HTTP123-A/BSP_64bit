@@ -124,7 +124,7 @@ void LeaderboardsScreen_ReadTable() {
 }
 
 x32::Rep rows[] = {
-    {0x5638F0, "auto_network", "LeaderboardsScreen_ReadTable", GAME_STDCALL(LeaderboardsScreen_ReadTable)},
+    {EXE_ROW(fn::other::BSP_LeaderboardsScreen_ReadTable), "auto_network", "LeaderboardsScreen_ReadTable", GAME_STDCALL(LeaderboardsScreen_ReadTable)},
 };
 extern "C" const x32::Fn k3a_005638F0 = GAME_STDCALL(LeaderboardsScreen_ReadTable); extern "C" void k3_005638F0(x32::Cpu& c) { k3a_005638F0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -344,7 +344,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
             local2.field_14 = 0;
             if (value26 > 0) {
                 do {
-                    value21 = local2.field_38 <= 1 ? 0xce3a0c : (local2.field_14 != 0 ? kText_neutral : kText_enemy);
+                    value21 = local2.field_38 <= 1 ? s32(game::exe::var::strings::empty) : (local2.field_14 != 0 ? kText_neutral : kText_enemy);
                     exe::sprintf(as<Object_6>(local2.items_78), kText_s_s_target_weight_from, exe::AiDebug_NameOrEmpty(local2.aiDebug_3C), value21);
                     object2 = as<Object_6>(local2.items_78);
                     do {
@@ -385,7 +385,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                             leave4 = true;
                         }
                     } while (false);
-                    if (!leave4) characters2 = pointer<char>(0xF8A728);
+                    if (!leave4) characters2 = pointer<char>(game::exe::var::data::data_F8A728);
                     length2 = string.length;
                     exe::function_BFB08B(characters2, length2, 1, local2.field_2C);
                     local.field_C = 0;
@@ -403,7 +403,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                         local2.field_4C = value_104;
                         object3 = pointer<Object_15>(value_104 - 120);
                         value_5C = orCreate->field_5C;
-                        if (value_5C == 0) value_5C = 0xf8a728;
+                        if (value_5C == 0) value_5C = game::exe::var::data::data_F8A728;
                         exe::strncpy(object3, value_5C, 40);
                         aiDebug_3C = local2.aiDebug_3C.get();
                         object3->field_34 = 0;
@@ -517,7 +517,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                                 exe::NativeString_Resize(&local2.field_30, 1, 1);
                                 characters4 = local2.field_30.characters.get();
                                 length4 = local2.field_30.length;
-                                if (characters4) std::memcpy(characters4, pointer<void>(0xCE4390u), u32(length4 + 1));
+                                if (characters4) std::memcpy(characters4, pointer<void>(game::exe::var::rdata::rdata_CE4390), u32(length4 + 1));
                                 if (length4 != 0) {
                                     exe::NativeString_Resize(&string, length4 + length5, 1);
                                     std::memcpy(string.characters.get() + length5, characters4, u32(length4));
@@ -528,7 +528,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                                     singleton8 = exe::SizedStoragePool_GetSingleton(0);
                                     exe::SizedStoragePool_ReturnBlock(singleton8, singleton8, characters4, length4 + 1, 1);
                                 }
-                                p = allocateBlock ? allocateBlock : pointer<char>(0xF8A728);
+                                p = allocateBlock ? allocateBlock : pointer<char>(game::exe::var::data::data_F8A728);
                                 exe::function_BFB08B(p, length5, 1, local2.field_2C);
                                 value_103 = local.field_10;
                                 value_C = local.field_C;
@@ -569,7 +569,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA0B420, "lanec_ai", "AiDebug_WriteVsTableFrom", GAME_MEMBER(AiDebug_WriteVsTableFrom)},
+    {EXE_ROW(fn::ai::AiDebug_WriteVsTableFrom), "lanec_ai", "AiDebug_WriteVsTableFrom", GAME_MEMBER(AiDebug_WriteVsTableFrom)},
 };
 const bool installed = install(rows);
 }  // namespace

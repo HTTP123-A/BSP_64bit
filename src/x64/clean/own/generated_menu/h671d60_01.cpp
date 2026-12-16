@@ -109,7 +109,7 @@ void HudSupportManager_ShowSelectionInfo(HudSupportManager* self) {
 }
 
 x32::Rep rows[] = {
-    {0x671D60, "auto_menu", "HudSupportManager_ShowSelectionInfo", GAME_MEMBER(HudSupportManager_ShowSelectionInfo)},
+    {EXE_ROW(fn::hud::BSP_HudSupportManager_ShowSelectionInfo), "auto_menu", "HudSupportManager_ShowSelectionInfo", GAME_MEMBER(HudSupportManager_ShowSelectionInfo)},
 };
 const bool installed = install(rows);
 }  // namespace

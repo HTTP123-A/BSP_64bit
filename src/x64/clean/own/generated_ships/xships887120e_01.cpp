@@ -66,9 +66,9 @@ s32 MissionScoring_GetSlotShipScore(MissionScoring* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x887120, "auto_ships", "result_sink_collect", GAME_MEMBER(result_sink_collect)},
-    {0x887370, "auto_ships", "result_sink_collect_range", GAME_MEMBER(result_sink_collect_range)},
-    {0x90C870, "auto_ships", "MissionScoring_GetSlotShipScore", GAME_MEMBER(MissionScoring_GetSlotShipScore)},
+    {EXE_ROW(fn::ships::result_sink_collect_00887120), "auto_ships", "result_sink_collect", GAME_MEMBER(result_sink_collect)},
+    {EXE_ROW(fn::result::sinkCollectRange), "auto_ships", "result_sink_collect_range", GAME_MEMBER(result_sink_collect_range)},
+    {EXE_ROW(fn::missionScoring::getSlotShipScore), "auto_ships", "MissionScoring_GetSlotShipScore", GAME_MEMBER(MissionScoring_GetSlotShipScore)},
 };
 extern "C" const x32::Fn k3a_00887120 = GAME_MEMBER(result_sink_collect); extern "C" void k3_00887120(x32::Cpu& c) { k3a_00887120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00887370 = GAME_MEMBER(result_sink_collect_range); extern "C" void k3_00887370(x32::Cpu& c) { k3a_00887370(c); }   // K3 direct target

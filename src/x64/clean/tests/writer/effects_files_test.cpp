@@ -90,8 +90,8 @@ void curves() {
             std::vector<u32> places;
             std::string text;
             for (int i = 0; i < 400; ++i) {
-                if (places.empty() || r.chance(80)) places.push_back(run(0x9242F0, calls::kCurvePool));
-                else { const s32 n = r.below(static_cast<s32>(places.size())); run(0x924420, calls::kCurvePool, {places[n]}); places.erase(places.begin() + n); }
+                if (places.empty() || r.chance(80)) places.push_back(run(0x9242F0, ::game::exe::var::effects::curvePool));
+                else { const s32 n = r.below(static_cast<s32>(places.size())); run(0x924420, ::game::exe::var::effects::curvePool, {places[n]}); places.erase(places.begin() + n); }
                 if (!places.empty()) text += say("%d ", x32::m32(places.back() + 12));
             }
             return text;

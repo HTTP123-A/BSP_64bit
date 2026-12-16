@@ -57,7 +57,7 @@ void PanelSequence_SelectCurrent(PanelSequence* self) {
     exe::NativeString_Resize(&string, 0, 1);
     auto* characters = string.characters.get();
     const s32 length2 = string.length;
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(length2 + 1));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(length2 + 1));
     auto* string2 = &self->states;
     s32 stricmp{};
     if (self->states.length == 0) {
@@ -129,7 +129,7 @@ void function_44D1E0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -144,7 +144,7 @@ void function_44D250() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -217,18 +217,18 @@ void* PanelPalette_ValueForKey(PanelPalette* self, s32* to) {
 }
 
 x32::Rep rows[] = {
-    {0x44A4C0, "auto_menu", "DialogCommandSetPanel_Read", GAME_MEMBER(DialogCommandSetPanel_Read)},
-    {0x44B3B0, "auto_menu", "DialogCommandSetPanel_GetType", GAME_STDCALL(DialogCommandSetPanel_GetType)},
-    {0x44B450, "auto_menu", "DialogCommandSetPanel_Destruct", GAME_MEMBER(DialogCommandSetPanel_Destruct)},
-    {0x44BA00, "auto_menu", "PanelSequenceMap_Find", GAME_MEMBER(PanelSequenceMap_Find)},
-    {0x44C390, "auto_menu", "PanelSequence_SelectCurrent", GAME_MEMBER(PanelSequence_SelectCurrent)},
-    {0x44C620, "auto_menu", "PanelSequenceSlot_CopyConstruct", GAME_MEMBER(PanelSequenceSlot_CopyConstruct)},
-    {0x44D1E0, "auto_menu", "function_44D1E0", GAME_STDCALL(function_44D1E0)},
-    {0x44D250, "auto_menu", "function_44D250", GAME_STDCALL(function_44D250)},
-    {0x44D8D0, "auto_menu", "function_44D8D0", GAME_CDECL(function_44D8D0)},
-    {0x44DC40, "auto_menu", "function_44DC40", GAME_MEMBER(function_44DC40)},
-    {0x44E770, "auto_menu", "function_44E770", GAME_MEMBER(function_44E770)},
-    {0x44EC00, "auto_menu", "PanelPalette_ValueForKey", GAME_MEMBER(PanelPalette_ValueForKey)},
+    {EXE_ROW(fn::menu::DialogCommandSetPanel_Read), "auto_menu", "DialogCommandSetPanel_Read", GAME_MEMBER(DialogCommandSetPanel_Read)},
+    {EXE_ROW(fn::menu::DialogCommandSetPanel_GetType), "auto_menu", "DialogCommandSetPanel_GetType", GAME_STDCALL(DialogCommandSetPanel_GetType)},
+    {EXE_ROW(fn::menu::DialogCommandSetPanel_Destruct), "auto_menu", "DialogCommandSetPanel_Destruct", GAME_MEMBER(DialogCommandSetPanel_Destruct)},
+    {EXE_ROW(fn::other::BSP_PanelSequenceMap_Find), "auto_menu", "PanelSequenceMap_Find", GAME_MEMBER(PanelSequenceMap_Find)},
+    {EXE_ROW(fn::menu::PanelSequence_SelectCurrent), "auto_menu", "PanelSequence_SelectCurrent", GAME_MEMBER(PanelSequence_SelectCurrent)},
+    {EXE_ROW(fn::other::BSP_PanelSequenceSlot_CopyConstruct), "auto_menu", "PanelSequenceSlot_CopyConstruct", GAME_MEMBER(PanelSequenceSlot_CopyConstruct)},
+    {EXE_ROW(fn::menu::fn_44D1E0), "auto_menu", "function_44D1E0", GAME_STDCALL(function_44D1E0)},
+    {EXE_ROW(fn::menu::fn_44D250), "auto_menu", "function_44D250", GAME_STDCALL(function_44D250)},
+    {EXE_ROW(fn::menu::fn_44D8D0), "auto_menu", "function_44D8D0", GAME_CDECL(function_44D8D0)},
+    {EXE_ROW(fn::menu::fn_44DC40), "auto_menu", "function_44DC40", GAME_MEMBER(function_44DC40)},
+    {EXE_ROW(fn::menu::fn_44E770), "auto_menu", "function_44E770", GAME_MEMBER(function_44E770)},
+    {EXE_ROW(fn::other::BSP_PanelPalette_ValueForKey), "auto_menu", "PanelPalette_ValueForKey", GAME_MEMBER(PanelPalette_ValueForKey)},
 };
 extern "C" const x32::Fn k3a_0044BA00 = GAME_MEMBER(PanelSequenceMap_Find); extern "C" void k3_0044BA00(x32::Cpu& c) { k3a_0044BA00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044C620 = GAME_MEMBER(PanelSequenceSlot_CopyConstruct); extern "C" void k3_0044C620(x32::Cpu& c) { k3a_0044C620(c); }   // K3 direct target

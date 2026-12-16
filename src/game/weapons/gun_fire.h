@@ -1,6 +1,7 @@
 // gun_fire.h - one shot: the barrel, the scatter, the effects, and the thing that flies.
 #pragma once
 #include "gun.h"
+#include "muzzle_flame.h"
 
 namespace weapon_cpp::gun_fire {
 using gun::isArtillery;
@@ -187,7 +188,7 @@ inline void sendShot(const Gun* gun) {
 inline void __fastcall spawnShot(Gun* gun, Edx, const Vec3* place, const Vec3* inGun, const Vec3* wanted, bool isLast) {
     const int32_t player = gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun) ? gun->unit->gunPlayer : gun->controllingPlayer;
     const bool isOwn = player == game()->localPlayer;
-    const Matrix muzzle = matrixOf(kUpright, *inGun);
+    const Matrix muzzle = flameInMuzzle(*inGun);                             // turned: the flame lies along the barrel
     if (gun->triggerHeld != 0) {
         startSteadyFire(gun, muzzle);
         feelSteadyFire(gun, isOwn);

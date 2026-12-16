@@ -1,6 +1,7 @@
 // xscripta6aa60_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscripta6aa60_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscripta6aa60 {
@@ -312,7 +313,7 @@ s32 kname(Object_18* self, u32 extra) {
         auto* object = as<Object_24>(advance(self->field_8.get(), s32(extra & 0xFFFFFEFFu) * 16));
         if (object->field_8 == 4) return object->field_0 + 16;
     }
-    return 0xd5809c;
+    return s32(game::exe::var::rdata::rdata_D5809C);
 }
 
 // A6B360
@@ -352,7 +353,7 @@ s32 getobjname(s32 extra, Object_25* object, Object_26* object2, s32* to) {
             case 4: {
                 child_1C = child_10->field_1C.get();
                 if (!child_1C) {
-                    *to = 0xd5809c;
+                    *to = game::exe::var::rdata::rdata_D5809C;
                     return kText_upvalue;
                 }
                 *to = child_1C[s32(symbexec >> 23)] + 16;
@@ -456,7 +457,7 @@ void enter_A6B900(Cpu& c) {
     eax = edx;
     esi = ecx;
     ecx = memory<u32>(eax + 8);
-    ebx = memory<u32>(ecx * 4 + 0xD58580);
+    ebx = memory<u32>(ecx * 4 + game::exe::var::rdata::rdata_D58580);
     word14 = edi;
     edi = memory<u32>(esi + 0x14);
     word8 = 0;
@@ -471,9 +472,9 @@ atA6B933:
     eax = arg1;
     word18 = ebx;
     word1C = eax;
-    word20 = 0xD58318u;  // "attempt to %s a %s value"
+    word20 = game::exe::var::text::attempt_to_s_a_s_value;  // "attempt to %s a %s value"
     word24 = esi;
-    enter(c, entry - 0x24, 0xA6B6D0u, 0xA6B943u);
+    enter(c, entry - 0x24, game::exe::fn::script::fn_A6B6D0, game::exe::fn::script::fn_A6B900 + 0x43);
     edi = word14;
     esi = word10;
     ebx = wordC;
@@ -486,7 +487,7 @@ atA6B94F:
     word1C = edi;
     eax = u32(s32(eax) >> 4);
     word20 = esi;
-    enter(c, entry - 0x20, 0xA6B360u, 0xA6B960u);  // getobjname
+    enter(c, entry - 0x20, game::exe::fn::other::getobjname, game::exe::fn::script::fn_A6B900 + 0x60);  // getobjname
     if (eax == 0) goto atA6B933;
     ecx = word8;
     edx = arg1;
@@ -494,9 +495,9 @@ atA6B94F:
     word1C = ecx;
     word20 = eax;
     word24 = edx;
-    word28 = 0xD582F4u;  // "attempt to %s %s '%s' (a %s value)"
+    word28 = game::exe::var::text::attempt_to_s_s_s_a_s_value;  // "attempt to %s %s '%s' (a %s value)"
     word2C = esi;
-    enter(c, entry - 0x2C, 0xA6B6D0u, 0xA6B979u);
+    enter(c, entry - 0x2C, game::exe::fn::script::fn_A6B6D0, game::exe::fn::script::fn_A6B900 + 0x79);
     edi = word14;
     esi = word10;
     ebx = wordC;
@@ -544,7 +545,7 @@ s32 luaO_pushvfstring(Object_2* self, Object_1* object, Object_3* object2) {
     Object_1 local{};
     local.field_18 = 1;
     local.field_1C.address = addressOf(child_8);
-    auto* result = exe::function_A6FD10(self, 0xce3a0c, 0);
+    auto* result = exe::function_A6FD10(self, s32(game::exe::var::strings::empty), 0);
     auto* child_1C = local.field_1C.get();
     at<s32>(child_1C, 0) = addressOf(result);
     at<s32>(&child_1C->field_2, 6) = 4;
@@ -588,7 +589,7 @@ s32 luaO_pushvfstring(Object_2* self, Object_1* object, Object_3* object2) {
             bool leave3 = false;
             switch (value4) {
             case 0: {
-                object5 = pointer<Object_1>(0xCED1C4);
+                object5 = pointer<Object_1>(game::exe::var::rdata::rdata_CED1C4);
                 value = 1;
                 leave3 = true;
                 break;
@@ -984,7 +985,7 @@ void setarrayvector(s32 value, Object_35* object, s32 extra) {
 void function_A6F2D0(s32 extra, Object_35* object, s32 arg1) {
     s32 value{};
     if (extra == 0) {
-        object->field_10 = 0xD586A8u;
+        object->field_10 = game::exe::var::rdata::rdata_D586A8;
         value = 0;
     }
     else {
@@ -1027,7 +1028,7 @@ Object_35* function_A6F380(s32 value, s32 extra, s32 arg1) {
     result->field_C.address = 0;
     result->field_1C = 0;
     result->field_7 = 0;
-    result->field_10 = 0xD586A8u;
+    result->field_10 = game::exe::var::rdata::rdata_D586A8;
     exe::setarrayvector(value, result, extra);
     exe::function_A6F2D0(0, arg1, result, value);
     return result;
@@ -1037,7 +1038,7 @@ Object_35* function_A6F380(s32 value, s32 extra, s32 arg1) {
 Object_40* luaH_set(s32 value, Object_35* object, Object_39* object2) {
     auto* get = exe::luaH_get(object, object2);
     object->field_6 = 0;
-    if (get != pointer<Object_40>(0xD583A0)) return get;
+    if (get != pointer<Object_40>(game::exe::var::rdata::rdata_D583A0)) return get;
     const s32 value_8 = object2->field_8;
     Object_40* newkey{};
     s32 value2{};
@@ -1086,7 +1087,7 @@ void resize(Object_35* self, s32 extra, s32 arg1, s32 arg2) {
             auto* object = as<Object_37>(&self->field_C->items_0[local.field_24]);
             if (object->field_8 != 0) {
                 auto* getnum = exe::luaH_getnum(self, value);
-                if (getnum == pointer<Object_40>(0xD583A0)) {
+                if (getnum == pointer<Object_40>(game::exe::var::rdata::rdata_D583A0)) {
                     local.field_0 = double(value);
                     local.field_8 = 3;
                     getnum = exe::newkey(arg1, self, &local);
@@ -1125,7 +1126,7 @@ void resize(Object_35* self, s32 extra, s32 arg1, s32 arg2) {
                 do {
                     get = exe::luaH_get(self, object2);
                     self->field_6 = 0;
-                    if (get == pointer<Object_40>(0xD583A0)) {
+                    if (get == pointer<Object_40>(game::exe::var::rdata::rdata_D583A0)) {
                         value_8 = object2->field_8;
                         if (value_8 == 0) {
                             value6 = kText_table_index_is_nil;
@@ -1154,7 +1155,7 @@ void resize(Object_35* self, s32 extra, s32 arg1, s32 arg2) {
             object2 = advance(object2, -32);
         } while (value5 >= 0);
     }
-    if (local.field_1C != 0xD586A8u) exe::luaM_realloc(arg1, value4 * 32, 0);
+    if (local.field_1C != game::exe::var::rdata::rdata_D586A8) exe::luaM_realloc(arg1, value4 * 32, 0);
 }
 
 // A6F970
@@ -1210,14 +1211,14 @@ void enter_A6F970(Cpu& c) {
     eax = entry - 0x80;
     word8C = eax;
     word90 = ebx;
-    enter(c, entry - 0x90, 0xA6F130u, 0xA6F9D7u);  // numusearray
+    enter(c, entry - 0x90, game::exe::fn::other::numusearray, game::exe::fn::other::rehash + 0x67);  // numusearray
     ecx = entry - 8;
     word8C = ecx;
     edx = entry - 0x80;
     word90 = edx;
     word8 = eax;
     esi = eax;
-    enter(c, entry - 0x90, 0xA6F1B0u, 0xA6F9E9u);  // numusehash
+    enter(c, entry - 0x90, game::exe::fn::other::numusehash, game::exe::fn::other::rehash + 0x79);  // numusehash
     esi += eax;
     if (memory<u32>(edi + 8) != 3) goto atA6FA32;
     fpu.push(memory<double>(edi));
@@ -1234,7 +1235,7 @@ void enter_A6F970(Cpu& c) {
     if (s32(eax) <= 0) goto atA6FA32;
     if (s32(eax) > 67108864) goto atA6FA32;
     ecx = eax - 1;
-    enter(c, entry - 0x88, 0xA6BAA0u, 0xA6FA22u);
+    enter(c, entry - 0x88, game::exe::fn::script::fn_A6BAA0, game::exe::fn::other::rehash + 0xB2);
     memory<u32>(entry + eax * 4 - 0x7C) += 1;
     eax = entry + eax * 4 - 0x7C;
     eax = 1;
@@ -1247,7 +1248,7 @@ atA6FA34:
     word8C = eax;
     ecx = entry - 0x80;
     word90 = ecx;
-    enter(c, entry - 0x90, 0xA6F040u, 0xA6FA44u);  // computesizes
+    enter(c, entry - 0x90, game::exe::fn::other::computesizes, game::exe::fn::other::rehash + 0xD4);  // computesizes
     edx = arg1;
     esi -= eax;
     eax = word8;
@@ -1255,7 +1256,7 @@ atA6FA34:
     word8C = esi;
     word90 = edx;
     ecx = ebx;
-    enter(c, entry - 0x90, 0xA6F780u, 0xA6FA58u);  // resize
+    enter(c, entry - 0x90, game::exe::fn::other::resize, game::exe::fn::other::rehash + 0xE8);  // resize
     esi = word88;
     ebx = word84;
     ebp = word4;
@@ -1268,7 +1269,7 @@ Object_40* newkey(s32 value, Object_35* object, Object_39* object2) {
     Object_40* child_14{};
     do {
         auto* mainposition = exe::mainposition(object2, object);
-        if (mainposition->field_8 != 0 || mainposition == pointer<Object_40>(0xD586A8)) {
+        if (mainposition->field_8 != 0 || mainposition == pointer<Object_40>(game::exe::var::rdata::rdata_D586A8)) {
             if (object->field_14.address <= object->field_10) {
                 object->field_14.address = addressOf(advance(object->field_14.get(), -32));
             }
@@ -1327,31 +1328,40 @@ void enter_A6F2D0(Cpu& c) { enterPrivate(c, 1, [&] { return function_A6F2D0(inco
 void enter_A6F780(Cpu& c) { enterPrivate(c, 2, [&] { return resize(incoming<Object_35*>(c.ecx), incoming<s32>(c.eax), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1)); }); }
 
 x32::Rep rows[] = {
-    {0xA6AA60, "lanec_script", "currentline", enter_A6AA60},
-    {0xA6AE50, "lanec_script", "luaG_checkopenop", GAME_MEMBER(luaG_checkopenop)},
-    {0xA6AE80, "lanec_script", "checkArgMode", enter_A6AE80},
-    {0xA6AED0, "lanec_script", "symbexec", GAME_STDCALL(symbexec)},
-    {0xA6B330, "lanec_script", "kname", enter_A6B330},
-    {0xA6B360, "lanec_script", "getobjname", enter_A6B360},
-    {0xA6B5D0, "lanec_script", "addinfo", enter_A6B5D0},
-    {0xA6B640, "lanec_script", "luaG_errormsg", GAME_MEMBER(luaG_errormsg)},
-    {0xA6B900, "lanec_script", "sub_A6B900", enter_A6B900},
-    {0xA6B990, "lanec_script", "function_A6B990", GAME_REGISTERS(function_A6B990)},
-    {0xA6BAA0, "lanec_script", "function_A6BAA0", GAME_MEMBER(function_A6BAA0)},
-    {0xA6BBD0, "lanec_script", "pushstr", enter_A6BBD0},
-    {0xA6BC20, "lanec_script", "luaO_pushvfstring", GAME_REGISTERS(luaO_pushvfstring)},
-    {0xA6BF80, "lanec_script", "luaO_chunkid", GAME_REGISTERS(luaO_chunkid)},
-    {0xA6DA10, "lanec_script", "luaV_concat", GAME_REGISTERS(luaV_concat)},
-    {0xA6F040, "lanec_script", "computesizes", GAME_STDCALL(computesizes)},
-    {0xA6F130, "lanec_script", "numusearray", GAME_STDCALL(numusearray)},
-    {0xA6F270, "lanec_script", "setarrayvector", enter_A6F270},
-    {0xA6F2D0, "lanec_script", "function_A6F2D0", enter_A6F2D0},
-    {0xA6F380, "lanec_script", "function_A6F380", GAME_REGISTERS(function_A6F380)},
-    {0xA6F5D0, "lanec_script", "luaH_set", GAME_REGISTERS(luaH_set)},
-    {0xA6F780, "lanec_script", "resize", enter_A6F780},
-    {0xA6F970, "lanec_script", "rehash", enter_A6F970},
-    {0xA6FA60, "lanec_script", "newkey", GAME_REGISTERS(newkey)},
+    {s32(game::exe::fn::other::currentline), "lanec_script", "currentline", enter_A6AA60},
+    {EXE_ROW(fn::script::luaG_checkopenop), "lanec_script", "luaG_checkopenop", GAME_MEMBER(luaG_checkopenop)},
+    {s32(game::exe::fn::other::checkArgMode), "lanec_script", "checkArgMode", enter_A6AE80},
+    {EXE_ROW(fn::other::symbexec), "lanec_script", "symbexec", GAME_STDCALL(symbexec)},
+    {s32(game::exe::fn::other::kname), "lanec_script", "kname", enter_A6B330},
+    {s32(game::exe::fn::other::getobjname), "lanec_script", "getobjname", enter_A6B360},
+    {s32(game::exe::fn::other::addinfo), "lanec_script", "addinfo", enter_A6B5D0},
+    {EXE_ROW(fn::script::luaG_errormsg), "lanec_script", "luaG_errormsg", GAME_MEMBER(luaG_errormsg)},
+    {s32(game::exe::fn::script::fn_A6B900), "lanec_script", "sub_A6B900", enter_A6B900},
+    {EXE_ROW(fn::script::fn_A6B990), "lanec_script", "function_A6B990", GAME_REGISTERS(function_A6B990)},
+    {EXE_ROW(fn::script::fn_A6BAA0), "lanec_script", "function_A6BAA0", GAME_MEMBER(function_A6BAA0)},
+    {s32(game::exe::fn::other::pushstr), "lanec_script", "pushstr", enter_A6BBD0},
+    {EXE_ROW(fn::script::luaO_pushvfstring), "lanec_script", "luaO_pushvfstring", GAME_REGISTERS(luaO_pushvfstring)},
+    {EXE_ROW(fn::script::luaO_chunkid), "lanec_script", "luaO_chunkid", GAME_REGISTERS(luaO_chunkid)},
+    {EXE_ROW(fn::script::luaV_concat), "lanec_script", "luaV_concat", GAME_REGISTERS(luaV_concat)},
+    {EXE_ROW(fn::other::computesizes), "lanec_script", "computesizes", GAME_STDCALL(computesizes)},
+    {EXE_ROW(fn::other::numusearray), "lanec_script", "numusearray", GAME_STDCALL(numusearray)},
+    {s32(game::exe::fn::other::setarrayvector), "lanec_script", "setarrayvector", enter_A6F270},
+    {s32(game::exe::fn::script::fn_A6F2D0), "lanec_script", "function_A6F2D0", enter_A6F2D0},
+    {EXE_ROW(fn::script::fn_A6F380), "lanec_script", "function_A6F380", GAME_REGISTERS(function_A6F380)},
+    {EXE_ROW(fn::script::luaH_set), "lanec_script", "luaH_set", GAME_REGISTERS(luaH_set)},
+    {s32(game::exe::fn::other::resize), "lanec_script", "resize", enter_A6F780},
+    {s32(game::exe::fn::other::rehash), "lanec_script", "rehash", enter_A6F970},
+    {EXE_ROW(fn::other::newkey), "lanec_script", "newkey", GAME_REGISTERS(newkey)},
 };
+extern "C" const x32::Fn k3a_00A6AE50 = GAME_MEMBER(luaG_checkopenop); extern "C" void k3_00A6AE50(x32::Cpu& c) { k3a_00A6AE50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6AED0 = GAME_STDCALL(symbexec); extern "C" void k3_00A6AED0(x32::Cpu& c) { k3a_00A6AED0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6B990 = GAME_REGISTERS(function_A6B990); extern "C" void k3_00A6B990(x32::Cpu& c) { k3a_00A6B990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6BAA0 = GAME_MEMBER(function_A6BAA0); extern "C" void k3_00A6BAA0(x32::Cpu& c) { k3a_00A6BAA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6BC20 = GAME_REGISTERS(luaO_pushvfstring); extern "C" void k3_00A6BC20(x32::Cpu& c) { k3a_00A6BC20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6BF80 = GAME_REGISTERS(luaO_chunkid); extern "C" void k3_00A6BF80(x32::Cpu& c) { k3a_00A6BF80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6F380 = GAME_REGISTERS(function_A6F380); extern "C" void k3_00A6F380(x32::Cpu& c) { k3a_00A6F380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6F5D0 = GAME_REGISTERS(luaH_set); extern "C" void k3_00A6F5D0(x32::Cpu& c) { k3a_00A6F5D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A6FA60 = GAME_REGISTERS(newkey); extern "C" void k3_00A6FA60(x32::Cpu& c) { k3a_00A6FA60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

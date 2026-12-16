@@ -180,9 +180,9 @@ void enter_6F3270(Cpu& c) {
     memory<u32>(ecx + 0x7B0) = eax;
     eax = memory<u32>(ecx + 0x2D8);
     memory<u32>(ecx + 0x7B4) = eax;
-    { leaveTo(c, entry, 0x6F2940u); return; }  // CommandBuilding_SendNeutralize
+    { leaveTo(c, entry, game::exe::fn::other::BSP_CommandBuilding_SendNeutralize); return; }  // CommandBuilding_SendNeutralize
 at6F329B:
-    { leaveTo(c, entry, 0x958A30u); return; }  // UnitInstance_ReactToHealthChange_00958a30
+    { leaveTo(c, entry, game::exe::fn::unitLife::showDamage); return; }  // UnitInstance_ReactToHealthChange_00958a30
 at6F32A0:
     c.esp = entry + 4; return;
 }
@@ -230,18 +230,18 @@ void CommandBuilding_RemoveGarrisonParatrooper(CommandBuilding* self, s32 arg1) 
 void enter_6F2780(Cpu& c) { enterPrivate(c, 0, [&] { return CommandBuilding_InitializeFromProperties(incoming<CommandBuilding*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x6F1F20, "auto_scene", "CommandBuilding_TakeCriticalHit", GAME_MEMBER(CommandBuilding_TakeCriticalHit)},
-    {0x6F2780, "auto_scene", "CommandBuilding_InitializeFromProperties", enter_6F2780},
-    {0x6F2940, "auto_scene", "CommandBuilding_SendNeutralize", GAME_MEMBER(CommandBuilding_SendNeutralize)},
-    {0x6F29D0, "auto_scene", "CommandBuilding_HandleMessageD5", GAME_MEMBER(CommandBuilding_HandleMessageD5)},
-    {0x6F2D90, "auto_scene", "CommandBuilding_HasFreePad", GAME_MEMBER(CommandBuilding_HasFreePad)},
-    {0x6F2DE0, "auto_scene", "CommandBuilding_ReleaseUnitPads", GAME_MEMBER(CommandBuilding_ReleaseUnitPads)},
-    {0x6F2E60, "auto_scene", "CommandBuilding_FindPadForUnit", GAME_MEMBER(CommandBuilding_FindPadForUnit)},
-    {0x6F3010, "auto_scene", "CommandBuilding_RefreshPads", GAME_MEMBER(CommandBuilding_RefreshPads)},
-    {0x6F31B0, "auto_scene", "GarrisonEntry_Destruct", GAME_MEMBER(GarrisonEntry_Destruct)},
-    {0x6F3270, "auto_scene", "CommandBuilding_OnHealthChanged", enter_6F3270},
-    {0x6F32B0, "auto_scene", "PointerArray_EraseValue", GAME_MEMBER(PointerArray_EraseValue)},
-    {0x6F34B0, "auto_scene", "CommandBuilding_RemoveGarrisonParatrooper", GAME_MEMBER(CommandBuilding_RemoveGarrisonParatrooper)},
+    {EXE_ROW(fn::scene::CommandBuilding_TakeCriticalHit), "auto_scene", "CommandBuilding_TakeCriticalHit", GAME_MEMBER(CommandBuilding_TakeCriticalHit)},
+    {s32(game::exe::fn::app::BSP_CommandBuilding_InitializeFromProperties), "auto_scene", "CommandBuilding_InitializeFromProperties", enter_6F2780},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_SendNeutralize), "auto_scene", "CommandBuilding_SendNeutralize", GAME_MEMBER(CommandBuilding_SendNeutralize)},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_HandleMessageD5), "auto_scene", "CommandBuilding_HandleMessageD5", GAME_MEMBER(CommandBuilding_HandleMessageD5)},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_HasFreePad), "auto_scene", "CommandBuilding_HasFreePad", GAME_MEMBER(CommandBuilding_HasFreePad)},
+    {EXE_ROW(fn::other::BSP_CommandBuilding_ReleaseUnitPads), "auto_scene", "CommandBuilding_ReleaseUnitPads", GAME_MEMBER(CommandBuilding_ReleaseUnitPads)},
+    {EXE_ROW(fn::commandBuilding::findPadForUnit), "auto_scene", "CommandBuilding_FindPadForUnit", GAME_MEMBER(CommandBuilding_FindPadForUnit)},
+    {EXE_ROW(fn::scene::CommandBuilding_RefreshPads), "auto_scene", "CommandBuilding_RefreshPads", GAME_MEMBER(CommandBuilding_RefreshPads)},
+    {EXE_ROW(fn::other::BSP_GarrisonEntry_Destruct), "auto_scene", "GarrisonEntry_Destruct", GAME_MEMBER(GarrisonEntry_Destruct)},
+    {s32(game::exe::fn::other::BSP_CommandBuilding_OnHealthChanged), "auto_scene", "CommandBuilding_OnHealthChanged", enter_6F3270},
+    {EXE_ROW(fn::other::BSP_PointerArray_EraseValue_006f32b0), "auto_scene", "PointerArray_EraseValue", GAME_MEMBER(PointerArray_EraseValue)},
+    {EXE_ROW(fn::units::leaveGarrison), "auto_scene", "CommandBuilding_RemoveGarrisonParatrooper", GAME_MEMBER(CommandBuilding_RemoveGarrisonParatrooper)},
 };
 extern "C" const x32::Fn k3a_006F29D0 = GAME_MEMBER(CommandBuilding_HandleMessageD5); extern "C" void k3_006F29D0(x32::Cpu& c) { k3a_006F29D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F2E60 = GAME_MEMBER(CommandBuilding_FindPadForUnit); extern "C" void k3_006F2E60(x32::Cpu& c) { k3a_006F2E60(c); }   // K3 direct target

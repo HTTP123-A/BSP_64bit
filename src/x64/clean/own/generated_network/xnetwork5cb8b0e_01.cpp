@@ -31,7 +31,7 @@ s32 MultiChatScreen_Register(MultiChatScreen* self) {
 void Session_PostSystemChatLine(Session* self, s32 extra, s32 arg1, s32 arg2) {
     if (g_E188A8->field_1FE4 == 1) {
         String string{};
-        exe::NativeString_Assign(&string, 0xce3a0c);
+        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
         exe::Session_SendChat(&g_E188A8->field_1EF0, &string, self, extra, arg1, arg2, -1, -1);
         string.destroy();
     }
@@ -178,18 +178,18 @@ void MultiChatScreen_RefreshModeLabel(MultiChatScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x5CB8B0, "auto_network", "SessionMessage52_IsType", GAME_STDCALL(SessionMessage52_IsType)},
-    {0x5CE750, "auto_network", "function_5CE750", GAME_MEMBER(function_5CE750)},
-    {0x5CF260, "auto_network", "MultiChatScreen_Register", GAME_MEMBER(MultiChatScreen_Register)},
-    {0x5CF320, "auto_network", "Session_PostSystemChatLine", GAME_REGISTERS(Session_PostSystemChatLine)},
-    {0x5CF910, "auto_network", "function_5CF910", GAME_MEMBER(function_5CF910)},
-    {0x5CF950, "auto_network", "function_5CF950", GAME_MEMBER(function_5CF950)},
-    {0x5CFDA0, "auto_network", "MultiChatScreen_Construct", GAME_MEMBER(MultiChatScreen_Construct)},
-    {0x5CFE40, "auto_network", "MultiChatScreen_GetScreenId", GAME_STDCALL(MultiChatScreen_GetScreenId)},
-    {0x5CFE60, "auto_network", "MultiChatScreen_Destroy", GAME_MEMBER(MultiChatScreen_Destroy)},
-    {0x5CFF40, "auto_network", "MultiChatScreen_Exit", GAME_MEMBER(MultiChatScreen_Exit)},
-    {0x5D0020, "auto_network", "MultiChatScreen_CollectChildren", GAME_MEMBER(MultiChatScreen_CollectChildren)},
-    {0x5D07E0, "auto_network", "MultiChatScreen_RefreshModeLabel", GAME_MEMBER(MultiChatScreen_RefreshModeLabel)},
+    {EXE_ROW(fn::network::SessionMessage52_IsType), "auto_network", "SessionMessage52_IsType", GAME_STDCALL(SessionMessage52_IsType)},
+    {EXE_ROW(fn::network::fn_5CE750), "auto_network", "function_5CE750", GAME_MEMBER(function_5CE750)},
+    {EXE_ROW(fn::network::MultiChatScreen_Register), "auto_network", "MultiChatScreen_Register", GAME_MEMBER(MultiChatScreen_Register)},
+    {EXE_ROW(fn::network::BSP_Session_PostSystemChatLine), "auto_network", "Session_PostSystemChatLine", GAME_REGISTERS(Session_PostSystemChatLine)},
+    {EXE_ROW(fn::network::fn_5CF910), "auto_network", "function_5CF910", GAME_MEMBER(function_5CF910)},
+    {EXE_ROW(fn::network::fn_5CF950), "auto_network", "function_5CF950", GAME_MEMBER(function_5CF950)},
+    {EXE_ROW(fn::other::BSP_MultiChatScreen_Construct), "auto_network", "MultiChatScreen_Construct", GAME_MEMBER(MultiChatScreen_Construct)},
+    {EXE_ROW(fn::network::MultiChatScreen_GetScreenId), "auto_network", "MultiChatScreen_GetScreenId", GAME_STDCALL(MultiChatScreen_GetScreenId)},
+    {EXE_ROW(fn::network::MultiChatScreen_Destroy), "auto_network", "MultiChatScreen_Destroy", GAME_MEMBER(MultiChatScreen_Destroy)},
+    {EXE_ROW(fn::network::MultiChatScreen_Exit), "auto_network", "MultiChatScreen_Exit", GAME_MEMBER(MultiChatScreen_Exit)},
+    {EXE_ROW(fn::network::MultiChatScreen_CollectChildren), "auto_network", "MultiChatScreen_CollectChildren", GAME_MEMBER(MultiChatScreen_CollectChildren)},
+    {EXE_ROW(fn::models::BSP_MultiChatScreen_RefreshModeLabel), "auto_network", "MultiChatScreen_RefreshModeLabel", GAME_MEMBER(MultiChatScreen_RefreshModeLabel)},
 };
 extern "C" const x32::Fn k3a_005CF910 = GAME_MEMBER(function_5CF910); extern "C" void k3_005CF910(x32::Cpu& c) { k3a_005CF910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CF950 = GAME_MEMBER(function_5CF950); extern "C" void k3_005CF950(x32::Cpu& c) { k3a_005CF950(c); }   // K3 direct target

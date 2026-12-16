@@ -19,7 +19,7 @@ void HardwareInfo_Collect(HardwareInfo* self) {
 }
 
 x32::Rep rows[] = {
-    {0x992640, "auto_menu", "HardwareInfo_Collect", GAME_MEMBER(HardwareInfo_Collect)},
+    {EXE_ROW(fn::other::BSP_HardwareInfo_Collect), "auto_menu", "HardwareInfo_Collect", GAME_MEMBER(HardwareInfo_Collect)},
 };
 extern "C" const x32::Fn k3a_00992640 = GAME_MEMBER(HardwareInfo_Collect); extern "C" void k3_00992640(x32::Cpu& c) { k3a_00992640(c); }   // K3 direct target
 const bool installed = install(rows);

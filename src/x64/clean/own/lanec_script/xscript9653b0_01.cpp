@@ -1,6 +1,7 @@
 // xscript9653b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript9653b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript9653b0 {
@@ -88,7 +89,7 @@ void enter_9687D0(Cpu& c) {
     { const u32 old = u32(s32(ecx)); const u32 result = u32(u32(s32(ecx) >> 2)); ecx = result; zero = result == 0; }
     if (!zero) goto at9687EE;
 at9687E9:
-    enter(c, entry - 8, 0xBF6713u, 0x9687EEu);  // LIBCRT_unmatched_00bf6713
+    enter(c, entry - 8, game::exe::fn::crt::invalidParameter, game::exe::fn::script::fn_9687D0 + 0x1E);  // LIBCRT_unmatched_00bf6713
 at9687EE:
     esi = memory<u32>(esi + 4);
     eax = memory<u32>(esi);
@@ -220,10 +221,10 @@ void enter_973B80(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x96F270u, 0x973B88u);  // EntityWarning_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_EntityWarning_Destruct, game::exe::fn::shared::fn_973B80 + 0x8);  // EntityWarning_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at973B98;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x973B95u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_973B80 + 0x15);  // _free
 at973B98:
     eax = esi;
     esi = word4;
@@ -231,32 +232,33 @@ at973B98:
 }
 
 x32::Rep rows[] = {
-    {0x9653B0, "lanec_script", "VehicleClass_GetOrCreateFromLuaIndex", GAME_MEMBER(VehicleClass_GetOrCreateFromLuaIndex)},
-    {0x968090, "lanec_script", "EventParam_GetKind_968090", GAME_STDCALL(EventParam_GetKind_968090)},
-    {0x9680F0, "lanec_script", "EventParam_GetKind_9680F0", GAME_STDCALL(EventParam_GetKind_9680F0)},
-    {0x968130, "lanec_script", "EventParam_GetKind_968130", GAME_STDCALL(EventParam_GetKind_968130)},
-    {0x968170, "lanec_script", "EventParam_GetKind_968170", GAME_STDCALL(EventParam_GetKind_968170)},
-    {0x968290, "lanec_script", "function_968290", GAME_MEMBER(function_968290)},
-    {0x9682B0, "lanec_script", "EventParam_ScalarDelete_9682B0", GAME_MEMBER(EventParam_ScalarDelete_9682B0)},
-    {0x9682D0, "lanec_script", "EventParam_ScalarDelete_9682D0", GAME_MEMBER(EventParam_ScalarDelete_9682D0)},
-    {0x9682F0, "lanec_script", "EventParam_ScalarDelete_9682F0", GAME_MEMBER(EventParam_ScalarDelete_9682F0)},
-    {0x9687D0, "lanec_script", "sub_9687D0", enter_9687D0},
-    {0x9688C0, "lanec_script", "LeakSubscription_Matches", GAME_MEMBER(LeakSubscription_Matches)},
-    {0x9689C0, "lanec_script", "RepairSubscription_Matches", GAME_MEMBER(RepairSubscription_Matches)},
-    {0x968A40, "lanec_script", "ZoneSubscription_Matches", GAME_MEMBER(ZoneSubscription_Matches)},
-    {0x968AF0, "lanec_script", "EventSubscription_MatchFourParameters", GAME_MEMBER(EventSubscription_MatchFourParameters)},
-    {0x968BD0, "lanec_script", "TargetSubscription_Matches", GAME_MEMBER(TargetSubscription_Matches)},
-    {0x968C50, "lanec_script", "AmmoTypeSubscription_Matches", GAME_MEMBER(AmmoTypeSubscription_Matches)},
-    {0x968CD0, "lanec_script", "StockSubscription_Matches", GAME_MEMBER(StockSubscription_Matches)},
-    {0x968D80, "lanec_script", "GuiSubscription_Matches", GAME_MEMBER(GuiSubscription_Matches)},
-    {0x968E80, "lanec_script", "PlayerSubscription_Matches", GAME_MEMBER(PlayerSubscription_Matches)},
-    {0x968F00, "lanec_script", "function_968F00", GAME_MEMBER(function_968F00)},
-    {0x968F40, "lanec_script", "ChatSubscription_Matches", GAME_MEMBER(ChatSubscription_Matches)},
-    {0x969070, "lanec_script", "ShipLandedSubscription_Matches", GAME_MEMBER(ShipLandedSubscription_Matches)},
-    {0x96DCA0, "lanec_script", "function_96DCA0", GAME_STDCALL(function_96DCA0)},
-    {0x96F220, "lanec_script", "function_96F220", GAME_STDCALL(function_96F220)},
-    {0x973B80, "lanec_script", "sub_973B80", enter_973B80},
+    {EXE_ROW(fn::script::BSP_VehicleClass_GetOrCreateFromLuaIndex), "lanec_script", "VehicleClass_GetOrCreateFromLuaIndex", GAME_MEMBER(VehicleClass_GetOrCreateFromLuaIndex)},
+    {EXE_ROW(fn::script::EventParam_GetKind_968090), "lanec_script", "EventParam_GetKind_968090", GAME_STDCALL(EventParam_GetKind_968090)},
+    {EXE_ROW(fn::script::EventParam_GetKind_9680F0), "lanec_script", "EventParam_GetKind_9680F0", GAME_STDCALL(EventParam_GetKind_9680F0)},
+    {EXE_ROW(fn::script::EventParam_GetKind_968130), "lanec_script", "EventParam_GetKind_968130", GAME_STDCALL(EventParam_GetKind_968130)},
+    {EXE_ROW(fn::script::EventParam_GetKind_968170), "lanec_script", "EventParam_GetKind_968170", GAME_STDCALL(EventParam_GetKind_968170)},
+    {EXE_ROW(fn::script::function_968290), "lanec_script", "function_968290", GAME_MEMBER(function_968290)},
+    {EXE_ROW(fn::script::EventParam_ScalarDelete_9682B0), "lanec_script", "EventParam_ScalarDelete_9682B0", GAME_MEMBER(EventParam_ScalarDelete_9682B0)},
+    {EXE_ROW(fn::script::EventParam_ScalarDelete_9682D0), "lanec_script", "EventParam_ScalarDelete_9682D0", GAME_MEMBER(EventParam_ScalarDelete_9682D0)},
+    {EXE_ROW(fn::script::EventParam_ScalarDelete_9682F0), "lanec_script", "EventParam_ScalarDelete_9682F0", GAME_MEMBER(EventParam_ScalarDelete_9682F0)},
+    {s32(game::exe::fn::script::fn_9687D0), "lanec_script", "sub_9687D0", enter_9687D0},
+    {EXE_ROW(fn::script::LeakSubscription_Matches), "lanec_script", "LeakSubscription_Matches", GAME_MEMBER(LeakSubscription_Matches)},
+    {EXE_ROW(fn::script::RepairSubscription_Matches), "lanec_script", "RepairSubscription_Matches", GAME_MEMBER(RepairSubscription_Matches)},
+    {EXE_ROW(fn::script::ZoneSubscription_Matches), "lanec_script", "ZoneSubscription_Matches", GAME_MEMBER(ZoneSubscription_Matches)},
+    {EXE_ROW(fn::script::EventSubscription_MatchFourParameters), "lanec_script", "EventSubscription_MatchFourParameters", GAME_MEMBER(EventSubscription_MatchFourParameters)},
+    {EXE_ROW(fn::script::TargetSubscription_Matches), "lanec_script", "TargetSubscription_Matches", GAME_MEMBER(TargetSubscription_Matches)},
+    {EXE_ROW(fn::script::AmmoTypeSubscription_Matches), "lanec_script", "AmmoTypeSubscription_Matches", GAME_MEMBER(AmmoTypeSubscription_Matches)},
+    {EXE_ROW(fn::script::StockSubscription_Matches), "lanec_script", "StockSubscription_Matches", GAME_MEMBER(StockSubscription_Matches)},
+    {EXE_ROW(fn::script::GuiSubscription_Matches), "lanec_script", "GuiSubscription_Matches", GAME_MEMBER(GuiSubscription_Matches)},
+    {EXE_ROW(fn::script::PlayerSubscription_Matches), "lanec_script", "PlayerSubscription_Matches", GAME_MEMBER(PlayerSubscription_Matches)},
+    {EXE_ROW(fn::script::function_968F00), "lanec_script", "function_968F00", GAME_MEMBER(function_968F00)},
+    {EXE_ROW(fn::script::ChatSubscription_Matches), "lanec_script", "ChatSubscription_Matches", GAME_MEMBER(ChatSubscription_Matches)},
+    {EXE_ROW(fn::script::ShipLandedSubscription_Matches), "lanec_script", "ShipLandedSubscription_Matches", GAME_MEMBER(ShipLandedSubscription_Matches)},
+    {EXE_ROW(fn::script::function_96DCA0), "lanec_script", "function_96DCA0", GAME_STDCALL(function_96DCA0)},
+    {EXE_ROW(fn::script::function_96F220), "lanec_script", "function_96F220", GAME_STDCALL(function_96F220)},
+    {s32(game::exe::fn::shared::fn_973B80), "lanec_script", "sub_973B80", enter_973B80},
 };
+extern "C" const x32::Fn k3a_009653B0 = GAME_MEMBER(VehicleClass_GetOrCreateFromLuaIndex); extern "C" void k3_009653B0(x32::Cpu& c) { k3a_009653B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

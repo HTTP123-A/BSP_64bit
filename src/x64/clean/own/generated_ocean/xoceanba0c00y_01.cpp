@@ -89,7 +89,7 @@ void OceanWaveField_AddCoverageRegion(OceanWaveField* self, Transform* transform
                         characters = string.characters.get();
                         if (name->length != 0) std::memcpy(characters, name->characters.get(), u32(string.length));
                     }
-                    reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, 0xce7898, 0x7fffffff);
+                    reverseFindAnyByte = exe::NativeString_ReverseFindAnyByte(&string, s32(game::exe::var::rdata::rdata_CE7898), 0x7fffffff);
                     if (reverseFindAnyByte != -1) {
                         substring = exe::NativeString_Substring(&string, &local3.field_C, reverseFindAnyByte + 1, string.length);
                         if (&string != substring) {
@@ -473,8 +473,8 @@ void OceanBeams_Initialize(OceanBeams* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBA0C00, "auto_ocean", "OceanWaveField_AddCoverageRegion", GAME_MEMBER(OceanWaveField_AddCoverageRegion)},
-    {0xBA3BD0, "auto_ocean", "OceanBeams_Initialize", GAME_MEMBER(OceanBeams_Initialize)},
+    {EXE_ROW(fn::ocean::BSP_OceanWaveField_AddCoverageRegion), "auto_ocean", "OceanWaveField_AddCoverageRegion", GAME_MEMBER(OceanWaveField_AddCoverageRegion)},
+    {EXE_ROW(fn::ocean::initialize2), "auto_ocean", "OceanBeams_Initialize", GAME_MEMBER(OceanBeams_Initialize)},
 };
 const bool installed = install(rows);
 }  // namespace

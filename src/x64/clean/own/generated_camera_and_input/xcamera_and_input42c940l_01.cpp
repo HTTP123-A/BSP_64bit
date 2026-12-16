@@ -29,7 +29,7 @@ void enter_42C940(Cpu& c) {
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
     std::swap(fpu[0], fpu[1]);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A348u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A348));
     part<float>(word160, 0) = float(fpu.pop());
     fpu[0] = fpu.add(fpu[0], part<float>(word160, 0));
     part<float>(word15C, 0) = float(fpu.pop());
@@ -57,28 +57,28 @@ at42C9A8:
     fpu.push(part<float>(word160, 0));
     fpu[0] = -fpu[0];
     part<float>(word160, 0) = float(fpu.pop());
-    enter(c, entry - 0x16C, 0xB646E0u, 0x42C9DBu);  // Matrix_BuildRotationY
+    enter(c, entry - 0x16C, game::exe::fn::matrix::buildRotationY, game::exe::fn::weaponGroups::turnCamera + 0x9B);  // Matrix_BuildRotationY
     word170 = eax;
     ecx = entry - 0x100;
-    enter(c, entry - 0x170, 0x4134F0u, 0x42C9E5u);  // Matrix_Copy4x4X87
-    { const u32 bits = memory<u32>(0xCE3CC4u); x0 = {}; x0.u[0] = bits; }
+    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0xA5);  // Matrix_Copy4x4X87
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3CC4); x0 = {}; x0.u[0] = bits; }
     edx = entry - 0x15C;
     ecx = entry - 0xC0;
     word15C = x0.u[0];
-    enter(c, entry - 0x16C, 0xB64640u, 0x42CA03u);  // Matrix_BuildRotationX
+    enter(c, entry - 0x16C, game::exe::fn::ship::moveRamps, game::exe::fn::weaponGroups::turnCamera + 0xC3);  // Matrix_BuildRotationX
     word170 = eax;
     ecx = entry - 0x140;
-    enter(c, entry - 0x170, 0x4134F0u, 0x42CA0Du);  // Matrix_Copy4x4X87
+    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0xCD);  // Matrix_Copy4x4X87
     eax = entry - 0x100;
     word170 = eax;
     ecx = entry - 0x80;
     word174 = ecx;
     ecx = entry - 0x140;
-    enter(c, entry - 0x174, 0x413920u, 0x42CA23u);  // Matrix_Multiply4x4
+    enter(c, entry - 0x174, game::exe::fn::ship::multiplied, game::exe::fn::weaponGroups::turnCamera + 0xE3);  // Matrix_Multiply4x4
     ebx = esi + 0x2B8;
     word170 = eax;
     ecx = ebx;
-    enter(c, entry - 0x170, 0x4134F0u, 0x42CA31u);  // Matrix_Copy4x4X87
+    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0xF1);  // Matrix_Copy4x4X87
     fpu.push(memory<float>(esi + 0x38C));
     fpu[0] = fpu.add(fpu[0], fpu[0]);
     edi = memory<u32>(esi + 0x3AC);
@@ -97,10 +97,10 @@ at42C9A8:
     part<float>(word150, 0) = float(fpu.pop());
     if (!zero) goto at42CA7D;
     ecx = edi;
-    enter(c, entry - 0x16C, 0x414DB0u, 0x42CA7Du);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x16C, game::exe::fn::entity::refreshWorld, game::exe::fn::weaponGroups::turnCamera + 0x13D);  // EntityPose_RefreshWorld
 at42CA7D:
     fpu.push(memory<float>(edi + 0xFC));
-    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
     fpu[0] = fpu.sub(fpu[0], part<float>(word158, 0));
     edx = entry - 0x160;
     ecx = entry - 0x80;
@@ -119,20 +119,20 @@ at42CA7D:
     memory<float>(esi + 0x2F0) = float(fpu.pop());
     x0.f[0] -= memory<float>(esi + 0x388);
     word160 = x0.u[0];
-    enter(c, entry - 0x16C, 0xB64640u, 0x42CAEBu);  // Matrix_BuildRotationX
+    enter(c, entry - 0x16C, game::exe::fn::ship::moveRamps, game::exe::fn::weaponGroups::turnCamera + 0x1AB);  // Matrix_BuildRotationX
     word170 = eax;
     ecx = entry - 0x140;
-    enter(c, entry - 0x170, 0x4134F0u, 0x42CAF5u);  // Matrix_Copy4x4X87
+    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0x1B5);  // Matrix_Copy4x4X87
     word170 = ebx;
     edx = entry - 0xC0;
     word174 = edx;
     ecx = entry - 0x140;
-    enter(c, entry - 0x174, 0x413920u, 0x42CB07u);  // Matrix_Multiply4x4
+    enter(c, entry - 0x174, game::exe::fn::ship::multiplied, game::exe::fn::weaponGroups::turnCamera + 0x1C7);  // Matrix_Multiply4x4
     word170 = eax;
     ecx = ebx;
-    enter(c, entry - 0x170, 0x4134F0u, 0x42CB0Fu);  // Matrix_Copy4x4X87
+    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0x1CF);  // Matrix_Copy4x4X87
     ecx = esi;
-    enter(c, entry - 0x16C, 0x42C610u, 0x42CB16u);  // CameraMover_ApplyZoom
+    enter(c, entry - 0x16C, game::exe::fn::camera::BSP_CameraMover_ApplyZoom, game::exe::fn::weaponGroups::turnCamera + 0x1D6);  // CameraMover_ApplyZoom
     edi = word16C;
     memory<u8>(esi + 0x400) = u8(1);
     esi = word168;
@@ -174,15 +174,15 @@ void enter_42D2E0(Cpu& c) {
     ecx = entry - 0xC;
     esi = edx;
     word1C = x0.u[0];
-    enter(c, entry - 0x30, 0x42B260u, 0x42D34Du);  // Geometry_NormalizeVectorWithFloor
+    enter(c, entry - 0x30, game::exe::fn::math::normalize, game::exe::fn::matrix::extractNormalizedBasisAngles + 0x6D);  // Geometry_NormalizeVectorWithFloor
     ecx = entry - 0x18;
-    enter(c, entry - 0x30, 0x42B260u, 0x42D356u);  // Geometry_NormalizeVectorWithFloor
+    enter(c, entry - 0x30, game::exe::fn::math::normalize, game::exe::fn::matrix::extractNormalizedBasisAngles + 0x76);  // Geometry_NormalizeVectorWithFloor
     ecx = entry - 0x24;
-    enter(c, entry - 0x30, 0x42B260u, 0x42D35Fu);  // Geometry_NormalizeVectorWithFloor
+    enter(c, entry - 0x30, game::exe::fn::math::normalize, game::exe::fn::matrix::extractNormalizedBasisAngles + 0x7F);  // Geometry_NormalizeVectorWithFloor
     fpu.push(part<float>(word20, 0));
     word34 = ecx;
     part<float>(word34, 0) = float(fpu.pop());
-    enter(c, entry - 0x34, 0x42CF10u, 0x42D36Cu);  // Geometry_AsinClamped
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_Geometry_AsinClamped, game::exe::fn::matrix::extractNormalizedBasisAngles + 0x8C);  // Geometry_AsinClamped
     fpu[0] = -fpu[0];
     part<float>(word2C, 0) = float(fpu.pop());
     fpu.push(part<float>(word2C, 0));
@@ -196,7 +196,7 @@ void enter_42D2E0(Cpu& c) {
     { const double copy = fpu[0]; fpu.push(copy); }
     fpu[0] = std::fabs(fpu[0]);
     part<float>(word28, 0) = float(fpu.pop());
-    fpu.push(memory<double>(0xD7A268u));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A268));
     fpu.push(part<float>(word28, 0));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -249,8 +249,8 @@ at42D412:
 }
 
 x32::Rep rows[] = {
-    {0x42C940, "auto_camera_and_input", "CameraMover_OrbitTargetFromYaw", enter_42C940},
-    {0x42D2E0, "auto_camera_and_input", "Matrix_ExtractNormalizedBasisAngles", enter_42D2E0},
+    {s32(game::exe::fn::weaponGroups::turnCamera), "auto_camera_and_input", "CameraMover_OrbitTargetFromYaw", enter_42C940},
+    {s32(game::exe::fn::matrix::extractNormalizedBasisAngles), "auto_camera_and_input", "Matrix_ExtractNormalizedBasisAngles", enter_42D2E0},
 };
 const bool installed = install(rows);
 }  // namespace

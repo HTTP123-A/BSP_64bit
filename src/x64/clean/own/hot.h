@@ -71,6 +71,15 @@ inline u32 callVirtual(Cpu& c, const void* object, int slot, std::initializer_li
     return callGame(c, x32::m32(*static_cast<const u32*>(object) + 4 * slot), words, addressOf(object));
 }
 inline u32 bitsOf(float f) { return std::bit_cast<u32>(f); }
+// eax after the exe's lahf following an fucompi a, b: the compare's flags in ah (the lifter: SF 0, ZF 40h, PF 4, bit 1 set, CF 1)
+enum CompareFlags : u32 { kFlagCarry = 0x1, kFlagAlwaysSet = 0x2, kFlagParity = 0x4, kFlagZero = 0x40 };
+inline u32 withCompareFlags(u32 eax, double a, double b) {
+    u32 flags = kFlagAlwaysSet;
+    if (a != a || b != b) flags |= kFlagZero | kFlagParity | kFlagCarry;
+    else if (a == b) flags |= kFlagZero;
+    else if (a < b) flags |= kFlagCarry;
+    return (eax & ~0xFF00u) | (flags << 8);
+}
 
 // ---- vectors. The fourth lane is loaded as 0 and never stored
 inline __m128 load3(const void* p) {

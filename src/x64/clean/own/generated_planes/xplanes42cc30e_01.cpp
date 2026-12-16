@@ -513,18 +513,18 @@ s32 function_48CD50(Object_27* self) {
 }
 
 x32::Rep rows[] = {
-    {0x42CC30, "auto_planes", "PlaneChaseCamera_Reset", GAME_MEMBER(PlaneChaseCamera_Reset)},
-    {0x42CD50, "auto_planes", "PlaneChaseCamera_CopyStateIfSameTarget", GAME_MEMBER(PlaneChaseCamera_CopyStateIfSameTarget)},
-    {0x42CEA0, "auto_planes", "PlaneChaseCamera_AdoptFrom", GAME_MEMBER(PlaneChaseCamera_AdoptFrom)},
-    {0x42DAF0, "auto_planes", "RandomWander_Advance", GAME_MEMBER(RandomWander_Advance)},
-    {0x42E030, "auto_planes", "PlaneCockpitCamera_SetPlane", GAME_MEMBER(PlaneCockpitCamera_SetPlane)},
-    {0x42E180, "auto_planes", "CameraMover_BuildFrustumPlanes", GAME_MEMBER(CameraMover_BuildFrustumPlanes)},
-    {0x42F760, "auto_planes", "PlaneCockpitCamera_Reset", GAME_MEMBER(PlaneCockpitCamera_Reset)},
-    {0x431480, "auto_planes", "PlaneChaseCamera_UpdateChase", GAME_MEMBER(PlaneChaseCamera_UpdateChase)},
-    {0x43A290, "auto_planes", "Camera_PickWorldPointOnHorizontalPlane", GAME_REGISTERS(Camera_PickWorldPointOnHorizontalPlane)},
-    {0x43AB50, "auto_planes", "ScopedByteOverride_F8D394_Construct", GAME_MEMBER(ScopedByteOverride_F8D394_Construct)},
-    {0x43AB80, "auto_planes", "ScopedByteOverride_F8D394_Destruct", GAME_MEMBER(ScopedByteOverride_F8D394_Destruct)},
-    {0x48CD50, "auto_planes", "function_48CD50", GAME_MEMBER(function_48CD50)},
+    {EXE_ROW(fn::planes::PlaneChaseCamera_Reset), "auto_planes", "PlaneChaseCamera_Reset", GAME_MEMBER(PlaneChaseCamera_Reset)},
+    {EXE_ROW(fn::planes::BSP_PlaneChaseCamera_CopyStateIfSameTarget), "auto_planes", "PlaneChaseCamera_CopyStateIfSameTarget", GAME_MEMBER(PlaneChaseCamera_CopyStateIfSameTarget)},
+    {EXE_ROW(fn::planes::PlaneChaseCamera_AdoptFrom), "auto_planes", "PlaneChaseCamera_AdoptFrom", GAME_MEMBER(PlaneChaseCamera_AdoptFrom)},
+    {EXE_ROW(fn::planes::RandomWander_Advance), "auto_planes", "RandomWander_Advance", GAME_MEMBER(RandomWander_Advance)},
+    {EXE_ROW(fn::planes::BSP_PlaneCockpitCamera_SetPlane), "auto_planes", "PlaneCockpitCamera_SetPlane", GAME_MEMBER(PlaneCockpitCamera_SetPlane)},
+    {EXE_ROW(fn::planes::BSP_CameraMover_BuildFrustumPlanes), "auto_planes", "CameraMover_BuildFrustumPlanes", GAME_MEMBER(CameraMover_BuildFrustumPlanes)},
+    {EXE_ROW(fn::planes::PlaneCockpitCamera_Reset), "auto_planes", "PlaneCockpitCamera_Reset", GAME_MEMBER(PlaneCockpitCamera_Reset)},
+    {EXE_ROW(fn::planes::PlaneChaseCamera_UpdateChase), "auto_planes", "PlaneChaseCamera_UpdateChase", GAME_MEMBER(PlaneChaseCamera_UpdateChase)},
+    {EXE_ROW(fn::planes::Camera_PickWorldPointOnHorizontalPlane), "auto_planes", "Camera_PickWorldPointOnHorizontalPlane", GAME_REGISTERS(Camera_PickWorldPointOnHorizontalPlane)},
+    {EXE_ROW(fn::other::BSP_ScopedByteOverride_F8D394_Construct), "auto_planes", "ScopedByteOverride_F8D394_Construct", GAME_MEMBER(ScopedByteOverride_F8D394_Construct)},
+    {EXE_ROW(fn::other::BSP_ScopedByteOverride_F8D394_Destruct), "auto_planes", "ScopedByteOverride_F8D394_Destruct", GAME_MEMBER(ScopedByteOverride_F8D394_Destruct)},
+    {EXE_ROW(fn::planes::function_48CD50), "auto_planes", "function_48CD50", GAME_MEMBER(function_48CD50)},
 };
 extern "C" const x32::Fn k3a_0042CD50 = GAME_MEMBER(PlaneChaseCamera_CopyStateIfSameTarget); extern "C" void k3_0042CD50(x32::Cpu& c) { k3a_0042CD50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042E030 = GAME_MEMBER(PlaneCockpitCamera_SetPlane); extern "C" void k3_0042E030(x32::Cpu& c) { k3a_0042E030(c); }   // K3 direct target

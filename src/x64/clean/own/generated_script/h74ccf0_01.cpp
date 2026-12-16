@@ -10,7 +10,7 @@ void LandVehicle_InitLuaAndDevices(LandVehicle* self) {
 }
 
 x32::Rep rows[] = {
-    {0x74CCF0, "auto_script", "LandVehicle_InitLuaAndDevices", GAME_MEMBER(LandVehicle_InitLuaAndDevices)},
+    {EXE_ROW(fn::script::LandVehicle_InitLuaAndDevices), "auto_script", "LandVehicle_InitLuaAndDevices", GAME_MEMBER(LandVehicle_InitLuaAndDevices)},
 };
 const bool installed = install(rows);
 }  // namespace

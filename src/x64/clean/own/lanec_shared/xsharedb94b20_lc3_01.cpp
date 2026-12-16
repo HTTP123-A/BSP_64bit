@@ -108,8 +108,8 @@ Object_2* function_BCB9C0(u32 extra, Object_1* object2) {
 void enter_BCB9C0(Cpu& c) { enterPrivate(c, 0, [&] { return function_BCB9C0(incoming<u32>(c.eax), incoming<Object_1*>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {0xB94B20, "lanec_shared", "TaggedLeaf_NoOp", GAME_STDCALL(TaggedLeaf_NoOp)},
-    {0xBCB9C0, "lanec_shared", "function_BCB9C0", enter_BCB9C0},
+    {EXE_ROW(fn::other::BSP_TaggedLeaf_NoOp_00b94b20), "lanec_shared", "TaggedLeaf_NoOp", GAME_STDCALL(TaggedLeaf_NoOp)},
+    {s32(game::exe::fn::script::fn_BCB9C0), "lanec_shared", "function_BCB9C0", enter_BCB9C0},
 };
 const bool installed = install(rows);
 }  // namespace

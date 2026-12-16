@@ -6,12 +6,12 @@ namespace game::xrendercd7cc0_lc3 {
 namespace {
 // CD7CC0
 s32 ShaderStateListPool_StaticInitialize() {
-    exe::ShaderStateListPool_Construct(0x108FEE4u);
+    exe::ShaderStateListPool_Construct(game::exe::var::render::stateLists);
     return exe::function_BF6FF5(kFunction_ShaderStateListPool_StaticShutdown);
 }
 
 x32::Rep rows[] = {
-    {0xCD7CC0, "lanec_render", "ShaderStateListPool_StaticInitialize", GAME_STDCALL(ShaderStateListPool_StaticInitialize)},
+    {EXE_ROW(fn::render::ShaderStateListPool_StaticInitialize), "lanec_render", "ShaderStateListPool_StaticInitialize", GAME_STDCALL(ShaderStateListPool_StaticInitialize)},
 };
 const bool installed = install(rows);
 }  // namespace

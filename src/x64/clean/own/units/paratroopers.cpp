@@ -1,6 +1,8 @@
 // paratroopers.cpp - men at parachutes: they fall like a bomb with much drag, and steer to a place on land as soon as the parachute is open.
 #include "units.h"
+#include "../exe/addresses.h"
 
+namespace units { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace units {
 namespace {
 struct Paratrooper : Entity {
@@ -36,10 +38,10 @@ float distanceInland(const Paratrooper& man) { return 80.0f + 3.0f * static_cast
 
 void chooseLanding(Paratrooper& man) {
     struct Point { float x, z; } found{}, wanted{man.landing.x, man.landing.z};
-    void* const zones = call<void*>(calls::kZonesOfLayer, call(calls::kZones, 0), {0});
-    const auto* nearest = call<const Point*>(calls::kNearestBoundary, zones, {&found, &wanted, kSearchLanding, distanceInland(man)});
+    void* const zones = call<void*>(exe::fn::zones::ofKind, call(exe::fn::zones::all, 0), {0});
+    const auto* nearest = call<const Point*>(exe::fn::units::nearestBoundary, zones, {&found, &wanted, kSearchLanding, distanceInland(man)});
     man.landing = {nearest->x, 0.0f, nearest->z};
-    call(calls::kGroundHeight, theGame()->world, {&man.landing, &found.x});
+    call(exe::fn::planes::groundHeight, theGame()->world, {&man.landing, &found.x});
     man.landing.y = found.x;
     man.hasLanding = 1;
 }
@@ -51,7 +53,7 @@ void fall(Paratrooper* man, float seconds) {
     const UnitClass& type = *man->type.get();
     const float drag = type.fallDragClosed + (type.fallDragOpen - type.fallDragClosed) * man->open;
     man->speed = man->speed - man->speed * (seconds * drag);
-    call(calls::kFallOn, man, {seconds});
+    call(exe::fn::units::fallOn, man, {seconds});
     if (!man->steers) return;
     if (!man->hasLanding) chooseLanding(*man);
     const Vec3 place = placeOf(man);
@@ -61,13 +63,13 @@ void fall(Paratrooper* man, float seconds) {
 }
 
 void killed(Paratrooper* man) {
-    call(calls::kScriptKilled, man);
+    call(exe::fn::planes::onKilledInScript, man);
     if (man->parachute) leaveWorld(man->parachute.get(), Cause::Removed);
     man->parachute.address = 0;
-    if (man->garrison) call(calls::kLeaveGarrison, man->garrison, {man});
+    if (man->garrison) call(exe::fn::units::leaveGarrison, man->garrison, {man});
 }
 Paratrooper* make(UnitClass* type, u32 parent) {
-    auto* man = create<Paratrooper>(kBytes, calls::kParatrooper, parent);
+    auto* man = create<Paratrooper>(kBytes, exe::fn::units::paratrooper, parent);
     if (man) setRef(man->type, type);
     return man;
 }

@@ -45,9 +45,9 @@ u8 VoiceMuteTable_IsMutedOneWay(VoiceMuteTable* self, s32 arg1, s32 arg2, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0x778690, "auto_sound", "VoiceMuteTable_Remove", GAME_MEMBER(VoiceMuteTable_Remove)},
-    {0x7786E0, "auto_sound", "VoiceMuteTable_IsMuted", GAME_MEMBER(VoiceMuteTable_IsMuted)},
-    {0x778740, "auto_sound", "VoiceMuteTable_IsMutedOneWay", GAME_MEMBER(VoiceMuteTable_IsMutedOneWay)},
+    {EXE_ROW(fn::sound::BSP_VoiceMuteTable_Remove), "auto_sound", "VoiceMuteTable_Remove", GAME_MEMBER(VoiceMuteTable_Remove)},
+    {EXE_ROW(fn::sound::BSP_VoiceMuteTable_IsMuted), "auto_sound", "VoiceMuteTable_IsMuted", GAME_MEMBER(VoiceMuteTable_IsMuted)},
+    {EXE_ROW(fn::sound::BSP_VoiceMuteTable_IsMutedOneWay), "auto_sound", "VoiceMuteTable_IsMutedOneWay", GAME_MEMBER(VoiceMuteTable_IsMutedOneWay)},
 };
 extern "C" const x32::Fn k3a_00778690 = GAME_MEMBER(VoiceMuteTable_Remove); extern "C" void k3_00778690(x32::Cpu& c) { k3a_00778690(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007786E0 = GAME_MEMBER(VoiceMuteTable_IsMuted); extern "C" void k3_007786E0(x32::Cpu& c) { k3a_007786E0(c); }   // K3 direct target

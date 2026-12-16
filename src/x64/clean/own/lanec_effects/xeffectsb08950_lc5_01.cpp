@@ -27,10 +27,10 @@ atB0896C:
     word4 = ecx;
     part<float>(word4, 0) = float(fpu.pop());
     if (!zero) goto atB08981;
-    enter(c, entry - 4, 0xAFFA70u, 0xB0897Fu);  // ParticleCurve_EvaluateLinear
+    enter(c, entry - 4, game::exe::fn::script::BSP_ParticleCurve_EvaluateLinear, game::exe::fn::render::BSP_ParticleSprite_ComputeBoundingSphere + 0x2F);  // ParticleCurve_EvaluateLinear
     goto atB08986;
 atB08981:
-    enter(c, entry - 4, 0xAFFAE0u, 0xB08986u);  // ParticleCurve_EvaluateCubic
+    enter(c, entry - 4, game::exe::fn::script::BSP_ParticleCurve_EvaluateCubic, game::exe::fn::render::BSP_ParticleSprite_ComputeBoundingSphere + 0x36);  // ParticleCurve_EvaluateCubic
 atB08986:
     part<float>(arg3, 0) = float(fpu.pop());
 atB0898A:
@@ -44,7 +44,7 @@ atB0898A:
     memory<float>(eax + 8) = float(fpu.pop());
     fpu.push(memory<float>(ecx + 0x58));
     fpu[0] = fpu.mul(fpu[0], part<float>(arg3, 0));
-    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A280u));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A280));
     memory<float>(eax + 0xC) = float(fpu.pop());
     c.esp = entry + 0x10; return;
 }
@@ -69,11 +69,11 @@ void enter_B0D720(Cpu& c) {
     word28 = edx;
     eax = entry - 0x10;
     word18 = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     word2C = eax;
     ecx = entry - 0x20;
     word14 = x0.u[0];
-    enter(c, entry - 0x2C, 0xB62D10u, 0xB0D763u);  // Vector4f_Transform
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_Vector4f_Transform, game::exe::fn::other::BSP_Vector3f_TransformProjective + 0x43);  // Vector4f_Transform
     fpu.push(memory<float>(eax));
     part<float>(word20, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 4));
@@ -98,8 +98,8 @@ void enter_B0D720(Cpu& c) {
 }
 
 x32::Rep rows[] = {
-    {0xB08950, "lanec_effects", "ParticleSprite_ComputeBoundingSphere", enter_B08950},
-    {0xB0D720, "lanec_effects", "Vector3f_TransformProjective", enter_B0D720},
+    {s32(game::exe::fn::render::BSP_ParticleSprite_ComputeBoundingSphere), "lanec_effects", "ParticleSprite_ComputeBoundingSphere", enter_B08950},
+    {s32(game::exe::fn::other::BSP_Vector3f_TransformProjective), "lanec_effects", "Vector3f_TransformProjective", enter_B0D720},
 };
 const bool installed = install(rows);
 }  // namespace

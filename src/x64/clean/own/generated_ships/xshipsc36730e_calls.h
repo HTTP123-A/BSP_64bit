@@ -4,12 +4,12 @@
 #include "xshipsc36730e_types.h"
 
 namespace game::xshipsc36730e {
-constexpr u32 kImport_EnterCriticalSection = 0xCE2218;   // import
-constexpr u32 kImport_LeaveCriticalSection = 0xCE2210;   // import
+constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
+constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
 namespace exe {
-inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 DYN_Body_ClearManifolds(Word a1) { return call<s32>(0xC43AA0, 0, {a1}); }
-inline s32 DYN_ConvexHull_CopyInternal(Word eax_, Word esi_) { return callWith<s32>(0x4039D0, {{&Cpu::eax, eax_}, {&Cpu::esi, esi_}}, {}); }
+inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
+inline s32 DYN_Body_ClearManifolds(Word a1) { return call<s32>(game::exe::fn::other::DYN_Body_ClearManifolds_00C43AA0, 0, {a1}); }
+inline s32 DYN_ConvexHull_CopyInternal(Word eax_, Word esi_) { return callWith<s32>(game::exe::fn::ships::DYN_ConvexHull_CopyInternal_004039D0, {{&Cpu::eax, eax_}, {&Cpu::esi, esi_}}, {}); }
 }
 }

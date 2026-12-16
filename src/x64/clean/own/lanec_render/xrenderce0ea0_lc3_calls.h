@@ -6,6 +6,6 @@
 namespace game::xrenderce0ea0_lc3 {
 
 namespace exe {
-inline s32 PointLightPool_Destroy(Word self) { return call<s32>(0xB7B110, self); }
+inline s32 PointLightPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_PointLightPool_Destroy, self); }
 }
 }

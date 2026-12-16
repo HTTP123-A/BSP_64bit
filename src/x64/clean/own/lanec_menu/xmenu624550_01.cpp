@@ -1,6 +1,7 @@
 // xmenu624550_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu624550_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu624550 {
@@ -50,7 +51,7 @@ void STL_Vector_InsertN_624870(Object_8* self, u32, s32 arg2, u32 arg3, Object_9
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 2) : 0u;
     if (arg3 == 0u) return;
     const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
-    if (u32(0x3fffffff - value2) < arg3) exe::function_623F30();
+    if (u32(s32(maxItems(4)) - value2) < arg3) exe::function_623F30();
     const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (value >= u32(value3 + s32(arg3))) {
         const s32 value_8 = self->field_8;
@@ -71,7 +72,7 @@ void STL_Vector_InsertN_624870(Object_8* self, u32, s32 arg2, u32 arg3, Object_9
         return;
     }
     const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(0x3fffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(4)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
     const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
     if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
         const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
@@ -312,7 +313,7 @@ void STL_Vector_InsertN_626040(Object_18* self, u32, s32 arg2, u32 arg3, Rewards
             const s32 value4 = (self->field_8 - value_4) / 96;
             value3 = value4;
         }
-        if (u32(0x2aaaaaa - value3) < arg3) exe::function_623FA0();
+        if (u32(s32(maxItems(96)) - value3) < arg3) exe::function_623FA0();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -343,7 +344,7 @@ void STL_Vector_InsertN_626040(Object_18* self, u32, s32 arg2, u32 arg3, Rewards
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0x2aaaaaa - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(96)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -394,7 +395,7 @@ void STL_Vector_InsertN_626320(Object_15* self, u32, s32 arg2, u32 arg3, s32 arg
     const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 4) : 0u;
     if (arg3 != 0u) {
         const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
-        if (u32(0xfffffff - value2) < arg3) exe::function_624010();
+        if (u32(s32(maxItems(16)) - value2) < arg3) exe::function_624010();
         const s32 value3 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
         if (value >= u32(value3 + s32(arg3))) {
             const s32 value_8 = self->field_8;
@@ -417,7 +418,7 @@ void STL_Vector_InsertN_626320(Object_15* self, u32, s32 arg2, u32 arg3, s32 arg
         }
         else {
             const s32 value7 = value >> 1;
-            auto* bad_alloc_std = u32(0xfffffff - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(16)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
             const s32 value8 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
             if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
                 const s32 value9 = value_4 != 0 ? self->field_8 - value_4 >> 4 : 0;
@@ -459,10 +460,10 @@ void enter_627800(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x626770u, 0x627808u);  // RewardsScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_RewardsScreen_Destruct, game::exe::fn::shared::fn_627800 + 0x8);  // RewardsScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at627818;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x627815u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_627800 + 0x15);  // _free
 at627818:
     eax = esi;
     esi = word4;
@@ -495,10 +496,10 @@ void enter_636F10(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x636E00u, 0x636F18u);  // HudSceneInitScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudSceneInitScreen_Destruct, game::exe::fn::shared::fn_636F10 + 0x8);  // HudSceneInitScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at636F28;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x636F25u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_636F10 + 0x15);  // _free
 at636F28:
     eax = esi;
     esi = word4;
@@ -531,10 +532,10 @@ void enter_640D50(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x6404A0u, 0x640D58u);  // HudMarkersScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudMarkersScreen_Destruct, game::exe::fn::shared::fn_640D50 + 0x8);  // HudMarkersScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at640D68;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x640D65u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_640D50 + 0x15);  // _free
 at640D68:
     eax = esi;
     esi = word4;
@@ -573,7 +574,7 @@ s32 function_644680(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -600,32 +601,40 @@ String* STL_Copy_NativeStringPair(String* string, String* string2, String* strin
 }
 
 x32::Rep rows[] = {
-    {0x624550, "lanec_menu", "STL_Median_RewardsScoreRow", GAME_REGISTERS(STL_Median_RewardsScoreRow)},
-    {0x624870, "lanec_menu", "STL_Vector_InsertN_624870", GAME_MEMBER(STL_Vector_InsertN_624870)},
-    {0x624E40, "lanec_menu", "STL_UnguardedPartition_RewardsScoreRow", GAME_REGISTERS(STL_UnguardedPartition_RewardsScoreRow)},
-    {0x6251E0, "lanec_menu", "STL_SortHeap_RewardsScoreRow", GAME_REGISTERS(STL_SortHeap_RewardsScoreRow)},
-    {0x6257A0, "lanec_menu", "STL_DestroyRange_ProfileBonusRecord", GAME_STDCALL(STL_DestroyRange_ProfileBonusRecord)},
-    {0x6258A0, "lanec_menu", "STL_Vector_Erase", GAME_MEMBER(STL_Vector_Erase)},
-    {0x625D10, "lanec_menu", "STL_RewardsScoreRows_Sort", GAME_REGISTERS(STL_RewardsScoreRows_Sort)},
-    {0x626040, "lanec_menu", "STL_Vector_InsertN_626040", GAME_MEMBER(STL_Vector_InsertN_626040)},
-    {0x626320, "lanec_menu", "STL_Vector_InsertN_626320", GAME_MEMBER(STL_Vector_InsertN_626320)},
-    {0x626710, "lanec_menu", "RewardsScreen_GetScreenId", GAME_STDCALL(RewardsScreen_GetScreenId)},
-    {0x627800, "lanec_menu", "sub_627800", enter_627800},
-    {0x636D80, "lanec_menu", "HudSceneInitScreen_Exit", GAME_STDCALL(HudSceneInitScreen_Exit)},
-    {0x636DD0, "lanec_menu", "HudSceneInitScreen_OccludesLowerLevels", GAME_STDCALL(HudSceneInitScreen_OccludesLowerLevels)},
-    {0x636DE0, "lanec_menu", "HudSceneInitScreen_IsSelfManaged", GAME_STDCALL(HudSceneInitScreen_IsSelfManaged)},
-    {0x636F10, "lanec_menu", "sub_636F10", enter_636F10},
-    {0x637470, "lanec_menu", "HudSceneInitScreen_CollectChildren", GAME_MEMBER(HudSceneInitScreen_CollectChildren)},
-    {0x6375F0, "lanec_menu", "HudMarkersScreen_Listener04NoOp", GAME_STDCALL(HudMarkersScreen_Listener04NoOp)},
-    {0x6377E0, "lanec_menu", "function_6377E0", GAME_MEMBER(function_6377E0)},
-    {0x640D50, "lanec_menu", "sub_640D50", enter_640D50},
-    {0x643DD0, "lanec_menu", "HudSpectatorScreen_IsSelfManaged", GAME_STDCALL(HudSpectatorScreen_IsSelfManaged)},
-    {0x643DE0, "lanec_menu", "HudSpectatorScreen_Exit", GAME_STDCALL(HudSpectatorScreen_Exit)},
-    {0x643DF0, "lanec_menu", "HudSpectatorScreen_Update", GAME_STDCALL(HudSpectatorScreen_Update)},
-    {0x644060, "lanec_menu", "HudSpectatorScreen_CollectChildren", GAME_MEMBER(HudSpectatorScreen_CollectChildren)},
-    {0x644680, "lanec_menu", "function_644680", GAME_MEMBER(function_644680)},
-    {0x6462A0, "lanec_menu", "STL_Copy_NativeStringPair", GAME_CDECL(STL_Copy_NativeStringPair)},
+    {EXE_ROW(fn::other::STL_Median_RewardsScoreRow_00624550), "lanec_menu", "STL_Median_RewardsScoreRow", GAME_REGISTERS(STL_Median_RewardsScoreRow)},
+    {EXE_ROW(fn::menu::STL_Vector_InsertN_624870), "lanec_menu", "STL_Vector_InsertN_624870", GAME_MEMBER(STL_Vector_InsertN_624870)},
+    {EXE_ROW(fn::other::STL_UnguardedPartition_RewardsScoreRow_00624E40), "lanec_menu", "STL_UnguardedPartition_RewardsScoreRow", GAME_REGISTERS(STL_UnguardedPartition_RewardsScoreRow)},
+    {EXE_ROW(fn::other::STL_SortHeap_RewardsScoreRow_006251E0), "lanec_menu", "STL_SortHeap_RewardsScoreRow", GAME_REGISTERS(STL_SortHeap_RewardsScoreRow)},
+    {EXE_ROW(fn::other::STL_DestroyRange_ProfileBonusRecord_006257A0), "lanec_menu", "STL_DestroyRange_ProfileBonusRecord", GAME_STDCALL(STL_DestroyRange_ProfileBonusRecord)},
+    {EXE_ROW(fn::other::STL_Vector_Erase_006258A0), "lanec_menu", "STL_Vector_Erase", GAME_MEMBER(STL_Vector_Erase)},
+    {EXE_ROW(fn::other::STL_RewardsScoreRows_Sort), "lanec_menu", "STL_RewardsScoreRows_Sort", GAME_REGISTERS(STL_RewardsScoreRows_Sort)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN_00626040), "lanec_menu", "STL_Vector_InsertN_626040", GAME_MEMBER(STL_Vector_InsertN_626040)},
+    {EXE_ROW(fn::menu::STL_Vector_InsertN_626320), "lanec_menu", "STL_Vector_InsertN_626320", GAME_MEMBER(STL_Vector_InsertN_626320)},
+    {EXE_ROW(fn::menu::RewardsScreen_GetScreenId), "lanec_menu", "RewardsScreen_GetScreenId", GAME_STDCALL(RewardsScreen_GetScreenId)},
+    {s32(game::exe::fn::shared::fn_627800), "lanec_menu", "sub_627800", enter_627800},
+    {EXE_ROW(fn::menu::HudSceneInitScreen_Exit), "lanec_menu", "HudSceneInitScreen_Exit", GAME_STDCALL(HudSceneInitScreen_Exit)},
+    {EXE_ROW(fn::menu::HudSceneInitScreen_OccludesLowerLevels), "lanec_menu", "HudSceneInitScreen_OccludesLowerLevels", GAME_STDCALL(HudSceneInitScreen_OccludesLowerLevels)},
+    {EXE_ROW(fn::menu::HudSceneInitScreen_IsSelfManaged), "lanec_menu", "HudSceneInitScreen_IsSelfManaged", GAME_STDCALL(HudSceneInitScreen_IsSelfManaged)},
+    {s32(game::exe::fn::shared::fn_636F10), "lanec_menu", "sub_636F10", enter_636F10},
+    {EXE_ROW(fn::menu::HudSceneInitScreen_CollectChildren), "lanec_menu", "HudSceneInitScreen_CollectChildren", GAME_MEMBER(HudSceneInitScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::HudMarkersScreen_Listener04NoOp), "lanec_menu", "HudMarkersScreen_Listener04NoOp", GAME_STDCALL(HudMarkersScreen_Listener04NoOp)},
+    {EXE_ROW(fn::menu::function_6377E0), "lanec_menu", "function_6377E0", GAME_MEMBER(function_6377E0)},
+    {s32(game::exe::fn::shared::fn_640D50), "lanec_menu", "sub_640D50", enter_640D50},
+    {EXE_ROW(fn::menu::HudSpectatorScreen_IsSelfManaged), "lanec_menu", "HudSpectatorScreen_IsSelfManaged", GAME_STDCALL(HudSpectatorScreen_IsSelfManaged)},
+    {EXE_ROW(fn::menu::HudSpectatorScreen_Exit), "lanec_menu", "HudSpectatorScreen_Exit", GAME_STDCALL(HudSpectatorScreen_Exit)},
+    {EXE_ROW(fn::menu::HudSpectatorScreen_Update), "lanec_menu", "HudSpectatorScreen_Update", GAME_STDCALL(HudSpectatorScreen_Update)},
+    {EXE_ROW(fn::menu::HudSpectatorScreen_CollectChildren), "lanec_menu", "HudSpectatorScreen_CollectChildren", GAME_MEMBER(HudSpectatorScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::fn_644680), "lanec_menu", "function_644680", GAME_MEMBER(function_644680)},
+    {EXE_ROW(fn::other::STL_Copy_NativeStringPair_006462A0), "lanec_menu", "STL_Copy_NativeStringPair", GAME_CDECL(STL_Copy_NativeStringPair)},
 };
+extern "C" const x32::Fn k3a_00624550 = GAME_REGISTERS(STL_Median_RewardsScoreRow); extern "C" void k3_00624550(x32::Cpu& c) { k3a_00624550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006251E0 = GAME_REGISTERS(STL_SortHeap_RewardsScoreRow); extern "C" void k3_006251E0(x32::Cpu& c) { k3a_006251E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006257A0 = GAME_STDCALL(STL_DestroyRange_ProfileBonusRecord); extern "C" void k3_006257A0(x32::Cpu& c) { k3a_006257A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006258A0 = GAME_MEMBER(STL_Vector_Erase); extern "C" void k3_006258A0(x32::Cpu& c) { k3a_006258A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00625D10 = GAME_REGISTERS(STL_RewardsScoreRows_Sort); extern "C" void k3_00625D10(x32::Cpu& c) { k3a_00625D10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00626040 = GAME_MEMBER(STL_Vector_InsertN_626040); extern "C" void k3_00626040(x32::Cpu& c) { k3a_00626040(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00644680 = GAME_MEMBER(function_644680); extern "C" void k3_00644680(x32::Cpu& c) { k3a_00644680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006462A0 = GAME_CDECL(STL_Copy_NativeStringPair); extern "C" void k3_006462A0(x32::Cpu& c) { k3a_006462A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

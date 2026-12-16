@@ -1,6 +1,7 @@
 // xscene721ed0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene721ed0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene721ed0 {
 namespace {
@@ -149,7 +150,7 @@ void STL_Vector_InsertN6(Object_13* self, u32, s32 arg2, u32 arg3, Object_14* ob
         const s32 value4 = (self->field_8 - value_42) / 6;
         value3 = value4;
     }
-    if (u32(0x2aaaaaaa - value3) < arg3) exe::function_725CC0();
+    if (u32(s32(maxItems(6)) - value3) < arg3) exe::function_725CC0();
     s32 value5{};
     if (value_42 == 0) {
         value5 = 0;
@@ -179,7 +180,7 @@ void STL_Vector_InsertN6(Object_13* self, u32, s32 arg2, u32 arg3, Object_14* ob
         return;
     }
     const s32 value12 = value >> 1;
-    auto* bad_alloc_std = u32(0x2aaaaaaa - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(6)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
     s32 value13{};
     if (value_42 == 0) {
         value13 = 0;
@@ -287,7 +288,7 @@ void STL_Vector_InsertN_GeomMeshElements(GeomMeshElement* self, u32, s32 arg2, u
             const s32 value4 = (self->field_8 - value_4) / 44;
             value3 = value4;
         }
-        if (u32(0x5d1745d - value3) < arg3) exe::function_725C50();
+        if (u32(s32(maxItems(44)) - value3) < arg3) exe::function_725C50();
         s32 value5{};
         if (value_4 == 0) {
             value5 = 0;
@@ -318,7 +319,7 @@ void STL_Vector_InsertN_GeomMeshElements(GeomMeshElement* self, u32, s32 arg2, u
         }
         else {
             const s32 value12 = value >> 1;
-            auto* bad_alloc_std = u32(0x5d1745d - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+            auto* bad_alloc_std = u32(s32(maxItems(44)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
             s32 value13{};
             if (value_4 == 0) {
                 value13 = 0;
@@ -466,32 +467,39 @@ SessionMessage* function_72AD00(SessionMessage* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x721ED0, "lanec_scene", "STL_Vector_Size6", GAME_MEMBER(STL_Vector_Size6)},
-    {0x723700, "lanec_scene", "STL_CopyBackward6", GAME_CDECL(STL_CopyBackward6)},
-    {0x724540, "lanec_scene", "function_724540", GAME_MEMBER(function_724540)},
-    {0x724890, "lanec_scene", "STL_Fill6", GAME_CDECL(STL_Fill6)},
-    {0x724A20, "lanec_scene", "GeomMesh_DebugDrawWireframe", GAME_MEMBER(GeomMesh_DebugDrawWireframe)},
-    {0x725550, "lanec_scene", "GeomMeshComponent_DebugDraw", GAME_MEMBER(GeomMeshComponent_DebugDraw)},
-    {0x725F00, "lanec_scene", "STL_Vector_InsertN6", GAME_MEMBER(STL_Vector_InsertN6)},
-    {0x726760, "lanec_scene", "STL_Copy_GeomMeshElements", GAME_CDECL(STL_Copy_GeomMeshElements)},
-    {0x726830, "lanec_scene", "STL_CopyBackward_GeomMeshElements", GAME_CDECL(STL_CopyBackward_GeomMeshElements)},
-    {0x726A20, "lanec_scene", "STL_CopyBackward_GeomMeshElements_Thunk", GAME_CDECL(STL_CopyBackward_GeomMeshElements_Thunk)},
-    {0x726EB0, "lanec_scene", "STL_Vector_InsertN_GeomMeshElements", GAME_MEMBER(STL_Vector_InsertN_GeomMeshElements)},
-    {0x728860, "lanec_scene", "STL_CopyBackward20", GAME_CDECL(STL_CopyBackward20)},
-    {0x7289B0, "lanec_scene", "gun_failure_slot101", GAME_STDCALL(gun_failure_slot101)},
-    {0x7289C0, "lanec_scene", "gun_failure_slot102", GAME_STDCALL(gun_failure_slot102)},
-    {0x7289D0, "lanec_scene", "gun_failure_slot103", GAME_STDCALL(gun_failure_slot103)},
-    {0x728E10, "lanec_scene", "SessionMessage_GUN_SET_FIRE_MODE_Read", GAME_MEMBER(SessionMessage_GUN_SET_FIRE_MODE_Read)},
-    {0x728EC0, "lanec_scene", "SessionMessage_R_T_GUN_SET_CONTFIRING_Write", GAME_MEMBER(SessionMessage_R_T_GUN_SET_CONTFIRING_Write)},
-    {0x728EF0, "lanec_scene", "SessionMessage_R_T_GUN_SET_CONTFIRING_Read", GAME_MEMBER(SessionMessage_R_T_GUN_SET_CONTFIRING_Read)},
-    {0x729050, "lanec_scene", "SessionMessage104_ScalarDelete", GAME_MEMBER(SessionMessage104_ScalarDelete)},
-    {0x729070, "lanec_scene", "SessionMessage105_ScalarDelete", GAME_MEMBER(SessionMessage105_ScalarDelete)},
-    {0x729510, "lanec_scene", "function_729510", GAME_MEMBER(function_729510)},
-    {0x72A910, "lanec_scene", "function_72A910", GAME_CDECL(function_72A910)},
-    {0x72ACC0, "lanec_scene", "function_72ACC0", GAME_MEMBER(function_72ACC0)},
-    {0x72ACE0, "lanec_scene", "function_72ACE0", GAME_MEMBER(function_72ACE0)},
-    {0x72AD00, "lanec_scene", "function_72AD00", GAME_MEMBER(function_72AD00)},
+    {EXE_ROW(fn::other::STL_Vector_Size6_00721ed0), "lanec_scene", "STL_Vector_Size6", GAME_MEMBER(STL_Vector_Size6)},
+    {EXE_ROW(fn::scene::STL_CopyBackward6), "lanec_scene", "STL_CopyBackward6", GAME_CDECL(STL_CopyBackward6)},
+    {EXE_ROW(fn::scene::function_724540), "lanec_scene", "function_724540", GAME_MEMBER(function_724540)},
+    {EXE_ROW(fn::other::STL_Fill6_00724890), "lanec_scene", "STL_Fill6", GAME_CDECL(STL_Fill6)},
+    {EXE_ROW(fn::render::BSP_GeomMesh_DebugDrawWireframe), "lanec_scene", "GeomMesh_DebugDrawWireframe", GAME_MEMBER(GeomMesh_DebugDrawWireframe)},
+    {EXE_ROW(fn::scene::GeomMeshComponent_DebugDraw), "lanec_scene", "GeomMeshComponent_DebugDraw", GAME_MEMBER(GeomMeshComponent_DebugDraw)},
+    {EXE_ROW(fn::other::STL_Vector_InsertN6_00725f00), "lanec_scene", "STL_Vector_InsertN6", GAME_MEMBER(STL_Vector_InsertN6)},
+    {EXE_ROW(fn::models::STL_Copy_GeomMeshElements_00726760), "lanec_scene", "STL_Copy_GeomMeshElements", GAME_CDECL(STL_Copy_GeomMeshElements)},
+    {EXE_ROW(fn::models::STL_CopyBackward_GeomMeshElements_00726830), "lanec_scene", "STL_CopyBackward_GeomMeshElements", GAME_CDECL(STL_CopyBackward_GeomMeshElements)},
+    {EXE_ROW(fn::scene::STL_CopyBackward_GeomMeshElements_Thunk), "lanec_scene", "STL_CopyBackward_GeomMeshElements_Thunk", GAME_CDECL(STL_CopyBackward_GeomMeshElements_Thunk)},
+    {EXE_ROW(fn::models::STL_Vector_InsertN_GeomMeshElements_00726eb0), "lanec_scene", "STL_Vector_InsertN_GeomMeshElements", GAME_MEMBER(STL_Vector_InsertN_GeomMeshElements)},
+    {EXE_ROW(fn::other::STL_CopyBackward20_00728860), "lanec_scene", "STL_CopyBackward20", GAME_CDECL(STL_CopyBackward20)},
+    {EXE_ROW(fn::scene::gun_failure_slot101), "lanec_scene", "gun_failure_slot101", GAME_STDCALL(gun_failure_slot101)},
+    {EXE_ROW(fn::scene::gun_failure_slot102), "lanec_scene", "gun_failure_slot102", GAME_STDCALL(gun_failure_slot102)},
+    {EXE_ROW(fn::scene::gun_failure_slot103), "lanec_scene", "gun_failure_slot103", GAME_STDCALL(gun_failure_slot103)},
+    {EXE_ROW(fn::scene::SessionMessage_GUN_SET_FIRE_MODE_Read), "lanec_scene", "SessionMessage_GUN_SET_FIRE_MODE_Read", GAME_MEMBER(SessionMessage_GUN_SET_FIRE_MODE_Read)},
+    {EXE_ROW(fn::scene::SessionMessage_R_T_GUN_SET_CONTFIRING_Write), "lanec_scene", "SessionMessage_R_T_GUN_SET_CONTFIRING_Write", GAME_MEMBER(SessionMessage_R_T_GUN_SET_CONTFIRING_Write)},
+    {EXE_ROW(fn::scene::SessionMessage_R_T_GUN_SET_CONTFIRING_Read), "lanec_scene", "SessionMessage_R_T_GUN_SET_CONTFIRING_Read", GAME_MEMBER(SessionMessage_R_T_GUN_SET_CONTFIRING_Read)},
+    {EXE_ROW(fn::scene::SessionMessage104_ScalarDelete), "lanec_scene", "SessionMessage104_ScalarDelete", GAME_MEMBER(SessionMessage104_ScalarDelete)},
+    {EXE_ROW(fn::scene::SessionMessage105_ScalarDelete), "lanec_scene", "SessionMessage105_ScalarDelete", GAME_MEMBER(SessionMessage105_ScalarDelete)},
+    {EXE_ROW(fn::scene::function_729510), "lanec_scene", "function_729510", GAME_MEMBER(function_729510)},
+    {EXE_ROW(fn::scene::function_72A910), "lanec_scene", "function_72A910", GAME_CDECL(function_72A910)},
+    {EXE_ROW(fn::scene::function_72ACC0), "lanec_scene", "function_72ACC0", GAME_MEMBER(function_72ACC0)},
+    {EXE_ROW(fn::scene::function_72ACE0), "lanec_scene", "function_72ACE0", GAME_MEMBER(function_72ACE0)},
+    {EXE_ROW(fn::scene::function_72AD00), "lanec_scene", "function_72AD00", GAME_MEMBER(function_72AD00)},
 };
+extern "C" const x32::Fn k3a_00721ED0 = GAME_MEMBER(STL_Vector_Size6); extern "C" void k3_00721ED0(x32::Cpu& c) { k3a_00721ED0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00724890 = GAME_CDECL(STL_Fill6); extern "C" void k3_00724890(x32::Cpu& c) { k3a_00724890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00724A20 = GAME_MEMBER(GeomMesh_DebugDrawWireframe); extern "C" void k3_00724A20(x32::Cpu& c) { k3a_00724A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00725F00 = GAME_MEMBER(STL_Vector_InsertN6); extern "C" void k3_00725F00(x32::Cpu& c) { k3a_00725F00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00726760 = GAME_CDECL(STL_Copy_GeomMeshElements); extern "C" void k3_00726760(x32::Cpu& c) { k3a_00726760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00726830 = GAME_CDECL(STL_CopyBackward_GeomMeshElements); extern "C" void k3_00726830(x32::Cpu& c) { k3a_00726830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00728860 = GAME_CDECL(STL_CopyBackward20); extern "C" void k3_00728860(x32::Cpu& c) { k3a_00728860(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -22,21 +22,21 @@ atA69330:
     push(c, 1);
     eax += 4;
     push(c, eax);
-    enter(c, esp, 0xC03570u, 0xA6934Bu);
+    enter(c, esp, game::exe::fn::other::fn_C03570, game::exe::fn::other::resetstack + 0x9B);
 atA6934B:
     ecx = memory<u32>(esi + 0x10);
     memory<u8>(esi + 6) = u8(u8(edx));
     if (memory<u32>(ecx + 0x58) == 0) goto atA69367;
     push(c, edx);
-    enter(c, esp, 0xA692B0u, 0xA6935Du);  // resetstack
+    enter(c, esp, game::exe::fn::other::resetstack, game::exe::fn::other::resetstack + 0xAD);  // resetstack
     edx = memory<u32>(esi + 0x10);
     eax = memory<u32>(edx + 0x58);
     ecx = esi;
-    enter(c, esp, eax, 0xA69367u);
+    enter(c, esp, eax, game::exe::fn::other::resetstack + 0xB7);
 atA69367:
     push(c, 1);
-    enter(c, esp, 0xBFBDBBu, 0xA6936Eu);
-    x32::trap(c, 0xA6936Eu); return;
+    enter(c, esp, game::exe::fn::other::fn_BFBDBB, game::exe::fn::other::resetstack + 0xBE);
+    x32::trap(c, game::exe::fn::other::resetstack + 0xBE); return;
 atA6B640:
     push(c, esi);
     esi = ecx;
@@ -47,7 +47,7 @@ atA6B640:
     edi += eax;
     if (memory<u32>(edi + 8) == 6) goto atA6B660;
     edx = 5;
-    enter(c, esp, 0xA69330u, 0xA6B660u);
+    enter(c, esp, game::exe::fn::other::fn_A69330, game::exe::fn::script::luaG_errormsg + 0x20);
 atA6B660:
     eax = memory<u32>(esi + 8);
     ecx = memory<u32>(eax - 0x10);
@@ -70,14 +70,14 @@ atA6B660:
     if (s32(eax) > 16) goto atA6B6A2;
     edx = 1;
     ecx = esi;
-    enter(c, esp, 0xA68D50u, 0xA6B6A2u);  // luaD_growstack
+    enter(c, esp, game::exe::fn::script::luaD_growstack, game::exe::fn::script::luaG_errormsg + 0x62);  // luaD_growstack
 atA6B6A2:
     memory<u32>(esi + 8) += 0x10u;
     eax = memory<u32>(esi + 8);
     push(c, 1);
     edx = eax - 0x20;
     ecx = esi;
-    enter(c, esp, 0xA69580u, 0xA6B6B5u);
+    enter(c, esp, game::exe::fn::script::fn_A69580, game::exe::fn::script::luaG_errormsg + 0x75);
 atA6B6B5:
     ecx = esi;
     edx = 2;
@@ -92,9 +92,9 @@ atA6B6D0:
     eax = ebp + 0x10;
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0xA6BC20u, 0xA6B6E5u);  // luaO_pushvfstring
+    enter(c, esp, game::exe::fn::script::luaO_pushvfstring, game::exe::fn::script::fn_A6B6D0 + 0x15);  // luaO_pushvfstring
     push(c, eax);
-    enter(c, esp, 0xA6B5D0u, 0xA6B6EBu);  // addinfo
+    enter(c, esp, game::exe::fn::other::addinfo, game::exe::fn::script::fn_A6B6D0 + 0x1B);  // addinfo
     ecx = edi;
     edi = pop(c);
     ebp = pop(c);
@@ -102,7 +102,7 @@ atA6B6D0:
 }
 
 x32::Rep rows[] = {
-    {0xA6B6D0, "lanec_script", "sub_A6B6D0", enter_A6B6D0},
+    {s32(game::exe::fn::script::fn_A6B6D0), "lanec_script", "sub_A6B6D0", enter_A6B6D0},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -17,7 +17,7 @@ bool LegacySave_MidwayFolderPreexisted() {
         string3.destroy();
         string2.destroy();
         auto* characters = string.characters.get();
-        if (!characters) characters = pointer<char>(0xF899A0);
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_F899A0);
         if (call<s32>(imported(kImport_CreateDirectoryA), 0, {characters, 0}) == 0 && call<s32>(imported(kImport_GetLastError), 0) == 183) {
             string.destroy();
             return true;
@@ -42,8 +42,8 @@ s32 ScoreTable_RemainingUnitPoints(ScoreTable* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {0x90C5D0, "auto_weapons", "LegacySave_MidwayFolderPreexisted", GAME_STDCALL(LegacySave_MidwayFolderPreexisted)},
-    {0x910500, "auto_weapons", "ScoreTable_RemainingUnitPoints", GAME_MEMBER(ScoreTable_RemainingUnitPoints)},
+    {EXE_ROW(fn::other::BSP_LegacySave_MidwayFolderPreexisted), "auto_weapons", "LegacySave_MidwayFolderPreexisted", GAME_STDCALL(LegacySave_MidwayFolderPreexisted)},
+    {EXE_ROW(fn::weapons::BSP_ScoreTable_RemainingUnitPoints), "auto_weapons", "ScoreTable_RemainingUnitPoints", GAME_MEMBER(ScoreTable_RemainingUnitPoints)},
 };
 extern "C" const x32::Fn k3a_00910500 = GAME_MEMBER(ScoreTable_RemainingUnitPoints); extern "C" void k3_00910500(x32::Cpu& c) { k3a_00910500(c); }   // K3 direct target
 const bool installed = install(rows);

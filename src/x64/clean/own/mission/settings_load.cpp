@@ -82,7 +82,7 @@ private:
     std::string word_;
 };
 const char* languageOfInstaller() {                                       // nothing when the installer left no entry
-    enum Import : u32 { kOpenKey = 0xCE2010, kQueryValue = 0xCE200C, kCloseKey = 0xCE2008 };                                    // places in the import table of the game
+    enum Import : u32 { kOpenKey = ::game::exe::var::mission::importRegOpenKeyExA, kQueryValue = ::game::exe::var::mission::importRegQueryValueExA, kCloseKey = ::game::exe::var::mission::closeKey };                                    // places in the import table of the game
     const auto ask = [](Import function, std::initializer_list<game::Word> arguments) { return call(game::global<u32>(function), 0, arguments); };
     constexpr u32 kLocalMachine = 0x80000002, kForReading = 0x20019, kNumberType = 4;
     const OwnedString path("SOFTWARE\\Eidos\\Battlestations Pacific"), name("language");
@@ -100,7 +100,7 @@ const char* languageOfInstaller() {                                       // not
     }
 }
 ScreenSize desktopSize() {
-    enum Import : u32 { kDesktop = 0xCE2360, kRectangle = 0xCE235C };
+    enum Import : u32 { kDesktop = ::game::exe::var::mission::desktop, kRectangle = ::game::exe::var::mission::importGetWindowRect };
     s32 rectangle[4] = {};                                                // left, top, right, bottom
     const u32 window = call(game::global<u32>(kDesktop), 0);
     call(game::global<u32>(kRectangle), 0, {window, &rectangle});
@@ -195,7 +195,7 @@ void listUnits() {
     };
     s32& count = game::global<s32>(exe::var::mission::unitTableCount);
     for (const Pair& pair : kPairs) {
-        UnitPair& entry = (&game::global<UnitPair>(exe::vtable::Unit))[count++];
+        UnitPair& entry = (&game::global<UnitPair>(exe::var::mission::unitPairs))[count++];
         setRef(entry.from, pair.from);
         setRef(entry.to, pair.to);
         entry.factor = pair.factor;

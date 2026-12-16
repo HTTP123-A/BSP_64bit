@@ -15,7 +15,7 @@ void BotApproachMoveOnPath_Destroy(BotApproachMoveOnPath* self) {
 }
 
 x32::Rep rows[] = {
-    {0x9BCB70, "auto_ai", "BotApproachMoveOnPath_Destroy", GAME_MEMBER(BotApproachMoveOnPath_Destroy)},
+    {EXE_ROW(fn::other::BSP_BotApproachMoveOnPath_Destroy), "auto_ai", "BotApproachMoveOnPath_Destroy", GAME_MEMBER(BotApproachMoveOnPath_Destroy)},
 };
 extern "C" const x32::Fn k3a_009BCB70 = GAME_MEMBER(BotApproachMoveOnPath_Destroy); extern "C" void k3_009BCB70(x32::Cpu& c) { k3a_009BCB70(c); }   // K3 direct target
 const bool installed = install(rows);

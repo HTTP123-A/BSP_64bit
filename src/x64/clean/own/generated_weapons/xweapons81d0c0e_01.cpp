@@ -107,12 +107,12 @@ void TorpedoProjectile_SendCreateMessage(TorpedoProjectile* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x81D0C0, "auto_weapons", "function_81D0C0", GAME_MEMBER(function_81D0C0)},
-    {0x8362A0, "auto_weapons", "WeaponDirector_DumpProperties", GAME_MEMBER(WeaponDirector_DumpProperties)},
-    {0x8364D0, "auto_weapons", "function_8364D0", GAME_MEMBER(function_8364D0)},
-    {0x84C6E0, "auto_weapons", "RapidTurningGun_ApplyAimAndFireMessage", GAME_MEMBER(RapidTurningGun_ApplyAimAndFireMessage)},
-    {0x855CC0, "auto_weapons", "TorpedoCreateMessage_Construct", GAME_MEMBER(TorpedoCreateMessage_Construct)},
-    {0x855F50, "auto_weapons", "TorpedoProjectile_SendCreateMessage", GAME_MEMBER(TorpedoProjectile_SendCreateMessage)},
+    {EXE_ROW(fn::weapons::function_81D0C0), "auto_weapons", "function_81D0C0", GAME_MEMBER(function_81D0C0)},
+    {EXE_ROW(fn::weapons::BSP_WeaponDirector_DumpProperties), "auto_weapons", "WeaponDirector_DumpProperties", GAME_MEMBER(WeaponDirector_DumpProperties)},
+    {EXE_ROW(fn::weapons::function_8364D0), "auto_weapons", "function_8364D0", GAME_MEMBER(function_8364D0)},
+    {EXE_ROW(fn::weapons::RapidTurningGun_ApplyAimAndFireMessage), "auto_weapons", "RapidTurningGun_ApplyAimAndFireMessage", GAME_MEMBER(RapidTurningGun_ApplyAimAndFireMessage)},
+    {EXE_ROW(fn::weapons::BSP_TorpedoCreateMessage_Construct), "auto_weapons", "TorpedoCreateMessage_Construct", GAME_MEMBER(TorpedoCreateMessage_Construct)},
+    {EXE_ROW(fn::weapons::TorpedoProjectile_SendCreateMessage), "auto_weapons", "TorpedoProjectile_SendCreateMessage", GAME_MEMBER(TorpedoProjectile_SendCreateMessage)},
 };
 extern "C" const x32::Fn k3a_008362A0 = GAME_MEMBER(WeaponDirector_DumpProperties); extern "C" void k3_008362A0(x32::Cpu& c) { k3a_008362A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00855CC0 = GAME_MEMBER(TorpedoCreateMessage_Construct); extern "C" void k3_00855CC0(x32::Cpu& c) { k3a_00855CC0(c); }   // K3 direct target

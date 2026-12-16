@@ -117,7 +117,7 @@ void Settings_WriteToStore(Settings* self, Object_2* object) {
     Object_3 local{};
     local.field_0 = 0;
     s32 value_B8 = self->field_B8;
-    if (value_B8 == 0) value_B8 = 0xf88a3c;
+    if (value_B8 == 0) value_B8 = game::exe::var::data::data_F88A3C;
     local.field_4 = value_B8;
     callVirtual(object, 3, {0, kText_ClanText, local.field_0, local.field_4});
     callVirtual(object, 1, {0, kText_DownloadedContent});
@@ -125,7 +125,7 @@ void Settings_WriteToStore(Settings* self, Object_2* object) {
         Object_7* object2 = pointer<Object_7>(self->downloadedContent + i * 8);
         local.field_0 = 0;
         s32 value_4 = object2->field_4;
-        if (value_4 == 0) value_4 = 0xf88a3c;
+        if (value_4 == 0) value_4 = game::exe::var::data::data_F88A3C;
         local.field_4 = value_4;
         callVirtual(object, 3, {1, i, local.field_0, local.field_4});
     }
@@ -137,13 +137,13 @@ void Settings_WriteToStore(Settings* self, Object_2* object) {
 // to polish: 9 places without a name, long
 void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
     exe::GameSettings_BuildLanguageTable();
-    exe::NativeIntPairVector_Assign(0xF8895Cu, exe::D3D9Renderer_GetResolutionVector(g_F8D394));
+    exe::NativeIntPairVector_Assign(game::exe::var::mission::screenSizes, exe::D3D9Renderer_GetResolutionVector(g_F8D394));
     self->settings_88.address = addressOf(exe::D3D9Renderer_GetSettingsShaderCeiling(g_F8D394));
     struct { Object_10 part; u8 rest[36]; } local_{};
     Object_10& local = local_.part;
     exe::Settings_BuildOptionsPath(&local.field_14);
     s32 value_18 = local.field_18;
-    if (value_18 == 0) value_18 = 0xf88a3c;
+    if (value_18 == 0) value_18 = game::exe::var::data::data_F88A3C;
     auto* fopen = exe::fopen(value_18, kText_rt);
     s32 local2[256]{};
     if (!fopen) {
@@ -259,7 +259,7 @@ void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
                 local.field_C.address = self->antialias.address;
                 self->antialiasIndex.address = addressOf(int_);
                 local.settings_10.address = addressOf(int_);
-                if (exe::IntPairVector_FindFirst(0xF8895Cu, &local.field_C) == -1) {
+                if (exe::IntPairVector_FindFirst(game::exe::var::mission::screenSizes, &local.field_C) == -1) {
                     self->antialias.address = addressOf(pointer<Settings>(0x280));
                     self->antialiasIndex.address = addressOf(pointer<MemoryStream>(0x1E0));
                 }
@@ -366,7 +366,7 @@ void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
     auto* d3D9Renderer = g_F8D394.get();
     const s32 value6 = self->field_8C == 0 ? 21 : 113;
     exe::D3D9Renderer_RebuildAntialiasSamples(d3D9Renderer, value6);
-    exe::NativeIntVector_Assign(0xF88968u, antialiasIndex, exe::D3D9Renderer_GetAntialiasVector(g_F8D394));
+    exe::NativeIntVector_Assign(game::exe::var::mission::antialiasList, antialiasIndex, exe::D3D9Renderer_GetAntialiasVector(g_F8D394));
     s32 global_F8896C = g_F8896C;
     if (global_F8896C != 0) {
         auto* settings_58 = self->settings_58.get();
@@ -393,8 +393,8 @@ void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
 void enter_8D8190(Cpu& c) { enterPrivate(c, 0, [&] { return GameSettings_Load(incoming<GameSettings*>(c.ecx), incoming<MemoryStream*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x8D64A0, "auto_save", "Settings_WriteToStore", GAME_MEMBER(Settings_WriteToStore)},
-    {0x8D8190, "auto_save", "GameSettings_Load", enter_8D8190},
+    {EXE_ROW(fn::mission::writeSettings), "auto_save", "Settings_WriteToStore", GAME_MEMBER(Settings_WriteToStore)},
+    {s32(game::exe::fn::other::BSP_GameSettings_Load), "auto_save", "GameSettings_Load", enter_8D8190},
 };
 const bool installed = install(rows);
 }  // namespace

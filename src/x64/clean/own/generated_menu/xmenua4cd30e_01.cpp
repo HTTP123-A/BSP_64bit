@@ -9,7 +9,7 @@ namespace {
 // A4CD30
 s32 MovieDecoder_Close(MovieDecoder* self) {
     s32 value_24 = self->field_24;
-    if (value_24 == 0) value_24 = 0xf8af01;
+    if (value_24 == 0) value_24 = game::exe::var::data::emptyPlayerName;
     exe::function_4254B0(value_24, kText_Closing_movie_s, value_24);
     const s32 movie = self->movie;
     self->finished = 1;
@@ -41,7 +41,7 @@ MovieDecoder* MovieDecoder_ConstructState(MovieDecoder* self) {
 // to polish: 2 places without a name
 MovieTextureBase* MovieTextureBase_Construct(MovieTextureBase* self, s32 constructVbase) {
     if (constructVbase != 0) {
-        self->field_0.address = addressOf(pointer<Object_3>(0xD24F20));
+        self->field_0.address = addressOf(pointer<Object_3>(game::exe::var::rdata::rdata_D24F20));
         exe::MovieDecoder_ConstructState(&self->field_C);
     }
     at<s32>(self, self->field_0->field_4) = kTable_MovieTextureBase;
@@ -136,7 +136,7 @@ void TextEditor_SetActive(TextEditor* self, s32 active, s32 row) {
     auto* string = &self->field_18;
     exe::NativeString_Resize(string, 0, 0);
     auto* characters = string->characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), u32(string->length));
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(string->length));
     self->field_20 = 0;
 }
 
@@ -247,16 +247,16 @@ void TextOwner_HandleKeyFallback(TextOwner* self, u32 value, s32 category) {
 }
 
 x32::Rep rows[] = {
-    {0xA4CD30, "auto_menu", "MovieDecoder_Close", GAME_MEMBER(MovieDecoder_Close)},
-    {0xA4CEE0, "auto_menu", "MovieDecoder_ConstructState", GAME_MEMBER(MovieDecoder_ConstructState)},
-    {0xA4D040, "auto_menu", "MovieTextureBase_Construct", GAME_MEMBER(MovieTextureBase_Construct)},
-    {0xA4D090, "auto_menu", "MovieDecoder_SetFieldMinus8", GAME_MEMBER(MovieDecoder_SetFieldMinus8)},
-    {0xA4D0F0, "auto_menu", "MovieTextureBase_Destruct", GAME_MEMBER(MovieTextureBase_Destruct)},
-    {0xA4D140, "auto_menu", "MovieDecoder_PrepareFrame", GAME_MEMBER(MovieDecoder_PrepareFrame)},
-    {0xA4D1B0, "auto_menu", "MovieDecoder_DecodeFrame", GAME_MEMBER(MovieDecoder_DecodeFrame)},
-    {0xA965A0, "auto_menu", "Platform_EnableAndClearTextInput", GAME_MEMBER(Platform_EnableAndClearTextInput)},
-    {0xA966E0, "auto_menu", "TextEditor_SetActive", GAME_MEMBER(TextEditor_SetActive)},
-    {0xA96750, "auto_menu", "TextOwner_HandleKeyFallback", GAME_MEMBER(TextOwner_HandleKeyFallback)},
+    {EXE_ROW(fn::menu::MovieDecoder_Close), "auto_menu", "MovieDecoder_Close", GAME_MEMBER(MovieDecoder_Close)},
+    {EXE_ROW(fn::other::BSP_MovieDecoder_ConstructState), "auto_menu", "MovieDecoder_ConstructState", GAME_MEMBER(MovieDecoder_ConstructState)},
+    {EXE_ROW(fn::render::BSP_MovieTextureBase_Construct), "auto_menu", "MovieTextureBase_Construct", GAME_MEMBER(MovieTextureBase_Construct)},
+    {EXE_ROW(fn::other::BSP_MovieDecoder_SetFieldMinus8), "auto_menu", "MovieDecoder_SetFieldMinus8", GAME_MEMBER(MovieDecoder_SetFieldMinus8)},
+    {EXE_ROW(fn::render::BSP_MovieTextureBase_Destruct), "auto_menu", "MovieTextureBase_Destruct", GAME_MEMBER(MovieTextureBase_Destruct)},
+    {EXE_ROW(fn::app::BSP_MovieDecoder_PrepareFrame), "auto_menu", "MovieDecoder_PrepareFrame", GAME_MEMBER(MovieDecoder_PrepareFrame)},
+    {EXE_ROW(fn::app::BSP_MovieDecoder_DecodeFrame), "auto_menu", "MovieDecoder_DecodeFrame", GAME_MEMBER(MovieDecoder_DecodeFrame)},
+    {EXE_ROW(fn::camera::BSP_Platform_EnableAndClearTextInput), "auto_menu", "Platform_EnableAndClearTextInput", GAME_MEMBER(Platform_EnableAndClearTextInput)},
+    {EXE_ROW(fn::textEditor::setActive), "auto_menu", "TextEditor_SetActive", GAME_MEMBER(TextEditor_SetActive)},
+    {EXE_ROW(fn::menu::TextOwner_HandleKeyFallback), "auto_menu", "TextOwner_HandleKeyFallback", GAME_MEMBER(TextOwner_HandleKeyFallback)},
 };
 extern "C" const x32::Fn k3a_00A4D040 = GAME_MEMBER(MovieTextureBase_Construct); extern "C" void k3_00A4D040(x32::Cpu& c) { k3a_00A4D040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4D0F0 = GAME_MEMBER(MovieTextureBase_Destruct); extern "C" void k3_00A4D0F0(x32::Cpu& c) { k3a_00A4D0F0(c); }   // K3 direct target

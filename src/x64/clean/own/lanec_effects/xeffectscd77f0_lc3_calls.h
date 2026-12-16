@@ -4,11 +4,11 @@
 #include "xeffectscd77f0_lc3_types.h"
 
 namespace game::xeffectscd77f0_lc3 {
-constexpr u32 kFunction_StaticNativeTracelinePool_DestroyAtExit = 0xCE0B70;
-constexpr u32 kFunction_Static_DestroyParticleModelPool = 0xCE0B90;
+constexpr u32 kFunction_StaticNativeTracelinePool_DestroyAtExit = game::exe::fn::other::BSP_StaticNativeTracelinePool_DestroyAtExit;
+constexpr u32 kFunction_Static_DestroyParticleModelPool = game::exe::fn::models::BSP_Static_DestroyParticleModelPool;
 namespace exe {
-inline s32 NativeTracelinePool_Construct(Word self) { return call<s32>(0xAF3170, self); }
-inline s32 NativeParticleModelPool_Construct(Word self) { return call<s32>(0xAF6860, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 NativeTracelinePool_Construct(Word self) { return call<s32>(game::exe::fn::other::BSP_NativeTracelinePool_Construct, self); }
+inline s32 NativeParticleModelPool_Construct(Word self) { return call<s32>(game::exe::fn::models::BSP_NativeParticleModelPool_Construct, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

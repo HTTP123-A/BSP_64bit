@@ -1,6 +1,7 @@
 // xscene479f10_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene479f10_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene479f10 {
 namespace {
@@ -55,7 +56,7 @@ s32 function_47EAC0(Bad_alloc_std* self) {
         Exception_std& exception_std = exception_std_.part;
         exe::exception(&exception_std, &local);
         exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, 0xe03cc0);
+        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
         return {};
     }
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
@@ -305,32 +306,43 @@ void enter_487450(Cpu& c) { enterPrivate(c, 1, [&] { return function_487450(inco
 void enter_487460(Cpu& c) { enterPrivate(c, 1, [&] { return function_487460(incoming<ClassEntity37*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x479F10, "lanec_scene", "function_479F10", enter_479F10},
-    {0x479F20, "lanec_scene", "function_479F20", enter_479F20},
-    {0x47E540, "lanec_scene", "Transform_InitTranslation", GAME_REGISTERS(Transform_InitTranslation)},
-    {0x47EAC0, "lanec_scene", "function_47EAC0", GAME_MEMBER(function_47EAC0)},
-    {0x47F180, "lanec_scene", "function_47F180", GAME_STDCALL(function_47F180)},
-    {0x47F2F0, "lanec_scene", "function_47F2F0", GAME_STDCALL(function_47F2F0)},
-    {0x47F300, "lanec_scene", "function_47F300", GAME_STDCALL(function_47F300)},
-    {0x47F310, "lanec_scene", "function_47F310", GAME_MEMBER(function_47F310)},
-    {0x47F320, "lanec_scene", "function_47F320", GAME_MEMBER(function_47F320)},
-    {0x47F9C0, "lanec_scene", "Record4C_CopyAssign", GAME_MEMBER(Record4C_CopyAssign)},
-    {0x47FC30, "lanec_scene", "STL_Pod18Range_Copy", GAME_CDECL(STL_Pod18Range_Copy)},
-    {0x4803A0, "lanec_scene", "function_4803A0", GAME_MEMBER(function_4803A0)},
-    {0x481D40, "lanec_scene", "Vector3_ComponentMax", GAME_REGISTERS(Vector3_ComponentMax)},
-    {0x483950, "lanec_scene", "STL_Record54Range_Copy", GAME_CDECL(STL_Record54Range_Copy)},
-    {0x4839B0, "lanec_scene", "STL_Record4CRange_Copy", GAME_CDECL(STL_Record4CRange_Copy)},
-    {0x483DF0, "lanec_scene", "STL_Record54Range_CopyBackward", GAME_CDECL(STL_Record54Range_CopyBackward)},
-    {0x483E40, "lanec_scene", "STL_Record4CRange_CopyBackward", GAME_CDECL(STL_Record4CRange_CopyBackward)},
-    {0x4841A0, "lanec_scene", "STL_Pod18Range_UninitializedCopy", GAME_REGISTERS(STL_Pod18Range_UninitializedCopy)},
-    {0x486500, "lanec_scene", "function_486500", GAME_CDECL(function_486500)},
-    {0x4867C0, "lanec_scene", "function_4867C0", GAME_CDECL(function_4867C0)},
-    {0x486850, "lanec_scene", "STL_TagDispatch", GAME_CDECL(STL_TagDispatch)},
-    {0x487450, "lanec_scene", "function_487450", enter_487450},
-    {0x487460, "lanec_scene", "function_487460", enter_487460},
-    {0x488430, "lanec_scene", "thunk_STL_List_Tidy", GAME_MEMBER(thunk_STL_List_Tidy)},
-    {0x488520, "lanec_scene", "ObserverSlot_ReleaseIfSubject", GAME_MEMBER(ObserverSlot_ReleaseIfSubject)},
+    {s32(game::exe::fn::scene::fn_479F10), "lanec_scene", "function_479F10", enter_479F10},
+    {s32(game::exe::fn::scene::fn_479F20), "lanec_scene", "function_479F20", enter_479F20},
+    {EXE_ROW(fn::app::BSP_Transform_InitTranslation_0047e540), "lanec_scene", "Transform_InitTranslation", GAME_REGISTERS(Transform_InitTranslation)},
+    {EXE_ROW(fn::ships::fn_47EAC0), "lanec_scene", "function_47EAC0", GAME_MEMBER(function_47EAC0)},
+    {EXE_ROW(fn::scene::function_47F180), "lanec_scene", "function_47F180", GAME_STDCALL(function_47F180)},
+    {EXE_ROW(fn::scene::function_47F2F0), "lanec_scene", "function_47F2F0", GAME_STDCALL(function_47F2F0)},
+    {EXE_ROW(fn::scene::function_47F300), "lanec_scene", "function_47F300", GAME_STDCALL(function_47F300)},
+    {EXE_ROW(fn::scene::function_47F310), "lanec_scene", "function_47F310", GAME_MEMBER(function_47F310)},
+    {EXE_ROW(fn::scene::function_47F320), "lanec_scene", "function_47F320", GAME_MEMBER(function_47F320)},
+    {EXE_ROW(fn::other::BSP_Record4C_CopyAssign_0047F9C0), "lanec_scene", "Record4C_CopyAssign", GAME_MEMBER(Record4C_CopyAssign)},
+    {EXE_ROW(fn::other::STL_Pod18Range_Copy_0047fc30), "lanec_scene", "STL_Pod18Range_Copy", GAME_CDECL(STL_Pod18Range_Copy)},
+    {EXE_ROW(fn::menu::fn_4803A0), "lanec_scene", "function_4803A0", GAME_MEMBER(function_4803A0)},
+    {EXE_ROW(fn::scene::Vector3_ComponentMax), "lanec_scene", "Vector3_ComponentMax", GAME_REGISTERS(Vector3_ComponentMax)},
+    {EXE_ROW(fn::other::STL_Record54Range_Copy_00483950), "lanec_scene", "STL_Record54Range_Copy", GAME_CDECL(STL_Record54Range_Copy)},
+    {EXE_ROW(fn::other::STL_Record4CRange_Copy_004839B0), "lanec_scene", "STL_Record4CRange_Copy", GAME_CDECL(STL_Record4CRange_Copy)},
+    {EXE_ROW(fn::scene::STL_Record54Range_CopyBackward), "lanec_scene", "STL_Record54Range_CopyBackward", GAME_CDECL(STL_Record54Range_CopyBackward)},
+    {EXE_ROW(fn::scene::STL_Record4CRange_CopyBackward), "lanec_scene", "STL_Record4CRange_CopyBackward", GAME_CDECL(STL_Record4CRange_CopyBackward)},
+    {EXE_ROW(fn::app::STL_Pod18Range_UninitializedCopy_004841a0), "lanec_scene", "STL_Pod18Range_UninitializedCopy", GAME_REGISTERS(STL_Pod18Range_UninitializedCopy)},
+    {EXE_ROW(fn::ships::fn_486500), "lanec_scene", "function_486500", GAME_CDECL(function_486500)},
+    {EXE_ROW(fn::ships::fn_4867C0), "lanec_scene", "function_4867C0", GAME_CDECL(function_4867C0)},
+    {EXE_ROW(fn::other::STL_TagDispatch_00486850), "lanec_scene", "STL_TagDispatch", GAME_CDECL(STL_TagDispatch)},
+    {s32(game::exe::fn::scene::fn_487450), "lanec_scene", "function_487450", enter_487450},
+    {s32(game::exe::fn::scene::fn_487460), "lanec_scene", "function_487460", enter_487460},
+    {EXE_ROW(fn::other::thunk_STL_List_Tidy_00485430), "lanec_scene", "thunk_STL_List_Tidy", GAME_MEMBER(thunk_STL_List_Tidy)},
+    {EXE_ROW(fn::scene::ObserverSlot_ReleaseIfSubject), "lanec_scene", "ObserverSlot_ReleaseIfSubject", GAME_MEMBER(ObserverSlot_ReleaseIfSubject)},
 };
+extern "C" const x32::Fn k3a_0047E540 = GAME_REGISTERS(Transform_InitTranslation); extern "C" void k3_0047E540(x32::Cpu& c) { k3a_0047E540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047EAC0 = GAME_MEMBER(function_47EAC0); extern "C" void k3_0047EAC0(x32::Cpu& c) { k3a_0047EAC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047F9C0 = GAME_MEMBER(Record4C_CopyAssign); extern "C" void k3_0047F9C0(x32::Cpu& c) { k3a_0047F9C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047FC30 = GAME_CDECL(STL_Pod18Range_Copy); extern "C" void k3_0047FC30(x32::Cpu& c) { k3a_0047FC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004803A0 = GAME_MEMBER(function_4803A0); extern "C" void k3_004803A0(x32::Cpu& c) { k3a_004803A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00483950 = GAME_CDECL(STL_Record54Range_Copy); extern "C" void k3_00483950(x32::Cpu& c) { k3a_00483950(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004839B0 = GAME_CDECL(STL_Record4CRange_Copy); extern "C" void k3_004839B0(x32::Cpu& c) { k3a_004839B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004841A0 = GAME_REGISTERS(STL_Pod18Range_UninitializedCopy); extern "C" void k3_004841A0(x32::Cpu& c) { k3a_004841A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00486500 = GAME_CDECL(function_486500); extern "C" void k3_00486500(x32::Cpu& c) { k3a_00486500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004867C0 = GAME_CDECL(function_4867C0); extern "C" void k3_004867C0(x32::Cpu& c) { k3a_004867C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00486850 = GAME_CDECL(STL_TagDispatch); extern "C" void k3_00486850(x32::Cpu& c) { k3a_00486850(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

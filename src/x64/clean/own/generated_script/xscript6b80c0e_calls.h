@@ -6,6 +6,6 @@
 namespace game::xscript6b80c0e {
 
 namespace exe {
-inline s32 function_A67BC0(Word self, Word edx_) { return callRegisters<s32>(0xA67BC0, self, edx_); }
+inline s32 function_A67BC0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67BC0, self, edx_); }
 }
 }

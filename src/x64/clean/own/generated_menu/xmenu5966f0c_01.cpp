@@ -19,7 +19,7 @@ void enter_5966F0(Cpu& c) {
     esp &= 0xFFFFFFF8u;
     push(c, 0xFFFFFFFFu);
     eax = memory<u32>(x32::g_fs);
-    push(c, 0xC711D0u);
+    push(c, game::exe::fn::eh::BSP_MainMenuListboxListener_Current08);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
     esp -= 0x74u;
@@ -29,46 +29,46 @@ void enter_5966F0(Cpu& c) {
     esi = ecx;
     ecx = memory<u32>(esi + 0x1B0);
     push(c, edi);
-    enter(c, esp, 0xA9C990u, 0x59671Fu);  // GuiListbox_GetSelectedData
+    enter(c, esp, game::exe::fn::listbox::rowData, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x2F);  // GuiListbox_GetSelectedData
     ebx = eax;
-    eax = memory<u32>(0xE08874u);
+    eax = memory<u32>(game::exe::var::menu::menuState);
     if (eax != 1) goto at596762;
-    eax = memory<u32>(ebx * 4 + 0xE087D4);
+    eax = memory<u32>(ebx * 4 + game::exe::var::data::data_E087D4);
     push(c, eax);
     ecx = esp + 0x34;
-    memory<u32>(0xE194C4u) = ebx;
-    enter(c, esp, 0x41E870u, 0x596742u);  // NativeString_Assign
+    memory<u32>(game::exe::var::data::lastTopRow) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x52);  // NativeString_Assign
     ecx = esp + 0x30;
     push(c, ecx);
-    ecx = memory<u32>(0xE1930Cu);
+    ecx = memory<u32>(game::exe::var::helpBar);
     memory<u32>(esp + 0x90) = 0;
-    enter(c, esp, 0x54A0C0u, 0x59675Du);  // MainMenuCommandBar_SetHelpLine
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x6D);  // MainMenuCommandBar_SetHelpLine
     goto at59782B;
 at596762:
     if (eax != 2) goto at59679E;
-    edx = memory<u32>(ebx * 4 + 0xE08808);
+    edx = memory<u32>(ebx * 4 + game::exe::var::data::data_E08808);
     push(c, edx);
     ecx = esp + 0x34;
-    memory<u32>(0xE194C8u) = ebx;
-    enter(c, esp, 0x41E870u, 0x59677Eu);  // NativeString_Assign
-    ecx = memory<u32>(0xE1930Cu);
+    memory<u32>(game::exe::var::data::rowOfPage1) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x8E);  // NativeString_Assign
+    ecx = memory<u32>(game::exe::var::helpBar);
     eax = esp + 0x30;
     push(c, eax);
     memory<u32>(esp + 0x90) = 1;
-    enter(c, esp, 0x54A0C0u, 0x596799u);  // MainMenuCommandBar_SetHelpLine
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xA9);  // MainMenuCommandBar_SetHelpLine
     goto at59782B;
 at59679E:
     if (eax != 3) goto at5967DA;
-    ecx = memory<u32>(ebx * 4 + 0xE08828);
+    ecx = memory<u32>(ebx * 4 + game::exe::var::data::data_E08828);
     push(c, ecx);
     ecx = esp + 0x34;
-    memory<u32>(0xE194CCu) = ebx;
-    enter(c, esp, 0x41E870u, 0x5967BAu);  // NativeString_Assign
-    ecx = memory<u32>(0xE1930Cu);
+    memory<u32>(game::exe::var::data::rowOfPage2) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xCA);  // NativeString_Assign
+    ecx = memory<u32>(game::exe::var::helpBar);
     edx = esp + 0x30;
     push(c, edx);
     memory<u32>(esp + 0x90) = 2;
-    enter(c, esp, 0x54A0C0u, 0x5967D5u);  // MainMenuCommandBar_SetHelpLine
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xE5);  // MainMenuCommandBar_SetHelpLine
     goto at59782B;
 at5967DA:
     if (eax == 4) goto at596D80;
@@ -78,18 +78,18 @@ at5967DA:
     if (eax == 6) goto at596D80;
     if (eax == 9) goto at597855;
     if (eax != 0xBu) goto at59686D;
-    eax = memory<u32>(ebx * 4 + 0xE0884C);
+    eax = memory<u32>(ebx * 4 + game::exe::var::data::data_E0884C);
     push(c, eax);
     ecx = esp + 0x44;
-    enter(c, esp, 0x41E870u, 0x596826u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x136);  // NativeString_Assign
     ecx = esp + 0x40;
     push(c, ecx);
-    ecx = memory<u32>(0xE1930Cu);
+    ecx = memory<u32>(game::exe::var::helpBar);
     memory<u32>(esp + 0x90) = 0x19u;
-    enter(c, esp, 0x54A0C0u, 0x596841u);  // MainMenuCommandBar_SetHelpLine
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x151);  // MainMenuCommandBar_SetHelpLine
     ecx = esp + 0x40;
     memory<u32>(esp + 0x8C) = 0xFFFFFFFFu;
-    enter(c, esp, 0x41DD20u, 0x596855u);  // NativeString_DestroyStorage
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_DestroyStorage, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x165);  // NativeString_DestroyStorage
     ecx = memory<u32>(esp + 0x84);
     memory<u32>(x32::g_fs) = ecx;
     edi = pop(c);
@@ -114,17 +114,17 @@ at59686D:
     ebp = esi + 0x258;
 at5968A2:
     ecx = esp + 0x30;
-    enter(c, esp, 0x582130u, 0x5968ABu);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1BB);
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x50);
     push(c, ebp);
-    enter(c, esp, eax, 0x5968B5u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1C5);
     push(c, 0);
     ecx = esp + 0x74;
     push(c, ecx);
     ecx = esp + 0x38;
-    enter(c, esp, 0x582160u, 0x5968C5u);
+    enter(c, esp, game::exe::fn::menu::fn_582160, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1D5);
     edi += 1;
     if (edi < memory<u32>(esi + 0x280)) goto at5968A2;
 at5968D0:
@@ -142,17 +142,17 @@ at5968D0:
     esp = esp;
 at596900:
     ecx = esp + 0x30;
-    enter(c, esp, 0x582130u, 0x596909u);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x219);
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x50);
     push(c, ebp);
-    enter(c, esp, eax, 0x596913u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x223);
     push(c, 0);
     ecx = esp + 0x74;
     push(c, ecx);
     ecx = esp + 0x38;
-    enter(c, esp, 0x582160u, 0x596923u);
+    enter(c, esp, game::exe::fn::menu::fn_582160, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x233);
     edi += 1;
     if (edi < memory<u32>(esi + 0x298)) goto at596900;
 at59692E:
@@ -170,17 +170,17 @@ at59692E:
     ebx = ebx;
 at596960:
     ecx = esp + 0x30;
-    enter(c, esp, 0x582130u, 0x596969u);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x279);
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x50);
     push(c, ebp);
-    enter(c, esp, eax, 0x596973u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x283);
     push(c, 0);
     ecx = esp + 0x74;
     push(c, ecx);
     ecx = esp + 0x38;
-    enter(c, esp, 0x582160u, 0x596983u);
+    enter(c, esp, game::exe::fn::menu::fn_582160, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x293);
     edi += 1;
     if (edi < memory<u32>(esi + 0x2A4)) goto at596960;
 at59698E:
@@ -201,26 +201,26 @@ at5969C0:
     eax = esp + 0x74;
     push(c, eax);
     ecx = esp + 0x30;
-    enter(c, esp, 0x582160u, 0x5969D0u);
+    enter(c, esp, game::exe::fn::menu::fn_582160, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x2E0);
     edi -= 1;
     if (edi != 0) goto at5969C0;
 at5969D5:
     ecx = esp + 0x28;
-    enter(c, esp, 0x582130u, 0x5969DEu);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x2EE);
     ecx = esp + 0x28;
-    enter(c, esp, 0x582130u, 0x5969E7u);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x2F7);
     ecx = memory<u32>(eax);
     push(c, ecx);
     ecx = esi - 8;
-    enter(c, esp, 0x580820u, 0x5969F2u);  // MainMenu_PositionHighlight
+    enter(c, esp, game::exe::fn::render::BSP_MainMenu_PositionHighlight, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x302);  // MainMenu_PositionHighlight
     ecx = esp + 0x28;
-    enter(c, esp, 0x582130u, 0x5969FBu);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x30B);
     ecx = memory<u32>(eax);
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x50);
     eax = esi + 0x268;
     push(c, eax);
-    enter(c, esp, edx, 0x596A0Bu);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x31B);
     goto at596AE7;
 at596A10:
     ecx = memory<u32>(esi + 0x60);
@@ -241,7 +241,7 @@ at596A40:
     eax = esp + 0x74;
     push(c, eax);
     ecx = esp + 0x30;
-    enter(c, esp, 0x582160u, 0x596A50u);
+    enter(c, esp, game::exe::fn::menu::fn_582160, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x360);
     ecx = ebx;
     ecx -= memory<u32>(esi + 0x5C);
     edi += 1;
@@ -266,7 +266,7 @@ at596A92:
     eax = esp + 0x74;
     push(c, eax);
     ecx = esp + 0x30;
-    enter(c, esp, 0x582160u, 0x596AA2u);
+    enter(c, esp, game::exe::fn::menu::fn_582160, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x3B2);
     ecx = ebx;
     ecx -= memory<u32>(esi + 0x5C);
     edi += 1;
@@ -274,21 +274,21 @@ at596A92:
     if (s32(edi) < s32(ecx)) goto at596A92;
 at596AB1:
     ecx = esp + 0x28;
-    enter(c, esp, 0x582130u, 0x596ABAu);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x3CA);
     ecx = esp + 0x28;
-    enter(c, esp, 0x582130u, 0x596AC3u);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x3D3);
     edx = memory<u32>(eax);
     push(c, edx);
     ecx = esi - 8;
-    enter(c, esp, 0x580820u, 0x596ACEu);  // MainMenu_PositionHighlight
+    enter(c, esp, game::exe::fn::render::BSP_MainMenu_PositionHighlight, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x3DE);  // MainMenu_PositionHighlight
     ecx = esp + 0x28;
-    enter(c, esp, 0x582130u, 0x596AD7u);
+    enter(c, esp, game::exe::fn::menu::fn_582130, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x3E7);
     ecx = memory<u32>(eax);
     eax = memory<u32>(ecx);
     eax = memory<u32>(eax + 0x50);
     edx = esi + 0x268;
     push(c, edx);
-    enter(c, esp, eax, 0x596AE7u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x3F7);
 at596AE7:
     eax = memory<u32>(esi + 0x60);
     ecx = memory<u32>(esi + 0x5C);
@@ -301,31 +301,31 @@ at596AE7:
     edi = esi + 0x2C4;
     push(c, eax);
     ecx = edi;
-    enter(c, esp, 0x519DC0u, 0x596B16u);  // STL_inst_00519dc0
-    fpu.push(memory<float>(0xCE3E18u));
+    enter(c, esp, game::exe::fn::other::STL_inst_00519dc0, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x426);  // STL_inst_00519dc0
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3E18));
     eax = memory<u32>(eax);
     eax = memory<u32>(eax + 0x4C);
     push(c, 1);
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xB6DA70u, 0x596B2Eu);  // SceneNode_SetVisibilityFactor
+    enter(c, esp, game::exe::fn::node::setVisibility, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x43E);  // SceneNode_SetVisibilityFactor
     ecx = memory<u32>(esi + 0x58);
     ebp = esi + 0x2D4;
     push(c, ecx);
     ecx = ebp;
-    enter(c, esp, 0x519DC0u, 0x596B3Fu);  // STL_inst_00519dc0
-    fpu.push(memory<float>(0xCE3E18u));
+    enter(c, esp, game::exe::fn::other::STL_inst_00519dc0, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x44F);  // STL_inst_00519dc0
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3E18));
     eax = memory<u32>(eax);
     eax = memory<u32>(eax + 0x4C);
     push(c, 1);
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xB6DA70u, 0x596B57u);  // SceneNode_SetVisibilityFactor
+    enter(c, esp, game::exe::fn::node::setVisibility, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x467);  // SceneNode_SetVisibilityFactor
     push(c, ebx);
     ecx = edi;
-    enter(c, esp, 0x519DC0u, 0x596B5Fu);  // STL_inst_00519dc0
+    enter(c, esp, game::exe::fn::other::STL_inst_00519dc0, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x46F);  // STL_inst_00519dc0
     fpu.push(1.0);
     eax = memory<u32>(eax);
     eax = memory<u32>(eax + 0x4C);
@@ -333,10 +333,10 @@ at596AE7:
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xB6DA70u, 0x596B73u);  // SceneNode_SetVisibilityFactor
+    enter(c, esp, game::exe::fn::node::setVisibility, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x483);  // SceneNode_SetVisibilityFactor
     push(c, ebx);
     ecx = ebp;
-    enter(c, esp, 0x519DC0u, 0x596B7Bu);  // STL_inst_00519dc0
+    enter(c, esp, game::exe::fn::other::STL_inst_00519dc0, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x48B);  // STL_inst_00519dc0
     fpu.push(1.0);
     eax = memory<u32>(eax);
     eax = memory<u32>(eax + 0x4C);
@@ -344,16 +344,16 @@ at596AE7:
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xB6DA70u, 0x596B8Fu);  // SceneNode_SetVisibilityFactor
+    enter(c, esp, game::exe::fn::node::setVisibility, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x49F);  // SceneNode_SetVisibilityFactor
     memory<u32>(esi + 0x58) = ebx;
 at596B92:
     eax = memory<u32>(esi + 0x5C);
     if (s32(ebx) >= s32(eax)) goto at596BC2;
     if (memory<u32>(esi + 0x280) == 0) goto at596BC2;
-    edx = memory<u32>(0xE08868u);
+    edx = memory<u32>(game::exe::var::data::data_E08868);
     push(c, edx);
     ecx = esp + 0x44;
-    enter(c, esp, 0x41E870u, 0x596BB2u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x4C2);  // NativeString_Assign
     memory<u32>(esp + 0x8C) = 0x1Au;
     goto at596D35;
 at596BC2:
@@ -362,10 +362,10 @@ at596BC2:
     edx -= eax;
     if (s32(edx) >= s32(ecx)) goto at596BFA;
     if (memory<u32>(esi + 0x298) == 0) goto at596BFA;
-    eax = memory<u32>(0xE0886Cu);
+    eax = memory<u32>(game::exe::var::data::data_E0886C);
     push(c, eax);
     ecx = esp + 0x44;
-    enter(c, esp, 0x41E870u, 0x596BE5u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x4F5);  // NativeString_Assign
     ecx = esp + 0x40;
     memory<u32>(esp + 0x8C) = 0x1Bu;
     push(c, ecx);
@@ -377,10 +377,10 @@ at596BFA:
     if (s32(edx) >= s32(memory<u32>(esi + 0x64))) goto at596D59;
     if (memory<u32>(esi + 0x2A4) == 0) goto at596D59;
     ecx = esi - 8;
-    enter(c, esp, 0x5806A0u, 0x596C1Eu);  // MainMenu_GetSelectedMission
+    enter(c, esp, game::exe::fn::script::BSP_MainMenu_GetSelectedMission, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x52E);  // MainMenu_GetSelectedMission
     edi = eax;
     ecx = edi;
-    enter(c, esp, 0x5C27E0u, 0x596C27u);  // MissionRecord_SideIndex
+    enter(c, esp, game::exe::fn::script::BSP_MissionRecord_SideIndex, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x537);  // MissionRecord_SideIndex
     eax = eax * 0x154u;
     ebx -= memory<u32>(esi + 0x5C);
     eax = eax + edi + 0xB8;
@@ -388,27 +388,27 @@ at596BFA:
     edi = ebx;
     edi -= memory<u32>(esi + 0x60);
     ecx = ebp;
-    enter(c, esp, 0x427AC0u, 0x596C46u);  // NativeStringVector_Size
+    enter(c, esp, game::exe::fn::other::BSP_NativeStringVector_Size, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x556);  // NativeStringVector_Size
     if (edi >= eax) goto at596C60;
     push(c, edi);
     ecx = ebp;
-    enter(c, esp, 0x47BC00u, 0x596C52u);
-    ecx = memory<u32>(0xE1930Cu);
+    enter(c, esp, game::exe::fn::menu::fn_47BC00, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x562);
+    ecx = memory<u32>(game::exe::var::helpBar);
     push(c, eax);
-    enter(c, esp, 0x54A0C0u, 0x596C5Eu);  // MainMenuCommandBar_SetHelpLine
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x56E);  // MainMenuCommandBar_SetHelpLine
     goto at596C9D;
 at596C60:
-    push(c, 0xCEFDD0u);  // "Hidden objective hint, pls fill it in Missiontree.lua"
+    push(c, game::exe::var::text::Hidden_objective_hint_pls_fill_it_in_Mis);  // "Hidden objective hint, pls fill it in Missiontree.lua"
     ecx = esp + 0x44;
-    enter(c, esp, 0x41E870u, 0x596C6Eu);  // NativeString_Assign
-    ecx = memory<u32>(0xE1930Cu);
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x57E);  // NativeString_Assign
+    ecx = memory<u32>(game::exe::var::helpBar);
     eax = esp + 0x40;
     push(c, eax);
     memory<u32>(esp + 0x90) = 0x1Cu;
-    enter(c, esp, 0x54A0C0u, 0x596C89u);  // MainMenuCommandBar_SetHelpLine
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x599);  // MainMenuCommandBar_SetHelpLine
     ecx = esp + 0x40;
     memory<u32>(esp + 0x8C) = 0xFFFFFFFFu;
-    enter(c, esp, 0x41DD20u, 0x596C9Du);  // NativeString_DestroyStorage
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_DestroyStorage, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x5AD);  // NativeString_DestroyStorage
 at596C9D:
     ecx = memory<u32>(esi + 0x5C);
     ecx += memory<u32>(esi + 0x60);
@@ -416,29 +416,29 @@ at596C9D:
     if (s32(eax) >= s32(ecx)) goto at596D59;
     push(c, eax);
     ecx = esi + 0x2C4;
-    enter(c, esp, 0x519DC0u, 0x596CBAu);  // STL_inst_00519dc0
-    fpu.push(memory<float>(0xCE3800u));
+    enter(c, esp, game::exe::fn::other::STL_inst_00519dc0, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x5CA);  // STL_inst_00519dc0
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3800));
     eax = memory<u32>(eax);
     push(c, 1);
     push(c, ecx);
     ecx = memory<u32>(eax + 0x4C);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xB6DA70u, 0x596CD0u);  // SceneNode_SetVisibilityFactor
+    enter(c, esp, game::exe::fn::node::setVisibility, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x5E0);  // SceneNode_SetVisibilityFactor
     edx = memory<u32>(esi + 0x58);
     push(c, edx);
     ecx = esi + 0x2D4;
-    enter(c, esp, 0x519DC0u, 0x596CDFu);  // STL_inst_00519dc0
-    fpu.push(memory<float>(0xCE3800u));
+    enter(c, esp, game::exe::fn::other::STL_inst_00519dc0, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x5EF);  // STL_inst_00519dc0
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3800));
     eax = memory<u32>(eax);
     push(c, 1);
     push(c, ecx);
     ecx = memory<u32>(eax + 0x4C);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xB6DA70u, 0x596CF5u);  // SceneNode_SetVisibilityFactor
+    enter(c, esp, game::exe::fn::node::setVisibility, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x605);  // SceneNode_SetVisibilityFactor
     ecx = memory<u32>(esi + 0x1B0);
     push(c, 0);
     push(c, 0);
-    enter(c, esp, 0xAA6BC0u, 0x596D04u);  // GuiWidget_SetListenerFields
+    enter(c, esp, game::exe::fn::menu::setListener, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x614);  // GuiWidget_SetListenerFields
     ecx = memory<u32>(esp + 0x84);
     memory<u32>(x32::g_fs) = ecx;
     edi = pop(c);
@@ -449,24 +449,24 @@ at596C9D:
     ebp = pop(c);
     c.esp = esp + 0xC; return;
 at596D1C:
-    push(c, 0xCEB3A8u);  // "globals.back"
+    push(c, game::exe::var::text::globals_back);  // "globals.back"
     ecx = esp + 0x44;
-    enter(c, esp, 0x41E870u, 0x596D2Au);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x63A);  // NativeString_Assign
     memory<u32>(esp + 0x8C) = 0x1Du;
 at596D35:
     eax = esp + 0x40;
     push(c, eax);
 at596D3A:
-    ecx = memory<u32>(0xE1930Cu);
-    enter(c, esp, 0x54A0C0u, 0x596D45u);  // MainMenuCommandBar_SetHelpLine
+    ecx = memory<u32>(game::exe::var::helpBar);
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x655);  // MainMenuCommandBar_SetHelpLine
     ecx = esp + 0x40;
     memory<u32>(esp + 0x8C) = 0xFFFFFFFFu;
-    enter(c, esp, 0x41DD20u, 0x596D59u);  // NativeString_DestroyStorage
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_DestroyStorage, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x669);  // NativeString_DestroyStorage
 at596D59:
     ecx = memory<u32>(esi + 0x1B0);
     push(c, 0);
     push(c, 0);
-    enter(c, esp, 0xAA6BC0u, 0x596D68u);  // GuiWidget_SetListenerFields
+    enter(c, esp, game::exe::fn::menu::setListener, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x678);  // GuiWidget_SetListenerFields
     ecx = memory<u32>(esp + 0x84);
     memory<u32>(x32::g_fs) = ecx;
     edi = pop(c);
@@ -482,10 +482,10 @@ at596D80:
 at596D87:
     ecx = esi - 8;
     push(c, ebx);
-    enter(c, esp, 0x580650u, 0x596D90u);
+    enter(c, esp, game::exe::fn::menu::fn_580650, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x6A0);
     ecx = eax;
     ecx += 0x24u;
-    enter(c, esp, 0x57D4A0u, 0x596D9Au);
+    enter(c, esp, game::exe::fn::menu::fn_57D4A0, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x6AA);
     x0 = {};
     ebp = eax;
     eax = memory<u32>(ebp + 0xA0);
@@ -495,51 +495,51 @@ at596D87:
     push(c, eax);
     memory<u32>(esp + 0x78) = x0.u[0];
     memory<u32>(esp + 0x7C) = x0.u[0];
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     push(c, 0);
     memory<u32>(esp + 0x2C) = ebp;
     memory<u32>(esp + 0x84) = x0.u[0];
     memory<u32>(esp + 0x88) = x0.u[0];
-    enter(c, esp, 0xAB2690u, 0x596DE2u);  // GUI_SetStateTextureAndUV
+    enter(c, esp, game::exe::fn::render::BSP_GUI_SetStateTextureAndUV, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x6F2);  // GUI_SetStateTextureAndUV
     ecx = memory<u32>(esi + 0x2EC);
     edi = memory<u32>(ecx);
     push(c, 0);
     edx = esp + 0x74;
     push(c, edx);
     edi += 0x58u;
-    enter(c, esp, 0xAB27A0u, 0x596DF9u);  // GuiIcon_StateTextureSize
+    enter(c, esp, game::exe::fn::render::BSP_GuiIcon_StateTextureSize, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x709);  // GuiIcon_StateTextureSize
     ecx = memory<u32>(esi + 0x2EC);
     push(c, eax);
     eax = memory<u32>(edi);
-    enter(c, esp, eax, 0x596E04u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x714);
     push(c, 1);
     ecx = ebp + 8;
     push(c, ecx);
     ecx = memory<u32>(esi + 0x2FC);
-    enter(c, esp, 0xABAED0u, 0x596E15u);  // GuiText_SetLocalisedSource
+    enter(c, esp, game::exe::fn::widget::setTextSource, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x725);  // GuiText_SetLocalisedSource
     fpu.push(0.0);
     edx = memory<u32>(esi + 0x32C);
     push(c, ecx);
     ecx = memory<u32>(esi + 0x2FC);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0xAC0820u, 0x596E2Cu);  // GuiWidget_FitRelativeToSource
+    enter(c, esp, game::exe::fn::menu::fitHighlight, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x73C);  // GuiWidget_FitRelativeToSource
     ecx = memory<u32>(esi + 0x32C);
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x34);
     push(c, 1);
-    enter(c, esp, eax, 0x596E3Bu);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x74B);
     ecx = memory<u32>(ebp + 0x68);
     edx = memory<u32>(ebp + 0x64);
     push(c, ecx);
     push(c, edx);
     edx = memory<u32>(ebp + 0x60);
     ecx = esp + 0x48;
-    enter(c, esp, 0x43BC30u, 0x596E4Fu);  // MainMenu_BuildLocalizedDate
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenu_BuildLocalizedDate, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x75F);  // MainMenu_BuildLocalizedDate
     ecx = memory<u32>(esi + 0x300);
     push(c, 1);
     push(c, eax);
     memory<u32>(esp + 0x94) = 3;
-    enter(c, esp, 0xABAED0u, 0x596E68u);  // GuiText_SetLocalisedSource
+    enter(c, esp, game::exe::fn::widget::setTextSource, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x778);  // GuiText_SetLocalisedSource
     eax = memory<u32>(esp + 0x44);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u32>(esp + 0x8C) = 0xFFFFFFFFu;
@@ -549,17 +549,17 @@ at596D87:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x596E8Bu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x79B);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x596E92u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x7A2);  // SizedStoragePool_ReturnBlock
 at596E92:
     ecx = memory<u32>(esi + 0x304);
     push(c, 1);
     ebp += 0x18u;
     push(c, ebp);
-    enter(c, esp, 0xABAED0u, 0x596EA3u);  // GuiText_SetLocalisedSource
+    enter(c, esp, game::exe::fn::widget::setTextSource, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x7B3);  // GuiText_SetLocalisedSource
     memory<u32>(esi + 0x108) = 0;
-    eax = memory<u32>(0xE08874u);
+    eax = memory<u32>(game::exe::var::menu::menuState);
     if (eax != 4) goto at596EC5;
     eax = memory<u32>(esi + 0x30C);
     memory<u32>(esi + 0x108) = eax;
@@ -592,8 +592,8 @@ at596F01:
     eax = memory<u32>(edx + 0x88);
     push(c, ebx);
     push(c, ebx);
-    enter(c, esp, eax, 0x596F23u);
-    fpu.push(memory<float>(0xCE54A0u));
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x833);
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE54A0));
     ecx = memory<u32>(esi + 0x1B4);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
@@ -603,7 +603,7 @@ at596F35:
 at596F3C:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x4C);
-    enter(c, esp, eax, 0x596F43u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x853);
     ecx = memory<u32>(esi + 0x1B0);
     eax = memory<u32>(ecx + 0x104);
     eax += 0xFFFFFFFFu;
@@ -612,7 +612,7 @@ at596F3C:
     if (less || zero) goto at596F67;
     edx = ebx + 1;
     push(c, edx);
-    enter(c, esp, 0xA9BE00u, 0x596F61u);  // STL_inst_00a9be00
+    enter(c, esp, game::exe::fn::other::STL_inst_00a9be00, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x871);  // STL_inst_00a9be00
     if (memory<u8>(eax + 0x77) != 0) goto at596F72;
 at596F67:
     fpu.push(1.0);
@@ -628,41 +628,41 @@ at596F72:
     edx = memory<u32>(eax + 0x88);
     push(c, 0);
     push(c, 0);
-    enter(c, esp, edx, 0x596F93u);
-    fpu.push(memory<float>(0xCE54A0u));
+    enter(c, esp, edx, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x8A3);
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE54A0));
 at596F99:
     ecx = memory<u32>(esi + 0x1B8);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x4C);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, edx, 0x596FAAu);
-    push(c, 0xCED1BCu);  // "_Icon"
+    enter(c, esp, edx, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x8BA);
+    push(c, game::exe::var::text::Icon);  // "_Icon"
     ecx = esp + 0x2C;
-    enter(c, esp, 0x41E870u, 0x596FB8u);  // NativeString_Assign
-    push(c, 0xCEFBA4u);  // "mission_mappoint_"
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x8C8);  // NativeString_Assign
+    push(c, game::exe::var::text::mission_mappoint);  // "mission_mappoint_"
     ecx = esp + 0x1C;
     memory<u32>(esp + 0x90) = 4;
-    enter(c, esp, 0x41E870u, 0x596FD1u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x8E1);  // NativeString_Assign
     ecx = ebx + 1;
     push(c, ecx);
     edx = esp + 0x3C;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x94) = u8(5);
-    enter(c, esp, 0x4263B0u, 0x596FE9u);  // NativeString_ConcatInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConcatInt, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x8F9);  // NativeString_ConcatInt
     ecx = esp + 0x28;
     push(c, ecx);
     edx = esp + 0x44;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x94) = u8(6);
-    enter(c, esp, 0x4261A0u, 0x597002u);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x912);  // NativeString_Concat
     ecx = memory<u32>(esi + 0x108);
     push(c, 0);
     push(c, eax);
     memory<u8>(esp + 0x94) = u8(7);
-    enter(c, esp, 0xAA7E00u, 0x597018u);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x928);  // GuiWidget_FindChildByName
     memory<u32>(esi + 0x328) = eax;
     eax = memory<u32>(esp + 0x44);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -673,9 +673,9 @@ at596F99:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x59703Eu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x94E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x597045u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x955);  // SizedStoragePool_ReturnBlock
 at597045:
     ecx = memory<u32>(esp + 0x3C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -686,9 +686,9 @@ at597045:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x597065u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x975);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x59706Cu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x97C);  // SizedStoragePool_ReturnBlock
 at59706C:
     ecx = memory<u32>(esp + 0x1C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -699,9 +699,9 @@ at59706C:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x59708Cu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x99C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x597093u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x9A3);  // SizedStoragePool_ReturnBlock
 at597093:
     ecx = memory<u32>(esp + 0x2C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -712,27 +712,27 @@ at597093:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5970B6u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x9C6);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5970BDu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x9CD);  // SizedStoragePool_ReturnBlock
 at5970BD:
     ecx = esi - 8;
     memory<u32>(esp + 0x18) = 1;
-    enter(c, esp, 0x580650u, 0x5970CDu);
+    enter(c, esp, game::exe::fn::menu::fn_580650, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x9DD);
     edi = memory<u32>(eax + 0x28);
     eax += 0x24u;
     { const u32 left = edi, right = memory<u32>(eax + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
     memory<u32>(esp + 0x10) = eax;
     if (carry || zero) goto at5970E1;
-    enter(c, esp, 0xBF6713u, 0x5970E1u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x9F1);  // LIBCRT_unmatched_00bf6713
 at5970E1:
     memory<u32>(esp + 0x2C) = edi;
 at5970E5:
-    eax = memory<u32>(0xE198ACu);
+    eax = memory<u32>(game::exe::var::menus::main);
     ebp = memory<u32>(eax + 0x5C);
     eax = memory<u32>(ebp + 0x18);
     { const u32 result = u32(eax); zero = result == 0; }
-    edi = memory<u32>(0xE194D8u);
+    edi = memory<u32>(game::exe::var::data::selectedCampaign);
     if (zero) goto at597114;
     ecx = memory<u32>(ebp + 0x1C);
     ecx -= eax;
@@ -744,50 +744,50 @@ at5970E5:
     eax += edx;
     if (edi < eax) goto at597119;
 at597114:
-    enter(c, esp, 0xBF6713u, 0x597119u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xA29);  // LIBCRT_unmatched_00bf6713
 at597119:
     edi = edi * 0x34u;
     edi += memory<u32>(ebp + 0x18);
     ebp = memory<u32>(edi + 0x2C);
     edi += 0x24u;
     if (memory<u32>(edi + 4) <= ebp) goto at59712F;
-    enter(c, esp, 0xBF6713u, 0x59712Fu);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xA3F);  // LIBCRT_unmatched_00bf6713
 at59712F:
     if (memory<u32>(esp + 0x10) == edi) goto at59713A;
-    enter(c, esp, 0xBF6713u, 0x59713Au);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xA4A);  // LIBCRT_unmatched_00bf6713
 at59713A:
     eax = memory<u32>(esp + 0x2C);
     if (eax == ebp) goto at597414;
     ecx = memory<u32>(esp + 0x10);
     if (eax < memory<u32>(ecx + 8)) goto at597154;
-    enter(c, esp, 0xBF6713u, 0x597154u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xA64);  // LIBCRT_unmatched_00bf6713
 at597154:
-    push(c, 0xCED1BCu);  // "_Icon"
+    push(c, game::exe::var::text::Icon);  // "_Icon"
     ecx = esp + 0x3C;
-    enter(c, esp, 0x41E870u, 0x597162u);  // NativeString_Assign
-    push(c, 0xCEFBA4u);  // "mission_mappoint_"
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xA72);  // NativeString_Assign
+    push(c, game::exe::var::text::mission_mappoint);  // "mission_mappoint_"
     ecx = esp + 0x5C;
     memory<u32>(esp + 0x90) = 8;
-    enter(c, esp, 0x41E870u, 0x59717Bu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xA8B);  // NativeString_Assign
     ebp = memory<u32>(esp + 0x18);
     push(c, ebp);
     edx = esp + 0x54;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x94) = u8(9);
-    enter(c, esp, 0x4263B0u, 0x597194u);  // NativeString_ConcatInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConcatInt, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xAA4);  // NativeString_ConcatInt
     ecx = esp + 0x38;
     push(c, ecx);
     edx = esp + 0x4C;
     push(c, edx);
     ecx = eax;
     memory<u8>(esp + 0x94) = u8(0xAu);
-    enter(c, esp, 0x4261A0u, 0x5971ADu);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xABD);  // NativeString_Concat
     ecx = memory<u32>(esi + 0x108);
     push(c, 1);
     push(c, eax);
     memory<u8>(esp + 0x94) = u8(0xBu);
-    enter(c, esp, 0xAA7E00u, 0x5971C3u);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xAD3);  // GuiWidget_FindChildByName
     edi = eax;
     eax = memory<u32>(esp + 0x4C);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -798,9 +798,9 @@ at597154:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x5971E5u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xAF5);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5971ECu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xAFC);  // SizedStoragePool_ReturnBlock
 at5971EC:
     ecx = memory<u32>(esp + 0x54);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -811,9 +811,9 @@ at5971EC:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x59720Cu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xB1C);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x597213u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xB23);  // SizedStoragePool_ReturnBlock
 at597213:
     ecx = memory<u32>(esp + 0x5C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -824,9 +824,9 @@ at597213:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x597233u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xB43);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x59723Au);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xB4A);  // SizedStoragePool_ReturnBlock
 at59723A:
     ecx = memory<u32>(esp + 0x3C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -837,9 +837,9 @@ at59723A:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x59725Du);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xB6D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x597264u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xB74);  // SizedStoragePool_ReturnBlock
 at597264:
     { const u32 left = edi, right = memory<u32>(esi + 0x328), result = u32(left - right); zero = result == 0; }
     fpu.push(1.0);
@@ -855,7 +855,7 @@ at597264:
     ecx = ecx + ecx + 1;
     push(c, ecx);
     ecx = edi;
-    enter(c, esp, eax, 0x597294u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xBA4);
     goto at5972B4;
 at597296:
     eax = memory<u32>(esp + 0x34);
@@ -867,48 +867,48 @@ at597296:
     ecx &= 2;
     push(c, ecx);
     ecx = edi;
-    enter(c, esp, edx, 0x5972B4u);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xBC4);
 at5972B4:
     eax = ebp - 1;
     if (ebx != eax) goto at5972C5;
-    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     goto at5972CD;
 at5972C5:
-    { const u32 bits = memory<u32>(0xCE7804u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE7804); x0 = {}; x0.u[0] = bits; }
 at5972CD:
-    push(c, 0xCED1BCu);  // "_Icon"
+    push(c, game::exe::var::text::Icon);  // "_Icon"
     ecx = esp + 0x44;
     memory<u32>(esp + 0x18) = x0.u[0];
-    enter(c, esp, 0x41E870u, 0x5972E1u);  // NativeString_Assign
-    push(c, 0xCEFB90u);  // "mission_mapflag_"
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xBF1);  // NativeString_Assign
+    push(c, game::exe::var::text::mission_mapflag);  // "mission_mapflag_"
     ecx = esp + 0x74;
     memory<u32>(esp + 0x90) = 0xCu;
-    enter(c, esp, 0x41E870u, 0x5972FAu);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC0A);  // NativeString_Assign
     push(c, ebp);
     ecx = esp + 0x6C;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x94) = u8(0xDu);
-    enter(c, esp, 0x4263B0u, 0x59730Fu);  // NativeString_ConcatInt
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_ConcatInt, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC1F);  // NativeString_ConcatInt
     edx = esp + 0x40;
     push(c, edx);
     ecx = esp + 0x64;
     push(c, ecx);
     ecx = eax;
     memory<u8>(esp + 0x94) = u8(0xEu);
-    enter(c, esp, 0x4261A0u, 0x597328u);  // NativeString_Concat
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC38);  // NativeString_Concat
     ecx = memory<u32>(esi + 0x108);
     push(c, 1);
     push(c, eax);
     memory<u8>(esp + 0x94) = u8(0xFu);
-    enter(c, esp, 0xAA7E00u, 0x59733Eu);  // GuiWidget_FindChildByName
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC4E);  // GuiWidget_FindChildByName
     fpu.push(memory<float>(esp + 0x14));
     edx = memory<u32>(eax);
     push(c, ecx);
     ecx = eax;
     memory<float>(esp) = float(fpu.pop());
     eax = memory<u32>(edx + 0x4C);
-    enter(c, esp, eax, 0x59734Fu);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC5F);
     eax = memory<u32>(esp + 0x64);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u8>(esp + 0x8C) = u8(0xEu);
@@ -918,9 +918,9 @@ at5972CD:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x59736Fu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC7F);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x597376u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC86);  // SizedStoragePool_ReturnBlock
 at597376:
     ecx = memory<u32>(esp + 0x6C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -931,9 +931,9 @@ at597376:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x597396u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xCA6);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x59739Du);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xCAD);  // SizedStoragePool_ReturnBlock
 at59739D:
     ecx = memory<u32>(esp + 0x74);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -944,9 +944,9 @@ at59739D:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5973BDu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xCCD);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5973C4u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xCD4);  // SizedStoragePool_ReturnBlock
 at5973C4:
     eax = memory<u32>(esp + 0x44);
     { const u32 result = u32(eax); zero = result == 0; }
@@ -957,14 +957,14 @@ at5973C4:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x5973E7u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xCF7);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5973EEu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xCFE);  // SizedStoragePool_ReturnBlock
 at5973EE:
     edx = memory<u32>(esp + 0x10);
     eax = memory<u32>(esp + 0x2C);
     if (eax < memory<u32>(edx + 8)) goto at597400;
-    enter(c, esp, 0xBF6713u, 0x597400u);  // LIBCRT_unmatched_00bf6713
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xD10);  // LIBCRT_unmatched_00bf6713
 at597400:
     memory<u32>(esp + 0x2C) += 0x434u;
     ebp += 1;
@@ -973,56 +973,56 @@ at597400:
 at597414:
     edi = esi - 8;
     ecx = edi;
-    memory<u32>(0xE194DCu) = ebx;
-    enter(c, esp, 0x594B60u, 0x597424u);  // MainMenu_UpdateMissionMedal
+    memory<u32>(game::exe::var::data::selectedMission) = ebx;
+    enter(c, esp, game::exe::fn::script::BSP_MainMenu_UpdateMissionMedal, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xD34);  // MainMenu_UpdateMissionMedal
     ecx = edi;
-    enter(c, esp, 0x5806A0u, 0x59742Bu);  // MainMenu_GetSelectedMission
-    ecx = memory<u32>(0xE198ACu);
+    enter(c, esp, game::exe::fn::script::BSP_MainMenu_GetSelectedMission, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xD3B);  // MainMenu_GetSelectedMission
+    ecx = memory<u32>(game::exe::var::menus::main);
     ecx = memory<u32>(ecx + 0x5C);
     push(c, eax);
-    enter(c, esp, 0x5C35D0u, 0x59743Au);  // MissionTree_SelectById
+    enter(c, esp, game::exe::fn::script::BSP_MissionTree_SelectById, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xD4A);  // MissionTree_SelectById
     edx = memory<u32>(esi + 0x2F4);
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edi = memory<u32>(edx);
     ebp = memory<u32>(esp + 0x20);
     ecx += 0x650u;
     push(c, ebp);
     edi += 0x34u;
-    enter(c, esp, 0x7F8D60u, 0x59745Bu);
+    enter(c, esp, game::exe::fn::script::hasCheckpointCall, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xD6B);
     ecx = memory<u32>(esi + 0x2F4);
     push(c, eax);
     eax = memory<u32>(edi);
-    enter(c, esp, eax, 0x597466u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xD76);
     edx = memory<u32>(esi + 0x2F8);
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edi = memory<u32>(edx);
     ecx += 0x650u;
     push(c, ebp);
     edi += 0x34u;
-    enter(c, esp, 0x7F8D60u, 0x597483u);
+    enter(c, esp, game::exe::fn::script::hasCheckpointCall, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xD93);
     ecx = memory<u32>(esi + 0x2F8);
     push(c, eax);
     eax = memory<u32>(edi);
-    enter(c, esp, eax, 0x59748Eu);
-    ecx = memory<u32>(0xE188A8u);
+    enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xD9E);
+    ecx = memory<u32>(game::exe::var::theGame);
     ecx += 0x650u;
     push(c, ebp);
-    enter(c, esp, 0x7FC370u, 0x5974A0u);  // PlayerProfile_CheckpointVehicleClassValid
+    enter(c, esp, game::exe::fn::files::BSP_PlayerProfile_CheckpointVehicleClassValid, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xDB0);  // PlayerProfile_CheckpointVehicleClassValid
     { const u8 result = u8(u8(eax)); zero = result == 0; }
-    eax = 0xCEFDBCu;  // "FE.main_checkpoint"
+    eax = game::exe::var::text::FE_main_checkpoint;  // "FE.main_checkpoint"
     if (!zero) goto at5974AE;
-    eax = 0xCEFDA4u;  // "FE.main_checkpoint_dlc"
+    eax = game::exe::var::text::FE_main_checkpoint_dlc;  // "FE.main_checkpoint_dlc"
 at5974AE:
     ecx = memory<u32>(esi + 0x2F8);
     push(c, 1);
     push(c, eax);
-    enter(c, esp, 0xABBE50u, 0x5974BCu);  // GuiText_SetLocalisedCString
+    enter(c, esp, game::exe::fn::widget::setText, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xDCC);  // GuiText_SetLocalisedCString
     ecx = memory<u32>(esi + 0x2F4);
-    enter(c, esp, 0xAA6740u, 0x5974C7u);  // GuiWidget_GetSize
+    enter(c, esp, game::exe::fn::hud::BSP_GuiWidget_GetSize, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xDD7);  // GuiWidget_GetSize
     ecx = memory<u32>(esi + 0x2F8);
     fpu.push(memory<float>(ecx + 0x114));
     ecx = memory<u32>(esi + 0x2F4);
-    fpu[0] = fpu.div(fpu[0], memory<double>(0xCEC380u));
+    fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC380));
     { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
     eax = esp + 0x70;
     push(c, eax);
@@ -1038,8 +1038,8 @@ at5974AE:
     memory<float>(esp + 0x74) = float(fpu.pop());
     edx = memory<u32>(ecx);
     edx = memory<u32>(edx + 0x58);
-    enter(c, esp, edx, 0x59751Eu);
-    eax = memory<u32>(0xE194E0u);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xE2E);
+    eax = memory<u32>(game::exe::var::data::data_E194E0);
     { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     if (!less) goto at59753A;
     if (memory<u8>(esi + 0x1BC) == 0) goto at597538;
@@ -1052,34 +1052,34 @@ at59753A:
     if (memory<u8>(esi + 0x1BD) == 0) goto at597563;
     ecx = memory<u32>(esi + 0x1B4);
 at59754B:
-    fpu.push(memory<float>(0xD7A2F0u));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A2F0));
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x84);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     push(c, 0);
     push(c, 2);
-    enter(c, esp, edx, 0x597563u);
+    enter(c, esp, edx, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xE73);
 at597563:
     push(c, 0);
-    memory<u32>(0xE194E0u) = ebx;
+    memory<u32>(game::exe::var::data::data_E194E0) = ebx;
     ecx = memory<u32>(esi + 0x1B0);
     push(c, 0);
-    enter(c, esp, 0xAA6BC0u, 0x597578u);  // GuiWidget_SetListenerFields
+    enter(c, esp, game::exe::fn::menu::setListener, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xE88);  // GuiWidget_SetListenerFields
     edi = esi + 0x1CC;
     push(c, 0);
     ecx = edi;
-    enter(c, esp, 0x683790u, 0x597587u);  // GuiScroller_AttachContent
+    enter(c, esp, game::exe::fn::hud::BSP_GuiScroller_AttachContent, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xE97);  // GuiScroller_AttachContent
     ecx = memory<u32>(esi + 0x304);
-    enter(c, esp, 0xAB6BD0u, 0x597592u);  // TextContext_GetNormalizedTextHeight
+    enter(c, esp, game::exe::fn::hud::BSP_TextContext_GetNormalizedTextHeight, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xEA2);  // TextContext_GetNormalizedTextHeight
     memory<double>(esp + 0x70) = fpu.pop();
     ecx = memory<u32>(esi + 0x300);
-    enter(c, esp, 0xAB6BD0u, 0x5975A1u);  // TextContext_GetNormalizedTextHeight
+    enter(c, esp, game::exe::fn::hud::BSP_TextContext_GetNormalizedTextHeight, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xEB1);  // TextContext_GetNormalizedTextHeight
     fpu[0] = fpu.add(fpu[0], memory<double>(esp + 0x70));
     ecx = memory<u32>(esi + 0x228);
-    fpu[0] = fpu.add(fpu[0], memory<double>(0xCEED60u));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEED60));
     memory<double>(esp + 0x70) = fpu.pop();
-    enter(c, esp, 0xAA6740u, 0x5975BAu);  // GuiWidget_GetSize
+    enter(c, esp, game::exe::fn::hud::BSP_GuiWidget_GetSize, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xECA);  // GuiWidget_GetSize
     fpu.push(memory<float>(eax + 4));
     push(c, ecx);
     fpu[0] = fpu.sub(memory<double>(esp + 0x74), fpu[0]);
@@ -1087,7 +1087,7 @@ at597563:
     memory<float>(esp + 0x24) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x24));
     memory<float>(esp) = float(fpu.pop());
-    enter(c, esp, 0x6834A0u, 0x5975D4u);  // GuiScroller_SetScrollRange
+    enter(c, esp, game::exe::fn::hud::BSP_GuiScroller_SetScrollRange, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xEE4);  // GuiScroller_SetScrollRange
     setLow(eax, memory<u8>(esi + 0x226));
     setLow(ecx, u8(eax));
     { const u8 old = u8(ecx), result = u8(0 - old); setLow(ecx, result); carry = old != 0; }
@@ -1095,37 +1095,37 @@ at597563:
     setLow(ecx, u8(ecx) & 0xB2u);
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     memory<u8>(esp + 0x18) = u8(u8(ecx));
-    eax = 0xCEB3FCu;  // "globals.scroll_menu"
+    eax = game::exe::var::text::globals_scroll_menu;  // "globals.scroll_menu"
     if (!zero) goto at5975F5;
-    eax = 0xCE3A0Cu;
+    eax = game::exe::var::strings::empty;
 at5975F5:
     push(c, eax);
     ecx = esp + 0x34;
-    enter(c, esp, 0x41E870u, 0x5975FFu);  // NativeString_Assign
-    { const u8 left = memory<u8>(0xF88A30u), right = 0, result = u8(left - right); zero = result == 0; }
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xF0F);  // NativeString_Assign
+    { const u8 left = memory<u8>(game::exe::var::data::gamepadPresent), right = 0, result = u8(left - right); zero = result == 0; }
     memory<u32>(esp + 0x8C) = 0x10u;
-    push(c, 0xCEB3A8u);  // "globals.back"
+    push(c, game::exe::var::text::globals_back);  // "globals.back"
     ecx = esp + 0x24;
     if (zero) goto at597705;
-    enter(c, esp, 0x41E870u, 0x597625u);  // NativeString_Assign
-    push(c, 0xCEB394u);  // "globals.navigate"
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xF35);  // NativeString_Assign
+    push(c, game::exe::var::text::globals_navigate);  // "globals.navigate"
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x90) = u8(0x11u);
-    enter(c, esp, 0x41E870u, 0x59763Bu);  // NativeString_Assign
-    push(c, 0xCEFD9Cu);  // "FE.zoom"
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xF4B);  // NativeString_Assign
+    push(c, game::exe::var::text::FE_zoom);  // "FE.zoom"
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x90) = u8(0x12u);
-    enter(c, esp, 0x41E870u, 0x597651u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xF61);  // NativeString_Assign
     setLow(ebx, 0x13u);
-    push(c, 0xCEB3ECu);  // "globals.select"
+    push(c, game::exe::var::text::globals_select);  // "globals.select"
     ecx = esp + 0x44;
     memory<u8>(esp + 0x90) = u8(u8(ebx));
-    enter(c, esp, 0x41E870u, 0x597668u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xF78);  // NativeString_Assign
     ecx = memory<u32>(esp + 0x18);
     push(c, 2);
     edx = esp + 0x24;
     push(c, edx);
-    push(c, 0xFFFFFFA3u);
+    push(c, u32(-93));
     push(c, 1);
     eax = esp + 0x40;
     push(c, eax);
@@ -1133,7 +1133,7 @@ at5975F5:
     push(c, 1);
     edx = esp + 0x44;
     push(c, edx);
-    push(c, 0xFFFFFFB3u);
+    push(c, u32(-77));
     push(c, 1);
     eax = esp + 0x60;
     push(c, eax);
@@ -1141,10 +1141,10 @@ at5975F5:
     push(c, 0);
     ecx = esp + 0x74;
     push(c, ecx);
-    ecx = memory<u32>(0xE1930Cu);
-    push(c, 0xFFFFFFA2u);
+    ecx = memory<u32>(game::exe::var::helpBar);
+    push(c, u32(-94));
     memory<u8>(esp + 0xC8) = u8(0x14u);
-    enter(c, esp, 0x54B530u, 0x5976ABu);  // MainMenuCommandBar_Rebuild
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_Rebuild, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xFBB);  // MainMenuCommandBar_Rebuild
     eax = memory<u32>(esp + 0x44);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u8>(esp + 0x8C) = u8(u8(ebx));
@@ -1154,9 +1154,9 @@ at5975F5:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x5976CAu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xFDA);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5976D1u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xFE1);  // SizedStoragePool_ReturnBlock
 at5976D1:
     ecx = memory<u32>(esp + 0x3C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -1167,32 +1167,32 @@ at5976D1:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5976F1u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1001);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5976F8u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1008);  // SizedStoragePool_ReturnBlock
 at5976F8:
     memory<u8>(esp + 0x8C) = u8(0x11u);
     goto at5977E5;
 at597705:
-    enter(c, esp, 0x41E870u, 0x59770Au);  // NativeString_Assign
-    push(c, 0xCEB394u);  // "globals.navigate"
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x101A);  // NativeString_Assign
+    push(c, game::exe::var::text::globals_navigate);  // "globals.navigate"
     ecx = esp + 0x2C;
     memory<u8>(esp + 0x90) = u8(0x15u);
-    enter(c, esp, 0x41E870u, 0x597720u);  // NativeString_Assign
-    push(c, 0xCE3A0Cu);
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1030);  // NativeString_Assign
+    push(c, game::exe::var::strings::empty);
     ecx = esp + 0x3C;
     memory<u8>(esp + 0x90) = u8(0x16u);
-    enter(c, esp, 0x41E870u, 0x597736u);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1046);  // NativeString_Assign
     setLow(ebx, 0x17u);
-    push(c, 0xCEB3ECu);  // "globals.select"
+    push(c, game::exe::var::text::globals_select);  // "globals.select"
     ecx = esp + 0x44;
     memory<u8>(esp + 0x90) = u8(u8(ebx));
-    enter(c, esp, 0x41E870u, 0x59774Du);  // NativeString_Assign
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x105D);  // NativeString_Assign
     ecx = memory<u32>(esp + 0x18);
     push(c, 2);
     edx = esp + 0x24;
     push(c, edx);
-    push(c, 0xFFFFFFA3u);
+    push(c, u32(-93));
     push(c, 1);
     eax = esp + 0x40;
     push(c, eax);
@@ -1200,7 +1200,7 @@ at597705:
     push(c, 1);
     edx = esp + 0x44;
     push(c, edx);
-    push(c, 0xFFFFFFB3u);
+    push(c, u32(-77));
     push(c, 1);
     eax = esp + 0x60;
     push(c, eax);
@@ -1208,10 +1208,10 @@ at597705:
     push(c, 0);
     ecx = esp + 0x74;
     push(c, ecx);
-    ecx = memory<u32>(0xE1930Cu);
-    push(c, 0xFFFFFFA2u);
+    ecx = memory<u32>(game::exe::var::helpBar);
+    push(c, u32(-94));
     memory<u8>(esp + 0xC8) = u8(0x18u);
-    enter(c, esp, 0x54B530u, 0x597790u);  // MainMenuCommandBar_Rebuild
+    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_Rebuild, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x10A0);  // MainMenuCommandBar_Rebuild
     eax = memory<u32>(esp + 0x44);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u8>(esp + 0x8C) = u8(u8(ebx));
@@ -1221,9 +1221,9 @@ at597705:
     ecx += 1;
     push(c, ecx);
     push(c, eax);
-    enter(c, esp, 0x419CC0u, 0x5977AFu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x10BF);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5977B6u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x10C6);  // SizedStoragePool_ReturnBlock
 at5977B6:
     ecx = memory<u32>(esp + 0x3C);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -1234,9 +1234,9 @@ at5977B6:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5977D6u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x10E6);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5977DDu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x10ED);  // SizedStoragePool_ReturnBlock
 at5977DD:
     memory<u8>(esp + 0x8C) = u8(0x15u);
 at5977E5:
@@ -1247,9 +1247,9 @@ at5977E5:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5977FDu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x110D);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x597804u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1114);  // SizedStoragePool_ReturnBlock
 at597804:
     ecx = memory<u32>(esp + 0x24);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -1260,9 +1260,9 @@ at597804:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x597824u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1134);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x59782Bu);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x113B);  // SizedStoragePool_ReturnBlock
 at59782B:
     ecx = memory<u32>(esp + 0x34);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -1273,9 +1273,9 @@ at59782B:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x59784Eu);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x115E);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x597855u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x1165);  // SizedStoragePool_ReturnBlock
 at597855:
     ecx = memory<u32>(esp + 0x84);
     edi = pop(c);
@@ -1289,7 +1289,7 @@ at597855:
 }
 
 x32::Rep rows[] = {
-    {0x5966F0, "auto_menu", "MainMenuListboxListener_Current08", enter_5966F0},
+    {s32(game::exe::fn::hud::BSP_MainMenuListboxListener_Current08), "auto_menu", "MainMenuListboxListener_Current08", enter_5966F0},
 };
 const bool installed = install(rows);
 }  // namespace

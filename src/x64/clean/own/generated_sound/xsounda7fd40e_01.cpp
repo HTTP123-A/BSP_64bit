@@ -117,9 +117,9 @@ SoundSystem* SoundSystem_Construct_Provisional(SoundSystem* self) {
 }
 
 x32::Rep rows[] = {
-    {0xA7FD40, "auto_sound", "SoundListenerOwner_Construct_Provisional", GAME_MEMBER(SoundListenerOwner_Construct_Provisional)},
-    {0xA7FE00, "auto_sound", "SoundListenerOwner_Destroy", GAME_MEMBER(SoundListenerOwner_Destroy)},
-    {0xA81480, "auto_sound", "SoundSystem_Construct_Provisional", GAME_MEMBER(SoundSystem_Construct_Provisional)},
+    {EXE_ROW(fn::sound::BSP_SoundListenerOwner_Construct_Provisional), "auto_sound", "SoundListenerOwner_Construct_Provisional", GAME_MEMBER(SoundListenerOwner_Construct_Provisional)},
+    {EXE_ROW(fn::sound::BSP_SoundListenerOwner_Destroy), "auto_sound", "SoundListenerOwner_Destroy", GAME_MEMBER(SoundListenerOwner_Destroy)},
+    {EXE_ROW(fn::sound::BSP_SoundSystem_Construct_Provisional), "auto_sound", "SoundSystem_Construct_Provisional", GAME_MEMBER(SoundSystem_Construct_Provisional)},
 };
 extern "C" const x32::Fn k3a_00A7FD40 = GAME_MEMBER(SoundListenerOwner_Construct_Provisional); extern "C" void k3_00A7FD40(x32::Cpu& c) { k3a_00A7FD40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A81480 = GAME_MEMBER(SoundSystem_Construct_Provisional); extern "C" void k3_00A81480(x32::Cpu& c) { k3a_00A81480(c); }   // K3 direct target

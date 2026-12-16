@@ -12,7 +12,7 @@ void enter_6E0061(Cpu& c) {
     u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
     u32& esp = c.esp;
     esi = ecx;
-    enter(c, esp, 0x6DFFC0u, 0x6E0068u);  // UnitInstance_DetachFromMidWorldLists
+    enter(c, esp, game::exe::fn::ship::leaves, game::exe::fn::shared::fn_6E0061 + 0x7);  // UnitInstance_DetachFromMidWorldLists
     ecx = memory<u32>(esi + 0x30);
     eax = memory<u32>(ecx + 0xB8);
     ecx += 0xB4u;
@@ -26,14 +26,14 @@ at6E0080:
     c.esp = esp + 4; return;
 at6E008E:
     push(c, eax);
-    enter(c, esp, 0x4837D0u, 0x6E0094u);  // UnitList_EraseNode
+    enter(c, esp, game::exe::fn::list::erase, game::exe::fn::shared::fn_6E0061 + 0x33);  // UnitList_EraseNode
 at6E0094:
     esi = pop(c);
     c.esp = esp + 4; return;
 }
 
 x32::Rep rows[] = {
-    {0x6E0061, "auto_mixed", "sub_6E0061", enter_6E0061},
+    {s32(game::exe::fn::shared::fn_6E0061), "auto_mixed", "sub_6E0061", enter_6E0061},
 };
 const bool installed = install(rows);
 }  // namespace

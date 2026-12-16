@@ -161,10 +161,10 @@ struct HarnessEnv {
     // _CIsqrt, 0xBF7420 _ftol2) or a double on the stack (0xBFA7B0 ceil). The harness runs the REAL exe CRT in Unicorn
     // on the exe side and computes these natively on the C++ side (ULP / relative threshold); the game calls the exe CRT.
     static bool crt_native(u32 target, double in, const u32* args, int n, CallRet& r) {
-        if (target == 0xBFA910) { r.st0 = std::log(in); return true; }
-        if (target == 0xBF7030) { r.st0 = std::sqrt(in); return true; }
-        if (target == 0xBF7420) { r.eax = (u32)ftol2(in); return true; }
-        if (target == 0xBFA7B0 && n == 2) {
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bfa910) { r.st0 = std::log(in); return true; }
+        if (target == ::game::exe::fn::libcrt::sqrt) { r.st0 = std::sqrt(in); return true; }
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bf7420) { r.eax = (u32)ftol2(in); return true; }
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bfa7b0 && n == 2) {
             const uint64_t b = (uint64_t)args[0] | ((uint64_t)args[1] << 32);
             double v;
             std::memcpy(&v, &b, 8);
@@ -437,14 +437,14 @@ template <class E>
 inline u32 vfn(E& e, u32 obj, u32 off) { return e.r32(e.r32(obj) + off); }
 
 // _invalid_parameter_noinfo (checked iterators): never returns in the game; called through the exe like the original.
-constexpr u32 kInvalidParam = 0xBF6713;
+constexpr u32 kInvalidParam = ::game::exe::fn::crt::invalidParameter;
 template <class E>
 inline void invalid_param(E& e) { call_v(e, kInvalidParam, 0, {}); }
 
 // CRT memcpy (0xBF7680) / memset (0xBF79F0), cdecl. In the game (Game32Env, x86 only) the copy is done here with
 // std::memmove / std::memset on the real pointers (the CRT memcpy of the exe is a memmove too). In the harness the
 // copy goes through the hook as a logged child (exe side = stub with the same effect), so dst/src/n are compared.
-constexpr u32 kMemcpy = 0xBF7680, kMemset = 0xBF79F0;
+constexpr u32 kMemcpy = ::game::exe::fn::other::memcpy, kMemset = ::game::exe::fn::other::memset;
 inline void crt_memcpy(HarnessEnv& e, u32 dst, u32 src, u32 n) { call_v(e, kMemcpy, 0, {dst, src, n}); }
 inline void crt_memset(HarnessEnv& e, u32 dst, u32 v, u32 n) { call_v(e, kMemset, 0, {dst, v, n}); }
 #if defined(_M_IX86)

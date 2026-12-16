@@ -5,11 +5,11 @@
 #include "xships8485f0e_types.h"
 
 namespace game::xships8485f0e {
-constexpr u32 kTable_ShipyardStockRecord = 0xCF69A8;   // table of functions
+constexpr u32 kTable_ShipyardStockRecord = game::exe::var::rdata::rdata_CF69A8;   // table of functions
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline s32 function_8484A0(Word self, Word a1) { return callVia<s32>(k3_008484A0, 0x8484A0, self, {a1}); }
-inline s32 String_SplitQuoted(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_0094EDC0, 0x94EDC0, self, edx_, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline s32 function_8484A0(Word self, Word a1) { return callVia<s32>(k3_008484A0, game::exe::fn::ships::fn_8484A0, self, {a1}); }
+inline s32 String_SplitQuoted(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_0094EDC0, game::exe::fn::other::BSP_String_SplitQuoted, self, edx_, {a1}); }
 }
 }

@@ -24,7 +24,7 @@ void HpEventSubscription_Destruct(HpEventSubscription* self) {
 }
 
 x32::Rep rows[] = {
-    {0x97D430, "auto_script", "HpEventSubscription_Destruct", GAME_MEMBER(HpEventSubscription_Destruct)},
+    {EXE_ROW(fn::script::HpEventSubscription_Destruct), "auto_script", "HpEventSubscription_Destruct", GAME_MEMBER(HpEventSubscription_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -28,14 +28,14 @@ void MissionLoad_ResolveTableRefByNumberKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
             yes = false;
         }
         else {
-            yes = exe::stricmp(characters, 0xcf828c) == 0;
+            yes = exe::stricmp(characters, s32(game::exe::var::rdata::rdata_CF828C)) == 0;
         }
         string4.destroy();
         auto* characters2 = string.characters.get();
         const s32 value2 = yes + 1;
         s32 length2 = string.length;
         if (characters2 && length2 != 0) {
-            const s32 strcspn = exe::strcspn(characters2 + 1, 0xcf100c);
+            const s32 strcspn = exe::strcspn(characters2 + 1, s32(game::exe::var::rdata::rdata_CF100C));
             length2 = string.length;
             const s32 value3 = strcspn + 1;
             if (value3 != length2 && value3 != -1) length2 = value3;
@@ -51,7 +51,7 @@ void MissionLoad_ResolveTableRefByNumberKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
         }
         else {
             auto* characters3 = string2.characters.get();
-            if (!characters3) characters3 = pointer<char>(0xE198FC);
+            if (!characters3) characters3 = pointer<char>(game::exe::var::data::data_E198FC);
             exe::LuaObject_Assign(&luaObject, exe::LuaObject_GetByIndex(&luaObject, &luaObject3, s32(exe::function_BFA66C(characters3))));
             luaObject6 = &luaObject3;
         }
@@ -66,7 +66,7 @@ void MissionLoad_ResolveTableRefByNumberKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
 }
 
 x32::Rep rows[] = {
-    {0x6AE400, "auto_mission", "MissionLoad_ResolveTableRefByNumberKey", GAME_STDCALL(MissionLoad_ResolveTableRefByNumberKey)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_ResolveTableRefByNumberKey), "auto_mission", "MissionLoad_ResolveTableRefByNumberKey", GAME_STDCALL(MissionLoad_ResolveTableRefByNumberKey)},
 };
 const bool installed = install(rows);
 }  // namespace

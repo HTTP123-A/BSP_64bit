@@ -413,10 +413,10 @@ void HudFormationScreen_UpdateOrderLabels(HudFormationScreen* self, float x1) {
                     }
                 }
                 else if (self->field_14C.field_20 == 4 && callVirtual<bool>(self->field_DC.get(), 14)) {
-                    exe::NativeString_Assign(&string2, 0xce3a0c);
+                    exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
                     exe::NativeString_Assign(&math3, kText_ingame_formation_areyousure);
                     String string{};
-                    exe::NativeString_Assign(&string, 0xce3a0c);
+                    exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
                     auto* singleton8 = exe::MenuPromptScreen_GetSingleton(0);
                     exe::MenuPromptScreen_Raise(singleton8, 2, &math3, 1, kFunction_HudFormationScreen_OnMoveToMarkerConfirm, 0, &string2, 0, 0, string.length, string.characters, 1);
                     exe::NativeString_DestroyStorage(&math3);
@@ -521,7 +521,7 @@ void HudFormationScreen_UpdateOrderLabels(HudFormationScreen* self, float x1) {
 }
 
 x32::Rep rows[] = {
-    {0x536A90, "auto_ai", "HudFormationScreen_UpdateOrderLabels", GAME_MEMBER(HudFormationScreen_UpdateOrderLabels)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_UpdateOrderLabels), "auto_ai", "HudFormationScreen_UpdateOrderLabels", GAME_MEMBER(HudFormationScreen_UpdateOrderLabels)},
 };
 const bool installed = install(rows);
 }  // namespace

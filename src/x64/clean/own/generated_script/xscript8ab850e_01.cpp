@@ -11,7 +11,7 @@ Session* LuaBinding_SetRoleAvailable(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_SetRoleAvailable_failed));
     string.destroy();
     if (!(g_F8817C & 1)) {
-        global<u32>(0xF8817C) |= 1;
+        global<u32>(game::exe::var::data::data_F8817C) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88178 = 0;
@@ -74,7 +74,7 @@ Session* LuaBinding_FailureRepairEnable(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_FailureRepairEnable_failed));
     string.destroy();
     if (!(g_F881FC & 1)) {
-        global<u32>(0xF881FC) |= 1;
+        global<u32>(game::exe::var::data::data_F881FC) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F881F8 = 0;
@@ -105,9 +105,9 @@ Session* LuaBinding_FailureRepairEnable(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8AB850, "auto_script", "LuaBinding_SetRoleAvailable", GAME_MEMBER(LuaBinding_SetRoleAvailable)},
-    {0x8AC9D0, "auto_script", "LuaBinding_Save", GAME_STDCALL(LuaBinding_Save)},
-    {0x8AD540, "auto_script", "LuaBinding_FailureRepairEnable", GAME_MEMBER(LuaBinding_FailureRepairEnable)},
+    {EXE_ROW(fn::script::LuaBinding_SetRoleAvailable), "auto_script", "LuaBinding_SetRoleAvailable", GAME_MEMBER(LuaBinding_SetRoleAvailable)},
+    {EXE_ROW(fn::script::LuaBinding_Save), "auto_script", "LuaBinding_Save", GAME_STDCALL(LuaBinding_Save)},
+    {EXE_ROW(fn::script::LuaBinding_FailureRepairEnable), "auto_script", "LuaBinding_FailureRepairEnable", GAME_MEMBER(LuaBinding_FailureRepairEnable)},
 };
 const bool installed = install(rows);
 }  // namespace

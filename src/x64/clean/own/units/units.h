@@ -3,7 +3,9 @@
 #include "../shared/vectors.h"
 #include "../shared/containers.h"
 #include "unit_calls.h"
+#include "../exe/addresses.h"
 
+namespace units { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace units {
 using namespace game;
 
@@ -105,18 +107,18 @@ struct Game {
 };
 AT(Game, players, 0x18CC); AT(Game, localPlayer, 0x18EC); AT(Game, chosenClasses, 0x18F0); AT(Game, world, 0x19CC); AT(Game, effectRoot, 0x19EC); AT(Game, sessionMode, 0x1FE4);
 AT(Game, scoring, 0x21A0); AT(Game, sounds, 0x21D0);
-inline Game* theGame() { return global<Ref<Game>>(calls::kGame).get(); }
+inline Game* theGame() { return global<Ref<Game>>(exe::var::theGame).get(); }
 
 // ---- things done in many places
-inline void refresh(Entity* entity) { if (!entity->poseIsFresh) call(calls::kRefreshPose, entity); }
+inline void refresh(Entity* entity) { if (!entity->poseIsFresh) call(exe::fn::entity::refreshWorld, entity); }
 inline Vec3 placeOf(Entity* entity) { refresh(entity); return entity->world.place.v; }
-inline void leaveWorld(Entity* entity, Cause cause) { call(calls::kLeaveWorld, entity, {cause}); }
-inline UnitClass* classOf(s32 number) { return callRegisters<UnitClass*>(calls::kClassByNumber, number, 1); }          // loads it if it is new
+inline void leaveWorld(Entity* entity, Cause cause) { call(exe::fn::entity::remove, entity, {cause}); }
+inline UnitClass* classOf(s32 number) { return callRegisters<UnitClass*>(exe::fn::mission::unitClass, number, 1); }          // loads it if it is new
 void explode(Entity* unit, UnitClass* type);                                // picture and sound
 Counted<Effect> startSmoke(EffectClass* type, const Entity* at, Vec3 local);
 void stopEffects(Array<Counted<Effect>>& effects);
 template <class T> T* create(u32 bytes, u32 constructor, Word argument) {
-    void* memory = call<void*>(calls::kNew, 0, {bytes});
+    void* memory = call<void*>(exe::fn::memory::takeBytes, 0, {bytes});
     return memory ? call<T*>(constructor, std::memset(memory, 0, bytes), {argument}) : nullptr;
 }
 

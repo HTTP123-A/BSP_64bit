@@ -213,18 +213,18 @@ void StringMap_DestroyBuckets(StringMap* self) {
 }
 
 x32::Rep rows[] = {
-    {0x7262A0, "auto_scene", "function_7262A0", GAME_MEMBER(function_7262A0)},
-    {0x726490, "auto_scene", "function_726490", GAME_MEMBER(function_726490)},
-    {0x726670, "auto_scene", "function_726670", GAME_MEMBER(function_726670)},
-    {0x7268D0, "auto_scene", "GeomMeshResourceItem_Construct", GAME_MEMBER(GeomMeshResourceItem_Construct)},
-    {0x726C80, "auto_scene", "function_726C80", GAME_MEMBER(function_726C80)},
-    {0x726D80, "auto_scene", "GeomMeshElementVector_Reserve", GAME_MEMBER(GeomMeshElementVector_Reserve)},
-    {0x7271B0, "auto_scene", "function_7271B0", GAME_MEMBER(function_7271B0)},
-    {0x728340, "auto_scene", "SceneNode_ClearFlagsRecursive", GAME_MEMBER(SceneNode_ClearFlagsRecursive)},
-    {0x72A090, "auto_scene", "Entity_GetDestroyedProperty", GAME_MEMBER(Entity_GetDestroyedProperty)},
-    {0x735990, "auto_scene", "Vt00CFE9F4_ScalarDeletingDestruct", GAME_MEMBER(Vt00CFE9F4_ScalarDeletingDestruct)},
-    {0x737CE0, "auto_scene", "StringMapNode_DestroyPayloads", GAME_MEMBER(StringMapNode_DestroyPayloads)},
-    {0x73C330, "auto_scene", "StringMap_DestroyBuckets", GAME_MEMBER(StringMap_DestroyBuckets)},
+    {EXE_ROW(fn::scene::fn_7262A0), "auto_scene", "function_7262A0", GAME_MEMBER(function_7262A0)},
+    {EXE_ROW(fn::scene::fn_726490), "auto_scene", "function_726490", GAME_MEMBER(function_726490)},
+    {EXE_ROW(fn::scene::fn_726670), "auto_scene", "function_726670", GAME_MEMBER(function_726670)},
+    {EXE_ROW(fn::scene::GeomMeshResourceItem_Construct), "auto_scene", "GeomMeshResourceItem_Construct", GAME_MEMBER(GeomMeshResourceItem_Construct)},
+    {EXE_ROW(fn::scene::fn_726C80), "auto_scene", "function_726C80", GAME_MEMBER(function_726C80)},
+    {EXE_ROW(fn::models::BSP_GeomMeshElementVector_Reserve), "auto_scene", "GeomMeshElementVector_Reserve", GAME_MEMBER(GeomMeshElementVector_Reserve)},
+    {EXE_ROW(fn::scene::function_7271B0), "auto_scene", "function_7271B0", GAME_MEMBER(function_7271B0)},
+    {EXE_ROW(fn::node::clearFlags), "auto_scene", "SceneNode_ClearFlagsRecursive", GAME_MEMBER(SceneNode_ClearFlagsRecursive)},
+    {EXE_ROW(fn::scene::Entity_GetDestroyedProperty), "auto_scene", "Entity_GetDestroyedProperty", GAME_MEMBER(Entity_GetDestroyedProperty)},
+    {EXE_ROW(fn::scene::Vt00CFE9F4_ScalarDeletingDestruct), "auto_scene", "Vt00CFE9F4_ScalarDeletingDestruct", GAME_MEMBER(Vt00CFE9F4_ScalarDeletingDestruct)},
+    {EXE_ROW(fn::weapons::BSP_StringMapNode_DestroyPayloads), "auto_scene", "StringMapNode_DestroyPayloads", GAME_MEMBER(StringMapNode_DestroyPayloads)},
+    {EXE_ROW(fn::scene::StringMap_DestroyBuckets), "auto_scene", "StringMap_DestroyBuckets", GAME_MEMBER(StringMap_DestroyBuckets)},
 };
 extern "C" const x32::Fn k3a_007262A0 = GAME_MEMBER(function_7262A0); extern "C" void k3_007262A0(x32::Cpu& c) { k3a_007262A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00726490 = GAME_MEMBER(function_726490); extern "C" void k3_00726490(x32::Cpu& c) { k3a_00726490(c); }   // K3 direct target

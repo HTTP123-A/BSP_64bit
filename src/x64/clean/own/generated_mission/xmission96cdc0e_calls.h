@@ -5,37 +5,37 @@
 #include "xmission96cdc0e_types.h"
 
 namespace game::xmission96cdc0e {
-constexpr u32 kTable_KillSubscription = 0xD1AF88;   // table of functions
-constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
-constexpr u32 kTable_out_of_range_std = 0xD6926C;   // table of functions
-constexpr u32 kText_callback = 0xCE49C0;   // "callback"
-constexpr u32 kText_command = 0xD186C4;   // "command"
-constexpr u32 kText_entity = 0xCE5818;   // "entity"
-constexpr u32 kText_invalid_map_set_T_iterator = 0xCE44E0;   // "invalid map/set<T> iterator"
-constexpr u32 kText_status = 0xCFE998;   // "status"
-constexpr u32 kText_target = 0xCFD964;   // "target"
-constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
+constexpr u32 kTable_KillSubscription = game::exe::var::rdata::subscriptionVtable;   // table of functions
+constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
+constexpr u32 kTable_out_of_range_std = game::exe::var::rdata::logicErrorVtable;   // table of functions
+constexpr u32 kText_callback = game::exe::var::text::callback;   // "callback"
+constexpr u32 kText_command = game::exe::var::text::command;   // "command"
+constexpr u32 kText_entity = game::exe::var::text::entity;   // "entity"
+constexpr u32 kText_invalid_map_set_T_iterator = game::exe::var::text::invalid_map_set_T_iterator;   // "invalid map/set<T> iterator"
+constexpr u32 kText_status = game::exe::var::text::status;   // "status"
+constexpr u32 kText_target = game::exe::var::text::target;   // "target"
+constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 namespace exe {
-inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
-inline Object_5* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_5*>(k3_00411700, 0x411700, self, {a1}); }
-inline s32 function_49A230(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x49A230, self, {a1, a2, a3, a4, a5}); }
-inline Object_5* function_966870(Word self) { return call<Object_5*>(0x966870, self); }
-inline Object_5* function_966890(Word self) { return call<Object_5*>(0x966890, self); }
-inline s32 function_9668C0(Word self, Word a1) { return call<s32>(0x9668C0, self, {a1}); }
-inline s32 function_9669E0(Word self) { return call<s32>(0x9669E0, self); }
-inline s32 function_969F60(Word self, Word a1) { return call<s32>(0x969F60, self, {a1}); }
-inline Object_17* function_96B510(Word a1, Word a2, Word a3) { return call<Object_17*>(0x96B510, 0, {a1, a2, a3}); }
-inline s32 function_96BEB0(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0096BEB0, 0x96BEB0, 0, {a1, a2, a3, a4, a5}); }
-inline s32 function_96C630(Word self, Word a1, Word a2) { return callVia<s32>(k3_0096C630, 0x96C630, self, {a1, a2}); }
-inline s32 function_96F960(Word self, Word a1) { return call<s32>(0x96F960, self, {a1}); }
-inline s32 function_970EA0(Word self, Word a1) { return callVia<s32>(k3_00970EA0, 0x970EA0, self, {a1}); }
-inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x970FF0, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x9721C0, self, edx_, {a1, a2}); }
-inline Object_21* function_973210(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_21*>(0x973210, self, {a1, a2, a3, a4}); }
-inline s32 function_9735D0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x9735D0, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_973940(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x973940, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_978EF0(Word self, Word a1) { return call<s32>(0x978EF0, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
+inline Object_5* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_5*>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
+inline s32 function_49A230(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_49A230, self, {a1, a2, a3, a4, a5}); }
+inline Object_5* function_966870(Word self) { return callVia<Object_5*>(k3_00966870, game::exe::fn::other::fn_966870, self); }
+inline Object_5* function_966890(Word self) { return callVia<Object_5*>(k3_00966890, game::exe::fn::other::fn_966890, self); }
+inline s32 function_9668C0(Word self, Word a1) { return callVia<s32>(k3_009668C0, game::exe::fn::other::fn_9668C0, self, {a1}); }
+inline s32 function_9669E0(Word self) { return callVia<s32>(k3_009669E0, game::exe::fn::other::fn_9669E0, self); }
+inline s32 function_969F60(Word self, Word a1) { return callVia<s32>(k3_00969F60, game::exe::fn::other::fn_969F60, self, {a1}); }
+inline Object_17* function_96B510(Word a1, Word a2, Word a3) { return callVia<Object_17*>(k3_0096B510, game::exe::fn::mission::fn_96B510, 0, {a1, a2, a3}); }
+inline s32 function_96BEB0(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0096BEB0, game::exe::fn::mission::TreeIterator_AddDistance, 0, {a1, a2, a3, a4, a5}); }
+inline s32 function_96C630(Word self, Word a1, Word a2) { return callVia<s32>(k3_0096C630, game::exe::fn::mission::fn_96C630, self, {a1, a2}); }
+inline s32 function_96F960(Word self, Word a1) { return callVia<s32>(k3_0096F960, game::exe::fn::other::fn_96F960, self, {a1}); }
+inline s32 function_970EA0(Word self, Word a1) { return callVia<s32>(k3_00970EA0, game::exe::fn::mission::fn_970EA0, self, {a1}); }
+inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
+inline Object_21* function_973210(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_21*>(game::exe::fn::other::fn_973210, self, {a1, a2, a3, a4}); }
+inline s32 function_9735D0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_009735D0, game::exe::fn::other::fn_9735D0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_973940(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_973940, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_978EF0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_978EF0, self, {a1}); }
 }
 }

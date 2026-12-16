@@ -34,7 +34,7 @@ FishSchoolParams* FishSchoolParams_Assign(FishSchoolParams* self, Object_3* obje
 }
 
 x32::Rep rows[] = {
-    {0x708C60, "auto_scene", "FishSchoolParams_Assign", GAME_MEMBER(FishSchoolParams_Assign)},
+    {EXE_ROW(fn::other::BSP_FishSchoolParams_Assign), "auto_scene", "FishSchoolParams_Assign", GAME_MEMBER(FishSchoolParams_Assign)},
 };
 extern "C" const x32::Fn k3a_00708C60 = GAME_MEMBER(FishSchoolParams_Assign); extern "C" void k3_00708C60(x32::Cpu& c) { k3a_00708C60(c); }   // K3 direct target
 const bool installed = install(rows);

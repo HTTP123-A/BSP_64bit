@@ -180,8 +180,8 @@ void HudFormationScreen_Destruct(HudFormationScreen* self) {
 }
 
 x32::Rep rows[] = {
-    {0x536800, "auto_ai", "HudFormationScreen_Exit", GAME_MEMBER(HudFormationScreen_Exit)},
-    {0x538A80, "auto_ai", "HudFormationScreen_Destruct", GAME_MEMBER(HudFormationScreen_Destruct)},
+    {EXE_ROW(fn::ai::HudFormationScreen_Exit), "auto_ai", "HudFormationScreen_Exit", GAME_MEMBER(HudFormationScreen_Exit)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_Destruct), "auto_ai", "HudFormationScreen_Destruct", GAME_MEMBER(HudFormationScreen_Destruct)},
 };
 const bool installed = install(rows);
 }  // namespace

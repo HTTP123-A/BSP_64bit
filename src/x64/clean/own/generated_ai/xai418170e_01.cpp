@@ -65,7 +65,7 @@ void function_A330F0() {
     Logic_error_std& logic_error_std = logic_error_std_.part;
     exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
     logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, 0xd83f98);
+    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
 }
 
@@ -95,7 +95,7 @@ void function_A331D0(Object_4* self, u32, s32 arg2, u32 arg3, Object_5* object) 
         const s32 value4 = (self->field_8 - value_42) / 12;
         value3 = value4;
     }
-    if (u32(0x15555555 - value3) < arg3) exe::function_A330F0();
+    if (u32(s32(maxItems(12)) - value3) < arg3) exe::function_A330F0();
     s32 value5{};
     if (value_42 == 0) {
         value5 = 0;
@@ -125,7 +125,7 @@ void function_A331D0(Object_4* self, u32, s32 arg2, u32 arg3, Object_5* object) 
         return;
     }
     const s32 value12 = value >> 1;
-    auto* bad_alloc_std = u32(0x15555555 - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
+    auto* bad_alloc_std = u32(s32(maxItems(12)) - value12) >= value ? pointer<Bad_alloc_std>(s32(value) + value12) : nullptr;
     s32 value13{};
     if (value_42 == 0) {
         value13 = 0;
@@ -182,18 +182,18 @@ float RandomThreads_NormalSample(RandomThreads* self, float x1, float x2) {
 }
 
 x32::Rep rows[] = {
-    {0x418170, "auto_ai", "function_418170", GAME_MEMBER(function_418170)},
-    {0x42A830, "auto_ai", "CameraMover_DestructBase", GAME_MEMBER(CameraMover_DestructBase)},
-    {0x42A920, "auto_ai", "CameraMover_SetCameraNode", GAME_MEMBER(CameraMover_SetCameraNode)},
-    {0x42A940, "auto_ai", "Camera_SetShakeMax", GAME_MEMBER(Camera_SetShakeMax)},
-    {0x42A970, "auto_ai", "Camera_SetShakeBase", GAME_MEMBER(Camera_SetShakeBase)},
-    {0xA33020, "auto_ai", "Unknown_VtD232C4_Destruct", GAME_MEMBER(Unknown_VtD232C4_Destruct)},
-    {0xA330F0, "auto_ai", "function_A330F0", GAME_STDCALL(function_A330F0)},
-    {0xA331D0, "auto_ai", "function_A331D0", GAME_MEMBER(function_A331D0)},
-    {0xA37130, "auto_ai", "Unknown_VtD232C4_Construct", GAME_MEMBER(Unknown_VtD232C4_Construct)},
-    {0xA371A0, "auto_ai", "Ai_ActiveModeTuning", GAME_STDCALL(Ai_ActiveModeTuning)},
-    {0xA371C0, "auto_ai", "AiGlobals_Reload", GAME_MEMBER(AiGlobals_Reload)},
-    {0xBD2F90, "auto_ai", "RandomThreads_NormalSample", GAME_MEMBER(RandomThreads_NormalSample)},
+    {EXE_ROW(fn::camera_and_input::fn_418170), "auto_ai", "function_418170", GAME_MEMBER(function_418170)},
+    {EXE_ROW(fn::camera::BSP_CameraMover_DestructBase), "auto_ai", "CameraMover_DestructBase", GAME_MEMBER(CameraMover_DestructBase)},
+    {EXE_ROW(fn::camera::BSP_CameraMover_SetCameraNode), "auto_ai", "CameraMover_SetCameraNode", GAME_MEMBER(CameraMover_SetCameraNode)},
+    {EXE_ROW(fn::camera::setShakeMax), "auto_ai", "Camera_SetShakeMax", GAME_MEMBER(Camera_SetShakeMax)},
+    {EXE_ROW(fn::camera::setShakeBase), "auto_ai", "Camera_SetShakeBase", GAME_MEMBER(Camera_SetShakeBase)},
+    {EXE_ROW(fn::ai::Unknown_VtD232C4_Destruct), "auto_ai", "Unknown_VtD232C4_Destruct", GAME_MEMBER(Unknown_VtD232C4_Destruct)},
+    {EXE_ROW(fn::AI::fn_A330F0), "auto_ai", "function_A330F0", GAME_STDCALL(function_A330F0)},
+    {EXE_ROW(fn::ai::function_A331D0), "auto_ai", "function_A331D0", GAME_MEMBER(function_A331D0)},
+    {EXE_ROW(fn::ai::Unknown_VtD232C4_Construct), "auto_ai", "Unknown_VtD232C4_Construct", GAME_MEMBER(Unknown_VtD232C4_Construct)},
+    {EXE_ROW(fn::ai::activeModeTuning), "auto_ai", "Ai_ActiveModeTuning", GAME_STDCALL(Ai_ActiveModeTuning)},
+    {EXE_ROW(fn::other::BSP_AiGlobals_Reload), "auto_ai", "AiGlobals_Reload", GAME_MEMBER(AiGlobals_Reload)},
+    {EXE_ROW(fn::random::bell), "auto_ai", "RandomThreads_NormalSample", GAME_MEMBER(RandomThreads_NormalSample)},
 };
 extern "C" const x32::Fn k3a_00418170 = GAME_MEMBER(function_418170); extern "C" void k3_00418170(x32::Cpu& c) { k3a_00418170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A330F0 = GAME_STDCALL(function_A330F0); extern "C" void k3_00A330F0(x32::Cpu& c) { k3a_00A330F0(c); }   // K3 direct target

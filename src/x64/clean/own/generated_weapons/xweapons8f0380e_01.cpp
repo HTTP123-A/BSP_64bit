@@ -15,7 +15,7 @@ void ReferencePayload_ResetOwnedPointer(ReferencePayload* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8F0380, "auto_weapons", "ReferencePayload_ResetOwnedPointer", GAME_MEMBER(ReferencePayload_ResetOwnedPointer)},
+    {EXE_ROW(fn::weapons::ReferencePayload_ResetOwnedPointer), "auto_weapons", "ReferencePayload_ResetOwnedPointer", GAME_MEMBER(ReferencePayload_ResetOwnedPointer)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -5,10 +5,10 @@
 #include "xscenecd82c0_lc3_types.h"
 
 namespace game::xscenecd82c0_lc3 {
-constexpr u32 kFunction_DestroyStaticNativeHierarchyPool = 0xCE0ED0;
+constexpr u32 kFunction_DestroyStaticNativeHierarchyPool = game::exe::fn::models::BSP_DestroyStaticNativeHierarchyPool;
 namespace exe {
-inline s32 NativeMaterialParameterPool_Construct(Word self) { return call<s32>(0xB18340, self); }
-inline s32 FallbackResourceType_InitializeDescriptor(Word self) { return callVia<s32>(k3_00B86A00, 0xB86A00, self); }
-inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline s32 NativeMaterialParameterPool_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_NativeMaterialParameterPool_Construct, self); }
+inline s32 FallbackResourceType_InitializeDescriptor(Word self) { return callVia<s32>(k3_00B86A00, game::exe::fn::script::BSP_FallbackResourceType_InitializeDescriptor, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

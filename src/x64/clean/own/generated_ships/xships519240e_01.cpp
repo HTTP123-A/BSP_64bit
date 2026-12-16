@@ -38,8 +38,8 @@ ShipCamera* ShipCamera_ConstructBase(ShipCamera* self) {
 void enter_519240(Cpu& c) { enterPrivate(c, 0, [&] { return ShipCamera_Destruct(incoming<ShipCamera*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {0x519240, "auto_ships", "ShipCamera_Destruct", enter_519240},
-    {0x519290, "auto_ships", "ShipCamera_ConstructBase", GAME_MEMBER(ShipCamera_ConstructBase)},
+    {s32(game::exe::fn::ships::BSP_ShipCamera_Destruct), "auto_ships", "ShipCamera_Destruct", enter_519240},
+    {EXE_ROW(fn::ships::BSP_ShipCamera_ConstructBase), "auto_ships", "ShipCamera_ConstructBase", GAME_MEMBER(ShipCamera_ConstructBase)},
 };
 extern "C" const x32::Fn k3a_00519290 = GAME_MEMBER(ShipCamera_ConstructBase); extern "C" void k3_00519290(x32::Cpu& c) { k3a_00519290(c); }   // K3 direct target
 const bool installed = install(rows);

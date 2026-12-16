@@ -66,12 +66,12 @@ void enter_70CB60(Cpu& c) { enterPrivate(c, 1, [&] { return function_70CB60(inco
 void enter_70CB70(Cpu& c) { enterPrivate(c, 1, [&] { return function_70CB70(incoming<FlakProjectile*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {0x70CB60, "auto_weapons", "function_70CB60", enter_70CB60},
-    {0x70CB70, "auto_weapons", "function_70CB70", enter_70CB70},
-    {0x71C1A0, "auto_weapons", "WeaponDirectorObserver_ForwardSlot8", enter_71C1A0},
-    {0x71C470, "auto_weapons", "Director_AttachTickSubnode", GAME_MEMBER(Director_AttachTickSubnode)},
-    {0x71D5F0, "auto_weapons", "function_71D5F0", GAME_MEMBER(function_71D5F0)},
-    {0x728180, "auto_weapons", "function_728180", GAME_MEMBER(function_728180)},
+    {s32(game::exe::fn::weapons::fn_70CB60), "auto_weapons", "function_70CB60", enter_70CB60},
+    {s32(game::exe::fn::weapons::fn_70CB70), "auto_weapons", "function_70CB70", enter_70CB70},
+    {s32(game::exe::fn::weapons::BSP_WeaponDirectorObserver_ForwardSlot8), "auto_weapons", "WeaponDirectorObserver_ForwardSlot8", enter_71C1A0},
+    {EXE_ROW(fn::weapons::Director_AttachTickSubnode), "auto_weapons", "Director_AttachTickSubnode", GAME_MEMBER(Director_AttachTickSubnode)},
+    {EXE_ROW(fn::weapons::function_71D5F0), "auto_weapons", "function_71D5F0", GAME_MEMBER(function_71D5F0)},
+    {EXE_ROW(fn::weapons::function_728180), "auto_weapons", "function_728180", GAME_MEMBER(function_728180)},
 };
 const bool installed = install(rows);
 }  // namespace

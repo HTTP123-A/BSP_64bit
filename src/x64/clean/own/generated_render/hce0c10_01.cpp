@@ -5,11 +5,11 @@ namespace game::hce0c10 {
 namespace {
 // CE0C10
 void NativeVertexFormat_DestroyTypeTokens() {
-    exe::destroyArray(0x108D5A8u, 12, 17, kFunction_PooledString_ReleaseStorage);
+    exe::destroyArray(game::exe::var::data::data_108D5A8, 12, 17, kFunction_PooledString_ReleaseStorage);
 }
 
 x32::Rep rows[] = {
-    {0xCE0C10, "auto_render", "NativeVertexFormat_DestroyTypeTokens", GAME_STDCALL(NativeVertexFormat_DestroyTypeTokens)},
+    {EXE_ROW(fn::render::BSP_NativeVertexFormat_DestroyTypeTokens), "auto_render", "NativeVertexFormat_DestroyTypeTokens", GAME_STDCALL(NativeVertexFormat_DestroyTypeTokens)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -15,7 +15,7 @@ void enter_5C6A70(Cpu& c) {
     const Fpu fpu{c};
     bool zero = false, less = false;
     push(c, 0xFFFFFFFFu);
-    push(c, 0xC72EBBu);
+    push(c, game::exe::fn::eh::BSP_MissionTree_ReadMissionFromLua);
     eax = memory<u32>(x32::g_fs);
     push(c, eax);
     memory<u32>(x32::g_fs) = esp;
@@ -34,12 +34,12 @@ void enter_5C6A70(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF16BCu;
+    memory<u32>(eax + 4) = game::exe::var::text::id;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x20) = esp;
-    enter(c, esp, edx, 0x5C6AC9u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x59);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
@@ -49,18 +49,18 @@ void enter_5C6A70(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE49B8u;  // "name"
+    memory<u32>(eax + 4) = game::exe::var::text::name;  // "name"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x20) = esp;
-    enter(c, esp, eax, 0x5C6AFDu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x8D);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
     memory<u32>(esp + 0x18) = esp;
     esp -= 8;
-    ebx = 0xCE3A0Cu;
+    ebx = game::exe::var::strings::empty;
     memory<u32>(eax + 4) = ebx;
     eax = esp;
     memory<u32>(eax) = 0;
@@ -70,12 +70,12 @@ void enter_5C6A70(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF16B0u;  // "contentID"
+    memory<u32>(eax + 4) = game::exe::var::text::contentID;  // "contentID"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C6B48u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xD8);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
@@ -90,12 +90,12 @@ void enter_5C6A70(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF16A4u;  // "helpline"
+    memory<u32>(eax + 4) = game::exe::var::text::helpline;  // "helpline"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C6B8Eu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x11E);
     esp -= 8;
     eax = esp;
     memory<u32>(esp + 0x18) = esp;
@@ -105,12 +105,12 @@ void enter_5C6A70(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE59C4u;  // "sceneFile"
+    memory<u32>(eax + 4) = game::exe::var::text::sceneFile;  // "sceneFile"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x20) = esp;
-    enter(c, esp, eax, 0x5C6BC2u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x152);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
@@ -125,12 +125,12 @@ void enter_5C6A70(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF1698u;  // "MovieName"
+    memory<u32>(eax + 4) = game::exe::var::text::MovieName;  // "MovieName"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C6C08u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x198);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 5;
@@ -140,12 +140,12 @@ void enter_5C6A70(Cpu& c) {
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF1690u;  // "date"
+    memory<u32>(eax + 4) = game::exe::var::text::date;  // "date"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x20) = esp;
-    enter(c, esp, eax, 0x5C6C3Du);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x1CD);
     eax = truncated(memory<float>(esp + 0x44));
     ecx = truncated(memory<float>(esp + 0x3C));
     edx = truncated(memory<float>(esp + 0x40));
@@ -155,13 +155,13 @@ void enter_5C6A70(Cpu& c) {
     eax = esp;
     memory<u32>(edi + 0x64) = edx;
     memory<u32>(eax) = 0;
-    ebp = 0xCF168Cu;  // "Pos"
+    ebp = game::exe::var::text::Pos;  // "Pos"
     memory<u32>(eax + 4) = ebp;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x14);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, eax, 0x5C6C78u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x208);
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     x0 = {};
     if (zero) goto at5C6CB1;
@@ -179,7 +179,7 @@ void enter_5C6A70(Cpu& c) {
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x20) = esp;
-    enter(c, esp, eax, 0x5C6CAFu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x23F);
     goto at5C6CC0;
 at5C6CB1:
     memory<u32>(edi + 0x6C) = x0.u[0];
@@ -187,41 +187,41 @@ at5C6CB1:
     memory<u32>(edi + 0x74) = x0.u[0];
 at5C6CC0:
     edx = memory<u32>(esi);
-    eax = 0xCF167Cu;  // "prerequisites"
+    eax = game::exe::var::text::prerequisites;  // "prerequisites"
     push(c, eax);
     eax = memory<u32>(edx + 0x14);
     ebp = 0;
     push(c, ebp);
     ecx = esi;
-    enter(c, esp, eax, 0x5C6CD2u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x262);
     if (u8(eax) == 0) goto at5C6CE8;
     ecx = edi + 0x78;
     push(c, ecx);
-    eax = 0xCF167Cu;  // "prerequisites"
+    eax = game::exe::var::text::prerequisites;  // "prerequisites"
     push(c, eax);
     push(c, ebp);
     ecx = esi;
-    enter(c, esp, 0x5C5860u, 0x5C6CE8u);  // MissionTree_ReadStringVector
+    enter(c, esp, game::exe::fn::script::BSP_MissionTree_ReadStringVector, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x278);  // MissionTree_ReadStringVector
 at5C6CE8:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = ebp;
-    memory<u32>(eax + 4) = 0xCF166Cu;  // "navalacademy"
+    memory<u32>(eax + 4) = game::exe::var::text::navalacademy;  // "navalacademy"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x14);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, eax, 0x5C6D03u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x293);
     if (u8(eax) == 0) goto at5C6D35;
     edx = memory<u32>(esi);
-    eax = 0xCF166Cu;  // "navalacademy"
+    eax = game::exe::var::text::navalacademy;  // "navalacademy"
     push(c, eax);
     ebp = 0;
     memory<u32>(esp + 0x18) = eax;
     eax = memory<u32>(edx + 0x14);
     push(c, ebp);
     ecx = esi;
-    enter(c, esp, eax, 0x5C6D1Du);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x2AD);
     if (u8(eax) == 0) goto at5C6D35;
     edx = memory<u32>(esp + 0x14);
     ecx = edi + 0x88;
@@ -229,7 +229,7 @@ at5C6CE8:
     push(c, edx);
     push(c, ebp);
     ecx = esi;
-    enter(c, esp, 0x5C4AD0u, 0x5C6D35u);  // MissionTree_ReadIntVector
+    enter(c, esp, game::exe::fn::script::BSP_MissionTree_ReadIntVector, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x2C5);  // MissionTree_ReadIntVector
 at5C6D35:
     esp -= 8;
     eax = esp;
@@ -241,12 +241,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = ebp;
-    memory<u32>(eax + 4) = 0xCEBAA4u;  // "description"
+    memory<u32>(eax + 4) = game::exe::var::text::description;  // "description"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x20) = esp;
-    enter(c, esp, eax, 0x5C6D66u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x2F6);
     memory<u32>(esp + 0x30) = ebp;
     memory<u32>(esp + 0x34) = ebp;
     esp -= 8;
@@ -258,23 +258,23 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = ebp;
-    memory<u32>(eax + 4) = 0xCE4994u;  // "picture"
+    memory<u32>(eax + 4) = game::exe::var::text::picture;  // "picture"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x1010) = ebp;
     memory<u32>(esp + 0x20) = esp;
-    enter(c, esp, eax, 0x5C6DA2u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x332);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = ebp;
-    ebp = 0xCE8B10u;  // "MultiPlayMapSizes"
+    ebp = game::exe::var::text::MultiPlayMapSizes;  // "MultiPlayMapSizes"
     memory<u32>(eax + 4) = ebp;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x14);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, eax, 0x5C6DBEu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x34E);
     if (u8(eax) == 0) goto at5C740F;
     esp -= 8;
     eax = esp;
@@ -284,7 +284,7 @@ at5C6D35:
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, eax, 0x5C6DE1u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x371);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -304,12 +304,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A20u;  // "Competitive_nw"
+    memory<u32>(eax + 4) = game::exe::var::text::Competitive_nw;  // "Competitive_nw"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C6E43u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x3D3);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -329,12 +329,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A10u;  // "Competitive_se"
+    memory<u32>(eax + 4) = game::exe::var::text::Competitive_se;  // "Competitive_se"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C6EA5u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x435);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -354,12 +354,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A68u;  // "Duel_nw"
+    memory<u32>(eax + 4) = game::exe::var::text::Duel_nw;  // "Duel_nw"
     eax = memory<u32>(esi);
     memory<u32>(esp + 0x28) = esp;
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x5C6F07u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x497);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -379,12 +379,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A60u;  // "Duel_se"
+    memory<u32>(eax + 4) = game::exe::var::text::Duel_se;  // "Duel_se"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C6F69u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x4F9);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -404,12 +404,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A54u;  // "Escort_nw"
+    memory<u32>(eax + 4) = game::exe::var::text::Escort_nw;  // "Escort_nw"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C6FCBu);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x55B);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -429,12 +429,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A48u;  // "Escort_se"
+    memory<u32>(eax + 4) = game::exe::var::text::Escort_se;  // "Escort_se"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C702Du);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x5BD);
     x0 = {};
     memory<u32>(esp + 0x18) = x0.u[0];
     memory<u32>(esp + 0x1C) = x0.u[0];
@@ -454,12 +454,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8AFCu;  // "IslandCapture1v1_nw"
+    memory<u32>(eax + 4) = game::exe::var::text::IslandCapture1v1_nw;  // "IslandCapture1v1_nw"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C708Fu);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x61F);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -479,12 +479,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8AE8u;  // "IslandCapture1v1_se"
+    memory<u32>(eax + 4) = game::exe::var::text::IslandCapture1v1_se;  // "IslandCapture1v1_se"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C70F1u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x681);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -504,12 +504,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8AD4u;  // "IslandCapture2v2_nw"
+    memory<u32>(eax + 4) = game::exe::var::text::IslandCapture2v2_nw;  // "IslandCapture2v2_nw"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C7153u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x6E3);
     x0 = {};
     esp -= 8;
     eax = esp;
@@ -529,12 +529,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8AC0u;  // "IslandCapture2v2_se"
+    memory<u32>(eax + 4) = game::exe::var::text::IslandCapture2v2_se;  // "IslandCapture2v2_se"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C71B5u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x745);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -554,12 +554,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8AACu;  // "IslandCapture3v3_nw"
+    memory<u32>(eax + 4) = game::exe::var::text::IslandCapture3v3_nw;  // "IslandCapture3v3_nw"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C7217u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x7A7);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -579,12 +579,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A98u;  // "IslandCapture3v3_se"
+    memory<u32>(eax + 4) = game::exe::var::text::IslandCapture3v3_se;  // "IslandCapture3v3_se"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C7279u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x809);
     x0 = {};
     esp -= 8;
     eax = esp;
@@ -604,12 +604,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A84u;  // "IslandCapture4v4_nw"
+    memory<u32>(eax + 4) = game::exe::var::text::IslandCapture4v4_nw;  // "IslandCapture4v4_nw"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C72DBu);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x86B);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -629,12 +629,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A70u;  // "IslandCapture4v4_se"
+    memory<u32>(eax + 4) = game::exe::var::text::IslandCapture4v4_se;  // "IslandCapture4v4_se"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C733Du);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x8CD);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -654,12 +654,12 @@ at5C6D35:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A3Cu;  // "Siege_nw"
+    memory<u32>(eax + 4) = game::exe::var::text::Siege_nw;  // "Siege_nw"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, edx, 0x5C739Fu);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x92F);
     x0 = {};
     esp -= 8;
     memory<u32>(esp + 0x20) = x0.u[0];
@@ -680,20 +680,20 @@ at5C6D35:
     eax = esp;
     memory<u32>(esp + 0x28) = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE8A30u;  // "Siege_se"
+    memory<u32>(eax + 4) = game::exe::var::text::Siege_se;  // "Siege_se"
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0xC);
     ecx = esi;
-    enter(c, esp, edx, 0x5C7401u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x991);
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 8);
     ecx = esi;
-    enter(c, esp, edx, 0x5C740Au);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x99A);
     goto at5C75A2;
 at5C740F:
-    { const u32 bits = memory<u32>(0xCF1458u); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CF1458); x0 = {}; x0.u[0] = bits; }
     x2 = {};
-    { const u32 bits = memory<u32>(0xCF1464u); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CF1464); x1 = {}; x1.u[0] = bits; }
     memory<u32>(edi + 0x3DC) = x0.u[0];
     memory<u32>(edi + 0x3E0) = x2.u[0];
     memory<u32>(edi + 0x3E4) = x1.u[0];
@@ -744,7 +744,7 @@ at5C740F:
     memory<u32>(edi + 0x3D8) = x0.u[0];
 at5C75A2:
     if (memory<u32>(esp + 0x30) <= 0) goto at5C7607;
-    enter(c, esp, 0x4C12B0u, 0x5C75AEu);  // GuiManager_GetOrCreate
+    enter(c, esp, game::exe::fn::gui::managerOf, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xB3E);  // GuiManager_GetOrCreate
     fpu.push(1.0);
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
@@ -755,19 +755,19 @@ at5C75A2:
     ecx = esp + 0x3C;
     push(c, ecx);
     ecx = eax;
-    enter(c, esp, 0xAA2660u, 0x5C75CCu);  // GUI_ResolveTextureAndAtlasUV
+    enter(c, esp, game::exe::fn::gui::textureOf, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xB5C);  // GUI_ResolveTextureAndAtlasUV
     ebp = memory<u32>(edi + 0xA0);
     { const u32 result = u32(ebp); zero = result == 0; }
     memory<u32>(esp + 0x28) = eax;
     if (zero) goto at5C75FB;
     edx = ebp + 4;
     push(c, edx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0x5C75E4u);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xB74);
     if (eax != 0) goto at5C75F1;
     eax = memory<u32>(ebp);
     edx = memory<u32>(eax);
     ecx = ebp;
-    enter(c, esp, edx, 0x5C75F1u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xB81);
 at5C75F1:
     memory<u32>(edi + 0xA0) = 0;
 at5C75FB:
@@ -779,12 +779,12 @@ at5C7607:
     if (ebp == 0) goto at5C7632;
     ecx = ebp + 4;
     push(c, ecx);
-    enter(c, esp, memory<u32>(0xCE2220u), 0x5C761Bu);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xBAB);
     if (eax != 0) goto at5C7628;
     edx = memory<u32>(ebp);
     eax = memory<u32>(edx);
     ecx = ebp;
-    enter(c, esp, eax, 0x5C7628u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xBB8);
 at5C7628:
     memory<u32>(edi + 0xA0) = 0;
 at5C7632:
@@ -796,7 +796,7 @@ at5C763C:
     memory<u32>(eax + 4) = 3;
     esp -= 8;
     eax = esp;
-    edx = 0xCF1654u;  // "forcedDifficultyLevel"
+    edx = game::exe::var::text::forcedDifficultyLevel;  // "forcedDifficultyLevel"
     ecx = 0;
     ebp = esp + 0x38;
     push(c, edx);
@@ -806,71 +806,71 @@ at5C763C:
     edx = memory<u32>(eax + 0xC);
     push(c, ecx);
     ecx = esi;
-    enter(c, esp, edx, 0x5C7672u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC02);
     eax = memory<u32>(esp + 0x28);
     memory<u32>(edi + 0xB4) = eax;
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE5618u;  // "allied"
+    memory<u32>(eax + 4) = game::exe::var::text::allied;  // "allied"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x14);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, eax, 0x5C769Bu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC2B);
     if (u8(eax) == 0) goto at5C76C6;
     edx = memory<u32>(esi);
-    ecx = 0xCE5618u;  // "allied"
+    ecx = game::exe::var::text::allied;  // "allied"
     eax = 0;
     push(c, ecx);
     push(c, eax);
     eax = memory<u32>(edx + 4);
     ecx = esi;
-    enter(c, esp, eax, 0x5C76B1u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC41);
     push(c, esi);
     ecx = edi + 0xB8;
-    enter(c, esp, 0x5C5DA0u, 0x5C76BDu);  // MissionTree_ReadSideBlockFromLua
+    enter(c, esp, game::exe::fn::script::BSP_MissionTree_ReadSideBlockFromLua, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC4D);  // MissionTree_ReadSideBlockFromLua
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x5C76C6u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC56);
 at5C76C6:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCE560Cu;  // "japanese"
+    memory<u32>(eax + 4) = game::exe::var::text::japanese;  // "japanese"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x14);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, eax, 0x5C76E5u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC75);
     if (u8(eax) == 0) goto at5C7710;
     edx = memory<u32>(esi);
-    ecx = 0xCE560Cu;  // "japanese"
+    ecx = game::exe::var::text::japanese;  // "japanese"
     eax = 0;
     push(c, ecx);
     push(c, eax);
     eax = memory<u32>(edx + 4);
     ecx = esi;
-    enter(c, esp, eax, 0x5C76FBu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC8B);
     push(c, esi);
     ecx = edi + 0x20C;
-    enter(c, esp, 0x5C5DA0u, 0x5C7707u);  // MissionTree_ReadSideBlockFromLua
+    enter(c, esp, game::exe::fn::script::BSP_MissionTree_ReadSideBlockFromLua, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xC97);  // MissionTree_ReadSideBlockFromLua
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x5C7710u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xCA0);
 at5C7710:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    ebp = 0xCF1648u;  // "sideMission"
+    ebp = game::exe::var::text::sideMission;  // "sideMission"
     memory<u32>(eax + 4) = ebp;
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0x14);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, eax, 0x5C7730u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xCC0);
     if (u8(eax) == 0) goto at5C7769;
     esp -= 8;
     eax = esp;
@@ -886,7 +886,7 @@ at5C7710:
     eax = memory<u32>(edx + 0x10);
     ecx = esi;
     memory<u32>(esp + 0x20) = esp;
-    enter(c, esp, eax, 0x5C7767u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xCF7);
     goto at5C7770;
 at5C7769:
     memory<u8>(edi + 0x360) = u8(0);
@@ -905,12 +905,12 @@ at5C7770:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF163Cu;  // "background"
+    memory<u32>(eax + 4) = game::exe::var::text::background;  // "background"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C77B6u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xD46);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
@@ -925,12 +925,12 @@ at5C7770:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF162Cu;  // "backgroundVoice"
+    memory<u32>(eax + 4) = game::exe::var::text::backgroundVoice;  // "backgroundVoice"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C77FCu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xD8C);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
@@ -945,12 +945,12 @@ at5C7770:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF161Cu;  // "backgroundMovie"
+    memory<u32>(eax + 4) = game::exe::var::text::backgroundMovie;  // "backgroundMovie"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C7842u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xDD2);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
@@ -965,12 +965,12 @@ at5C7770:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF160Cu;  // "debriefingText"
+    memory<u32>(eax + 4) = game::exe::var::text::debriefingText;  // "debriefingText"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C7888u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xE18);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
@@ -985,18 +985,18 @@ at5C7770:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF15FCu;  // "debriefingVoice"
+    memory<u32>(eax + 4) = game::exe::var::text::debriefingVoice;  // "debriefingVoice"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C78CEu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xE5E);
     ecx = memory<u32>(edi + 0x42C);
     edx = memory<u32>(ecx + 4);
     ebp = edi + 0x428;
     push(c, edx);
     ecx = ebp;
-    enter(c, esp, 0x5765A0u, 0x5C78E5u);
+    enter(c, esp, game::exe::fn::script::fn_5765A0, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xE75);
     eax = memory<u32>(ebp + 4);
     memory<u32>(eax + 4) = eax;
     eax = memory<u32>(ebp + 4);
@@ -1006,14 +1006,14 @@ at5C7770:
     memory<u32>(eax + 8) = eax;
     esp -= 8;
     eax = esp;
-    ebx = 0xCF15E8u;  // "UniqueMultiSettings"
+    ebx = game::exe::var::text::UniqueMultiSettings;  // "UniqueMultiSettings"
     memory<u32>(eax) = 0;
     memory<u32>(eax + 4) = ebx;
     eax = memory<u32>(esi);
     edx = memory<u32>(eax + 0x14);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, edx, 0x5C791Du);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xEAD);
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     memory<u8>(edi + 0x424) = u8(u8(eax));
     if (zero) goto at5C7ADF;
@@ -1026,7 +1026,7 @@ at5C7770:
     edx = memory<u32>(eax + 4);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, edx, 0x5C7944u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xED4);
     eax = esp + 0x824;
     ecx = 0xF9u;
 at5C7950:
@@ -1040,7 +1040,7 @@ at5C7950:
     push(c, ecx);
     ecx = esi;
     memory<u32>(esp + 0xFF8) = edi;
-    enter(c, esp, edx, 0x5C7976u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xF06);
     { const u32 left = memory<u32>(esp + 0xFF4), right = edi, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
     memory<u32>(esp + 0x28) = edi;
     if (less || zero) goto at5C7AD6;
@@ -1057,7 +1057,7 @@ at5C7992:
     eax = memory<u32>(edx + 4);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, eax, 0x5C79B4u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xF44);
     eax = esp + 0x50;
     ecx = 0xF9u;
     ecx = ecx;
@@ -1073,7 +1073,7 @@ at5C79C0:
     push(c, eax);
     ecx = esi;
     memory<u32>(esp + 0x824) = ebx;
-    enter(c, esp, edx, 0x5C79E5u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xF75);
     if (s32(memory<u32>(esp + 0x820)) <= s32(ebx)) goto at5C7AB0;
     edi = esp + 0x54;
 at5C79F6:
@@ -1086,7 +1086,7 @@ at5C79F6:
     edx = memory<u32>(eax + 4);
     ecx = esi;
     memory<u32>(esp + 0x18) = esp;
-    enter(c, esp, edx, 0x5C7A13u);
+    enter(c, esp, edx, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xFA3);
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 3;
@@ -1101,12 +1101,12 @@ at5C79F6:
     esp -= 8;
     eax = esp;
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF15E0u;  // "MenuDIS"
+    memory<u32>(eax + 4) = game::exe::var::text::MenuDIS;  // "MenuDIS"
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 0xC);
     ecx = esi;
     memory<u32>(esp + 0x28) = esp;
-    enter(c, esp, eax, 0x5C7A5Bu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0xFEB);
     ecx = memory<u32>(edi);
     edx = memory<u32>(esp + 0x2C);
     eax = memory<u32>(edx + 4);
@@ -1119,15 +1119,15 @@ at5C79F6:
     ecx = ebp;
     memory<u32>(esp + 0x18) = eax;
     memory<u8>(esp + 0x2E) = u8((zero) ? 1 : 0);
-    enter(c, esp, 0x5C6850u, 0x5C7A87u);
+    enter(c, esp, game::exe::fn::network::fn_5C6850, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x1017);
     ecx = eax;
-    enter(c, esp, 0x5C49C0u, 0x5C7A8Eu);
+    enter(c, esp, game::exe::fn::network::fn_5C49C0, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x101E);
     setLow(ecx, memory<u8>(esp + 0x26));
     memory<u8>(eax) = u8(u8(ecx));
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x5C7A9Du);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x102D);
     ebx += 1;
     edi += 8;
     if (s32(ebx) < s32(memory<u32>(esp + 0x820))) goto at5C79F6;
@@ -1135,7 +1135,7 @@ at5C7AB0:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x5C7AB9u);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x1049);
     eax = memory<u32>(esp + 0x28);
     memory<u32>(esp + 0x2C) += 8;
     eax += 1;
@@ -1146,7 +1146,7 @@ at5C7AD6:
     edx = memory<u32>(esi);
     eax = memory<u32>(edx + 8);
     ecx = esi;
-    enter(c, esp, eax, 0x5C7ADFu);
+    enter(c, esp, eax, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x106F);
 at5C7ADF:
     ecx = memory<u32>(esp + 0x34);
     { const u32 result = u32(ecx); zero = result == 0; }
@@ -1157,9 +1157,9 @@ at5C7ADF:
     eax += 1;
     push(c, eax);
     push(c, ecx);
-    enter(c, esp, 0x419CC0u, 0x5C7B02u);  // SizedStoragePool_GetSingleton
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x1092);  // SizedStoragePool_GetSingleton
     ecx = eax;
-    enter(c, esp, 0xBD1510u, 0x5C7B09u);  // SizedStoragePool_ReturnBlock
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua + 0x1099);  // SizedStoragePool_ReturnBlock
 at5C7B09:
     ecx = memory<u32>(esp + 0xFF8);
     edi = pop(c);
@@ -1172,7 +1172,7 @@ at5C7B09:
 }
 
 x32::Rep rows[] = {
-    {0x5C6A70, "auto_script", "MissionTree_ReadMissionFromLua", enter_5C6A70},
+    {s32(game::exe::fn::script::BSP_MissionTree_ReadMissionFromLua), "auto_script", "MissionTree_ReadMissionFromLua", enter_5C6A70},
 };
 const bool installed = install(rows);
 }  // namespace

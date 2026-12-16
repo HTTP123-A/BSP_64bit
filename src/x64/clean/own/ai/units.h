@@ -2,6 +2,7 @@
 #pragma once
 #include "../shared/containers.h"
 #include "../shared/limits.h"
+#include "../exe/addresses.h"
 
 namespace game::ai {
 using s8 = int8_t;
@@ -118,7 +119,7 @@ struct Target {
     Vec3 place;
     float radius;
     static Target at(const Vec3& place) { return {0, 1, 0, {}, place, 0.0f}; }
-    static Target of(Unit* unit) { return {1, 0, unit->id, {addressOf(unit)}, global<Vec3>(0xF87574), 0.0f}; }
+    static Target of(Unit* unit) { return {1, 0, unit->id, {addressOf(unit)}, global<Vec3>(::game::exe::var::nowhere), 0.0f}; }
 };
 static_assert(sizeof(Target) == 0x18);
 

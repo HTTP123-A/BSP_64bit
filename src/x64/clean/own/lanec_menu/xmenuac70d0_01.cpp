@@ -1,6 +1,7 @@
 // xmenuac70d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuac70d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenuac70d0 {
@@ -72,7 +73,7 @@ atACAA23:
     memory<float>(edi) = float(fpu.pop());
     word10 = eax;
     ecx = edi + 4;
-    enter(c, entry - 0x10, 0xACA7E0u, 0xACAA3Au);
+    enter(c, entry - 0x10, game::exe::fn::menu::fn_ACA7E0, game::exe::fn::shared::fn_ACAA10 + 0x2A);
     if (esi != ebx) goto atACAA23;
     eax = edi;
     edi = wordC;
@@ -155,7 +156,7 @@ atAD19D2:
     esi -= 0x2Cu;
     word14 = esi;
     ecx = esi + ebp;
-    enter(c, entry - 0x14, 0xAD0D00u, 0xAD19DEu);  // GuiRecord2C_Assign
+    enter(c, entry - 0x14, game::exe::fn::hud::BSP_GuiRecord2C_Assign, game::exe::fn::shared::fn_AD19A0 + 0x3E);  // GuiRecord2C_Assign
     if (esi != edi) goto atAD19D2;
 atAD19E2:
     edi = word10;
@@ -268,31 +269,33 @@ void function_ADC4C0() {
 }
 
 x32::Rep rows[] = {
-    {0xAC70D0, "lanec_menu", "GuiGroupPool_FreeTable", GAME_MEMBER(GuiGroupPool_FreeTable)},
-    {0xAC78E0, "lanec_menu", "GuiProgbar_OnLoaded", GAME_MEMBER(GuiProgbar_OnLoaded)},
-    {0xAC7C90, "lanec_menu", "GuiScrollbar_CreateGeometryNoOp", GAME_STDCALL(GuiScrollbar_CreateGeometryNoOp)},
-    {0xAC9F10, "lanec_menu", "STL_inst", GAME_MEMBER(STL_inst)},
-    {0xACA730, "lanec_menu", "STL_DwordVectorRecordRange_Destroy", GAME_REGISTERS(STL_DwordVectorRecordRange_Destroy)},
-    {0xACAA10, "lanec_menu", "sub_ACAA10", enter_ACAA10},
-    {0xACB290, "lanec_menu", "STL_GridColumnVector_CopyConstruct", GAME_MEMBER(STL_GridColumnVector_CopyConstruct)},
-    {0xACEB00, "lanec_menu", "GuiFrameBox_GetStream", GAME_MEMBER(GuiFrameBox_GetStream)},
-    {0xAD19A0, "lanec_menu", "sub_AD19A0", enter_AD19A0},
-    {0xAD26D0, "lanec_menu", "GuiFrameBox_GetCurrentState", GAME_MEMBER(GuiFrameBox_GetCurrentState)},
-    {0xAD3A20, "lanec_menu", "GuiTimedEntryBase_GetKind", GAME_STDCALL(GuiTimedEntryBase_GetKind)},
-    {0xAD3A60, "lanec_menu", "GuiTimedEntryBase_Delete", GAME_MEMBER(GuiTimedEntryBase_Delete)},
-    {0xAD9C20, "lanec_menu", "function_AD9C20", GAME_STDCALL(function_AD9C20)},
-    {0xAD9CB0, "lanec_menu", "TerrainRenderObject_EmptySlot", GAME_STDCALL(TerrainRenderObject_EmptySlot)},
-    {0xAD9CC0, "lanec_menu", "TerrainRenderObject_GetWord04", GAME_MEMBER(TerrainRenderObject_GetWord04)},
-    {0xAD9CD0, "lanec_menu", "TerrainRenderObject_GetWord10", GAME_MEMBER(TerrainRenderObject_GetWord10)},
-    {0xAD9E80, "lanec_menu", "function_AD9E80", GAME_STDCALL(function_AD9E80)},
-    {0xADA150, "lanec_menu", "function_ADA150", GAME_STDCALL(function_ADA150)},
-    {0xADA230, "lanec_menu", "function_ADA230", GAME_MEMBER(function_ADA230)},
-    {0xADACF0, "lanec_menu", "TerrainGridU32_Resize", GAME_MEMBER(TerrainGridU32_Resize)},
-    {0xADC490, "lanec_menu", "function_ADC490", GAME_STDCALL(function_ADC490)},
-    {0xADC4A0, "lanec_menu", "function_ADC4A0", GAME_STDCALL(function_ADC4A0)},
-    {0xADC4B0, "lanec_menu", "TerrainBlock_EmptyThreeArgumentSlot", GAME_STDCALL(TerrainBlock_EmptyThreeArgumentSlot)},
-    {0xADC4C0, "lanec_menu", "function_ADC4C0", GAME_STDCALL(function_ADC4C0)},
+    {EXE_ROW(fn::menu::GuiGroupPool_FreeTable), "lanec_menu", "GuiGroupPool_FreeTable", GAME_MEMBER(GuiGroupPool_FreeTable)},
+    {EXE_ROW(fn::menu::GuiProgbar_OnLoaded), "lanec_menu", "GuiProgbar_OnLoaded", GAME_MEMBER(GuiProgbar_OnLoaded)},
+    {EXE_ROW(fn::menu::GuiScrollbar_CreateGeometryNoOp), "lanec_menu", "GuiScrollbar_CreateGeometryNoOp", GAME_STDCALL(GuiScrollbar_CreateGeometryNoOp)},
+    {EXE_ROW(fn::other::STL_inst_00ac9f10), "lanec_menu", "STL_inst", GAME_MEMBER(STL_inst)},
+    {EXE_ROW(fn::stl::dwordVectorRecordRangeDestroy), "lanec_menu", "STL_DwordVectorRecordRange_Destroy", GAME_REGISTERS(STL_DwordVectorRecordRange_Destroy)},
+    {s32(game::exe::fn::shared::fn_ACAA10), "lanec_menu", "sub_ACAA10", enter_ACAA10},
+    {EXE_ROW(fn::menu::STL_GridColumnVector_CopyConstruct), "lanec_menu", "STL_GridColumnVector_CopyConstruct", GAME_MEMBER(STL_GridColumnVector_CopyConstruct)},
+    {EXE_ROW(fn::menu::GuiFrameBox_GetStream), "lanec_menu", "GuiFrameBox_GetStream", GAME_MEMBER(GuiFrameBox_GetStream)},
+    {s32(game::exe::fn::shared::fn_AD19A0), "lanec_menu", "sub_AD19A0", enter_AD19A0},
+    {EXE_ROW(fn::menu::GuiFrameBox_GetCurrentState), "lanec_menu", "GuiFrameBox_GetCurrentState", GAME_MEMBER(GuiFrameBox_GetCurrentState)},
+    {EXE_ROW(fn::menu::GuiTimedEntryBase_GetKind), "lanec_menu", "GuiTimedEntryBase_GetKind", GAME_STDCALL(GuiTimedEntryBase_GetKind)},
+    {EXE_ROW(fn::menu::GuiTimedEntryBase_Delete), "lanec_menu", "GuiTimedEntryBase_Delete", GAME_MEMBER(GuiTimedEntryBase_Delete)},
+    {EXE_ROW(fn::menu::function_AD9C20), "lanec_menu", "function_AD9C20", GAME_STDCALL(function_AD9C20)},
+    {EXE_ROW(fn::menu::TerrainRenderObject_EmptySlot), "lanec_menu", "TerrainRenderObject_EmptySlot", GAME_STDCALL(TerrainRenderObject_EmptySlot)},
+    {EXE_ROW(fn::menu::TerrainRenderObject_GetWord04), "lanec_menu", "TerrainRenderObject_GetWord04", GAME_MEMBER(TerrainRenderObject_GetWord04)},
+    {EXE_ROW(fn::menu::TerrainRenderObject_GetWord10), "lanec_menu", "TerrainRenderObject_GetWord10", GAME_MEMBER(TerrainRenderObject_GetWord10)},
+    {EXE_ROW(fn::menu::function_AD9E80), "lanec_menu", "function_AD9E80", GAME_STDCALL(function_AD9E80)},
+    {EXE_ROW(fn::menu::function_ADA150), "lanec_menu", "function_ADA150", GAME_STDCALL(function_ADA150)},
+    {EXE_ROW(fn::menu::function_ADA230), "lanec_menu", "function_ADA230", GAME_MEMBER(function_ADA230)},
+    {EXE_ROW(fn::menu::TerrainGridU32_Resize), "lanec_menu", "TerrainGridU32_Resize", GAME_MEMBER(TerrainGridU32_Resize)},
+    {EXE_ROW(fn::menu::function_ADC490), "lanec_menu", "function_ADC490", GAME_STDCALL(function_ADC490)},
+    {EXE_ROW(fn::menu::function_ADC4A0), "lanec_menu", "function_ADC4A0", GAME_STDCALL(function_ADC4A0)},
+    {EXE_ROW(fn::menu::TerrainBlock_EmptyThreeArgumentSlot), "lanec_menu", "TerrainBlock_EmptyThreeArgumentSlot", GAME_STDCALL(TerrainBlock_EmptyThreeArgumentSlot)},
+    {EXE_ROW(fn::menu::function_ADC4C0), "lanec_menu", "function_ADC4C0", GAME_STDCALL(function_ADC4C0)},
 };
+extern "C" const x32::Fn k3a_00AC9F10 = GAME_MEMBER(STL_inst); extern "C" void k3_00AC9F10(x32::Cpu& c) { k3a_00AC9F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ACA730 = GAME_REGISTERS(STL_DwordVectorRecordRange_Destroy); extern "C" void k3_00ACA730(x32::Cpu& c) { k3a_00ACA730(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

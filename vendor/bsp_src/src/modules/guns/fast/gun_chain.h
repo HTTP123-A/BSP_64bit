@@ -19,13 +19,13 @@ namespace fg {
 using u8 = uint8_t; using u32 = uint32_t; using i32 = int32_t;
 
 enum : u32 {
-    X_REFRESH_WORLD = 0xB6DB70,      // thiscall(node)
-    X_SET_LOCAL = 0xB6DB10,          // thiscall(node, M), the only vt[38h] in the exe (28 vtables)
-    X_GROUP_INVALIDATE = 0xB6DBC0,   // thiscall(group): group vt[3Ch]: clear +138h bits 2..5, then the same for its group
-    X_NODE_NOTIFY = 0xB6DBE0,        // thiscall(node): node vt[40h]: clear +138h bits 4,5, then its group's vt[3Ch]
-    X_WRECK_VIS = 0x7297B0, X_SHOW_MESH_HOLDER = 0x729870,   // thiscall(gun)
-    X_INVALID_PARAM = 0xBF6713,      // CRT _invalid_parameter_noinfo
-    A_CLOCK = 0xF876A4,              // float, animation clock
+    X_REFRESH_WORLD = ::game::exe::fn::node::refreshWorld,      // thiscall(node)
+    X_SET_LOCAL = ::game::exe::fn::cameraInput::setLocalMatrix,          // thiscall(node, M), the only vt[38h] in the exe (28 vtables)
+    X_GROUP_INVALIDATE = ::game::exe::fn::other::BSP_Transform_InvalidateBoundsAndNotifyGroup,   // thiscall(group): group vt[3Ch]: clear +138h bits 2..5, then the same for its group
+    X_NODE_NOTIFY = ::game::exe::fn::other::BSP_Transform_NotifyWorldChanged,        // thiscall(node): node vt[40h]: clear +138h bits 4,5, then its group's vt[3Ch]
+    X_WRECK_VIS = ::game::exe::fn::gun::showState, X_SHOW_MESH_HOLDER = ::game::exe::fn::gun::showWreck,   // thiscall(gun)
+    X_INVALID_PARAM = ::game::exe::fn::crt::invalidParameter,      // CRT _invalid_parameter_noinfo
+    A_CLOCK = ::game::exe::var::gameTime,              // float, animation clock
 };
 inline u32& U(u32 a) { return *reinterpret_cast<u32*>(a); }
 inline u8& B(u32 a) { return *reinterpret_cast<u8*>(a); }

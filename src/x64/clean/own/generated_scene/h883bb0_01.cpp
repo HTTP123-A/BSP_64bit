@@ -93,7 +93,7 @@ s32 Landscape_InitAttachTerrain(Landscape* self) {
 }
 
 x32::Rep rows[] = {
-    {0x883BB0, "auto_scene", "Landscape_InitAttachTerrain", GAME_MEMBER(Landscape_InitAttachTerrain)},
+    {EXE_ROW(fn::scene::Landscape_InitAttachTerrain), "auto_scene", "Landscape_InitAttachTerrain", GAME_MEMBER(Landscape_InitAttachTerrain)},
 };
 const bool installed = install(rows);
 }  // namespace

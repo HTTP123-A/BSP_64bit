@@ -25,7 +25,7 @@ void Math_DirectionAngleDeltas(float* yaw, float* pitch, float x1, float y1, flo
 }
 
 x32::Rep rows[] = {
-    {0x605630, "auto_weapons", "Math_DirectionAngleDeltas", GAME_REGISTERS(Math_DirectionAngleDeltas)},
+    {EXE_ROW(fn::other::BSP_Math_DirectionAngleDeltas), "auto_weapons", "Math_DirectionAngleDeltas", GAME_REGISTERS(Math_DirectionAngleDeltas)},
 };
 const bool installed = install(rows);
 }  // namespace

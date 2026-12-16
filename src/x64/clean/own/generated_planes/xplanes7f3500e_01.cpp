@@ -73,14 +73,14 @@ void enter_7F4BA0(Cpu& c) {
     u32 &word78 = memory<u32>(entry - 0x78), &word80 = memory<u32>(entry - 0x80);
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC8F701u;
+    word8 = game::exe::fn::eh::BSP_PlaneSquadron_SEntityInitSlotA4;
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
     word60 = ebp;
     word64 = esi;
     word68 = edi;
     esi = ecx;
-    enter(c, entry - 0x68, 0x77FAD0u, 0x7F4BC2u);  // NetEntity_ReadReplicationState
+    enter(c, entry - 0x68, game::exe::fn::entity::readState, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x22);  // NetEntity_ReadReplicationState
     eax = memory<u32>(esi + 0x3CC);
     memory<u32>(esi + 0x3C8) = eax;
     eax = memory<u32>(esi + 0x3D0);
@@ -88,18 +88,18 @@ void enter_7F4BA0(Cpu& c) {
     edx = memory<u32>(eax + 0x170);
     ecx = eax + 0x170;
     eax = memory<u32>(edx);
-    enter(c, entry - 0x68, eax, 0x7F4BE8u);
+    enter(c, entry - 0x68, eax, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x48);
     memory<u32>(esi + 0x354) = eax;
 at7F4BEE:
     ecx = esi;
     memory<u32>(esi + 0x3E4) = 1;
-    enter(c, entry - 0x68, 0x7ED260u, 0x7F4BFFu);  // PlaneSquadron_AssignFormationIndices
+    enter(c, entry - 0x68, game::exe::fn::planes::numberPlanes, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x5F);  // PlaneSquadron_AssignFormationIndices
     eax = memory<u32>(esi + 0xC0);
     if (memory<u32>(eax + 4) != 1) goto at7F4EEC;
     eax = memory<u32>(eax + 8);
-    word6C = 0xCF8818u;  // "State"
+    word6C = game::exe::var::planes::nameState;  // "State"
     ecx = eax;
-    enter(c, entry - 0x6C, 0x8F2260u, 0x7F4C1Eu);  // ScenePropertyBag_Find
+    enter(c, entry - 0x6C, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x7E);  // ScenePropertyBag_Find
     { const u32 result = u32(eax); zero = result == 0; }
     ecx = 7;
     if (zero) goto at7F4C30;
@@ -110,14 +110,14 @@ at7F4C30:
     setLow(ecx, (s32(ecx) <= 1) ? 1 : 0);
     part<u8>(word5C, 0) = u8(u8(ecx));
     ecx = memory<u32>(edx + 8);
-    word6C = 0xCF8820u;  // "HomeBase"
+    word6C = game::exe::var::planes::nameHomeBase;  // "HomeBase"
     ebp = 0;
-    enter(c, entry - 0x6C, 0x8F2260u, 0x7F4C4Fu);  // ScenePropertyBag_Find
+    enter(c, entry - 0x6C, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xAF);  // ScenePropertyBag_Find
     edi = eax;
     if (edi == 0) goto at7F4C8C;
     if (memory<u32>(edi + 4) != 5) goto at7F4C8C;
     ecx = edi;
-    enter(c, entry - 0x68, 0x8F0E20u, 0x7F4C62u);  // SceneProperty_GetValueText
+    enter(c, entry - 0x68, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xC2);  // SceneProperty_GetValueText
     edx = eax + 1;
 at7F4C65:
     setLow(ecx, memory<u8>(eax));
@@ -126,22 +126,22 @@ at7F4C65:
     eax -= edx;
     if (eax == 0) goto at7F4C8C;
     ecx = edi;
-    enter(c, entry - 0x68, 0x8F0E20u, 0x7F4C79u);  // SceneProperty_GetValueText
+    enter(c, entry - 0x68, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xD9);  // SceneProperty_GetValueText
     word6C = eax;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(eax + 0x19CC);
-    enter(c, entry - 0x6C, 0x925A90u, 0x7F4C8Au);  // EntityRegistry_FindEntityByName
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xEA);  // EntityRegistry_FindEntityByName
     ebp = eax;
 at7F4C8C:
     ecx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(ecx + 8);
-    word6C = 0xCE56B8u;  // "SpawnPoint"
-    enter(c, entry - 0x6C, 0x8F2260u, 0x7F4C9Fu);  // ScenePropertyBag_Find
+    word6C = game::exe::var::scene::textSpawnPoint;  // "SpawnPoint"
+    enter(c, entry - 0x6C, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0xFF);  // ScenePropertyBag_Find
     edi = eax;
     if (edi == 0) goto at7F4CF2;
     if (memory<u32>(edi + 4) != 5) goto at7F4CF2;
     ecx = edi;
-    enter(c, entry - 0x68, 0x8F0E20u, 0x7F4CB2u);  // SceneProperty_GetValueText
+    enter(c, entry - 0x68, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x112);  // SceneProperty_GetValueText
     edx = eax + 1;
 at7F4CB5:
     setLow(ecx, memory<u8>(eax));
@@ -150,15 +150,15 @@ at7F4CB5:
     eax -= edx;
     if (eax == 0) goto at7F4CF2;
     ecx = edi;
-    enter(c, entry - 0x68, 0x8F0E20u, 0x7F4CC9u);  // SceneProperty_GetValueText
-    edx = memory<u32>(0xE188A8u);
+    enter(c, entry - 0x68, game::exe::fn::hud::BSP_SceneProperty_GetValueText, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x129);  // SceneProperty_GetValueText
+    edx = memory<u32>(game::exe::var::theGame);
     ecx = memory<u32>(edx + 0x19CC);
     word6C = eax;
-    enter(c, entry - 0x6C, 0x925A90u, 0x7F4CDBu);  // EntityRegistry_FindEntityByName
+    enter(c, entry - 0x6C, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x13B);  // EntityRegistry_FindEntityByName
     edi = memory<u32>(eax + 0x3C);
     setLow(edx, 0);
     ecx = edi;
-    enter(c, entry - 0x68, 0x6BCD20u, 0x7F4CE7u);  // AirOps_GetBlock
+    enter(c, entry - 0x68, game::exe::fn::planes::airBaseOf, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x147);  // AirOps_GetBlock
     if (eax == 0) goto at7F4CF2;
     part<u8>(word5C, 0) = u8(1);
     ebp = edi;
@@ -167,11 +167,11 @@ at7F4CF2:
     word6C = eax;
     word70 = ebp;
     ecx = esi;
-    enter(c, entry - 0x70, 0x7F1C00u, 0x7F4CFFu);  // PlaneSquadron_SetHomeAirBase
+    enter(c, entry - 0x70, game::exe::fn::planeSquadron::setHomeAirBase, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x15F);  // PlaneSquadron_SetHomeAirBase
     ecx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(ecx + 8);
-    word6C = 0xCFC85Cu;  // "Vel3D"
-    enter(c, entry - 0x6C, 0x8F2260u, 0x7F4D12u);  // ScenePropertyBag_Find
+    word6C = game::exe::var::text::Vel3D;  // "Vel3D"
+    enter(c, entry - 0x6C, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x172);  // ScenePropertyBag_Find
     if (eax == 0) goto at7F4D49;
     if (memory<u32>(eax + 4) != 7) goto at7F4D49;
     { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
@@ -183,12 +183,12 @@ at7F4CF2:
     word50 = x0.u[0];
     word4C = x1.u[0];
     word48 = x2.u[0];
-    enter(c, entry - 0x6C, 0x7ED1D0u, 0x7F4D49u);  // PlaneSquadron_BroadcastSlot40
+    enter(c, entry - 0x6C, game::exe::fn::planes::BSP_PlaneSquadron_BroadcastSlot40, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x1A9);  // PlaneSquadron_BroadcastSlot40
 at7F4D49:
     eax = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(eax + 8);
-    word6C = 0xCFC840u;  // "DummyObjectID"
-    enter(c, entry - 0x6C, 0x8F2260u, 0x7F4D5Cu);  // ScenePropertyBag_Find
+    word6C = game::exe::var::text::DummyObjectID;  // "DummyObjectID"
+    enter(c, entry - 0x6C, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x1BC);  // ScenePropertyBag_Find
     if (eax == 0) goto at7F4D7A;
     if (memory<u32>(eax + 4) != 0) goto at7F4D7A;
     ecx = memory<u32>(esi + 0x3D0);
@@ -196,10 +196,10 @@ at7F4D49:
     edx = memory<u32>(ecx);
     word6C = eax;
     eax = memory<u32>(edx + 0x1BC);
-    enter(c, entry - 0x6C, eax, 0x7F4D7Au);
+    enter(c, entry - 0x6C, eax, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x1DA);
 at7F4D7A:
     ecx = esi + 0x74;
-    enter(c, entry - 0x68, 0x85DC80u, 0x7F4D82u);  // Matrix_OrthonormalizeBasisRows
+    enter(c, entry - 0x68, game::exe::fn::math::makeSquare, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x1E2);  // Matrix_OrthonormalizeBasisRows
     edi = memory<u32>(esi + 0x48);
     { const u32 result = u32(edi); zero = result == 0; }
     memory<u8>(esi + 0xC8) = u8(0);
@@ -207,15 +207,15 @@ at7F4D7A:
     if (zero) goto at7F4DA5;
 at7F4D97:
     ecx = edi;
-    enter(c, entry - 0x68, 0x42ED50u, 0x7F4D9Eu);  // SceneNode_InvalidateSubtreePose
+    enter(c, entry - 0x68, game::exe::fn::entity::forgetWorld, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x1FE);  // SceneNode_InvalidateSubtreePose
     edi = memory<u32>(edi + 0x44);
     if (edi != 0) goto at7F4D97;
 at7F4DA5:
     if (memory<u8>(esi + 0x408) != 0) goto at7F4DB5;
     ecx = esi;
-    enter(c, entry - 0x68, 0x7F2920u, 0x7F4DB5u);  // PlaneSquadron_PlaceMembersOnStations
+    enter(c, entry - 0x68, game::exe::fn::planes::placePlanes, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x215);  // PlaneSquadron_PlaceMembersOnStations
 at7F4DB5:
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edi = 2;
     if (memory<u32>(ecx + 0x1FE4) == edi) goto at7F4E06;
     edx = memory<u32>(esi + 0x348);
@@ -224,23 +224,23 @@ at7F4DB5:
     memory<u32>(esi + 0x344) = eax;
     if (zero) goto at7F4E06;
     ecx = esi;
-    enter(c, entry - 0x68, 0x7EDA90u, 0x7F4DE2u);  // PlaneSquadron_LeaderIsUncommittedKamikaze
+    enter(c, entry - 0x68, game::exe::fn::planeSquadron::leaderIsUncommittedKamikaze, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x242);  // PlaneSquadron_LeaderIsUncommittedKamikaze
     if (u8(eax) == 0) goto at7F4E06;
     ecx = memory<u32>(esi + 0x348);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x50);
-    enter(c, entry - 0x68, edx, 0x7F4DF3u);
+    enter(c, entry - 0x68, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x253);
     if (eax == 0) goto at7F4E06;
     ecx = memory<u32>(esi + 0x348);
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 0x54);
     word6C = 0;
-    enter(c, entry - 0x6C, edx, 0x7F4E06u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x266);
 at7F4E06:
     ecx = memory<u32>(esi + 0x348);
-    enter(c, entry - 0x68, 0x71BE40u, 0x7F4E11u);  // WeaponDirector_CurrentCommand
+    enter(c, entry - 0x68, game::exe::fn::director::currentOrder, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x271);  // WeaponDirector_CurrentCommand
     if (eax != 0) goto at7F4EA3;
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     if (memory<u32>(eax + 0x1FE4) == edi) goto at7F4EA3;
     eax = memory<u32>(esi + 0x3D0);
     if (eax == 0) goto at7F4E39;
@@ -254,14 +254,14 @@ at7F4E39:
     part<float>(word70, 0) = float(fpu.pop());
     word74 = eax;
     ecx = entry - 0x50;
-    enter(c, entry - 0x74, 0x465080u, 0x7F4E55u);  // CommandTarget_FromEntity
+    enter(c, entry - 0x74, game::exe::fn::planes::targetOfUnit, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x2B5);  // CommandTarget_FromEntity
     word70 = eax;
-    word74 = 0xE08F68u;
+    word74 = game::exe::var::ai::moveOrder;
     goto at7F4E9C;
 at7F4E5D:
     if (memory<u8>(esi + 0xC8) != 0) goto at7F4E6D;
     ecx = esi;
-    enter(c, entry - 0x68, 0x414DB0u, 0x7F4E6Du);  // EntityPose_RefreshWorld
+    enter(c, entry - 0x68, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x2CD);  // EntityPose_RefreshWorld
 at7F4E6D:
     fpu.push(0.0);
     word6C = 1;
@@ -269,41 +269,41 @@ at7F4E6D:
     part<float>(word70, 0) = float(fpu.pop());
     ecx = esi + 0xFC;
     word74 = ecx;
-    ecx = memory<u32>(0xE188A8u);
+    ecx = memory<u32>(game::exe::var::theGame);
     edx = entry - 0x50;
     word78 = edx;
-    enter(c, entry - 0x78, 0x7EF8F0u, 0x7F4E8Cu);  // World_ClampPointToMapBounds
+    enter(c, entry - 0x78, game::exe::fn::other::BSP_World_ClampPointToMapBounds, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x2EC);  // World_ClampPointToMapBounds
     word74 = eax;
     ecx = entry - 0x24;
-    enter(c, entry - 0x74, 0x468560u, 0x7F4E96u);  // CommandTarget_InitPosition
+    enter(c, entry - 0x74, game::exe::fn::planes::targetOfPlace, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x2F6);  // CommandTarget_InitPosition
     word70 = eax;
-    word74 = 0xE08F88u;
+    word74 = game::exe::var::ai::patrol;
 at7F4E9C:
     ecx = esi;
-    enter(c, entry - 0x74, 0x77D600u, 0x7F4EA3u);  // Entity_IssueCommand
+    enter(c, entry - 0x74, game::exe::fn::unit::orderGiven, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x303);  // Entity_IssueCommand
 at7F4EA3:
-    eax = memory<u32>(0xE188A8u);
+    eax = memory<u32>(game::exe::var::theGame);
     eax = memory<u32>(eax + 0x1FE4);
     if (eax == 0) goto at7F4EB7;
     if (eax != 1) goto at7F4EFA;
 at7F4EB7:
     ecx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(ecx + 8);
-    word6C = 0xCF87ECu;  // "AutoAttackTarget"
-    enter(c, entry - 0x6C, 0x8F2260u, 0x7F4ECAu);  // ScenePropertyBag_Find
+    word6C = game::exe::var::planes::nameAutoAttack;  // "AutoAttackTarget"
+    enter(c, entry - 0x6C, game::exe::fn::scenePropertyBag::find, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x32A);  // ScenePropertyBag_Find
     if (eax == 0) goto at7F4EFA;
     if (memory<u32>(eax + 4) != 0) goto at7F4EFA;
     eax = memory<u32>(eax + 0xC);
     if (s32(eax) < 0) goto at7F4EFA;
     ecx = eax;
-    enter(c, entry - 0x68, 0x521E30u, 0x7F4EE2u);  // EntityHandleTable_Resolve
+    enter(c, entry - 0x68, game::exe::fn::entity::ofHandle, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x342);  // EntityHandleTable_Resolve
     word6C = eax;
     ecx = esi;
-    enter(c, entry - 0x6C, 0x7F15F0u, 0x7F4EEAu);  // PlaneSquadron_IssueInitialAttackCommand
+    enter(c, entry - 0x6C, game::exe::fn::planes::BSP_PlaneSquadron_IssueInitialAttackCommand, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x34A);  // PlaneSquadron_IssueInitialAttackCommand
     goto at7F4EFA;
 at7F4EEC:
     if (memory<u8>(esi + 0x408) == 0) goto at7F4EFA;
-    enter(c, entry - 0x68, 0x7ED6E0u, 0x7F4EFAu);  // PlaneSquadron_StowMembersInside
+    enter(c, entry - 0x68, game::exe::fn::planes::stowAll, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x35A);  // PlaneSquadron_StowMembersInside
 at7F4EFA:
     eax = memory<u32>(esi + 0xC0);
     if (eax == 0) goto at7F538F;
@@ -312,22 +312,22 @@ at7F4EFA:
     word58 = (entry - 0x7C);
     word80 = edx;
     ecx = esi;
-    enter(c, entry - 0x80, 0x9238A0u, 0x7F4F23u);  // SEntity_GetSavedEntityLuaData
+    enter(c, entry - 0x80, game::exe::fn::saved::data, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x383);  // SEntity_GetSavedEntityLuaData
     ecx = entry - 0x38;
-    enter(c, entry - 0x7C, 0x4425C0u, 0x7F4F2Cu);  // LuaReader_Construct
+    enter(c, entry - 0x7C, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x38C);  // LuaReader_Construct
     eax = (entry - 0x70);
     ecx = entry - 0x38;
     word4 = 0;
     word5C = (entry - 0x70);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08AD4u;  // "_planeSquadron"
-    enter(c, entry - 0x70, 0xBD8E20u, 0x7F4F53u);  // LuaReader_EnterKey
+    memory<u32>(eax + 4) = game::exe::var::text::planeSquadron;  // "_planeSquadron"
+    enter(c, entry - 0x70, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x3B3);  // LuaReader_EnterKey
     eax = (entry - 0x70);
     ecx = entry - 0x38;
     word5C = (entry - 0x70);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xCF8880u;  // "planes"
-    enter(c, entry - 0x70, 0xBD8E20u, 0x7F4F72u);  // LuaReader_EnterKey
+    memory<u32>(eax + 4) = game::exe::var::text::planes;  // "planes"
+    enter(c, entry - 0x70, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x3D2);  // LuaReader_EnterKey
     edi = 0;
 at7F4F74:
     eax = (entry - 0x70);
@@ -335,7 +335,7 @@ at7F4F74:
     word54 = (entry - 0x70);
     memory<u32>(eax) = 1;
     memory<u32>(eax + 4) = edi;
-    enter(c, entry - 0x70, 0xBD5EB0u, 0x7F4F8Fu);  // LuaReader_HasKey
+    enter(c, entry - 0x70, game::exe::fn::script::BSP_LuaReader_HasKey, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x3EF);  // LuaReader_HasKey
     if (u8(eax) == 0) goto at7F4FDA;
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
@@ -348,7 +348,7 @@ at7F4F74:
     word74 = edi;
     word78 = ecx;
     ecx = entry - 0x38;
-    enter(c, entry - 0x78, edx, 0x7F4FBDu);
+    enter(c, entry - 0x78, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x41D);
     eax = memory<u32>(esi + 0x3CC);
     ecx = word5C;
     memory<u32>(esi + eax * 4 + 0x3D0) = ecx;
@@ -357,16 +357,16 @@ at7F4F74:
     goto at7F4F74;
 at7F4FDA:
     ecx = entry - 0x38;
-    enter(c, entry - 0x68, 0xBD7A20u, 0x7F4FE3u);  // LuaReader_LeaveKeyThunk
+    enter(c, entry - 0x68, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x443);  // LuaReader_LeaveKeyThunk
     word6C = 0x22Cu;
-    enter(c, entry - 0x6C, 0xBF681Bu, 0x7F4FEDu);  // operator_new_00bf681b
+    enter(c, entry - 0x6C, game::exe::fn::crt::newMemory, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x44D);  // operator_new_00bf681b
     word54 = eax;
     { const u32 result = u32(eax); zero = result == 0; }
     part<u8>(word4, 0) = u8(1);
     if (zero) goto at7F5007;
     word6C = esi;
     ecx = eax;
-    enter(c, entry - 0x6C, 0x84D810u, 0x7F5005u);  // PlaneSquadronCommandBlock_Construct
+    enter(c, entry - 0x6C, game::exe::fn::planes::BSP_PlaneSquadronCommandBlock_Construct, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x465);  // PlaneSquadronCommandBlock_Construct
     goto at7F5009;
 at7F5007:
     eax = 0;
@@ -384,8 +384,8 @@ at7F5009:
     part<u8>(word4, 0) = u8(0);
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08AC8u;  // "attackRun"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F5052u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::attackRun;  // "attackRun"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x4B2);  // LuaReader_ReadField
     eax = word5C;
     memory<u32>(esi + 0x370) = eax;
     eax = (entry - 0x70);
@@ -397,8 +397,8 @@ at7F5009:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08AB8u;  // "numFollowers"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F5093u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::numFollowers;  // "numFollowers"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x4F3);  // LuaReader_ReadField
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
     memory<u32>(eax) = 1;
@@ -408,10 +408,10 @@ at7F5009:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08AACu;  // "initialSize"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F50CAu);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::initialSize;  // "initialSize"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x52A);  // LuaReader_ReadField
     eax = (entry - 0x70);
-    edx = 0xD08AA0u;  // "psFormation"
+    edx = game::exe::var::text::psFormation;  // "psFormation"
     ecx = 0;
     memory<u32>(eax) = 1;
     edi = entry - 0x5C;
@@ -421,11 +421,11 @@ at7F5009:
     eax = memory<u32>(edx + 0x10);
     word78 = ecx;
     ecx = entry - 0x38;
-    enter(c, entry - 0x78, eax, 0x7F50F2u);
+    enter(c, entry - 0x78, eax, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x552);
     ecx = word5C;
     eax = (entry - 0x70);
     memory<u32>(esi + 0x3E4) = ecx;
-    edx = 0xD08A94u;  // "homeBase"
+    edx = game::exe::var::text::homeBase;  // "homeBase"
     word54 = (entry - 0x70);
     ecx = 0;
     memory<u32>(eax) = 4;
@@ -436,7 +436,7 @@ at7F5009:
     eax = memory<u32>(edx + 0x10);
     word78 = ecx;
     ecx = entry - 0x38;
-    enter(c, entry - 0x78, eax, 0x7F5128u);
+    enter(c, entry - 0x78, eax, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x588);
     ecx = memory<u32>(esi + 0x404);
     ebp = word5C;
     { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
@@ -444,14 +444,14 @@ at7F5009:
     if (zero) goto at7F5157;
     if (ecx == 0) goto at7F5147;
     edx = edi;
-    enter(c, entry - 0x68, 0x6952A0u, 0x7F5147u);  // Observer_UnregisterPair
+    enter(c, entry - 0x68, game::exe::fn::entity::watchEnds, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x5A7);  // Observer_UnregisterPair
 at7F5147:
     { const u32 result = u32(ebp); zero = result == 0; }
     memory<u32>(edi + 0x14) = ebp;
     if (zero) goto at7F5157;
     edx = edi;
     ecx = ebp;
-    enter(c, entry - 0x68, 0x694A60u, 0x7F5157u);  // Observer_RegisterPair
+    enter(c, entry - 0x68, game::exe::fn::entity::watch, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x5B7);  // Observer_RegisterPair
 at7F5157:
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
@@ -462,8 +462,8 @@ at7F5157:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08A84u;  // "collectedDamage"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F518Eu);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::collectedDamage;  // "collectedDamage"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x5EE);  // LuaReader_ReadField
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
     memory<u32>(eax) = 2;
@@ -473,8 +473,8 @@ at7F5157:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08A70u;  // "pCollectedDamage"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F51C5u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::pCollectedDamage;  // "pCollectedDamage"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x625);  // LuaReader_ReadField
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
     memory<u32>(eax) = 3;
@@ -484,8 +484,8 @@ at7F5157:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08A5Cu;  // "retreatInProgress"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F51FCu);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::retreatInProgress;  // "retreatInProgress"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x65C);  // LuaReader_ReadField
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
     memory<u32>(eax) = 2;
@@ -495,43 +495,43 @@ at7F5157:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08A44u;  // "avoidGridTanClimbAngle"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F5231u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::avoidGridTanClimbAngle;  // "avoidGridTanClimbAngle"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x691);  // LuaReader_ReadField
     fpu.push(part<float>(word58, 0));
     part<float>(word5C, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, 0x4C17D0u, 0x7F523Eu);  // AvoidZoneRegistry_GetSingleton
+    enter(c, entry - 0x68, game::exe::fn::ai::BSP_AvoidZoneRegistry_GetSingleton, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x69E);  // AvoidZoneRegistry_GetSingleton
     fpu.push(part<float>(word5C, 0));
     word6C = 0;
     word70 = ecx;
     ecx = eax;
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x41DF40u, 0x7F524Fu);  // AvoidZoneRegistry_SelectLayerBySlope
+    enter(c, entry - 0x70, game::exe::fn::ai::BSP_AvoidZoneRegistry_SelectLayerBySlope, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x6AF);  // AvoidZoneRegistry_SelectLayerBySlope
     memory<u32>(esi + 0x350) = eax;
-    enter(c, entry - 0x68, 0x4C17D0u, 0x7F525Au);  // AvoidZoneRegistry_GetSingleton
-    fpu.push(memory<float>(0xCE380Cu));
+    enter(c, entry - 0x68, game::exe::fn::ai::BSP_AvoidZoneRegistry_GetSingleton, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x6BA);  // AvoidZoneRegistry_GetSingleton
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE380C));
     word6C = 1;
     word70 = ecx;
     ecx = eax;
     part<float>(word70, 0) = float(fpu.pop());
-    enter(c, entry - 0x70, 0x41DF40u, 0x7F526Du);  // AvoidZoneRegistry_SelectLayerBySlope
+    enter(c, entry - 0x70, game::exe::fn::ai::BSP_AvoidZoneRegistry_SelectLayerBySlope, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x6CD);  // AvoidZoneRegistry_SelectLayerBySlope
     edi = memory<u32>(esi + 0x348);
     memory<u32>(esi + 0x34C) = eax;
-    ecx = 0xCF8E4Cu;  // "gameUnit"
+    ecx = game::exe::var::text::gameUnit;  // "gameUnit"
     eax = 0;
     word6C = ecx;
     word70 = eax;
     eax = word38;
     edx = memory<u32>(eax + 4);
     ecx = entry - 0x38;
-    enter(c, entry - 0x70, edx, 0x7F528Fu);
+    enter(c, entry - 0x70, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x6EF);
     eax = entry - 0x38;
     word6C = eax;
     ecx = edi;
-    enter(c, entry - 0x6C, 0x71BDC0u, 0x7F529Bu);
+    enter(c, entry - 0x6C, game::exe::fn::planes::fn_71BDC0, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x6FB);
     edx = word38;
     eax = memory<u32>(edx + 8);
     ecx = entry - 0x38;
-    enter(c, entry - 0x68, eax, 0x7F52A8u);
+    enter(c, entry - 0x68, eax, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x708);
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
     memory<u32>(eax) = 3;
@@ -541,12 +541,12 @@ at7F5157:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08A30u;  // "isInsideHomeBase"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F52DFu);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::isInsideHomeBase;  // "isInsideHomeBase"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x73F);  // LuaReader_ReadField
     ecx = entry - 0x38;
     word6C = ecx;
     ecx = esi + 0x37C;
-    enter(c, entry - 0x6C, 0x7F0DC0u, 0x7F52EFu);  // PilotBotSettings_LoadFromArchive
+    enter(c, entry - 0x6C, game::exe::fn::planes::BSP_PilotBotSettings_LoadFromArchive, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x74F);  // PilotBotSettings_LoadFromArchive
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
     memory<u32>(eax) = 2;
@@ -556,8 +556,8 @@ at7F5157:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD08A08u;  // "EQper"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F5326u);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::EQper;  // "EQper"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x786);  // LuaReader_ReadField
     eax = (entry - 0x70);
     word54 = (entry - 0x70);
     memory<u32>(eax) = 3;
@@ -567,16 +567,16 @@ at7F5157:
     ecx = entry - 0x38;
     word54 = (entry - 0x78);
     memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = 0xD089F8u;  // "EnableLAutDrop"
-    enter(c, entry - 0x78, 0xBD6830u, 0x7F535Du);  // LuaReader_ReadField
+    memory<u32>(eax + 4) = game::exe::var::text::EnableLAutDrop;  // "EnableLAutDrop"
+    enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x7BD);  // LuaReader_ReadField
     ecx = entry - 0x38;
-    enter(c, entry - 0x68, 0xBD7A20u, 0x7F5366u);  // LuaReader_LeaveKeyThunk
-    word38 = 0xCE44FCu;
+    enter(c, entry - 0x68, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x7C6);  // LuaReader_LeaveKeyThunk
+    word38 = game::exe::vtable::LuaReader;
     ecx = entry - 0x34;
     word4 = 2;
-    enter(c, entry - 0x68, 0x441210u, 0x7F537Fu);  // LuaObjectVector_Tidy
+    enter(c, entry - 0x68, game::exe::fn::script::BSP_LuaObjectVector_Tidy, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x7DF);  // LuaObjectVector_Tidy
     word4 = 0xFFFFFFFFu;
-    word38 = 0xCE374Cu;
+    word38 = game::exe::var::rdata::rdata_CE374C;
 at7F538F:
     edi = memory<u32>(esi + 0x404);
     if (edi == 0) goto at7F540C;
@@ -586,10 +586,10 @@ at7F538F:
     edx = memory<u32>(eax + 0x5C);
     word6C = 9;
     ecx = edi;
-    enter(c, entry - 0x6C, edx, 0x7F53B0u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x810);
     if (u8(eax) == 0) goto at7F53CC;
     word6C = 0x38u;
-    enter(c, entry - 0x6C, 0xBF681Bu, 0x7F53BBu);  // operator_new_00bf681b
+    enter(c, entry - 0x6C, game::exe::fn::crt::newMemory, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x81B);  // operator_new_00bf681b
     word54 = eax;
     word4 = 3;
     goto at7F53F1;
@@ -598,10 +598,10 @@ at7F53CC:
     edx = memory<u32>(eax + 0x5C);
     word6C = 0x45u;
     ecx = edi;
-    enter(c, entry - 0x6C, edx, 0x7F53D7u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x837);
     if (u8(eax) == 0) goto at7F540C;
     word6C = 0x38u;
-    enter(c, entry - 0x6C, 0xBF681Bu, 0x7F53E2u);  // operator_new_00bf681b
+    enter(c, entry - 0x6C, game::exe::fn::crt::newMemory, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x842);  // operator_new_00bf681b
     word54 = eax;
     word4 = 4;
 at7F53F1:
@@ -610,7 +610,7 @@ at7F53F1:
     edi += 0x310u;
     word70 = edi;
     ecx = eax;
-    enter(c, entry - 0x70, 0x7F1DE0u, 0x7F5404u);  // SquadronLaunchTask_Construct
+    enter(c, entry - 0x70, game::exe::fn::ai::BSP_SquadronLaunchTask_Construct, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x864);  // SquadronLaunchTask_Construct
 at7F5404:
     word4 = 0xFFFFFFFFu;
 at7F540C:
@@ -620,13 +620,13 @@ at7F540C:
     word6C = ecx;
     ecx = esi;
     part<float>(word6C, 0) = float(fpu.pop());
-    enter(c, entry - 0x6C, edx, 0x7F5422u);
+    enter(c, entry - 0x6C, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x882);
     eax = memory<u32>(esi + 0x3D0);
     if (eax == 0) goto at7F543E;
     ecx = eax + 0x170;
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax);
-    enter(c, entry - 0x68, edx, 0x7F5438u);
+    enter(c, entry - 0x68, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x898);
     memory<u32>(esi + 0x354) = eax;
 at7F543E:
     ecx = wordC;
@@ -648,7 +648,7 @@ void enter_805490(Cpu& c) {
     u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
     u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
     word4 = 0xFFFFFFFFu;
-    word8 = 0xC904E6u;
+    word8 = game::exe::fn::eh::BSP_Recon_GroupMembersUnderSquadron;
     eax = memory<u32>(x32::g_fs);
     wordC = eax;
     memory<u32>(x32::g_fs) = (entry - 0xC);
@@ -691,9 +691,9 @@ at805511:
     edx += 0xF34u;
     word28 = edx;
     ecx = ebx;
-    enter(c, entry - 0x28, 0x8040E0u, 0x805526u);  // ReconList_SpliceNode
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_ReconList_SpliceNode, game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron + 0x96);  // ReconList_SpliceNode
     ecx = esi + 0x10;
-    enter(c, entry - 0x20, 0x8042B0u, 0x80552Eu);  // ReconList_Clear
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_ReconList_Clear, game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron + 0x9E);  // ReconList_Clear
     if (esi != edi) goto at8055EE;
 at805536:
     eax = memory<u32>(ebx + 4);
@@ -710,13 +710,13 @@ at805551:
     if (esi != edi) goto at8055EE;
 at80555B:
     word24 = 0x1Cu;
-    enter(c, entry - 0x24, 0xBF681Bu, 0x805562u);  // operator_new_00bf681b
+    enter(c, entry - 0x24, game::exe::fn::crt::newMemory, game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron + 0xD2);  // operator_new_00bf681b
     esi = eax;
     arg2 = esi;
     { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
     word4 = edi;
     if (zero) goto at80559F;
-    memory<u32>(esi) = 0xD08E78u;
+    memory<u32>(esi) = game::exe::vtable::UnitReportA;
     memory<u32>(esi + 0x10) = edi;
     memory<u32>(esi + 0x14) = edi;
     memory<u32>(esi + 0x18) = edi;
@@ -726,7 +726,7 @@ at80555B:
     eax = memory<u32>(ecx);
     edx = memory<u32>(eax + 4);
     part<u8>(word4, 0) = u8(1);
-    enter(c, entry - 0x20, edx, 0x80559Au);
+    enter(c, entry - 0x20, edx, game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron + 0x10A);
     memory<u32>(esi + 8) = eax;
     goto at8055A1;
 at80559F:
@@ -734,7 +734,7 @@ at80559F:
 at8055A1:
     word24 = 0xCu;
     word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x24, 0xBF681Bu, 0x8055B0u);  // operator_new_00bf681b
+    enter(c, entry - 0x24, game::exe::fn::crt::newMemory, game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron + 0x120);  // operator_new_00bf681b
     if (eax == edi) goto at8055C1;
     memory<u32>(eax) = edi;
     memory<u32>(eax + 4) = edi;
@@ -758,12 +758,12 @@ at8055DA:
     memory<u32>(eax + 4) = edi;
     memory<u32>(ebx) += 1;
     ecx = ebp;
-    enter(c, entry - 0x20, 0x694A60u, 0x8055EEu);  // Observer_RegisterPair
+    enter(c, entry - 0x20, game::exe::fn::entity::watch, game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron + 0x15E);  // Observer_RegisterPair
 at8055EE:
     eax = arg1;
     ebp = memory<u32>(eax + 8);
     word24 = 0xCu;
-    enter(c, entry - 0x24, 0xBF681Bu, 0x8055FCu);  // operator_new_00bf681b
+    enter(c, entry - 0x24, game::exe::fn::crt::newMemory, game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron + 0x16C);  // operator_new_00bf681b
     if (eax == edi) goto at80560D;
     memory<u32>(eax) = edi;
     memory<u32>(eax + 4) = edi;
@@ -934,18 +934,18 @@ s32 MSmallReconPlane_IsKindOf(MSmallReconPlane* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x7F3500, "auto_planes", "PlaneSquadron_CloneFrom", GAME_MEMBER(PlaneSquadron_CloneFrom)},
-    {0x7F3A60, "auto_planes", "PlaneSquadron_ReleaseControlledUnit", GAME_MEMBER(PlaneSquadron_ReleaseControlledUnit)},
-    {0x7F4BA0, "auto_planes", "PlaneSquadron_SEntityInitSlotA4", enter_7F4BA0},
-    {0x805490, "auto_planes", "Recon_GroupMembersUnderSquadron", enter_805490},
-    {0x8091D0, "auto_planes", "ReconPlaneClass_CreateUnitInstance", GAME_MEMBER(ReconPlaneClass_CreateUnitInstance)},
-    {0x80D9B0, "auto_planes", "UnitOrderRing_SetThrottleImmediate", GAME_MEMBER(UnitOrderRing_SetThrottleImmediate)},
-    {0x844CE0, "auto_planes", "Shipyard_FindFreeLiveHangar", GAME_MEMBER(Shipyard_FindFreeLiveHangar)},
-    {0x845750, "auto_planes", "Shipyard_FirstLiveHangarObject", GAME_MEMBER(Shipyard_FirstLiveHangarObject)},
-    {0x845AC0, "auto_planes", "Shipyard_OnHangarsLost", GAME_MEMBER(Shipyard_OnHangarsLost)},
-    {0x848410, "auto_planes", "Shipyard_CollectLiveHangarObjects", GAME_MEMBER(Shipyard_CollectLiveHangarObjects)},
-    {0x84C920, "auto_planes", "SmallReconPlaneUnitInstance_Construct", GAME_MEMBER(SmallReconPlaneUnitInstance_Construct)},
-    {0x84C9F0, "auto_planes", "MSmallReconPlane_IsKindOf", GAME_MEMBER(MSmallReconPlane_IsKindOf)},
+    {EXE_ROW(fn::planes::PlaneSquadron_CloneFrom), "auto_planes", "PlaneSquadron_CloneFrom", GAME_MEMBER(PlaneSquadron_CloneFrom)},
+    {EXE_ROW(fn::planes::PlaneSquadron_ReleaseControlledUnit), "auto_planes", "PlaneSquadron_ReleaseControlledUnit", GAME_MEMBER(PlaneSquadron_ReleaseControlledUnit)},
+    {s32(game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4), "auto_planes", "PlaneSquadron_SEntityInitSlotA4", enter_7F4BA0},
+    {s32(game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron), "auto_planes", "Recon_GroupMembersUnderSquadron", enter_805490},
+    {EXE_ROW(fn::planes::ReconPlaneClass_CreateUnitInstance), "auto_planes", "ReconPlaneClass_CreateUnitInstance", GAME_MEMBER(ReconPlaneClass_CreateUnitInstance)},
+    {EXE_ROW(fn::planes::BSP_UnitOrderRing_SetThrottleImmediate), "auto_planes", "UnitOrderRing_SetThrottleImmediate", GAME_MEMBER(UnitOrderRing_SetThrottleImmediate)},
+    {EXE_ROW(fn::ships::BSP_Shipyard_FindFreeLiveHangar), "auto_planes", "Shipyard_FindFreeLiveHangar", GAME_MEMBER(Shipyard_FindFreeLiveHangar)},
+    {EXE_ROW(fn::shipyard::firstLiveHangarObject), "auto_planes", "Shipyard_FirstLiveHangarObject", GAME_MEMBER(Shipyard_FirstLiveHangarObject)},
+    {EXE_ROW(fn::planes::Shipyard_OnHangarsLost), "auto_planes", "Shipyard_OnHangarsLost", GAME_MEMBER(Shipyard_OnHangarsLost)},
+    {EXE_ROW(fn::ships::BSP_Shipyard_CollectLiveHangarObjects), "auto_planes", "Shipyard_CollectLiveHangarObjects", GAME_MEMBER(Shipyard_CollectLiveHangarObjects)},
+    {EXE_ROW(fn::planes::BSP_SmallReconPlaneUnitInstance_Construct), "auto_planes", "SmallReconPlaneUnitInstance_Construct", GAME_MEMBER(SmallReconPlaneUnitInstance_Construct)},
+    {EXE_ROW(fn::planes::MSmallReconPlane_IsKindOf), "auto_planes", "MSmallReconPlane_IsKindOf", GAME_MEMBER(MSmallReconPlane_IsKindOf)},
 };
 extern "C" const x32::Fn k3a_00844CE0 = GAME_MEMBER(Shipyard_FindFreeLiveHangar); extern "C" void k3_00844CE0(x32::Cpu& c) { k3a_00844CE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00845750 = GAME_MEMBER(Shipyard_FirstLiveHangarObject); extern "C" void k3_00845750(x32::Cpu& c) { k3a_00845750(c); }   // K3 direct target

@@ -21,7 +21,7 @@ void SceneNameHash_InsertOrReplace(SceneNameHash* self, String* string, Object_3
         node->field_8.address = local.field_4.address;
         return;
     }
-    auto* allocate14h = exe::EnumNodePool_Allocate14h(0xE17540u);
+    auto* allocate14h = exe::EnumNodePool_Allocate14h(game::exe::var::propertyLibraryNodePool::object);
     if (!allocate14h) {
         allocate14h = nullptr;
     }
@@ -194,17 +194,17 @@ void enter_8F3510(Cpu& c) { enterPrivate(c, 4, [&] { return ScenePropertyBag_Add
 void enter_8F3590(Cpu& c) { enterPrivate(c, 4, [&] { return ScenePropertyBag_AddIntArrayProperty(incoming<ScenePropertyBag*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<String*>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<s32>(c, 2), incomingArgument<s32>(c, 3)); }); }
 
 x32::Rep rows[] = {
-    {0x8F29A0, "auto_scene", "SceneNameHash_InsertOrReplace", GAME_MEMBER(SceneNameHash_InsertOrReplace)},
-    {0x8F2B90, "auto_scene", "EnumTable_InsertOrReplaceCEnumByName", GAME_MEMBER(EnumTable_InsertOrReplaceCEnumByName)},
-    {0x8F2C10, "auto_scene", "EnumTable_ContainsName", GAME_MEMBER(EnumTable_ContainsName)},
-    {0x8F2CF0, "auto_scene", "PropertyMap_RenameKeyCString", GAME_MEMBER(PropertyMap_RenameKeyCString)},
-    {0x8F2DB0, "auto_scene", "SceneNameHash_ContainsName", GAME_MEMBER(SceneNameHash_ContainsName)},
-    {0x8F2E40, "auto_scene", "SceneEnum_InsertID", GAME_MEMBER(SceneEnum_InsertID)},
-    {0x8F3370, "auto_scene", "SceneProperty_SetValueFromToken", enter_8F3370},
-    {0x8F33F0, "auto_scene", "ScenePropertyBag_Insert", GAME_MEMBER(ScenePropertyBag_Insert)},
-    {0x8F3490, "auto_scene", "ScenePropertyBag_AddByteArrayProperty", enter_8F3490},
-    {0x8F3510, "auto_scene", "ScenePropertyBag_AddFloatArrayProperty", enter_8F3510},
-    {0x8F3590, "auto_scene", "ScenePropertyBag_AddIntArrayProperty", enter_8F3590},
+    {EXE_ROW(fn::other::BSP_SceneNameHash_InsertOrReplace), "auto_scene", "SceneNameHash_InsertOrReplace", GAME_MEMBER(SceneNameHash_InsertOrReplace)},
+    {EXE_ROW(fn::other::BSP_EnumTable_InsertOrReplaceCEnumByName), "auto_scene", "EnumTable_InsertOrReplaceCEnumByName", GAME_MEMBER(EnumTable_InsertOrReplaceCEnumByName)},
+    {EXE_ROW(fn::other::BSP_EnumTable_ContainsName), "auto_scene", "EnumTable_ContainsName", GAME_MEMBER(EnumTable_ContainsName)},
+    {EXE_ROW(fn::scene::PropertyMap_RenameKeyCString), "auto_scene", "PropertyMap_RenameKeyCString", GAME_MEMBER(PropertyMap_RenameKeyCString)},
+    {EXE_ROW(fn::other::BSP_SceneNameHash_ContainsName), "auto_scene", "SceneNameHash_ContainsName", GAME_MEMBER(SceneNameHash_ContainsName)},
+    {EXE_ROW(fn::other::BSP_SceneEnum_InsertID), "auto_scene", "SceneEnum_InsertID", GAME_MEMBER(SceneEnum_InsertID)},
+    {s32(game::exe::fn::other::BSP_SceneProperty_SetValueFromToken), "auto_scene", "SceneProperty_SetValueFromToken", enter_8F3370},
+    {EXE_ROW(fn::other::BSP_ScenePropertyBag_Insert), "auto_scene", "ScenePropertyBag_Insert", GAME_MEMBER(ScenePropertyBag_Insert)},
+    {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddByteArrayProperty), "auto_scene", "ScenePropertyBag_AddByteArrayProperty", enter_8F3490},
+    {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddFloatArrayProperty), "auto_scene", "ScenePropertyBag_AddFloatArrayProperty", enter_8F3510},
+    {s32(game::exe::fn::other::BSP_ScenePropertyBag_AddIntArrayProperty), "auto_scene", "ScenePropertyBag_AddIntArrayProperty", enter_8F3590},
 };
 extern "C" const x32::Fn k3a_008F29A0 = GAME_MEMBER(SceneNameHash_InsertOrReplace); extern "C" void k3_008F29A0(x32::Cpu& c) { k3a_008F29A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F2E40 = GAME_MEMBER(SceneEnum_InsertID); extern "C" void k3_008F2E40(x32::Cpu& c) { k3a_008F2E40(c); }   // K3 direct target

@@ -40,7 +40,7 @@ struct LuaWorld {
     LuaWorld(Run& run, Random& r) {
         ModelWorld w(run, r);
         game = fresh<u8>(0x2000);
-        global<u32>(calls::kWorld) = addressOf(game);
+        global<u32>(::game::exe::var::theGame) = addressOf(game);
         global<u32>(0xF8767C) = global<u32>(0xF87678) = global<u32>(0xF87674) = 0;
         static const bool isSet = [] {
             for (u32 table : {0xD0D5B4u, 0xD0D590u, 0xD0D5D4u, 0xD0D5F4u, 0xD0D614u, 0xD0DA38u, 0xD0D634u, 0xD0D76Cu, 0xD0D78Cu, 0xD0D7ACu, 0xD0D654u, 0xD0D674u, 0xD0DA18u}) x32::set_fn(m32(table + 5 * 4), readPart, "read part");
@@ -92,7 +92,7 @@ void library() {
             LuaWorld w(run, r);
             static Kinds* all;
             all = fresh<Kinds>();
-            x32::set_fn(calls::kEffectKinds, [](Cpu& c) { leaveStub(c, 0, addressOf(all)); }, "kinds");
+            x32::set_fn(::game::exe::fn::effects::effectKinds, [](Cpu& c) { leaveStub(c, 0, addressOf(all)); }, "kinds");
             run.prepare(0x870370, all);
             const u32 state = m32(addressOf(w.game) + 0x1A0C + 4), before = callRegisters(lua::kTop, state, 0);
             auto *out = fresh<Ref<EffectKind>>(), *held = fresh<Ref<EffectKind>>(kMostEffects + 1);
@@ -143,7 +143,7 @@ void library() {
         LuaWorld w(run, r);
         static Kinds* all;
         all = fresh<Kinds>();
-        x32::set_fn(calls::kEffectKinds, [](Cpu& c) { leaveStub(c, 0, addressOf(all)); }, "kinds");
+        x32::set_fn(::game::exe::fn::effects::effectKinds, [](Cpu& c) { leaveStub(c, 0, addressOf(all)); }, "kinds");
         run.prepare(0x870370, all);
         auto* out = fresh<Ref<EffectKind>>();
         EffectKind* last = nullptr;
@@ -199,7 +199,7 @@ std::string show(const u32* library) {
 }
 u32* newLibrary(Run& run, Random& r) {
     ModelWorld w(run, r);
-    static const bool isSet = x32::set_fn(calls::kFileDate, dateOf, "date") && x32::set_fn(calls::kPumpMessages, [](Cpu& c) { notesOfCase += say("messages of %X; ", c.ecx); leaveStub(c, 0, 0); }, "messages");
+    static const bool isSet = x32::set_fn(::game::exe::fn::effects::fileDate, dateOf, "date") && x32::set_fn(::game::exe::fn::effects::pumpMessages, [](Cpu& c) { notesOfCase += say("messages of %X; ", c.ecx); leaveStub(c, 0, 0); }, "messages");
     (void)isSet;
     madeObjects = 0x100;
     auto* library = fresh<u32>(4);
@@ -230,11 +230,11 @@ void begins() {
     closeness = 2e-5f;
     check("beginTracer", 0xB0B6A0, 100, [](Run& run, Random& r) {
         static u32* shared;
-        static const bool isSet = x32::set_fn(calls::kNewTrace, [](Cpu& c) { leaveStub(c, 0, addressOf(fresh<Trace>())); }, "trace")
-            && x32::set_fn(calls::kTraceConstruct, [](Cpu& c) { notesOfCase += "line " + effects::show(*nameArgument(c, 1)); leaveStub(c, 1, c.ecx); }, "trace")
-            && x32::set_fn(calls::kTracerResourcesOf, [](Cpu& c) { leaveStub(c, 0, addressOf(shared)); }, "resources")
-            && x32::set_fn(m32(calls::kTraceTable + 23 * 4), showLine, "show")
-            && x32::set_fn(calls::kSetTracePoint, [](Cpu& c) { notesOfCase += "point " + effects::show(*x32::gp<Vec3>(argument(c, 1))) + about(floatArgument(c, 2)); leaveStub(c, 2, 0); }, "point");
+        static const bool isSet = x32::set_fn(::game::exe::fn::effects::newTrace, [](Cpu& c) { leaveStub(c, 0, addressOf(fresh<Trace>())); }, "trace")
+            && x32::set_fn(::game::exe::fn::effects::traceConstruct, [](Cpu& c) { notesOfCase += "line " + effects::show(*nameArgument(c, 1)); leaveStub(c, 1, c.ecx); }, "trace")
+            && x32::set_fn(::game::exe::fn::effects::tracerResourcesOf, [](Cpu& c) { leaveStub(c, 0, addressOf(shared)); }, "resources")
+            && x32::set_fn(m32(::game::exe::vtable::EffectsTrace + 23 * 4), showLine, "show")
+            && x32::set_fn(::game::exe::fn::effects::setTracePoint, [](Cpu& c) { notesOfCase += "point " + effects::show(*x32::gp<Vec3>(argument(c, 1))) + about(floatArgument(c, 2)); leaveStub(c, 2, 0); }, "point");
         (void)isSet;
         ModelWorld w(run, r);
         shared = fresh<u32>(6);
@@ -242,7 +242,7 @@ void begins() {
         shared[3] = 0x33; shared[4] = 0x44; shared[5] = 0x55;
         auto* clock = fresh<u32>(1);
         clock[0] = noteTable({{7, [](Cpu& c) { auto* now = fresh<int64_t>(2); now[0] = 123456; now[1] = 1000; leaveStub(c, 0, addressOf(now)); }}});
-        global<u32>(calls::kClock) = addressOf(clock);
+        global<u32>(::game::exe::var::timer) = addressOf(clock);
         auto* kind = static_cast<TracerKind*>(w.kind(4));
         for (auto* colour : {kind->outer, kind->glow, kind->tail}) for (int i = 0; i < 3; ++i) { setRef(colour[i], w.positive(0.05f, 0.5f)); colour[i]->spread = r.number(0, 0.4f); }
         for (Ref<Curve>* c : {&kind->bulletRadius, &kind->bulletFade, &kind->width, &kind->widthSpeed, &kind->widthSpeedAtEnd, &kind->tileLength}) setRef(*c, w.positive(0.1f, 9));

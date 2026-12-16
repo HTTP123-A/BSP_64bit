@@ -35,7 +35,7 @@ StreamedDialogLogicalProfileA* StreamedDialogLogicalProfileA_Construct(StreamedD
 }
 
 x32::Rep rows[] = {
-    {0xA78150, "auto_sound", "StreamedDialogLogicalProfileA_Construct", GAME_MEMBER(StreamedDialogLogicalProfileA_Construct)},
+    {EXE_ROW(fn::files::BSP_StreamedDialogLogicalProfileA_Construct), "auto_sound", "StreamedDialogLogicalProfileA_Construct", GAME_MEMBER(StreamedDialogLogicalProfileA_Construct)},
 };
 extern "C" const x32::Fn k3a_00A78150 = GAME_MEMBER(StreamedDialogLogicalProfileA_Construct); extern "C" void k3_00A78150(x32::Cpu& c) { k3a_00A78150(c); }   // K3 direct target
 const bool installed = install(rows);

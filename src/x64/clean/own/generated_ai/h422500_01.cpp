@@ -128,7 +128,7 @@ s32 AvoidZone_TangentCorners(AvoidZone* self, float x, float z, s32 start, s32 t
 }
 
 x32::Rep rows[] = {
-    {0x422500, "auto_ai", "AvoidZone_TangentCorners", GAME_MEMBER(AvoidZone_TangentCorners)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_TangentCorners), "auto_ai", "AvoidZone_TangentCorners", GAME_MEMBER(AvoidZone_TangentCorners)},
 };
 const bool installed = install(rows);
 }  // namespace

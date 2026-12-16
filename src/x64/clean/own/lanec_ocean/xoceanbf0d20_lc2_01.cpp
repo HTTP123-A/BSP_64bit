@@ -36,7 +36,7 @@ void RandomState_Refill(RandomState* self) {
 }
 
 x32::Rep rows[] = {
-    {0xBF0D20, "lanec_ocean", "RandomState_Refill", GAME_MEMBER(RandomState_Refill)},
+    {EXE_ROW(fn::other::BSP_RandomState_Refill), "lanec_ocean", "RandomState_Refill", GAME_MEMBER(RandomState_Refill)},
 };
 const bool installed = install(rows);
 }  // namespace

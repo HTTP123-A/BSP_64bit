@@ -34,6 +34,30 @@ constexpr int64_t vehicleFieldOf(int32_t shotKind) {                    // -1: t
     return -1;
 }
 
+// Missiles switched from DummyKamikazePlane to shot kind Missile (M5):
+// - Ship anti-ship / land-attack (Single_Turning_Gun -> gun_fire.h createShot, guided via SmartMissile / msl::MissileTick):
+//     970 Harpoon, 972 Tomahawk, 980 P-1000, 981 YJ-18, 983 P-700
+// - Ship SAMs (Single_Turning_Gun FLAK -> gun_fire.h createShot, guided via SmartSamProfiles / msl::SamStepBody):
+//     973 Standard, 997 5V55R, 998 9M83 (reserved)
+// - Air-launched cruise missiles (BombPlatform -> racks.cpp fireIfReady, guided via SmartMissile [air=true] / msl::MissileTick):
+//     1000 AGM-109, 1001 Kh-55, 1013 AGM-109 (low85), 1014 AGM-109 (low58), 1015 Kh-55 (low61)
+// - Air-launched AAMs (BombPlatform -> racks.cpp fireIfReady, guided via SmartAamFlights / msl::AamStepBody):
+//     1010 AIM-9, 1011 R-33, 1029 AIM-120C
+// Left as DummyKamikazePlane / SpawnNew:
+// - Stock piloted bombs: 156 Ohka, 370 Funryu
+// - AIM-54 Phoenix (1026, Bullet 1008): no SmartAamFlights guidance profile yet (user control code; bullet has V0=5, no VMax/Acceleration)
+// - Submarine SpawnNew launches (994 Kalibr, 995 Granat, Typhoon 983): spawned as PLANESQUADRON without a bullet class
+inline constexpr int32_t kSwitchedShipMissiles[] = {970, 972, 980, 981, 983, 973, 997, 998};
+inline constexpr int32_t kSwitchedAirMissiles[] = {1000, 1001, 1013, 1014, 1015, 1010, 1011, 1029};
+constexpr bool isSwitchedAirMissile(int32_t vehicleId) {
+    for (int32_t id : kSwitchedAirMissiles) if (id == vehicleId) return true;
+    return false;
+}
+constexpr bool isSwitchedMissile(int32_t vehicleId) {
+    for (int32_t id : kSwitchedShipMissiles) if (id == vehicleId) return true;
+    return isSwitchedAirMissile(vehicleId);
+}
+
 // ---- who fires it. A launcher (Gun) has the crews the game made for its Function (DeviceClass Function, GunClass+80h), 72C6A0:
 //   1 AAMACHINEGUN -> bullet crew +390h; 5 FLAK, 6 LIGHTARTILLERYFLAK -> flak crew +394h; 2, 3, 4 (artillery), 6 -> shell crew +398h;
 //   7 TORPEDO -> torpedo crew +39Ch; 8 DEPTHCHARGE +3A0h; 9 DEPTHCHARGELAUNCHER +3A4h; 10 BOMBPLATFORM (planes), 11 CATAPULT: none.

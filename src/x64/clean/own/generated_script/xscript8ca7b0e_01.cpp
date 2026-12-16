@@ -23,7 +23,7 @@ char* LuaBinding_ScoringGrantUnlock(LuaBinding* self) {
     string.construct(pointer<char>(kText_luaMW_Scoring_GrantUnlock_failed));
     string.destroy();
     if (!(g_F88848 & 1)) {
-        global<u32>(0xF88848) |= 1;
+        global<u32>(game::exe::var::data::data_F88848) |= 1;
         exe::NativeString_Assign(&string, kText_luakod);
         auto* characters = string.characters.get();
         g_F88844 = 0;
@@ -58,8 +58,8 @@ char* LuaBinding_ScoringGrantUnlock(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {0x8CA7B0, "auto_script", "function_8CA7B0", GAME_MEMBER(function_8CA7B0)},
-    {0x8CB920, "auto_script", "LuaBinding_ScoringGrantUnlock", GAME_MEMBER(LuaBinding_ScoringGrantUnlock)},
+    {EXE_ROW(fn::script::forbidInputCall), "auto_script", "function_8CA7B0", GAME_MEMBER(function_8CA7B0)},
+    {EXE_ROW(fn::script::LuaBinding_ScoringGrantUnlock), "auto_script", "LuaBinding_ScoringGrantUnlock", GAME_MEMBER(LuaBinding_ScoringGrantUnlock)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xnetwork5cf010_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork5cf010_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork5cf010 {
@@ -86,10 +87,10 @@ void enter_5D2F70(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5D2EB0u, 0x5D2F78u);  // MultiErrorScreen_Destruct_005d2eb0
+    enter(c, entry - 4, game::exe::fn::other::BSP_MultiErrorScreen_Destruct_005d2eb0, game::exe::fn::shared::fn_5D2F70 + 0x8);  // MultiErrorScreen_Destruct_005d2eb0
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5D2F88;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5D2F85u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5D2F70 + 0x15);  // _free
 at5D2F88:
     eax = esi;
     esi = word4;
@@ -110,10 +111,10 @@ void enter_5D3880(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5D3710u, 0x5D3888u);  // HudPauseMultiScreen_Destroy
+    enter(c, entry - 4, game::exe::fn::hud::BSP_HudPauseMultiScreen_Destroy, game::exe::fn::shared::fn_5D3880 + 0x8);  // HudPauseMultiScreen_Destroy
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5D3898;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5D3895u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5D3880 + 0x15);  // _free
 at5D3898:
     eax = esi;
     esi = word4;
@@ -154,11 +155,11 @@ at5DB013:
     word10 = ecx;
     ecx = edi + 4;
     memory<u32>(edi) = eax;
-    enter(c, entry - 0x10, 0x506C80u, 0x5DB02Au);  // StringVector_Assign
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_StringVector_Assign, game::exe::fn::shared::fn_5DB000 + 0x2A);  // StringVector_Assign
     edx = esi + 0x14;
     word10 = edx;
     ecx = edi + 0x14;
-    enter(c, entry - 0x10, 0x506C80u, 0x5DB036u);  // StringVector_Assign
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_StringVector_Assign, game::exe::fn::shared::fn_5DB000 + 0x36);  // StringVector_Assign
     if (esi != ebx) goto at5DB013;
     eax = edi;
     edi = wordC;
@@ -200,7 +201,7 @@ void enter_5DF010(Cpu& c) {
     word24 = edi;
     word28 = esi;
     word2C = ebx;
-    enter(c, entry - 0x2C, 0x5DB000u, 0x5DF043u);
+    enter(c, entry - 0x2C, game::exe::fn::shared::fn_5DB000, game::exe::fn::shared::fn_5DF010 + 0x33);
     esi -= ebx;
     eax = 0x38E38E39u;
     { const int64_t product = int64_t(s32(eax)) * s32(esi); eax = u32(product); edx = u32(product >> 32); }
@@ -235,10 +236,10 @@ void enter_5E11D0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5E0DB0u, 0x5E11D8u);  // MultiGameLobbyScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::network::BSP_MultiGameLobbyScreen_Destruct, game::exe::fn::shared::fn_5E11D0 + 0x8);  // MultiGameLobbyScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5E11E8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5E11E5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5E11D0 + 0x15);  // _free
 at5E11E8:
     eax = esi;
     esi = word4;
@@ -254,10 +255,10 @@ void enter_5E7140(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5E70B0u, 0x5E7148u);  // MultiMainMenuScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::hud::BSP_MultiMainMenuScreen_Destruct, game::exe::fn::shared::fn_5E7140 + 0x8);  // MultiMainMenuScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5E7158;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5E7155u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5E7140 + 0x15);  // _free
 at5E7158:
     eax = esi;
     esi = word4;
@@ -273,10 +274,10 @@ void enter_5EADA0(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5EABC0u, 0x5EADA8u);  // MultiModeSelectorScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::other::BSP_MultiModeSelectorScreen_Destruct, game::exe::fn::shared::fn_5EADA0 + 0x8);  // MultiModeSelectorScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5EADB8;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5EADB5u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5EADA0 + 0x15);  // _free
 at5EADB8:
     eax = esi;
     esi = word4;
@@ -307,10 +308,10 @@ void enter_5EE100(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
     word4 = esi;
     esi = ecx;
-    enter(c, entry - 4, 0x5EDF30u, 0x5EE108u);  // HudObjectivesScreen_Destruct
+    enter(c, entry - 4, game::exe::fn::script::BSP_HudObjectivesScreen_Destruct, game::exe::fn::shared::fn_5EE100 + 0x8);  // HudObjectivesScreen_Destruct
     if ((part<u8>(arg1, 0) & 1) == 0) goto at5EE118;
     word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x5EE115u);  // _free
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5EE100 + 0x15);  // _free
 at5EE118:
     eax = esi;
     esi = word4;
@@ -323,31 +324,37 @@ s32 HudObjectivesScreen_CollectChildren(HudObjectivesScreen* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x5CF010, "lanec_network", "function_5CF010", GAME_MEMBER(function_5CF010)},
-    {0x5CF8A0, "lanec_network", "STL_ChatOverlayList_Erase", GAME_MEMBER(STL_ChatOverlayList_Erase)},
-    {0x5CF9B0, "lanec_network", "STL_ChatHistoryList_Erase", GAME_MEMBER(STL_ChatHistoryList_Erase)},
-    {0x5CFA40, "lanec_network", "STL_ChatOverlayList_BuyNode", GAME_STDCALL(STL_ChatOverlayList_BuyNode)},
-    {0x5CFAE0, "lanec_network", "STL_ChatHistoryList_BuyNode", GAME_STDCALL(STL_ChatHistoryList_BuyNode)},
-    {0x5CFE50, "lanec_network", "MultiChatScreen_IsSelfManaged", GAME_STDCALL(MultiChatScreen_IsSelfManaged)},
-    {0x5D2000, "lanec_network", "function_5D2000", GAME_STDCALL(function_5D2000)},
-    {0x5D2F60, "lanec_network", "MultiErrorScreen_CollectChildren", GAME_MEMBER(MultiErrorScreen_CollectChildren)},
-    {0x5D2F70, "lanec_network", "sub_5D2F70", enter_5D2F70},
-    {0x5D3430, "lanec_network", "PromptResult_SetQuitFlag", GAME_MEMBER(PromptResult_SetQuitFlag)},
-    {0x5D3880, "lanec_network", "sub_5D3880", enter_5D3880},
-    {0x5D3990, "lanec_network", "HudPauseMultiScreen_CollectChildren", GAME_MEMBER(HudPauseMultiScreen_CollectChildren)},
-    {0x5D4AF0, "lanec_network", "function_5D4AF0", GAME_MEMBER(function_5D4AF0)},
-    {0x5DB000, "lanec_network", "sub_5DB000", enter_5DB000},
-    {0x5DF010, "lanec_network", "sub_5DF010", enter_5DF010},
-    {0x5E10F0, "lanec_network", "MultiGameLobbyScreen_CollectChildren", GAME_MEMBER(MultiGameLobbyScreen_CollectChildren)},
-    {0x5E11D0, "lanec_network", "sub_5E11D0", enter_5E11D0},
-    {0x5E7140, "lanec_network", "sub_5E7140", enter_5E7140},
-    {0x5EADA0, "lanec_network", "sub_5EADA0", enter_5EADA0},
-    {0x5ED5C0, "lanec_network", "HudObjectivesScreen_Exit", GAME_STDCALL(HudObjectivesScreen_Exit)},
-    {0x5EDFE0, "lanec_network", "HudObjectivesScreen_OnListboxActivateNoOp", GAME_STDCALL(HudObjectivesScreen_OnListboxActivateNoOp)},
-    {0x5EDFF0, "lanec_network", "HudObjectivesScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(HudObjectivesScreen_OnListboxSelectionChangedNoOp)},
-    {0x5EE100, "lanec_network", "sub_5EE100", enter_5EE100},
-    {0x5EE510, "lanec_network", "HudObjectivesScreen_CollectChildren", GAME_MEMBER(HudObjectivesScreen_CollectChildren)},
+    {EXE_ROW(fn::network::fn_5CF010), "lanec_network", "function_5CF010", GAME_MEMBER(function_5CF010)},
+    {EXE_ROW(fn::other::STL_ChatOverlayList_Erase), "lanec_network", "STL_ChatOverlayList_Erase", GAME_MEMBER(STL_ChatOverlayList_Erase)},
+    {EXE_ROW(fn::other::STL_ChatHistoryList_Erase), "lanec_network", "STL_ChatHistoryList_Erase", GAME_MEMBER(STL_ChatHistoryList_Erase)},
+    {EXE_ROW(fn::other::STL_ChatOverlayList_BuyNode), "lanec_network", "STL_ChatOverlayList_BuyNode", GAME_STDCALL(STL_ChatOverlayList_BuyNode)},
+    {EXE_ROW(fn::other::STL_ChatHistoryList_BuyNode), "lanec_network", "STL_ChatHistoryList_BuyNode", GAME_STDCALL(STL_ChatHistoryList_BuyNode)},
+    {EXE_ROW(fn::network::MultiChatScreen_IsSelfManaged), "lanec_network", "MultiChatScreen_IsSelfManaged", GAME_STDCALL(MultiChatScreen_IsSelfManaged)},
+    {EXE_ROW(fn::network::function_5D2000), "lanec_network", "function_5D2000", GAME_STDCALL(function_5D2000)},
+    {EXE_ROW(fn::network::MultiErrorScreen_CollectChildren), "lanec_network", "MultiErrorScreen_CollectChildren", GAME_MEMBER(MultiErrorScreen_CollectChildren)},
+    {s32(game::exe::fn::shared::fn_5D2F70), "lanec_network", "sub_5D2F70", enter_5D2F70},
+    {EXE_ROW(fn::other::BSP_PromptResult_SetQuitFlag), "lanec_network", "PromptResult_SetQuitFlag", GAME_MEMBER(PromptResult_SetQuitFlag)},
+    {s32(game::exe::fn::shared::fn_5D3880), "lanec_network", "sub_5D3880", enter_5D3880},
+    {EXE_ROW(fn::network::HudPauseMultiScreen_CollectChildren), "lanec_network", "HudPauseMultiScreen_CollectChildren", GAME_MEMBER(HudPauseMultiScreen_CollectChildren)},
+    {EXE_ROW(fn::network::fn_5D4AF0), "lanec_network", "function_5D4AF0", GAME_MEMBER(function_5D4AF0)},
+    {s32(game::exe::fn::shared::fn_5DB000), "lanec_network", "sub_5DB000", enter_5DB000},
+    {s32(game::exe::fn::shared::fn_5DF010), "lanec_network", "sub_5DF010", enter_5DF010},
+    {EXE_ROW(fn::network::MultiGameLobbyScreen_CollectChildren), "lanec_network", "MultiGameLobbyScreen_CollectChildren", GAME_MEMBER(MultiGameLobbyScreen_CollectChildren)},
+    {s32(game::exe::fn::shared::fn_5E11D0), "lanec_network", "sub_5E11D0", enter_5E11D0},
+    {s32(game::exe::fn::shared::fn_5E7140), "lanec_network", "sub_5E7140", enter_5E7140},
+    {s32(game::exe::fn::shared::fn_5EADA0), "lanec_network", "sub_5EADA0", enter_5EADA0},
+    {EXE_ROW(fn::network::HudObjectivesScreen_Exit), "lanec_network", "HudObjectivesScreen_Exit", GAME_STDCALL(HudObjectivesScreen_Exit)},
+    {EXE_ROW(fn::network::HudObjectivesScreen_OnListboxActivateNoOp), "lanec_network", "HudObjectivesScreen_OnListboxActivateNoOp", GAME_STDCALL(HudObjectivesScreen_OnListboxActivateNoOp)},
+    {EXE_ROW(fn::network::HudObjectivesScreen_OnListboxSelectionChangedNoO), "lanec_network", "HudObjectivesScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(HudObjectivesScreen_OnListboxSelectionChangedNoOp)},
+    {s32(game::exe::fn::shared::fn_5EE100), "lanec_network", "sub_5EE100", enter_5EE100},
+    {EXE_ROW(fn::network::HudObjectivesScreen_CollectChildren), "lanec_network", "HudObjectivesScreen_CollectChildren", GAME_MEMBER(HudObjectivesScreen_CollectChildren)},
 };
+extern "C" const x32::Fn k3a_005CF010 = GAME_MEMBER(function_5CF010); extern "C" void k3_005CF010(x32::Cpu& c) { k3a_005CF010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CF8A0 = GAME_MEMBER(STL_ChatOverlayList_Erase); extern "C" void k3_005CF8A0(x32::Cpu& c) { k3a_005CF8A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CF9B0 = GAME_MEMBER(STL_ChatHistoryList_Erase); extern "C" void k3_005CF9B0(x32::Cpu& c) { k3a_005CF9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CFA40 = GAME_STDCALL(STL_ChatOverlayList_BuyNode); extern "C" void k3_005CFA40(x32::Cpu& c) { k3a_005CFA40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CFAE0 = GAME_STDCALL(STL_ChatHistoryList_BuyNode); extern "C" void k3_005CFAE0(x32::Cpu& c) { k3a_005CFAE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D4AF0 = GAME_MEMBER(function_5D4AF0); extern "C" void k3_005D4AF0(x32::Cpu& c) { k3a_005D4AF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

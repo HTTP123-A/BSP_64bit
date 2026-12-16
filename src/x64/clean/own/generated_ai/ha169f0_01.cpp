@@ -14,7 +14,7 @@ Object_1* function_A169F0(Object_1* self, u32 count, const Object_1* value, u32,
 }
 
 x32::Rep rows[] = {
-    {0xA169F0, "auto_ai", "function_A169F0", GAME_REGISTERS(function_A169F0)},
+    {EXE_ROW(fn::AI::fn_A169F0), "auto_ai", "function_A169F0", GAME_REGISTERS(function_A169F0)},
 };
 extern "C" const x32::Fn k3a_00A169F0 = GAME_REGISTERS(function_A169F0); extern "C" void k3_00A169F0(x32::Cpu& c) { k3a_00A169F0(c); }   // K3 direct target
 const bool installed = install(rows);

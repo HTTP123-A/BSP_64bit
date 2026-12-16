@@ -138,18 +138,18 @@ CallbackOwner* function_6C5020(CallbackOwner* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {0x6BC270, "auto_planes", "function_6BC270", GAME_MEMBER(function_6BC270)},
-    {0x6BD620, "auto_planes", "AirOpsSlot_CheckSquadronHandle", GAME_MEMBER(AirOpsSlot_CheckSquadronHandle)},
-    {0x6BEB70, "auto_planes", "function_6BEB70", GAME_CDECL(function_6BEB70)},
-    {0x6BECB0, "auto_planes", "function_6BECB0", GAME_REGISTERS(function_6BECB0)},
-    {0x6BEEC0, "auto_planes", "BufferedCallbackOwner_Destruct", GAME_MEMBER(BufferedCallbackOwner_Destruct)},
-    {0x6BEF00, "auto_planes", "function_6BEF00", GAME_MEMBER(function_6BEF00)},
-    {0x6BF050, "auto_planes", "function_6BF050", GAME_REGISTERS(function_6BF050)},
-    {0x6C0210, "auto_planes", "function_6C0210", GAME_CDECL(function_6C0210)},
-    {0x6C03B0, "auto_planes", "function_6C03B0", GAME_REGISTERS(function_6C03B0)},
-    {0x6C4780, "auto_planes", "thunk_BSP_AirOps_FillSlot", GAME_MEMBER(thunk_BSP_AirOps_FillSlot)},
-    {0x6C4FA0, "auto_planes", "AirOpsCallbackList_Construct", GAME_MEMBER(AirOpsCallbackList_Construct)},
-    {0x6C5020, "auto_planes", "function_6C5020", GAME_MEMBER(function_6C5020)},
+    {EXE_ROW(fn::planes::function_6BC270), "auto_planes", "function_6BC270", GAME_MEMBER(function_6BC270)},
+    {EXE_ROW(fn::planes::AirOpsSlot_CheckSquadronHandle), "auto_planes", "AirOpsSlot_CheckSquadronHandle", GAME_MEMBER(AirOpsSlot_CheckSquadronHandle)},
+    {EXE_ROW(fn::planes::function_6BEB70), "auto_planes", "function_6BEB70", GAME_CDECL(function_6BEB70)},
+    {EXE_ROW(fn::planes::fn_6BECB0), "auto_planes", "function_6BECB0", GAME_REGISTERS(function_6BECB0)},
+    {EXE_ROW(fn::planes::BufferedCallbackOwner_Destruct), "auto_planes", "BufferedCallbackOwner_Destruct", GAME_MEMBER(BufferedCallbackOwner_Destruct)},
+    {EXE_ROW(fn::planes::function_6BEF00), "auto_planes", "function_6BEF00", GAME_MEMBER(function_6BEF00)},
+    {EXE_ROW(fn::planes::airBaseFor), "auto_planes", "function_6BF050", GAME_REGISTERS(function_6BF050)},
+    {EXE_ROW(fn::planes::fn_6C0210), "auto_planes", "function_6C0210", GAME_CDECL(function_6C0210)},
+    {EXE_ROW(fn::planes::fn_6C03B0), "auto_planes", "function_6C03B0", GAME_REGISTERS(function_6C03B0)},
+    {EXE_ROW(fn::script::fillSlotCall), "auto_planes", "thunk_BSP_AirOps_FillSlot", GAME_MEMBER(thunk_BSP_AirOps_FillSlot)},
+    {EXE_ROW(fn::other::BSP_AirOpsCallbackList_Construct), "auto_planes", "AirOpsCallbackList_Construct", GAME_MEMBER(AirOpsCallbackList_Construct)},
+    {EXE_ROW(fn::planes::function_6C5020), "auto_planes", "function_6C5020", GAME_MEMBER(function_6C5020)},
 };
 extern "C" const x32::Fn k3a_006C4780 = GAME_MEMBER(thunk_BSP_AirOps_FillSlot); extern "C" void k3_006C4780(x32::Cpu& c) { k3a_006C4780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006C4FA0 = GAME_MEMBER(AirOpsCallbackList_Construct); extern "C" void k3_006C4FA0(x32::Cpu& c) { k3a_006C4FA0(c); }   // K3 direct target

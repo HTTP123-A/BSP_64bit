@@ -5,26 +5,26 @@
 #include "xmenu523130y_types.h"
 
 namespace game::xmenu523130y {
-constexpr u32 kText_N_A = 0xCECE08;   // "N/A"
-constexpr u32 kText_attackmove = 0xCECCA8;   // "attackmove"
-constexpr u32 kText_target_cycle_d_d_s = 0xCECDEC;   // "target cycle: %d/%d -> %s"
-inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(0xE188A8);
-inline Ref<Unit>& g_E188D8 = global<Ref<Unit>>(0xE188D8);
-inline float& g_F87574 = global<float>(0xF87574);
-inline float& g_F87578 = global<float>(0xF87578);
-inline float& g_F8757C = global<float>(0xF8757C);
+constexpr u32 kText_N_A = game::exe::var::text::N_A;   // "N/A"
+constexpr u32 kText_attackmove = game::exe::var::strings::attackMove;   // "attackmove"
+constexpr u32 kText_target_cycle_d_d_s = game::exe::var::text::target_cycle_d_d_s;   // "target cycle: %d/%d -> %s"
+inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(game::exe::var::theGame);
+inline Ref<Unit>& g_E188D8 = global<Ref<Unit>>(game::exe::var::playerObject);
+inline float& g_F87574 = global<float>(game::exe::var::nowhere);
+inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
+inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 namespace exe {
-inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2, a3, a4}); }
-inline float HudUnitPickScreen_ScreenCentreDistanceSq(Word a1) { return callFloat(0x522050, 0, {a1}); }
-inline bool HudUnitPick_UnitInLineOfSight(Word a1) { return call<bool>(0x5220C0, 0, {a1}); }
-inline s32 function_524DC0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00524DC0, 0x524DC0, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_525170(Word self) { return callVia<s32>(k3_00525170, 0x525170, self); }
-inline s32 HudUnitPickScreen_CollectCandidates(Word self) { return call<s32>(0x525F80, self); }
-inline s32 HudUnitPickScreen_RefreshCycleList(Word self) { return call<s32>(0x526180, self); }
-inline bool Unit_DirectorFlagsAllow(Word self, Word edx_) { return callRegistersVia<bool>(k3_0071C060, 0x71C060, self, edx_); }
-inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, 0x77D600, self, {a1, a2, a3}); }
-inline bool Unit_SensorsDetectUnit(Word self, Word edx_, Word a1) { return callRegisters<bool>(0x804350, self, edx_, {a1}); }
-inline s32 ControlledTarget(Word self) { return call<s32>(0x927880, self); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3, a4}); }
+inline float HudUnitPickScreen_ScreenCentreDistanceSq(Word a1) { return callFloat(game::exe::fn::hud::BSP_HudUnitPickScreen_ScreenCentreDistanceSq, 0, {a1}); }
+inline bool HudUnitPick_UnitInLineOfSight(Word a1) { return call<bool>(game::exe::fn::entity::isInSight, 0, {a1}); }
+inline s32 function_524DC0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00524DC0, game::exe::fn::menu::fn_524DC0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_525170(Word self) { return callVia<s32>(k3_00525170, game::exe::fn::menu::fn_525170, self); }
+inline s32 HudUnitPickScreen_CollectCandidates(Word self) { return call<s32>(game::exe::fn::hud::BSP_HudUnitPickScreen_CollectCandidates, self); }
+inline s32 HudUnitPickScreen_RefreshCycleList(Word self) { return call<s32>(game::exe::fn::hud::BSP_HudUnitPickScreen_RefreshCycleList, self); }
+inline bool Unit_DirectorFlagsAllow(Word self, Word edx_) { return callRegistersVia<bool>(k3_0071C060, game::exe::fn::unit::directorAllows, self, edx_); }
+inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, game::exe::fn::unit::orderGiven, self, {a1, a2, a3}); }
+inline bool Unit_SensorsDetectUnit(Word self, Word edx_, Word a1) { return callRegisters<bool>(game::exe::fn::other::BSP_Unit_SensorsDetectUnit, self, edx_, {a1}); }
+inline s32 ControlledTarget(Word self) { return call<s32>(game::exe::fn::ai::BSP_ControlledTarget, self); }
 }
 }

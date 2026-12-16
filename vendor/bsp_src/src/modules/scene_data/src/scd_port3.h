@@ -106,7 +106,7 @@ void traffic_update_members_body(E& e, u32 s) {
                 if (f == h) invalid_param(e);
                 if (e.r32(f + 8) == e.r32(s + 0x88)) {
                     const u32 lst = s + 0x78;
-                    call_v(e, 0x4887A0, lst, {ITE, lst, e.r32(e.r32(lst + 4))});   // list erase(first)
+                    call_v(e, ::game::exe::fn::scene::fn_4887A0, lst, {ITE, lst, e.r32(e.r32(lst + 4))});   // list erase(first)
                     done = true;
                 }
             }
@@ -118,7 +118,7 @@ void traffic_update_members_body(E& e, u32 s) {
                 h = e.r32(s + 0x70);
                 f = e.r32(h);
                 if (f == h) invalid_param(e);
-                call_v(e, 0x926D90, e.r32(f + 8), {2});                              // MissionEntity_Kill
+                call_v(e, ::game::exe::fn::entity::remove, e.r32(f + 8), {2});                              // MissionEntity_Kill
                 h = e.r32(s + 0x70);
                 f = e.r32(h);
                 bool skip = false;
@@ -142,9 +142,9 @@ void traffic_update_members_body(E& e, u32 s) {
     if (e.r8(s + 0x2C) == 0) {
         float fr = st<R>((R)e.rf(s + 0x84) / (R)T);
         fr = fmod_x87(fr, 1.0f);
-        const double r1 = call_d(e, 0x7B05E0, e.r32(s + 0x20), {e.r32(s + 0x28)});
+        const double r1 = call_d(e, ::game::exe::fn::shared::fn_7B05E0, e.r32(s + 0x20), {e.r32(s + 0x28)});
         L2C = st<R>((R)r1 + (((R)fr - (R)1.0) * (R)L54) * (R)e.rf(s + 0x38));
-        L44 = st<R>((R)call_d(e, 0x7B05E0, e.r32(s + 0x20), {e.r32(s + 0x24)}));
+        L44 = st<R>((R)call_d(e, ::game::exe::fn::shared::fn_7B05E0, e.r32(s + 0x20), {e.r32(s + 0x24)}));
     } else {
         const float la0 = e.rf(s + 0x148);
         const R B = ((R)e.rf(s + 0x84) * (R)L54) * (R)c44;
@@ -162,7 +162,7 @@ void traffic_update_members_body(E& e, u32 s) {
         e.w32(V + 4, 0);
         e.w32(V + 8, 0);
         e.w32(V + 12, 0);
-        call_v(e, 0x441F30, V, {IT1, V, 0, CNT});                                   // u32vector insert(begin, &counter)
+        call_v(e, ::game::exe::fn::other::fn_441F30, V, {IT1, V, 0, CNT});                                   // u32vector insert(begin, &counter)
         {
             const u32 b = e.r32(V + 4), en = e.r32(V + 8);
             e.w32(VAL, 0x2A);
@@ -171,7 +171,7 @@ void traffic_update_members_body(E& e, u32 s) {
                 e.w32(V + 8, en + 4);
             } else {
                 if (b > en) invalid_param(e);
-                call_v(e, 0x441F30, V, {IT2, V, en, VAL});
+                call_v(e, ::game::exe::fn::other::fn_441F30, V, {IT2, V, en, VAL});
             }
         }
         const u32 rem = traffic_lcg(vec_hash_484660(e, V));
@@ -190,7 +190,7 @@ void traffic_update_members_body(E& e, u32 s) {
         ident4x4(e, M1);
         {
             const u32 a[4] = {x87copy(bitsf(L18)), SMP, 0, c2c == 0 ? 1u : 0u};
-            e.call(0x7B04C0, e.r32(s + 0x20), a, 4, RET_VOID);                       // CameraPath_SampleWorld_007b04c0
+            e.call(::game::exe::fn::camera::BSP_CameraPath_SampleWorld_007b04c0, e.r32(s + 0x20), a, 4, RET_VOID);                       // CameraPath_SampleWorld_007b04c0
         }
         {
             const float x = e.rf(SMP), y = e.rf(SMP + 4), z = e.rf(SMP + 8);
@@ -207,19 +207,19 @@ void traffic_update_members_body(E& e, u32 s) {
             e.wf(BOX + 16, my);
             e.wf(BOX + 20, mz);
         }
-        const u8 vis = (u8)call_i(e, 0x4B48E0, e.r32(0xE188A8), {BOX});             // Game_IsAabbInView
+        const u8 vis = (u8)call_i(e, ::game::exe::fn::scene::gameSees, e.r32(::game::exe::var::theGame), {BOX});             // Game_IsAabbInView
         if (vis) {
             const u32 a[4] = {x87copy(bitsf(L18)), POS, DIR, e.r8(s + 0x2C) == 0 ? 1u : 0u};
-            e.call(0x7B03C0, e.r32(s + 0x20), a, 4, RET_VOID);                       // CameraPath_SampleWorld
+            e.call(::game::exe::fn::camera::BSP_CameraPath_SampleWorld, e.r32(s + 0x20), a, 4, RET_VOID);                       // CameraPath_SampleWorld
             if (e.r8(s + 0x144) != 0) {
                 static volatile double kNeg1 = -1.0;                                  // fmul by -1 (NaN keeps its sign)
                 const R m1 = (R)kNeg1;
                 for (u32 k = 0; k < 3; ++k) e.wf(DIR + 4 * k, st<R>((R)e.rf(DIR + 4 * k) * m1));
             }
-            e.w32(M1 + 0x10, e.r32(0xF8758C));
-            e.w32(M1 + 0x14, e.r32(0xF87590));
-            e.w32(M1 + 0x18, e.r32(0xF87594));
-            call_v(e, 0x85DAD0, M1, {});                                              // Matrix_OrthonormalizeFromRowYThenZ
+            e.w32(M1 + 0x10, e.r32(::game::exe::var::data::data_F8758C));
+            e.w32(M1 + 0x14, e.r32(::game::exe::var::data::data_F87590));
+            e.w32(M1 + 0x18, e.r32(::game::exe::var::data::data_F87594));
+            call_v(e, ::game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, M1, {});                                              // Matrix_OrthonormalizeFromRowYThenZ
         }
         if ((i32)e.r32(s + 0x34) > 0) {
             const u32 cnt0 = e.r32(CNT);
@@ -271,16 +271,16 @@ void traffic_update_members_body(E& e, u32 s) {
                         const u32 ls = e.r32(s + 0xD8);
                         if (ls) {
                             const u32 ah[2] = {x87copy(e.r32(M2 + 0x30)), x87copy(e.r32(M2 + 0x38))};
-                            const double hgt = e.call(0x87FA20, ls, ah, 2, RET_ST0).st0;      // Landscape_ForwardLocalHeight
+                            const double hgt = e.call(::game::exe::fn::ocean::BSP_Landscape_ForwardLocalHeight, ls, ah, 2, RET_ST0).st0;      // Landscape_ForwardLocalHeight
                             const u8 dc = e.r8(s + 0xDC);
                             e.wf(M2 + 0x34, st<R>((R)hgt - (R)e.rf(ls + 0xA8)));
                             if (dc == 0) {
                                 const u32 an[3] = {NRM, x87copy(e.r32(M2 + 0x30)), x87copy(e.r32(M2 + 0x38))};
-                                const u32 p = e.call(0x87FB90, e.r32(s + 0xD8), an, 3, RET_EAX).eax;   // ForwardLocalNormal
+                                const u32 p = e.call(::game::exe::fn::ocean::BSP_Landscape_ForwardLocalNormal, e.r32(s + 0xD8), an, 3, RET_EAX).eax;   // ForwardLocalNormal
                                 e.w32(M2 + 0x10, e.r32(p));
                                 e.w32(M2 + 0x14, e.r32(p + 4));
                                 e.w32(M2 + 0x18, e.r32(p + 8));
-                                call_v(e, 0x85DAD0, M2, {});
+                                call_v(e, ::game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, M2, {});
                             }
                         }
                     }
@@ -297,14 +297,14 @@ void traffic_update_members_body(E& e, u32 s) {
                         if (c == e.r32(lp + 4)) invalid_param(e);
                         cur6C = e.r32(c);
                         if (vis) {
-                            if (e.r8(ent + 0x5C) != 0) call_v(e, 0x4134F0, ent + 0x74, {M2});   // Matrix_Copy4x4X87
+                            if (e.r8(ent + 0x5C) != 0) call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, ent + 0x74, {M2});   // Matrix_Copy4x4X87
                             place = true;
                         }
                     } else {
                         const u32 cnt = e.r32(CNT);
                         const u8 dc = e.r8(s + 0xDC);
                         u32 idx, vb;
-                        idx = e.call(0x480A90, cnt, nullptr, 0, RET_EAX, s + 0x100).eax;     // WeightedIndex_PickBySeed
+                        idx = e.call(::game::exe::fn::other::BSP_WeightedIndex_PickBySeed, cnt, nullptr, 0, RET_EAX, s + 0x100).eax;     // WeightedIndex_PickBySeed
                         if (dc) {
                             chk_idx(e, s + 0xF4, idx, 2);
                             vb = e.r32(s + 0xF4);
@@ -323,8 +323,8 @@ void traffic_update_members_body(E& e, u32 s) {
                         const u32 a0 = e.r32(g2 + 0x3C);
                         call_v(e, e.r32(vt + 0x98), ent, {a0, a1, MID});
                         const u32 h6 = e.r32(s + 0x70);
-                        const u32 node = call_i(e, 0x485920, s + 0x6C, {h6, e.r32(h6 + 4), VAL});   // list buy node
-                        call_v(e, 0x48FFB0, s + 0x6C, {1});                                  // list inc size
+                        const u32 node = call_i(e, ::game::exe::fn::scene::fn_485920, s + 0x6C, {h6, e.r32(h6 + 4), VAL});   // list buy node
+                        call_v(e, ::game::exe::fn::other::fn_48FFB0, s + 0x6C, {1});                                  // list inc size
                         e.w32(h6 + 4, node);
                         e.w32(e.r32(node + 4), node);
                         call_v(e, vfn(e, ent, 0x114), ent, {s});
@@ -335,9 +335,9 @@ void traffic_update_members_body(E& e, u32 s) {
                             if (!b || !((u32)((i32)(e.r32(V + 8) - b) >> 2) > 1u)) invalid_param(e);
                             e.w32(e.r32(V + 4) + 4, 0x54);
                             const u32 hh = vec_hash_484660(e, V);
-                            const u32 ai = e.call(0x480A90, hh, nullptr, 0, RET_EAX, s + 0x120).eax;
+                            const u32 ai = e.call(::game::exe::fn::other::BSP_WeightedIndex_PickBySeed, hh, nullptr, 0, RET_EAX, s + 0x120).eax;
                             chk_idx(e, s + 0x114, ai, 3);
-                            call_v(e, 0x4B0F80, ent, {e.r32(s + 0x114) + ai * 8, 1, 0});    // Soldier_StartAnimation
+                            call_v(e, ::game::exe::fn::soldier::plays, ent, {e.r32(s + 0x114) + ai * 8, 1, 0});    // Soldier_StartAnimation
                         }
                         lst6C = s + 0x6C;
                         cur6C = e.r32(s + 0x70);
@@ -403,57 +403,57 @@ template <class E>
 void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
     const u32 NAME = e.local(0x80), TOK = e.local(0x80),   // 80h each like the exe frame
                OK = e.local(4), V3 = e.local(0x10), STR = e.local(8);
-    auto peek = [&]() { return call_i(e, 0x8D8A70, tk, {}); };
-    auto cmpi = [&](u32 str, u32 k) { return e.call(0x438E10, str, nullptr, 0, RET_EAX, k).eax; };   // fastcall
-    auto expect = [&](u32 k) { return call_i(e, 0x8D9930, tk, {k}); };
-    auto readtok = [&]() { return call_i(e, 0x8D9980, tk, {}); };
-    auto consume = [&]() { call_v(e, 0x8D8960, tk, {}); };
-    auto match = [&](u32 k) { return (u8)call_i(e, 0x467CC0, tk, {k}) != 0; };
-    auto equals = [&](u32 k) { return (u8)call_i(e, 0x45C440, tk, {k}) != 0; };
-    auto readint = [&]() { return call_i(e, 0x8D9AD0, tk, {OK}); };
-    auto readflt = [&]() { return bitsf((float)call_d(e, 0x8D9B40, tk, {OK})); };   // fstp dword
+    auto peek = [&]() { return call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tk, {}); };
+    auto cmpi = [&](u32 str, u32 k) { return e.call(::game::exe::fn::cString::compareInsensitive, str, nullptr, 0, RET_EAX, k).eax; };   // fastcall
+    auto expect = [&](u32 k) { return call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tk, {k}); };
+    auto readtok = [&]() { return call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadToken, tk, {}); };
+    auto consume = [&]() { call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, tk, {}); };
+    auto match = [&](u32 k) { return (u8)call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_MatchAndConsumeKeyword, tk, {k}) != 0; };
+    auto equals = [&](u32 k) { return (u8)call_i(e, ::game::exe::fn::scene::SceneToken_Equals, tk, {k}) != 0; };
+    auto readint = [&]() { return call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadInt, tk, {OK}); };
+    auto readflt = [&]() { return bitsf((float)call_d(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadFloat, tk, {OK})); };   // fstp dword
     auto free2 = [&](u32 p) { call_v(e, kFree2, 0, {p}); };
     auto newc = [&](u32 n) { return call_i(e, kOperatorNew2, 0, {n}); };
     auto ovf = [&](u32 n, u32 m) { const u64 r = (u64)n * m; return (r >> 32) ? 0xFFFFFFFFu : (u32)r; };   // mul/seto/neg/or
 
-    if (cmpi(peek(), 0xCE5850) == 0 && db != 0) {                     // "(" base bags ")"
-        expect(0xCE5850);
+    if (cmpi(peek(), ::game::exe::var::rdata::rdata_CE5850) == 0 && db != 0) {                     // "(" base bags ")"
+        expect(::game::exe::var::rdata::rdata_CE5850);
         for (;;) {
             peek();
             if (e.r8(tk + 0x80A) != 0) break;
             if (e.r8(tk + 5) == 0 && e.r8(tk + 4) == 0) break;        // inline strlen(token) == 0
-            if (cmpi(peek(), 0xCE584C) == 0) break;
-            const u32 v = call_i(e, 0x469B60, db, {readtok()});       // SceneDatabase_LookupNameTableValue
-            call_v(e, 0x8F54F0, bag, {v, 0});                         // MergeFrom
+            if (cmpi(peek(), ::game::exe::var::rdata::rdata_CE584C) == 0) break;
+            const u32 v = call_i(e, ::game::exe::fn::other::BSP_SceneDatabase_LookupNameTableValue, db, {readtok()});       // SceneDatabase_LookupNameTableValue
+            call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_MergeFrom, bag, {v, 0});                         // MergeFrom
         }
-        expect(0xCE584C);
+        expect(::game::exe::var::rdata::rdata_CE584C);
     }
-    expect(0xCE4D38);                                                 // "{"
-    while (cmpi(peek(), 0xCE4CD4) != 0) {                             // until "}"
+    expect(::game::exe::var::rdata::rdata_CE4D38);                                                 // "{"
+    while (cmpi(peek(), ::game::exe::var::rdata::rdata_CE4CD4) != 0) {                             // until "}"
         e.w8(OK, 0);
         strcpy_(e, NAME, readtok());
-        const u32 pr = call_i(e, 0x8F2260, bag, {NAME});              // ScenePropertyBag_Find (existing property)
-        if (cmpi(peek(), 0xCE55BC) != 0) {                            // no "=": "{" sub bag or nothing
-            if (cmpi(peek(), 0xCE4D38) == 0) {
+        const u32 pr = call_i(e, ::game::exe::fn::scenePropertyBag::find, bag, {NAME});              // ScenePropertyBag_Find (existing property)
+        if (cmpi(peek(), ::game::exe::var::rdata::rdata_CE55BC) != 0) {                            // no "=": "{" sub bag or nothing
+            if (cmpi(peek(), ::game::exe::var::rdata::rdata_CE4D38) == 0) {
                 u32 sb;
                 if (pr) sb = e.r32(pr + 0xC);
                 else {
                     sb = call_i(e, kOperatorNew, 0, {0x114});
                     if (sb) {
-                        e.w32(sb, 0xD16504);
-                        e.w32(sb + 4, 0xD162C4);
+                        e.w32(sb, ::game::exe::var::rdata::rdata_D16504);
+                        e.w32(sb + 4, ::game::exe::vtable::ScenePropertyBag);
                         e.w32(sb + 8, 0);
                         for (u32 k = 0; k < 0x40; ++k) e.w32(sb + 0xC + 4 * k, 0);
                         e.w32(sb + 0x110, 0);
                         e.w32(sb + 0x10C, 0);
                     }
-                    call_v(e, 0x8F3B60, bag, {NAME, sb});             // AddSubBagProperty
+                    call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddSubBagProperty, bag, {NAME, sb});             // AddSubBagProperty
                 }
                 if (scd_direct_rec<E>::value) {
                     const u32 m = e.local_mark();
                     bag_parse_8f5a00(e, sb, tk, strict, 0);
                     e.local_release(m);
-                } else call_v(e, 0x8F5A00, sb, {tk, strict, 0});     // Parse(sub bag): exe entry (hooked)
+                } else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_Parse, sb, {tk, strict, 0});     // Parse(sub bag): exe entry (hooked)
             }
             continue;
         }
@@ -475,62 +475,62 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
             if (pr) match(k);
             return true;
         };
-        if (sel_cmp(0, 0xD16528)) {                                   // I
+        if (sel_cmp(0, ::game::exe::var::rdata::rdata_D16528)) {                                   // I
             u32 v = 0;
-            if (st || (u8)call_i(e, 0x8D8F10, tk, {}) != 0) v = readint();
+            if (st || (u8)call_i(e, ::game::exe::fn::scene::SceneTokenizer_NextTokenIsInt, tk, {}) != 0) v = readint();
             if (pr) {
                 if (e.r8(OK)) e.w32(pr + 0xC, v);
-            } else call_v(e, 0x8F3710, bag, {NAME, v});
-        } else if (sel_cmp(1, 0xCFAD04)) {                            // F
+            } else call_v(e, ::game::exe::fn::bag::addInt, bag, {NAME, v});
+        } else if (sel_cmp(1, ::game::exe::var::rdata::rdata_CFAD04)) {                            // F
             u32 v = 0;
-            if (st || (u8)call_i(e, 0x8D8F40, tk, {}) != 0) v = readflt();
+            if (st || (u8)call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_NextTokenIsFloat, tk, {}) != 0) v = readflt();
             if (pr) {
                 if (e.r8(OK)) e.w32(pr + 0xC, v);
-            } else call_v(e, 0x8F3770, bag, {NAME, x87copy(v)});
-        } else if (sel_cmp(2, 0xD16524)) {                            // S
+            } else call_v(e, ::game::exe::fn::bag::addFloat, bag, {NAME, x87copy(v)});
+        } else if (sel_cmp(2, ::game::exe::var::rdata::rdata_D16524)) {                            // S
             peek();
             if (e.r8(tk + 4) != 0) {
-                const u32 q = call_i(e, 0x8EFB00, bag, {tk});         // ReadQuotedStringRuns (malloc'd)
-                if (pr) call_v(e, 0x8F3370, pr, {q});
-                else call_v(e, 0x8F38A0, bag, {NAME, q});
+                const u32 q = call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadQuotedStringRuns, bag, {tk});         // ReadQuotedStringRuns (malloc'd)
+                if (pr) call_v(e, ::game::exe::fn::other::BSP_SceneProperty_SetValueFromToken, pr, {q});
+                else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddStringProperty, bag, {NAME, q});
                 free2(q);
-            } else if (!pr) call_v(e, 0x8F38A0, bag, {NAME, 0xCE3A0C});
-        } else if (sel_kw(type_is(3), 0xCE60E4)) {                    // B
+            } else if (!pr) call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddStringProperty, bag, {NAME, ::game::exe::var::strings::empty});
+        } else if (sel_kw(type_is(3), ::game::exe::var::rdata::rdata_CE60E4)) {                    // B
             u8 val = 0, got = 0;
-            if (match(0xCE4378)) {
+            if (match(::game::exe::var::text::true_)) {
                 val = 1;
                 got = 1;
-            } else if (match(0xCE4370)) got = 1;
+            } else if (match(::game::exe::var::text::false_)) got = 1;
             if (pr) {
                 if (got) e.w8(pr + 0xC, val);
-            } else call_v(e, 0x8F3940, bag, {NAME, val});             // dword arg: exe sets only the low byte
-        } else if (sel_kw(type_is(4) && (u8)call_i(e, 0x8F02B0, e.r32(pr + 0x28), {}) != 0, 0xD162D4)) {   // E
+            } else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddBoolProperty, bag, {NAME, val});             // dword arg: exe sets only the low byte
+        } else if (sel_kw(type_is(4) && (u8)call_i(e, ::game::exe::fn::scene::ScenePropertyDecl_IsEnumLetter, e.r32(pr + 0x28), {}) != 0, ::game::exe::var::rdata::rdata_D162D4)) {   // E
             strcpy_(e, TOK, readtok());
             if (pr) {
-                if (match(0xCF00B0)) strcpy_(e, TOK, readtok());
-                call_v(e, 0x8F3370, pr, {TOK});
+                if (match(::game::exe::var::rdata::rdata_CF00B0)) strcpy_(e, TOK, readtok());
+                call_v(e, ::game::exe::fn::other::BSP_SceneProperty_SetValueFromToken, pr, {TOK});
             } else {
-                const u32 ce = call_i(e, 0x48E960, e.r32(0xE1867C), {TOK});   // EnumTable_ReadWord
-                if (match(0xCF00B0)) call_v(e, 0x8F3A20, bag, {NAME, ce, readtok()});
+                const u32 ce = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {TOK});   // EnumTable_ReadWord
+                if (match(::game::exe::var::rdata::rdata_CF00B0)) call_v(e, ::game::exe::fn::scene::ScenePropertyBag_AddEnumPropertyFromSymbol, bag, {NAME, ce, readtok()});
             }
-        } else if (sel_kw(type_is(4) && (u8)call_i(e, 0x8F02E0, e.r32(pr + 0x28), {}) != 0, 0xD162D8)) {   // LUA_S
+        } else if (sel_kw(type_is(4) && (u8)call_i(e, ::game::exe::fn::script::ScenePropertyDecl_IsLuaSLetter, e.r32(pr + 0x28), {}) != 0, ::game::exe::var::text::LUA_S)) {   // LUA_S
             strcpy_(e, TOK, readtok());
             if (pr) {
-                if (match(0xCF00B0)) strcpy_(e, TOK, readtok());
-                call_v(e, 0x8F3370, pr, {TOK});
+                if (match(::game::exe::var::rdata::rdata_CF00B0)) strcpy_(e, TOK, readtok());
+                call_v(e, ::game::exe::fn::other::BSP_SceneProperty_SetValueFromToken, pr, {TOK});
             } else {
                 u32 ce;
-                if ((u8)call_i(e, 0x8F2C10, e.r32(0xE1867C), {TOK}) == 0) {   // EnumTable_ContainsName
+                if ((u8)call_i(e, ::game::exe::fn::other::BSP_EnumTable_ContainsName, e.r32(::game::exe::var::data::data_E1867C), {TOK}) == 0) {   // EnumTable_ContainsName
                     const u32 m = call_i(e, kOperatorNew, 0, {0x19C});
-                    ce = m ? call_i(e, 0x8F4DD0, m, {}) : 0u;          // CEnum_ConstructStorage
-                    call_v(e, 0x41E870, STR, {TOK});                    // NativeString_Assign (by-value temporary)
-                    call_v(e, 0x8F2F70, ce, {e.r32(STR), e.r32(STR + 4)});   // DeclareSymbolsFromLua(NativeString)
-                    call_v(e, 0x8F2B90, e.r32(0xE1867C), {TOK, ce});    // InsertOrReplaceCEnumByName
-                } else ce = call_i(e, 0x48E960, e.r32(0xE1867C), {TOK});
-                if (match(0xCF00B0)) call_v(e, 0x8F3A20, bag, {NAME, ce, readtok()});
+                    ce = m ? call_i(e, ::game::exe::fn::other::BSP_CEnum_ConstructStorage, m, {}) : 0u;          // CEnum_ConstructStorage
+                    call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, STR, {TOK});                    // NativeString_Assign (by-value temporary)
+                    call_v(e, ::game::exe::fn::script::SceneEnum_DeclareSymbolsFromLua, ce, {e.r32(STR), e.r32(STR + 4)});   // DeclareSymbolsFromLua(NativeString)
+                    call_v(e, ::game::exe::fn::other::BSP_EnumTable_InsertOrReplaceCEnumByName, e.r32(::game::exe::var::data::data_E1867C), {TOK, ce});    // InsertOrReplaceCEnumByName
+                } else ce = call_i(e, ::game::exe::fn::other::BSP_EnumTable_ReadWord, e.r32(::game::exe::var::data::data_E1867C), {TOK});
+                if (match(::game::exe::var::rdata::rdata_CF00B0)) call_v(e, ::game::exe::fn::scene::ScenePropertyBag_AddEnumPropertyFromSymbol, bag, {NAME, ce, readtok()});
             }
         } else if (type_is(5)) {                                      // existing reference property
-            static const u32 kK[7] = {0xCE60EC, 0xD1638C, 0xD16374, 0xD16364, 0xD16358, 0xD1637C, 0xD16384};
+            static constexpr u32 kK[7] = {::game::exe::var::rdata::rdata_CE60EC, ::game::exe::var::text::RPath, ::game::exe::var::text::RPlane, ::game::exe::var::text::RPlnShp, ::game::exe::var::text::RLPlnShp, ::game::exe::var::text::RLand, ::game::exe::var::text::RFort};
             static const u32 kV[7] = {0, 7, 4, 5, 6, 1, 2};
             u32 code = 0;
             int k = 0;
@@ -539,20 +539,20 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
                     code = kV[k];
                     break;
                 }
-            if (k == 7) code = match(0xD1636C) ? 3u : 0u;
+            if (k == 7) code = match(::game::exe::var::text::RShip) ? 3u : 0u;
             peek();
             if (e.r8(tk + 4) != 0) {
                 const u32 t = readtok();
-                call_v(e, 0x8F0420, pr, {t, 0, code});                // SetReference
+                call_v(e, ::game::exe::fn::scene::SceneProperty_SetReference, pr, {t, 0, code});                // SetReference
             }
         } else if (!pr && [&]() {
-                       static const u32 kEq[9] = {0xD1638C, 0xCE60EC, 0xD1636C, 0xD16374, 0xD16364,
-                                                  0xD1637C, 0xD16358, 0xD16384, 0xD16358};
+                       static constexpr u32 kEq[9] = {::game::exe::var::text::RPath, ::game::exe::var::rdata::rdata_CE60EC, ::game::exe::var::text::RShip, ::game::exe::var::text::RPlane, ::game::exe::var::text::RPlnShp,
+                                                  ::game::exe::var::text::RLand, ::game::exe::var::text::RLPlnShp, ::game::exe::var::text::RFort, ::game::exe::var::text::RLPlnShp};
                        for (int k = 0; k < 9; ++k)
                            if (equals(kEq[k])) return true;
                        return false;
                    }()) {                                             // new reference property
-            static const u32 kK[8] = {0xCE60EC, 0xD1638C, 0xD16374, 0xD16364, 0xD16358, 0xD1637C, 0xD16384, 0xD1636C};
+            static constexpr u32 kK[8] = {::game::exe::var::rdata::rdata_CE60EC, ::game::exe::var::text::RPath, ::game::exe::var::text::RPlane, ::game::exe::var::text::RPlnShp, ::game::exe::var::text::RLPlnShp, ::game::exe::var::text::RLand, ::game::exe::var::text::RFort, ::game::exe::var::text::RShip};
             static const u32 kV[8] = {0, 7, 4, 5, 6, 1, 2, 3};
             u32 code = 0;
             int k = 0;
@@ -561,17 +561,17 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
                     code = kV[k];
                     break;
                 }
-            if (k == 8) code = match(0xD16358) ? 6u : 0u;
+            if (k == 8) code = match(::game::exe::var::text::RLPlnShp) ? 6u : 0u;
             peek();
             if (e.r8(tk + 4) != 0) {
                 const u32 t = readtok();
-                call_v(e, 0x8F3AC0, bag, {NAME, t, 0, code});         // AddReferenceProperty
-            } else call_v(e, 0x8F3AC0, bag, {NAME, 0xCE3A0C, 0, code});
-        } else if (sel_kw(type_is(7), 0xD16520)) {                    // V3
+                call_v(e, ::game::exe::fn::planes::addReference, bag, {NAME, t, 0, code});         // AddReferenceProperty
+            } else call_v(e, ::game::exe::fn::planes::addReference, bag, {NAME, ::game::exe::var::strings::empty, 0, code});
+        } else if (sel_kw(type_is(7), ::game::exe::var::rdata::rdata_D16520)) {                    // V3
             e.w32(V3 + 8, 0);
             e.w32(V3 + 4, 0);
             e.w32(V3, 0);
-            if ((u8)call_i(e, 0x8D8F40, tk, {}) != 0) {
+            if ((u8)call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_NextTokenIsFloat, tk, {}) != 0) {
                 e.w32(V3, readflt());
                 e.w32(V3 + 4, readflt());
                 e.w32(V3 + 8, readflt());
@@ -581,15 +581,15 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
                 e.w32(pr + 0xC, x);
                 e.w32(pr + 0x10, y);
                 e.w32(pr + 0x14, z);
-            } else call_v(e, 0x8F3690, bag, {NAME, V3});
-        } else if (sel_kw(type_is(8), 0xD1651C)) {                    // BIN
+            } else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddVector3Property, bag, {NAME, V3});
+        } else if (sel_kw(type_is(8), ::game::exe::var::text::BIN)) {                    // BIN
             u32 n = 0, data = 0;
-            if (!equals(0xCE5698)) {
+            if (!equals(::game::exe::var::rdata::rdata_CE5698)) {
                 n = readint();
                 data = newc(n);
                 for (u32 i = 0; i < n; ++i) {
                     const u32 t = readtok();
-                    const u8 b = (u8)e.call(0x8EF6D0, t, nullptr, 0, RET_EAX).eax;   // ParseHexByte(ecx = token)
+                    const u8 b = (u8)e.call(::game::exe::fn::other::BSP_SceneProperty_ParseHexByte, t, nullptr, 0, RET_EAX).eax;   // ParseHexByte(ecx = token)
                     e.w8(data + i, b);
                 }
             }
@@ -600,10 +600,10 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
                 }
                 e.w32(pr + 0x24, n);
                 e.w32(pr + 0x20, data);
-            } else call_v(e, 0x8F3490, bag, {NAME, data, n, 0});
-        } else if (sel_kw(type_is(9), 0xD16518)) {                    // FA
+            } else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddByteArrayProperty, bag, {NAME, data, n, 0});
+        } else if (sel_kw(type_is(9), ::game::exe::var::text::FA)) {                    // FA
             u32 n = 0, data = 0;
-            if (!equals(0xCE5698)) {
+            if (!equals(::game::exe::var::rdata::rdata_CE5698)) {
                 n = readint();
                 data = newc(ovf(n, 4));
                 for (u32 i = 0; i < n; ++i) {
@@ -618,10 +618,10 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
                 }
                 e.w32(pr + 0x24, n * 4);
                 e.w32(pr + 0x20, data);
-            } else call_v(e, 0x8F3510, bag, {NAME, data, n, 0});
-        } else if (sel_kw(type_is(0xA), 0xD16514)) {                  // IA
+            } else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddFloatArrayProperty, bag, {NAME, data, n, 0});
+        } else if (sel_kw(type_is(0xA), ::game::exe::var::text::IA)) {                  // IA
             u32 n = 0, data = 0;
-            if (!equals(0xCE5698)) {
+            if (!equals(::game::exe::var::rdata::rdata_CE5698)) {
                 n = readint();
                 data = newc(ovf(n, 4));
                 for (u32 i = 0; i < n; ++i) {
@@ -636,19 +636,19 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
                 }
                 e.w32(pr + 0x24, n * 4);
                 e.w32(pr + 0x20, data);
-            } else call_v(e, 0x8F3590, bag, {NAME, data, n, 0});
-        } else if (sel_kw(type_is(0xB), 0xD16510)) {                  // V3A
+            } else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddIntArrayProperty, bag, {NAME, data, n, 0});
+        } else if (sel_kw(type_is(0xB), ::game::exe::var::text::V3A)) {                  // V3A
             u32 n = 0, data = 0;
-            if (!equals(0xCE5698)) {
+            if (!equals(::game::exe::var::rdata::rdata_CE5698)) {
                 n = readint();
                 data = newc(ovf(n, 12));
                 u32 d = data;
                 for (u32 k = n; k != 0; --k) {
-                    expect(0xCE5850);
+                    expect(::game::exe::var::rdata::rdata_CE5850);
                     e.w32(V3, readflt());
                     e.w32(V3 + 4, readflt());
                     e.w32(V3 + 8, readflt());
-                    expect(0xCE584C);
+                    expect(::game::exe::var::rdata::rdata_CE584C);
                     const u32 x = e.r32(V3), y = e.r32(V3 + 4), z = e.r32(V3 + 8);
                     e.w32(d, x);
                     e.w32(d + 4, y);
@@ -656,12 +656,12 @@ void bag_parse_8f5a00(E& e, u32 bag, u32 tk, u32 strict, u32 db) {
                     d += 12;
                 }
             }
-            if (pr) call_v(e, 0x8F0580, pr, {n, data, 0});            // AssignTwelveByteArray
-            else call_v(e, 0x8F3610, bag, {NAME, data, n, 0});
+            if (pr) call_v(e, ::game::exe::fn::scene::SceneProperty_AssignTwelveByteArray, pr, {n, data, 0});            // AssignTwelveByteArray
+            else call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AddVector3ArrayProperty, bag, {NAME, data, n, 0});
         }
-        e.w8(OK, (u8)expect(0xCE5698));                               // ";"
+        e.w8(OK, (u8)expect(::game::exe::var::rdata::rdata_CE5698));                               // ";"
     }
-    expect(0xCE4CD4);                                                 // "}"
+    expect(::game::exe::var::rdata::rdata_CE4CD4);                                                 // "}"
 }
 
 // ================================================================== 004CB420 BSP_SceneEnvironmentBlock_ConstructDefault
@@ -724,7 +724,7 @@ void prop_release_value_8f0640(E& e, u32 s) {
             break;
         }
         case 3:
-            call_v(e, 0x8F03F0, s + 0x20, {});                        // ReleaseArrayBlock
+            call_v(e, ::game::exe::fn::other::BSP_SceneProperty_ReleaseArrayBlock, s + 0x20, {});                        // ReleaseArrayBlock
             break;
         default:
             break;
@@ -738,10 +738,10 @@ void prop_release_value_8f0640(E& e, u32 s) {
 // 008F1960 BSP_SceneReference_GetTypeLetter (ret 4): out = "R" / "RLand" / ... by [ecx+8] (0..7), else returns it
 template <class E>
 u32 ref_type_letter_8f1960(E& e, u32 s, u32 out) {
-    static const u32 kLit[8] = {0xCE60EC, 0xD1637C, 0xD16384, 0xD1636C, 0xD16374, 0xD16364, 0xD16358, 0xD1638C};
+    static constexpr u32 kLit[8] = {::game::exe::var::rdata::rdata_CE60EC, ::game::exe::var::text::RLand, ::game::exe::var::text::RFort, ::game::exe::var::text::RShip, ::game::exe::var::text::RPlane, ::game::exe::var::text::RPlnShp, ::game::exe::var::text::RLPlnShp, ::game::exe::var::text::RPath};
     const u32 t = e.r32(s + 8);
     if (t > 7) return t;
-    return call_i(e, 0x41E350, out, {kLit[t]});                       // NativeString_AssignCString
+    return call_i(e, ::game::exe::fn::other::BSP_NativeString_AssignCString, out, {kLit[t]});                       // NativeString_AssignCString
 }
 
 // 008F4F60 BSP_SceneProperty_Clone (ret 0): new(38h) + constructor by type, copies +34h; type > 11 -> 0
@@ -753,23 +753,23 @@ u32 prop_clone_8f4f60(E& e, u32 s) {
     u32 r = 0;
     if (p) {
         switch (t) {
-            case 0: r = call_i(e, 0x8EF140, p, {e.r32(s + 0xC)}); break;
-            case 1: r = call_i(e, 0x8EF170, p, {x87copy(e.r32(s + 0xC))}); break;
-            case 2: r = call_i(e, 0x8EF1B0, p, {e.r32(s + 0xC)}); break;
-            case 3: r = call_i(e, 0x8EF1F0, p, {(u32)e.r8(s + 0xC)}); break;
-            case 4: r = call_i(e, 0x8EF230, p, {e.r32(s + 0x28), e.r32(s + 0xC)}); break;
-            case 5: r = call_i(e, 0x8EF2B0, p, {e.r32(s + 0x1C), e.r32(s + 0x18), e.r32(s + 8)}); break;
+            case 0: r = call_i(e, ::game::exe::fn::other::BSP_ScenePropertyRecord_ConstructType0, p, {e.r32(s + 0xC)}); break;
+            case 1: r = call_i(e, ::game::exe::fn::other::BSP_SceneFloatProperty_Construct, p, {x87copy(e.r32(s + 0xC))}); break;
+            case 2: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType2StringRawStorage, p, {e.r32(s + 0xC)}); break;
+            case 3: r = call_i(e, ::game::exe::fn::other::BSP_ScenePropertyRecord_ConstructType3Byte, p, {(u32)e.r8(s + 0xC)}); break;
+            case 4: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType4RawStorage, p, {e.r32(s + 0x28), e.r32(s + 0xC)}); break;
+            case 5: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType5RawStorage, p, {e.r32(s + 0x1C), e.r32(s + 0x18), e.r32(s + 8)}); break;
             case 6: {
-                const u32 b = call_i(e, 0x8F41F0, e.r32(s + 0xC), {});    // ScenePropertyBag_Clone
-                r = call_i(e, 0x8EF780, p, {b});
+                const u32 b = call_i(e, ::game::exe::fn::scenePropertyBag::clone, e.r32(s + 0xC), {});    // ScenePropertyBag_Clone
+                r = call_i(e, ::game::exe::fn::other::BSP_ScenePropertyRecord_Type6ConstructRawStorage, p, {b});
                 break;
             }
-            case 7: r = call_i(e, 0x8EF270, p, {s + 0xC}); break;
-            case 8: r = call_i(e, 0x8EF2F0, p, {e.r32(s + 0x20), e.r32(s + 0x24), 1}); break;
+            case 7: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType7RawStorage, p, {s + 0xC}); break;
+            case 8: r = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ConstructType8RawStorage, p, {e.r32(s + 0x20), e.r32(s + 0x24), 1}); break;
             default: {                                                // 9 / 10 / 11: (ArrayElementCount(), data, 1)
                 const u32 d = e.r32(s + 0x20);
-                const u32 n = call_i(e, 0x8EF7F0, s, {});
-                static const u32 kCtor[3] = {0x8EF360, 0x8EF3E0, 0x8EF460};
+                const u32 n = call_i(e, ::game::exe::fn::other::BSP_SceneProperty_ArrayElementCount, s, {});
+                static constexpr u32 kCtor[3] = {::game::exe::fn::other::BSP_SceneProperty_ConstructFourByteArrayRawStora, ::game::exe::fn::other::BSP_SceneProperty_ConstructType10RawStorage, ::game::exe::fn::other::BSP_SceneProperty_ConstructType11RawStorage};
                 r = call_i(e, kCtor[t - 9], p, {n, d, 1});
                 break;
             }
@@ -785,19 +785,19 @@ u32 prop_clone_8f4f60(E& e, u32 s) {
 template <class E>
 void proptree_load_extension_8f6fc0(E& e, u32 s, u32 a0, u32 a1) {
     const u32 A = e.local(8), B = e.local(8), L = e.local(0x10);
-    call_v(e, 0x41E870, B, {a1});                                     // NativeString_Assign
-    call_v(e, 0x41E870, A, {a0});
-    call_v(e, 0x886280, e.r32(0x109CEEC), {L, A, B, 1});              // Vfs_EnumerateResourceList (list returned in L)
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, B, {a1});                                     // NativeString_Assign
+    call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, A, {a0});
+    call_v(e, ::game::exe::fn::mission::listFiles, e.r32(::game::exe::var::mission::fileSystem), {L, A, B, 1});              // Vfs_EnumerateResourceList (list returned in L)
     if (e.r32(A + 4)) pool_release(e, e.r32(A + 4), e.r32(A));
     if (e.r32(B + 4)) pool_release(e, e.r32(B + 4), e.r32(B));
     while (e.r32(L + 8) != 0) {
-        const u32 p = call_i(e, 0x557A90, L, {A});                    // PooledStringList_PopFront(&A)
+        const u32 p = call_i(e, ::game::exe::fn::other::BSP_PooledStringList_PopFront, L, {A});                    // PooledStringList_PopFront(&A)
         u32 name = e.r32(p + 4);
-        if (!name) name = 0xF89450;
-        call_v(e, 0x8F67B0, s, {name});                               // CPropTreeLibrary_Load
+        if (!name) name = ::game::exe::var::data::emptyPropertyName;
+        call_v(e, ::game::exe::fn::scene::CPropTreeLibrary_Load, s, {name});                               // CPropTreeLibrary_Load
         if (e.r32(A + 4)) pool_release(e, e.r32(A + 4), e.r32(A));
     }
-    call_v(e, 0x4D05E0, L, {});                                       // PooledStringList_ClearStorage
+    call_v(e, ::game::exe::fn::other::BSP_PooledStringList_ClearStorage, L, {});                                       // PooledStringList_ClearStorage
     call_v(e, kFree, 0, {e.r32(L + 4)});
 }
 

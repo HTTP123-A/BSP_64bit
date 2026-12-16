@@ -30,16 +30,16 @@ namespace {
 static_assert(sizeof(void*) == 4, "exe structs exist only in the 32-bit DLL");
 
 // ---- addresses (MOD\migrate\physics\SHIP_MAP.md; exe bytes checked by tools\exe.py)
-constexpr uintptr_t kHydro = 0x9329C0;           // thiscall (ctrl, float dt), ret 4; first insn sub esp,25Ch (6 bytes)
+constexpr uintptr_t kHydro = ::game::exe::fn::other::BSP_UnitController_ApplyHydroForces;           // thiscall (ctrl, float dt), ret 4; first insn sub esp,25Ch (6 bytes)
 const uint8_t kOrig[6] = {0x81, 0xEC, 0x5C, 0x02, 0x00, 0x00};
-constexpr uintptr_t kWater = 0x78CF20;           // float thiscall (world, x, z), ret 8
-constexpr uintptr_t kHealth = 0x923BE0;          // float thiscall (unit)
-constexpr uintptr_t kAddForce = 0xC35360, kAddTorque = 0xC35330, kSetLin = 0xC37E50, kSetAng = 0xC37E20;
-constexpr uintptr_t kGame = 0xE188A8;            // [game]+19F0h = world for the water sampler
-constexpr uintptr_t kShipGlobals = 0xF8753C;     // singleton 0x424C40 returns this when set
-constexpr uintptr_t kStepCounter = 0xF876B0, kSimClock = 0xF876A4;
-constexpr uintptr_t kHeelSite = 0x933AA7, kHeelCave = 0xCE1220, kWrSite = 0xCE135B, kWrCave = 0xCE19C0;
-constexpr uintptr_t kEnv = 0x109FF00, kInterruptTime = 0x7FFE0008;
+constexpr uintptr_t kWater = ::game::exe::fn::sea::waveHeight;           // float thiscall (world, x, z), ret 8
+constexpr uintptr_t kHealth = ::game::exe::fn::entity::health;          // float thiscall (unit)
+constexpr uintptr_t kAddForce = ::game::exe::fn::physics::addForce, kAddTorque = ::game::exe::fn::physics::addTorque, kSetLin = ::game::exe::fn::physics::setSpeed, kSetAng = ::game::exe::fn::physics::setSpin;
+constexpr uintptr_t kGame = ::game::exe::var::theGame;            // [game]+19F0h = world for the water sampler
+constexpr uintptr_t kShipGlobals = ::game::exe::var::data::shipGlobals;     // singleton 0x424C40 returns this when set
+constexpr uintptr_t kStepCounter = ::game::exe::var::stepNumber, kSimClock = ::game::exe::var::gameTime;
+constexpr uintptr_t kHeelSite = 0x933AA7, kHeelCave = ::game::exe::var::rdata::rdata_CE1220, kWrSite = ::game::exe::var::rdata::rdata_CE135B, kWrCave = ::game::exe::var::rdata::rdata_CE19C0;
+constexpr uintptr_t kEnv = ::game::exe::var::weather::waveHeight, kInterruptTime = 0x7FFE0008;
 
 using HydroFn = void(__thiscall*)(uint8_t*, float);
 using WaterFn = float(__thiscall*)(void*, float, float);
@@ -427,7 +427,7 @@ void ReadPatchConstants() {
 }
 
 // ---------------------------------------------------------------- P3c: lai 0x92E8C0 + toc do doc 0x92D300
-constexpr uintptr_t kSteer = 0x92E8C0, kAxial = 0x92D300, kYawRate = 0x811890, kAtanCrt = 0xBF8490;
+constexpr uintptr_t kSteer = ::game::exe::fn::unitController::applySteering, kAxial = ::game::exe::fn::ship::drive, kYawRate = ::game::exe::fn::ship::yawRateNow, kAtanCrt = ::game::exe::fn::libcrt::atan;
 const uint8_t kSteerOrig[7] = {0x83, 0xEC, 0x58, 0xD9, 0x44, 0x24, 0x60};   // sub esp,58h ; fld [esp+60h]
 const uint8_t kAxialOrig[6] = {0x83, 0xEC, 0x44, 0x56, 0x8B, 0xF1};         // sub esp,44h ; push esi ; mov esi,ecx
 using MotionFn = void(__thiscall*)(uint8_t*, float, float);
